@@ -22,7 +22,7 @@ struct Unk020a94c8D {
     /* 7ac */ s8 mPower;
 };
 
-class UnkStruct_020391e8;
+class PlaneVector;
 
 typedef u32 (TileContact::*Unk020a8d20Fn)();
 typedef void (TileContact::*Unk020a6c28VFn)();

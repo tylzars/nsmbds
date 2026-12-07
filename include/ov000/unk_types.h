@@ -23,59 +23,59 @@ typedef struct Unk020cac04 {
 class UnkStruct_020a0edc;
 extern UnkStruct_020a0edc *data_ov000_020caa38;
 
-extern UnkStruct_020391e8 data_ov000_020cc164[4];
+extern PlaneVector data_ov000_020cc164[4];
 
 class UnkStruct_020a0edc;
-class UnkStruct_020a4820;
-typedef void (*Unk020a4820Fn)(UnkStruct_020a4820 *, UnkStruct_020a4820 *);
+class Collider;
+typedef void (*Unk020a4820Fn)(Collider *, Collider *);
 
-typedef struct Unk020a47a0 {
+typedef struct ColliderParams {
     /* 00 */ s32 mOffsetX;
     /* 04 */ s32 mOffsetY;
     /* 08 */ s32 mHalfWidth;
     /* 0c */ s32 mHalfHeight;
-    /* 10 */ u8 mUnk_10;
+    /* 10 */ u8 mCategory;
     /* 11 */ u8 mUnk_11;
-    /* 12 */ u16 mUnk_12;
+    /* 12 */ u16 mCategoryMask;
     /* 14 */ u16 mUnk_14;
     /* 16 */ u16 mUnk_16;
     /* 18 */ Unk020a4820Fn mContactCallback;
-} Unk020a47a0;
+} ColliderParams;
 
-class UnkStruct_020a4820 {
+class Collider {
 public:
-    UnkStruct_020a4820();
-    virtual ~UnkStruct_020a4820();
+    Collider();
+    virtual ~Collider();
     static void operator delete(void *a) {
         ::operator delete(a);
     }
-    u16 func_ov000_020a445c(UnkStruct_02039208 *b, const Unk020a47a0 *c, u8 d, s32 e);
+    u16 func_ov000_020a445c(Vector *b, const ColliderParams *c, u8 d, s32 e);
     u16 func_ov000_020a44b0(s32 b);
     void RemoveFromColliderList();
     void AddToColliderList();
     void func_ov000_020a4714();
     void func_ov000_020a4758(s16 b, s32 c, s32 d);
-    void SetupCollider(UnkStruct_020a0edc *b, const Unk020a47a0 *c, u8 d);
+    void SetupCollider(UnkStruct_020a0edc *b, const ColliderParams *c, u8 d);
     void func_ov000_020a4808();
-    static void ResolveSlotObjectContact(UnkStruct_020a4820 *self, UnkStruct_020a4820 *otherCollider);
-    BOOL func_ov000_020a3cc0(UnkStruct_020a4820 *a);
-    void SlotColliderCallback(UnkStruct_020a4820 *b);
-    void func_ov010_020e7ac4(UnkStruct_020a4820 *b);
-    static void ShiftPlayerAndFlagUpwardContact(UnkStruct_020a4820 *self, UnkStruct_020a4820 *otherCollider);
-    static void func_ov012_021307c0(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
-    static void func_ov012_0213082c(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
-    static void RecordContactByIndex(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
-    void func_ov020_021312c8(UnkStruct_020a4820 *b);
-    void func_ov025_0213f5fc(UnkStruct_020a4820 *b);
-    void func_ov090_02181d38(UnkStruct_020a4820 *b);
-    BOOL TrySetPairOverlapAtX(UnkStruct_020a4820 *b, s32 c, s32 d);
+    static void ResolveSlotObjectContact(Collider *self, Collider *otherCollider);
+    BOOL func_ov000_020a3cc0(Collider *a);
+    void SlotColliderCallback(Collider *b);
+    void func_ov010_020e7ac4(Collider *b);
+    static void ShiftPlayerAndFlagUpwardContact(Collider *self, Collider *otherCollider);
+    static void func_ov012_021307c0(Collider *a, Collider *b);
+    static void func_ov012_0213082c(Collider *a, Collider *b);
+    static void RecordContactByIndex(Collider *a, Collider *b);
+    void func_ov020_021312c8(Collider *b);
+    void func_ov025_0213f5fc(Collider *b);
+    void func_ov090_02181d38(Collider *b);
+    BOOL TrySetPairOverlapAtX(Collider *b, s32 c, s32 d);
 
     /* 04 */ UnkStruct_020a0edc *mOwner;
     /* 08 */ u8 pad_08[4];
-    /* 0c */ UnkStruct_020a4820 *mNext;
-    /* 10 */ UnkStruct_020a4820 *mPrev;
-    /* 14 */ Unk020a47a0 mUnk_14;
-    /* 30 */ UnkStruct_020391e8 mUnk_30;
+    /* 0c */ Collider *mNext;
+    /* 10 */ Collider *mPrev;
+    /* 14 */ ColliderParams mUnk_14;
+    /* 30 */ PlaneVector mUnk_30;
     /* 3c */ s32 mUnk_3c[10];
     /* 64 */ s32 mUnk_64[10];
     /* 8c */ s32 mUnk_8c;
@@ -122,12 +122,12 @@ public:
     virtual ~UnkStruct_020c0e18();
 
     /* 04 */ u8 pad_04[0x74];
-    /* 78 */ UnkStruct_020391e8 mUnk_78[2];
-    /* 90 */ UnkStruct_020391e8 mUnk_90[2];
+    /* 78 */ PlaneVector mUnk_78[2];
+    /* 90 */ PlaneVector mUnk_90[2];
     /* a8 */ u8 pad_a8[0xc];
-    /* b4 */ UnkStruct_020391e8 mUnk_b4;
+    /* b4 */ PlaneVector mUnk_b4;
     /* c0 */ u8 pad_c0[4];
-    /* c4 */ UnkStruct_020391e8 mUnk_c4[3];
+    /* c4 */ PlaneVector mUnk_c4[3];
 };
 
 extern u16 data_ov000_020c7818[];
@@ -207,8 +207,8 @@ struct Unk020b16a0B {
 
 extern Unk020b16a0B data_ov000_020caf18[2];
 extern Unk020b16a0B data_ov000_020caf38[2];
-extern UnkStruct_02039208 data_ov000_020caeb8[2];
-extern UnkStruct_02039208 data_ov000_020caed8[2];
+extern Vector data_ov000_020caeb8[2];
+extern Vector data_ov000_020caed8[2];
 
 class UnkStruct_020a3a5c : public EndOnFailedCreateProcess {
 public:

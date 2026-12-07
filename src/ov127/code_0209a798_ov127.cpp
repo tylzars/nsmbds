@@ -207,15 +207,15 @@ void Particle::Start(s32 kind, s16 frames, UnkStruct_020030d8 *position, UnkStru
     mKind = kind;
     mTimer = frames;
     mTotalFrameCounts = mTimer;
-    mPos.mUnk_04 = position->mUnk_04;
-    mPos.mUnk_08 = position->mUnk_08;
+    mPos.mX = position->mX;
+    mPos.mY = position->mY;
     if (velocityOrStartPos != 0) {
-        mVelocityOrStartPos.mUnk_04 = velocityOrStartPos->mUnk_04;
-        mVelocityOrStartPos.mUnk_08 = velocityOrStartPos->mUnk_08;
+        mVelocityOrStartPos.mX = velocityOrStartPos->mX;
+        mVelocityOrStartPos.mY = velocityOrStartPos->mY;
     }
     if (gravityOrEndPos != 0) {
-        mGravityOrEndPos.mUnk_04 = gravityOrEndPos->mUnk_04;
-        mGravityOrEndPos.mUnk_08 = gravityOrEndPos->mUnk_08;
+        mGravityOrEndPos.mX = gravityOrEndPos->mX;
+        mGravityOrEndPos.mY = gravityOrEndPos->mY;
     }
     mArrivalFunc = arrivalFunc;
 }
@@ -227,10 +227,10 @@ void Particle::AdvanceByKind() {
 void Particle::AdvanceWithDragAndGravity() {
     func_0204354c(&mTimer, 0, 1);
     mVelocityOrStartPos.MultiplyInPlace(0xff8);
-    mVelocityOrStartPos.mUnk_04 += mGravityOrEndPos.mUnk_04;
-    mVelocityOrStartPos.mUnk_08 += mGravityOrEndPos.mUnk_08;
-    mPos.mUnk_04 += mVelocityOrStartPos.mUnk_04;
-    mPos.mUnk_08 += mVelocityOrStartPos.mUnk_08;
+    mVelocityOrStartPos.mX += mGravityOrEndPos.mX;
+    mVelocityOrStartPos.mY += mGravityOrEndPos.mY;
+    mPos.mX += mVelocityOrStartPos.mX;
+    mPos.mY += mVelocityOrStartPos.mY;
 }
 
 void Particle::AdvanceBetweenPoints() {
@@ -242,10 +242,10 @@ void Particle::AdvanceBetweenPoints() {
     remainingFraction = FX_Div(mTimer << 12, mTotalFrameCounts << 12);
     elapsedFraction = FX_Div((mTotalFrameCounts - mTimer) << 12, mTotalFrameCounts << 12);
     s32 remainingSquared = MUL_FIXED12_ROUNDED(remainingFraction, remainingFraction);
-    s32 heightDifference = mVelocityOrStartPos.mUnk_08 - mGravityOrEndPos.mUnk_08;
-    mPos.mUnk_04 = MUL_FIXED12_ROUNDED(mVelocityOrStartPos.mUnk_04, remainingFraction) +
-                   MUL_FIXED12_ROUNDED(mGravityOrEndPos.mUnk_04, elapsedFraction);
-    mPos.mUnk_08 = mGravityOrEndPos.mUnk_08 + MUL_FIXED12_ROUNDED(remainingSquared, heightDifference);
+    s32 heightDifference = mVelocityOrStartPos.mY - mGravityOrEndPos.mY;
+    mPos.mX = MUL_FIXED12_ROUNDED(mVelocityOrStartPos.mX, remainingFraction) +
+              MUL_FIXED12_ROUNDED(mGravityOrEndPos.mX, elapsedFraction);
+    mPos.mY = mGravityOrEndPos.mY + MUL_FIXED12_ROUNDED(remainingSquared, heightDifference);
 }
 
 void Particle::DrawByKind() {
@@ -259,7 +259,7 @@ void Particle::DrawEntryByTimer() {
         data_ov127_020b1cfc[2], data_ov127_020b1cfc[1], data_ov127_020b1cfc[2], data_ov127_020b1cfc[2],
         data_ov127_020b1cfc[3], data_ov127_020b1cfc[4], data_ov127_020b1cfc[4], data_ov127_020b1cfc[0],
     };
-    DrawEntryOnScreenWithNullMatrix(entryLists[mTimer & 15], mPos.mUnk_04 >> 12, mPos.mUnk_08 >> 12, -1, -1);
+    DrawEntryOnScreenWithNullMatrix(entryLists[mTimer & 15], mPos.mX >> 12, mPos.mY >> 12, -1, -1);
 }
 
 static inline Unk020b7260Fn StartGrowThenPulseWithBurst_inline2() {
@@ -465,8 +465,8 @@ static inline Unk020b7260Fn AdvanceGrowThenPulse_inline4() {
 }
 
 void Particle::DrawFixedEntry() {
-    s32 column = mPos.mUnk_04 >> 12;
-    s32 row = mPos.mUnk_08 >> 12;
+    s32 column = mPos.mX >> 12;
+    s32 row = mPos.mY >> 12;
     DrawEntryOnScreenWithNullMatrix(GetMenuLevel() == 2 ? data_ov129_0211bc44[2] : data_ov128_02100dec[2], column, row,
                                     -1, -1);
 }
@@ -541,21 +541,21 @@ void TouchButton::StartGrowThenPulseWithBurst() {
         return;
     }
     UnkStruct_020030d8 a;
-    a.mUnk_04 = 0;
-    a.mUnk_08 = -0x2000;
+    a.mX = 0;
+    a.mY = -0x2000;
     UnkStruct_020030d8 b;
-    b.mUnk_04 = 0;
-    b.mUnk_08 = -0x1800;
+    b.mX = 0;
+    b.mY = -0x1800;
     UnkStruct_020030d8 c;
-    c.mUnk_04 = 0;
-    c.mUnk_08 = -0x4000;
+    c.mX = 0;
+    c.mY = -0x4000;
     UnkStruct_020030d8 center(mPos.mUnk_00 << 12, mPos.mUnk_02 << 12);
     static UnkStruct_020030d8 gravity(0, 0xc0);
     for (i = 0; i < 32; i++) {
-        UnkStruct_020030d8 position = center.ComputeSum(&c.mUnk_04);
+        UnkStruct_020030d8 position = center.ComputeSum(&c.mX);
         a.Rotate(0x800);
         c.Rotate(0x800);
-        UnkStruct_020030d8 velocity = b.ComputeSum(&a.mUnk_04);
+        UnkStruct_020030d8 velocity = b.ComputeSum(&a.mX);
         u32 randomBits = AdvanceRandomState(&data_0208b5e8.mUnk_00) & 0x7fffffff;
         AddToParticlePool(0, ((s32) ((randomBits >> 19) * 60) >> 12) + 90, &position, &velocity, &gravity, 0);
     }
@@ -908,21 +908,21 @@ void TouchButton::StartPulseWithBurst() {
     mHandlerFunc = func_ov127_0209b6a8_inline();
     mDrawFunc = DrawEntriesPulse_inline();
     UnkStruct_020030d8 a;
-    a.mUnk_04 = 0;
-    a.mUnk_08 = -0x2000;
+    a.mX = 0;
+    a.mY = -0x2000;
     UnkStruct_020030d8 b;
-    b.mUnk_04 = 0;
-    b.mUnk_08 = -0x1800;
+    b.mX = 0;
+    b.mY = -0x1800;
     UnkStruct_020030d8 c;
-    c.mUnk_04 = 0;
-    c.mUnk_08 = -0x4000;
+    c.mX = 0;
+    c.mY = -0x4000;
     UnkStruct_020030d8 center(mPos.mUnk_00 << 12, mPos.mUnk_02 << 12);
     static UnkStruct_020030d8 gravity(0, 0xc0);
     for (i = 0; i < 32; i++) {
-        UnkStruct_020030d8 position = center.ComputeSum(&c.mUnk_04);
+        UnkStruct_020030d8 position = center.ComputeSum(&c.mX);
         a.Rotate(0x800);
         c.Rotate(0x800);
-        UnkStruct_020030d8 velocity = b.ComputeSum(&a.mUnk_04);
+        UnkStruct_020030d8 velocity = b.ComputeSum(&a.mX);
         u32 randomBits = AdvanceRandomState(&data_0208b5e8.mUnk_00) & 0x7fffffff;
         AddToParticlePool(0, ((s32) ((randomBits >> 19) * 60) >> 12) + 90, &position, &velocity, &gravity, 0);
     }

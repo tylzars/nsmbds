@@ -78,7 +78,7 @@ public:
     /* cf4 */ MultiPiece mPiecesOfFirstPlayer[80];
     /* 20f4 */ MultiPiece mPiecesOfSecondPlayer[80];
     /* 34f4 */ PlayerPieces mPlayerPieces[2];
-    /* 35cc */ UnkStruct_020391e8 mCountPos;
+    /* 35cc */ PlaneVector mCountPos;
     /* 35d8 */ s32 mSecondsRemaining;
     /* 35dc */ s32 mCountdownSecondsRemaining;
     /* 35e0 */ s32 mSecondsUntilRefill;

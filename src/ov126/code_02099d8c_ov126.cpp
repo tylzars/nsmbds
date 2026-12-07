@@ -154,12 +154,12 @@ s32 UnkStruct_0209a8c0::TryInitOnCreate() {
     func_ov126_02099cbc();
     mUnk_128.InitButtonsForSlot(data_020887f0);
     mUnk_64 = 0;
-    mUnk_f8.mUnk_04 = 0;
-    mUnk_f8.mUnk_08 = 0;
-    mUnk_104.mUnk_04 = 0x100000;
-    mUnk_104.mUnk_08 = 0;
-    func_02023b6c(mUnk_f8.mUnk_04 / 0x1000, 0);
-    func_02023b44(mUnk_f8.mUnk_04 / 0x1000, 0);
+    mUnk_f8.mX = 0;
+    mUnk_f8.mY = 0;
+    mUnk_104.mX = 0x100000;
+    mUnk_104.mY = 0;
+    func_02023b6c(mUnk_f8.mX / 0x1000, 0);
+    func_02023b44(mUnk_f8.mX / 0x1000, 0);
     mUnk_120 = 0;
     mUnk_11c = data_ov130_021395f8;
     mUnk_124 = 0;

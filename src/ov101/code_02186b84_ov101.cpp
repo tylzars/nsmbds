@@ -12,12 +12,12 @@
 #include "autoload_2/code_0204c568.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 const s16 data_ov101_0218742c[2] = {0x80, -0x80};
 const s32 data_ov101_02187430[2] = {0x48000, 0x20000};
 const s16 data_ov101_02187438[4] = {0, 0x4000, -0x8000, -0x4000};
-const Unk020a47a0 data_ov101_02187440 = {0, 0, 0x10000, 0x10000, 4, 0, 0x83, 0, 0, func_ov000_02098c78};
+const ColliderParams data_ov101_02187440 = {0, 0, 0x10000, 0x10000, 4, 0, 0x83, 0, 0, func_ov000_02098c78};
 Unk0204c9a4W data_ov101_021876d8 = {{func_ov101_02187250, 0x82, 0x94}, LoadITekkyuFiles};
 
 Process *func_ov101_02187250(void) {
@@ -49,15 +49,15 @@ s32 ITekkyu::TryInitOnCreate() {
     if (func_v13(0x60, data_0208b720) == 0) {
         return FALSE;
     }
-    mEndBoundsSize.mUnk_04 = 0xb0;
-    mEndBoundsSize.mUnk_08 = 0xb0;
-    mBoundsOffset.mUnk_04 = 0;
-    mBoundsOffset.mUnk_08 = 0;
-    mViewBoundsSize.mUnk_04 = 0xb0;
-    mViewBoundsSize.mUnk_08 = 0xb0;
+    mEndBoundsSize.mX = 0xb0;
+    mEndBoundsSize.mY = 0xb0;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0;
+    mViewBoundsSize.mX = 0xb0;
+    mViewBoundsSize.mY = 0xb0;
     u32 v1 = mUnk_08;
     mUnk_4d4 = data_ov101_0218742c[(v1 >> 4) & 1];
-    mRotation.mUnk_08 = data_ov101_02187438[v1 & 3];
+    mRotation.mAngleZ = data_ov101_02187438[v1 & 3];
     for (s32 i = 0; i < 2; i++) {
         mUnk_4ac[i].z = mPos.z;
     }
@@ -69,18 +69,18 @@ s32 ITekkyu::TryInitOnCreate() {
 }
 
 s32 ITekkyu::DrawObject() {
-    UnkStruct_02039208 v1;
-    UnkStruct_020391f8 v2;
-    UnkStruct_02039208 v3(0x1000, 0x1000, 0x1000);
+    Vector v1;
+    Rotation v2;
+    Vector v3(0x1000, 0x1000, 0x1000);
     v1.x = mPos.x;
     v1.y = mPos.y;
     v1.z = mPos.z;
-    v2.mUnk_04 = mRotation.mUnk_04;
-    v2.mUnk_06 = mRotation.mUnk_06;
-    v2.mUnk_08 = mRotation.mUnk_08;
+    v2.mAngleX = mRotation.mAngleX;
+    v2.mAngleY = mRotation.mAngleY;
+    v2.mAngleZ = mRotation.mAngleZ;
     func_ov000_020a04c0(&v1, &v2, 0);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    func_0204485c(&data_0208b6e8, v2.mUnk_08);
+    func_0204485c(&data_0208b6e8, v2.mAngleZ);
     mITekkyuNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
     mITekkyuNsbmdAndNsbca.DrawWithScale(&v3);
     return TRUE;
@@ -123,7 +123,7 @@ BOOL ITekkyu::func_ov101_02186c5c(s32 a) {
                 break;
 
             default:
-                mRotation.mUnk_08 = mRotation.mUnk_08 + mUnk_4d4;
+                mRotation.mAngleZ = mRotation.mAngleZ + mUnk_4d4;
                 func_ov101_02186b84();
                 break;
         }
@@ -132,7 +132,7 @@ BOOL ITekkyu::func_ov101_02186c5c(s32 a) {
 }
 
 void ITekkyu::func_ov101_02186b84() {
-    u16 v1 = mRotation.mUnk_08;
+    u16 v1 = mRotation.mAngleZ;
     s16 v2 = data_02080304[(v1 >> 4) * 2 + 1];
     s16 v3 = data_02080304[(v1 >> 4) * 2];
     s32 v5 = MUL_FIXED12_ROUNDED(data_ov101_02187430[0], v2);

@@ -10,8 +10,8 @@ public:
     void ClearActive();
     FallMarker() {}
 
-    /* 00 */ UnkStruct_020391e8 mPos;
-    /* 0c */ UnkStruct_020391e8 mVelocity;
+    /* 00 */ PlaneVector mPos;
+    /* 0c */ PlaneVector mVelocity;
     /* 18 */ s32 mSwayAmplitude;
     /* 1c */ s32 mSwayAmplitudeFactor;
     /* 20 */ s16 mIsActive;

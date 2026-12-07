@@ -16,11 +16,11 @@ static inline BOOL func_ov027_0213bff8_inline(Unk0213cd2cFn *a, Unk0213cd2cFn b)
     return *a == b;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk0204c9a4W data_ov027_0213cd18 = {{func_ov027_0213cc28, 0x5a, 0x7e}, LoadBasabasaFiles};
-const Unk020a47a0 data_ov027_0213cc8c = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0x83, -2, 0, func_ov000_02098c78};
-const Unk020a47a0 data_ov027_0213cca8 = {0, 0xc000, 0xc000, 0xc000, 4, 0, 0x83, -2, 0, func_ov000_02098c78};
+const ColliderParams data_ov027_0213cc8c = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0x83, -2, 0, func_ov000_02098c78};
+const ColliderParams data_ov027_0213cca8 = {0, 0xc000, 0xc000, 0xc000, 4, 0, 0x83, -2, 0, func_ov000_02098c78};
 const s32 data_ov027_0213cc84[2] = {0x1000, -0x1000};
 
 Process *func_ov027_0213cc28(void) {
@@ -50,7 +50,7 @@ void Basabasa::AdvanceCurrentFunc() {
     (this->*mCurrentFunc)();
 }
 
-void Basabasa::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
+void Basabasa::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     s32 v1 = func_ov000_0209a80c(a, 0x480, 1, 0);
     if (v1 != 0) {
         if (v1 == 1) {
@@ -126,7 +126,7 @@ BOOL Basabasa::func_ov027_0213c73c() {
                 SetCurrentFunc(&Basabasa::func_ov027_0213c5a0);
             }
         }
-        mRotation.mUnk_06 = mRotation.mUnk_06 + (data_ov000_020c4ed0[mFacing] << 2);
+        mRotation.mAngleY = mRotation.mAngleY + (data_ov000_020c4ed0[mFacing] << 2);
     }
     return TRUE;
 }
@@ -146,16 +146,16 @@ BOOL Basabasa::func_ov027_0213c5a0() {
         ApproachTargetVelocityX();
         ApproachTargetVelocityY();
         AdvancePosByVelocity();
-        s32 v2 = mRotation.mUnk_06;
+        s32 v2 = mRotation.mAngleY;
         if (v2 != data_ov000_020c4ec8[mFacing]) {
-            mRotation.mUnk_06 = v2 + (data_ov000_020c4ed0[mFacing] << 2);
+            mRotation.mAngleY = v2 + (data_ov000_020c4ed0[mFacing] << 2);
         } else {
-            u16 v3 = (u16) mRotation.mUnk_04 - 0x800;
+            u16 v3 = (u16) mRotation.mAngleX - 0x800;
             if (v3 > 0x8000) {
                 v3 = 0;
             }
-            mRotation.mUnk_04 = v3;
-            if (mRotation.mUnk_04 == 0 && mVelocity.y == 0) {
+            mRotation.mAngleX = v3;
+            if (mRotation.mAngleX == 0 && mVelocity.y == 0) {
                 s32 v4 = (v1->mPos.x + v1->mCenterOffset.x) - (mPos.x + mCenterOffset.x);
                 if ((((v4 & 0x80000000) >> 31) ^ mFacing) != 0) {
                     SetCurrentFunc(&Basabasa::func_ov027_0213c4fc);
@@ -221,9 +221,9 @@ s32 Basabasa::TryInitOnCreate() {
         mCenterOffset.z = 0;
     }
     mCollider.AddToColliderList();
-    mRotation.mUnk_04 = -0x8000;
-    mRotation.mUnk_06 = -0x8000;
-    mRotation.mUnk_08 = 0;
+    mRotation.mAngleX = -0x8000;
+    mRotation.mAngleY = -0x8000;
+    mRotation.mAngleZ = 0;
     mVelocity.x = 0;
     mVelocity.y = 0;
     mVelocity.z = 0;
@@ -241,12 +241,12 @@ BOOL Basabasa::AdvanceNormalState() {
 }
 
 s32 Basabasa::DrawObject() {
-    UnkStruct_02039208 a = mPos;
-    UnkStruct_020391f8 b = mRotation;
-    UnkStruct_02039208 c;
+    Vector a = mPos;
+    Rotation b = mRotation;
+    Vector c;
     u32 v4 = mUnk_08;
     if (mUnk_3d2 != 0) {
-        b.mUnk_06 = mUnk_54c;
+        b.mAngleY = mUnk_54c;
     }
     RefreshDrawScale();
     func_ov000_020a04c0(&a, &b, 1);
@@ -255,12 +255,12 @@ s32 Basabasa::DrawObject() {
     c.y = 0x8000 << v4;
     c.z = -0x4000 << v4;
     ConcatTranslationMatrix(&data_0208b6e8, 0, 0, c.z);
-    func_02044888(&data_0208b6e8, b.mUnk_06);
+    func_02044888(&data_0208b6e8, b.mAngleY);
     ConcatTranslationMatrix(&data_0208b6e8, 0, 0, -c.z);
     ConcatTranslationMatrix(&data_0208b6e8, 0, c.y, 0);
-    func_020448b4(&data_0208b6e8, b.mUnk_04);
+    func_020448b4(&data_0208b6e8, b.mAngleX);
     ConcatTranslationMatrix(&data_0208b6e8, 0, -c.y, 0);
-    func_0204485c(&data_0208b6e8, b.mUnk_08);
+    func_0204485c(&data_0208b6e8, b.mAngleZ);
     mUnk_3f4[mUnk_54e].mUnk_60 = data_0208b6e8;
     mUnk_3f4[mUnk_54e].DrawWithScale(&mDrawScale);
     return TRUE;
@@ -270,7 +270,7 @@ BOOL Basabasa::func_ov027_0213bff8(ReactiveObject *a) {
     if (a->func_v25(this, 0, 0x4000, 0) != 0) {
         u8 v1 = IsRightOfOther(a);
         mUnk_3d2 = 2;
-        mUnk_54c = mRotation.mUnk_06;
+        mUnk_54c = mRotation.mAngleY;
         if (func_ov027_0213bff8_inline(&mCurrentFunc, &Basabasa::func_ov027_0213c5a0) ||
             func_ov027_0213bff8_inline(&mCurrentFunc, &Basabasa::func_ov027_0213c4fc)) {
             if (mFacing != v1) {

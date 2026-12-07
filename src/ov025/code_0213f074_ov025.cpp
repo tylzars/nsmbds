@@ -14,7 +14,7 @@
 #include "code_02044cc8.h"
 #include "code_02059220.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk0204c9a4W data_ov025_02141bb8 = {{func_ov025_02140c70, 0x8f, 0xa6}, LoadGessoFiles};
 Unk0204c9a4W data_ov025_02141ba0 = {{func_ov025_02140ba4, 0x90, 0xa7}, LoadGessoFiles};
@@ -23,7 +23,7 @@ const Unk0216c014 data_ov025_021414bc = {0x0, 0x0, 0x8000};
 const Unk0216c014 data_ov025_021414c8 = {0x0, 0x0, -0x8000};
 const Unk0216c014 data_ov025_021414d4 = {0x0, 0x8000, 0x0};
 
-const Unk020a47a0 data_ov025_02141508 = {0, 0, 0x8000, 0x8000, 4, 0, 0x83, 0xfffe, 0, func_ov025_0213f5fc};
+const ColliderParams data_ov025_02141508 = {0, 0, 0x8000, 0x8000, 4, 0, 0x83, 0xfffe, 0, func_ov025_0213f5fc};
 const s32 data_ov025_021414f4[] = {0x8000, 0x4000, 0x4000, 0x4000, 0x4000};
 const s32 data_ov025_021414e0[] = {0x8000, 0x4000, 0x4000, 0x4000, 0x4000};
 
@@ -102,7 +102,7 @@ BOOL Gesso::func_ov025_02140728(s32 a) {
         if ((mFlagMask & gFlags) != 0) {
             if (mVisible == 0) {
                 mVisible = 1;
-                UnkStruct_02039208 v1(mPos.x + mCenterOffset.x, mPos.y + mCenterOffset.y, 0x200000);
+                Vector v1(mPos.x + mCenterOffset.x, mPos.y + mCenterOffset.y, 0x200000);
                 func_02022244(v1);
             }
             mUnk_1048 += 0x100;
@@ -127,7 +127,7 @@ BOOL Gesso::func_ov025_02140728(s32 a) {
 }
 
 BOOL Gesso::func_ov025_021404c0(s32 a) {
-    UnkStruct_02039208 v1;
+    Vector v1;
     if (mCurrentFuncStep == 0) {
         mUnk_3f4[0].StartAnimation(1, 0x40000000, 0x800, 0);
         mTargetVelocity.x = 0;
@@ -166,7 +166,7 @@ BOOL Gesso::func_ov025_021404c0(s32 a) {
                 s32 v2;
                 SlotPlayer *v3 = FindNearestSlotObject(0, &v2);
                 {
-                    UnkStruct_02039208 v4 = func_ov011_0212bbdc(v3);
+                    Vector v4 = func_ov011_0212bbdc(v3);
                     v1.x = v4.x;
                     v1.y = v4.y;
                     v1.z = v4.z;
@@ -238,8 +238,8 @@ void Gesso::func_ov025_021401b4() {
         mUnk_744.mHalfWidth = data_ov025_021414f4[i];
         mUnk_744.mHalfHeight = data_ov025_021414e0[i];
         if (i != 0) {
-            mUnk_744.mUnk_10 = 5;
-            mUnk_744.mUnk_12 = mUnk_744.mUnk_12 | 0x10;
+            mUnk_744.mCategory = 5;
+            mUnk_744.mCategoryMask = mUnk_744.mCategoryMask | 0x10;
         }
         mUnk_760[i].SetupCollider(this, &mUnk_744, 0);
         mUnk_760[i].mUnk_9c = i;
@@ -275,7 +275,7 @@ void Gesso::func_ov025_02140004() {
         mUnk_de0[j] = 0;
     }
     for (k = 0; k < 0x30; k++) {
-        mUnk_f60[k] = mRotation.mUnk_08;
+        mUnk_f60[k] = mRotation.mAngleZ;
     }
     if (mVisible != 0) {
         func_ov025_021401b4();
@@ -447,20 +447,20 @@ BOOL Gesso::AdvanceNormalState() {
 }
 
 s32 Gesso::DrawObject() {
-    UnkStruct_02039208 v1;
-    UnkStruct_02039208 v2;
-    UnkStruct_020391f8 v3;
+    Vector v1;
+    Vector v2;
+    Rotation v3;
     for (s32 i = 0; i < mUnk_104e; i++) {
         if ((mUnk_1057 & (1 << i)) == 0) {
             v1.x = mUnk_fc0[i].x;
             v1.y = mUnk_fc0[i].y;
             v1.z = mUnk_fc0[i].z;
-            v3.mUnk_04 = mRotation.mUnk_04;
-            v3.mUnk_06 = mRotation.mUnk_06;
-            v3.mUnk_08 = mRotation.mUnk_08;
+            v3.mAngleX = mRotation.mAngleX;
+            v3.mAngleY = mRotation.mAngleY;
+            v3.mAngleZ = mRotation.mAngleZ;
             func_ov000_020a04c0(&v1, &v3, 1);
             func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-            ConcatRotationsYXZ(&data_0208b6e8, v3.mUnk_04, v3.mUnk_06, v3.mUnk_08);
+            ConcatRotationsYXZ(&data_0208b6e8, v3.mAngleX, v3.mAngleY, v3.mAngleZ);
             mUnk_3f4[i].mUnk_60 = data_0208b6e8;
             if (i == 0) {
                 RefreshDrawScale();
@@ -491,7 +491,7 @@ s32 Gesso::Release() {
     return TRUE;
 }
 
-void func_ov025_0213f5fc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
+void func_ov025_0213f5fc(Collider *a, Collider *b) {
     Gesso *v1 = (Gesso *) a->mOwner;
     ReactiveObject *v2 = (ReactiveObject *) b->mOwner;
     u8 v3 = a->mUnk_9c;
@@ -521,7 +521,7 @@ void func_ov025_0213f5fc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
         } else if (GetBlueShellSlideKind(v2) == 1) {
             return;
         }
-        if (b->mUnk_14.mUnk_10 == 1) {
+        if (b->mUnk_14.mCategory == 1) {
             v1->mUnk_1058 = v3;
             return;
         }
@@ -545,8 +545,8 @@ void Gesso::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
     mUnk_1056 = 0;
     mTargetVelocity.y = -0x4000;
     mVerticalAcceleration = -0x300;
-    mRotation.mUnk_06 = 0;
-    mRotation.mUnk_04 = -0x8000;
+    mRotation.mAngleY = 0;
+    mRotation.mAngleX = -0x8000;
 }
 
 void Gesso::StartDefeatedFlightWithSound(s32 a, s32 b, s32 c) {
@@ -582,7 +582,7 @@ void Gesso::ReactToProjectile() {
     u8 v1 = mUnk_1058;
     if (v1 != 0) {
         UnkStruct_02003080 *v4 = &mUnk_fc0[v1];
-        UnkStruct_02039208 v2;
+        Vector v2;
         v2.x = v4->x;
         v2.y = v4->y;
         v2.z = v4->z;

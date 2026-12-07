@@ -15,7 +15,7 @@ inline UnkStruct_020c2fd8::UnkStruct_020c2fd8() {}
 
 static UnkStruct_020c2fd8 sUnk_020c2fd8;
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 ColliderObject::ColliderObject() {
     mUnk_1d0.mUnk_24 = &mUnk_288;

@@ -26,7 +26,7 @@ Unk0204c9a4W data_ov054_0216cec8 = {{func_ov054_021543ec, 0x50, 0x5f}, 0};
 extern "C" const u16 data_ov054_0216bfb0[4] = {0, 1, 0xe, 1};
 extern "C" const u32 data_ov054_0216bfb8[3] = {0x1088, 0x1089, 0x1087};
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 inline UnkStruct_0216cef8::~UnkStruct_0216cef8() {}
 
@@ -58,7 +58,7 @@ BOOL UnkStruct_0216cef8::func_ov054_02154208() {
     if ((mUnk_4a4.mUnk_64 & 0x400000) != 0) {
         TryAddCoin(GetCurrentSlotObject()->mOwnerSlot);
         data_ov000_020ca2d4[mUnk_51c] = data_ov000_020ca2d4[mUnk_51c] + 1;
-        UnkStruct_02039208 v1(mPos.x, mPos.y + 0x8000, 0x200000);
+        Vector v1(mPos.x, mPos.y + 0x8000, 0x200000);
         CreateEmitterAt(0xea, &v1);
         mUnk_52a = data_ov000_020ca2d4[mUnk_51c];
         if (mUnk_52a >= 8) {
@@ -76,10 +76,10 @@ BOOL UnkStruct_0216cef8::func_ov054_02154208() {
 }
 
 void UnkStruct_0216cef8::func_ov054_0215410c() {
-    UnkStruct_02039208 v1(0, 0, 0);
+    Vector v1(0, 0, 0);
     SlotPlayer *v2 = GetObjectBySlot(0);
-    UnkStruct_02039208 *v6 = &v2->mPos;
-    UnkStruct_02039208 v3 = *v6;
+    Vector *v6 = &v2->mPos;
+    Vector v3 = *v6;
     v1.x = v3.x & data_02085aa4;
     v1.y = -0x2000 - gViewTop[0];
     s32 v4;
@@ -134,17 +134,17 @@ BOOL UnkStruct_0216cef8::func_ov054_02153db4() {
         mTargetVelocity.y = -0x4000;
         mVerticalAcceleration = -0x300;
         mVelocity.y = 0x3000;
-        mUnk_510.mUnk_04 = 0x1000;
-        mUnk_510.mUnk_08 = 0x1000;
+        mUnk_510.mX = 0x1000;
+        mUnk_510.mY = 0x1000;
         mUnk_52c = 5;
         mUnk_52e = 0;
         mUnk_530 = 0;
-        mEndBoundsSize.mUnk_04 = 0x10;
-        mEndBoundsSize.mUnk_08 = 0x10;
-        mBoundsOffset.mUnk_04 = 0;
-        mBoundsOffset.mUnk_08 = 0x10;
-        mViewBoundsSize.mUnk_04 = 0x20;
-        mViewBoundsSize.mUnk_08 = 0x20;
+        mEndBoundsSize.mX = 0x10;
+        mEndBoundsSize.mY = 0x10;
+        mBoundsOffset.mX = 0;
+        mBoundsOffset.mY = 0x10;
+        mViewBoundsSize.mX = 0x20;
+        mViewBoundsSize.mY = 0x20;
     } else if (mCurrentFuncStep != -1) {
         if (mUnk_524 == 0) {
             AdvanceVelocityY();
@@ -167,18 +167,18 @@ BOOL UnkStruct_0216cef8::func_ov054_02153db4() {
         }
         if (mUnk_52a == 8) {
             if (mUnk_532 == 0) {
-                mUnk_510.mUnk_04 += 0x8f;
-                if (mUnk_510.mUnk_04 >= 0x1664) {
-                    mUnk_510.mUnk_04 = 0x1664;
+                mUnk_510.mX += 0x8f;
+                if (mUnk_510.mX >= 0x1664) {
+                    mUnk_510.mX = 0x1664;
                     mUnk_532 = 1;
                     if (mUnk_533 == 1) {
                         func_ov054_0215410c();
                     }
                 }
             } else {
-                mUnk_510.mUnk_04 -= 0x8f;
-                if (mUnk_510.mUnk_04 <= 0x1000) {
-                    mUnk_510.mUnk_04 = 0x1000;
+                mUnk_510.mX -= 0x8f;
+                if (mUnk_510.mX <= 0x1000) {
+                    mUnk_510.mX = 0x1000;
                     mUnk_532 = 0;
                     mUnk_533 = mUnk_533 + 1;
                     if (mUnk_533 >= 4) {
@@ -186,7 +186,7 @@ BOOL UnkStruct_0216cef8::func_ov054_02153db4() {
                     }
                 }
             }
-            mUnk_510.mUnk_08 = mUnk_510.mUnk_04;
+            mUnk_510.mY = mUnk_510.mX;
             if (mUnk_52c != 0) {
                 mUnk_52c = mUnk_52c - 1;
             }
@@ -214,16 +214,16 @@ s32 UnkStruct_0216cef8::TryInitOnCreate() {
     mScale.z = 0x1000;
     mUnk_49d = 0xff;
     mUnk_49c = 0;
-    mUnk_484.mUnk_04 = 0;
-    mUnk_484.mUnk_08 = 0;
-    mUnk_490.mUnk_04 = 0;
-    mUnk_490.mUnk_08 = 0;
-    mEndBoundsSize.mUnk_04 = 0x10;
-    mEndBoundsSize.mUnk_08 = 0x10;
-    mBoundsOffset.mUnk_04 = 0;
-    mBoundsOffset.mUnk_08 = 8;
-    mViewBoundsSize.mUnk_04 = 0x10;
-    mViewBoundsSize.mUnk_08 = 0x10;
+    mUnk_484.mX = 0;
+    mUnk_484.mY = 0;
+    mUnk_490.mX = 0;
+    mUnk_490.mY = 0;
+    mEndBoundsSize.mX = 0x10;
+    mEndBoundsSize.mY = 0x10;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 8;
+    mViewBoundsSize.mX = 0x10;
+    mViewBoundsSize.mY = 0x10;
     if ((data_ov000_020ca2cc.mUnk_00 & gFlags) == 0) {
         mUnk_528 = 0;
         SetCurrentFunc(&data_ov054_02171728);

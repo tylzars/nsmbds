@@ -9,7 +9,7 @@ struct Unk02057268;
 
 class TextRenderer;
 
-class UnkStruct_02039208;
+class Vector;
 
 class UnkStruct_02017768;
 

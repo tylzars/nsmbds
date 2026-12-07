@@ -34,17 +34,17 @@ extern const s16 data_ov101_0218727c[];
 extern const s16 data_ov101_02187284[];
 extern const Unk020ab18cA data_ov101_0218728c;
 extern const Unk021872a8 data_ov101_021872a8[];
-extern const Unk020a47a0 data_ov101_021872d8[];
+extern const ColliderParams data_ov101_021872d8[];
 extern const s16 data_ov101_02187348[];
 extern const s16 data_ov101_02187350[];
 extern const s16 data_ov101_02187358[][3];
 extern const Unk020ab18cA data_ov101_02187370;
 extern const Unk0218738c data_ov101_0218738c[];
-extern const Unk020a47a0 data_ov101_021873bc[];
+extern const ColliderParams data_ov101_021873bc[];
 extern const s16 data_ov101_0218742c[];
 extern const s32 data_ov101_02187430[];
 extern const s16 data_ov101_02187438[];
-extern const Unk020a47a0 data_ov101_02187440;
+extern const ColliderParams data_ov101_02187440;
 
 class UnkStruct_02185cd8 : public ReactiveObject {
 public:
@@ -61,8 +61,8 @@ public:
     /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
     /* 484 */ UnkStruct_02019948 mUnk_484;
     /* 514 */ UnkStruct_02018c3c mUnk_514;
-    /* 540 */ UnkStruct_02039208 mUnk_540;
-    /* 550 */ UnkStruct_020391f8 mUnk_550;
+    /* 540 */ Vector mUnk_540;
+    /* 550 */ Rotation mUnk_550;
     /* 55c */ Unk020abcfc mUnk_55c;
     /* 5c8 */ Unk02185cd8Fn mCurrentFunc;
     /* 5d0 */ Unk02185cd8Fn mPrevFunc;
@@ -92,8 +92,8 @@ public:
     /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
     /* 484 */ UnkStruct_02019948 mUnk_484;
     /* 514 */ UnkStruct_02018c3c mUnk_514;
-    /* 540 */ UnkStruct_02039208 mUnk_540;
-    /* 550 */ UnkStruct_020391f8 mUnk_550;
+    /* 540 */ Vector mUnk_540;
+    /* 550 */ Rotation mUnk_550;
     /* 55c */ s16 mUnk_55c[3];
     /* 562 */ u8 pad_562[2];
     /* 564 */ Unk020abcfc mUnk_564;

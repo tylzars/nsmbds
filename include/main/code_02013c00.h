@@ -5,8 +5,8 @@
 
 struct MtxFx43;
 class Unk02015258;
-class UnkStruct_020391e8;
-class UnkStruct_02039208;
+class PlaneVector;
+class Vector;
 
 class UnkStruct_020a0edc;
 
@@ -18,8 +18,8 @@ struct Unk02020608B {
     /* 08 */ s32 mUnk_08;
 };
 
-struct Unk0209a6d4 {
-    /* 00 */ s32 mUnk_00;
+struct PowerRecord {
+    /* 00 */ s32 mScale;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
@@ -32,7 +32,7 @@ struct Unk0209a6d4 {
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;
     /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
+    /* 34 */ s32 mHeight;
     /* 38 */ s32 mUnk_38;
     /* 3c */ s32 mUnk_3c;
 };
@@ -93,10 +93,10 @@ extern MtxFx43 data_0208b6e8;
 extern s32 gViewWidth[];
 
 extern "C" {
-UnkStruct_02039208 *func_ov008_020e0528(void);
+Vector *func_ov008_020e0528(void);
 }
 
 Unk02015258 *func_0201427c(void *a, void *b, s32 *c, u32 d, void *e);
 s32 func_0201424c(void);
 void func_02014824(s32 a, s32 b);
-void func_0201486c(s32 a, s32 b, UnkStruct_020391e8 *c);
+void func_0201486c(s32 a, s32 b, PlaneVector *c);

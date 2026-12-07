@@ -40,36 +40,33 @@ s32 ComputeAngleFromSineRatio(s32 numerator, s32 denominator) {
     return low;
 }
 
-UnkStruct_020391e8 *UnkStruct_020391e8::WriteCurvePoints(UnkStruct_020391e8 *secondPoint,
-                                                         UnkStruct_020391e8 *thirdPoint, UnkStruct_020391e8 *out,
-                                                         s32 count, s32 step) {
-    UnkStruct_020391e8 *outEnd = out + count;
+PlaneVector *PlaneVector::WriteCurvePoints(PlaneVector *secondPoint, PlaneVector *thirdPoint, PlaneVector *out,
+                                           s32 count, s32 step) {
+    PlaneVector *outEnd = out + count;
     s32 curveParam = 0;
     do {
         s64 firstWeight = GetCurveWeightFirst(curveParam);
         s64 middleWeight = GetCurveWeightMiddle(curveParam);
         s64 lastWeight = GetCurveWeightLast(curveParam);
-        out->mUnk_04 = ComputeWeightedSum(mUnk_04, secondPoint->mUnk_04, thirdPoint->mUnk_04, firstWeight, middleWeight,
-                                          lastWeight);
-        out->mUnk_08 = ComputeWeightedSum(mUnk_08, secondPoint->mUnk_08, thirdPoint->mUnk_08, firstWeight, middleWeight,
-                                          lastWeight);
+        out->mX = ComputeWeightedSum(mX, secondPoint->mX, thirdPoint->mX, firstWeight, middleWeight, lastWeight);
+        out->mY = ComputeWeightedSum(mY, secondPoint->mY, thirdPoint->mY, firstWeight, middleWeight, lastWeight);
         out++;
         curveParam += step;
     } while (out < outEnd);
     return out;
 }
 
-UnkStruct_020391e8 *WriteCurveFromControlPoints(UnkStruct_020391e8 *firstPoint, UnkStruct_020391e8 *controlEnd,
-                                                UnkStruct_020391e8 *out, s32 count, s32 step) {
-    UnkStruct_020391e8 *thirdPoint = firstPoint + 2;
-    UnkStruct_020391e8 *secondPoint = firstPoint + 1;
+PlaneVector *WriteCurveFromControlPoints(PlaneVector *firstPoint, PlaneVector *controlEnd, PlaneVector *out, s32 count,
+                                         s32 step) {
+    PlaneVector *thirdPoint = firstPoint + 2;
+    PlaneVector *secondPoint = firstPoint + 1;
     for (; thirdPoint < controlEnd; thirdPoint++) {
         out = firstPoint->WriteCurvePoints(secondPoint, thirdPoint, out, count, step);
         firstPoint++;
         secondPoint++;
     }
-    out->mUnk_04 = (firstPoint->mUnk_04 + secondPoint->mUnk_04) >> 1;
-    out->mUnk_08 = (firstPoint->mUnk_08 + secondPoint->mUnk_08) >> 1;
+    out->mX = (firstPoint->mX + secondPoint->mX) >> 1;
+    out->mY = (firstPoint->mY + secondPoint->mY) >> 1;
     return out + 1;
 }
 

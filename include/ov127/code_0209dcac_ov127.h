@@ -38,8 +38,8 @@ public:
     void HideNodesNotInMask(NNSG3dRS *a);
 
     /* 00 */ Unk0209dcacFn mHandlerFunc;
-    /* 08 */ UnkStruct_02039208 mUnk_08;
-    /* 18 */ UnkStruct_020391f8 mUnk_18;
+    /* 08 */ Vector mUnk_08;
+    /* 18 */ Rotation mUnk_18;
     /* 24 */ s16 mUnk_24;
     /* 26 */ u8 pad_26[0x2];
     /* 28 */ UnkStruct_0212509cB mCharacterModel;

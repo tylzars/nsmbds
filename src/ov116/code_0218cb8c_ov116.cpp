@@ -45,8 +45,8 @@ void SinkingSurface::InitPoints() {
     UnkStruct_020030d8 *pointPtr = mSurfacePoints;
     UnkStruct_020030d8 *pointsEndPtr = mSurfacePointsEnd;
     do {
-        pointPtr->mUnk_04 = columnPosition;
-        pointPtr->mUnk_08 = 0x10000;
+        pointPtr->mX = columnPosition;
+        pointPtr->mY = 0x10000;
         pointPtr++;
         columnPosition += 0x8000;
     } while (pointPtr < pointsEndPtr);
@@ -58,7 +58,7 @@ void SinkingSurface::InitSegments() {
     UnkStruct_020030a4 *segmentsEndPtr = mSegmentsEnd;
     UnkStruct_020030d8 *pointPtr = mSurfacePoints;
     do {
-        segmentPtr->func_0201b918(this, pointPtr->mUnk_04, pointPtr->mUnk_08, pointPtr[1].mUnk_04, pointPtr[1].mUnk_08);
+        segmentPtr->func_0201b918(this, pointPtr->mX, pointPtr->mY, pointPtr[1].mX, pointPtr[1].mY);
         segmentPtr->mUnk_4e |= 1;
         segmentPtr->mUnk_55 = 12;
         segmentPtr->AddToList();
@@ -137,7 +137,7 @@ void SinkingSurface::UpdateTargetsFromRiders() {
                     s32 v15 = *surfaceProfilePtr;
                     mSurfaceTargets[surfaceColumn] = v15;
                     if (groundPoundDive != 0) {
-                        mSurfacePoints[surfaceColumn].mUnk_08 = v15;
+                        mSurfacePoints[surfaceColumn].mY = v15;
                     }
                 }
             }
@@ -146,7 +146,7 @@ void SinkingSurface::UpdateTargetsFromRiders() {
                     s32 v15 = *drawProfilePtr;
                     mDrawTargets[drawColumn] = v15;
                     if (groundPoundDive != 0) {
-                        mDrawPoints[drawColumn].mUnk_08 = v15;
+                        mDrawPoints[drawColumn].mY = v15;
                     }
                 }
             }
@@ -188,7 +188,7 @@ void SinkingSurface::UpdateSurfaceHeights() {
     UnkStruct_020030d8 *pointsEndPtr = mSurfacePointsEnd;
     do {
         s32 target = *targetPtr++;
-        s32 height = pointPtr->mUnk_08;
+        s32 height = pointPtr->mY;
         s32 gap = target - height;
         if (gap < 0) {
             s32 movement = MUL_FIXED12_ROUNDED(gap, 0xc00);
@@ -211,7 +211,7 @@ void SinkingSurface::UpdateSurfaceHeights() {
                 height = target;
             }
         }
-        pointPtr->mUnk_08 = height;
+        pointPtr->mY = height;
         pointPtr++;
     } while (pointPtr < pointsEndPtr);
 }
@@ -222,7 +222,7 @@ void SinkingSurface::UpdateDrawHeights() {
     UnkStruct_020030d8 *pointsEndPtr = mDrawPointsEnd;
     do {
         s32 target = *targetPtr++;
-        s32 height = pointPtr->mUnk_08;
+        s32 height = pointPtr->mY;
         s32 gap = target - height;
         if (gap < 0) {
             s32 movement = MUL_FIXED12_ROUNDED(gap, 0x300) - 0x80;
@@ -243,7 +243,7 @@ void SinkingSurface::UpdateDrawHeights() {
                 height = target;
             }
         }
-        pointPtr->mUnk_08 = height;
+        pointPtr->mY = height;
         pointPtr++;
     } while (pointPtr < pointsEndPtr);
 }
@@ -253,16 +253,16 @@ void SinkingSurface::UpdateSegments() {
     UnkStruct_020030a4 *lastSegmentPtr = mSegmentsEnd - 1;
     UnkStruct_020030d8 *pointPtr = mSurfacePoints;
     do {
-        segmentPtr->func_0201b88c(pointPtr->mUnk_04, pointPtr->mUnk_08, pointPtr[1].mUnk_04, pointPtr[1].mUnk_08);
-        if (pointPtr->mUnk_08 != pointPtr[1].mUnk_08) {
+        segmentPtr->func_0201b88c(pointPtr->mX, pointPtr->mY, pointPtr[1].mX, pointPtr[1].mY);
+        if (pointPtr->mY != pointPtr[1].mY) {
             segmentPtr->mUnk_4e |= 0x1000;
             segmentPtr[1].mUnk_4e |= 0x1000;
         }
         segmentPtr++;
         pointPtr++;
     } while (segmentPtr < lastSegmentPtr);
-    segmentPtr->func_0201b88c(pointPtr->mUnk_04, pointPtr->mUnk_08, pointPtr[1].mUnk_04, pointPtr[1].mUnk_08);
-    if (pointPtr->mUnk_08 != pointPtr[1].mUnk_08) {
+    segmentPtr->func_0201b88c(pointPtr->mX, pointPtr->mY, pointPtr[1].mX, pointPtr[1].mY);
+    if (pointPtr->mY != pointPtr[1].mY) {
         segmentPtr->mUnk_4e |= 0x1000;
     }
 }
@@ -317,7 +317,7 @@ BOOL SinkingSurface::AdvanceNormalState() {
 s32 SinkingSurface::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    UnkStruct_02039208 drawPos(mPos);
+    Vector drawPos(mPos);
     drawPos.x &= -0x1000;
     drawPos.y &= -0x1000;
     ((SurfaceDrawer *) &mDrawer)->DrawSurface(&drawPos, mDrawPoints, mDrawPointsEnd, mCurvePoints);

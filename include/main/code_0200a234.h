@@ -8,7 +8,7 @@
 
 class Heap;
 
-struct Unk0200ace4 {
+struct BoundsRect {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -75,57 +75,57 @@ public:
 #endif
 };
 
-class UnkStruct_02039208 : public Unk02039208A {
+class Vector : public Unk02039208A {
 public:
-    UnkStruct_02039208();
-    s32 func_ov000_0209c590(UnkStruct_02039208 *b, s32 c, BOOL d);
-    BOOL TryFindTileTopBelow(UnkStruct_02039208 *b);
+    Vector();
+    s32 func_ov000_0209c590(Vector *b, s32 c, BOOL d);
+    BOOL TryFindTileTopBelow(Vector *b);
     void func_ov000_020aad00(u32 b);
     void func_ov008_020e0534();
-    void CreateWithVelocityAtThis(UnkStruct_02039208 *b);
+    void CreateWithVelocityAtThis(Vector *b);
     BOOL AddKindThreeProjectile(u8 b);
-    BOOL AddDiagonalProjectile(u8 b, UnkStruct_02039208 *c);
-    void SetTranslateScaleAndAttr(UnkStruct_02039208 *b);
-    void SetTranslateScaleRotZAndAttr(UnkStruct_02039208 *b, u16 c);
-    void SetTranslateScaleRotZTwoSidedAttr(UnkStruct_02039208 *b, u16 c);
+    BOOL AddDiagonalProjectile(u8 b, Vector *c);
+    void SetTranslateScaleAndAttr(Vector *b);
+    void SetTranslateScaleRotZAndAttr(Vector *b, u16 c);
+    void SetTranslateScaleRotZTwoSidedAttr(Vector *b, u16 c);
     void UpdateSlotPositionsAndZoom(u32 b, u8 c);
     void CreateEmittersAtThis();
     s32 func_ov054_02162f00(u8 b);
     void DrawAtTileCenter();
-    void AddMissile(UnkStruct_02039208 *b, s32 c);
+    void AddMissile(Vector *b, s32 c);
     void StartBurstAtPos();
-    s32 ApproachTarget(UnkStruct_02039208 *b, s32 c, s32 d, s32 e);
+    s32 ApproachTarget(Vector *b, s32 c, s32 d, s32 e);
     void RotateXZ(s32 b);
     void RotateYZ(s32 b);
     BOOL TryNormalize();
-    UnkStruct_02039208 Normalize();
-    UnkStruct_02039208 SetToCrossProduct(Vec3 *b, Vec3 *c);
-    UnkStruct_02039208 ComputeCrossProduct(const Vec3 &b);
+    Vector Normalize();
+    Vector SetToCrossProduct(Vec3 *b, Vec3 *c);
+    Vector ComputeCrossProduct(const Vec3 &b);
     s32 ComputeDistanceTo(Vec3 *b);
     BOOL IsNotEqualTo(Vec3 *b);
     BOOL IsEqualTo(Vec3 *b);
     void MultiplyInPlace(s32 b);
-    UnkStruct_02039208 ComputeMultiplied(s32 b);
+    Vector ComputeMultiplied(s32 b);
     Process *CreateKoopaJrObject();
-    UnkStruct_02039208(s32 a, s32 b, s32 c) {
+    Vector(s32 a, s32 b, s32 c) {
         x = a;
         y = b;
         z = c;
     }
-    UnkStruct_02039208(const UnkStruct_02039208 &a) {
+    Vector(const Vector &a) {
         x = a.x;
         y = a.y;
         z = a.z;
     }
-    UnkStruct_02039208(const Vec3 &a) {
+    Vector(const Vec3 &a) {
         x = a.x;
         y = a.y;
         z = a.z;
     }
 #if !__option(dont_inline)
-    UnkStruct_02039208(const Vec3 *a) : Unk02039208A(*a) {}
+    Vector(const Vec3 *a) : Unk02039208A(*a) {}
 #endif
-    virtual ~UnkStruct_02039208() {}
+    virtual ~Vector() {}
     void func_ov010_02105640_inline(s32 a, s32 b, s32 c) {
         x = a;
         y = b;
@@ -149,10 +149,10 @@ class UnkStruct_0200abc4 {
 public:
     UnkStruct_0200abc4();
     ~UnkStruct_0200abc4();
-    BOOL func_0200ab24(UnkStruct_02039208 *a);
-    void func_0200abc4(UnkStruct_02039208 *a, s32 b, s32 c, s32 d);
+    BOOL func_0200ab24(Vector *a);
+    void func_0200abc4(Vector *a, s32 b, s32 c, s32 d);
 
-    /* 00 */ UnkStruct_02039208 mUnk_00;
+    /* 00 */ Vector mUnk_00;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
@@ -174,6 +174,6 @@ BOOL func_0200a814(void);
 void func_0200a9d0(void);
 s32 func_0200aca0(s32 a);
 s32 func_0200acc4(s32 a);
-BOOL func_0200ace4(const UnkStruct_02039208 *a, const Unk0200ace4 *b, s32 c);
-BOOL func_0200adf8(const UnkStruct_02039208 *a, const Unk0200ace4 *b, s32 c);
-BOOL func_0200ae9c(const UnkStruct_02039208 *a, const Unk0200ace4 *b, s8 c);
+BOOL func_0200ace4(const Vector *a, const BoundsRect *b, s32 c);
+BOOL func_0200adf8(const Vector *a, const BoundsRect *b, s32 c);
+BOOL func_0200ae9c(const Vector *a, const BoundsRect *b, s8 c);

@@ -50,8 +50,8 @@ void UnkStruct_020bc97c::AdvanceTouchInput() {
     if (isPenPressed == 0) {
         return;
     }
-    s32 horizontalDelta = data_0208b4c8[playerIndex].mX - (mTouchPos.mUnk_04 >> 12);
-    s32 verticalDelta = data_0208b4c8[playerIndex].mY - (mTouchPos.mUnk_08 >> 12);
+    s32 horizontalDelta = data_0208b4c8[playerIndex].mX - (mTouchPos.mX >> 12);
+    s32 verticalDelta = data_0208b4c8[playerIndex].mY - (mTouchPos.mY >> 12);
     if (data_ov129_021219b4 < data_02088804 && gHighestTally < mTally + mAmount && mRaiseCount < mRaiseLimit) {
         if (horizontalDelta < 0) {
             horizontalDelta = -horizontalDelta;
@@ -119,8 +119,8 @@ void UnkStruct_020bc97c::AdvanceTouchInput() {
     }
     GiveUpWithTally(1);
     {
-        UnkStruct_020391e8 v11 = GetAmountPos();
-        OpenButton(22, 128, v11.mUnk_08 >> 12, mLayer, -1, 14);
+        PlaneVector v11 = GetAmountPos();
+        OpenButton(22, 128, v11.mY >> 12, mLayer, -1, 14);
     }
     mGiveUpTimer = 90;
 }

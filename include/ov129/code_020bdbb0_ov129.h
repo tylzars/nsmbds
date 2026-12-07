@@ -14,13 +14,13 @@ typedef void (MultiCharacter::*Unk020bf710Fn)();
 
 class MultiCharacter : public ContactTarget {
 public:
-    virtual UnkStruct_02039208 *GetPosition();
-    virtual UnkStruct_02039208 *GetVelocity();
+    virtual Vector *GetPosition();
+    virtual Vector *GetVelocity();
     virtual BOOL IsContactable();
     virtual s32 GetPlayerIndex();
     MultiCharacter();
     ~MultiCharacter();
-    UnkStruct_020391e8 ComputeScreenPos();
+    PlaneVector ComputeScreenPos();
     void RefreshModelMatrix();
     void DrawModelAndIndicator();
     void AdvanceHandlerAndMove();
@@ -50,9 +50,9 @@ public:
     BOOL TryInitModelAndAnimation(s32 a);
     BOOL TryInitCharacters(s32 b);
 
-    /* 18 */ UnkStruct_02039208 mPos;
-    /* 28 */ UnkStruct_02039208 mVelocity;
-    /* 38 */ UnkStruct_020391f8 mRotation;
+    /* 18 */ Vector mPos;
+    /* 28 */ Vector mVelocity;
+    /* 38 */ Rotation mRotation;
     /* 44 */ s16 mTimer;
     /* 46 */ u8 pad_46[0x1];
     /* 47 */ u8 mIsVisible;

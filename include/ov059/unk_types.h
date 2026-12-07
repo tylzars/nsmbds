@@ -22,7 +22,7 @@ struct Unk021727e0A {
 
 struct Unk0217472cA {
     u16 func_ov059_02172d98(s32 a);
-    void DrawAtPosition(UnkStruct_02039208 *a);
+    void DrawAtPosition(Vector *a);
     s32 func_ov059_0217277c(s32 a);
     void func_ov059_021727e0(s32 a);
 

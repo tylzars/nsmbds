@@ -1,6 +1,6 @@
 _ZN8ITestKuiD1Ev kind:function(arm,size=0x88) addr:0x0218c7c0 weak
 _ZN8ITestKuiD0Ev kind:function(arm,size=0x90) addr:0x0218c848 weak
-_ZN8ITestKui25TryClaimContactFromPlayerEP18UnkStruct_020a4820S1_ kind:function(arm,size=0x8) addr:0x0218c8d8
+_ZN8ITestKui25TryClaimContactFromPlayerEP8ColliderS1_ kind:function(arm,size=0x8) addr:0x0218c8d8
 _ZN8ITestKui7ReleaseEv kind:function(arm,size=0x4c) addr:0x0218c8e0
 _ZN8ITestKui18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x0218c92c
 _ZN8ITestKui10DrawObjectEv kind:function(arm,size=0x14c) addr:0x0218c930

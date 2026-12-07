@@ -23,8 +23,8 @@ class Process;
 struct Unk021799c0A {
     /* 00 */ UnkStruct_020030d8 mUnk_00[4];
     /* 30 */ UnkStruct_020030d8 mUnk_30[9];
-    /* 9c */ UnkStruct_02039208 mUnk_9c;
-    /* ac */ UnkStruct_02039208 mUnk_ac;
+    /* 9c */ Vector mUnk_9c;
+    /* ac */ Vector mUnk_ac;
     /* bc */ Unk020ccb50Fn mUnk_bc;
     /* c4 */ Unk020ccb50Fn mUnk_c4;
     /* cc */ u8 pad_cc[4];
@@ -35,7 +35,7 @@ struct Unk021799c0A {
     /* e3 */ u8 pad_e3;
 };
 
-class UnkStruct_020a4820;
+class Collider;
 
 // Gasagoso is a Japanese word for the sound of rustling.
 class Gasagoso : public UnkStruct_020cee34 {
@@ -53,7 +53,7 @@ public:
     virtual void ReactToPowerThreeContact();
     virtual void ReactToStomp();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     virtual void func_v67();
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
     void SetRenderObjectUser(void *a);
@@ -86,7 +86,7 @@ public:
     /* 5a4 */ s32 mColliderOffsetVertical;
     /* 5a8 */ s32 mColliderSizeHorizontal;
     /* 5ac */ s32 mColliderSizeVertical;
-    /* 5b0 */ UnkStruct_02039208 mUnk_5b0;
+    /* 5b0 */ Vector mUnk_5b0;
     /* 5c0 */ Unk021799c0Fn *mCurrentFuncEntry;
     /* 5c4 */ s32 mNearRangeIndex;
     /* 5c8 */ s32 mAnimationSpeed;
@@ -132,7 +132,7 @@ public:
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0217b918Fn *a);
 
-    /* 3f4 */ UnkStruct_02039208 mUnk_3f4;
+    /* 3f4 */ Vector mUnk_3f4;
     /* 404 */ Unk0217b918Fn *mCurrentFuncEntry;
     /* 408 */ u16 mUnk_408;
     /* 40a */ u16 mUnk_40a;
@@ -144,7 +144,7 @@ public:
     /* 413 */ s8 mCurrentFuncStep;
 };
 
-class UnkStruct_020a4820;
+class Collider;
 
 // Gamaguchi: gama is Japanese for a toad and guchi for a mouth.
 class Gamaguchi : public UnkStruct_020cee34 {
@@ -157,7 +157,7 @@ public:
     virtual void ReactToProjectile();
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     BOOL func_ov080_0217c2bc();
     BOOL func_ov080_0217c32c();
     BOOL func_ov080_0217c450();
@@ -193,7 +193,7 @@ extern const s32 gCurveLengthDownPerCall[2];
 extern const s32 gLengthAccelPerCall[2];
 extern const Unk0216c014 data_ov080_0217d29c;
 extern const Unk0216c014 data_ov080_0217d2a8;
-extern const Unk020a47a0 data_ov080_0217d2b4;
+extern const ColliderParams data_ov080_0217d2b4;
 extern const s32 data_ov080_0217d2d0[4];
 extern const s32 data_ov080_0217d2e0[4];
 extern const u16 data_ov080_0217d2f0[8];
@@ -203,7 +203,7 @@ extern const Unk0216c014 data_ov080_0217d310;
 extern const Unk0216c014 data_ov080_0217d31c;
 extern const Unk0216c014 data_ov080_0217d328;
 extern const s32 data_ov080_0217d334[4];
-extern const Unk020a47a0 data_ov080_0217d344;
+extern const ColliderParams data_ov080_0217d344;
 extern Unk021799c0Fn gUntilSlotObjectCloseFuncEntry;
 extern Unk021799c0Fn gSquashThenEndFuncEntry;
 extern Unk021799c0Fn gReverseFacingToMoveFuncEntry;

@@ -35,7 +35,7 @@ s32 data_ov008_020f15bc;
 u8 data_ov008_020f15b4 __attribute__((aligned(4)));
 s32 data_ov008_020f15b8;
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 void UploadTexture(const void *src, u32 offset, u32 size) {
     FlushCacheRangeOrAll(src, size);

@@ -9,7 +9,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk0204c9a4W data_ov009_020db0b0 = {{func_ov009_020d8fb4, 0x138, 0x12f}, func_ov009_020d8cb0};
 
@@ -58,7 +58,7 @@ s32 SHana::Release() {
 void SHana::NotifyEndRequested() {}
 
 s32 SHana::DrawObject() {
-    UnkStruct_02039208 v1(mPos);
+    Vector v1(mPos);
     v1.x = v1.x - mCreator->mScrollOffset;
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     mSHanaNsbmdAndNsbca.mUnk_60 = data_0208b6e8;

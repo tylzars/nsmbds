@@ -2,9 +2,9 @@
 
 Unk0204c9a4W data_ov054_0216d284 = {{func_ov054_02156638, 0x57, 0x6e}, 0};
 
-extern "C" const Unk020a47a0 data_ov054_0216c088 = {0, 0, 0x10000, 0x10000, 4, 0, 3, 0xfffe, 0, NULL};
+extern "C" const ColliderParams data_ov054_0216c088 = {0, 0, 0x10000, 0x10000, 4, 0, 3, 0xfffe, 0, NULL};
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk0216d298Fn data_ov054_02171760 = &UnkStruct_0216d298::func_ov054_02156124;
 
@@ -92,8 +92,8 @@ BOOL UnkStruct_0216d298::func_ov054_02156274() {
                 v1->StartBlockedWithAnimation(1);
                 mGroupMask = mGroupMask & ~4;
                 data_ov000_020ca8d0 = data_ov000_020ca8d0 | 1;
-                UnkStruct_02039208 *v6 = &v1->mPos;
-                UnkStruct_02039208 v3 = *v6;
+                Vector *v6 = &v1->mPos;
+                Vector v3 = *v6;
                 StartSoundIdStacked(0x16a, &v3);
             }
         }
@@ -123,7 +123,7 @@ BOOL UnkStruct_0216d298::func_ov054_02156124() {
                     mUnk_41a = mUnk_41a - 1;
                 }
                 if (mUnk_41c == 2 && mUnk_41a == 10) {
-                    UnkStruct_02039208 v3 = mUnk_404->mPos;
+                    Vector v3 = mUnk_404->mPos;
                     if (mUnk_41e == 0) {
                         StartSoundIdStacked(0x16a, &v3);
                     }

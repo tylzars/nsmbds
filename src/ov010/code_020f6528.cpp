@@ -129,7 +129,7 @@ BOOL SegmentChain::TryFindCarried() {
                 slot = boundsEntry->mOwnerSlot;
                 if ((u32) slot < 2) {
                     ownerX = owner->mPos.x;
-                    UnkStruct_02039208 ownerRange;
+                    Vector ownerRange;
                     func_ov000_020aaf30(&owner->mUnk_1d0, &ownerRange);
                     if (ownerX + ownerRange.x > mPos.x - 0x10000) {
                         if (ownerX + ownerRange.y < mPos.x + 0x10000) {
@@ -148,7 +148,7 @@ BOOL SegmentChain::TryFindCarried() {
     return 0;
 }
 
-UnkStruct_02039208 gDrawScale(0x40000, 0x40000, 0x40000);
+Vector gDrawScale(0x40000, 0x40000, 0x40000);
 
 BOOL SegmentChain::AdvanceAngleToTarget() {
     u16 targetAngle = mTargetAngle;
@@ -217,8 +217,8 @@ void SegmentChain::UpdateSegmentsAndOffsets() {
     s32 lastTableIndex = (lastAngle >> 4) * 2;
     s16 cosine = data_02080304[lastTableIndex + 1];
     s16 sine = data_02080304[lastTableIndex];
-    mTipOffset.mUnk_04 += MUL_FIXED12_ROUNDED(0x10000, cosine);
-    mTipOffset.mUnk_08 += MUL_FIXED12_ROUNDED(0x10000, sine);
+    mTipOffset.mX += MUL_FIXED12_ROUNDED(0x10000, cosine);
+    mTipOffset.mY += MUL_FIXED12_ROUNDED(0x10000, sine);
     mCarryOffset.x += MUL_FIXED12_ROUNDED(0x8000, cosine);
     mCarryOffset.y += MUL_FIXED12_ROUNDED(0x8000, sine);
     mCarryOffset.y -= 0x2000;
@@ -246,7 +246,7 @@ BOOL SegmentChain::AdvanceNormalState() {
 s32 SegmentChain::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    UnkStruct_02039208 v1(mPos);
+    Vector v1(mPos);
     if (gZoom[gCurrentSlot] != 0x1000) {
         v1.x += 0x1000;
         v1.y -= 0x1000;
@@ -292,7 +292,7 @@ void DrawQuadFromPoints(void *a, Unk020f7b4cA *firstPoint, Unk020f7b4cA *secondP
     reg_G3_END_VTXS = 0;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 void DrawSegmentChain(TextureParams *textureParams, ChainSegment *segment, ChainSegment *segmentsEnd,
                       s32 squashAmount) {
@@ -464,8 +464,8 @@ void DrawSegmentChain(TextureParams *textureParams, ChainSegment *segment, Chain
                        (Unk020f7b4cA *) &v12, 0x10000, 0, (textureParams + 3));
 }
 
-void DrawSegmentChainAtPos(TextureParams *textureParams, UnkStruct_02039208 *pos, ChainSegment *segments,
-                           ChainSegment *segmentsEnd, s32 squashAmount) {
+void DrawSegmentChainAtPos(TextureParams *textureParams, Vector *pos, ChainSegment *segments, ChainSegment *segmentsEnd,
+                           s32 squashAmount) {
     s32 depthPos = pos->z;
     s32 verticalPos = pos->y;
     s32 horizontalPos = pos->x;
@@ -536,40 +536,40 @@ void PartQuadBar::SetupPartTextureParams(u32 setIndex, u32 singleBit, u32 horizo
     mPartTextureParamsEnd = partCursor;
 }
 
-void PartQuadBar::DrawTexturedQuad(UnkStruct_020391e8 *pos, TextureParams *textureParams, s32 centerWidth,
-                                   s32 centerHeight, UnkStruct_020391e8 *textureOffset) {
+void PartQuadBar::DrawTexturedQuad(PlaneVector *pos, TextureParams *textureParams, s32 centerWidth, s32 centerHeight,
+                                   PlaneVector *textureOffset) {
     SetTexImageParamAndPlttBase(textureParams);
-    s32 v1 = pos->mUnk_04;
-    s32 v2 = pos->mUnk_08;
+    s32 v1 = pos->mX;
+    s32 v2 = pos->mY;
     s32 v4 = (s16) (v1 >> 6);
     s32 v3 = (s16) (v2 >> 6);
     reg_G3_BEGIN_VTXS = 1;
-    s32 v6 = (s16) (textureOffset->mUnk_08 >> 8);
-    s32 v5 = (s16) (textureOffset->mUnk_04 >> 8);
+    s32 v6 = (s16) (textureOffset->mY >> 8);
+    s32 v5 = (s16) (textureOffset->mX >> 8);
     s32 v7 = (s16) (v2 - centerHeight >> 6);
     s32 v8 = (s16) (v1 + centerWidth >> 6);
     reg_G3_TEXCOORD = (u16) v5 | (u16) v6 << 16;
     reg_G3_VTX_16 = (u16) v4 | (u16) v3 << 16;
     reg_G3_VTX_16 = 0;
-    reg_G3_TEXCOORD =
-        (u16) ((s16) (textureOffset->mUnk_04 >> 8)) | (u16) ((s16) (textureOffset->mUnk_08 + centerHeight >> 8)) << 16;
+    reg_G3_TEXCOORD = (u16) ((s16) (textureOffset->mX >> 8)) | (u16) ((s16) (textureOffset->mY + centerHeight >> 8))
+                                                                   << 16;
     reg_G3_VTX_XY = (u16) v4 | (u16) v7 << 16;
-    reg_G3_TEXCOORD = (u16) ((s16) (textureOffset->mUnk_04 + centerWidth >> 8)) |
-                      (u16) ((s16) (textureOffset->mUnk_08 + centerHeight >> 8)) << 16;
+    reg_G3_TEXCOORD = (u16) ((s16) (textureOffset->mX + centerWidth >> 8)) |
+                      (u16) ((s16) (textureOffset->mY + centerHeight >> 8)) << 16;
     reg_G3_VTX_XY = (u16) v8 | (u16) v7 << 16;
-    reg_G3_TEXCOORD =
-        (u16) ((s16) (textureOffset->mUnk_04 + centerWidth >> 8)) | (u16) ((s16) (textureOffset->mUnk_08 >> 8)) << 16;
+    reg_G3_TEXCOORD = (u16) ((s16) (textureOffset->mX + centerWidth >> 8)) | (u16) ((s16) (textureOffset->mY >> 8))
+                                                                                 << 16;
     reg_G3_VTX_XY = (u16) v8 | (u16) v3 << 16;
     reg_G3_END_VTXS = 0;
 }
 
-void PartQuadBar::DrawSingleVertical(UnkStruct_02039208 *pos, u16 angle) {
+void PartQuadBar::DrawSingleVertical(Vector *pos, u16 angle) {
     s32 remaining = mLength;
     if (remaining <= 0) {
         return;
     }
     pos->SetTranslateScaleRotZAndAttr(&gDrawScale, angle);
-    UnkStruct_020391e8 v2(-0x8000, remaining >> 1);
+    PlaneVector v2(-0x8000, remaining >> 1);
     TextureParams **v3 = mPartTextureParams;
     s32 partLength;
     if (mFirstPartKind != 1) {
@@ -582,7 +582,7 @@ void PartQuadBar::DrawSingleVertical(UnkStruct_02039208 *pos, u16 angle) {
         if (remaining <= 0) {
             return;
         }
-        v2.mUnk_08 -= partLength;
+        v2.mY -= partLength;
     }
     partLength = remaining;
     if (mLastPartKind != 1) {
@@ -593,17 +593,17 @@ void PartQuadBar::DrawSingleVertical(UnkStruct_02039208 *pos, u16 angle) {
     if (lastPartLength <= 0) {
         return;
     }
-    v2.mUnk_08 -= partLength;
+    v2.mY -= partLength;
     DrawTexturedQuad(&v2, v3[1], 0x10000, lastPartLength, &gZeroTextureOffset);
 }
 
-void PartQuadBar::DrawSingleHorizontal(UnkStruct_02039208 *pos, u16 angle) {
+void PartQuadBar::DrawSingleHorizontal(Vector *pos, u16 angle) {
     s32 remaining = mLength;
     if (remaining <= 0) {
         return;
     }
     pos->SetTranslateScaleRotZAndAttr(&gDrawScale, angle);
-    UnkStruct_020391e8 v2(-remaining >> 1, 0x8000);
+    PlaneVector v2(-remaining >> 1, 0x8000);
     TextureParams **v3 = mPartTextureParams;
     s32 partLength;
     if (mFirstPartKind != 1) {
@@ -616,7 +616,7 @@ void PartQuadBar::DrawSingleHorizontal(UnkStruct_02039208 *pos, u16 angle) {
         if (remaining <= 0) {
             return;
         }
-        v2.mUnk_04 += partLength;
+        v2.mX += partLength;
     }
     partLength = remaining;
     if (mLastPartKind != 1) {
@@ -627,18 +627,18 @@ void PartQuadBar::DrawSingleHorizontal(UnkStruct_02039208 *pos, u16 angle) {
     if (lastPartLength <= 0) {
         return;
     }
-    v2.mUnk_04 += partLength;
+    v2.mX += partLength;
     DrawTexturedQuad(&v2, v3[1], lastPartLength, 0x10000, &gZeroTextureOffset);
 }
 
-void PartQuadBar::DrawDoubleVertical(UnkStruct_02039208 *pos, u16 angle) {
+void PartQuadBar::DrawDoubleVertical(Vector *pos, u16 angle) {
     s32 remaining = mLength;
     if (remaining <= 0) {
         return;
     }
     pos->SetTranslateScaleRotZAndAttr(&gDrawScale, angle);
-    UnkStruct_020391e8 v2(-0x10000, remaining >> 1);
-    UnkStruct_020391e8 v3(0, remaining >> 1);
+    PlaneVector v2(-0x10000, remaining >> 1);
+    PlaneVector v3(0, remaining >> 1);
     TextureParams **v4 = mPartTextureParams;
     s32 partLength;
     if (mFirstPartKind != 1) {
@@ -652,8 +652,8 @@ void PartQuadBar::DrawDoubleVertical(UnkStruct_02039208 *pos, u16 angle) {
         if (remaining <= 0) {
             return;
         }
-        v2.mUnk_08 -= partLength;
-        v3.mUnk_08 -= partLength;
+        v2.mY -= partLength;
+        v3.mY -= partLength;
     }
     partLength = remaining;
     if (mLastPartKind != 1) {
@@ -665,13 +665,13 @@ void PartQuadBar::DrawDoubleVertical(UnkStruct_02039208 *pos, u16 angle) {
     if (remaining <= 0) {
         return;
     }
-    v2.mUnk_08 -= partLength;
-    v3.mUnk_08 -= partLength;
+    v2.mY -= partLength;
+    v3.mY -= partLength;
     DrawTexturedQuad(&v2, v4[2], 0x10000, remaining, &gZeroTextureOffset);
     DrawTexturedQuad(&v3, v4[3], 0x10000, remaining, &gZeroTextureOffset);
 }
 
-void PartQuadBar::DrawDoubleHorizontal(UnkStruct_02039208 *pos, u16 angle) {
+void PartQuadBar::DrawDoubleHorizontal(Vector *pos, u16 angle) {
     s32 remaining = mLength;
     if (remaining <= 0) {
         return;
@@ -679,8 +679,8 @@ void PartQuadBar::DrawDoubleHorizontal(UnkStruct_02039208 *pos, u16 angle) {
     pos->SetTranslateScaleRotZAndAttr(&gDrawScale, angle);
     if (mReversed != 0) {
         TextureParams **v2 = mPartTextureParamsEnd;
-        UnkStruct_020391e8 v3(remaining >> 1, 0x10000);
-        UnkStruct_020391e8 v4(remaining >> 1, 0);
+        PlaneVector v3(remaining >> 1, 0x10000);
+        PlaneVector v4(remaining >> 1, 0);
         s32 v5;
         if (mLastPartKind != 1) {
             v5 = 0x10000;
@@ -688,9 +688,9 @@ void PartQuadBar::DrawDoubleHorizontal(UnkStruct_02039208 *pos, u16 angle) {
                 v5 = remaining;
             }
             {
-                v3.mUnk_04 -= v5;
-                v4.mUnk_04 -= v5;
-                UnkStruct_020391e8 v6(0x10000 - v5, 0);
+                v3.mX -= v5;
+                v4.mX -= v5;
+                PlaneVector v6(0x10000 - v5, 0);
                 DrawTexturedQuad(&v4, v2[-1], v5, 0x10000, &v6);
                 v2 -= 2;
                 DrawTexturedQuad(&v3, *v2, v5, 0x10000, &v6);
@@ -704,22 +704,22 @@ void PartQuadBar::DrawDoubleHorizontal(UnkStruct_02039208 *pos, u16 angle) {
         if (mFirstPartKind != 1) {
             v5 = remaining - 0x10000;
         }
-        v3.mUnk_04 -= v5;
-        v4.mUnk_04 -= v5;
+        v3.mX -= v5;
+        v4.mX -= v5;
         DrawTexturedQuad(&v4, v2[-1], v5, 0x10000, &gZeroTextureOffset);
         DrawTexturedQuad(&v3, v2[-2], v5, 0x10000, &gZeroTextureOffset);
         remaining -= v5;
         if (remaining <= 0) {
             return;
         }
-        v3.mUnk_04 -= remaining;
-        v4.mUnk_04 -= remaining;
-        UnkStruct_020391e8 v7(0x10000 - remaining, 0);
+        v3.mX -= remaining;
+        v4.mX -= remaining;
+        PlaneVector v7(0x10000 - remaining, 0);
         DrawTexturedQuad(&v4, v2[-3], remaining, 0x10000, &v7);
         DrawTexturedQuad(&v3, v2[-4], remaining, 0x10000, &v7);
     } else {
-        UnkStruct_020391e8 v8(-remaining >> 1, 0x10000);
-        UnkStruct_020391e8 v9(-remaining >> 1, 0);
+        PlaneVector v8(-remaining >> 1, 0x10000);
+        PlaneVector v9(-remaining >> 1, 0);
         TextureParams **v10 = mPartTextureParams;
         s32 v11 = 0x10000;
         if (mFirstPartKind != 1) {
@@ -732,8 +732,8 @@ void PartQuadBar::DrawDoubleHorizontal(UnkStruct_02039208 *pos, u16 angle) {
             if (remaining <= 0) {
                 return;
             }
-            v8.mUnk_04 += v11;
-            v9.mUnk_04 += v11;
+            v8.mX += v11;
+            v9.mX += v11;
         }
         v11 = remaining;
         if (mLastPartKind != 1) {
@@ -745,8 +745,8 @@ void PartQuadBar::DrawDoubleHorizontal(UnkStruct_02039208 *pos, u16 angle) {
         if (remaining <= 0) {
             return;
         }
-        v8.mUnk_04 += v11;
-        v9.mUnk_04 += v11;
+        v8.mX += v11;
+        v9.mX += v11;
         DrawTexturedQuad(&v8, v10[2], remaining, 0x10000, &gZeroTextureOffset);
         DrawTexturedQuad(&v9, v10[3], remaining, 0x10000, &gZeroTextureOffset);
     }
@@ -768,7 +768,7 @@ void LoadPartQuadBarFiles(void) {
 BOOL TryFillPartQuadBarTextureParams(TextureParams *textureParams) {
     const u8 *indexCursor = gPartQuadBarTextureSourceIndices;
     NNSG3dResTex *texture;
-    const Unk02121ec0 *row;
+    const TextureSource *row;
     u32 rowLimit = func_ov010_020f6640_inline() ? 0x44 : 0x8e;
     do {
         if (*indexCursor < rowLimit) {

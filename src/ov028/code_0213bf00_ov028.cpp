@@ -30,7 +30,7 @@ static inline BOOL func_ov028_0213c0f0_inline(Unk021413e4Fn *a, Unk021413e4Fn *b
     return FALSE;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 const u16 data_ov028_02140de4[2] = {1, 0};
 const u16 data_ov028_02140dec[2] = {1, 2};
@@ -80,7 +80,7 @@ const s32 data_ov028_02140ecc[3] = {0x40, 0x60, 0x80};
 const s32 data_ov028_02140f38[4] = {0x1000, 0, 0, 0x1000};
 const s32 data_ov028_02140f48[4] = {0x5000, 0x5800, 0x5800, 0x5000};
 const s32 data_ov028_02140f58[4] = {-0x800, -0x1000, -0x1000, -0x800};
-const Unk020a47a0 data_ov028_02140f68 = {0, 0x10000, 0x10000, 0xe000, 4, 0xa, 0x93, -2, 0, func_ov000_02098c78};
+const ColliderParams data_ov028_02140f68 = {0, 0x10000, 0x10000, 0xe000, 4, 0xa, 0x93, -2, 0, func_ov000_02098c78};
 
 Unk0204c9a4W data_ov028_021413d0 = {{CreateKoopaJr, 0x71, 0x83}, LoadKoopaJrFilesAndObjVramFiles};
 
@@ -149,11 +149,11 @@ void KoopaJr::DamageOrKnockBackPlayer(ReactiveObject *a) {
             return;
         }
         u8 v1 = func_ov000_0209acd4(this, &mPos);
-        UnkStruct_020391e8 v2;
-        v2.mUnk_04 = data_ov028_02140e8c[v1];
-        v2.mUnk_08 = 0x2000;
+        PlaneVector v2;
+        v2.mX = data_ov028_02140e8c[v1];
+        v2.mY = 0x2000;
         ((SlotPlayer *) a)->KnockBackOrNudgeLight(&v2);
-        UnkStruct_02039208 v3 = mPos;
+        Vector v3 = mPos;
         v3.x = v3.x + data_ov028_02140e9c[v1];
         v3.y = v3.y + 0x8000;
         v3.z = 0x200000;
@@ -201,9 +201,9 @@ BOOL KoopaJr::StartHurtOrDefeat(s32 a) {
 
 void KoopaJr::CreateEmittersAtMidpoint() {
     SlotPlayer *v1 = GetObjectBySlot(mOwnerSlot);
-    UnkStruct_02039208 v2;
-    UnkStruct_02039208 v3;
-    UnkStruct_02039208 v4 = ComputeVectorSum(&mPos, &mCenterOffset);
+    Vector v2;
+    Vector v3;
+    Vector v4 = ComputeVectorSum(&mPos, &mCenterOffset);
     v3 = ComputeVectorSum(&v1->mPos, &v1->mCenterOffset);
     v2.x = (v3.x + v4.x) >> 1;
     v2.y = (v3.y + v4.y) >> 1;
@@ -214,7 +214,7 @@ void KoopaJr::CreateEmittersAtMidpoint() {
     CreateEmitterAt(0xb9, &v2);
 }
 
-void KoopaJr::ResolveContactKindZeroOrThree(UnkStruct_020a4820 *a, ReactiveObject *b) {
+void KoopaJr::ResolveContactKindZeroOrThree(Collider *a, ReactiveObject *b) {
     s32 v3 = 0;
     Unk021413e4Fn *v1 = mCurrentFuncEntry;
     s32 v2 = 1;
@@ -265,7 +265,7 @@ void KoopaJr::ResolveContactKindZeroOrThree(UnkStruct_020a4820 *a, ReactiveObjec
     DamageOrKnockBackPlayer(b);
 }
 
-void KoopaJr::ResolveContactKindOneOrTwo(UnkStruct_020a4820 *a, ReactiveObject *b) {
+void KoopaJr::ResolveContactKindOneOrTwo(Collider *a, ReactiveObject *b) {
     Unk021413e4Fn *v1 = mCurrentFuncEntry;
     s32 v2 = 1;
     BOOL v3 = func_ov028_0213c0f0_inline(v1, &data_ov028_02141598);
@@ -295,7 +295,7 @@ void KoopaJr::ResolveContactKindOneOrTwo(UnkStruct_020a4820 *a, ReactiveObject *
     DamageOrKnockBackPlayer(b);
 }
 
-void KoopaJr::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
+void KoopaJr::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     BOOL isGiant = ((SlotPlayer *) b)->mPower == 3;
     if (isGiant != 0) {
         mOwnerSlot = (b)->mOwnerSlot;
@@ -345,7 +345,7 @@ void KoopaJr::ReactToStomp() {
         SetCurrentFunc(&data_ov028_02141588);
         StartSoundId(0x151, &mPos);
         u8 v3 = func_ov000_0209acd4(this, &mPos);
-        UnkStruct_02039208 v4;
+        Vector v4;
         s32 v6 = mPos.y + 0x10000;
         v4.x = mPos.x + data_ov028_02140e94[v3];
         v4.y = v6;
@@ -462,9 +462,9 @@ void KoopaJr::ReactToBlueShellSlide() {
         return;
     }
     SetCurrentFunc(&data_ov028_02141588);
-    UnkStruct_020391e8 v2;
-    v2.mUnk_04 = data_ov028_02140e8c[func_ov000_0209acd4(this, &mPos)];
-    v2.mUnk_08 = 0x2000;
+    PlaneVector v2;
+    v2.mX = data_ov028_02140e8c[func_ov000_0209acd4(this, &mPos)];
+    v2.mY = 0x2000;
     GetObjectBySlot(gCurrentSlot)->KnockBackOrNudgeLight(&v2);
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
 }
@@ -487,7 +487,7 @@ BOOL KoopaJr::TryFinishRotation(s32 a) {
             mRotating = 0;
             return TRUE;
         }
-        s32 v2 = MUL_FIXED12_ROUNDED(mRotation.mUnk_06, 0x800);
+        s32 v2 = MUL_FIXED12_ROUNDED(mRotation.mAngleY, 0x800);
         mColliderOffsetX = MUL_FIXED12_ROUNDED(v2, mScale.y);
         mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
         mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
@@ -578,11 +578,11 @@ void KoopaJr::StartRunSoundAtFrame() {
 
 void KoopaJr::RefreshAimRotation() {
     SlotPlayer *v1 = FindNearestSlotObject(0, 0);
-    UnkStruct_02039208 *q2 = &v1->mPos;
-    UnkStruct_02039208 v2(*q2);
-    UnkStruct_02039208 *q3 = &v1->mCenterOffset;
-    UnkStruct_02039208 v3(*q3);
-    UnkStruct_02039208 v5 = ComputeVectorDifference(&mPos, (Vec3 *) &ComputeVectorSum(&v2, &v3).x);
+    Vector *q2 = &v1->mPos;
+    Vector v2(*q2);
+    Vector *q3 = &v1->mCenterOffset;
+    Vector v3(*q3);
+    Vector v5 = ComputeVectorDifference(&mPos, (Vec3 *) &ComputeVectorSum(&v2, &v3).x);
     v5.y = mPos.y - v2.y;
     v5.z = 0;
     if (mFacing == func_ov000_0209acd4(this, &mPos)) {
@@ -769,7 +769,7 @@ BOOL KoopaJr::AdvanceIntro() {
         } else if (mIntroStep == 1) {
             if (mUnk_3f4.mUnk_90.func_0201fe34() != 0) {
                 mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
-                mCollider.mUnk_14.mUnk_12 = mCollider.mUnk_14.mUnk_12 | 0x80;
+                mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask | 0x80;
                 mCollider.mUnk_14.mUnk_14 = mCollider.mUnk_14.mUnk_14 | 2;
                 SetCurrentFunc(&data_ov028_021415b0);
                 func_ov010_0211f2ec(v2);
@@ -1342,7 +1342,7 @@ BOOL KoopaJr::AdvanceGuardEnd() {
         mGuardRepeatFrame = mUnk_3f4.mUnk_90.func_0201fe88() - 0x5000;
         StartSoundId(0x3b, &mPos);
     } else if (mCurrentFuncStep == -1) {
-        s32 v7 = MUL_FIXED12_ROUNDED(mRotation.mUnk_06, 0x800);
+        s32 v7 = MUL_FIXED12_ROUNDED(mRotation.mAngleY, 0x800);
         mColliderOffsetX = MUL_FIXED12_ROUNDED(v7, mScale.y);
         mColliderOffsetY = MUL_FIXED12_ROUNDED(mScale.y, 0xd000);
         mColliderHalfWidth = MUL_FIXED12_ROUNDED(mScale.x, 0xb600);
@@ -1442,7 +1442,7 @@ BOOL KoopaJr::AdvanceStunned() {
         mUnk_3f4.StartAnimation(9, 0, 0x800, 0);
         mOscillationFrames = 0;
     } else if (mCurrentFuncStep == -1) {
-        mRotation.mUnk_04 = 0;
+        mRotation.mAngleX = 0;
     } else {
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -1452,12 +1452,12 @@ BOOL KoopaJr::AdvanceStunned() {
         }
         if (mStunTimer < 0x40) {
             mOscillationFrames = mOscillationFrames + 1;
-            mRotation.mUnk_04 = mRotation.mUnk_04 + data_ov028_02140df4[(mOscillationFrames >> 2) & 1];
+            mRotation.mAngleX = mRotation.mAngleX + data_ov028_02140df4[(mOscillationFrames >> 2) & 1];
         }
         StartSoundIdUnlessRunning(0x38, &mPos);
         if (mStunTimer == 0) {
             mCollider.mUnk_14.mUnk_14 = mCollider.mUnk_14.mUnk_14 | 0x400;
-            s32 v1 = MUL_FIXED12_ROUNDED(mRotation.mUnk_06, 0x800);
+            s32 v1 = MUL_FIXED12_ROUNDED(mRotation.mAngleY, 0x800);
             mColliderOffsetX = MUL_FIXED12_ROUNDED(v1, mScale.y);
             mColliderOffsetY = MUL_FIXED12_ROUNDED(mScale.y, 0xd000);
             mColliderHalfWidth = MUL_FIXED12_ROUNDED(mScale.x, 0xb600);
@@ -1499,8 +1499,8 @@ BOOL KoopaJr::AdvanceHurtAfterStomp() {
                 SlotPlayer *v1 = GetObjectBySlot(mStomperSlot);
                 v1->EnterDefaultAction();
                 v1->TryJumpWithSpeed(v1->mPowerRecord->mUnk_20 + 0x580, 0, 1, 1, 0);
-                UnkStruct_02039208 *q = &v1->mPos;
-                UnkStruct_02039208 v8(*q);
+                Vector *q = &v1->mPos;
+                Vector v8(*q);
                 s32 v2 = MUL_FIXED12_ROUNDED(mScale.y, 0xea00);
                 s32 v3 = v8.x;
                 s32 v4 = mStomperSpeed >> 2;
@@ -1526,15 +1526,15 @@ BOOL KoopaJr::AdvanceHurtAfterStomp() {
             }
             if (mHurtTimer < v6) {
                 mOscillationFrames = mOscillationFrames + 1;
-                mRotation.mUnk_04 = mRotation.mUnk_04 + data_ov028_02140df4[(mOscillationFrames >> 2) & 1];
+                mRotation.mAngleX = mRotation.mAngleX + data_ov028_02140df4[(mOscillationFrames >> 2) & 1];
                 LowerAnimationSpeed(0x40);
             }
         } else {
             if (mDamage >= 0x90) {
-                mRotation.mUnk_04 = 0;
+                mRotation.mAngleX = 0;
                 SetCurrentFunc(&data_ov028_02141580);
             } else {
-                mRotation.mUnk_04 = 0;
+                mRotation.mAngleX = 0;
                 mCollider.mUnk_14.mUnk_14 = mCollider.mUnk_14.mUnk_14 | 0x400;
                 mCollider.AddToColliderList();
                 SetCurrentFunc(&data_ov028_02141598);
@@ -1617,7 +1617,7 @@ BOOL KoopaJr::AdvanceDefeatGroundContacts() {
                     mEndStep = 3;
                     SetAttackRaised(1);
                     mHoldTimer = 0xb4;
-                    mUnk_4a0.mUnk_08 = 0xe000;
+                    mUnk_4a0.mY = 0xe000;
                 }
                 StartSoundId(0x37, &mPos);
                 CreateEmitterAt(0x51, &mPos);
@@ -1631,9 +1631,9 @@ BOOL KoopaJr::AdvanceDefeatGroundContacts() {
             }
         } else {
             if (mFacing == 0) {
-                mRotation.mUnk_04 = mRotation.mUnk_04 + 0x1000;
+                mRotation.mAngleX = mRotation.mAngleX + 0x1000;
             } else {
-                mRotation.mUnk_04 = mRotation.mUnk_04 - 0x1000;
+                mRotation.mAngleX = mRotation.mAngleX - 0x1000;
             }
             if (mHoldTimer != 0) {
                 mHoldTimer = mHoldTimer - 1;
@@ -1648,7 +1648,7 @@ BOOL KoopaJr::AdvanceDefeatGroundContacts() {
             SetCurrentFunc(&data_ov028_02141560);
         }
         if (mEndStep != 3) {
-            mRotation.mUnk_04 = mSpinAngle;
+            mRotation.mAngleX = mSpinAngle;
         }
         mUnk_3f4.mUnk_90.func_0201feb8();
     }
@@ -1678,7 +1678,7 @@ BOOL KoopaJr::AdvanceUntilPlayerSignal() {
 
 BOOL KoopaJr::AdvanceAnimationAfterSignal() {
     {
-        UnkStruct_02039208 v1 = mAimNodePos;
+        Vector v1 = mAimNodePos;
         func_0202004c(&v1);
     }
     if (mCurrentFuncStep == 0) {
@@ -1705,7 +1705,7 @@ BOOL KoopaJr::AdvanceAnimationAfterSignal() {
             }
             if (mUnk_3f4.mUnk_90.func_0201fe34() != 0) {
                 BOOL v2 = 0;
-                if (mRotation.mUnk_06 != data_ov000_020c4ec8[0]) {
+                if (mRotation.mAngleY != data_ov000_020c4ec8[0]) {
                     v2 = 1;
                 }
                 if (v2 == 0) {
@@ -1722,7 +1722,7 @@ BOOL KoopaJr::AdvanceAnimationAfterSignal() {
 
 BOOL KoopaJr::AdvanceRotateToFaceRight() {
     {
-        UnkStruct_02039208 v1 = mAimNodePos;
+        Vector v1 = mAimNodePos;
         func_0202004c(&v1);
     }
     if (mCurrentFuncStep == 0) {
@@ -1746,7 +1746,7 @@ BOOL KoopaJr::AdvanceRotateToFaceRight() {
 
 BOOL KoopaJr::AdvanceExitJumpStart() {
     {
-        UnkStruct_02039208 v1 = mAimNodePos;
+        Vector v1 = mAimNodePos;
         func_0202004c(&v1);
     }
     if (mCurrentFuncStep == 0) {
@@ -1768,9 +1768,9 @@ BOOL KoopaJr::AdvanceExitJumpStart() {
 }
 
 BOOL KoopaJr::AdvanceJumpOutOfView() {
-    Unk0200ace4 v2;
+    BoundsRect v2;
     {
-        UnkStruct_02039208 v1 = mAimNodePos;
+        Vector v1 = mAimNodePos;
         func_0202004c(&v1);
     }
     func_0202002c(1);
@@ -1790,9 +1790,9 @@ BOOL KoopaJr::AdvanceJumpOutOfView() {
         }
         AdvancePositionByAngle();
         v2.mUnk_00 = 0;
-        v2.mUnk_04 = mBoundsOffset.mUnk_08 << 12;
+        v2.mUnk_04 = mBoundsOffset.mY << 12;
         v2.mUnk_08 = 0x10000;
-        v2.mUnk_0c = mViewBoundsSize.mUnk_08 << 11;
+        v2.mUnk_0c = mViewBoundsSize.mY << 11;
         if (func_0200ae9c(&mPos, &v2, gCurrentSlot) != 0) {
             mVisible = 0;
             SetCurrentFunc(&data_ov028_02141548);
@@ -1846,11 +1846,11 @@ BOOL KoopaJr::AdvanceRunOffAndEnd() {
         } else {
             AdvanceVelocityY();
             AdvancePositionByAngle();
-            Unk0200ace4 v1;
+            BoundsRect v1;
             v1.mUnk_00 = 0;
-            v1.mUnk_04 = mBoundsOffset.mUnk_08 << 12;
+            v1.mUnk_04 = mBoundsOffset.mY << 12;
             v1.mUnk_08 = 0x10000;
-            v1.mUnk_0c = mViewBoundsSize.mUnk_08 << 11;
+            v1.mUnk_0c = mViewBoundsSize.mY << 11;
             if (func_0200ae9c(&mPos, &v1, gCurrentSlot) != 0) {
                 mVisible = 0;
                 RequestEnd();
@@ -1862,7 +1862,7 @@ BOOL KoopaJr::AdvanceRunOffAndEnd() {
 }
 
 BOOL KoopaJr::AdvanceDefeatedFlightState() {
-    mRotation.mUnk_04 = mRotation.mUnk_04 + 0x300;
+    mRotation.mAngleX = mRotation.mAngleX + 0x300;
     AdvanceVelocityY();
     AdvancePosByVelocity();
     mUnk_3f4.mUnk_90.func_0201feb8();
@@ -1924,13 +1924,13 @@ s32 KoopaJr::TryInitOnCreate() {
     mScripted = (v1 >> 24) & 0xf;
     mRunSpeedKind = (v1 >> 8) & 0xf;
     mFacing = func_ov000_0209acd4(this, &mPos);
-    mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
     mUnk_58c = data_ov028_02140e84[mKind];
     mDefaultVisibilityFrame = data_ov028_02140f38[mKind];
     *mKoopaJrNsbva.mUnk_14 = mDefaultVisibilityFrame;
     mUnk_1d0.SetBoundsFromObject(this, &data_ov028_02140ef0, 0, &data_ov028_02140efc, 0);
     mCollider.SetupCollider(this, &data_ov028_02140f68, 0);
-    s32 v2 = MUL_FIXED12_ROUNDED(mRotation.mUnk_06, 0x800);
+    s32 v2 = MUL_FIXED12_ROUNDED(mRotation.mAngleY, 0x800);
     mColliderOffsetX = MUL_FIXED12_ROUNDED(v2, mScale.x);
     mColliderOffsetY = MUL_FIXED12_ROUNDED(mScale.y, 0xd000);
     mColliderHalfWidth = MUL_FIXED12_ROUNDED(mScale.x, 0xb600);
@@ -1940,16 +1940,16 @@ s32 KoopaJr::TryInitOnCreate() {
     mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
     mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
     mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
-    mEndBoundsSize.mUnk_04 = 0x20;
-    mEndBoundsSize.mUnk_08 = 0x20;
-    mBoundsOffset.mUnk_04 = 0;
-    mBoundsOffset.mUnk_08 = 0x20;
-    mViewBoundsSize.mUnk_04 = 0x40;
-    mViewBoundsSize.mUnk_08 = 0x40;
-    mUnk_4a0.mUnk_04 = 0;
-    mUnk_4a0.mUnk_08 = 0x12000;
-    mUnk_4ac.mUnk_04 = 0;
-    mUnk_4ac.mUnk_08 = -0x1000;
+    mEndBoundsSize.mX = 0x20;
+    mEndBoundsSize.mY = 0x20;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0x20;
+    mViewBoundsSize.mX = 0x40;
+    mViewBoundsSize.mY = 0x40;
+    mUnk_4a0.mX = 0;
+    mUnk_4a0.mY = 0x12000;
+    mUnk_4ac.mX = 0;
+    mUnk_4ac.mY = -0x1000;
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x10000;
     mCenterOffset.z = 0;
@@ -1983,7 +1983,7 @@ s32 KoopaJr::TryInitOnCreate() {
     mFirstBoundsObjectId = 0;
     mSecondBoundsObjectId = 0;
     if (mScripted == 0) {
-        mCollider.mUnk_14.mUnk_12 = mCollider.mUnk_14.mUnk_12 & ~0x80;
+        mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask & ~0x80;
         mCollider.mUnk_14.mUnk_14 = mCollider.mUnk_14.mUnk_14 & ~2;
         SetCurrentFunc(&data_ov028_02141518);
     } else {
@@ -2067,7 +2067,7 @@ BOOL KoopaJr::AdvanceNormalState() {
 }
 
 void KoopaJr::RefreshNodePositionsAfterDraw() {
-    UnkStruct_02039208 v1;
+    Vector v1;
     if (mFacing != 0) {
         mUnk_3f4.TryGetNodePosition(3, &v1);
     } else {
@@ -2085,10 +2085,10 @@ void KoopaJr::RefreshNodePositionsAfterDraw() {
         s16 v4[2];
         v4[0] = 0;
         v4[1] = -0x16;
-        UnkStruct_020391e8 v3;
-        v3.mUnk_04 = 0x1000;
-        v3.mUnk_08 = 0x1000;
-        mThrowEntryTable.func_0200b3f4(mThrowNodePos.x, mThrowNodePos.y, mFacing, 0, 3, &v3, mRotation.mUnk_04, v4, 0);
+        PlaneVector v3;
+        v3.mX = 0x1000;
+        v3.mY = 0x1000;
+        mThrowEntryTable.func_0200b3f4(mThrowNodePos.x, mThrowNodePos.y, mFacing, 0, 3, &v3, mRotation.mAngleX, v4, 0);
     }
     mThrowNodePos.x = v1.x;
     mThrowNodePos.y = v1.y;
@@ -2101,7 +2101,7 @@ s32 KoopaJr::Release() {
     return TRUE;
 }
 
-Process *UnkStruct_02039208::CreateKoopaJrObject() {
+Process *Vector::CreateKoopaJrObject() {
     return CreateWithStartValues(0x71, 0x1000000, this, 0, 0, 0);
 }
 

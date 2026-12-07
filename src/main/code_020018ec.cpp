@@ -24,7 +24,7 @@ u8 data_020019c0[0x1640] = {0};
 #pragma section ZERO_TEXT end
 #pragma explicit_zero_data reset
 
-UnkStruct_02039208::UnkStruct_02039208() {}
+Vector::Vector() {}
 
 UnkStruct_02003070::UnkStruct_02003070() {}
 

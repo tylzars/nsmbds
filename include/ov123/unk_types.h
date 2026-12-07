@@ -65,7 +65,7 @@ public:
     BOOL SetCurrentFunc(Unk0218c7c0Fn *a);
 
     /* 4bc */ Unk0218c7c0Fn *mCurrentFuncEntry;
-    /* 4c0 */ UnkStruct_02039208 mJointPos;
+    /* 4c0 */ Vector mJointPos;
     /* 4d0 */ s32 mChildHomeX[4];
     /* 4e0 */ u8 pad_4e0[8];
     /* 4e8 */ s32 mChildHomeY[4];
@@ -102,7 +102,7 @@ public:
     UnkStruct_0218f678() {}
     virtual ~UnkStruct_0218f678() {}
 
-    /* 3f4 */ UnkStruct_020391e8 mUnk_3f4;
+    /* 3f4 */ PlaneVector mUnk_3f4;
     /* 400 */ s32 mHomeY;
     /* 404 */ u8 pad_404;
     /* 405 */ s8 mUnk_405;
@@ -143,8 +143,8 @@ public:
 
     /* 420 */ Unk020abcfc mUnk_420;
     /* 48c */ Unk020ab18cA mUnk_48c;
-    /* 4a8 */ UnkStruct_02039208 mUnk_4a8;
-    /* 4b8 */ UnkStruct_02039208 mHomePos;
+    /* 4a8 */ Vector mUnk_4a8;
+    /* 4b8 */ Vector mHomePos;
     /* 4c8 */ Unk0218f564Fn *mCurrentFuncEntry;
     /* 4cc */ s32 mTargetX;
     /* 4d0 */ u8 mUnk_4d0;

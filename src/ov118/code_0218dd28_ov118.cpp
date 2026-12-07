@@ -24,7 +24,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
@@ -32,9 +32,9 @@ void SetVertexCoord(u16 *outCoord, s32 value) {
     *outCoord = value >> 6;
 }
 
-void DrawVertexStrip(u16 *bottomCoord, UnkStruct_02039208 *pos, UnkStruct_020391e8 *controlPoints,
-                     UnkStruct_020391e8 *controlPointsEnd, UnkStruct_020391e8 *curvePoints) {
-    UnkStruct_020391e8 *curveEnd = WriteCurveFromControlPoints(controlPoints, controlPointsEnd, curvePoints, 4, 0x400);
+void DrawVertexStrip(u16 *bottomCoord, Vector *pos, PlaneVector *controlPoints, PlaneVector *controlPointsEnd,
+                     PlaneVector *curvePoints) {
+    PlaneVector *curveEnd = WriteCurveFromControlPoints(controlPoints, controlPointsEnd, curvePoints, 4, 0x400);
     s32 v2 = pos->z;
     s32 v3 = pos->y;
     s32 v4 = pos->x;
@@ -50,8 +50,8 @@ void DrawVertexStrip(u16 *bottomCoord, UnkStruct_02039208 *pos, UnkStruct_020391
     reg_G3_TEXIMAGE_PARAM = 0;
     reg_G3_BEGIN_VTXS = 3;
     reg_G3_COLOR = 0x3ff;
-    u16 v6 = (s16) ((curvePoints->mUnk_04) >> 6);
-    u16 v7 = (s16) ((curvePoints->mUnk_08) >> 6);
+    u16 v6 = (s16) ((curvePoints->mX) >> 6);
+    u16 v7 = (s16) ((curvePoints->mY) >> 6);
     reg_G3_VTX_16 = v6 | (v7 << 16);
     reg_G3_VTX_16 = 0;
     reg_G3_COLOR = 0x210;
@@ -59,8 +59,8 @@ void DrawVertexStrip(u16 *bottomCoord, UnkStruct_02039208 *pos, UnkStruct_020391
     curvePoints++;
     do {
         reg_G3_COLOR = 0x3ff;
-        u16 v8 = (s16) ((curvePoints->mUnk_04) >> 6);
-        u16 v9 = (s16) ((curvePoints->mUnk_08) >> 6);
+        u16 v8 = (s16) ((curvePoints->mX) >> 6);
+        u16 v9 = (s16) ((curvePoints->mY) >> 6);
         reg_G3_VTX_XY = v8 | (v9 << 16);
         reg_G3_COLOR = 0x210;
         curvePoints++;
@@ -123,14 +123,14 @@ void WTurntable::AdvanceState0() {
             } else {
                 mUnk_5cc = v1;
             }
-            UnkStruct_02039208 *v4 = &v3->mPos;
-            UnkStruct_020391f8 *v5 = &(v3)->mRotation;
+            Vector *v4 = &v3->mPos;
+            Rotation *v5 = &(v3)->mRotation;
             mTargetPos.x = v4->x;
             mTargetPos.y = v4->y;
             mTargetPos.z = v4->z;
-            mTargetAngle.mUnk_04 = v5->mUnk_04;
-            mTargetAngle.mUnk_06 = v5->mUnk_06;
-            mTargetAngle.mUnk_08 = v5->mUnk_08;
+            mTargetAngle.mAngleX = v5->mAngleX;
+            mTargetAngle.mAngleY = v5->mAngleY;
+            mTargetAngle.mAngleZ = v5->mAngleZ;
         }
         v2 = TRUE;
     }
@@ -179,13 +179,13 @@ void WTurntable::AdvanceState1And3() {
     }
     if (v2 == 1) {
         mTargetPos.y = mJointPos.y;
-        s16 *v4 = &mNode3Angle.mUnk_08;
-        mNode2Angle.mUnk_08 = mNode2Angle.mUnk_08 + 0x100;
-        mNode3Angle.mUnk_08 -= 0x100;
-        if ((u16) mNode3Angle.mUnk_08 != 0xfc00) {
+        s16 *v4 = &mNode3Angle.mAngleZ;
+        mNode2Angle.mAngleZ = mNode2Angle.mAngleZ + 0x100;
+        mNode3Angle.mAngleZ -= 0x100;
+        if ((u16) mNode3Angle.mAngleZ != 0xfc00) {
             return;
         }
-        mNode3Angle.mUnk_08 += 0x100;
+        mNode3Angle.mAngleZ += 0x100;
         mStepTimer = 2;
         mStep = 2;
         return;
@@ -201,28 +201,28 @@ void WTurntable::AdvanceState1And3() {
         return;
     }
     if (v2 == 10) {
-        mNode2Angle.mUnk_08 = mNode2Angle.mUnk_08 - 0x200;
-        mNode3Angle.mUnk_08 = mNode3Angle.mUnk_08 + 0x200;
-        if ((u16) mNode3Angle.mUnk_08 != 0x100) {
+        mNode2Angle.mAngleZ = mNode2Angle.mAngleZ - 0x200;
+        mNode3Angle.mAngleZ = mNode3Angle.mAngleZ + 0x200;
+        if ((u16) mNode3Angle.mAngleZ != 0x100) {
             return;
         }
-        mNode2Angle.mUnk_08 = -0x4000;
-        mNode3Angle.mUnk_08 = 0;
+        mNode2Angle.mAngleZ = -0x4000;
+        mNode3Angle.mAngleZ = 0;
         StartSoundId(10, &mPos);
         mStep = 30;
         return;
     }
     if (mUnk_5da >= 0) {
-        mTargetAngle.mUnk_06 = mTargetAngle.mUnk_06 + gAnglePerFrameBySide[mFacing];
+        mTargetAngle.mAngleY = mTargetAngle.mAngleY + gAnglePerFrameBySide[mFacing];
     }
-    mRotation.mUnk_06 = mRotation.mUnk_06 + gAnglePerFrameBySide[mFacing];
+    mRotation.mAngleY = mRotation.mAngleY + gAnglePerFrameBySide[mFacing];
     mFlipTimer = mFlipTimer - 1;
     if (mFlipTimer == 0) {
         v1 = 1;
     }
     if (v1 != 0) {
         mFacing = mFacing ^ 1;
-        mRotation.mUnk_06 = gAngleBySide[mFacing];
+        mRotation.mAngleY = gAngleBySide[mFacing];
         if (mUnk_5da >= 0) {
             mUnk_528->mFacing = mUnk_528->mFacing ^ 1;
             mUnk_528->EnterDefaultAction();
@@ -245,8 +245,8 @@ void WTurntable::AdvanceState1And3() {
     mTargetPos.y = mJointPos.y;
     mTargetPos.x = mJointPos.x;
     mTargetPos.z =
-        (s32) ((s64) mUnk_5cc * data_02080304[((u16) mRotation.mUnk_06 >> 4) * 2 + 1] + 0x800 >> 12) + 0x100000;
-    mUnk_528->SetFactorAnglesAndPosition(ComputeSineFactor(0x20000, mRotation.mUnk_06), &mTargetAngle, &mTargetPos);
+        (s32) ((s64) mUnk_5cc * data_02080304[((u16) mRotation.mAngleY >> 4) * 2 + 1] + 0x800 >> 12) + 0x100000;
+    mUnk_528->SetFactorAnglesAndPosition(ComputeSineFactor(0x20000, mRotation.mAngleY), &mTargetAngle, &mTargetPos);
 }
 
 void WTurntable::EnterState2() {
@@ -275,14 +275,14 @@ void WTurntable::AdvanceState2() {
                 } else {
                     mUnk_5cc = -v1;
                 }
-                UnkStruct_02039208 *v5 = &v4->mPos;
-                UnkStruct_020391f8 *v6 = &(v4)->mRotation;
+                Vector *v5 = &v4->mPos;
+                Rotation *v6 = &(v4)->mRotation;
                 mTargetPos.x = v5->x;
                 mTargetPos.y = v5->y;
                 mTargetPos.z = v5->z;
-                mTargetAngle.mUnk_04 = v6->mUnk_04;
-                mTargetAngle.mUnk_06 = v6->mUnk_06;
-                mTargetAngle.mUnk_08 = v6->mUnk_08;
+                mTargetAngle.mAngleX = v6->mAngleX;
+                mTargetAngle.mAngleY = v6->mAngleY;
+                mTargetAngle.mAngleZ = v6->mAngleZ;
                 mUnk_5da = 2;
             }
             v3 = TRUE;
@@ -341,11 +341,11 @@ SlotPlayer *WTurntable::FindKind1Object(s32 *outValue) {
                     *outValue = listEntry->mUnk_28;
                 }
             } else if (outValue != 0) {
-                UnkStruct_020391e8 v3;
-                UnkStruct_02039208 *v5 = &object->mPos;
-                UnkStruct_02039208 v4 = *v5;
-                v3.mUnk_04 = v4.x - mPos.x;
-                v3.mUnk_08 = v4.y - mPos.y;
+                PlaneVector v3;
+                Vector *v5 = &object->mPos;
+                Vector v4 = *v5;
+                v3.mX = v4.x - mPos.x;
+                v3.mY = v4.y - mPos.y;
                 *outValue = v3.ComputeLength();
             }
             return object;
@@ -368,16 +368,16 @@ void ApplyNodeAngles(NNSG3dRS *a) {
     WTurntable *v1 = (WTurntable *) a->mRenderObj->mPtrUser;
     if (a->mC[1] == 2) {
         a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
-        WriteRotationMatrixZ(&data_0208b6e8, v1->mNode2Angle.mUnk_08);
-        func_02044888(&data_0208b6e8, v1->mNode2Angle.mUnk_06);
-        func_020448b4(&data_0208b6e8, v1->mNode2Angle.mUnk_04);
+        WriteRotationMatrixZ(&data_0208b6e8, v1->mNode2Angle.mAngleZ);
+        func_02044888(&data_0208b6e8, v1->mNode2Angle.mAngleY);
+        func_020448b4(&data_0208b6e8, v1->mNode2Angle.mAngleX);
         CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
     }
     if (a->mC[1] == 3) {
         a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
-        WriteRotationMatrixZ(&data_0208b6e8, v1->mNode3Angle.mUnk_08);
-        func_02044888(&data_0208b6e8, v1->mNode3Angle.mUnk_06);
-        func_020448b4(&data_0208b6e8, v1->mNode3Angle.mUnk_04);
+        WriteRotationMatrixZ(&data_0208b6e8, v1->mNode3Angle.mAngleZ);
+        func_02044888(&data_0208b6e8, v1->mNode3Angle.mAngleY);
+        func_020448b4(&data_0208b6e8, v1->mNode3Angle.mAngleX);
         CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
     }
 }
@@ -394,11 +394,11 @@ void WTurntable::ComputeJointPos() {
 }
 
 s32 WTurntable::DrawObject() {
-    UnkStruct_02039208 v1 = mPos;
-    UnkStruct_020391f8 v2 = mRotation;
+    Vector v1 = mPos;
+    Rotation v2 = mRotation;
     func_ov000_020a04c0(&v1, &v2, 1);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    ConcatRotationsYXZ(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
     mWTurntableNsbmd.mUnk_60 = data_0208b6e8;
     mWTurntableNsbmd.DrawWithScale(&mScale);
     ComputeJointPos();
@@ -411,27 +411,27 @@ s32 WTurntable::TryInitOnCreate() {
     }
     SetNodeCallback(ApplyNodeAngles);
     SetCallbackUser(this);
-    mNode2Angle.mUnk_04 = 0;
-    mNode2Angle.mUnk_06 = 0;
-    mNode2Angle.mUnk_08 = -0x4000;
-    mNode3Angle.mUnk_04 = 0;
-    mNode3Angle.mUnk_06 = 0;
-    mNode3Angle.mUnk_08 = 0;
+    mNode2Angle.mAngleX = 0;
+    mNode2Angle.mAngleY = 0;
+    mNode2Angle.mAngleZ = -0x4000;
+    mNode3Angle.mAngleX = 0;
+    mNode3Angle.mAngleY = 0;
+    mNode3Angle.mAngleZ = 0;
     mPos.z = 0xc0000;
     Unk0218ff00A v1 = *(Unk0218ff00A *) &mUnk_08;
     mUnk_5d4 = 1;
     SetState(0);
     mPos.x = mPos.x + 0x8000;
     mFacing = (u8) v1.mUnk_14 & 1;
-    mRotation.mUnk_06 = gAngleBySide[mFacing];
-    mRotation.mUnk_08 = 0;
+    mRotation.mAngleY = gAngleBySide[mFacing];
+    mRotation.mAngleZ = 0;
     mUnk_484.SetupFromArgs(this, 0, 0x1000, 0, 0x8000, -0x8000, 0, 0, &mScale);
     mUnk_484.AddToList();
     mPendingReactions = 1;
-    mEndBoundsSize.mUnk_04 = 0x200;
-    mEndBoundsSize.mUnk_08 = 0x200;
-    mViewBoundsSize.mUnk_04 = 0x200;
-    mViewBoundsSize.mUnk_08 = 0x200;
+    mEndBoundsSize.mX = 0x200;
+    mEndBoundsSize.mY = 0x200;
+    mViewBoundsSize.mX = 0x200;
+    mViewBoundsSize.mY = 0x200;
     return TRUE;
 }
 

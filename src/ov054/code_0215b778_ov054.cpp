@@ -75,7 +75,7 @@ extern "C" const u8 data_ov054_0216c16c[8] = {4, 5, 3, 6, 7, 0, 0, 0};
 extern "C" const Unk0216c014 data_ov054_0216c174 = {0xc0000000, 0, -65536};
 extern "C" const Unk0216c014 data_ov054_0216c180 = {0xc0000000, 0, 0x20000};
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 static inline u32 func_ov054_0215c490_inline(u32 v5) {
     return v5 & 0x7fff;
@@ -169,7 +169,7 @@ BOOL UnkStruct_0216e058::func_ov054_0215cdd8(s32 a) {
 }
 
 BOOL UnkStruct_0216e058::func_ov054_0215ccfc(s32 a) {
-    UnkStruct_02039208 *v1 = &mUnk_620;
+    Vector *v1 = &mUnk_620;
     if (mCurrentFuncStep == 0) {
         mVelocity.x = 0;
         mVelocity.y = 0x2000;
@@ -227,7 +227,7 @@ BOOL UnkStruct_0216e058::func_ov054_0215cbd0() {
 
 BOOL UnkStruct_0216e058::func_ov054_0215cb1c(s32 a) {
     if (mUnk_644 == 2) {
-        gTileMapView->MarkTileChanged(mUnk_630.mUnk_04, mUnk_630.mUnk_08);
+        gTileMapView->MarkTileChanged(mUnk_630.mX, mUnk_630.mY);
     }
     if (func_ov054_0215c934(a) == 0) {
         return 0;
@@ -252,7 +252,7 @@ BOOL UnkStruct_0216e058::func_ov054_0215c934(s32 a) {
     } else if (a == 0xc0000 && mUnk_654.func_01fff93c(0) != 0) {
         a = 0x80000;
     }
-    UnkStruct_02039208 v1;
+    Vector v1;
     if (a == 0x80000) {
         v1.func_ov010_02105640_inline(mPos.x, mPos.y + 0x3000, mPos.z);
     } else {
@@ -301,9 +301,9 @@ s32 UnkStruct_0216e058::func_ov054_0215c824() {
 }
 
 s32 UnkStruct_0216e058::TryInitOnCreate() {
-    mUnk_630.mUnk_04 = mPos.x >> 12;
-    mUnk_630.mUnk_08 = -(mPos.y >> 12);
-    if (gTileMapView->IsTileChanged(mUnk_630.mUnk_04, mUnk_630.mUnk_08) != 0) {
+    mUnk_630.mX = mPos.x >> 12;
+    mUnk_630.mY = -(mPos.y >> 12);
+    if (gTileMapView->IsTileChanged(mUnk_630.mX, mUnk_630.mY) != 0) {
         return 0;
     }
     if (func_v13(0x80, data_0208b720) == 0) {
@@ -351,12 +351,12 @@ s32 UnkStruct_0216e058::TryInitOnCreate() {
     } else if (v2 == 2) {
         mUnk_650 = 0x199;
     }
-    mEndBoundsSize.mUnk_04 = 0x100;
-    mEndBoundsSize.mUnk_08 = 0x60;
-    mBoundsOffset.mUnk_04 = 0;
-    mBoundsOffset.mUnk_08 = 0x10;
-    mViewBoundsSize.mUnk_04 = 0;
-    mViewBoundsSize.mUnk_08 = 0;
+    mEndBoundsSize.mX = 0x100;
+    mEndBoundsSize.mY = 0x60;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0x10;
+    mViewBoundsSize.mX = 0;
+    mViewBoundsSize.mY = 0;
     mUnk_648 = 0;
     mUnk_605 = 0;
     mUnk_647 = -1;
@@ -444,18 +444,18 @@ void func_ov054_0215c184(UnkStruct_0216e058 *a, SlotPlayer *b) {
             }
             a->mUnk_647 = 0x18;
             a->mUnk_605 = 1;
-            UnkStruct_020391e8 v3;
+            PlaneVector v3;
             if (a->mUnk_61c > 0) {
-                v3 = UnkStruct_020391e8(-0x800, 0);
+                v3 = PlaneVector(-0x800, 0);
             } else if (a->mUnk_61c < 0) {
-                v3 = UnkStruct_020391e8(0x800, 0);
+                v3 = PlaneVector(0x800, 0);
             } else if (func_ov000_0209acd4(a, &a->mPos) != 0) {
-                v3 = UnkStruct_020391e8(-0x800, 0);
+                v3 = PlaneVector(-0x800, 0);
             } else {
-                v3 = UnkStruct_020391e8(0x800, 0);
+                v3 = PlaneVector(0x800, 0);
             }
-            b->mMoveSpeed = v3.mUnk_04;
-            b->mTargetSpeed = v3.mUnk_04;
+            b->mMoveSpeed = v3.mX;
+            b->mTargetSpeed = v3.mX;
             return;
         }
         case 0x36:
@@ -466,7 +466,7 @@ void func_ov054_0215c184(UnkStruct_0216e058 *a, SlotPlayer *b) {
             a->func_ov054_0215cb1c(0xc0000);
             return;
         case 0x1f: {
-            UnkStruct_02039208 *v4 = &b->mPos;
+            Vector *v4 = &b->mPos;
             b->mPos.func_ov010_02105640_inline(v4->x, a->mPos.y + 0x8000, v4->z);
             return;
         }
@@ -599,7 +599,7 @@ BOOL UnkStruct_0216e058::func_ov054_0215bca4() {
     if (mPos.x < -0x18000) {
         return 1;
     }
-    UnkStruct_02039208 v1(GetObjectBySlot(gCurrentSlot)->mPos);
+    Vector v1(GetObjectBySlot(gCurrentSlot)->mPos);
     s32 v2 = v1.x;
     s32 v3 = v1.y;
     s32 v4 = mPos.x - v2;
@@ -630,7 +630,7 @@ BOOL UnkStruct_0216e058::func_ov054_0215bca4() {
 }
 
 BOOL UnkStruct_0216e058::func_ov054_0215bc40() {
-    UnkStruct_02039208 v1(GetObjectBySlot(gCurrentSlot)->mPos);
+    Vector v1(GetObjectBySlot(gCurrentSlot)->mPos);
     s32 v2 = mPos.x - v1.x;
     if (v2 < 0) {
         v2 = -v2;
@@ -646,7 +646,7 @@ BOOL UnkStruct_0216e058::func_ov054_0215bc40() {
 }
 
 BOOL UnkStruct_0216e058::func_ov054_0215bbdc() {
-    UnkStruct_02039208 v1(GetObjectBySlot(gCurrentSlot)->mPos);
+    Vector v1(GetObjectBySlot(gCurrentSlot)->mPos);
     s32 v2 = mPos.x - v1.x;
     if (v2 < 0) {
         v2 = -v2;
@@ -662,15 +662,15 @@ BOOL UnkStruct_0216e058::func_ov054_0215bbdc() {
 }
 
 s32 UnkStruct_0216e058::DrawObject() {
-    UnkStruct_02039208 v1;
-    UnkStruct_020391f8 v2;
+    Vector v1;
+    Rotation v2;
     func_ov000_020a04c0(&mPos, &mRotation, 1);
     v1.x = mPos.x;
     v1.y = mPos.y;
     v1.z = mPos.z;
-    v2.mUnk_04 = mRotation.mUnk_04;
-    v2.mUnk_06 = mRotation.mUnk_06;
-    v2.mUnk_08 = mRotation.mUnk_08;
+    v2.mAngleX = mRotation.mAngleX;
+    v2.mAngleY = mRotation.mAngleY;
+    v2.mAngleZ = mRotation.mAngleZ;
     UnkStruct_02019948 *v3;
     Unk0216e058Fn v4 = func_ov054_0215b778_inline11();
     BOOL v5 = mCurrentFunc == v4;
@@ -692,7 +692,7 @@ s32 UnkStruct_0216e058::DrawObject() {
         }
     }
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    ConcatRotationsYXZ(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
     func_0205a2d8(v3->mUnk_58, 1, 0x80);
     func_0205a2d8(v3->mUnk_58, 1, 0x400);
     v3->mUnk_60 = data_0208b6e8;

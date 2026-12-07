@@ -2,8 +2,8 @@
 
 #include "types.h"
 
-class UnkStruct_020391e8;
-class UnkStruct_02039208;
+class PlaneVector;
+class Vector;
 
 struct Unk02044280 {
     Unk02044280 ComputeDifference(Unk02044280 *c);

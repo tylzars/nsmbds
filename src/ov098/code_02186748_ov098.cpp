@@ -23,7 +23,7 @@ static inline s8 *func_ov098_0218748c_inline(s16 i) {
     return &data_ov000_020c4ec4[i];
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Process *func_ov098_021879e0(void) {
     return new UnkStruct_02189604();
@@ -136,7 +136,7 @@ BOOL UnkStruct_02189604::AdvanceCurrentFuncOrDefault() {
 }
 
 void UnkStruct_02189604::CreateContentAndSetPointValue() {
-    UnkStruct_02039208 createPos(mPos.x, mPos.y, 0);
+    Vector createPos(mPos.x, mPos.y, 0);
     s32 strikeCode = mStrikeKind == 1 ? 2 : 3;
     u32 contentFlags = 0x20000000;
     if (mContentKind == 0) {
@@ -144,9 +144,9 @@ void UnkStruct_02189604::CreateContentAndSetPointValue() {
     }
     mContentObjectId =
         func_ov000_0209e49c(&createPos, mContentKind, mStrikerSlot, contentFlags | (strikeCode << 18), 0, 0)->mUnk_004;
-    SetPointValue(mStartPos.mUnk_04, mStartPos.mUnk_08, 1);
+    SetPointValue(mStartPos.mX, mStartPos.mY, 1);
     if (mContentKind == 3) {
-        gTileMapView->MarkTileChanged(mTilePos.mUnk_04, mTilePos.mUnk_08);
+        gTileMapView->MarkTileChanged(mTilePos.mX, mTilePos.mY);
     }
 }
 
@@ -184,7 +184,7 @@ void UnkStruct_02189604::UpdateContentOffsetAndPos() {
 
 void UnkStruct_02189604::KnockBackSlot(s32 slot) {
     SlotPlayer *slotObject = GetObjectBySlot(slot);
-    UnkStruct_020391e8 knockVector(
+    PlaneVector knockVector(
         *func_ov098_0218748c_inline((vu8) ((slotObject->mPos.x - mPos.x & 0x80000000) >> 31)) * 0xc00, 0x3000);
     slotObject->TryKnockBackHeavy(&knockVector, 0);
 }
@@ -386,11 +386,11 @@ s32 UnkStruct_02189604::TryCreateModelsOrLocateTex() {
 }
 
 s32 UnkStruct_02189604::TryInitOnCreate() {
-    mTilePos.mUnk_04 = mPos.x >> 12;
-    mTilePos.mUnk_08 = -(mPos.y >> 12);
-    mStartPos.mUnk_04 = mPos.x;
-    mStartPos.mUnk_08 = mPos.y;
-    if (gTileMapView->IsTileChanged(mTilePos.mUnk_04, mTilePos.mUnk_08) != 0) {
+    mTilePos.mX = mPos.x >> 12;
+    mTilePos.mY = -(mPos.y >> 12);
+    mStartPos.mX = mPos.x;
+    mStartPos.mY = mPos.y;
+    if (gTileMapView->IsTileChanged(mTilePos.mX, mTilePos.mY) != 0) {
         return FALSE;
     }
     if (func_v13(0x40, data_0208b720) == 0) {
@@ -404,7 +404,7 @@ s32 UnkStruct_02189604::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     u32 param = mUnk_08;
-    if (GetPointValue(mStartPos.mUnk_04, mStartPos.mUnk_08) != 0) {
+    if (GetPointValue(mStartPos.mX, mStartPos.mY) != 0) {
         mContentKind = 0;
     } else {
         mContentKind = param & 0x1f;
@@ -419,7 +419,7 @@ s32 UnkStruct_02189604::TryInitOnCreate() {
         stretchedCount = 0;
     }
     mPos.y += 0x80000;
-    UnkStruct_02039208 stripPos(mPos.x, mPos.y + 0x8000, mPos.z);
+    Vector stripPos(mPos.x, mPos.y + 0x8000, mPos.z);
     ((UnkStruct_020cc2e0B *) &mStrip)->InitAtPosition(&stripPos, 1);
     if (stretchedCount != 0) {
         mStripScale = 0x4800;
@@ -429,11 +429,11 @@ s32 UnkStruct_02189604::TryInitOnCreate() {
     }
     mUnk_a78 = mStripScale;
     mStrip.mUnk_480 = mStripScale;
-    UnkStruct_020391e8 endPoint;
+    PlaneVector endPoint;
     u16 endAngle;
-    ((UnkStruct_020cc2e0B *) &mStrip)->GetPointPastEndAndAngle(&endPoint.mUnk_04, &endPoint.mUnk_08, &endAngle, 0x1000);
-    mPos.x = endPoint.mUnk_04;
-    mPos.y = endPoint.mUnk_08;
+    ((UnkStruct_020cc2e0B *) &mStrip)->GetPointPastEndAndAngle(&endPoint.mX, &endPoint.mY, &endAngle, 0x1000);
+    mPos.x = endPoint.mX;
+    mPos.y = endPoint.mY;
     mBoundsScale.x = mScale.x;
     mBoundsScale.y = mScale.y;
     mBoundsScale.z = mScale.z;
@@ -452,12 +452,12 @@ s32 UnkStruct_02189604::TryInitOnCreate() {
     mUnk_a88 = 0;
     mStrikeKind = 0;
     mChainCount = 1;
-    mEndBoundsSize.mUnk_04 = 0xc0;
-    mEndBoundsSize.mUnk_08 = 0x100;
-    mBoundsOffset.mUnk_04 = 0;
-    mBoundsOffset.mUnk_08 = 0;
-    mViewBoundsSize.mUnk_04 = 0;
-    mViewBoundsSize.mUnk_08 = 0;
+    mEndBoundsSize.mX = 0xc0;
+    mEndBoundsSize.mY = 0x100;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0;
+    mViewBoundsSize.mX = 0;
+    mViewBoundsSize.mY = 0;
     if ((*data_ov000_020ca2ac & 2) != 0) {
         mIsUsed = 1;
     }
@@ -470,11 +470,11 @@ BOOL UnkStruct_02189604::AdvanceNormalState() {
         mUnk_a7c = mUnk_a7c - 1;
     }
     ((UnkStruct_020cc2e0B *) &mStrip)->Update();
-    UnkStruct_020391e8 endPoint;
+    PlaneVector endPoint;
     u16 endAngle;
-    ((UnkStruct_020cc2e0B *) &mStrip)->GetPointPastEndAndAngle(&endPoint.mUnk_04, &endPoint.mUnk_08, &endAngle, 0x1000);
-    mPos.x = endPoint.mUnk_04;
-    mPos.y = endPoint.mUnk_08;
+    ((UnkStruct_020cc2e0B *) &mStrip)->GetPointPastEndAndAngle(&endPoint.mX, &endPoint.mY, &endAngle, 0x1000);
+    mPos.x = endPoint.mX;
+    mPos.y = endPoint.mY;
     AdvanceCurrentFuncOrDefault();
     UpdateStripScaleState();
     UpdateStripScaleThenEnd();
@@ -503,17 +503,17 @@ BOOL UnkStruct_02189604::AdvanceNormalState() {
 s32 UnkStruct_02189604::DrawObject() {
     ((UnkStruct_020cc2e0B *) &mStrip)->Draw();
     if (mIsHidden == 0) {
-        UnkStruct_02039208 drawPos = mPos;
-        UnkStruct_020391f8 drawAngles = mRotation;
+        Vector drawPos = mPos;
+        Rotation drawAngles = mRotation;
         if (mIsUsed == 0) {
-            drawPos.y += 0x8000 - (data_02080304[(((u16) mRotation.mUnk_04 >> 4) << 1) + 1] << 3);
+            drawPos.y += 0x8000 - (data_02080304[(((u16) mRotation.mAngleX >> 4) << 1) + 1] << 3);
             func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-            ConcatRotationsYXZ(&data_0208b6e8, drawAngles.mUnk_04, drawAngles.mUnk_06, drawAngles.mUnk_08);
+            ConcatRotationsYXZ(&data_0208b6e8, drawAngles.mAngleX, drawAngles.mAngleY, drawAngles.mAngleZ);
             mUnk_3f4.mUnk_60 = data_0208b6e8;
             mUnk_3f4.DrawWithScale(&mScale);
         } else {
             func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-            ConcatRotationsYXZ(&data_0208b6e8, drawAngles.mUnk_04, drawAngles.mUnk_06, drawAngles.mUnk_08);
+            ConcatRotationsYXZ(&data_0208b6e8, drawAngles.mAngleX, drawAngles.mAngleY, drawAngles.mAngleZ);
             mIHatenaBlockNsbmd.mUnk_60 = data_0208b6e8;
             mIHatenaBlockNsbmd.DrawWithScale(&mScale);
         }

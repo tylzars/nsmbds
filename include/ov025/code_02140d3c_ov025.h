@@ -40,6 +40,6 @@ extern const u8 data_ov025_0214152c[];
 extern const s8 data_ov025_02141530[];
 extern const s8 data_ov025_02141534[];
 extern const s32 data_ov025_02141538[];
-extern const Unk020a47a0 data_ov025_02141550;
+extern const ColliderParams data_ov025_02141550;
 
 Process *func_ov025_0214139c(void);

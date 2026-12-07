@@ -62,14 +62,13 @@ s32 UnkStruct_02188844::TryInitOnCreate() {
     const Unk021885b0 *v3 = gPointTables[v2];
     mUnk_a28 = data_ov097_021887f0[v2];
     for (i = 0; i < 12; i++) {
-        mPoints[i].mUnk_04 = v3[i].mUnk_00 - 0x80000;
-        mPoints[i].mUnk_08 = v3[i].mUnk_04;
-        mPointRanges[i].mUnk_04 = v3[i].mUnk_04;
-        mPointRanges[i].mUnk_08 = v3[i].mUnk_08;
+        mPoints[i].mX = v3[i].mUnk_00 - 0x80000;
+        mPoints[i].mY = v3[i].mUnk_04;
+        mPointRanges[i].mX = v3[i].mUnk_04;
+        mPointRanges[i].mY = v3[i].mUnk_08;
     }
     for (i = 0; i < 11; i++) {
-        mSegments[i].func_0201b918(this, mPoints[i].mUnk_04, mPoints[i].mUnk_08, (mPoints + 1)[i].mUnk_04,
-                                   (mPoints + 1)[i].mUnk_08);
+        mSegments[i].func_0201b918(this, mPoints[i].mX, mPoints[i].mY, (mPoints + 1)[i].mX, (mPoints + 1)[i].mY);
         mSegments[i].mUnk_4e |= 0x23;
         mSegments[i].mUnk_51 = 1;
         mSegments[i].mUnk_55 = 14;
@@ -96,33 +95,33 @@ s32 UnkStruct_02188844::DrawObject() {
     s16 *v4 = data_ov097_02188c70;
     s32 v6;
     UnkStruct_020030d8 *v2 = mPoints;
-    UnkStruct_02039208 v1 = mPos;
+    Vector v1 = mPos;
     if (gZoom[gCurrentSlot] != 0x1000) {
         v1.y -= 0x1000;
     }
-    v5 = (v2->mUnk_04 - 0x2000) >> 8;
-    v6 = v2->mUnk_08;
+    v5 = (v2->mX - 0x2000) >> 8;
+    v6 = v2->mY;
     *v3++ = (u16) v5;
-    *v3++ = (u16) (s16) ((v2->mUnk_04 - 0x2000) >> 8) | 0x1000000;
+    *v3++ = (u16) (s16) ((v2->mX - 0x2000) >> 8) | 0x1000000;
     *v4++ = v5;
     *v4++ = v6 >> 8;
     *v4++ = v5;
     *v4++ = (v6 - 0x10000) >> 8;
     for (i = 0; i < 12; i++) {
-        v5 = v2->mUnk_04 >> 8;
-        v6 = v2->mUnk_08;
+        v5 = v2->mX >> 8;
+        v6 = v2->mY;
         *v3++ = (u16) v5;
-        *v3++ = (u16) (s16) (v2->mUnk_04 >> 8) | 0x1000000;
+        *v3++ = (u16) (s16) (v2->mX >> 8) | 0x1000000;
         *v4++ = v5;
         *v4++ = v6 >> 8;
         *v4++ = v5;
         *v4++ = (v6 - 0x10000) >> 8;
         v2++;
     }
-    v5 = (v2[-1].mUnk_04 + 0x2000) >> 8;
-    v6 = v2[-1].mUnk_08;
+    v5 = (v2[-1].mX + 0x2000) >> 8;
+    v6 = v2[-1].mY;
     *v3++ = (u16) v5;
-    *v3++ = (u16) (s16) ((v2[-1].mUnk_04 + 0x2000) >> 8) | 0x1000000;
+    *v3++ = (u16) (s16) ((v2[-1].mX + 0x2000) >> 8) | 0x1000000;
     *v4++ = v5;
     *v4++ = v6 >> 8;
     *v4++ = v5;
@@ -145,40 +144,40 @@ s32 UnkStruct_02188844::DrawObject() {
     s16 w5;
     s32 w6;
     {
-        w5 = (w2->mUnk_04 - 0x2000) >> 8;
-        w6 = w2->mUnk_08;
+        w5 = (w2->mX - 0x2000) >> 8;
+        w6 = w2->mY;
         v9 = mUnk_a28;
         v10 = (w6 - 0x10000) >> 8;
         v11 = v9 >> 8;
         data_ov097_02188c00[0] = (u16) w5;
         data_ov097_02188c00[1] =
-            (u16) (s16) ((w2->mUnk_04 - 0x2000) >> 8) | ((u16) (s16) (-(mUnk_a28 + 0x10000) >> 8) << 16);
+            (u16) (s16) ((w2->mX - 0x2000) >> 8) | ((u16) (s16) (-(mUnk_a28 + 0x10000) >> 8) << 16);
         data_ov097_02188c70[1] = v10;
         data_ov097_02188c70[3] = v11;
         w3 += 2;
         w4 += 4;
     }
     for (i = 0; i < 12; i++) {
-        w5 = (w2->mUnk_04) >> 8;
-        w6 = w2->mUnk_08;
+        w5 = (w2->mX) >> 8;
+        w6 = w2->mY;
         v9 = mUnk_a28;
         v10 = (w6 - 0x10000) >> 8;
         v11 = v9 >> 8;
         *w3++ = (u16) w5;
-        *w3++ = (u16) (s16) ((w2->mUnk_04) >> 8) | ((u16) (s16) (-(mUnk_a28 + 0x10000) >> 8) << 16);
+        *w3++ = (u16) (s16) ((w2->mX) >> 8) | ((u16) (s16) (-(mUnk_a28 + 0x10000) >> 8) << 16);
         w4++;
         *w4++ = v10;
         w4++;
         *w4++ = v11;
         w2++;
     }
-    w5 = (w2[-1].mUnk_04 + 0x2000) >> 8;
-    w6 = w2[-1].mUnk_08;
+    w5 = (w2[-1].mX + 0x2000) >> 8;
+    w6 = w2[-1].mY;
     v9 = mUnk_a28;
     v10 = (w6 - 0x10000) >> 8;
     v11 = v9 >> 8;
     *w3++ = (u16) w5;
-    *w3++ = (u16) (s16) ((w2[-1].mUnk_04 + 0x2000) >> 8) | ((u16) (s16) (-(mUnk_a28 + 0x10000) >> 8) << 16);
+    *w3++ = (u16) (s16) ((w2[-1].mX + 0x2000) >> 8) | ((u16) (s16) (-(mUnk_a28 + 0x10000) >> 8) << 16);
     w4[1] = v10;
     w4[3] = v11;
     w4 += 4;
@@ -218,12 +217,11 @@ void UnkStruct_02188844::func_ov097_02185a0c() {
         SetState(2);
     }
     for (i = 0; i < 12; i++) {
-        s32 v2 = mPointRanges[i].mUnk_08 - mPointRanges[i].mUnk_04;
-        mPoints[i].mUnk_08 = (((s64) v2 * v1 + 0x800) >> 12);
+        s32 v2 = mPointRanges[i].mY - mPointRanges[i].mX;
+        mPoints[i].mY = (((s64) v2 * v1 + 0x800) >> 12);
     }
     for (i = 0; i < 11; i++) {
-        mSegments[i].func_0201b88c(mPoints[i].mUnk_04, mPoints[i].mUnk_08, mPoints[i + 1].mUnk_04,
-                                   mPoints[i + 1].mUnk_08);
+        mSegments[i].func_0201b88c(mPoints[i].mX, mPoints[i].mY, mPoints[i + 1].mX, mPoints[i + 1].mY);
     }
 }
 
@@ -253,12 +251,11 @@ void UnkStruct_02188844::func_ov097_0218585c() {
         SetState(0);
     }
     for (i = 0; i < 12; i++) {
-        s32 v2 = mPointRanges[i].mUnk_08 - mPointRanges[i].mUnk_04;
-        mPoints[i].mUnk_08 = (((s64) v2 * v1 + 0x800) >> 12);
+        s32 v2 = mPointRanges[i].mY - mPointRanges[i].mX;
+        mPoints[i].mY = (((s64) v2 * v1 + 0x800) >> 12);
     }
     for (i = 0; i < 11; i++) {
-        mSegments[i].func_0201b88c(mPoints[i].mUnk_04, mPoints[i].mUnk_08, mPoints[i + 1].mUnk_04,
-                                   mPoints[i + 1].mUnk_08);
+        mSegments[i].func_0201b88c(mPoints[i].mX, mPoints[i].mY, mPoints[i + 1].mX, mPoints[i + 1].mY);
     }
 }
 

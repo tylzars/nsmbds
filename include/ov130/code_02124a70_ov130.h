@@ -55,7 +55,7 @@ public:
 
     /* 04 */ Unk02125750A *mUnk_04;
     /* 08 */ u32 *mUnk_08;
-    /* 0c */ UnkStruct_020391e8 mUnk_0c;
+    /* 0c */ PlaneVector mUnk_0c;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;

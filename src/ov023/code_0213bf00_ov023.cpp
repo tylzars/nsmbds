@@ -37,7 +37,7 @@ static inline BOOL func_ov023_0213c1bc_inlineC(SlotPlayer *a) {
     return FALSE;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Process *func_ov023_0213dbdc() {
     return new Sanbo;
@@ -49,7 +49,7 @@ BOOL LoadSanboFiles() {
     return TRUE;
 }
 
-const Unk020a47a0 data_ov023_0213eaf8 = {0, 0, 0x8000, 0x6000, 4, 0, 0x93, -0x22, 0, func_ov023_0213c1bc};
+const ColliderParams data_ov023_0213eaf8 = {0, 0, 0x8000, 0x6000, 4, 0, 0x93, -0x22, 0, func_ov023_0213c1bc};
 const s16 data_ov023_0213eb14[9][2] = {{0, 0},          {0x700, -0x700}, {0x600, -0x600},
                                        {0x500, -0x500}, {0x400, -0x400}, {0x300, -0x300},
                                        {0x200, -0x200}, {0x100, -0x100}, {0x80, -0x80}};
@@ -119,10 +119,10 @@ BOOL Sanbo::func_ov023_0213d53c(s32 a) {
             }
             if (mUnk_ff4 != 0 && (mUnk_ff4 & (1 << i))) {
                 mUnk_1068[i] = mUnk_1068[i] + (this)->mMoveDelta.y;
-                UnkStruct_02039208 v1(mPos);
-                UnkStruct_02039208 v2(mVelocity);
+                Vector v1(mPos);
+                Vector v2(mVelocity);
                 mPos = ComputeVectorSum(&mPos, &mUnk_904[i]);
-                mVelocity.func_ov010_02105640_inline(mUnk_ffc[i].mUnk_04, mUnk_ffc[i].mUnk_08, 0);
+                mVelocity.func_ov010_02105640_inline(mUnk_ffc[i].mX, mUnk_ffc[i].mY, 0);
                 AdvancePosByVelocity();
                 AdvanceVelocityY();
                 if (!(mUnk_ff0 & (1 << i))) {
@@ -135,15 +135,15 @@ BOOL Sanbo::func_ov023_0213d53c(s32 a) {
                         s32 h = v1.y + mUnk_904[b].y;
                         if (g + 0x10000 > h) {
                             mPos.y = h - 0x10000;
-                            mUnk_ffc[i].mUnk_08 = 0;
-                            mUnk_ffc[b].mUnk_08 = 0x1000;
+                            mUnk_ffc[i].mY = 0;
+                            mUnk_ffc[b].mY = 0x1000;
                             mUnk_ff4 |= (u16) (1 << b);
                         }
                     }
                     b = i;
                 }
-                mUnk_ffc[i].mUnk_04 = mVelocity.x;
-                mUnk_ffc[i].mUnk_08 = mVelocity.y;
+                mUnk_ffc[i].mX = mVelocity.x;
+                mUnk_ffc[i].mY = mVelocity.y;
                 mUnk_904[i] = ComputeVectorDifference(&mPos, &v1);
                 mVelocity.x = v2.x;
                 mVelocity.y = v2.y;
@@ -154,7 +154,7 @@ BOOL Sanbo::func_ov023_0213d53c(s32 a) {
             }
         }
         if (mUnk_1d0.func_ov000_020a917c()) {
-            UnkStruct_02039208 v3;
+            Vector v3;
             for (i = mUnk_ff9 - 1; i > 0; i--) {
                 if (!(mUnk_ff0 & (1 << i)) && !(mUnk_ff4 & (1 << i))) {
                     v3 = ComputeVectorSum(&mPos, &mUnk_904[i]);
@@ -177,7 +177,7 @@ BOOL Sanbo::func_ov023_0213d53c(s32 a) {
             mVelocity.x = -mVelocity.x;
         }
         u8 k = func_ov000_0209acd4(this, &mPos);
-        func_020433f8(&mRotation.mUnk_06, data_ov023_0213eadc[k], 0x100);
+        func_020433f8(&mRotation.mAngleY, data_ov023_0213eadc[k], 0x100);
     }
     return TRUE;
 }
@@ -240,15 +240,15 @@ void Sanbo::func_ov023_0213d1cc() {
         if (!(mUnk_ff0 & a)) {
             mUnk_ff0 |= (u16) a;
             mUnk_994[i].RemoveFromColliderList();
-            mUnk_ffc[i].mUnk_04 = mVelocity.x + data_ov023_0213eb38[i][0];
-            mUnk_ffc[i].mUnk_08 = mVelocity.y + data_ov023_0213eb38[i][1];
+            mUnk_ffc[i].mX = mVelocity.x + data_ov023_0213eb38[i][0];
+            mUnk_ffc[i].mY = mVelocity.y + data_ov023_0213eb38[i][1];
         }
     }
 }
 
 void Sanbo::func_ov023_0213d0b8() {
     mDefeated = 1;
-    mRotation.mUnk_06 = data_ov000_020c4ec4[mFacing] << 14;
+    mRotation.mAngleY = data_ov000_020c4ec4[mFacing] << 14;
     mVelocity.x = data_ov000_020c4ed4[mFacing];
     mVelocity.y = 0x2000;
     mVelocity.z = 0;
@@ -257,8 +257,8 @@ void Sanbo::func_ov023_0213d0b8() {
         if (!(mUnk_ff0 & a)) {
             mUnk_ff0 |= (u16) a;
             mUnk_994[i].RemoveFromColliderList();
-            mUnk_ffc[i].mUnk_04 = mVelocity.x + data_ov023_0213eb38[i][0];
-            mUnk_ffc[i].mUnk_08 = mVelocity.y + data_ov023_0213eb38[i][1];
+            mUnk_ffc[i].mX = mVelocity.x + data_ov023_0213eb38[i][0];
+            mUnk_ffc[i].mY = mVelocity.y + data_ov023_0213eb38[i][1];
         }
     }
     mUnk_1d0.mContactFlags = 0;
@@ -268,9 +268,9 @@ void Sanbo::func_ov023_0213d0b8() {
 }
 
 BOOL Sanbo::AdvanceDefeatedFlightState() {
-    UnkStruct_02039208 a;
-    UnkStruct_02039208 b;
-    mRotation.mUnk_06 = mRotation.mUnk_06 + 0x300;
+    Vector a;
+    Vector b;
+    mRotation.mAngleY = mRotation.mAngleY + 0x300;
     AdvancePosByVelocity();
     AdvanceVelocityY();
     for (s32 i = 0; i < mUnk_ff9; i++) {
@@ -279,11 +279,11 @@ BOOL Sanbo::AdvanceDefeatedFlightState() {
         b.y = mVelocity.y;
         b.z = mVelocity.z;
         mPos = ComputeVectorSum(&mPos, &mUnk_904[i]);
-        mVelocity.func_ov010_02105640_inline(mUnk_ffc[i].mUnk_04, mUnk_ffc[i].mUnk_08, 0);
+        mVelocity.func_ov010_02105640_inline(mUnk_ffc[i].mX, mUnk_ffc[i].mY, 0);
         AdvancePosByVelocity();
         AdvanceVelocityY();
-        mUnk_ffc[i].mUnk_04 = mVelocity.x;
-        mUnk_ffc[i].mUnk_08 = mVelocity.y;
+        mUnk_ffc[i].mX = mVelocity.x;
+        mUnk_ffc[i].mY = mVelocity.y;
         mUnk_904[i] = ComputeVectorDifference(&mPos, &a);
         mVelocity.x = b.x;
         mVelocity.y = b.y;
@@ -303,9 +303,9 @@ BOOL Sanbo::AdvanceDefeatedFlightState() {
 }
 
 BOOL Sanbo::AdvanceSoundStartedFlightState() {
-    UnkStruct_02039208 a;
-    UnkStruct_02039208 b;
-    mRotation.mUnk_06 = mRotation.mUnk_06 + 0x300;
+    Vector a;
+    Vector b;
+    mRotation.mAngleY = mRotation.mAngleY + 0x300;
     AdvancePosByVelocity();
     AdvanceVelocityY();
     for (s32 i = 0; i < mUnk_ff9; i++) {
@@ -314,11 +314,11 @@ BOOL Sanbo::AdvanceSoundStartedFlightState() {
         b.y = mVelocity.y;
         b.z = mVelocity.z;
         mPos = ComputeVectorSum(&mPos, &mUnk_904[i]);
-        mVelocity.func_ov010_02105640_inline(mUnk_ffc[i].mUnk_04, mUnk_ffc[i].mUnk_08, 0);
+        mVelocity.func_ov010_02105640_inline(mUnk_ffc[i].mX, mUnk_ffc[i].mY, 0);
         AdvancePosByVelocity();
         AdvanceVelocityY();
-        mUnk_ffc[i].mUnk_04 = mVelocity.x;
-        mUnk_ffc[i].mUnk_08 = mVelocity.y;
+        mUnk_ffc[i].mX = mVelocity.x;
+        mUnk_ffc[i].mY = mVelocity.y;
         mUnk_904[i] = ComputeVectorDifference(&mPos, &a);
         mVelocity.x = b.x;
         mVelocity.y = b.y;
@@ -392,8 +392,8 @@ void Sanbo::func_ov023_0213c8f8() {
             mUnk_994[i].RemoveFromColliderList();
             u16 c = 1 << i;
             mUnk_ff0 |= c;
-            mUnk_ffc[i].mUnk_04 = data_ov000_020c4ed4[mContactSide];
-            mUnk_ffc[i].mUnk_08 = 0x3000;
+            mUnk_ffc[i].mX = data_ov000_020c4ed4[mContactSide];
+            mUnk_ffc[i].mY = 0x3000;
             mUnk_ff4 |= c;
         } else if (!(mUnk_ff0 & (1 << i))) {
             b++;
@@ -409,12 +409,12 @@ void Sanbo::func_ov023_0213c8f8() {
             b++;
             if (i < mUnk_ffb) {
                 if (!(mUnk_ff4 & (1 << i))) {
-                    mUnk_ffc[i].mUnk_04 = 0;
-                    mUnk_ffc[i].mUnk_08 = ((a - 1 - i) << 10) + 0x3400;
+                    mUnk_ffc[i].mX = 0;
+                    mUnk_ffc[i].mY = ((a - 1 - i) << 10) + 0x3400;
                 }
             } else {
-                mUnk_ffc[i].mUnk_04 = 0;
-                mUnk_ffc[i].mUnk_08 = 0;
+                mUnk_ffc[i].mX = 0;
+                mUnk_ffc[i].mY = 0;
             }
             mUnk_ff4 |= (u16) (1 << i);
         }
@@ -434,7 +434,7 @@ void Sanbo::ReactToEnemyContact() {
 
 void Sanbo::ReactToProjectile() {
     if (mUnk_ffb == 0) {
-        UnkStruct_02039208 a = ComputeVectorSum(&mPos, &mUnk_904[mUnk_ffb]);
+        Vector a = ComputeVectorSum(&mPos, &mUnk_904[mUnk_ffb]);
         a.x = a.x & data_02085aa4;
         ReactiveObject *b = (ReactiveObject *) CreateWithStartValues(0x42, 5, &a, 0, 0, 0);
         if (b != 0) {
@@ -480,24 +480,24 @@ void Sanbo::ReactToBlueShellSlide() {
 }
 
 s32 Sanbo::DrawObject() {
-    UnkStruct_02039208 a;
-    UnkStruct_020391f8 b;
+    Vector a;
+    Rotation b;
     RefreshDrawScale();
     for (s32 i = 0; i < mUnk_ff9; i++) {
         if (!(mUnk_ff2 & (1 << i))) {
             a = ComputeVectorSum(&mPos, &mUnk_904[i]);
             a.y = a.y + 0x8000;
-            b.mUnk_04 = mRotation.mUnk_04;
-            b.mUnk_06 = mRotation.mUnk_06;
-            b.mUnk_08 = mRotation.mUnk_08;
+            b.mAngleX = mRotation.mAngleX;
+            b.mAngleY = mRotation.mAngleY;
+            b.mAngleZ = mRotation.mAngleZ;
             if (i != 0) {
-                b.mUnk_06 = mUnk_109e[i];
+                b.mAngleY = mUnk_109e[i];
             } else {
-                b.mUnk_06 = b.mUnk_06 + (mUnk_109e[i] >> 1);
+                b.mAngleY = b.mAngleY + (mUnk_109e[i] >> 1);
             }
             func_ov000_020a04c0(&a, &b, 1);
             func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-            ConcatRotationsYXZ(&data_0208b6e8, b.mUnk_04, b.mUnk_06, b.mUnk_08);
+            ConcatRotationsYXZ(&data_0208b6e8, b.mAngleX, b.mAngleY, b.mAngleZ);
             mUnk_3f4[i].mUnk_60 = data_0208b6e8;
             mUnk_3f4[i].DrawWithScale(&mDrawScale);
         }
@@ -514,7 +514,7 @@ s32 Sanbo::Release() {
     return TRUE;
 }
 
-s8 Sanbo::func_ov023_0213c4a4(UnkStruct_020a4820 *a) {
+s8 Sanbo::func_ov023_0213c4a4(Collider *a) {
     s32 i;
     for (i = mUnk_ff9 - 1; i >= 0; i--) {
         if (a == &mUnk_994[i]) {
@@ -524,7 +524,7 @@ s8 Sanbo::func_ov023_0213c4a4(UnkStruct_020a4820 *a) {
     return i;
 }
 
-void func_ov023_0213c1bc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
+void func_ov023_0213c1bc(Collider *a, Collider *b) {
     Sanbo *c = (Sanbo *) a->mOwner;
     SlotPlayer *d = (SlotPlayer *) b->mOwner;
     a->mUnk_a6 |= 2;
@@ -574,7 +574,7 @@ void func_ov023_0213c1bc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
                 return;
             }
         }
-        if (b->mUnk_14.mUnk_10 == 1) {
+        if (b->mUnk_14.mCategory == 1) {
             c->func_ov023_0213c188(a);
             return;
         }
@@ -597,7 +597,7 @@ void func_ov023_0213c1bc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     }
 }
 
-BOOL Sanbo::func_ov023_0213c188(UnkStruct_020a4820 *a) {
+BOOL Sanbo::func_ov023_0213c188(Collider *a) {
     s8 i = func_ov023_0213c4a4(a);
     if (i != -1) {
         mUnk_ffb = i;
@@ -608,8 +608,8 @@ BOOL Sanbo::func_ov023_0213c188(UnkStruct_020a4820 *a) {
 }
 
 BOOL Sanbo::func_ov023_0213c0b8(s32 a) {
-    Unk0200ace4 r;
-    UnkStruct_02039208 b;
+    BoundsRect r;
+    Vector b;
     b = ComputeVectorSum(&mPos, &mUnk_904[a]);
     b.y = b.y + 0x8000;
     r.mUnk_00 = 0;

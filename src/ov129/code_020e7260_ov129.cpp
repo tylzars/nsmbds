@@ -48,8 +48,8 @@ static inline BOOL func_ov129_020e933c_inline(s32 a) {
     return 0;
 }
 
-static inline void func_ov129_020e933c_inlineB(UnkStruct_020bba38 *a, UnkStruct_020391e8 *b, s16 c) {
-    UnkStruct_020391e8 v1 = *b;
+static inline void func_ov129_020e933c_inlineB(UnkStruct_020bba38 *a, PlaneVector *b, s16 c) {
+    PlaneVector v1 = *b;
     a->StartFirstFreeSlotAtPos(&v1, c);
 }
 
@@ -749,7 +749,7 @@ void UnkStruct_020e7260::AdvancePieceTouch() {
                 func_ov130_021232bc(129);
             }
             func_ov130_021232bc(gMultiCorrectSoundIdsByTier[soundTier] + mTargetKind * 8);
-            UnkStruct_020391e8 targetPos(mPosX[mTargetNumberOrPlacedCount - 1], mPosY[mTargetNumberOrPlacedCount - 1]);
+            PlaneVector targetPos(mPosX[mTargetNumberOrPlacedCount - 1], mPosY[mTargetNumberOrPlacedCount - 1]);
             func_ov129_020e933c_inlineB(OFFSET_PTR(UnkStruct_020bba38, this, 0x504), &targetPos, playerIndex);
             return;
         }
@@ -778,7 +778,7 @@ void UnkStruct_020e7260::AdvancePieceTouch() {
             func_ov130_021232d0(1, mTargetKind * 8 + 78, 0xffff, soundPan);
             func_ov130_021232bc(9);
             StartTouchLockout(data_0208b4c8[playerIndex].mX, data_0208b4c8[playerIndex].mY, playerIndex);
-            UnkStruct_020391e8 piecePos(mPosX[j], mPosY[j]);
+            PlaneVector piecePos(mPosX[j], mPosY[j]);
             func_ov129_020e933c_inlineB(OFFSET_PTR(UnkStruct_020bba38, this, 0x610), &piecePos, playerIndex);
             break;
         }
@@ -1533,12 +1533,12 @@ void UnkStruct_020e7260::AdvanceTouchLockouts() {
 
 void UnkStruct_020e7260::func_ov129_020e770c() {}
 
-void UnkStruct_020e7330::StartAtPosWithIndex(UnkStruct_020391e8 *startPos, s16 playerIndex) {
-    mPos.mUnk_04 = startPos->mUnk_04;
-    mPos.mUnk_08 = startPos->mUnk_08;
-    mTargetPos.mUnk_04 = mPos.mUnk_04;
-    mTargetPos.mUnk_08 = mPos.mUnk_08;
-    mTargetPos.mUnk_08 -= 131072;
+void UnkStruct_020e7330::StartAtPosWithIndex(PlaneVector *startPos, s16 playerIndex) {
+    mPos.mX = startPos->mX;
+    mPos.mY = startPos->mY;
+    mTargetPos.mX = mPos.mX;
+    mTargetPos.mY = mPos.mY;
+    mTargetPos.mY -= 131072;
     mPlayerIndex = playerIndex;
     mIsActive = 1;
     mTimer = 64;
@@ -1555,15 +1555,15 @@ void UnkStruct_020e7330::UpdateLiveItem() {
 }
 
 void UnkStruct_020e7330::DrawLiveItem() {
-    s32 positionHorizontal = mPos.mUnk_04 >> 12;
-    s32 markerVertical = (mTargetPos.mUnk_08 + 65536) >> 12;
+    s32 positionHorizontal = mPos.mX >> 12;
+    s32 markerVertical = (mTargetPos.mY + 65536) >> 12;
     if (mPlayerIndex != data_020887f0) {
         DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[30], positionHorizontal, markerVertical, 0);
     }
     s32 clampedHorizontal;
     s32 clampedVertical;
-    s32 positionFixed = mPos.mUnk_04;
-    clampedVertical = mPos.mUnk_08 >> 12;
+    s32 positionFixed = mPos.mX;
+    clampedVertical = mPos.mY >> 12;
     if (clampedVertical <= 8) {
         clampedVertical = 8;
     }
@@ -1597,12 +1597,12 @@ void UnkStruct_020e7330::DrawLiveItem() {
     DrawMatrixEntryOnLowerAsIs(data_ov129_021201a8[glyphBase + 1], clampedHorizontal + 8, clampedVertical + 16, 0);
 }
 
-void UnkStruct_020e7368::StartAtPosWithIndex(UnkStruct_020391e8 *startPos, s16 playerIndex) {
-    mPos.mUnk_04 = startPos->mUnk_04;
-    mPos.mUnk_08 = startPos->mUnk_08;
-    mTargetPos.mUnk_04 = mPos.mUnk_04;
-    mTargetPos.mUnk_08 = mPos.mUnk_08;
-    mTargetPos.mUnk_08 += 131072;
+void UnkStruct_020e7368::StartAtPosWithIndex(PlaneVector *startPos, s16 playerIndex) {
+    mPos.mX = startPos->mX;
+    mPos.mY = startPos->mY;
+    mTargetPos.mX = mPos.mX;
+    mTargetPos.mY = mPos.mY;
+    mTargetPos.mY += 131072;
     mPlayerIndex = playerIndex;
     mIsActive = 1;
     mTimer = 64;
@@ -1618,15 +1618,15 @@ void UnkStruct_020e7368::UpdateLiveItem() {
 }
 
 void UnkStruct_020e7368::DrawLiveItem() {
-    s32 positionHorizontal = mPos.mUnk_04 >> 12;
-    s32 markerVertical = (mTargetPos.mUnk_08 - 196608) >> 12;
+    s32 positionHorizontal = mPos.mX >> 12;
+    s32 markerVertical = (mTargetPos.mY - 196608) >> 12;
     if (mPlayerIndex != data_020887f0) {
         DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[30], positionHorizontal, markerVertical, 0);
     }
     s32 clampedHorizontal;
     s32 clampedVertical;
-    s32 positionFixed = mPos.mUnk_04;
-    clampedVertical = mPos.mUnk_08 >> 12;
+    s32 positionFixed = mPos.mX;
+    clampedVertical = mPos.mY >> 12;
     if (clampedVertical >= 240) {
         clampedVertical = 240;
     }

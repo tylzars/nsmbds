@@ -343,7 +343,7 @@ s32 UnkStruct_020db3bc::DrawObject() {
         if (v1 == NULL) {
             break;
         }
-        if (v1->mSpeedPerCall.mUnk_08 > 0) {
+        if (v1->mSpeedPerCall.mY > 0) {
             v1->DrawIfShown();
         }
         v3++;
@@ -355,7 +355,7 @@ s32 UnkStruct_020db3bc::DrawObject() {
         if (v2 == NULL) {
             break;
         }
-        if (v2->mSpeedPerCall.mUnk_08 == 0) {
+        if (v2->mSpeedPerCall.mY == 0) {
             v2->DrawIfShown();
         }
         v4++;
@@ -386,8 +386,8 @@ void Piece::InitWithSlotIndex(s32 slotIndex) {
         gLastVisiblePiece = this;
     }
     mIsShown = 1;
-    mSpeedPerCall.mUnk_04 = 0;
-    mSpeedPerCall.mUnk_08 = 0;
+    mSpeedPerCall.mX = 0;
+    mSpeedPerCall.mY = 0;
     mState = 0;
     mNextPiece = NULL;
     mPrevPiece = mNextPiece;
@@ -398,29 +398,29 @@ void Piece::StartMoveToSlot(s32 slotIndex) {
         return;
     }
     if (mSlotIndex >= 20) {
-        mPos.mUnk_04 = (112 - ((gPiecesToStartRemaining >> 2) << 1)) << 12;
-        mPos.mUnk_08 = -0x30000;
+        mPos.mX = (112 - ((gPiecesToStartRemaining >> 2) << 1)) << 12;
+        mPos.mY = -0x30000;
         gLastVisiblePiece = this;
         mState = 1;
     } else if (mState == 0) {
-        mPos.mUnk_04 = (112 - ((gPiecesToStartRemaining >> 2) << 1)) << 12;
-        mPos.mUnk_08 = -0x30000;
+        mPos.mX = (112 - ((gPiecesToStartRemaining >> 2) << 1)) << 12;
+        mPos.mY = -0x30000;
         mState = 4;
         gMovingPieceCount++;
     } else {
         mState = 4;
         gMovingPieceCount++;
     }
-    mTargetPos.mUnk_04 = ((slotIndex % 5 << 5) + 48) << 12;
-    mTargetPos.mUnk_08 = (slotIndex / 5 * 48) << 12;
+    mTargetPos.mX = ((slotIndex % 5 << 5) + 48) << 12;
+    mTargetPos.mY = (slotIndex / 5 * 48) << 12;
     mSlotIndex = slotIndex;
-    mSpeedPerCall = ComputePairDifference(&mTargetPos, &mPos.mUnk_04);
+    mSpeedPerCall = ComputePairDifference(&mTargetPos, &mPos.mX);
     mSpeedPerCall.MultiplyInPlace(0x124);
-    if (mSpeedPerCall.mUnk_04 < 0) {
-        mSpeedPerCall.mUnk_04 = -mSpeedPerCall.mUnk_04;
+    if (mSpeedPerCall.mX < 0) {
+        mSpeedPerCall.mX = -mSpeedPerCall.mX;
     }
-    if (mSpeedPerCall.mUnk_08 < 0) {
-        mSpeedPerCall.mUnk_08 = -mSpeedPerCall.mUnk_08;
+    if (mSpeedPerCall.mY < 0) {
+        mSpeedPerCall.mY = -mSpeedPerCall.mY;
     }
 }
 
@@ -464,8 +464,8 @@ BOOL Piece::IsTouchedWhenReady() {
     if (IsAnyPieceBusy() == 0) {
         v1 = data_0208b4c4;
         if (func_ov128_020dbe9c_inline2(v1)) {
-            v3 = data_0208b4c8[v1].mX - (mPos.mUnk_04 >> 12);
-            v4 = data_0208b4c8[v1].mY - (mPos.mUnk_08 >> 12);
+            v3 = data_0208b4c8[v1].mX - (mPos.mX >> 12);
+            v4 = data_0208b4c8[v1].mY - (mPos.mY >> 12);
             if (v3 > 7 && v3 < 40 && v4 > 0 && v4 < 49) {
                 return 1;
             }
@@ -528,10 +528,10 @@ void Piece::AdvanceStateAtSlot(s32 a) {
             return;
         case 1:
         case 4:
-            ApproachTargetValue(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
-            ApproachTargetValue(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
+            ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX);
+            ApproachTargetValue(&mPos.mY, mTargetPos.mY, mSpeedPerCall.mY);
             ApproachTargetValue(&mImageIndexFixed, 0x4000, 0x300);
-            if (mPos.ComputeDistanceTo(&mTargetPos.mUnk_04) != 0) {
+            if (mPos.ComputeDistanceTo(&mTargetPos.mX) != 0) {
                 return;
             }
             if (mImageIndexFixed != 0x4000) {
@@ -539,14 +539,14 @@ void Piece::AdvanceStateAtSlot(s32 a) {
             }
             mState = 2;
             ApproachTargetValue(&gMovingPieceCount, 0, 1);
-            mSpeedPerCall.mUnk_04 = 0;
-            mSpeedPerCall.mUnk_08 = 0;
+            mSpeedPerCall.mX = 0;
+            mSpeedPerCall.mY = 0;
             return;
         case 5:
             if (func_0204354c(&mTimer, 0, 1) == 0) {
                 return;
             }
-            ApproachTargetValue(&mPos.mUnk_04, -0x30000, 0x10000);
+            ApproachTargetValue(&mPos.mX, -0x30000, 0x10000);
             return;
     }
 }
@@ -569,7 +569,7 @@ void Piece::DrawIfShown() {
         }
     }
     DrawEntriesOnLower(gPieceImages[gPieceImageIndices[(mKind + 1) * 5 + (mImageIndexFixed >> 12)]],
-                       (mPos.mUnk_04 >> 12) + 24, (mPos.mUnk_08 >> 12) + 24, -1, -1);
+                       (mPos.mX >> 12) + 24, (mPos.mY >> 12) + 24, -1, -1);
 }
 
 void InitPiecesUntilPairExists(Piece *a) {

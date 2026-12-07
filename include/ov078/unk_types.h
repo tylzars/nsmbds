@@ -13,7 +13,7 @@ class UnkStruct_0217b4d4;
 typedef BOOL (Hojiro::*Unk021799c0Fn)();
 typedef BOOL (UnkStruct_0217b4d4::*Unk0217b4d4Fn)();
 
-class UnkStruct_020a4820;
+class Collider;
 
 class Hojiro : public UnkStruct_020cee34 {
 public:
@@ -40,13 +40,13 @@ public:
     virtual void func_v47();
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     void func_ov078_0217a888();
     void func_ov078_0217a8d4();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk021799c0Fn *a);
 
-    /* 4bc */ UnkStruct_020a4820 mUnk_4bc;
+    /* 4bc */ Collider mUnk_4bc;
     /* 56c */ s32 mUnk_56c;
     /* 570 */ s32 mUnk_570;
     /* 574 */ s32 mUnk_574;
@@ -92,7 +92,7 @@ public:
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0217b4d4Fn *a);
 
-    /* 3f4 */ UnkStruct_02039208 mUnk_3f4;
+    /* 3f4 */ Vector mUnk_3f4;
     /* 404 */ Unk0217b4d4Fn *mCurrentFuncEntry;
     /* 408 */ u8 pad_408[8];
     /* 410 */ s32 mUnk_410;
@@ -131,8 +131,8 @@ extern const s32 data_ov078_0217b250[2];
 extern const s32 data_ov078_0217b258[2];
 extern const s32 data_ov078_0217b260[2];
 extern const s32 data_ov078_0217b268[4];
-extern const Unk020a47a0 data_ov078_0217b278;
-extern const Unk020a47a0 data_ov078_0217b294;
+extern const ColliderParams data_ov078_0217b278;
+extern const ColliderParams data_ov078_0217b294;
 extern const s32 data_ov078_0217b2b0[3];
 extern const s32 data_ov078_0217b2bc[3];
 extern const s32 data_ov078_0217b2c8[3];

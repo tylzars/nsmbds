@@ -9,7 +9,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 const s8 data_ov025_02141530[] = {-8, 8, 8, -8};
 const u8 data_ov025_0214152c[] = {0, 1, 1, 0};
@@ -18,7 +18,7 @@ const s8 data_ov025_02141524[] = {1, -1, 0, 0};
 const u8 data_ov025_02141528[] = {0, 0, 1, 1};
 const s32 data_ov025_02141538[] = {0x1000, -0x1000};
 const u8 data_ov025_02141540[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 7, 6, 5, 4, 3, 2, 1};
-const Unk020a47a0 data_ov025_02141550 = {0, 0, 0x4000, 0x4000, 4, 0, 0x81, 0xfffe, 0, func_ov000_02098c78};
+const ColliderParams data_ov025_02141550 = {0, 0, 0x4000, 0x4000, 4, 0, 0x81, 0xfffe, 0, func_ov000_02098c78};
 
 Unk0204c9a4W data_ov025_02141ce4 = {{func_ov025_0214139c, 0x92, 0xa9}, 0};
 
@@ -115,19 +115,19 @@ BOOL UnkStruct_02140d3c::AdvanceNormalState() {
 }
 
 s32 UnkStruct_02140d3c::DrawObject() {
-    UnkStruct_02039208 v1;
-    UnkStruct_02039208 v2;
-    UnkStruct_020391f8 v3;
+    Vector v1;
+    Vector v2;
+    Rotation v3;
     v1.x = mPos.x;
     v1.y = mPos.y;
     v1.z = mPos.z;
     v1.y = v1.y - (data_ov025_02141540[((u32) data_02088bd8 >> 1) & 15] << 12);
-    v3.mUnk_04 = mRotation.mUnk_04;
-    v3.mUnk_06 = mRotation.mUnk_06;
-    v3.mUnk_08 = mRotation.mUnk_08;
+    v3.mAngleX = mRotation.mAngleX;
+    v3.mAngleY = mRotation.mAngleY;
+    v3.mAngleZ = mRotation.mAngleZ;
     func_ov000_020a04c0(&v1, &v3, 1);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    ConcatRotationsYXZ(&data_0208b6e8, v3.mUnk_04, v3.mUnk_06, v3.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, v3.mAngleX, v3.mAngleY, v3.mAngleZ);
     mUnk_3f4.mUnk_60 = data_0208b6e8;
     RefreshDrawScale();
     mUnk_3f4.DrawWithScale(&mDrawScale);

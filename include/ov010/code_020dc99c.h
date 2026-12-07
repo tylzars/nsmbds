@@ -68,7 +68,7 @@ public:
     /* 4bc */ Unk02125f48Fn mCurrentFunc;
     /* 4c4 */ Unk02125f48FnB mDrawFunc;
     /* 4cc */ Unk020abcfc mBounds;
-    /* 538 */ Unk0200ace4 mOverlapBox;
+    /* 538 */ BoundsRect mOverlapBox;
     /* 548 */ s32 mBoundsLength;
     /* 54c */ s32 mOffsetX;
     /* 550 */ s32 mLimitOffsetXs[2];
@@ -85,7 +85,7 @@ class SlotPlayer;
 class UnkStruct_021261d4;
 typedef BOOL (UnkStruct_021261d4::*Unk021261d4Fn)();
 
-class UnkStruct_020a4820;
+class Collider;
 
 class UnkStruct_021261d4 : public ReactiveObject {
 public:
@@ -106,8 +106,8 @@ public:
     virtual s32 ReactToHazard();
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
-    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     virtual BOOL TryReflectOffObject(ReactiveObject *a);
     void SetColliderFlag();
@@ -131,7 +131,7 @@ public:
     /* 3f4 */ UnkStruct_0200b39c mEntryTable;
     /* 40c */ Unk021261d4Fn mCurrentFunc;
     /* 414 */ Unk021261d4Fn mPrevFunc;
-    /* 41c */ Unk020a47a0 mColliderParams;
+    /* 41c */ ColliderParams mColliderParams;
     /* 438 */ Unk0216c014 mUnk_438;
     /* 444 */ Unk0216c014 mUnk_444;
     /* 450 */ Unk020abcfcB mUnk_450;
@@ -181,7 +181,7 @@ struct Unk02125f28 {
     /* 08 */ BOOL (*mUnk_08)(void);
 };
 
-void DrawNinePartQuad(UnkStruct_02018b68 *holders, UnkStruct_02039208 *pos);
+void DrawNinePartQuad(UnkStruct_02018b68 *holders, Vector *pos);
 
 extern const s16 gVerticalMoverMaxSpeeds[2];
 extern const s16 gHorizontalMoverMaxSpeeds[2];

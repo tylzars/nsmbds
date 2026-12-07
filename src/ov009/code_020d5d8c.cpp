@@ -13,7 +13,7 @@
 #include "code_0204430c.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 static inline Unk020d5d8cFn data_ov009_020dae28_inline() {
     return &TitleCharacter::NotifyCreatorAtRightLimit;
@@ -181,12 +181,12 @@ void func_ov009_020d75ac(TitleCharacter *a) {
     a->mPos.x = -0x40000;
     a->mPos.y = -0xa0000;
     a->mPos.z = 0;
-    a->mRotation.mUnk_04 = 0;
-    a->mRotation.mUnk_06 = 0x4000;
-    a->mRotation.mUnk_08 = 0;
-    a->mMoveRotation.mUnk_04 = 0;
-    a->mMoveRotation.mUnk_06 = 0x4000;
-    a->mMoveRotation.mUnk_08 = 0;
+    a->mRotation.mAngleX = 0;
+    a->mRotation.mAngleY = 0x4000;
+    a->mRotation.mAngleZ = 0;
+    a->mMoveRotation.mAngleX = 0;
+    a->mMoveRotation.mAngleY = 0x4000;
+    a->mMoveRotation.mAngleZ = 0;
     a->mScale.x = 0x2000;
     a->mScale.y = 0x2000;
     a->mScale.z = 0x2000;
@@ -223,7 +223,7 @@ s32 TitleCharacter::DrawObject() {
         return TRUE;
     }
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    ConcatRotationsZYX(&data_0208b6e8, mRotation.mUnk_04, mRotation.mUnk_06, mRotation.mUnk_08);
+    ConcatRotationsZYX(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
     mModel.DrawWithScale(&mScale);
     return TRUE;
 }
@@ -322,9 +322,9 @@ void TitleCharacter::StartMovingAfterAnimationEnd() {
     }
     mTargetSpeed = 0xa00;
     mSpeedPerCall = 0xa0;
-    mRotation.mUnk_04 = 0;
-    mRotation.mUnk_06 = 0x71c7;
-    mRotation.mUnk_08 = 0;
+    mRotation.mAngleX = 0;
+    mRotation.mAngleY = 0x71c7;
+    mRotation.mAngleZ = 0;
     mModel.StartAnimation(1, 0);
     mAngle = 0;
     SetState(4);
@@ -361,9 +361,9 @@ void TitleCharacter::AdvanceShrinkAndDecreaseAngle() {
     mMoveSpeed = 0;
     mTargetSpeed = 0;
     mModel.StartAnimation(0xb, 0);
-    mRotation.mUnk_04 = 0;
-    mRotation.mUnk_06 = 0x71c7;
-    mRotation.mUnk_08 = 0;
+    mRotation.mAngleX = 0;
+    mRotation.mAngleY = 0x71c7;
+    mRotation.mAngleZ = 0;
     SetState(6);
 }
 
@@ -389,9 +389,9 @@ void TitleCharacter::StartSoundOnCreatorCatch() {
     } else {
         StartSoundId(0xfd, &mPos);
     }
-    mRotation.mUnk_04 = 0;
-    mRotation.mUnk_06 = -0xe39;
-    mRotation.mUnk_08 = 0;
+    mRotation.mAngleX = 0;
+    mRotation.mAngleY = -0xe39;
+    mRotation.mAngleZ = 0;
     mModel.StartAnimation(0xd, 0);
     SetState(8);
 }
@@ -402,9 +402,9 @@ void TitleCharacter::StartMovingAfterAnimationFrame() {
     }
     mTargetSpeed = 0xa00;
     mSpeedPerCall = 0xa0;
-    mMoveRotation.mUnk_04 = 0;
-    mMoveRotation.mUnk_06 = -0xe39;
-    mMoveRotation.mUnk_08 = 0;
+    mMoveRotation.mAngleX = 0;
+    mMoveRotation.mAngleY = -0xe39;
+    mMoveRotation.mAngleZ = 0;
     mModel.StartAnimation(1, 0);
     SetState(9);
 }
@@ -461,9 +461,9 @@ void TitleCharacter::GrowAndStopAfterFrames() {
     }
     mMoveSpeed = 0;
     mSpeedPerCall = 0;
-    mRotation.mUnk_04 = 0;
-    mRotation.mUnk_06 = -0x4000;
-    mRotation.mUnk_08 = 0;
+    mRotation.mAngleX = 0;
+    mRotation.mAngleY = -0x4000;
+    mRotation.mAngleZ = 0;
     mModel.StartAnimation(0xd, 0);
     SetState(0xc);
 }
@@ -477,9 +477,9 @@ void TitleCharacter::StartMovingLeftAfterAnimationFrame() {
     }
     mTargetSpeed = 0x2300;
     mSpeedPerCall = 0x200;
-    mMoveRotation.mUnk_04 = 0;
-    mMoveRotation.mUnk_06 = -0x4000;
-    mMoveRotation.mUnk_08 = 0;
+    mMoveRotation.mAngleX = 0;
+    mMoveRotation.mAngleY = -0x4000;
+    mMoveRotation.mAngleZ = 0;
     mModel.StartAnimation(1, 0);
     SetState(0xd);
 }
@@ -510,12 +510,12 @@ void TitleCharacter::MoveRightFromEdgeOnCreator() {
     }
     mPos.x = -0xa0000;
     mTargetSpeed = 0x2500;
-    mMoveRotation.mUnk_04 = 0;
-    mMoveRotation.mUnk_06 = 0x4000;
-    mMoveRotation.mUnk_08 = 0;
-    mRotation.mUnk_04 = 0;
-    mRotation.mUnk_06 = 0x4000;
-    mRotation.mUnk_08 = 0;
+    mMoveRotation.mAngleX = 0;
+    mMoveRotation.mAngleY = 0x4000;
+    mMoveRotation.mAngleZ = 0;
+    mRotation.mAngleX = 0;
+    mRotation.mAngleY = 0x4000;
+    mRotation.mAngleZ = 0;
     SetState(0xf);
 }
 
@@ -537,12 +537,12 @@ void TitleCharacter::MoveLeftOnCreatorState() {
         return;
     }
     mTargetSpeed = 0x2300;
-    mMoveRotation.mUnk_04 = 0;
-    mMoveRotation.mUnk_06 = -0x4000;
-    mMoveRotation.mUnk_08 = 0;
-    mRotation.mUnk_04 = 0;
-    mRotation.mUnk_06 = -0x4000;
-    mRotation.mUnk_08 = 0;
+    mMoveRotation.mAngleX = 0;
+    mMoveRotation.mAngleY = -0x4000;
+    mMoveRotation.mAngleZ = 0;
+    mRotation.mAngleX = 0;
+    mRotation.mAngleY = -0x4000;
+    mRotation.mAngleZ = 0;
     mModel.StartAnimation(2, 0);
     SetState(0x11);
 }
@@ -574,9 +574,9 @@ void TitleCharacter::FaceRightAfterAnimationEnd() {
         return;
     }
     StartSoundId(0xfe, &mPos);
-    mRotation.mUnk_04 = 0;
-    mRotation.mUnk_06 = 0x4000;
-    mRotation.mUnk_08 = 0;
+    mRotation.mAngleX = 0;
+    mRotation.mAngleY = 0x4000;
+    mRotation.mAngleZ = 0;
     mCreator->SetState(0xe);
     mModel.StartAnimation(0xd, 0);
     SetState(0x14);
@@ -591,12 +591,12 @@ void TitleCharacter::StartMovingLeftWithRunAnimation() {
     }
     mTargetSpeed = 0x2300;
     mSpeedPerCall = 0x200;
-    mMoveRotation.mUnk_04 = 0;
-    mMoveRotation.mUnk_06 = -0x4000;
-    mMoveRotation.mUnk_08 = 0;
-    mRotation.mUnk_04 = 0;
-    mRotation.mUnk_06 = -0x4000;
-    mRotation.mUnk_08 = 0;
+    mMoveRotation.mAngleX = 0;
+    mMoveRotation.mAngleY = -0x4000;
+    mMoveRotation.mAngleZ = 0;
+    mRotation.mAngleX = 0;
+    mRotation.mAngleY = -0x4000;
+    mRotation.mAngleZ = 0;
     mModel.StartAnimation(2, 0);
     SetState(0x15);
 }
@@ -620,12 +620,12 @@ void TitleCharacter::MoveRightOnCreatorState() {
     StartSoundId(0xff, &mPos);
     mTargetSpeed = 0x2300;
     mMoveSpeed = 0x2300;
-    mMoveRotation.mUnk_04 = 0;
-    mMoveRotation.mUnk_06 = 0x4000;
-    mMoveRotation.mUnk_08 = 0;
-    mRotation.mUnk_04 = 0;
-    mRotation.mUnk_06 = 0x4000;
-    mRotation.mUnk_08 = 0;
+    mMoveRotation.mAngleX = 0;
+    mMoveRotation.mAngleY = 0x4000;
+    mMoveRotation.mAngleZ = 0;
+    mRotation.mAngleX = 0;
+    mRotation.mAngleY = 0x4000;
+    mRotation.mAngleZ = 0;
     SetState(0x17);
 }
 
@@ -656,12 +656,12 @@ void TitleCharacter::FaceLeftAfterAnimationEnd() {
         return;
     }
     StartSoundId(0xf6, &mPos);
-    mMoveRotation.mUnk_04 = 0;
-    mMoveRotation.mUnk_06 = -0x4000;
-    mMoveRotation.mUnk_08 = 0;
-    mRotation.mUnk_04 = 0;
-    mRotation.mUnk_06 = -0x4000;
-    mRotation.mUnk_08 = 0;
+    mMoveRotation.mAngleX = 0;
+    mMoveRotation.mAngleY = -0x4000;
+    mMoveRotation.mAngleZ = 0;
+    mRotation.mAngleX = 0;
+    mRotation.mAngleY = -0x4000;
+    mRotation.mAngleZ = 0;
     mModel.StartAnimation(0xe, 0);
     SetState(0x1a);
 }
@@ -690,7 +690,7 @@ void TitleCharacter::AdvanceJumpUntilLanding() {
         if (mCreator->mState == 0x10) {
             mCreator->SetState(0x11);
             {
-                UnkStruct_02039208 emitterPoint = mPos;
+                Vector emitterPoint = mPos;
                 emitterPoint.y += 0x18000;
                 CreateEmitterAt(4, &emitterPoint);
                 CreateEmitterAt(5, &emitterPoint);
@@ -728,12 +728,12 @@ void TitleCharacter::FaceRightWhenStopped() {
     if (mVelocity.x != 0) {
         return;
     }
-    mRotation.mUnk_04 = 0;
-    mRotation.mUnk_06 = 0x4000;
-    mRotation.mUnk_08 = 0;
-    mMoveRotation.mUnk_04 = 0;
-    mMoveRotation.mUnk_06 = 0x4000;
-    mMoveRotation.mUnk_08 = 0;
+    mRotation.mAngleX = 0;
+    mRotation.mAngleY = 0x4000;
+    mRotation.mAngleZ = 0;
+    mMoveRotation.mAngleX = 0;
+    mMoveRotation.mAngleY = 0x4000;
+    mMoveRotation.mAngleZ = 0;
     mModel.StartAnimation(0xe, 0);
     SetState(0x1e);
 }
@@ -767,9 +767,9 @@ void TitleCharacter::StartCircleOnCreatorState() {
     mScale.x = 0x200;
     mScale.y = 0x200;
     mScale.z = 0x200;
-    mRotation.mUnk_04 = 0;
-    mRotation.mUnk_06 = -0x4000;
-    mRotation.mUnk_08 = 0;
+    mRotation.mAngleX = 0;
+    mRotation.mAngleY = -0x4000;
+    mRotation.mAngleZ = 0;
     SetState(0x21);
 }
 
@@ -830,12 +830,12 @@ void TitleCharacter::StartMovingLeftWithLRunAnimation() {
     }
     mTargetSpeed = 0x2300;
     mSpeedPerCall = 0x200;
-    mMoveRotation.mUnk_04 = 0;
-    mMoveRotation.mUnk_06 = -0x4000;
-    mMoveRotation.mUnk_08 = 0;
-    mRotation.mUnk_04 = 0;
-    mRotation.mUnk_06 = -0x4000;
-    mRotation.mUnk_08 = 0;
+    mMoveRotation.mAngleX = 0;
+    mMoveRotation.mAngleY = -0x4000;
+    mMoveRotation.mAngleZ = 0;
+    mRotation.mAngleX = 0;
+    mRotation.mAngleY = -0x4000;
+    mRotation.mAngleZ = 0;
     mModel.StartAnimation(0xf, 0);
     SetState(0x27);
 }
@@ -861,12 +861,12 @@ void TitleCharacter::MoveRightWithLRunOnCreatorState() {
     }
     mTargetSpeed = 0x2300;
     mMoveSpeed = 0x2300;
-    mMoveRotation.mUnk_04 = 0;
-    mMoveRotation.mUnk_06 = 0x4000;
-    mMoveRotation.mUnk_08 = 0;
-    mRotation.mUnk_04 = 0;
-    mRotation.mUnk_06 = 0x4000;
-    mRotation.mUnk_08 = 0;
+    mMoveRotation.mAngleX = 0;
+    mMoveRotation.mAngleY = 0x4000;
+    mMoveRotation.mAngleZ = 0;
+    mRotation.mAngleX = 0;
+    mRotation.mAngleY = 0x4000;
+    mRotation.mAngleZ = 0;
     mModel.StartAnimation(0xf, 0);
     StartSoundId(0xfb, &mPos);
     SetState(0x29);
@@ -879,9 +879,9 @@ void TitleCharacter::StopAtRightLimitAndNotifyCreator() {
     }
     mMoveSpeed = 0;
     mSpeedPerCall = 0;
-    mRotation.mUnk_04 = 0;
-    mRotation.mUnk_06 = -0x4000;
-    mRotation.mUnk_08 = 0;
+    mRotation.mAngleX = 0;
+    mRotation.mAngleY = -0x4000;
+    mRotation.mAngleZ = 0;
     mModel.StartAnimation(0x10, 0);
     SetState(0x2a);
     mCreator->SetState(0x16);
@@ -895,9 +895,9 @@ void TitleCharacter::StartCircleWithLRunOnCreatorState() {
     mScale.x = 0x200;
     mScale.y = 0x200;
     mScale.z = 0x200;
-    mRotation.mUnk_04 = 0;
-    mRotation.mUnk_06 = -0x4000;
-    mRotation.mUnk_08 = 0;
+    mRotation.mAngleX = 0;
+    mRotation.mAngleY = -0x4000;
+    mRotation.mAngleZ = 0;
     mModel.StartAnimation(0xf, 0);
     SetState(0x2b);
 }

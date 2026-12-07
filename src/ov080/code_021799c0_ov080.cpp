@@ -36,7 +36,7 @@ static inline BOOL func_ov080_0217a3c8_inline(Unk021799c0Fn *a, Unk021799c0Fn *b
     return FALSE;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Process *func_ov080_0217b880() {
     return new Gasagoso();
@@ -68,7 +68,7 @@ void Gasagoso::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void Gasagoso::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
+void Gasagoso::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     if (mBehaviorState == 2) {
         return;
     }
@@ -106,7 +106,7 @@ void Gasagoso::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b
         }
         mFacing = IsRightOfOther(b);
         mTargetRotationY = data_ov000_020c4ec8[mFacing];
-        mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
+        mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
         return;
     }
     if (GetBlueShellSlideKind(b) == 1) {
@@ -185,23 +185,23 @@ BOOL Gasagoso::TryFinishRotationsAfterDrop() {
         return TRUE;
     }
     if ((mRotationDoneFlags & 1) == 0) {
-        if (func_020433f8(&mRotation.mUnk_04, mTargetRotationX, 0x400) != 0) {
+        if (func_020433f8(&mRotation.mAngleX, mTargetRotationX, 0x400) != 0) {
             mRotationDoneFlags = mRotationDoneFlags | 1;
         }
     }
     if ((mRotationDoneFlags & 2) == 0) {
-        if (func_020433f8(&mRotation.mUnk_06, mTargetRotationY, 0x400) != 0) {
+        if (func_020433f8(&mRotation.mAngleY, mTargetRotationY, 0x400) != 0) {
             mRotationDoneFlags = mRotationDoneFlags | 2;
         }
     }
     u8 v1 = mRotationDoneFlags;
     if ((v1 & 4) == 0) {
-        s32 v2 = mUnk_4ac.mUnk_08 + 0x2000;
+        s32 v2 = mUnk_4ac.mY + 0x2000;
         if (v2 >= 0) {
             mRotationDoneFlags = v1 | 4;
             v2 = 0;
         }
-        mUnk_4ac.mUnk_08 = v2;
+        mUnk_4ac.mY = v2;
     }
     if ((mRotationDoneFlags & 8) == 0) {
         mNodeRotationX = mNodeRotationX + 0x800;
@@ -495,7 +495,7 @@ BOOL Gasagoso::AdvanceSpinWithOscillation() {
                 mSpinSpeed = 0x100;
             }
         }
-        mRotation.mUnk_06 += mSpinSpeed;
+        mRotation.mAngleY += mSpinSpeed;
         mUnk_3f4.mUnk_90.func_0201feb8();
     }
     return TRUE;
@@ -511,7 +511,7 @@ BOOL Gasagoso::AdvanceLengthDownToStart() {
             mCurveLength = 0x40000;
             SetCurrentFunc(&gUntilSlotObjectNearFuncEntry);
         }
-        func_020433f8(&mRotation.mUnk_06, 0, 0x800);
+        func_020433f8(&mRotation.mAngleY, 0, 0x800);
         mUnk_3f4.mUnk_90.func_0201feb8();
     }
     return TRUE;
@@ -818,7 +818,7 @@ BOOL Gasagoso::AdvanceDefeatedFlightState() {
         AdvanceCurveLengthDown();
     }
     ((UnkStruct_020ccb50 *) &mCurve)->Update();
-    mRotation.mUnk_04 += 0x300;
+    mRotation.mAngleX += 0x300;
     AdvanceVelocityY();
     AdvancePosByVelocity();
     mPos.func_ov000_0209c590(&mPrevPos, mUnk_350, 1);
@@ -837,7 +837,7 @@ BOOL Gasagoso::AdvanceSoundStartedFlightState() {
         AdvanceCurveLengthDown();
     }
     ((UnkStruct_020ccb50 *) &mCurve)->Update();
-    mRotation.mUnk_04 += 0xc00;
+    mRotation.mAngleX += 0xc00;
     AdvancePosByVelocity();
     AdvanceVelocityY();
     mUnk_3f4.mUnk_90.func_0201feb8();
@@ -925,10 +925,10 @@ s32 Gasagoso::TryInitOnCreate() {
     mCollider.mUnk_14.mHalfWidth = mColliderSizeHorizontal;
     mCollider.mUnk_14.mHalfHeight = mColliderSizeVertical;
     mIsColliderAdded = 0;
-    mUnk_4a0.mUnk_04 = 0;
-    mUnk_4a0.mUnk_08 = 0x10000;
-    mUnk_4ac.mUnk_04 = 0;
-    mUnk_4ac.mUnk_08 = -0x8000;
+    mUnk_4a0.mX = 0;
+    mUnk_4a0.mY = 0x10000;
+    mUnk_4ac.mX = 0;
+    mUnk_4ac.mY = -0x8000;
     s32 v4 = MUL_FIXED12_ROUNDED(mScale.y, 0x1000);
     mCenterOffset.x = 0;
     mCenterOffset.y = v4;
@@ -937,24 +937,24 @@ s32 Gasagoso::TryInitOnCreate() {
     mUnk_4b8 = 0;
     mUnk_49c = -1;
     if (mNearRangeIndex != 0) {
-        mEndBoundsSize.mUnk_04 = 0x20;
-        mEndBoundsSize.mUnk_08 = 0x80;
-        mBoundsOffset.mUnk_04 = 0;
-        mBoundsOffset.mUnk_08 = 0;
-        mViewBoundsSize.mUnk_04 = 0;
-        mViewBoundsSize.mUnk_08 = 0;
+        mEndBoundsSize.mX = 0x20;
+        mEndBoundsSize.mY = 0x80;
+        mBoundsOffset.mX = 0;
+        mBoundsOffset.mY = 0;
+        mViewBoundsSize.mX = 0;
+        mViewBoundsSize.mY = 0;
     } else {
-        mEndBoundsSize.mUnk_04 = 0x20;
-        mEndBoundsSize.mUnk_08 = 0x100;
-        mBoundsOffset.mUnk_04 = 0;
-        mBoundsOffset.mUnk_08 = 0x80;
-        mViewBoundsSize.mUnk_04 = 0;
-        mViewBoundsSize.mUnk_08 = 0;
+        mEndBoundsSize.mX = 0x20;
+        mEndBoundsSize.mY = 0x100;
+        mBoundsOffset.mX = 0;
+        mBoundsOffset.mY = 0x80;
+        mViewBoundsSize.mX = 0;
+        mViewBoundsSize.mY = 0;
     }
-    UnkStruct_02039208 v2(mPos.x, mPos.y + 0x8000, mPos.z - 0x20000);
+    Vector v2(mPos.x, mPos.y + 0x8000, mPos.z - 0x20000);
     mCurveLength = 0x40000;
     mUnk_5d4 = mCurveLength;
-    UnkStruct_02039208 v3;
+    Vector v3;
     mUnk_5b0.x = v2.x;
     mUnk_5b0.y = v2.y;
     mUnk_5b0.z = v2.z;
@@ -965,7 +965,7 @@ s32 Gasagoso::TryInitOnCreate() {
     v3 = ((UnkStruct_020ccb50 *) &mCurve)->GetOffsetPosition();
     mPos.x = v3.x;
     mPos.y = v3.y;
-    mRotation.mUnk_04 = 0x3c00;
+    mRotation.mAngleX = 0x3c00;
     mNodeRotationX = -0x3000;
     mUnk_3f4.StartAnimation(1, 0, 0x800, 0);
     if (mIsInactive != 0) {
@@ -984,7 +984,7 @@ BOOL Gasagoso::AdvanceNormalState() {
         if (mCurveLengthDownProgress == 1) {
             AdvanceCurveLengthDown();
         }
-        UnkStruct_02039208 v1;
+        Vector v1;
         v1 = ((UnkStruct_020ccb50 *) &mCurve)->GetOffsetPosition();
         if (mCurveLengthDownProgress == 0) {
             mPos.x = v1.x;
@@ -1015,5 +1015,5 @@ void Gasagoso::func_v67() {
 
 const Unk0216c014 data_ov080_0217d29c = {0, 0, 0};
 const Unk0216c014 data_ov080_0217d2a8 = {0, 0x10000, 0x7000};
-const Unk020a47a0 data_ov080_0217d2b4 = {0, 0x1000, 0x6000, 0x7000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
+const ColliderParams data_ov080_0217d2b4 = {0, 0x1000, 0x6000, 0x7000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
 Unk0204c9a4W data_ov080_0217d6e0 = {{func_ov080_0217b880, 0x75, 0x87}, LoadGasagosoFiles};

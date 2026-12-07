@@ -45,33 +45,33 @@ void Dossun::AdvanceCurrentFuncOrDefault() {
 
 void Dossun::ReactToPowerThreeContact() {
     ReactiveObject::ReactToPowerThreeContact();
-    mRotation.mUnk_06 = 0;
+    mRotation.mAngleY = 0;
 }
 
 void Dossun::func_v47() {
     ReactiveObject::func_v47();
-    mRotation.mUnk_06 = 0;
+    mRotation.mAngleY = 0;
 }
 
 void Dossun::ReactToPlayerAttack() {
     ReactiveObject::ReactToPlayerAttack();
-    mRotation.mUnk_06 = 0;
+    mRotation.mAngleY = 0;
 }
 
 void Dossun::ReactToBlueShellSlide() {
     ReactiveObject::ReactToBlueShellSlide();
-    mRotation.mUnk_06 = 0;
+    mRotation.mAngleY = 0;
 }
 
 s32 Dossun::ReactToHazard() {
     ReactiveObject::ReactToHazard();
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
-    mRotation.mUnk_06 = 0;
+    mRotation.mAngleY = 0;
     return 0;
 }
 
 BOOL Dossun::AdvanceDefeatedFlightState() {
-    mRotation.mUnk_06 = 0;
+    mRotation.mAngleY = 0;
     AdvanceVelocityY();
     AdvancePosByVelocity();
     RequestEndIfOutOfBounds((u32) ((mFlags & 2) << 15) >> 16);
@@ -79,7 +79,7 @@ BOOL Dossun::AdvanceDefeatedFlightState() {
 }
 
 BOOL Dossun::AdvanceSoundStartedFlightState() {
-    mRotation.mUnk_06 = 0;
+    mRotation.mAngleY = 0;
     AdvancePosByVelocity();
     AdvanceVelocityY();
     RequestEndIfOutOfBounds((u32) ((mFlags & 2) << 15) >> 16);
@@ -131,10 +131,10 @@ BOOL Dossun::func_ov024_0213dfa8() {
             mUnk_4ec = mUnk_4ec - 1;
             if (mUnk_4ec & 2) {
                 mUnk_4ee = mUnk_4ee ^ 1;
-                mUnk_490.mUnk_04 = data_ov024_0213f1c0[mUnk_4ee];
+                mUnk_490.mX = data_ov024_0213f1c0[mUnk_4ee];
             }
         } else {
-            mUnk_490.mUnk_04 = 0;
+            mUnk_490.mX = 0;
             SetCurrentFunc(&data_ov024_0213fa90);
         }
     }
@@ -250,12 +250,12 @@ s32 Dossun::TryInitOnCreate() {
         mCenterOffset.x = 0;
         mCenterOffset.y = 0x12000;
         mCenterOffset.z = 0;
-        mEndBoundsSize.mUnk_04 = 0x20;
-        mEndBoundsSize.mUnk_08 = 0x40;
-        mBoundsOffset.mUnk_04 = 0;
-        mBoundsOffset.mUnk_08 = 0;
-        mViewBoundsSize.mUnk_04 = 0x20;
-        mViewBoundsSize.mUnk_08 = 0x40;
+        mEndBoundsSize.mX = 0x20;
+        mEndBoundsSize.mY = 0x40;
+        mBoundsOffset.mX = 0;
+        mBoundsOffset.mY = 0;
+        mViewBoundsSize.mX = 0x20;
+        mViewBoundsSize.mY = 0x40;
     } else {
         mUnk_4e4 = 1;
         mUnk_4d0.mUnk_00 = 0x16002001;
@@ -274,10 +274,10 @@ s32 Dossun::TryInitOnCreate() {
     mCollider.AddToColliderList();
     mUnk_49d = 0xff;
     mUnk_49c = 0;
-    mUnk_484.mUnk_04 = 0;
-    mUnk_484.mUnk_08 = 0;
-    mUnk_490.mUnk_04 = 0;
-    mUnk_490.mUnk_08 = 0;
+    mUnk_484.mX = 0;
+    mUnk_484.mY = 0;
+    mUnk_490.mX = 0;
+    mUnk_490.mY = 0;
     mTargetVelocity.x = 0;
     mTargetVelocity.y = -0x8000;
     mTargetVelocity.z = 0;
@@ -295,14 +295,14 @@ BOOL Dossun::AdvanceNormalState() {
 Unk0213f6f0Fn data_ov024_0213faa0;
 Unk0213f6f0Fn data_ov024_0213fab0;
 Unk0213f6f0Fn data_ov024_0213faa8;
-const Unk020a47a0 data_ov024_0213f214 = {0, 0x23000, 0x18000, 0x1d000, 4, 0, 0x83, 4, 0, func_ov000_02098c78};
+const ColliderParams data_ov024_0213f214 = {0, 0x23000, 0x18000, 0x1d000, 4, 0, 0x83, 4, 0, func_ov000_02098c78};
 const Unk0216c014 data_ov024_0213f1e8 = {1, -0xf000, 0xf000, {0x24000}};
 const s32 data_ov024_0213f1c0[2] = {0x2000, 0};
 Unk0213f6f0Fn data_ov024_0213fa90;
 Unk0213f6f0Fn data_ov024_0213fab8;
 Unk0204c9a4W data_ov024_0213f6d0 = {{func_ov024_0213e400, 0x25, 0x33}, LoadDossunFiles};
 const Unk0216c014 data_ov024_0213f1c8 = {1, -0x1f000, 0x1f000, {0x48000}};
-const Unk020a47a0 data_ov024_0213f1f8 = {0, 0x12000, 0xd000, 0xf000, 4, 0, 0x83, 4, 0, func_ov000_02098c78};
+const ColliderParams data_ov024_0213f1f8 = {0, 0x12000, 0xd000, 0xf000, 4, 0, 0x83, 4, 0, func_ov000_02098c78};
 const s32 data_ov024_0213f1b8[2] = {0x30000, 0x50000};
 const Unk0216c014 data_ov024_0213f1d8 = {1, -0xf000, 0xf000, {0x1000}};
 Unk0204c9a4W data_ov024_0213f6dc = {{func_ov024_0213e398, 0x26, 0x34}, LoadDossunFiles};

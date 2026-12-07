@@ -7,7 +7,7 @@
 #include "main/code_0201a834.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
@@ -79,7 +79,7 @@ BOOL BalanceA::func_ov048_02147948(s32 a) {
             mUnk_500 = 0x2a00;
             SetCurrentFunc(&BalanceA::func_ov048_021478e0, 0);
         }
-        mRotation.mUnk_08 = mUnk_500;
+        mRotation.mAngleZ = mUnk_500;
         func_ov048_02147a34();
         s32 v2 = mUnk_502;
         s32 v3 = mUnk_500;
@@ -135,7 +135,7 @@ BOOL BalanceA::AdvanceNormalState() {
 
 s32 BalanceA::DrawObject() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    func_0204485c(&data_0208b6e8, mRotation.mUnk_08);
+    func_0204485c(&data_0208b6e8, mRotation.mAngleZ);
     mBalanceANsbmd.mUnk_60 = data_0208b6e8;
     mBalanceANsbmd.DrawWithScale(&mScale);
     return 1;

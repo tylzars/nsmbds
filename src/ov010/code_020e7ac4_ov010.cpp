@@ -6,7 +6,7 @@
 #include "code_0205a340.h"
 #include "code_0205a094.h"
 
-static inline Vec3 *func_ov010_020e6f0c_inline(UnkStruct_02039208 *p) {
+static inline Vec3 *func_ov010_020e6f0c_inline(Vector *p) {
     return p;
 }
 
@@ -14,7 +14,7 @@ static inline BOOL IsPlayerGiant(SlotPlayer *a) {
     return a->mPower == 3;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 IHanmmerKindModel::IHanmmerKindModel() {}
 
@@ -34,17 +34,17 @@ s32 IHanmmerKindModel::TryCreateModel() {
 
 void IHanmmerKindModel::DrawProjectileModel(s32 projectileAddress) {
     ModelProjectile *projectile = (ModelProjectile *) projectileAddress;
-    UnkStruct_02039208 drawPos;
-    UnkStruct_02039208 *posAddress = &projectile->mPos;
+    Vector drawPos;
+    Vector *posAddress = &projectile->mPos;
     drawPos.x = posAddress->x;
     drawPos.y = posAddress->y;
     drawPos.z = posAddress->z;
-    UnkStruct_020391f8 drawRotation(projectile->mRotation);
+    Rotation drawRotation(projectile->mRotation);
     func_ov000_020a04c0(&drawPos, &drawRotation, 1);
     func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-    func_02044888(&data_0208b6e8, drawRotation.mUnk_06);
-    func_020448b4(&data_0208b6e8, drawRotation.mUnk_04);
-    func_0204485c(&data_0208b6e8, drawRotation.mUnk_08);
+    func_02044888(&data_0208b6e8, drawRotation.mAngleY);
+    func_020448b4(&data_0208b6e8, drawRotation.mAngleX);
+    func_0204485c(&data_0208b6e8, drawRotation.mAngleZ);
     mModelRender.mUnk_60 = data_0208b6e8;
     mModelRender.DrawWithScale(func_ov010_020e6f0c_inline(&projectile->mScale));
 }
@@ -58,8 +58,8 @@ BOOL ModelProjectile::SetupSecondKind() {
 
 extern "C" const s16 gSecondKindDirectionAngles[2] = {0, -0x8000};
 extern "C" const s32 gSecondKindVelocityXs[2] = {0xf00, -0xf00};
-extern "C" const Unk0200ace4 gSecondKindBoundsRect = {0, 0x8000, 0x8000, 0x8000};
-extern "C" const Unk020a47a0 gSecondKindColliderParams = {0, 0, 0x4000, 0x4000, 4, 0, 1, 0, 0, NULL};
+extern "C" const BoundsRect gSecondKindBoundsRect = {0, 0x8000, 0x8000, 0x8000};
+extern "C" const ColliderParams gSecondKindColliderParams = {0, 0, 0x4000, 0x4000, 4, 0, 1, 0, 0, NULL};
 
 BOOL ModelProjectile::func_ov010_020e7ccc() {
     ((Transient *) this)->DrawWithKindModelInPool();
@@ -73,7 +73,7 @@ BOOL ModelProjectile::AdvanceSecondKind() {
         mVelocity.y = 0x2600;
         mVelocityYLimit = -0x4000;
         mVelocityYPerCall = -0x1e0;
-        mRotation.mUnk_06 = gSecondKindDirectionAngles[mInitValue & 1];
+        mRotation.mAngleY = gSecondKindDirectionAngles[mInitValue & 1];
         mUnk_8c = 9;
     } else if (mCurrentFuncStep != -1) {
         if (mUnk_8c != 0) {
@@ -82,7 +82,7 @@ BOOL ModelProjectile::AdvanceSecondKind() {
         if (mUnk_8c == 1) {
             mPos.z = 0x1c0000;
         }
-        mRotation.mUnk_08 = mRotation.mUnk_08 - 0x800;
+        mRotation.mAngleZ = mRotation.mAngleZ - 0x800;
         UpdateVelocityY();
         UpdatePos();
         if (ApplySecondKindContact() == 0) {
@@ -96,7 +96,7 @@ BOOL ModelProjectile::AdvanceSecondKind() {
 }
 
 BOOL ModelProjectile::ApplySecondKindContact() {
-    UnkStruct_020a4820 *collider = &gModelProjectileCollider;
+    Collider *collider = &gModelProjectileCollider;
     collider->func_ov000_020a4714();
     if ((collider->func_ov000_020a445c(&mPos, &gSecondKindColliderParams, 0, 0) & 1) != 0) {
         SlotPlayer *object = func_ov000_020a3d68(collider);
@@ -114,7 +114,7 @@ BOOL ModelProjectile::ApplySecondKindContact() {
     return 0;
 }
 
-void func_ov010_020e7ac4(UnkStruct_020a4820 *self, UnkStruct_020a4820 *other) {
+void func_ov010_020e7ac4(Collider *self, Collider *other) {
     ReactiveObject *otherOwner = (ReactiveObject *) other->mOwner;
     if (otherOwner->mGroup == 2) {
         if (otherOwner->mKindNumber == 0x59) {

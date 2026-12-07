@@ -20,7 +20,7 @@ static inline BOOL func_ov010_020cf290_inline(ReactiveObject *a) {
     return a->mGroup == 2;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 UnkStruct_020cee34::UnkStruct_020cee34() {}
 
@@ -31,29 +31,29 @@ void UnkStruct_020cee34::func_v67() {}
 void UnkStruct_020cee34::RefreshNodePositionsAfterDraw() {}
 
 s32 UnkStruct_020cee34::DrawObject() {
-    UnkStruct_02039208 a(mPos);
-    UnkStruct_020391f8 b = mRotation;
+    Vector a(mPos);
+    Rotation b = mRotation;
     if (mUnk_3d2 != 0) {
-        b.mUnk_06 = mUnk_49e;
+        b.mAngleY = mUnk_49e;
     }
     func_v67();
     if (mUnk_4b9 != 0xff) {
         NNS_G3dMdlSetMdlAlphaAll(mUnk_3f4.mUnk_58, mUnk_4b9);
     }
-    a.x = a.x + mUnk_4ac.mUnk_04;
-    a.y = a.y + mUnk_4ac.mUnk_08;
+    a.x = a.x + mUnk_4ac.mX;
+    a.y = a.y + mUnk_4ac.mY;
     this->RefreshDrawScale();
     func_ov000_020a04c0(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-    func_02044888(&data_0208b6e8, b.mUnk_06);
-    if (mUnk_4a0.mUnk_08 == 0) {
-        func_020448b4(&data_0208b6e8, b.mUnk_04);
+    func_02044888(&data_0208b6e8, b.mAngleY);
+    if (mUnk_4a0.mY == 0) {
+        func_020448b4(&data_0208b6e8, b.mAngleX);
     } else {
-        ConcatTranslationMatrix(&data_0208b6e8, 0, mUnk_4a0.mUnk_08, 0);
-        func_020448b4(&data_0208b6e8, b.mUnk_04);
-        ConcatTranslationMatrix(&data_0208b6e8, 0, -mUnk_4a0.mUnk_08, 0);
+        ConcatTranslationMatrix(&data_0208b6e8, 0, mUnk_4a0.mY, 0);
+        func_020448b4(&data_0208b6e8, b.mAngleX);
+        ConcatTranslationMatrix(&data_0208b6e8, 0, -mUnk_4a0.mY, 0);
     }
-    func_0204485c(&data_0208b6e8, b.mUnk_08);
+    func_0204485c(&data_0208b6e8, b.mAngleZ);
     mUnk_3f4.mUnk_60 = data_0208b6e8;
     if (mUnk_4b8 != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_3f4.mUnk_58, 1);

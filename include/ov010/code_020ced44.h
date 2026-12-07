@@ -16,7 +16,7 @@ public:
     void KnockBackContactSlots();
     void KnockBackSlotPlayer(u32 a);
 
-    /* 3f4 */ UnkStruct_020391e8 mBumpScale;
+    /* 3f4 */ PlaneVector mBumpScale;
     /* 400 */ s32 mHomePosY;
     /* 404 */ u8 mContentStruck;
     /* 405 */ s8 mContactSlots[2];
@@ -69,9 +69,9 @@ public:
     /* 41c */ Unk020abcfc mUnk_41c;
     /* 488 */ Unk020ab18cA mUnk_488;
     /* 4a4 */ u8 pad_4a4[0x4b4 - 0x4a4];
-    /* 4b4 */ UnkStruct_02039208 mUnk_4b4;
-    /* 4c4 */ UnkStruct_02039208 mUnk_4c4;
-    /* 4d4 */ UnkStruct_020391e8 mUnk_4d4;
+    /* 4b4 */ Vector mUnk_4b4;
+    /* 4c4 */ Vector mUnk_4c4;
+    /* 4d4 */ PlaneVector mUnk_4d4;
     /* 4e0 */ Unk020cf544Fn *mCurrentFuncEntry;
     /* 4e4 */ u8 pad_4e4[4];
     /* 4e8 */ s32 mUnk_4e8;
@@ -97,7 +97,7 @@ public:
     /* 511 */ u8 pad_511[3];
 };
 
-void func_ov010_020d0984(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
+void func_ov010_020d0984(Collider *a, Collider *b);
 void RecordStrikerSlot(BumpingBlock *block, ReactiveObject *touchingObject);
 void RecordSideContact(BumpingBlock *block, ReactiveObject *touchingObject);
 void RecordStrikerSlotAndStartBump(BumpingBlock *block, ReactiveObject *touchingObject);
@@ -108,7 +108,7 @@ extern const s32 data_ov010_02121438[2];
 extern const Unk0216c014 data_ov010_02121440;
 extern const Unk0216c014 data_ov010_0212144c;
 extern const u16 data_ov010_02121458[10];
-extern const Unk020a47a0 data_ov010_0212146c;
+extern const ColliderParams data_ov010_0212146c;
 extern const s32 data_ov010_02121488[9];
 extern u8 data_ov010_02124020[32];
 extern Unk020cf544Fn data_ov010_02129348;

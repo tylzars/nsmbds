@@ -12,7 +12,7 @@
 #include "autoload_3/data_02085b10.h"
 #include "main/code_0201a834.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
@@ -103,7 +103,7 @@ BOOL UnkStruct_0217fa64::AdvanceNormalState() {
 }
 
 s32 UnkStruct_0217fa64::DrawObject() {
-    UnkStruct_02039208 v1 = mPos;
+    Vector v1 = mPos;
     v1.x = v1.x & -0x1000;
     v1.y = v1.y & -0x1000;
     NNS_G3dGeFlushBuffer();

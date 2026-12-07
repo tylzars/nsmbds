@@ -3,8 +3,8 @@
 #include "types.h"
 
 class Process;
-class UnkStruct_020a4820;
+class Collider;
 
 BOOL func_ov090_02181ec8(void);
 Process *func_ov090_02181ee0(void);
-void func_ov090_02181d38(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
+void func_ov090_02181d38(Collider *a, Collider *b);

@@ -8,7 +8,7 @@
 #include "code_01ff9010.h"
 #include "code_01ffcedc.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
 inline UnkStruct_02123d10::~UnkStruct_02123d10() {}
@@ -198,7 +198,7 @@ void UnkStruct_020cc2e0B::FlushAndDrawStrip() {
     reg_G3_END_VTXS = 0;
 }
 
-void UnkStruct_020cc2e0B::InitAtPosition(UnkStruct_02039208 *position, u8 b) {
+void UnkStruct_020cc2e0B::InitAtPosition(Vector *position, u8 b) {
     mUnk_489 = b;
     s32 y = position->y + 0x78000;
     s32 z = position->z;

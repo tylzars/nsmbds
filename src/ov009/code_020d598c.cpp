@@ -9,7 +9,7 @@
 #include "ov009/code_020d48d8.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk0204c9a4W data_ov009_020dacdc = {{func_ov009_020d5d58, 0x133, 0x12a}, LoadShellGreenBNsbmd};
 
@@ -32,9 +32,9 @@ void func_ov009_020d5cd8(ShellGreenB *a) {
     a->mPos.x = 0x150000;
     a->mPos.y = -0xa0000;
     a->mPos.z = 0;
-    a->mRotation.mUnk_04 = 0;
-    a->mRotation.mUnk_06 = -0x4000;
-    a->mRotation.mUnk_08 = 0;
+    a->mRotation.mAngleX = 0;
+    a->mRotation.mAngleY = -0x4000;
+    a->mRotation.mAngleZ = 0;
     a->mScale.x = 0x1932;
     a->mScale.y = 0x1932;
     a->mScale.z = 0x1932;
@@ -57,7 +57,7 @@ s32 ShellGreenB::DrawObject() {
         return TRUE;
     }
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    ConcatRotationsZYX(&data_0208b6e8, mRotation.mUnk_04, mRotation.mUnk_06, mRotation.mUnk_08);
+    ConcatRotationsZYX(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
     mShellGreenBNsbmd.mUnk_60 = data_0208b6e8;
     mShellGreenBNsbmd.DrawWithScale(&mScale);
     return TRUE;
@@ -71,7 +71,7 @@ s32 ShellGreenB::AdvanceOnExecute() {
     ApproachTargetSpeed();
     AdvancePosFromSpeed(0);
     (this->*mStateHandler)();
-    mRotation.mUnk_06 = mRotation.mUnk_06 + 0x1000;
+    mRotation.mAngleY = mRotation.mAngleY + 0x1000;
     mCreator->StartHanaAnimationOnPass(this);
     return TRUE;
 }
@@ -81,9 +81,9 @@ void ShellGreenB::MoveLeftOnCreatorState() {
         return;
     }
     mMoveSpeed = 0x3100;
-    mMoveRotation.mUnk_04 = 0;
-    mMoveRotation.mUnk_06 = -0x4000;
-    mMoveRotation.mUnk_08 = 0;
+    mMoveRotation.mAngleX = 0;
+    mMoveRotation.mAngleY = -0x4000;
+    mMoveRotation.mAngleZ = 0;
     SetState(1);
 }
 

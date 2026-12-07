@@ -24,7 +24,7 @@ public:
     /* 08 */ ITestKui *mMembers[12];
 };
 
-class UnkStruct_020a4820;
+class Collider;
 
 class ITestKui : public ReactiveObject {
 public:
@@ -36,7 +36,7 @@ public:
     virtual void NotifyEndRequested();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    virtual BOOL TryClaimContactFromPlayer(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
+    virtual BOOL TryClaimContactFromPlayer(Collider *a, Collider *b);
     void InitCycleFrames();
     void InitColliders();
     void InitCurves();
@@ -54,8 +54,8 @@ public:
     /* 3f4 */ s8 mKind;
     /* 3f5 */ u8 pad_3f5[3];
     /* 3f8 */ UnkStruct_02019948 mITestKuiNsbmd;
-    /* 488 */ UnkStruct_020a4820 mUnk_488;
-    /* 538 */ UnkStruct_020a4820 mUnk_538;
+    /* 488 */ Collider mUnk_488;
+    /* 538 */ Collider mUnk_538;
     /* 5e8 */ u8 pad_5e8[0xa];
     /* 5f2 */ s8 mAtOrBelowLimit;
     /* 5f3 */ u8 mGroupIndex;
@@ -78,14 +78,14 @@ struct Unk0218ded4 {
 extern UnkStruct_0218e058 gGroups[3];
 extern u8 data_ov120_0218e040;
 extern s32 gLastUpdateStamp;
-extern const Unk020a47a0 data_ov120_0218db50;
-extern const Unk020a47a0 data_ov120_0218db6c;
-extern const Unk020a47a0 data_ov120_0218db88;
-extern const Unk020a47a0 data_ov120_0218dba4;
-extern const Unk020a47a0 data_ov120_0218dbc0;
-extern const Unk020a47a0 data_ov120_0218dbdc;
-extern const Unk020a47a0 data_ov120_0218dbf8;
-extern const Unk020a47a0 data_ov120_0218dc14;
+extern const ColliderParams data_ov120_0218db50;
+extern const ColliderParams data_ov120_0218db6c;
+extern const ColliderParams data_ov120_0218db88;
+extern const ColliderParams data_ov120_0218dba4;
+extern const ColliderParams data_ov120_0218dbc0;
+extern const ColliderParams data_ov120_0218dbdc;
+extern const ColliderParams data_ov120_0218dbf8;
+extern const ColliderParams data_ov120_0218dc14;
 extern const s16 gShortEaseTable[28];
 extern const s16 gMediumEaseTable[48];
 extern const s16 gLongEaseTable[112];

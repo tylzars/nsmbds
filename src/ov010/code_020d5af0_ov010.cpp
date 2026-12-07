@@ -12,7 +12,7 @@
 #include "ov010/code_020d5358.h"
 #include "ov000/code_020b2408.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk02124800 data_ov010_02124800 = {func_ov010_020d5db8, 0x1180110, 0};
 Unk021247f4 data_ov010_021247f4 = {func_ov010_020d5d8c, 0x1190111, 0};
@@ -27,43 +27,43 @@ UnkStruct_02124814 *func_ov010_020d5d8c(void) {
 
 s32 UnkStruct_02124814::TryInitOnCreate() {
     u32 initWord = mUnk_08;
-    Unk0201f184 *rect = FindRectById(mContainingRectId, 0);
-    Unk020b2074A record;
-    record.mUnk_0c = rect->mUnk_02;
-    record.mUnk_0e = rect->mUnk_02 + rect->mUnk_06;
-    record.mUnk_10 = rect->mUnk_00;
-    record.mUnk_12 = rect->mUnk_00 + rect->mUnk_04;
-    record.mUnk_08 = rect->mUnk_02;
+    RectRecord *rect = FindRectById(mContainingRectId, 0);
+    AttributeRect record;
+    record.mContainingTop = rect->mTop;
+    record.mContainingBottom = rect->mTop + rect->mHeight;
+    record.mContainingLeft = rect->mLeft;
+    record.mContainingRight = rect->mLeft + rect->mWidth;
+    record.mFillTop = rect->mTop;
     if (initWord & 0xf0000000) {
-        record.mUnk_04 = -mPos.y >> 12;
-        record.mUnk_04 -= (s16) (initWord & 0xff);
-        record.mUnk_0a = record.mUnk_04 + 0xc0;
-        record.mUnk_06 = record.mUnk_0a;
+        record.mTop = -mPos.y >> 12;
+        record.mTop -= (s16) (initWord & 0xff);
+        record.mFillBottom = record.mTop + 0xc0;
+        record.mBottom = record.mFillBottom;
         if ((initWord & 0xff) == 0) {
-            record.mUnk_04 -= 16;
+            record.mTop -= 16;
         }
-        record.mUnk_04 -= 16;
+        record.mTop -= 16;
     } else {
-        record.mUnk_0a = -mPos.y >> 12;
-        record.mUnk_06 = record.mUnk_0a;
-        record.mUnk_06 += (s16) (initWord & 0xff);
-        record.mUnk_04 = record.mUnk_06 - 0xc0;
+        record.mFillBottom = -mPos.y >> 12;
+        record.mBottom = record.mFillBottom;
+        record.mBottom += (s16) (initWord & 0xff);
+        record.mTop = record.mBottom - 0xc0;
         if ((initWord & 0xff) == 0) {
-            record.mUnk_04 -= 16;
+            record.mTop -= 16;
         }
     }
-    record.mUnk_14 = 0x330;
-    record.mUnk_14 |= 0x800;
+    record.mFlags = 0x330;
+    record.mFlags |= 0x800;
     if (mKindNumber == 0x110) {
-        record.mUnk_00 = mPos.x >> 12;
-        record.mUnk_02 = 0;
+        record.mLeft = mPos.x >> 12;
+        record.mRight = 0;
         gTileMapView->AddAttributeRect(&record, mContainingRectId, 1, (u8) ((initWord >> 8) & 0xf));
     }
     if (mKindNumber == 0x111) {
         u8 v3 = (initWord >> 8) & 0xf;
-        record.mUnk_00 = 0;
-        record.mUnk_02 = mPos.x >> 12;
-        record.mUnk_02 += (s16) ((initWord & 0xf00) >> 4);
+        record.mLeft = 0;
+        record.mRight = mPos.x >> 12;
+        record.mRight += (s16) ((initWord & 0xf00) >> 4);
         gTileMapView->AddAttributeRect(&record, mContainingRectId, 2, v3);
     }
     if (data_ov000_020ca2ac != 0) {

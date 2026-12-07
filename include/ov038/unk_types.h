@@ -12,7 +12,7 @@ class UnkStruct_021434a4;
 typedef BOOL (Crow::*Unk0214337cFn)();
 typedef BOOL (UnkStruct_021434a4::*Unk021434a4Fn)();
 
-class UnkStruct_020a4820;
+class Collider;
 
 class Crow : public ReactiveObject {
 public:
@@ -26,7 +26,7 @@ public:
     virtual BOOL AdvanceNormalState();
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     BOOL func_ov038_02142414();
     BOOL func_ov038_021425b4();
@@ -39,8 +39,8 @@ public:
     /* 3f4 */ UnkStruct_020194e0 mCrowNsbmdAndNsbca;
     /* 49c */ Unk0214337cFn mCurrentFunc;
     /* 4a4 */ Unk0214337cFn mPrevFunc;
-    /* 4ac */ Unk020a47a0 mUnk_4ac;
-    /* 4c8 */ UnkStruct_02039208 mUnk_4c8;
+    /* 4ac */ ColliderParams mUnk_4ac;
+    /* 4c8 */ Vector mUnk_4c8;
     /* 4d8 */ u32 mUnk_4d8;
     /* 4dc */ u32 mUnk_4dc;
     /* 4e0 */ s32 mUnk_4e0;
@@ -74,4 +74,4 @@ extern const s32 data_ov038_021432e0[];
 extern const s16 data_ov038_021432e8[];
 extern const s16 data_ov038_021432f8[];
 extern const s16 data_ov038_02143308[];
-extern const Unk020a47a0 data_ov038_02143318;
+extern const ColliderParams data_ov038_02143318;

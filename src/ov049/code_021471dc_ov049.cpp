@@ -69,9 +69,9 @@ static inline Unk02148004FnB func_ov049_021471dc_inline11() {
     return (Unk02148004FnB) &UnkStruct_02148004::FlushBufferAndDrawAtPosition;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
-const Unk020a47a0 data_ov049_02147f5c = {0, 0, 0, 0x8000, 4, 0, 1, 0, 0, func_ov049_02147d38};
+const ColliderParams data_ov049_02147f5c = {0, 0, 0, 0x8000, 4, 0, 1, 0, 0, func_ov049_02147d38};
 
 Unk0204c9a4W data_ov049_02147ff0 = {{func_ov049_02147edc, 0xc0, 0xee}, func_ov049_02147ec4};
 
@@ -113,7 +113,7 @@ void UnkStruct_02148004::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-void func_ov049_02147d38(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
+void func_ov049_02147d38(Collider *a, Collider *b) {
     ReactiveObject *v1 = (ReactiveObject *) b->mOwner;
     ReactiveObject *v2 = (ReactiveObject *) a->mOwner;
     if (v1->mGroup == 1) {
@@ -121,7 +121,7 @@ void func_ov049_02147d38(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     }
 }
 
-void UnkStruct_02148004::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
+void UnkStruct_02148004::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     mUnk_59d = 1;
 }
 
@@ -139,18 +139,18 @@ void UnkStruct_02148004::func_ov049_02147ce4() {
     v1[2].RemoveFromList();
 }
 
-void UnkStruct_02148004::func_ov049_02147c94(UnkStruct_020391e8 *a, s32 b) {
+void UnkStruct_02148004::func_ov049_02147c94(PlaneVector *a, s32 b) {
     UnkStruct_020030e8 *v1 = mUnk_3f4;
-    UnkStruct_020391e8 v2;
+    PlaneVector v2;
     v1[0].mUnk_64 = b;
-    v1[0].mUnk_58.mUnk_04 = a->mUnk_04;
-    v1[0].mUnk_58.mUnk_08 = a->mUnk_08;
-    v2.mUnk_04 = mUnk_594 + a->mUnk_04;
-    v2.mUnk_08 = b + a->mUnk_08;
-    v1[1].mUnk_58.mUnk_04 = v2.mUnk_04;
-    v1[1].mUnk_58.mUnk_08 = v2.mUnk_08;
-    v1[2].mUnk_58.mUnk_04 = -v2.mUnk_04;
-    v1[2].mUnk_58.mUnk_08 = v2.mUnk_08;
+    v1[0].mUnk_58.mX = a->mX;
+    v1[0].mUnk_58.mY = a->mY;
+    v2.mX = mUnk_594 + a->mX;
+    v2.mY = b + a->mY;
+    v1[1].mUnk_58.mX = v2.mX;
+    v1[1].mUnk_58.mY = v2.mY;
+    v1[2].mUnk_58.mX = -v2.mX;
+    v1[2].mUnk_58.mY = v2.mY;
 }
 
 void UnkStruct_02148004::func_ov049_02147bac(s32 a) {
@@ -189,9 +189,9 @@ void UnkStruct_02148004::func_ov049_02147bac(s32 a) {
     s32 v4 = mUnk_588 + v2;
     s32 v5 = v4 >> 1;
     mUnk_588 = v4;
-    UnkStruct_020391e8 v6;
-    v6.mUnk_04 = 0;
-    v6.mUnk_08 = v5;
+    PlaneVector v6;
+    v6.mX = 0;
+    v6.mY = v5;
     func_ov049_02147c94(&v6, v5 + 0x21000);
 }
 
@@ -216,7 +216,7 @@ s32 UnkStruct_02148004::func_ov049_02147b54() {
 }
 
 void UnkStruct_02148004::func_ov049_02147aec() {
-    UnkStruct_02039208 v1(mPos);
+    Vector v1(mPos);
     v1.y = v1.y + mUnk_588;
     v1.y = v1.y + 0x18000;
     CreateSecondEmitterAt(0x10, v1);
@@ -377,7 +377,7 @@ s32 UnkStruct_02148004::TryInitOnCreate() {
     v12[2].mUnk_51 = 1;
     v12[2].mUnk_4e = v12[2].mUnk_4e | 0x4400;
     {
-        UnkStruct_020391e8 v9(0, v6);
+        PlaneVector v9(0, v6);
         func_ov049_02147c94(&v9, v6 + 0x21000);
     }
     s32 v10 = v5 > v3 ? v5 : v3;

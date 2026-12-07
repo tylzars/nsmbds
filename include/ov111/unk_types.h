@@ -11,7 +11,7 @@ public:
     UnkStruct_0218a640() {}
     virtual ~UnkStruct_0218a640() {}
 
-    /* 3f4 */ UnkStruct_020391e8 mUnk_3f4;
+    /* 3f4 */ PlaneVector mUnk_3f4;
     /* 400 */ u8 pad_400[5];
     /* 405 */ s8 mUnk_405;
     /* 406 */ s8 mUnk_406;
@@ -44,7 +44,7 @@ public:
 
     /* 41c */ Unk020abcfc mUnk_41c;
     /* 488 */ Unk020ab18cA mUnk_488;
-    /* 4a4 */ UnkStruct_02039208 mUnk_4a4;
+    /* 4a4 */ Vector mUnk_4a4;
     /* 4b4 */ Unk0218a52cFn *mCurrentFuncEntry;
     /* 4b8 */ s32 mHeight;
     /* 4bc */ s32 mHomeY;

@@ -48,7 +48,7 @@ struct Unk021872d0A {
 
 s32 ComputeAngleFromSineRatio(s32 a, s32 b);
 
-extern UnkStruct_02039208 gDrawScale;
+extern Vector gDrawScale;
 
 class UnkStruct_02188844 : public ReactiveObject {
 public:
@@ -105,7 +105,7 @@ public:
 
 class UnkStruct_021863d8 {
 public:
-    void func_ov097_021863d8(UnkStruct_02039208 *a, s16 *b, s32 c, s32 d, s32 e);
+    void func_ov097_021863d8(Vector *a, s16 *b, s32 c, s32 d, s32 e);
     void func_ov097_02186b70();
     BOOL TryLocateAllTexture();
     static void func_ov097_02186c0c();
@@ -151,7 +151,7 @@ extern const s32 data_ov097_021886e8[2];
 
 class UnkStruct_02187620 {
 public:
-    void func_ov097_02187620(UnkStruct_02039208 *a, u16 b);
+    void func_ov097_02187620(Vector *a, u16 b);
     void func_ov097_0218775c(s32 a);
     void func_ov097_02187774();
     void func_ov097_021877b4(s32 a);
@@ -186,7 +186,7 @@ public:
     /* 484 */ UnkStruct_02187620 mUnk_484;
     /* 4a8 */ UnkStruct_02019c18 mUnk_4a8;
     /* 504 */ TileFollower mUnk_504;
-    /* 578 */ UnkStruct_020391f8 mUnk_578;
+    /* 578 */ Rotation mUnk_578;
     /* 584 */ Unk02188aacFn mCurrentFunc;
     /* 58c */ s32 mUnk_58c;
     /* 590 */ s16 mUnk_590;

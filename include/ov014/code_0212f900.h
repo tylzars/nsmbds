@@ -38,7 +38,7 @@ public:
     void AdvanceFogTable();
     BOOL TryFlagPlayerInRect();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     virtual void ReactToEnemyContact();
     virtual void ReactToProjectile();
     virtual void ReactToPlayerAttack();
@@ -68,7 +68,7 @@ public:
     static BOOL LoadKuriboFiles();
 
     /* 4bc */ UnkStruct_02018c3c mKuriboNsbtp;
-    /* 4e8 */ UnkStruct_020a4820 mUnk_4e8;
+    /* 4e8 */ Collider mUnk_4e8;
     /* 598 */ s32 mColliderOffsetX;
     /* 59c */ s32 mColliderOffsetY;
     /* 5a0 */ s32 mColliderHalfWidth;
@@ -78,10 +78,10 @@ public:
     /* 5b8 */ UnkStruct_020030a4 mMiddleBounds;
     /* 628 */ UnkStruct_020030a4 mLeftBounds;
     /* 698 */ UnkStruct_020030a4 mRightBounds;
-    /* 708 */ UnkStruct_02039208 mAimNodePos;
-    /* 718 */ UnkStruct_02039208 mBoundsAnchorPos;
-    /* 728 */ UnkStruct_02039208 mFirstFootstepPos;
-    /* 738 */ UnkStruct_02039208 mSecondFootstepPos;
+    /* 708 */ Vector mAimNodePos;
+    /* 718 */ Vector mBoundsAnchorPos;
+    /* 728 */ Vector mFirstFootstepPos;
+    /* 738 */ Vector mSecondFootstepPos;
     /* 748 */ s32 mHomePosX;
     /* 74c */ s32 mSquashScaleY;
     /* 750 */ s32 mSquashPerCall;
@@ -149,8 +149,8 @@ extern const s32 gKuriboGiantEmitterOffsetX[];
 extern const s32 gKuriboRecoilVelocityX[];
 extern const s32 gKuriboKnockBackSpeed[];
 extern const s32 gKuriboScoreKindByDamageLevel[];
-extern const Unk020a47a0 gKuriboColliderParams;
-extern const Unk020a47a0 gKuriboSecondColliderParams;
+extern const ColliderParams gKuriboColliderParams;
+extern const ColliderParams gKuriboSecondColliderParams;
 extern const Unk0216c014 data_ov014_02132f84;
 extern const Unk0216c014 data_ov014_02132f74;
 

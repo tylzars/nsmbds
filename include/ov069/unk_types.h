@@ -12,7 +12,7 @@
 #include "ov000/code_020a6c28.h"
 
 class Gorem;
-class UnkStruct_020a4820;
+class Collider;
 
 typedef BOOL (Gorem::*Unk02178464Fn)();
 
@@ -30,8 +30,8 @@ public:
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     virtual void RefreshNodePositionsAfterDraw();
     BOOL AdvanceHoldAfterHeadRemoved();
@@ -70,7 +70,7 @@ public:
     /* 688 */ Unk020ab18cA mHeadBoundsRecord;
     /* 6a4 */ Unk020abcfcB mColliderBox;
     /* 6b4 */ Unk020abcfcB mUnk_6b4;
-    /* 6c4 */ UnkStruct_02039208 mNodePos;
+    /* 6c4 */ Vector mNodePos;
     /* 6d4 */ Unk02178464Fn *mCurrentFuncEntry;
     /* 6d8 */ s32 mHeadOffsetY;
     /* 6dc */ s32 mLastFootstepFrame;
@@ -118,4 +118,4 @@ extern const s32 data_ov069_02178208[5];
 extern const s32 data_ov069_0217821c[5];
 extern Unk0201bc50A data_ov069_02178444;
 extern const s32 data_ov069_021781ec[2];
-extern const Unk020a47a0 data_ov069_02178230;
+extern const ColliderParams data_ov069_02178230;

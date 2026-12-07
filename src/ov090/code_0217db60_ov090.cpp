@@ -42,7 +42,7 @@ static inline void func_ov090_0217db60_inline3(s16 x, s16 y) {
     reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 UnkStruct_0217e0a8::~UnkStruct_0217e0a8() {}
 
@@ -63,11 +63,11 @@ void UnkStruct_0217e0a8::func_ov090_0217e018(s32 a, s32 b, s32 c) {
     mUnk_1c.func_ov090_0217de58(a, 16, 0x20000, 0);
 }
 
-void UnkStruct_0217e0a8::func_ov090_0217df90(UnkStruct_02039208 *a, s32 b) {
+void UnkStruct_0217e0a8::func_ov090_0217df90(Vector *a, s32 b) {
     reg_G3_MTX_PUSH = 0;
     mUnk_04.func_ov090_0217db60(a, b);
     reg_G3_MTX_POP = 1;
-    UnkStruct_02039208 v1 = *a;
+    Vector v1 = *a;
     v1.z = 0x20000;
     mUnk_1c.func_ov090_0217de10(&v1, b);
 }
@@ -88,16 +88,16 @@ BOOL UnkStruct_0217de10::func_ov090_0217df50(u32 a) {
 void UnkStruct_0217de10::func_ov090_0217dea4(s32 a) {
     s32 v1 = (u16) (a + 0x4000) >> 4;
     s32 v2 = mUnk_164;
-    mUnk_138[0].mUnk_04 = MUL_FIXED12_ROUNDED(v2, data_02080304[v1 * 2 + 1]);
-    mUnk_138[0].mUnk_08 = MUL_FIXED12_ROUNDED(v2, data_02080304[v1 * 2]);
+    mUnk_138[0].mX = MUL_FIXED12_ROUNDED(v2, data_02080304[v1 * 2 + 1]);
+    mUnk_138[0].mY = MUL_FIXED12_ROUNDED(v2, data_02080304[v1 * 2]);
     s32 v3 = -v2;
     if (gZoom[gCurrentSlot] == 0x1000) {
         v3 = v3 - 0x2000;
     } else {
         v3 = v3 - 0x4000;
     }
-    mUnk_138[2].mUnk_04 = 0;
-    mUnk_138[2].mUnk_08 = v3;
+    mUnk_138[2].mX = 0;
+    mUnk_138[2].mY = v3;
     mUnk_15c = v2;
     mUnk_160 = v2;
 }
@@ -105,12 +105,12 @@ void UnkStruct_0217de10::func_ov090_0217dea4(s32 a) {
 void UnkStruct_0217de10::func_ov090_0217de58(s32 a, u8 b, s32 c, u16 d) {
     mUnk_164 = a;
     func_ov090_0217dea4(d);
-    mUnk_138[1].mUnk_04 = 0;
-    mUnk_138[1].mUnk_08 = 0;
+    mUnk_138[1].mX = 0;
+    mUnk_138[1].mY = 0;
     ((UnkStruct_02160bd4 *) this)->func_ov054_02160bd4(b, c, 0, 3);
 }
 
-void UnkStruct_0217de10::func_ov090_0217de10(UnkStruct_02039208 *a, s32 b) {
+void UnkStruct_0217de10::func_ov090_0217de10(Vector *a, s32 b) {
     func_ov090_0217dea4(b);
     ((UnkStruct_02160bd4 *) this)->func_ov054_02160cc4(a, mUnk_138, mUnk_138 + 3, &mUnk_15c, mUnk_0a8, 0);
 }
@@ -136,7 +136,7 @@ void UnkStruct_0217db60::func_ov090_0217dd50(s32 a, s32 b) {
     WriteTextureParams(&mUnk_00, &mUnk_08, 0x50000, 0, 0);
 }
 
-void UnkStruct_0217db60::func_ov090_0217db60(UnkStruct_02039208 *a, s32 b) {
+void UnkStruct_0217db60::func_ov090_0217db60(Vector *a, s32 b) {
     s32 v1 = a->z;
     s32 v2 = a->y;
     s32 v3 = a->x;

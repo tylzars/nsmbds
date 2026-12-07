@@ -30,7 +30,7 @@ public:
 
     /* 41c */ Unk020abcfc mBounds;
     /* 488 */ Unk020ab18cA mBoundsRecord;
-    /* 4a4 */ UnkStruct_02039208 mBoundsScale;
+    /* 4a4 */ Vector mBoundsScale;
     /* 4b4 */ Unk020d5240Fn mCurrentFuncs[5];
     /* 4dc */ u16 mEndTimer;
     /* 4de */ u8 pad_4de[2];

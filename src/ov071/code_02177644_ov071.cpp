@@ -20,7 +20,7 @@
 #include "code_02044cc8.h"
 #include "code_0205a094.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk0204c9a4W data_ov071_021795d0 = {{func_ov071_02177c84, 0x98, 0xb0}, LoadFingerFiles};
 
@@ -66,25 +66,25 @@ s32 Finger::TryInitOnCreate() {
     }
     func_0205a2d8(mFingerNsbmdAndNsbca.mUnk_58, 1, 0x80);
     func_0205a2d8(mFingerNsbmdAndNsbca.mUnk_58, 1, 0x400);
-    mRotation.mUnk_04 = 0x2000;
+    mRotation.mAngleX = 0x2000;
     mPos.z = -0x100000;
     return 1;
 }
 
 s32 Finger::DrawObject() {
-    UnkStruct_02039208 v1;
-    UnkStruct_020391f8 v2;
+    Vector v1;
+    Rotation v2;
     v1.x = mPos.x;
     v1.y = mPos.y;
     v1.z = mPos.z;
-    v2.mUnk_04 = mRotation.mUnk_04;
-    v2.mUnk_06 = mRotation.mUnk_06;
-    v2.mUnk_08 = mRotation.mUnk_08;
+    v2.mAngleX = mRotation.mAngleX;
+    v2.mAngleY = mRotation.mAngleY;
+    v2.mAngleZ = mRotation.mAngleZ;
     func_ov000_020a04c0(&v1, &v2, 0);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    func_02044888(&data_0208b6e8, v2.mUnk_06);
-    func_020448b4(&data_0208b6e8, v2.mUnk_04);
-    func_0204485c(&data_0208b6e8, v2.mUnk_08);
+    func_02044888(&data_0208b6e8, v2.mAngleY);
+    func_020448b4(&data_0208b6e8, v2.mAngleX);
+    func_0204485c(&data_0208b6e8, v2.mAngleZ);
     mFingerNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
     mFingerNsbmdAndNsbca.DrawWithScale(&mScale);
     return 1;
@@ -119,8 +119,8 @@ void Finger::AdvanceCurrentFuncOrDefault(s32 a) {
 }
 
 BOOL Finger::func_ov071_02177644(s32 a) {
-    UnkStruct_02039208 v1 = data_ov000_020ca918;
-    UnkStruct_020391e8 v2;
+    Vector v1 = data_ov000_020ca918;
+    PlaneVector v2;
     s8 v3 = mCurrentFuncStep;
     if (v3 != -1) {
         switch (v3) {
@@ -128,11 +128,11 @@ BOOL Finger::func_ov071_02177644(s32 a) {
                 mCurrentFuncStep = v3 + 1;
                 break;
             default:
-                v2.mUnk_04 = v1.x - mPos.x;
-                v2.mUnk_08 = v1.y - mPos.y;
-                s16 r = func_02043b6c(-v2.mUnk_08, -v2.mUnk_04) - 0x4000;
-                ApproachTargetAngleByDivisor(&mRotation.mUnk_06, r, 16, 0x2000, 0x100);
-                if (data_ov000_020ca874 != 0 && (v2.mUnk_04 < 0 ? -v2.mUnk_04 : v2.mUnk_04) < 0x20000) {
+                v2.mX = v1.x - mPos.x;
+                v2.mY = v1.y - mPos.y;
+                s16 r = func_02043b6c(-v2.mY, -v2.mX) - 0x4000;
+                ApproachTargetAngleByDivisor(&mRotation.mAngleY, r, 16, 0x2000, 0x100);
+                if (data_ov000_020ca874 != 0 && (v2.mX < 0 ? -v2.mX : v2.mX) < 0x20000) {
                     if (mFingerNsbmdAndNsbca.mAnimationIndex != 0) {
                         mFingerNsbmdAndNsbca.StartAnimationBlend(0, 10, 0, 0x1000, 0);
                     }

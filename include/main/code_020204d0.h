@@ -5,9 +5,9 @@
 #include "code_02057a78.h"
 #include "code_0204de10.h"
 
-class UnkStruct_02039208;
+class Vector;
 
-class UnkStruct_020391f8;
+class Rotation;
 
 struct Unk020207f4A {
     /* 00 */ u8 pad_00[4];
@@ -31,7 +31,7 @@ s32 RemoveLifeFromSlot(u32 a);
 void AddLifeToSlot(u32 a);
 s32 func_02020570(s32 a);
 void SetLivesRemaining(s32 a, s32 b);
-void CreateSlotObject(u32 a, u32 b, u32 c, UnkStruct_02039208 *d, UnkStruct_020391f8 *e);
+void CreateSlotObject(u32 a, u32 b, u32 c, Vector *d, Rotation *e);
 SlotPlayer *GetCurrentSlotObject(void);
 void ResetAllSlots(void);
 s32 LoadSlotPlayerFiles(void);

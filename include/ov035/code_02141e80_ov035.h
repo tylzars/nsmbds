@@ -12,7 +12,7 @@ class Bakudan;
 typedef BOOL (BombMenbo::*Unk02143b04Fn)();
 typedef BOOL (Bakudan::*Unk02143c2cFn)(s32);
 
-class UnkStruct_020a4820;
+class Collider;
 
 class BombMenbo : public ReactiveObject {
 public:
@@ -33,7 +33,7 @@ public:
     virtual void func_v47();
     virtual void ReactToStomp();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     ReactiveObject *func_ov035_021424fc(s32 *a, s32 *b);
     BOOL func_ov035_02142568();
     BOOL func_ov035_021427b8();
@@ -43,7 +43,7 @@ public:
 
     /* 3f4 */ UnkStruct_020194e0 mBombMenboNsbmdAndNsbca;
     /* 49c */ Unk02143b04Fn mCurrentFunc;
-    /* 4a4 */ UnkStruct_02039208 mUnk_4a4;
+    /* 4a4 */ Vector mUnk_4a4;
     /* 4b4 */ u8 mUnk_4b4;
     /* 4b5 */ u8 mUnk_4b5;
     /* 4b6 */ u8 mUnk_4b6;
@@ -53,7 +53,7 @@ public:
     /* 4ba */ u8 pad_4ba[2];
 };
 
-class UnkStruct_020a4820;
+class Collider;
 
 // Bakudan is Japanese for a bomb.
 class Bakudan : public ReactiveObject {
@@ -70,8 +70,8 @@ public:
     virtual BOOL AdvanceDefeatedFlightState();
     virtual s32 ReactToHazard();
     virtual void ReactToStomp();
-    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     void func_ov035_02143428();
     void func_ov035_02143484();
@@ -100,6 +100,6 @@ Process *func_ov035_02143094(void);
 extern const s32 data_ov035_02143a00[];
 extern const s32 data_ov035_02143a08[];
 extern const Unk0216c014 data_ov035_02143a10;
-extern const Unk020a47a0 data_ov035_02143a1c;
+extern const ColliderParams data_ov035_02143a1c;
 extern const Unk0216c014 data_ov035_02143a38;
-extern const Unk020a47a0 data_ov035_02143a48;
+extern const ColliderParams data_ov035_02143a48;

@@ -103,7 +103,7 @@ extern Unk020c356cFnB data_ov000_020c7544;
 
 extern Unk020c356cFnC data_ov000_020caf58[5];
 
-class UnkStruct_020391e8;
+class PlaneVector;
 
 union Unk020ba33c {
     u16 mRaw;

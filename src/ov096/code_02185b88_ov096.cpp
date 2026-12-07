@@ -16,7 +16,7 @@
 #include "ov096/unk_types.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk0204c9a4W data_ov096_02188040 = {{func_ov096_02186bf8, 0xb7, 0xde}, LoadKuruma4FilesAndResetNextZIndex};
 
@@ -41,8 +41,8 @@ s32 Kuruma4::TryCreateModelsOrLocateTex() {
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
-BOOL Kuruma4::func_ov096_02186b50(UnkStruct_020391e8 *a) {
-    return (GetTileValueAtFixedPos(a->mUnk_04, a->mUnk_08) & 0x10000) != 0;
+BOOL Kuruma4::func_ov096_02186b50(PlaneVector *a) {
+    return (GetTileValueAtFixedPos(a->mX, a->mY) & 0x10000) != 0;
 }
 
 void Kuruma4::func_ov096_02186ab8() {
@@ -52,10 +52,10 @@ void Kuruma4::func_ov096_02186ab8() {
         v1->mUnk_00.SetupFromArgs(this, 0, 0, 0x8000, 0x14000, -0x14000, 0, 0, 0);
         s32 v3 = mPos.y;
         s32 v4 = mPos.x;
-        v1->mUnk_70.mUnk_04 = v4;
-        v1->mUnk_70.mUnk_08 = v3;
-        v1->mUnk_7c.mUnk_04 = v1->mUnk_70.mUnk_04;
-        v1->mUnk_7c.mUnk_08 = v1->mUnk_70.mUnk_08;
+        v1->mUnk_70.mX = v4;
+        v1->mUnk_70.mY = v3;
+        v1->mUnk_7c.mX = v1->mUnk_70.mX;
+        v1->mUnk_7c.mY = v1->mUnk_70.mY;
         v1->mUnk_88 = 0;
         v1++;
     } while (v1 < v2);
@@ -83,14 +83,14 @@ void Kuruma4::DrawAtEachRoundedPosition() {
     UnkStruct_02185d68 *v1 = mUnk_4b8;
     UnkStruct_02185d68 *v4 = mUnk_4b8 + 4;
     do {
-        UnkStruct_02039208 v2;
-        v2.x = v1->mUnk_70.mUnk_04;
-        v2.y = v1->mUnk_70.mUnk_08;
+        Vector v2;
+        v2.x = v1->mUnk_70.mX;
+        v2.y = v1->mUnk_70.mY;
         v2.z = mPos.z;
         v2.x = v2.x & -0x1000;
         v2.y = v2.y & -0x1000;
         G3_LoadMtx43(&data_02085b20);
-        static UnkStruct_02039208 v3(-0x10000, 0x8000, 0);
+        static Vector v3(-0x10000, 0x8000, 0);
         mKurumaLiftNsbtx.DrawQuadsOfLength(&v2, &v3, 0x20000, 0);
         v1++;
     } while (v1 < v4);
@@ -103,13 +103,13 @@ void Kuruma4::func_ov096_02186888() {
     do {
         s32 v4 = (u16) v1;
         s32 v5 = v4 >> 4;
-        v2->mUnk_70.mUnk_04 = data_02080304[v5 * 2 + 1] << 5;
-        v2->mUnk_70.mUnk_08 = data_02080304[v5 * 2] << 5;
+        v2->mUnk_70.mX = data_02080304[v5 * 2 + 1] << 5;
+        v2->mUnk_70.mY = data_02080304[v5 * 2] << 5;
         v1 += 0x4000;
-        v2->mUnk_00.mUnk_58.mUnk_04 = v2->mUnk_70.mUnk_04;
-        v2->mUnk_00.mUnk_58.mUnk_08 = v2->mUnk_70.mUnk_08;
-        v2->mUnk_70.mUnk_04 = v2->mUnk_70.mUnk_04 + mPos.x;
-        v2->mUnk_70.mUnk_08 = v2->mUnk_70.mUnk_08 + mPos.y;
+        v2->mUnk_00.mUnk_58.mX = v2->mUnk_70.mX;
+        v2->mUnk_00.mUnk_58.mY = v2->mUnk_70.mY;
+        v2->mUnk_70.mX = v2->mUnk_70.mX + mPos.x;
+        v2->mUnk_70.mY = v2->mUnk_70.mY + mPos.y;
         v2->mUnk_88 = v4;
         v2++;
     } while (v2 < v3);
@@ -119,8 +119,8 @@ void Kuruma4::func_ov096_02186850() {
     UnkStruct_02185d68 *v1 = mUnk_4b8;
     UnkStruct_02185d68 *v2 = mUnk_4b8 + 4;
     do {
-        v1->mUnk_7c.mUnk_04 = v1->mUnk_70.mUnk_04;
-        v1->mUnk_7c.mUnk_08 = v1->mUnk_70.mUnk_08;
+        v1->mUnk_7c.mX = v1->mUnk_70.mX;
+        v1->mUnk_7c.mY = v1->mUnk_70.mY;
         v1++;
     } while (v1 < v2);
 }
@@ -146,14 +146,14 @@ BOOL Kuruma4::func_ov096_02186734() {
     UnkStruct_02185d68 *v1 = mUnk_4b8;
     UnkStruct_02185d68 *v2 = mUnk_4b8 + 4;
     do {
-        UnkStruct_020391e8 v3;
-        v3.mUnk_04 = v1->mUnk_70.mUnk_04;
-        v3.mUnk_08 = v1->mUnk_70.mUnk_08;
-        v3.mUnk_04 = v3.mUnk_04 - 0x10000;
+        PlaneVector v3;
+        v3.mX = v1->mUnk_70.mX;
+        v3.mY = v1->mUnk_70.mY;
+        v3.mX = v3.mX - 0x10000;
         if (func_ov096_02186b50(&v3) != 0) {
             return TRUE;
         }
-        v3.mUnk_04 = v3.mUnk_04 + 0x20000;
+        v3.mX = v3.mX + 0x20000;
         if (func_ov096_02186b50(&v3) != 0) {
             return TRUE;
         }
@@ -167,8 +167,8 @@ void Kuruma4::func_ov096_02186690() {
     UnkStruct_02185d68 *v2 = mUnk_4b8 + 4;
     do {
         s32 v5 = mPos.z;
-        UnkStruct_02039208 v3(v1->mUnk_70.mUnk_04, v1->mUnk_70.mUnk_08 - 0x8000, v5);
-        UnkStruct_02039208 v4(v1->mUnk_7c.mUnk_04, v1->mUnk_7c.mUnk_08 - 0x8000, v5);
+        Vector v3(v1->mUnk_70.mX, v1->mUnk_70.mY - 0x8000, v5);
+        Vector v4(v1->mUnk_7c.mX, v1->mUnk_7c.mY - 0x8000, v5);
         v3.func_ov000_0209c590(&v4, 1, 1);
         v1++;
     } while (v1 < v2);
@@ -198,13 +198,13 @@ void Kuruma4::FlushBufferAndDrawWithModel() {
     NNS_G3dGeFlushBuffer();
     DrawAtEachRoundedPosition();
     {
-        UnkStruct_02039208 v1 = mPos;
+        Vector v1 = mPos;
         v1.z = v1.z - 0x400;
         func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     }
     func_0204485c(&data_0208b6e8, mUnk_780);
     mKuruma4Nsbmd.mUnk_60 = data_0208b6e8;
-    static UnkStruct_02039208 v2(0x1000, 0x1000, 0x1000);
+    static Vector v2(0x1000, 0x1000, 0x1000);
     mKuruma4Nsbmd.DrawWithScale(&v2);
 }
 
@@ -307,7 +307,7 @@ BOOL Kuruma4::func_ov096_02185f3c(s32 a) {
         mUnk_782 = 0;
         if (mUnk_785 != 0) {
             {
-                UnkStruct_020391e8 v2(mPos.x, mPos.y);
+                PlaneVector v2(mPos.x, mPos.y);
                 mUnk_6f8.InitAtPosWithSpeed(&v2, 0, 1);
             }
             mUnk_6f8.StartOnLeftTileOrFall();
@@ -318,7 +318,7 @@ BOOL Kuruma4::func_ov096_02185f3c(s32 a) {
         if (mUnk_77c != 0 && (gFlags & mFlagMask) == 0) {
             SetCurrentFunc(&Kuruma4::func_ov096_021861d4, 0);
         } else {
-            UnkStruct_02039208 v3 = mPos;
+            Vector v3 = mPos;
             s16 v4 = mUnk_780;
             u8 v5 = mUnk_785;
             func_ov096_0218626c();
@@ -335,8 +335,8 @@ BOOL Kuruma4::func_ov096_02185f3c(s32 a) {
                 mUnk_6f8.SetSpeedWithDirection(v6);
                 mUnk_6f8.AdvanceUnlessStopped();
                 UnkStruct_020030d8 v7 = mUnk_6f8.GetPos();
-                mPos.x = v7.mUnk_04;
-                mPos.y = v7.mUnk_08;
+                mPos.x = v7.mX;
+                mPos.y = v7.mY;
             }
             func_ov096_02186888();
             if (func_ov096_02186734() != 0) {
@@ -347,7 +347,7 @@ BOOL Kuruma4::func_ov096_02185f3c(s32 a) {
                 mPos.z = v3.z;
                 func_ov096_02186888();
                 if (v5 != 0) {
-                    UnkStruct_020391e8 v8(v3.x, v3.y);
+                    PlaneVector v8(v3.x, v3.y);
                     mUnk_6f8.SetPos(&v8);
                 }
             }

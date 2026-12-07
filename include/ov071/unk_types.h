@@ -36,7 +36,7 @@ class UnkStruct_02178264;
 
 typedef BOOL (UnkStruct_02178264::*Unk02178264Fn)(s32);
 
-class UnkStruct_020a4820;
+class Collider;
 
 class UnkStruct_02178264 : public ReactiveObject {
 public:
@@ -46,13 +46,13 @@ public:
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     BOOL func_ov071_02177cb0(s32 a);
     BOOL func_ov071_02177d48(s32 a);
     void AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk02178264Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_02039208 mUnk_3f4;
+    /* 3f4 */ Vector mUnk_3f4;
     /* 404 */ Unk02178264Fn mCurrentFunc;
     /* 40c */ Unk02178264Fn mPrevFunc;
     /* 414 */ s32 mUnk_414;
@@ -69,7 +69,7 @@ class Kabochan;
 
 typedef BOOL (Kabochan::*Unk02179894Fn)(s32);
 
-class UnkStruct_020a4820;
+class Collider;
 
 // Kabochan: kabocha is Japanese for a pumpkin and chan is an affectionate suffix.
 class Kabochan : public ReactiveObject {
@@ -83,9 +83,9 @@ public:
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
     virtual void ReactToStomp();
-    virtual BOOL TryClaimContactFromPlayer(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
-    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual BOOL TryClaimContactFromPlayer(Collider *a, Collider *b);
+    virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     BOOL func_ov071_02178824(s32 a);
     BOOL func_ov071_0217892c(s32 a);
     void func_ov071_02178534();
@@ -112,7 +112,7 @@ class BalloonTeresa;
 
 typedef BOOL (BalloonTeresa::*Unk02179398Fn)();
 
-class UnkStruct_020a4820;
+class Collider;
 
 // BalloonTeresa: teresa is the Japanese name of the Boo.
 class BalloonTeresa : public UnkStruct_020cee34 {
@@ -122,7 +122,7 @@ public:
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     BOOL TryRequestEndOutOfEndBounds();
     BOOL AdvanceGrowWhileApproaching();
     BOOL AdvanceShrinkOnFlag();
@@ -149,11 +149,11 @@ public:
     /* 4ec */ s32 mColliderOffsetVertical;
     /* 4f0 */ s32 mColliderSizeHorizontal;
     /* 4f4 */ s32 mColliderSizeVertical;
-    /* 4f8 */ UnkStruct_02039208 mNodeOffset;
-    /* 508 */ UnkStruct_02039208 mUnk_508;
-    /* 518 */ UnkStruct_02039208 mShrinkEmitterPos;
-    /* 528 */ UnkStruct_02039208 mGrowEmitterPos;
-    /* 538 */ UnkStruct_02039208 mUnk_538;
+    /* 4f8 */ Vector mNodeOffset;
+    /* 508 */ Vector mUnk_508;
+    /* 518 */ Vector mShrinkEmitterPos;
+    /* 528 */ Vector mGrowEmitterPos;
+    /* 538 */ Vector mUnk_538;
     /* 548 */ Unk02179398Fn *mCurrentFuncEntry;
     /* 54c */ s32 mUnk_54c;
     /* 550 */ s32 mUniformScale;
@@ -196,7 +196,7 @@ public:
     virtual ~UnkStruct_021794b4() {}
 };
 
-extern const Unk020a47a0 data_ov071_02179154;
+extern const ColliderParams data_ov071_02179154;
 extern const s32 gTargetOffsetByIndex[];
 extern const s32 gMaxSpeedVertical[];
 extern const s32 gAccelPerCallHorizontal[];
@@ -211,14 +211,14 @@ extern const s16 gRotationLimitSlow[];
 extern const u16 gImageSequenceNormal[];
 extern const u16 gImageSequenceRotate[];
 extern const s32 data_ov071_02179280[];
-extern const Unk020a47a0 data_ov071_02179288;
+extern const ColliderParams data_ov071_02179288;
 extern const u16 data_ov071_021792a4[];
 extern const s16 data_ov071_021792a8[];
 extern const s16 data_ov071_021792ac[];
 extern const Unk0216c014 data_ov071_021792b0;
 extern const Unk0216c014 data_ov071_021792bc;
 extern const Unk0216c014 data_ov071_021792c8;
-extern const Unk020a47a0 data_ov071_021792d4;
+extern const ColliderParams data_ov071_021792d4;
 extern u16 gKabochanTexPlttBase;
 extern Unk02179398Fn data_ov071_021799a0;
 extern Unk02179398Fn data_ov071_021799a8;

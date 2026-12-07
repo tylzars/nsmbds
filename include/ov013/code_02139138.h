@@ -21,8 +21,8 @@ public:
     BOOL ClearNextTileDown(u32 a);
 
     /* 3f4 */ Unk020abcfc mBounds;
-    /* 460 */ UnkStruct_02039208 mLeftwardClearPos;
-    /* 470 */ UnkStruct_02039208 mClearPos;
+    /* 460 */ Vector mLeftwardClearPos;
+    /* 470 */ Vector mClearPos;
     /* 480 */ u32 mFoundParam;
     /* 484 */ u32 mUnk_484;
     /* 488 */ s32 mKind;
@@ -51,7 +51,7 @@ void FlagContacted(UnkStruct_0213b30c *owner, Unk020abcfcC *other);
 Process *func_ov013_0213b30c();
 
 extern s8 gLastPolygonIdOffset;
-extern const Unk020a47a0 gKoopafireColliderParams;
+extern const ColliderParams gKoopafireColliderParams;
 extern const u32 gModelFileIdByKind[];
 extern const u32 gNsbtaFileIdByKind[];
 extern const u16 gDrawEntryIndices[];

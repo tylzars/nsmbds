@@ -13,7 +13,7 @@
 #include "autoload_3/data_02085a04.h"
 #include "ov000/code_020b2408.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk02124b84 data_ov010_02124b84 = {func_ov010_020d64f8, 0x11c0114, 0};
 

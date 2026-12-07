@@ -10,23 +10,23 @@ class DraggableCard : public Card {
 public:
     DraggableCard();
     ~DraggableCard();
-    virtual UnkStruct_020391e8 GetDrawPos();
+    virtual PlaneVector GetDrawPos();
     virtual void ResetAfterSetup();
     virtual void AdvanceAfterMove();
-    void StartDrawMoveToPosInFrames(UnkStruct_020391e8 *b, s32 c);
+    void StartDrawMoveToPosInFrames(PlaneVector *b, s32 c);
     void StartMoveToHome();
     void AdvanceDrag();
     void StartDrag();
 
     /* 54 */ s32 mState;
     /* 58 */ DraggableCard *mCardBelow;
-    /* 5c */ UnkStruct_020391e8 mPrevPenPos;
-    /* 68 */ UnkStruct_020391e8 mHomePos;
-    /* 74 */ UnkStruct_020391e8 mHomeDrawPos;
-    /* 80 */ UnkStruct_020391e8 mDrawPos;
+    /* 5c */ PlaneVector mPrevPenPos;
+    /* 68 */ PlaneVector mHomePos;
+    /* 74 */ PlaneVector mHomeDrawPos;
+    /* 80 */ PlaneVector mDrawPos;
     /* 8c */ s32 mDrawFramesRemaining;
-    /* 90 */ UnkStruct_020391e8 mDrawSpeedPerCall;
-    /* 9c */ UnkStruct_020391e8 mDrawTargetPos;
+    /* 90 */ PlaneVector mDrawSpeedPerCall;
+    /* 9c */ PlaneVector mDrawTargetPos;
 };
 
 class UnkStruct_02100d04;
@@ -100,7 +100,7 @@ public:
     /* 5920 */ Unk02100d04Fn mHandlerFunc;
 };
 
-UnkStruct_020391e8 ComputeCenterPilePos(s32 pileIndex);
-UnkStruct_020391e8 ComputeHandSlotPos(s32 playerIndex, s32 slot);
-UnkStruct_020391e8 ComputeHandSlotDrawPos(s32 playerIndex, s32 slot);
+PlaneVector ComputeCenterPilePos(s32 pileIndex);
+PlaneVector ComputeHandSlotPos(s32 playerIndex, s32 slot);
+PlaneVector ComputeHandSlotDrawPos(s32 playerIndex, s32 slot);
 void func_ov130_021232bc(s32 a);

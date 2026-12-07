@@ -34,8 +34,8 @@ public:
     virtual void func_v48();
     virtual void ReactToBlueShellSlide();
     BOOL func_ov023_0213c0b8(s32 a);
-    BOOL func_ov023_0213c188(UnkStruct_020a4820 *a);
-    s8 func_ov023_0213c4a4(UnkStruct_020a4820 *a);
+    BOOL func_ov023_0213c188(Collider *a);
+    s8 func_ov023_0213c4a4(Collider *a);
     void func_ov023_0213c8f8();
     void func_ov023_0213d0b8();
     void func_ov023_0213d1cc();
@@ -45,10 +45,10 @@ public:
 
     /* 3f4 */ UnkStruct_02019948 mUnk_3f4[9];
     /* 904 */ UnkStruct_02003080 mUnk_904[9];
-    /* 994 */ UnkStruct_020a4820 mUnk_994[9];
+    /* 994 */ Collider mUnk_994[9];
     /* fc4 */ Unk0213ec04Fn mCurrentFunc;
     /* fcc */ Unk0213ec04Fn mPrevFunc;
-    /* fd4 */ Unk020a47a0 mUnk_fd4;
+    /* fd4 */ ColliderParams mUnk_fd4;
     /* ff0 */ u16 mUnk_ff0;
     /* ff2 */ u16 mUnk_ff2;
     /* ff4 */ u16 mUnk_ff4;

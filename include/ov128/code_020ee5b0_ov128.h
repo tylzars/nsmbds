@@ -20,7 +20,7 @@ typedef struct Unk020fbc28 {
 extern const Unk020fbc28 gTileEntries[];
 extern OamSourceEntry *data_ov128_02104178[];
 
-void WriteQuaternionBetweenVectors(Quaternion *a, UnkStruct_02039208 *b, UnkStruct_02039208 *c);
+void WriteQuaternionBetweenVectors(Quaternion *a, Vector *b, Vector *c);
 
 class UnkStruct_020ee5b0;
 typedef void (UnkStruct_020ee5b0::*Unk020ee5b0Fn)(s32);
@@ -66,8 +66,8 @@ public:
     UnkStruct_020ee7d0();
     ~UnkStruct_020ee7d0();
 
-    /* 00 */ UnkStruct_02039208 mPos;
-    /* 10 */ UnkStruct_02039208 mVelocity;
+    /* 00 */ Vector mPos;
+    /* 10 */ Vector mVelocity;
     /* 20 */ s32 mFramesRemaining;
     /* 24 */ s32 mImageIndex;
     /* 28 */ u8 mIsActive;
@@ -108,27 +108,27 @@ public:
     void DrawParticles();
     void AdvanceParticles();
     void ClearParticles();
-    BOOL IsPointBlocked(UnkStruct_020391e8 *a);
-    BOOL TryMarkPieceTouched(UnkStruct_020391e8 *a);
-    BOOL IsPointSolid(UnkStruct_020391e8 *a);
+    BOOL IsPointBlocked(PlaneVector *a);
+    BOOL TryMarkPieceTouched(PlaneVector *a);
+    BOOL IsPointSolid(PlaneVector *a);
     void ResolveContacts();
     void RefreshCameraAndModelMatrix();
     void WriteVisibleTileRows();
     void WriteTileRow(s32 a, s32 b);
 
     /* 2dda */ u16 mTileKinds[16][368];
-    /* 5bdc */ UnkStruct_020391e8 mPos;
-    /* 5be8 */ UnkStruct_020391e8 mPrevPos;
-    /* 5bf4 */ UnkStruct_020391e8 mStartPos;
-    /* 5c00 */ UnkStruct_020391e8 mLastSoundPos;
+    /* 5bdc */ PlaneVector mPos;
+    /* 5be8 */ PlaneVector mPrevPos;
+    /* 5bf4 */ PlaneVector mStartPos;
+    /* 5c00 */ PlaneVector mLastSoundPos;
     /* 5c0c */ s32 mDownTravel;
     /* 5c10 */ s32 mFinishCenterX;
-    /* 5c14 */ UnkStruct_020391e8 mVelocity;
-    /* 5c20 */ UnkStruct_020391e8 mScrollPos;
-    /* 5c2c */ UnkStruct_020391e8 mTouchPos;
-    /* 5c38 */ UnkStruct_020391f8 mRotation;
-    /* 5c44 */ UnkStruct_020391f8 mPrevRotation;
-    /* 5c50 */ UnkStruct_02039208 mUnk_5c50;
+    /* 5c14 */ PlaneVector mVelocity;
+    /* 5c20 */ PlaneVector mScrollPos;
+    /* 5c2c */ PlaneVector mTouchPos;
+    /* 5c38 */ Rotation mRotation;
+    /* 5c44 */ Rotation mPrevRotation;
+    /* 5c50 */ Vector mUnk_5c50;
     /* 5c60 */ Quaternion mOrientation;
     /* 5c70 */ s32 mRadius;
     /* 5c74 */ UnkStruct_02124a48D mUnk_5c74;
@@ -151,7 +151,7 @@ public:
     /* 6efd */ u8 mAllPointsBlocked;
     /* 6efe */ u8 mUpperPieceTouched;
     /* 6eff */ u8 pad_6eff[0x1];
-    /* 6f00 */ UnkStruct_020391e8 mUpperPiecePos;
+    /* 6f00 */ PlaneVector mUpperPiecePos;
     /* 6f0c */ s32 mIsFailed;
     /* 6f10 */ s32 mState;
     /* 6f14 */ u8 mMainOnBottom;

@@ -51,7 +51,7 @@ static inline BOOL func_ov130_0212bf6c_inline(s32 a) {
 }
 
 static inline u32 func_02022890_inline(u32 a, u32 b, s32 c, s32 d, s32 e) {
-    UnkStruct_02039208 v1(c, d, e);
+    Vector v1(c, d, e);
     return func_02022890(a, b, v1, 0, 0, 0, 0);
 }
 
@@ -398,15 +398,15 @@ s32 UnkStruct_02138bc8::AdvanceOnExecute() {
             mUnk_394.func_ov130_0212a388();
             mUnk_3dc.func_ov130_0212a260();
             {
-                UnkStruct_020391e8 v10(0x58000, 0x28000);
+                PlaneVector v10(0x58000, 0x28000);
                 {
-                    UnkStruct_020391e8 v11(v10);
+                    PlaneVector v11(v10);
                     mUnk_394.StartEasedMove(&v11, 0x20000);
                 }
-                v10.mUnk_04 = 0xa8000;
-                v10.mUnk_08 = 0x70000;
+                v10.mX = 0xa8000;
+                v10.mY = 0x70000;
                 {
-                    UnkStruct_020391e8 v12(v10);
+                    PlaneVector v12(v10);
                     mUnk_3dc.StartEasedMove(&v12, 0x20000);
                 }
                 mState = 15;
@@ -1189,21 +1189,21 @@ void UnkStruct_0212aec4::func_ov130_0212a6e4() {
 
 void UnkStruct_0212aec4::func_ov130_0212a690() {
     s32 v2 = mPosY;
-    mUnk_40.mUnk_04 = 0x80000;
-    mUnk_40.mUnk_08 = v2 << 12;
-    UnkStruct_020391e8 v1;
-    v1.mUnk_04 = mUnk_40.mUnk_04;
-    v1.mUnk_08 = mUnk_40.mUnk_08;
+    mUnk_40.mX = 0x80000;
+    mUnk_40.mY = v2 << 12;
+    PlaneVector v1;
+    v1.mX = mUnk_40.mX;
+    v1.mY = mUnk_40.mY;
     StartEasedMove(&v1, 0x10000);
 }
 
 void UnkStruct_0212aec4::func_ov130_0212a638() {
     s32 v2 = mPosY;
-    mUnk_40.mUnk_04 = -0x80000;
-    mUnk_40.mUnk_08 = v2 << 12;
-    UnkStruct_020391e8 v1;
-    v1.mUnk_04 = mUnk_40.mUnk_04;
-    v1.mUnk_08 = mUnk_40.mUnk_08;
+    mUnk_40.mX = -0x80000;
+    mUnk_40.mY = v2 << 12;
+    PlaneVector v1;
+    v1.mX = mUnk_40.mX;
+    v1.mY = mUnk_40.mY;
     StartLinearMove(&v1, 0x10000);
 }
 
@@ -1212,11 +1212,11 @@ void UnkStruct_0212aec4::func_ov130_0212a5a8() {
     for (v1 = 0; mIndex != data_ov130_0213accc[v1]; v1++) {
     }
     s32 v3 = mPosY;
-    mUnk_40.mUnk_04 = (v1 * 12 + 120) << 12;
-    mUnk_40.mUnk_08 = v3 << 12;
-    UnkStruct_020391e8 v2;
-    v2.mUnk_04 = mUnk_40.mUnk_04;
-    v2.mUnk_08 = mUnk_40.mUnk_08;
+    mUnk_40.mX = (v1 * 12 + 120) << 12;
+    mUnk_40.mY = v3 << 12;
+    PlaneVector v2;
+    v2.mX = mUnk_40.mX;
+    v2.mY = mUnk_40.mY;
     StartLinearMove(&v2, 0x10000);
 }
 
@@ -1231,12 +1231,12 @@ void UnkStruct_0212aec4::func_ov130_0212a4f8(u8 *a) {
     mPosY = y;
     y = mPosY;
     mUnk_40.func_ov000_020a8de8_inline(0x80000, y << 12);
-    UnkStruct_020391e8 v3(mUnk_40);
+    PlaneVector v3(mUnk_40);
     StartEasedMove(&v3, 0x10000);
 }
 
 BOOL UnkStruct_0212aec4::func_ov130_0212a4cc() {
-    if (mUnk_40.mUnk_04 == (mPosX << 12) && mUnk_40.mUnk_08 == (mPosY << 12)) {
+    if (mUnk_40.mX == (mPosX << 12) && mUnk_40.mY == (mPosY << 12)) {
         return 1;
     }
     return 0;

@@ -4,7 +4,7 @@
 
 struct MtxFx43;
 struct Quaternion;
-class UnkStruct_02039208;
+class Vector;
 
-void WriteQuaternionBetweenVectors(Quaternion *a, UnkStruct_02039208 *b, UnkStruct_02039208 *c);
+void WriteQuaternionBetweenVectors(Quaternion *a, Vector *b, Vector *c);
 void WriteRotationMatrixAtOrigin(Quaternion *a, MtxFx43 *b);

@@ -17,5 +17,5 @@ struct Unk0214e308B {
     /* 59c */ Unk0214e308A mUnk_59c;
 };
 
-Process *CreateWithMaskedParam(UnkStruct_02039208 *pos, u32 param);
+Process *CreateWithMaskedParam(Vector *pos, u32 param);
 BOOL LoadTogezoPaipoAndShellFiles(void);

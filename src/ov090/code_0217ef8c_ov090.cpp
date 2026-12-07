@@ -29,7 +29,7 @@
 #include "ov090/unk_types.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
@@ -66,12 +66,12 @@ void UnkStruct_02184c9c::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-void UnkStruct_02184c9c::func_ov090_0217f82c(UnkStruct_020391e8 *a, s32 b) {
+void UnkStruct_02184c9c::func_ov090_0217f82c(PlaneVector *a, s32 b) {
     UnkStruct_020030e8 *v9 = mUnk_3f4;
     s32 v2 = mUnk_6f0;
     v9[0].mUnk_64 = v2;
-    v9[0].mUnk_58.mUnk_04 = a->mUnk_04;
-    v9[0].mUnk_58.mUnk_08 = a->mUnk_08;
+    v9[0].mUnk_58.mX = a->mX;
+    v9[0].mUnk_58.mY = a->mY;
     v9[0].mAngle = b;
     s32 v1 = mUnk_6ec;
     s32 v10 = (b >> 4) * 2;
@@ -83,17 +83,17 @@ void UnkStruct_02184c9c::func_ov090_0217f82c(UnkStruct_020391e8 *a, s32 b) {
     s32 v6 = MUL_FIXED12_ROUNDED(v1, v4);
     s32 v12 = MUL_FIXED12_ROUNDED(v2, v3);
     v6 += v12;
-    s32 v13 = v5 + a->mUnk_04;
-    s32 v14 = v6 + a->mUnk_08;
-    v9[1].mUnk_58 = UnkStruct_020391e8(v13, v14);
+    s32 v13 = v5 + a->mX;
+    s32 v14 = v6 + a->mY;
+    v9[1].mUnk_58 = PlaneVector(v13, v14);
     v9[1].mAngle = b - 0x12e4;
     s32 v7 = MUL_FIXED12_ROUNDED(-v1, v3);
     v7 -= v11;
     s32 v8 = MUL_FIXED12_ROUNDED(-v1, v4);
     v8 += v12;
-    s32 v15 = v7 + a->mUnk_04;
-    s32 v16 = v8 + a->mUnk_08;
-    v9[2].mUnk_58 = UnkStruct_020391e8(v15, v16);
+    s32 v15 = v7 + a->mX;
+    s32 v16 = v8 + a->mY;
+    v9[2].mUnk_58 = PlaneVector(v15, v16);
     v9[2].mAngle = b + 0x12e4;
 }
 
@@ -189,7 +189,7 @@ s32 UnkStruct_02184c9c::TryInitOnCreate() {
     v9[2].mUnk_4e = v9[2].mUnk_4e | 0x400;
     mUnk_6f0 = v5 + 0xc000;
     {
-        UnkStruct_020391e8 v13(0, v5);
+        PlaneVector v13(0, v5);
         func_ov090_0217f82c(&v13, 0);
     }
     if (v8 != 0) {
@@ -233,9 +233,9 @@ BOOL UnkStruct_02184c9c::AdvanceNormalState() {
     u32 v7 = (u16) (((u16) mUnk_6f8 * data_02080304[(v1 >> 4) * 2]) >> 12);
     mUnk_6fa = v7;
     {
-        UnkStruct_020391e8 v4;
-        v4.mUnk_04 = mUnk_6c8.x - mPos.x;
-        v4.mUnk_08 = mUnk_6c8.y - mPos.y;
+        PlaneVector v4;
+        v4.mX = mUnk_6c8.x - mPos.x;
+        v4.mY = mUnk_6c8.y - mPos.y;
         func_ov090_0217f82c(&v4, v7);
     }
     UnkStruct_020030e8 *v6 = mUnk_3f4;
@@ -248,8 +248,8 @@ BOOL UnkStruct_02184c9c::AdvanceNormalState() {
 s32 UnkStruct_02184c9c::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    UnkStruct_02039208 v1 = mUnk_6c8;
-    UnkStruct_020391f8 v2 = mRotation;
+    Vector v1 = mUnk_6c8;
+    Rotation v2 = mRotation;
     func_ov000_020a04c0(&v1, &v2, 1);
     mUnk_544.func_ov090_0217df90(&v1, mUnk_6fa);
     return TRUE;
@@ -276,9 +276,9 @@ void UnkStruct_02184c9c::func_ov090_0217f0cc() {
     mUnk_6f0 = mUnk_6e0 + (v3 >> 1);
     u16 v6 = mUnk_6f8 * data_02080304[(v1 >> 4) * 2] >> 12;
     mUnk_6fa = v6;
-    UnkStruct_020391e8 v4;
-    v4.mUnk_04 = mUnk_6c8.x - mPos.x;
-    v4.mUnk_08 = mUnk_6c8.y - mPos.y;
+    PlaneVector v4;
+    v4.mX = mUnk_6c8.x - mPos.x;
+    v4.mY = mUnk_6c8.y - mPos.y;
     func_ov090_0217f82c(&v4, v6);
 }
 

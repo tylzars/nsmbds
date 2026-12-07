@@ -25,7 +25,7 @@ s32 ComputeAngleFromSineRatio(s32 a, s32 b);
 
 extern Unk021899e0Fn data_ov107_0218a9a0[2];
 
-class UnkStruct_02039208;
+class Vector;
 class SlotPlayer;
 
 class PendulumChain : public ReactiveObject {
@@ -40,7 +40,7 @@ public:
     virtual void ResetPointsAndLengths();
     virtual void SetPointOffset(UnkStruct_020030d8 *a, s32 b);
     virtual void SetSegmentLength(s32 a, s32 b);
-    virtual void DrawThroughPoints(UnkStruct_02039208 *a, s32 b);
+    virtual void DrawThroughPoints(Vector *a, s32 b);
     void UpdateSegmentLengths(s32 a);
     void UpdateAmplitude(s32 a);
     void RefreshAngle();

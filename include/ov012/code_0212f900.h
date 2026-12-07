@@ -34,11 +34,11 @@ public:
 
     /* 4bc */ Unk021320d0Fn *mCurrentFuncEntry;
     /* 4c0 */ UnkStruct_02019948 mUnk_4c0;
-    /* 550 */ UnkStruct_02039208 mUnk_550;
-    /* 560 */ UnkStruct_02039208 mUnk_560;
+    /* 550 */ Vector mUnk_550;
+    /* 560 */ Vector mUnk_560;
     /* 570 */ Unk020abcfc mUnk_570;
-    /* 5dc */ UnkStruct_020a4820 mUnk_5dc;
-    /* 68c */ UnkStruct_020a4820 mUnk_68c;
+    /* 5dc */ Collider mUnk_5dc;
+    /* 68c */ Collider mUnk_68c;
     /* 73c */ s32 mUnk_73c;
     /* 740 */ s32 mUnk_740;
     /* 744 */ s32 mUnk_744;
@@ -79,9 +79,9 @@ extern Unk021320d0Fn data_ov012_02132510;
 extern Unk021320d0Fn data_ov012_02132518;
 extern Unk02132200Fn data_ov012_02132520;
 
-extern const Unk020a47a0 data_ov012_02131eb8;
-extern const Unk020a47a0 data_ov012_02131ed4;
-extern const Unk020a47a0 data_ov012_02131ef0;
+extern const ColliderParams data_ov012_02131eb8;
+extern const ColliderParams data_ov012_02131ed4;
+extern const ColliderParams data_ov012_02131ef0;
 extern Unk020ab18cA data_ov012_021320ac;
 extern const s32 data_ov012_02131ea0[2];
 extern const u16 data_ov012_02131ea8[8];

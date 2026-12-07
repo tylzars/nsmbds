@@ -12,7 +12,7 @@ public:
 
 class PlatformRef {
 public:
-    UnkStruct_02039208 *GetPlatformPos();
+    Vector *GetPlatformPos();
     u8 IsRiderOn(s32 a);
     u32 IsAnyRiderOn();
     void StartFallAndClearPlatform();

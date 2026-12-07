@@ -11,7 +11,7 @@
 #include "code_02059220.h"
 #include "code_0205a70c.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 FallingPart::FallingPart() {}
 
@@ -60,7 +60,7 @@ void PartDropper::AdvanceHandlerAndFallingParts() {
 
 void PartDropper::DrawModelAndFallingParts() {
     s32 i;
-    UnkStruct_02039208 lightDirection(0, 0, -0xff8);
+    Vector lightDirection(0, 0, -0xff8);
     lightDirection.RotateYZ(0);
     lightDirection.RotateXZ(0x600);
     NNS_G3dGlbLightVector(0, lightDirection.x, lightDirection.y, lightDirection.z);
@@ -110,8 +110,8 @@ void PartDropper::StartDropPart() {
         if (mFallingParts[i].mIsActive != 0) {
             continue;
         }
-        UnkStruct_02039208 startPos(0x2000, 0xa000, 0x1000);
-        UnkStruct_02039208 startVelocity(0x600, 0xa00, 0xa00);
+        Vector startPos(0x2000, 0xa000, 0x1000);
+        Vector startVelocity(0x600, 0xa00, 0xa00);
         startVelocity.x = startVelocity.x + (AdvanceRandomAndSetCallerShifted() >> 2);
         startVelocity.y = startVelocity.y + (AdvanceRandomAndSetCallerShifted() >> 2);
         startVelocity.z = startVelocity.z + (AdvanceRandomAndSetCallerShifted() >> 2);
@@ -150,8 +150,8 @@ void FallingPart::InitModelAndDeactivate(NNSG3dResFileHeader *modelResource) {
     mIsActive = 0;
 }
 
-void FallingPart::StartFall(UnkStruct_02039208 startPos, UnkStruct_02039208 startVelocity) {
-    static UnkStruct_02039208 upDirection(0, 0x1000, 0);
+void FallingPart::StartFall(Vector startPos, Vector startVelocity) {
+    static Vector upDirection(0, 0x1000, 0);
     mPos.x = startPos.x;
     mPos.y = startPos.y;
     mPos.z = startPos.z;
@@ -171,15 +171,15 @@ void FallingPart::StartFall(UnkStruct_02039208 startPos, UnkStruct_02039208 star
     mIsActive = 1;
 }
 
-static inline void func_ov127_0209f240_inline(UnkStruct_02039208 *a, Vec3 *b) {
+static inline void func_ov127_0209f240_inline(Vector *a, Vec3 *b) {
     VEC_Add(a, b, a);
 }
 
-static inline void func_ov127_0209f240_inlineB(UnkStruct_02039208 *a, Vec3 *b) {
+static inline void func_ov127_0209f240_inlineB(Vector *a, Vec3 *b) {
     VEC_Subtract(a, b, a);
 }
 
-static inline s32 func_ov127_0209f240_inlineC(UnkStruct_02039208 *a, Vec3 *b) {
+static inline s32 func_ov127_0209f240_inlineC(Vector *a, Vec3 *b) {
     return VEC_DotProduct(a, b);
 }
 
@@ -194,14 +194,14 @@ void FallingPart::AdvanceFallAndTumble() {
     mGravity.y = -0x40;
     func_ov127_0209f240_inline(&mVelocity, &mGravity);
     windStrength = data_02080304[(((u16) (mPos.y >> 1)) >> 4) * 2];
-    UnkStruct_02039208 windVector(windStrength, 0, windStrength);
+    Vector windVector(windStrength, 0, windStrength);
     windVector.MultiplyInPlace(0x400);
-    UnkStruct_02039208 velocityWithWind = ComputeVectorSum(&mVelocity, &windVector);
+    Vector velocityWithWind = ComputeVectorSum(&mVelocity, &windVector);
     facingDot = func_ov127_0209f240_inlineC(&mUpAxis, &velocityWithWind);
-    UnkStruct_02039208 dragVector = mUpAxis.ComputeMultiplied(facingDot);
+    Vector dragVector = mUpAxis.ComputeMultiplied(facingDot);
     dragVector.MultiplyInPlace(0x300);
     func_ov127_0209f240_inlineB(&mVelocity, &dragVector);
-    UnkStruct_02039208 airflowVector(velocityWithWind.x, velocityWithWind.y, velocityWithWind.z);
+    Vector airflowVector(velocityWithWind.x, velocityWithWind.y, velocityWithWind.z);
     if (airflowVector.TryNormalize()) {
         Quaternion airflowRotation;
         Quaternion stepRotation = gInitialQuaternion;

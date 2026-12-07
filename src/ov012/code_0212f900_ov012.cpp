@@ -17,7 +17,7 @@ static inline BOOL func_ov012_0212fcac_inline(s32 a, s32 b) {
     return a == b;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
@@ -39,7 +39,7 @@ void func_ov012_02130860(void) {}
 
 void func_ov012_0213085c(void) {}
 
-void UnkStruct_020a4820::func_ov012_0213082c(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
+void Collider::func_ov012_0213082c(Collider *a, Collider *b) {
     SlotPlayer *p = (SlotPlayer *) b->mOwner;
     UnkStruct_021320d0 *q = (UnkStruct_021320d0 *) a->mOwner;
     if (!func_ov012_0212fcac_inline(p->mPower, 3)) {
@@ -47,7 +47,7 @@ void UnkStruct_020a4820::func_ov012_0213082c(UnkStruct_020a4820 *a, UnkStruct_02
     }
 }
 
-void UnkStruct_020a4820::func_ov012_021307c0(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
+void Collider::func_ov012_021307c0(Collider *a, Collider *b) {
     SlotPlayer *p = (SlotPlayer *) b->mOwner;
     if (func_ov012_0212fcac_inline(p->mPower, 3)) {
         return;
@@ -55,10 +55,10 @@ void UnkStruct_020a4820::func_ov012_021307c0(UnkStruct_020a4820 *a, UnkStruct_02
     if (p->mGroup != 1) {
         return;
     }
-    UnkStruct_02039208 *w = &p->mPos;
+    Vector *w = &p->mPos;
     s32 y = w->y;
     s32 z = w->z;
-    p->mPos = UnkStruct_02039208(data_ov000_020ca2b4, y, z);
+    p->mPos = Vector(data_ov000_020ca2b4, y, z);
     p->mMoveSpeed = 0;
 }
 
@@ -95,7 +95,7 @@ BOOL UnkStruct_021320d0::func_ov012_0213042c() {
             mUnk_75a = f;
             s32 h = mUnk_550.y;
             s32 g = mUnk_740 + 0x10000;
-            UnkStruct_02039208 v;
+            Vector v;
             v.x = g;
             v.y = h;
             v.z = 0;
@@ -195,9 +195,9 @@ BOOL UnkStruct_021320d0::func_ov012_021301e0() {
     } else if (s != -1) {
         this->AdvancePositionByAngle();
         if (mFacing != 0) {
-            mRotation.mUnk_08 = (s16) mRotation.mUnk_08 - 0x800;
+            mRotation.mAngleZ = (s16) mRotation.mAngleZ - 0x800;
         } else {
-            mRotation.mUnk_08 = (s16) mRotation.mUnk_08 + 0x800;
+            mRotation.mAngleZ = (s16) mRotation.mAngleZ + 0x800;
         }
     }
     return 1;
@@ -296,7 +296,7 @@ s32 UnkStruct_021320d0::TryInitOnCreate() {
     mScale.y = 0xb30;
     mScale.z = 0xb30;
 
-    mRotation.mUnk_06 = -0x4000;
+    mRotation.mAngleY = -0x4000;
     data_ov000_020ca2b4 = mPos.x + 0x2000;
     SetCurrentFunc(&data_ov012_02132508);
     mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
@@ -314,11 +314,11 @@ s32 UnkStruct_021320d0::AdvanceOnExecute() {
         mUnk_5dc.AddToColliderList();
         mUnk_68c.AddToColliderList();
     } else if (!func_ov012_0212fcac_inline((s32) mCurrentFuncEntry, (s32) &data_ov012_02132510)) {
-        UnkStruct_02039208 *w = &p->mPos;
+        Vector *w = &p->mPos;
         s32 y = w->y;
         s32 z = w->z;
         if (w->x >= mPos.x + 0x18000) {
-            UnkStruct_02039208 zero(0, 0, 0);
+            Vector zero(0, 0, 0);
             p->mMoveSpeed = zero.x;
             p->mPos.x = mPos.x + 0x18000;
             p->mPos.y = y;
@@ -333,19 +333,19 @@ s32 UnkStruct_021320d0::AdvanceOnExecute() {
 }
 
 s32 UnkStruct_021320d0::DrawObject() {
-    UnkStruct_02039208 a(mPos);
-    UnkStruct_020391f8 b(mRotation);
+    Vector a(mPos);
+    Rotation b(mRotation);
     if (mUnk_75a != 0) {
-        b.mUnk_06 = 0;
+        b.mAngleY = 0;
         RefreshDrawScale();
         func_ov000_020a04c0(&a, &b, 1);
         func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-        func_020448b4(&data_0208b6e8, b.mUnk_04);
-        func_02044888(&data_0208b6e8, b.mUnk_06);
-        func_0204485c(&data_0208b6e8, b.mUnk_08);
+        func_020448b4(&data_0208b6e8, b.mAngleX);
+        func_02044888(&data_0208b6e8, b.mAngleY);
+        func_0204485c(&data_0208b6e8, b.mAngleZ);
         mUnk_4c0.mUnk_60 = data_0208b6e8;
         mUnk_4c0.DrawWithScale(&mDrawScale);
-        UnkStruct_02039208 c;
+        Vector c;
         c.x = mUnk_740 + 0xc000;
         c.y = mUnk_73c;
         AddMainOamEntriesScrolled(data_ov054_0216fd50[mUnk_754 - 1], c.x, c.y, 12, 0, 1, 0, 0, 0, 0);
@@ -356,13 +356,13 @@ s32 UnkStruct_021320d0::DrawObject() {
         RefreshDrawScale();
         func_ov000_020a04c0(&a, &b, 1);
         func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-        func_020448b4(&data_0208b6e8, b.mUnk_04);
-        func_02044888(&data_0208b6e8, b.mUnk_06);
-        func_0204485c(&data_0208b6e8, b.mUnk_08);
+        func_020448b4(&data_0208b6e8, b.mAngleX);
+        func_02044888(&data_0208b6e8, b.mAngleY);
+        func_0204485c(&data_0208b6e8, b.mAngleZ);
         mUnk_3f4.mUnk_60 = data_0208b6e8;
         mUnk_3f4.DrawWithScale(&mDrawScale);
         if (mUnk_754 != 0) {
-            UnkStruct_02039208 d(mPos);
+            Vector d(mPos);
             d.x = d.x - 0x10000;
             d.y = mUnk_73c;
             AddMainOamEntriesScrolled(data_ov054_0216fd50[mUnk_754 - 1], d.x, d.y, 12, 0, 1, 0, 0, 0, 0);
@@ -383,10 +383,9 @@ s32 UnkStruct_021320d0::Release() {
 Unk021320d0Fn data_ov012_02132510;
 Unk021320d0Fn data_ov012_02132500;
 const u16 data_ov012_02131ea8[8] = {8, 7, 6, 5, 4, 3, 2, 1};
-const Unk020a47a0 data_ov012_02131eb8 = {0, 0x48000, 0x3000, 0x48000, 4, 0, 3, 0, 0, 0};
+const ColliderParams data_ov012_02131eb8 = {0, 0x48000, 0x3000, 0x48000, 4, 0, 3, 0, 0, 0};
 const s32 data_ov012_02131f0c[8] = {0x1f40, 0xfa0, 0x7d0, 0x3e8, 0x320, 0x190, 0xc8, 0x64};
-const Unk020a47a0 data_ov012_02131ed4 = {0, 0x93000, 0x3000, 0x3000, 4,
-                                         0, 3,       0,      0,      UnkStruct_020a4820::func_ov012_0213082c};
+const ColliderParams data_ov012_02131ed4 = {0, 0x93000, 0x3000, 0x3000, 4, 0, 3, 0, 0, Collider::func_ov012_0213082c};
 Unk021320d0Fn data_ov012_02132518;
 const s32 data_ov012_02131ea0[2] = {-0x4000, 0x4000};
 Unk021320d0Fn data_ov012_02132508;
@@ -416,8 +415,8 @@ struct Init {
     }
 };
 static Init sInit;
-const Unk020a47a0 data_ov012_02131ef0 = {0x8000, 0x210000, 0x6000, 0x180000, 4,
-                                         0,      3,        0,      0,        UnkStruct_020a4820::func_ov012_021307c0};
+const ColliderParams data_ov012_02131ef0 = {0x8000, 0x210000, 0x6000, 0x180000, 4,
+                                            0,      3,        0,      0,        Collider::func_ov012_021307c0};
 Unk020ab18cA data_ov012_021320ac = {
     -0x10000, 0, 0x10000, -0x10000, func_ov012_02130860, 0, (Unk020abcfcFn) func_ov012_0213085c};
 Unk0204c9a4W data_ov012_021320a0 = {{func_ov012_021308cc, 0x24, 0x31}, func_ov012_02130864};

@@ -40,7 +40,7 @@ _ZN12WaterlandUzu26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x94) add
 _ZN12WaterlandUzuD0Ev kind:function(arm,size=0x80) addr:0x0217f220
 _ZN12WaterlandUzuD1Ev kind:function(arm,size=0x78) addr:0x0217f2a0
 _ZN12WaterlandUzuC1Ev kind:function(arm,size=0x70) addr:0x0217f318
-_Z19func_ov087_0217f388P18UnkStruct_020a4820S0_ kind:function(arm,size=0xf8) addr:0x0217f388
+_Z19func_ov087_0217f388P8ColliderS0_ kind:function(arm,size=0xf8) addr:0x0217f388
 _Z21LoadWaterlandUzuFilesv kind:function(arm,size=0x40) addr:0x0217f480
 _Z19func_ov087_0217f4c0v kind:function(arm,size=0x2c) addr:0x0217f4c0
 data_ov087_0217f4ec kind:data(any) addr:0x0217f4ec

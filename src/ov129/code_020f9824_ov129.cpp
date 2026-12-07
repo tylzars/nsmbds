@@ -21,8 +21,8 @@
 #include "code_0206320c.h"
 #include "code_02067258.h"
 
-static inline void func_ov129_020f9c68_inline(UnkStruct_020bba38 *a, UnkStruct_020391e8 *b, s16 c) {
-    UnkStruct_020391e8 v1 = *b;
+static inline void func_ov129_020f9c68_inline(UnkStruct_020bba38 *a, PlaneVector *b, s16 c) {
+    PlaneVector v1 = *b;
     a->StartFirstFreeSlotAtPos(&v1, c);
 }
 
@@ -1365,8 +1365,8 @@ BOOL UnkStruct_020f9824::TryEnterRoundEndAndStartToken() {
     }
     mPenMarkers.HideMarkers(-1);
     mState = 5;
-    UnkStruct_020391e8 tokenStart(mPenMarkers.mMarkers[solverIndex].mPosX << 12,
-                                  mPenMarkers.mMarkers[solverIndex].mPosY << 12);
+    PlaneVector tokenStart(mPenMarkers.mMarkers[solverIndex].mPosX << 12,
+                           mPenMarkers.mMarkers[solverIndex].mPosY << 12);
     func_ov129_020f9c68_inline(OFFSET_PTR(UnkStruct_020bba38, this, 0x394), &tokenStart, solverIndex);
     return 1;
 }
@@ -1410,8 +1410,8 @@ void UnkStruct_020f9824::ClearCellOwnersByReleaseByte() {
 void UnkStruct_020f9824::StartSinkingTokensByPenaltyByte() {
     for (s32 playerIndex = 0; playerIndex < 4; playerIndex++) {
         if (GetParticipantByte(playerIndex, mPenaltyByte.mUnk_04)) {
-            UnkStruct_020391e8 tokenStart(mPenMarkers.mMarkers[playerIndex].mPosX << 12,
-                                          mPenMarkers.mMarkers[playerIndex].mPosY << 12);
+            PlaneVector tokenStart(mPenMarkers.mMarkers[playerIndex].mPosX << 12,
+                                   mPenMarkers.mMarkers[playerIndex].mPosY << 12);
             func_ov129_020f9c68_inline(OFFSET_PTR(UnkStruct_020bba38, this, 0x4a0), &tokenStart, playerIndex);
             mPenMarkers.HideMarkers(playerIndex);
             RemoveFromCounterIfLive(playerIndex, 1);
@@ -1419,12 +1419,12 @@ void UnkStruct_020f9824::StartSinkingTokensByPenaltyByte() {
     }
 }
 
-void RisingToken::StartAtPosWithIndex(UnkStruct_020391e8 *startPos, s16 playerIndex) {
-    mPos.mUnk_04 = startPos->mUnk_04;
-    mPos.mUnk_08 = startPos->mUnk_08;
-    mTargetPos.mUnk_04 = mPos.mUnk_04;
-    mTargetPos.mUnk_08 = mPos.mUnk_08;
-    mTargetPos.mUnk_08 -= 131072;
+void RisingToken::StartAtPosWithIndex(PlaneVector *startPos, s16 playerIndex) {
+    mPos.mX = startPos->mX;
+    mPos.mY = startPos->mY;
+    mTargetPos.mX = mPos.mX;
+    mTargetPos.mY = mPos.mY;
+    mTargetPos.mY -= 131072;
     mPlayerIndex = playerIndex;
     mIsActive = 1;
     mTimer = 64;
@@ -1441,8 +1441,8 @@ void RisingToken::UpdateLiveItem() {
 }
 
 void RisingToken::DrawLiveItem() {
-    s32 screenHorizontal = mPos.mUnk_04 >> 12;
-    s32 screenVertical = mPos.mUnk_08 >> 12;
+    s32 screenHorizontal = mPos.mX >> 12;
+    s32 screenVertical = mPos.mY >> 12;
     if (screenVertical <= 8) {
         screenVertical = 8;
     }
@@ -1480,12 +1480,12 @@ void RisingToken::DrawLiveItem() {
                                0);
 }
 
-void SinkingToken::StartAtPosWithIndex(UnkStruct_020391e8 *startPos, s16 playerIndex) {
-    mPos.mUnk_04 = startPos->mUnk_04;
-    mPos.mUnk_08 = startPos->mUnk_08;
-    mTargetPos.mUnk_04 = mPos.mUnk_04;
-    mTargetPos.mUnk_08 = mPos.mUnk_08;
-    mTargetPos.mUnk_08 += 131072;
+void SinkingToken::StartAtPosWithIndex(PlaneVector *startPos, s16 playerIndex) {
+    mPos.mX = startPos->mX;
+    mPos.mY = startPos->mY;
+    mTargetPos.mX = mPos.mX;
+    mTargetPos.mY = mPos.mY;
+    mTargetPos.mY += 131072;
     mPlayerIndex = playerIndex;
     mIsActive = 1;
     mTimer = 64;
@@ -1501,8 +1501,8 @@ void SinkingToken::UpdateLiveItem() {
 }
 
 void SinkingToken::DrawLiveItem() {
-    s32 screenHorizontal = mPos.mUnk_04 >> 12;
-    s32 screenVertical = mPos.mUnk_08 >> 12;
+    s32 screenHorizontal = mPos.mX >> 12;
+    s32 screenVertical = mPos.mY >> 12;
     if (screenVertical <= 8) {
         screenVertical = 8;
     }

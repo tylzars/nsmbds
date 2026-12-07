@@ -10,7 +10,7 @@ public:
     virtual void StartFromRecord(Unk020bbb7cA *a);
     virtual void UpdateLiveItem() = 0;
     virtual void DrawLiveItem() = 0;
-    virtual void StartAtPosWithAmount(UnkStruct_020391e8 *a, s16 b, s16 c) = 0;
+    virtual void StartAtPosWithAmount(PlaneVector *a, s16 b, s16 c) = 0;
 };
 
 class ScoreToken : public UnkStruct_0210921c {
@@ -19,11 +19,11 @@ public:
     ~ScoreToken();
     virtual void UpdateLiveItem();
     virtual void DrawLiveItem();
-    virtual void StartAtPosWithAmount(UnkStruct_020391e8 *a, s16 b, s16 c);
+    virtual void StartAtPosWithAmount(PlaneVector *a, s16 b, s16 c);
 
     /* 20 */ s16 mPlayerIndex;
     /* 22 */ u8 pad_22[0x2];
-    /* 24 */ UnkStruct_020391e8 mTargetPos;
+    /* 24 */ PlaneVector mTargetPos;
     /* 30 */ s16 mAmount;
     /* 32 */ u8 pad_32[0x2];
 };
@@ -46,7 +46,7 @@ public:
     void StartWithTeamTableIndex(s32 a);
 
     /* 00 */ Unk021089d0Fn mHandlerFunc;
-    /* 08 */ UnkStruct_020391e8 mPos;
+    /* 08 */ PlaneVector mPos;
     /* 14 */ s32 mTickFramesRemaining;
     /* 18 */ s32 mTicksRemaining;
     /* 1c */ s32 mTeamTableIndex;

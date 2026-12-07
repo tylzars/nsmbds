@@ -15,7 +15,7 @@
 #include "code_02062f5c.h"
 #include "code_01ff9010.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
 inline UnkStruct_020e5940::~UnkStruct_020e5940() {}
 
@@ -29,19 +29,19 @@ s32 UnkStruct_020e58f0::TryInitOnCreate() {
     mCamUp.x = 0;
     mCamUp.y = 0x1000;
     mCamUp.z = 0;
-    mRotation.mUnk_04 = 0;
-    mRotation.mUnk_06 = 0;
-    mRotation.mUnk_08 = 0;
+    mRotation.mAngleX = 0;
+    mRotation.mAngleY = 0;
+    mRotation.mAngleZ = 0;
     mCamTarget.x = 0;
     mCamTarget.y = 0;
     mCamTarget.z = 0;
     mCamPos.x = 0;
     mCamPos.y = 0x40000;
     mCamPos.z = 0x100000;
-    UnkStruct_02039208 v(-0x1000, -0x3a0, -0x1000);
+    Vector v(-0x1000, -0x3a0, -0x1000);
     for (s32 i = 0; i < 4; i++) {
         {
-            UnkStruct_02039208 w(v.x, v.y, v.z);
+            Vector w(v.x, v.y, v.z);
             func_ov000_020a3c40(i, &w);
         }
         data_ov000_020caa40[i] = 0x7fff;
@@ -66,7 +66,7 @@ s32 UnkStruct_020e58f0::TryInitOnCreate() {
     return 1;
 }
 
-static inline Vec3 *func_ov008_020ccf6c_inline(UnkStruct_02039208 *p) {
+static inline Vec3 *func_ov008_020ccf6c_inline(Vector *p) {
     return p;
 }
 
@@ -85,15 +85,15 @@ s32 UnkStruct_020e58f0::DrawObject() {
     return UnkStruct_020a3a5c::DrawObject();
 }
 
-static inline void func_ov008_020ccd7c_inline(UnkStruct_02039208 *v, s32 a, s32 b, s32 c) {
+static inline void func_ov008_020ccd7c_inline(Vector *v, s32 a, s32 b, s32 c) {
     v->x = a;
     v->y = b;
     v->z = c;
 }
 
 s32 UnkStruct_020e58f0::AdvanceOnExecute() {
-    UnkStruct_02039208 a;
-    UnkStruct_02039208 b;
+    Vector a;
+    Vector b;
     NNS_G3dGeFlushBuffer();
     func_ov008_020cccd4();
     if ((data_02087650[data_02087634].mDownBits & 0x100) != 0 ||
@@ -122,10 +122,10 @@ s32 UnkStruct_020e58f0::AdvanceOnExecute() {
     b.x = 0;
     b.y = 0;
     b.z = mUnk_118;
-    mRotation.mUnk_04 = mUnk_11c;
-    mRotation.mUnk_06 = 0;
-    mRotation.mUnk_08 = 0;
-    func_02044774(&data_0208b6e8, mRotation.mUnk_04, mRotation.mUnk_06, mRotation.mUnk_08);
+    mRotation.mAngleX = mUnk_11c;
+    mRotation.mAngleY = 0;
+    mRotation.mAngleZ = 0;
+    func_02044774(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
     MTX_MultVec43(&b, &data_0208b6e8, &b);
     b.func_ov000_020a0aac_inline(a);
     func_ov008_020ccd7c_inline(&mCamPos, b.x, b.y, b.z);

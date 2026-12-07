@@ -108,8 +108,8 @@ void UnkStruct_020ee5b0::ResetDrifters() {
     }
     for (s32 i = 0; i < 50; i++) {
         mDrifters[i].mPosX = ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 32 >> 15) << 15;
-        mDrifters[i].mPosY = mScrollPos.mUnk_08 - 0x8000 +
-                             (((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 24 >> 15) << 15);
+        mDrifters[i].mPosY =
+            mScrollPos.mY - 0x8000 + (((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 24 >> 15) << 15);
         mDrifters[i].mIsActive = 1;
         mDrifters[i].mIsVisible = 1;
         mDrifters[i].mState = 0;
@@ -128,9 +128,9 @@ void UnkStruct_020ee5b0::AdvanceDrifters() {
     for (s32 i = 0; i < 50; i++) {
         if (mDrifters[i].mIsActive != 0) {
             (this->*gDrifterStateAdvanceFuncs[mDrifters[i].mState])(i);
-            if (mDrifters[i].mPosY - mScrollPos.mUnk_08 >> 12 >= 200) {
+            if (mDrifters[i].mPosY - mScrollPos.mY >> 12 >= 200) {
                 mDrifters[i].mPosX = ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 32 >> 15) << 15;
-                mDrifters[i].mPosY = mScrollPos.mUnk_08 - 0x8000;
+                mDrifters[i].mPosY = mScrollPos.mY - 0x8000;
                 mDrifters[i].mHorizontalStep = 0;
                 mDrifters[i].mState = 0;
                 mDrifters[i].mVerticalStep = 0;
@@ -172,7 +172,7 @@ void UnkStruct_020ee5b0::AdvanceFastPauseThenRandomStep(s32 drifterIndex) {
     }
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 void UnkStruct_020ee5b0::AdvanceFastRightThenBrake(s32 drifterIndex) {
     mDrifters[drifterIndex].mPosX += mDrifters[drifterIndex].mVelocityX;
@@ -393,7 +393,7 @@ void UnkStruct_020ee5b0::DrawDrifters() {
     for (s32 i = 0; i < 50; i++) {
         if (mDrifters[i].mIsVisible != 0) {
             s32 v1 = mDrifters[i].mPosX >> 12;
-            s32 v2 = mDrifters[i].mPosY - mScrollPos.mUnk_08 >> 12;
+            s32 v2 = mDrifters[i].mPosY - mScrollPos.mY >> 12;
             DrawMatrixEntryOnLowerAsIs(data_ov128_02104178[mDrifters[i].mFirstImage], v1, v2, 0);
             DrawMatrixEntryOnUpperAsIs(data_ov128_02104178[mDrifters[i].mSecondImage], v1, v2, 0);
         }
@@ -486,24 +486,24 @@ s32 UnkStruct_020ee5b0::TryContinueVBlankWrite() {
     if (func_v28() == 0) {
         if (mMainOnBottom == 0) {
             reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
-            func_02023b94(0, mScrollPos.mUnk_08 >> 12);
-            func_02023b80(0, mScrollPos.mUnk_08 >> 12);
-            func_02023b44(256, (mScrollPos.mUnk_08 >> 12) + 272);
-            func_02023b30(0, (mScrollPos.mUnk_08 >> 12) + 272);
-            reg_G2_BG2OFS = (mScrollPos.mUnk_08 >> 12) << 16 & 0x1ff0000;
-            reg_G2_BG3OFS = (mScrollPos.mUnk_08 >> 12) << 16 & 0x1ff0000;
-            reg_G2S_DB_BG2OFS = (((mScrollPos.mUnk_08 >> 12) + 272) << 16 & 0x1ff0000) | 256;
-            reg_G2S_DB_BG3OFS = ((mScrollPos.mUnk_08 >> 12) + 272) << 16 & 0x1ff0000;
+            func_02023b94(0, mScrollPos.mY >> 12);
+            func_02023b80(0, mScrollPos.mY >> 12);
+            func_02023b44(256, (mScrollPos.mY >> 12) + 272);
+            func_02023b30(0, (mScrollPos.mY >> 12) + 272);
+            reg_G2_BG2OFS = (mScrollPos.mY >> 12) << 16 & 0x1ff0000;
+            reg_G2_BG3OFS = (mScrollPos.mY >> 12) << 16 & 0x1ff0000;
+            reg_G2S_DB_BG2OFS = (((mScrollPos.mY >> 12) + 272) << 16 & 0x1ff0000) | 256;
+            reg_G2S_DB_BG3OFS = ((mScrollPos.mY >> 12) + 272) << 16 & 0x1ff0000;
         } else {
             reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
-            func_02023b94(256, (mScrollPos.mUnk_08 >> 12) + 272);
-            func_02023b80(0, (mScrollPos.mUnk_08 >> 12) + 272);
-            func_02023b44(0, mScrollPos.mUnk_08 >> 12);
-            func_02023b30(0, mScrollPos.mUnk_08 >> 12);
-            reg_G2_BG2OFS = (((mScrollPos.mUnk_08 >> 12) + 272) << 16 & 0x1ff0000) | 256;
-            reg_G2_BG3OFS = ((mScrollPos.mUnk_08 >> 12) + 272) << 16 & 0x1ff0000;
-            reg_G2S_DB_BG2OFS = (mScrollPos.mUnk_08 >> 12) << 16 & 0x1ff0000;
-            reg_G2S_DB_BG3OFS = (mScrollPos.mUnk_08 >> 12) << 16 & 0x1ff0000;
+            func_02023b94(256, (mScrollPos.mY >> 12) + 272);
+            func_02023b80(0, (mScrollPos.mY >> 12) + 272);
+            func_02023b44(0, mScrollPos.mY >> 12);
+            func_02023b30(0, mScrollPos.mY >> 12);
+            reg_G2_BG2OFS = (((mScrollPos.mY >> 12) + 272) << 16 & 0x1ff0000) | 256;
+            reg_G2_BG3OFS = ((mScrollPos.mY >> 12) + 272) << 16 & 0x1ff0000;
+            reg_G2S_DB_BG2OFS = (mScrollPos.mY >> 12) << 16 & 0x1ff0000;
+            reg_G2S_DB_BG3OFS = (mScrollPos.mY >> 12) << 16 & 0x1ff0000;
         }
     }
     return UnkStruct_020bb3b4::TryContinueVBlankWrite() != 0;
@@ -515,12 +515,12 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
         mBlinkCycles = 1;
         mEntryBlinkFrames = 0;
     }
-    mPrevRotation.mUnk_04 = mRotation.mUnk_04;
-    mPrevRotation.mUnk_06 = mRotation.mUnk_06;
-    mPrevRotation.mUnk_08 = mRotation.mUnk_08;
-    mPrevPos.mUnk_04 = mPos.mUnk_04;
-    mPrevPos.mUnk_08 = mPos.mUnk_08;
-    s32 prevScrollY = mScrollPos.mUnk_08;
+    mPrevRotation.mAngleX = mRotation.mAngleX;
+    mPrevRotation.mAngleY = mRotation.mAngleY;
+    mPrevRotation.mAngleZ = mRotation.mAngleZ;
+    mPrevPos.mX = mPos.mX;
+    mPrevPos.mY = mPos.mY;
+    s32 prevScrollY = mScrollPos.mY;
     s32 maxScrollY = (mRowCount << 16) - 0x1d0000;
     switch (mState) {
         case 0:
@@ -550,40 +550,40 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
             }
             if (v4 != 0) {
                 s32 v6 = data_0208b4c8[v3].mY;
-                mTouchPos.mUnk_04 = data_0208b4c8[v3].mX;
+                mTouchPos.mX = data_0208b4c8[v3].mX;
                 v6 = (u8) v6;
-                mTouchPos.mUnk_08 = v6;
+                mTouchPos.mY = v6;
             } else if (v5 != 0) {
-                UnkStruct_020391e8 v5;
+                PlaneVector v5;
                 s32 v6 = data_0208b4c8[v3].mX;
-                v5.mUnk_04 = ((v6 - mTouchPos.mUnk_04) << 12) / 296;
+                v5.mX = ((v6 - mTouchPos.mX) << 12) / 296;
                 s32 v7 = data_0208b4c8[v3].mY;
-                v5.mUnk_08 = ((v7 - mTouchPos.mUnk_08) << 12) / 296;
-                mTouchPos.mUnk_04 = v6;
-                mTouchPos.mUnk_08 = v7;
+                v5.mY = ((v7 - mTouchPos.mY) << 12) / 296;
+                mTouchPos.mX = v6;
+                mTouchPos.mY = v7;
                 if (v5.ComputeLength() >= 1024) {
-                    v5.mUnk_04 = 0;
-                    v5.mUnk_08 = 0;
+                    v5.mX = 0;
+                    v5.mY = 0;
                 }
-                s16 v8 = func_02043b6c(mVelocity.mUnk_08, mVelocity.mUnk_04);
+                s16 v8 = func_02043b6c(mVelocity.mY, mVelocity.mX);
                 v5.Rotate((s16) -v8);
-                v5.mUnk_08 *= 4;
+                v5.mY *= 4;
                 v5.Rotate(v8);
-                if (mVelocity.mUnk_08 >= 0) {
-                    if (v5.mUnk_08 > 0) {
-                        v5.mUnk_08 = 0;
+                if (mVelocity.mY >= 0) {
+                    if (v5.mY > 0) {
+                        v5.mY = 0;
                     }
                 }
-                if (v5.mUnk_08 > 0) {
-                    if (v5.mUnk_08 >= -mVelocity.mUnk_08) {
-                        mVelocity.mUnk_08 = 0;
-                        v5.mUnk_08 = 0;
+                if (v5.mY > 0) {
+                    if (v5.mY >= -mVelocity.mY) {
+                        mVelocity.mY = 0;
+                        v5.mY = 0;
                     }
                 }
-                mVelocity.mUnk_04 += v5.mUnk_04;
-                mVelocity.mUnk_08 += v5.mUnk_08;
+                mVelocity.mX += v5.mX;
+                mVelocity.mY += v5.mY;
             }
-            if (mVelocity.mUnk_04 != 0 || mVelocity.mUnk_08 != 0) {
+            if (mVelocity.mX != 0 || mVelocity.mY != 0) {
                 if (mVelocity.ComputeLength() >= 0x8000) {
                     if (mVelocity.TryNormalize() != 0) {
                         mVelocity.MultiplyInPlace(0x8000);
@@ -591,47 +591,47 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
                 }
             }
             ResolveContacts();
-            mPos.mUnk_04 += mVelocity.mUnk_04;
-            mPos.mUnk_08 += mVelocity.mUnk_08;
-            if (mPos.mUnk_08 >= mPrevPos.mUnk_08) {
-                mDownTravel += mPos.mUnk_08 - mPrevPos.mUnk_08;
+            mPos.mX += mVelocity.mX;
+            mPos.mY += mVelocity.mY;
+            if (mPos.mY >= mPrevPos.mY) {
+                mDownTravel += mPos.mY - mPrevPos.mY;
             } else if (mDownTravel > 0) {
-                mDownTravel += mPos.mUnk_08 - mPrevPos.mUnk_08;
+                mDownTravel += mPos.mY - mPrevPos.mY;
                 if (mDownTravel < 0) {
                     mRadius += -mDownTravel / 128;
                     mDownTravel = 0;
                 }
             } else {
-                mRadius += (mPrevPos.mUnk_08 - mPos.mUnk_08) / 128;
+                mRadius += (mPrevPos.mY - mPos.mY) / 128;
             }
             if (mRadius >= 0x37000) {
                 mRadius = 0x37000;
             }
-            if ((ComputePairDifference(&mPos, &mLastSoundPos.mUnk_04)).ComputeLength() >= 0x30000) {
-                mLastSoundPos.mUnk_04 = mPos.mUnk_04;
-                mLastSoundPos.mUnk_08 = mPos.mUnk_08;
+            if ((ComputePairDifference(&mPos, &mLastSoundPos.mX)).ComputeLength() >= 0x30000) {
+                mLastSoundPos.mX = mPos.mX;
+                mLastSoundPos.mY = mPos.mY;
                 if (mRadius < 0x10000) {
-                    func_ov130_02123270(0x11b, mPos.mUnk_04);
+                    func_ov130_02123270(0x11b, mPos.mX);
                 } else if (mRadius < 0x20000) {
-                    func_ov130_02123270(0x11c, mPos.mUnk_04);
+                    func_ov130_02123270(0x11c, mPos.mX);
                 } else {
-                    func_ov130_02123270(0x11d, mPos.mUnk_04);
+                    func_ov130_02123270(0x11d, mPos.mX);
                 }
             }
-            mScrollPos.mUnk_08 = mPos.mUnk_08 - 0x190000;
-            if (mScrollPos.mUnk_08 > prevScrollY) {
-                mScrollPos.mUnk_08 = prevScrollY;
+            mScrollPos.mY = mPos.mY - 0x190000;
+            if (mScrollPos.mY > prevScrollY) {
+                mScrollPos.mY = prevScrollY;
             }
-            if (mScrollPos.mUnk_08 < 0) {
-                mScrollPos.mUnk_08 = 0;
+            if (mScrollPos.mY < 0) {
+                mScrollPos.mY = 0;
             }
-            if (mScrollPos.mUnk_08 >= maxScrollY) {
-                mScrollPos.mUnk_08 = maxScrollY;
+            if (mScrollPos.mY >= maxScrollY) {
+                mScrollPos.mY = maxScrollY;
             }
             if (mVelocity.ComputeLength() >= 16) {
-                mRotation.mUnk_04 += (u16) (mVelocity.ComputeLength() * 10000 / mRadius);
-                u16 v11 = func_02043b6c(mVelocity.mUnk_04, mVelocity.mUnk_08);
-                func_020433f8(&mRotation.mUnk_08, v11, mVelocity.ComputeLength() / 16);
+                mRotation.mAngleX += (u16) (mVelocity.ComputeLength() * 10000 / mRadius);
+                u16 v11 = func_02043b6c(mVelocity.mX, mVelocity.mY);
+                func_020433f8(&mRotation.mAngleZ, v11, mVelocity.ComputeLength() / 16);
             }
             if (mAllPointsBlocked == 1 || mFramesRemaining <= 0) {
                 mIsFailed = 1;
@@ -648,7 +648,7 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
             } else if (v12 < 180 && v12 % 15 == 0) {
                 func_ov130_021232bc(22);
             }
-            if (mPos.mUnk_08 - mRadius < (mFinishY << 12) + 0x10000) {
+            if (mPos.mY - mRadius < (mFinishY << 12) + 0x10000) {
                 SetLatestValueAndBeatBestIfLive(mElapsedFrames);
                 mState = 2;
                 func_ov130_021232a8(241);
@@ -679,44 +679,44 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
                 mResultRemaining = 0;
             }
             ResolveContacts();
-            if (mVelocity.mUnk_04 != 0 || mVelocity.mUnk_08 != 0) {
+            if (mVelocity.mX != 0 || mVelocity.mY != 0) {
                 s32 v13 = mVelocity.ComputeLength();
-                if (mPos.mUnk_08 < 0xc0000) {
+                if (mPos.mY < 0xc0000) {
                     v13 -= 128;
                 }
                 if (v13 < 0) {
-                    mVelocity.mUnk_04 = 0;
-                    mVelocity.mUnk_08 = 0;
+                    mVelocity.mX = 0;
+                    mVelocity.mY = 0;
                 } else if (mVelocity.TryNormalize() != 0) {
                     mVelocity.MultiplyInPlace(v13);
                 }
             }
-            mPos.mUnk_04 += mVelocity.mUnk_04;
-            mPos.mUnk_08 += mVelocity.mUnk_08;
-            if (mPos.mUnk_08 < 0xe8000) {
+            mPos.mX += mVelocity.mX;
+            mPos.mY += mVelocity.mY;
+            if (mPos.mY < 0xe8000) {
                 mMainOnBottom = 0;
             } else {
                 mMainOnBottom = 1;
             }
             if (mVelocity.ComputeLength() >= 16) {
-                mRotation.mUnk_04 += (s16) (mVelocity.ComputeLength() * 10000 / mRadius);
-                mRotation.mUnk_08 = func_02043b6c(mVelocity.mUnk_04, mVelocity.mUnk_08);
+                mRotation.mAngleX += (s16) (mVelocity.ComputeLength() * 10000 / mRadius);
+                mRotation.mAngleZ = func_02043b6c(mVelocity.mX, mVelocity.mY);
             }
-            mScrollPos.mUnk_08 = mPos.mUnk_08 - 0x190000;
-            if (mScrollPos.mUnk_08 > prevScrollY) {
-                mScrollPos.mUnk_08 = prevScrollY;
+            mScrollPos.mY = mPos.mY - 0x190000;
+            if (mScrollPos.mY > prevScrollY) {
+                mScrollPos.mY = prevScrollY;
             }
-            if (mScrollPos.mUnk_08 < 0) {
-                mScrollPos.mUnk_08 = 0;
+            if (mScrollPos.mY < 0) {
+                mScrollPos.mY = 0;
             }
-            if (mScrollPos.mUnk_08 >= maxScrollY) {
-                mScrollPos.mUnk_08 = maxScrollY;
+            if (mScrollPos.mY >= maxScrollY) {
+                mScrollPos.mY = maxScrollY;
             }
             break;
         }
         case 4:
             if (mEndFrames < 60) {
-                if (mVelocity.mUnk_04 != 0 || mVelocity.mUnk_08 != 0) {
+                if (mVelocity.mX != 0 || mVelocity.mY != 0) {
                     s32 v14 = mVelocity.ComputeLength() + 256;
                     if (v14 >= 0x8000) {
                         v14 = 0x8000;
@@ -731,12 +731,9 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
                     mRadius -= 0x1000;
                     if (mRadius <= 0) {
                         mRadius = 0;
-                        UnkStruct_02039208 v15(mPos.mUnk_04 - 0x80000, mScrollPos.mUnk_08 - mPos.mUnk_08 + 0x110000,
-                                               0x20000);
-                        u32 v16 = func_02022890(0, 4, *(UnkStruct_02039208 *) &UnkStruct_02039208(v15), NULL, NULL,
-                                                NULL, NULL);
-                        u32 v17 = func_02022890(0, 5, *(UnkStruct_02039208 *) &UnkStruct_02039208(v15), NULL, NULL,
-                                                NULL, NULL);
+                        Vector v15(mPos.mX - 0x80000, mScrollPos.mY - mPos.mY + 0x110000, 0x20000);
+                        u32 v16 = func_02022890(0, 4, *(Vector *) &Vector(v15), NULL, NULL, NULL, NULL);
+                        u32 v17 = func_02022890(0, 5, *(Vector *) &Vector(v15), NULL, NULL, NULL, NULL);
                         Unk02021bf0 *v18 = func_02022a04(v16);
                         if (v18 != NULL) {
                             v18->mUnk_5c = -32222;
@@ -749,7 +746,7 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
                             v18->mUnk_68 = 0x4b17;
                             v18->mUnk_70 = 0x3999;
                         }
-                        func_ov130_02123270(0x121, mPos.mUnk_04);
+                        func_ov130_02123270(0x121, mPos.mX);
                         mEndFrames++;
                     }
                 }
@@ -762,8 +759,8 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
                 }
             }
             if (mVelocity.ComputeLength() >= 16) {
-                mRotation.mUnk_04 += (s16) (mVelocity.ComputeLength() * 10000 / mRadius);
-                mRotation.mUnk_08 = func_02043b6c(mVelocity.mUnk_04, mVelocity.mUnk_08);
+                mRotation.mAngleX += (s16) (mVelocity.ComputeLength() * 10000 / mRadius);
+                mRotation.mAngleZ = func_02043b6c(mVelocity.mX, mVelocity.mY);
             }
             break;
         case 5:
@@ -783,10 +780,10 @@ s32 UnkStruct_020ee5b0::DrawObject() {
     if (mPieceCycleFrames >= 32) {
         mPieceCycleFrames = 0;
     }
-    s32 v1 = ((mPos.mUnk_08 >> 12) - mFinishY) * 124 / (mStartY - mFinishY);
+    s32 v1 = ((mPos.mY >> 12) - mFinishY) * 124 / (mStartY - mFinishY);
     DrawEntriesOnBoth(data_ov128_02104230[0], 240, v1 + 34, -1, 0);
     DrawEntriesOnBoth(data_ov128_02104230[1], 240, 96, -1, 0);
-    UnkStruct_02039208 v2(0, 0, -4088);
+    Vector v2(0, 0, -4088);
     v2.RotateYZ(-8192);
     NNS_G3dGlbLightVector(0, v2.x, v2.y, v2.z);
     NNS_G3dGlbLightColor(0, 0x7fff);
@@ -799,8 +796,8 @@ s32 UnkStruct_020ee5b0::DrawObject() {
     WriteVisibleTileRows();
     for (s32 i = 0; i < 128; i++) {
         if (mPieceActive[i] == 1) {
-            v3 = mPiecePos[i].mUnk_08;
-            v5 = mScrollPos.mUnk_08;
+            v3 = mPiecePos[i].mY;
+            v5 = mScrollPos.mY;
             if (v3 >= v5 - 0x20000) {
                 if (v3 < v5 + 0x1a0000 + (GetScreenGap() << 12)) {
                     if (mPieceIsUpper[i] == 1) {
@@ -808,10 +805,10 @@ s32 UnkStruct_020ee5b0::DrawObject() {
                         if (mPieceTouched[i] == 1) {
                             v7 += 8;
                         }
-                        DrawEntriesOnBoth(data_ov128_02103270[v7], mPiecePos[i].mUnk_04 - mScrollPos.mUnk_04 >> 12,
+                        DrawEntriesOnBoth(data_ov128_02103270[v7], mPiecePos[i].mX - mScrollPos.mX >> 12,
                                           (v3 - v5 >> 12) - 272, -1, -1);
                     } else {
-                        DrawEntriesOnBoth(data_ov128_02104130[0], mPiecePos[i].mUnk_04 - mScrollPos.mUnk_04 >> 12,
+                        DrawEntriesOnBoth(data_ov128_02104130[0], mPiecePos[i].mX - mScrollPos.mX >> 12,
                                           (v3 - v5 >> 12) - 272, -1, 2);
                     }
                 }
@@ -820,27 +817,27 @@ s32 UnkStruct_020ee5b0::DrawObject() {
     }
     for (s32 i = 0; i < 128; i++) {
         if (mDecorActive[i] == 1) {
-            v3 = mDecorPos[i].mUnk_08;
-            v5 = mScrollPos.mUnk_08;
+            v3 = mDecorPos[i].mY;
+            v5 = mScrollPos.mY;
             if (v3 >= v5 - 0x40000) {
                 if (v3 < v5 + 0x1c0000 + (GetScreenGap() << 12)) {
                     switch (mDecorKind[i]) {
                         case 0:
                         case 1:
                         case 2:
-                            DrawEntriesOnBoth(data_ov128_02104224[0], mDecorPos[i].mUnk_04 - mScrollPos.mUnk_04 >> 12,
+                            DrawEntriesOnBoth(data_ov128_02104224[0], mDecorPos[i].mX - mScrollPos.mX >> 12,
                                               (v3 - v5 >> 12) - 272, -1, 1);
                             break;
                         case 3: {
-                            s32 v8 = mDecorPos[i].mUnk_04;
+                            s32 v8 = mDecorPos[i].mX;
                             s32 v9;
                             if (v8 < 0x80000) {
                                 v9 = 1;
                             } else {
                                 v9 = 0;
                             }
-                            DrawEntriesOnBoth(data_ov128_0210418c[v9], v8 - mScrollPos.mUnk_04 >> 12,
-                                              (v3 - v5 >> 12) - 272, -1, 1);
+                            DrawEntriesOnBoth(data_ov128_0210418c[v9], v8 - mScrollPos.mX >> 12, (v3 - v5 >> 12) - 272,
+                                              -1, 1);
                             break;
                         }
                     }
@@ -848,8 +845,8 @@ s32 UnkStruct_020ee5b0::DrawObject() {
             }
         }
     }
-    DrawEntriesOnBoth(data_ov128_02104144[0], mStartPos.mUnk_04 - mScrollPos.mUnk_04 >> 12,
-                      (mStartPos.mUnk_08 - mScrollPos.mUnk_08 >> 12) - 272, -1, 2);
+    DrawEntriesOnBoth(data_ov128_02104144[0], mStartPos.mX - mScrollPos.mX >> 12,
+                      (mStartPos.mY - mScrollPos.mY >> 12) - 272, -1, 2);
     s32 v10 = mCountdownRemaining;
     if (v10 <= 240 && v10 > 60) {
         s32 v11 = v10 / 60;
@@ -899,40 +896,40 @@ void UnkStruct_020ee5b0::ResetGame() {
     mMainOnBottom = 1;
     SetScreenGap(80);
     s32 v4 = mStartY << 12;
-    mPos.mUnk_04 = 0x80000;
-    mPos.mUnk_08 = v4;
-    mLastSoundPos.mUnk_04 = mPos.mUnk_04;
-    mLastSoundPos.mUnk_08 = mPos.mUnk_08;
-    s32 v5 = mPos.mUnk_08 - 0x190000;
-    mScrollPos.mUnk_04 = 0;
-    mScrollPos.mUnk_08 = v5;
-    func_02023b94(256, mScrollPos.mUnk_08 >> 12);
-    func_02023b80(0, mScrollPos.mUnk_08 >> 12);
-    func_02023b44(0, (mScrollPos.mUnk_08 >> 12) + 272);
-    func_02023b30(0, (mScrollPos.mUnk_08 >> 12) + 272);
-    reg_G2_BG2OFS = ((mScrollPos.mUnk_08 >> 12) << 16 & 0x1ff0000) | 256;
-    reg_G2_BG3OFS = (mScrollPos.mUnk_08 >> 12) << 16 & 0x1ff0000;
-    reg_G2S_DB_BG2OFS = ((mScrollPos.mUnk_08 >> 12) + 272) << 16 & 0x1ff0000;
-    reg_G2S_DB_BG3OFS = ((mScrollPos.mUnk_08 >> 12) + 272) << 16 & 0x1ff0000;
-    mPrevPos.mUnk_04 = mPos.mUnk_04;
-    mPrevPos.mUnk_08 = mPos.mUnk_08;
-    UnkStruct_020391e8 *v3 = &mPrevPos;
-    mStartPos.mUnk_04 = v3->mUnk_04;
-    mStartPos.mUnk_08 = v3->mUnk_08;
-    mVelocity.mUnk_04 = 0;
-    mVelocity.mUnk_08 = 0;
+    mPos.mX = 0x80000;
+    mPos.mY = v4;
+    mLastSoundPos.mX = mPos.mX;
+    mLastSoundPos.mY = mPos.mY;
+    s32 v5 = mPos.mY - 0x190000;
+    mScrollPos.mX = 0;
+    mScrollPos.mY = v5;
+    func_02023b94(256, mScrollPos.mY >> 12);
+    func_02023b80(0, mScrollPos.mY >> 12);
+    func_02023b44(0, (mScrollPos.mY >> 12) + 272);
+    func_02023b30(0, (mScrollPos.mY >> 12) + 272);
+    reg_G2_BG2OFS = ((mScrollPos.mY >> 12) << 16 & 0x1ff0000) | 256;
+    reg_G2_BG3OFS = (mScrollPos.mY >> 12) << 16 & 0x1ff0000;
+    reg_G2S_DB_BG2OFS = ((mScrollPos.mY >> 12) + 272) << 16 & 0x1ff0000;
+    reg_G2S_DB_BG3OFS = ((mScrollPos.mY >> 12) + 272) << 16 & 0x1ff0000;
+    mPrevPos.mX = mPos.mX;
+    mPrevPos.mY = mPos.mY;
+    PlaneVector *v3 = &mPrevPos;
+    mStartPos.mX = v3->mX;
+    mStartPos.mY = v3->mY;
+    mVelocity.mX = 0;
+    mVelocity.mY = 0;
     mRadius = 16384;
-    mRotation.mUnk_04 = 0;
-    mRotation.mUnk_06 = 0;
-    mRotation.mUnk_08 = 0;
-    mPrevRotation.mUnk_04 = 0;
-    mPrevRotation.mUnk_06 = 0;
-    mPrevRotation.mUnk_08 = 0;
-    static UnkStruct_02039208 v1(0, 0x1000, 0);
+    mRotation.mAngleX = 0;
+    mRotation.mAngleY = 0;
+    mRotation.mAngleZ = 0;
+    mPrevRotation.mAngleX = 0;
+    mPrevRotation.mAngleY = 0;
+    mPrevRotation.mAngleZ = 0;
+    static Vector v1(0, 0x1000, 0);
     mUnk_5c50.x = v1.x;
     mUnk_5c50.y = v1.y;
     mUnk_5c50.z = v1.z;
-    { UnkStruct_02039208 v2 = mUnk_5c50.Normalize(); }
+    { Vector v2 = mUnk_5c50.Normalize(); }
     mOrientation = gInitialQuaternion;
     WriteQuaternionBetweenVectors(&mOrientation, &v1, &mUnk_5c50);
     mOrientation.Normalize();
@@ -1136,8 +1133,8 @@ void UnkStruct_020ee5b0::ResetMapPiecesAndDecor() {
                         pieceCooldown = 16;
                         for (s32 j = 0; j < 128; j++) {
                             if (mPieceActive[j] == 0) {
-                                mPiecePos[j].mUnk_04 = (v11 * 16 + 8) << 12;
-                                mPiecePos[j].mUnk_08 = (i * 16 + 8) << 12;
+                                mPiecePos[j].mX = (v11 * 16 + 8) << 12;
+                                mPiecePos[j].mY = (i * 16 + 8) << 12;
                                 mPieceActive[j] = 1;
                                 if (i < mRowCount / 2) {
                                     mPieceIsUpper[j] = 1;
@@ -1158,8 +1155,8 @@ void UnkStruct_020ee5b0::ResetMapPiecesAndDecor() {
                         pieceCooldown = 16;
                         for (s32 j = 0; j < 128; j++) {
                             if (mPieceActive[j] == 0) {
-                                mPiecePos[j].mUnk_04 = (v11 * 16 + 8) << 12;
-                                mPiecePos[j].mUnk_08 = (i * 16 + 8) << 12;
+                                mPiecePos[j].mX = (v11 * 16 + 8) << 12;
+                                mPiecePos[j].mY = (i * 16 + 8) << 12;
                                 mPieceActive[j] = 1;
                                 if (i < mRowCount / 2) {
                                     mPieceIsUpper[j] = 1;
@@ -1191,8 +1188,8 @@ void UnkStruct_020ee5b0::ResetMapPiecesAndDecor() {
                 if (v17 < 4) {
                     mTileKinds[j][v14] = v17 + 29;
                 } else if (v17 == 4 && v13 < 128) {
-                    mDecorPos[v13].mUnk_04 = (j * 16 + 8) << 12;
-                    mDecorPos[v13].mUnk_08 = (v14 * 16 + 8) << 12;
+                    mDecorPos[v13].mX = (j * 16 + 8) << 12;
+                    mDecorPos[v13].mY = (v14 * 16 + 8) << 12;
                     mDecorActive[v13] = 1;
                     mDecorKind[v13] = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15;
                     v13++;
@@ -1246,7 +1243,7 @@ void UnkStruct_020ee5b0::WriteTileRow(s32 row, s32 half) {
 }
 
 void UnkStruct_020ee5b0::WriteVisibleTileRows() {
-    s32 firstRow = (mScrollPos.mUnk_08 >> 12) / 16 - 2;
+    s32 firstRow = (mScrollPos.mY >> 12) / 16 - 2;
     if (firstRow < 0) {
         firstRow = 0;
     }
@@ -1254,7 +1251,7 @@ void UnkStruct_020ee5b0::WriteVisibleTileRows() {
         WriteTileRow(firstRow, 1);
         firstRow++;
     }
-    s32 secondRow = ((mScrollPos.mUnk_08 >> 12) + 272) / 16 - 2;
+    s32 secondRow = ((mScrollPos.mY >> 12) + 272) / 16 - 2;
     for (s32 j = 0; j < 16; j++) {
         if (secondRow >= mRowCount) {
             return;
@@ -1286,18 +1283,18 @@ void UnkStruct_020ee5b0::RefreshCameraAndModelMatrix() {
         mUnk_2520.RefreshMatrices();
     }
     {
-        UnkStruct_02039208 v2(mPos.mUnk_04 - 0x80000, mScrollPos.mUnk_08 - mPos.mUnk_08 + 0x110000, 0);
+        Vector v2(mPos.mX - 0x80000, mScrollPos.mY - mPos.mY + 0x110000, 0);
         func_02044814(&data_0208b6e8, v2.x, v2.y, v2.z);
     }
-    func_0204485c(&data_0208b6e8, mRotation.mUnk_08);
-    func_020448b4(&data_0208b6e8, mRotation.mUnk_04);
-    func_02044888(&data_0208b6e8, mRotation.mUnk_06);
+    func_0204485c(&data_0208b6e8, mRotation.mAngleZ);
+    func_020448b4(&data_0208b6e8, mRotation.mAngleX);
+    func_02044888(&data_0208b6e8, mRotation.mAngleY);
     mModel.mUnk_60 = data_0208b6e8;
 }
 
 void UnkStruct_020ee5b0::ResolveContacts() {
     s32 v3;
-    UnkStruct_020391e8 a;
+    PlaneVector a;
     s32 v1;
     for (s32 i = 0; i < 32; i++) {
         mPointContactNow[i] = 0;
@@ -1305,55 +1302,55 @@ void UnkStruct_020ee5b0::ResolveContacts() {
         mPointBlocked[i] = 0;
     }
     mPieceContact = v1 = 0;
-    s32 v2 = IsPointBlocked(&UnkStruct_020391e8(mPos));
+    s32 v2 = IsPointBlocked(&PlaneVector(mPos));
     s32 k = 0;
-    UnkStruct_020391e8 b;
+    PlaneVector b;
     do {
         v3 = 0;
         s16 x = 0;
         for (s32 i = 0; i < 32; i++) {
             mPointContactNow[i] = 0;
-            a.mUnk_04 = 0;
-            a.mUnk_08 = 0;
-            a.mUnk_08 += mRadius;
+            a.mX = 0;
+            a.mY = 0;
+            a.mY += mRadius;
             a.Rotate(x);
-            a.mUnk_04 += mPos.mUnk_04;
-            a.mUnk_08 += mPos.mUnk_08;
-            if (IsPointSolid(&UnkStruct_020391e8(a.mUnk_04, a.mUnk_08))) {
+            a.mX += mPos.mX;
+            a.mY += mPos.mY;
+            if (IsPointSolid(&PlaneVector(a.mX, a.mY))) {
                 mPointContactNow[i] = 1;
                 mPointContactAny[i] = 1;
                 v3 = 1;
                 if (mVelocity.ComputeLength() >= 0x800) {
                     v1 = 1;
                 }
-                b.mUnk_04 = a.mUnk_04;
-                b.mUnk_08 = a.mUnk_08;
+                b.mX = a.mX;
+                b.mY = a.mY;
             } else {
-                if (TryMarkPieceTouched(&UnkStruct_020391e8(a.mUnk_04, a.mUnk_08))) {
+                if (TryMarkPieceTouched(&PlaneVector(a.mX, a.mY))) {
                     mPointContactNow[i] = 1;
                     mPointContactAny[i] = 1;
                     mPieceContact = 1;
                     v3 = 1;
-                    b.mUnk_04 = a.mUnk_04;
-                    b.mUnk_08 = a.mUnk_08;
+                    b.mX = a.mX;
+                    b.mY = a.mY;
                 }
             }
-            if (IsPointBlocked(&UnkStruct_020391e8(a.mUnk_04, a.mUnk_08))) {
+            if (IsPointBlocked(&PlaneVector(a.mX, a.mY))) {
                 mPointBlocked[i] = 1;
             } else {
                 mPointBlocked[i] = 0;
             }
             x += 0x800;
         }
-        UnkStruct_020391e8 c(0, 0);
+        PlaneVector c(0, 0);
         s16 y = 0;
         if (v3 != 0) {
             for (s32 i = 0; i < 32; i++) {
                 if (mPointContactNow[i] == 1) {
-                    UnkStruct_020391e8 d(0, 0x800);
+                    PlaneVector d(0, 0x800);
                     d.Rotate(y);
-                    c.mUnk_04 += d.mUnk_04;
-                    c.mUnk_08 += d.mUnk_08;
+                    c.mX += d.mX;
+                    c.mY += d.mY;
                 }
                 y += 0x800;
             }
@@ -1363,24 +1360,24 @@ void UnkStruct_020ee5b0::ResolveContacts() {
             } else {
                 c.MultiplyInPlace(0x800);
             }
-            mPos.mUnk_04 -= c.mUnk_04;
-            mPos.mUnk_08 -= c.mUnk_08;
+            mPos.mX -= c.mX;
+            mPos.mY -= c.mY;
         } else if (v2 == 1) {
             s32 w = 1;
             for (s32 i = 0; i < 32; i++) {
                 if (mPointBlocked[i] == 1) {
-                    UnkStruct_020391e8 e(0, 0x1000);
+                    PlaneVector e(0, 0x1000);
                     e.Rotate(y);
-                    c.mUnk_04 += e.mUnk_04;
-                    c.mUnk_08 += e.mUnk_08;
+                    c.mX += e.mX;
+                    c.mY += e.mY;
                 } else {
                     w = 0;
                 }
                 y += 0x800;
             }
             c.TryNormalize();
-            mVelocity.mUnk_04 += c.mUnk_04;
-            mVelocity.mUnk_08 += c.mUnk_08;
+            mVelocity.mX += c.mX;
+            mVelocity.mY += c.mY;
             if (w == 1) {
                 mAllPointsBlocked = 1;
             }
@@ -1394,9 +1391,9 @@ void UnkStruct_020ee5b0::ResolveContacts() {
             mRadius = 0x4000;
         }
         if (r4 >= 0x800) {
-            UnkStruct_02039208 f(b.mUnk_04 - 0x80000, mScrollPos.mUnk_08 - b.mUnk_08 + 0x110000, mRadius);
-            u32 g1 = func_02022890(0, 4, *(UnkStruct_02039208 *) &UnkStruct_02039208(f), NULL, NULL, NULL, NULL);
-            u32 g2 = func_02022890(0, 5, *(UnkStruct_02039208 *) &UnkStruct_02039208(f), NULL, NULL, NULL, NULL);
+            Vector f(b.mX - 0x80000, mScrollPos.mY - b.mY + 0x110000, mRadius);
+            u32 g1 = func_02022890(0, 4, *(Vector *) &Vector(f), NULL, NULL, NULL, NULL);
+            u32 g2 = func_02022890(0, 5, *(Vector *) &Vector(f), NULL, NULL, NULL, NULL);
             Unk02021bf0 *p = func_02022a04(g1);
             if (p != NULL) {
                 p->mUnk_5c = (s16) ((mRadius - 0x4000) * 11 / 60 + 0x3000);
@@ -1410,64 +1407,63 @@ void UnkStruct_020ee5b0::ResolveContacts() {
                 p->mUnk_70 = (s16) ((mRadius - 0x4000) * 45 / 10 / 60 + 0x1800);
             }
             if (mState == 1) {
-                func_ov130_02123270(0x11f, b.mUnk_04);
+                func_ov130_02123270(0x11f, b.mX);
                 if (mUpperPieceTouched == 1) {
-                    func_ov130_02123270(0x120, mUpperPiecePos.mUnk_04);
+                    func_ov130_02123270(0x120, mUpperPiecePos.mX);
                     mUpperPieceTouched = 0;
                 }
             }
         }
     } else if (v1 == 1) {
         if (mState == 1) {
-            func_ov130_02123270(0x11e, b.mUnk_04);
+            func_ov130_02123270(0x11e, b.mX);
         }
     }
     mUpperPieceTouched = 0;
-    UnkStruct_020391e8 g;
-    UnkStruct_020391e8 h;
-    g.mUnk_04 = 0;
-    g.mUnk_08 = 0;
+    PlaneVector g;
+    PlaneVector h;
+    g.mX = 0;
+    g.mY = 0;
     for (s32 i = 0; i < 32; i++) {
         if (mPointContactAny[i] == 1) {
-            h.mUnk_04 = 0;
-            h.mUnk_08 = 0x1000;
+            h.mX = 0;
+            h.mY = 0x1000;
             h.Rotate((s16) ((i << 16) / 32));
-            g.mUnk_04 -= h.mUnk_04;
-            g.mUnk_08 -= h.mUnk_08;
+            g.mX -= h.mX;
+            g.mY -= h.mY;
         }
     }
-    if (g.mUnk_04 != 0 || g.mUnk_08 != 0) {
+    if (g.mX != 0 || g.mY != 0) {
         g.TryNormalize();
-        s32 v4 = (s32) (((s64) mVelocity.mUnk_04 * g.mUnk_04 + 0x800) >> 12) +
-                 (s32) (((s64) mVelocity.mUnk_08 * g.mUnk_08 + 0x800) >> 12);
+        s32 v4 = (s32) (((s64) mVelocity.mX * g.mX + 0x800) >> 12) + (s32) (((s64) mVelocity.mY * g.mY + 0x800) >> 12);
         if (mPieceContact == 1) {
             s32 v5 = (s32) (((s64) v4 * 0x1800 + 0x800) >> 12);
-            mVelocity.mUnk_04 -= (s32) (((s64) v5 * g.mUnk_04 + 0x800) >> 12);
-            mVelocity.mUnk_08 -= (s32) (((s64) v5 * g.mUnk_08 + 0x800) >> 12);
-            u16 v6 = func_02043b6c(mVelocity.mUnk_08, mVelocity.mUnk_04);
+            mVelocity.mX -= (s32) (((s64) v5 * g.mX + 0x800) >> 12);
+            mVelocity.mY -= (s32) (((s64) v5 * g.mY + 0x800) >> 12);
+            u16 v6 = func_02043b6c(mVelocity.mY, mVelocity.mX);
             s32 v7 = data_02080304[(v6 >> 4) * 2];
-            mVelocity.mUnk_04 = mVelocity.mUnk_04 / 8 + (s32) (((s64) mVelocity.mUnk_04 * v7 + 0x800) >> 12) / 4;
-            mVelocity.mUnk_08 = mVelocity.mUnk_08 / 8 + (s32) (((s64) mVelocity.mUnk_08 * v7 + 0x800) >> 12) / 4;
+            mVelocity.mX = mVelocity.mX / 8 + (s32) (((s64) mVelocity.mX * v7 + 0x800) >> 12) / 4;
+            mVelocity.mY = mVelocity.mY / 8 + (s32) (((s64) mVelocity.mY * v7 + 0x800) >> 12) / 4;
         } else {
             s32 v5 = (s32) (((s64) v4 * 0x1200 + 0x800) >> 12);
-            mVelocity.mUnk_04 -= (s32) (((s64) v5 * g.mUnk_04 + 0x800) >> 12);
-            mVelocity.mUnk_08 -= (s32) (((s64) v5 * g.mUnk_08 + 0x800) >> 12);
+            mVelocity.mX -= (s32) (((s64) v5 * g.mX + 0x800) >> 12);
+            mVelocity.mY -= (s32) (((s64) v5 * g.mY + 0x800) >> 12);
         }
     }
 }
 
-BOOL UnkStruct_020ee5b0::IsPointSolid(UnkStruct_020391e8 *point) {
-    s32 fixedRow = point->mUnk_08;
+BOOL UnkStruct_020ee5b0::IsPointSolid(PlaneVector *point) {
+    s32 fixedRow = point->mY;
     if (fixedRow < -0x20000) {
         return 1;
     }
     if (fixedRow >= mRowCount << 16) {
         return 1;
     }
-    if (fixedRow >= mScrollPos.mUnk_08 + 0x1d0000) {
+    if (fixedRow >= mScrollPos.mY + 0x1d0000) {
         return 1;
     }
-    s32 fixedColumn = point->mUnk_04;
+    s32 fixedColumn = point->mX;
     if (fixedColumn < 0) {
         return 1;
     }
@@ -1551,19 +1547,19 @@ BOOL UnkStruct_020ee5b0::IsPointSolid(UnkStruct_020391e8 *point) {
     }
 }
 
-BOOL UnkStruct_020ee5b0::TryMarkPieceTouched(UnkStruct_020391e8 *point) {
+BOOL UnkStruct_020ee5b0::TryMarkPieceTouched(PlaneVector *point) {
     for (s32 i = 0; i < 128; i++) {
         if (mPieceActive[i] == 1) {
-            s32 pieceColumn = mPiecePos[i].mUnk_04;
-            s32 pointColumn = point->mUnk_04;
+            s32 pieceColumn = mPiecePos[i].mX;
+            s32 pointColumn = point->mX;
             if (pointColumn >= pieceColumn + 0x10000) {
                 continue;
             }
             if (pointColumn < pieceColumn - 0x10000) {
                 continue;
             }
-            s32 pieceRow = mPiecePos[i].mUnk_08;
-            s32 pointRow = point->mUnk_08;
+            s32 pieceRow = mPiecePos[i].mY;
+            s32 pointRow = point->mY;
             if (pointRow >= pieceRow + 0x8000) {
                 continue;
             }
@@ -1580,8 +1576,8 @@ BOOL UnkStruct_020ee5b0::TryMarkPieceTouched(UnkStruct_020391e8 *point) {
             mPieceTouched[i] = 1;
             if (mPieceIsUpper[i] == 1) {
                 mUpperPieceTouched = 1;
-                mUpperPiecePos.mUnk_04 = mPiecePos[i].mUnk_04;
-                mUpperPiecePos.mUnk_08 = mPiecePos[i].mUnk_08;
+                mUpperPiecePos.mX = mPiecePos[i].mX;
+                mUpperPiecePos.mY = mPiecePos[i].mY;
             }
             return 1;
         }
@@ -1589,22 +1585,22 @@ BOOL UnkStruct_020ee5b0::TryMarkPieceTouched(UnkStruct_020391e8 *point) {
     return 0;
 }
 
-BOOL UnkStruct_020ee5b0::IsPointBlocked(UnkStruct_020391e8 *a) {
-    s32 v1 = a->mUnk_04;
+BOOL UnkStruct_020ee5b0::IsPointBlocked(PlaneVector *a) {
+    s32 v1 = a->mX;
     if (v1 < 0) {
         return 1;
     }
     if (v1 >= 0x100000) {
         return 1;
     }
-    s32 v2 = a->mUnk_08;
+    s32 v2 = a->mY;
     if (v2 < 0) {
         return 0;
     }
     if (v2 >= mRowCount << 16) {
         return 0;
     }
-    if (v2 >= mScrollPos.mUnk_08 + 0x1d0000) {
+    if (v2 >= mScrollPos.mY + 0x1d0000) {
         return 0;
     }
     s32 v3 = v1 >> 12;
@@ -1717,8 +1713,8 @@ void UnkStruct_020ee5b0::DrawParticles() {
     for (s32 i = 0; i < 32; i++) {
         if (mParticles[i].mIsActive != 0) {
             DrawMatrixEntryOnBoth(data_ov128_02104178[mParticles[i].mImageIndex], mParticles[i].mPos.x >> 12,
-                                  ((mParticles[i].mPos.y - mParticles[i].mPos.z - mScrollPos.mUnk_08) >> 12) - 272, -1,
-                                  0, 0);
+                                  ((mParticles[i].mPos.y - mParticles[i].mPos.z - mScrollPos.mY) >> 12) - 272, -1, 0,
+                                  0);
         }
     }
 }

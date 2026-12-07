@@ -18,14 +18,14 @@ class EdgeShot {
 public:
     EdgeShot();
     ~EdgeShot();
-    BOOL IsWithinRadius(UnkStruct_020391e8 *a);
+    BOOL IsWithinRadius(PlaneVector *a);
     void Draw();
     void Advance();
-    void Start(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b);
+    void Start(PlaneVector *a, PlaneVector *b);
     void Clear();
 
-    /* 00 */ UnkStruct_020391e8 mPos;
-    /* 0c */ UnkStruct_020391e8 mVelocity;
+    /* 00 */ PlaneVector mPos;
+    /* 0c */ PlaneVector mVelocity;
     /* 18 */ u8 mIsActive;
     /* 19 */ u8 pad_19[0x3];
 };
@@ -34,15 +34,15 @@ class Faller {
 public:
     Faller();
     ~Faller();
-    BOOL IsWithinRadius(UnkStruct_020391e8 *a);
+    BOOL IsWithinRadius(PlaneVector *a);
     void Draw();
     void Advance();
-    void Start(UnkStruct_020391e8 *a, s32 b, UnkStruct_020391e8 *c);
+    void Start(PlaneVector *a, s32 b, PlaneVector *c);
     void Clear();
 
-    /* 00 */ UnkStruct_020391e8 mPos;
+    /* 00 */ PlaneVector mPos;
     /* 0c */ s32 mTargetPosX;
-    /* 10 */ UnkStruct_020391e8 mVelocity;
+    /* 10 */ PlaneVector mVelocity;
     /* 1c */ s32 mScaleDivisor;
     /* 20 */ u16 mAngleStep;
     /* 22 */ u16 mAngle;
@@ -59,15 +59,15 @@ public:
     void RefreshTouchAndAdvanceState();
     void RefreshTouchPos();
     void AdvanceMoveToTouch();
-    void Reset(s32 a, UnkStruct_020391e8 *b);
+    void Reset(s32 a, PlaneVector *b);
 
     /* 00 */ s32 mTouchIndex;
-    /* 04 */ UnkStruct_020391e8 mPos;
-    /* 10 */ UnkStruct_020391e8 mPrevPos;
-    /* 1c */ UnkStruct_020391e8 mHomePos;
-    /* 28 */ UnkStruct_020391e8 mPrevTouchPos;
-    /* 34 */ UnkStruct_020391e8 mTouchPos;
-    /* 40 */ UnkStruct_020391e8 mTouchOffset;
+    /* 04 */ PlaneVector mPos;
+    /* 10 */ PlaneVector mPrevPos;
+    /* 1c */ PlaneVector mHomePos;
+    /* 28 */ PlaneVector mPrevTouchPos;
+    /* 34 */ PlaneVector mTouchPos;
+    /* 40 */ PlaneVector mTouchOffset;
     /* 4c */ u8 mIsDragging;
     /* 4d */ u8 mUnk_4d;
     /* 4e */ u8 mIsMoveSoundPending;
@@ -75,7 +75,7 @@ public:
     /* 50 */ s32 mImageShownFrames;
     /* 54 */ s32 mImageIndex;
     /* 58 */ s32 mState;
-    /* 5c */ UnkStruct_020391e8 mVelocity;
+    /* 5c */ PlaneVector mVelocity;
     /* 68 */ s32 mBlinkRemaining;
 };
 

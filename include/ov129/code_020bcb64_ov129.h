@@ -6,7 +6,7 @@
 class Card {
 public:
     Card() {}
-    virtual UnkStruct_020391e8 GetDrawPos();
+    virtual PlaneVector GetDrawPos();
     virtual void ResetAfterSetup();
     virtual void AdvanceAfterMove();
     virtual void NopBeforeDraw();
@@ -19,12 +19,12 @@ public:
     BOOL IsOwnerTouchOverCard();
     void DrawIfVisible();
     void AdvanceOpenProgressAndMove();
-    void StartMoveToPosInFrames(UnkStruct_020391e8 *a, s32 b);
-    void SetupSuitRankAtPos(UnkStruct_020391e8 *a, u8 b, u8 c, u8 d);
+    void StartMoveToPosInFrames(PlaneVector *a, s32 b);
+    void SetupSuitRankAtPos(PlaneVector *a, u8 b, u8 c, u8 d);
 
-    /* 04 */ UnkStruct_020391e8 mPos;
-    /* 10 */ UnkStruct_020391e8 mTargetPos;
-    /* 1c */ UnkStruct_020391e8 mSpeedPerCall;
+    /* 04 */ PlaneVector mPos;
+    /* 10 */ PlaneVector mTargetPos;
+    /* 1c */ PlaneVector mSpeedPerCall;
     /* 28 */ u8 mSuit;
     /* 29 */ u8 mRank;
     /* 2a */ u8 mFaceUpByPlayer[4];

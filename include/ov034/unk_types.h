@@ -15,7 +15,7 @@ class Battan;
 typedef BOOL (NetNokonoko::*Unk02145214Fn)(s32);
 typedef BOOL (Battan::*Unk0214539cFn)();
 
-class UnkStruct_020a4820;
+class Collider;
 
 class NetNokonoko : public ReactiveObject {
 public:
@@ -29,7 +29,7 @@ public:
     virtual BOOL AdvanceNormalState();
     virtual s32 ReactToHazard();
     virtual void ReactToStomp();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     s32 func_ov034_02142138(const Unk0216c014 *a);
     BOOL func_ov034_02142660(s32 a);
@@ -119,7 +119,7 @@ extern const s16 data_ov034_02144f58[];
 extern const Unk0216c014 data_ov034_02144f5c;
 extern const Unk0216c014 data_ov034_02144f68;
 extern const Unk0216c014 data_ov034_02144f74;
-extern const Unk020a47a0 data_ov034_02144f80;
+extern const ColliderParams data_ov034_02144f80;
 extern const s16 data_ov034_02144f9c[];
 extern const s32 data_ov034_02144fa0[];
 extern const s32 data_ov034_02144fa8[];
@@ -145,4 +145,4 @@ extern const Unk0216c014 data_ov034_02144fd4;
 extern Unk0204c9a4W data_ov034_02145200;
 extern Unk0204c9a4W data_ov034_02145388;
 
-void func_ov034_02141f58(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
+void func_ov034_02141f58(Collider *a, Collider *b);

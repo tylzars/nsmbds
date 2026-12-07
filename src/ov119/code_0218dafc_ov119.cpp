@@ -8,7 +8,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Process *func_ov119_0218df84(void) {
     return new UnkStruct_0218e194;
@@ -50,7 +50,7 @@ s32 UnkStruct_0218e194::GetHomeY(s32 x) {
 }
 
 s32 UnkStruct_0218e194::TryInitOnCreate() {
-    UnkStruct_02039208 v1;
+    Vector v1;
     s32 i;
     if (func_v13(0xa0, data_0208b720) == 0) {
         return FALSE;
@@ -62,7 +62,7 @@ s32 UnkStruct_0218e194::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mRotation.mUnk_06 = data_ov000_020c4ec8[0];
+    mRotation.mAngleY = data_ov000_020c4ec8[0];
     mWaveKind = 3;
     mWaveCount = 0;
     mWaveAnglePerFrame = 0;
@@ -107,7 +107,7 @@ s32 UnkStruct_0218e194::TryInitOnCreate() {
         mPrevSegmentPos[i].x = mSegmentPos[i].x;
         mPrevSegmentPos[i].y = mSegmentPos[i].y;
         mPrevSegmentPos[i].z = mSegmentPos[i].z;
-        UnkStruct_02039208 v2 = ComputeVectorDifference(&mSegmentPos[i], &mPos);
+        Vector v2 = ComputeVectorDifference(&mSegmentPos[i], &mPos);
         mSegmentOffset[i].x = v2.x;
         mSegmentOffset[i].y = v2.y;
         mSegmentOffset[i].z = v2.z;

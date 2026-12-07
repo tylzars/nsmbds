@@ -4,7 +4,7 @@
 #include "ov010/code_020d9fe4.h"
 #include "registers.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 static inline void func_ov049_02146c60_inline1(s16 s, s16 t) {
     reg_G3_TEXCOORD = s | (t << 16);
@@ -38,10 +38,10 @@ void UnkStruct_ov049_02146c60::func_ov049_02147174(s32 a, s32 b, s32 c) {
     mUnk_18.func_ov049_02146ff8();
 }
 
-void UnkStruct_ov049_02146c60::func_ov049_021470bc(UnkStruct_02039208 *a) {
+void UnkStruct_ov049_02146c60::func_ov049_021470bc(Vector *a) {
     reg_G3_MTX_PUSH = 0;
     {
-        UnkStruct_02039208 v1;
+        Vector v1;
         v1.x = a->x;
         v1.y = a->y;
         v1.z = a->z;
@@ -49,7 +49,7 @@ void UnkStruct_ov049_02146c60::func_ov049_021470bc(UnkStruct_02039208 *a) {
         func_ov049_02146c60(&v1);
     }
     reg_G3_MTX_POP = 1;
-    UnkStruct_02039208 v2;
+    Vector v2;
     v2.x = a->x;
     v2.y = a->y;
     v2.z = a->z;
@@ -77,7 +77,7 @@ void UnkStruct_02146ebc::func_ov049_02146ff8() {
     mUnk_10 = mUnk_00.GetPlttBase(0);
 }
 
-void UnkStruct_02146ebc::func_ov049_02146ebc(UnkStruct_02039208 *a, s32 b, s32 c) {
+void UnkStruct_02146ebc::func_ov049_02146ebc(Vector *a, s32 b, s32 c) {
     a->SetTranslateScaleAndAttr(&gDrawScale);
     u32 v1 = (u16) (b << 8 >> 16) << 16;
     s32 v2 = c << 10 >> 16;
@@ -130,7 +130,7 @@ void UnkStruct_ov049_02146c60::func_ov049_02146e04(s32 a, s32 b) {
     WriteTextureParams(&mUnk_00, &mUnk_08, 0x50000, 0, 0);
 }
 
-void UnkStruct_ov049_02146c60::func_ov049_02146c60(UnkStruct_02039208 *a) {
+void UnkStruct_ov049_02146c60::func_ov049_02146c60(Vector *a) {
     a->SetTranslateScaleAndAttr(&gDrawScale);
     SetTexImageParamAndPlttBase(&mUnk_08);
     reg_G3_BEGIN_VTXS = 1;

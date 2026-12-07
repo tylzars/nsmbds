@@ -24,7 +24,7 @@ public:
     virtual ~UnkStruct_02019bc8();
 };
 
-class UnkStruct_02039208;
+class Vector;
 
 class UnkStruct_02019948 : public UnkStruct_02019bc8 {
 public:
@@ -44,7 +44,7 @@ public:
     NNSG3dResDict *func_020197d4();
     s32 GetNodeIndexByName(u8 *a);
     BOOL TryGetNodeMatrix(s32 a, MtxFx43 *b);
-    BOOL TryGetNodePosition(s32 a, UnkStruct_02039208 *b);
+    BOOL TryGetNodePosition(s32 a, Vector *b);
     BOOL TryRestoreNodeMatrix(s32 a);
     static void *operator new(unsigned long a);
 

@@ -98,10 +98,10 @@ const s16 gAttackTimersSecondKind[8] = {0xc, 6, 0xc, 0xc, 0xc, 6, 6, 0xc};
 const s16 gAttackTimersThirdKind[8] = {0x15, 0xa, 0x15, 0x15, 0x15, 0xa, 0xa, 0x15};
 const Unk0213b59c gPieceModelFileIds = {{0x4d2, 0x4d3, 0x4d4, 0x4d5, 0x4d6, 0x4d7}};
 const Unk0213b5b4 gHeadParticleIdsByKind[3] = {{3, 4}, {6, 7}, {0x11, 0x12}};
-const Unk020a47a0 gHeadBoxLarge = {0xe000, 0, 0x18000, 0xe000, 4, 0, 0x93, 2, 0, func_ov000_02098c78};
-const Unk020a47a0 gBodyBoxSmall = {-0x5000, 0x16000, 0xd000, 0x16000, 4, 0, 0x93, 2, 0, func_ov000_02098c78};
-const Unk020a47a0 gHeadBoxSmall = {0x7000, 0, 0x10000, 0xa000, 4, 0, 0x93, 2, 0, func_ov000_02098c78};
-const Unk020a47a0 gBodyBoxLarge = {-0x8000, 0x1d000, 0x12000, 0x1d000, 4, 0, 0x93, 2, 0, func_ov000_02098c78};
+const ColliderParams gHeadBoxLarge = {0xe000, 0, 0x18000, 0xe000, 4, 0, 0x93, 2, 0, func_ov000_02098c78};
+const ColliderParams gBodyBoxSmall = {-0x5000, 0x16000, 0xd000, 0x16000, 4, 0, 0x93, 2, 0, func_ov000_02098c78};
+const ColliderParams gHeadBoxSmall = {0x7000, 0, 0x10000, 0xa000, 4, 0, 0x93, 2, 0, func_ov000_02098c78};
+const ColliderParams gBodyBoxLarge = {-0x8000, 0x1d000, 0x12000, 0x1d000, 4, 0, 0x93, 2, 0, func_ov000_02098c78};
 const u32 gKindParticleIds[3][5] = {{7, 8, 9, 0xa, 0xb}, {0xa, 0xb, 0xc, 0xd, 0xe}, {0x1b, 0x1c, 0x1d, 0x1e, 0x1f}};
 Unk0204c9a4W gFirstKindRecord = {{CreateKoopaNew, 0x83, 0x95}, LoadFirstKindFiles};
 Unk0204c9a4W gSecondKindRecord = {{func_ov013_021389a4, 0x84, 0x96}, LoadSecondKindFiles};
@@ -109,7 +109,7 @@ Unk0204c9a4W gThirdKindRecord = {{func_ov013_021388a8, 0x85, 0x97}, LoadThirdKin
 const s16 *gAttackTimersByKind[3] = {gAttackTimersFirstKind, gAttackTimersSecondKind, gAttackTimersThirdKind};
 const s16 *gJumpTimersByKind[3] = {gJumpTimersFirstKind, gJumpTimersSecondKind, gJumpTimersThirdKind};
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 inline KoopaNew::KoopaNew() {}
 
@@ -121,7 +121,7 @@ static inline BOOL func_ov013_02137bec_inline_s8(s8 a) {
     return a <= 0;
 }
 
-static inline void func_ov013_02138dec_inline(UnkStruct_02039208 *v, s32 a, s32 b, s32 c) {
+static inline void func_ov013_02138dec_inline(Vector *v, s32 a, s32 b, s32 c) {
     v->x = a;
     v->y = b;
     v->z = c;
@@ -151,7 +151,7 @@ static inline BOOL func_ov013_02136b5c_inline(u16 a) {
     return a == 0;
 }
 
-static inline void func_ov013_02136990_inline(UnkStruct_02039208 *v, s32 a, s32 b, s32 c) {
+static inline void func_ov013_02136990_inline(Vector *v, s32 a, s32 b, s32 c) {
     v->x = a;
     v->y = b;
     v->z = c;
@@ -165,7 +165,7 @@ static inline BOOL func_ov013_021354c8_inline(u16 a) {
     return a == 0;
 }
 
-static inline void func_ov013_021352cc_inline(UnkStruct_02039208 *v, s32 a, s32 b, s32 c) {
+static inline void func_ov013_021352cc_inline(Vector *v, s32 a, s32 b, s32 c) {
     v->x = a;
     v->y = b;
     v->z = c;
@@ -181,7 +181,7 @@ static inline void func_ov013_021343c8_inline(SlotPlayer *v, s32 a, s32 b, s32 c
     v->mPos.z = c;
 }
 
-static inline void func_ov013_02134054_inline(UnkStruct_02039208 *v, s32 a, s32 b, s32 c) {
+static inline void func_ov013_02134054_inline(Vector *v, s32 a, s32 b, s32 c) {
     v->x = a;
     v->y = b;
     v->z = c;
@@ -191,7 +191,7 @@ static inline BOOL func_ov013_02135080_inline(s16 a) {
     return a == 0;
 }
 
-static inline void func_ov013_02132934_inline(UnkStruct_02039208 *v, s32 a, s32 b, s32 c) {
+static inline void func_ov013_02132934_inline(Vector *v, s32 a, s32 b, s32 c) {
     v->x = a;
     v->y = b;
     v->z = c;
@@ -201,7 +201,7 @@ static inline BOOL func_ov013_02133008_inline(u16 a) {
     return a == 0;
 }
 
-static inline void func_ov013_021322f4_inline(UnkStruct_02039208 *v, s32 a, s32 b, s32 c) {
+static inline void func_ov013_021322f4_inline(Vector *v, s32 a, s32 b, s32 c) {
     v->y = b;
     v->x = a;
     v->z = c;
@@ -769,7 +769,7 @@ s32 KoopaNew::TryCreateModelsOrLocateTex() {
     return 1;
 }
 
-BOOL KoopaNew::TryClaimContactFromPlayer(UnkStruct_020a4820 *collider, UnkStruct_020a4820 *otherCollider) {
+BOOL KoopaNew::TryClaimContactFromPlayer(Collider *collider, Collider *otherCollider) {
     ReactiveObject *otherObject = (ReactiveObject *) otherCollider->mOwner;
     IsLeftOfOther(otherObject);
     if (otherObject->mGroup != 1) {
@@ -784,7 +784,7 @@ BOOL KoopaNew::TryClaimContactFromPlayer(UnkStruct_020a4820 *collider, UnkStruct
     return 0;
 }
 
-void KoopaNew::ResolveContactWithPlayer(UnkStruct_020a4820 *collider, ReactiveObject *otherObject) {
+void KoopaNew::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject) {
     if (mEndProgress != 0) {
         return;
     }
@@ -813,7 +813,7 @@ void KoopaNew::ResolveContactWithPlayer(UnkStruct_020a4820 *collider, ReactiveOb
     }
 }
 
-BOOL KoopaNew::IsStompContact(UnkStruct_020a4820 *collider, s32 c) {
+BOOL KoopaNew::IsStompContact(Collider *collider, s32 c) {
     if ((u16) (collider->mUnk_a0 & 1) == 0) {
         return 0;
     }
@@ -826,7 +826,7 @@ void KoopaNew::StartDefeatFromContact(SlotPlayer *slotObject) {
         StartSoundId(0x14e, &mPos);
     }
     StartSoundId(222, &mPos);
-    UnkStruct_02039208 particlePos;
+    Vector particlePos;
     if (mKind == 1) {
         u32 framePos = mBodyModel.mFrameIndexCounter.mUnk_04;
         Unk021388a8Fn firstFunc = func_ov013_0213b950_inline();
@@ -856,11 +856,11 @@ void KoopaNew::StartDefeatFromContact(SlotPlayer *slotObject) {
 
 void KoopaNew::StartRecoilFromContact(SlotPlayer *slotObject) {
     StartSoundId(337, &mPos);
-    UnkStruct_02039208 *slotPosPtr = &GetCurrentSlotObject()->mPos;
-    UnkStruct_02039208 slotPos = *slotPosPtr;
-    UnkStruct_02039208 *ownPosPtr = &mPos;
-    UnkStruct_02039208 ownPos = *ownPosPtr;
-    UnkStruct_02039208 midPos;
+    Vector *slotPosPtr = &GetCurrentSlotObject()->mPos;
+    Vector slotPos = *slotPosPtr;
+    Vector *ownPosPtr = &mPos;
+    Vector ownPos = *ownPosPtr;
+    Vector midPos;
     midPos.x = ((slotPos.x + ownPos.x) >> 1) - 0x3000;
     midPos.y = mHeadPos.y;
     midPos.z = mPos.z;
@@ -880,24 +880,24 @@ void KoopaNew::StartRecoilFromContact(SlotPlayer *slotObject) {
 
 void KoopaNew::ResolveBlueShellContact(SlotPlayer *slotObject) {
     if (GetBlueShellSlideKind(slotObject) == 1) {
-        UnkStruct_02039208 *slotPosPtr = &slotObject->mPos;
-        UnkStruct_02039208 slotPos = *slotPosPtr;
-        UnkStruct_02039208 *ownPosPtr = &mPos;
-        UnkStruct_02039208 ownPos = *ownPosPtr;
-        UnkStruct_02039208 midPos;
+        Vector *slotPosPtr = &slotObject->mPos;
+        Vector slotPos = *slotPosPtr;
+        Vector *ownPosPtr = &mPos;
+        Vector ownPos = *ownPosPtr;
+        Vector midPos;
         midPos.x = ((slotPos.x + ownPos.x) >> 1) - 0x3000;
         midPos.y = slotPos.y + 0x8000;
         midPos.z = mPos.z;
         StartThreeParticlesAt(&midPos);
-        UnkStruct_020391e8 pushVelocity;
-        if (mRotation.mUnk_06 < 0) {
+        PlaneVector pushVelocity;
+        if (mRotation.mAngleY < 0) {
             s32 scaleIndex = mScaleIndex;
-            pushVelocity.mUnk_04 = -gPushXByScale[scaleIndex];
-            pushVelocity.mUnk_08 = gPushYByScale[scaleIndex];
+            pushVelocity.mX = -gPushXByScale[scaleIndex];
+            pushVelocity.mY = gPushYByScale[scaleIndex];
         } else {
             s32 scaleIndex = mScaleIndex;
-            pushVelocity.mUnk_04 = gPushXByScale[scaleIndex];
-            pushVelocity.mUnk_08 = gPushYByScale[scaleIndex];
+            pushVelocity.mX = gPushXByScale[scaleIndex];
+            pushVelocity.mY = gPushYByScale[scaleIndex];
         }
         slotObject->TryKnockBackHeavy(&pushVelocity, 0);
         mContactTimer = 40;
@@ -923,9 +923,9 @@ void KoopaNew::DamageAndKnockBackSlotObject(SlotPlayer *slotObject) {
     if (mContactTimer != 0) {
         return;
     }
-    UnkStruct_020391e8 pushVelocity;
-    pushVelocity.mUnk_04 = -0x3800;
-    pushVelocity.mUnk_08 = 0x6000;
+    PlaneVector pushVelocity;
+    pushVelocity.mX = -0x3800;
+    pushVelocity.mY = 0x6000;
     if (func_ov013_02137d88_inline(mFlashTimer)) {
         slotObject->TryTakeDamage(this, 0, 0x4000, 0);
     }
@@ -933,7 +933,7 @@ void KoopaNew::DamageAndKnockBackSlotObject(SlotPlayer *slotObject) {
     slotObject->TryKnockBackHeavy(&pushVelocity, 0);
 }
 
-void KoopaNew::ResolveEnemyContact(UnkStruct_020a4820 *collider, ReactiveObject *otherObject) {
+void KoopaNew::ResolveEnemyContact(Collider *collider, ReactiveObject *otherObject) {
     if (mEndProgress != 0) {
         return;
     }
@@ -1054,9 +1054,9 @@ void KoopaNew::PushSlotObjectBack(SlotPlayer *slotObject) {
 
 void KoopaNew::KnockBackSlotObjectBySide(SlotPlayer *slotObject) {
     Unk0213b41c pushXBySide = gPushXBySide;
-    UnkStruct_020391e8 pushVelocity;
-    pushVelocity.mUnk_04 = pushXBySide.mUnk_00[func_ov000_0209acd4(this, &mPos)];
-    pushVelocity.mUnk_08 = 0x2000;
+    PlaneVector pushVelocity;
+    pushVelocity.mX = pushXBySide.mUnk_00[func_ov000_0209acd4(this, &mPos)];
+    pushVelocity.mY = 0x2000;
     slotObject->KnockBackOrNudgeLight(&pushVelocity);
 }
 
@@ -1149,7 +1149,7 @@ BOOL KoopaNew::LatchFlagAndAdvanceCurrentFunc(s32 argument) {
 
 void KoopaNew::StartShakeAndSoundId(s32 shakeStrength, s32 soundId) {
     StartShakeOnMatchingSlots(shakeStrength, (GetCurrentSlotObject())->mContainingRectId);
-    UnkStruct_02039208 soundPos;
+    Vector soundPos;
     s32 depth = mPos.z;
     s32 verticalValue = func_0200aca0(0);
     soundPos.x = func_0200acc4(0);
@@ -1160,7 +1160,7 @@ void KoopaNew::StartShakeAndSoundId(s32 shakeStrength, s32 soundId) {
 
 void KoopaNew::StartCarryEndShakeAndSound() {
     StartShakeOnMatchingSlots(3, (GetCurrentSlotObject())->mContainingRectId);
-    UnkStruct_02039208 soundPos;
+    Vector soundPos;
     s32 depth = mPos.z;
     s32 verticalValue = func_0200aca0(0);
     soundPos.x = func_0200acc4(0);
@@ -1397,8 +1397,8 @@ BOOL KoopaNew::AdvanceFallToGround() {
     } else if (funcStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        UnkStruct_02039208 ownPos;
-        UnkStruct_02039208 groundPos;
+        Vector ownPos;
+        Vector groundPos;
         func_ov013_02136990_inline(&ownPos, mPos.x, mPos.y, mPos.z);
         if (ownPos.TryFindTileTopBelow(&groundPos) != 0) {
             if (mPos.y - groundPos.y <= 0x2000) {
@@ -1614,7 +1614,7 @@ BOOL KoopaNew::AdvanceBarrage() {
         endFramePos = barrageIndex * 0xd800 + 0x1c000;
         if (framePos >= 0x1a000 && framePos <= 0x4e000) {
             s32 angleIndex = (u16) gBarrageAngles[barrageIndex] >> 4;
-            UnkStruct_02039208 emitterDir;
+            Vector emitterDir;
             emitterDir.x = (s32) (((s64) data_02080304[angleIndex * 2 + 1] * 0xa000 + 0x800) >> 12);
             emitterDir.y = (s32) (((s64) data_02080304[angleIndex * 2] * 0xa000 + 0x800) >> 12);
             emitterDir.z = 0;
@@ -1781,8 +1781,8 @@ BOOL KoopaNew::AdvanceJump() {
         if ((u32) mBodyModel.mFrameIndexCounter.mUnk_04 >= gJumpAirFramePosByKind[mKind]) {
             AdvanceVelocityY();
             AdvancePositionByAngle();
-            UnkStruct_02039208 ownPos;
-            UnkStruct_02039208 groundPos;
+            Vector ownPos;
+            Vector groundPos;
             func_ov013_021352cc_inline(&ownPos, mPos.x, mPos.y, mPos.z);
             BOOL hasGround = ownPos.TryFindTileTopBelow(&groundPos);
             if (mVelocity.y < 0 && hasGround != 0) {
@@ -2024,14 +2024,14 @@ BOOL KoopaNew::AdvanceThrows() {
 }
 
 void KoopaNew::ThrowProjectile() {
-    UnkStruct_02039208 impactPos;
+    Vector impactPos;
     func_ov013_021352cc_inline(&impactPos, mThrowPos.x, mThrowPos.y, mThrowPos.z - 0x10000);
     StartSoundId(0x135, &impactPos);
     AddModelProjectileWithRotation(4, &impactPos, 0, 0, 0, 0);
 }
 
 void KoopaNew::CreateObjectNearHead() {
-    UnkStruct_02039208 impactPos;
+    Vector impactPos;
     impactPos.x = mHeadPos.x - 0xc000;
     impactPos.y = mHeadPos.y - 0x6000;
     impactPos.z = mHeadPos.z;
@@ -2039,19 +2039,19 @@ void KoopaNew::CreateObjectNearHead() {
     (this->*mCreateObjectFunc)(&impactPos);
 }
 
-void KoopaNew::CreateObjectAtPos(UnkStruct_02039208 *pos) {
+void KoopaNew::CreateObjectAtPos(Vector *pos) {
     s8 kind = mKind;
     s32 scaleValue = 0x1000;
     CreateWithStartValues(0x4e, kind << 28, pos, 0, &scaleValue, 0);
 }
 
-void KoopaNew::CreateObjectAtPosWithFlags(UnkStruct_02039208 *pos) {
+void KoopaNew::CreateObjectAtPosWithFlags(Vector *pos) {
     s8 kind = mKind;
     s32 scaleValue = 0x1400;
     CreateWithStartValues(0x4e, 0x1001 | (kind << 28), pos, 0, &scaleValue, 0);
 }
 
-void KoopaNew::CreateThreeObjectsAtPos(UnkStruct_02039208 *pos) {
+void KoopaNew::CreateThreeObjectsAtPos(Vector *pos) {
     s32 kindBits = mKind << 28;
     Unk0213b4c8 paramTable = gThreeObjectParams;
     s32 scaleValue = 0x1400;
@@ -2061,7 +2061,7 @@ void KoopaNew::CreateThreeObjectsAtPos(UnkStruct_02039208 *pos) {
     }
 }
 
-void KoopaNew::CreateBarrageObjectAtPos(UnkStruct_02039208 *pos) {
+void KoopaNew::CreateBarrageObjectAtPos(Vector *pos) {
     pos->x += 0xc000;
     pos->y += 0xa000;
     s16 barrageIndex = mBarrageIndex;
@@ -2122,18 +2122,18 @@ BOOL KoopaNew::AdvanceRotateThenMoveToEdge() {
         }
         (this->*mSetSecondBodyBoxFunc)();
         mMainCollider.AddToColliderList();
-        mRotation.mUnk_06 = mRotation.mUnk_06 + gRotationPerCallByDirection[mFacing];
+        mRotation.mAngleY = mRotation.mAngleY + gRotationPerCallByDirection[mFacing];
         EaseHeadAngleToZero();
         s16 maxAngle = gFacingAngleByDirection[0];
-        if (mRotation.mUnk_06 >= maxAngle) {
-            mRotation.mUnk_06 = maxAngle;
+        if (mRotation.mAngleY >= maxAngle) {
+            mRotation.mAngleY = maxAngle;
             (this->*mSetBodyBoxFunc)();
             mMainCollider.AddToColliderList();
             (this->*mSetHeadBoxFunc)();
             mHeadCollider.AddToColliderList();
             SetKoopaNewCurrentFunc(this, func_ov013_0213b900_inline(), 1);
-        } else if (mRotation.mUnk_06 <= gFacingAngleByDirection[1]) {
-            mRotation.mUnk_06 = gFacingAngleByDirection[1];
+        } else if (mRotation.mAngleY <= gFacingAngleByDirection[1]) {
+            mRotation.mAngleY = gFacingAngleByDirection[1];
             (this->*mSetBodyBoxFunc)();
             mMainCollider.AddToColliderList();
             (this->*mSetHeadBoxFunc)();
@@ -2174,10 +2174,10 @@ BOOL KoopaNew::AdvanceRotateAndAccelerate() {
         if (mPos.x > mMaxBoundPosX - 0x20000) {
             mVelocity.x = 0;
         }
-        mRotation.mUnk_06 = mRotation.mUnk_06 + gRotationPerCallByDirection[0];
+        mRotation.mAngleY = mRotation.mAngleY + gRotationPerCallByDirection[0];
         EaseHeadAngleByHeight();
-        if (mRotation.mUnk_06 >= gFacingAngleByDirection[0]) {
-            mRotation.mUnk_06 = gFacingAngleByDirection[0];
+        if (mRotation.mAngleY >= gFacingAngleByDirection[0]) {
+            mRotation.mAngleY = gFacingAngleByDirection[0];
             (this->*mSetBodyBoxFunc)();
             mMainCollider.AddToColliderList();
             (this->*mSetHeadBoxFunc)();
@@ -2297,7 +2297,7 @@ BOOL KoopaNew::AdvanceCarryAndJumpSlotObject() {
         }
         mScale.z = MUL_FIXED12_ROUNDED(stretchRatio, scaleEntry);
         mScale.y = (scaleEntry << 12) / squashDivisor;
-        UnkStruct_02039208 position = mSlotObject->mPos;
+        Vector position = mSlotObject->mPos;
         s32 raisedHeight = mHeadPos.y + heightOffset / squashDivisor;
         position.y = raisedHeight;
         func_ov013_021343c8_inline(mSlotObject, position.x, raisedHeight, position.z);
@@ -2362,7 +2362,7 @@ BOOL KoopaNew::AdvanceCarrySlotObjectThenBreak() {
         s32 squashValue = mScaleFactor;
         mScale.z = MUL_FIXED12_ROUNDED((squashValue - 0x1000) / 12 + 0x1000, 0x1440);
         mScale.y = 0x1440000 / squashValue;
-        UnkStruct_02039208 slotPos = mSlotObject->mPos;
+        Vector slotPos = mSlotObject->mPos;
         s32 raisedHeight = mHeadPos.y + 0xc000 / squashValue;
         slotPos.y = raisedHeight;
         func_ov013_021343c8_inline(mSlotObject, slotPos.x, raisedHeight, slotPos.z);
@@ -2387,7 +2387,7 @@ BOOL KoopaNew::AdvanceBreakIntoPieces() {
     } else if (funcStep == -1) {
         RequestEndAndAdjustEntry(1);
     } else if (funcStep == 1) {
-        UnkStruct_02039208 startPos;
+        Vector startPos;
         func_ov013_02134054_inline(&startPos, mPos.x, mPos.y + 0x18000, mPos.z);
         mFirstEmitterHandle =
             KeepOrCreateSecondEmitterEntry(mFirstEmitterHandle, 0, startPos, 0, 0, 0, GetEmitterKeeper());
@@ -2397,7 +2397,7 @@ BOOL KoopaNew::AdvanceBreakIntoPieces() {
             mTimer--;
         }
         if (func_ov013_02133c9c_inline(mTimer)) {
-            UnkStruct_02039208 burstPos;
+            Vector burstPos;
             func_ov013_02134054_inline(&burstPos, mPos.x, mPos.y + 0x18000, mPos.z);
             ResetPieces(&burstPos, gBreakPieceIndices, 8);
             mTimer = 200;
@@ -2406,19 +2406,19 @@ BOOL KoopaNew::AdvanceBreakIntoPieces() {
         }
     } else if (funcStep == 2) {
         AdvanceVisualsAfterMove();
-        UnkStruct_02039208 updatePos;
+        Vector updatePos;
         func_ov013_02134054_inline(&updatePos, mPos.x, mPos.y + 0x18000, mPos.z);
         mFirstEmitterHandle =
             KeepOrCreateSecondEmitterEntry(mFirstEmitterHandle, 0, updatePos, 0, 0, 0, GetEmitterKeeper());
         mSecondEmitterHandle =
             KeepOrCreateSecondEmitterEntry(mSecondEmitterHandle, 1, updatePos, 0, 0, 0, GetEmitterKeeper());
-        UnkStruct_02039208 firstPositions[1];
-        UnkStruct_02039208 secondPositions[7];
+        Vector firstPositions[1];
+        Vector secondPositions[7];
         GetEmitterParticlePositions(firstPositions, mFirstEmitterHandle, 1);
         GetEmitterParticlePositions(secondPositions, mSecondEmitterHandle, 7);
-        UnkStruct_02039208 pieceVec;
+        Vector pieceVec;
         s32 i;
-        UnkStruct_02039208 *firstCursor = firstPositions;
+        Vector *firstCursor = firstPositions;
         for (i = 0; i < sizeof(firstPositions) / sizeof(firstPositions[0]); i++) {
             pieceVec.x = (*firstCursor).x;
             pieceVec.y = (*firstCursor).y;
@@ -2426,7 +2426,7 @@ BOOL KoopaNew::AdvanceBreakIntoPieces() {
             mPieces[i].AdvanceAtPos(&pieceVec);
             firstCursor++;
         }
-        UnkStruct_02039208 *secondCursor = secondPositions;
+        Vector *secondCursor = secondPositions;
         for (s32 j = 0; j < sizeof(secondPositions) / sizeof(secondPositions[0]); j++) {
             pieceVec.x = (*secondCursor).x;
             pieceVec.y = (*secondCursor).y;
@@ -2511,7 +2511,7 @@ BOOL KoopaNew::AdvanceRecoilAfterDamage() {
             mVelocity.x = 0;
         }
         AdvanceVelocityY();
-        if (mRotation.mUnk_06 > 0) {
+        if (mRotation.mAngleY > 0) {
             if (mVelocity.x > 0) {
                 s32 maxBound = mMaxBoundPosX;
                 if (GetMinBoundEdgePosX() >= maxBound + 0x10000) {
@@ -2584,7 +2584,7 @@ BOOL KoopaNew::AdvanceRecoilAfterContact() {
             mVelocity.x = 0;
         }
         AdvanceVelocityY();
-        if (mRotation.mUnk_06 > 0) {
+        if (mRotation.mAngleY > 0) {
             if (mVelocity.x > 0) {
                 s32 maxBound = mMaxBoundPosX;
                 if (GetMinBoundEdgePosX() >= maxBound + 0x10000) {
@@ -2645,13 +2645,13 @@ BOOL KoopaNew::AdvanceDefeatOnFlag() {
     } else if (funcStep == 1) {
         AdvanceVisualsAfterMove();
         StartSoundIdUnlessRunning(210, &mPos);
-        if (mRotation.mUnk_06 != -0x4000) {
-            mRotation.mUnk_06 = mRotation.mUnk_06 + 0x444;
-            if (mRotation.mUnk_06 >= 0x4000) {
-                mRotation.mUnk_06 = 0x4000;
+        if (mRotation.mAngleY != -0x4000) {
+            mRotation.mAngleY = mRotation.mAngleY + 0x444;
+            if (mRotation.mAngleY >= 0x4000) {
+                mRotation.mAngleY = 0x4000;
             }
         }
-        UnkStruct_02039208 groundPos;
+        Vector groundPos;
         if (mTimer != 0) {
             mTimer--;
         }
@@ -2668,10 +2668,10 @@ BOOL KoopaNew::AdvanceDefeatOnFlag() {
     } else if (funcStep == 2) {
         AdvanceVisualsAfterMove();
         StartSoundIdUnlessRunning(210, &mPos);
-        if (mRotation.mUnk_06 != -0x4000) {
-            mRotation.mUnk_06 = mRotation.mUnk_06 + 0x444;
-            if (mRotation.mUnk_06 >= 0x4000) {
-                mRotation.mUnk_06 = 0x4000;
+        if (mRotation.mAngleY != -0x4000) {
+            mRotation.mAngleY = mRotation.mAngleY + 0x444;
+            if (mRotation.mAngleY >= 0x4000) {
+                mRotation.mAngleY = 0x4000;
             }
         }
         if (mTimer != 0) {
@@ -2717,7 +2717,7 @@ BOOL KoopaNew::AdvanceDefeatFirstKind() {
         }
         if (mVelocity.x > 0) {
             s32 edgePos;
-            if (mRotation.mUnk_06 > 0) {
+            if (mRotation.mAngleY > 0) {
                 edgePos = GetMinBoundEdgePosX();
             } else {
                 edgePos = GetMaxBoundEdgePosX();
@@ -2813,7 +2813,7 @@ BOOL KoopaNew::AdvanceJumpCycle() {
         case 2:
             AdvancePositionByAngle();
             if (mPos.y + 0x50000 > groundHeight) {
-                mRotation.mUnk_06 = gFacingAngleByDirection[func_ov000_0209acd4(this, &mPos)];
+                mRotation.mAngleY = gFacingAngleByDirection[func_ov000_0209acd4(this, &mPos)];
                 StartSoundId(224, &mPos);
                 mJumpCycleStep = 3;
             }
@@ -2840,7 +2840,7 @@ BOOL KoopaNew::AdvanceJumpCycle() {
             AdvancePositionByAngle();
             if (mPos.y + 0x50000 < groundHeight - 0x4000) {
                 mTimer = 14;
-                mRotation.mUnk_06 = gFacingAngleByDirection[func_ov000_0209acd4(this, &mPos)];
+                mRotation.mAngleY = gFacingAngleByDirection[func_ov000_0209acd4(this, &mPos)];
                 hasCompleted = 1;
                 mJumpCycleStep = 1;
             }
@@ -2869,7 +2869,7 @@ BOOL KoopaNew::AdvanceSecondModelRiseAndFall() {
         UpdateEmittersAtSlotHeight();
         AdvancePositionByAngle();
         if (mPos.y + 0x50000 >= data_ov000_020cae0c[gCurrentSlot]) {
-            mRotation.mUnk_06 = gFacingAngleByDirection[func_ov000_0209acd4(this, &mPos)];
+            mRotation.mAngleY = gFacingAngleByDirection[func_ov000_0209acd4(this, &mPos)];
             mCurrentFuncStep = 2;
         }
     } else if (funcStep == 2) {
@@ -2903,7 +2903,7 @@ BOOL KoopaNew::AdvanceSecondModelRiseAndFall() {
 }
 
 void KoopaNew::StartEmittersAtSlotHeight() {
-    UnkStruct_02039208 emitterPos;
+    Vector emitterPos;
     emitterPos.x = mPos.x;
     emitterPos.y = data_ov000_020cae0c[gCurrentSlot];
     emitterPos.z = 0x200000;
@@ -2912,7 +2912,7 @@ void KoopaNew::StartEmittersAtSlotHeight() {
 }
 
 void KoopaNew::UpdateEmittersAtSlotHeight() {
-    UnkStruct_02039208 emitterPos;
+    Vector emitterPos;
     emitterPos.x = mPos.x;
     emitterPos.y = data_ov000_020cae0c[gCurrentSlot];
     emitterPos.z = 0x200000;
@@ -2920,7 +2920,7 @@ void KoopaNew::UpdateEmittersAtSlotHeight() {
     mSecondEmitterHandle = KeepOrCreateSecondEmitterEntry(mSecondEmitterHandle, 13, emitterPos, 0, 0, 0, 0);
 }
 
-void KoopaNew::StartFiveParticlesAt(UnkStruct_02039208 *pos) {
+void KoopaNew::StartFiveParticlesAt(Vector *pos) {
     const u32 *particleIds = gKindParticleIds[mKind];
     for (s32 i = 0; i < 5; i++, particleIds++) {
         CreateSecondEmitterAt(*particleIds, *pos);
@@ -2928,7 +2928,7 @@ void KoopaNew::StartFiveParticlesAt(UnkStruct_02039208 *pos) {
 }
 
 void KoopaNew::AdvanceMoveEventsWithShake() {
-    UnkStruct_02039208 emitPos;
+    Vector emitPos;
     if (mEventFlags & 2) {
         func_ov013_02132934_inline(&emitPos, mFirstParticlePos.x, mFirstParticlePos.y - 0x8000,
                                    mFirstParticlePos.z + 0xa000);
@@ -2985,7 +2985,7 @@ void KoopaNew::AdvanceMoveSoundEvents() {
 }
 
 void KoopaNew::AdvanceStartEventsWithShake() {
-    UnkStruct_02039208 emitPos;
+    Vector emitPos;
     if (mEventFlags & 2) {
         func_ov013_02132934_inline(&emitPos, mFirstParticlePos.x + 0x3000, mFirstParticlePos.y - 0x8000,
                                    mFirstParticlePos.z + 0xa000);
@@ -3012,7 +3012,7 @@ void KoopaNew::AdvanceStartEventsWithShake() {
 }
 
 void KoopaNew::AdvanceStartEventsWithSound() {
-    UnkStruct_02039208 emitPos;
+    Vector emitPos;
     if (mEventFlags & 2) {
         func_ov013_02132934_inline(&emitPos, mFirstParticlePos.x + 0x3000, mFirstParticlePos.y - 0x8000,
                                    mFirstParticlePos.z + 0xa000);
@@ -3067,7 +3067,7 @@ void KoopaNew::StartHeadParticles() {
     }
 }
 
-void KoopaNew::StartThreeParticlesAt(UnkStruct_02039208 *pos) {
+void KoopaNew::StartThreeParticlesAt(Vector *pos) {
     CreateSecondEmitterAt(gTripleParticleFirstIdByKind[mKind], *pos);
     CreateSecondEmitterAt(gTripleParticleSecondIdByKind[mKind], *pos);
     CreateSecondEmitterAt(gTripleParticleThirdIdByKind[mKind], *pos);
@@ -3108,7 +3108,7 @@ BOOL KoopaNew::AdvanceDefeatSecondKind() {
         }
         if (mVelocity.x > 0) {
             s32 edgePos;
-            if (mRotation.mUnk_06 > 0) {
+            if (mRotation.mAngleY > 0) {
                 edgePos = GetMinBoundEdgePosX();
             } else {
                 edgePos = GetMaxBoundEdgePosX();
@@ -3146,7 +3146,7 @@ BOOL KoopaNew::AdvanceDefeatedIntoPieces() {
     if (funcStep == 0) {
         mIsHeadAngleEnabled = 0;
         mDrawFunc = func_ov013_0213b910_inline();
-        UnkStruct_02039208 burstPos;
+        Vector burstPos;
         func_ov013_021322f4_inline(&burstPos, mPos.x, gViewTop[gCurrentSlot] - 0x90000, mPos.z);
         mFirstEmitterHandle = 0;
         ResetPieces(&burstPos, gDefeatPieceIndices, 8);
@@ -3155,13 +3155,13 @@ BOOL KoopaNew::AdvanceDefeatedIntoPieces() {
     } else if (funcStep == -1) {
         RequestEndAndAdjustEntry(1);
     } else if (funcStep == 1) {
-        UnkStruct_02039208 emitterPos;
+        Vector emitterPos;
         emitterPos.x = mPos.x;
         emitterPos.y = -0x90000 - gViewTop[gCurrentSlot];
         emitterPos.z = 0x200000;
         mFirstEmitterHandle =
             KeepOrCreateSecondEmitterEntry(mFirstEmitterHandle, 2, emitterPos, 0, 0, 0, GetEmitterKeeper());
-        UnkStruct_02039208 piecePositions[7];
+        Vector piecePositions[7];
         GetEmitterParticlePositions(piecePositions, mFirstEmitterHandle, 7);
         mPieces[0].AdvanceAtPos(&piecePositions[0]);
         mPieces[1].AdvanceAtPos(&piecePositions[1]);
@@ -3222,7 +3222,7 @@ BOOL KoopaNew::AdvanceDefeatThirdKind() {
         }
         if (mVelocity.x > 0) {
             s32 edgePos;
-            if (mRotation.mUnk_06 > 0) {
+            if (mRotation.mAngleY > 0) {
                 edgePos = GetMinBoundEdgePosX();
             } else {
                 edgePos = GetMaxBoundEdgePosX();
@@ -3249,7 +3249,7 @@ BOOL KoopaNew::AdvanceDefeatThirdKind() {
             mTimer--;
         }
         if (func_ov013_02132570_inline(mTimer)) {
-            UnkStruct_02039208 emitterPos;
+            Vector emitterPos;
             emitterPos.x = gViewLeft[gCurrentSlot] + 0x80000;
             emitterPos.y = -0x1a0000;
             emitterPos.z = 0x101000;
@@ -3461,7 +3461,7 @@ void KoopaNew::SetupKindFuncs() {
 
 void KoopaNew::SetFacingFromSide() {
     mFacing = func_ov000_0209acd4(this, &mPos);
-    mRotation.mUnk_06 = gFacingAngleByDirection[mFacing];
+    mRotation.mAngleY = gFacingAngleByDirection[mFacing];
 }
 
 void KoopaNew::InitTileContact() {
@@ -3509,7 +3509,7 @@ void KoopaNew::RefreshBounds() {
 
 void KoopaNew::SetBodyBoxSmall() {
     mMainCollider.SetupCollider(this, &gBodyBoxSmall, 0);
-    if (mRotation.mUnk_06 < 0) {
+    if (mRotation.mAngleY < 0) {
         return;
     }
     mMainCollider.mUnk_14.mOffsetX = 0x8000 - gBodyBoxSmall.mOffsetX;
@@ -3520,7 +3520,7 @@ void KoopaNew::SetBodyBoxSmall() {
 
 void KoopaNew::SetBodyBoxLarge() {
     mMainCollider.SetupCollider(this, &gBodyBoxLarge, 0);
-    if (mRotation.mUnk_06 < 0) {
+    if (mRotation.mAngleY < 0) {
         return;
     }
     mMainCollider.mUnk_14.mOffsetX = 0x8000 - gBodyBoxLarge.mOffsetX;
@@ -3531,32 +3531,32 @@ void KoopaNew::SetBodyBoxLarge() {
 
 void KoopaNew::SetHeadBoxSmall() {
     mHeadCollider.SetupCollider(this, &gHeadBoxSmall, 0);
-    UnkStruct_020391e8 headOffset(mHeadPos.x - mPos.x, mHeadPos.y - mPos.y);
-    if (mRotation.mUnk_06 < 0) {
-        headOffset.mUnk_04 += gHeadBoxSmall.mOffsetX;
-        headOffset.mUnk_08 += gHeadBoxSmall.mOffsetY;
+    PlaneVector headOffset(mHeadPos.x - mPos.x, mHeadPos.y - mPos.y);
+    if (mRotation.mAngleY < 0) {
+        headOffset.mX += gHeadBoxSmall.mOffsetX;
+        headOffset.mY += gHeadBoxSmall.mOffsetY;
     } else {
-        headOffset.mUnk_04 -= gHeadBoxSmall.mOffsetX;
-        headOffset.mUnk_08 += gHeadBoxSmall.mOffsetY;
+        headOffset.mX -= gHeadBoxSmall.mOffsetX;
+        headOffset.mY += gHeadBoxSmall.mOffsetY;
     }
-    mHeadCollider.mUnk_14.mOffsetX = headOffset.mUnk_04;
-    mHeadCollider.mUnk_14.mOffsetY = headOffset.mUnk_08;
+    mHeadCollider.mUnk_14.mOffsetX = headOffset.mX;
+    mHeadCollider.mUnk_14.mOffsetY = headOffset.mY;
     mHeadCollider.mUnk_14.mHalfWidth = gHeadBoxSmall.mHalfWidth;
     mHeadCollider.mUnk_14.mHalfHeight = gHeadBoxSmall.mHalfHeight;
 }
 
 void KoopaNew::SetHeadBoxLarge() {
     mHeadCollider.SetupCollider(this, &gHeadBoxLarge, 0);
-    UnkStruct_020391e8 headOffset(mHeadPos.x - mPos.x, mHeadPos.y - mPos.y);
-    if (mRotation.mUnk_06 < 0) {
-        headOffset.mUnk_04 += gHeadBoxLarge.mOffsetX;
-        headOffset.mUnk_08 += gHeadBoxLarge.mOffsetY;
+    PlaneVector headOffset(mHeadPos.x - mPos.x, mHeadPos.y - mPos.y);
+    if (mRotation.mAngleY < 0) {
+        headOffset.mX += gHeadBoxLarge.mOffsetX;
+        headOffset.mY += gHeadBoxLarge.mOffsetY;
     } else {
-        headOffset.mUnk_04 -= gHeadBoxLarge.mOffsetX;
-        headOffset.mUnk_08 += gHeadBoxLarge.mOffsetY;
+        headOffset.mX -= gHeadBoxLarge.mOffsetX;
+        headOffset.mY += gHeadBoxLarge.mOffsetY;
     }
-    mHeadCollider.mUnk_14.mOffsetX = headOffset.mUnk_04;
-    mHeadCollider.mUnk_14.mOffsetY = headOffset.mUnk_08;
+    mHeadCollider.mUnk_14.mOffsetX = headOffset.mX;
+    mHeadCollider.mUnk_14.mOffsetY = headOffset.mY;
     mHeadCollider.mUnk_14.mHalfWidth = 0x16000;
     mHeadCollider.mUnk_14.mHalfHeight = 0xd000;
 }
@@ -3595,7 +3595,7 @@ void KoopaNew::SetThirdBodyBoxLarge() {
 
 void KoopaNew::SetFourthBodyBoxSmall() {
     mMainCollider.SetupCollider(this, &gBodyBoxSmall, 0);
-    UnkStruct_02039208 offsetPos(mHeadPos.x - mPos.x, mHeadPos.y - mPos.y, 0);
+    Vector offsetPos(mHeadPos.x - mPos.x, mHeadPos.y - mPos.y, 0);
     s32 offsetHorizontal = offsetPos.x;
     s32 offsetVertical = offsetPos.y;
     mMainCollider.mUnk_14.mOffsetX = offsetHorizontal + 0x12000;
@@ -3606,7 +3606,7 @@ void KoopaNew::SetFourthBodyBoxSmall() {
 
 void KoopaNew::SetFourthBodyBoxLarge() {
     mMainCollider.SetupCollider(this, &gBodyBoxSmall, 0);
-    UnkStruct_02039208 offsetPos(mHeadPos.x - mPos.x, mHeadPos.y - mPos.y, 0);
+    Vector offsetPos(mHeadPos.x - mPos.x, mHeadPos.y - mPos.y, 0);
     s32 offsetHorizontal = offsetPos.x;
     s32 offsetVertical = offsetPos.y;
     mMainCollider.mUnk_14.mOffsetX = offsetHorizontal + 0x12000;
@@ -3645,12 +3645,12 @@ void KoopaNew::UpdateSecondParticlePos() {
 
 void KoopaNew::UpdateHeadAngleTowardSlotObject() {
     SlotPlayer *slotObject = GetObjectBySlot(0);
-    UnkStruct_02039208 slotPos = func_ov011_0212bbdc(slotObject);
+    Vector slotPos = func_ov011_0212bbdc(slotObject);
     Vec3 *jointPtr = &slotObject->mUnk_2c4.mNodeMatrices[4].mRows[3];
-    UnkStruct_02039208 jointPos(*jointPtr);
+    Vector jointPos(*jointPtr);
     s16 angleToSlot = func_02043b6c(slotPos.x - mHeadPos.x, -(slotPos.y - mHeadPos.y));
     s16 targetAngle;
-    if (mRotation.mUnk_06 < 0) {
+    if (mRotation.mAngleY < 0) {
         targetAngle = angleToSlot + 0x4200;
     } else {
         targetAngle = 0x4200 - angleToSlot;
@@ -3677,9 +3677,9 @@ BOOL KoopaNew::EaseHeadAngleToZero() {
 
 void KoopaNew::EaseHeadAngleByHeight() {
     SlotPlayer *slotObject = GetObjectBySlot(0);
-    UnkStruct_02039208 slotPos = func_ov011_0212bbdc(slotObject);
+    Vector slotPos = func_ov011_0212bbdc(slotObject);
     Vec3 *jointPtr = &slotObject->mUnk_2c4.mNodeMatrices[4].mRows[3];
-    UnkStruct_02039208 jointPos(*jointPtr);
+    Vector jointPos(*jointPtr);
     if (slotPos.y - 0x10000 >= mHeadPos.y) {
         func_020433f8(&mHeadAngle, -0x2000, 0x400);
     } else {
@@ -3712,10 +3712,10 @@ BOOL KoopaNew::AdvanceNormalState() {
     Unk0212f900A listedFuncs;
     *(Unk021388a8FnD *) &listedFuncs = func_ov013_0213b760_inline();
     if (!func_021388a8_v20_inline(&mCurrentFunc, &listedFuncs) && mEndProgress != 2) {
-        UnkStruct_02039208 focusPos;
+        Vector focusPos;
         focusPos.func_ov010_02105640_inline(mHeadPos.x, mHeadPos.y - 0x8000, mHeadPos.z);
         {
-            UnkStruct_02039208 focusPosCopy = focusPos;
+            Vector focusPosCopy = focusPos;
             func_0202004c(&focusPosCopy);
         }
         func_0202002c(1);
@@ -3737,10 +3737,10 @@ s32 KoopaNew::DrawObject() {
 }
 
 void KoopaNew::DrawFirstKind() {
-    UnkStruct_02039208 ownPos = mPos;
-    UnkStruct_020391f8 ownRotation = mRotation;
+    Vector ownPos = mPos;
+    Rotation ownRotation = mRotation;
     func_02044814(&data_0208b6e8, ownPos.x, ownPos.y, ownPos.z);
-    ConcatRotationsYXZ(&data_0208b6e8, ownRotation.mUnk_04, ownRotation.mUnk_06, ownRotation.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, ownRotation.mAngleX, ownRotation.mAngleY, ownRotation.mAngleZ);
     mBodyModel.mUnk_60 = data_0208b6e8;
     if (mIsFlashing != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModel.mUnk_58, 1);
@@ -3761,20 +3761,20 @@ void KoopaNew::DrawFirstKind() {
 }
 
 void KoopaNew::DrawSecondModel() {
-    UnkStruct_02039208 ownPos = mPos;
-    UnkStruct_020391f8 ownRotation = mRotation;
+    Vector ownPos = mPos;
+    Rotation ownRotation = mRotation;
     func_02044814(&data_0208b6e8, ownPos.x, ownPos.y, ownPos.z);
-    ConcatRotationsYXZ(&data_0208b6e8, ownRotation.mUnk_04, ownRotation.mUnk_06, ownRotation.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, ownRotation.mAngleX, ownRotation.mAngleY, ownRotation.mAngleZ);
     mSecondModel.mUnk_60 = data_0208b6e8;
     UnkStruct_020194e0 *secondModelPtr = &mSecondModel;
     secondModelPtr->DrawWithScale(&mScale);
 }
 
 void KoopaNew::DrawSecondKind() {
-    UnkStruct_02039208 ownPos = mPos;
-    UnkStruct_020391f8 ownRotation = mRotation;
+    Vector ownPos = mPos;
+    Rotation ownRotation = mRotation;
     func_02044814(&data_0208b6e8, ownPos.x, ownPos.y, ownPos.z);
-    ConcatRotationsYXZ(&data_0208b6e8, ownRotation.mUnk_04, ownRotation.mUnk_06, ownRotation.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, ownRotation.mAngleX, ownRotation.mAngleY, ownRotation.mAngleZ);
     mBodyModel.mUnk_60 = data_0208b6e8;
     if (mIsFlashing != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModel.mUnk_58, 1);
@@ -3798,10 +3798,10 @@ void KoopaNew::DrawSecondKind() {
 }
 
 void KoopaNew::DrawThirdKind() {
-    UnkStruct_02039208 ownPos = mPos;
-    UnkStruct_020391f8 ownRotation = mRotation;
+    Vector ownPos = mPos;
+    Rotation ownRotation = mRotation;
     func_02044814(&data_0208b6e8, ownPos.x, ownPos.y, ownPos.z);
-    ConcatRotationsYXZ(&data_0208b6e8, ownRotation.mUnk_04, ownRotation.mUnk_06, ownRotation.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, ownRotation.mAngleX, ownRotation.mAngleY, ownRotation.mAngleZ);
     mBodyModel.mUnk_60 = data_0208b6e8;
     if (mIsFlashing != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModel.mUnk_58, 1);
@@ -3821,7 +3821,7 @@ void KoopaNew::DrawThirdKind() {
     }
 }
 
-void KoopaNew::ResetPieces(UnkStruct_02039208 *pos, const s8 *pieceIndices, s32 pieceCount) {
+void KoopaNew::ResetPieces(Vector *pos, const s8 *pieceIndices, s32 pieceCount) {
     s32 i;
     for (i = 0; i < 8; i++) {
         if (i >= pieceCount) {
@@ -3996,17 +3996,17 @@ void KoopaNew::StartCarryAnimation() {
 
 s32 KoopaNew::GetMinBoundEdgePosX() {
     Unk0213b54c edgeOffsets = gMinBoundEdgeOffsets;
-    s32 isFlipped = mRotation.mUnk_06 < 0;
+    s32 isFlipped = mRotation.mAngleY < 0;
     return mPos.x + edgeOffsets.mUnk_00[mScaleIndex][isFlipped];
 }
 
 s32 KoopaNew::GetMaxBoundEdgePosX() {
     Unk0213b54c edgeOffsets = gMaxBoundEdgeOffsets;
-    s32 isFlipped = mRotation.mUnk_06 < 0;
+    s32 isFlipped = mRotation.mAngleY < 0;
     return mPos.x + edgeOffsets.mUnk_00[mScaleIndex][isFlipped];
 }
 
-void KoopaNew::GetEmitterParticlePositions(UnkStruct_02039208 *positions, u32 handle, u32 maxCount) {
+void KoopaNew::GetEmitterParticlePositions(Vector *positions, u32 handle, u32 maxCount) {
     Unk0204f4e0P *node;
     u32 count;
     Unk02021bf0 *record = func_02022a04(handle);
@@ -4046,23 +4046,23 @@ s32 KoopaNew::Release() {
     return 1;
 }
 
-void UnkStruct_0212fae0::ResetAtPos(UnkStruct_02039208 *pos, s32 pieceIndex) {
+void UnkStruct_0212fae0::ResetAtPos(Vector *pos, s32 pieceIndex) {
     u32 randomValue = AdvanceRandomAndSetCaller();
     mPieceIndex = pieceIndex;
-    mRotation.mUnk_04 = 0;
-    mRotation.mUnk_06 = 0;
-    mRotation.mUnk_08 = (((randomValue & 0x7fff) * 0x7fff >> 15) & 15) * 0x1000 - 0x8000;
+    mRotation.mAngleX = 0;
+    mRotation.mAngleY = 0;
+    mRotation.mAngleZ = (((randomValue & 0x7fff) * 0x7fff >> 15) & 15) * 0x1000 - 0x8000;
     mRotationPerCall = 0x300;
     mPos.x = pos->x;
     mPos.y = pos->y;
     mPos.z = pos->z;
 }
 
-void UnkStruct_0212fae0::AdvanceAtPos(UnkStruct_02039208 *pos) {
+void UnkStruct_0212fae0::AdvanceAtPos(Vector *pos) {
     mPos.x = pos->x;
     mPos.y = pos->y;
     mPos.z = pos->z;
-    mRotation.mUnk_08 += mRotationPerCall;
+    mRotation.mAngleZ += mRotationPerCall;
 }
 
 void UnkStruct_0212fae0::Draw(UnkStruct_02019948 *modelList) {
@@ -4070,15 +4070,15 @@ void UnkStruct_0212fae0::Draw(UnkStruct_02019948 *modelList) {
     if (pieceIndex < 0 || pieceIndex >= 6) {
         return;
     }
-    UnkStruct_02039208 *posPtr = &mPos;
-    UnkStruct_02039208 ownPos(*posPtr);
-    UnkStruct_020391f8 ownRotation(mRotation);
-    UnkStruct_02039208 unitScale;
+    Vector *posPtr = &mPos;
+    Vector ownPos(*posPtr);
+    Rotation ownRotation(mRotation);
+    Vector unitScale;
     unitScale.x = 0x1000;
     unitScale.y = 0x1000;
     unitScale.z = 0x1000;
     func_02044814(&data_0208b6e8, ownPos.x, ownPos.y, ownPos.z);
-    ConcatRotationsYXZ(&data_0208b6e8, ownRotation.mUnk_04, ownRotation.mUnk_06, ownRotation.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, ownRotation.mAngleX, ownRotation.mAngleY, ownRotation.mAngleZ);
     modelList[pieceIndex].mUnk_60 = data_0208b6e8;
     modelList[pieceIndex].DrawWithScale(&unitScale);
 }

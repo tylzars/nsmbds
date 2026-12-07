@@ -8,7 +8,7 @@
 #include "code_02044cc8.h"
 #include "code_01ff9010.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
@@ -17,12 +17,12 @@ s32 RiderPlatform::TryCreateModelsOrLocateTex() {
 }
 
 void RiderPlatform::FlushAndDraw() {
-    UnkStruct_02039208 roundedPos(mPos);
+    Vector roundedPos(mPos);
     roundedPos.x &= -0x1000;
     roundedPos.y &= -0x1000;
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    mThreePartQuad.DrawQuadsOfLength(&roundedPos, &mDrawOffset, mLength, mRotation.mUnk_08);
+    mThreePartQuad.DrawQuadsOfLength(&roundedPos, &mDrawOffset, mLength, mRotation.mAngleZ);
 }
 
 s32 RiderPlatform::SetCurrentFunc(Unk02126d18FnA newFunc, s32 argument) {
@@ -76,7 +76,7 @@ s32 RiderPlatform::AdvanceLineAndRiders() {
         flags[1] = 0;
     } else if (mCurrentFuncStep != -1) {
         UpdateRiders();
-        mLine.mAngle = mRotation.mUnk_08;
+        mLine.mAngle = mRotation.mAngleZ;
         mLine.RefreshPointsFromOwner();
     }
     return 1;
@@ -87,7 +87,7 @@ s32 RiderPlatform::TryInitOnCreate() {
         return 0;
     }
     mPendingReactions = 1;
-    mRotation.mUnk_08 = 0;
+    mRotation.mAngleZ = 0;
     mRiderOffsetSum = 0;
     mRemoveFromListPending = 1;
     u8 *flags = mRiderFlags;
@@ -105,13 +105,13 @@ s32 RiderPlatform::TryInitOnCreate() {
     s32 scaledSize = size << 3;
     s32 lineHalfLength = (scaledSize << 12) + 0x4000;
     mLineHalfLength = lineHalfLength;
-    mLine.SetupFromArgs(this, 0, 0, 0x8000, lineHalfLength, -lineHalfLength, mRotation.mUnk_08, 0, 0);
-    mBoundsOffset.mUnk_04 = 0;
-    mBoundsOffset.mUnk_08 = 0;
-    mEndBoundsSize.mUnk_04 = (scaledSize << 1) + 0x10;
-    mEndBoundsSize.mUnk_08 = (scaledSize << 1) + 0x10;
-    mViewBoundsSize.mUnk_04 = (scaledSize << 1) + 0x10;
-    mViewBoundsSize.mUnk_08 = (scaledSize << 1) + 0x10;
+    mLine.SetupFromArgs(this, 0, 0, 0x8000, lineHalfLength, -lineHalfLength, mRotation.mAngleZ, 0, 0);
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0;
+    mEndBoundsSize.mX = (scaledSize << 1) + 0x10;
+    mEndBoundsSize.mY = (scaledSize << 1) + 0x10;
+    mViewBoundsSize.mX = (scaledSize << 1) + 0x10;
+    mViewBoundsSize.mY = (scaledSize << 1) + 0x10;
     mCurrentFunc = 0;
     SetCurrentFunc((Unk02126d18FnA) &RiderPlatform::AdvanceLineAndRiders, 0);
     return 1;

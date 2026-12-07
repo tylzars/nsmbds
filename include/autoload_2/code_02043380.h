@@ -2,8 +2,8 @@
 
 #include "types.h"
 
-class UnkStruct_020391e8;
-class UnkStruct_02039208;
+class PlaneVector;
+class Vector;
 struct Unk0204d2acA;
 struct Unk0204d2acD;
 struct Unk0204d428;
@@ -54,7 +54,7 @@ void func_02043b40(Unk02043750 *a);
 Unk02043750 *func_02043b58(Unk02043750 *a);
 s16 func_02043b6c(s32 a, s32 b);
 void func_02043d10(void);
-s16 ComputeAngleToPointXZ(UnkStruct_02039208 *startPoint, UnkStruct_02039208 *endPoint);
-BOOL func_02043d5c(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b, s32 c);
-BOOL func_02043e30(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s32 c);
-void func_02043f10(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b, s32 c, s32 d);
+s16 ComputeAngleToPointXZ(Vector *startPoint, Vector *endPoint);
+BOOL func_02043d5c(PlaneVector *a, PlaneVector *b, s32 c);
+BOOL func_02043e30(Vector *a, Vector *b, s32 c);
+void func_02043f10(PlaneVector *a, PlaneVector *b, s32 c, s32 d);

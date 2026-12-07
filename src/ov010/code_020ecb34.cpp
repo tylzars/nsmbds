@@ -4,373 +4,373 @@
 #include "ov010/unk_types.h"
 
 void TileFollower::AdvanceOrbitTopRight(s32 radius, s32 angleFactor) {
-    UnkStruct_020391e8 prevPos;
-    prevPos.mUnk_04 = mPos.mUnk_04;
-    prevPos.mUnk_08 = mPos.mUnk_08;
+    PlaneVector prevPos;
+    prevPos.mX = mPos.mX;
+    prevPos.mY = mPos.mY;
     u16 prevAngle = mAngle;
     mAngle = prevAngle + (s32) (((s64) mSpeed * angleFactor + 0x800) >> 12);
     s32 negatedSine = -data_02080304[(mAngle >> 4) * 2];
-    mVelocity.mUnk_04 = (s32) (((s64) negatedSine * mSpeed + 0x800) >> 12);
+    mVelocity.mX = (s32) (((s64) negatedSine * mSpeed + 0x800) >> 12);
     s32 velocityCosine = data_02080304[(mAngle >> 4) * 2 + 1];
-    mVelocity.mUnk_08 = (s32) (((s64) velocityCosine * mSpeed + 0x800) >> 12);
-    mPos.mUnk_04 = mOrbitCenter.mUnk_04;
-    mPos.mUnk_08 = mOrbitCenter.mUnk_08;
+    mVelocity.mY = (s32) (((s64) velocityCosine * mSpeed + 0x800) >> 12);
+    mPos.mX = mOrbitCenter.mX;
+    mPos.mY = mOrbitCenter.mY;
     s32 posCosine = data_02080304[(mAngle >> 4) * 2 + 1];
-    mPos.mUnk_04 += (s32) (((s64) posCosine * radius + 0x800) >> 12);
+    mPos.mX += (s32) (((s64) posCosine * radius + 0x800) >> 12);
     s32 posSine = data_02080304[(mAngle >> 4) * 2];
-    mPos.mUnk_08 += (s32) (((s64) posSine * radius + 0x800) >> 12);
+    mPos.mY += (s32) (((s64) posSine * radius + 0x800) >> 12);
     if (TryReverseOnBlock()) {
-        mPos.mUnk_04 = prevPos.mUnk_04;
-        mPos.mUnk_08 = prevPos.mUnk_08;
+        mPos.mX = prevPos.mX;
+        mPos.mY = prevPos.mY;
         mAngle = prevAngle;
-        mVelocity.mUnk_04 = -mVelocity.mUnk_04;
-        mVelocity.mUnk_08 = -mVelocity.mUnk_08;
+        mVelocity.mX = -mVelocity.mX;
+        mVelocity.mY = -mVelocity.mY;
     } else {
         s32 signedAngle = (s16) mAngle;
         if ((s16) (signedAngle - 0x8000) < 0) {
-            UnkStruct_020391e8 exitPos;
-            exitPos.mUnk_04 = mOrbitTilePos.mUnk_04;
-            exitPos.mUnk_08 = mOrbitTilePos.mUnk_08;
-            exitPos.mUnk_08 += radius + 0x10000;
-            s32 exitTile = GetTileValueAtFixedPos(exitPos.mUnk_04, exitPos.mUnk_08);
+            PlaneVector exitPos;
+            exitPos.mX = mOrbitTilePos.mX;
+            exitPos.mY = mOrbitTilePos.mY;
+            exitPos.mY += radius + 0x10000;
+            s32 exitTile = GetTileValueAtFixedPos(exitPos.mX, exitPos.mY);
             if (exitTile == 1) {
-                exitPos.mUnk_08 -= 0x10000;
-                mPos.mUnk_04 = exitPos.mUnk_04;
-                mPos.mUnk_08 = exitPos.mUnk_08;
+                exitPos.mY -= 0x10000;
+                mPos.mX = exitPos.mX;
+                mPos.mY = exitPos.mY;
                 ReverseSpeed();
                 StartDiagonalRise();
             } else if (exitTile == 4) {
-                exitPos.mUnk_08 -= 0x10000;
-                mPos.mUnk_04 = exitPos.mUnk_04;
-                mPos.mUnk_08 = exitPos.mUnk_08;
+                exitPos.mY -= 0x10000;
+                mPos.mX = exitPos.mX;
+                mPos.mY = exitPos.mY;
                 ReverseSpeed();
                 func_ov010_020f1130();
             } else if (exitTile == 5) {
-                exitPos.mUnk_08 -= 0x10000;
-                mPos.mUnk_04 = exitPos.mUnk_04;
-                mPos.mUnk_08 = exitPos.mUnk_08;
+                exitPos.mY -= 0x10000;
+                mPos.mX = exitPos.mX;
+                mPos.mY = exitPos.mY;
                 ReverseSpeed();
                 func_ov010_020f10f8();
             } else if (exitTile == 8) {
-                exitPos.mUnk_08 -= 0x10000;
-                mPos.mUnk_04 = exitPos.mUnk_04;
-                mPos.mUnk_08 = exitPos.mUnk_08;
+                exitPos.mY -= 0x10000;
+                mPos.mX = exitPos.mX;
+                mPos.mY = exitPos.mY;
                 ReverseSpeed();
                 StartShallowRiseBottom();
             } else if (exitTile == 13) {
-                exitPos.mUnk_08 -= 0x10000;
-                mPos.mUnk_04 = exitPos.mUnk_04;
-                mPos.mUnk_08 = exitPos.mUnk_08;
+                exitPos.mY -= 0x10000;
+                mPos.mX = exitPos.mX;
+                mPos.mY = exitPos.mY;
                 ReverseSpeed();
                 StartSteepRiseLeft();
             } else if (exitTile == 17) {
-                exitPos.mUnk_08 -= 0x10000;
-                mPos.mUnk_04 = exitPos.mUnk_04;
-                mPos.mUnk_08 = exitPos.mUnk_08;
+                exitPos.mY -= 0x10000;
+                mPos.mX = exitPos.mX;
+                mPos.mY = exitPos.mY;
                 StartSmallOrbitBottomRight();
             } else if (exitTile == 20) {
-                exitPos.mUnk_08 -= 0x10000;
-                mPos.mUnk_04 = exitPos.mUnk_04;
-                mPos.mUnk_08 = exitPos.mUnk_08;
+                exitPos.mY -= 0x10000;
+                mPos.mX = exitPos.mX;
+                mPos.mY = exitPos.mY;
                 ReverseSpeed();
                 mAngle = 0xbfff;
                 mAngle = mAngle - (s16) (signedAngle - 0x8000);
                 StartSmallOrbitTopLeft();
             } else if (exitTile == 25) {
-                exitPos.mUnk_08 -= 0x10000;
-                mPos.mUnk_04 = exitPos.mUnk_04;
-                mPos.mUnk_08 = exitPos.mUnk_08;
+                exitPos.mY -= 0x10000;
+                mPos.mX = exitPos.mX;
+                mPos.mY = exitPos.mY;
                 StartLargeOrbitBottomRight();
             } else if (exitTile == 31) {
-                exitPos.mUnk_08 -= 0x10000;
-                mPos.mUnk_04 = exitPos.mUnk_04;
-                mPos.mUnk_08 = exitPos.mUnk_08;
+                exitPos.mY -= 0x10000;
+                mPos.mX = exitPos.mX;
+                mPos.mY = exitPos.mY;
                 ReverseSpeed();
                 mAngle = 0xbfff;
                 mAngle = mAngle - (s16) (signedAngle - 0x8000);
                 StartLargeOrbitTopLeft();
             } else {
-                exitPos.mUnk_04 -= 0x10000;
-                exitTile = GetTileValueAtFixedPos(exitPos.mUnk_04, exitPos.mUnk_08);
+                exitPos.mX -= 0x10000;
+                exitTile = GetTileValueAtFixedPos(exitPos.mX, exitPos.mY);
                 if (exitTile == 2) {
-                    exitPos.mUnk_04 += 0xffff;
-                    exitPos.mUnk_08 -= 0x10000;
-                    mPos.mUnk_04 = exitPos.mUnk_04;
-                    mPos.mUnk_08 = exitPos.mUnk_08;
+                    exitPos.mX += 0xffff;
+                    exitPos.mY -= 0x10000;
+                    mPos.mX = exitPos.mX;
+                    mPos.mY = exitPos.mY;
                     StartDiagonalLower();
                 } else if (exitTile == 5) {
-                    exitPos.mUnk_04 += 0xffff;
-                    exitPos.mUnk_08 -= 0x10000;
-                    mPos.mUnk_04 = exitPos.mUnk_04;
-                    mPos.mUnk_08 = exitPos.mUnk_08;
+                    exitPos.mX += 0xffff;
+                    exitPos.mY -= 0x10000;
+                    mPos.mX = exitPos.mX;
+                    mPos.mY = exitPos.mY;
                     func_ov010_020f10f8();
                 } else if (exitTile == 6) {
-                    exitPos.mUnk_04 += 0x10000;
-                    exitPos.mUnk_08 -= 0x10000;
-                    mPos.mUnk_04 = exitPos.mUnk_04;
-                    mPos.mUnk_08 = exitPos.mUnk_08;
+                    exitPos.mX += 0x10000;
+                    exitPos.mY -= 0x10000;
+                    mPos.mX = exitPos.mX;
+                    mPos.mY = exitPos.mY;
                     ReverseSpeed();
                     func_ov010_020f10c0();
                 } else if (exitTile == 11) {
-                    exitPos.mUnk_04 += 0xffff;
-                    exitPos.mUnk_08 -= 0x10000;
-                    mPos.mUnk_04 = exitPos.mUnk_04;
-                    mPos.mUnk_08 = exitPos.mUnk_08;
+                    exitPos.mX += 0xffff;
+                    exitPos.mY -= 0x10000;
+                    mPos.mX = exitPos.mX;
+                    mPos.mY = exitPos.mY;
                     StartShallowLowerBottom();
                 } else if (exitTile == 14) {
-                    exitPos.mUnk_04 += 0xffff;
-                    exitPos.mUnk_08 -= 0x10000;
-                    mPos.mUnk_04 = exitPos.mUnk_04;
-                    mPos.mUnk_08 = exitPos.mUnk_08;
+                    exitPos.mX += 0xffff;
+                    exitPos.mY -= 0x10000;
+                    mPos.mX = exitPos.mX;
+                    mPos.mY = exitPos.mY;
                     StartSteepLowerRight();
                 } else if (exitTile == 18) {
-                    exitPos.mUnk_08 -= 0x10000;
-                    mPos.mUnk_04 = exitPos.mUnk_04;
-                    mPos.mUnk_08 = exitPos.mUnk_08;
+                    exitPos.mY -= 0x10000;
+                    mPos.mX = exitPos.mX;
+                    mPos.mY = exitPos.mY;
                     ReverseSpeed();
                     mAngle = 0xffff;
                     mAngle = mAngle - (s16) (signedAngle - 0x8000);
                     StartSmallOrbitBottomLeft();
                 } else if (exitTile == 19) {
-                    exitPos.mUnk_08 -= 0x10000;
-                    mPos.mUnk_04 = exitPos.mUnk_04;
-                    mPos.mUnk_08 = exitPos.mUnk_08;
+                    exitPos.mY -= 0x10000;
+                    mPos.mX = exitPos.mX;
+                    mPos.mY = exitPos.mY;
                     mAngle = 0xc000;
                     mAngle = mAngle + (s16) (signedAngle - 0x8000);
                     StartSmallOrbitTopRight();
                 } else if (exitTile == 26) {
-                    exitPos.mUnk_04 -= 0x10000;
-                    exitPos.mUnk_08 -= 0x10000;
-                    mPos.mUnk_04 = exitPos.mUnk_04;
-                    mPos.mUnk_08 = exitPos.mUnk_08;
+                    exitPos.mX -= 0x10000;
+                    exitPos.mY -= 0x10000;
+                    mPos.mX = exitPos.mX;
+                    mPos.mY = exitPos.mY;
                     ReverseSpeed();
                     mAngle = 0xffff;
                     mAngle = mAngle - (s16) (signedAngle - 0x8000);
                     StartLargeOrbitBottomLeft();
                 } else if (exitTile == 30) {
-                    exitPos.mUnk_04 -= 0x10000;
-                    exitPos.mUnk_08 -= 0x10000;
-                    mPos.mUnk_04 = exitPos.mUnk_04;
-                    mPos.mUnk_08 = exitPos.mUnk_08;
+                    exitPos.mX -= 0x10000;
+                    exitPos.mY -= 0x10000;
+                    mPos.mX = exitPos.mX;
+                    mPos.mY = exitPos.mY;
                     mAngle = 0xc000;
                     mAngle = mAngle + (s16) (signedAngle - 0x8000);
                     StartLargeOrbitTopRight();
                 } else {
-                    exitPos.mUnk_08 -= 0x10000;
-                    exitTile = GetTileValueAtFixedPos(exitPos.mUnk_04, exitPos.mUnk_08);
+                    exitPos.mY -= 0x10000;
+                    exitTile = GetTileValueAtFixedPos(exitPos.mX, exitPos.mY);
                     if (exitTile == 1) {
-                        exitPos.mUnk_04 += 0xffff;
-                        exitPos.mUnk_08 -= 0x10000;
-                        mPos.mUnk_04 = exitPos.mUnk_04;
-                        mPos.mUnk_08 = exitPos.mUnk_08;
+                        exitPos.mX += 0xffff;
+                        exitPos.mY -= 0x10000;
+                        mPos.mX = exitPos.mX;
+                        mPos.mY = exitPos.mY;
                         StartDiagonalRise();
                     } else if (exitTile == 9) {
-                        exitPos.mUnk_04 += 0xffff;
-                        exitPos.mUnk_08 -= 0x10000;
-                        mPos.mUnk_04 = exitPos.mUnk_04;
-                        mPos.mUnk_08 = exitPos.mUnk_08;
+                        exitPos.mX += 0xffff;
+                        exitPos.mY -= 0x10000;
+                        mPos.mX = exitPos.mX;
+                        mPos.mY = exitPos.mY;
                         StartShallowRiseTop();
                     } else if (exitTile == 12) {
-                        exitPos.mUnk_04 += 0xffff;
-                        exitPos.mUnk_08 -= 0x10000;
-                        mPos.mUnk_04 = exitPos.mUnk_04;
-                        mPos.mUnk_08 = exitPos.mUnk_08;
+                        exitPos.mX += 0xffff;
+                        exitPos.mY -= 0x10000;
+                        mPos.mX = exitPos.mX;
+                        mPos.mY = exitPos.mY;
                         StartSteepRiseRight();
                     } else if (exitTile == 17) {
-                        exitPos.mUnk_08 -= 0x10000;
-                        mPos.mUnk_04 = exitPos.mUnk_04;
-                        mPos.mUnk_08 = exitPos.mUnk_08;
+                        exitPos.mY -= 0x10000;
+                        mPos.mX = exitPos.mX;
+                        mPos.mY = exitPos.mY;
                         ReverseSpeed();
                         mAngle = 0x3fff;
                         mAngle = mAngle - (s16) (signedAngle - 0x8000);
                         StartSmallOrbitBottomRight();
                     } else if (exitTile == 22) {
-                        exitPos.mUnk_04 -= 0x10000;
-                        exitPos.mUnk_08 -= 0x20000;
-                        mPos.mUnk_04 = exitPos.mUnk_04;
-                        mPos.mUnk_08 = exitPos.mUnk_08;
+                        exitPos.mX -= 0x10000;
+                        exitPos.mY -= 0x20000;
+                        mPos.mX = exitPos.mX;
+                        mPos.mY = exitPos.mY;
                         ReverseSpeed();
                         mAngle = 0x3fff;
                         mAngle = mAngle - (s16) (signedAngle - 0x8000);
                         StartLargeOrbitBottomRight();
                     } else {
-                        mPos.mUnk_04 = mOrbitTilePos.mUnk_04;
-                        mPos.mUnk_08 = mOrbitTilePos.mUnk_08;
-                        mPos.mUnk_08 += radius;
+                        mPos.mX = mOrbitTilePos.mX;
+                        mPos.mY = mOrbitTilePos.mY;
+                        mPos.mY += radius;
                         ReverseSpeed();
-                        mVelocity.mUnk_04 = 0;
-                        mVelocity.mUnk_08 = mSpeed;
+                        mVelocity.mX = 0;
+                        mVelocity.mY = mSpeed;
                         StartFall();
                     }
                 }
             }
         } else if ((s16) (signedAngle - 0xc000) >= 0) {
-            UnkStruct_020391e8 otherExitPos;
-            otherExitPos.mUnk_04 = mOrbitTilePos.mUnk_04;
-            otherExitPos.mUnk_08 = mOrbitTilePos.mUnk_08;
-            otherExitPos.mUnk_04 += radius;
-            otherExitPos.mUnk_08 += 0x10000;
-            s32 otherExitTile = GetTileValueAtFixedPos(otherExitPos.mUnk_04, otherExitPos.mUnk_08);
+            PlaneVector otherExitPos;
+            otherExitPos.mX = mOrbitTilePos.mX;
+            otherExitPos.mY = mOrbitTilePos.mY;
+            otherExitPos.mX += radius;
+            otherExitPos.mY += 0x10000;
+            s32 otherExitTile = GetTileValueAtFixedPos(otherExitPos.mX, otherExitPos.mY);
             if (otherExitTile == 1) {
-                otherExitPos.mUnk_08 -= 0x10000;
-                mPos.mUnk_04 = otherExitPos.mUnk_04;
-                mPos.mUnk_08 = otherExitPos.mUnk_08;
+                otherExitPos.mY -= 0x10000;
+                mPos.mX = otherExitPos.mX;
+                mPos.mY = otherExitPos.mY;
                 StartDiagonalRise();
             } else if (otherExitTile == 4) {
-                otherExitPos.mUnk_08 -= 0x10000;
-                mPos.mUnk_04 = otherExitPos.mUnk_04;
-                mPos.mUnk_08 = otherExitPos.mUnk_08;
+                otherExitPos.mY -= 0x10000;
+                mPos.mX = otherExitPos.mX;
+                mPos.mY = otherExitPos.mY;
                 func_ov010_020f1130();
             } else if (otherExitTile == 5) {
-                otherExitPos.mUnk_08 -= 0x10000;
-                mPos.mUnk_04 = otherExitPos.mUnk_04;
-                mPos.mUnk_08 = otherExitPos.mUnk_08;
+                otherExitPos.mY -= 0x10000;
+                mPos.mX = otherExitPos.mX;
+                mPos.mY = otherExitPos.mY;
                 func_ov010_020f10f8();
             } else if (otherExitTile == 8) {
-                otherExitPos.mUnk_08 -= 0x10000;
-                mPos.mUnk_04 = otherExitPos.mUnk_04;
-                mPos.mUnk_08 = otherExitPos.mUnk_08;
+                otherExitPos.mY -= 0x10000;
+                mPos.mX = otherExitPos.mX;
+                mPos.mY = otherExitPos.mY;
                 StartShallowRiseBottom();
             } else if (otherExitTile == 13) {
-                otherExitPos.mUnk_08 -= 0x10000;
-                mPos.mUnk_04 = otherExitPos.mUnk_04;
-                mPos.mUnk_08 = otherExitPos.mUnk_08;
+                otherExitPos.mY -= 0x10000;
+                mPos.mX = otherExitPos.mX;
+                mPos.mY = otherExitPos.mY;
                 StartSteepRiseLeft();
             } else if (otherExitTile == 17) {
-                otherExitPos.mUnk_08 -= 0x10000;
-                mPos.mUnk_04 = otherExitPos.mUnk_04;
-                mPos.mUnk_08 = otherExitPos.mUnk_08;
+                otherExitPos.mY -= 0x10000;
+                mPos.mX = otherExitPos.mX;
+                mPos.mY = otherExitPos.mY;
                 ReverseSpeed();
                 mAngle = 0x7fff;
                 mAngle = mAngle - (s16) (signedAngle - 0xc000);
                 StartSmallOrbitBottomRight();
             } else if (otherExitTile == 20) {
-                otherExitPos.mUnk_08 -= 0x10000;
-                mPos.mUnk_04 = otherExitPos.mUnk_04;
-                mPos.mUnk_08 = otherExitPos.mUnk_08;
+                otherExitPos.mY -= 0x10000;
+                mPos.mX = otherExitPos.mX;
+                mPos.mY = otherExitPos.mY;
                 StartSmallOrbitTopLeft();
             } else if (otherExitTile == 25) {
-                otherExitPos.mUnk_08 -= 0x10000;
-                mPos.mUnk_04 = otherExitPos.mUnk_04;
-                mPos.mUnk_08 = otherExitPos.mUnk_08;
+                otherExitPos.mY -= 0x10000;
+                mPos.mX = otherExitPos.mX;
+                mPos.mY = otherExitPos.mY;
                 ReverseSpeed();
                 mAngle = 0x7fff;
                 mAngle = mAngle - (s16) (signedAngle - 0xc000);
                 StartLargeOrbitBottomRight();
             } else if (otherExitTile == 31) {
-                otherExitPos.mUnk_08 -= 0x10000;
-                mPos.mUnk_04 = otherExitPos.mUnk_04;
-                mPos.mUnk_08 = otherExitPos.mUnk_08;
+                otherExitPos.mY -= 0x10000;
+                mPos.mX = otherExitPos.mX;
+                mPos.mY = otherExitPos.mY;
                 StartLargeOrbitTopLeft();
             } else {
-                otherExitPos.mUnk_08 -= 0x10000;
-                otherExitTile = GetTileValueAtFixedPos(otherExitPos.mUnk_04, otherExitPos.mUnk_08);
+                otherExitPos.mY -= 0x10000;
+                otherExitTile = GetTileValueAtFixedPos(otherExitPos.mX, otherExitPos.mY);
                 if (otherExitTile == 2) {
-                    otherExitPos.mUnk_08 -= 0x10000;
-                    mPos.mUnk_04 = otherExitPos.mUnk_04;
-                    mPos.mUnk_08 = otherExitPos.mUnk_08;
+                    otherExitPos.mY -= 0x10000;
+                    mPos.mX = otherExitPos.mX;
+                    mPos.mY = otherExitPos.mY;
                     StartDiagonalLower();
                 } else if (otherExitTile == 10) {
-                    otherExitPos.mUnk_08 -= 0x10000;
-                    mPos.mUnk_04 = otherExitPos.mUnk_04;
-                    mPos.mUnk_08 = otherExitPos.mUnk_08;
+                    otherExitPos.mY -= 0x10000;
+                    mPos.mX = otherExitPos.mX;
+                    mPos.mY = otherExitPos.mY;
                     StartShallowLowerTop();
                 } else if (otherExitTile == 15) {
-                    otherExitPos.mUnk_08 -= 0x10000;
-                    mPos.mUnk_04 = otherExitPos.mUnk_04;
-                    mPos.mUnk_08 = otherExitPos.mUnk_08;
+                    otherExitPos.mY -= 0x10000;
+                    mPos.mX = otherExitPos.mX;
+                    mPos.mY = otherExitPos.mY;
                     StartSteepLowerLeft();
                 } else if (otherExitTile == 18) {
-                    otherExitPos.mUnk_08 -= 0x10000;
-                    mPos.mUnk_04 = otherExitPos.mUnk_04;
-                    mPos.mUnk_08 = otherExitPos.mUnk_08;
+                    otherExitPos.mY -= 0x10000;
+                    mPos.mX = otherExitPos.mX;
+                    mPos.mY = otherExitPos.mY;
                     ReverseSpeed();
                     mAngle = 0x3fff;
                     mAngle = mAngle - (s16) (signedAngle - 0xc000);
                     StartSmallOrbitBottomLeft();
                 } else if (otherExitTile == 19) {
-                    otherExitPos.mUnk_08 -= 0x10000;
-                    mPos.mUnk_04 = otherExitPos.mUnk_04;
-                    mPos.mUnk_08 = otherExitPos.mUnk_08;
+                    otherExitPos.mY -= 0x10000;
+                    mPos.mX = otherExitPos.mX;
+                    mPos.mY = otherExitPos.mY;
                     mAngle = 0x8000;
                     mAngle = mAngle + (s16) (signedAngle - 0xc000);
                     StartSmallOrbitTopRight();
                 } else if (otherExitTile == 23) {
-                    otherExitPos.mUnk_08 -= 0x20000;
-                    mPos.mUnk_04 = otherExitPos.mUnk_04;
-                    mPos.mUnk_08 = otherExitPos.mUnk_08;
+                    otherExitPos.mY -= 0x20000;
+                    mPos.mX = otherExitPos.mX;
+                    mPos.mY = otherExitPos.mY;
                     ReverseSpeed();
                     mAngle = 0x3fff;
                     mAngle = mAngle - (s16) (signedAngle - 0xc000);
                     StartLargeOrbitBottomLeft();
                 } else if (otherExitTile == 27) {
-                    otherExitPos.mUnk_08 -= 0x20000;
-                    mPos.mUnk_04 = otherExitPos.mUnk_04;
-                    mPos.mUnk_08 = otherExitPos.mUnk_08;
+                    otherExitPos.mY -= 0x20000;
+                    mPos.mX = otherExitPos.mX;
+                    mPos.mY = otherExitPos.mY;
                     mAngle = 0x8000;
                     mAngle = mAngle + (s16) (signedAngle - 0xc000);
                     StartLargeOrbitTopRight();
                 } else {
-                    otherExitPos.mUnk_04 -= 0x10000;
-                    otherExitTile = GetTileValueAtFixedPos(otherExitPos.mUnk_04, otherExitPos.mUnk_08);
+                    otherExitPos.mX -= 0x10000;
+                    otherExitTile = GetTileValueAtFixedPos(otherExitPos.mX, otherExitPos.mY);
                     if (otherExitTile == 1) {
-                        otherExitPos.mUnk_04 += 0xffff;
-                        otherExitPos.mUnk_08 -= 0x10000;
-                        mPos.mUnk_04 = otherExitPos.mUnk_04;
-                        mPos.mUnk_08 = otherExitPos.mUnk_08;
+                        otherExitPos.mX += 0xffff;
+                        otherExitPos.mY -= 0x10000;
+                        mPos.mX = otherExitPos.mX;
+                        mPos.mY = otherExitPos.mY;
                         ReverseSpeed();
                         StartDiagonalRise();
                     } else if (otherExitTile == 4) {
-                        otherExitPos.mUnk_04 += 0x10000;
-                        otherExitPos.mUnk_08 -= 1;
-                        mPos.mUnk_04 = otherExitPos.mUnk_04;
-                        mPos.mUnk_08 = otherExitPos.mUnk_08;
+                        otherExitPos.mX += 0x10000;
+                        otherExitPos.mY -= 1;
+                        mPos.mX = otherExitPos.mX;
+                        mPos.mY = otherExitPos.mY;
                         ReverseSpeed();
                         func_ov010_020f1168();
                     } else if (otherExitTile == 6) {
-                        otherExitPos.mUnk_04 += 0x10000;
-                        otherExitPos.mUnk_08 -= 1;
-                        mPos.mUnk_04 = otherExitPos.mUnk_04;
-                        mPos.mUnk_08 = otherExitPos.mUnk_08;
+                        otherExitPos.mX += 0x10000;
+                        otherExitPos.mY -= 1;
+                        mPos.mX = otherExitPos.mX;
+                        mPos.mY = otherExitPos.mY;
                         ReverseSpeed();
                         func_ov010_020f10c0();
                     } else if (otherExitTile == 9) {
-                        otherExitPos.mUnk_04 += 0xffff;
-                        otherExitPos.mUnk_08 -= 0x10000;
-                        mPos.mUnk_04 = otherExitPos.mUnk_04;
-                        mPos.mUnk_08 = otherExitPos.mUnk_08;
+                        otherExitPos.mX += 0xffff;
+                        otherExitPos.mY -= 0x10000;
+                        mPos.mX = otherExitPos.mX;
+                        mPos.mY = otherExitPos.mY;
                         ReverseSpeed();
                         StartShallowRiseTop();
                     } else if (otherExitTile == 12) {
-                        otherExitPos.mUnk_04 += 0xffff;
-                        otherExitPos.mUnk_08 -= 0x10000;
-                        mPos.mUnk_04 = otherExitPos.mUnk_04;
-                        mPos.mUnk_08 = otherExitPos.mUnk_08;
+                        otherExitPos.mX += 0xffff;
+                        otherExitPos.mY -= 0x10000;
+                        mPos.mX = otherExitPos.mX;
+                        mPos.mY = otherExitPos.mY;
                         ReverseSpeed();
                         StartSteepRiseRight();
                     } else if (otherExitTile == 20) {
-                        otherExitPos.mUnk_08 -= 0x10000;
-                        mPos.mUnk_04 = otherExitPos.mUnk_04;
-                        mPos.mUnk_08 = otherExitPos.mUnk_08;
+                        otherExitPos.mY -= 0x10000;
+                        mPos.mX = otherExitPos.mX;
+                        mPos.mY = otherExitPos.mY;
                         ReverseSpeed();
                         mAngle = 0xffff;
                         mAngle = mAngle - (s16) (signedAngle - 0xc000);
                         StartSmallOrbitTopLeft();
                     } else if (otherExitTile == 28) {
-                        otherExitPos.mUnk_04 -= 0x10000;
-                        otherExitPos.mUnk_08 -= 0x20000;
-                        mPos.mUnk_04 = otherExitPos.mUnk_04;
-                        mPos.mUnk_08 = otherExitPos.mUnk_08;
+                        otherExitPos.mX -= 0x10000;
+                        otherExitPos.mY -= 0x20000;
+                        mPos.mX = otherExitPos.mX;
+                        mPos.mY = otherExitPos.mY;
                         ReverseSpeed();
                         mAngle = 0xffff;
                         mAngle = mAngle - (s16) (signedAngle - 0xc000);
                         StartLargeOrbitTopLeft();
                     } else {
-                        mPos.mUnk_04 = mOrbitTilePos.mUnk_04;
-                        mPos.mUnk_08 = mOrbitTilePos.mUnk_08;
-                        mPos.mUnk_04 += radius;
-                        mVelocity.mUnk_04 = mSpeed;
-                        mVelocity.mUnk_08 = 0;
+                        mPos.mX = mOrbitTilePos.mX;
+                        mPos.mY = mOrbitTilePos.mY;
+                        mPos.mX += radius;
+                        mVelocity.mX = mSpeed;
+                        mVelocity.mY = 0;
                         StartFall();
                     }
                 }

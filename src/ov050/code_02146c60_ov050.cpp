@@ -89,7 +89,7 @@ static inline Unk021483c4Fn func_ov050_02146c60_inline8() {
     return (Unk021483c4Fn) &UnkStruct_021483c4::func_ov050_02147618;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 const s16 data_ov050_02148298[2] = {0x3000, -0x3000};
 const s32 data_ov050_0214829c[2] = {0x1000, -0x1000};
@@ -100,11 +100,11 @@ const s32 data_ov050_021482a4[3] = {0x100, 0x200, 0x400};
 const u16 data_ov050_021482d4[4][2] = {{0x6000, 0x2000}, {0x6400, 0x1c00}, {0x6200, 0x1e00}, {0x5e00, 0x1c00}};
 const u16 data_ov050_021482e4[8] = {0x7000, 0x2000, 0x5400, 0x1c00, 0x5200, 0x1e00, 0x4e00, 0x1c00};
 const s32 data_ov050_021482f4[3][2] = {{0x2000, -0x2000}, {0x3000, -0x3000}, {0x4000, -0x4000}};
-const Unk020a47a0 data_ov050_0214830c = {0, 0, 0x4000, 0x4000, 4, 0, 0x93, -2, 0, func_ov000_02098c78};
+const ColliderParams data_ov050_0214830c = {0, 0, 0x4000, 0x4000, 4, 0, 0x93, -2, 0, func_ov000_02098c78};
 
 Unk0204c9a4W data_ov050_021483b0 = {{func_ov050_02148260, 0x88, 0x9a}, LoadPukupukuFiles};
 
-void UnkStruct_021483c4::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
+void UnkStruct_021483c4::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     s32 v1 = 0;
     if (GetBlueShellSlideKind(b) == 1) {
         return;
@@ -131,11 +131,11 @@ void UnkStruct_021483c4::ResolveContactWithPlayer(UnkStruct_020a4820 *a, Reactiv
 void UnkStruct_021483c4::ReactToStomp() {
     mFacing = mContactSide;
     mCollider.RemoveFromColliderList();
-    s16 v1 = mRotation.mUnk_06;
+    s16 v1 = mRotation.mAngleY;
     mTargetVelocity.y = -0x4000;
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, 0);
     StartDefeatedFlight(data_ov000_020c4ed4[mFacing], 0x3000, -0x300, 0);
-    mRotation.mUnk_06 = v1;
+    mRotation.mAngleY = v1;
 }
 
 void UnkStruct_021483c4::ReactToProjectile() {
@@ -152,7 +152,7 @@ void UnkStruct_021483c4::ReactToBlueShellSlide() {
 
 void UnkStruct_021483c4::ReactToGroundPoundDive() {
     SlotPlayer *v1 = GetObjectBySlot(mOwnerSlot);
-    UnkStruct_02039208 v2 = ComputeVectorSum(&mPos, &mCenterOffset);
+    Vector v2 = ComputeVectorSum(&mPos, &mCenterOffset);
     mCollider.RemoveFromColliderList();
     if (v1->mUnk_7b7 < 10) {
         v1->mUnk_7b7 = v1->mUnk_7b7 + 1;
@@ -164,9 +164,9 @@ void UnkStruct_021483c4::ReactToGroundPoundDive() {
     }
     AddScoreAtOffsetUnlessTwoSlots(v1->mUnk_7b7, 0, 0x18000, mOwnerSlot);
     {
-        UnkStruct_02039208 v3;
-        s32 v4 = mOwnContactPoint.mUnk_08;
-        s32 v5 = mOwnContactPoint.mUnk_04;
+        Vector v3;
+        s32 v4 = mOwnContactPoint.mY;
+        s32 v5 = mOwnContactPoint.mX;
         v3.x = v5;
         v3.y = v4;
         v3.z = 0x200000;
@@ -210,7 +210,7 @@ BOOL UnkStruct_021483c4::func_ov050_02147860(s32 a) {
             }
             mTargetVelocity.x = mVelocity.x;
         }
-        mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
+        mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         ApproachTargetVelocityX();
@@ -237,35 +237,35 @@ BOOL UnkStruct_021483c4::func_ov050_02147860(s32 a) {
             mFacing = (mVelocity.x & 0x80000000) >> 31;
             s32 v4 = mTargetVelocity.x;
             if (v4 > 0 && mVelocity.x > -0x200) {
-                mRotation.mUnk_06 = mRotation.mUnk_06 + data_ov050_021482b0[mUnk_4c0];
-                if (mRotation.mUnk_06 > data_ov000_020c4ec8[0]) {
-                    mRotation.mUnk_06 = data_ov000_020c4ec8[0];
+                mRotation.mAngleY = mRotation.mAngleY + data_ov050_021482b0[mUnk_4c0];
+                if (mRotation.mAngleY > data_ov000_020c4ec8[0]) {
+                    mRotation.mAngleY = data_ov000_020c4ec8[0];
                 }
             } else if (v4 < 0 && mVelocity.x < 0x200) {
-                mRotation.mUnk_06 = mRotation.mUnk_06 - data_ov050_021482b0[mUnk_4c0];
-                if (mRotation.mUnk_06 < data_ov000_020c4ec8[1]) {
-                    mRotation.mUnk_06 = data_ov000_020c4ec8[1];
+                mRotation.mAngleY = mRotation.mAngleY - data_ov050_021482b0[mUnk_4c0];
+                if (mRotation.mAngleY < data_ov000_020c4ec8[1]) {
+                    mRotation.mAngleY = data_ov000_020c4ec8[1];
                 }
             }
             s32 v5 = mVelocity.x;
             s32 v6 = v5 < 0 ? -v5 : v5;
             if (v6 > 0x600) {
                 s16 v7 = func_02043b6c(-mVelocity.y, v5 * data_ov000_020c4ec4[mFacing]);
-                mRotation.mUnk_04 = v7;
-                func_02043604(&mRotation.mUnk_04, v7, 0x40, 0x800);
+                mRotation.mAngleX = v7;
+                func_02043604(&mRotation.mAngleX, v7, 0x40, 0x800);
             }
             mPukupukuNsbmdAndNsbca.mUnk_90.func_0201feb8();
-            if (mRotation.mUnk_06 == data_ov000_020c4ec8[mFacing]) {
+            if (mRotation.mAngleY == data_ov000_020c4ec8[mFacing]) {
                 s32 v8 = 1;
                 if (mUnk_4c2 == 0) {
-                    UnkStruct_020391e8 v9;
-                    FindNearestSlotObject(&v9.mUnk_04, &v9.mUnk_08);
+                    PlaneVector v9;
+                    FindNearestSlotObject(&v9.mX, &v9.mY);
                     if (mFacing == 0) {
-                        if (v9.mUnk_04 >= 0x20 && v9.mUnk_04 < 0x80) {
+                        if (v9.mX >= 0x20 && v9.mX < 0x80) {
                             v8 = 1;
                         }
                     } else {
-                        if (v9.mUnk_04 <= -0x20 && v9.mUnk_04 > -0x80) {
+                        if (v9.mX <= -0x20 && v9.mX > -0x80) {
                             v8 = 1;
                         }
                     }
@@ -293,8 +293,8 @@ BOOL UnkStruct_021483c4::func_ov050_02147860(s32 a) {
             s32 v12 = v11 < 0 ? -v11 : v11;
             if (v12 > 0x600) {
                 s16 v13 = func_02043b6c(-mVelocity.y, v11 * data_ov000_020c4ec4[mFacing]);
-                mRotation.mUnk_04 = v13;
-                func_02043604(&mRotation.mUnk_04, v13, 0x40, 0x800);
+                mRotation.mAngleX = v13;
+                func_02043604(&mRotation.mAngleX, v13, 0x40, 0x800);
             }
             s32 v15 = 0;
             s32 v16 = 0x30000;
@@ -373,7 +373,7 @@ BOOL UnkStruct_021483c4::func_ov050_02147618(s32 a) {
         AdvancePositionByAngle();
         s32 v4 = data_ov000_020cae0c[gCurrentSlot];
         if (mPos.y + 0xc000 > v4) {
-            UnkStruct_02039208 v5(mPos.x, v4, mPos.z);
+            Vector v5(mPos.x, v4, mPos.z);
             func_020221fc(v5);
             StartSoundId(0x173, &mPos);
             func_ov054_021646e0(mPos.x, 1);
@@ -384,8 +384,8 @@ BOOL UnkStruct_021483c4::func_ov050_02147618(s32 a) {
             mVerticalTarget = 0x4e00;
         }
         s16 v6 = func_02043b6c(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]);
-        mRotation.mUnk_04 = v6;
-        func_02043604(&mRotation.mUnk_04, v6, 0x10, 0x1000);
+        mRotation.mAngleX = v6;
+        func_02043604(&mRotation.mAngleX, v6, 0x10, 0x1000);
         mPukupukuNsbmdAndNsbca.mUnk_90.func_0201feb8();
     }
     return 1;
@@ -396,20 +396,20 @@ BOOL UnkStruct_021483c4::func_ov050_0214729c(s32 a) {
     if (mCurrentFuncStep == 0) {
         u8 v1 = AdvanceRandomAndSetCaller() & 3;
         mUnk_4b0 = mVelocity.x;
-        mRotation.mUnk_06 = data_ov050_02148298[mFacing];
+        mRotation.mAngleY = data_ov050_02148298[mFacing];
         if (mUnk_4a4 == 1) {
             s32 v2 = data_ov050_021482d4[v1][0];
             mVelocity.y = v2;
             mVerticalTarget = -v2;
-            UnkStruct_020391e8 v3;
-            FindNearestSlotObject(&v3.mUnk_04, &v3.mUnk_08);
+            PlaneVector v3;
+            FindNearestSlotObject(&v3.mX, &v3.mY);
             u8 v4 = 0;
             if (mFacing == 0) {
-                if (v3.mUnk_04 >= -0x20 && v3.mUnk_04 <= 0x30) {
+                if (v3.mX >= -0x20 && v3.mX <= 0x30) {
                     v4 = 1;
                 }
             } else {
-                if (v3.mUnk_04 <= 0x20 && v3.mUnk_04 >= -0x30) {
+                if (v3.mX <= 0x20 && v3.mX >= -0x30) {
                     v4 = 1;
                 }
             }
@@ -438,10 +438,10 @@ BOOL UnkStruct_021483c4::func_ov050_0214729c(s32 a) {
         ApproachTargetVelocityY();
         s16 v5 = func_02043b6c(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]);
         if (mUnk_4a4 == 1) {
-            mRotation.mUnk_04 = v5;
-            func_02043604(&mRotation.mUnk_04, v5, 0x40, 0x1000);
+            mRotation.mAngleX = v5;
+            func_02043604(&mRotation.mAngleX, v5, 0x40, 0x1000);
         } else {
-            func_02043604(&mRotation.mUnk_04, v5, 12, 0x5000);
+            func_02043604(&mRotation.mAngleX, v5, 12, 0x5000);
         }
         if (mVelocity.y < 0) {
             if (mUnk_4c2 != 0) {
@@ -457,7 +457,7 @@ BOOL UnkStruct_021483c4::func_ov050_0214729c(s32 a) {
             }
             s32 v7 = data_ov000_020cae0c[gCurrentSlot];
             if (mPos.y + 0xc000 < v7) {
-                UnkStruct_02039208 v8(mPos.x, v7, mPos.z);
+                Vector v8(mPos.x, v7, mPos.z);
                 func_020221fc(v8);
                 StartSoundId(0x173, &mPos);
                 func_ov054_021646e0(mPos.x, 1);
@@ -476,15 +476,15 @@ BOOL UnkStruct_021483c4::func_ov050_02147078(s32 a) {
     if (mCurrentFuncStep == 0) {
         mUnk_4c6 = a;
         if (a != 2) {
-            s16 v1 = mRotation.mUnk_06;
+            s16 v1 = mRotation.mAngleY;
             ReactiveObject::ReactToEnemyContact();
-            mRotation.mUnk_06 = v1;
+            mRotation.mAngleY = v1;
             mBehaviorState = 0;
             mVelocity.y = mVelocity.y >> 1;
-            if (mRotation.mUnk_06 >= 0) {
-                mRotation.mUnk_06 = 0x4000;
+            if (mRotation.mAngleY >= 0) {
+                mRotation.mAngleY = 0x4000;
             } else {
-                mRotation.mUnk_06 = -0x4000;
+                mRotation.mAngleY = -0x4000;
             }
             mVelocity.x = 0;
             mCollider.RemoveFromColliderList();
@@ -504,28 +504,28 @@ BOOL UnkStruct_021483c4::func_ov050_02147078(s32 a) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mUnk_4c6 != 0) {
-            mRotation.mUnk_04 = mRotation.mUnk_04 + 0x1000;
+            mRotation.mAngleX = mRotation.mAngleX + 0x1000;
         } else {
-            if (*(u16 *) &mRotation.mUnk_08 != 0x8000) {
-                mRotation.mUnk_08 = mRotation.mUnk_08 + 0x1000;
+            if (*(u16 *) &mRotation.mAngleZ != 0x8000) {
+                mRotation.mAngleZ = mRotation.mAngleZ + 0x1000;
             }
-            if (mRotation.mUnk_04 != 0) {
-                if (mRotation.mUnk_04 < 0) {
-                    mRotation.mUnk_04 = mRotation.mUnk_04 + 0x1000;
-                    if (mRotation.mUnk_04 >= 0) {
-                        mRotation.mUnk_04 = 0;
+            if (mRotation.mAngleX != 0) {
+                if (mRotation.mAngleX < 0) {
+                    mRotation.mAngleX = mRotation.mAngleX + 0x1000;
+                    if (mRotation.mAngleX >= 0) {
+                        mRotation.mAngleX = 0;
                     }
                 } else {
-                    mRotation.mUnk_04 = mRotation.mUnk_04 - 0x1000;
-                    if (mRotation.mUnk_04 <= 0) {
-                        mRotation.mUnk_04 = 0;
+                    mRotation.mAngleX = mRotation.mAngleX - 0x1000;
+                    if (mRotation.mAngleX <= 0) {
+                        mRotation.mAngleX = 0;
                     }
                 }
             }
         }
         s32 v3 = data_ov000_020cae0c[gCurrentSlot];
         if (mPos.y + 0x8000 < v3 && mUnk_4c2 == 0) {
-            UnkStruct_02039208 v4(mPos.x, v3, mPos.z);
+            Vector v4(mPos.x, v3, mPos.z);
             func_020221fc(v4);
             StartSoundId(0x173, &mPos);
             func_ov054_021646e0(mPos.x, 1);
@@ -573,7 +573,7 @@ s32 UnkStruct_021483c4::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     mFacing = func_ov000_0209acd4(this, &mPos);
-    mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
     mCenterOffset.x = 0;
     mCenterOffset.y = 0;
     mCenterOffset.z = 0;
@@ -599,11 +599,11 @@ s32 UnkStruct_021483c4::TryInitOnCreate() {
 }
 
 s32 UnkStruct_021483c4::DrawObject() {
-    UnkStruct_02039208 v1 = mPos;
-    UnkStruct_020391f8 v2 = mRotation;
+    Vector v1 = mPos;
+    Rotation v2 = mRotation;
     func_ov000_020a04c0(&v1, &v2, 1);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    ConcatRotationsYXZ(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
     RefreshDrawScale();
     mPukupukuNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
     mPukupukuNsbmdAndNsbca.DrawWithScale(&mDrawScale);

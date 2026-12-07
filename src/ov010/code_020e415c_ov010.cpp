@@ -17,7 +17,7 @@ static inline s32 func_ov010_020e51c8_inline(s32 slot) {
     return gViewLeft[slot];
 }
 
-static inline Vec3 *func_ov010_020e5920_inline(UnkStruct_02039208 *vector) {
+static inline Vec3 *func_ov010_020e5920_inline(Vector *vector) {
     return vector;
 }
 
@@ -25,7 +25,7 @@ static inline BOOL func_ov010_020e481c_inline(SlotPlayer *slotObject) {
     return slotObject->mPower == 3;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 s16 gThrottledPartsLive;
 TransientPool *gTransientPool;
@@ -81,7 +81,7 @@ BOOL TransientPool::func_ov010_020e6834() {
     return 1;
 }
 
-BOOL TransientPool::AddTransient(s32 kind, UnkStruct_02039208 *pos, u32 c, s16 direction, s8 slotIndex, u32 initValue) {
+BOOL TransientPool::AddTransient(s32 kind, Vector *pos, u32 c, s16 direction, s8 slotIndex, u32 initValue) {
     s8 i;
     Transient *transient = mTransients;
     if (mActiveCount >= 32) {
@@ -142,11 +142,11 @@ BOOL func_ov010_020e65b4(void) {
     return gTransientPool->func_ov010_020e6834();
 }
 
-BOOL AddTransientForSlotToPool(s8 kind, UnkStruct_02039208 *pos, s8 slotIndex) {
+BOOL AddTransientForSlotToPool(s8 kind, Vector *pos, s8 slotIndex) {
     return gTransientPool->AddTransient(kind, pos, 0, 0, slotIndex, 0);
 }
 
-void AddTransientToPool(u32 kind, UnkStruct_02039208 *pos, u32 c, s16 direction, s8 slotIndex, u32 initValue) {
+void AddTransientToPool(u32 kind, Vector *pos, u32 c, s16 direction, s8 slotIndex, u32 initValue) {
     gTransientPool->AddTransient(kind, pos, c, direction, slotIndex, initValue);
 }
 
@@ -487,7 +487,7 @@ Transient::~Transient() {}
 
 TransientPart::~TransientPart() {}
 
-BOOL Transient::SetupAtPosition(s32 kind, UnkStruct_02039208 *pos, u32 c, s16 direction, s8 slotIndex, u32 initValue) {
+BOOL Transient::SetupAtPosition(s32 kind, Vector *pos, u32 c, s16 direction, s8 slotIndex, u32 initValue) {
     static TransientKindFuncs kindFuncs[25] = {
         {func_ov010_02126814_inline(), func_ov010_021269b4_inline(), func_ov010_02126854_inline()},
         {func_ov010_021269d4_inline(), func_ov010_021267c4_inline(), func_ov010_021267bc_inline()},
@@ -567,7 +567,7 @@ void Transient::UpdatePos() {
     VEC_Add(func_ov010_020e5920_inline(&mPos), &mVelocity, func_ov010_020e5920_inline(&mPos));
 }
 
-void Transient::AddOffsetToPos(UnkStruct_02039208 *offset) {
+void Transient::AddOffsetToPos(Vector *offset) {
     VEC_Add(func_ov010_020e5920_inline(&mPos), (Vec3 *) &offset->x, func_ov010_020e5920_inline(&mPos));
 }
 
@@ -624,9 +624,9 @@ void Transient::AdvanceUntilTimerOrChange() {
 void Transient::func_ov010_020e57c0() {}
 
 void Transient::DrawByInitValue() {
-    UnkStruct_020391e8 scale;
-    scale.mUnk_04 = mScale.x;
-    scale.mUnk_08 = mScale.y;
+    PlaneVector scale;
+    scale.mX = mScale.x;
+    scale.mY = mScale.y;
     AddMainOamEntriesScrolled(data_ov011_0212ee74[mInitValue], mPos.x, mPos.y + 0x8000, 0, (u8) mDrawParam, 3, &scale,
                               0, 0, 0);
 }
@@ -771,8 +771,8 @@ void Transient::AdvanceToCountPosition() {
         func_020202f0(mSlotIndex, newCount);
     } else if (mCurrentFuncStep != -1) {
         s32 count = func_020202e0(mSlotIndex);
-        UnkStruct_02039208 relativePosition;
-        UnkStruct_02039208 destination;
+        Vector relativePosition;
+        Vector destination;
         s32 currentSlot = gCurrentSlot;
         s32 viewLeft = func_ov010_020e51c8_inline(currentSlot);
         s32 viewVerticalOffset = gViewTop[currentSlot];
@@ -861,11 +861,11 @@ void Transient::SetupEntryTable() {
 
 void Transient::DrawEntryTable() {
     s16 zeroRecord[2];
-    UnkStruct_020391e8 scale;
+    PlaneVector scale;
     zeroRecord[0] = 0;
     zeroRecord[1] = 0;
-    scale.mUnk_04 = 0x1000;
-    scale.mUnk_08 = 0x1000;
+    scale.mX = 0x1000;
+    scale.mY = 0x1000;
     mEntryTable.func_0200b3f4(mPos.x, mPos.y + 0x4000, mInitValue, 0, 3, &scale, 0, zeroRecord, 0);
 }
 
@@ -919,7 +919,7 @@ void Transient::SetupFirstParts() {
     u32 rowIndex;
     rowIndex = random * 3 >> 15;
     yRow = gFirstPartVelocityYRows[rowIndex];
-    UnkStruct_02039208 partPos(mPos);
+    Vector partPos(mPos);
     partPos.x = partPos.x - 0xc000;
     s32 i = 0;
     for (; i < 4; i++) {
@@ -959,13 +959,13 @@ void Transient::SetupFirstParts() {
 void Transient::DrawFirstParts() {
     u8 drawParams[3] = {0, 2, 0xff};
     u8 drawParam = drawParams[mInitValue & 3];
-    UnkStruct_020391e8 scale;
+    PlaneVector scale;
     if ((mInitValue & 0x100) != 0) {
-        scale.mUnk_04 = 0x800;
-        scale.mUnk_08 = 0x800;
+        scale.mX = 0x800;
+        scale.mY = 0x800;
     } else {
-        scale.mUnk_04 = 0x1000;
-        scale.mUnk_08 = 0x1000;
+        scale.mX = 0x1000;
+        scale.mY = 0x1000;
     }
     s32 i = 0;
     for (; i < 4; i++) {
@@ -1075,8 +1075,8 @@ void Transient::DrawThrottledParts() {
     if (variant >= 8) {
         variant = 0;
     }
-    UnkStruct_02039208 partPos;
-    UnkStruct_020391f8 rotation(mRotation);
+    Vector partPos;
+    Rotation rotation(mRotation);
     TransientPart *part = mSecondParts;
     for (i = 0; i < mUnk_90; i++) {
         partPos = part->mPos;
@@ -1110,14 +1110,14 @@ void Transient::AdvanceThrottledParts() {
             mVelocity.y = part->mVelocity.y;
             mVelocity.z = part->mVelocity.z;
             UpdateVelocityY();
-            UnkStruct_02039208 scaledVelocity(mVelocity);
+            Vector scaledVelocity(mVelocity);
             if ((mInitValue & 0x10) != 0) {
                 scaledVelocity.x = scaledVelocity.x >> 8;
                 scaledVelocity.y = scaledVelocity.y >> 8;
                 scaledVelocity.z = scaledVelocity.z >> 8;
             }
             {
-                UnkStruct_02039208 offset(scaledVelocity.x, scaledVelocity.y, scaledVelocity.z);
+                Vector offset(scaledVelocity.x, scaledVelocity.y, scaledVelocity.z);
                 AddOffsetToPos(&offset);
             }
             part->mVelocity.x = mVelocity.x;
@@ -1182,10 +1182,10 @@ void Transient::SetupScatteredParts() {
 }
 
 void Transient::DrawScatteredParts() {
-    UnkStruct_02039208 partPos;
+    Vector partPos;
     s32 i = 0;
     TransientPart *part = mSecondParts;
-    UnkStruct_020391f8 rotation = mRotation;
+    Rotation rotation = mRotation;
     u8 variant = mInitValue & 1;
     for (; i < 4; i++) {
         partPos.x = part->mPos.x;

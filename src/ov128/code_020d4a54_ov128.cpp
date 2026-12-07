@@ -252,11 +252,11 @@ s32 UnkStruct_020d4a54::AdvanceOnExecute() {
 void SetupGlobalLights(void) {
     NNS_G3dGlbLightColor(0, 0x7fff);
     NNS_G3dGlbLightColor(1, 0x7fff);
-    UnkStruct_02039208 a(0, 0, -4088);
+    Vector a(0, 0, -4088);
     a.RotateYZ(8192);
     a.RotateXZ(0);
     NNS_G3dGlbLightVector(0, a.x, a.y, a.z);
-    UnkStruct_02039208 b(0, 0, -4088);
+    Vector b(0, 0, -4088);
     b.RotateYZ(8192);
     b.RotateXZ(0);
     NNS_G3dGlbLightVector(1, b.x, b.y, b.z);
@@ -369,16 +369,16 @@ void UnkStruct_020d4b9c::RemoveFromActiveList() {
 }
 
 void UnkStruct_020d4b9c::InitAtPosition(s32 popupX, s32 popupY, s32 number) {
-    mPos.mUnk_04 = popupX;
-    mPos.mUnk_08 = popupY;
-    mSpeedPerCall.mUnk_04 = 0;
-    mSpeedPerCall.mUnk_08 = 16384;
-    mTargetPos.mUnk_04 = popupX;
-    mTargetPos.mUnk_08 = popupY - 262144;
-    if (mTargetPos.mUnk_08 < 32768 && mTargetPos.mUnk_08 > -(GetScreenGap() << 12)) {
-        mTargetPos.mUnk_08 = 32768;
-    } else if (mTargetPos.mUnk_08 < -753664 - (GetScreenGap() << 12)) {
-        mTargetPos.mUnk_08 = -753664 - (GetScreenGap() << 12);
+    mPos.mX = popupX;
+    mPos.mY = popupY;
+    mSpeedPerCall.mX = 0;
+    mSpeedPerCall.mY = 16384;
+    mTargetPos.mX = popupX;
+    mTargetPos.mY = popupY - 262144;
+    if (mTargetPos.mY < 32768 && mTargetPos.mY > -(GetScreenGap() << 12)) {
+        mTargetPos.mY = 32768;
+    } else if (mTargetPos.mY < -753664 - (GetScreenGap() << 12)) {
+        mTargetPos.mY = -753664 - (GetScreenGap() << 12);
     }
     mTimer = 128;
     mIsActive = 1;
@@ -394,8 +394,8 @@ void UnkStruct_020d4b9c::UpdatePopup() {
         RemoveFromActiveList();
         mIsActive = 0;
     }
-    ApproachTargetValue(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
-    ApproachTargetValue(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
+    ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX);
+    ApproachTargetValue(&mPos.mY, mTargetPos.mY, mSpeedPerCall.mY);
     mSpeedPerCall.MultiplyInPlace(3840);
 }
 
@@ -403,7 +403,7 @@ void UnkStruct_020d4b9c::DrawPopup() {
     if (mIsActive == 0) {
         return;
     }
-    DrawNumberUncapped(mPos.mUnk_04 >> 12, mPos.mUnk_08 >> 12, mNumber, -1, -1, 0, data_ov128_02105edc);
+    DrawNumberUncapped(mPos.mX >> 12, mPos.mY >> 12, mNumber, -1, -1, 0, data_ov128_02105edc);
 }
 
 UnkStruct_020d4b9c::~UnkStruct_020d4b9c() {}

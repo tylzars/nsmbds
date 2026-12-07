@@ -243,12 +243,12 @@ s32 UnkStruct_020def04::DrawObject() {
                 mUnk_0e68.mUnk_33 = 0;
                 mUnk_0e68.mUnk_2f = isNotDragged;
                 mUnk_0e68.mUnk_2c = mPieces[i].mAngle + 0x8000;
-                mUnk_0e68.func_ov130_021257a8(mPieces[i].mPos.mUnk_04 >> 12, mPieces[i].mPos.mUnk_08 >> 12);
+                mUnk_0e68.func_ov130_021257a8(mPieces[i].mPos.mX >> 12, mPieces[i].mPos.mY >> 12);
             } else {
                 mUnk_0ea0.mUnk_33 = 0;
                 mUnk_0ea0.mUnk_2f = isNotDragged;
                 mUnk_0ea0.mUnk_2c = mPieces[i].mAngle + 0x8000;
-                mUnk_0ea0.func_ov130_021257a8(mPieces[i].mPos.mUnk_04 >> 12, mPieces[i].mPos.mUnk_08 >> 12);
+                mUnk_0ea0.func_ov130_021257a8(mPieces[i].mPos.mX >> 12, mPieces[i].mPos.mY >> 12);
             }
         }
     }
@@ -277,12 +277,12 @@ void UnkStruct_020def04::ResetForStartCode(s32 restartArg) {
     mUnk_0e68.func_ov130_02125760(3);
     mUnk_241c = -1;
     {
-        UnkStruct_020391e8 zeroPos(0, 0);
-        mUnk_23e0.mUnk_04 = zeroPos.mUnk_04;
-        mUnk_23e0.mUnk_08 = zeroPos.mUnk_08;
+        PlaneVector zeroPos(0, 0);
+        mUnk_23e0.mX = zeroPos.mX;
+        mUnk_23e0.mY = zeroPos.mY;
     }
-    mUnk_23ec.mUnk_04 = mUnk_23e0.mUnk_04;
-    mUnk_23ec.mUnk_08 = mUnk_23e0.mUnk_08;
+    mUnk_23ec.mX = mUnk_23e0.mX;
+    mUnk_23ec.mY = mUnk_23e0.mY;
     SetScreenGap(32);
     for (s32 i = 0; i < 21; i++) {
         mPieces[i].mIsActive = 0;
@@ -290,12 +290,12 @@ void UnkStruct_020def04::ResetForStartCode(s32 restartArg) {
         mPieces[i].mIsReleased = 0;
         mPieces[i].mIsTaken = 0;
         mPieces[i].mUnk_04 = -1;
-        mPieces[i].mPos.mUnk_04 = 0;
-        mPieces[i].mPos.mUnk_08 = 0;
-        mPieces[i].mUnk_20.mUnk_04 = 0;
-        mPieces[i].mUnk_20.mUnk_08 = 0;
-        mPieces[i].mVelocity.mUnk_04 = 0;
-        mPieces[i].mVelocity.mUnk_08 = 0;
+        mPieces[i].mPos.mX = 0;
+        mPieces[i].mPos.mY = 0;
+        mPieces[i].mUnk_20.mX = 0;
+        mPieces[i].mUnk_20.mY = 0;
+        mPieces[i].mVelocity.mX = 0;
+        mPieces[i].mVelocity.mY = 0;
     }
     mPiecesRemaining = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 9 >> 15) + 12;
     u16 randomValue = AdvanceRandomAndSetCaller() >> 16 & 0x7fff;
@@ -303,11 +303,11 @@ void UnkStruct_020def04::ResetForStartCode(s32 restartArg) {
     s32 i;
     for (i = 0; i < mPiecesRemaining; i++) {
         mPieces[i].mAngle = ringStartAngle + (i * 65536) / mPiecesRemaining;
-        mPieces[i].mPos.mUnk_04 = 0;
-        mPieces[i].mPos.mUnk_08 = 196608;
+        mPieces[i].mPos.mX = 0;
+        mPieces[i].mPos.mY = 196608;
         mPieces[i].mPos.Rotate((s16) mPieces[i].mAngle);
-        mPieces[i].mPos.mUnk_04 += 524288;
-        mPieces[i].mPos.mUnk_08 += 393216;
+        mPieces[i].mPos.mX += 524288;
+        mPieces[i].mPos.mY += 393216;
         mPieces[i].mIsActive = 1;
     }
     for (s32 j = 0; j < mPiecesRemaining; j++) {
@@ -316,12 +316,12 @@ void UnkStruct_020def04::ResetForStartCode(s32 restartArg) {
             u16 savedAngle = mPieces[j].mAngle;
             mPieces[j].mAngle = mPieces[swapIndex].mAngle;
             mPieces[swapIndex].mAngle = savedAngle;
-            s32 savedPosHorizontal = mPieces[j].mPos.mUnk_04;
-            s32 savedPosVertical = mPieces[j].mPos.mUnk_08;
-            mPieces[j].mPos.mUnk_04 = mPieces[swapIndex].mPos.mUnk_04;
-            mPieces[j].mPos.mUnk_08 = mPieces[swapIndex].mPos.mUnk_08;
-            mPieces[swapIndex].mPos.mUnk_04 = savedPosHorizontal;
-            mPieces[swapIndex].mPos.mUnk_08 = savedPosVertical;
+            s32 savedPosHorizontal = mPieces[j].mPos.mX;
+            s32 savedPosVertical = mPieces[j].mPos.mY;
+            mPieces[j].mPos.mX = mPieces[swapIndex].mPos.mX;
+            mPieces[j].mPos.mY = mPieces[swapIndex].mPos.mY;
+            mPieces[swapIndex].mPos.mX = savedPosHorizontal;
+            mPieces[swapIndex].mPos.mY = savedPosVertical;
         }
     }
     mCurrentPlayer = -1;
@@ -365,13 +365,13 @@ void UnkStruct_020def04::AdvanceFallingPieces() {
         if (i == mDraggedPieceIndex) {
             continue;
         }
-        mPieces[i].mVelocity.mUnk_08 += 256;
-        if (mPieces[i].mVelocity.mUnk_08 >= 16384) {
-            mPieces[i].mVelocity.mUnk_08 = 16384;
+        mPieces[i].mVelocity.mY += 256;
+        if (mPieces[i].mVelocity.mY >= 16384) {
+            mPieces[i].mVelocity.mY = 16384;
         }
-        mPieces[i].mPos.mUnk_04 += mPieces[i].mVelocity.mUnk_04;
-        mPieces[i].mPos.mUnk_08 += mPieces[i].mVelocity.mUnk_08;
-        if (mPieces[i].mPos.mUnk_08 >= 0x100000) {
+        mPieces[i].mPos.mX += mPieces[i].mVelocity.mX;
+        mPieces[i].mPos.mY += mPieces[i].mVelocity.mY;
+        if (mPieces[i].mPos.mY >= 0x100000) {
             mPieces[i].mIsActive = 0;
         } else {
             mAreAllPiecesGone = 0;
@@ -411,13 +411,13 @@ BOOL UnkStruct_020def04::IsTouchPressedInNextPlayerBox() {
         return 0;
     }
     s32 regionCode = data_0203bcd4;
-    UnkStruct_020391e8 touchPos(data_0208b4c8[playerIndex].mX, data_0208b4c8[playerIndex].mY);
+    PlaneVector touchPos(data_0208b4c8[playerIndex].mX, data_0208b4c8[playerIndex].mY);
     if (regionCode == 74) {
-        if (touchPos.mUnk_04 >= 0 && touchPos.mUnk_04 <= 48 && touchPos.mUnk_08 >= 80 && touchPos.mUnk_08 <= 111) {
+        if (touchPos.mX >= 0 && touchPos.mX <= 48 && touchPos.mY >= 80 && touchPos.mY <= 111) {
             return 1;
         }
     } else {
-        if (touchPos.mUnk_04 >= 0 && touchPos.mUnk_04 <= 70 && touchPos.mUnk_08 >= 144 && touchPos.mUnk_08 <= 176) {
+        if (touchPos.mX >= 0 && touchPos.mX <= 70 && touchPos.mY >= 144 && touchPos.mY <= 176) {
             return 1;
         }
     }
@@ -467,14 +467,14 @@ void UnkStruct_020def04::AdvanceDraggingAndTakePieces() {
         AdvanceFallingPieces();
         return;
     }
-    mUnk_23ec.mUnk_04 = mUnk_23e0.mUnk_04;
-    mUnk_23ec.mUnk_08 = mUnk_23e0.mUnk_08;
+    mUnk_23ec.mX = mUnk_23e0.mX;
+    mUnk_23ec.mY = mUnk_23e0.mY;
     s32 touchPlayer = mCurrentPlayer;
     if (data_0208b4c8[touchPlayer].mDown != 0) {
         touchPixelTop = data_0208b4c8[touchPlayer].mY;
         touchPixelTop = (u16) touchPixelTop;
-        mUnk_23e0.mUnk_04 = data_0208b4c8[touchPlayer].mX << 12;
-        mUnk_23e0.mUnk_08 = touchPixelTop << 12;
+        mUnk_23e0.mX = data_0208b4c8[touchPlayer].mX << 12;
+        mUnk_23e0.mY = touchPixelTop << 12;
     }
     s32 draggedIndex = mDraggedPieceIndex;
     if (draggedIndex < 0) {
@@ -493,18 +493,17 @@ void UnkStruct_020def04::AdvanceDraggingAndTakePieces() {
                     if (mPieces[i].mIsActive != 0 && mPieces[i].mIsDragged != 1 && mPieces[i].mIsReleased != 1) {
                         BOOL isNearPiece;
                         {
-                            UnkStruct_020391e8 offsetToPiece =
-                                ComputePairDifference((&mPieces[i].mPos), &mUnk_23e0.mUnk_04);
+                            PlaneVector offsetToPiece = ComputePairDifference((&mPieces[i].mPos), &mUnk_23e0.mX);
                             isNearPiece = offsetToPiece.ComputeLength() < 0x18000;
                         }
                         if (isNearPiece) {
                             func_ov130_021232a8(239);
                             mPieces[i].mIsDragged = 1;
-                            mPieces[i].mVelocity.mUnk_04 = 0;
-                            mPieces[i].mVelocity.mUnk_08 = 0;
+                            mPieces[i].mVelocity.mX = 0;
+                            mPieces[i].mVelocity.mY = 0;
                             mDraggedPieceIndex = i;
-                            mPieces[i].mUnk_20.mUnk_04 = mUnk_23e0.mUnk_04;
-                            mPieces[i].mUnk_20.mUnk_08 = mUnk_23e0.mUnk_08;
+                            mPieces[i].mUnk_20.mX = mUnk_23e0.mX;
+                            mPieces[i].mUnk_20.mY = mUnk_23e0.mY;
                             ReplaceShownKind(-1);
                             mCenterImageIndex = 2;
                             mUnk_0e68.func_ov130_02125750();
@@ -520,17 +519,16 @@ void UnkStruct_020def04::AdvanceDraggingAndTakePieces() {
                             mCurrentPlayer == mPieces[i].mUnk_04) {
                             BOOL isNearOwnPiece;
                             {
-                                UnkStruct_020391e8 offsetToOwnPiece =
-                                    ComputePairDifference((&mPieces[i].mPos), &mUnk_23e0.mUnk_04);
+                                PlaneVector offsetToOwnPiece = ComputePairDifference((&mPieces[i].mPos), &mUnk_23e0.mX);
                                 isNearOwnPiece = offsetToOwnPiece.ComputeLength() < 0x18000;
                             }
                             if (isNearOwnPiece) {
                                 mPieces[i].mIsDragged = 1;
-                                mPieces[i].mVelocity.mUnk_04 = 0;
-                                mPieces[i].mVelocity.mUnk_08 = 0;
+                                mPieces[i].mVelocity.mX = 0;
+                                mPieces[i].mVelocity.mY = 0;
                                 mDraggedPieceIndex = i;
-                                mPieces[i].mUnk_20.mUnk_04 = mUnk_23e0.mUnk_04;
-                                mPieces[i].mUnk_20.mUnk_08 = mUnk_23e0.mUnk_08;
+                                mPieces[i].mUnk_20.mX = mUnk_23e0.mX;
+                                mPieces[i].mUnk_20.mY = mUnk_23e0.mY;
                                 break;
                             }
                         }
@@ -541,10 +539,10 @@ void UnkStruct_020def04::AdvanceDraggingAndTakePieces() {
     } else {
         BOOL isNewlyTaken = 0;
         if (data_0208b4c8[mCurrentPlayer].mDown != 0) {
-            UnkStruct_020391e8 dragDelta = ComputePairDifference((&mUnk_23e0), &mUnk_23ec.mUnk_04);
-            UnkStruct_020391e8 *draggedPos = &mPieces[mDraggedPieceIndex].mPos;
-            draggedPos->mUnk_04 += dragDelta.mUnk_04;
-            draggedPos->mUnk_08 += dragDelta.mUnk_08;
+            PlaneVector dragDelta = ComputePairDifference((&mUnk_23e0), &mUnk_23ec.mX);
+            PlaneVector *draggedPos = &mPieces[mDraggedPieceIndex].mPos;
+            draggedPos->mX += dragDelta.mX;
+            draggedPos->mY += dragDelta.mY;
         } else {
             if (mPieces[draggedIndex].mIsReleased == 0) {
                 mPieces[draggedIndex].mIsReleased = 1;

@@ -202,8 +202,8 @@ void CharacterModel::SetRenderUserData(void *userData) {
     }
 }
 
-void CharacterModel::Draw(MtxFx43 *matrix, UnkStruct_02039208 *scale, u32 paletteRow, BOOL d, u32 diffuseColor,
-                          u32 ambientColor, BOOL g) {
+void CharacterModel::Draw(MtxFx43 *matrix, Vector *scale, u32 paletteRow, BOOL d, u32 diffuseColor, u32 ambientColor,
+                          BOOL g) {
     NNSG3dResMatData *m;
     NNSG3dResMatData *m0;
     NNSG3dResMatData *m2;

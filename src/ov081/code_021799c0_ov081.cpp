@@ -24,12 +24,12 @@
 #include "code_02044cc8.h"
 #include "code_02059220.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk0204c9a4W data_ov081_0217b708 = {{func_ov081_0217a704, 0x64, 0xe4}, LoadPakkunFilesAndBubbleNsbmd};
 const Unk0216c014 data_ov081_0217b638 = {0, 0, 0};
 const Vec3 gPakkunNodeOffset = {0, 0x7000, 0};
-const Unk020a47a0 data_ov081_0217b650 = {0, 0x8000, 0x4000, 0x8000, 5, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
+const ColliderParams data_ov081_0217b650 = {0, 0x8000, 0x4000, 0x8000, 5, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
 
 Process *func_ov081_0217a764(void) {
     return new UnkStruct_0217b728;
@@ -91,18 +91,18 @@ BOOL UnkStruct_0217b728::func_ov081_0217a34c(s32 a) {
         mUnk_3f4.StartAnimation(0, 0x40000000, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
-        UnkStruct_020391e8 v2;
-        FindNearestSlotObject(&v2.mUnk_04, &v2.mUnk_08);
+        PlaneVector v2;
+        FindNearestSlotObject(&v2.mX, &v2.mY);
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (RefreshSurfaceVelocity() != 0) {
-            UnkStruct_02039208 v4(0, 0, 0);
+            Vector v4(0, 0, 0);
             mVelocity.y = v4.y;
         }
-        if (v2.mUnk_08 < 0) {
-            v2.mUnk_08 = -v2.mUnk_08;
+        if (v2.mY < 0) {
+            v2.mY = -v2.mY;
         }
-        func_02043604(&mRotation.mUnk_06, func_02043b6c(v2.mUnk_04, v2.mUnk_08), 0x10, 0x200);
+        func_02043604(&mRotation.mAngleY, func_02043b6c(v2.mX, v2.mY), 0x10, 0x200);
         if (mUnk_3f4.mUnk_90.func_0201fe34() != 0) {
             mUnk_3f4.mUnk_90.mUnk_04 = 0;
         }
@@ -211,12 +211,12 @@ BOOL UnkStruct_0217b728::AdvanceNormalState() {
 }
 
 s32 UnkStruct_0217b728::DrawObject() {
-    UnkStruct_02039208 v1 = mPos;
-    UnkStruct_020391f8 v2 = mRotation;
+    Vector v1 = mPos;
+    Rotation v2 = mRotation;
     func_ov000_020a04c0(&v1, &v2, 1);
     RefreshDrawScale();
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    ConcatRotationsYXZ(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
     mUnk_3f4.mUnk_60 = data_0208b6e8;
     if (mUnk_5fc != 0) {
         mUnk_3f4.mRenderObject.mFlag = mUnk_3f4.mRenderObject.mFlag | 4;
@@ -305,8 +305,8 @@ void UnkStruct_0217b728::ReactToBlueShellSlide() {
 }
 
 void ReactiveObject::func_ov081_02179b68(u8 b) {
-    UnkStruct_02039208 *v3 = &mPos;
-    UnkStruct_02039208 v1 = *v3;
+    Vector *v3 = &mPos;
+    Vector v1 = *v3;
     v1.x = v1.x - 0x8000;
     u32 v2;
     if (mKindNumber == 99 || mKindNumber == 101) {
@@ -318,11 +318,11 @@ void ReactiveObject::func_ov081_02179b68(u8 b) {
 }
 
 BOOL UnkStruct_0217b728::IsOutsideView() {
-    Unk0200ace4 v1;
-    v1.mUnk_00 = mBoundsOffset.mUnk_04 << 12;
-    v1.mUnk_04 = mBoundsOffset.mUnk_08 << 12;
-    v1.mUnk_08 = mViewBoundsSize.mUnk_04 << 11;
-    v1.mUnk_0c = mViewBoundsSize.mUnk_08 << 11;
+    BoundsRect v1;
+    v1.mUnk_00 = mBoundsOffset.mX << 12;
+    v1.mUnk_04 = mBoundsOffset.mY << 12;
+    v1.mUnk_08 = mViewBoundsSize.mX << 11;
+    v1.mUnk_0c = mViewBoundsSize.mY << 11;
     mUnk_5fc = 0;
     if (func_0200ae9c(&mPos, &v1, gCurrentSlot) != 0) {
         mUnk_5fc = 1;

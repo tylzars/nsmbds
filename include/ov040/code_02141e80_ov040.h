@@ -25,7 +25,7 @@ public:
     BOOL func_ov040_02142620();
     void func_ov040_02142b2c();
     void func_ov040_02142bd0(u32 a);
-    void func_ov040_02142cb0(u32 a, UnkStruct_02039208 *b, BOOL c);
+    void func_ov040_02142cb0(u32 a, Vector *b, BOOL c);
     void func_ov040_02142e28(u32 a, BOOL b);
     void func_ov040_02142f14();
     BOOL func_ov040_02142f74();
@@ -43,7 +43,7 @@ public:
     /* 4e0 */ s32 mUnk_4e0;
     /* 4e4 */ u8 pad_4e4[0x10];
     /* 4f4 */ Unk02146734Fn *mCurrentFuncEntry;
-    /* 4f8 */ UnkStruct_02039208 mUnk_4f8;
+    /* 4f8 */ Vector mUnk_4f8;
     /* 508 */ u8 pad_508[0xc];
     /* 514 */ s32 mUnk_514;
     /* 518 */ s32 mUnk_518;

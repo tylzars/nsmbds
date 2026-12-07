@@ -19,7 +19,7 @@ inline void *KindModel::operator new(unsigned long a) {
     return func_0204c0d0(a);
 }
 
-static inline Vec3 *func_ov010_020e6f0c_inline(UnkStruct_02039208 *p) {
+static inline Vec3 *func_ov010_020e6f0c_inline(Vector *p) {
     return p;
 }
 
@@ -27,7 +27,7 @@ static inline BOOL IsPlayerGiant(SlotPlayer *a) {
     return a->mPower == 3;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 extern "C" const s32 gFirstKindVelocityXs[2] = {0x2000, -0x2000};
 extern "C" const s32 gFirstKindVelocityYLimits[2] = {-0x1200, 0x1200};
@@ -35,16 +35,18 @@ extern "C" const s32 gFirstKindVelocityXPerCall[2] = {0x100, -0x100};
 extern "C" const s32 gFirstKindVelocityXStages[2] = {1, 0};
 TileContact gModelProjectileContact;
 extern "C" const s32 gFirstKindVelocityYPerCall[2] = {-0x100, 0x100};
-extern "C" const Unk0200ace4 gFirstKindBoundsRect = {0, 0x8000, 0x40000, 0x8000};
-extern "C" const Unk020a47a0 data_ov010_02121da0 = {0x4000, 0x7000, 0x4000, 0xd000, 4,
-                                                    0,      0x11,   0,      0,      func_ov010_020e7ac4};
+extern "C" const BoundsRect gFirstKindBoundsRect = {0, 0x8000, 0x40000, 0x8000};
+extern "C" const ColliderParams data_ov010_02121da0 = {0x4000, 0x7000, 0x4000, 0xd000, 4,
+                                                       0,      0x11,   0,      0,      func_ov010_020e7ac4};
 UnkStruct_0201d9b8 gModelProjectilePlacement;
-extern "C" const Unk020a47a0 data_ov010_02121d4c = {0, 0xd000, 0x8000, 0x3000, 4, 0, 0x11, 0, 0, func_ov010_020e7ac4};
+extern "C" const ColliderParams data_ov010_02121d4c = {0, 0xd000, 0x8000, 0x3000, 4,
+                                                       0, 0x11,   0,      0,      func_ov010_020e7ac4};
 ModelProjectilePool *gModelProjectilePool;
-extern "C" const Unk020a47a0 data_ov010_02121d68 = {0, 0x1000, 0x8000, 0x3000, 4, 0, 0x11, 0, 0, func_ov010_020e7ac4};
-extern "C" const Unk020a47a0 data_ov010_02121d84 = {-0x4000, 0x7000, 0x4000, 0xd000, 4,
-                                                    0,       0x11,   0,      0,      func_ov010_020e7ac4};
-UnkStruct_020a4820 gModelProjectileCollider;
+extern "C" const ColliderParams data_ov010_02121d68 = {0, 0x1000, 0x8000, 0x3000, 4,
+                                                       0, 0x11,   0,      0,      func_ov010_020e7ac4};
+extern "C" const ColliderParams data_ov010_02121d84 = {-0x4000, 0x7000, 0x4000, 0xd000, 4,
+                                                       0,       0x11,   0,      0,      func_ov010_020e7ac4};
+Collider gModelProjectileCollider;
 Unk020e73e0Fn gKindSetupTable[5] = {&ModelProjectile::SetupFirstKind, &ModelProjectile::SetupSecondKind,
                                     &ModelProjectile::SetupThirdKind, &ModelProjectile::SetupFourthKind,
                                     &ModelProjectile::SetupFifthKind};
@@ -67,9 +69,9 @@ BOOL ModelProjectile::AdvanceFirstKind() {
         mUnk_8c = 0x20;
         mUnk_7c = 9;
         mUnk_88 = 0;
-        mRotation.mUnk_04 = 0;
-        mRotation.mUnk_06 = 0x4000;
-        mRotation.mUnk_08 = 0;
+        mRotation.mAngleX = 0;
+        mRotation.mAngleY = 0x4000;
+        mRotation.mAngleZ = 0;
     } else if (mCurrentFuncStep != -1) {
         if (mUnk_7c != 0) {
             mUnk_7c = mUnk_7c - 1;
@@ -100,9 +102,9 @@ BOOL ModelProjectile::AdvanceFirstKind() {
             }
         }
         if (mDirection != 0) {
-            mRotation.mUnk_04 = mRotation.mUnk_04 - 0x800;
+            mRotation.mAngleX = mRotation.mAngleX - 0x800;
         } else {
-            mRotation.mUnk_04 = mRotation.mUnk_04 + 0x800;
+            mRotation.mAngleX = mRotation.mAngleX + 0x800;
         }
         StartSoundIdUnlessRunning(0x136, &mPos);
         UpdatePos();
@@ -117,11 +119,11 @@ BOOL ModelProjectile::AdvanceFirstKind() {
 }
 
 BOOL ModelProjectile::ApplyFirstKindContact() {
-    UnkStruct_020a4820 *collider = &gModelProjectileCollider;
+    Collider *collider = &gModelProjectileCollider;
     collider->mUnk_9c = 0;
     collider->func_ov000_020a4714();
     u16 colliderBits;
-    s16 angle = mRotation.mUnk_04;
+    s16 angle = mRotation.mAngleX;
     if (angle >= 0 && angle <= 0x4000) {
         colliderBits = collider->func_ov000_020a445c(&mPos, &data_ov010_02121d4c, 0, 0);
     } else if (angle < -0x4000) {
@@ -161,9 +163,8 @@ ModelProjectile::ModelProjectile() {
 
 ModelProjectile::~ModelProjectile() {}
 
-BOOL ModelProjectile::SetupWithDirection(s32 kind, UnkStruct_02039208 *startPos, s32 startValue, u8 direction,
-                                         s32 scaleAddress) {
-    UnkStruct_02039208 *scale = (UnkStruct_02039208 *) scaleAddress;
+BOOL ModelProjectile::SetupWithDirection(s32 kind, Vector *startPos, s32 startValue, u8 direction, s32 scaleAddress) {
+    Vector *scale = (Vector *) scaleAddress;
     mKind = kind;
     mPos.x = startPos->x;
     mPos.y = startPos->y;
@@ -191,9 +192,9 @@ BOOL ModelProjectile::SetupWithDirection(s32 kind, UnkStruct_02039208 *startPos,
     return 1;
 }
 
-BOOL ModelProjectile::SetupWithRotation(s32 kind, UnkStruct_02039208 *startPos, s32 startValue, s32 initValue,
-                                        UnkStruct_02039208 *scale, s32 rotationAddress) {
-    UnkStruct_020391f8 *rotation = (UnkStruct_020391f8 *) rotationAddress;
+BOOL ModelProjectile::SetupWithRotation(s32 kind, Vector *startPos, s32 startValue, s32 initValue, Vector *scale,
+                                        s32 rotationAddress) {
+    Rotation *rotation = (Rotation *) rotationAddress;
     mKind = kind;
     mPos.x = startPos->x;
     mPos.y = startPos->y;
@@ -211,13 +212,13 @@ BOOL ModelProjectile::SetupWithRotation(s32 kind, UnkStruct_02039208 *startPos, 
         mScale.z = scale->z;
     }
     if (rotation == 0) {
-        mRotation.mUnk_04 = 0;
-        mRotation.mUnk_06 = 0;
-        mRotation.mUnk_08 = 0;
+        mRotation.mAngleX = 0;
+        mRotation.mAngleY = 0;
+        mRotation.mAngleZ = 0;
     } else {
-        mRotation.mUnk_04 = rotation->mUnk_04;
-        mRotation.mUnk_06 = rotation->mUnk_06;
-        mRotation.mUnk_08 = rotation->mUnk_08;
+        mRotation.mAngleX = rotation->mAngleX;
+        mRotation.mAngleY = rotation->mAngleY;
+        mRotation.mAngleZ = rotation->mAngleZ;
     }
     (this->*gKindSetupTable[mKind])();
     if (mKindModelIndex != -1) {
@@ -367,8 +368,7 @@ BOOL ModelProjectilePool::InitKindModels() {
     return 1;
 }
 
-BOOL ModelProjectilePool::AddWithDirection(s32 kind, UnkStruct_02039208 *startPos, s32 startValue, u8 direction,
-                                           s32 scaleAddress) {
+BOOL ModelProjectilePool::AddWithDirection(s32 kind, Vector *startPos, s32 startValue, u8 direction, s32 scaleAddress) {
     ModelProjectile *projectile = mModelProjectiles;
     s32 i = 0;
     for (; i < 32; i++) {
@@ -380,8 +380,8 @@ BOOL ModelProjectilePool::AddWithDirection(s32 kind, UnkStruct_02039208 *startPo
     return 0;
 }
 
-BOOL ModelProjectilePool::AddWithRotation(s32 kind, UnkStruct_02039208 *startPos, s32 startValue, s32 initValue,
-                                          UnkStruct_02039208 *scale, s32 rotationAddress) {
+BOOL ModelProjectilePool::AddWithRotation(s32 kind, Vector *startPos, s32 startValue, s32 initValue, Vector *scale,
+                                          s32 rotationAddress) {
     ModelProjectile *projectile = mModelProjectiles;
     s32 i = 0;
     for (; i < 32; i++) {
@@ -449,13 +449,12 @@ void UpdateModelProjectilePool(void) {
     gModelProjectilePool->UpdateModelProjectiles();
 }
 
-BOOL AddModelProjectileWithDirection(s32 kind, UnkStruct_02039208 *startPos, s32 startValue, u8 direction,
-                                     s32 scaleAddress) {
+BOOL AddModelProjectileWithDirection(s32 kind, Vector *startPos, s32 startValue, u8 direction, s32 scaleAddress) {
     return gModelProjectilePool->AddWithDirection(kind, startPos, startValue, direction, scaleAddress);
 }
 
-void AddModelProjectileWithRotation(s32 kind, UnkStruct_02039208 *startPos, s32 startValue, s32 initValue,
-                                    UnkStruct_02039208 *scale, s32 rotationAddress) {
+void AddModelProjectileWithRotation(s32 kind, Vector *startPos, s32 startValue, s32 initValue, Vector *scale,
+                                    s32 rotationAddress) {
     gModelProjectilePool->AddWithRotation(kind, startPos, startValue, initValue, scale, rotationAddress);
 }
 

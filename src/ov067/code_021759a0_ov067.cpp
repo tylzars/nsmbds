@@ -18,7 +18,7 @@
 #include "code_0205a050.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk021759a0Fn data_ov067_021768a4 = &BigPukupuku::func_ov067_02176150;
 
@@ -34,7 +34,7 @@ const s32 data_ov067_021766a8[2] = {-0x400, 0x400};
 const s32 data_ov067_021766a0[2] = {0x68000, -0x68000};
 const s32 data_ov067_021766b0[2] = {-0x100, 0x100};
 const s32 data_ov067_021766d0[2] = {-0x100, 0x100};
-const Unk020a47a0 data_ov067_021766d8 = {0, 0, 0x16000, 0x16000, 5, 0, 0x93, 0x406, 0, func_ov000_02098c78};
+const ColliderParams data_ov067_021766d8 = {0, 0, 0x16000, 0x16000, 5, 0, 0x93, 0x406, 0, func_ov000_02098c78};
 
 Unk0204c9a4W data_ov067_02176770 = {{func_ov067_02176668, 0x1d, 0x29}, LoadBigPukupukuFilesAndTexPlttBase};
 
@@ -92,7 +92,7 @@ BOOL BigPukupuku::func_ov067_021764e8() {
     return FALSE;
 }
 
-void BigPukupuku::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
+void BigPukupuku::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     SlotPlayer *p = (SlotPlayer *) b;
     BOOL v1 = p->mInvulnerableTimer != 0 || p->mUnk_7c1 != 0;
     if (v1 != 0) {
@@ -153,7 +153,7 @@ BOOL BigPukupuku::func_ov067_02176150() {
             }
         }
         if (mUnk_4ce == 0) {
-            UnkStruct_02039208 a(mVelocity);
+            Vector a(mVelocity);
             a.z = 0;
             a = func_ov000_02098814(a);
             s16 v3;
@@ -162,7 +162,7 @@ BOOL BigPukupuku::func_ov067_02176150() {
             } else {
                 v3 = func_02043b6c(a.x, a.y) - 0x4000;
             }
-            func_020433f8(&mRotation.mUnk_04, v3, 0x40);
+            func_020433f8(&mRotation.mAngleX, v3, 0x40);
         }
         AdvancePosByVelocity();
         mUnk_3f4.mUnk_90.func_0201feb8();
@@ -183,7 +183,7 @@ BOOL BigPukupuku::func_ov067_02175cfc() {
                 mUnk_4d0--;
             }
             if (mUnk_4ce == 2) {
-                UnkStruct_02039208 a(mVelocity);
+                Vector a(mVelocity);
                 a.z = 0;
                 a = func_ov000_02098814(a);
                 s16 v4;
@@ -192,13 +192,13 @@ BOOL BigPukupuku::func_ov067_02175cfc() {
                 } else {
                     v4 = func_02043b6c(a.x, a.y) - 0x4000;
                 }
-                if (func_020433f8(&mRotation.mUnk_04, v4, 0x100) != 0) {
+                if (func_020433f8(&mRotation.mAngleX, v4, 0x100) != 0) {
                     mUnk_4ce = 0;
                 }
             }
-            UnkStruct_02039208 c(0, mPos.y - 0x60000, 0);
-            UnkStruct_02039208 *v5 = &v2->mPos;
-            UnkStruct_02039208 d(0, mPos.y + 0x60000, 0);
+            Vector c(0, mPos.y - 0x60000, 0);
+            Vector *v5 = &v2->mPos;
+            Vector d(0, mPos.y + 0x60000, 0);
             if (mFacing == 0) {
                 c.x = mPos.x + data_ov067_021766a0[mFacing];
                 d.x = mPos.x;
@@ -213,8 +213,8 @@ BOOL BigPukupuku::func_ov067_02175cfc() {
             func_ov067_02176150();
             func_ov067_021764e8();
         } else {
-            UnkStruct_02039208 *v7 = &v2->mPos;
-            UnkStruct_02039208 e = *v7;
+            Vector *v7 = &v2->mPos;
+            Vector e = *v7;
             s32 v8 = e.x - mPos.x;
             s32 v9 = e.y - mPos.y;
             s16 v4;
@@ -223,8 +223,8 @@ BOOL BigPukupuku::func_ov067_02175cfc() {
             } else {
                 v4 = func_02043b6c(v8, v9) - 0x4000;
             }
-            func_020433f8(&mRotation.mUnk_04, v4, 0x100);
-            UnkStruct_02039208 f = ComputeVectorDifference(&e, &mPos);
+            func_020433f8(&mRotation.mAngleX, v4, 0x100);
+            Vector f = ComputeVectorDifference(&e, &mPos);
             f.z = 0;
             f = func_ov000_02098814(f);
             f.MultiplyInPlace(0xc00);
@@ -234,18 +234,18 @@ BOOL BigPukupuku::func_ov067_02175cfc() {
             mVelocity.y = v11;
             mVelocity.z = 0;
             AdvancePosByVelocity();
-            UnkStruct_020391e8 h;
+            PlaneVector h;
             s32 v5 = e.x - mPos.x;
             if (v5 < 0) {
                 v5 = -v5;
             }
-            h.mUnk_04 = v5;
+            h.mX = v5;
             s32 v6 = e.y - mPos.y;
             if (v6 < 0) {
                 v6 = -v6;
             }
-            h.mUnk_08 = v6;
-            if (h.mUnk_04 < 0x2000 && h.mUnk_08 < 0x2000) {
+            h.mY = v6;
+            if (h.mX < 0x2000 && h.mY < 0x2000) {
                 mUnk_4d0 = 8;
                 mUnk_4ce = 2;
             }
@@ -303,10 +303,10 @@ s32 BigPukupuku::TryInitOnCreate() {
     mCollider.mUnk_aa = 1;
     mCollider.SetupCollider(this, &data_ov067_021766d8, 0);
     mCollider.AddToColliderList();
-    mUnk_4a0.mUnk_04 = 0;
-    mUnk_4a0.mUnk_08 = 0;
-    mUnk_4ac.mUnk_04 = 0;
-    mUnk_4ac.mUnk_08 = 0;
+    mUnk_4a0.mX = 0;
+    mUnk_4a0.mY = 0;
+    mUnk_4ac.mX = 0;
+    mUnk_4ac.mY = 0;
     mUnk_4b9 = 0xff;
     mUnk_4b8 = 0;
     mUnk_49c = -1;
@@ -314,7 +314,7 @@ s32 BigPukupuku::TryInitOnCreate() {
     func_ov000_020988d0(mUnk_4c8);
     mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
     mFacing = func_ov000_0209acd4(this, &mPos);
-    mRotation.mUnk_06 = data_ov067_0217669c[mFacing];
+    mRotation.mAngleY = data_ov067_0217669c[mFacing];
     if (mUnk_4c4 != 0) {
         mVelocity.x = data_ov067_021766c0[mFacing];
         mVelocity.y = 0;

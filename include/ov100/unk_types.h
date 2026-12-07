@@ -72,7 +72,7 @@ public:
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk021891ccFn a, s32 b);
 
-    /* 47c */ UnkStruct_02039208 mUnk_47c;
+    /* 47c */ Vector mUnk_47c;
     /* 48c */ Unk021891ccFn mCurrentFunc;
     /* 494 */ s16 mUnk_494;
     /* 496 */ s16 mScaleFactor;
@@ -185,8 +185,8 @@ public:
     /* 54c */ Unk021897a0Fn *mCurrentFuncEntry;
     /* 550 */ s32 mUnk_550[16];
     /* 590 */ s32 mUnk_590[16];
-    /* 5d0 */ UnkStruct_02039208 mUnk_5d0;
-    /* 5e0 */ UnkStruct_02039208 mUnk_5e0;
+    /* 5d0 */ Vector mUnk_5d0;
+    /* 5e0 */ Vector mUnk_5e0;
     /* 5f0 */ s32 mUnk_5f0[2];
     /* 5f8 */ s32 mUnk_5f8[2];
     /* 600 */ s32 mUnk_600[2];
@@ -219,9 +219,9 @@ extern const Unk02188e4cA data_ov100_02188e68;
 extern const Unk02188e4cA data_ov100_02188eb0;
 extern const Unk02188e4cA data_ov100_02188ee8;
 extern const u32 gFileIdsOv100[2];
-extern const Unk020a47a0 data_ov100_02188f48;
-extern const Unk020a47a0 data_ov100_02188f64;
-void func_ov100_02188ab0(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
+extern const ColliderParams data_ov100_02188f48;
+extern const ColliderParams data_ov100_02188f64;
+void func_ov100_02188ab0(Collider *a, Collider *b);
 extern const Unk02188e4cB data_ov100_02188e70[4];
 extern const Unk02188e4cB data_ov100_02188eb8[3];
 extern const Unk02188e4cB data_ov100_02188ef0[4];

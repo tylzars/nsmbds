@@ -18,7 +18,7 @@
 
 Unk0204c9a4W data_ov013_0213bd2c = {{func_ov013_0213b30c, 0x109, 0x9b}, 0};
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 static inline BOOL func_ov013_0213b2dc_inline(u8 a) {
     return a == 1;
@@ -110,11 +110,11 @@ BOOL UnkStruct_0213b30c::AdvanceContactThenEnterClear(s32 handlerArg) {
             if (mTimerEndCount >= 2) {
                 func_ov000_020995a4(mFlagIndex & 0xff, 0, 1, 0, 0);
                 SetCurrentFunc(&UnkStruct_0213b30c::AdvanceClearTilesAndCameraByStep, 0);
-                UnkStruct_02039208 ownOffsetPoint(mPos);
+                Vector ownOffsetPoint(mPos);
                 ownOffsetPoint.x = ownOffsetPoint.x - 0x40000;
                 ownOffsetPoint.y = ownOffsetPoint.y - 0x40000;
                 {
-                    UnkStruct_02039208 firstPointCopy = ownOffsetPoint;
+                    Vector firstPointCopy = ownOffsetPoint;
                     func_0202004c(&firstPointCopy);
                 }
                 ownOffsetPoint.x = mPos.x;
@@ -122,7 +122,7 @@ BOOL UnkStruct_0213b30c::AdvanceContactThenEnterClear(s32 handlerArg) {
                 ownOffsetPoint.z = mPos.z;
                 ownOffsetPoint.x = ownOffsetPoint.x + 0x4000;
                 {
-                    UnkStruct_02039208 secondPointCopy = ownOffsetPoint;
+                    Vector secondPointCopy = ownOffsetPoint;
                     func_02020080(&secondPointCopy);
                 }
             }
@@ -134,7 +134,7 @@ BOOL UnkStruct_0213b30c::AdvanceContactThenEnterClear(s32 handlerArg) {
 BOOL UnkStruct_0213b30c::ClearNextTileDown(u32 clearTotal) {
     gTileMapView->WriteTileValueFromTable((u16) (mClearPos.x >> 12), (u16) (-mClearPos.y >> 12), 0, 0);
     func_ov000_0209ee64(mClearPos.x, mClearPos.y, 2, 1, 0, 3, 7);
-    UnkStruct_02039208 burstPos(mClearPos);
+    Vector burstPos(mClearPos);
     burstPos.x = burstPos.x + 0x8000;
     burstPos.y = burstPos.y - 0x8000;
     func_02022220(burstPos);
@@ -150,7 +150,7 @@ void UnkStruct_0213b30c::ClearTileRowRight() {
     for (s32 i = 0; i < 4; i++) {
         gTileMapView->WriteTileValueFromTable((u16) (mClearPos.x >> 12), (u16) (-mClearPos.y >> 12), 0, 0);
         func_ov000_0209ee64(mClearPos.x, mClearPos.y, 2, 1, 0, 3, 4);
-        UnkStruct_02039208 burstPos(mClearPos);
+        Vector burstPos(mClearPos);
         burstPos.x = burstPos.x + 0x8000;
         burstPos.y = burstPos.y - 0x8000;
         func_02022220(burstPos);
@@ -171,7 +171,7 @@ BOOL UnkStruct_0213b30c::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
             mLeftwardClearPos.y = mLeftwardClearPos.y - 0x10000;
         }
         mStep = 0;
-        UnkStruct_02039208 *ownPosPtr = &mPos;
+        Vector *ownPosPtr = &mPos;
         mClearPos.x = ownPosPtr->x;
         mClearPos.y = ownPosPtr->y;
         mClearPos.z = ownPosPtr->z;
@@ -210,8 +210,8 @@ BOOL UnkStruct_0213b30c::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
             case 1:
                 if (GetDefeatProgress() == 2) {
                     if (mKind == 8) {
-                        UnkStruct_02039208 *firstFocusPlayerPosPtr = &GetObjectBySlot(0)->mPos;
-                        UnkStruct_02039208 firstFocusPos;
+                        Vector *firstFocusPlayerPosPtr = &GetObjectBySlot(0)->mPos;
+                        Vector firstFocusPos;
                         firstFocusPos.x = firstFocusPlayerPosPtr->x;
                         firstFocusPos.y = firstFocusPlayerPosPtr->y;
                         firstFocusPos.z = firstFocusPlayerPosPtr->z;
@@ -233,7 +233,7 @@ BOOL UnkStruct_0213b30c::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                 if ((data_ov000_020ca8c0 & 0x80000) != 0) {
                     data_ov000_020ca8c0 = data_ov000_020ca8c0 | 0x20000;
                     if (mKind == 8) {
-                        UnkStruct_02039208 zeroPos(0, 0, 0);
+                        Vector zeroPos(0, 0, 0);
                         mTilesCleared = zeroPos.x;
                         mStep = 3;
                         mStepTimer = 60;
@@ -257,8 +257,8 @@ BOOL UnkStruct_0213b30c::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                         mStep = 4;
                     } else {
                         data_ov000_020cacf4 = 0x70000;
-                        UnkStruct_02039208 *secondFocusPlayerPosPtr = &GetObjectBySlot(0)->mPos;
-                        UnkStruct_02039208 secondFocusPos;
+                        Vector *secondFocusPlayerPosPtr = &GetObjectBySlot(0)->mPos;
+                        Vector secondFocusPos;
                         secondFocusPos.x = secondFocusPlayerPosPtr->x;
                         secondFocusPos.y = secondFocusPlayerPosPtr->y;
                         secondFocusPos.z = secondFocusPlayerPosPtr->z;
@@ -291,8 +291,7 @@ BOOL UnkStruct_0213b30c::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                             columnDone = ClearNextTileDown(4);
                             break;
                         case 8: {
-                            UnkStruct_02039208 *objectPosPtr =
-                                &((UnkStruct_02146884 *) FindNextObjectOfKind(0x73, 0))->mPos;
+                            Vector *objectPosPtr = &((UnkStruct_02146884 *) FindNextObjectOfKind(0x73, 0))->mPos;
                             mClearPos.x = objectPosPtr->x;
                             mClearPos.y = objectPosPtr->y;
                             mClearPos.z = objectPosPtr->z;
@@ -376,8 +375,7 @@ BOOL UnkStruct_0213b30c::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
             case 50:
                 mStepTimer = mStepTimer - 1;
                 if (mStepTimer == 0) {
-                    UnkStruct_02039208 *laterObjectPosPtr =
-                        &((UnkStruct_02146884 *) FindNextObjectOfKind(0x73, 0))->mPos;
+                    Vector *laterObjectPosPtr = &((UnkStruct_02146884 *) FindNextObjectOfKind(0x73, 0))->mPos;
                     mClearPos.x = laterObjectPosPtr->x;
                     mClearPos.y = laterObjectPosPtr->y;
                     mClearPos.z = laterObjectPosPtr->z;
@@ -429,14 +427,14 @@ s32 UnkStruct_0213b30c::DrawObject() {
     RotationCenter drawOffset;
     BOOL (UnkStruct_0213b30c::*clearHandler)(s32) = &UnkStruct_0213b30c::AdvanceClearTilesAndCameraByStep;
     if (func_ov013_0213a1f4_inline(&mCurrentFunc, &clearHandler) == 0) {
-        UnkStruct_020391f8 angles = mRotation;
-        UnkStruct_020391e8 scalePair;
-        scalePair.mUnk_04 = 0x1000;
-        scalePair.mUnk_08 = 0x1000;
+        Rotation angles = mRotation;
+        PlaneVector scalePair;
+        scalePair.mX = 0x1000;
+        scalePair.mY = 0x1000;
         drawOffset.mUnk_00 = 0;
         drawOffset.mCenterY = -8;
         AddMainOamEntriesScrolled(data_ov054_0216fda4[gDrawEntryIndices[mTimerEndCount]], mPos.x, mPos.y, 0, 0, 0,
-                                  &scalePair, angles.mUnk_08, &drawOffset, 0);
+                                  &scalePair, angles.mAngleZ, &drawOffset, 0);
     }
     return 1;
 }

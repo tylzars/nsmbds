@@ -24,7 +24,7 @@ _ZN11SandTornado26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x98) addr
 _ZN11SandTornadoD0Ev kind:function(arm,size=0x80) addr:0x0217e7cc
 _ZN11SandTornadoD1Ev kind:function(arm,size=0x78) addr:0x0217e84c
 _ZN11SandTornadoC1Ev kind:function(arm,size=0x38) addr:0x0217e8c4
-_Z19func_ov086_0217e8fcP18UnkStruct_020a4820S0_ kind:function(arm,size=0x1a8) addr:0x0217e8fc
+_Z19func_ov086_0217e8fcP8ColliderS0_ kind:function(arm,size=0x1a8) addr:0x0217e8fc
 _Z20LoadSandTornadoFilesv kind:function(arm,size=0x44) addr:0x0217eaa4
 _Z19func_ov086_0217eae8v kind:function(arm,size=0x2c) addr:0x0217eae8
 gWheelRadii kind:data(any) addr:0x0217eb14

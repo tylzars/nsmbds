@@ -20,7 +20,7 @@ static inline BOOL func_ov117_0218dc30_inline(Unk0218e0c4Fn *a, Unk0218e0c4Fn *b
     return *a != *b;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 static inline Unk0218e0c4Fn func_ov117_0218e010_inline() {
     return &UnkStruct_0218e0c4::func_ov117_0218d970;
@@ -38,7 +38,7 @@ static inline Unk0218e0c4Fn func_ov117_0218e0a8_inline() {
     return &UnkStruct_0218e0c4::func_ov117_0218d050;
 }
 
-static inline BOOL func_ov117_0218dc30_inline2(UnkStruct_020a4820 *a) {
+static inline BOOL func_ov117_0218dc30_inline2(Collider *a) {
     UnkStruct_0218e0c4 *v1 = (UnkStruct_0218e0c4 *) a->mOwner;
     Unk0218e0c4Fn v2 = &UnkStruct_0218e0c4::func_ov117_0218d970;
     BOOL v3 = !func_ov117_0218dc30_inline(&v1->mCurrentFunc, &v2);
@@ -164,7 +164,7 @@ void func_ov117_0218dccc(UnkStruct_0218e0c4 *a, ReactiveObject *b) {
     func_ov117_0218dccc_inline(a);
 }
 
-BOOL func_ov117_0218dc30(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
+BOOL func_ov117_0218dc30(Collider *a, Collider *b) {
     return func_ov117_0218dc30_inline2(a);
 }
 
@@ -189,28 +189,28 @@ BOOL UnkStruct_0218e0c4::func_ov117_0218d970(s32 a) {
         mCurrentFuncStep = v1 + 1;
     } else if (v1 != -1) {
         if (mUnk_59d != 0) {
-            UnkStruct_020391e8 v2;
-            FindNearestSlotObject(&v2.mUnk_04, &v2.mUnk_08);
-            UnkStruct_02039208 *v3 = 0;
+            PlaneVector v2;
+            FindNearestSlotObject(&v2.mX, &v2.mY);
+            Vector *v3 = 0;
             s32 v4 = (s32) v3;
             switch (mFacing) {
                 case 0:
-                    if (v2.mUnk_04 < 0) {
+                    if (v2.mX < 0) {
                         v4 = 1;
                     }
                     break;
                 case 1:
-                    if (v2.mUnk_04 > 0) {
+                    if (v2.mX > 0) {
                         v4 = 1;
                     }
                     break;
                 case 2:
-                    if (v2.mUnk_04 < 0) {
+                    if (v2.mX < 0) {
                         v4 = 1;
                     }
                     break;
                 case 3:
-                    if (v2.mUnk_04 > 0) {
+                    if (v2.mX > 0) {
                         v4 = 1;
                     }
                     break;
@@ -220,13 +220,13 @@ BOOL UnkStruct_0218e0c4::func_ov117_0218d970(s32 a) {
                     mUnk_520.func_ov000_020ab6bc(-0x8000, 0x2a000, 0x8000, (s32) v3, v3);
                     break;
                 case 5:
-                    if (v2.mUnk_04 > 10 && v2.mUnk_04 <= 45 && v2.mUnk_08 > 0) {
+                    if (v2.mX > 10 && v2.mX <= 45 && v2.mY > 0) {
                         v4 = 1;
                         mUnk_520.func_ov000_020ab6bc(-0x8000, (s32) v3, 0x8000, -0x28000, v3);
                     }
                     break;
                 case 7:
-                    if (v2.mUnk_04 < -8 && v2.mUnk_04 > -56 && v2.mUnk_08 > 0) {
+                    if (v2.mX < -8 && v2.mX > -56 && v2.mY > 0) {
                         v4 = 1;
                         mUnk_520.func_ov000_020ab6bc(-0x8000, (s32) v3, 0x8000, -0x28000, v3);
                     }
@@ -261,58 +261,58 @@ BOOL UnkStruct_0218e0c4::func_ov117_0218d6d8(s32 a) {
     } else {
         switch (mFacing) {
             case 0:
-                mRotation.mUnk_08 = mRotation.mUnk_08 - 0x400;
-                if (mRotation.mUnk_08 <= -0x4000) {
-                    mRotation.mUnk_08 = -0x4000;
+                mRotation.mAngleZ = mRotation.mAngleZ - 0x400;
+                if (mRotation.mAngleZ <= -0x4000) {
+                    mRotation.mAngleZ = -0x4000;
                     SetCurrentFunc(func_ov117_0218e090_inline(), 0);
                 }
                 break;
             case 1:
-                mRotation.mUnk_08 = mRotation.mUnk_08 + 0x400;
-                if (mRotation.mUnk_08 >= 0x4000) {
-                    mRotation.mUnk_08 = 0x4000;
+                mRotation.mAngleZ = mRotation.mAngleZ + 0x400;
+                if (mRotation.mAngleZ >= 0x4000) {
+                    mRotation.mAngleZ = 0x4000;
                     SetCurrentFunc(func_ov117_0218e088_inline(), 0);
                 }
                 break;
             case 2:
-                mRotation.mUnk_08 = mRotation.mUnk_08 + 0x400;
-                if (mRotation.mUnk_08 >= -0x4000) {
-                    mRotation.mUnk_08 = -0x4000;
+                mRotation.mAngleZ = mRotation.mAngleZ + 0x400;
+                if (mRotation.mAngleZ >= -0x4000) {
+                    mRotation.mAngleZ = -0x4000;
                     SetCurrentFunc(func_ov117_0218e080_inline(), 0);
                 }
                 break;
             case 3:
-                mRotation.mUnk_08 = mRotation.mUnk_08 - 0x400;
-                if (mRotation.mUnk_08 <= 0x4000) {
-                    mRotation.mUnk_08 = 0x4000;
+                mRotation.mAngleZ = mRotation.mAngleZ - 0x400;
+                if (mRotation.mAngleZ <= 0x4000) {
+                    mRotation.mAngleZ = 0x4000;
                     SetCurrentFunc(func_ov117_0218e078_inline(), 0);
                 }
                 break;
             case 4:
-                mRotation.mUnk_08 = mRotation.mUnk_08 + 0x800;
-                if (mRotation.mUnk_08 >= 0) {
-                    mRotation.mUnk_08 = 0;
+                mRotation.mAngleZ = mRotation.mAngleZ + 0x800;
+                if (mRotation.mAngleZ >= 0) {
+                    mRotation.mAngleZ = 0;
                     SetCurrentFunc(func_ov117_0218e070_inline(), 0);
                 }
                 break;
             case 5:
-                mRotation.mUnk_08 = mRotation.mUnk_08 - 0x800;
-                if ((u16) mRotation.mUnk_08 <= 0x8000) {
-                    mRotation.mUnk_08 = -0x8000;
+                mRotation.mAngleZ = mRotation.mAngleZ - 0x800;
+                if ((u16) mRotation.mAngleZ <= 0x8000) {
+                    mRotation.mAngleZ = -0x8000;
                     SetCurrentFunc(func_ov117_0218e068_inline(), 0);
                 }
                 break;
             case 6:
-                mRotation.mUnk_08 = mRotation.mUnk_08 - 0x800;
-                if (mRotation.mUnk_08 <= 0) {
-                    mRotation.mUnk_08 = 0;
+                mRotation.mAngleZ = mRotation.mAngleZ - 0x800;
+                if (mRotation.mAngleZ <= 0) {
+                    mRotation.mAngleZ = 0;
                     SetCurrentFunc(func_ov117_0218e060_inline(), 0);
                 }
                 break;
             case 7:
-                mRotation.mUnk_08 = mRotation.mUnk_08 + 0x800;
-                if ((u16) mRotation.mUnk_08 >= 0x8000) {
-                    mRotation.mUnk_08 = -0x8000;
+                mRotation.mAngleZ = mRotation.mAngleZ + 0x800;
+                if ((u16) mRotation.mAngleZ >= 0x8000) {
+                    mRotation.mAngleZ = -0x8000;
                     SetCurrentFunc(func_ov117_0218e058_inline(), 0);
                 }
                 break;
@@ -325,11 +325,11 @@ BOOL UnkStruct_0218e0c4::func_ov117_0218d450(s32 a) {
     s16 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         StartSoundId(0xb, &mPos);
-        mUnk_514.mUnk_08 = mRotation.mUnk_08;
+        mUnk_514.mAngleZ = mRotation.mAngleZ;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
-        UnkStruct_020391e8 v2;
-        FindNearestSlotObject(&v2.mUnk_04, &v2.mUnk_08);
+        PlaneVector v2;
+        FindNearestSlotObject(&v2.mX, &v2.mY);
         s8 v6 = GetObjectBySlot(0)->mPower;
         s32 v3 = 0x40;
         if (v6 == 3) {
@@ -339,8 +339,8 @@ BOOL UnkStruct_0218e0c4::func_ov117_0218d450(s32 a) {
         s32 v5;
         switch (mFacing) {
             case 0:
-                if (v2.mUnk_04 >= -0x10 && v2.mUnk_04 <= 0x35) {
-                    v5 = v2.mUnk_08;
+                if (v2.mX >= -0x10 && v2.mX <= 0x35) {
+                    v5 = v2.mY;
                     if (v5 < 0) {
                         v5 = -v5;
                     }
@@ -351,8 +351,8 @@ BOOL UnkStruct_0218e0c4::func_ov117_0218d450(s32 a) {
                 v4 = 1;
                 break;
             case 1:
-                if (v2.mUnk_04 >= -0x32 && v2.mUnk_04 <= 0x12) {
-                    v5 = v2.mUnk_08;
+                if (v2.mX >= -0x32 && v2.mX <= 0x12) {
+                    v5 = v2.mY;
                     if (v5 < 0) {
                         v5 = -v5;
                     }
@@ -363,8 +363,8 @@ BOOL UnkStruct_0218e0c4::func_ov117_0218d450(s32 a) {
                 v4 = 1;
                 break;
             case 2:
-                if (v2.mUnk_04 >= -0x10 && v2.mUnk_04 <= 0x35) {
-                    v5 = v2.mUnk_08;
+                if (v2.mX >= -0x10 && v2.mX <= 0x35) {
+                    v5 = v2.mY;
                     if (v5 < 0) {
                         v5 = -v5;
                     }
@@ -375,8 +375,8 @@ BOOL UnkStruct_0218e0c4::func_ov117_0218d450(s32 a) {
                 v4 = 1;
                 break;
             case 3:
-                if (v2.mUnk_04 >= -0x32 && v2.mUnk_04 <= 0x12) {
-                    v5 = v2.mUnk_08;
+                if (v2.mX >= -0x32 && v2.mX <= 0x12) {
+                    v5 = v2.mY;
                     if (v5 < 0) {
                         v5 = -v5;
                     }
@@ -387,8 +387,8 @@ BOOL UnkStruct_0218e0c4::func_ov117_0218d450(s32 a) {
                 v4 = 1;
                 break;
             case 4:
-                if (v2.mUnk_04 >= -0x10 && v2.mUnk_04 <= 0x35) {
-                    v5 = v2.mUnk_08;
+                if (v2.mX >= -0x10 && v2.mX <= 0x35) {
+                    v5 = v2.mY;
                     if (v5 < 0) {
                         v5 = -v5;
                     }
@@ -399,8 +399,8 @@ BOOL UnkStruct_0218e0c4::func_ov117_0218d450(s32 a) {
                 v4 = 1;
                 break;
             case 5:
-                if (v2.mUnk_04 >= -0x10 && v2.mUnk_04 <= 0x35) {
-                    v5 = v2.mUnk_08;
+                if (v2.mX >= -0x10 && v2.mX <= 0x35) {
+                    v5 = v2.mY;
                     if (v5 < 0) {
                         v5 = -v5;
                     }
@@ -411,8 +411,8 @@ BOOL UnkStruct_0218e0c4::func_ov117_0218d450(s32 a) {
                 v4 = 1;
                 break;
             case 6:
-                if (v2.mUnk_04 >= -0x32 && v2.mUnk_04 <= 0x12) {
-                    v5 = v2.mUnk_08;
+                if (v2.mX >= -0x32 && v2.mX <= 0x12) {
+                    v5 = v2.mY;
                     if (v5 < 0) {
                         v5 = -v5;
                     }
@@ -423,8 +423,8 @@ BOOL UnkStruct_0218e0c4::func_ov117_0218d450(s32 a) {
                 v4 = 1;
                 break;
             case 7:
-                if (v2.mUnk_04 >= -0x32 && v2.mUnk_04 <= 0x12) {
-                    v5 = v2.mUnk_08;
+                if (v2.mX >= -0x32 && v2.mX <= 0x12) {
+                    v5 = v2.mY;
                     if (v5 < 0) {
                         v5 = -v5;
                     }
@@ -442,10 +442,10 @@ BOOL UnkStruct_0218e0c4::func_ov117_0218d450(s32 a) {
     return TRUE;
 }
 
-const Unk020a47a0 data_ov117_0218deb8 = {-0x18000, -0x4000, 0x10000, 0xc000, 4,
-                                         0,        3,       0,       0,      (Unk020a4820Fn) func_ov117_0218dc30};
-const Unk020a47a0 data_ov117_0218de9c = {0x18000, -0x4000, 0x10000, 0xc000, 4,
-                                         0,       3,       0,       0,      (Unk020a4820Fn) func_ov117_0218dc30};
+const ColliderParams data_ov117_0218deb8 = {-0x18000, -0x4000, 0x10000, 0xc000, 4,
+                                            0,        3,       0,       0,      (Unk020a4820Fn) func_ov117_0218dc30};
+const ColliderParams data_ov117_0218de9c = {0x18000, -0x4000, 0x10000, 0xc000, 4,
+                                            0,       3,       0,       0,      (Unk020a4820Fn) func_ov117_0218dc30};
 
 BOOL UnkStruct_0218e0c4::func_ov117_0218d3b4(s32 a) {
     s16 v1 = mCurrentFuncStep;
@@ -453,12 +453,12 @@ BOOL UnkStruct_0218e0c4::func_ov117_0218d3b4(s32 a) {
         mTimer = 4;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 == -1) {
-        mRotation.mUnk_08 = mUnk_514.mUnk_08;
+        mRotation.mAngleZ = mUnk_514.mAngleZ;
     } else {
         if (mTimer & 1) {
-            mRotation.mUnk_08 = mUnk_514.mUnk_08 + 0x200;
+            mRotation.mAngleZ = mUnk_514.mAngleZ + 0x200;
         } else {
-            mRotation.mUnk_08 = mUnk_514.mUnk_08 - 0x200;
+            mRotation.mAngleZ = mUnk_514.mAngleZ - 0x200;
         }
         mTimer = mTimer - 1;
         if (mTimer == 0) {
@@ -495,63 +495,63 @@ BOOL UnkStruct_0218e0c4::func_ov117_0218d050(s32 a) {
         }
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 == -1) {
-        mUnk_514.mUnk_08 = mRotation.mUnk_08;
+        mUnk_514.mAngleZ = mRotation.mAngleZ;
         StartSoundId(0xb, &mPos);
     } else {
         switch (mFacing) {
             case 0:
-                mRotation.mUnk_08 = mRotation.mUnk_08 + 0x800;
-                if (mRotation.mUnk_08 >= 0) {
-                    mRotation.mUnk_08 = 0;
+                mRotation.mAngleZ = mRotation.mAngleZ + 0x800;
+                if (mRotation.mAngleZ >= 0) {
+                    mRotation.mAngleZ = 0;
                     SetCurrentFunc(func_ov117_0218e040_inline(), 0);
                 }
                 break;
             case 1:
-                mRotation.mUnk_08 = mRotation.mUnk_08 - 0x800;
-                if (mRotation.mUnk_08 <= 0) {
-                    mRotation.mUnk_08 = 0;
+                mRotation.mAngleZ = mRotation.mAngleZ - 0x800;
+                if (mRotation.mAngleZ <= 0) {
+                    mRotation.mAngleZ = 0;
                     SetCurrentFunc(func_ov117_0218e038_inline(), 0);
                 }
                 break;
             case 2:
-                mRotation.mUnk_08 = mRotation.mUnk_08 - 0x800;
-                if ((u16) mRotation.mUnk_08 <= 0x8000) {
-                    mRotation.mUnk_08 = -0x8000;
+                mRotation.mAngleZ = mRotation.mAngleZ - 0x800;
+                if ((u16) mRotation.mAngleZ <= 0x8000) {
+                    mRotation.mAngleZ = -0x8000;
                     SetCurrentFunc(func_ov117_0218e030_inline(), 0);
                 }
                 break;
             case 3:
-                mRotation.mUnk_08 = mRotation.mUnk_08 + 0x800;
-                if ((u16) mRotation.mUnk_08 >= 0x8000) {
-                    mRotation.mUnk_08 = -0x8000;
+                mRotation.mAngleZ = mRotation.mAngleZ + 0x800;
+                if ((u16) mRotation.mAngleZ >= 0x8000) {
+                    mRotation.mAngleZ = -0x8000;
                     SetCurrentFunc(func_ov117_0218e028_inline(), 0);
                 }
                 break;
             case 4:
-                mRotation.mUnk_08 = mRotation.mUnk_08 - 0x800;
-                if (mRotation.mUnk_08 <= -0x4000) {
-                    mRotation.mUnk_08 = -0x4000;
+                mRotation.mAngleZ = mRotation.mAngleZ - 0x800;
+                if (mRotation.mAngleZ <= -0x4000) {
+                    mRotation.mAngleZ = -0x4000;
                     SetCurrentFunc(func_ov117_0218e000_inline(), 0);
                 }
                 break;
             case 5:
-                mRotation.mUnk_08 = mRotation.mUnk_08 + 0x800;
-                if (mRotation.mUnk_08 >= -0x4000) {
-                    mRotation.mUnk_08 = -0x4000;
+                mRotation.mAngleZ = mRotation.mAngleZ + 0x800;
+                if (mRotation.mAngleZ >= -0x4000) {
+                    mRotation.mAngleZ = -0x4000;
                     SetCurrentFunc(func_ov117_0218e048_inline(), 0);
                 }
                 break;
             case 6:
-                mRotation.mUnk_08 = mRotation.mUnk_08 + 0x800;
-                if (mRotation.mUnk_08 >= 0x4000) {
-                    mRotation.mUnk_08 = 0x4000;
+                mRotation.mAngleZ = mRotation.mAngleZ + 0x800;
+                if (mRotation.mAngleZ >= 0x4000) {
+                    mRotation.mAngleZ = 0x4000;
                     SetCurrentFunc(func_ov117_0218e010_inline(), 0);
                 }
                 break;
             case 7:
-                mRotation.mUnk_08 = mRotation.mUnk_08 - 0x800;
-                if (mRotation.mUnk_08 <= 0x4000) {
-                    mRotation.mUnk_08 = 0x4000;
+                mRotation.mAngleZ = mRotation.mAngleZ - 0x800;
+                if (mRotation.mAngleZ <= 0x4000) {
+                    mRotation.mAngleZ = 0x4000;
                     SetCurrentFunc(func_ov117_0218e050_inline(), 0);
                 }
                 break;
@@ -571,9 +571,9 @@ BOOL UnkStruct_0218e0c4::AdvanceNormalState() {
 }
 
 s32 UnkStruct_0218e0c4::DrawObject() {
-    UnkStruct_02039208 v1 = mPos;
+    Vector v1 = mPos;
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    ConcatRotationsYXZ(&data_0208b6e8, mRotation.mUnk_04, mRotation.mUnk_06, mRotation.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
     mUnk_3f4[mUnk_59c].mUnk_60 = data_0208b6e8;
     mUnk_3f4[mUnk_59c].DrawWithScale(&mScale);
     return TRUE;
@@ -596,7 +596,7 @@ s32 UnkStruct_0218e0c4::TryInitOnCreate() {
         case 0:
             mUnk_520.InitWithBounds(this, -0x8000, 0x2a000, 0x8000, 0, func_ov117_0218dd4c,
                                     (Unk020abcfcFn) func_ov117_0218dd34, (Unk020abcfcFn) func_ov117_0218dccc, 0, 0, 0);
-            mRotation.mUnk_08 = 0;
+            mRotation.mAngleZ = 0;
             mUnk_59c = mFacing & 1;
             break;
         case 2:
@@ -604,13 +604,13 @@ s32 UnkStruct_0218e0c4::TryInitOnCreate() {
             mPos.y = mPos.y + 0x1000;
             mUnk_520.InitWithBounds(this, -0x8000, 0, 0x8000, -0x28000, func_ov117_0218dd4c,
                                     (Unk020abcfcFn) func_ov117_0218dd34, (Unk020abcfcFn) func_ov117_0218dccc, 0, 0, 0);
-            mRotation.mUnk_08 = -0x8000;
+            mRotation.mAngleZ = -0x8000;
             mUnk_59c = (mFacing & 1) ^ 1;
             break;
         case 4:
             mUnk_520.InitWithBounds(this, 0, 0x8000, 0x2a000, 0x2000, func_ov117_0218dd4c,
                                     (Unk020abcfcFn) func_ov117_0218dd34, (Unk020abcfcFn) func_ov117_0218dccc, 0, 0, 0);
-            mRotation.mUnk_08 = -0x4000;
+            mRotation.mAngleZ = -0x4000;
             mUnk_59c = (mFacing & 1) ^ 1;
             break;
         case 5:
@@ -618,14 +618,14 @@ s32 UnkStruct_0218e0c4::TryInitOnCreate() {
             mUnk_520.InitWithBounds(this, 0, 0x8000, 0x2a000, -0x8000, func_ov117_0218dd4c,
                                     (Unk020abcfcFn) func_ov117_0218dd34, (Unk020abcfcFn) func_ov117_0218dccc, 0, 0, 0);
             mUnk_520.mUnk_6b = 8;
-            mRotation.mUnk_08 = -0x4000;
+            mRotation.mAngleZ = -0x4000;
             mUnk_59c = (mFacing & 1) ^ 1;
             break;
         case 6:
             mPos.x = mPos.x - 0x1000;
             mUnk_520.InitWithBounds(this, -0x2a000, 0x8000, 0, 0x2000, func_ov117_0218dd4c,
                                     (Unk020abcfcFn) func_ov117_0218dd34, (Unk020abcfcFn) func_ov117_0218dccc, 0, 0, 0);
-            mRotation.mUnk_08 = 0x4000;
+            mRotation.mAngleZ = 0x4000;
             mUnk_59c = mFacing & 1;
             break;
         case 7:
@@ -633,7 +633,7 @@ s32 UnkStruct_0218e0c4::TryInitOnCreate() {
             mUnk_520.InitWithBounds(this, -0x2a000, 0x8000, 0, -0x8000, func_ov117_0218dd4c,
                                     (Unk020abcfcFn) func_ov117_0218dd34, (Unk020abcfcFn) func_ov117_0218dccc, 0, 0, 0);
             mUnk_520.mUnk_6b = 8;
-            mRotation.mUnk_08 = 0x4000;
+            mRotation.mAngleZ = 0x4000;
             mUnk_59c = mFacing & 1;
             break;
     }
@@ -645,9 +645,9 @@ s32 UnkStruct_0218e0c4::TryInitOnCreate() {
         mCollider.AddToColliderList();
     }
     mUnk_520.AddToList();
-    mUnk_514.mUnk_04 = mRotation.mUnk_04;
-    mUnk_514.mUnk_06 = mRotation.mUnk_06;
-    mUnk_514.mUnk_08 = mRotation.mUnk_08;
+    mUnk_514.mAngleX = mRotation.mAngleX;
+    mUnk_514.mAngleY = mRotation.mAngleY;
+    mUnk_514.mAngleZ = mRotation.mAngleZ;
     mUnk_59d = 0;
     SetCurrentFunc(func_ov117_0218e018_inline(), 0);
     return TRUE;

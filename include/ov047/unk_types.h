@@ -45,11 +45,11 @@ public:
     /* 598 */ UnkStruct_020030a4 mUnk_598[2];
     /* 678 */ UnkStruct_0201c0f4 *mUnk_678[4];
     /* 688 */ UnkStruct_02148298 mUnk_688;
-    /* 6b8 */ UnkStruct_02039208 mUnk_6b8;
-    /* 6c8 */ UnkStruct_02039208 mUnk_6c8;
-    /* 6d8 */ UnkStruct_02039208 mUnk_6d8;
-    /* 6e8 */ UnkStruct_02039208 mUnk_6e8;
-    /* 6f8 */ UnkStruct_02039208 mUnk_6f8;
+    /* 6b8 */ Vector mUnk_6b8;
+    /* 6c8 */ Vector mUnk_6c8;
+    /* 6d8 */ Vector mUnk_6d8;
+    /* 6e8 */ Vector mUnk_6e8;
+    /* 6f8 */ Vector mUnk_6f8;
     /* 708 */ s32 mUnk_708;
     /* 70c */ s32 mUnk_70c;
     /* 710 */ s32 mUnk_710;

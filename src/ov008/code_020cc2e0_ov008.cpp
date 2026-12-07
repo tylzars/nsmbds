@@ -18,7 +18,7 @@
 
 u32 data_ov008_020ee340;
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
 
 Process *func_ov008_020cc604(void) {

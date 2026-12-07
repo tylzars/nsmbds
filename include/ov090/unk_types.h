@@ -33,7 +33,7 @@ BOOL func_ov054_02160ca8(u32 a);
 
 class UnkStruct_0217db60 {
 public:
-    void func_ov090_0217db60(UnkStruct_02039208 *a, s32 b);
+    void func_ov090_0217db60(Vector *a, s32 b);
     void func_ov090_0217dd50(s32 a, s32 b);
     void func_ov090_0217dda4(s32 a);
     BOOL TryLocateTextureByTableIndex(u32 a);
@@ -49,7 +49,7 @@ public:
 
 class UnkStruct_0217de10 {
 public:
-    void func_ov090_0217de10(UnkStruct_02039208 *a, s32 b);
+    void func_ov090_0217de10(Vector *a, s32 b);
     void func_ov090_0217de58(s32 a, u8 b, s32 c, u16 d);
     void func_ov090_0217dea4(s32 a);
     BOOL func_ov090_0217df50(u32 a);
@@ -75,7 +75,7 @@ public:
         ::operator delete(a);
     }
     void func_ov090_0217df68(s32 a);
-    void func_ov090_0217df90(UnkStruct_02039208 *a, s32 b);
+    void func_ov090_0217df90(Vector *a, s32 b);
     void func_ov090_0217e018(s32 a, s32 b, s32 c);
     BOOL func_ov090_0217e058(u32 a);
 
@@ -85,7 +85,7 @@ public:
 
 class UnkStruct_0217e190 {
 public:
-    void func_ov090_0217e190(UnkStruct_02039208 *a, s32 b);
+    void func_ov090_0217e190(Vector *a, s32 b);
     void func_ov090_0217e33c(s32 a);
     void func_ov090_0217e36c(s32 a);
     BOOL TryLocateIKinokoAshibTTexture();
@@ -98,7 +98,7 @@ public:
 
 class UnkStruct_0217e3f8 {
 public:
-    void func_ov090_0217e3f8(UnkStruct_02039208 *a, s32 b);
+    void func_ov090_0217e3f8(Vector *a, s32 b);
     void func_ov090_0217e478(s32 a);
     BOOL func_ov090_0217e4b4();
 
@@ -108,7 +108,7 @@ public:
 
 class UnkStruct_0217e4f0 {
 public:
-    void func_ov090_0217e4f0(UnkStruct_02039208 *a, s32 b);
+    void func_ov090_0217e4f0(Vector *a, s32 b);
     void func_ov090_0217e66c(s32 a, s32 b);
     void func_ov090_0217e6ac(s32 a);
     void func_ov090_0217e6b8(s32 a);
@@ -124,19 +124,19 @@ class UnkStruct_0217e734 {
 public:
     void func_ov090_0217e734(s32 a);
     void func_ov090_0217e75c(s32 a);
-    void func_ov090_0217e7ec(UnkStruct_02039208 *a, s32 b, s32 c);
+    void func_ov090_0217e7ec(Vector *a, s32 b, s32 c);
     BOOL func_ov090_0217e854();
 
     /* 000 */ UnkStruct_0217e4f0 mUnk_000;
     /* 014 */ UnkStruct_0217de10 mUnk_014;
-    /* 17c */ UnkStruct_02039208 mUnk_17c;
+    /* 17c */ Vector mUnk_17c;
     /* 18c */ s32 mUnk_18c;
     /* 190 */ s32 mUnk_190;
 };
 
 class UnkStruct_0217e900 {
 public:
-    void func_ov090_0217e900(UnkStruct_02039208 *a, u16 b);
+    void func_ov090_0217e900(Vector *a, u16 b);
     void func_ov090_0217e984(s32 a);
     BOOL func_ov090_0217e9c0();
 
@@ -146,7 +146,7 @@ public:
 
 class UnkStruct_0217e9fc {
 public:
-    void func_ov090_0217e9fc(UnkStruct_02039208 *a);
+    void func_ov090_0217e9fc(Vector *a);
     void func_ov090_0217eba0(s32 a, s32 b);
     void func_ov090_0217ebf4(s32 a);
     BOOL func_ov090_0217ec10(u32 a);
@@ -161,7 +161,7 @@ public:
 
 class UnkStruct_0217ec74 {
 public:
-    void func_ov090_0217ec74(UnkStruct_02039208 *a, s32 b, s32 c);
+    void func_ov090_0217ec74(Vector *a, s32 b, s32 c);
     void func_ov090_0217edb0();
     BOOL TryLocateIKinokoKukiUTexture();
 
@@ -174,7 +174,7 @@ public:
 class UnkStruct_0217ee44 {
 public:
     void func_ov090_0217ee44(s32 a);
-    void func_ov090_0217ee6c(UnkStruct_02039208 *a);
+    void func_ov090_0217ee6c(Vector *a);
     void func_ov090_0217ef24(s32 a, s32 b, s32 c);
     BOOL func_ov090_0217ef50(u32 a);
 
@@ -197,13 +197,13 @@ public:
     BOOL func_ov090_0217f754(s32 a);
     BOOL func_ov090_0217f78c(s32 a);
     BOOL func_ov090_0217f7e4();
-    void func_ov090_0217f82c(UnkStruct_020391e8 *a, s32 b);
+    void func_ov090_0217f82c(PlaneVector *a, s32 b);
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02184c9cFn a, s32 b);
 
     /* 3f4 */ UnkStruct_020030e8 mUnk_3f4[3];
     /* 544 */ UnkStruct_0217e0a8 mUnk_544;
-    /* 6c8 */ UnkStruct_02039208 mUnk_6c8;
+    /* 6c8 */ Vector mUnk_6c8;
     /* 6d8 */ Unk02184c9cFn mCurrentFunc;
     /* 6e0 */ s32 mUnk_6e0;
     /* 6e4 */ s32 mUnk_6e4;
@@ -262,8 +262,8 @@ public:
 
     /* 3f4 */ UnkStruct_020030e8 mUnk_3f4[3];
     /* 544 */ UnkStruct_0217e900 mUnk_544;
-    /* 6c4 */ UnkStruct_02039208 mUnk_6c4;
-    /* 6d4 */ UnkStruct_020391e8 mUnk_6d4;
+    /* 6c4 */ Vector mUnk_6c4;
+    /* 6d4 */ PlaneVector mUnk_6d4;
     /* 6e0 */ s32 mUnk_6e0;
     /* 6e4 */ s16 mUnk_6e4;
     /* 6e6 */ s16 mUnk_6e6;
@@ -275,9 +275,9 @@ class UnkStruct_0218509c;
 typedef BOOL (UnkStruct_0218509c::*Unk0218509cFn)();
 typedef BOOL (UnkStruct_0218509c::*Unk0218509cFnB)(s32);
 
-extern const Unk020a47a0 data_ov090_02184bdc;
+extern const ColliderParams data_ov090_02184bdc;
 
-class UnkStruct_020a4820;
+class Collider;
 
 class UnkStruct_0218509c : public UnkStruct_021256bc {
 public:
@@ -288,7 +288,7 @@ public:
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     BOOL func_ov090_02181580(s32 a);
     BOOL func_ov090_021815f4(s32 a);
     BOOL func_ov090_021816f8(s32 a);
@@ -299,7 +299,7 @@ public:
     s32 func_ov090_02181ad8();
     void func_ov090_02181b30();
     void func_ov090_02181bac(s32 a);
-    void func_ov090_02181c94(UnkStruct_020391e8 *a, s32 b);
+    void func_ov090_02181c94(PlaneVector *a, s32 b);
     void func_ov090_02181ce4();
     void func_ov090_02181d08();
     void AdvanceCurrentFunc(s32 a);
@@ -357,7 +357,7 @@ public:
 
     /* 3f4 */ UnkStruct_020030e8 mUnk_3f4[3];
     /* 544 */ UnkStruct_0217e734 mUnk_544;
-    /* 6d8 */ UnkStruct_02039208 mUnk_6d8;
+    /* 6d8 */ Vector mUnk_6d8;
     /* 6e8 */ Unk02185244Fn mCurrentFunc;
     /* 6f0 */ s32 mUnk_6f0;
     /* 6f4 */ s32 mUnk_6f4;
@@ -387,7 +387,7 @@ public:
     /* 3f4 */ UnkStruct_020030e8 mUnk_3f4;
     /* 464 */ UnkStruct_0217e3f8 mUnk_464;
     /* 5e0 */ u8 mUnk_5e0[2][2];
-    /* 5e4 */ UnkStruct_02039208 mUnk_5e4;
+    /* 5e4 */ Vector mUnk_5e4;
     /* 5f4 */ s32 mUnk_5f4;
     /* 5f8 */ s32 mUnk_5f8;
     /* 5fc */ u16 mUnk_5fc;
@@ -402,8 +402,8 @@ extern u32 data_ov090_02185484[];
 
 class UnkStruct_021847cc {
 public:
-    void SetStripAndDrawTexturedStrip(UnkStruct_02039208 *a, u16 b);
-    void func_ov090_02184890(UnkStruct_02039208 *a, s32 b);
+    void SetStripAndDrawTexturedStrip(Vector *a, u16 b);
+    void func_ov090_02184890(Vector *a, s32 b);
     void func_ov090_02184ab8(s32 a);
 
     /* 00 */ UnkStruct_02018b68 mUnk_00;
@@ -414,18 +414,18 @@ public:
 
 class UnkStruct_02184390 {
 public:
-    void FlushBufferAndDrawAtOffsetPosition(UnkStruct_02039208 *a, u16 b);
+    void FlushBufferAndDrawAtOffsetPosition(Vector *a, u16 b);
     s32 func_ov090_02184430(s32 a);
-    void func_ov090_021844a0(UnkStruct_020391e8 *a, s32 b);
+    void func_ov090_021844a0(PlaneVector *a, s32 b);
     void func_ov090_02184520(UnkStruct_021854d4 *a);
     void func_ov090_02184628(UnkStruct_021854d4 *a);
     void func_ov090_02184788();
 
-    /* 00 */ UnkStruct_02039208 mUnk_00;
+    /* 00 */ Vector mUnk_00;
     /* 10 */ u8 mUnk_10;
     /* 11 */ u8 pad_11[3];
     /* 14 */ UnkStruct_020030a4 mUnk_14[3];
-    /* 164 */ UnkStruct_020391e8 mUnk_164[4];
+    /* 164 */ PlaneVector mUnk_164[4];
     /* 194 */ UnkStruct_0217db60 mUnk_194;
 };
 
@@ -454,8 +454,8 @@ public:
     /* 400 */ s16 mUnk_400;
     /* 402 */ s8 mUnk_402;
     /* 403 */ u8 pad_403;
-    /* 404 */ UnkStruct_02039208 mUnk_404;
-    /* 414 */ UnkStruct_02039208 mUnk_414;
+    /* 404 */ Vector mUnk_404;
+    /* 414 */ Vector mUnk_414;
     /* 424 */ s16 mUnk_424;
     /* 426 */ s16 mUnk_426;
     /* 428 */ UnkStruct_021847cc mUnk_428;

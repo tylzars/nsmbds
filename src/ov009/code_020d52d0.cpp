@@ -11,7 +11,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 static inline Unk020d52d0Fn data_ov009_020dac30_inline() {
     return &UnkStruct_020d52d0::func_ov009_020d5390;
@@ -61,9 +61,9 @@ void func_ov009_020d58ac(UnkStruct_020d52d0 *a) {
     a->mPos.x = -0x40000;
     a->mPos.y = -0xa0000;
     a->mPos.z = 0;
-    a->mRotation.mUnk_04 = 0;
-    a->mRotation.mUnk_06 = -0x8000;
-    a->mRotation.mUnk_08 = 0;
+    a->mRotation.mAngleX = 0;
+    a->mRotation.mAngleY = -0x8000;
+    a->mRotation.mAngleZ = 0;
     a->mScale.x = 0x1200;
     a->mScale.y = 0x1200;
     a->mScale.z = 0x1200;
@@ -89,7 +89,7 @@ s32 UnkStruct_020d52d0::DrawObject() {
         return TRUE;
     }
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    ConcatRotationsZYX(&data_0208b6e8, mRotation.mUnk_04, mRotation.mUnk_06, mRotation.mUnk_08);
+    ConcatRotationsZYX(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
     mKoopajrDemoNsbmdAndKoopajrTtlNsbca.DrawWithMatrixAndScale(&data_0208b6e8, &mScale);
     return TRUE;
 }
@@ -147,9 +147,9 @@ void UnkStruct_020d52d0::func_ov009_020d55b0() {
         return;
     }
     mMoveSpeed = 0x2300;
-    mMoveRotation.mUnk_04 = 0;
-    mMoveRotation.mUnk_06 = -0x4000;
-    mMoveRotation.mUnk_08 = 0;
+    mMoveRotation.mAngleX = 0;
+    mMoveRotation.mAngleY = -0x4000;
+    mMoveRotation.mAngleZ = 0;
     SetState(3);
 }
 
@@ -167,12 +167,12 @@ void UnkStruct_020d52d0::func_ov009_020d5504() {
     }
     mMoveSpeed = 0x2600;
     mSpeedPerCall = 0;
-    mMoveRotation.mUnk_04 = 0;
-    mMoveRotation.mUnk_06 = 0x4000;
-    mMoveRotation.mUnk_08 = 0;
-    mRotation.mUnk_04 = 0;
-    mRotation.mUnk_06 = 0x4000;
-    mRotation.mUnk_08 = 0;
+    mMoveRotation.mAngleX = 0;
+    mMoveRotation.mAngleY = 0x4000;
+    mMoveRotation.mAngleZ = 0;
+    mRotation.mAngleX = 0;
+    mRotation.mAngleY = 0x4000;
+    mRotation.mAngleZ = 0;
     mKoopajrDemoNsbmdAndKoopajrTtlNsbca.StartAnimation(2, 0, 0x1000, 0);
     SetState(5);
 }
@@ -198,9 +198,9 @@ void UnkStruct_020d52d0::func_ov009_020d5424() {
     mScale.x = 0x400;
     mScale.y = 0x400;
     mScale.z = 0x400;
-    mRotation.mUnk_04 = 0;
-    mRotation.mUnk_06 = -0x4000;
-    mRotation.mUnk_08 = 0;
+    mRotation.mAngleX = 0;
+    mRotation.mAngleY = -0x4000;
+    mRotation.mAngleZ = 0;
     SetState(7);
 }
 

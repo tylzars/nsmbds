@@ -18,10 +18,10 @@ public:
     void DrawSwitchImageIfShown();
     void AdvanceMoveAndKindSwitch();
     void StartKindSwitch(s32 a, s32 b);
-    void SetupAtPosWithKind(UnkStruct_020391e8 *a, s32 b);
+    void SetupAtPosWithKind(PlaneVector *a, s32 b);
 
-    /* 00 */ UnkStruct_020391e8 mPos;
-    /* 0c */ UnkStruct_020391e8 mTargetPos;
+    /* 00 */ PlaneVector mPos;
+    /* 0c */ PlaneVector mTargetPos;
     /* 18 */ s32 mKind;
     /* 1c */ s32 mPendingKind;
     /* 20 */ s32 mUnk_20;
@@ -93,8 +93,8 @@ public:
     void EnterQueueSlideInState();
     void AdvanceUntilPlayerCycleEnds();
     void EnterUntilPlayerCycleEndsState();
-    UnkStruct_020391e8 ComputeCellCenterPixelPos(UnkStruct_020391e8 a);
-    UnkStruct_020391e8 ComputeCellFromPixelPos(UnkStruct_020391e8 a);
+    PlaneVector ComputeCellCenterPixelPos(PlaneVector a);
+    PlaneVector ComputeCellFromPixelPos(PlaneVector a);
     void ShowPassPrompt(s32 a);
     void ShowPlayerPrompt(s32 a);
     void AdvanceQueue();
@@ -126,15 +126,15 @@ public:
     /* 11c */ s32 mQueueSlideTimer;
     /* 120 */ s32 mFrontFlightTimer;
     /* 124 */ s32 mPassTimer;
-    /* 128 */ UnkStruct_020391e8 mFrontFlightVelocity;
+    /* 128 */ PlaneVector mFrontFlightVelocity;
     /* 134 */ UnkStruct_020030d8 mQueuePositions[5];
     /* 170 */ s32 mQueueOffsetX;
-    /* 174 */ UnkStruct_020391e8 mDropPos;
+    /* 174 */ PlaneVector mDropPos;
     /* 180 */ s32 mDropTimer;
     /* 184 */ u8 mUnk_184;
     /* 185 */ u8 mHasSavedTiles;
     /* 186 */ u8 pad_186[0x2];
-    /* 188 */ UnkStruct_020391e8 mPlacedCellPos;
+    /* 188 */ PlaneVector mPlacedCellPos;
     /* 194 */ u16 mSavedTiles[4];
     /* 19c */ s32 mBoardKinds[11][11];
     /* 380 */ UnkStruct_020bfab8 mEntriesAndCounters;

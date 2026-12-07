@@ -23,16 +23,16 @@ void UnkStruct_02187ef4::ResetPointsAndLengths() {
     mUnk_784.func_ov054_021617c8();
 }
 
-void UnkStruct_02187ef4::SetPointOffset(UnkStruct_020391e8 *a, s32 b) {
-    mUnk_784.mUnk_2c8[b].mUnk_04 = a->mUnk_04;
-    mUnk_784.mUnk_2c8[b].mUnk_08 = a->mUnk_08;
+void UnkStruct_02187ef4::SetPointOffset(PlaneVector *a, s32 b) {
+    mUnk_784.mUnk_2c8[b].mX = a->mX;
+    mUnk_784.mUnk_2c8[b].mY = a->mY;
 }
 
 void UnkStruct_02187ef4::SetSegmentLength(s32 a, s32 b) {
     mUnk_784.mUnk_334[b] = a;
 }
 
-void UnkStruct_02187ef4::DrawThroughPoints(UnkStruct_02039208 *a, s32 b) {
+void UnkStruct_02187ef4::DrawThroughPoints(Vector *a, s32 b) {
     mUnk_784.FlushAndDraw(a, mTotalLength, b);
 }
 

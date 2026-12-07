@@ -74,7 +74,7 @@
 - A value read once at the top that takes the last register, where an early one comes out -> a `T *const p = global;`
   declaration at the top (PrintHaltScreenInfo).
 - A member value kept for several inline tests, in the wrong register with the locals around it -> a local for the
-  value, passed to each test, its declaration among theirs (UnkStruct_020a4820::ResolveSlotObjectContact).
+  value, passed to each test, its declaration among theirs (Collider::ResolveSlotObjectContact).
 - A pointer local and a shared zero in each other's registers -> the pointer set as the first statement after the calls,
   one pointer stepped through the loop (UnkStruct_0215fed0::func_ov054_0215fed0).
 - A zeroed counter in ip and the next one in fp, both stored to each other's homes -> the order of their zero
@@ -244,7 +244,7 @@
 - A table index made from another table, and two locals set from members and then subtracted -> the index in a local of
   its own, the locals loaded after the table value and then set again (UnkStruct_020f53e4::AdvanceTimerThenFlyToTarget).
 - The address of a local object in a saved register and `add r0, rX, #4` for its base -> a reference local
-  (`UnkStruct_02039208 &w = v;`) used for the calls; also one for the member that the call takes
+  (`Vector &w = v;`) used for the calls; also one for the member that the call takes
   (Thrower::ResolveSupplyContacts).
 - An array's zeros stored through a kept address, then single elements through sp (`add r4, sp, #8` with `str` through
   r4, then `str [sp, #8]`) -> `s32 m[4] = {0};` declared at that point and plain stores, not four stores or a clearing
@@ -784,7 +784,7 @@
   field, keep their stack slots while their fields live in registers; the slot sizes say which classes
   (func_ov054_02154b8c, func_ov054_02164744).
 - `sub sp` larger than the spills by the size of a small class, nothing stored there -> the sums are members of local
-  objects of that class (12 bytes for `UnkStruct_020391e8`), one object per use. A position kept in its own register or
+  objects of that class (12 bytes for `PlaneVector`), one object per use. A position kept in its own register or
   stack slot and read with both offsets is a pointer local to the member.
 - 16 bytes of frame that nothing touches and stack parameters loaded after the first call, not at entry -> two pair
   objects with an empty destructor, one made from the parameters (`Pair q(d, e); p += q;`); a `+=` that reads the other
@@ -966,7 +966,7 @@
   leaves a slot, and not three locals, which change the order of the loads (SlotPlayer::func_v42,
   func_ov010_020fcacc, func_ov010_020fe118, Sanbo::func_v23).
 - Two members whose values are both made first, the second stored before the first -> an inline setter (a, b)
-  (UnkStruct_020a4820::ResolveSlotObjectContact).
+  (Collider::ResolveSlotObjectContact).
 - Four bytes of frame below the first vector that nothing writes, two halfwords swapped -> a halfword pair (Unk02044280)
   in the swap, its members set one by one (UnkStruct_020c2740::SetupFromPoints,
   UnkStruct_020c3ab0::func_ov129_020c4ea8).

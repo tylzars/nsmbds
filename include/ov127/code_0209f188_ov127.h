@@ -16,13 +16,13 @@ public:
     void RefreshModelMatrix();
     void RefreshAndDrawModel();
     void AdvanceFallAndTumble();
-    void StartFall(UnkStruct_02039208 a, UnkStruct_02039208 b);
+    void StartFall(Vector a, Vector b);
     void InitModelAndDeactivate(NNSG3dResFileHeader *a);
 
-    /* 00 */ UnkStruct_02039208 mPos;
-    /* 10 */ UnkStruct_02039208 mVelocity;
-    /* 20 */ UnkStruct_02039208 mGravity;
-    /* 30 */ UnkStruct_02039208 mUpAxis;
+    /* 00 */ Vector mPos;
+    /* 10 */ Vector mVelocity;
+    /* 20 */ Vector mGravity;
+    /* 30 */ Vector mUpAxis;
     /* 40 */ Quaternion mRotation;
     /* 50 */ s32 mIsActive;
     /* 54 */ UnkStruct_021255fc mModel;
@@ -59,8 +59,8 @@ public:
     /* 14bc */ UnkStruct_021249ec mPickAnimationFile;
     /* 14c4 */ UnkStruct_021249ec mLikeAnimationFile;
     /* 14cc */ UnkStruct_021249ec mHateAnimationFile;
-    /* 14d4 */ UnkStruct_02039208 mUnk_14d4;
-    /* 14e4 */ UnkStruct_020391f8 mUnk_14e4;
+    /* 14d4 */ Vector mUnk_14d4;
+    /* 14e4 */ Rotation mUnk_14e4;
 };
 
 extern const Vec3 gUpVector;

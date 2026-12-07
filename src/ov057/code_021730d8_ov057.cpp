@@ -29,45 +29,45 @@ static inline Unk02173200Fn func_ov057_021730d8_inline4() {
     return (Unk02173200Fn) &WanwanChain::func_ov057_0217359c;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
-static inline void func_ov057_02173248_inline(UnkStruct_02039208 *a, Vec3 &b) {
+static inline void func_ov057_02173248_inline(Vector *a, Vec3 &b) {
     VEC_Subtract(a, &b, a);
 }
 
-static inline void func_ov057_02173248_inline2(WanwanChain *p, s32 &i, const UnkStruct_02039208 &v) {
-    UnkStruct_020391e8 *v1 = p->mUnk_1a0;
+static inline void func_ov057_02173248_inline2(WanwanChain *p, s32 &i, const Vector &v) {
+    PlaneVector *v1 = p->mUnk_1a0;
     v1 += i;
-    v1->mUnk_04 = v.x;
-    v1->mUnk_08 = v.y;
+    v1->mX = v.x;
+    v1->mY = v.y;
     i--;
 }
 
-static inline void func_ov057_02173248_inline3(WanwanChain *p, s32 &i, const UnkStruct_02039208 &v) {
+static inline void func_ov057_02173248_inline3(WanwanChain *p, s32 &i, const Vector &v) {
     i &= 0x1f;
-    UnkStruct_020391e8 *v1 = p->mUnk_1a0;
+    PlaneVector *v1 = p->mUnk_1a0;
     v1 += i;
-    v1->mUnk_04 = v.x;
-    v1->mUnk_08 = v.y;
+    v1->mX = v.x;
+    v1->mY = v.y;
     i--;
 }
 
-static inline void func_ov057_02173248_inline4(WanwanChain *p, const UnkStruct_02039208 &v) {
+static inline void func_ov057_02173248_inline4(WanwanChain *p, const Vector &v) {
     s32 x = v.x;
     s32 y = v.y;
-    UnkStruct_020391e8 *v1 = p->mUnk_1a0;
-    UnkStruct_020391e8 *v2 = v1 + 32;
+    PlaneVector *v1 = p->mUnk_1a0;
+    PlaneVector *v2 = v1 + 32;
     for (; v1 < v2; v1++) {
-        v1->mUnk_04 = x;
-        v1->mUnk_08 = y;
+        v1->mX = x;
+        v1->mY = y;
     }
 }
 
-static inline void func_ov057_021735a0_inline(WanwanChain *p, s32 i, const UnkStruct_02039208 &v) {
-    UnkStruct_020391e8 *q = p->mUnk_1a0;
+static inline void func_ov057_021735a0_inline(WanwanChain *p, s32 i, const Vector &v) {
+    PlaneVector *q = p->mUnk_1a0;
     q += i;
-    q->mUnk_04 = v.x;
-    q->mUnk_08 = v.y;
+    q->mX = v.x;
+    q->mY = v.y;
 }
 
 BOOL LoadWanwanChainNsbmd(void) {
@@ -80,13 +80,13 @@ BOOL WanwanChain::TryInitModelRenderObject() {
     return mUnk_3b0 != 0;
 }
 
-void WanwanChain::func_ov057_021739b0(UnkStruct_02039208 *a) {
+void WanwanChain::func_ov057_021739b0(Vector *a) {
     s32 v1 = a->y - 0x4000;
     UnkStruct_021730d8 *v2 = mUnk_18;
     UnkStruct_021730d8 *v5 = v2 + 7;
     for (; v2 < v5; v2++) {
-        s32 v3 = v2->mUnk_28.mUnk_08 - 0x300;
-        UnkStruct_02039208 *v6 = &v2->mUnk_08;
+        s32 v3 = v2->mUnk_28.mY - 0x300;
+        Vector *v6 = &v2->mUnk_08;
         if (v3 < -0x8000) {
             v3 = -0x8000;
         }
@@ -98,13 +98,13 @@ void WanwanChain::func_ov057_021739b0(UnkStruct_02039208 *a) {
             v3 = 0;
             v4 = v1;
         }
-        v2->mUnk_28.mUnk_08 = v3;
+        v2->mUnk_28.mY = v3;
         v6->y = v4;
         v1 = v4 - 0x8000;
     }
 }
 
-void WanwanChain::func_ov057_02173954(UnkStruct_02039208 *a, s32 b) {
+void WanwanChain::func_ov057_02173954(Vector *a, s32 b) {
     s32 v1 = a->x;
     s32 v2 = v1 - (b >> 1);
     s32 v3 = v1 + (b >> 1);
@@ -125,8 +125,8 @@ void WanwanChain::func_ov057_02173954(UnkStruct_02039208 *a, s32 b) {
     }
 }
 
-void WanwanChain::func_ov057_02173790(UnkStruct_02039208 *a) {
-    UnkStruct_02039208 v1;
+void WanwanChain::func_ov057_02173790(Vector *a) {
+    Vector v1;
     s32 dx = mUnk_08.x;
     dx -= a->x;
     s32 dy = mUnk_08.y;
@@ -138,14 +138,14 @@ void WanwanChain::func_ov057_02173790(UnkStruct_02039208 *a) {
     v1.x = MUL_FIXED12_ROUNDED(v3, 0x8000);
     v1.y = MUL_FIXED12_ROUNDED(v4, 0x8000);
     v1.z = 0;
-    UnkStruct_02039208 v5 = *a;
-    UnkStruct_02039208 v6 = v5;
+    Vector v5 = *a;
+    Vector v6 = v5;
     v5.x = v5.x + (v1.x >> 1);
     v5.y = v5.y + (v1.y >> 1);
     UnkStruct_021730d8 *v7 = mUnk_18;
     UnkStruct_021730d8 *v10 = v7 + 7;
     for (; v7 < v10; v7++) {
-        UnkStruct_02039208 *v11 = &v7->mUnk_08;
+        Vector *v11 = &v7->mUnk_08;
         if (v5.y >= mUnk_08.y) {
             v11->x = v5.x;
             v11->y = v5.y;
@@ -162,7 +162,7 @@ void WanwanChain::func_ov057_02173790(UnkStruct_02039208 *a) {
         v6.x = v11->x;
         v6.y = v11->y;
         v6.z = v11->z;
-        v7->mUnk_28.mUnk_08 = 0;
+        v7->mUnk_28.mY = 0;
         v5.func_ov000_020a0aac_inline(v1);
     }
 }
@@ -184,24 +184,24 @@ void WanwanChain::func_ov057_021736b8() {
     }
 }
 
-void WanwanChain::func_ov057_0217368c(UnkStruct_02039208 *a) {
+void WanwanChain::func_ov057_0217368c(Vector *a) {
     func_ov057_021739b0(a);
     func_ov057_02173954(a, 0x8000);
 }
 
-UnkStruct_02039208 WanwanChain::func_ov057_02173654(s32 a) {
+Vector WanwanChain::func_ov057_02173654(s32 a) {
     UnkStruct_020030d8 *v1 = mUnk_1a0;
-    return UnkStruct_02039208(v1[a].mUnk_04, v1[a].mUnk_08, -0x40000);
+    return Vector(v1[a].mX, v1[a].mY, -0x40000);
 }
 
-void WanwanChain::func_ov057_021735a0(UnkStruct_02039208 *a) {
+void WanwanChain::func_ov057_021735a0(Vector *a) {
     UnkStruct_021730d8 *v5;
     UnkStruct_021730d8 *v6;
     s32 v4;
     func_ov057_02173954(a, 0x4000);
     s32 v2;
     {
-        UnkStruct_02039208 v1(*a);
+        Vector v1(*a);
         v1.y += mUnk_3c4;
         v2 = (mUnk_3ce + 1) & 0x1f;
         mUnk_3ce = v2;
@@ -219,7 +219,7 @@ void WanwanChain::func_ov057_021735a0(UnkStruct_02039208 *a) {
 
 void WanwanChain::func_ov057_0217359c() {}
 
-void WanwanChain::func_ov057_021734ec(UnkStruct_02039208 *a) {
+void WanwanChain::func_ov057_021734ec(Vector *a) {
     mUnk_00 = func_ov057_021730d8_inline1();
     mUnk_08.x = a->x;
     mUnk_08.y = a->y;
@@ -228,7 +228,7 @@ void WanwanChain::func_ov057_021734ec(UnkStruct_02039208 *a) {
     UnkStruct_021730d8 *v4 = v1 + 7;
     for (; v1 < v4; v1++) {
         v1->func_ov057_02173194();
-        UnkStruct_02039208 *v5 = &v1->mUnk_08;
+        Vector *v5 = &v1->mUnk_08;
         v5->x = a->x;
         v5->y = a->y;
         v5->z = a->z;
@@ -240,7 +240,7 @@ void WanwanChain::func_ov057_021734ec(UnkStruct_02039208 *a) {
     mUnk_3c4 = data_ov057_021754d0;
 }
 
-void WanwanChain::func_ov057_02173490(UnkStruct_02039208 *a) {
+void WanwanChain::func_ov057_02173490(Vector *a) {
     (this->*mUnk_00)(a);
     UnkStruct_021730d8 *v1 = mUnk_18;
     UnkStruct_021730d8 *v2 = v1 + 7;
@@ -269,26 +269,26 @@ void WanwanChain::func_ov057_021733c0() {
     mUnk_00 = func_ov057_021730d8_inline2();
 }
 
-void WanwanChain::func_ov057_02173248(UnkStruct_02039208 *a) {
+void WanwanChain::func_ov057_02173248(Vector *a) {
     {
-        UnkStruct_02039208 v1(a->x, a->y + mUnk_3c4, a->z);
+        Vector v1(a->x, a->y + mUnk_3c4, a->z);
         func_ov057_02173248_inline4(this, v1);
     }
     s32 i = 0;
     mUnk_3ce = 0;
     {
         i &= 0x1f;
-        UnkStruct_02039208 v2(a->x, a->y + mUnk_3c4, a->z);
+        Vector v2(a->x, a->y + mUnk_3c4, a->z);
         func_ov057_02173248_inline2(this, i, v2);
     }
-    UnkStruct_02039208 *v5 = a;
+    Vector *v5 = a;
     UnkStruct_021730d8 *v6 = mUnk_18;
     UnkStruct_021730d8 *v11 = v6 + 7;
     do {
         v6->mUnk_34 = 0;
-        UnkStruct_02039208 *v12 = &v6->mUnk_08;
+        Vector *v12 = &v6->mUnk_08;
         {
-            UnkStruct_02039208 v7 = *v12;
+            Vector v7 = *v12;
             func_ov057_02173248_inline(&v7, *v5);
             v7.x = v7.x >> 1;
             v7.y = v7.y >> 1;
@@ -296,7 +296,7 @@ void WanwanChain::func_ov057_02173248(UnkStruct_02039208 *a) {
             v7.y = v7.y + mUnk_3c4;
             func_ov057_02173248_inline3(this, i, v7);
         }
-        func_ov057_02173248_inline3(this, i, UnkStruct_02039208(v12->x, v12->y + mUnk_3c4, v12->z));
+        func_ov057_02173248_inline3(this, i, Vector(v12->x, v12->y + mUnk_3c4, v12->z));
         v5 = v12;
     } while (++v6 < v11);
     mUnk_00 = func_ov057_021730d8_inline3();
@@ -314,19 +314,19 @@ void WanwanChain::func_ov057_02173200() {
 void UnkStruct_021730d8::func_ov057_021731fc() {}
 
 void UnkStruct_021730d8::func_ov057_021731c0() {
-    s32 v1 = mUnk_28.mUnk_08 - 0x300;
+    s32 v1 = mUnk_28.mY - 0x300;
     if (v1 < -0x8000) {
         v1 = -0x8000;
     }
-    mUnk_28.mUnk_08 = v1;
-    mUnk_08.x = mUnk_08.x + mUnk_28.mUnk_04;
+    mUnk_28.mY = v1;
+    mUnk_08.x = mUnk_08.x + mUnk_28.mX;
     mUnk_08.y = mUnk_08.y + v1;
 }
 
 void UnkStruct_021730d8::func_ov057_02173194() {
     mUnk_34 = 0;
-    mUnk_28.mUnk_04 = 0;
-    mUnk_28.mUnk_08 = 0;
+    mUnk_28.mX = 0;
+    mUnk_28.mY = 0;
     mUnk_00 = func_ov057_021730d8_inline5();
 }
 
@@ -339,8 +339,8 @@ void UnkStruct_021730d8::func_ov057_02173140() {
 }
 
 void UnkStruct_021730d8::func_ov057_021730d8() {
-    mUnk_28.mUnk_08 = ((AdvanceRandomAndSetCaller() & 0x7fff) << 14 >> 15) + 0x4000;
-    mUnk_28.mUnk_04 = ((AdvanceRandomAndSetCaller() & 0x7fff) << 14 >> 15) - 0x2000;
+    mUnk_28.mY = ((AdvanceRandomAndSetCaller() & 0x7fff) << 14 >> 15) + 0x4000;
+    mUnk_28.mX = ((AdvanceRandomAndSetCaller() & 0x7fff) << 14 >> 15) - 0x2000;
     mUnk_34 = 0;
     mUnk_00 = func_ov057_021730d8_inline6();
 }

@@ -20,7 +20,7 @@
 #include "autoload_2/code_0204c568.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 static inline BOOL func_ov082_02179f7c_inline(s32 a, s32 b) {
     return a == b;
@@ -100,7 +100,7 @@ BOOL IYukidama::func_ov082_0217a0ac(s32 a) {
                     mCollider.mUnk_14.mHalfHeight = v4;
                     mCenterOffset.y = v4;
                     mCollider.mUnk_14.mOffsetY = v4;
-                    mBoundsOffset.mUnk_08 = v4 >> 12;
+                    mBoundsOffset.mY = v4 >> 12;
                 }
             }
             mVelocity.y = 0;
@@ -117,15 +117,15 @@ BOOL IYukidama::func_ov082_0217a0ac(s32 a) {
             return TRUE;
         }
         if (mVelocity.x > 0) {
-            mRotation.mUnk_08 -= 0x406;
+            mRotation.mAngleZ -= 0x406;
         } else {
-            mRotation.mUnk_08 = mRotation.mUnk_08 + 0x406;
+            mRotation.mAngleZ = mRotation.mAngleZ + 0x406;
         }
     }
     return TRUE;
 }
 
-BOOL func_ov082_02179f7c(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
+BOOL func_ov082_02179f7c(Collider *a, Collider *b) {
     ReactiveObject *v2;
     u8 v3;
     ReactiveObject *v1 = (ReactiveObject *) b->mOwner;
@@ -169,12 +169,12 @@ s32 IYukidama::TryInitOnCreate() {
     }
     func_0205a2d8(mIYukidamaNsbmd.mUnk_58, 1, 0x80);
     func_0205a2d8(mIYukidamaNsbmd.mUnk_58, 1, 0x400);
-    mEndBoundsSize.mUnk_04 = 0x40;
-    mEndBoundsSize.mUnk_08 = 0x40;
-    mBoundsOffset.mUnk_04 = 0;
-    mBoundsOffset.mUnk_08 = 8;
-    mViewBoundsSize.mUnk_04 = 0x40;
-    mViewBoundsSize.mUnk_08 = 0x40;
+    mEndBoundsSize.mX = 0x40;
+    mEndBoundsSize.mY = 0x40;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 8;
+    mViewBoundsSize.mX = 0x40;
+    mViewBoundsSize.mY = 0x40;
     mScale.x = 0x400;
     mScale.y = 0x400;
     mScale.z = 0x400;
@@ -216,12 +216,12 @@ Unk0204c9a4W data_ov082_0217b928 = {{func_ov082_0217a53c, 0x9c, 0xb5}, LoadIYuki
 const Unk020abcfcB data_ov082_0217b868 = {1, -0x4000, 0x3000, 0};
 
 s32 IYukidama::DrawObject() {
-    UnkStruct_02039208 v1 = mPos;
-    UnkStruct_020391f8 v2 = mRotation;
+    Vector v1 = mPos;
+    Rotation v2 = mRotation;
     v1.y = v1.y + mCenterOffset.y;
     func_ov000_020a04c0(&v1, &v2, 1);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    ConcatRotationsYXZ(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
     mIYukidamaNsbmd.mUnk_60 = data_0208b6e8;
     mIYukidamaNsbmd.DrawWithScale(&mScale);
     return TRUE;
@@ -241,7 +241,7 @@ s32 IYukidama::ReactToHazard() {
 }
 
 void IYukidama::ReactToEnemyContact() {
-    UnkStruct_02039208 v1;
+    Vector v1;
     v1 = ComputeVectorSum(&mPos, &mCenterOffset);
     if (mScale.x < 0xc00) {
         func_02022220(v1);
@@ -268,12 +268,12 @@ BOOL IYukidama::AdvanceSoundStartedFlightState() {
 }
 
 void IYukidama::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
-    s16 v1 = mRotation.mUnk_06;
+    s16 v1 = mRotation.mAngleY;
     ReactiveObject::StartDefeatedFlight(a, b, c, d);
-    mRotation.mUnk_06 = v1;
+    mRotation.mAngleY = v1;
 }
 
 const Unk020abcfcB data_ov082_0217b878 = {1, 0x6000, 0x7000, 0x7000};
 const Unk020abcfcB data_ov082_0217b858 = {1, -0x4000, 0x3000, 0x8000};
-const Unk020a47a0 data_ov082_0217b888 = {0,  0x8000, 0x7000, 0x7000, 4,
-                                         10, 0x93,   0,      0,      (Unk020a4820Fn) func_ov082_02179f7c};
+const ColliderParams data_ov082_0217b888 = {0,  0x8000, 0x7000, 0x7000, 4,
+                                            10, 0x93,   0,      0,      (Unk020a4820Fn) func_ov082_02179f7c};

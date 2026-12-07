@@ -6,7 +6,7 @@
 class LineRider;
 class UnkStruct_020a0edc;
 class UnkStruct_02019c88;
-class UnkStruct_02039208;
+class Vector;
 
 class UnkStruct_0201a524 {
 public:
@@ -43,12 +43,11 @@ public:
     void func_0201a034(LineRider *a);
     void func_0201a0e4();
     void func_0201a1fc();
-    void func_0201a2f8(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e, s16 f, u8 g, UnkStruct_02039208 *h, u8 i,
-                       u8 j);
+    void func_0201a2f8(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e, s16 f, u8 g, Vector *h, u8 i, u8 j);
 
-    /* 28 */ UnkStruct_020391e8 mUnk_28;
-    /* 34 */ UnkStruct_020391e8 mUnk_34;
-    /* 40 */ UnkStruct_020391e8 mUnk_40;
+    /* 28 */ PlaneVector mUnk_28;
+    /* 34 */ PlaneVector mUnk_34;
+    /* 40 */ PlaneVector mUnk_40;
     /* 4c */ s32 mUnk_4c;
     /* 50 */ s32 mUnk_50;
     /* 54 */ s32 mUnk_54;

@@ -9,7 +9,7 @@
 #include "main/code_0200a234.h"
 #include "main/code_02018fb8.h"
 
-class UnkStruct_02039208;
+class Vector;
 
 class CourseScene : public UnkStruct_020137b8 {
 public:
@@ -39,7 +39,7 @@ public:
     /* 0x121c */ TransientPool mUnk_121c;
     /* 0x4cc4 */ ModelProjectilePool mUnk_4cc4;
     /* 0x6360 */ UnkStruct_02019948 mUnk_6360;
-    /* 0x63f0 */ UnkStruct_020391e8 mPulseScale;
+    /* 0x63f0 */ PlaneVector mPulseScale;
     /* 0x63fc */ s32 mState;
     /* 0x6400 */ s32 mStep;
     /* 0x6404 */ u8 pad_6404[0x640c - 0x6404];

@@ -16,7 +16,7 @@ static inline BOOL func_ov000_02098a10_inline(SlotPlayer *p) {
     return p->mInvulnerableTimer != 0 || p->mUnk_7c1 != 0;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Process *func_ov035_021439bc(void) {
     return new Bakudan;
@@ -44,9 +44,9 @@ s32 Bakudan::TryCreateModelsOrLocateTex() {
     return TRUE;
 }
 
-void Bakudan::ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b) {}
+void Bakudan::ResolveEnemyContact(Collider *a, ReactiveObject *b) {}
 
-void Bakudan::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
+void Bakudan::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     if (func_ov000_02098a10_inline((SlotPlayer *) b)) {
         return;
     }
@@ -74,9 +74,9 @@ void Bakudan::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
 
 BOOL Bakudan::AdvanceDefeatedFlightState() {
     if (mFacing != 0) {
-        mRotation.mUnk_08 = mRotation.mUnk_08 + 0x300;
+        mRotation.mAngleZ = mRotation.mAngleZ + 0x300;
     } else {
-        mRotation.mUnk_08 = mRotation.mUnk_08 - 0x300;
+        mRotation.mAngleZ = mRotation.mAngleZ - 0x300;
     }
     AdvanceVelocityY();
     AdvancePosByVelocity();
@@ -117,7 +117,7 @@ BOOL Bakudan::func_ov035_021434ac(s32 a) {
         AdvancePositionByAngle();
         s32 v = data_ov000_020cae0c[gCurrentSlot];
         if (mPos.y <= v) {
-            UnkStruct_02039208 b;
+            Vector b;
             if (mUnk_4cd == 0) {
                 s32 v2 = mPos.z;
                 s32 v1 = mPos.x;
@@ -157,7 +157,7 @@ BOOL Bakudan::func_ov035_021434ac(s32 a) {
 }
 
 void Bakudan::func_ov035_02143484() {
-    UnkStruct_02039208 *p = &mVelocity;
+    Vector *p = &mVelocity;
     p->y = p->y + 0x400;
     if (p->y > -0xa00) {
         p->y = -0xa00;
@@ -165,8 +165,8 @@ void Bakudan::func_ov035_02143484() {
 }
 
 void Bakudan::func_ov035_02143428() {
-    UnkStruct_02039208 a;
-    UnkStruct_02039208 *p = &mPos;
+    Vector a;
+    Vector *p = &mPos;
     a.x = p->x;
     a.y = p->y;
     a.z = p->z;
@@ -188,12 +188,12 @@ s32 Bakudan::TryInitOnCreate() {
     mUnk_4c4 = data_ov000_020cae0c[gCurrentSlot];
     mCollider.SetupCollider(this, &data_ov035_02143a48, 0);
     mCollider.AddToColliderList();
-    mEndBoundsSize.mUnk_04 = 0x10;
-    mEndBoundsSize.mUnk_08 = 0x10;
-    mBoundsOffset.mUnk_04 = 0;
-    mBoundsOffset.mUnk_08 = 0;
-    mViewBoundsSize.mUnk_04 = 0x10;
-    mViewBoundsSize.mUnk_08 = 0x10;
+    mEndBoundsSize.mX = 0x10;
+    mEndBoundsSize.mY = 0x10;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0;
+    mViewBoundsSize.mX = 0x10;
+    mViewBoundsSize.mY = 0x10;
     SetCurrentFunc(&Bakudan::func_ov035_021434ac, 0);
     return TRUE;
 }
@@ -211,11 +211,11 @@ s32 Bakudan::TryPassDrawGate() {
 }
 
 s32 Bakudan::DrawObject() {
-    UnkStruct_02039208 a = mPos;
-    UnkStruct_020391f8 b = mRotation;
+    Vector a = mPos;
+    Rotation b = mRotation;
     func_ov000_020a04c0(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-    ConcatRotationsYXZ(&data_0208b6e8, b.mUnk_04, b.mUnk_06, b.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, b.mAngleX, b.mAngleY, b.mAngleZ);
     mBakudanNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
     mBakudanNsbmdAndNsbca.DrawWithScale(&mScale);
     return TRUE;
@@ -229,4 +229,4 @@ s32 Bakudan::Release() {
     return TRUE;
 }
 
-const Unk020a47a0 data_ov035_02143a48 = {0, 0, 0x8000, 0x8000, 4, 0xa, 0x83, -2, 0, func_ov000_02098c78};
+const ColliderParams data_ov035_02143a48 = {0, 0, 0x8000, 0x8000, 4, 0xa, 0x83, -2, 0, func_ov000_02098c78};

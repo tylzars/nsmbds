@@ -35,7 +35,7 @@
 #include "registers.h"
 #include "code_02063894.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 void CourseScene::InitCourseSetup() {
     data_02085e0c = 1;
@@ -109,8 +109,8 @@ void CourseScene::InitCourseSetup() {
     mInputClearPending[1] = 0;
     mMenuScale = 0;
     mCounterOffset = 0;
-    mPulseScale.mUnk_04 = 0x1000;
-    mPulseScale.mUnk_08 = 0x1000;
+    mPulseScale.mX = 0x1000;
+    mPulseScale.mY = 0x1000;
     mPulseAngle = 0xe434;
     data_ov000_020ca890 = 0;
     if ((data_02085abc & 2) != 0) {
@@ -154,7 +154,7 @@ void CourseScene::InitCourseSetup() {
     } else {
         *&data_ov000_020ca928[1] = func_0201e64c(data_ov000_020ca8f4.mUnk_08[1], 1);
     }
-    UnkStruct_02039208 v5;
+    Vector v5;
     s32 v8;
     for (v8 = 0; v8 < 2; v8++) {
         s32 v9 = 0;
@@ -197,7 +197,7 @@ void CourseScene::InitCourseSetup() {
         v16 = 1;
     }
     s32 slotIndex;
-    UnkStruct_020391f8 *v18 = NULL;
+    Rotation *v18 = NULL;
     SlotPlayer *v19 = NULL;
     for (slotIndex = 0; slotIndex < 2; slotIndex++) {
         v19->SetSlotObject(slotIndex);

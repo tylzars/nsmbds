@@ -17,7 +17,7 @@
 #include "main/code_02025a44.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 static inline BOOL func_ov097_02186c40_inline(HeightBump *p) {
     return p->mUnk_00 == &HeightBump::NopHandler;
@@ -80,13 +80,13 @@ void UnkStruct_02188984::func_ov097_021872d0() {
                     if (v11) {
                         s32 v12 = v7->mPos.x - v10;
                         if (v12 >= -0x10000 && v12 < 0x10000) {
-                            UnkStruct_020391e8 v13;
+                            PlaneVector v13;
                             if (v12 < 0) {
-                                v13.mUnk_04 = -0xc00;
+                                v13.mX = -0xc00;
                             } else {
-                                v13.mUnk_04 = 0xc00;
+                                v13.mX = 0xc00;
                             }
-                            v13.mUnk_08 = 0x3000;
+                            v13.mY = 0x3000;
                             ((SlotPlayer *) v7)->TryKnockBackHeavy(&v13, 0);
                             break;
                         }
@@ -130,8 +130,8 @@ s32 UnkStruct_02188984::TryInitOnCreate() {
     mUnk_3f4.mUnk_00 = data_ov097_021886d8[0];
     mUnk_3f4.mUnk_04 = data_ov097_021886d8[1];
     mUnk_3f4.mUnk_08 = data_ov097_021886d8[2];
-    mViewBoundsSize.mUnk_04 = v1 << 4;
-    mViewBoundsSize.mUnk_08 = 0x20;
+    mViewBoundsSize.mX = v1 << 4;
+    mViewBoundsSize.mY = 0x20;
     HeightBump *v2 = mUnk_49c;
     HeightBump *v3 = v2 + 1;
     for (; v2 < v3; v2++) {
@@ -218,7 +218,7 @@ s32 UnkStruct_02188984::DrawObject() {
         v1++;
     } while (v1 < v2);
     NNS_G3dGeFlushBuffer();
-    UnkStruct_02039208 v4(mPos);
+    Vector v4(mPos);
     func_ov000_020a04c0(&v4, NULL, 1);
     G3_LoadMtx43(&data_02085b20);
     mUnk_400.func_ov097_021863d8(&v4, mUnk_4b4, mUnk_53c, mUnk_538, !v3);

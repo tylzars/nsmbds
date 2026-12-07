@@ -11,7 +11,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 static inline Unk02145214Fn func_ov034_02142900_inline() {
     return &NetNokonoko::func_ov034_02142900;
@@ -197,8 +197,8 @@ BOOL NetNokonoko::func_ov034_02142900(s32 a) {
         if ((mUnk_08 & 0x1000) != 0) {
             v1 = v1 << 1;
         }
-        mRotation.mUnk_06 = mRotation.mUnk_06 + v1;
-        if (mRotation.mUnk_06 == data_ov034_02144f58[mDepthIndex]) {
+        mRotation.mAngleY = mRotation.mAngleY + v1;
+        if (mRotation.mAngleY == data_ov034_02144f58[mDepthIndex]) {
             if (mUnk_4b4 == 0) {
                 SetCurrentFunc(func_ov034_02142c54_inline(), 0);
             } else {
@@ -206,7 +206,7 @@ BOOL NetNokonoko::func_ov034_02142900(s32 a) {
             }
             return TRUE;
         }
-        s32 v2 = mRotation.mUnk_06;
+        s32 v2 = mRotation.mAngleY;
         if (v2 == 0x4000 || v2 == -0x4000) {
             mPos.z = data_ov000_020c4ed8[mDepthIndex];
         }
@@ -251,12 +251,12 @@ BOOL NetNokonoko::func_ov034_02142660(s32 a) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         s32 v1 = data_ov000_020c4ec4[mDepthIndex] * data_ov000_020c4ed0[mFacing];
-        if (mRotation.mUnk_06 != data_ov034_02144f58[mDepthIndex]) {
+        if (mRotation.mAngleY != data_ov034_02144f58[mDepthIndex]) {
             if ((mUnk_08 & 0x1000) != 0) {
                 v1 = v1 << 1;
             }
-            mRotation.mUnk_06 += v1;
-            s32 v2 = mRotation.mUnk_06;
+            mRotation.mAngleY += v1;
+            s32 v2 = mRotation.mAngleY;
             if (v2 == 0x4000 || v2 == -0x4000) {
                 mPos.z = data_ov000_020c4ed8[mDepthIndex];
             }
@@ -294,7 +294,7 @@ s32 NetNokonoko::TryInitOnCreate() {
     mUnk_4ac = 0x10000;
     mUnk_4b4 = (mUnk_08 & 0x10) >> 4;
     mDepthIndex = (mUnk_08 & 0x100) >> 8;
-    mRotation.mUnk_06 = data_ov034_02144f58[mDepthIndex];
+    mRotation.mAngleY = data_ov034_02144f58[mDepthIndex];
     if (mUnk_4b4 == 0) {
         mFacing = func_ov000_0209acd4(this, &mPos);
         SetCurrentFunc(func_ov034_02142c54_inline2(), 0);
@@ -319,7 +319,7 @@ BOOL NetNokonoko::AdvanceNormalState() {
 void NetNokonoko::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
     mTargetVelocity.y = -0x4000;
     ReactiveObject::StartDefeatedFlight(a, b, c, d);
-    mRotation.mUnk_06 = 0;
+    mRotation.mAngleY = 0;
     if (mDepthIndex != 0) {
         mPos.z = -0x100000;
     } else {
@@ -333,7 +333,7 @@ void NetNokonoko::ReactToStomp() {
     StartDefeatedFlight(0, 0, -0x300, 0);
 }
 
-void NetNokonoko::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
+void NetNokonoko::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     s32 v1 = a->mUnk_3c[0];
     s32 v2 = func_ov000_0209a80c(a, 0x480, 1, 0);
     if (v2 != 0) {
@@ -350,16 +350,16 @@ void NetNokonoko::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject
 s32 NetNokonoko::DrawObject() {
     mNetNokonokoNsbmdAndNsbca.func_ov034_02142104(0, mUnk_08 & 1);
     mNetNokonokoNsbmdAndNsbca.func_ov034_02142104(1, mUnk_08 & 1);
-    UnkStruct_02039208 a = mPos;
-    UnkStruct_020391f8 b = mRotation;
+    Vector a = mPos;
+    Rotation b = mRotation;
     func_ov000_020a04c0(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
     RefreshDrawScale();
-    func_02044888(&data_0208b6e8, b.mUnk_06);
+    func_02044888(&data_0208b6e8, b.mAngleY);
     ConcatTranslationMatrix(&data_0208b6e8, 0, 0x8000, 0);
-    func_020448b4(&data_0208b6e8, b.mUnk_04);
+    func_020448b4(&data_0208b6e8, b.mAngleX);
     ConcatTranslationMatrix(&data_0208b6e8, 0, -0x8000, 0);
-    func_0204485c(&data_0208b6e8, b.mUnk_08);
+    func_0204485c(&data_0208b6e8, b.mAngleZ);
     mNetNokonokoNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
     mNetNokonokoNsbmdAndNsbca.DrawWithScale(&mDrawScale);
     return TRUE;
@@ -405,15 +405,15 @@ void UnkStruct_020194e0::func_ov034_02142104(u32 b, u32 c) {
     v1->mTexPlttBase = v2 + v3;
 }
 
-void func_ov034_02141f58(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
+void func_ov034_02141f58(Collider *a, Collider *b) {
     ReactiveObject *p = (ReactiveObject *) a->mOwner;
     ReactiveObject *q = (ReactiveObject *) b->mOwner;
-    UnkStruct_020391e8 *v = &a->mUnk_30;
-    UnkStruct_020391e8 *w = &b->mUnk_30;
-    p->mOwnContactPoint.mUnk_04 = v->mUnk_04;
-    p->mOwnContactPoint.mUnk_08 = v->mUnk_08;
-    p->mOtherContactPoint.mUnk_04 = w->mUnk_04;
-    p->mOtherContactPoint.mUnk_08 = w->mUnk_08;
+    PlaneVector *v = &a->mUnk_30;
+    PlaneVector *w = &b->mUnk_30;
+    p->mOwnContactPoint.mX = v->mX;
+    p->mOwnContactPoint.mY = v->mY;
+    p->mOtherContactPoint.mX = w->mX;
+    p->mOtherContactPoint.mY = w->mY;
     if (q->mGroup == 2) {
         if ((u16) (a->mUnk_a2 & 0xfffe)) {
             a->mUnk_a6 |= 2;
@@ -466,7 +466,7 @@ const u16 data_ov034_02144f4c[2] = {0, 2};
 const Unk0216c014 data_ov034_02144f5c = {0, 0x3000, 0x6000};
 const Unk0216c014 data_ov034_02144f68 = {0, 0, 0xc000};
 const Unk0216c014 data_ov034_02144f74 = {0, 0, 0};
-const Unk020a47a0 data_ov034_02144f80 = {0, 0xb000, 0x8000, 0xb000, 4, 0, 0x93, 0xfffe, 0, func_ov034_02141f58};
+const ColliderParams data_ov034_02144f80 = {0, 0xb000, 0x8000, 0xb000, 4, 0, 0x93, 0xfffe, 0, func_ov034_02141f58};
 
 Unk0204c9a4W data_ov034_02145200 = {{func_ov034_02143038, 0x60, 0xf4}, LoadNetNokonokoFiles};
 

@@ -29,7 +29,7 @@ public:
     void Draw();
     void GetPointPastEndAndAngle(s32 *a, s32 *b, u16 *c, s32 d);
     void Update();
-    void InitAtPosition(UnkStruct_02039208 *a, u8 b);
+    void InitAtPosition(Vector *a, u8 b);
     void FlushAndDrawStrip();
     void UpdateStripPointPairs();
     void func_ov010_020cc6b0();
@@ -58,10 +58,10 @@ public:
 class UnkStruct_020ccb50 {
 public:
     void func_ov010_020ccb50();
-    UnkStruct_02039208 GetOffsetPosition();
+    Vector GetOffsetPosition();
     void FlushAndDraw();
     void Update();
-    void InitAtPosition(UnkStruct_02039208 *a);
+    void InitAtPosition(Vector *a);
     void func_ov010_020cccf8();
     void func_ov010_020ccf1c();
     void func_ov010_020ccfc0();
@@ -69,10 +69,10 @@ public:
     void func_ov010_020cd09c();
     void DrawCurveStrip();
 
-    /* 000 */ UnkStruct_020391e8 mControlPoints[4];
+    /* 000 */ PlaneVector mControlPoints[4];
     /* 030 */ u8 pad_030[0x70];
     /* 0a0 */ Vec3 mPosition;
-    /* 0ac */ UnkStruct_02039208 mOffset;
+    /* 0ac */ Vector mOffset;
     /* 0bc */ Unk020ccb50Fn mUpdateFunc;
     /* 0c4 */ Unk020ccb50Fn mDrawFunc;
     /* 0cc */ s32 mUnk_cc;
@@ -87,16 +87,16 @@ public:
 
 class UnkStruct_020cd5c8 {
 public:
-    void DrawCurveStripAt(UnkStruct_02039208 *a);
+    void DrawCurveStripAt(Vector *a);
     void func_ov010_020cd400(s32 a, s32 b, u16 c, s32 d);
     void func_ov010_020cd420();
     void func_ov010_020cd5c8();
     void func_ov010_020cd5e4();
     void func_ov010_020cd644(u8 a, u8 b);
-    void GetEndOffset(UnkStruct_020391e8 *a);
+    void GetEndOffset(PlaneVector *a);
     void FlushAndDraw();
     void Update();
-    void InitAtPosition(UnkStruct_02039208 *a, s32 b, s32 c);
+    void InitAtPosition(Vector *a, s32 b, s32 c);
     void func_ov010_020cd7e0();
     void func_ov010_020cd86c();
     void func_ov010_020cd8e0();
@@ -108,14 +108,14 @@ public:
     void func_ov010_020cdb04();
     s32 func_ov010_020cdb64();
 
-    /* 000 */ UnkStruct_020391e8 mControlPoints[3];
-    /* 024 */ UnkStruct_020391e8 mUnk_24[9];
-    /* 090 */ UnkStruct_020391e8 mEndOffset;
+    /* 000 */ PlaneVector mControlPoints[3];
+    /* 024 */ PlaneVector mUnk_24[9];
+    /* 090 */ PlaneVector mEndOffset;
     /* 09c */ s32 mUnk_9c;
     /* 0a0 */ s32 mUnk_a0;
     /* 0a4 */ u16 mUnk_a4;
     /* 0a6 */ u8 mUnk_a6;
-    /* 0a8 */ UnkStruct_02039208 mPosition;
+    /* 0a8 */ Vector mPosition;
     /* 0b8 */ Unk020cd5c8Fn mUpdateFunc;
     /* 0c0 */ s32 mUnk_c0;
     /* 0c4 */ s32 mUnk_c4;
@@ -135,5 +135,5 @@ public:
     /* 0ea */ u8 mFinished;
 };
 
-UnkStruct_020391e8 *WriteCurveFromControlPoints(UnkStruct_020391e8 *firstPoint, UnkStruct_020391e8 *controlEnd,
-                                                UnkStruct_020391e8 *out, s32 count, s32 step);
+PlaneVector *WriteCurveFromControlPoints(PlaneVector *firstPoint, PlaneVector *controlEnd, PlaneVector *out, s32 count,
+                                         s32 step);

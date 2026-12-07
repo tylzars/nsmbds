@@ -11,7 +11,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Process *func_ov024_0213f030(void) {
     return new Firebar1;
@@ -43,7 +43,7 @@ void Firebar1::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void Firebar1::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
+void Firebar1::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     if (GetBlueShellSlideKind(b) == 1) {
         return;
     }
@@ -89,14 +89,14 @@ BOOL Firebar1::func_ov024_0213ecc0() {
                 s32 k = i + mUnk_1cba;
                 s32 x = mUnk_1ab4[k].x;
                 s32 y = mUnk_1ab4[k].y + 0x8000;
-                UnkStruct_020a4820 *q = &mUnk_4b4[k];
+                Collider *q = &mUnk_4b4[k];
                 q->mUnk_14.mOffsetX = x;
                 q->mUnk_14.mOffsetY = y;
             }
             v3 += 12;
         }
         mFirebar1Nsbtp.AdvanceAnimationFrame();
-        mRotation.mUnk_08 = mRotation.mUnk_08 + 0xa3d;
+        mRotation.mAngleZ = mRotation.mAngleZ + 0xa3d;
     }
     return TRUE;
 }
@@ -172,14 +172,14 @@ s32 Firebar1::AdvanceOnExecute() {
 }
 
 s32 Firebar1::DrawObject() {
-    UnkStruct_02039208 a;
+    Vector a;
     a.x = mScale.x;
     a.y = mScale.y;
     a.z = mScale.z;
     a.x = 0x900;
     a.y = 0x900;
     a.z = 0x900;
-    UnkStruct_02039208 b;
+    Vector b;
     b.x = 0;
     b.y = 0;
     b.z = 0;
@@ -188,7 +188,7 @@ s32 Firebar1::DrawObject() {
     b.z = mPos.z;
     b.y = b.y + 0x8000;
     func_02044814(&data_0208b6e8, b.x, b.y, b.z);
-    ConcatRotationsYXZ(&data_0208b6e8, mRotation.mUnk_04, mRotation.mUnk_06, mRotation.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
     mFirebar1Nsbmd.mUnk_60 = data_0208b6e8;
     mFirebar1Nsbmd.DrawWithScale(&a);
     for (u8 i = 0; i < mUnk_1cba; i++) {
@@ -198,7 +198,7 @@ s32 Firebar1::DrawObject() {
         b.x = b.x + mUnk_1ab4[i].x;
         b.y = b.y + 0x8000 + mUnk_1ab4[i].y;
         func_02044814(&data_0208b6e8, b.x, b.y, b.z);
-        ConcatRotationsYXZ(&data_0208b6e8, mRotation.mUnk_04, mRotation.mUnk_06, mRotation.mUnk_08);
+        ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
         mFirebar1Nsbmd.mUnk_60 = data_0208b6e8;
         mFirebar1Nsbmd.DrawWithScale(&mScale);
         if (mUnk_1cbc == 1) {
@@ -208,7 +208,7 @@ s32 Firebar1::DrawObject() {
             b.x = b.x + mUnk_1ab4[i + mUnk_1cba].x;
             b.y = b.y + 0x8000 + mUnk_1ab4[i + mUnk_1cba].y;
             func_02044814(&data_0208b6e8, b.x, b.y, b.z);
-            ConcatRotationsYXZ(&data_0208b6e8, mRotation.mUnk_04, mRotation.mUnk_06, mRotation.mUnk_08);
+            ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
             mFirebar1Nsbmd.mUnk_60 = data_0208b6e8;
             mFirebar1Nsbmd.DrawWithScale(&mScale);
         }
@@ -227,5 +227,5 @@ s32 Firebar1::Release() {
 
 Unk0213f93cFn data_ov024_0213fac0 = &Firebar1::func_ov024_0213ecc0;
 
-const Unk020a47a0 data_ov024_0213f230 = {0, 0x8000, 0x4000, 0x4000, 4, 0, 0x83, 4, 0, func_ov000_02098c78};
+const ColliderParams data_ov024_0213f230 = {0, 0x8000, 0x4000, 0x4000, 4, 0, 0x83, 4, 0, func_ov000_02098c78};
 Unk0204c9a4W data_ov024_0213f928 = {{func_ov024_0213f030, 0x41, 0x4f}, LoadFirebar1Files};

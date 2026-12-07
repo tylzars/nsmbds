@@ -19,8 +19,8 @@ public:
     void func_ov087_0217e244();
     BOOL func_ov087_0217e390(s32 a, s32 b, s32 c, u8 d);
 
-    /* 00 */ UnkStruct_020391e8 mUnk_00;
-    /* 0c */ UnkStruct_020391e8 mUnk_0c;
+    /* 00 */ PlaneVector mUnk_00;
+    /* 0c */ PlaneVector mUnk_0c;
     /* 18 */ u8 mUnk_18;
     /* 19 */ u8 mUnk_19;
     /* 1a */ u8 mUnk_1a;
@@ -63,8 +63,8 @@ public:
 
     /* 3f4 */ UnkStruct_0217e420 mUnk_3f4[3];
     /* 454 */ u8 pad_454[8];
-    /* 45c */ Unk020a47a0 mUnk_45c;
-    /* 478 */ UnkStruct_020391e8 mUnk_478;
+    /* 45c */ ColliderParams mUnk_45c;
+    /* 478 */ PlaneVector mUnk_478;
     /* 484 */ u16 mUnk_484;
     /* 486 */ u8 mUnk_486;
     /* 487 */ u8 pad_487;
@@ -107,9 +107,9 @@ extern const s32 data_ov087_0217f510[4];
 extern const s32 data_ov087_0217f520[4];
 extern const s32 data_ov087_0217f530[4];
 extern const s32 data_ov087_0217f540[4][2];
-extern const Unk020a47a0 data_ov087_0217f560[4];
-extern const Unk0200ace4 data_ov087_0217f5d0;
-extern const Unk020a47a0 data_ov087_0217f5e0;
+extern const ColliderParams data_ov087_0217f560[4];
+extern const BoundsRect data_ov087_0217f5d0;
+extern const ColliderParams data_ov087_0217f5e0;
 extern Unk0201bc50A data_ov087_0217f60c;
 
-void func_ov087_0217f388(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
+void func_ov087_0217f388(Collider *a, Collider *b);

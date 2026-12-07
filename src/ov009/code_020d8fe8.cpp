@@ -10,7 +10,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 TtlBird *data_ov009_020dc1a0;
 
@@ -67,7 +67,7 @@ s32 TtlBird::DrawObject() {
     }
     for (s32 v1 = 0; v1 < 2; v1++) {
         if (mEntries[v1].mState != 0) {
-            UnkStruct_02039208 v2(mEntries[v1].mScale, mEntries[v1].mScale, mEntries[v1].mScale);
+            Vector v2(mEntries[v1].mScale, mEntries[v1].mScale, mEntries[v1].mScale);
             func_02044814(&data_0208b6e8, mEntries[v1].mPos.x, mEntries[v1].mPos.y, mEntries[v1].mPos.z);
             func_02044888(&data_0208b6e8, mEntries[v1].mAngleX);
             mTtlBirdNsbmdAndNsbca.DrawWithMatrixAndScale(&data_0208b6e8, &v2);

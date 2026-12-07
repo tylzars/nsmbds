@@ -9,7 +9,7 @@
 #include "main/code_0201e64c.h"
 #include "main/code_020204d0.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 const u8 data_ov025_021413d4[] = {6, 7, 0, 0};
 const u16 data_ov025_021413d8[] = {0x38, 0x18, 0x28, 8};
@@ -53,7 +53,7 @@ BOOL UnkStruct_021416c4::func_ov025_0213cdec(SlotPlayer *a) {
     s32 v4 = v3 + v1[2];
     s32 v5 = v1[1];
     s32 v6 = v5 - v1[3];
-    UnkStruct_02039208 *v2 = &a->mPos;
+    Vector *v2 = &a->mPos;
     if (v3 <= v2->x && v2->x <= v4 && v5 >= v2->y && v2->y >= v6) {
         return TRUE;
     }
@@ -65,7 +65,7 @@ static inline SlotPlayer *func_ov025_0213c544_inline(u32 a) {
 }
 
 void UnkStruct_021416c4::func_ov025_0213cc8c(SlotPlayer *a, s32 b) {
-    UnkStruct_02039208 v1(0, 0, 0x80000);
+    Vector v1(0, 0, 0x80000);
     u8 v2 = 0;
     s8 v3 = a->mOwnerSlot;
     if (a->mMoveSpeed <= -0x800) {
@@ -135,7 +135,7 @@ BOOL UnkStruct_021416c4::func_ov025_0213cb90() {
 void UnkStruct_021416c4::func_ov025_0213c7ec(SlotPlayer *a) {
     s32 v11;
     u8 v1 = 0;
-    UnkStruct_02039208 v2(0, 0, 0x80000);
+    Vector v2(0, 0, 0x80000);
     u8 v6;
     u8 v7;
     u8 i;
@@ -241,7 +241,7 @@ void UnkStruct_021416c4::func_ov025_0213c7ec(SlotPlayer *a) {
 
 void UnkStruct_021416c4::func_ov025_0213c628(SlotPlayer *a, SlotPlayer *b, u8 c) {
     u8 v1 = 0;
-    UnkStruct_02039208 v2;
+    Vector v2;
     v2.x = 0;
     v2.y = 0;
     v2.z = 0x80000;
@@ -260,11 +260,11 @@ void UnkStruct_021416c4::func_ov025_0213c628(SlotPlayer *a, SlotPlayer *b, u8 c)
         v2.y = ((((func_ov000_0209a0e8() >> 18) & 0x7f) + 0x20) << 12) - gViewTop[v4];
     }
     v2.y = v2.y + data_ov025_021413e0[c];
-    Unk0200ace4 v6;
-    v6.mUnk_00 = mBoundsOffset.mUnk_04 << 12;
-    v6.mUnk_04 = mBoundsOffset.mUnk_08 << 12;
-    v6.mUnk_08 = mEndBoundsSize.mUnk_04 << 11;
-    v6.mUnk_0c = mEndBoundsSize.mUnk_08 << 11;
+    BoundsRect v6;
+    v6.mUnk_00 = mBoundsOffset.mX << 12;
+    v6.mUnk_04 = mBoundsOffset.mY << 12;
+    v6.mUnk_08 = mEndBoundsSize.mX << 11;
+    v6.mUnk_0c = mEndBoundsSize.mY << 11;
     if (func_0200ae9c(&v2, &v6, v5) == 0) {
         if (v3 != 0) {
             v2.x = gViewLeft[v5] - 0x10000;

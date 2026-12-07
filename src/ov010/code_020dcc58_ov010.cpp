@@ -2,7 +2,7 @@
 #include "autoload_3/data_0208af3c.h"
 #include "ov000/code_020adc74.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 inline UnkStruct_02125b80::~UnkStruct_02125b80() {}
 
@@ -126,12 +126,12 @@ s32 VerticalMover::TryInitOnCreate() {
     mHomeY = mPos.y;
     u32 initWord = mUnk_08;
     s32 distance = (initWord & 0xf00) >> 8;
-    mBoundsOffset.mUnk_04 = 0x40;
-    mBoundsOffset.mUnk_08 = 0;
-    mEndBoundsSize.mUnk_04 = 0x80;
-    mEndBoundsSize.mUnk_08 = (distance << 5) + 0x80;
-    mViewBoundsSize.mUnk_04 = 0x80;
-    mViewBoundsSize.mUnk_08 = (distance << 5) + 0x80;
+    mBoundsOffset.mX = 0x40;
+    mBoundsOffset.mY = 0;
+    mEndBoundsSize.mX = 0x80;
+    mEndBoundsSize.mY = (distance << 5) + 0x80;
+    mViewBoundsSize.mX = 0x80;
+    mViewBoundsSize.mY = (distance << 5) + 0x80;
     u32 startDirection = (initWord & 0x10000) >> 16;
     mStartLimitIndex = startDirection;
     mLimitIndex = startDirection;

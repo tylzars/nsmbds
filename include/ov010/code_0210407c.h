@@ -13,7 +13,7 @@ extern const u32 data_ov010_02122698[];
 struct Unk02104d28 {
     Unk02104d28(s32 a, s32 b) : mUnk_00(a, b) {}
 
-    /* 00 */ UnkStruct_020391e8 mUnk_00;
+    /* 00 */ PlaneVector mUnk_00;
     /* 0c */ u16 mUnk_0c;
 };
 

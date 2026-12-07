@@ -13,7 +13,7 @@
 #include "autoload_3/data_0208b6e8.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Process *func_ov100_02186d5c(void) {
     return new RectLift();
@@ -43,7 +43,7 @@ s32 RectLift::TryInitOnCreate() {
 s32 RectLift::DrawObject() {
     if (mScaleState != 0) {
         func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-        func_0204485c(&data_0208b6e8, mRotation.mUnk_08);
+        func_0204485c(&data_0208b6e8, mRotation.mAngleZ);
         mRectLiftNsbmd.mUnk_60 = data_0208b6e8;
         mRectLiftNsbmd.DrawWithScale(&mScale);
     }

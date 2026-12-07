@@ -5,6 +5,6 @@
 #include "main/code_0200a234.h"
 
 s32 ComputeSquareRoot(u64 a);
-UnkStruct_020391e8 ComputePairDifference(UnkStruct_020391e8 *a, s32 *b);
-UnkStruct_02039208 ComputeVectorSum(UnkStruct_02039208 *a, Vec3 *b);
-UnkStruct_02039208 ComputeVectorDifference(UnkStruct_02039208 *a, Vec3 *b);
+PlaneVector ComputePairDifference(PlaneVector *a, s32 *b);
+Vector ComputeVectorSum(Vector *a, Vec3 *b);
+Vector ComputeVectorDifference(Vector *a, Vec3 *b);

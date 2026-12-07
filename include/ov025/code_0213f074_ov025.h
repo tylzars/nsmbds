@@ -46,9 +46,9 @@ public:
 
     /* 3f4 */ UnkStruct_020194e0 mUnk_3f4[5];
     /* 73c */ Unk0213f074Fn mCurrentFunc;
-    /* 744 */ Unk020a47a0 mUnk_744;
-    /* 760 */ UnkStruct_020a4820 mUnk_760[5];
-    /* ad0 */ UnkStruct_02039208 mUnk_ad0;
+    /* 744 */ ColliderParams mUnk_744;
+    /* 760 */ Collider mUnk_760[5];
+    /* ad0 */ Vector mUnk_ad0;
     /* ae0 */ UnkStruct_02003080 mUnk_ae0[0x30];
     /* de0 */ s32 mUnk_de0[0x30];
     /* ea0 */ s32 mUnk_ea0[0x30];
@@ -81,10 +81,10 @@ extern const Unk0216c014 data_ov025_021414c8;
 extern const Unk0216c014 data_ov025_021414d4;
 extern const s32 data_ov025_021414e0[];
 extern const s32 data_ov025_021414f4[];
-extern const Unk020a47a0 data_ov025_02141508;
+extern const ColliderParams data_ov025_02141508;
 
 BOOL LoadGessoFiles(void);
 Process *func_ov025_02140ad8(void);
 Process *func_ov025_02140ba4(void);
 Process *func_ov025_02140c70(void);
-void func_ov025_0213f5fc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
+void func_ov025_0213f5fc(Collider *a, Collider *b);

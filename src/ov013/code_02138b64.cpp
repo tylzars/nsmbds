@@ -19,12 +19,12 @@ const s32 gVerticalOffsetsAndVelocities[4] = {-0xd0000, 0xd0000, 0x1400, -0x1400
 const u32 gModelFileIdByKind[4] = {0x578, 0x57a, 0x57a, 0x578};
 const s32 gEmitterIdPairs[3][2] = {{5, 6}, {8, 9}, {0x17, 0x18}};
 const u32 gNsbtaFileIdByKind[4] = {0x579, 0x57b, 0x57b, 0x579};
-const Unk020a47a0 gKoopafireColliderParams = {0, 0, 0x5000, 0x5000, 4, 0, 0x83, 4, 0, 0};
+const ColliderParams gKoopafireColliderParams = {0, 0, 0x5000, 0x5000, 4, 0, 0x83, 4, 0, 0};
 Unk0204c9a4W gKoopafireRecord = {{CreateKoopafire, 0x4e, 0x5a}, 0};
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
-static inline void func_ov013_02139e40_inline(UnkStruct_02039208 *v, s32 a, s32 b, s32 c) {
+static inline void func_ov013_02139e40_inline(Vector *v, s32 a, s32 b, s32 c) {
     v->x = a;
     v->y = b;
     v->z = c;
@@ -46,7 +46,7 @@ static inline BOOL func_ov013_02139c88_inline_79c(SlotPlayer *a) {
     return a->mInvulnerableTimer != 0 || a->mUnk_7c1 != 0;
 }
 
-static inline void func_ov013_02138dec_inline(UnkStruct_02039208 *v, s32 a, s32 b, s32 c) {
+static inline void func_ov013_02138dec_inline(Vector *v, s32 a, s32 b, s32 c) {
     v->x = a;
     v->y = b;
     v->z = c;
@@ -93,7 +93,7 @@ BOOL Koopafire::SetCurrentFunc(Unk02138b6cFn newFunc, s32 handlerArg) {
 }
 
 void Koopafire::RequestEndOnEvent(ReactiveObject *a) {
-    UnkStruct_02039208 burstPos;
+    Vector burstPos;
     func_ov013_02139e40_inline(&burstPos, mPos.x, mPos.y, 0x101000);
     func_02022220(burstPos);
     StartSoundId(0x70, &mPos);
@@ -151,7 +151,7 @@ BOOL Koopafire::AdvanceConstantLeftVelocity(s32 handlerArg) {
         mNsbtaAnimationObject.AdvanceAnimationFrame();
         mTimer = mTimer - 1;
         if (func_ov013_02139290_inline(mTimer) != 0) {
-            UnkStruct_02039208 burstPos;
+            Vector burstPos;
             func_ov013_02139e40_inline(&burstPos, mPos.x, mPos.y, 0x101000);
             func_02022220(burstPos);
             RequestEndAndAdjustEntry(1);
@@ -188,7 +188,7 @@ BOOL Koopafire::AdvanceReduceSpeedThenCoast(s32 handlerArg) {
         mNsbtaAnimationObject.AdvanceAnimationFrame();
         mTimer = mTimer - 1;
         if (func_ov013_02139290_inline(mTimer) != 0) {
-            UnkStruct_02039208 burstPos;
+            Vector burstPos;
             func_ov013_02139e40_inline(&burstPos, mPos.x, mPos.y, 0x101000);
             func_02022220(burstPos);
             RequestEndAndAdjustEntry(1);
@@ -235,15 +235,15 @@ BOOL Koopafire::AdvanceMoveLeftThenAimAtPlayer(s32 handlerArg) {
             mAimFrames = mAimFrames & 0x1f;
             if (mAimFrames == 0) {
                 SlotPlayer *player = GetCurrentSlotObject();
-                UnkStruct_020391e8 aimPoint;
-                aimPoint.mUnk_04 = player->mPos.x;
-                aimPoint.mUnk_08 = player->mPos.y;
+                PlaneVector aimPoint;
+                aimPoint.mX = player->mPos.x;
+                aimPoint.mY = player->mPos.y;
                 mTargetAngle = ComputeAngleToPoint(&aimPoint);
                 mApproachCallsRemaining = 7;
             }
             if (mApproachCallsRemaining > 0) {
                 func_020433f8(&mAngle, mTargetAngle, 0x100);
-                mRotation.mUnk_08 = mAngle + 0x8000;
+                mRotation.mAngleZ = mAngle + 0x8000;
                 s32 angleIndex = (u16) mAngle >> 4;
                 mVelocity.x = (s32) (((s64) data_02080304[angleIndex * 2 + 1] * 0xa00 + 0x800) >> 12);
                 mVelocity.y = (s32) (((s64) data_02080304[angleIndex * 2] * 0xa00 + 0x800) >> 12);
@@ -254,7 +254,7 @@ BOOL Koopafire::AdvanceMoveLeftThenAimAtPlayer(s32 handlerArg) {
             mNsbtaAnimationObject.AdvanceAnimationFrame();
             mTimer = mTimer - 1;
             if (func_ov013_02139290_inline(mTimer) != 0) {
-                UnkStruct_02039208 burstPos;
+                Vector burstPos;
                 func_ov013_02139e40_inline(&burstPos, mPos.x, mPos.y, 0x101000);
                 func_02022220(burstPos);
                 RequestEndAndAdjustEntry(1);
@@ -285,12 +285,12 @@ BOOL Koopafire::AdvanceAimAtPointsThenAtPlayer(s32 handlerArg) {
             if (mAimFrames == 0) {
                 mTargetAngle = ComputeAngleToPoint(&mAimPos);
                 mApproachCallsRemaining = 7;
-                mAimPos.mUnk_04 = mAimPos.mUnk_04 + mAimPosPerAim.mUnk_04;
-                mAimPos.mUnk_08 = mAimPos.mUnk_08 + mAimPosPerAim.mUnk_08;
+                mAimPos.mX = mAimPos.mX + mAimPosPerAim.mX;
+                mAimPos.mY = mAimPos.mY + mAimPosPerAim.mY;
             }
             if (mApproachCallsRemaining > 0) {
                 func_020433f8(&mAngle, mTargetAngle, 0x100);
-                mRotation.mUnk_08 = mAngle + 0x8000;
+                mRotation.mAngleZ = mAngle + 0x8000;
                 s32 angleIndex = (u16) mAngle >> 4;
                 s32 speed = mSpeed;
                 mVelocity.x = (s32) (((s64) speed * data_02080304[angleIndex * 2 + 1] + 0x800) >> 12);
@@ -309,15 +309,15 @@ BOOL Koopafire::AdvanceAimAtPointsThenAtPlayer(s32 handlerArg) {
             mAimFrames = mAimFrames & 0x1f;
             if (mAimFrames == 0) {
                 SlotPlayer *player = GetCurrentSlotObject();
-                UnkStruct_020391e8 aimPoint;
-                aimPoint.mUnk_04 = player->mPos.x;
-                aimPoint.mUnk_08 = player->mPos.y;
+                PlaneVector aimPoint;
+                aimPoint.mX = player->mPos.x;
+                aimPoint.mY = player->mPos.y;
                 mTargetAngle = ComputeAngleToPoint(&aimPoint);
                 mApproachCallsRemaining = 7;
             }
             if (mApproachCallsRemaining > 0) {
                 func_020433f8(&mAngle, mTargetAngle, 0x100);
-                mRotation.mUnk_08 = mAngle + 0x8000;
+                mRotation.mAngleZ = mAngle + 0x8000;
                 s32 playerAngleIndex = (u16) mAngle >> 4;
                 mVelocity.x = (s32) (((s64) data_02080304[playerAngleIndex * 2 + 1] * 0xa00 + 0x800) >> 12);
                 mVelocity.y = (s32) (((s64) data_02080304[playerAngleIndex * 2] * 0xa00 + 0x800) >> 12);
@@ -328,7 +328,7 @@ BOOL Koopafire::AdvanceAimAtPointsThenAtPlayer(s32 handlerArg) {
             mNsbtaAnimationObject.AdvanceAnimationFrame();
             mTimer = mTimer - 1;
             if (func_ov013_02139290_inline(mTimer) != 0) {
-                UnkStruct_02039208 burstPos;
+                Vector burstPos;
                 func_ov013_02139e40_inline(&burstPos, mPos.x, mPos.y, 0x101000);
                 func_02022220(burstPos);
                 RequestEndAndAdjustEntry(1);
@@ -339,8 +339,8 @@ BOOL Koopafire::AdvanceAimAtPointsThenAtPlayer(s32 handlerArg) {
     return 1;
 }
 
-s16 Koopafire::ComputeAngleToPoint(UnkStruct_020391e8 *point) {
-    s16 angle = func_02043b6c(point->mUnk_04 - mPos.x, -(point->mUnk_08 - mPos.y));
+s16 Koopafire::ComputeAngleToPoint(PlaneVector *point) {
+    s16 angle = func_02043b6c(point->mX - mPos.x, -(point->mY - mPos.y));
     u32 shiftedAngle;
     shiftedAngle = angle + 0xc000 & 0xffff;
     return shiftedAngle;
@@ -358,12 +358,12 @@ s32 Koopafire::TryInitOnCreate() {
     mVelocity.y = 0;
     mVelocity.z = 0;
     mFlags = 0x2ff0;
-    mEndBoundsSize.mUnk_04 = 0x30;
-    mEndBoundsSize.mUnk_08 = 4;
-    mBoundsOffset.mUnk_04 = 0;
-    mBoundsOffset.mUnk_08 = 0;
-    mViewBoundsSize.mUnk_04 = 0x30;
-    mViewBoundsSize.mUnk_08 = 4;
+    mEndBoundsSize.mX = 0x30;
+    mEndBoundsSize.mY = 4;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0;
+    mViewBoundsSize.mX = 0x30;
+    mViewBoundsSize.mY = 4;
     mFirstEmitterHandle = 0;
     mSecondEmitterHandle = 0;
     EnterKindHandler();
@@ -399,43 +399,43 @@ void Koopafire::SetAngledEmitterIds() {
 }
 
 void Koopafire::func_ov013_02139010() {
-    mRotation.mUnk_08 = 0;
+    mRotation.mAngleZ = 0;
 }
 
 void Koopafire::ClearModelAngle() {
-    mRotation.mUnk_08 = 0;
+    mRotation.mAngleZ = 0;
 }
 
 void Koopafire::InitAimPosFromPlayerOffset() {
     SlotPlayer *player = GetCurrentSlotObject();
-    UnkStruct_020391e8 aimPoint;
-    aimPoint.mUnk_04 = player->mPos.x;
-    aimPoint.mUnk_08 = player->mPos.y;
+    PlaneVector aimPoint;
+    aimPoint.mX = player->mPos.x;
+    aimPoint.mY = player->mPos.y;
     s32 verticalOffset = gVerticalOffsetsAndVelocities[(mUnk_08 >> 8) & 3];
-    aimPoint.mUnk_04 = aimPoint.mUnk_04 - 0x30000;
-    aimPoint.mUnk_08 = aimPoint.mUnk_08 + verticalOffset;
+    aimPoint.mX = aimPoint.mX - 0x30000;
+    aimPoint.mY = aimPoint.mY + verticalOffset;
     if (verticalOffset > 0) {
-        mAimPosPerAim.mUnk_04 = 0;
-        mAimPosPerAim.mUnk_08 = -0x20000;
+        mAimPosPerAim.mX = 0;
+        mAimPosPerAim.mY = -0x20000;
     } else {
-        mAimPosPerAim.mUnk_04 = 0;
-        mAimPosPerAim.mUnk_08 = 0x20000;
+        mAimPosPerAim.mX = 0;
+        mAimPosPerAim.mY = 0x20000;
     }
-    mAimPos.mUnk_04 = aimPoint.mUnk_04;
-    mAimPos.mUnk_08 = aimPoint.mUnk_08;
+    mAimPos.mX = aimPoint.mX;
+    mAimPos.mY = aimPoint.mY;
     s16 r = ComputeAngleToPoint(&aimPoint);
     mAngle = r;
-    mRotation.mUnk_08 = r + 0x8000;
+    mRotation.mAngleZ = r + 0x8000;
 }
 
 void Koopafire::SetAngleFromParam() {
     mAngle = mUnk_08 >> 4;
-    mRotation.mUnk_08 = mAngle + 0x8000;
+    mRotation.mAngleZ = mAngle + 0x8000;
 }
 
 BOOL Koopafire::AdvanceNormalState() {
     AdvanceCurrentFunc(1);
-    UnkStruct_02039208 emitterPos;
+    Vector emitterPos;
     func_ov013_02138dec_inline(&emitterPos, mPos.x, mPos.y, mPos.z + 0x1000);
     mFirstEmitterHandle = KeepOrCreateSecondEmitterEntry(mFirstEmitterHandle, mFirstEmitterId, emitterPos, 0, 0, 0, 0);
     mSecondEmitterHandle =
@@ -444,7 +444,7 @@ BOOL Koopafire::AdvanceNormalState() {
     s32 contactResult = ResolvePlayerContact();
     if (contactResult != 0) {
         if (contactResult == 1) {
-            UnkStruct_02039208 burstPos;
+            Vector burstPos;
             func_ov013_02138dec_inline(&burstPos, mPos.x, mPos.y, 0x101000);
             func_02022220(burstPos);
         }
@@ -472,11 +472,11 @@ BOOL Koopafire::IsOffscreenLeftTopBottom() {
 }
 
 s32 Koopafire::DrawObject() {
-    UnkStruct_02039208 drawPos = mPos;
-    UnkStruct_020391f8 drawAngles = mRotation;
+    Vector drawPos = mPos;
+    Rotation drawAngles = mRotation;
     func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-    func_02044888(&data_0208b6e8, drawAngles.mUnk_06);
-    func_0204485c(&data_0208b6e8, drawAngles.mUnk_08);
+    func_02044888(&data_0208b6e8, drawAngles.mAngleY);
+    func_0204485c(&data_0208b6e8, drawAngles.mAngleZ);
     mModel.mUnk_60 = data_0208b6e8;
     NNS_G3dMdlSetMdlPolygonIDAll(mModel.mUnk_58, mPolygonIdOffset + 5);
     mModel.DrawWithScale(&mScale);

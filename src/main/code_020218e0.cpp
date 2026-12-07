@@ -12,7 +12,7 @@
 #include "ov000/code_020986e0.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 const u32 data_02026c74[3] = {0x6c1, 0x6cb, 0x6cc};
 const Unk02022d98 data_02026c80[9] = {{0x6c2, 0x13}, {0x6c3, 0x2a}, {0x6c4, 0x40}, {0x6c5, 0x56}, {0x6c6, 0x69},
@@ -60,7 +60,7 @@ s32 AllocTextureOffsetFromEndCallback(s32 a) {
     return v;
 }
 
-void func_020232bc(ReactiveObject *a, UnkStruct_02039208 *b) {
+void func_020232bc(ReactiveObject *a, Vector *b) {
     a->RefreshRectIdAt(b);
 }
 
@@ -227,8 +227,8 @@ void func_02022be4(void) {
                                                                   &data_02085b20);
 }
 
-Unk02021bf0 *CreateEmitterAt(u32 a, UnkStruct_02039208 *b) {
-    UnkStruct_02039208 v;
+Unk02021bf0 *CreateEmitterAt(u32 a, Vector *b) {
+    Vector v;
 
     v.x = b->x;
     v.y = b->y;
@@ -240,8 +240,8 @@ Unk02021bf0 *CreateEmitterAt(u32 a, UnkStruct_02039208 *b) {
                                                     (s32) &v.x);
 }
 
-Unk02021bf0 *CreateEmitterAtWithOptionalCallback(u32 a, UnkStruct_02039208 *b, void *c, Unk02022aacFn d) {
-    UnkStruct_02039208 v;
+Unk02021bf0 *CreateEmitterAtWithOptionalCallback(u32 a, Vector *b, void *c, Unk02022aacFn d) {
+    Vector v;
 
     v.x = b->x;
     v.y = b->y;
@@ -262,7 +262,7 @@ void func_02022a90(Unk02021bf0 *a, void *b) {
     a->mUnk_54 = ((s16 *) b)[2];
 }
 
-Unk02021bf0 *func_02022a7c(u32 a, UnkStruct_02039208 *b, void *c) {
+Unk02021bf0 *func_02022a7c(u32 a, Vector *b, void *c) {
     return CreateEmitterAtWithOptionalCallback(a, b, c, func_02022a90);
 }
 
@@ -274,7 +274,7 @@ void func_02022a64(Unk02021bf0 *a, void *b) {
     a->mUnk_5c = *(s32 *) b;
 }
 
-Unk02021bf0 *func_02022a50(u32 a, UnkStruct_02039208 *b, void *c) {
+Unk02021bf0 *func_02022a50(u32 a, Vector *b, void *c) {
     return CreateEmitterAtWithOptionalCallback(a, b, c, func_02022a64);
 }
 
@@ -282,7 +282,7 @@ void func_02022a44(Unk02021bf0 *a, void *b) {
     a->mUnk_74 = *(u16 *) b;
 }
 
-void *func_02022a30(u32 a, UnkStruct_02039208 &b, void *c) {
+void *func_02022a30(u32 a, Vector &b, void *c) {
     return CreateEmitterAtWithOptionalCallback(a, &b, c, func_02022a44);
 }
 
@@ -290,8 +290,8 @@ Unk02021bf0 *func_02022a04(u32 a) {
     return FindEmitterEntry(&gEmitterManagers->mEntryTable, a)->mEmitter;
 }
 
-u32 func_02022890(u32 a, u32 b, UnkStruct_02039208 &c, const s16 *d, const s32 *e, const s16 *f, s32 *g) {
-    UnkStruct_02039208 v = c;
+u32 func_02022890(u32 a, u32 b, Vector &c, const s16 *d, const s32 *e, const s16 *f, s32 *g) {
+    Vector v = c;
     EmitterEntryTable *l;
     EmitterEntry *n;
     Unk02021bf0 *o;
@@ -328,8 +328,7 @@ u32 func_02022890(u32 a, u32 b, UnkStruct_02039208 &c, const s16 *d, const s32 *
     return AddEmitterEntry(l, b, &v.x, d, e, f, (EmitterKeeper *) g);
 }
 
-u32 KeepOrCreateSecondEmitterEntry(u32 a, u32 b, UnkStruct_02039208 &c, const s16 *d, const s32 *e, const s16 *f,
-                                   s32 *g) {
+u32 KeepOrCreateSecondEmitterEntry(u32 a, u32 b, Vector &c, const s16 *d, const s32 *e, const s16 *f, s32 *g) {
     Unk0204f4e0M *m = gEmitterManagers->mSecondEmitterManager;
     u32 r;
 
@@ -343,7 +342,7 @@ u32 KeepOrCreateSecondEmitterEntry(u32 a, u32 b, UnkStruct_02039208 &c, const s1
 }
 
 u32 func_020227bc(u32 a, u32 b, s32 c, s32 d, s32 e, s16 *f) {
-    UnkStruct_02039208 v;
+    Vector v;
 
     v.x = c;
     v.y = d;
@@ -352,7 +351,7 @@ u32 func_020227bc(u32 a, u32 b, s32 c, s32 d, s32 e, s16 *f) {
 }
 
 u32 func_02022754(u32 a, u32 b, s32 c, s32 d, s32 e, s16 *f) {
-    UnkStruct_02039208 v;
+    Vector v;
 
     v.x = c;
     v.y = d;
@@ -367,7 +366,7 @@ void func_020226e4(s32 a, s32 b, s32 c) {
     u32 r;
 
     {
-        UnkStruct_02039208 v;
+        Vector v;
 
         v.x = a;
         v.y = b;
@@ -384,7 +383,7 @@ void func_02022674(s32 a, s32 b, s32 c) {
     u32 r;
 
     {
-        UnkStruct_02039208 v;
+        Vector v;
 
         v.x = a;
         v.y = b;
@@ -401,7 +400,7 @@ void func_020225fc(s32 a, s32 b, s32 c) {
     u32 r;
 
     {
-        UnkStruct_02039208 v;
+        Vector v;
 
         v.x = a;
         v.y = b;
@@ -418,7 +417,7 @@ void func_02022528(s32 a, s32 b, s32 c) {
     u32 r;
 
     {
-        UnkStruct_02039208 v;
+        Vector v;
 
         v.x = a;
         v.y = b;
@@ -430,7 +429,7 @@ void func_02022528(s32 a, s32 b, s32 c) {
     h = p->mUnk_7a0;
     q = p->mUnk_7a4;
     {
-        UnkStruct_02039208 w;
+        Vector w;
 
         w.x = a;
         w.y = b;
@@ -447,7 +446,7 @@ void func_0202245c(s32 a, s32 b, s32 c) {
     u32 r;
 
     {
-        UnkStruct_02039208 v;
+        Vector v;
 
         v.x = a;
         v.y = b;
@@ -459,7 +458,7 @@ void func_0202245c(s32 a, s32 b, s32 c) {
     h = p->mUnk_7b8;
     q = p->mUnk_7bc;
     {
-        UnkStruct_02039208 w;
+        Vector w;
 
         w.x = a;
         w.y = b;
@@ -476,7 +475,7 @@ void func_020223e4(s32 a, s32 b, s32 c) {
     u32 r;
 
     {
-        UnkStruct_02039208 v;
+        Vector v;
 
         v.x = a;
         v.y = b;
@@ -493,7 +492,7 @@ u32 func_02022364(s32 a, s32 b, s32 c) {
     u32 r;
 
     {
-        UnkStruct_02039208 v;
+        Vector v;
 
         v.x = a;
         v.y = b;
@@ -511,7 +510,7 @@ void func_020222ec(s32 a, s32 b, s32 c) {
     u32 r;
 
     {
-        UnkStruct_02039208 v;
+        Vector v;
 
         v.x = a;
         v.y = b;
@@ -528,7 +527,7 @@ void func_02022274(s32 a, s32 b, s32 c) {
     u32 r;
 
     {
-        UnkStruct_02039208 v;
+        Vector v;
 
         v.x = a;
         v.y = b;
@@ -538,34 +537,34 @@ void func_02022274(s32 a, s32 b, s32 c) {
     gEmitterManagers->mUnk_768 = r;
 }
 
-void func_02022244(UnkStruct_02039208 &a) {
+void func_02022244(Vector &a) {
     CreateEmitterAt(118, &a);
     CreateEmitterAt(119, &a);
     CreateEmitterAt(120, &a);
 }
 
-void func_02022220(UnkStruct_02039208 &a) {
+void func_02022220(Vector &a) {
     CreateEmitterAt(121, &a);
     CreateEmitterAt(122, &a);
 }
 
-void func_020221fc(UnkStruct_02039208 &a) {
+void func_020221fc(Vector &a) {
     CreateEmitterAt(165, &a);
     CreateEmitterAt(166, &a);
 }
 
-void func_020221d8(UnkStruct_02039208 &a) {
+void func_020221d8(Vector &a) {
     CreateEmitterAt(161, &a);
     CreateEmitterAt(162, &a);
 }
 
-void func_020221b4(UnkStruct_02039208 &a) {
+void func_020221b4(Vector &a) {
     CreateEmitterAt(163, &a);
     CreateEmitterAt(164, &a);
 }
 
-void *CreateSecondEmitterAt(u32 a, UnkStruct_02039208 &b) {
-    UnkStruct_02039208 v = b;
+void *CreateSecondEmitterAt(u32 a, Vector &b) {
+    Vector v = b;
 
     if (GetMainFunctionIndex() == 0) {
         data_02039968(&v, 1);
@@ -573,7 +572,7 @@ void *CreateSecondEmitterAt(u32 a, UnkStruct_02039208 &b) {
     return SPLManager_CreateEmitter((struct Unk0204f334 *) gEmitterManagers->mSecondEmitterManager, a, (s32) &v.x);
 }
 
-void *func_020220d8(u32 a, UnkStruct_02039208 &b, void *c) {
+void *func_020220d8(u32 a, Vector &b, void *c) {
     Unk0204f4e0M *m = gEmitterManagers->mSecondEmitterManager;
     void *r;
 
@@ -640,7 +639,7 @@ void func_02021ff0(u32 a, u16 b) {
     }
 }
 
-u32 func_02021f7c(u32 a, u32 b, UnkStruct_02039208 &c, s16 *d, s32 *e, s16 *f, s16 *g, s32 *h) {
+u32 func_02021f7c(u32 a, u32 b, Vector &c, s16 *d, s32 *e, s16 *f, s16 *g, s32 *h) {
     u32 r = func_02022890(a, b, c, d, e, f, h);
     EmitterEntry *n = FindEmitterEntry(&gEmitterManagers->mEntryTable, a);
 

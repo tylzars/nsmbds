@@ -25,7 +25,7 @@ Unk0204c9a4W data_ov054_021702a8 = {{func_ov054_02165f40, 0x116, 0x135}, func_ov
 
 extern "C" const Unk0216c390 data_ov054_0216c390[6] = {{1, 1}, {-1, -1}, {1, -1}, {-1, 1}, {1, 1}, {-1, -1}};
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 static inline Unk021702c8Fn func_ov054_02170280_inline();
 static inline Unk021702c8Fn func_ov054_02170270_inline();
@@ -149,7 +149,7 @@ void UnkStruct_021702c8::DrawQuadIfInRange() {
 }
 
 void UnkStruct_021702c8::DrawIfSetAndNotBelowBound() {
-    UnkStruct_02039208 v1;
+    Vector v1;
     const void *v6 = &data_02085b20;
     s32 v2 = gCurrentSlot;
     if (mUnk_434 == 0) {
@@ -618,7 +618,7 @@ BOOL UnkStruct_021702c8::AdvanceNormalState() {
     s8 v1 = gCurrentSlot;
     AdvanceState();
     if (mKindNumber == 0x119) {
-        UnkStruct_02039208 v2;
+        Vector v2;
         v2.x = gViewLeft[v1];
         v2.x += gViewWidth[v1] >> 1;
         v2.y = mOffsetPosition.y;
@@ -656,7 +656,7 @@ void UnkStruct_021702c8::func_ov054_02164744() {
     if (mUnk_479 == 0) {
         v2 = 0x100000;
     }
-    UnkStruct_02039208 v5(mPos);
+    Vector v5(mPos);
     v3 = data_ov000_020caf18[v1].mUnk_08;
     v4 = mPos.x;
     v5.x = v3 - v4;

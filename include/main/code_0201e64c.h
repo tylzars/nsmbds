@@ -3,9 +3,9 @@
 #include "types.h"
 
 struct Unk0201e1d4C;
-struct Unk0201ed98A;
-struct Unk0201f184;
-class UnkStruct_02039208;
+struct Rect;
+struct RectRecord;
+class Vector;
 
 struct Unk0201e744A {
     /* 00 */ u8 mUnk_00;
@@ -13,12 +13,12 @@ struct Unk0201e744A {
     /* 02 */ u16 mUnk_02;
 };
 
-struct Unk0201eef8A {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 mUnk_08;
+struct ZoneRect {
+    /* 00 */ u16 mLeft;
+    /* 02 */ u16 mTop;
+    /* 04 */ u16 mWidth;
+    /* 06 */ u16 mHeight;
+    /* 08 */ u8 mId;
     /* 09 */ u8 pad_09[3];
 };
 
@@ -57,10 +57,10 @@ u8 func_0201ec88(u32 a);
 BOOL func_0201ed0c(u32 a);
 u32 func_0201ed38(u32 a);
 u32 TryLoadIndexedFile(u32 a, void *b);
-BOOL func_0201ed98(Unk0201ed98A *a, Unk0201ed98A *b);
-BOOL func_0201ee60(UnkStruct_02039208 *a, Unk0201f184 *b);
-Unk0201eef8A *FindZoneRectById(u32 a, s32 *b);
-u8 func_0201ef94(Unk0201ed98A *a);
+BOOL func_0201ed98(Rect *a, Rect *b);
+BOOL func_0201ee60(Vector *a, RectRecord *b);
+ZoneRect *FindZoneRectById(u32 a, s32 *b);
+u8 func_0201ef94(Rect *a);
 u32 GetRectHeight(u32 a);
 u32 GetRectWidth(u32 a);
 u32 GetRectPathId(u32 a);

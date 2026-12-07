@@ -4,13 +4,13 @@
 #include "main/code_02010094.h"
 #include "code_0204430c.h"
 
-s32 func_020217a0(Unk020217a0 *a, u32 b, u32 c) {
+s32 func_020217a0(TouchRect *a, u32 b, u32 c) {
     for (;;) {
-        if (a->mUnk_00 == -1) {
+        if (a->mId == -1) {
             return -1;
         }
         if (b >= a->mRectMinX && b < a->mRectLimitX && c >= a->mRectMinY && c < a->mRectLimitY) {
-            return a->mUnk_00;
+            return a->mId;
         }
         a++;
     }

@@ -50,7 +50,7 @@ void UnkStruct_021863d8::func_ov097_02186b70() {
     } while (v1 < v3);
 }
 
-void UnkStruct_021863d8::func_ov097_021863d8(UnkStruct_02039208 *a, s16 *b, s32 c, s32 d, s32 e) {
+void UnkStruct_021863d8::func_ov097_021863d8(Vector *a, s16 *b, s32 c, s32 d, s32 e) {
     if (e != 0) {
         s32 v1 = b[0];
         s32 v4 = d >> 6;

@@ -11,7 +11,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk0204c9a4W data_ov009_020dafd0 = {{func_ov009_020d8848, 0x136, 0x12d}, LoadKinojiFiles};
 
@@ -82,7 +82,7 @@ s32 Kinoji::DrawObject() {
     }
     for (s32 v1 = 0; v1 < 5; v1++) {
         if (mEntries[v1].mState != 0) {
-            UnkStruct_02039208 v2(mEntries[v1].mScale, mEntries[v1].mScale, mEntries[v1].mScale);
+            Vector v2(mEntries[v1].mScale, mEntries[v1].mScale, mEntries[v1].mScale);
             func_02044814(&data_0208b6e8, mEntries[v1].mPos.x, mEntries[v1].mPos.y, mEntries[v1].mPos.z);
             func_0204485c(&data_0208b6e8, mEntries[v1].mUnk_06);
             func_02044888(&data_0208b6e8, mEntries[v1].mAngle);
@@ -225,7 +225,7 @@ void KinojiEntry::AdvanceTowardPoint() {
             ClampPosX();
         }
     } else if (mMotionKind == 5) {
-        UnkStruct_02039208 targetPoint(0xc0000, -0x8a000, 0x1000);
+        Vector targetPoint(0xc0000, -0x8a000, 0x1000);
         const Unk020d98f4 *tableRow = &data_ov009_020d98f4[mTableIndex];
         s32 lengthPerCall = (tableRow->mUnk_08 << 12) / 100;
         mUnk_0a = ComputeAngleToPoint(&mPos, &targetPoint);
@@ -248,7 +248,7 @@ void KinojiEntry::AdvanceTowardPoint() {
     ClampPosYToArea();
 }
 
-s16 KinojiEntry::ComputeAngleToPoint(UnkStruct_02039208 *fromPoint, UnkStruct_02039208 *toPoint) {
+s16 KinojiEntry::ComputeAngleToPoint(Vector *fromPoint, Vector *toPoint) {
     return func_02043b6c(toPoint->x - fromPoint->x, toPoint->y - fromPoint->y);
 }
 

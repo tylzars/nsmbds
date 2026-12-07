@@ -15,11 +15,11 @@
 #include "code_01ff9010.h"
 #include "code_01ffc968.h"
 
-static inline Vec3 *func_ov010_020ce46c_inline(UnkStruct_02039208 *p) {
+static inline Vec3 *func_ov010_020ce46c_inline(Vector *p) {
     return p;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk02123c80 data_ov010_02123c80 = {func_ov010_020ce658, 0x13c};
 s32 data_ov010_02129320;
@@ -58,9 +58,9 @@ s32 UnkStruct_02123cc0::TryInitOnCreate() {
     mCamUp.x = 0;
     mCamUp.y = 0x1000;
     mCamUp.z = 0;
-    mUnk_fc.mUnk_04 = 0;
-    mUnk_fc.mUnk_06 = 0;
-    mUnk_fc.mUnk_08 = 0;
+    mUnk_fc.mAngleX = 0;
+    mUnk_fc.mAngleY = 0;
+    mUnk_fc.mAngleZ = 0;
     data_ov010_02129320 = 0;
     data_ov010_02129324 = 0;
     NNS_G3dGlbPolygonAttr(0, 0, 2, 0, 0x1c, 0x800);
@@ -104,9 +104,9 @@ void UnkStruct_02123cc0::func_ov010_020ce304() {
     s32 e = gViewLeft[k];
     s32 g = (e + 0xfff) & -0x1000;
     d = -(c + d);
-    UnkStruct_02039208 v = func_ov010_020cdeb0(g, d, 0);
+    Vector v = func_ov010_020cdeb0(g, d, 0);
     mCamTarget.func_ov010_02105640_inline(v.x, v.y, v.z);
-    UnkStruct_02039208 w;
+    Vector w;
     w.x = 0;
     w.y = 0;
     w.z = 0x400000;
@@ -135,8 +135,8 @@ void UnkStruct_02123cc0::func_ov010_020ce018() {
     SlotPlayer *p = GetCurrentSlotObject();
     s32 i = p->ComputeScaleLevel();
     if ((data_ov000_020ca8c0 & 0x2000) == 0) {
-        UnkStruct_02039208 v;
-        UnkStruct_02039208 *q = &p->mPos;
+        Vector v;
+        Vector *q = &p->mPos;
         v.x = q->x;
         v.y = q->y;
         v.z = q->z;
@@ -148,16 +148,16 @@ void UnkStruct_02123cc0::func_ov010_020ce018() {
             func_020433f8((s16 *) &mUnk_130, t, 0x100);
         }
     }
-    UnkStruct_02039208 x = func_ov010_020cdeb0(mUnk_110.x, mUnk_110.y, mUnk_110.z);
+    Vector x = func_ov010_020cdeb0(mUnk_110.x, mUnk_110.y, mUnk_110.z);
     mCamTarget.func_ov010_02105640_inline(x.x, x.y, x.z);
-    UnkStruct_02039208 w;
+    Vector w;
     w.x = 0;
     w.y = 0;
     w.z = 0x400000;
-    mUnk_fc.mUnk_04 = (s16) mUnk_130;
-    mUnk_fc.mUnk_06 = 0;
-    mUnk_fc.mUnk_08 = 0;
-    func_02044774(&data_0208b6e8, mUnk_fc.mUnk_04, mUnk_fc.mUnk_06, mUnk_fc.mUnk_08);
+    mUnk_fc.mAngleX = (s16) mUnk_130;
+    mUnk_fc.mAngleY = 0;
+    mUnk_fc.mAngleZ = 0;
+    func_02044774(&data_0208b6e8, mUnk_fc.mAngleX, mUnk_fc.mAngleY, mUnk_fc.mAngleZ);
     MTX_MultVec43(&w, &data_0208b6e8, &w);
     data_ov000_020caa54 = data_0208b6e8;
     w.x = w.x + x.x;
@@ -183,8 +183,8 @@ void UnkStruct_02123cc0::AdvanceState() {
     (this->*mStateFunc)();
 }
 
-UnkStruct_02039208 UnkStruct_02123cc0::func_ov010_020cdeb0(s32 a, s32 b, s32 c) {
-    UnkStruct_02039208 r;
+Vector UnkStruct_02123cc0::func_ov010_020cdeb0(s32 a, s32 b, s32 c) {
+    Vector r;
     if ((u8) (data_0208b168[0]->mUnk_02 & 0x20) != 0) {
         r.x = a & data_02085aa4;
         if (data_02085a98 == 2) {

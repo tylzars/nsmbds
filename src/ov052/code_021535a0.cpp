@@ -327,12 +327,12 @@ s32 SettingsScreen::TryInitOnCreate() {
     LoadBgScreenFiles();
     func_ov052_02155b00();
     mTimer = 30;
-    mSlideOffset.mUnk_04 = 0;
-    mSlideOffset.mUnk_08 = 0x100000;
-    mDrawOffset.mUnk_04 = mSlideOffset.mUnk_04;
-    mDrawOffset.mUnk_08 = mSlideOffset.mUnk_08;
-    s32 x = mSlideOffset.mUnk_04 >> 12;
-    s32 y = mSlideOffset.mUnk_08 >> 12;
+    mSlideOffset.mX = 0;
+    mSlideOffset.mY = 0x100000;
+    mDrawOffset.mX = mSlideOffset.mX;
+    mDrawOffset.mY = mSlideOffset.mY;
+    s32 x = mSlideOffset.mX >> 12;
+    s32 y = mSlideOffset.mY >> 12;
     reg_G2_BG1OFS = 0;
     reg_G2_BG2OFS = 0;
     reg_G2S_DB_BG0OFS = 0;
@@ -399,7 +399,7 @@ void SettingsScreen::AdvanceSlideTowardZero() {
     if (mTimer != 0) {
         return;
     }
-    ApproachTargetValueByFraction(&mSlideOffset.mUnk_08, 0, 0x400, 0x28000, 0x5000);
+    ApproachTargetValueByFraction(&mSlideOffset.mY, 0, 0x400, 0x28000, 0x5000);
 }
 
 s32 SettingsScreen::AdvanceOnExecute() {
@@ -422,8 +422,8 @@ s32 SettingsScreen::AdvanceOnExecute() {
 
 void SettingsScreen::AdvanceSlideInUntilReady() {
     AdvanceSlideTowardZero();
-    mDrawOffset.mUnk_04 = mSlideOffset.mUnk_04;
-    mDrawOffset.mUnk_08 = mSlideOffset.mUnk_08;
+    mDrawOffset.mX = mSlideOffset.mX;
+    mDrawOffset.mY = mSlideOffset.mY;
     if (data_02088f48.mUnk_00.func_02007cb0() == 0) {
         return;
     }
@@ -444,9 +444,9 @@ void SettingsScreen::AdvanceUntilParticipantsReady() {
 
 void SettingsScreen::AdvanceSlideInToRows() {
     AdvanceSlideTowardZero();
-    mDrawOffset.mUnk_04 = mSlideOffset.mUnk_04;
-    mDrawOffset.mUnk_08 = mSlideOffset.mUnk_08;
-    if (mSlideOffset.mUnk_08 != 0) {
+    mDrawOffset.mX = mSlideOffset.mX;
+    mDrawOffset.mY = mSlideOffset.mY;
+    if (mSlideOffset.mY != 0) {
         return;
     }
     mState = 2;
@@ -459,8 +459,8 @@ void SettingsScreen::AdvanceSlideInToRows() {
 
 void SettingsScreen::EnterRowsState() {
     mState = 3;
-    mDrawOffset.mUnk_04 = mSlideOffset.mUnk_04;
-    mDrawOffset.mUnk_08 = mSlideOffset.mUnk_08;
+    mDrawOffset.mX = mSlideOffset.mX;
+    mDrawOffset.mY = mSlideOffset.mY;
 }
 
 void SettingsScreen::AdvanceRowLevelsAndSelectedRow() {
@@ -646,14 +646,14 @@ void SettingsScreen::AdvanceRowLevelsAndSelectedRow() {
             MI_CpuCopy8(SUB_BG_PLTT_U8 + 0xba, SUB_BG_PLTT_U8 + 0xb4, 6);
         }
     }
-    mDrawOffset.mUnk_04 = mSlideOffset.mUnk_04;
-    mDrawOffset.mUnk_08 = mSlideOffset.mUnk_08;
+    mDrawOffset.mX = mSlideOffset.mX;
+    mDrawOffset.mY = mSlideOffset.mY;
 }
 
 void SettingsScreen::AdvanceConfirmShiftAway() {
     s32 shiftOffset = (mTimer - 3) << 12;
-    mDrawOffset.mUnk_04 = shiftOffset;
-    mDrawOffset.mUnk_08 = shiftOffset;
+    mDrawOffset.mX = shiftOffset;
+    mDrawOffset.mY = shiftOffset;
     if (mTimer == 0) {
         mState = 18;
         mTimer = 3;
@@ -662,8 +662,8 @@ void SettingsScreen::AdvanceConfirmShiftAway() {
 
 void SettingsScreen::AdvanceConfirmShiftBack() {
     s32 shiftOffset = -mTimer << 12;
-    mDrawOffset.mUnk_04 = shiftOffset;
-    mDrawOffset.mUnk_08 = shiftOffset;
+    mDrawOffset.mX = shiftOffset;
+    mDrawOffset.mY = shiftOffset;
     if (mTimer == 0) {
         mState = 4;
         mHoldTimer = 30;
@@ -681,26 +681,26 @@ void SettingsScreen::AdvanceHoldThenManualOrRandomEntry() {
     } else {
         mHoldTimer--;
     }
-    mDrawOffset.mUnk_04 = mSlideOffset.mUnk_04;
-    mDrawOffset.mUnk_08 = mSlideOffset.mUnk_08;
+    mDrawOffset.mX = mSlideOffset.mX;
+    mDrawOffset.mY = mSlideOffset.mY;
 }
 
 void SettingsScreen::AdvanceSlideOutToEntries() {
-    if (ApproachTargetValueByFraction(&mSlideOffset.mUnk_08, -0xa000, 0x300, 0x28000, 0x3000) == 0) {
+    if (ApproachTargetValueByFraction(&mSlideOffset.mY, -0xa000, 0x300, 0x28000, 0x3000) == 0) {
         mState = 13;
     }
-    mDrawOffset.mUnk_04 = mSlideOffset.mUnk_04;
-    mDrawOffset.mUnk_08 = mSlideOffset.mUnk_08;
+    mDrawOffset.mX = mSlideOffset.mX;
+    mDrawOffset.mY = mSlideOffset.mY;
 }
 
 void SettingsScreen::AdvanceEaseOffsetThenReset() {
-    if (ApproachTargetValueByFraction(&mSlideOffset.mUnk_08, 0x100000, 0x300, 0x28000, 0x3000) == 0) {
+    if (ApproachTargetValueByFraction(&mSlideOffset.mY, 0x100000, 0x300, 0x28000, 0x3000) == 0) {
         MI_CpuCopy8(SUB_BG_PLTT_U8 + 0xba, SUB_BG_PLTT_U8 + 0xb4, 6);
         mState = 5;
         func_ov052_02155b00();
     }
-    mDrawOffset.mUnk_04 = mSlideOffset.mUnk_04;
-    mDrawOffset.mUnk_08 = mSlideOffset.mUnk_08;
+    mDrawOffset.mX = mSlideOffset.mX;
+    mDrawOffset.mY = mSlideOffset.mY;
 }
 
 void SettingsScreen::ResetBgScreensAndState() {
@@ -709,21 +709,21 @@ void SettingsScreen::ResetBgScreensAndState() {
     s32 a = mSubBg1ScreenSize;
     void *c = G2S_GetBG1ScrPtr();
     MI_CpuFill8(c, 0, a);
-    mSlideOffset.mUnk_04 = 0x100000;
+    mSlideOffset.mX = 0x100000;
     WriteSubBg2Tiles();
     mState = 14;
     mBackSelected = 0;
     s32 b = IsMultiBootParentActive() != 0 ? 12 : 13;
     mUnk_74.func_02017e14(&b);
-    mDrawOffset.mUnk_04 = mSlideOffset.mUnk_04;
-    mDrawOffset.mUnk_08 = mSlideOffset.mUnk_08;
+    mDrawOffset.mX = mSlideOffset.mX;
+    mDrawOffset.mY = mSlideOffset.mY;
 }
 
 void SettingsScreen::AdvanceSlideInToEntries() {
     AdvanceSlideTowardZero();
-    if (mSlideOffset.mUnk_08 != 0) {
-        mDrawOffset.mUnk_04 = mSlideOffset.mUnk_04;
-        mDrawOffset.mUnk_08 = mSlideOffset.mUnk_08;
+    if (mSlideOffset.mY != 0) {
+        mDrawOffset.mX = mSlideOffset.mX;
+        mDrawOffset.mY = mSlideOffset.mY;
     } else {
         RefreshDrawOffsetFromEntry();
         mState = 19;
@@ -868,17 +868,17 @@ void SettingsScreen::StartGameWithLives() {
 }
 
 void SettingsScreen::AdvanceSlideOutToRows() {
-    if (ApproachTargetValueByFraction(&mSlideOffset.mUnk_08, -0xa000, 0x400, 0x28000, 0x1000) == 0) {
+    if (ApproachTargetValueByFraction(&mSlideOffset.mY, -0xa000, 0x400, 0x28000, 0x1000) == 0) {
         mState = 0x10;
     }
-    mDrawOffset.mUnk_04 = mSlideOffset.mUnk_04;
-    mDrawOffset.mUnk_08 = mSlideOffset.mUnk_08;
+    mDrawOffset.mX = mSlideOffset.mX;
+    mDrawOffset.mY = mSlideOffset.mY;
 }
 
 void SettingsScreen::AdvanceEaseOffsetAndRestoreSubBg1() {
-    if (ApproachTargetValueByFraction(&mSlideOffset.mUnk_08, 0x100000, 0x300, 0x28000, 0x3000) == 0) {
+    if (ApproachTargetValueByFraction(&mSlideOffset.mY, 0x100000, 0x300, 0x28000, 0x3000) == 0) {
         func_ov052_02155b00();
-        mSlideOffset.mUnk_04 = 0;
+        mSlideOffset.mX = 0;
         MI_CpuCopy8(mSubBg1ScreenData, G2S_GetBG1ScrPtr(), mSubBg1ScreenSize);
         if (IsMultiBootParentActive() != 0) {
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1e00;
@@ -887,8 +887,8 @@ void SettingsScreen::AdvanceEaseOffsetAndRestoreSubBg1() {
         }
         mState = 0xb;
     }
-    mDrawOffset.mUnk_04 = mSlideOffset.mUnk_04;
-    mDrawOffset.mUnk_08 = mSlideOffset.mUnk_08;
+    mDrawOffset.mX = mSlideOffset.mX;
+    mDrawOffset.mY = mSlideOffset.mY;
 }
 
 extern "C" const u8 data_ov052_0215aee8[4] = {0x1, 0x2, 0x3, 0x0};
@@ -930,9 +930,9 @@ void SettingsScreen::func_ov052_02154220() {
 }
 
 void SettingsScreen::DrawRowsAndButtons() {
-    s32 z = -(mSlideOffset.mUnk_08 >> 12);
-    s32 x = -(mDrawOffset.mUnk_04 >> 12);
-    s32 y = -(mDrawOffset.mUnk_08 >> 12);
+    s32 z = -(mSlideOffset.mY >> 12);
+    s32 x = -(mDrawOffset.mX >> 12);
+    s32 y = -(mDrawOffset.mY >> 12);
     mUnk_74.func_02018060();
     u8 a;
     if (mSelectedRow == 0) {
@@ -1023,7 +1023,7 @@ void SettingsScreen::DrawRowsAndButtons() {
         func_0200419c(1, &data_ov052_0215b9d4, 0, f, 0, 0, 0, 0, 0, x, y);
     }
     func_020056d4(1, -x, -y);
-    func_020056d4(2, mSlideOffset.mUnk_04 >> 12, -z);
+    func_020056d4(2, mSlideOffset.mX >> 12, -z);
 }
 
 void SettingsScreen::func_ov052_02153d50() {
@@ -1059,7 +1059,7 @@ void SettingsScreen::func_ov052_02153cfc() {
 }
 
 void SettingsScreen::DrawEntriesAndBackButton() {
-    s32 verticalOffset = -(mSlideOffset.mUnk_08 >> 12);
+    s32 verticalOffset = -(mSlideOffset.mY >> 12);
     mUnk_74.func_02018060();
     func_0200419c(1, data_ov052_0215b7c4[data_ov052_0215c884], 0, 0, 0, 0, 0, 0, 0, 0, verticalOffset);
     func_0200419c(0, &data_ov052_0215ba84, 0, 0, 0, 0, 0, 0, 0, 0, verticalOffset);
@@ -1082,8 +1082,8 @@ void SettingsScreen::DrawEntriesAndBackButton() {
         }
         func_0200419c(0xb, &data_ov052_0215b87c, 0, isBackHighlighted, 0, 0, 0, 0, 0, 0, -verticalOffset);
     }
-    func_020056d4(1, mDrawOffset.mUnk_04 >> 12, mDrawOffset.mUnk_08 >> 12);
-    func_020056d4(2, mSlideOffset.mUnk_04 >> 12, -verticalOffset);
+    func_020056d4(1, mDrawOffset.mX >> 12, mDrawOffset.mY >> 12);
+    func_020056d4(2, mSlideOffset.mX >> 12, -verticalOffset);
 }
 
 void SettingsScreen::func_ov052_02153b38() {
@@ -1133,8 +1133,8 @@ void SettingsScreen::ConfirmSelectedEntry() {
 }
 
 void SettingsScreen::RefreshDrawOffsetFromEntry() {
-    mDrawOffset.mUnk_04 = mSlideOffset.mUnk_04 + (s32) ((u32) - (gEntryOffsetX[gSelectedEntry] << 12));
-    mDrawOffset.mUnk_08 = mSlideOffset.mUnk_08 + (s32) (u32) - (gEntryOffsetY[gSelectedEntry] << 12);
+    mDrawOffset.mX = mSlideOffset.mX + (s32) ((u32) - (gEntryOffsetX[gSelectedEntry] << 12));
+    mDrawOffset.mY = mSlideOffset.mY + (s32) (u32) - (gEntryOffsetY[gSelectedEntry] << 12);
 }
 
 void SettingsScreen::WriteSubBg2Tiles() {

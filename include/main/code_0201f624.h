@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_02039208;
+class Vector;
 
 struct Unk0209b040A {
     /* 00 */ u16 mUnk_00;
@@ -13,7 +13,7 @@ struct Unk0209b040A {
 };
 
 struct Path {
-    s32 GetNearestPointIndex(UnkStruct_02039208 *b);
+    s32 GetNearestPointIndex(Vector *b);
     s32 ComputeSegmentLength(s32 b);
     s32 ComputeLengthToPoint(s32 b);
     s32 ComputeLength();

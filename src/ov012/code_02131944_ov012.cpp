@@ -9,7 +9,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
@@ -24,7 +24,7 @@ BOOL LoadSFlagFiles(void) {
 }
 
 BOOL func_ov012_02131dc4(void) {
-    UnkStruct_02039208 c;
+    Vector c;
     c.x = data_ov000_020cad54;
     c.y = data_ov000_020cad2c;
     c.z = -0x80000;
@@ -58,8 +58,8 @@ s32 SFlag::TryInitOnCreate() {
 }
 
 s32 SFlag::DrawObject() {
-    UnkStruct_02039208 a(mPos.x, mPos.y + mUnk_1d8, mPos.z);
-    UnkStruct_020391f8 b = mRotation;
+    Vector a(mPos.x, mPos.y + mUnk_1d8, mPos.z);
+    Rotation b = mRotation;
     func_ov000_020a04c0(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
     mSFlagNsbmdAndNsbca.mUnk_60 = data_0208b6e8;

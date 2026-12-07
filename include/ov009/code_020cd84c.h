@@ -8,8 +8,8 @@
 #include "main/code_02021108.h"
 #include "ov009/unk_types.h"
 
-struct Unk020d963c {
-    /* 00 */ Unk020217a0 mUnk_00[2];
+struct TouchRectTable {
+    /* 00 */ TouchRect mRects[2];
 };
 
 struct Unk020ce6c4A {
@@ -174,7 +174,7 @@ public:
     /* ab4 */ UnkStruct_02017768 mUnk_ab4;
 };
 
-extern const Unk020d963c gTouchRects;
+extern const TouchRectTable gTouchRects;
 extern const s32 data_ov009_020d964c[];
 extern const s32 data_ov009_020d965c[];
 extern void *data_ov009_020da9e4[];

@@ -22,4 +22,4 @@ extern u16 gMaterialEmission;
 
 void SetMaterialColors(void);
 void SetLightAndMaterialFromTable(u32 tableIndex);
-void func_ov000_020a3c40(s32 a, UnkStruct_02039208 *b);
+void func_ov000_020a3c40(s32 a, Vector *b);

@@ -70,7 +70,7 @@ void Unk0218258cA::func_ov088_02180c9c(s32 a, s32 b) {
     WriteTextureParams(&mUnk_00, &mUnk_08, 0x30000, 0, 0);
 }
 
-void Unk0218258cA::func_ov088_02180c78(UnkStruct_02039208 *a) {
+void Unk0218258cA::func_ov088_02180c78(Vector *a) {
     a->SetTranslateScaleAndAttr(&gDrawScale);
     func_ov088_02180d2c();
 }

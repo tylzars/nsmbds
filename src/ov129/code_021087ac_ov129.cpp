@@ -40,7 +40,7 @@
 s32 data_ov129_0211b5ac = 0x28;
 s32 data_ov129_0211b6b4[4] = {0x1f, 0x29, 0x20, 0x2f};
 
-static inline void func_ov129_0210a924_inline(UnkStruct_02039208 *a, const Vec3 &b) {
+static inline void func_ov129_0210a924_inline(Vector *a, const Vec3 &b) {
     VEC_Subtract(a, &b, a);
 }
 
@@ -197,19 +197,19 @@ s32 UnkStruct_021087ac::TryInitOnCreate() {
     mSupplies->SetPool(6);
     InitMissiles(mMissiles, 32);
     InitPlayers(mPlayers, data_02088804);
-    UnkStruct_020391e8 firstCameraOffset(0xa2, -0xb6 - GetScreenGap());
-    UnkStruct_020391e8 secondCameraOffset(0x18, 0xb4);
+    PlaneVector firstCameraOffset(0xa2, -0xb6 - GetScreenGap());
+    PlaneVector secondCameraOffset(0x18, 0xb4);
     u8 localPlayerIndex = data_020887f0;
     u8 playerCountByte = data_02088804;
     if (GetTeamOfPlayer(localPlayerIndex) != 0) {
         if (playerCountByte < 3) {
-            firstCameraOffset.mUnk_04 += 42;
+            firstCameraOffset.mX += 42;
         }
         mTeamScores[0].InitPosAndPlayerMask(&firstCameraOffset, firstTeamMask);
         mTeamScores[1].InitPosAndPlayerMask(&secondCameraOffset, secondTeamMask);
     } else {
         if (playerCountByte < 4) {
-            firstCameraOffset.mUnk_04 += 42;
+            firstCameraOffset.mX += 42;
         }
         mTeamScores[0].InitPosAndPlayerMask(&secondCameraOffset, firstTeamMask);
         mTeamScores[1].InitPosAndPlayerMask(&firstCameraOffset, secondTeamMask);
@@ -225,7 +225,7 @@ const Vec3 gPlayerModelScale = {0x1c00, 0x1c00, 0x1c00};
 const s32 gPlayerTexPlttOffsets[4] = {2, 0, 6, 4};
 const s32 gTeamRowTwoPlayers[4] = {0, 1, 2, 3};
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 void UnkStruct_021087ac::EnterRouletteOrCountdownState() {
     if (data_02088804 == 2) {
@@ -394,7 +394,7 @@ s32 UnkStruct_021087ac::DrawObject() {
     if (mCountdownRemaining > 0 && mCountdownRemaining < 4) {
         DrawFourDigitNumberWithMatrix(0x80, 0x60, mCountdownRemaining, -1, -1, 0x800, 0, 0);
     }
-    UnkStruct_02039208 lightVector(0, 0, -4088);
+    Vector lightVector(0, 0, -4088);
     if (GetTeamOfPlayer(data_020887f0) != 0) {
         lightVector.RotateYZ(0x2000);
         lightVector.RotateXZ(0x1000);
@@ -479,7 +479,7 @@ void func_ov129_0210c490(s32 playerIndex, ScreenPoint *screenPointPtr) {
     screenPointPtr->mPosY = -1 - screenPointPtr->mPosY - screenHeight;
 }
 
-void ScreenPoint::ConvertToWorldPos(UnkStruct_02039208 *worldPosPtr) {
+void ScreenPoint::ConvertToWorldPos(Vector *worldPosPtr) {
     s32 screenOffset = data_ov129_0211b5ac;
     Unk02044280 v(mPosX, mPosY);
     worldPosPtr->x = (v.mUnk_00 - 128) << 12;
@@ -487,8 +487,8 @@ void ScreenPoint::ConvertToWorldPos(UnkStruct_02039208 *worldPosPtr) {
     worldPosPtr->z = 0;
 }
 
-void ConvertToScreenPoint(UnkStruct_02039208 *worldPosPtr, ScreenPoint *screenPointPtr) {
-    UnkStruct_02039208 worldPosCopy = *worldPosPtr;
+void ConvertToScreenPoint(Vector *worldPosPtr, ScreenPoint *screenPointPtr) {
+    Vector worldPosCopy = *worldPosPtr;
     s32 fixedRow = worldPosCopy.y;
     s32 fixedColumn = worldPosCopy.x;
     s32 screenOffset = data_ov129_0211b5ac;
@@ -498,7 +498,7 @@ void ConvertToScreenPoint(UnkStruct_02039208 *worldPosPtr, ScreenPoint *screenPo
     screenPointPtr->mPosY = screenRow;
 }
 
-void ConvertTeamPointToWorld(s32 playerIndex, ScreenPoint *screenPointPtr, UnkStruct_02039208 *worldPosPtr) {
+void ConvertTeamPointToWorld(s32 playerIndex, ScreenPoint *screenPointPtr, Vector *worldPosPtr) {
     ScreenPoint mirroredPoint;
     mirroredPoint.mPosX = screenPointPtr->mPosX;
     mirroredPoint.mPosY = screenPointPtr->mPosY;
@@ -506,7 +506,7 @@ void ConvertTeamPointToWorld(s32 playerIndex, ScreenPoint *screenPointPtr, UnkSt
     mirroredPoint.ConvertToWorldPos(worldPosPtr);
 }
 
-void ConvertWorldToTeamPoint(s32 playerIndex, UnkStruct_02039208 *worldPosPtr, ScreenPoint *screenPointPtr) {
+void ConvertWorldToTeamPoint(s32 playerIndex, Vector *worldPosPtr, ScreenPoint *screenPointPtr) {
     ConvertToScreenPoint(worldPosPtr, screenPointPtr);
     func_ov129_0210c490(playerIndex, screenPointPtr);
 }
@@ -514,8 +514,8 @@ void ConvertWorldToTeamPoint(s32 playerIndex, UnkStruct_02039208 *worldPosPtr, S
 void ScreenPoint::StartScoreToken(s16 playerIndex, s16 amount) {
     s32 fixedRow = mPosY << 12;
     s32 fixedColumn = mPosX << 12;
-    UnkStruct_020391e8 v3(fixedColumn, fixedRow);
-    UnkStruct_020391e8 v4(fixedColumn, fixedRow);
+    PlaneVector v3(fixedColumn, fixedRow);
+    PlaneVector v4(fixedColumn, fixedRow);
     OFFSET_PTR(UnkStruct_020bba38, gLiveScene, 0x29b8)->func_ov129_021091d8(&v4, playerIndex, amount);
 }
 
@@ -523,15 +523,15 @@ void AddTeamScore(s32 playerIndex, s32 amount) {
     OFFSET_PTR(TeamScore, gLiveScene, 0x27e0)[GetTeamOfPlayer(playerIndex)].mScore += amount;
 }
 
-void UnkStruct_02039208::StartBurstAtPos() {
+void Vector::StartBurstAtPos() {
     u32 firstBurstId;
     {
-        UnkStruct_02039208 v2(x, y, z);
+        Vector v2(x, y, z);
         firstBurstId = func_02022890(0, 4, v2, 0, 0, 0, 0);
     }
     u32 secondBurstId;
     {
-        UnkStruct_02039208 v4(x, y, z);
+        Vector v4(x, y, z);
         secondBurstId = func_02022890(0, 5, v4, 0, 0, 0, 0);
     }
     Unk02021bf0 *firstBurstPtr = func_02022a04(firstBurstId);
@@ -670,17 +670,17 @@ void Thrower::ResetPosAndAmmo() {
     mTargetPos.y = mPos.y;
     mTargetPos.z = mPos.z;
     if (GetTeamOfPlayer(data_020887f0) != 0) {
-        mRotation.mUnk_04 = 0x6000;
+        mRotation.mAngleX = 0x6000;
     } else {
-        mRotation.mUnk_04 = 0x2000;
+        mRotation.mAngleX = 0x2000;
     }
     if (GetTeamOfPlayer(mPlayerIndex) != 0) {
-        mRotation.mUnk_06 = 0;
+        mRotation.mAngleY = 0;
         if (data_02088804 != 2) {
             mPos.y += 0x60000;
         }
     } else {
-        mRotation.mUnk_06 = -0x8000;
+        mRotation.mAngleY = -0x8000;
         if (data_02088804 != 2) {
             mPos.y -= 0x60000;
         }
@@ -778,10 +778,10 @@ void Thrower::AdvanceRunTowardTouchThenEnterReady() {
         mRunMarkerSequence.func_ov130_021259e8();
         mRunMarkerSequence.mUnk_32 = 1;
         if (mPos.IsNotEqualTo(&mTargetPos) != 0) {
-            UnkStruct_02039208 targetOffset = ComputeVectorDifference(&mTargetPos, &mPos);
+            Vector targetOffset = ComputeVectorDifference(&mTargetPos, &mPos);
             func_02043e30(&mPos, &mTargetPos, 0x2800);
             mAimAngle = func_02043b6c(targetOffset.x, -targetOffset.y);
-            func_020433f8(&mRotation.mUnk_06, mAimAngle, 0x800);
+            func_020433f8(&mRotation.mAngleY, mAimAngle, 0x800);
         }
         ScreenPoint screenPoint;
         ConvertWorldToTeamPoint(data_020887f0, &mPos, &screenPoint);
@@ -811,7 +811,7 @@ void Thrower::EnterThrowState() {
     mAimTouchPoint.mPosY = touchRow;
     ConvertTeamPointToWorld(mPlayerIndex, &mAimTouchPoint, &mAimPos);
     MirrorPointForOpponent(mPlayerIndex, &mAimTouchPoint);
-    UnkStruct_02039208 aimOffset = ComputeVectorDifference(&mAimPos, (Vec3 *) (&mPos.x));
+    Vector aimOffset = ComputeVectorDifference(&mAimPos, (Vec3 *) (&mPos.x));
     mAimAngle = func_02043b6c(aimOffset.x, -aimOffset.y);
     mAimMarkerSequence.mUnk_32 = 1;
     mBodyModel.func_ov130_02124ca8(gThrowAnmFile.mData, 0, 2, 0x40000000, 0x800, 0);
@@ -821,7 +821,7 @@ void Thrower::EnterThrowState() {
 
 void Thrower::AdvanceThrowThenEnterReadyOrRun() {
     mAimMarkerSequence.func_ov130_021259e8();
-    func_020433f8(&mRotation.mUnk_06, mAimAngle, 0x800);
+    func_020433f8(&mRotation.mAngleY, mAimAngle, 0x800);
     if (mBodyModel.mUnk_90.func_0201fd1c(6) != 0) {
         s32 soundId;
         if (IsPlayerOnOpposingTeam(mPlayerIndex) != 0) {
@@ -906,7 +906,7 @@ void Thrower::AdvanceRotationToFront() {
     if (GetTeamOfPlayer(data_020887f0) != 0) {
         targetAngle = -0x8000;
     }
-    func_020433f8(&mRotation.mUnk_06, targetAngle, 0x800);
+    func_020433f8(&mRotation.mAngleY, targetAngle, 0x800);
 }
 
 void Thrower::EnterLoserState(s32 poseIndex) {
@@ -932,7 +932,7 @@ void Thrower::func_ov129_0210b1fc() {
     if (GetTeamOfPlayer(data_020887f0) != 0) {
         targetAngle = -0x8000;
     }
-    func_020433f8(&mRotation.mUnk_06, targetAngle, 0x800);
+    func_020433f8(&mRotation.mAngleY, targetAngle, 0x800);
 }
 
 BOOL Thrower::IsAmmoCountShown() {
@@ -949,7 +949,7 @@ BOOL Thrower::TryContactMissile(Missile *missilePtr) {
     if (GetTeamOfPlayer(missilePtr->mPlayerIndex) == GetTeamOfPlayer(mPlayerIndex) || mBlinkRemaining > 0) {
         return 0;
     }
-    UnkStruct_02039208 offset = ComputeVectorDifference(&missilePtr->mPos, &mPos);
+    Vector offset = ComputeVectorDifference(&missilePtr->mPos, &mPos);
     offset.z = 0;
     if (offset.func_02043e30_inline() >= 0x14000) {
         return 0;
@@ -1039,8 +1039,8 @@ void Thrower::DrawModelsAndMarkers() {
 
 void Thrower::RefreshModelMatrix() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    func_020448b4(&data_0208b6e8, mRotation.mUnk_04);
-    func_02044888(&data_0208b6e8, mRotation.mUnk_06);
+    func_020448b4(&data_0208b6e8, mRotation.mAngleX);
+    func_02044888(&data_0208b6e8, mRotation.mAngleY);
     mBodyModel.mUnk_60 = data_0208b6e8;
 }
 
@@ -1138,7 +1138,7 @@ void UpdatePlayers() {
         Thrower *otherThrowerPtr = firstThrowerPtr + 1;
         for (s32 j = i + 1; j < 4; j++) {
             if (GetTeamOfPlayer(i) == GetTeamOfPlayer(j)) {
-                UnkStruct_02039208 offset = ComputeVectorDifference(&firstThrowerPtr->mPos, &otherThrowerPtr->mPos);
+                Vector offset = ComputeVectorDifference(&firstThrowerPtr->mPos, &otherThrowerPtr->mPos);
                 s32 distance = offset.func_02043e30_inline();
                 if (distance < 0x10000) {
                     s32 pushAmount = (0x10000 - distance) >> 1;
@@ -1194,8 +1194,8 @@ Unk0211b72c gTeamStartPositions[4] = {0x40000,  -0xa0000, 0, -0x40000, 0xa0000, 
 const s32 gTeamRowsFourPlayers[3][4] = {0, 1, 2, 3, 0, 2, 1, 3, 0, 1, 3, 2};
 const Unk0211610c gHalfScaleMatrix = {0x800, 0, 0, 0x800};
 
-void Missile::Start(UnkStruct_02039208 *startPosPtr, UnkStruct_02039208 *targetPosPtr, s32 playerIndex) {
-    static UnkStruct_02039208 depthAxis(0, 0, 0x1000);
+void Missile::Start(Vector *startPosPtr, Vector *targetPosPtr, s32 playerIndex) {
+    static Vector depthAxis(0, 0, 0x1000);
     mPos = *startPosPtr;
     mVelocity = ComputeVectorDifference(targetPosPtr, (Vec3 *) &startPosPtr->x);
     mVelocity.TryNormalize();
@@ -1243,7 +1243,7 @@ void Missile::DrawModelAndTail() {
     u32 p[2];
     Vec3 missileScale = gMissileScale;
     NNS_G3dGlbFlushP();
-    UnkStruct_02039208 v2(mPos);
+    Vector v2(mPos);
     MtxFx43 positionMatrix;
     MtxFx43 positionVectorMatrix;
     if (GetTeamOfPlayer(data_020887f0) != 0) {
@@ -1279,9 +1279,9 @@ void Missile::DrawModelAndTail() {
     k = 0;
     NNS_G3dGeBufferOP_N(0x40, &k, 1);
     {
-        UnkStruct_02039208 trailTipOffset;
-        UnkStruct_02039208 leftTrailOffset;
-        UnkStruct_02039208 rightTrailOffset;
+        Vector trailTipOffset;
+        Vector leftTrailOffset;
+        Vector rightTrailOffset;
         trailTipOffset = mVelocity.ComputeMultiplied(-mTrailLength);
         leftTrailOffset = mSideDirection.ComputeMultiplied(-0x2000);
         rightTrailOffset = mSideDirection.ComputeMultiplied(0x2000);
@@ -1299,7 +1299,7 @@ void Missile::DrawModelAndTail() {
     NNS_G3dGeFlushBuffer();
 }
 
-void UnkStruct_02039208::AddMissile(UnkStruct_02039208 *targetPosPtr, s32 playerIndex) {
+void Vector::AddMissile(Vector *targetPosPtr, s32 playerIndex) {
     Missile *missilePtr = gMissiles;
     for (s32 i = 0; i < gMissileCount; i++) {
         if (missilePtr->mIsActive == 0) {
@@ -1372,7 +1372,7 @@ BOOL Supply::TryContactMissile(Missile *missilePtr) {
         (GetTeamOfPlayer(missilePtr->mPlayerIndex) == 0 && mScreenPoint.mPosY >= 0)) {
         return 0;
     }
-    UnkStruct_02039208 offset = ComputeVectorDifference(&missilePtr->mPos, &mPos);
+    Vector offset = ComputeVectorDifference(&missilePtr->mPos, &mPos);
     offset.z = 0;
     if (offset.func_02043e30_inline() >= 0x16000) {
         return 0;
@@ -1412,11 +1412,11 @@ void Supply::AdvanceTouchNearThenEnterBurst() {
             continue;
         }
         ScreenPoint touchPoint;
-        UnkStruct_02039208 touchWorldPos;
+        Vector touchWorldPos;
         touchPoint.mPosX = data_0208b4c8[i].mX;
         touchPoint.mPosY = data_0208b4c8[i].mY;
         ConvertTeamPointToWorld(i, &touchPoint, &touchWorldPos);
-        UnkStruct_02039208 offset = ComputeVectorDifference(&touchWorldPos, &mPos);
+        Vector offset = ComputeVectorDifference(&touchWorldPos, &mPos);
         if (offset.func_02043e30_inline() < 0xa000) {
             EnterBurstState();
         } else {
@@ -1458,12 +1458,12 @@ void Supply::EnterScaleUpState() {
 }
 
 void Supply::AdvanceScaleUpThenEnterScaleDown() {
-    ApproachTargetValue(&mScale.mUnk_04, 0x10000, 0x200);
-    mScale.mUnk_08 = mScale.mUnk_04;
-    s32 v1 = mScale.mUnk_08;
-    s32 v2 = mScale.mUnk_04;
-    mSequence.mUnk_0c.mUnk_04 = v2;
-    mSequence.mUnk_0c.mUnk_08 = v1;
+    ApproachTargetValue(&mScale.mX, 0x10000, 0x200);
+    mScale.mY = mScale.mX;
+    s32 v1 = mScale.mY;
+    s32 v2 = mScale.mX;
+    mSequence.mUnk_0c.mX = v2;
+    mSequence.mUnk_0c.mY = v1;
     if (ApproachTargetValue(&mCounter, 0, 1) != 0) {
         EnterScaleDownState();
     }
@@ -1480,8 +1480,8 @@ void Supply::EnterScaleDownState() {
     } else {
         soundPan = 108;
     }
-    mScale.mUnk_04 = 0x10000;
-    mScale.mUnk_08 = 0x10000;
+    mScale.mX = 0x10000;
+    mScale.mY = 0x10000;
     mSequence.func_ov130_02125760(0);
     mSequence.mUnk_31 = 0;
     mPos.StartBurstAtPos();
@@ -1492,12 +1492,12 @@ void Supply::EnterScaleDownState() {
 }
 
 void Supply::AdvanceScaleDownThenEnterReady() {
-    BOOL isScaleDone = ApproachTargetValue(&mScale.mUnk_04, 0x1000, 0x200);
-    mScale.mUnk_08 = mScale.mUnk_04;
-    s32 v2 = mScale.mUnk_08;
-    s32 v3 = mScale.mUnk_04;
-    mSequence.mUnk_0c.mUnk_04 = v3;
-    mSequence.mUnk_0c.mUnk_08 = v2;
+    BOOL isScaleDone = ApproachTargetValue(&mScale.mX, 0x1000, 0x200);
+    mScale.mY = mScale.mX;
+    s32 v2 = mScale.mY;
+    s32 v3 = mScale.mX;
+    mSequence.mUnk_0c.mX = v3;
+    mSequence.mUnk_0c.mY = v2;
     if (isScaleDone != 0) {
         if (gIsHintActive != 0 && ((GetTeamOfPlayer(data_020887f0) != 0 && mScreenPoint.mPosY < 0) ||
                                    (GetTeamOfPlayer(data_020887f0) == 0 && mScreenPoint.mPosY > 0))) {
@@ -1524,8 +1524,8 @@ void Supply::Init(ScreenPoint *screenPointPtr) {
     mSequence.func_ov130_02125760(0);
     mScreenPoint.mPosX = screenPointPtr->mPosX;
     mScreenPoint.mPosY = screenPointPtr->mPosY;
-    mScale.mUnk_04 = 0x1000;
-    mScale.mUnk_08 = 0x1000;
+    mScale.mX = 0x1000;
+    mScale.mY = 0x1000;
     mScreenPoint.ConvertToWorldPos(&mPos);
     EnterNopState();
     mIsHintShown = 0;
@@ -1541,7 +1541,7 @@ void Supply::AdvanceHandlerFuncAndSequences() {
 void Supply::DrawSequences() {
     ScreenPoint screenPoint;
     if (mHandlerFunc == &Supply::AdvanceScaleUpThenEnterScaleDown) {
-        if (mScale.mUnk_04 == 0x10000) {
+        if (mScale.mX == 0x10000) {
             return;
         }
     }
@@ -1677,9 +1677,9 @@ void Thrower::ResolveSupplyContacts() {
         if ((GetTeamOfPlayer(mPlayerIndex) != 0 && supplyPtr->mScreenPoint.mPosY < 0) ||
             (GetTeamOfPlayer(mPlayerIndex) == 0 && supplyPtr->mScreenPoint.mPosY >= 0)) {
             if (supplyPtr->mHandlerFunc == &Supply::AdvanceTouchNearThenEnterBurst) {
-                UnkStruct_02039208 &m260Ref = mPos;
-                UnkStruct_02039208 offset = ComputeVectorDifference(&m260Ref, &supplyPtr->mPos);
-                UnkStruct_02039208 &v2Ref = offset;
+                Vector &m260Ref = mPos;
+                Vector offset = ComputeVectorDifference(&m260Ref, &supplyPtr->mPos);
+                Vector &v2Ref = offset;
                 s32 distance = VEC_Mag(&v2Ref);
                 if (distance < 0x18000) {
                     if (v2Ref.TryNormalize() != 0) {
@@ -1688,8 +1688,8 @@ void Thrower::ResolveSupplyContacts() {
                     }
                 }
             } else if (supplyPtr->mHandlerFunc == &Supply::func_ov129_02109bf4) {
-                UnkStruct_02039208 secondOffset = ComputeVectorDifference(&mPos, &supplyPtr->mPos);
-                UnkStruct_02039208 &v3Ref = secondOffset;
+                Vector secondOffset = ComputeVectorDifference(&mPos, &supplyPtr->mPos);
+                Vector &v3Ref = secondOffset;
                 if (VEC_Mag(&v3Ref) < 0x18000) {
                     if (v3Ref.TryNormalize() != 0) {
                         func_ov130_021232a8(177);
@@ -1713,25 +1713,25 @@ void Thrower::ResolveSupplyContacts() {
 }
 
 void UnkStruct_0210921c::StartFromRecord(Unk020bbb7cA *tokenRequestPtr) {
-    UnkStruct_020391e8 tokenPos = tokenRequestPtr->mUnk_00;
+    PlaneVector tokenPos = tokenRequestPtr->mUnk_00;
     StartAtPosWithAmount(&tokenPos, tokenRequestPtr->mUnk_0c, tokenRequestPtr->mUnk_0e);
 }
 
-void UnkStruct_020bba38::func_ov129_021091d8(UnkStruct_020391e8 *posPtr, s16 playerIndex, s16 amount) {
+void UnkStruct_020bba38::func_ov129_021091d8(PlaneVector *posPtr, s16 playerIndex, s16 amount) {
     Unk020bbb7cA tokenRequest;
-    tokenRequest.mUnk_00.mUnk_04 = posPtr->mUnk_04;
-    tokenRequest.mUnk_00.mUnk_08 = posPtr->mUnk_08;
+    tokenRequest.mUnk_00.mX = posPtr->mX;
+    tokenRequest.mUnk_00.mY = posPtr->mY;
     tokenRequest.mUnk_0c = playerIndex;
     tokenRequest.mUnk_0e = amount;
     StartFirstFreeSlot(&tokenRequest);
 }
 
-void ScoreToken::StartAtPosWithAmount(UnkStruct_020391e8 *posPtr, s16 playerIndex, s16 amount) {
-    mPos.mUnk_04 = posPtr->mUnk_04;
-    mPos.mUnk_08 = posPtr->mUnk_08;
-    mTargetPos.mUnk_04 = mPos.mUnk_04;
-    mTargetPos.mUnk_08 = mPos.mUnk_08;
-    mTargetPos.mUnk_08 -= 0x10000;
+void ScoreToken::StartAtPosWithAmount(PlaneVector *posPtr, s16 playerIndex, s16 amount) {
+    mPos.mX = posPtr->mX;
+    mPos.mY = posPtr->mY;
+    mTargetPos.mX = mPos.mX;
+    mTargetPos.mY = mPos.mY;
+    mTargetPos.mY -= 0x10000;
     mPlayerIndex = playerIndex;
     mAmount = amount;
     AddTeamScore(mPlayerIndex, amount);
@@ -1748,8 +1748,8 @@ void ScoreToken::UpdateLiveItem() {
 }
 
 void ScoreToken::DrawLiveItem() {
-    s32 screenColumn = mPos.mUnk_04 - 8 >> 12;
-    s32 screenRow = mPos.mUnk_08 >> 12;
+    s32 screenColumn = mPos.mX - 8 >> 12;
+    s32 screenRow = mPos.mY >> 12;
     if (mAmount > 9) {
         screenColumn -= 8;
     }
@@ -1782,13 +1782,13 @@ TeamScore::TeamScore() {
 
 TeamScore::~TeamScore() {}
 
-void TeamScore::InitPosAndPlayerMask(UnkStruct_020391e8 *posPtr, s32 playerMask) {
+void TeamScore::InitPosAndPlayerMask(PlaneVector *posPtr, s32 playerMask) {
     mPlayerMask = playerMask;
     mScore = 0;
     mImageIndex = 0;
     mImageShownFrames = 0;
-    mPos.mUnk_04 = posPtr->mUnk_04;
-    mPos.mUnk_08 = posPtr->mUnk_08;
+    mPos.mX = posPtr->mX;
+    mPos.mY = posPtr->mY;
 }
 
 void TeamScore::DrawIconsAndScore() {
@@ -1797,8 +1797,8 @@ void TeamScore::DrawIconsAndScore() {
     s32 shownCount = 0;
     s32 b = 0;
     s32 isLocalTeam = 0;
-    iconColumn = mPos.mUnk_04;
-    iconRow = mPos.mUnk_08;
+    iconColumn = mPos.mX;
+    iconRow = mPos.mY;
     if (data_0203bcd4 != 74) {
         b = 2;
     }
@@ -1829,9 +1829,9 @@ void TeamScore::DrawIconsAndScore() {
     }
     s32 scoreColumn;
     if (shownCount == 2) {
-        scoreColumn = mPos.mUnk_04 + 84 + b;
+        scoreColumn = mPos.mX + 84 + b;
     } else {
-        scoreColumn = mPos.mUnk_04 + 42 + b;
+        scoreColumn = mPos.mX + 42 + b;
     }
     if (mScore < 100) {
         DrawNumberByDivision(scoreColumn, iconRow, mScore, -1, -1, 1, 60);
@@ -1865,14 +1865,14 @@ BOOL TeamRoulette::TryFinishTicks() {
 }
 
 void TeamRoulette::EnterSlideState() {
-    mPos.mUnk_04 = 0x80000;
-    mPos.mUnk_08 = 0x60000;
+    mPos.mX = 0x80000;
+    mPos.mY = 0x60000;
     mTickFramesRemaining = 5;
     mHandlerFunc = &TeamRoulette::AdvanceSlideAndTick;
 }
 
 void TeamRoulette::AdvanceSlideAndTick() {
-    if (ApproachTargetValue(&mPos.mUnk_08, 0x60000, 0x4000)) {
+    if (ApproachTargetValue(&mPos.mY, 0x60000, 0x4000)) {
         EnterTickState();
     }
     TryFinishTicks();
@@ -1931,7 +1931,7 @@ BOOL TeamRoulette::TryDrawTeamLineup() {
         for (s32 i = 0; i < data_02088804; i++) {
             s32 teamBit = teamRowPtr[i] & 1;
             if (localTeamBit != teamBit) {
-                s32 secondTeamRow = (mPos.mUnk_08 >> 12) - 32;
+                s32 secondTeamRow = (mPos.mY >> 12) - 32;
                 if (secondTeamCount > 0) {
                     DrawEntriesOnLower(data_ov127_020b6ef0[4], secondTeamColumn, secondTeamRow, -1, -1);
                     secondTeamColumn += 22;
@@ -1943,7 +1943,7 @@ BOOL TeamRoulette::TryDrawTeamLineup() {
                 if (teamBit != 0 && data_02088804 == 3) {
                     firstTeamColumn += 42;
                 }
-                s32 firstTeamRow = (mPos.mUnk_08 >> 12) + 32;
+                s32 firstTeamRow = (mPos.mY >> 12) + 32;
                 if (firstTeamCount > 0) {
                     DrawEntriesOnLower(data_ov127_020b6ef0[4], firstTeamColumn, firstTeamRow, -1, -1);
                     firstTeamColumn += 22;
@@ -1953,7 +1953,7 @@ BOOL TeamRoulette::TryDrawTeamLineup() {
                 firstTeamCount++;
             }
         }
-        DrawEntriesOnLower(data_ov129_0211d344[0], mPos.mUnk_04 >> 12, mPos.mUnk_08 >> 12, -1, -1);
+        DrawEntriesOnLower(data_ov129_0211d344[0], mPos.mX >> 12, mPos.mY >> 12, -1, -1);
         return 1;
     }
     return 0;

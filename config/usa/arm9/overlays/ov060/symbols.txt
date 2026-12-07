@@ -1,4 +1,4 @@
-_ZN18CloudSurfaceDrawer11DrawSurfaceEP18UnkStruct_02039208P18UnkStruct_020391e8S3_S3_ kind:function(arm,size=0x298) addr:0x021726c0
+_ZN18CloudSurfaceDrawer11DrawSurfaceEP6VectorP11PlaneVectorS3_S3_ kind:function(arm,size=0x298) addr:0x021726c0
 _ZN18CloudSurfaceDrawer17InitTextureParamsEv kind:function(arm,size=0x4c) addr:0x02172958
 _ZN18CloudSurfaceDrawer21TryLocateIKumoTextureEv kind:function(arm,size=0x30) addr:0x021729a4
 _Z14LoadIKumoNsbtxv kind:function(arm,size=0x18) addr:0x021729d4

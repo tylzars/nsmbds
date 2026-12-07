@@ -33,27 +33,26 @@ void CloudSurfaceDrawer::InitTextureParams() {
     mTexPlttBase = mUnk_00.GetPlttBase(0);
 }
 
-void CloudSurfaceDrawer::DrawSurface(UnkStruct_02039208 *drawPosition, UnkStruct_020391e8 *controlPoints,
-                                     UnkStruct_020391e8 *controlPointsEnd, UnkStruct_020391e8 *curvePointPtr) {
-    UnkStruct_020391e8 *curveEnd =
-        WriteCurveFromControlPoints(controlPoints, controlPointsEnd, curvePointPtr, 4, 0x400);
+void CloudSurfaceDrawer::DrawSurface(Vector *drawPosition, PlaneVector *controlPoints, PlaneVector *controlPointsEnd,
+                                     PlaneVector *curvePointPtr) {
+    PlaneVector *curveEnd = WriteCurveFromControlPoints(controlPoints, controlPointsEnd, curvePointPtr, 4, 0x400);
     drawPosition->SetTranslateScaleAndAttr(&gDrawScale);
     reg_G3_TEXPLTT_BASE = mTexPlttBase;
-    s32 pieceStart = curvePointPtr->mUnk_04;
+    s32 pieceStart = curvePointPtr->mX;
     reg_G3_TEXIMAGE_PARAM = mLeftCapParams;
     reg_G3_BEGIN_VTXS = 3;
-    s16 firstHorizontal = curvePointPtr->mUnk_04 >> 6;
-    s16 firstVertical = curvePointPtr->mUnk_08 >> 6;
+    s16 firstHorizontal = curvePointPtr->mX >> 6;
+    s16 firstVertical = curvePointPtr->mY >> 6;
     func_ov060_021726c0_inline1(0, 0);
     func_ov060_021726c0_inline2(firstHorizontal, firstVertical, 0);
     func_ov060_021726c0_inline1(0, 0x200);
     func_ov060_021726c0_inline3(firstHorizontal, -0x400);
-    UnkStruct_020391e8 *firstPoint = curvePointPtr;
+    PlaneVector *firstPoint = curvePointPtr;
     curvePointPtr++;
     do {
-        s16 v7 = (curvePointPtr->mUnk_04 - pieceStart) >> 8;
-        s16 v8 = curvePointPtr->mUnk_04 >> 6;
-        s16 v9 = curvePointPtr->mUnk_08 >> 6;
+        s16 v7 = (curvePointPtr->mX - pieceStart) >> 8;
+        s16 v8 = curvePointPtr->mX >> 6;
+        s16 v9 = curvePointPtr->mY >> 6;
         func_ov060_021726c0_inline1(v7, 0);
         func_ov060_021726c0_inline3(v8, v9);
         func_ov060_021726c0_inline1(v7, 0x200);
@@ -62,13 +61,13 @@ void CloudSurfaceDrawer::DrawSurface(UnkStruct_02039208 *drawPosition, UnkStruct
     } while (curvePointPtr < firstPoint + 5);
     reg_G3_END_VTXS = 0;
     curvePointPtr--;
-    pieceStart = curvePointPtr->mUnk_04;
+    pieceStart = curvePointPtr->mX;
     reg_G3_TEXIMAGE_PARAM = mStripParams;
     reg_G3_BEGIN_VTXS = 3;
     do {
-        s16 v7 = (curvePointPtr->mUnk_04 - pieceStart) >> 8;
-        s16 v8 = curvePointPtr->mUnk_04 >> 6;
-        s16 v9 = curvePointPtr->mUnk_08 >> 6;
+        s16 v7 = (curvePointPtr->mX - pieceStart) >> 8;
+        s16 v8 = curvePointPtr->mX >> 6;
+        s16 v9 = curvePointPtr->mY >> 6;
         func_ov060_021726c0_inline1(v7, 0);
         func_ov060_021726c0_inline3(v8, v9);
         func_ov060_021726c0_inline1(v7, 0x200);
@@ -77,13 +76,13 @@ void CloudSurfaceDrawer::DrawSurface(UnkStruct_02039208 *drawPosition, UnkStruct
     } while (curvePointPtr < curveEnd - 4);
     reg_G3_END_VTXS = 0;
     curvePointPtr--;
-    pieceStart = curvePointPtr->mUnk_04;
+    pieceStart = curvePointPtr->mX;
     reg_G3_TEXIMAGE_PARAM = mRightCapParams;
     reg_G3_BEGIN_VTXS = 3;
     do {
-        s16 v7 = (curvePointPtr->mUnk_04 - pieceStart) >> 8;
-        s16 v8 = curvePointPtr->mUnk_04 >> 6;
-        s16 v9 = curvePointPtr->mUnk_08 >> 6;
+        s16 v7 = (curvePointPtr->mX - pieceStart) >> 8;
+        s16 v8 = curvePointPtr->mX >> 6;
+        s16 v9 = curvePointPtr->mY >> 6;
         func_ov060_021726c0_inline1(v7, 0);
         func_ov060_021726c0_inline3(v8, v9);
         func_ov060_021726c0_inline1(v7, 0x200);

@@ -16,7 +16,7 @@
 const s16 data_020262ec[16] = {0, 16384, -16384, 16384, -32768, 24576, -24576, 24576,
                                0, 8192,  -8192,  8192,  -32768, 24576, -24576, 24576};
 
-BOOL func_0200ae9c(const UnkStruct_02039208 *a, const Unk0200ace4 *b, s8 c) {
+BOOL func_0200ae9c(const Vector *a, const BoundsRect *b, s8 c) {
     u8 v;
 
     v = data_0208b168[0]->mUnk_02 & 0x20;
@@ -26,22 +26,22 @@ BOOL func_0200ae9c(const UnkStruct_02039208 *a, const Unk0200ace4 *b, s8 c) {
     return func_0200adf8(a, b, c);
 }
 
-BOOL func_0200adf8(const UnkStruct_02039208 *a, const Unk0200ace4 *b, s32 c) {
+BOOL func_0200adf8(const Vector *a, const BoundsRect *b, s32 c) {
     s32 px = a->x + b->mUnk_00;
     s32 py = a->y + b->mUnk_04;
-    UnkStruct_02039208 o(b->mUnk_08, b->mUnk_0c, 0);
-    UnkStruct_02039208 u(px - o.x - gViewLeft[c], -(py + o.y + gViewTop[c]), 0);
+    Vector o(b->mUnk_08, b->mUnk_0c, 0);
+    Vector u(px - o.x - gViewLeft[c], -(py + o.y + gViewTop[c]), 0);
     if ((u32) (u.x + o.x * 2) > (u32) (gViewWidth[c] + o.x * 2)) {
         return 1;
     }
     return (u32) (u.y + o.y * 2) > (u32) (gViewHeight[c] + o.y * 2);
 }
 
-BOOL func_0200ace4(const UnkStruct_02039208 *a, const Unk0200ace4 *b, s32 c) {
+BOOL func_0200ace4(const Vector *a, const BoundsRect *b, s32 c) {
     u8 v1;
     u32 x;
-    UnkStruct_02039208 z(0, 0, 0);
-    UnkStruct_02039208 o(b->mUnk_08, b->mUnk_0c, 0);
+    Vector z(0, 0, 0);
+    Vector o(b->mUnk_08, b->mUnk_0c, 0);
     s32 v2 = gViewLeft[c];
     s32 v3 = gViewWidth[c] + o.x * 2;
     x = a->x + b->mUnk_00 - o.x;
@@ -76,14 +76,14 @@ s32 func_0200aca0(s32 a) {
     return -(gViewTop[a] + (gViewHeight[a] >> 1));
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 UnkStruct_0200abc4::UnkStruct_0200abc4() {}
 
 UnkStruct_0200abc4::~UnkStruct_0200abc4() {}
 
-void UnkStruct_0200abc4::func_0200abc4(UnkStruct_02039208 *a, s32 b, s32 c, s32 d) {
-    UnkStruct_02039208 t = ComputeVectorDifference(a, (Vec3 *) (b + 4));
+void UnkStruct_0200abc4::func_0200abc4(Vector *a, s32 b, s32 c, s32 d) {
+    Vector t = ComputeVectorDifference(a, (Vec3 *) (b + 4));
     s32 r;
     s32 v;
 
@@ -108,7 +108,7 @@ void UnkStruct_0200abc4::func_0200abc4(UnkStruct_02039208 *a, s32 b, s32 c, s32 
     mUnk_1c = v;
 }
 
-BOOL UnkStruct_0200abc4::func_0200ab24(UnkStruct_02039208 *a) {
+BOOL UnkStruct_0200abc4::func_0200ab24(Vector *a) {
     s32 r;
     if (mUnk_28 < mUnk_24) {
         mUnk_28++;

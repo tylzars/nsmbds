@@ -9,7 +9,7 @@ extern "C" const u32 data_ov054_0216c40c[4] = {0xd, 0xd, 0xf, 0x1a4};
 extern "C" const u32 data_ov054_0216c3fc[4] = {0xc, 0xc, 0xe, 0x1a2};
 extern "C" const Unk02170528A data_ov054_0216c41c[4] = {{0, 1}, {0, 1}, {0, 1}, {0, 1}};
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 BOOL func_ov054_02166f68(void) {
     u32 v1;

@@ -15,7 +15,7 @@
 #include "main/code_02022a50.h"
 #include "ov000/code_020a6d3c.h"
 
-static inline Vec3 *func_ov010_020e2a3c_inline3(UnkStruct_02039208 *vector) {
+static inline Vec3 *func_ov010_020e2a3c_inline3(Vector *vector) {
     return vector;
 }
 
@@ -35,13 +35,13 @@ static inline BOOL func_ov010_020e3198_inline2(SlotPlayer *slotObject) {
     return data_0208b350[slotObject->mOwnerSlot] != 0;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 s8 gProjectileCounts[3];
 ProjectilePool *gProjectilePool;
 TileContact gProjectileContacts[16];
 UnkStruct_0201d9b8 gProjectilePlacements[16];
-UnkStruct_020a4820 gProjectileCollider;
+Collider gProjectileCollider;
 extern "C" const s16 gProjectileDirectionAngles[2] = {0x4000, -16384};
 extern "C" const s32 gSlotKindVelocityXs[2] = {0x3a00, -14848};
 extern "C" const s32 gKindThreeVelocityXs[2] = {0x1d00, -7424};
@@ -50,8 +50,8 @@ extern "C" const s32 gDiagonalVelocityXs[2] = {0xb00, 0xe00};
 extern "C" const Unk0216c014 data_ov010_021218b4 = {0, 0x4000, 0x4000};
 extern "C" const Unk0216c014 data_ov010_0212189c = {0, 0, 0};
 extern "C" const Unk0216c014 data_ov010_021218a8 = {0, 0, 0x8000};
-extern "C" const Unk0200ace4 gProjectileBoundsRect = {0, 0, 0x8000, 0x8000};
-extern "C" const Unk020a47a0 gSlotColliderParams = {0, 0, 0x3000, 0x3000, 7, 1, 0x373, 0, 0, SlotColliderCallback};
+extern "C" const BoundsRect gProjectileBoundsRect = {0, 0, 0x8000, 0x8000};
+extern "C" const ColliderParams gSlotColliderParams = {0, 0, 0x3000, 0x3000, 7, 1, 0x373, 0, 0, SlotColliderCallback};
 
 ProjectilePool::ProjectilePool() {
     gProjectilePool = this;
@@ -69,7 +69,7 @@ BOOL ProjectilePool::func_ov010_020e4008() {
 }
 
 void ProjectilePool::DrawProjectiles() {
-    UnkStruct_020391e8 scale;
+    PlaneVector scale;
     s16 zeroRecord[2];
     zeroRecord[0] = 0;
     zeroRecord[1] = 0;
@@ -77,8 +77,8 @@ void ProjectilePool::DrawProjectiles() {
     Projectile *projectile = mProjectiles;
     for (; i < 16; i++) {
         if (projectile->mPresent != 0) {
-            scale.mUnk_04 = projectile->mScale.x;
-            scale.mUnk_08 = projectile->mScale.y;
+            scale.mX = projectile->mScale.x;
+            scale.mY = projectile->mScale.y;
             projectile->mEntryTable.func_0200b3f4(projectile->mPos.x, projectile->mPos.y + 0x4000,
                                                   (u8) (projectile->mTileDrawBits | (projectile->mDirection ^ 1)), 0, 3,
                                                   &scale, 0, zeroRecord, 0);
@@ -109,7 +109,7 @@ void ProjectilePool::UpdateSlotKindsOrRemove() {
     }
 }
 
-BOOL ProjectilePool::AddProjectile(s8 kind, UnkStruct_02039208 *pos, u8 direction, UnkStruct_02039208 *unusedPos) {
+BOOL ProjectilePool::AddProjectile(s8 kind, Vector *pos, u8 direction, Vector *unusedPos) {
     Projectile *projectile = mProjectiles;
     for (s32 i = 0; i < 16; i++) {
         if (projectile->mPresent == 0) {
@@ -140,30 +140,30 @@ void UpdateSlotKindsOrRemoveInPool(void) {
     gProjectilePool->UpdateSlotKindsOrRemove();
 }
 
-BOOL AddProjectileToPool(s8 kind, UnkStruct_02039208 *pos, u8 direction, UnkStruct_02039208 *unusedPos) {
+BOOL AddProjectileToPool(s8 kind, Vector *pos, u8 direction, Vector *unusedPos) {
     return gProjectilePool->AddProjectile(kind, pos, direction, unusedPos);
 }
 
-BOOL AddSlotProjectile(s8 kind, UnkStruct_02039208 *pos, u8 direction) {
+BOOL AddSlotProjectile(s8 kind, Vector *pos, u8 direction) {
     if (gProjectileCounts[kind] >= 2) {
         return 0;
     }
-    UnkStruct_02039208 unusedPos(0x1e99, 0x1e99, 0x1e99);
+    Vector unusedPos(0x1e99, 0x1e99, 0x1e99);
     return AddProjectileToPool(kind, pos, direction, &unusedPos);
 }
 
-BOOL UnkStruct_02039208::AddDiagonalProjectile(u8 direction, UnkStruct_02039208 *unusedPos) {
+BOOL Vector::AddDiagonalProjectile(u8 direction, Vector *unusedPos) {
     if (gProjectileCounts[2] >= 12) {
         return 0;
     }
     return AddProjectileToPool(2, this, direction, unusedPos);
 }
 
-BOOL UnkStruct_02039208::AddKindThreeProjectile(u8 direction) {
+BOOL Vector::AddKindThreeProjectile(u8 direction) {
     if (gProjectileCounts[2] >= 12) {
         return 0;
     }
-    UnkStruct_02039208 unusedPos(0x1e99, 0x1e99, 0x1e99);
+    Vector unusedPos(0x1e99, 0x1e99, 0x1e99);
     return AddProjectileToPool(3, this, direction, &unusedPos);
 }
 
@@ -194,7 +194,7 @@ void Projectile::UpdateVelocityY() {
     }
 }
 
-void Projectile::UpdateTileDrawBits(UnkStruct_02039208 *pos) {
+void Projectile::UpdateTileDrawBits(Vector *pos) {
     if ((GetTileValueAtFixedPos(pos->x, pos->y) & 0x3000) != 0) {
         mTileDrawBits = 0x10;
     } else {
@@ -202,8 +202,7 @@ void Projectile::UpdateTileDrawBits(UnkStruct_02039208 *pos) {
     }
 }
 
-BOOL Projectile::SetupAtPosition(s8 kind, UnkStruct_02039208 *pos, u8 direction, UnkStruct_02039208 *unusedPos,
-                                 u8 poolIndex) {
+BOOL Projectile::SetupAtPosition(s8 kind, Vector *pos, u8 direction, Vector *unusedPos, u8 poolIndex) {
     mPresent = 1;
     mKind = kind;
     mPos.x = pos->x;
@@ -316,7 +315,7 @@ BOOL Projectile::AdvanceSlotKind() {
         if (TryContactForSlot() != 0 ||
             (placement->func_0201d940() != 0 && (u16) (placement->func_0201d940()->mUnk_4e & 0x1000) != 0)) {
             if ((u16) (gProjectileCollider.mUnk_a0 & 1) != 0) {
-                UnkStruct_020a4820 *collider = (UnkStruct_020a4820 *) &gProjectileCollider;
+                Collider *collider = (Collider *) &gProjectileCollider;
                 SlotPlayer *hitObject = func_ov000_020a3d68(collider);
                 SlotPlayer *hitObjectForSlot = func_ov000_020a3d68(collider);
                 if (func_ov000_02098dd8(mPos.y, collider, hitObjectForSlot->mOwnerSlot) == 0) {
@@ -348,7 +347,7 @@ void Projectile::SetupSlotKind() {
         return;
     }
     UpdateTileDrawBits(&mPos);
-    mRotation.mUnk_06 = gProjectileDirectionAngles[mDirection];
+    mRotation.mAngleY = gProjectileDirectionAngles[mDirection];
     mVelocity.x = gSlotKindVelocityXs[mDirection];
     mVelocity.y = -0x3000;
     mVelocity.z = 0;
@@ -383,7 +382,7 @@ void Projectile::SetKindThreeVelocityFromSlope(s32 slopeClass, u8 slopeSide) {
     mVelocity.z = 0;
 }
 
-void SlotColliderCallback(UnkStruct_020a4820 *self, UnkStruct_020a4820 *other) {
+void SlotColliderCallback(Collider *self, Collider *other) {
     if ((u16) (other->mUnk_14.mUnk_14 & 2) == 0) {
         return;
     }
@@ -429,17 +428,16 @@ void SlotColliderCallback(UnkStruct_020a4820 *self, UnkStruct_020a4820 *other) {
         if ((slotObject->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
             return;
         }
-        UnkStruct_020391e8 horizontalVector;
-        horizontalVector.mUnk_04 =
-            data_ov000_020c4ec4[(u8) ((u32) (selfOwner->mVelocity.x & 0x80000000) >> 31)] * 0x1600;
-        horizontalVector.mUnk_08 = 0;
+        PlaneVector horizontalVector;
+        horizontalVector.mX = data_ov000_020c4ec4[(u8) ((u32) (selfOwner->mVelocity.x & 0x80000000) >> 31)] * 0x1600;
+        horizontalVector.mY = 0;
         slotObject->TryKnockBackLight(&horizontalVector);
     }
 }
 
 BOOL Projectile::TryContactForSlot() {
     SlotPlayer *slotObject = GetObjectBySlot(mKind);
-    UnkStruct_020a4820 *collider = &gProjectileCollider;
+    Collider *collider = &gProjectileCollider;
     data_ov000_020ca8b8->mVelocity.x = mVelocity.x;
     data_ov000_020ca8b8->SetOwnerSlot(mKind);
     collider->func_ov000_020a4714();
@@ -454,16 +452,16 @@ BOOL Projectile::TryContactForSlot() {
 }
 
 void Projectile::SetupDiagonal() {
-    UnkStruct_020391e8 screenPos;
+    PlaneVector screenPos;
     u8 direction = mDirection;
     u8 flipX = direction & 1;
     u8 flipY = (direction & 2) >> 1;
-    mRotation.mUnk_06 = gProjectileDirectionAngles[direction & 1];
+    mRotation.mAngleY = gProjectileDirectionAngles[direction & 1];
     s32 offCenter = 0;
     u32 pixelRow;
     pixelRow = mPos.y >> 12;
-    gNearestFinder(mPos.x >> 12, pixelRow, &screenPos.mUnk_04, &screenPos.mUnk_08);
-    if (screenPos.mUnk_04 <= -0x50 || screenPos.mUnk_04 >= 0x50) {
+    gNearestFinder(mPos.x >> 12, pixelRow, &screenPos.mX, &screenPos.mY);
+    if (screenPos.mX <= -0x50 || screenPos.mX >= 0x50) {
         offCenter = 1;
     }
     mVelocity.x = gDiagonalVelocityXs[offCenter];
@@ -496,7 +494,7 @@ BOOL Projectile::AdvanceDiagonal() {
             return 1;
         }
         if (IsOverlappingObject() != 0) {
-            UnkStruct_020a4820 *collider = &gProjectileCollider;
+            Collider *collider = &gProjectileCollider;
             SlotPlayer *hitObject = func_ov000_020a3d68(collider);
             SlotPlayer *hitObjectForSlot = func_ov000_020a3d68(collider);
             s32 hitSlot = hitObjectForSlot->mOwnerSlot;
@@ -524,7 +522,7 @@ BOOL Projectile::IsOverlappingObject() {
 }
 
 void Projectile::SetupKindThree() {
-    mRotation.mUnk_06 = gProjectileDirectionAngles[mDirection];
+    mRotation.mAngleY = gProjectileDirectionAngles[mDirection];
     mVelocity.x = gKindThreeVelocityXs[mDirection];
     mVelocity.y = -0x1800;
     mVelocity.z = 0;
@@ -533,7 +531,7 @@ void Projectile::SetupKindThree() {
     SetCurrentFunc((Unk020e3c0cFn) &Projectile::AdvanceKindThree, 0);
 }
 
-extern "C" const Unk020a47a0 gOverlapColliderParams = {0, 0, 0x3000, 0x3000, 4, 0, 3, 0, 0, NULL};
+extern "C" const ColliderParams gOverlapColliderParams = {0, 0, 0x3000, 0x3000, 4, 0, 3, 0, 0, NULL};
 extern "C" const s32 gSlopeVelocityXs[5][2] = {
     {0x3a00, 0x3a00}, {0x3800, 0x3a00}, {0x3800, 0x3a00}, {0x3300, 0x3a00}, {0x3100, 0x3a00}};
 extern "C" const s32 gKindThreeSlopeVelocityXs[5][2] = {
@@ -585,7 +583,7 @@ BOOL Projectile::AdvanceKindThree() {
             }
         }
         if (IsOverlappingObject() != 0) {
-            UnkStruct_020a4820 *collider = &gProjectileCollider;
+            Collider *collider = &gProjectileCollider;
             SlotPlayer *hitObject = func_ov000_020a3d68(collider);
             SlotPlayer *hitObjectForSlot = func_ov000_020a3d68(collider);
             s32 hitSlot = hitObjectForSlot->mOwnerSlot;

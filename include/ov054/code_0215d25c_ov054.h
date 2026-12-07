@@ -5,7 +5,7 @@
 
 struct Unk0204c9a4W;
 
-extern const Unk020a47a0 data_ov054_0216c214;
+extern const ColliderParams data_ov054_0216c214;
 extern Unk0215d25cFn data_ov054_0217189c;
 
 void func_ov054_0215d77c(NNSG3dRS *a);

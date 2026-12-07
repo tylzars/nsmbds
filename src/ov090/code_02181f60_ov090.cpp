@@ -29,7 +29,7 @@
 #include "ov090/unk_types.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
 const s32 data_ov090_02184bf8[] = {0x40000, 0x18000};
@@ -247,7 +247,7 @@ void UnkStruct_02185244::func_ov090_021830a4() {
     s32 v4 = -v3;
     v2->func_0201bbe4(v4, v3);
     s32 v6 = mUnk_704;
-    v2[1].mUnk_58 = UnkStruct_020391e8(func_ov090_021830a4_inline(v1), v6);
+    v2[1].mUnk_58 = PlaneVector(func_ov090_021830a4_inline(v1), v6);
     v2[2].mUnk_58.func_ov000_020a8de8_inline(v4, v6);
 }
 

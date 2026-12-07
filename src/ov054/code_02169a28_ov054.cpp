@@ -26,13 +26,13 @@ Unk0204c9a4W data_ov054_02171020 = {{CreateBlock, 0xf2, 0x60}, 0};
 
 extern "C" const u16 gHoldTimerStartValues[10] = {0, 0x165, 0x56, 0xab, 0x50, 0x64, 0x78, 0x8c, 0xb4, 0};
 const Unk020abcfcFn gBlockTopCallbackByOrientation[2] = {(Unk020abcfcFn) ResolveBlockPlayerContact, NULL};
-const Unk020a47a0 gBlockColliderParams = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0xd3, 0, 0, ResolveBlockColliderContact};
+const ColliderParams gBlockColliderParams = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0xd3, 0, 0, ResolveBlockColliderContact};
 const Unk020abcfcFn gBlockBottomCallbackByOrientation[2] = {NULL, (Unk020abcfcFn) ResolveBlockPlayerContact};
 extern "C" const Unk0216c014 gBlockZeroBoundsRecord = {0, 0, 0};
 extern "C" const u16 gBlockTileImageIndices[4] = {0xa, 0xb, 0xc, 0xd};
 extern "C" const u16 gBlockSequenceImageIndices[12] = {0, 1, 2, 0, 3, 4, 5, 0, 6, 7, 8, 0};
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk02169a28Fn gBlockBumpUpFuncEntry;
 Unk02169a28Fn gBlockBumpDownFuncEntry;
@@ -207,7 +207,7 @@ void ResolveBlockBottomContact(Block *block, ReactiveObject *other) {
     }
 }
 
-void ResolveBlockColliderContact(UnkStruct_020a4820 *ownCollider, UnkStruct_020a4820 *otherCollider) {
+void ResolveBlockColliderContact(Collider *ownCollider, Collider *otherCollider) {
     ReactiveObject *other = (ReactiveObject *) otherCollider->mOwner;
     Block *block = (Block *) ownCollider->mOwner;
     if (other->mGroup == 1) {
@@ -303,11 +303,11 @@ void Block::StartBumpOrFlip() {
     if (mIsFlippable != 0) {
         if (bumpKind == 1) {
             mIsUpsideDown = 1;
-            mRotation.mUnk_08 = -0x8000;
+            mRotation.mAngleZ = -0x8000;
             mCallbackTimer = 4;
             StartObjectForm(0x8000);
             SetCurrentFunc(&gBlockFallUntilContactFuncEntry);
-            UnkStruct_02039208 emitterPos = mPos;
+            Vector emitterPos = mPos;
             emitterPos.y += 0x4000;
             if ((mBounds.mUnk_64 & 0x20000000) != 0) {
                 mBounds.RemoveFromList();
@@ -316,7 +316,7 @@ void Block::StartBumpOrFlip() {
             }
         } else if (bumpKind == 2) {
             mIsUpsideDown = 0;
-            mRotation.mUnk_08 = 0;
+            mRotation.mAngleZ = 0;
             mCallbackTimer = 4;
             StartObjectForm(0);
             SetCurrentFunc(&gBlockFallUntilContactFuncEntry);
@@ -462,9 +462,9 @@ BOOL Block::AdvanceActivate() {
         if (mSequenceIndex == 2) {
             u8 timerStarted = 0;
             if (mIsRepeatable == 0) {
-                SetPointValue(mPointValuePos.mUnk_04, mPointValuePos.mUnk_08, 1);
+                SetPointValue(mPointValuePos.mX, mPointValuePos.mY, 1);
             }
-            UnkStruct_02039208 emitterPos = mPos;
+            Vector emitterPos = mPos;
             if (mIsUpsideDown == 1) {
                 emitterPos.y += 0x8000;
                 CreateEmitterAt(0xfe, &emitterPos);
@@ -646,7 +646,7 @@ void Block::StartObjectForm(s32 heightOffset) {
     }
     SetupObjectForm();
     mBounds.AddToList();
-    UnkStruct_02039208 emitterPos(mPos.x, mPos.y + 0x8000 + heightOffset, 0x200000);
+    Vector emitterPos(mPos.x, mPos.y + 0x8000 + heightOffset, 0x200000);
     CreateEmitterAt(0x76, &emitterPos);
     CreateEmitterAt(0x77, &emitterPos);
     CreateEmitterAt(0x78, &emitterPos);
@@ -684,22 +684,22 @@ BOOL Block::AdvanceBumpUp() {
             mVelocity.y = -0x2000;
         }
         if (mVelocity.y > 0) {
-            mTileImageScale.mUnk_04 += 0xe0;
-            if (mTileImageScale.mUnk_04 >= 0x1480) {
-                mTileImageScale.mUnk_04 = 0x1480;
+            mTileImageScale.mX += 0xe0;
+            if (mTileImageScale.mX >= 0x1480) {
+                mTileImageScale.mX = 0x1480;
             }
         } else {
-            mTileImageScale.mUnk_04 -= 0xe0;
-            if (mTileImageScale.mUnk_04 <= 0x1000) {
-                mTileImageScale.mUnk_04 = 0x1000;
+            mTileImageScale.mX -= 0xe0;
+            if (mTileImageScale.mX <= 0x1000) {
+                mTileImageScale.mX = 0x1000;
             }
         }
-        mTileImageScale.mUnk_08 = mTileImageScale.mUnk_04;
+        mTileImageScale.mY = mTileImageScale.mX;
         AdvancePosByVelocity();
         if (mHomeY >= mPos.y) {
             mPos.y = mHomeY;
-            mTileImageScale.mUnk_04 = 0x1000;
-            mTileImageScale.mUnk_08 = 0x1000;
+            mTileImageScale.mX = 0x1000;
+            mTileImageScale.mY = 0x1000;
             FinishBump();
         }
     }
@@ -718,22 +718,22 @@ BOOL Block::AdvanceBumpDown() {
             mVelocity.y = 0x2000;
         }
         if (mVelocity.y < 0) {
-            mTileImageScale.mUnk_04 += 0xe0;
-            if (mTileImageScale.mUnk_04 >= 0x1480) {
-                mTileImageScale.mUnk_04 = 0x1480;
+            mTileImageScale.mX += 0xe0;
+            if (mTileImageScale.mX >= 0x1480) {
+                mTileImageScale.mX = 0x1480;
             }
         } else {
-            mTileImageScale.mUnk_04 -= 0xe0;
-            if (mTileImageScale.mUnk_04 <= 0x1000) {
-                mTileImageScale.mUnk_04 = 0x1000;
+            mTileImageScale.mX -= 0xe0;
+            if (mTileImageScale.mX <= 0x1000) {
+                mTileImageScale.mX = 0x1000;
             }
         }
-        mTileImageScale.mUnk_08 = mTileImageScale.mUnk_04;
+        mTileImageScale.mY = mTileImageScale.mX;
         AdvancePosByVelocity();
         if (mHomeY <= mPos.y) {
             mPos.y = mHomeY;
-            mTileImageScale.mUnk_04 = 0x1000;
-            mTileImageScale.mUnk_08 = 0x1000;
+            mTileImageScale.mX = 0x1000;
+            mTileImageScale.mY = 0x1000;
             FinishBump();
         }
     }
@@ -872,8 +872,8 @@ s32 Block::TryInitOnCreate() {
     if (mKind >= 3) {
         mIsTileKind = 1;
         mIsTileForm = 1;
-        mTileImageScale.mUnk_04 = 0x1000;
-        mTileImageScale.mUnk_08 = 0x1000;
+        mTileImageScale.mX = 0x1000;
+        mTileImageScale.mY = 0x1000;
         mHasBottomContact = 0;
         mTopContactSlotPlayerOne = -1;
         mTopContactSlotPlayerTwo = -1;
@@ -883,8 +883,8 @@ s32 Block::TryInitOnCreate() {
         mSideContactSlotPlayerTwo = -1;
         mIsUpsideDown = 0;
     }
-    mPointValuePos.mUnk_04 = mPos.x;
-    mPointValuePos.mUnk_08 = mPos.y;
+    mPointValuePos.mX = mPos.x;
+    mPointValuePos.mY = mPos.y;
     u32 params = mUnk_08;
     mIsUpsideDown = params & 0xf;
     if (mIsUpsideDown >= 2) {
@@ -927,7 +927,7 @@ s32 Block::TryInitOnCreate() {
     mHasColliderContact = 0;
     if (mIsRepeatable == 0) {
         if (mIsTileKind != 0) {
-            if (GetPointValue(mPointValuePos.mUnk_04, mPointValuePos.mUnk_08) != 0) {
+            if (GetPointValue(mPointValuePos.mX, mPointValuePos.mY) != 0) {
                 alreadyUsed++;
             } else if (data_ov000_020ca2a4.mUnk_00b[0] != 0) {
                 if ((gFlags & ((u64) 1 << (data_ov000_020ca2a4.mUnk_00b[0] - 1))) != 0) {
@@ -939,7 +939,7 @@ s32 Block::TryInitOnCreate() {
                 return 0;
             }
         } else if (mKind == 1) {
-            if (GetPointValue(mPointValuePos.mUnk_04, mPointValuePos.mUnk_08) != 0) {
+            if (GetPointValue(mPointValuePos.mX, mPointValuePos.mY) != 0) {
                 *data_ov000_020ca2ac |= 1;
                 return alreadyUsed;
             }
@@ -958,7 +958,7 @@ s32 Block::TryInitOnCreate() {
         if (mIsUpsideDown != 1) {
             mPos.y -= 0x1000;
         } else {
-            mRotation.mUnk_08 = -0x8000;
+            mRotation.mAngleZ = -0x8000;
             mPos.x -= 0x1000;
             mPos.y += 0x1000;
         }
@@ -1027,15 +1027,15 @@ BOOL Block::AdvanceNormalState() {
 s32 Block::DrawObject() {
     if (mIsTileForm != 0) {
         AddMainOamEntriesScrolled(data_ov011_0212f180[gBlockTileImageIndices[gHoldFrameIndex]], mPos.x,
-                                  mPos.y + mTileImageScale.mUnk_08 * 8, 0x10, 0, 0, (&mTileImageScale), 0, 0, 0);
+                                  mPos.y + mTileImageScale.mY * 8, 0x10, 0, 0, (&mTileImageScale), 0, 0, 0);
     } else {
         RotationCenter v1;
-        UnkStruct_020391f8 v2 = mRotation;
-        UnkStruct_020391e8 v3(0x1000, 0x1000);
+        Rotation v2 = mRotation;
+        PlaneVector v3(0x1000, 0x1000);
         v1.mUnk_00 = 0;
         v1.mCenterY = -8;
         AddMainOamEntriesScrolled(data_ov054_0216fda4[gBlockSequenceImageIndices[(mSequenceRow << 2) + mSequenceIndex]],
-                                  mPos.x, mPos.y, 0x10, 0, 0, (&v3), v2.mUnk_08, &v1, 0);
+                                  mPos.x, mPos.y, 0x10, 0, 0, (&v3), v2.mAngleZ, &v1, 0);
     }
     return 1;
 }

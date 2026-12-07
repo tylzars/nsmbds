@@ -10,7 +10,7 @@ static inline BOOL func_ov010_020db664_inline(s32 value, s32 expected) {
     return value == expected;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk02125904 data_ov010_02125904 = {CreateVerticalQuadMover, 0xc800a1, LoadFileAndResetNextZIndex};
 
@@ -137,12 +137,12 @@ s32 VerticalQuadMover::TryInitOnCreate() {
     mHomePos.z = mPos.z;
     u32 params = mUnk_08;
     s32 limitUnits = (params & 0xf00) >> 8;
-    mBoundsOffset.mUnk_04 = 0x40;
-    mBoundsOffset.mUnk_08 = 0;
-    mEndBoundsSize.mUnk_04 = 0x80;
-    mEndBoundsSize.mUnk_08 = (limitUnits << 5) + 0x10;
-    mViewBoundsSize.mUnk_04 = 0x80;
-    mViewBoundsSize.mUnk_08 = (limitUnits << 5) + 0x10;
+    mBoundsOffset.mX = 0x40;
+    mBoundsOffset.mY = 0;
+    mEndBoundsSize.mX = 0x80;
+    mEndBoundsSize.mY = (limitUnits << 5) + 0x10;
+    mViewBoundsSize.mX = 0x80;
+    mViewBoundsSize.mY = (limitUnits << 5) + 0x10;
     u32 startLimitIndex = (params & 0x10000) >> 16;
     mStartLimitIndex = startLimitIndex;
     mLimitIndex = startLimitIndex;
@@ -187,7 +187,7 @@ s32 VerticalQuadMover::DrawObject() {
     if (func_ov010_020db664_inline(mScaleState, 0)) {
         return 1;
     }
-    UnkStruct_02039208 drawPos(mPos);
+    Vector drawPos(mPos);
     drawPos.x = drawPos.x - mDrawOffset.x;
     drawPos.x = drawPos.x & -0x1000;
     drawPos.y = drawPos.y & -0x1000;

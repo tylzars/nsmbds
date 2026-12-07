@@ -77,7 +77,7 @@ u32 TileContact::func_01fff290(s32 b, s32 c, u32 d) {
     s32 g;
     s32 v;
     s32 w;
-    UnkStruct_02039208 *e;
+    Vector *e;
     u16 h;
     u16 i;
     u32 j;
@@ -115,7 +115,7 @@ u32 TileContact::func_01fff290(s32 b, s32 c, u32 d) {
     if (d & 0x400) {
         o |= 0x400000;
     }
-    UnkStruct_02039208 u(m + 0x8000, n - 0x8000, 0);
+    Vector u(m + 0x8000, n - 0x8000, 0);
     if (j >= 0x28 && j < 0x2b) {
         if (d & 0x200000) {
             gTileMapView->QueueTileWriteWithTimer(j, h, i);
@@ -173,7 +173,7 @@ u32 TileContact::func_01fff290(s32 b, s32 c, u32 d) {
             }
             q = j & 0x80000400;
             if (q != 0 && (j & 0xf000) != 0x3000) {
-                r = mPrevPos.mUnk_08;
+                r = mPrevPos.mY;
                 if (r != 0) {
                     if (-r > l) {
                         v = 0;
@@ -193,8 +193,8 @@ u32 TileContact::func_01fff290(s32 b, s32 c, u32 d) {
                 if (func_ov000_020aabe4(j) != 0 && (d & 0xc0000000) == 0) {
                     c = -f & -0x1000;
                     b = -(g & w);
-                    if (mPosDelta.mUnk_08 != 0) {
-                        r = mPosDelta.mUnk_08 - 0x1000;
+                    if (mPosDelta.mY != 0) {
+                        r = mPosDelta.mY - 0x1000;
                         if (r > -0x2000) {
                             r = -0x2000;
                         }
@@ -215,7 +215,7 @@ u32 TileContact::func_01fff290(s32 b, s32 c, u32 d) {
 }
 
 u32 TileContact::func_01ffeff4(s32 b, s32 c, u32 d, Unk01ffeff4D *e) {
-    UnkStruct_02039208 *f;
+    Vector *f;
     s32 g;
     u16 h;
     u16 i;
@@ -236,7 +236,7 @@ u32 TileContact::func_01ffeff4(s32 b, s32 c, u32 d, Unk01ffeff4D *e) {
     n = -l;
     k = 0;
     if (TrySetTileBlock(i, h) != 0) {
-        UnkStruct_02039208 o(i << 12, -(h << 12), 0);
+        Vector o(i << 12, -(h << 12), 0);
         if ((j & 0x200) && !(d & 0x40000000)) {
             if (d & 0x800000) {
                 func_ov000_0209e2c8(m, n, j & 0xff);

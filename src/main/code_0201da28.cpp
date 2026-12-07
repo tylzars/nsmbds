@@ -67,9 +67,9 @@ void func_0201dd5c(void) {
 void func_0201dc04(void) {
     s32 i;
     u32 x = 17;
-    UnkStruct_02039208 *y = 0;
+    Vector *y = 0;
     u32 w = 16;
-    UnkStruct_02039208 *z = 0;
+    Vector *z = 0;
     for (i = 0; i < 64; i++) {
         if (gFlagTimers[i] != 0) {
             gFlagTimers[i]--;

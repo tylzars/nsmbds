@@ -47,7 +47,7 @@ struct Unk0213746cC {
 };
 
 class SlotPlayer;
-class UnkStruct_020a4820;
+class Collider;
 
 class Chorotank : public ReactiveObject {
 public:
@@ -67,7 +67,7 @@ public:
     virtual void ReactToBlueShellSlide();
     virtual void NudgeUpLight();
     virtual void NudgeUpHeavy();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     virtual void StartPlayerStompJump(SlotPlayer *a, s32 b);
     void ResetFogTable();
     void StartDefeatByGiant();
@@ -129,14 +129,14 @@ public:
     /* 764 */ Unk020abcfc mTireCollider;
     /* 7d0 */ Unk020ab18cA mTireBounds;
     /* 7ec */ s32 mCarriedBombheiId;
-    /* 7f0 */ UnkStruct_020391e8 mTireHalfSize;
-    /* 7fc */ UnkStruct_02039208 mTirePos;
-    /* 80c */ UnkStruct_02039208 mChoropuPos;
-    /* 81c */ UnkStruct_02039208 mChoropuVelocity;
-    /* 82c */ UnkStruct_02039208 mChoropuMinVelocity;
-    /* 83c */ UnkStruct_02039208 mNodeOffsetPos;
-    /* 84c */ UnkStruct_020391f8 mChoropuRotation;
-    /* 858 */ UnkStruct_02039208 mTireVelocity;
+    /* 7f0 */ PlaneVector mTireHalfSize;
+    /* 7fc */ Vector mTirePos;
+    /* 80c */ Vector mChoropuPos;
+    /* 81c */ Vector mChoropuVelocity;
+    /* 82c */ Vector mChoropuMinVelocity;
+    /* 83c */ Vector mNodeOffsetPos;
+    /* 84c */ Rotation mChoropuRotation;
+    /* 858 */ Vector mTireVelocity;
     /* 868 */ s32 mChoropuGravity;
     /* 86c */ s32 mCreationPosY;
     /* 870 */ s32 mDamage;
@@ -228,7 +228,7 @@ extern const Vec3 data_ov019_02137144;
 class Process;
 
 extern Unk0213746cFnB data_ov019_02137580[];
-extern const Unk020a47a0 data_ov019_021371a4;
+extern const ColliderParams data_ov019_021371a4;
 extern Unk0213746cFnC data_ov019_02137440[];
 extern Unk0213746cFnC data_ov019_0213744c[];
 extern const s16 data_ov019_02137048[];

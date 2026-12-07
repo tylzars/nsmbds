@@ -64,7 +64,7 @@ static inline Unk02143a00Fn func_ov032_02141e80_inline5() {
     return (Unk02143a00Fn) &VPakkun::func_ov032_021430d8;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 const s16 data_ov032_02143854[2] = {0x4000, -0x4000};
 const s16 data_ov032_0214384c[2] = {0x30, 0x60};
@@ -83,7 +83,7 @@ const s32 data_ov032_021438bc[4] = {0, -0x10000, -0x8000, -0x8000};
 const s32 data_ov032_021438cc[4] = {0x10000, -0x10000, 0, 0};
 const s32 data_ov032_021438dc[4] = {0, 0, 0x18000, -0x18000};
 const s32 data_ov032_0214390c[4] = {0x1800, 0, 0, 0};
-const Unk020a47a0 data_ov032_0214391c = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0x93, -2, 2, func_ov000_02098c78};
+const ColliderParams data_ov032_0214391c = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0x93, -2, 2, func_ov000_02098c78};
 const s16 data_ov032_02143938[16] = {0x2000, 0x6000, 0x3000, 0x5000, 0x6000, 0x2000, 0x5000, 0x3000,
                                      0x2000, 0x2000, 0x1000, 0x1000, 0x2000, 0x2000, 0x1000, 0x1000};
 
@@ -150,7 +150,7 @@ void VPakkun::func_ov032_02143468() {
     if ((u8) (mUnk_598 + 0xff) <= 1) {
         v1 = (v1 ^ 1) & 0xff;
     }
-    mRotation.mUnk_06 = data_ov032_02143854[v1];
+    mRotation.mAngleY = data_ov032_02143854[v1];
 }
 
 BOOL VPakkun::func_ov032_021433c4() {
@@ -160,23 +160,23 @@ BOOL VPakkun::func_ov032_021433c4() {
         v2 = (v2 ^ 1) & 0xff;
     }
     s16 v3 = data_ov032_02143854[v2];
-    mRotation.mUnk_06 = mRotation.mUnk_06 + data_ov032_02143850[v2];
+    mRotation.mAngleY = mRotation.mAngleY + data_ov032_02143850[v2];
     if (v2 != 0) {
-        if (mRotation.mUnk_06 <= v3) {
+        if (mRotation.mAngleY <= v3) {
             mFacing = mUnk_59a;
-            mRotation.mUnk_06 = v3;
+            mRotation.mAngleY = v3;
             return TRUE;
         }
-    } else if (mRotation.mUnk_06 >= v3) {
+    } else if (mRotation.mAngleY >= v3) {
         mFacing = mUnk_59a;
-        mRotation.mUnk_06 = v3;
+        mRotation.mAngleY = v3;
         return TRUE;
     }
     return FALSE;
 }
 
 void VPakkun::func_ov032_02143324() {
-    UnkStruct_02039208 v1(mUnk_4a4);
+    Vector v1(mUnk_4a4);
     u8 v2;
     if ((mUnk_598 & 2) != 0) {
         v2 = mUnk_598 & 1;
@@ -185,7 +185,7 @@ void VPakkun::func_ov032_02143324() {
         v2 = mFacing;
         v2 |= (u8) (mUnk_597 << 1);
     }
-    UnkStruct_02039208 v3(0x1e99, 0x1e99, 0x1e99);
+    Vector v3(0x1e99, 0x1e99, 0x1e99);
     v1.AddDiagonalProjectile(v2, &v3);
 }
 
@@ -221,8 +221,8 @@ BOOL VPakkun::func_ov032_021430d8(s32 a) {
         mCollider.mUnk_14.mUnk_14 = mCollider.mUnk_14.mUnk_14 | 2;
         mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) func_ov000_02098c78;
     } else {
-        UnkStruct_020391e8 v1;
-        SlotPlayer *v3 = FindNearestSlotObject(&v1.mUnk_04, 0);
+        PlaneVector v1;
+        SlotPlayer *v3 = FindNearestSlotObject(&v1.mX, 0);
         if (v3->mActionsBlocked != 0) {
             mUnk_590 = 0x38;
             return TRUE;
@@ -231,9 +231,9 @@ BOOL VPakkun::func_ov032_021430d8(s32 a) {
             mUnk_590 = mUnk_590 - 1;
             return TRUE;
         }
-        v1.mUnk_08 = v3->mPos.y - (mPos.y + mCenterOffset.y);
+        v1.mY = v3->mPos.y - (mPos.y + mCenterOffset.y);
         func_ov011_0212bbdc(v3);
-        s32 v5 = v1.mUnk_04;
+        s32 v5 = v1.mX;
         if (v5 < 0) {
             v5 = -v5;
         }
@@ -246,7 +246,7 @@ BOOL VPakkun::func_ov032_021430d8(s32 a) {
 }
 
 BOOL VPakkun::func_ov032_02142ebc(s32 a) {
-    UnkStruct_020391e8 v1;
+    PlaneVector v1;
     if (mCurrentFuncStep == 0) {
         mVPakkunNsbmdAndNsbca.StartAnimation(data_ov032_02143860[mUnk_596], 0x40000000, 0x1000, 0);
         u8 v2 = mUnk_598;
@@ -376,7 +376,7 @@ BOOL VPakkun::func_ov032_02142bb8(s32 a) {
 }
 
 BOOL VPakkun::func_ov032_02142938(s32 a) {
-    UnkStruct_020391e8 v1;
+    PlaneVector v1;
     if (mCurrentFuncStep == 0) {
         mVPakkunNsbmdAndNsbca.StartAnimation(data_ov032_02143860[mUnk_596], 0x40000000, -0x1000, 0);
         mVPakkunNsbmdAndNsbca.mUnk_90.mUnk_04 = (u16) (mVPakkunNsbmdAndNsbca.mUnk_90.func_0201fe88() - 1) << 12;
@@ -433,8 +433,8 @@ BOOL VPakkun::func_ov032_02142938(s32 a) {
 
 BOOL VPakkun::func_ov032_0214288c(s32 a) {
     if (mCurrentFuncStep == 0) {
-        UnkStruct_02039208 v1(mPos);
-        UnkStruct_02039208 *v3 = &mCenterOffset;
+        Vector v1(mPos);
+        Vector *v3 = &mCenterOffset;
         v1.x = v1.x + v3->x;
         v1.y = v1.y + v3->y;
         func_02022220(v1);
@@ -463,10 +463,10 @@ s32 VPakkun::TryInitOnCreate() {
     mCenterOffset.x = data_ov032_021438fc[v1];
     mCenterOffset.y = data_ov032_021438cc[v1];
     mCenterOffset.z = 0;
-    mUnk_4c4.mUnk_04 = mPos.x + data_ov032_0214387c[mUnk_598];
-    mUnk_4c4.mUnk_08 = mPos.y + data_ov032_0214388c[mUnk_598];
-    mUnk_4d0.mUnk_04 = mPos.x + data_ov032_021438dc[mUnk_598];
-    mUnk_4d0.mUnk_08 = mPos.y + data_ov032_021438ec[mUnk_598];
+    mUnk_4c4.mX = mPos.x + data_ov032_0214387c[mUnk_598];
+    mUnk_4c4.mY = mPos.y + data_ov032_0214388c[mUnk_598];
+    mUnk_4d0.mX = mPos.x + data_ov032_021438dc[mUnk_598];
+    mUnk_4d0.mY = mPos.y + data_ov032_021438ec[mUnk_598];
     mUnk_596 = mUnk_08 & 1;
     mUnk_594 = 0;
     mVPakkunNsbmdAndNsbca.SetRenderObjectCallback(WriteVPakkunNodeRotationX, 0, 6, 2);
@@ -483,7 +483,7 @@ s32 VPakkun::TryInitOnCreate() {
     mUnk_4dc.mUnk_14.mOffsetY = data_ov032_0214391c.mOffsetY + data_ov032_021438bc[v2];
     mUnk_4dc.AddToColliderList();
     func_ov032_02143468();
-    mRotation.mUnk_08 = data_ov032_02143858[mUnk_598];
+    mRotation.mAngleZ = data_ov032_02143858[mUnk_598];
     mVerticalAcceleration = 0;
     SetCurrentFunc(func_ov032_02141e80_inline7(), 0);
     mPendingReactions = mPendingReactions & ~6;
@@ -491,7 +491,7 @@ s32 VPakkun::TryInitOnCreate() {
 }
 
 BOOL VPakkun::AdvanceNormalState() {
-    if (GetTileValueAtFixedPos(mUnk_4d0.mUnk_04, mUnk_4d0.mUnk_08) == 0) {
+    if (GetTileValueAtFixedPos(mUnk_4d0.mX, mUnk_4d0.mY) == 0) {
         RequestEndAndAdjustEntry(1);
         return TRUE;
     }
@@ -525,12 +525,12 @@ void WriteVPakkunNodeRotationX(NNSG3dRS *a) {
 }
 
 s32 VPakkun::DrawObject() {
-    UnkStruct_02039208 v1 = mPos;
-    UnkStruct_020391f8 v2 = mRotation;
+    Vector v1 = mPos;
+    Rotation v2 = mRotation;
     func_ov000_020a04c0(&v1, &v2, 1);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    func_0204485c(&data_0208b6e8, v2.mUnk_08);
-    func_02044888(&data_0208b6e8, v2.mUnk_06);
+    func_0204485c(&data_0208b6e8, v2.mAngleZ);
+    func_02044888(&data_0208b6e8, v2.mAngleY);
     mVPakkunNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
     if (mUnk_599 != 0) {
         mVPakkunNsbmdAndNsbca.mRenderObject.mFlag = mVPakkunNsbmdAndNsbca.mRenderObject.mFlag | 4;
@@ -550,8 +550,8 @@ s32 VPakkun::Release() {
 }
 
 void VPakkun::ReactToProjectile() {
-    UnkStruct_02039208 *v3 = &mCenterOffset;
-    UnkStruct_02039208 v1(mPos);
+    Vector *v3 = &mCenterOffset;
+    Vector v1(mPos);
     v1.x = v1.x + v3->x;
     v1.y = v1.y + v3->y;
     func_ov032_02141fd4();
@@ -561,8 +561,8 @@ void VPakkun::ReactToProjectile() {
 }
 
 void VPakkun::func_v48() {
-    UnkStruct_02039208 v1(mPos);
-    UnkStruct_02039208 *v3 = &mCenterOffset;
+    Vector v1(mPos);
+    Vector *v3 = &mCenterOffset;
     v1.x = v1.x + v3->x;
     v1.y = v1.y + v3->y;
     AddScoreAtOffsetUnlessTwoSlots(1, v3->x, v3->y, mOwnerSlot);
@@ -577,8 +577,8 @@ void VPakkun::ReactToEnemyContact() {
 
 void VPakkun::ReactToPlayerAttack() {
     SlotPlayer *v2 = GetObjectBySlot(mOwnerSlot);
-    UnkStruct_02039208 *v3 = &mCenterOffset;
-    UnkStruct_02039208 v1(mPos);
+    Vector *v3 = &mCenterOffset;
+    Vector v1(mPos);
     v1.x = v1.x + v3->x;
     v1.y = v1.y + v3->y;
     if (v2->mUnk_7b9 < 10) {
@@ -598,8 +598,8 @@ void VPakkun::func_v47() {
 
 void VPakkun::ReactToPowerThreeContact() {
     GetObjectBySlot(mOwnerSlot);
-    UnkStruct_02039208 v1(mPos);
-    UnkStruct_02039208 *v3 = &mCenterOffset;
+    Vector v1(mPos);
+    Vector *v3 = &mCenterOffset;
     v1.x = v1.x + v3->x;
     v1.y = v1.y + v3->y;
     AddScoreAtOffsetUnlessTwoSlots(1, v3->x, v3->y, mOwnerSlot);
@@ -611,8 +611,8 @@ void VPakkun::ReactToPowerThreeContact() {
 
 void VPakkun::ReactToBlueShellSlide() {
     GetObjectBySlot(mOwnerSlot);
-    UnkStruct_02039208 v1(mPos);
-    UnkStruct_02039208 *v3 = &mCenterOffset;
+    Vector v1(mPos);
+    Vector *v3 = &mCenterOffset;
     v1.x = v1.x + v3->x;
     v1.y = v1.y + v3->y;
     AddScoreAtOffsetUnlessTwoSlots(1, v3->x, v3->y, mOwnerSlot);
@@ -621,9 +621,9 @@ void VPakkun::ReactToBlueShellSlide() {
 }
 
 void VPakkun::func_ov032_02141fd4() {
-    UnkStruct_02039208 v1;
-    v1.x = mUnk_4c4.mUnk_04;
-    v1.y = mUnk_4c4.mUnk_08;
+    Vector v1;
+    v1.x = mUnk_4c4.mX;
+    v1.y = mUnk_4c4.mY;
     v1.z = 0x80000;
     ReactiveObject *v2 = (ReactiveObject *) CreateWithStartValues(0x42, 5, &v1, 0, 0, 0);
     if (v2 != 0) {

@@ -8,11 +8,11 @@
 #include "main/code_0200a234.h"
 #include "main/code_020a0edc.h"
 
-extern const Unk020a47a0 data_ov066_021788b0;
+extern const ColliderParams data_ov066_021788b0;
 
-extern const Unk020a47a0 data_ov066_021788cc;
+extern const ColliderParams data_ov066_021788cc;
 
-extern const Unk0200ace4 data_ov066_021788e8[2];
+extern const BoundsRect data_ov066_021788e8[2];
 
 class SlotPlayer;
 
@@ -56,7 +56,7 @@ extern const Unk0216c014 data_ov066_021788a4;
 class UnkStruct_02178b04;
 typedef BOOL (UnkStruct_02178b04::*Unk02178b04Fn)(s32);
 
-class UnkStruct_020a4820;
+class Collider;
 
 class UnkStruct_02178b04 : public ReactiveObject {
 public:
@@ -75,7 +75,7 @@ public:
     virtual void ReactToPlayerAttack();
     virtual void ReactToStomp();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     BOOL func_ov066_02176198();
     SlotPlayer *func_ov066_02176930(s32 a, s32 *b, s32 *c);
     BOOL func_ov066_02177260(s32 a);
@@ -95,12 +95,12 @@ public:
     /* 544 */ UnkStruct_02018c3c mUnk_544;
     /* 570 */ Unk02178b04Fn mCurrentFunc;
     /* 578 */ Unk02178b04Fn mPrevFunc;
-    /* 580 */ Unk020a47a0 mUnk_580;
-    /* 59c */ UnkStruct_02039208 mUnk_59c;
+    /* 580 */ ColliderParams mUnk_580;
+    /* 59c */ Vector mUnk_59c;
     /* 5ac */ s32 mUnk_5ac;
     /* 5b0 */ s32 mUnk_5b0;
-    /* 5b4 */ UnkStruct_02039208 mUnk_5b4;
-    /* 5c4 */ UnkStruct_020391f8 mUnk_5c4;
+    /* 5b4 */ Vector mUnk_5b4;
+    /* 5c4 */ Rotation mUnk_5c4;
     /* 5d0 */ s32 mUnk_5d0;
     /* 5d4 */ s32 mUnk_5d4;
     /* 5d8 */ u16 mUnk_5d8;

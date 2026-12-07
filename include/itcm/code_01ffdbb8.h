@@ -2,8 +2,8 @@
 
 #include "types.h"
 
-class UnkStruct_020a4820;
+class Collider;
 
 void RecordAllPairContacts();
-BOOL TrySetPairOverlap(UnkStruct_020a4820 *first, UnkStruct_020a4820 *second);
-BOOL TrySetPairOverlapWrapped(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
+BOOL TrySetPairOverlap(Collider *first, Collider *second);
+BOOL TrySetPairOverlapWrapped(Collider *a, Collider *b);

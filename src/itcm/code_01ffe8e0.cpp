@@ -30,7 +30,7 @@ u32 TileContact::func_01ffe8e0(u32 b, s32 c) {
     s32 j;
     s32 j2;
     u32 i;
-    UnkStruct_02039208 *d;
+    Vector *d;
     u16 x;
     s32 v;
     s32 a1;
@@ -114,11 +114,11 @@ again:
                 }
                 if (b & 0x20000000) {
                     if (mOwner != 0 && mVelocity->y > 0) {
-                        UnkStruct_020391e8 j1 =
+                        PlaneVector j1 =
                             func_0200b2ac(mOwner->mPrevPos.x - (data_ov000_020c285c[y].mUnk_00 + (g << 12)),
                                           mOwner->mPrevPos.y - (data_ov000_020c285c[y].mUnk_04 + (-h << 12)),
                                           -data_ov000_020c2614[y].mUnk_00);
-                        if (j1.mUnk_08 > -0x1000) {
+                        if (j1.mY > -0x1000) {
                             mVelocity->y = -128;
                             b &= ~0x20000000;
                             k |= 0x80;

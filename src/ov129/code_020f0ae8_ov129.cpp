@@ -1489,7 +1489,7 @@ void UnkStruct_020f0ae8::DrawSecondsRemaining() {
         return;
     }
     s32 layerOffset = GetScreenGap();
-    s32 drawVertical = (mEntriesAndCounters.mOffset.mUnk_08 >> 12) - 184 - layerOffset;
+    s32 drawVertical = (mEntriesAndCounters.mOffset.mY >> 12) - 184 - layerOffset;
     DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[3], 128, drawVertical, 0);
     DrawNumberByDivision(128, drawVertical + 16, mSecondsRemaining, -1, 0, 0, 0);
 }

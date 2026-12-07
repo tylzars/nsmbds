@@ -18,8 +18,8 @@ extern const s16 gWaveAnglePerFrame[4];
 extern const s16 gVelocityYByWaveKind[4];
 extern const s16 data_ov119_0218e0f8[4];
 extern const s32 gWaveAmplitude[4];
-extern const Unk020a47a0 gSegmentColliderParams;
-BOOL ApplySegmentShiftToObject(UnkStruct_020a4820 *segmentCollider, UnkStruct_020a4820 *otherCollider);
+extern const ColliderParams gSegmentColliderParams;
+BOOL ApplySegmentShiftToObject(Collider *segmentCollider, Collider *otherCollider);
 
 class UnkStruct_0218e194 : public ReactiveObject {
 public:
@@ -36,7 +36,7 @@ public:
     BOOL IsSegmentOutOfBounds(s32 a);
 
     /* 3f4 */ PathFollower mUnk_3f4;
-    /* 424 */ UnkStruct_02039208 mUnk_424;
+    /* 424 */ Vector mUnk_424;
     /* 434 */ s16 mWaveAngle;
     /* 436 */ s16 mWaveAnglePerFrame;
     /* 438 */ u16 mHistoryIndex;
@@ -52,7 +52,7 @@ public:
     /* 83c */ UnkStruct_02003080 mSegmentPos[29];
     /* a0c */ UnkStruct_02003080 mPrevSegmentPos[29];
     /* bdc */ UnkStruct_0201b074 mUnk_bdc[30];
-    /* 1c44 */ UnkStruct_020a4820 mSegmentColliders[29];
+    /* 1c44 */ Collider mSegmentColliders[29];
     /* 3034 */ UnkStruct_02003080 mSegmentOffset[29];
     /* 3204 */ s16 mHeightHistory[232];
     /* 33d4 */ u8 mKindHistory[232];

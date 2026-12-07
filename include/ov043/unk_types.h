@@ -15,9 +15,9 @@ public:
     UnkStruct_02147050();
     ~UnkStruct_02147050();
     BOOL func_ov043_02146ec0(UnkStruct_02003080 *a, s32 b);
-    void func_ov043_02146f88(UnkStruct_02039208 *a, UnkStruct_02003080 *b, s32 c, s32 d, s32 e);
+    void func_ov043_02146f88(Vector *a, UnkStruct_02003080 *b, s32 c, s32 d, s32 e);
 
-    /* 00 */ UnkStruct_02039208 mUnk_00;
+    /* 00 */ Vector mUnk_00;
     /* 10 */ s32 mUnk_10[7];
     /* 2c */ s32 mUnk_2c[7];
     /* 48 */ s32 mUnk_48[7];
@@ -54,19 +54,19 @@ public:
     /* 8bc */ UnkStruct_02018f28 mUnk_8bc;
     /* 8d4 */ u8 pad_8d4[8];
     /* 8dc */ UnkStruct_02147050 mUnk_8dc;
-    /* 994 */ UnkStruct_02039208 mNodePosition;
+    /* 994 */ Vector mNodePosition;
     /* 9a4 */ s32 mUnk_9a4;
     /* 9a8 */ s32 mUnk_9a8;
     /* 9ac */ s32 mUnk_9ac;
     /* 9b0 */ u16 mUnk_9b0;
     /* 9b2 */ u8 pad_9b2[2];
-    /* 9b4 */ UnkStruct_02039208 mUnk_9b4;
-    /* 9c4 */ UnkStruct_020391f8 mUnk_9c4;
-    /* 9d0 */ UnkStruct_02039208 mUnk_9d0;
+    /* 9b4 */ Vector mUnk_9b4;
+    /* 9c4 */ Rotation mUnk_9c4;
+    /* 9d0 */ Vector mUnk_9d0;
     /* 9e0 */ s32 mUnk_9e0;
     /* 9e4 */ UnkStruct_02003080 mUnk_9e4[7];
     /* a54 */ UnkStruct_02003070 mUnk_a54[7];
-    /* aa8 */ UnkStruct_02039208 mUnk_aa8;
+    /* aa8 */ Vector mUnk_aa8;
     /* ab8 */ Unk02148b1cFn mCurrentFunc;
     /* ac0 */ s16 mCurrentFuncStep;
     /* ac2 */ s16 mUnk_ac2;

@@ -14,7 +14,7 @@
 #include "code_02044cc8.h"
 #include "code_01ffcedc.h"
 
-static inline u8 func_ov000_02098a10_inline2(UnkStruct_02039208 *b, void *a) {
+static inline u8 func_ov000_02098a10_inline2(Vector *b, void *a) {
     return func_ov000_0209acd4(a, b);
 }
 
@@ -22,7 +22,7 @@ static inline BOOL func_ov000_02098a10_inline(SlotPlayer *p) {
     return p->mInvulnerableTimer != 0 || p->mUnk_7c1 != 0;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 static inline Unk02175764Fn func_ov057_02175710_inline();
 static inline Unk02175764Fn func_ov057_021756b8_inline();
@@ -108,14 +108,14 @@ void Wanwan::AdvanceCurrentFunc(s32 a) {
 
 BOOL Wanwan::func_ov057_02175158() {
     s32 v1 = 0;
-    mRotation.mUnk_06 = mRotation.mUnk_06 + data_ov057_021754d4[mFacing];
-    s32 v2 = mRotation.mUnk_06;
+    mRotation.mAngleY = mRotation.mAngleY + data_ov057_021754d4[mFacing];
+    s32 v2 = mRotation.mAngleY;
     if (data_ov057_021754e4[0] <= v2 || v2 <= data_ov057_021754e4[1]) {
         v1 = 1;
-        mRotation.mUnk_06 = data_ov057_021754e4[mFacing];
+        mRotation.mAngleY = data_ov057_021754e4[mFacing];
     }
     s16 v3 = mUnk_89c;
-    s16 v4 = mRotation.mUnk_04;
+    s16 v4 = mRotation.mAngleX;
     s16 v5;
     if ((s16) (v3 - v4) < 0) {
         v5 = v4 - 0x200;
@@ -128,7 +128,7 @@ BOOL Wanwan::func_ov057_02175158() {
             v5 = v3;
         }
     }
-    mRotation.mUnk_04 = v5;
+    mRotation.mAngleX = v5;
     return v1;
 }
 
@@ -183,15 +183,15 @@ u16 Wanwan::func_ov057_02174f5c() {
 }
 
 void Wanwan::func_ov057_02174ebc() {
-    s32 v1 = (u16) -mRotation.mUnk_04 >> 4;
-    s32 v2 = (u16) mRotation.mUnk_06 >> 4;
+    s32 v1 = (u16) -mRotation.mAngleX >> 4;
+    s32 v2 = (u16) mRotation.mAngleY >> 4;
     s32 v3 = mUnk_898;
     s32 v4 = MUL_FIXED12_ROUNDED(v3, data_02080304[v1 * 2 + 1]);
     mCollider.mUnk_14.mOffsetX = MUL_FIXED12_ROUNDED(v4, data_02080304[v2 * 2]);
     mCollider.mUnk_14.mOffsetY = MUL_FIXED12_ROUNDED(v3, data_02080304[v1 * 2]);
 }
 
-BOOL Wanwan::func_ov057_02174e6c(UnkStruct_02039208 *a, Unk0200ace4 *b) {
+BOOL Wanwan::func_ov057_02174e6c(Vector *a, BoundsRect *b) {
     if (func_0200aed8(a, b, mContainingRectId) || func_ov000_0209ae88(a, b, mContainingRectId)) {
         return TRUE;
     }
@@ -205,7 +205,7 @@ BOOL Wanwan::func_ov057_02174d58() {
     if (func_ov000_020a6c9c(&mUnk_1d0) != 0) {
         return FALSE;
     }
-    Unk0200ace4 v1;
+    BoundsRect v1;
     v1.mUnk_00 = 0;
     v1.mUnk_04 = 0;
     v1.mUnk_08 = 0x20000;
@@ -218,8 +218,8 @@ BOOL Wanwan::func_ov057_02174d58() {
     s32 i = 0;
     UnkStruct_021730d8 *v2 = mUnk_3f4.mUnk_18;
     for (; i < 7; i++) {
-        UnkStruct_02039208 v3;
-        UnkStruct_02039208 *v4 = &v2->mUnk_08;
+        Vector v3;
+        Vector *v4 = &v2->mUnk_08;
         v3.x = v4->x;
         v3.y = v4->y;
         v3.z = v4->z;
@@ -421,7 +421,7 @@ BOOL Wanwan::func_ov057_02174698(s32 a) {
                 mTargetVelocity.y = 0;
                 mTargetVelocity.z = 0;
                 mVerticalAcceleration = 0;
-                UnkStruct_02039208 *v7 = &mPrevPos;
+                Vector *v7 = &mPrevPos;
                 mPos.x = v7->x;
                 mPos.y = v7->y;
                 mPos.z = v7->z;
@@ -619,16 +619,16 @@ s32 Wanwan::TryInitOnCreate() {
         return FALSE;
     }
     mPendingReactions = 1;
-    mEndBoundsSize.mUnk_04 = 0x100;
-    mEndBoundsSize.mUnk_08 = 0x100;
-    mBoundsOffset.mUnk_04 = 0;
-    mBoundsOffset.mUnk_08 = 0;
-    mViewBoundsSize.mUnk_04 = 0x100;
-    mViewBoundsSize.mUnk_08 = 0x100;
+    mEndBoundsSize.mX = 0x100;
+    mEndBoundsSize.mY = 0x100;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0;
+    mViewBoundsSize.mX = 0x100;
+    mViewBoundsSize.mY = 0x100;
     mFlags = 0x220;
     mUnk_2c8 = 0;
-    mRotation.mUnk_04 = 0;
-    mRotation.mUnk_06 = 0;
+    mRotation.mAngleX = 0;
+    mRotation.mAngleY = 0;
     mUnk_89c = 0;
     s32 v1 = data_ov057_021754ec;
     mScale.x = v1;
@@ -698,15 +698,15 @@ static inline Unk02175764Fn func_ov057_021756f0_inline() {
 s32 Wanwan::DrawObject() {
     RefreshDrawScale();
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    func_02044888(&data_0208b6e8, mRotation.mUnk_06);
-    func_020448b4(&data_0208b6e8, mRotation.mUnk_04);
+    func_02044888(&data_0208b6e8, mRotation.mAngleY);
+    func_020448b4(&data_0208b6e8, mRotation.mAngleX);
     mWanwanNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
     mWanwanNsbmdAndNsbca.DrawWithScale(&mDrawScale);
     mUnk_3f4.func_ov057_021733f0();
     return TRUE;
 }
 
-void Wanwan::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
+void Wanwan::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     if (mUnk_8a6 != 0) {
         return;
     }
@@ -715,7 +715,7 @@ void Wanwan::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) 
         return;
     }
     if (GetBlueShellSlideKind(b) == 1) {
-        UnkStruct_020391e8 v3(data_ov057_021754e8[func_ov000_02098a10_inline2(&mPos, this)], 0x4000);
+        PlaneVector v3(data_ov057_021754e8[func_ov000_02098a10_inline2(&mPos, this)], 0x4000);
         v2->KnockBackOrNudgeLight(&v3);
         mUnk_8a6 = 0x40;
     } else {
@@ -761,7 +761,7 @@ const s32 data_ov057_021754dc = 0x10000;
 const s32 data_ov057_021754f4[2] = {0x4000, -0x4000};
 const s32 data_ov057_021754fc[2] = {0x20, -0x20};
 const s32 data_ov057_02175504[2] = {0x999, -0x999};
-const Unk020a47a0 data_ov057_0217550c = {0, 0, 0xc000, 0xc000, 5, 0, 0x91, 0x400, 0, func_ov000_02098c78};
+const ColliderParams data_ov057_0217550c = {0, 0, 0xc000, 0xc000, 5, 0, 0x91, 0x400, 0, func_ov000_02098c78};
 
 static inline Unk02175764Fn func_ov057_021756b0_inline() {
     return &Wanwan::func_ov057_0217416c;

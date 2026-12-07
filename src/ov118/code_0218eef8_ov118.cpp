@@ -20,12 +20,12 @@
 #include "autoload_3/data_02085b10.h"
 #include "main/code_020204d0.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 void Unk0218f0ac::NopAdvance() {}
 
 void Unk0218f0ac::AdvanceEaseToLowestY() {
-    s32 v1 = mPos.mUnk_08;
+    s32 v1 = mPos.mY;
     s32 v2 = mLowestY;
     s32 v3 = v2 - v1;
     if (v3 >= 0) {
@@ -41,20 +41,20 @@ void Unk0218f0ac::AdvanceEaseToLowestY() {
     if (v1 < v2) {
         v1 = v2;
     }
-    mPos.mUnk_08 = v1;
+    mPos.mY = v1;
 }
 
 void Unk0218f0ac::Reset(s32 a) {
     mAdvanceFunc = (Unk0218f0acFn) &Unk0218f0ac::NopAdvance;
-    mPos.mUnk_04 = 0;
-    mPos.mUnk_08 = 0;
+    mPos.mX = 0;
+    mPos.mY = 0;
     mLowestY = 0;
     mUnk_18 = a;
     mUnk_1c = 0;
     mUnk_1d = 0;
 }
 
-void Unk0218f0ac::func_ov118_0218f8f4(UnkStruct_020391e8 *a, u32 b, s32 c) {
+void Unk0218f0ac::func_ov118_0218f8f4(PlaneVector *a, u32 b, s32 c) {
     if (mAdvanceFunc == (Unk0218f0acFn) &Unk0218f0ac::AdvanceEaseToLowestY) {
         return;
     }
@@ -71,10 +71,10 @@ void Unk0218f0ac::func_ov118_0218f8f4(UnkStruct_020391e8 *a, u32 b, s32 c) {
     } else {
         mUnk_1d = 0;
     }
-    mPos.mUnk_04 = a->mUnk_04;
-    mPos.mUnk_08 = a->mUnk_08;
+    mPos.mX = a->mX;
+    mPos.mY = a->mY;
     mUnk_1c = b;
-    s32 v3 = a->mUnk_08 - 0x20000;
+    s32 v3 = a->mY - 0x20000;
     if (v3 < c) {
         v3 = c;
     }
@@ -86,12 +86,12 @@ static inline s32 func_ov118_0218f188_inline(s32 v3) {
     return v3 + 0x8000;
 }
 
-BOOL Unk0218f0ac::TryGetPos(UnkStruct_020391e8 *a) {
+BOOL Unk0218f0ac::TryGetPos(PlaneVector *a) {
     if (mAdvanceFunc == (Unk0218f0acFn) &Unk0218f0ac::NopAdvance) {
         return FALSE;
     }
-    a->mUnk_04 = mPos.mUnk_04;
-    a->mUnk_08 = mPos.mUnk_08;
+    a->mX = mPos.mX;
+    a->mY = mPos.mY;
     return TRUE;
 }
 
@@ -141,12 +141,12 @@ void UnkStruct_02190048::func_ov118_0218f57c() {
     Unk0218f098 *segment = mSegments;
     Unk0218f098 *segmentsEnd = mSegmentsEnd;
     do {
-        UnkStruct_020391e8 *v9 = &segment->mUnk_00.mUnk_3c;
-        UnkStruct_020391e8 top = *v9;
-        UnkStruct_020391e8 *v10 = &segment->mUnk_00.mUnk_48;
-        UnkStruct_020391e8 bottom = *v10;
+        PlaneVector *v9 = &segment->mUnk_00.mUnk_3c;
+        PlaneVector top = *v9;
+        PlaneVector *v10 = &segment->mUnk_00.mUnk_48;
+        PlaneVector bottom = *v10;
         if (segment->mUnk_6e != 0) {
-            top.mUnk_08 += 0x200;
+            top.mY += 0x200;
             segment->mUnk_6e--;
         } else {
             s32 v4 = segment->mRiseSpeed + 0x500;
@@ -154,20 +154,20 @@ void UnkStruct_02190048::func_ov118_0218f57c() {
                 v4 = 0x2800;
             }
             segment->mRiseSpeed = v4;
-            s32 v5 = (-top.mUnk_08 >> 4) + 0x200;
+            s32 v5 = (-top.mY >> 4) + 0x200;
             if (v5 > 0x2800) {
                 v5 = 0x2800;
             }
             if (v4 <= v5) {
                 v5 = v4;
             }
-            top.mUnk_08 += v5;
+            top.mY += v5;
         }
-        if (top.mUnk_08 > 0) {
-            top.mUnk_08 = 0;
+        if (top.mY > 0) {
+            top.mY = 0;
         }
-        UnkStruct_020391e8 v6 = top;
-        UnkStruct_020391e8 v7 = bottom;
+        PlaneVector v6 = top;
+        PlaneVector v7 = bottom;
         segment->mUnk_00.func_ov000_020ab560(&v6, &v7, 0);
         segment++;
     } while (segment < segmentsEnd);
@@ -180,16 +180,16 @@ void UnkStruct_02190048::func_ov118_0218f498() {
         for (TileContact *v2 = v1->mUnk_00.mUnk_0c[0]; v2 != 0; v2 = v2->mNextAttached[0]) {
             Unk0218f498A *v3 = (Unk0218f498A *) v2->mOwner;
             if (v3 != 0 && v3->mUnk_11c == 1) {
-                UnkStruct_020391e8 *v7 = &v3->mUnk_5c;
-                v7->mUnk_08 = v1->mUnk_00.mUnk_3c.mUnk_08 + mPos.y;
+                PlaneVector *v7 = &v3->mUnk_5c;
+                v7->mY = v1->mUnk_00.mUnk_3c.mY + mPos.y;
                 if (v3->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
                     s8 v5 = v3->mUnk_11e;
                     if ((u32) v5 < 2) {
-                        UnkStruct_020391e8 v4;
-                        v4.mUnk_04 = v7->mUnk_04;
-                        v4.mUnk_04 = v4.mUnk_04 - mPos.x;
-                        v4.mUnk_08 = v7->mUnk_08;
-                        v4.mUnk_08 = v4.mUnk_08 - mPos.y;
+                        PlaneVector v4;
+                        v4.mX = v7->mX;
+                        v4.mX = v4.mX - mPos.x;
+                        v4.mY = v7->mY;
+                        v4.mY = v4.mY - mPos.y;
                         mUnk_af8[v5].func_ov118_0218f8f4(&v4, v5, mMinLowestY);
                     }
                 }
@@ -200,15 +200,15 @@ void UnkStruct_02190048::func_ov118_0218f498() {
 }
 
 void UnkStruct_02190048::InitControlPoints() {
-    UnkStruct_020391e8 *v1 = mControlPoints;
+    PlaneVector *v1 = mControlPoints;
     s32 v2 = 0;
-    UnkStruct_020391e8 *v3 = &mControlPoints[mSegmentCount * 2 + 2];
+    PlaneVector *v3 = &mControlPoints[mSegmentCount * 2 + 2];
     mControlPointsEnd = v3;
     do {
-        v1[0].mUnk_04 = v2;
-        v1[0].mUnk_08 = 0;
-        v1[1].mUnk_04 = v2;
-        v1[1].mUnk_08 = 0;
+        v1[0].mX = v2;
+        v1[0].mY = 0;
+        v1[1].mX = v2;
+        v1[1].mY = 0;
         v1 += 2;
         v2 += 0x10000;
     } while (v1 < v3);
@@ -241,9 +241,9 @@ void UnkStruct_02190048::func_ov118_0218f258() {
     Unk0218f0ac *v1 = mUnk_af8;
     Unk0218f0ac *v11 = v1 + 2;
     do {
-        UnkStruct_020391e8 v2;
+        PlaneVector v2;
         if (v1->TryGetPos(&v2)) {
-            s32 v14 = v2.mUnk_04;
+            s32 v14 = v2.mX;
             if (v1->mUnk_1d) {
                 v7 = v14 - 0x18000;
             } else {
@@ -264,15 +264,15 @@ void UnkStruct_02190048::func_ov118_0218f258() {
             v5 = &mSegments[v7];
             do {
                 if (v7 < segmentCount) {
-                    UnkStruct_020391e8 *v13 = &v5->mUnk_00.mUnk_3c;
-                    UnkStruct_020391e8 v3 = *v13;
-                    if (v3.mUnk_08 > v2.mUnk_08) {
-                        v3.mUnk_08 = v2.mUnk_08;
-                        UnkStruct_020391e8 *v12 = &v5->mUnk_00.mUnk_48;
-                        UnkStruct_020391e8 v4 = *v12;
+                    PlaneVector *v13 = &v5->mUnk_00.mUnk_3c;
+                    PlaneVector v3 = *v13;
+                    if (v3.mY > v2.mY) {
+                        v3.mY = v2.mY;
+                        PlaneVector *v12 = &v5->mUnk_00.mUnk_48;
+                        PlaneVector v4 = *v12;
                         {
-                            UnkStruct_020391e8 v9 = v3;
-                            UnkStruct_020391e8 v10 = v4;
+                            PlaneVector v9 = v3;
+                            PlaneVector v10 = v4;
                             v5->mUnk_00.func_ov000_020ab560(&v9, &v10, 0);
                         }
                         v5->mRiseSpeed = 0x200;
@@ -288,14 +288,14 @@ void UnkStruct_02190048::func_ov118_0218f258() {
 }
 
 void UnkStruct_02190048::CopyHeightsToControlPoints() {
-    UnkStruct_020391e8 *v2 = &mControlPoints[1];
+    PlaneVector *v2 = &mControlPoints[1];
     Unk0218f098 *segmentsEnd = mSegmentsEnd;
     Unk0218f098 *segment = mSegments;
     do {
-        s32 v3 = segment->mUnk_00.mUnk_3c.mUnk_08;
+        s32 v3 = segment->mUnk_00.mUnk_3c.mY;
         segment++;
-        v2[0].mUnk_08 = v3;
-        v2[1].mUnk_08 = v3;
+        v2[0].mY = v3;
+        v2[1].mY = v3;
         v2 += 2;
     } while (segment < segmentsEnd);
 }

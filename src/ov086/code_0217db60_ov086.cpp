@@ -15,7 +15,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Process *CreateWheelLift(void) {
     return new WheelLift;
@@ -68,9 +68,9 @@ void WheelLift::DrawLineQuads() {
     UnkStruct_020030e8 *line = mLines;
     UnkStruct_020030e8 *linesEnd = line + 3;
     do {
-        UnkStruct_02039208 drawPosition = mPos;
-        drawPosition.x = drawPosition.x + line->mUnk_58.mUnk_04;
-        drawPosition.y = drawPosition.y + line->mUnk_58.mUnk_08;
+        Vector drawPosition = mPos;
+        drawPosition.x = drawPosition.x + line->mUnk_58.mX;
+        drawPosition.y = drawPosition.y + line->mUnk_58.mY;
         drawPosition.x = drawPosition.x & -0x1000;
         drawPosition.y = drawPosition.y & -0x1000;
         G3_LoadMtx43(&data_02085b20);
@@ -94,7 +94,7 @@ void WheelLift::UpdateLineOffsets() {
         horizontalOffset *= radius;
         s32 verticalOffset = data_02080304[tableIndex * 2];
         verticalOffset *= radius;
-        line->mUnk_58 = UnkStruct_020391e8(horizontalOffset, verticalOffset);
+        line->mUnk_58 = PlaneVector(horizontalOffset, verticalOffset);
         line++;
         angle = angle + 0x5555;
     } while (line < linesEnd);
@@ -122,7 +122,7 @@ void WheelLift::JumpRidersBelowLimit() {
                 if ((player)->mPower == 3) {
                     limitOffset = limitOffset + 0x40000;
                 }
-                if (line->mUnk_58.mUnk_08 + mPos.y < levelBottom - limitOffset) {
+                if (line->mUnk_58.mY + mPos.y < levelBottom - limitOffset) {
                     player->TryJumpWithSpeed(0x1000, 0, 0, 1, 0);
                 }
             }
@@ -178,7 +178,7 @@ s32 WheelLift::DrawObject() {
     }
     func_0204485c(&data_0208b6e8, mAngle - 0x4000);
     mModel.mUnk_60 = data_0208b6e8;
-    static UnkStruct_02039208 v2(0x1000, 0x1000, 0x1000);
+    static Vector v2(0x1000, 0x1000, 0x1000);
     mModel.DrawWithScale(&v2);
     return TRUE;
 }

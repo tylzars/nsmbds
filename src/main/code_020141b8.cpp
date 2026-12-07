@@ -1349,7 +1349,7 @@ void func_020148b4(const Unk020148b4C *a, s32 b, Unk020148b4B *c, u32 d, u16 e, 
     c[b - 1].mUnk_06 = 0xffff;
 }
 
-void func_0201486c(s32 a, s32 b, UnkStruct_020391e8 *c) {
+void func_0201486c(s32 a, s32 b, PlaneVector *c) {
     AddMainOamEntriesWithScale(data_ov011_0212f54c, a + 0x80, b + 0x60, 0, 0, 0, c, 0, NULL, 0);
 }
 

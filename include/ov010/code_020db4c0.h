@@ -26,8 +26,8 @@ public:
 
     /* 430 */ UnkStruct_020030e8 mLine;
     /* 4a0 */ s32 mLimitYs[2];
-    /* 4a8 */ UnkStruct_02039208 mHomePos;
-    /* 4b8 */ UnkStruct_02039208 mDrawOffset;
+    /* 4a8 */ Vector mHomePos;
+    /* 4b8 */ Vector mDrawOffset;
     /* 4c8 */ Unk02125918Fn mCurrentFunc;
     /* 4d0 */ s32 mLength;
     /* 4d4 */ s32 mFlagGated;
@@ -57,8 +57,8 @@ public:
 
     /* 430 */ Unk02125a6cFn mCurrentFunc;
     /* 438 */ UnkStruct_020030e8 mLine;
-    /* 4a8 */ Unk0200ace4 mOverlapBox;
-    /* 4b8 */ UnkStruct_02039208 mDrawOffset;
+    /* 4a8 */ BoundsRect mOverlapBox;
+    /* 4b8 */ Vector mDrawOffset;
     /* 4c8 */ s32 mOffsetX;
     /* 4cc */ s32 mLimitOffsetXs[2];
     /* 4d4 */ s32 mLength;

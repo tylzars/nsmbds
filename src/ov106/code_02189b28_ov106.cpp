@@ -23,7 +23,7 @@
 #include "ov106/unk_types.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 static const s32 data_ov106_unused[2] = {0, 0};
 
@@ -48,7 +48,7 @@ s32 SPulley::TryCreateModelsOrLocateTex() {
 }
 
 void SPulley::DrawModelAtTwoPositions() {
-    UnkStruct_02039208 v1(mPos);
+    Vector v1(mPos);
     UnkStruct_02019948 *v2 = &mSPulleyNsbmd;
     v1.y = v1.y + 0x4000;
     v1.z = v1.z - 0x400;
@@ -82,7 +82,7 @@ void SPulley::DrawModelThenFlushAndDrawQuads() {
     s32 v5 = mPos.z;
     reg_G3_MTX_PUSH = 0;
     {
-        UnkStruct_02039208 v7;
+        Vector v7;
         v7.func_ov010_02105640_inline(v1, v2 + 0x4000, v5 - 0x800);
         v7.x &= -0x1000;
         v7.y &= -0x1000;
@@ -91,7 +91,7 @@ void SPulley::DrawModelThenFlushAndDrawQuads() {
     reg_G3_MTX_POP = 1;
     reg_G3_MTX_PUSH = 0;
     {
-        UnkStruct_02039208 v9;
+        Vector v9;
         s32 v10 = v2 + 0x4000;
         v9.z = v5 - 0x800;
         s32 v11 = v3 - v10;
@@ -104,7 +104,7 @@ void SPulley::DrawModelThenFlushAndDrawQuads() {
     reg_G3_MTX_POP = 1;
     reg_G3_MTX_PUSH = 0;
     {
-        UnkStruct_02039208 v12;
+        Vector v12;
         v12.z = v5 - 0x800;
         v12.x = v8;
         v12.x = v12.x & -0x1000;
@@ -141,7 +141,7 @@ void SPulley::func_ov106_0218a7d0() {
 }
 
 void SPulley::func_ov106_0218a6e8() {
-    UnkStruct_02039208 v1(mPos);
+    Vector v1(mPos);
     PlatformRef *v2 = mUnk_4a4;
     v1.y = mPos.y;
     v1.y = v1.y - mUnk_4c8;
@@ -312,7 +312,7 @@ BOOL SPulley::func_ov106_02189fe4(s32 a) {
                 v3 = v1 & 1;
             }
             if (v4 != 0) {
-                UnkStruct_02039208 v5(mPos);
+                Vector v5(mPos);
                 v5.x = v5.x + (mUnk_4c0 >> 1);
                 StartSoundIdUnlessRunning(9, &v5);
             }
@@ -328,7 +328,7 @@ BOOL SPulley::func_ov106_02189fe4(s32 a) {
                 do {
                     for (u32 v8 = 0; v8 < 2; v8++) {
                         if (v7->IsRiderOn(v8) != 0) {
-                            UnkStruct_02039208 *v9 = v7->GetPlatformPos();
+                            Vector *v9 = v7->GetPlatformPos();
                             if (v9 != 0) {
                                 mUnk_4ac.x = v9->x;
                                 mUnk_4ac.y = v9->y;

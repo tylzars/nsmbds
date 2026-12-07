@@ -27,7 +27,7 @@
 #include "autoload_2/code_0204c568.h"
 #include "ov090/unk_types.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
@@ -93,10 +93,10 @@ BOOL UnkStruct_02184dcc::func_ov090_0217ff28() {
         if (mUnk_784 != 0) {
             mUnk_704.AdvanceUnlessStopped();
             UnkStruct_020030d8 v2 = mUnk_704.GetPos();
-            mPos.x = v2.mUnk_04;
-            mPos.y = v2.mUnk_08;
-            mUnk_6c8.x = v2.mUnk_04;
-            mUnk_6c8.y = v2.mUnk_08;
+            mPos.x = v2.mX;
+            mPos.y = v2.mY;
+            mUnk_6c8.x = v2.mX;
+            mUnk_6c8.y = v2.mY;
         } else {
             ApproachTargetVelocityX();
             AdvancePositionByAngle();
@@ -174,7 +174,7 @@ s32 UnkStruct_02184dcc::TryInitOnCreate() {
         mUnk_778[0] = v3;
         mUnk_778[1] = -v3;
         if (mUnk_784 != 0) {
-            mUnk_704.InitAtPosWithSpeed(&UnkStruct_020391e8(mPos.x, mPos.y), v3, 0);
+            mUnk_704.InitAtPosWithSpeed(&PlaneVector(mPos.x, mPos.y), v3, 0);
             mUnk_704.StartOnLeftTileOrFall();
         } else {
             mTargetVelocity.x = mUnk_778[mFacing];

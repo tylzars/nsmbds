@@ -61,7 +61,7 @@ void func_02004564(Unk02055978 *a, Unk02003bf8E *b, void *c) {
     data_02085884[1] = (Unk02055a0c *) c;
 }
 
-void func_020042d8(Unk02003bf8B *a, Unk02003bf8B *b, s32 c, UnkStruct_020391e8 *d, u16 e, s32 v1, s32 v2, u8 f, s32 g) {
+void func_020042d8(Unk02003bf8B *a, Unk02003bf8B *b, s32 c, PlaneVector *d, u16 e, s32 v1, s32 v2, u8 f, s32 g) {
     OamSourceEntry w;
     RotationCenter q;
     s32 i;
@@ -165,7 +165,7 @@ void func_0200421c(s32 v1, void *a, s32 b, u8 c, u8 d, s32 e, u16 f, void *g, u8
     Unk02003bf8B *p = data_0208588c[0]->mEntries;
     s32 x = p[v1].mX;
     s32 y = p[v1].mY;
-    AddMainOamEntriesWithScale((OamSourceEntry *) a, x + v2, y + v3, b, c, d, (UnkStruct_020391e8 *) e, f,
+    AddMainOamEntriesWithScale((OamSourceEntry *) a, x + v2, y + v3, b, c, d, (PlaneVector *) e, f,
                                (RotationCenter *) g, h);
 }
 
@@ -425,7 +425,7 @@ void UnkStruct_02003878::func_0200387c() {
     if (mUnk_78 & 1) {
         return;
     }
-    UnkStruct_020391e8 l(mUnk_64, mUnk_64);
+    PlaneVector l(mUnk_64, mUnk_64);
     mUnk_10.func_0200b39c(mUnk_40, mUnk_42, 0, mUnk_7c, 0, &l, 0, 0, 0);
 }
 

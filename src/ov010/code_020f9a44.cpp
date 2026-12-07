@@ -8,7 +8,7 @@
 #include "ov010/unk_types.h"
 #include "code_01ffc968.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 void ResetPathProgress(void) {
     s32 i;
@@ -103,7 +103,7 @@ s32 PathProgressTracker::ComputeProgress(u8 rectId) {
     if (gPathTotalLength == 0) {
         return 0;
     }
-    UnkStruct_020391e8 localOffset;
+    PlaneVector localOffset;
     s32 progress = -1;
     PathPoint *points;
     PathPoint *point;
@@ -140,19 +140,19 @@ s32 PathProgressTracker::ComputeProgress(u8 rectId) {
             maskedX = mOwner->mPos.x & data_02085aa4;
             maskedX = (u32) maskedX;
             pointX = *((volatile s16 *) (&points[mSegmentIndex].mX));
-            localOffset.mUnk_04 = maskedX - (pointX << 12);
-            localOffset.mUnk_08 = mOwner->mPos.y + (ReadPointY(point) << 12);
-            localOffset = func_0200b2ac(localOffset.mUnk_04, localOffset.mUnk_08, mSegmentAngle);
-            if (localOffset.mUnk_04 < 0) {
-                localOffset.mUnk_04 = 0;
+            localOffset.mX = maskedX - (pointX << 12);
+            localOffset.mY = mOwner->mPos.y + (ReadPointY(point) << 12);
+            localOffset = func_0200b2ac(localOffset.mX, localOffset.mY, mSegmentAngle);
+            if (localOffset.mX < 0) {
+                localOffset.mX = 0;
                 if (mSegmentIndex != 0 && stepAllowed != 0) {
                     mSegmentIndex--;
                     RefreshSegment();
                     stepAllowed = 0;
                     continue;
                 }
-            } else if (localOffset.mUnk_04 > mSegmentLength) {
-                localOffset.mUnk_04 = mSegmentLength;
+            } else if (localOffset.mX > mSegmentLength) {
+                localOffset.mX = mSegmentLength;
                 if (mSegmentIndex < mPointCount - 2 && stepAllowed != 0) {
                     mSegmentIndex++;
                     RefreshSegment();
@@ -163,7 +163,7 @@ s32 PathProgressTracker::ComputeProgress(u8 rectId) {
             break;
         }
 
-        progress = FX_Div(mSegmentStartOffset + localOffset.mUnk_04, gPathTotalLength);
+        progress = FX_Div(mSegmentStartOffset + localOffset.mX, gPathTotalLength);
     }
     return progress;
 }

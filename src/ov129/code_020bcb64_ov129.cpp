@@ -3,17 +3,17 @@
 #include "ov127/code_02099c38_ov127.h"
 #include "ov129/unk_types.h"
 
-void Card::SetupSuitRankAtPos(UnkStruct_020391e8 *pos, u8 suit, u8 rank, u8 faceUp) {
+void Card::SetupSuitRankAtPos(PlaneVector *pos, u8 suit, u8 rank, u8 faceUp) {
     mOwnerPlayer = -1;
     mSuit = suit;
     mRank = rank;
-    UnkStruct_020391e8 *v1 = &mPos;
-    mPos.mUnk_04 = pos->mUnk_04;
-    mPos.mUnk_08 = pos->mUnk_08;
-    mTargetPos.mUnk_04 = v1->mUnk_04;
-    mTargetPos.mUnk_08 = v1->mUnk_08;
-    mSpeedPerCall.mUnk_04 = 0;
-    mSpeedPerCall.mUnk_08 = 0;
+    PlaneVector *v1 = &mPos;
+    mPos.mX = pos->mX;
+    mPos.mY = pos->mY;
+    mTargetPos.mX = v1->mX;
+    mTargetPos.mY = v1->mY;
+    mSpeedPerCall.mX = 0;
+    mSpeedPerCall.mY = 0;
     mFramesRemaining = 0;
     mOpenSpeedPerCall = 512;
     mUnk_50 = -1;
@@ -29,14 +29,14 @@ void Card::SetupSuitRankAtPos(UnkStruct_020391e8 *pos, u8 suit, u8 rank, u8 face
     ResetAfterSetup();
 }
 
-void Card::StartMoveToPosInFrames(UnkStruct_020391e8 *targetPos, s32 frameCount) {
-    mTargetPos.mUnk_04 = targetPos->mUnk_04;
-    mTargetPos.mUnk_08 = targetPos->mUnk_08;
+void Card::StartMoveToPosInFrames(PlaneVector *targetPos, s32 frameCount) {
+    mTargetPos.mX = targetPos->mX;
+    mTargetPos.mY = targetPos->mY;
     mFramesRemaining = frameCount;
     s32 v1 = mFramesRemaining;
-    s32 v2 = (mTargetPos.mUnk_08 - mPos.mUnk_08) / v1;
-    mSpeedPerCall.mUnk_04 = (mTargetPos.mUnk_04 - mPos.mUnk_04) / v1;
-    mSpeedPerCall.mUnk_08 = v2;
+    s32 v2 = (mTargetPos.mY - mPos.mY) / v1;
+    mSpeedPerCall.mX = (mTargetPos.mX - mPos.mX) / v1;
+    mSpeedPerCall.mY = v2;
 }
 
 void Card::AdvanceOpenProgressAndMove() {
@@ -52,13 +52,13 @@ void Card::AdvanceOpenProgressAndMove() {
     if (mFramesRemaining > 0) {
         mFramesRemaining--;
         if (mFramesRemaining == 0) {
-            mPos.mUnk_04 = mTargetPos.mUnk_04;
-            mPos.mUnk_08 = mTargetPos.mUnk_08;
-            mSpeedPerCall.mUnk_04 = 0;
-            mSpeedPerCall.mUnk_08 = 0;
+            mPos.mX = mTargetPos.mX;
+            mPos.mY = mTargetPos.mY;
+            mSpeedPerCall.mX = 0;
+            mSpeedPerCall.mY = 0;
         } else {
-            mPos.mUnk_04 = mPos.mUnk_04 + mSpeedPerCall.mUnk_04;
-            mPos.mUnk_08 = mPos.mUnk_08 + mSpeedPerCall.mUnk_08;
+            mPos.mX = mPos.mX + mSpeedPerCall.mX;
+            mPos.mY = mPos.mY + mSpeedPerCall.mY;
         }
     }
     AdvanceAfterMove();
@@ -67,9 +67,9 @@ void Card::AdvanceOpenProgressAndMove() {
 void Card::DrawIfVisible() {
     NopBeforeDraw();
     if (mVisibleByPlayer[data_020887f0] != 0) {
-        UnkStruct_020391e8 pos = GetDrawPos();
-        s32 drawX = pos.mUnk_04 >> 12;
-        s32 drawY = pos.mUnk_08 >> 12;
+        PlaneVector pos = GetDrawPos();
+        s32 drawX = pos.mX >> 12;
+        s32 drawY = pos.mY >> 12;
         s32 openProgress = mOpenProgressByPlayer[data_020887f0];
         s32 entryIndex;
         if (openProgress < 12288) {
@@ -94,8 +94,8 @@ BOOL Card::IsOwnerTouchOverCard() {
     if (data_0208b4c8[mOwnerPlayer].mDown == 0) {
         return 0;
     }
-    s32 horizontalDelta = data_0208b4c8[mOwnerPlayer].mX - (mPos.mUnk_04 >> 12);
-    s32 verticalDelta = data_0208b4c8[mOwnerPlayer].mY - (mPos.mUnk_08 >> 12);
+    s32 horizontalDelta = data_0208b4c8[mOwnerPlayer].mX - (mPos.mX >> 12);
+    s32 verticalDelta = data_0208b4c8[mOwnerPlayer].mY - (mPos.mY >> 12);
     if (horizontalDelta >= -16 && horizontalDelta <= 16 && verticalDelta >= -16 && verticalDelta <= 16) {
         return 1;
     }
@@ -138,9 +138,9 @@ void Card::NopBeforeDraw() {}
 
 void Card::NopAfterDraw() {}
 
-UnkStruct_020391e8 Card::GetDrawPos() {
-    UnkStruct_020391e8 v1;
-    v1.mUnk_04 = mPos.mUnk_04;
-    v1.mUnk_08 = mPos.mUnk_08;
+PlaneVector Card::GetDrawPos() {
+    PlaneVector v1;
+    v1.mX = mPos.mX;
+    v1.mY = mPos.mY;
     return v1;
 }

@@ -26,7 +26,7 @@ public:
     BOOL AdvanceReduceSpeedThenCoast(s32 a);
     BOOL AdvanceMoveLeftThenAimAtPlayer(s32 a);
     BOOL AdvanceAimAtPointsThenAtPlayer(s32 a);
-    s16 ComputeAngleToPoint(UnkStruct_020391e8 *b);
+    s16 ComputeAngleToPoint(PlaneVector *b);
     virtual s32 TryInitOnCreate();
     void EnterKindHandler();
     void SetEmitterIdsFromTable();
@@ -54,8 +54,8 @@ public:
     /* 4c0 */ u32 mSecondEmitterHandle;
     /* 4c4 */ s32 mFirstEmitterId;
     /* 4c8 */ s32 mSecondEmitterId;
-    /* 4cc */ UnkStruct_020391e8 mAimPos;
-    /* 4d8 */ UnkStruct_020391e8 mAimPosPerAim;
+    /* 4cc */ PlaneVector mAimPos;
+    /* 4d8 */ PlaneVector mAimPosPerAim;
     /* 4e4 */ s32 mSpeed;
     /* 4e8 */ s16 mAimFrames;
     /* 4ea */ s16 mTargetAngle;

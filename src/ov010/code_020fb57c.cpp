@@ -280,8 +280,7 @@ void UnkStruct_02127840::InitSlideIn() {
 }
 
 void UnkStruct_02127840::DrawAtPosition() {
-    AddMainOamEntriesWithScale(mOamSourceEntry, mPos.x >> 12, mPos.y, 0, mUnk_168, 0, (UnkStruct_020391e8 *) &mScale, 0,
-                               0, 0);
+    AddMainOamEntriesWithScale(mOamSourceEntry, mPos.x >> 12, mPos.y, 0, mUnk_168, 0, (PlaneVector *) &mScale, 0, 0, 0);
     DrawSlotValues();
 }
 
@@ -362,7 +361,7 @@ void UnkStruct_02127840::DrawWithStretch() {
     v1.mCenterY = 16;
     mScale.x = ((0x1000 - mScale.y) >> 2) + 0x1000;
     AddMainOamEntriesWithScale(mOamSourceEntry, fixedHorizontal >> 12, fixedVertical >> 12, 0, mUnk_168, 0,
-                               (UnkStruct_020391e8 *) &mScale, 0, &v1, 0);
+                               (PlaneVector *) &mScale, 0, &v1, 0);
     DrawSlotValues();
 }
 
@@ -448,7 +447,7 @@ void UnkStruct_02127840::InitScaleIn() {
 }
 
 void UnkStruct_02127840::DrawAtScreenCenter() {
-    AddMainOamEntriesWithScale(&data_ov054_0216f6ec, 0x80, 0x60, 0, 0, 0, (UnkStruct_020391e8 *) &mScale, 0, 0, 0);
+    AddMainOamEntriesWithScale(&data_ov054_0216f6ec, 0x80, 0x60, 0, 0, 0, (PlaneVector *) &mScale, 0, 0, 0);
 }
 
 void UnkStruct_02127840::AdvanceScaleOrRequestEnd() {
@@ -467,7 +466,7 @@ void UnkStruct_02127840::InitRecordAndY() {
 }
 
 void UnkStruct_02127840::DrawAtCenterX() {
-    AddMainOamEntriesWithScale(mOamSourceEntry, 0x80, mUnk_140, 0, 0, 0, (UnkStruct_020391e8 *) &mScale, 0, 0, 0);
+    AddMainOamEntriesWithScale(mOamSourceEntry, 0x80, mUnk_140, 0, 0, 0, (PlaneVector *) &mScale, 0, 0, 0);
     DrawSlotValues();
 }
 

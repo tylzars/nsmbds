@@ -9,8 +9,8 @@ public:
     UnkStruct_020c4ad8();
     ~UnkStruct_020c4ad8();
 
-    /* 00 */ UnkStruct_020391e8 mPos;
-    /* 0c */ UnkStruct_020391e8 mVelocity;
+    /* 00 */ PlaneVector mPos;
+    /* 0c */ PlaneVector mVelocity;
     /* 18 */ s32 mAgeFrames;
     /* 1c */ u8 mIsActive;
     /* 1d */ u8 pad_1d[0x3];
@@ -34,7 +34,7 @@ public:
     void RefreshSpeedUpFromTouch();
     void AdvanceBridgeDrawing();
     void AdvanceTokens();
-    BOOL DoesLineTouchInk(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b);
+    BOOL DoesLineTouchInk(PlaneVector *a, PlaneVector *b);
     BOOL TryStepToken(s32 a, s32 b);
     void RestoreBg0Chars();
     void SaveBg0Chars();
@@ -54,11 +54,11 @@ public:
     /* 25a4 */ u8 mAllSolved;
     /* 25a5 */ u8 mFailed;
     /* 25a6 */ u8 pad_25a6[0x2];
-    /* 25a8 */ UnkStruct_020391e8 mBridgeFirstPoint;
-    /* 25b4 */ UnkStruct_020391e8 mBridgeSecondPoint;
-    /* 25c0 */ UnkStruct_020391e8 mStrokeStart;
-    /* 25cc */ UnkStruct_020391e8 mLastTouchPoint;
-    /* 25d8 */ UnkStruct_020391e8 mLastProbePoint;
+    /* 25a8 */ PlaneVector mBridgeFirstPoint;
+    /* 25b4 */ PlaneVector mBridgeSecondPoint;
+    /* 25c0 */ PlaneVector mStrokeStart;
+    /* 25cc */ PlaneVector mLastTouchPoint;
+    /* 25d8 */ PlaneVector mLastProbePoint;
     /* 25e4 */ s32 mBottomY;
     /* 25e8 */ u8 mHasBridgeFirst;
     /* 25e9 */ u8 mHasBridgeSecond;

@@ -38,9 +38,9 @@ BOOL func_0200c7d4(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s
         p[3].mMatrixValue = prod[3] >> 4;
         data_02087704 += 4;
         s32 recip = FX_Div(0x1000, g[0]);
-        s.mUnk_04 = recip < 0 ? -recip : recip;
+        s.mX = recip < 0 ? -recip : recip;
         recip = FX_Div(0x1000, g[3]);
-        s.mUnk_08 = recip < 0 ? -recip : recip;
+        s.mY = recip < 0 ? -recip : recip;
     } else {
         v11 = q;
         s = data_02087720[q];
@@ -60,17 +60,17 @@ BOOL func_0200c7d4(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s
             }
             if (d & 1) {
                 s32 halfW = w / 2;
-                x = -(s32) ((((s64) s.mUnk_04 * (v7 + halfW)) + 0x800) >> 12);
+                x = -(s32) ((((s64) s.mX * (v7 + halfW)) + 0x800) >> 12);
             } else {
                 s32 halfW = w / 2;
-                x = (((s64) s.mUnk_04 * (v7 + halfW)) + 0x800) >> 12;
+                x = (((s64) s.mX * (v7 + halfW)) + 0x800) >> 12;
             }
             if (d & 2) {
                 s32 halfV4 = v4 / 2;
-                y = -(s32) ((((s64) s.mUnk_08 * (a->mUnk_00s + halfV4)) + 0x800) >> 12);
+                y = -(s32) ((((s64) s.mY * (a->mUnk_00s + halfV4)) + 0x800) >> 12);
             } else {
                 s32 halfV4 = v4 / 2;
-                y = (((s64) s.mUnk_08 * (a->mUnk_00s + halfV4)) + 0x800) >> 12;
+                y = (((s64) s.mY * (a->mUnk_00s + halfV4)) + 0x800) >> 12;
             }
             if (h != 0) {
                 s16 x0 = i->mUnk_00;

@@ -12,16 +12,16 @@ public:
     UnkStruct_020d53f8();
     ~UnkStruct_020d53f8();
     virtual void InitForPlayerWithAmount(s32 a, s32 b);
-    virtual UnkStruct_020391e8 GetAmountPos();
-    virtual UnkStruct_020391e8 GetTouchPos();
-    virtual UnkStruct_020391e8 GetTallyPos();
-    virtual UnkStruct_020391e8 GetMarkerPos();
-    void StartOffsetMoveToPos(UnkStruct_020391e8 *a);
+    virtual PlaneVector GetAmountPos();
+    virtual PlaneVector GetTouchPos();
+    virtual PlaneVector GetTallyPos();
+    virtual PlaneVector GetMarkerPos();
+    void StartOffsetMoveToPos(PlaneVector *a);
     BOOL AdvanceTokenPayoutAndIsDone(s16 *b, s16 *c);
 
-    /* 74 */ UnkStruct_020391e8 *mAnchorPos;
-    /* 78 */ UnkStruct_020391e8 mOffsetPos;
-    /* 84 */ UnkStruct_020391e8 mTargetOffsetPos;
+    /* 74 */ PlaneVector *mAnchorPos;
+    /* 78 */ PlaneVector mOffsetPos;
+    /* 84 */ PlaneVector mTargetOffsetPos;
     /* 90 */ s32 mSpeedPerCall;
 };
 
@@ -46,8 +46,8 @@ public:
     void InitDiceAtColumns(MultiDie *a, u8 b);
 
     /* 00 */ MultiDie *mDice;
-    /* 04 */ UnkStruct_020391e8 mPos;
-    /* 10 */ UnkStruct_020391e8 mTargetPos;
+    /* 04 */ PlaneVector mPos;
+    /* 10 */ PlaneVector mTargetPos;
     /* 1c */ s32 mIsConfirmed;
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;

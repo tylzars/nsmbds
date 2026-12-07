@@ -105,9 +105,9 @@ s32 UnkStruct_020cbb68::TryInitOnCreate() {
     s32 d = 44;
     s32 c;
     for (c = 0; c < 5; c++) {
-        UnkStruct_020391e8 e(d << 12, 0x80000);
+        PlaneVector e(d << 12, 0x80000);
         mTouchDice[c].InitWithHomePos(&e);
-        e.mUnk_08 = 0x10000;
+        e.mY = 0x10000;
         mNoTouchDice[c].InitWithHomePos(&e);
         d += 40;
     }
@@ -937,20 +937,20 @@ void Die::StartMoveAllToRowY() {
     }
 }
 
-void Die::InitWithHomePos(UnkStruct_020391e8 *homePos) {
-    mPos.mUnk_04 = homePos->mUnk_04;
-    mPos.mUnk_08 = homePos->mUnk_08;
-    UnkStruct_020391e8 *d = &mPos;
-    mHomePos.mUnk_04 = d->mUnk_04;
-    mHomePos.mUnk_08 = d->mUnk_08;
-    mPos.mUnk_08 = GetOffscreenPosY();
-    mPos.mUnk_04 = 0x80000;
+void Die::InitWithHomePos(PlaneVector *homePos) {
+    mPos.mX = homePos->mX;
+    mPos.mY = homePos->mY;
+    PlaneVector *d = &mPos;
+    mHomePos.mX = d->mX;
+    mHomePos.mY = d->mY;
+    mPos.mY = GetOffscreenPosY();
+    mPos.mX = 0x80000;
     {
-        UnkStruct_020391e8 b = ComputePairDifference(&mHomePos, &mPos.mUnk_04);
+        PlaneVector b = ComputePairDifference(&mHomePos, &mPos.mX);
         mSpeedPerCall = b.ComputeMultiplied(256);
     }
-    if (mSpeedPerCall.mUnk_04 < 0) {
-        mSpeedPerCall.mUnk_04 = -mSpeedPerCall.mUnk_04;
+    if (mSpeedPerCall.mX < 0) {
+        mSpeedPerCall.mX = -mSpeedPerCall.mX;
     }
     mImageIndexFixed = 0;
     mIsRevealed = 0;
@@ -958,16 +958,16 @@ void Die::InitWithHomePos(UnkStruct_020391e8 *homePos) {
 }
 
 void Die::ResetKeepingHomePos() {
-    mPos.mUnk_04 = mHomePos.mUnk_04;
-    mPos.mUnk_08 = mHomePos.mUnk_08;
-    mPos.mUnk_08 = GetOffscreenPosY();
-    mPos.mUnk_04 = 0x80000;
+    mPos.mX = mHomePos.mX;
+    mPos.mY = mHomePos.mY;
+    mPos.mY = GetOffscreenPosY();
+    mPos.mX = 0x80000;
     {
-        UnkStruct_020391e8 a = ComputePairDifference(&mHomePos, &mPos.mUnk_04);
+        PlaneVector a = ComputePairDifference(&mHomePos, &mPos.mX);
         mSpeedPerCall = a.ComputeMultiplied(256);
     }
-    if (mSpeedPerCall.mUnk_04 < 0) {
-        mSpeedPerCall.mUnk_04 = -mSpeedPerCall.mUnk_04;
+    if (mSpeedPerCall.mX < 0) {
+        mSpeedPerCall.mX = -mSpeedPerCall.mX;
     }
     mState = 0;
     mImageIndexFixed = 0;
@@ -986,8 +986,8 @@ void Die::AdvanceState() {
             func_0204354c(&mTimer, 0, 1);
             return;
         }
-        BOOL a = ApproachTargetValue(&mPos.mUnk_08, mHomePos.mUnk_08, mSpeedPerCall.mUnk_08);
-        BOOL b = ApproachTargetValue(&mPos.mUnk_04, mHomePos.mUnk_04, mSpeedPerCall.mUnk_04);
+        BOOL a = ApproachTargetValue(&mPos.mY, mHomePos.mY, mSpeedPerCall.mY);
+        BOOL b = ApproachTargetValue(&mPos.mX, mHomePos.mX, mSpeedPerCall.mX);
         if (b != 0 && a != 0) {
             func_ov130_021232a8(264);
             mState = 2;
@@ -1001,32 +1001,32 @@ void Die::AdvanceState() {
     }
     u8 c = mState;
     if (c == 3) {
-        ApproachTargetValue(&mPos.mUnk_08, mHomePos.mUnk_08 - 0x10000, 0x2000);
+        ApproachTargetValue(&mPos.mY, mHomePos.mY - 0x10000, 0x2000);
     } else if (c == 5) {
-        BOOL a = ApproachTargetValue(&mPos.mUnk_08, mHomePos.mUnk_08, mSpeedPerCall.mUnk_08);
-        BOOL b = ApproachTargetValue(&mPos.mUnk_04, mHomePos.mUnk_04, mSpeedPerCall.mUnk_04);
+        BOOL a = ApproachTargetValue(&mPos.mY, mHomePos.mY, mSpeedPerCall.mY);
+        BOOL b = ApproachTargetValue(&mPos.mX, mHomePos.mX, mSpeedPerCall.mX);
         if (b != 0 && a != 0) {
             func_ov130_021232a8(264);
             mState = 2;
             mIsRevealed = 1;
         }
     } else if (c == 2) {
-        ApproachTargetValue(&mPos.mUnk_08, mHomePos.mUnk_08, 0x4000);
+        ApproachTargetValue(&mPos.mY, mHomePos.mY, 0x4000);
     } else if (c == 4 && mImageIndexFixed == 0) {
-        if (ApproachTargetValue(&mPos.mUnk_08, GetOffscreenPosY(), 0x8000) != 0) {
-            mPos.mUnk_04 = 0x80000;
+        if (ApproachTargetValue(&mPos.mY, GetOffscreenPosY(), 0x8000) != 0) {
+            mPos.mX = 0x80000;
             mState = 6;
             mValue = ComputeWeightedPickAndLowerWeight();
         }
     } else if (c == 7) {
-        if (ApproachTargetValue(&mPos.mUnk_04, mTargetPos.mUnk_04, 0x6000) != 0) {
+        if (ApproachTargetValue(&mPos.mX, mTargetPos.mX, 0x6000) != 0) {
             mState = 8;
         }
     } else if (c == 9) {
-        ApproachTargetValue(&mPos.mUnk_08, 0x80000, 0x6000);
+        ApproachTargetValue(&mPos.mY, 0x80000, 0x6000);
     } else if (c == 10) {
         if (func_0204354c(&mTimer, 0, 1) != 0) {
-            ApproachTargetValue(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
+            ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX);
         }
     }
     if (gConfirmEvent != 0) {
@@ -1054,8 +1054,8 @@ void Die::AdvanceState() {
     if (mImageIndexFixed != 0x4000) {
         return;
     }
-    s32 g = data_0208b4c8[d].mX - (mPos.mUnk_04 >> 12);
-    s32 h = data_0208b4c8[d].mY - (mPos.mUnk_08 >> 12);
+    s32 g = data_0208b4c8[d].mX - (mPos.mX >> 12);
+    s32 h = data_0208b4c8[d].mY - (mPos.mY >> 12);
     if (g <= 7 || g >= 41 || h <= -1 || h >= 49) {
         return;
     }
@@ -1072,8 +1072,8 @@ void Die::DrawDieImage() {
     if (mState == 0) {
         return;
     }
-    DrawEntriesOnLower(gDieImages[gDieImageIndices[(mValue + 1) * 5 + (mImageIndexFixed >> 12)]],
-                       (mPos.mUnk_04 >> 12) + 24, (mPos.mUnk_08 >> 12) + 24, -1, -1);
+    DrawEntriesOnLower(gDieImages[gDieImageIndices[(mValue + 1) * 5 + (mImageIndexFixed >> 12)]], (mPos.mX >> 12) + 24,
+                       (mPos.mY >> 12) + 24, -1, -1);
 }
 
 s32 Die::GetOffscreenPosY() {
@@ -1119,17 +1119,17 @@ void UnkStruct_020cbb68::DrawValueColumnAndConfirmButton() {
 }
 
 void NoTouchDie::StartMoveToColumn(s32 columnIndex) {
-    mTargetPos.mUnk_04 = (columnIndex * 40 + 44) << 12;
-    mTargetPos.mUnk_08 = 0x80000;
+    mTargetPos.mX = (columnIndex * 40 + 44) << 12;
+    mTargetPos.mY = 0x80000;
     mState = 7;
 }
 
 void NoTouchDie::StartMoveOffLeft() {
-    mTargetPos.mUnk_04 = -0x28000;
-    mTargetPos.mUnk_08 = mPos.mUnk_08;
-    mTimer = (0x80000 - mPos.mUnk_04) / 0x10000;
-    mSpeedPerCall.mUnk_04 = 0x10000;
-    mSpeedPerCall.mUnk_08 = 0;
+    mTargetPos.mX = -0x28000;
+    mTargetPos.mY = mPos.mY;
+    mTimer = (0x80000 - mPos.mX) / 0x10000;
+    mSpeedPerCall.mX = 0x10000;
+    mSpeedPerCall.mY = 0;
     mState = 10;
 }
 
@@ -1148,8 +1148,8 @@ void NoTouchDie::AdvanceState() {
     }
     u8 a = mState;
     if (a == 5) {
-        BOOL b = ApproachTargetValue(&mPos.mUnk_08, mHomePos.mUnk_08, mSpeedPerCall.mUnk_08);
-        BOOL c = ApproachTargetValue(&mPos.mUnk_04, mHomePos.mUnk_04, mSpeedPerCall.mUnk_04);
+        BOOL b = ApproachTargetValue(&mPos.mY, mHomePos.mY, mSpeedPerCall.mY);
+        BOOL c = ApproachTargetValue(&mPos.mX, mHomePos.mX, mSpeedPerCall.mX);
         if (b == 0) {
             return;
         }
@@ -1157,28 +1157,28 @@ void NoTouchDie::AdvanceState() {
             mState = 1;
         }
     } else if (a == 4 && mImageIndexFixed == 0) {
-        if (ApproachTargetValue(&mPos.mUnk_08, GetOffscreenPosY(), 0x8000) == 0) {
+        if (ApproachTargetValue(&mPos.mY, GetOffscreenPosY(), 0x8000) == 0) {
             return;
         }
-        mPos.mUnk_04 = 0x80000;
+        mPos.mX = 0x80000;
         mState = 6;
         mValue = ComputeWeightedPickAndLowerWeight();
     } else if (a == 7) {
-        if (ApproachTargetValue(&mPos.mUnk_04, mTargetPos.mUnk_04, 0x6000) != 0) {
+        if (ApproachTargetValue(&mPos.mX, mTargetPos.mX, 0x6000) != 0) {
             mState = 8;
         }
     } else if (a == 9) {
-        ApproachTargetValue(&mPos.mUnk_08, 0x10000, 0x6000);
+        ApproachTargetValue(&mPos.mY, 0x10000, 0x6000);
     } else if (a == 1) {
         if (mTimer != 0) {
             func_0204354c(&mTimer, 0, 1);
         } else {
-            ApproachTargetValue(&mPos.mUnk_08, mHomePos.mUnk_08, mSpeedPerCall.mUnk_08);
-            ApproachTargetValue(&mPos.mUnk_04, mHomePos.mUnk_04, mSpeedPerCall.mUnk_04);
+            ApproachTargetValue(&mPos.mY, mHomePos.mY, mSpeedPerCall.mY);
+            ApproachTargetValue(&mPos.mX, mHomePos.mX, mSpeedPerCall.mX);
         }
     } else if (a == 10) {
         if (func_0204354c(&mTimer, 0, 1) != 0) {
-            ApproachTargetValue(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
+            ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX);
         }
     }
 }
@@ -1187,6 +1187,6 @@ void NoTouchDie::DrawDieImage() {
     if (mState == 0) {
         return;
     }
-    DrawEntriesOnLower(gDieImages[gDieImageIndices[(mValue + 1) * 5 + (mImageIndexFixed >> 12)]],
-                       (mPos.mUnk_04 >> 12) + 24, (mPos.mUnk_08 >> 12) + 24, -1, -1);
+    DrawEntriesOnLower(gDieImages[gDieImageIndices[(mValue + 1) * 5 + (mImageIndexFixed >> 12)]], (mPos.mX >> 12) + 24,
+                       (mPos.mY >> 12) + 24, -1, -1);
 }

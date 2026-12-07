@@ -23,7 +23,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 static inline BOOL func_ov071_021772e4_inline(ReactiveObject *a) {
     SlotPlayer *p = (SlotPlayer *) a;
@@ -36,7 +36,7 @@ const s16 gRotationPerCallFast[] = {0x400, -0x400};
 const s16 gRotationPerCallSlow[] = {0x100, -0x100};
 const u16 gImageSequenceNormal[] = {0, 1, 2, 1};
 const u16 gImageSequenceRotate[] = {4, 5, 6, 0, 6, 5, 4, 0};
-const Unk020a47a0 data_ov071_02179154 = {0, 0x7000, 0x12000, 0x12000, 4, 0, 0x83, 4, 0, func_ov000_02098c78};
+const ColliderParams data_ov071_02179154 = {0, 0x7000, 0x12000, 0x12000, 4, 0, 0x83, 4, 0, func_ov000_02098c78};
 const s32 gTargetOffsetByIndex[] = {0, 0x8000, 0x10000, -0x8000, 0xc000, -0x10000, 0x8000, -0x4000};
 const s32 gMaxSpeedVertical[] = {0xa00, -0xa00, 0x1400, -0x1400, 0x800, -0x800, 0x3000, -0x3000, 0x600, -0x600};
 const s32 gAccelPerCallHorizontal[] = {0x20, -0x20, 0x80, -0x80, 0xc0, -0xc0, 0x100, -0x100, 0x20, -0x20};
@@ -88,7 +88,7 @@ void BalloonTeresa::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void BalloonTeresa::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
+void BalloonTeresa::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     BalloonTeresa *v1 = (BalloonTeresa *) a->mOwner;
     if (func_ov071_021772e4_inline(b)) {
         return;
@@ -150,11 +150,11 @@ void BalloonTeresa::func_ov071_02177194() {
 }
 
 BOOL BalloonTeresa::IsInsideViewBounds() {
-    Unk0200ace4 v1;
-    v1.mUnk_00 = mBoundsOffset.mUnk_04 << 12;
-    v1.mUnk_04 = mBoundsOffset.mUnk_08 << 12;
-    v1.mUnk_08 = mViewBoundsSize.mUnk_04 << 11;
-    v1.mUnk_0c = mViewBoundsSize.mUnk_08 << 11;
+    BoundsRect v1;
+    v1.mUnk_00 = mBoundsOffset.mX << 12;
+    v1.mUnk_04 = mBoundsOffset.mY << 12;
+    v1.mUnk_08 = mViewBoundsSize.mX << 11;
+    v1.mUnk_0c = mViewBoundsSize.mY << 11;
     return func_0200ae9c(&mPos, &v1, (s8) gCurrentSlot) != 0;
 }
 
@@ -264,9 +264,9 @@ BOOL BalloonTeresa::AdvanceTowardSlotObject() {
     BOOL v5;
     s32 v17;
     s32 v6;
-    UnkStruct_02039208 *t0;
+    Vector *t0;
     SlotPlayer *v1;
-    UnkStruct_02039208 *t4;
+    Vector *t4;
     s32 v7;
     s32 v12;
     u8 v2;
@@ -279,11 +279,11 @@ BOOL BalloonTeresa::AdvanceTowardSlotObject() {
     v9a = v1->mFacing;
     v5 = 0;
     t0 = &v1->mPos;
-    UnkStruct_02039208 v3;
+    Vector v3;
     v3.x = t0->x;
     v3.y = t0->y;
     v3.z = t0->z;
-    UnkStruct_02039208 v4;
+    Vector v4;
     t4 = &v1->mCenterOffset;
     v4.x = t4->x;
     v4.y = t4->y;
@@ -473,8 +473,8 @@ void BalloonTeresa::UpdateApproachSlotObject() {
     u32 v1 = 0;
     u32 v2 = 0;
     SlotPlayer *v3 = FindNearestSlotObject(0, 0);
-    UnkStruct_02039208 *t = &v3->mPos;
-    UnkStruct_02039208 v4;
+    Vector *t = &v3->mPos;
+    Vector v4;
     v4.x = t->x;
     v4.y = t->y;
     v4.z = t->z;
@@ -523,8 +523,8 @@ void BalloonTeresa::UpdateApproachInsideRect() {
     u32 v1 = 0;
     u32 v2 = 0;
     SlotPlayer *v3 = FindNearestSlotObject(0, 0);
-    UnkStruct_02039208 *t = &v3->mPos;
-    UnkStruct_02039208 v4;
+    Vector *t = &v3->mPos;
+    Vector v4;
     v4.x = t->x;
     v4.y = t->y;
     v4.z = t->z;
@@ -711,7 +711,7 @@ s32 BalloonTeresa::TryInitOnCreate() {
         mColliderSizeHorizontal = MUL_FIXED12_ROUNDED(mScale.x, 0x12000);
         mColliderSizeVertical = MUL_FIXED12_ROUNDED(mScale.y, 0x12000);
         mCollider.mUnk_aa = 1;
-        mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
+        mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
         if (mKind == 1) {
             mAlwaysInView = 1;
         }
@@ -735,10 +735,10 @@ s32 BalloonTeresa::TryInitOnCreate() {
     mCollider.mUnk_14.mOffsetY = mColliderOffsetVertical;
     mCollider.mUnk_14.mHalfWidth = mColliderSizeHorizontal;
     mCollider.mUnk_14.mHalfHeight = mColliderSizeVertical;
-    mUnk_4a0.mUnk_04 = 0;
-    mUnk_4a0.mUnk_08 = 0;
-    mUnk_4ac.mUnk_04 = 0;
-    mUnk_4ac.mUnk_08 = 0;
+    mUnk_4a0.mX = 0;
+    mUnk_4a0.mY = 0;
+    mUnk_4ac.mX = 0;
+    mUnk_4ac.mY = 0;
     mUnk_4b9 = 0xff;
     mUnk_4b8 = 0;
     mUnk_49c = -1;
@@ -776,11 +776,11 @@ s32 BalloonTeresa::TryInitOnCreate() {
 }
 
 BOOL BalloonTeresa::TryRequestEndOutOfEndBounds() {
-    Unk0200ace4 v1;
-    v1.mUnk_00 = mBoundsOffset.mUnk_04 << 12;
-    v1.mUnk_04 = mBoundsOffset.mUnk_08 << 12;
-    v1.mUnk_08 = mEndBoundsSize.mUnk_04 << 11;
-    v1.mUnk_0c = mEndBoundsSize.mUnk_08 << 11;
+    BoundsRect v1;
+    v1.mUnk_00 = mBoundsOffset.mX << 12;
+    v1.mUnk_04 = mBoundsOffset.mY << 12;
+    v1.mUnk_08 = mEndBoundsSize.mX << 11;
+    v1.mUnk_0c = mEndBoundsSize.mY << 11;
     if (func_ov000_0209ae88(&mPos, &v1, mContainingRectId) == 0) {
         return FALSE;
     }
@@ -818,15 +818,15 @@ BOOL BalloonTeresa::AdvanceNormalState() {
 s32 BalloonTeresa::DrawObject() {
     if (mUsesModel != 0) {
         UnkStruct_020cee34::DrawObject();
-        UnkStruct_02039208 v1;
+        Vector v1;
         mUnk_3f4.TryGetNodePosition(0, &v1);
         mNodeOffset = ComputeVectorDifference(&v1, &mPos);
         mNodeOffset.y = mNodeOffset.y - 0x6000;
         mUnk_3f4.TryGetNodePosition(4, &mShrinkEmitterPos);
         mUnk_3f4.TryGetNodePosition(3, &mGrowEmitterPos);
     } else {
-        UnkStruct_02039208 v3(mPos);
-        UnkStruct_020391f8 v4(mRotation);
+        Vector v3(mPos);
+        Rotation v4(mRotation);
         v3.y = v3.y + mSineOffset;
         func_ov000_020a04c0(&v3, &v4, 1);
         u8 v5 = 0;
@@ -834,12 +834,12 @@ s32 BalloonTeresa::DrawObject() {
             v5 = mFacing != 0;
         }
         u8 v6 = func_ov000_02098798(0);
-        UnkStruct_020391e8 v7(0x1000, 0x1000);
+        PlaneVector v7(0x1000, 0x1000);
         RotationCenter v8;
         v8.mUnk_00 = 0;
         v8.mCenterY = 0;
         v5 |= v6;
-        AddMainOamEntriesScrolled(data_ov054_0216fb34[mImageIndex], v3.x, v3.y, v5, 0, 3, &v7, mRotation.mUnk_04, &v8,
+        AddMainOamEntriesScrolled(data_ov054_0216fb34[mImageIndex], v3.x, v3.y, v5, 0, 3, &v7, mRotation.mAngleX, &v8,
                                   0);
     }
     return 1;

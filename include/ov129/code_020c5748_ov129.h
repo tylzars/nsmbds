@@ -32,7 +32,7 @@ public:
     void SetupCorrectLanes(s32 a);
     void CancelStroke();
     void RefreshSpeedUpFromTouch();
-    BOOL DoesLineTouchInk(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b);
+    BOOL DoesLineTouchInk(PlaneVector *a, PlaneVector *b);
     BOOL TryStepToken(s32 a, s32 b);
     void RestoreMainBg0Chars();
     void RestoreSubBg0Chars();
@@ -57,7 +57,7 @@ public:
     /* 164 */ UnkStruct_020030d8 mBridgeSecondPoints[4];
     /* 194 */ UnkStruct_020030d8 mStrokeStarts[4];
     /* 1c4 */ UnkStruct_020030d8 mLastTouchPoints[4];
-    /* 1f4 */ UnkStruct_020391e8 mLastProbePoint;
+    /* 1f4 */ PlaneVector mLastProbePoint;
     /* 200 */ s32 mBottomY;
     /* 204 */ s32 mTopY;
     /* 208 */ u8 mHasBridgeFirstByPlayer[4];

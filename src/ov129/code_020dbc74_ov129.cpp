@@ -562,7 +562,7 @@ void UnkStruct_020dbc74::AdvanceDropRiseThenStartMove(s32 dropIndex) {
     mDrops[dropIndex].mState = 4;
     mDrops[dropIndex].mIsShown = 0;
     mDrops[dropIndex].mIsActive = 0;
-    UnkStruct_020391e8 startPos(mDrops[dropIndex].mPosX, mDrops[dropIndex].mPosY);
+    PlaneVector startPos(mDrops[dropIndex].mPosX, mDrops[dropIndex].mPosY);
     s32 presentBefore = 0;
     s32 i;
     u8 *presentFlags = data_02088854;
@@ -576,10 +576,10 @@ void UnkStruct_020dbc74::AdvanceDropRiseThenStartMove(s32 dropIndex) {
         presentFlags++;
     }
     s32 tableOffset = data_02088804 * 2;
-    UnkStruct_020391e8 targetPos((presentBefore * gPlayerColumnStartSpacingXByCount[tableOffset + 1] +
-                                  gPlayerColumnStartSpacingXByCount[tableOffset])
-                                     << 12,
-                                 -786432);
+    PlaneVector targetPos((presentBefore * gPlayerColumnStartSpacingXByCount[tableOffset + 1] +
+                           gPlayerColumnStartSpacingXByCount[tableOffset])
+                              << 12,
+                          -786432);
     AddToParticlePool(1, 32, &startPos, &startPos, &targetPos, 0);
 }
 

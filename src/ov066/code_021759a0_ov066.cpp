@@ -12,7 +12,7 @@
 #include "main/code_02010094.h"
 #include "main/code_0201e64c.h"
 #include "main/code_020204d0.h"
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Process *func_ov066_02176020(void) {
     return new UnkStruct_0217895c;
@@ -48,7 +48,7 @@ BOOL UnkStruct_0217895c::func_ov066_02175ec4(SlotPlayer *a) {
     FindZoneRectById(mUnk_40d, v1);
     s32 v4 = v1[0] + v1[2];
     s32 v5 = v1[1] - v1[3];
-    UnkStruct_02039208 *v2 = &a->mPos;
+    Vector *v2 = &a->mPos;
     if (v1[0] <= v2->x && v2->x <= v4 && v1[1] >= v2->y && v2->y >= v5) {
         return TRUE;
     }
@@ -56,7 +56,7 @@ BOOL UnkStruct_0217895c::func_ov066_02175ec4(SlotPlayer *a) {
 }
 
 Unk0209bf10B *UnkStruct_0217895c::func_ov066_02175e28(SlotPlayer *a) {
-    UnkStruct_02039208 v1(0, mPos.y, 0x80000);
+    Vector v1(0, mPos.y, 0x80000);
     s32 v3 = a->mOwnerSlot;
     u32 v2 = mUnk_40e | 0x110;
     if (mUnk_40c == 0) {

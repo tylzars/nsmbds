@@ -28,7 +28,7 @@
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 const Unk02181cd0A data_ov088_02181cd0[3][4] = {
     {{0, 0x1000}, {0, -0x1000}, {0x1000, 0}, {-0x1000, 0}},
@@ -158,7 +158,7 @@ void UnkStruct_02182454::func_ov088_021807cc() {}
 Unk0204c9a4W data_ov088_02182440 = {{func_ov088_02180bfc, 0xae, 0xd5}, LoadFileAndResetNextZIndex};
 
 void UnkStruct_02182454::FlushBufferAndDrawAtRoundedPosition() {
-    UnkStruct_02039208 position = mPos;
+    Vector position = mPos;
     position.x = position.x & -0x1000;
     position.y = position.y & -0x1000;
     NNS_G3dGeFlushBuffer();

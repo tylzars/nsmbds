@@ -46,7 +46,7 @@ static inline const s16 *func_ov129_02112668_inline(s32 i) {
     return &data_02080304[i];
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 UnkStruct_020c3ab0::UnkStruct_020c3ab0() {
     mUnk_344 = 0;
@@ -333,7 +333,7 @@ s32 data_ov129_0211ba6c[3] = {0x13, 0x1a, 0x2f};
 
 s32 UnkStruct_0211baac::DrawObject() {
     OFFSET_PTR(UnkStruct_020bba38, this, 0x28d4)->func_ov129_020bf8f0();
-    UnkStruct_02039208 lightDirection;
+    Vector lightDirection;
     lightDirection.x = 0;
     lightDirection.y = 0;
     lightDirection.z = -4088;
@@ -556,22 +556,22 @@ s32 IsPlayerOnOtherSide(s32 player) {
     return (player & 1) != 0;
 }
 
-void FallOutMarker::StartAtPosWithIndex(UnkStruct_020391e8 *startPos, s16 imageIndex) {
-    mPos.mUnk_04 = startPos->mUnk_04;
-    mPos.mUnk_08 = startPos->mUnk_08;
-    s32 clampedColumn = mPos.mUnk_04;
+void FallOutMarker::StartAtPosWithIndex(PlaneVector *startPos, s16 imageIndex) {
+    mPos.mX = startPos->mX;
+    mPos.mY = startPos->mY;
+    s32 clampedColumn = mPos.mX;
     if (clampedColumn < 0x20000) {
         clampedColumn = 0x20000;
     } else if (clampedColumn > 0xe0000) {
         clampedColumn = 0xe0000;
     }
-    mPos.mUnk_04 = clampedColumn;
-    if (mPos.mUnk_08 > 0) {
-        mVelocity.mUnk_04 = 0;
-        mVelocity.mUnk_08 = -0x400;
+    mPos.mX = clampedColumn;
+    if (mPos.mY > 0) {
+        mVelocity.mX = 0;
+        mVelocity.mY = -0x400;
     } else {
-        mVelocity.mUnk_04 = 0;
-        mVelocity.mUnk_08 = 0x400;
+        mVelocity.mX = 0;
+        mVelocity.mY = 0x400;
     }
     mSwayAngle = 0;
     mSwayAmplitudeFactor = 0x1000;
@@ -592,26 +592,26 @@ void FallOutMarker::UpdateLiveItem() {
     }
     mSwayAngle += 0x200;
     mSwayAmplitude = (s32) (((s64) mSwayAmplitude * mSwayAmplitudeFactor + 0x800) >> 12);
-    if (mPos.mUnk_08 > 0) {
-        mVelocity.mUnk_08 -= 0x40;
+    if (mPos.mY > 0) {
+        mVelocity.mY -= 0x40;
     } else {
-        mVelocity.mUnk_08 += 0x40;
+        mVelocity.mY += 0x40;
     }
     ApproachTargetValue(&mSwayAmplitudeFactor, 0x800, 16);
-    mPos.mUnk_04 += mVelocity.mUnk_04;
-    mPos.mUnk_08 += mVelocity.mUnk_08;
+    mPos.mX += mVelocity.mX;
+    mPos.mY += mVelocity.mY;
 }
 
 void FallOutMarker::DrawLiveItem() {
     s32 swayedColumn =
-        mPos.mUnk_04 + (s32) (((s64) mSwayAmplitude * data_02080304[((u16) mSwayAngle >> 4) * 2] + 0x800) >> 12);
-    DrawEntriesOnBoth(data_ov127_020b387c[mImageIndex], (swayedColumn >> 12) + 23, mPos.mUnk_08 >> 12, -1, -1);
+        mPos.mX + (s32) (((s64) mSwayAmplitude * data_02080304[((u16) mSwayAngle >> 4) * 2] + 0x800) >> 12);
+    DrawEntriesOnBoth(data_ov127_020b387c[mImageIndex], (swayedColumn >> 12) + 23, mPos.mY >> 12, -1, -1);
 }
 
-void UnkStruct_020391e8::StartFallOutMarker(s16 markerIndex) {
-    UnkStruct_020391e8 posCopy;
-    posCopy.mUnk_04 = mUnk_04;
-    posCopy.mUnk_08 = mUnk_08;
+void PlaneVector::StartFallOutMarker(s16 markerIndex) {
+    PlaneVector posCopy;
+    posCopy.mX = mX;
+    posCopy.mY = mY;
     ((UnkStruct_020bba38 *) ((UnkStruct_0211baac *) gLiveScene)->mMarkerPool)
         ->StartFirstFreeSlotAtPos(&posCopy, markerIndex);
 }

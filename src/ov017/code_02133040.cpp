@@ -7,7 +7,7 @@
 #include "main/code_02021d78.h"
 #include "ov015/code_021316b4.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Process *CreateThunderJugemLightning(void) {
     return new ThunderJugemLightning();
@@ -92,7 +92,7 @@ BOOL ThunderJugemLightning::AdvanceStrike(s32 a) {
         }
         if (mImpactEmitterTimer == 0 && mEnding == 0) {
             s32 q;
-            UnkStruct_02039208 v(mPos);
+            Vector v(mPos);
             q = -0xe0000;
             v.y = -0xe0000;
             mFirstImpactEmitterEntry = KeepOrCreateSecondEmitterEntry(mFirstImpactEmitterEntry, 0x14, v, 0, &q, 0, 0);
@@ -184,7 +184,7 @@ s32 ThunderJugemLightning::Release() {
     return 1;
 }
 
-ThunderJugemLightning *CreateThunderJugemLightningObject(UnkStruct_02039208 *a) {
+ThunderJugemLightning *CreateThunderJugemLightningObject(Vector *a) {
     return (ThunderJugemLightning *) CreateWithStartValues(0x61, 0, a, 0, 0, 0);
 }
 
@@ -192,7 +192,7 @@ void ThunderJugemLightning::SetOwner(ThunderJugem *owner) {
     mOwner = owner;
 }
 
-void UnkStruct_020a4820::RecordContactByIndex(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
+void Collider::RecordContactByIndex(Collider *a, Collider *b) {
     ThunderJugemLightning *q = (ThunderJugemLightning *) a->mOwner;
     ReactiveObject *p = (ReactiveObject *) b->mOwner;
     if (p->mGroup != 1) {
@@ -206,7 +206,7 @@ void UnkStruct_020a4820::RecordContactByIndex(UnkStruct_020a4820 *a, UnkStruct_0
         return;
     }
     q->mContactedSlots[i] = 1;
-    UnkStruct_02039208 *s = &p->mPos;
+    Vector *s = &p->mPos;
     q->mContactPositions[i].x = s->x;
     q->mContactPositions[i].y = s->y;
     q->mContactPositions[i].z = 0x200000;
@@ -215,5 +215,5 @@ void UnkStruct_020a4820::RecordContactByIndex(UnkStruct_020a4820 *a, UnkStruct_0
 }
 
 Unk0204c9a4W data_ov017_02133d08 = {{CreateThunderJugemLightning, 0x61, 0xfd}, 0};
-const Unk020a47a0 data_ov017_02133964 = {0, -0x60000, 0x4000, 0x60000, 6,
-                                         0, 3,        0,      0,       UnkStruct_020a4820::RecordContactByIndex};
+const ColliderParams data_ov017_02133964 = {0, -0x60000, 0x4000, 0x60000, 6,
+                                            0, 3,        0,      0,       Collider::RecordContactByIndex};

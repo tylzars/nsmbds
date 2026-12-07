@@ -158,7 +158,7 @@ static inline BOOL func_ov014_021329ec_inline(Unk021330fcFn *a, Unk021330fcFn *b
     return *a == *b;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 const s16 gKuriboFlipRotationStepsByWall[2] = {0x400, -0x400};
 const s16 gKuriboFlipRotationStepsByChance[2] = {0x200, -0x200};
@@ -172,9 +172,9 @@ const s32 gKuriboKnockBackSpeed[2] = {0x2000, -0x2000};
 const s32 gKuriboScoreKindByDamageLevel[3] = {4, 5, 6};
 const Unk0216c014 data_ov014_02132f74 = {1, 0x7f000, 0x10000, {0x30000}};
 const Unk0216c014 data_ov014_02132f84 = {1, -0x2c000, 0x2c000, {0x4000, 0, 0}};
-const Unk020a47a0 gKuriboSecondColliderParams = {0, 0x18000, 0x20000, 0x16000, 4,
-                                                 0, 0xd3,    0xfbfe,  0,       func_ov000_02098c78};
-const Unk020a47a0 gKuriboColliderParams = {0, 0x50000, 0x30000, 0x24000, 4, 0, 0xd3, 0xfbfe, 0, func_ov000_02098c78};
+const ColliderParams gKuriboSecondColliderParams = {0, 0x18000, 0x20000, 0x16000, 4,
+                                                    0, 0xd3,    0xfbfe,  0,       func_ov000_02098c78};
+const ColliderParams gKuriboColliderParams = {0, 0x50000, 0x30000, 0x24000, 4, 0, 0xd3, 0xfbfe, 0, func_ov000_02098c78};
 
 Unk0204c9a4W data_ov014_021330e8 = {{CreateKuribo, 0xef, 0x1e}, Kuribo::LoadKuriboFiles};
 
@@ -309,7 +309,7 @@ void Kuribo::ResolveBoundsContacts() {
     if (mBoundsActive == 0) {
         return;
     }
-    UnkStruct_02039208 v;
+    Vector v;
     s32 v1 = 0;
     s32 v2 = 0;
     SlotPlayer *v3;
@@ -361,7 +361,7 @@ void Kuribo::ResolveBoundsContacts() {
                 AddScoreAtOffsetUnlessTwoSlots(6, 0, 0x48000, mOwnerSlot);
                 DisableContacts();
             } else {
-                UnkStruct_02039208 *s = &v3->mPos;
+                Vector *s = &v3->mPos;
                 v.x = s->x;
                 v.y = s->y;
                 v.z = s->z;
@@ -387,12 +387,12 @@ void Kuribo::ResolveBoundsContacts() {
                 Unk021330fcFn t2 = func_ov014_0212f900_inline8();
                 if (!func_ov014_02132264_inline(&mCurrentFunc, &t2)) {
                     if ((v3->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
-                        UnkStruct_02039208 *s = &v3->mPos;
+                        Vector *s = &v3->mPos;
                         v.x = s->x;
                         v.y = s->y;
                         v.z = s->z;
                         {
-                            UnkStruct_02039208 w(v.x, v.y, v.z + 0x40000);
+                            Vector w(v.x, v.y, v.z + 0x40000);
                             CreateEmitterAt(0xe2, &w);
                         }
                         mFlashRemaining = 5;
@@ -409,7 +409,7 @@ void Kuribo::ResolveBoundsContacts() {
             if (!func_ov014_02132264_inline(&mCurrentFunc, &t3)) {
                 Unk021330fcFn t4 = func_ov014_0212f900_inline10();
                 if (!func_ov014_02132264_inline(&mCurrentFunc, &t4)) {
-                    UnkStruct_02039208 *s = &v3->mPos;
+                    Vector *s = &v3->mPos;
                     v.x = s->x;
                     v.y = s->y;
                     v.z = s->z;
@@ -528,17 +528,17 @@ void Kuribo::StartFlash() {
     mFlashRemaining = 0x40;
 }
 
-void Kuribo::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
+void Kuribo::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     if (GetBlueShellSlideKind(b) == 1) {
         u8 k = func_ov000_0209acd4(this, &mPos);
-        UnkStruct_020391e8 w;
-        w.mUnk_04 = gKuriboKnockBackSpeed[k];
-        w.mUnk_08 = 0x2000;
+        PlaneVector w;
+        w.mX = gKuriboKnockBackSpeed[k];
+        w.mY = 0x2000;
         if (mKnockBackTimer == 0) {
             ((SlotPlayer *) b)->KnockBackOrNudgeLight(&w);
             mKnockBackTimer = 0x10;
-            UnkStruct_02039208 *s = &b->mPos;
-            UnkStruct_02039208 v = *s;
+            Vector *s = &b->mPos;
+            Vector v = *s;
             v.x += gKuriboContactEmitterOffsetX[k];
             v.y += 0x8000;
             v.z = 0x200000;
@@ -577,7 +577,7 @@ void Kuribo::ReactToPowerThreeContact() {
         return;
     }
     u8 k = func_ov000_0209acd4(this, &mPos);
-    UnkStruct_02039208 v;
+    Vector v;
     s32 y = mPos.y;
     s32 x = mPos.x;
     s32 z = y + 0x50000;
@@ -587,9 +587,9 @@ void Kuribo::ReactToPowerThreeContact() {
     CreateSecondEmitterAt(8, v);
     CreateSecondEmitterAt(9, v);
     CreateSecondEmitterAt(10, v);
-    UnkStruct_020391e8 w;
-    w.mUnk_04 = gKuriboKnockBackSpeed[k];
-    w.mUnk_08 = 0x2000;
+    PlaneVector w;
+    w.mX = gKuriboKnockBackSpeed[k];
+    w.mY = 0x2000;
     if (mKnockBackTimer == 0) {
         ((SlotPlayer *) p)->KnockBackOrNudgeLight(&w);
         mKnockBackTimer = 0x10;
@@ -803,7 +803,7 @@ void Kuribo::StartFootstepImpactAtFrame() {
     if (footNumber == 0) {
         return;
     }
-    if (mRotation.mUnk_06 >= 0) {
+    if (mRotation.mAngleY >= 0) {
         if (footNumber == 1) {
             CreateSecondEmitterAt(18, mFirstFootstepPos);
         } else {
@@ -918,7 +918,7 @@ BOOL Kuribo::AdvanceGrow() {
             PlaceAndAddLeftBounds();
             PlaceAndAddRightBounds();
             mUnk_754 = 0x6000;
-            mUnk_4ac.mUnk_08 = mUnk_754;
+            mUnk_4ac.mY = mUnk_754;
             ClearShakesWrapper();
             SetCurrentFunc(func_ov014_0212f900_inline18(), 0);
         }
@@ -1096,7 +1096,7 @@ BOOL Kuribo::AdvanceHurtCarryPlayer() {
         mVelocity.y = 0;
         mVelocity.z = 0;
         mFirstTimer = 0x20;
-        UnkStruct_02039208 v = mPos;
+        Vector v = mPos;
         v.func_ov010_02105640_inline(mPos.x, mPos.y + 0x4c000, mPos.z);
         CreateSecondEmitterAt(11, v);
         CreateSecondEmitterAt(12, v);
@@ -1108,8 +1108,8 @@ BOOL Kuribo::AdvanceHurtCarryPlayer() {
         AdvancePositionByAngle();
         func_ov000_020991f8();
         SlotPlayer *p = GetObjectBySlot(mStomperSlot);
-        UnkStruct_02039208 w;
-        UnkStruct_02039208 *q = &p->mPos;
+        Vector w;
+        Vector *q = &p->mPos;
         s32 x = q->x;
         w.x = x;
         w.y = q->y;
@@ -1135,12 +1135,12 @@ BOOL Kuribo::AdvanceHurtThrowPlayerAway() {
         SlotPlayer *p = GetObjectBySlot(mStomperSlot);
         mThrownPlayerSlot = mStomperSlot;
         p->EnterDefaultAction();
-        UnkStruct_02039208 v;
-        UnkStruct_02039208 *w = &p->mPos;
+        Vector v;
+        Vector *w = &p->mPos;
         v.x = w->x;
         v.y = w->y;
         v.z = w->z;
-        UnkStruct_02039208 *q = &p->mVelocity;
+        Vector *q = &p->mVelocity;
         s32 f = v.x < mPos.x ? -0x6000 : 0x6000;
         q->x = f;
         p->mMoveSpeed = f;
@@ -1201,15 +1201,15 @@ BOOL Kuribo::AdvanceSpinThenDefeat() {
             mSpinSpeed = 0x100;
         }
         if (mSpinDirection != 0) {
-            mRotation.mUnk_06 = mRotation.mUnk_06 + mSpinSpeed;
+            mRotation.mAngleY = mRotation.mAngleY + mSpinSpeed;
         } else {
-            mRotation.mUnk_06 = mRotation.mUnk_06 - mSpinSpeed;
+            mRotation.mAngleY = mRotation.mAngleY - mSpinSpeed;
         }
         if (mSpinTotal >= 0x10000) {
-            if (mRotation.mUnk_06 < 0x4000 && mRotation.mUnk_06 > -0x4000) {
+            if (mRotation.mAngleY < 0x4000 && mRotation.mAngleY > -0x4000) {
                 mSpinSlowdownPerCall = 0x100;
-                if (mRotation.mUnk_06 < 0x400 && mRotation.mUnk_06 > -0x400) {
-                    mRotation.mUnk_06 = 0;
+                if (mRotation.mAngleY < 0x400 && mRotation.mAngleY > -0x400) {
+                    mRotation.mAngleY = 0;
                     SetCurrentFunc(func_ov014_0212f900_inline28(), 0);
                 }
             }
@@ -1248,8 +1248,8 @@ BOOL Kuribo::AdvanceDefeatCarryPlayer() {
         mCurrentFuncStep = step + 1;
         mUnk_3f4.StartAnimation(1, 0x40000000, 0x800, 0);
         mKuriboNsbtp.StartAnimation(1, 0x40000000, 0x800, 0);
-        UnkStruct_02039208 v = mPos;
-        v = UnkStruct_02039208(mPos.x, mPos.y + 0x4c000, mPos.z);
+        Vector v = mPos;
+        v = Vector(mPos.x, mPos.y + 0x4c000, mPos.z);
         CreateSecondEmitterAt(11, v);
         CreateSecondEmitterAt(12, v);
         CreateSecondEmitterAt(13, v);
@@ -1260,13 +1260,13 @@ BOOL Kuribo::AdvanceDefeatCarryPlayer() {
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
-        mRotation.mUnk_06 = 0;
+        mRotation.mAngleY = 0;
         mFirstTimer = 0x40;
         mUnk_796 = 1;
     } else if (step != -1) {
         if (mDefeatWithoutPlayer == 0) {
             SlotPlayer *p = GetObjectBySlot(mStomperSlot);
-            UnkStruct_02039208 *w = &p->mPos;
+            Vector *w = &p->mPos;
             s32 z = w->z;
             s32 x = w->x;
             s32 y = mBoundsAnchorPos.y;
@@ -1339,7 +1339,7 @@ BOOL Kuribo::AdvanceDefeatFog() {
             GetObjectBySlot(data_ov000_020ca298)->mUnk_7b7 = 0;
         }
     } else if (step != -1) {
-        UnkStruct_02039208 v = mPos;
+        Vector v = mPos;
         v.y += 0x10000;
         mFirstDefeatEmitterEntry =
             KeepOrCreateSecondEmitterEntry(mFirstDefeatEmitterEntry, 6, v, 0, 0, 0, GetEmitterKeeper());
@@ -1370,7 +1370,7 @@ BOOL Kuribo::AdvanceDefeatFinish() {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
-        UnkStruct_02039208 v = mPos;
+        Vector v = mPos;
         v.y += 0x40000;
         CreateWithStartValues(0x5d, 0, &v, 0, 0, 0);
         data_ov000_020cac80 = 0;
@@ -1421,14 +1421,14 @@ s32 Kuribo::TryInitOnCreate() {
     mScale.z = 0x1200;
     mUnk_1d0.SetBoundsFromObject(this, &data_ov014_02132f84, 0, &data_ov014_02132f74, 0);
     mFacing = func_ov000_0209acd4(this, &mPos);
-    mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
     mUnk_754 = 0;
     mDamageLevel = 0;
     s32 t = mUnk_754;
-    mUnk_4a0.mUnk_04 = 0;
-    mUnk_4a0.mUnk_08 = 0x40000;
-    mUnk_4ac.mUnk_04 = 0;
-    mUnk_4ac.mUnk_08 = t;
+    mUnk_4a0.mX = 0;
+    mUnk_4a0.mY = 0x40000;
+    mUnk_4ac.mX = 0;
+    mUnk_4ac.mY = t;
     u8 u = func_ov000_0209a0e8() > 16 ? 1 : 0;
     mFlipTimer = u + 0x100;
     mUnk_4b9 = 0xff;
@@ -1451,11 +1451,11 @@ s32 Kuribo::TryInitOnCreate() {
     mSecondDefeatEmitterEntry = 0;
     mAlwaysInView = 1;
     mAimPosShared = 0;
-    mUnk_4ac.mUnk_08 = 0x6000;
-    mEndBoundsSize.mUnk_04 = 0x100;
-    mEndBoundsSize.mUnk_08 = 0x100;
-    mViewBoundsSize.mUnk_04 = 0x100;
-    mViewBoundsSize.mUnk_08 = 0x100;
+    mUnk_4ac.mY = 0x6000;
+    mEndBoundsSize.mX = 0x100;
+    mEndBoundsSize.mY = 0x100;
+    mViewBoundsSize.mX = 0x100;
+    mViewBoundsSize.mY = 0x100;
     mPendingReactions = 1;
     SetCurrentFunc(func_ov014_0212f900_inline33(), 0);
     return 1;
@@ -1486,7 +1486,7 @@ BOOL Kuribo::AdvanceNormalState() {
     RefreshColliderBounds();
     if (mAimPosShared != 0) {
         {
-            UnkStruct_02039208 v = mAimNodePos;
+            Vector v = mAimNodePos;
             func_0202004c(&v);
         }
         func_0202002c(1);

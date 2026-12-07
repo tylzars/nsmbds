@@ -13,7 +13,7 @@
 #include "main/code_020030d8.h"
 
 class UnkStruct_0218f17c;
-class UnkStruct_020a4820;
+class Collider;
 
 typedef BOOL (UnkStruct_0218f17c::*Unk0218f17cFn)(s32);
 
@@ -26,15 +26,15 @@ extern const s32 data_ov116_0218ef40[5];
 extern const s32 data_ov116_0218ef54[7];
 extern const s32 data_ov116_0218ef70[7];
 extern const Unk0216c014 data_ov116_0218ef8c;
-extern const Unk020a47a0 data_ov116_0218ef98;
+extern const ColliderParams data_ov116_0218ef98;
 
 class SurfaceDrawer : public UnkStruct_02018b68 {
 public:
-    void DrawSurface(UnkStruct_02039208 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
+    void DrawSurface(Vector *a, PlaneVector *b, PlaneVector *c, PlaneVector *d);
     void InitTextureParams();
     void DrawRightCap(s32 a, s32 b);
     void DrawLeftCap(s32 a, s32 b);
-    void DrawStripAlongCurve(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b);
+    void DrawStripAlongCurve(PlaneVector *a, PlaneVector *b);
     BOOL TryLocateIYukiYukaTexture();
 
     /* 08 */ TextureParams mStripParams;
@@ -89,7 +89,7 @@ public:
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     BOOL func_ov116_0218dd6c(s32 a);
     BOOL func_ov116_0218ddc4(s32 a);
     BOOL func_ov116_0218e058(s32 a);
@@ -101,12 +101,12 @@ public:
 
     /* 3f4 */ UnkStruct_02019948 mUnk_3f4[4];
     /* 634 */ SlotPlayer *mUnk_634;
-    /* 638 */ UnkStruct_02039208 mUnk_638;
-    /* 648 */ UnkStruct_02039208 mUnk_648;
-    /* 658 */ UnkStruct_02039208 mUnk_658;
-    /* 668 */ UnkStruct_02039208 mUnk_668;
-    /* 678 */ UnkStruct_02039208 mUnk_678;
-    /* 688 */ UnkStruct_020391f8 mUnk_688;
+    /* 638 */ Vector mUnk_638;
+    /* 648 */ Vector mUnk_648;
+    /* 658 */ Vector mUnk_658;
+    /* 668 */ Vector mUnk_668;
+    /* 678 */ Vector mUnk_678;
+    /* 688 */ Rotation mUnk_688;
     /* 694 */ s32 mUnk_694;
     /* 698 */ s32 mUnk_698;
     /* 69c */ s32 mUnk_69c;

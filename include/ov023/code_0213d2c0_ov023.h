@@ -13,12 +13,12 @@ typedef BOOL (UnkStruct_0213ed58::*Unk0213ed58Fn)(s32);
 extern const s16 data_ov023_0213eadc[2];
 extern const Unk0216c014 data_ov023_0213eae0;
 extern const Unk0216c014 data_ov023_0213eaec;
-extern const Unk020a47a0 data_ov023_0213eaf8;
+extern const ColliderParams data_ov023_0213eaf8;
 extern const s16 data_ov023_0213eb80[2];
 extern const s32 data_ov023_0213eb84[2];
 extern const Unk0216c014 data_ov023_0213eb8c;
-extern const Unk020a47a0 data_ov023_0213eb98;
-extern const Unk020a47a0 data_ov023_0213ebb4;
+extern const ColliderParams data_ov023_0213eb98;
+extern const ColliderParams data_ov023_0213ebb4;
 
 class UnkStruct_0213ed58 : public ReactiveObject {
 public:
@@ -53,7 +53,7 @@ public:
     /* 534 */ UnkStruct_02018f28 mUnk_534;
     /* 54c */ u8 pad_54c[0x554 - 0x54c];
     /* 554 */ Unk0213ed58Fn mCurrentFunc;
-    /* 55c */ UnkStruct_020a4820 mUnk_55c[4];
+    /* 55c */ Collider mUnk_55c[4];
     /* 81c */ UnkStruct_020030d8 mUnk_81c[4];
     /* 84c */ UnkStruct_020030d8 mUnk_84c[64];
     /* b4c */ s8 mCurrentFuncStep;
@@ -64,4 +64,4 @@ public:
 
 BOOL LoadSanboFiles(void);
 Process *func_ov023_0213dbdc(void);
-void func_ov023_0213c1bc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
+void func_ov023_0213c1bc(Collider *a, Collider *b);

@@ -30,7 +30,7 @@
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 const s16 data_ov088_02181cb8[] = {0, 0x55, 0x88, 0};
 const s32 data_ov088_02181cc8[] = {0x400, -0x400};
@@ -110,7 +110,7 @@ s32 UnkStruct_021822f4::func_ov088_02180168(s32 *a, s32 *b, s32 *c) {
 }
 
 void UnkStruct_021822f4::func_ov088_0218010c(s16 a) {
-    s16 v1 = mRotation.mUnk_08;
+    s16 v1 = mRotation.mAngleZ;
     s16 v2;
     if ((s16) (a - v1) < 0) {
         s16 v3 = v1 - 0x100;
@@ -125,7 +125,7 @@ void UnkStruct_021822f4::func_ov088_0218010c(s16 a) {
             v2 = a;
         }
     }
-    mRotation.mUnk_08 = v2;
+    mRotation.mAngleZ = v2;
 }
 
 BOOL UnkStruct_021822f4::func_ov088_02180038(s32 a) {
@@ -243,8 +243,8 @@ BOOL UnkStruct_021822f4::func_ov088_0217fd2c(s32 a) {
         if ((v4 & 2) == 0) {
             func_ov088_0218010c(-v6 >> 2);
         }
-        Unk0201f184 *v7 = FindRectById(mContainingRectId, 0);
-        s32 v8 = -(v7->mUnk_02 << 12);
+        RectRecord *v7 = FindRectById(mContainingRectId, 0);
+        s32 v8 = -(v7->mTop << 12);
         v8 = v8 - 0x80000;
         if (mPos.y >= v8) {
             mPos.y = v8;
@@ -291,13 +291,13 @@ s32 UnkStruct_021822f4::TryInitOnCreate() {
         return FALSE;
     }
     mPendingReactions = 1;
-    mBoundsOffset.mUnk_04 = 0;
-    mBoundsOffset.mUnk_08 = 0;
-    mEndBoundsSize.mUnk_04 = 0x70;
-    mEndBoundsSize.mUnk_08 = 0x10;
-    mViewBoundsSize.mUnk_04 = 0x70;
-    mViewBoundsSize.mUnk_08 = 0x10;
-    mRotation.mUnk_08 = 0;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0;
+    mEndBoundsSize.mX = 0x70;
+    mEndBoundsSize.mY = 0x10;
+    mViewBoundsSize.mX = 0x70;
+    mViewBoundsSize.mY = 0x10;
+    mRotation.mAngleZ = 0;
     mUnk_3f4.func_ov088_0217f590();
     mUnk_44c.AddToList();
     mUnk_4cc = v1 & 3;
@@ -352,7 +352,7 @@ BOOL UnkStruct_021822f4::AdvanceNormalState() {
         return TRUE;
     }
     AdvanceCurrentFunc(0);
-    mUnk_44c.mAngle = mRotation.mUnk_08;
+    mUnk_44c.mAngle = mRotation.mAngleZ;
     mUnk_44c.RefreshPointsFromOwner();
     return TRUE;
 }
@@ -361,14 +361,14 @@ s32 UnkStruct_021822f4::DrawObject() {
     if (mUnk_4ce != 0 && mUnk_4ca < 0x80 && ((mUnk_4ca >> 2) & 1) != 0) {
         return TRUE;
     }
-    UnkStruct_02039208 v1 = mPos;
-    UnkStruct_020391f8 v2 = mRotation;
+    Vector v1 = mPos;
+    Rotation v2 = mRotation;
     func_ov000_020a04c0(&v1, &v2, 1);
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     {
-        UnkStruct_02039208 v3(v1.x & -0x1000, v1.y & -0x1000, v1.z);
-        mUnk_3f4.func_ov088_0217f418(&v3, v2.mUnk_08);
+        Vector v3(v1.x & -0x1000, v1.y & -0x1000, v1.z);
+        mUnk_3f4.func_ov088_0217f418(&v3, v2.mAngleZ);
     }
     if (data_02085a98 == 1) {
         if ((v1.x >> 19) != 0) {
@@ -377,8 +377,8 @@ s32 UnkStruct_021822f4::DrawObject() {
             v1.x = v1.x + 0x100000;
         }
         G3_LoadMtx43(&data_02085b20);
-        UnkStruct_02039208 v4(v1.x & -0x1000, v1.y & -0x1000, v1.z);
-        mUnk_3f4.func_ov088_0217f418(&v4, v2.mUnk_08);
+        Vector v4(v1.x & -0x1000, v1.y & -0x1000, v1.z);
+        mUnk_3f4.func_ov088_0217f418(&v4, v2.mAngleZ);
     }
     return TRUE;
 }
@@ -393,10 +393,10 @@ s32 UnkStruct_021822f4::Release() {
 }
 
 void ReactiveObject::func_ov088_0217f734() {
-    UnkStruct_02039208 *v4 = &mPos;
-    UnkStruct_02039208 v1 = *v4;
-    UnkStruct_02039208 *v5 = &mCenterOffset;
-    UnkStruct_02039208 v2 = *v5;
+    Vector *v4 = &mPos;
+    Vector v1 = *v4;
+    Vector *v5 = &mCenterOffset;
+    Vector v2 = *v5;
     mDefeated = 1;
     for (s32 i = 0; i < GetSlotCount(); i++) {
         SlotPlayer *v3 = GetObjectBySlot(i);

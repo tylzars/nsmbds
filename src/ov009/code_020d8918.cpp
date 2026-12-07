@@ -11,7 +11,7 @@
 #include "code_02044cc8.h"
 #include "code_02059220.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk0204c9a4W data_ov009_020db04c = {{func_ov009_020d8c1c, 0x137, 0x12e}, LoadSLogoNsbmd};
 

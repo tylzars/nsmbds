@@ -16,7 +16,7 @@
 #include "ov000/code_020ac7bc.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Process *func_ov054_02153954(void) {
     return new ObjE3Ring;
@@ -40,7 +40,7 @@ BOOL ObjE3Ring::func_ov054_02153804(s32 a) {
     if (mBehaviorState != 0) {
         return TRUE;
     }
-    mRotation.mUnk_08 += 0x400;
+    mRotation.mAngleZ += 0x400;
     return (this->*mCurrentFunc)(a);
 }
 
@@ -57,15 +57,15 @@ BOOL ObjE3Ring::func_ov054_02153604(s32 a) {
             if (v7) {
                 continue;
             }
-            mUnk_4cc[i].mUnk_04 = mUnk_4b4[i].mUnk_04;
-            mUnk_4cc[i].mUnk_08 = mUnk_4b4[i].mUnk_08;
+            mUnk_4cc[i].mX = mUnk_4b4[i].mX;
+            mUnk_4cc[i].mY = mUnk_4b4[i].mY;
             func_ov054_021532bc(i);
             if (func_ov054_02153370(i) == 0) {
                 continue;
             }
             SetPointValue(mPos.x, mPos.y, 1);
             StartSoundId(0x17f, &mPos);
-            AddScoreAtOffsetUnlessTwoSlots(4, 0, mCenterOffset.y + mUnk_4cc[i].mUnk_08 + 0x18000, i);
+            AddScoreAtOffsetUnlessTwoSlots(4, 0, mCenterOffset.y + mUnk_4cc[i].mY + 0x18000, i);
             u8 v2 = (mUnk_08 & 0xf00000) >> 20;
             if (mFirstFlagHandle != 0) {
                 s32 v5;
@@ -127,7 +127,7 @@ BOOL ObjE3Ring::func_ov054_021534cc(s32 a) {
             mScale.y = v1;
             mScale.z = v1;
         }
-        mRotation.mUnk_06 = mRotation.mUnk_06 + mUnk_4e8;
+        mRotation.mAngleY = mRotation.mAngleY + mUnk_4e8;
         s8 v2 = mUnk_4ea;
         if (v2 != 0) {
             mUnk_4ea = v2 - 1;
@@ -165,14 +165,14 @@ BOOL ObjE3Ring::func_ov054_02153370(s32 a) {
         v1 += 0x10000;
         v2 += 0x10000;
     }
-    s32 v3 = mUnk_4b4[a].mUnk_04;
+    s32 v3 = mUnk_4b4[a].mX;
     if (v3 < 0) {
         v3 = -v3;
     }
     if (v3 > v1) {
         return 0;
     }
-    s32 v4 = mUnk_4b4[a].mUnk_08;
+    s32 v4 = mUnk_4b4[a].mY;
     if (v4 < 0) {
         v4 = -v4;
     }
@@ -186,20 +186,20 @@ BOOL ObjE3Ring::func_ov054_02153370(s32 a) {
 void ObjE3Ring::func_ov054_021532bc(s32 a) {
     SlotPlayer *v1 = GetObjectBySlot(a);
     if (v1 != 0) {
-        UnkStruct_02039208 *v2 = &v1->mPos;
-        UnkStruct_02039208 *v3 = &v1->mCenterOffset;
-        mUnk_4b4[a].mUnk_04 = v2->x + v3->x;
-        mUnk_4b4[a].mUnk_04 &= data_02085aa4;
-        mUnk_4b4[a].mUnk_04 -= mPos.x + mCenterOffset.x;
-        mUnk_4b4[a].mUnk_08 = (v2->y + v3->y) - (mPos.y + mCenterOffset.y);
+        Vector *v2 = &v1->mPos;
+        Vector *v3 = &v1->mCenterOffset;
+        mUnk_4b4[a].mX = v2->x + v3->x;
+        mUnk_4b4[a].mX &= data_02085aa4;
+        mUnk_4b4[a].mX -= mPos.x + mCenterOffset.x;
+        mUnk_4b4[a].mY = (v2->y + v3->y) - (mPos.y + mCenterOffset.y);
         return;
     }
-    mUnk_4b4[a].mUnk_04 = 0x7fffffff;
-    mUnk_4b4[a].mUnk_08 = 0x7fffffff;
+    mUnk_4b4[a].mX = 0x7fffffff;
+    mUnk_4b4[a].mY = 0x7fffffff;
 }
 
 s32 ObjE3Ring::TryInitOnCreate() {
-    UnkStruct_02039208 a;
+    Vector a;
     if (func_v13(0x60, data_0208b720) == 0) {
         return FALSE;
     }
@@ -214,12 +214,12 @@ s32 ObjE3Ring::TryInitOnCreate() {
     mScale.y = 0x2000;
     mScale.z = 0x2000;
     mCenterOffset.y = 0x18000;
-    mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
     mPos.z = 0x100000;
     for (s32 i = 0; i < GetSlotCount(); i++) {
         func_ov054_021532bc(i);
-        mUnk_4cc[i].mUnk_04 = mUnk_4b4[i].mUnk_04;
-        mUnk_4cc[i].mUnk_08 = mUnk_4b4[i].mUnk_08;
+        mUnk_4cc[i].mX = mUnk_4b4[i].mX;
+        mUnk_4cc[i].mY = mUnk_4b4[i].mY;
     }
     *mUnk_484.mUnk_00.mUnk_14 = 0x1000;
     SetCurrentFunc(&ObjE3Ring::func_ov054_02153604, 0);
@@ -233,19 +233,19 @@ BOOL ObjE3Ring::AdvanceNormalState() {
 }
 
 s32 ObjE3Ring::DrawObject() {
-    UnkStruct_02039208 a;
-    UnkStruct_020391f8 b;
+    Vector a;
+    Rotation b;
     a.x = mPos.x;
     a.y = mPos.y;
     a.z = mPos.z;
     a.y += mCenterOffset.y;
-    b.mUnk_04 = mRotation.mUnk_04;
-    b.mUnk_06 = mRotation.mUnk_06;
-    b.mUnk_08 = mRotation.mUnk_08;
+    b.mAngleX = mRotation.mAngleX;
+    b.mAngleY = mRotation.mAngleY;
+    b.mAngleZ = mRotation.mAngleZ;
     func_ov000_020a04c0(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-    func_02044888(&data_0208b6e8, b.mUnk_06);
-    func_0204485c(&data_0208b6e8, b.mUnk_08);
+    func_02044888(&data_0208b6e8, b.mAngleY);
+    func_0204485c(&data_0208b6e8, b.mAngleZ);
     mObjE3RingNsbmd.mUnk_60 = data_0208b6e8;
     mObjE3RingNsbmd.DrawWithScale(&mScale);
     return TRUE;

@@ -27,7 +27,7 @@ static inline Unk02175574Fn func_ov057_021727f8_inline2() {
     return (Unk02175574Fn) &UnkStruct_02175574::func_ov057_02172b30;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Process *func_ov057_02173098(void) {
     return new UnkStruct_02175574;
@@ -63,7 +63,7 @@ void UnkStruct_02175574::AdvanceCurrentFunc(s32 a) {
 void UnkStruct_02175574::func_ov057_02172eb8(s32 a) {
     s32 *v1 = &mUnk_470;
     v1[1] = a;
-    UnkStruct_02039208 v2(mPos.x, mPos.y, 0x81000);
+    Vector v2(mPos.x, mPos.y, 0x81000);
     s32 *v3 = v1 + a;
     for (; v1 < v3; v1++) {
         Process *v4 = CreateWithStartValues(0x2d, 0, &v2, 0, 0, 0);
@@ -127,13 +127,13 @@ s32 UnkStruct_02175574::func_ov057_02172d9c() {
 
 void UnkStruct_02175574::func_ov057_02172d04() {
     s32 v1 = mUnk_480;
-    UnkStruct_020391e8 *v2 = &mUnk_3f4.mUnk_3c;
-    UnkStruct_020391e8 v4 = *v2;
-    UnkStruct_020391e8 *v3 = &mUnk_3f4.mUnk_48;
-    UnkStruct_020391e8 v5 = *v3;
-    v4.mUnk_08 = v1;
-    UnkStruct_020391e8 v6 = v4;
-    UnkStruct_020391e8 v7 = v5;
+    PlaneVector *v2 = &mUnk_3f4.mUnk_3c;
+    PlaneVector v4 = *v2;
+    PlaneVector *v3 = &mUnk_3f4.mUnk_48;
+    PlaneVector v5 = *v3;
+    v4.mY = v1;
+    PlaneVector v6 = v4;
+    PlaneVector v7 = v5;
     mUnk_3f4.func_ov000_020ab560(&v6, &v7, 0);
 }
 
@@ -213,12 +213,12 @@ s32 UnkStruct_02175574::TryInitOnCreate() {
     }
     mUnk_48a = 1;
     mUnk_489 = v1;
-    mEndBoundsSize.mUnk_04 = 0xf8;
-    mEndBoundsSize.mUnk_08 = 0x8c;
-    mBoundsOffset.mUnk_04 = 0;
-    mBoundsOffset.mUnk_08 = 0x36;
-    mViewBoundsSize.mUnk_04 = 0x10;
-    mViewBoundsSize.mUnk_08 = 0x6c;
+    mEndBoundsSize.mX = 0xf8;
+    mEndBoundsSize.mY = 0x8c;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0x36;
+    mViewBoundsSize.mX = 0x10;
+    mViewBoundsSize.mY = 0x6c;
     u32 v2 = mUnk_08 & 0xf;
     if (v2 > 1) {
         HaltWithRegisters();
@@ -246,7 +246,7 @@ BOOL UnkStruct_02175574::AdvanceNormalState() {
 }
 
 s32 UnkStruct_02175574::DrawObject() {
-    UnkStruct_02039208 v1(mPos);
+    Vector v1(mPos);
     v1.x = v1.x & -0x1000;
     v1.y = v1.y & -0x1000;
     NNS_G3dGeFlushBuffer();

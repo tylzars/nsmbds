@@ -57,9 +57,9 @@ void (UnkStruct_020db204::*data_ov008_020ee7bc[])() = {func_ov008_020db7c4_inlin
 const u16 data_ov008_020e2e54[2] = {0, 0xffff};
 Unk020e98d8 gCursorFilePairs[2] = {{0x61c, 0x61b}, {0x61e, 0x61d}};
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
-void UnkStruct_020dc13c::DrawModelsWithTexPlttBase(MtxFx43 *a, UnkStruct_02039208 *b, UnkStruct_02039208 *c) {
+void UnkStruct_020dc13c::DrawModelsWithTexPlttBase(MtxFx43 *a, Vector *b, Vector *c) {
     u16 tableValue = data_ov008_020e2e54[mUnk_194];
     if (tableValue != 0xffff) {
         NNSG3dResMatData *material = mUnk_004.func_0201980c(0);
@@ -196,7 +196,7 @@ void UnkStruct_020db204::NotifyEndRequested() {}
 s32 UnkStruct_020db204::DrawObject() {
     if ((data_ov008_020ee3d8 & 1) != 0) {
         if (mIsModelShown != 0) {
-            UnkStruct_02039208 v1(0x1000, 0x1000, 0x1000);
+            Vector v1(0x1000, 0x1000, 0x1000);
             func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
             mUnk_1c8.DrawWithMatrixAndScale(&data_0208b6e8, &v1);
             mUnk_1c8.TryGetNodeMatrix(0, &data_0208b6e8);
@@ -222,7 +222,7 @@ s32 UnkStruct_020db204::DrawObject() {
                 mCursorModel.DrawWithMatrixAndScale(&v2, &mScale);
             }
         } else {
-            UnkStruct_02039208 v3(data_ov008_020ee48c.x, data_ov008_020ee48c.y, data_ov008_020ee48c.z);
+            Vector v3(data_ov008_020ee48c.x, data_ov008_020ee48c.y, data_ov008_020ee48c.z);
             mRemainingDistance = ApproachTargetValueByFraction(&mNodePos.x, v3.x, 0x200, 0x10000, 0x4400);
         }
         data_ov008_020ee48c.x = mNodePos.x;

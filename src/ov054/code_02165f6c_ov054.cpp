@@ -12,7 +12,7 @@
 
 extern "C" const u16 data_ov054_0216c39c[4] = {0x1000, 0x800, 0xaaa, 0};
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 static inline u16 func_ov054_021665f0_inline(Unk0217199c *a) {
     return a->mUnk_c78;
@@ -143,7 +143,7 @@ void Unk0217199c::func_ov054_021664a8() {
     } while (v2 < v3);
 }
 
-void Unk0217199c::func_ov054_02166328(UnkStruct_02039208 *b, UnkStruct_02039208 *c) {
+void Unk0217199c::func_ov054_02166328(Vector *b, Vector *c) {
     MIi_CpuClear32(0, &mUnk_8c0, 0x380);
     func_ov054_021665f0(c->x + mUnk_c74);
     Unk0217199cA *v1 = &mUnk_000[0];
@@ -151,7 +151,7 @@ void Unk0217199c::func_ov054_02166328(UnkStruct_02039208 *b, UnkStruct_02039208 
     do {
         BOOL v10 = v1->mUnk_100 == &Unk0217199cA::func_ov054_02166868;
         if (v10 == 0) {
-            UnkStruct_02039208 v2(v1->mUnk_108, b->y, b->z);
+            Vector v2(v1->mUnk_108, b->y, b->z);
             func_ov000_020a04c0(&v2, 0, 1);
             v2.x -= c->x;
             s32 v3 = v2.x >> 13;
@@ -180,13 +180,13 @@ void Unk0217199c::func_ov054_02166328(UnkStruct_02039208 *b, UnkStruct_02039208 
     } while (v1 < v9);
 }
 
-void Unk0217199c::func_ov054_02166264(UnkStruct_02039208 *b, s32 c) {
-    UnkStruct_02039208 v1;
+void Unk0217199c::func_ov054_02166264(Vector *b, s32 c) {
+    Vector v1;
     v1.x = b->x;
     v1.y = b->y;
     v1.z = b->z;
     v1.x &= -0x10000;
-    UnkStruct_02039208 v2 = v1;
+    Vector v2 = v1;
     func_ov000_020a04c0(&v2, 0, 1);
     if (data_02085a98 == 1) {
         v2.x = -0x10000;
@@ -239,7 +239,7 @@ void Unk0217199cB::func_ov054_02166154() {
     mUnk_380.mTexImageParam = *v1;
 }
 
-void Unk0217199cB::func_ov054_02165f6c(UnkStruct_02039208 *b, u32 c, s32 d) {
+void Unk0217199cB::func_ov054_02165f6c(Vector *b, u32 c, s32 d) {
     s32 v1 = b->z;
     s32 v2 = b->y;
     s32 v3 = b->x;

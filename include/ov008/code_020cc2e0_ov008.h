@@ -5,7 +5,7 @@
 class Process;
 
 struct MtxFx44;
-class UnkStruct_02039208;
+class Vector;
 class UnkStruct_020e5830;
 class UnkStruct_020e5888;
 class UnkStruct_020e58f0;
@@ -25,4 +25,4 @@ extern u32 data_ov008_020ee340;
 extern MtxFx44 data_027e00d0;
 extern u16 data_ov000_020caa40[];
 
-void func_ov000_020a3c40(s32 a, UnkStruct_02039208 *b);
+void func_ov000_020a3c40(s32 a, Vector *b);

@@ -10,7 +10,7 @@ class Hanabi;
 
 typedef BOOL (Hanabi::*Unk0213d88cFn)();
 
-class UnkStruct_020a4820;
+class Collider;
 
 class Hanabi : public ReactiveObject {
 public:
@@ -26,8 +26,8 @@ public:
     virtual BOOL AdvanceDefeatedFlightState();
     virtual void ReactToProjectile();
     virtual void ReactToStomp();
-    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     BOOL func_ov026_0213c5e4(ReactiveObject *a);
     BOOL func_ov026_0213ca74();
@@ -46,7 +46,7 @@ public:
     /* 4b4 */ u8 pad_4b4[8];
     /* 4bc */ Unk0213d88cFn mCurrentFunc;
     /* 4c4 */ Unk0213d88cFn mPrevFunc;
-    /* 4cc */ UnkStruct_02039208 mUnk_4cc;
+    /* 4cc */ Vector mUnk_4cc;
     /* 4dc */ u32 mUnk_4dc;
     /* 4e0 */ u32 mUnk_4e0;
     /* 4e4 */ u32 mUnk_4e4;
@@ -65,7 +65,7 @@ static inline BOOL func_ov026_0213c1d4_inline(Unk0213d88cFn *a, Unk0213d88cFn b)
     return *a == b;
 }
 
-void func_ov026_0213c030(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
+void func_ov026_0213c030(Collider *a, Collider *b);
 BOOL LoadHanabiFiles(void);
 Process *func_ov026_0213d72c(void);
 
@@ -73,4 +73,4 @@ extern const s16 data_ov026_0213d780[2];
 extern const s16 data_ov026_0213d784[2];
 extern const Unk0216c014 data_ov026_0213d788;
 extern const Unk0216c014 data_ov026_0213d794;
-extern const Unk020a47a0 data_ov026_0213d7a0;
+extern const ColliderParams data_ov026_0213d7a0;

@@ -239,10 +239,10 @@ s32 UnkStruct_02155d64::TryInitOnCreate() {
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
     mUnk_70 = 0;
     mUnk_71 = 0;
-    mUnk_80[0].mUnk_04 = -0x100000;
-    mUnk_80[0].mUnk_08 = 0;
-    mUnk_80[1].mUnk_04 = 0x100000;
-    mUnk_80[1].mUnk_08 = 0;
+    mUnk_80[0].mX = -0x100000;
+    mUnk_80[0].mY = 0;
+    mUnk_80[1].mX = 0x100000;
+    mUnk_80[1].mY = 0;
     mUnk_9a = 0;
     mUnk_9c.func_020180c0(4);
     if (gLastWinnerSlot == mUnk_9b) {
@@ -298,8 +298,8 @@ void UnkStruct_02155d64::func_ov052_02156768() {
 
 void UnkStruct_02155d64::func_ov052_021566ec() {
     if (mUnk_98 == 0 && mUnk_6c != 0) {
-        BOOL a = ApproachTargetValueByFraction(&mUnk_80[0].mUnk_04, 0, 0x400, 0x30000, 0x800) == 0;
-        mUnk_80[1].mUnk_04 = -mUnk_80[0].mUnk_04;
+        BOOL a = ApproachTargetValueByFraction(&mUnk_80[0].mX, 0, 0x400, 0x30000, 0x800) == 0;
+        mUnk_80[1].mX = -mUnk_80[0].mX;
         if (a) {
             mUnk_70 = 2;
         }
@@ -358,8 +358,8 @@ void UnkStruct_02155d64::func_ov052_0215658c() {
 void UnkStruct_02155d64::func_ov052_02156540() {
     s32 b = 3 - mUnk_98 << 12;
     UnkStruct_020030d8 *a = &mUnk_80[mUnk_71];
-    a->mUnk_04 = b;
-    a->mUnk_08 = b;
+    a->mX = b;
+    a->mY = b;
     mUnk_98--;
     if (mUnk_98 == 0) {
         mUnk_70 = 4;
@@ -370,8 +370,8 @@ void UnkStruct_02155d64::func_ov052_02156540() {
 void UnkStruct_02155d64::func_ov052_021564f8() {
     s32 b = mUnk_98 << 12;
     UnkStruct_020030d8 *a = &mUnk_80[mUnk_71];
-    a->mUnk_04 = b;
-    a->mUnk_08 = b;
+    a->mX = b;
+    a->mY = b;
     mUnk_98--;
     if (mUnk_98 == 0) {
         mUnk_70 = 5;
@@ -466,8 +466,8 @@ void UnkStruct_02155d64::func_ov052_02155fac() {
         d = c;
         e = mUnk_9a;
     }
-    func_0200419c(0, &data_ov052_0215bcf4, 0, d, 0, 0, 0, 0, 0, mUnk_80[0].mUnk_04 >> 12, mUnk_80[0].mUnk_08 >> 12);
-    func_0200419c(1, &data_ov052_0215bd54, 0, e, 0, 0, 0, 0, 0, mUnk_80[1].mUnk_04 >> 12, mUnk_80[1].mUnk_08 >> 12);
+    func_0200419c(0, &data_ov052_0215bcf4, 0, d, 0, 0, 0, 0, 0, mUnk_80[0].mX >> 12, mUnk_80[0].mY >> 12);
+    func_0200419c(1, &data_ov052_0215bd54, 0, e, 0, 0, 0, 0, 0, mUnk_80[1].mX >> 12, mUnk_80[1].mY >> 12);
 }
 
 void UnkStruct_02155d64::func_ov052_02155fa0() {

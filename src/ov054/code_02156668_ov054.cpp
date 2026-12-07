@@ -14,7 +14,7 @@ Unk0204c9a4W data_ov054_0216d3b4 = {{func_ov054_02156d64, 0xce, 0x78}, 0};
 
 extern "C" const u16 data_ov054_0216c0a4[6] = {0x84, 2, 0x10, 0x81, 0x14, 0};
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk0216d3c8Fn data_ov054_02171768 = &UnkStruct_0216d3c8::func_ov054_02156890;
 
@@ -45,7 +45,7 @@ void UnkStruct_0216d3c8::AdvanceCurrentFuncOrDefault() {
 }
 
 void UnkStruct_0216d3c8::func_ov054_021569cc(s32 a, s32 b) {
-    UnkStruct_02039208 v1;
+    Vector v1;
     u16 v6;
     u16 i;
     u16 v3;

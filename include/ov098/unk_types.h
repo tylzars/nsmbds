@@ -57,7 +57,7 @@ struct Unk021894a8B {
 
 class UnkStruct_020cc2e0D {
 public:
-    /* 000 */ UnkStruct_02039208 mUnk_000;
+    /* 000 */ Vector mUnk_000;
     /* 010 */ UnkStruct_020030d8 mUnk_010[62];
     /* 2f8 */ u8 pad_2f8[0x46c - 0x2f8];
     /* 46c */ s32 mUnk_46c;
@@ -93,9 +93,9 @@ public:
     /* 4a0 */ UnkStruct_020cd5c8 mCurve;
     /* 58c */ UnkStruct_02019948 mIHatenaBlockNsbmd;
     /* 61c */ Unk020abcfc mBounds;
-    /* 688 */ UnkStruct_02039208 mBoundsScale;
-    /* 698 */ UnkStruct_02039208 mCurveStartPos;
-    /* 6a8 */ UnkStruct_020391e8 mTilePos;
+    /* 688 */ Vector mBoundsScale;
+    /* 698 */ Vector mCurveStartPos;
+    /* 6a8 */ PlaneVector mTilePos;
     /* 6b4 */ Unk021894a8Fn *mCurrentFuncEntry;
     /* 6b8 */ Unk021894a8B *mContentObject;
     /* 6bc */ s32 mContentObjectId;
@@ -159,9 +159,9 @@ public:
     /* 9c0 */ s32 mContentObjectId;
     /* 9c4 */ Unk020abcfc mBounds;
     /* a30 */ Unk021894a8B *mContentObject;
-    /* a34 */ UnkStruct_02039208 mBoundsScale;
-    /* a44 */ UnkStruct_020391e8 mTilePos;
-    /* a50 */ UnkStruct_020391e8 mStartPos;
+    /* a34 */ Vector mBoundsScale;
+    /* a44 */ PlaneVector mTilePos;
+    /* a50 */ PlaneVector mStartPos;
     /* a5c */ s32 mUnk_a5c;
     /* a60 */ s32 mContentOffsetY;
     /* a64 */ u8 pad_a64[4];
@@ -207,7 +207,7 @@ public:
     virtual void NotifyEndRequested();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    UnkStruct_020391e8 ComputeInnerPointOffset(s32 a);
+    PlaneVector ComputeInnerPointOffset(s32 a);
 
     /* 3f4 */ UnkStruct_0201afec mCurve;
     /* 494 */ UnkStruct_0215fed0 mRopeNsbtx;
@@ -256,7 +256,7 @@ public:
     /* 50b */ u8 pad_50b[1];
 };
 
-extern const Unk020a47a0 gMHoleColliderParams;
+extern const ColliderParams gMHoleColliderParams;
 
 extern Unk021894a8Fn gCurveBrokenFuncEntry;
 extern Unk021894a8Fn gCurveDefaultFuncEntry;
@@ -269,5 +269,5 @@ extern const u16 gStripBreakValues[2];
 extern const u8 gStripTimerValues[4];
 extern const s32 gStripSideOffsets[2];
 extern Unk020ab18cA gCurveBoundsRecord;
-void FlagContact(UnkStruct_020a4820 *ownerCollider, UnkStruct_020a4820 *otherCollider);
+void FlagContact(Collider *ownerCollider, Collider *otherCollider);
 extern Unk020ab18cA gStripBoundsRecord;

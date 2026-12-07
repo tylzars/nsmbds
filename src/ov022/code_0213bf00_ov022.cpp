@@ -6,7 +6,7 @@
 #include "ov000/code_020a0500.h"
 #include "ov000/code_020ac7bc.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk0213c55cFn data_ov022_0213c680 = &UnkStruct_0213c55c::func_ov022_0213c034;
 
@@ -47,7 +47,7 @@ void UnkStruct_0213c55c::func_ov022_0213c2ec() {
         return;
     }
     u32 a = mFacing << 4;
-    UnkStruct_02039208 v1(mPos);
+    Vector v1(mPos);
     v1.x = v1.x + data_ov022_0213c4c8[mFacing];
     v1.y = v1.y + data_ov022_0213c4e8[mFacing];
     CreateObjectByKind(0x94, a | 2, &v1);
@@ -58,7 +58,7 @@ void UnkStruct_0213c55c::func_ov022_0213c248() {
         return;
     }
     u32 a = mFacing | 0x40000000;
-    UnkStruct_02039208 v1(mPos);
+    Vector v1(mPos);
     v1.x = v1.x + data_ov022_0213c4f8[mFacing];
     v1.y = v1.y + data_ov022_0213c4d8[mFacing];
     v1.z = -0x100000;

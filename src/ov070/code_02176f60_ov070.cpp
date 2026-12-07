@@ -19,7 +19,7 @@
 #include "autoload_3/data_0208b6e8.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 static inline BOOL func_ov070_0217707c_inline(ReactiveObject *a) {
     SlotPlayer *p = (SlotPlayer *) a;
@@ -59,12 +59,12 @@ s32 KeronpaBody::TryInitOnCreate() {
     if (func_v13(0x60, data_0208b720) == 0) {
         return FALSE;
     }
-    mEndBoundsSize.mUnk_04 = 0x10;
-    mEndBoundsSize.mUnk_08 = 0x10;
-    mBoundsOffset.mUnk_04 = 0;
-    mBoundsOffset.mUnk_08 = 0;
-    mViewBoundsSize.mUnk_04 = 0x10;
-    mViewBoundsSize.mUnk_08 = 0x10;
+    mEndBoundsSize.mX = 0x10;
+    mEndBoundsSize.mY = 0x10;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0;
+    mViewBoundsSize.mX = 0x10;
+    mViewBoundsSize.mY = 0x10;
     mFlags = 0x230;
     mUnk_2c8 = 0;
     mScale.x = 0x1000;
@@ -119,7 +119,7 @@ void KeronpaBody::func_ov070_02177108(s32 a) {
     mUnk_4aa = data_02080304[v1 * 2];
 }
 
-void KeronpaBody::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
+void KeronpaBody::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     if (func_ov070_0217707c_inline(b)) {
         return;
     }
@@ -143,4 +143,4 @@ void KeronpaBody::ReactToPowerThreeContact() {
 }
 
 Unk0204c9a4W data_ov070_02177740 = {{func_ov070_02177400, 0x6d, 0x7d}, LoadKeronpaBodyFiles};
-const Unk020a47a0 data_ov070_02177460 = {0, 0, 0x4000, 0x4000, 4, 0, 1, 0, 0, func_ov000_02098c78};
+const ColliderParams data_ov070_02177460 = {0, 0, 0x4000, 0x4000, 4, 0, 1, 0, 0, func_ov000_02098c78};

@@ -7,7 +7,7 @@
 #include "ov010/code_020d775c.h"
 #include "main/code_020204d0.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk02125088 data_ov010_02125088 = {CreateCrossWatcher, 0x3f0031, 0};
 

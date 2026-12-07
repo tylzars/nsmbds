@@ -14,7 +14,7 @@
 #include "code_0204430c.h"
 #include "code_01ff9010.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk0204c9a4W data_ov009_020dabb4 = {{func_ov009_020d52a8, 0x131, 0xb}, func_ov009_020d49dc};
 
@@ -216,7 +216,7 @@ void UnkStruct_020d5238::func_ov009_020d4b54() {
 }
 
 void UnkStruct_020d5238::func_ov009_020d4a54(s32 a) {
-    UnkStruct_02039208 v1(data_ov009_020d98c8[a], -0x28000, mPos.z);
+    Vector v1(data_ov009_020d98c8[a], -0x28000, mPos.z);
     mUnk_13c = func_02022890(mUnk_13c, 8, v1, NULL, NULL, NULL, NULL);
     mUnk_140 = func_02022890(mUnk_140, 9, v1, NULL, NULL, NULL, NULL);
     mUnk_144 = func_02022890(mUnk_144, 10, v1, NULL, NULL, NULL, NULL);
@@ -225,7 +225,7 @@ void UnkStruct_020d5238::func_ov009_020d4a54(s32 a) {
 }
 
 void UnkStruct_020d5238::func_ov009_020d49e4() {
-    UnkStruct_02039208 v1(data_ov009_020d98c8[0], -0x28000, mPos.z);
+    Vector v1(data_ov009_020d98c8[0], -0x28000, mPos.z);
     mUnk_150 = func_02022890(mUnk_150, 0, v1, NULL, NULL, NULL, NULL);
 }
 

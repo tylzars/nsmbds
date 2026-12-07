@@ -8,7 +8,7 @@
 #include "ov000/code_020b2408.h"
 #include "ov119/unk_types.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 BOOL UnkStruct_0218e194::AdvanceNormalState() {
     s32 v1 = mSegmentPos[0].x + 0x50000;
@@ -104,7 +104,7 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
             mSegmentColliders[i].AddToColliderList();
         }
         {
-            UnkStruct_02039208 v3 = ComputeVectorDifference(&mSegmentPos[i], &mPos);
+            Vector v3 = ComputeVectorDifference(&mSegmentPos[i], &mPos);
             mSegmentOffset[i].x = v3.x;
             mSegmentOffset[i].y = v3.y;
             mSegmentOffset[i].z = v3.z;
@@ -112,8 +112,8 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
         if (mSegmentOutOfBounds[i] == 0) {
             s32 v15 = mSegmentOffset[i].y;
             s32 v16 = mSegmentOffset[i].x;
-            mUnk_bdc[i].mUnk_58.mUnk_04 = v16;
-            mUnk_bdc[i].mUnk_58.mUnk_08 = v15;
+            mUnk_bdc[i].mUnk_58.mX = v16;
+            mUnk_bdc[i].mUnk_58.mY = v15;
             for (v4 = mUnk_bdc[i].mUnk_10; v4 != 0; v4 = v4->mUnk_0c) {
                 ReactiveObject *v5 = v4->mUnk_04;
                 if (v5 != 0) {
@@ -157,8 +157,8 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
             if (i == 0) {
                 s32 v17 = mSegmentOffset[i].y - 0x2000;
                 s32 v18 = mSegmentOffset[i].x + 0x2e000;
-                mUnk_bdc[29].mUnk_58.mUnk_04 = v18;
-                mUnk_bdc[29].mUnk_58.mUnk_08 = v17;
+                mUnk_bdc[29].mUnk_58.mX = v18;
+                mUnk_bdc[29].mUnk_58.mY = v17;
                 for (v4 = mUnk_bdc[29].mUnk_10; v4 != 0; v4 = v4->mUnk_0c) {
                     ReactiveObject *v5 = v4->mUnk_04;
                     if (v5 != 0) {
@@ -239,5 +239,5 @@ const s32 gWaveAmplitude[4] = {0xe000, 0x26000, 0x3e000, 0};
 const s32 gSegmentSpacing[5] = {0x32000, 0x30000, 0x2e000, 0x2e000, 0x2e000};
 const u32 gSegmentModelFileIds[5] = {0x5e3, 0x5da, 0x5db, 0x5dc, 0x5dd};
 const s32 gSegmentExtent[5] = {0x28000, 0x22000, 0x26000, 0x22000, 0x26000};
-const Unk020a47a0 gSegmentColliderParams = {0, 0x8000, 0x8000, 0x8000, 4,
-                                            0, 0x93,   0,      0,      (Unk020a4820Fn) ApplySegmentShiftToObject};
+const ColliderParams gSegmentColliderParams = {0, 0x8000, 0x8000, 0x8000, 4,
+                                               0, 0x93,   0,      0,      (Unk020a4820Fn) ApplySegmentShiftToObject};

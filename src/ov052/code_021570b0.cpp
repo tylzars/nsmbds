@@ -892,10 +892,10 @@ void UnkStruct_021570b0::func_ov052_02157638() {
 }
 
 void UnkStruct_021570b0::func_ov052_02157604() {
-    s32 a = mUnk_dc[0].mUnk_04.mUnk_04;
-    s32 b = mUnk_dc[1].mUnk_04.mUnk_08;
-    s32 c = mUnk_dc[1].mUnk_04.mUnk_04;
-    s32 d = mUnk_dc[0].mUnk_04.mUnk_08;
+    s32 a = mUnk_dc[0].mUnk_04.mX;
+    s32 b = mUnk_dc[1].mUnk_04.mY;
+    s32 c = mUnk_dc[1].mUnk_04.mX;
+    s32 d = mUnk_dc[0].mUnk_04.mY;
     mUnk_220.mUnk_98 = a >> 12;
     mUnk_220.mUnk_9c = d >> 12;
     mUnk_220.mUnk_a0 = c >> 12;
@@ -969,7 +969,7 @@ void UnkStruct_02157190::AdvancePosition() {
     switch (mUnk_26) {
         case 1:
             mUnk_04.ApproachTarget(&mUnk_10, 0x400, 0x30000, 0x800);
-            if ((mUnk_04.mUnk_04 >> 12) == 0) {
+            if ((mUnk_04.mX >> 12) == 0) {
                 mUnk_26 = 0;
             }
             break;
@@ -978,12 +978,12 @@ void UnkStruct_02157190::AdvancePosition() {
             switch (mUnk_24) {
                 case 1:
                 case 3:
-                    func_ov052_021572b4((mUnk_04.mUnk_04 >> 12) + 1, (mUnk_04.mUnk_08 >> 12) + 1);
+                    func_ov052_021572b4((mUnk_04.mX >> 12) + 1, (mUnk_04.mY >> 12) + 1);
                     break;
                 case 7:
                     mUnk_26 = 0;
                 case 5:
-                    func_ov052_021572b4((mUnk_04.mUnk_04 >> 12) - 1, (mUnk_04.mUnk_08 >> 12) - 1);
+                    func_ov052_021572b4((mUnk_04.mX >> 12) - 1, (mUnk_04.mY >> 12) - 1);
                     break;
             }
             break;
@@ -991,26 +991,25 @@ void UnkStruct_02157190::AdvancePosition() {
 }
 
 void UnkStruct_02157190::DrawAtPosition() {
-    func_0200419c(mUnk_1c, data_ov052_0215befc[mUnk_20], 0, mUnk_25, 0, 0, 0, 0, 0, mUnk_04.mUnk_04 >> 12,
-                  mUnk_04.mUnk_08 >> 12);
+    func_0200419c(mUnk_1c, data_ov052_0215befc[mUnk_20], 0, mUnk_25, 0, 0, 0, 0, 0, mUnk_04.mX >> 12, mUnk_04.mY >> 12);
 }
 
 void UnkStruct_02157190::func_ov052_021572c8(s32 a, s32 b, s32 c, s32 d) {
-    mUnk_04.mUnk_04 = b << 12;
-    mUnk_04.mUnk_08 = c << 12;
+    mUnk_04.mX = b << 12;
+    mUnk_04.mY = c << 12;
     mUnk_1c = a;
     mUnk_20 = d;
     mUnk_25 = 0;
 }
 
 void UnkStruct_02157190::func_ov052_021572b4(s32 a, s32 b) {
-    mUnk_04.mUnk_04 = a << 12;
-    mUnk_04.mUnk_08 = b << 12;
+    mUnk_04.mX = a << 12;
+    mUnk_04.mY = b << 12;
 }
 
 void UnkStruct_02157190::func_ov052_02157298(s32 a, s32 b) {
-    mUnk_10.mUnk_04 = a << 12;
-    mUnk_10.mUnk_08 = b << 12;
+    mUnk_10.mX = a << 12;
+    mUnk_10.mY = b << 12;
     mUnk_26 = 1;
 }
 
@@ -1028,8 +1027,8 @@ void UnkStruct_02159464::AdvancePosition() {
 }
 
 void UnkStruct_02159464::DrawAtPosition() {
-    func_0200419c(mUnk_1c, data_ov052_0215befc[mUnk_20], 0x30, mUnk_25, 0, 0, 0, 0, 0, mUnk_04.mUnk_04 >> 12,
-                  mUnk_04.mUnk_08 >> 12);
+    func_0200419c(mUnk_1c, data_ov052_0215befc[mUnk_20], 0x30, mUnk_25, 0, 0, 0, 0, 0, mUnk_04.mX >> 12,
+                  mUnk_04.mY >> 12);
 }
 
 void UnkStruct_02159464::func_ov052_021571dc(s32 a, s32 b, UnkStruct_021570b0 *c) {

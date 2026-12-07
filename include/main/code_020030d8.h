@@ -3,10 +3,9 @@
 #include "types.h"
 #include "autoload_2/code_0204d23c.h"
 
-class UnkStruct_020391e8 {
+class PlaneVector {
 public:
-    UnkStruct_020391e8 *WriteCurvePoints(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d, s32 e,
-                                         s32 f);
+    PlaneVector *WriteCurvePoints(PlaneVector *b, PlaneVector *c, PlaneVector *d, s32 e, s32 f);
     void DrawAtTileCenter();
     void StartTokenToAmount(s16 b, s32 c, s32 d);
     void StartTokensToTallyWithSound(s16 b, s16 c, s32 d);
@@ -16,33 +15,33 @@ public:
     void StartContactCounterAddToken(s16 b);
     void StartCounterAddToken(s16 b, s16 c);
     void StartFallOutMarker(s16 b);
-    s32 ApproachTarget(UnkStruct_020391e8 *b, s32 c, s32 d, s32 e);
+    s32 ApproachTarget(PlaneVector *b, s32 c, s32 d, s32 e);
     void Rotate(s16 b);
     BOOL TryNormalize();
-    UnkStruct_020391e8 Normalize();
+    PlaneVector Normalize();
     s32 ComputeCrossProduct(s32 *b);
     s64 ComputeLengthSquared();
     s32 ComputeDistanceTo(s32 *b);
     s32 ComputeLength();
     BOOL IsNotEqualTo(s32 *b);
     BOOL IsEqualTo(s32 *b);
-    UnkStruct_020391e8 ComputeDivided(s32 b);
+    PlaneVector ComputeDivided(s32 b);
     void MultiplyInPlace(s32 b);
-    UnkStruct_020391e8 ComputeMultiplied(s32 b);
-    UnkStruct_020391e8 ComputeSum(s32 *b);
-    UnkStruct_020391e8() {}
-    UnkStruct_020391e8(s32 a, s32 b) {
-        mUnk_04 = a;
-        mUnk_08 = b;
+    PlaneVector ComputeMultiplied(s32 b);
+    PlaneVector ComputeSum(s32 *b);
+    PlaneVector() {}
+    PlaneVector(s32 a, s32 b) {
+        mX = a;
+        mY = b;
     }
-    virtual ~UnkStruct_020391e8() {}
+    virtual ~PlaneVector() {}
     void func_ov000_020a8de8_inline(s32 a, s32 b) {
-        mUnk_04 = a;
-        mUnk_08 = b;
+        mX = a;
+        mY = b;
     }
 
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 04 */ s32 mX;
+    /* 08 */ s32 mY;
 };
 
-typedef UnkStruct_020391e8 UnkStruct_020030d8;
+typedef PlaneVector UnkStruct_020030d8;

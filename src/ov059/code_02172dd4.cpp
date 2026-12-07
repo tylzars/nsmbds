@@ -15,7 +15,7 @@
 #include "code_01ff9010.h"
 #include "ov010/code_02108bec.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 static inline void func_ov059_021732fc_inline(ObjCork *a) {
     a->SetCurrentFunc(&ObjCork::func_ov059_0217441c, 0);
@@ -68,7 +68,7 @@ BOOL UnkStruct_0217472c::func_ov059_02173568() {
             s8 v4 = v1->mOwnerSlot;
             if ((u32) v4 < 2) {
                 v5 = v3->mPos.x;
-                UnkStruct_02039208 v2;
+                Vector v2;
                 func_ov000_020aaf30(&v3->mUnk_1d0, &v2);
                 s32 v6 = mPos.x;
                 if (v5 + v2.x > v6 - 0x10000 && v5 + v2.y < v6 + 0x10000) {
@@ -134,7 +134,7 @@ BOOL UnkStruct_0217472c::func_ov059_021732fc(s32 a) {
         mUnk_4a4 = 0;
         func_ov059_021732fc_inline(mUnk_4a0);
         mUnk_4a0 = 0;
-        UnkStruct_02039208 v2(mPos.x, mPos.y + mUnk_42c.mUnk_3c.mUnk_08, mPos.z + 0x1000);
+        Vector v2(mPos.x, mPos.y + mUnk_42c.mUnk_3c.mY, mPos.z + 0x1000);
         s16 v3[3];
         v3[0] = data_02080304[0x801];
         v3[1] = data_02080304[0x800];
@@ -158,7 +158,7 @@ BOOL UnkStruct_0217472c::func_ov059_02173238(s32 a) {
     } else if (v1 != -1) {
         if (func_ov059_02173568() != 0) {
             ReactiveObject *v2 = mUnk_4a8;
-            UnkStruct_02039208 v3 = mPos;
+            Vector v3 = mPos;
             v3.y += 0x30000;
             v3.z = -0x80000;
             ((SlotPlayer *) v2)->StartApproachTargetPosBelow(&v3);
@@ -178,7 +178,7 @@ s32 UnkStruct_0217472c::TryInitOnCreate() {
     mPendingReactions = 1;
     mPos.z = 0;
     {
-        UnkStruct_02039208 v1 = mPos;
+        Vector v1 = mPos;
         v1.x += 0x1000;
         v1.y += 0x30000;
         v1.z -= 0x10000;
@@ -195,7 +195,7 @@ s32 UnkStruct_0217472c::TryInitOnCreate() {
         } else {
             v4 += 0x30000;
         }
-        UnkStruct_02039208 v2 = mPos;
+        Vector v2 = mPos;
         v2.x += v4;
         v2.y += (s32) ((v3 & 0x1f000) >> 12) << 27 >> 11;
         mUnk_4a4 = (ObjBellows *) CreateWithStartValues(0xcb, 0, &v2, 0, 0, 0);
@@ -221,13 +221,13 @@ BOOL UnkStruct_0217472c::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     s32 v1 = mUnk_3f4.func_ov059_0217277c(mUnk_4b0);
     {
-        UnkStruct_020391e8 *v6 = &mUnk_42c.mUnk_3c;
-        UnkStruct_020391e8 v2 = *v6;
-        UnkStruct_020391e8 *v7 = &mUnk_42c.mUnk_48;
-        UnkStruct_020391e8 v3 = *v7;
-        v2.mUnk_08 = v1 + 0x10000;
-        UnkStruct_020391e8 v4 = v2;
-        UnkStruct_020391e8 v5 = v3;
+        PlaneVector *v6 = &mUnk_42c.mUnk_3c;
+        PlaneVector v2 = *v6;
+        PlaneVector *v7 = &mUnk_42c.mUnk_48;
+        PlaneVector v3 = *v7;
+        v2.mY = v1 + 0x10000;
+        PlaneVector v4 = v2;
+        PlaneVector v5 = v3;
         mUnk_42c.func_ov000_020ab560(&v4, &v5, 0);
     }
     mUnk_42c.RefreshBounds();

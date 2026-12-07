@@ -5,7 +5,7 @@
 #include "ov012/code_02130e10.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
@@ -72,7 +72,7 @@ s32 Yajirusi::TryInitOnCreate() {
     }
     u32 f = mUnk_08;
     mUnk_4a4 = (f >> 16) & 0xf;
-    mRotation.mUnk_08 = data_ov012_02131f38[(f >> 4) & 0xf];
+    mRotation.mAngleZ = data_ov012_02131f38[(f >> 4) & 0xf];
     if (mUnk_4a4 == 0) {
         mPos.x += data_ov012_02131f2c[(f >> 12) & 0xf];
         mPos.y += data_ov012_02131f48[(f >> 8) & 0xf];
@@ -85,18 +85,18 @@ s32 Yajirusi::TryInitOnCreate() {
         mScale.x = 0x900;
         mScale.y = 0x900;
         mScale.z = 0x900;
-        mUnk_484.mUnk_04 = 0;
-        mUnk_484.mUnk_08 = 0xc000;
-        mUnk_490.mUnk_04 = 0;
-        mUnk_490.mUnk_08 = 0;
+        mUnk_484.mX = 0;
+        mUnk_484.mY = 0xc000;
+        mUnk_490.mX = 0;
+        mUnk_490.mY = 0;
     } else {
         mScale.x = 0x1200;
         mScale.y = 0x1200;
         mScale.z = 0x1200;
-        mUnk_484.mUnk_04 = 0;
-        mUnk_484.mUnk_08 = 0x18000;
-        mUnk_490.mUnk_04 = 0;
-        mUnk_490.mUnk_08 = 0;
+        mUnk_484.mX = 0;
+        mUnk_484.mY = 0x18000;
+        mUnk_490.mX = 0;
+        mUnk_490.mY = 0;
     }
     mUnk_49d = 0xff;
     mUnk_49c = 0;
@@ -111,16 +111,16 @@ BOOL Yajirusi::AdvanceNormalState() {
 }
 
 s32 Yajirusi::DrawObject() {
-    UnkStruct_02039208 a(mPos);
-    UnkStruct_020391f8 b(mRotation);
+    Vector a(mPos);
+    Rotation b(mRotation);
     RefreshDrawScale();
     func_ov000_020a04c0(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-    func_02044888(&data_0208b6e8, b.mUnk_06);
-    func_020448b4(&data_0208b6e8, b.mUnk_04);
-    ConcatTranslationMatrix(&data_0208b6e8, 0, mUnk_484.mUnk_08, 0);
-    func_0204485c(&data_0208b6e8, b.mUnk_08);
-    ConcatTranslationMatrix(&data_0208b6e8, 0, -mUnk_484.mUnk_08, 0);
+    func_02044888(&data_0208b6e8, b.mAngleY);
+    func_020448b4(&data_0208b6e8, b.mAngleX);
+    ConcatTranslationMatrix(&data_0208b6e8, 0, mUnk_484.mY, 0);
+    func_0204485c(&data_0208b6e8, b.mAngleZ);
+    ConcatTranslationMatrix(&data_0208b6e8, 0, -mUnk_484.mY, 0);
     mUnk_3f4.mUnk_60 = data_0208b6e8;
     mUnk_3f4.DrawWithScale(&mDrawScale);
     return 1;

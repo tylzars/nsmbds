@@ -76,28 +76,28 @@ public:
     void ReactToPowerThreeContact();
     void func_v47();
     void ReactToStomp();
-    void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     void DamageOrKnockBackPlayer(SlotPlayer *b);
-    void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
+    void ResolveEnemyContact(Collider *a, ReactiveObject *b);
     BOOL StartHurtOrDefeat(s32 a);
 
 // mGroundModel: jimen is Japanese for ground, from the name of its model file.
     /* 4bc */ UnkStruct_02019948 mGroundModel;
     /* 54c */ UnkStruct_02018f28 mSandWormNsbva;
     /* 564 */ u8 pad_564[8];
-    /* 56c */ UnkStruct_020a4820 mFirstPartCollider;
-    /* 61c */ UnkStruct_020a4820 mSecondPartCollider;
-    /* 6cc */ UnkStruct_020a4820 mThirdPartCollider;
-    /* 77c */ UnkStruct_020a4820 mFourthPartCollider;
+    /* 56c */ Collider mFirstPartCollider;
+    /* 61c */ Collider mSecondPartCollider;
+    /* 6cc */ Collider mThirdPartCollider;
+    /* 77c */ Collider mFourthPartCollider;
     /* 82c */ Unk02133a9cA mColliderBounds[6];
-    /* 88c */ UnkStruct_02039208 mHomePos;
-    /* 89c */ UnkStruct_02039208 mGroundModelPos;
-    /* 8ac */ UnkStruct_02039208 mFirstPartPos;
-    /* 8bc */ UnkStruct_02039208 mSecondPartPos;
-    /* 8cc */ UnkStruct_02039208 mThirdPartPos;
-    /* 8dc */ UnkStruct_02039208 mFourthPartPos;
-    /* 8ec */ UnkStruct_02039208 mAimNodePos;
-    /* 8fc */ UnkStruct_02039208 mShotNodePos;
+    /* 88c */ Vector mHomePos;
+    /* 89c */ Vector mGroundModelPos;
+    /* 8ac */ Vector mFirstPartPos;
+    /* 8bc */ Vector mSecondPartPos;
+    /* 8cc */ Vector mThirdPartPos;
+    /* 8dc */ Vector mFourthPartPos;
+    /* 8ec */ Vector mAimNodePos;
+    /* 8fc */ Vector mShotNodePos;
     /* 90c */ Unk02133a9cFn *mCurrentFuncEntry;
     /* 910 */ s32 mLastShotFrame;
     /* 914 */ s32 mRiseLimitPosY;
@@ -157,9 +157,9 @@ public:
 void WriteNodeRotationYOrX(NNSG3dRS *a);
 void ClearShakesWrapper();
 void StartShakeOnMatchingSlots(s32 a, u8 b);
-void AddModelProjectileWithRotation(s32 a, UnkStruct_02039208 *b, s32 c, s32 d, UnkStruct_02039208 *e, s32 f);
+void AddModelProjectileWithRotation(s32 a, Vector *b, s32 c, s32 d, Vector *e, s32 f);
 
-extern const Unk020a47a0 data_ov016_0213378c;
+extern const ColliderParams data_ov016_0213378c;
 extern Unk02133a9cFn data_ov016_02133be0;
 extern Unk02133a9cFn data_ov016_02133be8;
 extern Unk02133a9cFn data_ov016_02133bf0;

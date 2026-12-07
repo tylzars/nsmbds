@@ -6,7 +6,7 @@
 #include "main/code_0201a834.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
@@ -176,7 +176,7 @@ BOOL UnkStruct_021487fc::func_ov048_021470b4() {
             mUnk_59c = -v3;
         }
         mUnk_5a1 = func_ov048_021473b0();
-        mRotation.mUnk_08 = mUnk_59c;
+        mRotation.mAngleZ = mUnk_59c;
         func_ov048_02147174();
         func_ov048_021472f8();
     }
@@ -216,14 +216,14 @@ BOOL UnkStruct_021487fc::AdvanceNormalState() {
 
 s32 UnkStruct_021487fc::DrawObject() {
     {
-        UnkStruct_02039208 v1(mPos);
+        Vector v1(mPos);
         v1.z = v1.z + 0x1000;
         func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-        func_0204485c(&data_0208b6e8, mRotation.mUnk_08);
+        func_0204485c(&data_0208b6e8, mRotation.mAngleZ);
         mUnk_3fc[1].mUnk_60 = data_0208b6e8;
         mUnk_3fc[1].DrawWithScale(&mScale);
     }
-    UnkStruct_02039208 v2(mPos);
+    Vector v2(mPos);
     v2.y = v2.y - 0x4000;
     func_02044814(&data_0208b6e8, v2.x, v2.y, v2.z);
     mUnk_3fc[0].mUnk_60 = data_0208b6e8;

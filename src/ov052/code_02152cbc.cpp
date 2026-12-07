@@ -30,7 +30,7 @@
 #include "registers.h"
 #include "code_02063894.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 static inline BOOL func_ov052_02152cbc_inline(s32 a) {
     return a != 0;
@@ -56,7 +56,7 @@ void CourseScene::InitUpperFileIdSetup() {
     u8 slotEntryIds[2];
     slotEntryIds[1] = ((u8 *) &params)[1];
     slotEntryIds[0] = slotEntryIds[1];
-    UnkStruct_02039208 v5;
+    Vector v5;
     data_02085a80 = 0;
     s32 v8;
     s32 v22;
@@ -190,7 +190,7 @@ void CourseScene::InitUpperFileIdSetup() {
     if ((u8) (data_0208b168[0]->mUnk_02 & 2) != 0) {
         v18 = 1;
     }
-    UnkStruct_020391f8 *v20 = NULL;
+    Rotation *v20 = NULL;
     SlotPlayer *v21 = NULL;
     for (v22 = 0; v22 < 2; v22++) {
         v21->SetSlotObject(v22);

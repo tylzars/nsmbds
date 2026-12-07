@@ -15,7 +15,7 @@
 
 extern "C" const Unk0216c014 data_ov010_02121628 = {0x10080000, 0, 0x11000};
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk021245a8 data_ov010_021245a8 = {func_ov010_020d5830, 0x11500f1, 0};
 

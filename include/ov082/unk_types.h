@@ -50,7 +50,7 @@ public:
     /* 4da */ u8 pad_4da[2];
 };
 
-class UnkStruct_020a4820;
+class Collider;
 
 class UnkStruct_0217babc : public ReactiveObject {
 public:
@@ -65,7 +65,7 @@ public:
     virtual BOOL IsOutsideView();
     virtual void AdvanceVisualsAfterMove();
     virtual void ReactToStomp();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     BOOL func_ov082_0217a6ac();
     BOOL func_ov082_0217ada8(ReactiveObject *a);
     BOOL func_ov082_0217b100();
@@ -80,12 +80,12 @@ public:
     /* 49c */ UnkStruct_02019948 mUnk_49c;
     /* 52c */ Unk0217babcFn mCurrentFunc;
     /* 534 */ Unk0217babcFn mPrevFunc;
-    /* 53c */ UnkStruct_02039208 mUnk_53c;
-    /* 54c */ UnkStruct_02039208 mUnk_54c;
-    /* 55c */ UnkStruct_02039208 mUnk_55c;
-    /* 56c */ UnkStruct_02039208 mUnk_56c;
-    /* 57c */ UnkStruct_02039208 mUnk_57c;
-    /* 58c */ UnkStruct_020391e8 mUnk_58c;
+    /* 53c */ Vector mUnk_53c;
+    /* 54c */ Vector mUnk_54c;
+    /* 55c */ Vector mUnk_55c;
+    /* 56c */ Vector mUnk_56c;
+    /* 57c */ Vector mUnk_57c;
+    /* 58c */ PlaneVector mUnk_58c;
     /* 598 */ s16 mUnk_598;
     /* 59a */ u8 mUnk_59a;
     /* 59b */ u8 mUnk_59b;
@@ -96,7 +96,7 @@ public:
 extern const Unk020abcfcB data_ov082_0217b858;
 extern const Unk020abcfcB data_ov082_0217b868;
 extern const Unk020abcfcB data_ov082_0217b878;
-extern const Unk020a47a0 data_ov082_0217b888;
+extern const ColliderParams data_ov082_0217b888;
 extern const s16 data_ov082_0217b8a4[2];
 extern const s32 data_ov082_0217b8a8[2];
 extern const s32 data_ov082_0217b8b0[2];
@@ -105,6 +105,6 @@ extern const Vec3 data_ov082_0217b8c0;
 extern const Unk0216c014 data_ov082_0217b8cc;
 extern const Unk0216c014 data_ov082_0217b8d8;
 extern const Unk0216c014 data_ov082_0217b8e4;
-extern const Unk020a47a0 data_ov082_0217b8f0;
+extern const ColliderParams data_ov082_0217b8f0;
 
-BOOL func_ov082_02179f7c(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
+BOOL func_ov082_02179f7c(Collider *a, Collider *b);

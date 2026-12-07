@@ -20,7 +20,7 @@ struct Unk021734f4B {
 
 class CloudSurfaceDrawer {
 public:
-    void DrawSurface(UnkStruct_02039208 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
+    void DrawSurface(Vector *a, PlaneVector *b, PlaneVector *c, PlaneVector *d);
     void InitTextureParams();
     BOOL TryLocateIKumoTexture();
 
@@ -29,7 +29,7 @@ public:
     /* 0c */ u32 mLeftCapParams;
     /* 10 */ u32 mRightCapParams;
     /* 14 */ u32 mTexPlttBase;
-    /* 18 */ Unk0200ace4 mViewBounds;
+    /* 18 */ BoundsRect mViewBounds;
 };
 
 // CloudPlatform: kumo is Japanese for a cloud, from the name of its texture file.

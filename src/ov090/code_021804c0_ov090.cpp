@@ -29,7 +29,7 @@
 #include "ov090/unk_types.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
 Unk0204c9a4W data_ov090_02184ed8 = {{func_ov090_02180f24, 0xbe, 0xec}, func_ov090_02180f0c};
@@ -48,7 +48,7 @@ s32 UnkStruct_02184eec::TryCreateModelsOrLocateTex() {
 }
 
 void UnkStruct_02184eec::func_ov090_02180bf4(u16 a) {
-    UnkStruct_020391e8 *v11 = &mUnk_6d4;
+    PlaneVector *v11 = &mUnk_6d4;
     s16 v2 = a;
     UnkStruct_020030e8 *v1 = mUnk_3f4;
     v1[0].mAngle = v2;
@@ -77,17 +77,17 @@ void UnkStruct_02184eec::func_ov090_02180bf4(u16 a) {
     s32 v5 = data_02080304[v4];
     s32 v7 = mUnk_6e0;
     s32 v8 = 0x3e000;
-    UnkStruct_020391e8 v12;
-    v12.mUnk_04 = MUL_FIXED12_ROUNDED(v7, v6);
+    PlaneVector v12;
+    v12.mX = MUL_FIXED12_ROUNDED(v7, v6);
     s32 v14 = MUL_FIXED12_ROUNDED(v5, v8);
-    v12.mUnk_04 -= v14;
-    v12.mUnk_08 = MUL_FIXED12_ROUNDED(v7, v5);
+    v12.mX -= v14;
+    v12.mY = MUL_FIXED12_ROUNDED(v7, v5);
     s32 v15 = MUL_FIXED12_ROUNDED(v6, v8);
-    v12.mUnk_08 += v15;
-    v12.mUnk_04 += v11->mUnk_04;
-    v12.mUnk_08 += v11->mUnk_08;
-    v1[1].mUnk_58.mUnk_04 = v12.mUnk_04;
-    v1[1].mUnk_58.mUnk_08 = v12.mUnk_08;
+    v12.mY += v15;
+    v12.mX += v11->mX;
+    v12.mY += v11->mY;
+    v1[1].mUnk_58.mX = v12.mX;
+    v1[1].mUnk_58.mY = v12.mY;
     s16 v9;
     if (v2 < -0x1800) {
         v9 = v2;
@@ -106,15 +106,15 @@ void UnkStruct_02184eec::func_ov090_02180bf4(u16 a) {
             v1[1].mUnk_55 = 0;
         }
     }
-    UnkStruct_020391e8 v13;
-    v13.mUnk_04 = MUL_FIXED12_ROUNDED(-v7, v6);
-    v13.mUnk_04 -= v14;
-    v13.mUnk_08 = MUL_FIXED12_ROUNDED(-v7, v5);
-    v13.mUnk_08 += v15;
-    v13.mUnk_04 += v11->mUnk_04;
-    v13.mUnk_08 += v11->mUnk_08;
-    v1[2].mUnk_58.mUnk_04 = v13.mUnk_04;
-    v1[2].mUnk_58.mUnk_08 = v13.mUnk_08;
+    PlaneVector v13;
+    v13.mX = MUL_FIXED12_ROUNDED(-v7, v6);
+    v13.mX -= v14;
+    v13.mY = MUL_FIXED12_ROUNDED(-v7, v5);
+    v13.mY += v15;
+    v13.mX += v11->mX;
+    v13.mY += v11->mY;
+    v1[2].mUnk_58.mX = v13.mX;
+    v1[2].mUnk_58.mY = v13.mY;
     s16 v10 = v2;
     if (v2 <= 0x1800) {
         v10 = a + 0x12e4;
@@ -208,8 +208,8 @@ s32 UnkStruct_02184eec::TryInitOnCreate() {
     v3[2].mUnk_4e = 0x80;
     v3[2].mUnk_50 = 1;
     v3[2].mUnk_4e = v3[2].mUnk_4e | 0x400;
-    mUnk_6d4.mUnk_04 = 0;
-    mUnk_6d4.mUnk_08 = 0x32000;
+    mUnk_6d4.mX = 0;
+    mUnk_6d4.mY = 0x32000;
     func_ov090_02180bf4(0);
     mUnk_3f4[0].AddToList();
     v3[1].AddToList();

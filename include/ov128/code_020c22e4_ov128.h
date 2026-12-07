@@ -13,7 +13,7 @@ class UnkStruct_020c2740 {
 public:
     UnkStruct_020c2740();
     ~UnkStruct_020c2740();
-    void RefreshGridOffsets(UnkStruct_02039208 *a, UnkStruct_02039208 *b);
+    void RefreshGridOffsets(Vector *a, Vector *b);
     void RefreshGridNormals();
     void DrawVertexGrid();
     void AdvanceHandlerFunc();
@@ -27,12 +27,12 @@ public:
     void SetupFromPoints(s16 *b, s16 *c);
 
     /* 00 */ Unk020c2740Fn mHandlerFunc;
-    /* 08 */ UnkStruct_02039208 mCenter;
-    /* 18 */ UnkStruct_02039208 mCrossDirection;
-    /* 28 */ UnkStruct_02039208 mDirection;
-    /* 38 */ UnkStruct_02039208 mScale;
-    /* 48 */ UnkStruct_02039208 mUnk_48;
-    /* 58 */ UnkStruct_02039208 mUnk_58;
+    /* 08 */ Vector mCenter;
+    /* 18 */ Vector mCrossDirection;
+    /* 28 */ Vector mDirection;
+    /* 38 */ Vector mScale;
+    /* 48 */ Vector mUnk_48;
+    /* 58 */ Vector mUnk_58;
     /* 68 */ Unk02044280 mFirstPoint;
     /* 6c */ Unk02044280 mSecondPoint;
     /* 70 */ s32 mHalfLength;

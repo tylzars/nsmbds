@@ -22,7 +22,7 @@ static inline BOOL IsEqual(u16 value, s32 expected) {
     return value == expected;
 }
 
-static inline void AddVector(UnkStruct_02039208 *target, Vec3 *delta) {
+static inline void AddVector(Vector *target, Vec3 *delta) {
     VEC_Add(target, delta, target);
 }
 
@@ -41,7 +41,7 @@ static inline u8 GetTouchRowByIndex(u8 touchIndex) {
     return data_0208b4c8[touchIndex].mY;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 u8 gIsIndicatorShown;
 u16 gIndicatorAngle;
@@ -228,9 +228,9 @@ void Character::AdvanceRisingMove() {
         return;
     }
     if (mVelocity.x > 0) {
-        func_02043604(&mRotation.mUnk_06, 0x2800, 2, 0x1000);
+        func_02043604(&mRotation.mAngleY, 0x2800, 2, 0x1000);
     } else {
-        func_02043604(&mRotation.mUnk_06, -0x2800, 2, 0x1000);
+        func_02043604(&mRotation.mAngleY, -0x2800, 2, 0x1000);
     }
 }
 
@@ -316,7 +316,7 @@ void Character::AdvanceFallingMove() {
         if (func_ov127_020a3f0c_inline(horizontalOffset) < 24 && GetAbsoluteValue(adjustedRow - c) < 38 &&
             screenRow < 188) {
             HideIndicator();
-            UnkStruct_02039208 penPos(b - 128 << 12, -c << 12, 0);
+            Vector penPos(b - 128 << 12, -c << 12, 0);
             mVelocity.y = gLaunchVelocityY;
             mVelocity.x = gLaunchVelocityXPerPixel * horizontalOffset;
             if (mAnimationIndex != 0) {
@@ -327,15 +327,15 @@ void Character::AdvanceFallingMove() {
             mModelAndAnimation.StartAnm(*gAnimationTable[mAnimationIndex], 0, 0x40000000, 0x800, 0);
             mModelAndAnimation.mUnk_90.mUnk_04 = 0;
             {
-                UnkStruct_02039208 b(mPos.x, mPos.y, mPos.z);
+                Vector b(mPos.x, mPos.y, mPos.z);
                 CreateEmitterAt(0, &b);
             }
             {
-                UnkStruct_02039208 c(penPos.x, penPos.y, penPos.z);
+                Vector c(penPos.x, penPos.y, penPos.z);
                 CreateEmitterAt(1, &c);
             }
             {
-                UnkStruct_02039208 d(penPos.x, penPos.y, penPos.z);
+                Vector d(penPos.x, penPos.y, penPos.z);
                 CreateEmitterAt(2, &d);
             }
             func_ov128_020bb608(0, mAnimationIndex, mPos.x);
@@ -365,14 +365,14 @@ void Character::AdvanceFallingMove() {
         }
     }
     if (mVelocity.x > 0) {
-        func_02043604(&mRotation.mUnk_06, 0x2800, 2, 0x1000);
+        func_02043604(&mRotation.mAngleY, 0x2800, 2, 0x1000);
     } else {
-        func_02043604(&mRotation.mUnk_06, -0x2800, 2, 0x1000);
+        func_02043604(&mRotation.mAngleY, -0x2800, 2, 0x1000);
     }
 }
 
 void Character::StartHurtWithPush() {
-    UnkStruct_02039208 offsetFromContact = ComputeVectorDifference(&mPos, &mContactPos);
+    Vector offsetFromContact = ComputeVectorDifference(&mPos, &mContactPos);
     if (offsetFromContact.TryNormalize() != 0) {
         mVelocity.x = offsetFromContact.x;
         mVelocity.y = offsetFromContact.y;
@@ -493,15 +493,15 @@ void Character::DrawModelAndIndicator() {
 
 void Character::RefreshModelMatrix() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    func_02044888(&data_0208b6e8, mRotation.mUnk_06);
+    func_02044888(&data_0208b6e8, mRotation.mAngleY);
     mModelAndAnimation.mUnk_60 = data_0208b6e8;
 }
 
-UnkStruct_02039208 *Character::GetPosition() {
+Vector *Character::GetPosition() {
     return &mPos;
 }
 
-UnkStruct_02039208 *Character::GetVelocity() {
+Vector *Character::GetVelocity() {
     return &mVelocity;
 }
 

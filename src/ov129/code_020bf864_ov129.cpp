@@ -92,16 +92,16 @@ void UnkStruct_020bba38::func_ov129_020bf8f0() {
 }
 
 void UnkStruct_020bf8a4::StartFromRecord(Unk020bbb7cA *a) {
-    UnkStruct_020391e8 v1;
-    v1.mUnk_04 = a->mUnk_00.mUnk_04;
-    v1.mUnk_08 = a->mUnk_00.mUnk_08;
+    PlaneVector v1;
+    v1.mX = a->mUnk_00.mX;
+    v1.mY = a->mUnk_00.mY;
     StartAtPosWithIndex(&v1, a->mUnk_0c);
 }
 
-void UnkStruct_020bba38::StartFirstFreeSlotAtPos(UnkStruct_020391e8 *position, s16 b) {
+void UnkStruct_020bba38::StartFirstFreeSlotAtPos(PlaneVector *position, s16 b) {
     Unk020bbb7cA v1;
-    v1.mUnk_00.mUnk_04 = position->mUnk_04;
-    v1.mUnk_00.mUnk_08 = position->mUnk_08;
+    v1.mUnk_00.mX = position->mX;
+    v1.mUnk_00.mY = position->mY;
     v1.mUnk_0c = b;
     StartFirstFreeSlot(&v1);
 }

@@ -24,18 +24,18 @@ extern "C" u8 (*data_ov000_020c6c20[3])(s32 a, s32 b) = {
     (u8(*)(s32, s32)) IsLessWrapped,
 };
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
-static inline void func_ov000_020a0edc_inline(UnkStruct_02039208 *a, UnkStruct_02039208 *b) {
+static inline void func_ov000_020a0edc_inline(Vector *a, Vector *b) {
     a->x = b->x;
     a->y = b->y;
     a->z = b->z;
 }
 
-static inline void func_ov000_020a0edc_inline2(UnkStruct_020391f8 *a, UnkStruct_020391f8 *b) {
-    a->mUnk_04 = b->mUnk_04;
-    a->mUnk_06 = b->mUnk_06;
-    a->mUnk_08 = b->mUnk_08;
+static inline void func_ov000_020a0edc_inline2(Rotation *a, Rotation *b) {
+    a->mAngleX = b->mAngleX;
+    a->mAngleY = b->mAngleY;
+    a->mAngleZ = b->mAngleZ;
 }
 
 BOOL ReactiveObject::IsAnySlotObjectInSameRect() {
@@ -116,7 +116,7 @@ s32 UnkStruct_020a0edc::TryPassExecuteGate() {
         return 0;
     }
     {
-        UnkStruct_02039208 v = ComputeVectorDifference(&mPos, &mPrevPos);
+        Vector v = ComputeVectorDifference(&mPos, &mPrevPos);
         mMoveDelta.x = v.x;
         mMoveDelta.y = v.y;
         mMoveDelta.z = v.z;
@@ -156,15 +156,14 @@ s32 CountByRegisteredId(void *a, s32 registeredId) {
     return count;
 }
 
-void SetInitialValueInputs(UnkStruct_02039208 *position, UnkStruct_020391f8 *rotation, s32 *scale, s8 *ownerSlot) {
+void SetInitialValueInputs(Vector *position, Rotation *rotation, s32 *scale, s8 *ownerSlot) {
     gStartPosition = position;
     data_ov000_020ca860 = rotation;
     data_ov000_020ca868 = scale;
     data_ov000_020ca864 = ownerSlot;
 }
 
-Process *CreateWithStartValues(u16 kind, u32 param, UnkStruct_02039208 *position, UnkStruct_020391f8 *rotation,
-                               s32 *scale, s8 *ownerSlot) {
+Process *CreateWithStartValues(u16 kind, u32 param, Vector *position, Rotation *rotation, s32 *scale, s8 *ownerSlot) {
     SetInitialValueInputs(position, rotation, scale, ownerSlot);
     return func_02013188(kind, FindNextObjectOfKind(data_0203bd34, 0), param, 2);
 }
@@ -173,8 +172,8 @@ void UnkStruct_020a0edc::SetOwnerSlot(s32 ownerSlot) {
     mOwnerSlot = ownerSlot;
 }
 
-UnkStruct_02039208 UnkStruct_020a0edc::ComputeClampedMovement(UnkStruct_02039208 *velocityPtr) {
-    UnkStruct_02039208 movement;
+Vector UnkStruct_020a0edc::ComputeClampedMovement(Vector *velocityPtr) {
+    Vector movement;
 
     movement.x = velocityPtr->x + mExtraVelocity.x;
     if (movement.x < 0) {
@@ -196,17 +195,17 @@ UnkStruct_02039208 UnkStruct_020a0edc::ComputeClampedMovement(UnkStruct_02039208
     return movement;
 }
 
-void UnkStruct_020a0edc::AddPosVector(UnkStruct_02039208 *step) {
+void UnkStruct_020a0edc::AddPosVector(Vector *step) {
     mPos.func_ov000_020a0aac_inline(*step);
 }
 
 void UnkStruct_020a0edc::AdvancePosByVelocity() {
-    UnkStruct_02039208 movement = ComputeClampedMovement(&mVelocity);
+    Vector movement = ComputeClampedMovement(&mVelocity);
     AddPosVector(&movement);
 }
 
 void UnkStruct_020a0edc::AdvancePosAlongAngle(u32 angle) {
-    UnkStruct_02039208 velocity;
+    Vector velocity;
     s32 tableIndex = (u16) angle >> 4;
     s32 horizontalMagnitude = mVelocity.x;
 
@@ -216,7 +215,7 @@ void UnkStruct_020a0edc::AdvancePosAlongAngle(u32 angle) {
     velocity.x = MUL_FIXED12_ROUNDED(horizontalMagnitude, data_02080304[tableIndex * 2 + 1]);
     velocity.y = mVelocity.y + MUL_FIXED12_ROUNDED(horizontalMagnitude, data_02080304[tableIndex * 2]);
     velocity.z = mVelocity.z;
-    UnkStruct_02039208 movement = ComputeClampedMovement(&velocity);
+    Vector movement = ComputeClampedMovement(&velocity);
     AddPosVector(&movement);
 }
 
@@ -225,7 +224,7 @@ void UnkStruct_020a0edc::RefreshVelocityFromSpeed() {
     s32 verticalFloor = mVerticalTarget;
     s32 verticalSum;
     s32 depthValue;
-    s32 angleIndex = ((u16) mMoveRotation.mUnk_06 >> 4) * 2;
+    s32 angleIndex = ((u16) mMoveRotation.mAngleY >> 4) * 2;
     depthValue = (s32) ((s64) speed * data_02080304[angleIndex + 1] + 0x800 >> 12);
     if ((verticalSum = mVelocity.y + mVerticalAcceleration) >= verticalFloor) {
         verticalFloor = verticalSum;
@@ -321,8 +320,8 @@ void UnkStruct_020a0edc::DecayExtraVelocity() {
     ApproachTargetValueByFraction(&mExtraVelocity.z, 0, 0x200, 0x4000, 0x100);
 }
 
-UnkStruct_02039208 UnkStruct_020a0edc::ComputeCenterPos() {
-    UnkStruct_02039208 center;
+Vector UnkStruct_020a0edc::ComputeCenterPos() {
+    Vector center;
     s32 positionHorizontal = mPos.x;
     s32 offsetHorizontal = mCenterOffset.x;
     s32 positionDepth = mPos.z;
@@ -336,7 +335,7 @@ UnkStruct_02039208 UnkStruct_020a0edc::ComputeCenterPos() {
     return center;
 }
 
-BOOL UnkStruct_020a0edc::func_ov000_020a06dc(UnkStruct_02039208 *a, u32 b) {
+BOOL UnkStruct_020a0edc::func_ov000_020a06dc(Vector *a, u32 b) {
     s32 u = a->x;
     s32 t = gViewTop[b] + gViewHeight[b];
     s32 v = mPos.y + u + 0x18000;
@@ -469,8 +468,8 @@ void SetWrapLevel(u32 a) {
 
 u8 data_ov000_020ca850;
 u8 data_ov000_020ca84c;
-UnkStruct_020391f8 *data_ov000_020ca860;
-UnkStruct_02039208 *gStartPosition;
+Rotation *data_ov000_020ca860;
+Vector *gStartPosition;
 s32 *data_ov000_020ca868;
 s8 *data_ov000_020ca864;
 u8 (*gLessFunc)(s32 a, s32 b);

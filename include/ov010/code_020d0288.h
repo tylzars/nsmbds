@@ -86,8 +86,8 @@ public:
     /* 530 */ Unk0216c014 mUnk_530;
     /* 53c */ Unk020d0be4Fn mHandlerFunc;
     /* 544 */ struct SlotPlayer *mCollisionObject;
-    /* 548 */ UnkStruct_02039208 mModelScale;
-    /* 558 */ UnkStruct_020391e8 mHomePos;
+    /* 548 */ Vector mModelScale;
+    /* 558 */ PlaneVector mHomePos;
     /* 564 */ s32 mTargetPosX;
     /* 568 */ s32 mTargetPosY;
     /* 56c */ s32 mUnk_56c;
@@ -143,10 +143,10 @@ public:
     /* 5cf */ u8 mUnk_5cf;
 };
 
-Process *CreateWithStartValuesAtPosition(UnkStruct_02039208 *a);
+Process *CreateWithStartValuesAtPosition(Vector *a);
 Process *func_ov010_020d0aac(void);
 
-void RecordSlotOrReverseVelocityX(UnkStruct_020a4820 *self, UnkStruct_020a4820 *other);
+void RecordSlotOrReverseVelocityX(Collider *self, Collider *other);
 
 extern const s32 data_ov010_02121408[2];
 extern const s32 data_ov010_02121410[2];

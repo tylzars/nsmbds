@@ -4,92 +4,92 @@
 #include "ov010/code_020e9620.h"
 #include "main/code_02005230.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
 void TileFollower::AdvanceSteepRiseRight() {
-    UnkStruct_020391e8 prevPos;
+    PlaneVector prevPos;
     s32 rowBase;
-    prevPos.mUnk_04 = mPos.mUnk_04;
-    prevPos.mUnk_08 = mPos.mUnk_08;
-    mVelocity.mUnk_08 = mSpeed;
-    mVelocity.mUnk_08 = mVelocity.mUnk_08 * 0xe42;
-    mVelocity.mUnk_08 = mVelocity.mUnk_08 >> 12;
-    mVelocity.mUnk_04 = mVelocity.mUnk_08 >> 1;
-    s32 oldY = mPos.mUnk_08;
-    s32 oldHorizontal = mPos.mUnk_04;
-    mPos.mUnk_08 = oldY + mVelocity.mUnk_08;
+    prevPos.mX = mPos.mX;
+    prevPos.mY = mPos.mY;
+    mVelocity.mY = mSpeed;
+    mVelocity.mY = mVelocity.mY * 0xe42;
+    mVelocity.mY = mVelocity.mY >> 12;
+    mVelocity.mX = mVelocity.mY >> 1;
+    s32 oldY = mPos.mY;
+    s32 oldHorizontal = mPos.mX;
+    mPos.mY = oldY + mVelocity.mY;
     rowBase = oldY & -0x10000;
-    mPos.mUnk_04 = oldHorizontal & -0x8000;
+    mPos.mX = oldHorizontal & -0x8000;
     rowBase = (s32) rowBase;
-    mPos.mUnk_04 = mPos.mUnk_04 + (mPos.mUnk_08 - rowBase >> 1);
+    mPos.mX = mPos.mX + (mPos.mY - rowBase >> 1);
     if (TryReverseOnBlock()) {
-        UnkStruct_020391e8 v5;
-        mPos.mUnk_04 = prevPos.mUnk_04;
-        mPos.mUnk_08 = prevPos.mUnk_08;
-        mVelocity.mUnk_08 = mSpeed;
-        mVelocity.mUnk_08 = mVelocity.mUnk_08 * 0xe42;
-        mVelocity.mUnk_08 = mVelocity.mUnk_08 >> 12;
-        mVelocity.mUnk_04 = mVelocity.mUnk_08 >> 1;
+        PlaneVector v5;
+        mPos.mX = prevPos.mX;
+        mPos.mY = prevPos.mY;
+        mVelocity.mY = mSpeed;
+        mVelocity.mY = mVelocity.mY * 0xe42;
+        mVelocity.mY = mVelocity.mY >> 12;
+        mVelocity.mX = mVelocity.mY >> 1;
     } else {
-        UnkStruct_020391e8 lookupPos;
-        lookupPos.mUnk_04 = mPos.mUnk_04;
-        lookupPos.mUnk_08 = mPos.mUnk_08;
-        lookupPos.mUnk_08 += 0x10000;
-        lookupPos.mUnk_08 &= -0x10000;
-        s32 tileValue = GetTileValueAtFixedPos(lookupPos.mUnk_04, lookupPos.mUnk_08);
+        PlaneVector lookupPos;
+        lookupPos.mX = mPos.mX;
+        lookupPos.mY = mPos.mY;
+        lookupPos.mY += 0x10000;
+        lookupPos.mY &= -0x10000;
+        s32 tileValue = GetTileValueAtFixedPos(lookupPos.mX, lookupPos.mY);
         if (tileValue != 12) {
             if (tileValue == 13) {
                 StartSteepRiseLeft();
-            } else if ((mPos.mUnk_08 & 0xffff) < 0x8000) {
+            } else if ((mPos.mY & 0xffff) < 0x8000) {
                 func_ov010_020f00d0();
             } else if (tileValue == 14) {
                 StartSteepLowerRight();
             } else {
                 StartFall();
             }
-        } else if ((lookupPos.mUnk_04 & 0x8000) == 0) {
+        } else if ((lookupPos.mX & 0x8000) == 0) {
             StartFall();
         }
     }
 }
 
 void TileFollower::AdvanceSteepRiseLeft() {
-    UnkStruct_020391e8 prevPos;
+    PlaneVector prevPos;
     s32 rowBase;
-    prevPos.mUnk_04 = mPos.mUnk_04;
-    prevPos.mUnk_08 = mPos.mUnk_08;
-    mVelocity.mUnk_08 = mSpeed;
-    mVelocity.mUnk_08 = mVelocity.mUnk_08 * 0xe42;
-    mVelocity.mUnk_08 = mVelocity.mUnk_08 >> 12;
-    mVelocity.mUnk_04 = mVelocity.mUnk_08 >> 1;
-    s32 oldY = mPos.mUnk_08;
-    s32 oldHorizontal = mPos.mUnk_04;
-    mPos.mUnk_08 = oldY + mVelocity.mUnk_08;
+    prevPos.mX = mPos.mX;
+    prevPos.mY = mPos.mY;
+    mVelocity.mY = mSpeed;
+    mVelocity.mY = mVelocity.mY * 0xe42;
+    mVelocity.mY = mVelocity.mY >> 12;
+    mVelocity.mX = mVelocity.mY >> 1;
+    s32 oldY = mPos.mY;
+    s32 oldHorizontal = mPos.mX;
+    mPos.mY = oldY + mVelocity.mY;
     rowBase = oldY & -0x10000;
-    mPos.mUnk_04 = oldHorizontal & -0x8000;
+    mPos.mX = oldHorizontal & -0x8000;
     rowBase = (u32) rowBase;
-    mPos.mUnk_04 = mPos.mUnk_04 + (mPos.mUnk_08 - rowBase >> 1);
+    mPos.mX = mPos.mX + (mPos.mY - rowBase >> 1);
     if (TryReverseOnBlock()) {
-        UnkStruct_020391e8 v5;
-        mPos.mUnk_04 = prevPos.mUnk_04;
-        mPos.mUnk_08 = prevPos.mUnk_08;
-        mVelocity.mUnk_08 = mSpeed;
-        mVelocity.mUnk_08 = mVelocity.mUnk_08 * 0xe42;
-        mVelocity.mUnk_08 = mVelocity.mUnk_08 >> 12;
-        mVelocity.mUnk_04 = mVelocity.mUnk_08 >> 1;
+        PlaneVector v5;
+        mPos.mX = prevPos.mX;
+        mPos.mY = prevPos.mY;
+        mVelocity.mY = mSpeed;
+        mVelocity.mY = mVelocity.mY * 0xe42;
+        mVelocity.mY = mVelocity.mY >> 12;
+        mVelocity.mX = mVelocity.mY >> 1;
     } else {
-        UnkStruct_020391e8 lookupPos;
-        lookupPos.mUnk_04 = mPos.mUnk_04;
-        lookupPos.mUnk_08 = mPos.mUnk_08;
-        lookupPos.mUnk_08 += 0x10000;
-        lookupPos.mUnk_08 &= -0x10000;
-        s32 tileValue = GetTileValueAtFixedPos(lookupPos.mUnk_04, lookupPos.mUnk_08);
+        PlaneVector lookupPos;
+        lookupPos.mX = mPos.mX;
+        lookupPos.mY = mPos.mY;
+        lookupPos.mY += 0x10000;
+        lookupPos.mY &= -0x10000;
+        s32 tileValue = GetTileValueAtFixedPos(lookupPos.mX, lookupPos.mY);
         if (tileValue != 13) {
             if (tileValue == 12) {
                 StartSteepRiseRight();
-            } else if ((mPos.mUnk_08 & 0xffff) < 0x8000) {
+            } else if ((mPos.mY & 0xffff) < 0x8000) {
                 if (tileValue == 15) {
                     StartSteepLowerLeft();
                 } else {
@@ -98,48 +98,48 @@ void TileFollower::AdvanceSteepRiseLeft() {
             } else {
                 func_ov010_020efd10();
             }
-        } else if ((lookupPos.mUnk_04 & 0x8000) != 0) {
+        } else if ((lookupPos.mX & 0x8000) != 0) {
             StartFall();
         }
     }
 }
 
 void TileFollower::AdvanceSteepLowerRight() {
-    UnkStruct_020391e8 prevPos;
+    PlaneVector prevPos;
     s32 rowBase;
-    prevPos.mUnk_04 = mPos.mUnk_04;
-    prevPos.mUnk_08 = mPos.mUnk_08;
-    mVelocity.mUnk_08 = mSpeed;
-    mVelocity.mUnk_08 = mVelocity.mUnk_08 * -0xe42;
-    mVelocity.mUnk_08 = mVelocity.mUnk_08 >> 12;
-    mVelocity.mUnk_04 = -(mVelocity.mUnk_08 >> 1);
-    s32 oldY = mPos.mUnk_08;
-    s32 oldHorizontal = mPos.mUnk_04;
-    mPos.mUnk_08 = oldY + mVelocity.mUnk_08;
+    prevPos.mX = mPos.mX;
+    prevPos.mY = mPos.mY;
+    mVelocity.mY = mSpeed;
+    mVelocity.mY = mVelocity.mY * -0xe42;
+    mVelocity.mY = mVelocity.mY >> 12;
+    mVelocity.mX = -(mVelocity.mY >> 1);
+    s32 oldY = mPos.mY;
+    s32 oldHorizontal = mPos.mX;
+    mPos.mY = oldY + mVelocity.mY;
     rowBase = oldY & -0x10000;
-    mPos.mUnk_04 = oldHorizontal & -0x8000;
-    mPos.mUnk_04 = mPos.mUnk_04 + 0x7fff;
+    mPos.mX = oldHorizontal & -0x8000;
+    mPos.mX = mPos.mX + 0x7fff;
     rowBase = (s32) rowBase;
-    mPos.mUnk_04 = mPos.mUnk_04 - (mPos.mUnk_08 - rowBase >> 1);
+    mPos.mX = mPos.mX - (mPos.mY - rowBase >> 1);
     if (TryReverseOnBlock()) {
-        UnkStruct_020391e8 v5;
-        mPos.mUnk_04 = prevPos.mUnk_04;
-        mPos.mUnk_08 = prevPos.mUnk_08;
-        mVelocity.mUnk_08 = mSpeed;
-        mVelocity.mUnk_08 = mVelocity.mUnk_08 * -0xe42;
-        mVelocity.mUnk_08 = mVelocity.mUnk_08 >> 12;
-        mVelocity.mUnk_04 = -(mVelocity.mUnk_08 >> 1);
+        PlaneVector v5;
+        mPos.mX = prevPos.mX;
+        mPos.mY = prevPos.mY;
+        mVelocity.mY = mSpeed;
+        mVelocity.mY = mVelocity.mY * -0xe42;
+        mVelocity.mY = mVelocity.mY >> 12;
+        mVelocity.mX = -(mVelocity.mY >> 1);
     } else {
-        UnkStruct_020391e8 lookupPos;
-        lookupPos.mUnk_04 = mPos.mUnk_04;
-        lookupPos.mUnk_08 = mPos.mUnk_08;
-        lookupPos.mUnk_08 += 0x10000;
-        lookupPos.mUnk_08 &= -0x10000;
-        s32 tileValue = GetTileValueAtFixedPos(lookupPos.mUnk_04, lookupPos.mUnk_08);
+        PlaneVector lookupPos;
+        lookupPos.mX = mPos.mX;
+        lookupPos.mY = mPos.mY;
+        lookupPos.mY += 0x10000;
+        lookupPos.mY &= -0x10000;
+        s32 tileValue = GetTileValueAtFixedPos(lookupPos.mX, lookupPos.mY);
         if (tileValue != 14) {
             if (tileValue == 15) {
                 StartSteepLowerLeft();
-            } else if ((mPos.mUnk_08 & 0xffff) < 0x8000) {
+            } else if ((mPos.mY & 0xffff) < 0x8000) {
                 if (tileValue == 12) {
                     StartSteepRiseRight();
                 } else {
@@ -148,80 +148,80 @@ void TileFollower::AdvanceSteepLowerRight() {
             } else {
                 func_ov010_020efa74();
             }
-        } else if ((lookupPos.mUnk_04 & 0x8000) == 0) {
+        } else if ((lookupPos.mX & 0x8000) == 0) {
             StartFall();
         }
     }
 }
 
 void TileFollower::AdvanceSteepLowerLeft() {
-    UnkStruct_020391e8 prevPos;
+    PlaneVector prevPos;
     s32 rowBase;
-    prevPos.mUnk_04 = mPos.mUnk_04;
-    prevPos.mUnk_08 = mPos.mUnk_08;
-    mVelocity.mUnk_08 = mSpeed;
-    mVelocity.mUnk_08 = mVelocity.mUnk_08 * -0xe42;
-    mVelocity.mUnk_08 = mVelocity.mUnk_08 >> 12;
-    mVelocity.mUnk_04 = -(mVelocity.mUnk_08 >> 1);
-    s32 oldY = mPos.mUnk_08;
-    s32 oldHorizontal = mPos.mUnk_04;
-    mPos.mUnk_08 = oldY + mVelocity.mUnk_08;
+    prevPos.mX = mPos.mX;
+    prevPos.mY = mPos.mY;
+    mVelocity.mY = mSpeed;
+    mVelocity.mY = mVelocity.mY * -0xe42;
+    mVelocity.mY = mVelocity.mY >> 12;
+    mVelocity.mX = -(mVelocity.mY >> 1);
+    s32 oldY = mPos.mY;
+    s32 oldHorizontal = mPos.mX;
+    mPos.mY = oldY + mVelocity.mY;
     rowBase = oldY & -0x10000;
-    mPos.mUnk_04 = oldHorizontal & -0x8000;
-    mPos.mUnk_04 = mPos.mUnk_04 + 0x7fff;
+    mPos.mX = oldHorizontal & -0x8000;
+    mPos.mX = mPos.mX + 0x7fff;
     rowBase = (u32) rowBase;
-    mPos.mUnk_04 = mPos.mUnk_04 - (mPos.mUnk_08 - rowBase >> 1);
+    mPos.mX = mPos.mX - (mPos.mY - rowBase >> 1);
     if (TryReverseOnBlock()) {
-        UnkStruct_020391e8 v5;
-        mPos.mUnk_04 = prevPos.mUnk_04;
-        mPos.mUnk_08 = prevPos.mUnk_08;
-        mVelocity.mUnk_08 = mSpeed;
-        mVelocity.mUnk_08 = mVelocity.mUnk_08 * -0xe42;
-        mVelocity.mUnk_08 = mVelocity.mUnk_08 >> 12;
-        mVelocity.mUnk_04 = -(mVelocity.mUnk_08 >> 1);
+        PlaneVector v5;
+        mPos.mX = prevPos.mX;
+        mPos.mY = prevPos.mY;
+        mVelocity.mY = mSpeed;
+        mVelocity.mY = mVelocity.mY * -0xe42;
+        mVelocity.mY = mVelocity.mY >> 12;
+        mVelocity.mX = -(mVelocity.mY >> 1);
     } else {
-        UnkStruct_020391e8 lookupPos;
-        lookupPos.mUnk_04 = mPos.mUnk_04;
-        lookupPos.mUnk_08 = mPos.mUnk_08;
-        lookupPos.mUnk_08 += 0x10000;
-        lookupPos.mUnk_08 &= -0x10000;
-        s32 tileValue = GetTileValueAtFixedPos(lookupPos.mUnk_04, lookupPos.mUnk_08);
+        PlaneVector lookupPos;
+        lookupPos.mX = mPos.mX;
+        lookupPos.mY = mPos.mY;
+        lookupPos.mY += 0x10000;
+        lookupPos.mY &= -0x10000;
+        s32 tileValue = GetTileValueAtFixedPos(lookupPos.mX, lookupPos.mY);
         if (tileValue != 15) {
             if (tileValue == 14) {
                 StartSteepLowerRight();
-            } else if ((mPos.mUnk_08 & 0xffff) < 0x8000) {
+            } else if ((mPos.mY & 0xffff) < 0x8000) {
                 func_ov010_020ef6d8();
             } else if (tileValue == 13) {
                 StartSteepRiseLeft();
             } else {
                 StartFall();
             }
-        } else if ((lookupPos.mUnk_04 & 0x8000) != 0) {
+        } else if ((lookupPos.mX & 0x8000) != 0) {
             StartFall();
         }
     }
 }
 
 void TileFollower::AdvanceTileCenterOrbit() {
-    UnkStruct_020391e8 prevPos;
-    prevPos.mUnk_04 = mPos.mUnk_04;
-    prevPos.mUnk_08 = mPos.mUnk_08;
+    PlaneVector prevPos;
+    prevPos.mX = mPos.mX;
+    prevPos.mY = mPos.mY;
     u16 prevAngle = mAngle;
     mAngle = prevAngle + (s32) (((s64) mSpeed * 0x517 + 0x800) >> 12);
     s32 negatedSine = -data_02080304[(mAngle >> 4) * 2];
-    mVelocity.mUnk_04 = (s32) (((s64) negatedSine * mSpeed + 0x800) >> 12);
+    mVelocity.mX = (s32) (((s64) negatedSine * mSpeed + 0x800) >> 12);
     s32 cosine = data_02080304[(mAngle >> 4) * 2 + 1];
-    mVelocity.mUnk_08 = (s32) (((s64) cosine * mSpeed + 0x800) >> 12);
-    mPos.mUnk_04 = mOrbitCenter.mUnk_04;
-    mPos.mUnk_08 = mOrbitCenter.mUnk_08;
-    mPos.mUnk_04 += data_02080304[(mAngle >> 4) * 2 + 1] << 3;
-    mPos.mUnk_08 += data_02080304[(mAngle >> 4) * 2] << 3;
+    mVelocity.mY = (s32) (((s64) cosine * mSpeed + 0x800) >> 12);
+    mPos.mX = mOrbitCenter.mX;
+    mPos.mY = mOrbitCenter.mY;
+    mPos.mX += data_02080304[(mAngle >> 4) * 2 + 1] << 3;
+    mPos.mY += data_02080304[(mAngle >> 4) * 2] << 3;
     if (TryReverseOnBlock()) {
-        mPos.mUnk_04 = prevPos.mUnk_04;
-        mPos.mUnk_08 = prevPos.mUnk_08;
+        mPos.mX = prevPos.mX;
+        mPos.mY = prevPos.mY;
         mAngle = prevAngle;
-        mVelocity.mUnk_04 = -mVelocity.mUnk_04;
-        mVelocity.mUnk_08 = -mVelocity.mUnk_08;
+        mVelocity.mX = -mVelocity.mX;
+        mVelocity.mY = -mVelocity.mY;
     }
 }
 
@@ -260,12 +260,12 @@ void TileFollower::AdvanceLargeOrbitTopLeft() {
 void TileFollower::InitAtPosWithSpeed(UnkStruct_020030d8 *pos, s32 speed, u8 noReverse) {
     mNoReverseOnBlock = noReverse;
     ClearBlockOffsets();
-    mVelocity.mUnk_04 = 0;
-    mVelocity.mUnk_08 = 0;
-    mPos.mUnk_04 = pos->mUnk_04;
-    mPos.mUnk_08 = pos->mUnk_08;
-    mPrevPos.mUnk_04 = pos->mUnk_04;
-    mPrevPos.mUnk_08 = pos->mUnk_08;
+    mVelocity.mX = 0;
+    mVelocity.mY = 0;
+    mPos.mX = pos->mX;
+    mPos.mY = pos->mY;
+    mPrevPos.mX = pos->mX;
+    mPrevPos.mY = pos->mY;
     mSpeed = speed;
     mReversed = 0;
     mBlockedFlags = 0;
@@ -278,20 +278,20 @@ void TileFollower::AdvanceUnlessStopped() {
         return;
     }
     (this->*mHandlerFunc)();
-    mPrevPos.mUnk_04 = mPos.mUnk_04;
-    mPrevPos.mUnk_08 = mPos.mUnk_08;
+    mPrevPos.mX = mPos.mX;
+    mPrevPos.mY = mPos.mY;
 }
 
 UnkStruct_020030d8 TileFollower::GetPos() {
     UnkStruct_020030d8 result;
-    result.mUnk_04 = mPos.mUnk_04;
-    result.mUnk_08 = mPos.mUnk_08;
+    result.mX = mPos.mX;
+    result.mY = mPos.mY;
     return result;
 }
 
 void TileFollower::SetPos(UnkStruct_020030d8 *pos) {
-    mPos.mUnk_04 = pos->mUnk_04;
-    mPos.mUnk_08 = pos->mUnk_08;
+    mPos.mX = pos->mX;
+    mPos.mY = pos->mY;
 }
 
 s32 TileFollower::SetSpeedWithDirection(s32 speed) {
@@ -306,19 +306,19 @@ void TileFollower::SetBlockOffset(UnkStruct_020030d8 *offset, u32 index) {
     if (index >= 3) {
         HaltWithRegisters();
     }
-    mBlockOffsets[index].mUnk_04 = offset->mUnk_04;
-    mBlockOffsets[index].mUnk_08 = offset->mUnk_08;
+    mBlockOffsets[index].mX = offset->mX;
+    mBlockOffsets[index].mY = offset->mY;
 }
 
 void TileFollower::StartOnLeftTileOrFall() {
-    if ((mPos.mUnk_04 & 0xffff) == 0) {
-        UnkStruct_020391e8 lookupPos;
-        lookupPos.mUnk_04 = mPos.mUnk_04;
-        lookupPos.mUnk_08 = mPos.mUnk_08;
-        lookupPos.mUnk_08 += 0x10000;
-        lookupPos.mUnk_08 &= -0x10000;
-        lookupPos.mUnk_04 -= 0x10000;
-        s32 tileValue = GetTileValueAtFixedPos(lookupPos.mUnk_04, lookupPos.mUnk_08);
+    if ((mPos.mX & 0xffff) == 0) {
+        PlaneVector lookupPos;
+        lookupPos.mX = mPos.mX;
+        lookupPos.mY = mPos.mY;
+        lookupPos.mY += 0x10000;
+        lookupPos.mY &= -0x10000;
+        lookupPos.mX -= 0x10000;
+        s32 tileValue = GetTileValueAtFixedPos(lookupPos.mX, lookupPos.mY);
         if (tileValue == 6) {
             func_ov010_020f10c0();
         } else if (tileValue == 4) {
@@ -377,8 +377,8 @@ u8 PlatformRef::IsRiderOn(s32 index) {
     return flag;
 }
 
-UnkStruct_02039208 *PlatformRef::GetPlatformPos() {
-    UnkStruct_02039208 *pos = 0;
+Vector *PlatformRef::GetPlatformPos() {
+    Vector *pos = 0;
     if (mPlatform != 0) {
         pos = &mPlatform->mPos;
     }

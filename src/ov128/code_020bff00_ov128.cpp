@@ -18,7 +18,7 @@
 #include "code_0205a70c.h"
 #include "code_01ffc968.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 s32 data_ov128_020fe614 = 3;
 
@@ -106,7 +106,7 @@ static inline void func_ov128_020c1a24_inline(UnkStruct_020c2008 *p) {
     p->mVelocity.x = 6144;
     p->mVelocity.y = 0;
     p->mVelocity.z = 0;
-    p->mRotation.mUnk_06 = 16384;
+    p->mRotation.mAngleY = 16384;
     p->mModelAndAnimation.StartAnm(data_ov128_02104c58, 0, 0, 2048, 0);
     if (p->mHandlerFunc != &UnkStruct_020c2008::func_ov128_020c1b08) {
         data_ov128_02104c9c = data_ov128_02104c9c + 1;
@@ -259,12 +259,12 @@ void AdvanceArray(void) {
 }
 
 void func_ov128_020c22e4(void) {
-    UnkStruct_02039208 a(0, 0, -4088);
+    Vector a(0, 0, -4088);
     a.RotateYZ(8192);
     a.RotateXZ(0);
     NNS_G3dGlbLightColor(0, 0x7fff);
     NNS_G3dGlbLightVector(0, a.x, a.y, a.z);
-    UnkStruct_02039208 b(0, 0, -4088);
+    Vector b(0, 0, -4088);
     b.RotateYZ(-8192);
     NNS_G3dGlbLightColor(0, 0x7fff);
     NNS_G3dGlbLightVector(0, b.x, b.y, b.z);
@@ -393,7 +393,7 @@ void UnkStruct_020c2008::func_ov128_020c1b08() {
             mModelAndAnimation.StartAnm(data_ov128_02104c7c, 0, 0x40000000, 2048, 0);
             return;
         }
-        if (func_020433f8(&mRotation.mUnk_06, -16384, 2048) != 0) {
+        if (func_020433f8(&mRotation.mAngleY, -16384, 2048) != 0) {
             mVelocity.x = -4096;
         }
         return;
@@ -447,7 +447,7 @@ void UnkStruct_020c2008::func_ov128_020c1730() {
             mModelAndAnimation.StartAnm(data_ov128_02104c7c, 0, 0x40000000, 2048, 0);
             return;
         }
-        if (func_020433f8(&mRotation.mUnk_06, 16384, 2048) != 0) {
+        if (func_020433f8(&mRotation.mAngleY, 16384, 2048) != 0) {
             mVelocity.x = 4096;
         }
         return;
@@ -474,7 +474,7 @@ void UnkStruct_020c2008::func_ov128_020c16a0() {
     mVelocity.x = -6144;
     mVelocity.y = 0;
     mVelocity.z = 0;
-    mRotation.mUnk_06 = -16384;
+    mRotation.mAngleY = -16384;
     mModelAndAnimation.StartAnm(data_ov128_02104c58, 0, 0, 2048, 0);
     mHandlerFunc = func_ov128_020fe6b8_inline();
 }
@@ -537,11 +537,11 @@ void UnkStruct_020c2008::AdvanceFallingMove() {
     }
     s32 c = mVelocity.x;
     if (c > 16384) {
-        func_020433f8(&mRotation.mUnk_06, 16384, 3072);
+        func_020433f8(&mRotation.mAngleY, 16384, 3072);
     } else if (c < -32768) {
-        func_020433f8(&mRotation.mUnk_06, -16384, 3072);
+        func_020433f8(&mRotation.mAngleY, -16384, 3072);
     } else {
-        func_020433f8(&mRotation.mUnk_06, (s16) c, 3072);
+        func_020433f8(&mRotation.mAngleY, (s16) c, 3072);
     }
     if (mPos.y < -819200) {
         StartFallOut();
@@ -599,17 +599,16 @@ void UnkStruct_020c2008::func_ov128_020c0ff0() {
     if (a < 0) {
         a = -a;
     }
-    UnkStruct_02039208 *p1 = &mCrossDirection;
-    UnkStruct_02039208 d(*p1);
+    Vector *p1 = &mCrossDirection;
+    Vector d(*p1);
     {
-        UnkStruct_02039208 e =
-            d.ComputeMultiplied((s32) (((s64) mVelocity.func_ov128_020c0abc_inline2(d) * 4608 + 0x800) >> 12));
+        Vector e = d.ComputeMultiplied((s32) (((s64) mVelocity.func_ov128_020c0abc_inline2(d) * 4608 + 0x800) >> 12));
         mVelocity.func_ov128_020c0abc_inline(e);
     }
     s32 c = FX_Div(b, b + a);
     mGravity = gGravity;
     {
-        UnkStruct_02039208 f = d.ComputeMultiplied((s32) (((s64) data_ov128_02104c74 * c + 0x800) >> 12));
+        Vector f = d.ComputeMultiplied((s32) (((s64) data_ov128_02104c74 * c + 0x800) >> 12));
         mVelocity.func_ov000_020a0aac_inline(f);
     }
     s32 j = mVelocity.x;
@@ -682,23 +681,23 @@ void UnkStruct_020c2008::AdvanceRisingMove() {
     }
     s32 c = mVelocity.x;
     if (c > 16384) {
-        func_020433f8(&mRotation.mUnk_06, 16384, 3072);
+        func_020433f8(&mRotation.mAngleY, 16384, 3072);
         return;
     }
     if (c < -16384) {
-        func_020433f8(&mRotation.mUnk_06, -16384, 3072);
+        func_020433f8(&mRotation.mAngleY, -16384, 3072);
         return;
     }
-    func_020433f8(&mRotation.mUnk_06, (s16) c, 3072);
+    func_020433f8(&mRotation.mAngleY, (s16) c, 3072);
 }
 
 static inline void func_ov128_020c0abc_inline1(u32 a, s32 x, s32 y, s32 z, s16 *c) {
-    UnkStruct_02039208 v(x, y, z);
+    Vector v(x, y, z);
     func_02022890(0, a, v, c, 0, 0, 0);
 }
 
 static inline u32 func_ov128_020c0abc_inline3(u32 a, s32 x, s32 y, s32 z) {
-    UnkStruct_02039208 v(x, y, z);
+    Vector v(x, y, z);
     return func_02022890(a, 8, v, 0, 0, 0, 0);
 }
 
@@ -709,11 +708,10 @@ void UnkStruct_020c2008::func_ov128_020c0abc() {
     if (a < 0) {
         a = -a;
     }
-    UnkStruct_02039208 *p1 = &mCrossDirection;
-    UnkStruct_02039208 d(*p1);
+    Vector *p1 = &mCrossDirection;
+    Vector d(*p1);
     {
-        UnkStruct_02039208 e =
-            d.ComputeMultiplied((s32) (((s64) mVelocity.func_ov128_020c0abc_inline2(d) * 5120 + 0x800) >> 12));
+        Vector e = d.ComputeMultiplied((s32) (((s64) mVelocity.func_ov128_020c0abc_inline2(d) * 5120 + 0x800) >> 12));
         mVelocity.func_ov128_020c0abc_inline(e);
     }
     b = FX_Div(b, b + a);
@@ -725,7 +723,7 @@ void UnkStruct_020c2008::func_ov128_020c0abc() {
     func_ov128_020c0abc_inline1(7, mPos.x, mPos.y, mPos.z, c);
     mObjectId = func_ov128_020c0abc_inline3(mObjectId, mPos.x, mPos.y, mPos.z);
     {
-        UnkStruct_02039208 i = d.ComputeMultiplied((s32) (((s64) data_ov128_02104c78 * b + 0x800) >> 12));
+        Vector i = d.ComputeMultiplied((s32) (((s64) data_ov128_02104c78 * b + 0x800) >> 12));
         mVelocity.func_ov000_020a0aac_inline(i);
     }
     s32 j = mVelocity.x;
@@ -807,14 +805,14 @@ void UnkStruct_020c2008::func_ov128_020c0824() {
     }
     s32 c = mVelocity.x;
     if (c > 16384) {
-        func_020433f8(&mRotation.mUnk_06, 24576, 3072);
+        func_020433f8(&mRotation.mAngleY, 24576, 3072);
         return;
     }
     if (c < -16384) {
-        func_020433f8(&mRotation.mUnk_06, -24576, 3072);
+        func_020433f8(&mRotation.mAngleY, -24576, 3072);
         return;
     }
-    func_020433f8(&mRotation.mUnk_06, (s16) c, 3072);
+    func_020433f8(&mRotation.mAngleY, (s16) c, 3072);
 }
 
 void UnkStruct_020c2008::StartLandOnRow() {
@@ -873,9 +871,9 @@ void UnkStruct_020c2008::StartApproachRowHeight() {
 void UnkStruct_020c2008::AdvanceApproachRowHeight() {
     ApproachTargetValue(&mPos.y, gHeightByRow[mRow], 16384);
     if (mPos.x > 0) {
-        func_020433f8(&mRotation.mUnk_06, 16384, 4096);
+        func_020433f8(&mRotation.mAngleY, 16384, 4096);
     } else {
-        func_020433f8(&mRotation.mUnk_06, -16384, 4096);
+        func_020433f8(&mRotation.mAngleY, -16384, 4096);
     }
     mVelocity.x = 0;
     mVelocity.y = 0;
@@ -912,7 +910,7 @@ void UnkStruct_020c2008::AdvanceMoveOffscreenThenReset() {
         mVelocity.y = 0;
     }
     if (mModelAndAnimation.mUnk_a0 == func_0205a70c(data_ov128_02104ccc.mData, 0)) {
-        func_02043604(&mRotation.mUnk_06, 0, 2, 4096);
+        func_02043604(&mRotation.mAngleY, 0, 2, 4096);
         if (mModelAndAnimation.mUnk_90.func_0201fe34() == 0) {
             return;
         }
@@ -921,10 +919,10 @@ void UnkStruct_020c2008::AdvanceMoveOffscreenThenReset() {
     }
     if (mPos.x > 0) {
         ApproachTargetValue(&mVelocity.x, 16384, 2048);
-        func_0204354c(&mRotation.mUnk_06, 16384, 4096);
+        func_0204354c(&mRotation.mAngleY, 16384, 4096);
     } else {
         ApproachTargetValue(&mVelocity.x, -16384, 2048);
-        func_0204354c(&mRotation.mUnk_06, -16384, 4096);
+        func_0204354c(&mRotation.mAngleY, -16384, 4096);
     }
     if (mPos.x <= 589824 && mPos.x >= -589824) {
         return;
@@ -993,7 +991,7 @@ void UnkStruct_020c2008::AdvanceHandlerAndMove() {
             c = mPos.z;
             u32 b = mObjectId;
             {
-                UnkStruct_02039208 a(e, d, c);
+                Vector a(e, d, c);
                 b = func_02022890(b, 8, a, 0, 0, 0, 0);
             }
             mObjectId = b;
@@ -1005,7 +1003,7 @@ void UnkStruct_020c2008::AdvanceHandlerAndMove() {
 
 void UnkStruct_020c2008::RefreshModelMatrix() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    func_02044888(&data_0208b6e8, mRotation.mUnk_06);
+    func_02044888(&data_0208b6e8, mRotation.mAngleY);
     mModelAndAnimation.mUnk_60 = data_0208b6e8;
 }
 
@@ -1014,11 +1012,11 @@ void UnkStruct_020c2008::func_ov128_020bffb8() {
     a->DrawWithScale(&data_ov128_020fb2ec);
 }
 
-UnkStruct_02039208 *UnkStruct_020c2008::GetPosition() {
+Vector *UnkStruct_020c2008::GetPosition() {
     return &mPos;
 }
 
-UnkStruct_02039208 *UnkStruct_020c2008::GetPrevPosition() {
+Vector *UnkStruct_020c2008::GetPrevPosition() {
     return &mPrevPos;
 }
 
@@ -1026,7 +1024,7 @@ BOOL UnkStruct_020c2008::IsCrossable() {
     return func_ov128_020bff08_inline1(this);
 }
 
-UnkStruct_02039208 *UnkStruct_020c2008::GetVelocity() {
+Vector *UnkStruct_020c2008::GetVelocity() {
     return &mVelocity;
 }
 

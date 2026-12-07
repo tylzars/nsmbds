@@ -17,9 +17,9 @@ struct RingPiece {
     /* 02 */ u8 mIsDragged;
     /* 03 */ u8 mIsTaken;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ UnkStruct_020391e8 mPos;
-    /* 14 */ UnkStruct_020391e8 mVelocity;
-    /* 20 */ UnkStruct_020391e8 mUnk_20;
+    /* 08 */ PlaneVector mPos;
+    /* 14 */ PlaneVector mVelocity;
+    /* 20 */ PlaneVector mUnk_20;
     /* 2c */ u16 mAngle;
     /* 2e */ u8 pad_2e[0x2];
 };
@@ -55,8 +55,8 @@ public:
     /* 0ed8 */ PartDropper mUnk_0ed8;
     /* 23c8 */ u8 pad_23c8[0x4];
     /* 23cc */ PlayerCycle mPlayerCycle;
-    /* 23e0 */ UnkStruct_020391e8 mUnk_23e0;
-    /* 23ec */ UnkStruct_020391e8 mUnk_23ec;
+    /* 23e0 */ PlaneVector mUnk_23e0;
+    /* 23ec */ PlaneVector mUnk_23ec;
     /* 23f8 */ s32 mDraggedPieceIndex;
     /* 23fc */ u8 mUnk_23fc;
     /* 23fd */ u8 mAreAllPiecesGone;

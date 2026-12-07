@@ -30,7 +30,7 @@
 #include "ov090/unk_types.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 Unk0204c9a4W data_ov090_02185350 = {{func_ov090_02183a18, 0xc2, 0xf0}, func_ov090_02183a00};
 

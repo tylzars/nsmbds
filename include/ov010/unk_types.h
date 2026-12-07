@@ -16,24 +16,24 @@
 
 class Heap;
 
-extern UnkStruct_020391f8 gSpinRotation;
-extern UnkStruct_020391f8 gQuarterRotation;
+extern Rotation gSpinRotation;
+extern Rotation gQuarterRotation;
 
 extern s8 gProjectileCounts[3];
 
-extern UnkStruct_020a4820 gProjectileCollider;
+extern Collider gProjectileCollider;
 
 class TransientPool;
 extern TransientPool *gTransientPool;
 
-extern UnkStruct_020a4820 gModelProjectileCollider;
+extern Collider gModelProjectileCollider;
 
-extern UnkStruct_02039208 gDrawScale;
-extern UnkStruct_020391e8 data_ov010_0212af9c;
-extern UnkStruct_020391e8 data_ov010_0212afa8;
-extern UnkStruct_02039208 data_ov010_0212afc0;
-extern UnkStruct_02039208 data_ov010_0212afd0;
-extern UnkStruct_02039208 gContactPosition;
+extern Vector gDrawScale;
+extern PlaneVector data_ov010_0212af9c;
+extern PlaneVector data_ov010_0212afa8;
+extern Vector data_ov010_0212afc0;
+extern Vector data_ov010_0212afd0;
+extern Vector gContactPosition;
 
 typedef struct Unk0212e3b8 {
     /* 00 */ s32 mUnk_00;
@@ -93,19 +93,19 @@ public:
     BOOL SetCurrentFunc(Unk020e3c0cFn a, s32 b);
     void Update();
     void RemoveFromPool();
-    BOOL SetupAtPosition(s8 a, UnkStruct_02039208 *b, u8 c, UnkStruct_02039208 *d, u8 e);
-    void UpdateTileDrawBits(UnkStruct_02039208 *a);
+    BOOL SetupAtPosition(s8 a, Vector *b, u8 c, Vector *d, u8 e);
+    void UpdateTileDrawBits(Vector *a);
     void UpdateVelocityY();
     static void operator delete(void *a) {
         ::operator delete(a);
     }
 
     /* 04 */ Unk020e3c0cFn mCurrentFunc;
-    /* 0c */ UnkStruct_02039208 mPos;
-    /* 1c */ UnkStruct_02039208 mPrevPos;
-    /* 2c */ UnkStruct_02039208 mVelocity;
-    /* 3c */ UnkStruct_02039208 mScale;
-    /* 4c */ UnkStruct_020391f8 mRotation;
+    /* 0c */ Vector mPos;
+    /* 1c */ Vector mPrevPos;
+    /* 2c */ Vector mVelocity;
+    /* 3c */ Vector mScale;
+    /* 4c */ Rotation mRotation;
     /* 58 */ UnkStruct_0200b39c mEntryTable;
     /* 70 */ s32 mVelocityYPerCall;
     /* 74 */ s32 mVelocityYLimit;
@@ -126,7 +126,7 @@ class ProjectilePool {
 public:
     ProjectilePool();
     virtual ~ProjectilePool();
-    BOOL AddProjectile(s8 a, UnkStruct_02039208 *b, u8 c, UnkStruct_02039208 *d);
+    BOOL AddProjectile(s8 a, Vector *b, u8 c, Vector *d);
     void UpdateSlotKindsOrRemove();
     void UpdateProjectiles();
     void DrawProjectiles();
@@ -146,8 +146,8 @@ public:
     /* 00 */ u8 mDrawBits;
     /* 01 */ u8 mDrawFrameIndex;
     /* 02 */ u8 pad_02[2];
-    /* 04 */ UnkStruct_02039208 mPos;
-    /* 14 */ UnkStruct_02039208 mVelocity;
+    /* 04 */ Vector mPos;
+    /* 14 */ Vector mVelocity;
 };
 
 class Transient;
@@ -181,7 +181,7 @@ public:
     void Draw();
     void ClearPresent();
     void SetCurrentFunc(Unk020e6334Fn a);
-    BOOL SetupAtPosition(s32 a, UnkStruct_02039208 *b, u32 c, s16 d, s8 e, u32 f);
+    BOOL SetupAtPosition(s32 a, Vector *b, u32 c, s16 d, s8 e, u32 f);
     void AdvanceScatteredParts();
     void DrawScatteredParts();
     void SetupScatteredParts();
@@ -198,18 +198,18 @@ public:
     void SetupSixFrames();
     void AdvanceEntryTableThenRemove();
     void UpdateVelocityY();
-    void AddOffsetToPos(UnkStruct_02039208 *a);
+    void AddOffsetToPos(Vector *a);
     void UpdatePos();
     void DrawWithKindModelInPool();
 
     /* 04 */ Unk020e6334Fn mDrawFunc;
     /* 0c */ Unk020e6334Fn mCurrentFunc;
     /* 14 */ UnkStruct_0200b39c mEntryTable;
-    /* 2c */ UnkStruct_02039208 mPos;
-    /* 3c */ UnkStruct_02039208 mVelocity;
-    /* 4c */ UnkStruct_02039208 mVelocityLimit;
-    /* 5c */ UnkStruct_02039208 mScale;
-    /* 6c */ UnkStruct_020391f8 mRotation;
+    /* 2c */ Vector mPos;
+    /* 3c */ Vector mVelocity;
+    /* 4c */ Vector mVelocityLimit;
+    /* 5c */ Vector mScale;
+    /* 6c */ Rotation mRotation;
     /* 78 */ s32 mVelocityYPerCall;
     /* 7c */ s32 mUnk_7c;
     /* 80 */ s32 mScreenPosX;
@@ -241,7 +241,7 @@ public:
     void RemoveTransient(s32 a);
     void UpdateTransients();
     void DrawTransients();
-    BOOL AddTransient(s32 a, UnkStruct_02039208 *b, u32 c, s16 d, s8 e, u32 f);
+    BOOL AddTransient(s32 a, Vector *b, u32 c, s16 d, s8 e, u32 f);
     BOOL func_ov010_020e6834();
     static void operator delete(void *a) {
         ::operator delete(a);
@@ -266,8 +266,8 @@ public:
     BOOL SetDrawFunc(Unk020e73e0Fn a);
     void Draw();
     void RemoveFromPool();
-    BOOL SetupWithRotation(s32 a, UnkStruct_02039208 *b, s32 c, s32 d, UnkStruct_02039208 *e, s32 f);
-    BOOL SetupWithDirection(s32 a, UnkStruct_02039208 *b, s32 c, u8 d, s32 e);
+    BOOL SetupWithRotation(s32 a, Vector *b, s32 c, s32 d, Vector *e, s32 f);
+    BOOL SetupWithDirection(s32 a, Vector *b, s32 c, u8 d, s32 e);
     BOOL ApplyFirstKindContact();
     BOOL AdvanceFirstKind();
     BOOL DrawKindModel();
@@ -293,10 +293,10 @@ public:
     /* 04 */ Unk020e73e0Fn mDrawFunc;
     /* 0c */ Unk020e73e0Fn mCurrentFunc;
     /* 14 */ u8 pad_14[0x18];
-    /* 2c */ UnkStruct_02039208 mPos;
-    /* 3c */ UnkStruct_02039208 mVelocity;
-    /* 4c */ UnkStruct_02039208 mScale;
-    /* 5c */ UnkStruct_020391f8 mRotation;
+    /* 2c */ Vector mPos;
+    /* 3c */ Vector mVelocity;
+    /* 4c */ Vector mScale;
+    /* 5c */ Rotation mRotation;
     /* 68 */ u8 pad_68[8];
     /* 70 */ s32 mVelocityYLimit;
     /* 74 */ s32 mVelocityYPerCall;
@@ -341,8 +341,8 @@ public:
     void UpdateModelProjectiles();
     void DrawWithKindModel(Transient *a);
     void DrawModelProjectiles();
-    BOOL AddWithRotation(s32 a, UnkStruct_02039208 *b, s32 c, s32 d, UnkStruct_02039208 *e, s32 f);
-    BOOL AddWithDirection(s32 a, UnkStruct_02039208 *b, s32 c, u8 d, s32 e);
+    BOOL AddWithRotation(s32 a, Vector *b, s32 c, s32 d, Vector *e, s32 f);
+    BOOL AddWithDirection(s32 a, Vector *b, s32 c, u8 d, s32 e);
     BOOL InitKindModels();
 
     /* 0004 */ ModelProjectile mModelProjectiles[32];
@@ -355,7 +355,7 @@ public:
     UnkStruct_020e91dc();
     virtual ~UnkStruct_020e91dc();
 
-    /* 04 */ UnkStruct_02039208 mUnk_04;
+    /* 04 */ Vector mUnk_04;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s16 mUnk_1c;
@@ -412,12 +412,12 @@ public:
     BOOL AdvanceAlongPath(s32 *a);
     void RefreshTarget();
     void AdvanceTargetIndex();
-    BOOL TryStartOnPath(u8 a, UnkStruct_02039208 *b, UnkStruct_02039208 *c, s32 *d, u32 e, u8 f);
+    BOOL TryStartOnPath(u8 a, Vector *b, Vector *c, s32 *d, u32 e, u8 f);
 
     /* 04 */ PathPoint *mPoints;
-    /* 08 */ UnkStruct_020391e8 mTargetPos;
-    /* 14 */ UnkStruct_02039208 *mPos;
-    /* 18 */ UnkStruct_02039208 *mVelocity;
+    /* 08 */ PlaneVector mTargetPos;
+    /* 14 */ Vector *mPos;
+    /* 18 */ Vector *mVelocity;
     /* 1c */ s32 *mSpeed;
     /* 20 */ u16 mPointCount;
     /* 22 */ s16 mReachedIndex;
@@ -500,10 +500,10 @@ class UnkStruct_02123d10 : public UnkStruct_020a3a5c {
 public:
     virtual ~UnkStruct_02123d10();
 
-    /* cc */ UnkStruct_02039208 mCamTarget;
-    /* dc */ UnkStruct_02039208 mCamPos;
-    /* ec */ UnkStruct_02039208 mCamUp;
-    /* fc */ UnkStruct_020391f8 mUnk_fc;
+    /* cc */ Vector mCamTarget;
+    /* dc */ Vector mCamPos;
+    /* ec */ Vector mCamUp;
+    /* fc */ Rotation mUnk_fc;
 };
 
 class UnkStruct_02123cc0 : public UnkStruct_02123d10 {
@@ -513,7 +513,7 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     void func_ov010_020cddf4(s32 a, s32 b, s32 c, s32 d, s32 e);
-    UnkStruct_02039208 func_ov010_020cdeb0(s32 a, s32 b, s32 c);
+    Vector func_ov010_020cdeb0(s32 a, s32 b, s32 c);
     void AdvanceState();
     void SetState(s32 a);
     void func_ov010_020ce018();
@@ -522,7 +522,7 @@ public:
     void func_ov010_020ce428();
 
     /* 108 */ void (UnkStruct_02123cc0::*mStateFunc)();
-    /* 110 */ UnkStruct_02039208 mUnk_110;
+    /* 110 */ Vector mUnk_110;
     /* 120 */ s32 mState;
     /* 124 */ s32 mEnterPending;
     /* 128 */ s32 mUnk_128;
@@ -593,14 +593,14 @@ public:
     /* 3f4 */ u8 pad_3f4[0x3f8 - 0x3f4];
     /* 3f8 */ s32 mTexImageParam;
     /* 3fc */ s32 mTexPlttBase;
-    /* 400 */ UnkStruct_02039208 mDrawPos;
-    /* 410 */ UnkStruct_020391e8 mQuadOffset;
-    /* 41c */ UnkStruct_020391e8 mScrollPos;
-    /* 428 */ UnkStruct_020391e8 mTextureCoordEnd;
-    /* 434 */ UnkStruct_020391e8 mScrollPerCall;
-    /* 440 */ UnkStruct_020391e8 mSlotPosScale;
-    /* 44c */ UnkStruct_020391e8 mTextureOffset;
-    /* 458 */ UnkStruct_020391e8 mDrawOffset;
+    /* 400 */ Vector mDrawPos;
+    /* 410 */ PlaneVector mQuadOffset;
+    /* 41c */ PlaneVector mScrollPos;
+    /* 428 */ PlaneVector mTextureCoordEnd;
+    /* 434 */ PlaneVector mScrollPerCall;
+    /* 440 */ PlaneVector mSlotPosScale;
+    /* 44c */ PlaneVector mTextureOffset;
+    /* 458 */ PlaneVector mDrawOffset;
     /* 464 */ s16 mQuadWidth;
     /* 466 */ s16 mQuadHeight;
     /* 468 */ s16 mGridWidth;
@@ -717,35 +717,35 @@ public:
     void StartFall();
     void SetNopHandlerFunc();
     void StartOnCrossedTile();
-    BOOL TryStartLargeOrbitTopLeft(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL TryStartLargeOrbitTopRight(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL TryStartLargeOrbitBottomRight(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL TryStartLargeOrbitBottomLeft(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL TryStartSmallOrbitTopLeft(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL TryStartSmallOrbitTopRight(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL TryStartSmallOrbitBottomLeft(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL TryStartSmallOrbitBottomRight(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL TryStartTileCenterOrbit(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL TryStartSteepLowerLeft(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL TryStartSteepLowerRight(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL TryStartSteepRiseLeft(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL TryStartSteepRiseRight(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL TryStartShallowLowerBottom(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL TryStartShallowLowerTop(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL TryStartShallowRiseTop(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL TryStartShallowRiseBottom(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL func_ov010_020f3860(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL func_ov010_020f39a0(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL func_ov010_020f3ab4(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL func_ov010_020f3bf4(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL TryStartDiagonalLower(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL TryStartDiagonalRise(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL DoesMotionCrossCircle(s32 b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-    BOOL TryGetCrossingYAtZeroX(s32 b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d, s32 *e);
+    BOOL TryStartLargeOrbitTopLeft(PlaneVector *b, PlaneVector *c, PlaneVector *d);
+    BOOL TryStartLargeOrbitTopRight(PlaneVector *b, PlaneVector *c, PlaneVector *d);
+    BOOL TryStartLargeOrbitBottomRight(PlaneVector *b, PlaneVector *c, PlaneVector *d);
+    BOOL TryStartLargeOrbitBottomLeft(PlaneVector *b, PlaneVector *c, PlaneVector *d);
+    BOOL TryStartSmallOrbitTopLeft(PlaneVector *b, PlaneVector *c, PlaneVector *d);
+    BOOL TryStartSmallOrbitTopRight(PlaneVector *b, PlaneVector *c, PlaneVector *d);
+    BOOL TryStartSmallOrbitBottomLeft(PlaneVector *b, PlaneVector *c, PlaneVector *d);
+    BOOL TryStartSmallOrbitBottomRight(PlaneVector *b, PlaneVector *c, PlaneVector *d);
+    BOOL TryStartTileCenterOrbit(PlaneVector *b, PlaneVector *c, PlaneVector *d);
+    BOOL TryStartSteepLowerLeft(PlaneVector *b, PlaneVector *c, PlaneVector *d);
+    BOOL TryStartSteepLowerRight(PlaneVector *b, PlaneVector *c, PlaneVector *d);
+    BOOL TryStartSteepRiseLeft(PlaneVector *b, PlaneVector *c, PlaneVector *d);
+    BOOL TryStartSteepRiseRight(PlaneVector *b, PlaneVector *c, PlaneVector *d);
+    BOOL TryStartShallowLowerBottom(PlaneVector *b, PlaneVector *c, PlaneVector *d);
+    BOOL TryStartShallowLowerTop(PlaneVector *b, PlaneVector *c, PlaneVector *d);
+    BOOL TryStartShallowRiseTop(PlaneVector *b, PlaneVector *c, PlaneVector *d);
+    BOOL TryStartShallowRiseBottom(PlaneVector *b, PlaneVector *c, PlaneVector *d);
+    BOOL func_ov010_020f3860(PlaneVector *b, PlaneVector *c, PlaneVector *d);
+    BOOL func_ov010_020f39a0(PlaneVector *b, PlaneVector *c, PlaneVector *d);
+    BOOL func_ov010_020f3ab4(PlaneVector *b, PlaneVector *c, PlaneVector *d);
+    BOOL func_ov010_020f3bf4(PlaneVector *b, PlaneVector *c, PlaneVector *d);
+    BOOL TryStartDiagonalLower(PlaneVector *b, PlaneVector *c, PlaneVector *d);
+    BOOL TryStartDiagonalRise(PlaneVector *b, PlaneVector *c, PlaneVector *d);
+    BOOL DoesMotionCrossCircle(s32 b, PlaneVector *c, PlaneVector *d);
+    BOOL TryGetCrossingYAtZeroX(s32 b, PlaneVector *c, PlaneVector *d, s32 *e);
     BOOL TryReverseOnBlock();
     void ClearBlockOffsets();
     void ReverseSpeed();
-    BOOL TryGetCrossingOnSlopeLine(s32 b, s32 c, UnkStruct_020391e8 *d, UnkStruct_020391e8 *e, UnkStruct_020391e8 *f);
+    BOOL TryGetCrossingOnSlopeLine(s32 b, s32 c, PlaneVector *d, PlaneVector *e, PlaneVector *f);
 
     /* 00 */ UnkStruct_020030d8 mBlockOffsets[3];
     /* 24 */ Unk020ea010Fn mHandlerFunc;
@@ -766,7 +766,7 @@ public:
 
 class ThreePartQuad {
 public:
-    void DrawQuadsOfLength(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s32 c, u16 d);
+    void DrawQuadsOfLength(Vector *a, Vector *b, s32 c, u16 d);
     void SetupWithFlipBits(s32 a);
     void SetScale(s32 a);
     void SetupTextureParams();
@@ -776,7 +776,7 @@ public:
     /* 08 */ TextureParams mFirstTextureParams;
     /* 10 */ TextureParams mMiddleTextureParams;
     /* 18 */ TextureParams mLastTextureParams;
-    /* 20 */ UnkStruct_02039208 mScale;
+    /* 20 */ Vector mScale;
     /* 30 */ u8 mFlipBits;
     /* 31 */ u8 pad_31[3];
 };
@@ -836,7 +836,7 @@ public:
 
     /* 3f4 */ ThreePartQuad mThreePartQuad;
     /* 428 */ UnkStruct_020030e8 mLine;
-    /* 498 */ UnkStruct_02039208 mDrawOffset;
+    /* 498 */ Vector mDrawOffset;
     /* 4a8 */ Unk02126d18FnA mCurrentFunc;
     /* 4b0 */ Unk02126d18Fn mDrawFunc;
     /* 4b8 */ s32 mLength;

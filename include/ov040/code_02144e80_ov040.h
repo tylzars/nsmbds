@@ -33,9 +33,9 @@ public:
 
     /* 4a0 */ Unk021469c4Fn *mCurrentFuncEntry;
     /* 4a4 */ s32 mUnk_4a4;
-    /* 4a8 */ UnkStruct_02039208 mUnk_4a8;
-    /* 4b8 */ UnkStruct_02039208 mUnk_4b8;
-    /* 4c8 */ UnkStruct_02039208 mUnk_4c8;
+    /* 4a8 */ Vector mUnk_4a8;
+    /* 4b8 */ Vector mUnk_4b8;
+    /* 4c8 */ Vector mUnk_4c8;
     /* 4d8 */ UnkStruct_0200abc4 mUnk_4d8;
     /* 504 */ s32 mUnk_504;
     /* 508 */ u8 pad_508[4];
@@ -62,7 +62,7 @@ extern Unk021469c4Fn data_ov040_02146c50;
 
 extern const Unk0216c014 data_ov040_021464b0;
 extern const Unk0216c014 data_ov040_021464bc;
-extern const Unk020a47a0 data_ov040_021464c8;
+extern const ColliderParams data_ov040_021464c8;
 
 extern const s32 data_ov040_021464e4[8][3];
 

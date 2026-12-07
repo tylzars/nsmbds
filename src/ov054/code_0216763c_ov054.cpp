@@ -8,7 +8,7 @@ Unk020ab18cA data_ov054_02170688 = {-0x10000, 0x10000, 0x10000, 0x8000, NULL, NU
 
 Unk0204c9a4W data_ov054_0217067c = {{func_ov054_02167abc, 0x48, 0x54}, 0};
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk021706acFn data_ov054_02172624 = &UnkStruct_021706ac::func_ov054_02167900;
 
@@ -82,12 +82,12 @@ s32 UnkStruct_021706ac::TryInitOnCreate() {
     mUnk_3f8.InitFromRecord(this, &data_ov054_02170688, 0, 0, &mUnk_464);
     mUnk_3f8.mUnk_6a = 0xc0;
     mUnk_3f8.AddToList();
-    mEndBoundsSize.mUnk_04 = 0x20;
-    mEndBoundsSize.mUnk_08 = 0x10;
-    mBoundsOffset.mUnk_04 = 0;
-    mBoundsOffset.mUnk_08 = 8;
-    mViewBoundsSize.mUnk_04 = 0x20;
-    mViewBoundsSize.mUnk_08 = 0x10;
+    mEndBoundsSize.mX = 0x20;
+    mEndBoundsSize.mY = 0x10;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 8;
+    mViewBoundsSize.mX = 0x20;
+    mViewBoundsSize.mY = 0x10;
     mVelocity.x = 0;
     mVelocity.y = 0;
     mVelocity.z = 0;

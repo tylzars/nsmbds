@@ -11,7 +11,7 @@
 const ChainParams gDefaultChainParams[2] = {{0x8000, 0x4000, 0x4000, 0x30, 0}, {0xa000, 0x2000, 0x4000, 0x12, 0}};
 const u32 gNinePartQuadFileIds[5] = {0xc7130618, 0xc7020557, 0xc7030558, 0xc7000555, 0xc7010556};
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 DirectionFactors gShakeDirections[8] = {{0, 1}, {1, 1}, {1, 0}, {1, -1}, {0, -1}, {-1, -1}, {-1, 0}, {-1, 1}};
 

@@ -303,16 +303,16 @@ void EntryButton::InitEntryButton(s32 entryIndex) {
 
 void EntryButton::StartSlideIn() {
     s32 rowValue = data_ov130_02138c18[mEntryIndex];
-    mSlideTarget.mUnk_04 = 0x48000;
-    mSlideTarget.mUnk_08 = rowValue << 12;
-    UnkStruct_020391e8 slideTarget;
-    slideTarget.mUnk_04 = mSlideTarget.mUnk_04;
-    slideTarget.mUnk_08 = mSlideTarget.mUnk_08;
+    mSlideTarget.mX = 0x48000;
+    mSlideTarget.mY = rowValue << 12;
+    PlaneVector slideTarget;
+    slideTarget.mX = mSlideTarget.mX;
+    slideTarget.mY = mSlideTarget.mY;
     StartLinearMove(&slideTarget, 0x10000);
 }
 
 BOOL EntryButton::IsAtSlideTarget() {
-    if (mSlideTarget.mUnk_04 == (mPosX << 12) && mSlideTarget.mUnk_08 == (mPosY << 12)) {
+    if (mSlideTarget.mX == (mPosX << 12) && mSlideTarget.mY == (mPosY << 12)) {
         return 1;
     }
     return 0;
@@ -358,11 +358,11 @@ void RoundCountButton::InitRoundCountButton(s32 buttonIndex) {
 }
 
 void RoundCountButton::StartSlideIn() {
-    mSlideTarget.mUnk_04 = data_ov130_02138c14[mButtonIndex] << 12;
-    mSlideTarget.mUnk_08 = 0x62000;
-    UnkStruct_020391e8 slideTarget;
-    slideTarget.mUnk_04 = mSlideTarget.mUnk_04;
-    slideTarget.mUnk_08 = mSlideTarget.mUnk_08;
+    mSlideTarget.mX = data_ov130_02138c14[mButtonIndex] << 12;
+    mSlideTarget.mY = 0x62000;
+    PlaneVector slideTarget;
+    slideTarget.mX = mSlideTarget.mX;
+    slideTarget.mY = mSlideTarget.mY;
     StartLinearMove(&slideTarget, 0x10000);
 }
 

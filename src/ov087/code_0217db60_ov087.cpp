@@ -18,7 +18,7 @@
 #include "autoload_3/data_0208b6e8.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
@@ -52,13 +52,13 @@ s32 WMaruta::Release() {
 void WMaruta::NotifyEndRequested() {}
 
 s32 WMaruta::DrawObject() {
-    UnkStruct_02039208 v1 = mPos;
-    UnkStruct_020391f8 v2 = mRotation;
+    Vector v1 = mPos;
+    Rotation v2 = mRotation;
     func_ov000_020a04c0(&v1, &v2, 1);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    func_0204485c(&data_0208b6e8, v2.mUnk_08);
-    func_020448b4(&data_0208b6e8, v2.mUnk_04);
-    func_02044888(&data_0208b6e8, v2.mUnk_06);
+    func_0204485c(&data_0208b6e8, v2.mAngleZ);
+    func_020448b4(&data_0208b6e8, v2.mAngleX);
+    func_02044888(&data_0208b6e8, v2.mAngleY);
     mWMarutaNsbmd.mUnk_60 = data_0208b6e8;
     mWMarutaNsbmd.DrawWithScale(&mScale);
     return TRUE;
@@ -92,7 +92,7 @@ BOOL WMaruta::AdvanceNormalState() {
             mUnk_484.AddToList();
         }
     }
-    mRotation.mUnk_04 = mRotation.mUnk_04 + (s16) mMoveSpeed;
+    mRotation.mAngleX = mRotation.mAngleX + (s16) mMoveSpeed;
     mUnk_484.func_0201bc30(MUL_FIXED12_ROUNDED(data_02080304[(mUnk_4f4 >> 4) * 2 + 1], 0x20000), mScale.y);
     mUnk_484.RefreshPointsFromOwner();
     RequestEndIfOutOfBounds(0);

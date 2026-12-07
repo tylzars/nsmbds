@@ -38,8 +38,8 @@ public:
 
 class RotatedStrip {
 public:
-    void ProjectRotatedPoint(UnkStruct_02039208 *a, UnkStruct_02039208 *b);
-    void FlushAndDrawStrip(UnkStruct_02039208 *a);
+    void ProjectRotatedPoint(Vector *a, Vector *b);
+    void FlushAndDrawStrip(Vector *a);
     void InitWithAngle(u16 a);
     void UpdateStripVertices();
 
@@ -51,8 +51,8 @@ public:
 };
 
 extern Unk021271f0Fn gDefaultCurrentFunc;
-extern const Unk020a47a0 data_ov010_02122568;
-extern const Unk020a47a0 data_ov010_02122584;
+extern const ColliderParams data_ov010_02122568;
+extern const ColliderParams data_ov010_02122584;
 extern const u32 gIDokanTextureIndices[6];
 extern const u8 gPartQuadBarTextureSourceIndices[56];
 extern const u8 data_ov010_02122630[];

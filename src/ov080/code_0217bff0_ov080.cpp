@@ -21,7 +21,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Process *func_ov080_0217d23c() {
     return new Gamaguchi();
@@ -54,7 +54,7 @@ void Gamaguchi::AdvanceCurrentFuncOrDefault() {
 }
 
 void Gamaguchi::func_ov080_0217d0dc() {
-    UnkStruct_02039208 v1(mPos.x, mPos.y + 0x8000, 0);
+    Vector v1(mPos.x, mPos.y + 0x8000, 0);
     CreateWithStartValues(0x42, 3, &v1, 0, 0, 0);
 }
 
@@ -66,11 +66,11 @@ static inline BOOL func_ov080_0217c5f8_inline(Unk0217bff0Fn *a, Unk0217bff0Fn *b
 }
 
 static inline void func_ov080_0217c32c_inline(Gamaguchi *a, u32 b) {
-    UnkStruct_02039208 v1(a->mPos.x, a->mPos.y + 0xc000, a->mPos.z);
+    Vector v1(a->mPos.x, a->mPos.y + 0xc000, a->mPos.z);
     CreateEmitterAt(b, &v1);
 }
 
-void Gamaguchi::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
+void Gamaguchi::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     BOOL v3 = FALSE;
     if (func_ov080_0217c5f8_inline(mCurrentFuncEntry, &data_ov080_0217db40)) {
         v3 = TRUE;
@@ -120,7 +120,7 @@ void Gamaguchi::ReactToGroundPoundDive() {
     mDefeated = 1;
     mCollider.RemoveFromColliderList();
     SlotPlayer *v3 = GetObjectBySlot(mOwnerSlot);
-    UnkStruct_02039208 v4 = ComputeVectorSum(&mPos, &mCenterOffset);
+    Vector v4 = ComputeVectorSum(&mPos, &mCenterOffset);
     if (v3->mUnk_7b7 < 10) {
         v3->mUnk_7b7 = v3->mUnk_7b7 + 1;
     }
@@ -182,7 +182,7 @@ BOOL Gamaguchi::func_ov080_0217cb80() {
     } else if (v1 != -1) {
         if (func_ov000_02099250(0x50000, 0x40000) != 0) {
             SetCurrentFunc(&data_ov080_0217db20);
-            UnkStruct_02039208 v2(mPos.x, mPos.y + 0xc000, mPos.z);
+            Vector v2(mPos.x, mPos.y + 0xc000, mPos.z);
             CreateEmitterAt(0x6b, &v2);
         }
     }
@@ -216,7 +216,7 @@ BOOL Gamaguchi::func_ov080_0217c9e4() {
         mVelocity.z = 0;
         mFirstTimer = 4;
         mFacing = func_ov000_0209acd4(this, &mPos) ^ 1;
-        mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
+        mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
     } else if (v1 != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -240,14 +240,14 @@ BOOL Gamaguchi::func_ov080_0217c5f8() {
         mCurrentFuncStep = v1 + 1;
         mUnk_3f4.StartAnimation(0, 0x40000000, 0x1000, 0);
         mFacing = func_ov000_0209acd4(this, &mPos) ^ 1;
-        mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
+        mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
         mVelocity.x = data_ov080_0217d308[mFacing];
         mVelocity.y = 0x4000;
         mVelocity.z = 0;
         StartSoundId(0x9f, &mPos);
         mUnk_4d8 = 0;
         mUnk_4c4 = 0;
-        UnkStruct_02039208 v2(mPos.x + data_ov080_0217d300[mFacing], mPos.y, mPos.z);
+        Vector v2(mPos.x + data_ov080_0217d300[mFacing], mPos.y, mPos.z);
         CreateEmitterAt(0x6e, &v2);
     } else if (v1 != -1) {
         if (mUnk_4d4 != 0) {
@@ -306,7 +306,7 @@ BOOL Gamaguchi::func_ov080_0217c5f8() {
         }
         if (v3 != 0) {
             StartSoundId(0x9f, &mPos);
-            UnkStruct_02039208 v4(mPos.x + data_ov080_0217d300[mFacing], mPos.y, mPos.z);
+            Vector v4(mPos.x + data_ov080_0217d300[mFacing], mPos.y, mPos.z);
             CreateEmitterAt(0x6e, &v4);
         }
         AdvanceRotationToLimit(data_ov000_020c4ec8, data_ov000_020c4ed0);
@@ -381,7 +381,7 @@ BOOL Gamaguchi::func_ov080_0217c32c() {
         RequestEndAndAdjustEntry(1);
         func_ov080_0217c32c_inline(this, 0x6c);
         func_ov080_0217c32c_inline(this, 0x6d);
-        UnkStruct_02039208 v4(mPos.x, mPos.y + 0x10000, 0);
+        Vector v4(mPos.x, mPos.y + 0x10000, 0);
         func_ov000_0209e49c(&v4, 3, GetCurrentSlotObject()->mOwnerSlot, 0x30000000, 1, 0);
     }
     return TRUE;
@@ -423,22 +423,22 @@ s32 Gamaguchi::TryInitOnCreate() {
     mUnk_1d0.SetBoundsFromObject(this, &data_ov080_0217d328, &data_ov080_0217d310, &data_ov080_0217d31c, 0);
     mCollider.SetupCollider(this, &data_ov080_0217d344, 0);
     mCollider.AddToColliderList();
-    mUnk_4a0.mUnk_04 = 0;
-    mUnk_4a0.mUnk_08 = 0x10000;
-    mUnk_4ac.mUnk_04 = 0;
-    mUnk_4ac.mUnk_08 = 0;
+    mUnk_4a0.mX = 0;
+    mUnk_4a0.mY = 0x10000;
+    mUnk_4ac.mX = 0;
+    mUnk_4ac.mY = 0;
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x10000;
     mCenterOffset.z = 0;
     mUnk_4b9 = 0xff;
     mUnk_4b8 = 0;
     mUnk_49c = -1;
-    mEndBoundsSize.mUnk_04 = 0x100;
-    mEndBoundsSize.mUnk_08 = 0x80;
-    mBoundsOffset.mUnk_04 = 0;
-    mBoundsOffset.mUnk_08 = 0x40;
-    mViewBoundsSize.mUnk_04 = 0;
-    mViewBoundsSize.mUnk_08 = 0;
+    mEndBoundsSize.mX = 0x100;
+    mEndBoundsSize.mY = 0x80;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0x40;
+    mViewBoundsSize.mX = 0;
+    mViewBoundsSize.mY = 0;
     mTargetVelocity.x = 0x4000;
     mTargetVelocity.y = -0x4000;
     mTargetVelocity.z = 0;
@@ -491,5 +491,5 @@ const Unk0216c014 data_ov080_0217d310 = {0, 0, 0x10000};
 const Unk0216c014 data_ov080_0217d31c = {0, 0xc000, 0x8000};
 const Unk0216c014 data_ov080_0217d328 = {0, 0, 0};
 const s32 data_ov080_0217d334[4] = {0x280, 0x280, 0x200, 0x180};
-const Unk020a47a0 data_ov080_0217d344 = {0, 0xc000, 0xc000, 0xc000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
+const ColliderParams data_ov080_0217d344 = {0, 0xc000, 0xc000, 0xc000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
 Unk0204c9a4W data_ov080_0217d968 = {{func_ov080_0217d23c, 0x76, 0x88}, LoadGamaguchiFiles};

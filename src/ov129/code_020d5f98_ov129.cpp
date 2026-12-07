@@ -141,7 +141,7 @@ void UnkStruct_020d9000::ResetForStartCode(s32 startCode) {
     Unk0211554c startPosYTable = gGroupStartPosYByPlayerCount;
     Unk0211554c spacingYTable = gGroupSpacingYByPlayerCount;
     s32 countIndex = data_02088804 - 2;
-    UnkStruct_020391e8 groupPos = UnkStruct_020391e8(0, startPosYTable.mUnk_00[countIndex]);
+    PlaneVector groupPos = PlaneVector(0, startPosYTable.mUnk_00[countIndex]);
     s32 spacingY = spacingYTable.mUnk_00[countIndex];
     for (s32 i = 0; i < 4; i++) {
         PlayerDice *playerDice = &mPlayerDice[i];
@@ -149,35 +149,35 @@ void UnkStruct_020d9000::ResetForStartCode(s32 startCode) {
         playerDice->ResetFlagsAndDice();
         counter->func_ov129_020bc950();
         if (i == data_020887f0) {
-            mPlayerDice[i].mPos.mUnk_04 = 0;
-            mPlayerDice[i].mPos.mUnk_08 = 0;
-            mPlayerDice[i].mTargetPos.mUnk_04 = 0;
-            mPlayerDice[i].mTargetPos.mUnk_08 = 0;
+            mPlayerDice[i].mPos.mX = 0;
+            mPlayerDice[i].mPos.mY = 0;
+            mPlayerDice[i].mTargetPos.mX = 0;
+            mPlayerDice[i].mTargetPos.mY = 0;
         } else {
-            mPlayerDice[i].mPos.mUnk_04 = groupPos.mUnk_04;
-            mPlayerDice[i].mPos.mUnk_08 = groupPos.mUnk_08;
-            mPlayerDice[i].mTargetPos.mUnk_04 = groupPos.mUnk_04;
-            mPlayerDice[i].mTargetPos.mUnk_08 = groupPos.mUnk_08;
+            mPlayerDice[i].mPos.mX = groupPos.mX;
+            mPlayerDice[i].mPos.mY = groupPos.mY;
+            mPlayerDice[i].mTargetPos.mX = groupPos.mX;
+            mPlayerDice[i].mTargetPos.mY = groupPos.mY;
             mPlayerDice[i].mLayer = 1;
             mPlayerCounters[i].mLayer = 1;
-            groupPos.mUnk_08 += spacingY;
+            groupPos.mY += spacingY;
         }
         mPlayerCounters[i].mAnchorPos = &playerDice->mPos;
-        UnkStruct_020391e8 tallyScreenPos(counter->GetTallyPos());
-        UnkStruct_020391e8 amountScreenPos(counter->GetAmountPos());
+        PlaneVector tallyScreenPos(counter->GetTallyPos());
+        PlaneVector amountScreenPos(counter->GetAmountPos());
         if (i != data_020887f0) {
-            tallyScreenPos.mUnk_08 -= (GetScreenGap() + 192) << 12;
-            amountScreenPos.mUnk_08 -= (GetScreenGap() + 192) << 12;
+            tallyScreenPos.mY -= (GetScreenGap() + 192) << 12;
+            amountScreenPos.mY -= (GetScreenGap() + 192) << 12;
         }
     }
     gPlayerOrderIndex = 0;
     data_ov129_02121d98 = 0;
     LoadChangeIconsToSubObjVram();
     for (s32 j = 0; j < 4; j++) {
-        UnkStruct_020391e8 zeroForShown(0, 0);
-        UnkStruct_020391e8 zeroForPayout(0, 0);
-        mIsPayoutShownByPlayer[j] = zeroForShown.mUnk_04;
-        mPayoutAmountByPlayer[j] = zeroForPayout.mUnk_04;
+        PlaneVector zeroForShown(0, 0);
+        PlaneVector zeroForPayout(0, 0);
+        mIsPayoutShownByPlayer[j] = zeroForShown.mX;
+        mPayoutAmountByPlayer[j] = zeroForPayout.mX;
     }
     if (startCode == 0) {
         StartDiceArrival();
@@ -245,7 +245,7 @@ BOOL UnkStruct_020d9000::IsConfirmHandlerAndGroupsAtTargets() {
     s32 i = 0;
     PlayerDice *currentGroup = mPlayerDice;
     for (; i < 4; i++) {
-        if (currentGroup->mPos.IsNotEqualTo(&currentGroup->mTargetPos.mUnk_04) != 0) {
+        if (currentGroup->mPos.IsNotEqualTo(&currentGroup->mTargetPos.mX) != 0) {
             return FALSE;
         }
         currentGroup++;
@@ -426,7 +426,7 @@ void UnkStruct_020d9000::AdvanceConfirmTouchByPlayerOrder() {
     PlayerDice *currentGroup = mPlayerDice;
     for (; i < 4; i++) {
         if ((data_02088854[i] & 2) != 0) {
-            if (((&currentGroup->mTargetPos))->IsNotEqualTo(&currentGroup->mPos.mUnk_04) != 0) {
+            if (((&currentGroup->mTargetPos))->IsNotEqualTo(&currentGroup->mPos.mX) != 0) {
                 return;
             }
         }
@@ -482,7 +482,7 @@ void UnkStruct_020d9000::AdvanceGroupsAtTargetsAfterConfirms() {
     PlayerDice *currentGroup = mPlayerDice;
     for (; i < 4; i++) {
         if ((data_02088854[i] & 2) != 0) {
-            if (currentGroup->mTargetPos.IsNotEqualTo(&currentGroup->mPos.mUnk_04) != 0) {
+            if (currentGroup->mTargetPos.IsNotEqualTo(&currentGroup->mPos.mX) != 0) {
                 return;
             }
         }
@@ -501,7 +501,7 @@ void UnkStruct_020d9000::AdvanceGroupsAtTargetsBeforeSort() {
     s32 i = 0;
     PlayerDice *currentGroup = mPlayerDice;
     for (; i < 4; i++) {
-        if (currentGroup->mPos.IsNotEqualTo(&currentGroup->mTargetPos.mUnk_04) != 0) {
+        if (currentGroup->mPos.IsNotEqualTo(&currentGroup->mTargetPos.mX) != 0) {
             return;
         }
         currentGroup++;
@@ -558,7 +558,7 @@ void UnkStruct_020d9000::StartRepeatKindEntries() {
     s32 entryLeft;
     s32 entryTop;
     PlayerDice *currentGroup;
-    UnkStruct_020391e8 *groupPosPtr;
+    PlaneVector *groupPosPtr;
 
     mUnk_1f10 = 1;
     i = 0;
@@ -566,8 +566,8 @@ void UnkStruct_020d9000::StartRepeatKindEntries() {
     for (; i < 4; i++) {
         if ((data_02088854[i] & 2) != 0) {
             groupPosPtr = &currentGroup->mPos;
-            entryLeft = (groupPosPtr->mUnk_04 >> 12) + 128;
-            entryTop = (groupPosPtr->mUnk_08 >> 12) + 120;
+            entryLeft = (groupPosPtr->mX >> 12) + 128;
+            entryTop = (groupPosPtr->mY >> 12) + 120;
             if (i != data_020887f0) {
                 entryTop += 64;
             }
@@ -714,7 +714,7 @@ void UnkStruct_020d9000::StartCountersToFinalPositions() {
     mBlinkingValueMask = 0;
     for (s32 i = 0; i < 4; i++) {
         if ((data_02088854[i] & 2) != 0) {
-            UnkStruct_020391e8 finalPos(gFinalCounterPosXByPlayer[i], 32768);
+            PlaneVector finalPos(gFinalCounterPosXByPlayer[i], 32768);
             mPlayerCounters[i].StartOffsetMoveToPos(&finalPos);
         }
     }
@@ -860,7 +860,7 @@ s32 UnkStruct_020d9000::DrawObject() {
                 drawY = localDrawY;
                 drawMode = localDrawMode;
             } else {
-                UnkStruct_020391e8 counterScreenPos = mPlayerCounters[i].GetAmountPos();
+                PlaneVector counterScreenPos = mPlayerCounters[i].GetAmountPos();
                 drawY = nextDrawY + 160;
                 drawX = otherDrawX;
                 drawMode = otherDrawMode;
@@ -1273,18 +1273,18 @@ void MultiDie::StartMoveAllToRowY() {
     }
 }
 
-void MultiDie::InitWithHomePosAndOwner(UnkStruct_020391e8 *homePos, PlayerDice *owner) {
+void MultiDie::InitWithHomePosAndOwner(PlaneVector *homePos, PlayerDice *owner) {
     mOwner = owner;
-    mPos.mUnk_04 = homePos->mUnk_04;
-    UnkStruct_020391e8 *posPtr = &mPos;
-    mPos.mUnk_08 = homePos->mUnk_08;
-    mHomePos.mUnk_04 = posPtr->mUnk_04;
-    mHomePos.mUnk_08 = posPtr->mUnk_08;
-    mPos.mUnk_08 = GetOffscreenPosY();
-    mPos.mUnk_04 = 524288;
-    mSpeedPerCall = (ComputePairDifference(&mHomePos, &mPos.mUnk_04)).ComputeMultiplied(256);
-    if (mSpeedPerCall.mUnk_04 < 0) {
-        mSpeedPerCall.mUnk_04 = -mSpeedPerCall.mUnk_04;
+    mPos.mX = homePos->mX;
+    PlaneVector *posPtr = &mPos;
+    mPos.mY = homePos->mY;
+    mHomePos.mX = posPtr->mX;
+    mHomePos.mY = posPtr->mY;
+    mPos.mY = GetOffscreenPosY();
+    mPos.mX = 524288;
+    mSpeedPerCall = (ComputePairDifference(&mHomePos, &mPos.mX)).ComputeMultiplied(256);
+    if (mSpeedPerCall.mX < 0) {
+        mSpeedPerCall.mX = -mSpeedPerCall.mX;
     }
     mImageIndexFixed = 0;
     mIsRevealed = 0;
@@ -1292,13 +1292,13 @@ void MultiDie::InitWithHomePosAndOwner(UnkStruct_020391e8 *homePos, PlayerDice *
 }
 
 void MultiDie::ResetKeepingHomePos() {
-    mPos.mUnk_04 = mHomePos.mUnk_04;
-    mPos.mUnk_08 = mHomePos.mUnk_08;
-    mPos.mUnk_08 = GetOffscreenPosY();
-    mPos.mUnk_04 = 524288;
-    mSpeedPerCall = (ComputePairDifference(&mHomePos, &mPos.mUnk_04)).ComputeMultiplied(256);
-    if (mSpeedPerCall.mUnk_04 < 0) {
-        mSpeedPerCall.mUnk_04 = -mSpeedPerCall.mUnk_04;
+    mPos.mX = mHomePos.mX;
+    mPos.mY = mHomePos.mY;
+    mPos.mY = GetOffscreenPosY();
+    mPos.mX = 524288;
+    mSpeedPerCall = (ComputePairDifference(&mHomePos, &mPos.mX)).ComputeMultiplied(256);
+    if (mSpeedPerCall.mX < 0) {
+        mSpeedPerCall.mX = -mSpeedPerCall.mX;
     }
     mState = 0;
     mImageIndexFixed = 0;
@@ -1318,8 +1318,8 @@ void MultiDie::AdvanceState() {
             func_0204354c(&mTimer, 0, 1);
             return;
         }
-        BOOL isRowReached = ApproachTargetValue(&mPos.mUnk_08, mHomePos.mUnk_08, mSpeedPerCall.mUnk_08);
-        if (ApproachTargetValue(&mPos.mUnk_04, mHomePos.mUnk_04, mSpeedPerCall.mUnk_04) != 0 && isRowReached != 0) {
+        BOOL isRowReached = ApproachTargetValue(&mPos.mY, mHomePos.mY, mSpeedPerCall.mY);
+        if (ApproachTargetValue(&mPos.mX, mHomePos.mX, mSpeedPerCall.mX) != 0 && isRowReached != 0) {
             if (mOwner->mPlayerIndex == data_020887f0) {
                 func_ov130_021232a8(264);
             }
@@ -1333,33 +1333,32 @@ void MultiDie::AdvanceState() {
         ApproachTargetValue(&mImageIndexFixed, 0, 512);
     }
     if (mState == 3) {
-        ApproachTargetValue(&mPos.mUnk_08, mHomePos.mUnk_08 - 65536, 8192);
+        ApproachTargetValue(&mPos.mY, mHomePos.mY - 65536, 8192);
     } else if (mState == 5) {
-        BOOL isRowReachedAgain = ApproachTargetValue(&mPos.mUnk_08, mHomePos.mUnk_08, mSpeedPerCall.mUnk_08);
-        if (ApproachTargetValue(&mPos.mUnk_04, mHomePos.mUnk_04, mSpeedPerCall.mUnk_04) != 0 &&
-            isRowReachedAgain != 0) {
+        BOOL isRowReachedAgain = ApproachTargetValue(&mPos.mY, mHomePos.mY, mSpeedPerCall.mY);
+        if (ApproachTargetValue(&mPos.mX, mHomePos.mX, mSpeedPerCall.mX) != 0 && isRowReachedAgain != 0) {
             func_ov130_021232a8(264);
             mState = 2;
             mIsRevealed = 1;
         }
     } else if (mState == 2) {
-        ApproachTargetValue(&mPos.mUnk_08, mHomePos.mUnk_08, 16384);
+        ApproachTargetValue(&mPos.mY, mHomePos.mY, 16384);
     } else if (mState == 4 && mImageIndexFixed == 0) {
-        if (ApproachTargetValue(&mPos.mUnk_08, GetOffscreenPosY(), 32768) != 0) {
-            mPos.mUnk_04 = 524288;
+        if (ApproachTargetValue(&mPos.mY, GetOffscreenPosY(), 32768) != 0) {
+            mPos.mX = 524288;
             mState = 6;
             gMultiReplacedValueCounts[mValue]++;
             mValue = ComputeMultiValueAndLowerWeight();
         }
     } else if (mState == 7) {
-        if (ApproachTargetValue(&mPos.mUnk_04, mTargetPos.mUnk_04, 24576) != 0) {
+        if (ApproachTargetValue(&mPos.mX, mTargetPos.mX, 24576) != 0) {
             mState = 8;
         }
     } else if (mState == 9) {
-        ApproachTargetValue(&mPos.mUnk_08, 524288, 24576);
+        ApproachTargetValue(&mPos.mY, 524288, 24576);
     } else if (mState == 10) {
         if (func_0204354c(&mTimer, 0, 1) != 0) {
-            ApproachTargetValue(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
+            ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX);
         }
     }
     PlayerDice *owner = mOwner;
@@ -1392,8 +1391,8 @@ void MultiDie::AdvanceState() {
     if (mImageIndexFixed != 16384) {
         return;
     }
-    s32 penLeft = data_0208b4c8[mOwner->mPlayerIndex].mX - (mPos.mUnk_04 >> 12);
-    s32 penTop = data_0208b4c8[mOwner->mPlayerIndex].mY - (mPos.mUnk_08 >> 12);
+    s32 penLeft = data_0208b4c8[mOwner->mPlayerIndex].mX - (mPos.mX >> 12);
+    s32 penTop = data_0208b4c8[mOwner->mPlayerIndex].mY - (mPos.mY >> 12);
     if (penLeft > 7 && penLeft < 41 && penTop > -1 && penTop < 49) {
         if (oldState == 2) {
             func_ov130_021232bc(275);
@@ -1405,7 +1404,7 @@ void MultiDie::AdvanceState() {
     }
 }
 
-void MultiDie::DrawDieImage(UnkStruct_020391e8 groupPos) {
+void MultiDie::DrawDieImage(PlaneVector groupPos) {
     if (mState == 0) {
         return;
     }
@@ -1414,18 +1413,18 @@ void MultiDie::DrawDieImage(UnkStruct_020391e8 groupPos) {
             return;
         }
     }
-    UnkStruct_020391e8 screenPos;
+    PlaneVector screenPos;
     if (mOwner->mPlayerIndex == data_020887f0) {
-        screenPos = mPos.ComputeSum(&groupPos.mUnk_04);
+        screenPos = mPos.ComputeSum(&groupPos.mX);
     } else {
-        screenPos.mUnk_04 = (s32) (((s64) (mPos.mUnk_04 - 180224) * 3277 + 2048) >> 12) + 180224;
-        screenPos.mUnk_08 = mPos.mUnk_08;
-        screenPos.mUnk_04 += groupPos.mUnk_04;
-        screenPos.mUnk_08 += groupPos.mUnk_08;
+        screenPos.mX = (s32) (((s64) (mPos.mX - 180224) * 3277 + 2048) >> 12) + 180224;
+        screenPos.mY = mPos.mY;
+        screenPos.mX += groupPos.mX;
+        screenPos.mY += groupPos.mY;
     }
     s32 imageIndex = (mValue + 1) * 5;
-    s32 drawX = (screenPos.mUnk_04 >> 12) + 24;
-    s32 drawY = (screenPos.mUnk_08 >> 12) + 24;
+    s32 drawX = (screenPos.mX >> 12) + 24;
+    s32 drawY = (screenPos.mY >> 12) + 24;
     if (mOwner->mPlayerIndex == data_020887f0 || mOwner->mIsImageProgressShown != 0) {
         imageIndex += mImageIndexFixed >> 12;
     }
@@ -1479,17 +1478,17 @@ void UnkStruct_020d9000::DrawValueColumnAndConfirmButton() {
 }
 
 void MultiDie::StartMoveToColumn(s32 column) {
-    mTargetPos.mUnk_04 = (column * 40 + 44) << 12;
-    mTargetPos.mUnk_08 = 524288;
+    mTargetPos.mX = (column * 40 + 44) << 12;
+    mTargetPos.mY = 524288;
     mState = 7;
 }
 
 void MultiDie::StartMoveOffLeft() {
-    mTargetPos.mUnk_04 = -327680;
-    mTargetPos.mUnk_08 = mPos.mUnk_08;
-    mTimer = (524288 - mPos.mUnk_04) / 65536;
-    mSpeedPerCall.mUnk_04 = 65536;
-    mSpeedPerCall.mUnk_08 = 0;
+    mTargetPos.mX = -327680;
+    mTargetPos.mY = mPos.mY;
+    mTimer = (524288 - mPos.mX) / 65536;
+    mSpeedPerCall.mX = 65536;
+    mSpeedPerCall.mY = 0;
     mState = 10;
 }
 
@@ -1502,9 +1501,9 @@ void PlayerDice::InitDiceAtColumns(MultiDie *dice, u8 playerIndex) {
     mPlayerIndex = playerIndex;
     s32 columnPos = 44;
     for (s32 i = 0; i < 5; columnPos += 40, i++) {
-        UnkStruct_020391e8 startPos(columnPos << 12, 524288);
+        PlaneVector startPos(columnPos << 12, 524288);
         mDice[i].InitWithHomePosAndOwner(&startPos, this);
-        startPos.mUnk_08 = 65536;
+        startPos.mY = 65536;
     }
 }
 
@@ -1545,7 +1544,7 @@ s32 PlayerDice::DoesEveryDieHaveState(s32 state) {
 
 BOOL PlayerDice::DoesEveryDieShowFinalImageAtZeroX() {
     if (mDice->DoesEveryDieShowFinalImage() != 0) {
-        if (mPos.mUnk_04 == 0) {
+        if (mPos.mX == 0) {
             return TRUE;
         }
     }
@@ -1694,46 +1693,46 @@ UnkStruct_020d53f8::UnkStruct_020d53f8() : mOffsetPos(0, 0) {}
 
 void UnkStruct_020d53f8::InitForPlayerWithAmount(s32 a, s32 playerIndex) {
     UnkStruct_020bc97c::InitForPlayerWithAmount(a, playerIndex);
-    mAmountPos.mUnk_04 = 32768;
-    mAmountPos.mUnk_08 = 655360;
-    mTouchPos.mUnk_04 = 524288;
-    mTouchPos.mUnk_08 = 81920;
+    mAmountPos.mX = 32768;
+    mAmountPos.mY = 655360;
+    mTouchPos.mX = 524288;
+    mTouchPos.mY = 81920;
     if (playerIndex == data_020887f0) {
-        mTallyPos.mUnk_04 = 851968;
-        mTallyPos.mUnk_08 = 65536;
-        mMarkerPos.mUnk_04 = 65536;
-        mMarkerPos.mUnk_08 = 65536;
-        mAmountPos.mUnk_04 = 32768;
-        mAmountPos.mUnk_08 = 163840;
+        mTallyPos.mX = 851968;
+        mTallyPos.mY = 65536;
+        mMarkerPos.mX = 65536;
+        mMarkerPos.mY = 65536;
+        mAmountPos.mX = 32768;
+        mAmountPos.mY = 163840;
     } else {
-        mTallyPos.mUnk_04 = 851968;
-        mTallyPos.mUnk_08 = 524288;
-        mMarkerPos.mUnk_04 = 65536;
-        mMarkerPos.mUnk_08 = 557056;
-        mAmountPos.mUnk_04 = 32768;
-        mAmountPos.mUnk_08 = 655360;
+        mTallyPos.mX = 851968;
+        mTallyPos.mY = 524288;
+        mMarkerPos.mX = 65536;
+        mMarkerPos.mY = 557056;
+        mAmountPos.mX = 32768;
+        mAmountPos.mY = 655360;
     }
-    mTouchPos.mUnk_04 = 524288;
-    mTouchPos.mUnk_08 = 81920;
+    mTouchPos.mX = 524288;
+    mTouchPos.mY = 81920;
 }
 
-UnkStruct_020391e8 UnkStruct_020d53f8::GetAmountPos() {
-    UnkStruct_020391e8 v2 = mAmountPos.ComputeSum(&mAnchorPos->mUnk_04);
-    UnkStruct_020391e8 v1 = v2.ComputeSum(&mOffsetPos.mUnk_04);
+PlaneVector UnkStruct_020d53f8::GetAmountPos() {
+    PlaneVector v2 = mAmountPos.ComputeSum(&mAnchorPos->mX);
+    PlaneVector v1 = v2.ComputeSum(&mOffsetPos.mX);
     return v1;
 }
 
-UnkStruct_020391e8 UnkStruct_020d53f8::GetTouchPos() {
+PlaneVector UnkStruct_020d53f8::GetTouchPos() {
     return UnkStruct_020bc97c::GetTouchPos();
 }
 
-UnkStruct_020391e8 UnkStruct_020d53f8::GetTallyPos() {
-    return mTallyPos.ComputeSum(&mAnchorPos->mUnk_04);
+PlaneVector UnkStruct_020d53f8::GetTallyPos() {
+    return mTallyPos.ComputeSum(&mAnchorPos->mX);
 }
 
-UnkStruct_020391e8 UnkStruct_020d53f8::GetMarkerPos() {
-    UnkStruct_020391e8 v2 = mMarkerPos.ComputeSum(&mAnchorPos->mUnk_04);
-    UnkStruct_020391e8 v1 = v2.ComputeSum(&mOffsetPos.mUnk_04);
+PlaneVector UnkStruct_020d53f8::GetMarkerPos() {
+    PlaneVector v2 = mMarkerPos.ComputeSum(&mAnchorPos->mX);
+    PlaneVector v1 = v2.ComputeSum(&mOffsetPos.mX);
     return v1;
 }
 
@@ -1742,13 +1741,13 @@ BOOL UnkStruct_020d53f8::AdvanceTokenPayoutAndIsDone(s16 *payoutStartTimer, s16 
         return FALSE;
     }
     BOOL hasWinner = FALSE;
-    UnkStruct_020391e8 winnerOffsetPos(458752, 0);
+    PlaneVector winnerOffsetPos(458752, 0);
     BOOL isAllArrived = TRUE;
     if (gTallyTotal <= 0) {
         BOOL isPoolTimerZero = gLivePool->mTimer == 0 ? TRUE : FALSE;
         if (isPoolTimerZero != 0) {
-            winnerOffsetPos.mUnk_04 = 0;
-            winnerOffsetPos.mUnk_08 = 0;
+            winnerOffsetPos.mX = 0;
+            winnerOffsetPos.mY = 0;
         }
     }
     s32 i = 0;
@@ -1787,7 +1786,7 @@ BOOL UnkStruct_020d53f8::AdvanceTokenPayoutAndIsDone(s16 *payoutStartTimer, s16 
                     if ((data_02088854[k] & 2) != 0 && loserCounter->GetTally() != 0 && data_ov129_021219b8[k] == 0) {
                         loserCounter->RemoveFromTally(1);
                         loserCounter->RemoveFromAmount(1);
-                        UnkStruct_020391e8 tokenPos = loserCounter->GetAmountPos();
+                        PlaneVector tokenPos = loserCounter->GetAmountPos();
                         tokenPos.StartTokenToAmount(j, 1, loserCounter->mLayer);
                         hasMoved = 1;
                     }
@@ -1805,13 +1804,13 @@ BOOL UnkStruct_020d53f8::AdvanceTokenPayoutAndIsDone(s16 *payoutStartTimer, s16 
     return FALSE;
 }
 
-void UnkStruct_020d53f8::StartOffsetMoveToPos(UnkStruct_020391e8 *point) {
-    mTargetOffsetPos = ComputePairDifference(&ComputePairDifference(point, &mAnchorPos->mUnk_04), &mMarkerPos.mUnk_04);
+void UnkStruct_020d53f8::StartOffsetMoveToPos(PlaneVector *point) {
+    mTargetOffsetPos = ComputePairDifference(&ComputePairDifference(point, &mAnchorPos->mX), &mMarkerPos.mX);
     if (mLayer == 1) {
-        mOffsetPos.mUnk_08 -= (GetScreenGap() + 192) << 12;
+        mOffsetPos.mY -= (GetScreenGap() + 192) << 12;
         mLayer = -1;
     }
-    mSpeedPerCall = (ComputePairDifference(&mOffsetPos, &mTargetOffsetPos.mUnk_04)).ComputeLength();
+    mSpeedPerCall = (ComputePairDifference(&mOffsetPos, &mTargetOffsetPos.mX)).ComputeLength();
     mSpeedPerCall = mSpeedPerCall / 32;
 }
 

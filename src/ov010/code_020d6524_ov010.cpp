@@ -14,7 +14,7 @@
 #include "ov000/code_020ac7bc.h"
 #include "ov000/code_020b2408.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk02124ca4 data_ov010_02124ca4 = {func_ov010_020d67a0, 0x11d0115, 0};
 
@@ -38,22 +38,22 @@ s32 UnkStruct_02124cb8::TryInitOnCreate() {
         data_ov000_020cacac[v2] = v3;
     } else if (v1 & 0xff0) {
         s32 v4;
-        Unk020b2074A a;
-        a.mUnk_06 = -(mPos.y >> 12);
-        s16 b = a.mUnk_06;
+        AttributeRect a;
+        a.mBottom = -(mPos.y >> 12);
+        s16 b = a.mBottom;
         b = (s32) b;
         v4 = (s16) (-data_ov000_020cae70[v2][0] >> 12);
-        a.mUnk_04 = b - (s16) (mUnk_08 & 0xff0);
-        if (v4 > a.mUnk_04) {
-            a.mUnk_04 = v4;
+        a.mTop = b - (s16) (mUnk_08 & 0xff0);
+        if (v4 > a.mTop) {
+            a.mTop = v4;
         }
         if (mUnk_08 & 1) {
-            a.mUnk_00 = mPos.x >> 12;
-            a.mUnk_14 = 0x40;
+            a.mLeft = mPos.x >> 12;
+            a.mFlags = 0x40;
         } else {
-            a.mUnk_02 = mPos.x >> 12;
-            a.mUnk_02 += 16;
-            a.mUnk_14 = 0x80;
+            a.mRight = mPos.x >> 12;
+            a.mRight += 16;
+            a.mFlags = 0x80;
         }
         gTileMapView->ApplyAttributeRect(&a);
     } else if (v1 & 1) {

@@ -351,7 +351,7 @@ extern void *data_ov127_020b1cfc[5];
 extern const u8 gDrawingBgPalette[];
 
 class Camera;
-class UnkStruct_020391e8;
+class PlaneVector;
 extern Camera *gFirstCamera;
 extern Camera *gSecondCamera;
 extern Camera *data_ov128_0210439c;
@@ -364,7 +364,7 @@ void AddOamEntriesToSecondListEx(void *a, s32 b, s32 c, s32 d, s32 e);
 struct Unk020247c8;
 void AddOamEntryWithMatrix(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, void *g);
 
-void WriteQuaternionBetweenVectors(Quaternion *a, UnkStruct_02039208 *b, UnkStruct_02039208 *c);
+void WriteQuaternionBetweenVectors(Quaternion *a, Vector *b, Vector *c);
 void WriteRotationMatrixAtOrigin(Quaternion *a, MtxFx43 *b);
 
 void func_ov128_020bb608(s32 a, s32 b, s32 c);

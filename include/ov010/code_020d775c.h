@@ -45,12 +45,12 @@ public:
     void AdvanceCurrentFuncOrDefault();
 
     /* 3f4 */ void *mUnk_3f4;
-    /* 3f8 */ UnkStruct_02039208 mUnk_3f8;
-    /* 408 */ UnkStruct_02039208 mUnk_408;
-    /* 418 */ UnkStruct_020391e8 mPulseScale;
-    /* 424 */ UnkStruct_020391e8 mExtraScale;
+    /* 3f8 */ Vector mUnk_3f8;
+    /* 408 */ Vector mUnk_408;
+    /* 418 */ PlaneVector mPulseScale;
+    /* 424 */ PlaneVector mExtraScale;
     /* 430 */ Unk02125228Fn *mCurrentFuncEntry;
-    /* 434 */ UnkStruct_02039208 mUnk_434;
+    /* 434 */ Vector mUnk_434;
     /* 444 */ Unk020abcfc mUnk_444;
     /* 4b0 */ s32 mExtraScalePerCall;
     /* 4b4 */ u32 mUnk_4b4;

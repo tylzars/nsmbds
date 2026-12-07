@@ -11,7 +11,7 @@
 #include "ov010/code_02108bec.h"
 #include "ov010/code_020d9fe4.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 inline UnkStruct_02019c18::UnkStruct_02019c18() {}
 
@@ -43,7 +43,7 @@ void UnkStruct_02187620::func_ov097_0218775c(s32 a) {
     func_ov097_02187774();
 }
 
-void UnkStruct_02187620::func_ov097_02187620(UnkStruct_02039208 *a, u16 b) {
+void UnkStruct_02187620::func_ov097_02187620(Vector *a, u16 b) {
     a->SetTranslateScaleRotZAndAttr(&gDrawScale, b);
     s16 v1 = -mUnk_20;
     SetTexImageParamAndPlttBase(&mUnk_08[0]);

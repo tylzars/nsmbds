@@ -8,7 +8,7 @@
 #include "ov010/code_020e39dc.h"
 #include "ov010/code_020e24a8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 u8 gCycleFrames;
 u8 gHoldTimer;
@@ -17,21 +17,21 @@ u8 gQuarterTimer;
 u8 gCycleFrameIndex;
 u8 gHoldFrameIndex;
 
-UnkStruct_020391f8 gSpinRotation;
-UnkStruct_020391f8 gQuarterRotation;
+Rotation gSpinRotation;
+Rotation gQuarterRotation;
 
 extern "C" const u8 gHoldFrameCounts[4] = {0x32, 6, 6, 6};
 extern "C" const u8 gQuarterFrameCounts[4] = {0xc, 8, 8, 8};
 
 FrameCycles::FrameCycles() {
-    gSpinRotation.mUnk_04 = 0;
-    gSpinRotation.mUnk_06 = 0;
-    gSpinRotation.mUnk_08 = 0;
+    gSpinRotation.mAngleX = 0;
+    gSpinRotation.mAngleY = 0;
+    gSpinRotation.mAngleZ = 0;
     gCycleFrames = 0;
     gCycleFrameIndex = 0;
-    gQuarterRotation.mUnk_04 = 0;
-    gQuarterRotation.mUnk_06 = 0;
-    gQuarterRotation.mUnk_08 = 0;
+    gQuarterRotation.mAngleX = 0;
+    gQuarterRotation.mAngleY = 0;
+    gQuarterRotation.mAngleZ = 0;
     gQuarterFrameIndex = 0;
     gQuarterTimer = 12;
     gHoldFrameIndex = 0;
@@ -45,7 +45,7 @@ BOOL UpdateFrameCycles(void) {
     if (gCycleFrameIndex >= 4) {
         gCycleFrameIndex = gCycleFrameIndex - 4;
     }
-    gSpinRotation.mUnk_06 = gCycleFrames << 10;
+    gSpinRotation.mAngleY = gCycleFrames << 10;
     gCycleFrames++;
     if (gCycleFrames >= 0x40) {
         gCycleFrames = 0;
@@ -55,13 +55,13 @@ BOOL UpdateFrameCycles(void) {
         gQuarterFrameIndex = gQuarterFrameIndex + 1;
         if (gQuarterFrameIndex >= 4) {
             gQuarterFrameIndex = 0;
-            gQuarterRotation.mUnk_06 = gQuarterRotation.mUnk_06 + 0x3fff;
-            gQuarterRotation.mUnk_06 = gQuarterRotation.mUnk_06 & 0xc000;
+            gQuarterRotation.mAngleY = gQuarterRotation.mAngleY + 0x3fff;
+            gQuarterRotation.mAngleY = gQuarterRotation.mAngleY & 0xc000;
         }
         gQuarterTimer = gQuarterFrameCounts[gQuarterFrameIndex];
     }
     if (gQuarterFrameIndex != 0) {
-        gQuarterRotation.mUnk_06 = gQuarterRotation.mUnk_06 + 0x2aa;
+        gQuarterRotation.mAngleY = gQuarterRotation.mAngleY + 0x2aa;
     }
     gHoldTimer = gHoldTimer - 1;
     if (gHoldTimer == 0) {

@@ -8,5 +8,5 @@ public:
     virtual void StartFromRecord(Unk020bbb7cA *a);
     virtual void UpdateLiveItem() = 0;
     virtual void DrawLiveItem() = 0;
-    virtual void StartAtPosWithIndex(UnkStruct_020391e8 *a, s16 b) = 0;
+    virtual void StartAtPosWithIndex(PlaneVector *a, s16 b) = 0;
 };

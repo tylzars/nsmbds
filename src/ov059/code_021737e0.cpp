@@ -9,7 +9,7 @@
 #include "code_01ffc968.h"
 #include "ov011/code_0212b160.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk0204c9a4W data_ov059_02174868 = {{func_ov059_02174118, 0xcb, 0xfa}, LoadObjBellowsNsbmd};
 
@@ -77,13 +77,13 @@ void ObjBellows::func_ov059_02173ed8(s32 a) {
 
 void ObjBellows::func_ov059_02173e28(s32 a) {
     {
-        UnkStruct_020391e8 *v1 = &mUnk_484.mUnk_3c;
-        UnkStruct_020391e8 v2 = *v1;
-        UnkStruct_020391e8 *v3 = &mUnk_484.mUnk_48;
-        UnkStruct_020391e8 v4 = *v3;
-        v2.mUnk_08 = a;
-        UnkStruct_020391e8 v5 = v2;
-        UnkStruct_020391e8 v6 = v4;
+        PlaneVector *v1 = &mUnk_484.mUnk_3c;
+        PlaneVector v2 = *v1;
+        PlaneVector *v3 = &mUnk_484.mUnk_48;
+        PlaneVector v4 = *v3;
+        v2.mY = a;
+        PlaneVector v5 = v2;
+        PlaneVector v6 = v4;
         mUnk_484.func_ov000_020ab560(&v5, &v6, 0);
     }
     func_ov059_02173ed8(a);
@@ -127,7 +127,7 @@ BOOL ObjBellows::func_ov059_02173c74(s32 a) {
         mCurrentFuncStep = v1 + 1;
         StartSoundId(0x1bf, &mPos);
     } else if (v1 != -1) {
-        s32 v2 = mUnk_484.mUnk_3c.mUnk_08;
+        s32 v2 = mUnk_484.mUnk_3c.mY;
         s32 v3 = 0x10000;
         v3 -= v2;
         v3 = (v3 >> mUnk_506) - 0x200;
@@ -152,7 +152,7 @@ BOOL ObjBellows::func_ov059_02173bd4(s32 a) {
         mCurrentFuncStep = v1 + 1;
         StartSoundId(0x1c0, &mPos);
     } else if (v1 != -1) {
-        s32 v2 = mUnk_484.mUnk_3c.mUnk_08;
+        s32 v2 = mUnk_484.mUnk_3c.mY;
         s32 v3 = 0x20000;
         v3 -= v2;
         v3 = (v3 >> 2) + 0x200;
@@ -176,12 +176,12 @@ s32 ObjBellows::TryInitOnCreate() {
         return FALSE;
     }
     mPendingReactions = 1;
-    mBoundsOffset.mUnk_04 = 0;
-    mBoundsOffset.mUnk_08 = 0x10;
-    mEndBoundsSize.mUnk_04 = 0x20;
-    mEndBoundsSize.mUnk_08 = 0x20;
-    mViewBoundsSize.mUnk_04 = 0x20;
-    mViewBoundsSize.mUnk_08 = 0x20;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0x10;
+    mEndBoundsSize.mX = 0x20;
+    mEndBoundsSize.mY = 0x20;
+    mViewBoundsSize.mX = 0x20;
+    mViewBoundsSize.mY = 0x20;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
@@ -214,7 +214,7 @@ s32 ObjBellows::DrawObject() {
 
 s32 ObjBellows::Release() {
     {
-        UnkStruct_02039208 v1 = mPos;
+        Vector v1 = mPos;
         v1.y += 0x8000;
         func_02022244(v1);
     }

@@ -51,8 +51,8 @@ public:
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02127324Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_02039208 mCarryOffset;
-    /* 404 */ UnkStruct_020391e8 mTipOffset;
+    /* 3f4 */ Vector mCarryOffset;
+    /* 404 */ PlaneVector mTipOffset;
     /* 410 */ ReactiveObject *mCarried;
     /* 414 */ s32 mSquashAmount;
     /* 418 */ Unk020abcfc mBounds;

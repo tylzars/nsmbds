@@ -19,7 +19,7 @@
 #include "code_02044cc8.h"
 #include "code_01ffc968.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 BOOL UnkStruct_02147050::func_ov043_02146ec0(UnkStruct_02003080 *a, s32 b) {
     if (mUnk_9c[b] < mUnk_80[b]) {
@@ -37,8 +37,8 @@ BOOL UnkStruct_02147050::func_ov043_02146ec0(UnkStruct_02003080 *a, s32 b) {
     return 1;
 }
 
-void UnkStruct_02147050::func_ov043_02146f88(UnkStruct_02039208 *a, UnkStruct_02003080 *b, s32 c, s32 d, s32 e) {
-    UnkStruct_02039208 v1 = ComputeVectorDifference(a, (Vec3 *) &b->x);
+void UnkStruct_02147050::func_ov043_02146f88(Vector *a, UnkStruct_02003080 *b, s32 c, s32 d, s32 e) {
+    Vector v1 = ComputeVectorDifference(a, (Vec3 *) &b->x);
     mUnk_9c[c] = 0;
     mUnk_00.x = a->x;
     mUnk_00.y = a->y;
@@ -64,12 +64,12 @@ UnkStruct_02147050::~UnkStruct_02147050() {}
 UnkStruct_02147050::UnkStruct_02147050() {}
 
 s32 UnkStruct_02148b1c::DrawObject() {
-    UnkStruct_02039208 v1(mPos);
-    UnkStruct_020391f8 v2 = mRotation;
+    Vector v1(mPos);
+    Rotation v2 = mRotation;
     if (mUnk_acc == 0) {
         func_ov000_020a04c0(&v1, &v2, 1);
         func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-        ConcatRotationsYXZ(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
+        ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
         mUnk_3f4.mUnk_60 = data_0208b6e8;
         mUnk_3f4.DrawWithScale(&mScale);
         RefreshNodePosition();
@@ -77,29 +77,29 @@ s32 UnkStruct_02148b1c::DrawObject() {
     v1.x = mUnk_9b4.x;
     v1.y = mUnk_9b4.y;
     v1.z = mUnk_9b4.z;
-    v2.mUnk_04 = mUnk_9c4.mUnk_04;
-    v2.mUnk_06 = mUnk_9c4.mUnk_06;
-    v2.mUnk_08 = mUnk_9c4.mUnk_08;
+    v2.mAngleX = mUnk_9c4.mAngleX;
+    v2.mAngleY = mUnk_9c4.mAngleY;
+    v2.mAngleZ = mUnk_9c4.mAngleZ;
     func_ov000_020a04c0(&v1, &v2, 1);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    ConcatRotationsYXZ(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
     mUnk_49c.mUnk_60 = data_0208b6e8;
     mUnk_49c.DrawWithScale(&mUnk_9d0);
     if (mUnk_ace == 1) {
-        UnkStruct_02039208 v3;
+        Vector v3;
         v3.x = 0x1000;
         v3.y = 0x1000;
         v3.z = 0x1000;
         for (s32 i = 0; i < 7; i++) {
-            v2.mUnk_04 = mUnk_a54[i].mAngleX;
-            v2.mUnk_06 = mUnk_a54[i].mAngleY;
-            v2.mUnk_08 = mUnk_a54[i].mAngleZ;
+            v2.mAngleX = mUnk_a54[i].mAngleX;
+            v2.mAngleY = mUnk_a54[i].mAngleY;
+            v2.mAngleZ = mUnk_a54[i].mAngleZ;
             v1.x = mUnk_9e4[i].x;
             v1.y = mUnk_9e4[i].y;
             v1.z = mUnk_9e4[i].z;
             func_ov000_020a04c0(&v1, &v2, 1);
             func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-            ConcatRotationsYXZ(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
+            ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
             mUnk_5ec[data_ov043_021489c8[i]].mUnk_60 = data_0208b6e8;
             mUnk_5ec[data_ov043_021489c8[i]].DrawWithScale(&v3);
         }
@@ -129,7 +129,7 @@ s32 UnkStruct_02148b1c::TryInitOnCreate() {
     mUnk_9b4.z = mPos.z;
     mUnk_9b4.z = 0xc0000;
     mUnk_9b4.x = mUnk_9b4.x - 0x50000;
-    mUnk_9c4.mUnk_06 = data_ov000_020c4ec8[1];
+    mUnk_9c4.mAngleY = data_ov000_020c4ec8[1];
     mUnk_9d0.x = 0x1000;
     mUnk_9d0.y = 0x1000;
     mUnk_9d0.z = 0x1000;
@@ -177,7 +177,7 @@ BOOL UnkStruct_02148b1c::func_ov043_02147598(s32 a) {
         if ((u16) (mUnk_49c.mUnk_90.mUnk_04 >> 12) == 0x24) {
             ((Unk02146c60A *) FindNextObjectOfKind(0x73, 0))->mUnk_568 = 1;
             u16 v2 = ((Unk0209bf10B *) FindNextObjectOfKind(0x109, 0))->mUnk_33c;
-            UnkStruct_02039208 v3(mUnk_9b4);
+            Vector v3(mUnk_9b4);
             v3.z = 0x80000;
             ((Unk0209bf10B *) v3.CreateKoopaJrObject())->mUnk_33c = v2;
             RequestEnd();
@@ -225,8 +225,8 @@ BOOL UnkStruct_02148b1c::func_ov043_021477a8(s32 a) {
         mUnk_49c.StartAnimation(3, 0, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
-        mUnk_9c4.mUnk_06 = mUnk_9c4.mUnk_06 + data_ov000_020c4ed0[1];
-        if (mUnk_9c4.mUnk_06 == -0x4000) {
+        mUnk_9c4.mAngleY = mUnk_9c4.mAngleY + data_ov000_020c4ed0[1];
+        if (mUnk_9c4.mAngleY == -0x4000) {
             SetCurrentFunc(&UnkStruct_02148b1c::func_ov043_02147684, 0);
         }
         mUnk_49c.mUnk_90.func_0201feb8();
@@ -297,7 +297,7 @@ BOOL UnkStruct_02148b1c::func_ov043_0214790c(s32 a) {
                 if (mUnk_3f4.mUnk_90.func_0201fe34() != 0) {
                     mUnk_acc = 1;
                     u16 v3 = ((Unk0209bf10B *) FindNextObjectOfKind(0x109, 0))->mUnk_33c;
-                    UnkStruct_02039208 v4(mPos);
+                    Vector v4(mPos);
                     v4.z = 0x80000;
                     ((Unk0209bf10B *) CreateWithStartValues(0x85, 1, &v4, 0, 0, 0))->mUnk_33c = v3 << 8;
                     SetCurrentFunc(&UnkStruct_02148b1c::func_ov043_02147864, 0);
@@ -335,8 +335,8 @@ BOOL UnkStruct_02148b1c::func_ov043_02147cec(s32 a) {
         mUnk_ac4 = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
-        mUnk_9c4.mUnk_06 = mUnk_9c4.mUnk_06 + data_ov000_020c4ed0[0];
-        if (mUnk_9c4.mUnk_06 == data_ov000_020c4ec8[0]) {
+        mUnk_9c4.mAngleY = mUnk_9c4.mAngleY + data_ov000_020c4ed0[0];
+        if (mUnk_9c4.mAngleY == data_ov000_020c4ec8[0]) {
             SetCurrentFunc(&UnkStruct_02148b1c::func_ov043_0214790c, 0);
         }
         mUnk_3f4.mUnk_90.func_0201feb8();

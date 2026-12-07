@@ -22,7 +22,7 @@ public:
     UnkStruct_0212b160();
     virtual ~UnkStruct_0212b160();
 
-    /* 04 */ UnkStruct_02039208 mUnk_04;
+    /* 04 */ Vector mUnk_04;
 };
 
 struct Unk0212db78A {
@@ -66,7 +66,7 @@ public:
     BOOL TryInitPartModels();
     void SetRenderCallback(NNSG3dSbcCallBackFunc a);
     void SetRenderUserData(void *a);
-    void Draw(MtxFx43 *a, UnkStruct_02039208 *b, u32 c, BOOL d, u32 e, u32 f, BOOL g);
+    void Draw(MtxFx43 *a, Vector *b, u32 c, BOOL d, u32 e, u32 f, BOOL g);
     void func_ov011_0212d140(UnkStruct_02019948 *a);
     void func_ov011_0212d12c(UnkStruct_02019948 *a);
     void func_ov011_0212d118(UnkStruct_02019948 *a);

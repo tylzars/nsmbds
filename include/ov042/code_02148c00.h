@@ -16,7 +16,7 @@ public:
 class UnkStruct_0214929c;
 typedef BOOL (UnkStruct_0214929c::*Unk0214929cFn)();
 
-class UnkStruct_020a4820;
+class Collider;
 class SlotPlayer;
 
 class UnkStruct_0214929c : public ReactiveObject {
@@ -34,7 +34,7 @@ public:
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
     virtual void RequestEndOnEvent(ReactiveObject *a);
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     virtual void StartPlayerStompJump(SlotPlayer *a, s32 b);
     BOOL AdvanceFlyAndCreateEmitter();
     void AdvanceTiltBetweenLimits();
@@ -46,7 +46,7 @@ public:
 
     /* 3f4 */ UnkStruct_02019948 mModel;
     /* 484 */ UnkStruct_020030a4 mSlopeLine;
-    /* 4f4 */ UnkStruct_020a4820 mSecondCollider;
+    /* 4f4 */ Collider mSecondCollider;
     /* 5a4 */ s32 mColliderOffsetX;
     /* 5a8 */ s32 mColliderOffsetY;
     /* 5ac */ s32 mColliderHalfWidth;
@@ -69,8 +69,8 @@ public:
 
 Process *func_ov042_021491f8();
 Process *func_ov042_02149228();
-Process *CreateBigShot(UnkStruct_02039208 *position, u32 parameter);
-Process *TryCreateSmallShotBelowCount(UnkStruct_02039208 *position, u32 parameter, u32 maxCount);
+Process *CreateBigShot(Vector *position, u32 parameter);
+Process *TryCreateSmallShotBelowCount(Vector *position, u32 parameter, u32 maxCount);
 
 extern const s16 data_ov042_02151874[2];
 extern const u16 gTiltSpeedPerCallByKind[2];
@@ -81,8 +81,8 @@ extern const s32 gSmallRearOffsetXByFacing[2];
 extern const s32 gBigRearOffsetXByFacing[2];
 extern const u8 gTiltSpeedKindPattern[12];
 extern const s16 gPitchByFixedHeading[10];
-extern const Unk020a47a0 gBigShotColliderParams;
-extern const Unk020a47a0 gSmallShotColliderParams;
+extern const ColliderParams gBigShotColliderParams;
+extern const ColliderParams gSmallShotColliderParams;
 extern const s32 gVelocityYByFixedHeading[8];
 extern const s32 gSlopeLineByFacing[8];
 extern const s32 gVelocityXByFixedHeading[8];

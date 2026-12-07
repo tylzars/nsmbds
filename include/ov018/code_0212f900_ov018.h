@@ -20,7 +20,7 @@ struct Unk02130324 {
     /* 49c */ s32 mUnk_49c;
 };
 
-class UnkStruct_020a4820;
+class Collider;
 
 class Bosspuku : public ReactiveObject {
 public:
@@ -35,7 +35,7 @@ public:
     virtual void ReactToProjectile();
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     void RefreshNodeOffsetPosition();
     void UpdateFlash();
     void UpdateChildCreation();
@@ -56,8 +56,8 @@ public:
 
     /* 3f4 */ UnkStruct_020194e0 mBosspukuNsbmdAndNsbca;
     /* 49c */ UnkStruct_02018c3c mBosspukuNsbtp;
-    /* 4c8 */ UnkStruct_02039208 mChildCreatePos;
-    /* 4d8 */ UnkStruct_02039208 mNodeOffsetPosition;
+    /* 4c8 */ Vector mChildCreatePos;
+    /* 4d8 */ Vector mNodeOffsetPosition;
     /* 4e8 */ s32 mViewLeftX;
     /* 4ec */ s32 mViewRightX;
     /* 4f0 */ Process *mFirstChild;
@@ -104,7 +104,7 @@ public:
     /* 57d */ u8 mGiantContactHandled;
     /* 57e */ u8 mDrawScaleOverride;
     /* 57f */ u8 mSquashFrames;
-    /* 580 */ UnkStruct_02039208 mSquashScale;
+    /* 580 */ Vector mSquashScale;
     /* 590 */ u8 mDefeatTimerRunning;
     /* 591 */ u8 pad_591[3];
     /* 594 */ s32 mDefeatFrames;
@@ -119,7 +119,7 @@ extern const Vec3 gNodeOffset;
 extern const s32 gBosspukuScoreKindByDamageLevel[4];
 extern const s32 gBosspukuFogStartAdjustments[11];
 extern const s32 gBosspukuMoveVelocityByLevel[3][2];
-extern const Unk020a47a0 gBosspukuColliderParams;
+extern const ColliderParams gBosspukuColliderParams;
 extern const u8 gBosspukuActionOrders[8][4];
 
 void StartShakeOnMatchingSlots(s32 a, u8 b);

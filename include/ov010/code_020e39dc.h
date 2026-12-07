@@ -3,10 +3,10 @@
 #include "types.h"
 
 struct OamSourceEntry;
-class UnkStruct_02039208;
+class Vector;
 
-BOOL AddSlotProjectile(s8 kind, UnkStruct_02039208 *pos, u8 direction);
-BOOL AddProjectileToPool(s8 kind, UnkStruct_02039208 *pos, u8 direction, UnkStruct_02039208 *unusedPos);
+BOOL AddSlotProjectile(s8 kind, Vector *pos, u8 direction);
+BOOL AddProjectileToPool(s8 kind, Vector *pos, u8 direction, Vector *unusedPos);
 void UpdateSlotKindsOrRemoveInPool(void);
 void UpdateProjectilePool(void);
 void DrawProjectilePool(void);

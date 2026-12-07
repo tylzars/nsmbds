@@ -9,31 +9,31 @@
 #include "code_01ffc968.h"
 
 BOOL(*data_ov000_020c6efc[3])
-(UnkStruct_020a4820 *, UnkStruct_020a4820 *) = {TrySetPairOverlap, TrySetPairOverlapWrapped, TrySetPairOverlapWrapped};
+(Collider *, Collider *) = {TrySetPairOverlap, TrySetPairOverlapWrapped, TrySetPairOverlapWrapped};
 
-UnkStruct_020a4820::UnkStruct_020a4820() {
+Collider::Collider() {
     func_ov000_020a4808();
     func_ov000_020a4714();
 }
 
-UnkStruct_020a4820::~UnkStruct_020a4820() {}
+Collider::~Collider() {}
 
-void UnkStruct_020a4820::func_ov000_020a4808() {
+void Collider::func_ov000_020a4808() {
     mNext = NULL;
     mPrev = NULL;
     mUnk_a9 = 0;
     mInList = 0;
 }
 
-void UnkStruct_020a4820::SetupCollider(UnkStruct_020a0edc *b, const Unk020a47a0 *c, u8 d) {
+void Collider::SetupCollider(UnkStruct_020a0edc *b, const ColliderParams *c, u8 d) {
     mOwner = b;
     mUnk_14.mOffsetX = c->mOffsetX;
     mUnk_14.mOffsetY = c->mOffsetY;
     mUnk_14.mHalfWidth = c->mHalfWidth;
     mUnk_14.mHalfHeight = c->mHalfHeight;
-    mUnk_14.mUnk_10 = c->mUnk_10;
+    mUnk_14.mCategory = c->mCategory;
     mUnk_14.mUnk_11 = c->mUnk_11;
-    mUnk_14.mUnk_12 = c->mUnk_12;
+    mUnk_14.mCategoryMask = c->mCategoryMask;
     mUnk_14.mUnk_14 = c->mUnk_14;
     mUnk_14.mUnk_16 = c->mUnk_16;
     mUnk_14.mContactCallback = c->mContactCallback;
@@ -42,13 +42,13 @@ void UnkStruct_020a4820::SetupCollider(UnkStruct_020a0edc *b, const Unk020a47a0 
     mUnk_a6 = 0;
 }
 
-void UnkStruct_020a4820::func_ov000_020a4758(s16 b, s32 c, s32 d) {
-    UnkStruct_020391e8 e = func_0200b2ac(c, d, b);
-    mUnk_14.mOffsetX = e.mUnk_04;
-    mUnk_14.mOffsetY = e.mUnk_08;
+void Collider::func_ov000_020a4758(s16 b, s32 c, s32 d) {
+    PlaneVector e = func_0200b2ac(c, d, b);
+    mUnk_14.mOffsetX = e.mX;
+    mUnk_14.mOffsetY = e.mY;
 }
 
-void UnkStruct_020a4820::func_ov000_020a4714() {
+void Collider::func_ov000_020a4714() {
     s32 i;
     mUnk_ac = mUnk_a0;
     mUnk_a0 = 0;
@@ -61,7 +61,7 @@ void UnkStruct_020a4820::func_ov000_020a4714() {
     }
 }
 
-void UnkStruct_020a4820::AddToColliderList() {
+void Collider::AddToColliderList() {
     if (mInList != 0) {
         return;
     }
@@ -77,7 +77,7 @@ void UnkStruct_020a4820::AddToColliderList() {
     mInList = 1;
 }
 
-void UnkStruct_020a4820::RemoveFromColliderList() {
+void Collider::RemoveFromColliderList() {
     if (mInList == 0) {
         return;
     }
@@ -94,22 +94,22 @@ void UnkStruct_020a4820::RemoveFromColliderList() {
     func_ov000_020a4808();
 }
 
-u16 UnkStruct_020a4820::func_ov000_020a44b0(s32 b) {
-    UnkStruct_020a4820 *c = gColliderHead;
+u16 Collider::func_ov000_020a44b0(s32 b) {
+    Collider *c = gColliderHead;
     u8 d;
     u8 e;
     u16 g;
     u16 h;
     u16 j;
     u16 n;
-    Unk020a47a0 *a;
+    ColliderParams *a;
     mUnk_ac = mUnk_a0;
     if ((u8) (mUnk_a6 & 3) == 0) {
         u16 f;
-        d = mUnk_14.mUnk_10;
+        d = mUnk_14.mCategory;
         f = 1 << d;
         e = mUnk_14.mUnk_11;
-        g = mUnk_14.mUnk_12;
+        g = mUnk_14.mCategoryMask;
         h = 1 << e;
         if (c != 0) {
             u16 i;
@@ -118,10 +118,10 @@ u16 UnkStruct_020a4820::func_ov000_020a44b0(s32 b) {
                 if (c != this) {
                     if ((u8) (mUnk_a6 & 3) == 0) {
                         if ((u8) (c->mUnk_a6 & 3) == 0) {
-                            Unk020a47a0 *k = &c->mUnk_14;
-                            d = k->mUnk_10;
+                            ColliderParams *k = &c->mUnk_14;
+                            d = k->mCategory;
                             i = 1 << d;
-                            n = k->mUnk_12;
+                            n = k->mCategoryMask;
                             m = *(volatile u16 *) &k->mUnk_14;
                             m = (u16) m;
                             j = m;
@@ -160,7 +160,7 @@ u16 UnkStruct_020a4820::func_ov000_020a44b0(s32 b) {
     return mUnk_a0;
 }
 
-u16 UnkStruct_020a4820::func_ov000_020a445c(UnkStruct_02039208 *b, const Unk020a47a0 *c, u8 d, s32 e) {
+u16 Collider::func_ov000_020a445c(Vector *b, const ColliderParams *c, u8 d, s32 e) {
     SetupCollider(data_ov000_020ca8b8, c, d);
     UnkStruct_020a0edc *f = data_ov000_020ca8b8;
     f->mPos.x = b->x;
@@ -175,23 +175,23 @@ void InitColliderList(void) {
     InitOverlapFuncs(0);
 }
 
-BOOL func_ov000_020a4344(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
+BOOL func_ov000_020a4344(Collider *a, Collider *b) {
     UnkStruct_020a0edc *f = a->mOwner;
     UnkStruct_020a0edc *g = b->mOwner;
     if (f == g) {
         return FALSE;
     }
-    UnkStruct_020391e8 c;
-    UnkStruct_020391e8 d;
-    UnkStruct_020391e8 e;
-    Unk020a47a0 *h = &a->mUnk_14;
-    Unk020a47a0 *i = &b->mUnk_14;
-    c.mUnk_04 = h->mOffsetX + f->mPos.x;
-    c.mUnk_08 = h->mOffsetY + f->mPos.y;
-    d.mUnk_04 = i->mOffsetX + g->mPos.x;
-    d.mUnk_08 = i->mOffsetY + g->mPos.y;
-    e.mUnk_04 = d.mUnk_04 - c.mUnk_04;
-    e.mUnk_08 = d.mUnk_08 - c.mUnk_08;
+    PlaneVector c;
+    PlaneVector d;
+    PlaneVector e;
+    ColliderParams *h = &a->mUnk_14;
+    ColliderParams *i = &b->mUnk_14;
+    c.mX = h->mOffsetX + f->mPos.x;
+    c.mY = h->mOffsetY + f->mPos.y;
+    d.mX = i->mOffsetX + g->mPos.x;
+    d.mY = i->mOffsetY + g->mPos.y;
+    e.mX = d.mX - c.mX;
+    e.mY = d.mY - c.mY;
     if (e.ComputeLength() <= (h->mHalfWidth + h->mHalfHeight + i->mHalfWidth + i->mHalfHeight) / 2) {
         return TRUE;
     }
@@ -212,30 +212,30 @@ s32 func_ov000_020a427c(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     if (c < e) {
         return 0;
     }
-    UnkStruct_020391e8 g;
-    g.mUnk_04 = c - a;
-    g.mUnk_08 = d - b;
-    UnkStruct_020391e8 h;
-    h.mUnk_04 = e - a;
-    h.mUnk_08 = FX_Div((s32) (((s64) h.mUnk_04 * g.mUnk_08 + 0x800) >> 12), g.mUnk_04);
-    if (h.mUnk_08 + b < f) {
+    PlaneVector g;
+    g.mX = c - a;
+    g.mY = d - b;
+    PlaneVector h;
+    h.mX = e - a;
+    h.mY = FX_Div((s32) (((s64) h.mX * g.mY + 0x800) >> 12), g.mX);
+    if (h.mY + b < f) {
         return 1;
     }
     return 2;
 }
 
-BOOL func_ov000_020a4264(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
+BOOL func_ov000_020a4264(Collider *a, Collider *b) {
     return func_ov000_020a40a4(b, a);
 }
 
-BOOL func_ov000_020a40a4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
+BOOL func_ov000_020a40a4(Collider *a, Collider *b) {
     UnkStruct_020a0edc *c = a->mOwner;
     UnkStruct_020a0edc *d = b->mOwner;
     if (c == d) {
         return 0;
     }
-    Unk020a47a0 *e = &a->mUnk_14;
-    Unk020a47a0 *f = &b->mUnk_14;
+    ColliderParams *e = &a->mUnk_14;
+    ColliderParams *f = &b->mUnk_14;
     s32 h = e->mOffsetX + c->mPos.x;
     s32 g = f->mOffsetX + d->mPos.x;
     s32 i = h - g;
@@ -296,30 +296,30 @@ s32 func_ov000_020a3fdc(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     if (d > f) {
         return 0;
     }
-    UnkStruct_020391e8 g;
-    g.mUnk_04 = a - c;
-    g.mUnk_08 = b - d;
-    UnkStruct_020391e8 h;
-    h.mUnk_08 = f - d;
-    h.mUnk_04 = FX_Div((s32) (((s64) h.mUnk_08 * g.mUnk_04 + 0x800) >> 12), g.mUnk_08);
-    if (h.mUnk_04 + c < e) {
+    PlaneVector g;
+    g.mX = a - c;
+    g.mY = b - d;
+    PlaneVector h;
+    h.mY = f - d;
+    h.mX = FX_Div((s32) (((s64) h.mY * g.mX + 0x800) >> 12), g.mY);
+    if (h.mX + c < e) {
         return 1;
     }
     return 2;
 }
 
-BOOL func_ov000_020a3fc4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
+BOOL func_ov000_020a3fc4(Collider *a, Collider *b) {
     return func_ov000_020a3e04(b, a);
 }
 
-BOOL func_ov000_020a3e04(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
+BOOL func_ov000_020a3e04(Collider *a, Collider *b) {
     UnkStruct_020a0edc *c = a->mOwner;
     UnkStruct_020a0edc *d = b->mOwner;
     if (c == d) {
         return 0;
     }
-    Unk020a47a0 *e = &a->mUnk_14;
-    Unk020a47a0 *f = &b->mUnk_14;
+    ColliderParams *e = &a->mUnk_14;
+    ColliderParams *f = &b->mUnk_14;
     s32 g = e->mOffsetY + c->mPos.y;
     s32 h = f->mOffsetY + d->mPos.y;
     s32 i = g - h;
@@ -385,11 +385,11 @@ void InitOverlapFuncs(s32 a) {
     gOverlapFuncs[15] = func_ov000_020a3fc4;
 }
 
-SlotPlayer *func_ov000_020a3d68(UnkStruct_020a4820 *a) {
+SlotPlayer *func_ov000_020a3d68(Collider *a) {
     return GetObjectBySlot(a->mUnk_a7);
 }
 
-BOOL UnkStruct_020a4820::func_ov000_020a3cc0(UnkStruct_020a4820 *a) {
+BOOL Collider::func_ov000_020a3cc0(Collider *a) {
     UnkStruct_020a0edc *b = mOwner;
     UnkStruct_020a0edc *c = a->mOwner;
     s32 *i = &mUnk_14.mOffsetX;
@@ -410,6 +410,6 @@ BOOL UnkStruct_020a4820::func_ov000_020a3cc0(UnkStruct_020a4820 *a) {
     return f - i[3] <= g - h[3];
 }
 
-UnkStruct_020a4820 *gColliderTail;
-UnkStruct_020a4820 *gColliderHead;
-BOOL (*gOverlapFuncs[16])(UnkStruct_020a4820 *, UnkStruct_020a4820 *);
+Collider *gColliderTail;
+Collider *gColliderHead;
+BOOL (*gOverlapFuncs[16])(Collider *, Collider *);

@@ -7,7 +7,7 @@
 #include "main/code_02021d78.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Process *func_ov059_02174694(void) {
     return new ObjCork;
@@ -64,8 +64,8 @@ BOOL ObjCork::func_ov059_0217441c(s32 a) {
             return TRUE;
         }
         AdvancePosByVelocity();
-        mRotation.mUnk_04 = mRotation.mUnk_04 + 0x1000;
-        UnkStruct_02039208 v2 = mPos;
+        mRotation.mAngleX = mRotation.mAngleX + 0x1000;
+        Vector v2 = mPos;
         v2.y -= 0x18000;
         mUnk_4f8 = func_02022890(mUnk_4f8, 0x9a, v2, 0, 0, 0, 0);
     }
@@ -77,16 +77,16 @@ s32 ObjCork::TryInitOnCreate() {
         return FALSE;
     }
     mPendingReactions = 1;
-    mBoundsOffset.mUnk_04 = 0;
-    mBoundsOffset.mUnk_08 = 0;
-    mEndBoundsSize.mUnk_04 = 0x18;
-    mEndBoundsSize.mUnk_08 = 0x30;
-    mViewBoundsSize.mUnk_04 = 0x18;
-    mViewBoundsSize.mUnk_08 = 0x30;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0;
+    mEndBoundsSize.mX = 0x18;
+    mEndBoundsSize.mY = 0x30;
+    mViewBoundsSize.mX = 0x18;
+    mViewBoundsSize.mY = 0x30;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mRotation.mUnk_04 = 0;
+    mRotation.mAngleX = 0;
     mUnk_484.InitWithBounds(this, -0xc000, 0x18000, 0xc000, -0x18000, 0, 0, 0, 0, 0, 0);
     mUnk_484.AddToList();
     mUnk_4f8 = 0;
@@ -103,7 +103,7 @@ BOOL ObjCork::AdvanceNormalState() {
 
 s32 ObjCork::DrawObject() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    func_020448b4(&data_0208b6e8, mRotation.mUnk_04);
+    func_020448b4(&data_0208b6e8, mRotation.mAngleX);
     mObjCorkNsbmd.mUnk_60 = data_0208b6e8;
     mObjCorkNsbmd.DrawWithScale(&mScale);
     return TRUE;

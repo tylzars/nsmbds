@@ -90,8 +90,8 @@ extern const Unk0216c014 data_ov121_0218dedc;
 extern const Unk0216c014 data_ov121_0218df2c;
 extern const Unk0216c014 data_ov121_0218df3c;
 extern const Unk0216c014 data_ov121_0218df4c;
-extern const Unk020a47a0 data_ov121_0218df10;
-extern const Unk020a47a0 data_ov121_0218df80;
+extern const ColliderParams data_ov121_0218df10;
+extern const ColliderParams data_ov121_0218df80;
 
-BOOL func_ov121_0218cc34(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
-BOOL func_ov121_0218d700(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
+BOOL func_ov121_0218cc34(Collider *a, Collider *b);
+BOOL func_ov121_0218d700(Collider *a, Collider *b);

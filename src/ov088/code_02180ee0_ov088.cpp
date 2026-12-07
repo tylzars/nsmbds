@@ -27,7 +27,7 @@
 #include "main/code_020204d0.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 const s16 data_ov088_02181d40[2][4] = {{0x1000, 0x1800, 0x2000, 0x3000}, {-0x1000, -0x1800, -0x2000, -0x3000}};
 const s16 data_ov088_02181d30[2][4] = {{-0x800, -0xc00, -0x1000, -0x1800}, {0x800, 0xc00, 0x1000, 0x1800}};
@@ -127,8 +127,8 @@ void func_ov088_02181938(WNegi *a, ReactiveObject *b) {
 
 void WNegi::func_ov088_02181864(ReactiveObject *b, Unk020abcfc *c) {
     if (func_ov088_02181864_inline1(b)) {
-        s32 v3 = c->mUnk_3c.mUnk_04;
-        v3 += c->mUnk_48.mUnk_04;
+        s32 v3 = c->mUnk_3c.mX;
+        v3 += c->mUnk_48.mX;
         s32 v1 = mPos.x;
         v1 += v3 >> 1;
         if (b->mPos.x < v1) {
@@ -140,8 +140,8 @@ void WNegi::func_ov088_02181864(ReactiveObject *b, Unk020abcfc *c) {
     }
     func_ov088_02181a00(b);
     if (func_ov088_02181864_inline2(b)) {
-        s32 v4 = c->mUnk_3c.mUnk_04;
-        v4 += c->mUnk_48.mUnk_04;
+        s32 v4 = c->mUnk_3c.mX;
+        v4 += c->mUnk_48.mX;
         s32 v2 = mPos.x;
         v2 += v4 >> 1;
         if (b->mPos.x < v2) {
@@ -218,8 +218,8 @@ BOOL WNegi::func_ov088_02181628(s32 a) {
         mUnk_5f4.AdvanceUnlessStopped();
         {
             UnkStruct_020030d8 v2 = mUnk_5f4.GetPos();
-            mPos.x = v2.mUnk_04;
-            mPos.y = v2.mUnk_08;
+            mPos.x = v2.mX;
+            mPos.y = v2.mY;
         }
         s16 v3 = mUnk_684;
         if ((mUnk_5f4.mBlockedFlags & 1) != 0) {
@@ -322,7 +322,7 @@ BOOL WNegi::AdvanceNormalState() {
 
 s32 WNegi::DrawObject() {
     {
-        UnkStruct_02039208 v1 = mPos;
+        Vector v1 = mPos;
         v1.x = v1.x & -0x1000;
         v1.y = v1.y & -0x1000;
         v1.z = v1.z + 0x400;
@@ -333,7 +333,7 @@ s32 WNegi::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     {
-        UnkStruct_02039208 v2 = mPos;
+        Vector v2 = mPos;
         v2.x = v2.x & -0x1000;
         v2.y = v2.y & -0x1000;
         mUnk_484.func_ov088_02180c78(&v2);

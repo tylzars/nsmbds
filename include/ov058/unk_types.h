@@ -58,4 +58,4 @@ public:
 };
 
 extern const s32 data_ov058_02173630[2];
-extern const Unk020a47a0 data_ov058_02173638;
+extern const ColliderParams data_ov058_02173638;

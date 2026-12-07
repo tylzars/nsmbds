@@ -31,7 +31,7 @@ public:
     /* 4a0 */ Unk020abcfc mBounds;
     /* 50c */ Unk020ab18cA mBoundsRecord;
     /* 528 */ Unk02125368Fn *mCurrentFuncEntry;
-    /* 52c */ UnkStruct_02039208 mBoundsScale;
+    /* 52c */ Vector mBoundsScale;
     /* 53c */ Vec3 mNodeTranslation;
     /* 548 */ s32 mAnglePerCallRamp;
     /* 54c */ s32 mNodeOffsetY;

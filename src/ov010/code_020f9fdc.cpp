@@ -34,19 +34,19 @@ Path *FindProgressPathById(u32 pathId) {
 }
 
 s32 Path::ComputeLength() {
-    UnkStruct_020391e8 segmentVector;
-    UnkStruct_020391e8 startPoint;
+    PlaneVector segmentVector;
+    PlaneVector startPoint;
     s32 totalLength = 0;
     if (this != 0 && mPointCount > 1) {
         s32 i;
         s32 pointCount = mPointCount;
         PathPoint *point = (PathPoint *) data_0208b168[11] + mFirstPointIndex;
         for (i = 1; i < pointCount; i++) {
-            startPoint.mUnk_04 = point->mX;
-            startPoint.mUnk_08 = point->mY;
+            startPoint.mX = point->mX;
+            startPoint.mY = point->mY;
             point++;
-            segmentVector.mUnk_04 = (point->mX - startPoint.mUnk_04) << 12;
-            segmentVector.mUnk_08 = (point->mY - startPoint.mUnk_08) << 12;
+            segmentVector.mX = (point->mX - startPoint.mX) << 12;
+            segmentVector.mY = (point->mY - startPoint.mY) << 12;
             totalLength += segmentVector.ComputeLength();
         }
     }
@@ -54,18 +54,18 @@ s32 Path::ComputeLength() {
 }
 
 s32 Path::ComputeLengthToPoint(s32 pointIndex) {
-    UnkStruct_020391e8 segmentVector;
-    UnkStruct_020391e8 startPoint;
+    PlaneVector segmentVector;
+    PlaneVector startPoint;
     s32 totalLength = 0;
     if (this != 0 && mPointCount > 1) {
         s32 i;
         PathPoint *point = (PathPoint *) data_0208b168[11] + mFirstPointIndex;
         for (i = 1; i <= pointIndex; i++) {
-            startPoint.mUnk_04 = point->mX;
-            startPoint.mUnk_08 = point->mY;
+            startPoint.mX = point->mX;
+            startPoint.mY = point->mY;
             point++;
-            segmentVector.mUnk_04 = (point->mX - startPoint.mUnk_04) << 12;
-            segmentVector.mUnk_08 = (point->mY - startPoint.mUnk_08) << 12;
+            segmentVector.mX = (point->mX - startPoint.mX) << 12;
+            segmentVector.mY = (point->mY - startPoint.mY) << 12;
             totalLength += segmentVector.ComputeLength();
         }
     }
@@ -73,24 +73,24 @@ s32 Path::ComputeLengthToPoint(s32 pointIndex) {
 }
 
 s32 Path::ComputeSegmentLength(s32 pointIndex) {
-    UnkStruct_020391e8 segmentVector;
-    UnkStruct_020391e8 startPoint;
+    PlaneVector segmentVector;
+    PlaneVector startPoint;
     s32 length = 0;
     if (this != 0 && mPointCount > 1) {
         PathPoint *points = (PathPoint *) data_0208b168[11] + mFirstPointIndex;
         PathPoint *point = points + pointIndex;
-        startPoint.mUnk_04 = points[pointIndex].mX;
-        startPoint.mUnk_08 = point->mY;
-        segmentVector.mUnk_04 = (point[1].mX - startPoint.mUnk_04) << 12;
-        segmentVector.mUnk_08 = (point[1].mY - startPoint.mUnk_08) << 12;
+        startPoint.mX = points[pointIndex].mX;
+        startPoint.mY = point->mY;
+        segmentVector.mX = (point[1].mX - startPoint.mX) << 12;
+        segmentVector.mY = (point[1].mY - startPoint.mY) << 12;
         length += segmentVector.ComputeLength();
     }
     return length;
 }
 
-s32 Path::GetNearestPointIndex(UnkStruct_02039208 *position) {
-    UnkStruct_020391e8 offset;
-    UnkStruct_020391e8 localPosition;
+s32 Path::GetNearestPointIndex(Vector *position) {
+    PlaneVector offset;
+    PlaneVector localPosition;
     s32 nearestLength = 0x7fffffff;
     s32 i;
     s32 nearestIndex = -1;
@@ -102,11 +102,11 @@ s32 Path::GetNearestPointIndex(UnkStruct_02039208 *position) {
         if (pointCount != 0) {
             firstIndex = mFirstPointIndex;
             point = (PathPoint *) data_0208b168[11] + firstIndex;
-            localPosition.mUnk_04 = position->x & data_02085aa4;
-            localPosition.mUnk_08 = -position->y;
+            localPosition.mX = position->x & data_02085aa4;
+            localPosition.mY = -position->y;
             for (i = 0; i < pointCount; i++, point++) {
-                offset.mUnk_04 = (point->mX << 12) - localPosition.mUnk_04;
-                offset.mUnk_08 = (point->mY << 12) - localPosition.mUnk_08;
+                offset.mX = (point->mX << 12) - localPosition.mX;
+                offset.mY = (point->mY << 12) - localPosition.mY;
                 s32 length = offset.ComputeLength();
                 if (length < nearestLength) {
                     nearestIndex = i;
@@ -118,8 +118,8 @@ s32 Path::GetNearestPointIndex(UnkStruct_02039208 *position) {
     return nearestIndex;
 }
 
-BOOL PathFollower::TryStartOnPath(u8 pathId, UnkStruct_02039208 *position, UnkStruct_02039208 *velocity, s32 *speed,
-                                  u32 startIndex, u8 reversed) {
+BOOL PathFollower::TryStartOnPath(u8 pathId, Vector *position, Vector *velocity, s32 *speed, u32 startIndex,
+                                  u8 reversed) {
     mPointCount = 0;
     mPoints = 0;
     Path *path = FindPathById(pathId);
@@ -178,9 +178,9 @@ void PathFollower::RefreshTarget() {
     if (mPoints == 0) {
         return;
     }
-    mTargetPos.mUnk_04 = mPoints[mTargetIndex].mX << 12;
-    mTargetPos.mUnk_08 = -(mPoints[mTargetIndex].mY << 12);
-    mTargetAngle = func_02043b6c(mTargetPos.mUnk_08 - mPos->y, mTargetPos.mUnk_04 - mPos->x);
+    mTargetPos.mX = mPoints[mTargetIndex].mX << 12;
+    mTargetPos.mY = -(mPoints[mTargetIndex].mY << 12);
+    mTargetAngle = func_02043b6c(mTargetPos.mY - mPos->y, mTargetPos.mX - mPos->x);
     mAngleTimer = 8;
 }
 
@@ -210,7 +210,7 @@ void PathFollower::UpdateSpeedAndVelocity(s32 *argument) {
         mAngleTimer--;
     } else {
         mAngleTimer = 8;
-        mTargetAngle = func_02043b6c(mTargetPos.mUnk_08 - mPos->y, mTargetPos.mUnk_04 - mPos->x);
+        mTargetAngle = func_02043b6c(mTargetPos.mY - mPos->y, mTargetPos.mX - mPos->x);
     }
     mVelocity->x = (s32) (((s64) *mSpeed * data_02080304[(mTargetAngle >> 4) * 2 + 1] + 0x800) >> 12);
     mVelocity->y = (s32) (((s64) *mSpeed * data_02080304[(mTargetAngle >> 4) * 2] + 0x800) >> 12);
@@ -228,8 +228,8 @@ BOOL PathFollower::AdvanceAlongPath(s32 *argument) {
                 mFlags |= 4;
             } else {
                 mPos->func_ov000_020a0aac_inline(*mVelocity);
-                s32 horizontalDifference = mTargetPos.mUnk_04 - mPos->x;
-                s32 differenceY = mTargetPos.mUnk_08 - mPos->y;
+                s32 horizontalDifference = mTargetPos.mX - mPos->x;
+                s32 differenceY = mTargetPos.mY - mPos->y;
                 s64 distanceSquared = (s64) horizontalDifference * horizontalDifference;
                 distanceSquared += (s64) differenceY * differenceY;
                 if (distanceSquared < (s64) *mSpeed * *mSpeed) {

@@ -33,7 +33,7 @@
 #include "main/code_02010094.h"
 #include "ov130/unk_types.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 u8 data_ov130_0213951c[2] = {0x78, 0xa4};
 u16 data_ov130_02139528[2] = {0xcb, 0xcd};
@@ -439,9 +439,9 @@ void UnkStruct_021366b0::func_ov130_02136560(s32 a) {
         mPosX = -80;
     }
     s32 v1 = mPosY << 12;
-    UnkStruct_020391e8 v2(0x80000, v1);
+    PlaneVector v2(0x80000, v1);
     {
-        UnkStruct_020391e8 v3(0x80000, v1);
+        PlaneVector v3(0x80000, v1);
         StartEasedMove(&v3, 0x20000);
     }
 }
@@ -509,9 +509,9 @@ void UnkStruct_021363a4::func_ov130_0213626c(s32 a) {
         mPosX = -80;
     }
     s32 v1 = mPosY << 12;
-    UnkStruct_020391e8 v2(0x80000, v1);
+    PlaneVector v2(0x80000, v1);
     {
-        UnkStruct_020391e8 v3(0x80000, v1);
+        PlaneVector v3(0x80000, v1);
         StartEasedMove(&v3, 0x10000);
     }
 }

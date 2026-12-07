@@ -28,7 +28,7 @@ static inline BOOL IsTouchPressed(s32 playerIndex) {
     return 0;
 }
 
-static inline void SubtractVectorInPlace(UnkStruct_02039208 *a, const Vec3 &b) {
+static inline void SubtractVectorInPlace(Vector *a, const Vec3 &b) {
     VEC_Subtract(a, &b, a);
 }
 
@@ -78,7 +78,7 @@ s32 gAppearPosY = 0x100000;
 u16 gCharacterIndicatorAngle;
 UnkStruct_02124a5cD gModelFileForOtherPlayers(0xd306);
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 MultiCharacter::MultiCharacter() : mModelFile(0) {}
 
@@ -243,9 +243,9 @@ void MultiCharacter::AdvanceRisingMove() {
         return;
     }
     if (mVelocity.x > 0) {
-        func_02043604(&mRotation.mUnk_06, 10240, 2, 4096);
+        func_02043604(&mRotation.mAngleY, 10240, 2, 4096);
     } else {
-        func_02043604(&mRotation.mUnk_06, -10240, 2, 4096);
+        func_02043604(&mRotation.mAngleY, -10240, 2, 4096);
     }
 }
 
@@ -354,7 +354,7 @@ void MultiCharacter::AdvanceFallingMove() {
                 lineDistance = -lineDistance;
             }
             if (lineDistance < 38 && screenLine < gBottomScreenY) {
-                UnkStruct_02039208 touchWorldPos((touchColumn - 128) << 12, -touchLine << 12, 0);
+                Vector touchWorldPos((touchColumn - 128) << 12, -touchLine << 12, 0);
                 mVelocity.y = gCharacterLaunchVelocityY;
                 mVelocity.x = gCharacterLaunchVelocityXPerPixel * columnDelta;
                 if (mAnimationIndex != 0) {
@@ -365,17 +365,17 @@ void MultiCharacter::AdvanceFallingMove() {
                 mModelAndAnimation.StartAnm(*gCharacterAnmTable[mAnimationIndex], 0, 0x40000000, 2048, 0);
                 mModelAndAnimation.mUnk_90.mUnk_04 = 0;
                 {
-                    UnkStruct_02039208 v7(mPos.x, mPos.y, mPos.z);
+                    Vector v7(mPos.x, mPos.y, mPos.z);
                     CreateEmitterAt(0, &v7);
                 }
                 if (mPlayerIndex == data_020887f0) {
                     HideLocalCharacterIndicator();
                     {
-                        UnkStruct_02039208 v8(touchWorldPos);
+                        Vector v8(touchWorldPos);
                         CreateEmitterAt(1, &v8);
                     }
                     {
-                        UnkStruct_02039208 v9(touchWorldPos);
+                        Vector v9(touchWorldPos);
                         CreateEmitterAt(2, &v9);
                     }
                 }
@@ -411,14 +411,14 @@ void MultiCharacter::AdvanceFallingMove() {
         }
     }
     if (mVelocity.x > 0) {
-        func_02043604(&mRotation.mUnk_06, 10240, 2, 4096);
+        func_02043604(&mRotation.mAngleY, 10240, 2, 4096);
     } else {
-        func_02043604(&mRotation.mUnk_06, -10240, 2, 4096);
+        func_02043604(&mRotation.mAngleY, -10240, 2, 4096);
     }
 }
 
 void MultiCharacter::StartHurtWithPush() {
-    UnkStruct_02039208 direction = ComputeVectorDifference(&mPos, &mContactPos);
+    Vector direction = ComputeVectorDifference(&mPos, &mContactPos);
     if (direction.TryNormalize() != 0) {
         mVelocity.x = direction.x;
         mVelocity.y = direction.y;
@@ -535,7 +535,7 @@ void MultiCharacter::StartFallOutLaunched() {
     mModelAndAnimation.StartAnm(gCharacterFirejmpAnm, 0, 0, 2048, 0);
     mVelocity.x = 0;
     mVelocity.y = 12288;
-    mRotation.mUnk_06 = 0;
+    mRotation.mAngleY = 0;
     mHandlerFunc = &MultiCharacter::AdvanceFallOutThenRestart;
 }
 
@@ -596,23 +596,23 @@ void MultiCharacter::DrawModelAndIndicator() {
 
 void MultiCharacter::RefreshModelMatrix() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    func_02044888(&data_0208b6e8, mRotation.mUnk_06);
+    func_02044888(&data_0208b6e8, mRotation.mAngleY);
     mModelAndAnimation.mUnk_60 = data_0208b6e8;
 }
 
-UnkStruct_020391e8 MultiCharacter::ComputeScreenPos() {
-    return UnkStruct_020391e8(mScreenPosX << 12, mScreenPosY << 12);
+PlaneVector MultiCharacter::ComputeScreenPos() {
+    return PlaneVector(mScreenPosX << 12, mScreenPosY << 12);
 }
 
 s32 MultiCharacter::GetPlayerIndex() {
     return mPlayerIndex;
 }
 
-UnkStruct_02039208 *MultiCharacter::GetPosition() {
+Vector *MultiCharacter::GetPosition() {
     return &mPos;
 }
 
-UnkStruct_02039208 *MultiCharacter::GetVelocity() {
+Vector *MultiCharacter::GetVelocity() {
     return &mVelocity;
 }
 
@@ -724,19 +724,18 @@ void AdvanceCharactersAndContacts(void) {
             for (s32 j = i + 1; j < gCharacterCount; j++) {
                 if (gCharacters[i].GetPlayerIndex() != gCharacters[j].GetPlayerIndex()) {
                     if (gCharacters[j].IsContactable() != 0) {
-                        UnkStruct_02039208 separation =
-                            ComputeVectorDifference(&gCharacters[i].mPos, &gCharacters[j].mPos);
+                        Vector separation = ComputeVectorDifference(&gCharacters[i].mPos, &gCharacters[j].mPos);
                         s32 distance = separation.func_02043e30_inline();
                         if (distance < 98304) {
-                            UnkStruct_02039208 direction(separation);
+                            Vector direction(separation);
                             if (direction.TryNormalize() != 0) {
-                                UnkStruct_02039208 push = direction.ComputeMultiplied(98304 - distance);
+                                Vector push = direction.ComputeMultiplied(98304 - distance);
                                 gCharacters[i].mPos.func_ov000_020a0aac_inline(push);
                                 SubtractVectorInPlace(&gCharacters[j].mPos, push);
                                 gCharacters[i].mVelocity.func_ov000_020a0aac_inline(direction);
                                 SubtractVectorInPlace(&gCharacters[j].mVelocity, direction);
                                 if (direction.y > 2048) {
-                                    UnkStruct_02039208 *v9 = &gCharacters[j].mPos;
+                                    Vector *v9 = &gCharacters[j].mPos;
                                     MultiCharacter *v10 = &gCharacters[i];
                                     v10->mContactPos.x = v9->x;
                                     v10->mContactPos.y = v9->y;
@@ -757,7 +756,7 @@ void AdvanceCharactersAndContacts(void) {
                                     }
                                     gCharacters[j].mVelocity.y = lowerVelocityY;
                                 } else if (direction.y < -2048) {
-                                    UnkStruct_02039208 *v11 = &gCharacters[i].mPos;
+                                    Vector *v11 = &gCharacters[i].mPos;
                                     MultiCharacter *v12 = &gCharacters[j];
                                     v12->mContactPos.x = v11->x;
                                     v12->mContactPos.y = v11->y;

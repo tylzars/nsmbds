@@ -19,7 +19,7 @@ extern const Unk0212f714 data_ov011_0212e494[];
 
 const Unk0212f714 *data_ov011_0212f714[2] = {data_ov011_0212e494, data_ov011_0212e404};
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 static inline BOOL func_ov011_0212b26c_inline(ReactiveObject *p) {
     return p->mGroup == 1;
@@ -339,19 +339,19 @@ BOOL SlotPlayerState::func_v26() {
     return 0;
 }
 
-BOOL SlotPlayerState::KnockBackOrNudgeLight(UnkStruct_020391e8 *a) {
+BOOL SlotPlayerState::KnockBackOrNudgeLight(PlaneVector *a) {
     return 0;
 }
 
-BOOL SlotPlayerState::KnockBackOrNudgeHeavy(UnkStruct_020391e8 *a) {
+BOOL SlotPlayerState::KnockBackOrNudgeHeavy(PlaneVector *a) {
     return 0;
 }
 
-BOOL SlotPlayerState::TryKnockBackHeavy(UnkStruct_020391e8 *a, s32 b) {
+BOOL SlotPlayerState::TryKnockBackHeavy(PlaneVector *a, s32 b) {
     return 0;
 }
 
-BOOL SlotPlayerState::TryKnockBackLight(UnkStruct_020391e8 *a) {
+BOOL SlotPlayerState::TryKnockBackLight(PlaneVector *a) {
     return 0;
 }
 
@@ -375,7 +375,7 @@ BOOL SlotPlayerState::func_v35() {
     return 0;
 }
 
-BOOL SlotPlayerState::TryEnterCarriedStateAtPoint(ReactiveObject *a, UnkStruct_02039208 *b, s32 c, s16 d) {
+BOOL SlotPlayerState::TryEnterCarriedStateAtPoint(ReactiveObject *a, Vector *b, s32 c, s16 d) {
     return 0;
 }
 
@@ -401,7 +401,7 @@ BOOL SlotPlayerState::TryEnterGroundedState() {
 
 void SlotPlayerState::RefreshContactFlags(BOOL a) {}
 
-void SlotPlayerState::EaseTowardPointAndFace(UnkStruct_02039208 *a, s16 b, u8 c) {}
+void SlotPlayerState::EaseTowardPointAndFace(Vector *a, s16 b, u8 c) {}
 
 BOOL SlotPlayerState::TryShrinkScaleY() {
     return 0;
@@ -415,7 +415,7 @@ BOOL SlotPlayerState::EnterDefaultAction() {
     return 1;
 }
 
-void SlotPlayerState::SetFactorAnglesAndPosition(s32 a, UnkStruct_020391f8 *b, UnkStruct_02039208 *c) {}
+void SlotPlayerState::SetFactorAnglesAndPosition(s32 a, Rotation *b, Vector *c) {}
 
 s32 SlotPlayerState::RequestStopAndFaceToward(s32 a) {
     return -1;
@@ -429,8 +429,8 @@ void SlotPlayerState::StartApproachPoint(s32 a) {}
 
 void SlotPlayerState::SetApproachPoint(s32 a, s32 b, s32 c) {}
 
-UnkStruct_02039208 SlotPlayerState::GetAttachPosition() {
-    UnkStruct_02039208 r;
+Vector SlotPlayerState::GetAttachPosition() {
+    Vector r;
     Vec3 *p = &mUnk_2c4.mNodeMatrices[0].mRows[3];
     r.x = p->x;
     r.y = p->y;
@@ -440,7 +440,7 @@ UnkStruct_02039208 SlotPlayerState::GetAttachPosition() {
 
 void SlotPlayerState::StartStopInPlaceAction() {}
 
-void SlotPlayerState::StartApproachTargetPosAndColor(UnkStruct_02039208 *a) {}
+void SlotPlayerState::StartApproachTargetPosAndColor(Vector *a) {}
 
 void SlotPlayerState::SetDrivenPosXAndAnglePerCall(s32 a, s16 b) {}
 
@@ -460,11 +460,11 @@ BOOL SlotPlayerState::TryClaimForApproach() {
     return 0;
 }
 
-void SlotPlayerState::StartApproachTargetPosAndFlag(UnkStruct_02039208 *a) {}
+void SlotPlayerState::StartApproachTargetPosAndFlag(Vector *a) {}
 
-void SlotPlayerState::StartApproachTargetPosVerticalOnly(UnkStruct_02039208 *a) {}
+void SlotPlayerState::StartApproachTargetPosVerticalOnly(Vector *a) {}
 
-void SlotPlayerState::StartApproachTargetPosBelow(UnkStruct_02039208 *a) {}
+void SlotPlayerState::StartApproachTargetPosBelow(Vector *a) {}
 
 BOOL SlotPlayerState::func_v63() {
     return 0;
@@ -502,8 +502,8 @@ BOOL SlotPlayerState::TrySwitchPowerAtOnce(s32 a) {
     return 0;
 }
 
-UnkStruct_02039208 SlotPlayerState::GetPositionWithHeightOffset() {
-    UnkStruct_02039208 r(mPos);
+Vector SlotPlayerState::GetPositionWithHeightOffset() {
+    Vector r(mPos);
     return r;
 }
 
@@ -605,8 +605,8 @@ s32 SlotPlayerState::TryAddPosY(s32 delta) {
     return 0;
 }
 
-UnkStruct_02039208 func_ov011_0212bbdc(SlotPlayer *a) {
-    UnkStruct_02039208 r;
+Vector func_ov011_0212bbdc(SlotPlayer *a) {
+    Vector r;
     Vec3 *p = &a->mUnk_2c4.mNodeMatrices[4].mRows[3];
     r.x = p->x;
     r.y = p->y;
@@ -739,19 +739,19 @@ void SlotPlayerState::StartInvincibleTimer(s32 b) {
     func_ov011_0212b998();
 }
 
-void SlotPlayerState::StartSoundUnlessRunning(u32 soundId, UnkStruct_02039208 *position) {
+void SlotPlayerState::StartSoundUnlessRunning(u32 soundId, Vector *position) {
     StartSoundIdUnlessRunning(soundId, position);
 }
 
-void SlotPlayerState::StartSoundUnlessRunningWithVolume(u32 soundId, UnkStruct_02039208 *position, s32 volume) {
+void SlotPlayerState::StartSoundUnlessRunningWithVolume(u32 soundId, Vector *position, s32 volume) {
     StartSoundIdUnlessRunningWithVolume(soundId, position, volume);
 }
 
-void SlotPlayerState::StartSoundStacked(u32 soundId, UnkStruct_02039208 *position) {
+void SlotPlayerState::StartSoundStacked(u32 soundId, Vector *position) {
     StartSoundIdStacked(soundId, position);
 }
 
-void SlotPlayerState::StartSoundStackedWithVolume(u32 soundId, UnkStruct_02039208 *position, s32 volume) {
+void SlotPlayerState::StartSoundStackedWithVolume(u32 soundId, Vector *position, s32 volume) {
     StartSoundIdStackedWithVolume(soundId, position, volume);
 }
 
@@ -791,15 +791,15 @@ void SlotPlayerState::ClearOwnSoundRequest() {
 }
 
 void func_ov011_0212b384(SlotPlayer *a, s32 b) {
-    UnkStruct_02039208 w;
-    UnkStruct_020391e8 x;
-    UnkStruct_02039208 u;
-    UnkStruct_02039208 *t;
+    Vector w;
+    PlaneVector x;
+    Vector u;
+    Vector *t;
 
     u.x = a->mPos.x;
     u.y = a->mPos.y;
     u.z = a->mPos.z;
-    UnkStruct_020391f8 h(a->mRotation);
+    Rotation h(a->mRotation);
     switch (a->mUnk_7b2) {
         case 0:
             w.x = u.x;
@@ -813,8 +813,8 @@ void func_ov011_0212b384(SlotPlayer *a, s32 b) {
             w.z = t->z;
             w.y = u.y;
             w.z = u.z;
-            x.mUnk_04 = a->mUnk_6d0.mUnk_04.x;
-            ApproachTargetValueByFraction(&w.x, x.mUnk_04, 0x200, 0x6000, 0x1000);
+            x.mX = a->mUnk_6d0.mUnk_04.x;
+            ApproachTargetValueByFraction(&w.x, x.mX, 0x200, 0x6000, 0x1000);
             break;
         case 2:
             t = &data_ov000_020caeb8[b];
@@ -822,10 +822,10 @@ void func_ov011_0212b384(SlotPlayer *a, s32 b) {
             w.y = t->y;
             w.z = t->z;
             w.z = u.z;
-            x.mUnk_04 = a->mUnk_6d0.mUnk_04.x;
-            x.mUnk_08 = a->mUnk_6d0.mUnk_04.y;
-            ApproachTargetValueByFraction(&w.x, x.mUnk_04, 0x200, 0x6000, 0x1000);
-            ApproachTargetValueByFraction(&w.y, x.mUnk_08, 0x200, 0x6000, 0x1000);
+            x.mX = a->mUnk_6d0.mUnk_04.x;
+            x.mY = a->mUnk_6d0.mUnk_04.y;
+            ApproachTargetValueByFraction(&w.x, x.mX, 0x200, 0x6000, 0x1000);
+            ApproachTargetValueByFraction(&w.y, x.mY, 0x200, 0x6000, 0x1000);
             break;
         case 3:
             t = &data_ov000_020caeb8[b];
@@ -838,10 +838,10 @@ void func_ov011_0212b384(SlotPlayer *a, s32 b) {
             w.x = t->x;
             w.y = t->y;
             w.z = t->z;
-            x.mUnk_08 = u.y;
+            x.mY = u.y;
             w.x = u.x;
             w.z = u.z;
-            if (ApproachTargetValueByFraction(&w.y, x.mUnk_08, 0x200, 0x8000, 0x1000) == 0) {
+            if (ApproachTargetValueByFraction(&w.y, x.mY, 0x200, 0x8000, 0x1000) == 0) {
                 a->mUnk_7b2 = 0;
             }
             break;
@@ -852,10 +852,10 @@ void func_ov011_0212b384(SlotPlayer *a, s32 b) {
             w.y = t->y;
             w.z = t->z;
             w.z = u.z;
-            x.mUnk_04 = u.x;
-            x.mUnk_08 = u.y;
-            r = ApproachTargetValueByFraction(&w.x, x.mUnk_04, 0x800, 0x8000, 0x2000);
-            s32 r2 = ApproachTargetValueByFraction(&w.y, x.mUnk_08, 0x800, 0x8000, 0x2000);
+            x.mX = u.x;
+            x.mY = u.y;
+            r = ApproachTargetValueByFraction(&w.x, x.mX, 0x800, 0x8000, 0x2000);
+            s32 r2 = ApproachTargetValueByFraction(&w.y, x.mY, 0x800, 0x8000, 0x2000);
             if (r == 0 && r2 == 0) {
                 a->mUnk_7b2 = 0;
             }
@@ -868,10 +868,10 @@ void func_ov011_0212b384(SlotPlayer *a, s32 b) {
             w.y = t->y;
             w.z = t->z;
             w.z = u.z;
-            x.mUnk_04 = u.x;
-            x.mUnk_08 = u.y;
-            r = ApproachTargetValueByFraction(&w.x, x.mUnk_04, 0x200, 0x8000, 0x1000);
-            s32 r2 = ApproachTargetValueByFraction(&w.y, x.mUnk_08, 0x200, 0x8000, 0x1000);
+            x.mX = u.x;
+            x.mY = u.y;
+            r = ApproachTargetValueByFraction(&w.x, x.mX, 0x200, 0x8000, 0x1000);
+            s32 r2 = ApproachTargetValueByFraction(&w.y, x.mY, 0x200, 0x8000, 0x1000);
             if (r == 0 && r2 == 0) {
                 a->mUnk_7b2 = 0;
             }
@@ -921,7 +921,7 @@ void SlotPlayer::LinkObject(ReactiveObject *object) {
     mLinkedObject->SetOwnerSlot(mOwnerSlot);
 }
 
-void SlotPlayerState::SetPosXY(UnkStruct_02039208 *point) {
+void SlotPlayerState::SetPosXY(Vector *point) {
     mPos.x = point->x;
     mPos.y = point->y;
 }

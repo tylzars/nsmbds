@@ -65,12 +65,12 @@ public:
     /* ec */ UnkStruct_0209dc3c mShadow;
     /* f8 */ Unk020b1a3cA *mPath;
     /* fc */ Unk0209dba8Fn mHandlerFunc;
-    /* 104 */ UnkStruct_02039208 mUnk_104;
-    /* 114 */ UnkStruct_02039208 mPos;
-    /* 124 */ UnkStruct_02039208 mDirection;
+    /* 104 */ Vector mUnk_104;
+    /* 114 */ Vector mPos;
+    /* 124 */ Vector mDirection;
     /* 134 */ s32 mPointIndex;
     /* 138 */ s32 mPathIndex;
-    /* 13c */ UnkStruct_020391f8 mRotation;
+    /* 13c */ Rotation mRotation;
     /* 148 */ s16 mTargetAngle;
     /* 14a */ u16 mTiltAngle;
     /* 14c */ s16 mTimer;

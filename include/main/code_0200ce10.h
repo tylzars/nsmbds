@@ -23,7 +23,7 @@ extern u16 gSubFirstNextIndex;
 BOOL func_0200c7d4(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s32 q, s32 h, RotationCenter *i, u8 j);
 BOOL func_0200ce10(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s32 h, u8 j);
 BOOL func_0200d2a4(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, u8 j);
-void AddMainOamEntriesScrolled(OamSourceEntry *a, s32 b, s32 c, u8 d, u8 e, u8 f, UnkStruct_020391e8 *g, u16 h,
+void AddMainOamEntriesScrolled(OamSourceEntry *a, s32 b, s32 c, u8 d, u8 e, u8 f, PlaneVector *g, u16 h,
                                RotationCenter *i, u8 j);
-BOOL AddMainOamEntriesWithScale(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, UnkStruct_020391e8 *g, u16 h,
+BOOL AddMainOamEntriesWithScale(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, PlaneVector *g, u16 h,
                                 RotationCenter *i, u8 j);

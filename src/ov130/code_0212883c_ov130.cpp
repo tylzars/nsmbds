@@ -423,9 +423,9 @@ s32 LobbyScreen::AdvanceOnExecute() {
         mStartFrames += 1;
         if (mUnk_357 < data_02088804) {
             if (mStartFrames == 1) {
-                UnkStruct_020391e8 v15(0x80000, 0x60000);
+                PlaneVector v15(0x80000, 0x60000);
                 {
-                    UnkStruct_020391e8 v16(0x80000, 0x60000);
+                    PlaneVector v16(0x80000, 0x60000);
                     mEntries[data_020887f0].StartEasedMove(&v16, 0x20000);
                 }
                 Unk02088850 *v17 = &data_02088850[data_020887f0];
@@ -566,9 +566,9 @@ BOOL LobbyStartButton::TryTakeStartPress(s32 slotIndex) {
 }
 
 void LobbyStartButton::StartSlideToColumn(s32 sideIndex) {
-    UnkStruct_020391e8 slideTarget(gStartButtonPosX[sideIndex] << 12, 0xa0000);
+    PlaneVector slideTarget(gStartButtonPosX[sideIndex] << 12, 0xa0000);
     {
-        UnkStruct_020391e8 slideTargetCopy(slideTarget);
+        PlaneVector slideTargetCopy(slideTarget);
         StartEasedMove(&slideTargetCopy, 0x18000);
     }
 }
@@ -591,9 +591,9 @@ void SlotButton::StartSlideToRow(s32 presentCount, s32 slotIndex) {
     if (slotIndex < 0) {
         slotIndex = mSlotIndex;
     }
-    UnkStruct_020391e8 slideTarget(0x80000, gSlotButtonRowByCount[presentCount][slotIndex] << 12);
+    PlaneVector slideTarget(0x80000, gSlotButtonRowByCount[presentCount][slotIndex] << 12);
     {
-        UnkStruct_020391e8 slideTargetCopy(slideTarget);
+        PlaneVector slideTargetCopy(slideTarget);
         StartEasedMove(&slideTargetCopy, 0x10000);
     }
 }

@@ -18,9 +18,9 @@ public:
     void SetupPool(s32 b);
 
     /* 00 */ UnkStruct_020d4b9c *mNext;
-    /* 04 */ UnkStruct_020391e8 mPos;
-    /* 10 */ UnkStruct_020391e8 mTargetPos;
-    /* 1c */ UnkStruct_020391e8 mSpeedPerCall;
+    /* 04 */ PlaneVector mPos;
+    /* 10 */ PlaneVector mTargetPos;
+    /* 1c */ PlaneVector mSpeedPerCall;
     /* 28 */ s16 mTimer;
     /* 2a */ s16 mNumber;
     /* 2c */ s16 mIsActive;
@@ -40,9 +40,9 @@ public:
     void SetupPool(s32 b);
 
     /* 00 */ StackedNumberPopup *mNext;
-    /* 04 */ UnkStruct_020391e8 mPos;
-    /* 10 */ UnkStruct_020391e8 mTargetPos;
-    /* 1c */ UnkStruct_020391e8 mSpeedPerCall;
+    /* 04 */ PlaneVector mPos;
+    /* 10 */ PlaneVector mTargetPos;
+    /* 1c */ PlaneVector mSpeedPerCall;
     /* 28 */ s16 mTimer;
     /* 2a */ s16 mNumber;
     /* 2c */ s16 mIsActive;

@@ -30,7 +30,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 const Unk02184c00 data_ov090_02184c00 = {{3, 6, 0xc, 0x180}};
 
@@ -53,7 +53,7 @@ void UnkStruct_021847cc::func_ov090_02184ab8(s32 a) {
     mTexPlttBase = v2;
 }
 
-void UnkStruct_021847cc::func_ov090_02184890(UnkStruct_02039208 *a, s32 b) {
+void UnkStruct_021847cc::func_ov090_02184890(Vector *a, s32 b) {
     s32 v2;
     s32 v3;
     s16 v8;
@@ -75,27 +75,27 @@ void UnkStruct_021847cc::func_ov090_02184890(UnkStruct_02039208 *a, s32 b) {
     do {
         s32 v9 = data_02080304[((u16) (v8 + 0x4000) >> 4) * 2];
         s32 v10 = data_02080304[((u16) (v8 + 0x4000) >> 4) * 2 + 1];
-        UnkStruct_020391e8 v13(MUL_FIXED12_ROUNDED(v10, 0xc800), MUL_FIXED12_ROUNDED(v9, 0xc800));
-        v5 += v13.mUnk_04;
-        v6 += v13.mUnk_08;
+        PlaneVector v13(MUL_FIXED12_ROUNDED(v10, 0xc800), MUL_FIXED12_ROUNDED(v9, 0xc800));
+        v5 += v13.mX;
+        v6 += v13.mY;
         if (v7 == 7) {
-            *a = UnkStruct_02039208(v5, v6, v4);
+            *a = Vector(v5, v6, v4);
         }
         s32 v11 = data_02080304[((u16) v8 >> 4) * 2];
         s32 v12 = data_02080304[((u16) v8 >> 4) * 2 + 1];
-        UnkStruct_020391e8 v14(MUL_FIXED12_ROUNDED(v12, 0xc000), MUL_FIXED12_ROUNDED(v11, 0xc000));
-        mStripPoints[v3][0] = (v5 - v14.mUnk_04) >> 8;
-        mStripPoints[v3][1] = (v6 - v14.mUnk_08) >> 8;
-        mStripPoints[v3 + 1][0] = (v5 + v14.mUnk_04) >> 8;
-        mStripPoints[v3 + 1][1] = (v6 + v14.mUnk_08) >> 8;
+        PlaneVector v14(MUL_FIXED12_ROUNDED(v12, 0xc000), MUL_FIXED12_ROUNDED(v11, 0xc000));
+        mStripPoints[v3][0] = (v5 - v14.mX) >> 8;
+        mStripPoints[v3][1] = (v6 - v14.mY) >> 8;
+        mStripPoints[v3 + 1][0] = (v5 + v14.mX) >> 8;
+        mStripPoints[v3 + 1][1] = (v6 + v14.mY) >> 8;
         v7++;
         v8 = v8 + v2;
         v3 += 2;
     } while (v7 < 9);
 }
 
-void UnkStruct_021847cc::SetStripAndDrawTexturedStrip(UnkStruct_02039208 *a, u16 b) {
-    UnkStruct_02039208 v1(0x100000, 0x100000, 0x100000);
+void UnkStruct_021847cc::SetStripAndDrawTexturedStrip(Vector *a, u16 b) {
+    Vector v1(0x100000, 0x100000, 0x100000);
     gStripPoints = (u16 *) mStripPoints;
     gStripPointCount = 0x12;
     gStripTextureCoords = data_ov090_02185484;
@@ -103,20 +103,20 @@ void UnkStruct_021847cc::SetStripAndDrawTexturedStrip(UnkStruct_02039208 *a, u16
     gStripScale.z = 0x100000;
     gStripTextureImageParam = mTexImageParam;
     gStripTexturePaletteBase = mTexPlttBase;
-    UnkStruct_02039208 v2 = *a;
+    Vector v2 = *a;
     DrawTexturedStrip((Unk02021338 *) (&v2));
 }
 
 void UnkStruct_02184390::func_ov090_02184788() {
     s32 v1 = (mUnk_10 + 2) << 16;
-    mUnk_164[0].mUnk_04 = -v1;
-    mUnk_164[0].mUnk_08 = 0xc800;
-    mUnk_164[1].mUnk_04 = 0x8000 - v1;
-    mUnk_164[1].mUnk_08 = 0x18800;
-    mUnk_164[2].mUnk_04 = v1 - 0x8000;
-    mUnk_164[2].mUnk_08 = 0x18800;
-    mUnk_164[3].mUnk_04 = v1;
-    mUnk_164[3].mUnk_08 = 0xc800;
+    mUnk_164[0].mX = -v1;
+    mUnk_164[0].mY = 0xc800;
+    mUnk_164[1].mX = 0x8000 - v1;
+    mUnk_164[1].mY = 0x18800;
+    mUnk_164[2].mX = v1 - 0x8000;
+    mUnk_164[2].mY = 0x18800;
+    mUnk_164[3].mX = v1;
+    mUnk_164[3].mY = 0xc800;
 }
 
 static inline u32 func_v0_inline(u32 c) {
@@ -127,11 +127,11 @@ void UnkStruct_02184390::func_ov090_02184628(UnkStruct_021854d4 *a) {
     if (a == 0) {
         return;
     }
-    UnkStruct_02039208 *v4 = &a->mPos;
-    UnkStruct_02039208 v1 = *v4;
-    UnkStruct_020391e8 v2[4];
+    Vector *v4 = &a->mPos;
+    Vector v1 = *v4;
+    PlaneVector v2[4];
     func_ov090_021844a0(v2, a->mUnk_3fe);
-    UnkStruct_02039208 *v5 = &a->mUnk_414;
+    Vector *v5 = &a->mUnk_414;
     s32 v3;
     for (v3 = 0; v3 < 3; v3++) {
         s32 v9 = v5->x + mUnk_00.x;
@@ -141,12 +141,12 @@ void UnkStruct_02184390::func_ov090_02184628(UnkStruct_021854d4 *a) {
         a->mPos.y = v11;
         a->mPos.z = v10;
         {
-            UnkStruct_020391e8 v6;
-            v6.mUnk_04 = v2[v3].mUnk_04;
-            v6.mUnk_08 = v2[v3].mUnk_08;
-            UnkStruct_020391e8 v7;
-            v7.mUnk_04 = v2[v3 + 1].mUnk_04;
-            v7.mUnk_08 = v2[v3 + 1].mUnk_08;
+            PlaneVector v6;
+            v6.mX = v2[v3].mX;
+            v6.mY = v2[v3].mY;
+            PlaneVector v7;
+            v7.mX = v2[v3 + 1].mX;
+            v7.mY = v2[v3 + 1].mY;
             mUnk_14[v3].func_0201b964(a, &v6, &v7);
         }
         mUnk_14[v3].AddToList();
@@ -160,11 +160,11 @@ void UnkStruct_02184390::func_ov090_02184520(UnkStruct_021854d4 *a) {
     if (a == 0) {
         return;
     }
-    UnkStruct_02039208 *v4 = &a->mPos;
-    UnkStruct_02039208 v1 = *v4;
-    UnkStruct_020391e8 v2[4];
+    Vector *v4 = &a->mPos;
+    Vector v1 = *v4;
+    PlaneVector v2[4];
     func_ov090_021844a0(v2, a->mUnk_3fe);
-    UnkStruct_02039208 *v5 = &a->mUnk_414;
+    Vector *v5 = &a->mUnk_414;
     s32 v3;
     for (v3 = 0; v3 < 3; v3++) {
         s32 v6 = v5->x + mUnk_00.x;
@@ -180,13 +180,13 @@ void UnkStruct_02184390::func_ov090_02184520(UnkStruct_021854d4 *a) {
     a->mPos.z = v1.z;
 }
 
-void UnkStruct_02184390::func_ov090_021844a0(UnkStruct_020391e8 *a, s32 b) {
+void UnkStruct_02184390::func_ov090_021844a0(PlaneVector *a, s32 b) {
     u32 v3;
     s32 v1 = data_02080304[((u16) b >> 4) * 2];
     s32 v2 = data_02080304[((u16) b >> 4) * 2 + 1];
     for (v3 = 0; v3 < 4; v3++) {
-        a[v3].mUnk_04 = (v2 * mUnk_164[v3].mUnk_04 - v1 * mUnk_164[v3].mUnk_08) >> 12;
-        a[v3].mUnk_08 = (v1 * mUnk_164[v3].mUnk_04 + v2 * mUnk_164[v3].mUnk_08) >> 12;
+        a[v3].mX = (v2 * mUnk_164[v3].mX - v1 * mUnk_164[v3].mY) >> 12;
+        a[v3].mY = (v1 * mUnk_164[v3].mX + v2 * mUnk_164[v3].mY) >> 12;
     }
 }
 
@@ -211,11 +211,11 @@ s32 UnkStruct_02184390::func_ov090_02184430(s32 a) {
     return 0;
 }
 
-void UnkStruct_02184390::FlushBufferAndDrawAtOffsetPosition(UnkStruct_02039208 *a, u16 b) {
+void UnkStruct_02184390::FlushBufferAndDrawAtOffsetPosition(Vector *a, u16 b) {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     reg_G3_MTX_PUSH = 0;
-    UnkStruct_02039208 v1;
+    Vector v1;
     v1.x = a->x + mUnk_00.x;
     v1.y = a->y + mUnk_00.y;
     v1.z = a->z + mUnk_00.z;
@@ -259,7 +259,7 @@ BOOL UnkStruct_021854d4::func_ov090_0218412c(s32 a) {
         func_ov090_02183ed4(mUnk_480.func_ov090_02184430(mPos.x));
         BOOL v2 = mUnk_3fe != mUnk_400;
         if (v2 != 0) {
-            UnkStruct_02039208 v1;
+            Vector v1;
             mUnk_428.func_ov090_02184890(&v1, mUnk_3fe);
             mUnk_480.mUnk_00.x = v1.x;
             mUnk_480.mUnk_00.y = v1.y;

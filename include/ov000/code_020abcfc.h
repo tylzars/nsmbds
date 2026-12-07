@@ -35,12 +35,12 @@ struct Unk020abcfc {
     void RefreshBounds();
     void RemoveFromList();
     void AddToList();
-    void SetBoundsFromRecord(const Unk020ab18cA *a, UnkStruct_02039208 *b);
-    void func_ov000_020ab560(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c);
-    void func_ov000_020ab6bc(s32 a, s32 b, s32 c, s32 d, UnkStruct_02039208 *e);
-    void InitFromRecord(ReactiveObject *a, Unk020ab18cA *b, u32 c, u8 d, UnkStruct_02039208 *e);
+    void SetBoundsFromRecord(const Unk020ab18cA *a, Vector *b);
+    void func_ov000_020ab560(PlaneVector *a, PlaneVector *b, PlaneVector *c);
+    void func_ov000_020ab6bc(s32 a, s32 b, s32 c, s32 d, Vector *e);
+    void InitFromRecord(ReactiveObject *a, Unk020ab18cA *b, u32 c, u8 d, Vector *e);
     void InitWithBounds(ReactiveObject *a, s32 b, s32 c, s32 d, s32 e, void *f, Unk020abcfcFn g, Unk020abcfcFn h, u32 i,
-                        u8 j, UnkStruct_02039208 *k);
+                        u8 j, Vector *k);
     void func_ov000_020ab898();
 
     /* 00 */ ReactiveObject *mOwner;
@@ -50,11 +50,11 @@ struct Unk020abcfc {
     /* 18 */ void *mUnk_18;
     /* 1c */ Unk020abcfcFn mUnk_1c;
     /* 20 */ Unk020abcfcFn mUnk_20;
-    /* 24 */ UnkStruct_020391e8 mUnk_24;
-    /* 30 */ UnkStruct_020391e8 mUnk_30;
-    /* 3c */ UnkStruct_020391e8 mUnk_3c;
-    /* 48 */ UnkStruct_020391e8 mUnk_48;
-    /* 54 */ UnkStruct_020391e8 mUnk_54;
+    /* 24 */ PlaneVector mUnk_24;
+    /* 30 */ PlaneVector mUnk_30;
+    /* 3c */ PlaneVector mUnk_3c;
+    /* 48 */ PlaneVector mUnk_48;
+    /* 54 */ PlaneVector mUnk_54;
     /* 60 */ u32 mUnk_60;
     /* 64 */ u32 mUnk_64;
     /* 68 */ u8 mUnk_68;

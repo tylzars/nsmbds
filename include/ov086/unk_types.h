@@ -32,7 +32,7 @@ public:
     /* 3f4 */ UnkStruct_02019948 mModel;
     /* 484 */ ThreePartQuad mThreePartQuad;
     /* 4b8 */ UnkStruct_020030e8 mLines[3];
-    /* 608 */ UnkStruct_02039208 mQuadOffset;
+    /* 608 */ Vector mQuadOffset;
     /* 618 */ s32 mQuadLength;
     /* 61c */ s16 mAngle;
     /* 61e */ s16 mAnglePerCall;
@@ -70,6 +70,6 @@ extern const u32 gModelFileIds[2];
 extern const s32 gLineHalfLengths[2];
 extern const s32 gQuadOffsetsHorizontal[2];
 extern const s32 gQuadLengths[2];
-extern const Unk020a47a0 data_ov086_0217eb40;
+extern const ColliderParams data_ov086_0217eb40;
 
-void func_ov086_0217e8fc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
+void func_ov086_0217e8fc(Collider *a, Collider *b);

@@ -129,7 +129,7 @@ BOOL Barrel::func_ov096_021879c8(s32 a) {
                 mPos.y = v2;
                 mVelocity.y = 0;
                 mUnk_494 = 0x80;
-                UnkStruct_02039208 v3(mPos.x, data_ov000_020cae0c[gCurrentSlot], 0x80000);
+                Vector v3(mPos.x, data_ov000_020cae0c[gCurrentSlot], 0x80000);
                 v3.y = v3.y - 0x8000;
                 StartSoundId(0x173, &mPos);
                 func_ov054_021646e0(mPos.x, 2);
@@ -263,7 +263,7 @@ BOOL Barrel::func_ov096_0218751c(s32 a) {
             }
             if (mPos.y > mUnk_490) {
                 SetCurrentFunc(&Barrel::func_ov096_02187250, 0);
-                UnkStruct_02039208 v3(mPos.x, data_ov000_020cae0c[gCurrentSlot], 0x80000);
+                Vector v3(mPos.x, data_ov000_020cae0c[gCurrentSlot], 0x80000);
                 v3.y = v3.y - 0x8000;
                 StartSoundId(0x173, &mPos);
                 func_ov054_021646e0(mPos.x, 2);
@@ -290,7 +290,7 @@ BOOL Barrel::func_ov096_021873f4(s32 a) {
         }
         if (mPos.y > mUnk_490) {
             SetCurrentFunc(&Barrel::func_ov096_02187250, 0);
-            UnkStruct_02039208 v3(mPos.x, data_ov000_020cae0c[gCurrentSlot], 0x80000);
+            Vector v3(mPos.x, data_ov000_020cae0c[gCurrentSlot], 0x80000);
             v3.y = v3.y - 0x8000;
             StartSoundId(0x173, &mPos);
             func_ov054_021646e0(mPos.x, 2);
@@ -348,7 +348,7 @@ BOOL Barrel::AdvanceNormalState() {
     (this->*mCurrentFunc)(0);
     if (mUnk_49e != 0) {
         mUnk_49e = mUnk_49e - 1;
-        mRotation.mUnk_04 = mRotation.mUnk_04 + 0x400;
+        mRotation.mAngleX = mRotation.mAngleX + 0x400;
         if (mUnk_49e == 0) {
             mUnk_4a2 = 0x401;
             mUnk_4aa = 0;
@@ -356,7 +356,7 @@ BOOL Barrel::AdvanceNormalState() {
     } else {
         s32 v1 = mUnk_4a2;
         if (v1 != 0) {
-            mRotation.mUnk_04 = mRotation.mUnk_04 + v1;
+            mRotation.mAngleX = mRotation.mAngleX + v1;
             v1 = mUnk_4a2;
             if (v1 >= 0x200) {
                 mUnk_4a2 = v1 - 0x30;
@@ -383,7 +383,7 @@ BOOL Barrel::AdvanceNormalState() {
     }
     if (mUnk_4a0 != 0) {
         mUnk_4a0 = mUnk_4a0 - 1;
-        mRotation.mUnk_04 = mRotation.mUnk_04 + 0x200;
+        mRotation.mAngleX = mRotation.mAngleX + 0x200;
         if (mUnk_49e == 0) {
             mUnk_4a4 = 0x301;
             mUnk_4ab = 0;
@@ -391,7 +391,7 @@ BOOL Barrel::AdvanceNormalState() {
     } else {
         s32 v2 = mUnk_4a4;
         if (v2 != 0) {
-            mRotation.mUnk_04 = mRotation.mUnk_04 + v2;
+            mRotation.mAngleX = mRotation.mAngleX + v2;
             v2 = mUnk_4a4;
             if (v2 >= 0x200) {
                 mUnk_4a4 = v2 - 0x30;
@@ -437,8 +437,8 @@ s32 Barrel::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mRotation.mUnk_04 = 0x4000;
-    mRotation.mUnk_08 = 0x4000;
+    mRotation.mAngleX = 0x4000;
+    mRotation.mAngleZ = 0x4000;
     mPos.z = 0x60000;
     mUnk_490 = data_ov000_020cae0c[gCurrentSlot];
     mUnk_4ac.SetupFromArgs(this, 0, 0x10000, 0x4000, 0x1c000, -0x1c000, 0, 0, 0);
@@ -450,7 +450,7 @@ s32 Barrel::TryInitOnCreate() {
 
 s32 Barrel::DrawObject() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    ConcatRotationsYXZ(&data_0208b6e8, mRotation.mUnk_04, mRotation.mUnk_06, mRotation.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
     mBarrelNsbmd.mUnk_60 = data_0208b6e8;
     mBarrelNsbmd.DrawWithScale(&mScale);
     return TRUE;

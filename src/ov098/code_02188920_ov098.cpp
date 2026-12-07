@@ -91,7 +91,7 @@ s32 MHole::ComputeContactKind() {
 }
 
 void MHole::StartSoundOnZeroCrossing() {
-    s32 currentOffset = mRotation.mUnk_04 - 0xc000;
+    s32 currentOffset = mRotation.mAngleX - 0xc000;
     s32 prevOffset = mPrevPitch - 0xc000;
     s32 lowOffset;
     s32 highOffset;
@@ -140,7 +140,7 @@ BOOL MHole::AdvanceWaveOnContact(s32 a) {
                 mPitchOffset = MUL_FIXED12_ROUNDED(newAmplitude, data_02080304[(waveAngle >> 4) << 1]);
             }
         }
-        mRotation.mUnk_04 = mPitchOffset + 0xc000;
+        mRotation.mAngleX = mPitchOffset + 0xc000;
         if (mHasPositiveContact != 0) {
             SetCurrentFunc(func_ov098_02188920_inline1(), 0);
         } else {
@@ -173,7 +173,7 @@ BOOL MHole::AdvanceDecayFromNegativeOffset(s32 a) {
     if (stepCopy == 0) {
         mCurrentFuncStep = stepCopy + 1;
         mPitchOffset = (mPitchOffset & 0xffff) - 0x70000;
-        mPrevPitch = mRotation.mUnk_04;
+        mPrevPitch = mRotation.mAngleX;
         mTimer = 0x10;
     } else if (stepCopy != -1) {
         s32 pitchOffset = mPitchOffset;
@@ -186,9 +186,9 @@ BOOL MHole::AdvanceDecayFromNegativeOffset(s32 a) {
             pitchOffset = 0;
         }
         mPitchOffset = pitchOffset;
-        mRotation.mUnk_04 = pitchOffset + 0xc000;
+        mRotation.mAngleX = pitchOffset + 0xc000;
         StartSoundOnZeroCrossing();
-        mPrevPitch = mRotation.mUnk_04;
+        mPrevPitch = mRotation.mAngleX;
         if (pitchOffset != 0) {
             u8 hasPositiveContact = 0;
             u8 hasFlaggedContact = 0;
@@ -218,7 +218,7 @@ BOOL MHole::AdvanceDecayFromPositiveOffset(s32 a) {
     if (stepCopy == 0) {
         mCurrentFuncStep = stepCopy + 1;
         mPitchOffset = (mPitchOffset & 0xffff) + 0x20000;
-        mPrevPitch = mRotation.mUnk_04;
+        mPrevPitch = mRotation.mAngleX;
         mTimer = 0x10;
     } else if (stepCopy != -1) {
         s32 pitchOffset = mPitchOffset;
@@ -231,9 +231,9 @@ BOOL MHole::AdvanceDecayFromPositiveOffset(s32 a) {
             pitchOffset = 0;
         }
         mPitchOffset = pitchOffset;
-        mRotation.mUnk_04 = pitchOffset + 0xc000;
+        mRotation.mAngleX = pitchOffset + 0xc000;
         StartSoundOnZeroCrossing();
-        mPrevPitch = mRotation.mUnk_04;
+        mPrevPitch = mRotation.mAngleX;
         if (pitchOffset != 0) {
             u8 hasPositiveContact = 0;
             u8 hasFlaggedContact = 0;
@@ -263,16 +263,16 @@ s32 MHole::TryInitOnCreate() {
         return FALSE;
     }
     mPendingReactions = 1;
-    mEndBoundsSize.mUnk_04 = 0x20;
-    mEndBoundsSize.mUnk_08 = 0x30;
-    mBoundsOffset.mUnk_04 = 0;
-    mBoundsOffset.mUnk_08 = 0;
-    mViewBoundsSize.mUnk_04 = 0x20;
-    mViewBoundsSize.mUnk_08 = 0x30;
+    mEndBoundsSize.mX = 0x20;
+    mEndBoundsSize.mY = 0x30;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0;
+    mViewBoundsSize.mX = 0x20;
+    mViewBoundsSize.mY = 0x30;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mRotation.mUnk_04 = -0x4000;
+    mRotation.mAngleX = -0x4000;
     mBounds.SetupFromArgs(this, 0, 0, 0x3000, 0x10000, -0x10000, 0, 0, 0);
     mCollider.SetupCollider(this, &gMHoleColliderParams, 0);
     mCollider.AddToColliderList();
@@ -301,7 +301,7 @@ BOOL MHole::AdvanceNormalState() {
 
 s32 MHole::DrawObject() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    func_020448b4(&data_0208b6e8, mRotation.mUnk_04);
+    func_020448b4(&data_0208b6e8, mRotation.mAngleX);
     mModel.mUnk_60 = data_0208b6e8;
     mModel.DrawWithScale(&mScale);
     return TRUE;
@@ -312,7 +312,7 @@ s32 MHole::Release() {
     return TRUE;
 }
 
-void FlagContact(UnkStruct_020a4820 *ownerCollider, UnkStruct_020a4820 *otherCollider) {
+void FlagContact(Collider *ownerCollider, Collider *otherCollider) {
     MHole *owner = (MHole *) ownerCollider->mOwner;
     Unk021894a8A *touching = (Unk021894a8A *) otherCollider->mOwner;
     if (touching->mUnk_11c != 1) {
@@ -327,5 +327,5 @@ void FlagContact(UnkStruct_020a4820 *ownerCollider, UnkStruct_020a4820 *otherCol
     }
 }
 
-const Unk020a47a0 gMHoleColliderParams = {0, -0x3000, 0x10000, 0x6000, 4, 0, 3, 0, 0, FlagContact};
+const ColliderParams gMHoleColliderParams = {0, -0x3000, 0x10000, 0x6000, 4, 0, 3, 0, 0, FlagContact};
 Unk0204c9a4W gMHoleRecord = {{CreateMHole, 0xbb, 0xe9}, LoadMHoleNsbmd};

@@ -4,7 +4,7 @@
 #include "ov000/code_020a9c8c.h"
 #include "ov000/code_020abcfc.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 static inline BOOL func_ov000_020ac7bc_inline1(Unk020abcfcC *a) {
     return a->mUnk_11c == 1;
@@ -31,9 +31,9 @@ u32 TileContact::FindTopContactsWithWrap(u32 a) {
 }
 
 u32 TileContact::FindTopContacts(u32 a, s32 b) {
-    UnkStruct_02039208 o1;
-    UnkStruct_02039208 o2;
-    UnkStruct_02039208 o3;
+    Vector o1;
+    Vector o2;
+    Vector o3;
     u32 e;
     u32 r;
     u32 h;
@@ -83,19 +83,19 @@ u32 TileContact::FindTopContacts(u32 a, s32 b) {
         o1.x += o3.x;
         o1.y += o3.x;
         o1.z += o3.y;
-        k = b + n->mUnk_24.mUnk_04;
-        l = b + n->mUnk_30.mUnk_04;
+        k = b + n->mUnk_24.mX;
+        l = b + n->mUnk_30.mX;
         if (o1.x > l) {
             goto next;
         }
         if (o1.y < k) {
             goto next;
         }
-        j = n->mUnk_24.mUnk_08;
+        j = n->mUnk_24.mY;
         if (o1.z > j) {
             goto next;
         }
-        m = n->mUnk_30.mUnk_08;
+        m = n->mUnk_30.mY;
         if (o1.z < (s32) m) {
             goto next;
         }
@@ -103,9 +103,9 @@ u32 TileContact::FindTopContacts(u32 a, s32 b) {
         if (f & 0x20000) {
             if (a & 0x100000) {
                 if (f != 0x20002) {
-                    UnkStruct_02039208 o4;
+                    Vector o4;
                     o4.x = k;
-                    o4.y = n->mUnk_24.mUnk_08;
+                    o4.y = n->mUnk_24.mY;
                     o4.z = 0;
                     func_ov000_020aad48(0, 0, 0, &o4);
                 }
@@ -148,13 +148,13 @@ u32 TileContact::FindTopContacts(u32 a, s32 b) {
                             h = 0;
                         }
                     } else {
-                        o3.y = j - ((const UnkStruct_02039208 *) &o2)->z;
+                        o3.y = j - ((const Vector *) &o2)->z;
                     }
                 }
             }
             if (mOwner != 0) {
                 mAttachCandidates[0] = n;
-                mCandidateOffset = o3.x - mAttachCandidates[0]->mUnk_24.mUnk_04;
+                mCandidateOffset = o3.x - mAttachCandidates[0]->mUnk_24.mX;
             }
         }
         if (h & ~0x400000) {

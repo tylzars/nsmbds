@@ -235,7 +235,7 @@ public:
     void func_ov009_020d4718(s32 a);
     void StartAnimation(s32 a, s32 b);
     void AdvanceAnimation();
-    void DrawWithScale(UnkStruct_02039208 *a);
+    void DrawWithScale(Vector *a);
 
     /* 004 */ CharacterModel mUnk_004;
     /* 3c8 */ const s8 *mUnk_3c8;
@@ -473,7 +473,7 @@ public:
     void StartRandomMotion(s32 a, s32 b, s32 c, u8 d);
     void StartMotion(s32 a, s32 b);
     BOOL AdvanceVerticalMotion();
-    s16 ComputeAngleToPoint(UnkStruct_02039208 *a, UnkStruct_02039208 *b);
+    s16 ComputeAngleToPoint(Vector *a, Vector *b);
     void AdvanceTowardPoint();
     void AdvanceRandomMotion();
     void AdvanceJumpToTarget();
@@ -496,7 +496,7 @@ public:
     /* 1c */ s32 mMotionLinearCoefficient;
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mMotionQuadraticCoefficient;
-    /* 28 */ UnkStruct_02039208 mPos;
+    /* 28 */ Vector mPos;
 };
 
 class Kinoji : public UnkStruct_020a0edc {
@@ -589,7 +589,7 @@ public:
     /* 08 */ s32 mAmplitudeX;
     /* 0c */ s32 mAmplitudeY;
     /* 10 */ s32 mScale;
-    /* 14 */ UnkStruct_02039208 mPos;
+    /* 14 */ Vector mPos;
 };
 
 extern Unk020d8fe8Fn data_ov009_020dc1a4[];
@@ -613,10 +613,10 @@ class UnkStruct_020dab3c : public UnkStruct_020a3a5c {
 public:
     virtual ~UnkStruct_020dab3c();
 
-    /* cc */ UnkStruct_02039208 mCamTarget;
-    /* dc */ UnkStruct_02039208 mCamPos;
-    /* ec */ UnkStruct_02039208 mCamUp;
-    /* fc */ UnkStruct_020391f8 mUnk_fc;
+    /* cc */ Vector mCamTarget;
+    /* dc */ Vector mCamPos;
+    /* ec */ Vector mCamUp;
+    /* fc */ Rotation mUnk_fc;
 };
 
 class OrthographicCamera : public UnkStruct_020dab3c {

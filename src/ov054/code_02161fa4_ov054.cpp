@@ -23,7 +23,7 @@
 Unk0204c9a4W data_ov054_0216ff64 = {{func_ov054_021626cc, 0x9e, 0xba}, LoadSFlagNsbmdAndNsbca};
 Unk0204c9a4W data_ov054_0216ff58 = {{func_ov054_02162684, 0x9f, 0xbb}, LoadSFlagNsbmdAndNsbca};
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Process *func_ov054_021626cc(void) {
     return new UnkStruct_0216ff78;
@@ -47,7 +47,7 @@ UnkStruct_02162628::UnkStruct_02162628() {
 
 BOOL UnkStruct_02162628::func_ov054_021624bc() {
     SlotPlayer *v1 = GetObjectBySlot(0);
-    UnkStruct_02039208 v2;
+    Vector v2;
     mUnk_00->mUnk_90.func_0201feb8();
     if (mUnk_50 != 0) {
         mUnk_50 -= 1;
@@ -69,7 +69,7 @@ BOOL UnkStruct_02162628::func_ov054_021624bc() {
         mUnk_40.z = v3;
         mUnk_30.x = (v1->mPos.x & data_02085aa4) - 0x10000 - gViewLeft[0];
         {
-            UnkStruct_02039208 v4 = func_ov011_0212bbdc(v1);
+            Vector v4 = func_ov011_0212bbdc(v1);
             mUnk_30.y = v4.y + 0x8000 + gViewTop[0];
         }
         v2.x = func_ov000_020be490() << 12;
@@ -85,19 +85,19 @@ BOOL UnkStruct_02162628::func_ov054_021624bc() {
 }
 
 void UnkStruct_02162628::func_ov054_021623a0() {
-    UnkStruct_02039208 v1(mUnk_30);
+    Vector v1(mUnk_30);
     if (mUnk_56 != 0) {
         v1.x += gViewLeft[0];
         v1.y -= gViewTop[0];
         if ((mUnk_50 & 0x8000) == 0) {
             u16 v3 = mUnk_54;
-            UnkStruct_020391f8 v2;
-            v2.mUnk_04 = 0;
-            v2.mUnk_06 = 0;
-            v2.mUnk_08 = v3;
+            Rotation v2;
+            v2.mAngleX = 0;
+            v2.mAngleY = 0;
+            v2.mAngleZ = v3;
             func_ov000_020a04c0(&v1, &v2, 1);
             func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-            ConcatRotationsYXZ(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
+            ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
             mUnk_00->mUnk_60 = data_0208b6e8;
             mUnk_00->DrawWithScale(&mUnk_40);
         }

@@ -26,8 +26,8 @@ public:
 
     /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
     /* 49c */ UnkStruct_02019948 mUnk_49c;
-    /* 52c */ UnkStruct_02039208 mUnk_52c;
-    /* 53c */ UnkStruct_020391f8 mUnk_53c;
+    /* 52c */ Vector mUnk_52c;
+    /* 53c */ Rotation mUnk_53c;
     /* 548 */ u32 mUnk_548;
     /* 54c */ u32 mUnk_54c;
     /* 550 */ u32 mUnk_550;

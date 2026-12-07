@@ -12,7 +12,7 @@
 
 class UnkStruct_ov057_021726c0 {
 public:
-    void func_ov057_021726c0(UnkStruct_02039208 *a, s32 b);
+    void func_ov057_021726c0(Vector *a, s32 b);
     void func_ov057_0217278c();
     BOOL TryLocateWPileTexture();
 
@@ -68,40 +68,40 @@ public:
     void func_ov057_021731fc();
 
     /* 00 */ Unk021730d8Fn mUnk_00;
-    /* 08 */ UnkStruct_02039208 mUnk_08;
-    /* 18 */ UnkStruct_02039208 mUnk_18;
-    /* 28 */ UnkStruct_020391e8 mUnk_28;
+    /* 08 */ Vector mUnk_08;
+    /* 18 */ Vector mUnk_18;
+    /* 28 */ PlaneVector mUnk_28;
     /* 34 */ s32 mUnk_34;
 };
 
 class WanwanChain;
-typedef void (WanwanChain::*Unk02173200Fn)(UnkStruct_02039208 *);
+typedef void (WanwanChain::*Unk02173200Fn)(Vector *);
 
 class WanwanChain {
 public:
     void func_ov057_02173200();
-    void func_ov057_02173248(UnkStruct_02039208 *a);
+    void func_ov057_02173248(Vector *a);
     void func_ov057_021733c0();
     void func_ov057_021733f0();
-    void func_ov057_02173490(UnkStruct_02039208 *a);
-    void func_ov057_021734ec(UnkStruct_02039208 *a);
+    void func_ov057_02173490(Vector *a);
+    void func_ov057_021734ec(Vector *a);
     void func_ov057_0217359c();
-    void func_ov057_021735a0(UnkStruct_02039208 *a);
-    UnkStruct_02039208 func_ov057_02173654(s32 a);
-    void func_ov057_0217368c(UnkStruct_02039208 *a);
+    void func_ov057_021735a0(Vector *a);
+    Vector func_ov057_02173654(s32 a);
+    void func_ov057_0217368c(Vector *a);
     void func_ov057_021736b8();
-    void func_ov057_02173790(UnkStruct_02039208 *a);
-    void func_ov057_02173954(UnkStruct_02039208 *a, s32 b);
-    void func_ov057_021739b0(UnkStruct_02039208 *a);
+    void func_ov057_02173790(Vector *a);
+    void func_ov057_02173954(Vector *a, s32 b);
+    void func_ov057_021739b0(Vector *a);
     BOOL TryInitModelRenderObject();
 
     /* 000 */ Unk02173200Fn mUnk_00;
-    /* 008 */ UnkStruct_02039208 mUnk_08;
+    /* 008 */ Vector mUnk_08;
     /* 018 */ UnkStruct_021730d8 mUnk_18[7];
     /* 1a0 */ UnkStruct_020030d8 mUnk_1a0[32];
     /* 320 */ UnkStruct_02019948 mWanwanChainNsbmd;
     /* 3b0 */ s32 mUnk_3b0;
-    /* 3b4 */ UnkStruct_02039208 mUnk_3b4;
+    /* 3b4 */ Vector mUnk_3b4;
     /* 3c4 */ s32 mUnk_3c4;
     /* 3c8 */ s32 mUnk_3c8;
     /* 3cc */ u16 mUnk_3cc;
@@ -115,7 +115,7 @@ extern const s32 data_ov057_021754d0;
 class Wanwan;
 typedef BOOL (Wanwan::*Unk02175764Fn)(s32);
 
-class UnkStruct_020a4820;
+class Collider;
 
 class Wanwan : public ReactiveObject {
 public:
@@ -128,7 +128,7 @@ public:
     virtual void ReactToPlayerAttack();
     virtual void ReactToPowerThreeContact();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     BOOL func_ov057_0217416c(s32 a);
     BOOL func_ov057_02174224(s32 a);
     BOOL func_ov057_0217430c(s32 a);
@@ -136,7 +136,7 @@ public:
     BOOL func_ov057_021748b4(s32 a);
     BOOL func_ov057_021749fc(s32 a);
     BOOL func_ov057_02174d58();
-    BOOL func_ov057_02174e6c(UnkStruct_02039208 *a, Unk0200ace4 *b);
+    BOOL func_ov057_02174e6c(Vector *a, BoundsRect *b);
     void func_ov057_02174ebc();
     u16 func_ov057_02174f5c();
     void func_ov057_02175128();
@@ -147,8 +147,8 @@ public:
     /* 3f4 */ WanwanChain mUnk_3f4;
     /* 7c4 */ Unk02175764Fn mCurrentFunc;
     /* 7cc */ UnkStruct_020194e0 mWanwanNsbmdAndNsbca;
-    /* 874 */ UnkStruct_02039208 mUnk_874;
-    /* 884 */ UnkStruct_02039208 mUnk_884;
+    /* 874 */ Vector mUnk_874;
+    /* 884 */ Vector mUnk_884;
     /* 894 */ s32 mUnk_894;
     /* 898 */ s32 mUnk_898;
     /* 89c */ s16 mUnk_89c;
@@ -173,4 +173,4 @@ extern const s32 data_ov057_021754f0;
 extern const s32 data_ov057_021754f4[2];
 extern const s32 data_ov057_021754fc[2];
 extern const s32 data_ov057_02175504[2];
-extern const Unk020a47a0 data_ov057_0217550c;
+extern const ColliderParams data_ov057_0217550c;

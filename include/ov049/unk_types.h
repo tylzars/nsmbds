@@ -12,11 +12,11 @@ class UnkStruct_02148004;
 typedef BOOL (UnkStruct_02148004::*Unk02148004Fn)(s32);
 typedef void (UnkStruct_02148004::*Unk02148004FnB)();
 
-extern const Unk020a47a0 data_ov049_02147f5c;
+extern const ColliderParams data_ov049_02147f5c;
 
 class UnkStruct_02146ebc {
 public:
-    void func_ov049_02146ebc(UnkStruct_02039208 *a, s32 b, s32 c);
+    void func_ov049_02146ebc(Vector *a, s32 b, s32 c);
     void func_ov049_02146ff8();
     BOOL TryLocateIKinokoKukiU3Texture();
 
@@ -28,12 +28,12 @@ public:
 
 class UnkStruct_ov049_02146c60 {
 public:
-    void func_ov049_02146c60(UnkStruct_02039208 *a);
+    void func_ov049_02146c60(Vector *a);
     void func_ov049_02146e04(s32 a, s32 b);
     void func_ov049_02146e58(s32 a);
     BOOL TryLocateIKinokoAshib3UTexture();
     void func_ov049_02147094(s32 a);
-    void func_ov049_021470bc(UnkStruct_02039208 *a);
+    void func_ov049_021470bc(Vector *a);
     void func_ov049_02147174(s32 a, s32 b, s32 c);
     BOOL func_ov049_021471a0();
 
@@ -48,7 +48,7 @@ public:
     /* 30 */ s32 mUnk_30;
 };
 
-class UnkStruct_020a4820;
+class Collider;
 
 class UnkStruct_02148004 : public UnkStruct_021256bc {
 public:
@@ -59,7 +59,7 @@ public:
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     BOOL func_ov049_02147718();
     BOOL func_ov049_021477d0();
     BOOL func_ov049_021478a0();
@@ -69,7 +69,7 @@ public:
     void func_ov049_02147aec();
     s32 func_ov049_02147b54();
     void func_ov049_02147bac(s32 a);
-    void func_ov049_02147c94(UnkStruct_020391e8 *a, s32 b);
+    void func_ov049_02147c94(PlaneVector *a, s32 b);
     void func_ov049_02147ce4();
     void func_ov049_02147d08();
     void AdvanceCurrentFunc(s32 a);

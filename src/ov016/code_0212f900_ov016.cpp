@@ -45,7 +45,7 @@ const Vec3 data_ov016_0213375c = {0xa000, 0x2000, 0};
 const Vec3 data_ov016_02133768 = {0xa000, 0x2000, 0};
 const s32 data_ov016_02133774[3] = {4, 5, 6};
 const Vec3 data_ov016_02133780 = {0xa000, 0x2000, 0};
-const Unk020a47a0 data_ov016_0213378c = {0, 0, 0, 0, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
+const ColliderParams data_ov016_0213378c = {0, 0, 0, 0, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
 
 static inline BOOL func_ov016_02132960_inline(s32 a, s32 b) {
     return a == b;
@@ -55,7 +55,7 @@ static inline BOOL func_ov016_02131b38_inline(s32 a, s32 b) {
     return a == b;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Process *CreateSandWorm() {
     return new SandWorm();
@@ -133,7 +133,7 @@ BOOL SandWorm::StartHurtOrDefeat(s32 a) {
     return 0;
 }
 
-void SandWorm::ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b) {}
+void SandWorm::ResolveEnemyContact(Collider *a, ReactiveObject *b) {}
 
 void SandWorm::DamageOrKnockBackPlayer(SlotPlayer *b) {
     if (GetBlueShellSlideKind(b) == 1) {
@@ -141,13 +141,13 @@ void SandWorm::DamageOrKnockBackPlayer(SlotPlayer *b) {
             return;
         }
         u8 i = func_ov000_0209acd4(this, &mPos);
-        UnkStruct_020391e8 v;
-        v.mUnk_04 = data_ov016_02133724[i];
-        v.mUnk_08 = 0x2000;
+        PlaneVector v;
+        v.mX = data_ov016_02133724[i];
+        v.mY = 0x2000;
         b->KnockBackOrNudgeLight(&v);
         mKnockBackTimer = 10;
-        UnkStruct_02039208 w;
-        UnkStruct_02039208 *s = &b->mPos;
+        Vector w;
+        Vector *s = &b->mPos;
         w.x = s->x;
         w.y = s->y;
         w.z = s->z;
@@ -161,7 +161,7 @@ void SandWorm::DamageOrKnockBackPlayer(SlotPlayer *b) {
     }
 }
 
-void SandWorm::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
+void SandWorm::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     if (a == &mCollider) {
         mStompSoundId = 0x6e;
         if (mRiseTimer != 0) {
@@ -189,13 +189,13 @@ void SandWorm::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b
         if (r != 0) {
             if (r != 2) {
                 if (f != 0) {
-                    UnkStruct_02039208 v;
-                    UnkStruct_02039208 *t = &b->mPos;
+                    Vector v;
+                    Vector *t = &b->mPos;
                     v.x = t->x;
                     v.y = t->y;
                     v.z = t->z;
                     {
-                        UnkStruct_02039208 q;
+                        Vector q;
                         q.x = v.x;
                         q.y = v.y;
                         q.z = v.z + 0x40000;
@@ -233,7 +233,7 @@ void SandWorm::ReactToStomp() {
         SetCurrentFunc(&data_ov016_02133bc0);
         func_020200d4(mOwnerSlot, 10);
         StartSoundId(0x1af, &mPos);
-        UnkStruct_02039208 w(mPos);
+        Vector w(mPos);
         w.func_ov010_02105640_inline(mPos.x, mPos.y + 0x4c000, mPos.z);
         CreateSecondEmitterAt(0x16, w);
         CreateSecondEmitterAt(0x17, w);
@@ -244,7 +244,7 @@ void SandWorm::ReactToStomp() {
         mGiantContactResult = 0;
         SetCurrentFunc(&data_ov016_02133bd8);
         u8 i = func_ov000_0209acd4(this, &mPos);
-        UnkStruct_02039208 v;
+        Vector v;
         s32 e = mAimNodePos.y - 0x10000;
         v.x = mAimNodePos.x + data_ov016_02133734[i];
         v.y = e;
@@ -252,15 +252,15 @@ void SandWorm::ReactToStomp() {
         CreateSecondEmitterAt(0xe, v);
         CreateSecondEmitterAt(0xf, v);
         CreateSecondEmitterAt(0x10, v);
-        UnkStruct_020391e8 w;
-        w.mUnk_04 = data_ov016_02133724[i];
-        w.mUnk_08 = 0x2000;
+        PlaneVector w;
+        w.mX = data_ov016_02133724[i];
+        w.mY = 0x2000;
         GetObjectBySlot(gCurrentSlot)->KnockBackOrNudgeLight(&w);
         mVelocity.x = data_ov016_0213371c[i ^ 1];
     } else {
         SlotPlayer *p = GetObjectBySlot(mStomperSlot);
-        UnkStruct_02039208 *t = &p->mPos;
-        UnkStruct_02039208 v((const Vec3 *) &t->x);
+        Vector *t = &p->mPos;
+        Vector v((const Vec3 *) &t->x);
         v = v;
         if (func_ov016_02132960_inline((s32) mCurrentFuncEntry, (s32) &data_ov016_02133c40) && mRiseTimer != 0) {
             p->EnterDefaultAction();
@@ -311,8 +311,8 @@ void SandWorm::ReactToGroundPoundDive() {
         return;
     }
     SlotPlayer *p = GetObjectBySlot(gCurrentSlot);
-    UnkStruct_02039208 v;
-    UnkStruct_02039208 *t = &p->mPos;
+    Vector v;
+    Vector *t = &p->mPos;
     v.x = t->x;
     v.y = t->y;
     v.z = t->z;
@@ -320,7 +320,7 @@ void SandWorm::ReactToGroundPoundDive() {
     if (func_ov016_02132960_inline(s, 3)) {
         StartSoundId(0x1af, &mPos);
         StartSoundId(0x14d, &v);
-        UnkStruct_02039208 w(mPos);
+        Vector w(mPos);
         s32 y = mPos.y;
         s32 z = mPos.z;
         s32 x = mPos.x;
@@ -345,7 +345,7 @@ void SandWorm::ReactToGroundPoundDive() {
     }
     if (func_ov016_02132960_inline(s, 4) || func_ov016_02132960_inline(s, 0)) {
         {
-            UnkStruct_02039208 q;
+            Vector q;
             q.x = v.x;
             q.y = v.y;
             q.z = v.z + 0x40000;
@@ -354,7 +354,7 @@ void SandWorm::ReactToGroundPoundDive() {
         StartSoundId(0x1b2, &mPos);
     } else {
         {
-            UnkStruct_02039208 q;
+            Vector q;
             q.x = v.x;
             q.y = v.y;
             q.z = v.z + 0x40000;
@@ -424,9 +424,9 @@ void SandWorm::ReactToEnemyContact() {}
 void SandWorm::ReactToBlueShellSlide() {
     SetCurrentFunc(&data_ov016_02133bd8);
     u8 i = func_ov000_0209acd4(this, &mPos);
-    UnkStruct_020391e8 v;
-    v.mUnk_04 = data_ov016_02133724[i];
-    v.mUnk_08 = 0x2000;
+    PlaneVector v;
+    v.mX = data_ov016_02133724[i];
+    v.mY = 0x2000;
     GetObjectBySlot(gCurrentSlot)->KnockBackOrNudgeLight(&v);
     mVelocity.x = data_ov016_0213371c[i ^ 1];
     StartSoundId(0x1ae, &mPos);
@@ -515,17 +515,17 @@ void SandWorm::AddPartColliders() {
 
 BOOL SandWorm::TryRefreshAimAngle() {
     SlotPlayer *p = FindNearestSlotObject(0, 0);
-    UnkStruct_02039208 a;
-    UnkStruct_02039208 *s = &p->mPos;
+    Vector a;
+    Vector *s = &p->mPos;
     a.x = s->x;
     a.y = s->y;
     a.z = s->z;
-    UnkStruct_02039208 b;
-    UnkStruct_02039208 *t = &p->mCenterOffset;
+    Vector b;
+    Vector *t = &p->mCenterOffset;
     b.x = t->x;
     b.y = t->y;
     b.z = t->z;
-    UnkStruct_02039208 c = ComputeVectorDifference(&ComputeVectorSum(&a, &b), &mShotNodePos);
+    Vector c = ComputeVectorDifference(&ComputeVectorSum(&a, &b), &mShotNodePos);
     c.z = 0;
     u8 r = func_ov000_0209acd4(this, &mPos);
     if (mFacing == r) {
@@ -540,7 +540,7 @@ BOOL SandWorm::TryRefreshAimAngle() {
 }
 
 void SandWorm::CreateEmittersAtHomeHeight() {
-    UnkStruct_02039208 v(mPos);
+    Vector v(mPos);
     v.y = mHomePos.y - 0x8000;
     CreateSecondEmitterAt(0x11, v);
     CreateSecondEmitterAt(0x12, v);
@@ -551,7 +551,7 @@ void SandWorm::CreateEmittersAtHomeHeight() {
 }
 
 void SandWorm::KeepEmittersAtHomeHeight() {
-    UnkStruct_02039208 v(mPos);
+    Vector v(mPos);
     v.y = mHomePos.y - 0x8000;
     mFirstEmitterEntry = KeepOrCreateSecondEmitterEntry(mFirstEmitterEntry, 0x20, v, 0, 0, 0, 0);
     mSecondEmitterEntry = KeepOrCreateSecondEmitterEntry(mSecondEmitterEntry, 0x21, v, 0, 0, 0, 0);
@@ -564,7 +564,7 @@ void SandWorm::UpdateOscillation() {
     } else {
         mVelocity.x = -0x400;
     }
-    UnkStruct_02039208 v(mPos);
+    Vector v(mPos);
     v.y = mHomePos.y - 0x8000;
     mThirdEmitterEntry = KeepOrCreateSecondEmitterEntry(mThirdEmitterEntry, 0x1f, v, 0, 0, 0, 0);
 }
@@ -696,8 +696,8 @@ BOOL SandWorm::AdvanceRelocateWhileHidden() {
             mHandlerTimer--;
         } else {
             SlotPlayer *p = FindNearestSlotObject(0, 0);
-            UnkStruct_02039208 *a = &p->mPos;
-            UnkStruct_02039208 v;
+            Vector *a = &p->mPos;
+            Vector v;
             v.x = a->x;
             v.y = a->y;
             v.z = a->z;
@@ -730,7 +730,7 @@ BOOL SandWorm::AdvanceRelocateWhileHidden() {
             mLastPositionBits |= 1 << mPositionIndex;
             mPos.x = w;
             mFacing = func_ov000_0209acd4(this, &mPos);
-            mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
+            mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
             mPartialRiseKind = 0;
             mTimedFullRise = 0;
             u32 f = 0;
@@ -923,7 +923,7 @@ BOOL SandWorm::AdvanceRiseFull() {
             if (mUnk_3f4.mUnk_90.func_0201fe34() != 0 && f != 0) {
                 SetCurrentFunc(&data_ov016_02133c28);
             }
-            UnkStruct_02039208 v(mPos);
+            Vector v(mPos);
             v.y = mHomePos.y - 0x8000;
             mThirdEmitterEntry = KeepOrCreateSecondEmitterEntry(mThirdEmitterEntry, 0x1f, v, 0, 0, 0, 0);
             mUnk_3f4.mUnk_90.func_0201feb8();
@@ -984,8 +984,8 @@ BOOL SandWorm::AdvanceAimAndShoot() {
             s32 r = (mUnk_3f4.mUnk_90.mUnk_04 + 0x1000) & -0x1000;
             if (r == 0xc000 && mLastShotFrame != r) {
                 s16 h = mAimAngle;
-                UnkStruct_02039208 v(mShotNodePos);
-                UnkStruct_02039208 w;
+                Vector v(mShotNodePos);
+                Vector w;
                 w.x = 0x1000;
                 w.y = 0x1000;
                 w.z = 0x1000;
@@ -1114,8 +1114,8 @@ BOOL SandWorm::AdvanceCarryPlayerDown() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         SlotPlayer *p = GetObjectBySlot(mGrabbedSlot);
-        UnkStruct_02039208 v;
-        UnkStruct_02039208 *a = &p->mPos;
+        Vector v;
+        Vector *a = &p->mPos;
         s32 w = a->x;
         v.x = w;
         v.y = a->y;
@@ -1145,14 +1145,14 @@ BOOL SandWorm::AdvanceThrowPlayerAway() {
         SlotPlayer *p = GetObjectBySlot(mGrabbedSlot);
         mThrownSlot = mGrabbedSlot;
         p->EnterDefaultAction();
-        UnkStruct_02039208 v;
+        Vector v;
         {
-            UnkStruct_02039208 *a = &p->mPos;
+            Vector *a = &p->mPos;
             v.x = a->x;
             v.y = a->y;
             v.z = a->z;
         }
-        UnkStruct_02039208 *q = &p->mVelocity;
+        Vector *q = &p->mVelocity;
         s32 x;
         if (v.x < mPos.x) {
             x = -0x6000;
@@ -1248,8 +1248,8 @@ BOOL SandWorm::AdvanceSquash() {
     } else {
         AdvancePositionByAngle();
         SlotPlayer *p = GetObjectBySlot(mGrabbedSlot);
-        UnkStruct_02039208 *q = &p->mPos;
-        UnkStruct_02039208 v(*q);
+        Vector *q = &p->mPos;
+        Vector v(*q);
         v.y = mAimNodePos.y + 0x6000;
         p->mPos.func_ov010_02105640_inline(v.x, v.y, v.z);
         if (mPos.y <= mCarryStartPosY - 0x8000) {
@@ -1348,7 +1348,7 @@ void SandWorm::UpdateDefeatParts() {
     if (mHandlerTimer != 0) {
         mHandlerTimer--;
     }
-    UnkStruct_02039208 v;
+    Vector v;
     u8 n = 0;
     if (mHandlerTimer == 0x50) {
         v.x = mFirstPartPos.x;
@@ -1446,7 +1446,7 @@ BOOL SandWorm::AdvanceDefeatFinish() {
         *mSandWormNsbva.mUnk_14 = mVisibilityFrame;
         StartSoundAtFrame();
         if (mHandlerTimer == 0 && mDefeatPartCount >= 5) {
-            UnkStruct_02039208 v(mAimNodePos);
+            Vector v(mAimNodePos);
             v.y += 0x8000;
             CreateWithStartValues(0x5d, 0, &v, 0, 0, 0);
             RequestEndAndAdjustEntry(1);
@@ -1525,7 +1525,7 @@ s32 SandWorm::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     mFacing = func_ov000_0209acd4(this, &mPos);
-    mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
     mAimRotation = 0;
     mDamage = 0;
     mFlashIntervalTimer = 0;
@@ -1546,10 +1546,10 @@ s32 SandWorm::TryInitOnCreate() {
     mGiantContactResult = 0;
     mAlwaysInView = 1;
     mUnk_982 = 0;
-    mUnk_4a0.mUnk_04 = 0;
-    mUnk_4a0.mUnk_08 = 0;
-    mUnk_4ac.mUnk_04 = 0;
-    mUnk_4ac.mUnk_08 = 0;
+    mUnk_4a0.mX = 0;
+    mUnk_4a0.mY = 0;
+    mUnk_4ac.mX = 0;
+    mUnk_4ac.mY = 0;
     mUnk_4b9 = 0xff;
     mUnk_4b8 = 0;
     mUnk_49c = -1;
@@ -1607,12 +1607,12 @@ s32 SandWorm::TryInitOnCreate() {
     mFourthPartCollider.mUnk_14.mHalfHeight = mColliderBounds[4].mUnk_0c;
     mFourthPartCollider.mUnk_aa = 1;
     mFourthPartCollider.AddToColliderList();
-    mEndBoundsSize.mUnk_04 = 0x200;
-    mEndBoundsSize.mUnk_08 = 0x100;
-    mBoundsOffset.mUnk_04 = 0;
-    mBoundsOffset.mUnk_08 = 0x80;
-    mViewBoundsSize.mUnk_04 = 0x80;
-    mViewBoundsSize.mUnk_08 = 0x80;
+    mEndBoundsSize.mX = 0x200;
+    mEndBoundsSize.mY = 0x100;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0x80;
+    mViewBoundsSize.mX = 0x80;
+    mViewBoundsSize.mY = 0x80;
     mPendingReactions = 1;
     SetCurrentFunc(&data_ov016_02133bd0);
     return 1;
@@ -1639,7 +1639,7 @@ BOOL SandWorm::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
     if (mUnk_982 != 0) {
         {
-            UnkStruct_02039208 v(mAimNodePos);
+            Vector v(mAimNodePos);
             func_0202004c(&v);
         }
         func_0202002c(1);
@@ -1680,20 +1680,20 @@ void SandWorm::UpdateScalePulse() {
 }
 
 void SandWorm::RefreshNodePositionsAfterDraw() {
-    UnkStruct_02039208 a(mGroundModelPos);
-    UnkStruct_020391f8 b;
-    b.mUnk_06 = 0;
-    b.mUnk_04 = 0;
-    b.mUnk_08 = 0;
-    UnkStruct_02039208 c;
+    Vector a(mGroundModelPos);
+    Rotation b;
+    b.mAngleY = 0;
+    b.mAngleX = 0;
+    b.mAngleZ = 0;
+    Vector c;
     c.x = 0x1000;
     c.y = 0x1000;
     c.z = 0x1000;
     MtxFx43 m;
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-    func_02044888(&data_0208b6e8, b.mUnk_06);
-    func_020448b4(&data_0208b6e8, b.mUnk_04);
-    func_0204485c(&data_0208b6e8, b.mUnk_08);
+    func_02044888(&data_0208b6e8, b.mAngleY);
+    func_020448b4(&data_0208b6e8, b.mAngleX);
+    func_0204485c(&data_0208b6e8, b.mAngleZ);
     mGroundModel.mUnk_60 = data_0208b6e8;
     mGroundModel.DrawWithScale(&c);
     mUnk_3f4.TryGetNodeMatrix(1, &m);

@@ -8,7 +8,7 @@
 #include "code_02061d7c.h"
 #include "code_01ff9010.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
 
@@ -20,8 +20,8 @@ void UnkStruct_020cd5c8::func_ov010_020cd420() {
     s32 k;
     s64 s = data_02080304[(s32) (i * 2)];
     k = (s64) data_02080304[i * 2 + 1];
-    mEndOffset.mUnk_04 = (s32) ((s64) ((s64) r) * k + 0x800 >> 12);
-    mEndOffset.mUnk_08 = (s32) ((s64) r * s + 0x800 >> 12);
+    mEndOffset.mX = (s32) ((s64) ((s64) r) * k + 0x800 >> 12);
+    mEndOffset.mY = (s32) ((s64) r * s + 0x800 >> 12);
     s32 w = mUnk_9c >> 1;
     s32 q = (s32) ((s64) w * (s64) w + 0x800 >> 12) - (s32) ((r >> 1) * (s64) (r >> 1) + 0x800 >> 12);
     if (q < 0) {
@@ -31,21 +31,21 @@ void UnkStruct_020cd5c8::func_ov010_020cd420() {
     if (mUnk_a6 & 1) {
         v = -v;
     }
-    mControlPoints[1].mUnk_04 = (s32) ((s64) v * s + 0x800 >> 12);
-    mControlPoints[1].mUnk_08 = (s32) ((s64) v * -k + 0x800 >> 12);
-    mControlPoints[1].mUnk_04 = mControlPoints[1].mUnk_04 + (mEndOffset.mUnk_04 >> 1);
-    mControlPoints[1].mUnk_08 = mControlPoints[1].mUnk_08 + (mEndOffset.mUnk_08 >> 1);
-    mControlPoints[0].mUnk_04 = -mControlPoints[1].mUnk_04;
-    mControlPoints[0].mUnk_08 = -mControlPoints[1].mUnk_08;
+    mControlPoints[1].mX = (s32) ((s64) v * s + 0x800 >> 12);
+    mControlPoints[1].mY = (s32) ((s64) v * -k + 0x800 >> 12);
+    mControlPoints[1].mX = mControlPoints[1].mX + (mEndOffset.mX >> 1);
+    mControlPoints[1].mY = mControlPoints[1].mY + (mEndOffset.mY >> 1);
+    mControlPoints[0].mX = -mControlPoints[1].mX;
+    mControlPoints[0].mY = -mControlPoints[1].mY;
     {
-        UnkStruct_020391e8 g = ComputePairDifference(&mEndOffset, &mControlPoints[1].mUnk_04);
-        mControlPoints[2].mUnk_04 = g.mUnk_04;
-        mControlPoints[2].mUnk_08 = g.mUnk_08;
+        PlaneVector g = ComputePairDifference(&mEndOffset, &mControlPoints[1].mX);
+        mControlPoints[2].mX = g.mX;
+        mControlPoints[2].mY = g.mY;
     }
-    mControlPoints[2].mUnk_04 = mControlPoints[2].mUnk_04 << 1;
-    mControlPoints[2].mUnk_08 = mControlPoints[2].mUnk_08 << 1;
-    mControlPoints[2].mUnk_04 = mControlPoints[2].mUnk_04 + mControlPoints[1].mUnk_04;
-    mControlPoints[2].mUnk_08 = mControlPoints[2].mUnk_08 + mControlPoints[1].mUnk_08;
+    mControlPoints[2].mX = mControlPoints[2].mX << 1;
+    mControlPoints[2].mY = mControlPoints[2].mY << 1;
+    mControlPoints[2].mX = mControlPoints[2].mX + mControlPoints[1].mX;
+    mControlPoints[2].mY = mControlPoints[2].mY + mControlPoints[1].mY;
 }
 
 void UnkStruct_020cd5c8::func_ov010_020cd400(s32 a, s32 b, u16 c, s32 d) {
@@ -56,9 +56,9 @@ void UnkStruct_020cd5c8::func_ov010_020cd400(s32 a, s32 b, u16 c, s32 d) {
     func_ov010_020cd420();
 }
 
-void UnkStruct_020cd5c8::DrawCurveStripAt(UnkStruct_02039208 *position) {
-    UnkStruct_020391e8 *e =
-        WriteCurveFromControlPoints((UnkStruct_020391e8 *) this, &mControlPoints[3], &mControlPoints[3], 8, 0x200);
+void UnkStruct_020cd5c8::DrawCurveStripAt(Vector *position) {
+    PlaneVector *e =
+        WriteCurveFromControlPoints((PlaneVector *) this, &mControlPoints[3], &mControlPoints[3], 8, 0x200);
     s32 z = position->z;
     s32 y = position->y;
     s32 x = position->x;
@@ -73,17 +73,17 @@ void UnkStruct_020cd5c8::DrawCurveStripAt(UnkStruct_02039208 *position) {
     reg_G3_POLYGON_ATTR = 0x1f00c0;
     reg_G3_TEXIMAGE_PARAM = 0;
     reg_G3_BEGIN_VTXS = 3;
-    UnkStruct_020391e8 *p = &mControlPoints[3];
-    s32 x0 = p->mUnk_04;
+    PlaneVector *p = &mControlPoints[3];
+    s32 x0 = p->mX;
     s32 f = x0 + 0x1000;
-    s32 g = p->mUnk_08 + 0x80000;
+    s32 g = p->mY + 0x80000;
     u16 h = (u16) ((s16) (g >> 6));
     reg_G3_VTX_16 = (u16) ((s16) (f >> 6)) | (h << 16);
     reg_G3_VTX_16 = 0;
     reg_G3_VTX_XY = (u16) ((s16) ((x0 - 0x1000) >> 6)) | (h << 16);
     while (p < e) {
-        s32 u = p->mUnk_04 + 0x1000;
-        u16 k = (u16) ((s16) (p->mUnk_08 >> 6));
+        s32 u = p->mX + 0x1000;
+        u16 k = (u16) ((s16) (p->mY >> 6));
         reg_G3_VTX_XY = (u16) ((s16) (u >> 6)) | (k << 16);
         reg_G3_VTX_XY = (u16) ((s16) ((u - 0x2000) >> 6)) | (k << 16);
         p++;
@@ -92,19 +92,18 @@ void UnkStruct_020cd5c8::DrawCurveStripAt(UnkStruct_02039208 *position) {
 }
 
 void UnkStruct_020ccb50::DrawCurveStrip() {
-    UnkStruct_020391e8 *e =
-        WriteCurveFromControlPoints(mControlPoints, &mControlPoints[4], &mControlPoints[4], 4, 0x400);
+    PlaneVector *e = WriteCurveFromControlPoints(mControlPoints, &mControlPoints[4], &mControlPoints[4], 4, 0x400);
     reg_G3_BEGIN_VTXS = 3;
-    UnkStruct_020391e8 *p = &mControlPoints[4];
-    s32 a = p->mUnk_04 + 0x1000;
-    s32 y = p->mUnk_08 + 0x80000;
+    PlaneVector *p = &mControlPoints[4];
+    s32 a = p->mX + 0x1000;
+    s32 y = p->mY + 0x80000;
     u16 h = (u16) ((s16) (y >> 5));
     reg_G3_VTX_16 = (u16) ((s16) (a >> 5)) | (h << 16);
     reg_G3_VTX_16 = 0;
     reg_G3_VTX_XY = (u16) ((s16) ((a - 0x2000) >> 5)) | (h << 16);
     do {
-        s32 u = p->mUnk_04 + 0x1000;
-        u16 g = (u16) ((s16) (p->mUnk_08 >> 5));
+        s32 u = p->mX + 0x1000;
+        u16 g = (u16) ((s16) (p->mY >> 5));
         reg_G3_VTX_XY = (u16) ((s16) (u >> 5)) | (g << 16);
         reg_G3_VTX_XY = (u16) ((s16) ((u - 0x2000) >> 5)) | (g << 16);
         p++;
@@ -171,35 +170,35 @@ void UnkStruct_020ccb50::func_ov010_020cccf8() {
     }
     s32 i = (u16) (n - 0x4000) >> 4;
     mUnk_e0 = n;
-    UnkStruct_020391e8 r(MUL_FIXED12_ROUNDED(mUnk_d8, data_02080304[i * 2 + 1]),
-                         MUL_FIXED12_ROUNDED(mUnk_d8, data_02080304[i * 2]));
-    mControlPoints[0].mUnk_04 = -r.mUnk_04 >> 1;
-    mControlPoints[0].mUnk_08 = -r.mUnk_08 >> 1;
-    UnkStruct_020391e8 *p = mControlPoints;
-    UnkStruct_020391e8 *e1 = &mControlPoints[3];
+    PlaneVector r(MUL_FIXED12_ROUNDED(mUnk_d8, data_02080304[i * 2 + 1]),
+                  MUL_FIXED12_ROUNDED(mUnk_d8, data_02080304[i * 2]));
+    mControlPoints[0].mX = -r.mX >> 1;
+    mControlPoints[0].mY = -r.mY >> 1;
+    PlaneVector *p = mControlPoints;
+    PlaneVector *e1 = &mControlPoints[3];
     do {
-        p[1].mUnk_04 = p[0].mUnk_04;
-        p[1].mUnk_08 = p[0].mUnk_08;
-        p[1].mUnk_04 += r.mUnk_04;
-        p[1].mUnk_08 += r.mUnk_08;
-        r.mUnk_04 = -r.mUnk_04;
+        p[1].mX = p[0].mX;
+        p[1].mY = p[0].mY;
+        p[1].mX += r.mX;
+        p[1].mY += r.mY;
+        r.mX = -r.mX;
         p++;
     } while (p < e1);
     s32 j = mUnk_dc >> 4;
     s32 v2 = data_02080304[j * 2 + 1];
     s32 v1 = data_02080304[j * 2];
-    UnkStruct_020391e8 *p2 = mControlPoints;
-    UnkStruct_020391e8 *e2 = &mControlPoints[4];
+    PlaneVector *p2 = mControlPoints;
+    PlaneVector *e2 = &mControlPoints[4];
     do {
-        UnkStruct_020391e8 w(MUL_FIXED12_ROUNDED(p2->mUnk_04, v2) - MUL_FIXED12_ROUNDED(p2->mUnk_08, v1),
-                             MUL_FIXED12_ROUNDED(p2->mUnk_04, v1) + MUL_FIXED12_ROUNDED(p2->mUnk_08, v2));
+        PlaneVector w(MUL_FIXED12_ROUNDED(p2->mX, v2) - MUL_FIXED12_ROUNDED(p2->mY, v1),
+                      MUL_FIXED12_ROUNDED(p2->mX, v1) + MUL_FIXED12_ROUNDED(p2->mY, v2));
         *p2 = w;
         p2++;
     } while (p2 < e2);
     mDrawFunc = &UnkStruct_020ccb50::DrawCurveStrip;
 }
 
-void UnkStruct_020ccb50::InitAtPosition(UnkStruct_02039208 *position) {
+void UnkStruct_020ccb50::InitAtPosition(Vector *position) {
     mPosition.x = position->x;
     mPosition.y = position->y;
     mPosition.z = position->z;
@@ -240,7 +239,7 @@ void UnkStruct_020ccb50::FlushAndDraw() {
     (this->*mDrawFunc)();
 }
 
-UnkStruct_02039208 UnkStruct_020ccb50::GetOffsetPosition() {
+Vector UnkStruct_020ccb50::GetOffsetPosition() {
     return ComputeVectorSum(&mOffset, &mPosition);
 }
 

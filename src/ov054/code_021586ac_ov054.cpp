@@ -29,7 +29,7 @@ Unk0204c9a4W data_ov054_0216d9ac = {{func_ov054_021593a4, 0xfb, 0x69}, 0};
 Unk0204c9a4W data_ov054_0216d9b8 = {{func_ov054_02159338, 0xfc, 0x6b}, 0};
 Unk0204c9a4W data_ov054_0216d9c4 = {{func_ov054_021592cc, 0xfd, 0x6c}, 0};
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk0216d9f4Fn data_ov054_021717a8 = &UnkStruct_0216d9f4::func_ov054_02158d3c;
 Unk0216d9f4Fn data_ov054_021717a0 = &UnkStruct_0216d9f4::func_ov054_02158be8;
@@ -68,10 +68,10 @@ void UnkStruct_0216d9f4::AdvanceCurrentFuncOrDefault() {
 }
 
 void UnkStruct_0216d9f4::func_ov054_0215914c() {
-    UnkStruct_02039208 v1(mPos.x, mPos.y - 0x8000, 0);
+    Vector v1(mPos.x, mPos.y - 0x8000, 0);
     func_ov000_0209e49c(&v1, data_ov054_0216c120[mUnk_4ac], mUnk_4bc, mUnk_4ba << 18, 0, 0);
     if (mUnk_4ac == 3) {
-        gTileMapView->MarkTileChanged(mUnk_49c.mUnk_04, mUnk_49c.mUnk_08);
+        gTileMapView->MarkTileChanged(mUnk_49c.mX, mUnk_49c.mY);
     }
 }
 
@@ -109,7 +109,7 @@ BOOL UnkStruct_0216d9f4::func_ov054_02158e8c() {
         if (v1 != -1) {
             mUnk_4bc = v1;
         }
-        s16 v3 = mRotation.mUnk_08;
+        s16 v3 = mRotation.mAngleZ;
         if (v3 <= 0x4000 && v3 >= -0x4000) {
             SetCurrentFunc(&data_ov054_021717a0);
             mUnk_4ba = 2;
@@ -179,9 +179,9 @@ BOOL UnkStruct_0216d9f4::func_ov054_02158d3c() {
             }
         }
         if (mUnk_4b4 == 0) {
-            mRotation.mUnk_08 = mUnk_4a8;
+            mRotation.mAngleZ = mUnk_4a8;
         } else {
-            mRotation.mUnk_08 = -mUnk_4a8;
+            mRotation.mAngleZ = -mUnk_4a8;
         }
         if (mUnk_4b6 == 0) {
             s32 v4 = -1;
@@ -193,7 +193,7 @@ BOOL UnkStruct_0216d9f4::func_ov054_02158d3c() {
             }
             if (v4 >= 0) {
                 SlotPlayer *v5 = GetObjectBySlot(v4);
-                UnkStruct_02039208 *v6 = &v5->mVelocity;
+                Vector *v6 = &v5->mVelocity;
                 s32 v7;
                 if (mUnk_4b4 != 0) {
                     v7 = -0x3000;
@@ -225,34 +225,34 @@ BOOL UnkStruct_0216d9f4::func_ov054_02158be8() {
             mVelocity.y = -0x2000;
         }
         if (mVelocity.y > 0) {
-            mUnk_3f4.mUnk_04 = mUnk_3f4.mUnk_04 + 0x80;
-            if (mUnk_3f4.mUnk_04 >= 0x1480) {
-                mUnk_3f4.mUnk_04 = 0x1480;
+            mUnk_3f4.mX = mUnk_3f4.mX + 0x80;
+            if (mUnk_3f4.mX >= 0x1480) {
+                mUnk_3f4.mX = 0x1480;
             }
         } else {
-            mUnk_3f4.mUnk_04 = mUnk_3f4.mUnk_04 - 0x80;
-            if (mUnk_3f4.mUnk_04 <= 0x1000) {
-                mUnk_3f4.mUnk_04 = 0x1000;
+            mUnk_3f4.mX = mUnk_3f4.mX - 0x80;
+            if (mUnk_3f4.mX <= 0x1000) {
+                mUnk_3f4.mX = 0x1000;
             }
         }
-        mUnk_3f4.mUnk_08 = mUnk_3f4.mUnk_04;
+        mUnk_3f4.mY = mUnk_3f4.mX;
         AdvancePosByVelocity();
         if (mHomeY >= mPos.y) {
             if (mUnk_4ac != 0) {
                 func_ov054_0215914c();
             }
-            mUnk_3f4.mUnk_04 = 0x1000;
-            mUnk_3f4.mUnk_08 = 0x1000;
+            mUnk_3f4.mX = 0x1000;
+            mUnk_3f4.mY = 0x1000;
             mPos.y = mHomeY;
             mUnk_4b8 = 1;
-            mRotation.mUnk_08 = 0;
+            mRotation.mAngleZ = 0;
             mUnk_418 = 1;
-            mEndBoundsSize.mUnk_04 = 0x1a0;
-            mEndBoundsSize.mUnk_08 = 0x10;
-            mBoundsOffset.mUnk_04 = 0;
-            mBoundsOffset.mUnk_08 = 0x20;
-            mViewBoundsSize.mUnk_04 = 0x40;
-            mViewBoundsSize.mUnk_08 = 0x40;
+            mEndBoundsSize.mX = 0x1a0;
+            mEndBoundsSize.mY = 0x10;
+            mBoundsOffset.mX = 0;
+            mBoundsOffset.mY = 0x20;
+            mViewBoundsSize.mX = 0x40;
+            mViewBoundsSize.mY = 0x40;
             *mEntryFlagsPointer |= 2;
             SetCurrentFunc(&data_ov054_021717a8);
         }
@@ -271,34 +271,34 @@ BOOL UnkStruct_0216d9f4::func_ov054_02158a94() {
             mVelocity.y = 0x2000;
         }
         if (mVelocity.y > 0) {
-            mUnk_3f4.mUnk_04 = mUnk_3f4.mUnk_04 + 0x80;
-            if (mUnk_3f4.mUnk_04 >= 0x1480) {
-                mUnk_3f4.mUnk_04 = 0x1480;
+            mUnk_3f4.mX = mUnk_3f4.mX + 0x80;
+            if (mUnk_3f4.mX >= 0x1480) {
+                mUnk_3f4.mX = 0x1480;
             }
         } else {
-            mUnk_3f4.mUnk_04 = mUnk_3f4.mUnk_04 - 0x80;
-            if (mUnk_3f4.mUnk_04 <= 0x1000) {
-                mUnk_3f4.mUnk_04 = 0x1000;
+            mUnk_3f4.mX = mUnk_3f4.mX - 0x80;
+            if (mUnk_3f4.mX <= 0x1000) {
+                mUnk_3f4.mX = 0x1000;
             }
         }
-        mUnk_3f4.mUnk_08 = mUnk_3f4.mUnk_04;
+        mUnk_3f4.mY = mUnk_3f4.mX;
         AdvancePosByVelocity();
         if (mHomeY <= mPos.y) {
             if (mUnk_4ac != 0) {
                 func_ov054_0215914c();
             }
-            mUnk_3f4.mUnk_04 = 0x1000;
-            mUnk_3f4.mUnk_08 = 0x1000;
+            mUnk_3f4.mX = 0x1000;
+            mUnk_3f4.mY = 0x1000;
             mPos.y = mHomeY;
             mUnk_4b8 = 1;
             mUnk_418 = 1;
-            mRotation.mUnk_08 = 0;
-            mEndBoundsSize.mUnk_04 = 0x1a0;
-            mEndBoundsSize.mUnk_08 = 0x10;
-            mBoundsOffset.mUnk_04 = 0;
-            mBoundsOffset.mUnk_08 = 0x20;
-            mViewBoundsSize.mUnk_04 = 0x40;
-            mViewBoundsSize.mUnk_08 = 0x40;
+            mRotation.mAngleZ = 0;
+            mEndBoundsSize.mX = 0x1a0;
+            mEndBoundsSize.mY = 0x10;
+            mBoundsOffset.mX = 0;
+            mBoundsOffset.mY = 0x20;
+            mViewBoundsSize.mX = 0x40;
+            mViewBoundsSize.mY = 0x40;
             *mEntryFlagsPointer |= 2;
             SetCurrentFunc(&data_ov054_021717a8);
         }
@@ -317,24 +317,24 @@ s32 UnkStruct_0216d9f4::TryInitOnCreate() {
     } else {
         mUnk_4b8 = 1;
         mUnk_418 = 1;
-        mEndBoundsSize.mUnk_04 = 0x1a0;
-        mEndBoundsSize.mUnk_08 = 0x10;
-        mBoundsOffset.mUnk_04 = 0;
-        mBoundsOffset.mUnk_08 = 0x20;
-        mViewBoundsSize.mUnk_04 = 0x40;
-        mViewBoundsSize.mUnk_08 = 0x40;
+        mEndBoundsSize.mX = 0x1a0;
+        mEndBoundsSize.mY = 0x10;
+        mBoundsOffset.mX = 0;
+        mBoundsOffset.mY = 0x20;
+        mViewBoundsSize.mX = 0x40;
+        mViewBoundsSize.mY = 0x40;
     }
-    mUnk_49c.mUnk_04 = mPos.x >> 12;
-    mUnk_49c.mUnk_08 = -(mPos.y >> 12);
-    if (gTileMapView->IsTileChanged(mUnk_49c.mUnk_04, mUnk_49c.mUnk_08) != 0) {
+    mUnk_49c.mX = mPos.x >> 12;
+    mUnk_49c.mY = -(mPos.y >> 12);
+    if (gTileMapView->IsTileChanged(mUnk_49c.mX, mUnk_49c.mY) != 0) {
         mUnk_4b8 = 1;
         mUnk_418 = 1;
-        mEndBoundsSize.mUnk_04 = 0x1a0;
-        mEndBoundsSize.mUnk_08 = 0x10;
-        mBoundsOffset.mUnk_04 = 0;
-        mBoundsOffset.mUnk_08 = 0x20;
-        mViewBoundsSize.mUnk_04 = 0x40;
-        mViewBoundsSize.mUnk_08 = 0x40;
+        mEndBoundsSize.mX = 0x1a0;
+        mEndBoundsSize.mY = 0x10;
+        mBoundsOffset.mX = 0;
+        mBoundsOffset.mY = 0x20;
+        mViewBoundsSize.mX = 0x40;
+        mViewBoundsSize.mY = 0x40;
     }
     mScale.x = 0x1000;
     mScale.y = 0x1000;
@@ -383,7 +383,7 @@ s32 UnkStruct_0216d9f4::DrawObject() {
         v1 = 2;
     }
     AddMainOamEntriesScrolled(data_ov011_0212f180[data_ov054_0216c114[v1]], mPos.x, mPos.y, 0x20, 0, 0, &mUnk_3f4,
-                              mRotation.mUnk_08, 0, 0);
+                              mRotation.mAngleZ, 0, 0);
     return 1;
 }
 

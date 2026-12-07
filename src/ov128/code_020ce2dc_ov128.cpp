@@ -41,9 +41,9 @@ const s32 gSeekRowY[6] = {-0xa8, -0x6c, -0x30, 0x30, 0x70, 0xb0};
 const u8 gActorCycleFrameCounts[4] = {0x4, 0x4, 0x6, 0x4};
 const s32 gSpinnerRowExtent[6] = {0x12, 0x12, 0x12, 0x1a, 0x1a, 0x1a};
 
-static inline void func_ov128_020d1844_inline(UnkStruct_020391e8 *a, const UnkStruct_020391e8 &b) {
-    a->mUnk_04 += b.mUnk_04;
-    a->mUnk_08 += b.mUnk_08;
+static inline void func_ov128_020d1844_inline(PlaneVector *a, const PlaneVector &b) {
+    a->mX += b.mX;
+    a->mY += b.mY;
 }
 
 UnkStruct_020ce2dc *func_ov128_020d0e7c(void) {
@@ -572,8 +572,8 @@ void UnkStruct_020ce2dc::AdvanceDropRiseThenAddToAmount(s32 dropIndex) {
     mDrops[dropIndex].mIsShown = 0;
     mDrops[dropIndex].mIsActive = 0;
     mReleasedDropCount++;
-    UnkStruct_020391e8 f(mDrops[dropIndex].mPosX, mDrops[dropIndex].mPosY);
-    UnkStruct_020391e8 g(442368, -540672);
+    PlaneVector f(mDrops[dropIndex].mPosX, mDrops[dropIndex].mPosY);
+    PlaneVector g(442368, -540672);
     AddToParticlePool(1, 32, &f, &f, &g, AddOneToTargetAmountIfLive);
 }
 

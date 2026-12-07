@@ -21,7 +21,7 @@ static inline BOOL func_ov086_0217e8fc_inline(s32 a, s32 b) {
     return a == b;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Process *func_ov086_0217eae8(void) {
     return new SandTornado;
@@ -34,7 +34,7 @@ BOOL LoadSandTornadoFiles(void) {
     return TRUE;
 }
 
-void func_ov086_0217e8fc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
+void func_ov086_0217e8fc(Collider *a, Collider *b) {
     SlotPlayer *v1 = (SlotPlayer *) b->mOwner;
     ReactiveObject *v2 = (ReactiveObject *) a->mOwner;
     if (!func_ov086_0217e8fc_inline(v1->mGroup, 1)) {
@@ -50,8 +50,8 @@ void func_ov086_0217e8fc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     }
     UnkStruct_020e91dc *v3 = &v1->mUnk_6d0;
     v3->mUnk_21 = 1;
-    UnkStruct_02039208 *v4 = &v2->mPos;
-    UnkStruct_02039208 *v5 = &v1->mPos;
+    Vector *v4 = &v2->mPos;
+    Vector *v5 = &v1->mPos;
     if (func_ov086_0217e8fc_inline(v3->mUnk_20, 0)) {
         s32 v6 = v5->x - v4->x;
         v3->mUnk_20 = 1;
@@ -122,9 +122,9 @@ s32 SandTornado::TryInitOnCreate() {
 
 s32 SandTornado::DrawObject() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    func_02044888(&data_0208b6e8, mRotation.mUnk_06);
-    func_020448b4(&data_0208b6e8, mRotation.mUnk_04 + 0x800);
-    func_0204485c(&data_0208b6e8, mRotation.mUnk_08);
+    func_02044888(&data_0208b6e8, mRotation.mAngleY);
+    func_020448b4(&data_0208b6e8, mRotation.mAngleX + 0x800);
+    func_0204485c(&data_0208b6e8, mRotation.mAngleZ);
     mSandTornadoNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
     mSandTornadoNsbmdAndNsbca.DrawWithScale(&mScale);
     return TRUE;
@@ -135,7 +135,7 @@ BOOL SandTornado::AdvanceNormalState() {
     mSandTornadoNsbmdAndNsbca.mUnk_90.func_0201feb8();
     mSandTornadoNsbta.AdvanceAnimationFrame();
     RequestEndIfOutOfBounds(0);
-    UnkStruct_02039208 v1;
+    Vector v1;
     s32 v3 = mPos.z;
     s32 v2 = mPos.y + 0x60000;
     s32 v4 = mPos.x;
@@ -175,4 +175,4 @@ BOOL SandTornado::func_ov086_0217e3c4(s32 a) {
 }
 
 Unk0204c9a4W data_ov086_0217ec88 = {{func_ov086_0217eae8, 0xe1, 0xbc}, LoadSandTornadoFiles};
-const Unk020a47a0 data_ov086_0217eb40 = {0, 0x38000, 0x40000, 0x38000, 4, 0, 1, 0, 0, func_ov086_0217e8fc};
+const ColliderParams data_ov086_0217eb40 = {0, 0x38000, 0x40000, 0x38000, 4, 0, 1, 0, 0, func_ov086_0217e8fc};

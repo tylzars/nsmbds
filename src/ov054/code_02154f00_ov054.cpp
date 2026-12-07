@@ -12,7 +12,7 @@
 
 extern "C" const s32 data_ov054_0216c00c[2] = {0x4000, 0x8000};
 extern "C" const s32 data_ov054_0216c004[2] = {0x4400, 0x6800};
-const Unk020a47a0 data_ov054_0216c06c = {0, 0xc000, 0x8000, 0xc000, 4, 0, 3, 0, 0, func_ov054_02155d78};
+const ColliderParams data_ov054_0216c06c = {0, 0xc000, 0x8000, 0xc000, 4, 0, 3, 0, 0, func_ov054_02155d78};
 extern "C" const Unk0216c014 data_ov054_0216c02c = {1, -49152, 0xc000, {0x1f000}};
 extern "C" const Unk0216c014 data_ov054_0216c03c = {1, 0x8000, 0x18000, {0xc000}};
 extern "C" const Unk0216c014 data_ov054_0216c04c = {1, 0x3000, 0x13000, {0x8000}};
@@ -23,7 +23,7 @@ extern "C" const Unk0216c014 data_ov054_0216c014 = {0, 0, 0};
 
 Unk0204c9a4W data_ov054_0216d154 = {{func_ov054_02155ea4, 0xed, 0x32}, JumpStep::LoadJumpStepNsbmd};
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk0216d168Fn data_ov054_02171750 = &JumpStep::func_ov054_021556c4;
 Unk0216d168Fn data_ov054_02171758 = &JumpStep::func_ov054_02155520;
@@ -39,9 +39,9 @@ BOOL JumpStep::LoadJumpStepNsbmd() {
     return 1;
 }
 
-BOOL JumpStep::func_ov054_02155e10(UnkStruct_020a4820 *a, SlotPlayer *b) {
-    UnkStruct_02039208 v8;
-    UnkStruct_02039208 *v1 = &b->mPos;
+BOOL JumpStep::func_ov054_02155e10(Collider *a, SlotPlayer *b) {
+    Vector v8;
+    Vector *v1 = &b->mPos;
     s32 v2 = v1->x;
     s32 v3 = v1->y;
     s32 v4 = v1->z;
@@ -60,7 +60,7 @@ BOOL JumpStep::func_ov054_02155e10(UnkStruct_020a4820 *a, SlotPlayer *b) {
     return v5;
 }
 
-void func_ov054_02155d78(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
+void func_ov054_02155d78(Collider *a, Collider *b) {
     SlotPlayer *v1 = (SlotPlayer *) b->mOwner;
     JumpStep *v2 = (JumpStep *) a->mOwner;
     s8 v3 = v1->mOwnerSlot;
@@ -409,7 +409,7 @@ s32 JumpStep::TryInitOnCreate() {
         mUnk_2bc = 2;
         mThrowKind = 2;
     }
-    mUnk_1d0.mPrevPos.mUnk_04 = mPos.x;
+    mUnk_1d0.mPrevPos.mX = mPos.x;
     mCollider.SetupCollider(this, &data_ov054_0216c06c, 0);
     mUnk_4d4 = MUL_FIXED12_ROUNDED(mScale.y, 0xc000);
     mUnk_4d8 = MUL_FIXED12_ROUNDED(mScale.y, 0xc000);
@@ -432,10 +432,10 @@ s32 JumpStep::TryInitOnCreate() {
     mVerticalAcceleration = -0x200;
     mUnk_49d = 0xff;
     mUnk_49c = 0;
-    mUnk_484.mUnk_04 = 0;
-    mUnk_484.mUnk_08 = 0;
-    mUnk_490.mUnk_04 = 0;
-    mUnk_490.mUnk_08 = 0;
+    mUnk_484.mX = 0;
+    mUnk_484.mY = 0;
+    mUnk_490.mX = 0;
+    mUnk_490.mY = 0;
     mPendingReactions = mPendingReactions & ~6;
     SetCurrentFunc(&data_ov054_02171750);
     return 1;
@@ -464,6 +464,6 @@ void JumpStep::RefreshNodePositionsAfterDraw() {
 
 BOOL JumpStep::AdvanceBeingCarriedState() {
     ReactiveObject::AdvanceBeingCarriedState();
-    mRotation.mUnk_06 = 0;
+    mRotation.mAngleY = 0;
     return TRUE;
 }

@@ -2,8 +2,8 @@
 
 #include "types.h"
 
-struct Unk020a47a0;
+struct ColliderParams;
 
-extern const Unk020a47a0 gBodyBoxSmall;
+extern const ColliderParams gBodyBoxSmall;
 
-extern const Unk020a47a0 gBodyBoxLarge;
+extern const ColliderParams gBodyBoxLarge;

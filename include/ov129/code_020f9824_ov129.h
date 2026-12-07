@@ -31,11 +31,11 @@ public:
     ~RisingToken();
     virtual void UpdateLiveItem();
     virtual void DrawLiveItem();
-    virtual void StartAtPosWithIndex(UnkStruct_020391e8 *a, s16 b);
+    virtual void StartAtPosWithIndex(PlaneVector *a, s16 b);
 
     /* 20 */ s16 mPlayerIndex;
     /* 22 */ u8 pad_22[0x2];
-    /* 24 */ UnkStruct_020391e8 mTargetPos;
+    /* 24 */ PlaneVector mTargetPos;
 };
 
 struct Unk020f9824B {
@@ -52,11 +52,11 @@ public:
     ~SinkingToken();
     virtual void UpdateLiveItem();
     virtual void DrawLiveItem();
-    virtual void StartAtPosWithIndex(UnkStruct_020391e8 *a, s16 b);
+    virtual void StartAtPosWithIndex(PlaneVector *a, s16 b);
 
     /* 20 */ s16 mPlayerIndex;
     /* 22 */ u8 pad_22[0x2];
-    /* 24 */ UnkStruct_020391e8 mTargetPos;
+    /* 24 */ PlaneVector mTargetPos;
 };
 
 class UnkStruct_020f9824 : public UnkStruct_020b9698 {

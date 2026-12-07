@@ -21,7 +21,7 @@
 #include "code_02061ac4.h"
 #include "code_02066e98.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
 
 Process *func_ov008_020ccbd8(void) {

@@ -44,7 +44,7 @@ void Crasher::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void Crasher::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
+void Crasher::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     s32 v1 = func_ov000_0209a80c(a, 0x480, 1, 0);
     if (v1 != 0) {
         if (v1 == 2) {
@@ -69,12 +69,12 @@ void Crasher::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b)
     }
     mVelocity.x = 0;
     mFacing = IsRightOfOther(b);
-    mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
 }
 
 void Crasher::func_ov108_0218ab00() {
     mUnk_3f4.StartAnimation(2, 0, 0x800, 0);
-    mRotation.mUnk_06 = 0;
+    mRotation.mAngleY = 0;
 }
 
 void Crasher::ReactToStomp() {
@@ -92,7 +92,7 @@ void Crasher::ReactToStomp() {
     SlotPlayer *v1 = GetObjectBySlot(0);
     v1->TryJumpWithSpeed((v1)->mPowerRecord->mUnk_20 + 0x480, 0, 1, 1, 0);
     s32 v2;
-    UnkStruct_02039208 v3(v1->mPos);
+    Vector v3(v1->mPos);
     if (v3.x < mPos.x) {
         v2 = -0x1000;
     } else {
@@ -162,11 +162,11 @@ void Crasher::func_ov108_0218a8c0() {
 }
 
 BOOL Crasher::func_ov108_0218a858() {
-    Unk0200ace4 v1;
-    v1.mUnk_00 = mBoundsOffset.mUnk_04 << 12;
-    v1.mUnk_04 = mBoundsOffset.mUnk_08 << 12;
+    BoundsRect v1;
+    v1.mUnk_00 = mBoundsOffset.mX << 12;
+    v1.mUnk_04 = mBoundsOffset.mY << 12;
     v1.mUnk_08 = 0x20000;
-    v1.mUnk_0c = mEndBoundsSize.mUnk_08 << 11;
+    v1.mUnk_0c = mEndBoundsSize.mY << 11;
     if (func_0200ae9c(&mPos, &v1, gCurrentSlot) != 0) {
         return TRUE;
     }
@@ -283,7 +283,7 @@ BOOL Crasher::func_ov108_0218a278() {
         if (mUnk_512 != 0) {
             mUnk_512--;
         } else if (mUnk_514 == 0) {
-            if (func_020433f8(&mRotation.mUnk_06, 0, 0x400) != 0) {
+            if (func_020433f8(&mRotation.mAngleY, 0, 0x400) != 0) {
                 mUnk_514 = 1;
                 mUnk_50a = 0;
                 mUnk_512 = 8;
@@ -524,21 +524,21 @@ s32 Crasher::TryInitOnCreate() {
     mCollider.mUnk_14.mOffsetY = mUnk_4c0;
     mCollider.mUnk_14.mHalfWidth = mUnk_4c4;
     mCollider.mUnk_14.mHalfHeight = mUnk_4c8;
-    mUnk_4a0.mUnk_04 = 0;
-    mUnk_4a0.mUnk_08 = 0x10000;
-    mUnk_4ac.mUnk_04 = 0;
-    mUnk_4ac.mUnk_08 = 0;
+    mUnk_4a0.mX = 0;
+    mUnk_4a0.mY = 0x10000;
+    mUnk_4ac.mX = 0;
+    mUnk_4ac.mY = 0;
     s32 v1 = MUL_FIXED12_ROUNDED(mScale.y, 0x16000);
     mCenterOffset.x = 0;
     mCenterOffset.y = v1;
     mCenterOffset.z = 0;
     mVerticalAcceleration = -0x300;
-    mEndBoundsSize.mUnk_04 = 0x100;
-    mEndBoundsSize.mUnk_08 = 0x80;
-    mBoundsOffset.mUnk_04 = 0;
-    mBoundsOffset.mUnk_08 = 0x40;
-    mViewBoundsSize.mUnk_04 = 0;
-    mViewBoundsSize.mUnk_08 = 0;
+    mEndBoundsSize.mX = 0x100;
+    mEndBoundsSize.mY = 0x80;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0x40;
+    mViewBoundsSize.mX = 0;
+    mViewBoundsSize.mY = 0;
     mTargetVelocity.x = 0x2000;
     mTargetVelocity.y = -0x4000;
     mTargetVelocity.z = 0;
@@ -552,7 +552,7 @@ s32 Crasher::TryInitOnCreate() {
     mUnk_518 = 0;
     mUnk_51e = 0;
     mUnk_504 = 0;
-    mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
     SetCurrentFunc(&gCrasherDefaultFuncEntry);
     return TRUE;
 }
@@ -578,5 +578,5 @@ Unk021899e0Fn data_ov108_0218b028 = &Crasher::func_ov108_02189de0;
 
 const s32 data_ov108_0218adac[2] = {0x800, -0x800};
 const s32 data_ov108_0218ada4[2] = {0x1800, -0x1800};
-const Unk020a47a0 data_ov108_0218adb4 = {0, 0x16000, 0xe000, 0x16000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
+const ColliderParams data_ov108_0218adb4 = {0, 0x16000, 0xe000, 0x16000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
 Unk0204c9a4W data_ov108_0218aef0 = {{func_ov108_0218ad74, 0x78, 0x8b}, LoadCrasherFiles};

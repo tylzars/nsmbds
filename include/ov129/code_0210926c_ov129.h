@@ -10,8 +10,8 @@ extern const Vec3 gMissileScale;
 
 s32 GetTeamOfPlayer(s32 playerIndex);
 void MirrorPointForSecondTeam(s32 playerIndex, ScreenPoint *screenPointPtr);
-void ConvertTeamPointToWorld(s32 playerIndex, ScreenPoint *screenPointPtr, UnkStruct_02039208 *worldPosPtr);
-void ConvertWorldToTeamPoint(s32 playerIndex, UnkStruct_02039208 *worldPosPtr, ScreenPoint *screenPointPtr);
+void ConvertTeamPointToWorld(s32 playerIndex, ScreenPoint *screenPointPtr, Vector *worldPosPtr);
+void ConvertWorldToTeamPoint(s32 playerIndex, Vector *worldPosPtr, ScreenPoint *screenPointPtr);
 void MirrorPointForOpponent(s32 playerIndex, ScreenPoint *screenPointPtr);
 s32 IsPlayerOnOpposingTeam(s32 playerIndex);
 

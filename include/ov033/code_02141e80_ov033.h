@@ -25,7 +25,7 @@ public:
     /* 18 */ u8 pad_18[8];
 };
 
-class UnkStruct_020a4820;
+class Collider;
 
 class UnkStruct_021446e4 : public ReactiveObject {
 public:
@@ -48,8 +48,8 @@ public:
     virtual void ReactToPlayerAttack();
     virtual void ReactToPowerThreeContact();
     virtual void ReactToGroundPoundDive();
-    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     virtual void StartDefeatedFlightWithSound(s32 a, s32 b, s32 c);
     void func_ov033_02142e20();
@@ -80,7 +80,7 @@ public:
     /* 405 */ s8 mCurrentFuncStep;
     /* 406 */ u8 pad_406[2];
     /* 408 */ Unk021446e4Fn mCurrentFunc;
-    /* 410 */ Unk020a47a0 mUnk_410;
+    /* 410 */ ColliderParams mUnk_410;
     /* 42c */ TileContact mUnk_42c;
     /* 4e4 */ Unk020abcfcB mUnk_4e4;
     /* 4f4 */ UnkStruct_02003080 mUnk_4f4[120];
@@ -93,7 +93,7 @@ public:
     /* 136c */ UnkStruct_02003080 mUnk_136c[5];
     /* 13bc */ s16 mUnk_13bc[5];
     /* 13c6 */ s16 mUnk_13c6[5];
-    /* 13d0 */ UnkStruct_020a4820 mUnk_13d0[5];
+    /* 13d0 */ Collider mUnk_13d0[5];
     /* 1740 */ s32 mUnk_1740[16];
     /* 1780 */ s32 mUnk_1780[16];
     /* 17c0 */ u8 mUnk_17c0[5];
@@ -110,6 +110,6 @@ extern const u32 data_ov033_0214452c[5];
 extern const u32 data_ov033_02144540[5];
 extern const u32 data_ov033_02144554[5];
 extern const s32 data_ov033_02144568[2][3];
-extern const Unk020a47a0 data_ov033_02144580;
+extern const ColliderParams data_ov033_02144580;
 extern const s32 data_ov033_0214459c[2][5];
 extern const Unk021445c4 data_ov033_021445c4[5];

@@ -11,27 +11,27 @@ class UnkStruct_020c984c : public Card {
 public:
     UnkStruct_020c984c();
     ~UnkStruct_020c984c();
-    virtual UnkStruct_020391e8 GetDrawPos();
+    virtual PlaneVector GetDrawPos();
     virtual void AdvanceAfterMove();
     virtual void ResetAfterSetup();
-    void StartDrawMoveToPosInFrames(UnkStruct_020391e8 *a, s32 b);
+    void StartDrawMoveToPosInFrames(PlaneVector *a, s32 b);
 
-    /* 54 */ UnkStruct_020391e8 mDrawPos;
+    /* 54 */ PlaneVector mDrawPos;
     /* 60 */ s32 mDrawFramesRemaining;
-    /* 64 */ UnkStruct_020391e8 mDrawSpeedPerCall;
-    /* 70 */ UnkStruct_020391e8 mDrawTargetPos;
+    /* 64 */ PlaneVector mDrawSpeedPerCall;
+    /* 70 */ PlaneVector mDrawTargetPos;
 };
 
 class MovingImage {
 public:
     MovingImage() {}
-    void StartMoveBetween(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b, s32 c);
+    void StartMoveBetween(PlaneVector *a, PlaneVector *b, s32 c);
     void DrawIfActive();
     void AdvanceMove();
     void StopMove();
 
-    /* 00 */ UnkStruct_020391e8 mPos;
-    /* 0c */ UnkStruct_020391e8 mSpeedPerCall;
+    /* 00 */ PlaneVector mPos;
+    /* 0c */ PlaneVector mSpeedPerCall;
     /* 18 */ s32 mCallsRemaining;
     /* 1c */ u8 mIsActive;
     /* 1d */ u8 pad_1d[0x3];

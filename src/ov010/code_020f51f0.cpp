@@ -4,11 +4,11 @@
 #include "ov010/code_020e6320.h"
 #include "ov010/code_020f3860.h"
 
-const Unk020a47a0 data_ov010_02122568 = {0, 0, 0x10000, 0x10000, 4, 7, 2, 0x18, 0, func_ov000_02098c78};
-const Unk020a47a0 data_ov010_02122584 = {0, 0, 0x8000, 0x8000, 4,
-                                         0, 3, 0,      0,      UnkStruct_020a4820::ShiftPlayerAndFlagUpwardContact};
+const ColliderParams data_ov010_02122568 = {0, 0, 0x10000, 0x10000, 4, 7, 2, 0x18, 0, func_ov000_02098c78};
+const ColliderParams data_ov010_02122584 = {0, 0, 0x8000, 0x8000, 4,
+                                            0, 3, 0,      0,      Collider::ShiftPlayerAndFlagUpwardContact};
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 UnkStruct_021270c8 *func_ov010_020f584c(void) {
     return new UnkStruct_021270c8;
@@ -53,7 +53,7 @@ BOOL UnkStruct_021270c8::AdvanceRotateAndAccelerate(s32 handlerArg) {
         if (mSlotIndex <= 1) {
             AddScore(mSlotIndex, 100);
         }
-        UnkStruct_02039208 transientPos(mInitialPos);
+        Vector transientPos(mInitialPos);
         transientPos.x += 0x10000;
         s32 heightOffset = mLengthInTiles;
         if ((heightOffset & 1) == 0) {
@@ -69,15 +69,15 @@ BOOL UnkStruct_021270c8::AdvanceRotateAndAccelerate(s32 handlerArg) {
     } else if (mCurrentFuncStep != -1) {
         if (mKind == 1 || mKind == 26) {
             if (mDirection == 0) {
-                mRotation.mUnk_08 += 0x800;
+                mRotation.mAngleZ += 0x800;
             } else {
-                mRotation.mUnk_08 -= 0x800;
+                mRotation.mAngleZ -= 0x800;
             }
         } else {
             if (mDirection == 0) {
-                mRotation.mUnk_08 -= 0x800;
+                mRotation.mAngleZ -= 0x800;
             } else {
-                mRotation.mUnk_08 += 0x800;
+                mRotation.mAngleZ += 0x800;
             }
         }
         mVelocity.x += mAcceleration.x;

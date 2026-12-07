@@ -21,9 +21,9 @@
 #include "main/code_020204d0.h"
 #include "code_02044cc8.h"
 
-typedef UnkStruct_02039208 (*Unk02045bdcFn)(const UnkStruct_02039208 &, const Vec3 &);
+typedef Vector (*Unk02045bdcFn)(const Vector &, const Vec3 &);
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk0218a814Fn gWAwaDefaultFuncEntry = &WAwa::func_ov110_02189f90;
 Unk0218a814Fn data_ov110_0218a958 = &WAwa::func_ov110_02189efc;
@@ -59,26 +59,26 @@ void WAwa::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void WAwa::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
+void WAwa::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     UnkStruct_020a0edc *v1 = a->mOwner;
-    UnkStruct_02039208 *v10 = &v1->mPos;
-    UnkStruct_02039208 v2 = *v10;
-    UnkStruct_02039208 *v11 = &b->mPos;
-    UnkStruct_02039208 v3 = *v11;
-    UnkStruct_02039208 *v13 = &b->mCenterOffset;
-    UnkStruct_02039208 v4 = *v13;
-    UnkStruct_02039208 *v12 = &v1->mCenterOffset;
-    UnkStruct_02039208 v5 = *v12;
-    UnkStruct_02039208 v6 = ((Unk02045bdcFn) ComputeVectorDifference)(((Unk02045bdcFn) ComputeVectorSum)(v2, v5),
-                                                                      ((Unk02045bdcFn) ComputeVectorSum)(v3, v4));
+    Vector *v10 = &v1->mPos;
+    Vector v2 = *v10;
+    Vector *v11 = &b->mPos;
+    Vector v3 = *v11;
+    Vector *v13 = &b->mCenterOffset;
+    Vector v4 = *v13;
+    Vector *v12 = &v1->mCenterOffset;
+    Vector v5 = *v12;
+    Vector v6 = ((Unk02045bdcFn) ComputeVectorDifference)(((Unk02045bdcFn) ComputeVectorSum)(v2, v5),
+                                                          ((Unk02045bdcFn) ComputeVectorSum)(v3, v4));
     v6.z = 0;
     v6 = func_ov000_02098814(v6);
     v6.MultiplyInPlace(0x1700);
     s32 v9 = b->mOwnerSlot;
     mUnk_4d3[v9] = v9;
     mUnk_4ca[v9] = 4;
-    mUnk_4a4[v9].mUnk_04 = -v6.x;
-    mUnk_4a4[v9].mUnk_08 = -v6.y;
+    mUnk_4a4[v9].mX = -v6.x;
+    mUnk_4a4[v9].mY = -v6.y;
     mUnk_4d1 = 1;
     mUnk_4d0 = 0;
     mTimer = 0x40;
@@ -87,7 +87,7 @@ void WAwa::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
 }
 
 void WAwa::ReactToPowerThreeContact() {
-    UnkStruct_02039208 v1(mPos);
+    Vector v1(mPos);
     func_02022244(v1);
     ReactiveObject::ReactToPowerThreeContact();
 }
@@ -107,8 +107,8 @@ void WAwa::func_ov110_0218a2ec(s32 a) {
     }
     if (mUnk_4ca[a] != 0) {
         SlotPlayer *v1 = GetObjectBySlot(mUnk_4d3[a]);
-        v1->mMoveSpeed = mUnk_4a4[a].mUnk_04;
-        v1->mVelocity.y = mUnk_4a4[a].mUnk_08;
+        v1->mMoveSpeed = mUnk_4a4[a].mX;
+        v1->mVelocity.y = mUnk_4a4[a].mY;
         mUnk_4ce[a] = a;
         StartSoundId(0x15e, &mPos);
     } else {
@@ -312,10 +312,10 @@ s32 WAwa::TryInitOnCreate() {
     mCollider.SetupCollider(this, &data_ov110_0218a724, 0);
     mCollider.mUnk_aa = 1;
     mCollider.AddToColliderList();
-    mUnk_484.mUnk_04 = 0;
-    mUnk_484.mUnk_08 = 0;
-    mUnk_490.mUnk_04 = 0;
-    mUnk_490.mUnk_08 = 0;
+    mUnk_484.mX = 0;
+    mUnk_484.mY = 0;
+    mUnk_490.mX = 0;
+    mUnk_490.mY = 0;
     mUnk_49d = 0xff;
     mUnk_49c = 0;
     mCenterOffset.x = 0;
@@ -338,16 +338,16 @@ BOOL WAwa::AdvanceNormalState() {
 }
 
 s32 WAwa::DrawObject() {
-    UnkStruct_02039208 v1(mPos);
-    UnkStruct_020391f8 v2 = mRotation;
+    Vector v1(mPos);
+    Rotation v2 = mRotation;
     mDrawScale.x = mScale.x;
     mDrawScale.y = mScale.y;
     mDrawScale.z = mScale.z;
     func_ov000_020a04c0(&v1, &v2, 1);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    func_02044888(&data_0208b6e8, v2.mUnk_06);
-    func_020448b4(&data_0208b6e8, v2.mUnk_04);
-    func_0204485c(&data_0208b6e8, v2.mUnk_08);
+    func_02044888(&data_0208b6e8, v2.mAngleY);
+    func_020448b4(&data_0208b6e8, v2.mAngleX);
+    func_0204485c(&data_0208b6e8, v2.mAngleZ);
     mUnk_3f4.mUnk_60 = data_0208b6e8;
     UnkStruct_02019948 *p = &mUnk_3f4;
     p->DrawWithScale(&mDrawScale);
@@ -355,4 +355,4 @@ s32 WAwa::DrawObject() {
 }
 
 Unk0204c9a4W data_ov110_0218a800 = {{func_ov110_0218a69c, 0x7c, 0x8f}, LoadWAwaNsbmd};
-const Unk020a47a0 data_ov110_0218a724 = {0, -0x2000, 0x1c000, 0x1c000, 4, 0, 0x83, 0x406, 0, func_ov000_02098c78};
+const ColliderParams data_ov110_0218a724 = {0, -0x2000, 0x1c000, 0x1c000, 4, 0, 0x83, 0x406, 0, func_ov000_02098c78};

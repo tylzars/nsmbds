@@ -172,13 +172,13 @@ public:
     MovingWidget();
     virtual ~MovingWidget();
     virtual void UpdateItem();
-    void StartEasedMove(UnkStruct_020391e8 *a, s32 b);
-    void StartLinearMove(UnkStruct_020391e8 *a, s32 b);
+    void StartEasedMove(PlaneVector *a, s32 b);
+    void StartLinearMove(PlaneVector *a, s32 b);
     BOOL TryTakePressUnlessMoving(s32 a);
     void InitMovingWidget(s32 a, s32 b, s32 c, s16 d, s16 e);
 
-    /* 20 */ UnkStruct_020391e8 mFixedPos;
-    /* 2c */ UnkStruct_020391e8 mTargetFixedPos;
+    /* 20 */ PlaneVector mFixedPos;
+    /* 2c */ PlaneVector mTargetFixedPos;
     /* 38 */ s32 mSpeedPerCall;
     /* 3c */ s32 mMoveState;
 };
@@ -377,7 +377,7 @@ public:
     void func_ov130_0212a6e4();
     void func_ov130_0212ada0(s32 a, s32 b, s32 c, s32 d, u8 *e, u8 f);
 
-    /* 40 */ UnkStruct_020391e8 mUnk_40;
+    /* 40 */ PlaneVector mUnk_40;
     /* 4c */ s32 mIndex;
     /* 50 */ s32 mUnk_50;
     /* 54 */ s32 mUnk_54;
@@ -427,7 +427,7 @@ public:
     void StartSlideIn();
     void InitEntryButton(s32 a);
 
-    /* 40 */ UnkStruct_020391e8 mSlideTarget;
+    /* 40 */ PlaneVector mSlideTarget;
     /* 4c */ s32 mEntryIndex;
 };
 
@@ -627,7 +627,7 @@ public:
     void StartSlideIn();
     void InitRoundCountButton(s32 a);
 
-    /* 40 */ UnkStruct_020391e8 mSlideTarget;
+    /* 40 */ PlaneVector mSlideTarget;
     /* 4c */ s32 mButtonIndex;
 };
 
@@ -848,8 +848,8 @@ public:
     void func_ov130_021301c0();
     void func_ov130_02130200(s32 a, s32 b);
 
-    /* 00 */ UnkStruct_020391e8 mPos;
-    /* 0c */ UnkStruct_020391e8 mTargetPos;
+    /* 00 */ PlaneVector mPos;
+    /* 0c */ PlaneVector mTargetPos;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mIndex;
     /* 20 */ s32 mTimer;
@@ -884,8 +884,8 @@ public:
 
     /* 64 */ s32 mState;
     /* 68 */ UnkStruct_0213008c mUnk_68[4];
-    /* f8 */ UnkStruct_020391e8 mUnk_f8;
-    /* 104 */ UnkStruct_020391e8 mUnk_104;
+    /* f8 */ PlaneVector mUnk_f8;
+    /* 104 */ PlaneVector mUnk_104;
     /* 110 */ s32 mScrollX;
     /* 114 */ s32 mScrollY;
     /* 118 */ u16 mSavedPltt[0x200];

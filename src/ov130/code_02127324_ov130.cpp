@@ -140,15 +140,15 @@ s32 UnkStruct_02138904::AdvanceOnExecute() {
         return 1;
     }
     if (mUnk_19c == 0) {
-        UnkStruct_020391e8 v1(0x6c000, 0x34000);
+        PlaneVector v1(0x6c000, 0x34000);
         {
-            UnkStruct_020391e8 v2(v1);
+            PlaneVector v2(v1);
             mUnk_c4.StartEasedMove(&v2, 0x20000);
         }
-        v1.mUnk_04 = 0x7c000;
-        v1.mUnk_08 = 0x8c000;
+        v1.mX = 0x7c000;
+        v1.mY = 0x8c000;
         {
-            UnkStruct_020391e8 v3(v1);
+            PlaneVector v3(v1);
             mUnk_108.StartEasedMove(&v3, 0x20000);
         }
         mUnk_19c = 1;

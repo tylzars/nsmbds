@@ -11,7 +11,7 @@ class Firebar1;
 
 typedef BOOL (Firebar1::*Unk0213f93cFn)();
 
-class UnkStruct_020a4820;
+class Collider;
 
 class Firebar1 : public ReactiveObject {
 public:
@@ -24,7 +24,7 @@ public:
     virtual void NotifyEndRequested();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     BOOL func_ov024_0213ecc0();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0213f93cFn *a);
@@ -32,7 +32,7 @@ public:
     /* 3f4 */ UnkStruct_02019948 mFirebar1Nsbmd;
     /* 484 */ UnkStruct_02018c3c mFirebar1Nsbtp;
     /* 4b0 */ Unk0213f93cFn *mCurrentFuncEntry;
-    /* 4b4 */ UnkStruct_020a4820 mUnk_4b4[32];
+    /* 4b4 */ Collider mUnk_4b4[32];
     /* 1ab4 */ UnkStruct_02003080 mUnk_1ab4[32];
     /* 1cb4 */ u8 pad_1cb4[4];
     /* 1cb8 */ u16 mUnk_1cb8;
@@ -44,7 +44,7 @@ public:
     /* 1cc3 */ u8 pad_1cc3;
 };
 
-extern const Unk020a47a0 data_ov024_0213f230;
+extern const ColliderParams data_ov024_0213f230;
 extern Unk0213f93cFn data_ov024_0213fac0;
 
 BOOL LoadFirebar1Files(void);

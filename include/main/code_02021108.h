@@ -51,8 +51,8 @@ struct Unk02021654 {
     /* 04 */ Unk0200e7d0 mUnk_04;
 };
 
-struct Unk020217a0 {
-    /* 00 */ s32 mUnk_00;
+struct TouchRect {
+    /* 00 */ s32 mId;
     /* 04 */ u8 mRectMinX;
     /* 05 */ u8 mRectMinY;
     /* 06 */ u8 mRectLimitX;
@@ -174,7 +174,7 @@ void func_020215bc(s32 a, u8 b, u8 c, u8 d);
 void func_020215fc(s32 a, Unk0200e7d0 b);
 void UpdateTouchRecords(void);
 void func_0202176c(void);
-s32 func_020217a0(Unk020217a0 *a, u32 b, u32 c);
+s32 func_020217a0(TouchRect *a, u32 b, u32 c);
 void RefreshTouchState(void);
 void ClearTouchState(void);
 void UnlinkAndFreeEmitterEntry(EmitterEntryTable *a, EmitterEntry *b);

@@ -40,7 +40,7 @@ public:
     BOOL SetCurrentFunc(Unk0217fa64Fn a, s32 b);
 
     /* 430 */ UnkStruct_020030e8 mUnk_430;
-    /* 4a0 */ UnkStruct_02039208 mUnk_4a0;
+    /* 4a0 */ Vector mUnk_4a0;
     /* 4b0 */ Unk0217fa64Fn mCurrentFunc;
     /* 4b8 */ s32 mUnk_4b8;
     /* 4bc */ s8 mCurrentFuncStep;
@@ -101,9 +101,9 @@ public:
     /* 3f4 */ UnkStruct_02018c3c mWCannonNsbtp;
     /* 420 */ Unk020abcfc mUnk_420;
     /* 48c */ UnkStruct_020194e0 mWCannonNsbmdAndNsbca;
-    /* 534 */ UnkStruct_02039208 mUnk_534;
-    /* 544 */ UnkStruct_02039208 mUnk_544;
-    /* 554 */ UnkStruct_02039208 mUnk_554;
+    /* 534 */ Vector mUnk_534;
+    /* 544 */ Vector mUnk_544;
+    /* 554 */ Vector mUnk_554;
     /* 564 */ UnkStruct_020030a4 mUnk_564;
     /* 5d4 */ UnkStruct_020030a4 mUnk_5d4;
     /* 644 */ UnkStruct_020030a4 mUnk_644;
@@ -132,7 +132,7 @@ public:
 
 extern Unk020ab18cA data_ov089_0217fcfc;
 extern const s16 data_ov089_0217f938[2];
-extern const Unk020a47a0 data_ov089_0217f93c;
+extern const ColliderParams data_ov089_0217f93c;
 extern Unk0217fd20Fn data_ov089_0217fe40;
 extern Unk0217fd20Fn gWCannonDefaultFuncEntry;
 extern Unk0217fd20Fn data_ov089_0217fe50;

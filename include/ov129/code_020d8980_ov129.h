@@ -24,18 +24,18 @@ class UnkStruct_020d9314 {
 public:
     UnkStruct_020d9314();
     ~UnkStruct_020d9314();
-    virtual void DrawAtOffset(UnkStruct_020391e8 *a);
+    virtual void DrawAtOffset(PlaneVector *a);
     virtual void AdvanceByState();
     virtual s32 GetOffscreenTopPosY();
     void StartMoveOffLeft();
     void ResetWithNewDeckIndex();
-    void InitWithHomePosAndPlayerIndex(UnkStruct_020391e8 *a, s32 b);
+    void InitWithHomePosAndPlayerIndex(PlaneVector *a, s32 b);
 
-    /* 04 */ UnkStruct_020391e8 mPos;
-    /* 10 */ UnkStruct_020391e8 mTargetPos;
-    /* 1c */ UnkStruct_020391e8 mSpeedPerCall;
-    /* 28 */ UnkStruct_020391e8 mOffLeftPos;
-    /* 34 */ UnkStruct_020391e8 mOffsetPos;
+    /* 04 */ PlaneVector mPos;
+    /* 10 */ PlaneVector mTargetPos;
+    /* 1c */ PlaneVector mSpeedPerCall;
+    /* 28 */ PlaneVector mOffLeftPos;
+    /* 34 */ PlaneVector mOffsetPos;
     /* 40 */ s32 mImageIndexFixed;
     /* 44 */ s32 mPlayerIndex;
     /* 48 */ s16 mTimer;
@@ -56,14 +56,14 @@ public:
     ~UnkStruct_020d977c();
     virtual void InitForPlayerWithAmount(s32 a, s32 b);
     virtual void GiveUpWithTally(s32 a);
-    virtual UnkStruct_020391e8 GetAmountPos();
-    virtual UnkStruct_020391e8 GetTouchPos();
-    virtual UnkStruct_020391e8 GetTallyPos();
-    virtual UnkStruct_020391e8 GetMarkerPos();
-    void StartOffsetMoveToPos(UnkStruct_020391e8 *a);
+    virtual PlaneVector GetAmountPos();
+    virtual PlaneVector GetTouchPos();
+    virtual PlaneVector GetTallyPos();
+    virtual PlaneVector GetMarkerPos();
+    void StartOffsetMoveToPos(PlaneVector *a);
 
-    /* 74 */ UnkStruct_020391e8 mOffsetPos;
-    /* 80 */ UnkStruct_020391e8 mTargetOffsetPos;
+    /* 74 */ PlaneVector mOffsetPos;
+    /* 80 */ PlaneVector mTargetOffsetPos;
     /* 8c */ s32 mSpeedPerCall;
 };
 
@@ -116,7 +116,7 @@ public:
     /* 1620 */ UnkStruct_020d9314 mPlayerCards[5];
     /* 17c4 */ UnkStruct_020d977c mPlayerCounters[4];
     /* 1a04 */ s32 mRoundCount;
-    /* 1a08 */ UnkStruct_020391e8 mOwnOffsetPos;
+    /* 1a08 */ PlaneVector mOwnOffsetPos;
     /* 1a14 */ s16 mRoundIndex;
     /* 1a16 */ s16 mShownRoundIndex;
     /* 1a18 */ s16 mIsRoundNumberShown;

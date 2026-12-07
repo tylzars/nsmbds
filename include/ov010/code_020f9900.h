@@ -4,7 +4,7 @@
 #include "main/unk_types.h"
 #include "types.h"
 
-class UnkStruct_02039208;
+class Vector;
 class ReactiveObject;
 
 class PathProgressTracker {

@@ -128,7 +128,7 @@ static inline Unk020e0590VoidFn h_02() {
     return &UnkStruct_020e0590::func_ov008_020e0590;
 }
 
-UnkStruct_02039208 data_ov008_020f14c0(0x3c000, -0xb0000, -0x64000);
+Vector data_ov008_020f14c0(0x3c000, -0xb0000, -0x64000);
 static inline EndKpVoidFn h_05() {
     return &EndKp::func_ov008_020e0dbc;
 }
@@ -169,9 +169,9 @@ BOOL UnkStruct_020e1120::DrawQuadsOrModels() {
         if (mUnk_186 != 0) {
             DrawQuadWithModelTexture(0, mUnk_00.mUnk_58, data_ov008_020e417c[mUnk_194], data_ov008_020e4184[mUnk_194]);
         } else {
-            static UnkStruct_02039208 v1(0x80000, -0x60000, 0);
-            static UnkStruct_02039208 v2(0x80000, -0x60000, 0x4000);
-            UnkStruct_02039208 v3(0x1000, 0x1000, 0x1000);
+            static Vector v1(0x80000, -0x60000, 0);
+            static Vector v2(0x80000, -0x60000, 0x4000);
+            Vector v3(0x1000, 0x1000, 0x1000);
             func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
             mUnk_00.mUnk_60 = data_0208b6e8;
             mUnk_00.DrawWithScale(&v3);
@@ -410,7 +410,7 @@ BOOL EndKp::func_ov008_020e1058() {
 }
 
 BOOL EndKp::DrawModelAndUpdateTransition() {
-    UnkStruct_02039208 v1(0x1000, 0x1000, 0x1000);
+    Vector v1(0x1000, 0x1000, 0x1000);
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     func_02044888(&data_0208b6e8, -0x4000);
     mUnk_00.mUnk_60 = data_0208b6e8;
@@ -585,7 +585,7 @@ BOOL UnkStruct_020e0590::func_ov008_020e09ac() {
 }
 
 BOOL UnkStruct_020e0590::func_ov008_020e0914() {
-    UnkStruct_02039208 v1(0x1000, 0x1000, 0x1000);
+    Vector v1(0x1000, 0x1000, 0x1000);
     func_02044814(&data_0208b6e8, mUnk_e4.x, mUnk_e4.y, mUnk_e4.z);
     func_02044888(&data_0208b6e8, -0x4000);
     mUnk_00.mUnk_60 = data_0208b6e8;
@@ -622,8 +622,8 @@ BOOL UnkStruct_020e0590::func_ov008_020e0834(s32 a) {
     return 0;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
-UnkStruct_02039208 data_ov008_020f14f0;
+inline Vector::Vector() {}
+Vector data_ov008_020f14f0;
 u8 data_ov008_020f146c __attribute__((aligned(4)));
 static inline Unk020e1120BoolFn h_21() {
     return &UnkStruct_020e1120::InitModelTexture;
@@ -701,13 +701,13 @@ void UnkStruct_020e0590::func_ov008_020e0558() {
     func_ov008_020e0634();
 }
 
-void UnkStruct_02039208::func_ov008_020e0534() {
+void Vector::func_ov008_020e0534() {
     data_ov008_020f14f0.x = x;
     data_ov008_020f14f0.y = y;
     data_ov008_020f14f0.z = z;
 }
 
-UnkStruct_02039208 *func_ov008_020e0528(void) {
+Vector *func_ov008_020e0528(void) {
     return &data_ov008_020f14f0;
 }
 

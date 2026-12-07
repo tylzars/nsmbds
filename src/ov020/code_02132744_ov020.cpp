@@ -6,7 +6,7 @@
 #include "ov010/code_02108bec.h"
 #include "main/code_020119e8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 const Unk02132f34 data_ov020_02132f34[] = {{0, 0}, {1, 1}, {3, 3}, {2, 2}};
 const Unk02132f54 data_ov020_02132f54[] = {
@@ -30,7 +30,7 @@ s32 UnkStruct_02133308::TryInitOnCreate() {
     const Unk02132f34 *p = &data_ov020_02132f34[c];
     mUnk_3f4 = p;
     mTimer = 0x80;
-    UnkStruct_02039208 v1;
+    Vector v1;
     v1.x = mPos.x;
     v1.y = mPos.y;
     h = *((volatile u32 *) (&data_ov020_02132f34[c].mUnk_00));

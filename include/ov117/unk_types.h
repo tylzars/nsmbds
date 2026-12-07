@@ -53,7 +53,7 @@ public:
     BOOL SetCurrentFunc(Unk0218e0c4Fn a, s32 b);
 
     /* 3f4 */ UnkStruct_02019948 mUnk_3f4[2];
-    /* 514 */ UnkStruct_020391f8 mUnk_514;
+    /* 514 */ Rotation mUnk_514;
     /* 520 */ Unk020abcfc mUnk_520;
     /* 58c */ Unk0218e0c4Fn mCurrentFunc;
     /* 594 */ s16 mCurrentFuncStep;
@@ -66,10 +66,10 @@ public:
 
 extern const u8 data_ov117_0218de90[4];
 extern const u8 gListIndexByKind[8];
-extern const Unk020a47a0 data_ov117_0218de9c;
-extern const Unk020a47a0 data_ov117_0218deb8;
+extern const ColliderParams data_ov117_0218de9c;
+extern const ColliderParams data_ov117_0218deb8;
 
 void func_ov117_0218dd34(UnkStruct_0218e0c4 *a, ReactiveObject *b);
 void func_ov117_0218dd4c(UnkStruct_0218e0c4 *a, ReactiveObject *b);
 
-BOOL func_ov117_0218dc30(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
+BOOL func_ov117_0218dc30(Collider *a, Collider *b);

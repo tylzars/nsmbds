@@ -7,7 +7,7 @@
 #include "code_02061d7c.h"
 #include "code_01ff9010.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 class UnkStruct_02123414 {
 public:
@@ -201,7 +201,7 @@ void UnkStruct_020cd5c8::func_ov010_020cd7e0() {
     }
 }
 
-void UnkStruct_020cd5c8::InitAtPosition(UnkStruct_02039208 *position, s32 b, s32 c) {
+void UnkStruct_020cd5c8::InitAtPosition(Vector *position, s32 b, s32 c) {
     mPosition.x = position->x;
     if (b == 0) {
         b = 0x40000;
@@ -249,11 +249,11 @@ void UnkStruct_020cd5c8::FlushAndDraw() {
     DrawCurveStripAt(&mPosition);
 }
 
-void UnkStruct_020cd5c8::GetEndOffset(UnkStruct_020391e8 *endOffset) {
-    UnkStruct_020391e8 *p = &mEndOffset;
-    endOffset->mUnk_04 = p->mUnk_04;
-    endOffset->mUnk_08 = p->mUnk_08;
-    endOffset->mUnk_08 = endOffset->mUnk_08 + mUnk_d4;
+void UnkStruct_020cd5c8::GetEndOffset(PlaneVector *endOffset) {
+    PlaneVector *p = &mEndOffset;
+    endOffset->mX = p->mX;
+    endOffset->mY = p->mY;
+    endOffset->mY = endOffset->mY + mUnk_d4;
 }
 
 void UnkStruct_020cd5c8::func_ov010_020cd644(u8 a, u8 b) {

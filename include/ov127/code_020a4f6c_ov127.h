@@ -8,13 +8,13 @@ struct MicState;
 class RibbonTarget {
 public:
     RibbonTarget();
-    virtual UnkStruct_02039208 *GetPosition() = 0;
-    virtual UnkStruct_02039208 *GetPrevPosition() = 0;
-    virtual UnkStruct_02039208 *GetVelocity() = 0;
+    virtual Vector *GetPosition() = 0;
+    virtual Vector *GetPrevPosition() = 0;
+    virtual Vector *GetVelocity() = 0;
     virtual BOOL IsCrossable() = 0;
     virtual void ClearRibbonContactKind();
 
-    /* 04 */ UnkStruct_02039208 mCrossDirection;
+    /* 04 */ Vector mCrossDirection;
     /* 14 */ s32 mCrossOffset;
     /* 18 */ s32 mCrossHalfLength;
     /* 1c */ u16 mRibbonContactKind;

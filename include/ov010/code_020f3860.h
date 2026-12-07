@@ -8,28 +8,28 @@
 
 class UnkStruct_020f46f4;
 
-struct Unk02121ec0 {
+struct TextureSource {
     /* 00 */ u32 mFileId;
     /* 04 */ u32 mTextureIndex;
     /* 08 */ u16 mPlttBaseOffset;
     /* 0a */ u8 pad_0a[2];
 };
 
-extern const Unk02121ec0 gTextureSourceTable[];
+extern const TextureSource gTextureSourceTable[];
 extern TextureParams gTextureParamTable[];
 
 class PartQuadBar;
-typedef void (PartQuadBar::*Unk020f6528Fn)(UnkStruct_02039208 *, u16);
+typedef void (PartQuadBar::*Unk020f6528Fn)(Vector *, u16);
 
 class PartQuadBar {
 public:
     void SetupLengthAndParts(s32 a, u32 b, u32 c, u32 d, u32 e, u32 f);
     void SetupPartTextureParams(u32 a, u32 b, u32 c, u32 d, u32 e);
-    void DrawDoubleHorizontal(UnkStruct_02039208 *a, u16 b);
-    void DrawDoubleVertical(UnkStruct_02039208 *a, u16 b);
-    void DrawSingleHorizontal(UnkStruct_02039208 *a, u16 b);
-    void DrawSingleVertical(UnkStruct_02039208 *a, u16 b);
-    void DrawTexturedQuad(UnkStruct_020391e8 *a, TextureParams *b, s32 c, s32 d, UnkStruct_020391e8 *e);
+    void DrawDoubleHorizontal(Vector *a, u16 b);
+    void DrawDoubleVertical(Vector *a, u16 b);
+    void DrawSingleHorizontal(Vector *a, u16 b);
+    void DrawSingleVertical(Vector *a, u16 b);
+    void DrawTexturedQuad(PlaneVector *a, TextureParams *b, s32 c, s32 d, PlaneVector *e);
 
     /* 000 */ TextureParams mTextureParams[0x38];
     /* 1c0 */ TextureParams *mPartTextureParams[6];
@@ -61,8 +61,8 @@ public:
 
     /* 3f4 */ PartQuadBar mPartQuadBar;
     /* 5e0 */ Unk020abcfc mBounds;
-    /* 64c */ UnkStruct_02039208 mInitialPos;
-    /* 65c */ UnkStruct_02039208 mHomePos;
+    /* 64c */ Vector mInitialPos;
+    /* 65c */ Vector mHomePos;
     /* 66c */ s32 mDrawOffsetX;
     /* 670 */ s32 mOffsetTileCount;
     /* 674 */ Unk021270c8Fn mCurrentFunc;
@@ -77,11 +77,11 @@ public:
     /* 698 */ u32 mHalfTileBit;
     /* 69c */ s32 mShortenAmount;
     /* 6a0 */ s32 mEndTimer;
-    /* 6a4 */ UnkStruct_02039208 mAcceleration;
+    /* 6a4 */ Vector mAcceleration;
     /* 6b4 */ u8 pad_6b4[4];
 };
 
-void DrawQuadGrid(TextureParams **cells, UnkStruct_02039208 *pos, s32 c, u32 alpha, u16 e);
+void DrawQuadGrid(TextureParams **cells, Vector *pos, s32 c, u32 alpha, u16 e);
 void FillQuadGridWithEntry(UnkStruct_020f46f4 *owner, s32 entryHandle);
 void InitTextureParamTable(UnkStruct_020f46f4 *owner);
 s32 ComputeWeightedSum(s32 firstValue, s32 middleValue, s32 lastValue, s64 firstWeight, s64 middleWeight,

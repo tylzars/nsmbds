@@ -29,7 +29,7 @@ public:
 class UnkStruct_02177634;
 typedef BOOL (UnkStruct_02177634::*Unk02177634Fn)(s32);
 
-class UnkStruct_020a4820;
+class Collider;
 
 class UnkStruct_02177634 : public ReactiveObject {
 public:
@@ -45,14 +45,14 @@ public:
     virtual void ReactToPowerThreeContact();
     virtual void ReactToStomp();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     BOOL func_ov070_02176770(s32 a);
     BOOL func_ov070_02176808(s32 a);
     BOOL func_ov070_02176904(s32 a);
     BOOL func_ov070_02176a58(s32 a);
     void func_ov070_02176af4();
     u16 func_ov070_02176bbc();
-    void func_ov070_02176c00(UnkStruct_020391e8 *a);
+    void func_ov070_02176c00(PlaneVector *a);
     void func_ov070_02176c50();
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02177634Fn a, s32 b);
@@ -72,7 +72,7 @@ public:
     /* 85b */ u8 mUnk_85b;
 };
 
-class UnkStruct_020a4820;
+class Collider;
 
 class KeronpaBody : public ReactiveObject {
 public:
@@ -84,7 +84,7 @@ public:
     virtual void ReactToPlayerAttack();
     virtual void ReactToPowerThreeContact();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     void func_ov070_02177314();
     void func_ov070_02177108(s32 a);
 
@@ -98,5 +98,5 @@ public:
     /* 4ad */ u8 pad_4ad[3];
 };
 
-extern const Unk020a47a0 data_ov070_02177444;
-extern const Unk020a47a0 data_ov070_02177460;
+extern const ColliderParams data_ov070_02177444;
+extern const ColliderParams data_ov070_02177460;

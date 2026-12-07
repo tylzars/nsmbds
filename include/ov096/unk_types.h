@@ -18,17 +18,17 @@ typedef BOOL (Kuruma4::*Unk02188054FnA)(s32);
 
 void LoadWTutaNsbtx(void);
 
-class UnkStruct_020391e8;
-class UnkStruct_02039208;
+class PlaneVector;
+class Vector;
 
 class UnkStruct_02187ef4 : public PendulumChain {
 public:
     virtual ~UnkStruct_02187ef4() {}
     virtual s32 TryCreateModelsOrLocateTex();
     virtual void ResetPointsAndLengths();
-    virtual void SetPointOffset(UnkStruct_020391e8 *a, s32 b);
+    virtual void SetPointOffset(PlaneVector *a, s32 b);
     virtual void SetSegmentLength(s32 a, s32 b);
-    virtual void DrawThroughPoints(UnkStruct_02039208 *a, s32 b);
+    virtual void DrawThroughPoints(Vector *a, s32 b);
 
     /* 784 */ UnkStruct_02161f04 mUnk_784;
 };
@@ -71,7 +71,7 @@ public:
     void func_ov096_02186a38();
     void func_ov096_02186a7c();
     void func_ov096_02186ab8();
-    BOOL func_ov096_02186b50(UnkStruct_020391e8 *a);
+    BOOL func_ov096_02186b50(PlaneVector *a);
 
     /* 3f4 */ UnkStruct_02019948 mKuruma4Nsbmd;
     /* 484 */ ThreePartQuad mKurumaLiftNsbtx;
@@ -79,7 +79,7 @@ public:
     /* 6e8 */ Unk02188054Fn mUnk_6e8;
     /* 6f0 */ Unk02188054FnA mCurrentFunc;
     /* 6f8 */ TileFollower mUnk_6f8;
-    /* 76c */ UnkStruct_02039208 mUnk_76c;
+    /* 76c */ Vector mUnk_76c;
     /* 77c */ s32 mUnk_77c;
     /* 780 */ s16 mUnk_780;
     /* 782 */ s16 mUnk_782;

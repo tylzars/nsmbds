@@ -4,16 +4,16 @@
 
 struct NNSG3dRS;
 class Process;
-class UnkStruct_020391e8;
-class UnkStruct_02039208;
+class PlaneVector;
+class Vector;
 
 #pragma once
 
 void ApplyNodeAngles(NNSG3dRS *a);
 BOOL LoadWTurntableNsbmd(void);
 Process *func_ov118_0218ecbc(void);
-void DrawVertexStrip(u16 *bottomCoord, UnkStruct_02039208 *pos, UnkStruct_020391e8 *controlPoints,
-                     UnkStruct_020391e8 *controlPointsEnd, UnkStruct_020391e8 *curvePoints);
+void DrawVertexStrip(u16 *bottomCoord, Vector *pos, PlaneVector *controlPoints, PlaneVector *controlPointsEnd,
+                     PlaneVector *curvePoints);
 void SetVertexCoord(u16 *outCoord, s32 value);
 
 Process *func_ov118_0218f7a0(void);

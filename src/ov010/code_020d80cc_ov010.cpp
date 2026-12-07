@@ -12,7 +12,7 @@
 #include "ov000/code_020ac7bc.h"
 #include "ov000/code_020b2408.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 static inline const Unk02125228Fn &data_ov010_021251d8_inline() {
     return &UnkStruct_ov010_02125228::func_ov010_020d91f4;
@@ -206,19 +206,19 @@ void UnkStruct_ov010_02125228::AdvanceDrawFrameAndFlicker() {
 
 void UnkStruct_ov010_02125228::AdvancePulseScale() {
     if (mPulseGrowing == 0) {
-        mPulseScale.mUnk_04 -= 0x80;
-        if (mPulseScale.mUnk_04 <= 0xc00) {
-            mPulseScale.mUnk_04 = 0xc00;
+        mPulseScale.mX -= 0x80;
+        if (mPulseScale.mX <= 0xc00) {
+            mPulseScale.mX = 0xc00;
             mPulseGrowing ^= 1;
         }
-        mPulseScale.mUnk_08 = mPulseScale.mUnk_04;
+        mPulseScale.mY = mPulseScale.mX;
     } else {
-        mPulseScale.mUnk_04 += 0x80;
-        if (mPulseScale.mUnk_04 >= 0x1000) {
-            mPulseScale.mUnk_04 = 0x1000;
+        mPulseScale.mX += 0x80;
+        if (mPulseScale.mX >= 0x1000) {
+            mPulseScale.mX = 0x1000;
             mPulseGrowing ^= 1;
         }
-        mPulseScale.mUnk_08 = mPulseScale.mUnk_04;
+        mPulseScale.mY = mPulseScale.mX;
     }
 }
 
@@ -231,26 +231,26 @@ void UnkStruct_ov010_02125228::AdvanceExtraScale() {
         mExtraScalePerCall = 64;
     }
     if (mExtraScaleState == 0) {
-        mExtraScale.mUnk_08 += mExtraScalePerCall;
-        if (mExtraScale.mUnk_08 >= 0x1200) {
+        mExtraScale.mY += mExtraScalePerCall;
+        if (mExtraScale.mY >= 0x1200) {
             mExtraScaleState = (mExtraScaleState + 1) & 3;
             mExtraScalePerCall = 0;
         }
     } else if (mExtraScaleState == 1) {
-        mExtraScale.mUnk_08 -= mExtraScalePerCall;
-        if (mExtraScale.mUnk_08 <= 0x1000) {
+        mExtraScale.mY -= mExtraScalePerCall;
+        if (mExtraScale.mY <= 0x1000) {
             mExtraScaleState = (mExtraScaleState + 1) & 3;
             mExtraScalePerCall = 0;
         }
     } else if (mExtraScaleState == 2) {
-        mExtraScale.mUnk_04 += mExtraScalePerCall;
-        if (mExtraScale.mUnk_04 >= 0x1200) {
+        mExtraScale.mX += mExtraScalePerCall;
+        if (mExtraScale.mX >= 0x1200) {
             mExtraScaleState = (mExtraScaleState + 1) & 3;
             mExtraScalePerCall = 0;
         }
     } else {
-        mExtraScale.mUnk_04 -= mExtraScalePerCall;
-        if (mExtraScale.mUnk_04 <= 0x1000) {
+        mExtraScale.mX -= mExtraScalePerCall;
+        if (mExtraScale.mX <= 0x1000) {
             mExtraScaleState = (mExtraScaleState + 1) & 3;
             mExtraScalePerCall = 0;
         }
@@ -270,8 +270,8 @@ BOOL UnkStruct_ov010_02125228::func_ov010_020d9890() {
             s32 v2 = gCurrentSlot;
             if (data_ov000_020cace0[v2] == 2) {
                 if (data_ov000_020cae0c[v2] >= mPos.y) {
-                    UnkStruct_02039208 v3(mPos);
-                    UnkStruct_02039208 *v5 = &mCenterOffset;
+                    Vector v3(mPos);
+                    Vector *v5 = &mCenterOffset;
                     v3.func_ov000_020a0aac_inline(*v5);
                     v3.y += 0x8000;
                     mDefeated = 1;
@@ -507,7 +507,7 @@ BOOL UnkStruct_ov010_02125228::func_ov010_020d9004() {
         this->AdvancePosByVelocity();
         AdvancePulseScale();
         if (mUnk_4da != 0) {
-            UnkStruct_02039208 v2;
+            Vector v2;
             s32 v3 = mUnk_3f8.x;
             v2.x = v3;
             v2.y = mUnk_3f8.y;
@@ -667,10 +667,10 @@ void UnkStruct_ov010_02125228::InitPulseAndExtraScale() {
     mUnk_4dc = 1;
     mPulseGrowing = 0;
     mExtraScalePerCall = 0;
-    mPulseScale.mUnk_04 = 0x1000;
-    mPulseScale.mUnk_08 = 0x1000;
-    mExtraScale.mUnk_04 = 0x1000;
-    mExtraScale.mUnk_08 = 0x1000;
+    mPulseScale.mX = 0x1000;
+    mPulseScale.mY = 0x1000;
+    mExtraScale.mX = 0x1000;
+    mExtraScale.mY = 0x1000;
     mExtraScaleState = (((AdvanceRandomAndSetCaller() & 0x7fff) << 1) >> 15) << 1;
 }
 
@@ -719,8 +719,8 @@ s32 UnkStruct_ov010_02125228::TryInitOnCreate() {
         if (mFallSlowed != 0) {
             mUnk_4df = 1;
             mPulseGrowing = 0;
-            mPulseScale.mUnk_04 = 0x1000;
-            mPulseScale.mUnk_08 = 0x1000;
+            mPulseScale.mX = 0x1000;
+            mPulseScale.mY = 0x1000;
         }
         s32 v4 = mUnk_408.y;
         s32 v5 = mUnk_408.x;
@@ -794,23 +794,23 @@ s32 UnkStruct_ov010_02125228::TryInitOnCreate() {
         SetCurrentFunc(&data_ov010_02129414);
     }
     if (mKind == 6) {
-        mEndBoundsSize.mUnk_04 = 0xc0;
-        mEndBoundsSize.mUnk_08 = 0x40;
-        mViewBoundsSize.mUnk_04 = 0xc0;
-        mViewBoundsSize.mUnk_08 = 0x40;
+        mEndBoundsSize.mX = 0xc0;
+        mEndBoundsSize.mY = 0x40;
+        mViewBoundsSize.mX = 0xc0;
+        mViewBoundsSize.mY = 0x40;
     } else if (mKind == 8) {
-        mEndBoundsSize.mUnk_04 = 0x140;
-        mEndBoundsSize.mUnk_08 = 0x40;
-        mViewBoundsSize.mUnk_04 = 0x140;
-        mViewBoundsSize.mUnk_08 = 0x40;
+        mEndBoundsSize.mX = 0x140;
+        mEndBoundsSize.mY = 0x40;
+        mViewBoundsSize.mX = 0x140;
+        mViewBoundsSize.mY = 0x40;
     } else {
-        mEndBoundsSize.mUnk_04 = 0x80;
-        mEndBoundsSize.mUnk_08 = 0x40;
-        mViewBoundsSize.mUnk_04 = 0x80;
-        mViewBoundsSize.mUnk_08 = 0x40;
+        mEndBoundsSize.mX = 0x80;
+        mEndBoundsSize.mY = 0x40;
+        mViewBoundsSize.mX = 0x80;
+        mViewBoundsSize.mY = 0x40;
     }
-    mBoundsOffset.mUnk_04 = 0;
-    mBoundsOffset.mUnk_08 = 8;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 8;
     return 1;
 }
 
@@ -820,8 +820,8 @@ s32 UnkStruct_ov010_02125228::Release() {
 }
 
 void UnkStruct_ov010_02125228::RequestEndOnEvent(ReactiveObject *a) {
-    UnkStruct_02039208 *v2 = &mCenterOffset;
-    UnkStruct_02039208 v1(mPos);
+    Vector *v2 = &mCenterOffset;
+    Vector v1(mPos);
     AddScoreAtOffsetUnlessTwoSlots(0, 0, 0x18000, a->mOwnerSlot);
     TryAddCoin(a->mOwnerSlot);
     v1.func_ov000_020a0aac_inline(*v2);
@@ -883,7 +883,7 @@ s32 UnkStruct_ov010_02125228::DrawObject() {
         }
         AddMainOamEntriesScrolled(data_ov011_0212f180[v2 + 15], mPos.x, mPos.y + 0x8000, v3, 0, 3, 0, 0, 0, 0);
         if (data_02085a98 == 1) {
-            UnkStruct_02039208 v4(mPos);
+            Vector v4(mPos);
             BOOL v5 = 0;
             if (v4.x < 0x8000) {
                 v5 = 1;

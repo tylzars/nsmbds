@@ -104,7 +104,7 @@ public:
     ~UnkStruct_020bfee8();
     void AdvanceAfterTimerToTargetAddAmount();
     void ResetSlot();
-    void StartMoveToCorner(UnkStruct_020391e8 *a);
+    void StartMoveToCorner(PlaneVector *a);
     void AdvanceToTargetAddAmountAndRemove();
     void StartAddToAmount();
     void func_ov128_020be520();
@@ -113,7 +113,7 @@ public:
     void AdvanceVerticalMoveThenRemove();
     void AdvanceToTargetThenVerticalMove();
     void StartRemoval();
-    void StartMoveFromCornerRemoveAmount(UnkStruct_020391e8 *a);
+    void StartMoveFromCornerRemoveAmount(PlaneVector *a);
     void ClearPresent();
     void AdvanceToTargetAddAmount();
     void AdvancePositionToTarget();
@@ -121,9 +121,9 @@ public:
     void AdvanceHandlerFunc();
 
     /* 00 */ Unk020bfee8Fn mHandlerFunc;
-    /* 08 */ UnkStruct_020391e8 mPos;
-    /* 14 */ UnkStruct_020391e8 mTargetPos;
-    /* 20 */ UnkStruct_020391e8 mSpeedPerCall;
+    /* 08 */ PlaneVector mPos;
+    /* 14 */ PlaneVector mTargetPos;
+    /* 20 */ PlaneVector mSpeedPerCall;
     /* 2c */ s16 mTimer;
     /* 2e */ u8 mPresent;
 };
@@ -440,9 +440,9 @@ class UnkStruct_020c2008 : public RibbonTarget {
 public:
     UnkStruct_020c2008();
     ~UnkStruct_020c2008();
-    virtual UnkStruct_02039208 *GetPosition();
-    virtual UnkStruct_02039208 *GetPrevPosition();
-    virtual UnkStruct_02039208 *GetVelocity();
+    virtual Vector *GetPosition();
+    virtual Vector *GetPrevPosition();
+    virtual Vector *GetVelocity();
     virtual BOOL IsCrossable();
     void func_ov128_020bffb8();
     void RefreshModelMatrix();
@@ -479,12 +479,12 @@ public:
     BOOL TryInitModelAndAnimation();
     BOOL TryInitArray(s32 b);
 
-    /* 20 */ UnkStruct_02039208 mPos;
-    /* 30 */ UnkStruct_02039208 mPrevPos;
-    /* 40 */ UnkStruct_02039208 mVelocity;
+    /* 20 */ Vector mPos;
+    /* 30 */ Vector mPrevPos;
+    /* 40 */ Vector mVelocity;
     /* 50 */ s32 mGravity;
     /* 54 */ s32 mLaunchVelocityY;
-    /* 58 */ UnkStruct_020391f8 mRotation;
+    /* 58 */ Rotation mRotation;
     /* 64 */ s16 mUnk_64;
     /* 66 */ u8 pad_66[0x2];
     /* 68 */ s16 mRow;
@@ -506,7 +506,7 @@ public:
     virtual void AdvanceState();
     virtual s32 GetOffscreenPosY();
     void ResetKeepingHomePos();
-    void InitWithHomePos(UnkStruct_020391e8 *a);
+    void InitWithHomePos(PlaneVector *a);
     void StartMoveAllToRowY();
     void StartRerollSingleValues();
     s32 ComputeRepeatKindAndTopValues(s16 *b);
@@ -516,10 +516,10 @@ public:
     s32 CountWithState(s32 b);
     s32 GetFirstIndexByState(s32 b);
 
-    /* 04 */ UnkStruct_020391e8 mPos;
-    /* 10 */ UnkStruct_020391e8 mHomePos;
-    /* 1c */ UnkStruct_020391e8 mSpeedPerCall;
-    /* 28 */ UnkStruct_020391e8 mTargetPos;
+    /* 04 */ PlaneVector mPos;
+    /* 10 */ PlaneVector mHomePos;
+    /* 1c */ PlaneVector mSpeedPerCall;
+    /* 28 */ PlaneVector mTargetPos;
     /* 34 */ s32 mImageIndexFixed;
     /* 38 */ s16 mTimer;
     /* 3a */ u8 mValue;
@@ -579,9 +579,9 @@ public:
 
     /* 04 */ Piece *mPrevPiece;
     /* 08 */ Piece *mNextPiece;
-    /* 0c */ UnkStruct_020391e8 mPos;
-    /* 18 */ UnkStruct_020391e8 mTargetPos;
-    /* 24 */ UnkStruct_020391e8 mSpeedPerCall;
+    /* 0c */ PlaneVector mPos;
+    /* 18 */ PlaneVector mTargetPos;
+    /* 24 */ PlaneVector mSpeedPerCall;
     /* 30 */ s32 mImageIndexFixed;
     /* 34 */ s16 mTimer;
     /* 36 */ s16 mSlotIndex;

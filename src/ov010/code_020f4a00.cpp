@@ -55,10 +55,10 @@ s32 UnkStruct_021270c8::TryInitOnCreate() {
             mBounds.InitWithBounds(this, -0x10000, v2, 0x10000, -v2, NopPartQuadBarBoundsCallback,
                                    (Unk020abcfcFn) func_ov010_020f5834, (Unk020abcfcFn) func_ov010_020f5830, 0, 0, 0);
             v2 = (v2 >> 12) << 1;
-            mEndBoundsSize.mUnk_04 = v2;
-            mEndBoundsSize.mUnk_08 = v2;
-            mViewBoundsSize.mUnk_04 = v2;
-            mViewBoundsSize.mUnk_08 = v2;
+            mEndBoundsSize.mX = v2;
+            mEndBoundsSize.mY = v2;
+            mViewBoundsSize.mX = v2;
+            mViewBoundsSize.mY = v2;
             break;
         case 25:
         case 26:
@@ -83,10 +83,10 @@ s32 UnkStruct_021270c8::TryInitOnCreate() {
                                    (Unk020abcfcFn) func_ov010_020f5834, (Unk020abcfcFn) func_ov010_020f5830, 0, 0, 0);
             mHalfTileBit = 0x100;
             v2 = (v2 >> 12) << 1;
-            mEndBoundsSize.mUnk_04 = v2;
-            mEndBoundsSize.mUnk_08 = v2;
-            mViewBoundsSize.mUnk_04 = v2;
-            mViewBoundsSize.mUnk_08 = v2;
+            mEndBoundsSize.mX = v2;
+            mEndBoundsSize.mY = v2;
+            mViewBoundsSize.mX = v2;
+            mViewBoundsSize.mY = v2;
             break;
         case 17:
         case 18:
@@ -101,10 +101,10 @@ s32 UnkStruct_021270c8::TryInitOnCreate() {
             mBounds.InitWithBounds(this, -v2, 0x10000, v2, -0x10000, NopPartQuadBarBoundsCallback,
                                    (Unk020abcfcFn) func_ov010_020f5834, (Unk020abcfcFn) func_ov010_020f5830, 0, 0, 0);
             v2 = (v2 >> 12) << 1;
-            mEndBoundsSize.mUnk_04 = v2;
-            mEndBoundsSize.mUnk_08 = v2;
-            mViewBoundsSize.mUnk_04 = v2;
-            mViewBoundsSize.mUnk_08 = v2;
+            mEndBoundsSize.mX = v2;
+            mEndBoundsSize.mY = v2;
+            mViewBoundsSize.mX = v2;
+            mViewBoundsSize.mY = v2;
             break;
         case 42:
         case 43:
@@ -120,16 +120,16 @@ s32 UnkStruct_021270c8::TryInitOnCreate() {
                                    (Unk020abcfcFn) func_ov010_020f5834, (Unk020abcfcFn) func_ov010_020f5830, 0, 0, 0);
             mHalfTileBit = 0x100;
             v2 = (v2 >> 12) << 1;
-            mEndBoundsSize.mUnk_04 = v2;
-            mEndBoundsSize.mUnk_08 = v2;
-            mViewBoundsSize.mUnk_04 = v2;
-            mViewBoundsSize.mUnk_08 = v2;
+            mEndBoundsSize.mX = v2;
+            mEndBoundsSize.mY = v2;
+            mViewBoundsSize.mX = v2;
+            mViewBoundsSize.mY = v2;
             break;
     }
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;
-    mRotation.mUnk_08 = 0;
+    mRotation.mAngleZ = 0;
     u16 kindIndex = mKind;
     s32 shapeBits;
     if (kindIndex > 16) {

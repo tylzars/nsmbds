@@ -12,7 +12,7 @@
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk0204c9a4W data_ov020_02133414 = {{func_ov020_02132e38, 0xb2, 0xd9}, LoadFileAndResetNextZIndex};
 
@@ -30,12 +30,12 @@ s32 UnkStruct_02133428::TryInitOnCreate() {
     mPos.x = mPos.x + b->mUnk_00;
     mPos.y = mPos.y + b->mUnk_04;
     mThreePartQuad.SetupWithFlipBits(0);
-    mEndBoundsSize.mUnk_04 = 0x40;
-    mEndBoundsSize.mUnk_08 = 0x180;
-    mBoundsOffset.mUnk_04 = 0x20;
-    mBoundsOffset.mUnk_08 = -8;
-    mViewBoundsSize.mUnk_04 = 0x40;
-    mViewBoundsSize.mUnk_08 = 0x10;
+    mEndBoundsSize.mX = 0x40;
+    mEndBoundsSize.mY = 0x180;
+    mBoundsOffset.mX = 0x20;
+    mBoundsOffset.mY = -8;
+    mViewBoundsSize.mX = 0x40;
+    mViewBoundsSize.mY = 0x10;
     mUnk_430.SetupFromArgs(this, 0, 0, 0, 0x44000, -0x4000, 0, 0, 0);
     mUnk_430.AddToList();
     s32 c = b->mUnk_0c;
@@ -79,9 +79,9 @@ BOOL UnkStruct_02133428::AdvanceNormalState() {
             return TRUE;
         }
     }
-    Unk0200ace4 v1;
-    v1.mUnk_00 = mBoundsOffset.mUnk_04 << 12;
-    v1.mUnk_04 = mBoundsOffset.mUnk_08 << 12;
+    BoundsRect v1;
+    v1.mUnk_00 = mBoundsOffset.mX << 12;
+    v1.mUnk_04 = mBoundsOffset.mY << 12;
     v1.mUnk_08 = 0x20000;
     v1.mUnk_0c = 0x8000;
     if (func_ov000_0209ae88(&mPos, &v1, mContainingRectId)) {
@@ -91,9 +91,9 @@ BOOL UnkStruct_02133428::AdvanceNormalState() {
 }
 
 s32 UnkStruct_02133428::DrawObject() {
-    static UnkStruct_02039208 v1(0, 0, 0);
+    static Vector v1(0, 0, 0);
     NNS_G3dGeFlushBuffer();
-    UnkStruct_02039208 v2(mPos);
+    Vector v2(mPos);
     func_ov000_020a04c0(&v2, 0, 1);
     v2.x = v2.x & -0x1000;
     v2.y = v2.y & -0x1000;

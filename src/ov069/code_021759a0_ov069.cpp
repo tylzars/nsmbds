@@ -27,7 +27,7 @@ static inline s32 func_ov069_0217743c_inline(s32 a) {
     return a < 0 ? -a : a;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
@@ -64,8 +64,8 @@ void Gorem::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void Gorem::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
-    UnkStruct_020a4820 *v1 = a;
+void Gorem::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
+    Collider *v1 = a;
     Gorem *v2 = (Gorem *) v1->mOwner;
     u8 v5;
     s32 v3 = v1->mUnk_64[0];
@@ -108,7 +108,7 @@ void Gorem::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
     TryAddClampedPosX(p, -v4 * 2);
 }
 
-void Gorem::ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b) {
+void Gorem::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
     s32 v2 = mCollider.mUnk_3c[4];
     u8 v1 = mFacing;
     if ((v1 == 1 && v2 > 0) || (v1 == 0 && v2 < 0)) {
@@ -121,7 +121,7 @@ void Gorem::ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b) {
 }
 
 void Gorem::ReactToStomp() {
-    UnkStruct_02039208 v1(mPos);
+    Vector v1(mPos);
     v1.y += 0x10000;
     func_02022244(v1);
     CreateDropFromIndex();
@@ -184,7 +184,7 @@ void Gorem::CreateDropFromIndex() {
     if (mDropIndex == 0) {
         return;
     }
-    UnkStruct_02039208 dropPos(mPos.x, mPos.y + 0x10000, 0);
+    Vector dropPos(mPos.x, mPos.y + 0x10000, 0);
     func_ov000_0209e49c(&dropPos, gDropKindByIndex[mDropIndex], mOwnerSlot, 0x30000000, 1, 0);
 }
 
@@ -317,7 +317,7 @@ void Gorem::EndIfPlayerCrushes() {
         return;
     }
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
-    UnkStruct_02039208 raisedPos(mPos);
+    Vector raisedPos(mPos);
     raisedPos.y += 0x10000;
     func_02022244(raisedPos);
     CreateDropFromIndex();
@@ -370,12 +370,12 @@ BOOL Gorem::AdvanceRotationIfRotating() {
 }
 
 BOOL Gorem::IsPlayerNear(s32 rangeHorizontal, s32 rangeVertical) {
-    UnkStruct_02039208 *playerPos = &GetCurrentSlotObject()->mPos;
+    Vector *playerPos = &GetCurrentSlotObject()->mPos;
     s32 playerHorizontal = playerPos->x;
     s32 playerVertical = playerPos->y;
     s32 distanceHorizontal = func_ov069_0217743c_inline(playerHorizontal - mPos.x);
     s32 distanceVertical = playerVertical - mPos.y;
-    UnkStruct_02039208 positionCopy = mPos;
+    Vector positionCopy = mPos;
     if (distanceHorizontal < rangeHorizontal) {
         if (func_ov069_0217743c_inline(distanceVertical) < rangeVertical) {
             return TRUE;
@@ -436,7 +436,7 @@ void Gorem::StartMoveAwayFromPlayerOnContact() {
     s32 playerCenter;
     s8 playerPower;
     s32 rangeIndex;
-    UnkStruct_02039208 *playerPos;
+    Vector *playerPos;
 
     if (mHeadsRemaining == 0) {
         return;
@@ -686,7 +686,7 @@ BOOL Gorem::AdvanceHoldThenMatchFacing() {
             if (mHoldTimer == 0) {
                 SlotPlayer *nearestPlayer = FindNearestSlotObject(0, 0);
                 u8 playerFacing = nearestPlayer->mFacing;
-                if (playerFacing == mFacing && mRotation.mUnk_06 != 0) {
+                if (playerFacing == mFacing && mRotation.mAngleY != 0) {
                     SetCurrentFunc(&gStrideFuncEntry);
                 } else {
                     SetCurrentFunc(&gFlipFacingAndRotateFuncEntry);
@@ -795,7 +795,7 @@ BOOL Gorem::AdvanceRotateToZero() {
             mVelocity.y = 0;
             CreateLandingEmitterIfAirborne();
         }
-        if (func_020433f8(&mRotation.mUnk_06, 0, 0x400) != 0 && (mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+        if (func_020433f8(&mRotation.mAngleY, 0, 0x400) != 0 && (mUnk_1d0.mContactFlags & 0x1f40) != 0) {
             SetCurrentFunc(&gReverseAnimationFuncEntry);
         }
         RefreshHeadBoundsFromNode();
@@ -867,7 +867,7 @@ BOOL Gorem::AdvanceHoldAfterHeadRemoved() {
             mHoldTimer--;
         }
         if (mHoldTimer == 0) {
-            if (mRotation.mUnk_06 == data_ov000_020c4ec8[0] || mRotation.mUnk_06 == data_ov000_020c4ec8[1]) {
+            if (mRotation.mAngleY == data_ov000_020c4ec8[0] || mRotation.mAngleY == data_ov000_020c4ec8[1]) {
                 SlotPlayer *nearestPlayer = FindNearestSlotObject(0, 0);
                 if (nearestPlayer->mFacing == mFacing) {
                     SetCurrentFunc(&gStrideFuncEntry);
@@ -960,20 +960,20 @@ s32 Gorem::TryInitOnCreate() {
     mCollider.mUnk_14.mOffsetY = mColliderBox.mUnk_04;
     mCollider.mUnk_14.mHalfWidth = mColliderBox.mUnk_08;
     mCollider.mUnk_14.mHalfHeight = mColliderBox.mUnk_0c;
-    mUnk_4a0.mUnk_04 = 0;
-    mUnk_4a0.mUnk_08 = 0;
-    mUnk_4ac.mUnk_04 = 0;
-    mUnk_4ac.mUnk_08 = -0x1000;
+    mUnk_4a0.mX = 0;
+    mUnk_4a0.mY = 0;
+    mUnk_4ac.mX = 0;
+    mUnk_4ac.mY = -0x1000;
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x10000;
     mCenterOffset.z = 0;
     mVerticalAcceleration = -0x400;
-    mEndBoundsSize.mUnk_04 = 0x80;
-    mEndBoundsSize.mUnk_08 = 0x80;
-    mBoundsOffset.mUnk_04 = 0;
-    mBoundsOffset.mUnk_08 = 0x40;
-    mViewBoundsSize.mUnk_04 = 0;
-    mViewBoundsSize.mUnk_08 = 0;
+    mEndBoundsSize.mX = 0x80;
+    mEndBoundsSize.mY = 0x80;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0x40;
+    mViewBoundsSize.mX = 0;
+    mViewBoundsSize.mY = 0;
     mUnk_4b9 = 0xff;
     mUnk_4b8 = 0;
     mUnk_49c = -1;
@@ -991,7 +991,7 @@ s32 Gorem::TryInitOnCreate() {
     mAirborne = 0;
     mRemoveAllHeadsRequested = 0;
     mPlayerContactResolved = 0;
-    mRotation.mUnk_06 = 0;
+    mRotation.mAngleY = 0;
     SetCurrentFunc(&gUntilPlayerNearFuncEntry);
     return TRUE;
 }
@@ -1052,15 +1052,15 @@ s32 Gorem::Release() {
 void Gorem::RefreshNodePositionsAfterDraw() {
     mUnk_3f4.TryGetNodePosition(5, &mNodePos);
     if (mHeadsRemaining != 0) {
-        UnkStruct_02039208 v1 = mNodePos;
+        Vector v1 = mNodePos;
         s32 v3 = v1.y + mHeadOffsetY;
-        v1.y = v3 + mUnk_4ac.mUnk_08;
+        v1.y = v3 + mUnk_4ac.mY;
         s32 v2 = 0;
         while (v2 < mHeadsRemaining) {
             func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-            func_02044888(&data_0208b6e8, mRotation.mUnk_06);
-            func_020448b4(&data_0208b6e8, mRotation.mUnk_04);
-            func_0204485c(&data_0208b6e8, mRotation.mUnk_08);
+            func_02044888(&data_0208b6e8, mRotation.mAngleY);
+            func_020448b4(&data_0208b6e8, mRotation.mAngleX);
+            func_0204485c(&data_0208b6e8, mRotation.mAngleZ);
             mGoremHead1Nsbmd.mUnk_60 = data_0208b6e8;
             mGoremHead1Nsbmd.DrawWithScale(&mScale);
             v1.y += 0x10000;
@@ -1117,7 +1117,7 @@ static inline Unk02178464Fn func_ov069_02176ad4_inline() {
 const s32 data_ov069_021781ec[2] = {0, 0};
 Unk0201bc50A data_ov069_02178444 = {0, 0, 0x18000, 0xc000, -0xc000, 0, 0};
 const s32 gMoveAwayRangeX[2] = {0x9000, 0xb000};
-const Unk020a47a0 data_ov069_02178230 = {0, 0, 0, 0, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
+const ColliderParams data_ov069_02178230 = {0, 0, 0, 0, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
 const s32 gDropKindByIndex[5] = {0, 0, 1, 3, 0};
 const s32 data_ov069_02178208[5] = {0x6000, 0x14000, 0x24000, 0x34000, 0x44000};
 const s32 gLeapSpeedX[2] = {0x1200, -0x1200};

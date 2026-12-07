@@ -15,7 +15,7 @@ struct Unk0204c9a4W;
 class UnkStruct_0217c6b8;
 typedef BOOL (UnkStruct_0217c6b8::*Unk0217c6b8Fn)();
 
-class UnkStruct_020a4820;
+class Collider;
 
 class UnkStruct_0217c6b8 : public UnkStruct_020ce83c {
 public:
@@ -33,7 +33,7 @@ public:
     virtual void ReactToPlayerAttack();
     virtual void ReactToPowerThreeContact();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
 
     BOOL func_ov077_0217a26c();
@@ -51,7 +51,7 @@ public:
     /* 4a0 */ UnkStruct_02019948 mUnk_4a0;
     /* 530 */ UnkStruct_02019948 mUnk_530;
     /* 5c0 */ TileContact mUnk_5c0;
-    /* 678 */ UnkStruct_02039208 mUnk_678;
+    /* 678 */ Vector mUnk_678;
     /* 688 */ UnkStruct_020030d8 mUnk_688[128];
     /* c88 */ s32 mUnk_c88;
     /* c8c */ u8 mUnk_c8c;
@@ -66,11 +66,11 @@ public:
     /* 1294 */ u8 mUnk_1294;
     /* 1295 */ s8 mUnk_1295;
     /* 1296 */ u8 pad_1296[2];
-    /* 1298 */ UnkStruct_020a4820 mUnk_1298;
+    /* 1298 */ Collider mUnk_1298;
     /* 1348 */ Unk0217c6b8Fn *mCurrentFuncEntry;
     /* 134c */ Unk0217c6b8Fn *mPrevFuncEntry;
-    /* 1350 */ UnkStruct_02039208 mUnk_1350;
-    /* 1360 */ UnkStruct_02039208 mUnk_1360;
+    /* 1350 */ Vector mUnk_1350;
+    /* 1360 */ Vector mUnk_1360;
     /* 1370 */ UnkStruct_02003080 mUnk_1370[3];
     /* 13a0 */ UnkStruct_02003080 mUnk_13a0[64];
     /* 17a0 */ s32 mUnk_17a0;
@@ -105,8 +105,8 @@ extern const s32 data_ov077_0217c4ac[4];
 extern const s32 data_ov077_0217c4bc[4];
 extern const s32 data_ov077_0217c4cc[4];
 extern const s32 data_ov077_0217c4dc[4];
-extern const Unk020a47a0 data_ov077_0217c4ec;
-extern const Unk020a47a0 data_ov077_0217c508;
+extern const ColliderParams data_ov077_0217c4ec;
+extern const ColliderParams data_ov077_0217c508;
 extern s16 data_ov077_0217c640[2];
 
 struct Unk0217c690 {

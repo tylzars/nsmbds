@@ -16,25 +16,25 @@ s32 data_ov129_021219b8[4];
 UnkStruct_020bc97c *gPlayerCounters[4];
 
 void UnkStruct_020bc97c::DrawMarkerAmountAndTally() {
-    UnkStruct_020391e8 amountPos = GetAmountPos();
-    s32 amountDrawX = amountPos.mUnk_04 >> 12;
-    s32 amountDrawY = amountPos.mUnk_08 >> 12;
-    UnkStruct_020391e8 tallyPos = GetTallyPos();
-    s32 tallyDrawX = tallyPos.mUnk_04 >> 12;
-    s32 tallyDrawY = tallyPos.mUnk_08 >> 12;
-    UnkStruct_020391e8 markerPos = GetMarkerPos();
-    s32 markerDrawX = markerPos.mUnk_04 >> 12;
-    s32 markerDrawY = markerPos.mUnk_08 >> 12;
+    PlaneVector amountPos = GetAmountPos();
+    s32 amountDrawX = amountPos.mX >> 12;
+    s32 amountDrawY = amountPos.mY >> 12;
+    PlaneVector tallyPos = GetTallyPos();
+    s32 tallyDrawX = tallyPos.mX >> 12;
+    s32 tallyDrawY = tallyPos.mY >> 12;
+    PlaneVector markerPos = GetMarkerPos();
+    s32 markerDrawX = markerPos.mX >> 12;
+    s32 markerDrawY = markerPos.mY >> 12;
     if (mIsMarkerHidden == 0 || (data_0208b668 & 16)) {
         DrawEntryByIndex(mPlayerIndex, markerDrawX, markerDrawY, mLayer, -1);
     }
     if (mIsTouchEnabled != 0 && mHasGivenUp == 0 && mPlayerIndex == data_020887f0) {
         if (data_ov129_021219b4 < data_02088804 && gHighestTally < mTally + mAmount && mRaiseCount < mRaiseLimit) {
-            UnkStruct_020391e8 touchPos = GetTouchPos();
+            PlaneVector touchPos = GetTouchPos();
             s32 touchDrawY;
             s32 touchDrawX;
-            touchDrawX = touchPos.mUnk_04 >> 12;
-            touchDrawY = touchPos.mUnk_08 >> 12;
+            touchDrawX = touchPos.mX >> 12;
+            touchDrawY = touchPos.mY >> 12;
             if (data_0208b668 & 16) {
                 DrawEntriesOnLower(data_ov129_02121410.mUnk_00, touchDrawX, touchDrawY, -1, -1);
             } else {
@@ -114,7 +114,7 @@ void UnkStruct_020bc97c::StartTokensFromAmountToTallyOrSound(s32 amountToMove) {
         amountToMove = mAmount;
     }
     {
-        UnkStruct_020391e8 amountPos = GetAmountPos();
+        PlaneVector amountPos = GetAmountPos();
         amountPos.StartTokensToTallyWithSound(mPlayerIndex, amountToMove, mLayer);
     }
     mAmount = mAmount - amountToMove;
@@ -125,7 +125,7 @@ void UnkStruct_020bc97c::StartTokensFromAmountToTally(s32 amountToMove) {
         amountToMove = mAmount;
     }
     {
-        UnkStruct_020391e8 amountPos = GetAmountPos();
+        PlaneVector amountPos = GetAmountPos();
         amountPos.StartTokensToTallyWithSound(mPlayerIndex, amountToMove, mLayer);
     }
     mAmount = mAmount - amountToMove;
@@ -145,77 +145,77 @@ void UnkStruct_020bc97c::GiveUpWithTally(s32 a) {
     func_ov130_021232a8(0x10f);
 }
 
-UnkStruct_020391e8 UnkStruct_020bc97c::GetAmountPos() {
-    UnkStruct_020391e8 v1;
-    v1.mUnk_04 = mAmountPos.mUnk_04;
-    v1.mUnk_08 = mAmountPos.mUnk_08;
+PlaneVector UnkStruct_020bc97c::GetAmountPos() {
+    PlaneVector v1;
+    v1.mX = mAmountPos.mX;
+    v1.mY = mAmountPos.mY;
     return v1;
 }
 
-UnkStruct_020391e8 UnkStruct_020bc97c::GetTouchPos() {
-    UnkStruct_020391e8 v1;
-    v1.mUnk_04 = mTouchPos.mUnk_04;
-    v1.mUnk_08 = mTouchPos.mUnk_08;
-    v1.mUnk_08 += mOffsetY;
+PlaneVector UnkStruct_020bc97c::GetTouchPos() {
+    PlaneVector v1;
+    v1.mX = mTouchPos.mX;
+    v1.mY = mTouchPos.mY;
+    v1.mY += mOffsetY;
     return v1;
 }
 
-UnkStruct_020391e8 UnkStruct_020bc97c::GetTallyPos() {
-    UnkStruct_020391e8 v1;
-    v1.mUnk_04 = mTallyPos.mUnk_04;
-    v1.mUnk_08 = mTallyPos.mUnk_08;
+PlaneVector UnkStruct_020bc97c::GetTallyPos() {
+    PlaneVector v1;
+    v1.mX = mTallyPos.mX;
+    v1.mY = mTallyPos.mY;
     return v1;
 }
 
-UnkStruct_020391e8 UnkStruct_020bc97c::GetMarkerPos() {
-    UnkStruct_020391e8 v1;
-    v1.mUnk_04 = mMarkerPos.mUnk_04;
-    v1.mUnk_08 = mMarkerPos.mUnk_08;
+PlaneVector UnkStruct_020bc97c::GetMarkerPos() {
+    PlaneVector v1;
+    v1.mX = mMarkerPos.mX;
+    v1.mY = mMarkerPos.mY;
     return v1;
 }
 
-UnkStruct_020391e8 ComputeAmountPosOfPlayer(s32 playerIndex) {
-    UnkStruct_020391e8 amountPos = gPlayerCounters[playerIndex]->GetAmountPos();
+PlaneVector ComputeAmountPosOfPlayer(s32 playerIndex) {
+    PlaneVector amountPos = gPlayerCounters[playerIndex]->GetAmountPos();
     if (gPlayerCounters[playerIndex]->mLayer == 1) {
-        amountPos.mUnk_08 -= (GetScreenGap() << 12) + 0xc0000;
+        amountPos.mY -= (GetScreenGap() << 12) + 0xc0000;
     }
     return amountPos;
 }
 
-UnkStruct_020391e8 ComputeTallyPosOfPlayer(s32 playerIndex) {
-    UnkStruct_020391e8 tallyPos = gPlayerCounters[playerIndex]->GetTallyPos();
+PlaneVector ComputeTallyPosOfPlayer(s32 playerIndex) {
+    PlaneVector tallyPos = gPlayerCounters[playerIndex]->GetTallyPos();
     if (gPlayerCounters[playerIndex]->mLayer == 1) {
-        tallyPos.mUnk_08 -= (GetScreenGap() << 12) + 0xc0000;
+        tallyPos.mY -= (GetScreenGap() << 12) + 0xc0000;
     }
     return tallyPos;
 }
 
 void UnkStruct_020bbea0::StartFromRecord(Unk020bbb7cA *record) {
-    UnkStruct_020391e8 pos = record->mUnk_00;
+    PlaneVector pos = record->mUnk_00;
     StartFromFields(&pos, record->mUnk_0c, record->mUnk_0e);
 }
 
-void UnkStruct_020bbea0::StartFromFields(UnkStruct_020391e8 *startPos, s16 playerIndex, s16 remainingSigned) {
-    mStartPos.mUnk_04 = startPos->mUnk_04;
-    mStartPos.mUnk_08 = startPos->mUnk_08;
-    mPos.mUnk_04 = startPos->mUnk_04;
-    mPos.mUnk_08 = startPos->mUnk_08;
+void UnkStruct_020bbea0::StartFromFields(PlaneVector *startPos, s16 playerIndex, s16 remainingSigned) {
+    mStartPos.mX = startPos->mX;
+    mStartPos.mY = startPos->mY;
+    mPos.mX = startPos->mX;
+    mPos.mY = startPos->mY;
     mPlayerIndex = playerIndex;
     mRemainingSigned = remainingSigned;
     mIsActive = 1;
     mTimer = 32;
-    UnkStruct_020391e8 toTarget;
+    PlaneVector toTarget;
     if (remainingSigned >= 0) {
-        UnkStruct_020391e8 tallyPos = ComputeTallyPosOfPlayer(mPlayerIndex);
-        UnkStruct_020391e8 tallyToTarget = ComputePairDifference(&tallyPos, &mPos.mUnk_04);
+        PlaneVector tallyPos = ComputeTallyPosOfPlayer(mPlayerIndex);
+        PlaneVector tallyToTarget = ComputePairDifference(&tallyPos, &mPos.mX);
         toTarget = tallyToTarget;
     } else {
-        UnkStruct_020391e8 amountPos = ComputeAmountPosOfPlayer(mPlayerIndex);
-        UnkStruct_020391e8 amountToTarget = ComputePairDifference(&amountPos, &mPos.mUnk_04);
+        PlaneVector amountPos = ComputeAmountPosOfPlayer(mPlayerIndex);
+        PlaneVector amountToTarget = ComputePairDifference(&amountPos, &mPos.mX);
         toTarget = amountToTarget;
     }
     {
-        UnkStruct_020391e8 direction = toTarget.ComputeDivided(0x20000);
+        PlaneVector direction = toTarget.ComputeDivided(0x20000);
         mUnk_2c = direction;
     }
     mSpeedPerCall = FX_Div(toTarget.ComputeLength(), 0x20000);
@@ -233,26 +233,26 @@ void UnkStruct_020bbea0::UpdateLiveItem() {
     }
     if (mRemainingSigned > 1 && mTimer == 28) {
         {
-            UnkStruct_020391e8 startPos;
-            startPos.mUnk_04 = mStartPos.mUnk_04;
-            startPos.mUnk_08 = mStartPos.mUnk_08;
+            PlaneVector startPos;
+            startPos.mX = mStartPos.mX;
+            startPos.mY = mStartPos.mY;
             gLivePool->StartToken(&startPos, mPlayerIndex, mRemainingSigned - 1);
         }
         gLivePool->mTimer = 33;
         func_ov130_021232a8(0x112);
     }
     if (mRemainingSigned >= 0) {
-        UnkStruct_020391e8 tallyPos = ComputeTallyPosOfPlayer(mPlayerIndex);
+        PlaneVector tallyPos = ComputeTallyPosOfPlayer(mPlayerIndex);
         func_02043d5c(&mPos, &tallyPos, mSpeedPerCall);
     } else {
-        UnkStruct_020391e8 amountPos = ComputeAmountPosOfPlayer(mPlayerIndex);
+        PlaneVector amountPos = ComputeAmountPosOfPlayer(mPlayerIndex);
         func_02043d5c(&mPos, &amountPos, mSpeedPerCall);
     }
 }
 
 void UnkStruct_020bbea0::DrawLiveItem() {
-    UnkStruct_020391e8 pos = mPos;
-    func_ov129_020b9194(pos.mUnk_04 >> 12, pos.mUnk_08 >> 12, -1, -1);
+    PlaneVector pos = mPos;
+    func_ov129_020b9194(pos.mX >> 12, pos.mY >> 12, -1, -1);
 }
 
 UnkStruct_020bba38::UnkStruct_020bba38() {
@@ -264,37 +264,37 @@ UnkStruct_020bba38::~UnkStruct_020bba38() {
     gLivePool = 0;
 }
 
-void UnkStruct_020bba38::StartToken(UnkStruct_020391e8 *pos, s16 playerIndex, s16 remainingSigned) {
+void UnkStruct_020bba38::StartToken(PlaneVector *pos, s16 playerIndex, s16 remainingSigned) {
     Unk020bbb7cA record;
-    record.mUnk_00.mUnk_04 = pos->mUnk_04;
-    record.mUnk_00.mUnk_08 = pos->mUnk_08;
+    record.mUnk_00.mX = pos->mX;
+    record.mUnk_00.mY = pos->mY;
     record.mUnk_0c = playerIndex;
     record.mUnk_0e = remainingSigned;
     StartFirstFreeSlot(&record);
 }
 
-void UnkStruct_020391e8::StartTokensToTallyWithSound(s16 playerIndex, s16 count, s32 layer) {
+void PlaneVector::StartTokensToTallyWithSound(s16 playerIndex, s16 count, s32 layer) {
     if (layer == 1) {
-        mUnk_08 = mUnk_08 - ((GetScreenGap() + 192) << 12);
+        mY = mY - ((GetScreenGap() + 192) << 12);
     }
     {
-        UnkStruct_020391e8 tokenPos;
-        tokenPos.mUnk_04 = mUnk_04;
-        tokenPos.mUnk_08 = mUnk_08;
+        PlaneVector tokenPos;
+        tokenPos.mX = mX;
+        tokenPos.mY = mY;
         gLivePool->StartToken(&tokenPos, playerIndex, count);
     }
     gLivePool->mTimer = count + 32;
     func_ov130_021232a8(0x112);
 }
 
-void UnkStruct_020391e8::StartTokenToAmount(s16 playerIndex, s32 count, s32 layer) {
+void PlaneVector::StartTokenToAmount(s16 playerIndex, s32 count, s32 layer) {
     if (layer == 1) {
-        mUnk_08 = mUnk_08 - ((GetScreenGap() + 192) << 12);
+        mY = mY - ((GetScreenGap() + 192) << 12);
     }
     {
-        UnkStruct_020391e8 tokenPos;
-        tokenPos.mUnk_04 = mUnk_04;
-        tokenPos.mUnk_08 = mUnk_08;
+        PlaneVector tokenPos;
+        tokenPos.mX = mX;
+        tokenPos.mY = mY;
         gLivePool->StartToken(&tokenPos, playerIndex, -count);
     }
     gLivePool->mTimer = 33;

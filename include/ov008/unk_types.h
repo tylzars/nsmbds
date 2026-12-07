@@ -8,7 +8,7 @@
 #include "main/code_02018fb8.h"
 #include "main/code_02018b1c.h"
 
-extern UnkStruct_02039208 data_ov008_020ee48c;
+extern Vector data_ov008_020ee48c;
 
 typedef struct Unk020ee49c {
     Unk020ee49c() {
@@ -26,8 +26,8 @@ typedef struct Unk020ee49c {
 } Unk020ee49c;
 extern Unk020ee49c data_ov008_020ee49c;
 
-extern UnkStruct_02039208 data_ov008_020f14c0;
-extern UnkStruct_02039208 data_ov008_020f14f0;
+extern Vector data_ov008_020f14c0;
+extern Vector data_ov008_020f14f0;
 
 class UnkStruct_020db204 : public UnkStruct_020a0edc {
 public:
@@ -53,7 +53,7 @@ public:
     /* 120 */ UnkStruct_020194e0 mCursorModel;
     /* 1c8 */ UnkStruct_020194e0 mUnk_1c8;
     /* 270 */ u8 *mUnk_270;
-    /* 274 */ UnkStruct_02039208 mNodePos;
+    /* 274 */ Vector mNodePos;
     /* 284 */ void (UnkStruct_020db204::*mUnk_284)();
     /* 28c */ s32 mState;
     /* 290 */ s32 mUnk_290;
@@ -77,7 +77,7 @@ public:
     UnkStruct_020dc13c();
     virtual ~UnkStruct_020dc13c();
     void func_ov008_020dbdd0();
-    void DrawModelsWithTexPlttBase(MtxFx43 *a, UnkStruct_02039208 *b, UnkStruct_02039208 *c);
+    void DrawModelsWithTexPlttBase(MtxFx43 *a, Vector *b, Vector *c);
     BOOL TryInitModelsAndAnimations(s32 a);
     void func_ov008_020dbd60(s32 b);
 
@@ -92,10 +92,10 @@ class UnkStruct_020e5940 : public UnkStruct_020a3a5c {
 public:
     virtual ~UnkStruct_020e5940();
 
-    /* cc */ UnkStruct_02039208 mCamTarget;
-    /* dc */ UnkStruct_02039208 mCamPos;
-    /* ec */ UnkStruct_02039208 mCamUp;
-    /* fc */ UnkStruct_020391f8 mRotation;
+    /* cc */ Vector mCamTarget;
+    /* dc */ Vector mCamPos;
+    /* ec */ Vector mCamUp;
+    /* fc */ Rotation mRotation;
 };
 
 class UnkStruct_020e58f0 : public UnkStruct_020e5940 {
@@ -133,9 +133,9 @@ public:
     /* 108 */ void (WorldMapCamera::*mStateFunc)();
     /* 110 */ s32 mState;
     /* 114 */ s32 mEnterPending;
-    /* 118 */ UnkStruct_02039208 mViewOffset;
-    /* 128 */ UnkStruct_02039208 mLightDirection;
-    /* 138 */ UnkStruct_02039208 mTargetPos;
+    /* 118 */ Vector mViewOffset;
+    /* 128 */ Vector mLightDirection;
+    /* 138 */ Vector mTargetPos;
     /* 148 */ s32 mViewIndex;
     /* 14c */ s32 mAngleDegrees;
     /* 150 */ s32 mTargetMinHorizontal;
@@ -153,7 +153,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    UnkStruct_02039208 func_ov008_020de288(s32 a, s32 b, s32 c);
+    Vector func_ov008_020de288(s32 a, s32 b, s32 c);
     void SetOrthoProjection(s32 a, s32 b, s32 c, s32 d);
     void func_ov008_020de2a8();
     void func_ov008_020de31c(s32 a);
@@ -161,7 +161,7 @@ public:
     void NopStateHandler();
 
     /* 108 */ void (UnkStruct_020e9c00::*mUnk_108)();
-    /* 110 */ UnkStruct_02039208 mUnk_110;
+    /* 110 */ Vector mUnk_110;
     /* 120 */ s32 mUnk_120;
     /* 124 */ s32 mUnk_124;
     /* 128 */ u8 pad_128[0x10];

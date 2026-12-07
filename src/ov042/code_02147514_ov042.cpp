@@ -19,7 +19,7 @@
 #include "code_02044cc8.h"
 #include "code_0205a094.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 inline UnkStruct_020030a4::~UnkStruct_020030a4() {}
 
 const s32 gHeapSizeByKind[2] = {0x60, 0x40};
@@ -186,7 +186,7 @@ BOOL UnkStruct_02151d88::TryCreateWhenTimerEnds() {
         mTimer = 192;
         s32 createVertical = mPos.y + gCreateVerticalOffsetByKind[mKind];
         s32 createHorizontal = mPos.x;
-        UnkStruct_02039208 createPos;
+        Vector createPos;
         createPos.x = createHorizontal;
         createPos.y = createVertical;
         createPos.z = 0;
@@ -281,7 +281,7 @@ BOOL UnkStruct_02151d88::AdvanceDefeatedFlightState() {
     s32 tileRow;
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        UnkStruct_02039208 partPos(mPos);
+        Vector partPos(mPos);
         mMiddlePartPos.x = partPos.x;
         mTopPartPos.x = partPos.x;
         u16 tileColumn = mPos.x - 0x8000 >> 12 & 0xfff0;
@@ -317,8 +317,8 @@ BOOL UnkStruct_02151d88::AdvanceDefeatedFlightState() {
         mBounds.RemoveFromList();
         mDefeated = 1;
     } else if (mCurrentFuncStep != -1) {
-        mTopPartAngle.mUnk_08 = mTopPartAngle.mUnk_08 + 0x1000;
-        mMiddlePartAngle.mUnk_08 = mMiddlePartAngle.mUnk_08 + 0x1000;
+        mTopPartAngle.mAngleZ = mTopPartAngle.mAngleZ + 0x1000;
+        mMiddlePartAngle.mAngleZ = mMiddlePartAngle.mAngleZ + 0x1000;
         mTopPartVelocity.x = mTopPartVelocity.x + mVelocityXPerCall;
         if (mIsRightOfPlayer != 0) {
             if (mTopPartVelocity.x <= 0) {
@@ -433,15 +433,15 @@ s32 UnkStruct_02151d88::TryInitOnCreate() {
     mUnk_a20 = param & 0xf;
     mSegmentCount = (param >> 4) & 0xf;
     mDirectionKind = (param >> 8) & 0xf;
-    mRotation.mUnk_04 = 0;
-    mRotation.mUnk_06 = 0;
-    mRotation.mUnk_08 = 0;
-    mTopPartAngle.mUnk_04 = 0;
-    mTopPartAngle.mUnk_06 = 0;
-    mTopPartAngle.mUnk_08 = 0;
-    mMiddlePartAngle.mUnk_04 = 0;
-    mMiddlePartAngle.mUnk_06 = 0;
-    mMiddlePartAngle.mUnk_08 = 0;
+    mRotation.mAngleX = 0;
+    mRotation.mAngleY = 0;
+    mRotation.mAngleZ = 0;
+    mTopPartAngle.mAngleX = 0;
+    mTopPartAngle.mAngleY = 0;
+    mTopPartAngle.mAngleZ = 0;
+    mMiddlePartAngle.mAngleX = 0;
+    mMiddlePartAngle.mAngleY = 0;
+    mMiddlePartAngle.mAngleZ = 0;
     for (i = 0; i < 16; i++) {
         mSegmentAngle[i].mAngleX = 0;
         mSegmentAngle[i].mAngleY = 0;
@@ -516,21 +516,21 @@ s32 UnkStruct_02151d88::AdvanceOnExecute() {
 }
 
 s32 UnkStruct_02151d88::DrawObject() {
-    UnkStruct_020391f8 angles = mRotation;
-    UnkStruct_02039208 drawPos(mPos);
-    UnkStruct_02039208 drawScale(mScale);
+    Rotation angles = mRotation;
+    Vector drawPos(mPos);
+    Vector drawScale(mScale);
     func_ov000_020a04c0(&drawPos, &angles, 1);
     if (mKind == 0) {
         drawPos.z = drawPos.z - 0x1000;
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-        ConcatRotationsYXZ(&data_0208b6e8, mRotation.mUnk_04, mRotation.mUnk_06, mRotation.mUnk_08);
+        ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
         mUnk_514.mUnk_60 = data_0208b6e8;
         mUnk_514.DrawWithScale(&drawScale);
         drawScale.x = mPulseScale.x;
         drawScale.y = mPulseScale.y;
         drawScale.z = mPulseScale.z;
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-        ConcatRotationsYXZ(&data_0208b6e8, mRotation.mUnk_04, mRotation.mUnk_06, mRotation.mUnk_08);
+        ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
         mMagnumBatteryNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
         mMagnumBatteryNsbmdAndNsbca.DrawWithScale(&drawScale);
         return 1;
@@ -539,34 +539,34 @@ s32 UnkStruct_02151d88::DrawObject() {
             for (u8 i = 0; i < mSegmentCount; i++) {
                 drawPos.x = mSegmentPos[i].x;
                 drawPos.y = mSegmentPos[i].y;
-                angles.mUnk_04 = mSegmentAngle[i].mAngleX;
-                angles.mUnk_06 = mSegmentAngle[i].mAngleY;
-                angles.mUnk_08 = mSegmentAngle[i].mAngleZ;
+                angles.mAngleX = mSegmentAngle[i].mAngleX;
+                angles.mAngleY = mSegmentAngle[i].mAngleY;
+                angles.mAngleZ = mSegmentAngle[i].mAngleZ;
                 func_ov000_020a04c0(&drawPos, &angles, 1);
                 func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-                ConcatRotationsYXZ(&data_0208b6e8, angles.mUnk_04, angles.mUnk_06, angles.mUnk_08);
+                ConcatRotationsYXZ(&data_0208b6e8, angles.mAngleX, angles.mAngleY, angles.mAngleZ);
                 mUnk_514.mUnk_60 = data_0208b6e8;
                 mUnk_514.DrawWithScale(&drawScale);
             }
         }
         drawPos.x = mMiddlePartPos.x;
         drawPos.y = mMiddlePartPos.y;
-        angles.mUnk_04 = mMiddlePartAngle.mUnk_04;
-        angles.mUnk_06 = mMiddlePartAngle.mUnk_06;
-        angles.mUnk_08 = mMiddlePartAngle.mUnk_08;
+        angles.mAngleX = mMiddlePartAngle.mAngleX;
+        angles.mAngleY = mMiddlePartAngle.mAngleY;
+        angles.mAngleZ = mMiddlePartAngle.mAngleZ;
         func_ov000_020a04c0(&drawPos, &angles, 1);
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-        ConcatRotationsYXZ(&data_0208b6e8, angles.mUnk_04, angles.mUnk_06, angles.mUnk_08);
+        ConcatRotationsYXZ(&data_0208b6e8, angles.mAngleX, angles.mAngleY, angles.mAngleZ);
         mIKillerAshibaNsbmd.mUnk_60 = data_0208b6e8;
         mIKillerAshibaNsbmd.DrawWithScale(&drawScale);
         drawPos.x = mTopPartPos.x;
         drawPos.y = mTopPartPos.y;
-        angles.mUnk_04 = mTopPartAngle.mUnk_04;
-        angles.mUnk_06 = mTopPartAngle.mUnk_06;
-        angles.mUnk_08 = mTopPartAngle.mUnk_08;
+        angles.mAngleX = mTopPartAngle.mAngleX;
+        angles.mAngleY = mTopPartAngle.mAngleY;
+        angles.mAngleZ = mTopPartAngle.mAngleZ;
         func_ov000_020a04c0(&drawPos, &angles, 1);
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-        ConcatRotationsYXZ(&data_0208b6e8, angles.mUnk_04, angles.mUnk_06, angles.mUnk_08);
+        ConcatRotationsYXZ(&data_0208b6e8, angles.mAngleX, angles.mAngleY, angles.mAngleZ);
         mIKillerHoudaiNsbmd.mUnk_60 = data_0208b6e8;
         mIKillerHoudaiNsbmd.DrawWithScale(&drawScale);
     } else {
@@ -574,14 +574,14 @@ s32 UnkStruct_02151d88::DrawObject() {
         if (mSegmentCount != 0) {
             for (u8 i = 0; i < mSegmentCount; i++) {
                 func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-                ConcatRotationsYXZ(&data_0208b6e8, mRotation.mUnk_04, mRotation.mUnk_06, mRotation.mUnk_08);
+                ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
                 mUnk_514.mUnk_60 = data_0208b6e8;
                 mUnk_514.DrawWithScale(&drawScale);
                 drawPos.y = drawPos.y + (drawScale.y << 4);
             }
         }
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-        ConcatRotationsYXZ(&data_0208b6e8, mRotation.mUnk_04, mRotation.mUnk_06, mRotation.mUnk_08);
+        ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
         mIKillerAshibaNsbmd.mUnk_60 = data_0208b6e8;
         mIKillerAshibaNsbmd.DrawWithScale(&mScale);
         drawScale.x = mPulseScale.x;
@@ -590,7 +590,7 @@ s32 UnkStruct_02151d88::DrawObject() {
         drawPos.z = drawPos.z - 0x1000;
         drawPos.y = drawPos.y + (mScale.y << 4);
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-        ConcatRotationsYXZ(&data_0208b6e8, mRotation.mUnk_04, mRotation.mUnk_06, mRotation.mUnk_08);
+        ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
         mIKillerHoudaiNsbmd.mUnk_60 = data_0208b6e8;
         mIKillerHoudaiNsbmd.DrawWithScale(&drawScale);
     }

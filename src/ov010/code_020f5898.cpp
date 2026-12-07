@@ -44,11 +44,11 @@ static inline void func_ov010_020f5ee0_inline() {
     reg_G3_SPE_EMI = 0;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
-void DrawAtSnappedPos(void *bar, UnkStruct_02039208 *pos, u16 angle) {
+void DrawAtSnappedPos(void *bar, Vector *pos, u16 angle) {
     PartQuadBar *drawer = (PartQuadBar *) bar;
-    UnkStruct_02039208 snappedPos;
+    Vector snappedPos;
     snappedPos.x = pos->x;
     snappedPos.y = pos->y;
     snappedPos.z = pos->z;
@@ -144,10 +144,10 @@ void RotatedStrip::InitWithAngle(u16 angle) {
     mTextureParams.mTexPlttBase = paletteBase;
 }
 
-void RotatedStrip::FlushAndDrawStrip(UnkStruct_02039208 *pos) {
+void RotatedStrip::FlushAndDrawStrip(Vector *pos) {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    UnkStruct_02039208 drawPos(*pos);
+    Vector drawPos(*pos);
     s32 translateHorizontal = drawPos.x;
     s32 translateVertical = drawPos.y;
     const s32 translateDepth = drawPos.z;
@@ -180,7 +180,7 @@ void RotatedStrip::FlushAndDrawStrip(UnkStruct_02039208 *pos) {
     reg_G3_END_VTXS = 0;
 }
 
-void RotatedStrip::ProjectRotatedPoint(UnkStruct_02039208 *point, UnkStruct_02039208 *projected) {
+void RotatedStrip::ProjectRotatedPoint(Vector *point, Vector *projected) {
     s16 cosine = data_02080304[(mAngle >> 4) * 2 + 1];
     s16 sine = data_02080304[(mAngle >> 4) * 2];
     s32 rotatedX = MUL_FIXED12_ROUNDED(point->x, cosine);
@@ -243,7 +243,7 @@ void ResetTextureMatrix(void) {
 
 Unk0204c9a4W data_ov010_021271dc = {{func_ov010_020f5d1c, 0x10c, 0x9d}, 0};
 
-void UnkStruct_02039208::SetTranslateScaleRotZTwoSidedAttr(UnkStruct_02039208 *scale, u16 angle) {
+void Vector::SetTranslateScaleRotZTwoSidedAttr(Vector *scale, u16 angle) {
     s32 translateDepth = z;
     s32 translateVertical = y;
     s32 translateHorizontal = x;
@@ -262,7 +262,7 @@ void UnkStruct_02039208::SetTranslateScaleRotZTwoSidedAttr(UnkStruct_02039208 *s
     ResetTextureMatrix();
 }
 
-void UnkStruct_02039208::SetTranslateScaleRotZAndAttr(UnkStruct_02039208 *scale, u16 angle) {
+void Vector::SetTranslateScaleRotZAndAttr(Vector *scale, u16 angle) {
     s32 translateDepth = z;
     s32 translateVertical = y;
     s32 translateHorizontal = x;
@@ -281,7 +281,7 @@ void UnkStruct_02039208::SetTranslateScaleRotZAndAttr(UnkStruct_02039208 *scale,
     ResetTextureMatrix();
 }
 
-void UnkStruct_02039208::SetTranslateScaleAndAttr(UnkStruct_02039208 *scale) {
+void Vector::SetTranslateScaleAndAttr(Vector *scale) {
     s32 translateDepth = z;
     s32 translateVertical = y;
     s32 translateHorizontal = x;
@@ -310,7 +310,7 @@ Process *func_ov010_020f5d1c(void) {
 
 const u32 gIDokanTextureIndices[6] = {0x12, 0x13, 0x14, 0x15, 6, 8};
 
-void UnkStruct_020a4820::ShiftPlayerAndFlagUpwardContact(UnkStruct_020a4820 *self, UnkStruct_020a4820 *otherCollider) {
+void Collider::ShiftPlayerAndFlagUpwardContact(Collider *self, Collider *otherCollider) {
     ReactiveObject *other = (ReactiveObject *) otherCollider->mOwner;
     UnkStruct_021271f0 *owner = (UnkStruct_021271f0 *) self->mOwner;
     if (other->mGroup != 1) {
@@ -330,8 +330,8 @@ void UnkStruct_020a4820::ShiftPlayerAndFlagUpwardContact(UnkStruct_020a4820 *sel
         return;
     }
     owner->mPlayerUpwardContact = 1;
-    UnkStruct_02039208 *otherPosPtr = &other->mPos;
-    UnkStruct_02039208 shiftedPos = *otherPosPtr;
+    Vector *otherPosPtr = &other->mPos;
+    Vector shiftedPos = *otherPosPtr;
     shiftedPos.y -= halfOverlap << 1;
     other->mPos.x = shiftedPos.x;
     other->mPos.y = shiftedPos.y;
@@ -362,7 +362,7 @@ BOOL UnkStruct_021271f0::IsOffsetTileValueZero() {
     if ((mOffsetTileCountX | mOffsetTileCountY) == 0) {
         return 1;
     }
-    UnkStruct_02039208 probePos;
+    Vector probePos;
     probePos.x = mPos.x;
     probePos.y = mPos.y;
     if (mOffsetTileCountX != 0) {

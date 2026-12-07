@@ -8,7 +8,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk0204c9a4W data_ov009_020daf4c = {{func_ov009_020d7cf0, 0x135, 0x12c}, LoadPeachFiles};
 
@@ -36,12 +36,12 @@ void func_ov009_020d7c3c(Peach *a) {
     a->mPos.x = -0x74000;
     a->mPos.y = -0xa0000;
     a->mPos.z = 0;
-    a->mRotation.mUnk_04 = 0;
-    a->mRotation.mUnk_06 = 0x4000;
-    a->mRotation.mUnk_08 = 0;
-    a->mMoveRotation.mUnk_04 = 0;
-    a->mMoveRotation.mUnk_06 = 0x4000;
-    a->mMoveRotation.mUnk_08 = 0;
+    a->mRotation.mAngleX = 0;
+    a->mRotation.mAngleY = 0x4000;
+    a->mRotation.mAngleZ = 0;
+    a->mMoveRotation.mAngleX = 0;
+    a->mMoveRotation.mAngleY = 0x4000;
+    a->mMoveRotation.mAngleZ = 0;
     a->mScale.x = 0x1200;
     a->mScale.y = 0x1200;
     a->mScale.z = 0x1200;
@@ -67,7 +67,7 @@ s32 Peach::DrawObject() {
         return TRUE;
     }
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    ConcatRotationsZYX(&data_0208b6e8, mRotation.mUnk_04, mRotation.mUnk_06, mRotation.mUnk_08);
+    ConcatRotationsZYX(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
     mPeachNsbmdAndPeachTtlNsbca.mUnk_60 = data_0208b6e8;
     mPeachNsbmdAndPeachTtlNsbca.DrawWithScale(&mScale);
     return TRUE;
@@ -114,9 +114,9 @@ void Peach::StartAnimationOnCreatorSurprise() {
     if (mCreator->mState != 5) {
         return;
     }
-    mRotation.mUnk_04 = 0;
-    mRotation.mUnk_06 = 0x4000;
-    mRotation.mUnk_08 = 0;
+    mRotation.mAngleX = 0;
+    mRotation.mAngleY = 0x4000;
+    mRotation.mAngleZ = 0;
     mPeachNsbmdAndPeachTtlNsbca.StartAnimation(4, 0x40000000, 0x1000, 0);
     StartSoundId(0x10c, &mPos);
     SetState(4);
@@ -134,9 +134,9 @@ void Peach::StartAnimationOnCreatorCatch() {
     if (mCreator->mState != 7) {
         return;
     }
-    mRotation.mUnk_04 = 0;
-    mRotation.mUnk_06 = -0x8000;
-    mRotation.mUnk_08 = 0;
+    mRotation.mAngleX = 0;
+    mRotation.mAngleY = -0x8000;
+    mRotation.mAngleZ = 0;
     mPeachNsbmdAndPeachTtlNsbca.StartAnimation(5, 0x40000000, 0x1000, 0);
     StartSoundId(0x10a, &mPos);
     SetState(6);
@@ -145,16 +145,16 @@ void Peach::StartAnimationOnCreatorCatch() {
 void Peach::MoveAfterAnimationEnd() {
     if (mPeachNsbmdAndPeachTtlNsbca.mUnk_90.func_0201fe34()) {
         mMoveSpeed = 0x2300;
-        mMoveRotation.mUnk_04 = 0;
-        mMoveRotation.mUnk_06 = -0x4000;
-        mMoveRotation.mUnk_08 = 0;
+        mMoveRotation.mAngleX = 0;
+        mMoveRotation.mAngleY = -0x4000;
+        mMoveRotation.mAngleZ = 0;
     }
     if (mCreator->mState != 9) {
         return;
     }
-    mRotation.mUnk_04 = 0;
-    mRotation.mUnk_06 = 0x4000;
-    mRotation.mUnk_08 = 0;
+    mRotation.mAngleX = 0;
+    mRotation.mAngleY = 0x4000;
+    mRotation.mAngleZ = 0;
     mPeachNsbmdAndPeachTtlNsbca.StartAnimation(6, 0, 0x1000, 0);
     mMoveSpeed = 0;
     mSpeedPerCall = 0;
@@ -164,7 +164,7 @@ void Peach::MoveAfterAnimationEnd() {
 void Peach::FollowKoopajrAndStartSound() {
     mPos.x = mCreator->mKoopajr->mPos.x;
     if (mStateFrames == 4) {
-        UnkStruct_02039208 v1;
+        Vector v1;
         StartSoundId(0x10b, &mPos);
     }
     if (mCreator->mState != 0x17) {
@@ -173,9 +173,9 @@ void Peach::FollowKoopajrAndStartSound() {
     mScale.x = 0x400;
     mScale.y = 0x400;
     mScale.z = 0x400;
-    mRotation.mUnk_04 = 0;
-    mRotation.mUnk_06 = -0x4000;
-    mRotation.mUnk_08 = 0;
+    mRotation.mAngleX = 0;
+    mRotation.mAngleY = -0x4000;
+    mRotation.mAngleZ = 0;
     SetState(8);
 }
 

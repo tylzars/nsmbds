@@ -64,19 +64,19 @@ UnkStruct_020e561c *func_ov129_020e701c(void) {
 
 void StartContactCounterTokens(MultiCharacter *addCharacter, MultiCharacter *removeCharacter) {
     {
-        UnkStruct_020391e8 addPos = addCharacter->ComputeScreenPos();
+        PlaneVector addPos = addCharacter->ComputeScreenPos();
         addPos.StartContactCounterAddToken(addCharacter->GetPlayerIndex());
     }
-    UnkStruct_020391e8 removePos = removeCharacter->ComputeScreenPos();
+    PlaneVector removePos = removeCharacter->ComputeScreenPos();
     removePos.StartContactCounterRemoveToken(removeCharacter->GetPlayerIndex());
 }
 
 void RemoveFromCounterAndStartToken(MultiCharacter *character) {
     RemoveFromCounterIfLive((s16) character->GetPlayerIndex(), 5);
-    UnkStruct_020391e8 characterPos = character->ComputeScreenPos();
-    UnkStruct_020391e8 startPos;
-    startPos.mUnk_04 = characterPos.mUnk_04;
-    startPos.mUnk_08 = 786432;
+    PlaneVector characterPos = character->ComputeScreenPos();
+    PlaneVector startPos;
+    startPos.mX = characterPos.mX;
+    startPos.mY = 786432;
     startPos.StartFallOutCounterRemoveToken(character->GetPlayerIndex());
 }
 
@@ -93,22 +93,22 @@ void UnkStruct_020e561c::ResetForStartCode(s32 a) {
     mEntriesAndCounters.SetCounterAlignment(1, -1);
     mEntriesAndCounters.SetCounterMaxKind(3);
     for (s32 i = 0; i < 4; i++) {
-        UnkStruct_020391e8 entryPos;
+        PlaneVector entryPos;
         if (i & 1) {
-            entryPos.mUnk_04 = 753664;
+            entryPos.mX = 753664;
         } else {
-            entryPos.mUnk_04 = 131072;
+            entryPos.mX = 131072;
         }
         if (i & 2) {
-            entryPos.mUnk_08 = -688128 - (GetScreenGap() << 12);
+            entryPos.mY = -688128 - (GetScreenGap() << 12);
         } else {
-            entryPos.mUnk_08 = -753664 - (GetScreenGap() << 12);
+            entryPos.mY = -753664 - (GetScreenGap() << 12);
         }
-        mEntriesAndCounters.SetEntryPosXAndDrawMode(entryPos.mUnk_04, -1, i);
-        mEntriesAndCounters.SetEntryPosYAndDrawMode(entryPos.mUnk_08, -1, i);
-        entryPos.mUnk_04 += 196608;
-        mEntriesAndCounters.SetCounterPosXAndDrawMode(entryPos.mUnk_04, -1, i);
-        mEntriesAndCounters.SetCounterPosYAndDrawMode(entryPos.mUnk_08, -1, i);
+        mEntriesAndCounters.SetEntryPosXAndDrawMode(entryPos.mX, -1, i);
+        mEntriesAndCounters.SetEntryPosYAndDrawMode(entryPos.mY, -1, i);
+        entryPos.mX += 196608;
+        mEntriesAndCounters.SetCounterPosXAndDrawMode(entryPos.mX, -1, i);
+        mEntriesAndCounters.SetCounterPosYAndDrawMode(entryPos.mY, -1, i);
     }
     mEntriesAndCounters.mUnk_ee = 1;
     mUnk_2950.ClearPositionsAndFlagsWrapper();
@@ -344,12 +344,12 @@ s32 UnkStruct_020e561c::AdvanceOnExecute() {
 }
 
 void SetBothGlobalLights(void) {
-    UnkStruct_02039208 firstLightVector(0, 0, -4088);
+    Vector firstLightVector(0, 0, -4088);
     firstLightVector.RotateYZ(0);
     firstLightVector.RotateXZ(12288);
     NNS_G3dGlbLightColor(0, 0x7fff);
     NNS_G3dGlbLightVector(0, firstLightVector.x, firstLightVector.y, firstLightVector.z);
-    UnkStruct_02039208 secondLightVector(0, 0, -4088);
+    Vector secondLightVector(0, 0, -4088);
     secondLightVector.RotateYZ(0);
     secondLightVector.RotateXZ(12288);
     NNS_G3dGlbLightColor(1, 0x7fff);
@@ -357,10 +357,10 @@ void SetBothGlobalLights(void) {
 }
 
 s32 UnkStruct_020e561c::DrawObject() {
-    UnkStruct_020391e8 *entriesOffset = &mEntriesAndCounters.mOffset;
-    s32 secondsHorizontal = (entriesOffset->mUnk_04 >> 12) + 128;
+    PlaneVector *entriesOffset = &mEntriesAndCounters.mOffset;
+    s32 secondsHorizontal = (entriesOffset->mX >> 12) + 128;
     s32 screenOffset = GetScreenGap();
-    s32 secondsVertical = (entriesOffset->mUnk_08 >> 12) - 186 - screenOffset;
+    s32 secondsVertical = (entriesOffset->mY >> 12) - 186 - screenOffset;
     DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[3], secondsHorizontal, secondsVertical, 0);
     DrawNumberByDivision(secondsHorizontal, secondsVertical + 16, mSecondsRemaining, -1, -1, 0, 0);
     OFFSET_PTR(UnkStruct_020bba38, this, 0x2424)->func_ov129_020bf8f0();
@@ -379,12 +379,12 @@ s32 UnkStruct_020e561c::Release() {
     return 1;
 }
 
-void UnkStruct_020e582c::StartAtPosWithAmount(UnkStruct_020391e8 *startPos, s16 playerIndex, s16 amount) {
-    mPos.mUnk_04 = startPos->mUnk_04;
-    mPos.mUnk_08 = startPos->mUnk_08;
-    mTargetPos.mUnk_04 = mPos.mUnk_04;
-    mTargetPos.mUnk_08 = mPos.mUnk_08;
-    mTargetPos.mUnk_08 -= 65536;
+void UnkStruct_020e582c::StartAtPosWithAmount(PlaneVector *startPos, s16 playerIndex, s16 amount) {
+    mPos.mX = startPos->mX;
+    mPos.mY = startPos->mY;
+    mTargetPos.mX = mPos.mX;
+    mTargetPos.mY = mPos.mY;
+    mTargetPos.mY -= 65536;
     mPlayerIndex = playerIndex;
     mAmount = amount;
     AddToCounterIfLive(mPlayerIndex, amount);
@@ -409,9 +409,9 @@ void UnkStruct_020e582c::DrawLiveItem() {
     if (mPlayerIndex != data_020887f0) {
         return;
     }
-    s32 positionHorizontal = mPos.mUnk_04 >> 12;
+    s32 positionHorizontal = mPos.mX >> 12;
     s32 imageHorizontal = positionHorizontal - 8;
-    s32 positionVertical = mPos.mUnk_08 >> 12;
+    s32 positionVertical = mPos.mY >> 12;
     DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[mPlayerIndex + 8], imageHorizontal, positionVertical, 0);
     s32 glyphBase;
     switch (mPlayerIndex) {
@@ -434,12 +434,12 @@ void UnkStruct_020e582c::DrawLiveItem() {
     DrawNumberByDivision(imageHorizontal + 16, positionVertical, mAmount, -1, -1, 0, glyphBase);
 }
 
-void UnkStruct_020e5864::StartAtPosWithAmount(UnkStruct_020391e8 *startPos, s16 playerIndex, s16 amount) {
-    mPos.mUnk_04 = startPos->mUnk_04;
-    mPos.mUnk_08 = startPos->mUnk_08;
-    mTargetPos.mUnk_04 = mPos.mUnk_04;
-    mTargetPos.mUnk_08 = mPos.mUnk_08;
-    mTargetPos.mUnk_08 -= 65536;
+void UnkStruct_020e5864::StartAtPosWithAmount(PlaneVector *startPos, s16 playerIndex, s16 amount) {
+    mPos.mX = startPos->mX;
+    mPos.mY = startPos->mY;
+    mTargetPos.mX = mPos.mX;
+    mTargetPos.mY = mPos.mY;
+    mTargetPos.mY -= 65536;
     mPlayerIndex = playerIndex;
     mAmount = amount;
     AddToCounterIfLive(mPlayerIndex, amount);
@@ -459,8 +459,8 @@ void UnkStruct_020e5864::DrawLiveItem() {
     if (mPlayerIndex != data_020887f0) {
         return;
     }
-    s32 imageHorizontal = (mPos.mUnk_04 - 8) >> 12;
-    s32 positionVertical = mPos.mUnk_08 >> 12;
+    s32 imageHorizontal = (mPos.mX - 8) >> 12;
+    s32 positionVertical = mPos.mY >> 12;
     DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[mPlayerIndex + 8], imageHorizontal, positionVertical, 0);
     s32 glyphBase;
     switch (mPlayerIndex) {
@@ -483,12 +483,12 @@ void UnkStruct_020e5864::DrawLiveItem() {
     DrawNumberByDivision(imageHorizontal + 16, positionVertical, mAmount, -1, -1, 0, glyphBase);
 }
 
-void UnkStruct_020e589c::StartAtPosWithAmount(UnkStruct_020391e8 *startPos, s16 playerIndex, s16 amount) {
-    mPos.mUnk_04 = startPos->mUnk_04;
-    mPos.mUnk_08 = startPos->mUnk_08;
-    mTargetPos.mUnk_04 = mPos.mUnk_04;
-    mTargetPos.mUnk_08 = mPos.mUnk_08;
-    mTargetPos.mUnk_08 += 65536;
+void UnkStruct_020e589c::StartAtPosWithAmount(PlaneVector *startPos, s16 playerIndex, s16 amount) {
+    mPos.mX = startPos->mX;
+    mPos.mY = startPos->mY;
+    mTargetPos.mX = mPos.mX;
+    mTargetPos.mY = mPos.mY;
+    mTargetPos.mY += 65536;
     mPlayerIndex = playerIndex;
     mAmount = amount;
     RemoveFromCounterIfLive(mPlayerIndex, amount);
@@ -508,8 +508,8 @@ void UnkStruct_020e589c::DrawLiveItem() {
     if (mPlayerIndex != data_020887f0) {
         return;
     }
-    s32 imageHorizontal = (mPos.mUnk_04 - 8) >> 12;
-    s32 positionVertical = mPos.mUnk_08 >> 12;
+    s32 imageHorizontal = (mPos.mX - 8) >> 12;
+    s32 positionVertical = mPos.mY >> 12;
     DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[mPlayerIndex + 14], imageHorizontal, positionVertical, 0);
     s32 glyphBase;
     switch (mPlayerIndex) {
@@ -532,18 +532,18 @@ void UnkStruct_020e589c::DrawLiveItem() {
     DrawNumberByDivision(imageHorizontal + 16, positionVertical, mAmount, -1, -1, 0, glyphBase);
 }
 
-void UnkStruct_020e58d4::StartAtPosWithIndex(UnkStruct_020391e8 *startPos, s16 playerIndex) {
-    mPos.mUnk_04 = startPos->mUnk_04;
-    mPos.mUnk_08 = startPos->mUnk_08;
-    s32 clampedHorizontal = mPos.mUnk_04;
+void UnkStruct_020e58d4::StartAtPosWithIndex(PlaneVector *startPos, s16 playerIndex) {
+    mPos.mX = startPos->mX;
+    mPos.mY = startPos->mY;
+    s32 clampedHorizontal = mPos.mX;
     if (clampedHorizontal < 131072) {
         clampedHorizontal = 131072;
     } else if (clampedHorizontal > 917504) {
         clampedHorizontal = 917504;
     }
-    mPos.mUnk_04 = clampedHorizontal;
-    mVelocity.mUnk_04 = 0;
-    mVelocity.mUnk_08 = -1024;
+    mPos.mX = clampedHorizontal;
+    mVelocity.mX = 0;
+    mVelocity.mY = -1024;
     mSwayAngle = 0;
     mSwayAmplitudeFactor = 4096;
     mSwayAmplitude = 196608;
@@ -555,15 +555,15 @@ void UnkStruct_020e58d4::StartAtPosWithIndex(UnkStruct_020391e8 *startPos, s16 p
 void UnkStruct_020e58d4::UpdateLiveItem() {
     mSwayAngle += 512;
     mSwayAmplitude = (s32) (((s64) mSwayAmplitude * mSwayAmplitudeFactor + 0x800) >> 12);
-    mVelocity.mUnk_08 -= 64;
+    mVelocity.mY -= 64;
     ApproachTargetValue(&mSwayAmplitudeFactor, 2048, 16);
     if (func_0204354c(&mTimer, 0, 1)) {
         RemoveFromOwnerList();
         mIsActive = 0;
         return;
     }
-    mPos.mUnk_04 += mVelocity.mUnk_04;
-    mPos.mUnk_08 += mVelocity.mUnk_08;
+    mPos.mX += mVelocity.mX;
+    mPos.mY += mVelocity.mY;
 }
 
 void UnkStruct_020e58d4::DrawLiveItem() {
@@ -571,9 +571,9 @@ void UnkStruct_020e58d4::DrawLiveItem() {
         return;
     }
     s32 swayedHorizontal;
-    u32 positionVertical = mPos.mUnk_08 >> 12;
+    u32 positionVertical = mPos.mY >> 12;
     s32 swayOffset = (s32) ((s64) mSwayAmplitude * data_02080304[(u16) mSwayAngle >> 4 << 1] + 0x800 >> 12);
-    swayedHorizontal = mPos.mUnk_04 + swayOffset >> 12;
+    swayedHorizontal = mPos.mX + swayOffset >> 12;
     DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[mPlayerIndex + 14], swayedHorizontal, positionVertical, 0);
     s32 glyphBase;
     switch (mPlayerIndex) {
@@ -617,35 +617,35 @@ s32 UnkStruct_020e561c::TryContinueVBlankWrite() {
     return 1;
 }
 
-void UnkStruct_020391e8::StartCounterAddToken(s16 playerIndex, s16 amount) {
-    UnkStruct_020391e8 startPos = *this;
+void PlaneVector::StartCounterAddToken(s16 playerIndex, s16 amount) {
+    PlaneVector startPos = *this;
     (OFFSET_PTR(UnkStruct_020bba38, gLiveScene, 0x2424))->func_ov129_020e5910(&startPos, playerIndex, amount);
 }
 
-void UnkStruct_020391e8::StartContactCounterAddToken(s16 playerIndex) {
-    UnkStruct_020391e8 startPos = *this;
+void PlaneVector::StartContactCounterAddToken(s16 playerIndex) {
+    PlaneVector startPos = *this;
     (OFFSET_PTR(UnkStruct_020bba38, gLiveScene, 0x2530))->func_ov129_020e5910(&startPos, playerIndex, 2);
 }
 
-void UnkStruct_020391e8::StartContactCounterRemoveToken(s16 playerIndex) {
-    UnkStruct_020391e8 startPos = *this;
+void PlaneVector::StartContactCounterRemoveToken(s16 playerIndex) {
+    PlaneVector startPos = *this;
     (OFFSET_PTR(UnkStruct_020bba38, gLiveScene, 0x263c))->func_ov129_020e5910(&startPos, playerIndex, 2);
 }
 
-void UnkStruct_020391e8::StartFallOutCounterRemoveToken(s16 playerIndex) {
-    UnkStruct_020391e8 startPos = *this;
+void PlaneVector::StartFallOutCounterRemoveToken(s16 playerIndex) {
+    PlaneVector startPos = *this;
     (OFFSET_PTR(UnkStruct_020bba38, gLiveScene, 0x2748))->StartFirstFreeSlotAtPos(&startPos, playerIndex);
 }
 
 void UnkStruct_020e5954::StartFromRecord(Unk020bbb7cA *request) {
-    UnkStruct_020391e8 startPos = request->mUnk_00;
+    PlaneVector startPos = request->mUnk_00;
     StartAtPosWithAmount(&startPos, request->mUnk_0c, request->mUnk_0e);
 }
 
-void UnkStruct_020bba38::func_ov129_020e5910(UnkStruct_020391e8 *b, s16 c, s16 d) {
+void UnkStruct_020bba38::func_ov129_020e5910(PlaneVector *b, s16 c, s16 d) {
     Unk020bbb7cA v1;
-    v1.mUnk_00.mUnk_04 = b->mUnk_04;
-    v1.mUnk_00.mUnk_08 = b->mUnk_08;
+    v1.mUnk_00.mX = b->mX;
+    v1.mUnk_00.mY = b->mY;
     v1.mUnk_0c = c;
     v1.mUnk_0e = d;
     StartFirstFreeSlot(&v1);

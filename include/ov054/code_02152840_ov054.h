@@ -82,7 +82,7 @@ public:
 
     /* 4a0 */ Unk0216cef8Fn *mCurrentFuncEntry;
     /* 4a4 */ Unk020abcfc mUnk_4a4;
-    /* 510 */ UnkStruct_020391e8 mUnk_510;
+    /* 510 */ PlaneVector mUnk_510;
     /* 51c */ u32 mUnk_51c;
     /* 520 */ u32 mUnk_520;
     /* 524 */ u16 mUnk_524;

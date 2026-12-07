@@ -48,7 +48,7 @@ typedef struct Unk02151ae0 {
 } Unk02151ae0;
 extern const Unk02151ae0 data_ov042_02151ae0;
 
-extern const Unk020a47a0 gColliderParams;
+extern const ColliderParams gColliderParams;
 extern const s16 gSlideVelocityXByFacing[2];
 struct Unk02151a7c {
     s16 mUnk_00[2];
@@ -99,7 +99,7 @@ public:
 class UnkStruct_021526e0;
 typedef BOOL (UnkStruct_021526e0::*Unk021526e0Fn)();
 
-class UnkStruct_020a4820;
+class Collider;
 
 class UnkStruct_021526e0 : public ReactiveObject {
 public:
@@ -130,8 +130,8 @@ public:
     virtual void ReactToPowerThreeContact();
     virtual void func_v47();
     virtual void ReactToGroundPoundDive();
-    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     BOOL TryResolveContactAndSetFacing(ReactiveObject *a);
     BOOL SetCurrentFunc(Unk021526e0Fn a);
@@ -152,7 +152,7 @@ public:
     /* 52c */ UnkStruct_02019948 mTogezoShellNsbmd;
     /* 5bc */ Unk021526e0Fn mCurrentFunc;
     /* 5c4 */ Unk021526e0Fn mPrevFunc;
-    /* 5cc */ Unk020a47a0 mColliderParams;
+    /* 5cc */ ColliderParams mColliderParams;
     /* 5e8 */ s32 mFirstCarrierObjectId;
     /* 5ec */ s32 mSecondCarrierObjectId;
     /* 5f0 */ Unk0216c014 mUnk_5f0;

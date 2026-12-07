@@ -306,8 +306,8 @@ void SubScreenPanel::RefreshSlotPanel(s32 b) {
         return;
     }
     {
-        UnkStruct_02039208 *v7 = &v3->mPos;
-        UnkStruct_02039208 l(*v7);
+        Vector *v7 = &v3->mPos;
+        Vector l(*v7);
 
         v4 = v4 - 1;
         mUnk_38[b] = data_ov000_020c2d70[v4];
@@ -558,37 +558,37 @@ void SubScreenPanel::AdvanceBoxState(s32 b) {
 }
 
 void SubScreenPanel::RefreshBoxScaleFromTable(s32 b) {
-    UnkStruct_020391e8 *p;
+    PlaneVector *p;
 
     if (IsBoxActive(b) == 0) {
-        data_ov000_020cc14c[b].mUnk_04 = data_ov000_020cc164[0].mUnk_04;
-        data_ov000_020cc14c[b].mUnk_08 = (s32) data_ov000_020cc164[0].mUnk_08;
+        data_ov000_020cc14c[b].mX = data_ov000_020cc164[0].mX;
+        data_ov000_020cc14c[b].mY = (s32) data_ov000_020cc164[0].mY;
         return;
     }
     p = &data_ov000_020cc164[data_ov000_020cc0e0[b]];
-    data_ov000_020cc14c[b].mUnk_04 = p->mUnk_04;
-    data_ov000_020cc14c[b].mUnk_08 = (s32) p->mUnk_08;
+    data_ov000_020cc14c[b].mX = p->mX;
+    data_ov000_020cc14c[b].mY = (s32) p->mY;
 }
 
 void SubScreenPanel::ShrinkBoxScaleFromNormal(s32 b) {
     s32 v1;
 
     v1 = 0xccc + data_ov000_020cc0e8[b] * 164;
-    data_ov000_020cc14c[b].mUnk_04 = v1;
-    data_ov000_020cc14c[b].mUnk_08 = v1;
+    data_ov000_020cc14c[b].mX = v1;
+    data_ov000_020cc14c[b].mY = v1;
 }
 
 void SubScreenPanel::GrowBoxScaleToNormal(s32 b) {
     s32 v1;
 
     v1 = 0x1000 - data_ov000_020cc0e8[b] * 164;
-    data_ov000_020cc14c[b].mUnk_04 = v1;
-    data_ov000_020cc14c[b].mUnk_08 = v1;
+    data_ov000_020cc14c[b].mX = v1;
+    data_ov000_020cc14c[b].mY = v1;
 }
 
 void SubScreenPanel::ResetBoxScale(s32 b) {
-    data_ov000_020cc14c[b].mUnk_04 = 0x1000;
-    data_ov000_020cc14c[b].mUnk_08 = 0x1000;
+    data_ov000_020cc14c[b].mX = 0x1000;
+    data_ov000_020cc14c[b].mY = 0x1000;
 }
 
 void SubScreenPanel::AdvanceBoxFall(s32 b) {
@@ -608,16 +608,16 @@ void SubScreenPanel::GrowBoxScaleFromZero(s32 b) {
     s32 v1;
 
     v1 = 0x1333 - data_ov000_020cc0e8[b] * 0x133;
-    data_ov000_020cc14c[b].mUnk_04 = v1;
-    data_ov000_020cc14c[b].mUnk_08 = v1;
+    data_ov000_020cc14c[b].mX = v1;
+    data_ov000_020cc14c[b].mY = v1;
 }
 
 void SubScreenPanel::ShrinkBoxScaleToNormal(s32 b) {
     s32 v1;
 
     v1 = data_ov000_020cc0e8[b] * 163 + 0x1000;
-    data_ov000_020cc14c[b].mUnk_04 = v1;
-    data_ov000_020cc14c[b].mUnk_08 = v1;
+    data_ov000_020cc14c[b].mX = v1;
+    data_ov000_020cc14c[b].mY = v1;
 }
 
 void SubScreenPanel::EnterNextBoxState(s32 b) {
@@ -657,19 +657,19 @@ void SubScreenPanel::EnterBoxFallState(s32 b) {
 }
 
 void SubScreenPanel::func_ov000_020bf530(s32 b) {
-    UnkStruct_02039208 v1(0, 0, 0);
+    Vector v1(0, 0, 0);
     s32 a;
     u32 c;
     v1.x = mUnk_10[b] & func_ov000_020bf530_inline();
     v1.y = mUnk_18[b];
     CreateWithStartValues(mUnk_38[b], mUnk_3c[b], &v1, 0, 0, 0);
     func_02020250(b, 0);
-    data_ov000_020cc14c[b].mUnk_04 = data_ov000_020cc164[0].mUnk_04;
-    c = data_ov000_020cc164[0].mUnk_08;
+    data_ov000_020cc14c[b].mX = data_ov000_020cc164[0].mX;
+    c = data_ov000_020cc164[0].mY;
     c = (s32) c;
     a = c;
-    a = (data_ov000_020cc14c[b].mUnk_08 = a);
-    data_ov000_020cc14c[b].mUnk_08 = a;
+    a = (data_ov000_020cc14c[b].mY = a);
+    data_ov000_020cc14c[b].mY = a;
     ResetBoxState(b);
 }
 
@@ -719,10 +719,10 @@ void func_ov000_020bf150(s32 a) {
     s32 v3;
     const s32 *v4;
     s32 i;
-    UnkStruct_02039208 *p;
+    Vector *p;
     p = &GetObjectBySlot(a)->mPos;
-    UnkStruct_02039208 v5(*p);
-    UnkStruct_02039208 v6(0, 0, 0);
+    Vector v5(*p);
+    Vector v6(0, 0, 0);
     v6.x = v5.x & data_02085aa4;
     v6.y = -0x2000 - gViewTop[a];
     i = a ^ 1;
@@ -1269,9 +1269,9 @@ void SubScreenPanel::AdvanceMarkerPulse() {
 }
 
 UnkStruct_020030d8 data_ov000_020cc14c[2];
-UnkStruct_020391e8 data_ov000_020cc164[4] = {
-    UnkStruct_020391e8(0x1000, 0x1000),
-    UnkStruct_020391e8(0x10cc, 0xefe),
-    UnkStruct_020391e8(0x1199, 0xe66),
-    UnkStruct_020391e8(0x10cc, 0xefe),
+PlaneVector data_ov000_020cc164[4] = {
+    PlaneVector(0x1000, 0x1000),
+    PlaneVector(0x10cc, 0xefe),
+    PlaneVector(0x1199, 0xe66),
+    PlaneVector(0x10cc, 0xefe),
 };

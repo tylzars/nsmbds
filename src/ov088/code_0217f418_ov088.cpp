@@ -35,7 +35,7 @@ void UnkStruct_0217f418::func_ov088_0217f590() {
     mUnk_00.WriteTextureParamsForRange(mUnk_08, 0, 0, 9);
 }
 
-void UnkStruct_0217f418::func_ov088_0217f418(UnkStruct_02039208 *a, u16 b) {
+void UnkStruct_0217f418::func_ov088_0217f418(Vector *a, u16 b) {
     a->SetTranslateScaleRotZAndAttr(&gDrawScale, b);
     u8 *v2 = mUnk_50;
     u8 *v3 = v2 + 7;

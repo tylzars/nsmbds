@@ -30,5 +30,5 @@ extern const Unk0216c014 data_ov042_021519f8;
 extern const Unk0216c014 data_ov042_02151a04;
 extern const s32 gStartVelocityXByKind[4];
 extern const s32 gStartVelocityYByKind[4];
-extern const Unk020a47a0 gBombheiColliderParams;
+extern const ColliderParams gBombheiColliderParams;
 extern const u16 gExplosionTileOffsets[18];

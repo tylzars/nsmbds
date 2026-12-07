@@ -145,14 +145,14 @@ static inline BOOL func_ov129_020e37f8_inline(s32 a) {
     return 0;
 }
 
-static inline void func_ov129_020e2288_inline(UnkStruct_020030d8 *p, const UnkStruct_020391e8 &t) {
-    p->mUnk_04 = t.mUnk_04;
-    p->mUnk_08 = t.mUnk_08;
+static inline void func_ov129_020e2288_inline(UnkStruct_020030d8 *p, const PlaneVector &t) {
+    p->mX = t.mX;
+    p->mY = t.mY;
 }
 
-static inline void func_ov129_020e0f44_inline(UnkStruct_020391e8 *a, const UnkStruct_020391e8 &b) {
-    a->mUnk_04 += b.mUnk_04;
-    a->mUnk_08 += b.mUnk_08;
+static inline void func_ov129_020e0f44_inline(PlaneVector *a, const PlaneVector &b) {
+    a->mX += b.mX;
+    a->mY += b.mY;
 }
 
 UnkStruct_020e0b50::UnkStruct_020e0b50() {}
@@ -326,8 +326,8 @@ BOOL UnkStruct_020e0a30::TryTargetChainTouchByPlayer(s32 playerIndex) {
         return 0;
     }
     if (func_ov129_020e37f8_inline(playerIndex)) {
-        UnkStruct_020391e8 touchPos(data_0208b4c8[playerIndex].mX << 12, data_0208b4c8[playerIndex].mY << 12);
-        UnkStruct_020391e8 headPos = *&mTargetChain->mSegmentPos[0];
+        PlaneVector touchPos(data_0208b4c8[playerIndex].mX << 12, data_0208b4c8[playerIndex].mY << 12);
+        PlaneVector headPos = *&mTargetChain->mSegmentPos[0];
         if (mTargetChain->IsTouchable() && mTargetChain->IsAnySegmentNearPoint(&touchPos)) {
             mIsTargetTouched = 1;
             if (playerIndex == data_020887f0) {
@@ -341,10 +341,10 @@ BOOL UnkStruct_020e0a30::TryTargetChainTouchByPlayer(s32 playerIndex) {
                 func_ov130_021232a8(369);
             }
             if (gMultiMoveKind == 0) {
-                headPos.mUnk_04 -= 163840;
+                headPos.mX -= 163840;
             }
             {
-                UnkStruct_020391e8 tokenPos(headPos.mUnk_04, headPos.mUnk_08);
+                PlaneVector tokenPos(headPos.mX, headPos.mY);
                 OFFSET_PTR(UnkStruct_020bba38, this, 0xd44)->StartFirstFreeSlotAtPos(&tokenPos, playerIndex);
             }
             EnterReveal();
@@ -360,7 +360,7 @@ BOOL UnkStruct_020e0a30::TryTargetChainTouchByPlayer(s32 playerIndex) {
         if (nearIndex != -1) {
             func_ov130_021232bc(9);
             mPlayerMissTimers[playerIndex] = 60;
-            UnkStruct_020391e8 missPos(touchPos.mUnk_04, touchPos.mUnk_08);
+            PlaneVector missPos(touchPos.mX, touchPos.mY);
             OFFSET_PTR(UnkStruct_020bba38, this, 0xe50)->StartFirstFreeSlotAtPos(&missPos, playerIndex);
         }
     }
@@ -535,30 +535,30 @@ void UnkStruct_020e0b50::InitAtAlternatingSide(s32 chainIndex) {
     s32 fractionFromStart = FX_Div(chainIndex << 12, lastIndex << 12);
     s32 fractionFromEnd = FX_Div((lastIndex - chainIndex) << 12, lastIndex << 12);
     s32 rowSpread = (lastIndex - 2) * 8;
-    UnkStruct_020391e8 headPos(0, 0);
-    headPos.mUnk_08 = (s32) (((s64) ((64 - rowSpread) << 12) * fractionFromStart + 0x800) >> 12) +
-                      (s32) (((s64) ((rowSpread + 152) << 12) * fractionFromEnd + 0x800) >> 12);
+    PlaneVector headPos(0, 0);
+    headPos.mY = (s32) (((s64) ((64 - rowSpread) << 12) * fractionFromStart + 0x800) >> 12) +
+                 (s32) (((s64) ((rowSpread + 152) << 12) * fractionFromEnd + 0x800) >> 12);
     if (chainIndex & 1) {
-        headPos.mUnk_04 = 688128;
+        headPos.mX = 688128;
     } else {
-        headPos.mUnk_04 = 229376;
+        headPos.mX = 229376;
     }
     mTargetAngle = -32768;
-    mSegmentPos[0].mUnk_04 = headPos.mUnk_04;
-    mSegmentPos[0].mUnk_08 = headPos.mUnk_08;
+    mSegmentPos[0].mX = headPos.mX;
+    mSegmentPos[0].mY = headPos.mY;
     mSegmentAngle[0] = mTargetAngle - 8192;
     for (s32 i = 1; i < 5; i++) {
         s32 j = i - 1;
-        UnkStruct_020391e8 linkVector(0, (16 + i * 2) << 12);
+        PlaneVector linkVector(0, (16 + i * 2) << 12);
         linkVector.Rotate((s16) (mSegmentAngle[j] + 8192));
         mSegmentAngle[i] = mSegmentAngle[j] + 8192;
-        func_ov129_020e2288_inline(&mSegmentPos[i], mSegmentPos[j].ComputeSum(&linkVector.mUnk_04));
+        func_ov129_020e2288_inline(&mSegmentPos[i], mSegmentPos[j].ComputeSum(&linkVector.mX));
     }
     RefreshSegmentsFromAnchor();
-    UnkStruct_020391e8 headOffset(0, -65536);
+    PlaneVector headOffset(0, -65536);
     mSegmentAngle[0] = mTargetAngle - 8192;
     headOffset.Rotate(mSegmentAngle[0]);
-    func_ov129_020e2288_inline(&mSegmentPos[0], mSegmentPos[1].ComputeSum(&headOffset.mUnk_04));
+    func_ov129_020e2288_inline(&mSegmentPos[0], mSegmentPos[1].ComputeSum(&headOffset.mX));
     mHandlerFunc = data_ov129_02119dac_inline();
     mMoveHandlerFunc = mHandlerFunc;
 }
@@ -574,25 +574,25 @@ void UnkStruct_020e0b50::InitRowWithRandomTargetAngle(s32 chainIndex) {
     s32 fractionFromStart = FX_Div(chainIndex << 12, lastIndex << 12);
     s32 fractionFromEnd = FX_Div((lastIndex - chainIndex) << 12, lastIndex << 12);
     s32 rowSpread = (lastIndex - 2) * 8;
-    UnkStruct_020391e8 headPos(0, 0);
-    headPos.mUnk_08 = (s32) (((s64) ((40 - rowSpread) << 12) * fractionFromStart + 0x800) >> 12) +
-                      (s32) (((s64) ((rowSpread + 152) << 12) * fractionFromEnd + 0x800) >> 12);
+    PlaneVector headPos(0, 0);
+    headPos.mY = (s32) (((s64) ((40 - rowSpread) << 12) * fractionFromStart + 0x800) >> 12) +
+                 (s32) (((s64) ((rowSpread + 152) << 12) * fractionFromEnd + 0x800) >> 12);
     if (AdvanceRandomAndSetCaller() & 0x8000000) {
         mTargetAngle = -16384;
-        headPos.mUnk_04 = 524288;
-        headPos.mUnk_04 += AdvanceRandomAndSetCallerShifted() << 7;
+        headPos.mX = 524288;
+        headPos.mX += AdvanceRandomAndSetCallerShifted() << 7;
     } else {
         mTargetAngle = 16384;
-        headPos.mUnk_04 = 524288;
-        headPos.mUnk_04 -= AdvanceRandomAndSetCallerShifted() << 7;
+        headPos.mX = 524288;
+        headPos.mX -= AdvanceRandomAndSetCallerShifted() << 7;
     }
     for (s32 i = 0; i < 5; i++) {
-        mSegmentPos[i].mUnk_04 = headPos.mUnk_04;
-        mSegmentPos[i].mUnk_08 = headPos.mUnk_08;
+        mSegmentPos[i].mX = headPos.mX;
+        mSegmentPos[i].mY = headPos.mY;
         if (mTargetAngle < 0) {
-            mSegmentPos[i].mUnk_04 += i * 131072;
+            mSegmentPos[i].mX += i * 131072;
         } else {
-            mSegmentPos[i].mUnk_04 -= i * 131072;
+            mSegmentPos[i].mX -= i * 131072;
         }
         mSegmentAngle[i] = mTargetAngle;
     }
@@ -604,13 +604,13 @@ void UnkStruct_020e0b50::InitRowWithRandomTargetAngle(s32 chainIndex) {
 }
 
 void UnkStruct_020e0b50::func_ov129_020e2cc8() {
-    if (mTargetAngle < 0 && mSegmentPos[0].mUnk_04 < -393216) {
+    if (mTargetAngle < 0 && mSegmentPos[0].mX < -393216) {
         for (s32 i = 0; i < 5; i++) {
-            mSegmentPos[i].mUnk_04 += 1507328;
+            mSegmentPos[i].mX += 1507328;
         }
-    } else if (mTargetAngle > 0 && mSegmentPos[0].mUnk_04 > 1441792) {
+    } else if (mTargetAngle > 0 && mSegmentPos[0].mX > 1441792) {
         for (s32 i = 0; i < 5; i++) {
-            mSegmentPos[i].mUnk_04 -= 1507328;
+            mSegmentPos[i].mX -= 1507328;
         }
     }
 }
@@ -619,8 +619,8 @@ void UnkStruct_020e0b50::InitRandomPositions(s32 chainIndex) {
     mSpeed = 2560;
     mTargetSpeed = 2560;
     for (s32 i = 0; i < 5; i++) {
-        mSegmentPos[i].mUnk_04 = AdvanceRandomAndSetCallerShifted() << 8;
-        mSegmentPos[i].mUnk_08 = AdvanceRandomAndSetCallerShifted() * 192;
+        mSegmentPos[i].mX = AdvanceRandomAndSetCallerShifted() << 8;
+        mSegmentPos[i].mY = AdvanceRandomAndSetCallerShifted() * 192;
         mSegmentAngle[i] = AdvanceRandomAndSetCaller() >> 16;
     }
     mTargetAngle = (mSegmentAngle[0] + mSegmentAngle[1]) >> 1;
@@ -636,17 +636,16 @@ void UnkStruct_020e0b50::InitRandomPositions(s32 chainIndex) {
 void UnkStruct_020e0b50::AdvanceTargetAngleToRandomPoint() {
     u8 edgeBits = ClampAnchorPosAndGetEdges();
     if (edgeBits != 0) {
-        s32 targetHorizontal = mSegmentPos[1].mUnk_04;
-        s32 targetVertical = mSegmentPos[1].mUnk_08;
+        s32 targetHorizontal = mSegmentPos[1].mX;
+        s32 targetVertical = mSegmentPos[1].mY;
         if (edgeBits | 3) {
             targetHorizontal = 524288;
         }
         if (edgeBits | 12) {
             targetVertical = 393216;
         }
-        s16 angleDelta =
-            func_02043b6c(targetHorizontal - mSegmentPos[1].mUnk_04, -(targetVertical - mSegmentPos[1].mUnk_08)) -
-            mSegmentAngle[0];
+        s16 angleDelta = func_02043b6c(targetHorizontal - mSegmentPos[1].mX, -(targetVertical - mSegmentPos[1].mY)) -
+                         mSegmentAngle[0];
         if (angleDelta > 8192) {
             angleDelta = 8192;
         } else if (angleDelta < -8192) {
@@ -660,7 +659,7 @@ void UnkStruct_020e0b50::AdvanceTargetAngleToRandomPoint() {
             s32 randomHorizontal = AdvanceRandomAndSetCallerShifted() << 8;
             s32 randomVertical = AdvanceRandomAndSetCallerShifted() * 192;
             s16 randomAngleDelta =
-                func_02043b6c(randomHorizontal - mSegmentPos[1].mUnk_04, -(randomVertical - mSegmentPos[1].mUnk_08)) -
+                func_02043b6c(randomHorizontal - mSegmentPos[1].mX, -(randomVertical - mSegmentPos[1].mY)) -
                 mSegmentAngle[0];
             if (randomAngleDelta > 8192) {
                 randomAngleDelta = 8192;
@@ -695,18 +694,18 @@ void UnkStruct_020e0b50::InitInThreeColumnGrid(s32 chainIndex) {
         startHorizontal = 1048576;
         endHorizontal = 40960;
     }
-    UnkStruct_020391e8 startPos(0, 0);
-    startPos.mUnk_04 = (s32) (((s64) startHorizontal * columnFractionFromStart + 0x800) >> 12) +
-                       (s32) (((s64) endHorizontal * columnFractionFromEnd + 0x800) >> 12);
-    startPos.mUnk_08 = (s32) ((((s64) rowFractionFromStart << 16) + 0x800) >> 12) +
-                       (s32) (((s64) rowFractionFromEnd * 720896 + 0x800) >> 12);
+    PlaneVector startPos(0, 0);
+    startPos.mX = (s32) (((s64) startHorizontal * columnFractionFromStart + 0x800) >> 12) +
+                  (s32) (((s64) endHorizontal * columnFractionFromEnd + 0x800) >> 12);
+    startPos.mY = (s32) ((((s64) rowFractionFromStart << 16) + 0x800) >> 12) +
+                  (s32) (((s64) rowFractionFromEnd * 720896 + 0x800) >> 12);
     for (s32 i = 0; i < 5; i++) {
-        mSegmentPos[i].mUnk_04 = startPos.mUnk_04;
-        mSegmentPos[i].mUnk_08 = startPos.mUnk_08;
+        mSegmentPos[i].mX = startPos.mX;
+        mSegmentPos[i].mY = startPos.mY;
         if (mTargetAngle < 0) {
-            mSegmentPos[i].mUnk_04 += i * 131072;
+            mSegmentPos[i].mX += i * 131072;
         } else {
-            mSegmentPos[i].mUnk_04 -= i * 131072;
+            mSegmentPos[i].mX -= i * 131072;
         }
         mSegmentAngle[i] = mTargetAngle;
     }
@@ -718,13 +717,13 @@ void UnkStruct_020e0b50::InitInThreeColumnGrid(s32 chainIndex) {
 }
 
 void UnkStruct_020e0b50::WrapRowAtEdges() {
-    if (mTargetAngle < 0 && mSegmentPos[0].mUnk_04 < -393216) {
+    if (mTargetAngle < 0 && mSegmentPos[0].mX < -393216) {
         for (s32 i = 0; i < 5; i++) {
-            mSegmentPos[i].mUnk_04 += 1507328;
+            mSegmentPos[i].mX += 1507328;
         }
-    } else if (mTargetAngle > 0 && mSegmentPos[0].mUnk_04 > 1441792) {
+    } else if (mTargetAngle > 0 && mSegmentPos[0].mX > 1441792) {
         for (s32 i = 0; i < 5; i++) {
-            mSegmentPos[i].mUnk_04 -= 1507328;
+            mSegmentPos[i].mX -= 1507328;
         }
     }
 }
@@ -732,10 +731,10 @@ void UnkStruct_020e0b50::WrapRowAtEdges() {
 void UnkStruct_020e0b50::RefreshSegmentsFromAnchor() {
     for (s32 i = 2; i < 5; i++) {
         s32 j = i - 1;
-        UnkStruct_020391e8 linkVector = ComputePairDifference(&mSegmentPos[i], &mSegmentPos[j].mUnk_04);
+        PlaneVector linkVector = ComputePairDifference(&mSegmentPos[i], &mSegmentPos[j].mX);
         if (linkVector.TryNormalize()) {
             linkVector.MultiplyInPlace((16 + i * 2) << 12);
-            s16 linkAngle = -func_02043b6c(linkVector.mUnk_04, linkVector.mUnk_08);
+            s16 linkAngle = -func_02043b6c(linkVector.mX, linkVector.mY);
             s16 previousAngle = mSegmentAngle[j];
             s16 bendOverflow = 0;
             s16 angleDifference = previousAngle - linkAngle;
@@ -749,22 +748,21 @@ void UnkStruct_020e0b50::RefreshSegmentsFromAnchor() {
             mSegmentAngle[i] = linkAngle;
             linkVector.Rotate(bendOverflow - (linkAngle - mSegmentAngle[i]));
         }
-        func_ov129_020e2288_inline(&mSegmentPos[i], (&mSegmentPos[0] + j)->ComputeSum(&linkVector.mUnk_04));
+        func_ov129_020e2288_inline(&mSegmentPos[i], (&mSegmentPos[0] + j)->ComputeSum(&linkVector.mX));
     }
-    UnkStruct_020391e8 headOffset(0, -65536);
+    PlaneVector headOffset(0, -65536);
     mSegmentAngle[0] = mSegmentAngle[1] + (((mSegmentAngle[1] - mSegmentAngle[2]) << 14) >> 16);
     headOffset.Rotate(mSegmentAngle[0]);
-    func_ov129_020e2288_inline(&mSegmentPos[0],
-                               ((UnkStruct_020391e8 *) &mSegmentPos[0] + 1)->ComputeSum(&headOffset.mUnk_04));
+    func_ov129_020e2288_inline(&mSegmentPos[0], ((PlaneVector *) &mSegmentPos[0] + 1)->ComputeSum(&headOffset.mX));
 }
 
 void UnkStruct_020e0b50::RefreshSegmentsFromTail() {
     for (s32 i = 4; i >= 1; i--) {
         s32 j = i - 1;
-        UnkStruct_020391e8 linkVector = ComputePairDifference(&mSegmentPos[i], &mSegmentPos[j].mUnk_04);
+        PlaneVector linkVector = ComputePairDifference(&mSegmentPos[i], &mSegmentPos[j].mX);
         if (linkVector.TryNormalize()) {
             linkVector.MultiplyInPlace(mSegmentLength[i] + i * 8192);
-            s16 linkAngle = -func_02043b6c(linkVector.mUnk_04, linkVector.mUnk_08);
+            s16 linkAngle = -func_02043b6c(linkVector.mX, linkVector.mY);
             s16 previousAngle = mSegmentAngle[j];
             s16 bendOverflow = 0;
             s16 angleDifference = previousAngle - linkAngle;
@@ -777,12 +775,11 @@ void UnkStruct_020e0b50::RefreshSegmentsFromTail() {
             }
             linkVector.Rotate(bendOverflow - (linkAngle - mSegmentAngle[i]));
         }
-        func_ov129_020e2288_inline(&mSegmentPos[j], ComputePairDifference(&mSegmentPos[i], &linkVector.mUnk_04));
+        func_ov129_020e2288_inline(&mSegmentPos[j], ComputePairDifference(&mSegmentPos[i], &linkVector.mX));
     }
-    UnkStruct_020391e8 headOffset(0, -65536);
+    PlaneVector headOffset(0, -65536);
     headOffset.Rotate(mSegmentAngle[0]);
-    func_ov129_020e2288_inline(&mSegmentPos[0],
-                               ((UnkStruct_020391e8 *) &mSegmentPos[0] + 1)->ComputeSum(&headOffset.mUnk_04));
+    func_ov129_020e2288_inline(&mSegmentPos[0], ((PlaneVector *) &mSegmentPos[0] + 1)->ComputeSum(&headOffset.mX));
 }
 
 void UnkStruct_020e0b50::UpdateSegmentAngles() {
@@ -793,10 +790,10 @@ void UnkStruct_020e0b50::UpdateSegmentAngles() {
     func_02043604(&mSegmentAngle[1], mTargetAngle, 8, 256);
     for (s32 i = 2; i < 5; i++) {
         s32 j = i - 1;
-        UnkStruct_020391e8 linkVector = ComputePairDifference((&mSegmentPos[i]), &mSegmentPos[j].mUnk_04);
+        PlaneVector linkVector = ComputePairDifference((&mSegmentPos[i]), &mSegmentPos[j].mX);
         if (((&linkVector))->TryNormalize()) {
             ((&linkVector))->MultiplyInPlace(mSegmentLength[i] + i * 8192);
-            s16 linkAngle = -func_02043b6c(linkVector.mUnk_04, linkVector.mUnk_08);
+            s16 linkAngle = -func_02043b6c(linkVector.mX, linkVector.mY);
             s16 previousAngle = mSegmentAngle[j];
             s16 bendOverflow = 0;
             s16 angleDifference = previousAngle - linkAngle;
@@ -812,15 +809,14 @@ void UnkStruct_020e0b50::UpdateSegmentAngles() {
             settledAngle = (s16) settledAngle;
             linkVector.Rotate(bendOverflow - (linkAngle - settledAngle));
         }
-        func_ov129_020e2288_inline(&mSegmentPos[i], ((&mSegmentPos[j]))->ComputeSum(&linkVector.mUnk_04));
+        func_ov129_020e2288_inline(&mSegmentPos[i], ((&mSegmentPos[j]))->ComputeSum(&linkVector.mX));
     }
 
     s16 targetDifference = mTargetAngle - mSegmentAngle[1];
-    UnkStruct_020391e8 headOffset(0, -65536);
+    PlaneVector headOffset(0, -65536);
     func_02043604(&mSegmentAngle[0], (s16) (mSegmentAngle[1] + targetDifference), 8, 256);
     headOffset.Rotate(mSegmentAngle[0]);
-    func_ov129_020e2288_inline(&mSegmentPos[0],
-                               ((UnkStruct_020391e8 *) (&mSegmentPos[0]) + 1)->ComputeSum(&headOffset.mUnk_04));
+    func_ov129_020e2288_inline(&mSegmentPos[0], ((PlaneVector *) (&mSegmentPos[0]) + 1)->ComputeSum(&headOffset.mX));
 }
 
 u16 data_ov129_02121edc;
@@ -835,19 +831,19 @@ void *gMultiSegmentImages[11] = {data_ov127_020b3e0c,         data_ov127_020b3e1
 
 u8 UnkStruct_020e0b50::ClampAnchorPosAndGetEdges() {
     u8 edgeBits = 0;
-    if (mSegmentPos[1].mUnk_04 >= 950272) {
+    if (mSegmentPos[1].mX >= 950272) {
         edgeBits |= 1;
-        mSegmentPos[1].mUnk_04 = 950272;
-    } else if (mSegmentPos[1].mUnk_04 <= 98304) {
+        mSegmentPos[1].mX = 950272;
+    } else if (mSegmentPos[1].mX <= 98304) {
         edgeBits |= 2;
-        mSegmentPos[1].mUnk_04 = 98304;
+        mSegmentPos[1].mX = 98304;
     }
-    if (mSegmentPos[1].mUnk_08 >= 688128) {
+    if (mSegmentPos[1].mY >= 688128) {
         edgeBits |= 8;
-        mSegmentPos[1].mUnk_08 = 688128;
-    } else if (mSegmentPos[1].mUnk_08 <= 98304) {
+        mSegmentPos[1].mY = 688128;
+    } else if (mSegmentPos[1].mY <= 98304) {
         edgeBits |= 4;
-        mSegmentPos[1].mUnk_08 = 98304;
+        mSegmentPos[1].mY = 98304;
     }
     return edgeBits;
 }
@@ -1006,7 +1002,7 @@ BOOL UnkStruct_020e0b50::IsTouchable() {
 
 BOOL UnkStruct_020e0b50::IsAnySegmentNearPoint(UnkStruct_020030d8 *point) {
     for (s32 i = 0; i < 5; i++) {
-        if (mSegmentPos[i].ComputeDistanceTo(&point->mUnk_04) < 81920) {
+        if (mSegmentPos[i].ComputeDistanceTo(&point->mX) < 81920) {
             return TRUE;
         }
     }
@@ -1020,10 +1016,10 @@ void UnkStruct_020e0b50::UpdateSpeedAndHandlerFunc() {
             speedPerCall >>= 2;
         }
         ApproachTargetValue(&mSpeed, mTargetSpeed, speedPerCall);
-        UnkStruct_020391e8 pushVector(0, -mSpeed);
+        PlaneVector pushVector(0, -mSpeed);
         pushVector.Rotate(mSegmentAngle[1]);
-        mSegmentPos[1].mUnk_04 += pushVector.mUnk_04;
-        mSegmentPos[1].mUnk_08 += pushVector.mUnk_08;
+        mSegmentPos[1].mX += pushVector.mX;
+        mSegmentPos[1].mY += pushVector.mY;
         if (mIsReacting != 0) {
             mReactionTimer--;
             if (mReactionTimer == 0) {
@@ -1092,13 +1088,13 @@ void UnkStruct_020e0b50::AdvanceHeadAngleAndBlink() {
             mHeadImageIndex = 0;
         }
     } else {
-        UnkStruct_020391e8 headOffset(0, -65536);
+        PlaneVector headOffset(0, -65536);
         func_020433f8(mSegmentAngle, mTargetAngle - 4096, 1024);
         headOffset.Rotate(mSegmentAngle[0]);
         {
-            UnkStruct_020391e8 headPos = mSegmentPos[1].ComputeSum(&headOffset.mUnk_04);
-            mSegmentPos[0].mUnk_04 = headPos.mUnk_04;
-            mSegmentPos[0].mUnk_08 = headPos.mUnk_08;
+            PlaneVector headPos = mSegmentPos[1].ComputeSum(&headOffset.mX);
+            mSegmentPos[0].mX = headPos.mX;
+            mSegmentPos[0].mY = headPos.mY;
         }
         if ((mTimer & 16) == 0 || mTimer < 56) {
             mHeadImageIndex = 1;
@@ -1154,8 +1150,8 @@ void UnkStruct_020e0b50::DrawSegments() {
     s32 puffImageIndex;
     for (s32 i = 0; i < 5; i++) {
         s16 segmentAngle = mSegmentAngle[i];
-        UnkStruct_020391e8 segmentPos(mSegmentPos[i]);
-        UnkStruct_020391e8 waveOffset(0, 4096);
+        PlaneVector segmentPos(mSegmentPos[i]);
+        PlaneVector waveOffset(0, 4096);
         s16 waveAngle = mWaveAngle - i * 6144;
         waveOffset.Rotate(segmentAngle);
         if (mIsStiff == 0) {
@@ -1171,35 +1167,35 @@ void UnkStruct_020e0b50::DrawSegments() {
         func_ov129_020e0f44_inline(&segmentPos,
                                    waveOffset.ComputeMultiplied(data_02080304[((u16) (waveAngle << 1) >> 4) * 2]));
         s32 drawArg = ComputeSegmentDrawArg(i);
-        s32 screenVertical = segmentPos.mUnk_08 >> 12;
-        s32 screenHorizontal = segmentPos.mUnk_04 >> 12;
+        s32 screenVertical = segmentPos.mY >> 12;
+        s32 screenHorizontal = segmentPos.mX >> 12;
         s32 imageIndex = GetSegmentImageIndex(i);
         AddOamEntryWithScaleAndAngle(1, gMultiSegmentImages[imageIndex], screenHorizontal, screenVertical, drawArg, -1,
                                      4096, (u16) segmentAngle);
         if (i == 0) {
             if (mIsStiff != 0 && mUnk_5c > 0) {
                 puffImageIndex = (12288 - mUnk_5c) >> 12;
-                UnkStruct_020391e8 puffPos(8192, -98304);
+                PlaneVector puffPos(8192, -98304);
                 puffPos.Rotate(segmentAngle);
-                puffPos.mUnk_04 += segmentPos.mUnk_04;
-                puffPos.mUnk_08 += segmentPos.mUnk_08;
+                puffPos.mX += segmentPos.mX;
+                puffPos.mY += segmentPos.mY;
                 s32 puffScale =
                     puffImageIndex != 0 ? 4096 : FX_Inv((data_02080304[((u16) waveAngle >> 4) * 2] >> 2) + 3072);
-                AddOamEntryWithScaleAndAngle(1, data_ov127_020b3f14[puffImageIndex], puffPos.mUnk_04 >> 12,
-                                             puffPos.mUnk_08 >> 12, -1, -1, puffScale, (u16) segmentAngle);
+                AddOamEntryWithScaleAndAngle(1, data_ov127_020b3f14[puffImageIndex], puffPos.mX >> 12, puffPos.mY >> 12,
+                                             -1, -1, puffScale, (u16) segmentAngle);
             } else if (mHandlerFunc == data_ov129_02119d7c_inline()) {
                 if (mReactionStartTimer > 26 && mReactionStartTimer < 48) {
-                    UnkStruct_020391e8 puffPos(0, -81920);
+                    PlaneVector puffPos(0, -81920);
                     s32 cloudImageIndex = 0;
                     if (mReactionStartTimer < 38) {
-                        puffPos.mUnk_08 -= (48 - mReactionStartTimer) * 1536;
+                        puffPos.mY -= (48 - mReactionStartTimer) * 1536;
                         cloudImageIndex = 1;
                     }
                     puffPos.Rotate(segmentAngle);
-                    puffPos.mUnk_04 += segmentPos.mUnk_04;
-                    puffPos.mUnk_08 += segmentPos.mUnk_08;
-                    AddOamEntryWithScaleAndAngle(1, data_ov127_020b3ee4[cloudImageIndex], puffPos.mUnk_04 >> 12,
-                                                 puffPos.mUnk_08 >> 12, -1, -1, 4096, (u16) (segmentAngle & 0xf800));
+                    puffPos.mX += segmentPos.mX;
+                    puffPos.mY += segmentPos.mY;
+                    AddOamEntryWithScaleAndAngle(1, data_ov127_020b3ee4[cloudImageIndex], puffPos.mX >> 12,
+                                                 puffPos.mY >> 12, -1, -1, 4096, (u16) (segmentAngle & 0xf800));
                 }
             }
         }
@@ -1207,21 +1203,21 @@ void UnkStruct_020e0b50::DrawSegments() {
 }
 
 void UnkStruct_020e0b50::DrawSegmentsInRow() {
-    UnkStruct_020391e8 rowPositions[5];
-    rowPositions[4].mUnk_04 = 737280;
-    rowPositions[4].mUnk_08 = 425984;
+    PlaneVector rowPositions[5];
+    rowPositions[4].mX = 737280;
+    rowPositions[4].mY = 425984;
     for (s32 j = 3; j >= 1; j--) {
-        rowPositions[j].mUnk_04 = rowPositions[j + 1].mUnk_04;
-        rowPositions[j].mUnk_08 = rowPositions[j + 1].mUnk_08;
-        rowPositions[j].mUnk_04 -= mSegmentLength[j] + ((j + 1) << 13);
+        rowPositions[j].mX = rowPositions[j + 1].mX;
+        rowPositions[j].mY = rowPositions[j + 1].mY;
+        rowPositions[j].mX -= mSegmentLength[j] + ((j + 1) << 13);
     }
-    rowPositions[0].mUnk_04 = rowPositions[1].mUnk_04;
-    rowPositions[0].mUnk_08 = rowPositions[1].mUnk_08;
-    rowPositions[0].mUnk_04 -= mSegmentLength[0] + 8192;
+    rowPositions[0].mX = rowPositions[1].mX;
+    rowPositions[0].mY = rowPositions[1].mY;
+    rowPositions[0].mX -= mSegmentLength[0] + 8192;
     for (s32 i = 0; i < 5; i++) {
         s16 segmentAngle = -16384;
-        UnkStruct_020391e8 segmentPos(rowPositions[i].mUnk_04, rowPositions[i].mUnk_08);
-        UnkStruct_020391e8 waveOffset(0, 4096);
+        PlaneVector segmentPos(rowPositions[i].mX, rowPositions[i].mY);
+        PlaneVector waveOffset(0, 4096);
         s16 waveAngle = mWaveAngle - i * 6144;
         waveOffset.Rotate(segmentAngle);
         if (mIsStiff == 0) {
@@ -1234,29 +1230,29 @@ void UnkStruct_020e0b50::DrawSegmentsInRow() {
         func_ov129_020e0f44_inline(&segmentPos,
                                    waveOffset.ComputeMultiplied(data_02080304[((u16) (waveAngle << 1) >> 4) * 2]));
         s32 drawArg = ComputeSegmentDrawArg(i);
-        s32 screenVertical = segmentPos.mUnk_08 >> 12;
-        s32 screenHorizontal = segmentPos.mUnk_04 >> 12;
+        s32 screenVertical = segmentPos.mY >> 12;
+        s32 screenHorizontal = segmentPos.mX >> 12;
         s32 imageIndex = GetSegmentImageIndex(i);
         AddOamEntryWithScaleAndAngle(0, gMultiSegmentImages[imageIndex], screenHorizontal, screenVertical, drawArg, -1,
                                      4096, (u16) segmentAngle);
         if (i == 0 && mIsStiff != 0 && IsTouchable()) {
-            UnkStruct_020391e8 puffPos(8192, -98304);
+            PlaneVector puffPos(8192, -98304);
             puffPos.Rotate(segmentAngle);
-            puffPos.mUnk_04 += segmentPos.mUnk_04;
-            puffPos.mUnk_08 += segmentPos.mUnk_08;
+            puffPos.mX += segmentPos.mX;
+            puffPos.mY += segmentPos.mY;
             s32 puffScale = FX_Inv((data_02080304[((u16) waveAngle >> 4) * 2] >> 2) + 3072);
-            AddOamEntryWithScaleAndAngle(0, data_ov127_020b3f14[0], puffPos.mUnk_04 >> 12, puffPos.mUnk_08 >> 12, -1,
-                                         -1, puffScale, (u16) segmentAngle);
+            AddOamEntryWithScaleAndAngle(0, data_ov127_020b3f14[0], puffPos.mX >> 12, puffPos.mY >> 12, -1, -1,
+                                         puffScale, (u16) segmentAngle);
         }
     }
 }
 
-void CounterAddToken::StartAtPosWithIndex(UnkStruct_020391e8 *startPos, s16 playerIndex) {
-    mPos.mUnk_04 = startPos->mUnk_04;
-    mPos.mUnk_08 = startPos->mUnk_08;
-    mTargetPos.mUnk_04 = mPos.mUnk_04;
-    mTargetPos.mUnk_08 = mPos.mUnk_08;
-    mTargetPos.mUnk_08 -= 65536;
+void CounterAddToken::StartAtPosWithIndex(PlaneVector *startPos, s16 playerIndex) {
+    mPos.mX = startPos->mX;
+    mPos.mY = startPos->mY;
+    mTargetPos.mX = mPos.mX;
+    mTargetPos.mY = mPos.mY;
+    mTargetPos.mY -= 65536;
     mPlayerIndex = playerIndex;
     mIsActive = 1;
     mTimer = 64;
@@ -1273,8 +1269,8 @@ void CounterAddToken::UpdateLiveItem() {
 }
 
 void CounterAddToken::DrawLiveItem() {
-    s32 screenHorizontal = mPos.mUnk_04 >> 12;
-    s32 screenVertical = mPos.mUnk_08 >> 12;
+    s32 screenHorizontal = mPos.mX >> 12;
+    s32 screenVertical = mPos.mY >> 12;
     DrawEntryByIndex(mPlayerIndex, screenHorizontal, screenVertical, -1, -1);
     s32 iconVertical = screenVertical + 16;
     DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[mPlayerIndex + 8], screenHorizontal - 8, iconVertical, 0);
@@ -1300,15 +1296,15 @@ void CounterAddToken::DrawLiveItem() {
     if (mPlayerIndex == data_020887f0) {
         return;
     }
-    DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[30], mTargetPos.mUnk_04 >> 12, (mTargetPos.mUnk_08 - 32768) >> 12, 0);
+    DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[30], mTargetPos.mX >> 12, (mTargetPos.mY - 32768) >> 12, 0);
 }
 
-void CounterRemoveToken::StartAtPosWithIndex(UnkStruct_020391e8 *startPos, s16 playerIndex) {
-    mPos.mUnk_04 = startPos->mUnk_04;
-    mPos.mUnk_08 = startPos->mUnk_08;
-    mTargetPos.mUnk_04 = mPos.mUnk_04;
-    mTargetPos.mUnk_08 = mPos.mUnk_08;
-    mTargetPos.mUnk_08 += 65536;
+void CounterRemoveToken::StartAtPosWithIndex(PlaneVector *startPos, s16 playerIndex) {
+    mPos.mX = startPos->mX;
+    mPos.mY = startPos->mY;
+    mTargetPos.mX = mPos.mX;
+    mTargetPos.mY = mPos.mY;
+    mTargetPos.mY += 65536;
     mPlayerIndex = playerIndex;
     mIsActive = 1;
     mTimer = 64;
@@ -1324,8 +1320,8 @@ void CounterRemoveToken::UpdateLiveItem() {
 }
 
 void CounterRemoveToken::DrawLiveItem() {
-    s32 screenHorizontal = mPos.mUnk_04 >> 12;
-    s32 screenVertical = mPos.mUnk_08 >> 12;
+    s32 screenHorizontal = mPos.mX >> 12;
+    s32 screenVertical = mPos.mY >> 12;
     DrawEntryByIndex(mPlayerIndex, screenHorizontal, screenVertical, -1, -1);
     screenVertical = (s32) (screenVertical + 16);
     DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[mPlayerIndex + 14], screenHorizontal - 8, screenVertical, 0);
@@ -1356,7 +1352,7 @@ void CounterRemoveToken::DrawLiveItem() {
     if (mPlayerIndex == data_020887f0) {
         return;
     }
-    DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[30], mTargetPos.mUnk_04 >> 12, mTargetPos.mUnk_08 - 163840 >> 12, 0);
+    DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[30], mTargetPos.mX >> 12, mTargetPos.mY - 163840 >> 12, 0);
 }
 
 CounterRemoveToken::~CounterRemoveToken() {}

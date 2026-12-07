@@ -26,7 +26,7 @@
 #include "autoload_3/data_02085b10.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk0204c9a4W data_ov088_02181f00 = {{func_ov088_0217e4c8, 0xe6, 0xc1}, func_ov088_0217dcb8};
 Unk0201bc50A data_ov088_02181f0c[2] = {{-0x10000, 0, 0, 0x10000, 0, 0, 0}, {0x10000, 0, 0, 0, -0x10000, 0, 0}};
@@ -47,7 +47,7 @@ s32 UnkStruct_02181f44::TryInitOnCreate() {
     if (mUnk_564 == 0) {
         mUnk_564 = 0x3000;
     }
-    mRotation.mUnk_08 = mUnk_564;
+    mRotation.mAngleZ = mUnk_564;
     mUnk_55c = v1.mUnk_0c << 6;
     if (mUnk_55c != 0) {
         mUnk_55c = 0x40;
@@ -56,15 +56,15 @@ s32 UnkStruct_02181f44::TryInitOnCreate() {
     SetState(3);
     mUnk_4d4[0].SetupWithFlipBits(0);
     mUnk_4d4[1].SetupWithFlipBits(1);
-    UnkStruct_02039208 v2(v1.mUnk_1c << 12, 0x1000, 0x1000);
+    Vector v2(v1.mUnk_1c << 12, 0x1000, 0x1000);
     if (v2.x == 0) {
         v2.x = 0x1000;
     }
     for (s32 i = 0; i < 2; i++) {
         if (i != 0) {
-            data_ov088_02181f0c[i].mAngle = -mRotation.mUnk_08;
+            data_ov088_02181f0c[i].mAngle = -mRotation.mAngleZ;
         } else {
-            data_ov088_02181f0c[i].mAngle = mRotation.mUnk_08;
+            data_ov088_02181f0c[i].mAngle = mRotation.mAngleZ;
         }
         mUnk_3f4[i].SetupFromRecord(this, &data_ov088_02181f0c[i], &v2);
         mUnk_3f4[i].mUnk_50 = 1;
@@ -93,18 +93,18 @@ s32 UnkStruct_02181f44::Release() {
 void UnkStruct_02181f44::NotifyEndRequested() {}
 
 s32 UnkStruct_02181f44::DrawObject() {
-    UnkStruct_02039208 v1 = mPos;
-    UnkStruct_020391f8 v2 = mRotation;
+    Vector v1 = mPos;
+    Rotation v2 = mRotation;
     func_ov000_020a04c0(&v1, &v2, 1);
-    UnkStruct_02039208 v3;
-    UnkStruct_02039208 v4(0, 0, 0);
+    Vector v3;
+    Vector v4(0, 0, 0);
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     for (s32 i = 0; i < 2; i++) {
         v3 = v1;
         v3.x = v3.x + mUnk_550[i];
         reg_G3_MTX_PUSH = 0;
-        mUnk_4d4[i].DrawQuadsOfLength(&v3, &v4, mUnk_558, v2.mUnk_08);
+        mUnk_4d4[i].DrawQuadsOfLength(&v3, &v4, mUnk_558, v2.mAngleZ);
         reg_G3_MTX_POP = 1;
     }
     return TRUE;
@@ -133,8 +133,8 @@ void UnkStruct_02181f44::func_ov088_0217e0c0() {
 void UnkStruct_02181f44::func_ov088_0217e0bc() {}
 
 void UnkStruct_02181f44::func_ov088_0217e07c() {
-    mRotation.mUnk_08 = mRotation.mUnk_08 + mUnk_55c;
-    if (mRotation.mUnk_08 >= mUnk_564) {
+    mRotation.mAngleZ = mRotation.mAngleZ + mUnk_55c;
+    if (mRotation.mAngleZ >= mUnk_564) {
         SetState(2);
     }
     func_ov088_0217dd7c();
@@ -148,7 +148,7 @@ void UnkStruct_02181f44::func_ov088_0217e054() {
 }
 
 void UnkStruct_02181f44::func_ov088_0217dfd4() {
-    mRotation.mUnk_08 = mRotation.mUnk_08 - mUnk_55e;
+    mRotation.mAngleZ = mRotation.mAngleZ - mUnk_55e;
     mUnk_55e = mUnk_55e - mUnk_562;
     if (mUnk_55e < -mUnk_560) {
         mUnk_560 /= 2;
@@ -176,8 +176,8 @@ void UnkStruct_02181f44::func_ov088_0217df7c() {
 void UnkStruct_02181f44::func_ov088_0217df78() {}
 
 void UnkStruct_02181f44::func_ov088_0217df3c() {
-    mRotation.mUnk_08 = mRotation.mUnk_08 - mUnk_55c;
-    if (mRotation.mUnk_08 <= 0) {
+    mRotation.mAngleZ = mRotation.mAngleZ - mUnk_55c;
+    if (mRotation.mAngleZ <= 0) {
         SetState(5);
     }
     func_ov088_0217dd7c();
@@ -191,7 +191,7 @@ void UnkStruct_02181f44::func_ov088_0217df14() {
 }
 
 void UnkStruct_02181f44::func_ov088_0217de94() {
-    mRotation.mUnk_08 = mRotation.mUnk_08 + mUnk_55e;
+    mRotation.mAngleZ = mRotation.mAngleZ + mUnk_55e;
     mUnk_55e = mUnk_55e - mUnk_562;
     if (mUnk_55e < -mUnk_560) {
         mUnk_560 /= 2;
@@ -229,8 +229,8 @@ void UnkStruct_02181f44::func_ov088_0217dd7c() {
             v1 = v1->mUnk_0c;
         }
     }
-    mUnk_3f4[0].mAngle = mRotation.mUnk_08;
-    mUnk_3f4[1].mAngle = -mRotation.mUnk_08;
+    mUnk_3f4[0].mAngle = mRotation.mAngleZ;
+    mUnk_3f4[1].mAngle = -mRotation.mAngleZ;
 }
 
 BOOL UnkStruct_02181f44::func_ov088_0217dcd8(s32 a) {

@@ -13,10 +13,10 @@ public:
 extern const Unk0216c014 data_ov010_02121e44;
 extern const Unk0216c014 data_ov010_02121e50;
 extern const Unk0216c014 data_ov010_02121e5c;
-extern const Unk0200ace4 gFourthKindBoundsRect;
-extern const Unk020a47a0 gFourthKindColliderParams;
-extern const Unk0200ace4 gFifthKindBoundsRect;
-extern const Unk020a47a0 gFifthKindColliderParams;
+extern const BoundsRect gFourthKindBoundsRect;
+extern const ColliderParams gFourthKindColliderParams;
+extern const BoundsRect gFifthKindBoundsRect;
+extern const ColliderParams gFifthKindColliderParams;
 extern UnkStruct_0201d9b8 gModelProjectilePlacement;
 extern TileContact gModelProjectileContact;
 

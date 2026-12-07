@@ -46,7 +46,7 @@ BOOL UnkStruct_0217b4d4::func_ov078_0217b060(ReactiveObject *a) {
     FindZoneRectById(mUnk_423, v1);
     s32 v2 = v1[0] + v1[2];
     s32 v3 = v1[1] - v1[3];
-    UnkStruct_02039208 *v4 = &a->mPos;
+    Vector *v4 = &a->mPos;
     if (v1[0] <= v4->x && v4->x <= v2 && v1[1] >= v4->y && v4->y >= v3) {
         return TRUE;
     }
@@ -55,13 +55,13 @@ BOOL UnkStruct_0217b4d4::func_ov078_0217b060(ReactiveObject *a) {
 
 Unk0217b4d4Fn data_ov078_0217b5f0 = &UnkStruct_0217b4d4::func_ov078_0217ac18;
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 void UnkStruct_0217b4d4::func_ov078_0217afac() {
     if (mUnk_41f == 0) {
         return;
     }
-    UnkStruct_02039208 v1 = mUnk_3f4;
+    Vector v1 = mUnk_3f4;
     v1.x += data_ov078_0217b2c8[mUnk_41f - 1];
     v1.y += data_ov078_0217b2bc[mUnk_420];
     CreateWithStartValues(0x42, (mUnk_421 << 28) | 6, &v1, 0, 0, 0);
@@ -69,7 +69,7 @@ void UnkStruct_0217b4d4::func_ov078_0217afac() {
 }
 
 Process *UnkStruct_0217b4d4::func_ov078_0217ae78(ReactiveObject *a) {
-    UnkStruct_02039208 v1;
+    Vector v1;
     s32 v2 = a->mOwnerSlot;
     mUnk_41e = ((AdvanceRandomAndSetCaller() & 0x7fff) * 3) >> 15;
     v1.x = gViewLeft[v2] + gViewWidth[v2] + 0x30000;

@@ -844,7 +844,7 @@ class MultiDie {
 public:
     MultiDie();
     ~MultiDie();
-    virtual void DrawDieImage(UnkStruct_020391e8 a);
+    virtual void DrawDieImage(PlaneVector a);
     virtual void AdvanceState();
     virtual s32 GetOffscreenPosY();
     void StartMoveOffLeft();
@@ -858,12 +858,12 @@ public:
     s32 CountWithState(s32 a);
     s32 GetFirstIndexByState(s32 a);
     void ResetKeepingHomePos();
-    void InitWithHomePosAndOwner(UnkStruct_020391e8 *a, PlayerDice *b);
+    void InitWithHomePosAndOwner(PlaneVector *a, PlayerDice *b);
 
-    /* 04 */ UnkStruct_020391e8 mPos;
-    /* 10 */ UnkStruct_020391e8 mHomePos;
-    /* 1c */ UnkStruct_020391e8 mSpeedPerCall;
-    /* 28 */ UnkStruct_020391e8 mTargetPos;
+    /* 04 */ PlaneVector mPos;
+    /* 10 */ PlaneVector mHomePos;
+    /* 1c */ PlaneVector mSpeedPerCall;
+    /* 28 */ PlaneVector mTargetPos;
     /* 34 */ s32 mImageIndexFixed;
     /* 38 */ PlayerDice *mOwner;
     /* 3c */ s32 mIsBlinking;
@@ -1025,9 +1025,9 @@ public:
     /* 04 */ MultiPiece *mPrevPiece;
     /* 08 */ MultiPiece *mNextPiece;
     /* 0c */ PlayerPieces *mPlayerPieces;
-    /* 10 */ UnkStruct_020391e8 mPos;
-    /* 1c */ UnkStruct_020391e8 mTargetPos;
-    /* 28 */ UnkStruct_020391e8 mSpeedPerCall;
+    /* 10 */ PlaneVector mPos;
+    /* 1c */ PlaneVector mTargetPos;
+    /* 28 */ PlaneVector mSpeedPerCall;
     /* 34 */ s32 mImageIndexFixed;
     /* 38 */ s16 mTimer;
     /* 3a */ s16 mSlotIndex;
@@ -1123,7 +1123,7 @@ typedef void (Supply::*Unk02108954Fn)();
 
 struct ScreenPoint {
     void StartScoreToken(s16 b, s16 c);
-    void ConvertToWorldPos(UnkStruct_02039208 *b);
+    void ConvertToWorldPos(Vector *b);
     /* 00 */ s16 mPosX;
     /* 02 */ s16 mPosY;
 };
@@ -1159,8 +1159,8 @@ public:
     /* 10 */ FrameSequence mSequence;
     /* 48 */ FrameSequence mHintSequence;
     /* 80 */ ScreenPoint mScreenPoint;
-    /* 84 */ UnkStruct_02039208 mPos;
-    /* 94 */ UnkStruct_020391e8 mScale;
+    /* 84 */ Vector mPos;
+    /* 94 */ PlaneVector mScale;
     /* a0 */ u8 pad_a0[0x4];
     /* a4 */ s32 mCounter;
     /* a8 */ s32 mIsHintShown;
@@ -1171,12 +1171,12 @@ public:
     TeamScore();
     virtual ~TeamScore();
     void DrawIconsAndScore();
-    void InitPosAndPlayerMask(UnkStruct_020391e8 *a, s32 b);
+    void InitPosAndPlayerMask(PlaneVector *a, s32 b);
     static void operator delete(void *a) {
         ::operator delete(a);
     }
 
-    /* 04 */ UnkStruct_020391e8 mPos;
+    /* 04 */ PlaneVector mPos;
     /* 10 */ s32 mScore;
     /* 14 */ s32 mPlayerMask;
     /* 18 */ s16 mImageIndex;
@@ -1197,16 +1197,16 @@ public:
     void DrawModelAndTail();
     void UpdateFlightAndContacts();
     BOOL TryContactTargets();
-    void Start(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s32 c);
+    void Start(Vector *a, Vector *b, s32 c);
     void InitModel();
     static void operator delete(void *a) {
         ::operator delete(a);
     }
 
     /* 04 */ UnkStruct_02124c48 mModel;
-    /* 10 */ UnkStruct_02039208 mPos;
-    /* 20 */ UnkStruct_02039208 mVelocity;
-    /* 30 */ UnkStruct_02039208 mSideDirection;
+    /* 10 */ Vector mPos;
+    /* 20 */ Vector mVelocity;
+    /* 30 */ Vector mSideDirection;
     /* 40 */ s32 mTrailLength;
     /* 44 */ s32 mIsActive;
     /* 48 */ s32 mFramesRemaining;
@@ -1259,10 +1259,10 @@ public:
     /* 254 */ s32 mBlinkRemaining;
     /* 258 */ s32 mEmptyWarningRemaining;
     /* 25c */ s32 mIsMarkerShown;
-    /* 260 */ UnkStruct_02039208 mPos;
-    /* 270 */ UnkStruct_02039208 mTargetPos;
-    /* 280 */ UnkStruct_02039208 mAimPos;
-    /* 290 */ UnkStruct_020391f8 mRotation;
+    /* 260 */ Vector mPos;
+    /* 270 */ Vector mTargetPos;
+    /* 280 */ Vector mAimPos;
+    /* 290 */ Rotation mRotation;
     /* 29c */ ScreenPoint mAimTouchPoint;
     /* 2a0 */ ScreenPoint mRunTouchPoint;
     /* 2a4 */ s16 mAimAngle;

@@ -198,12 +198,12 @@ s32 UnkStruct_02138de4::TryInitOnCreate() {
     }
     SetRoundIndex((u8) (v7 + 1));
     mState = 0;
-    mUnk_f8.mUnk_04 = 0;
-    mUnk_f8.mUnk_08 = 0;
-    mUnk_104.mUnk_04 = 0x100000;
-    mUnk_104.mUnk_08 = 0;
-    func_02023b6c(mUnk_f8.mUnk_04 / 0x1000, 0);
-    func_02023b44(mUnk_f8.mUnk_04 / 0x1000, 0);
+    mUnk_f8.mX = 0;
+    mUnk_f8.mY = 0;
+    mUnk_104.mX = 0x100000;
+    mUnk_104.mY = 0;
+    func_02023b6c(mUnk_f8.mX / 0x1000, 0);
+    func_02023b44(mUnk_f8.mX / 0x1000, 0);
     mSelectedTimer = 0;
     mSelectedIndex = data_ov130_021395f0;
     mChoiceLatch = 0;
@@ -293,8 +293,7 @@ s32 UnkStruct_02138de4::AdvanceOnExecute() {
             for (s32 v1 = 0; v1 < 4; v1++) {
                 mUnk_68[v1].func_ov130_021301c0();
             }
-            s32 v3 =
-                (ComputePairDifference(&mUnk_68[3].mPos, &mUnk_68[3].mTargetPos.mUnk_04)).ComputeLengthSquared() == 0;
+            s32 v3 = (ComputePairDifference(&mUnk_68[3].mPos, &mUnk_68[3].mTargetPos.mX)).ComputeLengthSquared() == 0;
             if (v3 != 0) {
                 mUnk_88c.mUnk_58 = 1;
                 mUnk_8ec.mUnk_4c = 1;
@@ -307,7 +306,7 @@ s32 UnkStruct_02138de4::AdvanceOnExecute() {
             mUnk_8ec.UpdateItem();
             mUnk_f8.ApproachTarget(&mUnk_104, 0x400, 0x20000, 0x800);
             if ((!func_ov130_02131120_inline_b(mUnk_88c.mMoveState)) == 1 &&
-                (!func_ov130_02131120_inline_b(mUnk_8ec.mMoveState)) == 1 && mUnk_f8.mUnk_04 == mUnk_104.mUnk_04) {
+                (!func_ov130_02131120_inline_b(mUnk_8ec.mMoveState)) == 1 && mUnk_f8.mX == mUnk_104.mX) {
                 mState = 2;
                 func_02023b6c(mScrollX, mScrollY);
                 if (gEntryCounts[data_ov130_021395f0] == 6) {
@@ -317,8 +316,8 @@ s32 UnkStruct_02138de4::AdvanceOnExecute() {
                 }
                 gSceneHooks = &data_ov130_0213acb8;
             } else {
-                func_02023b6c(mUnk_f8.mUnk_04 / 0x1000, 0);
-                func_02023b44(mUnk_f8.mUnk_04 / 0x1000, 0);
+                func_02023b6c(mUnk_f8.mX / 0x1000, 0);
+                func_02023b44(mUnk_f8.mX / 0x1000, 0);
             }
             return 1;
         case 2:
@@ -729,16 +728,16 @@ void UnkStruct_0213008c::func_ov130_02130200(s32 a, s32 b) {
     mIndex = a;
     mUnk_18 = 0x20000;
     if (b != 0) {
-        mTargetPos.mUnk_04 = 0x28000;
-        mTargetPos.mUnk_08 = (a * 48 + 24) << 12;
-        mPos.mUnk_04 = -0x50000;
-        mPos.mUnk_08 = (a * 48 + 24) << 12;
+        mTargetPos.mX = 0x28000;
+        mTargetPos.mY = (a * 48 + 24) << 12;
+        mPos.mX = -0x50000;
+        mPos.mY = (a * 48 + 24) << 12;
         mTimer = a * 3;
     } else {
-        mTargetPos.mUnk_04 = 0x28000;
-        mTargetPos.mUnk_08 = (a * 48 + 24) << 12;
-        mPos.mUnk_04 = mTargetPos.mUnk_04;
-        mPos.mUnk_08 = mTargetPos.mUnk_08;
+        mTargetPos.mX = 0x28000;
+        mTargetPos.mY = (a * 48 + 24) << 12;
+        mPos.mX = mTargetPos.mX;
+        mPos.mY = mTargetPos.mY;
         mTimer = 0;
     }
 }
@@ -753,15 +752,14 @@ void UnkStruct_0213008c::func_ov130_021301c0() {
 
 void UnkStruct_0213008c::func_ov130_021300a0(s32 a) {
     if (a != 0) {
-        AddOamEntriesToSecondListEx(data_02042590[mIndex * 2 + 87], mPos.mUnk_04 / 0x1000, mPos.mUnk_08 / 0x1000, -1,
-                                    0);
+        AddOamEntriesToSecondListEx(data_02042590[mIndex * 2 + 87], mPos.mX / 0x1000, mPos.mY / 0x1000, -1, 0);
         return;
     }
     if (IsChoiceOwnIndex() == 0 || (mIndex == 3 && data_02088804 >= 3)) {
-        AddOamEntriesToSecondListEx(data_02042590[mIndex + 169], mPos.mUnk_04 / 0x1000, mPos.mUnk_08 / 0x1000, -1, 0);
+        AddOamEntriesToSecondListEx(data_02042590[mIndex + 169], mPos.mX / 0x1000, mPos.mY / 0x1000, -1, 0);
         return;
     }
-    AddOamEntriesToSecondListEx(data_02042590[mIndex * 2 + 86], mPos.mUnk_04 / 0x1000, mPos.mUnk_08 / 0x1000, -1, 0);
+    AddOamEntriesToSecondListEx(data_02042590[mIndex * 2 + 86], mPos.mX / 0x1000, mPos.mY / 0x1000, -1, 0);
 }
 
 UnkStruct_0213008c::~UnkStruct_0213008c() {}

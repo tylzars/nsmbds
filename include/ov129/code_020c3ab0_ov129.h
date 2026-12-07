@@ -12,7 +12,7 @@ class UnkStruct_020c3ab0 {
 public:
     UnkStruct_020c3ab0();
     ~UnkStruct_020c3ab0();
-    void func_ov129_020c3ab0(UnkStruct_02039208 *a, UnkStruct_02039208 *b);
+    void func_ov129_020c3ab0(Vector *a, Vector *b);
     void func_ov129_020c3bb0();
     void func_ov129_020c3d84();
     void func_ov129_020c41e4();
@@ -26,12 +26,12 @@ public:
     void func_ov129_020c4ea8(s16 *a, s16 *b, s32 c);
 
     /* 00 */ Unk020c3ab0Fn mUnk_00;
-    /* 08 */ UnkStruct_02039208 mUnk_08;
-    /* 18 */ UnkStruct_02039208 mUnk_18;
-    /* 28 */ UnkStruct_02039208 mUnk_28;
-    /* 38 */ UnkStruct_02039208 mUnk_38;
-    /* 48 */ UnkStruct_02039208 mUnk_48;
-    /* 58 */ UnkStruct_02039208 mUnk_58;
+    /* 08 */ Vector mUnk_08;
+    /* 18 */ Vector mUnk_18;
+    /* 28 */ Vector mUnk_28;
+    /* 38 */ Vector mUnk_38;
+    /* 48 */ Vector mUnk_48;
+    /* 58 */ Vector mUnk_58;
     /* 68 */ Unk02044280 mUnk_68;
     /* 6c */ Unk02044280 mUnk_6c;
     /* 70 */ s32 mUnk_70;

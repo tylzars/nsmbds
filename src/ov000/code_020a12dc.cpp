@@ -70,7 +70,7 @@ static inline BOOL func_ov000_020a1d3c_inline2() {
     return func_ov000_020a1d3c_inline() && data_020887fc != 8;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 static inline BOOL func_ov000_020a1758_inline(s32 a) {
     return a != 0;
@@ -132,8 +132,8 @@ void CourseScene::DrawCounters() {
         mPulseAngle = 0xe434;
     }
     s32 pulseHeight = (s32) (((s64) data_02080304[(mPulseAngle >> 4) * 2] * 0x260 + 0x800) >> 12) + 0x1180;
-    mPulseScale.mUnk_04 = pulseHeight;
-    mPulseScale.mUnk_08 = pulseHeight;
+    mPulseScale.mX = pulseHeight;
+    mPulseScale.mY = pulseHeight;
     func_0200421c(5, &data_ov054_0216ec70, 0, 0, 0, (s32) &mPulseScale, 0, 0, 0, 0, 0);
 }
 
@@ -383,9 +383,9 @@ void CourseScene::DrawPauseMenu() {
     if (mMenuScale == 0) {
         return;
     }
-    UnkStruct_020391e8 scale;
-    scale.mUnk_04 = mMenuScale;
-    scale.mUnk_08 = mMenuScale;
+    PlaneVector scale;
+    scale.mX = mMenuScale;
+    scale.mY = mMenuScale;
     func_0201486c(0, 0, &scale);
 }
 
@@ -869,14 +869,14 @@ void CourseScene::AdvanceCourseEndState() {
     }
     if (data_ov000_020ca8c0 & 0x400) {
         data_ov000_020ca8c0 &= ~0x400;
-        UnkStruct_02039208 v2(0x80, data_ov000_020c6ddc[GetCurrentSlotObject()->ComputeScaleLevel()].mUnk_08, 0);
+        Vector v2(0x80, data_ov000_020c6ddc[GetCurrentSlotObject()->ComputeScaleLevel()].mUnk_08, 0);
         if (data_ov000_020ca8c0 & (1 << gCurrentSlot)) {
             CreateWithStartValues(0x12, ComputeCreateArgument(1, GetSlotCharacter(gCurrentSlot), 0), &v2, 0, 0, 0);
         }
     }
     if (data_ov000_020ca8c0 & 0x10000) {
         data_ov000_020ca8c0 &= ~0x10000;
-        UnkStruct_02039208 v3(0x80, data_ov000_020c6ddc[GetCurrentSlotObject()->ComputeScaleLevel()].mUnk_09, 0);
+        Vector v3(0x80, data_ov000_020c6ddc[GetCurrentSlotObject()->ComputeScaleLevel()].mUnk_09, 0);
         if (!(data_ov000_020ca8c0 & (1 << gCurrentSlot))) {
             CreateWithStartValues(0x12, ComputeCreateArgument(2, GetSlotCharacter(gCurrentSlot), 0), &v3, 0, 0, 0);
         }
@@ -1126,7 +1126,7 @@ u8 data_ov000_020ca8a0;
 u8 data_ov000_020ca86c;
 u32 data_ov000_020ca8c4;
 Unk020ca8f4 data_ov000_020ca8f4;
-UnkStruct_02039208 data_ov000_020ca928[2];
+Vector data_ov000_020ca928[2];
 u16 data_ov000_020c6d38[6] = {0xed, 0x9e, 0x9f, 0x12e, 0x181, 0};
 Unk020c6d44 data_ov000_020c6d44[2] = {{1, 0}, {2, 1}};
 u32 data_ov000_020c6d54[2][4] = {{0xc0140115, 0xc0100113, 0xc0120116, 0xc0130117},
@@ -1136,7 +1136,7 @@ u16 data_ov000_020c6d30[4] = {0x15, 0x1f, 0x53, 0x181};
 u16 data_ov000_020ca8b0;
 u32 data_ov000_020ca8e0[2];
 u32 data_ov000_020ca988[10];
-UnkStruct_02039208 data_ov000_020ca918;
+Vector data_ov000_020ca918;
 s32 data_ov000_020c6d94[4][2] = {{4, 0x14}, {5, 0x14}, {6, 0x14}, {7, 0x14}};
 OamSourceEntry *data_ov000_020c6db4[10] = {
     &data_ov054_0216eb80, &data_ov054_0216eb78, &data_ov054_0216eb70, &data_ov054_0216ec80, &data_ov054_0216ebb0,

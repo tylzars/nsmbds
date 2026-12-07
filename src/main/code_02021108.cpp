@@ -133,4 +133,4 @@ u32 gStripTexturePaletteBase;
 s32 gStripPointCount;
 u32 gStripTextureImageParam;
 u32 *gStripTextureCoords;
-UnkStruct_02039208 gStripScale(0, 0, 0);
+Vector gStripScale(0, 0, 0);

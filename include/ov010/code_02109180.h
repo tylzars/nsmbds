@@ -1,5 +1,5 @@
 #pragma once
 
-class UnkStruct_020a4820;
+class Collider;
 
-void NopContactCallback(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
+void NopContactCallback(Collider *a, Collider *b);

@@ -24,7 +24,7 @@ static inline BOOL func_ov046_02148178_inline(SlotPlayer *a) {
     return a->mInvulnerableTimer != 0 || a->mUnk_7c1 != 0;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk02146c60Fn data_ov046_02148690 = &Bakubaku::func_ov046_02147a18;
 Unk0204c9a4W data_ov046_02148548 = {{func_ov046_02148370, 0x70, 0x82}, LoadBakubakuFiles};
@@ -87,7 +87,7 @@ void Bakubaku::UpdateScalePulse() {
     }
 }
 
-void Bakubaku::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
+void Bakubaku::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     if (mUnk_5da != 0) {
         return;
     }
@@ -121,8 +121,8 @@ void Bakubaku::func_ov046_02148064(s32 a) {
     }
     if (mUnk_5ca[a] != 0) {
         SlotPlayer *p = GetObjectBySlot(mUnk_5d6[a]);
-        p->mMoveSpeed = mUnk_59c[a].mUnk_04;
-        p->mVelocity.y = p->mVelocity.y + mUnk_59c[a].mUnk_08;
+        p->mMoveSpeed = mUnk_59c[a].mX;
+        p->mVelocity.y = p->mVelocity.y + mUnk_59c[a].mY;
         return;
     }
     mUnk_5d6[a] = -1;
@@ -143,8 +143,8 @@ BOOL Bakubaku::func_ov046_02148004() {
 }
 
 void Bakubaku::func_ov046_02147f58() {
-    s32 v1 = (u16) mRotation.mUnk_04 >> 4;
-    s32 v2 = (u16) mRotation.mUnk_06 >> 4;
+    s32 v1 = (u16) mRotation.mAngleX >> 4;
+    s32 v2 = (u16) mRotation.mAngleY >> 4;
     s32 v3 = MUL_FIXED12_ROUNDED(data_02080304[v1 * 2 + 1], 0x10000);
     mUnk_4bc.mUnk_14.mOffsetX = MUL_FIXED12_ROUNDED(v3, data_02080304[v2 * 2]);
     s32 v4 = MUL_FIXED12_ROUNDED(data_02080304[v1 * 2], 0x10000);
@@ -231,7 +231,7 @@ void Bakubaku::func_ov046_02147c14() {
             mUnk_5e0++;
         }
     }
-    UnkStruct_02039208 a(mVelocity);
+    Vector a(mVelocity);
     a.z = 0;
     a = func_ov000_02098814(a);
     s16 v2;
@@ -240,7 +240,7 @@ void Bakubaku::func_ov046_02147c14() {
     } else {
         v2 = func_02043b6c(a.x, a.y) - 0x4000;
     }
-    func_020433f8(&mRotation.mUnk_04, v2, 0x40);
+    func_020433f8(&mRotation.mAngleX, v2, 0x40);
     func_ov046_02147d88();
     ApproachTargetVelocityX();
     AdvancePosByVelocity();
@@ -265,17 +265,17 @@ BOOL Bakubaku::func_ov046_02147a18() {
         }
         if (mUnk_5de == 0) {
             SlotPlayer *p = FindNearestSlotObject(0, 0);
-            UnkStruct_02039208 *w = &p->mPos;
-            UnkStruct_02039208 a;
+            Vector *w = &p->mPos;
+            Vector a;
             a.x = w->x;
             a.y = w->y;
             a.z = w->z;
-            UnkStruct_02039208 *u = &mCenterOffset;
-            UnkStruct_02039208 b;
+            Vector *u = &mCenterOffset;
+            Vector b;
             b.x = u->x;
             b.y = u->y;
             b.z = u->z;
-            UnkStruct_02039208 d = ComputeVectorSum(&(UnkStruct_02039208 &) ComputeVectorDifference(&a, &mPos), &b);
+            Vector d = ComputeVectorSum(&(Vector &) ComputeVectorDifference(&a, &mPos), &b);
             s32 a1 = d.x < 0 ? -d.x : d.x;
             s32 a2 = d.x < 0 ? -d.x : d.x;
             s32 v4 = MUL_FIXED12_ROUNDED(a1, a2);
@@ -299,17 +299,17 @@ BOOL Bakubaku::func_ov046_02147a18() {
 
 void Bakubaku::func_ov046_02147884(s32 a) {
     SlotPlayer *p = FindNearestSlotObject(0, 0);
-    UnkStruct_02039208 *w = &p->mPos;
-    UnkStruct_02039208 b;
+    Vector *w = &p->mPos;
+    Vector b;
     b.x = w->x;
     b.y = w->y;
     b.z = w->z;
-    UnkStruct_02039208 *u = &mCenterOffset;
-    UnkStruct_02039208 c;
+    Vector *u = &mCenterOffset;
+    Vector c;
     c.x = u->x;
     c.y = u->y;
     c.z = u->z;
-    UnkStruct_02039208 e = ComputeVectorSum(&(UnkStruct_02039208 &) ComputeVectorDifference(&b, &mPos), &c);
+    Vector e = ComputeVectorSum(&(Vector &) ComputeVectorDifference(&b, &mPos), &c);
     mUnk_57c.x = e.x;
     mUnk_57c.y = e.y;
     mUnk_57c.z = e.z;
@@ -322,7 +322,7 @@ void Bakubaku::func_ov046_02147884(s32 a) {
         } else {
             v2 = func_02043b6c(e.x, e.y) - 0x4000;
         }
-        func_020433f8(&mRotation.mUnk_04, v2, 0x200);
+        func_020433f8(&mRotation.mAngleX, v2, 0x200);
     } else {
         mFacing = v1;
         mUnk_5de = 1;
@@ -337,7 +337,7 @@ void Bakubaku::func_ov046_02147884(s32 a) {
 }
 
 void Bakubaku::func_ov046_0214779c(s32 a) {
-    UnkStruct_02039208 b(mUnk_57c);
+    Vector b(mUnk_57c);
     b.z = 0;
     s16 v1;
     if (mFacing != 0) {
@@ -345,7 +345,7 @@ void Bakubaku::func_ov046_0214779c(s32 a) {
     } else {
         v1 = func_02043b6c(b.x, b.y) - 0x4000;
     }
-    func_020433f8(&mRotation.mUnk_04, v1, 0x200);
+    func_020433f8(&mRotation.mAngleX, v1, 0x200);
     b = func_ov000_02098814(b);
     b.MultiplyInPlace(a);
     s32 v2 = b.y;
@@ -455,12 +455,12 @@ BOOL Bakubaku::func_ov046_02147278() {
             } else {
                 if (mUnk_5d2 == 0 && mUnk_5d9 != 0) {
                     v1 = GetObjectBySlot(mUnk_5dd);
-                    UnkStruct_02039208 *w = &v1->mPos;
-                    UnkStruct_02039208 a;
+                    Vector *w = &v1->mPos;
+                    Vector a;
                     a.x = w->x;
                     a.y = w->y;
                     a.z = w->z;
-                    UnkStruct_02039208 b = ComputeVectorDifference(&mUnk_58c, &a);
+                    Vector b = ComputeVectorDifference(&mUnk_58c, &a);
                     s32 v5 = b.x;
                     b.z = 0;
                     if (v5 < 0) {
@@ -589,10 +589,10 @@ BOOL Bakubaku::TryInitOnCreate() {
     mUnk_4bc.SetupCollider(this, &data_ov046_0214841c, 0);
     mUnk_4bc.AddToColliderList();
     mFacing = func_ov000_0209acd4(this, &mPos);
-    mUnk_4a0.mUnk_04 = 0;
-    mUnk_4a0.mUnk_08 = 0;
-    mUnk_4ac.mUnk_04 = 0;
-    mUnk_4ac.mUnk_08 = 0;
+    mUnk_4a0.mX = 0;
+    mUnk_4a0.mY = 0;
+    mUnk_4ac.mX = 0;
+    mUnk_4ac.mY = 0;
     mUnk_4b9 = 0xff;
     mUnk_4b8 = 0;
     mUnk_49c = -1;
@@ -605,16 +605,16 @@ BOOL Bakubaku::TryInitOnCreate() {
     mVelocity.x = data_ov046_0214840c[mFacing];
     mVelocity.y = 0;
     mVelocity.z = 0;
-    mRotation.mUnk_06 = data_ov046_021483f8[mFacing];
+    mRotation.mAngleY = data_ov046_021483f8[mFacing];
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x6000;
     mCenterOffset.z = 0;
-    mEndBoundsSize.mUnk_04 = 0x100;
-    mEndBoundsSize.mUnk_08 = 0x80;
-    mBoundsOffset.mUnk_04 = 0;
-    mBoundsOffset.mUnk_08 = 0;
-    mViewBoundsSize.mUnk_04 = 0;
-    mViewBoundsSize.mUnk_08 = 0;
+    mEndBoundsSize.mX = 0x100;
+    mEndBoundsSize.mY = 0x80;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0;
+    mViewBoundsSize.mX = 0;
+    mViewBoundsSize.mY = 0;
     mUnk_5c0 = mPos.x;
     mUnk_5df = mFacing;
     SetCurrentFunc(&data_ov046_02148690);
@@ -643,7 +643,7 @@ void Bakubaku::func_v67() {
 }
 
 void Bakubaku::RefreshNodePositionsAfterDraw() {
-    UnkStruct_02039208 a;
+    Vector a;
     mUnk_3f4.TryGetNodePosition(0, &mUnk_58c);
 }
 
@@ -654,11 +654,11 @@ s32 Bakubaku::Release() {
 
 BOOL Bakubaku::IsOutsideView() {
     mUnk_5b8 = 0;
-    Unk0200ace4 a;
-    a.mUnk_00 = mBoundsOffset.mUnk_04 << 12;
-    a.mUnk_04 = mBoundsOffset.mUnk_08 << 12;
-    a.mUnk_08 = mEndBoundsSize.mUnk_04 << 11;
-    a.mUnk_0c = mEndBoundsSize.mUnk_08 << 11;
+    BoundsRect a;
+    a.mUnk_00 = mBoundsOffset.mX << 12;
+    a.mUnk_04 = mBoundsOffset.mY << 12;
+    a.mUnk_08 = mEndBoundsSize.mX << 11;
+    a.mUnk_0c = mEndBoundsSize.mY << 11;
     if (func_0200ae9c(&mPos, &a, gCurrentSlot)) {
         mUnk_5b8 = 1;
     }
@@ -667,6 +667,6 @@ BOOL Bakubaku::IsOutsideView() {
 
 const s32 data_ov046_02148404[2] = {-0x400, 0x400};
 const s32 data_ov046_021483fc[2] = {-0x100, 0x100};
-const Unk020a47a0 data_ov046_0214841c = {0, 0, 0xc000, 0xc000, 4, 0, 0x93, -2, 0, NULL};
+const ColliderParams data_ov046_0214841c = {0, 0, 0xc000, 0xc000, 4, 0, 0x93, -2, 0, NULL};
 Unk02146c60Fn data_ov046_02148680 = &Bakubaku::func_ov046_021470c8;
-const Unk020a47a0 data_ov046_02148438 = {0, 0x6000, 0xc000, 0xc000, 4, 0, 0x83, 0x406, 0, func_ov000_02098c78};
+const ColliderParams data_ov046_02148438 = {0, 0x6000, 0xc000, 0xc000, 4, 0, 0x83, 0x406, 0, func_ov000_02098c78};

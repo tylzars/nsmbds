@@ -49,22 +49,22 @@ struct Unk0201ed98B {
     inline ~Unk0201ed98B() {}
 };
 
-struct Unk0201ed98A {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
+struct Rect {
+    /* 00 */ u16 mLeft;
+    /* 02 */ u16 mTop;
+    /* 04 */ u16 mWidth;
+    /* 06 */ u16 mHeight;
 };
 
-struct Unk0201f184 : Unk0201ed98A {
-    /* 08 */ u8 mUnk_08;
+struct RectRecord : Rect {
+    /* 08 */ u8 mId;
     /* 09 */ u8 mUnk_09;
     /* 0a */ u8 mUnk_0a;
     /* 0b */ u8 mUnk_0b;
     /* 0c */ u8 mUnk_0c;
     /* 0d */ u8 mUnk_0d;
     /* 0e */ u8 mUnk_0e;
-    /* 0f */ u8 mUnk_0f;
+    /* 0f */ u8 mPathId;
 };
 
 struct Unk0201dc04 {
@@ -72,7 +72,7 @@ struct Unk0201dc04 {
     /* 04 */ s32 mUnk_04;
 };
 
-class UnkStruct_02039208;
+class Vector;
 
 class SmoothedValue {
 public:
@@ -100,16 +100,16 @@ extern s32 data_02085a94;
 extern u8 data_0208b08c[4];
 extern u8 gSlotEntryIds[];
 extern Unk0201e1d4C *gSlotEntries[];
-extern UnkStruct_020391e8 data_0208b0b4[];
+extern PlaneVector data_0208b0b4[];
 extern Unk0201e1d4C data_0208b0cc[];
 
 extern "C" {
 s32 ClampZoom(s32 a);
 }
 
-Unk0201f184 *FindRectById(u32 a, s32 *b);
-u8 GetContainingRectId(UnkStruct_02039208 *a);
-UnkStruct_02039208 func_0201e64c(u32 a, s32 b);
+RectRecord *FindRectById(u32 a, s32 *b);
+u8 GetContainingRectId(Vector *a);
+Vector func_0201e64c(u32 a, s32 b);
 
 void func_0201dc04(void);
 void func_0201dd5c(void);
@@ -131,7 +131,7 @@ Unk0201e1d4C *GetEntryById(s32 a);
 Unk0201e1d4C *GetEntries(void);
 s32 func_0201e460(s32 a);
 u8 func_0201e4a8(s32 a);
-UnkStruct_02039208 func_0201e4d0(s32 a);
+Vector func_0201e4d0(s32 a);
 
 extern s32 data_0203c6c0;
 extern u8 data_0203c6c4[24];

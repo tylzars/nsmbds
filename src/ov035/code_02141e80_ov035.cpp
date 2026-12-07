@@ -13,7 +13,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 static inline Unk02143b04Fn data_ov035_02143a88_inline() {
     return &BombMenbo::func_ov035_02142944;
@@ -61,7 +61,7 @@ static inline Unk02143b04Fn data_ov035_02143a98_inline() {
 const s32 data_ov035_02143a08[2] = {0x6000, -0x6000};
 const s32 data_ov035_02143a00[2] = {0x4000, -0x4000};
 const Unk0216c014 data_ov035_02143a10 = {0, 0x14000, 0x8000};
-const Unk020a47a0 data_ov035_02143a1c = {0, 0x6000, 0xa000, 0x6000, 5, 0, 0x93, -2, 0, func_ov000_02098c78};
+const ColliderParams data_ov035_02143a1c = {0, 0x6000, 0xa000, 0x6000, 5, 0, 0x93, -2, 0, func_ov000_02098c78};
 
 Unk0204c9a4W data_ov035_02143af0 = {{func_ov035_02143094, 0x51, 0x66}, LoadBombMenboFiles};
 
@@ -93,17 +93,17 @@ s32 BombMenbo::TryInitOnCreate() {
     if (func_v13(0x80, data_0208b720) == 0) {
         return FALSE;
     }
-    mEndBoundsSize.mUnk_04 = 0x300;
-    mEndBoundsSize.mUnk_08 = 0x20;
-    mBoundsOffset.mUnk_04 = 0;
-    mBoundsOffset.mUnk_08 = 0x18;
-    mViewBoundsSize.mUnk_04 = 0x30;
-    mViewBoundsSize.mUnk_08 = 0x30;
+    mEndBoundsSize.mX = 0x300;
+    mEndBoundsSize.mY = 0x20;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0x18;
+    mViewBoundsSize.mX = 0x30;
+    mViewBoundsSize.mY = 0x30;
     mScale.x = 0xa3c;
     mScale.y = 0xa3c;
     mScale.z = 0xa3c;
     mFacing = func_ov000_0209acd4(this, &mPos);
-    mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
     mPos.y = data_ov000_020cae0c[gCurrentSlot];
     mCollider.SetupCollider(this, &data_ov035_02143a1c, 0);
     mCollider.AddToColliderList();
@@ -141,11 +141,11 @@ void BombMenbo::NotifyEndRequested() {
 }
 
 s32 BombMenbo::DrawObject() {
-    UnkStruct_02039208 a = mPos;
-    UnkStruct_020391f8 b = mRotation;
+    Vector a = mPos;
+    Rotation b = mRotation;
     func_ov000_020a04c0(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-    ConcatRotationsYXZ(&data_0208b6e8, b.mUnk_04, b.mUnk_06, b.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, b.mAngleX, b.mAngleY, b.mAngleZ);
     mBombMenboNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
     if (mUnk_4b8 != 0) {
         mBombMenboNsbmdAndNsbca.mRenderObject.mFlag = mBombMenboNsbmdAndNsbca.mRenderObject.mFlag | 4;
@@ -250,8 +250,8 @@ BOOL BombMenbo::func_ov035_021427b8() {
         mVelocity.x = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
-        mRotation.mUnk_06 = mRotation.mUnk_06 + data_ov000_020c4ed0[mFacing];
-        if (mRotation.mUnk_06 == data_ov000_020c4ec8[mFacing]) {
+        mRotation.mAngleY = mRotation.mAngleY + data_ov000_020c4ed0[mFacing];
+        if (mRotation.mAngleY == data_ov000_020c4ec8[mFacing]) {
             if (mUnk_4b5 != 0) {
                 if (data_ov000_020ca294 != 0) {
                     SetCurrentFunc(data_ov035_02143ae8_inline());
@@ -322,7 +322,7 @@ BOOL BombMenbo::func_ov035_02142568() {
                 }
             }
         } else if (mBombMenboNsbmdAndNsbca.mUnk_90.mUnk_04 == 0x45000) {
-            UnkStruct_02039208 w(mPos);
+            Vector w(mPos);
             w.y = w.y - 0x8000;
             CreateWithStartValues(0x7a, 0, &w, 0, 0, 0);
             mUnk_4b4 = mUnk_4b4 + 1;
@@ -354,7 +354,7 @@ BOOL LoadBombMenboFiles(void) {
     return TRUE;
 }
 
-void BombMenbo::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
+void BombMenbo::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     if (GetBlueShellSlideKind(b) == 1) {
         return;
     }
@@ -370,8 +370,8 @@ void BombMenbo::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *
 }
 
 void BombMenbo::ReactToStomp() {
-    UnkStruct_02039208 w(mPos);
-    UnkStruct_02039208 *q = &mCenterOffset;
+    Vector w(mPos);
+    Vector *q = &mCenterOffset;
     w.x = w.x + q->x;
     w.y = w.y + q->y;
     mCollider.RemoveFromColliderList();
@@ -380,8 +380,8 @@ void BombMenbo::ReactToStomp() {
 }
 
 void BombMenbo::ReactToProjectile() {
-    UnkStruct_02039208 w(mPos);
-    UnkStruct_02039208 *q = &mCenterOffset;
+    Vector w(mPos);
+    Vector *q = &mCenterOffset;
     w.x = w.x + q->x;
     w.y = w.y + q->y;
     mCollider.RemoveFromColliderList();
@@ -393,8 +393,8 @@ void BombMenbo::ReactToProjectile() {
 }
 
 void BombMenbo::ReactToEnemyContact() {
-    UnkStruct_02039208 w(mPos);
-    UnkStruct_02039208 *q = &mCenterOffset;
+    Vector w(mPos);
+    Vector *q = &mCenterOffset;
     mCollider.RemoveFromColliderList();
     w.x = w.x + q->x;
     w.y = w.y + q->y;
@@ -404,8 +404,8 @@ void BombMenbo::ReactToEnemyContact() {
 
 void BombMenbo::ReactToPlayerAttack() {
     SlotPlayer *p = GetObjectBySlot(mOwnerSlot);
-    UnkStruct_02039208 w(mPos);
-    UnkStruct_02039208 *q = &mCenterOffset;
+    Vector w(mPos);
+    Vector *q = &mCenterOffset;
     w.x = w.x + q->x;
     w.y = w.y + q->y;
     mCollider.RemoveFromColliderList();
@@ -428,8 +428,8 @@ void BombMenbo::func_v47() {
 
 void BombMenbo::ReactToPowerThreeContact() {
     GetObjectBySlot(mOwnerSlot);
-    UnkStruct_02039208 w(mPos);
-    UnkStruct_02039208 *q = &mCenterOffset;
+    Vector w(mPos);
+    Vector *q = &mCenterOffset;
     w.x = w.x + q->x;
     w.y = w.y + q->y;
     mCollider.RemoveFromColliderList();
@@ -442,8 +442,8 @@ void BombMenbo::ReactToPowerThreeContact() {
 
 void BombMenbo::ReactToBlueShellSlide() {
     SlotPlayer *p = GetObjectBySlot(mOwnerSlot);
-    UnkStruct_02039208 w(mPos);
-    UnkStruct_02039208 *q = &mCenterOffset;
+    Vector w(mPos);
+    Vector *q = &mCenterOffset;
     w.x = w.x + q->x;
     w.y = w.y + q->y;
     mCollider.RemoveFromColliderList();
@@ -461,11 +461,11 @@ void BombMenbo::ReactToBlueShellSlide() {
 }
 
 BOOL BombMenbo::IsOutsideView() {
-    Unk0200ace4 v;
-    v.mUnk_00 = mBoundsOffset.mUnk_04 << 12;
-    v.mUnk_04 = mBoundsOffset.mUnk_08 << 12;
-    v.mUnk_08 = mEndBoundsSize.mUnk_04 << 11;
-    v.mUnk_0c = mEndBoundsSize.mUnk_08 << 11;
+    BoundsRect v;
+    v.mUnk_00 = mBoundsOffset.mX << 12;
+    v.mUnk_04 = mBoundsOffset.mY << 12;
+    v.mUnk_08 = mEndBoundsSize.mX << 11;
+    v.mUnk_0c = mEndBoundsSize.mY << 11;
     mUnk_4b8 = 0;
     if (func_0200ae9c(&mPos, &v, gCurrentSlot) != 0) {
         mUnk_4b8 = 1;

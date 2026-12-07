@@ -12,8 +12,8 @@
 u8 gNextZIndex;
 
 static inline void func_ov010_020da410_inline(SlotPlayer *object, s32 newHeight) {
-    UnkStruct_02039208 *positionPtr = &object->mPos;
-    UnkStruct_02039208 positionCopy = *positionPtr;
+    Vector *positionPtr = &object->mPos;
+    Vector positionCopy = *positionPtr;
     positionCopy.y = newHeight;
     object->mPos = positionCopy;
 }
@@ -41,7 +41,7 @@ static inline void func_ov010_020daf10_inline3(s16 horizontal, s16 vertical) {
 
 inline RotatingPlatform::~RotatingPlatform() {}
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 BOOL ThreePartQuad::TryLocateTextureById(u32 fileId) {
     return mTextureParts.LocateTexture(FindSlotFileData(fileId)) != 0;
@@ -65,8 +65,7 @@ void ThreePartQuad::SetupWithFlipBits(s32 flipBits) {
     mScale.z = 0x40000;
 }
 
-void ThreePartQuad::DrawQuadsOfLength(UnkStruct_02039208 *drawPos, UnkStruct_02039208 *origin, s32 length,
-                                      u16 rotationAngle) {
+void ThreePartQuad::DrawQuadsOfLength(Vector *drawPos, Vector *origin, s32 length, u16 rotationAngle) {
     drawPos->SetTranslateScaleRotZTwoSidedAttr(&mScale, rotationAngle);
     s32 originY = origin->y;
     s32 currentX = origin->x;

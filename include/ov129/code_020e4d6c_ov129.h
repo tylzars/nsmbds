@@ -20,7 +20,7 @@ public:
     virtual void StartFromRecord(Unk020bbb7cA *a);
     virtual void UpdateLiveItem() = 0;
     virtual void DrawLiveItem() = 0;
-    virtual void StartAtPosWithAmount(UnkStruct_020391e8 *a, s16 b, s16 c) = 0;
+    virtual void StartAtPosWithAmount(PlaneVector *a, s16 b, s16 c) = 0;
 };
 
 class UnkStruct_020e582c : public UnkStruct_020e5954 {
@@ -29,11 +29,11 @@ public:
     ~UnkStruct_020e582c();
     virtual void UpdateLiveItem();
     virtual void DrawLiveItem();
-    virtual void StartAtPosWithAmount(UnkStruct_020391e8 *a, s16 b, s16 c);
+    virtual void StartAtPosWithAmount(PlaneVector *a, s16 b, s16 c);
 
     /* 20 */ s16 mPlayerIndex;
     /* 22 */ u8 pad_22[0x2];
-    /* 24 */ UnkStruct_020391e8 mTargetPos;
+    /* 24 */ PlaneVector mTargetPos;
     /* 30 */ s16 mAmount;
     /* 32 */ u8 pad_32[0x2];
 };
@@ -44,11 +44,11 @@ public:
     ~UnkStruct_020e5864();
     virtual void UpdateLiveItem();
     virtual void DrawLiveItem();
-    virtual void StartAtPosWithAmount(UnkStruct_020391e8 *a, s16 b, s16 c);
+    virtual void StartAtPosWithAmount(PlaneVector *a, s16 b, s16 c);
 
     /* 20 */ s16 mPlayerIndex;
     /* 22 */ u8 pad_22[0x2];
-    /* 24 */ UnkStruct_020391e8 mTargetPos;
+    /* 24 */ PlaneVector mTargetPos;
     /* 30 */ s16 mAmount;
     /* 32 */ u8 pad_32[0x2];
 };
@@ -59,11 +59,11 @@ public:
     ~UnkStruct_020e589c();
     virtual void UpdateLiveItem();
     virtual void DrawLiveItem();
-    virtual void StartAtPosWithAmount(UnkStruct_020391e8 *a, s16 b, s16 c);
+    virtual void StartAtPosWithAmount(PlaneVector *a, s16 b, s16 c);
 
     /* 20 */ s16 mPlayerIndex;
     /* 22 */ u8 pad_22[0x2];
-    /* 24 */ UnkStruct_020391e8 mTargetPos;
+    /* 24 */ PlaneVector mTargetPos;
     /* 30 */ s16 mAmount;
     /* 32 */ u8 pad_32[0x2];
 };
@@ -74,12 +74,12 @@ public:
     ~UnkStruct_020e58d4();
     virtual void UpdateLiveItem();
     virtual void DrawLiveItem();
-    virtual void StartAtPosWithIndex(UnkStruct_020391e8 *a, s16 b);
+    virtual void StartAtPosWithIndex(PlaneVector *a, s16 b);
 
     /* 20 */ s16 mPlayerIndex;
     /* 22 */ u8 pad_22[0x2];
-    /* 24 */ UnkStruct_020391e8 mUnk_24;
-    /* 30 */ UnkStruct_020391e8 mVelocity;
+    /* 24 */ PlaneVector mUnk_24;
+    /* 30 */ PlaneVector mVelocity;
     /* 3c */ s32 mSwayAmplitudeFactor;
     /* 40 */ s32 mSwayAmplitude;
     /* 44 */ s16 mSwayAngle;

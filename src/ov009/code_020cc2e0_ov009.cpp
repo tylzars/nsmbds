@@ -163,7 +163,7 @@ static inline Unk020ce6c4Fn h_020da9cc();
 static inline Unk020ce6c4Fn h_020da9d4();
 static inline Unk020ce6c4Fn h_020da9dc();
 
-const Unk020d963c gTouchRects = {{{0, 0xe0, 0xa0, 0xff, 0xbf}, {-1, 0, 0, 0, 0}}};
+const TouchRectTable gTouchRects = {{{0, 0xe0, 0xa0, 0xff, 0xbf}, {-1, 0, 0, 0, 0}}};
 const u32 data_ov009_020d9630[3] = {0x6d, 0x6e, 0x70};
 static inline Unk020dbbb0Fn h_020da6b4() {
     return &TitleSequence::NopStateHandler;
@@ -2679,8 +2679,8 @@ void TitleMenu::ClearRecordArrays() {
 }
 
 BOOL TitleMenu::IsTouchInRect() {
-    Unk020d963c v1 = gTouchRects;
-    return func_020217a0(v1.mUnk_00, gTouchX[0], gTouchY[0]) != -1;
+    TouchRectTable v1 = gTouchRects;
+    return func_020217a0(v1.mRects, gTouchX[0], gTouchY[0]) != -1;
 }
 
 BOOL TitleMenu::IsAnySlotInUse() {
@@ -3365,7 +3365,7 @@ void TitleLogoPart::FirstStartSlide(s32 a) {
     if (data_ov009_020dbbb0->mState != 17) {
         return;
     }
-    UnkStruct_02039208 soundPosition(0x42000, -0x64000, 0);
+    Vector soundPosition(0x42000, -0x64000, 0);
     StartSoundId(0x10d, &soundPosition);
     mOffsetPerFrame = 0x4000;
     SetState(1);
@@ -3375,7 +3375,7 @@ void TitleLogoPart::FirstFinishSlide(s32 a) {
     if (mOffset < 0) {
         return;
     }
-    UnkStruct_02039208 soundPosition(0x42000, 0x22000, 0);
+    Vector soundPosition(0x42000, 0x22000, 0);
     StartSoundId(0x10e, &soundPosition);
     data_ov009_020dbbb0->mViewOscillation.RequestLarge();
     data_ov009_020dbbb0->SetState(19);
@@ -3394,7 +3394,7 @@ void TitleLogoPart::SecondStartSlide(s32 a) {
     if (data_ov009_020dbbb0->mState != 15) {
         return;
     }
-    UnkStruct_02039208 soundPosition(0x90000, -0x190000, 0);
+    Vector soundPosition(0x90000, -0x190000, 0);
     StartSoundId(0x110, &soundPosition);
     mOffsetPerFrame = 0x8000;
     mOffsetAcceleration = 0x800;
@@ -3468,7 +3468,7 @@ void TitleLogoPart::ThirdStartSlide(s32 a) {
     if (data_ov009_020dbbb0->mState != 15) {
         return;
     }
-    UnkStruct_02039208 soundPosition(0x78000, -0x20000, 0);
+    Vector soundPosition(0x78000, -0x20000, 0);
     StartSoundId(0x10f, &soundPosition);
     mOffsetPerFrame = 0x8000;
     mOffsetAcceleration = 0x800;
@@ -3739,8 +3739,7 @@ void ViewOscillation::Advance() {
     s16 a = mAngle;
     u16 b = a;
     mHeightOffset = (mAmplitude * data_02080304[(b >> 4) * 2 + 1]) >> 12;
-    p->mVelocity =
-        UnkStruct_02039208(gViewLeft[0] & -0x1000, -((gViewTop[0] & -0x1000) + gViewHeight[0] + mHeightOffset), 0);
+    p->mVelocity = Vector(gViewLeft[0] & -0x1000, -((gViewTop[0] & -0x1000) + gViewHeight[0] + mHeightOffset), 0);
 }
 
 void ViewOscillation::RequestLargest() {

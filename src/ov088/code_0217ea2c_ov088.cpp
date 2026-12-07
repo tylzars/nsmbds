@@ -27,7 +27,7 @@
 #include "autoload_3/data_02085b10.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
@@ -56,11 +56,11 @@ void AJiku::FlushBufferAndDrawWithModel() {
     NNS_G3dGeFlushBuffer();
     DrawAtFourOffsets();
     {
-        UnkStruct_02039208 v1 = mPos;
+        Vector v1 = mPos;
         v1.z = v1.z - 0x400;
         func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     }
-    func_0204485c(&data_0208b6e8, mRotation.mUnk_08);
+    func_0204485c(&data_0208b6e8, mRotation.mAngleZ);
     mAJikuNsbmd.mUnk_60 = data_0208b6e8;
     mAJikuNsbmd.DrawWithScale(&mScale);
 }
@@ -113,20 +113,20 @@ void AJiku::DrawAtFourOffsets() {
     UnkStruct_020030e8 *record = mUnk_4c8;
     UnkStruct_020030e8 *recordsEnd = record + 4;
     do {
-        UnkStruct_02039208 position = mPos;
-        position.x = position.x + record->mUnk_58.mUnk_04;
-        position.y = position.y + record->mUnk_58.mUnk_08;
+        Vector position = mPos;
+        position.x = position.x + record->mUnk_58.mX;
+        position.y = position.y + record->mUnk_58.mY;
         position.x = position.x & -0x1000;
         position.y = position.y & -0x1000;
         G3_LoadMtx43(&data_02085b20);
-        static UnkStruct_02039208 v3(-0x30000, 0x8000, 0);
+        static Vector v3(-0x30000, 0x8000, 0);
         mWheelLiftNsbtx.DrawQuadsOfLength(&position, &v3, 0x60000, 0);
         record++;
     } while (record < recordsEnd);
 }
 
 void AJiku::func_ov088_0217eee8() {
-    s32 v1 = mRotation.mUnk_08;
+    s32 v1 = mRotation.mAngleZ;
     UnkStruct_020030e8 *v2 = mUnk_4c8;
     UnkStruct_020030e8 *v3 = v2 + 4;
     do {
@@ -134,7 +134,7 @@ void AJiku::func_ov088_0217eee8() {
         s32 v5;
         v5 = data_02080304[v4 * 2 + 1];
         v5 = v5 * 0x60U;
-        v2->mUnk_58 = UnkStruct_020391e8(v5, data_02080304[v4 * 2] * 0x60);
+        v2->mUnk_58 = PlaneVector(v5, data_02080304[v4 * 2] * 0x60);
         v1 += 0x4000;
         v2++;
     } while (v2 < v3);
@@ -176,14 +176,14 @@ BOOL AJiku::func_ov088_0217ed20(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mRotation.mUnk_08 = 0;
+        mRotation.mAngleZ = 0;
         func_ov088_0217ee80();
         mUnk_4b8 = &AJiku::FlushBufferAndDrawWithModel;
     } else if (v1 != -1) {
         if (mUnk_688 != 0 && (gFlags & mFlagMask) == 0) {
             SetCurrentFunc(&AJiku::func_ov088_0217ede8, 0);
         } else {
-            mRotation.mUnk_08 = mRotation.mUnk_08 + mUnk_68c;
+            mRotation.mAngleZ = mRotation.mAngleZ + mUnk_68c;
             func_ov088_0217eee8();
         }
     }
@@ -203,7 +203,7 @@ s32 AJiku::TryInitOnCreate() {
     mScale.x = 0x2000;
     mScale.y = 0x2000;
     mScale.z = 0x2000;
-    mRotation.mUnk_08 = 0;
+    mRotation.mAngleZ = 0;
     func_ov088_0217f0e4();
     func_ov088_0217eee8();
     u32 v1 = mUnk_08;

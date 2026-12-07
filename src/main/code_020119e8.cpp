@@ -137,31 +137,31 @@ void UpdateSoundRequest(void) {
     RefreshSoundBounds();
 }
 
-BOOL StartSoundId(u32 soundId, UnkStruct_02039208 *position) {
+BOOL StartSoundId(u32 soundId, Vector *position) {
     return StartSeqArcIfWithinBounds(gSoundSeqArcTable[soundId][0], gSoundSeqArcTable[soundId][1], position, 127, 0);
 }
 
-void StartSoundIdWithVolume(u32 soundId, UnkStruct_02039208 *position, s32 volume) {
+void StartSoundIdWithVolume(u32 soundId, Vector *position, s32 volume) {
     StartSeqArcIfWithinBounds(gSoundSeqArcTable[soundId][0], gSoundSeqArcTable[soundId][1], position, volume, 0);
 }
 
-void StartSoundIdUnlessRunning(u32 soundId, UnkStruct_02039208 *position) {
+void StartSoundIdUnlessRunning(u32 soundId, Vector *position) {
     StartSeqArcIfWithinBounds(gSoundSeqArcTable[soundId][0], gSoundSeqArcTable[soundId][1], position, 127, 1);
 }
 
-void StartSoundIdUnlessRunningWithVolume(u32 soundId, UnkStruct_02039208 *position, s32 volume) {
+void StartSoundIdUnlessRunningWithVolume(u32 soundId, Vector *position, s32 volume) {
     StartSeqArcIfWithinBounds(gSoundSeqArcTable[soundId][0], gSoundSeqArcTable[soundId][1], position, volume, 1);
 }
 
-void StartSoundIdStacked(u32 soundId, UnkStruct_02039208 *position) {
+void StartSoundIdStacked(u32 soundId, Vector *position) {
     StartSeqArcIfWithinBounds(gSoundSeqArcTable[soundId][0], gSoundSeqArcTable[soundId][1], position, 127, 2);
 }
 
-void StartSoundIdStackedWithVolume(u32 soundId, UnkStruct_02039208 *position, s32 volume) {
+void StartSoundIdStackedWithVolume(u32 soundId, Vector *position, s32 volume) {
     StartSeqArcIfWithinBounds(gSoundSeqArcTable[soundId][0], gSoundSeqArcTable[soundId][1], position, volume, 2);
 }
 
-void func_0201220c(u32 a, UnkStruct_02039208 *b) {
+void func_0201220c(u32 a, Vector *b) {
     StartSeqArcIfWithinBounds(gSoundSeqArcTable[a][0], gSoundSeqArcTable[a][1], b, 127, 1);
 }
 
@@ -169,7 +169,7 @@ void StopSoundId(u32 soundId) {
     StopMatchingSeqArcSlots(gSoundSeqArcTable[soundId][1], gSoundSeqArcTable[soundId][0]);
 }
 
-BOOL StartSeqArcIfWithinBounds(u32 seqArc, u32 index, UnkStruct_02039208 *position, s32 volume, s32 level) {
+BOOL StartSeqArcIfWithinBounds(u32 seqArc, u32 index, Vector *position, s32 volume, s32 level) {
     s32 f[3];
 
     if (seqArc == 41) {

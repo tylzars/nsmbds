@@ -17,11 +17,11 @@ const ChainParams gChainParams[4] = {{0x8500, 0x2600, 0x4000, 6, 0},
                                      {0x7200, 0x3800, 0x4000, 8, 0},
                                      {0x7200, 0x4800, -16384, 8, 0}};
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk02127478 data_ov010_02127478 = {CreateCarryingSegmentChain, 0xf900ca, func_ov010_020f833c};
 
-UnkStruct_020391e8 gZeroTextureOffset(0, 0);
+PlaneVector gZeroTextureOffset(0, 0);
 
 static inline Unk02127324Fn func_ov010_02127468_inline() {
     return &SegmentChain::AdvanceCarryToTargetAngle;
@@ -168,7 +168,7 @@ void NinePartQuad::DrawVerticalEdges() {
 }
 
 static inline void func_ov010_020f8e78_inline(s32 x, s32 y, s32 z) {
-    UnkStruct_02039208 v = UnkStruct_02039208(x, y, z);
+    Vector v = Vector(x, y, z);
     reg_G3_MTX_TRANS = v.x;
     reg_G3_MTX_TRANS = v.y;
     reg_G3_MTX_TRANS = v.z;
@@ -215,7 +215,7 @@ void UnkStruct_02018b68::SetupNinePartQuadSize(s32 centerWidth, s32 centerHeight
     ninePartQuad->SetupTextureParams();
 }
 
-void DrawNinePartQuad(UnkStruct_02018b68 *holders, UnkStruct_02039208 *pos) {
+void DrawNinePartQuad(UnkStruct_02018b68 *holders, Vector *pos) {
     NinePartQuad *ninePartQuad = (NinePartQuad *) holders;
     func_ov010_020f8e78_inline(pos->x, pos->y, pos->z);
     reg_G3_MTX_SCALE = 0x40000;
@@ -289,7 +289,7 @@ BOOL SegmentChain::AdvanceUntilCarriedBitSet(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
         SlotPlayer *carried = (SlotPlayer *) mCarried;
-        UnkStruct_02039208 carriedPos(mPos);
+        Vector carriedPos(mPos);
         carriedPos.y += 0x40000;
         carriedPos.z = -0x80000;
         carried->StartApproachTargetPosAndFlag(&carriedPos);
@@ -308,7 +308,7 @@ BOOL SegmentChain::AdvanceCarryUntilTimer(s32 a) {
         SetParamsFromLowBits();
     } else if (mCurrentFuncStep != -1) {
         UpdateSegmentsAndOffsets();
-        UnkStruct_02039208 carryPos(mCarryOffset);
+        Vector carryPos(mCarryOffset);
         carryPos.x += mPos.x;
         carryPos.y += mPos.y;
         ((SlotPlayer *) mCarried)->TryEnterCarriedStateAtPoint(this, &carryPos, 0, mParams->mUnk_04);
@@ -328,7 +328,7 @@ BOOL SegmentChain::AdvanceCarryToTargetAngle(s32 a) {
         BOOL reached = AdvanceAngleToTarget();
         UpdateTiltAngle();
         UpdateSegmentsAndOffsets();
-        UnkStruct_02039208 carryPos(mCarryOffset);
+        Vector carryPos(mCarryOffset);
         SlotPlayer *carried = (SlotPlayer *) mCarried;
         if (reached != 0) {
             SetCurrentFunc(func_ov010_02127460_inline(), 0);
@@ -350,7 +350,7 @@ BOOL SegmentChain::AdvanceUntilZoomMatchesMinCalls(s32 a) {
         gZoomFactorCounts[mCarriedSlot][3]++;
     } else if (mCurrentFuncStep != -1) {
         UpdateSegmentsAndOffsets();
-        UnkStruct_02039208 carryPos(mCarryOffset);
+        Vector carryPos(mCarryOffset);
         u8 carriedSlot = mCarriedSlot;
         SlotPlayer *carried = (SlotPlayer *) mCarried;
         mTimer--;
@@ -374,7 +374,7 @@ BOOL SegmentChain::AdvanceSquashGrowth(s32 a) {
         mTimer = 8;
     } else if (mCurrentFuncStep != -1) {
         UpdateSegmentsAndOffsets();
-        UnkStruct_02039208 carryPos(mCarryOffset);
+        Vector carryPos(mCarryOffset);
         SlotPlayer *carried = (SlotPlayer *) mCarried;
         mSquashAmount += 0x1000;
         mTimer--;
@@ -383,7 +383,7 @@ BOOL SegmentChain::AdvanceSquashGrowth(s32 a) {
                                                mParams->mUnk_06);
             StartSoundIdStacked(((u32 *) data_ov010_02122630)[GetSlotCharacter(mCarriedSlot)], &mPos);
             {
-                UnkStruct_02039208 tipPos(mPos.x + mTipOffset.mUnk_04, mPos.y + mTipOffset.mUnk_08, mPos.z + 0x1000);
+                Vector tipPos(mPos.x + mTipOffset.mX, mPos.y + mTipOffset.mY, mPos.z + 0x1000);
                 s16 angleSineCosine[3];
                 angleSineCosine[0] = data_02080304[((u16) mAngle >> 4) * 2 + 1];
                 angleSineCosine[1] = data_02080304[((u16) mAngle >> 4) * 2];
@@ -452,12 +452,12 @@ s32 CarryingSegmentChain::TryInitOnCreate() {
         return 0;
     }
     s32 v1 = ((u8) (data_0208b168[0]->mUnk_02 & 8) != 0) ? 0x1e0 : 0x260;
-    mEndBoundsSize.mUnk_04 = 0x260;
-    mEndBoundsSize.mUnk_08 = v1;
-    mBoundsOffset.mUnk_04 = 0;
-    mBoundsOffset.mUnk_08 = 0x20;
-    mViewBoundsSize.mUnk_04 = 0x80;
-    mViewBoundsSize.mUnk_08 = 0x60;
+    mEndBoundsSize.mX = 0x260;
+    mEndBoundsSize.mY = v1;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0x20;
+    mViewBoundsSize.mX = 0x80;
+    mViewBoundsSize.mY = 0x60;
     mCurrentFunc = 0;
     SetCurrentFunc(func_ov010_02127430_inline(), 0);
     return 1;

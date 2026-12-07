@@ -7,7 +7,7 @@
 #include "ov011/code_0212d6a0.h"
 #include "code_0205a70c.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 const s8 data_ov009_020d96cc[2][2] = {{1, 0}, {0, 0}};
 const u32 data_ov009_020d96d0[18] = {0x0, 0x2, 0x1, 0x3, 0x4, 0x5, 0x6, 0x7,  0x8,
@@ -43,7 +43,7 @@ BOOL TitleCharacterModel::TryInitModel(u8 characterIndex, s32 animationIndex) {
     return TRUE;
 }
 
-void TitleCharacterModel::DrawWithScale(UnkStruct_02039208 *a) {
+void TitleCharacterModel::DrawWithScale(Vector *a) {
     mUnk_004.mDrawFlags = mUnk_004.mDrawFlags & ~0x10;
     mUnk_004.Draw(&data_0208b6e8, a, mUnk_3c8[1], 0, gMaterialDiffuse, gMaterialAmbient, 0);
 }

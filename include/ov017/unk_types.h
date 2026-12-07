@@ -27,7 +27,7 @@ public:
 
     /* 3f4 */ Unk02133d1cFn mCurrentFunc;
     /* 3fc */ ThunderJugem *mOwner;
-    /* 400 */ UnkStruct_02039208 mContactPositions[2];
+    /* 400 */ Vector mContactPositions[2];
     /* 420 */ s32 mColliderOffsetX;
     /* 424 */ s32 mColliderOffsetY;
     /* 428 */ s32 mColliderHalfWidth;
@@ -53,7 +53,7 @@ public:
 };
 
 class ThunderJugem;
-struct UnkStruct_020a4820;
+struct Collider;
 
 typedef BOOL (ThunderJugem::*Unk0212f900Fn)();
 
@@ -110,16 +110,16 @@ public:
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     BOOL StartHurtOrDefeat();
 
     /* 4bc */ Unk0212f900Fn *mCurrentFuncEntry;
     /* 4c0 */ Unk0212f900Fn *mSavedFuncEntry;
     /* 4c4 */ s32 mCarriedObjectId;
-    /* 4c8 */ UnkStruct_02039208 mThrowNodePos;
-    /* 4d8 */ UnkStruct_02039208 mCarryNodePos;
-    /* 4e8 */ UnkStruct_02039208 mCircleCenter;
+    /* 4c8 */ Vector mThrowNodePos;
+    /* 4d8 */ Vector mCarryNodePos;
+    /* 4e8 */ Vector mCircleCenter;
     /* 4f8 */ s32 mGroundContactHeight;
     /* 4fc */ s32 mHomeHeight;
     /* 500 */ s32 mSwoopSpeedPerCall;
@@ -188,7 +188,7 @@ public:
     /* 5ae */ u8 mFogState;
 };
 
-ThunderJugemLightning *CreateThunderJugemLightningObject(UnkStruct_02039208 *a);
+ThunderJugemLightning *CreateThunderJugemLightningObject(Vector *a);
 
 extern Unk0212f900Fn data_ov017_02133e40;
 extern Unk0212f900Fn data_ov017_02133e60;
@@ -196,8 +196,8 @@ extern Unk0212f900Fn data_ov017_02133e70;
 extern Unk0212f900Fn data_ov017_02133e78;
 extern const Unk0216c014 data_ov017_02133928;
 extern const Unk0216c014 data_ov017_02133938;
-extern const Unk020a47a0 data_ov017_02133948;
-extern const Unk020a47a0 data_ov017_02133964;
+extern const ColliderParams data_ov017_02133948;
+extern const ColliderParams data_ov017_02133964;
 extern const u8 data_ov017_02133894[4];
 extern const s16 data_ov017_02133898[2];
 extern const s32 data_ov017_021338ac[2];

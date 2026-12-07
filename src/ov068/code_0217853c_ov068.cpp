@@ -16,7 +16,7 @@
 #include "autoload_3/data_0208b6e8.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Process *func_ov068_02178f08(void) {
     return new UnkStruct_02179434;
@@ -32,7 +32,7 @@ BOOL func_ov068_02178ea8(void) {
 }
 
 Unk0204c9a4W data_ov068_02179420 = {{func_ov068_02178f08, 0x6e, 0x80}, func_ov068_02178ea8};
-const Unk020a47a0 data_ov068_02179088 = {0x0, 0x0, 0xa000, 0xa000, 0x4, 0x0, 0x91, 0x0, 0x0, func_ov000_02098c78};
+const ColliderParams data_ov068_02179088 = {0x0, 0x0, 0xa000, 0xa000, 0x4, 0x0, 0x91, 0x0, 0x0, func_ov000_02098c78};
 
 BOOL UnkStruct_02179434::SetCurrentFunc(Unk02179434Fn newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
@@ -123,12 +123,12 @@ s32 UnkStruct_02179434::TryInitOnCreate() {
     if ((mUnk_08 & 0x20) != 0) {
         mPos.y = mPos.y - 0x8000;
     }
-    mEndBoundsSize.mUnk_04 = 0x150;
-    mEndBoundsSize.mUnk_08 = 0x150;
-    mBoundsOffset.mUnk_04 = 0;
-    mBoundsOffset.mUnk_08 = 0;
-    mViewBoundsSize.mUnk_04 = 0x30;
-    mViewBoundsSize.mUnk_08 = 0x30;
+    mEndBoundsSize.mX = 0x150;
+    mEndBoundsSize.mY = 0x150;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0;
+    mViewBoundsSize.mX = 0x30;
+    mViewBoundsSize.mY = 0x30;
     mDepthIndex = mUnk_08 & 1;
     mPos.z = data_ov000_020c4ed8[mDepthIndex];
     mUnk_580 = data_ov068_02179088;
@@ -140,7 +140,7 @@ s32 UnkStruct_02179434::TryInitOnCreate() {
     mCenterOffset.z = 0;
     mUnk_59e = 0;
     mUnk_59c = 0;
-    mRotation.mUnk_06 = 0;
+    mRotation.mAngleY = 0;
     mVelocity.x = 0;
     mVelocity.y = 0;
     mVelocity.z = 0;
@@ -154,7 +154,7 @@ BOOL UnkStruct_02179434::AdvanceNormalState() {
     return TRUE;
 }
 
-void UnkStruct_02179434::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
+void UnkStruct_02179434::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     Unk02179434Fn f = &UnkStruct_02179434::func_ov068_02178c78;
     BOOL e = mCurrentFunc == f;
     if (e != 0) {
@@ -165,12 +165,12 @@ void UnkStruct_02179434::ResolveContactWithPlayer(UnkStruct_020a4820 *a, Reactiv
 }
 
 s32 UnkStruct_02179434::DrawObject() {
-    UnkStruct_02039208 v1 = mPos;
-    UnkStruct_020391f8 v2 = mRotation;
+    Vector v1 = mPos;
+    Rotation v2 = mRotation;
     v1.y = v1.y + mUnk_59c;
     func_ov000_020a04c0(&v1, &v2, 1);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    ConcatRotationsYXZ(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
     RefreshDrawScale();
     mUnk_3f4.mUnk_60 = data_0208b6e8;
     mUnk_3f4.DrawWithScale(&mDrawScale);

@@ -26,7 +26,7 @@ Unk020ab18cA data_ov054_0216d750 = {-0xb000,
                                     (Unk020abcfcFn) RecordStrikerSlotAndStartBump,
                                     (Unk020abcfcFn) RecordSideContact};
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 inline UnkStruct_0216d774::~UnkStruct_0216d774() {}
 
@@ -125,7 +125,7 @@ void UnkStruct_0216d774::CreateAtPosition() {
     u8 v3 = mUnk_4c0;
     u8 v4 = mUnk_4c2;
     u32 e = v2 | 0x80000 | (v4 << 31) | (v3 << 5);
-    UnkStruct_02039208 v1(mPos);
+    Vector v1(mPos);
     CreateWithStartValues(0x1f, e, &v1, 0, 0, 0);
     if (v2 != 2) {
         StartSoundId(0x174, &mPos);
@@ -167,25 +167,25 @@ BOOL UnkStruct_0216d774::func_ov054_02157fc4() {
             mVelocity.y = -0x2000;
         }
         if (mVelocity.y > 0) {
-            mUnk_3f4.mUnk_04 = mUnk_3f4.mUnk_04 + 0x80;
-            if (mUnk_3f4.mUnk_04 >= 0x1480) {
-                mUnk_3f4.mUnk_04 = 0x1480;
+            mUnk_3f4.mX = mUnk_3f4.mX + 0x80;
+            if (mUnk_3f4.mX >= 0x1480) {
+                mUnk_3f4.mX = 0x1480;
             }
         } else {
-            mUnk_3f4.mUnk_04 = mUnk_3f4.mUnk_04 - 0x80;
-            if (mUnk_3f4.mUnk_04 <= 0x1000) {
-                mUnk_3f4.mUnk_04 = 0x1000;
+            mUnk_3f4.mX = mUnk_3f4.mX - 0x80;
+            if (mUnk_3f4.mX <= 0x1000) {
+                mUnk_3f4.mX = 0x1000;
             }
         }
-        mUnk_3f4.mUnk_08 = mUnk_3f4.mUnk_04;
+        mUnk_3f4.mY = mUnk_3f4.mX;
         AdvancePosByVelocity();
         func_ov054_021582b0();
         if (mHomeY >= mPos.y) {
             mPos.y = mHomeY;
             mUnk_40b = 0;
             mUnk_40c = 0;
-            mUnk_3f4.mUnk_04 = 0x1000;
-            mUnk_3f4.mUnk_08 = 0x1000;
+            mUnk_3f4.mX = 0x1000;
+            mUnk_3f4.mY = 0x1000;
             gTileMapView->WriteTileValueFromTable((mPos.x - 0x8000) >> 12, -((mPos.y + 0x10000) >> 12), 1, 0);
             SetPointValue(mUnk_49c.x, mUnk_49c.y, 1);
             mUnk_4c1 = 1;
@@ -209,25 +209,25 @@ BOOL UnkStruct_0216d774::func_ov054_02157e38() {
             mVelocity.y = 0x2000;
         }
         if (mVelocity.y > 0) {
-            mUnk_3f4.mUnk_04 = mUnk_3f4.mUnk_04 + 0x80;
-            if (mUnk_3f4.mUnk_04 >= 0x1480) {
-                mUnk_3f4.mUnk_04 = 0x1480;
+            mUnk_3f4.mX = mUnk_3f4.mX + 0x80;
+            if (mUnk_3f4.mX >= 0x1480) {
+                mUnk_3f4.mX = 0x1480;
             }
         } else {
-            mUnk_3f4.mUnk_04 = mUnk_3f4.mUnk_04 - 0x80;
-            if (mUnk_3f4.mUnk_04 <= 0x1000) {
-                mUnk_3f4.mUnk_04 = 0x1000;
+            mUnk_3f4.mX = mUnk_3f4.mX - 0x80;
+            if (mUnk_3f4.mX <= 0x1000) {
+                mUnk_3f4.mX = 0x1000;
             }
         }
-        mUnk_3f4.mUnk_08 = mUnk_3f4.mUnk_04;
+        mUnk_3f4.mY = mUnk_3f4.mX;
         AdvancePosByVelocity();
         func_ov054_021582b0();
         if (mHomeY <= mPos.y) {
             mPos.y = mHomeY;
             mUnk_40b = 0;
             mUnk_40c = 0;
-            mUnk_3f4.mUnk_04 = 0x1000;
-            mUnk_3f4.mUnk_08 = 0x1000;
+            mUnk_3f4.mX = 0x1000;
+            mUnk_3f4.mY = 0x1000;
             gTileMapView->WriteTileValueFromTable((mPos.x - 0x8000) >> 12, -((mPos.y + 0x10000) >> 12), 1, 0);
             SetPointValue(mUnk_49c.x, mUnk_49c.y, 1);
             mUnk_4c1 = 1;
@@ -257,8 +257,8 @@ s32 UnkStruct_0216d774::TryInitOnCreate() {
     mUnk_48c.x = mScale.x;
     mUnk_48c.y = mScale.y;
     mUnk_48c.z = mScale.z;
-    mUnk_4ac.mUnk_04 = 0x1000;
-    mUnk_4ac.mUnk_08 = 0x1000;
+    mUnk_4ac.mX = 0x1000;
+    mUnk_4ac.mY = 0x1000;
     mUnk_41c.InitFromRecord(this, &data_ov054_0216d750, 0, 0, &mUnk_48c);
     mUnk_41c.AddToList();
     mChainCount = 1;
@@ -287,12 +287,10 @@ s32 UnkStruct_0216d774::AdvanceOnExecute() {
 }
 
 s32 UnkStruct_0216d774::DrawObject() {
-    AddMainOamEntriesScrolled(data_ov011_0212f180[8], mPos.x, mPos.y + mUnk_3f4.mUnk_08 * 8, 0x20, 0, 0, &mUnk_3f4, 0,
-                              0, 0);
+    AddMainOamEntriesScrolled(data_ov011_0212f180[8], mPos.x, mPos.y + mUnk_3f4.mY * 8, 0x20, 0, 0, &mUnk_3f4, 0, 0, 0);
     if (mUnk_4c1 == 0) {
         AddMainOamEntriesScrolled(data_ov011_0212f0d8[mUnk_4be], mPos.x,
-                                  mPos.y + MUL_FIXED12_ROUNDED(mUnk_4ac.mUnk_08, 0x8000), 0x20, 0, 3, &mUnk_4ac, 0, 0,
-                                  0);
+                                  mPos.y + MUL_FIXED12_ROUNDED(mUnk_4ac.mY, 0x8000), 0x20, 0, 3, &mUnk_4ac, 0, 0, 0);
     }
     return 1;
 }

@@ -719,9 +719,9 @@ void UnkStruct_02132710::func_ov130_021326ac(s32 a) {
 }
 
 void UnkStruct_02132710::func_ov130_0213266c() {
-    UnkStruct_020391e8 v1;
-    v1.mUnk_04 = mUnk_44;
-    v1.mUnk_08 = mUnk_48;
+    PlaneVector v1;
+    v1.mX = mUnk_44;
+    v1.mY = mUnk_48;
     StartLinearMove(&v1, 0x20000);
 }
 
@@ -748,9 +748,9 @@ void UnkStruct_02132574::func_ov130_02132528(s32 a) {
 }
 
 void UnkStruct_02132574::func_ov130_021324e8() {
-    UnkStruct_020391e8 v1;
-    v1.mUnk_04 = mUnk_44;
-    v1.mUnk_08 = mUnk_48;
+    PlaneVector v1;
+    v1.mX = mUnk_44;
+    v1.mY = mUnk_48;
     StartLinearMove(&v1, 0x20000);
 }
 
@@ -793,9 +793,9 @@ void UnkStruct_021323a8::func_ov130_02132354() {
 }
 
 void UnkStruct_021323a8::func_ov130_02132314() {
-    UnkStruct_020391e8 v1;
-    v1.mUnk_04 = mUnk_44;
-    v1.mUnk_08 = mUnk_48;
+    PlaneVector v1;
+    v1.mX = mUnk_44;
+    v1.mY = mUnk_48;
     StartLinearMove(&v1, 0x8000);
 }
 

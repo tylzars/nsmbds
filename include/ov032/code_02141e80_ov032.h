@@ -47,11 +47,11 @@ public:
 
     /* 3f4 */ UnkStruct_020194e0 mVPakkunNsbmdAndNsbca;
     /* 49c */ Unk02143a00Fn mCurrentFunc;
-    /* 4a4 */ UnkStruct_02039208 mUnk_4a4;
-    /* 4b4 */ UnkStruct_02039208 mUnk_4b4;
-    /* 4c4 */ UnkStruct_020391e8 mUnk_4c4;
-    /* 4d0 */ UnkStruct_020391e8 mUnk_4d0;
-    /* 4dc */ UnkStruct_020a4820 mUnk_4dc;
+    /* 4a4 */ Vector mUnk_4a4;
+    /* 4b4 */ Vector mUnk_4b4;
+    /* 4c4 */ PlaneVector mUnk_4c4;
+    /* 4d0 */ PlaneVector mUnk_4d0;
+    /* 4dc */ Collider mUnk_4dc;
     /* 58c */ s32 mUnk_58c;
     /* 590 */ s16 mUnk_590;
     /* 592 */ s16 mUnk_592;
@@ -83,5 +83,5 @@ extern const s32 data_ov032_021438dc[];
 extern const s32 data_ov032_021438ec[];
 extern const s32 data_ov032_021438fc[];
 extern const s32 data_ov032_0214390c[];
-extern const Unk020a47a0 data_ov032_0214391c;
+extern const ColliderParams data_ov032_0214391c;
 extern const s16 data_ov032_02143938[];

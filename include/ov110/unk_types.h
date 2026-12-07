@@ -9,7 +9,7 @@
 class WAwa;
 typedef BOOL (WAwa::*Unk0218a814Fn)();
 
-class UnkStruct_020a4820;
+class Collider;
 
 // WAwa: awa is Japanese for bubbles or foam.
 class WAwa : public UnkStruct_020ce83c {
@@ -25,7 +25,7 @@ public:
     virtual void ReactToPlayerAttack();
     virtual void ReactToPowerThreeContact();
     virtual void ReactToStomp();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     BOOL func_ov110_02189de0();
     BOOL func_ov110_02189e78();
     BOOL func_ov110_02189efc();
@@ -52,7 +52,7 @@ public:
     /* 4d6 */ u8 pad_4d6[2];
 };
 
-extern const Unk020a47a0 data_ov110_0218a724;
+extern const ColliderParams data_ov110_0218a724;
 extern Unk0218a814Fn gWAwaDefaultFuncEntry;
 extern Unk0218a814Fn data_ov110_0218a948;
 extern Unk0218a814Fn data_ov110_0218a950;

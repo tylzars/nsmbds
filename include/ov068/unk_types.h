@@ -12,7 +12,7 @@
 class UnkStruct_02179194;
 typedef BOOL (UnkStruct_02179194::*Unk02179194Fn)(s32);
 
-class UnkStruct_020a4820;
+class Collider;
 
 class UnkStruct_02179194 : public ReactiveObject {
 public:
@@ -35,8 +35,8 @@ public:
     virtual void StopSlide();
     virtual s32 ReactToHazard();
     virtual void ReactToGroundPoundDive();
-    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     BOOL func_ov068_02175fc0(ReactiveObject *a);
     BOOL func_ov068_021767c0(s32 a);
@@ -51,7 +51,7 @@ public:
     /* 49c */ UnkStruct_02019948 mMetShellNsbmd;
     /* 52c */ Unk02179194Fn mCurrentFunc;
     /* 534 */ Unk02179194Fn mPrevFunc;
-    /* 53c */ Unk020a47a0 mUnk_53c;
+    /* 53c */ ColliderParams mUnk_53c;
     /* 558 */ Unk0216c014 mUnk_558;
     /* 564 */ Unk0216c014 mUnk_564;
     /* 570 */ Unk0216c014 mUnk_570;
@@ -71,12 +71,12 @@ extern const Unk0216c014 data_ov068_02178f80;
 extern const Unk0216c014 data_ov068_02178f8c;
 extern const Unk0216c014 data_ov068_02178f98;
 extern const Unk0216c014 data_ov068_02178fa4;
-extern const Unk020a47a0 data_ov068_02178fb4;
+extern const ColliderParams data_ov068_02178fb4;
 
 class TogeMetBody;
 typedef BOOL (TogeMetBody::*Unk021792e4Fn)(s32);
 
-class UnkStruct_020a4820;
+class Collider;
 
 // TogeMetBody: toge is Japanese for a spike.
 class TogeMetBody : public ReactiveObject {
@@ -91,7 +91,7 @@ public:
     virtual BOOL AdvanceDefeatedFlightState();
     virtual BOOL AdvanceSoundStartedFlightState();
     virtual s32 ReactToHazard();
-    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     BOOL func_ov068_02177ba4(s32 a);
     BOOL func_ov068_02177cb0(s32 a);
@@ -100,7 +100,7 @@ public:
 
     /* 3f4 */ UnkStruct_020194e0 mTogeMetBodyNsbmdAndMetNsbca;
     /* 49c */ Unk021792e4Fn mCurrentFunc;
-    /* 4a4 */ UnkStruct_02039208 mUnk_4a4;
+    /* 4a4 */ Vector mUnk_4a4;
     /* 4b4 */ UnkStruct_020030d8 mUnk_4b4[64];
     /* 7b4 */ s32 mUnk_7b4;
     /* 7b8 */ s8 mCurrentFuncStep;
@@ -128,13 +128,13 @@ extern const s32 data_ov068_0217901c[4];
 extern const u8 data_ov068_02178fdc[4];
 extern const u8 data_ov068_02178fd4[4];
 extern const u8 data_ov068_02178fd0[4];
-extern const Unk020a47a0 data_ov068_0217906c;
+extern const ColliderParams data_ov068_0217906c;
 extern const Unk0216c014 data_ov068_02178ff0;
 
 class UnkStruct_02179434;
 typedef BOOL (UnkStruct_02179434::*Unk02179434Fn)(s32);
 
-class UnkStruct_020a4820;
+class Collider;
 
 class UnkStruct_02179434 : public ReactiveObject {
 public:
@@ -145,7 +145,7 @@ public:
     virtual void NotifyEndRequested();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     BOOL func_ov068_02178b9c(s32 a);
     BOOL func_ov068_02178c78(s32 a);
     void func_ov068_02178d24();
@@ -158,7 +158,7 @@ public:
     /* 558 */ UnkStruct_02018f28 mUnk_558;
     /* 570 */ u8 pad_570[8];
     /* 578 */ Unk02179434Fn mCurrentFunc;
-    /* 580 */ Unk020a47a0 mUnk_580;
+    /* 580 */ ColliderParams mUnk_580;
     /* 59c */ s16 mUnk_59c;
     /* 59e */ u8 mUnk_59e;
     /* 59f */ u8 mUnk_59f;
@@ -166,4 +166,4 @@ public:
     /* 5a1 */ u8 pad_5a1[3];
 };
 
-extern const Unk020a47a0 data_ov068_02179088;
+extern const ColliderParams data_ov068_02179088;

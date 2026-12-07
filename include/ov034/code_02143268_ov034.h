@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-struct Unk020a47a0;
+struct ColliderParams;
 
-extern const Unk020a47a0 data_ov034_02144fe0;
+extern const ColliderParams data_ov034_02144fe0;

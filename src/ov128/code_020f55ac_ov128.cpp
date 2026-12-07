@@ -52,18 +52,18 @@ s32 data_ov128_021009ec[2] = {36, 47};
 Unk02100a34 data_ov128_02100a34 = {func_ov128_020f7860, 357, 357, 1, 30, data_ov128_021009ec};
 
 void EdgeShot::Clear() {
-    mPos.mUnk_04 = 0;
-    mPos.mUnk_08 = 0;
-    mVelocity.mUnk_04 = 0;
-    mVelocity.mUnk_08 = 0;
+    mPos.mX = 0;
+    mPos.mY = 0;
+    mVelocity.mX = 0;
+    mVelocity.mY = 0;
     mIsActive = 0;
 }
 
-void EdgeShot::Start(UnkStruct_020391e8 *startPos, UnkStruct_020391e8 *velocity) {
-    mPos.mUnk_04 = startPos->mUnk_04;
-    mPos.mUnk_08 = startPos->mUnk_08;
-    mVelocity.mUnk_04 = velocity->mUnk_04;
-    mVelocity.mUnk_08 = velocity->mUnk_08;
+void EdgeShot::Start(PlaneVector *startPos, PlaneVector *velocity) {
+    mPos.mX = startPos->mX;
+    mPos.mY = startPos->mY;
+    mVelocity.mX = velocity->mX;
+    mVelocity.mY = velocity->mY;
     mIsActive = 1;
 }
 
@@ -71,9 +71,9 @@ void EdgeShot::Advance() {
     if (mIsActive == 0) {
         return;
     }
-    mPos.mUnk_04 += mVelocity.mUnk_04;
-    mPos.mUnk_08 += mVelocity.mUnk_08;
-    if (mPos.mUnk_04 < -65536 || mPos.mUnk_04 >= 1179648 || mPos.mUnk_08 < -131072 || mPos.mUnk_08 > 917504) {
+    mPos.mX += mVelocity.mX;
+    mPos.mY += mVelocity.mY;
+    if (mPos.mX < -65536 || mPos.mX >= 1179648 || mPos.mY < -131072 || mPos.mY > 917504) {
         mIsActive = 0;
     }
 }
@@ -82,145 +82,145 @@ void EdgeShot::Draw() {
     if (mIsActive == 0) {
         return;
     }
-    DrawEntriesOnLower(data_ov127_020b53c8, mPos.mUnk_04 / 4096, mPos.mUnk_08 / 4096, -1, -1);
+    DrawEntriesOnLower(data_ov127_020b53c8, mPos.mX / 4096, mPos.mY / 4096, -1, -1);
 }
 
-BOOL EdgeShot::IsWithinRadius(UnkStruct_020391e8 *targetPos) {
-    UnkStruct_020391e8 delta = ComputePairDifference(&mPos, &targetPos->mUnk_04);
-    s32 firstSquare = (s32) (((s64) delta.mUnk_04 * delta.mUnk_04 + 0x800) >> 12);
-    s32 secondSquare = (s32) (((s64) delta.mUnk_08 * delta.mUnk_08 + 0x800) >> 12);
+BOOL EdgeShot::IsWithinRadius(PlaneVector *targetPos) {
+    PlaneVector delta = ComputePairDifference(&mPos, &targetPos->mX);
+    s32 firstSquare = (s32) (((s64) delta.mX * delta.mX + 0x800) >> 12);
+    s32 secondSquare = (s32) (((s64) delta.mY * delta.mY + 0x800) >> 12);
     return firstSquare + secondSquare <= 147456;
 }
 
-void DraggedActor::Reset(s32 touchIndex, UnkStruct_020391e8 *startPos) {
+void DraggedActor::Reset(s32 touchIndex, PlaneVector *startPos) {
     mTouchIndex = touchIndex;
-    mPos.mUnk_04 = startPos->mUnk_04;
-    mPos.mUnk_08 = startPos->mUnk_08;
-    UnkStruct_020391e8 *posRef = &mPos;
-    mPrevPos.mUnk_04 = posRef->mUnk_04;
-    mPrevPos.mUnk_08 = posRef->mUnk_08;
-    UnkStruct_020391e8 *prevPosRef = &mPrevPos;
-    mHomePos.mUnk_04 = prevPosRef->mUnk_04;
-    mHomePos.mUnk_08 = prevPosRef->mUnk_08;
+    mPos.mX = startPos->mX;
+    mPos.mY = startPos->mY;
+    PlaneVector *posRef = &mPos;
+    mPrevPos.mX = posRef->mX;
+    mPrevPos.mY = posRef->mY;
+    PlaneVector *prevPosRef = &mPrevPos;
+    mHomePos.mX = prevPosRef->mX;
+    mHomePos.mY = prevPosRef->mY;
     mState = 1;
     mImageShownFrames = 0;
     mImageIndex = 0;
     mIsDragging = 0;
-    mVelocity.mUnk_04 = 0;
-    mVelocity.mUnk_08 = 0;
+    mVelocity.mX = 0;
+    mVelocity.mY = 0;
     mUnk_4d = 0;
     mBlinkRemaining = 0;
     mIsMoveSoundPending = 0;
-    mTouchOffset.mUnk_04 = 0;
-    mTouchOffset.mUnk_08 = 14;
+    mTouchOffset.mX = 0;
+    mTouchOffset.mY = 14;
 }
 
 void DraggedActor::AdvanceMoveToTouch() {
     mUnk_4d = 0;
-    mPrevPos.mUnk_04 = mPos.mUnk_04;
-    mPrevPos.mUnk_08 = mPos.mUnk_08;
+    mPrevPos.mX = mPos.mX;
+    mPrevPos.mY = mPos.mY;
     if (mBlinkRemaining > 0) {
         mBlinkRemaining--;
     }
     RefreshTouchPos();
     if (mState == 1) {
-        if (*(volatile s32 *) &mVelocity.mUnk_04 != 0 || mVelocity.mUnk_08 != 0) {
-            mPos.mUnk_04 += mVelocity.mUnk_04;
-            mPos.mUnk_08 += mVelocity.mUnk_08;
+        if (*(volatile s32 *) &mVelocity.mX != 0 || mVelocity.mY != 0) {
+            mPos.mX += mVelocity.mX;
+            mPos.mY += mVelocity.mY;
             s32 velocityLength = mVelocity.ComputeLength();
             if (velocityLength - 512 < 0) {
-                mVelocity.mUnk_04 = 0;
-                mVelocity.mUnk_08 = 0;
+                mVelocity.mX = 0;
+                mVelocity.mY = 0;
             } else if (mVelocity.TryNormalize() == 0) {
-                mVelocity.mUnk_04 = 0;
-                mVelocity.mUnk_08 = 0;
+                mVelocity.mX = 0;
+                mVelocity.mY = 0;
             } else {
                 mVelocity.MultiplyInPlace(velocityLength - 512);
             }
         } else if (data_0208b4c8[mTouchIndex].mDown != 0) {
-            UnkStruct_020391e8 dragDelta;
-            mPos.mUnk_04 = (data_0208b4c8[mTouchIndex].mX - mTouchOffset.mUnk_04) << 12;
-            mPos.mUnk_08 = (data_0208b4c8[mTouchIndex].mY - mTouchOffset.mUnk_08) << 12;
-            s32 rowDelta = mPos.mUnk_08 - mPrevPos.mUnk_08;
-            dragDelta.mUnk_04 = mPos.mUnk_04 - mPrevPos.mUnk_04;
-            dragDelta.mUnk_08 = rowDelta;
+            PlaneVector dragDelta;
+            mPos.mX = (data_0208b4c8[mTouchIndex].mX - mTouchOffset.mX) << 12;
+            mPos.mY = (data_0208b4c8[mTouchIndex].mY - mTouchOffset.mY) << 12;
+            s32 rowDelta = mPos.mY - mPrevPos.mY;
+            dragDelta.mX = mPos.mX - mPrevPos.mX;
+            dragDelta.mY = rowDelta;
             s32 dragDistance = dragDelta.ComputeLength();
             if (mIsDragging == 1 && dragDistance >= 65536) {
                 if (dragDelta.TryNormalize() != 0) {
-                    mPos.mUnk_04 = mPrevPos.mUnk_04;
-                    mPos.mUnk_08 = mPrevPos.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
+                    mPos.mX = mPrevPos.mX;
+                    mPos.mY = mPrevPos.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
                 }
             } else if (dragDistance >= 16384) {
                 if (dragDelta.TryNormalize() != 0) {
-                    mPos.mUnk_04 = mPrevPos.mUnk_04;
-                    mPos.mUnk_08 = mPrevPos.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
+                    mPos.mX = mPrevPos.mX;
+                    mPos.mY = mPrevPos.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
                 }
             } else {
-                s32 touchColumn = data_0208b4c8[mTouchIndex].mX - mTouchOffset.mUnk_04;
-                s32 touchRow = data_0208b4c8[mTouchIndex].mY - mTouchOffset.mUnk_08;
-                mPos.mUnk_04 = touchColumn << 12;
-                mPos.mUnk_08 = touchRow << 12;
+                s32 touchColumn = data_0208b4c8[mTouchIndex].mX - mTouchOffset.mX;
+                s32 touchRow = data_0208b4c8[mTouchIndex].mY - mTouchOffset.mY;
+                mPos.mX = touchColumn << 12;
+                mPos.mY = touchRow << 12;
                 mIsDragging = 1;
             }
             mIsMoveSoundPending = 1;
         }
     }
-    if (mPos.mUnk_04 < 65536) {
-        mPos.mUnk_04 = 65536;
-    } else if (mPos.mUnk_04 > 983040) {
-        mPos.mUnk_04 = 983040;
+    if (mPos.mX < 65536) {
+        mPos.mX = 65536;
+    } else if (mPos.mX > 983040) {
+        mPos.mX = 983040;
     }
-    if (mPos.mUnk_08 < 32768) {
-        mPos.mUnk_08 = 32768;
-    } else if (mPos.mUnk_08 > 688128) {
-        mPos.mUnk_08 = 688128;
+    if (mPos.mY < 32768) {
+        mPos.mY = 32768;
+    } else if (mPos.mY > 688128) {
+        mPos.mY = 688128;
     }
     AdvanceState();
 }
 
 void DraggedActor::RefreshTouchPos() {
-    mPrevTouchPos.mUnk_04 = mTouchPos.mUnk_04;
-    mPrevTouchPos.mUnk_08 = mTouchPos.mUnk_08;
+    mPrevTouchPos.mX = mTouchPos.mX;
+    mPrevTouchPos.mY = mTouchPos.mY;
     if (mIsDragging == 0) {
         s32 touchIndex = mTouchIndex;
         BOOL isNewPress = 0;
@@ -228,22 +228,22 @@ void DraggedActor::RefreshTouchPos() {
             isNewPress = 1;
         }
         if (isNewPress != 0) {
-            mTouchPos.mUnk_04 = data_0208b4c8[touchIndex].mX - mTouchOffset.mUnk_04;
-            mTouchPos.mUnk_08 = data_0208b4c8[mTouchIndex].mY - mTouchOffset.mUnk_08;
-            mPrevTouchPos.mUnk_04 = mTouchPos.mUnk_04;
-            mPrevTouchPos.mUnk_08 = mTouchPos.mUnk_08;
+            mTouchPos.mX = data_0208b4c8[touchIndex].mX - mTouchOffset.mX;
+            mTouchPos.mY = data_0208b4c8[mTouchIndex].mY - mTouchOffset.mY;
+            mPrevTouchPos.mX = mTouchPos.mX;
+            mPrevTouchPos.mY = mTouchPos.mY;
         }
     } else if (data_0208b4c8[mTouchIndex].mDown == 0) {
         mIsDragging = 0;
     } else {
-        mTouchPos.mUnk_04 = data_0208b4c8[mTouchIndex].mX - mTouchOffset.mUnk_04;
-        mTouchPos.mUnk_08 = data_0208b4c8[mTouchIndex].mY - mTouchOffset.mUnk_08;
+        mTouchPos.mX = data_0208b4c8[mTouchIndex].mX - mTouchOffset.mX;
+        mTouchPos.mY = data_0208b4c8[mTouchIndex].mY - mTouchOffset.mY;
     }
 }
 
 void DraggedActor::RefreshTouchAndAdvanceState() {
-    mPrevPos.mUnk_04 = mPos.mUnk_04;
-    mPrevPos.mUnk_08 = mPos.mUnk_08;
+    mPrevPos.mX = mPos.mX;
+    mPrevPos.mY = mPos.mY;
     RefreshTouchPos();
     AdvanceState();
 }
@@ -258,7 +258,7 @@ void DraggedActor::AdvanceState() {
             mImageShownFrames = 0;
             mImageIndex++;
             if (mIsMoveSoundPending == 1) {
-                func_ov130_02123270(190, mPos.mUnk_04);
+                func_ov130_02123270(190, mPos.mX);
                 mIsMoveSoundPending = 0;
             }
             if (mImageIndex >= 2) {
@@ -272,7 +272,7 @@ void DraggedActor::AdvanceState() {
             }
             mImageShownFrames = 0;
             mImageIndex = 0;
-            func_ov130_02123270(356, mPos.mUnk_04);
+            func_ov130_02123270(356, mPos.mX);
             mState = 3;
             break;
         case 3:
@@ -294,11 +294,11 @@ void DraggedActor::AdvanceState() {
             if (mBlinkRemaining > 180) {
                 return;
             }
-            mPos.mUnk_04 = mHomePos.mUnk_04;
-            mPos.mUnk_08 = mHomePos.mUnk_08;
-            UnkStruct_020391e8 *posRef = &mPos;
-            mPrevPos.mUnk_04 = posRef->mUnk_04;
-            mPrevPos.mUnk_08 = posRef->mUnk_08;
+            mPos.mX = mHomePos.mX;
+            mPos.mY = mHomePos.mY;
+            PlaneVector *posRef = &mPos;
+            mPrevPos.mX = posRef->mX;
+            mPrevPos.mY = posRef->mY;
             mState = 1;
             break;
     }
@@ -320,15 +320,14 @@ void DraggedActor::Draw() {
         case 0:
             break;
         case 1:
-            DrawEntriesOnLower(data_ov127_020b4c68[mImageIndex + mTouchIndex * 2], mPos.mUnk_04 / 4096,
-                               mPos.mUnk_08 / 4096, -1, -1);
-            break;
-        case 2:
-            DrawEntriesOnLower(data_ov127_020b4b24[mTouchIndex * 2 + 1], mPos.mUnk_04 / 4096, mPos.mUnk_08 / 4096, -1,
+            DrawEntriesOnLower(data_ov127_020b4c68[mImageIndex + mTouchIndex * 2], mPos.mX / 4096, mPos.mY / 4096, -1,
                                -1);
             break;
+        case 2:
+            DrawEntriesOnLower(data_ov127_020b4b24[mTouchIndex * 2 + 1], mPos.mX / 4096, mPos.mY / 4096, -1, -1);
+            break;
         case 3:
-            DrawEntriesOnLower(data_ov127_020b4b24[mImageIndex + 8], mPos.mUnk_04 / 4096, mPos.mUnk_08 / 4096, -1, -1);
+            DrawEntriesOnLower(data_ov127_020b4b24[mImageIndex + 8], mPos.mX / 4096, mPos.mY / 4096, -1, -1);
             break;
     }
 }
@@ -337,16 +336,16 @@ void Faller::Clear() {
     mIsActive = 0;
 }
 
-void Faller::Start(UnkStruct_020391e8 *startPos, s32 targetPosX, UnkStruct_020391e8 *velocity) {
+void Faller::Start(PlaneVector *startPos, s32 targetPosX, PlaneVector *velocity) {
     if (mIsActive == 1) {
         return;
     }
-    mPos.mUnk_04 = startPos->mUnk_04;
-    mPos.mUnk_08 = startPos->mUnk_08;
+    mPos.mX = startPos->mX;
+    mPos.mY = startPos->mY;
     mTargetPosX = targetPosX;
-    mVelocity.mUnk_04 = velocity->mUnk_04;
-    mVelocity.mUnk_08 = velocity->mUnk_08;
-    mVelocity.mUnk_04 = mVelocity.mUnk_08 * ((mTargetPosX - mPos.mUnk_04) / 128) / 4096;
+    mVelocity.mX = velocity->mX;
+    mVelocity.mY = velocity->mY;
+    mVelocity.mX = mVelocity.mY * ((mTargetPosX - mPos.mX) / 128) / 4096;
     mAngleStep = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 4096 >> 15) + 256;
     mScaleDivisor = 1024;
     mAngle = 0;
@@ -357,23 +356,23 @@ void Faller::Advance() {
     if (mIsActive == 0) {
         return;
     }
-    mPos.mUnk_04 += mVelocity.mUnk_04;
-    mPos.mUnk_08 += mVelocity.mUnk_08;
-    if (mVelocity.mUnk_04 >= 0) {
-        if (mPos.mUnk_04 > mTargetPosX) {
-            mPos.mUnk_04 = mTargetPosX;
-            mVelocity.mUnk_04 = 0;
+    mPos.mX += mVelocity.mX;
+    mPos.mY += mVelocity.mY;
+    if (mVelocity.mX >= 0) {
+        if (mPos.mX > mTargetPosX) {
+            mPos.mX = mTargetPosX;
+            mVelocity.mX = 0;
         }
-    } else if (mPos.mUnk_04 < mTargetPosX) {
-        mPos.mUnk_04 = mTargetPosX;
-        mVelocity.mUnk_04 = 0;
+    } else if (mPos.mX < mTargetPosX) {
+        mPos.mX = mTargetPosX;
+        mVelocity.mX = 0;
     }
     mScaleDivisor += (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 256 >> 15;
     if (mScaleDivisor >= 8192) {
         mScaleDivisor = 8192;
     }
     mAngle += mAngleStep;
-    if (mPos.mUnk_08 >= 917504) {
+    if (mPos.mY >= 917504) {
         mIsActive = 0;
     }
 }
@@ -383,13 +382,13 @@ void Faller::Draw() {
         return;
     }
     s32 scale = FX_Div(4096, mScaleDivisor);
-    DrawScaledEntryByRow(data_ov127_020b53bc, mPos.mUnk_04 / 4096, mPos.mUnk_08 / 4096, -1, 1, scale, mAngle);
+    DrawScaledEntryByRow(data_ov127_020b53bc, mPos.mX / 4096, mPos.mY / 4096, -1, 1, scale, mAngle);
 }
 
-BOOL Faller::IsWithinRadius(UnkStruct_020391e8 *targetPos) {
-    UnkStruct_020391e8 delta = ComputePairDifference(&mPos, &targetPos->mUnk_04);
-    s32 firstSquare = (s32) (((s64) delta.mUnk_04 * delta.mUnk_04 + 0x800) >> 12);
-    s32 secondSquare = (s32) (((s64) delta.mUnk_08 * delta.mUnk_08 + 0x800) >> 12);
+BOOL Faller::IsWithinRadius(PlaneVector *targetPos) {
+    PlaneVector delta = ComputePairDifference(&mPos, &targetPos->mX);
+    s32 firstSquare = (s32) (((s64) delta.mX * delta.mX + 0x800) >> 12);
+    s32 secondSquare = (s32) (((s64) delta.mY * delta.mY + 0x800) >> 12);
     return firstSquare + secondSquare <= 3211264;
 }
 
@@ -504,7 +503,7 @@ void UnkStruct_020f55ac::DrawCountdown() {
 void UnkStruct_020f55ac::ResetForStartCode(s32 a) {
     SetLatestValueAndBeatBestIfLive(0);
     for (s32 i = 0; i < data_02088804; i++) {
-        UnkStruct_020391e8 startPos(0x80000, 0x80000);
+        PlaneVector startPos(0x80000, 0x80000);
         mActor.Reset(0, &startPos);
     }
     for (s32 i = 0; i < 64; i++) {
@@ -631,16 +630,15 @@ void UnkStruct_020f55ac::AdvanceRound() {
                     startRow <<= 12;
                     AdvanceRandomAndSetCaller();
                     s32 shotSpeed = (mRoundFrames + 6144) / 2;
-                    UnkStruct_020391e8 shotVelocity;
+                    PlaneVector shotVelocity;
                     if (shotSpeed >= 0x8000) {
                         shotSpeed = 0x8000;
                     }
-                    shotVelocity.func_ov000_020a8de8_inline(mActor.mPos.mUnk_04 - startColumn,
-                                                            mActor.mPos.mUnk_08 - startRow);
+                    shotVelocity.func_ov000_020a8de8_inline(mActor.mPos.mX - startColumn, mActor.mPos.mY - startRow);
                     if (shotVelocity.TryNormalize() != 0) {
                         shotVelocity.MultiplyInPlace(shotSpeed);
                     }
-                    UnkStruct_020391e8 shotStartPos(startColumn, startRow);
+                    PlaneVector shotStartPos(startColumn, startRow);
                     mEdgeShots[slotIndex].Start(&shotStartPos, &shotVelocity);
                     break;
                 }
@@ -747,8 +745,8 @@ void UnkStruct_020f55ac::AdvanceDropper() {
                 {
                     s32 dropStartRow = -128 - GetScreenGap() << 12;
                     s32 dropColumn = mDropperTargetPosX;
-                    UnkStruct_020391e8 dropPos(dropColumn, dropStartRow);
-                    UnkStruct_020391e8 dropVelocity(0, 12288);
+                    PlaneVector dropPos(dropColumn, dropStartRow);
+                    PlaneVector dropVelocity(0, 12288);
                     mFallers[mNextFallerIndex].Start(&dropPos, mDropperTargetPosX, &dropVelocity);
                 }
                 mNextFallerIndex++;

@@ -10,12 +10,12 @@
 #include "ov119/unk_types.h"
 #include "code_0204430c.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 s32 UnkStruct_0218e194::DrawObject() {
-    UnkStruct_02039208 v1;
-    UnkStruct_020391f8 v2;
-    UnkStruct_02039208 v3;
+    Vector v1;
+    Rotation v2;
+    Vector v3;
     s32 i;
     for (i = 0; i < 29; i++) {
         if (mSegmentHidden[i] != 0) {
@@ -25,12 +25,12 @@ s32 UnkStruct_0218e194::DrawObject() {
         v1.y = mSegmentPos[i].y;
         v1.z = mSegmentPos[i].z;
         v1.z -= i << 17;
-        v2.mUnk_04 = mRotation.mUnk_04;
-        v2.mUnk_06 = mRotation.mUnk_06;
-        v2.mUnk_08 = mRotation.mUnk_08;
+        v2.mAngleX = mRotation.mAngleX;
+        v2.mAngleY = mRotation.mAngleY;
+        v2.mAngleZ = mRotation.mAngleZ;
         func_ov000_020a04c0(&v1, &v2, 1);
         func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-        ConcatRotationsYXZ(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
+        ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
         v3.x = mScale.x;
         v3.y = mScale.y;
         v3.z = mScale.z;
@@ -75,8 +75,8 @@ BOOL UnkStruct_0218e194::IsSegmentOutOfBounds(s32 segmentIndex) {
     if (data_02085abc & 2) {
         return FALSE;
     }
-    Unk0200ace4 v2;
-    UnkStruct_02039208 v1;
+    BoundsRect v2;
+    Vector v1;
     if (segmentIndex != 0) {
         v1 = ComputeVectorSum(&mSegmentPos[segmentIndex], &mSegmentOffset[segmentIndex]);
         v2.mUnk_08 = gSegmentExtent[mSegmentKind[segmentIndex]] + 0x6000;
@@ -102,8 +102,8 @@ BOOL UnkStruct_0218e194::IsSegmentOutOfBounds(s32 segmentIndex) {
 }
 
 BOOL UnkStruct_0218e194::IsOutsideView() {
-    Unk0200ace4 v2;
-    UnkStruct_02039208 v1;
+    BoundsRect v2;
+    Vector v1;
     s32 i;
     mSegmentHidden[0] = 0;
     v1 = ComputeVectorSum(&mSegmentPos[0], &mSegmentOffset[0]);
@@ -128,7 +128,7 @@ BOOL UnkStruct_0218e194::IsOutsideView() {
     return FALSE;
 }
 
-BOOL ApplySegmentShiftToObject(UnkStruct_020a4820 *segmentCollider, UnkStruct_020a4820 *otherCollider) {
+BOOL ApplySegmentShiftToObject(Collider *segmentCollider, Collider *otherCollider) {
     ReactiveObject *object = (ReactiveObject *) otherCollider->mOwner;
     s32 shift = segmentCollider->mUnk_3c[0];
     if (object->mGroup == 1) {

@@ -10,12 +10,12 @@
 #include "code_01ffbcac.h"
 #include "code_02059220.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 const u32 gModelIndices[10] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 8};
 u8 data_0203bd88[4] = {3, 4, 0, 0};
 
-static inline void func_02013c00_inline(UnkStruct_02039208 *a, UnkStruct_020a0edc *b) {
+static inline void func_02013c00_inline(Vector *a, UnkStruct_020a0edc *b) {
     VEC_Add(a, &b->mVelocity, a);
 }
 
@@ -35,8 +35,8 @@ BOOL UnkStruct_020076ac::TryInitModelRenderObjectSlots() {
 }
 
 void UnkStruct_020076ac::func_02013c00(s32 a, s32 *b, s32 c, s32 d, s32 e) {
-    UnkStruct_02039208 v1;
-    UnkStruct_02039208 v2;
+    Vector v1;
+    Vector v2;
     s16 h;
     s32 s = data_ov000_020caa3c;
     UnkStruct_020a0edc *p = data_ov000_020caa38;
@@ -62,8 +62,8 @@ void UnkStruct_020076ac::func_02013c00(s32 a, s32 *b, s32 c, s32 d, s32 e) {
         func_02013c00_inline(&v1, p);
     } else if (e == 0) {
         SlotPlayer *o = GetObjectBySlot(h);
-        UnkStruct_02039208 *q = &o->mPos;
-        UnkStruct_02039208 t = *q;
+        Vector *q = &o->mPos;
+        Vector t = *q;
 
         v1.x = h;
         if (o->mPower == 0) {
@@ -77,8 +77,8 @@ void UnkStruct_020076ac::func_02013c00(s32 a, s32 *b, s32 c, s32 d, s32 e) {
         func_02013c00_inline(&v1, p);
     } else if (e == 3 || e == 4) {
         SlotPlayer *o = GetObjectBySlot(h);
-        UnkStruct_02039208 *q = &o->mPos;
-        UnkStruct_02039208 t = *q;
+        Vector *q = &o->mPos;
+        Vector t = *q;
         s32 x = ((t.x - gViewLeft[0] + 1) & -0x1000) + 0x8000;
         s32 y = -(t.y + gViewTop[0]);
 
@@ -105,7 +105,7 @@ void UnkStruct_020076ac::func_02013c00(s32 a, s32 *b, s32 c, s32 d, s32 e) {
         MTX_MultVec43(&v1, &data_0208b6e8, &v1);
         func_02013c00_inline(&v1, p);
     } else {
-        UnkStruct_02039208 t = *func_ov008_020e0528();
+        Vector t = *func_ov008_020e0528();
 
         v1.x = t.x - 0x90000;
         v1.y = t.y + 0x78000;

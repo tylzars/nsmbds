@@ -39,7 +39,7 @@ public:
     /* 00 */ UnkStruct_02018fb8 mUnk_00;
     /* c4 */ UnkStruct_02018f28 mUnk_c4;
     /* dc */ u8 pad_dc[0x8];
-    /* e4 */ UnkStruct_02039208 mUnk_e4;
+    /* e4 */ Vector mUnk_e4;
     /* f4 */ u8 pad_f4[0x4];
     /* f8 */ s32 mUnk_f8;
 };

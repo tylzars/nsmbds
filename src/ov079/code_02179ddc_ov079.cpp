@@ -108,11 +108,11 @@ void Moray::StartDefeatedFlight() {
 
 void Moray::KnockBackCurrentPlayer() {
     u8 v2 = func_ov000_0209acd4(this, &mPos);
-    UnkStruct_020391e8 v1(gMorayKnockBackSpeed[v2], 0x2000);
+    PlaneVector v1(gMorayKnockBackSpeed[v2], 0x2000);
     GetObjectBySlot(gCurrentSlot)->KnockBackOrNudgeLight(&v1);
 }
 
-void Moray::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
+void Moray::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     BOOL v1;
     SlotPlayer *p = (SlotPlayer *) b;
     if (p->mInvulnerableTimer != 0 || p->mUnk_7c1 != 0) {
@@ -143,7 +143,7 @@ void Moray::ReactToPowerThreeContact() {
         if (mKind == 1) {
             mContactSide = mFacing;
             ReactiveObject::ReactToPlayerAttack();
-            mRotation.mUnk_06 = 0;
+            mRotation.mAngleY = 0;
             mVerticalAcceleration = -0x100;
             mTargetVelocity.y = -0x1000;
             mVelocity.x = 0;
@@ -176,8 +176,8 @@ void Moray::ReactToBlueShellSlide() {
 
 void Moray::RefreshColliderBounds() {
     mColliderOffsetX =
-        gMorayColliderOffsetXByFacing[mFacing] + MUL_FIXED12_ROUNDED(mOffsetXPerRotation, mRotation.mUnk_06 << 12);
-    s16 rotationMagnitude = mRotation.mUnk_06;
+        gMorayColliderOffsetXByFacing[mFacing] + MUL_FIXED12_ROUNDED(mOffsetXPerRotation, mRotation.mAngleY << 12);
+    s16 rotationMagnitude = mRotation.mAngleY;
     if (rotationMagnitude < 0) {
         rotationMagnitude = -rotationMagnitude;
     }
@@ -188,8 +188,7 @@ void Moray::RefreshColliderBounds() {
     mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
 }
 
-void Moray::RefreshSegmentBounds(UnkStruct_02039208 *firstNode, UnkStruct_02039208 *secondNode, s32 c, s32 d, s32 e,
-                                 s32 f) {
+void Moray::RefreshSegmentBounds(Vector *firstNode, Vector *secondNode, s32 c, s32 d, s32 e, s32 f) {
     s32 firstNodeOffsetHorizontal = firstNode->x - mPos.x;
     s32 secondNodeOffsetHorizontal = secondNode->x - mPos.x;
     s32 firstNodeOffsetVertical = firstNode->y - mPos.y;
@@ -341,11 +340,11 @@ void Moray::RefreshBodyColliders() {
 BOOL Moray::IsBeyondViewEdge(s32 a) {
     u8 v1 = 0;
     if (mFacing != 0) {
-        if (gViewLeft[a] >= mPos.x + (mEndBoundsSize.mUnk_04 << 11)) {
+        if (gViewLeft[a] >= mPos.x + (mEndBoundsSize.mX << 11)) {
             v1++;
         }
     } else {
-        if (gViewLeft[a] + gViewWidth[a] <= mPos.x - (mEndBoundsSize.mUnk_04 << 11)) {
+        if (gViewLeft[a] + gViewWidth[a] <= mPos.x - (mEndBoundsSize.mX << 11)) {
             v1++;
         }
     }
@@ -357,7 +356,7 @@ void Moray::FlipAtViewEdge(s32 a) {
         return;
     }
     mFacing = mFacing ^ 1;
-    mRotation.mUnk_06 = gMorayRotationByFacing[mFacing];
+    mRotation.mAngleY = gMorayRotationByFacing[mFacing];
     mVelocity.x = gMorayMoveVelocity[mFacing];
     if (mFacing != 0) {
         mPos.z = 0;
@@ -373,8 +372,8 @@ BOOL Moray::TryWrapToHomePos() {
     s32 v3 = v1[0];
     s32 v4 = v1[2];
     s32 v7 = v3 + v4;
-    s32 v8 = mPos.x - (mEndBoundsSize.mUnk_04 << 11);
-    s32 v9 = mPos.x + (mEndBoundsSize.mUnk_04 << 11);
+    s32 v8 = mPos.x - (mEndBoundsSize.mX << 11);
+    s32 v9 = mPos.x + (mEndBoundsSize.mX << 11);
     u8 v2 = 0;
     if (mFacing != 0) {
         if (v9 <= v3) {
@@ -400,7 +399,7 @@ BOOL Moray::IsObjectInRectBounds(ReactiveObject *a, u8 b) {
     FindZoneRectById(b, v1);
     s32 c = v1[0] + v1[2];
     s32 d = v1[1] - v1[3];
-    UnkStruct_02039208 *v = &a->mPos;
+    Vector *v = &a->mPos;
     s32 x = v->x;
     s32 y = v->y;
     if (v1[0] <= x && x <= c && v1[1] >= y && y >= d) {
@@ -409,7 +408,7 @@ BOOL Moray::IsObjectInRectBounds(ReactiveObject *a, u8 b) {
     return FALSE;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 void Moray::StartSoundAtFrame() {
     s32 v1 = (mUnk_3f4.mUnk_90.mUnk_04 + 0x1000) & -0x1000;
@@ -489,7 +488,7 @@ BOOL Moray::AdvanceChasePlayer() {
         mVelocity.z = 0;
     } else if (v1 != -1) {
         if (mFirstTimer == 0) {
-            UnkStruct_02039208 v2 = (GetCurrentSlotObject())->mPos;
+            Vector v2 = (GetCurrentSlotObject())->mPos;
             if (mFacing == 0) {
                 s32 v3 = v2.x - mFirstPartPos.x;
                 if (v3 < 0) {
@@ -559,8 +558,8 @@ BOOL Moray::AdvanceUntilPlayerNear() {
             s32 v3;
             SlotPlayer *v7 = FindNearestSlotObject(&v2, &v3);
             mNearestPlayer = v7;
-            UnkStruct_02039208 &v8 = v7->mPos;
-            UnkStruct_02039208 v4 = v8;
+            Vector &v8 = v7->mPos;
+            Vector v4 = v8;
             s32 v5 = v4.x - mPos.x;
             if (v5 < 0) {
                 v5 = -v5;
@@ -611,9 +610,9 @@ BOOL Moray::AdvanceStrike() {
 }
 
 BOOL Moray::AdvanceDefeatedFlightState() {
-    func_020433f8(&mRotation.mUnk_08, -0x8000, 0x400);
+    func_020433f8(&mRotation.mAngleZ, -0x8000, 0x400);
     if (mVelocity.y < 0) {
-        func_020433f8(&mRotation.mUnk_04, -0x1000, 0x2a);
+        func_020433f8(&mRotation.mAngleX, -0x1000, 0x2a);
     }
     AdvanceVelocityY();
     AdvancePosByVelocity();
@@ -668,12 +667,12 @@ s32 Moray::TryInitOnCreate() {
         mScale.x = 0x400;
         mScale.y = 0x3f00;
         mScale.z = 0x29a0;
-        mEndBoundsSize.mUnk_04 = 0x2d0;
-        mEndBoundsSize.mUnk_08 = 0x80;
-        mBoundsOffset.mUnk_04 = 0;
-        mBoundsOffset.mUnk_08 = 0;
-        mViewBoundsSize.mUnk_04 = 0;
-        mViewBoundsSize.mUnk_08 = 0;
+        mEndBoundsSize.mX = 0x2d0;
+        mEndBoundsSize.mY = 0x80;
+        mBoundsOffset.mX = 0;
+        mBoundsOffset.mY = 0;
+        mViewBoundsSize.mX = 0;
+        mViewBoundsSize.mY = 0;
         mPos.x = mPos.x + gMorayStartOffsetX[mFacing];
         mRectId = params >> 8;
         mBoundToRect = boundToRect;
@@ -690,12 +689,12 @@ s32 Moray::TryInitOnCreate() {
         mScale.y = 0xd80;
         mScale.z = 0xd80;
         mScale.z = 0x900;
-        mEndBoundsSize.mUnk_04 = 0xa0;
-        mEndBoundsSize.mUnk_08 = 0x40;
-        mBoundsOffset.mUnk_04 = 0;
-        mBoundsOffset.mUnk_08 = 0;
-        mViewBoundsSize.mUnk_04 = 0;
-        mViewBoundsSize.mUnk_08 = 0;
+        mEndBoundsSize.mX = 0xa0;
+        mEndBoundsSize.mY = 0x40;
+        mBoundsOffset.mX = 0;
+        mBoundsOffset.mY = 0;
+        mViewBoundsSize.mX = 0;
+        mViewBoundsSize.mY = 0;
     }
     mCollider.SetupCollider(this, &gMorayColliderParams, 0);
     mColliderOffsetX = (((s64) mScale.x << 13) + 0x800 >> 12);
@@ -706,10 +705,10 @@ s32 Moray::TryInitOnCreate() {
     mHalfWidthPerRotation = ((s64) mScale.z * 22 + 0x800 >> 12);
     mUnk_e08 = 0;
     mHalfWidthExtra = 0;
-    mUnk_4a0.mUnk_04 = 0;
-    mUnk_4a0.mUnk_08 = 0x6000;
-    mUnk_4ac.mUnk_04 = 0;
-    mUnk_4ac.mUnk_08 = 0;
+    mUnk_4a0.mX = 0;
+    mUnk_4a0.mY = 0x6000;
+    mUnk_4ac.mX = 0;
+    mUnk_4ac.mY = 0;
     mCenterOffset.x = 0;
     mCenterOffset.y = 0;
     mCenterOffset.z = 0;
@@ -723,7 +722,7 @@ s32 Moray::TryInitOnCreate() {
     mVelocity.z = 0;
     mHasPartColliders = 0;
     if (mKind == 0 || mKind == 2) {
-        mRotation.mUnk_06 = gMorayRotationByFacing[mFacing];
+        mRotation.mAngleY = gMorayRotationByFacing[mFacing];
         if (mKind == 2) {
             if (mBoundToRect != 0) {
                 SetCurrentFunc(func_ov079_0217ad40_inline());
@@ -874,15 +873,15 @@ s32 Moray::TryInitOnCreate() {
         }
     } else {
         mHalfWidthExtra = 0xc000;
-        mRotation.mUnk_06 = 0;
+        mRotation.mAngleY = 0;
         mOffsetXPerRotation = -(s32) ((s64) mScale.z * 5 + 0x800 >> 12);
         mColliderOffsetY = ((s64) mScale.y * -0x2000 + 0x800 >> 12);
         mColliderHalfHeight = ((s64) mScale.y * 0xc000 + 0x800 >> 12);
         SetCurrentFunc(func_ov079_0217a9d8_inline2());
         mCollider.AddToColliderList();
     }
-    mColliderOffsetX = ((s64) mOffsetXPerRotation * (mRotation.mUnk_06 << 12) + 0x800 >> 12);
-    s16 rotationMagnitude = mRotation.mUnk_06;
+    mColliderOffsetX = ((s64) mOffsetXPerRotation * (mRotation.mAngleY << 12) + 0x800 >> 12);
+    s16 rotationMagnitude = mRotation.mAngleY;
     if (rotationMagnitude < 0) {
         rotationMagnitude = -rotationMagnitude;
     }
@@ -912,5 +911,6 @@ const s32 gMorayDefeatVelocityX[2] = {0x800, -0x800};
 const s32 gMorayColliderOffsetXByFacing[2] = {0x2000, -0x2000};
 const s32 data_ov079_0217c0dc[2] = {0x90000, 0x90000};
 const s32 gMorayKnockBackSpeed[2] = {0x2000, -0x2000};
-const Unk020a47a0 gMorayColliderParams = {0x2000, 0x2000, 0x5c000, 0x8000, 4, 0, 0xd3, 0xfffc, 0, func_ov000_02098c78};
-const Unk020a47a0 gMorayPartColliderParams = {0, 0, 0, 0, 4, 0, 0xd3, 0xfffc, 0, func_ov000_02098c78};
+const ColliderParams gMorayColliderParams = {0x2000, 0x2000, 0x5c000, 0x8000, 4,
+                                             0,      0xd3,   0xfffc,  0,      func_ov000_02098c78};
+const ColliderParams gMorayPartColliderParams = {0, 0, 0, 0, 4, 0, 0xd3, 0xfffc, 0, func_ov000_02098c78};

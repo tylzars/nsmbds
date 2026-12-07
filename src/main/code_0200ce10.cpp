@@ -41,10 +41,10 @@ void ResetOamBuffers(void) {
 }
 
 void func_0200dc48(void) {
-    Unk0200ace4 m;
+    BoundsRect m;
     s32 j;
     s32 i;
-    Unk0200ace4 *q;
+    BoundsRect *q;
 
     data_0208770c = FX_Div(0x1000, gZoom[gCurrentSlot]);
     data_020876fc = FX_Div(0x1000, gZoom[gCurrentSlot]);
@@ -68,12 +68,12 @@ void func_0200dc48(void) {
         if (recip < 0) {
             recip = -recip;
         }
-        data_02087720[i].mUnk_04 = recip;
+        data_02087720[i].mX = recip;
         recip = FX_Div(0x1000, m.mUnk_0c);
         if (recip < 0) {
             recip = -recip;
         }
-        data_02087720[i].mUnk_08 = recip;
+        data_02087720[i].mY = recip;
         f++;
     }
 }
@@ -159,15 +159,15 @@ Unk02087fe0 gSubOamRecords[128];
 OamSourceEntry gSubEntryPool[128];
 OamSourceEntry data_02087be0[128];
 
-BOOL AddMainOamEntriesWithScale(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, UnkStruct_020391e8 *g, u16 h,
+BOOL AddMainOamEntriesWithScale(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, PlaneVector *g, u16 h,
                                 RotationCenter *i, u8 j) {
     MtxFx22 m;
     s32 p;
     u16 r;
     MTX_Identity22_(&m);
     if (g != 0) {
-        m.mElements[0] = FX_Div(m.mElements[0], g->mUnk_04);
-        m.mElements[3] = FX_Div(m.mElements[3], g->mUnk_08);
+        m.mElements[0] = FX_Div(m.mElements[0], g->mX);
+        m.mElements[3] = FX_Div(m.mElements[3], g->mY);
     }
     if (d & 4 || m.mElements[0] == 0x1000 && m.mElements[3] == 0x1000 && h == 0) {
         return func_0200d2a4(a, b, c, d, e, f, j);
@@ -197,7 +197,7 @@ BOOL AddMainOamEntriesWithScale(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8
         return func_0200ce10(a, b, c, d, e, f, m.mElements, -1, j);
     }
 }
-void AddMainOamEntriesScrolled(OamSourceEntry *a, s32 b, s32 c, u8 d, u8 e, u8 f, UnkStruct_020391e8 *g, u16 h,
+void AddMainOamEntriesScrolled(OamSourceEntry *a, s32 b, s32 c, u8 d, u8 e, u8 f, PlaneVector *g, u16 h,
                                RotationCenter *i, u8 j) {
     s32 m[4];
     s32 p;
@@ -224,10 +224,10 @@ void AddMainOamEntriesScrolled(OamSourceEntry *a, s32 b, s32 c, u8 d, u8 e, u8 f
     }
     b = (s32) ((((s64) b * data_0208770c) + 0x800) >> 12) >> 12;
     c = (s32) ((((s64) c * data_020876fc) + 0x800) >> 12) >> 12;
-    func_0200b8a4(&data_ov000_020caef8[n], (Unk0200ace4 *) m);
+    func_0200b8a4(&data_ov000_020caef8[n], (BoundsRect *) m);
     if (g != NULL) {
-        m[0] = FX_Div(m[0], g->mUnk_04);
-        m[3] = FX_Div(m[3], g->mUnk_08);
+        m[0] = FX_Div(m[0], g->mX);
+        m[3] = FX_Div(m[3], g->mY);
     }
     if ((d & 4) || (m[0] == 0x1000 && m[3] == 0x1000 && h == 0)) {
         func_0200d2a4(a, b, c, d, e, f, j);
@@ -243,7 +243,7 @@ void AddMainOamEntriesScrolled(OamSourceEntry *a, s32 b, s32 c, u8 d, u8 e, u8 f
         m[3] = -m[3];
         k |= 2;
     }
-    if (h != 0 || (g != NULL && (g->mUnk_04 != 0x1000 || g->mUnk_08 != 0x1000))) {
+    if (h != 0 || (g != NULL && (g->mX != 0x1000 || g->mY != 0x1000))) {
         k = -1;
     }
     p = m[0];
@@ -360,7 +360,7 @@ BOOL func_0200ce10(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s
         if (data_02087704 >= 128) {
             return 0;
         }
-        func_0200b8a4((Unk0200ace4 *) g, (Unk0200ace4 *) m);
+        func_0200b8a4((BoundsRect *) g, (BoundsRect *) m);
         v11 = data_02087704 / 4;
         p = &data_020877e0[data_02087704];
         p[0].mMatrixValue = m[0] >> 4;
@@ -369,9 +369,9 @@ BOOL func_0200ce10(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s
         p[3].mMatrixValue = m[3] >> 4;
         data_02087704 += 4;
         s32 recip = FX_Div(0x1000, g[0]);
-        s.mUnk_04 = recip < 0 ? -recip : recip;
+        s.mX = recip < 0 ? -recip : recip;
         recip = FX_Div(0x1000, g[3]);
-        s.mUnk_08 = recip < 0 ? -recip : recip;
+        s.mY = recip < 0 ? -recip : recip;
     } else {
         s = data_02087720[h];
         v11 = h;
@@ -391,18 +391,18 @@ BOOL func_0200ce10(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s
             }
             if (d & 1) {
                 s32 u0 = w / 2;
-                x = b - (s32) ((((s64) s.mUnk_04 * (v7 + u0)) + 0x800) >> 12) - u0;
+                x = b - (s32) ((((s64) s.mX * (v7 + u0)) + 0x800) >> 12) - u0;
             } else {
                 s32 u0 = w / 2;
-                x = b + (s32) ((((s64) s.mUnk_04 * (v7 + u0)) + 0x800) >> 12) - u0;
+                x = b + (s32) ((((s64) s.mX * (v7 + u0)) + 0x800) >> 12) - u0;
             }
             if (x >= -w && x < 256) {
                 if (d & 2) {
                     s32 u0 = v4 / 2;
-                    y = c - (s32) ((((s64) s.mUnk_08 * (a->mUnk_00s + u0)) + 0x800) >> 12) - u0;
+                    y = c - (s32) ((((s64) s.mY * (a->mUnk_00s + u0)) + 0x800) >> 12) - u0;
                 } else {
                     s32 u0 = v4 / 2;
-                    y = c + (s32) ((((s64) s.mUnk_08 * (a->mUnk_00s + u0)) + 0x800) >> 12) - u0;
+                    y = c + (s32) ((((s64) s.mY * (a->mUnk_00s + u0)) + 0x800) >> 12) - u0;
                 }
                 if (y >= -v4 && y < 192) {
                     o.mUnk_00 = (a->mUnk_00 & 0xc000fc00) | 0x100;

@@ -67,7 +67,7 @@ public:
     void ClearBlinkValuesAndOffset();
     void ResetAll();
 
-    /* 04 */ UnkStruct_020391e8 mOffset;
+    /* 04 */ PlaneVector mOffset;
     /* 10 */ s32 mOffsetSpeedPerCall;
     /* 14 */ s32 mOffsetTargetY;
     /* 18 */ Unk020bfab8A mEntries[4];

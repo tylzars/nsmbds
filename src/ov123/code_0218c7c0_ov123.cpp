@@ -15,7 +15,7 @@
 #include "main/code_020204d0.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Process *func_ov123_0218d7b0(void) {
     return new UnkStruct_ov123_0218c7c0();
@@ -52,14 +52,14 @@ void UnkStruct_ov123_0218c7c0::AdvanceCurrentFuncOrDefault() {
 
 void UnkStruct_ov123_0218c7c0::func_ov123_0218d614() {
     u16 v1 = mUnk_50c;
-    UnkStruct_02039208 v2 = mPos;
+    Vector v2 = mPos;
     v2.x -= 0x10000;
     v2.y += 0x18000;
     CreateWithStartValues(0x20, data_ov123_0218f110[v1] | (v1 << 8) | 0x20, &v2, 0, 0, 0);
 }
 
 void UnkStruct_ov123_0218c7c0::func_ov123_0218d5a4() {
-    UnkStruct_02039208 v1 = mPos;
+    Vector v1 = mPos;
     v1.x -= 0x20000;
     v1.y += 0x30000;
     CreateWithStartValues(0x108, (mKind - 1) << 16, &v1, 0, 0, 0);
@@ -374,7 +374,7 @@ s32 UnkStruct_ov123_0218c7c0::TryInitOnCreate() {
         mScale.y = 0x1000;
         mScale.z = 0x1000;
         mFacing = 1;
-        mRotation.mUnk_06 = 0;
+        mRotation.mAngleY = 0;
         mChildMask = 0;
     }
     if (mKind == 0) {
@@ -396,24 +396,24 @@ s32 UnkStruct_ov123_0218c7c0::TryInitOnCreate() {
         mUnk_514 = 0;
         mUnk_515 = 0;
         SetCurrentFunc(&data_ov123_0218f7a0);
-        mEndBoundsSize.mUnk_04 = 32;
-        mEndBoundsSize.mUnk_08 = 32;
-        mBoundsOffset.mUnk_04 = 0;
-        mBoundsOffset.mUnk_08 = 16;
-        mViewBoundsSize.mUnk_04 = 16;
-        mViewBoundsSize.mUnk_08 = 32;
+        mEndBoundsSize.mX = 32;
+        mEndBoundsSize.mY = 32;
+        mBoundsOffset.mX = 0;
+        mBoundsOffset.mY = 16;
+        mViewBoundsSize.mX = 16;
+        mViewBoundsSize.mY = 32;
         mUnk_4b9 = 255;
         mUnk_4b8 = 0;
         mUnk_49c = -1;
         mPendingReactions = 1;
     } else if ((u8) (mKind + 254) <= 1) {
         SetCurrentFunc(&data_ov123_0218f7c8);
-        mEndBoundsSize.mUnk_04 = 32;
-        mEndBoundsSize.mUnk_08 = 32;
-        mBoundsOffset.mUnk_04 = 0;
-        mBoundsOffset.mUnk_08 = 16;
-        mViewBoundsSize.mUnk_04 = 16;
-        mViewBoundsSize.mUnk_08 = 32;
+        mEndBoundsSize.mX = 32;
+        mEndBoundsSize.mY = 32;
+        mBoundsOffset.mX = 0;
+        mBoundsOffset.mY = 16;
+        mViewBoundsSize.mX = 16;
+        mViewBoundsSize.mY = 32;
         mUnk_4b9 = 255;
         mUnk_4b8 = 0;
         mUnk_49c = -1;
@@ -421,12 +421,12 @@ s32 UnkStruct_ov123_0218c7c0::TryInitOnCreate() {
     } else if (mKind == 4) {
         mChildMask = 1;
         SetCurrentFunc(&data_ov123_0218f7b8);
-        mEndBoundsSize.mUnk_04 = 32;
-        mEndBoundsSize.mUnk_08 = 32;
-        mBoundsOffset.mUnk_04 = 0;
-        mBoundsOffset.mUnk_08 = 16;
-        mViewBoundsSize.mUnk_04 = 16;
-        mViewBoundsSize.mUnk_08 = 32;
+        mEndBoundsSize.mX = 32;
+        mEndBoundsSize.mY = 32;
+        mBoundsOffset.mX = 0;
+        mBoundsOffset.mY = 16;
+        mViewBoundsSize.mX = 16;
+        mViewBoundsSize.mY = 32;
         mUnk_4b9 = 255;
         mUnk_4b8 = 0;
         mUnk_49c = -1;

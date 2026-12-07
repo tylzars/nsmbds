@@ -6,7 +6,7 @@
 #include "ov000/unk_types.h"
 
 class BigPukupuku;
-class UnkStruct_020a4820;
+class Collider;
 
 typedef BOOL (BigPukupuku::*Unk021759a0Fn)();
 
@@ -23,7 +23,7 @@ public:
     virtual void ReactToEnemyContact();
     virtual void ReactToProjectile();
     virtual void ReactToPlayerAttack();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     virtual void func_v67();
     BOOL func_ov067_02175cfc();
     BOOL func_ov067_02176150();
@@ -52,7 +52,7 @@ extern const s32 data_ov067_021766b8[2];
 extern const s32 data_ov067_021766c0[2];
 extern const s32 data_ov067_021766c8[2];
 extern const s32 data_ov067_021766d0[2];
-extern const Unk020a47a0 data_ov067_021766d8;
+extern const ColliderParams data_ov067_021766d8;
 extern u16 gBigPukupukuTexPlttBase;
 extern Unk021759a0Fn data_ov067_021768a4;
 extern Unk021759a0Fn data_ov067_021768ac;

@@ -18,7 +18,7 @@
 #include "ov010/code_02108bec.h"
 #include "main/code_020204d0.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Process *func_ov070_02175dc0(void) {
     return new UnkStruct_0217749c;
@@ -46,7 +46,7 @@ void UnkStruct_0217749c::AdvanceCurrentFunc(s32 a) {
 }
 
 s32 UnkStruct_0217749c::func_ov070_02175c14(ReactiveObject *a) {
-    UnkStruct_02039208 v1;
+    Vector v1;
     s8 v2 = a->mOwnerSlot;
     v1.x = gViewLeft[v2];
     v1.x = v1.x + gViewWidth[v2];

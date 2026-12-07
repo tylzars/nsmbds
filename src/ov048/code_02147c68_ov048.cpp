@@ -11,7 +11,7 @@
 #include "main/code_020204d0.h"
 #include "ov000/code_020ac7bc.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 static inline BOOL func_ov048_02148524_inline(SlotPlayer *a) {
     return a->mInvulnerableTimer != 0 || a->mUnk_7c1 != 0;
@@ -48,7 +48,7 @@ void UnkStruct_02148a5c::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void UnkStruct_02148a5c::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
+void UnkStruct_02148a5c::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     if (func_ov048_02148524_inline((SlotPlayer *) b)) {
         return;
     }
@@ -128,7 +128,7 @@ void UnkStruct_02148a5c::func_ov048_02148238() {
     s32 v2 = mPrevPos.y;
     if ((v2 <= v1 && v1 < mPos.y) || (mPos.y <= v1 && v1 < v2)) {
         func_ov054_021646e0(mPos.x, 1);
-        UnkStruct_02039208 v3;
+        Vector v3;
         s32 v4 = mPos.z;
         v3.x = mPos.x;
         v3.y = v1;
@@ -166,7 +166,7 @@ BOOL UnkStruct_02148a5c::func_ov048_02147fd0() {
                     mVelocity.y = v2;
                 }
                 mUnk_4ca = ((func_ov000_0209a0e8() >> 16) & 0x3f) | 0x40;
-                mCollider.mUnk_14.mUnk_12 = mCollider.mUnk_14.mUnk_12 & ~0x83;
+                mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask & ~0x83;
                 mCollider.mUnk_14.mUnk_14 = mCollider.mUnk_14.mUnk_14 & ~4;
                 mUnk_4c8 = 1;
                 StartSoundId(0x8d, &mPos);
@@ -192,7 +192,7 @@ BOOL UnkStruct_02148a5c::func_ov048_02147fd0() {
             if (mUnk_4ca == 1) {
                 StartSoundId(0x8c, &mPos);
                 mUnk_4c8 = 0;
-                mCollider.mUnk_14.mUnk_12 = mCollider.mUnk_14.mUnk_12 | 0x83;
+                mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask | 0x83;
                 mCollider.mUnk_14.mUnk_14 = mCollider.mUnk_14.mUnk_14 | 4;
             }
         }
@@ -247,21 +247,21 @@ s32 UnkStruct_02148a5c::DrawObject() {
     if (mUnk_3d2 != 0 && v1 == 0) {
         v1 = v1 + 16;
     }
-    UnkStruct_020391e8 v2;
-    v2.mUnk_04 = 0x1000;
-    v2.mUnk_08 = 0x1000;
+    PlaneVector v2;
+    v2.mX = 0x1000;
+    v2.mY = 0x1000;
     RotationCenter v3;
     v3.mUnk_00 = 0;
     v3.mCenterY = 0;
-    UnkStruct_02039208 v4(mPos.x, mPos.y + 0x8000, 0);
+    Vector v4(mPos.x, mPos.y + 0x8000, 0);
     if (mUnk_4c8 == 0) {
-        AddMainOamEntriesScrolled(data_ov054_0216fd78[mUnk_4d2], v4.x, v4.y, v1 & 0xff, 0, 3, &v2, mRotation.mUnk_04,
+        AddMainOamEntriesScrolled(data_ov054_0216fd78[mUnk_4d2], v4.x, v4.y, v1 & 0xff, 0, 3, &v2, mRotation.mAngleX,
                                   &v3, 0);
     }
     for (u8 i = 0; i < 8; i++) {
         if (mUnk_488[i] != 0) {
             AddMainOamEntriesScrolled(data_ov054_0216fd78[mUnk_4b8[i] + 7], mUnk_3f8[i].x, mUnk_3f8[i].y, v1, 0, 3, &v2,
-                                      mRotation.mUnk_04, &v3, 0);
+                                      mRotation.mAngleX, &v3, 0);
         }
     }
     return 1;
@@ -270,7 +270,7 @@ s32 UnkStruct_02148a5c::DrawObject() {
 Unk0204c9a4W data_ov048_02148a48 = {{func_ov048_0214869c, 0x39, 0x47}, func_ov048_02148680};
 
 const u16 data_ov048_02148700[2] = {0, 0x20};
-const Unk020a47a0 data_ov048_02148704 = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0x83, 4, 0, func_ov000_02098c78};
+const ColliderParams data_ov048_02148704 = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0x83, 4, 0, func_ov000_02098c78};
 const u16 data_ov048_02148720[16] = {0, 1, 2, 1, 0, 3, 4, 3, 0, 1, 5, 1, 0, 3, 6, 3};
 const s32 data_ov048_02148740[25] = {0x1000, 0x2400, 0x3000, 0x3800, 0x4000, 0x4800, 0x4e00, 0x5400, 0x5a00,
                                      0x6000, 0x6600, 0x6a00, 0x6e00, 0x7400, 0x7800, 0x7c00, 0x8000, -4,

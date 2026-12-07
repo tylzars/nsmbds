@@ -29,8 +29,8 @@ public:
     void func_ov126_02098904();
     void func_ov126_02098944(s32 a, s32 b);
 
-    /* 00 */ UnkStruct_020391e8 mUnk_00;
-    /* 0c */ UnkStruct_020391e8 mUnk_0c;
+    /* 00 */ PlaneVector mUnk_00;
+    /* 0c */ PlaneVector mUnk_0c;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
@@ -114,8 +114,8 @@ public:
 
     /* 64 */ s32 mUnk_64;
     /* 68 */ UnkStruct_0209a698 mUnk_68[4];
-    /* f8 */ UnkStruct_020391e8 mUnk_f8;
-    /* 104 */ UnkStruct_020391e8 mUnk_104;
+    /* f8 */ PlaneVector mUnk_f8;
+    /* 104 */ PlaneVector mUnk_104;
     /* 110 */ s32 mUnk_110;
     /* 114 */ s32 mUnk_114;
     /* 118 */ u8 pad_118[4];

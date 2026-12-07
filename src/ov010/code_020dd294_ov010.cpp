@@ -14,7 +14,7 @@ static inline s32 func_ov010_020dda58_inline(HorizontalMover *mover) {
     return mover->mPos.x;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 inline UnkStruct_02125b80::~UnkStruct_02125b80() {}
 
@@ -128,7 +128,7 @@ void func_ov010_020dda58(HorizontalMover *mover, Unk020dcb2c *other) {
 void HorizontalMover::NopDraw() {}
 
 void HorizontalMover::FlushAndDraw() {
-    UnkStruct_02039208 position(mPos);
+    Vector position(mPos);
     position.x = position.x + mOffsetX;
     position.x = position.x + mHalfLength;
     position.x = position.x & -0x1000;
@@ -275,14 +275,14 @@ BOOL HorizontalMover::AdvanceNormalState() {
     }
     AdvanceCurrentFunc(0);
     {
-        UnkStruct_020391e8 *v1 = &mBounds.mUnk_3c;
-        UnkStruct_020391e8 *v2 = &mBounds.mUnk_48;
-        UnkStruct_020391e8 a = *v1;
-        UnkStruct_020391e8 b = *v2;
-        a.mUnk_04 = mOffsetX + 0x1000;
-        b.mUnk_04 = mOffsetX + mBoundsLength;
-        UnkStruct_020391e8 c = a;
-        UnkStruct_020391e8 d = b;
+        PlaneVector *v1 = &mBounds.mUnk_3c;
+        PlaneVector *v2 = &mBounds.mUnk_48;
+        PlaneVector a = *v1;
+        PlaneVector b = *v2;
+        a.mX = mOffsetX + 0x1000;
+        b.mX = mOffsetX + mBoundsLength;
+        PlaneVector c = a;
+        PlaneVector d = b;
         mBounds.func_ov000_020ab560(&c, &d, 0);
     }
     mCenterOffset.x = mHalfLength + mOffsetX;
@@ -309,7 +309,7 @@ BOOL HorizontalMover::IsOutsideView() {
     if (mBehaviorState == 5) {
         return 0;
     }
-    UnkStruct_02039208 position(mPos);
+    Vector position(mPos);
     position.x = position.x + mOffsetX;
     if (func_0200ae9c(&position, &mOverlapBox, (s8) gCurrentSlot) != 0) {
         return 1;

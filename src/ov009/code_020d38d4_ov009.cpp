@@ -22,21 +22,21 @@
 #include "code_020580c4.h"
 #include "code_01ff9010.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
 inline UnkStruct_020dab3c::~UnkStruct_020dab3c() {}
 
-static inline Vec3 *func_ov009_020d3a94_inline(UnkStruct_02039208 *p) {
+static inline Vec3 *func_ov009_020d3a94_inline(Vector *p) {
     return p;
 }
 
-static inline void func_ov009_020daaec_inline1(UnkStruct_02039208 &v) {
+static inline void func_ov009_020daaec_inline1(Vector &v) {
     v.Normalize();
 }
 
-static inline void func_ov009_020daaec_inline2(s32 a, const UnkStruct_02039208 &v) {
-    UnkStruct_02039208 x(v.x, v.y, v.z);
+static inline void func_ov009_020daaec_inline2(s32 a, const Vector &v) {
+    Vector x(v.x, v.y, v.z);
     func_ov000_020a3c40(a, &x);
 }
 
@@ -52,10 +52,10 @@ s32 OrthographicCamera::TryInitOnCreate() {
     mCamUp.x = 0;
     mCamUp.y = 0x1000;
     mCamUp.z = 0;
-    mUnk_fc.mUnk_04 = 0;
-    mUnk_fc.mUnk_06 = 0;
-    mUnk_fc.mUnk_08 = 0;
-    UnkStruct_02039208 v(0, -0x1000, -0x1000);
+    mUnk_fc.mAngleX = 0;
+    mUnk_fc.mAngleY = 0;
+    mUnk_fc.mAngleZ = 0;
+    Vector v(0, -0x1000, -0x1000);
     func_ov009_020daaec_inline1(v);
     for (s32 i = 0; i < 4; i++) {
         func_ov009_020daaec_inline2(i, v);
@@ -69,7 +69,7 @@ s32 OrthographicCamera::TryInitOnCreate() {
     data_02085a74 = 1;
     data_02085a78 = 0;
     s32 a = gViewTop[0] & ~0xfff;
-    mCamTarget = UnkStruct_02039208(gViewLeft[0] & ~0xfff, -(a + gViewHeight[0]), 0);
+    mCamTarget = Vector(gViewLeft[0] & ~0xfff, -(a + gViewHeight[0]), 0);
     SetOrthoProjection(gViewHeight[0], 0, 0, gViewWidth[0]);
     AdvanceOnExecute();
     return 1;
@@ -92,11 +92,11 @@ s32 OrthographicCamera::DrawObject() {
 
 s32 OrthographicCamera::AdvanceOnExecute() {
     NNS_G3dGeFlushBuffer();
-    UnkStruct_02039208 w;
+    Vector w;
     w.x = 0;
     w.y = 0;
     w.z = 0x400000;
-    UnkStruct_02039208 &v = mCamTarget;
+    Vector &v = mCamTarget;
     w.x = w.x + v.x;
     w.y = w.y + v.y;
     w.z = w.z + v.z;

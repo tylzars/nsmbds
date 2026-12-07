@@ -5,7 +5,7 @@
 #include "main/code_0200bed4.h"
 #include "main/code_0200ce10.h"
 
-void func_0200b8a4(Unk0200ace4 *a, Unk0200ace4 *b) {
+void func_0200b8a4(BoundsRect *a, BoundsRect *b) {
     b->mUnk_00 = a->mUnk_00;
     b->mUnk_04 = a->mUnk_04;
     b->mUnk_08 = a->mUnk_08;
@@ -189,10 +189,10 @@ s32 UnkStruct_0200b39c::AdvanceEntryTable() {
     return r;
 }
 
-void UnkStruct_0200b39c::func_0200b3f4(s32 a, s32 b, u8 c, u8 d, u8 e, UnkStruct_020391e8 *f, u16 g, void *h, u8 i) {
+void UnkStruct_0200b39c::func_0200b3f4(s32 a, s32 b, u8 c, u8 d, u8 e, PlaneVector *f, u16 g, void *h, u8 i) {
     AddMainOamEntriesScrolled(mTable[mTableIndex].mUnk_00, a, b, c, d, e, f, g, (RotationCenter *) h, i);
 }
 
-void UnkStruct_0200b39c::func_0200b39c(s32 a, s32 b, s32 c, u8 d, u8 e, UnkStruct_020391e8 *f, u16 g, void *h, u8 i) {
+void UnkStruct_0200b39c::func_0200b39c(s32 a, s32 b, s32 c, u8 d, u8 e, PlaneVector *f, u16 g, void *h, u8 i) {
     AddSubOamEntriesWithScale(mTable[mTableIndex].mUnk_00, a, b, c, d, e, (s32 *) f, g, (RotationCenter *) h, i);
 }

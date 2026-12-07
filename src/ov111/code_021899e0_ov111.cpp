@@ -7,7 +7,7 @@
 #include "ov000/code_020b2408.h"
 #include "ov010/code_020ced44.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 inline BOOL UnkStruct_0218a52c::func_ov111_0218a1b4_inline(Unk0218a52cFn *a) {
     return mCurrentFuncEntry == a;
@@ -104,18 +104,18 @@ BOOL UnkStruct_0218a52c::func_ov111_02189e98() {
         }
         if (mUnk_4d2 != mHeightLevel) {
             if (mVelocity.y > 0) {
-                mUnk_3f4.mUnk_04 = mUnk_3f4.mUnk_04 + 0xe0;
-                if (mUnk_3f4.mUnk_04 >= 0x1480) {
-                    mUnk_3f4.mUnk_04 = 0x1480;
+                mUnk_3f4.mX = mUnk_3f4.mX + 0xe0;
+                if (mUnk_3f4.mX >= 0x1480) {
+                    mUnk_3f4.mX = 0x1480;
                 }
             } else {
                 mUnk_412 = 0;
-                mUnk_3f4.mUnk_04 = mUnk_3f4.mUnk_04 - 0xe0;
-                if (mUnk_3f4.mUnk_04 <= 0x1000) {
-                    mUnk_3f4.mUnk_04 = 0x1000;
+                mUnk_3f4.mX = mUnk_3f4.mX - 0xe0;
+                if (mUnk_3f4.mX <= 0x1000) {
+                    mUnk_3f4.mX = 0x1000;
                 }
             }
-            mUnk_3f4.mUnk_08 = mUnk_3f4.mUnk_04;
+            mUnk_3f4.mY = mUnk_3f4.mX;
         }
         AdvancePosByVelocity();
         func_ov111_0218a1b4();
@@ -124,8 +124,8 @@ BOOL UnkStruct_0218a52c::func_ov111_02189e98() {
             mHeight = gHeightLimits[mHeightLevel];
         }
         if (mHomeY >= mPos.y) {
-            mUnk_3f4.mUnk_04 = 0x1000;
-            mUnk_3f4.mUnk_08 = 0x1000;
+            mUnk_3f4.mX = 0x1000;
+            mUnk_3f4.mY = 0x1000;
             mUnk_4d6 = 0;
             if (mUnk_4c8 == 0) {
                 mPos.y = mHomeY;
@@ -133,12 +133,12 @@ BOOL UnkStruct_0218a52c::func_ov111_02189e98() {
             } else if (mHeightLevel == 3) {
                 mPos.y = mHomeY;
                 RequestEnd();
-                UnkStruct_020391e8 v3;
-                v3.mUnk_04 = mPos.x - 0x8000;
-                v3.mUnk_08 = mPos.y + 0x10000;
+                PlaneVector v3;
+                v3.mX = mPos.x - 0x8000;
+                v3.mY = mPos.y + 0x10000;
                 for (s32 v4 = 0; v4 < 4; v4++) {
-                    gTileMapView->WriteTileValueFromTable(v3.mUnk_04 >> 12, -(v3.mUnk_08 >> 12), 1, 0);
-                    v3.mUnk_08 = v3.mUnk_08 + 0x10000;
+                    gTileMapView->WriteTileValueFromTable(v3.mX >> 12, -(v3.mY >> 12), 1, 0);
+                    v3.mY = v3.mY + 0x10000;
                 }
             } else {
                 mPos.y = mHomeY;
@@ -199,13 +199,13 @@ s32 UnkStruct_0218a52c::TryInitOnCreate() {
     mUnk_41c.InitFromRecord(this, &mUnk_488, 0, 0, &mUnk_4a4);
     mUnk_41c.AddToList();
     ((BumpingBlock *) this)->ResetBumpState();
-    mEndBoundsSize.mUnk_04 = 0x20;
-    mEndBoundsSize.mUnk_08 = 0x80;
-    mBoundsOffset.mUnk_04 = 0;
-    mBoundsOffset.mUnk_08 = 0x40;
+    mEndBoundsSize.mX = 0x20;
+    mEndBoundsSize.mY = 0x80;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0x40;
     mUnk_4c4 = 0x8000;
-    mUnk_3f4.mUnk_04 = 0x1000;
-    mUnk_3f4.mUnk_08 = 0x1000;
+    mUnk_3f4.mX = 0x1000;
+    mUnk_3f4.mY = 0x1000;
     SetCurrentFunc(&data_ov111_0218a760);
     return 1;
 }
@@ -225,8 +225,8 @@ BOOL UnkStruct_0218a52c::AdvanceNormalState() {
 }
 
 s32 UnkStruct_0218a52c::DrawObject() {
-    UnkStruct_02039208 v1;
-    UnkStruct_020391f8 v2(mRotation);
+    Vector v1;
+    Rotation v2(mRotation);
     v1.x = mPos.x;
     v1.y = mPos.y;
     func_ov000_020a04c0(&v1, &v2, 1);

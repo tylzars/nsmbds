@@ -11,7 +11,7 @@
 #include "code_02044cc8.h"
 #include "code_01ffcedc.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 static const s32 data_ov070_unused[2] = {0, 0};
 
@@ -71,30 +71,30 @@ void UnkStruct_02177634::func_ov070_02176c50() {
     UnkStruct_020030d8 *v2 = v1 + 64;
     do {
         s32 v3 = mPos.y;
-        v1->mUnk_04 = mPos.x;
-        v1->mUnk_08 = v3;
+        v1->mX = mPos.x;
+        v1->mY = v3;
         v1++;
     } while (v1 < v2);
 }
 
-void UnkStruct_02177634::func_ov070_02176c00(UnkStruct_020391e8 *a) {
+void UnkStruct_02177634::func_ov070_02176c00(PlaneVector *a) {
     s32 v1;
     s32 v2;
     if (FindNearestSlotObject(&v1, &v2) == 0) {
-        a->mUnk_04 = 0;
-        a->mUnk_08 = 0;
+        a->mX = 0;
+        a->mY = 0;
     } else {
         s32 v3 = v1;
         s32 v4 = v2;
-        a->mUnk_04 = v3 << 12;
-        a->mUnk_08 = v4 << 12;
+        a->mX = v3 << 12;
+        a->mY = v4 << 12;
     }
 }
 
 u16 UnkStruct_02177634::func_ov070_02176bbc() {
-    UnkStruct_020391e8 v1;
+    PlaneVector v1;
     func_ov070_02176c00(&v1);
-    u16 v2 = FX_Atan2Idx(v1.mUnk_08, v1.mUnk_04);
+    u16 v2 = FX_Atan2Idx(v1.mY, v1.mX);
     mUnk_854 = v2;
     return v2;
 }
@@ -102,7 +102,7 @@ u16 UnkStruct_02177634::func_ov070_02176bbc() {
 void UnkStruct_02177634::func_ov070_02176af4() {
     mPos.func_ov000_020a0aac_inline(*&mVelocity);
     u16 v5 = func_ov070_02176bbc();
-    UnkStruct_02039208 *v4 = &mPrevPos;
+    Vector *v4 = &mPrevPos;
     mPos.x = v4->x;
     mPos.y = v4->y;
     mPos.z = v4->z;
@@ -157,8 +157,8 @@ BOOL UnkStruct_02177634::func_ov070_02176904(s32 a) {
         mUnk_85a = mUnk_85a - 1;
         if (mUnk_85a == 1) {
             s32 v2 = mUnk_854 >> 4;
-            UnkStruct_02039208 v3(mPos.x + (data_02080304[v2 * 2 + 1] << 2), mPos.y + (data_02080304[v2 * 2] << 2),
-                                  mPos.z + 0x20000);
+            Vector v3(mPos.x + (data_02080304[v2 * 2 + 1] << 2), mPos.y + (data_02080304[v2 * 2] << 2),
+                      mPos.z + 0x20000);
             Process *v4 = CreateWithStartValues(0x6d, 0, &v3, 0, 0, 0);
             if (v4 != 0) {
                 StartSoundId(0x8c, &mPos);
@@ -232,12 +232,12 @@ s32 UnkStruct_02177634::TryInitOnCreate() {
     if (func_v13(0x80, data_0208b720) == 0) {
         return FALSE;
     }
-    mEndBoundsSize.mUnk_04 = 0x80;
-    mEndBoundsSize.mUnk_08 = 0x80;
-    mBoundsOffset.mUnk_04 = 0;
-    mBoundsOffset.mUnk_08 = 0;
-    mViewBoundsSize.mUnk_04 = 0x80;
-    mViewBoundsSize.mUnk_08 = 0x80;
+    mEndBoundsSize.mX = 0x80;
+    mEndBoundsSize.mY = 0x80;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0;
+    mViewBoundsSize.mX = 0x80;
+    mViewBoundsSize.mY = 0x80;
     mFlags = 0;
     mUnk_2c8 = 0;
     mScale.x = 0x1000;
@@ -280,8 +280,8 @@ BOOL UnkStruct_02177634::AdvanceNormalState() {
     mUnk_858 = mUnk_858 + 1;
     UnkStruct_020030d8 *v2 = &mUnk_54c[v1 & 0x3f];
     s32 v3 = mPos.y;
-    v2->mUnk_04 = mPos.x;
-    v2->mUnk_08 = v3;
+    v2->mX = mPos.x;
+    v2->mY = v3;
     return TRUE;
 }
 
@@ -305,10 +305,10 @@ s32 UnkStruct_02177634::DrawObject() {
     for (s32 i = 0; i < v1; i++) {
         v2 = v2 - mUnk_859;
         UnkStruct_020030d8 *v4 = &mUnk_54c[v2 & 0x3f];
-        UnkStruct_02039208 v5(v4->mUnk_04, v4->mUnk_08, v3);
+        Vector v5(v4->mX, v4->mY, v3);
         func_02044814(&data_0208b6e8, v5.x, v5.y, v5.z);
         mKeronpaBodyNsbmd.mUnk_60 = data_0208b6e8;
-        static UnkStruct_02039208 v6(0xb33, 0xb33, 0xb33);
+        static Vector v6(0xb33, 0xb33, 0xb33);
         mKeronpaBodyNsbmd.DrawWithScale(&v6);
         v3 = v3 - 0x1000;
     }
@@ -317,9 +317,8 @@ s32 UnkStruct_02177634::DrawObject() {
         s32 v8 = mUnk_85a - 1;
         s32 v9 = 0x1000;
         v9 -= (v8 << 7);
-        UnkStruct_02039208 v10(mPos.x + (data_02080304[v7 * 2 + 1] << 2), mPos.y + (data_02080304[v7 * 2] << 2),
-                               mPos.z + 0x1f000);
-        UnkStruct_02039208 v11(v9, v9, v9);
+        Vector v10(mPos.x + (data_02080304[v7 * 2 + 1] << 2), mPos.y + (data_02080304[v7 * 2] << 2), mPos.z + 0x1f000);
+        Vector v11(v9, v9, v9);
         func_02044814(&data_0208b6e8, v10.x, v10.y, v10.z);
         mKeronpaBodyNsbmd.mUnk_60 = data_0208b6e8;
         mKeronpaBodyNsbmd.DrawWithScale(&v11);
@@ -327,7 +326,7 @@ s32 UnkStruct_02177634::DrawObject() {
     return TRUE;
 }
 
-void UnkStruct_02177634::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
+void UnkStruct_02177634::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     if (mCurrentFunc == &UnkStruct_02177634::func_ov070_02176808) {
         if (func_ov070_0217606c_inline(b)) {
             return;
@@ -392,4 +391,4 @@ void UnkStruct_02177634::ReactToPowerThreeContact() {
     SetCurrentFunc(&UnkStruct_02177634::func_ov070_02176770, 0);
 }
 
-const Unk020a47a0 data_ov070_02177444 = {0, 0, 0x8000, 0x8000, 5, 0, 0x93, 0x402, 0, func_ov000_02098c78};
+const ColliderParams data_ov070_02177444 = {0, 0, 0x8000, 0x8000, 5, 0, 0x93, 0x402, 0, func_ov000_02098c78};

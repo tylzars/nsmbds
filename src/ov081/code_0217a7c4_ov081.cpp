@@ -25,7 +25,7 @@
 #include "code_02044cc8.h"
 #include "code_02059220.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 static inline Unk0217b8a4Fn func_ov081_0217afcc_inline6() {
     return &Pakkun::func_ov081_0217afcc;
@@ -119,12 +119,12 @@ BOOL Pakkun::func_ov081_0217b24c(s32 a) {
         s32 v3;
         SlotPlayer *v4 = gNearestFinder(mUnk_570.x >> 12, mUnk_570.y >> 12, &v2, &v3);
         mFacing = (v2 & 0x80000000) >> 31;
-        s16 v5 = mRotation.mUnk_06;
+        s16 v5 = mRotation.mAngleY;
         if (v5 != data_ov081_0217b670[mFacing]) {
-            mRotation.mUnk_06 = v5 + data_ov081_0217b66c[mFacing];
+            mRotation.mAngleY = v5 + data_ov081_0217b66c[mFacing];
         }
         if (mPakkunNsbmdAndNsbca.mUnk_90.mUnk_04 == 0x3a000) {
-            UnkStruct_02039208 v6;
+            Vector v6;
             u8 v7 = mFacing | (((v3 - (v4->mCenterOffset.y >> 12)) & 0x80000000) >> 30);
             v6.x = 0x1e99;
             v6.y = 0x1e99;
@@ -152,13 +152,13 @@ BOOL Pakkun::func_ov081_0217b11c(s32 a) {
             mVelocity.y = 0;
         }
         mFacing = func_ov000_0209acd4(this, &mPos);
-        s16 v2 = mRotation.mUnk_06;
+        s16 v2 = mRotation.mAngleY;
         if (v2 != data_ov081_0217b670[mFacing]) {
-            mRotation.mUnk_06 = v2 + data_ov081_0217b66c[mFacing];
+            mRotation.mAngleY = v2 + data_ov081_0217b66c[mFacing];
         }
-        s16 v3 = mRotation.mUnk_06;
+        s16 v3 = mRotation.mAngleY;
         if (v3 != 0) {
-            mRotation.mUnk_06 = v3 - data_ov081_0217b66c[mFacing];
+            mRotation.mAngleY = v3 - data_ov081_0217b66c[mFacing];
         }
         if (mPakkunNsbmdAndNsbca.mUnk_90.func_0201fe34() != 0) {
             SetCurrentFunc(func_ov081_0217b24c_inline2(), 0);
@@ -221,9 +221,9 @@ s32 Pakkun::TryInitOnCreate() {
     mUnk_554.mOffsetY = data_ov081_0217b698.mOffsetY;
     mUnk_554.mHalfWidth = data_ov081_0217b698.mHalfWidth;
     mUnk_554.mHalfHeight = data_ov081_0217b698.mHalfHeight;
-    mUnk_554.mUnk_10 = data_ov081_0217b698.mUnk_10;
+    mUnk_554.mCategory = data_ov081_0217b698.mCategory;
     mUnk_554.mUnk_11 = data_ov081_0217b698.mUnk_11;
-    mUnk_554.mUnk_12 = data_ov081_0217b698.mUnk_12;
+    mUnk_554.mCategoryMask = data_ov081_0217b698.mCategoryMask;
     mUnk_554.mUnk_14 = data_ov081_0217b698.mUnk_14;
     mUnk_554.mUnk_16 = data_ov081_0217b698.mUnk_16;
     mUnk_554.mContactCallback = data_ov081_0217b698.mContactCallback;
@@ -283,7 +283,7 @@ void Pakkun::func_ov081_0217ad34() {
 
 s32 Pakkun::DrawObject() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    ConcatRotationsYXZ(&data_0208b6e8, mRotation.mUnk_04, mRotation.mUnk_06, mRotation.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
     mPakkunNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
     if (mUnk_593 != 0) {
         mPakkunNsbmdAndNsbca.mRenderObject.mFlag = mPakkunNsbmdAndNsbca.mRenderObject.mFlag | 4;
@@ -372,11 +372,11 @@ void Pakkun::ReactToBlueShellSlide() {
 }
 
 BOOL Pakkun::IsOutsideView() {
-    Unk0200ace4 v1;
-    v1.mUnk_00 = mBoundsOffset.mUnk_04 << 12;
-    v1.mUnk_04 = mBoundsOffset.mUnk_08 << 12;
-    v1.mUnk_08 = mViewBoundsSize.mUnk_04 << 11;
-    v1.mUnk_0c = mViewBoundsSize.mUnk_08 << 11;
+    BoundsRect v1;
+    v1.mUnk_00 = mBoundsOffset.mX << 12;
+    v1.mUnk_04 = mBoundsOffset.mY << 12;
+    v1.mUnk_08 = mViewBoundsSize.mX << 11;
+    v1.mUnk_0c = mViewBoundsSize.mY << 11;
     mUnk_593 = 0;
     if (func_0200ae9c(&mPos, &v1, gCurrentSlot) != 0) {
         mUnk_593 = 1;
@@ -394,4 +394,4 @@ const s16 data_ov081_0217b670[2] = {0x2000, -0x2000};
 const Vec3 data_ov081_0217b680 = {0, 0x7000, 0};
 const Unk0216c014 data_ov081_0217b68c = {0, 0, 0};
 const Vec3 data_ov081_0217b674 = {0, 0xc000, -0x4000};
-const Unk020a47a0 data_ov081_0217b698 = {0, 0x8000, 0x4000, 0x8000, 5, 0, 0x83, 0xfffe, 0, func_ov000_02098c78};
+const ColliderParams data_ov081_0217b698 = {0, 0x8000, 0x4000, 0x8000, 5, 0, 0x83, 0xfffe, 0, func_ov000_02098c78};

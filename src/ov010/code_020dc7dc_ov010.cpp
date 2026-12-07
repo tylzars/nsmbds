@@ -13,12 +13,12 @@ static inline BOOL func_ov010_020db664_inline(s32 value, s32 expected) {
     return value == expected;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 void UnkStruct_02125c9c::NopDraw() {}
 
 void UnkStruct_02125c9c::FlushAndDraw() {
-    UnkStruct_02039208 drawPos(mPos);
+    Vector drawPos(mPos);
     drawPos.x = drawPos.x + mHalfLength;
     drawPos.x = drawPos.x & -0x1000;
     drawPos.y = drawPos.y & -0x1000;

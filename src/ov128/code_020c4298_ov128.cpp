@@ -73,7 +73,7 @@ UnkStruct_020c2008 *gRibbonTargets[5];
 UnkStruct_020c2740 gRibbons[4];
 Unk02104dd8 *gRibbonTexPlttOffset;
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 static inline s32 func_ov128_020c44c8_inline(Unk02044280 *p) {
     s16 a = p->mUnk_00;
@@ -94,14 +94,14 @@ UnkStruct_020c2740 *TryAllocRibbonFromPoints(Unk02044280 *firstPoint, Unk0204428
     if (func_ov128_020c44c8_inline(&c) < 8) {
         return 0;
     }
-    UnkStruct_020391e8 e(c.mUnk_00 << 12, c.mUnk_02 << 12);
-    UnkStruct_020391e8 f((s32) c.mUnk_00 >> 1 << 12, c.mUnk_02 >> 1 << 12);
-    UnkStruct_020391e8 g(firstPoint->mUnk_00 + secondPoint->mUnk_00 >> 1 << 12,
-                         firstPoint->mUnk_02 + secondPoint->mUnk_02 >> 1 << 12);
+    PlaneVector e(c.mUnk_00 << 12, c.mUnk_02 << 12);
+    PlaneVector f((s32) c.mUnk_00 >> 1 << 12, c.mUnk_02 >> 1 << 12);
+    PlaneVector g(firstPoint->mUnk_00 + secondPoint->mUnk_00 >> 1 << 12,
+                  firstPoint->mUnk_02 + secondPoint->mUnk_02 >> 1 << 12);
     if (f.TryNormalize() == 0) {
         return 0;
     }
-    s32 h = f.mUnk_04;
+    s32 h = f.mX;
     if (h < 0) {
         h = -h;
     }
@@ -109,15 +109,15 @@ UnkStruct_020c2740 *TryAllocRibbonFromPoints(Unk02044280 *firstPoint, Unk0204428
         return 0;
     }
     if (e.ComputeLength() < 196608) {
-        UnkStruct_020391e8 i(f.mUnk_04, f.mUnk_08);
-        i.mUnk_08 = (s64) i.mUnk_08 * 3072 + 0x800 >> 12;
+        PlaneVector i(f.mX, f.mY);
+        i.mY = (s64) i.mY * 3072 + 0x800 >> 12;
         f.MultiplyInPlace(FX_Div(98304, i.ComputeLength()));
-        UnkStruct_020391e8 j = g.ComputeSum(&f.mUnk_04);
-        UnkStruct_020391e8 k = ComputePairDifference(&g, &f.mUnk_04);
-        firstPoint->mUnk_00 = j.mUnk_04 >> 12;
-        firstPoint->mUnk_02 = j.mUnk_08 >> 12;
-        secondPoint->mUnk_00 = k.mUnk_04 >> 12;
-        secondPoint->mUnk_02 = k.mUnk_08 >> 12;
+        PlaneVector j = g.ComputeSum(&f.mX);
+        PlaneVector k = ComputePairDifference(&g, &f.mX);
+        firstPoint->mUnk_00 = j.mX >> 12;
+        firstPoint->mUnk_02 = j.mY >> 12;
+        secondPoint->mUnk_00 = k.mX >> 12;
+        secondPoint->mUnk_02 = k.mY >> 12;
     }
     for (s32 slot = 0; slot < 3; slot++) {
         if (gRibbons[slot].mStatus == 0) {
@@ -204,7 +204,7 @@ void DrawRibbons(void) {
     NNS_G3dGeFlushBuffer();
     reg_G3_MTX_MODE = 2;
     G3_LoadMtx43(&data_02085b20);
-    UnkStruct_02039208 a(0, 0, -4088);
+    Vector a(0, 0, -4088);
     a.RotateYZ(-8192);
     reg_G3_LIGHT_VECTOR = (((s16) a.x >> 3) & 0x3ff) | ((((s16) a.y >> 3) & 0x3ff) << 10) |
                           ((((s16) a.z >> 3) & 0x3ff) << 20) | 0x40000000;

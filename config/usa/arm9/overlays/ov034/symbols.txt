@@ -1,13 +1,13 @@
 _ZN11NetNokonokoD1Ev kind:function(arm,size=0x68) addr:0x02141e80 weak
 _ZN11NetNokonokoD0Ev kind:function(arm,size=0x70) addr:0x02141ee8 weak
-_Z19func_ov034_02141f58P18UnkStruct_020a4820S0_ kind:function(arm,size=0x1ac) addr:0x02141f58
+_Z19func_ov034_02141f58P8ColliderS0_ kind:function(arm,size=0x1ac) addr:0x02141f58
 _ZN18UnkStruct_020194e019func_ov034_02142104Ejj kind:function(arm,size=0x34) addr:0x02142104
 _ZN11NetNokonoko19func_ov034_02142138EPK11Unk0216c014 kind:function(arm,size=0x68) addr:0x02142138
 _ZN11NetNokonoko13ReactToHazardEv kind:function(arm,size=0x74) addr:0x021421a0
 _ZN11NetNokonoko7ReleaseEv kind:function(arm,size=0x8) addr:0x02142214
 _ZN11NetNokonoko18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x0214221c
 _ZN11NetNokonoko10DrawObjectEv kind:function(arm,size=0x154) addr:0x02142220
-_ZN11NetNokonoko24ResolveContactWithPlayerEP18UnkStruct_020a4820P14ReactiveObject kind:function(arm,size=0x94) addr:0x02142374
+_ZN11NetNokonoko24ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function(arm,size=0x94) addr:0x02142374
 _ZN11NetNokonoko12ReactToStompEv kind:function(arm,size=0x48) addr:0x02142408
 _ZN11NetNokonoko19StartDefeatedFlightEiiih kind:function(arm,size=0x50) addr:0x02142450
 _ZN11NetNokonoko18AdvanceNormalStateEv kind:function(arm,size=0x5c) addr:0x021424a0

@@ -130,7 +130,7 @@ BOOL AddSubOamEntriesWithMatrix(OamSourceEntry *a, s32 b, s32 c, u32 d, u8 e, u8
     s32 v4;
     Unk02087fe0 *p;
     u16 v11;
-    Unk0200ace4 v1[2];
+    BoundsRect v1[2];
     u32 v9;
     s32 y;
 
@@ -138,7 +138,7 @@ BOOL AddSubOamEntriesWithMatrix(OamSourceEntry *a, s32 b, s32 c, u32 d, u8 e, u8
         return 0;
     }
     k = (s32) (d & 0x30) >> 4;
-    func_0200b8a4((Unk0200ace4 *) g, v1);
+    func_0200b8a4((BoundsRect *) g, v1);
     v2 = FX_Div(0x1000, g[3]);
     if (v2 < 0) {
         v2 = -v2;

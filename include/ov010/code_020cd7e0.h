@@ -40,8 +40,8 @@ public:
     virtual void RefreshNodePositionsAfterDraw();
 
     /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
-    /* 484 */ UnkStruct_020391e8 mUnk_484;
-    /* 490 */ UnkStruct_020391e8 mUnk_490;
+    /* 484 */ PlaneVector mUnk_484;
+    /* 490 */ PlaneVector mUnk_490;
     /* 49c */ u8 mUnk_49c;
     /* 49d */ u8 mUnk_49d;
     /* 49e */ u8 pad_49e[2];
@@ -60,8 +60,8 @@ public:
     /* 49c */ s8 mUnk_49c;
     /* 49d */ u8 pad_49d;
     /* 49e */ s16 mUnk_49e;
-    /* 4a0 */ UnkStruct_020391e8 mUnk_4a0;
-    /* 4ac */ UnkStruct_020391e8 mUnk_4ac;
+    /* 4a0 */ PlaneVector mUnk_4a0;
+    /* 4ac */ PlaneVector mUnk_4ac;
     /* 4b8 */ u8 mUnk_4b8;
     /* 4b9 */ u8 mUnk_4b9;
 };

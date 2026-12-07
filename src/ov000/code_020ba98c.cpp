@@ -39,7 +39,7 @@
 #include "code_02066e98.h"
 #include "code_01ff83fc.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 void UnkStruct_020bdc78::func_ov000_020bd6a4(s32 b) {
     mUnk_04.DrawByButtonState(b);
@@ -401,16 +401,16 @@ void TileMapView::func_ov000_020bc800(u32 b) {
 }
 
 void TileMapView::func_ov000_020bc67c(s32 b) {
-    Unk0201f184 *p = (Unk0201f184 *) gSlotEntries[b];
+    RectRecord *p = (RectRecord *) gSlotEntries[b];
     s32 x;
     s32 y;
 
-    if (p->mUnk_04 == 0 && p->mUnk_06 == 0) {
+    if (p->mWidth == 0 && p->mHeight == 0) {
         data_ov000_020cacc0[b] = 0;
         return;
     }
     data_ov000_020cacc0[b] = 1;
-    x = p->mUnk_04 << 12;
+    x = p->mWidth << 12;
     if (x != 0) {
         data_ov000_020caf18[b].mUnk_08 = x;
         if (mBg1Layers[b].mUnk_02 != 0xffff) {
@@ -420,7 +420,7 @@ void TileMapView::func_ov000_020bc67c(s32 b) {
             RefreshBg3ParallaxAndSwapHalves(b);
         }
     }
-    y = ((Unk0201f184 *) gSlotEntries[b])->mUnk_06 << 12;
+    y = ((RectRecord *) gSlotEntries[b])->mHeight << 12;
     if (y == 0) {
         return;
     }
@@ -435,8 +435,8 @@ void TileMapView::func_ov000_020bc67c(s32 b) {
     }
 }
 
-void TileMapView::ResetSlot(UnkStruct_02039208 *b, s32 c, BOOL d) {
-    UnkStruct_02039208 v;
+void TileMapView::ResetSlot(Vector *b, s32 c, BOOL d) {
+    Vector v;
     u32 e;
     u32 f;
     u16 g;
@@ -445,7 +445,7 @@ void TileMapView::ResetSlot(UnkStruct_02039208 *b, s32 c, BOOL d) {
     s32 k;
     Unk0201f340 *p;
     u8 q;
-    Unk0200ace4 *t;
+    BoundsRect *t;
     Unk020bbbdcH *s0;
 
     data_ov000_020cac8c = 0;
@@ -778,8 +778,8 @@ s32 UnkStruct_020ba98c::TryInitOnCreate() {
     LoadBg1AndBg3ScreenData();
     ClearAttributeRectsAndLimits();
     for (i = 0; i < GetParticipantCount(); i++) {
-        UnkStruct_02039208 *e = &data_ov000_020ca928[i];
-        UnkStruct_02039208 v;
+        Vector *e = &data_ov000_020ca928[i];
+        Vector v;
         v.x = e->x;
         v.y = e->y;
         v.z = e->z;
@@ -1125,7 +1125,7 @@ s32 UnkStruct_020ba98c::AdvanceOnExecute() {
         mMirrorBuffer = 0;
     }
     {
-        UnkStruct_02039208 v;
+        Vector v;
         for (i = 0; i < (s32) GetParticipantCount(); i++) {
             if (GetObjectBySlot(i) == 0) {
                 continue;
@@ -1133,7 +1133,7 @@ s32 UnkStruct_020ba98c::AdvanceOnExecute() {
             x = data_ov000_020caf18[i].mUnk_08;
             y = data_ov000_020caf38[i].mUnk_08;
             func_020201a0(i);
-            UnkStruct_02039208 *zq = &data_ov000_020caeb8[i];
+            Vector *zq = &data_ov000_020caeb8[i];
             v.x = zq->x;
             v.y = zq->y;
             v.z = zq->z;

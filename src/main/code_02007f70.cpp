@@ -27,7 +27,7 @@ char data_0203a290[] = "dFS_ReadFile";
 char data_0203a2a0[] = "dFS_OpenFileFast";
 char data_0203a2b4[] = "dFS_ConvertPathToFileID";
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 void *LoadOpenFileViaTemporaryBuffer(FSFile *a, s32 b) {
     void *e;
@@ -316,7 +316,7 @@ void UnkStruct_020076ac::UpdateTransition() {
     u8 *q;
     s32 d;
     s32 c;
-    UnkStruct_02039208 e;
+    Vector e;
 
     c = gCurrentSlot;
     d = 0;

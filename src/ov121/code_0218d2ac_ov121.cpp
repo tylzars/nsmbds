@@ -14,7 +14,7 @@
 #include "main/code_0201da28.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Process *func_ov121_0218dce0(void) {
     return new BigIronBall;
@@ -90,7 +90,7 @@ BOOL BigIronBall::func_ov121_0218d850() {
         }
         if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
             if (mVelocity.x != 0) {
-                UnkStruct_02039208 v2(mPos);
+                Vector v2(mPos);
                 v2.z = 0x200000;
                 mUnk_49c = func_02022890(mUnk_49c, 0x83, v2, 0, 0, 0, 0);
             }
@@ -114,7 +114,7 @@ BOOL BigIronBall::func_ov121_0218d850() {
                 mUnk_4a4 = 1;
             }
             {
-                UnkStruct_02039208 v3(mPos);
+                Vector v3(mPos);
                 s16 v4 = 30;
                 v3.y = v3.y + 0x1c000;
                 if (mFacing != 0) {
@@ -134,7 +134,7 @@ BOOL BigIronBall::func_ov121_0218d850() {
             mTargetVelocity.x = -mTargetVelocity.x;
             StartSoundId(0x6c, &mPos);
         }
-        mRotation.mUnk_08 = mRotation.mUnk_08 - (mVelocity.x >> 4);
+        mRotation.mAngleZ = mRotation.mAngleZ - (mVelocity.x >> 4);
         if (mVelocity.x != 0) {
             StartSoundIdUnlessRunning(0x6d, &mPos);
         }
@@ -142,7 +142,7 @@ BOOL BigIronBall::func_ov121_0218d850() {
     return TRUE;
 }
 
-BOOL func_ov121_0218d700(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
+BOOL func_ov121_0218d700(Collider *a, Collider *b) {
     BigIronBall *v2;
     ReactiveObject *v1 = (ReactiveObject *) b->mOwner;
     v2 = (BigIronBall *) a->mOwner;
@@ -205,17 +205,17 @@ s32 BigIronBall::TryInitOnCreate() {
     mTargetVelocity.x = mVelocity.x;
     mTargetVelocity.y = -0x4000;
     mTargetVelocity.z = 0;
-    mRotation.mUnk_06 = 0;
-    mRotation.mUnk_08 = 0x2000;
+    mRotation.mAngleY = 0;
+    mRotation.mAngleZ = 0x2000;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mEndBoundsSize.mUnk_04 = 0x120;
-    mEndBoundsSize.mUnk_08 = 0x50;
-    mBoundsOffset.mUnk_04 = 0;
-    mBoundsOffset.mUnk_08 = 0x24;
-    mViewBoundsSize.mUnk_04 = 0x50;
-    mViewBoundsSize.mUnk_08 = 0x50;
+    mEndBoundsSize.mX = 0x120;
+    mEndBoundsSize.mY = 0x50;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0x24;
+    mViewBoundsSize.mX = 0x50;
+    mViewBoundsSize.mY = 0x50;
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x20000;
     mCenterOffset.z = 0;
@@ -250,12 +250,12 @@ BOOL BigIronBall::AdvanceNormalState() {
 }
 
 s32 BigIronBall::DrawObject() {
-    UnkStruct_02039208 v1(mPos);
-    UnkStruct_020391f8 v2 = mRotation;
+    Vector v1(mPos);
+    Rotation v2 = mRotation;
     v1.y = v1.y + 0x1a000;
     func_ov000_020a04c0(&v1, &v2, 1);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    ConcatRotationsYXZ(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
     mBigIronBallNsbmd.mUnk_60 = data_0208b6e8;
     UnkStruct_02019948 *p = &mBigIronBallNsbmd;
     p->DrawWithScale(&mScale);
@@ -273,5 +273,5 @@ s32 BigIronBall::ReactToHazard() {}
 const Unk0216c014 data_ov121_0218df3c = {0x6002001, -0x14000, 0x13000, {0}};
 const s16 data_ov121_0218df5c[4][2] = {{0, 0}, {0x1000, -0x1000}, {0x1800, -0x1800}, {0x2000, -0x2000}};
 const Unk0216c014 data_ov121_0218df2c = {0x16002001, -0x14000, 0x13000, {0x30000}};
-const Unk020a47a0 data_ov121_0218df80 = {0,   0x1f000, 0x18000, 0x18000, 4,
-                                         0xa, 0x93,    0,       0,       (Unk020a4820Fn) func_ov121_0218d700};
+const ColliderParams data_ov121_0218df80 = {0,   0x1f000, 0x18000, 0x18000, 4,
+                                            0xa, 0x93,    0,       0,       (Unk020a4820Fn) func_ov121_0218d700};

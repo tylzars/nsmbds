@@ -13,12 +13,12 @@ BOOL SurfaceDrawer::TryLocateIYukiYukaTexture() {
     return LocateTexture(FindSlotFileData(0x55b)) != 0;
 }
 
-void SurfaceDrawer::DrawStripAlongCurve(UnkStruct_020391e8 *pointPtr, UnkStruct_020391e8 *pointsEnd) {
+void SurfaceDrawer::DrawStripAlongCurve(PlaneVector *pointPtr, PlaneVector *pointsEnd) {
     SetTexImageParamAndPlttBase(&mStripParams);
     reg_G3_BEGIN_VTXS = 3;
-    s32 firstHeight = (s16) (pointPtr->mUnk_08 >> 6);
-    s32 firstTextureCoordinate = (s16) (pointPtr->mUnk_04 >> 8);
-    s32 firstVertexX = (s16) (pointPtr->mUnk_04 >> 6);
+    s32 firstHeight = (s16) (pointPtr->mY >> 6);
+    s32 firstTextureCoordinate = (s16) (pointPtr->mX >> 8);
+    s32 firstVertexX = (s16) (pointPtr->mX >> 6);
     reg_G3_TEXCOORD = (u16) firstTextureCoordinate;
     reg_G3_VTX_16 = (u16) firstVertexX | (u16) firstHeight << 16;
     reg_G3_VTX_16 = 0;
@@ -26,9 +26,9 @@ void SurfaceDrawer::DrawStripAlongCurve(UnkStruct_020391e8 *pointPtr, UnkStruct_
     reg_G3_VTX_XY = -0x4c00000 | (u16) firstVertexX;
     pointPtr++;
     do {
-        s32 vertexX = (s16) (pointPtr->mUnk_04 >> 6);
-        s32 vertexY = (s16) (pointPtr->mUnk_08 >> 6);
-        s32 textureCoordinate = (s16) (pointPtr->mUnk_04 >> 8);
+        s32 vertexX = (s16) (pointPtr->mX >> 6);
+        s32 vertexY = (s16) (pointPtr->mY >> 6);
+        s32 textureCoordinate = (s16) (pointPtr->mX >> 8);
         pointPtr++;
         reg_G3_TEXCOORD = (u16) textureCoordinate;
         reg_G3_VTX_XY = (u16) vertexX | (u16) vertexY << 16;
@@ -78,12 +78,12 @@ void SurfaceDrawer::InitTextureParams() {
     WriteTextureParams(this, &mRightCapParams, 0, 2, 2);
 }
 
-void SurfaceDrawer::DrawSurface(UnkStruct_02039208 *position, UnkStruct_020391e8 *drawPoints,
-                                UnkStruct_020391e8 *drawPointsEnd, UnkStruct_020391e8 *curvePoints) {
-    UnkStruct_020391e8 *curveEnd = WriteCurveFromControlPoints(drawPoints, drawPointsEnd, curvePoints, 4, 0x400);
+void SurfaceDrawer::DrawSurface(Vector *position, PlaneVector *drawPoints, PlaneVector *drawPointsEnd,
+                                PlaneVector *curvePoints) {
+    PlaneVector *curveEnd = WriteCurveFromControlPoints(drawPoints, drawPointsEnd, curvePoints, 4, 0x400);
     position->SetTranslateScaleAndAttr(&gDrawScale);
     DrawStripAlongCurve(curvePoints, curveEnd);
-    s32 endHeight = curvePoints->mUnk_08 >> 6;
-    DrawLeftCap(curvePoints->mUnk_04, endHeight);
-    DrawRightCap(curveEnd[-1].mUnk_04, endHeight);
+    s32 endHeight = curvePoints->mY >> 6;
+    DrawLeftCap(curvePoints->mX, endHeight);
+    DrawRightCap(curveEnd[-1].mX, endHeight);
 }

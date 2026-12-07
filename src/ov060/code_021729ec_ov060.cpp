@@ -14,7 +14,7 @@
 #include "code_02066e98.h"
 #include "code_01ff9010.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Process *CreateCloudPlatform(void) {
     return new CloudPlatform;
@@ -35,14 +35,14 @@ void CloudPlatform::InitPoints() {
     UnkStruct_020030d8 *point = mCollisionPoints;
     UnkStruct_020030d8 *pointsEnd = mCollisionPointsEnd;
     do {
-        point->mUnk_04 = horizontalPosition;
-        point->mUnk_08 = 0x10000;
+        point->mX = horizontalPosition;
+        point->mY = 0x10000;
         point++;
         horizontalPosition += 0x10000;
     } while (point < pointsEnd);
     MIi_CpuCopy32(mCollisionPoints, mControlPoints, 0x1b0);
-    mCollisionPoints[0].mUnk_04 = -0x114000;
-    point[-1].mUnk_04 = horizontalPosition - 0x14000;
+    mCollisionPoints[0].mX = -0x114000;
+    point[-1].mX = horizontalPosition - 0x14000;
 }
 
 void CloudPlatform::InitSegments() {
@@ -50,7 +50,7 @@ void CloudPlatform::InitSegments() {
     UnkStruct_020030a4 *segmentsEnd = mSegmentsEnd;
     UnkStruct_020030d8 *point = mCollisionPoints;
     do {
-        segment->func_0201b918(this, point[0].mUnk_04, point[0].mUnk_08, point[1].mUnk_04, point[1].mUnk_08);
+        segment->func_0201b918(this, point[0].mX, point[0].mY, point[1].mX, point[1].mY);
         segment->mUnk_55 = 11;
         segment->AddToList();
         segment++;
@@ -113,7 +113,7 @@ void CloudPlatform::UpdateSinkTargets() {
                                 s32 v20 = *collisionTable;
                                 mCollisionTargets[collisionIndex] = v20;
                                 if (diveFlag != 0) {
-                                    mCollisionPoints[collisionIndex].mUnk_08 = v20;
+                                    mCollisionPoints[collisionIndex].mY = v20;
                                 }
                             }
                         }
@@ -122,7 +122,7 @@ void CloudPlatform::UpdateSinkTargets() {
                                 s32 v20 = *controlTable;
                                 mControlTargets[controlIndex] = v20;
                                 if (diveFlag != 0) {
-                                    mControlPoints[controlIndex].mUnk_08 = v20;
+                                    mControlPoints[controlIndex].mY = v20;
                                 }
                             }
                         }
@@ -142,7 +142,7 @@ void CloudPlatform::UpdateCollisionPointHeights() {
     UnkStruct_020030d8 *pointsEnd = mCollisionPointsEnd;
     do {
         s32 target = *targetPtr++;
-        s32 height = point->mUnk_08;
+        s32 height = point->mY;
         s32 delta = target - height;
         if (delta < 0) {
             delta = (delta >> 2) - 0x200;
@@ -163,7 +163,7 @@ void CloudPlatform::UpdateCollisionPointHeights() {
                 height = target;
             }
         }
-        point->mUnk_08 = height;
+        point->mY = height;
         point++;
     } while (point < pointsEnd);
 }
@@ -174,7 +174,7 @@ void CloudPlatform::UpdateControlPointHeights() {
     UnkStruct_020030d8 *pointsEnd = mControlPointsEnd;
     do {
         s32 target = *targetPtr++;
-        s32 height = point->mUnk_08;
+        s32 height = point->mY;
         s32 delta = target - height;
         if (delta < 0) {
             delta = (delta >> 3) - 0x100;
@@ -195,7 +195,7 @@ void CloudPlatform::UpdateControlPointHeights() {
                 height = target;
             }
         }
-        point->mUnk_08 = height;
+        point->mY = height;
         point++;
     } while (point < pointsEnd);
 }
@@ -205,7 +205,7 @@ void CloudPlatform::UpdateSegmentEndPoints() {
     UnkStruct_020030a4 *segmentsEnd = mSegmentsEnd;
     UnkStruct_020030d8 *point = mCollisionPoints;
     do {
-        segment->func_0201b88c(point[0].mUnk_04, point[0].mUnk_08, point[1].mUnk_04, point[1].mUnk_08);
+        segment->func_0201b88c(point[0].mX, point[0].mY, point[1].mX, point[1].mY);
         segment++;
         point++;
     } while (segment < segmentsEnd);
@@ -264,7 +264,7 @@ BOOL CloudPlatform::AdvanceNormalState() {
 s32 CloudPlatform::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    UnkStruct_02039208 v1(mPos);
+    Vector v1(mPos);
     v1.x = v1.x & -0x1000;
     v1.y = v1.y & -0x1000;
     mDrawer.DrawSurface(&v1, mControlPoints, mControlPointsEnd, mCurvePoints);

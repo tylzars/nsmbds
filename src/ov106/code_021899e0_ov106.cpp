@@ -14,7 +14,7 @@ BOOL UnkStruct_ov106_021899e0::TryLocateNLiftLineTexture() {
     return mUnk_00.LocateTexture(FindSlotFileData(0x597)) != 0;
 }
 
-void UnkStruct_ov106_021899e0::DrawQuadAtPosition(UnkStruct_02039208 *a, s32 b, s32 c) {
+void UnkStruct_ov106_021899e0::DrawQuadAtPosition(Vector *a, s32 b, s32 c) {
     s32 v1 = a->z;
     s32 v2 = a->y;
     s32 v3 = a->x;

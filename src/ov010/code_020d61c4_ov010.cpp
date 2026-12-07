@@ -13,7 +13,7 @@
 #include "ov000/code_020b2408.h"
 #include "code_01ffc968.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk02124a64 data_ov010_02124a64 = {func_ov010_020d634c, 0x11e011a, 0};
 

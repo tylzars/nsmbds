@@ -14,8 +14,8 @@
 #include "code_0205a094.h"
 
 static inline void func_ov010_020da410_inline(SlotPlayer *object, s32 newHeight) {
-    UnkStruct_02039208 *positionPtr = &object->mPos;
-    UnkStruct_02039208 positionCopy = *positionPtr;
+    Vector *positionPtr = &object->mPos;
+    Vector positionCopy = *positionPtr;
     positionCopy.y = newHeight;
     object->mPos = positionCopy;
 }
@@ -41,7 +41,7 @@ static inline void func_ov010_020daf10_inline3(s16 horizontal, s16 vertical) {
     reg_G3_VTX_XY = horizontal | (vertical << 16);
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 inline RotatingPlatform::~RotatingPlatform() {}
 
@@ -102,10 +102,10 @@ void RotatingPlatform::AdvanceCurrentFuncOrDefault() {
 }
 
 BOOL RotatingPlatform::PlaceEachSlotObject() {
-    UnkStruct_02039208 slotPositionCopy;
+    Vector slotPositionCopy;
     if (mRecordedSlots[0] >= 0) {
         SlotPlayer *firstSlotObject = GetObjectBySlot(mRecordedSlots[0]);
-        UnkStruct_02039208 *firstSlotPosition = &firstSlotObject->mPos;
+        Vector *firstSlotPosition = &firstSlotObject->mPos;
         s32 firstHorizontalOffset = firstSlotPosition->x;
         slotPositionCopy.x = firstHorizontalOffset;
         slotPositionCopy.y = firstSlotPosition->y;
@@ -138,7 +138,7 @@ BOOL RotatingPlatform::PlaceEachSlotObject() {
     }
     if (mRecordedSlots[1] >= 0) {
         SlotPlayer *secondSlotObject = GetObjectBySlot(mRecordedSlots[1]);
-        UnkStruct_02039208 *secondSlotPosition = &secondSlotObject->mPos;
+        Vector *secondSlotPosition = &secondSlotObject->mPos;
         s32 secondHorizontalOffset = secondSlotPosition->x;
         slotPositionCopy.x = secondHorizontalOffset;
         slotPositionCopy.y = secondSlotPosition->y;
@@ -193,7 +193,7 @@ void RotatingPlatform::AdvanceAngle() {
         if (mAnglePerCallRamp >= 0x40) {
             mAnglePerCallRamp = 0x40;
         }
-        mRotation.mUnk_06 = mRotation.mUnk_06 + mAnglePerCall;
+        mRotation.mAngleY = mRotation.mAngleY + mAnglePerCall;
         mAnglePerCall = mAnglePerCall + mAnglePerCallRamp;
         if ((u32) mAnglePerCall >= 0xc00) {
             mAnglePerCall = 0xc00;
@@ -208,11 +208,11 @@ void RotatingPlatform::AdvanceAngle() {
             mAnglePerCall = 0x3aa;
         }
         if (reachedMinimum != 0) {
-            if (AdvanceAngleToTarget(&mRotation.mUnk_06, gQuarterRotation.mUnk_06, mAnglePerCall) != 0) {
+            if (AdvanceAngleToTarget(&mRotation.mAngleY, gQuarterRotation.mAngleY, mAnglePerCall) != 0) {
                 mAngleToTargetPending = 0;
             }
         } else {
-            mRotation.mUnk_06 = mRotation.mUnk_06 + mAnglePerCall;
+            mRotation.mAngleY = mRotation.mAngleY + mAnglePerCall;
         }
     } else {
         mAnglePerCallRamp = 0;
@@ -221,7 +221,7 @@ void RotatingPlatform::AdvanceAngle() {
         } else {
             mAnglePerCall = 0x2aa;
         }
-        mRotation.mUnk_06 = gQuarterRotation.mUnk_06;
+        mRotation.mAngleY = gQuarterRotation.mAngleY;
     }
 }
 
@@ -343,9 +343,9 @@ s32 RotatingPlatform::TryInitOnCreate() {
             mVisible = 1;
         }
     }
-    mRotation.mUnk_04 = 0;
-    mRotation.mUnk_06 = 0;
-    mRotation.mUnk_08 = 0;
+    mRotation.mAngleX = 0;
+    mRotation.mAngleY = 0;
+    mRotation.mAngleZ = 0;
     mRecordedSlots[0] = -1;
     mRecordedSlots[1] = -1;
     mSlotTimers[0] = 0;
@@ -356,10 +356,10 @@ s32 RotatingPlatform::TryInitOnCreate() {
     mChainCount = 1;
     mPendingReactions = 1;
     mAnglePerCallRamp = 0;
-    mUnk_484.mUnk_04 = 0;
-    mUnk_484.mUnk_08 = 0x8000;
-    mUnk_490.mUnk_04 = 0;
-    mUnk_490.mUnk_08 = 0x10000;
+    mUnk_484.mX = 0;
+    mUnk_484.mY = 0x8000;
+    mUnk_490.mX = 0;
+    mUnk_490.mY = 0x10000;
     mUnk_49d = 0xff;
     mUnk_49c = 0;
     SetCurrentFunc(&gRotatingPlatformDefaultFuncEntry);

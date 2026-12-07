@@ -9,7 +9,7 @@
 class UnkStruct_02126428;
 typedef BOOL (UnkStruct_02126428::*Unk02126428Fn)(s32);
 
-class UnkStruct_020a4820;
+class Collider;
 class SlotPlayer;
 
 class UnkStruct_02126428 : public ReactiveObject {
@@ -36,9 +36,9 @@ public:
     virtual BOOL AdvanceDefeatedFlightState();
     virtual void ReactToStomp();
     virtual void NudgeUpLight();
-    virtual BOOL TryClaimContactFromPlayer(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
-    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual BOOL TryClaimContactFromPlayer(Collider *a, Collider *b);
+    virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     virtual void StartPlayerStompJump(SlotPlayer *a, s32 b);
 
     /* 3f4 */ Unk02126428Fn mCurrentFunc;

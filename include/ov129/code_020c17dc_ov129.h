@@ -15,14 +15,14 @@ class UnkStruct_020c3294 : public RibbonTarget {
 public:
     UnkStruct_020c3294();
     ~UnkStruct_020c3294();
-    virtual UnkStruct_02039208 *GetPosition();
-    virtual UnkStruct_02039208 *GetPrevPosition();
-    virtual UnkStruct_02039208 *GetVelocity();
+    virtual Vector *GetPosition();
+    virtual Vector *GetPrevPosition();
+    virtual Vector *GetVelocity();
     virtual BOOL IsCrossable();
     void ClearPosY();
     BOOL TryInitModelAndAnimation();
     void DrawModelIfVisible();
-    UnkStruct_020391e8 ComputeScreenPos();
+    PlaneVector ComputeScreenPos();
     void RefreshModelMatrix();
     void AdvanceHandlerAndMove();
     void AdvanceVelocityAndPosition();
@@ -49,9 +49,9 @@ public:
     void RefreshSpeedsFromSquared(s32 a);
     BOOL TryInitArray(s32 b);
 
-    /* 20 */ UnkStruct_02039208 mPos;
-    /* 30 */ UnkStruct_02039208 mPrevPos;
-    /* 40 */ UnkStruct_02039208 mVelocity;
+    /* 20 */ Vector mPos;
+    /* 30 */ Vector mPrevPos;
+    /* 40 */ Vector mVelocity;
     /* 50 */ s32 mVelocityYLimit;
     /* 54 */ u8 pad_54[0x4];
     /* 58 */ s32 mLaunchSpeedY;
@@ -60,7 +60,7 @@ public:
     /* 64 */ s32 mSpeedSquared;
     /* 68 */ s32 mGravity;
     /* 6c */ s32 mUnk_6c;
-    /* 70 */ UnkStruct_020391f8 mRotation;
+    /* 70 */ Rotation mRotation;
     /* 7c */ s16 mScreenPosX;
     /* 7e */ s16 mScreenPosY;
     /* 80 */ u32 mObjectId;

@@ -44,13 +44,13 @@ static inline BOOL func_ov118_0218cdb4_inline(SlotPlayer *a) {
     return a->mPower == 3;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Process *func_ov118_0218cf00(void) {
     return new UnkStruct_0218fc44;
 }
 
-void func_ov118_0218cdb4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
+void func_ov118_0218cdb4(Collider *a, Collider *b) {
     UnkStruct_0218fc44 *v1 = (UnkStruct_0218fc44 *) a->mOwner;
     if (v1->mEnabled == 0) {
         return;
@@ -121,7 +121,7 @@ BOOL UnkStruct_0218fc44::EnableOnSecondStep(s32 a) {
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
     } else if (v1 != -1) {
-        UnkStruct_02039208 v2;
+        Vector v2;
         v2.x = mPos.x;
         v2.y = mPos.y + 0x18000;
         v2.z = mPos.z;
@@ -137,7 +137,7 @@ BOOL UnkStruct_0218fc44::DisableOnSecondStep(s32 a) {
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
     } else if (v1 != -1) {
-        UnkStruct_02039208 v2;
+        Vector v2;
         v2.x = mPos.x;
         v2.y = mPos.y + 0x18000;
         v2.z = mPos.z;
@@ -202,9 +202,9 @@ BOOL UnkStruct_0218fc44::UpdateMaskBit() {
 
 s32 UnkStruct_0218fc44::DrawObject() {
     if (mEnabled == 1) {
-        UnkStruct_020391e8 v1;
-        v1.mUnk_04 = 0x1000;
-        v1.mUnk_08 = 0x1000;
+        PlaneVector v1;
+        v1.mX = 0x1000;
+        v1.mY = 0x1000;
         AddMainOamEntriesScrolled(data_ov054_0216f710, mPos.x, mPos.y, 0x10, 0, 5, &v1, 0, 0, 0);
     }
     return TRUE;
@@ -221,5 +221,5 @@ s32 UnkStruct_0218fc44::Release() {
     return TRUE;
 }
 
-const Unk020a47a0 data_ov118_0218fa70 = {0, 0x14000, 0xa000, 0x14000, 4, 0, 3, 0xfffe, 0, func_ov118_0218cdb4};
+const ColliderParams data_ov118_0218fa70 = {0, 0x14000, 0xa000, 0x14000, 4, 0, 3, 0xfffe, 0, func_ov118_0218cdb4};
 Unk0204c9a4W data_ov118_0218fc30 = {{func_ov118_0218cf00, 0x107, 0x106}, UnkStruct_0218fc44::func_ov118_0218c88c};

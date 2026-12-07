@@ -619,12 +619,12 @@ void StackedNumberPopup::AddToActiveList() {
     mNext = gActiveStackedPopupHead;
     gActiveStackedPopupHead = this;
     StackedNumberPopup *olderPopup = mNext;
-    s32 targetRow = mPos.mUnk_08 - 65536;
+    s32 targetRow = mPos.mY - 65536;
     if (olderPopup == NULL) {
         return;
     }
     do {
-        olderPopup->mTargetPos.mUnk_08 = targetRow;
+        olderPopup->mTargetPos.mY = targetRow;
         olderPopup = olderPopup->mNext;
         targetRow -= 65536;
     } while (olderPopup != NULL);
@@ -648,12 +648,12 @@ void StackedNumberPopup::RemoveFromActiveList() {
 }
 
 void StackedNumberPopup::Start(s32 row, s32 number) {
-    mPos.mUnk_04 = 0x110000;
-    mPos.mUnk_08 = row;
-    mSpeedPerCall.mUnk_04 = -16384;
-    mSpeedPerCall.mUnk_08 = 0;
-    mTargetPos.mUnk_04 = 0xc0000;
-    mTargetPos.mUnk_08 = row;
+    mPos.mX = 0x110000;
+    mPos.mY = row;
+    mSpeedPerCall.mX = -16384;
+    mSpeedPerCall.mY = 0;
+    mTargetPos.mX = 0xc0000;
+    mTargetPos.mY = row;
     mTimer = 128;
     mIsActive = 1;
     mNumber = number;
@@ -668,8 +668,8 @@ void StackedNumberPopup::Advance() {
         RemoveFromActiveList();
         mIsActive = 0;
     }
-    mPos.mUnk_04 += mSpeedPerCall.mUnk_04;
-    ApproachTargetValue(&mPos.mUnk_08, mTargetPos.mUnk_08, 6144);
+    mPos.mX += mSpeedPerCall.mX;
+    ApproachTargetValue(&mPos.mY, mTargetPos.mY, 6144);
     mSpeedPerCall.MultiplyInPlace(3840);
 }
 
@@ -677,7 +677,7 @@ void StackedNumberPopup::Draw() {
     if (mIsActive == 0) {
         return;
     }
-    DrawNumberUncapped(mPos.mUnk_04 >> 12, mPos.mUnk_08 >> 12, mNumber, -1, -1, 0, 0);
+    DrawNumberUncapped(mPos.mX >> 12, mPos.mY >> 12, mNumber, -1, -1, 0, 0);
 }
 
 void SideBlink::func_ov128_020ecba0() {

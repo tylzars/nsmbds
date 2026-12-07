@@ -78,7 +78,7 @@ void WriteRotationMatrix(Quaternion *a, MtxFx43 *b) {
     b->mAxes.mElements[8] = 0x1000 - ((v1 + v6) << 1);
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 void WriteRotationMatrixAtOrigin(Quaternion *a, MtxFx43 *b) {
     WriteRotationMatrix(a, b);
@@ -113,18 +113,18 @@ void Quaternion::Blend(Quaternion *b, s32 c, Quaternion *d) {
     d->mW = MUL_FIXED12_ROUNDED(mW, 0x1000 - c) + MUL_FIXED12_ROUNDED(b->mW, c);
 }
 
-void WriteQuaternionBetweenVectors(Quaternion *a, UnkStruct_02039208 *b, UnkStruct_02039208 *c) {
-    UnkStruct_02039208 v1;
+void WriteQuaternionBetweenVectors(Quaternion *a, Vector *b, Vector *c) {
+    Vector v1;
     v1.x = c->x;
     v1.y = c->y;
     v1.z = c->z;
-    UnkStruct_02039208 v2;
+    Vector v2;
     v2.x = b->x;
     v2.y = b->y;
     v2.z = b->z;
     if (v1.TryNormalize() != 0 && v2.TryNormalize() != 0) {
         s32 s = FX_Sqrt((v2.func_ov128_020c0abc_inline2(v1) + 0x1000) << 1);
-        UnkStruct_02039208 v3(v1.x, v1.y, v1.z);
+        Vector v3(v1.x, v1.y, v1.z);
         v1 = v1.SetToCrossProduct(&v2, &v3);
         s32 v4 = s < 0 ? -s : s;
         if (v4 > 4) {

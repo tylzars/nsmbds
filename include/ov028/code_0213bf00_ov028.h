@@ -14,7 +14,7 @@ class KoopaJr;
 
 typedef BOOL (KoopaJr::*Unk021413e4Fn)();
 
-class UnkStruct_020a4820;
+class Collider;
 
 // KoopaJr is Bowser Jr.
 class KoopaJr : public UnkStruct_020cee34 {
@@ -37,7 +37,7 @@ public:
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
     virtual void NudgeUpLight();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     virtual void RefreshNodePositionsAfterDraw();
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
     void SetRenderObjectUser(void *a);
@@ -76,8 +76,8 @@ public:
     BOOL RaiseAnimationSpeed(s32 a, s32 b);
     u32 GetDamageLevel();
     BOOL StartHurtWithSound();
-    void ResolveContactKindOneOrTwo(UnkStruct_020a4820 *a, ReactiveObject *b);
-    void ResolveContactKindZeroOrThree(UnkStruct_020a4820 *a, ReactiveObject *b);
+    void ResolveContactKindOneOrTwo(Collider *a, ReactiveObject *b);
+    void ResolveContactKindZeroOrThree(Collider *a, ReactiveObject *b);
     void CreateEmittersAtMidpoint();
     BOOL StartHurtOrDefeat(s32 a);
     void DamageOrKnockBackPlayer(ReactiveObject *a);
@@ -101,8 +101,8 @@ public:
     /* 510 */ s32 mProjectileId;
     /* 514 */ s32 mFirstBoundsObjectId;
     /* 518 */ s32 mSecondBoundsObjectId;
-    /* 51c */ UnkStruct_02039208 mThrowNodePos;
-    /* 52c */ UnkStruct_02039208 mAimNodePos;
+    /* 51c */ Vector mThrowNodePos;
+    /* 52c */ Vector mAimNodePos;
     /* 53c */ s32 mAnimationSpeed;
     /* 540 */ s32 mStomperSpeed;
     /* 544 */ s32 mLastSoundFrame;
@@ -226,7 +226,7 @@ extern const u16 data_ov028_02140e84[];
 extern const Unk0216c014 data_ov028_02140ef0;
 extern const Unk0216c014 data_ov028_02140efc;
 extern const s32 data_ov028_02140f38[];
-extern const Unk020a47a0 data_ov028_02140f68;
+extern const ColliderParams data_ov028_02140f68;
 extern Unk021413e4Fn data_ov028_02141500;
 extern Unk021413e4Fn data_ov028_02141508;
 extern Unk021413e4Fn data_ov028_02141510;

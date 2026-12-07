@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_02012638.h"
 
-class UnkStruct_02039208;
+class Vector;
 
 class TileMapView;
 
@@ -21,7 +21,7 @@ struct Unk020c2abc {
 
 u32 GetTileValueAt(u32 coordColumn, u16 coordRow);
 s32 func_ov000_020aab74(void *a, s32 b);
-BOOL func_ov000_020aaf30(void *a, UnkStruct_02039208 *b);
+BOOL func_ov000_020aaf30(void *a, Vector *b);
 
 class TileMapView;
 extern "C" {

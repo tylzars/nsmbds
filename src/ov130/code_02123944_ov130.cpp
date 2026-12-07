@@ -192,9 +192,9 @@ void MovingWidget::UpdateItem() {
         } else {
             func_02043d5c(&mFixedPos, &mTargetFixedPos, mSpeedPerCall);
         }
-        mPosX = mFixedPos.mUnk_04 >> 12;
-        mPosY = mFixedPos.mUnk_08 >> 12;
-        if (mPosX == (s16) (mTargetFixedPos.mUnk_04 >> 12) && mPosY == (s16) (mTargetFixedPos.mUnk_08 >> 12)) {
+        mPosX = mFixedPos.mX >> 12;
+        mPosY = mFixedPos.mY >> 12;
+        if (mPosX == (s16) (mTargetFixedPos.mX >> 12) && mPosY == (s16) (mTargetFixedPos.mY >> 12)) {
             mMoveState = 0;
         }
     }
@@ -208,29 +208,29 @@ BOOL MovingWidget::TryTakePressUnlessMoving(s32 slotIndex) {
     return TryTakePress(slotIndex);
 }
 
-void MovingWidget::StartLinearMove(UnkStruct_020391e8 *targetPos, s32 speed) {
-    if (mPosX == targetPos->mUnk_04 >> 12 && mPosY == targetPos->mUnk_08 >> 12) {
+void MovingWidget::StartLinearMove(PlaneVector *targetPos, s32 speed) {
+    if (mPosX == targetPos->mX >> 12 && mPosY == targetPos->mY >> 12) {
         return;
     }
-    mFixedPos.mUnk_04 = mPosX << 12;
-    mFixedPos.mUnk_08 = mPosY << 12;
-    mTargetFixedPos.mUnk_04 = targetPos->mUnk_04;
-    mTargetFixedPos.mUnk_08 = targetPos->mUnk_08;
+    mFixedPos.mX = mPosX << 12;
+    mFixedPos.mY = mPosY << 12;
+    mTargetFixedPos.mX = targetPos->mX;
+    mTargetFixedPos.mY = targetPos->mY;
     mSpeedPerCall = speed;
     mMoveState = 1;
 }
 
-void MovingWidget::StartEasedMove(UnkStruct_020391e8 *targetPos, s32 speed) {
-    if (mMoveState == 2 && targetPos->IsEqualTo(&mTargetFixedPos.mUnk_04) != 0) {
+void MovingWidget::StartEasedMove(PlaneVector *targetPos, s32 speed) {
+    if (mMoveState == 2 && targetPos->IsEqualTo(&mTargetFixedPos.mX) != 0) {
         return;
     }
-    if (mPosX == targetPos->mUnk_04 >> 12 && mPosY == targetPos->mUnk_08 >> 12) {
+    if (mPosX == targetPos->mX >> 12 && mPosY == targetPos->mY >> 12) {
         return;
     }
-    mFixedPos.mUnk_04 = mPosX << 12;
-    mFixedPos.mUnk_08 = mPosY << 12;
-    mTargetFixedPos.mUnk_04 = targetPos->mUnk_04;
-    mTargetFixedPos.mUnk_08 = targetPos->mUnk_08;
+    mFixedPos.mX = mPosX << 12;
+    mFixedPos.mY = mPosY << 12;
+    mTargetFixedPos.mX = targetPos->mX;
+    mTargetFixedPos.mY = targetPos->mY;
     mSpeedPerCall = speed;
     mMoveState = 2;
 }
@@ -295,14 +295,14 @@ BOOL UnkStruct_02124450::func_ov130_021242c4(s32 a) {
 
 void UnkStruct_02124450::func_ov130_02124248(s32 a) {
     if (a != 0) {
-        UnkStruct_020391e8 v1;
-        v1.mUnk_04 = mUnk_50;
-        v1.mUnk_08 = mUnk_54;
+        PlaneVector v1;
+        v1.mX = mUnk_50;
+        v1.mY = mUnk_54;
         StartLinearMove(&v1, 0x4000);
     } else {
-        UnkStruct_020391e8 v2;
-        v2.mUnk_04 = mUnk_44;
-        v2.mUnk_08 = mUnk_48;
+        PlaneVector v2;
+        v2.mX = mUnk_44;
+        v2.mY = mUnk_48;
         StartLinearMove(&v2, 0x4000);
     }
 }
@@ -342,9 +342,9 @@ void UnkStruct_021241bc::DrawItem() {
 }
 
 void UnkStruct_021241bc::func_ov130_02124088() {
-    UnkStruct_020391e8 a;
-    a.mUnk_04 = mUnk_44;
-    a.mUnk_08 = mUnk_48;
+    PlaneVector a;
+    a.mX = mUnk_44;
+    a.mY = mUnk_48;
     StartLinearMove(&a, 0x4000);
 }
 
@@ -415,9 +415,9 @@ void UnkStruct_02123db0::func_ov130_02123c98() {
         mPosY = data_ov130_02138680[data_02088804 - 1][mUnk_42];
     }
     s32 v1 = data_ov130_02138680[data_02088804 - 1][mUnk_42] << 12;
-    UnkStruct_020391e8 a(0x80000, v1);
+    PlaneVector a(0x80000, v1);
     {
-        UnkStruct_020391e8 b(0x80000, v1);
+        PlaneVector b(0x80000, v1);
         StartEasedMove(&b, 0x20000);
     }
     Unk02088850 *v2 = &data_02088850[mUnk_42];

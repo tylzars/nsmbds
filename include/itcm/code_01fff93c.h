@@ -4,7 +4,7 @@
 #include "main/code_020030d8.h"
 
 struct Unk01fffe10B {
-    /* 00 */ UnkStruct_020391e8 mUnk_00;
+    /* 00 */ PlaneVector mUnk_00;
     /* 0c */ s16 mUnk_0c;
     /* 0e */ s16 mUnk_0e;
     /* 10 */ s16 mUnk_10;

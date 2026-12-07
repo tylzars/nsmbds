@@ -136,7 +136,7 @@ extern const s32 data_ov088_02181cc8[2];
 
 class UnkStruct_0217f418 {
 public:
-    void func_ov088_0217f418(UnkStruct_02039208 *a, u16 b);
+    void func_ov088_0217f418(Vector *a, u16 b);
     void func_ov088_0217f590();
 
     /* 00 */ UnkStruct_02018b68 mUnk_00;
@@ -207,10 +207,10 @@ public:
     BOOL SetCurrentFunc(Unk02182454FnA a, s32 b);
 
     /* 430 */ UnkStruct_020030e8 mUnk_430;
-    /* 4a0 */ UnkStruct_02039208 mUnk_4a0;
+    /* 4a0 */ Vector mUnk_4a0;
     /* 4b0 */ Unk02182454FnA mCurrentFunc;
     /* 4b8 */ Unk02182454Fn mUnk_4b8;
-    /* 4c0 */ UnkStruct_02039208 mUnk_4c0;
+    /* 4c0 */ Vector mUnk_4c0;
     /* 4d0 */ s32 mUnk_4d0;
     /* 4d4 */ s32 mUnk_4d4;
     /* 4d8 */ s8 mCurrentFuncStep;
@@ -225,7 +225,7 @@ extern const s16 data_ov088_02181d30[2][4];
 extern const s16 data_ov088_02181d40[2][4];
 
 struct Unk0218258cA {
-    void func_ov088_02180c78(UnkStruct_02039208 *a);
+    void func_ov088_02180c78(Vector *a);
     void func_ov088_02180c9c(s32 a, s32 b);
     void func_ov088_02180d2c();
     void func_ov088_02180e6c(s32 a, s32 b);
@@ -271,7 +271,7 @@ public:
     /* 51c */ Unk020abcfc mUnk_51c;
     /* 588 */ Unk020abcfc mUnk_588;
     /* 5f4 */ TileFollower mUnk_5f4;
-    /* 668 */ UnkStruct_02039208 mUnk_668;
+    /* 668 */ Vector mUnk_668;
     /* 678 */ u8 mUnk_678[2];
     /* 67a */ u8 pad_67a[2];
     /* 67c */ Unk0218258cFnA mCurrentFunc;

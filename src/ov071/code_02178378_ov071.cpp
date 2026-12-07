@@ -18,7 +18,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 static inline Unk02179894Fn func_ov071_02178824_inline2() {
     return &Kabochan::func_ov071_02178824;
@@ -66,7 +66,7 @@ const u16 data_ov071_021792a4[] = {0, 0x20};
 const Unk0216c014 data_ov071_021792b0 = {0, 0, 0};
 const Unk0216c014 data_ov071_021792bc = {0, 0, 0x10000};
 const Unk0216c014 data_ov071_021792c8 = {0, 0x8000, 0x8000};
-const Unk020a47a0 data_ov071_021792d4 = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0xd3, 0xfffe, 0, func_ov000_02098c78};
+const ColliderParams data_ov071_021792d4 = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0xd3, 0xfffe, 0, func_ov000_02098c78};
 
 Unk0204c9a4W data_ov071_02179880 = {{func_ov071_021790e4, 0x7f, 0xb8}, LoadKabochanFilesAndTexPlttBase};
 
@@ -121,14 +121,14 @@ void Kabochan::AdvanceCurrentFuncOrDefault(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-BOOL Kabochan::TryClaimContactFromPlayer(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
+BOOL Kabochan::TryClaimContactFromPlayer(Collider *a, Collider *b) {
     if (b->mOwner->mGroup != 1) {
         return FALSE;
     }
     return ReactiveObject::TryClaimContactFromPlayer(a, b);
 }
 
-void Kabochan::ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b) {
+void Kabochan::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
     s32 v2 = mCollider.mUnk_3c[4];
     u8 v1 = mFacing;
     if ((v1 == 1 && v2 > 0) || (v1 == 0 && v2 < 0)) {
@@ -141,7 +141,7 @@ void Kabochan::ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b) {
     }
 }
 
-void Kabochan::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
+void Kabochan::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     s32 v1 = func_ov000_0209a80c(a, 0x480, 1, 0);
     if (v1 != 0) {
         if (((SlotPlayer *) b)->mPower == 4 && v1 != 1) {
@@ -162,7 +162,7 @@ void Kabochan::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b
         mVelocity.x = mVelocity.x << 1;
         mUnk_4d4 = mUnk_4d4 << 1;
         mKabochanNsbmdAndNsbca.StartAnimation(0, 0, mUnk_4d4, 0);
-        UnkStruct_02039208 v2;
+        Vector v2;
         s32 v9 = mPos.y + 0x8000;
         v2.x = mPos.x;
         v2.y = v9;
@@ -199,23 +199,23 @@ void Kabochan::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b
         if (v11 != 0) {
             mFacing = v7;
             if (data_ov071_021792a8[v7] > 0) {
-                mRotation.mUnk_06 = 0x2000;
+                mRotation.mAngleY = 0x2000;
                 mVelocity.x = 0x800;
             } else {
-                mRotation.mUnk_06 = -0x2000;
+                mRotation.mAngleY = -0x2000;
                 mVelocity.x = -0x800;
             }
         } else if (v7 != v6) {
             mFacing = v7;
             mVelocity.x = -mVelocity.x;
-            mRotation.mUnk_06 = data_ov071_021792ac[v7];
+            mRotation.mAngleY = data_ov071_021792ac[v7];
         }
         SetCurrentFunc(func_ov071_0217892c_inline(), 0);
     }
 }
 
 void Kabochan::ReactToStomp() {
-    UnkStruct_02039208 v1;
+    Vector v1;
     s32 v2 = mPos.y + 0x8000;
     v1.x = mPos.x;
     v1.y = v2;
@@ -253,12 +253,12 @@ BOOL Kabochan::func_ov071_02178824(s32 a) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         u8 v2 = mFacing;
-        mRotation.mUnk_06 = mRotation.mUnk_06 + data_ov071_021792a8[v2];
-        if (mRotation.mUnk_06 == data_ov071_021792ac[v2]) {
+        mRotation.mAngleY = mRotation.mAngleY + data_ov071_021792a8[v2];
+        if (mRotation.mAngleY == data_ov071_021792ac[v2]) {
             SetCurrentFunc(func_ov071_0217892c_inline3(), 0);
         }
         AdvanceVelocityY();
-        UnkStruct_02039208 v1(0, mVelocity.y, 0);
+        Vector v1(0, mVelocity.y, 0);
         AddPosVector(&v1);
         if (mUnk_1d0.func_ov000_020a917c() != 0) {
             mVelocity.y = 0;
@@ -280,12 +280,12 @@ s32 Kabochan::TryInitOnCreate() {
     mUnk_4c9 = 2;
     mFacing = func_ov000_0209acd4(this, &mPos);
     if (mFacing == 0) {
-        mRotation.mUnk_06 = 0x2000;
+        mRotation.mAngleY = 0x2000;
         mVelocity.x = 0x800;
         mVelocity.y = 0;
         mVelocity.z = 0;
     } else {
-        mRotation.mUnk_06 = -0x2000;
+        mRotation.mAngleY = -0x2000;
         mVelocity.x = -0x800;
         mVelocity.y = 0;
         mVelocity.z = 0;
@@ -369,7 +369,7 @@ BOOL Kabochan::AdvanceNormalState() {
 s32 Kabochan::DrawObject() {
     mKabochanNsbmdAndNsbca.func_ov071_02178678(0, 2 - mUnk_4c9);
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    ConcatRotationsYXZ(&data_0208b6e8, mRotation.mUnk_04, mRotation.mUnk_06, mRotation.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
     mKabochanNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
     mKabochanNsbmdAndNsbca.DrawWithScale(&mScale);
     return 1;

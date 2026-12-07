@@ -13,12 +13,12 @@ public:
     ~RiseSwayMarker();
     virtual void UpdateLiveItem();
     virtual void DrawLiveItem();
-    virtual void StartAtPosWithIndex(UnkStruct_020391e8 *a, s16 b);
+    virtual void StartAtPosWithIndex(PlaneVector *a, s16 b);
 
     /* 20 */ s16 mPlayerIndex;
     /* 22 */ u8 pad_22[0x2];
-    /* 24 */ UnkStruct_020391e8 mUnk_24;
-    /* 30 */ UnkStruct_020391e8 mVelocity;
+    /* 24 */ PlaneVector mUnk_24;
+    /* 30 */ PlaneVector mVelocity;
     /* 3c */ s32 mSwayAmplitudeFactor;
     /* 40 */ s32 mSwayAmplitude;
     /* 44 */ s16 mSwayAngle;

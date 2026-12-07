@@ -22,9 +22,9 @@
 #include "code_02063894.h"
 #include "code_02066e64.h"
 
-static inline void func_ov129_020c7574_inline(UnkStruct_020391e8 *p, s32 x, s32 y) {
-    p->mUnk_04 = x;
-    p->mUnk_08 = y;
+static inline void func_ov129_020c7574_inline(PlaneVector *p, s32 x, s32 y) {
+    p->mX = x;
+    p->mY = y;
 }
 
 static inline s32 func_ov129_020c6b74_inline(s32 a) {
@@ -32,22 +32,22 @@ static inline s32 func_ov129_020c6b74_inline(s32 a) {
 }
 
 static inline s32 func_ov129_020c6b74_inline2(UnkStruct_020c5f08 *p, UnkStruct_020030d8 *a, UnkStruct_020030d8 *b) {
-    UnkStruct_020391e8 v1;
-    v1.mUnk_04 = a->mUnk_04;
-    v1.mUnk_08 = a->mUnk_08;
-    UnkStruct_020391e8 v2;
-    v2.mUnk_04 = b->mUnk_04;
-    v2.mUnk_08 = b->mUnk_08;
+    PlaneVector v1;
+    v1.mX = a->mX;
+    v1.mY = a->mY;
+    PlaneVector v2;
+    v2.mX = b->mX;
+    v2.mY = b->mY;
     return p->DoesLineTouchInk(&v1, &v2) == 0;
 }
 
-static inline s32 func_ov129_020c6b74_inline3(UnkStruct_020c5f08 *p, UnkStruct_020391e8 *a, UnkStruct_020391e8 *b) {
-    UnkStruct_020391e8 v1;
-    v1.mUnk_04 = a->mUnk_04;
-    v1.mUnk_08 = a->mUnk_08;
-    UnkStruct_020391e8 v2;
-    v2.mUnk_04 = b->mUnk_04;
-    v2.mUnk_08 = b->mUnk_08;
+static inline s32 func_ov129_020c6b74_inline3(UnkStruct_020c5f08 *p, PlaneVector *a, PlaneVector *b) {
+    PlaneVector v1;
+    v1.mX = a->mX;
+    v1.mY = a->mY;
+    PlaneVector v2;
+    v2.mX = b->mX;
+    v2.mY = b->mY;
     return p->DoesLineTouchInk(&v1, &v2) == 1;
 }
 
@@ -272,15 +272,15 @@ void UnkStruct_020c5f08::DrawLanesAndTokens() {
                 s32 isLocalMirrored = mIsMirroredByPlayer[data_020887f0];
                 s32 figureColumn;
                 if (isLocalMirrored == 1) {
-                    figureColumn = 255 - (mFigurePositions[j][i].mUnk_04 >> 12);
+                    figureColumn = 255 - (mFigurePositions[j][i].mX >> 12);
                 } else {
-                    figureColumn = mFigurePositions[j][i].mUnk_04 >> 12;
+                    figureColumn = mFigurePositions[j][i].mX >> 12;
                 }
                 s32 figureRow;
                 if ((isLocalMirrored == 1 && i == 0) || (isLocalMirrored == 0 && i == 1)) {
-                    figureRow = (mFigurePositions[j][1].mUnk_08 >> 12) + 4;
+                    figureRow = (mFigurePositions[j][1].mY >> 12) + 4;
                 } else {
-                    figureRow = (mFigurePositions[j][0].mUnk_08 >> 12) - 4;
+                    figureRow = (mFigurePositions[j][0].mY >> 12) - 4;
                 }
                 DrawEntriesOnBoth(data_ov127_020b4574[mCorrectFigureFrameIndex], figureColumn, figureRow, -1, 0);
             } else {
@@ -288,9 +288,9 @@ void UnkStruct_020c5f08::DrawLanesAndTokens() {
                 s32 isLocalMirroredForWrong = mIsMirroredByPlayer[data_020887f0];
                 s32 wrongFigureColumn;
                 if (isLocalMirroredForWrong == 1) {
-                    wrongFigureColumn = 255 - (mFigurePositions[j][i].mUnk_04 >> 12);
+                    wrongFigureColumn = 255 - (mFigurePositions[j][i].mX >> 12);
                 } else {
-                    wrongFigureColumn = mFigurePositions[j][i].mUnk_04 >> 12;
+                    wrongFigureColumn = mFigurePositions[j][i].mX >> 12;
                 }
                 if ((isLocalMirroredForWrong == 1 && i == 0) || (isLocalMirroredForWrong == 0 && i == 1)) {
                     DrawEntriesOnBoth(data_ov129_021207fc[frameOrderCopy.mUnk_00[mWrongFigureFrameIndex[j][i]]],
@@ -306,11 +306,11 @@ void UnkStruct_020c5f08::DrawLanesAndTokens() {
         s32 tokenDrawColumn;
         s32 tokenDrawRow;
         if (mIsMirroredByPlayer[data_020887f0] == 1) {
-            tokenDrawColumn = 255 - mTokens[i].mUnk_04;
-            tokenDrawRow = -32 - mTokens[i].mUnk_08;
+            tokenDrawColumn = 255 - mTokens[i].mX;
+            tokenDrawRow = -32 - mTokens[i].mY;
         } else {
-            tokenDrawColumn = mTokens[i].mUnk_04;
-            tokenDrawRow = mTokens[i].mUnk_08;
+            tokenDrawColumn = mTokens[i].mX;
+            tokenDrawRow = mTokens[i].mY;
         }
         DrawEntriesOnBoth(data_ov127_020b3f74, tokenDrawColumn, tokenDrawRow, -1, 0);
     }
@@ -345,14 +345,14 @@ void UnkStruct_020c5f08::SetupLayout() {
     MIi_CpuClear16(0, G2_GetBG0CharPtr(), 0x6000);
     MIi_CpuClear16(0, G2S_GetBG0CharPtr(), 0x6000);
     for (s32 i = 0; i < data_02088804; i++) {
-        mBridgeFirstPoints[i].mUnk_04 = -1;
-        mBridgeFirstPoints[i].mUnk_08 = -1;
-        mBridgeSecondPoints[i].mUnk_04 = -1;
-        mBridgeSecondPoints[i].mUnk_08 = -1;
-        mLastTouchPoints[i].mUnk_04 = -1;
-        mLastTouchPoints[i].mUnk_08 = -1;
-        mStrokeStarts[i].mUnk_04 = -1;
-        mStrokeStarts[i].mUnk_08 = -1;
+        mBridgeFirstPoints[i].mX = -1;
+        mBridgeFirstPoints[i].mY = -1;
+        mBridgeSecondPoints[i].mX = -1;
+        mBridgeSecondPoints[i].mY = -1;
+        mLastTouchPoints[i].mX = -1;
+        mLastTouchPoints[i].mY = -1;
+        mStrokeStarts[i].mX = -1;
+        mStrokeStarts[i].mY = -1;
         mHasBridgeFirstByPlayer[i] = 0;
         mHasBridgeSecondByPlayer[i] = 0;
         mIsTouchStillByPlayer[i] = 0;
@@ -424,10 +424,10 @@ void UnkStruct_020c5f08::SetupLayout() {
     }
     for (s32 i = 0; i < 4; i++) {
         s32 laneFixedX = (i * 64 + 32) << 12;
-        mFigurePositions[i][0].mUnk_04 = laneFixedX;
-        mFigurePositions[i][0].mUnk_08 = 0xb0000;
-        mFigurePositions[i][1].mUnk_04 = laneFixedX;
-        mFigurePositions[i][1].mUnk_08 = -0xd0000;
+        mFigurePositions[i][0].mX = laneFixedX;
+        mFigurePositions[i][0].mY = 0xb0000;
+        mFigurePositions[i][1].mX = laneFixedX;
+        mFigurePositions[i][1].mY = -0xd0000;
     }
     mPenMarkers.ShowMarkers(-1);
 }
@@ -452,12 +452,12 @@ void UnkStruct_020c5f08::ShuffleLanesAndResetTokens() {
     }
     for (s32 i = 0; i < 4; i++) {
         mTokenStartTimers[i] = 0;
-        mTokens[i].mUnk_04 = mTokenLanes[i] * 64 + 32;
+        mTokens[i].mX = mTokenLanes[i] * 64 + 32;
         if (i % 2 == 0) {
-            mTokens[i].mUnk_08 = -212;
+            mTokens[i].mY = -212;
             mIsTokenMovingUp[i] = 0;
         } else {
-            mTokens[i].mUnk_08 = 180;
+            mTokens[i].mY = 180;
             mIsTokenMovingUp[i] = 1;
         }
         mTokenDirections[i] = -1;
@@ -525,18 +525,18 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
     if (mTokenStartTimers[tokenIndex] > 0) {
         return;
     }
-    if (mIsTokenMovingUp[tokenIndex] == 0 && mTokens[tokenIndex].mUnk_08 > mBottomY) {
+    if (mIsTokenMovingUp[tokenIndex] == 0 && mTokens[tokenIndex].mY > mBottomY) {
         BOOL isCorrectLaneAtBottom = FALSE;
-        if (mTokens[tokenIndex].mUnk_04 % 64 == 32) {
-            if (mCorrectLanesByEnd[mTokens[tokenIndex].mUnk_04 / 64][0] == 1) {
+        if (mTokens[tokenIndex].mX % 64 == 32) {
+            if (mCorrectLanesByEnd[mTokens[tokenIndex].mX / 64][0] == 1) {
                 isCorrectLaneAtBottom = TRUE;
             } else {
-                mLaneMissed[mTokens[tokenIndex].mUnk_04 / 64][0] = 1;
+                mLaneMissed[mTokens[tokenIndex].mX / 64][0] = 1;
             }
         }
         if (isCorrectLaneAtBottom == TRUE) {
-            func_ov130_02123270(111, mTokens[tokenIndex].mUnk_04 << 12);
-            func_ov130_02123270(335, mTokens[tokenIndex].mUnk_04 << 12);
+            func_ov130_02123270(111, mTokens[tokenIndex].mX << 12);
+            func_ov130_02123270(335, mTokens[tokenIndex].mX << 12);
             mIsTokenMovingUp[tokenIndex] = 1;
             for (s32 i = 0; i < 4; i++) {
                 mTokenSpeedPerCall[i] += 3;
@@ -544,11 +544,11 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
                     mTokenSpeedPerCall[i] = 200;
                 }
             }
-            ShuffleCorrectLanesOfEnd(0, ComputeLaneFromX(mTokens[tokenIndex].mUnk_04));
+            ShuffleCorrectLanesOfEnd(0, ComputeLaneFromX(mTokens[tokenIndex].mX));
             return;
         }
         func_ov130_02122d50();
-        func_ov130_02123270(112, mTokens[tokenIndex].mUnk_04 << 12);
+        func_ov130_02123270(112, mTokens[tokenIndex].mX << 12);
         mEndTimer = 60;
         mState = 2;
         mFailed = 1;
@@ -559,18 +559,18 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
         }
         return;
     }
-    if (mIsTokenMovingUp[tokenIndex] == 1 && mTokens[tokenIndex].mUnk_08 < mTopY) {
+    if (mIsTokenMovingUp[tokenIndex] == 1 && mTokens[tokenIndex].mY < mTopY) {
         BOOL isCorrectLaneAtTop = FALSE;
-        if (mTokens[tokenIndex].mUnk_04 % 64 == 32) {
-            if (mCorrectLanesByEnd[mTokens[tokenIndex].mUnk_04 / 64][1] == 1) {
+        if (mTokens[tokenIndex].mX % 64 == 32) {
+            if (mCorrectLanesByEnd[mTokens[tokenIndex].mX / 64][1] == 1) {
                 isCorrectLaneAtTop = TRUE;
             } else {
-                mLaneMissed[mTokens[tokenIndex].mUnk_04 / 64][1] = 1;
+                mLaneMissed[mTokens[tokenIndex].mX / 64][1] = 1;
             }
         }
         if (isCorrectLaneAtTop == TRUE) {
-            func_ov130_02123270(111, mTokens[tokenIndex].mUnk_04 << 12);
-            func_ov130_02123270(335, mTokens[tokenIndex].mUnk_04 << 12);
+            func_ov130_02123270(111, mTokens[tokenIndex].mX << 12);
+            func_ov130_02123270(335, mTokens[tokenIndex].mX << 12);
             mIsTokenMovingUp[tokenIndex] = 0;
             for (s32 i = 0; i < 4; i++) {
                 mTokenSpeedPerCall[i] += 3;
@@ -578,11 +578,11 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
                     mTokenSpeedPerCall[i] = 200;
                 }
             }
-            ShuffleCorrectLanesOfEnd(1, ComputeLaneFromX(mTokens[tokenIndex].mUnk_04));
+            ShuffleCorrectLanesOfEnd(1, ComputeLaneFromX(mTokens[tokenIndex].mX));
             return;
         }
         func_ov130_02122d50();
-        func_ov130_02123270(112, mTokens[tokenIndex].mUnk_04 << 12);
+        func_ov130_02123270(112, mTokens[tokenIndex].mX << 12);
         mEndTimer = 60;
         mState = 2;
         mFailed = 1;
@@ -593,20 +593,20 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
         }
         return;
     }
-    s32 tokenRow = mTokens[tokenIndex].mUnk_08;
+    s32 tokenRow = mTokens[tokenIndex].mY;
     if (tokenRow < -184 || tokenRow >= 152) {
         if (mIsTokenMovingUp[tokenIndex] == 1) {
-            mTokens[tokenIndex].mUnk_08--;
+            mTokens[tokenIndex].mY--;
         } else {
-            mTokens[tokenIndex].mUnk_08++;
+            mTokens[tokenIndex].mY++;
         }
         return;
     }
     if (mTokenInkIds[tokenIndex] <= 1) {
         if (mIsTokenMovingUp[tokenIndex] == 1) {
-            mTokens[tokenIndex].mUnk_08 = tokenRow - 1;
+            mTokens[tokenIndex].mY = tokenRow - 1;
         } else {
-            mTokens[tokenIndex].mUnk_08 = tokenRow + 1;
+            mTokens[tokenIndex].mY = tokenRow + 1;
         }
         if (TryStepToken(tokenIndex, 3)) {
             return;
@@ -614,19 +614,19 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
         TryStepToken(tokenIndex, 4);
         return;
     }
-    s32 scaledRow = 500 * (mTokens[tokenIndex].mUnk_08 + 212) / (mBottomY + 212);
+    s32 scaledRow = 500 * (mTokens[tokenIndex].mY + 212) / (mBottomY + 212);
     switch (mTokenDirections[tokenIndex]) {
         case 0:
-            if (mTokens[tokenIndex].mUnk_04 == 33 || mTokens[tokenIndex].mUnk_04 == 97 ||
-                mTokens[tokenIndex].mUnk_04 == 161 || mTokens[tokenIndex].mUnk_04 == 225) {
-                mTokens[tokenIndex].mUnk_04--;
+            if (mTokens[tokenIndex].mX == 33 || mTokens[tokenIndex].mX == 97 || mTokens[tokenIndex].mX == 161 ||
+                mTokens[tokenIndex].mX == 225) {
+                mTokens[tokenIndex].mX--;
                 if (mIsTokenMovingUp[tokenIndex] == 1) {
                     mTokenDirections[tokenIndex] = 1;
                 } else {
                     mTokenDirections[tokenIndex] = 6;
                 }
                 mTokenInkIds[tokenIndex] = 1;
-                func_ov130_021231c8(334, 6, 0, scaledRow, func_ov130_02123200(mTokens[tokenIndex].mUnk_04 << 12));
+                func_ov130_021231c8(334, 6, 0, scaledRow, func_ov130_02123200(mTokens[tokenIndex].mX << 12));
                 return;
             }
             if (TryStepToken(tokenIndex, 0)) {
@@ -663,16 +663,16 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
             }
             return;
         case 2:
-            if (mTokens[tokenIndex].mUnk_04 == 31 || mTokens[tokenIndex].mUnk_04 == 95 ||
-                mTokens[tokenIndex].mUnk_04 == 159 || mTokens[tokenIndex].mUnk_04 == 223) {
-                mTokens[tokenIndex].mUnk_04++;
+            if (mTokens[tokenIndex].mX == 31 || mTokens[tokenIndex].mX == 95 || mTokens[tokenIndex].mX == 159 ||
+                mTokens[tokenIndex].mX == 223) {
+                mTokens[tokenIndex].mX++;
                 if (mIsTokenMovingUp[tokenIndex] == 1) {
                     mTokenDirections[tokenIndex] = 1;
                 } else {
                     mTokenDirections[tokenIndex] = 6;
                 }
                 mTokenInkIds[tokenIndex] = 1;
-                func_ov130_021231c8(334, 6, 0, scaledRow, func_ov130_02123200(mTokens[tokenIndex].mUnk_04 << 12));
+                func_ov130_021231c8(334, 6, 0, scaledRow, func_ov130_02123200(mTokens[tokenIndex].mX << 12));
                 return;
             }
             if (TryStepToken(tokenIndex, 2)) {
@@ -692,12 +692,12 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
             }
             return;
         case 3:
-            if (mTokens[tokenIndex].mUnk_04 == 33 || mTokens[tokenIndex].mUnk_04 == 97 ||
-                mTokens[tokenIndex].mUnk_04 == 161 || mTokens[tokenIndex].mUnk_04 == 225) {
-                mTokens[tokenIndex].mUnk_04--;
+            if (mTokens[tokenIndex].mX == 33 || mTokens[tokenIndex].mX == 97 || mTokens[tokenIndex].mX == 161 ||
+                mTokens[tokenIndex].mX == 225) {
+                mTokens[tokenIndex].mX--;
                 mTokenDirections[tokenIndex] = 6;
                 mTokenInkIds[tokenIndex] = 1;
-                func_ov130_021231c8(334, 6, 0, scaledRow, func_ov130_02123200(mTokens[tokenIndex].mUnk_04 << 12));
+                func_ov130_021231c8(334, 6, 0, scaledRow, func_ov130_02123200(mTokens[tokenIndex].mX << 12));
                 return;
             }
             if (TryStepToken(tokenIndex, 3)) {
@@ -717,16 +717,16 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
             }
             return;
         case 4:
-            if (mTokens[tokenIndex].mUnk_04 == 31 || mTokens[tokenIndex].mUnk_04 == 95 ||
-                mTokens[tokenIndex].mUnk_04 == 159 || mTokens[tokenIndex].mUnk_04 == 223) {
-                mTokens[tokenIndex].mUnk_04++;
+            if (mTokens[tokenIndex].mX == 31 || mTokens[tokenIndex].mX == 95 || mTokens[tokenIndex].mX == 159 ||
+                mTokens[tokenIndex].mX == 223) {
+                mTokens[tokenIndex].mX++;
                 if (mIsTokenMovingUp[tokenIndex] == 1) {
                     mTokenDirections[tokenIndex] = 1;
                 } else {
                     mTokenDirections[tokenIndex] = 6;
                 }
                 mTokenInkIds[tokenIndex] = 1;
-                func_ov130_021231c8(334, 6, 0, scaledRow, func_ov130_02123200(mTokens[tokenIndex].mUnk_04 << 12));
+                func_ov130_021231c8(334, 6, 0, scaledRow, func_ov130_02123200(mTokens[tokenIndex].mX << 12));
                 return;
             }
             if (TryStepToken(tokenIndex, 4)) {
@@ -746,16 +746,16 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
             }
             return;
         case 5:
-            if (mTokens[tokenIndex].mUnk_04 == 33 || mTokens[tokenIndex].mUnk_04 == 97 ||
-                mTokens[tokenIndex].mUnk_04 == 161 || mTokens[tokenIndex].mUnk_04 == 225) {
-                mTokens[tokenIndex].mUnk_04--;
+            if (mTokens[tokenIndex].mX == 33 || mTokens[tokenIndex].mX == 97 || mTokens[tokenIndex].mX == 161 ||
+                mTokens[tokenIndex].mX == 225) {
+                mTokens[tokenIndex].mX--;
                 if (mIsTokenMovingUp[tokenIndex] == 1) {
                     mTokenDirections[tokenIndex] = 1;
                 } else {
                     mTokenDirections[tokenIndex] = 6;
                 }
                 mTokenInkIds[tokenIndex] = 1;
-                func_ov130_021231c8(334, 6, 0, scaledRow, func_ov130_02123200(mTokens[tokenIndex].mUnk_04 << 12));
+                func_ov130_021231c8(334, 6, 0, scaledRow, func_ov130_02123200(mTokens[tokenIndex].mX << 12));
                 return;
             }
             if (TryStepToken(tokenIndex, 5)) {
@@ -792,16 +792,16 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
             }
             return;
         case 7:
-            if (mTokens[tokenIndex].mUnk_04 == 31 || mTokens[tokenIndex].mUnk_04 == 95 ||
-                mTokens[tokenIndex].mUnk_04 == 159 || mTokens[tokenIndex].mUnk_04 == 223) {
-                mTokens[tokenIndex].mUnk_04++;
+            if (mTokens[tokenIndex].mX == 31 || mTokens[tokenIndex].mX == 95 || mTokens[tokenIndex].mX == 159 ||
+                mTokens[tokenIndex].mX == 223) {
+                mTokens[tokenIndex].mX++;
                 if (mIsTokenMovingUp[tokenIndex] == 1) {
                     mTokenDirections[tokenIndex] = 1;
                 } else {
                     mTokenDirections[tokenIndex] = 6;
                 }
                 mTokenInkIds[tokenIndex] = 1;
-                func_ov130_021231c8(334, 6, 0, scaledRow, func_ov130_02123200(mTokens[tokenIndex].mUnk_04 << 12));
+                func_ov130_021231c8(334, 6, 0, scaledRow, func_ov130_02123200(mTokens[tokenIndex].mX << 12));
                 return;
             }
             if (TryStepToken(tokenIndex, 7)) {
@@ -824,8 +824,8 @@ void UnkStruct_020c5f08::AdvanceToken(s32 tokenIndex) {
 }
 
 BOOL UnkStruct_020c5f08::TryStepToken(s32 tokenIndex, s32 direction) {
-    s32 column = mTokens[tokenIndex].mUnk_04;
-    s32 mapRow = mTokens[tokenIndex].mUnk_08 + 184;
+    s32 column = mTokens[tokenIndex].mX;
+    s32 mapRow = mTokens[tokenIndex].mY + 184;
     switch (direction) {
         case 0:
             column--;
@@ -863,27 +863,27 @@ BOOL UnkStruct_020c5f08::TryStepToken(s32 tokenIndex, s32 direction) {
             return FALSE;
         }
         mTokenDirections[tokenIndex] = direction;
-        mTokens[tokenIndex].mUnk_04 = column;
-        mTokens[tokenIndex].mUnk_08 = mapRow - 184;
+        mTokens[tokenIndex].mX = column;
+        mTokens[tokenIndex].mY = mapRow - 184;
         return TRUE;
     }
     if ((mInkMap + column * 336)[mapRow] >= 2) {
         mTokenDirections[tokenIndex] = direction;
         mTokenInkIds[tokenIndex] = (mInkMap + column * 336)[mapRow];
-        mTokens[tokenIndex].mUnk_04 = column;
-        mTokens[tokenIndex].mUnk_08 = mapRow - 184;
-        s32 scaledRow = 500 * (mTokens[tokenIndex].mUnk_08 + 212) / (mBottomY + 212);
-        func_ov130_021231c8(333, 6, 0, scaledRow, func_ov130_02123200(mTokens[tokenIndex].mUnk_04 << 12));
+        mTokens[tokenIndex].mX = column;
+        mTokens[tokenIndex].mY = mapRow - 184;
+        s32 scaledRow = 500 * (mTokens[tokenIndex].mY + 212) / (mBottomY + 212);
+        func_ov130_021231c8(333, 6, 0, scaledRow, func_ov130_02123200(mTokens[tokenIndex].mX << 12));
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL UnkStruct_020c5f08::DoesLineTouchInk(UnkStruct_020391e8 *firstPoint, UnkStruct_020391e8 *secondPoint) {
+BOOL UnkStruct_020c5f08::DoesLineTouchInk(PlaneVector *firstPoint, PlaneVector *secondPoint) {
     mProbeTouchedInk = 0;
     mIsProbingLine = 1;
-    func_ov129_020c7574_inline(&mLastProbePoint, firstPoint->mUnk_04, firstPoint->mUnk_08);
-    DrawLine(firstPoint->mUnk_04, firstPoint->mUnk_08, secondPoint->mUnk_04, secondPoint->mUnk_08, mUnk_354, 1);
+    func_ov129_020c7574_inline(&mLastProbePoint, firstPoint->mX, firstPoint->mY);
+    DrawLine(firstPoint->mX, firstPoint->mY, secondPoint->mX, secondPoint->mY, mUnk_354, 1);
     mIsProbingLine = 0;
     return mProbeTouchedInk;
 }
@@ -895,8 +895,8 @@ void UnkStruct_020c5f08::AdvanceBridgeDrawing() {
     s32 i;
     for (i = 0; i < data_02088804; i++) {
         mCurrentPlayer = i;
-        s32 previousColumn = mLastTouchPoints[i].mUnk_04;
-        s32 previousRow = mLastTouchPoints[i].mUnk_08;
+        s32 previousColumn = mLastTouchPoints[i].mX;
+        s32 previousRow = mLastTouchPoints[i].mY;
         if (data_0208b4c8[i].mDown != 0) {
             s32 touchColumn;
             s32 touchRow;
@@ -909,28 +909,27 @@ void UnkStruct_020c5f08::AdvanceBridgeDrawing() {
             }
             if (touchColumn >= 0 && touchColumn < 256 && touchRow > -184 && touchRow < 152 &&
                 mIsTouchInSpeedZoneByPlayer[i] == 0) {
-                mLastTouchPoints[i].mUnk_04 = touchColumn;
-                mLastTouchPoints[i].mUnk_08 = touchRow;
-                if (mStrokeStarts[i].mUnk_04 == -1 || mStrokeStarts[i].mUnk_08 == -1) {
-                    mStrokeStarts[i].mUnk_04 = touchColumn;
-                    mStrokeStarts[i].mUnk_08 = touchRow;
-                    func_ov130_02123270(107, mStrokeStarts[i].mUnk_04 << 12);
+                mLastTouchPoints[i].mX = touchColumn;
+                mLastTouchPoints[i].mY = touchRow;
+                if (mStrokeStarts[i].mX == -1 || mStrokeStarts[i].mY == -1) {
+                    mStrokeStarts[i].mX = touchColumn;
+                    mStrokeStarts[i].mY = touchRow;
+                    func_ov130_02123270(107, mStrokeStarts[i].mX << 12);
                 }
                 if (previousColumn == -1 && previousRow == -1) {
                     continue;
                 }
-                if (previousColumn == mLastTouchPoints[i].mUnk_04 && previousRow == mLastTouchPoints[i].mUnk_08) {
+                if (previousColumn == mLastTouchPoints[i].mX && previousRow == mLastTouchPoints[i].mY) {
                     mIsTouchStillByPlayer[i] = 1;
                     continue;
                 }
-                DrawLine(previousColumn, previousRow, mLastTouchPoints[i].mUnk_04, mLastTouchPoints[i].mUnk_08,
-                         mUnk_354, 1);
+                DrawLine(previousColumn, previousRow, mLastTouchPoints[i].mX, mLastTouchPoints[i].mY, mUnk_354, 1);
                 if (mIsTouchStillByPlayer[i] == 1) {
                     mUnk_328 = func_ov130_02123120(mUnk_328, 1, 109, 4, 0, 0,
-                                                   func_ov130_02123200(mLastTouchPoints[i].mUnk_04 << 12), 0);
+                                                   func_ov130_02123200(mLastTouchPoints[i].mX << 12), 0);
                 } else {
                     mUnk_328 = func_ov130_02123120(mUnk_328, 1, 108, 4, 0, 0,
-                                                   func_ov130_02123200(mLastTouchPoints[i].mUnk_04 << 12), 0);
+                                                   func_ov130_02123200(mLastTouchPoints[i].mX << 12), 0);
                 }
             }
             continue;
@@ -942,89 +941,87 @@ void UnkStruct_020c5f08::AdvanceBridgeDrawing() {
             isReleased = 0;
         }
         if (isReleased != 0) {
-            if (mStrokeStarts[i].mUnk_04 == -1 || mStrokeStarts[i].mUnk_08 == -1 || previousColumn == -1 ||
-                previousRow == -1) {
+            if (mStrokeStarts[i].mX == -1 || mStrokeStarts[i].mY == -1 || previousColumn == -1 || previousRow == -1) {
                 goto l_719c;
             }
             if (mHasBridgeFirstByPlayer[i] == 0) {
-                if (func_ov129_020c6b74_inline(previousColumn - mStrokeStarts[i].mUnk_04) < 16 &&
-                    func_ov129_020c6b74_inline(previousRow - mStrokeStarts[i].mUnk_08) < 16) {
+                if (func_ov129_020c6b74_inline(previousColumn - mStrokeStarts[i].mX) < 16 &&
+                    func_ov129_020c6b74_inline(previousRow - mStrokeStarts[i].mY) < 16) {
                     goto l_719c;
                 }
                 if (previousColumn >= 33 && previousColumn <= 63) {
-                    if (mStrokeStarts[i].mUnk_04 >= 65 && mStrokeStarts[i].mUnk_04 <= 95) {
-                        mBridgeFirstPoints[i].mUnk_04 = 96;
-                        mBridgeFirstPoints[i].mUnk_08 = mStrokeStarts[i].mUnk_08;
-                        mBridgeSecondPoints[i].mUnk_04 = 32;
-                        mBridgeSecondPoints[i].mUnk_08 = mLastTouchPoints[i].mUnk_08;
+                    if (mStrokeStarts[i].mX >= 65 && mStrokeStarts[i].mX <= 95) {
+                        mBridgeFirstPoints[i].mX = 96;
+                        mBridgeFirstPoints[i].mY = mStrokeStarts[i].mY;
+                        mBridgeSecondPoints[i].mX = 32;
+                        mBridgeSecondPoints[i].mY = mLastTouchPoints[i].mY;
                     }
                 } else if (previousColumn >= 65 && previousColumn <= 95) {
-                    if (mStrokeStarts[i].mUnk_04 >= 33 && mStrokeStarts[i].mUnk_04 <= 63) {
-                        mBridgeFirstPoints[i].mUnk_04 = 32;
-                        mBridgeFirstPoints[i].mUnk_08 = mStrokeStarts[i].mUnk_08;
-                        mBridgeSecondPoints[i].mUnk_04 = 96;
-                        mBridgeSecondPoints[i].mUnk_08 = mLastTouchPoints[i].mUnk_08;
+                    if (mStrokeStarts[i].mX >= 33 && mStrokeStarts[i].mX <= 63) {
+                        mBridgeFirstPoints[i].mX = 32;
+                        mBridgeFirstPoints[i].mY = mStrokeStarts[i].mY;
+                        mBridgeSecondPoints[i].mX = 96;
+                        mBridgeSecondPoints[i].mY = mLastTouchPoints[i].mY;
                     }
                 } else if (previousColumn >= 97 && previousColumn <= 127) {
-                    if (mStrokeStarts[i].mUnk_04 >= 129 && mStrokeStarts[i].mUnk_04 <= 159) {
-                        mBridgeFirstPoints[i].mUnk_04 = 160;
-                        mBridgeFirstPoints[i].mUnk_08 = mStrokeStarts[i].mUnk_08;
-                        mBridgeSecondPoints[i].mUnk_04 = 96;
-                        mBridgeSecondPoints[i].mUnk_08 = mLastTouchPoints[i].mUnk_08;
+                    if (mStrokeStarts[i].mX >= 129 && mStrokeStarts[i].mX <= 159) {
+                        mBridgeFirstPoints[i].mX = 160;
+                        mBridgeFirstPoints[i].mY = mStrokeStarts[i].mY;
+                        mBridgeSecondPoints[i].mX = 96;
+                        mBridgeSecondPoints[i].mY = mLastTouchPoints[i].mY;
                     }
                 } else if (previousColumn >= 129 && previousColumn <= 159) {
-                    if (mStrokeStarts[i].mUnk_04 >= 97 && mStrokeStarts[i].mUnk_04 <= 127) {
-                        mBridgeFirstPoints[i].mUnk_04 = 96;
-                        mBridgeFirstPoints[i].mUnk_08 = mStrokeStarts[i].mUnk_08;
-                        mBridgeSecondPoints[i].mUnk_04 = 160;
-                        mBridgeSecondPoints[i].mUnk_08 = mLastTouchPoints[i].mUnk_08;
+                    if (mStrokeStarts[i].mX >= 97 && mStrokeStarts[i].mX <= 127) {
+                        mBridgeFirstPoints[i].mX = 96;
+                        mBridgeFirstPoints[i].mY = mStrokeStarts[i].mY;
+                        mBridgeSecondPoints[i].mX = 160;
+                        mBridgeSecondPoints[i].mY = mLastTouchPoints[i].mY;
                     }
                 } else if (previousColumn >= 161 && previousColumn <= 191) {
-                    if (mStrokeStarts[i].mUnk_04 >= 193 && mStrokeStarts[i].mUnk_04 <= 223) {
-                        mBridgeFirstPoints[i].mUnk_04 = 224;
-                        mBridgeFirstPoints[i].mUnk_08 = mStrokeStarts[i].mUnk_08;
-                        mBridgeSecondPoints[i].mUnk_04 = 160;
-                        mBridgeSecondPoints[i].mUnk_08 = mLastTouchPoints[i].mUnk_08;
+                    if (mStrokeStarts[i].mX >= 193 && mStrokeStarts[i].mX <= 223) {
+                        mBridgeFirstPoints[i].mX = 224;
+                        mBridgeFirstPoints[i].mY = mStrokeStarts[i].mY;
+                        mBridgeSecondPoints[i].mX = 160;
+                        mBridgeSecondPoints[i].mY = mLastTouchPoints[i].mY;
                     }
                 } else if (previousColumn >= 193 && previousColumn <= 223) {
-                    if (mStrokeStarts[i].mUnk_04 >= 161 && mStrokeStarts[i].mUnk_04 <= 191) {
-                        mBridgeFirstPoints[i].mUnk_04 = 160;
-                        mBridgeFirstPoints[i].mUnk_08 = mStrokeStarts[i].mUnk_08;
-                        mBridgeSecondPoints[i].mUnk_04 = 224;
-                        mBridgeSecondPoints[i].mUnk_08 = mLastTouchPoints[i].mUnk_08;
+                    if (mStrokeStarts[i].mX >= 161 && mStrokeStarts[i].mX <= 191) {
+                        mBridgeFirstPoints[i].mX = 160;
+                        mBridgeFirstPoints[i].mY = mStrokeStarts[i].mY;
+                        mBridgeSecondPoints[i].mX = 224;
+                        mBridgeSecondPoints[i].mY = mLastTouchPoints[i].mY;
                     }
                 }
-                if (mBridgeFirstPoints[i].mUnk_04 >= 0 && mBridgeSecondPoints[i].mUnk_04 >= 0) {
+                if (mBridgeFirstPoints[i].mX >= 0 && mBridgeSecondPoints[i].mX >= 0) {
                     if (func_ov129_020c6b74_inline2(this, &mBridgeFirstPoints[i], &mBridgeSecondPoints[i]) != 0) {
                         mHasBridgeFirstByPlayer[i] = 1;
                         mHasBridgeSecondByPlayer[i] = 1;
                     }
                 }
             } else if (mHasBridgeSecondByPlayer[i] == 0) {
-                s32 lastColumnDistance = func_ov129_020c6b74_inline(previousColumn - mBridgeFirstPoints[i].mUnk_04);
-                s32 startColumnDistance =
-                    func_ov129_020c6b74_inline(mStrokeStarts[i].mUnk_04 - mBridgeFirstPoints[i].mUnk_04);
+                s32 lastColumnDistance = func_ov129_020c6b74_inline(previousColumn - mBridgeFirstPoints[i].mX);
+                s32 startColumnDistance = func_ov129_020c6b74_inline(mStrokeStarts[i].mX - mBridgeFirstPoints[i].mX);
                 if (lastColumnDistance >= startColumnDistance) {
-                    if (func_ov129_020c6b74_inline(previousColumn - mBridgeFirstPoints[i].mUnk_04) >= 32) {
-                        if (previousColumn < mBridgeFirstPoints[i].mUnk_04) {
-                            mBridgeSecondPoints[i].mUnk_04 = mBridgeFirstPoints[i].mUnk_04 - 64;
+                    if (func_ov129_020c6b74_inline(previousColumn - mBridgeFirstPoints[i].mX) >= 32) {
+                        if (previousColumn < mBridgeFirstPoints[i].mX) {
+                            mBridgeSecondPoints[i].mX = mBridgeFirstPoints[i].mX - 64;
                         } else {
-                            mBridgeSecondPoints[i].mUnk_04 = mBridgeFirstPoints[i].mUnk_04 + 64;
+                            mBridgeSecondPoints[i].mX = mBridgeFirstPoints[i].mX + 64;
                         }
-                        mBridgeFirstPoints[i].mUnk_08 = mBridgeSecondPoints[i].mUnk_08;
-                        mBridgeSecondPoints[i].mUnk_08 = mLastTouchPoints[i].mUnk_08;
+                        mBridgeFirstPoints[i].mY = mBridgeSecondPoints[i].mY;
+                        mBridgeSecondPoints[i].mY = mLastTouchPoints[i].mY;
                     }
                 } else {
-                    if (func_ov129_020c6b74_inline(mStrokeStarts[i].mUnk_04 - mBridgeFirstPoints[i].mUnk_04) >= 32) {
-                        if (mStrokeStarts[i].mUnk_04 < mBridgeFirstPoints[i].mUnk_04) {
-                            mBridgeSecondPoints[i].mUnk_04 = mBridgeFirstPoints[i].mUnk_04 - 64;
+                    if (func_ov129_020c6b74_inline(mStrokeStarts[i].mX - mBridgeFirstPoints[i].mX) >= 32) {
+                        if (mStrokeStarts[i].mX < mBridgeFirstPoints[i].mX) {
+                            mBridgeSecondPoints[i].mX = mBridgeFirstPoints[i].mX - 64;
                         } else {
-                            mBridgeSecondPoints[i].mUnk_04 = mBridgeFirstPoints[i].mUnk_04 + 64;
+                            mBridgeSecondPoints[i].mX = mBridgeFirstPoints[i].mX + 64;
                         }
-                        mBridgeSecondPoints[i].mUnk_08 = mStrokeStarts[i].mUnk_08;
+                        mBridgeSecondPoints[i].mY = mStrokeStarts[i].mY;
                     }
                 }
-                if (mBridgeFirstPoints[i].mUnk_04 >= 0 && mBridgeSecondPoints[i].mUnk_04 >= 0) {
+                if (mBridgeFirstPoints[i].mX >= 0 && mBridgeSecondPoints[i].mX >= 0) {
                     if (func_ov129_020c6b74_inline2(this, &mBridgeFirstPoints[i], &mBridgeSecondPoints[i]) != 0) {
                         mHasBridgeSecondByPlayer[i] = 1;
                     }
@@ -1036,13 +1033,13 @@ void UnkStruct_020c5f08::AdvanceBridgeDrawing() {
                     func_ov130_021232bc(9);
                 }
                 CancelStroke();
-                mBridgeFirstPoints[i].mUnk_04 = -1;
-                mBridgeFirstPoints[i].mUnk_08 = -1;
-                mBridgeSecondPoints[i].mUnk_04 = -1;
-                mBridgeSecondPoints[i].mUnk_08 = -1;
+                mBridgeFirstPoints[i].mX = -1;
+                mBridgeFirstPoints[i].mY = -1;
+                mBridgeSecondPoints[i].mX = -1;
+                mBridgeSecondPoints[i].mY = -1;
                 return;
             }
-            if (mBridgeSecondPoints[i].mUnk_04 == mBridgeFirstPoints[i].mUnk_04) {
+            if (mBridgeSecondPoints[i].mX == mBridgeFirstPoints[i].mX) {
                 RestoreBg0CharsOfCurrentPlayer();
                 s32 j;
                 for (j = 0; j < 256; j++) {
@@ -1052,61 +1049,57 @@ void UnkStruct_020c5f08::AdvanceBridgeDrawing() {
                     }
                 }
             } else {
-                UnkStruct_020391e8 insetFirstPoint;
-                UnkStruct_020391e8 insetSecondPoint;
-                insetFirstPoint.mUnk_04 = mBridgeFirstPoints[i].mUnk_04;
-                insetFirstPoint.mUnk_08 = mBridgeFirstPoints[i].mUnk_08;
-                insetSecondPoint.mUnk_04 = mBridgeSecondPoints[i].mUnk_04;
-                insetSecondPoint.mUnk_08 = mBridgeSecondPoints[i].mUnk_08;
-                if (insetFirstPoint.mUnk_04 < insetSecondPoint.mUnk_04) {
-                    insetFirstPoint.mUnk_04 += 2;
-                    insetSecondPoint.mUnk_04 -= 2;
+                PlaneVector insetFirstPoint;
+                PlaneVector insetSecondPoint;
+                insetFirstPoint.mX = mBridgeFirstPoints[i].mX;
+                insetFirstPoint.mY = mBridgeFirstPoints[i].mY;
+                insetSecondPoint.mX = mBridgeSecondPoints[i].mX;
+                insetSecondPoint.mY = mBridgeSecondPoints[i].mY;
+                if (insetFirstPoint.mX < insetSecondPoint.mX) {
+                    insetFirstPoint.mX += 2;
+                    insetSecondPoint.mX -= 2;
                 } else {
-                    insetFirstPoint.mUnk_04 -= 2;
-                    insetSecondPoint.mUnk_04 += 2;
+                    insetFirstPoint.mX -= 2;
+                    insetSecondPoint.mX += 2;
                 }
                 if (func_ov129_020c6b74_inline3(this, &insetFirstPoint, &insetSecondPoint) != 0) {
                     if (mIsTouchInSpeedZoneByPlayer[i] == 0) {
                         func_ov130_021232bc(9);
                     }
                     CancelStroke();
-                    mBridgeFirstPoints[i].mUnk_04 = -1;
-                    mBridgeFirstPoints[i].mUnk_08 = -1;
-                    mBridgeSecondPoints[i].mUnk_04 = -1;
-                    mBridgeSecondPoints[i].mUnk_08 = -1;
+                    mBridgeFirstPoints[i].mX = -1;
+                    mBridgeFirstPoints[i].mY = -1;
+                    mBridgeSecondPoints[i].mX = -1;
+                    mBridgeSecondPoints[i].mY = -1;
                     return;
                 }
                 s32 adjacentInkId;
-                if (mBridgeFirstPoints[i].mUnk_04 < mBridgeSecondPoints[i].mUnk_04) {
-                    adjacentInkId =
-                        (mInkMap + mBridgeSecondPoints[i].mUnk_04 * 336 + mBridgeSecondPoints[i].mUnk_08)[520];
+                if (mBridgeFirstPoints[i].mX < mBridgeSecondPoints[i].mX) {
+                    adjacentInkId = (mInkMap + mBridgeSecondPoints[i].mX * 336 + mBridgeSecondPoints[i].mY)[520];
                     if (adjacentInkId == 0) {
-                        adjacentInkId =
-                            (mInkMap + mBridgeFirstPoints[i].mUnk_04 * 336 + mBridgeFirstPoints[i].mUnk_08)[-152];
+                        adjacentInkId = (mInkMap + mBridgeFirstPoints[i].mX * 336 + mBridgeFirstPoints[i].mY)[-152];
                     }
                 } else {
-                    adjacentInkId =
-                        (mInkMap + mBridgeSecondPoints[i].mUnk_04 * 336 + mBridgeSecondPoints[i].mUnk_08)[-152];
+                    adjacentInkId = (mInkMap + mBridgeSecondPoints[i].mX * 336 + mBridgeSecondPoints[i].mY)[-152];
                     if (adjacentInkId == 0) {
-                        adjacentInkId =
-                            (mInkMap + mBridgeFirstPoints[i].mUnk_04 * 336 + mBridgeFirstPoints[i].mUnk_08)[520];
+                        adjacentInkId = (mInkMap + mBridgeFirstPoints[i].mX * 336 + mBridgeFirstPoints[i].mY)[520];
                     }
                 }
                 if (adjacentInkId == 0) {
                     CancelStroke();
                     mIsWritingInk = 1;
-                    DrawLine(insetFirstPoint.mUnk_04, insetFirstPoint.mUnk_08, insetSecondPoint.mUnk_04,
-                             insetSecondPoint.mUnk_08, mUnk_354, 1);
-                    if (insetFirstPoint.mUnk_04 < insetSecondPoint.mUnk_04) {
-                        DrawLine(insetFirstPoint.mUnk_04 - 1, insetFirstPoint.mUnk_08, insetFirstPoint.mUnk_04 - 1,
-                                 insetFirstPoint.mUnk_08, mUnk_354, 1);
-                        DrawLine(insetSecondPoint.mUnk_04 + 1, insetSecondPoint.mUnk_08, insetSecondPoint.mUnk_04 + 1,
-                                 insetSecondPoint.mUnk_08, mUnk_354, 1);
+                    DrawLine(insetFirstPoint.mX, insetFirstPoint.mY, insetSecondPoint.mX, insetSecondPoint.mY, mUnk_354,
+                             1);
+                    if (insetFirstPoint.mX < insetSecondPoint.mX) {
+                        DrawLine(insetFirstPoint.mX - 1, insetFirstPoint.mY, insetFirstPoint.mX - 1, insetFirstPoint.mY,
+                                 mUnk_354, 1);
+                        DrawLine(insetSecondPoint.mX + 1, insetSecondPoint.mY, insetSecondPoint.mX + 1,
+                                 insetSecondPoint.mY, mUnk_354, 1);
                     } else {
-                        DrawLine(insetFirstPoint.mUnk_04 + 1, insetFirstPoint.mUnk_08, insetFirstPoint.mUnk_04 + 1,
-                                 insetFirstPoint.mUnk_08, mUnk_354, 1);
-                        DrawLine(insetSecondPoint.mUnk_04 - 1, insetSecondPoint.mUnk_08, insetSecondPoint.mUnk_04 - 1,
-                                 insetSecondPoint.mUnk_08, mUnk_354, 1);
+                        DrawLine(insetFirstPoint.mX + 1, insetFirstPoint.mY, insetFirstPoint.mX + 1, insetFirstPoint.mY,
+                                 mUnk_354, 1);
+                        DrawLine(insetSecondPoint.mX - 1, insetSecondPoint.mY, insetSecondPoint.mX - 1,
+                                 insetSecondPoint.mY, mUnk_354, 1);
                     }
                     mIsWritingInk = 0;
                     SaveBg0CharsOfCurrentPlayer();
@@ -1117,18 +1110,18 @@ void UnkStruct_020c5f08::AdvanceBridgeDrawing() {
                         func_ov130_021232bc(9);
                     }
                     CancelStroke();
-                    mBridgeFirstPoints[i].mUnk_04 = -1;
-                    mBridgeFirstPoints[i].mUnk_08 = -1;
-                    mBridgeSecondPoints[i].mUnk_04 = -1;
-                    mBridgeSecondPoints[i].mUnk_08 = -1;
+                    mBridgeFirstPoints[i].mX = -1;
+                    mBridgeFirstPoints[i].mY = -1;
+                    mBridgeSecondPoints[i].mX = -1;
+                    mBridgeSecondPoints[i].mY = -1;
                     return;
                 }
             }
         }
-        mLastTouchPoints[i].mUnk_04 = -1;
-        mLastTouchPoints[i].mUnk_08 = -1;
-        mStrokeStarts[i].mUnk_04 = -1;
-        mStrokeStarts[i].mUnk_08 = -1;
+        mLastTouchPoints[i].mX = -1;
+        mLastTouchPoints[i].mY = -1;
+        mStrokeStarts[i].mX = -1;
+        mStrokeStarts[i].mY = -1;
         mHasBridgeFirstByPlayer[i] = 0;
         mHasBridgeSecondByPlayer[i] = 0;
         mIsTouchStillByPlayer[i] = 0;
@@ -1160,7 +1153,7 @@ void UnkStruct_020c5f08::RefreshSpeedUpFromTouch() {
                     mSpeedUpHoldFramesByPlayer[i]++;
                 } else {
                     for (a = 0; a < 4; a++) {
-                        if (mTokens[a].mUnk_08 < -16) {
+                        if (mTokens[a].mY < -16) {
                             if (mIsMirroredByPlayer[i] == 1) {
                                 mIsTokenSpeedUp[a] = 1;
                             }
@@ -1188,26 +1181,26 @@ void UnkStruct_020c5f08::StampLinePoint(s32 a, s32 b, s32 c, s32 d) {
         if ((mInkMap + columnStart)[b + 184] >= 3) {
             mProbeTouchedInk = 1;
         }
-        if (a != mLastProbePoint.mUnk_04 || b != mLastProbePoint.mUnk_08) {
-            if (a == mLastProbePoint.mUnk_04 - 1 && b == mLastProbePoint.mUnk_08 - 1) {
+        if (a != mLastProbePoint.mX || b != mLastProbePoint.mY) {
+            if (a == mLastProbePoint.mX - 1 && b == mLastProbePoint.mY - 1) {
                 if ((mInkMap + (a + 1) * 336)[b + 184] >= 3) {
                     mProbeTouchedInk = 1;
                 } else if ((mInkMap + columnStart)[b + 185] >= 3) {
                     mProbeTouchedInk = 1;
                 }
-            } else if (a == mLastProbePoint.mUnk_04 + 1 && b == mLastProbePoint.mUnk_08 - 1) {
+            } else if (a == mLastProbePoint.mX + 1 && b == mLastProbePoint.mY - 1) {
                 if ((mInkMap + (a - 1) * 336)[b + 184] >= 3) {
                     mProbeTouchedInk = 1;
                 } else if ((mInkMap + columnStart)[b + 185] >= 3) {
                     mProbeTouchedInk = 1;
                 }
-            } else if (a == mLastProbePoint.mUnk_04 - 1 && b == mLastProbePoint.mUnk_08 + 1) {
+            } else if (a == mLastProbePoint.mX - 1 && b == mLastProbePoint.mY + 1) {
                 if ((mInkMap + (a + 1) * 336)[b + 184] >= 3) {
                     mProbeTouchedInk = 1;
                 } else if ((mInkMap + columnStart)[b + 183] >= 3) {
                     mProbeTouchedInk = 1;
                 }
-            } else if (a == mLastProbePoint.mUnk_04 + 1 && b == mLastProbePoint.mUnk_08 + 1) {
+            } else if (a == mLastProbePoint.mX + 1 && b == mLastProbePoint.mY + 1) {
                 if ((mInkMap + (a - 1) * 336)[b + 184] >= 3) {
                     mProbeTouchedInk = 1;
                 } else if ((mInkMap + columnStart)[b + 183] >= 3) {
@@ -1215,8 +1208,8 @@ void UnkStruct_020c5f08::StampLinePoint(s32 a, s32 b, s32 c, s32 d) {
                 }
             }
         }
-        mLastProbePoint.mUnk_04 = a;
-        mLastProbePoint.mUnk_08 = b;
+        mLastProbePoint.mX = a;
+        mLastProbePoint.mY = b;
         return;
     }
     if (mIsWritingInk == 1) {
@@ -1261,22 +1254,22 @@ void UnkStruct_020c5f08::StampLinePoint(s32 a, s32 b, s32 c, s32 d) {
         if (a == 32 || a == 96 || a == 160 || a == 224) {
             if (mHasBridgeFirstByPlayer[mCurrentPlayer] == 0) {
                 mHasBridgeFirstByPlayer[mCurrentPlayer] = 1;
-                (&mBridgeFirstPoints[mCurrentPlayer])->mUnk_04 = a;
-                (&mBridgeFirstPoints[mCurrentPlayer])->mUnk_08 = b;
-                (&mBridgeSecondPoints[mCurrentPlayer])->mUnk_04 = a;
-                (&mBridgeSecondPoints[mCurrentPlayer])->mUnk_08 = b;
+                (&mBridgeFirstPoints[mCurrentPlayer])->mX = a;
+                (&mBridgeFirstPoints[mCurrentPlayer])->mY = b;
+                (&mBridgeSecondPoints[mCurrentPlayer])->mX = a;
+                (&mBridgeSecondPoints[mCurrentPlayer])->mY = b;
                 return;
             }
             if (mHasBridgeSecondByPlayer[mCurrentPlayer] != 0) {
                 return;
             }
-            if (a == mBridgeFirstPoints[mCurrentPlayer].mUnk_04) {
-                mBridgeSecondPoints[mCurrentPlayer].mUnk_08 = b;
+            if (a == mBridgeFirstPoints[mCurrentPlayer].mX) {
+                mBridgeSecondPoints[mCurrentPlayer].mY = b;
                 return;
             }
             mHasBridgeSecondByPlayer[mCurrentPlayer] = 1;
-            (&mBridgeSecondPoints[mCurrentPlayer])->mUnk_04 = a;
-            (&mBridgeSecondPoints[mCurrentPlayer])->mUnk_08 = b;
+            (&mBridgeSecondPoints[mCurrentPlayer])->mX = a;
+            (&mBridgeSecondPoints[mCurrentPlayer])->mY = b;
             return;
         }
         if (mHasBridgeFirstByPlayer[mCurrentPlayer] == 0) {

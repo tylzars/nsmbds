@@ -80,23 +80,23 @@ u16 data_020848e4[1026] = {
     0x1fae, 0x1fb3, 0x1fb8, 0x1fbd, 0x1fc3, 0x1fc8, 0x1fcd, 0x1fd2, 0x1fd7, 0x1fdc, 0x1fe1, 0x1fe6, 0x1fec, 0x1ff1,
     0x1ff6, 0x1ffb, 0x2000, 0x0};
 
-void func_02043f10(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b, s32 c, s32 d) {
-    UnkStruct_020391e8 e;
+void func_02043f10(PlaneVector *a, PlaneVector *b, s32 c, s32 d) {
+    PlaneVector e;
 
-    if (a->IsNotEqualTo(&b->mUnk_04)) {
-        e = (ComputePairDifference(a, &b->mUnk_04)).ComputeMultiplied(c);
+    if (a->IsNotEqualTo(&b->mX)) {
+        e = (ComputePairDifference(a, &b->mX)).ComputeMultiplied(c);
         if (e.ComputeLength() > d) {
             e.Normalize();
             e.MultiplyInPlace(d);
         }
-        a->mUnk_04 = a->mUnk_04 - e.mUnk_04;
-        a->mUnk_08 = a->mUnk_08 - e.mUnk_08;
+        a->mX = a->mX - e.mX;
+        a->mY = a->mY - e.mY;
     }
 }
 
-BOOL func_02043e30(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s32 c) {
+BOOL func_02043e30(Vector *a, Vector *b, s32 c) {
     if (c != 0) {
-        UnkStruct_02039208 d = ComputeVectorDifference(a, (Vec3 *) &b->x);
+        Vector d = ComputeVectorDifference(a, (Vec3 *) &b->x);
         s32 f = d.func_02043e30_inline();
         if (f == 0 || f <= c) {
             a->x = b->x;
@@ -104,7 +104,7 @@ BOOL func_02043e30(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s32 c) {
             a->z = b->z;
             return 1;
         }
-        UnkStruct_02039208 e = d.ComputeMultiplied(FX_Div(c, f));
+        Vector e = d.ComputeMultiplied(FX_Div(c, f));
         VEC_Subtract(a, &e, a);
     } else {
         if (a->IsEqualTo((Vec3 *) &b->x)) {
@@ -114,27 +114,27 @@ BOOL func_02043e30(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s32 c) {
     return 0;
 }
 
-BOOL func_02043d5c(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b, s32 c) {
+BOOL func_02043d5c(PlaneVector *a, PlaneVector *b, s32 c) {
     if (c != 0) {
-        UnkStruct_020391e8 d = ComputePairDifference(a, &b->mUnk_04);
+        PlaneVector d = ComputePairDifference(a, &b->mX);
         s32 f = d.ComputeLength();
         if (f == 0 || f <= c) {
-            a->mUnk_04 = b->mUnk_04;
-            a->mUnk_08 = b->mUnk_08;
+            a->mX = b->mX;
+            a->mY = b->mY;
             return TRUE;
         }
-        UnkStruct_020391e8 e = d.ComputeMultiplied(FX_Div(c, f));
-        a->mUnk_04 = a->mUnk_04 - e.mUnk_04;
-        a->mUnk_08 = a->mUnk_08 - e.mUnk_08;
+        PlaneVector e = d.ComputeMultiplied(FX_Div(c, f));
+        a->mX = a->mX - e.mX;
+        a->mY = a->mY - e.mY;
     } else {
-        if (a->IsEqualTo(&b->mUnk_04)) {
+        if (a->IsEqualTo(&b->mX)) {
             return TRUE;
         }
     }
     return FALSE;
 }
 
-s16 ComputeAngleToPointXZ(UnkStruct_02039208 *startPoint, UnkStruct_02039208 *endPoint) {
+s16 ComputeAngleToPointXZ(Vector *startPoint, Vector *endPoint) {
     return func_02043b6c(endPoint->x - startPoint->x, endPoint->z - startPoint->z);
 }
 

@@ -10,7 +10,7 @@ class Crasher;
 
 typedef BOOL (Crasher::*Unk021899e0Fn)();
 
-class UnkStruct_020a4820;
+class Collider;
 
 class Crasher : public UnkStruct_020cee34 {
 public:
@@ -30,7 +30,7 @@ public:
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
     virtual void NudgeUpLight();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     BOOL func_ov108_02189de0();
     BOOL func_ov108_02189ec0();
     BOOL func_ov108_0218a150();
@@ -81,7 +81,7 @@ public:
 
 extern const s32 data_ov108_0218ada4[2];
 extern const s32 data_ov108_0218adac[2];
-extern const Unk020a47a0 data_ov108_0218adb4;
+extern const ColliderParams data_ov108_0218adb4;
 extern Unk021899e0Fn gCrasherDefaultFuncEntry;
 extern Unk021899e0Fn data_ov108_0218b028;
 extern Unk021899e0Fn data_ov108_0218b030;

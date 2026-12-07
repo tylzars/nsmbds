@@ -17,7 +17,7 @@ static inline BOOL func_ov036_02142724_inline(Unk02143784Fn *a, Unk02143784Fn *b
     return a == b;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Process *func_ov036_02143530() {
     return new Donketu();
@@ -49,7 +49,7 @@ void Donketu::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void Donketu::ResolveEnemyContact(UnkStruct_020a4820 *d, ReactiveObject *e) {
+void Donketu::ResolveEnemyContact(Collider *d, ReactiveObject *e) {
     s32 b = mCollider.mUnk_3c[4];
     u8 a = mFacing;
     if (!(a == 1 && b > 0)) {
@@ -73,7 +73,7 @@ void Donketu::ResolveEnemyContact(UnkStruct_020a4820 *d, ReactiveObject *e) {
     SetCurrentFunc(&data_ov036_021438c8);
 }
 
-void Donketu::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
+void Donketu::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     u32 v1 = 0;
     s32 v2 = 0x480;
     if ((((SlotPlayer *) b)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
@@ -85,7 +85,7 @@ void Donketu::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b)
         if (v3 == 2) {
             return;
         }
-        mCollider.mUnk_14.mUnk_12 = mCollider.mUnk_14.mUnk_12 & ~3;
+        mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask & ~3;
         mUnk_4ec = 0;
         if (func_ov036_02142724_inline(mCurrentFuncEntry, &data_ov036_021438e0)) {
             mUnk_4ec = 1;
@@ -111,9 +111,9 @@ void Donketu::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b)
             mUnk_4e8 = 0x500;
         }
         if (v1 != 0) {
-            UnkStruct_02039208 v7;
-            s32 v8 = (b->mCollider.mUnk_30.mUnk_08 + a->mUnk_30.mUnk_08) >> 1;
-            s32 v9 = (b->mCollider.mUnk_30.mUnk_04 + a->mUnk_30.mUnk_04) >> 1;
+            Vector v7;
+            s32 v8 = (b->mCollider.mUnk_30.mY + a->mUnk_30.mY) >> 1;
+            s32 v9 = (b->mCollider.mUnk_30.mX + a->mUnk_30.mX) >> 1;
             v7.x = v9;
             v7.y = v8;
             v7.z = 0x200000;
@@ -147,7 +147,7 @@ void Donketu::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b)
             mVelocity.x = 0;
             mSpeedPerCall = 0;
         }
-        UnkStruct_02039208 *v8 = &b->mVelocity;
+        Vector *v8 = &b->mVelocity;
         s32 v9 = v8->z;
         s32 v10 = v8->y;
         b->mVelocity.x = 0;
@@ -170,7 +170,7 @@ void Donketu::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b)
             return;
         }
         mFacing = IsRightOfOther(b);
-        mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
+        mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
         if (func_ov036_02142724_inline(mCurrentFuncEntry, &data_ov036_021438b8)) {
             return;
         }
@@ -192,11 +192,11 @@ void Donketu::ReactToMovingPlayer() {}
 void Donketu::func_ov036_0214302c() {}
 
 BOOL Donketu::func_ov036_02142fb8() {
-    Unk0200ace4 v1;
-    v1.mUnk_00 = mBoundsOffset.mUnk_04 << 12;
-    v1.mUnk_04 = mBoundsOffset.mUnk_08 << 12;
-    v1.mUnk_08 = mEndBoundsSize.mUnk_04 << 11;
-    v1.mUnk_0c = mEndBoundsSize.mUnk_08 << 11;
+    BoundsRect v1;
+    v1.mUnk_00 = mBoundsOffset.mX << 12;
+    v1.mUnk_04 = mBoundsOffset.mY << 12;
+    v1.mUnk_08 = mEndBoundsSize.mX << 11;
+    v1.mUnk_0c = mEndBoundsSize.mY << 11;
     if (func_ov000_0209ae88(&mPos, &v1, mContainingRectId) == 0) {
         return FALSE;
     }
@@ -475,7 +475,7 @@ BOOL Donketu::func_ov036_021425bc() {
             }
             SetCurrentFunc(&data_ov036_021438a8);
         }
-        mUnk_4bc = ((0x800 - (s64) (mRotation.mUnk_06 << 12)) >> 12);
+        mUnk_4bc = ((0x800 - (s64) (mRotation.mAngleY << 12)) >> 12);
         mCollider.mUnk_14.mOffsetX = mUnk_4bc;
         mCollider.mUnk_14.mOffsetY = mUnk_4c0;
         mCollider.mUnk_14.mHalfWidth = mUnk_4c4;
@@ -520,7 +520,7 @@ BOOL Donketu::func_ov036_02142420() {
         if (mUnk_4ec == 0 && mVelocity.x == 0) {
             mUnk_4f4 = 0;
             SetCurrentFunc(&data_ov036_021438b8);
-            mCollider.mUnk_14.mUnk_12 = mCollider.mUnk_14.mUnk_12 | 3;
+            mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask | 3;
         }
         if (v1 != 0) {
             func_020226e4(mPos.x, mPos.y, mPos.z + 0x10000);
@@ -575,9 +575,9 @@ BOOL Donketu::func_ov036_02142204() {
             mVelocity.y = 0;
         }
         mUnk_1d0.func_01ffe778(0, 0);
-        mRotation.mUnk_04 = mRotation.mUnk_04 - 0x400;
-        if (mRotation.mUnk_04 <= -0x4000) {
-            mRotation.mUnk_04 = -0x4000;
+        mRotation.mAngleX = mRotation.mAngleX - 0x400;
+        if (mRotation.mAngleX <= -0x4000) {
+            mRotation.mAngleX = -0x4000;
             RequestEndAndAdjustEntry(1);
         }
         mUnk_3f4.mUnk_90.func_0201feb8();
@@ -599,7 +599,7 @@ s32 Donketu::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     mFacing = func_ov000_0209acd4(this, &mPos);
-    mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
     s32 v1 = MUL_FIXED12_ROUNDED(mScale.y, 0xc000);
     mCenterOffset.x = 0;
     mCenterOffset.y = v1;
@@ -609,16 +609,16 @@ s32 Donketu::TryInitOnCreate() {
     mUnk_4c0 = MUL_FIXED12_ROUNDED(mScale.y, 0xc000);
     mUnk_4c4 = MUL_FIXED12_ROUNDED(mScale.x, 0xd000);
     mUnk_4c8 = MUL_FIXED12_ROUNDED(mScale.y, 0xc000);
-    mUnk_4bc = (s32) ((0x800 - (s64) (mRotation.mUnk_06 << 12)) >> 12);
+    mUnk_4bc = (s32) ((0x800 - (s64) (mRotation.mAngleY << 12)) >> 12);
     mCollider.mUnk_14.mOffsetX = mUnk_4bc;
     mCollider.mUnk_14.mOffsetY = mUnk_4c0;
     mCollider.mUnk_14.mHalfWidth = mUnk_4c4;
     mCollider.mUnk_14.mHalfHeight = mUnk_4c8;
     mUnk_1d0.SetBoundsFromObject(this, &data_ov036_02143578, 0, &data_ov036_02143584, 0);
-    mUnk_4a0.mUnk_04 = 0;
-    mUnk_4a0.mUnk_08 = 0x10000;
-    mUnk_4ac.mUnk_04 = 0;
-    mUnk_4ac.mUnk_08 = -0x1000;
+    mUnk_4a0.mX = 0;
+    mUnk_4a0.mY = 0x10000;
+    mUnk_4ac.mX = 0;
+    mUnk_4ac.mY = -0x1000;
     mUnk_4b9 = 0xff;
     mUnk_4b8 = 0;
     mUnk_49c = -1;
@@ -626,12 +626,12 @@ s32 Donketu::TryInitOnCreate() {
     mTargetVelocity.y = -0x4000;
     mTargetVelocity.z = 0;
     mVerticalAcceleration = -0x300;
-    mEndBoundsSize.mUnk_04 = 0x80;
-    mEndBoundsSize.mUnk_08 = 0x40;
-    mBoundsOffset.mUnk_04 = 0;
-    mBoundsOffset.mUnk_08 = 0x20;
-    mViewBoundsSize.mUnk_04 = 0;
-    mViewBoundsSize.mUnk_08 = 0;
+    mEndBoundsSize.mX = 0x80;
+    mEndBoundsSize.mY = 0x40;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0x20;
+    mViewBoundsSize.mX = 0;
+    mViewBoundsSize.mY = 0;
     mUnk_4d8 = mPos.y;
     mUnk_4ec = 0;
     mUnk_4f4 = 0;
@@ -708,5 +708,5 @@ Unk02143784Fn data_ov036_021438b8 = data_ov036_02143740_inline();
 Unk02143784Fn data_ov036_021438b0 = data_ov036_02143738_inline();
 const Unk0216c014 data_ov036_02143578 = {0, 0, 0};
 const Unk0216c014 data_ov036_02143584 = {0, 0x8000, 0x8000};
-const Unk020a47a0 data_ov036_02143590 = {0, 0xc000, 0xd000, 0xc000, 4, 0, 0x93, 0x5f8, 0, func_ov000_02098c78};
+const ColliderParams data_ov036_02143590 = {0, 0xc000, 0xd000, 0xc000, 4, 0, 0x93, 0x5f8, 0, func_ov000_02098c78};
 Unk0204c9a4W data_ov036_02143770 = {{func_ov036_02143530, 0x5b, 0x7f}, LoadDonketuFiles};

@@ -11,7 +11,7 @@ class Bakubaku;
 
 typedef BOOL (Bakubaku::*Unk02146c60Fn)();
 
-class UnkStruct_020a4820;
+class Collider;
 
 // Bakubaku is a Japanese word for the sound of munching.
 class Bakubaku : public UnkStruct_020cee34 {
@@ -27,7 +27,7 @@ public:
     virtual s32 ReactToHazard();
     virtual void ReactToProjectile();
     virtual void ReactToStomp();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     virtual void func_v67();
     virtual void RefreshNodePositionsAfterDraw();
@@ -49,13 +49,13 @@ public:
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk02146c60Fn *a);
 
-    /* 4bc */ UnkStruct_020a4820 mUnk_4bc;
+    /* 4bc */ Collider mUnk_4bc;
     /* 56c */ s32 mUnk_56c;
     /* 570 */ s32 mUnk_570;
     /* 574 */ s32 mUnk_574;
     /* 578 */ s32 mUnk_578;
-    /* 57c */ UnkStruct_02039208 mUnk_57c;
-    /* 58c */ UnkStruct_02039208 mUnk_58c;
+    /* 57c */ Vector mUnk_57c;
+    /* 58c */ Vector mUnk_58c;
     /* 59c */ UnkStruct_020030d8 mUnk_59c[2];
     /* 5b4 */ Unk02146c60Fn *mCurrentFuncEntry;
     /* 5b8 */ u32 mUnk_5b8;
@@ -94,5 +94,5 @@ extern const s32 data_ov046_021483fc[2];
 extern const s32 data_ov046_02148404[2];
 extern const s32 data_ov046_0214840c[2];
 extern const s32 data_ov046_02148414[2];
-extern const Unk020a47a0 data_ov046_0214841c;
-extern const Unk020a47a0 data_ov046_02148438;
+extern const ColliderParams data_ov046_0214841c;
+extern const ColliderParams data_ov046_02148438;

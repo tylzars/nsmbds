@@ -13,7 +13,7 @@
 #include "code_01ff9010.h"
 #include "code_01ffc968.h"
 
-const Unk02121ec0 gTextureSourceTable[142] = {
+const TextureSource gTextureSourceTable[142] = {
     {0xc70406f9, 4, 0},
     {0xc70406f9, 5, 0},
     {0xc70406f9, 0xa, 0},
@@ -164,9 +164,9 @@ UnkStruct_020f46f4::~UnkStruct_020f46f4() {}
 
 void LoadTextureParamTable(void *a) {
     TextureParams *tableRecord = gTextureParamTable;
-    const Unk02121ec0 *sourceRow = gTextureSourceTable;
+    const TextureSource *sourceRow = gTextureSourceTable;
     BOOL limited = data_02085a84 != 0;
-    const Unk02121ec0 *rowsEnd = sourceRow + (limited ? 0x44 : 0x8e);
+    const TextureSource *rowsEnd = sourceRow + (limited ? 0x44 : 0x8e);
     do {
         Unk02022cb4 *file = func_02009c64(sourceRow->mFileId, 0);
         if (file != 0) {
@@ -189,7 +189,7 @@ void InitTextureParamTable(UnkStruct_020f46f4 *owner) {
     TextureParams *ownRecord = &owner->mUnk_9a4[1];
     TextureParams *ownRecordsEnd = &owner->mUnk_9a4[143];
     TextureParams *tableRecord = gTextureParamTable;
-    const Unk02121ec0 *sourceRow = gTextureSourceTable;
+    const TextureSource *sourceRow = gTextureSourceTable;
     for (; ownRecord < ownRecordsEnd; ownRecord++) {
         ownRecord->mTexImageParam = tableRecord->mTexImageParam;
         ownRecord->mTexPlttBase = tableRecord->mTexPlttBase + sourceRow->mPlttBaseOffset;
@@ -215,11 +215,11 @@ void InitQuadGrid(UnkStruct_020f46f4 *owner) {
 void FlushAndDrawQuadGrid(UnkStruct_020f46f4 *owner, void *pos, void *c, u32 alpha, u16 e) {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    DrawQuadGrid(&owner->mUnk_004[0][0], (UnkStruct_02039208 *) pos, (s32) c, alpha, e);
+    DrawQuadGrid(&owner->mUnk_004[0][0], (Vector *) pos, (s32) c, alpha, e);
 }
 
-static inline s32 func_ov010_020f40d0_inline(UnkStruct_020391e8 *e) {
-    return *((volatile s32 *) (&e->mUnk_04));
+static inline s32 func_ov010_020f40d0_inline(PlaneVector *e) {
+    return *((volatile s32 *) (&e->mX));
 }
 
 s32 FillQuadGrid(void *grid, s32 value) {
@@ -230,7 +230,7 @@ s32 FillQuadGrid(void *grid, s32 value) {
     return value;
 }
 
-void DrawQuadGrid(TextureParams **cells, UnkStruct_02039208 *pos, s32 c, u32 alpha, u16 e) {
+void DrawQuadGrid(TextureParams **cells, Vector *pos, s32 c, u32 alpha, u16 e) {
     s16 rowVertical;
     s16 columnX;
     s32 translateDepth = pos->z;
@@ -277,8 +277,8 @@ void TileFollower::ClearBlockOffsets() {
     UnkStruct_020030d8 *offset = mBlockOffsets;
     UnkStruct_020030d8 *offsetsEnd = &mBlockOffsets[3];
     do {
-        offset->mUnk_04 = 0;
-        offset->mUnk_08 = 0;
+        offset->mX = 0;
+        offset->mY = 0;
         offset++;
     } while (offset < offsetsEnd);
 }
@@ -287,14 +287,14 @@ BOOL TileFollower::TryReverseOnBlock() {
     UnkStruct_020030d8 *offset = mBlockOffsets;
     UnkStruct_020030d8 *offsetsEnd = &mBlockOffsets[3];
     do {
-        UnkStruct_020391e8 probePos;
-        probePos.mUnk_04 = mPos.mUnk_04;
-        probePos.mUnk_08 = mPos.mUnk_08;
-        probePos.mUnk_04 += offset->mUnk_04;
-        probePos.mUnk_08 += offset->mUnk_08;
-        probePos.mUnk_08 += 0x10000;
-        probePos.mUnk_08 &= -0x10000;
-        if (GetTileValueAtFixedPos(probePos.mUnk_04, probePos.mUnk_08) == 0x22) {
+        PlaneVector probePos;
+        probePos.mX = mPos.mX;
+        probePos.mY = mPos.mY;
+        probePos.mX += offset->mX;
+        probePos.mY += offset->mY;
+        probePos.mY += 0x10000;
+        probePos.mY &= -0x10000;
+        if (GetTileValueAtFixedPos(probePos.mX, probePos.mY) == 0x22) {
             if (mNoReverseOnBlock == 0) {
                 ReverseSpeed();
             }
@@ -306,107 +306,106 @@ BOOL TileFollower::TryReverseOnBlock() {
     return 0;
 }
 
-BOOL TileFollower::TryGetCrossingOnSlopeLine(s32 lineSlope, s32 xLimit, UnkStruct_020391e8 *prevPos,
-                                             UnkStruct_020391e8 *pos, UnkStruct_020391e8 *outPoint) {
-    UnkStruct_020391e8 crossing;
-    UnkStruct_020391e8 delta = ComputePairDifference(pos, &prevPos->mUnk_04);
+BOOL TileFollower::TryGetCrossingOnSlopeLine(s32 lineSlope, s32 xLimit, PlaneVector *prevPos, PlaneVector *pos,
+                                             PlaneVector *outPoint) {
+    PlaneVector crossing;
+    PlaneVector delta = ComputePairDifference(pos, &prevPos->mX);
     s32 posHorizontal;
-    if (delta.mUnk_04 != 0) {
-        s32 stepSlope = FX_Div(delta.mUnk_08, delta.mUnk_04);
-        s32 stepIntercept = pos->mUnk_08 - (s32) ((s64) stepSlope * pos->mUnk_04 + 0x800 >> 12);
+    if (delta.mX != 0) {
+        s32 stepSlope = FX_Div(delta.mY, delta.mX);
+        s32 stepIntercept = pos->mY - (s32) ((s64) stepSlope * pos->mX + 0x800 >> 12);
         s32 slopeDifference = lineSlope - stepSlope;
         if (slopeDifference != 0) {
             s32 crossingX = FX_Div(stepIntercept, slopeDifference);
-            crossing.mUnk_04 = crossingX;
-            crossing.mUnk_08 = (s32) ((s64) lineSlope * crossingX + 0x800 >> 12);
+            crossing.mX = crossingX;
+            crossing.mY = (s32) ((s64) lineSlope * crossingX + 0x800 >> 12);
         } else {
             if (stepIntercept != 0) {
                 return 0;
             }
-            crossing.mUnk_04 = func_ov010_020f40d0_inline(pos);
-            crossing.mUnk_08 = pos->mUnk_08;
+            crossing.mX = func_ov010_020f40d0_inline(pos);
+            crossing.mY = pos->mY;
         }
-        if ((u32) crossing.mUnk_04 < (u32) xLimit) {
+        if ((u32) crossing.mX < (u32) xLimit) {
             s32 lowHorizontal;
             s32 highHorizontal;
-            if (pos->mUnk_04 < prevPos->mUnk_04) {
-                lowHorizontal = pos->mUnk_04;
-                highHorizontal = prevPos->mUnk_04;
+            if (pos->mX < prevPos->mX) {
+                lowHorizontal = pos->mX;
+                highHorizontal = prevPos->mX;
             } else {
-                lowHorizontal = prevPos->mUnk_04;
-                highHorizontal = pos->mUnk_04;
+                lowHorizontal = prevPos->mX;
+                highHorizontal = pos->mX;
             }
-            if (crossing.mUnk_04 >= lowHorizontal && crossing.mUnk_04 <= highHorizontal) {
-                outPoint->mUnk_04 = ((UnkStruct_020391e8 *) (&crossing))->mUnk_04;
-                outPoint->mUnk_08 = (&crossing)->mUnk_08;
+            if (crossing.mX >= lowHorizontal && crossing.mX <= highHorizontal) {
+                outPoint->mX = ((PlaneVector *) (&crossing))->mX;
+                outPoint->mY = (&crossing)->mY;
                 return 1;
             }
         }
-    } else if ((u32) pos->mUnk_04 < (u32) xLimit) {
-        posHorizontal = pos->mUnk_04;
-        crossing.mUnk_04 = posHorizontal;
-        crossing.mUnk_08 = (s32) ((s64) lineSlope * posHorizontal + 0x800 >> 12);
+    } else if ((u32) pos->mX < (u32) xLimit) {
+        posHorizontal = pos->mX;
+        crossing.mX = posHorizontal;
+        crossing.mY = (s32) ((s64) lineSlope * posHorizontal + 0x800 >> 12);
         s32 lowY;
         s32 highY;
-        if (pos->mUnk_08 < prevPos->mUnk_08) {
-            lowY = pos->mUnk_08;
-            highY = prevPos->mUnk_08;
+        if (pos->mY < prevPos->mY) {
+            lowY = pos->mY;
+            highY = prevPos->mY;
         } else {
-            lowY = prevPos->mUnk_08;
-            highY = pos->mUnk_08;
+            lowY = prevPos->mY;
+            highY = pos->mY;
         }
-        if (crossing.mUnk_08 >= lowY && crossing.mUnk_08 <= highY) {
-            outPoint->mUnk_04 = crossing.mUnk_04;
-            outPoint->mUnk_08 = crossing.mUnk_08;
+        if (crossing.mY >= lowY && crossing.mY <= highY) {
+            outPoint->mX = crossing.mX;
+            outPoint->mY = crossing.mY;
             return 1;
         }
     }
     return 0;
 }
 
-BOOL TileFollower::TryGetCrossingYAtZeroX(s32 limit, UnkStruct_020391e8 *prevPos, UnkStruct_020391e8 *pos,
-                                          s32 *crossingY) {
-    s32 prevX = prevPos->mUnk_04;
-    if (prevX != 0 && pos->mUnk_04 != 0 && (prevX ^ pos->mUnk_04) >= 0) {
+BOOL TileFollower::TryGetCrossingYAtZeroX(s32 limit, PlaneVector *prevPos, PlaneVector *pos, s32 *crossingY) {
+    s32 prevX = prevPos->mX;
+    if (prevX != 0 && pos->mX != 0 && (prevX ^ pos->mX) >= 0) {
         return 0;
     }
-    UnkStruct_020391e8 delta = ComputePairDifference(pos, &prevPos->mUnk_04);
-    if (delta.mUnk_04 != 0) {
-        s32 slope = FX_Div(delta.mUnk_08, delta.mUnk_04);
-        s32 interceptY = pos->mUnk_08 - MUL_FIXED12_ROUNDED(slope, pos->mUnk_04);
+    PlaneVector delta = ComputePairDifference(pos, &prevPos->mX);
+    if (delta.mX != 0) {
+        s32 slope = FX_Div(delta.mY, delta.mX);
+        s32 interceptY = pos->mY - MUL_FIXED12_ROUNDED(slope, pos->mX);
         if ((u32) interceptY < (u32) limit) {
             s32 lowY;
             s32 highY;
-            if (pos->mUnk_08 < prevPos->mUnk_08) {
-                lowY = pos->mUnk_08;
-                highY = prevPos->mUnk_08;
+            if (pos->mY < prevPos->mY) {
+                lowY = pos->mY;
+                highY = prevPos->mY;
             } else {
-                lowY = prevPos->mUnk_08;
-                highY = pos->mUnk_08;
+                lowY = prevPos->mY;
+                highY = pos->mY;
             }
             if (interceptY >= lowY && interceptY <= highY) {
                 *crossingY = interceptY;
                 return 1;
             }
         }
-    } else if (pos->mUnk_04 == 0) {
-        if ((u32) pos->mUnk_08 < (u32) limit) {
-            *crossingY = pos->mUnk_08;
+    } else if (pos->mX == 0) {
+        if ((u32) pos->mY < (u32) limit) {
+            *crossingY = pos->mY;
             return 1;
         }
     }
     return 0;
 }
 
-BOOL TileFollower::DoesMotionCrossCircle(s32 radiusSquared, UnkStruct_020391e8 *prevPos, UnkStruct_020391e8 *pos) {
-    s32 newSide = MUL_FIXED12_ROUNDED(pos->mUnk_04, pos->mUnk_04);
-    newSide += MUL_FIXED12_ROUNDED(pos->mUnk_08, pos->mUnk_08);
+BOOL TileFollower::DoesMotionCrossCircle(s32 radiusSquared, PlaneVector *prevPos, PlaneVector *pos) {
+    s32 newSide = MUL_FIXED12_ROUNDED(pos->mX, pos->mX);
+    newSide += MUL_FIXED12_ROUNDED(pos->mY, pos->mY);
     newSide -= radiusSquared;
     if (newSide == 0) {
         return 1;
     }
-    s32 oldSide = MUL_FIXED12_ROUNDED(prevPos->mUnk_04, prevPos->mUnk_04);
-    oldSide += MUL_FIXED12_ROUNDED(prevPos->mUnk_08, prevPos->mUnk_08);
+    s32 oldSide = MUL_FIXED12_ROUNDED(prevPos->mX, prevPos->mX);
+    oldSide += MUL_FIXED12_ROUNDED(prevPos->mY, prevPos->mY);
     oldSide -= radiusSquared;
     if ((newSide ^ oldSide) < 0) {
         return 1;
@@ -414,118 +413,114 @@ BOOL TileFollower::DoesMotionCrossCircle(s32 radiusSquared, UnkStruct_020391e8 *
     return 0;
 }
 
-BOOL TileFollower::TryStartDiagonalRise(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
-                                        UnkStruct_020391e8 *pos) {
-    tilePos->mUnk_08 -= 0x10000;
-    prevPos->mUnk_04 -= tilePos->mUnk_04;
-    prevPos->mUnk_08 -= tilePos->mUnk_08;
-    pos->mUnk_04 -= tilePos->mUnk_04;
-    pos->mUnk_08 -= tilePos->mUnk_08;
-    UnkStruct_020391e8 hitPos;
+BOOL TileFollower::TryStartDiagonalRise(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
+    tilePos->mY -= 0x10000;
+    prevPos->mX -= tilePos->mX;
+    prevPos->mY -= tilePos->mY;
+    pos->mX -= tilePos->mX;
+    pos->mY -= tilePos->mY;
+    PlaneVector hitPos;
     BOOL hit;
     {
-        UnkStruct_020391e8 relPrevPos;
-        relPrevPos.mUnk_04 = prevPos->mUnk_04;
-        relPrevPos.mUnk_08 = prevPos->mUnk_08;
-        UnkStruct_020391e8 relPos;
-        relPos.mUnk_04 = pos->mUnk_04;
-        relPos.mUnk_08 = pos->mUnk_08;
+        PlaneVector relPrevPos;
+        relPrevPos.mX = prevPos->mX;
+        relPrevPos.mY = prevPos->mY;
+        PlaneVector relPos;
+        relPos.mX = pos->mX;
+        relPos.mY = pos->mY;
         hit = TryGetCrossingOnSlopeLine(0x1000, 0x10000, &relPrevPos, &relPos, &hitPos);
     }
     if (hit) {
-        hitPos.mUnk_04 += tilePos->mUnk_04;
-        hitPos.mUnk_08 += tilePos->mUnk_08;
-        hitPos.mUnk_08 = tilePos->mUnk_08;
-        mPos.mUnk_04 = hitPos.mUnk_04;
-        mPos.mUnk_08 = hitPos.mUnk_08;
+        hitPos.mX += tilePos->mX;
+        hitPos.mY += tilePos->mY;
+        hitPos.mY = tilePos->mY;
+        mPos.mX = hitPos.mX;
+        mPos.mY = hitPos.mY;
         StartDiagonalRise();
     }
     return hit;
 }
 
-BOOL TileFollower::TryStartDiagonalLower(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
-                                         UnkStruct_020391e8 *pos) {
-    prevPos->mUnk_04 -= tilePos->mUnk_04;
-    prevPos->mUnk_08 -= tilePos->mUnk_08;
-    pos->mUnk_04 -= tilePos->mUnk_04;
-    pos->mUnk_08 -= tilePos->mUnk_08;
-    UnkStruct_020391e8 hitPos;
+BOOL TileFollower::TryStartDiagonalLower(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
+    prevPos->mX -= tilePos->mX;
+    prevPos->mY -= tilePos->mY;
+    pos->mX -= tilePos->mX;
+    pos->mY -= tilePos->mY;
+    PlaneVector hitPos;
     BOOL hit;
     {
-        UnkStruct_020391e8 relPrevPos;
-        relPrevPos.mUnk_04 = prevPos->mUnk_04;
-        relPrevPos.mUnk_08 = prevPos->mUnk_08;
-        UnkStruct_020391e8 relPos;
-        relPos.mUnk_04 = pos->mUnk_04;
-        relPos.mUnk_08 = pos->mUnk_08;
+        PlaneVector relPrevPos;
+        relPrevPos.mX = prevPos->mX;
+        relPrevPos.mY = prevPos->mY;
+        PlaneVector relPos;
+        relPos.mX = pos->mX;
+        relPos.mY = pos->mY;
         hit = TryGetCrossingOnSlopeLine(-0x1000, 0x10000, &relPrevPos, &relPos, &hitPos);
     }
     if (hit) {
-        hitPos.mUnk_04 += tilePos->mUnk_04;
-        hitPos.mUnk_08 += tilePos->mUnk_08;
-        hitPos.mUnk_08 = tilePos->mUnk_08;
-        hitPos.mUnk_08 -= 0x10000;
-        mPos.mUnk_04 = hitPos.mUnk_04;
-        mPos.mUnk_08 = hitPos.mUnk_08;
+        hitPos.mX += tilePos->mX;
+        hitPos.mY += tilePos->mY;
+        hitPos.mY = tilePos->mY;
+        hitPos.mY -= 0x10000;
+        mPos.mX = hitPos.mX;
+        mPos.mY = hitPos.mY;
         StartDiagonalLower();
     }
     return hit;
 }
 
-BOOL TileFollower::func_ov010_020f3bf4(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
-                                       UnkStruct_020391e8 *pos) {
-    tilePos->mUnk_08 -= 0x10000;
-    prevPos->mUnk_04 -= tilePos->mUnk_04;
-    prevPos->mUnk_08 -= tilePos->mUnk_08;
-    pos->mUnk_04 -= tilePos->mUnk_04;
-    pos->mUnk_08 -= tilePos->mUnk_08;
-    UnkStruct_020391e8 hitPos;
+BOOL TileFollower::func_ov010_020f3bf4(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
+    tilePos->mY -= 0x10000;
+    prevPos->mX -= tilePos->mX;
+    prevPos->mY -= tilePos->mY;
+    pos->mX -= tilePos->mX;
+    pos->mY -= tilePos->mY;
+    PlaneVector hitPos;
     BOOL hit;
     {
-        UnkStruct_020391e8 relPrevPos;
-        relPrevPos.mUnk_04 = prevPos->mUnk_04;
-        relPrevPos.mUnk_08 = prevPos->mUnk_08;
-        UnkStruct_020391e8 relPos;
-        relPos.mUnk_04 = pos->mUnk_04;
-        relPos.mUnk_08 = pos->mUnk_08;
+        PlaneVector relPrevPos;
+        relPrevPos.mX = prevPos->mX;
+        relPrevPos.mY = prevPos->mY;
+        PlaneVector relPos;
+        relPos.mX = pos->mX;
+        relPos.mY = pos->mY;
         hit = TryGetCrossingOnSlopeLine(0, 0x10000, &relPrevPos, &relPos, &hitPos);
     }
     if (hit) {
-        hitPos.mUnk_04 += tilePos->mUnk_04;
-        hitPos.mUnk_08 += tilePos->mUnk_08;
-        hitPos.mUnk_08 = tilePos->mUnk_08;
-        mPos.mUnk_04 = hitPos.mUnk_04;
-        mPos.mUnk_08 = hitPos.mUnk_08;
+        hitPos.mX += tilePos->mX;
+        hitPos.mY += tilePos->mY;
+        hitPos.mY = tilePos->mY;
+        mPos.mX = hitPos.mX;
+        mPos.mY = hitPos.mY;
         func_ov010_020f1130();
     }
     return hit;
 }
 
-BOOL TileFollower::func_ov010_020f3ab4(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
-                                       UnkStruct_020391e8 *pos) {
-    tilePos->mUnk_04 += 0x10000;
-    tilePos->mUnk_08 -= 0x10000;
-    prevPos->mUnk_04 -= tilePos->mUnk_04;
-    prevPos->mUnk_08 -= tilePos->mUnk_08;
-    pos->mUnk_04 -= tilePos->mUnk_04;
-    pos->mUnk_08 -= tilePos->mUnk_08;
-    UnkStruct_020391e8 hitPos;
+BOOL TileFollower::func_ov010_020f3ab4(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
+    tilePos->mX += 0x10000;
+    tilePos->mY -= 0x10000;
+    prevPos->mX -= tilePos->mX;
+    prevPos->mY -= tilePos->mY;
+    pos->mX -= tilePos->mX;
+    pos->mY -= tilePos->mY;
+    PlaneVector hitPos;
     BOOL hit;
     {
-        UnkStruct_020391e8 relPrevPos;
-        relPrevPos.mUnk_04 = prevPos->mUnk_04;
-        relPrevPos.mUnk_08 = prevPos->mUnk_08;
-        UnkStruct_020391e8 relPos;
-        relPos.mUnk_04 = pos->mUnk_04;
-        relPos.mUnk_08 = pos->mUnk_08;
-        hit = TryGetCrossingYAtZeroX(0x10000, &relPrevPos, &relPos, &hitPos.mUnk_08);
+        PlaneVector relPrevPos;
+        relPrevPos.mX = prevPos->mX;
+        relPrevPos.mY = prevPos->mY;
+        PlaneVector relPos;
+        relPos.mX = pos->mX;
+        relPos.mY = pos->mY;
+        hit = TryGetCrossingYAtZeroX(0x10000, &relPrevPos, &relPos, &hitPos.mY);
     }
     if (hit) {
-        hitPos.mUnk_04 = tilePos->mUnk_04;
-        hitPos.mUnk_08 += tilePos->mUnk_08;
-        mPos.mUnk_04 = hitPos.mUnk_04;
-        mPos.mUnk_08 = hitPos.mUnk_08;
-        if (mVelocity.mUnk_08 < 0) {
+        hitPos.mX = tilePos->mX;
+        hitPos.mY += tilePos->mY;
+        mPos.mX = hitPos.mX;
+        mPos.mY = hitPos.mY;
+        if (mVelocity.mY < 0) {
             if (mSpeed > 0) {
                 ReverseSpeed();
             }
@@ -539,60 +534,58 @@ BOOL TileFollower::func_ov010_020f3ab4(UnkStruct_020391e8 *tilePos, UnkStruct_02
     return hit;
 }
 
-BOOL TileFollower::func_ov010_020f39a0(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
-                                       UnkStruct_020391e8 *pos) {
-    tilePos->mUnk_08 -= 0x10000;
-    prevPos->mUnk_04 -= tilePos->mUnk_04;
-    prevPos->mUnk_08 -= tilePos->mUnk_08;
-    pos->mUnk_04 -= tilePos->mUnk_04;
-    pos->mUnk_08 -= tilePos->mUnk_08;
-    UnkStruct_020391e8 hitPos;
+BOOL TileFollower::func_ov010_020f39a0(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
+    tilePos->mY -= 0x10000;
+    prevPos->mX -= tilePos->mX;
+    prevPos->mY -= tilePos->mY;
+    pos->mX -= tilePos->mX;
+    pos->mY -= tilePos->mY;
+    PlaneVector hitPos;
     BOOL hit;
     {
-        UnkStruct_020391e8 relPrevPos;
-        relPrevPos.mUnk_04 = prevPos->mUnk_04;
-        relPrevPos.mUnk_08 = prevPos->mUnk_08;
-        UnkStruct_020391e8 relPos;
-        relPos.mUnk_04 = pos->mUnk_04;
-        relPos.mUnk_08 = pos->mUnk_08;
+        PlaneVector relPrevPos;
+        relPrevPos.mX = prevPos->mX;
+        relPrevPos.mY = prevPos->mY;
+        PlaneVector relPos;
+        relPos.mX = pos->mX;
+        relPos.mY = pos->mY;
         hit = TryGetCrossingOnSlopeLine(0, 0x10000, &relPrevPos, &relPos, &hitPos);
     }
     if (hit) {
-        hitPos.mUnk_04 += tilePos->mUnk_04;
-        hitPos.mUnk_08 += tilePos->mUnk_08;
-        hitPos.mUnk_08 = tilePos->mUnk_08;
-        mPos.mUnk_04 = hitPos.mUnk_04;
-        mPos.mUnk_08 = hitPos.mUnk_08;
+        hitPos.mX += tilePos->mX;
+        hitPos.mY += tilePos->mY;
+        hitPos.mY = tilePos->mY;
+        mPos.mX = hitPos.mX;
+        mPos.mY = hitPos.mY;
         func_ov010_020f10f8();
     }
     return hit;
 }
 
-BOOL TileFollower::func_ov010_020f3860(UnkStruct_020391e8 *tilePos, UnkStruct_020391e8 *prevPos,
-                                       UnkStruct_020391e8 *pos) {
-    tilePos->mUnk_04 += 0x10000;
-    tilePos->mUnk_08 -= 0x10000;
-    prevPos->mUnk_04 -= tilePos->mUnk_04;
-    prevPos->mUnk_08 -= tilePos->mUnk_08;
-    pos->mUnk_04 -= tilePos->mUnk_04;
-    pos->mUnk_08 -= tilePos->mUnk_08;
-    UnkStruct_020391e8 hitPos;
+BOOL TileFollower::func_ov010_020f3860(PlaneVector *tilePos, PlaneVector *prevPos, PlaneVector *pos) {
+    tilePos->mX += 0x10000;
+    tilePos->mY -= 0x10000;
+    prevPos->mX -= tilePos->mX;
+    prevPos->mY -= tilePos->mY;
+    pos->mX -= tilePos->mX;
+    pos->mY -= tilePos->mY;
+    PlaneVector hitPos;
     BOOL hit;
     {
-        UnkStruct_020391e8 relPrevPos;
-        relPrevPos.mUnk_04 = prevPos->mUnk_04;
-        relPrevPos.mUnk_08 = prevPos->mUnk_08;
-        UnkStruct_020391e8 relPos;
-        relPos.mUnk_04 = pos->mUnk_04;
-        relPos.mUnk_08 = pos->mUnk_08;
-        hit = TryGetCrossingYAtZeroX(0x10000, &relPrevPos, &relPos, &hitPos.mUnk_08);
+        PlaneVector relPrevPos;
+        relPrevPos.mX = prevPos->mX;
+        relPrevPos.mY = prevPos->mY;
+        PlaneVector relPos;
+        relPos.mX = pos->mX;
+        relPos.mY = pos->mY;
+        hit = TryGetCrossingYAtZeroX(0x10000, &relPrevPos, &relPos, &hitPos.mY);
     }
     if (hit) {
-        hitPos.mUnk_04 = tilePos->mUnk_04;
-        hitPos.mUnk_08 += tilePos->mUnk_08;
-        mPos.mUnk_04 = hitPos.mUnk_04;
-        mPos.mUnk_08 = hitPos.mUnk_08;
-        if (mVelocity.mUnk_08 < 0) {
+        hitPos.mX = tilePos->mX;
+        hitPos.mY += tilePos->mY;
+        mPos.mX = hitPos.mX;
+        mPos.mY = hitPos.mY;
+        if (mVelocity.mY < 0) {
             if (mSpeed > 0) {
                 ReverseSpeed();
             }

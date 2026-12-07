@@ -585,7 +585,7 @@ static inline Unk02020608Fn1 func_ov010_02127ad8_inline() {
     return (Unk02020608Fn1) &SlotPlayer::AdvanceMonkey;
 }
 
-const Unk02122c94 gPowerTable[7] = {
+const PowerRow gPowerTable[7] = {
     {&data_ov011_0212e2f8, &data_ov010_02123114, &data_ov010_021227cc, 1, 0},
     {&data_ov011_0212e338, &data_ov010_02123214, &data_ov010_0212272c, 0, 0},
     {&data_ov011_0212e338, &data_ov010_02123214, &data_ov010_0212272c, 0, 1},
@@ -742,7 +742,7 @@ const s16 data_ov010_02122970[22] = {
     -1, -1, -1, 0x23, 0x23, 0x23, 0x23, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0x23, 0x23, 0x23, 0x23, -1, -1,
 };
 
-const Unk0200ace4 data_ov010_021228c4 = {0x2000, 0x3000, 0x5000, 0x3000};
+const BoundsRect data_ov010_021228c4 = {0x2000, 0x3000, 0x5000, 0x3000};
 
 static inline Unk02020608Fn1 func_ov010_02128390_inline() {
     return (Unk02020608Fn1) &SlotPlayer::func_ov010_0211a370;
@@ -1101,7 +1101,7 @@ static inline Unk02020608Fn1 func_ov010_021280e0_inline() {
     return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
 }
 
-const Unk0200ace4 data_ov010_021228d4 = {0x1000, 0x2000, 0x3000, 0x2000};
+const BoundsRect data_ov010_021228d4 = {0x1000, 0x2000, 0x3000, 0x2000};
 
 static inline Unk02020608Fn1 func_ov010_021280d0_inline() {
     return (Unk02020608Fn1) &SlotPlayer::AdvanceEShockThenTiny;
@@ -1531,12 +1531,12 @@ StartAnimationRow gStartAnimationTable[148] = {
     {0x6e6, 0x4b, 0x40000000, 0xa, 0x0},
 };
 
-UnkStruct_02039208 data_ov010_0212afc0;
+Vector data_ov010_0212afc0;
 static inline Unk02020608Fn1 func_ov010_02127e48_inline() {
     return (Unk02020608Fn1) &SlotPlayer::AdvanceCarryThrow;
 }
 
-UnkStruct_02039208 data_ov010_0212afd0;
+Vector data_ov010_0212afd0;
 static inline Unk02020608Fn1 func_ov010_02127e30_inline() {
     return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;
 }
@@ -1649,7 +1649,7 @@ static inline Unk02020608Fn1 func_ov010_02128240_inline() {
     return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
 }
 
-UnkStruct_020391e8 data_ov010_0212afa8(0x6000, 0x6000);
+PlaneVector data_ov010_0212afa8(0x6000, 0x6000);
 static inline Unk02020608Fn0 func_ov010_02127d40_inline() {
     return (Unk02020608Fn0) &SlotPlayer::StartDefaultActionAtDepthZero;
 }
@@ -1954,7 +1954,7 @@ static inline Unk02020608Fn1 func_ov010_02127d60_inline() {
     return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;
 }
 
-UnkStruct_020391e8 data_ov010_0212af9c(0x6000, 0x4000);
+PlaneVector data_ov010_0212af9c(0x6000, 0x4000);
 static inline Unk02020608Fn1 func_ov010_02127ad0_inline() {
     return (Unk02020608Fn1) &SlotPlayer::AdvanceSquat;
 }
@@ -1963,7 +1963,7 @@ static inline Unk02020608Fn1 func_ov010_02127ac8_inline() {
     return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
 }
 
-UnkStruct_02039208 gContactPosition(0, 0, 0);
+Vector gContactPosition(0, 0, 0);
 s32 data_ov010_0212af60;
 s32 gContactSide;
 s32 data_ov010_0212af68;
@@ -2226,7 +2226,7 @@ void SlotPlayer::StartPowerChangeSound() {
 }
 
 void SlotPlayer::TransferAnimationToPowerModel() {
-    TransferAnimationBetweenModels(mModelIndex, gPowerTable[mRequestedPower].mUnk_0c);
+    TransferAnimationBetweenModels(mModelIndex, gPowerTable[mRequestedPower].mModelIndex);
 }
 
 void SlotPlayer::TransferAnimationBetweenModels(s32 fromModel, s32 toModel) {
@@ -2290,7 +2290,7 @@ BOOL SlotPlayer::StartPowerChange() {
 }
 
 void SlotPlayer::StartPowerScale() {
-    const Unk02122c94 *powerRow;
+    const PowerRow *powerRow;
     mPowerChangeState = 2;
     SkipEmitterAdvanceUnlessPowerChange();
     mUnk_784 |= 0x40;
@@ -2298,9 +2298,9 @@ void SlotPlayer::StartPowerScale() {
     powerRow = &gPowerTable[mRequestedPower];
     powerRow = gPowerTable;
     powerRow += mRequestedPower;
-    s32 scaleDistance = powerRow->mUnk_00->mUnk_00 - mPowerScale;
+    s32 scaleDistance = powerRow->mRecord->mScale - mPowerScale;
     mPowerScalePerCall = scaleDistance / 60;
-    mPowerRecord = gPowerTable[mPower].mUnk_00;
+    mPowerRecord = gPowerTable[mPower].mRecord;
     mPowerChangeTimer = 60;
 }
 
@@ -2318,13 +2318,13 @@ BOOL SlotPlayer::AdvancePowerScale() {
     }
     mPowerScale = mPowerScale + mPowerScalePerCall;
     if (mPowerScalePerCall < 0) {
-        s32 lowerEnd = gPowerTable[mRequestedPower].mUnk_00->mUnk_00;
+        s32 lowerEnd = gPowerTable[mRequestedPower].mRecord->mScale;
         if (mPowerScale < lowerEnd) {
             mPowerScale = lowerEnd;
             FinishPowerScale();
         }
     } else if (mPowerScalePerCall > 0) {
-        s32 upperEnd = gPowerTable[mRequestedPower].mUnk_00->mUnk_00;
+        s32 upperEnd = gPowerTable[mRequestedPower].mRecord->mScale;
         if (mPowerScale > upperEnd) {
             mPowerScale = upperEnd;
             FinishPowerScale();
@@ -2367,10 +2367,10 @@ void SlotPlayer::SaveAnimationAndStartPowerGrow() {
     RefreshPosZFromRotationAngle();
     mMoveSpeed = 0;
     mTargetSpeed = 0;
-    mRotation.mUnk_04 = 0;
+    mRotation.mAngleX = 0;
     mVelocity.y = 0;
     mPowerChangeTimer = 0;
-    mPowerScaleTarget = gPowerTable[mRequestedPower].mUnk_00->mUnk_00;
+    mPowerScaleTarget = gPowerTable[mRequestedPower].mRecord->mScale;
     mPowerScalePerCall = (mPowerScaleTarget - mPowerScale) / 68;
     CreateManyEmittersAtBody();
     func_02020128(mOwnerSlot, 0);
@@ -2544,12 +2544,12 @@ BOOL SlotPlayer::AdvancePowerModelChange() {
     if (mPowerChangeTimer == 0) {
         mShellModelShown = mPower == 5;
         s8 power = mPower;
-        const Unk02122c94 *powerRow = &gPowerTable[power];
-        TransferAnimationBetweenModels(mModelIndex, powerRow->mUnk_0c);
-        mModelIndex = powerRow->mUnk_0c;
+        const PowerRow *powerRow = &gPowerTable[power];
+        TransferAnimationBetweenModels(mModelIndex, powerRow->mModelIndex);
+        mModelIndex = powerRow->mModelIndex;
         mUnk_2c4.mBodyIndex = mModelIndex;
         mUnk_bb6 = powerRow->mUnk_0d;
-        mPowerScale = powerRow->mUnk_00->mUnk_00;
+        mPowerScale = powerRow->mRecord->mScale;
         mModelVerticalOffset = 0;
         mPowerChangeState = 3;
         s32 scaleValue = MUL_FIXED12_ROUNDED(mPowerScale, 0xe66);
@@ -2602,7 +2602,7 @@ void SlotPlayer::StartPowerRevert(u32 fixedFrame) {
     mPowerChangeState = 6;
     mUnk_784 |= 0x40;
     StartAnm(PLAYER_ANIMATION_SCALE_UP, 0, 0, -0x1000, (fixedFrame >> 12) & 0xffff);
-    mPowerScaleTarget = gPowerTable[mPrevPower].mUnk_00->mUnk_00;
+    mPowerScaleTarget = gPowerTable[mPrevPower].mRecord->mScale;
     s32 absoluteStep = mPowerScalePerCall;
     if (absoluteStep < 0) {
         absoluteStep = -absoluteStep;
@@ -2718,11 +2718,11 @@ void SlotPlayer::SwitchPowerAtOnce(s32 power) {
     mRequestedPower = power;
     mPrevPower = mPower;
     mPower = mRequestedPower;
-    if (mModelIndex != gPowerTable[mRequestedPower].mUnk_0c) {
-        mUnk_2c4.MoveAnimationObjects(mModelIndex, gPowerTable[mRequestedPower].mUnk_0c);
+    if (mModelIndex != gPowerTable[mRequestedPower].mModelIndex) {
+        mUnk_2c4.MoveAnimationObjects(mModelIndex, gPowerTable[mRequestedPower].mModelIndex);
     }
     RefreshFromPowerTable();
-    mPowerScale = mPowerRecord->mUnk_00;
+    mPowerScale = mPowerRecord->mScale;
     s32 scaleValue = MUL_FIXED12_ROUNDED(mPowerScale, 0xe66);
     mScale.x = scaleValue;
     mScale.y = scaleValue;
@@ -3194,8 +3194,8 @@ BOOL SlotPlayer::AdvanceEnterPipeDown() {
         mVelocity.y = 0;
         mVelocity.z = 0;
         mPos.z = -0x80000;
-        mRotation.mUnk_04 = 0;
-        mRotation.mUnk_06 = ComputeFacingAngle(mFacing);
+        mRotation.mAngleX = 0;
+        mRotation.mAngleY = ComputeFacingAngle(mFacing);
         StartSoundStacked(0x16a, &mPos);
         BlockActions();
         func_ov011_0212c130();
@@ -3231,8 +3231,8 @@ BOOL SlotPlayer::AdvanceEnterPipeDownAlongPath(s32 kind) {
         mVelocity.y = 0;
         mVelocity.z = 0;
         mPos.z = -0x80000;
-        mRotation.mUnk_04 = 0;
-        mRotation.mUnk_06 = ComputeFacingAngle(mFacing);
+        mRotation.mAngleX = 0;
+        mRotation.mAngleY = ComputeFacingAngle(mFacing);
         StartSoundStacked(0x16a, &mPos);
         BlockActions();
         func_ov011_0212c130();
@@ -3373,7 +3373,7 @@ BOOL SlotPlayer::AdvanceExitPipeUp(s32 kind) {
     return 1;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 static inline BOOL IsPlayerBlueShell(SlotPlayer *a) {
     return a->mPower == 5;
@@ -3398,8 +3398,8 @@ BOOL SlotPlayer::AdvanceEnterPipeUp() {
             mVelocity.x = 0;
             mVelocity.y = 0;
             mVelocity.z = 0;
-            mRotation.mUnk_04 = 0;
-            mRotation.mUnk_06 = ComputeFacingAngle(mFacing);
+            mRotation.mAngleX = 0;
+            mRotation.mAngleY = ComputeFacingAngle(mFacing);
             StartSoundStacked(0x16a, &mPos);
             BlockActions();
             func_ov011_0212c130();
@@ -3444,8 +3444,8 @@ BOOL SlotPlayer::AdvanceEnterPipeUpAlongPath() {
             mVelocity.x = 0;
             mVelocity.y = 0;
             mVelocity.z = 0;
-            mRotation.mUnk_04 = 0;
-            mRotation.mUnk_06 = ComputeFacingAngle(mFacing);
+            mRotation.mAngleX = 0;
+            mRotation.mAngleY = ComputeFacingAngle(mFacing);
             StartSoundStacked(0x16a, &mPos);
             BlockActions();
             func_ov011_0212c130();
@@ -3512,7 +3512,7 @@ BOOL SlotPlayer::AdvanceExitPipeDown(s32 kind) {
                     break;
 
                 default:
-                    verticalOffset = mPowerRecord->mUnk_34;
+                    verticalOffset = mPowerRecord->mHeight;
                     break;
             }
 
@@ -3571,7 +3571,7 @@ BOOL SlotPlayer::AdvanceEnterPipeRight() {
             mVelocity.y = 0;
             mVelocity.z = 0;
             mPos.z = -0x80000;
-            mRotation.mUnk_04 = 0;
+            mRotation.mAngleX = 0;
             StartSoundStacked(0x16a, &mPos);
             BlockActions();
             func_ov011_0212c130();
@@ -3610,7 +3610,7 @@ BOOL SlotPlayer::AdvanceEnterPipeRightAlongPath() {
             mVelocity.y = 0;
             mVelocity.z = 0;
             mPos.z = -0x80000;
-            mRotation.mUnk_04 = 0;
+            mRotation.mAngleX = 0;
             StartSoundStacked(0x16a, &mPos);
             BlockActions();
             func_ov011_0212c130();
@@ -3650,7 +3650,7 @@ void SlotPlayer::SetupExitPipeLeft() {
     mUnk_77c &= ~8;
     mUnk_780 |= 1;
     mFacing = 1;
-    mRotation.mUnk_06 = ComputeFacingAngle(mFacing);
+    mRotation.mAngleY = ComputeFacingAngle(mFacing);
     mPos.z = -0x80000;
 }
 
@@ -3757,7 +3757,7 @@ BOOL SlotPlayer::AdvanceEnterPipeLeft() {
             mVelocity.y = 0;
             mVelocity.z = 0;
             mPos.z = -0x80000;
-            mRotation.mUnk_04 = 0;
+            mRotation.mAngleX = 0;
             StartSoundStacked(0x16a, &mPos);
             BlockActions();
             func_ov011_0212c130();
@@ -3796,7 +3796,7 @@ BOOL SlotPlayer::AdvanceEnterPipeLeftAlongPath() {
             mVelocity.y = 0;
             mVelocity.z = 0;
             mPos.z = -0x80000;
-            mRotation.mUnk_04 = 0;
+            mRotation.mAngleX = 0;
             StartSoundStacked(0x16a, &mPos);
             BlockActions();
             func_ov011_0212c130();
@@ -3836,7 +3836,7 @@ void SlotPlayer::SetupExitPipeRight() {
     mUnk_77c &= ~8;
     mUnk_780 |= 1;
     mFacing = 0;
-    mRotation.mUnk_06 = ComputeFacingAngle(mFacing);
+    mRotation.mAngleY = ComputeFacingAngle(mFacing);
     mPos.z = -0x80000;
 }
 
@@ -3935,12 +3935,12 @@ void SlotPlayer::StartEnterDoor(s32 kind) {
     mPos.z = 0x100000;
     StartAnm(PLAYER_ANIMATION_DOOR_WALK, 0, 0, 0x1000, 0);
     mUnk_ae4 = 0x1000;
-    mRotation.mUnk_04 = 0;
+    mRotation.mAngleX = 0;
     BlockActions();
     func_ov011_0212c130();
     mUnk_b68 = kind;
     mUnk_b6a = 0;
-    UnkStruct_02039208 point(mTargetPos.x, mTargetPos.y, 0);
+    Vector point(mTargetPos.x, mTargetPos.y, 0);
     if (mUnk_b68 != 1) {
         if (mUnk_b68 == 2) {
             UnkStruct_02170528 *secondObject = mSecondTobira;
@@ -4100,14 +4100,14 @@ void SlotPlayer::SetupExitDoorBlackout() {
     mUnk_77c |= 8;
     mUnk_780 |= 1;
     if (mFirstTobira != 0) {
-        UnkStruct_02039208 position(mPos.x, mPos.y, 0);
+        Vector position(mPos.x, mPos.y, 0);
         UnkStruct_02170528 *object = mFirstTobira;
         object->mUnk_b0.x = position.x;
         object->mUnk_b0.y = position.y;
         object->mUnk_b0.z = position.z;
         mFirstTobira->func_ov054_02166bf0();
     }
-    mRotation.mUnk_06 = 0;
+    mRotation.mAngleY = 0;
     mUnk_ae4 = 0x1000;
     mUnk_6f4.mChannels[0] = 0;
     mUnk_6f4.mChannels[1] = 0;
@@ -4222,7 +4222,7 @@ BOOL SlotPlayer::AdvanceExitDoor(s32 kind) {
                 default: {
                     s16 angle = ComputeFacingAngle(mFacing);
                     if (AdvanceFacingAngleToward(angle, 10) == 0) {
-                        mRotation.mUnk_06 = angle;
+                        mRotation.mAngleY = angle;
                         StartDefaultActionAtDepthZero();
                     }
                     break;
@@ -4248,7 +4248,7 @@ void SlotPlayer::StopAndPlaceBehindLayer() {
 BOOL SlotPlayer::func_ov010_0211c434() {
     s8 slot = mOwnerSlot;
     s8 createdSlot = slot;
-    UnkStruct_02039208 createPosition;
+    Vector createPosition;
     switch (mActionFuncStep) {
         case 0:
             mActionFuncStep++;
@@ -4319,7 +4319,7 @@ void SlotPlayer::SetupEntranceRise() {
     mUnk_77c &= ~8;
     mUnk_780 |= 1;
     mFacing = 0;
-    mRotation.mUnk_06 = ComputeFacingAngle(mFacing);
+    mRotation.mAngleY = ComputeFacingAngle(mFacing);
 }
 
 BOOL SlotPlayer::AdvanceEntranceRise() {
@@ -4348,7 +4348,7 @@ void SlotPlayer::SetupPeaPlantEntrance() {
     mUnk_77c &= ~8;
     mUnk_780 |= 1;
     mFacing = 0;
-    mRotation.mUnk_06 = -0x8000;
+    mRotation.mAngleY = -0x8000;
 }
 
 BOOL SlotPlayer::AdvancePeaPlantEntrance() {
@@ -4449,8 +4449,8 @@ void SlotPlayer::CreateTimerDigitScoreBurst() {
     s32 sine = data_02080304[angleIndex * 2];
     s32 cosine = data_02080304[angleIndex * 2 + 1];
     s32 fixedRadius = scaledRadius << 12;
-    UnkStruct_02039208 position(row->mUnk_00 + gViewLeft[slot] + (s32) (((s64) cosine * fixedRadius + 0x800) >> 12),
-                                row->mUnk_04 - gViewTop[slot] + (s32) (((s64) sine * fixedRadius + 0x800) >> 12), 0);
+    Vector position(row->mUnk_00 + gViewLeft[slot] + (s32) (((s64) cosine * fixedRadius + 0x800) >> 12),
+                    row->mUnk_04 - gViewTop[slot] + (s32) (((s64) sine * fixedRadius + 0x800) >> 12), 0);
     func_ov010_020fdbcc(&position);
     StartSoundStacked(0x128, &mPos);
     AddScore(slot, 4000);
@@ -4559,7 +4559,7 @@ BOOL SlotPlayer::AdvanceGoalPole() {
                 case 4:
                     if (AdvanceDropUntilGroundContact() != 0) {
                         mActionFuncStep++;
-                        mRotation.mUnk_06 += 1;
+                        mRotation.mAngleY += 1;
                         StartTreeWait();
                     }
                     break;
@@ -4802,7 +4802,7 @@ BOOL SlotPlayer::func_ov010_0211aec8() {
             mVelocity.x = 0;
             mVelocity.y = 0;
             mVelocity.z = 0;
-            mRotation.mUnk_04 = 0;
+            mRotation.mAngleX = 0;
             mUnk_b60 = 0;
             {
                 u16 firstColor = gMaterialDiffuse;
@@ -4901,14 +4901,14 @@ BOOL SlotPlayer::func_ov010_0211aec8() {
                             StartAnm(PLAYER_ANIMATION_BT_WAIT, 1, 0, 0x1000, 0);
                         }
                     }
-                    if (mRotation.mUnk_06 != 0x5000) {
-                        if (mRotation.mUnk_06 > 0x5000) {
-                            mRotation.mUnk_06 -= 0x800;
-                            if (mRotation.mUnk_06 < 0x5000) {
-                                mRotation.mUnk_06 = 0x5000;
+                    if (mRotation.mAngleY != 0x5000) {
+                        if (mRotation.mAngleY > 0x5000) {
+                            mRotation.mAngleY -= 0x800;
+                            if (mRotation.mAngleY < 0x5000) {
+                                mRotation.mAngleY = 0x5000;
                             }
                         } else {
-                            mRotation.mUnk_06 -= 0x800;
+                            mRotation.mAngleY -= 0x800;
                         }
                     }
                     break;
@@ -5065,7 +5065,7 @@ BOOL SlotPlayer::func_ov010_0211a370() {
             mVelocity.x = 0;
             mVelocity.y = 0;
             mVelocity.z = 0;
-            mRotation.mUnk_04 = 0;
+            mRotation.mAngleX = 0;
             mUnk_b60 = 0;
             s32 firstColor = gMaterialDiffuse;
             mUnk_6f4.mChannels[0] = (firstColor & 0x1f) << 8;
@@ -5303,19 +5303,19 @@ BOOL SlotPlayer::func_ov010_02119ed4(Unk02119ed4 *record) {
             object->mActionFuncStep++;
             object->StartAnm(PLAYER_ANIMATION_SHOOT, 0, 0, 0x800, 0);
             if (record != 0) {
-                object->mMoveRotation.mUnk_04 = record->mUnk_08;
-                object->mMoveRotation.mUnk_06 = record->mUnk_0a;
+                object->mMoveRotation.mAngleX = record->mUnk_08;
+                object->mMoveRotation.mAngleY = record->mUnk_0a;
                 object->mVelocity.y =
-                    MUL_FIXED12_ROUNDED(record->mUnk_00, data_02080304[((u16) object->mMoveRotation.mUnk_04 >> 4) * 2]);
+                    MUL_FIXED12_ROUNDED(record->mUnk_00, data_02080304[((u16) object->mMoveRotation.mAngleX >> 4) * 2]);
                 object->mMoveSpeed = MUL_FIXED12_ROUNDED(
-                    record->mUnk_00, data_02080304[((u16) object->mMoveRotation.mUnk_04 >> 4) * 2 + 1]);
+                    record->mUnk_00, data_02080304[((u16) object->mMoveRotation.mAngleX >> 4) * 2 + 1]);
                 object->mVelocity.x = MUL_FIXED12_ROUNDED(
-                    object->mMoveSpeed, data_02080304[((u16) object->mMoveRotation.mUnk_06 >> 4) * 2]);
+                    object->mMoveSpeed, data_02080304[((u16) object->mMoveRotation.mAngleY >> 4) * 2]);
                 object->mVelocity.z = MUL_FIXED12_ROUNDED(
-                    object->mMoveSpeed, data_02080304[((u16) object->mMoveRotation.mUnk_06 >> 4) * 2 + 1]);
+                    object->mMoveSpeed, data_02080304[((u16) object->mMoveRotation.mAngleY >> 4) * 2 + 1]);
             }
-            object->mRotation.mUnk_04 = object->mMoveRotation.mUnk_04;
-            object->mRotation.mUnk_06 = object->mMoveRotation.mUnk_06;
+            object->mRotation.mAngleX = object->mMoveRotation.mAngleX;
+            object->mRotation.mAngleY = object->mMoveRotation.mAngleY;
             object->mUnk_b68 = 60;
             object->mUnk_b6a = 79;
             object->mUnk_b04 = 0;
@@ -5332,8 +5332,8 @@ BOOL SlotPlayer::func_ov010_02119ed4(Unk02119ed4 *record) {
             switch (object->mActionFuncStep) {
                 case 1:
                 case 2:
-                    object->mMoveRotation.mUnk_04 = func_02043b6c(object->mVelocity.y, object->mMoveSpeed);
-                    object->mRotation.mUnk_04 = object->mMoveRotation.mUnk_04;
+                    object->mMoveRotation.mAngleX = func_02043b6c(object->mVelocity.y, object->mMoveSpeed);
+                    object->mRotation.mAngleX = object->mMoveRotation.mAngleX;
                     object->AdvancePosByVelocity();
                     if (func_020433b0(&object->mUnk_b68) == 0) {
                         if (object->mVelocity.y < 0x1000) {
@@ -5370,7 +5370,7 @@ BOOL SlotPlayer::func_ov010_02119ed4(Unk02119ed4 *record) {
                     break;
                 case 3:
                     if (object->DecrementTimer() != 0) {
-                        UnkStruct_02039208 v2(object->mPos.x + 0x3000, object->mPos.y, object->mPos.z);
+                        Vector v2(object->mPos.x + 0x3000, object->mPos.y, object->mPos.z);
                         object->mActionFuncStep++;
                         object->mUnk_b60 = 90;
                         CreateEmitterAt(0x7e, &object->mPos);
@@ -5559,7 +5559,7 @@ BOOL SlotPlayer::AdvanceDeathRiseWithSound() {
                         mUnk_2c4.mDrawFlags &= ~8;
                         StartDeathRise(1);
                         StartSoundStacked(data_ov010_02122700[mTableSetIndex], &mPos);
-                        mRotation.mUnk_06 = ComputeFacingAngle(mFacing);
+                        mRotation.mAngleY = ComputeFacingAngle(mFacing);
                     }
                     break;
                 default:
@@ -5628,7 +5628,7 @@ BOOL SlotPlayer::AdvanceDeathAfterPowerChange() {
 }
 
 BOOL SlotPlayer::AdvanceDeathAtFixedDepth() {
-    UnkStruct_02039208 position;
+    Vector position;
     SkipEmitterAdvanceUnlessPowerChange();
     switch (mActionFuncStep) {
         case 0:
@@ -5640,7 +5640,7 @@ BOOL SlotPlayer::AdvanceDeathAtFixedDepth() {
             mUnk_94c.y = 0;
             mUnk_94c.z = 0;
             mVelocity.y = 0;
-            mRotation.mUnk_06 = 0;
+            mRotation.mAngleY = 0;
             mPos.z = 0x180000;
             s32 verticalPosition = -(gViewTop[mOwnerSlot] + gViewHeight[mOwnerSlot]);
             s32 depthPosition = mPos.z;
@@ -5751,7 +5751,7 @@ static inline Unk02020608Fn1 func_ov010_02127aa0_inline() {
 }
 
 void SlotPlayer::SetupByEntranceType(u8 entranceType) {
-    mRotation.mUnk_06 = ComputeFacingAngle(mFacing);
+    mRotation.mAngleY = ComputeFacingAngle(mFacing);
     u16 firstColor = gMaterialDiffuse;
     mUnk_6f4.mChannels[0] = (firstColor & 0x1f) << 8;
     mUnk_6f4.mChannels[1] = ((firstColor & 0x3e0) >> 5) << 8;
@@ -5838,7 +5838,7 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
     u8 slotBit;
     BOOL isUnblocked;
 
-    UnkStruct_02039208 position;
+    Vector position;
     slot = mOwnerSlot;
     isCurrentSlot = slot == gCurrentSlot;
     switch (mActionFuncStep) {
@@ -5899,7 +5899,7 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                         mPower = 0;
                         mPrevPower = mPower;
                         mRequestedPower = mPrevPower;
-                        mUnk_2c4.MoveAnimationObjects(mModelIndex, gPowerTable[mRequestedPower].mUnk_0c);
+                        mUnk_2c4.MoveAnimationObjects(mModelIndex, gPowerTable[mRequestedPower].mModelIndex);
                         StartTexturePatternAnimation(0);
                         ResetState();
                         mInvulnerableTimer = 0x23;
@@ -6032,7 +6032,7 @@ static inline BOOL func_ov010_02118554_inline2(u8 a) {
 }
 
 BOOL SlotPlayer::AdvanceEntranceSetupAndStart() {
-    UnkStruct_02039208 unusedPos;
+    Vector unusedPos;
     s32 slot = mOwnerSlot;
     if (mActionFuncStep != -1) {
         if (mActionFuncStep == 0) {
@@ -6087,7 +6087,7 @@ void SlotPlayer::StartFootstepSoundBySurface() {
 }
 
 void SlotPlayer::StartApproachPointX() {
-    UnkStruct_02039208 position(mApproachPoint.mUnk_04.x, mApproachPoint.mUnk_04.y, mApproachPoint.mUnk_04.z);
+    Vector position(mApproachPoint.mUnk_04.x, mApproachPoint.mUnk_04.y, mApproachPoint.mUnk_04.z);
     u8 isRight = mPos.x > position.x;
     mFacing = isRight;
     mVelocity.x = 0;
@@ -6102,8 +6102,8 @@ void SlotPlayer::StartApproachPointX() {
 BOOL SlotPlayer::AdvanceApproachPointX() {
     BOOL isArrived = 0;
     if (ApproachFacingAngle(0) != 0) {
-        UnkStruct_02039208 *pointPtr = &mApproachPoint.mUnk_04;
-        UnkStruct_02039208 point = *pointPtr;
+        Vector *pointPtr = &mApproachPoint.mUnk_04;
+        Vector point = *pointPtr;
         s32 distance = point.x - mPos.x;
         if (distance < 0) {
             distance = -distance;
@@ -6133,7 +6133,7 @@ BOOL SlotPlayer::AdvanceApproachPointX() {
 }
 
 void SlotPlayer::func_ov010_021182e8() {
-    UnkStruct_02039208 v1(mApproachPoint.mUnk_04.x, mApproachPoint.mUnk_04.y, mApproachPoint.mUnk_04.z);
+    Vector v1(mApproachPoint.mUnk_04.x, mApproachPoint.mUnk_04.y, mApproachPoint.mUnk_04.z);
     if (mPos.z > mApproachPoint.mUnk_04.z) {
         mUnk_b60 = -0x8000;
     } else {
@@ -6143,15 +6143,15 @@ void SlotPlayer::func_ov010_021182e8() {
 
 BOOL SlotPlayer::AdvanceAngleToTarget() {
     BOOL isArrived = 0;
-    if (ApproachTargetAngleByDivisor(&mRotation.mUnk_06, mUnk_b60, 0x100, 0x1000, 0x800) == 0) {
+    if (ApproachTargetAngleByDivisor(&mRotation.mAngleY, mUnk_b60, 0x100, 0x1000, 0x800) == 0) {
         isArrived = 1;
     }
     return isArrived;
 }
 
 void SlotPlayer::func_ov010_02118218() {
-    UnkStruct_02039208 *pointPtr = &mApproachPoint.mUnk_04;
-    UnkStruct_02039208 point = *pointPtr;
+    Vector *pointPtr = &mApproachPoint.mUnk_04;
+    Vector point = *pointPtr;
     StartAnm(PLAYER_ANIMATION_JUMP, 0, 0, 0x800, 0);
     mVelocity.z = -0x7000;
     mVelocity.y = 0x3800;
@@ -6160,8 +6160,8 @@ void SlotPlayer::func_ov010_02118218() {
 }
 
 BOOL SlotPlayer::AdvanceLowerToPointY() {
-    UnkStruct_02039208 *pointPtr = &mApproachPoint.mUnk_04;
-    UnkStruct_02039208 point = *pointPtr;
+    Vector *pointPtr = &mApproachPoint.mUnk_04;
+    Vector point = *pointPtr;
     BOOL isLanded = 0;
     mPos.y = mPos.y + mVelocity.y;
     mPos.z = mPos.z + mVelocity.z;
@@ -6209,7 +6209,7 @@ void SlotPlayer::func_ov010_0211807c() {
 
 void SlotPlayer::StartTreeStartAtTargetPosX() {
     StartAnm(PLAYER_ANIMATION_TREE_START, 0, 0, 0x1000, 0);
-    mRotation.mUnk_04 = 0;
+    mRotation.mAngleX = 0;
     mPos.x = mTargetPos.x;
     mVelocity.x = 0;
     mVelocity.y = 0;
@@ -6223,10 +6223,10 @@ BOOL SlotPlayer::func_ov010_02118024() {
 void SlotPlayer::StartTreePose() {
     StartAnm(PLAYER_ANIMATION_TREE_POSE, 0, 0, 0x800, 0);
     mVelocity.y = -0x1800;
-    mUnk_1d0.mPrevPos.mUnk_04 = 0;
-    mUnk_1d0.mPrevPos.mUnk_08 = 0;
-    mUnk_1d0.mPosDelta.mUnk_04 = 0;
-    mUnk_1d0.mPosDelta.mUnk_08 = 0;
+    mUnk_1d0.mPrevPos.mX = 0;
+    mUnk_1d0.mPrevPos.mY = 0;
+    mUnk_1d0.mPosDelta.mX = 0;
+    mUnk_1d0.mPosDelta.mY = 0;
 }
 
 BOOL SlotPlayer::AdvanceDropUntilGroundContact() {
@@ -6258,7 +6258,7 @@ BOOL SlotPlayer::DecrementTimer() {
 }
 
 void SlotPlayer::StartGoalJump() {
-    mRotation.mUnk_06 = 0x4000;
+    mRotation.mAngleY = 0x4000;
     mUnk_b60 = 0x78;
     mVelocity.y = 0x4800;
     mVerticalAcceleration = -0x400;
@@ -6266,10 +6266,10 @@ void SlotPlayer::StartGoalJump() {
     mMoveSpeed = 0x2000;
     mTargetSpeed = 0x2000;
     StartAnm(PLAYER_ANIMATION_GOAL_JUMP, 0, 0, 0x800, 0);
-    mUnk_1d0.mPrevPos.mUnk_04 = 0;
-    mUnk_1d0.mPrevPos.mUnk_08 = 0;
-    mUnk_1d0.mPosDelta.mUnk_04 = 0;
-    mUnk_1d0.mPosDelta.mUnk_08 = 0;
+    mUnk_1d0.mPrevPos.mX = 0;
+    mUnk_1d0.mPrevPos.mY = 0;
+    mUnk_1d0.mPosDelta.mX = 0;
+    mUnk_1d0.mPosDelta.mY = 0;
 }
 
 BOOL SlotPlayer::AdvanceGoalJump() {
@@ -6499,7 +6499,7 @@ BOOL SlotPlayer::func_ov010_02117684(s32 b) {
         return 1;
     }
     if (b != 0) {
-        mRotation.mUnk_06 = mRotation.mUnk_06 + (mMoveSpeed >> 1);
+        mRotation.mAngleY = mRotation.mAngleY + (mMoveSpeed >> 1);
         if (mUnk_b62 != 0) {
             CreatePairEmittersBySpeedSign();
             StartSoundUnlessRunningWithVolume(0x162, &mPos, 0x7f);
@@ -6592,24 +6592,24 @@ BOOL SlotPlayer::ApproachTargetPosYWithOffset(s32 distancePerCall, s32 heightOff
 void SlotPlayer::StartMoveToFirstPathPoint() {
     u8 isReversed = data_0208b088[mOwnerSlot];
     u8 pathId = data_0208b090[mOwnerSlot];
-    UnkStruct_020391e8 offsetToPoint;
+    PlaneVector offsetToPoint;
     Path *path = FindPathById(pathId);
     mUnk_b60 = isReversed == 1 ? (s16) (path->mPointCount - 2) : 1;
     PathPoint *point = (PathPoint *) data_0208b168[11] + (path->mFirstPointIndex + mUnk_b60);
-    offsetToPoint.mUnk_04 = (point->mX << 12) - mPos.x;
-    offsetToPoint.mUnk_08 = (-point->mY << 12) - mPos.y;
+    offsetToPoint.mX = (point->mX << 12) - mPos.x;
+    offsetToPoint.mY = (-point->mY << 12) - mPos.y;
     s32 distance = offsetToPoint.ComputeLength() & -0x1000;
     mUnk_b62 = distance >> 13;
-    s32 stepVertical = FX_Div(offsetToPoint.mUnk_08, distance) << 1;
-    mUnk_974.mUnk_04 = FX_Div(offsetToPoint.mUnk_04, distance) << 1;
-    mUnk_974.mUnk_08 = stepVertical;
+    s32 stepVertical = FX_Div(offsetToPoint.mY, distance) << 1;
+    mUnk_974.mX = FX_Div(offsetToPoint.mX, distance) << 1;
+    mUnk_974.mY = stepVertical;
 }
 
 BOOL SlotPlayer::FollowPath(u16 *pointBitsOut) {
     u8 pathId = data_0208b090[mOwnerSlot];
     u8 isReversed = data_0208b088[mOwnerSlot];
     Path *path = FindPathById(pathId);
-    UnkStruct_020391e8 offsetToNext;
+    PlaneVector offsetToNext;
     PathPoint *point = (PathPoint *) data_0208b168[11] + (path->mFirstPointIndex + mUnk_b60);
     *pointBitsOut = point->mBits;
     mUnk_b62 = mUnk_b62 - 1;
@@ -6629,16 +6629,16 @@ BOOL SlotPlayer::FollowPath(u16 *pointBitsOut) {
         }
         PathPoint *nextPoint = (PathPoint *) data_0208b168[11] + (path->mFirstPointIndex + mUnk_b60);
         *pointBitsOut = nextPoint->mBits;
-        offsetToNext.mUnk_04 = (nextPoint->mX << 12) - mPos.x;
-        offsetToNext.mUnk_08 = (-nextPoint->mY << 12) - mPos.y;
+        offsetToNext.mX = (nextPoint->mX << 12) - mPos.x;
+        offsetToNext.mY = (-nextPoint->mY << 12) - mPos.y;
         s32 distance = offsetToNext.ComputeLength() & -0x1000;
         mUnk_b62 = distance >> 13;
-        s32 stepVertical = FX_Div(offsetToNext.mUnk_08, distance) << 1;
-        mUnk_974.mUnk_04 = FX_Div(offsetToNext.mUnk_04, distance) << 1;
-        mUnk_974.mUnk_08 = stepVertical;
+        s32 stepVertical = FX_Div(offsetToNext.mY, distance) << 1;
+        mUnk_974.mX = FX_Div(offsetToNext.mX, distance) << 1;
+        mUnk_974.mY = stepVertical;
     } else {
-        mPos.x += mUnk_974.mUnk_04;
-        mPos.y += mUnk_974.mUnk_08;
+        mPos.x += mUnk_974.mX;
+        mPos.y += mUnk_974.mY;
     }
     return 0;
 }
@@ -6646,9 +6646,9 @@ BOOL SlotPlayer::FollowPath(u16 *pointBitsOut) {
 void SlotPlayer::StartDeadPose() {
     StartAnm(PLAYER_ANIMATION_DEAD_POSE, 0, 0, 0x1000, 0);
     mMoveSpeed = 0;
-    mRotation.mUnk_04 = 0;
-    mRotation.mUnk_06 = 0;
-    mRotation.mUnk_08 = 0;
+    mRotation.mAngleX = 0;
+    mRotation.mAngleY = 0;
+    mRotation.mAngleZ = 0;
     mPos.y += 0x2000;
     mPos.z = 0x180000;
     mUnk_2c4.mDrawFlags |= 8;
@@ -7134,12 +7134,12 @@ void SlotPlayer::RefreshMoveAnimationResettingFrame(s32 b) {
 
 void SlotPlayer::AdvanceRotationAndRefreshFacing() {
     mPos.x = mUnk_b08;
-    mRotation.mUnk_06 = mRotation.mUnk_06 + mUnk_b84;
-    if (mRotation.mUnk_06 > -0x5800 && mRotation.mUnk_06 < -0x2800) {
+    mRotation.mAngleY = mRotation.mAngleY + mUnk_b84;
+    if (mRotation.mAngleY > -0x5800 && mRotation.mAngleY < -0x2800) {
         mFacing = 1;
         return;
     }
-    if (mRotation.mUnk_06 > 0x2800 && mRotation.mUnk_06 < 0x5800) {
+    if (mRotation.mAngleY > 0x2800 && mRotation.mAngleY < 0x5800) {
         mFacing = 0;
     }
 }
@@ -7239,7 +7239,7 @@ void SlotPlayer::func_ov010_02115c30() {
     if (func_ov010_02115c30_inline(this) != 0) {
         return;
     }
-    mRotation.mUnk_06 = ComputeFacingAngle(mFacing);
+    mRotation.mAngleY = ComputeFacingAngle(mFacing);
     EnterGroundStepBySpeed(0);
 }
 
@@ -7298,7 +7298,7 @@ BOOL SlotPlayer::AdvanceGroundMove(s32 *b) {
 }
 
 BOOL SlotPlayer::AdvanceSlopeRotation() {
-    UnkStruct_020391e8 rotatedOffset;
+    PlaneVector rotatedOffset;
     switch (mCurrentFuncStep) {
         case 0:
             mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -7319,8 +7319,8 @@ BOOL SlotPlayer::AdvanceSlopeRotation() {
             mMoveSpeed = 0;
             mVelocity.y = 0;
             rotatedOffset = func_0200b2ac(mUnk_b1c, mUnk_b20, mSlopeTiltAngle - mUnk_b50);
-            mPos.x = mUnk_b14 + rotatedOffset.mUnk_04;
-            mPos.y = mUnk_b18 + rotatedOffset.mUnk_08;
+            mPos.x = mUnk_b14 + rotatedOffset.mX;
+            mPos.y = mUnk_b18 + rotatedOffset.mY;
             if (mSlopeTiltAngle == 0) {
                 SetCurrentFunc(func_ov010_02128150_inline(), 0);
                 return 1;
@@ -7357,7 +7357,7 @@ void SlotPlayer::StartWallAnimationBySpeedSign() {
         switch (mPower) {
             case 3: {
                 s32 *p = &mUnk_2c4.mNodeMatrices[3].mRows[3].x;
-                UnkStruct_02039208 emitterPos;
+                Vector emitterPos;
                 emitterPos.x = mUnk_2c4.mNodeMatrices[3].mRows[3].x;
                 emitterPos.y = p[1];
                 emitterPos.z = p[2];
@@ -7410,7 +7410,7 @@ BOOL SlotPlayer::AdvanceWallWalk() {
             SetAnimationFrame(0);
             mUnk_b50 = 0;
             StartWallAnimationBySpeedSign();
-            mRotation.mUnk_06 = 0;
+            mRotation.mAngleY = 0;
             AdvanceTargetSpeedScaledByInput();
             s32 currentSpeed;
             s32 targetSpeed = mTargetSpeed;
@@ -7471,7 +7471,7 @@ void SlotPlayer::StartHangAnimationBySpeedSign() {
     if (moveSpeed != 0) {
         switch (mPower) {
             case 3: {
-                UnkStruct_02039208 emitterPos;
+                Vector emitterPos;
                 Vec3 *p1 = &mUnk_2c4.mNodeMatrices[1].mRows[3];
                 emitterPos.x = p1->x;
                 emitterPos.y = p1->y;
@@ -7537,7 +7537,7 @@ BOOL SlotPlayer::AdvanceHang(s32 b) {
             } else {
                 StartAnm(PLAYER_ANIMATION_HANG_START, 0, 0, 0x1000, 0);
             }
-            mRotation.mUnk_06 = -0x8000;
+            mRotation.mAngleY = -0x8000;
             mUnk_780 |= 8;
             SetTargetSpeedFunc(func_ov010_02128118_inline());
             break;
@@ -7546,7 +7546,7 @@ BOOL SlotPlayer::AdvanceHang(s32 b) {
             break;
         default:
             if ((mContactFlags & 1) == 0 && mUnk_9cc - 0x9406 <= 1) {
-                mRotation.mUnk_06 = ComputeFacingAngle(mFacing);
+                mRotation.mAngleY = ComputeFacingAngle(mFacing);
                 SetCurrentFunc(func_ov010_02128110_inline(), 0);
                 return 1;
             }
@@ -7567,7 +7567,7 @@ BOOL SlotPlayer::AdvanceHang(s32 b) {
                         if (isAnimationDone != 0) {
                             switch (mPower) {
                                 case 3: {
-                                    UnkStruct_02039208 startEmitterPos;
+                                    Vector startEmitterPos;
                                     Vec3 *p1 = &mUnk_2c4.mNodeMatrices[1].mRows[3];
                                     startEmitterPos.x = p1->x;
                                     startEmitterPos.y = p1->y;
@@ -7604,7 +7604,7 @@ BOOL SlotPlayer::AdvanceHang(s32 b) {
                         StartAnm(PLAYER_ANIMATION_HANG_UP, 0, 0, IsGiantInJump(this) != 0 ? 0x1000 : 0x3000, 0);
                         switch (mPower) {
                             case 3: {
-                                UnkStruct_02039208 climbEmitterPos;
+                                Vector climbEmitterPos;
                                 Vec3 *p1 = &mUnk_2c4.mNodeMatrices[1].mRows[3];
                                 climbEmitterPos.x = p1->x;
                                 climbEmitterPos.y = p1->y;
@@ -7659,20 +7659,20 @@ BOOL SlotPlayer::ApproachFacingAngle(s32 useFixedTable) {
     } else {
         targetAngle = ComputeFacingAngle(mFacing);
     }
-    currentAngle = mRotation.mUnk_06;
+    currentAngle = mRotation.mAngleY;
     if (currentAngle == targetAngle) {
         return 1;
     }
     if (currentAngle < targetAngle) {
-        mRotation.mUnk_06 = currentAngle + anglePerCall;
-        if (mRotation.mUnk_06 >= targetAngle) {
-            mRotation.mUnk_06 = targetAngle;
+        mRotation.mAngleY = currentAngle + anglePerCall;
+        if (mRotation.mAngleY >= targetAngle) {
+            mRotation.mAngleY = targetAngle;
             return 1;
         }
     } else if (currentAngle > targetAngle) {
-        mRotation.mUnk_06 = currentAngle - anglePerCall;
-        if (mRotation.mUnk_06 <= targetAngle) {
-            mRotation.mUnk_06 = targetAngle;
+        mRotation.mAngleY = currentAngle - anglePerCall;
+        if (mRotation.mAngleY <= targetAngle) {
+            mRotation.mAngleY = targetAngle;
             return 1;
         }
     }
@@ -7681,9 +7681,9 @@ BOOL SlotPlayer::ApproachFacingAngle(s32 useFixedTable) {
 
 void SlotPlayer::func_ov010_02114d9c() {
     if ((mUnk_b52 ^ 1) == mFacing) {
-        mRotation.mUnk_06 = ((s16 *) data_ov010_0212267c)[mUnk_b52];
+        mRotation.mAngleY = ((s16 *) data_ov010_0212267c)[mUnk_b52];
     } else {
-        mRotation.mUnk_06 = ((s16 *) data_ov010_0212267c)[mFacing];
+        mRotation.mAngleY = ((s16 *) data_ov010_0212267c)[mFacing];
     }
 }
 
@@ -7730,8 +7730,8 @@ BOOL SlotPlayer::AdvanceFacingReversal() {
             s16 facingAngle = ComputeFacingAngle(mFacing);
             if (mCurrentFuncStep == 1) {
                 ApproachFacingAngle(0);
-                if (mRotation.mUnk_06 == facingAngle) {
-                    mRotation.mUnk_06 = facingAngle;
+                if (mRotation.mAngleY == facingAngle) {
+                    mRotation.mAngleY = facingAngle;
                     funcArgument = 1;
                     SetCurrentFunc(func_ov010_021280f8_inline(), (s32) &funcArgument);
                     return 1;
@@ -7747,7 +7747,7 @@ BOOL SlotPlayer::AdvanceFacingReversal() {
                         if (mMoveSpeed != 0) {
                             mFacing = mMoveSpeed < 0 ? 1 : 0;
                         }
-                        mRotation.mUnk_06 = ComputeFacingAngle(mFacing);
+                        mRotation.mAngleY = ComputeFacingAngle(mFacing);
                         SetCurrentFunc(func_ov010_021280f0_inline(), (s32) &funcArgument);
                         return 1;
                     }
@@ -7956,11 +7956,11 @@ void SlotPlayer::func_ov010_021143b8() {
     b = mUnk_bc3;
     switch (b) {
         case 1:
-            mRotation.mUnk_06 = 0;
+            mRotation.mAngleY = 0;
             break;
 
         default:
-            mRotation.mUnk_06 = ComputeFacingAngle(mFacing);
+            mRotation.mAngleY = ComputeFacingAngle(mFacing);
             break;
     }
 }
@@ -7982,7 +7982,7 @@ void func_ov010_02114274(SlotPlayer *a, UnkStruct_020fc9f8 *b) {
     u8 v2;
     s8 v3;
     a->FlagTinyOutsideWater();
-    a->mRotation.mUnk_04 = 0;
+    a->mRotation.mAngleX = 0;
     BOOL v4 = data_0208b350[a->mOwnerSlot] != 0;
     if (v4 != 0) {
         a->mUnk_778 |= 2;
@@ -8030,7 +8030,7 @@ void func_ov010_02114150(SlotPlayer *a, UnkStruct_020fc9f8 *b) {
     u8 v2;
     s8 v3;
     a->FlagTinyOutsideWater();
-    a->mRotation.mUnk_04 = 0;
+    a->mRotation.mAngleX = 0;
     a->mUnk_b50 = 1;
     BOOL v4 = data_0208b350[a->mOwnerSlot] != 0;
     if (v4 != 0) {
@@ -8096,18 +8096,18 @@ void SlotPlayer::func_ov010_02113f14(s32 b) {
     s32 v1 = mMoveSpeed;
     if (v1 != 0 && mTargetSpeed != 0 && ((v1 ^ mTargetSpeed) & 0x80000000) != 0) {
         u8 v2 = (v1 < 0) & 0xff;
-        mRotation.mUnk_06 = ComputeFacingAngle(v2);
+        mRotation.mAngleY = ComputeFacingAngle(v2);
         SetCurrentFunc(func_ov010_02128098_inline(), 0);
         return;
     }
     if (mFacing != 0 && mFacing == 1) {
         if (v1 > 0) {
-            mRotation.mUnk_06 = ComputeFacingAngle(0);
+            mRotation.mAngleY = ComputeFacingAngle(0);
             SetCurrentFunc(func_ov010_02128090_inline(), 0);
             return;
         }
     } else if (v1 < 0) {
-        mRotation.mUnk_06 = ComputeFacingAngle(1);
+        mRotation.mAngleY = ComputeFacingAngle(1);
         SetCurrentFunc(func_ov010_02127c60_inline(), 0);
         return;
     }
@@ -8181,7 +8181,7 @@ BOOL SlotPlayer::TryLandFromFall() {
         if ((mContactFlags & 0x1000000) != 0) {
             switch (mPower) {
                 case 3: {
-                    UnkStruct_02039208 emitterPos;
+                    Vector emitterPos;
                     Vec3 *firstJointPosition = &mUnk_2c4.mNodeMatrices[3].mRows[3];
                     emitterPos.x = firstJointPosition->x;
                     emitterPos.y = firstJointPosition->y;
@@ -8229,7 +8229,7 @@ BOOL SlotPlayer::TryLandFromFall() {
                 break;
         }
         mUnk_77c &= ~0x40;
-        mRotation.mUnk_04 = 0;
+        mRotation.mAngleX = 0;
         if (IsTinyInFall(this) == 0 && func_ov010_02113814_inline2(mLinkedObject) == 0 && mUnk_b50 != 0 &&
             (mContactFlags & 0x1000) != 0) {
             mUnk_b52 = 1;
@@ -8341,7 +8341,7 @@ BOOL SlotPlayer::AdvanceFall(UnkStruct_020fc9f8 *b) {
             }
             break;
         case -1:
-            a->mRotation.mUnk_04 = 0;
+            a->mRotation.mAngleX = 0;
             a->mUnk_bc3 = 0;
             if (a->mUnk_b50 != 0) {
                 a->mJumpChainTimer = 8;
@@ -8387,7 +8387,7 @@ BOOL SlotPlayer::AdvanceFall(UnkStruct_020fc9f8 *b) {
 }
 
 BOOL SlotPlayer::AdvanceWallSlide() {
-    UnkStruct_02039208 offsetPosition;
+    Vector offsetPosition;
     switch (mCurrentFuncStep) {
         case 0:
             mCurrentFuncStep++;
@@ -8397,7 +8397,7 @@ BOOL SlotPlayer::AdvanceWallSlide() {
             mUnk_778 |= 4;
             mUnk_b50 = 20;
             mVerticalAcceleration = *mUnk_7cc;
-            mRotation.mUnk_06 = ComputeFacingAngle(mFacing);
+            mRotation.mAngleY = ComputeFacingAngle(mFacing);
             break;
         case -1:
             mUnk_778 &= ~4;
@@ -8442,12 +8442,11 @@ BOOL SlotPlayer::AdvanceWallJump() {
             mVerticalAcceleration = 0;
             mVelocity.y = 0;
             mFacing ^= 1;
-            mRotation.mUnk_06 = ComputeFacingAngle(mFacing);
+            mRotation.mAngleY = ComputeFacingAngle(mFacing);
             mTargetSpeed = 0;
             mMoveSpeed = 0;
             {
-                UnkStruct_02039208 offsetPosition(mPos.x - mUnk_800 * data_ov011_0212e230[mFacing], mPos.y,
-                                                  mPos.z + 0x40000);
+                Vector offsetPosition(mPos.x - mUnk_800 * data_ov011_0212e230[mFacing], mPos.y, mPos.z + 0x40000);
                 CreateTripleEmittersByFacing(&offsetPosition, mFacing);
             }
             mUnk_7b7 = 0;
@@ -8540,7 +8539,7 @@ BOOL SlotPlayer::AdvanceSpinJump(UnkStruct_020fc988 *b) {
                             return TRUE;
                         }
                         a->mCurrentFuncStep = 3;
-                        a->mRotation.mUnk_06 = a->ComputeFacingAngle(a->mFacing);
+                        a->mRotation.mAngleY = a->ComputeFacingAngle(a->mFacing);
                         a->StartAnm(PLAYER_ANIMATION_SPIN_JUMP_END, 0, 0, 0x800, 0);
                         a->mUnk_77c &= ~0x2000;
                         data_ov000_020caccc[a->mOwnerSlot] = 0;
@@ -8564,7 +8563,7 @@ BOOL SlotPlayer::AdvanceSpinJump(UnkStruct_020fc988 *b) {
                                 a->mUnk_b50 = a->mUnk_b8e;
                             }
                         }
-                        a->mRotation.mUnk_06 += a->mUnk_b50;
+                        a->mRotation.mAngleY += a->mUnk_b50;
                         if (!func_ov010_02112a20_inline(a->mAnimationIndex, 0x2f)) {
                             a->StartAnm(PLAYER_ANIMATION_SPIN_JUMP, 0, 0, 0x800, 0);
                         }
@@ -8590,7 +8589,7 @@ BOOL SlotPlayer::AdvanceSpinJump(UnkStruct_020fc988 *b) {
                             return TRUE;
                         }
                         a->mCurrentFuncStep = 3;
-                        a->mRotation.mUnk_06 = a->ComputeFacingAngle(a->mFacing);
+                        a->mRotation.mAngleY = a->ComputeFacingAngle(a->mFacing);
                         a->StartAnm(PLAYER_ANIMATION_SPIN_JUMP_END, 0, 0, 0x800, 0);
                         a->mUnk_77c &= ~0x2000;
                         data_ov000_020caccc[a->mOwnerSlot] = 0;
@@ -8619,7 +8618,7 @@ BOOL SlotPlayer::AdvanceSpinJump(UnkStruct_020fc988 *b) {
                                 a->mUnk_b50 = 0x6000;
                             }
                         }
-                        a->mRotation.mUnk_06 += a->mUnk_b50;
+                        a->mRotation.mAngleY += a->mUnk_b50;
                         if (!func_ov010_02112a20_inline(a->mAnimationIndex, 0x50)) {
                             a->StartAnm(PLAYER_ANIMATION_SPIN_JUMP_TWO, 0, 0, 0x800, 0);
                         }
@@ -8761,7 +8760,7 @@ BOOL SlotPlayer::AdvanceGroundPound(s32 b) {
             mDownKeyFrames = 0;
             mDownPressInFallLatch = 0;
             mJumpStage = 0;
-            mRotation.mUnk_06 = ComputeFacingAngle(mFacing);
+            mRotation.mAngleY = ComputeFacingAngle(mFacing);
             mMoveSpeed = 0;
             mTargetSpeed = 0;
             mVerticalAcceleration = 0;
@@ -9017,7 +9016,7 @@ BOOL SlotPlayer::AdvanceSquat(s32 b) {
             } else {
                 StartAnm(PLAYER_ANIMATION_SQUAT_START, 0, 0, 0x1000, 0);
             }
-            mRotation.mUnk_06 = ComputeFacingAngle(mFacing);
+            mRotation.mAngleY = ComputeFacingAngle(mFacing);
             StartSoundStacked(0x159, &mPos);
             mUnk_b76 = 0;
             mUnk_780 |= 4;
@@ -9154,7 +9153,7 @@ void SlotPlayer::RefreshBlueShellSlideTargetSpeed() {
 }
 
 void SlotPlayer::FinishBlueShellSlide() {
-    mRotation.mUnk_06 = ComputeFacingAngle(mFacing);
+    mRotation.mAngleY = ComputeFacingAngle(mFacing);
     if ((mContactFlags & 1) != 0) {
         SetCurrentFunc(func_ov010_02128318_inline(), 0);
         return;
@@ -9218,7 +9217,7 @@ BOOL SlotPlayer::AdvanceBlueShellSlide() {
             }
             mUnk_ae4 = 0xf00;
             if (v2 > 0x400) {
-                mRotation.mUnk_06 += mMoveSpeed >> 1;
+                mRotation.mAngleY += mMoveSpeed >> 1;
             }
             if (mMoveSpeed < 0) {
                 mFacing = 1;
@@ -9227,7 +9226,7 @@ BOOL SlotPlayer::AdvanceBlueShellSlide() {
             }
             if ((mContactFlags & 1) != 0) {
                 if ((mContactFlags & 0x1000000) != 0) {
-                    mRotation.mUnk_06 = ComputeFacingAngle(mFacing);
+                    mRotation.mAngleY = ComputeFacingAngle(mFacing);
                     SetCurrentFunc(func_ov010_02127b18_inline(), 0);
                     return TRUE;
                 }
@@ -9409,7 +9408,7 @@ BOOL SlotPlayer::AdvanceAddProjectile() {
         case 0:
             mCurrentFuncStep++;
             StartAnm(PLAYER_ANIMATION_FIRE_AT, 0, 0, 0x1000, 0);
-            mRotation.mUnk_06 = ComputeFacingAngle(mFacing);
+            mRotation.mAngleY = ComputeFacingAngle(mFacing);
             mUnk_b50 = mFacing;
             mUnk_780 |= 0x80;
             TryJumpFromGround();
@@ -9426,7 +9425,7 @@ BOOL SlotPlayer::AdvanceAddProjectile() {
             }
             if (DoesAnimationReachFrame(4) != 0) {
                 Vec3 *matrixRowPtr = &mUnk_2c4.mNodeMatrices[1].mRows[3];
-                UnkStruct_02039208 projectilePosition = *(UnkStruct_02039208 *) ((u8 *) matrixRowPtr - 4);
+                Vector projectilePosition = *(Vector *) ((u8 *) matrixRowPtr - 4);
                 projectilePosition.y -= 0x4000;
                 if (func_ov010_02110dc0_inline3() != 0) {
                     projectilePosition.x &= data_02085aa4;
@@ -9593,7 +9592,7 @@ BOOL SlotPlayer::func_ov010_021106d8(Unk02020608D *b) {
             mUnk_77c |= 2;
             mUnk_780 |= 0x400;
             mVerticalAcceleration = *mUnk_7cc;
-            mRotation.mUnk_06 = ComputeFacingAngle(mFacing);
+            mRotation.mAngleY = ComputeFacingAngle(mFacing);
             BOOL v1;
             if ((mContactFlags & 1) != 0 && mVelocity.y <= 0) {
                 v1 = 1;
@@ -9711,7 +9710,7 @@ BOOL SlotPlayer::func_ov010_021103b8(Unk02020608B *b) {
             mUnk_77c |= 0x4000000;
             mUnk_780 |= 0x400;
             mVerticalAcceleration = *mUnk_7cc;
-            mRotation.mUnk_06 = ComputeFacingAngle(mFacing);
+            mRotation.mAngleY = ComputeFacingAngle(mFacing);
             s32 v1;
             if (b != 0) {
                 mMoveSpeed = b->mUnk_00->mId;
@@ -9832,7 +9831,7 @@ BOOL SlotPlayer::func_ov010_02110264() {
                 }
                 mMoveSpeed = v3;
             } else {
-                mRotation.mUnk_06 = mUnk_6d0.mUnk_1c;
+                mRotation.mAngleY = mUnk_6d0.mUnk_1c;
             }
             break;
     }
@@ -9859,7 +9858,7 @@ BOOL SlotPlayer::func_ov010_02110194() {
             break;
         default:
             if ((s8) mUnk_6d0.mUnk_21 != 0) {
-                mRotation.mUnk_06 = mUnk_6d0.mUnk_1c;
+                mRotation.mAngleY = mUnk_6d0.mUnk_1c;
             } else {
                 SetCurrentFunc(mPrevFunc, 0);
             }
@@ -9877,7 +9876,7 @@ BOOL SlotPlayer::AdvanceEShockThenDamage() {
             mMoveSpeed = 0;
             mTargetSpeed = 0;
             mVelocity.y = 0;
-            mRotation.mUnk_06 = 0;
+            mRotation.mAngleY = 0;
             StartAnm(PLAYER_ANIMATION_E_SHOCK, 0, 0, 0x800, 0);
             switch (mPower) {
                 case 0:
@@ -9952,7 +9951,7 @@ BOOL SlotPlayer::AdvanceEShockThenTiny() {
             mMoveSpeed = 0;
             mTargetSpeed = 0;
             mVelocity.y = 0;
-            mRotation.mUnk_06 = 0;
+            mRotation.mAngleY = 0;
             StartAnm(PLAYER_ANIMATION_E_SHOCK, 0, 0, 0x800, 0);
             mUnk_7a9 = 4;
             mUnk_77c |= 2;
@@ -9971,7 +9970,7 @@ BOOL SlotPlayer::AdvanceEShockThenTiny() {
             mVerticalTarget = 0;
             CreateCenterEmitters();
             if ((mUnk_77c & 0x8000000) == 0) {
-                mRotation.mUnk_06 = ComputeFacingAngle(mFacing);
+                mRotation.mAngleY = ComputeFacingAngle(mFacing);
                 s32 v1 = 1;
                 SetCurrentFunc(func_ov010_02127ee0_inline(), (s32) &v1);
                 mInvulnerableTimer = 0x7f;
@@ -9992,7 +9991,7 @@ BOOL SlotPlayer::AdvanceEShockUntilFlagClear() {
             mMoveSpeed = 0;
             mTargetSpeed = 0;
             mVelocity.y = 0;
-            mRotation.mUnk_06 = 0;
+            mRotation.mAngleY = 0;
             StartAnm(PLAYER_ANIMATION_E_SHOCK, 0, 0, 0x800, 0);
             StartSoundStacked(data_ov010_021226c8[mTableSetIndex], &mPos);
             mUnk_77c |= 2;
@@ -10009,7 +10008,7 @@ BOOL SlotPlayer::AdvanceEShockUntilFlagClear() {
             mVerticalAcceleration = 0;
             mVerticalTarget = 0;
             if ((mUnk_780 & 0x200) == 0) {
-                mRotation.mUnk_06 = ComputeFacingAngle(mFacing);
+                mRotation.mAngleY = ComputeFacingAngle(mFacing);
                 s32 v1 = 1;
                 SetCurrentFunc(func_ov010_02127ed8_inline(), (s32) &v1);
                 return 1;
@@ -10167,11 +10166,11 @@ BOOL SlotPlayer::func_ov010_0210f77c() {
 void func_ov010_0210f688(SlotPlayer *a, s32 b, s32 c, s32 d) {
     if (((ReactiveObject *) a)->IsLeftKeyDown() != 0 && a->mFacing != 1 && a->mMoveSpeed > 0) {
         a->mFacing = 1;
-        a->mRotation.mUnk_06 = a->ComputeFacingAngle(0);
+        a->mRotation.mAngleY = a->ComputeFacingAngle(0);
         a->SetCurrentFunc(func_ov010_02127eb0_inline(), 0);
     } else if (((ReactiveObject *) a)->IsRightKeyDown() != 0 && a->mFacing != 0 && a->mMoveSpeed < 0) {
         a->mFacing = 0;
-        a->mRotation.mUnk_06 = a->ComputeFacingAngle(1);
+        a->mRotation.mAngleY = a->ComputeFacingAngle(1);
         a->SetCurrentFunc(func_ov010_02127ea8_inline(), 0);
     } else {
         a->SetCurrentFunc(func_ov010_02127ea0_inline(), (s32) &b);
@@ -10334,7 +10333,7 @@ BOOL SlotPlayer::AdvanceSlip() {
                 }
                 Vec3 *p = &mUnk_2c4.mNodeMatrices[2].mRows[3];
                 (Vec3 &) mUnk_734 = *p;
-                const Unk0200ace4 *v9;
+                const BoundsRect *v9;
                 switch (mPower) {
                     case 0:
                         v9 = &data_ov010_021228c4;
@@ -10534,7 +10533,7 @@ BOOL SlotPlayer::AdvanceCarryThrow() {
                 mUnk_b50 = 5;
             }
             mUnk_b52 = mFacing;
-            mRotation.mUnk_06 = ComputeFacingAngle(mFacing);
+            mRotation.mAngleY = ComputeFacingAngle(mFacing);
             u32 soundIndex = ((AdvanceRandomAndSetCaller() & 0x7fff) * 2) >> 15;
             StartSoundStacked(data_ov010_0212279c[mTableSetIndex][soundIndex], &mPos);
             mUnk_780 |= 0x80;
@@ -10596,13 +10595,13 @@ void SlotPlayer::PlaceAtSlotObject() {
         return;
     }
     SlotPlayer *otherObject = GetObjectBySlot(otherSlot);
-    UnkStruct_02039208 *otherPositionPtr = &otherObject->mPos;
-    UnkStruct_02039208 otherPosition;
+    Vector *otherPositionPtr = &otherObject->mPos;
+    Vector otherPosition;
     otherPosition.x = otherPositionPtr->x;
     otherPosition.y = otherPositionPtr->y;
     otherPosition.z = otherPositionPtr->z;
     data_0208b6e8 = otherObject->mUnk_68c;
-    UnkStruct_02039208 *offsetPtr = &otherObject->mUnk_744;
+    Vector *offsetPtr = &otherObject->mUnk_744;
     ConcatTranslationMatrix(&data_0208b6e8, offsetPtr->x, offsetPtr->y, offsetPtr->z);
     s32 placedDepth = otherPosition.z + data_0208b6e8.mRows[3].z;
     s32 placedVertical = otherPosition.y + data_0208b6e8.mRows[3].y;
@@ -10610,10 +10609,10 @@ void SlotPlayer::PlaceAtSlotObject() {
     mPos.x = placedHorizontal;
     mPos.y = placedVertical;
     mPos.z = placedDepth;
-    UnkStruct_020391f8 *v5 = &otherObject->mRotation;
-    mRotation.mUnk_04 = v5->mUnk_04;
-    mRotation.mUnk_06 = v5->mUnk_06;
-    mRotation.mUnk_08 = v5->mUnk_08;
+    Rotation *v5 = &otherObject->mRotation;
+    mRotation.mAngleX = v5->mAngleX;
+    mRotation.mAngleY = v5->mAngleY;
+    mRotation.mAngleZ = v5->mAngleZ;
     mFacing = otherObject->mFacing;
 }
 
@@ -10635,7 +10634,7 @@ void SlotPlayer::StartPaddleStroke(s32 b) {
     if (data_ov000_020cace0[mOwnerSlot] != 1) {
         return;
     }
-    UnkStruct_02039208 emitterPos;
+    Vector emitterPos;
     Vec3 *jointPosition = &mUnk_2c4.mNodeMatrices[4].mRows[3];
     s32 horizontalPosition = jointPosition->x;
     emitterPos.x = horizontalPosition;
@@ -10673,7 +10672,7 @@ BOOL SlotPlayer::func_ov010_0210e518() {
 }
 
 void SlotPlayer::CreateSurfaceEmitters() {
-    UnkStruct_02039208 v1(mUnk_2c4.mNodeMatrices[4].mRows[3].x, mSurfacePosY, mPos.z);
+    Vector v1(mUnk_2c4.mNodeMatrices[4].mRows[3].x, mSurfacePosY, mPos.z);
     if (mPower == 3) {
         if (mMoveSpeed < 0) {
             mUnk_a98 = func_02022890(mUnk_a98, 0x5e, v1, 0, 0, 0, 0);
@@ -10937,7 +10936,7 @@ BOOL SlotPlayer::func_ov010_0210dd18() {
     return 0;
 }
 
-BOOL SlotPlayer::StartRotationAroundPoint(UnkStruct_02039208 *b) {
+BOOL SlotPlayer::StartRotationAroundPoint(Vector *b) {
     Unk02020608Fn1 v1 = func_ov010_02127e00_inline();
     if (!func_ov010_0210dc3c_inline2(&mUnk_980, &v1)) {
         SetCurrentFunc(func_ov010_02128310_inline(), 0);
@@ -10946,7 +10945,7 @@ BOOL SlotPlayer::StartRotationAroundPoint(UnkStruct_02039208 *b) {
     mRotationCenter.x = b->x;
     mRotationCenter.y = b->y;
     mRotationCenter.z = b->z;
-    mRotationAngle = (u16) mRotation.mUnk_06;
+    mRotationAngle = (u16) mRotation.mAngleY;
     mCenterOffsetX = mPos.x - mRotationCenter.x;
     mCenterOffsetZ = mPos.z - mRotationCenter.z;
     return 1;
@@ -10959,7 +10958,7 @@ static inline s32 func_ov010_0210db78_inline1(s32 a, s32 b) {
 void SlotPlayer::PlaceRotatedAroundCenter(s32 angleOffset, s32 c, s32 d) {
     s32 firstFactor = data_02080304[((u16) angleOffset >> 4) * 2];
     s32 secondFactor = data_02080304[((u16) angleOffset >> 4) * 2 + 1];
-    mRotation.mUnk_06 = mRotationAngle + angleOffset;
+    mRotation.mAngleY = mRotationAngle + angleOffset;
     s32 rotatedHorizontal = func_ov010_0210db78_inline1(secondFactor, mCenterOffsetX) +
                             func_ov010_0210db78_inline1(firstFactor, mCenterOffsetZ);
     s32 rotatedDepth = func_ov010_0210db78_inline1(secondFactor, mCenterOffsetZ) -
@@ -10970,8 +10969,8 @@ void SlotPlayer::PlaceRotatedAroundCenter(s32 angleOffset, s32 c, s32 d) {
     mModelVerticalOffset = d;
 }
 
-void SlotPlayer::PlaceAtPositionWithAngle(s32 angleOffset, s32 c, UnkStruct_02039208 *newPosition) {
-    mRotation.mUnk_06 = mRotationAngle + angleOffset;
+void SlotPlayer::PlaceAtPositionWithAngle(s32 angleOffset, s32 c, Vector *newPosition) {
+    mRotation.mAngleY = mRotationAngle + angleOffset;
     mPos.x = newPosition->x;
     mPos.y = newPosition->y;
     mPos.z = newPosition->z;
@@ -10981,7 +10980,7 @@ void SlotPlayer::PlaceAtPositionWithAngle(s32 angleOffset, s32 c, UnkStruct_0203
 void SlotPlayer::func_ov010_0210dab4(s32 b) {
     s32 v1 = 0;
     mRotationAngle = (u16) (mRotationAngle + b);
-    mRotation.mUnk_06 = mRotationAngle;
+    mRotation.mAngleY = mRotationAngle;
     mUnk_ae4 = 0x1000;
     mModelVerticalOffset = 0;
     if (func_ov010_0210dab4_inline(mRotationAngle, 0x8000)) {
@@ -11033,7 +11032,7 @@ BOOL SlotPlayer::func_ov010_0210d554(s32 b) {
             mVelocity.x = 0;
             mVelocity.y = 0;
             mVelocity.z = 0;
-            mRotation.mUnk_06 = mRotationAngle;
+            mRotation.mAngleY = mRotationAngle;
             mPos.z = 0;
             if (mUnk_1d0.mUnk_ab == 1) {
                 mUnk_b50 = 1;
@@ -11063,7 +11062,7 @@ BOOL SlotPlayer::func_ov010_0210d554(s32 b) {
         default:
             RefreshNotTinyFlag();
             if (func_ov010_0210d554_inline(this) != 0 || ((mContactFlags & 1) != 0 && IsUpKeyDown() == 0)) {
-                mRotation.mUnk_06 = ComputeFacingAngle(mFacing);
+                mRotation.mAngleY = ComputeFacingAngle(mFacing);
                 s32 v3 = 0;
                 SetCurrentFunc(func_ov010_021282e8_inline(), (s32) &v3);
                 return 1;
@@ -11219,7 +11218,7 @@ BOOL SlotPlayer::func_ov010_0210d044() {
                 mUnk_b50 = 1;
             }
             if (DoesAnimationReachFrame(3) != 0) {
-                UnkStruct_02039208 v4;
+                Vector v4;
                 Vec3 *v5 = &mUnk_2c4.mNodeMatrices[0].mRows[3];
                 s32 v6 = v5->x;
                 v4.x = v6;
@@ -11277,7 +11276,7 @@ BOOL SlotPlayer::AdvancePush() {
         case 0:
             mCurrentFuncStep++;
             StartAnm(PLAYER_ANIMATION_PUSH, 1, 0, 0x800, 0);
-            mRotation.mUnk_06 = ComputeFacingAngle(mFacing);
+            mRotation.mAngleY = ComputeFacingAngle(mFacing);
             mUnk_7a9 = 1;
             break;
 
@@ -11433,15 +11432,15 @@ BOOL SlotPlayer::AdvanceShootFlight(Unk0210c640A *b) {
             mVerticalAcceleration = 0;
             mUnk_b52 = 4;
             mUnk_b54 = 8;
-            if (mRotation.mUnk_06 < 0) {
+            if (mRotation.mAngleY < 0) {
                 mFacing = 1;
             } else {
                 mFacing = 0;
             }
             if (mUnk_b58 != 0) {
-                mRotation.mUnk_06 = 0;
+                mRotation.mAngleY = 0;
             } else {
-                mRotation.mUnk_06 = ComputeFacingAngle(mFacing);
+                mRotation.mAngleY = ComputeFacingAngle(mFacing);
             }
             SetTargetSpeedFunc(0);
             break;
@@ -11454,14 +11453,14 @@ BOOL SlotPlayer::AdvanceShootFlight(Unk0210c640A *b) {
             if (gZoomFactorCounts[mOwnerSlot][3] != 0) {
                 gZoomFactorCounts[mOwnerSlot][3]--;
             }
-            mRotation.mUnk_04 = 0;
+            mRotation.mAngleX = 0;
             break;
         default: {
             s32 funcArgument;
             if (mVelocity.y <= 0) {
                 mUnk_77c &= ~0x2000000;
             } else {
-                UnkStruct_02039208 emitterPos = mPos;
+                Vector emitterPos = mPos;
                 mUnk_a04[8] = func_02022890(mUnk_a04[8], 0x9a, emitterPos, 0, 0, 0, 0);
             }
             if ((u16) (mCollider.mUnk_a0 & 1) != 0 &&
@@ -11519,14 +11518,14 @@ BOOL SlotPlayer::AdvanceShootFlight(Unk0210c640A *b) {
             }
             if ((mContactFlags & 1) != 0) {
                 mTargetSpeed = 0;
-                mRotation.mUnk_04 = 0;
+                mRotation.mAngleX = 0;
                 data_ov000_020caccc[mOwnerSlot] = 0;
             } else {
                 s32 absoluteSpeedForPitch = mMoveSpeed;
                 if (absoluteSpeedForPitch < 0) {
                     absoluteSpeedForPitch = -absoluteSpeedForPitch;
                 }
-                mRotation.mUnk_04 = func_02043b6c(mVelocity.y, absoluteSpeedForPitch);
+                mRotation.mAngleX = func_02043b6c(mVelocity.y, absoluteSpeedForPitch);
                 if (mUnk_b52 == 0 && (mContactFlags & 4) != 0) {
                     SetCurrentFunc(func_ov010_02127d88_inline(), 0);
                     return 1;
@@ -11881,17 +11880,17 @@ BOOL SlotPlayer::AdvanceTreeOrRopeClimbDownStep() {
 
 BOOL SlotPlayer::AdvanceRotationToFacingLimit() {
     if (mFacing == 1) {
-        mRotation.mUnk_06 += 0x800;
+        mRotation.mAngleY += 0x800;
         s16 upperRotationLimit = data_ov011_0212e214[0];
-        if (mRotation.mUnk_06 >= upperRotationLimit) {
-            mRotation.mUnk_06 = upperRotationLimit;
+        if (mRotation.mAngleY >= upperRotationLimit) {
+            mRotation.mAngleY = upperRotationLimit;
             return 1;
         }
     } else {
-        mRotation.mUnk_06 -= 0x800;
+        mRotation.mAngleY -= 0x800;
         s16 lowerRotationLimit = data_ov011_0212e214[1];
-        if (mRotation.mUnk_06 <= lowerRotationLimit) {
-            mRotation.mUnk_06 = lowerRotationLimit;
+        if (mRotation.mAngleY <= lowerRotationLimit) {
+            mRotation.mAngleY = lowerRotationLimit;
             return 1;
         }
     }
@@ -11907,10 +11906,10 @@ BOOL SlotPlayer::AdvanceTreeOrRopeClimb(s32 b) {
         mUnk_b52 = holderRecord->mUnk_23;
         mUnk_b54 = holderRecord->mUnk_25;
         if (mFacing == 1) {
-            mRotation.mUnk_04 = -mUnk_8c4.GetLineAngle();
+            mRotation.mAngleX = -mUnk_8c4.GetLineAngle();
             mUnk_b56 = -holderRecord->mUnk_1e;
         } else {
-            mRotation.mUnk_04 = mUnk_8c4.GetLineAngle();
+            mRotation.mAngleX = mUnk_8c4.GetLineAngle();
             mUnk_b56 = holderRecord->mUnk_1e;
         }
     }
@@ -11933,7 +11932,7 @@ BOOL SlotPlayer::AdvanceTreeOrRopeClimb(s32 b) {
             if (mUnk_b54 != 1) {
                 mFacing ^= 1;
             } else {
-                mRotation.mUnk_06 = data_ov011_0212e214[mFacing];
+                mRotation.mAngleY = data_ov011_0212e214[mFacing];
                 mUnk_77c |= 0x400;
             }
             mUnk_7b2 = 5;
@@ -11949,7 +11948,7 @@ BOOL SlotPlayer::AdvanceTreeOrRopeClimb(s32 b) {
             if (mUnk_b54 != 1) {
                 mFacing ^= 1;
             }
-            mRotation.mUnk_04 = 0;
+            mRotation.mAngleX = 0;
             break;
         default:
             if ((mUnk_b48 & 2) != 0) {
@@ -11967,8 +11966,7 @@ BOOL SlotPlayer::AdvanceTreeOrRopeClimb(s32 b) {
                 UnkStruct_020fc9f8 fallArgument;
                 fallArgument.mUnk_04 = 0;
                 if (mUnk_b54 == 1) {
-                    s32 leapSpeed =
-                        (s32) (((s64) (*(UnkStruct_02039208 *) (s32) &mMoveDelta).x * 0x1800 + 0x800) >> 12);
+                    s32 leapSpeed = (s32) (((s64) (*(Vector *) (s32) &mMoveDelta).x * 0x1800 + 0x800) >> 12);
                     if (((ReactiveObject *) this)->IsLeftKeyDown() != 0) {
                         leapSpeed -= 0x1800;
                     } else if (((ReactiveObject *) this)->IsRightKeyDown() != 0) {
@@ -12005,7 +12003,7 @@ BOOL SlotPlayer::AdvanceTreeOrRopeClimb(s32 b) {
                         mMoveSpeed = mPowerRecord->mUnk_04 * data_ov011_0212e230[mFacing];
                     }
                     mFacing ^= 1;
-                    mRotation.mUnk_06 = data_ov011_0212e214[mFacing];
+                    mRotation.mAngleY = data_ov011_0212e214[mFacing];
                 }
                 fallArgument.mUnk_08 = 1;
                 fallArgument.mUnk_09 = 1;
@@ -12119,19 +12117,19 @@ void SlotPlayer::AdvanceTreeClimbDownStep() {
 
 BOOL SlotPlayer::AdvanceFacingAngleToOpposite() {
     u8 facingIndex = mFacing;
-    s16 previousAngle = mRotation.mUnk_06;
+    s16 previousAngle = mRotation.mAngleY;
     if (facingIndex == 1) {
         s16 v3 = ComputeFacingAngle(0);
-        mRotation.mUnk_06 = mRotation.mUnk_06 - 0x2000;
-        if (previousAngle >= v3 && mRotation.mUnk_06 <= v3) {
-            mRotation.mUnk_06 = v3;
+        mRotation.mAngleY = mRotation.mAngleY - 0x2000;
+        if (previousAngle >= v3 && mRotation.mAngleY <= v3) {
+            mRotation.mAngleY = v3;
             return 1;
         }
     } else {
         s16 v3 = ComputeFacingAngle(1);
-        mRotation.mUnk_06 = mRotation.mUnk_06 + 0x2000;
-        if (previousAngle <= v3 && mRotation.mUnk_06 >= v3) {
-            mRotation.mUnk_06 = v3;
+        mRotation.mAngleY = mRotation.mAngleY + 0x2000;
+        if (previousAngle <= v3 && mRotation.mAngleY >= v3) {
+            mRotation.mAngleY = v3;
             return 1;
         }
     }
@@ -12141,7 +12139,7 @@ BOOL SlotPlayer::AdvanceFacingAngleToOpposite() {
 BOOL SlotPlayer::AdvanceTreeClimb() {
     switch (mCurrentFuncStep) {
         case 0:
-            mRotation.mUnk_06 = ComputeFacingAngle(mFacing);
+            mRotation.mAngleY = ComputeFacingAngle(mFacing);
             mFacing = mFacing ^ 1;
             mUnk_b14 = (mPos.x & 0xffff0000) + 0x8000;
             mVelocity.x = 0;
@@ -12163,18 +12161,18 @@ BOOL SlotPlayer::AdvanceTreeClimb() {
         default: {
             u32 v2 = mContactFlags;
             if ((v2 & 1) != 0) {
-                mRotation.mUnk_06 = ComputeFacingAngle(mFacing);
+                mRotation.mAngleY = ComputeFacingAngle(mFacing);
                 SetCurrentFunc(func_ov010_02127d58_inline(), 0);
                 return 1;
             }
             if ((v2 & 0x10000000) == 0) {
-                mRotation.mUnk_06 = ComputeFacingAngle(mFacing);
+                mRotation.mAngleY = ComputeFacingAngle(mFacing);
                 SetCurrentFunc(func_ov010_02127d50_inline(), 0);
                 return 1;
             }
             if (IsJumpKeyPressed() != 0) {
                 UnkStruct_020fc9f8 v3;
-                mRotation.mUnk_06 = ComputeFacingAngle(mFacing);
+                mRotation.mAngleY = ComputeFacingAngle(mFacing);
                 v3.mUnk_04 = 0;
                 v3.mUnk_0a = 0;
                 v3.mUnk_08 = 1;
@@ -12223,14 +12221,14 @@ BOOL SlotPlayer::AdvanceTreeClimb() {
     return 1;
 }
 
-void UnkStruct_02039208::CreateEmittersAtThis() {
+void Vector::CreateEmittersAtThis() {
     CreateEmitterAt(0x5c, this);
     CreateEmitterAt(0x5d, this);
 }
 
 s32 SlotPlayer::ComputeContactSide(SlotPlayer *other) {
-    UnkStruct_02039208 *thisPos = &mPos;
-    UnkStruct_02039208 *otherPos = &other->mPos;
+    Vector *thisPos = &mPos;
+    Vector *otherPos = &other->mPos;
     s32 otherVerticalPosition = otherPos->y;
     s32 thisVerticalPosition = thisPos->y;
     if (thisVerticalPosition != otherVerticalPosition && data_ov010_0212af60 < data_ov010_0212af68) {
@@ -12265,7 +12263,7 @@ void SlotPlayer::StartJumpAfterContact(s32 *speedPtr) {
 }
 
 void SlotPlayer::ShoveWithSpeedX(s32 *speedPtr, s32 shoveArgument, s32 createEmitters) {
-    UnkStruct_020391e8 record(*speedPtr, ScaleForTinyPower(0x3000));
+    PlaneVector record(*speedPtr, ScaleForTinyPower(0x3000));
     TryKnockBackHeavy(&record, shoveArgument);
     if (createEmitters != 0) {
         gContactPosition.CreateEmittersAtThis();
@@ -12648,7 +12646,7 @@ static inline BOOL func_ov010_0210a20c_inline(SlotPlayer *a) {
 }
 
 BOOL SlotPlayer::ResolveContactByPower(SlotPlayer *other, s32 *colliderEntryPtr) {
-    UnkStruct_020391e8 v1;
+    PlaneVector v1;
     if (func_ov010_0210a20c_inline(this) && func_ov010_0210a20c_inline(other)) {
         ShoveBothOpposite(other, colliderEntryPtr);
         return 1;
@@ -12675,7 +12673,7 @@ static inline BOOL func_ov010_02109614_inline3(SlotPlayer *a) {
     return data_0208b350[a->mOwnerSlot] != 0;
 }
 
-void UnkStruct_020a4820::ResolveSlotObjectContact(UnkStruct_020a4820 *self, UnkStruct_020a4820 *otherCollider) {
+void Collider::ResolveSlotObjectContact(Collider *self, Collider *otherCollider) {
     SlotPlayer *firstObject = (SlotPlayer *) self->mOwner;
     SlotPlayer *secondObject = (SlotPlayer *) otherCollider->mOwner;
     if (!func_ov010_02109614_inline1(secondObject->mGroup, 1)) {
@@ -12687,26 +12685,26 @@ void UnkStruct_020a4820::ResolveSlotObjectContact(UnkStruct_020a4820 *self, UnkS
     if (!func_ov010_02109614_inline1(secondObject->mGroup, 1)) {
         return;
     }
-    if (otherCollider->mUnk_14.mUnk_10 != 0) {
+    if (otherCollider->mUnk_14.mCategory != 0) {
         return;
     }
     s32 e = self->mUnk_3c[0];
     s32 i = otherCollider->mUnk_3c[0];
     s32 j = self->mUnk_64[0];
     s32 k = otherCollider->mUnk_64[0];
-    UnkStruct_02039208 *x;
+    Vector *x;
     s32 r;
     s32 s;
     s32 a;
-    UnkStruct_02039208 *y;
-    UnkStruct_020391e8 g;
-    UnkStruct_020391e8 *w = &self->mUnk_30;
-    UnkStruct_020391e8 h(*w);
-    UnkStruct_02039208 *l = &firstObject->mPos;
-    UnkStruct_02039208 *m = &secondObject->mPos;
+    Vector *y;
+    PlaneVector g;
+    PlaneVector *w = &self->mUnk_30;
+    PlaneVector h(*w);
+    Vector *l = &firstObject->mPos;
+    Vector *m = &secondObject->mPos;
     s32 z = firstObject->mPos.z;
-    gContactPosition.x = h.mUnk_04;
-    gContactPosition.y = h.mUnk_08;
+    gContactPosition.x = h.mX;
+    gContactPosition.y = h.mY;
     gContactPosition.z = z;
     if ((firstObject->mUnk_780 & 1) != 0 || (secondObject->mUnk_780 & 1) != 0) {
         return;
@@ -12724,9 +12722,9 @@ void UnkStruct_020a4820::ResolveSlotObjectContact(UnkStruct_020a4820 *self, UnkS
     }
     data_ov010_0212af60 = j < 0 ? -j : j;
     if (j > k) {
-        data_ov010_0212af68 = MUL_FIXED12_ROUNDED(firstObject->mPowerRecord->mUnk_00, 0x4000);
+        data_ov010_0212af68 = MUL_FIXED12_ROUNDED(firstObject->mPowerRecord->mScale, 0x4000);
     } else {
-        data_ov010_0212af68 = MUL_FIXED12_ROUNDED(secondObject->mPowerRecord->mUnk_00, 0x4000);
+        data_ov010_0212af68 = MUL_FIXED12_ROUNDED(secondObject->mPowerRecord->mScale, 0x4000);
     }
     gContactSide = firstObject->ComputeContactSide(secondObject);
     if ((u16) (self->mUnk_ac & 1) == 0) {
@@ -12832,7 +12830,7 @@ void UnkStruct_020a4820::ResolveSlotObjectContact(UnkStruct_020a4820 *self, UnkS
                           func_ov010_02109614_inline1(secondObject->mUnk_7a9, 1) || t < 0x4c00)) {
                         g.func_ov000_020a8de8_inline(-0x2000, 0x3000);
                         firstObject->KnockBackOrNudgeHeavy(&g);
-                        g.mUnk_04 = 0x2000;
+                        g.mX = 0x2000;
                         secondObject->KnockBackOrNudgeHeavy(&g);
                         gContactPosition.CreateEmittersAtThis();
                     } else if (!(u || func_ov010_02109614_inline3(secondObject) || func_ov010_02109614_inline1(a, 1) ||
@@ -12841,7 +12839,7 @@ void UnkStruct_020a4820::ResolveSlotObjectContact(UnkStruct_020a4820 *self, UnkS
                         f = v;
                         g.func_ov000_020a8de8_inline(-v, 0x3000);
                         firstObject->KnockBackOrNudgeLight(&g);
-                        g.mUnk_04 = f;
+                        g.mX = f;
                         secondObject->KnockBackOrNudgeLight(&g);
                         gContactPosition.CreateEmittersAtThis();
                     } else if (r > 0 && s > 0) {
@@ -12870,7 +12868,7 @@ void UnkStruct_020a4820::ResolveSlotObjectContact(UnkStruct_020a4820 *self, UnkS
                           func_ov010_02109614_inline1(secondObject->mUnk_7a9, 1) || t < 0x4c00)) {
                         g.func_ov000_020a8de8_inline(0x2000, 0x3000);
                         firstObject->KnockBackOrNudgeHeavy(&g);
-                        g.mUnk_04 = -0x2000;
+                        g.mX = -0x2000;
                         secondObject->KnockBackOrNudgeHeavy(&g);
                         gContactPosition.CreateEmittersAtThis();
                     } else if (!(u || func_ov010_02109614_inline3(secondObject) || func_ov010_02109614_inline1(a, 1) ||
@@ -12879,7 +12877,7 @@ void UnkStruct_020a4820::ResolveSlotObjectContact(UnkStruct_020a4820 *self, UnkS
                         f = v;
                         g.func_ov000_020a8de8_inline(v, 0x3000);
                         firstObject->KnockBackOrNudgeLight(&g);
-                        g.mUnk_04 = -f;
+                        g.mX = -f;
                         secondObject->KnockBackOrNudgeLight(&g);
                         gContactPosition.CreateEmittersAtThis();
                     } else if (r < 0 && s < 0) {
@@ -12942,7 +12940,7 @@ static inline BOOL func_ov010_02109180_inline(s32 a, s32 b) {
     return a == b;
 }
 
-void NopContactCallback(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {}
+void NopContactCallback(Collider *a, Collider *b) {}
 
 void SlotPlayer::SetNopContactCallback() {
     mUnk_814.mUnk_14.mContactCallback = NopContactCallback;
@@ -12987,7 +12985,7 @@ void SlotPlayer::AdvanceVelocity() {
         s32 v5 = mVelocity.x;
         s32 v6 = MUL_FIXED12_ROUNDED(v5, data_02080304[v4 * 2 + 1]);
         s32 v7 = MUL_FIXED12_ROUNDED(v5, data_02080304[v4 * 2]);
-        UnkStruct_02039208 v8(v6, v7, mVelocity.z);
+        Vector v8(v6, v7, mVelocity.z);
         AddPosVector(&v8);
         return;
     }
@@ -13225,16 +13223,16 @@ void SlotPlayer::func_ov010_02108dc8(s32 verticalSpeed) {
 }
 
 void SlotPlayer::RefreshFromPowerTable() {
-    mPowerRecord = gPowerTable[mPower].mUnk_00;
-    mModelIndex = gPowerTable[mPower].mUnk_0c;
+    mPowerRecord = gPowerTable[mPower].mRecord;
+    mModelIndex = gPowerTable[mPower].mModelIndex;
     mUnk_2c4.mBodyIndex = mModelIndex;
     mUnk_bb6 = gPowerTable[mPower].mUnk_0d;
     mSpeedPerCall = data_ov011_0212e3b8.mUnk_00;
     s32 sizeScale;
     if (func_ov010_02108dc8_inline(mPower, 3)) {
-        sizeScale = data_ov011_0212e378.mUnk_00;
+        sizeScale = data_ov011_0212e378.mScale;
     } else {
-        sizeScale = data_ov011_0212e338.mUnk_00;
+        sizeScale = data_ov011_0212e338.mScale;
     }
     mUnk_6c0.mUnk_00 = data_ov011_0212e268.mUnk_00;
     mUnk_6c0.mUnk_04 = data_ov011_0212e268.mUnk_04;
@@ -13247,17 +13245,17 @@ void SlotPlayer::RefreshFromPowerTable() {
 }
 
 void SlotPlayer::RefreshColliderFromPowerTable() {
-    const Unk02122c94 *tableRow = &gPowerTable[mPower];
-    mUnk_95c.mUnk_04 = tableRow->mUnk_08->mUnk_00;
-    mUnk_95c.mUnk_08 = tableRow->mUnk_08->mUnk_04;
+    const PowerRow *tableRow = &gPowerTable[mPower];
+    mUnk_95c.mX = tableRow->mBoundsRect->mUnk_00;
+    mUnk_95c.mY = tableRow->mBoundsRect->mUnk_04;
     if (mUnk_1d0.mUnk_af != 0) {
         s32 powerScale = mPowerScale;
-        s32 v3 = MUL_FIXED12_ROUNDED(data_ov010_0212afa8.mUnk_08, powerScale);
-        s32 v4 = MUL_FIXED12_ROUNDED(data_ov010_0212afa8.mUnk_04, powerScale);
+        s32 v3 = MUL_FIXED12_ROUNDED(data_ov010_0212afa8.mY, powerScale);
+        s32 v4 = MUL_FIXED12_ROUNDED(data_ov010_0212afa8.mX, powerScale);
         mCollider.mUnk_14.mHalfWidth = v4;
         mCollider.mUnk_14.mHalfHeight = v3;
     } else {
-        const Unk0200ace4 *v5 = tableRow->mUnk_08;
+        const BoundsRect *v5 = tableRow->mBoundsRect;
         s32 v6 = v5->mUnk_0c;
         s32 v7 = v5->mUnk_08;
         mCollider.mUnk_14.mHalfWidth = v7;
@@ -13273,19 +13271,19 @@ static inline BOOL func_ov010_02107e44_inline2(SlotPlayer *a, Unk02020608Fn1 b) 
     return a->mUnk_980 == b;
 }
 
-static inline void func_ov010_02107e44_inline3(UnkStruct_02039208 *a, s32 b, s32 c, s32 d) {
+static inline void func_ov010_02107e44_inline3(Vector *a, s32 b, s32 c, s32 d) {
     a->x = b;
     a->y = c;
     a->z = d;
 }
 
 void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
-    UnkStruct_02039208 centerOffset;
-    UnkStruct_02039208 v2;
-    UnkStruct_020391e8 v3;
+    Vector centerOffset;
+    Vector v2;
+    PlaneVector v3;
     s32 g1, g2, g3, g4, g5, g6, g7, g8, g9, g10, g11, g12;
     s32 c, d, e, f;
-    const Unk0200ace4 *rowExtents = gPowerTable[mPower].mUnk_08;
+    const BoundsRect *rowExtents = gPowerTable[mPower].mBoundsRect;
     c = rowExtents->mUnk_00;
     d = rowExtents->mUnk_04;
     if (mUnk_1d0.mUnk_af == 0) {
@@ -13293,8 +13291,8 @@ void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
         f = rowExtents->mUnk_0c;
     } else {
         s32 v5 = mPowerScale;
-        e = MUL_FIXED12_ROUNDED(data_ov010_0212afa8.mUnk_04, v5);
-        f = MUL_FIXED12_ROUNDED(data_ov010_0212afa8.mUnk_08, v5);
+        e = MUL_FIXED12_ROUNDED(data_ov010_0212afa8.mX, v5);
+        f = MUL_FIXED12_ROUNDED(data_ov010_0212afa8.mY, v5);
     }
     switch (mAnimationIndex) {
         case 14:
@@ -13309,22 +13307,22 @@ void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
         case 55:
         case 110:
         case 128: {
-            const Unk0200ace4 *p1 = &gPowerTable[mPower].mUnk_04->mUnk_00[4];
+            const BoundsRect *p1 = &gPowerTable[mPower].mUnk_04->mUnk_00[4];
             mUnk_7e4 = p1->mUnk_00;
             g1 = p1->mUnk_04;
             g2 = p1->mUnk_08;
             g3 = p1->mUnk_0c;
-            const Unk0200ace4 *p2 = &gPowerTable[mPower].mUnk_04->mUnk_00[5];
+            const BoundsRect *p2 = &gPowerTable[mPower].mUnk_04->mUnk_00[5];
             mUnk_7d4 = p2->mUnk_00;
             g4 = p2->mUnk_04;
             g5 = p2->mUnk_08;
             g6 = p2->mUnk_0c;
-            const Unk0200ace4 *p3 = &gPowerTable[mPower].mUnk_04->mUnk_00[6];
+            const BoundsRect *p3 = &gPowerTable[mPower].mUnk_04->mUnk_00[6];
             mUnk_7f4 = p3->mUnk_00;
             g7 = p3->mUnk_04;
             g8 = p3->mUnk_08;
             g9 = p3->mUnk_0c;
-            const Unk0200ace4 *p4 = &gPowerTable[mPower].mUnk_04->mUnk_00[7];
+            const BoundsRect *p4 = &gPowerTable[mPower].mUnk_04->mUnk_00[7];
             mUnk_804 = p4->mUnk_00;
             g10 = p4->mUnk_04;
             g11 = p4->mUnk_08;
@@ -13343,8 +13341,8 @@ void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
                     f >>= 1;
                     break;
             }
-            mUnk_95c.mUnk_04 = c;
-            mUnk_95c.mUnk_08 = d;
+            mUnk_95c.mX = c;
+            mUnk_95c.mY = d;
             mCollider.mUnk_14.mHalfWidth = e;
             mCollider.mUnk_14.mHalfHeight = f;
             break;
@@ -13354,22 +13352,22 @@ void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
         case 77:
         case 78:
         case 121: {
-            const Unk0200ace4 *p1 = &gPowerTable[mPower].mUnk_04->mUnk_00[8];
+            const BoundsRect *p1 = &gPowerTable[mPower].mUnk_04->mUnk_00[8];
             mUnk_7e4 = p1->mUnk_00;
             g1 = p1->mUnk_04;
             g2 = p1->mUnk_08;
             g3 = p1->mUnk_0c;
-            const Unk0200ace4 *p2 = &gPowerTable[mPower].mUnk_04->mUnk_00[9];
+            const BoundsRect *p2 = &gPowerTable[mPower].mUnk_04->mUnk_00[9];
             mUnk_7d4 = p2->mUnk_00;
             g4 = p2->mUnk_04;
             g5 = p2->mUnk_08;
             g6 = p2->mUnk_0c;
-            const Unk0200ace4 *p3 = &gPowerTable[mPower].mUnk_04->mUnk_00[10];
+            const BoundsRect *p3 = &gPowerTable[mPower].mUnk_04->mUnk_00[10];
             mUnk_7f4 = p3->mUnk_00;
             g7 = p3->mUnk_04;
             g8 = p3->mUnk_08;
             g9 = p3->mUnk_0c;
-            const Unk0200ace4 *p4 = &gPowerTable[mPower].mUnk_04->mUnk_00[11];
+            const BoundsRect *p4 = &gPowerTable[mPower].mUnk_04->mUnk_00[11];
             mUnk_804 = p4->mUnk_00;
             g10 = p4->mUnk_04;
             g11 = p4->mUnk_08;
@@ -13384,22 +13382,22 @@ void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
         case 38:
         case 39:
         case 40: {
-            const Unk0200ace4 *p1 = &gPowerTable[mPower].mUnk_04->mUnk_00[12];
+            const BoundsRect *p1 = &gPowerTable[mPower].mUnk_04->mUnk_00[12];
             mUnk_7e4 = p1->mUnk_00;
             g1 = p1->mUnk_04;
             g2 = p1->mUnk_08;
             g3 = p1->mUnk_0c;
-            const Unk0200ace4 *p2 = &gPowerTable[mPower].mUnk_04->mUnk_00[13];
+            const BoundsRect *p2 = &gPowerTable[mPower].mUnk_04->mUnk_00[13];
             mUnk_7d4 = p2->mUnk_00;
             g4 = p2->mUnk_04;
             g5 = p2->mUnk_08;
             g6 = p2->mUnk_0c;
-            const Unk0200ace4 *p3 = &gPowerTable[mPower].mUnk_04->mUnk_00[14];
+            const BoundsRect *p3 = &gPowerTable[mPower].mUnk_04->mUnk_00[14];
             mUnk_7f4 = p3->mUnk_00;
             g7 = p3->mUnk_04;
             g8 = p3->mUnk_08;
             g9 = p3->mUnk_0c;
-            const Unk0200ace4 *p4 = &gPowerTable[mPower].mUnk_04->mUnk_00[15];
+            const BoundsRect *p4 = &gPowerTable[mPower].mUnk_04->mUnk_00[15];
             mUnk_804 = p4->mUnk_00;
             g10 = p4->mUnk_04;
             g11 = p4->mUnk_08;
@@ -13420,19 +13418,19 @@ void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
                     f = d;
                     break;
             }
-            mUnk_95c.mUnk_04 = c;
-            mUnk_95c.mUnk_08 = d;
+            mUnk_95c.mX = c;
+            mUnk_95c.mY = d;
             mCollider.mUnk_14.mHalfWidth = e;
             mCollider.mUnk_14.mHalfHeight = f;
             break;
         }
         default: {
-            const Unk0200ace4 *p1 = &gPowerTable[mPower].mUnk_04->mUnk_00[0];
+            const BoundsRect *p1 = &gPowerTable[mPower].mUnk_04->mUnk_00[0];
             mUnk_7e4 = p1->mUnk_00;
             g1 = p1->mUnk_04;
             g2 = p1->mUnk_08;
             g3 = p1->mUnk_0c;
-            const Unk0200ace4 *p2 = &gPowerTable[mPower].mUnk_04->mUnk_00[1];
+            const BoundsRect *p2 = &gPowerTable[mPower].mUnk_04->mUnk_00[1];
             mUnk_7d4 = p2->mUnk_00;
             g4 = p2->mUnk_04;
             g5 = p2->mUnk_08;
@@ -13441,7 +13439,7 @@ void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
             } else {
                 g6 = p2->mUnk_0c;
             }
-            const Unk0200ace4 *p3 = &gPowerTable[mPower].mUnk_04->mUnk_00[2];
+            const BoundsRect *p3 = &gPowerTable[mPower].mUnk_04->mUnk_00[2];
             mUnk_7f4 = p3->mUnk_00;
             g9 = p3->mUnk_0c;
             if (mAnimationIndex != PLAYER_ANIMATION_STAR_ROLL) {
@@ -13451,7 +13449,7 @@ void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
                 g7 = data_ov010_0212299c[mPower * 2];
                 g8 = data_ov010_0212299c[mPower * 2 + 1];
             }
-            const Unk0200ace4 *p4 = &gPowerTable[mPower].mUnk_04->mUnk_00[3];
+            const BoundsRect *p4 = &gPowerTable[mPower].mUnk_04->mUnk_00[3];
             mUnk_804 = p4->mUnk_00;
             g10 = p4->mUnk_04;
             g11 = p4->mUnk_08;
@@ -13461,7 +13459,7 @@ void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
         }
     }
     v3 = func_0200b2ac(centerOffset.x, centerOffset.y, mSlopeTiltAngle);
-    func_ov010_02107e44_inline3(&mCenterOffset, v3.mUnk_04, v3.mUnk_08, centerOffset.z);
+    func_ov010_02107e44_inline3(&mCenterOffset, v3.mX, v3.mY, centerOffset.z);
     if (!func_ov010_02107e44_inline1(mPower, 4)) {
         if ((mUnk_780 & 0x200000) == 0) {
             mUnk_7e4 |= 0x800000;
@@ -13522,13 +13520,13 @@ void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
         mUnk_7f4 |= 0x800;
     }
     if (func_ov010_02107e44_inline1(mPower, 3) && mPrevPower != 3) {
-        ApproachTargetValueByFraction(&mUnk_95c.mUnk_04, c, 0x100, 0x4000, 0x100);
-        ApproachTargetValueByFraction(&mUnk_95c.mUnk_08, d, 0x100, 0x4000, 0x100);
+        ApproachTargetValueByFraction(&mUnk_95c.mX, c, 0x100, 0x4000, 0x100);
+        ApproachTargetValueByFraction(&mUnk_95c.mY, d, 0x100, 0x4000, 0x100);
         ApproachTargetValueByFraction(&mCollider.mUnk_14.mHalfWidth, e, 0x100, 0x4000, 0x100);
         ApproachTargetValueByFraction(&mCollider.mUnk_14.mHalfHeight, f, 0x100, 0x4000, 0x100);
     } else {
-        mUnk_95c.mUnk_04 = c;
-        mUnk_95c.mUnk_08 = d;
+        mUnk_95c.mX = c;
+        mUnk_95c.mY = d;
         mCollider.mUnk_14.mHalfWidth = e;
         mCollider.mUnk_14.mHalfHeight = f;
     }
@@ -13544,8 +13542,8 @@ void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
             break;
         default:
             v3 = func_0200b288(&mUnk_95c, mSlopeTiltAngle);
-            mCollider.mUnk_14.mOffsetX = v3.mUnk_04;
-            mCollider.mUnk_14.mOffsetY = v3.mUnk_08;
+            mCollider.mUnk_14.mOffsetX = v3.mX;
+            mCollider.mUnk_14.mOffsetY = v3.mY;
             break;
     }
     s32 h, i, j;
@@ -13639,7 +13637,7 @@ static inline s32 func_ov010_021071f4_inline4(s32 a) {
 }
 
 s32 SlotPlayer::ComputeCappedAngle() {
-    s32 angle = mMoveRotation.mUnk_04;
+    s32 angle = mMoveRotation.mAngleX;
     if ((mUnk_778 & 0x1000) == 0) {
         if (angle > 0x1800) {
             angle = 0x1800;
@@ -13672,7 +13670,7 @@ void SlotPlayer::AdvanceVelocityAlongAngle() {
     }
     u16 v5 = cappedAngle;
     s32 v6 = (v5 >> 4) * 2;
-    u16 v7 = mMoveRotation.mUnk_06;
+    u16 v7 = mMoveRotation.mAngleY;
     mVelocity.x =
         MUL_FIXED12_ROUNDED(MUL_FIXED12_ROUNDED(mMoveSpeed, data_02080304[v6 + 1]), data_02080304[(v7 >> 4) * 2]);
     mVelocity.y = MUL_FIXED12_ROUNDED(mMoveSpeed, data_02080304[v6]);
@@ -13705,7 +13703,7 @@ void SlotPlayer::UpdateAccelerationBySpeed() {
         }
         return;
     }
-    const Unk0209a6d4 *statsRow = mPowerRecord;
+    const PowerRecord *statsRow = mPowerRecord;
     if (speed < statsRow->mUnk_04) {
         if (IsRunKeyDown() != 0) {
             mSpeedPerCall = data_ov011_0212e3b8.mUnk_04;
@@ -13910,7 +13908,7 @@ void SlotPlayer::UpdateAccelerationInAir() {
             mSpeedPerCall = 0x120;
             return;
         }
-        const Unk0209a6d4 *statsRow = mPowerRecord;
+        const PowerRecord *statsRow = mPowerRecord;
         if (speed < statsRow->mUnk_04) {
             if (IsRunKeyDown() != 0) {
                 mSpeedPerCall = data_ov011_0212e3b8.mUnk_04;
@@ -14703,7 +14701,7 @@ void SlotPlayer::UpdateGravity() {
 }
 
 s32 SlotPlayer::AdvanceFacingAngleToward(s32 targetAngle, s32 rate) {
-    return ApproachTargetAngleByDivisor(&mRotation.mUnk_06, targetAngle, rate, 0x2000, 0x400);
+    return ApproachTargetAngleByDivisor(&mRotation.mAngleY, targetAngle, rate, 0x2000, 0x400);
 }
 
 BOOL SlotPlayer::TryCarryObject(ReactiveObject *b) {
@@ -14799,7 +14797,7 @@ BOOL SlotPlayer::func_v35() {
     return 1;
 }
 
-BOOL SlotPlayer::TryEnterCarriedStateAtPoint(ReactiveObject *b, UnkStruct_02039208 *c, s32 d, s16 e) {
+BOOL SlotPlayer::TryEnterCarriedStateAtPoint(ReactiveObject *b, Vector *c, s32 d, s16 e) {
     if (!func_ov010_02105890_inline(this)) {
         mUnk_6d0.mUnk_04.x = c->x;
         mUnk_6d0.mUnk_04.y = c->y;
@@ -14816,12 +14814,12 @@ BOOL SlotPlayer::TryEnterCarriedStateAtPoint(ReactiveObject *b, UnkStruct_020392
     return 1;
 }
 
-void SlotPlayer::PlaceAtOffsetFromPointWithAngles(UnkStruct_02039208 *anchorPoint, s32 firstAngle, s16 facingAngle) {
-    mRotation.mUnk_04 = 0x4000 - firstAngle;
-    mRotation.mUnk_06 = facingAngle;
+void SlotPlayer::PlaceAtOffsetFromPointWithAngles(Vector *anchorPoint, s32 firstAngle, s16 facingAngle) {
+    mRotation.mAngleX = 0x4000 - firstAngle;
+    mRotation.mAngleY = facingAngle;
     s32 distance = 0x8000;
-    u16 v2 = mRotation.mUnk_04;
-    u16 v3 = mRotation.mUnk_06;
+    u16 v2 = mRotation.mAngleX;
+    u16 v3 = mRotation.mAngleY;
     s32 v4 = data_02080304[(v2 >> 4) * 2];
     s32 v5 = data_02080304[(v2 >> 4) * 2 + 1];
     s32 v7 = MUL_FIXED12_ROUNDED(v5, -distance);
@@ -15045,7 +15043,7 @@ BOOL SlotPlayer::StartKnockBack(SlotPlayer *other, s32 c, s32 d) {
     } else {
         record.mUnk_0c = 0;
     }
-    mRotation.mUnk_06 = ComputeFacingAngle(mFacing);
+    mRotation.mAngleY = ComputeFacingAngle(mFacing);
     SetCurrentFunc(func_ov010_02127968_inline(), (s32) &record);
     return 1;
 }
@@ -15146,31 +15144,31 @@ BOOL SlotPlayer::func_v26() {
     return 0;
 }
 
-BOOL SlotPlayer::KnockBackOrNudgeLight(UnkStruct_020391e8 *b) {
+BOOL SlotPlayer::KnockBackOrNudgeLight(PlaneVector *b) {
     if ((mContactFlags & 1) != 0) {
         UnlinkObjectIfLinked();
         StartSoundStacked(0x150, &mPos);
         SetCurrentFunc(func_ov010_02127b58_inline(), (s32) b);
     } else {
-        s32 v1 = b->mUnk_04 < 0 ? -0x2800 : 0x2800;
+        s32 v1 = b->mX < 0 ? -0x2800 : 0x2800;
         mMoveSpeed = v1;
         mTargetSpeed = v1;
     }
     return 0;
 }
 
-BOOL SlotPlayer::KnockBackOrNudgeHeavy(UnkStruct_020391e8 *b) {
+BOOL SlotPlayer::KnockBackOrNudgeHeavy(PlaneVector *b) {
     if ((mContactFlags & 1) != 0) {
         TryKnockBackHeavy(b, 0);
     } else {
-        s32 v1 = b->mUnk_04 < 0 ? -0x3400 : 0x3400;
+        s32 v1 = b->mX < 0 ? -0x3400 : 0x3400;
         mMoveSpeed = v1;
         mTargetSpeed = v1;
     }
     return 0;
 }
 
-BOOL SlotPlayer::TryKnockBackHeavy(UnkStruct_020391e8 *b, s32 c) {
+BOOL SlotPlayer::TryKnockBackHeavy(PlaneVector *b, s32 c) {
     s32 v1[2];
     if (func_ov010_02104368_inline(this, func_ov010_02127b50_inline()) != 0) {
         return 0;
@@ -15183,7 +15181,7 @@ BOOL SlotPlayer::TryKnockBackHeavy(UnkStruct_020391e8 *b, s32 c) {
     return 1;
 }
 
-BOOL SlotPlayer::TryKnockBackLight(UnkStruct_020391e8 *b) {
+BOOL SlotPlayer::TryKnockBackLight(PlaneVector *b) {
     if (func_ov010_02104368_inline(this, func_ov010_02127b40_inline()) != 0) {
         return 0;
     }
@@ -15213,7 +15211,7 @@ BOOL SlotPlayer::IsFreeOfPinnedStates() {
     return 0;
 }
 
-void SlotPlayer::SetTargetPosAndFlag(UnkStruct_02039208 *point) {
+void SlotPlayer::SetTargetPosAndFlag(Vector *point) {
     mUnk_778 |= 0x2000;
     mTargetPos.x = point->x;
     mTargetPos.y = point->y;
@@ -15250,7 +15248,7 @@ void SlotPlayer::ApproachSlopeTilt() {
     if (mUnk_1d0.mUnk_af != 0) {
         inputAngle = mUnk_1d0.mSlopeAngle;
     }
-    ApproachTargetAngleByDivisor(&mRotation.mUnk_08, 0, 10, 0x2000, 0x400);
+    ApproachTargetAngleByDivisor(&mRotation.mAngleZ, 0, 10, 0x2000, 0x400);
     ApproachTargetAngleByDivisor(&mSlopeTiltAngle, inputAngle, 100, 0x2000, 0x800);
 }
 
@@ -15261,7 +15259,7 @@ void SlotPlayer::func_ov010_02104284() {
     if (func_ov010_0210407c_inline(mUnk_7a9, 7) != 0) {
         return;
     }
-    if (func_ov000_020a06dc((UnkStruct_02039208 *) &mUnk_6c0, mOwnerSlot) == 0) {
+    if (func_ov000_020a06dc((Vector *) &mUnk_6c0, mOwnerSlot) == 0) {
         return;
     }
     if (func_02020220(mOwnerSlot) != 0) {
@@ -15325,7 +15323,7 @@ void SlotPlayer::RefreshSurfaceFlags() {
     if (v3 <= mSurfacePosY) {
         mSurfaceFlags |= 2;
     }
-    if (mPos.y + mPowerRecord->mUnk_34 <= mSurfacePosY) {
+    if (mPos.y + mPowerRecord->mHeight <= mSurfacePosY) {
         mSurfaceFlags |= 0x200;
     }
 }
@@ -15367,7 +15365,7 @@ void SlotPlayer::RefreshContactFlags(BOOL a) {
     s32 v5;
     s32 v3;
     s8 v2;
-    UnkStruct_02039208 *v8;
+    Vector *v8;
     s32 v6;
     s32 v7;
     u32 v9;
@@ -15400,13 +15398,13 @@ void SlotPlayer::RefreshContactFlags(BOOL a) {
         }
         v1->RefreshSurfaceFlags();
         if ((v1->mContactFlags & 0x20) != 0) {
-            UnkStruct_02039208 v10;
+            Vector v10;
             Vec3 *v18 = &v1->mUnk_2c4.mNodeMatrices[4].mRows[3];
             v10.x = v18->x;
             v10.y = v18->y;
             v10.z = v18->z;
             if (IsGiantForContactFlags(v1)) {
-                UnkStruct_02039208 v11(0x17000, -0x1000, 0);
+                Vector v11(0x17000, -0x1000, 0);
                 MtxFx43 v12 = v1->mUnk_2c4.mNodeMatrices[4];
                 v12.mRows[3].z = 0;
                 v12.mRows[3].y = 0;
@@ -15680,7 +15678,7 @@ void SlotPlayer::RefreshContactFlags(BOOL a) {
             v1->mSurfaceFlags = 0x800;
         }
     }
-    UnkStruct_02039208 v16;
+    Vector v16;
     if (v1->mPos.TryFindTileTopBelow(&v16) != 0) {
         v1->mContactFlags |= 0x2000;
     }
@@ -15862,7 +15860,7 @@ void SlotPlayer::AdvanceMovement() {
     UpdatePosZUnlessFlagged();
 }
 
-void SlotPlayer::EaseTowardPointAndFace(UnkStruct_02039208 *b, s16 c, u8 d) {
+void SlotPlayer::EaseTowardPointAndFace(Vector *b, s16 c, u8 d) {
     s32 v1;
     s32 v2;
     s32 v3 = mPos.y - mUnk_2c4.mNodeMatrices[0].mRows[3].y;
@@ -15876,7 +15874,7 @@ void SlotPlayer::EaseTowardPointAndFace(UnkStruct_02039208 *b, s16 c, u8 d) {
     mVelocity.x = mPos.x - mPrevPos.x;
     mVelocity.y = mPos.y - mPrevPos.y;
     mVelocity.z = mPos.z - mPrevPos.z;
-    mRotation.mUnk_06 = c;
+    mRotation.mAngleY = c;
     mFacing = d;
     func_ov010_02103074(0);
 }
@@ -15935,14 +15933,14 @@ BOOL SlotPlayer::EnterDefaultAction() {
     return 1;
 }
 
-void SlotPlayer::SetFactorAnglesAndPosition(s32 b, UnkStruct_020391f8 *c, UnkStruct_02039208 *d) {
+void SlotPlayer::SetFactorAnglesAndPosition(s32 b, Rotation *c, Vector *d) {
     mUnk_ae4 = b;
-    mMoveRotation.mUnk_04 = c->mUnk_04;
-    mMoveRotation.mUnk_06 = c->mUnk_06;
-    mMoveRotation.mUnk_08 = c->mUnk_08;
-    mRotation.mUnk_04 = c->mUnk_04;
-    mRotation.mUnk_06 = c->mUnk_06;
-    mRotation.mUnk_08 = c->mUnk_08;
+    mMoveRotation.mAngleX = c->mAngleX;
+    mMoveRotation.mAngleY = c->mAngleY;
+    mMoveRotation.mAngleZ = c->mAngleZ;
+    mRotation.mAngleX = c->mAngleX;
+    mRotation.mAngleY = c->mAngleY;
+    mRotation.mAngleZ = c->mAngleZ;
     mPos.x = d->x;
     mPos.y = d->y;
     mPos.z = d->z;
@@ -16005,11 +16003,11 @@ void SlotPlayer::SetApproachPoint(s32 b, s32 c, s32 d) {
     mApproachPoint.mUnk_04.z = d;
 }
 
-UnkStruct_02039208 SlotPlayer::GetAttachPosition() {
+Vector SlotPlayer::GetAttachPosition() {
     Vec3 *w2 = &mUnk_2c4.mNodeMatrices[1].mRows[3];
     Vec3 *w1 = &mUnk_2c4.mNodeMatrices[0].mRows[3];
-    UnkStruct_02039208 q(*w2);
-    UnkStruct_02039208 p(*w1);
+    Vector q(*w2);
+    Vector p(*w1);
     if (func_ov010_02102534_inline1(this)) {
         switch (mAnimationIndex) {
             case 1:
@@ -16025,12 +16023,12 @@ UnkStruct_02039208 SlotPlayer::GetAttachPosition() {
             case 56:
             case 57:
             case 58: {
-                UnkStruct_02039208 s((q.x - p.x) >> 1, (q.y - p.y) >> 1, (q.z - p.z) >> 1);
-                return UnkStruct_02039208(p.x + s.x, p.y + s.y, p.z + s.z);
+                Vector s((q.x - p.x) >> 1, (q.y - p.y) >> 1, (q.z - p.z) >> 1);
+                return Vector(p.x + s.x, p.y + s.y, p.z + s.z);
             }
         }
     }
-    return UnkStruct_02039208(p.x, p.y, p.z);
+    return Vector(p.x, p.y, p.z);
 }
 
 void SlotPlayer::StartStopInPlaceAction() {
@@ -16039,7 +16037,7 @@ void SlotPlayer::StartStopInPlaceAction() {
     SetActionFunc(func_ov010_02127a98_inline(), 0);
 }
 
-void SlotPlayer::StartApproachTargetPosAndColor(UnkStruct_02039208 *b) {
+void SlotPlayer::StartApproachTargetPosAndColor(Vector *b) {
     mTargetPos.x = b->x;
     mTargetPos.y = b->y;
     mTargetPos.z = b->z;
@@ -16096,7 +16094,7 @@ BOOL SlotPlayer::TryClaimForApproach() {
     return 0;
 }
 
-void SlotPlayer::StartApproachTargetPosAndFlag(UnkStruct_02039208 *b) {
+void SlotPlayer::StartApproachTargetPosAndFlag(Vector *b) {
     mTargetPos.x = b->x;
     mTargetPos.y = b->y;
     mTargetPos.z = b->z;
@@ -16106,7 +16104,7 @@ void SlotPlayer::StartApproachTargetPosAndFlag(UnkStruct_02039208 *b) {
     SetCurrentFunc(func_ov010_02127ca0_inline(), 0);
 }
 
-void SlotPlayer::StartApproachTargetPosVerticalOnly(UnkStruct_02039208 *b) {
+void SlotPlayer::StartApproachTargetPosVerticalOnly(Vector *b) {
     mTargetPos.x = b->x;
     mTargetPos.y = b->y;
     mTargetPos.z = b->z;
@@ -16116,7 +16114,7 @@ void SlotPlayer::StartApproachTargetPosVerticalOnly(UnkStruct_02039208 *b) {
     SetCurrentFunc(func_ov010_02127a70_inline(), 0);
 }
 
-void SlotPlayer::StartApproachTargetPosBelow(UnkStruct_02039208 *b) {
+void SlotPlayer::StartApproachTargetPosBelow(Vector *b) {
     s32 v3 = b->z;
     s32 v2 = b->y - 0x20000;
     s32 v1 = b->x;
@@ -16182,8 +16180,8 @@ BOOL SlotPlayer::TrySwitchPowerAtOnce(s32 b) {
     return 1;
 }
 
-UnkStruct_02039208 SlotPlayer::GetPositionWithHeightOffset() {
-    return UnkStruct_02039208(mPos.x, mPos.y + mUnk_7e0, mPos.z);
+Vector SlotPlayer::GetPositionWithHeightOffset() {
+    return Vector(mPos.x, mPos.y + mUnk_7e0, mPos.z);
 }
 
 void SlotPlayer::StartEmitterTimer() {
@@ -16530,7 +16528,7 @@ BOOL SlotPlayer::func_ov010_0210125c() {
     if ((mUnk_778 & 0x10000) != 0) {
         if (func_ov010_021007b4_inline(this, func_ov010_021279d8_inline()) == 0) {
             if (TryStartJump() != 0) {
-                mRotation.mUnk_06 = ComputeFacingAngle(mFacing);
+                mRotation.mAngleY = ComputeFacingAngle(mFacing);
             }
         }
         return 1;
@@ -16912,13 +16910,13 @@ void SlotPlayer::ResetState() {
     mUnk_bab = 0;
     mPowerChangeState = 0;
     mSlopeTiltAngle = 0;
-    mRotation.mUnk_06 = ComputeFacingAngle(mFacing);
+    mRotation.mAngleY = ComputeFacingAngle(mFacing);
     mVerticalTarget = -0x4000;
     mUnk_b72 = 0;
     mUnk_af4 = 0;
     mVerticalAcceleration = *mUnk_7cc;
     RefreshFromPowerTable();
-    mPowerScale = mPowerRecord->mUnk_00;
+    mPowerScale = mPowerRecord->mScale;
     mUnk_af8 = mPowerRecord->mUnk_38;
     mUnk_afc = mPowerRecord->mUnk_3c;
     mScaleYFactor = 0x1000;
@@ -16934,11 +16932,11 @@ void SlotPlayer::ResetState() {
     mUnk_b98 = 0;
     mUnk_1d0.ResetBounds();
     s32 v4 = mPowerScale;
-    mUnk_95c.mUnk_04 = MUL_FIXED12_ROUNDED(data_ov010_0212288c.mOffsetX, v4);
-    mUnk_95c.mUnk_08 = MUL_FIXED12_ROUNDED(data_ov010_0212288c.mOffsetY, v4);
+    mUnk_95c.mX = MUL_FIXED12_ROUNDED(data_ov010_0212288c.mOffsetX, v4);
+    mUnk_95c.mY = MUL_FIXED12_ROUNDED(data_ov010_0212288c.mOffsetY, v4);
     RefreshCollidersByAnimation(0);
-    mUnk_1d0.mPrevPos.mUnk_04 = mUnk_1d0.mPosition->x;
-    mUnk_1d0.mPrevPos.mUnk_08 = mUnk_1d0.mPosition->y;
+    mUnk_1d0.mPrevPos.mX = mUnk_1d0.mPosition->x;
+    mUnk_1d0.mPrevPos.mY = mUnk_1d0.mPosition->y;
     func_ov000_020a489c();
     mUnk_b9f = 1;
     mContactFlags = 0;
@@ -17408,7 +17406,7 @@ BOOL SlotPlayer::AdvanceSlotTimersAndBlink() {
 }
 
 void SlotPlayer::AdvanceEmitterTimers() {
-    UnkStruct_02039208 emitterPos = ComputeCenterPos();
+    Vector emitterPos = ComputeCenterPos();
     emitterPos.z += 0x40000;
     for (s32 i = 0; i < 3; i++) {
         if (mEmitterTimers[i] != 0) {
@@ -17426,7 +17424,7 @@ void SlotPlayer::AdvanceEmitterTimers() {
 }
 
 void SlotPlayer::CreatePairEmittersBySpeedSign() {
-    UnkStruct_02039208 emitterPos(mPos.x, mPos.y, mPos.z + 0x40000);
+    Vector emitterPos(mPos.x, mPos.y, mPos.z + 0x40000);
     if (func_ov010_020ff0a0_inline(this)) {
         if ((mContactFlags & 0x30000) == 0) {
             if (mMoveSpeed < 0) {
@@ -17443,7 +17441,7 @@ void SlotPlayer::CreatePairEmittersBySpeedSign() {
 }
 
 void SlotPlayer::CreateTripleEmittersBySpeedSign() {
-    UnkStruct_02039208 emitterPos(mPos.x, mPos.y, mPos.z + 0x40000);
+    Vector emitterPos(mPos.x, mPos.y, mPos.z + 0x40000);
     if (mMoveSpeed > 0) {
         mUnk_a04[21] = func_02022890(mUnk_a04[21], 0xc4, emitterPos, 0, 0, 0, 0);
         mUnk_a5c = func_02022890(mUnk_a5c, 0xc6, emitterPos, 0, 0, 0, 0);
@@ -17456,13 +17454,13 @@ void SlotPlayer::CreateTripleEmittersBySpeedSign() {
 }
 
 void SlotPlayer::CreateTrackedEmitterPair() {
-    UnkStruct_02039208 emitterPos(mPos);
+    Vector emitterPos(mPos);
     mUnk_a70 = func_02022890(mUnk_a70, 0xc1, emitterPos, 0, 0, 0, 0);
     mUnk_a74 = func_02022890(mUnk_a74, 0xc2, emitterPos, 0, 0, 0, 0);
 }
 
 void SlotPlayer::CreateSingleEmitterBySpeedSign() {
-    UnkStruct_02039208 emitterPos(mPos);
+    Vector emitterPos(mPos);
     if (mMoveSpeed > 0) {
         mUnk_aa4 = func_02022890(mUnk_aa4, 0x33, emitterPos, 0, 0, 0, 0);
     } else if (mMoveSpeed < 0) {
@@ -17474,7 +17472,7 @@ void SlotPlayer::CreateEmitterUnlessContactBits() {
     if ((mContactFlags & 0x430000) != 0) {
         return;
     }
-    UnkStruct_02039208 emitterPos(mPos.x, mPos.y, mPos.z + 0x40000);
+    Vector emitterPos(mPos.x, mPos.y, mPos.z + 0x40000);
     CreateEmitterAt(0x34, &emitterPos);
 }
 
@@ -17482,7 +17480,7 @@ void SlotPlayer::CreateEmitterUnlessSurfaceBit() {
     if ((mContactFlags & 0x400000) != 0) {
         return;
     }
-    UnkStruct_02039208 emitterPos(mPos.x, mPos.y, mPos.z + 0x40000);
+    Vector emitterPos(mPos.x, mPos.y, mPos.z + 0x40000);
     CreateEmitterAt(0xe2, &emitterPos);
 }
 
@@ -17490,7 +17488,7 @@ void SlotPlayer::CreateEmittersByGiantUnlessSurface() {
     if ((mContactFlags & 0x400000) != 0) {
         return;
     }
-    UnkStruct_02039208 emitterPos(mPos.x, mPos.y, mPos.z + 0x40000);
+    Vector emitterPos(mPos.x, mPos.y, mPos.z + 0x40000);
     if (IsGiantForEmitters(this)) {
         CreateEmitterAt(0x2d, &emitterPos);
         CreateEmitterAt(0x2e, &emitterPos);
@@ -17514,7 +17512,7 @@ void SlotPlayer::CreateEmitterPairWhenBelowSurface() {
 }
 
 void SlotPlayer::CreateEmitterPairAtCenterHeight() {
-    UnkStruct_02039208 emitterPos(mPos.x, mPos.y + mUnk_7f0, mPos.z);
+    Vector emitterPos(mPos.x, mPos.y + mUnk_7f0, mPos.z);
     CreateEmitterAt(0x87, &emitterPos);
     CreateEmitterAt(0x88, &emitterPos);
 }
@@ -17530,7 +17528,7 @@ void SlotPlayer::func_ov010_020febf8() {}
 
 void SlotPlayer::CreateEmittersOnSurfaceBitFlip() {
     s32 sizeArgument;
-    UnkStruct_02039208 groundPos(mPos.x, mSurfacePosY, mPos.z);
+    Vector groundPos(mPos.x, mSurfacePosY, mPos.z);
     if (mPendingDamageKind != 4) {
         if (mPendingDamageKind != 5) {
             if ((mContactFlags & 0x400000) != 0 && (mPrevContactFlags & 0x400000) == 0) {
@@ -17591,12 +17589,12 @@ void SlotPlayer::CreateEmittersOnSurfaceBitFlip() {
 void SlotPlayer::func_ov010_020fe96c() {}
 
 void SlotPlayer::CreateTrackedEmitterAtBody() {
-    UnkStruct_02039208 emitterPos(mPos);
+    Vector emitterPos(mPos);
     mUnk_9d4 = func_02022890(mUnk_9d4, 0x82, emitterPos, 0, 0, 0, 0);
 }
 
 void SlotPlayer::CreateCenterEmitters() {
-    UnkStruct_02039208 emitterPos = ComputeCenterPos();
+    Vector emitterPos = ComputeCenterPos();
     if (mPower == 0 || mPower == 4) {
         mCenterEmitterHandles[0] =
             func_02022890(mCenterEmitterHandles[0], 0x62, emitterPos, 0, 0, 0, GetEmitterKeeper());
@@ -17667,7 +17665,7 @@ void SlotPlayer::func_ov010_020fe118() {
     if (mAnimationIndex == PLAYER_ANIMATION_BIG_WALK) {
         if ((mContactFlags & 0x400000) != 0) {
             s32 surfaceDistance = mSurfacePosY - mPos.y;
-            UnkStruct_02039208 emitterPos(mPos.x, mPos.y + mUnk_7f0, mPos.z);
+            Vector emitterPos(mPos.x, mPos.y + mUnk_7f0, mPos.z);
             if (surfaceDistance > 0x30000) {
                 if (DoesAnimationReachFrame(0) != 0) {
                     if (mFacing == 1) {
@@ -17783,12 +17781,12 @@ void SlotPlayer::CreateTrackedEmittersLeft() {
     mUnk_a04[16] = func_02022890(mUnk_a04[16], 0x5b, mPos, 0, 0, 0, 0);
 }
 
-void SlotPlayer::CreateEmitterPairAtPoint(UnkStruct_02039208 *emitterPos) {
+void SlotPlayer::CreateEmitterPairAtPoint(Vector *emitterPos) {
     CreateEmitterAt(0x117, emitterPos);
     CreateEmitterAt(0x118, emitterPos);
 }
 
-void SlotPlayer::CreateTripleEmittersByFacing(UnkStruct_02039208 *emitterPos, s32 facingIndex) {
+void SlotPlayer::CreateTripleEmittersByFacing(Vector *emitterPos, s32 facingIndex) {
     if (facingIndex == 1) {
         CreateEmitterAt(0x104, emitterPos);
         CreateEmitterAt(0x105, emitterPos);
@@ -17800,7 +17798,7 @@ void SlotPlayer::CreateTripleEmittersByFacing(UnkStruct_02039208 *emitterPos, s3
     }
 }
 
-void SlotPlayer::CreateTrackedEmitterByFacing(UnkStruct_02039208 *emitterPos, s32 facingIndex) {
+void SlotPlayer::CreateTrackedEmitterByFacing(Vector *emitterPos, s32 facingIndex) {
     if (facingIndex == 1) {
         mUnk_a04[3] = func_02022890(mUnk_a04[3], 0x10a, *emitterPos, 0, 0, 0, 0);
     } else {
@@ -17809,13 +17807,13 @@ void SlotPlayer::CreateTrackedEmitterByFacing(UnkStruct_02039208 *emitterPos, s3
 }
 
 void SlotPlayer::func_ov010_020fded0() {
-    UnkStruct_02039208 emitterPos(mPos);
+    Vector emitterPos(mPos);
     CreateEmitterAt(0xf3, &emitterPos);
     CreateEmitterAt(0xf4, &emitterPos);
 }
 
 void SlotPlayer::CreateTrackedEmittersByPower() {
-    UnkStruct_02039208 emitterPos(mPos);
+    Vector emitterPos(mPos);
     switch (mPower) {
         case 0:
         case 4:
@@ -17833,7 +17831,7 @@ void SlotPlayer::CreateTrackedEmittersByPower() {
 }
 
 void SlotPlayer::CreateEmitterByPower() {
-    UnkStruct_02039208 emitterPos(mPos);
+    Vector emitterPos(mPos);
     if (mPower == 0 || mPower == 4) {
         CreateEmitterAt(0x103, &emitterPos);
     } else {
@@ -17842,7 +17840,7 @@ void SlotPlayer::CreateEmitterByPower() {
 }
 
 void SlotPlayer::CreateManyEmittersAtBody() {
-    UnkStruct_02039208 emitterPos(mPos);
+    Vector emitterPos(mPos);
     CreateEmitterAt(0x21, &emitterPos);
     CreateEmitterAt(0x22, &emitterPos);
     CreateEmitterAt(0x23, &emitterPos);
@@ -17858,11 +17856,11 @@ void SlotPlayer::CreateManyEmittersAtBody() {
 }
 
 void SlotPlayer::CreateSingleEmitterAtBody() {
-    UnkStruct_02039208 emitterPos(mPos);
+    Vector emitterPos(mPos);
     CreateEmitterAt(0xa9, &emitterPos);
 }
 
-void SlotPlayer::func_ov010_020fdbcc(UnkStruct_02039208 *emitterPos) {
+void SlotPlayer::func_ov010_020fdbcc(Vector *emitterPos) {
     s32 i;
     u32 rowIndex = ((AdvanceRandomAndSetCaller() & 0x7fff) * 3) >> 15;
     const u32 *idRow = data_ov010_02122a70[rowIndex];
@@ -17873,7 +17871,7 @@ void SlotPlayer::func_ov010_020fdbcc(UnkStruct_02039208 *emitterPos) {
 }
 
 void SlotPlayer::CreateEmittersAtTwoJoints() {
-    UnkStruct_02039208 jointPos;
+    Vector jointPos;
     Vec3 *jointRow = &mUnk_2c4.mNodeMatrices[6].mRows[3];
     jointPos.x = jointRow->x;
     jointPos.y = jointRow->y;
@@ -17887,7 +17885,7 @@ void SlotPlayer::CreateEmittersAtTwoJoints() {
 }
 
 void SlotPlayer::CreateTrackedEmittersAtCenter() {
-    UnkStruct_02039208 emitterPos = ComputeCenterPos();
+    Vector emitterPos = ComputeCenterPos();
     mUnk_a04[0] = func_02022890(mUnk_a04[0], 0xfb, emitterPos, 0, 0, 0, 0);
     mUnk_a04[1] = func_02022890(mUnk_a04[1], 0xfc, emitterPos, 0, 0, 0, 0);
 }
@@ -17897,7 +17895,7 @@ void SlotPlayer::AddCenterTransient() {
         return;
     }
     u32 tableIndex = ((u32) data_02088bd8 >> 2) & 0xf;
-    UnkStruct_02039208 emitterPos = ComputeCenterPos();
+    Vector emitterPos = ComputeCenterPos();
     emitterPos.x = emitterPos.x + data_ov010_02122aac[tableIndex];
     emitterPos.y = emitterPos.y + data_ov010_02122aec[tableIndex];
     if (AddTransientForSlotToPool(0x14, &emitterPos, mOwnerSlot) != 0) {
@@ -17963,7 +17961,7 @@ void SlotPlayer::func_ov010_020fd6b8() {
             case 4:
             case 0x8e:
             case 0x8f: {
-                UnkStruct_02039208 jointPos;
+                Vector jointPos;
                 Vec3 *v5 = &mUnk_2c4.mNodeMatrices[4].mRows[3];
                 jointPos.x = v5->x;
                 jointPos.y = v5->y;
@@ -18165,12 +18163,12 @@ BOOL SlotPlayer::RefreshCarryAnimationBlend() {
 }
 
 void SlotPlayer::ClearAngleRecords() {
-    mUnk_914.mUnk_04 = 0;
-    mUnk_914.mUnk_06 = 0;
-    mUnk_914.mUnk_08 = 0;
-    mUnk_920.mUnk_04 = 0;
-    mUnk_920.mUnk_06 = 0;
-    mUnk_920.mUnk_08 = 0;
+    mUnk_914.mAngleX = 0;
+    mUnk_914.mAngleY = 0;
+    mUnk_914.mAngleZ = 0;
+    mUnk_920.mAngleX = 0;
+    mUnk_920.mAngleY = 0;
+    mUnk_920.mAngleZ = 0;
 }
 
 void SlotPlayer::StartSoundByPower() {
@@ -18247,7 +18245,7 @@ BOOL SlotPlayer::DrawObject() {
         func_ov010_020fcacc_inline3(
             func_ov010_020fcacc_inline3(func_ov010_020fcacc_inline3(mScale.y, mUnk_ae4), mUnk_afc), mScaleYFactor),
         func_ov010_020fcacc_inline3(func_ov010_020fcacc_inline3(mScale.z, mUnk_ae4), mUnk_af8));
-    UnkStruct_020391f8 v1(mRotation);
+    Rotation v1(mRotation);
     func_ov000_020a04c0(&data_ov010_0212afc0, &v1, 1);
     switch (mAnimationIndex) {
         case 0x5d:
@@ -18296,11 +18294,11 @@ BOOL SlotPlayer::DrawObject() {
         }
     }
     WriteRotationMatrixZ(&data_0208b6e8, mSlopeTiltAngle);
-    func_02044888(&data_0208b6e8, v1.mUnk_06);
+    func_02044888(&data_0208b6e8, v1.mAngleY);
     ConcatTranslationMatrix(&data_0208b6e8, 0, v4, v5);
-    func_020448b4(&data_0208b6e8, -v1.mUnk_04);
+    func_020448b4(&data_0208b6e8, -v1.mAngleX);
     ConcatTranslationMatrix(&data_0208b6e8, 0, -v4, 0);
-    func_0204485c(&data_0208b6e8, v1.mUnk_08);
+    func_0204485c(&data_0208b6e8, v1.mAngleZ);
     v3 = data_0208b6e8;
     func_020449f8(&data_0208b6e8, data_ov010_0212afd0.x, data_ov010_0212afd0.y, data_ov010_0212afd0.z);
     mUnk_68c = data_0208b6e8;
@@ -18332,8 +18330,8 @@ BOOL SlotPlayer::Release() {
     return 1;
 }
 
-UnkStruct_02039208 ComputeHalfHeightOffset(s32 power) {
-    return UnkStruct_02039208(0, gPowerTable[power].mUnk_00->mUnk_34 >> 1, 0);
+Vector ComputeHalfHeightOffset(s32 power) {
+    return Vector(0, gPowerTable[power].mRecord->mHeight >> 1, 0);
 }
 
 UnkStruct_020fc9f8::UnkStruct_020fc9f8() {

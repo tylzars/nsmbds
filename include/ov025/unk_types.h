@@ -30,8 +30,8 @@ public:
 
     /* 3f4 */ s32 mUnk_3f4[2];
     /* 3fc */ Unk021416c4Fn *mCurrentFuncEntry;
-    /* 400 */ UnkStruct_02039208 mUnk_400;
-    /* 410 */ UnkStruct_02039208 mUnk_410;
+    /* 400 */ Vector mUnk_400;
+    /* 410 */ Vector mUnk_410;
     /* 420 */ s32 mUnk_420;
     /* 424 */ u8 pad_424[4];
     /* 428 */ u16 mUnk_428;
@@ -54,7 +54,7 @@ class Pukupuku;
 
 typedef BOOL (Pukupuku::*Unk0213cf84Fn)();
 
-class UnkStruct_020a4820;
+class Collider;
 
 class Pukupuku : public UnkStruct_020cee34 {
 public:
@@ -72,8 +72,8 @@ public:
     virtual void ReactToProjectile();
     virtual void ReactToPlayerAttack();
     virtual void ReactToStomp();
-    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     virtual void func_v67();
     void func_ov025_0213d280();
     void func_ov025_0213d2c4();
@@ -93,7 +93,7 @@ public:
 
     /* 4bc */ s32 mUnk_4bc[5];
     /* 4d0 */ Unk0213cf84Fn *mCurrentFuncEntry;
-    /* 4d4 */ UnkStruct_02039208 mUnk_4d4;
+    /* 4d4 */ Vector mUnk_4d4;
     /* 4e4 */ s32 mUnk_4e4;
     /* 4e8 */ s32 mUnk_4e8;
     /* 4ec */ s32 mUnk_4ec[256];
@@ -150,7 +150,7 @@ extern const s32 data_ov025_02141464[];
 extern const s32 data_ov025_02141470[];
 extern const Unk0216c014 data_ov025_02141480;
 extern const s32 data_ov025_02141490[];
-extern const Unk020a47a0 data_ov025_021414a0[];
+extern const ColliderParams data_ov025_021414a0[];
 
 extern Unk021416c4Fn data_ov025_02141e20;
 extern Unk021416c4Fn data_ov025_02141e28;

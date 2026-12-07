@@ -62,10 +62,10 @@ public:
     /* 3f4 */ UnkStruct_02018b68 mUnk_3f4[5];
     /* 41c */ u8 pad_41c[0x4bc - 0x41c];
     /* 4bc */ Unk020abcfc mUnk_4bc;
-    /* 528 */ Unk0200ace4 mUnk_528;
-    /* 538 */ UnkStruct_020a4820 mUnk_538[3];
+    /* 528 */ BoundsRect mUnk_528;
+    /* 538 */ Collider mUnk_538[3];
     /* 748 */ UnkStruct_020030e8 mUnk_748[2];
-    /* 828 */ UnkStruct_020391e8 mUnk_828;
+    /* 828 */ PlaneVector mUnk_828;
     /* 834 */ Unk021330a4A mUnk_834[2];
     /* 84c */ UnkStruct_020030d8 mUnk_84c[3];
     /* 870 */ UnkStruct_020030d8 mUnk_870[2];
@@ -88,7 +88,7 @@ public:
     /* 8b9 */ u8 pad_8b9[3];
 };
 
-class UnkStruct_020a4820;
+class Collider;
 
 class UnkStruct_021331e8 : public ReactiveObject {
 public:
@@ -105,7 +105,7 @@ public:
     virtual void func_v47();
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     void func_ov020_02131bbc();
     BOOL func_ov020_02131c54();
     BOOL func_ov020_02131f7c();

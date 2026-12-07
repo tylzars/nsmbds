@@ -12,7 +12,7 @@
 #include "code_0207ff4c.h"
 #include "code_02080050.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 static inline Unk0215fe4cFn func_ov054_0216e2c0_inline();
 static inline Unk0215fe4cFn func_ov054_0216e2f0_inline();
@@ -330,8 +330,8 @@ void ValueGauge::AdvanceFollowFrameOffset() {
     EnterLaunchStateByIndex(1);
 }
 
-void ValueGauge::FillLaunchVelocity(UnkStruct_02039208 *outVelocity, UnkStruct_02039208 *iconPosition, s32 iconIndex) {
-    UnkStruct_02039208 velocity(0, 0x1000, 0x100000);
+void ValueGauge::FillLaunchVelocity(Vector *outVelocity, Vector *iconPosition, s32 iconIndex) {
+    Vector velocity(0, 0x1000, 0x100000);
     SlotPlayer *currentSlotObject = GetCurrentSlotObject();
     if (currentSlotObject != 0) {
         s32 horizontalGap = currentSlotObject->mPos.x - iconPosition->x;
@@ -347,12 +347,12 @@ void ValueGauge::FillLaunchVelocity(UnkStruct_02039208 *outVelocity, UnkStruct_0
     outVelocity->z = velocity.z;
 }
 
-void ValueGauge::CreateContentAtIcon(UnkStruct_02039208 *iconPosition, s32 iconIndex) {
+void ValueGauge::CreateContentAtIcon(Vector *iconPosition, s32 iconIndex) {
     CreateWithStartValues(0x1f, 0x1887, iconPosition, 0, 0, 0);
 }
 
-void ValueGauge::CreateContentWithVelocityAtIcon(UnkStruct_02039208 *iconPosition, s32 iconIndex) {
-    UnkStruct_02039208 velocity(0, 0x6000, 0x100000);
+void ValueGauge::CreateContentWithVelocityAtIcon(Vector *iconPosition, s32 iconIndex) {
+    Vector velocity(0, 0x6000, 0x100000);
     FillLaunchVelocity(&velocity, iconPosition, iconIndex);
     iconPosition->CreateWithVelocityAtThis(&velocity);
 }
@@ -384,7 +384,7 @@ void ValueGauge::AdvanceLaunchIcons() {
         screenBaseVertical += 0x8000 - MUL_FIXED12_ROUNDED(viewScaleVertical, 0x8000);
         for (s32 iconIndex = 0; iconIndex < 5; iconIndex++) {
             if ((iconMask & (1 << iconIndex)) != 0) {
-                UnkStruct_02039208 iconPosition(viewLeft, screenBaseVertical, 0x100000);
+                Vector iconPosition(viewLeft, screenBaseVertical, 0x100000);
                 iconHorizontalOffset = mIconPositions[iconIndex].mUnk_00 << 12;
                 iconVerticalOffset = ((mIconOffsetY + mIconPositions[iconIndex].mUnk_02) << 12) + 0x8000;
                 s32 scaledVertical = MUL_FIXED12_ROUNDED(iconVerticalOffset, zoom);
@@ -419,7 +419,7 @@ s32 ValueGauge::AdvanceOnExecute() {
 
 s32 ValueGauge::DrawObject() {
     if (mIconMask != 0) {
-        UnkStruct_020391e8 v1(data_0208770c, data_020876fc);
+        PlaneVector v1(data_0208770c, data_020876fc);
         s32 v2;
         for (v2 = 0; v2 < 5; v2++) {
             if ((mIconMask & (1 << v2)) != 0) {

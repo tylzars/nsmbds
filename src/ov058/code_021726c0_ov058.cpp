@@ -12,9 +12,9 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
-const Unk020a47a0 data_ov058_02173638 = {0, 0, 0x10000, 0x10000, 5, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
+const ColliderParams data_ov058_02173638 = {0, 0, 0x10000, 0x10000, 5, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
 Process *func_ov058_02173184(void) {
     return new Togepuku;
 }
@@ -49,7 +49,7 @@ BOOL Togepuku::func_ov058_02172dd8() {
         s8 v2 = FindNearestSlotObject(0, 0)->mOwnerSlot;
         AdvancePosByVelocity();
         ApproachTargetVelocityX();
-        UnkStruct_02039208 *v6 = &data_ov000_020caed8[v2];
+        Vector *v6 = &data_ov000_020caed8[v2];
         mPos.x += v6->x;
         if (mPos.y + 0x10000 < data_ov000_020cae0c[gCurrentSlot]) {
             mVelocity.y += 0x200;
@@ -78,19 +78,19 @@ BOOL Togepuku::func_ov058_02172dd8() {
         mFacing = (mVelocity.x & 0x80000000) >> 31;
         s32 v4 = mTargetVelocity.x;
         if (v4 > 0 && mVelocity.x > -0x200) {
-            mRotation.mUnk_06 += 0x400;
+            mRotation.mAngleY += 0x400;
             s16 v5 = data_ov000_020c4ec8[0];
-            if (mRotation.mUnk_06 > v5) {
-                mRotation.mUnk_06 = v5;
+            if (mRotation.mAngleY > v5) {
+                mRotation.mAngleY = v5;
             }
         } else if (v4 < 0 && mVelocity.x < 0x200) {
-            mRotation.mUnk_06 -= 0x400;
+            mRotation.mAngleY -= 0x400;
             s16 v5 = data_ov000_020c4ec8[1];
-            if (mRotation.mUnk_06 < v5) {
-                mRotation.mUnk_06 = v5;
+            if (mRotation.mAngleY < v5) {
+                mRotation.mAngleY = v5;
             }
         }
-        func_020433f8(&mRotation.mUnk_04, func_02043b6c(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]),
+        func_020433f8(&mRotation.mAngleX, func_02043b6c(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]),
                       0x180);
         mTogepukuNsbmdAndNsbca.mUnk_90.func_0201feb8();
         if (mUnk_4b4 != 0) {
@@ -115,7 +115,7 @@ BOOL Togepuku::func_ov058_02172c9c() {
         s8 v3 = v1->mOwnerSlot;
         AdvancePosByVelocity();
         ApproachTargetVelocityY();
-        UnkStruct_02039208 *v4 = &data_ov000_020caed8[v3];
+        Vector *v4 = &data_ov000_020caed8[v3];
         mPos.x += v4->x;
         if (mPos.y + 0x10000 > data_ov000_020cae0c[gCurrentSlot]) {
             SetCurrentFunc(&Togepuku::func_ov058_02172b4c);
@@ -124,7 +124,7 @@ BOOL Togepuku::func_ov058_02172c9c() {
         if (mVelocity.y == mVerticalTarget) {
             mVerticalTarget = 0x4e00;
         }
-        func_020433f8(&mRotation.mUnk_04, func_02043b6c(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]),
+        func_020433f8(&mRotation.mAngleX, func_02043b6c(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]),
                       0x400);
         mTogepukuNsbmdAndNsbca.mUnk_90.func_0201feb8();
     }
@@ -148,7 +148,7 @@ BOOL Togepuku::func_ov058_02172b4c() {
     } else {
         AdvancePosByVelocity();
         ApproachTargetVelocityY();
-        func_020433f8(&mRotation.mUnk_04, func_02043b6c(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]),
+        func_020433f8(&mRotation.mAngleX, func_02043b6c(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]),
                       0x200);
         if (mVelocity.y < 0 && mPos.y + 0x10000 < data_ov000_020cae0c[gCurrentSlot]) {
             mVelocity.y = -0x1800;
@@ -182,7 +182,7 @@ s32 Togepuku::TryInitOnCreate() {
     mScale.y = 0x2000;
     mScale.z = 0x2000;
     mFacing = func_ov000_0209acd4(this, &mPos);
-    mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
     mCenterOffset.x = 0;
     mCenterOffset.y = 0;
     mCenterOffset.z = 0;
@@ -201,7 +201,7 @@ void Togepuku::func_ov058_02172908() {
     s32 v1 = data_ov000_020cadac[gCurrentSlot];
     if ((mPrevPos.y <= v1 && v2 < mPos.y) || (mPos.y < v2 && v1 <= mPrevPos.y)) {
         func_ov054_021646e0(mPos.x, 2);
-        UnkStruct_02039208 v3;
+        Vector v3;
         v3.func_ov010_02105640_inline(mPos.x, v2, mPos.z);
         CreateEmitterAt(0x10e, &v3);
         CreateEmitterAt(0x10f, &v3);
@@ -223,11 +223,11 @@ BOOL Togepuku::AdvanceNormalState() {
 }
 
 s32 Togepuku::DrawObject() {
-    UnkStruct_02039208 v1 = mPos;
-    UnkStruct_020391f8 v2 = mRotation;
+    Vector v1 = mPos;
+    Rotation v2 = mRotation;
     func_ov000_020a04c0(&v1, &v2, 1);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    ConcatRotationsYXZ(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
     RefreshDrawScale();
     mTogepukuNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
     mTogepukuNsbmdAndNsbca.DrawWithScale(&mDrawScale);

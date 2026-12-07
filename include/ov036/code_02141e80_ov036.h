@@ -9,7 +9,7 @@ class Donketu;
 
 typedef BOOL (Donketu::*Unk02143784Fn)();
 
-class UnkStruct_020a4820;
+class Collider;
 
 class Donketu : public UnkStruct_020cee34 {
 public:
@@ -21,8 +21,8 @@ public:
     virtual void ReactToMovingPlayer();
     virtual void func_v47();
     virtual void ReactToGroundPoundDive();
-    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     BOOL func_ov036_02142204();
     BOOL func_ov036_021422c0();
     BOOL func_ov036_02142420();
@@ -68,7 +68,7 @@ extern const s32 data_ov036_02143568[2];
 extern const s32 data_ov036_02143570[2];
 extern const Unk0216c014 data_ov036_02143578;
 extern const Unk0216c014 data_ov036_02143584;
-extern const Unk020a47a0 data_ov036_02143590;
+extern const ColliderParams data_ov036_02143590;
 extern Unk02143784Fn data_ov036_021438a0;
 extern Unk02143784Fn data_ov036_021438a8;
 extern Unk02143784Fn data_ov036_021438b0;

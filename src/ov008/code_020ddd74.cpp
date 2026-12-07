@@ -16,11 +16,11 @@
 #include "code_02060f04.h"
 #include "code_02061ac4.h"
 
-static inline Vec3 *func_ov008_020de424_inline(UnkStruct_02039208 *p) {
+static inline Vec3 *func_ov008_020de424_inline(Vector *p) {
     return p;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
 inline UnkStruct_020e5940::~UnkStruct_020e5940() {}
 

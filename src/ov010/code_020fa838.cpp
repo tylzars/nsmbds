@@ -348,7 +348,7 @@ void ResetFollowXAndHoldTimer(void) {
     gZoomHoldTimer = 0;
 }
 
-void UnkStruct_02039208::UpdateSlotPositionsAndZoom(u32 b, u8 rectId) {
+void Vector::UpdateSlotPositionsAndZoom(u32 b, u8 rectId) {
     s32 objectX;
     u32 v1 = b & 3;
     u32 v2 = b & 0x80000000;
@@ -403,8 +403,8 @@ void UnkStruct_02039208::UpdateSlotPositionsAndZoom(u32 b, u8 rectId) {
                 v8 = -v8;
             }
             s32 newX = objectX + v8;
-            UnkStruct_02039208 *positionPointer = &object->mPos;
-            UnkStruct_02039208 position(*positionPointer);
+            Vector *positionPointer = &object->mPos;
+            Vector position(*positionPointer);
             if (v3 != 0) {
                 ApproachTargetValue(&gFollowX[i], b == 0 ? newX : position.x, 0x3000);
                 position.x = gFollowX[i];

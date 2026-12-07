@@ -14,7 +14,7 @@
 #include "ov100/code_02186b1c_ov100.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Process *func_ov100_02187abc(void) {
     return new UnkStruct_02189664();
@@ -70,9 +70,9 @@ BOOL UnkStruct_02189664::func_ov100_02187814(s32 a) {
         mCurrentFuncStep++;
         mUnk_56e = 0x40;
     } else if (mCurrentFuncStep == -1) {
-        mRotation.mUnk_08 = mRotation.mUnk_08 & -0x8000;
+        mRotation.mAngleZ = mRotation.mAngleZ & -0x8000;
     } else {
-        mRotation.mUnk_08 = mRotation.mUnk_08 + 0x200;
+        mRotation.mAngleZ = mRotation.mAngleZ + 0x200;
         mUnk_56e--;
         if (mUnk_56e == 0) {
             mUnk_56d = 0x60;
@@ -99,7 +99,7 @@ s32 UnkStruct_02189664::TryInitOnCreate() {
     mUnk_484[0].AddToList();
     mUnk_484[1].SetupFromArgs(this, 0, 0, 0x8000, -(v2 - 0x4000), v2 - 0x4000, -0x8000, 0, 0);
     mUnk_484[1].AddToList();
-    mRotation.mUnk_08 = 0;
+    mRotation.mAngleZ = 0;
     mUnk_56d = 0x40;
     mCurrentFunc = 0;
     SetCurrentFunc(&UnkStruct_02189664::func_ov100_021878ac, 0);
@@ -108,7 +108,7 @@ s32 UnkStruct_02189664::TryInitOnCreate() {
 
 BOOL UnkStruct_02189664::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
-    u16 v1 = mRotation.mUnk_08;
+    u16 v1 = mRotation.mAngleZ;
     mUnk_484[0].mAngle = v1;
     mUnk_484[1].mAngle = v1 + 0x8000;
     mUnk_484[0].RefreshPointsFromOwner();
@@ -119,7 +119,7 @@ BOOL UnkStruct_02189664::AdvanceNormalState() {
 
 s32 UnkStruct_02189664::DrawObject() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    func_0204485c(&data_0208b6e8, mRotation.mUnk_08);
+    func_0204485c(&data_0208b6e8, mRotation.mAngleZ);
     mUnk_3f4.mUnk_60 = data_0208b6e8;
     mUnk_3f4.DrawWithScale(&mScale);
     return TRUE;

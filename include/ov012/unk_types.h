@@ -58,7 +58,7 @@ public:
     /* 430 */ UnkStruct_020030e8 mUnk_430;
     /* 4a0 */ TileFollower mUnk_4a0;
     /* 514 */ Unk02132378Fn mCurrentFunc;
-    /* 51c */ UnkStruct_02039208 mUnk_51c;
+    /* 51c */ Vector mUnk_51c;
     /* 52c */ u32 mUnk_52c;
     /* 530 */ s8 mCurrentFuncStep;
     /* 531 */ u8 pad_531[3];

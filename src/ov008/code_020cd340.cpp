@@ -38,7 +38,7 @@
 
 u32 data_ov008_020e59b4[8] = {0x682, 0x683, 0x684, 0x685, 0x686, 0x687, 0x688, 0x689};
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
 
 Process *func_ov008_020cd950(void) {
@@ -52,9 +52,9 @@ s32 UnkStruct_020e59dc::TryInitOnCreate() {
     mPos.x = 0;
     mPos.y = 0;
     mPos.z = 0;
-    mRotation.mUnk_04 = 0;
-    mRotation.mUnk_06 = 0;
-    mRotation.mUnk_08 = 0;
+    mRotation.mAngleX = 0;
+    mRotation.mAngleY = 0;
+    mRotation.mAngleZ = 0;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
@@ -81,8 +81,8 @@ s32 UnkStruct_020e59dc::Release() {
 void UnkStruct_020e59dc::NotifyEndRequested() {}
 
 s32 UnkStruct_020e59dc::DrawObject() {
-    UnkStruct_02039208 a;
-    UnkStruct_02039208 b;
+    Vector a;
+    Vector b;
     s16 d = *(s16 *) &data_ov000_020caa38->mExtraVelocity.x;
     a.y = 0;
     for (s32 i = 0; i < 8; i++) {

@@ -22,11 +22,11 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-static inline SlotPlayer *func_ov087_0217f388_inline2(UnkStruct_020a4820 *b) {
+static inline SlotPlayer *func_ov087_0217f388_inline2(Collider *b) {
     return (SlotPlayer *) b->mOwner;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
@@ -45,7 +45,7 @@ BOOL LoadWaterlandUzuFiles(void) {
     return TRUE;
 }
 
-void func_ov087_0217f388(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
+void func_ov087_0217f388(Collider *a, Collider *b) {
     SlotPlayer *v2 = (SlotPlayer *) a->mOwner;
     SlotPlayer *v1 = func_ov087_0217f388_inline2(b);
     if (!func_ov087_0217f388_inline(v1->mGroup, 1)) {
@@ -55,8 +55,8 @@ void func_ov087_0217f388(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
         a->mUnk_a0 = a->mUnk_a0 & ~1;
         return;
     }
-    UnkStruct_02039208 *v9 = &v2->mPos;
-    UnkStruct_02039208 *v8 = &v1->mPos;
+    Vector *v9 = &v2->mPos;
+    Vector *v8 = &v1->mPos;
     s32 v3 = v8->x - v9->x;
     s32 v4 = v8->y - v9->y;
     if (v3 < 0) {
@@ -127,9 +127,9 @@ s32 WaterlandUzu::TryInitOnCreate() {
 
 s32 WaterlandUzu::DrawObject() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    func_02044888(&data_0208b6e8, mRotation.mUnk_06);
-    func_020448b4(&data_0208b6e8, mRotation.mUnk_04 + 0x800);
-    func_0204485c(&data_0208b6e8, mRotation.mUnk_08);
+    func_02044888(&data_0208b6e8, mRotation.mAngleY);
+    func_020448b4(&data_0208b6e8, mRotation.mAngleX + 0x800);
+    func_0204485c(&data_0208b6e8, mRotation.mAngleZ);
     mWaterlandUzuNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
     mWaterlandUzuNsbmdAndNsbca.DrawWithScale(&mScale);
     return TRUE;
@@ -165,7 +165,7 @@ BOOL WaterlandUzu::AdvanceCurrentFuncOrDefault(s32 a) {
 }
 
 void WaterlandUzu::func_ov087_0217ee2c() {
-    UnkStruct_02039208 v1;
+    Vector v1;
     s32 v2 = mPos.x;
     s32 v4 = mPos.z;
     s32 v3 = mPos.y + 0x60000;
@@ -248,5 +248,5 @@ BOOL WaterlandUzu::func_ov087_0217eba4(s32 a) {
 }
 
 Unk0204c9a4W data_ov087_0217f89c = {{func_ov087_0217f4c0, 0xe2, 0xbd}, LoadWaterlandUzuFiles};
-const Unk0200ace4 data_ov087_0217f5d0 = {0, 0x30000, 0x10000, 0x30000};
-const Unk020a47a0 data_ov087_0217f5e0 = {0, 0x50000, 0x50000, 0x90000, 4, 0, 0x21, 0, 0, func_ov087_0217f388};
+const BoundsRect data_ov087_0217f5d0 = {0, 0x30000, 0x10000, 0x30000};
+const ColliderParams data_ov087_0217f5e0 = {0, 0x50000, 0x50000, 0x90000, 4, 0, 0x21, 0, 0, func_ov087_0217f388};

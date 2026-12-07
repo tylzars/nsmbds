@@ -65,7 +65,7 @@ BOOL UnkStruct_02188fe8::AdvanceNormalState() {
     UnkStruct_020030e8 *v3 = v1 + mUnk_468->mUnk_04;
     for (; v1 < v3; v1++) {
         if (mUnk_479 != 0) {
-            s16 v4 = v2->mUnk_0c + mRotation.mUnk_08;
+            s16 v4 = v2->mUnk_0c + mRotation.mAngleZ;
             if (v4 >= -0x3f00 && v4 <= 0x3f00) {
                 v1->AddToList();
                 v1->mAngle = v4;

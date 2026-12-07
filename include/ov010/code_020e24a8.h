@@ -38,7 +38,7 @@ struct Unk02126414 {
     /* 08 */ u32 mUnk_08;
 };
 
-void SlotColliderCallback(UnkStruct_020a4820 *self, UnkStruct_020a4820 *other);
+void SlotColliderCallback(Collider *self, Collider *other);
 
 extern const u8 gHoldFrameCounts[4];
 extern const u8 gQuarterFrameCounts[4];
@@ -50,9 +50,9 @@ extern const s32 gSlotKindVelocityXs[2];
 extern const Unk0216c014 data_ov010_0212189c;
 extern const Unk0216c014 data_ov010_021218a8;
 extern const Unk0216c014 data_ov010_021218b4;
-extern const Unk0200ace4 gProjectileBoundsRect;
-extern const Unk020a47a0 gOverlapColliderParams;
-extern const Unk020a47a0 gSlotColliderParams;
+extern const BoundsRect gProjectileBoundsRect;
+extern const ColliderParams gOverlapColliderParams;
+extern const ColliderParams gSlotColliderParams;
 extern const s32 gSlopeVelocityXs[5][2];
 extern const s32 gSlopeVelocityYs[5][2];
 extern const s32 gKindThreeSlopeVelocityXs[5][2];

@@ -186,8 +186,8 @@ void CoinIcons::ResetPulse() {
     UnkStruct_020030d8 *scalePtr;
     UnkStruct_020030d8 *scaleEndPtr;
     for (scalePtr = &mIconScales[0], scaleEndPtr = scalePtr + 6; scalePtr != scaleEndPtr; scalePtr++) {
-        scalePtr->mUnk_04 = 0x1000;
-        scalePtr->mUnk_08 = 0x1000;
+        scalePtr->mX = 0x1000;
+        scalePtr->mY = 0x1000;
     }
     MI_CpuFill8(mPulseAngles, 0, 12);
     mPulseBits = 0;
@@ -288,8 +288,8 @@ void CoinIcons::AdvanceFollowCoinCount(PlayerPanel *panel, s32 winnerSlot) {
                         pulseStrength = 0x333;
                     }
                     s32 pulseScale = ((s32) (((s64) pulseStrength * sineValue + 0x800) >> 12)) + 0x1000;
-                    scalePtr->mUnk_04 = pulseScale;
-                    scalePtr->mUnk_08 = pulseScale;
+                    scalePtr->mX = pulseScale;
+                    scalePtr->mY = pulseScale;
                 } else if (*anglePtr < 0x8000) {
                     mPulseBits |= 1 << i;
                 }
@@ -655,8 +655,8 @@ void WinMarks::Init(PlayerPanel *a) {
     mNewMarkIndex = 0xff;
     mTimer = 0;
     mWinCount = gWinsBySlot[a->mSlotIndex];
-    mMarkScale.mUnk_04 = 0x1000;
-    mMarkScale.mUnk_08 = 0x1000;
+    mMarkScale.mX = 0x1000;
+    mMarkScale.mY = 0x1000;
     EnterStateByIndex(0, a);
 }
 
@@ -696,8 +696,8 @@ void WinMarks::AdvanceShowWins(PlayerPanel *panel) {
 }
 
 BOOL WinMarks::EnterShrinkNewMarkState(PlayerPanel *a) {
-    mMarkScale.mUnk_04 = 0x2000;
-    mMarkScale.mUnk_08 = 0x2000;
+    mMarkScale.mX = 0x2000;
+    mMarkScale.mY = 0x2000;
     mShownMarkBits |= 1 << mNewMarkIndex;
     mTimer = 20;
     return 1;
@@ -705,13 +705,13 @@ BOOL WinMarks::EnterShrinkNewMarkState(PlayerPanel *a) {
 
 void WinMarks::AdvanceShrinkNewMark(PlayerPanel *a) {
     if (mTimer == 0) {
-        mMarkScale.mUnk_04 = 0x1000;
-        mMarkScale.mUnk_08 = 0x1000;
+        mMarkScale.mX = 0x1000;
+        mMarkScale.mY = 0x1000;
         mBlinkRemaining = 5;
         EnterStateByIndex(3, a);
     } else {
-        mMarkScale.mUnk_04 -= 0xcd;
-        mMarkScale.mUnk_08 = mMarkScale.mUnk_04;
+        mMarkScale.mX -= 0xcd;
+        mMarkScale.mY = mMarkScale.mX;
     }
 }
 
@@ -774,10 +774,10 @@ void WinMarks::DrawMarks(PlayerPanel *panel) {
     paletteIndex = 0;
     for (i = 0; i < 3; i++, markImageIndexPtr++) {
         if (mShownMarkBits >> i & 1) {
-            volatile UnkStruct_020391e8 markScale(0x1000, 0x1000);
+            volatile PlaneVector markScale(0x1000, 0x1000);
             if (mNewMarkIndex == i) {
-                markScale.mUnk_04 = mMarkScale.mUnk_04;
-                markScale.mUnk_08 = mMarkScale.mUnk_08;
+                markScale.mX = mMarkScale.mX;
+                markScale.mY = mMarkScale.mY;
             }
             func_0200421c(*markImageIndexPtr, layout->mUnk_34, 0, 0, 0, (s64) (&markScale), 0, 0, 0, 0, 0);
         }

@@ -47,8 +47,8 @@ void UnkStruct_020bfab8::ClearBlinkValuesAndOffset() {
         mEntries[i].mBlinkFrames = 0;
         mCounters[i].mValue = 0;
     }
-    mOffset.mUnk_04 = 0;
-    mOffset.mUnk_08 = 0;
+    mOffset.mX = 0;
+    mOffset.mY = 0;
 }
 
 void UnkStruct_020bfab8::AdvanceBlinkingAndOffsetMove() {
@@ -65,8 +65,8 @@ void UnkStruct_020bfab8::DrawEntriesAndCounters() {
         s32 counterColumn;
         if (mEntries[i].mIsShown != 0 && (mEntries[i].mIsBlinking == 0 || mEntries[i].mIsBlinkOn != 0)) {
             drawMode = mEntries[i].mDrawMode;
-            DrawEntryByIndex(i, (mOffset.mUnk_04 + mEntries[i].mPosX) >> 12,
-                             (mOffset.mUnk_08 + mEntries[i].mPosY) >> 12, drawMode, -1);
+            DrawEntryByIndex(i, (mOffset.mX + mEntries[i].mPosX) >> 12, (mOffset.mY + mEntries[i].mPosY) >> 12,
+                             drawMode, -1);
         }
         s32 shownValue;
         s32 value = mCounters[i].mValue;
@@ -81,8 +81,8 @@ void UnkStruct_020bfab8::DrawEntriesAndCounters() {
             digitCount++;
         }
         if (mCounters[i].mIsShown != 0 && (mCounters[i].mIsBlinking == 0 || mCounters[i].mIsBlinkOn != 0)) {
-            counterColumn = (mOffset.mUnk_04 + mCounters[i].mPosX) >> 12;
-            s32 counterLine = (mOffset.mUnk_08 + mCounters[i].mPosY) >> 12;
+            counterColumn = (mOffset.mX + mCounters[i].mPosX) >> 12;
+            s32 counterLine = (mOffset.mY + mCounters[i].mPosY) >> 12;
             drawMode = mCounters[i].mDrawMode;
             s32 alignment = mCounters[i].mAlignment;
             s32 glyphBase = mCounters[i].mGlyphBase;
@@ -99,7 +99,7 @@ void UnkStruct_020bfab8::DrawEntriesAndCounters() {
                     DrawEntryOnScreenWithNullMatrix(data_ov129_0211bc44[i + 14], counterColumn, counterLine, drawMode,
                                                     -1);
                 }
-                counterColumn = ((mOffset.mUnk_04 + mCounters[i].mPosX) >> 12) + 4;
+                counterColumn = ((mOffset.mX + mCounters[i].mPosX) >> 12) + 4;
             }
             if (mUsesSixDigitDraw == 1) {
                 DrawSixDigitNumber(counterColumn, counterLine, shownValue, drawMode, -1, alignment, glyphBase);
@@ -116,15 +116,15 @@ void UnkStruct_020bfab8::DrawEntriesAndCounters() {
                 mMarkerFrameIndex ^= 1;
             }
             s32 markerIndex = mMarkerFrameIndex;
-            s32 markerLeftColumn = (mMarkerLeftPosX + mOffset.mUnk_04) >> 12;
-            s32 markerLine = (mOffset.mUnk_08 + mCounters[i].mPosY) >> 12;
+            s32 markerLeftColumn = (mMarkerLeftPosX + mOffset.mX) >> 12;
+            s32 markerLine = (mOffset.mY + mCounters[i].mPosY) >> 12;
             if (mUnk_ee == 0) {
                 markerLine -= 16;
             }
             if (mUsesSixDigitDraw == 1) {
                 DrawEntryOnScreenWithNullMatrix(data_ov129_0211d498[markerIndex], markerLeftColumn - 16, markerLine,
                                                 drawMode, -1);
-                s32 v14 = (mMarkerRightPosX + mOffset.mUnk_04) >> 12;
+                s32 v14 = (mMarkerRightPosX + mOffset.mX) >> 12;
                 if (mUnk_ee == 0) {
                     v14 += 8;
                 } else if (mLocalAlignment == 0) {
@@ -143,7 +143,7 @@ void UnkStruct_020bfab8::DrawEntriesAndCounters() {
                 }
                 DrawEntryOnScreenWithNullMatrix(data_ov129_0211d498[markerIndex], markerLeftColumn, markerLine,
                                                 drawMode, -1);
-                s32 v14 = (mMarkerRightPosX + mOffset.mUnk_04) >> 12;
+                s32 v14 = (mMarkerRightPosX + mOffset.mX) >> 12;
                 if (mUnk_ee == 0) {
                     v14 += 12;
                 } else if (mLocalAlignment == 0) {
@@ -162,9 +162,9 @@ void UnkStruct_020bfab8::DrawEntriesAndCounters() {
 s32 UnkStruct_020bfab8::ComputeCounterPosY(s32 playerIndex) {
     if (mHasOffsetMoveStarted != 0) {
         s32 v1 = GetScreenGap();
-        return mOffset.mUnk_08 + mCounters[playerIndex].mPosY + 786432 + (v1 << 12);
+        return mOffset.mY + mCounters[playerIndex].mPosY + 786432 + (v1 << 12);
     } else {
-        return mOffset.mUnk_08 + mCounters[playerIndex].mPosY;
+        return mOffset.mY + mCounters[playerIndex].mPosY;
     }
 }
 
@@ -451,10 +451,10 @@ void UnkStruct_020bfab8::AdvanceOffsetMove() {
     if (mIsOffsetMoving == 0) {
         return;
     }
-    mOffset.mUnk_08 = mOffset.mUnk_08 + mOffsetSpeedPerCall;
+    mOffset.mY = mOffset.mY + mOffsetSpeedPerCall;
     mOffsetSpeedPerCall = mOffsetSpeedPerCall + 512;
-    if (mOffset.mUnk_08 >= mOffsetTargetY) {
-        mOffset.mUnk_08 = mOffsetTargetY;
+    if (mOffset.mY >= mOffsetTargetY) {
+        mOffset.mY = mOffsetTargetY;
         mIsOffsetMoving = 0;
     }
 }

@@ -98,7 +98,7 @@ BOOL Seesaw::func_ov089_0217e430(s32 a) {
         } else if (v1 > 0x7f) {
             v1 = 0x7f;
         }
-        s32 v2 = mRotation.mUnk_08 + v1;
+        s32 v2 = mRotation.mAngleZ + v1;
         if (v2 > 0x2000) {
             v1 = -(v1 >> 1);
             v2 = 0x2000;
@@ -123,7 +123,7 @@ BOOL Seesaw::func_ov089_0217e430(s32 a) {
             mUnk_509 = v3;
         }
         mUnk_50a = v1;
-        mRotation.mUnk_08 = v2;
+        mRotation.mAngleZ = v2;
         if (mUnk_504 != 0) {
             if ((gFlags & mFlagMask) == 0) {
                 SetCurrentFunc(&Seesaw::func_ov089_0217e5cc, 0);
@@ -137,7 +137,7 @@ void Seesaw::func_ov089_0217e42c() {}
 
 void Seesaw::func_ov089_0217e3c0() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    func_0204485c(&data_0208b6e8, mRotation.mUnk_08);
+    func_0204485c(&data_0208b6e8, mRotation.mAngleZ);
     mSeesawNsbmd.mUnk_60 = data_0208b6e8;
     mSeesawNsbmd.DrawWithScale(&mScale);
 }
@@ -151,7 +151,7 @@ s32 Seesaw::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mRotation.mUnk_08 = 0;
+    mRotation.mAngleZ = 0;
     mUnk_484.SetupFromArgs(this, 0, 0, 0x8000, 0x84000, -0x84000, 0, 0, 0);
     mUnk_484.mUnk_50 = 1;
     mCurrentFunc = 0;
@@ -167,7 +167,7 @@ s32 Seesaw::TryInitOnCreate() {
 
 BOOL Seesaw::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
-    mUnk_484.mAngle = mRotation.mUnk_08;
+    mUnk_484.mAngle = mRotation.mAngleZ;
     mUnk_484.RefreshPointsFromOwner();
     RequestEndIfOutOfBounds(0);
     return TRUE;

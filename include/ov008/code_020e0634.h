@@ -27,7 +27,7 @@ public:
     BOOL TryInitModelAndAnmEntries();
 
     /* 00 */ UnkStruct_02018fb8 mUnk_00;
-    /* c4 */ UnkStruct_02039208 mPos;
+    /* c4 */ Vector mPos;
     /* d4 */ u8 mUnk_d4;
     /* d5 */ u8 mUnk_d5;
     /* d6 */ u8 mUnk_d6;

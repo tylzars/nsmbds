@@ -42,11 +42,11 @@ static inline const s16 *func_ov129_02112668_inline(s32 i) {
     return &data_02080304[i];
 }
 
-static inline UnkStruct_020391e8 *func_ov129_0210dfb8_inline(MultiDraggedActor *a) {
+static inline PlaneVector *func_ov129_0210dfb8_inline(MultiDraggedActor *a) {
     return &a->mPos;
 }
 
-static inline void func_ov129_0210a924_inline(UnkStruct_02039208 *a, const Vec3 &b) {
+static inline void func_ov129_0210a924_inline(Vector *a, const Vec3 &b) {
     VEC_Subtract(a, &b, a);
 }
 
@@ -73,18 +73,18 @@ UnkStruct_0210d5cc *func_ov129_02110304() {
 }
 
 void MultiEdgeShot::Clear() {
-    mPos.mUnk_04 = 0;
-    mPos.mUnk_08 = 0;
-    mVelocity.mUnk_04 = 0;
-    mVelocity.mUnk_08 = 0;
+    mPos.mX = 0;
+    mPos.mY = 0;
+    mVelocity.mX = 0;
+    mVelocity.mY = 0;
     mIsActive = 0;
 }
 
-void MultiEdgeShot::Start(UnkStruct_020391e8 *startPos, UnkStruct_020391e8 *velocity) {
-    mPos.mUnk_04 = startPos->mUnk_04;
-    mPos.mUnk_08 = startPos->mUnk_08;
-    mVelocity.mUnk_04 = velocity->mUnk_04;
-    mVelocity.mUnk_08 = velocity->mUnk_08;
+void MultiEdgeShot::Start(PlaneVector *startPos, PlaneVector *velocity) {
+    mPos.mX = startPos->mX;
+    mPos.mY = startPos->mY;
+    mVelocity.mX = velocity->mX;
+    mVelocity.mY = velocity->mY;
     mIsActive = 1;
 }
 
@@ -92,9 +92,9 @@ void MultiEdgeShot::Advance() {
     if (mIsActive == 0) {
         return;
     }
-    mPos.mUnk_04 += mVelocity.mUnk_04;
-    mPos.mUnk_08 += mVelocity.mUnk_08;
-    if (mPos.mUnk_04 < -0x10000 || mPos.mUnk_04 >= 0x120000 || mPos.mUnk_08 < -0x20000 || mPos.mUnk_08 > 0xe0000) {
+    mPos.mX += mVelocity.mX;
+    mPos.mY += mVelocity.mY;
+    if (mPos.mX < -0x10000 || mPos.mX >= 0x120000 || mPos.mY < -0x20000 || mPos.mY > 0xe0000) {
         mIsActive = 0;
     }
 }
@@ -103,140 +103,140 @@ void MultiEdgeShot::Draw() {
     if (mIsActive == 0) {
         return;
     }
-    DrawEntriesOnLower(data_ov127_020b53c8, mPos.mUnk_04 / 4096, mPos.mUnk_08 / 4096, -1, -1);
+    DrawEntriesOnLower(data_ov127_020b53c8, mPos.mX / 4096, mPos.mY / 4096, -1, -1);
 }
 
-BOOL MultiEdgeShot::IsWithinRadius(UnkStruct_020391e8 *targetPos) {
-    UnkStruct_020391e8 delta = ComputePairDifference(&mPos, &targetPos->mUnk_04);
-    s32 verticalDelta = delta.mUnk_08;
-    s32 horizontalDelta = delta.mUnk_04;
+BOOL MultiEdgeShot::IsWithinRadius(PlaneVector *targetPos) {
+    PlaneVector delta = ComputePairDifference(&mPos, &targetPos->mX);
+    s32 verticalDelta = delta.mY;
+    s32 horizontalDelta = delta.mX;
     s32 verticalSquare = (s32) (((s64) verticalDelta * verticalDelta + 0x800) >> 12);
     s32 horizontalSquare = (s32) (((s64) horizontalDelta * horizontalDelta + 0x800) >> 12);
     return horizontalSquare + verticalSquare <= 0x24000;
 }
 
-void MultiDraggedActor::Reset(s32 touchIndex, UnkStruct_020391e8 *startPos) {
+void MultiDraggedActor::Reset(s32 touchIndex, PlaneVector *startPos) {
     mTouchIndex = touchIndex;
-    UnkStruct_020391e8 *posRef = &mPos;
-    UnkStruct_020391e8 *prevPosRef = &mPrevPos;
-    mPos.mUnk_04 = startPos->mUnk_04;
-    mPos.mUnk_08 = startPos->mUnk_08;
-    mPrevPos.mUnk_04 = posRef->mUnk_04;
-    mPrevPos.mUnk_08 = posRef->mUnk_08;
-    mHomePos.mUnk_04 = prevPosRef->mUnk_04;
-    mHomePos.mUnk_08 = prevPosRef->mUnk_08;
+    PlaneVector *posRef = &mPos;
+    PlaneVector *prevPosRef = &mPrevPos;
+    mPos.mX = startPos->mX;
+    mPos.mY = startPos->mY;
+    mPrevPos.mX = posRef->mX;
+    mPrevPos.mY = posRef->mY;
+    mHomePos.mX = prevPosRef->mX;
+    mHomePos.mY = prevPosRef->mY;
     mState = 1;
     mImageShownFrames = 0;
     mImageIndex = 0;
     mIsDragging = 0;
-    mVelocity.mUnk_04 = 0;
-    mVelocity.mUnk_08 = 0;
+    mVelocity.mX = 0;
+    mVelocity.mY = 0;
     mIsPushedThisCall = 0;
     mBlinkRemaining = 0;
     mIsMoveSoundPending = 0;
     mLivesRemaining = 3;
-    mTouchOffset.mUnk_04 = 0;
-    mTouchOffset.mUnk_08 = 14;
+    mTouchOffset.mX = 0;
+    mTouchOffset.mY = 14;
 }
 
 void MultiDraggedActor::AdvanceMoveToTouch() {
     mIsMoveSoundPending = 0;
     mIsPushedThisCall = 0;
-    mPrevPos.mUnk_04 = mPos.mUnk_04;
-    mPrevPos.mUnk_08 = mPos.mUnk_08;
+    mPrevPos.mX = mPos.mX;
+    mPrevPos.mY = mPos.mY;
     if (mBlinkRemaining > 0) {
         mBlinkRemaining--;
     }
     RefreshTouchPos();
     if (mState == 1) {
-        if (*(volatile s32 *) &mVelocity.mUnk_04 != 0 || mVelocity.mUnk_08 != 0) {
-            mPos.mUnk_04 += mVelocity.mUnk_04;
-            mPos.mUnk_08 += mVelocity.mUnk_08;
+        if (*(volatile s32 *) &mVelocity.mX != 0 || mVelocity.mY != 0) {
+            mPos.mX += mVelocity.mX;
+            mPos.mY += mVelocity.mY;
             s32 velocityLength = mVelocity.ComputeLength();
             if (velocityLength - 0x200 < 0) {
-                mVelocity.mUnk_04 = 0;
-                mVelocity.mUnk_08 = 0;
+                mVelocity.mX = 0;
+                mVelocity.mY = 0;
             } else if (mVelocity.TryNormalize() == 0) {
-                mVelocity.mUnk_04 = 0;
-                mVelocity.mUnk_08 = 0;
+                mVelocity.mX = 0;
+                mVelocity.mY = 0;
             } else {
                 mVelocity.MultiplyInPlace(velocityLength - 0x200);
             }
         } else if (data_0208b4c8[mTouchIndex].mDown != 0) {
-            UnkStruct_020391e8 dragDelta;
-            mPos.mUnk_04 = (data_0208b4c8[mTouchIndex].mX - mTouchOffset.mUnk_04) << 12;
-            mPos.mUnk_08 = (data_0208b4c8[mTouchIndex].mY - mTouchOffset.mUnk_08) << 12;
-            dragDelta.func_ov000_020a8de8_inline(mPos.mUnk_04 - mPrevPos.mUnk_04, mPos.mUnk_08 - mPrevPos.mUnk_08);
+            PlaneVector dragDelta;
+            mPos.mX = (data_0208b4c8[mTouchIndex].mX - mTouchOffset.mX) << 12;
+            mPos.mY = (data_0208b4c8[mTouchIndex].mY - mTouchOffset.mY) << 12;
+            dragDelta.func_ov000_020a8de8_inline(mPos.mX - mPrevPos.mX, mPos.mY - mPrevPos.mY);
             s32 dragDistance = dragDelta.ComputeLength();
             if (mIsDragging == 1 && dragDistance >= 0x10000) {
                 if (dragDelta.TryNormalize() != 0) {
-                    mPos.mUnk_04 = mPrevPos.mUnk_04;
-                    mPos.mUnk_08 = mPrevPos.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
+                    mPos.mX = mPrevPos.mX;
+                    mPos.mY = mPrevPos.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
                 }
             } else if (dragDistance >= 0x4000) {
                 if (dragDelta.TryNormalize() != 0) {
-                    mPos.mUnk_04 = mPrevPos.mUnk_04;
-                    mPos.mUnk_08 = mPrevPos.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
-                    mPos.mUnk_04 += dragDelta.mUnk_04;
-                    mPos.mUnk_08 += dragDelta.mUnk_08;
+                    mPos.mX = mPrevPos.mX;
+                    mPos.mY = mPrevPos.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
+                    mPos.mX += dragDelta.mX;
+                    mPos.mY += dragDelta.mY;
                 }
             } else {
-                s32 touchColumn = (data_0208b4c8[mTouchIndex].mX - mTouchOffset.mUnk_04) << 12;
-                s32 touchRow = (data_0208b4c8[mTouchIndex].mY - mTouchOffset.mUnk_08) << 12;
-                mPos.mUnk_04 = touchColumn;
-                mPos.mUnk_08 = touchRow;
+                s32 touchColumn = (data_0208b4c8[mTouchIndex].mX - mTouchOffset.mX) << 12;
+                s32 touchRow = (data_0208b4c8[mTouchIndex].mY - mTouchOffset.mY) << 12;
+                mPos.mX = touchColumn;
+                mPos.mY = touchRow;
                 mIsDragging = 1;
             }
             mIsMoveSoundPending = 1;
         }
     }
-    if (mPos.mUnk_04 < 0x10000) {
-        mPos.mUnk_04 = 0x10000;
-    } else if (mPos.mUnk_04 > 0xf0000) {
-        mPos.mUnk_04 = 0xf0000;
+    if (mPos.mX < 0x10000) {
+        mPos.mX = 0x10000;
+    } else if (mPos.mX > 0xf0000) {
+        mPos.mX = 0xf0000;
     }
-    if (mPos.mUnk_08 < 0x8000) {
-        mPos.mUnk_08 = 0x8000;
-    } else if (mPos.mUnk_08 > 0xa8000) {
-        mPos.mUnk_08 = 0xa8000;
+    if (mPos.mY < 0x8000) {
+        mPos.mY = 0x8000;
+    } else if (mPos.mY > 0xa8000) {
+        mPos.mY = 0xa8000;
     }
     AdvanceState();
 }
@@ -249,8 +249,8 @@ void MultiDraggedActor::AdvanceBlinkAndState() {
 }
 
 void MultiDraggedActor::RefreshTouchPos() {
-    mPrevTouchPos.mUnk_04 = mTouchPos.mUnk_04;
-    mPrevTouchPos.mUnk_08 = mTouchPos.mUnk_08;
+    mPrevTouchPos.mX = mTouchPos.mX;
+    mPrevTouchPos.mY = mTouchPos.mY;
     if (mIsDragging == 0) {
         BOOL isNewPress = 0;
         if (data_0208b4c8[mTouchIndex].mDown != 0) {
@@ -261,48 +261,47 @@ void MultiDraggedActor::RefreshTouchPos() {
         if (isNewPress == 0) {
             return;
         }
-        mTouchPos.mUnk_04 = data_0208b4c8[mTouchIndex].mX - mTouchOffset.mUnk_04;
-        mTouchPos.mUnk_08 = data_0208b4c8[mTouchIndex].mY - mTouchOffset.mUnk_08;
-        mPrevTouchPos.mUnk_04 = mTouchPos.mUnk_04;
-        mPrevTouchPos.mUnk_08 = mTouchPos.mUnk_08;
+        mTouchPos.mX = data_0208b4c8[mTouchIndex].mX - mTouchOffset.mX;
+        mTouchPos.mY = data_0208b4c8[mTouchIndex].mY - mTouchOffset.mY;
+        mPrevTouchPos.mX = mTouchPos.mX;
+        mPrevTouchPos.mY = mTouchPos.mY;
     } else {
         if (data_0208b4c8[mTouchIndex].mDown == 0) {
             mIsDragging = 0;
             return;
         }
-        mTouchPos.mUnk_04 = data_0208b4c8[mTouchIndex].mX - mTouchOffset.mUnk_04;
-        mTouchPos.mUnk_08 = data_0208b4c8[mTouchIndex].mY - mTouchOffset.mUnk_08;
+        mTouchPos.mX = data_0208b4c8[mTouchIndex].mX - mTouchOffset.mX;
+        mTouchPos.mY = data_0208b4c8[mTouchIndex].mY - mTouchOffset.mY;
     }
 }
 
 void MultiDraggedActor::RefreshTouchAndAdvanceState() {
-    mPrevPos.mUnk_04 = mPos.mUnk_04;
-    mPrevPos.mUnk_08 = mPos.mUnk_08;
+    mPrevPos.mX = mPos.mX;
+    mPrevPos.mY = mPos.mY;
     RefreshTouchPos();
     AdvanceState();
 }
 
-void MultiDraggedActor::StartPushedAwayFrom(UnkStruct_020391e8 *otherPosBeforeSeparation,
-                                            UnkStruct_020391e8 *otherPosAfterSeparation) {
+void MultiDraggedActor::StartPushedAwayFrom(PlaneVector *otherPosBeforeSeparation,
+                                            PlaneVector *otherPosAfterSeparation) {
     if (mIsPushedThisCall == 1) {
         return;
     }
     mIsPushedThisCall = 1;
-    UnkStruct_020391e8 awayDirection = ComputePairDifference(&mPos, &otherPosAfterSeparation->mUnk_04);
+    PlaneVector awayDirection = ComputePairDifference(&mPos, &otherPosAfterSeparation->mX);
     awayDirection.ComputeLength();
-    UnkStruct_020391e8 toOtherDelta(otherPosBeforeSeparation->mUnk_04 - mPrevPos.mUnk_04,
-                                    otherPosBeforeSeparation->mUnk_08 - mPrevPos.mUnk_08);
+    PlaneVector toOtherDelta(otherPosBeforeSeparation->mX - mPrevPos.mX, otherPosBeforeSeparation->mY - mPrevPos.mY);
     if (awayDirection.TryNormalize() != 0) {
         if (toOtherDelta.TryNormalize() != 0) {
-            s16 angleDifference = func_02043b6c(toOtherDelta.mUnk_08, toOtherDelta.mUnk_04) -
-                                  func_02043b6c(awayDirection.mUnk_08, awayDirection.mUnk_04);
+            s16 angleDifference =
+                func_02043b6c(toOtherDelta.mY, toOtherDelta.mX) - func_02043b6c(awayDirection.mY, awayDirection.mX);
             if (angleDifference < 0) {
                 angleDifference = -angleDifference;
             }
-            s32 verticalAway = awayDirection.mUnk_08;
-            s32 horizontalAway = awayDirection.mUnk_04;
-            mVelocity.mUnk_04 = horizontalAway;
-            mVelocity.mUnk_08 = verticalAway;
+            s32 verticalAway = awayDirection.mY;
+            s32 horizontalAway = awayDirection.mX;
+            mVelocity.mX = horizontalAway;
+            mVelocity.mY = verticalAway;
             if (angleDifference >= 0x6000) {
                 mVelocity.MultiplyInPlace(0x1000);
             } else if (angleDifference >= 0x4000) {
@@ -311,10 +310,10 @@ void MultiDraggedActor::StartPushedAwayFrom(UnkStruct_020391e8 *otherPosBeforeSe
                 mVelocity.MultiplyInPlace(0x2000);
             }
         } else {
-            s32 verticalAway = awayDirection.mUnk_08;
-            s32 horizontalAway = awayDirection.mUnk_04;
-            mVelocity.mUnk_04 = horizontalAway;
-            mVelocity.mUnk_08 = verticalAway;
+            s32 verticalAway = awayDirection.mY;
+            s32 horizontalAway = awayDirection.mX;
+            mVelocity.mX = horizontalAway;
+            mVelocity.mY = verticalAway;
             mVelocity.MultiplyInPlace(0x2000);
         }
     }
@@ -332,7 +331,7 @@ void MultiDraggedActor::AdvanceState() {
             mImageShownFrames = 0;
             mImageIndex++;
             if (mIsMoveSoundPending == 1) {
-                func_ov130_02123270(190, mPos.mUnk_04);
+                func_ov130_02123270(190, mPos.mX);
                 mIsMoveSoundPending = 0;
             }
             if (mImageIndex >= 2) {
@@ -346,7 +345,7 @@ void MultiDraggedActor::AdvanceState() {
             }
             mImageShownFrames = 0;
             mImageIndex = 0;
-            func_ov130_02123270(356, mPos.mUnk_04);
+            func_ov130_02123270(356, mPos.mX);
             mState = 3;
             break;
         case 3:
@@ -373,12 +372,12 @@ void MultiDraggedActor::AdvanceState() {
             if (mBlinkRemaining > 180) {
                 return;
             }
-            mPos.mUnk_04 = mHomePos.mUnk_04;
-            mPos.mUnk_08 = mHomePos.mUnk_08;
+            mPos.mX = mHomePos.mX;
+            mPos.mY = mHomePos.mY;
             {
-                UnkStruct_020391e8 *posRef = &mPos;
-                mPrevPos.mUnk_04 = posRef->mUnk_04;
-                mPrevPos.mUnk_08 = posRef->mUnk_08;
+                PlaneVector *posRef = &mPos;
+                mPrevPos.mX = posRef->mX;
+                mPrevPos.mY = posRef->mY;
             }
             mState = 1;
             break;
@@ -386,13 +385,13 @@ void MultiDraggedActor::AdvanceState() {
 }
 
 BOOL MultiDraggedActor::TrySeparateFrom(MultiDraggedActor *otherActor) {
-    UnkStruct_020391e8 separation;
-    s32 verticalDelta = mPos.mUnk_08 - otherActor->mPos.mUnk_08;
-    s32 horizontalDelta = mPos.mUnk_04 - otherActor->mPos.mUnk_04;
+    PlaneVector separation;
+    s32 verticalDelta = mPos.mY - otherActor->mPos.mY;
+    s32 horizontalDelta = mPos.mX - otherActor->mPos.mX;
     s32 distanceSquared = (s32) (((s64) horizontalDelta * horizontalDelta + 0x800) >> 12) +
                           (s32) (((s64) verticalDelta * verticalDelta + 0x800) >> 12);
-    separation.mUnk_04 = horizontalDelta;
-    separation.mUnk_08 = verticalDelta;
+    separation.mX = horizontalDelta;
+    separation.mY = verticalDelta;
     if (distanceSquared <= 0x100000) {
         s32 overlap = 0x10000 - separation.ComputeLength();
         if (separation.TryNormalize() != 0) {
@@ -400,20 +399,20 @@ BOOL MultiDraggedActor::TrySeparateFrom(MultiDraggedActor *otherActor) {
                 return 0;
             }
             separation.MultiplyInPlace(overlap - 16);
-            OffsetPos(UnkStruct_020391e8(separation.mUnk_04, separation.mUnk_08));
-            otherActor->OffsetPos(UnkStruct_020391e8(-separation.mUnk_04, -separation.mUnk_08));
+            OffsetPos(PlaneVector(separation.mX, separation.mY));
+            otherActor->OffsetPos(PlaneVector(-separation.mX, -separation.mY));
         } else {
-            OffsetPos(UnkStruct_020391e8(0x8000, 0));
-            otherActor->OffsetPos(UnkStruct_020391e8(-0x8000, 0));
+            OffsetPos(PlaneVector(0x8000, 0));
+            otherActor->OffsetPos(PlaneVector(-0x8000, 0));
         }
         return 1;
     }
     return 0;
 }
 
-void MultiDraggedActor::OffsetPos(const UnkStruct_020391e8 &offset) {
-    mPos.mUnk_04 += offset.mUnk_04;
-    mPos.mUnk_08 += offset.mUnk_08;
+void MultiDraggedActor::OffsetPos(const PlaneVector &offset) {
+    mPos.mX += offset.mX;
+    mPos.mY += offset.mY;
 }
 
 void MultiDraggedActor::StartHurt() {
@@ -424,8 +423,8 @@ void MultiDraggedActor::StartHurt() {
     mImageShownFrames = 0;
     mImageIndex = 0;
     mState = 2;
-    mVelocity.mUnk_04 = 0;
-    mVelocity.mUnk_08 = 0;
+    mVelocity.mX = 0;
+    mVelocity.mY = 0;
 }
 
 void MultiDraggedActor::Draw() {
@@ -437,15 +436,14 @@ void MultiDraggedActor::Draw() {
         case 4:
             break;
         case 1:
-            DrawEntriesOnLower(data_ov127_020b4c68[mImageIndex + mTouchIndex * 2], mPos.mUnk_04 / 4096,
-                               mPos.mUnk_08 / 4096, -1, -1);
-            break;
-        case 2:
-            DrawEntriesOnLower(data_ov127_020b4b24[mTouchIndex * 2 + 1], mPos.mUnk_04 / 4096, mPos.mUnk_08 / 4096, -1,
+            DrawEntriesOnLower(data_ov127_020b4c68[mImageIndex + mTouchIndex * 2], mPos.mX / 4096, mPos.mY / 4096, -1,
                                -1);
             break;
+        case 2:
+            DrawEntriesOnLower(data_ov127_020b4b24[mTouchIndex * 2 + 1], mPos.mX / 4096, mPos.mY / 4096, -1, -1);
+            break;
         case 3:
-            DrawEntriesOnLower(data_ov127_020b4b24[mImageIndex + 8], mPos.mUnk_04 / 4096, mPos.mUnk_08 / 4096, -1, -1);
+            DrawEntriesOnLower(data_ov127_020b4b24[mImageIndex + 8], mPos.mX / 4096, mPos.mY / 4096, -1, -1);
             break;
     }
 }
@@ -458,16 +456,16 @@ void MultiFaller::Clear() {
     mIsActive = 0;
 }
 
-void MultiFaller::Start(UnkStruct_020391e8 *startPos, s32 targetPosX, UnkStruct_020391e8 *velocity) {
+void MultiFaller::Start(PlaneVector *startPos, s32 targetPosX, PlaneVector *velocity) {
     if (mIsActive == 1) {
         return;
     }
-    mPos.mUnk_04 = startPos->mUnk_04;
-    mPos.mUnk_08 = startPos->mUnk_08;
+    mPos.mX = startPos->mX;
+    mPos.mY = startPos->mY;
     mTargetPosX = targetPosX;
-    mVelocity.mUnk_04 = velocity->mUnk_04;
-    mVelocity.mUnk_08 = velocity->mUnk_08;
-    mVelocity.mUnk_04 = mVelocity.mUnk_08 * ((mTargetPosX - mPos.mUnk_04) / 128) / 4096;
+    mVelocity.mX = velocity->mX;
+    mVelocity.mY = velocity->mY;
+    mVelocity.mX = mVelocity.mY * ((mTargetPosX - mPos.mX) / 128) / 4096;
     mAngleStep = (((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 12) >> 15) + 256;
     mScaleDivisor = 0x400;
     mAngle = 0;
@@ -478,17 +476,17 @@ void MultiFaller::Advance() {
     if (mIsActive == 0) {
         return;
     }
-    mPos.mUnk_04 += mVelocity.mUnk_04;
-    mPos.mUnk_08 += mVelocity.mUnk_08;
-    if (mVelocity.mUnk_04 >= 0) {
-        if (mPos.mUnk_04 > mTargetPosX) {
-            mPos.mUnk_04 = mTargetPosX;
-            mVelocity.mUnk_04 = 0;
+    mPos.mX += mVelocity.mX;
+    mPos.mY += mVelocity.mY;
+    if (mVelocity.mX >= 0) {
+        if (mPos.mX > mTargetPosX) {
+            mPos.mX = mTargetPosX;
+            mVelocity.mX = 0;
         }
     } else {
-        if (mPos.mUnk_04 < mTargetPosX) {
-            mPos.mUnk_04 = mTargetPosX;
-            mVelocity.mUnk_04 = 0;
+        if (mPos.mX < mTargetPosX) {
+            mPos.mX = mTargetPosX;
+            mVelocity.mX = 0;
         }
     }
     mScaleDivisor += ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 8) >> 15;
@@ -502,7 +500,7 @@ void MultiFaller::Advance() {
     } else {
         bottomLimit = 0xe0000;
     }
-    if (mPos.mUnk_08 >= bottomLimit) {
+    if (mPos.mY >= bottomLimit) {
         mIsActive = 0;
     }
 }
@@ -513,21 +511,21 @@ void MultiFaller::Draw() {
     }
     if (data_ov130_02139600 == 0) {
         s32 verticalOffset = GetScreenGap();
-        DrawScaledEntryOnUpper(data_ov127_020b53bc, mPos.mUnk_04 / 4096, mPos.mUnk_08 / 4096 + 192 + verticalOffset, -1,
-                               1, FX_Div(0x1000, mScaleDivisor), mAngle);
+        DrawScaledEntryOnUpper(data_ov127_020b53bc, mPos.mX / 4096, mPos.mY / 4096 + 192 + verticalOffset, -1, 1,
+                               FX_Div(0x1000, mScaleDivisor), mAngle);
     } else {
-        DrawScaledEntryByRow(data_ov127_020b53bc, mPos.mUnk_04 / 4096, mPos.mUnk_08 / 4096, -1, 1,
-                             FX_Div(0x1000, mScaleDivisor), mAngle);
+        DrawScaledEntryByRow(data_ov127_020b53bc, mPos.mX / 4096, mPos.mY / 4096, -1, 1, FX_Div(0x1000, mScaleDivisor),
+                             mAngle);
     }
 }
 
-BOOL MultiFaller::IsWithinRadius(UnkStruct_020391e8 *targetPos) {
+BOOL MultiFaller::IsWithinRadius(PlaneVector *targetPos) {
     if (data_ov130_02139600 == 0) {
         return 0;
     }
-    UnkStruct_020391e8 delta = ComputePairDifference(&mPos, &targetPos->mUnk_04);
-    s32 verticalSquare = (s32) (((s64) delta.mUnk_08 * delta.mUnk_08 + 0x800) >> 12);
-    s32 horizontalSquare = (s32) (((s64) delta.mUnk_04 * delta.mUnk_04 + 0x800) >> 12);
+    PlaneVector delta = ComputePairDifference(&mPos, &targetPos->mX);
+    s32 verticalSquare = (s32) (((s64) delta.mY * delta.mY + 0x800) >> 12);
+    s32 horizontalSquare = (s32) (((s64) delta.mX * delta.mX + 0x800) >> 12);
     return horizontalSquare + verticalSquare <= 0x310000;
 }
 
@@ -617,7 +615,7 @@ s32 UnkStruct_0210d5cc::DrawObject() {
     for (s32 i = 0; i < data_02088804; i++) {
         for (s32 j = 0; j < 3; j++) {
             s32 lifeIconHorizontalPos =
-                j * 16 + (mEntriesAndCounters.mOffset.mUnk_04 + mEntriesAndCounters.mCounters[i].mPosX) / 4096 - 16;
+                j * 16 + (mEntriesAndCounters.mOffset.mX + mEntriesAndCounters.mCounters[i].mPosX) / 4096 - 16;
             s32 lifeIconVerticalPos = mEntriesAndCounters.ComputeCounterPosY(i) / 4096 - 192 - GetScreenGap();
             if (j < mActors[i].mLivesRemaining) {
                 DrawEntriesOnBoth(data_ov129_0212149c[i], lifeIconHorizontalPos, lifeIconVerticalPos, -1, 0);
@@ -630,10 +628,8 @@ s32 UnkStruct_0210d5cc::DrawObject() {
     for (s32 i = 0; i < data_02088804; i++) {
         mActors[i].Draw();
         if (i == data_020887f0 && mActors[i].mState == 1 && mIsOwnEntryShown == 1) {
-            DrawEntryByIndex(data_020887f0, mActors[i].mPos.mUnk_04 / 4096, mActors[i].mPos.mUnk_08 / 4096 - 32, -1,
-                             -1);
-            DrawEntriesOnBoth(data_ov129_0211d69c[i], mActors[i].mPos.mUnk_04 / 4096,
-                              mActors[i].mPos.mUnk_08 / 4096 - 24, -1, 0);
+            DrawEntryByIndex(data_020887f0, mActors[i].mPos.mX / 4096, mActors[i].mPos.mY / 4096 - 32, -1, -1);
+            DrawEntriesOnBoth(data_ov129_0211d69c[i], mActors[i].mPos.mX / 4096, mActors[i].mPos.mY / 4096 - 24, -1, 0);
         }
     }
     for (s32 i = 0; i < 64; i++) {
@@ -674,7 +670,7 @@ void UnkStruct_0210d5cc::ResetForStartCode(s32 a) {
     mEntriesAndCounters.SetSixDigitDrawAndGlyphBases();
     HideCounterIfLive(-1);
     for (s32 i = 0; i < data_02088804; i++) {
-        UnkStruct_020391e8 startPos(((i % 2) * 128 + 64) << 12, ((i / 2) * 64 + 64) << 12);
+        PlaneVector startPos(((i % 2) * 128 + 64) << 12, ((i / 2) * 64 + 64) << 12);
         mActors[i].Reset(i, &startPos);
     }
     for (s32 i = 0; i < 64; i++) {
@@ -815,17 +811,17 @@ void UnkStruct_0210d5cc::AdvanceRound() {
                     } else if (level == 1) {
                         shotSpeed /= 2;
                     }
-                    UnkStruct_020391e8 shotVelocity;
+                    PlaneVector shotVelocity;
                     if (shotSpeed >= 0x8000) {
                         shotSpeed = 0x8000;
                     }
-                    s32 verticalDelta = mActors[targetActorIndex].mPos.mUnk_08 - shotStartRow;
-                    shotVelocity.mUnk_04 = mActors[targetActorIndex].mPos.mUnk_04 - shotStartColumn;
-                    shotVelocity.mUnk_08 = verticalDelta;
+                    s32 verticalDelta = mActors[targetActorIndex].mPos.mY - shotStartRow;
+                    shotVelocity.mX = mActors[targetActorIndex].mPos.mX - shotStartColumn;
+                    shotVelocity.mY = verticalDelta;
                     if (shotVelocity.TryNormalize()) {
                         shotVelocity.MultiplyInPlace(shotSpeed);
                     }
-                    mEdgeShots[j].Start(&UnkStruct_020391e8(shotStartColumn, shotStartRow), &shotVelocity);
+                    mEdgeShots[j].Start(&PlaneVector(shotStartColumn, shotStartRow), &shotVelocity);
                     break;
                 }
             }
@@ -853,17 +849,15 @@ void UnkStruct_0210d5cc::AdvanceRound() {
                 for (s32 j = i + 1; j < data_02088804; j++) {
                     if (mActors[j].mState == 1) {
                         MultiDraggedActor *otherActor = &mActors[j];
-                        UnkStruct_020391e8 otherPosCopy = *func_ov129_0210dfb8_inline(otherActor);
-                        UnkStruct_020391e8 otherPosSecondCopy = *func_ov129_0210dfb8_inline(otherActor);
+                        PlaneVector otherPosCopy = *func_ov129_0210dfb8_inline(otherActor);
+                        PlaneVector otherPosSecondCopy = *func_ov129_0210dfb8_inline(otherActor);
                         if (mActors[i].TrySeparateFrom(otherActor)) {
                             isAnyPairTouching = 1;
-                            soundHorizontalPos = (otherPosCopy.mUnk_04 + otherPosSecondCopy.mUnk_04) / 2;
-                            mActors[i].StartPushedAwayFrom(
-                                &UnkStruct_020391e8(otherPosCopy),
-                                &UnkStruct_020391e8(*func_ov129_0210dfb8_inline(otherActor)));
-                            otherActor->StartPushedAwayFrom(
-                                &UnkStruct_020391e8(otherPosSecondCopy),
-                                &UnkStruct_020391e8(*func_ov129_0210dfb8_inline(&mActors[i])));
+                            soundHorizontalPos = (otherPosCopy.mX + otherPosSecondCopy.mX) / 2;
+                            mActors[i].StartPushedAwayFrom(&PlaneVector(otherPosCopy),
+                                                           &PlaneVector(*func_ov129_0210dfb8_inline(otherActor)));
+                            otherActor->StartPushedAwayFrom(&PlaneVector(otherPosSecondCopy),
+                                                            &PlaneVector(*func_ov129_0210dfb8_inline(&mActors[i])));
                             wasSeparated = 1;
                         }
                     }
@@ -989,8 +983,8 @@ void UnkStruct_0210d5cc::AdvanceDropper() {
             mPlayingFallerSoundId = func_ov130_02123178(mPlayingFallerSoundId, 1, 191, 0);
             if (mAtTargetFrames % 10 == 0) {
                 {
-                    UnkStruct_020391e8 dropPos(mDropperTargetPosX, -128 - GetScreenGap() << 12);
-                    UnkStruct_020391e8 dropVelocity(0, 0x3000);
+                    PlaneVector dropPos(mDropperTargetPosX, -128 - GetScreenGap() << 12);
+                    PlaneVector dropVelocity(0, 0x3000);
                     mFallers[mNextFallerIndex].Start(&dropPos, mDropperTargetPosX, &dropVelocity);
                 }
                 mNextFallerIndex++;
@@ -1081,4 +1075,4 @@ MultiDraggedActor::~MultiDraggedActor() {}
 
 inline UnkStruct_0210d5cc::~UnkStruct_0210d5cc() {}
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}

@@ -5,7 +5,7 @@
 #include "main/code_020018ec.h"
 #include "ov109/unk_types.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Process *func_ov109_0218c558(void) {
     return new UnkStruct_0218ba40;
@@ -23,7 +23,7 @@ UnkStruct_0218c4d0::~UnkStruct_0218c4d0() {
     }
 }
 
-void UnkStruct_0218c4d0::InitEnd(UnkStruct_0218ba40 *a, UnkStruct_02039208 *b, u16 c, s32 *d, s32 *e) {
+void UnkStruct_0218c4d0::InitEnd(UnkStruct_0218ba40 *a, Vector *b, u16 c, s32 *d, s32 *e) {
     mPos.x = b->x;
     mPos.y = b->y;
     mPos.z = b->z;
@@ -32,8 +32,8 @@ void UnkStruct_0218c4d0::InitEnd(UnkStruct_0218ba40 *a, UnkStruct_02039208 *b, u
     mPrevPos.z = b->z;
     s32 v1 = b->y;
     s32 v2 = b->x;
-    mTileStartPos.mUnk_04 = v2;
-    mTileStartPos.mUnk_08 = v1;
+    mTileStartPos.mX = v2;
+    mTileStartPos.mY = v1;
     if (mOwner == NULL) {
         mOwner = a;
     }
@@ -69,9 +69,9 @@ BOOL UnkStruct_0218c4d0::AdvanceAlongPath() {
     }
     s32 v5;
     if ((u8) (s8) (v2 - 3) <= 1) {
-        v5 = mPos.x - mTileStartPos.mUnk_04;
+        v5 = mPos.x - mTileStartPos.mX;
     } else if ((u8) (s8) (v2 - 1) <= 1) {
-        v5 = mPos.y - mTileStartPos.mUnk_08;
+        v5 = mPos.y - mTileStartPos.mY;
     }
     if (v5 < 0) {
         v5 = -v5;
@@ -86,8 +86,8 @@ BOOL UnkStruct_0218c4d0::AdvanceAlongPath() {
         AdvancePathIndex();
         s32 v7 = mPos.y;
         s32 v8 = mPos.x;
-        mTileStartPos.mUnk_04 = v8;
-        mTileStartPos.mUnk_08 = v7;
+        mTileStartPos.mX = v8;
+        mTileStartPos.mY = v7;
         return TRUE;
     }
     return FALSE;

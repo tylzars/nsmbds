@@ -7,7 +7,7 @@
 #include "code_02059220.h"
 #include "code_01ff9010.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk02123d58 data_ov010_02123d58 = {func_ov010_020ce810, 0x1330145, 0};
 
@@ -18,26 +18,26 @@ void UnkStruct_020ce83c::func_v67() {}
 void UnkStruct_020ce83c::RefreshNodePositionsAfterDraw() {}
 
 s32 UnkStruct_020ce83c::DrawObject() {
-    UnkStruct_02039208 a(mPos);
-    UnkStruct_020391f8 b = mRotation;
+    Vector a(mPos);
+    Rotation b = mRotation;
     func_v67();
     if (mUnk_49d != 0xff) {
         NNS_G3dMdlSetMdlAlphaAll(mUnk_3f4.mUnk_58, mUnk_49d);
     }
-    a.x = a.x + mUnk_490.mUnk_04;
-    a.y = a.y + mUnk_490.mUnk_08;
+    a.x = a.x + mUnk_490.mX;
+    a.y = a.y + mUnk_490.mY;
     this->RefreshDrawScale();
     func_ov000_020a04c0(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-    func_02044888(&data_0208b6e8, b.mUnk_06);
-    if (mUnk_484.mUnk_08 == 0) {
-        func_020448b4(&data_0208b6e8, b.mUnk_04);
+    func_02044888(&data_0208b6e8, b.mAngleY);
+    if (mUnk_484.mY == 0) {
+        func_020448b4(&data_0208b6e8, b.mAngleX);
     } else {
-        ConcatTranslationMatrix(&data_0208b6e8, 0, mUnk_484.mUnk_08, 0);
-        func_020448b4(&data_0208b6e8, b.mUnk_04);
-        ConcatTranslationMatrix(&data_0208b6e8, 0, -mUnk_484.mUnk_08, 0);
+        ConcatTranslationMatrix(&data_0208b6e8, 0, mUnk_484.mY, 0);
+        func_020448b4(&data_0208b6e8, b.mAngleX);
+        ConcatTranslationMatrix(&data_0208b6e8, 0, -mUnk_484.mY, 0);
     }
-    func_0204485c(&data_0208b6e8, b.mUnk_08);
+    func_0204485c(&data_0208b6e8, b.mAngleZ);
     mUnk_3f4.mUnk_60 = data_0208b6e8;
     mUnk_3f4.DrawWithScale(&mDrawScale);
     RefreshNodePositionsAfterDraw();

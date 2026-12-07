@@ -12,7 +12,7 @@
 #include "code_02061d7c.h"
 #include "code_01ff9010.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk0204c9a4W data_ov012_02132364 = {{func_ov012_02131888, 0xb6, 0xdd}, LoadFileAndResetNextZIndex};
 const s16 data_ov012_02131f98[2][4] = {{0x1000, 0x1800, 0x2000, 0x3000}, {-0x1000, -0x1800, -0x2000, -0x3000}};
@@ -69,20 +69,20 @@ void UnkStruct_02132378::func_ov012_02131660() {
     s32 x = mPos.x;
     {
         UnkStruct_020030d8 a;
-        a.mUnk_04 = x;
-        a.mUnk_08 = y;
+        a.mX = x;
+        a.mY = y;
         mUnk_4a0.InitAtPosWithSpeed(&a, t, 0);
     }
     {
         UnkStruct_020030d8 b;
-        b.mUnk_04 = 0x18000;
-        b.mUnk_08 = 0;
+        b.mX = 0x18000;
+        b.mY = 0;
         mUnk_4a0.SetBlockOffset(&b, 1);
     }
     {
         UnkStruct_020030d8 c;
-        c.mUnk_04 = -0x18000;
-        c.mUnk_08 = 0;
+        c.mX = -0x18000;
+        c.mY = 0;
         mUnk_4a0.SetBlockOffset(&c, 2);
     }
     mUnk_4a0.StartOnLeftTileOrFall();
@@ -139,8 +139,8 @@ BOOL UnkStruct_02132378::func_ov012_021313fc(s32 a) {
             mUnk_4a0.AdvanceUnlessStopped();
             {
                 UnkStruct_020030d8 t = mUnk_4a0.GetPos();
-                mPos.x = t.mUnk_04;
-                mPos.y = t.mUnk_08;
+                mPos.x = t.mX;
+                mPos.y = t.mY;
             }
             mUnk_430.RefreshPointsFromOwner();
         }
@@ -200,12 +200,12 @@ s32 UnkStruct_02132378::DrawObject() {
     if (func_ov012_02131100_inline(mScaleState, 0)) {
         return 1;
     }
-    UnkStruct_02039208 a(mPos);
+    Vector a(mPos);
     a.x = a.x & -0x1000;
     a.y = a.y & -0x1000;
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    static UnkStruct_02039208 b(-0x20000, 0x8000, 0);
+    static Vector b(-0x20000, 0x8000, 0);
     mThreePartQuad.DrawQuadsOfLength(&a, &b, 0x40000, 0);
     return 1;
 }

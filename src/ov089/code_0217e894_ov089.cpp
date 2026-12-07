@@ -35,7 +35,7 @@ BOOL LoadWCannonFiles(void) {
     return TRUE;
 }
 
-const Unk020a47a0 data_ov089_0217f93c = {0, -0x18000, 0x18000, 0x16000, 4, 0, 3, 0xfffe, 0, 0};
+const ColliderParams data_ov089_0217f93c = {0, -0x18000, 0x18000, 0x16000, 4, 0, 3, 0xfffe, 0, 0};
 BOOL WCannon::SetCurrentFunc(Unk0217fd20Fn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != 0) {
@@ -85,9 +85,9 @@ BOOL WCannon::func_ov089_0217f5a4() {
                 SlotPlayer *v1 = GetObjectBySlot(mUnk_6f4);
                 if (v1->TryClaimForApproach() != 0) {
                     mUnk_6e8 = 1;
-                    UnkStruct_02039208 *v5 = &v1->mPos;
-                    UnkStruct_02039208 v2 = *v5;
-                    UnkStruct_02039208 v3 = v2;
+                    Vector *v5 = &v1->mPos;
+                    Vector v2 = *v5;
+                    Vector v3 = v2;
                     v3.x = mPos.x;
                     v3.y = mPos.y + 0x18000;
                     v1->StartApproachTargetPosAndFlag(&v3);
@@ -194,7 +194,7 @@ BOOL WCannon::func_ov089_0217f304() {
     return TRUE;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk020ab18cA data_ov089_0217fcfc = {-0xc000, 0x18000, 0xc000, -0x10000, func_ov089_0217f738, 0, 0};
 BOOL WCannon::func_ov089_0217f14c() {
@@ -218,7 +218,7 @@ BOOL WCannon::func_ov089_0217f14c() {
                 } else {
                     StartSoundId(0x140, &mPos);
                 }
-                UnkStruct_02039208 v2 = ComputeVectorDifference(&mUnk_544, &mUnk_534);
+                Vector v2 = ComputeVectorDifference(&mUnk_544, &mUnk_534);
                 v2.Normalize();
                 s16 v4[3];
                 v4[0] = v2.x;
@@ -337,12 +337,12 @@ s32 WCannon::TryInitOnCreate() {
     mUnk_420.InitFromRecord(this, &data_ov089_0217fcfc, 0, 0, &mUnk_554);
     mUnk_420.AddToList();
     func_ov089_0217eea0();
-    mEndBoundsSize.mUnk_04 = 0x100;
-    mEndBoundsSize.mUnk_08 = 0x100;
-    mBoundsOffset.mUnk_04 = 0;
-    mBoundsOffset.mUnk_08 = 0x20;
-    mViewBoundsSize.mUnk_04 = 0x100;
-    mViewBoundsSize.mUnk_08 = 0x100;
+    mEndBoundsSize.mX = 0x100;
+    mEndBoundsSize.mY = 0x100;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0x20;
+    mViewBoundsSize.mX = 0x100;
+    mViewBoundsSize.mY = 0x100;
     mWCannonNsbmdAndNsbca.StartAnimation(0, 0x40000000, 0x1000, 0);
     SetCurrentFunc(&gWCannonDefaultFuncEntry);
     mCollider.AddToColliderList();
@@ -374,9 +374,9 @@ BOOL WCannon::AdvanceNormalState() {
 }
 
 s32 WCannon::DrawObject() {
-    UnkStruct_02039208 v1 = mPos;
+    Vector v1 = mPos;
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    ConcatRotationsYXZ(&data_0208b6e8, mRotation.mUnk_04, mRotation.mUnk_06, mRotation.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
     mWCannonNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
     mWCannonNsbmdAndNsbca.DrawWithScale(&mScale);
     mWCannonNsbmdAndNsbca.TryGetNodePosition(4, &mUnk_534);

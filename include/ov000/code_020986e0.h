@@ -13,9 +13,9 @@ struct Unk0209b040A;
 struct Unk0209b040B;
 class UnkStruct_02008558;
 
-class UnkStruct_020391e8;
-class UnkStruct_02039208;
-class UnkStruct_020391f8;
+class PlaneVector;
+class Vector;
+class Rotation;
 class ReactiveObject;
 
 class UnkStruct_0209ae88 {
@@ -53,38 +53,37 @@ extern u32 data_ov000_020ca8d0;
 
 extern "C" {}
 struct Unk02021bf0;
-BOOL AddTransientForSlotToPool(s8 a, UnkStruct_02039208 *b, s8 c);
+BOOL AddTransientForSlotToPool(s8 a, Vector *b, s8 c);
 BOOL TryAddPosXAndFlagDirection(SlotPlayer *a, s32 b);
 void TryAddClampedPosX(SlotPlayer *a, s32 b);
 BOOL func_ov011_0212bb90(SlotPlayer *a);
-UnkStruct_02039208 func_ov011_0212bbdc(SlotPlayer *a);
+Vector func_ov011_0212bbdc(SlotPlayer *a);
 BOOL func_ov000_020a6c9c(void *a);
-class UnkStruct_020391f8;
+class Rotation;
 class Process;
-Process *CreateWithStartValues(u16 kind, u32 param, UnkStruct_02039208 *position, UnkStruct_020391f8 *rotation,
-                               s32 *scale, s8 *ownerSlot);
-SlotPlayer *func_ov000_020a3d68(UnkStruct_020a4820 *a);
-BOOL func_ov000_02098dd8(s32 a, UnkStruct_020a4820 *b, s32 c);
+Process *CreateWithStartValues(u16 kind, u32 param, Vector *position, Rotation *rotation, s32 *scale, s8 *ownerSlot);
+SlotPlayer *func_ov000_020a3d68(Collider *a);
+BOOL func_ov000_02098dd8(s32 a, Collider *b, s32 c);
 
-void func_ov000_02099b6c(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
-void func_ov000_02099fb4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
+void func_ov000_02099b6c(Collider *a, Collider *b);
+void func_ov000_02099fb4(Collider *a, Collider *b);
 BOOL func_ov000_0209a070(s32 a, s32 b, u32 c, u32 d, u8 e, u8 f, s8 g);
 u32 func_ov000_0209a0e8(void);
-void func_ov000_0209a990(UnkStruct_02039208 *a, u32 b, s32 c);
-void func_ov000_0209aa5c(UnkStruct_02039208 *a, u32 b, s32 c);
-void func_ov000_0209aad0(UnkStruct_02039208 *a, u32 b, s32 c);
+void func_ov000_0209a990(Vector *a, u32 b, s32 c);
+void func_ov000_0209aa5c(Vector *a, u32 b, s32 c);
+void func_ov000_0209aad0(Vector *a, u32 b, s32 c);
 void func_ov000_0209ab04(s32 a, s32 b);
-void func_ov000_0209ac0c(UnkStruct_02039208 *a, u32 b, s32 c);
-u8 func_ov000_0209ac8c(void *a, UnkStruct_02039208 *b);
-u8 func_ov000_0209acd4(void *a, UnkStruct_02039208 *b);
-BOOL func_ov000_0209ae88(UnkStruct_02039208 *a, const Unk0200ace4 *b, u32 c);
+void func_ov000_0209ac0c(Vector *a, u32 b, s32 c);
+u8 func_ov000_0209ac8c(void *a, Vector *b);
+u8 func_ov000_0209acd4(void *a, Vector *b);
+BOOL func_ov000_0209ae88(Vector *a, const BoundsRect *b, u32 c);
 
 class Process;
 class SlotPlayer;
 
 #define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
 
-class UnkStruct_02039208;
+class Vector;
 
 struct Unk0209dab8A;
 
@@ -101,7 +100,7 @@ public:
     virtual s32 TryPassExecuteGate();
     virtual void ProcessExecuteResult(s32 a);
 
-    /* 120 */ UnkStruct_020a4820 mCollider;
+    /* 120 */ Collider mCollider;
     /* 1d0 */ TileContact mUnk_1d0;
     /* 288 */ UnkStruct_0201d9b8 mUnk_288;
     /* 2bc */ u8 mUnk_2bc;
@@ -160,9 +159,9 @@ public:
     virtual void NudgeUpLight();
     virtual void NudgeUpHeavy();
     virtual void func_v58();
-    virtual BOOL TryClaimContactFromPlayer(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
-    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual BOOL TryClaimContactFromPlayer(Collider *a, Collider *b);
+    virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     virtual void StartDefeatedFlightWithSound(s32 a, s32 b, s32 c);
     virtual BOOL func_v64();
@@ -170,18 +169,18 @@ public:
     virtual void StartPlayerStompJump(SlotPlayer *a, s32 b);
 
     BOOL IsObjectInRect(ReactiveObject *a, u32 b);
-    s32 func_ov000_02098998(UnkStruct_020a4820 *a, ReactiveObject *b);
+    s32 func_ov000_02098998(Collider *a, ReactiveObject *b);
     u8 func_ov000_02098798(u32 a);
     void func_ov000_020988ac(u32 a);
     void func_ov000_020988d0(u32 a);
     void func_ov000_020995a4(u8 a, s32 b, BOOL c, u8 d, BOOL e);
-    void RefreshRectIdAt(UnkStruct_02039208 *a);
-    UnkStruct_02039208 func_ov000_02098814(UnkStruct_02039208 &a);
+    void RefreshRectIdAt(Vector *a);
+    Vector func_ov000_02098814(Vector &a);
     s32 func_ov000_02099040();
     s32 RefreshSurfaceVelocity();
     BOOL IsPushedIntoSurface();
     BOOL TryRequestGroundPoundDive(ReactiveObject *a);
-    BOOL TryCreateEmittersAtEndPos(UnkStruct_02039208 *a);
+    BOOL TryCreateEmittersAtEndPos(Vector *a);
     u32 func_ov000_020991f8();
     BOOL func_ov000_02099250(s32 a, s32 b);
     BOOL IsPlayerWithinDistance(s32 a);
@@ -200,8 +199,8 @@ public:
     BOOL TryRequestMovingPlayer(ReactiveObject *a);
     BOOL func_ov000_0209d0ec(ReactiveObject *a);
     BOOL func_ov000_0209d708(ReactiveObject *a);
-    BOOL RefreshFallSlowdown(UnkStruct_02039208 *a, s32 b);
-    void func_ov000_0209c7a0(UnkStruct_02039208 *a, s32 b);
+    BOOL RefreshFallSlowdown(Vector *a, s32 b);
+    void func_ov000_0209c7a0(Vector *a, s32 b);
     void func_ov000_0209c820(s32 a);
     void AdvancePositionByAngle();
     void RequestStomp(ReactiveObject *a);
@@ -216,8 +215,8 @@ public:
     u8 IsRightOfOther(ReactiveObject *a);
     void func_ov000_0209e13c(BOOL a, BOOL b);
     void func_ov000_0209e264(s32 a, s32 b, u32 c);
-    Unk0209dab8A *func_ov000_0209e3f8(UnkStruct_02039208 *a, u32 b, u32 c, u32 d, u8 e);
-    Unk0209dab8A *func_ov000_0209e49c(UnkStruct_02039208 *a, u32 b, u32 c, u32 d, u8 e, u8 f);
+    Unk0209dab8A *func_ov000_0209e3f8(Vector *a, u32 b, u32 c, u32 d, u8 e);
+    Unk0209dab8A *func_ov000_0209e49c(Vector *a, u32 b, u32 c, u32 d, u8 e, u8 f);
     BOOL func_ov000_0209ec28(s32 a, s32 b, s32 c, u8 d, u8 e);
     SlotPlayer *FindNearestSlotObject(void *a, void *b);
     BOOL IsAnySlotObjectInSameRect();
@@ -229,9 +228,9 @@ public:
     void func_ov088_0217f734();
     void PlaceAtCarrier(s32 a, s32 b, s32 c);
     u32 func_ov000_0209a23c(s32 a, u32 b, s32 c);
-    BOOL func_ov000_0209a4f0(UnkStruct_020a4820 *a, SlotPlayer *b, s32 c);
+    BOOL func_ov000_0209a4f0(Collider *a, SlotPlayer *b, s32 c);
     void func_ov000_0209a5bc(SlotPlayer *a, s32 b, u8 c);
-    s32 func_ov000_0209a80c(UnkStruct_020a4820 *a, s32 b, s32 c, u8 d);
+    s32 func_ov000_0209a80c(Collider *a, s32 b, s32 c, u8 d);
 
     /* 2c4 */ u8 mUnk_2c4;
     /* 2c5 */ u8 pad_2c5;
@@ -244,8 +243,8 @@ public:
     /* 2d0 */ s32 mUnk_2d0;
     /* 2d4 */ Unk0209a23cA mPlayerContactRecords[2];
     /* 2ec */ Unk0209a23cB mUnk_2ec[2];
-    /* 30c */ UnkStruct_02039208 mUnk_30c;
-    /* 31c */ UnkStruct_02039208 mSurfaceVelocity;
+    /* 30c */ Vector mUnk_30c;
+    /* 31c */ Vector mSurfaceVelocity;
     /* 32c */ s32 mUnk_32c;
     /* 330 */ s32 mUnk_330;
     /* 334 */ u64 mFlagMask;
@@ -258,12 +257,12 @@ public:
     /* 350 */ s32 mUnk_350;
     /* 354 */ u32 mThrowRequestBits;
     /* 358 */ s32 mUnk_358;
-    /* 35c */ UnkStruct_02039208 mDrawScale;
-    /* 36c */ UnkStruct_020391e8 mEndBoundsSize;
-    /* 378 */ UnkStruct_020391e8 mViewBoundsSize;
-    /* 384 */ UnkStruct_020391e8 mBoundsOffset;
-    /* 390 */ UnkStruct_020391e8 mOwnContactPoint;
-    /* 39c */ UnkStruct_020391e8 mOtherContactPoint;
+    /* 35c */ Vector mDrawScale;
+    /* 36c */ PlaneVector mEndBoundsSize;
+    /* 378 */ PlaneVector mViewBoundsSize;
+    /* 384 */ PlaneVector mBoundsOffset;
+    /* 390 */ PlaneVector mOwnContactPoint;
+    /* 39c */ PlaneVector mOtherContactPoint;
     /* 3a8 */ s32 mScalePulse;
     /* 3ac */ u8 pad_3ac[0x3b4 - 0x3ac];
     /* 3b4 */ u32 mPendingReactions;
@@ -317,8 +316,8 @@ u16 *func_ov000_02098788(u32 a);
 s32 GetTileValueAtFixedPos(s32 a, s32 b);
 s32 GetBlueShellSlideKind(ColliderObject *a);
 BOOL TryUnlinkObject(SlotPlayer *a, ReactiveObject *b);
-void func_02022220(UnkStruct_02039208 &a);
-void func_020221d8(UnkStruct_02039208 &a);
+void func_02022220(Vector &a);
+void func_020221d8(Vector &a);
 
 extern s32 data_ov000_020cae0c[];
 extern s32 gCurrentSlot;
@@ -355,7 +354,7 @@ struct Unk0209dab8C {
 };
 
 class TileMapView;
-BOOL AddTransientForSlotToPool(s8 a, UnkStruct_02039208 *b, s8 c);
+BOOL AddTransientForSlotToPool(s8 a, Vector *b, s8 c);
 
 void func_ov000_0209eefc(s32 a, s32 b, u8 c, u32 d, u8 e, s8 f, u16 g);
 void func_ov000_0209ee64(s32 a, s32 b, u32 c, s32 d, u8 e, s8 f, u16 g);
@@ -427,7 +426,7 @@ extern "C" {}
 void InitFogAndClearTables(void);
 void func_ov000_0209c2f8(s32 a);
 void func_ov000_0209c288(void);
-Unk0209bf10B *CreateObjectByKind(u32 a, u32 b, UnkStruct_02039208 *c);
+Unk0209bf10B *CreateObjectByKind(u32 a, u32 b, Vector *c);
 Unk0209bf10B *func_ov000_0209bf10(Unk0209b040A *a, Unk0209b040B *b, u8 *c, u16 *d, u8 e, s32 f);
 BOOL func_ov000_0209bddc(Unk0209b040A *a, Unk0209b040B *b, s32 c);
 void func_ov000_0209ba94(Unk0209b7e8A *a, s32 b, s32 c);
@@ -490,8 +489,8 @@ extern u8 (*data_ov000_020c6c20[])(s32 a, s32 b);
 extern u8 (*gLessFunc)(s32 a, s32 b);
 extern SlotPlayer *(*gNearestFinder)(s32 a, s32 b, void *c, void *d);
 
-void func_ov000_02098c78(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
-void func_ov000_0209997c(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
+void func_ov000_02098c78(Collider *a, Collider *b);
+void func_ov000_0209997c(Collider *a, Collider *b);
 void SetNearestFinder(u32 a);
 void func_ov000_020a04c0(void *a, void *b, s32 c);
 void func_ov000_020a04b4(u32 a);

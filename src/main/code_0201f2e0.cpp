@@ -69,7 +69,7 @@ static inline s32 func_0201f624_inline(void) {
     return data_02085a84 != 0 ? 1 : 0;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 void func_0201f624(s32 a, s32 b) {
     u16 w[2];
@@ -131,7 +131,7 @@ void func_0201f624(s32 a, s32 b) {
     }
     n = gTableRecordCounts[6];
     p = (Unk0209b040A *) data_0208b168[6];
-    UnkStruct_02039208 v;
+    Vector v;
     v.z = 0;
     if (n != 0) {
         r = (u8 *) func_0204c0c4(n);

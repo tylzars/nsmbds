@@ -180,9 +180,9 @@ void BumpingBlock::KnockBackSlotPlayer(u32 slot) {
     }
     SlotPlayer *slotPlayer = GetObjectBySlot(slot);
     u8 sideIndex = (((u32) (slotPlayer->mPos.x - mPos.x)) & 0x80000000) >> 31;
-    UnkStruct_020391e8 knockBackSpeed;
-    knockBackSpeed.mUnk_04 = data_ov000_020c4ec4[sideIndex] * 0xc00;
-    knockBackSpeed.mUnk_08 = 0x3000;
+    PlaneVector knockBackSpeed;
+    knockBackSpeed.mX = data_ov000_020c4ec4[sideIndex] * 0xc00;
+    knockBackSpeed.mY = 0x3000;
     slotPlayer->TryKnockBackHeavy(&knockBackSpeed, 0);
     mSlotLaunched[slot] = 1;
 }
@@ -236,8 +236,8 @@ void BumpingBlock::JumpContactSlots() {
 }
 
 void BumpingBlock::ResetBumpState() {
-    mBumpScale.mUnk_04 = 0x1000;
-    mBumpScale.mUnk_08 = 0x1000;
+    mBumpScale.mX = 0x1000;
+    mBumpScale.mY = 0x1000;
     mSlotLaunched[0] = 0;
     mSlotLaunched[1] = 0;
     mContactSlots[0] = -1;

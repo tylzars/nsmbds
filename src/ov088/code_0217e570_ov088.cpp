@@ -27,7 +27,7 @@
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk0204c9a4W data_ov088_02182050 = {{func_ov088_0217e9e4, 0xe4, 0xbf}, LoadSwingNsbmd};
 
@@ -50,8 +50,8 @@ s32 Swing::TryInitOnCreate() {
     mUnk_4f4 = v1.mUnk_18 << 10;
     mUnk_4fa = v1.mUnk_14 << 6;
     mUnk_4f8 = (u16) (v1.mUnk_10 << 12) + mUnk_4fa * data_02088bd8;
-    mRotation.mUnk_08 = MUL_FIXED12_ROUNDED(mUnk_4f4, data_02080304[(mUnk_4f8 >> 4) * 2]);
-    mUnk_484.SetupFromArgs(this, 0, 0, -0x70000, 0x40000, -0x40000, mRotation.mUnk_08, 0, &mScale);
+    mRotation.mAngleZ = MUL_FIXED12_ROUNDED(mUnk_4f4, data_02080304[(mUnk_4f8 >> 4) * 2]);
+    mUnk_484.SetupFromArgs(this, 0, 0, -0x70000, 0x40000, -0x40000, mRotation.mAngleZ, 0, &mScale);
     mUnk_484.AddToList();
     mPendingReactions = 1;
     return TRUE;
@@ -69,13 +69,13 @@ s32 Swing::Release() {
 void Swing::NotifyEndRequested() {}
 
 s32 Swing::DrawObject() {
-    UnkStruct_02039208 v1 = mPos;
-    UnkStruct_020391f8 v2 = mRotation;
+    Vector v1 = mPos;
+    Rotation v2 = mRotation;
     func_ov000_020a04c0(&v1, &v2, 1);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    func_0204485c(&data_0208b6e8, v2.mUnk_08);
-    func_020448b4(&data_0208b6e8, v2.mUnk_04);
-    func_02044888(&data_0208b6e8, v2.mUnk_06);
+    func_0204485c(&data_0208b6e8, v2.mAngleZ);
+    func_020448b4(&data_0208b6e8, v2.mAngleX);
+    func_02044888(&data_0208b6e8, v2.mAngleY);
     mSwingNsbmd.mUnk_60 = data_0208b6e8;
     mSwingNsbmd.DrawWithScale(&mScale);
     return TRUE;
@@ -83,8 +83,8 @@ s32 Swing::DrawObject() {
 
 BOOL Swing::AdvanceNormalState() {
     mUnk_4f8 = mUnk_4f8 + mUnk_4fa;
-    mRotation.mUnk_08 = MUL_FIXED12_ROUNDED(mUnk_4f4, data_02080304[(mUnk_4f8 >> 4) * 2]);
-    mUnk_484.mAngle = mRotation.mUnk_08;
+    mRotation.mAngleZ = MUL_FIXED12_ROUNDED(mUnk_4f4, data_02080304[(mUnk_4f8 >> 4) * 2]);
+    mUnk_484.mAngle = mRotation.mAngleZ;
     mUnk_484.RefreshPointsFromOwner();
     RequestEndIfOutOfBounds(0);
     return TRUE;

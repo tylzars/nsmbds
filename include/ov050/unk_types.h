@@ -17,9 +17,9 @@ extern const s32 data_ov050_021482c8[3];
 extern const u16 data_ov050_021482d4[4][2];
 extern const s32 data_ov050_021482f4[3][2];
 extern const u16 data_ov050_021482e4[8];
-extern const Unk020a47a0 data_ov050_0214830c;
+extern const ColliderParams data_ov050_0214830c;
 
-class UnkStruct_020a4820;
+class Collider;
 
 class UnkStruct_021483c4 : public ReactiveObject {
 public:
@@ -34,7 +34,7 @@ public:
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     void AdvanceCurrentFunc(s32 a);
     BOOL func_ov050_0214702c(s32 a);
     BOOL func_ov050_02147078(s32 a);

@@ -52,13 +52,13 @@ public:
     void RefreshBoundsAtPos();
     void InitFromRecordAndAddToList();
     void DrawEnd();
-    void InitEnd(UnkStruct_0218ba40 *a, UnkStruct_02039208 *b, u16 c, s32 *d, s32 *e);
+    void InitEnd(UnkStruct_0218ba40 *a, Vector *b, u16 c, s32 *d, s32 *e);
     void AdvancePathIndex();
     BOOL AdvanceAlongPath();
 
-    /* 000 */ UnkStruct_02039208 mPos;
-    /* 010 */ UnkStruct_02039208 mPrevPos;
-    /* 020 */ UnkStruct_020391e8 mTileStartPos;
+    /* 000 */ Vector mPos;
+    /* 010 */ Vector mPrevPos;
+    /* 020 */ PlaneVector mTileStartPos;
     /* 02c */ s32 mPathIndexForward;
     /* 030 */ s32 mPathIndexReversed;
     /* 034 */ u16 mPathIndex;

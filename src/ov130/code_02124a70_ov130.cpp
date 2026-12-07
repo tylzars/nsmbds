@@ -60,8 +60,8 @@ void FrameSequence::func_ov130_02125a7c(Unk02125a7c *a, s32 b, u8 c, u8 d, u8 e)
     func_ov130_02125750();
     mUnk_2e = -1;
     mUnk_2f = -1;
-    mUnk_0c.mUnk_04 = 0x1000;
-    mUnk_0c.mUnk_08 = 0x1000;
+    mUnk_0c.mX = 0x1000;
+    mUnk_0c.mY = 0x1000;
     mUnk_2c = 0;
     mUnk_30 = c;
     mUnk_31 = d;
@@ -102,7 +102,7 @@ void FrameSequence::func_ov130_021257a8(s32 a, s32 b) {
     if (mUnk_08 == 0) {
         return;
     }
-    if (mUnk_0c.mUnk_04 == 0x1000 && mUnk_0c.mUnk_08 == 0x1000 && mUnk_2c == 0) {
+    if (mUnk_0c.mX == 0x1000 && mUnk_0c.mY == 0x1000 && mUnk_2c == 0) {
         if (mUnk_34 == 2) {
             AddOamEntriesWithScaleAndAngle(0, mUnk_08, a, b + (mUnk_28 + 0xc0), mUnk_2e, mUnk_2f, 0x1000, 0x1000, 0,
                                            -1);
@@ -118,13 +118,11 @@ void FrameSequence::func_ov130_021257a8(s32 a, s32 b) {
         *mUnk_08 = (*mUnk_08 & 0xc1fffcff) | 0x100;
     }
     if (mUnk_34 == 2) {
-        AddOamEntriesWithScaleAndAngle(0, mUnk_08, a, b + (mUnk_28 + 0xc0), mUnk_2e, mUnk_2f, mUnk_0c.mUnk_04,
-                                       mUnk_0c.mUnk_08, mUnk_2c, -1);
-        AddOamEntriesWithScaleAndAngle(1, mUnk_08, a, b, mUnk_2e, mUnk_2f, mUnk_0c.mUnk_04, mUnk_0c.mUnk_08, mUnk_2c,
-                                       -1);
-    } else {
-        AddOamEntriesWithScaleAndAngle(mUnk_34, mUnk_08, a, b, mUnk_2e, mUnk_2f, mUnk_0c.mUnk_04, mUnk_0c.mUnk_08,
+        AddOamEntriesWithScaleAndAngle(0, mUnk_08, a, b + (mUnk_28 + 0xc0), mUnk_2e, mUnk_2f, mUnk_0c.mX, mUnk_0c.mY,
                                        mUnk_2c, -1);
+        AddOamEntriesWithScaleAndAngle(1, mUnk_08, a, b, mUnk_2e, mUnk_2f, mUnk_0c.mX, mUnk_0c.mY, mUnk_2c, -1);
+    } else {
+        AddOamEntriesWithScaleAndAngle(mUnk_34, mUnk_08, a, b, mUnk_2e, mUnk_2f, mUnk_0c.mX, mUnk_0c.mY, mUnk_2c, -1);
     }
 }
 

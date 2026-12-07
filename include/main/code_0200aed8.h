@@ -6,7 +6,7 @@
 
 struct OamSourceEntry;
 
-extern Unk0200ace4 data_ov000_020caef8[];
+extern BoundsRect data_ov000_020caef8[];
 
 struct Unk0200b2ac {
     /* 00 */ u8 *mUnk_00;
@@ -36,13 +36,13 @@ extern u32 data_02087700;
 extern Unk0212f62c data_ov011_0212f62c[];
 extern const s16 data_02080304[];
 
-BOOL func_0200aed8(UnkStruct_02039208 *a, const Unk0200ace4 *b, s32 c);
-BOOL func_0200b000(UnkStruct_02039208 *a, const Unk0200ace4 *b, s8 c, s32 d);
+BOOL func_0200aed8(Vector *a, const BoundsRect *b, s32 c);
+BOOL func_0200b000(Vector *a, const BoundsRect *b, s8 c, s32 d);
 u16 func_0200b0f0(s32 a);
-BOOL func_0200b104(UnkStruct_02039208 *a, const Unk0200ace4 *b, s8 c, s32 d);
+BOOL func_0200b104(Vector *a, const BoundsRect *b, s8 c, s32 d);
 void CopyMatrix(s32 *a, s32 *b);
-UnkStruct_020391e8 func_0200b288(UnkStruct_020391e8 *b, s16 c);
-UnkStruct_020391e8 func_0200b2ac(s32 b, s32 c, s16 d);
+PlaneVector func_0200b288(PlaneVector *b, s16 c);
+PlaneVector func_0200b2ac(s32 b, s32 c, s16 d);
 extern "C" void FillWordPairs(u32 a, u32 b, void *c, u32 d);
 void WriteDecimalDigitTiles(OamSourceEntry *a, OamSourceEntry **b, s32 c, s32 d, u32 e);
 void LoadFileTableEntries(Unk0200b758 *a);
@@ -51,4 +51,4 @@ void RefreshTileIndicesForOffset(Unk0200b758 *a, s32 b);
 void LoadFileTableToObjVram(Unk0200b758 *a);
 void LoadFileTableToObjVramOnce(s32 a);
 void ClearFileTableLoadedFlags(void);
-void func_0200b8a4(Unk0200ace4 *a, Unk0200ace4 *b);
+void func_0200b8a4(BoundsRect *a, BoundsRect *b);

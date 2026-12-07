@@ -93,11 +93,11 @@ s32 Moray::Release() {
 BOOL Moray::IsOutsideView() {
     if (mKind == 2) {
         mOutsideEndBounds = 0;
-        Unk0200ace4 v1;
-        v1.mUnk_00 = mBoundsOffset.mUnk_04 << 12;
-        v1.mUnk_04 = mBoundsOffset.mUnk_08 << 12;
-        v1.mUnk_08 = mEndBoundsSize.mUnk_04 << 11;
-        v1.mUnk_0c = mEndBoundsSize.mUnk_08 << 11;
+        BoundsRect v1;
+        v1.mUnk_00 = mBoundsOffset.mX << 12;
+        v1.mUnk_04 = mBoundsOffset.mY << 12;
+        v1.mUnk_08 = mEndBoundsSize.mX << 11;
+        v1.mUnk_0c = mEndBoundsSize.mY << 11;
         if (func_0200ae9c(&mPos, &v1, gCurrentSlot) != 0) {
             mOutsideEndBounds = 1;
         }

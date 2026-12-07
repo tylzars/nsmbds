@@ -9,7 +9,7 @@
 #include "main/code_020204d0.h"
 #include "ov042/code_02147af0_ov042.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Process *func_ov042_021474e8(void) {
     return new UnkStruct_02151c4c();
@@ -71,7 +71,7 @@ BOOL UnkStruct_02151c4c::IsPlayerInsideRect(SlotPlayer *player) {
     s32 rectRight = rectLeft + rectValues[2];
     s32 rectTop = rectValues[1];
     s32 rectBottom = rectTop - rectValues[3];
-    UnkStruct_02039208 *playerPosPtr = &player->mPos;
+    Vector *playerPosPtr = &player->mPos;
     if (rectLeft <= playerPosPtr->x && playerPosPtr->x <= rectRight && rectTop >= playerPosPtr->y &&
         playerPosPtr->y >= rectBottom) {
         return 1;
@@ -80,7 +80,7 @@ BOOL UnkStruct_02151c4c::IsPlayerInsideRect(SlotPlayer *player) {
 }
 
 void UnkStruct_02151c4c::CreateObjectAtHeightKind(SlotPlayer *player) {
-    UnkStruct_02039208 createPos;
+    Vector createPos;
     createPos.x = 0;
     createPos.y = 0;
     createPos.z = 0x80000;
@@ -110,7 +110,7 @@ BOOL UnkStruct_02151c4c::AdvanceCreateWhilePlayerInRect() {
             }
             if (mTimer == 30) {
                 s8 slotIndex = player->mOwnerSlot;
-                UnkStruct_02039208 soundPos;
+                Vector soundPos;
                 soundPos.x = gViewLeft[slotIndex] + gViewWidth[slotIndex] + 0x40000;
                 soundPos.y = player->mPos.y;
                 soundPos.z = 0;
@@ -136,7 +136,7 @@ BOOL UnkStruct_02151c4c::AdvanceCreateAtHeadOffsets() {
                 mTimer = mTimer - 1;
             } else {
                 mTimer = 160;
-                UnkStruct_02039208 createPos;
+                Vector createPos;
                 createPos.x = 0;
                 createPos.y = 0;
                 createPos.z = 0;
@@ -164,7 +164,7 @@ BOOL UnkStruct_02151c4c::AdvanceCreateAtTailOffsets() {
                 mTimer = mTimer - 1;
             } else {
                 mTimer = 160;
-                UnkStruct_02039208 createPos;
+                Vector createPos;
                 createPos.x = 0;
                 createPos.y = 0;
                 createPos.z = 0;

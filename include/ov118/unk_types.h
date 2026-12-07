@@ -124,13 +124,13 @@ public:
 
     /* 3f4 */ UnkStruct_02019948 mWTurntableNsbmd;
     /* 484 */ UnkStruct_020030e8 mUnk_484;
-    /* 4f4 */ UnkStruct_020391f8 mNode2Angle;
-    /* 500 */ UnkStruct_020391f8 mNode3Angle;
-    /* 50c */ UnkStruct_02039208 mJointPos;
+    /* 4f4 */ Rotation mNode2Angle;
+    /* 500 */ Rotation mNode3Angle;
+    /* 50c */ Vector mJointPos;
     /* 51c */ u8 pad_51c[0xc];
     /* 528 */ SlotPlayer *mUnk_528;
-    /* 52c */ UnkStruct_02039208 mTargetPos;
-    /* 53c */ UnkStruct_020391f8 mTargetAngle;
+    /* 52c */ Vector mTargetPos;
+    /* 53c */ Rotation mTargetAngle;
     /* 548 */ UnkStruct_02003080 mUnk_548[7];
     /* 5b8 */ Unk0218ff00Fn mStateFunc;
     /* 5c0 */ s32 mState;
@@ -148,7 +148,7 @@ public:
 
 struct Unk0218f498A {
     /* 00 */ u8 pad_00[0x5c];
-    /* 5c */ UnkStruct_020391e8 mUnk_5c;
+    /* 5c */ PlaneVector mUnk_5c;
     /* 68 */ u8 pad_68[0x11c - 0x68];
     /* 11c */ u8 mUnk_11c;
     /* 11d */ u8 pad_11d;
@@ -172,14 +172,14 @@ typedef void (Unk0218f0ac::*Unk0218f0acFn)();
 
 struct Unk0218f0ac {
     Unk0218f0ac();
-    BOOL TryGetPos(UnkStruct_020391e8 *a);
-    void func_ov118_0218f8f4(UnkStruct_020391e8 *a, u32 b, s32 c);
+    BOOL TryGetPos(PlaneVector *a);
+    void func_ov118_0218f8f4(PlaneVector *a, u32 b, s32 c);
     void Reset(s32 a);
     void AdvanceEaseToLowestY();
     void NopAdvance();
 
     /* 00 */ Unk0218f0acFn mAdvanceFunc;
-    /* 08 */ UnkStruct_020391e8 mPos;
+    /* 08 */ PlaneVector mPos;
     /* 14 */ s32 mLowestY;
     /* 18 */ s32 mUnk_18;
     /* 1c */ u8 mUnk_1c;
@@ -209,9 +209,9 @@ public:
     /* 3f6 */ u8 pad_3f6[2];
     /* 3f8 */ Unk0218f098 mSegments[16];
     /* af8 */ Unk0218f0ac mUnk_af8[2];
-    /* b38 */ UnkStruct_020391e8 mControlPoints[0x22];
-    /* cd0 */ UnkStruct_020391e8 mCurvePoints[0x81];
-    /* 12dc */ UnkStruct_020391e8 *mControlPointsEnd;
+    /* b38 */ PlaneVector mControlPoints[0x22];
+    /* cd0 */ PlaneVector mCurvePoints[0x81];
+    /* 12dc */ PlaneVector *mControlPointsEnd;
     /* 12e0 */ Unk0218f098 *mSegmentsEnd;
     /* 12e4 */ u8 pad_12e4[4];
     /* 12e8 */ s32 mMinLowestY;
@@ -224,8 +224,8 @@ extern const s16 gAnglePerFrameBySide[2];
 extern s16 gAngleBySide[2];
 extern Unk0218ff00Fn gStateAdvanceFuncs[];
 extern Unk0218ff00Fn gStateEnterFuncs[];
-extern const Unk020a47a0 data_ov118_0218fa70;
-void func_ov118_0218cdb4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
+extern const ColliderParams data_ov118_0218fa70;
+void func_ov118_0218cdb4(Collider *a, Collider *b);
 struct Unk0218fa8c {
     /* 00 */ u8 mKind;
     /* 04 */ s32 mFuncArgument;

@@ -49,7 +49,7 @@ s32 gSineByDegree[450] = {
     4094,  4095};
 s32 gWorldMapCameraOffsetDirections[8][2] = {{0, 1}, {1, 1}, {1, 0}, {1, -1}, {0, -1}, {-1, -1}, {-1, 0}, {-1, 1}};
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
 inline UnkStruct_020e5940::~UnkStruct_020e5940() {}
 
@@ -103,7 +103,7 @@ BOOL func_ov008_020d20ac(void) {
 }
 
 void func_ov008_020d2024(UnkStruct_020d2264 *a, s32 b) {
-    UnkStruct_02039208 v1;
+    Vector v1;
     v1.x = a->mBuildingPos[b].x;
     v1.y = a->mBuildingPos[b].y;
     v1.z = a->mBuildingPos[b].z;
@@ -126,9 +126,9 @@ s32 WorldMapCamera::TryInitOnCreate() {
     mCamUp.x = 0;
     mCamUp.y = 0x1000;
     mCamUp.z = 0;
-    mRotation.mUnk_04 = 0;
-    mRotation.mUnk_06 = 0;
-    mRotation.mUnk_08 = 0;
+    mRotation.mAngleX = 0;
+    mRotation.mAngleY = 0;
+    mRotation.mAngleZ = 0;
     mCamTarget.x = 0;
     mCamTarget.y = 0;
     mCamTarget.z = 0;
@@ -148,7 +148,7 @@ s32 WorldMapCamera::TryInitOnCreate() {
     mLightDirection.z = func_ov008_020ce13c(a);
     for (s32 i = 0; i < 4; i++) {
         {
-            UnkStruct_02039208 w(mLightDirection);
+            Vector w(mLightDirection);
             func_ov000_020a3c40(i, &w);
         }
         data_ov000_020caa40[i] = 0x7fff;
@@ -171,7 +171,7 @@ s32 WorldMapCamera::TryInitOnCreate() {
     return 1;
 }
 
-static inline Vec3 *func_ov008_020d1bf8_inline(UnkStruct_02039208 *p) {
+static inline Vec3 *func_ov008_020d1bf8_inline(Vector *p) {
     return p;
 }
 
@@ -190,15 +190,15 @@ s32 WorldMapCamera::DrawObject() {
     return UnkStruct_020a3a5c::DrawObject();
 }
 
-static inline void func_ov008_020d1884_inline(UnkStruct_02039208 *v, s32 a, s32 b, s32 c) {
+static inline void func_ov008_020d1884_inline(Vector *v, s32 a, s32 b, s32 c) {
     v->x = a;
     v->y = b;
     v->z = c;
 }
 
 s32 WorldMapCamera::AdvanceOnExecute() {
-    UnkStruct_02039208 a;
-    UnkStruct_02039208 b;
+    Vector a;
+    Vector b;
     NNS_G3dGeFlushBuffer();
     AdvanceState();
     s32 d = mTargetPos.x;
@@ -215,12 +215,12 @@ s32 WorldMapCamera::AdvanceOnExecute() {
         StartSoundIdUnlessRunning(0xec, 0);
     }
     data_ov008_020ee3c4 = d;
-    mRotation.mUnk_04 = mViewOffset.x >> 4;
+    mRotation.mAngleX = mViewOffset.x >> 4;
     s32 g = MUL_FIXED12_ROUNDED(mViewOffset.z, data_ov008_020ee3dc);
     b.x = d;
     b.y = mTargetPos.y;
     b.z = mTargetPos.z + g;
-    WriteRotationMatrixX(&data_0208b6e8, mRotation.mUnk_04);
+    WriteRotationMatrixX(&data_0208b6e8, mRotation.mAngleX);
     MTX_MultVec43(&b, &data_0208b6e8, &b);
     if ((data_ov008_020ee428 & 4) == 0) {
         if (b.z < 0) {
@@ -239,12 +239,12 @@ s32 WorldMapCamera::AdvanceOnExecute() {
     b.x = 0;
     b.y = 0;
     b.z = g;
-    WriteRotationMatrixY(&data_0208b6e8, mRotation.mUnk_06);
-    func_020448b4(&data_0208b6e8, mRotation.mUnk_04);
+    WriteRotationMatrixY(&data_0208b6e8, mRotation.mAngleY);
+    func_020448b4(&data_0208b6e8, mRotation.mAngleX);
     MTX_MultVec43(&b, &data_0208b6e8, &b);
     data_ov000_020caa54 = data_0208b6e8;
     b.func_ov000_020a0aac_inline(a);
-    UnkStruct_02039208 c;
+    Vector c;
     s32 h = data_ov008_020ee3ec;
     if (h != 0) {
         u32 i = AdvanceRandomAndSetCaller();
@@ -288,7 +288,7 @@ void WorldMapCamera::EnterToggleViewState() {
 }
 
 void WorldMapCamera::AdvanceEaseToView() {
-    UnkStruct_02039208 targetValues;
+    Vector targetValues;
     s32 world = data_02088bdc.mUnk_20;
     targetValues.y = func_ov008_020ce200(world, mViewIndex);
     targetValues.z = func_ov008_020ce1ec(world, mViewIndex);

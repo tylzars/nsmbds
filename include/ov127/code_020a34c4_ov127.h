@@ -6,7 +6,6 @@
 #include "main/code_020a0edc.h"
 #include "ov130/code_02124a70_ov130.h"
 
-
 class Character;
 typedef void (Character::*Unk020a4bb0Fn)();
 
@@ -14,8 +13,8 @@ class Character : public ContactTarget {
 public:
     Character();
     ~Character();
-    virtual UnkStruct_02039208 *GetPosition();
-    virtual UnkStruct_02039208 *GetVelocity();
+    virtual Vector *GetPosition();
+    virtual Vector *GetVelocity();
     virtual BOOL IsContactable();
     void RefreshModelMatrix();
     void AdvanceFallOut();
@@ -40,9 +39,9 @@ public:
     void AdvanceHandlerAndMove();
     BOOL TryInitCharacters(s32 b);
 
-    /* 18 */ UnkStruct_02039208 mPos;
-    /* 28 */ UnkStruct_02039208 mVelocity;
-    /* 38 */ UnkStruct_020391f8 mRotation;
+    /* 18 */ Vector mPos;
+    /* 28 */ Vector mVelocity;
+    /* 38 */ Rotation mRotation;
     /* 44 */ s16 mTimer;
     /* 46 */ u8 pad_46[0x1];
     /* 47 */ u8 mIsVisible;
@@ -70,7 +69,6 @@ extern s32 gCharacterFallsRemaining;
 extern s32 data_ov127_020b8784;
 extern u16 gCurrentCameraIndex;
 extern NNSG3dResFileHeader **gAnimationTable[];
-
 
 void ResetCharactersAndSpeeds(s32 startCount, s32 startTableIndex);
 void HideIndicator();

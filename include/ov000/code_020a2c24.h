@@ -19,7 +19,7 @@ extern Unk020c6d44 data_ov000_020c6e0c[];
 extern OamSourceEntry *data_ov000_020c6db4[];
 extern Unk020a1d3cFn data_ov000_020ca948[];
 extern Unk020a1d3cFn data_ov000_020ca968[];
-extern UnkStruct_02039208 data_ov000_020ca918;
+extern Vector data_ov000_020ca918;
 extern u16 data_ov000_020ca8b0;
 extern u8 data_ov000_020ca874;
 extern u8 data_ov000_020ca88c;

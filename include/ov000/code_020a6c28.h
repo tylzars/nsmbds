@@ -60,11 +60,11 @@ public:
     u32 func_ov000_020a8a44();
     u32 func_ov000_020a8c70();
     u32 func_ov000_020a8d20();
-    void func_ov000_020a8de8(UnkStruct_020391e8 *a);
+    void func_ov000_020a8de8(PlaneVector *a);
     void func_ov000_020a9030(u8 a, u8 b);
     void func_ov000_020a9058(u8 a, u8 b);
-    u32 SetupFromPointers(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s8 *c, const Unk0216c014 *d,
-                          const Unk0216c014 *e, const Unk0216c014 *f, UnkStruct_0201d9b8 *g, u8 h);
+    u32 SetupFromPointers(Vector *a, Vector *b, s8 *c, const Unk0216c014 *d, const Unk0216c014 *e, const Unk0216c014 *f,
+                          UnkStruct_0201d9b8 *g, u8 h);
     u32 func_ov000_020a91dc(s32 a, s32 b, s32 c, s32 d);
     u32 func_ov000_020a92c0(Unk020a94c8D *a);
     u32 func_ov000_020a9a58(Unk020a94c8D *a);
@@ -76,9 +76,9 @@ public:
     u32 FindSideContacts(u32 a, u32 b, s32 c);
     u32 FindTopContacts(u32 a, s32 b);
     u32 FindTopContactsWithWrap(u32 a);
-    BOOL TryGetSideBounds(UnkStruct_02039208 *a, u32 b);
-    BOOL TryGetUndersideBounds(UnkStruct_02039208 *a);
-    void func_ov000_020aad48(u16 a, u16 b, s32 c, UnkStruct_02039208 *d);
+    BOOL TryGetSideBounds(Vector *a, u32 b);
+    BOOL TryGetUndersideBounds(Vector *a);
+    void func_ov000_020aad48(u16 a, u16 b, s32 c, Vector *d);
     u8 func_ov000_020a6ca8();
     u32 func_ov000_020a9c8c();
     s32 TrySetTileBlock(s32 a, s32 b);
@@ -95,8 +95,8 @@ public:
     u32 func_ov000_020aabfc(u32 a, u32 b);
     void SetBoundsFromObject(ReactiveObject *a, const Unk0216c014 *b, const Unk0216c014 *c, const Unk0216c014 *d,
                              const Unk0216c014 *e);
-    void SetBoundsFromPointers(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s8 *c, const Unk0216c014 *d,
-                               const Unk0216c014 *e, const Unk0216c014 *f, const Unk0216c014 *g);
+    void SetBoundsFromPointers(Vector *a, Vector *b, s8 *c, const Unk0216c014 *d, const Unk0216c014 *e,
+                               const Unk0216c014 *f, const Unk0216c014 *g);
     void ResetResult();
     void ResetBounds();
     u32 func_ov000_020aba68(Unk020abcfc *a, u32 b, s32 c);
@@ -104,10 +104,10 @@ public:
     u32 FindSideContactsWithWrap(u32 a, u32 b);
     u32 FindUndersideContacts(u32 a, s32 b);
     u32 FindUndersideContactsWithWrap(u32 a);
-    u32 func_ov000_020a76ec(UnkStruct_02039208 *a);
-    u32 func_ov000_020a7818(UnkStruct_02039208 *a, s32 b);
-    u32 func_ov000_020a7a4c(UnkStruct_02039208 *a);
-    u32 func_ov000_020a7c34(UnkStruct_02039208 *a);
+    u32 func_ov000_020a76ec(Vector *a);
+    u32 func_ov000_020a7818(Vector *a, s32 b);
+    u32 func_ov000_020a7a4c(Vector *a);
+    u32 func_ov000_020a7c34(Vector *a);
     u32 func_ov000_020a6c28();
     BOOL func_ov000_020a6c34();
     BOOL IsOnSlope();
@@ -132,8 +132,8 @@ public:
     /* 0c */ const Unk0216c014 *mUndersideBounds;
     /* 10 */ const Unk0216c014 *mSideBounds;
     /* 14 */ const Unk0216c014 *mBodyBounds;
-    /* 18 */ UnkStruct_02039208 *mPosition;
-    /* 1c */ UnkStruct_02039208 *mVelocity;
+    /* 18 */ Vector *mPosition;
+    /* 1c */ Vector *mVelocity;
     /* 20 */ s8 *mOwnerSlotPtr;
     /* 24 */ UnkStruct_0201d9b8 *mUnk_24;
     /* 28 */ TileContact *mNextAttached[3];
@@ -141,9 +141,9 @@ public:
     /* 40 */ Unk020abcfc *mAttachCandidates[3];
     /* 4c */ s32 mAttachOffset;
     /* 50 */ s32 mCandidateOffset;
-    /* 54 */ UnkStruct_02039208 mUnk_54;
-    /* 64 */ UnkStruct_020391e8 mPrevPos;
-    /* 70 */ UnkStruct_020391e8 mPosDelta;
+    /* 54 */ Vector mUnk_54;
+    /* 64 */ PlaneVector mPrevPos;
+    /* 70 */ PlaneVector mPosDelta;
     /* 7c */ u32 mContactFlags;
     /* 80 */ u32 mUnk_80;
     /* 84 */ u32 mUnk_84;

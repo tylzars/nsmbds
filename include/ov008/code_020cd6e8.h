@@ -118,7 +118,7 @@ public:
     void func_ov008_020d113c();
 
     /* 064 */ UnkStruct_02023180 mUnk_64;
-    /* 858 */ UnkStruct_020391e8 mUnk_858;
+    /* 858 */ PlaneVector mUnk_858;
     /* 864 */ s32 mUnk_864;
     /* 868 */ s32 mUnk_868;
     /* 86c */ s32 mUnk_86c;
@@ -156,7 +156,7 @@ u32 func_ov008_020cdec0(void);
 u32 func_ov008_020cdf9c(void);
 void func_ov008_020ce0a0(void);
 s32 func_ov008_020ce0d4(s32 a);
-UnkStruct_02039208 func_ov008_020ce0e4(s32 a);
+Vector func_ov008_020ce0e4(s32 a);
 s32 func_ov008_020ce12c(s32 a);
 s32 func_ov008_020ce13c(s32 a);
 s32 func_ov008_020ce154(s32 a);

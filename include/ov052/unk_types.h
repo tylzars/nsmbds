@@ -33,8 +33,8 @@ public:
     void func_ov052_021572b4(s32 a, s32 b);
     void func_ov052_021572c8(s32 a, s32 b, s32 c, s32 d);
 
-    /* 04 */ UnkStruct_020391e8 mUnk_04;
-    /* 10 */ UnkStruct_020391e8 mUnk_10;
+    /* 04 */ PlaneVector mUnk_04;
+    /* 10 */ PlaneVector mUnk_10;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
     /* 24 */ s8 mUnk_24;
@@ -125,8 +125,8 @@ public:
     /* 074 */ UnkStruct_02017768 mUnk_74;
     /* 124 */ void *mSubBg1ScreenData;
     /* 128 */ s32 mSubBg1ScreenSize;
-    /* 12c */ UnkStruct_020391e8 mSlideOffset;
-    /* 138 */ UnkStruct_020391e8 mDrawOffset;
+    /* 12c */ PlaneVector mSlideOffset;
+    /* 138 */ PlaneVector mDrawOffset;
     /* 144 */ s16 mTimer;
     /* 146 */ u8 pad_146[0x2];
 };
@@ -317,7 +317,7 @@ public:
     void Init(PlayerPanel *a);
 
     /* 00 */ Unk02159680FnB mStateFunc;
-    /* 08 */ UnkStruct_020391e8 mMarkScale;
+    /* 08 */ PlaneVector mMarkScale;
     /* 14 */ s16 mTimer;
     /* 16 */ u8 mShownMarkBits;
     /* 17 */ u8 mIsVisible;

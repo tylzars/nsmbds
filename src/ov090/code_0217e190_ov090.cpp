@@ -41,7 +41,7 @@ static inline void func_ov090_0217db60_inline3(s16 x, s16 y) {
     reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 void func_ov090_0217ef74(void) {
     func_ov090_0217ec44();
@@ -62,15 +62,15 @@ void UnkStruct_0217ee44::func_ov090_0217ef24(s32 a, s32 b, s32 c) {
     mUnk_18.func_ov090_0217edb0();
 }
 
-void UnkStruct_0217ee44::func_ov090_0217ee6c(UnkStruct_02039208 *a) {
+void UnkStruct_0217ee44::func_ov090_0217ee6c(Vector *a) {
     reg_G3_MTX_PUSH = 0;
     {
-        UnkStruct_02039208 v1 = *a;
+        Vector v1 = *a;
         v1.y = v1.y + (mUnk_30 >> 1);
         mUnk_00.func_ov090_0217e9fc(&v1);
     }
     reg_G3_MTX_POP = 1;
-    UnkStruct_02039208 v2 = *a;
+    Vector v2 = *a;
     v2.z = v2.z - 0x400;
     mUnk_18.func_ov090_0217ec74(&v2, mUnk_2c, mUnk_30);
 }
@@ -95,7 +95,7 @@ void UnkStruct_0217ec74::func_ov090_0217edb0() {
     mUnk_10 = mUnk_00.GetPlttBase(0);
 }
 
-void UnkStruct_0217ec74::func_ov090_0217ec74(UnkStruct_02039208 *a, s32 b, s32 c) {
+void UnkStruct_0217ec74::func_ov090_0217ec74(Vector *a, s32 b, s32 c) {
     a->SetTranslateScaleAndAttr(&gDrawScale);
     u32 v1 = (u16) (b << 8 >> 16) << 16;
     s32 v2 = c << 10 >> 16;
@@ -149,7 +149,7 @@ void UnkStruct_0217e9fc::func_ov090_0217eba0(s32 a, s32 b) {
     WriteTextureParams(&mUnk_00, &mUnk_08, 0x50000, 0, 0);
 }
 
-void UnkStruct_0217e9fc::func_ov090_0217e9fc(UnkStruct_02039208 *a) {
+void UnkStruct_0217e9fc::func_ov090_0217e9fc(Vector *a) {
     a->SetTranslateScaleAndAttr(&gDrawScale);
     SetTexImageParamAndPlttBase(&mUnk_08);
     reg_G3_BEGIN_VTXS = 1;
@@ -206,11 +206,11 @@ void UnkStruct_0217e900::func_ov090_0217e984(s32 a) {
     mUnk_18.func_ov090_0217de58(0x64000, 16, 0x20000, 0);
 }
 
-void UnkStruct_0217e900::func_ov090_0217e900(UnkStruct_02039208 *a, u16 b) {
+void UnkStruct_0217e900::func_ov090_0217e900(Vector *a, u16 b) {
     reg_G3_MTX_PUSH = 0;
     mUnk_00.func_ov090_0217db60(a, b);
     reg_G3_MTX_POP = 1;
-    UnkStruct_02039208 v1 = *a;
+    Vector v1 = *a;
     v1.z = v1.z - 0x400;
     mUnk_18.func_ov090_0217de10(&v1, b);
 }
@@ -243,7 +243,7 @@ BOOL UnkStruct_0217e734::func_ov090_0217e854() {
     return mUnk_014.func_ov090_0217e70c();
 }
 
-void UnkStruct_0217e734::func_ov090_0217e7ec(UnkStruct_02039208 *a, s32 b, s32 c) {
+void UnkStruct_0217e734::func_ov090_0217e7ec(Vector *a, s32 b, s32 c) {
     mUnk_17c.x = a->x;
     mUnk_17c.y = a->y;
     s32 v1 = b;
@@ -259,7 +259,7 @@ void UnkStruct_0217e734::func_ov090_0217e75c(s32 a) {
     reg_G3_MTX_PUSH = 0;
     mUnk_000.func_ov090_0217e4f0(&mUnk_17c, a);
     reg_G3_MTX_POP = 1;
-    UnkStruct_02039208 v1 = mUnk_17c;
+    Vector v1 = mUnk_17c;
     v1.y = v1.y + (mUnk_190 >> 1);
     v1.z = 0x20000;
     mUnk_014.func_ov090_0217de10(&v1, 0);
@@ -302,7 +302,7 @@ void UnkStruct_0217e4f0::func_ov090_0217e66c(s32 a, s32 b) {
     WriteTextureParams(&mUnk_00, &mUnk_08, 0x50000, 0, 0);
 }
 
-void UnkStruct_0217e4f0::func_ov090_0217e4f0(UnkStruct_02039208 *a, s32 b) {
+void UnkStruct_0217e4f0::func_ov090_0217e4f0(Vector *a, s32 b) {
     a->SetTranslateScaleAndAttr(&gDrawScale);
     SetTexImageParamAndPlttBase(&mUnk_08);
     s32 v0 = -b;
@@ -360,11 +360,11 @@ void UnkStruct_0217e3f8::func_ov090_0217e478(s32 a) {
     mUnk_14.func_ov090_0217de58(a, 8, 0x10000, 0);
 }
 
-void UnkStruct_0217e3f8::func_ov090_0217e3f8(UnkStruct_02039208 *a, s32 b) {
+void UnkStruct_0217e3f8::func_ov090_0217e3f8(Vector *a, s32 b) {
     reg_G3_MTX_PUSH = 0;
     mUnk_00.func_ov090_0217e190(a, b);
     reg_G3_MTX_POP = 1;
-    UnkStruct_02039208 v1 = *a;
+    Vector v1 = *a;
     v1.z = v1.z - 0x400;
     mUnk_14.func_ov090_0217de10(&v1, 0);
 }
@@ -395,7 +395,7 @@ void UnkStruct_0217e190::func_ov090_0217e33c(s32 a) {
     WriteTextureParams(&mUnk_00, &mUnk_08, 0, 0, 0);
 }
 
-void UnkStruct_0217e190::func_ov090_0217e190(UnkStruct_02039208 *a, s32 b) {
+void UnkStruct_0217e190::func_ov090_0217e190(Vector *a, s32 b) {
     s16 v2;
     s32 v1;
     s16 v5;

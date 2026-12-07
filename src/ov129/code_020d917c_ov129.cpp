@@ -139,9 +139,9 @@ s32 UnkStruct_020d917c::TryInitOnCreate() {
     mIsRoundNumberShown = 1;
     for (s32 j = 0; j < 4; j++) {
         if ((data_02088854[j] & 2) != 0) {
-            UnkStruct_020391e8 startPos = UnkStruct_020391e8(0x80000, 0x80000);
+            PlaneVector startPos = PlaneVector(0x80000, 0x80000);
             mPlayerCards[j].InitWithHomePosAndPlayerIndex(&startPos, j);
-            startPos.mUnk_08 = 0x10000;
+            startPos.mY = 0x10000;
         }
     }
     s32 roundLimit = 3;
@@ -170,29 +170,29 @@ void UnkStruct_020d917c::ResetForStartCode(s32 startCode) {
     Unk0211554c startPosYByCount = gOtherStartPosYByPlayerCount;
     Unk0211554c spacingYByCount = gOtherSpacingYByPlayerCount;
     s32 countIndex = data_02088804 - 2;
-    UnkStruct_020391e8 otherPos = UnkStruct_020391e8(0, startPosYByCount.mUnk_00[countIndex]);
+    PlaneVector otherPos = PlaneVector(0, startPosYByCount.mUnk_00[countIndex]);
     s32 playerSpacing = spacingYByCount.mUnk_00[countIndex];
     for (s32 i = 0; i < 4; i++) {
         mPlayerCounters[i].func_ov129_020bc950();
         if (i == data_020887f0) {
             mPlayerCounters[i].mLayer = 0;
-            mPlayerCounters[i].mOffsetPos.mUnk_04 = 0;
-            mPlayerCounters[i].mOffsetPos.mUnk_08 = 0;
-            mPlayerCards[i].mOffsetPos.mUnk_04 = 0;
-            mPlayerCards[i].mOffsetPos.mUnk_08 = 0x8000;
+            mPlayerCounters[i].mOffsetPos.mX = 0;
+            mPlayerCounters[i].mOffsetPos.mY = 0;
+            mPlayerCards[i].mOffsetPos.mX = 0;
+            mPlayerCards[i].mOffsetPos.mY = 0x8000;
         } else {
             mPlayerCounters[i].mLayer = 1;
-            mPlayerCounters[i].mOffsetPos.mUnk_04 = otherPos.mUnk_04;
-            mPlayerCounters[i].mOffsetPos.mUnk_08 = otherPos.mUnk_08;
-            mPlayerCards[i].mOffsetPos.mUnk_04 = otherPos.mUnk_04;
-            mPlayerCards[i].mOffsetPos.mUnk_08 = otherPos.mUnk_08;
-            otherPos.mUnk_08 += playerSpacing;
+            mPlayerCounters[i].mOffsetPos.mX = otherPos.mX;
+            mPlayerCounters[i].mOffsetPos.mY = otherPos.mY;
+            mPlayerCards[i].mOffsetPos.mX = otherPos.mX;
+            mPlayerCards[i].mOffsetPos.mY = otherPos.mY;
+            otherPos.mY += playerSpacing;
         }
-        UnkStruct_020391e8 tallyScreenPos = mPlayerCounters[i].GetTallyPos();
-        UnkStruct_020391e8 amountScreenPos = mPlayerCounters[i].GetAmountPos();
+        PlaneVector tallyScreenPos = mPlayerCounters[i].GetTallyPos();
+        PlaneVector amountScreenPos = mPlayerCounters[i].GetAmountPos();
         if (i != data_020887f0) {
-            tallyScreenPos.mUnk_08 -= (GetScreenGap() + 192) << 12;
-            amountScreenPos.mUnk_08 -= (GetScreenGap() + 192) << 12;
+            tallyScreenPos.mY -= (GetScreenGap() + 192) << 12;
+            amountScreenPos.mY -= (GetScreenGap() + 192) << 12;
         }
     }
     for (s32 j = 0; j < 4; j++) {
@@ -201,12 +201,12 @@ void UnkStruct_020d917c::ResetForStartCode(s32 startCode) {
         }
     }
     {
-        UnkStruct_020391e8 zeroOffsetPos(0, 0);
-        UnkStruct_020391e8 zeroPair(0, 0);
-        mOwnOffsetPos.mUnk_04 = zeroOffsetPos.mUnk_04;
-        mOwnOffsetPos.mUnk_08 = zeroOffsetPos.mUnk_08;
-        gPlayerOrderOffset = zeroPair.mUnk_08;
-        gActedPlayerCount = zeroPair.mUnk_04;
+        PlaneVector zeroOffsetPos(0, 0);
+        PlaneVector zeroPair(0, 0);
+        mOwnOffsetPos.mX = zeroOffsetPos.mX;
+        mOwnOffsetPos.mY = zeroOffsetPos.mY;
+        gPlayerOrderOffset = zeroPair.mY;
+        gActedPlayerCount = zeroPair.mX;
     }
     mIsPayoutShown = 0;
     if (startCode == 0) {
@@ -416,7 +416,7 @@ void UnkStruct_020d917c::StartOwnOffsetMove() {
 }
 
 void UnkStruct_020d917c::AdvanceOwnOffsetMove() {
-    if (ApproachTargetValue(&mOwnOffsetPos.mUnk_08, -0x70000, 0x6000) == 0) {
+    if (ApproachTargetValue(&mOwnOffsetPos.mY, -0x70000, 0x6000) == 0) {
         return;
     }
     CountRoundAndStartReveal();
@@ -537,7 +537,7 @@ void UnkStruct_020d917c::StartCountersToFinalPositions() {
     for (s32 i = 0; i < 4; i++) {
         if ((data_02088854[i] & 2) != 0) {
             {
-                UnkStruct_020391e8 homePos(gCounterPosXByPlayer[i], 0x8000);
+                PlaneVector homePos(gCounterPosXByPlayer[i], 0x8000);
                 mPlayerCounters[i].StartOffsetMoveToPos(&homePos);
             }
             mPlayerCounters[i].mIsTallyShown = 0;
@@ -767,18 +767,18 @@ u8 TakeDeckIndex(void) {
     return takenIndex;
 }
 
-void UnkStruct_020d9314::InitWithHomePosAndPlayerIndex(UnkStruct_020391e8 *homePos, s32 playerIndex) {
-    mPos.mUnk_04 = homePos->mUnk_04;
-    mPos.mUnk_08 = homePos->mUnk_08;
-    UnkStruct_020391e8 *posPtr = &mPos;
-    mTargetPos.mUnk_04 = posPtr->mUnk_04;
-    mTargetPos.mUnk_08 = posPtr->mUnk_08;
-    mPos.mUnk_08 = GetOffscreenTopPosY();
+void UnkStruct_020d9314::InitWithHomePosAndPlayerIndex(PlaneVector *homePos, s32 playerIndex) {
+    mPos.mX = homePos->mX;
+    mPos.mY = homePos->mY;
+    PlaneVector *posPtr = &mPos;
+    mTargetPos.mX = posPtr->mX;
+    mTargetPos.mY = posPtr->mY;
+    mPos.mY = GetOffscreenTopPosY();
     mPlayerIndex = playerIndex;
-    mPos.mUnk_04 = 524288;
-    mSpeedPerCall = (ComputePairDifference(&mTargetPos, &mPos.mUnk_04)).ComputeMultiplied(256);
-    if (mSpeedPerCall.mUnk_04 < 0) {
-        mSpeedPerCall.mUnk_04 = -mSpeedPerCall.mUnk_04;
+    mPos.mX = 524288;
+    mSpeedPerCall = (ComputePairDifference(&mTargetPos, &mPos.mX)).ComputeMultiplied(256);
+    if (mSpeedPerCall.mX < 0) {
+        mSpeedPerCall.mX = -mSpeedPerCall.mX;
     }
     mImageIndexFixed = 0;
     mIsFaceUp = 0;
@@ -788,13 +788,13 @@ void UnkStruct_020d9314::InitWithHomePosAndPlayerIndex(UnkStruct_020391e8 *homeP
 }
 
 void UnkStruct_020d9314::ResetWithNewDeckIndex() {
-    mPos.mUnk_04 = mTargetPos.mUnk_04;
-    mPos.mUnk_08 = mTargetPos.mUnk_08;
-    mPos.mUnk_08 = GetOffscreenTopPosY();
-    mPos.mUnk_04 = 524288;
-    mSpeedPerCall = (ComputePairDifference(&mTargetPos, &mPos.mUnk_04)).ComputeMultiplied(256);
-    if (mSpeedPerCall.mUnk_04 < 0) {
-        mSpeedPerCall.mUnk_04 = -mSpeedPerCall.mUnk_04;
+    mPos.mX = mTargetPos.mX;
+    mPos.mY = mTargetPos.mY;
+    mPos.mY = GetOffscreenTopPosY();
+    mPos.mX = 524288;
+    mSpeedPerCall = (ComputePairDifference(&mTargetPos, &mPos.mX)).ComputeMultiplied(256);
+    if (mSpeedPerCall.mX < 0) {
+        mSpeedPerCall.mX = -mSpeedPerCall.mX;
     }
     mIsBlinking = 0;
     mState = 0;
@@ -817,8 +817,8 @@ void UnkStruct_020d9314::AdvanceByState() {
             func_0204354c(&mTimer, 0, 1);
             return;
         }
-        BOOL isTopReached = ApproachTargetValue(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
-        if (ApproachTargetValue(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04) != 0 && isTopReached != 0) {
+        BOOL isTopReached = ApproachTargetValue(&mPos.mY, mTargetPos.mY, mSpeedPerCall.mY);
+        if (ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX) != 0 && isTopReached != 0) {
             if (mPlayerIndex != data_020887f0) {
                 func_ov130_021232a8(264);
             }
@@ -832,12 +832,12 @@ void UnkStruct_020d9314::AdvanceByState() {
         ApproachTargetValue(&mImageIndexFixed, 0, 512);
     }
     if (mState == 3) {
-        ApproachTargetValue(&mPos.mUnk_08, mTargetPos.mUnk_08 - 65536, 8192);
+        ApproachTargetValue(&mPos.mY, mTargetPos.mY - 65536, 8192);
         return;
     }
     if (mState == 4) {
-        BOOL isTopReachedAgain = ApproachTargetValue(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
-        if (ApproachTargetValue(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04) == 0) {
+        BOOL isTopReachedAgain = ApproachTargetValue(&mPos.mY, mTargetPos.mY, mSpeedPerCall.mY);
+        if (ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX) == 0) {
             return;
         }
         if (isTopReachedAgain == 0) {
@@ -849,11 +849,11 @@ void UnkStruct_020d9314::AdvanceByState() {
         return;
     }
     if (mState == 2) {
-        ApproachTargetValue(&mPos.mUnk_08, mTargetPos.mUnk_08, 16384);
+        ApproachTargetValue(&mPos.mY, mTargetPos.mY, 16384);
         return;
     }
     if (mState == 6) {
-        ApproachTargetValue(&mPos.mUnk_08, 524288, 24576);
+        ApproachTargetValue(&mPos.mY, 524288, 24576);
         return;
     }
     if (mState != 7) {
@@ -862,19 +862,19 @@ void UnkStruct_020d9314::AdvanceByState() {
     if (func_0204354c(&mTimer, 0, 1) == 0) {
         return;
     }
-    ApproachTargetValue(&mPos.mUnk_04, mOffLeftPos.mUnk_04, mSpeedPerCall.mUnk_04);
+    ApproachTargetValue(&mPos.mX, mOffLeftPos.mX, mSpeedPerCall.mX);
 }
 
-void UnkStruct_020d9314::DrawAtOffset(UnkStruct_020391e8 *offsetPos) {
+void UnkStruct_020d9314::DrawAtOffset(PlaneVector *offsetPos) {
     if (mState == 0) {
         return;
     }
     if (mIsBlinking != 0 && (data_0208b668 & 8) != 0) {
         return;
     }
-    UnkStruct_020391e8 drawPos = mPos.ComputeSum(&offsetPos->mUnk_04);
-    s32 drawLeft = drawPos.mUnk_04 >> 12;
-    s32 drawTop = (drawPos.mUnk_08 >> 12) + 24;
+    PlaneVector drawPos = mPos.ComputeSum(&offsetPos->mX);
+    s32 drawLeft = drawPos.mX >> 12;
+    s32 drawTop = (drawPos.mY >> 12) + 24;
     s32 imageSlot = 0;
     if (mPlayerIndex != data_020887f0 || mIsRevealed != 0) {
         imageSlot = mImageIndexFixed >> 12;
@@ -920,11 +920,11 @@ void UnkStruct_020d917c::DrawOtherPlayerEntry() {
 }
 
 void UnkStruct_020d9314::StartMoveOffLeft() {
-    mOffLeftPos.mUnk_04 = -163840;
-    mOffLeftPos.mUnk_08 = mPos.mUnk_08;
-    mTimer = (524288 - mPos.mUnk_04) / 65536;
-    mSpeedPerCall.mUnk_04 = 65536;
-    mSpeedPerCall.mUnk_08 = 0;
+    mOffLeftPos.mX = -163840;
+    mOffLeftPos.mY = mPos.mY;
+    mTimer = (524288 - mPos.mX) / 65536;
+    mSpeedPerCall.mX = 65536;
+    mSpeedPerCall.mY = 0;
     mState = 7;
 }
 
@@ -932,47 +932,47 @@ UnkStruct_020d977c::UnkStruct_020d977c() {}
 
 void UnkStruct_020d977c::InitForPlayerWithAmount(s32 a, s32 playerIndex) {
     UnkStruct_020bc97c::InitForPlayerWithAmount(a, playerIndex);
-    mAmountPos.mUnk_04 = 32768;
-    mAmountPos.mUnk_08 = 655360;
-    mTouchPos.mUnk_04 = 524288;
-    mTouchPos.mUnk_08 = 73728;
+    mAmountPos.mX = 32768;
+    mAmountPos.mY = 655360;
+    mTouchPos.mX = 524288;
+    mTouchPos.mY = 73728;
     if (playerIndex == data_020887f0) {
-        mTallyPos.mUnk_04 = 851968;
-        mTallyPos.mUnk_08 = 65536;
-        mMarkerPos.mUnk_04 = 65536;
-        mMarkerPos.mUnk_08 = 65536;
-        mAmountPos.mUnk_04 = 32768;
-        mAmountPos.mUnk_08 = 163840;
+        mTallyPos.mX = 851968;
+        mTallyPos.mY = 65536;
+        mMarkerPos.mX = 65536;
+        mMarkerPos.mY = 65536;
+        mAmountPos.mX = 32768;
+        mAmountPos.mY = 163840;
     } else {
-        mTallyPos.mUnk_04 = 851968;
-        mTallyPos.mUnk_08 = 524288;
-        mMarkerPos.mUnk_04 = 65536;
-        mMarkerPos.mUnk_08 = 557056;
-        mAmountPos.mUnk_04 = 32768;
-        mAmountPos.mUnk_08 = 655360;
+        mTallyPos.mX = 851968;
+        mTallyPos.mY = 524288;
+        mMarkerPos.mX = 65536;
+        mMarkerPos.mY = 557056;
+        mAmountPos.mX = 32768;
+        mAmountPos.mY = 655360;
     }
-    mTouchPos.mUnk_04 = 524288;
-    mTouchPos.mUnk_08 = 73728;
+    mTouchPos.mX = 524288;
+    mTouchPos.mY = 73728;
 }
 
-UnkStruct_020391e8 UnkStruct_020d977c::GetAmountPos() {
-    return mAmountPos.ComputeSum(&mOffsetPos.mUnk_04);
+PlaneVector UnkStruct_020d977c::GetAmountPos() {
+    return mAmountPos.ComputeSum(&mOffsetPos.mX);
 }
 
-UnkStruct_020391e8 UnkStruct_020d977c::GetTouchPos() {
-    UnkStruct_020391e8 touchScreenPos;
-    touchScreenPos.mUnk_04 = mTouchPos.mUnk_04;
-    touchScreenPos.mUnk_08 = mTouchPos.mUnk_08;
-    touchScreenPos.mUnk_08 += mOffsetY;
+PlaneVector UnkStruct_020d977c::GetTouchPos() {
+    PlaneVector touchScreenPos;
+    touchScreenPos.mX = mTouchPos.mX;
+    touchScreenPos.mY = mTouchPos.mY;
+    touchScreenPos.mY += mOffsetY;
     return touchScreenPos;
 }
 
-UnkStruct_020391e8 UnkStruct_020d977c::GetTallyPos() {
-    return mTallyPos.ComputeSum(&mOffsetPos.mUnk_04);
+PlaneVector UnkStruct_020d977c::GetTallyPos() {
+    return mTallyPos.ComputeSum(&mOffsetPos.mX);
 }
 
-UnkStruct_020391e8 UnkStruct_020d977c::GetMarkerPos() {
-    return mMarkerPos.ComputeSum(&mOffsetPos.mUnk_04);
+PlaneVector UnkStruct_020d977c::GetMarkerPos() {
+    return mMarkerPos.ComputeSum(&mOffsetPos.mX);
 }
 
 void UnkStruct_020d977c::GiveUpWithTally(s32 a) {
@@ -1007,7 +1007,7 @@ BOOL AdvanceTallyPayoutAndIsDone(UnkStruct_020d977c *counters, s16 *payoutTimer,
             }
             if ((data_02088854[j] & 2) != 0 && data_ov129_021219b8[j] != 0) {
                 tallyCounter->RemoveFromTally(1);
-                UnkStruct_020391e8 tallyPos = tallyCounter->GetTallyPos();
+                PlaneVector tallyPos = tallyCounter->GetTallyPos();
                 tallyPos.StartTokenToAmount(j, 1, tallyCounter->mLayer);
                 hasMoved = 1;
             }
@@ -1027,13 +1027,13 @@ BOOL AdvanceTallyPayoutAndIsDone(UnkStruct_020d977c *counters, s16 *payoutTimer,
     return FALSE;
 }
 
-void UnkStruct_020d977c::StartOffsetMoveToPos(UnkStruct_020391e8 *targetPos) {
+void UnkStruct_020d977c::StartOffsetMoveToPos(PlaneVector *targetPos) {
     if (mLayer == 1) {
-        mOffsetPos.mUnk_08 -= (GetScreenGap() + 192) << 12;
+        mOffsetPos.mY -= (GetScreenGap() + 192) << 12;
         mLayer = -1;
     }
-    mTargetOffsetPos = ComputePairDifference(targetPos, &mMarkerPos.mUnk_04);
-    mSpeedPerCall = (ComputePairDifference(&mOffsetPos, &mTargetOffsetPos.mUnk_04)).ComputeLength();
+    mTargetOffsetPos = ComputePairDifference(targetPos, &mMarkerPos.mX);
+    mSpeedPerCall = (ComputePairDifference(&mOffsetPos, &mTargetOffsetPos.mX)).ComputeLength();
     mSpeedPerCall = mSpeedPerCall / 32;
 }
 

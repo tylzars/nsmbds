@@ -14,7 +14,7 @@
 #include "ov100/code_02186b1c_ov100.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Process *func_ov100_021873a0(void) {
     return new SquareLift();
@@ -44,7 +44,7 @@ s32 SquareLift::TryInitOnCreate() {
 s32 SquareLift::DrawObject() {
     if (mScaleState != 0) {
         func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-        func_0204485c(&data_0208b6e8, mRotation.mUnk_08);
+        func_0204485c(&data_0208b6e8, mRotation.mAngleZ);
         mSquareLiftNsbmd.mUnk_60 = data_0208b6e8;
         mSquareLiftNsbmd.DrawWithScale(&mScale);
     }

@@ -22,16 +22,16 @@ public:
     void Advance();
     void StartRise(s32 a);
     void StartParticlesAndScorePopup(s32 a, s32 b);
-    void Reset(UnkStruct_020391e8 *a);
+    void Reset(PlaneVector *a);
 
-    /* 00 */ UnkStruct_020391e8 mHomePos;
-    /* 0c */ UnkStruct_020391e8 mOffset;
+    /* 00 */ PlaneVector mHomePos;
+    /* 0c */ PlaneVector mOffset;
     /* 18 */ s32 mStateFrames;
     /* 1c */ s32 mState;
     /* 20 */ UnkStruct_020030d8 mParticlePositions[3];
     /* 44 */ UnkStruct_020030d8 mParticleVelocities[3];
     /* 68 */ s32 mParticleFramesRemaining;
-    /* 6c */ UnkStruct_020391e8 mScorePopupPos;
+    /* 6c */ PlaneVector mScorePopupPos;
     /* 78 */ s32 mScorePopupFramesRemaining;
     /* 7c */ s32 mPlayerIndex;
     /* 80 */ s32 mScoreChange;

@@ -19,13 +19,13 @@ s32 data_ov128_020fe6f4 = -310;
 s32 data_ov128_020fe6f8 = -310;
 s32 data_ov128_020fe6fc = 280;
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
-static inline void func_ov128_020c39d8_inline(UnkStruct_02039208 *a, const Vec3 &b) {
+static inline void func_ov128_020c39d8_inline(Vector *a, const Vec3 &b) {
     VEC_Subtract(a, &b, a);
 }
 
-static inline s32 func_ov128_020c39d8_inlineB(UnkStruct_02039208 *a, const Vec3 &b) {
+static inline s32 func_ov128_020c39d8_inlineB(Vector *a, const Vec3 &b) {
     return VEC_DotProduct(a, &b);
 }
 
@@ -51,12 +51,12 @@ void UnkStruct_020c2740::SetupFromPoints(s16 *firstPoint, s16 *secondPoint) {
         secondPoint[0] = a.mUnk_00;
         secondPoint[1] = a.mUnk_02;
     }
-    UnkStruct_02039208 firstVec(firstPoint[0] << 12, firstPoint[1] << 12, 0);
-    UnkStruct_02039208 secondVec(secondPoint[0] << 12, secondPoint[1] << 12, 0);
+    Vector firstVec(firstPoint[0] << 12, firstPoint[1] << 12, 0);
+    Vector secondVec(secondPoint[0] << 12, secondPoint[1] << 12, 0);
     mCenter = (ComputeVectorSum(&firstVec, &secondVec)).ComputeMultiplied(2048);
     mDirection = ComputeVectorDifference(&secondVec, &firstVec);
     mDirection.Normalize();
-    mCrossDirection = mDirection.ComputeCrossProduct(UnkStruct_02039208(0, 0, 4096));
+    mCrossDirection = mDirection.ComputeCrossProduct(Vector(0, 0, 4096));
     if (mCrossDirection.y < 0) {
         mCrossDirection.x = -mCrossDirection.x;
         mCrossDirection.y = -mCrossDirection.y;
@@ -102,11 +102,11 @@ void UnkStruct_020c2740::SetupFromPoints(s16 *firstPoint, s16 *secondPoint) {
     RefreshGridOffsets(&mUnk_48, &mUnk_58);
     RefreshGridNormals();
     UnkStruct_020c2008 *crossedTarget = NULL;
-    mScale = UnkStruct_02039208(4096, 4096, 4096);
+    mScale = Vector(4096, 4096, 4096);
     s32 a2 = 0;
     s32 z = 0;
-    UnkStruct_02039208 b2(0, 0, 0);
-    UnkStruct_02039208 c2(0, 0, 0);
+    Vector b2(0, 0, 0);
+    Vector c2(0, 0, 0);
     for (s32 targetIndex = 0; targetIndex < 5; targetIndex++) {
         if (gRibbonTargets[targetIndex] == NULL) {
             continue;
@@ -114,8 +114,8 @@ void UnkStruct_020c2740::SetupFromPoints(s16 *firstPoint, s16 *secondPoint) {
         if (gRibbonTargets[targetIndex]->IsCrossable() == 0) {
             continue;
         }
-        UnkStruct_02039208 e2(*gRibbonTargets[targetIndex]->GetPosition());
-        UnkStruct_02039208 f2(*gRibbonTargets[targetIndex]->GetVelocity());
+        Vector e2(*gRibbonTargets[targetIndex]->GetPosition());
+        Vector f2(*gRibbonTargets[targetIndex]->GetVelocity());
         func_ov128_020c39d8_inline(&e2, mCenter);
         s32 g2 = func_ov128_020c39d8_inlineB(&mDirection, e2);
         s32 h2 = func_ov128_020c39d8_inlineB(&mCrossDirection, e2);
@@ -166,11 +166,11 @@ void UnkStruct_020c2740::SetupFromPoints(s16 *firstPoint, s16 *secondPoint) {
     }
 }
 
-static inline void func_ov128_020c3350_inline(UnkStruct_02039208 *a, Vec3 &b) {
+static inline void func_ov128_020c3350_inline(Vector *a, Vec3 &b) {
     VEC_Subtract(a, &b, a);
 }
 
-static inline s32 func_ov128_020c3350_inlineB(UnkStruct_02039208 *a, Vec3 &b) {
+static inline s32 func_ov128_020c3350_inlineB(Vector *a, Vec3 &b) {
     return VEC_DotProduct(a, &b);
 }
 
@@ -188,9 +188,9 @@ BOOL UnkStruct_020c2740::ApplyCrossedTargets() {
         if (gRibbonTargets[j]->IsCrossable() == 0) {
             continue;
         }
-        UnkStruct_02039208 k(*gRibbonTargets[j]->GetPosition());
-        UnkStruct_02039208 l(*gRibbonTargets[j]->GetPrevPosition());
-        UnkStruct_02039208 m = ComputeVectorDifference(&k, &l);
+        Vector k(*gRibbonTargets[j]->GetPosition());
+        Vector l(*gRibbonTargets[j]->GetPrevPosition());
+        Vector m = ComputeVectorDifference(&k, &l);
         func_ov128_020c3350_inline(&k, mCenter);
         func_ov128_020c3350_inline(&l, mCenter);
         s32 u = func_ov128_020c3350_inlineB(&mDirection, k);
@@ -199,16 +199,16 @@ BOOL UnkStruct_020c2740::ApplyCrossedTargets() {
         s32 x = func_ov128_020c3350_inlineB(&mCrossDirection, l);
         func_ov128_020c3350_inlineB(&mCrossDirection, m);
         func_ov128_020c3350_inlineB(&mDirection, m);
-        UnkStruct_020391e8 n(w, x);
-        UnkStruct_020391e8 o(u, v);
-        UnkStruct_020391e8 p(-mHalfLength, 0);
-        UnkStruct_020391e8 q(mHalfLength, 0);
-        UnkStruct_020391e8 r = ComputePairDifference(&p, &q.mUnk_04);
-        UnkStruct_020391e8 s = ComputePairDifference(&p, &n.mUnk_04);
-        UnkStruct_020391e8 t = ComputePairDifference(&p, &o.mUnk_04);
+        PlaneVector n(w, x);
+        PlaneVector o(u, v);
+        PlaneVector p(-mHalfLength, 0);
+        PlaneVector q(mHalfLength, 0);
+        PlaneVector r = ComputePairDifference(&p, &q.mX);
+        PlaneVector s = ComputePairDifference(&p, &n.mX);
+        PlaneVector t = ComputePairDifference(&p, &o.mX);
         s32 y = 0;
-        z = r.ComputeCrossProduct(&s.mUnk_04);
-        s32 a2 = r.ComputeCrossProduct(&t.mUnk_04);
+        z = r.ComputeCrossProduct(&s.mX);
+        s32 a2 = r.ComputeCrossProduct(&t.mX);
         if (z < -1) {
             z = -1;
         } else if (z > 1) {
@@ -220,11 +220,11 @@ BOOL UnkStruct_020c2740::ApplyCrossedTargets() {
             a2 = 1;
         }
         if (z * a2 <= 0 && z > a2) {
-            r = ComputePairDifference(&n, &o.mUnk_04);
-            s = ComputePairDifference(&n, &p.mUnk_04);
-            t = ComputePairDifference(&n, &q.mUnk_04);
-            z2 = r.ComputeCrossProduct(&s.mUnk_04);
-            a2 = r.ComputeCrossProduct(&t.mUnk_04);
+            r = ComputePairDifference(&n, &o.mX);
+            s = ComputePairDifference(&n, &p.mX);
+            t = ComputePairDifference(&n, &q.mX);
+            z2 = r.ComputeCrossProduct(&s.mX);
+            a2 = r.ComputeCrossProduct(&t.mX);
             if (z2 < -1) {
                 z2 = -1;
             } else if (z2 > 1) {
@@ -269,8 +269,8 @@ BOOL UnkStruct_020c2740::ApplyCrossedTargets() {
             mColorIndex++;
             continue;
         } else {
-            UnkStruct_02039208 b3 = ComputeVectorSum(&k, (Vec3 *) &mDirection.ComputeMultiplied(mHalfLength).x);
-            UnkStruct_02039208 c3 = ComputeVectorDifference(&k, (Vec3 *) &mDirection.ComputeMultiplied(mHalfLength).x);
+            Vector b3 = ComputeVectorSum(&k, (Vec3 *) &mDirection.ComputeMultiplied(mHalfLength).x);
+            Vector c3 = ComputeVectorDifference(&k, (Vec3 *) &mDirection.ComputeMultiplied(mHalfLength).x);
             if (b3.y < 0 && b3.y > -0x30000) {
                 if (b3.x > -0x8000 && b3.x < 0) {
                     if (m.x > 0) {
@@ -479,7 +479,7 @@ void UnkStruct_020c2740::RefreshGridNormals() {
     }
 }
 
-void UnkStruct_020c2740::RefreshGridOffsets(UnkStruct_02039208 *hitPoint, UnkStruct_02039208 *hitNormal) {
+void UnkStruct_020c2740::RefreshGridOffsets(Vector *hitPoint, Vector *hitNormal) {
     s32 row;
     s64 normalDot = -VEC_DotProduct(hitNormal, &mCrossDirection);
     s32 *offset = mGridOffsets;

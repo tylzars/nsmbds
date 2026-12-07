@@ -35,14 +35,14 @@ Unk020ff2bc data_ov128_020ff2bc = {func_ov128_020d49b4, 353, 353, 2, 14, data_ov
 const s16 gMoveKindByLatestValue[10] = {0x0, 0x0, 0x0, 0x1, 0x1, 0x2, 0x2, 0x2, 0x3, 0x3};
 const s32 gChainCountByLatestValue[10] = {0x3, 0x4, 0x5, 0x4, 0x6, 0x3, 0x4, 0x5, 0xf, 0xf};
 
-static inline void func_ov128_020d2ea4_inline(UnkStruct_020030d8 *p, const UnkStruct_020391e8 &t) {
-    p->mUnk_04 = t.mUnk_04;
-    p->mUnk_08 = t.mUnk_08;
+static inline void func_ov128_020d2ea4_inline(UnkStruct_020030d8 *p, const PlaneVector &t) {
+    p->mX = t.mX;
+    p->mY = t.mY;
 }
 
-static inline void func_ov128_020d1844_inline(UnkStruct_020391e8 *a, const UnkStruct_020391e8 &b) {
-    a->mUnk_04 += b.mUnk_04;
-    a->mUnk_08 += b.mUnk_08;
+static inline void func_ov128_020d1844_inline(PlaneVector *a, const PlaneVector &b) {
+    a->mX += b.mX;
+    a->mY += b.mY;
 }
 
 s32 UnkStruct_020d0eac::TryInitOnCreate() {
@@ -171,8 +171,8 @@ void UnkStruct_020d0eac::AdvanceTouchOrCountdown() {
         }
     }
     if (a != 0) {
-        UnkStruct_020391e8 p(data_0208b4c8[b].mX << 12, data_0208b4c8[b].mY << 12);
-        UnkStruct_020391e8 q = mTargetChain->mSegmentPos[0];
+        PlaneVector p(data_0208b4c8[b].mX << 12, data_0208b4c8[b].mY << 12);
+        PlaneVector q = mTargetChain->mSegmentPos[0];
         if (mTargetChain->IsTouchable() && mTargetChain->IsAnySegmentNearPoint(&p)) {
             mIsTargetTouched = 1;
             func_ov130_021232bc(18);
@@ -182,9 +182,9 @@ void UnkStruct_020d0eac::AdvanceTouchOrCountdown() {
                 func_ov130_021232a8(369);
             }
             if (gMoveKind == 0) {
-                q.mUnk_04 -= 163840;
+                q.mX -= 163840;
             }
-            StartRiseMarker(q.mUnk_04, q.mUnk_08);
+            StartRiseMarker(q.mX, q.mY);
             EnterReveal();
             return;
         }
@@ -206,18 +206,18 @@ void UnkStruct_020d0eac::AdvanceTouchOrCountdown() {
             }
             for (s32 i = 0; i < gChainCount; i++) {
                 UnkStruct_020d0f3c *e = &mChains[i];
-                UnkStruct_020391e8 *u = &e->mSegmentPos[0];
+                PlaneVector *u = &e->mSegmentPos[0];
                 q = *u;
-                e->StartReactionOrHeadBlink(q.ComputeDistanceTo(&p.mUnk_04));
+                e->StartReactionOrHeadBlink(q.ComputeDistanceTo(&p.mX));
             }
 
             func_ov130_021232bc(9);
-            UnkStruct_020391e8 *w = &d->mSegmentPos[0];
-            UnkStruct_020391e8 r = *w;
+            PlaneVector *w = &d->mSegmentPos[0];
+            PlaneVector r = *w;
             if (gMoveKind == 0) {
-                r.mUnk_04 -= 163840;
+                r.mX -= 163840;
             }
-            AddDropMarker(r.mUnk_04, r.mUnk_08);
+            AddDropMarker(r.mX, r.mY);
             s32 e = mSecondsRemaining - 10;
             if (e < 0) {
                 e = 0;
@@ -398,30 +398,29 @@ void UnkStruct_020d0f3c::InitAtAlternatingSide(s32 a) {
     s32 v1 = FX_Div(a << 12, k << 12);
     s32 v2 = FX_Div((k - a) << 12, k << 12);
     s32 m = (k - 2) * 8;
-    UnkStruct_020391e8 t(0, 0);
-    t.mUnk_08 =
-        (s32) (((s64) ((64 - m) << 12) * v1 + 0x800) >> 12) + (s32) (((s64) ((m + 152) << 12) * v2 + 0x800) >> 12);
+    PlaneVector t(0, 0);
+    t.mY = (s32) (((s64) ((64 - m) << 12) * v1 + 0x800) >> 12) + (s32) (((s64) ((m + 152) << 12) * v2 + 0x800) >> 12);
     if (a & 1) {
-        t.mUnk_04 = 688128;
+        t.mX = 688128;
     } else {
-        t.mUnk_04 = 229376;
+        t.mX = 229376;
     }
     mTargetAngle = -32768;
-    mSegmentPos[0].mUnk_04 = t.mUnk_04;
-    mSegmentPos[0].mUnk_08 = t.mUnk_08;
+    mSegmentPos[0].mX = t.mX;
+    mSegmentPos[0].mY = t.mY;
     mSegmentAngle[0] = mTargetAngle - 8192;
     for (s32 i = 1; i < 5; i++) {
         s32 j = i - 1;
-        UnkStruct_020391e8 u(0, (16 + i * 2) << 12);
+        PlaneVector u(0, (16 + i * 2) << 12);
         u.Rotate((s16) (mSegmentAngle[j] + 8192));
         mSegmentAngle[i] = mSegmentAngle[j] + 8192;
-        func_ov128_020d2ea4_inline(&mSegmentPos[i], mSegmentPos[j].ComputeSum(&u.mUnk_04));
+        func_ov128_020d2ea4_inline(&mSegmentPos[i], mSegmentPos[j].ComputeSum(&u.mX));
     }
     RefreshSegmentsFromAnchor();
-    UnkStruct_020391e8 c(0, -65536);
+    PlaneVector c(0, -65536);
     mSegmentAngle[0] = mTargetAngle - 8192;
     c.Rotate(mSegmentAngle[0]);
-    func_ov128_020d2ea4_inline(&mSegmentPos[0], mSegmentPos[1].ComputeSum(&c.mUnk_04));
+    func_ov128_020d2ea4_inline(&mSegmentPos[0], mSegmentPos[1].ComputeSum(&c.mX));
     mHandlerFunc = &UnkStruct_020d0f3c::AdvanceHeadAngleToTargetAngle;
     mMoveHandlerFunc = mHandlerFunc;
 }
@@ -437,25 +436,24 @@ void UnkStruct_020d0f3c::InitRowWithRandomTargetAngle(s32 a) {
     s32 v4 = FX_Div(a << 12, k << 12);
     s32 v0 = FX_Div((k - a) << 12, k << 12);
     s32 m = (k - 2) * 8;
-    UnkStruct_020391e8 t(0, 0);
-    t.mUnk_08 =
-        (s32) (((s64) ((40 - m) << 12) * v4 + 0x800) >> 12) + (s32) (((s64) ((m + 152) << 12) * v0 + 0x800) >> 12);
+    PlaneVector t(0, 0);
+    t.mY = (s32) (((s64) ((40 - m) << 12) * v4 + 0x800) >> 12) + (s32) (((s64) ((m + 152) << 12) * v0 + 0x800) >> 12);
     if (AdvanceRandomAndSetCaller() & 0x8000000) {
         mTargetAngle = -16384;
-        t.mUnk_04 = 524288;
-        t.mUnk_04 += AdvanceRandomAndSetCallerShifted() << 7;
+        t.mX = 524288;
+        t.mX += AdvanceRandomAndSetCallerShifted() << 7;
     } else {
         mTargetAngle = 16384;
-        t.mUnk_04 = 524288;
-        t.mUnk_04 -= AdvanceRandomAndSetCallerShifted() << 7;
+        t.mX = 524288;
+        t.mX -= AdvanceRandomAndSetCallerShifted() << 7;
     }
     for (s32 i = 0; i < 5; i++) {
-        mSegmentPos[i].mUnk_04 = t.mUnk_04;
-        mSegmentPos[i].mUnk_08 = t.mUnk_08;
+        mSegmentPos[i].mX = t.mX;
+        mSegmentPos[i].mY = t.mY;
         if (mTargetAngle < 0) {
-            mSegmentPos[i].mUnk_04 += i * 131072;
+            mSegmentPos[i].mX += i * 131072;
         } else {
-            mSegmentPos[i].mUnk_04 -= i * 131072;
+            mSegmentPos[i].mX -= i * 131072;
         }
         mSegmentAngle[i] = mTargetAngle;
     }
@@ -467,13 +465,13 @@ void UnkStruct_020d0f3c::InitRowWithRandomTargetAngle(s32 a) {
 }
 
 void UnkStruct_020d0f3c::func_ov128_020d3500() {
-    if (mTargetAngle < 0 && mSegmentPos[0].mUnk_04 < -393216) {
+    if (mTargetAngle < 0 && mSegmentPos[0].mX < -393216) {
         for (s32 i = 0; i < 5; i++) {
-            mSegmentPos[i].mUnk_04 += 1507328;
+            mSegmentPos[i].mX += 1507328;
         }
-    } else if (mTargetAngle > 0 && mSegmentPos[0].mUnk_04 > 1441792) {
+    } else if (mTargetAngle > 0 && mSegmentPos[0].mX > 1441792) {
         for (s32 i = 0; i < 5; i++) {
-            mSegmentPos[i].mUnk_04 -= 1507328;
+            mSegmentPos[i].mX -= 1507328;
         }
     }
 }
@@ -482,8 +480,8 @@ void UnkStruct_020d0f3c::InitRandomPositions(s32 a) {
     mSpeed = 2560;
     mTargetSpeed = 2560;
     for (s32 i = 0; i < 5; i++) {
-        mSegmentPos[i].mUnk_04 = AdvanceRandomAndSetCallerShifted() << 8;
-        mSegmentPos[i].mUnk_08 = AdvanceRandomAndSetCallerShifted() * 192;
+        mSegmentPos[i].mX = AdvanceRandomAndSetCallerShifted() << 8;
+        mSegmentPos[i].mY = AdvanceRandomAndSetCallerShifted() * 192;
         mSegmentAngle[i] = AdvanceRandomAndSetCaller() >> 16;
     }
     mTargetAngle = (mSegmentAngle[0] + mSegmentAngle[1]) >> 1;
@@ -503,8 +501,8 @@ void UnkStruct_020d0f3c::AdvanceTargetAngleToRandomPoint() {
         s32 d;
         s32 b;
         s32 a;
-        a = mSegmentPos[1].mUnk_04;
-        b = mSegmentPos[1].mUnk_08;
+        a = mSegmentPos[1].mX;
+        b = mSegmentPos[1].mY;
         c = a;
         d = b;
         if ((r | 3) != 0) {
@@ -528,7 +526,7 @@ void UnkStruct_020d0f3c::AdvanceTargetAngleToRandomPoint() {
         mTimer = (AdvanceRandomAndSetCallerShifted() * 30 >> 12) + 60;
         s32 a = AdvanceRandomAndSetCallerShifted() << 8;
         s32 b = AdvanceRandomAndSetCallerShifted() * 192;
-        s16 e = func_02043b6c(a - mSegmentPos[1].mUnk_04, -(b - mSegmentPos[1].mUnk_08)) - mSegmentAngle[0];
+        s16 e = func_02043b6c(a - mSegmentPos[1].mX, -(b - mSegmentPos[1].mY)) - mSegmentAngle[0];
         if (e > 8192) {
             e = 8192;
         } else if (e < -8192) {
@@ -561,16 +559,16 @@ void UnkStruct_020d0f3c::InitInThreeColumnGrid(s32 a) {
         c = 1048576;
         d = 40960;
     }
-    UnkStruct_020391e8 t(0, 0);
-    t.mUnk_04 = (s32) (((s64) c * v4 + 0x800) >> 12) + (s32) (((s64) d * v0 + 0x800) >> 12);
-    t.mUnk_08 = (s32) ((((s64) v6 << 16) + 0x800) >> 12) + (s32) (((s64) v5 * 720896 + 0x800) >> 12);
+    PlaneVector t(0, 0);
+    t.mX = (s32) (((s64) c * v4 + 0x800) >> 12) + (s32) (((s64) d * v0 + 0x800) >> 12);
+    t.mY = (s32) ((((s64) v6 << 16) + 0x800) >> 12) + (s32) (((s64) v5 * 720896 + 0x800) >> 12);
     for (s32 i = 0; i < 5; i++) {
-        mSegmentPos[i].mUnk_04 = t.mUnk_04;
-        mSegmentPos[i].mUnk_08 = t.mUnk_08;
+        mSegmentPos[i].mX = t.mX;
+        mSegmentPos[i].mY = t.mY;
         if (mTargetAngle < 0) {
-            mSegmentPos[i].mUnk_04 += i * 131072;
+            mSegmentPos[i].mX += i * 131072;
         } else {
-            mSegmentPos[i].mUnk_04 -= i * 131072;
+            mSegmentPos[i].mX -= i * 131072;
         }
         mSegmentAngle[i] = mTargetAngle;
     }
@@ -582,13 +580,13 @@ void UnkStruct_020d0f3c::InitInThreeColumnGrid(s32 a) {
 }
 
 void UnkStruct_020d0f3c::WrapRowAtEdges() {
-    if (mTargetAngle < 0 && mSegmentPos[0].mUnk_04 < -393216) {
+    if (mTargetAngle < 0 && mSegmentPos[0].mX < -393216) {
         for (s32 i = 0; i < 5; i++) {
-            mSegmentPos[i].mUnk_04 += 1507328;
+            mSegmentPos[i].mX += 1507328;
         }
-    } else if (mTargetAngle > 0 && mSegmentPos[0].mUnk_04 > 1441792) {
+    } else if (mTargetAngle > 0 && mSegmentPos[0].mX > 1441792) {
         for (s32 i = 0; i < 5; i++) {
-            mSegmentPos[i].mUnk_04 -= 1507328;
+            mSegmentPos[i].mX -= 1507328;
         }
     }
 }
@@ -596,10 +594,10 @@ void UnkStruct_020d0f3c::WrapRowAtEdges() {
 void UnkStruct_020d0f3c::RefreshSegmentsFromAnchor() {
     for (s32 i = 2; i < 5; i++) {
         s32 j = i - 1;
-        UnkStruct_020391e8 a = ComputePairDifference(&mSegmentPos[i], &mSegmentPos[j].mUnk_04);
+        PlaneVector a = ComputePairDifference(&mSegmentPos[i], &mSegmentPos[j].mX);
         if (a.TryNormalize()) {
             a.MultiplyInPlace((16 + i * 2) << 12);
-            s16 y = -func_02043b6c(a.mUnk_04, a.mUnk_08);
+            s16 y = -func_02043b6c(a.mX, a.mY);
             s16 e = mSegmentAngle[j];
             s16 x = 0;
             s16 d = e - y;
@@ -613,21 +611,21 @@ void UnkStruct_020d0f3c::RefreshSegmentsFromAnchor() {
             mSegmentAngle[i] = y;
             a.Rotate(x - (y - mSegmentAngle[i]));
         }
-        func_ov128_020d2ea4_inline(&mSegmentPos[i], (&mSegmentPos[0] + j)->ComputeSum(&a.mUnk_04));
+        func_ov128_020d2ea4_inline(&mSegmentPos[i], (&mSegmentPos[0] + j)->ComputeSum(&a.mX));
     }
-    UnkStruct_020391e8 c(0, -65536);
+    PlaneVector c(0, -65536);
     mSegmentAngle[0] = mSegmentAngle[1] + (((mSegmentAngle[1] - mSegmentAngle[2]) << 14) >> 16);
     c.Rotate(mSegmentAngle[0]);
-    func_ov128_020d2ea4_inline(&mSegmentPos[0], ((UnkStruct_020391e8 *) &mSegmentPos[0] + 1)->ComputeSum(&c.mUnk_04));
+    func_ov128_020d2ea4_inline(&mSegmentPos[0], ((PlaneVector *) &mSegmentPos[0] + 1)->ComputeSum(&c.mX));
 }
 
 void UnkStruct_020d0f3c::RefreshSegmentsFromTail() {
     for (s32 i = 4; i >= 1; i--) {
         s32 j = i - 1;
-        UnkStruct_020391e8 a = ComputePairDifference(&mSegmentPos[i], &mSegmentPos[j].mUnk_04);
+        PlaneVector a = ComputePairDifference(&mSegmentPos[i], &mSegmentPos[j].mX);
         if (a.TryNormalize()) {
             a.MultiplyInPlace(mSegmentLength[i] + i * 8192);
-            s16 y = -func_02043b6c(a.mUnk_04, a.mUnk_08);
+            s16 y = -func_02043b6c(a.mX, a.mY);
             s16 e = mSegmentAngle[j];
             s16 x = 0;
             s16 d = e - y;
@@ -640,11 +638,11 @@ void UnkStruct_020d0f3c::RefreshSegmentsFromTail() {
             }
             a.Rotate(x - (y - mSegmentAngle[i]));
         }
-        func_ov128_020d2ea4_inline(&mSegmentPos[j], ComputePairDifference(&mSegmentPos[i], &a.mUnk_04));
+        func_ov128_020d2ea4_inline(&mSegmentPos[j], ComputePairDifference(&mSegmentPos[i], &a.mX));
     }
-    UnkStruct_020391e8 c(0, -65536);
+    PlaneVector c(0, -65536);
     c.Rotate(mSegmentAngle[0]);
-    func_ov128_020d2ea4_inline(&mSegmentPos[0], ((UnkStruct_020391e8 *) &mSegmentPos[0] + 1)->ComputeSum(&c.mUnk_04));
+    func_ov128_020d2ea4_inline(&mSegmentPos[0], ((PlaneVector *) &mSegmentPos[0] + 1)->ComputeSum(&c.mX));
 }
 
 void UnkStruct_020d0f3c::UpdateSegmentAngles() {
@@ -655,10 +653,10 @@ void UnkStruct_020d0f3c::UpdateSegmentAngles() {
     func_02043604(&mSegmentAngle[1], mTargetAngle, 8, 256);
     for (s32 i = 2; i < 5; i++) {
         s32 j = i - 1;
-        UnkStruct_020391e8 a = ComputePairDifference(&mSegmentPos[i], &mSegmentPos[j].mUnk_04);
+        PlaneVector a = ComputePairDifference(&mSegmentPos[i], &mSegmentPos[j].mX);
         if (a.TryNormalize()) {
             a.MultiplyInPlace(mSegmentLength[i] + i * 8192);
-            s16 y = -func_02043b6c(a.mUnk_04, a.mUnk_08);
+            s16 y = -func_02043b6c(a.mX, a.mY);
             s16 e = mSegmentAngle[j];
             s16 x = 0;
             s16 d = e - y;
@@ -674,31 +672,31 @@ void UnkStruct_020d0f3c::UpdateSegmentAngles() {
             b = (s16) b;
             a.Rotate(x - (y - b));
         }
-        func_ov128_020d2ea4_inline(&mSegmentPos[i], mSegmentPos[j].ComputeSum(&a.mUnk_04));
+        func_ov128_020d2ea4_inline(&mSegmentPos[i], mSegmentPos[j].ComputeSum(&a.mX));
     }
 
     s16 v = mTargetAngle - mSegmentAngle[1];
-    UnkStruct_020391e8 c(0, -65536);
+    PlaneVector c(0, -65536);
     func_02043604(&mSegmentAngle[0], (s16) (mSegmentAngle[1] + v), 8, 256);
     c.Rotate(mSegmentAngle[0]);
-    func_ov128_020d2ea4_inline(&mSegmentPos[0], ((UnkStruct_020391e8 *) &mSegmentPos[0] + 1)->ComputeSum(&c.mUnk_04));
+    func_ov128_020d2ea4_inline(&mSegmentPos[0], ((PlaneVector *) &mSegmentPos[0] + 1)->ComputeSum(&c.mX));
 }
 
 u8 UnkStruct_020d0f3c::ClampAnchorPosAndGetEdges() {
     u8 r = 0;
-    if (mSegmentPos[1].mUnk_04 >= 950272) {
+    if (mSegmentPos[1].mX >= 950272) {
         r |= 1;
-        mSegmentPos[1].mUnk_04 = 950272;
-    } else if (mSegmentPos[1].mUnk_04 <= 98304) {
+        mSegmentPos[1].mX = 950272;
+    } else if (mSegmentPos[1].mX <= 98304) {
         r |= 2;
-        mSegmentPos[1].mUnk_04 = 98304;
+        mSegmentPos[1].mX = 98304;
     }
-    if (mSegmentPos[1].mUnk_08 >= 688128) {
+    if (mSegmentPos[1].mY >= 688128) {
         r |= 8;
-        mSegmentPos[1].mUnk_08 = 688128;
-    } else if (mSegmentPos[1].mUnk_08 <= 98304) {
+        mSegmentPos[1].mY = 688128;
+    } else if (mSegmentPos[1].mY <= 98304) {
         r |= 4;
-        mSegmentPos[1].mUnk_08 = 98304;
+        mSegmentPos[1].mY = 98304;
     }
     return r;
 }
@@ -883,7 +881,7 @@ BOOL UnkStruct_020d0f3c::IsTouchable() {
 
 BOOL UnkStruct_020d0f3c::IsAnySegmentNearPoint(UnkStruct_020030d8 *a) {
     for (s32 i = 0; i < 5; i++) {
-        if (mSegmentPos[i].ComputeDistanceTo(&a->mUnk_04) < 81920) {
+        if (mSegmentPos[i].ComputeDistanceTo(&a->mX) < 81920) {
             return TRUE;
         }
     }
@@ -897,10 +895,10 @@ void UnkStruct_020d0f3c::UpdateSpeedAndHandlerFunc() {
             a >>= 2;
         }
         ApproachTargetValue(&mSpeed, mTargetSpeed, a);
-        UnkStruct_020391e8 b(0, -mSpeed);
+        PlaneVector b(0, -mSpeed);
         b.Rotate(mSegmentAngle[1]);
-        mSegmentPos[1].mUnk_04 += b.mUnk_04;
-        mSegmentPos[1].mUnk_08 += b.mUnk_08;
+        mSegmentPos[1].mX += b.mX;
+        mSegmentPos[1].mY += b.mY;
         if (mIsReacting != 0) {
             mReactionTimer--;
             if (mReactionTimer == 0) {
@@ -960,13 +958,13 @@ void UnkStruct_020d0f3c::AdvanceHeadAngleAndBlinkThenResume() {
         mHandlerFunc = mResumeHandlerFunc;
         return;
     }
-    UnkStruct_020391e8 a(0, -65536);
+    PlaneVector a(0, -65536);
     func_020433f8(mSegmentAngle, mTargetAngle - 4096, 1024);
     a.Rotate(mSegmentAngle[0]);
     {
-        UnkStruct_020391e8 b = mSegmentPos[1].ComputeSum(&a.mUnk_04);
-        mSegmentPos[0].mUnk_04 = b.mUnk_04;
-        mSegmentPos[0].mUnk_08 = b.mUnk_08;
+        PlaneVector b = mSegmentPos[1].ComputeSum(&a.mX);
+        mSegmentPos[0].mX = b.mX;
+        mSegmentPos[0].mY = b.mY;
     }
     if ((mTimer & 16) == 0 || mTimer < 56) {
         mHeadImageIndex = 1;
@@ -1007,13 +1005,13 @@ void UnkStruct_020d0f3c::AdvanceHeadAngleAndBlink() {
             mHeadImageIndex = 0;
         }
     } else {
-        UnkStruct_020391e8 a(0, -65536);
+        PlaneVector a(0, -65536);
         func_020433f8(mSegmentAngle, mTargetAngle - 4096, 1024);
         a.Rotate(mSegmentAngle[0]);
         {
-            UnkStruct_020391e8 b = mSegmentPos[1].ComputeSum(&a.mUnk_04);
-            mSegmentPos[0].mUnk_04 = b.mUnk_04;
-            mSegmentPos[0].mUnk_08 = b.mUnk_08;
+            PlaneVector b = mSegmentPos[1].ComputeSum(&a.mX);
+            mSegmentPos[0].mX = b.mX;
+            mSegmentPos[0].mY = b.mY;
         }
         if ((mTimer & 16) == 0 || mTimer < 56) {
             mHeadImageIndex = 1;
@@ -1069,8 +1067,8 @@ void UnkStruct_020d0f3c::DrawSegments() {
     s32 e;
     for (s32 i = 0; i < 5; i++) {
         s16 c = mSegmentAngle[i];
-        UnkStruct_020391e8 b(mSegmentPos[i]);
-        UnkStruct_020391e8 a(0, 4096);
+        PlaneVector b(mSegmentPos[i]);
+        PlaneVector a(0, 4096);
         s16 d = mWaveAngle - i * 6144;
         a.Rotate(c);
         if (mUnk_a8 == 0) {
@@ -1085,33 +1083,32 @@ void UnkStruct_020d0f3c::DrawSegments() {
         }
         func_ov128_020d1844_inline(&b, a.ComputeMultiplied(data_02080304[((u16) (d << 1) >> 4) * 2]));
         s32 v = ComputeSegmentDrawArg(i);
-        s32 x = b.mUnk_08 >> 12;
-        s32 y = b.mUnk_04 >> 12;
+        s32 x = b.mY >> 12;
+        s32 y = b.mX >> 12;
         s32 w = GetSegmentImageIndex(i);
         AddOamEntryWithScaleAndAngle(1, gSegmentImages[w], y, x, v, -1, 4096, (u16) c);
         if (i == 0) {
             if (mUnk_a8 != 0 && mUnk_5c > 0) {
                 e = (12288 - mUnk_5c) >> 12;
-                UnkStruct_020391e8 g(8192, -98304);
+                PlaneVector g(8192, -98304);
                 g.Rotate(c);
-                g.mUnk_04 += b.mUnk_04;
-                g.mUnk_08 += b.mUnk_08;
+                g.mX += b.mX;
+                g.mY += b.mY;
                 s32 h = e != 0 ? 4096 : FX_Inv((data_02080304[((u16) d >> 4) * 2] >> 2) + 3072);
-                AddOamEntryWithScaleAndAngle(1, data_ov127_020b3f14[e], g.mUnk_04 >> 12, g.mUnk_08 >> 12, -1, -1, h,
-                                             (u16) c);
+                AddOamEntryWithScaleAndAngle(1, data_ov127_020b3f14[e], g.mX >> 12, g.mY >> 12, -1, -1, h, (u16) c);
             } else if (mHandlerFunc == &UnkStruct_020d0f3c::AdvanceReactionStartTimerThenReact) {
                 if (mReactionStartTimer > 26 && mReactionStartTimer < 48) {
-                    UnkStruct_020391e8 g(0, -81920);
+                    PlaneVector g(0, -81920);
                     s32 m = 0;
                     if (mReactionStartTimer < 38) {
-                        g.mUnk_08 -= (48 - mReactionStartTimer) * 1536;
+                        g.mY -= (48 - mReactionStartTimer) * 1536;
                         m = 1;
                     }
                     g.Rotate(c);
-                    g.mUnk_04 += b.mUnk_04;
-                    g.mUnk_08 += b.mUnk_08;
-                    AddOamEntryWithScaleAndAngle(1, data_ov127_020b3ee4[m], g.mUnk_04 >> 12, g.mUnk_08 >> 12, -1, -1,
-                                                 4096, (u16) (c & 0xf800));
+                    g.mX += b.mX;
+                    g.mY += b.mY;
+                    AddOamEntryWithScaleAndAngle(1, data_ov127_020b3ee4[m], g.mX >> 12, g.mY >> 12, -1, -1, 4096,
+                                                 (u16) (c & 0xf800));
                 }
             }
         }
@@ -1119,21 +1116,21 @@ void UnkStruct_020d0f3c::DrawSegments() {
 }
 
 void UnkStruct_020d0f3c::DrawSegmentsInRow() {
-    UnkStruct_020391e8 p[5];
-    p[4].mUnk_04 = 737280;
-    p[4].mUnk_08 = 524288;
+    PlaneVector p[5];
+    p[4].mX = 737280;
+    p[4].mY = 524288;
     for (s32 j = 3; j >= 1; j--) {
-        p[j].mUnk_04 = p[j + 1].mUnk_04;
-        p[j].mUnk_08 = p[j + 1].mUnk_08;
-        p[j].mUnk_04 -= mSegmentLength[j] + ((j + 1) << 13);
+        p[j].mX = p[j + 1].mX;
+        p[j].mY = p[j + 1].mY;
+        p[j].mX -= mSegmentLength[j] + ((j + 1) << 13);
     }
-    p[0].mUnk_04 = p[1].mUnk_04;
-    p[0].mUnk_08 = p[1].mUnk_08;
-    p[0].mUnk_04 -= mSegmentLength[0] + 8192;
+    p[0].mX = p[1].mX;
+    p[0].mY = p[1].mY;
+    p[0].mX -= mSegmentLength[0] + 8192;
     for (s32 i = 0; i < 5; i++) {
         s16 c = -16384;
-        UnkStruct_020391e8 q(p[i].mUnk_04, p[i].mUnk_08);
-        UnkStruct_020391e8 a(0, 4096);
+        PlaneVector q(p[i].mX, p[i].mY);
+        PlaneVector a(0, 4096);
         s16 d = mWaveAngle - i * 6144;
         a.Rotate(c);
         if (mUnk_a8 == 0) {
@@ -1145,18 +1142,17 @@ void UnkStruct_020d0f3c::DrawSegmentsInRow() {
         }
         func_ov128_020d1844_inline(&q, a.ComputeMultiplied(data_02080304[((u16) (d << 1) >> 4) * 2]));
         s32 v = ComputeSegmentDrawArg(i);
-        s32 x = q.mUnk_08 >> 12;
-        s32 y = q.mUnk_04 >> 12;
+        s32 x = q.mY >> 12;
+        s32 y = q.mX >> 12;
         s32 w = GetSegmentImageIndex(i);
         AddOamEntryWithScaleAndAngle(0, gSegmentImages[w], y, x, v, -1, 4096, (u16) c);
         if (i == 0 && mUnk_a8 != 0 && IsTouchable()) {
-            UnkStruct_020391e8 t(8192, -98304);
+            PlaneVector t(8192, -98304);
             t.Rotate(c);
-            t.mUnk_04 += q.mUnk_04;
-            t.mUnk_08 += q.mUnk_08;
+            t.mX += q.mX;
+            t.mY += q.mY;
             s32 h = FX_Inv((data_02080304[((u16) d >> 4) * 2] >> 2) + 3072);
-            AddOamEntryWithScaleAndAngle(0, data_ov127_020b3f14[0], t.mUnk_04 >> 12, t.mUnk_08 >> 12, -1, -1, h,
-                                         (u16) c);
+            AddOamEntryWithScaleAndAngle(0, data_ov127_020b3f14[0], t.mX >> 12, t.mY >> 12, -1, -1, h, (u16) c);
         }
     }
 }

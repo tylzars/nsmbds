@@ -12,7 +12,7 @@
 #include "ov054/code_0216f70c_ov054.h"
 #include "main/code_0200ce10.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Process *func_ov117_0218c9f8(void) {
     return new UnkStruct_0218def4;
@@ -28,12 +28,12 @@ BOOL UnkStruct_0218def4::func_ov117_0218c9b0(s32 a) {
 s32 UnkStruct_0218def4::TryInitOnCreate() {
     u8 v1 = (mUnk_08 >> 28) & 3;
     mUnk_404 = data_ov117_0218de90[v1];
-    mEndBoundsSize.mUnk_04 = 0x100;
-    mEndBoundsSize.mUnk_08 = 0x60;
-    mBoundsOffset.mUnk_04 = 0;
-    mBoundsOffset.mUnk_08 = 0x10;
-    mViewBoundsSize.mUnk_04 = 0;
-    mViewBoundsSize.mUnk_08 = 0;
+    mEndBoundsSize.mX = 0x100;
+    mEndBoundsSize.mY = 0x60;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0x10;
+    mViewBoundsSize.mX = 0;
+    mViewBoundsSize.mY = 0;
     return TRUE;
 }
 
@@ -44,7 +44,7 @@ BOOL UnkStruct_0218def4::AdvanceNormalState() {
 }
 
 s32 UnkStruct_0218def4::DrawObject() {
-    UnkStruct_020391e8 v1(0x1000, 0x1000);
+    PlaneVector v1(0x1000, 0x1000);
     AddMainOamEntriesScrolled(data_ov054_0216fc30[gListIndexByKind[(mUnk_08 >> 24) & 7]], mPos.x, mPos.y, mUnk_404, 0,
                               3, &v1, mUnk_406, 0, 0);
     return TRUE;

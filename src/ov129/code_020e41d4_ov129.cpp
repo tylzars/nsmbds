@@ -32,10 +32,10 @@ UnkStruct_020e41d4 *func_ov129_020e5550(void) {
 }
 
 void RemoveLifeAndStartMarkerOfCharacter(MultiCharacter *character) {
-    UnkStruct_020391e8 characterPos = character->ComputeScreenPos();
-    UnkStruct_020391e8 startPos;
-    startPos.mUnk_04 = characterPos.mUnk_04;
-    startPos.mUnk_08 = 786432;
+    PlaneVector characterPos = character->ComputeScreenPos();
+    PlaneVector startPos;
+    startPos.mX = characterPos.mX;
+    startPos.mY = 786432;
     startPos.RemoveLifeAndStartMarkerAtPos(character->GetPlayerIndex());
 }
 
@@ -299,7 +299,7 @@ s32 UnkStruct_020e41d4::AdvanceOnExecute() {
 }
 
 void SetGlobalLight(void) {
-    UnkStruct_02039208 lightVector(0, 0, -4088);
+    Vector lightVector(0, 0, -4088);
     lightVector.RotateYZ(0);
     lightVector.RotateXZ(12288);
     NNS_G3dGlbLightColor(0, 0x7fff);
@@ -385,18 +385,18 @@ s32 UnkStruct_020e41d4::Release() {
     return 1;
 }
 
-void RiseSwayMarker::StartAtPosWithIndex(UnkStruct_020391e8 *startPos, s16 playerIndex) {
-    mPos.mUnk_04 = startPos->mUnk_04;
-    mPos.mUnk_08 = startPos->mUnk_08;
-    s32 clampedHorizontal = mPos.mUnk_04;
+void RiseSwayMarker::StartAtPosWithIndex(PlaneVector *startPos, s16 playerIndex) {
+    mPos.mX = startPos->mX;
+    mPos.mY = startPos->mY;
+    s32 clampedHorizontal = mPos.mX;
     if (clampedHorizontal < 131072) {
         clampedHorizontal = 131072;
     } else if (clampedHorizontal > 917504) {
         clampedHorizontal = 917504;
     }
-    mPos.mUnk_04 = clampedHorizontal;
-    mVelocity.mUnk_04 = 0;
-    mVelocity.mUnk_08 = -1024;
+    mPos.mX = clampedHorizontal;
+    mVelocity.mX = 0;
+    mVelocity.mY = -1024;
     mSwayAngle = 0;
     mSwayAmplitudeFactor = 4096;
     mSwayAmplitude = 196608;
@@ -408,21 +408,21 @@ void RiseSwayMarker::StartAtPosWithIndex(UnkStruct_020391e8 *startPos, s16 playe
 void RiseSwayMarker::UpdateLiveItem() {
     mSwayAngle += 512;
     mSwayAmplitude = (s32) (((s64) mSwayAmplitude * mSwayAmplitudeFactor + 0x800) >> 12);
-    mVelocity.mUnk_08 -= 48;
+    mVelocity.mY -= 48;
     ApproachTargetValue(&mSwayAmplitudeFactor, 2048, 16);
     if (func_0204354c(&mTimer, 0, 1)) {
         RemoveFromOwnerList();
         mIsActive = 0;
         return;
     }
-    mPos.mUnk_04 += mVelocity.mUnk_04;
-    mPos.mUnk_08 += mVelocity.mUnk_08;
+    mPos.mX += mVelocity.mX;
+    mPos.mY += mVelocity.mY;
 }
 
 void RiseSwayMarker::DrawLiveItem() {
     s32 noValue = -1;
     s32 swayOffset = (s32) (((s64) mSwayAmplitude * data_02080304[(u16) mSwayAngle >> 4 << 1] + 0x800) >> 12);
-    DrawEntriesOnLower(data_ov129_0211bd24[3], (mPos.mUnk_04 + swayOffset) >> 12, mPos.mUnk_08 >> 12, noValue, noValue);
+    DrawEntriesOnLower(data_ov129_0211bd24[3], (mPos.mX + swayOffset) >> 12, mPos.mY >> 12, noValue, noValue);
 }
 
 s32 UnkStruct_020e41d4::TryContinueVBlankWrite() {
@@ -466,13 +466,13 @@ s32 UnkStruct_020e41d4::TryContinueVBlankWrite() {
     return 1;
 }
 
-void UnkStruct_020391e8::RemoveLifeAndStartMarkerAtPos(s16 playerIndex) {
+void PlaneVector::RemoveLifeAndStartMarkerAtPos(s16 playerIndex) {
     UnkStruct_020e41d4 *scene = (UnkStruct_020e41d4 *) gLiveScene;
     UnkStruct_020bba38 *markerSlots = OFFSET_PTR(UnkStruct_020bba38, scene, 0x15ac);
     if (scene->mLivesRemaining[playerIndex] != 0) {
         scene->mLivesRemaining[playerIndex]--;
     }
-    UnkStruct_020391e8 startPos = *this;
+    PlaneVector startPos = *this;
     markerSlots->StartFirstFreeSlotAtPos(&startPos, playerIndex);
 }
 

@@ -9,7 +9,7 @@ Unk020ab18cA data_ov054_02170544 = {-0x8000, 0x10000, 0x8000, 0x8000, UnkStruct_
 
 Unk0204c9a4W data_ov054_02170538 = {{func_ov054_021675f8, 0x47, 0x53}, 0};
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk02170568Fn data_ov054_0217261c = &UnkStruct_02170568::func_ov054_0216732c;
 
@@ -125,12 +125,12 @@ s32 UnkStruct_02170568::TryInitOnCreate() {
     mTargetVelocity.z = 0;
     mVerticalAcceleration = 0;
     mUnk_47a = 4;
-    mEndBoundsSize.mUnk_04 = 0x10;
-    mEndBoundsSize.mUnk_08 = 0x10;
-    mBoundsOffset.mUnk_04 = 0;
-    mBoundsOffset.mUnk_08 = 8;
-    mViewBoundsSize.mUnk_04 = 0x10;
-    mViewBoundsSize.mUnk_08 = 0x10;
+    mEndBoundsSize.mX = 0x10;
+    mEndBoundsSize.mY = 0x10;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 8;
+    mViewBoundsSize.mX = 0x10;
+    mViewBoundsSize.mY = 0x10;
     SetCurrentFunc(&data_ov054_0217261c);
     UnkStruct_02170568::DrawObject();
     return 1;

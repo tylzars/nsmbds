@@ -16,7 +16,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
@@ -199,22 +199,22 @@ BOOL SavageLift::func_ov118_0218d470(s32 argument) {
         mPos.y = mHomeY + MUL_FIXED12_ROUNDED(sineValue, 0xa000);
         mSineAngle = (mSineAngle + 0x800) & 0xffff;
         StartSoundIdUnlessRunning(0xaa, &mPos);
-        mRotation.mUnk_08 = mRotation.mUnk_08 + mUnk_510;
-        if (mRotation.mUnk_08 <= -0x2000) {
-            mRotation.mUnk_08 = -0x2000;
+        mRotation.mAngleZ = mRotation.mAngleZ + mUnk_510;
+        if (mRotation.mAngleZ <= -0x2000) {
+            mRotation.mAngleZ = -0x2000;
             mUnk_510 = -mUnk_510;
             mUnk_508 = mUnk_508 - 1;
-        } else if (mRotation.mUnk_08 >= 0x2000) {
-            mRotation.mUnk_08 = 0x2000;
+        } else if (mRotation.mAngleZ >= 0x2000) {
+            mRotation.mAngleZ = 0x2000;
             mUnk_510 = -mUnk_510;
             mUnk_508 = mUnk_508 - 1;
-        } else if (mRotation.mUnk_08 == 0) {
+        } else if (mRotation.mAngleZ == 0) {
             if ((argument & 0x10000) != 0) {
                 mUnk_510 = -mUnk_510;
             }
             mUnk_508 = mUnk_508 - 1;
         }
-        func_ov118_0218d16c(mRotation.mUnk_08);
+        func_ov118_0218d16c(mRotation.mAngleZ);
         if (mUnk_508 == 0) {
             AdvanceSequence();
         }
@@ -285,12 +285,12 @@ s32 SavageLift::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     func_ov118_0218d178();
-    mEndBoundsSize.mUnk_04 = 0x100;
-    mEndBoundsSize.mUnk_08 = 0xc0;
-    mBoundsOffset.mUnk_04 = 0;
-    mBoundsOffset.mUnk_08 = 0;
-    mViewBoundsSize.mUnk_04 = 0x100;
-    mViewBoundsSize.mUnk_08 = 0xc0;
+    mEndBoundsSize.mX = 0x100;
+    mEndBoundsSize.mY = 0xc0;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0;
+    mViewBoundsSize.mX = 0x100;
+    mViewBoundsSize.mY = 0xc0;
     mSequenceTableIndex = -1;
     AdvanceSequence();
     return TRUE;
@@ -323,11 +323,11 @@ const Unk0218fa8c gSequenceTable[14] = {{1, 0},          {5, 0},        {2, 0x80
                                         {4, 0x10000000}, {2, 0x400040}, {4, 0},        {0, 0}};
 
 s32 SavageLift::DrawObject() {
-    UnkStruct_02039208 v1 = mPos;
-    UnkStruct_020391f8 v2 = mRotation;
+    Vector v1 = mPos;
+    Rotation v2 = mRotation;
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    func_02044888(&data_0208b6e8, v2.mUnk_06);
-    func_0204485c(&data_0208b6e8, v2.mUnk_08);
+    func_02044888(&data_0208b6e8, v2.mAngleY);
+    func_0204485c(&data_0208b6e8, v2.mAngleZ);
     mSavageLiftNsbmd.mUnk_60 = data_0208b6e8;
     mSavageLiftNsbmd.DrawWithScale(&mScale);
     return TRUE;

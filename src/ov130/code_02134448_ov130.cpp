@@ -117,15 +117,15 @@ s32 UnkStruct_02138fb8::AdvanceOnExecute() {
         case 1:
             mUnk_22c--;
             if (mUnk_22c == 0) {
-                UnkStruct_020391e8 v2(0x7e000, 0x36000);
+                PlaneVector v2(0x7e000, 0x36000);
                 {
-                    UnkStruct_020391e8 v3(v2);
+                    PlaneVector v3(v2);
                     mUnk_1a4[0].StartEasedMove(&v3, 0x18000);
                 }
-                v2.mUnk_04 = 0x7e000;
-                v2.mUnk_08 = 0x8e000;
+                v2.mX = 0x7e000;
+                v2.mY = 0x8e000;
                 {
-                    UnkStruct_020391e8 v4(v2);
+                    PlaneVector v4(v2);
                     mUnk_1a4[1].StartEasedMove(&v4, 0x18000);
                 }
                 mUnk_22e = 2;

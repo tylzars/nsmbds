@@ -14,7 +14,7 @@
 #include "code_01ff9010.h"
 #include "code_01ffcedc.h"
 
-static inline Vec3 *func_ov008_020de424_inline(UnkStruct_02039208 *p) {
+static inline Vec3 *func_ov008_020de424_inline(Vector *p) {
     return p;
 }
 
@@ -25,7 +25,7 @@ const s32 data_ov008_020e4114[26] = {0x34,  0x35,  0x39,  0x6e,  0x6f,  0x70,  0
 const s32 data_ov008_020e40bc[22] = {0x36,  0x37,  0x3b,  0x3c,  0x3d,  0x77,  0xf6,  0xfc,  0xff,  0x10a, 0x101,
                                      0x102, 0x104, 0x109, 0x10d, 0x10e, 0x10f, 0x110, 0x170, 0x174, 0x13a, 0x13e};
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
 
@@ -353,7 +353,7 @@ s32 UnkStruct_020eeaa4::func_ov008_020de770() {
 }
 
 void func_ov008_020de72c(s32 a, s32 b, s32 c) {
-    UnkStruct_02039208 v(a, b, 0x76543210);
+    Vector v(a, b, 0x76543210);
     StartSoundId(c, &v);
 }
 
@@ -367,14 +367,14 @@ s32 UnkStruct_020e9c00::TryInitOnCreate() {
     mCamUp.x = 0;
     mCamUp.y = 0x1000;
     mCamUp.z = 0;
-    mRotation.mUnk_04 = 0;
-    mRotation.mUnk_06 = 0;
-    mRotation.mUnk_08 = 0;
-    UnkStruct_02039208 v(0, -0x1000, -0x1000);
-    { UnkStruct_02039208 t = v.Normalize(); }
+    mRotation.mAngleX = 0;
+    mRotation.mAngleY = 0;
+    mRotation.mAngleZ = 0;
+    Vector v(0, -0x1000, -0x1000);
+    { Vector t = v.Normalize(); }
     for (s32 i = 0; i < 4; i++) {
         {
-            UnkStruct_02039208 w(v.x, v.y, v.z);
+            Vector w(v.x, v.y, v.z);
             func_ov000_020a3c40(i, &w);
         }
         data_ov000_020caa40[i] = 0x7fff;
@@ -415,14 +415,14 @@ s32 UnkStruct_020e9c00::AdvanceOnExecute() {
 void UnkStruct_020e9c00::NopStateHandler() {}
 
 void UnkStruct_020e9c00::func_ov008_020de348() {
-    UnkStruct_02039208 v = func_ov008_020de288(0, -0xc0000, 0);
+    Vector v = func_ov008_020de288(0, -0xc0000, 0);
     s32 d = v.x;
     s32 f = v.z;
     s32 e = v.y;
     mCamTarget.x = d;
     mCamTarget.y = e;
     mCamTarget.z = f;
-    UnkStruct_02039208 w(0, 0, 0x400000);
+    Vector w(0, 0, 0x400000);
     s32 a = v.x + w.x;
     s32 b = v.y + w.y;
     s32 c = v.z + w.z;
@@ -449,8 +449,8 @@ void UnkStruct_020e9c00::func_ov008_020de2a8() {
     (this->*mUnk_108)();
 }
 
-UnkStruct_02039208 UnkStruct_020e9c00::func_ov008_020de288(s32 a, s32 b, s32 c) {
-    return UnkStruct_02039208(a, b, c);
+Vector UnkStruct_020e9c00::func_ov008_020de288(s32 a, s32 b, s32 c) {
+    return Vector(a, b, c);
 }
 
 void UnkStruct_020e9c00::SetOrthoProjection(s32 a, s32 b, s32 c, s32 d) {

@@ -17,9 +17,9 @@
 #include "ov000/code_020a2c24.h"
 #include "ov054/code_0216f70c_ov054.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
-const Unk020a47a0 data_ov071_02179288 = {0, 0, 0x8000, 0x8000, 4, 0, 0x83, 0, 0, func_ov000_02098c78};
+const ColliderParams data_ov071_02179288 = {0, 0, 0x8000, 0x8000, 4, 0, 0x83, 0, 0, func_ov000_02098c78};
 
 Unk0204c9a4W data_ov071_02179710 = {{func_ov071_02178350, 0x99, 0xb1}, func_ov071_02178334};
 const s32 data_ov071_02179280[] = {0x1000, -0x1000};
@@ -34,7 +34,7 @@ BOOL func_ov071_02178334(void) {
 }
 
 UnkStruct_02178264::UnkStruct_02178264() {
-    UnkStruct_02039208 v1 = FindNearestSlotObject(0, 0)->ComputeCenterPos();
+    Vector v1 = FindNearestSlotObject(0, 0)->ComputeCenterPos();
     mFacing = mPos.x < v1.x ? UNK_020986e0_A_0 : UNK_020986e0_A_1;
     Unk02178264Fn v2 = 0;
     mCurrentFunc = v2;
@@ -70,21 +70,21 @@ s32 UnkStruct_02178264::TryInitOnCreate() {
     data_ov000_020ca918.z = mPos.z;
     mCollider.SetupCollider(this, &data_ov071_02179288, 0);
     mCollider.AddToColliderList();
-    mBoundsOffset.mUnk_04 = 0;
-    mBoundsOffset.mUnk_08 = 0;
-    mEndBoundsSize.mUnk_04 = 0x100;
-    mEndBoundsSize.mUnk_08 = 0xc0;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0;
+    mEndBoundsSize.mX = 0x100;
+    mEndBoundsSize.mY = 0xc0;
     SetCurrentFunc(&UnkStruct_02178264::func_ov071_02177d48, 0);
     return 1;
 }
 
 s32 UnkStruct_02178264::DrawObject() {
-    UnkStruct_02039208 v1(mPos.x, mPos.y, 0);
+    Vector v1(mPos.x, mPos.y, 0);
     AddMainOamEntriesScrolled(data_ov054_0216fd78[0], v1.x, v1.y, 0, 0, 3, 0, 0, 0, 0);
     return 1;
 }
 
-void UnkStruct_02178264::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
+void UnkStruct_02178264::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     if (b->func_v25(this, 0, 0x4000, 0) == 0) {
         return;
     }

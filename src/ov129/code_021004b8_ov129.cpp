@@ -30,7 +30,7 @@ UnkStruct_02100d04 *func_ov129_02102ec4() {
     return new UnkStruct_02100d04();
 }
 
-UnkStruct_020391e8 DraggableCard::GetDrawPos() {
+PlaneVector DraggableCard::GetDrawPos() {
     if (mOwnerPlayer == data_020887f0) {
         return mPos;
     }
@@ -38,54 +38,54 @@ UnkStruct_020391e8 DraggableCard::GetDrawPos() {
 }
 
 void DraggableCard::StartDrag() {
-    s32 vertical = mPos.mUnk_08;
-    s32 horizontal = mPos.mUnk_04;
-    mHomePos.mUnk_04 = horizontal;
-    mHomePos.mUnk_08 = vertical;
-    s32 drawVertical = mDrawPos.mUnk_08;
-    s32 drawHorizontal = mDrawPos.mUnk_04;
-    mHomeDrawPos.mUnk_04 = drawHorizontal;
-    mHomeDrawPos.mUnk_08 = drawVertical;
-    mPrevPenPos.mUnk_04 = data_0208b4c8[mOwnerPlayer].mX;
-    mPrevPenPos.mUnk_08 = data_0208b4c8[mOwnerPlayer].mY;
+    s32 vertical = mPos.mY;
+    s32 horizontal = mPos.mX;
+    mHomePos.mX = horizontal;
+    mHomePos.mY = vertical;
+    s32 drawVertical = mDrawPos.mY;
+    s32 drawHorizontal = mDrawPos.mX;
+    mHomeDrawPos.mX = drawHorizontal;
+    mHomeDrawPos.mY = drawVertical;
+    mPrevPenPos.mX = data_0208b4c8[mOwnerPlayer].mX;
+    mPrevPenPos.mY = data_0208b4c8[mOwnerPlayer].mY;
     mFramesRemaining = 0;
-    mSpeedPerCall.mUnk_04 = 0;
-    mSpeedPerCall.mUnk_08 = 0;
+    mSpeedPerCall.mX = 0;
+    mSpeedPerCall.mY = 0;
     mDrawFramesRemaining = 0;
-    mDrawSpeedPerCall.mUnk_04 = 0;
-    mDrawSpeedPerCall.mUnk_08 = 0;
-    mTargetPos.mUnk_04 = mPos.mUnk_04;
-    mTargetPos.mUnk_08 = mPos.mUnk_08;
-    UnkStruct_020391e8 *targetPosPtr = &mTargetPos;
-    mDrawTargetPos.mUnk_04 = targetPosPtr->mUnk_04;
-    mDrawTargetPos.mUnk_08 = targetPosPtr->mUnk_08;
+    mDrawSpeedPerCall.mX = 0;
+    mDrawSpeedPerCall.mY = 0;
+    mTargetPos.mX = mPos.mX;
+    mTargetPos.mY = mPos.mY;
+    PlaneVector *targetPosPtr = &mTargetPos;
+    mDrawTargetPos.mX = targetPosPtr->mX;
+    mDrawTargetPos.mY = targetPosPtr->mY;
 }
 
 void DraggableCard::AdvanceDrag() {
     s32 scaled;
     s32 product;
-    mPos.mUnk_04 = mPos.mUnk_04 + ((data_0208b4c8[mOwnerPlayer].mX - mPrevPenPos.mUnk_04) << 12);
-    mPos.mUnk_08 = mPos.mUnk_08 + ((data_0208b4c8[mOwnerPlayer].mY - mPrevPenPos.mUnk_08) << 12);
+    mPos.mX = mPos.mX + ((data_0208b4c8[mOwnerPlayer].mX - mPrevPenPos.mX) << 12);
+    mPos.mY = mPos.mY + ((data_0208b4c8[mOwnerPlayer].mY - mPrevPenPos.mY) << 12);
     if (mOwnerPlayer == data_020887f0) {
-        s32 ownVertical = mPos.mUnk_08;
-        s32 ownHorizontal = mPos.mUnk_04;
-        mDrawPos.mUnk_04 = ownHorizontal;
-        mDrawPos.mUnk_08 = ownVertical;
+        s32 ownVertical = mPos.mY;
+        s32 ownHorizontal = mPos.mX;
+        mDrawPos.mX = ownHorizontal;
+        mDrawPos.mY = ownVertical;
     } else if (mOwnerPlayer < data_020887f0) {
-        s32 earlierVertical = mPos.mUnk_08;
-        s32 earlierHorizontal = mPos.mUnk_04;
+        s32 earlierVertical = mPos.mY;
+        s32 earlierHorizontal = mPos.mX;
         product = (earlierVertical - 0x28000) * (((data_02088804 - 1 - mOwnerPlayer) << 3) + 1);
-        mDrawPos.mUnk_04 = ((((earlierHorizontal >> 12) - 116) * (72 - (earlierVertical >> 12)) / 32) << 12) + 0x74000;
-        mDrawPos.mUnk_08 = 0x28000 - product / 8;
+        mDrawPos.mX = ((((earlierHorizontal >> 12) - 116) * (72 - (earlierVertical >> 12)) / 32) << 12) + 0x74000;
+        mDrawPos.mY = 0x28000 - product / 8;
     } else {
-        s32 laterVertical = mPos.mUnk_08;
-        s32 laterHorizontal = mPos.mUnk_04;
+        s32 laterVertical = mPos.mY;
+        s32 laterHorizontal = mPos.mX;
         scaled = (data_02088804 - 1 - mOwnerPlayer) << 3;
-        mDrawPos.mUnk_04 = ((((laterHorizontal >> 12) - 116) * (72 - (laterVertical >> 12)) / 32) << 12) + 0x74000;
-        mDrawPos.mUnk_08 = 0x28000 - (laterVertical - 0x28000) * (scaled + 9) / 8;
+        mDrawPos.mX = ((((laterHorizontal >> 12) - 116) * (72 - (laterVertical >> 12)) / 32) << 12) + 0x74000;
+        mDrawPos.mY = 0x28000 - (laterVertical - 0x28000) * (scaled + 9) / 8;
     }
-    mPrevPenPos.mUnk_04 = data_0208b4c8[mOwnerPlayer].mX;
-    mPrevPenPos.mUnk_08 = data_0208b4c8[mOwnerPlayer].mY;
+    mPrevPenPos.mX = data_0208b4c8[mOwnerPlayer].mX;
+    mPrevPenPos.mY = data_0208b4c8[mOwnerPlayer].mY;
 }
 
 void DraggableCard::StartMoveToHome() {
@@ -97,17 +97,17 @@ void DraggableCard::ResetAfterSetup() {
     mState = 0;
     ClearVisibleForAllPlayers();
     mOpenSpeedPerCall = 0x400;
-    mHomePos.mUnk_04 = mPos.mUnk_04;
-    mHomePos.mUnk_08 = mPos.mUnk_08;
-    mHomeDrawPos.mUnk_04 = mPos.mUnk_04;
-    mHomeDrawPos.mUnk_08 = mPos.mUnk_08;
-    mDrawPos.mUnk_04 = mPos.mUnk_04;
-    mDrawPos.mUnk_08 = mPos.mUnk_08;
+    mHomePos.mX = mPos.mX;
+    mHomePos.mY = mPos.mY;
+    mHomeDrawPos.mX = mPos.mX;
+    mHomeDrawPos.mY = mPos.mY;
+    mDrawPos.mX = mPos.mX;
+    mDrawPos.mY = mPos.mY;
     mDrawFramesRemaining = 0;
-    mDrawSpeedPerCall.mUnk_04 = 0;
-    mDrawSpeedPerCall.mUnk_08 = 0;
-    mDrawTargetPos.mUnk_04 = mPos.mUnk_04;
-    mDrawTargetPos.mUnk_08 = mPos.mUnk_08;
+    mDrawSpeedPerCall.mX = 0;
+    mDrawSpeedPerCall.mY = 0;
+    mDrawTargetPos.mX = mPos.mX;
+    mDrawTargetPos.mY = mPos.mY;
     mCardBelow = 0;
 }
 
@@ -115,13 +115,13 @@ void DraggableCard::AdvanceAfterMove() {
     if (mDrawFramesRemaining > 0) {
         mDrawFramesRemaining--;
         if (mDrawFramesRemaining == 0) {
-            mDrawPos.mUnk_04 = mDrawTargetPos.mUnk_04;
-            mDrawPos.mUnk_08 = mDrawTargetPos.mUnk_08;
-            mDrawSpeedPerCall.mUnk_04 = 0;
-            mDrawSpeedPerCall.mUnk_08 = 0;
+            mDrawPos.mX = mDrawTargetPos.mX;
+            mDrawPos.mY = mDrawTargetPos.mY;
+            mDrawSpeedPerCall.mX = 0;
+            mDrawSpeedPerCall.mY = 0;
         } else {
-            mDrawPos.mUnk_04 = mDrawPos.mUnk_04 + mDrawSpeedPerCall.mUnk_04;
-            mDrawPos.mUnk_08 = mDrawPos.mUnk_08 + mDrawSpeedPerCall.mUnk_08;
+            mDrawPos.mX = mDrawPos.mX + mDrawSpeedPerCall.mX;
+            mDrawPos.mY = mDrawPos.mY + mDrawSpeedPerCall.mY;
         }
     }
     if (mFramesRemaining == 0) {
@@ -154,14 +154,14 @@ void DraggableCard::AdvanceAfterMove() {
     }
 }
 
-void DraggableCard::StartDrawMoveToPosInFrames(UnkStruct_020391e8 *targetPosPtr, s32 frameCount) {
-    mDrawTargetPos.mUnk_04 = targetPosPtr->mUnk_04;
-    mDrawTargetPos.mUnk_08 = targetPosPtr->mUnk_08;
+void DraggableCard::StartDrawMoveToPosInFrames(PlaneVector *targetPosPtr, s32 frameCount) {
+    mDrawTargetPos.mX = targetPosPtr->mX;
+    mDrawTargetPos.mY = targetPosPtr->mY;
     mDrawFramesRemaining = frameCount;
     s32 divisor = mDrawFramesRemaining;
-    s32 speedVertical = (mDrawTargetPos.mUnk_08 - mDrawPos.mUnk_08) / divisor;
-    mDrawSpeedPerCall.mUnk_04 = (mDrawTargetPos.mUnk_04 - mDrawPos.mUnk_04) / divisor;
-    mDrawSpeedPerCall.mUnk_08 = speedVertical;
+    s32 speedVertical = (mDrawTargetPos.mY - mDrawPos.mY) / divisor;
+    mDrawSpeedPerCall.mX = (mDrawTargetPos.mX - mDrawPos.mX) / divisor;
+    mDrawSpeedPerCall.mY = speedVertical;
 }
 
 s32 UnkStruct_02100d04::TryInitOnCreate() {
@@ -239,7 +239,7 @@ void UnkStruct_02100d04::SetupShuffledDecks() {
         }
     }
     mCardCount = 0;
-    UnkStruct_020391e8 deckStartPos(0x80000, -0x120000);
+    PlaneVector deckStartPos(0x80000, -0x120000);
     for (s32 i = 0; i < data_02088804; i++) {
         s32 deckIndex = 0;
         for (s32 j = 0; j < 13; j++) {
@@ -328,9 +328,9 @@ void UnkStruct_02100d04::DrawRevealCountdown() {
 void UnkStruct_02100d04::DrawEntriesCardsAndDeckCounts() {
     for (s32 i = 0; i < 4; i++) {
         if (mIsEntryShownByPlayer[i] == 1) {
-            UnkStruct_020391e8 entryHorizontalPos = ComputeDeckPos(i);
-            UnkStruct_020391e8 entryVerticalPos = ComputeDeckPos(i);
-            DrawEntryByIndex(i, entryHorizontalPos.mUnk_04 >> 12, (entryVerticalPos.mUnk_08 >> 12) - 24, -1, -1);
+            PlaneVector entryHorizontalPos = ComputeDeckPos(i);
+            PlaneVector entryVerticalPos = ComputeDeckPos(i);
+            DrawEntryByIndex(i, entryHorizontalPos.mX >> 12, (entryVerticalPos.mY >> 12) - 24, -1, -1);
         }
     }
     for (s32 i = 0; i < 4; i++) {
@@ -348,11 +348,11 @@ void UnkStruct_02100d04::DrawEntriesCardsAndDeckCounts() {
     for (s32 i = 0; i < 4; i++) {
         if (mDecks[i][0] != 0) {
             if (mDecks[i][0]->mState == 2) {
-                UnkStruct_020391e8 countHorizontalPos = ComputeDeckPos(i);
-                UnkStruct_020391e8 countVerticalPos = ComputeDeckPos(i);
+                PlaneVector countHorizontalPos = ComputeDeckPos(i);
+                PlaneVector countVerticalPos = ComputeDeckPos(i);
                 s32 deckCount = CountDeckCards(i);
-                DrawNumberByDivision((countHorizontalPos.mUnk_04 >> 12) + 8, countVerticalPos.mUnk_08 >> 12, deckCount,
-                                     -1, 0, 1, 60);
+                DrawNumberByDivision((countHorizontalPos.mX >> 12) + 8, countVerticalPos.mY >> 12, deckCount, -1, 0, 1,
+                                     60);
             }
             mDecks[i][0]->DrawIfVisible();
         }
@@ -371,10 +371,10 @@ void UnkStruct_02100d04::DrawPlayableCardHints() {
         for (s32 j = 0; j < data_02088804; j++) {
             if (mHandCards[ownIndex][i] != 0 && mCenterPiles[j] != 0 &&
                 IsRankAdjacent(mHandCards[ownIndex][i], mCenterPiles[j]) != 0) {
-                UnkStruct_020391e8 cardHorizontalPos = mHandCards[ownIndex][i]->GetDrawPos();
-                UnkStruct_020391e8 cardVerticalPos = mHandCards[ownIndex][i]->GetDrawPos();
-                DrawEntriesOnBoth(gPlayableCardHintEntry, cardHorizontalPos.mUnk_04 >> 12,
-                                  (cardVerticalPos.mUnk_08 >> 12) + 32, -1, -1);
+                PlaneVector cardHorizontalPos = mHandCards[ownIndex][i]->GetDrawPos();
+                PlaneVector cardVerticalPos = mHandCards[ownIndex][i]->GetDrawPos();
+                DrawEntriesOnBoth(gPlayableCardHintEntry, cardHorizontalPos.mX >> 12, (cardVerticalPos.mY >> 12) + 32,
+                                  -1, -1);
             }
         }
     }
@@ -415,11 +415,11 @@ void UnkStruct_02100d04::AdvanceIntroDecksThenDealHands() {
             for (s32 i = 0; i < 104; i++) {
                 if (mDecks[mIntroDeckIndex][i] != 0) {
                     {
-                        UnkStruct_020391e8 deckPos = ComputeDeckPos(mIntroDeckIndex);
+                        PlaneVector deckPos = ComputeDeckPos(mIntroDeckIndex);
                         mDecks[mIntroDeckIndex][i]->StartMoveToPosInFrames(&deckPos, 16);
                     }
                     {
-                        UnkStruct_020391e8 deckDrawPos = ComputeDeckPos(mIntroDeckIndex);
+                        PlaneVector deckDrawPos = ComputeDeckPos(mIntroDeckIndex);
                         mDecks[mIntroDeckIndex][i]->StartDrawMoveToPosInFrames(&deckDrawPos, 16);
                     }
                     mDecks[mIntroDeckIndex][i]->mState = 1;
@@ -438,11 +438,11 @@ void UnkStruct_02100d04::AdvanceIntroDecksThenDealHands() {
                 if (mHandCards[i][j] == 0) {
                     mHandCards[i][j] = PopDeckCard(i);
                     {
-                        UnkStruct_020391e8 slotPos = ComputeHandSlotPos(i, j);
+                        PlaneVector slotPos = ComputeHandSlotPos(i, j);
                         mHandCards[i][j]->StartMoveToPosInFrames(&slotPos, 16);
                     }
                     {
-                        UnkStruct_020391e8 slotDrawPos = ComputeHandSlotDrawPos(i, j);
+                        PlaneVector slotDrawPos = ComputeHandSlotDrawPos(i, j);
                         mHandCards[i][j]->StartDrawMoveToPosInFrames(&slotDrawPos, 16);
                     }
                     mHandCards[i][j]->mState = 3;
@@ -485,16 +485,15 @@ void UnkStruct_02100d04::SetupRevealCards() {
             if (mHandCards[i][j] != 0) {
                 mRevealSlotByPlayer[i] = j;
                 {
-                    UnkStruct_020391e8 slotHorizontalPos = ComputeHandSlotPos(i, j);
-                    UnkStruct_020391e8 slotVerticalPos = ComputeHandSlotPos(i, j);
-                    UnkStruct_020391e8 raisedPos(slotHorizontalPos.mUnk_04, slotVerticalPos.mUnk_08 - 0x8000);
+                    PlaneVector slotHorizontalPos = ComputeHandSlotPos(i, j);
+                    PlaneVector slotVerticalPos = ComputeHandSlotPos(i, j);
+                    PlaneVector raisedPos(slotHorizontalPos.mX, slotVerticalPos.mY - 0x8000);
                     mHandCards[i][j]->StartMoveToPosInFrames(&raisedPos, 16);
                 }
                 {
-                    UnkStruct_020391e8 slotDrawHorizontalPos = ComputeHandSlotDrawPos(i, j);
-                    UnkStruct_020391e8 slotDrawVerticalPos = ComputeHandSlotDrawPos(i, j);
-                    UnkStruct_020391e8 raisedDrawPos(slotDrawHorizontalPos.mUnk_04,
-                                                     slotDrawVerticalPos.mUnk_08 - 0x8000);
+                    PlaneVector slotDrawHorizontalPos = ComputeHandSlotDrawPos(i, j);
+                    PlaneVector slotDrawVerticalPos = ComputeHandSlotDrawPos(i, j);
+                    PlaneVector raisedDrawPos(slotDrawHorizontalPos.mX, slotDrawVerticalPos.mY - 0x8000);
                     mHandCards[i][j]->StartDrawMoveToPosInFrames(&raisedDrawPos, 16);
                 }
                 mIsRevealReadyByPlayer[i] = 1;
@@ -512,16 +511,15 @@ void UnkStruct_02100d04::AdvanceUntilRevealCardsReady() {
                 if (mHandCards[i][j] != 0 && mHandCards[i][j]->IsOwnerTouchOverCard() != 0) {
                     mRevealSlotByPlayer[i] = j;
                     {
-                        UnkStruct_020391e8 slotHorizontalPos = ComputeHandSlotPos(i, j);
-                        UnkStruct_020391e8 slotVerticalPos = ComputeHandSlotPos(i, j);
-                        UnkStruct_020391e8 raisedPos(slotHorizontalPos.mUnk_04, slotVerticalPos.mUnk_08 - 0x8000);
+                        PlaneVector slotHorizontalPos = ComputeHandSlotPos(i, j);
+                        PlaneVector slotVerticalPos = ComputeHandSlotPos(i, j);
+                        PlaneVector raisedPos(slotHorizontalPos.mX, slotVerticalPos.mY - 0x8000);
                         mHandCards[i][j]->StartMoveToPosInFrames(&raisedPos, 16);
                     }
                     {
-                        UnkStruct_020391e8 slotDrawHorizontalPos = ComputeHandSlotDrawPos(i, j);
-                        UnkStruct_020391e8 slotDrawVerticalPos = ComputeHandSlotDrawPos(i, j);
-                        UnkStruct_020391e8 raisedDrawPos(slotDrawHorizontalPos.mUnk_04,
-                                                         slotDrawVerticalPos.mUnk_08 - 0x8000);
+                        PlaneVector slotDrawHorizontalPos = ComputeHandSlotDrawPos(i, j);
+                        PlaneVector slotDrawVerticalPos = ComputeHandSlotDrawPos(i, j);
+                        PlaneVector raisedDrawPos(slotDrawHorizontalPos.mX, slotDrawVerticalPos.mY - 0x8000);
                         mHandCards[i][j]->StartDrawMoveToPosInFrames(&raisedDrawPos, 16);
                     }
                     if (i == data_020887f0) {
@@ -583,11 +581,11 @@ void UnkStruct_02100d04::AdvanceRevealCountdownThenReveal() {
             }
             if (mCenterPiles[i] != 0) {
                 {
-                    UnkStruct_020391e8 pilePos = ComputeCenterPilePos(i);
+                    PlaneVector pilePos = ComputeCenterPilePos(i);
                     mCenterPiles[i]->StartMoveToPosInFrames(&pilePos, 16);
                 }
                 {
-                    UnkStruct_020391e8 pileDrawPos = ComputeCenterPilePos(i);
+                    PlaneVector pileDrawPos = ComputeCenterPilePos(i);
                     mCenterPiles[i]->StartDrawMoveToPosInFrames(&pileDrawPos, 16);
                 }
                 mCenterPiles[i]->mState = 6;
@@ -631,47 +629,47 @@ void UnkStruct_02100d04::AdvanceCardDragsAndFinishes() {
                 } else if (func_ov129_02100d04_inline(&data_0208b4c8[i]) != 0) {
                     mDraggedCards[i]->AdvanceDrag();
                 } else {
-                    UnkStruct_020391e8 cardPos = mDraggedCards[i]->mPos;
+                    PlaneVector cardPos = mDraggedCards[i]->mPos;
                     for (s32 k = 0; k < data_02088804; k++) {
                         BOOL isRightOfPileLeft;
                         BOOL isLeftOfPileRight;
                         BOOL isBelowPileTop;
                         BOOL isAbovePileBottom;
                         {
-                            UnkStruct_020391e8 pilePosForLeft = ComputeCenterPilePos(k);
-                            isRightOfPileLeft = cardPos.mUnk_04 >= pilePosForLeft.mUnk_04 - 0x20000;
+                            PlaneVector pilePosForLeft = ComputeCenterPilePos(k);
+                            isRightOfPileLeft = cardPos.mX >= pilePosForLeft.mX - 0x20000;
                         }
                         if (!isRightOfPileLeft) {
                             continue;
                         }
                         {
-                            UnkStruct_020391e8 pilePosForRight = ComputeCenterPilePos(k);
-                            isLeftOfPileRight = cardPos.mUnk_04 <= pilePosForRight.mUnk_04 + 0x20000;
+                            PlaneVector pilePosForRight = ComputeCenterPilePos(k);
+                            isLeftOfPileRight = cardPos.mX <= pilePosForRight.mX + 0x20000;
                         }
                         if (!isLeftOfPileRight) {
                             continue;
                         }
                         {
-                            UnkStruct_020391e8 pilePosForTop = ComputeCenterPilePos(k);
-                            isBelowPileTop = cardPos.mUnk_08 >= pilePosForTop.mUnk_08 - 0x30000;
+                            PlaneVector pilePosForTop = ComputeCenterPilePos(k);
+                            isBelowPileTop = cardPos.mY >= pilePosForTop.mY - 0x30000;
                         }
                         if (!isBelowPileTop) {
                             continue;
                         }
                         {
-                            UnkStruct_020391e8 pilePosForBottom = ComputeCenterPilePos(k);
-                            isAbovePileBottom = cardPos.mUnk_08 <= pilePosForBottom.mUnk_08 + 0x30000;
+                            PlaneVector pilePosForBottom = ComputeCenterPilePos(k);
+                            isAbovePileBottom = cardPos.mY <= pilePosForBottom.mY + 0x30000;
                         }
                         if (!isAbovePileBottom) {
                             continue;
                         }
                         if (IsRankAdjacent(mDraggedCards[i], mCenterPiles[k]) != 0) {
                             {
-                                UnkStruct_020391e8 pilePos = ComputeCenterPilePos(k);
+                                PlaneVector pilePos = ComputeCenterPilePos(k);
                                 mDraggedCards[i]->StartMoveToPosInFrames(&pilePos, 16);
                             }
                             {
-                                UnkStruct_020391e8 pileDrawPos = ComputeCenterPilePos(k);
+                                PlaneVector pileDrawPos = ComputeCenterPilePos(k);
                                 mDraggedCards[i]->StartDrawMoveToPosInFrames(&pileDrawPos, 16);
                             }
                             mDraggedCards[i]->mState = 6;
@@ -686,11 +684,11 @@ void UnkStruct_02100d04::AdvanceCardDragsAndFinishes() {
                             mHandCards[i][mDragSlotByPlayer[i]] = PopDeckCard(i);
                             if (mHandCards[i][mDragSlotByPlayer[i]] != 0) {
                                 {
-                                    UnkStruct_020391e8 slotPos = ComputeHandSlotPos(i, mDragSlotByPlayer[i]);
+                                    PlaneVector slotPos = ComputeHandSlotPos(i, mDragSlotByPlayer[i]);
                                     mHandCards[i][mDragSlotByPlayer[i]]->StartMoveToPosInFrames(&slotPos, 16);
                                 }
                                 {
-                                    UnkStruct_020391e8 slotDrawPos = ComputeHandSlotDrawPos(i, mDragSlotByPlayer[i]);
+                                    PlaneVector slotDrawPos = ComputeHandSlotDrawPos(i, mDragSlotByPlayer[i]);
                                     (mHandCards[i][mDragSlotByPlayer[i]])->StartDrawMoveToPosInFrames(&slotDrawPos, 16);
                                 }
                                 mHandCards[i][mDragSlotByPlayer[i]]->mState = 4;
@@ -821,38 +819,38 @@ void UnkStruct_02100d04::StartFinalRankMessage() {
 
 void UnkStruct_02100d04::NopHandler() {}
 
-UnkStruct_020391e8 ComputeDeckPos(s32 playerIndex) {
+PlaneVector ComputeDeckPos(s32 playerIndex) {
     if (playerIndex == data_020887f0) {
-        return UnkStruct_020391e8(0x80000, 0xa0000);
+        return PlaneVector(0x80000, 0xa0000);
     }
     if (playerIndex < data_020887f0) {
-        return UnkStruct_020391e8(0xe0000, ((data_02088804 - 1) * -64 + 32 + (playerIndex << 6)) << 12);
+        return PlaneVector(0xe0000, ((data_02088804 - 1) * -64 + 32 + (playerIndex << 6)) << 12);
     }
-    return UnkStruct_020391e8(0xe0000, (data_02088804 * -64 + 32 + (playerIndex << 6)) << 12);
+    return PlaneVector(0xe0000, (data_02088804 * -64 + 32 + (playerIndex << 6)) << 12);
 }
 
-UnkStruct_020391e8 ComputeHandSlotPos(s32 playerIndex, s32 slot) {
-    return UnkStruct_020391e8((slot * 48 + 56) << 12, 0x68000);
+PlaneVector ComputeHandSlotPos(s32 playerIndex, s32 slot) {
+    return PlaneVector((slot * 48 + 56) << 12, 0x68000);
 }
 
-UnkStruct_020391e8 ComputeHandSlotDrawPos(s32 playerIndex, s32 slot) {
+PlaneVector ComputeHandSlotDrawPos(s32 playerIndex, s32 slot) {
     if (playerIndex == data_020887f0) {
-        return UnkStruct_020391e8((slot * 48 + 56) << 12, 0x68000);
+        return PlaneVector((slot * 48 + 56) << 12, 0x68000);
     }
     if (playerIndex < data_020887f0) {
-        return UnkStruct_020391e8((176 - slot * 48) << 12, ((data_02088804 - 1) * -64 + 32 + (playerIndex << 6)) << 12);
+        return PlaneVector((176 - slot * 48) << 12, ((data_02088804 - 1) * -64 + 32 + (playerIndex << 6)) << 12);
     }
-    return UnkStruct_020391e8((176 - slot * 48) << 12, (data_02088804 * -64 + 32 + (playerIndex << 6)) << 12);
+    return PlaneVector((176 - slot * 48) << 12, (data_02088804 * -64 + 32 + (playerIndex << 6)) << 12);
 }
 
-UnkStruct_020391e8 ComputeCenterPilePos(s32 pileIndex) {
+PlaneVector ComputeCenterPilePos(s32 pileIndex) {
     if (data_02088804 <= 2) {
-        return UnkStruct_020391e8((pileIndex * 96 + 80) << 12, 0x28000);
+        return PlaneVector((pileIndex * 96 + 80) << 12, 0x28000);
     }
     if (data_02088804 == 3) {
-        return UnkStruct_020391e8((pileIndex * 80 + 48) << 12, 0x28000);
+        return PlaneVector((pileIndex * 80 + 48) << 12, 0x28000);
     }
-    return UnkStruct_020391e8(((pileIndex << 6) + 32) << 12, 0x28000);
+    return PlaneVector(((pileIndex << 6) + 32) << 12, 0x28000);
 }
 
 s32 UnkStruct_02100d04::CountDeckCards(s32 playerIndex) {

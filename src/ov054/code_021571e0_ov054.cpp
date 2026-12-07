@@ -21,7 +21,7 @@ extern "C" const u16 data_ov054_0216c0b4[2] = {0x42, 0x53};
 extern "C" const s32 data_ov054_0216c0b8[3] = {-65536, 0, 0x10000};
 extern "C" const s32 data_ov054_0216c0c4[5] = {-262144, -131072, 0, 0x20000, 0x40000};
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 inline UnkStruct_0216d620::~UnkStruct_0216d620() {}
 
@@ -60,7 +60,7 @@ BOOL UnkStruct_0216d620::IsInsideRect(SlotPlayer *a) {
     s32 v4 = v3 + v1[2];
     s32 v5 = v1[1];
     s32 v6 = v5 - v1[3];
-    UnkStruct_02039208 *v2 = &a->mPos;
+    Vector *v2 = &a->mPos;
     if (v3 <= v2->x && v2->x <= v4 && v5 >= v2->y && v2->y >= v6) {
         return 1;
     }
@@ -77,7 +77,7 @@ s32 UnkStruct_0216d620::GetEmptyChildIndex() {
 }
 
 void UnkStruct_0216d620::func_ov054_02157768(s8 a) {
-    UnkStruct_02039208 v2(0, 0, 0x80000);
+    Vector v2(0, 0, 0x80000);
     s32 b;
     u32 c;
     v2.y = 0x10000 - gViewTop[a];
@@ -171,7 +171,7 @@ BOOL UnkStruct_0216d620::func_ov054_021573f0() {
     } else if (v1 != -1) {
         if (mUnk_426[0] != 0) {
             s8 v2 = mUnk_41c[0]->mOwnerSlot;
-            UnkStruct_02039208 v3(0, 0, 0x80000);
+            Vector v3(0, 0, 0x80000);
             v3.y = 0x10000 - gViewTop[v2];
             s32 v4 = gViewLeft[v2] + (gViewWidth[v2] >> 1);
             if (CountByRegisteredId(this, mUnk_414[0]) < 6) {

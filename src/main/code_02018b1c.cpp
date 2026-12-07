@@ -177,7 +177,7 @@ BOOL UnkStruct_02019948::TryGetNodeMatrix(s32 a, MtxFx43 *b) {
     return TryGetNodeMatrixFromDict(&mUnk_58->mNodeInfo, a, b);
 }
 
-BOOL UnkStruct_02019948::TryGetNodePosition(s32 a, UnkStruct_02039208 *b) {
+BOOL UnkStruct_02019948::TryGetNodePosition(s32 a, Vector *b) {
     MtxFx43 m;
     if (TryGetNodeMatrixFromDict(&mUnk_58->mNodeInfo, a, &m) == 0) {
         return 0;

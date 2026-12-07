@@ -41,10 +41,10 @@ void UnkStruct_020bfee8::AdvanceAfterTimerToTargetAddAmount() {
     if (func_0204354c(&mTimer, 0, 1) == 0) {
         return;
     }
-    ApproachTargetValue(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
-    ApproachTargetValue(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
-    UnkStruct_020391e8 a = ComputePairDifference(&mTargetPos, &mPos.mUnk_04);
-    if (a.mUnk_04 == 0 && a.mUnk_08 == 0) {
+    ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX);
+    ApproachTargetValue(&mPos.mY, mTargetPos.mY, mSpeedPerCall.mY);
+    PlaneVector a = ComputePairDifference(&mTargetPos, &mPos.mX);
+    if (a.mX == 0 && a.mY == 0) {
         if (func_0204354c(&mTimer, 0, 1) != 0) {
             func_ov130_021232a8(0x10d);
             AddToTargetAmountIfLive(1);

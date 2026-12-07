@@ -6,7 +6,7 @@
 #include "autoload_2/code_0204c568.h"
 #include "main/code_020204d0.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk0204c9a4W data_ov038_02143490 = {{func_ov038_0214329c, 0x9a, 0xb3}, func_ov038_02143284};
 
@@ -37,9 +37,9 @@ void UnkStruct_021434a4::AdvanceCurrentFunc() {
 }
 
 s32 UnkStruct_021434a4::func_ov038_021430a4(ReactiveObject *a) {
-    UnkStruct_02039208 v;
+    Vector v;
     s8 v1 = a->mOwnerSlot;
-    UnkStruct_02039208 *r = &data_ov000_020caed8[v1];
+    Vector *r = &data_ov000_020caed8[v1];
     s32 v2 = r->x;
     u8 v3 = (v2 & 0x80000000) >> 31;
     s32 v4 = gViewWidth[v1];
@@ -53,12 +53,12 @@ s32 UnkStruct_021434a4::func_ov038_021430a4(ReactiveObject *a) {
     if (p == 0) {
         return 0;
     }
-    p->mEndBoundsSize.mUnk_04 = 0x30;
-    p->mEndBoundsSize.mUnk_08 = 0x30;
-    p->mBoundsOffset.mUnk_04 = 0;
-    p->mBoundsOffset.mUnk_08 = 0;
-    p->mViewBoundsSize.mUnk_04 = 0x30;
-    p->mViewBoundsSize.mUnk_08 = 0x30;
+    p->mEndBoundsSize.mX = 0x30;
+    p->mEndBoundsSize.mY = 0x30;
+    p->mBoundsOffset.mX = 0;
+    p->mBoundsOffset.mY = 0;
+    p->mViewBoundsSize.mX = 0x30;
+    p->mViewBoundsSize.mY = 0x30;
     return p->mId;
 }
 

@@ -11,7 +11,7 @@ static inline BOOL func_ov010_020db664_inline(s32 value, s32 expected) {
     return value == expected;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk02125a4c data_ov010_02125a4c = {func_ov010_020dc5e0, 0xc900a2, LoadFileAndResetNextZIndex};
 Unk02125a4c data_ov010_02125a58 = {CreateHorizontalQuadMover, 0xca00a3, LoadFileAndResetNextZIndex};
@@ -182,9 +182,9 @@ BOOL HorizontalQuadMover::AdvanceNormalState() {
     }
     AdvanceCurrentFunc(0);
     ((UnkStruct_02132378 *) this)->AdvanceScale();
-    mLine.mUnk_58.mUnk_04 = mHalfLength + mOffsetX;
-    mLine.mUnk_58.mUnk_08 = 0;
-    mCenterOffset = UnkStruct_02039208(mHalfLength + mOffsetX, 0, 0);
+    mLine.mUnk_58.mX = mHalfLength + mOffsetX;
+    mLine.mUnk_58.mY = 0;
+    mCenterOffset = Vector(mHalfLength + mOffsetX, 0, 0);
     mLine.RefreshPointsFromOwner();
     return 1;
 }
@@ -193,7 +193,7 @@ s32 HorizontalQuadMover::DrawObject() {
     if (func_ov010_020db664_inline(mScaleState, 0)) {
         return 1;
     }
-    UnkStruct_02039208 drawPos(mPos);
+    Vector drawPos(mPos);
     drawPos.x = drawPos.x + mHalfLength;
     drawPos.x = drawPos.x + mOffsetX;
     drawPos.x = drawPos.x & -0x1000;
@@ -216,7 +216,7 @@ BOOL HorizontalQuadMover::IsOutsideView() {
     if (mBehaviorState == 5) {
         return 0;
     }
-    UnkStruct_02039208 overlapPos(mPos);
+    Vector overlapPos(mPos);
     overlapPos.x = overlapPos.x + mOffsetX;
     if (func_0200ae9c(&overlapPos, &mOverlapBox, (s8) gCurrentSlot) != 0) {
         return 1;

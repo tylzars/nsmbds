@@ -10,7 +10,7 @@
 
 Unk0204c9a4W data_ov054_0216d4dc = {{func_ov054_021571b4, 0x5c, 0x77}, 0};
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk0216d4f0Fn data_ov054_02171770 = &UnkStruct_0216d4f0::func_ov054_02156f44;
 
@@ -50,7 +50,7 @@ BOOL UnkStruct_0216d4f0::func_ov054_02156f44() {
                 mUnk_408 = 1;
             }
             if (mUnk_408 != 0) {
-                UnkStruct_02039208 v2(mPos.x, mPos.y, 0);
+                Vector v2(mPos.x, mPos.y, 0);
                 CreateWithStartValues(0x42, 0xb, &v2, 0, 0, 0);
                 if (mUnk_3fc != 0) {
                     mUnk_3fc = mUnk_3fc - 1;
@@ -67,7 +67,7 @@ BOOL UnkStruct_0216d4f0::func_ov054_02156f44() {
                 }
             }
             if (mUnk_408 != 0) {
-                UnkStruct_02039208 v3(mPos.x, mPos.y, 0);
+                Vector v3(mPos.x, mPos.y, 0);
                 CreateWithStartValues(0x42, (mUnk_404 << 4) | 4, &v3, 0, 0, 0);
                 if (mUnk_3fc != 0) {
                     mUnk_3fc = mUnk_3fc - 1;

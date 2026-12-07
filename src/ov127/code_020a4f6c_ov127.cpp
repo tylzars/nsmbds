@@ -8,7 +8,7 @@
 
 MicState gMicState;
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 void InitMicSampleAnalysisFromState() {
     (GetMicStateIfSetup())->InitMicSampleAnalysis();

@@ -20,8 +20,8 @@ void TileContact::func_01ffe0a8(u32 b, u32 c) {
 }
 
 void RecordAllPairContacts(void) {
-    UnkStruct_020a4820 *a;
-    UnkStruct_020a4820 *b;
+    Collider *a;
+    Collider *b;
     u8 h;
     u16 c;
     u16 d;
@@ -37,19 +37,19 @@ void RecordAllPairContacts(void) {
         return;
     }
     do {
-        i = a->mUnk_14.mUnk_10;
+        i = a->mUnk_14.mCategory;
         h = a->mUnk_14.mUnk_11;
         b = a->mNext;
         c = 1 << i;
         d = 1 << h;
-        f = a->mUnk_14.mUnk_12;
+        f = a->mUnk_14.mCategoryMask;
         e = a->mUnk_14.mUnk_14;
         if (b != 0) {
             do {
                 if ((u8) (a->mUnk_a6 & 3) == 0 && (u8) (b->mUnk_a6 & 3) == 0) {
-                    j = b->mUnk_14.mUnk_10;
+                    j = b->mUnk_14.mCategory;
                     g = 1 << j;
-                    l = b->mUnk_14.mUnk_12;
+                    l = b->mUnk_14.mCategoryMask;
                     if ((f & g) != 0 && (l & c) != 0) {
                         k = a->mUnk_a4;
                         if (k == 0xff || b->mUnk_a4 == 0xff || k == b->mUnk_a4) {
@@ -90,9 +90,9 @@ void RecordAllPairContacts(void) {
     } while (a != 0);
 }
 
-BOOL TrySetPairOverlap(UnkStruct_020a4820 *first, UnkStruct_020a4820 *second) {
-    Unk020a47a0 *firstBox;
-    Unk020a47a0 *secondBox;
+BOOL TrySetPairOverlap(Collider *first, Collider *second) {
+    ColliderParams *firstBox;
+    ColliderParams *secondBox;
     UnkStruct_020a0edc *secondOwner;
     UnkStruct_020a0edc *firstOwner;
     s32 firstColumn;
@@ -144,14 +144,14 @@ BOOL TrySetPairOverlap(UnkStruct_020a4820 *first, UnkStruct_020a4820 *second) {
                 if (negatedRow != 0) {
                     halfOverlapRow = -halfOverlapRow;
                 }
-                first->mUnk_3c[secondBox->mUnk_10] = halfOverlapColumn;
-                second->mUnk_3c[firstBox->mUnk_10] = -halfOverlapColumn;
-                first->mUnk_64[secondBox->mUnk_10] = halfOverlapRow;
-                second->mUnk_64[firstBox->mUnk_10] = -halfOverlapRow;
-                first->mUnk_30.mUnk_04 = firstColumn;
-                first->mUnk_30.mUnk_08 = firstRow;
-                second->mUnk_30.mUnk_04 = secondColumn;
-                second->mUnk_30.mUnk_08 = secondRow;
+                first->mUnk_3c[secondBox->mCategory] = halfOverlapColumn;
+                second->mUnk_3c[firstBox->mCategory] = -halfOverlapColumn;
+                first->mUnk_64[secondBox->mCategory] = halfOverlapRow;
+                second->mUnk_64[firstBox->mCategory] = -halfOverlapRow;
+                first->mUnk_30.mX = firstColumn;
+                first->mUnk_30.mY = firstRow;
+                second->mUnk_30.mX = secondColumn;
+                second->mUnk_30.mY = secondRow;
             }
             return 1;
         }
@@ -159,7 +159,7 @@ BOOL TrySetPairOverlap(UnkStruct_020a4820 *first, UnkStruct_020a4820 *second) {
     return 0;
 }
 
-BOOL TrySetPairOverlapWrapped(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
+BOOL TrySetPairOverlapWrapped(Collider *a, Collider *b) {
     s32 c;
     s32 d;
     u32 e;
@@ -183,9 +183,9 @@ BOOL TrySetPairOverlapWrapped(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     return a->TrySetPairOverlapAtX(b, c, d);
 }
 
-BOOL UnkStruct_020a4820::TrySetPairOverlapAtX(UnkStruct_020a4820 *otherCollider, s32 thisColumn, s32 otherColumn) {
-    Unk020a47a0 *box;
-    Unk020a47a0 *otherBox;
+BOOL Collider::TrySetPairOverlapAtX(Collider *otherCollider, s32 thisColumn, s32 otherColumn) {
+    ColliderParams *box;
+    ColliderParams *otherBox;
     s32 thisRow;
     s32 otherRow;
     s32 diffColumn;
@@ -226,14 +226,14 @@ BOOL UnkStruct_020a4820::TrySetPairOverlapAtX(UnkStruct_020a4820 *otherCollider,
                 if (negatedRow != 0) {
                     halfOverlapRow = -halfOverlapRow;
                 }
-                mUnk_3c[otherBox->mUnk_10] = halfOverlapColumn;
-                otherCollider->mUnk_3c[box->mUnk_10] = -halfOverlapColumn;
-                mUnk_64[otherBox->mUnk_10] = halfOverlapRow;
-                otherCollider->mUnk_64[box->mUnk_10] = -halfOverlapRow;
-                mUnk_30.mUnk_04 = thisColumn;
-                mUnk_30.mUnk_08 = thisRow;
-                otherCollider->mUnk_30.mUnk_04 = otherColumn;
-                otherCollider->mUnk_30.mUnk_08 = otherRow;
+                mUnk_3c[otherBox->mCategory] = halfOverlapColumn;
+                otherCollider->mUnk_3c[box->mCategory] = -halfOverlapColumn;
+                mUnk_64[otherBox->mCategory] = halfOverlapRow;
+                otherCollider->mUnk_64[box->mCategory] = -halfOverlapRow;
+                mUnk_30.mX = thisColumn;
+                mUnk_30.mY = thisRow;
+                otherCollider->mUnk_30.mX = otherColumn;
+                otherCollider->mUnk_30.mY = otherRow;
             }
             return 1;
         }

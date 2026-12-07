@@ -36,7 +36,7 @@ void UnkStruct_0201d9b8::InitOwner(UnkStruct_020a0edc *a, u8 b) {
     mPositionOnly = 0;
 }
 
-void UnkStruct_0201d9b8::SetupPosition(UnkStruct_02039208 *a, u8 b) {
+void UnkStruct_0201d9b8::SetupPosition(Vector *a, u8 b) {
     mOwner = data_ov000_020ca8b8;
     mPosition = a;
     mUnk_30 = b;
@@ -217,7 +217,7 @@ s32 UnkStruct_0201d9b8::func_0201d49c(Unk0201cd7c *a, s32 b, s32 c, s32 d) {
 }
 
 s32 UnkStruct_0201d9b8::func_0201d174(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e) {
-    UnkStruct_02039208 *m;
+    Vector *m;
     u16 h;
     s32 g;
     s32 x1;
@@ -240,7 +240,7 @@ s32 UnkStruct_0201d9b8::func_0201d174(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e
             return 0;
         }
     }
-    UnkStruct_02039208 v = *m;
+    Vector v = *m;
     v.x &= data_02085aa4;
     x1 = d + a->mUnk_24;
     x0 = d + a->mUnk_18;
@@ -268,9 +268,9 @@ s32 UnkStruct_0201d9b8::func_0201d174(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e
     if ((mUnk_30 == a->mUnk_53 || mUnk_30 == 0xff || a->mUnk_53 == 0xff) && mOwner != a->mUnk_04 && v.x >= x1 &&
         v.x < x0) {
         w = v.x - x1;
-        l.mUnk_04 = w;
+        l.mX = w;
         k = FX_Div((s32) ((s64) w * a->mUnk_34 + 0x800 >> 12), a->mUnk_30);
-        l.mUnk_08 = k;
+        l.mY = k;
         f = k + y1;
         y1 = f;
         p = 0;
@@ -319,7 +319,7 @@ s32 UnkStruct_0201d9b8::func_0201d174(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e
 }
 
 s32 UnkStruct_0201d9b8::func_0201cd7c(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e) {
-    UnkStruct_02039208 *m;
+    Vector *m;
     u16 h;
     s16 q;
     s32 p;
@@ -340,7 +340,7 @@ s32 UnkStruct_0201d9b8::func_0201cd7c(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e
             return 0;
         }
     }
-    UnkStruct_02039208 v = *m;
+    Vector v = *m;
     v.x &= data_02085aa4;
     x1 = d + a->mUnk_24;
     x0 = d + a->mUnk_18;
@@ -367,22 +367,22 @@ s32 UnkStruct_0201d9b8::func_0201cd7c(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e
         }
     }
     n = -q;
-    UnkStruct_020391e8 l0 = func_0200b2ac(x0 - x1, a->mUnk_1c - y1, n);
-    UnkStruct_020391e8 l1 = func_0200b2ac(v.x - x1, v.y - y1, n);
-    if ((mUnk_30 == a->mUnk_53 || mUnk_30 == 0xff || a->mUnk_53 == 0xff) && mOwner != a->mUnk_04 && l1.mUnk_04 >= 0 &&
-        l1.mUnk_04 < l0.mUnk_04) {
+    PlaneVector l0 = func_0200b2ac(x0 - x1, a->mUnk_1c - y1, n);
+    PlaneVector l1 = func_0200b2ac(v.x - x1, v.y - y1, n);
+    if ((mUnk_30 == a->mUnk_53 || mUnk_30 == 0xff || a->mUnk_53 == 0xff) && mOwner != a->mUnk_04 && l1.mX >= 0 &&
+        l1.mX < l0.mX) {
         p = 0;
         if (data_0208ae8c == a) {
             h &= ~2;
         }
         if (h & 1) {
-            if (l1.mUnk_08 <= 0x1000) {
-                if (b == 0 || l1.mUnk_08 < 0) {
+            if (l1.mY <= 0x1000) {
+                if (b == 0 || l1.mY < 0) {
                     p = 1;
                 }
             }
         } else if (h & 2 && mPositionOnly == 0) {
-            if (l1.mUnk_08 <= 0) {
+            if (l1.mY <= 0) {
                 if (mOwner->mPrevPos.y >= a->mUnk_40) {
                     p = 1;
                 }
@@ -396,14 +396,14 @@ s32 UnkStruct_0201d9b8::func_0201cd7c(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e
                 }
             }
             if (c & 1) {
-                UnkStruct_020391e8 l2 = func_0200b2ac(mOwner->mPrevPos.x - x1, mOwner->mPrevPos.y - y1, n);
-                if (l2.mUnk_08 > -0x1000) {
+                PlaneVector l2 = func_0200b2ac(mOwner->mPrevPos.x - x1, mOwner->mPrevPos.y - y1, n);
+                if (l2.mY > -0x1000) {
                     c &= ~1;
                 }
             }
             if (!(c & 1)) {
-                if (l1.mUnk_08 <= 0x1000 && l1.mUnk_08 >= -g) {
-                    if (b == 0 || l1.mUnk_08 < 0) {
+                if (l1.mY <= 0x1000 && l1.mY >= -g) {
+                    if (b == 0 || l1.mY < 0) {
                         p = 1;
                     }
                 }
@@ -411,7 +411,7 @@ s32 UnkStruct_0201d9b8::func_0201cd7c(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e
         }
         if (p != 0) {
             mAngle = a->mUnk_4c;
-            mUnk_28 = l1.mUnk_04;
+            mUnk_28 = l1.mX;
             if (e != 0) {
                 mUnk_28 -= 0x8000;
             }
@@ -447,39 +447,39 @@ Unk0208aebc data_0208aebc = {
      (Unk0201c1e4Fn) &UnkStruct_0201d9b8::func_0201c254},
 };
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 BOOL UnkStruct_0201d9b8::func_0201cad8(Unk0201c1e4B *a, s32 b, u32 c) {
     if (c & 2) {
         return 0;
     }
-    UnkStruct_02039208 *s = mPosition;
+    Vector *s = mPosition;
     UnkStruct_020030d8 v1;
     UnkStruct_020030d8 v2;
-    UnkStruct_02039208 v = *s;
+    Vector v = *s;
     s32 z;
 
     v.x &= data_02085aa4;
     if (mUnk_30 == a->mUnk_53 || mUnk_30 == 0xff || a->mUnk_53 == 0xff) {
         if ((c & 1) == 0 && mOwner != a->mUnk_04 && v.x > a->mUnk_24 && v.x < a->mUnk_18) {
             if (v.x < a->mUnk_74) {
-                v1.mUnk_04 = v.x - a->mUnk_24;
-                v2.mUnk_04 = a->mUnk_74 - a->mUnk_24;
-                v2.mUnk_08 = a->mUnk_78 - a->mUnk_28;
-                v1.mUnk_08 = FX_Div((s32) (((s64) v1.mUnk_04 * v2.mUnk_08 + 0x800) >> 12), v2.mUnk_04);
-                z = v1.mUnk_08 + a->mUnk_28;
+                v1.mX = v.x - a->mUnk_24;
+                v2.mX = a->mUnk_74 - a->mUnk_24;
+                v2.mY = a->mUnk_78 - a->mUnk_28;
+                v1.mY = FX_Div((s32) (((s64) v1.mX * v2.mY + 0x800) >> 12), v2.mX);
+                z = v1.mY + a->mUnk_28;
             } else if (v.x < a->mUnk_80) {
-                v1.mUnk_04 = v.x - a->mUnk_74;
-                v2.mUnk_04 = a->mUnk_80 - a->mUnk_74;
-                v2.mUnk_08 = a->mUnk_84 - a->mUnk_78;
-                v1.mUnk_08 = FX_Div((s32) (((s64) v1.mUnk_04 * v2.mUnk_08 + 0x800) >> 12), v2.mUnk_04);
-                z = v1.mUnk_08 + a->mUnk_78;
+                v1.mX = v.x - a->mUnk_74;
+                v2.mX = a->mUnk_80 - a->mUnk_74;
+                v2.mY = a->mUnk_84 - a->mUnk_78;
+                v1.mY = FX_Div((s32) (((s64) v1.mX * v2.mY + 0x800) >> 12), v2.mX);
+                z = v1.mY + a->mUnk_78;
             } else {
-                v1.mUnk_04 = v.x - a->mUnk_80;
-                v2.mUnk_04 = a->mUnk_18 - a->mUnk_80;
-                v2.mUnk_08 = a->mUnk_1c - a->mUnk_84;
-                v1.mUnk_08 = FX_Div((s32) (((s64) v1.mUnk_04 * v2.mUnk_08 + 0x800) >> 12), v2.mUnk_04);
-                z = v1.mUnk_08 + a->mUnk_84;
+                v1.mX = v.x - a->mUnk_80;
+                v2.mX = a->mUnk_18 - a->mUnk_80;
+                v2.mY = a->mUnk_1c - a->mUnk_84;
+                v1.mY = FX_Div((s32) (((s64) v1.mX * v2.mY + 0x800) >> 12), v2.mX);
+                z = v1.mY + a->mUnk_84;
             }
             if (v.y <= z + 0x1000 && v.y >= z - 0x8000 && (b == 0 || v.y < z)) {
                 s->y = z;
@@ -504,7 +504,7 @@ static inline BOOL func_0201c39c_inline(u8 a) {
 }
 
 BOOL UnkStruct_0201d9b8::func_0201c73c(Unk0201c1e4B *a) {
-    UnkStruct_02039208 *s = mPosition;
+    Vector *s = mPosition;
     u16 f = a->mUnk_4e;
     s32 d;
     s32 r;
@@ -519,47 +519,47 @@ BOOL UnkStruct_0201d9b8::func_0201c73c(Unk0201c1e4B *a) {
             return 0;
         }
     }
-    UnkStruct_02039208 v = *s;
+    Vector v = *s;
     v.x &= data_02085aa4;
     if (mUnk_30 == a->mUnk_53 || mUnk_30 == 0xff || a->mUnk_53 == 0xff) {
         if (mOwner != a->mUnk_04) {
             UnkStruct_020030d8 w;
-            w.mUnk_04 = s->x;
-            w.mUnk_08 = s->y;
+            w.mX = s->x;
+            w.mY = s->y;
             Unk0201c1e4A *k = &a->mUnk_68;
-            w.mUnk_04 -= k->mUnk_00;
-            w.mUnk_08 -= k->mUnk_04;
+            w.mX -= k->mUnk_00;
+            w.mY -= k->mUnk_04;
             d = w.ComputeLength();
             r = a->mUnk_7c;
             if (f & 1) {
-                if (d <= r && w.mUnk_08 >= 0) {
+                if (d <= r && w.mY >= 0) {
                     s64 m = (s64) r * r;
-                    m -= (s64) w.mUnk_04 * w.mUnk_04;
+                    m -= (s64) w.mX * w.mX;
                     t = ComputeSquareRoot(m);
                     if (s->y <= t + a->mUnk_68.mUnk_04 && data_0208ae98 < t + a->mUnk_68.mUnk_04) {
-                        mUnk_1c.mUnk_04 = w.mUnk_04;
-                        mUnk_1c.mUnk_08 = t;
+                        mUnk_1c.mX = w.mX;
+                        mUnk_1c.mY = t;
                         s->y = t + a->mUnk_68.mUnk_04;
                         data_0208ae98 = s->y;
-                        func_0201d6f4((s16) (func_02043b6c(t, w.mUnk_04) - 0x4000), f);
+                        func_0201d6f4((s16) (func_02043b6c(t, w.mX) - 0x4000), f);
                         return 1;
                     }
                 }
             } else if (d <= r + 0x1000 && d > r - 0x8000) {
-                v1 = func_02043b6c(w.mUnk_08, w.mUnk_04);
+                v1 = func_02043b6c(w.mY, w.mX);
                 if (v1 >= 0 && (u16) (v1 - (a->mUnk_4c - a->mUnk_80)) < a->mUnk_84) {
                     if (data_0208ae8c == a) {
                         s64 m = (s64) r * r;
-                        m -= (s64) w.mUnk_04 * w.mUnk_04;
+                        m -= (s64) w.mX * w.mX;
                         t = ComputeSquareRoot(m);
                         if (data_0208ae98 >= t + a->mUnk_68.mUnk_04) {
                             return 0;
                         }
-                        mUnk_1c.mUnk_04 = w.mUnk_04;
-                        mUnk_1c.mUnk_08 = t;
+                        mUnk_1c.mX = w.mX;
+                        mUnk_1c.mY = t;
                         s->y = t + a->mUnk_68.mUnk_04;
                         data_0208ae98 = s->y;
-                        func_0201d6f4((s16) (func_02043b6c(t, w.mUnk_04) - 0x4000), f);
+                        func_0201d6f4((s16) (func_02043b6c(t, w.mX) - 0x4000), f);
                     } else {
                         i = ((u16) v1 >> 4) << 1;
                         p = (s32) (((s64) r * data_02080304[i + 1] + 0x800) >> 12);
@@ -567,8 +567,8 @@ BOOL UnkStruct_0201d9b8::func_0201c73c(Unk0201c1e4B *a) {
                         if (data_0208ae98 >= q + a->mUnk_68.mUnk_04) {
                             return 0;
                         }
-                        mUnk_1c.mUnk_04 = p;
-                        mUnk_1c.mUnk_08 = q;
+                        mUnk_1c.mX = p;
+                        mUnk_1c.mY = q;
                         s->x = p + a->mUnk_68.mUnk_00;
                         s->y = q + a->mUnk_68.mUnk_04;
                         data_0208ae98 = s->y;
@@ -583,7 +583,7 @@ BOOL UnkStruct_0201d9b8::func_0201c73c(Unk0201c1e4B *a) {
 }
 
 BOOL UnkStruct_0201d9b8::func_0201c39c(Unk0201c1e4B *a) {
-    UnkStruct_02039208 *s = mPosition;
+    Vector *s = mPosition;
     u16 f = a->mUnk_4e;
     s32 d;
     s32 r;
@@ -598,33 +598,33 @@ BOOL UnkStruct_0201d9b8::func_0201c39c(Unk0201c1e4B *a) {
             return 0;
         }
     }
-    UnkStruct_02039208 v = *s;
+    Vector v = *s;
     v.x &= data_02085aa4;
     if (mUnk_30 == a->mUnk_53 || mUnk_30 == 0xff || a->mUnk_53 == 0xff) {
         if (mOwner != a->mUnk_04) {
             UnkStruct_020030d8 w;
-            w.mUnk_04 = s->x;
-            w.mUnk_08 = s->y;
+            w.mX = s->x;
+            w.mY = s->y;
             Unk0201c1e4A *k = &a->mUnk_68;
-            w.mUnk_04 -= k->mUnk_00;
-            w.mUnk_08 -= k->mUnk_04;
+            w.mX -= k->mUnk_00;
+            w.mY -= k->mUnk_04;
             d = w.ComputeLength();
             r = a->mUnk_7c;
             if (f & 1) {
                 if (d >= r) {
                     s64 m = (s64) r * r;
-                    m -= (s64) w.mUnk_04 * w.mUnk_04;
+                    m -= (s64) w.mX * w.mX;
                     t = -ComputeSquareRoot(m);
                     if (s->y <= t + a->mUnk_68.mUnk_04 && data_0208ae98 < t + a->mUnk_68.mUnk_04) {
-                        mUnk_1c.mUnk_04 = w.mUnk_04;
-                        mUnk_1c.mUnk_08 = t;
+                        mUnk_1c.mX = w.mX;
+                        mUnk_1c.mY = t;
                         s->y = t + a->mUnk_68.mUnk_04;
                         data_0208ae98 = s->y;
-                        func_0201d6f4((s16) (func_02043b6c(t, w.mUnk_04) + 0x4000), f);
+                        func_0201d6f4((s16) (func_02043b6c(t, w.mX) + 0x4000), f);
                     }
                 }
             } else if (d >= r - 0x1000 && d < r + 0x8000) {
-                v1 = func_02043b6c(w.mUnk_08, w.mUnk_04);
+                v1 = func_02043b6c(w.mY, w.mX);
                 if (v1 < 0 && (u16) (v1 - (a->mUnk_4c - a->mUnk_80)) < a->mUnk_84) {
                     if (data_0208ae8c != a || v1 > -0x1000 || v1 < -0x7000) {
                         i = ((u16) v1 >> 4) << 1;
@@ -633,24 +633,24 @@ BOOL UnkStruct_0201d9b8::func_0201c39c(Unk0201c1e4B *a) {
                         if (data_0208ae98 >= q + a->mUnk_68.mUnk_04) {
                             return 0;
                         }
-                        mUnk_1c.mUnk_04 = p;
-                        mUnk_1c.mUnk_08 = q;
+                        mUnk_1c.mX = p;
+                        mUnk_1c.mY = q;
                         s->x = p + a->mUnk_68.mUnk_00;
                         s->y = q + a->mUnk_68.mUnk_04;
                         data_0208ae98 = s->y;
                         func_0201d6f4((s16) (v1 + 0x4000), f);
                     } else {
                         s64 m = (s64) r * r;
-                        m -= (s64) w.mUnk_04 * w.mUnk_04;
+                        m -= (s64) w.mX * w.mX;
                         t = -ComputeSquareRoot(m);
                         if (data_0208ae98 >= t + a->mUnk_68.mUnk_04) {
                             return 0;
                         }
-                        mUnk_1c.mUnk_04 = w.mUnk_04;
-                        mUnk_1c.mUnk_08 = t;
+                        mUnk_1c.mX = w.mX;
+                        mUnk_1c.mY = t;
                         s->y = t + a->mUnk_68.mUnk_04;
                         data_0208ae98 = s->y;
-                        func_0201d6f4((s16) (func_02043b6c(t, w.mUnk_04) + 0x4000), f);
+                        func_0201d6f4((s16) (func_02043b6c(t, w.mX) + 0x4000), f);
                     }
                     return 1;
                 }
@@ -661,8 +661,8 @@ BOOL UnkStruct_0201d9b8::func_0201c39c(Unk0201c1e4B *a) {
 }
 
 BOOL UnkStruct_0201d9b8::func_0201c254(Unk0201c1e4B *a, s32 b, s32 c, s32 d) {
-    UnkStruct_02039208 v;
-    UnkStruct_02039208 *s;
+    Vector v;
+    Vector *s;
     s32 y;
     s32 e;
     s32 f;
@@ -674,7 +674,7 @@ BOOL UnkStruct_0201d9b8::func_0201c254(Unk0201c1e4B *a, s32 b, s32 c, s32 d) {
         return 0;
     }
     s = mPosition;
-    UnkStruct_02039208 o(*s);
+    Vector o(*s);
     o.x &= data_02085aa4;
     e = d + a->mUnk_24;
     f = d + a->mUnk_18;
@@ -781,7 +781,7 @@ void UnkStruct_0201c0f4::CarryRidersAlongLine() {
     n = mUnk_10;
     s = data_02080304[i];
     c = data_02080304[i + 1];
-    UnkStruct_02039208 d(mUnk_20.mUnk_04 - mUnk_38.mUnk_04, mUnk_20.mUnk_08 - mUnk_38.mUnk_08, 0);
+    Vector d(mUnk_20.mX - mUnk_38.mX, mUnk_20.mY - mUnk_38.mY, 0);
     if (n == 0) {
         return;
     }
@@ -802,11 +802,11 @@ void UnkStruct_0201c0f4::CarryRidersAlongLine() {
                 x = (s32) (((s64) n->mUnk_28 * c + 0x800) >> 12);
                 y = (s32) (((s64) n->mUnk_28 * s + 0x800) >> 12);
                 if (!(u8) (n->mUnk_32 & 8)) {
-                    s32 t = mUnk_20.mUnk_04 + x;
+                    s32 t = mUnk_20.mX + x;
                     o->mUnk_04 = (o->mUnk_04 & ~data_02085aa4) + (t & data_02085aa4);
                 }
                 if (!(mUnk_4e & 0x40)) {
-                    o->mUnk_08 = mUnk_20.mUnk_08 + y;
+                    o->mUnk_08 = mUnk_20.mY + y;
                 }
             }
         }
@@ -821,17 +821,17 @@ UnkStruct_020030e8::UnkStruct_020030e8() {
 }
 
 void UnkStruct_020030e8::SetupFromArgs(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e, s32 f, s16 g, u8 h,
-                                       const UnkStruct_02039208 *i) {
+                                       const Vector *i) {
     mUnk_04 = a;
     if (i == 0) {
-        mUnk_58.mUnk_04 = b;
-        mUnk_58.mUnk_08 = c;
+        mUnk_58.mX = b;
+        mUnk_58.mY = c;
         mUnk_64 = d;
         mUnk_68 = e;
         mUnk_6c = f;
     } else {
-        mUnk_58.mUnk_04 = (s32) (((s64) b * i->x + 0x800) >> 12);
-        mUnk_58.mUnk_08 = (s32) (((s64) c * i->y + 0x800) >> 12);
+        mUnk_58.mX = (s32) (((s64) b * i->x + 0x800) >> 12);
+        mUnk_58.mY = (s32) (((s64) c * i->y + 0x800) >> 12);
         mUnk_64 = (s32) (((s64) d * i->y + 0x800) >> 12);
         mUnk_68 = (s32) (((s64) e * i->x + 0x800) >> 12);
         mUnk_6c = (s32) (((s64) f * i->x + 0x800) >> 12);
@@ -842,17 +842,17 @@ void UnkStruct_020030e8::SetupFromArgs(UnkStruct_020a0edc *a, s32 b, s32 c, s32 
     RefreshPointsFromOwner();
 }
 
-void UnkStruct_020030e8::SetupFromRecord(UnkStruct_020a0edc *a, Unk0201bc50A *b, const UnkStruct_02039208 *c) {
+void UnkStruct_020030e8::SetupFromRecord(UnkStruct_020a0edc *a, Unk0201bc50A *b, const Vector *c) {
     mUnk_04 = a;
     if (c == 0) {
-        mUnk_58.mUnk_04 = b->mUnk_00;
-        mUnk_58.mUnk_08 = b->mUnk_04;
+        mUnk_58.mX = b->mUnk_00;
+        mUnk_58.mY = b->mUnk_04;
         mUnk_64 = b->mUnk_08;
         mUnk_68 = b->mUnk_0c;
         mUnk_6c = b->mUnk_10;
     } else {
-        mUnk_58.mUnk_04 = (s32) (((s64) b->mUnk_00 * c->x + 0x800) >> 12);
-        mUnk_58.mUnk_08 = (s32) (((s64) b->mUnk_04 * c->y + 0x800) >> 12);
+        mUnk_58.mX = (s32) (((s64) b->mUnk_00 * c->x + 0x800) >> 12);
+        mUnk_58.mY = (s32) (((s64) b->mUnk_04 * c->y + 0x800) >> 12);
         mUnk_64 = (s32) (((s64) b->mUnk_08 * c->y + 0x800) >> 12);
         mUnk_68 = (s32) (((s64) b->mUnk_0c * c->x + 0x800) >> 12);
         mUnk_6c = (s32) (((s64) b->mUnk_10 * c->x + 0x800) >> 12);
@@ -888,29 +888,29 @@ void UnkStruct_020030e8::RefreshPointsFromOwner() {
     s32 s;
     s32 c;
     s32 m;
-    UnkStruct_02039208 *p;
+    Vector *p;
 
     i = ((u16) mAngle >> 4) * 2;
     p = &mUnk_04->mPos;
-    mUnk_38.mUnk_04 = mUnk_20.mUnk_04;
-    mUnk_38.mUnk_08 = mUnk_20.mUnk_08;
+    mUnk_38.mX = mUnk_20.mX;
+    mUnk_38.mY = mUnk_20.mY;
     s = data_02080304[i];
     c = data_02080304[i + 1];
     m = p->x & data_02085aa4;
-    mUnk_14.mUnk_04 =
-        m + (mUnk_58.mUnk_04 + ((s32) (((s64) mUnk_68 * c + 0x800) >> 12) - (s32) (((s64) mUnk_64 * s + 0x800) >> 12)));
-    mUnk_14.mUnk_08 = p->y + (mUnk_58.mUnk_08 +
-                              ((s32) (((s64) mUnk_68 * s + 0x800) >> 12) + (s32) (((s64) mUnk_64 * c + 0x800) >> 12)));
-    mUnk_20.mUnk_04 =
-        m + (mUnk_58.mUnk_04 + ((s32) (((s64) mUnk_6c * c + 0x800) >> 12) - (s32) (((s64) mUnk_64 * s + 0x800) >> 12)));
-    mUnk_20.mUnk_08 = p->y + (mUnk_58.mUnk_08 +
-                              ((s32) (((s64) mUnk_6c * s + 0x800) >> 12) + (s32) (((s64) mUnk_64 * c + 0x800) >> 12)));
-    mUnk_2c.mUnk_04 = mUnk_14.mUnk_04 - mUnk_20.mUnk_04;
-    mUnk_2c.mUnk_08 = mUnk_14.mUnk_08 - mUnk_20.mUnk_08;
+    mUnk_14.mX =
+        m + (mUnk_58.mX + ((s32) (((s64) mUnk_68 * c + 0x800) >> 12) - (s32) (((s64) mUnk_64 * s + 0x800) >> 12)));
+    mUnk_14.mY =
+        p->y + (mUnk_58.mY + ((s32) (((s64) mUnk_68 * s + 0x800) >> 12) + (s32) (((s64) mUnk_64 * c + 0x800) >> 12)));
+    mUnk_20.mX =
+        m + (mUnk_58.mX + ((s32) (((s64) mUnk_6c * c + 0x800) >> 12) - (s32) (((s64) mUnk_64 * s + 0x800) >> 12)));
+    mUnk_20.mY =
+        p->y + (mUnk_58.mY + ((s32) (((s64) mUnk_6c * s + 0x800) >> 12) + (s32) (((s64) mUnk_64 * c + 0x800) >> 12)));
+    mUnk_2c.mX = mUnk_14.mX - mUnk_20.mX;
+    mUnk_2c.mY = mUnk_14.mY - mUnk_20.mY;
     CarryRidersAlongLine();
     mUnk_10 = 0;
     mUnk_54 = 0;
-    mUnk_48 = mUnk_20.mUnk_08 - mUnk_38.mUnk_08;
+    mUnk_48 = mUnk_20.mY - mUnk_38.mY;
 }
 
 UnkStruct_020030a4::UnkStruct_020030a4() {
@@ -931,8 +931,8 @@ void UnkStruct_020030a4::func_0201b918(UnkStruct_020a0edc *a, s32 b, s32 c, s32 
     mUnk_44 = mUnk_2c.ComputeLength();
 }
 
-void UnkStruct_020030a4::func_0201b8c0(UnkStruct_020391e8 a, UnkStruct_020391e8 b) {
-    if (a.mUnk_04 < b.mUnk_04) {
+void UnkStruct_020030a4::func_0201b8c0(PlaneVector a, PlaneVector b) {
+    if (a.mX < b.mX) {
         mUnk_58 = a;
         mUnk_64 = b;
     } else {
@@ -943,37 +943,37 @@ void UnkStruct_020030a4::func_0201b8c0(UnkStruct_020391e8 a, UnkStruct_020391e8 
 
 void UnkStruct_020030a4::func_0201b88c(s32 a, s32 b, s32 c, s32 d) {
     if (a < c) {
-        mUnk_58.mUnk_04 = a;
-        mUnk_58.mUnk_08 = b;
-        mUnk_64.mUnk_04 = c;
-        mUnk_64.mUnk_08 = d;
+        mUnk_58.mX = a;
+        mUnk_58.mY = b;
+        mUnk_64.mX = c;
+        mUnk_64.mY = d;
     } else {
-        mUnk_58.mUnk_04 = c;
-        mUnk_58.mUnk_08 = d;
-        mUnk_64.mUnk_04 = a;
-        mUnk_64.mUnk_08 = b;
+        mUnk_58.mX = c;
+        mUnk_58.mY = d;
+        mUnk_64.mX = a;
+        mUnk_64.mY = b;
     }
 }
 
 void UnkStruct_020030a4::RefreshPointsFromOwner() {
     s32 m;
-    UnkStruct_02039208 *p;
+    Vector *p;
 
     p = &mUnk_04->mPos;
-    mUnk_38.mUnk_04 = mUnk_20.mUnk_04;
-    mUnk_38.mUnk_08 = mUnk_20.mUnk_08;
+    mUnk_38.mX = mUnk_20.mX;
+    mUnk_38.mY = mUnk_20.mY;
     m = p->x & data_02085aa4;
-    mUnk_20.mUnk_04 = mUnk_58.mUnk_04 + m;
-    mUnk_20.mUnk_08 = mUnk_58.mUnk_08 + p->y;
-    mUnk_14.mUnk_04 = mUnk_64.mUnk_04 + m;
-    mUnk_14.mUnk_08 = mUnk_64.mUnk_08 + p->y;
-    mUnk_2c.mUnk_04 = mUnk_14.mUnk_04 - mUnk_20.mUnk_04;
-    mUnk_2c.mUnk_08 = mUnk_14.mUnk_08 - mUnk_20.mUnk_08;
-    mAngle = FX_Atan2Idx(mUnk_2c.mUnk_08, mUnk_2c.mUnk_04);
+    mUnk_20.mX = mUnk_58.mX + m;
+    mUnk_20.mY = mUnk_58.mY + p->y;
+    mUnk_14.mX = mUnk_64.mX + m;
+    mUnk_14.mY = mUnk_64.mY + p->y;
+    mUnk_2c.mX = mUnk_14.mX - mUnk_20.mX;
+    mUnk_2c.mY = mUnk_14.mY - mUnk_20.mY;
+    mAngle = FX_Atan2Idx(mUnk_2c.mY, mUnk_2c.mX);
     CarryRidersAlongLine();
     mUnk_10 = 0;
     mUnk_54 = 0;
-    mUnk_48 = mUnk_20.mUnk_08 - mUnk_38.mUnk_08;
+    mUnk_48 = mUnk_20.mY - mUnk_38.mY;
 }
 
 UnkStruct_0201afec::UnkStruct_0201afec() {
@@ -984,16 +984,16 @@ void UnkStruct_0201afec::func_0201b6d4(UnkStruct_020a0edc *a, UnkStruct_020030d8
                                        UnkStruct_020030d8 *d, UnkStruct_020030d8 *e) {
     mUnk_04 = a;
     func_0201b67c(*b, *c);
-    mUnk_88.mUnk_04 = d->mUnk_04;
-    mUnk_88.mUnk_08 = d->mUnk_08;
-    mUnk_94.mUnk_04 = e->mUnk_04;
-    mUnk_94.mUnk_08 = e->mUnk_08;
+    mUnk_88.mX = d->mX;
+    mUnk_88.mY = d->mY;
+    mUnk_94.mX = e->mX;
+    mUnk_94.mY = e->mY;
     RefreshPointsFromOwner();
     mUnk_44 = mUnk_2c.ComputeLength();
 }
 
-void UnkStruct_0201afec::func_0201b67c(UnkStruct_020391e8 a, UnkStruct_020391e8 b) {
-    if (a.mUnk_04 < b.mUnk_04) {
+void UnkStruct_0201afec::func_0201b67c(PlaneVector a, PlaneVector b) {
+    if (a.mX < b.mX) {
         mUnk_58 = a;
         mUnk_64 = b;
     } else {
@@ -1003,29 +1003,28 @@ void UnkStruct_0201afec::func_0201b67c(UnkStruct_020391e8 a, UnkStruct_020391e8 
 }
 
 void UnkStruct_0201afec::RefreshPointsFromOwner() {
-    UnkStruct_02039208 *p;
+    Vector *p;
     s32 d;
 
     p = &mUnk_04->mPos;
-    mUnk_38.mUnk_04 = mUnk_20.mUnk_04;
-    mUnk_38.mUnk_08 = mUnk_20.mUnk_08;
-    mUnk_20.mUnk_04 = mUnk_58.mUnk_04 + p->x;
-    mUnk_20.mUnk_08 = mUnk_58.mUnk_08 + p->y;
-    mUnk_14.mUnk_04 = mUnk_64.mUnk_04 + p->x;
-    mUnk_14.mUnk_08 = mUnk_64.mUnk_08 + p->y;
-    mUnk_2c.mUnk_04 = mUnk_14.mUnk_04 - mUnk_20.mUnk_04;
-    mUnk_2c.mUnk_08 = mUnk_14.mUnk_08 - mUnk_20.mUnk_08;
-    mAngle = FX_Atan2Idx(mUnk_2c.mUnk_08, mUnk_2c.mUnk_04);
-    mUnk_70.mUnk_04 = mUnk_20.mUnk_04 + mUnk_88.mUnk_04;
-    mUnk_70.mUnk_08 = mUnk_20.mUnk_08 + mUnk_88.mUnk_08 +
-                      FX_Div((s32) (((s64) mUnk_88.mUnk_04 * mUnk_2c.mUnk_08 + 0x800) >> 12), mUnk_2c.mUnk_04);
-    mUnk_7c.mUnk_04 = mUnk_70.mUnk_04 + mUnk_94.mUnk_04 - mUnk_88.mUnk_04;
-    d = mUnk_94.mUnk_04 - mUnk_88.mUnk_04;
-    mUnk_7c.mUnk_08 = mUnk_70.mUnk_08 + mUnk_94.mUnk_08 - mUnk_88.mUnk_08 +
-                      FX_Div((s32) (((s64) d * mUnk_2c.mUnk_08 + 0x800) >> 12), mUnk_2c.mUnk_04);
+    mUnk_38.mX = mUnk_20.mX;
+    mUnk_38.mY = mUnk_20.mY;
+    mUnk_20.mX = mUnk_58.mX + p->x;
+    mUnk_20.mY = mUnk_58.mY + p->y;
+    mUnk_14.mX = mUnk_64.mX + p->x;
+    mUnk_14.mY = mUnk_64.mY + p->y;
+    mUnk_2c.mX = mUnk_14.mX - mUnk_20.mX;
+    mUnk_2c.mY = mUnk_14.mY - mUnk_20.mY;
+    mAngle = FX_Atan2Idx(mUnk_2c.mY, mUnk_2c.mX);
+    mUnk_70.mX = mUnk_20.mX + mUnk_88.mX;
+    mUnk_70.mY = mUnk_20.mY + mUnk_88.mY + FX_Div((s32) (((s64) mUnk_88.mX * mUnk_2c.mY + 0x800) >> 12), mUnk_2c.mX);
+    mUnk_7c.mX = mUnk_70.mX + mUnk_94.mX - mUnk_88.mX;
+    d = mUnk_94.mX - mUnk_88.mX;
+    mUnk_7c.mY =
+        mUnk_70.mY + mUnk_94.mY - mUnk_88.mY + FX_Div((s32) (((s64) d * mUnk_2c.mY + 0x800) >> 12), mUnk_2c.mX);
     mUnk_10 = 0;
     mUnk_54 = 0;
-    mUnk_48 = mUnk_20.mUnk_08 - mUnk_38.mUnk_08;
+    mUnk_48 = mUnk_20.mY - mUnk_38.mY;
 }
 
 void UnkStruct_0201afec::func_v4() {}
@@ -1038,10 +1037,10 @@ void UnkStruct_0201b074::func_0201b420(UnkStruct_020a0edc *a, s32 b, s32 c, s32 
                                        u8 j) {
     mUnk_04 = a;
     mUnk_7c = b;
-    mUnk_58.mUnk_04 = c;
-    mUnk_58.mUnk_08 = d;
-    mUnk_70.mUnk_04 = c - e;
-    mUnk_70.mUnk_08 = d - f;
+    mUnk_58.mX = c;
+    mUnk_58.mY = d;
+    mUnk_70.mX = c - e;
+    mUnk_70.mY = d - f;
     mAngle = g;
     mUnk_80 = h;
     mUnk_84 = h + i;
@@ -1053,7 +1052,7 @@ void UnkStruct_0201b074::func_0201b420(UnkStruct_020a0edc *a, s32 b, s32 c, s32 
         mUnk_50 = 6;
     }
     mUnk_8b = 0;
-    if (mUnk_70.mUnk_04 != 0 || mUnk_70.mUnk_08 != 0) {
+    if (mUnk_70.mX != 0 || mUnk_70.mY != 0) {
         mUnk_8b = 1;
     }
     mUnk_88 = g;
@@ -1062,7 +1061,7 @@ void UnkStruct_0201b074::func_0201b420(UnkStruct_020a0edc *a, s32 b, s32 c, s32 
 
 void UnkStruct_0201b074::RefreshPointsFromOwner() {
     UnkStruct_020a0edc *p;
-    UnkStruct_02039208 *r;
+    Vector *r;
     const s16 *t;
     u16 w;
     s32 i;
@@ -1072,24 +1071,24 @@ void UnkStruct_0201b074::RefreshPointsFromOwner() {
     s32 c;
 
     p = mUnk_04;
-    mUnk_38.mUnk_04 = mUnk_64.mUnk_04;
-    mUnk_38.mUnk_08 = mUnk_64.mUnk_08;
+    mUnk_38.mX = mUnk_64.mX;
+    mUnk_38.mY = mUnk_64.mY;
     r = &p->mPos;
     t = data_02080304;
     i = (u16) mAngle >> 4;
     s = t[i * 2];
     c = t[i * 2 + 1];
-    mUnk_64.mUnk_04 = r->x + (mUnk_58.mUnk_04 + ((s32) (((s64) mUnk_70.mUnk_04 * c + 0x800) >> 12) -
-                                                 (s32) (((s64) mUnk_70.mUnk_08 * s + 0x800) >> 12)));
-    mUnk_64.mUnk_08 = r->y + (mUnk_58.mUnk_08 + ((s32) (((s64) mUnk_70.mUnk_04 * s + 0x800) >> 12) +
-                                                 (s32) (((s64) mUnk_70.mUnk_08 * c + 0x800) >> 12)));
+    mUnk_64.mX = r->x + (mUnk_58.mX +
+                         ((s32) (((s64) mUnk_70.mX * c + 0x800) >> 12) - (s32) (((s64) mUnk_70.mY * s + 0x800) >> 12)));
+    mUnk_64.mY = r->y + (mUnk_58.mY +
+                         ((s32) (((s64) mUnk_70.mX * s + 0x800) >> 12) + (s32) (((s64) mUnk_70.mY * c + 0x800) >> 12)));
     w = mAngle - mUnk_80;
     j = w >> 4;
-    mUnk_14.mUnk_04 = mUnk_64.mUnk_04 + (s32) (((s64) mUnk_7c * t[j * 2 + 1] + 0x800) >> 12);
-    mUnk_14.mUnk_08 = mUnk_64.mUnk_08 + (s32) (((s64) mUnk_7c * t[j * 2] + 0x800) >> 12);
+    mUnk_14.mX = mUnk_64.mX + (s32) (((s64) mUnk_7c * t[j * 2 + 1] + 0x800) >> 12);
+    mUnk_14.mY = mUnk_64.mY + (s32) (((s64) mUnk_7c * t[j * 2] + 0x800) >> 12);
     k = (u16) (mUnk_84 + w) >> 4;
-    mUnk_20.mUnk_04 = mUnk_64.mUnk_04 + (s32) (((s64) mUnk_7c * t[k * 2 + 1] + 0x800) >> 12);
-    mUnk_20.mUnk_08 = mUnk_64.mUnk_08 + (s32) (((s64) mUnk_7c * t[k * 2] + 0x800) >> 12);
+    mUnk_20.mX = mUnk_64.mX + (s32) (((s64) mUnk_7c * t[k * 2 + 1] + 0x800) >> 12);
+    mUnk_20.mY = mUnk_64.mY + (s32) (((s64) mUnk_7c * t[k * 2] + 0x800) >> 12);
     CarryRidersAlongLine();
     mUnk_10 = NULL;
     mUnk_54 = 0;
@@ -1102,15 +1101,15 @@ void UnkStruct_0201b074::CarryRidersAlongLine() {
     Unk0200b2ac *q;
     s16 d;
     if (mUnk_51 == 1) {
-        l.mUnk_04 = mUnk_04->mPos.x - mUnk_04->mPrevPos.x;
-        l.mUnk_08 = mUnk_04->mPos.y - mUnk_04->mPrevPos.y;
+        l.mX = mUnk_04->mPos.x - mUnk_04->mPrevPos.x;
+        l.mY = mUnk_04->mPos.y - mUnk_04->mPrevPos.y;
         n = mUnk_10;
         while (n != 0) {
             if ((u8) (n->mUnk_32 & 4) == 0) {
                 q = n->mUnk_08;
-                q->mUnk_04 = q->mUnk_04 + l.mUnk_04;
+                q->mUnk_04 = q->mUnk_04 + l.mX;
                 if ((mUnk_4e & 0x40) == 0) {
-                    q->mUnk_08 = q->mUnk_08 + l.mUnk_08;
+                    q->mUnk_08 = q->mUnk_08 + l.mY;
                 }
             }
             n = n->mUnk_0c;
@@ -1124,9 +1123,9 @@ void UnkStruct_0201b074::CarryRidersAlongLine() {
                 if ((u8) (n->mUnk_32 & 4) == 0) {
                     q = n->mUnk_08;
                     l = func_0200b2ac(n->mUnk_20, n->mUnk_24, d);
-                    q->mUnk_04 = l.mUnk_04 + mUnk_64.mUnk_04;
+                    q->mUnk_04 = l.mX + mUnk_64.mX;
                     if ((mUnk_4e & 0x40) == 0) {
-                        q->mUnk_08 = l.mUnk_08 + mUnk_64.mUnk_08;
+                        q->mUnk_08 = l.mY + mUnk_64.mY;
                     }
                 }
                 n = n->mUnk_0c;

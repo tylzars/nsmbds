@@ -225,7 +225,7 @@ SlotPlayer *GetCurrentSlotObject(void) {
     return gObjectBySlot[gCurrentSlot];
 }
 
-void CreateSlotObject(u32 a, u32 b, u32 c, UnkStruct_02039208 *d, UnkStruct_020391f8 *e) {
+void CreateSlotObject(u32 a, u32 b, u32 c, Vector *d, Rotation *e) {
     gObjectBySlot[a] = (SlotPlayer *) CreateWithStartValues(gSlotPlayerObjectIds[b],
                                                             (a & 15) + ((c & ~0xff) + ((b & 15) << 4)), d, e, 0, 0);
 }

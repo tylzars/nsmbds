@@ -119,8 +119,8 @@ void UnkStruct_020f07e4::ResetTimersAndEnterDealState() {
     mSecondTimer = 20;
     mCountdownSecondsRemaining = 4;
     mTimer = 30;
-    mCountPos.mUnk_04 = 458752;
-    mCountPos.mUnk_08 = -196608;
+    mCountPos.mX = 458752;
+    mCountPos.mY = -196608;
     mHandlerFunc = func_ov129_0211a764_inline();
 }
 
@@ -128,7 +128,7 @@ s32 gMultiPiecesPerKind;
 s32 data_ov129_0211a77c[4] = {0x12, 0xe, 0xd, 0x2f};
 
 void UnkStruct_020f07e4::AdvanceDealThenCountdown() {
-    static UnkStruct_020391e8 countPanelTarget(0xe8000, 0x60000);
+    static PlaneVector countPanelTarget(0xe8000, 0x60000);
     if (mDealProgress < 1) {
         return;
     }
@@ -329,7 +329,7 @@ void UnkStruct_020f07e4::EnterResultState() {
 }
 
 void UnkStruct_020f07e4::AdvanceTimerThenShowResult() {
-    static UnkStruct_020391e8 countPanelTarget(0x80000, 0x20000);
+    static PlaneVector countPanelTarget(0x80000, 0x20000);
     if (func_02043d5c(&mCountPos, &countPanelTarget, 0x4000) == 0) {
         return;
     }
@@ -393,8 +393,8 @@ void UnkStruct_020f07e4::DrawCountPanels() {
         return;
     }
     for (s32 playerIndex = 0; playerIndex < 2; playerIndex++) {
-        s32 panelHorizontal = (s16) (mCountPos.mUnk_04 >> 12);
-        s32 panelVertical = (s16) (mCountPos.mUnk_08 >> 12);
+        s32 panelHorizontal = (s16) (mCountPos.mX >> 12);
+        s32 panelVertical = (s16) (mCountPos.mY >> 12);
         if (playerIndex == data_020887f0) {
             DrawEntriesOnLower(data_ov127_020b2d40.mUnk_00, panelHorizontal, panelVertical, -1, -1);
         } else {
@@ -416,8 +416,8 @@ void UnkStruct_020f07e4::DrawEntriesAndPiecesToStart() {
     }
     for (playerIndex = 0; playerIndex < 2; playerIndex++) {
         piecesToStart = mPlayerPieces[playerIndex].mPiecesToStartRemaining;
-        panelHorizontalFixed = mCountPos.mUnk_04;
-        panelVerticalFixed = mCountPos.mUnk_08;
+        panelHorizontalFixed = mCountPos.mX;
+        panelVerticalFixed = mCountPos.mY;
         entryHorizontal = panelHorizontalFixed >> 12;
         entryVertical = panelVerticalFixed >> 12;
         if (playerIndex == data_020887f0) {
@@ -445,8 +445,8 @@ void MultiPiece::InitWithSlotIndex(s32 slotIndex) {
         mIsOpponent = 1;
     }
     mIsShown = 1;
-    mSpeedPerCall.mUnk_04 = 0;
-    mSpeedPerCall.mUnk_08 = 0;
+    mSpeedPerCall.mX = 0;
+    mSpeedPerCall.mY = 0;
     mState = 0;
     mNextPiece = NULL;
     mPrevPiece = mNextPiece;
@@ -458,21 +458,21 @@ void MultiPiece::StartMoveToSlot(s32 slotIndex) {
     }
     if (mSlotIndex >= 20) {
         if (mIsOpponent == 0) {
-            mPos.mUnk_04 = 884736;
-            mPos.mUnk_08 = 294912;
+            mPos.mX = 884736;
+            mPos.mY = 294912;
         } else {
-            mPos.mUnk_04 = 32768;
-            mPos.mUnk_08 = 294912;
+            mPos.mX = 32768;
+            mPos.mY = 294912;
         }
         mPlayerPieces->mLastVisiblePiece = this;
         mState = 1;
     } else if (mState == 0) {
         if (mIsOpponent == 0) {
-            mPos.mUnk_04 = 884736;
-            mPos.mUnk_08 = 294912;
+            mPos.mX = 884736;
+            mPos.mY = 294912;
         } else {
-            mPos.mUnk_04 = 32768;
-            mPos.mUnk_08 = 294912;
+            mPos.mX = 32768;
+            mPos.mY = 294912;
         }
         mState = 4;
         mPlayerPieces->mMovingPieceCount++;
@@ -480,47 +480,47 @@ void MultiPiece::StartMoveToSlot(s32 slotIndex) {
         mState = 4;
         mPlayerPieces->mMovingPieceCount++;
     }
-    mTargetPos.mUnk_04 = (slotIndex % 5 * 32 + 48) << 12;
-    mTargetPos.mUnk_08 = (slotIndex / 5 * 48) << 12;
+    mTargetPos.mX = (slotIndex % 5 * 32 + 48) << 12;
+    mTargetPos.mY = (slotIndex / 5 * 48) << 12;
     mSlotIndex = slotIndex;
     {
-        UnkStruct_020391e8 stepSizes = ComputePairDifference(&mTargetPos, &mPos.mUnk_04);
-        mSpeedPerCall.mUnk_04 = stepSizes.mUnk_04;
-        mSpeedPerCall.mUnk_08 = stepSizes.mUnk_08;
+        PlaneVector stepSizes = ComputePairDifference(&mTargetPos, &mPos.mX);
+        mSpeedPerCall.mX = stepSizes.mX;
+        mSpeedPerCall.mY = stepSizes.mY;
     }
     mSpeedPerCall.MultiplyInPlace(292);
-    if (mSpeedPerCall.mUnk_04 < 0) {
-        mSpeedPerCall.mUnk_04 = -mSpeedPerCall.mUnk_04;
+    if (mSpeedPerCall.mX < 0) {
+        mSpeedPerCall.mX = -mSpeedPerCall.mX;
     }
-    if (mSpeedPerCall.mUnk_08 < 0) {
-        mSpeedPerCall.mUnk_08 = -mSpeedPerCall.mUnk_08;
+    if (mSpeedPerCall.mY < 0) {
+        mSpeedPerCall.mY = -mSpeedPerCall.mY;
     }
 }
 
 void MultiPiece::StartFlyToReserve(PlayerPieces *receivingPlayerPieces, s32 timer) {
     mTimer = timer;
-    mTargetPos.mUnk_04 = 884736;
-    mTargetPos.mUnk_08 = 294912;
+    mTargetPos.mX = 884736;
+    mTargetPos.mY = 294912;
     s32 receivingPlayerIndex = receivingPlayerPieces->mPlayerIndex;
     if (mIsOpponent != 0) {
-        mPos.mUnk_04 = 950272 - mPos.mUnk_04;
-        mPos.mUnk_08 = 688128 - mPos.mUnk_08;
-        mPos.mUnk_08 -= (GetScreenGap() + 192) << 12;
+        mPos.mX = 950272 - mPos.mX;
+        mPos.mY = 688128 - mPos.mY;
+        mPos.mY -= (GetScreenGap() + 192) << 12;
     }
     if (receivingPlayerIndex != data_020887f0) {
-        mTargetPos.mUnk_08 -= (GetScreenGap() + 192) << 12;
+        mTargetPos.mY -= (GetScreenGap() + 192) << 12;
     }
     {
-        UnkStruct_020391e8 stepSizes = ComputePairDifference(&mTargetPos, &mPos.mUnk_04);
-        mSpeedPerCall.mUnk_04 = stepSizes.mUnk_04;
-        mSpeedPerCall.mUnk_08 = stepSizes.mUnk_08;
+        PlaneVector stepSizes = ComputePairDifference(&mTargetPos, &mPos.mX);
+        mSpeedPerCall.mX = stepSizes.mX;
+        mSpeedPerCall.mY = stepSizes.mY;
     }
     mSpeedPerCall.MultiplyInPlace(4096 / timer);
-    if (mSpeedPerCall.mUnk_04 < 0) {
-        mSpeedPerCall.mUnk_04 = -mSpeedPerCall.mUnk_04;
+    if (mSpeedPerCall.mX < 0) {
+        mSpeedPerCall.mX = -mSpeedPerCall.mX;
     }
-    if (mSpeedPerCall.mUnk_08 < 0) {
-        mSpeedPerCall.mUnk_08 = -mSpeedPerCall.mUnk_08;
+    if (mSpeedPerCall.mY < 0) {
+        mSpeedPerCall.mY = -mSpeedPerCall.mY;
     }
     mPrevPiece = NULL;
     mNextPiece = NULL;
@@ -563,8 +563,8 @@ BOOL MultiPiece::IsTouchedWhenReady() {
             isPointerDown = 0;
         }
         if (isPointerDown != 0) {
-            s32 penOffsetHorizontal = data_0208b4c8[playerIndex].mX - (mPos.mUnk_04 >> 12);
-            s32 penOffsetVertical = data_0208b4c8[playerIndex].mY - (mPos.mUnk_08 >> 12);
+            s32 penOffsetHorizontal = data_0208b4c8[playerIndex].mX - (mPos.mX >> 12);
+            s32 penOffsetVertical = data_0208b4c8[playerIndex].mY - (mPos.mY >> 12);
             if (penOffsetHorizontal > 7 && penOffsetHorizontal < 40 && penOffsetVertical > 0 &&
                 penOffsetVertical < 49) {
                 return 1;
@@ -678,10 +678,10 @@ void MultiPiece::AdvanceStateAtSlot(s32 slotIndex) {
             break;
         case 1:
         case 4:
-            ApproachTargetValue(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
-            ApproachTargetValue(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
+            ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX);
+            ApproachTargetValue(&mPos.mY, mTargetPos.mY, mSpeedPerCall.mY);
             ApproachTargetValue(&mImageIndexFixed, 0x4000, 0x300);
-            if (mPos.ComputeDistanceTo(&mTargetPos.mUnk_04) != 0) {
+            if (mPos.ComputeDistanceTo(&mTargetPos.mX) != 0) {
                 return;
             }
             if (mImageIndexFixed != 0x4000) {
@@ -694,17 +694,17 @@ void MultiPiece::AdvanceStateAtSlot(s32 slotIndex) {
                     ownerWhenArrived->mMovingPieceCount--;
                 }
             }
-            mSpeedPerCall.mUnk_04 = 0;
-            mSpeedPerCall.mUnk_08 = 0;
+            mSpeedPerCall.mX = 0;
+            mSpeedPerCall.mY = 0;
             break;
         case 5:
             if (func_0204354c(&mTimer, 0, 1) != 0) {
-                ApproachTargetValue(&mPos.mUnk_04, -196608, 65536);
+                ApproachTargetValue(&mPos.mX, -196608, 65536);
             }
             break;
         case 6:
-            ApproachTargetValue(&mPos.mUnk_04, mTargetPos.mUnk_04, mSpeedPerCall.mUnk_04);
-            ApproachTargetValue(&mPos.mUnk_08, mTargetPos.mUnk_08, mSpeedPerCall.mUnk_08);
+            ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX);
+            ApproachTargetValue(&mPos.mY, mTargetPos.mY, mSpeedPerCall.mY);
             ApproachTargetValue(&mImageIndexFixed, 0, 0x300);
             if (func_0204354c(&mTimer, 0, 1) == 0) {
                 return;
@@ -713,8 +713,8 @@ void MultiPiece::AdvanceStateAtSlot(s32 slotIndex) {
                 return;
             }
             mState = 2;
-            mSpeedPerCall.mUnk_04 = 0;
-            mSpeedPerCall.mUnk_08 = 0;
+            mSpeedPerCall.mX = 0;
+            mSpeedPerCall.mY = 0;
             RemovePieceFromList();
             mPlayerPieces->AddPieceToReserve(this);
             break;
@@ -734,8 +734,8 @@ void MultiPiece::DrawIfShown() {
             return;
         }
     }
-    s32 drawHorizontal = (mPos.mUnk_04 >> 12) + 16;
-    s32 drawVertical = (mPos.mUnk_08 >> 12) + 24;
+    s32 drawHorizontal = (mPos.mX >> 12) + 16;
+    s32 drawVertical = (mPos.mY >> 12) + 24;
     s32 tableIndex = (mKind + 1) * 5;
     tableIndex += mImageIndexFixed >> 12;
     void *image;
@@ -1030,7 +1030,7 @@ void PlayerPieces::DrawVisiblePieces() {
         if (piece == 0) {
             break;
         }
-        if (piece->mSpeedPerCall.mUnk_08 > 0) {
+        if (piece->mSpeedPerCall.mY > 0) {
             piece->DrawIfShown();
         }
     }
@@ -1039,7 +1039,7 @@ void PlayerPieces::DrawVisiblePieces() {
         if (piece == 0) {
             break;
         }
-        if (piece->mSpeedPerCall.mUnk_08 == 0) {
+        if (piece->mSpeedPerCall.mY == 0) {
             piece->DrawIfShown();
         }
     }

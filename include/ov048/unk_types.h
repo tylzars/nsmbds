@@ -17,7 +17,7 @@ extern const u16 data_ov048_021486f8[4];
 extern const u16 data_ov048_02148700[2];
 extern const u16 data_ov048_02148720[16];
 extern const s32 data_ov048_02148740[25];
-extern const Unk020a47a0 data_ov048_02148704;
+extern const ColliderParams data_ov048_02148704;
 extern Unk02148a5cFn data_ov048_02148b80;
 
 class UnkStruct_021487fc : public ReactiveObject {
@@ -80,7 +80,7 @@ public:
     /* 506 */ u8 pad_506[2];
 };
 
-class UnkStruct_020a4820;
+class Collider;
 
 class UnkStruct_02148a5c : public ReactiveObject {
 public:
@@ -92,7 +92,7 @@ public:
     virtual BOOL AdvanceDefeatedFlightState();
     virtual BOOL AdvanceSoundStartedFlightState();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     BOOL func_ov048_02147fd0();
     void func_ov048_02148238();
     BOOL func_ov048_021482ec(s32 a);

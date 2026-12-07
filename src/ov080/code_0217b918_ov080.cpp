@@ -18,7 +18,7 @@
 #include "main/code_0201e64c.h"
 #include "main/code_020204d0.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Process *func_ov080_0217bfb4() {
     return new UnkStruct_0217b918();
@@ -56,7 +56,7 @@ BOOL UnkStruct_0217b918::func_ov080_0217be58(SlotPlayer *a) {
     s32 v5 = v3 + v1[2];
     s32 v4 = v1[1];
     s32 v6 = v4 - v1[3];
-    UnkStruct_02039208 *v2 = &a->mPos;
+    Vector *v2 = &a->mPos;
     if (v3 <= v2->x && v2->x <= v5 && v4 >= v2->y && v2->y >= v6) {
         return TRUE;
     }
@@ -67,10 +67,10 @@ Process *UnkStruct_0217b918::func_ov080_0217bd28(SlotPlayer *a) {
     if (CountByRegisteredId(this, 0x75) >= 6) {
         return NULL;
     }
-    UnkStruct_02039208 v1;
+    Vector v1;
     s8 v7 = a->mOwnerSlot;
-    UnkStruct_02039208 *v8 = &a->mPos;
-    UnkStruct_02039208 v2(*v8);
+    Vector *v8 = &a->mPos;
+    Vector v2(*v8);
     v1.x = a->mPos.x + 0x80000;
     v1.y = data_ov080_0217d2e0[mUnk_40c & 3] - gViewTop[v7];
     v1.z = 0x80000;

@@ -4,7 +4,7 @@
 #include "ov121/unk_types.h"
 #include "autoload_2/code_0204c568.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Process *func_ov121_0218de90(void) {
     return new UnkStruct_0218e204;

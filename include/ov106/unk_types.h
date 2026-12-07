@@ -12,7 +12,7 @@ class WavePlatform;
 class UnkStruct_ov106_021899e0 {
 public:
     BOOL TryLocateNLiftLineTexture();
-    void DrawQuadAtPosition(UnkStruct_02039208 *a, s32 b, s32 c);
+    void DrawQuadAtPosition(Vector *a, s32 b, s32 c);
 
     /* 00 */ UnkStruct_02018b68 mUnk_00;
     /* 08 */ TextureParams mUnk_08;
@@ -55,7 +55,7 @@ public:
     /* 494 */ Unk0218ad74FnA mUnk_494;
     /* 49c */ Unk0218ad74Fn mCurrentFunc;
     /* 4a4 */ PlatformRef mUnk_4a4[2];
-    /* 4ac */ UnkStruct_02039208 mUnk_4ac;
+    /* 4ac */ Vector mUnk_4ac;
     /* 4bc */ s32 mUnk_4bc;
     /* 4c0 */ s32 mUnk_4c0;
     /* 4c4 */ s32 mUnk_4c4;

@@ -44,7 +44,7 @@ extern "C" s32 data_0203c6dc[22][4] = {{0, -65536, 0x8000, 0},
                                        {0, 0, 0x8000, 0},
                                        {0, 0, 0x8000, 0}};
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 u32 SetFlatItemIndexAndEntryIdFromId(u32 a) {
     Unk0201e1d4C *p = GetEntries();
@@ -232,9 +232,9 @@ u32 func_0201e744(void) {
     return 0;
 }
 
-UnkStruct_02039208 func_0201e64c(u32 a, s32 b) {
+Vector func_0201e64c(u32 a, s32 b) {
     Unk0201e1d4C *p = GetEntryById(a);
-    UnkStruct_02039208 r;
+    Vector r;
     u8 t;
     u8 f;
 
@@ -256,8 +256,8 @@ UnkStruct_02039208 func_0201e64c(u32 a, s32 b) {
     return r;
 }
 
-UnkStruct_02039208 func_0201e4d0(s32 a) {
-    UnkStruct_02039208 v;
+Vector func_0201e4d0(s32 a) {
+    Vector v;
     u8 r;
     s32 t = data_02085a84 != 0;
     if (t) {
@@ -269,13 +269,13 @@ UnkStruct_02039208 func_0201e4d0(s32 a) {
         SetSlotEntryById(r, a);
         return func_0201e64c(r, (s8) a);
     }
-    if (data_0208b0b4[a].mUnk_04 == 0 && data_0208b0b4[a].mUnk_08 == 0) {
+    if (data_0208b0b4[a].mX == 0 && data_0208b0b4[a].mY == 0) {
         r = func_0201f518(a);
         SetSlotEntryById(r, a);
         return func_0201e64c(r, (s8) a);
     }
-    v.x = data_0208b0b4[a].mUnk_04;
-    v.y = data_0208b0b4[a].mUnk_08;
+    v.x = data_0208b0b4[a].mX;
+    v.y = data_0208b0b4[a].mY;
     v.z = 0;
     func_0201e1d4(v.x, v.y, a, 1, data_0208b08c[a] != 0, 255);
     return v;
@@ -351,7 +351,7 @@ void func_0201e1d4(s32 a, s32 b, s32 c, u8 d, s32 e, u8 f) {
     }
     u8 h = f;
     if (h == 255) {
-        UnkStruct_02039208 v;
+        Vector v;
         v.x = a;
         v.y = b;
         v.z = 0;
@@ -382,44 +382,44 @@ u16 func_0201e18c(s32 a) {
     if (gSlotEntries[a]->mUnk_12 == 255) {
         return 0xffff;
     }
-    Unk0201f184 *p = FindRectById(gSlotEntries[a]->mUnk_12, 0);
+    RectRecord *p = FindRectById(gSlotEntries[a]->mUnk_12, 0);
     if (p == 0) {
         return 0xffff;
     }
-    return p->mUnk_02;
+    return p->mTop;
 }
 
 u16 func_0201e134(s32 a) {
     if (gSlotEntries[a]->mUnk_12 == 255) {
         return 0xffff;
     }
-    Unk0201f184 *p = FindRectById(gSlotEntries[a]->mUnk_12, 0);
+    RectRecord *p = FindRectById(gSlotEntries[a]->mUnk_12, 0);
     if (p == 0) {
         return 0xffff;
     }
-    return p->mUnk_02 + p->mUnk_06;
+    return p->mTop + p->mHeight;
 }
 
 u16 func_0201e0ec(s32 a) {
     if (gSlotEntries[a]->mUnk_12 == 255) {
         return 0xffff;
     }
-    Unk0201f184 *p = FindRectById(gSlotEntries[a]->mUnk_12, 0);
+    RectRecord *p = FindRectById(gSlotEntries[a]->mUnk_12, 0);
     if (p == 0) {
         return 0xffff;
     }
-    return p->mUnk_00;
+    return p->mLeft;
 }
 
 u16 func_0201e094(s32 a) {
     if (gSlotEntries[a]->mUnk_12 == 255) {
         return 0xffff;
     }
-    Unk0201f184 *p = FindRectById(gSlotEntries[a]->mUnk_12, 0);
+    RectRecord *p = FindRectById(gSlotEntries[a]->mUnk_12, 0);
     if (p == 0) {
         return 0xffff;
     }
-    return p->mUnk_00 + p->mUnk_04;
+    return p->mLeft + p->mWidth;
 }
 
 s32 func_0201e020(s32 a) {
@@ -430,7 +430,7 @@ s32 func_0201e020(s32 a) {
     if (gSlotEntries[a]->mUnk_12 == 255) {
         return 0;
     }
-    Unk0201f184 *p = FindRectById(gSlotEntries[a]->mUnk_12, 0);
+    RectRecord *p = FindRectById(gSlotEntries[a]->mUnk_12, 0);
     if (p == 0) {
         return 0;
     }
@@ -466,5 +466,5 @@ s32 gFlatItemIndex;
 Unk0201e1d4C *gSlotEntries[2];
 Unk0201e1d4C data_0208b0cc[2];
 u8 gSlotEntryIds[4];
-UnkStruct_020391e8 data_0208b0b4[2];
+PlaneVector data_0208b0b4[2];
 u8 data_0208b090[4];

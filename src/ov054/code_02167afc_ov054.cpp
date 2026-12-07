@@ -33,7 +33,7 @@ Unk0204c9a4W data_ov054_02170808 = {{func_ov054_02169380, 0x8e, 0x76}, 0};
 
 extern "C" const u16 data_ov054_0216c43c[6] = {0, 1, 2, 3, 4, 5};
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 static inline BOOL func_ov054_02168418_inline(s16 *a, s32 b) {
     return a[b] != 0;
@@ -297,8 +297,8 @@ BOOL UnkStruct_0217084c::func_ov054_02168418() {
             u8 v6;
             SlotPlayer *v7;
             SlotPlayer *v8;
-            UnkStruct_02039208 *v9;
-            UnkStruct_02039208 *v10;
+            Vector *v9;
+            Vector *v10;
             FindZoneRectById(mUnk_415, v3);
             s32 v4 = v3[0] + v3[2];
             s32 v5 = v3[1] - v3[3];

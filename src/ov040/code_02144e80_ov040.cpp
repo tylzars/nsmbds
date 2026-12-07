@@ -29,7 +29,7 @@ static inline Unk021469c4Fn func_ov040_02144e80_inline1() {
     return (Unk021469c4Fn) &KoopaKey::func_ov040_02145dec;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 static inline BOOL func_ov040_021450e0_inline(s32 a, s32 b) {
     return a == b;
@@ -81,7 +81,7 @@ BOOL KoopaKey::func_ov040_02146118() {
         }
         StartSoundId(0x1b5, &mPos);
         v1->mUnk_780 = v1->mUnk_780 | 0x800000;
-        UnkStruct_02039208 a(mPos);
+        Vector a(mPos);
         func_02020080(&a);
     }
     return FALSE;
@@ -139,7 +139,7 @@ BOOL KoopaKey::func_ov040_02145dec() {
                 mUnk_4a8.z = mPos.z;
                 StartSoundId(0x1b6, &mPos);
             }
-            mRotation.mUnk_06 = mRotation.mUnk_06 + 0x800;
+            mRotation.mAngleY = mRotation.mAngleY + 0x800;
             func_ov040_02146084();
             func_ov040_021460bc();
         } else if (v1 == 2) {
@@ -159,14 +159,14 @@ BOOL KoopaKey::func_ov040_02145dec() {
                     }
                 }
             }
-            mRotation.mUnk_06 = mRotation.mUnk_06 + 0x800;
+            mRotation.mAngleY = mRotation.mAngleY + 0x800;
             func_ov040_021460bc();
             if (mVelocity.y != 0) {
                 func_ov040_02146084();
             }
         } else {
             func_ov040_02146118();
-            mRotation.mUnk_06 = mRotation.mUnk_06 + 0x800;
+            mRotation.mAngleY = mRotation.mAngleY + 0x800;
             func_ov040_021460bc();
         }
     }
@@ -176,7 +176,7 @@ BOOL KoopaKey::func_ov040_02145dec() {
 BOOL KoopaKey::func_ov040_02145d04(u32 a) {
     gTileMapView->WriteTileValueFromTable(mUnk_4b8.x >> 12, -mUnk_4b8.y >> 12, 0, 0);
     func_ov000_0209ee64(mUnk_4b8.x, mUnk_4b8.y, 2, 1, 0, 3, 7);
-    UnkStruct_02039208 b(mUnk_4b8);
+    Vector b(mUnk_4b8);
     b.z = mPos.z;
     func_02022220(b);
     mUnk_4b8.y = mUnk_4b8.y - 0x10000;
@@ -192,7 +192,7 @@ BOOL KoopaKey::func_ov040_0214560c() {
     if (s == 0) {
         mCurrentFuncStep = s + 1;
         mUnk_504 = 80;
-        mRotation.mUnk_06 = 0;
+        mRotation.mAngleY = 0;
         mUnk_530 = 0;
         mUnk_51c = 0;
         StartZoomChange(0xc00, 30, 0, 0);
@@ -226,7 +226,7 @@ BOOL KoopaKey::func_ov040_0214560c() {
                                     mUnk_4b8.y = mUnk_4b8.y + 0x10000;
                                     break;
                             }
-                            UnkStruct_02039208 z(0, 0, 0);
+                            Vector z(0, 0, 0);
                             mUnk_532 = z.x;
                             mUnk_504 = 68;
                             mUnk_530 = 2;
@@ -346,7 +346,7 @@ BOOL KoopaKey::func_ov040_0214560c() {
             case 10:
                 mUnk_504 = mUnk_504 - 1;
                 if (mUnk_504 == 0) {
-                    UnkStruct_02039208 a(GetObjectBySlot(0)->mPos);
+                    Vector a(GetObjectBySlot(0)->mPos);
                     StartSoundId(0x197, &a);
                     ((UnkStruct_02146884 *) FindNextObjectOfKind(0x73, 0))->mUnk_568 = 1;
                     mUnk_504 = 60;
@@ -396,7 +396,7 @@ BOOL KoopaKey::func_ov040_021455f0() {
 }
 
 void KoopaKey::StartBeingThrown() {
-    mRotation.mUnk_06 = 0;
+    mRotation.mAngleY = 0;
 }
 
 void KoopaKey::StopBeingThrown() {
@@ -412,16 +412,16 @@ s32 KoopaKey::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;
     }
-    mEndBoundsSize.mUnk_04 = 0x20;
-    mEndBoundsSize.mUnk_08 = 0x20;
-    mBoundsOffset.mUnk_04 = 0;
-    mBoundsOffset.mUnk_08 = 0x20;
-    mViewBoundsSize.mUnk_04 = 0x40;
-    mViewBoundsSize.mUnk_08 = 0x40;
-    mUnk_484.mUnk_04 = 0;
-    mUnk_484.mUnk_08 = 0;
-    mUnk_490.mUnk_04 = 0;
-    mUnk_490.mUnk_08 = 0;
+    mEndBoundsSize.mX = 0x20;
+    mEndBoundsSize.mY = 0x20;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0x20;
+    mViewBoundsSize.mX = 0x40;
+    mViewBoundsSize.mY = 0x40;
+    mUnk_484.mX = 0;
+    mUnk_484.mY = 0;
+    mUnk_490.mX = 0;
+    mUnk_490.mY = 0;
     mPos.z = 0x180000;
     mScale.x = 0x4800;
     mScale.y = 0x4800;
@@ -436,8 +436,8 @@ s32 KoopaKey::TryInitOnCreate() {
         gTileMapView->StoreScrollLimit(v1, 1);
         gTileMapView->StoreScrollLimit((s16) (v1 + 0x100), 0);
         UnkStruct_02146aec *v2 = (UnkStruct_02146aec *) FindNextObjectOfKind(0x10a, 0);
-        UnkStruct_02039208 *w = &v2->mPos;
-        UnkStruct_02039208 a = *w;
+        Vector *w = &v2->mPos;
+        Vector a = *w;
         a.x = (gViewLeft[0] & 0x0ffff000) + 0xf0000;
         v2->mPos = a;
         a.y = a.y - 0x10000;
@@ -452,9 +452,9 @@ s32 KoopaKey::TryInitOnCreate() {
     mUnk_518 = mUnk_510 & 0xf;
     mUnk_514 = mUnk_510 >> 20 & 0xff;
     if (mUnk_518 == 3) {
-        UnkStruct_02039208 b;
+        Vector b;
         ReactiveObject *v5 = (ReactiveObject *) FindNextObjectOfKind(0xf2, 0);
-        UnkStruct_02039208 *w2 = &v5->mPos;
+        Vector *w2 = &v5->mPos;
         b.x = w2->x;
         b.y = w2->y;
         b.z = w2->z;
@@ -468,7 +468,7 @@ s32 KoopaKey::TryInitOnCreate() {
             }
             BOOL v7 = v6->mCurrentFunc == (Unk02148004Fn) &UnkStruct_02148004::func_ov049_02147998;
             if (v7 == 0) {
-                UnkStruct_02039208 *w = &v6->mPos;
+                Vector *w = &v6->mPos;
                 b.x = w->x;
                 b.y = w->y;
                 b.z = w->z;
@@ -519,15 +519,15 @@ void KoopaKey::func_ov040_021450e0() {
 s32 KoopaKey::DrawObject() {
     if (mUnk_536 != 0) {
         func_ov040_021450e0();
-        UnkStruct_02039208 a(mPos);
-        UnkStruct_020391f8 b(mRotation);
+        Vector a(mPos);
+        Rotation b(mRotation);
         a.y = a.y + 0xc000;
         RefreshDrawScale();
         func_ov000_020a04c0(&a, &b, 1);
         func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-        func_020448b4(&data_0208b6e8, b.mUnk_04);
-        func_02044888(&data_0208b6e8, b.mUnk_06);
-        func_0204485c(&data_0208b6e8, b.mUnk_08);
+        func_020448b4(&data_0208b6e8, b.mAngleX);
+        func_02044888(&data_0208b6e8, b.mAngleY);
+        func_0204485c(&data_0208b6e8, b.mAngleZ);
         mUnk_3f4.mUnk_60 = data_0208b6e8;
         mUnk_3f4.DrawWithScale(&mDrawScale);
     }
@@ -539,7 +539,7 @@ Unk021469c4Fn data_ov040_02146c50 = func_ov040_02144e80_inline2();
 Unk021469c4Fn data_ov040_02146c48 = func_ov040_02144e80_inline3();
 const Unk0216c014 data_ov040_021464b0 = {0, 0xc000, 0x8000};
 const Unk0216c014 data_ov040_021464bc = {0, 0, 0};
-const Unk020a47a0 data_ov040_021464c8 = {0, 0x12000, 0xc000, 0x12000, 6, 0, 3, 0xfffe, 0, 0};
+const ColliderParams data_ov040_021464c8 = {0, 0x12000, 0xc000, 0x12000, 6, 0, 3, 0xfffe, 0, 0};
 const s32 data_ov040_021464e4[8][3] = {{0x2e8000, 0xffe30000, 0},
                                        {0x388000, 0xfff20000, 0},
                                        {0x208000, 0xffe20000, 0},

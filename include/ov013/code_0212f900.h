@@ -8,7 +8,7 @@
 #include "main/code_0200a234.h"
 #include "ov000/code_020a6c28.h"
 
-class UnkStruct_020a4820;
+class Collider;
 class KoopaNew;
 
 struct Unk0212f900A {
@@ -25,16 +25,16 @@ public:
     UnkStruct_0212fae0();
     ~UnkStruct_0212fae0();
     void Draw(UnkStruct_02019948 *a);
-    void AdvanceAtPos(UnkStruct_02039208 *a);
-    void ResetAtPos(UnkStruct_02039208 *a, s32 b);
+    void AdvanceAtPos(Vector *a);
+    void ResetAtPos(Vector *a, s32 b);
 
     /* 00 */ s8 mPieceIndex;
-    /* 04 */ UnkStruct_020391f8 mRotation;
+    /* 04 */ Rotation mRotation;
     /* 10 */ s16 mRotationPerCall;
-    /* 14 */ UnkStruct_02039208 mPos;
+    /* 14 */ Vector mPos;
 };
 
-class UnkStruct_020a4820;
+class Collider;
 
 typedef void (KoopaNew::*Unk021388a8FnC)(SlotPlayer *);
 typedef BOOL (KoopaNew::*Unk021388a8FnD)();
@@ -54,10 +54,10 @@ public:
     virtual void AdvanceVisualsAfterMove();
     virtual void ReactToProjectile();
     virtual void ReactToBlueShellSlide();
-    virtual BOOL TryClaimContactFromPlayer(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
-    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
-    void GetEmitterParticlePositions(UnkStruct_02039208 *a, u32 b, u32 c);
+    virtual BOOL TryClaimContactFromPlayer(Collider *a, Collider *b);
+    virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
+    void GetEmitterParticlePositions(Vector *a, u32 b, u32 c);
     s32 GetMaxBoundEdgePosX();
     s32 GetMinBoundEdgePosX();
     void StartCarryAnimation();
@@ -81,7 +81,7 @@ public:
     void StartRotateThenMoveToEdgeAnimation();
     void StartPauseAnimation();
     void DrawPieces();
-    void ResetPieces(UnkStruct_02039208 *a, const s8 *b, s32 c);
+    void ResetPieces(Vector *a, const s8 *b, s32 c);
     void DrawThirdKind();
     void DrawSecondKind();
     void DrawSecondModel();
@@ -110,7 +110,7 @@ public:
     void AdvanceStartEventsWithShake();
     void AdvanceMoveSoundEvents();
     void AdvanceMoveEventsWithShake();
-    void StartFiveParticlesAt(UnkStruct_02039208 *a);
+    void StartFiveParticlesAt(Vector *a);
     void UpdateEmittersAtSlotHeight();
     void StartEmittersAtSlotHeight();
     BOOL AdvanceSecondModelRiseAndFall();
@@ -132,10 +132,10 @@ public:
     BOOL AdvanceRotateThenMoveToEdge();
     s32 RefreshMoveDirection();
     BOOL TryFaceAfterTimer();
-    void CreateBarrageObjectAtPos(UnkStruct_02039208 *a);
-    void CreateThreeObjectsAtPos(UnkStruct_02039208 *a);
-    void CreateObjectAtPosWithFlags(UnkStruct_02039208 *a);
-    void CreateObjectAtPos(UnkStruct_02039208 *a);
+    void CreateBarrageObjectAtPos(Vector *a);
+    void CreateThreeObjectsAtPos(Vector *a);
+    void CreateObjectAtPosWithFlags(Vector *a);
+    void CreateObjectAtPos(Vector *a);
     void CreateObjectNearHead();
     void ThrowProjectile();
     BOOL AdvanceThrows();
@@ -169,7 +169,7 @@ public:
     /* 9e8 */ void (KoopaNew::*mDrawFunc)();
     /* 9f0 */ void (KoopaNew::*mTimerFunc)();
     /* 9f8 */ BOOL (KoopaNew::*mTryActionFunc)(s32);
-    /* a00 */ void (KoopaNew::*mCreateObjectFunc)(UnkStruct_02039208 *);
+    /* a00 */ void (KoopaNew::*mCreateObjectFunc)(Vector *);
     /* a08 */ BOOL (KoopaNew::*mTryInterruptFunc)();
     /* a10 */ s32 (KoopaNew::*mEdgeReachedFunc)();
     /* a18 */ Unk021388a8FnC mContactFunc;
@@ -195,7 +195,7 @@ public:
     void InitTileContact();
     void SetFacingFromSide();
     void SetupKindFuncs();
-    void StartThreeParticlesAt(UnkStruct_02039208 *b);
+    void StartThreeParticlesAt(Vector *b);
     void StartHeadParticles();
     void func_ov013_0213694c();
     BOOL TrySetJumpDirection();
@@ -224,7 +224,7 @@ public:
     void ResolveBlueShellContact(SlotPlayer *b);
     void StartRecoilFromContact(SlotPlayer *b);
     void StartDefeatFromContact(SlotPlayer *b);
-    BOOL IsStompContact(UnkStruct_020a4820 *b, s32 c);
+    BOOL IsStompContact(Collider *b, s32 c);
     /* a60 */ s8 mCurrentFuncStep;
     /* a61 */ u8 pad_a61[1];
     /* a62 */ s16 mMoveDirection;
@@ -233,10 +233,10 @@ public:
     /* a69 */ s8 mScaleIndex;
     /* a6a */ s8 mEventFlags;
     /* a6b */ s8 mThrowsRemaining;
-    /* a6c */ UnkStruct_02039208 mHeadPos;
-    /* a7c */ UnkStruct_02039208 mThrowPos;
-    /* a8c */ UnkStruct_02039208 mFirstParticlePos;
-    /* a9c */ UnkStruct_02039208 mSecondParticlePos;
+    /* a6c */ Vector mHeadPos;
+    /* a7c */ Vector mThrowPos;
+    /* a8c */ Vector mFirstParticlePos;
+    /* a9c */ Vector mSecondParticlePos;
     /* aac */ s32 mAccelPerCall;
     /* ab0 */ s32 mSavedSlotObjectVelocityX;
     /* ab4 */ s8 mIsFlagLatched;
@@ -272,8 +272,8 @@ public:
     /* ae8 */ s8 mParticleKind;
     /* ae9 */ u8 pad_ae9[1];
     /* aea */ s16 mBarrageIndex;
-    /* aec */ UnkStruct_020a4820 mMainCollider;
-    /* b9c */ UnkStruct_020a4820 mHeadCollider;
+    /* aec */ Collider mMainCollider;
+    /* b9c */ Collider mHeadCollider;
     /* c4c */ TileContact mTileContact;
     /* d04 */ s32 mFirstEmitterHandle;
     /* d08 */ s32 mSecondEmitterHandle;

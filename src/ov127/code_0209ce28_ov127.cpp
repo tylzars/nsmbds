@@ -45,7 +45,7 @@ static inline void func_ov127_0209d81c_inline(s32 d, s32 c, s32 b, s16 *a) {
     func_02043604(a, b, c, d);
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 static inline BOOL func_ov127_0209dfc4_inline2(UnkStruct_0209dcac *p);
 
@@ -101,7 +101,7 @@ static inline void func_ov127_0209d81c_inline2(UnkStruct_0209dba8 *p, s16 facing
     s32 bodyTargetAngle;
     if (p->mHandlerFunc != &UnkStruct_0209dba8::AdvanceAlongPath) {
         bodyTargetAngle = (s16) ((vu32) (facingAngle - angleDifference));
-        func_ov127_0209d81c_inline(0x200, 8, bodyTargetAngle, &p->mRotation.mUnk_06);
+        func_ov127_0209d81c_inline(0x200, 8, bodyTargetAngle, &p->mRotation.mAngleY);
     }
 }
 
@@ -185,9 +185,9 @@ BOOL UnkStruct_0209dcac::LoadModelsAndStart() {
     mUnk_08.x = data_0208b748.mUnk_04;
     mUnk_08.y = (s32) data_0208b748.mUnk_08;
     mUnk_08.z = (s32) data_0208b748.mUnk_0c;
-    mUnk_18.mUnk_04 = data_0208b77c.mUnk_04;
-    mUnk_18.mUnk_06 = data_0208b77c.mUnk_06;
-    mUnk_18.mUnk_08 = data_0208b77c.mUnk_08;
+    mUnk_18.mAngleX = data_0208b77c.mUnk_04;
+    mUnk_18.mAngleY = data_0208b77c.mUnk_06;
+    mUnk_18.mAngleZ = data_0208b77c.mUnk_08;
     mDealtCountPtr = 0;
     mVisibleNodeMask = mVisibleNodeMask & ~2;
     EnterReadyState();
@@ -238,8 +238,8 @@ void UnkStruct_0209dcac::DrawModelsWithLights() {
     if (!(data_0208b594 & 1)) {
         return;
     }
-    UnkStruct_02039208 mainLight(0, 0, -0xff8);
-    UnkStruct_02039208 secondLight(0, 0, -0xff8);
+    Vector mainLight(0, 0, -0xff8);
+    Vector secondLight(0, 0, -0xff8);
     u8 emissionLevels[3];
     s32 i;
     s32 boardMaterial;
@@ -596,9 +596,9 @@ void UnkStruct_0209dba8::LoadModelsAndStart() {
     mPos.x = data_0208b748.mUnk_04;
     mPos.y = (s32) data_0208b748.mUnk_08;
     mPos.z = (s32) data_0208b748.mUnk_0c;
-    mRotation.mUnk_04 = data_0208b77c.mUnk_04;
-    mRotation.mUnk_06 = data_0208b77c.mUnk_06;
-    mRotation.mUnk_08 = data_0208b77c.mUnk_08;
+    mRotation.mAngleX = data_0208b77c.mUnk_04;
+    mRotation.mAngleY = data_0208b77c.mUnk_06;
+    mRotation.mAngleZ = data_0208b77c.mUnk_08;
     StartNextPath();
 }
 
@@ -609,10 +609,10 @@ void UnkStruct_0209dba8::AdvanceHandlerAndFacing() {
     mModel.func_ov130_02124e34();
     if (mIsFacingPoint != 0) {
         {
-            UnkStruct_02039208 facingPoint(gFacingPoint.x, gFacingPoint.y, gFacingPoint.z);
+            Vector facingPoint(gFacingPoint.x, gFacingPoint.y, gFacingPoint.z);
             facingAngle = ComputeAngleToPointXZ((&mPos), (&facingPoint));
         }
-        angleDifference = (facingAngle - mRotation.mUnk_06);
+        angleDifference = (facingAngle - mRotation.mAngleY);
         if (angleDifference < -0x3000) {
             angleDifference = -0x3000;
         } else if (angleDifference > 0x3000) {
@@ -637,7 +637,7 @@ void UnkStruct_0209dba8::DrawShadow() {
 void UnkStruct_0209dba8::RefreshModelMatrix() {
     mModel.NopBeforeMatrixRefresh();
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    func_02044888(&data_0208b6e8, mRotation.mUnk_06);
+    func_02044888(&data_0208b6e8, mRotation.mAngleY);
     mModel.mUnk_60 = data_0208b6e8;
 }
 
@@ -656,7 +656,7 @@ void UnkStruct_0209dba8::StartNextPath() {
     mPos.z = firstPoint->z;
     mPointIndex = mPointIndex + 1;
     {
-        UnkStruct_02039208 t = ComputeVectorDifference(&mPos, &mPath->mUnk_04[mPointIndex]);
+        Vector t = ComputeVectorDifference(&mPos, &mPath->mUnk_04[mPointIndex]);
         mDirection.x = t.x;
         mDirection.y = t.y;
         mDirection.z = t.z;
@@ -668,7 +668,7 @@ void UnkStruct_0209dba8::StartNextPath() {
     }
     {
         Vec3 *nextPoint = &mPath->mUnk_04[mPointIndex];
-        UnkStruct_02039208 target;
+        Vector target;
         target.x = nextPoint->x;
         target.y = nextPoint->y;
         target.z = nextPoint->z;
@@ -682,7 +682,7 @@ void UnkStruct_0209dba8::AdvanceAlongPath() {
     s32 absDirectionDepth;
     BOOL arrivedHorizontal;
     BOOL arrivedDepth;
-    func_02043604(&mRotation.mUnk_06, mTargetAngle, 8, 0x100);
+    func_02043604(&mRotation.mAngleY, mTargetAngle, 8, 0x100);
     stepHorizontal = mDirection.x;
     if (stepHorizontal < 0) {
         stepHorizontal = -stepHorizontal;
@@ -699,7 +699,7 @@ void UnkStruct_0209dba8::AdvanceAlongPath() {
         if (mPointIndex < mPath->mUnk_00 - 1) {
             mPointIndex = mPointIndex + 1;
             {
-                UnkStruct_02039208 t = ComputeVectorDifference(&mPos, &mPath->mUnk_04[mPointIndex]);
+                Vector t = ComputeVectorDifference(&mPos, &mPath->mUnk_04[mPointIndex]);
                 mDirection.x = t.x;
                 mDirection.y = t.y;
                 mDirection.z = t.z;
@@ -710,7 +710,7 @@ void UnkStruct_0209dba8::AdvanceAlongPath() {
                 mDirection.z = 0;
             }
             Vec3 *nextPoint = &mPath->mUnk_04[mPointIndex];
-            UnkStruct_02039208 target;
+            Vector target;
             target.x = nextPoint->x;
             target.y = nextPoint->y;
             target.z = nextPoint->z;
@@ -749,9 +749,9 @@ Camera::Camera() {
 }
 
 void Camera::RefreshMatrices() {
-    UnkStruct_02039208 upDirection(mCamUp);
-    UnkStruct_02039208 forwardVector;
-    UnkStruct_02039208 sideVector;
+    Vector upDirection(mCamUp);
+    Vector forwardVector;
+    Vector sideVector;
     VEC_Subtract(&mCamTarget, &mCamPos, &forwardVector);
     if (forwardVector.TryNormalize()) {
         sideVector.SetToCrossProduct(&forwardVector, &upDirection);

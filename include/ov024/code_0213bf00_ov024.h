@@ -15,7 +15,7 @@ class Karon;
 
 typedef BOOL (Karon::*Unk0213f470Fn)();
 
-class UnkStruct_020a4820;
+class Collider;
 
 class Karon : public UnkStruct_020cee34 {
 public:
@@ -30,8 +30,8 @@ public:
     virtual void ReactToPlayerAttack();
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
-    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     virtual void RefreshNodePositionsAfterDraw();
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
     void func_ov024_0213c5b4(void *a);
@@ -51,11 +51,11 @@ public:
     /* 4bc */ UnkStruct_020194e0 mKaronHeadNsbmdAndNsbca;
     /* 564 */ TileContact mUnk_564;
     /* 61c */ UnkStruct_0201d9b8 mUnk_61c;
-    /* 650 */ UnkStruct_02039208 mUnk_650;
-    /* 660 */ UnkStruct_02039208 mUnk_660;
-    /* 670 */ UnkStruct_02039208 mUnk_670;
-    /* 680 */ UnkStruct_02039208 mUnk_680;
-    /* 690 */ UnkStruct_020391f8 mUnk_690;
+    /* 650 */ Vector mUnk_650;
+    /* 660 */ Vector mUnk_660;
+    /* 670 */ Vector mUnk_670;
+    /* 680 */ Vector mUnk_680;
+    /* 690 */ Rotation mUnk_690;
     /* 69c */ Unk0213f470Fn *mCurrentFuncEntry;
     /* 6a0 */ Unk0213f470Fn *mSavedFuncEntry;
     /* 6a4 */ s32 mUnk_6a4;
@@ -100,8 +100,8 @@ extern const Unk0216c014 data_ov024_0213f120;
 extern const Unk0216c014 data_ov024_0213f12c;
 extern const Unk0216c014 data_ov024_0213f138;
 extern const s16 data_ov024_0213f144[12];
-extern const Unk020a47a0 data_ov024_0213f15c;
-extern const Unk020a47a0 data_ov024_0213f178;
+extern const ColliderParams data_ov024_0213f15c;
+extern const ColliderParams data_ov024_0213f178;
 extern const s16 data_ov024_0213f194[18];
 extern Unk0213f470Fn data_ov024_0213fa60;
 extern Unk0213f470Fn data_ov024_0213fa68;

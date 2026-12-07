@@ -8,7 +8,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk0204c9a4W data_ov025_02141a50 = {{func_ov025_0213f044, 0x12d, 0x111}, LoadObjWakameFiles};
 
@@ -35,10 +35,10 @@ s32 ObjWakame::TryInitOnCreate() {
     mScale.x = 0x2400;
     mScale.y = 0x2400;
     mScale.z = 0x2400;
-    mUnk_4a0.mUnk_04 = 0x10000;
-    mUnk_4a0.mUnk_08 = 0x10000;
-    mUnk_4ac.mUnk_04 = 0;
-    mUnk_4ac.mUnk_08 = 0;
+    mUnk_4a0.mX = 0x10000;
+    mUnk_4a0.mY = 0x10000;
+    mUnk_4ac.mX = 0;
+    mUnk_4ac.mY = 0;
     mUnk_4b9 = 0xff;
     mUnk_4b8 = 0;
     mPos.z = -0x180000;

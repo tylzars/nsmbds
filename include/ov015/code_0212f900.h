@@ -15,7 +15,7 @@ class BossPackun;
 
 typedef void (BossPackun::*Unk0213473cFn)(s32);
 
-class UnkStruct_020a4820;
+class Collider;
 
 // BossPackun: packun is the Japanese name of the Piranha Plant.
 class BossPackun : public ReactiveObject {
@@ -32,7 +32,7 @@ public:
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
     virtual void ReactToPlayerAttack();
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     void RefreshNodePositions();
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
     void SetCallbackUser(void *a);
@@ -70,11 +70,11 @@ public:
     /* 60c */ s32 mColliderOffsetY;
     /* 610 */ s32 mColliderHalfWidth;
     /* 614 */ s32 mColliderHalfHeight;
-    /* 618 */ UnkStruct_02039208 mHomePos;
-    /* 628 */ UnkStruct_02039208 mBoundsAnchorPos;
-    /* 638 */ UnkStruct_02039208 mColliderAnchorPos;
-    /* 648 */ UnkStruct_02039208 mUnk_648;
-    /* 658 */ UnkStruct_020391e8 mNearestPlayerOffset;
+    /* 618 */ Vector mHomePos;
+    /* 628 */ Vector mBoundsAnchorPos;
+    /* 638 */ Vector mColliderAnchorPos;
+    /* 648 */ Vector mUnk_648;
+    /* 658 */ PlaneVector mNearestPlayerOffset;
     /* 664 */ s32 mEmitterHandle;
     /* 668 */ s32 mFirstDefeatEmitterHandle;
     /* 66c */ s32 mSecondDefeatEmitterHandle;
@@ -93,9 +93,9 @@ public:
     /* 6a0 */ s32 mUnk_6a0;
     /* 6a4 */ s32 mEntriesRemaining;
     /* 6a8 */ s32 mContactTimer;
-    /* 6ac */ UnkStruct_020391f8 mFirstJointRotation;
-    /* 6b8 */ UnkStruct_020391f8 mSecondJointRotation;
-    /* 6c4 */ UnkStruct_020391f8 mThirdJointRotation;
+    /* 6ac */ Rotation mFirstJointRotation;
+    /* 6b8 */ Rotation mSecondJointRotation;
+    /* 6c4 */ Rotation mThirdJointRotation;
     /* 6d0 */ Unk0213473cFn mCurrentFunc;
     /* 6d8 */ s16 mCurrentFuncStep;
     /* 6da */ s16 mStep;
@@ -126,11 +126,11 @@ public:
     /* 718 */ u8 mIsDefeated;
     /* 719 */ u8 mDefeatFrames;
     /* 71a */ u8 pad_71a[2];
-    /* 71c */ UnkStruct_02039208 mScaleFactor;
+    /* 71c */ Vector mScaleFactor;
 };
 
 void ApplyJointRotations(NNSG3dRS *renderState);
 
-extern const Unk020a47a0 gBossPackunColliderParams;
+extern const ColliderParams gBossPackunColliderParams;
 extern const Vec3 gBoundsAnchorOffset;
 extern u32 data_ov000_020ca8c0;

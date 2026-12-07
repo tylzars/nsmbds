@@ -9,7 +9,7 @@ Process *CreateObjRotCannon();
 class Bombhei;
 typedef BOOL (Bombhei::*Unk0214bcecFn)(s32);
 
-class UnkStruct_020a4820;
+class Collider;
 
 // Bombhei: hei is Japanese for a soldier, so a bomb soldier.
 class Bombhei : public ReactiveObject {
@@ -31,8 +31,8 @@ public:
     virtual s32 ReactToHazard();
     virtual void ReactToProjectile();
     virtual void ReactToGroundPoundDive();
-    virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b);
-    virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b);
+    virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
+    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     BOOL AdvanceSlideAndHalveAtWalls(s32 a);
     BOOL AdvanceMoveAndCountFuse(s32 a);
@@ -63,7 +63,7 @@ public:
     /* 4ba */ u8 mStartTimer;
 };
 
-Process *CreateBombheiByKind(UnkStruct_02039208 *position, s32 kind);
-void ResolveSlidingContact(UnkStruct_020a4820 *ownCollider, UnkStruct_020a4820 *otherCollider);
-void ResolveMovingContact(UnkStruct_020a4820 *ownCollider, UnkStruct_020a4820 *otherCollider);
-void ResolveExplosionContact(UnkStruct_020a4820 *ownCollider, UnkStruct_020a4820 *otherCollider);
+Process *CreateBombheiByKind(Vector *position, s32 kind);
+void ResolveSlidingContact(Collider *ownCollider, Collider *otherCollider);
+void ResolveMovingContact(Collider *ownCollider, Collider *otherCollider);
+void ResolveExplosionContact(Collider *ownCollider, Collider *otherCollider);

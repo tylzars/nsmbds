@@ -40,7 +40,7 @@ public:
     /* 0x0a */ u8 pad_0a[2];
 };
 
-typedef UnkStruct_02039208 UnkStruct_02003080;
+typedef Vector UnkStruct_02003080;
 
 struct UnkStruct_020a0edc;
 struct Unk0201b0e8B;
@@ -94,7 +94,7 @@ public:
     virtual ~UnkStruct_020030a4();
     virtual void RefreshPointsFromOwner();
     void func_0201b88c(s32 a, s32 b, s32 c, s32 d);
-    void func_0201b8c0(UnkStruct_020391e8 a, UnkStruct_020391e8 b);
+    void func_0201b8c0(PlaneVector a, PlaneVector b);
     void func_0201b918(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e);
     void func_0201b964(UnkStruct_020a0edc *a, UnkStruct_020030d8 *b, UnkStruct_020030d8 *c);
 
@@ -108,7 +108,7 @@ public:
     virtual ~UnkStruct_0201afec();
     virtual void RefreshPointsFromOwner();
     virtual void func_v4();
-    void func_0201b67c(UnkStruct_020391e8 a, UnkStruct_020391e8 b);
+    void func_0201b67c(PlaneVector a, PlaneVector b);
     void func_0201b6d4(UnkStruct_020a0edc *a, UnkStruct_020030d8 *b, UnkStruct_020030d8 *c, UnkStruct_020030d8 *d,
                        UnkStruct_020030d8 *e);
 
@@ -129,9 +129,8 @@ public:
     void func_0201bc00(s32 a);
     void func_0201bc18(s32 a);
     void func_0201bc30(s32 a, s32 b);
-    void SetupFromRecord(UnkStruct_020a0edc *a, Unk0201bc50A *b, const UnkStruct_02039208 *c);
-    void SetupFromArgs(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e, s32 f, s16 g, u8 h,
-                       const UnkStruct_02039208 *i);
+    void SetupFromRecord(UnkStruct_020a0edc *a, Unk0201bc50A *b, const Vector *c);
+    void SetupFromArgs(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e, s32 f, s16 g, u8 h, const Vector *i);
 
     /* 0x58 */ UnkStruct_020030d8 mUnk_58;
     /* 0x64 */ s32 mUnk_64;
@@ -192,8 +191,8 @@ struct Unk0200b510A {
 
 class UnkStruct_0200b39c {
 public:
-    void func_0200b39c(s32 a, s32 b, s32 c, u8 d, u8 e, UnkStruct_020391e8 *f, u16 g, void *h, u8 i);
-    void func_0200b3f4(s32 a, s32 b, u8 c, u8 d, u8 e, UnkStruct_020391e8 *f, u16 g, void *h, u8 i);
+    void func_0200b39c(s32 a, s32 b, s32 c, u8 d, u8 e, PlaneVector *f, u16 g, void *h, u8 i);
+    void func_0200b3f4(s32 a, s32 b, u8 c, u8 d, u8 e, PlaneVector *f, u16 g, void *h, u8 i);
     s32 AdvanceEntryTable();
     void SetupEntryTable(void *a, s32 b, u8 c, s32 d, u16 e);
 

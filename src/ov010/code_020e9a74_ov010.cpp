@@ -4,7 +4,7 @@
 #include "ov010/code_020e9620.h"
 #include "ov010/code_020d9fe4.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Unk02126e2c data_ov010_02126e2c = {CreateWavePlatform, 0xd700b0, func_ov010_020e9a54};
 
@@ -39,7 +39,7 @@ void RiderPlatform::UpdateAngleFromWave() {
     s16 amplitude = mWaveAmplitude;
     sineValue = data_02080304[((u16) waveAngle >> 4) * 2];
     sineValue = (s32) sineValue;
-    mRotation.mUnk_08 = sineValue * amplitude >> 12;
+    mRotation.mAngleZ = sineValue * amplitude >> 12;
     mWaveAngle = waveAngle + 0x1200;
     amplitude = amplitude - (s16) ((amplitude >> 2) + 4);
     if (amplitude < 0) {

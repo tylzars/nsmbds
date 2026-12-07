@@ -105,13 +105,13 @@ static inline Unk0213d88cFn func_ov026_0213bf00_inline17() {
     return (Unk0213d88cFn) &Hanabi::func_ov026_0213ca74;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 const s16 data_ov026_0213d780[2] = {0x1800, -0x1800};
 const s16 data_ov026_0213d784[2] = {0x800, -0x800};
 const Unk0216c014 data_ov026_0213d788 = {0, 0, 0};
 const Unk0216c014 data_ov026_0213d794 = {0, 0x6000, 0x6000};
-const Unk020a47a0 data_ov026_0213d7a0 = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0x293, -2, 0, func_ov000_02098c78};
+const ColliderParams data_ov026_0213d7a0 = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0x293, -2, 0, func_ov000_02098c78};
 
 Unk0204c9a4W data_ov026_0213d878 = {{func_ov026_0213d72c, 0x95, 0xad}, LoadHanabiFiles};
 
@@ -191,8 +191,8 @@ BOOL Hanabi::func_ov026_0213d2b4() {
             v2 = v2 << 2;
             StartSoundIdUnlessRunning(0x3e, &mPos);
         }
-        mRotation.mUnk_06 = mRotation.mUnk_06 + v2;
-        if (mRotation.mUnk_06 == data_ov000_020c4ec8[mFacing]) {
+        mRotation.mAngleY = mRotation.mAngleY + v2;
+        if (mRotation.mAngleY == data_ov000_020c4ec8[mFacing]) {
             if (mUnk_4f0 != 0) {
                 SetCurrentFunc(func_ov026_0213bf00_inline5());
             } else {
@@ -224,7 +224,7 @@ BOOL Hanabi::func_ov026_0213cfe0() {
         mVelocity.x = 0;
         mVelocity.y = 0x2000;
         mVelocity.z = 0;
-        mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
+        mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
         mUnk_4ec = 0x120;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
@@ -316,7 +316,7 @@ BOOL Hanabi::func_ov026_0213cc44() {
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
-        mRotation.mUnk_06 = 0;
+        mRotation.mAngleY = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         mUnk_4e0 = func_02022890(mUnk_4e0, 0xb0, mUnk_4cc, 0, 0, 0, 0);
@@ -345,7 +345,7 @@ BOOL Hanabi::func_ov026_0213cb64() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         AdvancePositionByAngle();
-        mRotation.mUnk_06 = mRotation.mUnk_06 + (data_ov000_020c4ed0[mFacing] << 2);
+        mRotation.mAngleY = mRotation.mAngleY + (data_ov000_020c4ed0[mFacing] << 2);
         if (mUnk_4ec == 0) {
             SetCurrentFunc(func_ov026_0213bf00_inline17());
             return TRUE;
@@ -358,7 +358,7 @@ BOOL Hanabi::func_ov026_0213cb64() {
 BOOL Hanabi::func_ov026_0213ca74() {
     if (mCurrentFuncStep == 0) {
         {
-            UnkStruct_02039208 a = ComputeVectorSum(&mPos, &mCenterOffset);
+            Vector a = ComputeVectorSum(&mPos, &mCenterOffset);
             CreateEmitterAt(0xb2, &a);
             CreateEmitterAt(0xb3, &a);
             CreateEmitterAt(0xb4, &a);
@@ -366,7 +366,7 @@ BOOL Hanabi::func_ov026_0213ca74() {
         StartSoundId(0x41, &mPos);
         mUnk_4f1 = 0;
         mCollider.mUnk_14.mUnk_11 = 10;
-        mCollider.mUnk_14.mUnk_12 = 0x13;
+        mCollider.mUnk_14.mCategoryMask = 0x13;
         mCollider.mUnk_14.mUnk_14 = 0;
         mCollider.mUnk_14.mHalfWidth = 0x12000;
         mCollider.mUnk_14.mHalfHeight = 0x12000;
@@ -412,7 +412,7 @@ s32 Hanabi::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     mFacing = func_ov000_0209acd4(this, &mPos);
-    mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x8000;
     mCenterOffset.z = 0;
@@ -455,7 +455,7 @@ BOOL Hanabi::AdvanceNormalState() {
     return TRUE;
 }
 
-void Hanabi::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
+void Hanabi::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     u8 v1 = (a->mUnk_3c[0] & 0x80000000) >> 31;
     s32 v2 = func_ov000_0209a80c(a, 0x480, 1, 0);
     if (v2 != 0) {
@@ -486,7 +486,7 @@ BOOL Hanabi::func_ov026_0213c5e4(ReactiveObject *a) {
     if (a->func_v25(this, 0, 0x4000, 0) != 0) {
         u8 v1 = IsRightOfOther(a);
         mUnk_3d2 = 2;
-        mUnk_4ee = mRotation.mUnk_06;
+        mUnk_4ee = mRotation.mAngleY;
         if (mFacing != v1) {
             mUnk_4ee = data_ov000_020c4ec8[v1];
         }
@@ -495,7 +495,7 @@ BOOL Hanabi::func_ov026_0213c5e4(ReactiveObject *a) {
     return FALSE;
 }
 
-void Hanabi::ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b) {
+void Hanabi::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
     if (b->mKindNumber == 0x79) {
         func_ov026_0213d1a0();
         return;
@@ -519,7 +519,7 @@ void Hanabi::ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b) {
 
 void Hanabi::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
     ReactiveObject::StartDefeatedFlight(a, b, c, d);
-    mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
 }
 
 void Hanabi::ReactToStomp() {
@@ -545,21 +545,21 @@ void Hanabi::ReactToProjectile() {
 }
 
 s32 Hanabi::DrawObject() {
-    UnkStruct_02039208 a = mPos;
-    UnkStruct_020391f8 b = mRotation;
+    Vector a = mPos;
+    Rotation b = mRotation;
     if (func_ov026_0213c1d4_inline(&mCurrentFunc, func_ov026_0213bf00_inline23())) {
         return TRUE;
     }
     if (mUnk_3d2 != 0) {
-        b.mUnk_06 = mUnk_4ee;
+        b.mAngleY = mUnk_4ee;
     }
     func_ov000_020a04c0(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-    func_02044888(&data_0208b6e8, b.mUnk_06);
+    func_02044888(&data_0208b6e8, b.mAngleY);
     ConcatTranslationMatrix(&data_0208b6e8, 0, 0x8000, 0);
-    func_020448b4(&data_0208b6e8, b.mUnk_04);
+    func_020448b4(&data_0208b6e8, b.mAngleX);
     ConcatTranslationMatrix(&data_0208b6e8, 0, -0x8000, 0);
-    func_0204485c(&data_0208b6e8, b.mUnk_08);
+    func_0204485c(&data_0208b6e8, b.mAngleZ);
     RefreshDrawScale();
     mHanabiNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
     if (mUnk_4f4 != 0) {
@@ -580,16 +580,16 @@ s32 Hanabi::Release() {
     return TRUE;
 }
 
-void func_ov026_0213c030(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
+void func_ov026_0213c030(Collider *a, Collider *b) {
     Hanabi *v1 = (Hanabi *) a->mOwner;
     ReactiveObject *v2 = (ReactiveObject *) b->mOwner;
     u8 v3 = v1->IsLeftOfOther(v2);
-    UnkStruct_020391e8 *v4 = &a->mUnk_30;
-    UnkStruct_020391e8 *v5 = &b->mUnk_30;
-    v1->mOwnContactPoint.mUnk_04 = v4->mUnk_04;
-    v1->mOwnContactPoint.mUnk_08 = v4->mUnk_08;
-    v1->mOtherContactPoint.mUnk_04 = v5->mUnk_04;
-    v1->mOtherContactPoint.mUnk_08 = v5->mUnk_08;
+    PlaneVector *v4 = &a->mUnk_30;
+    PlaneVector *v5 = &b->mUnk_30;
+    v1->mOwnContactPoint.mX = v4->mX;
+    v1->mOwnContactPoint.mY = v4->mY;
+    v1->mOtherContactPoint.mX = v5->mX;
+    v1->mOtherContactPoint.mY = v5->mY;
     if (v2->mGroup == 2) {
         if ((b->mUnk_14.mUnk_14 & 0x400) == 0) {
             return;

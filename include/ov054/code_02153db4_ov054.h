@@ -31,7 +31,7 @@ public:
     virtual void ReactToEnemyContact();
     BOOL func_ov054_02154918();
     BOOL func_ov054_02154b44();
-    BOOL func_ov054_02154b8c(UnkStruct_02039208 *a, Unk0216d030A *b, s32 c);
+    BOOL func_ov054_02154b8c(Vector *a, Unk0216d030A *b, s32 c);
     BOOL func_ov054_02154c14();
     void func_ov054_02154c4c();
     void AdvanceCurrentFuncOrDefault();
@@ -39,9 +39,9 @@ public:
 
     /* 4a0 */ UnkStruct_0200abc4 mUnk_4a0;
     /* 4cc */ Unk0216d030Fn *mCurrentFuncEntry;
-    /* 4d0 */ UnkStruct_02039208 mUnk_4d0;
-    /* 4e0 */ UnkStruct_02039208 mUnk_4e0;
-    /* 4f0 */ UnkStruct_02039208 mUnk_4f0;
+    /* 4d0 */ Vector mUnk_4d0;
+    /* 4e0 */ Vector mUnk_4e0;
+    /* 4f0 */ Vector mUnk_4f0;
     /* 500 */ u8 pad_500[4];
     /* 504 */ s32 mUnk_504;
     /* 508 */ s32 mUnk_508;
@@ -87,7 +87,7 @@ public:
     BOOL func_ov054_02155be0();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0216d168Fn *a);
-    BOOL func_ov054_02155e10(UnkStruct_020a4820 *a, SlotPlayer *b);
+    BOOL func_ov054_02155e10(Collider *a, SlotPlayer *b);
     static BOOL LoadJumpStepNsbmd();
 
     /* 4a0 */ Unk0216d168Fn *mCurrentFuncEntry;
@@ -95,7 +95,7 @@ public:
     /* 4a8 */ s32 mUnk_4a8;
     /* 4ac */ s32 mUnk_4ac;
     /* 4b0 */ s32 mUnk_4b0;
-    /* 4b4 */ UnkStruct_02039208 mUnk_4b4;
+    /* 4b4 */ Vector mUnk_4b4;
     /* 4c4 */ s32 mUnk_4c4[2];
     /* 4cc */ s32 mUnk_4cc[2];
     /* 4d4 */ s32 mUnk_4d4;

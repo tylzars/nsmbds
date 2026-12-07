@@ -96,7 +96,7 @@ static inline BOOL func_ov018_0212fbd4_inline(Unk0213250cFn *a, Unk0213250cFn *b
     return *a == *b;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 const u16 gBosspukuJumpVelocities[4] = {0x6000, 0x6200, 0x6400, 0x6800};
 const s32 gBosspukuKnockBackSpeed[2] = {0x2000, -0x2000};
@@ -105,7 +105,7 @@ const Unk0216c014 data_ov018_021323bc = {0, 0, -0x10000};
 const Vec3 gNodeOffset = {0, -0x4000, 0};
 const s32 gBosspukuScoreKindByDamageLevel[4] = {4, 5, 6, 6};
 const s32 gBosspukuMoveVelocityByLevel[3][2] = {{0x2800, -0x2800}, {0x3800, -0x3800}, {0x4800, -0x4800}};
-const Unk020a47a0 gBosspukuColliderParams = {-0x4000, 0, 0x10000, 0xa000, 5, 0, 0x93, -2, 0, func_ov000_02098c78};
+const ColliderParams gBosspukuColliderParams = {-0x4000, 0, 0x10000, 0xa000, 5, 0, 0x93, -2, 0, func_ov000_02098c78};
 const u8 gBosspukuActionOrders[8][4] = {{0, 2, 1, 3}, {1, 3, 2, 0}, {3, 2, 1, 0}, {2, 0, 3, 1},
                                         {1, 3, 0, 2}, {2, 1, 0, 3}, {0, 2, 3, 1}, {3, 0, 1, 2}};
 const s32 gBosspukuFogStartAdjustments[11] = {-0x14, -0x14, -0x14, -0x14, -0xa, 0, 5, 0xa, 0xf, 0x14, 0x32};
@@ -160,10 +160,10 @@ void Bosspuku::AddDamageAndStartHurt(s32 amount) {
     mAnimationKind = 2;
 }
 
-void Bosspuku::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
+void Bosspuku::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     SlotPlayer *p = (SlotPlayer *) b;
-    UnkStruct_02039208 *q = &p->mPos;
-    UnkStruct_02039208 v;
+    Vector *q = &p->mPos;
+    Vector v;
     v.x = q->x;
     v.y = q->y;
     v.z = q->z;
@@ -176,9 +176,9 @@ void Bosspuku::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b
     s32 r = 0;
     if (GetBlueShellSlideKind(b) == 1) {
         s32 i = func_ov000_0209acd4(this, &mPos);
-        UnkStruct_020391e8 w;
-        w.mUnk_04 = gBosspukuKnockBackSpeed[i];
-        w.mUnk_08 = 0x2000;
+        PlaneVector w;
+        w.mX = gBosspukuKnockBackSpeed[i];
+        w.mY = 0x2000;
         p->KnockBackOrNudgeLight(&w);
         mKnockBackTimer = 8;
         StartSoundId(0x151, &mPos);
@@ -239,7 +239,7 @@ void Bosspuku::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b
                 }
                 mGiantContactHandled = 1;
                 mUnk_1d0.mContactFlags = 0;
-                UnkStruct_02039208 u(mPos);
+                Vector u(mPos);
                 if (mFacing == 0) {
                     if (mPos.x > v.x) {
                         u.x = u.x - 0x10000;
@@ -289,8 +289,8 @@ void Bosspuku::ReactToBlueShellSlide() {
         return;
     }
     SlotPlayer *p = GetObjectBySlot(mOwnerSlot);
-    UnkStruct_02039208 *q = &p->mPos;
-    UnkStruct_02039208 v;
+    Vector *q = &p->mPos;
+    Vector v;
     v.x = q->x;
     v.y = q->y;
     v.z = q->z;
@@ -313,8 +313,8 @@ void Bosspuku::ReactToGroundPoundDive() {
         return;
     }
     SlotPlayer *p = GetObjectBySlot(mOwnerSlot);
-    UnkStruct_02039208 *q = &p->mPos;
-    UnkStruct_02039208 v;
+    Vector *q = &p->mPos;
+    Vector v;
     v.x = q->x;
     v.y = q->y;
     v.z = q->z;
@@ -428,26 +428,26 @@ BOOL Bosspuku::AdvanceMoveBetweenLimits(s32 a) {
         }
         mFacing = (mVelocity.x & 0x80000000) >> 31;
         if (mTargetVelocity.x > 0 && mVelocity.x > -0x200) {
-            mRotation.mUnk_06 += 0x800;
+            mRotation.mAngleY += 0x800;
             s16 m = data_ov000_020c4ec8[0];
-            if (mRotation.mUnk_06 > m) {
-                mRotation.mUnk_06 = m;
+            if (mRotation.mAngleY > m) {
+                mRotation.mAngleY = m;
             }
         } else if (mTargetVelocity.x < 0 && mVelocity.x < 0x200) {
-            mRotation.mUnk_06 -= 0x800;
+            mRotation.mAngleY -= 0x800;
             s16 m = data_ov000_020c4ec8[1];
-            if (mRotation.mUnk_06 < m) {
-                mRotation.mUnk_06 = m;
+            if (mRotation.mAngleY < m) {
+                mRotation.mAngleY = m;
             }
         }
         s32 v = mVelocity.x;
         if ((v < 0 ? -v : v) > 0x1000) {
             s16 w = func_02043b6c(-mVelocity.y, v * data_ov000_020c4ec4[mFacing]);
-            mRotation.mUnk_04 = w;
-            func_02043604(&mRotation.mUnk_04, w, 0x40, 0x800);
+            mRotation.mAngleX = w;
+            func_02043604(&mRotation.mAngleX, w, 0x40, 0x800);
         }
         mBosspukuNsbmdAndNsbca.mUnk_90.func_0201feb8();
-        if (mRotation.mUnk_06 == data_ov000_020c4ec8[mFacing]) {
+        if (mRotation.mAngleY == data_ov000_020c4ec8[mFacing]) {
             BOOL k = 1;
             if (mFacing == 0) {
                 if (mPos.x > mViewRightX - 0x70000) {
@@ -479,11 +479,11 @@ BOOL Bosspuku::AdvanceDiveThenRise(s32 a) {
         s8 v7 = p->mOwnerSlot;
         AdvancePosByVelocity();
         ApproachTargetVelocityY();
-        UnkStruct_02039208 *e = &data_ov000_020caed8[v7];
+        Vector *e = &data_ov000_020caed8[v7];
         mPos.x += e->x;
         s32 g = data_ov000_020cae0c[gCurrentSlot];
         if (mPos.y + 0xc000 > g) {
-            UnkStruct_02039208 x(mPos.x, g, mPos.z);
+            Vector x(mPos.x, g, mPos.z);
             s32 h = 0x1800;
             CreateEmitterAt(0x10e, &x);
             CreateEmitterAt(0x10f, &x);
@@ -499,8 +499,8 @@ BOOL Bosspuku::AdvanceDiveThenRise(s32 a) {
             mVerticalTarget = 0x4e00;
         }
         s16 t = func_02043b6c(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]);
-        mRotation.mUnk_04 = t;
-        func_02043604(&mRotation.mUnk_04, t, 8, 0x1000);
+        mRotation.mAngleX = t;
+        func_02043604(&mRotation.mAngleX, t, 8, 0x1000);
         mBosspukuNsbmdAndNsbca.mUnk_90.func_0201feb8();
     }
     return 1;
@@ -529,9 +529,9 @@ BOOL Bosspuku::AdvanceJumpArc(s32 a) {
     } else {
         AdvancePosByVelocity();
         ApproachTargetVelocityY();
-        if (mRotation.mUnk_04 != 0) {
+        if (mRotation.mAngleX != 0) {
             func_02043b6c(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]);
-            func_02043604(&mRotation.mUnk_04, 0, 8, 0x2000);
+            func_02043604(&mRotation.mAngleX, 0, 8, 0x2000);
         }
         u32 v = 0;
         if (mGiantContactHandled == 0 && mPos.x > mViewLeftX + 0x20000 && mPos.x < mViewRightX - 0x20000 &&
@@ -543,7 +543,7 @@ BOOL Bosspuku::AdvanceJumpArc(s32 a) {
         if (v != 0) {
             StartSoundId(0x1b1, &mPos);
             StartShakeOnMatchingSlots(4, mContainingRectId);
-            UnkStruct_02039208 w(mNodeOffsetPosition);
+            Vector w(mNodeOffsetPosition);
             w.y = w.y - 0x18000;
             CreateSecondEmitterAt(11, w);
             CreateSecondEmitterAt(12, w);
@@ -557,7 +557,7 @@ BOOL Bosspuku::AdvanceJumpArc(s32 a) {
             }
             s32 v6 = data_ov000_020cae0c[gCurrentSlot];
             if (mPos.y + 0xc000 < v6) {
-                UnkStruct_02039208 x(mPos.x, v6, mPos.z);
+                Vector x(mPos.x, v6, mPos.z);
                 s32 h = 0x1800;
                 CreateEmitterAt(0x10e, &x);
                 CreateEmitterAt(0x10f, &x);
@@ -609,7 +609,7 @@ BOOL Bosspuku::AdvanceDefeatSquash(s32 a) {
             mSquashScale.x -= 0x400;
             mSquashScale.y += 0x200;
         }
-        UnkStruct_02039208 v(mSquashScale);
+        Vector v(mSquashScale);
         if (v.y <= 0) {
             v.y = 0x200;
         }
@@ -698,14 +698,14 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
             case 4:
                 this->AdvanceVelocityY();
                 this->AdvancePositionByAngle();
-                if ((u16) mRotation.mUnk_08 < 0x8000) {
-                    mRotation.mUnk_08 += 0x450;
-                    if ((u16) mRotation.mUnk_08 >= 0x8000) {
-                        mRotation.mUnk_08 = -0x8000;
+                if ((u16) mRotation.mAngleZ < 0x8000) {
+                    mRotation.mAngleZ += 0x450;
+                    if ((u16) mRotation.mAngleZ >= 0x8000) {
+                        mRotation.mAngleZ = -0x8000;
                     }
                 }
                 if (mPos.y < data_ov000_020cae0c[gCurrentSlot] && mDefeatStep == 2) {
-                    UnkStruct_02039208 v(mPos);
+                    Vector v(mPos);
                     CreateWithStartValues(0x5d, 0, &v, 0, 0, 0);
                     mDefeatStep = 3;
                     mDefeatTimerRunning = 0;
@@ -720,7 +720,7 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
                 }
                 if (mPos.y - 0x10000 < data_ov000_020cae0c[gCurrentSlot] && mUnk_579 == 0) {
                     mUnk_579 = 1;
-                    UnkStruct_02039208 x(mPos.x, data_ov000_020cae0c[gCurrentSlot], mPos.z);
+                    Vector x(mPos.x, data_ov000_020cae0c[gCurrentSlot], mPos.z);
                     s32 h = 0x1800;
                     CreateEmitterAt(0x10e, &x);
                     CreateEmitterAt(0x10f, &x);
@@ -729,7 +729,7 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
                     CreateWithStartValues(0x12e, 0, &x, 0, &h, 0);
                     StartSoundId(0x173, &mPos);
                     func_ov054_021646e0(mPos.x, 3);
-                    UnkStruct_02039208 y(mPos);
+                    Vector y(mPos);
                     CreateWithStartValues(0x5d, 0, &y, 0, 0, 0);
                     mDefeatStep = 3;
                     mDefeatTimerRunning = 0;
@@ -808,7 +808,7 @@ void Bosspuku::AdvanceCurrentFunc(s32 a) {
 }
 
 Unk02130324 *Bosspuku::CreateChild(s32 a) {
-    UnkStruct_02039208 v(mChildCreatePos.x, mChildCreatePos.y, 0x80000);
+    Vector v(mChildCreatePos.x, mChildCreatePos.y, 0x80000);
     Unk02130324 *r = (Unk02130324 *) CreateWithStartValues(0x88, a | 0x10, &v, 0, 0, 0);
     mActorActive[a] = 0;
     return r;
@@ -939,7 +939,7 @@ BOOL Bosspuku::AdvanceNormalState() {
     Unk0213250cFn t = func_ov018_0212f900_inline13();
     if (!func_ov018_0212fbd4_inline(&mCurrentFunc, &t)) {
         {
-            UnkStruct_02039208 v(mNodeOffsetPosition);
+            Vector v(mNodeOffsetPosition);
             func_0202004c(&v);
         }
         func_0202002c(1);
@@ -958,7 +958,7 @@ s32 Bosspuku::TryInitOnCreate() {
     mScale.y = 0x14cc;
     mScale.z = 0x14cc;
     mFacing = func_ov000_0209acd4(this, &mPos);
-    mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
+    mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
     mCenterOffset.x = 0;
     mCenterOffset.y = 0;
     mCenterOffset.z = 0;
@@ -1025,11 +1025,11 @@ void Bosspuku::RefreshNodeOffsetPosition() {
 }
 
 s32 Bosspuku::DrawObject() {
-    UnkStruct_02039208 a(mPos);
-    UnkStruct_020391f8 b = mRotation;
+    Vector a(mPos);
+    Rotation b = mRotation;
     func_ov000_020a04c0(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-    ConcatRotationsYXZ(&data_0208b6e8, b.mUnk_04, b.mUnk_06, b.mUnk_08);
+    ConcatRotationsYXZ(&data_0208b6e8, b.mAngleX, b.mAngleY, b.mAngleZ);
     if (mDrawScaleOverride == 0) {
         RefreshDrawScale();
     }

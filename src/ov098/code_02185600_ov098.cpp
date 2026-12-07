@@ -22,7 +22,7 @@ static inline s8 *func_ov098_02186124_inline(u8 i) {
     return &data_ov000_020c4ec4[i];
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 Process *func_ov098_02186664(void) {
     return new UnkStruct_021894a8();
@@ -133,7 +133,7 @@ void UnkStruct_021894a8::AdvanceCurrentFuncOrDefault() {
 }
 
 void UnkStruct_021894a8::CreateContent() {
-    UnkStruct_02039208 createPos(mPos.x, mPos.y, 0);
+    Vector createPos(mPos.x, mPos.y, 0);
     s32 strikeCode = mStrikeKind == 1 ? 2 : 3;
     u32 contentFlags = 0x20000000;
     if (mContentKind == 0) {
@@ -142,7 +142,7 @@ void UnkStruct_021894a8::CreateContent() {
     mContentObjectId =
         func_ov000_0209e49c(&createPos, mContentKind, mStrikerSlot, contentFlags | (strikeCode << 18), 0, 0)->mUnk_004;
     if (mContentKind == 3) {
-        gTileMapView->MarkTileChanged(mTilePos.mUnk_04, mTilePos.mUnk_08);
+        gTileMapView->MarkTileChanged(mTilePos.mX, mTilePos.mY);
     }
 }
 
@@ -180,7 +180,7 @@ void UnkStruct_021894a8::UpdateContentOffsetAndPos() {
 
 void UnkStruct_021894a8::KnockBackSlot(s32 slot) {
     SlotPlayer *slotObject = GetObjectBySlot(slot);
-    UnkStruct_020391e8 knockVector(
+    PlaneVector knockVector(
         *func_ov098_02186124_inline((slotObject->mPos.x - mPos.x & (vu32) 0x80000000) >> 31) * 0xc00, 0x3000);
     slotObject->TryKnockBackHeavy(&knockVector, 0);
 }
@@ -288,9 +288,9 @@ s32 UnkStruct_021894a8::TryCreateModelsOrLocateTex() {
 }
 
 s32 UnkStruct_021894a8::TryInitOnCreate() {
-    mTilePos.mUnk_04 = mPos.x >> 12;
-    mTilePos.mUnk_08 = -(mPos.y >> 12);
-    if (gTileMapView->IsTileChanged(mTilePos.mUnk_04, mTilePos.mUnk_08) != 0) {
+    mTilePos.mX = mPos.x >> 12;
+    mTilePos.mY = -(mPos.y >> 12);
+    if (gTileMapView->IsTileChanged(mTilePos.mX, mTilePos.mY) != 0) {
         return FALSE;
     }
     if (func_v13(0x40, data_0208b720) == 0) {
@@ -316,10 +316,10 @@ s32 UnkStruct_021894a8::TryInitOnCreate() {
         mCurve.func_ov010_020cd644(0, 0);
         startedCount++;
     }
-    UnkStruct_020391e8 endOffset;
+    PlaneVector endOffset;
     mCurve.GetEndOffset(&endOffset);
-    mPos.x = endOffset.mUnk_04 + mCurveStartPos.x;
-    mPos.y = endOffset.mUnk_08 + mCurveStartPos.y - 0x7000;
+    mPos.x = endOffset.mX + mCurveStartPos.x;
+    mPos.y = endOffset.mY + mCurveStartPos.y - 0x7000;
     mContentObject = 0;
     mContentObjectId = 0;
     mUnk_6e4 = 0;
@@ -346,12 +346,12 @@ s32 UnkStruct_021894a8::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mEndBoundsSize.mUnk_04 = 0xc0;
-    mEndBoundsSize.mUnk_08 = 0x200;
-    mBoundsOffset.mUnk_04 = 0;
-    mBoundsOffset.mUnk_08 = 0;
-    mViewBoundsSize.mUnk_04 = 0;
-    mViewBoundsSize.mUnk_08 = 0;
+    mEndBoundsSize.mX = 0xc0;
+    mEndBoundsSize.mY = 0x200;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0;
+    mViewBoundsSize.mX = 0;
+    mViewBoundsSize.mY = 0;
     mBoundsScale.x = mScale.x;
     mBoundsScale.y = mScale.y;
     mBoundsScale.z = mScale.z;
@@ -372,10 +372,10 @@ BOOL UnkStruct_021894a8::AdvanceNormalState() {
         mUnk_6e0 = mUnk_6e0 - 1;
     }
     mCurve.Update();
-    UnkStruct_020391e8 endOffset;
+    PlaneVector endOffset;
     mCurve.GetEndOffset(&endOffset);
-    mPos.x = endOffset.mUnk_04 + mCurveStartPos.x;
-    mPos.y = endOffset.mUnk_08 + mCurveStartPos.y - 0x7000;
+    mPos.x = endOffset.mX + mCurveStartPos.x;
+    mPos.y = endOffset.mY + mCurveStartPos.y - 0x7000;
     AdvanceCurrentFuncOrDefault();
     UpdateContentOffsetAndPos();
     mBounds.RefreshBounds();
@@ -396,17 +396,17 @@ BOOL UnkStruct_021894a8::AdvanceNormalState() {
 s32 UnkStruct_021894a8::DrawObject() {
     mCurve.FlushAndDraw();
     if (mIsHidden == 0) {
-        UnkStruct_02039208 drawPos = mPos;
-        UnkStruct_020391f8 drawAngles = mRotation;
+        Vector drawPos = mPos;
+        Rotation drawAngles = mRotation;
         if (mIsUsed == 0) {
-            drawPos.y += 0x8000 - (data_02080304[(((u16) mRotation.mUnk_04 >> 4) << 1) + 1] << 3);
+            drawPos.y += 0x8000 - (data_02080304[(((u16) mRotation.mAngleX >> 4) << 1) + 1] << 3);
             func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-            ConcatRotationsYXZ(&data_0208b6e8, drawAngles.mUnk_04, drawAngles.mUnk_06, drawAngles.mUnk_08);
+            ConcatRotationsYXZ(&data_0208b6e8, drawAngles.mAngleX, drawAngles.mAngleY, drawAngles.mAngleZ);
             mUnk_3f4.mUnk_60 = data_0208b6e8;
             mUnk_3f4.DrawWithScale(&mScale);
         } else {
             func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-            ConcatRotationsYXZ(&data_0208b6e8, drawAngles.mUnk_04, drawAngles.mUnk_06, drawAngles.mUnk_08);
+            ConcatRotationsYXZ(&data_0208b6e8, drawAngles.mAngleX, drawAngles.mAngleY, drawAngles.mAngleZ);
             mIHatenaBlockNsbmd.mUnk_60 = data_0208b6e8;
             mIHatenaBlockNsbmd.DrawWithScale(&mScale);
         }

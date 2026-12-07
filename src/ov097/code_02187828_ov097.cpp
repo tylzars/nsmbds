@@ -18,7 +18,7 @@
 #include "code_02044cc8.h"
 #include "code_01ffc968.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline Vector::Vector() {}
 
 inline UnkStruct_02019c18::UnkStruct_02019c18() {}
 
@@ -52,9 +52,9 @@ void WriteWNegiNodeRotation(NNSG3dRS *a) {
         return;
     }
     a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
-    WriteRotationMatrixZ(&data_0208b6e8, v1->mUnk_578.mUnk_08);
-    func_02044888(&data_0208b6e8, v1->mUnk_578.mUnk_06);
-    func_020448b4(&data_0208b6e8, v1->mUnk_578.mUnk_04);
+    WriteRotationMatrixZ(&data_0208b6e8, v1->mUnk_578.mAngleZ);
+    func_02044888(&data_0208b6e8, v1->mUnk_578.mAngleY);
+    func_020448b4(&data_0208b6e8, v1->mUnk_578.mAngleX);
     CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
 }
 
@@ -114,7 +114,7 @@ void UnkStruct_02188aac::func_ov097_021881cc() {
     u16 v1 = mUnk_590;
     s32 v2 = mUnk_596;
     s32 v3 = data_02080304[(v1 >> 4) * 2];
-    mRotation.mUnk_08 = (s32) ((u32) v3 * v2) >> 12;
+    mRotation.mAngleZ = (s32) ((u32) v3 * v2) >> 12;
 }
 
 void UnkStruct_02188aac::func_ov097_021880e4(s32 a, s32 b) {
@@ -163,14 +163,14 @@ BOOL UnkStruct_02188aac::func_ov097_02187ef4(s32 a) {
         mCurrentFuncStep = v1 + 1;
         mUnk_590 = 0;
         mUnk_594 = mUnk_590;
-        mRotation.mUnk_08 = 0;
+        mRotation.mAngleZ = 0;
     } else if (v1 != -1) {
         s32 v2;
         s32 v3;
         s32 v4;
         s32 v5 = func_ov097_021881fc(&v2, &v3, &v4);
         if (v5 != 0 && mUnk_5a1 == 0) {
-            s32 v6 = mRotation.mUnk_08;
+            s32 v6 = mRotation.mAngleZ;
             s32 v7 = mUnk_4a8.mUnk_18 * data_02080304[((u16) v6 >> 4) * 2 + 1];
             if (v6 < 0) {
                 s32 v8 = v7 >> 14;
@@ -230,10 +230,10 @@ s32 UnkStruct_02188aac::TryInitOnCreate() {
         return FALSE;
     }
     mPendingReactions = 1;
-    mEndBoundsSize.mUnk_04 = 0x400;
-    mEndBoundsSize.mUnk_08 = 0x400;
-    mViewBoundsSize.mUnk_04 = 0x100;
-    mViewBoundsSize.mUnk_08 = 0xa0;
+    mEndBoundsSize.mX = 0x400;
+    mEndBoundsSize.mY = 0x400;
+    mViewBoundsSize.mX = 0x100;
+    mViewBoundsSize.mY = 0xa0;
     mUnk_5a1 = 0;
     mUnk_596 = 0;
     v1 = mUnk_08;
@@ -261,9 +261,9 @@ s32 UnkStruct_02188aac::TryInitOnCreate() {
     }
     SetRenderObjectCallback(WriteWNegiNodeRotation);
     func_ov097_02188460(this);
-    mUnk_578.mUnk_04 = 0;
-    mUnk_578.mUnk_06 = 0;
-    mUnk_578.mUnk_08 = 0;
+    mUnk_578.mAngleX = 0;
+    mUnk_578.mAngleY = 0;
+    mUnk_578.mAngleZ = 0;
     mUnk_484.func_ov097_0218775c(v5 - 0x8000);
     if (v6 == 0) {
         mUnk_59e = 0x400;
@@ -285,8 +285,8 @@ BOOL UnkStruct_02188aac::AdvanceNormalState() {
     if (mUnk_5a2 != 0) {
         mUnk_504.AdvanceUnlessStopped();
         UnkStruct_020030d8 v1 = mUnk_504.GetPos();
-        mPos.x = v1.mUnk_04;
-        mPos.y = v1.mUnk_08;
+        mPos.x = v1.mX;
+        mPos.y = v1.mY;
     }
     AdvanceCurrentFunc(0);
     s32 v2 = mUnk_59e;
@@ -298,7 +298,7 @@ BOOL UnkStruct_02188aac::AdvanceNormalState() {
         mTimer = 8;
     }
     if (mTimer == 0) {
-        mUnk_578.mUnk_08 = mUnk_578.mUnk_08 + v2;
+        mUnk_578.mAngleZ = mUnk_578.mAngleZ + v2;
     } else {
         mTimer = mTimer - 1;
         if (mTimer == 0) {
@@ -306,14 +306,14 @@ BOOL UnkStruct_02188aac::AdvanceNormalState() {
         }
     }
     mUnk_4a8.mUnk_1e = mUnk_590;
-    mUnk_4a8.func_0201a020(mRotation.mUnk_08);
+    mUnk_4a8.func_0201a020(mRotation.mAngleZ);
     mUnk_4a8.func_0201a1fc();
     return TRUE;
 }
 
 s32 UnkStruct_02188aac::DrawObject() {
     {
-        UnkStruct_02039208 v1(mPos);
+        Vector v1(mPos);
         v1.x = v1.x & -0x1000;
         v1.y = v1.y & -0x1000;
         v1.z = v1.z + 0x400;
@@ -321,12 +321,12 @@ s32 UnkStruct_02188aac::DrawObject() {
     }
     mWNegiNsbmd.mUnk_60 = data_0208b6e8;
     mWNegiNsbmd.DrawWithScale(&mScale);
-    UnkStruct_02039208 v2(mPos);
+    Vector v2(mPos);
     v2.x = v2.x & -0x1000;
     v2.y = v2.y & -0x1000;
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    mUnk_484.func_ov097_02187620(&v2, mRotation.mUnk_08);
+    mUnk_484.func_ov097_02187620(&v2, mRotation.mAngleZ);
     return TRUE;
 }
 

@@ -39,8 +39,8 @@ public:
     /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
     /* 49c */ UnkStruct_02019948 mUnk_49c;
     /* 52c */ Unk0217b728Fn mCurrentFunc;
-    /* 534 */ UnkStruct_020a4820 mUnk_534;
-    /* 5e4 */ UnkStruct_02039208 mNodeOffsetPosition;
+    /* 534 */ Collider mUnk_534;
+    /* 5e4 */ Vector mNodeOffsetPosition;
     /* 5f4 */ u8 pad_5f4[4];
     /* 5f8 */ u16 mUnk_5f8;
     /* 5fa */ u8 mUnk_5fa;
@@ -78,10 +78,10 @@ public:
 
     /* 3f4 */ UnkStruct_020194e0 mPakkunNsbmdAndNsbca;
     /* 49c */ Unk0217b8a4Fn mCurrentFunc;
-    /* 4a4 */ UnkStruct_020a4820 mUnk_4a4;
-    /* 554 */ Unk020a47a0 mUnk_554;
-    /* 570 */ UnkStruct_02039208 mUnk_570;
-    /* 580 */ UnkStruct_02039208 mUnk_580;
+    /* 4a4 */ Collider mUnk_4a4;
+    /* 554 */ ColliderParams mUnk_554;
+    /* 570 */ Vector mUnk_570;
+    /* 580 */ Vector mUnk_580;
     /* 590 */ u8 pad_590;
     /* 591 */ u8 mUnk_591;
     /* 592 */ u8 mUnk_592;
@@ -91,8 +91,8 @@ public:
     /* 596 */ u8 pad_596[2];
 };
 
-extern const Unk020a47a0 data_ov081_0217b650;
-extern const Unk020a47a0 data_ov081_0217b698;
+extern const ColliderParams data_ov081_0217b650;
+extern const ColliderParams data_ov081_0217b698;
 extern const Unk0216c014 data_ov081_0217b638;
 extern const Unk0216c014 data_ov081_0217b68c;
 extern const Vec3 gPakkunNodeOffset;
