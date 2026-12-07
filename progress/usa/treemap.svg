@@ -179,8 +179,7 @@
 <rect class="matched" x="314.3" y="207.1" width="1.96" height="30.2"/>
 <text class="lbl" x="195.7" y="71.0">ov128 100.0%</text>
 <rect class="todo gap" x="193.7" y="260.3" width="21.5" height="19.3" stroke-width="2"/>
-<rect class="linked" x="193.7" y="261.3" width="10.09" height="17.3"/>
-<rect class="matched" x="203.8" y="261.3" width="11.39" height="17.3"/>
+<rect class="linked" x="193.7" y="261.3" width="21.47" height="17.3"/>
 <rect class="todo gap" x="215.2" y="260.3" width="9.0" height="19.3" stroke-width="2"/>
 <rect class="linked" x="215.2" y="261.3" width="9.00" height="17.3"/>
 <rect class="todo gap" x="224.2" y="260.3" width="21.0" height="19.3" stroke-width="2"/>
@@ -316,8 +315,7 @@
 <rect class="todo gap" x="401.4" y="282.1" width="17.6" height="26.8" stroke-width="2"/>
 <rect class="linked" x="401.4" y="283.1" width="17.59" height="24.8"/>
 <rect class="todo gap" x="401.4" y="308.9" width="17.6" height="7.4" stroke-width="2"/>
-<rect class="linked" x="401.4" y="309.9" width="16.78" height="5.4"/>
-<rect class="matched" x="418.2" y="309.9" width="0.81" height="5.4"/>
+<rect class="linked" x="401.4" y="309.9" width="17.59" height="5.4"/>
 <text class="lbl" x="322.2" y="214.6">main 100.0%</text>
 <rect class="todo gap" x="320.2" y="338.2" width="30.2" height="20.4" stroke-width="2"/>
 <rect class="linked" x="320.2" y="339.2" width="30.15" height="18.4"/>
@@ -390,11 +388,11 @@
 <rect class="todo gap" x="654.9" y="76.0" width="20.3" height="31.4" stroke-width="2"/>
 <rect class="linked" x="654.9" y="77.0" width="20.26" height="29.4"/>
 <rect class="todo gap" x="675.1" y="76.0" width="26.9" height="31.4" stroke-width="2"/>
-<rect class="linked" x="675.1" y="77.0" width="0.50" height="29.4"/>
-<rect class="matched" x="675.6" y="77.0" width="26.37" height="29.4"/>
+<rect class="linked" x="675.1" y="77.0" width="2.29" height="29.4"/>
+<rect class="matched" x="677.4" y="77.0" width="24.59" height="29.4"/>
 <rect class="todo gap" x="654.9" y="107.4" width="47.1" height="18.2" stroke-width="2"/>
-<rect class="linked" x="654.9" y="108.4" width="31.32" height="16.2"/>
-<rect class="matched" x="686.2" y="108.4" width="15.81" height="16.2"/>
+<rect class="linked" x="654.9" y="108.4" width="46.83" height="16.2"/>
+<rect class="matched" x="701.7" y="108.4" width="0.30" height="16.2"/>
 <text class="lbl" x="636.9" y="71.0">ov127</text>
 <rect class="todo gap" x="423.0" y="147.6" width="15.6" height="19.9" stroke-width="2"/>
 <rect class="linked" x="423.0" y="148.6" width="15.61" height="17.9"/>
