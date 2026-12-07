@@ -1087,6 +1087,7 @@ typedef struct Unk0216e294 {
 class ValueGauge;
 typedef BOOL (ValueGauge::*Unk0215fe4cFn)();
 typedef void (ValueGauge::*Unk0215fe4cFnB)(Vector *a, s32 b);
+typedef void (ValueGauge::*Unk0215fe4cFnC)();
 
 typedef struct Unk0215fe4cA {
     /* 00 */ s16 mUnk_00;
@@ -1095,7 +1096,7 @@ typedef struct Unk0215fe4cA {
 
 typedef struct Unk021718b8 {
     /* 00 */ Unk0215fe4cFn mUnk_00;
-    /* 08 */ Unk0215fe4cFn mUnk_08;
+    /* 08 */ Unk0215fe4cFnC mUnk_08;
 } Unk021718b8;
 
 class ValueGauge : public EndOnFailedCreateProcess {
@@ -1148,8 +1149,8 @@ public:
     /* 87 */ u8 mUnk_87;
     /* 88 */ s8 mLaunchedIcon;
     /* 89 */ u8 pad_89[0x3];
-    /* 8c */ Unk0215fe4cFn mStateFunc;
-    /* 94 */ Unk0215fe4cFn mLaunchStateFunc;
+    /* 8c */ Unk0215fe4cFnC mStateFunc;
+    /* 94 */ Unk0215fe4cFnC mLaunchStateFunc;
     /* 9c */ Unk0215fe4cFnB mCreateFunc;
 };
 
@@ -1176,7 +1177,7 @@ public:
 extern u16 gHammerBrosTexPlttBase;
 
 extern ValueGauge *data_ov054_021718a4;
-extern Unk0215fe4cFn gGaugeLaunchStateFuncs[2];
+extern Unk0215fe4cFnC gGaugeLaunchStateFuncs[2];
 extern Unk021718b8 gGaugeStateFuncs[5];
 extern OamSourceEntry *data_ov054_0216e294;
 extern OamSourceEntry *data_ov054_0216e298;

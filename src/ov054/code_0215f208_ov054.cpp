@@ -15,14 +15,14 @@
 inline Vector::Vector() {}
 
 static inline Unk0215fe4cFn func_ov054_0216e2c0_inline();
-static inline Unk0215fe4cFn func_ov054_0216e2f0_inline();
+static inline Unk0215fe4cFnC func_ov054_0216e2f0_inline();
 
 OamSourceEntry *data_ov054_0216e29c = &data_ov011_0212ec00;
 OamSourceEntry *data_ov054_0216e294 = data_ov054_0216ed58;
 OamSourceEntry *data_ov054_0216e298 = data_ov054_0216ed18;
 
-static inline Unk0215fe4cFn func_ov054_0216e300_inline() {
-    return (Unk0215fe4cFn) &ValueGauge::AdvanceLaunchIcons;
+static inline Unk0215fe4cFnC func_ov054_0216e300_inline() {
+    return &ValueGauge::AdvanceLaunchIcons;
 }
 
 OamSourceEntry *gCellTileEntries[21] = {
@@ -32,12 +32,12 @@ OamSourceEntry *gCellTileEntries[21] = {
     &data_ov054_0216ec78, &data_ov054_0216ebb8, &data_ov054_0216ec58, &data_ov054_0216eba8, &data_ov054_0216ec40,
     &data_ov054_0216eb98};
 
-static inline Unk0215fe4cFn func_ov054_0216e2f8_inline() {
-    return (Unk0215fe4cFn) &ValueGauge::AdvanceSlideIn;
+static inline Unk0215fe4cFnC func_ov054_0216e2f8_inline() {
+    return &ValueGauge::AdvanceSlideIn;
 }
 
-static inline Unk0215fe4cFn func_ov054_0216e2e8_inline() {
-    return (Unk0215fe4cFn) &ValueGauge::AdvanceSlideOut;
+static inline Unk0215fe4cFnC func_ov054_0216e2e8_inline() {
+    return &ValueGauge::AdvanceSlideOut;
 }
 
 static inline Unk0215fe4cFn func_ov054_0216e2a8_inline() {
@@ -52,16 +52,16 @@ static inline Unk0215fe4cFn func_ov054_0216e2d0_inline() {
     return &ValueGauge::EnterBlinkAnchorState;
 }
 
-static inline Unk0215fe4cFn func_ov054_0216e2c8_inline() {
-    return (Unk0215fe4cFn) &ValueGauge::AdvanceRiseToSlotValue;
+static inline Unk0215fe4cFnC func_ov054_0216e2c8_inline() {
+    return &ValueGauge::AdvanceRiseToSlotValue;
 }
 
-static inline Unk0215fe4cFn func_ov054_0216e2b8_inline() {
-    return (Unk0215fe4cFn) &ValueGauge::AdvanceSlideInOnColorTimer;
+static inline Unk0215fe4cFnC func_ov054_0216e2b8_inline() {
+    return &ValueGauge::AdvanceSlideInOnColorTimer;
 }
 
-static inline Unk0215fe4cFn func_ov054_0216e2e0_inline() {
-    return (Unk0215fe4cFn) &ValueGauge::AdvanceBlinkAnchor;
+static inline Unk0215fe4cFnC func_ov054_0216e2e0_inline() {
+    return &ValueGauge::AdvanceBlinkAnchor;
 }
 
 Unk021718b8 gGaugeStateFuncs[5] = {{func_ov054_0216e2a8_inline(), func_ov054_0216e2b8_inline()},
@@ -79,12 +79,12 @@ static inline Unk0215fe4cFn func_ov054_0216e2c0_inline() {
     return &ValueGauge::EnterSlideInState;
 }
 
-Unk0215fe4cFn gGaugeLaunchStateFuncs[2] = {func_ov054_0216e2f0_inline(), func_ov054_0216e300_inline()};
+Unk0215fe4cFnC gGaugeLaunchStateFuncs[2] = {func_ov054_0216e2f0_inline(), func_ov054_0216e300_inline()};
 
 ProcessKind data_ov054_0216e2b0 = {func_ov054_0215fea8, 0xa0, 0x6};
 
-static inline Unk0215fe4cFn func_ov054_0216e2f0_inline() {
-    return (Unk0215fe4cFn) &ValueGauge::AdvanceFollowFrameOffset;
+static inline Unk0215fe4cFnC func_ov054_0216e2f0_inline() {
+    return &ValueGauge::AdvanceFollowFrameOffset;
 }
 
 static inline BOOL func_ov054_0215f7e4_inline(SlotPlayer *a) {
