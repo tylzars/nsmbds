@@ -300,64 +300,12 @@ src/ov129/code_021004b8_ov129.cpp:
 // provisional: file name and boundaries
 src/ov129/code_02102f9c_ov129.cpp:
     complete
-    .text       start:0x02102f9c end:0x0210378c
-    .rodata     start:0x02115fc0 end:0x021160c8
-
-// provisional: file name and boundaries
-src/ov129/code_0210378c_ov129.cpp:
-    complete
-    .text       start:0x0210378c end:0x0210411c
-
-// provisional: file name and boundaries
-src/ov129/code_0210411c_ov129.cpp:
-    complete
-    .text       start:0x0210411c end:0x02104378
-
-// provisional: file name and boundaries
-src/ov129/code_02104378_ov129.cpp:
-    complete
-    .text       start:0x02104378 end:0x02104dc0
-
-// provisional: file name and boundaries
-src/ov129/code_02104dc0_ov129.cpp:
-    complete
-    .text       start:0x02104dc0 end:0x02104f60
-
-// provisional: file name and boundaries
-src/ov129/code_02104f60_ov129.cpp:
-    complete
-    .text       start:0x02104f60 end:0x02105964
-
-// provisional: file name and boundaries
-src/ov129/code_02105964_ov129.cpp:
-    complete
-    .text       start:0x02105964 end:0x02106234
-    .data       start:0x0211b524 end:0x0211b5ac
-
-// provisional: file name and boundaries
-src/ov129/code_02106234_ov129.cpp:
-    complete
-    .text       start:0x02106234 end:0x02106a18
-
-// provisional: file name and boundaries
-src/ov129/code_02106a18_ov129.cpp:
-    complete
-    .text       start:0x02106a18 end:0x02107090
-
-// provisional: file name and boundaries
-src/ov129/code_02107090_ov129.cpp:
-    .text       start:0x02107090 end:0x02107930
+    .text       start:0x02102f9c end:0x021087ac
     .init       start:0x02117d6c end:0x02117f20
+    .rodata     start:0x02115fb0 end:0x021160c8
     .ctor       start:0x02118378 end:0x0211837c
-
-// provisional: file name and boundaries
-src/ov129/code_02107930_ov129.cpp:
-    complete
-    .text       start:0x02107930 end:0x02107dfc
-
-// provisional: file name and boundaries
-src/ov129/code_02107dfc_ov129.cpp:
-    .text       start:0x02107dfc end:0x021087ac
+    .data       start:0x0211b484 end:0x0211b5ac
+    .bss        start:0x02122468 end:0x021224f0
 
 // provisional: file name and boundaries
 src/ov129/code_021087ac_ov129.cpp:
