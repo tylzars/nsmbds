@@ -649,12 +649,12 @@ _Z13func_02014aa8v kind:function(arm,size=0xc) addr:0x02014aa8
 _Z13func_02014ab4v kind:function(arm,size=0xc) addr:0x02014ab4
 _Z13func_02014ac0v kind:function(arm,size=0xc) addr:0x02014ac0
 _ZN12TextRenderer13SetColorIndexEP11Unk02016b34 kind:function(arm,size=0x1c) addr:0x02014acc
-_ZN12TextRenderer24InsertFourthArgumentTextEv kind:function(arm,size=0x30) addr:0x02014ae8
-_ZN12TextRenderer23InsertThirdArgumentTextEv kind:function(arm,size=0x30) addr:0x02014b18
-_ZN12TextRenderer24InsertSecondArgumentTextEv kind:function(arm,size=0x30) addr:0x02014b48
-_ZN12TextRenderer23InsertFirstArgumentTextEv kind:function(arm,size=0x30) addr:0x02014b78
-_ZN12TextRenderer16InsertNumberTextEv kind:function(arm,size=0x30) addr:0x02014ba8
-_ZN12TextRenderer18InsertNicknameTextEv kind:function(arm,size=0x30) addr:0x02014bd8
+_ZN12TextRenderer24InsertFourthArgumentTextEP11Unk02016b34 kind:function(arm,size=0x30) addr:0x02014ae8
+_ZN12TextRenderer23InsertThirdArgumentTextEP11Unk02016b34 kind:function(arm,size=0x30) addr:0x02014b18
+_ZN12TextRenderer24InsertSecondArgumentTextEP11Unk02016b34 kind:function(arm,size=0x30) addr:0x02014b48
+_ZN12TextRenderer23InsertFirstArgumentTextEP11Unk02016b34 kind:function(arm,size=0x30) addr:0x02014b78
+_ZN12TextRenderer16InsertNumberTextEP11Unk02016b34 kind:function(arm,size=0x30) addr:0x02014ba8
+_ZN12TextRenderer18InsertNicknameTextEP11Unk02016b34 kind:function(arm,size=0x30) addr:0x02014bd8
 _ZN12TextRenderer12RenderCanvasEP11Unk02015258 kind:function(arm,size=0x11c) addr:0x02014c08
 _ZN12TextRenderer19RefreshCursorColumnEv kind:function(arm,size=0x98) addr:0x02014d24
 _Z18GetBlockDimensionsPjS_j kind:function(arm,size=0x10c) addr:0x02014dbc
@@ -677,12 +677,12 @@ _Z13func_02015874P12TextRendereriP18UnkStruct_02016614 kind:function(arm,size=0x
 _Z13func_020158a0P12TextRendereriPvPi kind:function(arm,size=0x44) addr:0x020158a0
 _Z20CreateCanvasFromTextP12TextRendererjiiP18UnkStruct_02016614Pv kind:function(arm,size=0x88) addr:0x020158e4
 _Z21CreateCanvasFromEntryP12TextRendererjiiPvPi kind:function(arm,size=0x94) addr:0x0201596c
-_ZN12TextMeasurer24InsertFourthArgumentTextEv kind:function(arm,size=0x34) addr:0x02015a00
-_ZN12TextMeasurer23InsertThirdArgumentTextEv kind:function(arm,size=0x34) addr:0x02015a34
-_ZN12TextMeasurer24InsertSecondArgumentTextEv kind:function(arm,size=0x34) addr:0x02015a68
-_ZN12TextMeasurer23InsertFirstArgumentTextEv kind:function(arm,size=0x34) addr:0x02015a9c
-_ZN12TextMeasurer16InsertNumberTextEv kind:function(arm,size=0x34) addr:0x02015ad0
-_ZN12TextMeasurer18InsertNicknameTextEv kind:function(arm,size=0x34) addr:0x02015b04
+_ZN12TextMeasurer24InsertFourthArgumentTextEP11Unk02016b34 kind:function(arm,size=0x34) addr:0x02015a00
+_ZN12TextMeasurer23InsertThirdArgumentTextEP11Unk02016b34 kind:function(arm,size=0x34) addr:0x02015a34
+_ZN12TextMeasurer24InsertSecondArgumentTextEP11Unk02016b34 kind:function(arm,size=0x34) addr:0x02015a68
+_ZN12TextMeasurer23InsertFirstArgumentTextEP11Unk02016b34 kind:function(arm,size=0x34) addr:0x02015a9c
+_ZN12TextMeasurer16InsertNumberTextEP11Unk02016b34 kind:function(arm,size=0x34) addr:0x02015ad0
+_ZN12TextMeasurer18InsertNicknameTextEP11Unk02016b34 kind:function(arm,size=0x34) addr:0x02015b04
 _ZN12TextMeasurer14ProcessCommandEP11Unk02016b34 kind:function(arm,size=0x134) addr:0x02015b38
 _ZN12TextMeasurer16ProcessCharacterEP11Unk02016c7c kind:function(arm,size=0x88) addr:0x02015c6c
 _ZN12TextMeasurer19GetCharacterAdvanceEj kind:function(arm,size=0x54) addr:0x02015cf4
@@ -1691,19 +1691,19 @@ data_0203bedc kind:data(any) addr:0x0203bedc
 data_0203bf1c kind:data(any) addr:0x0203bf1c
 data_0203bf5c kind:data(any) addr:0x0203bf5c
 data_0203bf9c kind:data(any) addr:0x0203bf9c
-@1848 kind:data(any) addr:0x0203bfbc local
+@1849 kind:data(any) addr:0x0203bfbc local
 @2564 kind:data(any) addr:0x0203bfc4 local
-@2602 kind:data(any) addr:0x0203bfcc local
-@1868 kind:data(any) addr:0x0203bfd4 local
+@2624 kind:data(any) addr:0x0203bfcc local
+@1873 kind:data(any) addr:0x0203bfd4 local
 @1831 kind:data(any) addr:0x0203bfdc local
-@1863 kind:data(any) addr:0x0203bfe4 local
-@1858 kind:data(any) addr:0x0203bfec local
-@2581 kind:data(any) addr:0x0203bff4 local
-@1853 kind:data(any) addr:0x0203bffc local
-@2591 kind:data(any) addr:0x0203c004 local
-@2586 kind:data(any) addr:0x0203c00c local
-@2597 kind:data(any) addr:0x0203c014 local
-@2607 kind:data(any) addr:0x0203c01c local
+@1867 kind:data(any) addr:0x0203bfe4 local
+@1861 kind:data(any) addr:0x0203bfec local
+@2600 kind:data(any) addr:0x0203bff4 local
+@1855 kind:data(any) addr:0x0203bffc local
+@2612 kind:data(any) addr:0x0203c004 local
+@2606 kind:data(any) addr:0x0203c00c local
+@2618 kind:data(any) addr:0x0203c014 local
+@2630 kind:data(any) addr:0x0203c01c local
 _ZTV18UnkStruct_020170ac kind:data(any) addr:0x0203c024
 _ZTV11Unk02015258 kind:data(any) addr:0x0203c034
 data_0203c044 kind:data(any) addr:0x0203c044

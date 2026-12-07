@@ -828,27 +828,27 @@ static inline Unk02015ec0Fn data_0203c014_inline();
 static inline Unk020148b4A data_0203c01c_inline();
 
 static inline Unk020148b4A data_0203bfdc_inline() {
-    return (Unk020148b4A) &TextRenderer::InsertNicknameText;
+    return &TextRenderer::InsertNicknameText;
 }
 
 static inline Unk020148b4A data_0203bfbc_inline() {
-    return (Unk020148b4A) &TextRenderer::InsertThirdArgumentText;
+    return &TextRenderer::InsertThirdArgumentText;
 }
 
 static inline Unk020148b4A data_0203bffc_inline() {
-    return (Unk020148b4A) &TextRenderer::InsertNumberText;
+    return &TextRenderer::InsertNumberText;
 }
 
 static inline Unk02015ec0Fn data_0203bfec_inline() {
-    return (Unk02015ec0Fn) &TextMeasurer::InsertNicknameText;
+    return &TextMeasurer::InsertNicknameText;
 }
 
 static inline Unk02015ec0Fn data_0203bfe4_inline() {
-    return (Unk02015ec0Fn) &TextMeasurer::InsertFourthArgumentText;
+    return &TextMeasurer::InsertFourthArgumentText;
 }
 
 static inline Unk020148b4A data_0203bfd4_inline() {
-    return (Unk020148b4A) &TextRenderer::InsertFourthArgumentText;
+    return &TextRenderer::InsertFourthArgumentText;
 }
 
 void TextMeasurer::ProcessCommand(Unk02016b34 *a) {
@@ -869,27 +869,27 @@ void TextMeasurer::ProcessCommand(Unk02016b34 *a) {
     }
 }
 
-void TextMeasurer::InsertNicknameText() {
+void TextMeasurer::InsertNicknameText(Unk02016b34 *) {
     func_02016818(mRenderer->mNicknameText.GetTextBuffer());
 }
 
-void TextMeasurer::InsertNumberText() {
+void TextMeasurer::InsertNumberText(Unk02016b34 *) {
     func_02016818(mRenderer->mUnk_1628.GetTextBuffer());
 }
 
-void TextMeasurer::InsertFirstArgumentText() {
+void TextMeasurer::InsertFirstArgumentText(Unk02016b34 *) {
     func_02016818(mRenderer->mArgumentTexts[0].GetTextBuffer());
 }
 
-void TextMeasurer::InsertSecondArgumentText() {
+void TextMeasurer::InsertSecondArgumentText(Unk02016b34 *) {
     func_02016818(mRenderer->mArgumentTexts[1].GetTextBuffer());
 }
 
-void TextMeasurer::InsertThirdArgumentText() {
+void TextMeasurer::InsertThirdArgumentText(Unk02016b34 *) {
     func_02016818(mRenderer->mArgumentTexts[2].GetTextBuffer());
 }
 
-void TextMeasurer::InsertFourthArgumentText() {
+void TextMeasurer::InsertFourthArgumentText(Unk02016b34 *) {
     func_02016818(mRenderer->mArgumentTexts[3].GetTextBuffer());
 }
 
@@ -1268,27 +1268,27 @@ void TextRenderer::RenderCanvas(Unk02015258 *a) {
     mCurrentCanvas = 0;
 }
 
-void TextRenderer::InsertNicknameText() {
+void TextRenderer::InsertNicknameText(Unk02016b34 *) {
     func_02016818(mNicknameText.GetTextBuffer());
 }
 
-void TextRenderer::InsertNumberText() {
+void TextRenderer::InsertNumberText(Unk02016b34 *) {
     func_02016818(mUnk_1628.GetTextBuffer());
 }
 
-void TextRenderer::InsertFirstArgumentText() {
+void TextRenderer::InsertFirstArgumentText(Unk02016b34 *) {
     func_02016818(mArgumentTexts[0].GetTextBuffer());
 }
 
-void TextRenderer::InsertSecondArgumentText() {
+void TextRenderer::InsertSecondArgumentText(Unk02016b34 *) {
     func_02016818(mArgumentTexts[1].GetTextBuffer());
 }
 
-void TextRenderer::InsertThirdArgumentText() {
+void TextRenderer::InsertThirdArgumentText(Unk02016b34 *) {
     func_02016818(mArgumentTexts[2].GetTextBuffer());
 }
 
-void TextRenderer::InsertFourthArgumentText() {
+void TextRenderer::InsertFourthArgumentText(Unk02016b34 *) {
     func_02016818(mArgumentTexts[3].GetTextBuffer());
 }
 
@@ -1553,15 +1553,15 @@ u32 UnkStruct_020141b8::func_020141b8() {
 }
 
 static inline Unk020148b4A data_0203bfc4_inline() {
-    return (Unk020148b4A) &TextRenderer::InsertFirstArgumentText;
+    return &TextRenderer::InsertFirstArgumentText;
 }
 
 static inline Unk02015ec0Fn data_0203bff4_inline() {
-    return (Unk02015ec0Fn) &TextMeasurer::InsertThirdArgumentText;
+    return &TextMeasurer::InsertThirdArgumentText;
 }
 
 static inline Unk02015ec0Fn data_0203c00c_inline() {
-    return (Unk02015ec0Fn) &TextMeasurer::InsertSecondArgumentText;
+    return &TextMeasurer::InsertSecondArgumentText;
 }
 
 static inline Unk020148b4A data_0203c004_inline() {
@@ -1569,11 +1569,11 @@ static inline Unk020148b4A data_0203c004_inline() {
 }
 
 static inline Unk02015ec0Fn data_0203c014_inline() {
-    return (Unk02015ec0Fn) &TextMeasurer::InsertNumberText;
+    return &TextMeasurer::InsertNumberText;
 }
 
 static inline Unk02015ec0Fn data_0203bfcc_inline() {
-    return (Unk02015ec0Fn) &TextMeasurer::InsertFirstArgumentText;
+    return &TextMeasurer::InsertFirstArgumentText;
 }
 
 Unk020148b4C data_0203c1e4[8] = {
@@ -1583,7 +1583,7 @@ Unk020148b4C data_0203c1e4[8] = {
 };
 
 static inline Unk020148b4A data_0203c01c_inline() {
-    return (Unk020148b4A) &TextRenderer::InsertSecondArgumentText;
+    return &TextRenderer::InsertSecondArgumentText;
 }
 
 Unk020148b4C data_0203c044[2] = {

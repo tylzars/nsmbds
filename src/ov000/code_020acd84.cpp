@@ -4598,11 +4598,11 @@ void TileMapView::ApproachZeroOffsets(s32 a) {
     }
 }
 
-void TileMapView::func_ov000_020b0a24() {
+void TileMapView::func_ov000_020b0a24(s32) {
     data_ov000_020cac74 = 3;
 }
 
-void TileMapView::AdvanceRotationAndStartSound() {
+void TileMapView::AdvanceRotationAndStartSound(s32) {
     Vector o;
     u16 v;
 
@@ -6639,7 +6639,7 @@ static inline const Unk020c356cFnB &data_ov000_020c72a4_inline() {
     return &TileMapView::func_ov000_020b5930;
 }
 static inline const Unk020c356cFnC &data_ov000_020c7334_inline() {
-    return (Unk020c356cFnC) &TileMapView::AdvanceRotationAndStartSound;
+    return &TileMapView::AdvanceRotationAndStartSound;
 }
 u16 data_ov000_020c733c[4] = {0x10, 0x4, 0x4, 0x10};
 u16 data_ov000_020c7374[4] = {0x0, 0x6, 0x20, 0x26};
@@ -6668,7 +6668,7 @@ static inline const Unk020c356cFnB &data_ov000_020c740c_inline() {
     return &TileMapView::func_ov000_020b571c;
 }
 static inline const Unk020c356cFnC &data_ov000_020c7504_inline() {
-    return (Unk020c356cFnC) &TileMapView::func_ov000_020b0a24;
+    return &TileMapView::func_ov000_020b0a24;
 }
 static inline const Unk020c356cFnB &data_ov000_020c741c_inline() {
     return &TileMapView::func_ov000_020b571c;

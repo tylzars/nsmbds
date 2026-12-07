@@ -94,12 +94,12 @@ public:
     /* 2c */ u32 mLinesSeen;
     /* 30 */ s32 mMeasureKind;
 
-    void InsertFourthArgumentText();
-    void InsertThirdArgumentText();
-    void InsertSecondArgumentText();
-    void InsertFirstArgumentText();
-    void InsertNumberText();
-    void InsertNicknameText();
+    void InsertFourthArgumentText(Unk02016b34 *);
+    void InsertThirdArgumentText(Unk02016b34 *);
+    void InsertSecondArgumentText(Unk02016b34 *);
+    void InsertFirstArgumentText(Unk02016b34 *);
+    void InsertNumberText(Unk02016b34 *);
+    void InsertNicknameText(Unk02016b34 *);
     u32 GetCharacterAdvance(u32 a);
     u32 CountLines(u8 *a);
     s32 MeasureLineWidth(u8 *a, Unk02057268 *b, u32 c, u32 d);
@@ -154,12 +154,12 @@ public:
     /* 17f4 */ TextMeasurer mMeasurer;
 
     void SetColorIndex(Unk02016b34 *a);
-    void InsertFourthArgumentText();
-    void InsertThirdArgumentText();
-    void InsertSecondArgumentText();
-    void InsertFirstArgumentText();
-    void InsertNumberText();
-    void InsertNicknameText();
+    void InsertFourthArgumentText(Unk02016b34 *);
+    void InsertThirdArgumentText(Unk02016b34 *);
+    void InsertSecondArgumentText(Unk02016b34 *);
+    void InsertFirstArgumentText(Unk02016b34 *);
+    void InsertNumberText(Unk02016b34 *);
+    void InsertNicknameText(Unk02016b34 *);
     void RenderCanvas(Unk02015258 *a);
     void RefreshCursorColumn();
     void ConvertRecordToTiles(const Unk020148b4C *a);
