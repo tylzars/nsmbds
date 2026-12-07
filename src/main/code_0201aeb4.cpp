@@ -141,25 +141,20 @@ void UnkStruct_0201d9b8::func_0201d6f4(s16 a, u32 b) {
 }
 
 s32 UnkStruct_0201d9b8::func_0201d624(Unk0201cd7c *a, s32 b, s32 c, s32 d) {
-    s32 r;
-    s16 v;
-    u8 k;
-    u8 f;
-    s32 i;
-    f = data_ov000_020ca850 & 0x24;
-    i = 0;
+    u8 f = data_ov000_020ca850 & 0x24;
+    s32 i = 0;
     if (f != 0) {
         i = 1;
     }
-    k = a->mUnk_50;
-    r = (this->*data_0208aebc.mUnk_00[k][i])(a, b, c, 0, d);
+    u8 k = a->mUnk_50;
+    s32 r = (this->*data_0208aebc.mUnk_00[k][i])(a, b, c, 0, d);
     if (r != 0) {
         mUnk_31 = k;
         if (mUnk_18 != 0) {
             if (a->mUnk_55 != 0) {
                 TrySetBestTileType(mUnk_18, a->mUnk_55);
             } else {
-                v = mAngle;
+                s16 v = mAngle;
                 if (v < 0) {
                     v = -v;
                 }
