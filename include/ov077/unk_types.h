@@ -12,15 +12,16 @@
 
 struct ProcessKindRecord;
 
-class UnkStruct_0217c6b8;
-typedef BOOL (UnkStruct_0217c6b8::*Unk0217c6b8Fn)();
+class Wakaba;
+typedef BOOL (Wakaba::*Unk0217c6b8Fn)();
 
 class Collider;
 
-class UnkStruct_0217c6b8 : public ModelObject {
+// Wakaba: wakaba is Japanese for young leaves; yoko in wakaba_yoko.nsbmd means side (third file: I_wakaba.nsbmd).
+class Wakaba : public ModelObject {
 public:
-    UnkStruct_0217c6b8() {}
-    virtual ~UnkStruct_0217c6b8() {}
+    Wakaba() {}
+    virtual ~Wakaba() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -36,91 +37,91 @@ public:
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
 
-    BOOL func_ov077_0217a26c();
-    BOOL func_ov077_0217a3d8();
-    BOOL func_ov077_0217b078();
-    BOOL func_ov077_0217b464();
-    BOOL func_ov077_0217b5f4();
-    BOOL func_ov077_0217b7c8();
-    BOOL func_ov077_0217bcdc();
-    BOOL func_ov077_0217be28();
-    void func_ov077_0217c0e8();
+    BOOL AdvanceDefeatedFall();
+    BOOL AdvanceCrawl();
+    BOOL AdvanceLookAroundAfterLanding();
+    BOOL AdvanceLanding();
+    BOOL AdvanceFall();
+    BOOL AdvanceLookAroundAfterEntry();
+    BOOL AdvanceEntryMove();
+    BOOL AdvanceHoldBeforeEntry();
+    void UpdateSegmentPositions();
     BOOL AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0217c6b8Fn *a);
 
-    /* 4a0 */ UnkStruct_02019948 mUnk_4a0;
-    /* 530 */ UnkStruct_02019948 mUnk_530;
-    /* 5c0 */ TileContact mUnk_5c0;
-    /* 678 */ Vector mUnk_678;
-    /* 688 */ UnkStruct_020030d8 mUnk_688[128];
-    /* c88 */ s32 mUnk_c88;
-    /* c8c */ u8 mUnk_c8c;
-    /* c8d */ u8 mUnk_c8d;
-    /* c8e */ u8 mUnk_c8e;
+    /* 4a0 */ UnkStruct_02019948 mSideModel;
+    /* 530 */ UnkStruct_02019948 mSegmentModel;
+    /* 5c0 */ TileContact mCrawlContact;
+    /* 678 */ Vector mCrawlPos;
+    /* 688 */ UnkStruct_020030d8 mCrawlPath[128];
+    /* c88 */ s32 mPathDirection;
+    /* c8c */ u8 mPathWriteIndex;
+    /* c8d */ u8 mPathPosIndex;
+    /* c8e */ u8 mPathAngleIndex;
     /* c8f */ u8 pad_c8f;
-    /* c90 */ UnkStruct_020030d8 mUnk_c90[128];
+    /* c90 */ UnkStruct_020030d8 mTailPath[128];
     /* 1290 */ u8 mUnk_1290;
-    /* 1291 */ u8 mUnk_1291;
+    /* 1291 */ u8 mTailPathIndex;
     /* 1292 */ u8 mUnk_1292;
     /* 1293 */ u8 pad_1293;
-    /* 1294 */ u8 mUnk_1294;
-    /* 1295 */ s8 mUnk_1295;
+    /* 1294 */ u8 mAlignedFrames;
+    /* 1295 */ s8 mTailPathLag;
     /* 1296 */ u8 pad_1296[2];
-    /* 1298 */ Collider mUnk_1298;
+    /* 1298 */ Collider mBodyCollider;
     /* 1348 */ Unk0217c6b8Fn *mCurrentFuncEntry;
     /* 134c */ Unk0217c6b8Fn *mPrevFuncEntry;
-    /* 1350 */ Vector mUnk_1350;
-    /* 1360 */ Vector mUnk_1360;
-    /* 1370 */ UnkStruct_02003080 mUnk_1370[3];
-    /* 13a0 */ UnkStruct_02003080 mUnk_13a0[64];
-    /* 17a0 */ s32 mUnk_17a0;
-    /* 17a4 */ s32 mUnk_17a4;
-    /* 17a8 */ s32 mUnk_17a8;
-    /* 17ac */ s32 mUnk_17ac;
-    /* 17b0 */ u32 mUnk_17b0;
-    /* 17b4 */ u16 mUnk_17b4;
-    /* 17b6 */ u16 mUnk_17b6;
-    /* 17b8 */ u16 mUnk_17b8;
-    /* 17ba */ s16 mUnk_17ba;
-    /* 17bc */ s16 mUnk_17bc;
-    /* 17be */ s16 mUnk_17be;
+    /* 1350 */ Vector mTailPos;
+    /* 1360 */ Vector mEntryAcceleration;
+    /* 1370 */ UnkStruct_02003080 mSegmentPositions[3];
+    /* 13a0 */ UnkStruct_02003080 mVelocityHistory[64];
+    /* 17a0 */ s32 mHistoryWriteIndex;
+    /* 17a4 */ s32 mHistoryReadIndex;
+    /* 17a8 */ s32 mSlowMoveSpeed;
+    /* 17ac */ s32 mEntryTarget;
+    /* 17b0 */ u32 mEntryKind;
+    /* 17b4 */ u16 mLookStep;
+    /* 17b6 */ u16 mStep;
+    /* 17b8 */ u16 mTimer;
+    /* 17ba */ s16 mSurfaceAngle;
+    /* 17bc */ s16 mStraightAngle;
+    /* 17be */ s16 mBendAngle;
     /* 17c0 */ s8 mCurrentFuncStep;
-    /* 17c1 */ s8 mUnk_17c1;
-    /* 17c2 */ u8 mUnk_17c2;
-    /* 17c3 */ u8 mUnk_17c3;
+    /* 17c1 */ s8 mStateCounter;
+    /* 17c2 */ u8 mRightOfPlayer;
+    /* 17c3 */ u8 mSegmentDepthFollowsPos;
     /* 17c4 */ u8 mUnk_17c4;
-    /* 17c5 */ u8 mUnk_17c5;
-    /* 17c6 */ u8 mUnk_17c6;
+    /* 17c5 */ u8 mSideModelShown;
+    /* 17c6 */ u8 mTailCatchingUp;
     /* 17c7 */ u8 pad_17c7;
 };
 
-extern const s16 data_ov077_0217c450[4];
-extern const s16 data_ov077_0217c458[4];
-extern const TileBoundsRecord data_ov077_0217c460;
-extern const s32 data_ov077_0217c46c[4];
-extern const s32 data_ov077_0217c47c[4];
-extern const TileBoundsRecord data_ov077_0217c48c;
-extern const s32 data_ov077_0217c49c[4];
-extern const s32 data_ov077_0217c4ac[4];
-extern const s32 data_ov077_0217c4bc[4];
-extern const s32 data_ov077_0217c4cc[4];
-extern const s32 data_ov077_0217c4dc[4];
-extern const ColliderParams data_ov077_0217c4ec;
-extern const ColliderParams data_ov077_0217c508;
-extern s16 data_ov077_0217c640[2];
+extern const s16 gEntryAngleY[4];
+extern const s16 gEntryAngleX[4];
+extern const TileBoundsRecord gSideBounds;
+extern const s32 gEntryStartOffsetX[4];
+extern const s32 gEntryStartOffsetY[4];
+extern const TileBoundsRecord gEmptyBounds;
+extern const s32 gEntryAccelerationX[4];
+extern const s32 gEntryAccelerationY[4];
+extern const s32 gEntryTargetOffsetX[4];
+extern const s32 gAfterLookShiftX[4];
+extern const s32 gEntryTargetOffsetY[4];
+extern const ColliderParams gHeadColliderParams;
+extern const ColliderParams gBodyColliderParams;
+extern s16 gLookAngleZByFacing[2];
 
 struct Unk0217c690 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
 };
 
-extern Unk0217c690 data_ov077_0217c690[4];
-extern ProcessKindRecord data_ov077_0217c684;
-extern Unk0217c6b8Fn data_ov077_0217c7e0;
-extern Unk0217c6b8Fn data_ov077_0217c7e8;
-extern Unk0217c6b8Fn data_ov077_0217c7f0;
-extern Unk0217c6b8Fn data_ov077_0217c7f8;
-extern Unk0217c6b8Fn data_ov077_0217c800;
-extern Unk0217c6b8Fn data_ov077_0217c808;
-extern Unk0217c6b8Fn data_ov077_0217c810;
-extern Unk0217c6b8Fn data_ov077_0217c818;
+extern Unk0217c690 gPathDirectionByFacing[4];
+extern ProcessKindRecord gWakabaRecord;
+extern Unk0217c6b8Fn gLookAroundAfterEntryFuncEntry;
+extern Unk0217c6b8Fn gFallFuncEntry;
+extern Unk0217c6b8Fn gCrawlFuncEntry;
+extern Unk0217c6b8Fn gLandingFuncEntry;
+extern Unk0217c6b8Fn gDefeatedFallFuncEntry;
+extern Unk0217c6b8Fn gEntryMoveFuncEntry;
+extern Unk0217c6b8Fn gLookAroundAfterLandingFuncEntry;
+extern Unk0217c6b8Fn gHoldBeforeEntryFuncEntry;

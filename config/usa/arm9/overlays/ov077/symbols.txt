@@ -1,48 +1,48 @@
-_ZN18UnkStruct_0217c6b8D1Ev kind:function(arm,size=0x130) addr:0x021799c0 weak
-_ZN18UnkStruct_0217c6b8D0Ev kind:function(arm,size=0x138) addr:0x02179af0 weak
-_ZN18UnkStruct_0217c6b87ReleaseEv kind:function(arm,size=0x28) addr:0x02179c28
-_ZN18UnkStruct_0217c6b818NotifyEndRequestedEv kind:function(arm,size=0x24) addr:0x02179c50
-_ZN18UnkStruct_0217c6b810DrawObjectEv kind:function(arm,size=0x290) addr:0x02179c74
-_ZN18UnkStruct_0217c6b815TryInitOnCreateEv kind:function(arm,size=0x24c) addr:0x02179f04
-_ZN18UnkStruct_0217c6b826TryCreateModelsOrLocateTexEv kind:function(arm,size=0x90) addr:0x0217a150
-_ZN18UnkStruct_0217c6b818AdvanceNormalStateEv kind:function(arm,size=0x8c) addr:0x0217a1e0
-_ZN18UnkStruct_0217c6b819func_ov077_0217a26cEv kind:function(arm,size=0x16c) addr:0x0217a26c
-_ZN18UnkStruct_0217c6b819func_ov077_0217a3d8Ev kind:function(arm,size=0xca0) addr:0x0217a3d8
-_ZN18UnkStruct_0217c6b819func_ov077_0217b078Ev kind:function(arm,size=0x3ec) addr:0x0217b078
-_ZN18UnkStruct_0217c6b819func_ov077_0217b464Ev kind:function(arm,size=0x190) addr:0x0217b464
-_ZN18UnkStruct_0217c6b819func_ov077_0217b5f4Ev kind:function(arm,size=0x1d4) addr:0x0217b5f4
-_ZN18UnkStruct_0217c6b819func_ov077_0217b7c8Ev kind:function(arm,size=0x514) addr:0x0217b7c8
-_ZN18UnkStruct_0217c6b819func_ov077_0217bcdcEv kind:function(arm,size=0x14c) addr:0x0217bcdc
-_ZN18UnkStruct_0217c6b819func_ov077_0217be28Ev kind:function(arm,size=0x68) addr:0x0217be28
-_ZN18UnkStruct_0217c6b824ReactToPowerThreeContactEv kind:function(arm,size=0x28) addr:0x0217be90
-_ZN18UnkStruct_0217c6b813ReactToHazardEv kind:function(arm,size=0x74) addr:0x0217beb8
-_ZN18UnkStruct_0217c6b819StartDefeatedFlightEiiih kind:function(arm,size=0x38) addr:0x0217bf2c
-_ZN18UnkStruct_0217c6b821ReactToBlueShellSlideEv kind:function(arm,size=0x28) addr:0x0217bf64
-_ZN18UnkStruct_0217c6b819ReactToEnemyContactEv kind:function(arm,size=0x28) addr:0x0217bf8c
-_ZN18UnkStruct_0217c6b819ReactToPlayerAttackEv kind:function(arm,size=0x28) addr:0x0217bfb4
-_ZN18UnkStruct_0217c6b817ReactToProjectileEv kind:function(arm,size=0x28) addr:0x0217bfdc
-_ZN18UnkStruct_0217c6b824ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function(arm,size=0xe4) addr:0x0217c004
-_ZN18UnkStruct_0217c6b819func_ov077_0217c0e8Ev kind:function(arm,size=0x100) addr:0x0217c0e8
-_ZN18UnkStruct_0217c6b827AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x50) addr:0x0217c1e8
-_ZN18UnkStruct_0217c6b814SetCurrentFuncEPMS_FivE kind:function(arm,size=0x9c) addr:0x0217c238
-_Z19func_ov077_0217c2d4v kind:function(arm,size=0x44) addr:0x0217c2d4
-_Z19func_ov077_0217c318v kind:function(arm,size=0x138) addr:0x0217c318
-data_ov077_0217c450 kind:data(any) addr:0x0217c450
-data_ov077_0217c458 kind:data(any) addr:0x0217c458
-data_ov077_0217c460 kind:data(any) addr:0x0217c460
-data_ov077_0217c46c kind:data(any) addr:0x0217c46c
-data_ov077_0217c47c kind:data(any) addr:0x0217c47c
-data_ov077_0217c48c kind:data(any) addr:0x0217c48c
-data_ov077_0217c49c kind:data(any) addr:0x0217c49c
-data_ov077_0217c4ac kind:data(any) addr:0x0217c4ac
-data_ov077_0217c4bc kind:data(any) addr:0x0217c4bc
-data_ov077_0217c4cc kind:data(any) addr:0x0217c4cc
-data_ov077_0217c4dc kind:data(any) addr:0x0217c4dc
-data_ov077_0217c4ec kind:data(any) addr:0x0217c4ec
-data_ov077_0217c508 kind:data(any) addr:0x0217c508
+_ZN6WakabaD1Ev kind:function(arm,size=0x130) addr:0x021799c0 weak
+_ZN6WakabaD0Ev kind:function(arm,size=0x138) addr:0x02179af0 weak
+_ZN6Wakaba7ReleaseEv kind:function(arm,size=0x28) addr:0x02179c28
+_ZN6Wakaba18NotifyEndRequestedEv kind:function(arm,size=0x24) addr:0x02179c50
+_ZN6Wakaba10DrawObjectEv kind:function(arm,size=0x290) addr:0x02179c74
+_ZN6Wakaba15TryInitOnCreateEv kind:function(arm,size=0x24c) addr:0x02179f04
+_ZN6Wakaba26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x90) addr:0x0217a150
+_ZN6Wakaba18AdvanceNormalStateEv kind:function(arm,size=0x8c) addr:0x0217a1e0
+_ZN6Wakaba19AdvanceDefeatedFallEv kind:function(arm,size=0x16c) addr:0x0217a26c
+_ZN6Wakaba12AdvanceCrawlEv kind:function(arm,size=0xca0) addr:0x0217a3d8
+_ZN6Wakaba29AdvanceLookAroundAfterLandingEv kind:function(arm,size=0x3ec) addr:0x0217b078
+_ZN6Wakaba14AdvanceLandingEv kind:function(arm,size=0x190) addr:0x0217b464
+_ZN6Wakaba11AdvanceFallEv kind:function(arm,size=0x1d4) addr:0x0217b5f4
+_ZN6Wakaba27AdvanceLookAroundAfterEntryEv kind:function(arm,size=0x514) addr:0x0217b7c8
+_ZN6Wakaba16AdvanceEntryMoveEv kind:function(arm,size=0x14c) addr:0x0217bcdc
+_ZN6Wakaba22AdvanceHoldBeforeEntryEv kind:function(arm,size=0x68) addr:0x0217be28
+_ZN6Wakaba24ReactToPowerThreeContactEv kind:function(arm,size=0x28) addr:0x0217be90
+_ZN6Wakaba13ReactToHazardEv kind:function(arm,size=0x74) addr:0x0217beb8
+_ZN6Wakaba19StartDefeatedFlightEiiih kind:function(arm,size=0x38) addr:0x0217bf2c
+_ZN6Wakaba21ReactToBlueShellSlideEv kind:function(arm,size=0x28) addr:0x0217bf64
+_ZN6Wakaba19ReactToEnemyContactEv kind:function(arm,size=0x28) addr:0x0217bf8c
+_ZN6Wakaba19ReactToPlayerAttackEv kind:function(arm,size=0x28) addr:0x0217bfb4
+_ZN6Wakaba17ReactToProjectileEv kind:function(arm,size=0x28) addr:0x0217bfdc
+_ZN6Wakaba24ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function(arm,size=0xe4) addr:0x0217c004
+_ZN6Wakaba22UpdateSegmentPositionsEv kind:function(arm,size=0x100) addr:0x0217c0e8
+_ZN6Wakaba27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x50) addr:0x0217c1e8
+_ZN6Wakaba14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x9c) addr:0x0217c238
+_Z15LoadWakabaFilesv kind:function(arm,size=0x44) addr:0x0217c2d4
+_Z12CreateWakabav kind:function(arm,size=0x138) addr:0x0217c318
+gEntryAngleY kind:data(any) addr:0x0217c450
+gEntryAngleX kind:data(any) addr:0x0217c458
+gSideBounds kind:data(any) addr:0x0217c460
+gEntryStartOffsetX kind:data(any) addr:0x0217c46c
+gEntryStartOffsetY kind:data(any) addr:0x0217c47c
+gEmptyBounds kind:data(any) addr:0x0217c48c
+gEntryAccelerationX kind:data(any) addr:0x0217c49c
+gEntryAccelerationY kind:data(any) addr:0x0217c4ac
+gEntryTargetOffsetX kind:data(any) addr:0x0217c4bc
+gAfterLookShiftX kind:data(any) addr:0x0217c4cc
+gEntryTargetOffsetY kind:data(any) addr:0x0217c4dc
+gHeadColliderParams kind:data(any) addr:0x0217c4ec
+gBodyColliderParams kind:data(any) addr:0x0217c508
 __sinit_code_021799c0_ov077.cpp kind:function(arm,size=0x110) addr:0x0217c524 local
 .p__sinit_code_021799c0_ov077.cpp kind:data(word) addr:0x0217c634 local
-data_ov077_0217c640 kind:data(any) addr:0x0217c640
+gLookAngleZByFacing kind:data(any) addr:0x0217c640
 @3061 kind:data(any) addr:0x0217c644 local
 @3067 kind:data(any) addr:0x0217c64c local
 @3073 kind:data(any) addr:0x0217c654 local
@@ -51,16 +51,16 @@ data_ov077_0217c640 kind:data(any) addr:0x0217c640
 @3049 kind:data(any) addr:0x0217c66c local
 @3079 kind:data(any) addr:0x0217c674 local
 @3043 kind:data(any) addr:0x0217c67c local
-data_ov077_0217c684 kind:data(any) addr:0x0217c684 ambiguous
-data_ov077_0217c690 kind:data(word[8]) addr:0x0217c690
+gWakabaRecord kind:data(any) addr:0x0217c684 ambiguous
+gPathDirectionByFacing kind:data(word[8]) addr:0x0217c690
 data_ov077_0217c694 kind:data(word[7]) addr:0x0217c694
-_ZTV18UnkStruct_0217c6b8 kind:data(word[71]) addr:0x0217c6b0
+_ZTV6Wakaba kind:data(word[71]) addr:0x0217c6b0
 data_ov077_0217c6b8 kind:data(word[69]) addr:0x0217c6b8
-data_ov077_0217c7e0 kind:bss addr:0x0217c7e0
-data_ov077_0217c7e8 kind:bss addr:0x0217c7e8
-data_ov077_0217c7f0 kind:bss addr:0x0217c7f0
-data_ov077_0217c7f8 kind:bss addr:0x0217c7f8
-data_ov077_0217c800 kind:bss addr:0x0217c800
-data_ov077_0217c808 kind:bss addr:0x0217c808
-data_ov077_0217c810 kind:bss addr:0x0217c810
-data_ov077_0217c818 kind:bss addr:0x0217c818
+gLookAroundAfterEntryFuncEntry kind:bss addr:0x0217c7e0
+gFallFuncEntry kind:bss addr:0x0217c7e8
+gCrawlFuncEntry kind:bss addr:0x0217c7f0
+gLandingFuncEntry kind:bss addr:0x0217c7f8
+gDefeatedFallFuncEntry kind:bss addr:0x0217c800
+gEntryMoveFuncEntry kind:bss addr:0x0217c808
+gLookAroundAfterLandingFuncEntry kind:bss addr:0x0217c810
+gHoldBeforeEntryFuncEntry kind:bss addr:0x0217c818

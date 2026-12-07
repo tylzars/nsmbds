@@ -420,7 +420,7 @@
   differences with their own `if (a < 0)` (UnkStruct_0218ba40::InitDirectionCodes).
 - `subs; rsbmi; sub rD, a, b` and later `subeq rD, rD, #k` / `addne rD, rD, #k` in the same register -> the second
   difference is computed before the first one and its `if (v < 0) v = -v`, and each arm of the outer `if` has its own
-  local (UnkStruct_0217c6b8::func_ov077_0217a3d8).
+  local (Wakaba::AdvanceCrawl).
 - `4096 - v` made between the compare and the moves of an abs value -> a local for it before the abs values, each abs
   value in a local of its own (UnkStruct_020c2740::SetupFromPoints, UnkStruct_020c3ab0::func_ov129_020c4ea8).
 - Two halves whose signs are fixed under conditions interleaved -> a local for each, both divided first, then the two

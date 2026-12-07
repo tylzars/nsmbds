@@ -1565,7 +1565,7 @@ BOOL KoopaNew::AdvanceIntroThirdKind() {
                 func_ov013_0213694c();
                 data_ov000_020cac80 = 1;
                 mIsEdgeZoomRequested = 1;
-                ((UnkStruct_02148b1c *) FindNextObjectOfKind(0x74, 0))->mUnk_acd = 1;
+                ((UnkStruct_02148b1c *) FindNextObjectOfKind(0x74, 0))->mSignaled = 1;
             }
             if (mBodyModel.mFrameIndexCounter.func_0201fe34() != 0) {
                 StartMoveToEdge();

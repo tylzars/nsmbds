@@ -4,5 +4,5 @@
 
 class Process;
 
-BOOL func_ov077_0217c2d4(void);
-Process *func_ov077_0217c318(void);
+BOOL LoadWakabaFiles(void);
+Process *CreateWakaba(void);
