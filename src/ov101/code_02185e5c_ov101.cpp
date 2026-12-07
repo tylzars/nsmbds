@@ -173,7 +173,7 @@ void UnkStruct_02186a00::AdvanceCurrentFuncOrDefault(s32 a) {
 BOOL UnkStruct_02186a00::func_ov101_02186198(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+        mCurrentFuncStep++;
         mUnk_5e8 = 0x78;
     } else if (v1 != -1) {
         if ((data_ov000_020ca8c0 & 3) == 0) {
@@ -191,17 +191,16 @@ BOOL UnkStruct_02186a00::func_ov101_02186198(s32 a) {
 }
 
 BOOL UnkStruct_02186a00::func_ov101_0218604c(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 != -1) {
-        switch (v1) {
+    if (mCurrentFuncStep != -1) {
+        switch (mCurrentFuncStep) {
             case 0:
-                mCurrentFuncStep = v1 + 1;
+                mCurrentFuncStep++;
                 mUnk_5e8 = 0x5a;
                 break;
 
             default:
-                if (v1 == 1) {
-                    mCurrentFuncStep = v1 + 1;
+                if (mCurrentFuncStep == 1) {
+                    mCurrentFuncStep++;
                     StartSoundId(0x86, &mPos);
                 }
                 if (func_020433b0(&mUnk_5e8) == 0 || (data_ov000_020ca8c0 & 3) != 0) {
