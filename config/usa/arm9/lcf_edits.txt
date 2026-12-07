@@ -4,7 +4,6 @@
 alias _Z21HaltWithStackSnapshotv HaltWithStackSnapshot 0
 alias HaltWithRegisters _Z17HaltWithRegistersv 0
 
-alias _ZN7ProcessD2Ev _ZN7ProcessD1Ev 0
 alias _ZN18UnkStruct_0200313cC2Ev _ZN18UnkStruct_0200313cC1Ev 0
 alias _ZN18UnkStruct_0201c0f4C2Ev _ZN18UnkStruct_0201c0f4C1Ev 0
 alias _ZN18UnkStruct_020dcb9cC2Ev _ZN18UnkStruct_020dcb9cC1Ev 0
@@ -4501,6 +4500,7 @@ alias data_0203bce0 _ZTV24EndOnFailedCreateProcess 8
 alias data_ov129_021188b4 _ZTV18UnkStruct_020bfab8 8
 alias data_ov129_0211b508 _ZTV12Unk02105e3cB 8
 alias data_ov127_020b88d8 gMicState 0x34
+alias data_02085260 _ZTV7Process 8
 alias data_ov054_0216e310 _ZTV18UnkStruct_0215fe4c 8
 alias data_ov054_021702c8 _ZTV18UnkStruct_021702c8 8
 alias data_ov054_02171070 _ZTV5Block 8

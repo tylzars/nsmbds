@@ -78,7 +78,7 @@ public:
     virtual s32 func_v13(u32 a, Heap *b);
     virtual s32 func_v14(u32 a, Heap *b);
     virtual s32 TryCreateModelsOrLocateTex();
-    virtual ~Process();
+    virtual ~Process() = 0;
     s32 IsAnyChildCreating();
     s32 RunDeletePass();
     void RunCreateOrQueue();

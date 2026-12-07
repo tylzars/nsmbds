@@ -372,7 +372,7 @@ _ZN7Process7ReleaseEv kind:function(arm,size=0x8) addr:0x0204d1b0
 _ZN7Process19ProcessCreateResultEi kind:function(arm,size=0x74) addr:0x0204d1b8
 _ZN7Process17TryPassCreateGateEv kind:function(arm,size=0x8) addr:0x0204d22c
 _ZN7Process15TryInitOnCreateEv kind:function(arm,size=0x8) addr:0x0204d234
-_ZN7ProcessD1Ev kind:function(arm,size=0x34) addr:0x0204d23c
+_ZN7ProcessD2Ev kind:function(arm,size=0x34) addr:0x0204d23c
 _ZN7ProcessD0Ev kind:function(arm,size=0x3c) addr:0x0204d270
 _ZN7ProcessC2Ev kind:function(arm,size=0x17c) addr:0x0204d2ac
 _ZN11Unk0204d42813func_0204d428Ei kind:function(arm,size=0x44) addr:0x0204d428
@@ -1779,13 +1779,14 @@ gFakeChildState kind:data(any) addr:0x02085204
 data_02085208 kind:data(word[6]) addr:0x02085208
 @4493 kind:data(any) addr:0x02085220 local
 data_02085224 kind:data(any) addr:0x02085224
-data_02085228 kind:data(any) addr:0x02085228
-data_02085230 kind:data(any) addr:0x02085230
-data_02085238 kind:data(any) addr:0x02085238
-data_02085240 kind:data(any) addr:0x02085240
-data_02085248 kind:data(any) addr:0x02085248
-data_02085250 kind:data(any) addr:0x02085250
-data_02085260 kind:data(any) addr:0x02085260
+@1148 kind:data(any) addr:0x02085228 local
+@1153 kind:data(any) addr:0x02085230 local
+@1168 kind:data(any) addr:0x02085238 local
+@1158 kind:data(any) addr:0x02085240 local
+@1163 kind:data(any) addr:0x02085248 local
+@1173 kind:data(any) addr:0x02085250 local
+_ZTV7Process kind:data(word[20]) addr:0x02085258
+data_02085260 kind:data(word[2]) addr:0x02085260
 gLoopProcNumber kind:data(any) addr:0x020852a8
 data_020852ac kind:data(any) addr:0x020852ac
 data_020852b4 kind:data(any) addr:0x020852b4
