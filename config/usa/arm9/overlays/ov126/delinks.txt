@@ -7,25 +7,10 @@
 
 // provisional: file name and boundaries
 src/ov126/code_020986e0_ov126.cpp:
-    .text       start:0x020986e0 end:0x02099bd0
+    complete
+    .text       start:0x020986e0 end:0x0209a758
     .init       start:0x0209a7f8 end:0x0209a82c
-    .rodata     start:0x0209a758 end:0x0209a768
+    .rodata     start:0x0209a758 end:0x0209a7f8
     .ctor       start:0x0209a82c end:0x0209a830
     .data       start:0x0209a840 end:0x0209a908
     .bss        start:0x0209a920 end:0x0209ad40
-
-// provisional: file name and boundaries
-src/ov126/code_02099bd0_ov126.cpp:
-    complete
-    .text       start:0x02099bd0 end:0x02099d8c
-    .rodata     start:0x0209a768 end:0x0209a7f8
-
-// provisional: file name and boundaries
-src/ov126/code_02099d8c_ov126.cpp:
-    complete
-    .text       start:0x02099d8c end:0x0209a618
-
-// provisional: file name and boundaries
-src/ov126/code_0209a618_ov126.cpp:
-    complete
-    .text       start:0x0209a618 end:0x0209a758

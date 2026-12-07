@@ -24,7 +24,6 @@ union Unk020995dcA {
 class UnkStruct_0209a698 {
 public:
     UnkStruct_0209a698();
-    ~UnkStruct_0209a698();
     void func_ov126_02098854(BOOL a);
     void func_ov126_02098904();
     void func_ov126_02098944(s32 a, s32 b);
@@ -64,7 +63,6 @@ public:
 class UnkStruct_0209a894 : public UnkStruct_0209a868 {
 public:
     UnkStruct_0209a894() {}
-    virtual ~UnkStruct_0209a894() {}
     virtual void SaveScreenState();
     virtual s32 TryRestoreScreenState(s32 a);
 };
@@ -92,7 +90,6 @@ public:
 class UnkStruct_0209a8c0 : public UnkStruct_0203d2d0 {
 public:
     UnkStruct_0209a8c0();
-    virtual ~UnkStruct_0209a8c0();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
