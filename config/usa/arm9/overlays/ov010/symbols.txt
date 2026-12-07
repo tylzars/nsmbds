@@ -2828,8 +2828,8 @@ _ZGVhandlers$3423 kind:bss(size=0x4) addr:0x0212aeac local
 handlers$3423 kind:bss(size=0x38) addr:0x0212aeb0 local
 handlers$3493 kind:bss(size=0x38) addr:0x0212aee8 local
 handlers$3460 kind:bss(size=0x38) addr:0x0212af20 local
-_ZGVstartFuncs$8128 kind:bss addr:0x0212af58 local
-_ZGVsetupFuncs$8193 kind:bss addr:0x0212af5c local
+_ZGVstartFuncs$8574 kind:bss addr:0x0212af58 local
+_ZGVsetupFuncs$8640 kind:bss addr:0x0212af5c local
 data_ov010_0212af60 kind:bss addr:0x0212af60
 gContactSide kind:bss addr:0x0212af64
 data_ov010_0212af68 kind:bss addr:0x0212af68
@@ -2843,8 +2843,8 @@ data_ov010_0212afa8 kind:bss addr:0x0212afa8
 data_ov010_0212afc0 kind:bss addr:0x0212afc0
 data_ov010_0212afd0 kind:bss addr:0x0212afd0
 gContactPosition kind:bss addr:0x0212afe0
-startFuncs$8128 kind:bss addr:0x0212aff0 local
-setupFuncs$8193 kind:bss(size=0xb0) addr:0x0212b0a0 local
+startFuncs$8574 kind:bss addr:0x0212aff0 local
+setupFuncs$8640 kind:bss(size=0xb0) addr:0x0212b0a0 local
 _ZTV12CourseCamera kind:data(any) addr:0x02123cb8
 _ZTV11SceneDriver kind:data(any) addr:0x02123d64
 _ZTV11ModelObject kind:data(word[71]) addr:0x02123dbc

@@ -1518,28 +1518,28 @@ gSignedNumberEnabled kind:data(any) addr:0x020fe5c0
 @4923 kind:data(any) addr:0x020fe604 local
 @4950 kind:data(word[2]) addr:0x020fe60c local
 data_ov128_020fe614 kind:data(any) addr:0x020fe614
-@2054 kind:data(any) addr:0x020fe618 local
-@2043 kind:data(any) addr:0x020fe620 local
-@1990 kind:data(any) addr:0x020fe628 local
-@2089 kind:data(any) addr:0x020fe630 local
-@1950 kind:data(any) addr:0x020fe638 local
-@1922 kind:data(any) addr:0x020fe640 local
-@1945 kind:data(any) addr:0x020fe648 local
-@1967 kind:data(any) addr:0x020fe650 local
-@1979 kind:data(any) addr:0x020fe658 local
-@1985 kind:data(any) addr:0x020fe660 local
-@2005 kind:data(any) addr:0x020fe668 local
-@2049 kind:data(any) addr:0x020fe670 local
-@2035 kind:data(any) addr:0x020fe678 local
-@2040 kind:data(any) addr:0x020fe680 local
-@2083 kind:data(any) addr:0x020fe688 local
-@2076 kind:data(any) addr:0x020fe690 local
-@2094 kind:data(any) addr:0x020fe698 local
-@2087 kind:data(any) addr:0x020fe6a0 local
-@2105 kind:data(any) addr:0x020fe6a8 local
-@2117 kind:data(any) addr:0x020fe6b0 local
-@1939 kind:data(any) addr:0x020fe6b8 local
-@2070 kind:data(any) addr:0x020fe6c0 local
+@2135 kind:data(any) addr:0x020fe618 local
+@2123 kind:data(any) addr:0x020fe620 local
+@2096 kind:data(any) addr:0x020fe628 local
+@2170 kind:data(any) addr:0x020fe630 local
+@2056 kind:data(any) addr:0x020fe638 local
+@2028 kind:data(any) addr:0x020fe640 local
+@2051 kind:data(any) addr:0x020fe648 local
+@2073 kind:data(any) addr:0x020fe650 local
+@2085 kind:data(any) addr:0x020fe658 local
+@2091 kind:data(any) addr:0x020fe660 local
+@2111 kind:data(any) addr:0x020fe668 local
+@2129 kind:data(any) addr:0x020fe670 local
+@2141 kind:data(any) addr:0x020fe678 local
+@2146 kind:data(any) addr:0x020fe680 local
+@2164 kind:data(any) addr:0x020fe688 local
+@2182 kind:data(any) addr:0x020fe690 local
+@2188 kind:data(any) addr:0x020fe698 local
+@2193 kind:data(any) addr:0x020fe6a0 local
+@2211 kind:data(any) addr:0x020fe6a8 local
+@2223 kind:data(any) addr:0x020fe6b0 local
+@2045 kind:data(any) addr:0x020fe6b8 local
+@2176 kind:data(any) addr:0x020fe6c0 local
 data_ov128_020fe6c8 kind:data(any) addr:0x020fe6c8
 _ZTV18UnkStruct_020c2008 kind:data(any) addr:0x020fe6d4
 data_ov128_020fe6f0 kind:data(any) addr:0x020fe6f0
@@ -2305,20 +2305,20 @@ data_ov128_02104d0c kind:bss addr:0x02104d0c
 data_ov128_02104d14 kind:bss addr:0x02104d14
 data_ov128_02104d1c kind:bss addr:0x02104d1c
 data_ov128_02104d24 kind:bss addr:0x02104d24
-@2122 kind:bss addr:0x02104d2c local
-@2123 kind:bss addr:0x02104d38 local
-@2124 kind:bss addr:0x02104d44 local
-@2125 kind:bss addr:0x02104d50 local
-@2126 kind:bss addr:0x02104d5c local
-@2139 kind:bss addr:0x02104d68 local
-@2128 kind:bss addr:0x02104d74 local
-@2129 kind:bss addr:0x02104d80 local
-@2130 kind:bss addr:0x02104d8c local
-@2131 kind:bss addr:0x02104d98 local
-@2144 kind:bss addr:0x02104da4 local
-@2133 kind:bss addr:0x02104db0 local
-@2134 kind:bss addr:0x02104dbc local
-@2135 kind:bss addr:0x02104dc8 local
+@2224 kind:bss addr:0x02104d2c local
+@2225 kind:bss addr:0x02104d38 local
+@2226 kind:bss addr:0x02104d44 local
+@2227 kind:bss addr:0x02104d50 local
+@2228 kind:bss addr:0x02104d5c local
+@2229 kind:bss addr:0x02104d68 local
+@2230 kind:bss addr:0x02104d74 local
+@2231 kind:bss addr:0x02104d80 local
+@2232 kind:bss addr:0x02104d8c local
+@2233 kind:bss addr:0x02104d98 local
+@2234 kind:bss addr:0x02104da4 local
+@2235 kind:bss addr:0x02104db0 local
+@2236 kind:bss addr:0x02104dbc local
+@2237 kind:bss addr:0x02104dc8 local
 gRibbonTextureOffset kind:bss addr:0x02104dd4
 gRibbonTexPlttOffset kind:bss addr:0x02104dd8
 @4068 kind:bss addr:0x02104ddc local
