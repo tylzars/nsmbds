@@ -65,7 +65,7 @@ have_bios = args.arm7_bios.is_file()
 bios_flag = f"--arm7-bios {args.arm7_bios}" if have_bios else ""
 
 # dsd is built from a pinned tag with local patches (tools/build_dsd.sh); a binary of another version is rebuilt.
-DSD_VERSION = "0.12.1-nsmb.3"
+DSD_VERSION = "0.12.1-nsmb.4"
 have = subprocess.run([str(args.dsd), "--version"], capture_output=True, text=True).stdout if args.dsd.is_file() else ""
 if DSD_VERSION not in have:
     if args.dsd != Path("tools/bin/dsd"):
