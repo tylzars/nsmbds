@@ -48,7 +48,6 @@ void DC_StoreAll(void);
 void DC_FlushAll(void);
 
 void func_02006c7c(void);
-void func_02006ca4(void);
 void func_02006ee8(void);
 void func_02006f14(void);
 void func_02006f40(void);
@@ -61,6 +60,8 @@ void WriteBgScrollRegisters(void);
 void func_0200761c(void);
 void ResetBgScroll(void);
 }
+
+void func_02006ca4(void);
 
 void func_02006cf4(void);
 void func_02006f6c(void);

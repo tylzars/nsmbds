@@ -185,7 +185,7 @@ void UnkStruct_020137b8::ProcessDrawResult(s32 a) {
 void func_020133a4(void) {
     s32 r;
 
-    new (&data_02088f48) UnkStruct_02003090;
+    new (&data_02088f48) UnkStruct_02008558;
     if (ConnectionMB_IsMultiBootChild() != 0) {
         data_0203bd30 = 1;
     } else if (func_0200563c() == 0) {
@@ -249,4 +249,4 @@ u8 data_02088f34;
 u8 data_02088f2c;
 u8 data_02088f30;
 u32 data_02088f38;
-UnkStruct_02003090 data_02088f48;
+UnkStruct_02008558 data_02088f48;

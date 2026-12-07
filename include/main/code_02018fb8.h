@@ -47,6 +47,7 @@ public:
     BOOL TryGetNodeMatrix(s32 a, MtxFx43 *b);
     BOOL TryGetNodePosition(s32 a, UnkStruct_02039208 *b);
     BOOL TryRestoreNodeMatrix(s32 a);
+    static void *operator new(unsigned long a);
 
     /* 04 */ NNSG3dRenderObj mRenderObject;
     /* 58 */ NNSG3dResMdl *mUnk_58;

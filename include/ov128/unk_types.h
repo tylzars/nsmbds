@@ -435,6 +435,7 @@ void AddFallMarker(s32 a, s32 b);
 NNSG3dResFileHeader *func_ov130_02124a00(Unk0204430c *a);
 Unk0205a70c *func_ov130_021249cc(Unk0204430c *a);
 void *func_ov130_02124a5c(void *a, u32 b);
+Unk0204430c *func_ov130_02124a48(Unk0204430c *a);
 
 typedef struct Unk02105d34 {
     /* 00 */ s32 mPosX;

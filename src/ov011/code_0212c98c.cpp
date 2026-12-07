@@ -16,6 +16,10 @@
 #include "code_01ffbbe0.h"
 #include "code_01ffc968.h"
 
+inline void *UnkStruct_02019948::operator new(unsigned long a) {
+    return func_0204c0d0(a);
+}
+
 const u32 data_ov011_0212e53c[2] = {0xc52c06dc, 0xc52606d6};
 const u16 data_ov011_0212e534[4] = {0x0, 0x20, 0x0, 0x20};
 const u32 data_ov011_0212e524[2] = {0x0, 0x1};

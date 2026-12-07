@@ -28,9 +28,12 @@ extern s32 (*data_0208fafc)(s32 a);
 extern void (*data_0208fb00)(s32 a);
 extern s32 data_02085a84;
 
+extern "C" {
 void BuildAndUploadOam(void);
-void func_0200dc48(void);
 void ResetOamBuffers(void);
+void func_0200e50c(void);
+}
+void func_0200dc48(void);
 void func_0200dee0(u8 *a, s32 b);
 void func_0200e040(void);
 void func_0200e0ac(s32 a);
@@ -42,7 +45,6 @@ BOOL func_0200e360(s32 a);
 s32 func_0200e388(s32 a);
 s32 func_0200e45c(s32 a);
 void func_0200e508(void);
-void func_0200e50c(void);
 void func_0200e564(void);
 void func_0200e61c(void);
 BOOL func_0200e660(s32 a);

@@ -64,7 +64,7 @@ data_020019c0 kind:data(any) addr:0x020019c0
 main kind:function(arm,size=0x70) addr:0x02003000
 _ZN18UnkStruct_02003070D1Ev kind:function(arm,size=0x10) addr:0x02003070
 _ZN18UnkStruct_02039208D1Ev kind:function(arm,size=0x10) addr:0x02003080
-_ZN18UnkStruct_02003090D1Ev kind:function(arm,size=0x14) addr:0x02003090
+_ZN18UnkStruct_02008558D1Ev kind:function(arm,size=0x14) addr:0x02003090
 _ZN18UnkStruct_020030a4D1Ev kind:function(arm,size=0x34) addr:0x020030a4
 _ZN18UnkStruct_020391e8D1Ev kind:function(arm,size=0x10) addr:0x020030d8
 _ZN18UnkStruct_020030e8D1Ev kind:function(arm,size=0x2c) addr:0x020030e8

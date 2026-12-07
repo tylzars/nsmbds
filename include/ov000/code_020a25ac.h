@@ -3,7 +3,7 @@
 #include "types.h"
 #include "ov000/code_020b2408.h"
 
-class UnkStruct_02003090;
+class UnkStruct_02008558;
 
 class TileMapView;
 
@@ -18,7 +18,7 @@ class TileMapView;
 struct Unk02015258;
 Unk02015258 *func_ov000_020a163c(s32 a, s32 b, void *c);
 
-extern UnkStruct_02003090 data_02088f48;
+extern UnkStruct_02008558 data_02088f48;
 extern u32 data_ov000_020ca8c0;
 extern s32 data_ov000_020ca8b4;
 extern u8 data_ov000_020ca898;

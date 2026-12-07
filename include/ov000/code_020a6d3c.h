@@ -56,7 +56,9 @@ void func_ov000_020a8154(TileContact *a, u16 b, u16 c);
 void func_ov000_020a8170(TileContact *a, s32 b, s32 c);
 
 class TileMapView;
+extern "C" {
 u32 GetCoinCount(s32 a);
+}
 
 extern const Unk020c29d8 data_ov000_020c29d8[19];
 extern const s32 data_ov000_020c25d4[5];

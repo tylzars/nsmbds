@@ -15,6 +15,10 @@
 #include "code_0204430c.h"
 #include "code_02044cc8.h"
 
+inline void *KindModel::operator new(unsigned long a) {
+    return func_0204c0d0(a);
+}
+
 static inline Vec3 *func_ov010_020e6f0c_inline(UnkStruct_02039208 *p) {
     return p;
 }

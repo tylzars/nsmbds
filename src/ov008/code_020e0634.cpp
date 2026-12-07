@@ -14,6 +14,8 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
+inline UnkStruct_02008558::~UnkStruct_02008558() {}
+
 typedef BOOL (UnkStruct_020e1120::*Unk020e1120BoolFn)();
 typedef void (UnkStruct_020e1120::*Unk020e1120VoidFn)();
 typedef BOOL (EndKp::*EndKpBoolFn)();

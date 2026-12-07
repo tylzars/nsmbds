@@ -43,7 +43,7 @@ UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
 UnkStruct_020030a4::~UnkStruct_020030a4() {}
 
-UnkStruct_02003090::~UnkStruct_02003090() {}
+UnkStruct_02008558::~UnkStruct_02008558() {}
 
 UnkStruct_02003070::~UnkStruct_02003070() {}
 

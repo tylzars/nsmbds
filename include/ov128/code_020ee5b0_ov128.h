@@ -56,7 +56,9 @@ public:
     UnkStruct_02124a48D(u32 a) {
         func_ov130_02124a5c(this, a);
     }
-    ~UnkStruct_02124a48D();
+    ~UnkStruct_02124a48D() {
+        func_ov130_02124a48(this);
+    }
 };
 
 class UnkStruct_020ee7d0 {

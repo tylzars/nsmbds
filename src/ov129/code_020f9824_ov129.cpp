@@ -409,7 +409,7 @@ void UnkStruct_020f9824::StartHintFlipThenSlideIfTimeUp() {
     mPenMarkers.HideMarkers(-1);
     s32 rowCount = 3;
     s32 columnCount = 3;
-    u32 scrambleCell = mScrambleCells[0];
+    s32 scrambleCell = mScrambleCells[0];
     s32 gridSide = mGridSide;
     s32 blockColumn = scrambleCell % gridSide;
     s32 blockRow = scrambleCell / gridSide;

@@ -43,4 +43,6 @@ s32 func_ov010_020f4658(void *a);
 void LoadTextureParamTable(void *a);
 void LoadIDokanNsbtx(void);
 
+extern "C" {
 s32 ClampZoom(s32 a);
+}

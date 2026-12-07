@@ -474,9 +474,9 @@ s32 data_ov000_020ca2ec[2];
 s32 data_ov000_020ca2f4[2];
 u32 data_ov000_020ca2c4[2];
 u16 data_ov000_020ca2fc[24];
-Unk0209dab8B data_ov000_020ca32c[10];
+Unk0209dab8B data_ov000_020ca32c[10] = {};
 u8 gEntryFlagTable[0x100];
-Unk0209da0c data_ov000_020ca4cc[32];
+Unk0209da0c data_ov000_020ca4cc[32] = {};
 u16 gEntryTimerTable[0x100];
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}

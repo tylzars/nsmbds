@@ -13,7 +13,9 @@ void AdvanceSound(void);
 void func_ov130_02123904(void);
 
 BOOL func_02023370(void);
+extern "C" {
 void LoadOverlayAndSetHandlers(u32 a);
+}
 void InitAndRunMainLoop(void);
 void KeyHistoryMainLoop(void);
 void InitSystemBeforeMainLoop(void);

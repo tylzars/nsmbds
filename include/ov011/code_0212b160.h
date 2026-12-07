@@ -233,7 +233,9 @@ extern u8 data_02085a0c;
 
 extern s32 data_02085a84;
 
+extern "C" {
 void func_020201c8(s32 a, s8 b);
+}
 void func_ov011_0212b384(SlotPlayer *a, s32 b);
 void func_ov000_020a189c(u32 a);
 void func_ov000_020a183c(s32 a, u32 b);

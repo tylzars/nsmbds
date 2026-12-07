@@ -6,7 +6,7 @@
 #include "autoload_2/code_0204d23c.h"
 
 struct OamSourceEntry;
-class UnkStruct_02003090;
+class UnkStruct_02008558;
 
 class UnkStruct_020031f0;
 class UnkStruct_02003878;
@@ -18,7 +18,7 @@ struct Unk0203967c {
     u32 mUnk_04;
 };
 extern Unk0203967c data_0203967c;
-extern UnkStruct_02003090 data_02088f48;
+extern UnkStruct_02008558 data_02088f48;
 extern u8 data_02088f30;
 extern s32 data_02085a84;
 extern s32 data_0208ae58;

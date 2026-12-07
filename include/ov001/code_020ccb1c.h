@@ -5,7 +5,9 @@
 
 Process *func_ov001_020ccffc(void);
 Process *func_ov001_020cce88(void);
+extern "C" {
 void InitFileIdRangeFromBuildtime(void);
+}
 
 extern u8 gMainBg0CharData[];
 extern u16 gMainBgPalette[];

@@ -5,6 +5,10 @@ alias _Z21HaltWithStackSnapshotv HaltWithStackSnapshot 0
 alias HaltWithRegisters _Z17HaltWithRegistersv 0
 
 alias _ZN7ProcessD2Ev _ZN7ProcessD1Ev 0
+alias _ZN18UnkStruct_0200313cC2Ev _ZN18UnkStruct_0200313cC1Ev 0
+alias _ZN18UnkStruct_0201c0f4C2Ev _ZN18UnkStruct_0201c0f4C1Ev 0
+alias _ZN18UnkStruct_020dcb9cC2Ev _ZN18UnkStruct_020dcb9cC1Ev 0
+alias _ZN18UnkStruct_020dcb9cD2Ev _ZN18UnkStruct_020dcb9cD1Ev 0
 
 alias UpdateTransition _ZN18UnkStruct_020076ac16UpdateTransitionEv 0
 alias SetupTransition _ZN18UnkStruct_020076ac15SetupTransitionEhii 0

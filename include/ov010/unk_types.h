@@ -330,6 +330,7 @@ public:
     virtual ~KindModel();
     virtual s32 TryCreateModel();
     virtual void DrawProjectileModel(s32 a);
+    static void *operator new(unsigned long a);
 };
 
 class ModelProjectilePool {

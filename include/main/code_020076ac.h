@@ -54,12 +54,7 @@ public:
 class UnkStruct_02008558 {
 public:
     UnkStruct_02008558();
-    ~UnkStruct_02008558() {}
+    ~UnkStruct_02008558();
 
     /* 0x000 */ UnkStruct_020076ac mUnk_00;
-};
-
-class UnkStruct_02003090 : public UnkStruct_02008558 {
-public:
-    ~UnkStruct_02003090();
 };

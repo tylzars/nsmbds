@@ -6,7 +6,9 @@
 struct Unk02022cb4;
 class Heap;
 
+extern "C" {
 void InitMainScreenLoadOverlaysAndFiles(void);
+}
 u8 func_ov052_02153a64(void);
 u8 func_ov052_02153a80(void);
 u8 func_ov052_02153a9c(void);
