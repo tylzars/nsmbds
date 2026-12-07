@@ -13,7 +13,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
 s32 RiderPlatform::TryCreateModelsOrLocateTex() {
-    return mThreePartQuad.TryLocateTexById(0xc70b0596);
+    return mThreePartQuad.TryLocateTextureById(0xc70b0596);
 }
 
 void RiderPlatform::FlushAndDraw() {

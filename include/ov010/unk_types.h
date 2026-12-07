@@ -376,7 +376,7 @@ public:
     /* 10 */ s16 mChannelPerCall[3];
 };
 
-struct TexParams {
+struct TextureParams {
     /* 00 */ u32 mTexImageParam;
     /* 04 */ u32 mTexPlttBase;
 };
@@ -389,8 +389,8 @@ public:
         ::operator delete(a);
     }
 
-    /* 004 */ TexParams *mUnk_004[22][28];
-    /* 9a4 */ TexParams mUnk_9a4[143];
+    /* 004 */ TextureParams *mUnk_004[22][28];
+    /* 9a4 */ TextureParams mUnk_9a4[143];
 };
 
 struct PathPoint {
@@ -584,8 +584,8 @@ public:
     void NopScrollingQuadGrid();
     void ComputePosY();
     void ComputePosX();
-    void SetTexOffsetCoarse(u32 a);
-    void SetTexOffsetFine(u32 a);
+    void SetTextureOffsetCoarse(u32 a);
+    void SetTextureOffsetFine(u32 a);
     void SetWaveParams(u32 a);
 
     /* 3f4 */ u8 pad_3f4[0x3f8 - 0x3f4];
@@ -594,10 +594,10 @@ public:
     /* 400 */ UnkStruct_02039208 mDrawPos;
     /* 410 */ UnkStruct_020391e8 mQuadOffset;
     /* 41c */ UnkStruct_020391e8 mScrollPos;
-    /* 428 */ UnkStruct_020391e8 mTexCoordEnd;
+    /* 428 */ UnkStruct_020391e8 mTextureCoordEnd;
     /* 434 */ UnkStruct_020391e8 mScrollPerCall;
     /* 440 */ UnkStruct_020391e8 mSlotPosScale;
-    /* 44c */ UnkStruct_020391e8 mTexOffset;
+    /* 44c */ UnkStruct_020391e8 mTextureOffset;
     /* 458 */ UnkStruct_020391e8 mDrawOffset;
     /* 464 */ s16 mQuadWidth;
     /* 466 */ s16 mQuadHeight;
@@ -767,13 +767,13 @@ public:
     void DrawQuadsOfLength(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s32 c, u16 d);
     void SetupWithFlipBits(s32 a);
     void SetScale(s32 a);
-    void SetupTexParams();
-    BOOL TryLocateTexById(u32 a);
+    void SetupTextureParams();
+    BOOL TryLocateTextureById(u32 a);
 
-    /* 00 */ UnkStruct_02018b68 mTexParts;
-    /* 08 */ TexParams mFirstTexParams;
-    /* 10 */ TexParams mMiddleTexParams;
-    /* 18 */ TexParams mLastTexParams;
+    /* 00 */ UnkStruct_02018b68 mTextureParts;
+    /* 08 */ TextureParams mFirstTextureParams;
+    /* 10 */ TextureParams mMiddleTextureParams;
+    /* 18 */ TextureParams mLastTextureParams;
     /* 20 */ UnkStruct_02039208 mScale;
     /* 30 */ u8 mFlipBits;
     /* 31 */ u8 pad_31[3];

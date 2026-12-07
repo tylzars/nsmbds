@@ -227,7 +227,7 @@ BOOL UnkStruct_02151d88::TryCreateWhenTimerEnds() {
             }
             CreateEmitterAt(223, &createPos);
             CreateEmitterAt(224, &createPos);
-            mIsAnmRunning = 1;
+            mIsAnimationRunning = 1;
             mMagnumBatteryNsbmdAndNsbca.mUnk_90.mUnk_04 = 0;
         } else {
             if (isLeftward != 0) {
@@ -267,9 +267,9 @@ BOOL UnkStruct_02151d88::AdvanceCreateOrBreakApart() {
                 mUnk_2cc = 32;
             }
         }
-        if (mKind == 0 && mIsAnmRunning != 0) {
+        if (mKind == 0 && mIsAnimationRunning != 0) {
             if (mMagnumBatteryNsbmdAndNsbca.mUnk_90.func_0201fe34() != 0) {
-                mIsAnmRunning = 0;
+                mIsAnimationRunning = 0;
             }
             mMagnumBatteryNsbmdAndNsbca.mUnk_90.func_0201feb8();
         }

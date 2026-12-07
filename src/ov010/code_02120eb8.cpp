@@ -46,7 +46,7 @@ UnkStruct_021291d0::UnkStruct_021291d0() {
 UnkStruct_021291d0::~UnkStruct_021291d0() {}
 
 s32 UnkStruct_021291d0::TryCreateModelsOrLocateTex() {
-    return TryFillPartQuadBarTexParams(mPartQuadBar.mTexParams);
+    return TryFillPartQuadBarTextureParams(mPartQuadBar.mTextureParams);
 }
 
 s32 UnkStruct_021291d0::TryInitOnCreate() {

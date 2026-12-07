@@ -15,7 +15,7 @@ UnkStruct_021270c8 *func_ov010_020f584c(void) {
 }
 
 s32 UnkStruct_021270c8::TryCreateModelsOrLocateTex() {
-    return TryFillPartQuadBarTexParams(mPartQuadBar.mTexParams);
+    return TryFillPartQuadBarTextureParams(mPartQuadBar.mTextureParams);
 }
 
 void NopPartQuadBarBoundsCallback(void) {}

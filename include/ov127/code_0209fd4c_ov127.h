@@ -19,7 +19,7 @@ public:
     void StartSquashOrPushOnContact();
     void RefreshModelMatrix();
     void DrawModelUnlessParked();
-    void AdvanceHandlerAnmAndMatrix();
+    void AdvanceHandlerAnimationAndMatrix();
     void NopHandler();
     void EnterParkedState();
     void AddScoreAndPark();

@@ -55,10 +55,10 @@ public:
     /* 13f8 */ UnkStruct_02125378 mModel;
     /* 14a4 */ UnkStruct_02124a5c mModelFile;
     /* 14ac */ UnkStruct_02124a5c mFallingPartModelFile;
-    /* 14b4 */ UnkStruct_021249ec mWaitAnmFile;
-    /* 14bc */ UnkStruct_021249ec mPickAnmFile;
-    /* 14c4 */ UnkStruct_021249ec mLikeAnmFile;
-    /* 14cc */ UnkStruct_021249ec mHateAnmFile;
+    /* 14b4 */ UnkStruct_021249ec mWaitAnimationFile;
+    /* 14bc */ UnkStruct_021249ec mPickAnimationFile;
+    /* 14c4 */ UnkStruct_021249ec mLikeAnimationFile;
+    /* 14cc */ UnkStruct_021249ec mHateAnimationFile;
     /* 14d4 */ UnkStruct_02039208 mUnk_14d4;
     /* 14e4 */ UnkStruct_020391f8 mUnk_14e4;
 };

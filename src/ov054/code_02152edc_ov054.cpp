@@ -149,7 +149,7 @@ s32 ObjE3Ring::TryCreateModelsOrLocateTex() {
         return FALSE;
     }
     if (((UnkStruct_02018c3c *) &mUnk_484.mUnk_00)
-            ->InitAnmObj(&mObjE3RingNsbmd.mUnk_04, FindSlotFileData(0x5a6), 0, mObjE3RingNsbmd.mUnk_5c) == 0) {
+            ->InitAnimationObject(&mObjE3RingNsbmd.mUnk_04, FindSlotFileData(0x5a6), 0, mObjE3RingNsbmd.mUnk_5c) == 0) {
         return FALSE;
     }
     ((UnkStruct_02018c3c *) &mUnk_484.mUnk_00)->func_02018e28(0, 0);

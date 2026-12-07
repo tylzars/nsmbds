@@ -824,7 +824,7 @@ extern s32 data_ov128_02104c9c;
 extern s32 gOffscreenCount;
 
 typedef struct Unk02104dd4 Unk02104dd4;
-extern Unk02104dd4 *gRibbonTexOffset;
+extern Unk02104dd4 *gRibbonTextureOffset;
 
 typedef struct Unk02104dd8 Unk02104dd8;
 extern Unk02104dd8 *gRibbonTexPlttOffset;

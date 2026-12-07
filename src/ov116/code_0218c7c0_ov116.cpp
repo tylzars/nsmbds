@@ -9,8 +9,8 @@ void LoadIYukiYukaNsbtx(void) {
     func_02009c64(0x55b, 0);
 }
 
-BOOL UnkStruct_ov116_0218c7c0::TryLocateIYukiYukaTex() {
-    return LocateTex(FindSlotFileData(0x55b)) != 0;
+BOOL UnkStruct_ov116_0218c7c0::TryLocateIYukiYukaTexture() {
+    return LocateTexture(FindSlotFileData(0x55b)) != 0;
 }
 
 void UnkStruct_ov116_0218c7c0::func_ov116_0218ca24(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b) {
@@ -73,9 +73,9 @@ void UnkStruct_ov116_0218c7c0::func_ov116_0218c89c(s32 a, s32 b) {
 }
 
 void UnkStruct_ov116_0218c7c0::func_ov116_0218c844() {
-    WriteTexParams(this, &mUnk_08, 0x10000, 0, 0);
-    WriteTexParams(this, &mUnk_10, 0, 1, 1);
-    WriteTexParams(this, &mUnk_18, 0, 2, 2);
+    WriteTextureParams(this, &mUnk_08, 0x10000, 0, 0);
+    WriteTextureParams(this, &mUnk_10, 0, 1, 1);
+    WriteTextureParams(this, &mUnk_18, 0, 2, 2);
 }
 
 void UnkStruct_ov116_0218c7c0::func_ov116_0218c7c0(UnkStruct_02039208 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c,

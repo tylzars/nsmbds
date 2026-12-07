@@ -124,4 +124,4 @@ public:
     /* 4fd */ u8 pad_4fd[3];
 };
 
-BOOL TryFillIDokanTexParams(Unk0212a86c *a);
+BOOL TryFillIDokanTextureParams(Unk0212a86c *a);

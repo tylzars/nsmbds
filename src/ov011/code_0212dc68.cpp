@@ -20,7 +20,7 @@ const u16 data_ov011_0212e5ac[4] = {0x0, 0x2, 0x0, 0x2};
 u16 gMatTexPlttBase;
 u32 gMatTexImageParam;
 
-BOOL LoadOneMatTexParams() {
+BOOL LoadOneMatTextureParams() {
     NNSG3dResMdlSet *modelSet;
     NNSG3dResMdl *model;
     Unk020207f4A *materialBlock;
@@ -69,7 +69,7 @@ BOOL UnkStruct_0212e130::func_ov011_0212e020(BOOL a, u32 b, u32 c, u32 d, BOOL e
     return 1;
 }
 
-BOOL LoadTwoMatTexParams() {
+BOOL LoadTwoMatTextureParams() {
     NNSG3dResMdlSet *modelSet;
     NNSG3dResMdl *model;
     Unk020207f4A *materialBlock;
@@ -102,7 +102,8 @@ BOOL UnkStruct_0212dec0::TryInitModelAndAnm(u8 a) {
     if (mUnk_04.InitModelRenderObject(FindSlotFileData(data_ov011_0212e5a4[a]), 0, 1) == 0) {
         return 0;
     }
-    return ((UnkStruct_02018c3c *) &mUnk_94)->InitAnmObj(&mUnk_04.mUnk_04, FindSlotFileData(0xc51b06ce), 0, 0) != 0;
+    return ((UnkStruct_02018c3c *) &mUnk_94)
+               ->InitAnimationObject(&mUnk_04.mUnk_04, FindSlotFileData(0xc51b06ce), 0, 0) != 0;
 }
 
 BOOL UnkStruct_0212dec0::func_ov011_0212dce4(BOOL a, u32 b, u32 c, u32 d, u32 e, BOOL f) {

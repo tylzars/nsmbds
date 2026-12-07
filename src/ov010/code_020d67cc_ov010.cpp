@@ -256,14 +256,14 @@ void ScrollingQuadGrid::SetWaveParams(u32 a) {
     mWaveAmplitude = (a & 0xf000000) >> 12;
 }
 
-void ScrollingQuadGrid::SetTexOffsetFine(u32 a) {
-    mTexOffset.mUnk_08 = a & 0x30000;
-    mTexOffset.mUnk_04 = (a & 0xc0000) >> 2;
+void ScrollingQuadGrid::SetTextureOffsetFine(u32 a) {
+    mTextureOffset.mUnk_08 = a & 0x30000;
+    mTextureOffset.mUnk_04 = (a & 0xc0000) >> 2;
 }
 
-void ScrollingQuadGrid::SetTexOffsetCoarse(u32 a) {
-    mTexOffset.mUnk_08 = (a & 0x30000) << 2;
-    mTexOffset.mUnk_04 = a & 0xc0000;
+void ScrollingQuadGrid::SetTextureOffsetCoarse(u32 a) {
+    mTextureOffset.mUnk_08 = (a & 0x30000) << 2;
+    mTextureOffset.mUnk_04 = a & 0xc0000;
 }
 
 s32 ScrollingQuadGrid::TryInitOnCreate() {
@@ -284,11 +284,11 @@ s32 ScrollingQuadGrid::TryInitOnCreate() {
         case 0x11f:
         default:
             mKind = 11;
-            SetTexOffsetCoarse(v1);
+            SetTextureOffsetCoarse(v1);
             break;
         case 0x120:
             mKind = 10;
-            SetTexOffsetCoarse(v1);
+            SetTextureOffsetCoarse(v1);
             break;
         case 0x121:
             if (data_02085a84 == 0) {
@@ -298,69 +298,69 @@ s32 ScrollingQuadGrid::TryInitOnCreate() {
                 data_ov000_020cad40->func_ov000_020b163c(v2);
             }
             mKind = 0;
-            SetTexOffsetFine(v1);
+            SetTextureOffsetFine(v1);
             SetWaveParams(v1);
             break;
         case 0x122:
             mKind = v10;
-            SetTexOffsetFine(v1);
+            SetTextureOffsetFine(v1);
             SetWaveParams(v1);
             break;
         case 0x123:
             mKind = 2;
-            SetTexOffsetFine(v1);
+            SetTextureOffsetFine(v1);
             SetWaveParams(v1);
             break;
         case 0x124:
             mKind = 3;
-            SetTexOffsetFine(v1);
+            SetTextureOffsetFine(v1);
             SetWaveParams(v1);
             break;
         case 0x125:
             mKind = 4;
-            SetTexOffsetFine(v1);
+            SetTextureOffsetFine(v1);
             SetWaveParams(v1);
             break;
         case 0x126:
             mKind = 5;
-            SetTexOffsetFine(v1);
+            SetTextureOffsetFine(v1);
             SetWaveParams(v1);
             break;
         case 0x127:
             mKind = 6;
-            SetTexOffsetFine(v1);
+            SetTextureOffsetFine(v1);
             SetWaveParams(v1);
             break;
         case 0x128:
             mKind = 7;
-            SetTexOffsetFine(v1);
+            SetTextureOffsetFine(v1);
             SetWaveParams(v1);
             break;
         case 0x129:
             mKind = 8;
-            SetTexOffsetCoarse(v1);
+            SetTextureOffsetCoarse(v1);
             SetWaveParams(v1);
-            mDrawOffset.mUnk_08 = mTexOffset.mUnk_08;
-            mDrawOffset.mUnk_04 = mTexOffset.mUnk_04;
-            mTexOffset.mUnk_08 = 0;
-            mTexOffset.mUnk_04 = 0;
+            mDrawOffset.mUnk_08 = mTextureOffset.mUnk_08;
+            mDrawOffset.mUnk_04 = mTextureOffset.mUnk_04;
+            mTextureOffset.mUnk_08 = 0;
+            mTextureOffset.mUnk_04 = 0;
             break;
         case 0x12a:
             mKind = 9;
-            SetTexOffsetCoarse(v1);
+            SetTextureOffsetCoarse(v1);
             SetWaveParams(v1);
-            mDrawOffset.mUnk_08 = mTexOffset.mUnk_08;
-            mDrawOffset.mUnk_04 = mTexOffset.mUnk_04;
-            mTexOffset.mUnk_08 = 0;
-            mTexOffset.mUnk_04 = 0;
+            mDrawOffset.mUnk_08 = mTextureOffset.mUnk_08;
+            mDrawOffset.mUnk_04 = mTextureOffset.mUnk_04;
+            mTextureOffset.mUnk_08 = 0;
+            mTextureOffset.mUnk_04 = 0;
             break;
         case 0x12b:
             mKind = 12;
-            SetTexOffsetCoarse(v1);
+            SetTextureOffsetCoarse(v1);
             break;
         case 0x12c:
             mKind = 12;
-            SetTexOffsetCoarse(v1);
+            SetTextureOffsetCoarse(v1);
             break;
     }
     u32 v3 = data_ov000_020cacb0;
@@ -397,18 +397,18 @@ s32 ScrollingQuadGrid::TryInitOnCreate() {
     mQuadOffset.mUnk_08 = 0;
     mScrollPos.mUnk_04 = 0;
     mScrollPos.mUnk_08 = 0;
-    mTexCoordEnd.mUnk_04 = mQuadWidth << 8;
-    mTexCoordEnd.mUnk_08 = mQuadHeight << 8;
+    mTextureCoordEnd.mUnk_04 = mQuadWidth << 8;
+    mTextureCoordEnd.mUnk_08 = mQuadHeight << 8;
     if (mKind <= 1) {
         s32 v4 = gCurrentSlot;
         data_ov000_020cadac[v4] = 0;
         data_ov000_020cae0c[v4] = 0;
-        mTexCoordEnd.mUnk_04 = mTexCoordEnd.mUnk_04 << 1;
-        mTexCoordEnd.mUnk_08 = mTexCoordEnd.mUnk_08 << 1;
+        mTextureCoordEnd.mUnk_04 = mTextureCoordEnd.mUnk_04 << 1;
+        mTextureCoordEnd.mUnk_08 = mTextureCoordEnd.mUnk_08 << 1;
     }
     u16 v5 = mKind;
     if (v5 == 11 || v5 == 8 || v5 == 9 || (u16) (v5 + 0xfff4) <= 1) {
-        mTexCoordEnd.mUnk_04 = mTexCoordEnd.mUnk_04 >> 1;
+        mTextureCoordEnd.mUnk_04 = mTextureCoordEnd.mUnk_04 >> 1;
     }
     mWaveAngle = (v1 & 0xc0000000) >> 16;
     mWaveOffset = 0;
@@ -526,17 +526,17 @@ void ScrollingQuadGrid::AdvanceScroll() {
     }
     (this->*gWaveAdvanceFuncs[mKind])();
     if (mKind <= 1) {
-        mTexCoordEnd.mUnk_04 = mScrollPos.mUnk_04 + (mQuadWidth << 9);
-        mTexCoordEnd.mUnk_08 = mScrollPos.mUnk_08 + (mQuadHeight << 9);
+        mTextureCoordEnd.mUnk_04 = mScrollPos.mUnk_04 + (mQuadWidth << 9);
+        mTextureCoordEnd.mUnk_08 = mScrollPos.mUnk_08 + (mQuadHeight << 9);
         return;
     }
     u16 v4 = mKind;
     if (v4 == 11 || v4 == 8 || v4 == 9 || (u16) (v4 + 0xfff4) <= 1) {
-        mTexCoordEnd.mUnk_04 = mScrollPos.mUnk_04 + (mQuadWidth << 7);
+        mTextureCoordEnd.mUnk_04 = mScrollPos.mUnk_04 + (mQuadWidth << 7);
     } else {
-        mTexCoordEnd.mUnk_04 = mScrollPos.mUnk_04 + (mQuadWidth << 8);
+        mTextureCoordEnd.mUnk_04 = mScrollPos.mUnk_04 + (mQuadWidth << 8);
     }
-    mTexCoordEnd.mUnk_08 = mScrollPos.mUnk_08 + (mQuadHeight << 8);
+    mTextureCoordEnd.mUnk_08 = mScrollPos.mUnk_08 + (mQuadHeight << 8);
 }
 
 BOOL ScrollingQuadGrid::AdvanceNormalState() {
@@ -582,17 +582,17 @@ s32 ScrollingQuadGrid::DrawObject() {
             reg_G3_TEXIMAGE_PARAM = mTexImageParam;
             reg_G3_TEXPLTT_BASE = mTexPlttBase;
             reg_G3_BEGIN_VTXS = 1;
-            reg_G3_TEXCOORD = (u16) ((s16) ((mWaveOffset + (mScrollPos.mUnk_04 + mTexOffset.mUnk_04)) >> 8)) |
-                              ((u16) ((s16) ((mScrollPos.mUnk_08 + mTexOffset.mUnk_08) >> 8)) << 16);
+            reg_G3_TEXCOORD = (u16) ((s16) ((mWaveOffset + (mScrollPos.mUnk_04 + mTextureOffset.mUnk_04)) >> 8)) |
+                              ((u16) ((s16) ((mScrollPos.mUnk_08 + mTextureOffset.mUnk_08) >> 8)) << 16);
             reg_G3_VTX_10 = ((x >> 6) & 0x3ff) | (((y1 >> 6) & 0x3ff) << 10);
-            reg_G3_TEXCOORD = (u16) ((s16) ((mWaveOffset + (mScrollPos.mUnk_04 + mTexOffset.mUnk_04)) >> 8)) |
-                              ((u16) ((s16) ((mTexCoordEnd.mUnk_08 + mTexOffset.mUnk_08) >> 8)) << 16);
+            reg_G3_TEXCOORD = (u16) ((s16) ((mWaveOffset + (mScrollPos.mUnk_04 + mTextureOffset.mUnk_04)) >> 8)) |
+                              ((u16) ((s16) ((mTextureCoordEnd.mUnk_08 + mTextureOffset.mUnk_08) >> 8)) << 16);
             reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
-            reg_G3_TEXCOORD = (u16) ((s16) ((mWaveOffset + (mTexCoordEnd.mUnk_04 + mTexOffset.mUnk_04)) >> 8)) |
-                              ((u16) ((s16) ((mTexCoordEnd.mUnk_08 + mTexOffset.mUnk_08) >> 8)) << 16);
+            reg_G3_TEXCOORD = (u16) ((s16) ((mWaveOffset + (mTextureCoordEnd.mUnk_04 + mTextureOffset.mUnk_04)) >> 8)) |
+                              ((u16) ((s16) ((mTextureCoordEnd.mUnk_08 + mTextureOffset.mUnk_08) >> 8)) << 16);
             reg_G3_VTX_XY = (u16) x1 | ((u16) y << 16);
-            reg_G3_TEXCOORD = (u16) ((s16) ((mWaveOffset + (mTexCoordEnd.mUnk_04 + mTexOffset.mUnk_04)) >> 8)) |
-                              ((u16) ((s16) ((mScrollPos.mUnk_08 + mTexOffset.mUnk_08) >> 8)) << 16);
+            reg_G3_TEXCOORD = (u16) ((s16) ((mWaveOffset + (mTextureCoordEnd.mUnk_04 + mTextureOffset.mUnk_04)) >> 8)) |
+                              ((u16) ((s16) ((mScrollPos.mUnk_08 + mTextureOffset.mUnk_08) >> 8)) << 16);
             reg_G3_VTX_XY = (u16) x1 | ((u16) y1 << 16);
             reg_G3_END_VTXS = 0;
         }

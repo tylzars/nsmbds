@@ -251,8 +251,8 @@ void Unk0217199cB::func_ov054_02165f6c(UnkStruct_02039208 *b, u32 c, s32 d) {
     reg_G3_MTX_SCALE = 0x40000;
     SetDifAmbAndSpeEmi();
     reg_G3_POLYGON_ATTR = 0x4000080 | (c << 16);
-    ResetTexMatrix();
-    TexParams *v15 = &mUnk_380;
+    ResetTextureMatrix();
+    TextureParams *v15 = &mUnk_380;
     SetTexImageParamAndPlttBase(v15);
     reg_G3_BEGIN_VTXS = 3;
     s32 v4 = (mUnk_000[0] + 0x800) & -0x1000;

@@ -27,4 +27,4 @@ struct Unk020f73d8C {
     s32 mUnk_04;
 };
 
-void DrawSegmentChain(Unk0212a86c *texParams, ChainSegment *segment, ChainSegment *segmentsEnd, s32 squashAmount);
+void DrawSegmentChain(Unk0212a86c *textureParams, ChainSegment *segment, ChainSegment *segmentsEnd, s32 squashAmount);

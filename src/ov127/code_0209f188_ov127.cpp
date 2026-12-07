@@ -16,27 +16,27 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 FallingPart::FallingPart() {}
 
 PartDropper::PartDropper()
-    : mModelFile(0xcf03), mFallingPartModelFile(0xcf00), mWaitAnmFile(0xcf05), mPickAnmFile(0xcf04),
-      mLikeAnmFile(0xcf02), mHateAnmFile(0xcf01) {}
+    : mModelFile(0xcf03), mFallingPartModelFile(0xcf00), mWaitAnimationFile(0xcf05), mPickAnimationFile(0xcf04),
+      mLikeAnimationFile(0xcf02), mHateAnimationFile(0xcf01) {}
 
 PartDropper::~PartDropper() {
     func_0204430c(&mModelFile);
     func_0204430c(&mFallingPartModelFile);
-    func_0204430c(&mWaitAnmFile);
-    func_0204430c(&mPickAnmFile);
-    func_0204430c(&mLikeAnmFile);
-    func_0204430c(&mHateAnmFile);
+    func_0204430c(&mWaitAnimationFile);
+    func_0204430c(&mPickAnimationFile);
+    func_0204430c(&mLikeAnimationFile);
+    func_0204430c(&mHateAnimationFile);
 }
 
 FallingPart::~FallingPart() {}
 
 BOOL PartDropper::InitModelAndFallingParts() {
     NNSG3dResFileHeader *modelResource = func_ov130_02124a00(&mModelFile);
-    Unk0205a70c *waitFileAnm = func_ov130_021249cc(&mWaitAnmFile);
-    func_ov130_021249cc(&mPickAnmFile);
-    func_ov130_021249cc(&mLikeAnmFile);
-    func_ov130_021249cc(&mHateAnmFile);
-    mModel.TryInitModelAndAnm(modelResource, waitFileAnm, 0, 0, 0);
+    Unk0205a70c *waitFileAnimation = func_ov130_021249cc(&mWaitAnimationFile);
+    func_ov130_021249cc(&mPickAnimationFile);
+    func_ov130_021249cc(&mLikeAnimationFile);
+    func_ov130_021249cc(&mHateAnimationFile);
+    mModel.TryInitModelAndAnm(modelResource, waitFileAnimation, 0, 0, 0);
     EnterReadyState();
     NNSG3dResFileHeader *partModelResource = func_ov130_02124a00(&mFallingPartModelFile);
     s32 i;
@@ -96,7 +96,7 @@ void Camera::ResetFallingPartsView() {
 }
 
 void PartDropper::EnterReadyState() {
-    mModel.StartAnm(mWaitAnmFile.mUnk_04, 0, 0, 0x800, 0);
+    mModel.StartAnm(mWaitAnimationFile.mUnk_04, 0, 0, 0x800, 0);
     mHandlerFunc = &PartDropper::NopHandler;
 }
 
@@ -104,7 +104,7 @@ void PartDropper::NopHandler() {}
 
 void PartDropper::StartDropPart() {
     s32 i;
-    mModel.StartAnm(mPickAnmFile.mUnk_04, 0, 0x40000000, 0x800, 0);
+    mModel.StartAnm(mPickAnimationFile.mUnk_04, 0, 0x40000000, 0x800, 0);
     mModel.mUnk_90.mUnk_04 = 0;
     for (i = 0; i < 22; i++) {
         if (mFallingParts[i].mIsActive != 0) {
@@ -130,14 +130,14 @@ void PartDropper::AdvanceDropThenEnterReady() {
 const MtxFx43 gFigureIdentityMatrix = {{{{0x1000, 0, 0}, {0, 0x1000, 0}, {0, 0, 0x1000}, {0, 0, 0}}}};
 
 void PartDropper::StartLikeFileAnm() {
-    mModel.StartAnm(mLikeAnmFile.mUnk_04, 0, 0x40000000, 0x800, 0);
+    mModel.StartAnm(mLikeAnimationFile.mUnk_04, 0, 0x40000000, 0x800, 0);
     mHandlerFunc = &PartDropper::func_ov127_0209f598;
 }
 
 void PartDropper::func_ov127_0209f598() {}
 
 void PartDropper::StartHateFileAnm() {
-    mModel.StartAnm(mHateAnmFile.mUnk_04, 0, 0x40000000, 0x800, 0);
+    mModel.StartAnm(mHateAnimationFile.mUnk_04, 0, 0x40000000, 0x800, 0);
     mHandlerFunc = &PartDropper::func_ov127_0209f53c;
 }
 

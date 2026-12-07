@@ -47,7 +47,7 @@ s32 AJiku::TryCreateModelsOrLocateTex() {
     if (mAJikuNsbmd.InitModelRenderObject(FindSlotFileData(0x4a9), 0, 0) == 0) {
         return FALSE;
     }
-    return mWheelLiftNsbtx.TryLocateTexById(0x613);
+    return mWheelLiftNsbtx.TryLocateTextureById(0x613);
 }
 
 void AJiku::func_ov088_0217f300() {}

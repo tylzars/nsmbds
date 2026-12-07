@@ -23,14 +23,14 @@ void LoadWTutaNsbtx(void) {
     func_02009c64(0x609, 0);
 }
 
-BOOL UnkStruct_02161f04::TryLocateWTutaTex() {
-    return mUnk_00.LocateTex(FindSlotFileData(0x609)) != 0;
+BOOL UnkStruct_02161f04::TryLocateWTutaTexture() {
+    return mUnk_00.LocateTexture(FindSlotFileData(0x609)) != 0;
 }
 
 void UnkStruct_02161f04::func_ov054_02161f04() {
-    WriteTexParams(&mUnk_00, &mUnk_08, 0, 0, 0);
-    WriteTexParams(&mUnk_00, &mUnk_10, 0x10000, 1, 1);
-    WriteTexParams(&mUnk_00, &mUnk_18, 0, 2, 2);
+    WriteTextureParams(&mUnk_00, &mUnk_08, 0, 0, 0);
+    WriteTextureParams(&mUnk_00, &mUnk_10, 0x10000, 1, 1);
+    WriteTextureParams(&mUnk_00, &mUnk_18, 0, 2, 2);
 }
 
 void UnkStruct_02161f04::func_ov054_021618f0(UnkStruct_02039208 *a, UnkStruct_02185938 *b, UnkStruct_02185938 *c) {
@@ -527,8 +527,8 @@ BOOL func_ov054_02160ca8(u32 a) {
     return 1;
 }
 
-BOOL UnkStruct_02160bd4::TryLocateTexById(u32 a) {
-    return mUnk_00.LocateTex(FindSlotFileData(a)) != 0;
+BOOL UnkStruct_02160bd4::TryLocateTextureById(u32 a) {
+    return mUnk_00.LocateTexture(FindSlotFileData(a)) != 0;
 }
 
 s32 UnkStruct_02160bd4::func_ov054_02160c0c(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c) {
@@ -546,7 +546,7 @@ void UnkStruct_02160bd4::func_ov054_02160bd4(u8 a, s32 b, u32 c, s32 d) {
     mUnk_14 = b;
     mUnk_18 = a;
     mUnk_08 = d;
-    WriteTexParams(&mUnk_00, &mUnk_0c, c | 0x40000000, 0, 0);
+    WriteTextureParams(&mUnk_00, &mUnk_0c, c | 0x40000000, 0, 0);
 }
 
 void UnkStruct_02160bd4::func_ov054_02160678(UnkStruct_02039208 *a, UnkStruct_0200314c *b, UnkStruct_0200314c *c) {

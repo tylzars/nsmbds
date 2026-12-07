@@ -28,7 +28,7 @@ static inline void func_ov010_020f60f0_inline1(s16 s, s16 t) {
     reg_G3_TEXCOORD = (u16) s | (t << 16);
 }
 
-static inline void func_ov010_020f5d4c_inline(TexParams *a) {
+static inline void func_ov010_020f5d4c_inline(TextureParams *a) {
     reg_G3_TEXIMAGE_PARAM = a->mTexImageParam;
     reg_G3_TEXPLTT_BASE = a->mTexPlttBase;
 }
@@ -57,7 +57,7 @@ void DrawAtSnappedPos(void *bar, UnkStruct_02039208 *pos, u16 angle) {
     (drawer->*drawer->mDrawFunc)(&snappedPos, angle);
 }
 
-void Unk0212a86c::SetTexParams(u32 texImageParam, u32 paletteBase) {
+void Unk0212a86c::SetTextureParams(u32 texImageParam, u32 paletteBase) {
     mTexImageParam = texImageParam;
     mTexPlttBase = paletteBase;
 }
@@ -66,21 +66,21 @@ void LoadIDokanNsbtx(void) {
     func_02009c64(0xc70406f9, 0);
 }
 
-BOOL TryFillIDokanTexParams(Unk0212a86c *records) {
-    const u32 *texIndexPtr = gIDokanTexIndices;
-    NNSG3dResTex *tex = NNS_G3dGetTex(FindSlotFileData(0xc70406f9));
+BOOL TryFillIDokanTextureParams(Unk0212a86c *records) {
+    const u32 *textureIndexPtr = gIDokanTextureIndices;
+    NNSG3dResTex *texture = NNS_G3dGetTex(FindSlotFileData(0xc70406f9));
     s32 recordIndex;
     u32 texImageParam;
     u32 paletteBase;
     for (recordIndex = 0; recordIndex < 6; recordIndex++) {
-        if (func_02019afc(tex, *texIndexPtr, &texImageParam) == 0) {
+        if (func_02019afc(texture, *textureIndexPtr, &texImageParam) == 0) {
             return 0;
         }
-        if (func_02019a88(tex, 0, &paletteBase) == 0) {
+        if (func_02019a88(texture, 0, &paletteBase) == 0) {
             return 0;
         }
-        records->SetTexParams(texImageParam, paletteBase);
-        texIndexPtr++;
+        records->SetTextureParams(texImageParam, paletteBase);
+        textureIndexPtr++;
         records++;
     }
     return 1;
@@ -128,8 +128,8 @@ void LoadIKaitenAmiNsbtx(void) {
     func_02009c64(0x52d, 0);
 }
 
-BOOL UnkStruct_02018b68::TryLocateIKaitenAmiTex() {
-    return LocateTex(FindSlotFileData(0x52d)) != 0;
+BOOL UnkStruct_02018b68::TryLocateIKaitenAmiTexture() {
+    return LocateTexture(FindSlotFileData(0x52d)) != 0;
 }
 
 void RotatedStrip::InitWithAngle(u16 angle) {
@@ -137,11 +137,11 @@ void RotatedStrip::InitWithAngle(u16 angle) {
     u32 paletteBase;
     mAngle = angle;
     UpdateStripVertices();
-    mTexHolder.func_02018b98(&imageParam, 0);
+    mTextureHolder.func_02018b98(&imageParam, 0);
     imageParam &= ~0xf0000;
-    mTexParams.mTexImageParam = imageParam;
-    mTexHolder.func_02018b68(&paletteBase, 0);
-    mTexParams.mTexPlttBase = paletteBase;
+    mTextureParams.mTexImageParam = imageParam;
+    mTextureHolder.func_02018b68(&paletteBase, 0);
+    mTextureParams.mTexPlttBase = paletteBase;
 }
 
 void RotatedStrip::FlushAndDrawStrip(UnkStruct_02039208 *pos) {
@@ -164,18 +164,18 @@ void RotatedStrip::FlushAndDrawStrip(UnkStruct_02039208 *pos) {
     func_ov010_020f5ee0_inline();
     reg_G3_POLYGON_ATTR = 0x1f00c0;
     func_ov010_020f5eb4_inline();
-    func_ov010_020f5d4c_inline(&mTexParams);
+    func_ov010_020f5d4c_inline(&mTextureParams);
     reg_G3_BEGIN_VTXS = 3;
     s16 *vertices = mStripVertices;
     s16 *verticesEnd = vertices + 18;
-    s32 texS = 0;
+    s32 textureS = 0;
     do {
-        func_ov010_020f60f0_inline1(texS, 0);
+        func_ov010_020f60f0_inline1(textureS, 0);
         func_ov010_020f60f0_inline2(vertices[0], vertices[1], vertices[2]);
-        func_ov010_020f60f0_inline1(texS, 0x400);
+        func_ov010_020f60f0_inline1(textureS, 0x400);
         func_ov010_020f60f0_inline2(vertices[3], vertices[4], vertices[5]);
         vertices += 6;
-        texS += 0x600;
+        textureS += 0x600;
     } while (vertices < verticesEnd);
     reg_G3_END_VTXS = 0;
 }
@@ -207,16 +207,17 @@ u32 UnkStruct_02018b68::GetPlttBase(u32 index) {
     return value & 0x1fff;
 }
 
-void WriteTexParams(UnkStruct_02018b68 *holder, TexParams *record, u32 flags, u32 texIndex, u32 plttIndex) {
-    u32 imageParam = holder->GetTexImageParam(texIndex);
+void WriteTextureParams(UnkStruct_02018b68 *holder, TextureParams *record, u32 flags, u32 textureIndex, u32 plttIndex) {
+    u32 imageParam = holder->GetTexImageParam(textureIndex);
     record->mTexImageParam = imageParam | flags;
     record->mTexPlttBase = holder->GetPlttBase(plttIndex);
 }
 
-TexParams *UnkStruct_02018b68::WriteTexParamsForRange(TexParams *records, u32 flags, u32 index, u32 endIndex) {
+TextureParams *UnkStruct_02018b68::WriteTextureParamsForRange(TextureParams *records, u32 flags, u32 index,
+                                                              u32 endIndex) {
     if (index < endIndex) {
         do {
-            WriteTexParams(this, records, flags, index, index);
+            WriteTextureParams(this, records, flags, index, index);
             index++;
             records++;
         } while (index < endIndex);
@@ -234,7 +235,7 @@ void SetDifAmbAndSpeEmi(void) {
     reg_G3_SPE_EMI = 0;
 }
 
-void ResetTexMatrix(void) {
+void ResetTextureMatrix(void) {
     reg_G3_MTX_MODE = 3;
     reg_G3_MTX_IDENTITY = 0;
     reg_G3_MTX_MODE = 2;
@@ -258,7 +259,7 @@ void UnkStruct_02039208::SetTranslateScaleRotZTwoSidedAttr(UnkStruct_02039208 *s
     ApplyRotZByAngle(angle);
     SetDifAmbAndSpeEmi();
     reg_G3_POLYGON_ATTR = 0x1f00c0;
-    ResetTexMatrix();
+    ResetTextureMatrix();
 }
 
 void UnkStruct_02039208::SetTranslateScaleRotZAndAttr(UnkStruct_02039208 *scale, u16 angle) {
@@ -277,7 +278,7 @@ void UnkStruct_02039208::SetTranslateScaleRotZAndAttr(UnkStruct_02039208 *scale,
     ApplyRotZByAngle(angle);
     SetDifAmbAndSpeEmi();
     reg_G3_POLYGON_ATTR = 0x1f0080;
-    ResetTexMatrix();
+    ResetTextureMatrix();
 }
 
 void UnkStruct_02039208::SetTranslateScaleAndAttr(UnkStruct_02039208 *scale) {
@@ -295,19 +296,19 @@ void UnkStruct_02039208::SetTranslateScaleAndAttr(UnkStruct_02039208 *scale) {
     reg_G3_MTX_SCALE = scaleDepth;
     SetDifAmbAndSpeEmi();
     reg_G3_POLYGON_ATTR = 0x1f0080;
-    ResetTexMatrix();
+    ResetTextureMatrix();
 }
 
-void SetTexImageParamAndPlttBase(TexParams *texParams) {
-    reg_G3_TEXIMAGE_PARAM = texParams->mTexImageParam;
-    reg_G3_TEXPLTT_BASE = texParams->mTexPlttBase;
+void SetTexImageParamAndPlttBase(TextureParams *textureParams) {
+    reg_G3_TEXIMAGE_PARAM = textureParams->mTexImageParam;
+    reg_G3_TEXPLTT_BASE = textureParams->mTexPlttBase;
 }
 
 UnkStruct_021271f0 *func_ov010_020f5d1c(void) {
     return new UnkStruct_021271f0;
 }
 
-const u32 gIDokanTexIndices[6] = {0x12, 0x13, 0x14, 0x15, 6, 8};
+const u32 gIDokanTextureIndices[6] = {0x12, 0x13, 0x14, 0x15, 6, 8};
 
 void UnkStruct_020a4820::ShiftPlayerAndFlagUpwardContact(UnkStruct_020a4820 *self, UnkStruct_020a4820 *otherCollider) {
     ReactiveObject *other = (ReactiveObject *) otherCollider->mUnk_04;

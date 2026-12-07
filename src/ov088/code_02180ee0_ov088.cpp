@@ -60,7 +60,7 @@ s32 WNegi::TryCreateModelsOrLocateTex() {
     if (mWNegiNsbmd.InitModelRenderObject(FindSlotFileData(0x5fd), 0, 0) == 0) {
         return FALSE;
     }
-    return mUnk_484.mUnk_00.TryLocateObjLiftBlockTex();
+    return mUnk_484.mUnk_00.TryLocateObjLiftBlockTexture();
 }
 
 BOOL WNegi::SetCurrentFunc(Unk0218258cFnA newFunc, s32 b) {

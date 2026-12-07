@@ -1905,7 +1905,7 @@ s32 KoopaJr::TryCreateModelsOrLocateTex() {
         return FALSE;
     }
     void *v3 = FindSlotFileData(0x574);
-    return ((UnkStruct_02018c3c *) &mKoopaJrNsbva)->InitAnmObj(&mUnk_3f4.mUnk_04, v3, 0, 0) != 0;
+    return ((UnkStruct_02018c3c *) &mKoopaJrNsbva)->InitAnimationObject(&mUnk_3f4.mUnk_04, v3, 0, 0) != 0;
 }
 
 s32 KoopaJr::TryInitOnCreate() {

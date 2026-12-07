@@ -135,12 +135,12 @@ void LoadNinePartQuadFiles(void) {
     } while (idCursor < idEnd);
 }
 
-BOOL UnkStruct_02018b68::TryLocateAllNinePartQuadTex() {
+BOOL UnkStruct_02018b68::TryLocateAllNinePartQuadTexture() {
     UnkStruct_02018b68 *holdersEnd = this + 5;
     const u32 *idCursor = gNinePartQuadFileIds;
     UnkStruct_02018b68 *holder = this;
     do {
-        if (holder->LocateTex(FindSlotFileData(*idCursor)) == 0) {
+        if (holder->LocateTexture(FindSlotFileData(*idCursor)) == 0) {
             return 0;
         }
         holder++;

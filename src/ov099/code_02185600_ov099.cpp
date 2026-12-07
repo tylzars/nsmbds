@@ -52,7 +52,7 @@ s32 UnkStruct_02186384::TryInitOnCreate() {
 }
 
 s32 UnkStruct_02186384::TryCreateModelsOrLocateTex() {
-    return mUnk_480.LocateTex(FindSlotFileData(0x5bd)) != 0;
+    return mUnk_480.LocateTexture(FindSlotFileData(0x5bd)) != 0;
 }
 
 s32 UnkStruct_02186384::Release() {

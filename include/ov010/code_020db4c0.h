@@ -78,7 +78,7 @@ public:
     virtual s32 TryCreateModelsOrLocateTex();
     void SetupSizeFromUnits(s32 a, s32 b);
 
-    /* 3f4 */ UnkStruct_02018b68 mNinePartTexParts[5];
+    /* 3f4 */ UnkStruct_02018b68 mNinePartTextureParts[5];
     /* 41c */ u8 pad_41c[0x4bc - 0x41c];
 };
 

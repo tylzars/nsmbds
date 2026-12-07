@@ -27,7 +27,7 @@ _ZN10HeightBump18AdvanceRiseAndFallEv kind:function(arm,size=0x38) addr:0x021863
 _ZN10HeightBump10NopHandlerEv kind:function(arm,size=0x4) addr:0x021863d4
 _ZN18UnkStruct_021863d819func_ov097_021863d8EP18UnkStruct_02039208Psiii kind:function(arm,size=0x798) addr:0x021863d8
 _ZN18UnkStruct_021863d819func_ov097_02186b70Ev kind:function(arm,size=0x4c) addr:0x02186b70
-_ZN18UnkStruct_021863d815TryLocateAllTexEv kind:function(arm,size=0x50) addr:0x02186bbc
+_ZN18UnkStruct_021863d819TryLocateAllTextureEv kind:function(arm,size=0x50) addr:0x02186bbc
 _ZN18UnkStruct_021863d819func_ov097_02186c0cEv kind:function(arm,size=0x34) addr:0x02186c0c
 _ZN18UnkStruct_02188984D1Ev kind:function(arm,size=0x80) addr:0x02186c40 weak
 _ZN18UnkStruct_02188984D0Ev kind:function(arm,size=0x88) addr:0x02186cc0 weak
@@ -44,7 +44,7 @@ _ZN18UnkStruct_0218762019func_ov097_02187620EP18UnkStruct_02039208t kind:functio
 _ZN18UnkStruct_0218762019func_ov097_0218775cEi kind:function(arm,size=0x18) addr:0x0218775c
 _ZN18UnkStruct_0218762019func_ov097_02187774Ev kind:function(arm,size=0x40) addr:0x02187774
 _ZN18UnkStruct_0218762019func_ov097_021877b4Ei kind:function(arm,size=0x2c) addr:0x021877b4
-_ZN18UnkStruct_0218762016TryLocateWBouTexEv kind:function(arm,size=0x30) addr:0x021877e0
+_ZN18UnkStruct_0218762020TryLocateWBouTextureEv kind:function(arm,size=0x30) addr:0x021877e0
 _Z13LoadWBouNsbtxv kind:function(arm,size=0x18) addr:0x02187810
 _ZN18UnkStruct_02188aacD1Ev kind:function(arm,size=0xe8) addr:0x02187828 weak
 _ZN18UnkStruct_02188aacD0Ev kind:function(arm,size=0xf0) addr:0x02187910 weak

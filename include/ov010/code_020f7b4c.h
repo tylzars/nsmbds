@@ -8,7 +8,7 @@
 #include "ov010/code_020f3860.h"
 #include "types.h"
 
-struct TexParams;
+struct TextureParams;
 
 struct Unk020f7b4cA {
     /* 00 */ u16 mUnk_00;
@@ -56,7 +56,7 @@ public:
     /* 410 */ ReactiveObject *mCarried;
     /* 414 */ s32 mSquashAmount;
     /* 418 */ Unk020abcfc mBounds;
-    /* 484 */ Unk0212a86c mTexParams[6];
+    /* 484 */ Unk0212a86c mTextureParams[6];
     /* 4b4 */ ChainSegment mSegments[5];
     /* 4dc */ u16 mTargetAngle;
     /* 4de */ s16 mTiltAngle;
@@ -78,7 +78,7 @@ public:
 };
 
 void DrawQuadFromPoints(void *a, Unk020f7b4cA *firstPoint, Unk020f7b4cA *secondPoint, Unk020f7b4cA *fourthPoint,
-                        Unk020f7b4cA *thirdPoint, s32 f, s32 g, TexParams *texParams);
+                        Unk020f7b4cA *thirdPoint, s32 f, s32 g, TextureParams *textureParams);
 s32 ComputeSegmentLengthSum(void *a, ChainSegment *segment, ChainSegment *segmentsEnd);
 void LoadIDokanNsbtx(void);
 BOOL func_ov010_020f833c(void);

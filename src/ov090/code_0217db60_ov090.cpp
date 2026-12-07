@@ -52,7 +52,7 @@ void func_ov090_0217e088(u32 a) {
 }
 
 BOOL UnkStruct_0217e0a8::func_ov090_0217e058(u32 a) {
-    if (mUnk_04.TryLocateTexByTableIndex(a) == 0) {
+    if (mUnk_04.TryLocateTextureByTableIndex(a) == 0) {
         return FALSE;
     }
     return mUnk_1c.func_ov090_0217df50(0x53b);
@@ -82,7 +82,7 @@ BOOL func_ov090_0217df5c(u32 a) {
 }
 
 BOOL UnkStruct_0217de10::func_ov090_0217df50(u32 a) {
-    return ((UnkStruct_02160bd4 *) this)->TryLocateTexById(a);
+    return ((UnkStruct_02160bd4 *) this)->TryLocateTextureById(a);
 }
 
 void UnkStruct_0217de10::func_ov090_0217dea4(s32 a) {
@@ -119,8 +119,8 @@ void func_ov090_0217ddf4(u32 a) {
     func_02009c64(data_ov090_02184bb4[a], 0);
 }
 
-BOOL UnkStruct_0217db60::TryLocateTexByTableIndex(u32 a) {
-    return mUnk_00.LocateTex(FindSlotFileData(data_ov090_02184bb4[a])) != 0;
+BOOL UnkStruct_0217db60::TryLocateTextureByTableIndex(u32 a) {
+    return mUnk_00.LocateTexture(FindSlotFileData(data_ov090_02184bb4[a])) != 0;
 }
 
 void UnkStruct_0217db60::func_ov090_0217dda4(s32 a) {
@@ -133,7 +133,7 @@ void UnkStruct_0217db60::func_ov090_0217dd50(s32 a, s32 b) {
     s32 v1 = ((u32) (-b << 16) >> 6) - 0x800;
     mUnk_14 = v1;
     mUnk_16 = v1 + 0x800 + (b << 11);
-    WriteTexParams(&mUnk_00, &mUnk_08, 0x50000, 0, 0);
+    WriteTextureParams(&mUnk_00, &mUnk_08, 0x50000, 0, 0);
 }
 
 void UnkStruct_0217db60::func_ov090_0217db60(UnkStruct_02039208 *a, s32 b) {
@@ -149,7 +149,7 @@ void UnkStruct_0217db60::func_ov090_0217db60(UnkStruct_02039208 *a, s32 b) {
     reg_G3_MTX_SCALE = 0x40000;
     SetDifAmbAndSpeEmi();
     reg_G3_POLYGON_ATTR = 0x1f0080;
-    ResetTexMatrix();
+    ResetTextureMatrix();
     SetTexImageParamAndPlttBase(&mUnk_08);
     reg_G3_BEGIN_VTXS = 1;
     s16 v4 = mUnk_14;

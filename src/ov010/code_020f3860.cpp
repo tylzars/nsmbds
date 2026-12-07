@@ -13,7 +13,7 @@
 #include "code_01ff9010.h"
 #include "code_01ffc968.h"
 
-const Unk02121ec0 gTexSourceTable[142] = {
+const Unk02121ec0 gTextureSourceTable[142] = {
     {0xc70406f9, 4, 0},
     {0xc70406f9, 5, 0},
     {0xc70406f9, 0xa, 0},
@@ -162,18 +162,18 @@ UnkStruct_020f46f4::UnkStruct_020f46f4() {}
 
 UnkStruct_020f46f4::~UnkStruct_020f46f4() {}
 
-void LoadTexParamTable(void *a) {
-    Unk0212a86c *tableRecord = gTexParamTable;
-    const Unk02121ec0 *sourceRow = gTexSourceTable;
+void LoadTextureParamTable(void *a) {
+    Unk0212a86c *tableRecord = gTextureParamTable;
+    const Unk02121ec0 *sourceRow = gTextureSourceTable;
     BOOL limited = data_02085a84 != 0;
     const Unk02121ec0 *rowsEnd = sourceRow + (limited ? 0x44 : 0x8e);
     do {
         Unk02022cb4 *file = func_02009c64(sourceRow->mFileId, 0);
         if (file != 0) {
-            NNSG3dResTex *tex = NNS_G3dGetTex((NNSG3dResFileHeader *) file);
-            if (tex != 0) {
-                func_02019afc(tex, sourceRow->mTexIndex, &tableRecord->mTexImageParam);
-                func_02019a88(tex, 0, &tableRecord->mTexPlttBase);
+            NNSG3dResTex *texture = NNS_G3dGetTex((NNSG3dResFileHeader *) file);
+            if (texture != 0) {
+                func_02019afc(texture, sourceRow->mTextureIndex, &tableRecord->mTexImageParam);
+                func_02019a88(texture, 0, &tableRecord->mTexPlttBase);
             }
         }
         sourceRow++;
@@ -185,11 +185,11 @@ s32 func_ov010_020f4658(void *a) {
     return 1;
 }
 
-void InitTexParamTable(UnkStruct_020f46f4 *owner) {
-    TexParams *ownRecord = &owner->mUnk_9a4[1];
-    TexParams *ownRecordsEnd = &owner->mUnk_9a4[143];
-    Unk0212a86c *tableRecord = gTexParamTable;
-    const Unk02121ec0 *sourceRow = gTexSourceTable;
+void InitTextureParamTable(UnkStruct_020f46f4 *owner) {
+    TextureParams *ownRecord = &owner->mUnk_9a4[1];
+    TextureParams *ownRecordsEnd = &owner->mUnk_9a4[143];
+    Unk0212a86c *tableRecord = gTextureParamTable;
+    const Unk02121ec0 *sourceRow = gTextureSourceTable;
     for (; ownRecord < ownRecordsEnd; ownRecord++) {
         ownRecord->mTexImageParam = tableRecord->mTexImageParam;
         ownRecord->mTexPlttBase = tableRecord->mTexPlttBase + sourceRow->mPlttBaseOffset;
@@ -208,7 +208,7 @@ void FillQuadGridWithEntry(UnkStruct_020f46f4 *owner, s32 entryHandle) {
 }
 
 void InitQuadGrid(UnkStruct_020f46f4 *owner) {
-    InitTexParamTable(owner);
+    InitTextureParamTable(owner);
     FillQuadGridWithEntry(owner, 0);
 }
 
@@ -230,7 +230,7 @@ s32 FillQuadGrid(void *grid, s32 value) {
     return value;
 }
 
-void DrawQuadGrid(TexParams **cells, UnkStruct_02039208 *pos, s32 c, u32 alpha, u16 e) {
+void DrawQuadGrid(TextureParams **cells, UnkStruct_02039208 *pos, s32 c, u32 alpha, u16 e) {
     s16 rowVertical;
     s16 columnX;
     s32 translateDepth = pos->z;
@@ -245,7 +245,7 @@ void DrawQuadGrid(TexParams **cells, UnkStruct_02039208 *pos, s32 c, u32 alpha, 
     reg_G3_MTX_SCALE = 0x40000;
     SetDifAmbAndSpeEmi();
     reg_G3_POLYGON_ATTR = alpha << 16 | 0x80;
-    ResetTexMatrix();
+    ResetTextureMatrix();
     for (rowVertical = 0; rowVertical < 0x5800; rowVertical += 0x400) {
         for (columnX = 0; columnX < 0x7000; columnX += 0x400) {
             if (*cells != 0) {
@@ -606,4 +606,4 @@ BOOL TileFollower::func_ov010_020f3860(UnkStruct_020391e8 *tilePos, UnkStruct_02
     return hit;
 }
 
-Unk0212a86c gTexParamTable[142];
+Unk0212a86c gTextureParamTable[142];

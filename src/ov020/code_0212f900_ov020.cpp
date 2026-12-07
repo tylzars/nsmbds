@@ -47,7 +47,7 @@ BOOL func_ov020_02131488() {
 }
 
 s32 UnkStruct_021330a4::TryCreateModelsOrLocateTex() {
-    return mUnk_3f4->TryLocateAllNinePartQuadTex();
+    return mUnk_3f4->TryLocateAllNinePartQuadTexture();
 }
 
 BOOL UnkStruct_021330a4::SetCurrentFunc(Unk021330a4Fn newFunc, s32 b) {

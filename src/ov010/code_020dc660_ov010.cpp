@@ -16,7 +16,7 @@ BOOL LoadNinePartQuadFilesWrapper(void) {
 }
 
 s32 UnkStruct_02125b80::TryCreateModelsOrLocateTex() {
-    return mNinePartTexParts->TryLocateAllNinePartQuadTex();
+    return mNinePartTextureParts->TryLocateAllNinePartQuadTexture();
 }
 
 s32 UnkStruct_02125b80::TryInitOnCreate() {
@@ -29,7 +29,7 @@ s32 UnkStruct_02125b80::TryInitOnCreate() {
 }
 
 void UnkStruct_02125b80::SetupSizeFromUnits(s32 lengthUnits, s32 heightUnits) {
-    mNinePartTexParts->SetupNinePartQuadSize(lengthUnits - 2, heightUnits - 1, 0);
+    mNinePartTextureParts->SetupNinePartQuadSize(lengthUnits - 2, heightUnits - 1, 0);
 }
 
 UnkStruct_02125b80::~UnkStruct_02125b80() {}

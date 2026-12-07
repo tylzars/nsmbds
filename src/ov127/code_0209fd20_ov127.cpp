@@ -161,7 +161,7 @@ s32 gUsedStartRowIndices[3];
 ContactTarget *gContactTargets[4];
 
 UnkStruct_02124a5cB gFloaterModelFile(0xdc00);
-UnkStruct_021249ecB gFloaterAnmFile(0xdc01);
+UnkStruct_021249ecB gFloaterAnimationFile(0xdc01);
 
 static inline BOOL func_ov127_020a3128_inline(u16 a, s32 b) {
     return a == b;
@@ -212,17 +212,17 @@ Floater::Floater() {}
 
 Floater::~Floater() {
     func_0204430c(&gFloaterModelFile);
-    func_0204430c(&gFloaterAnmFile);
+    func_0204430c(&gFloaterAnimationFile);
 }
 
 BOOL Floater::TryInitModelAndAnimation() {
     u16 c;
     NNSG3dResFileHeader *modelResource = func_ov130_02124a00(&gFloaterModelFile);
-    Unk0205a70c *anm = func_ov130_021249cc(&gFloaterAnmFile);
-    if (!mModel.TryInitModelAndAnm(modelResource, anm, 0, 0, 0)) {
+    Unk0205a70c *animation = func_ov130_021249cc(&gFloaterAnimationFile);
+    if (!mModel.TryInitModelAndAnm(modelResource, animation, 0, 0, 0)) {
         return 0;
     }
-    mModel.StartAnm(anm, 0, 0, 0x800, 0);
+    mModel.StartAnm(animation, 0, 0, 0x800, 0);
     NNS_G3dMdlSetMdlLightEnableFlagAll(mModel.mUnk_58, 2);
     c = data_0208b61c->mKindNumber;
     if (func_ov127_020a3128_inline(c, 0x15a) || func_ov127_020a3128_inline(c, 360)) {
@@ -1107,7 +1107,7 @@ void Floater::EnterParkedState() {
 
 void Floater::NopHandler() {}
 
-void Floater::AdvanceHandlerAnmAndMatrix() {
+void Floater::AdvanceHandlerAnimationAndMatrix() {
     (this->*mHandlerFunc)();
     mModel.mUnk_90.func_0201feb8();
     RefreshModelMatrix();
@@ -1327,7 +1327,7 @@ void AdvanceFloatersAndPushApart() {
     UnkStruct_02039208 *secondPos;
     Floater *secondFloater;
     for (i = 0; i < gFloaterCount; i++) {
-        gFloaters[i].AdvanceHandlerAnmAndMatrix();
+        gFloaters[i].AdvanceHandlerAnimationAndMatrix();
     }
 
     for (j = 0; j < gFloaterCount; j++) {

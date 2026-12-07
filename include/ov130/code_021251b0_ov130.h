@@ -9,7 +9,7 @@ struct NNSG3dResTex;
 
 extern u8 data_02039210[];
 
-NNSG3dResMdl *FindModelAndTexUnguarded(NNSG3dResFileHeader *a, s32 b, NNSG3dResTex **c);
+NNSG3dResMdl *FindModelAndTextureUnguarded(NNSG3dResFileHeader *a, s32 b, NNSG3dResTex **c);
 s32 FindOrAddMatrix(Unk020247c8 *records, s32 *usedCountPointer, s32 *matrix);
 void func_ov130_02126290(void *a, s32 b, s32 c);
 void func_ov130_021262dc(void *a, s32 b, s32 c, s32 d, s32 e);

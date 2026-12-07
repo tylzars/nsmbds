@@ -103,7 +103,7 @@ s32 UnkStruct_020ee494::TryInitOnCreate() {
         return 0;
     }
     mStackedPopups->SetupPool(5);
-    UploadRibbonTex();
+    UploadRibbonTexture();
     SetScreenGap(16);
     ResetForStartCode(-1);
     return 1;

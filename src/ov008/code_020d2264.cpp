@@ -784,7 +784,7 @@ s32 UnkStruct_020d2264::TryCreateModelsOrLocateTex() {
     for (e = 0; e < 2; e++) {
         s32 f = data_ov008_020ee40c[e][1];
         mRoamingKind[e] = f;
-        if (mRoamingModels[e].TryInitModelsAndAnms(f) == 0) {
+        if (mRoamingModels[e].TryInitModelsAndAnimations(f) == 0) {
             return 0;
         }
         if (mRoamingCursorNsbmdAndMoveNsbca[e].TryInitModelAndAnm(FindSlotFileData(0x629), FindSlotFileData(b), 0, 0,

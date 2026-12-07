@@ -36,7 +36,7 @@ void func_0204a2e4(s32 a);
 void func_0204a3a8(s32 a);
 void func_0204a46c(s32 a);
 BOOL TryRegisterMultiBootFile(const u8 **a);
-void StartMultiBootParent(const u8 **a, u16 b);
+void StartMultiBootParentAndRegisterFile(const u8 **a, u16 b);
 void SetupMultiBootParent(s32 a, s32 b);
 BOOL TryEndWireless(void);
 BOOL TryStepDataSharing(u8 *a);
@@ -50,7 +50,7 @@ void HaltOnIndicationCode(Unk0204a1ccE *a);
 BOOL func_0204abc0(void);
 s16 func_0204ac4c(u16 a);
 u16 func_0204ad28(void);
-s32 MeasureChannel(void (*messageHandler)(void *), s32 channel);
+s32 StartChannelMeasurement(void (*messageHandler)(void *), s32 channel);
 void ProcessMeasureChannelMessage(Unk0204a1ccE *a);
 
 #ifdef __cplusplus

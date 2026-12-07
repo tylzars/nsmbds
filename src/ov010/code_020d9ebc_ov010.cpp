@@ -28,8 +28,8 @@ static inline BOOL func_ov010_020da9d0_inline(s32 value, s32 expected) {
     return value == expected;
 }
 
-static inline void func_ov010_020daf10_inline1(s16 horizontalTexCoord, s16 verticalTexCoord) {
-    reg_G3_TEXCOORD = horizontalTexCoord | (verticalTexCoord << 16);
+static inline void func_ov010_020daf10_inline1(s16 horizontalTextureCoord, s16 verticalTextureCoord) {
+    reg_G3_TEXCOORD = horizontalTextureCoord | (verticalTextureCoord << 16);
 }
 
 static inline void func_ov010_020daf10_inline2(s16 horizontal, s16 vertical, s16 depth) {

@@ -229,17 +229,17 @@ s32 UnkStruct_021702c8::TryCreateModelsOrLocateTex() {
     mTexImageParam = mTexImageParam | 0x10000;
     switch (mKindNumber) {
         case 0x117:
-            if (mUnk_3f8.LocateTex(FindSlotFileData(0x617)) == 0) {
+            if (mUnk_3f8.LocateTexture(FindSlotFileData(0x617)) == 0) {
                 return 0;
             }
             break;
         case 0x119:
-            if (mUnk_3f8.LocateTex(FindSlotFileData(0x4ef)) == 0) {
+            if (mUnk_3f8.LocateTexture(FindSlotFileData(0x4ef)) == 0) {
                 return 0;
             }
             break;
         default:
-            if (mUnk_3f8.LocateTex(FindSlotFileData(0x5d8)) == 0) {
+            if (mUnk_3f8.LocateTexture(FindSlotFileData(0x5d8)) == 0) {
                 return 0;
             }
             break;

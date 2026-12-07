@@ -185,7 +185,7 @@ s32 func_ov008_020dd21c(void) {
     func_02009c64(0x6e3, 1);
     func_02009c64(0xc52706db, 1);
     func_02009c64(0xc52006d5, 1);
-    LoadTwoMatTexParams();
-    LoadOneMatTexParams();
+    LoadTwoMatTextureParams();
+    LoadOneMatTextureParams();
     return 1;
 }

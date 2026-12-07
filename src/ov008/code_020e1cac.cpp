@@ -35,14 +35,14 @@ s32 data_ov008_020f15b8;
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-void UploadTex(const void *src, u32 offset, u32 size) {
+void UploadTexture(const void *src, u32 offset, u32 size) {
     FlushCacheRangeOrAll(src, size);
     GX_BeginLoadTex();
     GX_LoadTex(src, offset, size);
     GX_EndLoadTex();
 }
 
-void UploadTexPalette(const void *src, u32 offset, u32 size) {
+void UploadTexturePalette(const void *src, u32 offset, u32 size) {
     FlushCacheRangeOrAll(src, size);
     GX_BeginLoadTexPltt();
     GX_LoadTexPltt(src, offset, size);
@@ -401,22 +401,22 @@ BOOL LoadStaffrollAndEndFiles(void) {
     return 0;
 }
 
-void UploadModelTexAndPalette(NNSG3dResMdl *model, const char *materialName, u8 *texData, u32 texSize, u8 *plttData,
-                              s32 plttSize) {
+void UploadModelTextureAndPalette(NNSG3dResMdl *model, const char *materialName, u8 *textureData, u32 textureSize,
+                                  u8 *plttData, s32 plttSize) {
     Unk020207f4A *v1 = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
     NNSG3dResDictEntryHeader *v2;
     Unk020207f4B *v3;
-    u32 texOffset;
+    u32 textureOffset;
     s32 paletteOffset;
     s32 materialIndex;
     materialIndex = GetMaterialIndexByName(model, materialName);
     v2 = OFFSET_PTR(NNSG3dResDictEntryHeader, &v1->mUnk_04, v1->mUnk_04.mOfsEntry);
     v3 = OFFSET_PTR(Unk020207f4B, v1, *((u32 *) (v2->mData + v2->mSizeUnit * materialIndex)));
-    texOffset = v3->ComputeTextureOffset();
+    textureOffset = v3->ComputeTextureOffset();
     paletteOffset = v3->ComputePaletteOffset();
-    FlushCacheRangeOrAll(texData, texSize);
+    FlushCacheRangeOrAll(textureData, textureSize);
     GX_BeginLoadTex();
-    GX_LoadTex(texData, texOffset, texSize);
+    GX_LoadTex(textureData, textureOffset, textureSize);
     GX_EndLoadTex();
     FlushCacheRangeOrAll(plttData, (s64) plttSize);
     GX_BeginLoadTexPltt();
@@ -424,7 +424,7 @@ void UploadModelTexAndPalette(NNSG3dResMdl *model, const char *materialName, u8 
     GX_EndLoadTexPltt();
 }
 
-void DrawQuadWithModelTex(s32 a, NNSG3dResMdl *b, u32 c, u32 d) {
+void DrawQuadWithModelTexture(s32 a, NNSG3dResMdl *b, u32 c, u32 d) {
     Unk020207f4A *v1;
     Unk020207f4B *v2;
     MtxFx43 v3;

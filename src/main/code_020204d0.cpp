@@ -185,8 +185,8 @@ s32 func_02020700(void) {
         func_02020c64();
         func_020207f4();
     }
-    LoadTwoMatTexParams();
-    LoadOneMatTexParams();
+    LoadTwoMatTextureParams();
+    LoadOneMatTextureParams();
     return 1;
 }
 

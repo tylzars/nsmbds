@@ -371,7 +371,7 @@ s32 UnkStruct_021897a0::TryCreateModelsOrLocateTex() {
         if (mUnk_4bc.InitModelRenderObject(FindSlotFileData(0x52e), 0, 0) == 0) {
             return FALSE;
         }
-        if (mUnk_3f4.mTexHolder.TryLocateIKaitenAmiTex() == 0) {
+        if (mUnk_3f4.mTextureHolder.TryLocateIKaitenAmiTexture() == 0) {
             return FALSE;
         }
     }

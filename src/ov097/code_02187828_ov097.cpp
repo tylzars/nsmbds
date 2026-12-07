@@ -39,7 +39,7 @@ s32 UnkStruct_02188aac::TryCreateModelsOrLocateTex() {
     if (mWNegiNsbmd.InitModelRenderObject((NNSG3dResFileHeader *) v1, 0, 0) == 0) {
         return FALSE;
     }
-    return mUnk_484.TryLocateWBouTex();
+    return mUnk_484.TryLocateWBouTexture();
 }
 
 void UnkStruct_02188aac::func_ov097_02188460(void *a) {

@@ -96,7 +96,7 @@ s32 Kabochan::TryCreateModelsOrLocateTex() {
     }
     void *v3 = FindSlotFileData(0x566);
     return ((UnkStruct_02018c3c *) &mKabochanNsbtp)
-               ->InitAnmObj(&mKabochanNsbmdAndNsbca.mUnk_04, v3, 0, mKabochanNsbmdAndNsbca.mUnk_5c) != 0;
+               ->InitAnimationObject(&mKabochanNsbmdAndNsbca.mUnk_04, v3, 0, mKabochanNsbmdAndNsbca.mUnk_5c) != 0;
 }
 
 BOOL Kabochan::SetCurrentFunc(Unk02179894Fn newFunc, s32 b) {

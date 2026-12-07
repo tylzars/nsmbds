@@ -256,7 +256,7 @@ _ZN18UnkStruct_020c274015SetupFromPointsEPsS0_ kind:function(arm,size=0x8c0) add
 _Z11DrawRibbonsv kind:function(arm,size=0xf4) addr:0x020c4298
 _Z14AdvanceRibbonsv kind:function(arm,size=0x40) addr:0x020c438c
 _Z29ClearRibbonStatusesExceptLasti kind:function(arm,size=0x28) addr:0x020c43cc
-_Z15UploadRibbonTexv kind:function(arm,size=0x78) addr:0x020c43f4
+_Z19UploadRibbonTexturev kind:function(arm,size=0x78) addr:0x020c43f4
 _Z16SetupFixedRibbonv kind:function(arm,size=0x5c) addr:0x020c446c
 _Z24TryAllocRibbonFromPointsP11Unk02044280S0_ kind:function(arm,size=0x41c) addr:0x020c44c8
 __arraydtor$1568 kind:function(arm,size=0x24) addr:0x020c48e4
@@ -1257,7 +1257,7 @@ data_ov128_020fb344 kind:data(any) addr:0x020fb344
 data_ov128_020fb348 kind:data(any) addr:0x020fb348
 gRibbonDiffuseColors kind:data(any) addr:0x020fb34c
 gRibbonAmbientColors kind:data(any) addr:0x020fb354
-gRibbonTexCoords kind:data(any) addr:0x020fb35c
+gRibbonTextureCoords kind:data(any) addr:0x020fb35c
 gRibbonGridWeights kind:data(word[16]) addr:0x020fb39c
 gWrongFigureFrameOrder kind:data(any) addr:0x020fb3dc
 gFigureShownFrameLimits kind:data(any) addr:0x020fb410
@@ -1554,7 +1554,7 @@ data_ov128_020fe70c kind:data(any) addr:0x020fe70c
 @4925 kind:data(any) addr:0x020fe718 local
 @4957 kind:data(word[2]) addr:0x020fe720 local
 gRibbonTexPlttColors kind:data(any) addr:0x020fe728
-gRibbonTexImage kind:data(word[256]) addr:0x020fe748
+gRibbonTextureImage kind:data(word[256]) addr:0x020fe748
 data_ov128_020feb48 kind:data(any) addr:0x020feb48
 data_ov128_020feb50 kind:data(any) addr:0x020feb50
 _ZTV18UnkStruct_020c8224 kind:data(word[40]) addr:0x020feb64
@@ -2319,7 +2319,7 @@ data_ov128_02104da4 kind:bss addr:0x02104da4
 data_ov128_02104db0 kind:bss addr:0x02104db0
 data_ov128_02104dbc kind:bss addr:0x02104dbc
 data_ov128_02104dc8 kind:bss addr:0x02104dc8
-gRibbonTexOffset kind:bss addr:0x02104dd4
+gRibbonTextureOffset kind:bss addr:0x02104dd4
 gRibbonTexPlttOffset kind:bss addr:0x02104dd8
 @4068 kind:bss addr:0x02104ddc local
 gRibbonTargets kind:bss addr:0x02104de8

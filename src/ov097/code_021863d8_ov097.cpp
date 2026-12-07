@@ -26,12 +26,12 @@ void UnkStruct_021863d8::func_ov097_02186c0c() {
     } while (v1 < v2);
 }
 
-BOOL UnkStruct_021863d8::TryLocateAllTex() {
+BOOL UnkStruct_021863d8::TryLocateAllTexture() {
     const u16 *v2 = gFileIdsOv097;
     const u16 *v3 = &gFileIdsOv097[3];
     UnkStruct_02018b68 *v1 = mUnk_00;
     do {
-        if (!v1++->LocateTex(FindSlotFileData(*v2))) {
+        if (!v1++->LocateTexture(FindSlotFileData(*v2))) {
             return FALSE;
         }
         v2++;
@@ -42,9 +42,9 @@ BOOL UnkStruct_021863d8::TryLocateAllTex() {
 void UnkStruct_021863d8::func_ov097_02186b70() {
     UnkStruct_02018b68 *v1 = mUnk_00;
     UnkStruct_02018b68 *v3 = &mUnk_00[3];
-    TexParams *v2 = mUnk_18;
+    TextureParams *v2 = mUnk_18;
     do {
-        WriteTexParams(v1, v2, 0x10000, 0, 0);
+        WriteTextureParams(v1, v2, 0x10000, 0, 0);
         v1++;
         v2++;
     } while (v1 < v3);

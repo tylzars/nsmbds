@@ -25,10 +25,10 @@ void func_ov049_021471c4(void) {
 }
 
 BOOL UnkStruct_ov049_02146c60::func_ov049_021471a0() {
-    if (TryLocateIKinokoAshib3UTex() == 0) {
+    if (TryLocateIKinokoAshib3UTexture() == 0) {
         return 0;
     }
-    return mUnk_18.TryLocateIKinokoKukiU3Tex();
+    return mUnk_18.TryLocateIKinokoKukiU3Texture();
 }
 
 void UnkStruct_ov049_02146c60::func_ov049_02147174(s32 a, s32 b, s32 c) {
@@ -66,8 +66,8 @@ void LoadIKinokoKukiU3Nsbtx(void) {
     func_02009c64(0x541, 0);
 }
 
-BOOL UnkStruct_02146ebc::TryLocateIKinokoKukiU3Tex() {
-    return mUnk_00.LocateTex(FindSlotFileData(0x541)) != 0;
+BOOL UnkStruct_02146ebc::TryLocateIKinokoKukiU3Texture() {
+    return mUnk_00.LocateTexture(FindSlotFileData(0x541)) != 0;
 }
 
 void UnkStruct_02146ebc::func_ov049_02146ff8() {
@@ -113,8 +113,8 @@ void LoadIKinokoAshib3UNsbtx(void) {
     func_02009c64(0x533, 0);
 }
 
-BOOL UnkStruct_ov049_02146c60::TryLocateIKinokoAshib3UTex() {
-    return mUnk_00.LocateTex(FindSlotFileData(0x533)) != 0;
+BOOL UnkStruct_ov049_02146c60::TryLocateIKinokoAshib3UTexture() {
+    return mUnk_00.LocateTexture(FindSlotFileData(0x533)) != 0;
 }
 
 void UnkStruct_ov049_02146c60::func_ov049_02146e58(s32 a) {
@@ -127,7 +127,7 @@ void UnkStruct_ov049_02146c60::func_ov049_02146e04(s32 a, s32 b) {
     s32 v1 = ((u32) (-b << 15) >> 6) - 0x400;
     mUnk_14 = v1;
     mUnk_16 = v1 + 0x400 + (b << 10);
-    WriteTexParams(&mUnk_00, &mUnk_08, 0x50000, 0, 0);
+    WriteTextureParams(&mUnk_00, &mUnk_08, 0x50000, 0, 0);
 }
 
 void UnkStruct_ov049_02146c60::func_ov049_02146c60(UnkStruct_02039208 *a) {

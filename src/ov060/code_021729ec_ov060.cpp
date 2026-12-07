@@ -26,7 +26,7 @@ BOOL func_ov060_02173394(void) {
 }
 
 s32 UnkStruct_021734f4::TryCreateModelsOrLocateTex() {
-    return mUnk_3f4.TryLocateIKumoTex();
+    return mUnk_3f4.TryLocateIKumoTexture();
 }
 
 void UnkStruct_021734f4::func_ov060_021732f8() {

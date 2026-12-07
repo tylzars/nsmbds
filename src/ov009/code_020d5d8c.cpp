@@ -165,7 +165,7 @@ Unk020d5d8cFn data_ov009_020dbfbc[44] = {
     data_ov009_020dad50_inline(), data_ov009_020dad48_inline(),
 };
 
-Unk0204c9a4W data_ov009_020daea0 = {{func_ov009_020d76a8, 0x134, 0x12b}, LoadMatTexParamsCallback};
+Unk0204c9a4W data_ov009_020daea0 = {{func_ov009_020d76a8, 0x134, 0x12b}, LoadMatTextureParamsCallback};
 
 Process *func_ov009_020d76a8(void) {
     return new TitleCharacter();
@@ -272,8 +272,8 @@ void TitleCharacter::StartSoundOnAnimationFrames(u32 frameBefore) {
     }
 }
 
-BOOL LoadMatTexParamsCallback(void) {
-    return LoadMatTexParams();
+BOOL LoadMatTextureParamsCallback(void) {
+    return LoadMatTextureParams();
 }
 
 void TitleCharacter::func_ov009_020d72f8() {

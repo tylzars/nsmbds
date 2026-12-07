@@ -2926,7 +2926,7 @@ void Unk020dbbb0::LoadFilesAndInitEmitterManagers() {
     LoadSLogoNsbmd();
     LoadPeachFiles();
     func_ov009_020d49dc();
-    LoadMatTexParamsCallback();
+    LoadMatTextureParamsCallback();
     LoadKinojiFiles();
     func_ov009_020d8cb0();
     LoadTtlBirdFiles();

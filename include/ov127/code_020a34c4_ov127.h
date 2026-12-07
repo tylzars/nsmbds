@@ -70,7 +70,7 @@ extern u32 gStartCount;
 extern s32 gCharacterFallsRemaining;
 extern s32 data_ov127_020b8784;
 extern u16 gCurrentCameraIndex;
-extern Unk0205a70c **gAnmTable[];
+extern Unk0205a70c **gAnimationTable[];
 
 extern Unk020a4bb0Fn gAdvanceRisingMoveFunc;
 extern Unk020a4bb0Fn gHiddenFuncForActive;

@@ -10,8 +10,8 @@ void LoadNLiftLineNsbtx(void) {
     func_02009c64(0x597, 0);
 }
 
-BOOL UnkStruct_ov106_021899e0::TryLocateNLiftLineTex() {
-    return mUnk_00.LocateTex(FindSlotFileData(0x597)) != 0;
+BOOL UnkStruct_ov106_021899e0::TryLocateNLiftLineTexture() {
+    return mUnk_00.LocateTexture(FindSlotFileData(0x597)) != 0;
 }
 
 void UnkStruct_ov106_021899e0::DrawQuadAtPosition(UnkStruct_02039208 *a, s32 b, s32 c) {
@@ -27,7 +27,7 @@ void UnkStruct_ov106_021899e0::DrawQuadAtPosition(UnkStruct_02039208 *a, s32 b, 
     reg_G3_MTX_SCALE = 0x40000;
     SetDifAmbAndSpeEmi();
     reg_G3_POLYGON_ATTR = 0x1f00c0;
-    ResetTexMatrix();
+    ResetTextureMatrix();
     SetTexImageParamAndPlttBase(&mUnk_08);
     reg_G3_BEGIN_VTXS = 1;
     reg_G3_TEXCOORD = 0;

@@ -55,7 +55,7 @@ typedef struct Unk0217199cB {
     void func_ov054_02166198(UnkStruct_02018b68 *b, u8 c);
     void func_ov054_021661cc(UnkStruct_02018b68 *b);
     /* 000 */ s32 mUnk_000[224];
-    /* 380 */ TexParams mUnk_380;
+    /* 380 */ TextureParams mUnk_380;
     /* 388 */ u32 mUnk_388[8];
     /* 3a8 */ u32 *mUnk_3a8;
     /* 3ac */ u8 mUnk_3ac;
@@ -994,7 +994,7 @@ public:
     BOOL func_ov054_02166b2c();
     BOOL func_ov054_02166bf0();
     BOOL func_ov054_02166cb8();
-    BOOL TryInitModelAndAnmByKind(s32 a);
+    BOOL TryInitModelAndAnimationByKind(s32 a);
     static void *operator new(unsigned long a) {
         return func_0204c0d0(a);
     }
@@ -1160,7 +1160,7 @@ public:
     void func_ov054_02160450();
     void func_ov054_02160548();
     s32 func_ov054_021605d4(s32 a, s32 b);
-    BOOL TryLocateRopeTex();
+    BOOL TryLocateRopeTexture();
 
     /* 00 */ UnkStruct_02018b68 mUnk_00;
     /* 08 */ s32 mUnk_08;
@@ -1186,7 +1186,7 @@ class UnkStruct_02160bd4 {
 public:
     void func_ov054_02160bd4(u8 a, s32 b, u32 c, s32 d);
     s32 func_ov054_02160c0c(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c);
-    BOOL TryLocateTexById(u32 a);
+    BOOL TryLocateTextureById(u32 a);
     void func_ov054_02160cc4(UnkStruct_02039208 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, s32 *d,
                              UnkStruct_0200314c *e, s32 f);
     UnkStruct_0200314c *func_ov054_02160d10(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b, s32 *c, UnkStruct_0200314c *d,
@@ -1199,7 +1199,7 @@ public:
 
     /* 00 */ UnkStruct_02018b68 mUnk_00;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ TexParams mUnk_0c;
+    /* 0c */ TextureParams mUnk_0c;
     /* 14 */ s32 mUnk_14;
     /* 18 */ u8 mUnk_18;
     /* 19 */ u8 pad_19[3];
@@ -1241,12 +1241,12 @@ public:
     void func_ov054_021618b4(s32 a);
     void func_ov054_021618f0(UnkStruct_02039208 *a, UnkStruct_02185938 *b, UnkStruct_02185938 *c);
     void func_ov054_02161f04();
-    BOOL TryLocateWTutaTex();
+    BOOL TryLocateWTutaTexture();
 
     /* 00 */ UnkStruct_02018b68 mUnk_00;
-    /* 08 */ TexParams mUnk_08;
-    /* 10 */ TexParams mUnk_10;
-    /* 18 */ TexParams mUnk_18;
+    /* 08 */ TextureParams mUnk_08;
+    /* 10 */ TextureParams mUnk_10;
+    /* 18 */ TextureParams mUnk_18;
     /* 20 */ UnkStruct_020391e8 mUnk_20[9];
     /* 8c */ s32 mUnk_8c[8];
     /* ac */ UnkStruct_02185938 mUnk_ac[27];

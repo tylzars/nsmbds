@@ -18,7 +18,7 @@ class UnkStruct_02146ebc {
 public:
     void func_ov049_02146ebc(UnkStruct_02039208 *a, s32 b, s32 c);
     void func_ov049_02146ff8();
-    BOOL TryLocateIKinokoKukiU3Tex();
+    BOOL TryLocateIKinokoKukiU3Texture();
 
     /* 00 */ UnkStruct_02018b68 mUnk_00;
     /* 08 */ u32 mUnk_08;
@@ -31,14 +31,14 @@ public:
     void func_ov049_02146c60(UnkStruct_02039208 *a);
     void func_ov049_02146e04(s32 a, s32 b);
     void func_ov049_02146e58(s32 a);
-    BOOL TryLocateIKinokoAshib3UTex();
+    BOOL TryLocateIKinokoAshib3UTexture();
     void func_ov049_02147094(s32 a);
     void func_ov049_021470bc(UnkStruct_02039208 *a);
     void func_ov049_02147174(s32 a, s32 b, s32 c);
     BOOL func_ov049_021471a0();
 
     /* 00 */ UnkStruct_02018b68 mUnk_00;
-    /* 08 */ TexParams mUnk_08;
+    /* 08 */ TextureParams mUnk_08;
     /* 10 */ s16 mUnk_10;
     /* 12 */ s16 mUnk_12;
     /* 14 */ s16 mUnk_14;

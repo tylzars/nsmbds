@@ -4,4 +4,4 @@
 
 extern u16 gMatTexPlttBase;
 
-BOOL LoadOneMatTexParams();
+BOOL LoadOneMatTextureParams();

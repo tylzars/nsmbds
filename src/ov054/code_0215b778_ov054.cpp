@@ -101,7 +101,7 @@ s32 UnkStruct_0216e058::TryCreateModelsOrLocateTex() {
         return 0;
     }
     void *v3 = FindSlotFileData(0x5b5);
-    if (((UnkStruct_02018c3c *) &mUnk_5bc)->InitAnmObj(&mUnk_3f4.mUnk_04, v3, 0, mUnk_3f4.mUnk_5c) == 0) {
+    if (((UnkStruct_02018c3c *) &mUnk_5bc)->InitAnimationObject(&mUnk_3f4.mUnk_04, v3, 0, mUnk_3f4.mUnk_5c) == 0) {
         return 0;
     }
     if (mUnk_49c.InitModelRenderObject(FindSlotFileData(0x52b), 0, 0) == 0) {

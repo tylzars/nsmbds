@@ -9,7 +9,7 @@ struct NNSG3dResFileHeader;
 
 struct Unk0205a70c;
 
-struct TexParams;
+struct TextureParams;
 
 class UnkStruct_02018b68 {
 public:
@@ -17,15 +17,15 @@ public:
     virtual ~UnkStruct_02018b68();
     BOOL func_02018b68(u32 *a, u32 b);
     BOOL func_02018b98(u32 *a, u32 b);
-    BOOL LocateTex(NNSG3dResFileHeader *a);
-    TexParams *WriteTexParamsForRange(TexParams *b, u32 c, u32 d, u32 e);
+    BOOL LocateTexture(NNSG3dResFileHeader *a);
+    TextureParams *WriteTextureParamsForRange(TextureParams *b, u32 c, u32 d, u32 e);
     u32 GetPlttBase(u32 b);
     u32 GetTexImageParam(u32 b);
-    BOOL TryLocateIKaitenAmiTex();
+    BOOL TryLocateIKaitenAmiTexture();
     void SetupNinePartQuadSize(s32 b, s32 c, s32 d);
-    BOOL TryLocateAllNinePartQuadTex();
-    BOOL TryLocateBLiftTex();
-    BOOL TryLocateObjLiftBlockTex();
+    BOOL TryLocateAllNinePartQuadTexture();
+    BOOL TryLocateBLiftTexture();
+    BOOL TryLocateObjLiftBlockTexture();
 
     /* 04 */ NNSG3dResTex *mUnk_04;
 };
@@ -38,11 +38,11 @@ public:
     void func_02018c54();
     void func_02018c74(s32 a, u32 b, s32 c, u16 d);
     BOOL func_02018cf4(NNSG3dRenderObj *a, void *b, s32 c, NNSG3dResTex *d);
-    void RemoveAnmObj();
-    void AddAnmObj();
+    void RemoveAnimationObject();
+    void AddAnimationObject();
     BOOL func_02018dd8(s32 a);
     void func_02018e28(s32 a, s32 b);
-    BOOL InitAnmObj(NNSG3dRenderObj *a, void *b, s32 c, NNSG3dResTex *d);
+    BOOL InitAnimationObject(NNSG3dRenderObj *a, void *b, s32 c, NNSG3dResTex *d);
 
     /* 18 */ s32 mUnk_18;
     /* 1c */ u16 mUnk_1c;

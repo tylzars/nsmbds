@@ -51,7 +51,7 @@ public:
     void func_ov008_020e112c();
     BOOL func_ov008_020e1378();
     void func_ov008_020e1488();
-    BOOL InitModelTex();
+    BOOL InitModelTexture();
     void AdvanceState();
     BOOL TryEnterState(s32 a);
     void func_ov008_020e16d4();
@@ -64,7 +64,7 @@ public:
     BOOL DrawQuadsOrModels();
     BOOL func_ov008_020e1a4c();
     BOOL func_ov008_020e1a64();
-    BOOL TryInitModelsAndAnms();
+    BOOL TryInitModelsAndAnimations();
 
     /* a8 */ UnkStruct_020194e0 mUnk_a8;
     /* 150 */ UnkStruct_02018c3c mUnk_150;
@@ -97,11 +97,11 @@ extern u8 data_ov008_020f146c;
 s32 func_ov008_020e20f4(void);
 s32 func_ov008_020e206c(s16 a);
 u8 func_ov008_020e20a4(s16 a);
-BOOL QueueModelTexAndPalette(NNSG3dResMdl *model, const char *materialName, u8 *textureData, u32 textureSize,
-                             u8 *palette, s32 paletteSize, u32 extraTextureOffset, u32 extraPaletteOffset);
-void UploadModelTexAndPalette(NNSG3dResMdl *model, const char *materialName, u8 *texData, u32 texSize, u8 *plttData,
-                              s32 plttSize);
-void DrawQuadWithModelTex(s32 a, NNSG3dResMdl *b, u32 c, u32 d);
+BOOL QueueModelTextureAndPalette(NNSG3dResMdl *model, const char *materialName, u8 *textureData, u32 textureSize,
+                                 u8 *palette, s32 paletteSize, u32 extraTextureOffset, u32 extraPaletteOffset);
+void UploadModelTextureAndPalette(NNSG3dResMdl *model, const char *materialName, u8 *textureData, u32 textureSize,
+                                  u8 *plttData, s32 plttSize);
+void DrawQuadWithModelTexture(s32 a, NNSG3dResMdl *b, u32 c, u32 d);
 void func_ov008_020e2d0c(void);
 void func_ov008_020e2550(void);
 BOOL IsAnyUploadQueued(void);

@@ -14,12 +14,12 @@ struct NinePartQuad {
     void DrawVerticalEdges();
     void DrawHorizontalEdges();
     void DrawCorners();
-    void DrawTexturedQuad(TexParams *b, s32 c, s32 d, s32 e, s16 f, s16 g, s16 h, s16 i);
+    void DrawTexturedQuad(TextureParams *b, s32 c, s32 d, s32 e, s16 f, s16 g, s16 h, s16 i);
     void RefreshVertexCoords(s32 b, s32 c);
     void RefreshExtents(s32 b, s32 c);
-    void SetupTexParams();
-    /* 00 */ UnkStruct_02018b68 mTexParts[5];
-    /* 28 */ TexParams mTexParams[13];
+    void SetupTextureParams();
+    /* 00 */ UnkStruct_02018b68 mTextureParts[5];
+    /* 28 */ TextureParams mTextureParams[13];
     /* 90 */ s32 mMarginTopY;
     /* 94 */ s32 mOuterTopY;
     /* 98 */ s32 mCenterTopY;

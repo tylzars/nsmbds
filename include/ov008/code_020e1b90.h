@@ -23,8 +23,8 @@ extern UnkStruct_020141b8 data_ov008_020f15d0;
 
 s32 GetMaterialIndexByName(NNSG3dResMdl *model, const char *name);
 s32 GetDictionaryIndexByName(NNSG3dResDict *dict, const u8 *name);
-void UploadTexPalette(const void *src, u32 offset, u32 size);
-void UploadTex(const void *src, u32 offset, u32 size);
+void UploadTexturePalette(const void *src, u32 offset, u32 size);
+void UploadTexture(const void *src, u32 offset, u32 size);
 BOOL QueueUpload(u8 *data, s32 vramOffset, s32 size, u8 kind);
 BOOL func_ov008_020e22c8(s32 a);
 void func_ov008_020e21d0(s32 a, s32 b);

@@ -41,9 +41,9 @@ public:
     void InitWithAngle(u16 a);
     void UpdateStripVertices();
 
-    /* 00 */ UnkStruct_02018b68 mTexHolder;
+    /* 00 */ UnkStruct_02018b68 mTextureHolder;
     /* 08 */ s16 mStripVertices[18];
-    /* 2c */ TexParams mTexParams;
+    /* 2c */ TextureParams mTextureParams;
     /* 34 */ u16 mAngle;
     /* 36 */ u8 pad_36[2];
 };
@@ -51,8 +51,8 @@ public:
 extern Unk021271f0Fn gDefaultCurrentFunc;
 extern const Unk020a47a0 data_ov010_02122568;
 extern const Unk020a47a0 data_ov010_02122584;
-extern const u32 gIDokanTexIndices[6];
-extern const u8 gPartQuadBarTexSourceIndices[56];
+extern const u32 gIDokanTextureIndices[6];
+extern const u8 gPartQuadBarTextureSourceIndices[56];
 extern const u8 data_ov010_02122630[];
 
 void func_ov010_020f5830(void);
@@ -62,5 +62,5 @@ UnkStruct_021270c8 *func_ov010_020f584c(void);
 UnkStruct_021271f0 *func_ov010_020f5d1c(void);
 void ApplyRotZByAngle(s32 angle);
 void LoadIKaitenAmiNsbtx(void);
-BOOL TryFillIDokanTexParams(Unk0212a86c *records);
-BOOL TryFillPartQuadBarTexParams(Unk0212a86c *texParams);
+BOOL TryFillIDokanTextureParams(Unk0212a86c *records);
+BOOL TryFillPartQuadBarTextureParams(Unk0212a86c *textureParams);

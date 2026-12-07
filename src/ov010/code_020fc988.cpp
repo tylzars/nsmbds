@@ -1478,7 +1478,7 @@ static inline Unk02020608Fn1 func_ov010_02127e68_inline() {
     return (Unk02020608Fn1) &SlotPlayer::func_ov010_0210dd94;
 }
 
-Unk02128604 gStartAnmTable[148] = {
+Unk02128604 gStartAnimationTable[148] = {
     {0x6e4, 0x1, 0x0, 0xa, 0x0},         {0x6e4, 0x2, 0x0, 0x5, 0x0},         {0x6e4, 0x0, 0x0, 0x5, 0x0},
     {0x6e2, 0x3, 0x0, 0x5, 0x0},         {0x6e2, 0x4, 0x0, 0x5, 0x0},         {0x6e2, 0x9, 0x40000000, 0xa, 0x0},
     {0x6e2, 0xa, 0x40000000, 0xa, 0x0},  {0x6e2, 0xb, 0x40000000, 0xa, 0x0},  {0x6e2, 0x0, 0x40000000, 0xa, 0x0},
@@ -2006,12 +2006,12 @@ SlotPlayer *func_ov010_02120e14(void) {
     return new SlotPlayer();
 }
 
-void SlotPlayer::StartAnm(s32 anmIndex, s32 blendFlag, s32 startFrameKind, s32 speed, u16 givenFrame) {
-    mAnmIndex = anmIndex;
-    mAnmStartFrameKind = startFrameKind;
-    mAnmBlendFlag = blendFlag;
-    mAnmSpeed = speed;
-    Unk02128604 *row = &gStartAnmTable[mAnmIndex];
+void SlotPlayer::StartAnm(s32 animationIndex, s32 blendFlag, s32 startFrameKind, s32 speed, u16 givenFrame) {
+    mAnimationIndex = animationIndex;
+    mAnimationStartFrameKind = startFrameKind;
+    mAnimationBlendFlag = blendFlag;
+    mAnimationSpeed = speed;
+    Unk02128604 *row = &gStartAnimationTable[mAnimationIndex];
     u16 startFrame;
     switch (startFrameKind) {
         case 2:
@@ -2021,7 +2021,7 @@ void SlotPlayer::StartAnm(s32 anmIndex, s32 blendFlag, s32 startFrameKind, s32 s
             startFrame = mUnk_2c4.func_ov011_0212ccc4();
             break;
         case 0:
-            if (mAnmSpeed >= 0) {
+            if (mAnimationSpeed >= 0) {
                 startFrame = 0;
             } else {
                 startFrame = (u16) (mUnk_2c4.func_ov011_0212ccac() - 1);
@@ -2032,7 +2032,7 @@ void SlotPlayer::StartAnm(s32 anmIndex, s32 blendFlag, s32 startFrameKind, s32 s
     u8 tableSetIndex = mTableSetIndex;
     u32 fileId = row->mUnk_00;
     u32 entryIndex;
-    switch (mAnmIndex) {
+    switch (mAnimationIndex) {
         case 0:
             entryIndex = data_ov010_0212274c[tableSetIndex][0];
             fileId = data_ov010_0212274c[tableSetIndex][1];
@@ -2110,15 +2110,16 @@ void SlotPlayer::StartAnm(s32 anmIndex, s32 blendFlag, s32 startFrameKind, s32 s
     if (file != NULL) {
         void *entry = func_0205a70c((Unk0205a70c *) file, entryIndex);
         if (entry != NULL) {
-            mUnk_2c4.func_ov011_0212ce50((Unk02018e74A *) entry, blendFrames, row->mUnk_08, mAnmSpeed, startFrame);
+            mUnk_2c4.func_ov011_0212ce50((Unk02018e74A *) entry, blendFrames, row->mUnk_08, mAnimationSpeed,
+                                         startFrame);
         }
     }
-    StartTexPatAnm(row->mUnk_10);
+    StartTexturePatternAnimation(row->mUnk_10);
     func_ov010_02120a98();
 }
 
 void SlotPlayer::func_ov010_02120a98() {
-    switch (mAnmIndex) {
+    switch (mAnimationIndex) {
         case 0x61:
             mUnk_2c4.mUnk_3c3 |= 2;
             mUnk_2c4.mUnk_74.func_ov011_0212dc68(5, mModelIndex, mPower);
@@ -2141,8 +2142,8 @@ void SlotPlayer::func_ov010_02120a98() {
     }
 }
 
-void SlotPlayer::StartSecondAnm(s32 tableIndex) {
-    const Unk02122844 *row = &gSecondAnmTable[tableIndex];
+void SlotPlayer::StartSecondAnimation(s32 tableIndex) {
+    const Unk02122844 *row = &gSecondAnimationTable[tableIndex];
     void *file = FindSlotFileData(row->mUnk_00);
     if (file == NULL) {
         return;
@@ -2154,42 +2155,42 @@ void SlotPlayer::StartSecondAnm(s32 tableIndex) {
     mUnk_2c4.func_ov011_0212cbe8((Unk02018e74A *) entry, row->mUnk_08, 0, 0);
 }
 
-void SlotPlayer::AdvanceAnm() {
+void SlotPlayer::AdvanceAnimation() {
     mUnk_2c4.func_ov011_0212ccf0();
 }
 
-BOOL SlotPlayer::IsAnmAtEnd() {
+BOOL SlotPlayer::IsAnimationAtEnd() {
     return mUnk_2c4.func_ov011_0212cce0();
 }
 
-void SlotPlayer::SetAnmFrame(u16 frame) {
+void SlotPlayer::SetAnimationFrame(u16 frame) {
     mUnk_2c4.func_ov011_0212ccd4(frame);
 }
 
-s32 SlotPlayer::GetAnmFrame() {
+s32 SlotPlayer::GetAnimationFrame() {
     return mUnk_2c4.func_ov011_0212ccc4();
 }
 
-void SlotPlayer::SetAnmSpeed(s32 speed) {
-    mAnmSpeed = speed;
+void SlotPlayer::SetAnimationSpeed(s32 speed) {
+    mAnimationSpeed = speed;
     mUnk_2c4.func_ov011_0212cca4(speed);
 }
 
-s32 SlotPlayer::GetAnmSpeed() {
+s32 SlotPlayer::GetAnimationSpeed() {
     return mUnk_2c4.func_ov011_0212cc9c();
 }
 
-BOOL SlotPlayer::DoesAnmReachFrame(s32 frame) {
+BOOL SlotPlayer::DoesAnimationReachFrame(s32 frame) {
     return mUnk_2c4.func_ov011_0212cc8c(frame);
 }
 
-void SlotPlayer::StartTexPatAnm(s32 anmIndex) {
+void SlotPlayer::StartTexturePatternAnimation(s32 animationIndex) {
     u8 tableSetIndex = mTableSetIndex;
-    if (mTexPatAnmIndex == anmIndex) {
+    if (mTexturePatternAnimationIndex == animationIndex) {
         return;
     }
-    mTexPatAnmIndex = anmIndex;
-    const Unk0212f714 *row = data_ov011_0212f714[tableSetIndex] + mTexPatAnmIndex;
+    mTexturePatternAnimationIndex = animationIndex;
+    const Unk0212f714 *row = data_ov011_0212f714[tableSetIndex] + mTexturePatternAnimationIndex;
     void *file = FindSlotFileData(data_ov011_0212e228[tableSetIndex]);
     if (file == NULL) {
         return;
@@ -2224,11 +2225,11 @@ void SlotPlayer::StartPowerChangeSound() {
     StartSoundStacked(soundId, &mPos);
 }
 
-void SlotPlayer::TransferAnmToPowerModel() {
-    TransferAnmBetweenModels(mModelIndex, gPowerTable[mRequestedPower].mUnk_0c);
+void SlotPlayer::TransferAnimationToPowerModel() {
+    TransferAnimationBetweenModels(mModelIndex, gPowerTable[mRequestedPower].mUnk_0c);
 }
 
-void SlotPlayer::TransferAnmBetweenModels(s32 fromModel, s32 toModel) {
+void SlotPlayer::TransferAnimationBetweenModels(s32 fromModel, s32 toModel) {
     if (fromModel == toModel) {
         return;
     }
@@ -2240,7 +2241,7 @@ void SlotPlayer::FinishPowerChange() {
     func_ov011_0212c110();
     mUnk_780 &= ~0x40000000;
     mUnk_784 &= ~0x40;
-    RefreshCollidersByAnm(2);
+    RefreshCollidersByAnimation(2);
     func_ov010_02103074(1);
 }
 
@@ -2259,7 +2260,7 @@ BOOL SlotPlayer::StartPowerChange() {
     }
     StartPowerChangeSound();
     if (mRequestedPower == 3) {
-        SaveAnmAndStartPowerGrow();
+        SaveAnimationAndStartPowerGrow();
         return 1;
     }
     if (mRequestedPower == 7) {
@@ -2293,7 +2294,7 @@ void SlotPlayer::StartPowerScale() {
     mPowerChangeState = 2;
     func_ov010_021207d8();
     mUnk_784 |= 0x40;
-    TransferAnmToPowerModel();
+    TransferAnimationToPowerModel();
     powerRow = (const Unk02122c94 *) (&gPowerTable[mRequestedPower]);
     powerRow = gPowerTable;
     powerRow += mRequestedPower;
@@ -2307,7 +2308,7 @@ void SlotPlayer::FinishPowerScale() {
     mPowerChangeState = mPowerChangeState + 1;
     mUnk_784 &= ~0x40;
     RefreshFromPowerTable();
-    RefreshCollidersByAnm(0);
+    RefreshCollidersByAnimation(0);
     func_ov010_02103074(1);
 }
 
@@ -2335,7 +2336,7 @@ BOOL SlotPlayer::AdvancePowerScale() {
     mScale.x = scaleValue;
     mScale.y = scaleValue;
     mScale.z = scaleValue;
-    RefreshCollidersByAnm(0);
+    RefreshCollidersByAnimation(0);
     func_ov010_02103074(1);
     return 1;
 }
@@ -2350,10 +2351,10 @@ BOOL SlotPlayer::AdvancePowerChangeTimer() {
     return 1;
 }
 
-void SlotPlayer::SaveAnmAndStartPowerGrow() {
-    mSavedAnmIndex = mAnmIndex;
-    mSavedAnmSpeed = GetAnmSpeed();
-    mSavedAnmFrame = GetAnmFrame();
+void SlotPlayer::SaveAnimationAndStartPowerGrow() {
+    mSavedAnimationIndex = mAnimationIndex;
+    mSavedAnimationSpeed = GetAnimationSpeed();
+    mSavedAnimationFrame = GetAnimationFrame();
     if ((mUnk_1d0.mContactFlags & 0xe000) != 0 || func_ov010_02120130_inline(mUnk_1d0.mContactFlags) != 0) {
         StartPowerRevert(0);
         return;
@@ -2390,8 +2391,8 @@ BOOL SlotPlayer::AdvancePowerGrow() {
     mScale.x = scaleValue;
     mScale.y = scaleValue;
     mScale.z = scaleValue;
-    if (IsAnmAtEnd() != 0) {
-        RefreshCollidersByAnm(2);
+    if (IsAnimationAtEnd() != 0) {
+        RefreshCollidersByAnimation(2);
         data_ov000_020cab18 = 1;
         mUnk_1d0.func_ov000_020a92c0((Unk020a94c8D *) this);
         data_ov000_020cab18 = 0;
@@ -2412,7 +2413,7 @@ BOOL SlotPlayer::AdvancePowerGrow() {
         mUnk_814.mUnk_14.mUnk_04 = 0x34800;
         ((Unk020a70a0 *) &mUnk_814)->func_ov000_020a70a0(0x6502800, mFacing, mOwnerSlot, mGroup);
     } else {
-        AdvanceAnm();
+        AdvanceAnimation();
     }
     return 1;
 }
@@ -2459,7 +2460,7 @@ void SlotPlayer::StartPowerModelChange() {
     mPowerChangeState = 5;
     func_ov010_021207d8();
     mPowerChangeTimer = 0x28;
-    TransferAnmToPowerModel();
+    TransferAnimationToPowerModel();
     RefreshFromPowerTable();
     func_ov011_0212bac8();
     if ((mUnk_77c & 0x400000) != 0) {
@@ -2503,10 +2504,10 @@ void SlotPlayer::StartPowerModelChange() {
         }
     }
     if (mPower == 0 || mPower == 4) {
-        TransferAnmBetweenModels(mModelIndex, 1);
+        TransferAnimationBetweenModels(mModelIndex, 1);
         mModelIndex = 1;
     } else {
-        TransferAnmBetweenModels(mModelIndex, 0);
+        TransferAnimationBetweenModels(mModelIndex, 0);
         mModelIndex = 0;
     }
     mUnk_2c4.mUnk_3c1 = mModelIndex;
@@ -2544,7 +2545,7 @@ BOOL SlotPlayer::AdvancePowerModelChange() {
         mUnk_baf = mPower == 5;
         s8 power = mPower;
         const Unk02122c94 *powerRow = &gPowerTable[power];
-        TransferAnmBetweenModels(mModelIndex, powerRow->mUnk_0c);
+        TransferAnimationBetweenModels(mModelIndex, powerRow->mUnk_0c);
         mModelIndex = powerRow->mUnk_0c;
         mUnk_2c4.mUnk_3c1 = mModelIndex;
         mUnk_bb6 = powerRow->mUnk_0d;
@@ -2629,24 +2630,24 @@ BOOL SlotPlayer::AdvancePowerRevert() {
     mScale.x = scaleValue;
     mScale.y = scaleValue;
     mScale.z = scaleValue;
-    if (IsAnmAtEnd() != 0 && mPowerScale == mPowerScaleTarget) {
+    if (IsAnimationAtEnd() != 0 && mPowerScale == mPowerScaleTarget) {
         FinishPowerChange();
         func_ov000_020bffdc(mOwnerSlot, 5);
         RefreshFromPowerTable();
         RefreshColliderFromPowerTable();
-        RefreshCollidersByAnm(2);
+        RefreshCollidersByAnimation(2);
         func_ov010_02103074(1);
         mUnk_baf = mPower == 5;
         func_02020150(mOwnerSlot, 0);
         if ((mUnk_77c & 0x400000) != 0) {
-            StartAnm(mSavedAnmIndex, 0, 0, mSavedAnmSpeed, mSavedAnmFrame);
+            StartAnm(mSavedAnimationIndex, 0, 0, mSavedAnimationSpeed, mSavedAnimationFrame);
         } else {
             StartAnm(0, 0, 0, 0x1000, 0);
             s32 funcArgument = 1;
             SetCurrentFunc(func_ov010_02128250_inline(), (s32) &funcArgument);
         }
     } else {
-        AdvanceAnm();
+        AdvanceAnimation();
     }
     return 1;
 }
@@ -3181,7 +3182,7 @@ BOOL SlotPlayer::func_ov010_0211e44c() {
         }
         StartAnm(0, 0, 0, 0x1000, 0);
         mUnk_2c4.mUnk_3ac = 0x1000;
-        SetAnmFrame(0);
+        SetAnimationFrame(0);
         mMoveSpeed = 0;
         mTargetSpeed = 0;
         mVelocity.x = 0;
@@ -3218,7 +3219,7 @@ BOOL SlotPlayer::func_ov010_0211e268(s32 kind) {
         }
         StartAnm(0, 0, 0, 0x1000, 0);
         mUnk_2c4.mUnk_3ac = 0x1000;
-        SetAnmFrame(0);
+        SetAnimationFrame(0);
         mMoveSpeed = 0;
         mTargetSpeed = 0;
         mVelocity.x = 0;
@@ -3385,7 +3386,7 @@ BOOL SlotPlayer::func_ov010_0211decc() {
             }
             StartAnm(0, 0, 0, 0x1000, 0);
             mUnk_2c4.mUnk_3ac = 0x1000;
-            SetAnmFrame(0);
+            SetAnimationFrame(0);
             mPos.z = -0x80000;
             mMoveSpeed = 0;
             mTargetSpeed = 0;
@@ -3431,7 +3432,7 @@ BOOL SlotPlayer::func_ov010_0211dd10() {
             }
             StartAnm(0, 0, 0, 0x1000, 0);
             mUnk_2c4.mUnk_3ac = 0x1000;
-            SetAnmFrame(0);
+            SetAnimationFrame(0);
             mPos.z = -0x80000;
             mMoveSpeed = 0;
             mTargetSpeed = 0;
@@ -3558,7 +3559,7 @@ BOOL SlotPlayer::func_ov010_0211d9c0() {
             } else {
                 StartAnm(0x5d, 0, 0, 0x1000, 0);
             }
-            SetAnmFrame(0);
+            SetAnimationFrame(0);
             mMoveSpeed = 0;
             mTargetSpeed = 0;
             mVelocity.x = 0;
@@ -3576,7 +3577,7 @@ BOOL SlotPlayer::func_ov010_0211d9c0() {
             break;
         default:
             if (AdvanceFacingAngleToward(ComputeFacingAngle(mFacing), 10) == 0) {
-                AdvanceAnm();
+                AdvanceAnimation();
                 if (ApproachTargetPosX(0xc00) != 0) {
                     func_ov010_021195e8(5);
                 }
@@ -3597,7 +3598,7 @@ BOOL SlotPlayer::func_ov010_0211d7e8() {
             } else {
                 StartAnm(0x5d, 0, 0, 0x1000, 0);
             }
-            SetAnmFrame(0);
+            SetAnimationFrame(0);
             mMoveSpeed = 0;
             mTargetSpeed = 0;
             mVelocity.x = 0;
@@ -3617,7 +3618,7 @@ BOOL SlotPlayer::func_ov010_0211d7e8() {
             switch (mActionFuncStep) {
                 case 1:
                     if (AdvanceFacingAngleToward(ComputeFacingAngle(mFacing), 10) == 0) {
-                        AdvanceAnm();
+                        AdvanceAnimation();
                         if (ApproachTargetPosX(0xc00) != 0) {
                             StartMoveToFirstPathPoint();
                             mUnk_77c |= 8;
@@ -3723,7 +3724,7 @@ BOOL SlotPlayer::func_ov010_0211d53c(s32 kind) {
                 mActionFuncStep++;
             }
             if (func_020433b0(&mUnk_b68) == 0) {
-                AdvanceAnm();
+                AdvanceAnimation();
                 if (ApproachTargetPosX(0xc00) != 0) {
                     func_ov010_0211efb0();
                 }
@@ -3744,7 +3745,7 @@ BOOL SlotPlayer::func_ov010_0211d3c8() {
             } else {
                 StartAnm(0x5d, 0, 0, 0x1000, 0);
             }
-            SetAnmFrame(0);
+            SetAnimationFrame(0);
             mMoveSpeed = 0;
             mTargetSpeed = 0;
             mVelocity.x = 0;
@@ -3762,7 +3763,7 @@ BOOL SlotPlayer::func_ov010_0211d3c8() {
             break;
         default:
             if (AdvanceFacingAngleToward(ComputeFacingAngle(mFacing), 10) == 0) {
-                AdvanceAnm();
+                AdvanceAnimation();
                 if (ApproachTargetPosX(0xc00) != 0) {
                     func_ov010_021195e8(6);
                 }
@@ -3783,7 +3784,7 @@ BOOL SlotPlayer::func_ov010_0211d1f0() {
             } else {
                 StartAnm(0x5d, 0, 0, 0x1000, 0);
             }
-            SetAnmFrame(0);
+            SetAnimationFrame(0);
             mMoveSpeed = 0;
             mTargetSpeed = 0;
             mVelocity.x = 0;
@@ -3803,7 +3804,7 @@ BOOL SlotPlayer::func_ov010_0211d1f0() {
             switch (mActionFuncStep) {
                 case 1:
                     if (AdvanceFacingAngleToward(ComputeFacingAngle(mFacing), 10) == 0) {
-                        AdvanceAnm();
+                        AdvanceAnimation();
                         if (ApproachTargetPosX(0xc00) != 0) {
                             StartMoveToFirstPathPoint();
                             mUnk_77c |= 8;
@@ -3909,7 +3910,7 @@ BOOL SlotPlayer::func_ov010_0211cf44(s32 kind) {
                 mActionFuncStep++;
             }
             if (func_020433b0(&mUnk_b68) == 0) {
-                AdvanceAnm();
+                AdvanceAnimation();
                 if (ApproachTargetPosX(0xc00) != 0) {
                     func_ov010_0211efb0();
                 }
@@ -4002,7 +4003,7 @@ void SlotPlayer::func_ov010_0211cb84() {
                 mPos.x = mTargetPos.x;
             }
         }
-        if (mAnmIndex != 0x62) {
+        if (mAnimationIndex != 0x62) {
             StartAnm(0x62, 0, 0, 0x1000, 0);
         }
         BOOL firstColorDone = mUnk_6f4.ApproachColor(0, 16);
@@ -4068,7 +4069,7 @@ BOOL SlotPlayer::func_ov010_0211c9f0(s32 kind) {
         case -1:
             break;
         default:
-            AdvanceAnm();
+            AdvanceAnimation();
             switch (mActionFuncStep) {
                 case 1:
                     AdvanceFacingAngleToward(-0x8000, 2);
@@ -4163,7 +4164,7 @@ BOOL SlotPlayer::func_ov010_0211c61c(s32 kind) {
             }
             break;
         default:
-            AdvanceAnm();
+            AdvanceAnimation();
             switch (mActionFuncStep) {
                 case 1:
                     switch (mUnk_b68) {
@@ -4332,7 +4333,7 @@ BOOL SlotPlayer::func_ov010_0211c318() {
                 func_ov010_0211eedc();
                 return 1;
             }
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return 1;
@@ -4377,7 +4378,7 @@ BOOL SlotPlayer::func_ov010_0211c1b8() {
                     }
                     break;
             }
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return 1;
@@ -4468,7 +4469,7 @@ BOOL SlotPlayer::func_ov010_0211b5c8() {
         case 0: {
             if (func_ov010_0211b5c8_inline(mPower, 3)) {
                 mActionFuncStep = 1;
-                if ((mContactFlags & 1) == 0 && mAnmIndex != 0x65) {
+                if ((mContactFlags & 1) == 0 && mAnimationIndex != 0x65) {
                     StartAnm(0x65, 1, 0, 0x1000, 0);
                 }
             } else {
@@ -4611,7 +4612,7 @@ BOOL SlotPlayer::func_ov010_0211b5c8() {
                     func_ov010_02117d34();
                     if (func_ov010_02117bc8() != 0) {
                         mActionFuncStep++;
-                        SetAnmSpeed(0x1000);
+                        SetAnimationSpeed(0x1000);
                         data_ov000_020ca8c0 |= 0x20000;
                     }
                     break;
@@ -4689,7 +4690,7 @@ BOOL SlotPlayer::func_ov010_0211b5c8() {
                     }
                     break;
             }
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return TRUE;
@@ -4827,9 +4828,9 @@ BOOL SlotPlayer::func_ov010_0211aec8() {
                     }
                     break;
                 case 2:
-                    if (IsAnmAtEnd() != 0) {
+                    if (IsAnimationAtEnd() != 0) {
                         mActionFuncStep++;
-                        SetAnmSpeed(0x1000);
+                        SetAnimationSpeed(0x1000);
                         data_ov000_020ca8c0 |= 0x20000;
                     }
                     break;
@@ -4872,7 +4873,7 @@ BOOL SlotPlayer::func_ov010_0211aec8() {
                     break;
                 case 8:
                     ApproachFacingAngle(0);
-                    if (IsAnmAtEnd() != 0) {
+                    if (IsAnimationAtEnd() != 0) {
                         mActionFuncStep++;
                         StartAnm(0x8e, 1, 0, 0x1000, 0);
                     }
@@ -4890,8 +4891,8 @@ BOOL SlotPlayer::func_ov010_0211aec8() {
                     break;
                 }
                 default:
-                    if (mAnmIndex == 0x8f) {
-                        if (IsAnmAtEnd() != 0) {
+                    if (mAnimationIndex == 0x8f) {
+                        if (IsAnimationAtEnd() != 0) {
                             StartAnm(0x8e, 1, 0, 0x1000, 0);
                         }
                     }
@@ -4907,7 +4908,7 @@ BOOL SlotPlayer::func_ov010_0211aec8() {
                     }
                     break;
             }
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return 1;
@@ -4950,7 +4951,7 @@ BOOL SlotPlayer::func_ov010_0211ad44() {
                     return 1;
                 }
             }
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return 1;
@@ -4988,8 +4989,8 @@ BOOL SlotPlayer::func_ov010_0211ab7c() {
                 }
             } else {
                 ApproachFacingAngle(0);
-                if (mAnmIndex == 0x8f) {
-                    if (IsAnmAtEnd() != 0) {
+                if (mAnimationIndex == 0x8f) {
+                    if (IsAnimationAtEnd() != 0) {
                         StartAnm(0x8e, 1, 0, 0x1000, 0);
                     }
                 } else if (func_0202001c() != 0) {
@@ -4997,7 +4998,7 @@ BOOL SlotPlayer::func_ov010_0211ab7c() {
                     StartAnm(0x8f, 1, 0, 0x1000, 0);
                 }
             }
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return 1;
@@ -5044,7 +5045,7 @@ BOOL SlotPlayer::func_ov010_0211a9a8() {
                     return 1;
                 }
             }
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return 1;
@@ -5099,7 +5100,7 @@ BOOL SlotPlayer::func_ov010_0211a370() {
                     if (AdvancePowerChange() == 0 && v3 != 0) {
                         mActionFuncStep++;
                     }
-                    RefreshCollidersByAnm(0);
+                    RefreshCollidersByAnimation(0);
                     break;
                 }
                 case 2:
@@ -5108,7 +5109,7 @@ BOOL SlotPlayer::func_ov010_0211a370() {
                         func_ov010_02117b2c();
                         if ((mUnk_784 & 1) != 0) {
                             func_020210dc(19);
-                            SetAnmSpeed(0);
+                            SetAnimationSpeed(0);
                             mUnk_b60 = 200;
                         } else {
                             func_020210dc(22);
@@ -5119,8 +5120,8 @@ BOOL SlotPlayer::func_ov010_0211a370() {
                     break;
                 case 3:
                     if (func_ov010_02117ee4() != 0) {
-                        SetAnmSpeed(0x1000);
-                        if (IsAnmAtEnd() != 0) {
+                        SetAnimationSpeed(0x1000);
+                        if (IsAnimationAtEnd() != 0) {
                             mActionFuncStep++;
                         }
                     }
@@ -5137,7 +5138,7 @@ BOOL SlotPlayer::func_ov010_0211a370() {
                     break;
                 case 5:
                     if ((data_ov000_020ca8c0 & 0x4000000) != 0) {
-                        if (mAnmIndex != 0) {
+                        if (mAnimationIndex != 0) {
                             StartAnm(0, 1, 0, 0x800, 0);
                         }
                         if (AdvanceFacingAngleToward(ComputeFacingAngle(0), 4) == 0) {
@@ -5180,7 +5181,7 @@ BOOL SlotPlayer::func_ov010_0211a370() {
                     break;
                 }
                 case 9:
-                    if (IsAnmAtEnd() != 0) {
+                    if (IsAnimationAtEnd() != 0) {
                         mActionFuncStep++;
                         func_ov010_02116fc4();
                     }
@@ -5192,7 +5193,7 @@ BOOL SlotPlayer::func_ov010_0211a370() {
                     }
                     break;
                 case 11:
-                    if ((data_ov000_020ca8c0 & 0x40000) != 0 || IsAnmAtEnd() != 0) {
+                    if ((data_ov000_020ca8c0 & 0x40000) != 0 || IsAnimationAtEnd() != 0) {
                         mActionFuncStep++;
                         func_ov010_02116e4c();
                     }
@@ -5223,17 +5224,17 @@ BOOL SlotPlayer::func_ov010_0211a370() {
                 case 16:
                     AdvanceFacingAngleToward(0, 4);
                     func_ov010_02117a58();
-                    if (DoesAnmReachFrame(0x77) != 0) {
+                    if (DoesAnimationReachFrame(0x77) != 0) {
                         mActionFuncStep++;
-                        SetAnmSpeed(0);
+                        SetAnimationSpeed(0);
                     }
                     break;
                 case 17:
                     AdvanceFacingAngleToward(0, 4);
                     func_ov010_02117a58();
                     if ((data_ov000_020ca8c0 & 0x8000000) != 0) {
-                        SetAnmSpeed(0x1000);
-                        if (IsAnmAtEnd() != 0) {
+                        SetAnimationSpeed(0x1000);
+                        if (IsAnimationAtEnd() != 0) {
                             mActionFuncStep++;
                             func_ov010_02117a2c();
                         }
@@ -5250,7 +5251,7 @@ BOOL SlotPlayer::func_ov010_0211a370() {
                     func_ov010_021179e8();
                     break;
             }
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return TRUE;
@@ -5284,7 +5285,7 @@ BOOL SlotPlayer::func_ov010_0211a2b0(u8 *hiddenFlagPtr) {
             mUnk_77c &= ~8;
             break;
         default:
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return 1;
@@ -5378,7 +5379,7 @@ BOOL SlotPlayer::func_ov010_02119ed4(Unk02119ed4 *record) {
                     }
                     break;
             }
-            object->AdvanceAnm();
+            object->AdvanceAnimation();
             break;
     }
     return 1;
@@ -5395,7 +5396,7 @@ BOOL SlotPlayer::func_ov010_02119e7c() {
             break;
         default:
             ApproachFacingAngle(0);
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return 1;
@@ -5411,7 +5412,7 @@ BOOL SlotPlayer::func_ov010_02119e30() {
         case -1:
             break;
         default:
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return 1;
@@ -5445,7 +5446,7 @@ BOOL SlotPlayer::func_ov010_02119d74() {
                     AdvanceLowerToPointY();
                     break;
             }
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return 1;
@@ -5509,7 +5510,7 @@ BOOL SlotPlayer::func_ov010_02119b24(s32 flag) {
                     }
                     break;
             }
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return 1;
@@ -5563,7 +5564,7 @@ BOOL SlotPlayer::func_ov010_0211997c() {
                     func_ov010_020fe908();
                     break;
             }
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return 1;
@@ -5615,7 +5616,7 @@ BOOL SlotPlayer::func_ov010_021197fc() {
                     }
                     break;
             }
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return 1;
@@ -5657,7 +5658,7 @@ BOOL SlotPlayer::func_ov010_021196b0() {
             if (func_020433b0(&mUnk_b68) == 0) {
                 func_ov010_021041e8();
             }
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return 1;
@@ -5688,7 +5689,7 @@ void SlotPlayer::func_ov010_021195e8(s32 b) {
     mPaused = 1;
 }
 
-void SlotPlayer::StartAnmByEntranceType(s32 entranceType) {
+void SlotPlayer::StartAnimationByEntranceType(s32 entranceType) {
     switch (entranceType) {
         case 5:
         case 6:
@@ -5894,7 +5895,7 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                         mPrevPower = mPower;
                         mRequestedPower = mPrevPower;
                         mUnk_2c4.func_ov011_0212ce00(mModelIndex, gPowerTable[mRequestedPower].mUnk_0c);
-                        StartTexPatAnm(0);
+                        StartTexturePatternAnimation(0);
                         ResetState();
                         mUnk_79c = 0x23;
                         position = func_0201e4d0((u8) slot);
@@ -5918,7 +5919,7 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                     ResetSlotZoom(func_0201e460(data_0208b094[slot]), (u8) slot);
                     data_02088b8c[slot] = 0;
                     func_ov010_02118e6c();
-                    StartAnmByEntranceType(data_0208b0a0[slot]->mUnk_0e);
+                    StartAnimationByEntranceType(data_0208b0a0[slot]->mUnk_0e);
                     SetupByEntranceType(data_0208b0a0[slot]->mUnk_0e);
                     mUnk_7b2 = 0;
                     position.x = mPos.x;
@@ -6066,7 +6067,7 @@ BOOL SlotPlayer::func_ov010_02118554() {
 }
 
 void SlotPlayer::func_ov010_02118484() {
-    if (DoesAnmReachListedFrame() == 0) {
+    if (DoesAnimationReachListedFrame() == 0) {
         return;
     }
     if ((mSurfaceFlags & 0x20) != 0) {
@@ -6211,7 +6212,7 @@ void SlotPlayer::func_ov010_02118030() {
 }
 
 BOOL SlotPlayer::func_ov010_02118024() {
-    return IsAnmAtEnd();
+    return IsAnimationAtEnd();
 }
 
 void SlotPlayer::func_ov010_02117fd4() {
@@ -6301,7 +6302,7 @@ void SlotPlayer::func_ov010_02117d68() {
 }
 
 BOOL SlotPlayer::func_ov010_02117d5c() {
-    return IsAnmAtEnd();
+    return IsAnimationAtEnd();
 }
 
 BOOL SlotPlayer::func_ov010_02117d34() {
@@ -6314,36 +6315,36 @@ void SlotPlayer::func_ov010_02117cf8() {
 }
 
 BOOL SlotPlayer::func_ov010_02117c70() {
-    u32 frame = GetAnmFrame();
+    u32 frame = GetAnimationFrame();
     if (frame > 0x28 && frame < 0x69) {
         mUnk_2c4.mUnk_3c3 |= 2;
     } else {
         mUnk_2c4.mUnk_3c3 &= ~2;
     }
     if (mOwnerSlot == gCurrentSlot) {
-        if (DoesAnmReachFrame(0x29) != 0) {
+        if (DoesAnimationReachFrame(0x29) != 0) {
             StartSoundIdStacked(data_ov010_021226f8[mTableSetIndex], 0);
         }
     }
-    return IsAnmAtEnd();
+    return IsAnimationAtEnd();
 }
 
 BOOL SlotPlayer::func_ov010_02117bc8() {
-    u32 frame = GetAnmFrame();
+    u32 frame = GetAnimationFrame();
     if (frame > 0x28 && frame < 0x69) {
         mUnk_2c4.mUnk_3c3 |= 2;
     } else {
         mUnk_2c4.mUnk_3c3 &= ~2;
     }
     if (mOwnerSlot == gCurrentSlot) {
-        if (DoesAnmReachFrame(0x29) != 0) {
+        if (DoesAnimationReachFrame(0x29) != 0) {
             StartSoundIdStacked(data_ov010_021226f8[mTableSetIndex], 0);
         }
     }
-    if (DoesAnmReachFrame(0x3b) == 0) {
+    if (DoesAnimationReachFrame(0x3b) == 0) {
         return 0;
     }
-    SetAnmSpeed(0);
+    SetAnimationSpeed(0);
     return 1;
 }
 
@@ -6353,7 +6354,7 @@ void SlotPlayer::func_ov010_02117b80() {
 }
 
 BOOL SlotPlayer::func_ov010_02117b74() {
-    return IsAnmAtEnd();
+    return IsAnimationAtEnd();
 }
 
 void SlotPlayer::func_ov010_02117b2c() {
@@ -6375,12 +6376,12 @@ void SlotPlayer::func_ov010_02117a8c() {
 }
 
 BOOL SlotPlayer::func_ov010_02117a58() {
-    if ((u32) GetAnmFrame() < 0x32) {
+    if ((u32) GetAnimationFrame() < 0x32) {
         mUnk_2c4.mUnk_3c3 &= ~2;
     } else {
         mUnk_2c4.mUnk_3c3 |= 2;
     }
-    return IsAnmAtEnd();
+    return IsAnimationAtEnd();
 }
 
 void SlotPlayer::func_ov010_02117a2c() {
@@ -6388,7 +6389,7 @@ void SlotPlayer::func_ov010_02117a2c() {
 }
 
 BOOL SlotPlayer::func_ov010_02117a20() {
-    return IsAnmAtEnd();
+    return IsAnimationAtEnd();
 }
 
 void SlotPlayer::func_ov010_021179f4() {
@@ -6396,7 +6397,7 @@ void SlotPlayer::func_ov010_021179f4() {
 }
 
 BOOL SlotPlayer::func_ov010_021179e8() {
-    return IsAnmAtEnd();
+    return IsAnimationAtEnd();
 }
 
 void SlotPlayer::func_ov010_02117854(s32 b) {
@@ -6410,41 +6411,41 @@ void SlotPlayer::func_ov010_02117854(s32 b) {
     if (speedMagnitude < 0) {
         speedMagnitude = -speedMagnitude;
     }
-    s32 anmSpeed;
+    s32 animationSpeed;
     if (v1 == 3) {
         if (speedMagnitude < mPowerRecord->mUnk_04) {
-            anmSpeed = 0x1000;
+            animationSpeed = 0x1000;
         } else {
-            anmSpeed = MUL_FIXED12_ROUNDED(speedMagnitude, 0x1400);
-            if (anmSpeed < 0x800) {
-                anmSpeed = 0x800;
+            animationSpeed = MUL_FIXED12_ROUNDED(speedMagnitude, 0x1400);
+            if (animationSpeed < 0x800) {
+                animationSpeed = 0x800;
             }
-            anmSpeed = anmSpeed >> 2;
-            if (anmSpeed < 0x1000) {
-                anmSpeed = 0x1000;
+            animationSpeed = animationSpeed >> 2;
+            if (animationSpeed < 0x1000) {
+                animationSpeed = 0x1000;
             } else {
-                anmSpeed = MUL_FIXED12_ROUNDED(anmSpeed, 0x1800);
+                animationSpeed = MUL_FIXED12_ROUNDED(animationSpeed, 0x1800);
             }
         }
     } else {
         if (speedMagnitude < mPowerRecord->mUnk_04) {
-            anmSpeed = 0x2000;
+            animationSpeed = 0x2000;
         } else {
-            anmSpeed = MUL_FIXED12_ROUNDED(speedMagnitude, 0x1800);
-            if (anmSpeed < 0x800) {
-                anmSpeed = 0x800;
+            animationSpeed = MUL_FIXED12_ROUNDED(speedMagnitude, 0x1800);
+            if (animationSpeed < 0x800) {
+                animationSpeed = 0x800;
             }
         }
     }
     if (v1 != 3) {
         if (v1 == 4) {
-            anmSpeed = anmSpeed << 1;
+            animationSpeed = animationSpeed << 1;
         }
     } else {
-        StartAnm(0x41, 1, 1, anmSpeed, 0);
+        StartAnm(0x41, 1, 1, animationSpeed, 0);
         return;
     }
-    StartAnm(2, 0, 1, anmSpeed, 0);
+    StartAnm(2, 0, 1, animationSpeed, 0);
     func_ov010_02118484();
 }
 
@@ -6506,7 +6507,7 @@ BOOL SlotPlayer::func_ov010_02117684(s32 b) {
 }
 
 static inline BOOL func_ov010_02116c44_inline(SlotPlayer *a) {
-    switch (a->mAnmIndex) {
+    switch (a->mAnimationIndex) {
         case 0x24:
         case 0x25:
         case 0x26:
@@ -6735,19 +6736,19 @@ void SlotPlayer::func_ov010_02116f70() {
 
 void SlotPlayer::func_ov010_02116ec8() {
     s32 speedMagnitude = mMoveSpeed < 0 ? -mMoveSpeed : mMoveSpeed;
-    s32 anmSpeed;
+    s32 animationSpeed;
     if (speedMagnitude < mPowerRecord->mUnk_04) {
-        anmSpeed = 0x2000;
+        animationSpeed = 0x2000;
     } else {
-        anmSpeed = MUL_FIXED12_ROUNDED(speedMagnitude, 0x1800);
-        if (anmSpeed < 0x800) {
-            anmSpeed = 0x800;
+        animationSpeed = MUL_FIXED12_ROUNDED(speedMagnitude, 0x1800);
+        if (animationSpeed < 0x800) {
+            animationSpeed = 0x800;
         }
     }
     if (func_ov010_02116d48_inline(this) != 0) {
-        anmSpeed = anmSpeed << 1;
+        animationSpeed = animationSpeed << 1;
     }
-    StartAnm(3, 0, 0, anmSpeed, 0);
+    StartAnm(3, 0, 0, animationSpeed, 0);
     func_ov010_02118484();
 }
 
@@ -6833,10 +6834,10 @@ void SlotPlayer::func_ov010_02116c44(s32 b) {
 void SlotPlayer::func_ov010_02116ba0(s32 b, s32 c) {
     if ((((ReactiveObject *) this)->func_ov011_0212c8bc() != 0 && (mContactFlags & 0x800) == 0) ||
         (((ReactiveObject *) this)->func_ov011_0212c8cc() != 0 && (mContactFlags & 0x400) == 0)) {
-        if (mAnmIndex != 0x41) {
+        if (mAnimationIndex != 0x41) {
             func_ov010_02116c44(c);
         } else {
-            SetAnmSpeed(c);
+            SetAnimationSpeed(c);
         }
     } else {
         StartAnm(0x83, b, 0, 0x1000, 0);
@@ -6848,34 +6849,34 @@ void SlotPlayer::func_ov010_0211688c(s32 b, s32 c) {
         (((ReactiveObject *) this)->func_ov011_0212c8cc() != 0 && (mContactFlags & 0x400) == 0)) {
         if ((mUnk_77c & 1) != 0) {
             mUnk_bae = 1;
-            if (mAnmIndex != 0x1e) {
+            if (mAnimationIndex != 0x1e) {
                 StartAnm(0x1e, 0, 1, c >> 1, 0);
             } else {
-                SetAnmSpeed(c >> 1);
+                SetAnimationSpeed(c >> 1);
             }
         } else if ((mContactFlags & 0x800000) != 0) {
-            if (mAnmIndex != 0x40) {
+            if (mAnimationIndex != 0x40) {
                 StartAnm(0x40, 0, 0, c, 0);
             } else {
-                SetAnmSpeed(c);
+                SetAnimationSpeed(c);
             }
         } else if ((mContactFlags & 0x4000) != 0) {
-            if (mAnmIndex != 2) {
+            if (mAnimationIndex != 2) {
                 StartAnm(2, b, 0, c, 0);
             } else {
-                SetAnmSpeed(c);
+                SetAnimationSpeed(c);
             }
         } else if ((mContactFlags & 0x20) != 0) {
-            if (mAnmIndex != 0x7a) {
+            if (mAnimationIndex != 0x7a) {
                 StartAnm(0x7a, 1, 0, c, 0);
             } else {
-                SetAnmSpeed(c);
+                SetAnimationSpeed(c);
             }
         } else {
-            if (mAnmIndex != 2) {
+            if (mAnimationIndex != 2) {
                 StartAnm(2, b, 0, c, 0);
             } else {
-                SetAnmSpeed(c);
+                SetAnimationSpeed(c);
             }
         }
     } else {
@@ -6886,16 +6887,16 @@ void SlotPlayer::func_ov010_0211688c(s32 b, s32 c) {
             StartAnm(0x1d, 0, 0, 0x800, 0);
         } else if ((mContactFlags & 0x800000) != 0) {
             if (mUnk_b50 < 100) {
-                if (mAnmIndex == 0x66) {
+                if (mAnimationIndex == 0x66) {
                     b = 1;
                 }
-                if (mAnmIndex == 0x82) {
+                if (mAnimationIndex == 0x82) {
                     return;
                 }
                 StartSoundStacked(data_ov010_021226f0[mTableSetIndex], &mPos);
                 StartAnm(0x82, b, 0, 0x1000, 0);
             } else {
-                if (mAnmIndex == 0x66) {
+                if (mAnimationIndex == 0x66) {
                     return;
                 }
                 StartAnm(0x66, b, 0, 0x1000, 0);
@@ -6909,8 +6910,8 @@ void SlotPlayer::func_ov010_0211688c(s32 b, s32 c) {
 }
 
 void SlotPlayer::func_ov010_021160a4(s32 b, s32 c) {
-    if (mAnmIndex == 0x37) {
-        if (IsAnmAtEnd() == 0) {
+    if (mAnimationIndex == 0x37) {
+        if (IsAnimationAtEnd() == 0) {
             return;
         }
     }
@@ -6946,12 +6947,12 @@ void SlotPlayer::func_ov010_021160a4(s32 b, s32 c) {
         } else if ((mContactFlags & 0x4000) != 0 && (mDownBits & 0x30) == 0) {
             func_ov010_02116ba0(b, v2);
             mUnk_780 |= 0x10000000;
-        } else if (mAnmIndex != 0x41) {
+        } else if (mAnimationIndex != 0x41) {
             func_ov010_02116c44(v2);
         } else {
-            SetAnmSpeed(v2);
+            SetAnimationSpeed(v2);
         }
-        if (DoesAnmReachListedFrame() != 0) {
+        if (DoesAnimationReachListedFrame() != 0) {
             u32 v4 = mContactFlags;
             if ((v4 & 0x400000) != 0 && (v4 & 0x20) == 0) {
                 StartSoundStacked(0x164, &mPos);
@@ -7016,53 +7017,53 @@ void SlotPlayer::func_ov010_021160a4(s32 b, s32 c) {
             mUnk_780 |= 0x10000000;
         } else if ((mUnk_77c & 1) != 0) {
             mUnk_bae = 1;
-            if (mAnmIndex != 30) {
+            if (mAnimationIndex != 30) {
                 StartAnm(30, 0, 0, v5, 0);
             } else {
-                SetAnmSpeed(v5);
+                SetAnimationSpeed(v5);
             }
         } else if ((mContactFlags & 0x800000) != 0) {
-            if (mAnmIndex != 64) {
+            if (mAnimationIndex != 64) {
                 StartAnm(64, 0, 0, v5, 0);
             } else {
-                SetAnmSpeed(v5);
+                SetAnimationSpeed(v5);
             }
         } else if (mSpeedTableIndex == 1) {
-            if (mAnmIndex != 104) {
+            if (mAnimationIndex != 104) {
                 StartAnm(104, 0, 0, v5, 0);
             } else {
-                SetAnmSpeed(v5);
+                SetAnimationSpeed(v5);
             }
         } else if ((mContactFlags & 0x20) != 0) {
-            if (mAnmIndex != 122) {
+            if (mAnimationIndex != 122) {
                 StartAnm(122, 1, 0, v5, 0);
             } else {
-                SetAnmSpeed(v5);
+                SetAnimationSpeed(v5);
             }
         } else if (((mSurfaceFlags & 8) != 0 && mMoveSpeed > 0) || ((mSurfaceFlags & 0x10) != 0 && mMoveSpeed < 0)) {
-            if (mAnmIndex != 2) {
+            if (mAnimationIndex != 2) {
                 StartAnm(2, b, 0, v5, 0);
             } else {
-                SetAnmSpeed(v5);
+                SetAnimationSpeed(v5);
             }
         } else if (v1 <= mPowerRecord->mUnk_04) {
-            if (mAnmIndex != 2) {
+            if (mAnimationIndex != 2) {
                 StartAnm(2, b, 0, v5, 0);
             } else {
-                SetAnmSpeed(v5);
+                SetAnimationSpeed(v5);
             }
         } else if (v1 < mPowerRecord->mUnk_0c) {
-            if (mAnmIndex != 3) {
+            if (mAnimationIndex != 3) {
                 StartAnm(3, b, 0, v5, 0);
             } else {
-                SetAnmSpeed(v5);
+                SetAnimationSpeed(v5);
             }
-        } else if (mAnmIndex != 4) {
+        } else if (mAnimationIndex != 4) {
             StartAnm(4, b, 0, v5, 0);
         } else {
-            SetAnmSpeed(v5);
+            SetAnimationSpeed(v5);
         }
-        if (DoesAnmReachListedFrame() != 0) {
+        if (DoesAnimationReachListedFrame() != 0) {
             u8 v7;
             if (v1 <= mPowerRecord->mUnk_04) {
                 v7 = 0;
@@ -7083,7 +7084,7 @@ void SlotPlayer::func_ov010_021160a4(s32 b, s32 c) {
                 StartSoundStackedWithVolume(0x155, &mPos, v7);
             }
             if ((mContactFlags & 0x4000) != 0 && ((mMoveSpeed ^ mTargetSpeed) & 0x80000000) != 0) {
-                if (DoesAnmReachListedFrame() != 0) {
+                if (DoesAnimationReachListedFrame() != 0) {
                     StartSoundStacked(0x161, &mPos);
                 }
             }
@@ -7095,7 +7096,7 @@ void SlotPlayer::func_ov010_021160a4(s32 b, s32 c) {
 }
 
 static inline BOOL func_ov010_02115bc8_inline(SlotPlayer *a) {
-    return a->mAnmIndex == 0x40;
+    return a->mAnimationIndex == 0x40;
 }
 
 static inline BOOL func_ov010_02115c30_inline(SlotPlayer *a) {
@@ -7103,7 +7104,7 @@ static inline BOOL func_ov010_02115c30_inline(SlotPlayer *a) {
 }
 
 void SlotPlayer::func_ov010_02115fb0(s32 b) {
-    switch (mAnmIndex) {
+    switch (mAnimationIndex) {
         case 0:
         case 0x37:
         case 0x66:
@@ -7120,7 +7121,7 @@ void SlotPlayer::func_ov010_02115fb0(s32 b) {
                 break;
             }
         default:
-            SetAnmFrame(0);
+            SetAnimationFrame(0);
             break;
     }
     func_ov010_021160a4(b, 1);
@@ -7162,7 +7163,7 @@ void SlotPlayer::func_ov010_02115e84() {
     mCurrentFuncStep = 1;
     mUnk_b50 = 150;
     mUnk_b90 = 8;
-    if (mAnmIndex == 0x82) {
+    if (mAnimationIndex == 0x82) {
         StopSoundById(data_ov010_021226f0[mTableSetIndex]);
     }
 }
@@ -7180,7 +7181,7 @@ void SlotPlayer::func_ov010_02115d94() {
         if ((mUnk_778 & 0x100) != 0) {
             mUnk_bae = 1;
         }
-        if (mAnmIndex != 0x1d) {
+        if (mAnimationIndex != 0x1d) {
             StartAnm(0x1d, 0, 0, 0x800, 0);
         }
     } else {
@@ -7207,7 +7208,7 @@ BOOL SlotPlayer::func_ov010_02115c70() {
     switch (mPower) {
         case 3:
             if ((mContactFlags & 1) != 0) {
-                if (DoesAnmReachFrame(5) != 0 || DoesAnmReachFrame(0x19) != 0) {
+                if (DoesAnimationReachFrame(5) != 0 || DoesAnimationReachFrame(0x19) != 0) {
                     StartShakeOnSlotAndMatchingOther(0, mContainingRectId, mOwnerSlot);
                 }
             }
@@ -7238,10 +7239,10 @@ void SlotPlayer::func_ov010_02115c30() {
 }
 
 void SlotPlayer::func_ov010_02115bc8() {
-    AdvanceAnm();
-    GetAnmFrame();
+    AdvanceAnimation();
+    GetAnimationFrame();
     if (func_ov010_02115bc8_inline(this) != 0) {
-        if (DoesAnmReachFrame(0x11) != 0 || DoesAnmReachFrame(0x2b) != 0) {
+        if (DoesAnimationReachFrame(0x11) != 0 || DoesAnimationReachFrame(0x2b) != 0) {
             StartSoundStacked(1, &mPos);
         }
     }
@@ -7261,7 +7262,7 @@ BOOL SlotPlayer::func_ov010_02115aac(s32 *b) {
         case -1:
             mUnk_780 &= ~2;
             mUnk_780 &= ~0x80;
-            if (mAnmIndex == 0x82) {
+            if (mAnimationIndex == 0x82) {
                 StopSoundById(data_ov010_021226f0[mTableSetIndex]);
             }
             break;
@@ -7334,7 +7335,7 @@ static inline BOOL IsTinyInJump(SlotPlayer *a) {
 }
 
 void SlotPlayer::func_ov010_02115918() {
-    if (DoesAnmReachFrame(1) != 0) {
+    if (DoesAnimationReachFrame(1) != 0) {
         StartSoundStacked(0x11b, &mPos);
     }
 }
@@ -7372,7 +7373,7 @@ void SlotPlayer::func_ov010_02115720() {
     }
     if (v1 > 0) {
         v1 = 0;
-        if (mAnmIndex != 0x48) {
+        if (mAnimationIndex != 0x48) {
             v2 = 0;
             v4 = 1;
         }
@@ -7380,14 +7381,14 @@ void SlotPlayer::func_ov010_02115720() {
         func_ov010_02115918();
     } else if (v1 < 0) {
         v1 = 0;
-        if (mAnmIndex != 0x49) {
+        if (mAnimationIndex != 0x49) {
             v2 = 0;
             v4 = 1;
         }
         StartAnm(0x49, v4, v2, v3, v1);
         func_ov010_02115918();
     } else {
-        if (mAnmIndex != 0x47) {
+        if (mAnimationIndex != 0x47) {
             v2 = 0;
             v4 = 1;
         }
@@ -7401,7 +7402,7 @@ BOOL SlotPlayer::func_ov010_0211552c() {
         case 0: {
             mCurrentFuncStep++;
             UnlinkObjectIfLinked();
-            SetAnmFrame(0);
+            SetAnimationFrame(0);
             mUnk_b50 = 0;
             func_ov010_02115720();
             mRotation.mUnk_06 = 0;
@@ -7444,7 +7445,7 @@ BOOL SlotPlayer::func_ov010_0211552c() {
                 return 1;
             }
             func_ov010_02115720();
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return 1;
@@ -7453,13 +7454,13 @@ BOOL SlotPlayer::func_ov010_0211552c() {
 void SlotPlayer::func_ov010_021152d0() {
     s32 v3 = 1;
     s32 v4 = 0;
-    s32 anmSpeed;
+    s32 animationSpeed;
     s32 v1 = mMoveSpeed;
-    anmSpeed = data_ov010_02122d84[((v1 < 0 ? -v1 : v1) >> 8) & 0x1f];
+    animationSpeed = data_ov010_02122d84[((v1 < 0 ? -v1 : v1) >> 8) & 0x1f];
     if (IsGiantInJump(this) != 0) {
-        anmSpeed >>= 1;
-        if (anmSpeed < 0x1000) {
-            anmSpeed = 0x1000;
+        animationSpeed >>= 1;
+        if (animationSpeed < 0x1000) {
+            animationSpeed = 0x1000;
         }
     }
     if (v1 != 0) {
@@ -7487,26 +7488,26 @@ void SlotPlayer::func_ov010_021152d0() {
     }
     if (v1 < 0) {
         v1 = 0;
-        if (mAnmIndex != 0x4d) {
+        if (mAnimationIndex != 0x4d) {
             v3 = 0;
             v4 = 1;
         }
-        StartAnm(0x4d, v4, v3, anmSpeed, v1);
-        if (DoesAnmReachFrame(1) != 0) {
+        StartAnm(0x4d, v4, v3, animationSpeed, v1);
+        if (DoesAnimationReachFrame(1) != 0) {
             StartSoundStacked(0x11b, &mPos);
         }
     } else if (v1 > 0) {
         v1 = 0;
-        if (mAnmIndex != 0x4e) {
+        if (mAnimationIndex != 0x4e) {
             v3 = 0;
             v4 = 1;
         }
-        StartAnm(0x4e, v4, v3, anmSpeed, v1);
-        if (DoesAnmReachFrame(1) != 0) {
+        StartAnm(0x4e, v4, v3, animationSpeed, v1);
+        if (DoesAnimationReachFrame(1) != 0) {
             StartSoundStacked(0x11b, &mPos);
         }
     } else {
-        if (mAnmIndex != 0x4c) {
+        if (mAnimationIndex != 0x4c) {
             v3 = 0;
             v4 = 1;
         }
@@ -7547,17 +7548,17 @@ BOOL SlotPlayer::func_ov010_02114e9c(s32 b) {
             switch (mCurrentFuncStep) {
                 case 1: {
                     s32 v2;
-                    if (mAnmIndex == 0x79) {
-                        if (IsAnmAtEnd() != 0 || (u32) GetAnmFrame() > 9) {
+                    if (mAnimationIndex == 0x79) {
+                        if (IsAnimationAtEnd() != 0 || (u32) GetAnimationFrame() > 9) {
                             v2 = 1;
                         } else {
                             v2 = 0;
                         }
-                        if (DoesAnmReachFrame(3) != 0) {
+                        if (DoesAnimationReachFrame(3) != 0) {
                             func_ov010_020fdb44();
                         }
                     } else {
-                        v2 = IsAnmAtEnd();
+                        v2 = IsAnimationAtEnd();
                         if (v2 != 0) {
                             switch (mPower) {
                                 case 3: {
@@ -7622,14 +7623,14 @@ BOOL SlotPlayer::func_ov010_02114e9c(s32 b) {
                     break;
                 }
                 default:
-                    if (IsAnmAtEnd() != 0) {
+                    if (IsAnimationAtEnd() != 0) {
                         StartAnm(0x47, 0, 0, 0x800, 0);
                         SetCurrentFunc(func_ov010_02128108_inline(), 0);
                         return 1;
                     }
                     break;
             }
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return 1;
@@ -7751,7 +7752,7 @@ BOOL SlotPlayer::func_ov010_02114978() {
                         StartAnm(0xd, 0, 0, 0x4000, 0);
                         SetTargetSpeedFunc(func_ov010_021280e8_inline());
                     }
-                } else if (IsAnmAtEnd() != 0) {
+                } else if (IsAnimationAtEnd() != 0) {
                     func_ov010_02114d9c();
                     v4 = 0;
                     SetCurrentFunc(func_ov010_021280e0_inline(), (s32) &v4);
@@ -7776,7 +7777,7 @@ BOOL SlotPlayer::func_ov010_02114978() {
                     }
                 }
             }
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
         }
     }
@@ -7888,7 +7889,7 @@ void SlotPlayer::RefreshJumpVelocityY() {
     mVelocity.y = jumpSpeed;
 }
 
-void SlotPlayer::StartJumpAnm(u8 withSound) {
+void SlotPlayer::StartJumpAnimation(u8 withSound) {
     mCurrentFuncStep = 1;
     if (IsGiantInJump(this) != 0) {
         StartAnm(0x42, 0, 0, 0x1000, 0);
@@ -7897,25 +7898,25 @@ void SlotPlayer::StartJumpAnm(u8 withSound) {
     } else if (mSpeedTableIndex == 1) {
         StartAnm(0x69, 0, 0, 0x1000, 0);
     } else {
-        s32 anmId;
-        s32 anmSpeed;
+        s32 animationId;
+        s32 animationSpeed;
         switch (mJumpStage) {
             case 0: {
-                const u32 *anmRow = data_ov010_021229fc[mJumpKind];
-                anmId = anmRow[0];
-                anmSpeed = anmRow[1];
+                const u32 *animationRow = data_ov010_021229fc[mJumpKind];
+                animationId = animationRow[0];
+                animationSpeed = animationRow[1];
                 break;
             }
             case 1:
-                anmId = 0x56;
-                anmSpeed = 0x800;
+                animationId = 0x56;
+                animationSpeed = 0x800;
                 break;
             default:
-                anmId = 0xb;
-                anmSpeed = 0x800;
+                animationId = 0xb;
+                animationSpeed = 0x800;
                 break;
         }
-        StartAnm(anmId, 0, 0, anmSpeed, 0);
+        StartAnm(animationId, 0, 0, animationSpeed, 0);
     }
     if (withSound == 0) {
         return;
@@ -8004,7 +8005,7 @@ void func_ov010_02114274(SlotPlayer *a, UnkStruct_020fc9f8 *b) {
     } else {
         a->RefreshJumpVelocityY();
     }
-    a->StartJumpAnm(v1);
+    a->StartJumpAnimation(v1);
     a->mUnk_b72 = 0;
     a->mContactFlags &= ~1;
     a->func_ov010_021143b8();
@@ -8053,14 +8054,14 @@ void func_ov010_02114150(SlotPlayer *a, UnkStruct_020fc9f8 *b) {
     } else {
         a->RefreshJumpVelocityY();
     }
-    a->StartJumpAnm(v1);
+    a->StartJumpAnimation(v1);
     a->mContactFlags &= ~1;
     a->func_ov010_021143b8();
     a->func_ov010_0211436c();
     a->func_ov010_02104e20();
 }
 
-void SlotPlayer::StartFallAnm() {
+void SlotPlayer::StartFallAnimation() {
     mUnk_b50 = 0;
     mJumpStage = 0;
     mCurrentFuncStep = 2;
@@ -8070,7 +8071,7 @@ void SlotPlayer::StartFallAnm() {
         StartAnm(0x6a, 1, 0, 0x1000, 0);
     } else {
         BOOL v1;
-        switch (mAnmIndex) {
+        switch (mAnimationIndex) {
             case 0x12:
             case 0x4c:
             case 0x4d:
@@ -8135,7 +8136,7 @@ void SlotPlayer::AdvanceToFallStep() {
     }
     s32 jumpStage = mJumpStage;
     if (jumpStage == 1) {
-        if (IsAnmAtEnd() == 0 && (mContactFlags & 2) == 0) {
+        if (IsAnimationAtEnd() == 0 && (mContactFlags & 2) == 0) {
             return;
         }
         StartAnm(0x57, 0, 0, 0x800, 0);
@@ -8151,19 +8152,19 @@ void SlotPlayer::AdvanceToFallStep() {
         } else if (mSpeedTableIndex == 1 || IsTinyInFall(this) != 0) {
             StartAnm(0x6a, 1, 0, 0x1000, 0);
         } else {
-            s32 fallAnmId;
+            s32 fallAnimationId;
             switch (jumpStage) {
                 case 0:
-                    fallAnmId = data_ov010_021284a8[mJumpKind];
+                    fallAnimationId = data_ov010_021284a8[mJumpKind];
                     break;
                 case 1:
-                    fallAnmId = 0x57;
+                    fallAnimationId = 0x57;
                     break;
                 default:
-                    fallAnmId = 9;
+                    fallAnimationId = 9;
                     break;
             }
-            StartAnm(fallAnmId, 1, 0, 0x800, 0);
+            StartAnm(fallAnimationId, 1, 0, 0x800, 0);
         }
     }
     mCurrentFuncStep++;
@@ -8280,9 +8281,9 @@ BOOL SlotPlayer::func_ov010_02113814() {
         }
         if (mSpeedTableIndex == 1) {
             if (func_ov011_0212c768() != 0) {
-                SetAnmSpeed(0x2000);
+                SetAnimationSpeed(0x2000);
             } else {
-                SetAnmSpeed(0x1000);
+                SetAnimationSpeed(0x1000);
             }
         }
     }
@@ -8299,16 +8300,16 @@ BOOL SlotPlayer::func_ov010_0211375c() {
     if (mUnk_b52 != 0) {
         mMoveSpeed = 0;
         if (GetHorizontalDownBits() != 0) {
-            v1 = (u32) GetAnmFrame() >= 10;
+            v1 = (u32) GetAnimationFrame() >= 10;
         } else {
-            v1 = IsAnmAtEnd();
+            v1 = IsAnimationAtEnd();
         }
     } else {
         if (mMoveSpeed != 0) {
             func_ov010_02113f14(0);
             return 1;
         }
-        v1 = IsAnmAtEnd();
+        v1 = IsAnimationAtEnd();
     }
     if (v1 == 0) {
         return 0;
@@ -8329,7 +8330,7 @@ BOOL SlotPlayer::AdvanceFall(UnkStruct_020fc9f8 *b) {
                 a->mUnk_bae = 1;
             }
             if (b == 0) {
-                a->StartFallAnm();
+                a->StartFallAnimation();
             } else {
                 func_ov010_02114150(a, b);
             }
@@ -8374,7 +8375,7 @@ BOOL SlotPlayer::AdvanceFall(UnkStruct_020fc9f8 *b) {
                     }
                     break;
             }
-            a->AdvanceAnm();
+            a->AdvanceAnimation();
             break;
     }
     return 1;
@@ -8417,7 +8418,7 @@ BOOL SlotPlayer::AdvanceWallSlide() {
             offsetPosition.z = mPos.z + 0x40000;
             func_ov010_020fdf24(&offsetPosition, mFacing);
             StartSoundUnlessRunning(0x14b, &mPos);
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return 1;
@@ -8522,7 +8523,7 @@ BOOL SlotPlayer::func_ov010_02112a20(UnkStruct_020fc988 *b) {
                 gZoomFactorCounts[a->mOwnerSlot][2]--;
             }
             data_ov000_020caccc[a->mOwnerSlot] = 0;
-            a->RefreshCollidersByAnm(0);
+            a->RefreshCollidersByAnimation(0);
             break;
         default:
             a->SetAfterMoveFunc(0);
@@ -8559,7 +8560,7 @@ BOOL SlotPlayer::func_ov010_02112a20(UnkStruct_020fc988 *b) {
                             }
                         }
                         a->mRotation.mUnk_06 += a->mUnk_b50;
-                        if (!func_ov010_02112a20_inline(a->mAnmIndex, 0x2f)) {
+                        if (!func_ov010_02112a20_inline(a->mAnimationIndex, 0x2f)) {
                             a->StartAnm(0x2f, 0, 0, 0x800, 0);
                         }
                         a->mUnk_77c &= ~0x2000;
@@ -8614,7 +8615,7 @@ BOOL SlotPlayer::func_ov010_02112a20(UnkStruct_020fc988 *b) {
                             }
                         }
                         a->mRotation.mUnk_06 += a->mUnk_b50;
-                        if (!func_ov010_02112a20_inline(a->mAnmIndex, 0x50)) {
+                        if (!func_ov010_02112a20_inline(a->mAnimationIndex, 0x50)) {
                             a->StartAnm(0x50, 0, 0, 0x800, 0);
                         }
                         a->SetAfterMoveFunc(func_ov010_02128030_inline());
@@ -8634,7 +8635,7 @@ BOOL SlotPlayer::func_ov010_02112a20(UnkStruct_020fc988 *b) {
                         }
                         return TRUE;
                     }
-                    if (a->IsAnmAtEnd() != 0 || a->mMoveSpeed != 0) {
+                    if (a->IsAnimationAtEnd() != 0 || a->mMoveSpeed != 0) {
                         a->func_ov010_0210ef80();
                         return TRUE;
                     }
@@ -8643,7 +8644,7 @@ BOOL SlotPlayer::func_ov010_02112a20(UnkStruct_020fc988 *b) {
                     }
                     break;
             }
-            a->AdvanceAnm();
+            a->AdvanceAnimation();
             break;
     }
     return TRUE;
@@ -8696,18 +8697,18 @@ void SlotPlayer::StartGroundPoundDive() {
 void SlotPlayer::RefreshGroundPoundStopAnimation() {
     switch (mPower) {
         case 5:
-            if (mAnmIndex != 0x6e) {
+            if (mAnimationIndex != 0x6e) {
                 StartAnm(0x6e, 0, 0, 0x1000, 0);
                 mUnk_778 |= PLAYER_FLAG_IN_BLUE_SHELL;
             }
             break;
         case 3:
-            if (mAnmIndex != 0x46) {
+            if (mAnimationIndex != 0x46) {
                 StartAnm(0x46, 0, 0, 0x1000, 0);
             }
             break;
         default:
-            if (mAnmIndex != 0x10) {
+            if (mAnimationIndex != 0x10) {
                 StartAnm(0x10, 0, 0, 0x1000, 0);
             }
             break;
@@ -8788,7 +8789,7 @@ BOOL SlotPlayer::AdvanceGroundPound(s32 b) {
             }
             switch (mCurrentFuncStep) {
                 case 1:
-                    if (IsAnmAtEnd() != 0) {
+                    if (IsAnimationAtEnd() != 0) {
                         StartGroundPoundHalt();
                     }
                     break;
@@ -8881,7 +8882,7 @@ BOOL SlotPlayer::AdvanceGroundPound(s32 b) {
                             SetCurrentFunc(func_ov010_02127f38_inline(), 0);
                             return TRUE;
                         }
-                        if (IsAnmAtEnd() != 0) {
+                        if (IsAnimationAtEnd() != 0) {
                             StartAnm(0x15, 0, 0, 0x1000, 0);
                             mCurrentFuncStep = 6;
                             break;
@@ -8895,7 +8896,7 @@ BOOL SlotPlayer::AdvanceGroundPound(s32 b) {
                         u32 v2 = mContactFlags;
                         if ((v2 & 1) != 0) {
                             if ((v2 & 0x800000) != 0) {
-                                if (IsAnmAtEnd() != 0) {
+                                if (IsAnimationAtEnd() != 0) {
                                     StartAnm(0x15, 0, 0, 0x1000, 0);
                                     mCurrentFuncStep = 6;
                                     break;
@@ -8917,7 +8918,7 @@ BOOL SlotPlayer::AdvanceGroundPound(s32 b) {
                     }
                     break;
                 case 5:
-                    if ((u32) GetAnmFrame() > 17) {
+                    if ((u32) GetAnimationFrame() > 17) {
                         mCurrentFuncStep = 6;
                     }
                     func_ov010_02115f10(0);
@@ -8928,7 +8929,7 @@ BOOL SlotPlayer::AdvanceGroundPound(s32 b) {
                     if (func_ov010_02100b60(1) != 0) {
                         return TRUE;
                     }
-                    if (IsAnmAtEnd() != 0) {
+                    if (IsAnimationAtEnd() != 0) {
                         s32 v3 = 1;
                         SetCurrentFunc(func_ov010_02127ff0_inline(), (s32) &v3);
                         return TRUE;
@@ -8936,7 +8937,7 @@ BOOL SlotPlayer::AdvanceGroundPound(s32 b) {
                     func_ov010_02115f10(0);
                     break;
             }
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return TRUE;
@@ -8962,11 +8963,11 @@ void SlotPlayer::func_ov010_02111f08() {
 }
 
 void SlotPlayer::func_ov010_02111e80() {
-    if (mAnmIndex != 0x37) {
+    if (mAnimationIndex != 0x37) {
         StartAnm(0x37, 0, 0, 0x1000, 0);
-        SetAnmFrame((u16) (mUnk_2c4.func_ov011_0212ccac() - 1));
+        SetAnimationFrame((u16) (mUnk_2c4.func_ov011_0212ccac() - 1));
     }
-    SetAnmSpeed(-0x1000);
+    SetAnimationSpeed(-0x1000);
     s32 v1 = 1;
     SetCurrentFunc(func_ov010_02128088_inline(), (s32) &v1);
 }
@@ -9118,12 +9119,12 @@ BOOL SlotPlayer::func_ov010_02111888(s32 b) {
                 }
             }
             if (mCurrentFuncStep == 1) {
-                if (IsAnmAtEnd() != 0) {
+                if (IsAnimationAtEnd() != 0) {
                     mCurrentFuncStep++;
                     StartAnm(0x11, 0, 0, 0x1000, 0);
                 }
             }
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return 1;
@@ -9334,7 +9335,7 @@ BOOL SlotPlayer::AdvanceBlueShellSlide() {
                     mUnk_77c &= ~0x20;
                 }
             }
-            AdvanceAnm();
+            AdvanceAnimation();
         }
     }
     return TRUE;
@@ -9418,7 +9419,7 @@ BOOL SlotPlayer::AdvanceAddProjectile() {
             } else {
                 mUnk_77c |= 0x40;
             }
-            if (DoesAnmReachFrame(4) != 0) {
+            if (DoesAnimationReachFrame(4) != 0) {
                 Vec3 *matrixRowPtr = &mUnk_2c4.mUnk_1cc[1].mRows[3];
                 UnkStruct_02039208 projectilePosition = *(UnkStruct_02039208 *) ((u8 *) matrixRowPtr - 4);
                 projectilePosition.y -= 0x4000;
@@ -9434,7 +9435,7 @@ BOOL SlotPlayer::AdvanceAddProjectile() {
                 StartSoundStacked(0x168, &mPos);
                 AddSlotProjectile(mOwnerSlot, &projectilePosition, direction);
             }
-            if ((u32) GetAnmFrame() >= 5) {
+            if ((u32) GetAnimationFrame() >= 5) {
                 if ((mContactFlags & 1) != 0) {
                     if (func_ov010_02100f60() != 0) {
                         return 1;
@@ -9443,18 +9444,18 @@ BOOL SlotPlayer::AdvanceAddProjectile() {
                         SetCurrentFunc(func_ov010_02127aa8_inline(), 0);
                         return 1;
                     }
-                } else if ((u32) GetAnmFrame() >= 10) {
+                } else if ((u32) GetAnimationFrame() >= 10) {
                     SetCurrentFunc(func_ov010_02127f28_inline(), 0);
                     return 1;
                 }
                 if (IsWhiteAndRedForProjectile(this) != 0 && func_ov010_02110dc0_inline2(this) == 0 &&
                     func_ov011_0212c648() != 0) {
-                    SetAnmFrame(0);
+                    SetAnimationFrame(0);
                 }
             } else {
                 TryJumpFromGround();
             }
-            if (IsAnmAtEnd() != 0) {
+            if (IsAnimationAtEnd() != 0) {
                 if ((mContactFlags & 1) != 0) {
                     if (mPrevFunc == (Unk02020608Fn1) &SlotPlayer::AdvanceFall) {
                         s32 v3 = 1;
@@ -9468,7 +9469,7 @@ BOOL SlotPlayer::AdvanceAddProjectile() {
                     return 1;
                 }
             }
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return 1;
@@ -9511,8 +9512,8 @@ BOOL SlotPlayer::func_ov010_02110b60(Unk02110b60A *b) {
             }
             switch (a->mCurrentFuncStep) {
                 case 1:
-                    a->AdvanceAnm();
-                    if (a->GetAnmFrame() >= data_ov010_02122684[a->mUnk_b50]) {
+                    a->AdvanceAnimation();
+                    if (a->GetAnimationFrame() >= data_ov010_02122684[a->mUnk_b50]) {
                         a->mCurrentFuncStep++;
                     }
                     break;
@@ -9528,12 +9529,12 @@ BOOL SlotPlayer::func_ov010_02110b60(Unk02110b60A *b) {
                     }
                     break;
                 default:
-                    if (a->IsAnmAtEnd() != 0) {
+                    if (a->IsAnimationAtEnd() != 0) {
                         s32 v2 = 1;
                         a->SetCurrentFunc(func_ov010_02128240_inline(), (s32) &v2);
                         return 1;
                     }
-                    a->AdvanceAnm();
+                    a->AdvanceAnimation();
                     break;
             }
             break;
@@ -9547,7 +9548,7 @@ BOOL SlotPlayer::func_ov010_021109d0() {
             mCurrentFuncStep++;
             mUnk_77c |= 2;
             StartAnm(0x37, 0, 0, 0x1000, 0);
-            SetAnmSpeed(0x1000);
+            SetAnimationSpeed(0x1000);
             mMoveSpeed = 0;
             mTargetSpeed = 0;
             mUnk_b50 = 0x10;
@@ -9559,19 +9560,19 @@ BOOL SlotPlayer::func_ov010_021109d0() {
         default:
             ApproachFacingAngle(0);
             if (mCurrentFuncStep == 1) {
-                if (IsAnmAtEnd() != 0) {
+                if (IsAnimationAtEnd() != 0) {
                     mCurrentFuncStep++;
                     StartAnm(0x11, 0, 0, 0x1000, 0);
                 }
             } else if (func_020433b0(&mUnk_b50) == 0) {
                 StartAnm(0x37, 0, 0, 0x1000, 0);
-                SetAnmFrame((u16) (mUnk_2c4.func_ov011_0212ccac() - 1));
-                SetAnmSpeed(-0x1000);
+                SetAnimationFrame((u16) (mUnk_2c4.func_ov011_0212ccac() - 1));
+                SetAnimationSpeed(-0x1000);
                 s32 v1 = 1;
                 SetCurrentFunc(func_ov010_02127a20_inline(), (s32) &v1);
                 return 1;
             }
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return 1;
@@ -9643,8 +9644,8 @@ BOOL SlotPlayer::func_ov010_021106d8(Unk02020608D *b) {
             }
             switch (mCurrentFuncStep) {
                 case 1:
-                    AdvanceAnm();
-                    if (GetAnmFrame() >= data_ov010_02122684[mUnk_b50]) {
+                    AdvanceAnimation();
+                    if (GetAnimationFrame() >= data_ov010_02122684[mUnk_b50]) {
                         mCurrentFuncStep++;
                     }
                     break;
@@ -9662,13 +9663,13 @@ BOOL SlotPlayer::func_ov010_021106d8(Unk02020608D *b) {
                     break;
 
                 case 3:
-                    if (IsAnmAtEnd() != 0) {
+                    if (IsAnimationAtEnd() != 0) {
                         s32 v3 = 1;
                         mMoveSpeed = 0;
                         SetCurrentFunc(func_ov010_02127f10_inline(), (s32) (&v3));
                         return 1;
                     }
-                    AdvanceAnm();
+                    AdvanceAnimation();
                     break;
             }
 
@@ -9754,8 +9755,8 @@ BOOL SlotPlayer::func_ov010_021103b8(Unk02020608B *b) {
             }
             switch (mCurrentFuncStep) {
                 case 1:
-                    AdvanceAnm();
-                    if (GetAnmFrame() >= data_ov010_02122684[mUnk_b50]) {
+                    AdvanceAnimation();
+                    if (GetAnimationFrame() >= data_ov010_02122684[mUnk_b50]) {
                         mCurrentFuncStep++;
                     }
                     break;
@@ -9773,13 +9774,13 @@ BOOL SlotPlayer::func_ov010_021103b8(Unk02020608B *b) {
                     break;
 
                 case 3:
-                    if (IsAnmAtEnd() != 0) {
+                    if (IsAnimationAtEnd() != 0) {
                         s32 v3 = 1;
                         mMoveSpeed = 0;
                         SetCurrentFunc(func_ov010_02127f08_inline(), (s32) (&v3));
                         return 1;
                     }
-                    AdvanceAnm();
+                    AdvanceAnimation();
                     break;
             }
 
@@ -9925,7 +9926,7 @@ BOOL SlotPlayer::func_ov010_0210ff04() {
                     }
                     break;
                 default:
-                    if (IsAnmAtEnd() != 0) {
+                    if (IsAnimationAtEnd() != 0) {
                         v1 = 1;
                         SetCurrentFunc(func_ov010_02127ee8_inline(), (s32) &v1);
                         mUnk_79c = 0x7f;
@@ -9933,7 +9934,7 @@ BOOL SlotPlayer::func_ov010_0210ff04() {
                     }
                     break;
             }
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return 1;
@@ -9973,7 +9974,7 @@ BOOL SlotPlayer::func_ov010_0210fda4() {
                 data_0208b344[mOwnerSlot] = 0x168;
                 return 1;
             }
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return 1;
@@ -10008,7 +10009,7 @@ BOOL SlotPlayer::func_ov010_0210fc7c() {
                 SetCurrentFunc(func_ov010_02127ed8_inline(), (s32) &v1);
                 return 1;
             }
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return 1;
@@ -10038,7 +10039,7 @@ BOOL SlotPlayer::func_ov010_0210f9f8() {
         default:
             switch (mCurrentFuncStep) {
                 case 1:
-                    if (IsAnmAtEnd() != 0) {
+                    if (IsAnimationAtEnd() != 0) {
                         mCurrentFuncStep++;
                         StartAnm(0x7c, 1, 0, 0x1000, 0);
                         mUnk_b50 = 0xb4;
@@ -10060,12 +10061,12 @@ BOOL SlotPlayer::func_ov010_0210f9f8() {
                     }
                     break;
                 default:
-                    if (IsAnmAtEnd() != 0) {
+                    if (IsAnimationAtEnd() != 0) {
                         v1 = 1;
                         SetCurrentFunc(func_ov010_02127ed0_inline(), (s32) &v1);
                         return 1;
                     }
-                    if ((u32) GetAnmFrame() > 15) {
+                    if ((u32) GetAnimationFrame() > 15) {
                         if (GetHorizontalDownBits() != 0) {
                             v1 = 1;
                             SetCurrentFunc(func_ov010_02127ec8_inline(), (s32) &v1);
@@ -10077,7 +10078,7 @@ BOOL SlotPlayer::func_ov010_0210f9f8() {
                     }
                     break;
             }
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return 1;
@@ -10091,12 +10092,12 @@ BOOL SlotPlayer::func_ov010_0210f8f8() {
             mCurrentFuncStep = v1 + 1;
             StartAnm(0x7f, 1, 0, 0x1000, 0);
         } else {
-            if (IsAnmAtEnd() != 0) {
+            if (IsAnimationAtEnd() != 0) {
                 v2 = 1;
                 SetCurrentFunc(func_ov010_02127ec0_inline(), (s32) &v2);
                 return 1;
             }
-            if ((u32) GetAnmFrame() > 20) {
+            if ((u32) GetAnimationFrame() > 20) {
                 if (GetHorizontalDownBits() != 0) {
                     v2 = 1;
                     SetCurrentFunc(func_ov010_02127eb8_inline(), (s32) &v2);
@@ -10106,7 +10107,7 @@ BOOL SlotPlayer::func_ov010_0210f8f8() {
                     return 1;
                 }
             }
-            AdvanceAnm();
+            AdvanceAnimation();
         }
     }
     return 1;
@@ -10349,12 +10350,12 @@ BOOL SlotPlayer::func_ov010_0210efdc() {
                     ((Unk020a70a0 *) &mUnk_814)->func_ov000_020a70a0(0x6500000, mFacing, mOwnerSlot, 0);
                 }
             } else {
-                if (IsAnmAtEnd() != 0) {
+                if (IsAnimationAtEnd() != 0) {
                     ((void (*)(SlotPlayer *, s32)) func_ov010_0210f688)(this, 1);
                     return 1;
                 }
             }
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
         }
     }
@@ -10401,12 +10402,12 @@ void SlotPlayer::func_ov010_0210ee44(SlotPlayer *b, s32 c) {
         mUnk_778 |= 0x100;
         mUnk_778 |= 0x200;
         mUnk_778 |= 0x80;
-        StartSecondAnm(1);
+        StartSecondAnimation(1);
     } else {
         mUnk_778 &= ~0x80;
         mUnk_778 &= ~0x100;
         mUnk_778 &= ~0x200;
-        StartSecondAnm(0);
+        StartSecondAnimation(0);
     }
     if (func_ov010_0210ee44_inline(this, func_ov010_02127e68_inline()) != 0) {
         SetCurrentFunc(func_ov010_02127e60_inline(), c);
@@ -10464,16 +10465,16 @@ BOOL SlotPlayer::func_ov010_0210ebcc() {
         if (v1 == 0) {
             mCurrentFuncStep = v1 + 1;
             StartAnm(0x1c, 0, 0, 0x1000, 0);
-            SetAnmFrame(6);
+            SetAnimationFrame(6);
             mUnk_778 &= ~0x80;
             mUnk_778 &= ~0x100;
             mUnk_778 &= ~0x200;
         } else {
-            if (IsAnmAtEnd() != 0) {
+            if (IsAnimationAtEnd() != 0) {
                 func_ov010_0210ef80();
                 return 1;
             }
-            AdvanceAnm();
+            AdvanceAnimation();
             ApproachFacingAngle(0);
         }
     }
@@ -10503,11 +10504,11 @@ BOOL SlotPlayer::func_ov010_0210eb10() {
             mUnk_780 &= ~0x80;
             break;
         default:
-            if (IsAnmAtEnd() != 0) {
+            if (IsAnimationAtEnd() != 0) {
                 SetCurrentFunc(func_ov010_02127e40_inline(), 0);
                 return 1;
             }
-            AdvanceAnm();
+            AdvanceAnimation();
             ApproachFacingAngle(0);
             break;
     }
@@ -10539,7 +10540,7 @@ BOOL SlotPlayer::func_ov010_0210e85c() {
             mUnk_780 &= ~0x80;
             break;
         default:
-            if (IsAnmAtEnd() != 0) {
+            if (IsAnimationAtEnd() != 0) {
                 mUnk_77c &= ~1;
                 if ((mContactFlags & 1) != 0) {
                     func_ov010_0210ef80();
@@ -10560,7 +10561,7 @@ BOOL SlotPlayer::func_ov010_0210e85c() {
                 StartSoundByPower();
                 mContactFlags &= ~1;
             }
-            if (GetAnmFrame() >= mUnk_b50) {
+            if (GetAnimationFrame() >= mUnk_b50) {
                 ReactiveObject *v2 = mLinkedObject;
                 if (func_ov010_0210e85c_inline1(v2)) {
                     if (func_ov010_0210e85c_inline2(v2)) {
@@ -10573,7 +10574,7 @@ BOOL SlotPlayer::func_ov010_0210e85c() {
                     mUnk_778 &= ~0x100;
                 }
             }
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return 1;
@@ -10842,9 +10843,9 @@ BOOL SlotPlayer::func_ov010_0210dd94(s32 *b) {
                 }
             }
             if (mUnk_b50 != 0) {
-                if (mAnmIndex == 0x25) {
-                    if ((u32) GetAnmFrame() > 9) {
-                        SetAnmFrame(0);
+                if (mAnimationIndex == 0x25) {
+                    if ((u32) GetAnimationFrame() > 9) {
+                        SetAnimationFrame(0);
                         mUnk_b50 = 0;
                     }
                 } else {
@@ -10860,7 +10861,7 @@ BOOL SlotPlayer::func_ov010_0210dd94(s32 *b) {
                     break;
 
                 case 2:
-                    if (IsAnmAtEnd() != 0) {
+                    if (IsAnimationAtEnd() != 0) {
                         if (func_ov011_0212c630() != 0) {
                             func_ov010_0210e5fc(0);
                         } else {
@@ -10870,14 +10871,14 @@ BOOL SlotPlayer::func_ov010_0210dd94(s32 *b) {
                     break;
 
                 case 3:
-                    SetAnmSpeed((func_ov010_0210dd94_inline1(mPower, 3)) ? (0x800) : (0x1000));
+                    SetAnimationSpeed((func_ov010_0210dd94_inline1(mPower, 3)) ? (0x800) : (0x1000));
                     if (func_ov011_0212c630() == 0) {
                         func_ov010_0210e5c8();
                     }
                     break;
 
                 case 4:
-                    if (IsAnmAtEnd() != 0) {
+                    if (IsAnimationAtEnd() != 0) {
                         func_ov010_0210e70c(0);
                     }
                     break;
@@ -10893,7 +10894,7 @@ BOOL SlotPlayer::func_ov010_0210dd94(s32 *b) {
                     break;
             }
 
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
         }
     }
@@ -10997,7 +10998,8 @@ void SlotPlayer::func_ov010_0210da78() {
 }
 
 void SlotPlayer::func_ov010_0210da18(s32 b) {
-    if (DoesAnmReachFrame(data_ov010_02122708[b][0]) != 0 || DoesAnmReachFrame(data_ov010_02122708[b][1]) != 0) {
+    if (DoesAnimationReachFrame(data_ov010_02122708[b][0]) != 0 ||
+        DoesAnimationReachFrame(data_ov010_02122708[b][1]) != 0) {
         func_ov010_0210da78();
     }
 }
@@ -11089,7 +11091,7 @@ BOOL SlotPlayer::func_ov010_0210d554(s32 b) {
                 }
             }
             if (mCurrentFuncStep == 1) {
-                if (IsAnmAtEnd() != 0) {
+                if (IsAnimationAtEnd() != 0) {
                     mCurrentFuncStep++;
                     StartAnm(v2, 0, 0, 0x800, 0);
                 }
@@ -11121,7 +11123,7 @@ BOOL SlotPlayer::func_ov010_0210d554(s32 b) {
             } else {
                 StartAnm(v2, 0, 0, 0x800, 0);
             }
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return 1;
@@ -11165,10 +11167,10 @@ BOOL SlotPlayer::func_ov010_0210d3bc(s32 b) {
             data_ov000_020caccc[mOwnerSlot] = 0;
             break;
         default:
-            if (mCurrentFuncStep == 1 && IsAnmAtEnd() != 0) {
+            if (mCurrentFuncStep == 1 && IsAnimationAtEnd() != 0) {
                 func_ov010_0210d4f8();
             }
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return 1;
@@ -11203,13 +11205,13 @@ BOOL SlotPlayer::func_ov010_0210d044() {
             break;
         default:
             RefreshNotTinyFlag();
-            u32 v1 = GetAnmFrame();
+            u32 v1 = GetAnimationFrame();
             s32 v2 = MUL_FIXED12_ROUNDED(data_ov010_021227ac[0], mPowerScale);
             s32 v3 = MUL_FIXED12_ROUNDED(data_ov010_021227ac[1], mPowerScale);
             if (func_ov011_0212c75c() != 0) {
                 mUnk_b50 = 1;
             }
-            if (DoesAnmReachFrame(3) != 0) {
+            if (DoesAnimationReachFrame(3) != 0) {
                 UnkStruct_02039208 v4;
                 Vec3 *v5 = &mUnk_2c4.mUnk_1cc[0].mRows[3];
                 s32 v6 = v5->x;
@@ -11231,7 +11233,7 @@ BOOL SlotPlayer::func_ov010_0210d044() {
                     return 1;
                 }
             }
-            if (IsAnmAtEnd() != 0) {
+            if (IsAnimationAtEnd() != 0) {
                 if ((mUnk_780 & 0x4000) != 0) {
                     SetCurrentFunc(func_ov010_02127db8_inline(), 0);
                 } else {
@@ -11250,10 +11252,10 @@ BOOL SlotPlayer::func_ov010_0210d044() {
                 func_ov010_020ff638();
             }
             if ((mUnk_780 & 0x4000) == 0 && v1 >= 23 && mUnk_b50 != 0) {
-                SetAnmFrame(0);
+                SetAnimationFrame(0);
                 mUnk_b50 = 0;
             }
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return 1;
@@ -11295,7 +11297,7 @@ BOOL SlotPlayer::func_ov010_0210ceec() {
                 v2 = 0x800;
             }
             StartAnm(0x2e, 0, 1, v2, 0);
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
 
@@ -11313,7 +11315,7 @@ BOOL SlotPlayer::func_ov010_0210ce70() {
             mUnk_780 &= ~0x10;
             break;
         default:
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return 1;
@@ -11330,11 +11332,11 @@ BOOL SlotPlayer::func_ov010_0210cdac() {
             mUnk_780 &= ~0x10;
             break;
         default:
-            if (mCurrentFuncStep == 1 && IsAnmAtEnd() != 0) {
+            if (mCurrentFuncStep == 1 && IsAnimationAtEnd() != 0) {
                 mCurrentFuncStep++;
                 StartAnm(0x32, 0, 0, 0x800, 0);
             }
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return 1;
@@ -11371,7 +11373,7 @@ BOOL SlotPlayer::func_ov010_0210cc6c() {
             mUnk_7a9 = 0;
             break;
         default:
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return 1;
@@ -11501,7 +11503,7 @@ BOOL SlotPlayer::func_ov010_0210c640(Unk0210c640A *b) {
                     }
                     break;
                 default:
-                    if (IsAnmAtEnd() != 0) {
+                    if (IsAnimationAtEnd() != 0) {
                         v5 = 0;
                         SetCurrentFunc(func_ov010_02127d90_inline(), (s32) &v5);
                         return 1;
@@ -11532,7 +11534,7 @@ BOOL SlotPlayer::func_ov010_0210c640(Unk0210c640A *b) {
             } else {
                 mVerticalAcceleration = mUnk_7cc[2];
             }
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
         }
     }
@@ -11569,7 +11571,7 @@ BOOL SlotPlayer::func_ov010_0210c504() {
             } else if (ApproachTargetPosYWithOffset(0x800, -0x20000) != 0) {
                 mUnk_77c |= 0x80000;
             }
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return 1;
@@ -11612,7 +11614,7 @@ BOOL SlotPlayer::func_ov010_0210c380() {
                 func_ov010_02113f14(0);
                 return 1;
             }
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return 1;
@@ -11627,7 +11629,7 @@ void SlotPlayer::func_ov010_0210c31c() {
 
 void SlotPlayer::func_ov010_0210c2b4(s32 b) {
     mMoveSpeed = 0;
-    if (IsAnmAtEnd() != 0) {
+    if (IsAnimationAtEnd() != 0) {
         if (b != 0) {
             func_ov010_0210c134();
         } else {
@@ -11668,11 +11670,11 @@ void SlotPlayer::func_ov010_0210c184() {
     if (func_ov011_0212c768() != 0) {
         mMoveSpeed = data_ov011_0212e230[mFacing] * 0x1200;
         mTargetSpeed = mMoveSpeed;
-        SetAnmSpeed(0x1800);
+        SetAnimationSpeed(0x1800);
     } else {
         mMoveSpeed = data_ov011_0212e230[mFacing] * 0xe00;
         mTargetSpeed = mMoveSpeed;
-        SetAnmSpeed(0x1000);
+        SetAnimationSpeed(0x1000);
     }
 }
 
@@ -11685,7 +11687,7 @@ void SlotPlayer::func_ov010_0210c134() {
 
 void SlotPlayer::func_ov010_0210c0e4(s32 b) {
     func_ov010_0210c184();
-    if (IsAnmAtEnd() == 0) {
+    if (IsAnimationAtEnd() == 0) {
         return;
     }
     if (b != 0) {
@@ -11704,7 +11706,7 @@ void SlotPlayer::func_ov010_0210c094() {
 
 void SlotPlayer::func_ov010_0210c044(s32 b) {
     func_ov010_0210c184();
-    if (IsAnmAtEnd() == 0) {
+    if (IsAnimationAtEnd() == 0) {
         return;
     }
     if (b != 0) {
@@ -11757,14 +11759,14 @@ BOOL SlotPlayer::func_ov010_0210bef0() {
                     func_ov010_0210c044(v1);
                     break;
             }
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return 1;
 }
 
 void SlotPlayer::func_ov010_0210beb0() {
-    if (DoesAnmReachFrame(0) != 0 || DoesAnmReachFrame(10) != 0) {
+    if (DoesAnimationReachFrame(0) != 0 || DoesAnimationReachFrame(10) != 0) {
         StartSoundStacked(0, &mPos);
     }
 }
@@ -11776,7 +11778,7 @@ void SlotPlayer::func_ov010_0210be6c() {
 }
 
 void SlotPlayer::func_ov010_0210be4c() {
-    if (IsAnmAtEnd() == 0) {
+    if (IsAnimationAtEnd() == 0) {
         return;
     }
     func_ov010_0210bdd4();
@@ -11810,7 +11812,7 @@ BOOL SlotPlayer::func_ov010_0210bd04() {
         }
     }
     if (mUnk_b54 == 1) {
-        SetAnmFrame((mUnk_b56 >> 9) & 0x7f);
+        SetAnimationFrame((mUnk_b56 >> 9) & 0x7f);
     }
     return 0;
 }
@@ -11829,10 +11831,10 @@ void SlotPlayer::func_ov010_0210bc20() {
     func_ov010_0210beb0();
     if (func_ov011_0212c768() != 0) {
         mUnk_b14 = 0x1800;
-        SetAnmSpeed(0x1e00);
+        SetAnimationSpeed(0x1e00);
     } else {
         mUnk_b14 = 0x1000;
-        SetAnmSpeed(0x1800);
+        SetAnimationSpeed(0x1800);
     }
     if (IsOnlyDownKeyDown() != 0) {
         func_ov010_0210bbd8();
@@ -11856,10 +11858,10 @@ BOOL SlotPlayer::func_ov010_0210bb20() {
         func_ov010_0210beb0();
         if (func_ov011_0212c768() != 0) {
             mUnk_b14 = -0x1800;
-            SetAnmSpeed(-0x1e00);
+            SetAnimationSpeed(-0x1e00);
         } else {
             mUnk_b14 = -0x1000;
-            SetAnmSpeed(-0x1800);
+            SetAnimationSpeed(-0x1800);
         }
         if (IsOnlyUpKeyDown() != 0) {
             func_ov010_0210bcc4();
@@ -12022,7 +12024,7 @@ BOOL SlotPlayer::func_ov010_0210b5ec(s32 b) {
                     break;
             }
             mUnk_b48 = mUnk_8c4.func_0201a784(mUnk_b14);
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
     }
     return 1;
@@ -12044,7 +12046,7 @@ void SlotPlayer::func_ov010_0210b5a8() {
 }
 
 void SlotPlayer::func_ov010_0210b588() {
-    if (IsAnmAtEnd() == 0) {
+    if (IsAnimationAtEnd() == 0) {
         return;
     }
     func_ov010_0210b568();
@@ -12073,7 +12075,7 @@ void SlotPlayer::func_ov010_0210b518() {
 }
 
 void SlotPlayer::func_ov010_0210b49c() {
-    if (DoesAnmReachFrame(0) != 0) {
+    if (DoesAnimationReachFrame(0) != 0) {
         StartSoundStacked(0x160, &mPos);
     }
     if (func_ov011_0212c768() != 0) {
@@ -12184,9 +12186,9 @@ BOOL SlotPlayer::func_ov010_0210b090() {
                 } else if (mVelocity.y > 0) {
                     StartAnm(0x2b, 0, 0, 0x1000, 0);
                     if (func_ov011_0212c768() != 0) {
-                        SetAnmSpeed(0x1e00);
+                        SetAnimationSpeed(0x1e00);
                     } else {
-                        SetAnmSpeed(0x1800);
+                        SetAnimationSpeed(0x1800);
                     }
                 } else {
                     StartAnm(0x2a, 1, 0, 0x800, 0);
@@ -12206,7 +12208,7 @@ BOOL SlotPlayer::func_ov010_0210b090() {
                     func_ov010_0210b44c();
                     break;
             }
-            AdvanceAnm();
+            AdvanceAnimation();
             break;
         }
     }
@@ -13269,7 +13271,7 @@ static inline void func_ov010_02107e44_inline3(UnkStruct_02039208 *a, s32 b, s32
     a->z = d;
 }
 
-void SlotPlayer::RefreshCollidersByAnm(s32 approachKind) {
+void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
     UnkStruct_02039208 centerOffset;
     UnkStruct_02039208 v2;
     UnkStruct_020391e8 v3;
@@ -13286,7 +13288,7 @@ void SlotPlayer::RefreshCollidersByAnm(s32 approachKind) {
         e = MUL_FIXED12_ROUNDED(data_ov010_0212afa8.mUnk_04, v5);
         f = MUL_FIXED12_ROUNDED(data_ov010_0212afa8.mUnk_08, v5);
     }
-    switch (mAnmIndex) {
+    switch (mAnimationIndex) {
         case 14:
         case 15:
         case 16:
@@ -13426,7 +13428,7 @@ void SlotPlayer::RefreshCollidersByAnm(s32 approachKind) {
             mUnk_7d4 = p2->mUnk_00;
             g4 = p2->mUnk_04;
             g5 = p2->mUnk_08;
-            if (mAnmIndex == 0x6f) {
+            if (mAnimationIndex == 0x6f) {
                 g6 = data_ov010_0212282c[mPower];
             } else {
                 g6 = p2->mUnk_0c;
@@ -13434,7 +13436,7 @@ void SlotPlayer::RefreshCollidersByAnm(s32 approachKind) {
             const Unk0200ace4 *p3 = &gPowerTable[mPower].mUnk_04->mUnk_00[2];
             mUnk_7f4 = p3->mUnk_00;
             g9 = p3->mUnk_0c;
-            if (mAnmIndex != 0x6f) {
+            if (mAnimationIndex != 0x6f) {
                 g7 = p3->mUnk_04;
                 g8 = p3->mUnk_08;
             } else {
@@ -13463,7 +13465,7 @@ void SlotPlayer::RefreshCollidersByAnm(s32 approachKind) {
     } else if ((mUnk_77c & 0x400000) != 0) {
         mUnk_7e4 |= 0xc0000000;
     } else if (func_ov010_02107e44_inline2(this, func_ov010_02127d18_inline())) {
-        switch (mAnmIndex) {
+        switch (mAnimationIndex) {
             case 15:
                 if (mVelocity.y < 0) {
                     mUnk_7e4 |= 0x400000;
@@ -13522,7 +13524,7 @@ void SlotPlayer::RefreshCollidersByAnm(s32 approachKind) {
         mCollider.mUnk_14.mUnk_08 = e;
         mCollider.mUnk_14.mUnk_0c = f;
     }
-    switch (mAnmIndex) {
+    switch (mAnimationIndex) {
         case 74:
         case 75:
         case 76:
@@ -13582,7 +13584,7 @@ void SlotPlayer::RefreshCollidersByAnm(s32 approachKind) {
                                  (Unk0216c014 *) &mUnk_7f4, (Unk0216c014 *) &mUnk_804);
     ApproachTargetValueByFraction(&mUnk_af8, mPowerRecord->mUnk_38, 0x100, 0x1000, 0x10);
     ApproachTargetValueByFraction(&mUnk_afc, mPowerRecord->mUnk_3c, 0x100, 0x1000, 0x10);
-    if (func_ov010_02107e44_inline1(mAnmIndex, 0x11)) {
+    if (func_ov010_02107e44_inline1(mAnimationIndex, 0x11)) {
         v2.x = 0;
         v2.y = 0;
         v2.z = 0x7000;
@@ -13754,7 +13756,7 @@ void SlotPlayer::UpdateAccelerationByInput(s32 useSpeedTable) {
     mSpeedPerCall = 0x120;
 }
 
-void SlotPlayer::UpdateAccelerationByAnm() {
+void SlotPlayer::UpdateAccelerationByAnimation() {
     s32 speed = mMoveSpeed;
     s32 speedFacingIndex;
     if (speed < 0) {
@@ -13764,7 +13766,7 @@ void SlotPlayer::UpdateAccelerationByAnm() {
     } else {
         speedFacingIndex = mFacing;
     }
-    if (mAnmIndex == 12) {
+    if (mAnimationIndex == 12) {
         if (mUnk_1d0.func_ov000_020a6c34() != 0) {
             if (mUnk_1d0.func_ov000_020a7fb4(speedFacingIndex) == 0) {
                 mSpeedPerCall = data_ov011_0212e3b8.mUnk_1c;
@@ -13782,7 +13784,7 @@ void SlotPlayer::UpdateAccelerationByAnm() {
         ScaleAccelerationBySpeedSigns();
         return;
     }
-    if (mAnmIndex == 13) {
+    if (mAnimationIndex == 13) {
         mSpeedPerCall = 0x400;
     } else {
         UpdateAccelerationBySpeed();
@@ -13805,7 +13807,7 @@ void SlotPlayer::UpdateAccelerationOnGround() {
         } else {
             Unk02020608Fn1 v2 = func_ov010_02127cf0_inline();
             if (func_ov010_021071f4_inline2(&mUnk_980, &v2)) {
-                UpdateAccelerationByAnm();
+                UpdateAccelerationByAnimation();
             } else {
                 UpdateAccelerationByInput(1);
             }
@@ -13862,7 +13864,7 @@ void SlotPlayer::ScaleAccelerationBySpeedSigns() {
     }
     Unk02020608Fn1 v4 = func_ov010_02127ce0_inline();
     if (func_ov010_021071f4_inline2(&mUnk_980, &v4)) {
-        if (mAnmIndex == 12) {
+        if (mAnimationIndex == 12) {
             mSpeedPerCall = MUL_FIXED12_ROUNDED(mSpeedPerCall, 0x600);
             return;
         }
@@ -16001,7 +16003,7 @@ UnkStruct_02039208 SlotPlayer::GetAttachPosition() {
     UnkStruct_02039208 q(*w2);
     UnkStruct_02039208 p(*w1);
     if (func_ov010_02102534_inline1(this)) {
-        switch (mAnmIndex) {
+        switch (mAnimationIndex) {
             case 1:
             case 2:
             case 3:
@@ -16828,7 +16830,7 @@ BOOL SlotPlayer::TryCreateModelsOrLocateTex() {
             if (mFirstTobira == 0) {
                 return 0;
             }
-            if (!mFirstTobira->TryInitModelAndAnmByKind(0)) {
+            if (!mFirstTobira->TryInitModelAndAnimationByKind(0)) {
                 return 0;
             }
             UnkStruct_02170528 *v3 = mFirstTobira;
@@ -16842,7 +16844,7 @@ BOOL SlotPlayer::TryCreateModelsOrLocateTex() {
             if (mSecondTobira == 0) {
                 return 0;
             }
-            if (!mSecondTobira->TryInitModelAndAnmByKind(1)) {
+            if (!mSecondTobira->TryInitModelAndAnimationByKind(1)) {
                 return 0;
             }
             UnkStruct_02170528 *v4 = mSecondTobira;
@@ -16926,7 +16928,7 @@ void SlotPlayer::ResetState() {
     s32 v4 = mPowerScale;
     mUnk_95c.mUnk_04 = MUL_FIXED12_ROUNDED(data_ov010_0212288c.mUnk_00, v4);
     mUnk_95c.mUnk_08 = MUL_FIXED12_ROUNDED(data_ov010_0212288c.mUnk_04, v4);
-    RefreshCollidersByAnm(0);
+    RefreshCollidersByAnimation(0);
     mUnk_1d0.mUnk_64.mUnk_04 = mUnk_1d0.mPosition->x;
     mUnk_1d0.mUnk_64.mUnk_08 = mUnk_1d0.mPosition->y;
     func_ov000_020a489c();
@@ -17057,8 +17059,8 @@ s32 SlotPlayer::TryInitOnCreate() {
         return 0;
     }
     v1->mUnk_2c4.func_ov011_0212d6a0(v1);
-    v1->mTexPatAnmIndex = -1;
-    v1->StartTexPatAnm(0);
+    v1->mTexturePatternAnimationIndex = -1;
+    v1->StartTexturePatternAnimation(0);
     v1->mContainingRectId = data_0208b0a0[v1->mOwnerSlot]->mUnk_12;
     s32 v5 = gMaterialDiffuse;
     v1->mUnk_6f4.mChannels[0] = (v5 & 0x1f) << 8;
@@ -17600,43 +17602,43 @@ void SlotPlayer::func_ov010_020fe790() {
     }
 }
 
-BOOL SlotPlayer::DoesAnmReachListedFrame() {
-    switch (mAnmIndex) {
+BOOL SlotPlayer::DoesAnimationReachListedFrame() {
+    switch (mAnimationIndex) {
         case 1:
             if (mTableSetIndex == 1) {
-                if (DoesAnmReachFrame(0xf) != 0 || DoesAnmReachFrame(0x2d) != 0) {
+                if (DoesAnimationReachFrame(0xf) != 0 || DoesAnimationReachFrame(0x2d) != 0) {
                     return 1;
                 }
             } else {
-                if (DoesAnmReachFrame(9) != 0 || DoesAnmReachFrame(0x22) != 0) {
+                if (DoesAnimationReachFrame(9) != 0 || DoesAnimationReachFrame(0x22) != 0) {
                     return 1;
                 }
             }
             break;
         case 0x1e:
-            if (DoesAnmReachFrame(0xf) != 0 || DoesAnmReachFrame(0x2d) != 0) {
+            if (DoesAnimationReachFrame(0xf) != 0 || DoesAnimationReachFrame(0x2d) != 0) {
                 return 1;
             }
             break;
         case 2:
             if (mTableSetIndex == 1) {
-                if (DoesAnmReachFrame(0xf) != 0 || DoesAnmReachFrame(0x2d) != 0) {
+                if (DoesAnimationReachFrame(0xf) != 0 || DoesAnimationReachFrame(0x2d) != 0) {
                     return 1;
                 }
             } else {
-                if (DoesAnmReachFrame(7) != 0 || DoesAnmReachFrame(0x26) != 0) {
+                if (DoesAnimationReachFrame(7) != 0 || DoesAnimationReachFrame(0x26) != 0) {
                     return 1;
                 }
             }
             break;
         case 3:
         case 4:
-            if (DoesAnmReachFrame(7) != 0 || DoesAnmReachFrame(0x28) != 0) {
+            if (DoesAnimationReachFrame(7) != 0 || DoesAnimationReachFrame(0x28) != 0) {
                 return 1;
             }
             break;
         case 0x41:
-            if (DoesAnmReachFrame(5) != 0 || DoesAnmReachFrame(0x19) != 0) {
+            if (DoesAnimationReachFrame(5) != 0 || DoesAnimationReachFrame(0x19) != 0) {
                 return 1;
             }
             break;
@@ -17650,12 +17652,12 @@ static inline BOOL func_ov010_020fe118_inline(SlotPlayer *a) {
 
 void SlotPlayer::func_ov010_020fe118() {
     s32 sizeArgument;
-    if (mAnmIndex == 0x41) {
+    if (mAnimationIndex == 0x41) {
         if ((mContactFlags & 0x400000) != 0) {
             s32 surfaceDistance = mSurfacePosY - mPos.y;
             UnkStruct_02039208 emitterPos(mPos.x, mPos.y + mUnk_7f0, mPos.z);
             if (surfaceDistance > 0x30000) {
-                if (DoesAnmReachFrame(0) != 0) {
+                if (DoesAnimationReachFrame(0) != 0) {
                     if (mFacing == 1) {
                         CreateEmitterAt(0x8d, &emitterPos);
                         CreateEmitterAt(0x8e, &emitterPos);
@@ -17663,7 +17665,7 @@ void SlotPlayer::func_ov010_020fe118() {
                         CreateEmitterAt(0x89, &emitterPos);
                         CreateEmitterAt(0x8a, &emitterPos);
                     }
-                } else if (DoesAnmReachFrame(0x13) != 0) {
+                } else if (DoesAnimationReachFrame(0x13) != 0) {
                     if (mFacing == 1) {
                         CreateEmitterAt(0x8f, &emitterPos);
                         CreateEmitterAt(0x90, &emitterPos);
@@ -17673,7 +17675,7 @@ void SlotPlayer::func_ov010_020fe118() {
                     }
                 }
             } else if (surfaceDistance < 0x10000) {
-                if (DoesAnmReachFrame(0) != 0 || DoesAnmReachFrame(0x13) != 0) {
+                if (DoesAnimationReachFrame(0) != 0 || DoesAnimationReachFrame(0x13) != 0) {
                     sizeArgument = 0x1800;
                     emitterPos.func_ov010_02105640_inline(mPos.x + (mFacing == 1 ? -0x10000 : 0x10000), mSurfacePosY,
                                                           mPos.z + 0x20000);
@@ -17690,7 +17692,7 @@ void SlotPlayer::func_ov010_020fe118() {
             if ((mContactFlags & 0x30000) != 0) {
                 return;
             }
-            if (DoesAnmReachFrame(0) != 0) {
+            if (DoesAnimationReachFrame(0) != 0) {
                 if (mFacing == 1) {
                     CreateEmitterAt(0x3b, &mPos);
                 } else {
@@ -17698,7 +17700,7 @@ void SlotPlayer::func_ov010_020fe118() {
                 }
                 return;
             }
-            if (DoesAnmReachFrame(0x13) == 0) {
+            if (DoesAnimationReachFrame(0x13) == 0) {
                 return;
             }
             if (mFacing == 1) {
@@ -17942,7 +17944,7 @@ void SlotPlayer::func_ov010_020fd8b0() {
 void SlotPlayer::func_ov010_020fd6b8() {
     s32 aimAngle;
     if (func_0202003c() != 0) {
-        switch (mAnmIndex) {
+        switch (mAnimationIndex) {
             case 0:
             case 2:
             case 3:
@@ -18059,7 +18061,7 @@ BOOL SlotPlayer::AdvanceOnExecute() {
             mUnk_780 &= ~0x20000;
         }
         if (AdvancePowerChange() != 0) {
-            RefreshCollidersByAnm(1);
+            RefreshCollidersByAnimation(1);
             data_ov000_020cab18 = 1;
             mUnk_1d0.func_ov000_020a92c0((Unk020a94c8D *) this);
             data_ov000_020cab18 = 0;
@@ -18098,7 +18100,7 @@ BOOL SlotPlayer::AdvanceOnExecute() {
             if (mActionsBlocked == 0) {
                 mUnk_780 &= ~0x10000000;
                 UpdateFacingAndAdvanceCurrentFunc(0);
-                RefreshCollidersByAnm(0);
+                RefreshCollidersByAnimation(0);
                 AdvanceMovement();
                 AdvanceAfterMoveFunc();
                 if (!func_ov010_020fd1d4_inline2(this)) {
@@ -18139,8 +18141,9 @@ BOOL SlotPlayer::AdvanceOnExecute() {
 
 BOOL SlotPlayer::func_ov010_020fd138() {
     if ((mUnk_77c & 1) != 0 &&
-        (mAnmIndex == 1 || mAnmIndex == 2 || mAnmIndex == 3 || mAnmIndex == 4 || mAnmIndex == 0x37 || mAnmIndex == 5 ||
-         mAnmIndex == 6 || mAnmIndex == 7 || mAnmIndex == 0x11 || (mAnmIndex == 0x1d && (mUnk_778 & 0x100) != 0))) {
+        (mAnimationIndex == 1 || mAnimationIndex == 2 || mAnimationIndex == 3 || mAnimationIndex == 4 ||
+         mAnimationIndex == 0x37 || mAnimationIndex == 5 || mAnimationIndex == 6 || mAnimationIndex == 7 ||
+         mAnimationIndex == 0x11 || (mAnimationIndex == 0x1d && (mUnk_778 & 0x100) != 0))) {
         mUnk_2c4.func_ov011_0212cb28(8);
         mUnk_2c4.func_ov011_0212ca78();
     } else {
@@ -18234,7 +18237,7 @@ BOOL SlotPlayer::DrawObject() {
         func_ov010_020fcacc_inline3(func_ov010_020fcacc_inline3(mScale.z, mUnk_ae4), mUnk_af8));
     UnkStruct_020391f8 v1(mRotation);
     func_ov000_020a04c0(&data_ov010_0212afc0, &v1, 1);
-    switch (mAnmIndex) {
+    switch (mAnimationIndex) {
         case 0x5d:
             data_ov010_0212afc0.y += 0x4000;
             break;
@@ -18249,7 +18252,7 @@ BOOL SlotPlayer::DrawObject() {
     if (func_ov010_020fcacc_inline2(this, func_ov010_021280c0_inline())) {
         v4 = 0;
     } else {
-        switch (mAnmIndex) {
+        switch (mAnimationIndex) {
             case 0x29:
             case 0x2a:
             case 0x2b:

@@ -39,7 +39,7 @@ BOOL func_ov059_02173780(void) {
 }
 
 s32 UnkStruct_0217472c::TryCreateModelsOrLocateTex() {
-    return TryFillIDokanTexParams((Unk0212a86c *) &mUnk_3f4);
+    return TryFillIDokanTextureParams((Unk0212a86c *) &mUnk_3f4);
 }
 
 BOOL UnkStruct_0217472c::SetCurrentFunc(Unk0217472cFn newFunc, s32 b) {

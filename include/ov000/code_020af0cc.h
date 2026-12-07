@@ -40,7 +40,7 @@ extern u8 data_ov000_020c723c[];
 void InitQuadGrid(UnkStruct_020f46f4 *a);
 s32 FillQuadGrid(void *a, s32 b);
 s32 func_ov010_020f4658(void *a);
-void LoadTexParamTable(void *a);
+void LoadTextureParamTable(void *a);
 void LoadIDokanNsbtx(void);
 
 s32 func_ov000_020b05ac(s32 a);

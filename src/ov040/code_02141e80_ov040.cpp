@@ -36,7 +36,7 @@ s32 UnkStruct_02146734::TryCreateModelsOrLocateTex() {
         return 0;
     }
     void *c = FindSlotFileData(0x57f);
-    return ((UnkStruct_02018c3c *) &mUnk_4bc)->InitAnmObj(&mUnk_3f4.mUnk_04, c, 0, 0) != 0;
+    return ((UnkStruct_02018c3c *) &mUnk_4bc)->InitAnimationObject(&mUnk_3f4.mUnk_04, c, 0, 0) != 0;
 }
 
 BOOL UnkStruct_02146734::SetCurrentFunc(Unk02146734Fn *newFuncEntry) {

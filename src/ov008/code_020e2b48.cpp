@@ -37,10 +37,10 @@ void UploadLastQueued(void) {
     record = &gQueuedUploads[index];
     switch (record->mKind) {
         case 0:
-            UploadTex(record->mData, record->mVramOffset, record->mSize);
+            UploadTexture(record->mData, record->mVramOffset, record->mSize);
             break;
         case 1:
-            UploadTexPalette(record->mData, record->mVramOffset, record->mSize);
+            UploadTexturePalette(record->mData, record->mVramOffset, record->mSize);
             break;
     }
 }
@@ -49,8 +49,8 @@ BOOL IsAnyUploadQueued(void) {
     return gQueuedUploadCount > 0;
 }
 
-BOOL QueueModelTexAndPalette(NNSG3dResMdl *model, const char *materialName, u8 *textureData, u32 textureSize,
-                             u8 *palette, s32 paletteSize, u32 extraTextureOffset, u32 extraPaletteOffset) {
+BOOL QueueModelTextureAndPalette(NNSG3dResMdl *model, const char *materialName, u8 *textureData, u32 textureSize,
+                                 u8 *palette, s32 paletteSize, u32 extraTextureOffset, u32 extraPaletteOffset) {
     Unk020207f4A *materialBlock = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
     NNSG3dResDictEntryHeader *v2;
     Unk020207f4B *materialEntry;

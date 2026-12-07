@@ -187,7 +187,7 @@ void func_ov009_020d8bb8(SLogo *a);
 void func_ov009_020d8f1c(UnkStruct_020d8c50 *a);
 void func_ov009_020d92d0(TtlBird *a);
 BOOL LoadSLogoNsbmd(void);
-BOOL LoadMatTexParamsCallback(void);
+BOOL LoadMatTextureParamsCallback(void);
 BOOL func_ov009_020d8cb0(void);
 BOOL LoadTtlBirdFiles(void);
 void SetLightAndMaterialFromTable(u32 a);

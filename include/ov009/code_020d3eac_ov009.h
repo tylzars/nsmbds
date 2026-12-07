@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-BOOL LoadMatTexParams(void);
+BOOL LoadMatTextureParams(void);

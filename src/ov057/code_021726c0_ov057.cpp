@@ -8,12 +8,12 @@ void LoadWPileNsbtx(void) {
     func_02009c64(0x5fe, 0);
 }
 
-BOOL UnkStruct_ov057_021726c0::TryLocateWPileTex() {
-    return mUnk_00.LocateTex(FindSlotFileData(0x5fe)) != 0;
+BOOL UnkStruct_ov057_021726c0::TryLocateWPileTexture() {
+    return mUnk_00.LocateTexture(FindSlotFileData(0x5fe)) != 0;
 }
 
 void UnkStruct_ov057_021726c0::func_ov057_0217278c() {
-    WriteTexParams(&mUnk_00, &mUnk_08, 0, 0, 0);
+    WriteTextureParams(&mUnk_00, &mUnk_08, 0, 0, 0);
 }
 
 void UnkStruct_ov057_021726c0::func_ov057_021726c0(UnkStruct_02039208 *a, s32 b) {

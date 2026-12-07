@@ -140,7 +140,7 @@ s32 UnkStruct_021446e4::TryCreateModelsOrLocateTex() {
             return FALSE;
         }
         void *v6 = FindSlotFileData(data_ov033_02144554[i]);
-        if (((UnkStruct_02018c3c *) &mUnk_12cc[i])->InitAnmObj(&q->mUnk_04, v6, 0, mUnk_f84[i].mUnk_5c) == 0) {
+        if (((UnkStruct_02018c3c *) &mUnk_12cc[i])->InitAnimationObject(&q->mUnk_04, v6, 0, mUnk_f84[i].mUnk_5c) == 0) {
             return FALSE;
         }
         mUnk_f84[i].func_02019440(0, 0, 0x800, 0);

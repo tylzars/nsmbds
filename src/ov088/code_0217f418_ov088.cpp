@@ -21,8 +21,8 @@ void LoadBLiftNsbtx(void) {
     func_02009c64(0x4ac, 0);
 }
 
-BOOL UnkStruct_02018b68::TryLocateBLiftTex() {
-    return LocateTex(FindSlotFileData(0x4ac)) != 0;
+BOOL UnkStruct_02018b68::TryLocateBLiftTexture() {
+    return LocateTexture(FindSlotFileData(0x4ac)) != 0;
 }
 
 void UnkStruct_0217f418::func_ov088_0217f590() {
@@ -32,7 +32,7 @@ void UnkStruct_0217f418::func_ov088_0217f590() {
         *v1 = 0;
         v1++;
     } while (v1 < v2);
-    mUnk_00.WriteTexParamsForRange(mUnk_08, 0, 0, 9);
+    mUnk_00.WriteTextureParamsForRange(mUnk_08, 0, 0, 9);
 }
 
 void UnkStruct_0217f418::func_ov088_0217f418(UnkStruct_02039208 *a, u16 b) {

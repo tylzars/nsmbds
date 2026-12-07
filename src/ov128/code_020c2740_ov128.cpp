@@ -396,7 +396,7 @@ void UnkStruct_020c2740::DrawVertexGrid() {
     reg_G3_MTX_SCALE = 0x100000;
     reg_G3_MTX_MODE = 3;
     reg_G3_MTX_IDENTITY = 0;
-    reg_G3_TEXIMAGE_PARAM = 0x8da70000 | ((u32) gRibbonTexOffset >> 3);
+    reg_G3_TEXIMAGE_PARAM = 0x8da70000 | ((u32) gRibbonTextureOffset >> 3);
     reg_G3_TEXPLTT_BASE = (u32) gRibbonTexPlttOffset >> 4;
     reg_G3_POLYGON_ATTR = (mAlpha << 16) | (((mPolygonId + 1) << 24) | 130);
     reg_G3_DIF_AMB = gRibbonDiffuseColors[mColorIndex] | (gRibbonAmbientColors[mColorIndex] << 16);
@@ -408,12 +408,12 @@ void UnkStruct_020c2740::DrawVertexGrid() {
         u32 *k = &mGridPackedNormals[(c + 1) * 4];
         reg_G3_BEGIN_VTXS = 2;
         for (s32 l = 0; l < 4; l++) {
-            reg_G3_TEXCOORD = gRibbonTexCoords[c * 4 + l];
+            reg_G3_TEXCOORD = gRibbonTextureCoords[c * 4 + l];
             reg_G3_NORMAL = -*h & 0x3fffffff;
             h++;
             func_ov128_020c2a14_inline(f->x >> 8, f->y >> 8, f->z >> 8);
             f++;
-            reg_G3_TEXCOORD = gRibbonTexCoords[(c + 1) * 4 + l];
+            reg_G3_TEXCOORD = gRibbonTextureCoords[(c + 1) * 4 + l];
             reg_G3_NORMAL = -*k & 0x3fffffff;
             k++;
             func_ov128_020c2a14_inline(g->x >> 8, g->y >> 8, g->z >> 8);
@@ -428,12 +428,12 @@ void UnkStruct_020c2740::DrawVertexGrid() {
         u32 *k = &mGridPackedNormals[(c + 1) * 4];
         reg_G3_BEGIN_VTXS = 2;
         for (s32 l = 0; l < 4; l++) {
-            reg_G3_TEXCOORD = gRibbonTexCoords[(c + 1) * 4 + l];
+            reg_G3_TEXCOORD = gRibbonTextureCoords[(c + 1) * 4 + l];
             reg_G3_NORMAL = *k;
             k++;
             func_ov128_020c2a14_inline(g->x >> 8, g->y >> 8, g->z >> 8);
             g++;
-            reg_G3_TEXCOORD = gRibbonTexCoords[c * 4 + l];
+            reg_G3_TEXCOORD = gRibbonTextureCoords[c * 4 + l];
             reg_G3_NORMAL = *h;
             h++;
             func_ov128_020c2a14_inline(f->x >> 8, f->y >> 8, f->z >> 8);
@@ -504,9 +504,9 @@ const u16 gRibbonDiffuseColors[4] = {0x7fff, 0x13ff, 0x11f, 0};
 const u16 gRibbonAmbientColors[4] = {0x3def, 0x18c, 0x318c, 0};
 const s16 data_ov128_020fb344[2] = {232, 0};
 const s16 data_ov128_020fb348[2] = {24, 0};
-const s32 gRibbonTexCoords[16] = {0,         341,       682,       1023,      0x1550000, 0x1550155,
-                                  0x15502aa, 0x15503ff, 0x2aa0000, 0x2aa0155, 0x2aa02aa, 0x2aa03ff,
-                                  0x3ff0000, 0x3ff0155, 0x3ff02aa, 0x3ff03ff};
+const s32 gRibbonTextureCoords[16] = {0,         341,       682,       1023,      0x1550000, 0x1550155,
+                                      0x15502aa, 0x15503ff, 0x2aa0000, 0x2aa0155, 0x2aa02aa, 0x2aa03ff,
+                                      0x3ff0000, 0x3ff0155, 0x3ff02aa, 0x3ff03ff};
 const s16 data_ov128_020fb340[2] = {176, 0};
 const s32 gRibbonGridWeights[16] = {0,      0x6000, 0x6000, 0,      0x6000, 0x9000, 0x9000, 0x6000,
                                     0x6000, 0x9000, 0x9000, 0x6000, 0,      0x6000, 0x6000, 0};

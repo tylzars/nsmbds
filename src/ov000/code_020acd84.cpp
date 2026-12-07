@@ -5285,7 +5285,7 @@ void TileMapView::WriteTileValueFromTable(u16 b, u16 c, u16 d, s32 e) {
 }
 
 void TileMapView::LoadQuadGridResources() {
-    LoadTexParamTable(this);
+    LoadTextureParamTable(this);
     func_ov010_020f4658(&mQuadGrid);
     LoadIDokanNsbtx();
     InitQuadGrid(&mQuadGrid);
@@ -5303,10 +5303,10 @@ void TileMapView::RefreshQuadGridCells(s32 b) {
     u32 v5;
     u8 v;
     u32 n;
-    TexParams **v4;
+    TextureParams **v4;
     u8 *v2;
     u8 v3;
-    TexParams *(*p0)[28];
+    TextureParams *(*p0)[28];
 
     data_ov000_020caca8[b] = 0;
     v3 = data_0208b168[0]->mUnk_02 & 0x20;

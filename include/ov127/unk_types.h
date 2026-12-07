@@ -222,19 +222,19 @@ extern u16 gIndicatorAngle;
 
 extern s32 gStartTableIndex;
 
-extern Unk0205a70c *gAlternateJumpAnm;
+extern Unk0205a70c *gAlternateJumpAnimation;
 
-extern Unk0205a70c *gWjmpAnm;
+extern Unk0205a70c *gWjmpAnimation;
 
 extern s32 gCharacterTotal;
 
-extern Unk0205a70c *gJumpAnm;
+extern Unk0205a70c *gJumpAnimation;
 
-extern Unk0205a70c *gStruggleAnm;
+extern Unk0205a70c *gStruggleAnimation;
 
-extern Unk0205a70c *gSdownAnm;
+extern Unk0205a70c *gSdownAnimation;
 
-extern Unk0205a70c *gRollJumpAnm;
+extern Unk0205a70c *gRollJumpAnimation;
 
 extern u8 gMicLevel;
 
@@ -409,13 +409,13 @@ public:
 };
 
 extern UnkStruct_02124a5cB gFloaterModelFile;
-extern UnkStruct_021249ecB gFloaterAnmFile;
+extern UnkStruct_021249ecB gFloaterAnimationFile;
 extern UnkStruct_02124a5cB gModelFile;
-extern UnkStruct_021249ecB gJumpAnmFile;
-extern UnkStruct_021249ecB gAlternateJumpAnmFile;
-extern UnkStruct_021249ecB gRollJumpAnmFile;
-extern UnkStruct_021249ecB gWjmpAnmFile;
-extern UnkStruct_021249ecB gSdownAnmFile;
-extern UnkStruct_021249ecB gStruggleAnmFile;
+extern UnkStruct_021249ecB gJumpAnimationFile;
+extern UnkStruct_021249ecB gAlternateJumpAnimationFile;
+extern UnkStruct_021249ecB gRollJumpAnimationFile;
+extern UnkStruct_021249ecB gWjmpAnimationFile;
+extern UnkStruct_021249ecB gSdownAnimationFile;
+extern UnkStruct_021249ecB gStruggleAnimationFile;
 
 extern MtxFx44 data_027e00d0;

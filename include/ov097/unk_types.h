@@ -107,12 +107,12 @@ class UnkStruct_021863d8 {
 public:
     void func_ov097_021863d8(UnkStruct_02039208 *a, s16 *b, s32 c, s32 d, s32 e);
     void func_ov097_02186b70();
-    BOOL TryLocateAllTex();
+    BOOL TryLocateAllTexture();
     static void func_ov097_02186c0c();
     static BOOL func_ov097_021875a8();
 
     /* 00 */ UnkStruct_02018b68 mUnk_00[3];
-    /* 18 */ TexParams mUnk_18[3];
+    /* 18 */ TextureParams mUnk_18[3];
 };
 
 class UnkStruct_02188984 : public ReactiveObject {
@@ -155,10 +155,10 @@ public:
     void func_ov097_0218775c(s32 a);
     void func_ov097_02187774();
     void func_ov097_021877b4(s32 a);
-    BOOL TryLocateWBouTex();
+    BOOL TryLocateWBouTexture();
 
     /* 00 */ UnkStruct_02018b68 mUnk_00;
-    /* 08 */ TexParams mUnk_08[2];
+    /* 08 */ TextureParams mUnk_08[2];
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s16 mUnk_20;

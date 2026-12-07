@@ -46,7 +46,7 @@ BOOL func_ov088_021803c8(void) {
 }
 
 s32 UnkStruct_021822f4::TryCreateModelsOrLocateTex() {
-    return mUnk_3f4.mUnk_00.TryLocateBLiftTex();
+    return mUnk_3f4.mUnk_00.TryLocateBLiftTexture();
 }
 
 BOOL UnkStruct_021822f4::SetCurrentFunc(Unk021822f4FnA newFunc, s32 b) {

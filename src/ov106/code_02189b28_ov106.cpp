@@ -44,7 +44,7 @@ s32 SPulley::TryCreateModelsOrLocateTex() {
     if (mSPulleyNsbmd.InitModelRenderObject(FindSlotFileData(0x5ca), 0, 0) == 0) {
         return FALSE;
     }
-    return mUnk_484.TryLocateNLiftLineTex();
+    return mUnk_484.TryLocateNLiftLineTexture();
 }
 
 void SPulley::DrawModelAtTwoPositions() {
@@ -399,7 +399,7 @@ s32 SPulley::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    WriteTexParams(&mUnk_484.mUnk_00, &mUnk_484.mUnk_08, 0, 0, 0);
+    WriteTextureParams(&mUnk_484.mUnk_00, &mUnk_484.mUnk_08, 0, 0, 0);
     u32 v1 = mUnk_08;
     s32 v2 = (v1 & 0xf00) >> 8;
     mUnk_4c0 = (v1 & 0xf) << 16;

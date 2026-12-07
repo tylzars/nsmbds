@@ -231,11 +231,11 @@ BOOL func_ov090_02184364(void) {
 
 s32 UnkStruct_021854d4::TryCreateModelsOrLocateTex() {
     void *v1 = FindSlotFileData(0x53c);
-    BOOL v2 = mUnk_428.mUnk_00.LocateTex((NNSG3dResFileHeader *) v1) != 0;
+    BOOL v2 = mUnk_428.mUnk_00.LocateTexture((NNSG3dResFileHeader *) v1) != 0;
     if (v2 == 0) {
         return FALSE;
     }
-    return mUnk_480.mUnk_194.TryLocateTexByTableIndex(2);
+    return mUnk_480.mUnk_194.TryLocateTextureByTableIndex(2);
 }
 
 BOOL UnkStruct_021854d4::SetCurrentFunc(Unk021854d4Fn newFunc, s32 b) {

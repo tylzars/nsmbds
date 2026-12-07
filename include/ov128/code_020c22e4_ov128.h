@@ -57,8 +57,8 @@ extern UnkStruct_020c2008 *gRibbonTargets[5];
 extern const s32 gRibbonGridWeights[16];
 extern const u16 gRibbonDiffuseColors[4];
 extern const u16 gRibbonAmbientColors[4];
-extern const s32 gRibbonTexCoords[16];
-extern u8 gRibbonTexImage[];
+extern const s32 gRibbonTextureCoords[16];
+extern u8 gRibbonTextureImage[];
 extern u16 gRibbonTexPlttColors[];
 
 void DrawFallMarkers(void);

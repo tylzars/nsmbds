@@ -79,7 +79,7 @@ s32 UnkStruct_02181f44::TryInitOnCreate() {
 
 s32 UnkStruct_02181f44::TryCreateModelsOrLocateTex() {
     for (s32 i = 0; i < 2; i++) {
-        if (mUnk_4d4[i].TryLocateTexById(0x4ee) == 0) {
+        if (mUnk_4d4[i].TryLocateTextureById(0x4ee) == 0) {
             return FALSE;
         }
     }

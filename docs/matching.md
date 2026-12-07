@@ -228,7 +228,7 @@
   (UnkStruct_ov010_02125228::func_ov010_020d9890).
 - A second `*p++ = &table[i];` whose pointer step takes the lower register (`add ip, lr, #4` while the table addresses
   take r4 and r5) -> the value in two steps, `T *v = table; v += i; *p++ = v;`
-  (PartQuadBar::SetupPartTexParams).
+  (PartQuadBar::SetupPartTextureParams).
 - The offset of an array element (`mul r, i, #size`) made once and shared by two element accesses, in a late register ->
   a `u32` byte offset local declared before the later locals and added to the base as an integer, `v = i * 12; e = (T *)
   ((u32) h + v);`; a plain index shares it in an early register (ProcessBlockRequestMessage).

@@ -46,52 +46,52 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 u8 gIsIndicatorShown;
 u16 gIndicatorAngle;
 s32 gStartTableIndex;
-Unk0205a70c *gAlternateJumpAnm;
-Unk0205a70c *gWjmpAnm;
+Unk0205a70c *gAlternateJumpAnimation;
+Unk0205a70c *gWjmpAnimation;
 u32 gStartCount;
 s32 gCharacterFallsRemaining;
 s32 gCharacterTotal;
-Unk0205a70c *gJumpAnm;
+Unk0205a70c *gJumpAnimation;
 Character *gCharacterArray;
-Unk0205a70c *gStruggleAnm;
-Unk0205a70c *gSdownAnm;
+Unk0205a70c *gStruggleAnimation;
+Unk0205a70c *gSdownAnimation;
 s32 data_ov127_020b8784;
-Unk0205a70c *gRollJumpAnm;
+Unk0205a70c *gRollJumpAnimation;
 
-UnkStruct_021249ecB gJumpAnmFile(0xd305);
-UnkStruct_021249ecB gAlternateJumpAnmFile(0xd300);
-UnkStruct_021249ecB gRollJumpAnmFile(0xd308);
-UnkStruct_021249ecB gWjmpAnmFile(0xd30f);
-UnkStruct_021249ecB gSdownAnmFile(0xd30a);
-UnkStruct_021249ecB gStruggleAnmFile(0xd30b);
+UnkStruct_021249ecB gJumpAnimationFile(0xd305);
+UnkStruct_021249ecB gAlternateJumpAnimationFile(0xd300);
+UnkStruct_021249ecB gRollJumpAnimationFile(0xd308);
+UnkStruct_021249ecB gWjmpAnimationFile(0xd30f);
+UnkStruct_021249ecB gSdownAnimationFile(0xd30a);
+UnkStruct_021249ecB gStruggleAnimationFile(0xd30b);
 UnkStruct_02124a5cB gModelFile(0xd307);
 
 Character::Character() {}
 
 Character::~Character() {
     func_0204430c(&gModelFile);
-    func_0204430c(&gJumpAnmFile);
-    func_0204430c(&gAlternateJumpAnmFile);
-    func_0204430c(&gRollJumpAnmFile);
-    func_0204430c(&gWjmpAnmFile);
-    func_0204430c(&gSdownAnmFile);
-    func_0204430c(&gStruggleAnmFile);
-    gJumpAnm = 0;
-    gAlternateJumpAnm = 0;
-    gWjmpAnm = 0;
-    gSdownAnm = 0;
-    gStruggleAnm = 0;
+    func_0204430c(&gJumpAnimationFile);
+    func_0204430c(&gAlternateJumpAnimationFile);
+    func_0204430c(&gRollJumpAnimationFile);
+    func_0204430c(&gWjmpAnimationFile);
+    func_0204430c(&gSdownAnimationFile);
+    func_0204430c(&gStruggleAnimationFile);
+    gJumpAnimation = 0;
+    gAlternateJumpAnimation = 0;
+    gWjmpAnimation = 0;
+    gSdownAnimation = 0;
+    gStruggleAnimation = 0;
 }
 
 BOOL Character::TryInitModelAndAnimation() {
     NNSG3dResFileHeader *modelHeader = func_ov130_02124a00(&gModelFile);
-    gJumpAnm = func_ov130_021249cc(&gJumpAnmFile);
-    gAlternateJumpAnm = func_ov130_021249cc(&gAlternateJumpAnmFile);
-    gRollJumpAnm = func_ov130_021249cc(&gRollJumpAnmFile);
-    gWjmpAnm = func_ov130_021249cc(&gWjmpAnmFile);
-    gSdownAnm = func_ov130_021249cc(&gSdownAnmFile);
-    gStruggleAnm = func_ov130_021249cc(&gStruggleAnmFile);
-    if (!mModelAndAnimation.TryInitModelAndAnm(modelHeader, gJumpAnm, 0, 0, 0)) {
+    gJumpAnimation = func_ov130_021249cc(&gJumpAnimationFile);
+    gAlternateJumpAnimation = func_ov130_021249cc(&gAlternateJumpAnimationFile);
+    gRollJumpAnimation = func_ov130_021249cc(&gRollJumpAnimationFile);
+    gWjmpAnimation = func_ov130_021249cc(&gWjmpAnimationFile);
+    gSdownAnimation = func_ov130_021249cc(&gSdownAnimationFile);
+    gStruggleAnimation = func_ov130_021249cc(&gStruggleAnimationFile);
+    if (!mModelAndAnimation.TryInitModelAndAnm(modelHeader, gJumpAnimation, 0, 0, 0)) {
         return 0;
     }
     mAnimationIndex = 0;
@@ -102,7 +102,7 @@ BOOL Character::TryInitModelAndAnimation() {
         NNS_G3dMdlSetMdlDiffAll(mModelAndAnimation.mUnk_58, 0x7fff);
         NNS_G3dMdlSetMdlAmbAll(mModelAndAnimation.mUnk_58, 0x210);
     }
-    mModelAndAnimation.StartAnm(gJumpAnm, 0, 0x40000000, 0x800, 0);
+    mModelAndAnimation.StartAnm(gJumpAnimation, 0, 0x40000000, 0x800, 0);
     StartHidden();
     return 1;
 }
@@ -129,13 +129,13 @@ s32 gRequestLaunchVelocityY = 0x5000;
 s32 gMaxFallVelocityY = -0x2400;
 s32 gFallGravity = 0xe0;
 s32 gLaunchVelocityXPerPixel = 0x200;
-Unk0205a70c **gAnmTable[3] = {&gJumpAnm, &gAlternateJumpAnm, &gWjmpAnm};
+Unk0205a70c **gAnimationTable[3] = {&gJumpAnimation, &gAlternateJumpAnimation, &gWjmpAnimation};
 
 void Character::StartHiddenTimer() {
     mTimer = 60;
     mPos.y = 0x100000;
     mVelocity.y = 0;
-    mModelAndAnimation.StartAnm(gWjmpAnm, 0, 0x40000000, 0x800, 0);
+    mModelAndAnimation.StartAnm(gWjmpAnimation, 0, 0x40000000, 0x800, 0);
     mHandlerFunc = gAdvanceHiddenTimerThenAppearFunc;
 }
 
@@ -154,7 +154,7 @@ void Character::AdvanceHiddenTimerThenAppear() {
     velocityPerPixel = gLaunchVelocityXPerPixel;
     randomOffset = (AdvanceRandomAndSetCallerShifted() - 0x800);
     mVelocity.x = (s32) ((s64) (velocityPerPixel = (s32) velocityPerPixel) * (randomOffset << 1) + 0x800 >> 12);
-    mModelAndAnimation.StartAnm(gWjmpAnm, 0, 0x40000000, 0x800, 0);
+    mModelAndAnimation.StartAnm(gWjmpAnimation, 0, 0x40000000, 0x800, 0);
     StartFallingMove();
 }
 
@@ -196,7 +196,7 @@ void Character::AdvanceRisingMove() {
         AdvanceFallingMove();
         return;
     }
-    if (mModelAndAnimation.mUnk_a0 == func_0205a70c(gRollJumpAnmFile.mUnk_04, 0)) {
+    if (mModelAndAnimation.mUnk_a0 == func_0205a70c(gRollJumpAnimationFile.mUnk_04, 0)) {
         if (mModelAndAnimation.mUnk_90.func_0201fd1c(12) || mModelAndAnimation.mUnk_90.func_0201fd1c(24)) {
             func_ov130_02123270(324, mPos.x + 0x80000);
         }
@@ -205,7 +205,7 @@ void Character::AdvanceRisingMove() {
         mVelocity.x = -MUL_FIXED12_ROUNDED(mVelocity.x, 0xd00);
         if (mVelocity.y > 0) {
             mAnimationIndex = 2;
-            mModelAndAnimation.StartAnm(*gAnmTable[mAnimationIndex], 0, 0x40000000, 0x800, 0);
+            mModelAndAnimation.StartAnm(*gAnimationTable[mAnimationIndex], 0, 0x40000000, 0x800, 0);
             mModelAndAnimation.mUnk_90.mUnk_04 = 0;
             func_ov128_020bb608(0, mAnimationIndex, mPos.x);
         }
@@ -213,7 +213,7 @@ void Character::AdvanceRisingMove() {
         mVelocity.x = -MUL_FIXED12_ROUNDED(mVelocity.x, 0xd00);
         if (mVelocity.y > 0) {
             mAnimationIndex = 2;
-            mModelAndAnimation.StartAnm(*gAnmTable[mAnimationIndex], 0, 0x40000000, 0x800, 0);
+            mModelAndAnimation.StartAnm(*gAnimationTable[mAnimationIndex], 0, 0x40000000, 0x800, 0);
             mModelAndAnimation.mUnk_90.mUnk_04 = 0;
             func_ov128_020bb608(0, mAnimationIndex, mPos.x);
         }
@@ -235,7 +235,7 @@ void Character::AdvanceRisingMove() {
 }
 
 void Character::StartRisingMoveWithSound() {
-    mModelAndAnimation.StartAnm(gRollJumpAnm, 0, 0x40000000, 0x800, 0);
+    mModelAndAnimation.StartAnm(gRollJumpAnimation, 0, 0x40000000, 0x800, 0);
     mModelAndAnimation.mUnk_90.mUnk_04 = 0;
     if (mHandlerFunc == gLaunchAfterTimerFuncForSound) {
         func_ov130_02123270(243, mScreenPosX << 12);
@@ -254,7 +254,7 @@ void Character::StartLowerOffscreen() {
         mVelocity.x = 0;
         mVelocity.y = 0x2000;
         func_ov130_021232a8(0x155);
-        mModelAndAnimation.StartAnm(gStruggleAnm, 0, 0, 0x800, 0);
+        mModelAndAnimation.StartAnm(gStruggleAnimation, 0, 0, 0x800, 0);
         mModelAndAnimation.mUnk_90.mUnk_04 = 0;
         mHandlerFunc = gAdvanceLowerOffscreenFunc;
     }
@@ -324,7 +324,7 @@ void Character::AdvanceFallingMove() {
             } else {
                 mAnimationIndex = 1;
             }
-            mModelAndAnimation.StartAnm(*gAnmTable[mAnimationIndex], 0, 0x40000000, 0x800, 0);
+            mModelAndAnimation.StartAnm(*gAnimationTable[mAnimationIndex], 0, 0x40000000, 0x800, 0);
             mModelAndAnimation.mUnk_90.mUnk_04 = 0;
             {
                 UnkStruct_02039208 b(mPos.x, mPos.y, mPos.z);
@@ -351,7 +351,7 @@ void Character::AdvanceFallingMove() {
         mVelocity.x = -((s32) ((s64) mVelocity.x * 0xd00 + 0x800 >> 12));
         if (mVelocity.y > 0) {
             mAnimationIndex = 2;
-            mModelAndAnimation.StartAnm(*gAnmTable[mAnimationIndex], 0, 0x40000000, 0x800, 0);
+            mModelAndAnimation.StartAnm(*gAnimationTable[mAnimationIndex], 0, 0x40000000, 0x800, 0);
             mModelAndAnimation.mUnk_90.mUnk_04 = 0;
             func_ov128_020bb608(0, mAnimationIndex, mPos.x);
         }
@@ -359,7 +359,7 @@ void Character::AdvanceFallingMove() {
         mVelocity.x = -((s32) ((s64) mVelocity.x * 0xd00 + 0x800 >> 12));
         if (mVelocity.y > 0) {
             mAnimationIndex = 2;
-            mModelAndAnimation.StartAnm(*gAnmTable[mAnimationIndex], 0, 0x40000000, 0x800, 0);
+            mModelAndAnimation.StartAnm(*gAnimationTable[mAnimationIndex], 0, 0x40000000, 0x800, 0);
             mModelAndAnimation.mUnk_90.mUnk_04 = 0;
             func_ov128_020bb608(0, mAnimationIndex, mPos.x);
         }
@@ -381,7 +381,7 @@ void Character::StartHurtWithPush() {
         mVelocity.x = -mVelocity.x;
         mVelocity.y = -mVelocity.y;
     }
-    mModelAndAnimation.StartAnm(gSdownAnm, 0, 0x40000000, 0x800, 0);
+    mModelAndAnimation.StartAnm(gSdownAnimation, 0, 0x40000000, 0x800, 0);
     mModelAndAnimation.mUnk_90.mUnk_04 = 0;
     func_ov128_020bb608(0, 6, mPos.x);
     mTimer = 32;
@@ -437,7 +437,7 @@ void Character::StartFallOut() {
     } else {
         func_ov130_021232a8(0x155);
     }
-    mModelAndAnimation.StartAnm(gStruggleAnm, 0, 0, 0x800, 0);
+    mModelAndAnimation.StartAnm(gStruggleAnimation, 0, 0, 0x800, 0);
     mTimer = 40;
     mHandlerFunc = gAdvanceFallOutFunc;
 }

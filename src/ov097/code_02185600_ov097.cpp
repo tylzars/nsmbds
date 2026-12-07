@@ -80,7 +80,7 @@ s32 UnkStruct_02188844::TryInitOnCreate() {
 }
 
 s32 UnkStruct_02188844::TryCreateModelsOrLocateTex() {
-    return mUnk_a04.LocateTex(FindSlotFileData(0x551)) != 0;
+    return mUnk_a04.LocateTexture(FindSlotFileData(0x551)) != 0;
 }
 
 s32 UnkStruct_02188844::Release() {

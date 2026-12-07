@@ -40,7 +40,7 @@ BOOL LoadWPileNsbtxAndWanwanFiles(void) {
 }
 
 s32 UnkStruct_02175574::TryCreateModelsOrLocateTex() {
-    return mUnk_460.TryLocateWPileTex();
+    return mUnk_460.TryLocateWPileTexture();
 }
 
 BOOL UnkStruct_02175574::SetCurrentFunc(Unk02175574Fn newFunc, s32 b) {

@@ -33,7 +33,7 @@ s32 UnkStruct_0217eb74::TryCreateModelsOrLocateTex() {
     if (mUnk_3f4.InitModelRenderObject(v1, 0, 0) == 0) {
         return FALSE;
     }
-    return mUnk_484.TryLocateTexById(0x588);
+    return mUnk_484.TryLocateTextureById(0x588);
 }
 
 void UnkStruct_0217eb74::func_ov086_0217e214(s32 a) {

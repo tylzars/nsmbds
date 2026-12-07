@@ -24,7 +24,7 @@ UnkStruct_02019bc8::UnkStruct_02019bc8() {}
 
 UnkStruct_02019bc8::~UnkStruct_02019bc8() {}
 
-NNSG3dResMdl *FindModelAndTex(NNSG3dResFileHeader *a, u32 b, NNSG3dResTex **c) {
+NNSG3dResMdl *FindModelAndTexture(NNSG3dResFileHeader *a, u32 b, NNSG3dResTex **c) {
     NNSG3dResMdlSet *s;
     NNSG3dResDictEntryHeader *e;
     NNSG3dResMdl *m;
@@ -84,7 +84,7 @@ UnkStruct_02019948::UnkStruct_02019948() {
 UnkStruct_02019948::~UnkStruct_02019948() {}
 
 BOOL UnkStruct_02019948::InitModelRenderObject(NNSG3dResFileHeader *a, u32 b, s32 c) {
-    mUnk_58 = FindModelAndTex(a, b, &mUnk_5c);
+    mUnk_58 = FindModelAndTexture(a, b, &mUnk_5c);
     if (mUnk_58 == 0) {
         return 0;
     }
@@ -308,16 +308,16 @@ BOOL UnkStruct_02018fb8::TryInitModelAndAnmEntries(NNSG3dResFileHeader *a, void 
     }
     mUnk_b0 = d;
     mUnk_90.func_0201fe9c(r->mUnk_04, 0, 0x1000, 0);
-    AddAnmObjEntry(&mUnk_a0[mUnk_c0]);
+    AddAnimationObjectEntry(&mUnk_a0[mUnk_c0]);
     return 1;
 }
 
-void UnkStruct_02018fb8::AddAnmObjEntry(Unk02018fb8B *a) {
+void UnkStruct_02018fb8::AddAnimationObjectEntry(Unk02018fb8B *a) {
     NNS_G3dRenderObjAddAnmObj(&mUnk_04, a->mUnk_00);
     a->mUnk_04 = 1;
 }
 
-void UnkStruct_02018fb8::RemoveAnmObjEntry(Unk02018fb8B *a) {
+void UnkStruct_02018fb8::RemoveAnimationObjectEntry(Unk02018fb8B *a) {
     if (a->mUnk_04 == 0) {
         return;
     }
@@ -362,7 +362,7 @@ void UnkStruct_02018fb8::func_02019138() {
         return;
     }
     mUnk_b8 = 0x1000;
-    RemoveAnmObjEntry(&mUnk_a0[mUnk_c1]);
+    RemoveAnimationObjectEntry(&mUnk_a0[mUnk_c1]);
 }
 
 void UnkStruct_02018fb8::func_02018fb8(s32 a, s32 b, s32 c, s32 d, u16 e) {
@@ -381,14 +381,14 @@ void UnkStruct_02018fb8::func_02018fb8(s32 a, s32 b, s32 c, s32 d, u16 e) {
     mUnk_b0 = a;
     mUnk_c1 = mUnk_c0;
     mUnk_c0 = (mUnk_c0 + 1) & 1;
-    RemoveAnmObjEntry(&mUnk_a0[mUnk_c0]);
+    RemoveAnimationObjectEntry(&mUnk_a0[mUnk_c0]);
     r = (Unk02018e74A *) func_0205a70c(mUnk_9c, a);
     NNS_G3dAnmObjInit(mUnk_a0[mUnk_c0].mUnk_00, r, mUnk_58, 0);
     mUnk_90.func_0201fe9c(r->mUnk_04, c, d, e);
-    AddAnmObjEntry(&mUnk_a0[mUnk_c0]);
+    AddAnimationObjectEntry(&mUnk_a0[mUnk_c0]);
     if (b <= 0) {
         mUnk_b8 = 0x1000;
-        RemoveAnmObjEntry(&mUnk_a0[mUnk_c1]);
+        RemoveAnimationObjectEntry(&mUnk_a0[mUnk_c1]);
         return;
     }
     mUnk_bc = FX_Div(0x1000, (b + 1) << 12);
@@ -406,7 +406,7 @@ UnkStruct_02018f28::UnkStruct_02018f28() {
 
 UnkStruct_02018f28::~UnkStruct_02018f28() {}
 
-BOOL UnkStruct_02018c3c::InitAnmObj(NNSG3dRenderObj *a, void *b, s32 c, NNSG3dResTex *d) {
+BOOL UnkStruct_02018c3c::InitAnimationObject(NNSG3dRenderObj *a, void *b, s32 c, NNSG3dResTex *d) {
     Unk02018e74A *p;
 
     mUnk_10 = (Unk0205a70c *) b;
@@ -433,9 +433,9 @@ BOOL UnkStruct_02018c3c::InitAnmObj(NNSG3dRenderObj *a, void *b, s32 c, NNSG3dRe
 
 void UnkStruct_02018c3c::func_02018e28(s32 a, s32 b) {
     if (a != mUnk_18) {
-        RemoveAnmObj();
+        RemoveAnimationObject();
         if (func_02018dd8(a)) {
-            AddAnmObj();
+            AddAnimationObject();
         }
     }
     *mUnk_14 = b << 12;
@@ -454,11 +454,11 @@ BOOL UnkStruct_02018c3c::func_02018dd8(s32 a) {
     return 1;
 }
 
-void UnkStruct_02018c3c::AddAnmObj() {
+void UnkStruct_02018c3c::AddAnimationObject() {
     NNS_G3dRenderObjAddAnmObj(mUnk_04, (NNSG3dAnmObj *) mUnk_14);
 }
 
-void UnkStruct_02018c3c::RemoveAnmObj() {
+void UnkStruct_02018c3c::RemoveAnimationObject() {
     NNS_G3dRenderObjRemoveAnmObj(mUnk_04, (NNSG3dAnmObj *) mUnk_14);
 }
 
@@ -467,7 +467,7 @@ UnkStruct_02018c3c::UnkStruct_02018c3c() {}
 UnkStruct_02018c3c::~UnkStruct_02018c3c() {}
 
 BOOL UnkStruct_02018c3c::func_02018cf4(NNSG3dRenderObj *a, void *b, s32 c, NNSG3dResTex *d) {
-    if (!InitAnmObj(a, b, c, d)) {
+    if (!InitAnimationObject(a, b, c, d)) {
         return 0;
     }
     mUnk_20.func_0201fe9c(mUnk_1c, 0, 0x1000, 0);
@@ -480,9 +480,9 @@ void UnkStruct_02018c3c::func_02018c74(s32 a, u32 b, s32 c, u16 d) {
         mUnk_20.mUnk_08 = c;
         return;
     }
-    RemoveAnmObj();
+    RemoveAnimationObject();
     if (func_02018dd8(a)) {
-        AddAnmObj();
+        AddAnimationObject();
     }
     mUnk_20.func_0201fe9c(mUnk_1c, b, c, d);
 }
@@ -501,7 +501,7 @@ UnkStruct_02018b68::UnkStruct_02018b68() {}
 
 UnkStruct_02018b68::~UnkStruct_02018b68() {}
 
-BOOL UnkStruct_02018b68::LocateTex(NNSG3dResFileHeader *a) {
+BOOL UnkStruct_02018b68::LocateTexture(NNSG3dResFileHeader *a) {
     if (a == 0) {
         return 0;
     }

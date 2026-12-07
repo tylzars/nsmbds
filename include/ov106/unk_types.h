@@ -11,11 +11,11 @@ class WavePlatform;
 
 class UnkStruct_ov106_021899e0 {
 public:
-    BOOL TryLocateNLiftLineTex();
+    BOOL TryLocateNLiftLineTexture();
     void DrawQuadAtPosition(UnkStruct_02039208 *a, s32 b, s32 c);
 
     /* 00 */ UnkStruct_02018b68 mUnk_00;
-    /* 08 */ TexParams mUnk_08;
+    /* 08 */ TextureParams mUnk_08;
 };
 
 class SPulley;

@@ -26,8 +26,8 @@ struct Unk02122844 {
 extern const u32 data_ov010_02122688[];
 extern const s32 gPowerChangeScaleRows[7][7];
 extern const s32 gPowerChangeOffsetRows[7][7];
-extern Unk02128604 gStartAnmTable[];
-extern const Unk02122844 gSecondAnmTable[];
+extern Unk02128604 gStartAnimationTable[];
+extern const Unk02122844 gSecondAnimationTable[];
 extern const u32 data_ov010_0212274c[2][2];
 extern const u32 data_ov010_0212275c[2][2];
 extern const u32 data_ov010_0212276c[2][2];

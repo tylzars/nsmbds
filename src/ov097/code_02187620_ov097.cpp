@@ -21,8 +21,8 @@ void LoadWBouNsbtx(void) {
     func_02009c64(0x5f7, 0);
 }
 
-BOOL UnkStruct_02187620::TryLocateWBouTex() {
-    return mUnk_00.LocateTex(FindSlotFileData(0x5f7)) != 0;
+BOOL UnkStruct_02187620::TryLocateWBouTexture() {
+    return mUnk_00.LocateTexture(FindSlotFileData(0x5f7)) != 0;
 }
 
 void UnkStruct_02187620::func_ov097_021877b4(s32 a) {
@@ -34,8 +34,8 @@ void UnkStruct_02187620::func_ov097_021877b4(s32 a) {
 }
 
 void UnkStruct_02187620::func_ov097_02187774() {
-    WriteTexParams(&mUnk_00, &mUnk_08[0], 0x20000, 0, 0);
-    WriteTexParams(&mUnk_00, &mUnk_08[1], 0, 1, 1);
+    WriteTextureParams(&mUnk_00, &mUnk_08[0], 0x20000, 0, 0);
+    WriteTextureParams(&mUnk_00, &mUnk_08[1], 0, 1, 1);
 }
 
 void UnkStruct_02187620::func_ov097_0218775c(s32 a) {

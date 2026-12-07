@@ -44,7 +44,7 @@ static inline EndKpBoolFn h_20();
 static inline Unk020e1120BoolFn h_21();
 
 s32 UnkStruct_020ee2dc::TryCreateModelsOrLocateTex() {
-    if (((UnkStruct_020e1120 *) &mUnk_8c0)->TryInitModelsAndAnms() == 0) {
+    if (((UnkStruct_020e1120 *) &mUnk_8c0)->TryInitModelsAndAnimations() == 0) {
         return 0;
     }
     if (((UnkStruct_020e0590 *) &mUnk_7c4)->TryInitModelAndAnmEntries() == 0) {
@@ -86,7 +86,7 @@ s32 UnkStruct_020ee2dc::Release() {
     return 1;
 }
 
-BOOL UnkStruct_020e1120::TryInitModelsAndAnms() {
+BOOL UnkStruct_020e1120::TryInitModelsAndAnimations() {
     void *v1 = FindSlotFileData(0x434);
     void *v2 = FindSlotFileData(0x433);
     if (TryInitModelAndAnm((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) == 0) {
@@ -165,7 +165,7 @@ static inline Unk020e1120BoolFn h_13() {
 BOOL UnkStruct_020e1120::DrawQuadsOrModels() {
     if (mUnk_185 == 0) {
         if (mUnk_186 != 0) {
-            DrawQuadWithModelTex(0, mUnk_58, data_ov008_020e417c[mUnk_194], data_ov008_020e4184[mUnk_194]);
+            DrawQuadWithModelTexture(0, mUnk_58, data_ov008_020e417c[mUnk_194], data_ov008_020e4184[mUnk_194]);
         } else {
             static UnkStruct_02039208 v1(0x80000, -0x60000, 0);
             static UnkStruct_02039208 v2(0x80000, -0x60000, 0x4000);
@@ -180,7 +180,7 @@ BOOL UnkStruct_020e1120::DrawQuadsOrModels() {
     }
     if (mUnk_184 == 0) {
         u8 v4 = (mUnk_194 + 1) & 1;
-        DrawQuadWithModelTex(-0x1000, mUnk_58, data_ov008_020e417c[v4], data_ov008_020e4184[v4]);
+        DrawQuadWithModelTexture(-0x1000, mUnk_58, data_ov008_020e417c[v4], data_ov008_020e4184[v4]);
     }
     return 1;
 }
@@ -280,13 +280,13 @@ void UnkStruct_020e1120::AdvanceState() {
     }
 }
 
-BOOL UnkStruct_020e1120::InitModelTex() {
+BOOL UnkStruct_020e1120::InitModelTexture() {
     mUnk_186 = 1;
     mUnk_192 = 0;
     mUnk_190 = 0x3f48 - (data_ov008_020ee214 + 0x41) * data_ov008_020ee210;
     LoadFileBufferIfNull(0x4a0);
-    UploadModelTexAndPalette(mUnk_58, data_ov008_020e418c, func_ov008_020e17b4(), 0x10000,
-                             func_ov008_020e17b4() + 0x10000, 0x200);
+    UploadModelTextureAndPalette(mUnk_58, data_ov008_020e418c, func_ov008_020e17b4(), 0x10000,
+                                 func_ov008_020e17b4() + 0x10000, 0x200);
     func_ov008_020e17c4();
     mUnk_17e = func_ov008_020e20f4();
     return 1;
@@ -339,8 +339,8 @@ void UnkStruct_020e1120::func_ov008_020e112c() {
                 ((data_02088bdc.mUnk_44.mUnk_00[v2 >> 5] >> (v2 & 31)) & 1) == 0) {
                 func_ov008_020e16d4();
             }
-            if (QueueModelTexAndPalette(mUnk_58, data_ov008_020e418c, v5, 0x10000, v6, 0x200, data_ov008_020e417c[v4],
-                                        data_ov008_020e4184[v4]) != 0) {
+            if (QueueModelTextureAndPalette(mUnk_58, data_ov008_020e418c, v5, 0x10000, v6, 0x200,
+                                            data_ov008_020e417c[v4], data_ov008_020e4184[v4]) != 0) {
                 mUnk_183 = 1;
             }
         }
@@ -624,7 +624,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 UnkStruct_02039208 data_ov008_020f14f0;
 u8 data_ov008_020f146c __attribute__((aligned(4)));
 static inline Unk020e1120BoolFn h_21() {
-    return &UnkStruct_020e1120::InitModelTex;
+    return &UnkStruct_020e1120::InitModelTexture;
 }
 static inline Unk020e0590BoolFn h_00() {
     return &UnkStruct_020e0590::func_ov008_020e0760;

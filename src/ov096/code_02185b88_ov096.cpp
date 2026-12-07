@@ -36,7 +36,7 @@ s32 Kuruma4::TryCreateModelsOrLocateTex() {
     if (mKuruma4Nsbmd.InitModelRenderObject(FindSlotFileData(0x587), 0, 0) == 0) {
         return FALSE;
     }
-    return mKurumaLiftNsbtx.TryLocateTexById(0x588);
+    return mKurumaLiftNsbtx.TryLocateTextureById(0x588);
 }
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}

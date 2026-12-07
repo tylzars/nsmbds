@@ -21,7 +21,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 Unk02127478 data_ov010_02127478 = {CreateCarryingSegmentChain, 0xf900ca, func_ov010_020f833c};
 
-UnkStruct_020391e8 gZeroTexOffset(0, 0);
+UnkStruct_020391e8 gZeroTextureOffset(0, 0);
 
 static inline Unk02127324Fn func_ov010_02127468_inline() {
     return &SegmentChain::AdvanceCarryToTargetAngle;
@@ -59,12 +59,12 @@ static inline Unk02127324Fn func_ov010_02127448_inline() {
     return &SegmentChain::AdvanceAngleToUpright;
 }
 
-void NinePartQuad::SetupTexParams() {
+void NinePartQuad::SetupTextureParams() {
     UnkStruct_02018b68 *holder;
-    TexParams *nextParams = mTexParts[0].WriteTexParamsForRange(&mTexParams[0], 0x30000, 0, 9);
-    holder = &mTexParts[1];
-    for (; holder < (UnkStruct_02018b68 *) (&mTexParams[0]); holder++, nextParams++) {
-        WriteTexParams(holder, nextParams, 0x30000, 0, 0);
+    TextureParams *nextParams = mTextureParts[0].WriteTextureParamsForRange(&mTextureParams[0], 0x30000, 0, 9);
+    holder = &mTextureParts[1];
+    for (; holder < (UnkStruct_02018b68 *) (&mTextureParams[0]); holder++, nextParams++) {
+        WriteTextureParams(holder, nextParams, 0x30000, 0, 0);
     }
 }
 
@@ -101,20 +101,20 @@ static inline void func_ov010_020f9434_inline2(s16 x, s16 y) {
     reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
 }
 
-void NinePartQuad::DrawTexturedQuad(TexParams *texParams, s32 startV, s32 endV, s32 uExtent, s16 upperY,
+void NinePartQuad::DrawTexturedQuad(TextureParams *textureParams, s32 startV, s32 endV, s32 uExtent, s16 upperY,
                                     s16 lowerVertical, s16 leftX, s16 rightX) {
-    SetTexImageParamAndPlttBase(texParams);
-    s16 startTexV = startV >> 8;
-    s16 endTexV = endV >> 8;
-    s16 uTex = uExtent >> 8;
+    SetTexImageParamAndPlttBase(textureParams);
+    s16 startTextureV = startV >> 8;
+    s16 endTextureV = endV >> 8;
+    s16 uTexture = uExtent >> 8;
     reg_G3_BEGIN_VTXS = 1;
-    func_ov010_020f9434_inline1(0, startTexV);
+    func_ov010_020f9434_inline1(0, startTextureV);
     func_ov010_020f9434_inline2(leftX, upperY);
-    func_ov010_020f9434_inline1(0, endTexV);
+    func_ov010_020f9434_inline1(0, endTextureV);
     func_ov010_020f9434_inline2(leftX, lowerVertical);
-    func_ov010_020f9434_inline1(uTex, endTexV);
+    func_ov010_020f9434_inline1(uTexture, endTextureV);
     func_ov010_020f9434_inline2(rightX, lowerVertical);
-    func_ov010_020f9434_inline1(uTex, startTexV);
+    func_ov010_020f9434_inline1(uTexture, startTextureV);
     func_ov010_020f9434_inline2(rightX, upperY);
     reg_G3_END_VTXS = 0;
 }
@@ -133,26 +133,26 @@ static inline void func_ov010_020f92ac_inline2(s16 a, s16 b, s16 x, s16 y) {
 void NinePartQuad::DrawCorners() {
     s16 outerTop = mOuterTopY >> 6;
     s16 centerTop = mCenterTopY >> 6;
-    SetTexImageParamAndPlttBase(&mTexParams[0]);
+    SetTexImageParamAndPlttBase(&mTextureParams[0]);
     reg_G3_BEGIN_VTXS = 1;
     func_ov010_020f92ac_inline1(0, 0x80, mOuterLeftX, outerTop, 0);
     func_ov010_020f92ac_inline2(0, 0x100, mOuterLeftX, centerTop);
     func_ov010_020f92ac_inline2(0x100, 0x100, mCenterLeftX, centerTop);
     func_ov010_020f92ac_inline2(0x100, 0x80, mCenterLeftX, outerTop);
     reg_G3_END_VTXS = 0;
-    DrawTexturedQuad(outerTop ? &mTexParams[2] : &mTexParams[2], 0x8000, 0x10000, 0x10000, outerTop, centerTop,
+    DrawTexturedQuad(outerTop ? &mTextureParams[2] : &mTextureParams[2], 0x8000, 0x10000, 0x10000, outerTop, centerTop,
                      mCenterRightX, mOuterRightX);
     s16 centerBottom = mCenterBottomY >> 6;
     s16 outerBottom = mOuterBottomY >> 6;
-    DrawTexturedQuad(&mTexParams[6], 0, 0x8000, 0x10000, centerBottom, outerBottom, mOuterLeftX, mCenterLeftX);
-    DrawTexturedQuad(&mTexParams[8], 0, 0x8000, 0x10000, centerBottom, outerBottom, mCenterRightX, mOuterRightX);
+    DrawTexturedQuad(&mTextureParams[6], 0, 0x8000, 0x10000, centerBottom, outerBottom, mOuterLeftX, mCenterLeftX);
+    DrawTexturedQuad(&mTextureParams[8], 0, 0x8000, 0x10000, centerBottom, outerBottom, mCenterRightX, mOuterRightX);
 }
 
 void NinePartQuad::DrawHorizontalEdges() {
     s32 centerWidthExtent = mCenterWidthExtent;
-    DrawTexturedQuad(&mTexParams[1], 0x8000, 0x10000, centerWidthExtent, mOuterTopY >> 6, mCenterTopY >> 6,
+    DrawTexturedQuad(&mTextureParams[1], 0x8000, 0x10000, centerWidthExtent, mOuterTopY >> 6, mCenterTopY >> 6,
                      mCenterLeftX, mCenterRightX);
-    DrawTexturedQuad(&mTexParams[7], 0, 0x8000, centerWidthExtent, mCenterBottomY >> 6, mOuterBottomY >> 6,
+    DrawTexturedQuad(&mTextureParams[7], 0, 0x8000, centerWidthExtent, mCenterBottomY >> 6, mOuterBottomY >> 6,
                      mCenterLeftX, mCenterRightX);
 }
 
@@ -161,9 +161,9 @@ void NinePartQuad::DrawVerticalEdges() {
     centerHeightExtent += mCenterHeightExtent;
     s16 centerTop = mCenterTopY >> 6;
     s16 centerBottom = mCenterBottomY >> 6;
-    DrawTexturedQuad(&mTexParams[3], 0, centerHeightExtent, 0x10000, centerTop, centerBottom, mOuterLeftX,
+    DrawTexturedQuad(&mTextureParams[3], 0, centerHeightExtent, 0x10000, centerTop, centerBottom, mOuterLeftX,
                      mCenterLeftX);
-    DrawTexturedQuad(&mTexParams[5], 0, centerHeightExtent, 0x10000, centerTop, centerBottom, mCenterRightX,
+    DrawTexturedQuad(&mTextureParams[5], 0, centerHeightExtent, 0x10000, centerTop, centerBottom, mCenterRightX,
                      mOuterRightX);
 }
 
@@ -177,32 +177,32 @@ static inline void func_ov010_020f8e78_inline(s32 x, s32 y, s32 z) {
 void NinePartQuad::DrawCenter() {
     s32 centerHeightExtent = 0;
     centerHeightExtent += mCenterHeightExtent;
-    DrawTexturedQuad(&mTexParams[4], 0, centerHeightExtent, mCenterWidthExtent, mCenterTopY >> 6, mCenterBottomY >> 6,
-                     mCenterLeftX, mCenterRightX);
+    DrawTexturedQuad(&mTextureParams[4], 0, centerHeightExtent, mCenterWidthExtent, mCenterTopY >> 6,
+                     mCenterBottomY >> 6, mCenterLeftX, mCenterRightX);
 }
 
 void NinePartQuad::DrawTopMargin() {
-    DrawTexturedQuad(&mTexParams[10], 0, 0x10000, mOuterWidthExtent, mMarginTopY >> 6, mOuterTopY >> 6, mOuterLeftX,
+    DrawTexturedQuad(&mTextureParams[10], 0, 0x10000, mOuterWidthExtent, mMarginTopY >> 6, mOuterTopY >> 6, mOuterLeftX,
                      mOuterRightX);
 }
 
 void NinePartQuad::DrawBottomMargin() {
-    DrawTexturedQuad(&mTexParams[9], 0, 0x10000, mOuterWidthExtent, mOuterBottomY >> 6, mMarginBottomY >> 6,
+    DrawTexturedQuad(&mTextureParams[9], 0, 0x10000, mOuterWidthExtent, mOuterBottomY >> 6, mMarginBottomY >> 6,
                      mOuterLeftX, mOuterRightX);
 }
 
 void NinePartQuad::DrawRightMargin() {
     s32 outerHeightExtent = 0;
     outerHeightExtent += mOuterHeightExtent;
-    DrawTexturedQuad(&mTexParams[12], 0, outerHeightExtent, 0x10000, mOuterTopY >> 6, mOuterBottomY >> 6, mOuterRightX,
-                     mMarginRightX);
+    DrawTexturedQuad(&mTextureParams[12], 0, outerHeightExtent, 0x10000, mOuterTopY >> 6, mOuterBottomY >> 6,
+                     mOuterRightX, mMarginRightX);
 }
 
 void NinePartQuad::DrawLeftMargin() {
     s32 outerHeightExtent = 0;
     outerHeightExtent += mOuterHeightExtent;
-    DrawTexturedQuad(&mTexParams[11], 0, outerHeightExtent, 0x10000, mOuterTopY >> 6, mOuterBottomY >> 6, mMarginLeftX,
-                     mOuterLeftX);
+    DrawTexturedQuad(&mTextureParams[11], 0, outerHeightExtent, 0x10000, mOuterTopY >> 6, mOuterBottomY >> 6,
+                     mMarginLeftX, mOuterLeftX);
 }
 
 void UnkStruct_02018b68::SetupNinePartQuadSize(s32 centerWidth, s32 centerHeight, s32 marginBits) {
@@ -212,7 +212,7 @@ void UnkStruct_02018b68::SetupNinePartQuadSize(s32 centerWidth, s32 centerHeight
     ninePartQuad->mMarginBits = marginBits;
     ninePartQuad->RefreshExtents(centerWidth, centerHeight);
     ninePartQuad->RefreshVertexCoords(centerWidth, centerHeight);
-    ninePartQuad->SetupTexParams();
+    ninePartQuad->SetupTextureParams();
 }
 
 void DrawNinePartQuad(UnkStruct_02018b68 *holders, UnkStruct_02039208 *pos) {
@@ -223,7 +223,7 @@ void DrawNinePartQuad(UnkStruct_02018b68 *holders, UnkStruct_02039208 *pos) {
     reg_G3_MTX_SCALE = 0x40000;
     SetDifAmbAndSpeEmi();
     reg_G3_POLYGON_ATTR = 0x1f0080;
-    ResetTexMatrix();
+    ResetTextureMatrix();
     ninePartQuad->DrawCorners();
     u8 centerWidth = ninePartQuad->mCenterWidth;
     if (centerWidth != 0) {

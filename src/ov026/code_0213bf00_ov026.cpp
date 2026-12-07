@@ -397,7 +397,7 @@ s32 Hanabi::TryCreateModelsOrLocateTex() {
     }
     void *v3 = FindSlotFileData(0x517);
     if (((UnkStruct_02018c3c *) &mHanabiNsbtp)
-            ->InitAnmObj(&mHanabiNsbmdAndNsbca.mUnk_04, v3, 0, mHanabiNsbmdAndNsbca.mUnk_5c) == 0) {
+            ->InitAnimationObject(&mHanabiNsbmdAndNsbca.mUnk_04, v3, 0, mHanabiNsbmdAndNsbca.mUnk_5c) == 0) {
         return FALSE;
     }
     *mHanabiNsbtp.mUnk_14 = 0;

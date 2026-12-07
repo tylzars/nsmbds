@@ -55,7 +55,7 @@ public:
     /* a28 */ s32 mTimer;
     /* a2c */ u32 mSegmentCount;
     /* a30 */ s32 mDirectionKind;
-    /* a34 */ u16 mIsAnmRunning;
+    /* a34 */ u16 mIsAnimationRunning;
     /* a36 */ u16 mEndTimer;
     /* a38 */ u8 mIsStruck;
     /* a39 */ u8 mIsBrokenApart;

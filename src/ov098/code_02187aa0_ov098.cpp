@@ -84,7 +84,7 @@ s32 UnkStruct_0218972c::TryCreateModelsOrLocateTex() {
     if (mRopeEndNsbmd.InitModelRenderObject(FindSlotFileData(0x5c3), 0, 0) == 0) {
         return FALSE;
     }
-    return mRopeNsbtx.TryLocateRopeTex();
+    return mRopeNsbtx.TryLocateRopeTexture();
 }
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}

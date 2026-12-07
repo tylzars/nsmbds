@@ -95,7 +95,7 @@ s32 UnkStruct_0218a710::TryInitOnCreate() {
 }
 
 s32 UnkStruct_0218a710::TryCreateModelsOrLocateTex() {
-    return mUnk_3f4.TryLocateTexById(0x5c2);
+    return mUnk_3f4.TryLocateTextureById(0x5c2);
 }
 
 s32 UnkStruct_0218a710::Release() {

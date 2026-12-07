@@ -23,7 +23,7 @@ BOOL LoadFileAndResetNextZIndex(void) {
 inline RotatingPlatform::~RotatingPlatform() {}
 
 s32 UnkStruct_021257d0::TryCreateModelsOrLocateTex() {
-    return mThreePartQuad.TryLocateTexById(0xc70b0596);
+    return mThreePartQuad.TryLocateTextureById(0xc70b0596);
 }
 
 s32 UnkStruct_021257d0::TryInitOnCreate() {

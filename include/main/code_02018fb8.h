@@ -92,8 +92,8 @@ public:
     virtual void DrawWithMatrixAndScale(MtxFx43 *a, Vec3 *b);
     virtual void DrawWithoutTransformSetup();
     BOOL TryInitModelAndAnmEntries(NNSG3dResFileHeader *a, void *b, u32 c, s32 d, s32 e);
-    void AddAnmObjEntry(Unk02018fb8B *a);
-    void RemoveAnmObjEntry(Unk02018fb8B *a);
+    void AddAnimationObjectEntry(Unk02018fb8B *a);
+    void RemoveAnimationObjectEntry(Unk02018fb8B *a);
     void func_02019138();
     void func_02018fb8(s32 a, s32 b, s32 c, s32 d, u16 e);
 
@@ -109,5 +109,5 @@ public:
 };
 
 void func_02019b78(void);
-NNSG3dResMdl *FindModelAndTex(NNSG3dResFileHeader *a, u32 b, NNSG3dResTex **c);
+NNSG3dResMdl *FindModelAndTexture(NNSG3dResFileHeader *a, u32 b, NNSG3dResTex **c);
 BOOL TryGetNodeMatrixFromDict(NNSG3dResDict *a, s32 b, MtxFx43 *c);

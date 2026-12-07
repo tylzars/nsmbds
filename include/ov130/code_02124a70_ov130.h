@@ -19,11 +19,11 @@ public:
     void LocateModelAndTex(NNSG3dResFileHeader *a, s32 b, NNSG3dResFileHeader *c);
 
     /* 04 */ NNSG3dResMdl *mUnk_04;
-    /* 08 */ NNSG3dResTex *mTex;
+    /* 08 */ NNSG3dResTex *mTexture;
 };
 
 typedef struct Unk0212509cB {
-    /* 00 */ NNSG3dAnmObj *mAnmObj;
+    /* 00 */ NNSG3dAnmObj *mAnimationObject;
     /* 04 */ u8 mAdded;
 } Unk0212509cB;
 
@@ -89,7 +89,7 @@ public:
 
     /* 04 */ NNSG3dRenderObj mRenderObject;
     /* 58 */ NNSG3dResMdl *mUnk_58;
-    /* 5c */ NNSG3dResTex *mTex;
+    /* 5c */ NNSG3dResTex *mTexture;
     /* 60 */ MtxFx43 mUnk_60;
 };
 
@@ -104,7 +104,7 @@ public:
     BOOL TryInitModelAndAnm(NNSG3dResFileHeader *a, Unk0205a70c *b, u32 c, s32 d, s32 e);
 
     /* 90 */ UnkStruct_0201fe74 mUnk_90;
-    /* 9c */ NNSG3dAnmObj *mAnmObj;
+    /* 9c */ NNSG3dAnmObj *mAnimationObject;
     /* a0 */ Unk02018e74A *mUnk_a0;
     /* a4 */ Unk0205a70c *mUnk_a4;
     /* a8 */ s32 mUnk_a8;
@@ -119,8 +119,8 @@ public:
     virtual void DrawWithScaleAddress(s32 a);
     void func_ov130_02124ca8(Unk0205a70c *a, s32 b, s32 c, s32 d, s32 e, u16 f);
     void func_ov130_02124e34();
-    void RemoveAnmObjEntry(Unk0212509cB *a);
-    void AddAnmObjEntry(Unk0212509cB *a);
+    void RemoveAnimationObjectEntry(Unk0212509cB *a);
+    void AddAnimationObjectEntry(Unk0212509cB *a);
     BOOL TryInitModelAndAnmEntries(NNSG3dResFileHeader *a, void *b, u32 c, s32 d, s32 e);
 
     /* 90 */ UnkStruct_0201fe74 mUnk_90;

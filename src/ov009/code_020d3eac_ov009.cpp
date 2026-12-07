@@ -8,7 +8,7 @@
 #include "code_02057b94.h"
 #include "code_0205a340.h"
 
-BOOL LoadMatTexParams(void) {
+BOOL LoadMatTextureParams(void) {
     Unk020207f4A *materialBlock;
     Unk020207f4A *materialBlock2;
     NNSG3dResMdlSet *modelSet;
@@ -176,7 +176,7 @@ BOOL LoadMatTexParams(void) {
     func_02009c64(0x6e5, 1);
     func_02009c64(0xc52706db, 1);
     func_02009c64(0xc52006d5, 1);
-    LoadTwoMatTexParams();
-    LoadOneMatTexParams();
+    LoadTwoMatTextureParams();
+    LoadOneMatTextureParams();
     return 1;
 }

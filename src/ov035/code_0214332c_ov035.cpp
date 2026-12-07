@@ -37,7 +37,7 @@ s32 Bakudan::TryCreateModelsOrLocateTex() {
     }
     void *v3 = FindSlotFileData(0x4b1);
     if (((UnkStruct_02018c3c *) &mBakudanNsbtp)
-            ->InitAnmObj(&mBakudanNsbmdAndNsbca.mUnk_04, v3, 0, mBakudanNsbmdAndNsbca.mUnk_5c) == 0) {
+            ->InitAnimationObject(&mBakudanNsbmdAndNsbca.mUnk_04, v3, 0, mBakudanNsbmdAndNsbca.mUnk_5c) == 0) {
         return FALSE;
     }
     *mBakudanNsbtp.mUnk_14 = 0;

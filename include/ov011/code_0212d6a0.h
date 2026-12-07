@@ -22,4 +22,4 @@ extern u16 gMatTexPlttBases[];
 extern u32 gMatTexImageParams[];
 extern u32 gMatTexImageParam;
 
-BOOL LoadTwoMatTexParams();
+BOOL LoadTwoMatTextureParams();

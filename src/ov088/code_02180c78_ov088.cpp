@@ -60,14 +60,14 @@ void LoadObjLiftBlockNsbtx(void) {
     func_02009c64(0x5aa, 0);
 }
 
-BOOL UnkStruct_02018b68::TryLocateObjLiftBlockTex() {
-    return LocateTex(FindSlotFileData(0x5aa)) != 0;
+BOOL UnkStruct_02018b68::TryLocateObjLiftBlockTexture() {
+    return LocateTexture(FindSlotFileData(0x5aa)) != 0;
 }
 
 void Unk0218258cA::func_ov088_02180c9c(s32 a, s32 b) {
     func_ov088_02180ea0(a, b);
     func_ov088_02180e6c(a, b);
-    WriteTexParams(&mUnk_00, &mUnk_08, 0x30000, 0, 0);
+    WriteTextureParams(&mUnk_00, &mUnk_08, 0x30000, 0, 0);
 }
 
 void Unk0218258cA::func_ov088_02180c78(UnkStruct_02039208 *a) {

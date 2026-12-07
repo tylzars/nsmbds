@@ -16,7 +16,7 @@ BOOL func_ov096_021859c8(void) {
 }
 
 s32 UnkStruct_02187ef4::TryCreateModelsOrLocateTex() {
-    return mUnk_784.TryLocateWTutaTex();
+    return mUnk_784.TryLocateWTutaTexture();
 }
 
 void UnkStruct_02187ef4::ResetPointsAndLengths() {

@@ -78,7 +78,7 @@ public:
     virtual ~UnkStruct_020dc13c();
     void func_ov008_020dbdd0();
     void DrawModelsWithTexPlttBase(MtxFx43 *a, UnkStruct_02039208 *b, UnkStruct_02039208 *c);
-    BOOL TryInitModelsAndAnms(s32 a);
+    BOOL TryInitModelsAndAnimations(s32 a);
     void func_ov008_020dbd60(s32 b);
 
     /* 004 */ UnkStruct_020194e0 mUnk_004;

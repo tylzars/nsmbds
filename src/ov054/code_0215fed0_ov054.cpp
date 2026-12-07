@@ -13,8 +13,8 @@ BOOL LoadRopeNsbtx(void) {
     return 1;
 }
 
-BOOL UnkStruct_0215fed0::TryLocateRopeTex() {
-    return mUnk_00.LocateTex(FindSlotFileData(0x5c2)) != 0;
+BOOL UnkStruct_0215fed0::TryLocateRopeTexture() {
+    return mUnk_00.LocateTexture(FindSlotFileData(0x5c2)) != 0;
 }
 
 s32 UnkStruct_0215fed0::func_ov054_021605d4(s32 a, s32 b) {

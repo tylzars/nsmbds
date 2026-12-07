@@ -972,7 +972,7 @@ u16 MeasureNextAllowedChannel(u16 channel) {
             }
         } while (((1 << (channel - 1)) & allowedChannels) == 0);
     }
-    return MeasureChannel((void (*)(void *)) ProcessMeasureChannelMessage, channel);
+    return StartChannelMeasurement((void (*)(void *)) ProcessMeasureChannelMessage, channel);
 }
 
 void ProcessMeasureChannelMessage(Unk0204a1ccE *a) {
@@ -1005,7 +1005,7 @@ void ProcessMeasureChannelMessage(Unk0204a1ccE *a) {
     SetWirelessState(9);
 }
 
-s32 MeasureChannel(void (*messageHandler)(void *), s32 channel) {
+s32 StartChannelMeasurement(void (*messageHandler)(void *), s32 channel) {
     return WM_MeasureChannel(messageHandler, 3, 17, channel, 30);
 }
 
@@ -1265,7 +1265,7 @@ void SetupMultiBootParent(s32 a, s32 b) {
     SetMultiBootParentState(1);
 }
 
-void StartMultiBootParent(const u8 **a, u16 b) {
+void StartMultiBootParentAndRegisterFile(const u8 **a, u16 b) {
     SetMultiBootParentState(2);
     if (MB_StartParent(b) != 0) {
         SetMultiBootParentState(7);
@@ -3239,7 +3239,7 @@ u32 AdvanceMultiBootParentSession(u32 a) {
     data_0208b820 = 0;
     switch (GetMultiBootParentState()) {
         case 1:
-            StartMultiBootParent((const u8 **) data_0208b81c, data_020851f8);
+            StartMultiBootParentAndRegisterFile((const u8 **) data_0208b81c, data_020851f8);
             break;
         case 2:
             data_0208b820 = 1;
