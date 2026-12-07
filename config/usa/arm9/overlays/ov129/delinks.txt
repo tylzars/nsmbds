@@ -335,10 +335,11 @@ src/ov129/code_02110428_ov129.cpp:
 
 // provisional: file name and boundaries
 src/ov129/code_021137ac_ov129.cpp:
+    complete
     .text       start:0x021137ac end:0x02114f28
     .rodata     start:0x02116278 end:0x02116298
-    .bss        start:0x021226d0 end:0x021226d4
     .data       start:0x0211ba48 end:0x0211bb2c
+    .bss        start:0x021226d0 end:0x021226d4
 
 // provisional: file name and boundaries
 src/ov129/code_0211bb2c_ov129.cpp:

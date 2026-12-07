@@ -5,3 +5,4 @@
 #   that another module also has: references inside the object bind to its copy and the global name stays with the
 #   other module. Relocations from other units cannot name a local copy.
 ov088/code_0217db60_ov088.o _ZN13ThreePartQuadD1Ev
+ov129/code_021137ac_ov129.o _ZN18UnkStruct_02026014C1Ev local

@@ -7,6 +7,7 @@
 #include "ov129/code_020c3ab0_ov129.h"
 #include "autoload_2/code_02043fe0.h"
 #include "main/code_020030d8.h"
+#include "main/code_02026014.h"
 
 class UnkStruct_02110428;
 
@@ -25,15 +26,6 @@ public:
     /* 40 */ s32 mSwayAmplitude;
     /* 44 */ s16 mSwayAngle;
     /* 46 */ s16 mImageIndex;
-};
-
-class Unk0211baacA {
-public:
-    Unk0211baacA();
-    ~Unk0211baacA() {}
-
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
 };
 
 class UnkStruct_0211baac;
@@ -74,8 +66,8 @@ public:
     /* 29e4 */ s32 mSwipeSoundHandle;
     /* 29e8 */ u8 pad_29e8[0xc];
     /* 29f4 */ s32 mUnk_29f4;
-    /* 29f8 */ Unk0211baacA mTouchPos[4];
-    /* 2a08 */ Unk0211baacA mSwipeStartPos[4];
+    /* 29f8 */ UnkStruct_02026014 mTouchPos[4];
+    /* 2a08 */ UnkStruct_02026014 mSwipeStartPos[4];
     /* 2a18 */ u8 pad_2a18[0x200];
     /* 2c18 */ s16 mTouchEnabled;
     /* 2c1a */ s16 mUnk_2c1a;

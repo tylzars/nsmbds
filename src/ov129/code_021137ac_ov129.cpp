@@ -27,8 +27,6 @@
 #include "code_02055adc.h"
 #include "code_01ffc968.h"
 
-u32 gMultiPixelRowScratch;
-
 const u16 gMultiDrawingBgColors[16] = {0, 0, 0x7fff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 
 static inline s16 func_ov129_0211baac_inline(volatile s16 *p) {
@@ -53,8 +51,6 @@ UnkStruct_020c3ab0::UnkStruct_020c3ab0() {
 }
 
 FallOutMarker::FallOutMarker() {}
-
-Unk0211baacA::Unk0211baacA() {}
 
 UnkStruct_0211baac *func_ov129_02114db0() {
     return new UnkStruct_0211baac();
@@ -173,10 +169,10 @@ s32 UnkStruct_0211baac::TryInitOnCreate() {
 void UnkStruct_0211baac::ResetForStartCode(s32 a) {
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 46, 16, 16);
     for (s32 i = 0; i < 4; i++) {
-        mSwipeStartPos[i].mUnk_00 = 0;
-        mSwipeStartPos[i].mUnk_02 = 0;
-        mTouchPos[i].mUnk_00 = 0;
-        mTouchPos[i].mUnk_02 = 0;
+        mSwipeStartPos[i].x = 0;
+        mSwipeStartPos[i].y = 0;
+        mTouchPos[i].x = 0;
+        mTouchPos[i].y = 0;
         mIsSwiping[i] = 0;
         mSwipeFinished[i] = 0;
     }
@@ -279,10 +275,10 @@ void UnkStruct_0211baac::AdvanceSwipe() {
             }
             BOOL v10 = func_ov129_02114414_inline(i);
             if (v10 != 0) {
-                mTouchPos[i].mUnk_00 = data_0208b4c8[i].mX;
-                mSwipeStartPos[i].mUnk_00 = mTouchPos[i].mUnk_00;
-                mTouchPos[i].mUnk_02 = data_0208b4c8[i].mY;
-                mSwipeStartPos[i].mUnk_02 = mTouchPos[i].mUnk_02;
+                mTouchPos[i].x = data_0208b4c8[i].mX;
+                mSwipeStartPos[i].x = mTouchPos[i].x;
+                mTouchPos[i].y = data_0208b4c8[i].mY;
+                mSwipeStartPos[i].y = mTouchPos[i].y;
                 mIsSwiping[i] = 1;
                 mSwipeSoundHandle = 0;
             }
@@ -295,21 +291,21 @@ void UnkStruct_0211baac::AdvanceSwipe() {
                     s32 endColumn;
                     s32 endRow;
                     if (IsPlayerOnOtherSide(i) != 0) {
-                        startColumn = (s16) (255 - mTouchPos[i].mUnk_00);
-                        startRow = (s16) (-1 - mTouchPos[i].mUnk_02);
+                        startColumn = (s16) (255 - mTouchPos[i].x);
+                        startRow = (s16) (-1 - mTouchPos[i].y);
                         endColumn = (s16) (255 - touchColumn);
                         endRow = (s16) (-1 - touchRow);
                     } else {
-                        startColumn = mTouchPos[i].mUnk_00;
-                        startRow = mTouchPos[i].mUnk_02;
+                        startColumn = mTouchPos[i].x;
+                        startRow = mTouchPos[i].y;
                         endColumn = touchColumn;
                         endRow = touchRow;
                     }
                     DrawLine(startColumn, startRow, endColumn, endRow, 2, 4);
-                    mTouchPos[i].mUnk_00 = touchColumn;
-                    mTouchPos[i].mUnk_02 = touchRow;
+                    mTouchPos[i].x = touchColumn;
+                    mTouchPos[i].y = touchRow;
                     mSwipeSoundHandle = func_ov130_02123120(mSwipeSoundHandle, 1, 319, 2, 0,
-                                                            func_ov130_02123200(mTouchPos[i].mUnk_00 << 12), 0, 0);
+                                                            func_ov130_02123200(mTouchPos[i].x << 12), 0, 0);
                 } else {
                     BOOL v14 = data_0208b4c8[i].mDown == 0 && data_0208b4c8[i].mUnk_01 != 0;
                     if (v14 != 0) {
@@ -328,8 +324,8 @@ s32 UnkStruct_0211baac::AdvanceOnExecute() {
     return 1;
 }
 
-s32 data_ov129_0211ba48 = 1;
 s32 data_ov129_0211ba6c[3] = {0x13, 0x1a, 0x2f};
+s32 data_ov129_0211ba48 = 1;
 
 s32 UnkStruct_0211baac::DrawObject() {
     OFFSET_PTR(UnkStruct_020bba38, this, 0x28d4)->func_ov129_020bf8f0();
@@ -387,6 +383,8 @@ s32 UnkStruct_0211baac::Release() {
 }
 
 Unk02118e0c data_ov129_0211ba78 = {func_ov129_02114db0, 0x1780178, 1, 0xd, data_ov129_0211ba6c};
+
+u32 gMultiPixelRowScratch;
 
 BOOL UnkStruct_0211baac::TryAllocRibbonForPlayer(TouchPoint *startPoint, TouchPoint *endPoint, s32 player) {
     startPoint->mPosY += 36;
@@ -447,19 +445,19 @@ s32 UnkStruct_0211baac::TryContinueFrameStart() {
     s32 v3 = 0;
     for (s32 i = 0; i < 4; i++) {
         if ((data_02088854[i] & 2) != 0 && mSwipeFinished[i] != 0) {
-            if (mSwipeStartPos[i].mUnk_00 < 24 && mTouchPos[i].mUnk_00 < 24 ||
-                mSwipeStartPos[i].mUnk_00 > 232 && mTouchPos[i].mUnk_00 > 232) {
+            if (mSwipeStartPos[i].x < 24 && mTouchPos[i].x < 24 ||
+                mSwipeStartPos[i].x > 232 && mTouchPos[i].x > 232) {
                 func_ov130_021232bc(9);
             } else {
                 TouchPoint startPoint;
                 TouchPoint endPoint;
-                startPoint.mPosX = func_ov129_0211baac_inline(&mSwipeStartPos[i].mUnk_00);
-                startPoint.mPosY = mSwipeStartPos[i].mUnk_02;
-                endPoint.mPosX = mTouchPos[i].mUnk_00;
-                endPoint.mPosY = mTouchPos[i].mUnk_02;
+                startPoint.mPosX = func_ov129_0211baac_inline(&mSwipeStartPos[i].x);
+                startPoint.mPosY = mSwipeStartPos[i].y;
+                endPoint.mPosX = mTouchPos[i].x;
+                endPoint.mPosY = mTouchPos[i].y;
                 if (TryAllocRibbonForPlayer(&startPoint, &endPoint, i) != 0) {
-                    s32 startColumn = func_ov129_0211baac_inline(&mSwipeStartPos[i].mUnk_00);
-                    s32 endColumn = mTouchPos[i].mUnk_00;
+                    s32 startColumn = mSwipeStartPos[i].x;
+                    s32 endColumn = mTouchPos[i].x;
                     mUnk_29f4 += 128;
                     func_ov130_02123270(318, (startColumn + endColumn) << 11);
                 } else {
