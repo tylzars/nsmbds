@@ -584,8 +584,8 @@ _Z19ResetSlotIndexBlockP14SlotIndexBlock kind:function(arm,size=0x2c) addr:0x020
 _Z31TryResetAndWriteMarkedSlotIndexv kind:function(arm,size=0x24) addr:0x02013090
 _Z13func_020130b4v kind:function(arm,size=0x4c) addr:0x020130b4
 _Z14ClearSaveCachev kind:function(arm,size=0x1c) addr:0x02013100
-_ZN7Process13func_0201311cEv kind:function(arm,size=0x20) addr:0x0201311c
-_ZN7Process13func_0201313cEv kind:function(arm,size=0x28) addr:0x0201313c
+_ZN24EndOnFailedCreateProcessD1Ev kind:function(arm,size=0x20) addr:0x0201311c weak
+_ZN24EndOnFailedCreateProcessD0Ev kind:function(arm,size=0x28) addr:0x0201313c weak
 _Z13func_02013164v kind:function(arm,size=0x4) addr:0x02013164
 _Z13func_02013168jjj kind:function(arm,size=0x20) addr:0x02013168
 _Z13func_02013188tPvjj kind:function(arm,size=0x20) addr:0x02013188
@@ -1670,9 +1670,9 @@ _ZTV18UnkStruct_02010b34 kind:data(any) addr:0x0203ae80
 _ZTV17ReservedFourBytes kind:data(any) addr:0x0203ae90
 _ZTV12ReservedByte kind:data(word[4]) addr:0x0203aea0
 gSoundSeqArcTable kind:data(word[902]) addr:0x0203aeb0
-data_0203bcc8 kind:data(any) addr:0x0203bcc8
-data_0203bcd4 kind:data(any) addr:0x0203bcd4
-_ZTV24EndOnFailedCreateProcess kind:data(any) addr:0x0203bcd8
+@1432 kind:data(byte[11]) addr:0x0203bcc8 local
+data_0203bcd4 kind:data(byte) addr:0x0203bcd4
+_ZTV24EndOnFailedCreateProcess kind:data(word[20]) addr:0x0203bcd8
 data_0203bce0 kind:data(any) addr:0x0203bce0
 data_0203bd28 kind:data(any) addr:0x0203bd28
 data_0203bd2c kind:data(any) addr:0x0203bd2c

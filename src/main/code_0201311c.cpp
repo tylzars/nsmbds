@@ -1,0 +1,71 @@
+#include "main/code_02012638.h"
+#include "main/code_020018ec.h"
+#include "autoload_3/data_02088b4c.h"
+#include "autoload_3/data_0208596c.h"
+#include "main/code_02025a44.h"
+#include "autoload_2/code_0204c568.h"
+#include "main/code_020076ac.h"
+#include "main/code_02008a6c.h"
+#include "main/code_020119e8.h"
+#include "main/code_020204d0.h"
+#include "code_0204baf0.h"
+#include "code_02060f04.h"
+#include "code_02066e98.h"
+
+s8 data_0203bcd4 = 0x55;
+
+void DisableEachBank(void) {
+    GX_DisableBankForLCDC();
+    GX_DisableBankForBG();
+    GX_DisableBankForOBJ();
+    GX_DisableBankForARM7();
+    GX_DisableBankForTex();
+    GX_DisableBankForTexPltt();
+    GX_DisableBankForClearImage();
+    GX_DisableBankForBGExtPltt();
+    GX_DisableBankForOBJExtPltt();
+    GX_DisableBankForSubBG();
+    GX_DisableBankForSubOBJ();
+    GX_DisableBankForSubBGExtPltt();
+    GX_DisableBankForSubOBJExtPltt();
+}
+
+void func_020131fc(u32 a, u32 b) {
+    if (data_02088f34 != 0) {
+        return;
+    }
+    data_0203bd30 = a;
+    data_02085974 |= 0x40;
+    data_02088f38 = b;
+    data_02088f48.mUnk_00.func_02007b90();
+}
+
+void func_020131d8(u32 a) {
+    data_02088f30 = 0;
+    func_020131fc(11, a);
+}
+
+void EndOnFailedCreateProcess::ProcessCreateResult(s32 b) {
+    if (b == 1) {
+        this->RequestEnd();
+    }
+    this->Process::ProcessCreateResult(b);
+}
+
+Process *func_02013188(u16 a, void *b, u32 c, u32 d) {
+    Process *p = func_0204c920(a, (Process *) b, c, d);
+    if (p->mEndRequested != 0) {
+        return 0;
+    }
+    return p;
+}
+
+Process *func_02013168(u32 a, u32 b, u32 c) {
+    Process *p = ((Process * (*) (u32, u32, u32)) func_0204c908)(a, b, c);
+    if (p->mEndRequested != 0) {
+        return 0;
+    }
+    return p;
+}
+
+void func_02013164(void) {}

@@ -93,7 +93,7 @@ extern SaveCache data_02088bdc;
 extern s32 data_02088b78;
 extern s32 data_02088bd4;
 extern s32 data_02088bd8;
-extern u8 data_0203bcc8;
+
 extern u8 data_0203bce0[];
 extern u16 data_0203bd30;
 extern s32 data_02085a9c;

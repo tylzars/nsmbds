@@ -40,8 +40,8 @@ data_02085ad0
 data_027e083c
 data_ov000_020caa28
 data_0203d05c
-_ZN7Process13func_0201311cEv
-_ZN7Process13func_0201313cEv
+_ZN24EndOnFailedCreateProcessD1Ev
+_ZN24EndOnFailedCreateProcessD0Ev
 func_0207e52c
 func_0207e534
 _ZTV24EndOnFailedCreateProcess
