@@ -153,12 +153,10 @@ BOOL UnkStruct_020ee494::TryAllowSceneFinish(s32 a) {
 
 void UnkStruct_020ee494::EnterScriptedSwipe() {
     mTimer = 90;
-    s16 startColumn = data_ov128_020fb348[0];
-    mSwipeStartPos.mPosX = startColumn;
-    s16 startRow = data_ov128_020fb340[0];
-    mSwipeStartPos.mPosY = startRow;
-    mTouchPos.mPosX = startColumn;
-    mTouchPos.mPosY = startRow;
+    mSwipeStartPos.mPosX = data_ov128_020fb348[0];
+    mSwipeStartPos.mPosY = data_ov128_020fb340[0];
+    mTouchPos.mPosX = data_ov128_020fb348[0];
+    mTouchPos.mPosY = data_ov128_020fb340[0];
     mUnk_3e58 = 0;
     mHandlerFunc = &UnkStruct_020ee494::AdvanceScriptedSwipe;
 }
