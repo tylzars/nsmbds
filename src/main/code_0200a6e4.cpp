@@ -1,0 +1,261 @@
+#include "main/code_0200a234.h"
+#include "autoload_3/data_02087660.h"
+#include "autoload_3/data_0208b0f4.h"
+#include "autoload_3/data_02087650.h"
+#include "autoload_3/data_020876b0.h"
+#include "main/code_02025a44.h"
+#include "ov000/code_020ac7bc.h"
+#include "autoload_2/code_02045760.h"
+#include "main/code_02006b64.h"
+#include "code_01ffc968.h"
+#include "main/code_020a0edc.h"
+
+const s16 data_020262ec[16] = {0, 16384, -16384, 16384, -32768, 24576, -24576, 24576,
+                               0, 8192,  -8192,  8192,  -32768, 24576, -24576, 24576};
+
+BOOL func_0200ae9c(const Vector *a, const BoundsRect *b, s8 c) {
+    u8 v;
+
+    v = data_0208b168[0]->mUnk_02 & 0x20;
+    if (v) {
+        return func_0200ace4(a, b, c);
+    }
+    return func_0200adf8(a, b, c);
+}
+
+BOOL func_0200adf8(const Vector *a, const BoundsRect *b, s32 c) {
+    s32 px = a->x + b->mUnk_00;
+    s32 py = a->y + b->mUnk_04;
+    Vector o(b->mUnk_08, b->mUnk_0c, 0);
+    Vector u(px - o.x - gViewLeft[c], -(py + o.y + gViewTop[c]), 0);
+    if ((u32) (u.x + o.x * 2) > (u32) (gViewWidth[c] + o.x * 2)) {
+        return 1;
+    }
+    return (u32) (u.y + o.y * 2) > (u32) (gViewHeight[c] + o.y * 2);
+}
+
+BOOL func_0200ace4(const Vector *a, const BoundsRect *b, s32 c) {
+    u8 v1;
+    u32 x;
+    Vector z(0, 0, 0);
+    Vector o(b->mUnk_08, b->mUnk_0c, 0);
+    s32 v2 = gViewLeft[c];
+    s32 v3 = gViewWidth[c] + o.x * 2;
+    x = a->x + b->mUnk_00 - o.x;
+    x &= data_02085aa4;
+    x -= data_02085aa4 + 1;
+    v1 = 0;
+    if ((x - v2 + o.x * 2) <= (u32) v3) {
+        v1++;
+    }
+    x = x & data_02085aa4;
+    if ((x - v2 + o.x * 2) <= (u32) v3) {
+        v1++;
+    }
+    if ((x - (v2 + (data_02085aa4 + 1)) + o.x * 2) <= (u32) v3) {
+        v1++;
+    }
+    if ((x - (v2 - (data_02085aa4 + 1)) + o.x * 2) <= (u32) v3) {
+        v1++;
+    }
+    if (v1 == 0) {
+        return 1;
+    }
+    s32 v4 = a->y + b->mUnk_04;
+    return (u32) ((b->mUnk_0c << 1) - (v4 + b->mUnk_0c + gViewTop[c])) > (u32) (gViewHeight[c] + (b->mUnk_0c << 1));
+}
+
+s32 func_0200acc4(s32 a) {
+    return gViewLeft[a] + (gViewWidth[a] >> 1);
+}
+
+s32 func_0200aca0(s32 a) {
+    return -(gViewTop[a] + (gViewHeight[a] >> 1));
+}
+
+inline Vector::Vector() {}
+
+UnkStruct_0200abc4::UnkStruct_0200abc4() {}
+
+UnkStruct_0200abc4::~UnkStruct_0200abc4() {}
+
+void UnkStruct_0200abc4::func_0200abc4(Vector *a, s32 b, s32 c, s32 d) {
+    Vector t = ComputeVectorDifference(*a, *(Vec3 *) (b + 4));
+    s32 r;
+    s32 v;
+
+    mUnk_28 = 0;
+    mUnk_00.x = a->x;
+    mUnk_00.y = a->y;
+    mUnk_00.z = a->z;
+    mUnk_14 = c;
+    mUnk_18 = 0;
+    mUnk_24 = d;
+    mUnk_10 = FX_Div(mUnk_14 << 3, (mUnk_24 * mUnk_24) << 12) >> 1;
+    r = mUnk_24 << 12;
+    v = FX_Div(t.y, r);
+    if (v < 0) {
+        v = -v;
+    }
+    mUnk_20 = v;
+    v = FX_Div(t.x, r);
+    if (v < 0) {
+        v = -v;
+    }
+    mUnk_1c = v;
+}
+
+BOOL UnkStruct_0200abc4::func_0200ab24(Vector *a) {
+    s32 r;
+    if (mUnk_28 < mUnk_24) {
+        mUnk_28++;
+        r = (s32) (((s64) (mUnk_28 * (mUnk_24 - mUnk_28) << 1 << 11) * mUnk_10 + 0x800) >> 12);
+        func_020434d8(&a->x, mUnk_00.x, mUnk_1c);
+        a->y -= mUnk_18;
+        func_020434d8(&a->y, mUnk_00.y, mUnk_20);
+        a->y += r;
+        mUnk_18 = r;
+        return 0;
+    }
+    return 1;
+}
+
+void func_0200a9d0(void) {
+    s32 i;
+    s32 j;
+    s32 k[3];
+    Unk020876b0 *p;
+
+    data_02087674 = 0;
+    for (i = 0; i < 2; i++) {
+        data_02087660[i] = 0;
+        data_02087664[i] = 0;
+        data_0208768c[i] = 0;
+        data_02087688[i] = 0;
+        data_02087684[i] = 16;
+        data_02087680[i] = 8;
+        data_0208767c[i] = 0;
+        for (j = 0; j < 4; j++) {
+            data_020876a0[i][j] = 0;
+            data_02087690[i][j] = 0;
+        }
+    }
+    k[0] = 0x100;
+    k[1] = 0x200;
+    k[2] = 0x400;
+    p = data_020876b0;
+    for (i = 0; i < 2; i++, p++) {
+        p->mUnk_04 = 4;
+        p->mUnk_06 = 8;
+        p->mUnk_08 = 16;
+        p->mUnk_0a = 32;
+        p->mUnk_0c = 64;
+        p->mUnk_0e = 128;
+        p->mProjectileMask = k[0];
+        p->mUnk_12 = k[1];
+        p->mUnk_14 = k[2];
+        func_0200a784(data_02085ad4[i], i);
+    }
+}
+
+BOOL func_0200a814(void) {
+    u32 i;
+    u32 j;
+    s32 v;
+    u32 w;
+    u32 b;
+    s32 n;
+
+    for (i = 0; i < 2; i++) {
+        if (data_02087670 != 1) {
+            v = data_02087650[i].mDownBits;
+        } else {
+            v = func_0200a6e4(i);
+        }
+        w = (v & 0xf0) >> 4;
+        data_02087664[i] = v & (v ^ data_02087660[i]);
+        data_02087660[i] = v;
+        data_0208767c[i] = data_020262ec[w];
+        v = data_02087664[i];
+        data_0208768c[i] = 0;
+        for (j = 0; j < 16; j++) {
+            b = 1 << j;
+            if (b & v) {
+                data_0208768c[i] |= b;
+                data_02087688[i] = data_02087684[i];
+            } else if (b & data_02087660[i]) {
+                if (data_02087688[i] != 0) {
+                    data_02087688[i]--;
+                } else {
+                    data_0208768c[i] |= b;
+                    data_02087688[i] = data_02087680[i];
+                }
+            }
+        }
+        n = data_02087674;
+        data_020876a0[i][n] = data_02087660[i];
+        data_02087690[i][n] = v;
+    }
+    data_02087674 = n + 1;
+    if (data_02087674 >= 4) {
+        data_02087674 = 0;
+    }
+    if (data_02087670 != 0 && data_02087668 >= 0xfc0) {
+        return 1;
+    }
+    return 0;
+}
+
+void func_0200a784(u32 a, u32 b) {
+    if (a != 0) {
+        data_020876b0[b].mUnk_00 = 0;
+        data_020876b0[b].mJumpMask = 3;
+        data_020876b0[b].mUnk_14 = 0;
+        data_020876b0[b].mRunMask = 0xc00;
+    } else {
+        data_020876b0[b].mUnk_00 = 0;
+        data_020876b0[b].mJumpMask = 0x401;
+        data_020876b0[b].mUnk_14 = 0;
+        data_020876b0[b].mRunMask = 0x802;
+    }
+}
+
+u32 func_0200a6e4(s32 a) {
+    u32 r;
+    u8 v;
+    if (a != 0) {
+        return 0;
+    }
+    if (data_02087678 == 0) {
+        return 0;
+    }
+    u8 *p = data_0208766c;
+    v = *p;
+    data_0208766c = p + 1;
+    data_02087678--;
+    data_02087668++;
+    r = (u16) (v & 0xf0);
+    if (v & 1) {
+        r |= data_020876b0[0].mRunMask;
+    }
+    if (v & 2) {
+        r |= data_020876b0[0].mJumpMask;
+    }
+    return r;
+}
+
+u16 data_02087660[2];
+u16 data_0208768c[2];
+u16 data_02087688[2];
+u16 data_02087684[2];
+u16 data_02087680[2];
+u16 data_0208767c[2];
+s32 data_02087678;
+s32 data_02087674;
+s32 data_02087670;
+u8 *data_0208766c;
+s32 data_02087668;
+u16 data_02087664[2];
+u16 data_02087690[2][4];
+u16 data_020876a0[2][4];
+Unk020876b0 data_020876b0[2];
