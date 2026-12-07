@@ -23,6 +23,14 @@ static inline BOOL func_ov097_02186c40_inline(HeightBump *p) {
     return p->mUnk_00 == &HeightBump::NopHandler;
 }
 
+static inline BOOL func_ov097_021872d0_inline(ReactiveObject *a) {
+    return a->mGroup == 1;
+}
+
+static inline BOOL func_ov097_021872d0_inline2(ReactiveObject *a) {
+    return a->mGroup == 2;
+}
+
 inline UnkStruct_02019c18::UnkStruct_02019c18() {}
 
 inline UnkStruct_02019c18::~UnkStruct_02019c18() {}
@@ -46,8 +54,7 @@ void UnkStruct_02188984::func_ov097_021872d0() {
         do {
             ReactiveObject *v2 = v1->mUnk_04;
             if (v2 != 0) {
-                BOOL v3 = v2->mGroup == 1;
-                if (v3) {
+                if (func_ov097_021872d0_inline(v2)) {
                     s32 v4 = v1->mUnk_8e;
                     if ((u32) v4 < 2) {
                         s32 v5 = v1->mUnk_18->mFirst;
@@ -75,8 +82,7 @@ void UnkStruct_02188984::func_ov097_021872d0() {
             do {
                 if (!func_ov097_02186c40_inline(v8)) {
                     s32 v10 = v8->mCenterX + mPos.x;
-                    BOOL v11 = v7->mGroup == 1;
-                    if (v11) {
+                    if (func_ov097_021872d0_inline(v7)) {
                         s32 v12 = v7->mPos.x - v10;
                         if (v12 >= -0x10000 && v12 < 0x10000) {
                             PlaneVector v13;
@@ -90,8 +96,7 @@ void UnkStruct_02188984::func_ov097_021872d0() {
                             break;
                         }
                     } else {
-                        BOOL v17 = v7->mGroup == 2;
-                        if (v17) {
+                        if (func_ov097_021872d0_inline2(v7)) {
                             s32 v14 = v7->mPos.x - v10;
                             if (v14 >= -0x10000 && v14 < 0x10000 && v7->mBehaviorState != 5 &&
                                 v7->mKindNumber != 0x42 && v7->mHazardTimer == 0) {
