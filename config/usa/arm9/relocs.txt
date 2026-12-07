@@ -2654,7 +2654,7 @@ from:0x020153cc kind:load to:0x0203bfbc module:main
 from:0x020153d0 kind:load to:0x0203bfd4 module:main
 from:0x020153d4 kind:load to:0x0203c004 module:main
 from:0x020153d8 kind:load to:0x0203c244 module:main
-from:0x020153dc kind:load to:0x0203c2b4 module:main
+from:0x020153dc kind:load to:0x0203c244 add:0x70 module:main
 from:0x020153e8 kind:load to:0x0201518c module:main
 from:0x02015424 kind:arm_call to:0x02014ec8 module:main
 from:0x02015468 kind:arm_call to:0x02014d24 module:main

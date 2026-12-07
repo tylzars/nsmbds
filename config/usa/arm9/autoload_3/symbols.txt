@@ -262,7 +262,7 @@ _ZGVv2$6879 kind:bss addr:0x02089514 local
 data_02089524 kind:bss(size=0x1898) addr:0x02089524
 data_0208adbc kind:bss addr:0x0208adbc
 @1986 kind:bss addr:0x0208adc0 local
-data_0208adcc kind:bss addr:0x0208adcc
+data_0208adcc kind:bss(size=0x3c) addr:0x0208adcc
 gGlyphMaskSelect kind:bss(size=0x1) addr:0x0208ae08
 gCommandRecordIndex kind:bss(size=0x1) addr:0x0208ae0c
 gLineWidthTiles kind:bss(size=0x1) addr:0x0208ae10
@@ -509,8 +509,8 @@ data_0208c0c0 kind:bss addr:0x0208c0c0
 data_0208c3c0 kind:bss(size=0x4c8) addr:0x0208c3c0
 data_0208c8a0 kind:bss addr:0x0208c8a0
 data_0208d0c0 kind:bss addr:0x0208d0c0
-data_0208d8e0 kind:bss addr:0x0208d8e0
-data_0208e7e0 kind:bss addr:0x0208e7e0
+data_0208d8e0 kind:bss(size=0xf00) addr:0x0208d8e0
+data_0208e7e0 kind:bss(size=0x1300) addr:0x0208e7e0
 gBackupBlockString kind:bss addr:0x0208fae0
 gCreatingObjectStep kind:bss(size=0x1) addr:0x0208fae8
 data_0208faec kind:bss(size=0x1) addr:0x0208faec
@@ -681,7 +681,7 @@ PMi_LCDCount kind:bss addr:0x020961e0
 PMi_PostSleepCallbackList kind:bss addr:0x020961e4
 PMi_Work kind:bss addr:0x020961e8
 PMi_Mutex kind:bss addr:0x020961f8
-PMi_RegisterBuffer kind:bss addr:0x02096210
+PMi_RegisterBuffer kind:bss(size=0x28) addr:0x02096210
 rtcInitialized kind:bss(size=0x2) addr:0x02096238
 rtcWork kind:bss addr:0x0209623c
 CARDi_EnableFlag kind:bss(size=0x4) addr:0x02096260

@@ -302,11 +302,12 @@ src/main/code_020141b8.cpp:
 
 // provisional: file name and boundaries
 src/main/code_02017768.cpp:
+    complete
     .text       start:0x02017768 end:0x02018220
-    .rodata     start:0x02026684 end:0x020267c4
-    .data       start:0x0203c2b4 end:0x0203c30c
     .init       start:0x02025c70 end:0x02025ca4
+    .rodata     start:0x02026684 end:0x020267c4
     .ctor       start:0x02039194 end:0x02039198
+    .data       start:0x0203c2b4 end:0x0203c30c
     .autobss_3  start:0x0208adbc end:0x0208ae08
 
 // provisional: file name and boundaries
