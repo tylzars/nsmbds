@@ -29,6 +29,7 @@ src/ov000/code_020a10f0.cpp:
 
 // provisional: file name and boundaries
 src/ov000/code_020a12dc.cpp:
+    complete
     .text       start:0x020a12dc end:0x020a3a5c
     .init       start:0x020c2fdc end:0x020c3144
     .ctor       start:0x020c4e88 end:0x020c4e8c

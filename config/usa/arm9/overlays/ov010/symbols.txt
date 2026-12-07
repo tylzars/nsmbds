@@ -172,8 +172,8 @@ _Z19func_ov010_020d506cv kind:function(arm,size=0x60) addr:0x020d506c
 _Z19func_ov010_020d50ccv kind:function(arm,size=0x54) addr:0x020d50cc
 _ZN18UnkStruct_020d5120D1Ev kind:function(arm,size=0x8c) addr:0x020d5120 weak
 _ZN18UnkStruct_020d5120D0Ev kind:function(arm,size=0x94) addr:0x020d51ac weak
-_ZN18UnkStruct_020d5240D1Ev kind:function(arm,size=0x88) addr:0x020d5240
-_ZN18UnkStruct_020d5240D0Ev kind:function(arm,size=0x90) addr:0x020d52c8
+_ZN18UnkStruct_020d5240D1Ev kind:function(arm,size=0x88) addr:0x020d5240 weak
+_ZN18UnkStruct_020d5240D0Ev kind:function(arm,size=0x90) addr:0x020d52c8 weak
 _ZN18UnkStruct_020d52407ReleaseEv kind:function(arm,size=0x34) addr:0x020d5358
 _ZN18UnkStruct_020d524018NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x020d538c
 _ZN18UnkStruct_020d524010DrawObjectEv kind:function(arm,size=0x8) addr:0x020d5390
@@ -533,8 +533,8 @@ _ZN14ProjectilePool19func_ov010_020e4008Ev kind:function(arm,size=0x8) addr:0x02
 _ZN14ProjectilePoolD0Ev kind:function(arm,size=0x4c) addr:0x020e4010
 _ZN14ProjectilePoolD1Ev kind:function(arm,size=0x44) addr:0x020e405c
 _ZN14ProjectilePoolC1Ev kind:function(arm,size=0x74) addr:0x020e40a0
-__arraydtor$6056 kind:function(arm,size=0x24) addr:0x020e4114
-__arraydtor$6054 kind:function(arm,size=0x24) addr:0x020e4138
+__arraydtor$3321 kind:function(arm,size=0x24) addr:0x020e4114 local
+__arraydtor$3319 kind:function(arm,size=0x24) addr:0x020e4138 local
 _ZN9Transient21AdvanceScatteredPartsEv kind:function(arm,size=0x124) addr:0x020e415c
 _ZN9Transient18DrawScatteredPartsEv kind:function(arm,size=0xf8) addr:0x020e4280
 _ZN9Transient19SetupScatteredPartsEv kind:function(arm,size=0x198) addr:0x020e4378
@@ -1642,7 +1642,7 @@ data_ov010_02121564 kind:data(any) addr:0x02121564
 data_ov010_02121580 kind:data(any) addr:0x02121580
 gShakeOffsetX kind:data(any) addr:0x021215b0
 gShakeOffsetY kind:data(word[15]) addr:0x021215ec
-data_ov010_02121628 kind:data(any) addr:0x02121628
+data_ov010_02121628 kind:data(word[3]) addr:0x02121628
 data_ov010_02121634 kind:data(any) addr:0x02121634
 data_ov010_0212163c kind:data(any) addr:0x0212163c
 data_ov010_02121644 kind:data(any) addr:0x02121644
@@ -1854,7 +1854,7 @@ __sinit_code_020d67cc_ov010.cpp kind:function(arm,size=0x170) addr:0x02123528 lo
 __sinit_code_020d80cc_ov010.cpp kind:function(arm,size=0x150) addr:0x02123698 local
 __sinit_code_020d9ebc_ov010.cpp kind:function(arm,size=0x24) addr:0x021237e8 local
 __sinit_ov010_0212380c kind:function(arm,size=0x58) addr:0x0212380c
-__sinit_ov010_02123864 kind:function(arm,size=0xb4) addr:0x02123864
+__sinit_code_020e2a10_ov010.cpp kind:function(arm,size=0xb4) addr:0x02123864 local
 __sinit_ov010_02123918 kind:function(arm,size=0xfc) addr:0x02123918
 __sinit_code_020f3860.cpp kind:function(arm,size=0x4) addr:0x02123a14 local
 __sinit_code_020f5898.cpp kind:function(arm,size=0x24) addr:0x02123a18 local
@@ -1870,7 +1870,7 @@ __sinit_ov010_02123ad0 kind:function(arm,size=0xec) addr:0x02123ad0
 .p__sinit_code_020d80cc_ov010.cpp kind:data(word) addr:0x02123bcc local
 .p__sinit_code_020d9ebc_ov010.cpp kind:data(word) addr:0x02123bd0 local
 .p__sinit_ov010_0212380c kind:data(word) addr:0x02123bd4
-.p__sinit_ov010_02123864 kind:data(word) addr:0x02123bd8
+.p__sinit_code_020e2a10_ov010.cpp kind:data(word) addr:0x02123bd8 local
 .p__sinit_ov010_02123918 kind:data(word) addr:0x02123bdc
 .p__sinit_code_020f3860.cpp kind:data(word) addr:0x02123be0 local
 .p__sinit_code_020f5898.cpp kind:data(word) addr:0x02123be4 local
@@ -1947,7 +1947,7 @@ data_ov010_02124484 kind:data(word[67]) addr:0x02124484
 @6136 kind:data(any) addr:0x02124598 local
 @6079 kind:data(any) addr:0x021245a0 local
 data_ov010_021245a8 kind:data(any) addr:0x021245a8
-_ZTV18UnkStruct_020d5240 kind:data(any) addr:0x021245b4
+_ZTV18UnkStruct_020d5240 kind:data(word[69]) addr:0x021245b4
 data_ov010_021246c8 kind:data(any) addr:0x021246c8
 data_ov010_021246d4 kind:data(any) addr:0x021246d4
 data_ov010_021247f4 kind:data(any) addr:0x021247f4

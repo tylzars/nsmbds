@@ -145,8 +145,8 @@ _ZN18UnkStruct_0216d77414SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) ad
 _Z19func_ov054_02158574v kind:function(arm,size=0x70) addr:0x02158574
 _ZN18UnkStruct_0216d888D1Ev kind:function(arm,size=0x60) addr:0x021585e4 weak
 _ZN18UnkStruct_0216d888D0Ev kind:function(arm,size=0x68) addr:0x02158644 weak
-_ZN18UnkStruct_0216d9f4D1Ev kind:function(arm,size=0x88) addr:0x021586ac
-_ZN18UnkStruct_0216d9f4D0Ev kind:function(arm,size=0x90) addr:0x02158734
+_ZN18UnkStruct_0216d9f4D1Ev kind:function(arm,size=0x88) addr:0x021586ac weak
+_ZN18UnkStruct_0216d9f4D0Ev kind:function(arm,size=0x90) addr:0x02158734 weak
 _ZN18UnkStruct_0216d9f47ReleaseEv kind:function(arm,size=0x1c) addr:0x021587c4
 _ZN18UnkStruct_0216d9f410DrawObjectEv kind:function(arm,size=0x78) addr:0x021587e0
 _ZN18UnkStruct_0216d9f418AdvanceNormalStateEv kind:function(arm,size=0x58) addr:0x02158858
@@ -162,12 +162,12 @@ _ZN18UnkStruct_0216d9f414SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) ad
 _Z19func_ov054_021592ccv kind:function(arm,size=0x6c) addr:0x021592cc
 _Z19func_ov054_02159338v kind:function(arm,size=0x6c) addr:0x02159338
 _Z19func_ov054_021593a4v kind:function(arm,size=0x60) addr:0x021593a4
-_ZN18UnkStruct_0216dc1cD1Ev kind:function(arm,size=0x94) addr:0x02159404
-_ZN18UnkStruct_0216dc1cD0Ev kind:function(arm,size=0x9c) addr:0x02159498
-_ZN18UnkStruct_0216db08D1Ev kind:function(arm,size=0x94) addr:0x02159534
-_ZN18UnkStruct_0216db08D0Ev kind:function(arm,size=0x9c) addr:0x021595c8
-_ZN18UnkStruct_0216dd70D1Ev kind:function(arm,size=0x88) addr:0x02159664
-_ZN18UnkStruct_0216dd70D0Ev kind:function(arm,size=0x90) addr:0x021596ec
+_ZN18UnkStruct_0216dc1cD1Ev kind:function(arm,size=0x94) addr:0x02159404 weak
+_ZN18UnkStruct_0216dc1cD0Ev kind:function(arm,size=0x9c) addr:0x02159498 weak
+_ZN18UnkStruct_0216db08D1Ev kind:function(arm,size=0x94) addr:0x02159534 weak
+_ZN18UnkStruct_0216db08D0Ev kind:function(arm,size=0x9c) addr:0x021595c8 weak
+_ZN18UnkStruct_0216dd70D1Ev kind:function(arm,size=0x88) addr:0x02159664 weak
+_ZN18UnkStruct_0216dd70D0Ev kind:function(arm,size=0x90) addr:0x021596ec weak
 _ZN18UnkStruct_0216dd707ReleaseEv kind:function(arm,size=0x24) addr:0x0215977c
 _ZN18UnkStruct_0216dd7010DrawObjectEv kind:function(arm,size=0x74) addr:0x021597a0
 _ZN18UnkStruct_0216dd7016AdvanceOnExecuteEv kind:function(arm,size=0x44) addr:0x02159814
@@ -587,8 +587,8 @@ data_ov054_0216c0e8 kind:data(word[8]) addr:0x0216c0e8
 data_ov054_0216c108 kind:data(any) addr:0x0216c108
 data_ov054_0216c10c kind:data(any) addr:0x0216c10c
 data_ov054_0216c114 kind:data(any) addr:0x0216c114
-data_ov054_0216c120 kind:data(any) addr:0x0216c120
-data_ov054_0216c130 kind:data(any) addr:0x0216c130
+data_ov054_0216c120 kind:data(word[4]) addr:0x0216c120
+data_ov054_0216c130 kind:data(word) addr:0x0216c130
 gChildKindIds kind:data(any) addr:0x0216c134
 data_ov054_0216c13c kind:data(any) addr:0x0216c13c
 data_ov054_0216c148 kind:data(any) addr:0x0216c148
@@ -643,8 +643,8 @@ __sinit_code_02156668_ov054.cpp kind:function(arm,size=0x24) addr:0x0216c5e0 loc
 __sinit_code_02156d94_ov054.cpp kind:function(arm,size=0x24) addr:0x0216c604 local
 __sinit_code_021571e0_ov054.cpp kind:function(arm,size=0x50) addr:0x0216c628 local
 __sinit_code_02157a40_ov054.cpp kind:function(arm,size=0x68) addr:0x0216c678 local
-__sinit_ov054_0216c6e0 kind:function(arm,size=0x68) addr:0x0216c6e0
-__sinit_ov054_0216c748 kind:function(arm,size=0x68) addr:0x0216c748
+__sinit_code_021586ac_ov054.cpp kind:function(arm,size=0x68) addr:0x0216c6e0 local
+__sinit_code_02159664_ov054.cpp kind:function(arm,size=0x68) addr:0x0216c748 local
 __sinit_code_0215d25c_ov054.cpp kind:function(arm,size=0x24) addr:0x0216c7b0 local
 __sinit_code_0215f208_ov054.cpp kind:function(arm,size=0x138) addr:0x0216c7d4 local
 __sinit_code_021645f8_ov054.cpp kind:function(arm,size=0xb8) addr:0x0216c90c local
@@ -660,8 +660,8 @@ __sinit_code_02169a28_ov054.cpp kind:function(arm,size=0x150) addr:0x0216cafc lo
 .p__sinit_code_02156d94_ov054.cpp kind:data(word) addr:0x0216cc60 local
 .p__sinit_code_021571e0_ov054.cpp kind:data(word) addr:0x0216cc64 local
 .p__sinit_code_02157a40_ov054.cpp kind:data(word) addr:0x0216cc68 local
-.p__sinit_ov054_0216c6e0 kind:data(word) addr:0x0216cc6c
-.p__sinit_ov054_0216c748 kind:data(word) addr:0x0216cc70
+.p__sinit_code_021586ac_ov054.cpp kind:data(word) addr:0x0216cc6c local
+.p__sinit_code_02159664_ov054.cpp kind:data(word) addr:0x0216cc70 local
 .p__sinit_code_0215d25c_ov054.cpp kind:data(word) addr:0x0216cc74 local
 .p__sinit_code_0215f208_ov054.cpp kind:data(word) addr:0x0216cc78 local
 .p__sinit_code_021645f8_ov054.cpp kind:data(word) addr:0x0216cc7c local
@@ -720,14 +720,14 @@ data_ov054_0216d9b8 kind:data(any) addr:0x0216d9b8 ambiguous
 data_ov054_0216d9c4 kind:data(any) addr:0x0216d9c4 ambiguous
 data_ov054_0216d9d0 kind:data(any) addr:0x0216d9d0
 _ZTV18UnkStruct_0216d9f4 kind:data(any) addr:0x0216d9ec
-_ZTV18UnkStruct_0216db08 kind:data(any) addr:0x0216db00
-_ZTV18UnkStruct_0216dc1c kind:data(any) addr:0x0216dc14
+_ZTV18UnkStruct_0216db08 kind:data(any) addr:0x0216db00 weak
+_ZTV18UnkStruct_0216dc1c kind:data(word[69]) addr:0x0216dc14 weak
 @6259 kind:data(any) addr:0x0216dd28 local
 @6261 kind:data(any) addr:0x0216dd30 local
 @6263 kind:data(any) addr:0x0216dd38 local
 data_ov054_0216dd40 kind:data(any) addr:0x0216dd40 ambiguous
 data_ov054_0216dd4c kind:data(any) addr:0x0216dd4c
-_ZTV18UnkStruct_0216dd70 kind:data(any) addr:0x0216dd68
+_ZTV18UnkStruct_0216dd70 kind:data(word[69]) addr:0x0216dd68
 @6639 kind:data(any) addr:0x0216de7c local
 @6560 kind:data(any) addr:0x0216de84 local
 @6631 kind:data(any) addr:0x0216de8c local
@@ -1234,10 +1234,10 @@ data_ov054_02171790 kind:bss addr:0x02171790
 data_ov054_02171798 kind:bss(size=0x8) addr:0x02171798
 data_ov054_021717a0 kind:bss addr:0x021717a0
 data_ov054_021717a8 kind:bss addr:0x021717a8
-data_ov054_021717b0 kind:bss addr:0x021717b0
+data_ov054_021717b0 kind:bss(size=0x8) addr:0x021717b0
 data_ov054_021717b8 kind:bss addr:0x021717b8
 data_ov054_021717c0 kind:bss addr:0x021717c0
-data_ov054_021717c8 kind:bss addr:0x021717c8
+data_ov054_021717c8 kind:bss(size=0x8) addr:0x021717c8
 _ZGVv1$6913 kind:bss addr:0x021717d0 local
 @6916 kind:bss addr:0x021717d4 local
 v1$6913 kind:bss(size=0xb8) addr:0x021717e0 local

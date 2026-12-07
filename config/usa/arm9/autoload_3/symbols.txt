@@ -112,7 +112,7 @@ data_02085c2c kind:bss addr:0x02085c2c
 data_02085c30 kind:bss addr:0x02085c30
 data_02085c34 kind:bss addr:0x02085c34
 data_02085c38 kind:bss(size=0xc0) addr:0x02085c38
-data_02085cf8 kind:bss addr:0x02085cf8
+data_02085cf8 kind:bss(size=0x4) addr:0x02085cf8
 gFileLoadLevel kind:bss(size=0x1) addr:0x02085cfc
 data_02085d00 kind:bss(size=0x2) addr:0x02085d00
 data_02085d04 kind:bss(size=0x2) addr:0x02085d04
@@ -372,7 +372,7 @@ gEmitterPoolEnd kind:bss addr:0x0208b514
 data_0208b518 kind:bss addr:0x0208b518
 gActiveEmitterManager kind:bss addr:0x0208b51c
 gEmitterManagers kind:bss addr:0x0208b520
-data_0208b524 kind:bss addr:0x0208b524
+data_0208b524 kind:bss(size=0x4) addr:0x0208b524
 data_0208b528 kind:bss(size=0x1) addr:0x0208b528
 gKeyHistoryWriteIndex kind:bss(size=0x1) addr:0x0208b52c
 gLatestDownBits kind:bss addr:0x0208b530

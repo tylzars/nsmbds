@@ -75,9 +75,10 @@ src/ov010/code_020d0be4_ov010.cpp:
 
 // provisional: file name and boundaries
 src/ov010/code_020d5240_ov010.cpp:
+    complete
     .text       start:0x020d5240 end:0x020d5894
-    .data       start:0x02124598 end:0x021246c8
     .rodata     start:0x02121628 end:0x02121634
+    .data       start:0x02124598 end:0x021246c8
 
 // provisional: file name and boundaries
 src/ov010/code_020d5894_ov010.cpp:
@@ -230,6 +231,7 @@ src/ov010/code_020e27d4_ov010.cpp:
 
 // provisional: file name and boundaries
 src/ov010/code_020e2a10_ov010.cpp:
+    complete
     .text       start:0x020e2a10 end:0x020e415c
     .init       start:0x02123864 end:0x02123918
     .rodata     start:0x02121878 end:0x021219a8

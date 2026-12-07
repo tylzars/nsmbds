@@ -194,8 +194,8 @@ _ZN14ColliderObjectD2Ev kind:function(arm,size=0x44) addr:0x020a11a8
 _ZN14ColliderObjectD0Ev kind:function(arm,size=0x4c) addr:0x020a11ec
 _ZN14ColliderObjectD1Ev kind:function(arm,size=0x44) addr:0x020a1238
 _ZN14ColliderObjectC2Ev kind:function(arm,size=0x60) addr:0x020a127c
-_ZN18UnkStruct_020a1d3cD1Ev kind:function(arm,size=0x94) addr:0x020a12dc
-_ZN18UnkStruct_020a1d3cD0Ev kind:function(arm,size=0x9c) addr:0x020a1370
+_ZN18UnkStruct_020a1d3cD1Ev kind:function(arm,size=0x94) addr:0x020a12dc weak
+_ZN18UnkStruct_020a1d3cD0Ev kind:function(arm,size=0x9c) addr:0x020a1370 weak
 _Z19func_ov000_020a140cv kind:function(arm,size=0x64) addr:0x020a140c
 _Z19func_ov000_020a1470jj kind:function(arm,size=0xac) addr:0x020a1470
 _Z19func_ov000_020a151cPvii kind:function(arm,size=0x64) addr:0x020a151c
@@ -226,7 +226,7 @@ _ZN18UnkStruct_020a1d3cC1Ev kind:function(arm,size=0xc4) addr:0x020a34a4
 _ZN18UnkStruct_020a1d3c19func_ov000_020a3568Ev kind:function(arm,size=0x1a8) addr:0x020a3568
 _ZN18UnkStruct_020a1d3c19func_ov000_020a3710Ev kind:function(arm,size=0x2fc) addr:0x020a3710
 _Z19func_ov000_020a3a0cv kind:function(arm,size=0x2c) addr:0x020a3a0c
-__arraydtor$6866 kind:function(arm,size=0x24) addr:0x020a3a38
+__arraydtor$4600 kind:function(arm,size=0x24) addr:0x020a3a38 local
 _ZN18UnkStruct_020a3a5cD1Ev kind:function(arm,size=0x2c) addr:0x020a3a5c weak
 _ZN18UnkStruct_020a3a5cD0Ev kind:function(arm,size=0x34) addr:0x020a3a88 weak
 _ZN18UnkStruct_020a3a5c10DrawObjectEv kind:function(arm,size=0x1c) addr:0x020a3abc
@@ -770,7 +770,7 @@ data_ov000_020c2ef8 kind:data(any) addr:0x020c2ef8
 data_ov000_020c2f40 kind:data(any) addr:0x020c2f40
 data_ov000_020c2f88 kind:data(any) addr:0x020c2f88
 __sinit_code_020a10f0.cpp kind:function(arm,size=0x4) addr:0x020c2fd8 local
-__sinit_ov000_020c2fdc kind:function(arm,size=0x168) addr:0x020c2fdc
+__sinit_code_020a12dc.cpp kind:function(arm,size=0x168) addr:0x020c2fdc local
 __sinit_code_020a3a5c.cpp kind:function(arm,size=0x50) addr:0x020c3144 local
 __sinit_code_020a489c.cpp kind:function(arm,size=0x288) addr:0x020c3194 local
 __sinit_code_020ab18c.cpp kind:function(arm,size=0x150) addr:0x020c341c local
@@ -778,7 +778,7 @@ __sinit_code_020acd84.cpp kind:function(arm,size=0x109c) addr:0x020c356c local
 __sinit_code_020ba98c.cpp kind:function(arm,size=0x75c) addr:0x020c4608 local
 __sinit_ov000_020c4d64 kind:function(arm,size=0x120) addr:0x020c4d64
 .p__sinit_code_020a10f0.cpp kind:data(word) addr:0x020c4e84 local
-.p__sinit_ov000_020c2fdc kind:data(word) addr:0x020c4e88
+.p__sinit_code_020a12dc.cpp kind:data(word) addr:0x020c4e88 local
 .p__sinit_code_020a3a5c.cpp kind:data(word) addr:0x020c4e8c local
 .p__sinit_code_020a489c.cpp kind:data(word) addr:0x020c4e90 local
 .p__sinit_code_020ab18c.cpp kind:data(word) addr:0x020c4e94 local
@@ -819,7 +819,7 @@ data_ov000_020c6d94 kind:data(any) addr:0x020c6d94
 data_ov000_020c6db4 kind:data(any) addr:0x020c6db4
 data_ov000_020c6ddc kind:data(any) addr:0x020c6ddc
 data_ov000_020c6e0c kind:data(any) addr:0x020c6e0c
-_ZTV18UnkStruct_020a1d3c kind:data(any) addr:0x020c6e5c
+_ZTV18UnkStruct_020a1d3c kind:data(word[20]) addr:0x020c6e5c
 _ZTV18UnkStruct_020a3a5c kind:data(word[20]) addr:0x020c6eac
 data_ov000_020c6efc kind:data(any) addr:0x020c6efc
 @3395 kind:data(any) addr:0x020c6f18 local

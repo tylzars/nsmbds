@@ -27,4 +27,5 @@ src/ov126/code_02099d8c_ov126.cpp:
 
 // provisional: file name and boundaries
 src/ov126/code_0209a618_ov126.cpp:
+    complete
     .text       start:0x0209a618 end:0x0209a758
