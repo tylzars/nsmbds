@@ -9,32 +9,32 @@
 #include "ov010/code_020ced44.h"
 #include "ov010/code_020d0da4.h"
 
-Unk0216d774Fn data_ov054_02171790 = &UnkStruct_0216d774::func_ov054_02158150;
-Unk0216d774Fn data_ov054_02171788 = &UnkStruct_0216d774::func_ov054_02157fc4;
-Unk0216d774Fn data_ov054_02171798 = &UnkStruct_0216d774::func_ov054_02157e38;
+Unk0216d774Fn gRouletteBlockCycleIconFuncEntry = &RouletteBlock::AdvanceCycleIcon;
+Unk0216d774Fn gRouletteBlockBumpUpFuncEntry = &RouletteBlock::AdvanceBumpUp;
+Unk0216d774Fn gRouletteBlockBumpDownFuncEntry = &RouletteBlock::AdvanceBumpDown;
 
-ProcessKindRecord data_ov054_0216d744 = {{func_ov054_02158574, 0x101, 0x89}, 0};
+ProcessKindRecord gRouletteBlockRecord = {{CreateRouletteBlock, 0x101, 0x89}, 0};
 
-extern "C" const u16 data_ov054_0216c0d8[8] = {0, 2, 1, 4, 0, 2, 1, 0x14};
-extern "C" const s32 data_ov054_0216c0e8[8] = {8, 9, 1, 0xb, 8, 9, 1, 0x19};
+extern "C" const u16 gRouletteBlockImageIndices[8] = {0, 2, 1, 4, 0, 2, 1, 0x14};
+extern "C" const s32 gRouletteBlockContentKinds[8] = {8, 9, 1, 0xb, 8, 9, 1, 0x19};
 
-BoundsRecord data_ov054_0216d750 = {-0xb000,
-                                    0x13000,
-                                    0xa000,
-                                    0,
-                                    RecordContactSlotAndStrikeObject,
-                                    (Unk020abcfcFn) RecordStrikerSlotAndStartBump,
-                                    (Unk020abcfcFn) RecordSideContact};
+BoundsRecord gRouletteBlockBoundsRecord = {-0xb000,
+                                           0x13000,
+                                           0xa000,
+                                           0,
+                                           RecordContactSlotAndStrikeObject,
+                                           (Unk020abcfcFn) RecordStrikerSlotAndStartBump,
+                                           (Unk020abcfcFn) RecordSideContact};
 
 inline Vector::Vector() {}
 
-inline UnkStruct_0216d774::~UnkStruct_0216d774() {}
+inline RouletteBlock::~RouletteBlock() {}
 
-Process *func_ov054_02158574(void) {
-    return new UnkStruct_0216d774;
+Process *CreateRouletteBlock(void) {
+    return new RouletteBlock;
 }
 
-BOOL UnkStruct_0216d774::SetCurrentFunc(Unk0216d774Fn *a) {
+BOOL RouletteBlock::SetCurrentFunc(Unk0216d774Fn *a) {
     if (mCurrentFuncEntry != a) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -47,71 +47,71 @@ BOOL UnkStruct_0216d774::SetCurrentFunc(Unk0216d774Fn *a) {
     return 1;
 }
 
-void UnkStruct_0216d774::AdvanceCurrentFuncOrDefault() {
+void RouletteBlock::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == 0) {
-        SetCurrentFunc(&data_ov054_02171788);
+        SetCurrentFunc(&gRouletteBlockBumpUpFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
-BOOL UnkStruct_0216d774::func_ov054_021582b0() {
-    if (mCurrentFuncEntry == &data_ov054_02171790) {
+BOOL RouletteBlock::TryResolveContacts() {
+    if (mCurrentFuncEntry == &gRouletteBlockCycleIconFuncEntry) {
         s8 v4;
         if (mUnk_411 != 0) {
             s8 v1 = mUnk_40d;
             if (v1 != -1) {
-                mUnk_4c3 = v1;
+                mStrikerSlot = v1;
                 v4 = mUnk_40f;
             }
             v1 = mUnk_40e;
             if (v1 != -1) {
-                mUnk_4c3 = v1;
+                mStrikerSlot = v1;
                 v4 = mUnk_410;
             }
-            mUnk_41c.RemoveFromList();
-            func_ov000_0209eefc(mPos.x, mPos.y + 0x8000, v4, 0, 1, mUnk_4c3, 1);
-            func_020200d4(mUnk_4c3, 10);
+            mBounds.RemoveFromList();
+            func_ov000_0209eefc(mPos.x, mPos.y + 0x8000, v4, 0, 1, mStrikerSlot, 1);
+            func_020200d4(mStrikerSlot, 10);
             RequestEndAndAdjustEntry(0);
             return 1;
         }
         s32 v2 = 0;
         if (mUnk_412 != 0) {
-            mUnk_4c3 = 0;
+            mStrikerSlot = 0;
             s8 v3 = mUnk_407;
             if (v3 != -1) {
-                mUnk_4c3 = v3;
+                mStrikerSlot = v3;
             }
             v3 = mUnk_408;
             if (v3 != -1) {
-                mUnk_4c3 = v3;
+                mStrikerSlot = v3;
             }
-            mUnk_4c0 = 2;
+            mStrikeKind = 2;
             v2 = 1;
         }
         if (mUnk_413 == 2) {
-            mUnk_4c3 = 0;
+            mStrikerSlot = 0;
             s8 v3 = mUnk_405;
             if (v3 != -1) {
-                mUnk_4c3 = v3;
+                mStrikerSlot = v3;
             }
             v3 = mUnk_406;
             if (v3 != -1) {
-                mUnk_4c3 = v3;
+                mStrikerSlot = v3;
             }
-            mUnk_4c0 = 3;
+            mStrikeKind = 3;
             v2 = 2;
         }
         if (v2 != 0) {
             mUnk_4c2 = 0;
             if (v2 == 1) {
-                SetCurrentFunc(&data_ov054_02171788);
+                SetCurrentFunc(&gRouletteBlockBumpUpFuncEntry);
             } else {
-                SetCurrentFunc(&data_ov054_02171798);
+                SetCurrentFunc(&gRouletteBlockBumpDownFuncEntry);
             }
-            if (mUnk_4c1 == 0) {
-                if (data_ov054_0216c0e8[(u16) ((mUnk_4b8 << 2) + mUnk_4ba)] == 2) {
+            if (mIsUsed == 0) {
+                if (gRouletteBlockContentKinds[(u16) ((mIconRow << 2) + mIconIndex)] == 2) {
                     CreateAtPosition();
-                    mUnk_4c1 = 1;
+                    mIsUsed = 1;
                 }
             }
             return 1;
@@ -120,9 +120,9 @@ BOOL UnkStruct_0216d774::func_ov054_021582b0() {
     return 0;
 }
 
-void UnkStruct_0216d774::CreateAtPosition() {
-    s32 v2 = data_ov054_0216c0e8[(u16) ((mUnk_4b8 << 2) + mUnk_4ba)];
-    u8 v3 = mUnk_4c0;
+void RouletteBlock::CreateAtPosition() {
+    s32 v2 = gRouletteBlockContentKinds[(u16) ((mIconRow << 2) + mIconIndex)];
+    u8 v3 = mStrikeKind;
     u8 v4 = mUnk_4c2;
     u32 e = v2 | 0x80000 | (v4 << 31) | (v3 << 5);
     Vector v1(mPos);
@@ -134,29 +134,29 @@ void UnkStruct_0216d774::CreateAtPosition() {
     }
 }
 
-BOOL UnkStruct_0216d774::func_ov054_02158150() {
+BOOL RouletteBlock::AdvanceCycleIcon() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mUnk_4bc = 9;
+        mIconTimer = 9;
     } else if (v1 != -1) {
-        if (func_ov054_021582b0() != 0) {
+        if (TryResolveContacts() != 0) {
             return 1;
         }
-        if (mUnk_4c1 == 0) {
-            if (mUnk_4bc != 0) {
-                mUnk_4bc = mUnk_4bc - 1;
+        if (mIsUsed == 0) {
+            if (mIconTimer != 0) {
+                mIconTimer = mIconTimer - 1;
             } else {
-                mUnk_4bc = 9;
-                mUnk_4ba = (mUnk_4ba + 1) & 3;
-                mUnk_4be = data_ov054_0216c0d8[(u16) ((mUnk_4b8 << 2) + mUnk_4ba)];
+                mIconTimer = 9;
+                mIconIndex = (mIconIndex + 1) & 3;
+                mImageIndex = gRouletteBlockImageIndices[(u16) ((mIconRow << 2) + mIconIndex)];
             }
         }
     }
     return 1;
 }
 
-BOOL UnkStruct_0216d774::func_ov054_02157fc4() {
+BOOL RouletteBlock::AdvanceBumpUp() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mVelocity.y = 0x2000;
@@ -179,7 +179,7 @@ BOOL UnkStruct_0216d774::func_ov054_02157fc4() {
         }
         mUnk_3f4.mY = mUnk_3f4.mX;
         AdvancePosByVelocity();
-        func_ov054_021582b0();
+        TryResolveContacts();
         if (mHomeY >= mPos.y) {
             mPos.y = mHomeY;
             mUnk_40b = 0;
@@ -187,9 +187,9 @@ BOOL UnkStruct_0216d774::func_ov054_02157fc4() {
             mUnk_3f4.mX = 0x1000;
             mUnk_3f4.mY = 0x1000;
             gTileMapView->WriteTileValueFromTable((mPos.x - 0x8000) >> 12, -((mPos.y + 0x10000) >> 12), 1, 0);
-            SetPointValue(mUnk_49c.x, mUnk_49c.y, 1);
-            mUnk_4c1 = 1;
-            if (data_ov054_0216c0e8[(u16) ((mUnk_4b8 << 2) + mUnk_4ba)] != 2) {
+            SetPointValue(mPointValuePos.x, mPointValuePos.y, 1);
+            mIsUsed = 1;
+            if (gRouletteBlockContentKinds[(u16) ((mIconRow << 2) + mIconIndex)] != 2) {
                 CreateAtPosition();
             }
             this->RequestEnd();
@@ -198,7 +198,7 @@ BOOL UnkStruct_0216d774::func_ov054_02157fc4() {
     return 1;
 }
 
-BOOL UnkStruct_0216d774::func_ov054_02157e38() {
+BOOL RouletteBlock::AdvanceBumpDown() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mVelocity.y = -0x2000;
@@ -221,7 +221,7 @@ BOOL UnkStruct_0216d774::func_ov054_02157e38() {
         }
         mUnk_3f4.mY = mUnk_3f4.mX;
         AdvancePosByVelocity();
-        func_ov054_021582b0();
+        TryResolveContacts();
         if (mHomeY <= mPos.y) {
             mPos.y = mHomeY;
             mUnk_40b = 0;
@@ -229,9 +229,9 @@ BOOL UnkStruct_0216d774::func_ov054_02157e38() {
             mUnk_3f4.mX = 0x1000;
             mUnk_3f4.mY = 0x1000;
             gTileMapView->WriteTileValueFromTable((mPos.x - 0x8000) >> 12, -((mPos.y + 0x10000) >> 12), 1, 0);
-            SetPointValue(mUnk_49c.x, mUnk_49c.y, 1);
-            mUnk_4c1 = 1;
-            if (data_ov054_0216c0e8[(u16) ((mUnk_4b8 << 2) + mUnk_4ba)] != 2) {
+            SetPointValue(mPointValuePos.x, mPointValuePos.y, 1);
+            mIsUsed = 1;
+            if (gRouletteBlockContentKinds[(u16) ((mIconRow << 2) + mIconIndex)] != 2) {
                 CreateAtPosition();
             }
             this->RequestEnd();
@@ -240,40 +240,40 @@ BOOL UnkStruct_0216d774::func_ov054_02157e38() {
     return 1;
 }
 
-s32 UnkStruct_0216d774::TryInitOnCreate() {
-    mUnk_49c.x = mPos.x;
-    mUnk_49c.y = mPos.y;
-    mUnk_49c.z = mPos.z;
+s32 RouletteBlock::TryInitOnCreate() {
+    mPointValuePos.x = mPos.x;
+    mPointValuePos.y = mPos.y;
+    mPointValuePos.z = mPos.z;
     if (GetPointValue(mPos.x, mPos.y) != 0) {
-        mUnk_4c1 = 1;
+        mIsUsed = 1;
         *data_ov000_020ca2ac |= 1;
         gTileMapView->WriteTileValueFromTable((mPos.x - 0x8000) >> 12, -((mPos.y + 0x10000) >> 12), 1, 0);
         return 0;
     }
-    mUnk_4b8 = mUnk_08 & 0xf;
+    mIconRow = mUnk_08 & 0xf;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mUnk_48c.x = mScale.x;
-    mUnk_48c.y = mScale.y;
-    mUnk_48c.z = mScale.z;
-    mUnk_4ac.mX = 0x1000;
-    mUnk_4ac.mY = 0x1000;
-    mUnk_41c.InitFromRecord(this, &data_ov054_0216d750, 0, 0, &mUnk_48c);
-    mUnk_41c.AddToList();
+    mBoundsScale.x = mScale.x;
+    mBoundsScale.y = mScale.y;
+    mBoundsScale.z = mScale.z;
+    mIconScale.mX = 0x1000;
+    mIconScale.mY = 0x1000;
+    mBounds.InitFromRecord(this, &gRouletteBlockBoundsRecord, 0, 0, &mBoundsScale);
+    mBounds.AddToList();
     mChainCount = 1;
     mHomeY = mPos.y;
-    mUnk_4ba = 0;
-    mUnk_4be = 0;
+    mIconIndex = 0;
+    mImageIndex = 0;
     ((BumpingBlock *) this)->ResetBumpState();
-    SetCurrentFunc(&data_ov054_02171790);
-    UnkStruct_0216d774::DrawObject();
+    SetCurrentFunc(&gRouletteBlockCycleIconFuncEntry);
+    RouletteBlock::DrawObject();
     return 1;
 }
 
-s32 UnkStruct_0216d774::AdvanceOnExecute() {
+s32 RouletteBlock::AdvanceOnExecute() {
     AdvanceCurrentFuncOrDefault();
-    mUnk_41c.RefreshBounds();
+    mBounds.RefreshBounds();
     mUnk_412 = 0;
     mUnk_413 = 0;
     mUnk_405 = -1;
@@ -286,16 +286,17 @@ s32 UnkStruct_0216d774::AdvanceOnExecute() {
     return 1;
 }
 
-s32 UnkStruct_0216d774::DrawObject() {
+s32 RouletteBlock::DrawObject() {
     AddMainOamEntriesScrolled(data_ov011_0212f180[8], mPos.x, mPos.y + mUnk_3f4.mY * 8, 0x20, 0, 0, &mUnk_3f4, 0, 0, 0);
-    if (mUnk_4c1 == 0) {
-        AddMainOamEntriesScrolled(data_ov011_0212f0d8[mUnk_4be], mPos.x,
-                                  mPos.y + MUL_FIXED12_ROUNDED(mUnk_4ac.mY, 0x8000), 0x20, 0, 3, &mUnk_4ac, 0, 0, 0);
+    if (mIsUsed == 0) {
+        AddMainOamEntriesScrolled(data_ov011_0212f0d8[mImageIndex], mPos.x,
+                                  mPos.y + MUL_FIXED12_ROUNDED(mIconScale.mY, 0x8000), 0x20, 0, 3, &mIconScale, 0, 0,
+                                  0);
     }
     return 1;
 }
 
-s32 UnkStruct_0216d774::Release() {
-    mUnk_41c.RemoveFromList();
+s32 RouletteBlock::Release() {
+    mBounds.RemoveFromList();
     return 1;
 }

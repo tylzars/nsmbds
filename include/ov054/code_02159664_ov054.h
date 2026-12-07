@@ -7,13 +7,13 @@ class Process;
 
 struct ProcessKindRecord;
 
-extern BoundsRecord data_ov054_0216dd4c;
-extern Unk0216dd70Fn data_ov054_021717b8;
-extern Unk0216dd70Fn data_ov054_021717c0;
-extern Unk0216dd70Fn data_ov054_021717c8;
+extern BoundsRecord gFlagToggleBlockBoundsRecord;
+extern Unk0216dd70Fn gFlagToggleBlockBumpDownFuncEntry;
+extern Unk0216dd70Fn gFlagToggleBlockBumpUpFuncEntry;
+extern Unk0216dd70Fn gFlagToggleBlockTrackFlagFuncEntry;
 
-Process *func_ov054_02159e6c(void);
+Process *CreateFlagToggleBlock(void);
 
-extern const u8 data_ov054_0216c130[4];
+extern const u8 gFlagToggleBlockImageIndices[4];
 
-extern ProcessKindRecord data_ov054_0216dd40;
+extern ProcessKindRecord gFlagToggleBlockRecord;

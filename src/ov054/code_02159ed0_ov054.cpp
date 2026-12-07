@@ -17,7 +17,7 @@
 #include "code_02059220.h"
 #include "code_0205a094.h"
 
-ProcessKindRecord data_ov054_0216dec4 = {{func_ov054_0215b6f0, 0x104, 0x104}, func_ov054_0215b69c};
+ProcessKindRecord gFlyingBlockRecord = {{CreateFlyingBlock, 0x104, 0x104}, LoadFlyingBlockFiles};
 
 inline Vector::Vector() {}
 
@@ -32,18 +32,18 @@ static inline void func_ov054_0215acd0_inline(Vector &a, s32 b, s32 c, s32 d) {
 }
 
 template <class T> static inline void func_ov054_0215b024_inline(T *a, s32 b) {
-    a->SetCurrentFunc(&T::func_ov054_0215b358, b);
+    a->SetCurrentFunc(&T::AdvanceBumpUp, b);
 }
 
 template <class T> static inline Unk0216ded8Fn func_v9_inline(T *a) {
-    return &T::func_ov054_0215b43c;
+    return &T::AdvanceFlying;
 }
 
-Process *func_ov054_0215b6f0(void) {
-    return new UnkStruct_0216ded8();
+Process *CreateFlyingBlock(void) {
+    return new FlyingBlock();
 }
 
-BOOL func_ov054_0215b69c(void) {
+BOOL LoadFlyingBlockFiles(void) {
     func_02009c64(0x5b4, 0);
     func_02009c64(0x5b3, 0);
     func_02009c64(0xc50b0528, 0);
@@ -51,19 +51,19 @@ BOOL func_ov054_0215b69c(void) {
     return 1;
 }
 
-s32 UnkStruct_0216ded8::TryCreateModelsOrLocateTex() {
+s32 FlyingBlock::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x5b4);
     void *v2 = FindSlotFileData(0x5b3);
-    if (mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
+    if (mPataBlockNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return 0;
     }
-    if (mUnk_49c.InitModelRenderObject(FindSlotFileData(0x529), 0, 0) == 0) {
+    if (mIHatenaNormalNsbmd.InitModelRenderObject(FindSlotFileData(0x529), 0, 0) == 0) {
         return 0;
     }
-    return mUnk_52c.InitModelRenderObject(FindSlotFileData(0xc50b0528), 0, 0) != 0;
+    return mIHatenaBlockNsbmd.InitModelRenderObject(FindSlotFileData(0xc50b0528), 0, 0) != 0;
 }
 
-void UnkStruct_0216ded8::SetCurrentFunc(Unk0216ded8Fn b, s32 c) {
+void FlyingBlock::SetCurrentFunc(Unk0216ded8Fn b, s32 c) {
     if (mCurrentFunc != 0) {
         mCurrentFuncStep = -1;
         (this->*(mCurrentFunc))(c);
@@ -73,13 +73,13 @@ void UnkStruct_0216ded8::SetCurrentFunc(Unk0216ded8Fn b, s32 c) {
     (this->*(mCurrentFunc))(c);
 }
 
-void UnkStruct_0216ded8::AdvanceCurrentFunc(s32 a) {
+void FlyingBlock::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-BOOL UnkStruct_0216ded8::func_ov054_0215b43c(s32 a) {
+BOOL FlyingBlock::AdvanceFlying(s32 a) {
     if (mCurrentFuncStep == 0) {
-        mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
+        mPataBlockNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         u32 v1 = (mUnk_08 >> 20) & 0xf;
@@ -92,12 +92,12 @@ BOOL UnkStruct_0216ded8::func_ov054_0215b43c(s32 a) {
             }
         }
         AdvanceWavePosition();
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mPataBlockNsbmdAndNsbca.mUnk_90.func_0201feb8();
     }
     return 1;
 }
 
-BOOL UnkStruct_0216ded8::func_ov054_0215b358(s32 a) {
+BOOL FlyingBlock::AdvanceBumpUp(s32 a) {
     Vector *v1 = &mPosBeforeWave;
     if (mCurrentFuncStep == 0) {
         mVelocity.x = 0;
@@ -117,48 +117,48 @@ BOOL UnkStruct_0216ded8::func_ov054_0215b358(s32 a) {
             mPos.x = v1->x;
             mPos.y = v1->y;
             mPos.z = v1->z;
-            SetCurrentFunc(&UnkStruct_0216ded8::func_ov054_0215b308, 1);
+            SetCurrentFunc(&FlyingBlock::AdvanceUsedBlock, 1);
         }
     }
     return 1;
 }
 
-BOOL UnkStruct_0216ded8::func_ov054_0215b308(s32 a) {
+BOOL FlyingBlock::AdvanceUsedBlock(s32 a) {
     if (mCurrentFuncStep == 0) {
-        mUnk_6c0.mOptionFlags = 0;
-        mUnk_6c0.mOptionFlags = 0x10;
-        mUnk_5f4 = 1;
+        mBounds.mOptionFlags = 0;
+        mBounds.mOptionFlags = 0x10;
+        mRemovesBoundsOnPause = 1;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        mUnk_5f4 = 2;
+        mRemovesBoundsOnPause = 2;
     }
     return 1;
 }
 
-BOOL UnkStruct_0216ded8::func_ov054_0215b270(s32 a) {
+BOOL FlyingBlock::AdvanceRevealUsedBlock(s32 a) {
     if (mCurrentFuncStep == 0) {
-        mUnk_6c0.mOptionFlags = 0;
-        mUnk_6c0.mOptionFlags = 0x10;
-        mUnk_5f5 = 1;
-        mUnk_5f8 = 0;
+        mBounds.mOptionFlags = 0;
+        mBounds.mOptionFlags = 0x10;
+        mIsFading = 1;
+        mFadeAlpha = 0;
         mUnk_5fc = a;
-        mUnk_5bc = 1;
-        mUnk_5f4 = 1;
+        mIsVisible = 1;
+        mRemovesBoundsOnPause = 1;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        if (mUnk_5f5 != 0) {
-            mUnk_5f8 = mUnk_5f8 + 1;
-            mUnk_5f8 = mUnk_5f8 & 0x1f;
-            if (mUnk_5f8 == 0) {
-                mUnk_5f5 = 0;
+        if (mIsFading != 0) {
+            mFadeAlpha = mFadeAlpha + 1;
+            mFadeAlpha = mFadeAlpha & 0x1f;
+            if (mFadeAlpha == 0) {
+                mIsFading = 0;
             }
         }
-        mUnk_5f4 = 2;
+        mRemovesBoundsOnPause = 2;
     }
     return 1;
 }
 
-BOOL UnkStruct_0216ded8::AdvanceWavePosition() {
+BOOL FlyingBlock::AdvanceWavePosition() {
     s32 v1;
     if (((mUnk_08 >> 28) & 0xf) != 0) {
         v1 = 0;
@@ -182,11 +182,11 @@ BOOL UnkStruct_0216ded8::AdvanceWavePosition() {
     return 1;
 }
 
-BOOL UnkStruct_0216ded8::func_ov054_0215b024(s32 a) {
+BOOL FlyingBlock::TryStartStrike(s32 a) {
     if (mKind == 3) {
-        gTileMapView->MarkTileChanged(mUnk_5dc.mX, mUnk_5dc.mY);
+        gTileMapView->MarkTileChanged(mTilePos.mX, mTilePos.mY);
     }
-    if (func_ov054_0215acd0(a) == 0) {
+    if (TryCreateContent(a) == 0) {
         return 0;
     }
     if (mKind < 4) {
@@ -203,33 +203,33 @@ BOOL UnkStruct_0216ded8::func_ov054_0215b024(s32 a) {
     } else if (((mUnk_08 >> 28) & 0xf) != 0) {
         data_ov000_020ca874 = 0;
     }
-    if (mUnk_5bc == 0) {
-        SetCurrentFunc(&UnkStruct_0216ded8::func_ov054_0215b270, a);
+    if (mIsVisible == 0) {
+        SetCurrentFunc(&FlyingBlock::AdvanceRevealUsedBlock, a);
     } else if (a == 0x80000) {
         func_ov054_0215b024_inline(this, a);
     } else {
-        SetCurrentFunc(&UnkStruct_0216ded8::func_ov054_0215b308, a);
+        SetCurrentFunc(&FlyingBlock::AdvanceUsedBlock, a);
     }
     return 1;
 }
 
-extern "C" const TileBoundsRecord data_ov054_0216c13c = {0xc0000000, 0, 0x20000};
+extern "C" const TileBoundsRecord gFlyingBlockUndersideBounds = {0xc0000000, 0, 0x20000};
 
-BOOL UnkStruct_0216ded8::func_ov054_0215acd0(s32 a) {
-    Unk0216ded8Fn v1 = &UnkStruct_0216ded8::func_ov054_0215b43c;
+BOOL FlyingBlock::TryCreateContent(s32 a) {
+    Unk0216ded8Fn v1 = &FlyingBlock::AdvanceFlying;
     BOOL v2 = mCurrentFunc == v1;
     if (v2 == 0) {
         return 0;
     }
-    Vector v3;
-    Vector v4;
+    Vector contentPosition;
+    Vector burstPosition;
     if (mKind >= 4) {
         if (a == 0x80000) {
-            func_ov054_0215acd0_inline(v3, mPos.x, mPos.y + 0x10000, mPos.z + 0x10000);
-            func_ov054_0215acd0_inline(v4, mPos.x, mPos.y + 0x18000, 0x200000);
+            func_ov054_0215acd0_inline(contentPosition, mPos.x, mPos.y + 0x10000, mPos.z + 0x10000);
+            func_ov054_0215acd0_inline(burstPosition, mPos.x, mPos.y + 0x18000, 0x200000);
         } else if (a == 0xc0000) {
-            func_ov054_0215acd0_inline(v3, mPos.x, mPos.y - 0x10000, mPos.z + 0x10000);
-            func_ov054_0215acd0_inline(v4, mPos.x, mPos.y - 0x18000, 0x200000);
+            func_ov054_0215acd0_inline(contentPosition, mPos.x, mPos.y - 0x10000, mPos.z + 0x10000);
+            func_ov054_0215acd0_inline(burstPosition, mPos.x, mPos.y - 0x18000, 0x200000);
         }
         u32 v5 = (((mUnk_08 >> 24) & 0xf) << 16) & 0xf0000;
         data_ov000_020ca2a4.mUnk_00 = ((Unk0209bf10B *) this)->mUnk_33c;
@@ -240,35 +240,35 @@ BOOL UnkStruct_0216ded8::func_ov054_0215acd0(s32 a) {
         if (data_ov000_020ca2a4.mUnk_00b[1] != 0) {
             data_ov000_020ca2cc.mUnk_00 |= (u64) 1 << (data_ov000_020ca2a4.mUnk_00b[1] - 1);
         }
-        Unk0209bf10B *v6 = CreateObjectByKind(gChildKindIds[mKind - 4], v5 | 0x10000100, &v3);
-        if (v6 == 0) {
+        Unk0209bf10B *childObject = CreateObjectByKind(gChildKindIds[mKind - 4], v5 | 0x10000100, &contentPosition);
+        if (childObject == 0) {
             return 0;
         }
-        func_02022244(v4);
-        StartSoundId(7, &v3);
-        v6->mUnk_33c = data_ov000_020ca2a4.mUnk_00;
-        v6->mUnk_334 = data_ov000_020ca2cc.mUnk_00;
-        mChildId = v6->mUnk_04;
+        func_02022244(burstPosition);
+        StartSoundId(7, &contentPosition);
+        childObject->mUnk_33c = data_ov000_020ca2a4.mUnk_00;
+        childObject->mUnk_334 = data_ov000_020ca2cc.mUnk_00;
+        mChildId = childObject->mUnk_04;
     } else {
         if (a == 0x80000) {
-            func_ov054_0215acd0_inline(v3, mPos.x, mPos.y + 0x3000, mPos.z + 0x10000);
-            func_ov054_0215acd0_inline(v4, mPos.x, mPos.y + 0x18000, 0x200000);
+            func_ov054_0215acd0_inline(contentPosition, mPos.x, mPos.y + 0x3000, mPos.z + 0x10000);
+            func_ov054_0215acd0_inline(burstPosition, mPos.x, mPos.y + 0x18000, 0x200000);
         } else if (a == 0xc0000) {
-            func_ov054_0215acd0_inline(v3, mPos.x, mPos.y, mPos.z + 0x10000);
-            func_ov054_0215acd0_inline(v4, mPos.x, mPos.y - 0x18000, 0x200000);
+            func_ov054_0215acd0_inline(contentPosition, mPos.x, mPos.y, mPos.z + 0x10000);
+            func_ov054_0215acd0_inline(burstPosition, mPos.x, mPos.y - 0x18000, 0x200000);
         }
-        if (mUnk_5bc == 0) {
-            func_02022244(v4);
+        if (mIsVisible == 0) {
+            func_02022244(burstPosition);
         }
-        func_ov000_0209e49c(&v3, mKind, mUnk_5f2, a, 0, 1);
+        func_ov000_0209e49c(&contentPosition, mKind, mStrikerSlot, a, 0, 1);
     }
     return 1;
 }
 
-s32 UnkStruct_0216ded8::TryInitOnCreate() {
-    mUnk_5dc.mX = mPos.x >> 12;
-    mUnk_5dc.mY = -(mPos.y >> 12);
-    if (gTileMapView->IsTileChanged(mUnk_5dc.mX, mUnk_5dc.mY) != 0) {
+s32 FlyingBlock::TryInitOnCreate() {
+    mTilePos.mX = mPos.x >> 12;
+    mTilePos.mY = -(mPos.y >> 12);
+    if (gTileMapView->IsTileChanged(mTilePos.mX, mTilePos.mY) != 0) {
         return 0;
     }
     if (func_v13(0x60, data_0208b720) == 0) {
@@ -299,10 +299,11 @@ s32 UnkStruct_0216ded8::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    func_ov054_0215a9ec();
-    mUnk_608.SetBoundsFromObject(this, &data_ov054_0216c160, &data_ov054_0216c13c, &data_ov054_0216c148, 0);
-    mUnk_5f4 = 0;
-    mUnk_5f5 = 0;
+    SetupBounds();
+    mTileContact.SetBoundsFromObject(this, &gFlyingBlockTopBounds, &gFlyingBlockUndersideBounds,
+                                     &gFlyingBlockSideBounds, 0);
+    mRemovesBoundsOnPause = 0;
+    mIsFading = 0;
     mChildId = 0;
     u32 v2 = (mUnk_08 >> 20) & 0xf;
     if (v2 == 1) {
@@ -316,10 +317,10 @@ s32 UnkStruct_0216ded8::TryInitOnCreate() {
     mBoundsOffset.mY = 0x10;
     mViewBoundsSize.mX = 0;
     mViewBoundsSize.mY = 0;
-    mUnk_5f3 = 0;
+    mIsDestroyed = 0;
     if (((mUnk_08 >> 28) & 0xf) != 0) {
-        mUnk_5bc = 0;
-        func_ov054_0215a29c();
+        mIsVisible = 0;
+        StoreFingerTargetPos();
         if (mKind >= 4) {
             Process *v3 = FindNextObjectOfKind(0xf2, 0);
             if (v3 != 0) {
@@ -327,33 +328,33 @@ s32 UnkStruct_0216ded8::TryInitOnCreate() {
             }
         }
     } else {
-        mUnk_5bc = 1;
+        mIsVisible = 1;
     }
-    SetCurrentFunc(&UnkStruct_0216ded8::func_ov054_0215b43c, 1);
+    SetCurrentFunc(&FlyingBlock::AdvanceFlying, 1);
     return 1;
 }
 
-void UnkStruct_0216ded8::func_ov054_0215a9ec() {
-    BoundsRecord v1;
-    v1.mLeft = -0x8000;
-    v1.mTop = 0xf000;
-    v1.mRight = 0x6000;
-    v1.mBottom = 0;
-    v1.mUnk_10 = func_ov054_0215a6f4;
-    v1.mUndersideContactFunc = (Unk020abcfcFn) func_ov054_0215a8d8;
-    v1.mSideContactFunc = (Unk020abcfcFn) func_ov054_0215a540;
-    mUnk_6c0.InitFromRecord(this, &v1, 0, 0, &mScale);
-    mUnk_6c0.mUnk_60 = 0x40000;
-    mUnk_6c0.mOptionFlags = 0x10;
-    mUnk_6c0.AddToList();
+void FlyingBlock::SetupBounds() {
+    BoundsRecord boundsRecord;
+    boundsRecord.mLeft = -0x8000;
+    boundsRecord.mTop = 0xf000;
+    boundsRecord.mRight = 0x6000;
+    boundsRecord.mBottom = 0;
+    boundsRecord.mUnk_10 = ResolveFlyingBlockTopContact;
+    boundsRecord.mUndersideContactFunc = (Unk020abcfcFn) ResolveFlyingBlockBottomContact;
+    boundsRecord.mSideContactFunc = (Unk020abcfcFn) ResolveFlyingBlockSideContact;
+    mBounds.InitFromRecord(this, &boundsRecord, 0, 0, &mScale);
+    mBounds.mUnk_60 = 0x40000;
+    mBounds.mOptionFlags = 0x10;
+    mBounds.AddToList();
 }
 
-u32 UnkStruct_0216ded8::func_ov054_0215a964() {
+u32 FlyingBlock::RefreshContactBits() {
     u32 v1 = 0;
-    if (mUnk_608.RefreshContactFlags(0) != 0) {
+    if (mTileContact.RefreshContactFlags(0) != 0) {
         v1 |= 1;
     }
-    if (mUnk_608.RefreshTopContactFlags(0) != 0) {
+    if (mTileContact.RefreshTopContactFlags(0) != 0) {
         v1 |= 2;
     }
     u32 *v2;
@@ -362,7 +363,7 @@ u32 UnkStruct_0216ded8::func_ov054_0215a964() {
     } else {
         v2 = 0;
     }
-    u32 v3 = mUnk_608.RefreshSideContactFlags(v2, 0);
+    u32 v3 = mTileContact.RefreshSideContactFlags(v2, 0);
     if ((v3 & 0x15) != 0) {
         v1 |= 4;
     }
@@ -372,44 +373,45 @@ u32 UnkStruct_0216ded8::func_ov054_0215a964() {
     return v1;
 }
 
-void func_ov054_0215a8d8(UnkStruct_0216ded8 *a, SlotPlayer *b) {
+void ResolveFlyingBlockBottomContact(FlyingBlock *a, SlotPlayer *slotPlayer) {
     if (a->mCallbackTimer > 0) {
         return;
     }
-    if (b->mKindNumber != 21) {
+    if (slotPlayer->mKindNumber != 21) {
         return;
     }
-    a->mUnk_5f2 = b->mOwnerSlot;
-    if (!func_ov054_0215a6f4_inline(b->mPower) && b->mVelocity.y >= 0) {
-        a->func_ov054_0215b024(0x80000);
+    a->mStrikerSlot = slotPlayer->mOwnerSlot;
+    if (!func_ov054_0215a6f4_inline(slotPlayer->mPower) && slotPlayer->mVelocity.y >= 0) {
+        a->TryStartStrike(0x80000);
         return;
     }
-    if ((b->mPrevContactFlags & 2) != 0) {
-        a->mUnk_5f4 = 1;
+    if ((slotPlayer->mPrevContactFlags & 2) != 0) {
+        a->mRemovesBoundsOnPause = 1;
         a->mCallbackTimer = 1;
     }
 }
 
-void func_ov054_0215a6f4(UnkStruct_0216ded8 *a, SlotPlayer *b) {
+void ResolveFlyingBlockTopContact(FlyingBlock *a, SlotPlayer *slotPlayer) {
     if (a->mCallbackTimer > 0) {
         return;
     }
-    switch (b->mKindNumber) {
+    switch (slotPlayer->mKindNumber) {
         case 21: {
-            a->mUnk_5f2 = b->mOwnerSlot;
-            if ((b->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0 && !func_ov054_0215a6f4_inline(b->mPower)) {
-                a->func_ov054_0215b024(0xc0000);
+            a->mStrikerSlot = slotPlayer->mOwnerSlot;
+            if ((slotPlayer->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0 &&
+                !func_ov054_0215a6f4_inline(slotPlayer->mPower)) {
+                a->TryStartStrike(0xc0000);
                 return;
             }
-            if ((b->mPrevContactFlags & 2) == 0) {
+            if ((slotPlayer->mPrevContactFlags & 2) == 0) {
                 return;
             }
-            if (func_ov054_0215a6f4_inline(b->mPower)) {
-                b->TryResistCrush();
+            if (func_ov054_0215a6f4_inline(slotPlayer->mPower)) {
+                slotPlayer->TryResistCrush();
                 return;
             }
             a->mCallbackTimer = 0x18;
-            a->mUnk_5f4 = 1;
+            a->mRemovesBoundsOnPause = 1;
             PlaneVector v1;
             s32 v2 = a->mSavedVelocityX;
             if (v2 > 0) {
@@ -421,45 +423,45 @@ void func_ov054_0215a6f4(UnkStruct_0216ded8 *a, SlotPlayer *b) {
             } else {
                 v1 = PlaneVector(0x800, 0);
             }
-            b->mMoveSpeed = v1.mX;
-            b->mTargetSpeed = v1.mX;
+            slotPlayer->mMoveSpeed = v1.mX;
+            slotPlayer->mTargetSpeed = v1.mX;
             break;
         }
         case 54:
         case 123:
-            if (b->mOwnerSlot >= 0) {
-                a->func_ov054_0215b024(0xc0000);
+            if (slotPlayer->mOwnerSlot >= 0) {
+                a->TryStartStrike(0xc0000);
             }
             break;
         case 31: {
-            Vector *v3 = &b->mPos;
-            func_ov054_0215acd0_inline(b->mPos, v3->x, a->mPos.y + 0x8000, v3->z);
+            Vector *v3 = &slotPlayer->mPos;
+            func_ov054_0215acd0_inline(slotPlayer->mPos, v3->x, a->mPos.y + 0x8000, v3->z);
             break;
         }
     }
 }
 
-void func_ov054_0215a540(UnkStruct_0216ded8 *a, SlotPlayer *b) {
+void ResolveFlyingBlockSideContact(FlyingBlock *a, SlotPlayer *slotPlayer) {
     if (a->mCallbackTimer > 0) {
         return;
     }
-    switch (b->mKindNumber) {
+    switch (slotPlayer->mKindNumber) {
         case 21: {
-            if (GetBlueShellSlideKind(b) == 2) {
-                a->func_ov054_0215b024(0x80000);
+            if (GetBlueShellSlideKind(slotPlayer) == 2) {
+                a->TryStartStrike(0x80000);
             }
-            a->func_ov054_0215a964();
+            a->RefreshContactBits();
             s32 v1 = a->mSavedVelocityX;
             s32 v2 = a->mPos.x;
-            s32 v3 = b->mPos.x;
+            s32 v3 = slotPlayer->mPos.x;
             if (v1 < 0) {
                 if (v3 + 0x4000 >= v2 + 0x8000) {
                     return;
                 }
-                if ((b->mPrevContactFlags & 0x400) == 0) {
+                if ((slotPlayer->mPrevContactFlags & 0x400) == 0) {
                     return;
                 }
-                if (a->mUnk_5f4 == 0) {
+                if (a->mRemovesBoundsOnPause == 0) {
                     a->mVelocity.x = 0xa00;
                     a->mCallbackTimer = 1;
                 } else {
@@ -469,10 +471,10 @@ void func_ov054_0215a540(UnkStruct_0216ded8 *a, SlotPlayer *b) {
                 if (v3 - 0x4000 <= v2 - 0x8000) {
                     return;
                 }
-                if ((b->mPrevContactFlags & 0x800) == 0) {
+                if ((slotPlayer->mPrevContactFlags & 0x800) == 0) {
                     return;
                 }
-                if (a->mUnk_5f4 != 0) {
+                if (a->mRemovesBoundsOnPause != 0) {
                     a->mCallbackTimer = 0x20;
                 } else {
                     a->mVelocity.x = -0xa00;
@@ -486,27 +488,27 @@ void func_ov054_0215a540(UnkStruct_0216ded8 *a, SlotPlayer *b) {
         case 94:
         case 95:
         case 123:
-            if (b->mOwnerSlot >= 0) {
-                a->func_ov054_0215b024(0x80000);
+            if (slotPlayer->mOwnerSlot >= 0) {
+                a->TryStartStrike(0x80000);
             }
             break;
     }
 }
 
-BOOL UnkStruct_0216ded8::AdvanceNormalState() {
+BOOL FlyingBlock::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
-    if (mUnk_5bc == 0) {
-        func_ov054_0215a29c();
+    if (mIsVisible == 0) {
+        StoreFingerTargetPos();
     }
     if (mCallbackTimer <= 0) {
-        if ((mUnk_6c0.mContactFlags & 0x20000000) != 0) {
+        if ((mBounds.mContactFlags & 0x20000000) != 0) {
             u8 v8 = data_ov000_020ca850 & 0x24;
             s32 v7 = gCurrentSlot;
             if (v8 != 0) {
                 return 1;
             }
             u32 v1 = func_ov000_0209acd4(this, &mPos) ^ 1;
-            Unk0216ded8Fn v2 = &UnkStruct_0216ded8::func_ov054_0215b308;
+            Unk0216ded8Fn v2 = &FlyingBlock::AdvanceUsedBlock;
             s32 v3;
             BOOL v4 = mCurrentFunc == v2;
             if (v4) {
@@ -518,10 +520,10 @@ BOOL UnkStruct_0216ded8::AdvanceNormalState() {
             AddTransientToPool(0x16, &mPos, 0, 0, mOwnerSlot, v3 | v1);
             StartSoundId(0x177, &mPos);
             if (mKind >= 4) {
-                func_ov054_0215acd0(0xc0000);
+                TryCreateContent(0xc0000);
             }
-            mUnk_5f3 = 1;
-            mUnk_6c0.RemoveFromList();
+            mIsDestroyed = 1;
+            mBounds.RemoveFromList();
             if (((mUnk_08 >> 28) & 0xf) != 0) {
                 data_ov000_020ca874 = 0;
                 if (mKind >= 4) {
@@ -540,19 +542,19 @@ BOOL UnkStruct_0216ded8::AdvanceNormalState() {
             }
             return 1;
         } else {
-            mUnk_6c0.RefreshBounds();
+            mBounds.RefreshBounds();
         }
     } else {
         mCallbackTimer = mCallbackTimer - 1;
-        if (mUnk_5f4 == 0) {
-            mUnk_6c0.RefreshBounds();
+        if (mRemovesBoundsOnPause == 0) {
+            mBounds.RefreshBounds();
             if (mCallbackTimer == 0) {
                 mVelocity.x = mSavedVelocityX;
             }
         } else {
-            mUnk_6c0.RemoveFromList();
+            mBounds.RemoveFromList();
             if (mCallbackTimer == 0) {
-                func_ov054_0215a9ec();
+                SetupBounds();
             }
         }
     }
@@ -560,7 +562,7 @@ BOOL UnkStruct_0216ded8::AdvanceNormalState() {
     return 1;
 }
 
-void UnkStruct_0216ded8::func_ov054_0215a29c() {
+void FlyingBlock::StoreFingerTargetPos() {
     Vector v1(mPos);
     v1.y = v1.y + 0xc000;
     data_ov000_020ca918.x = v1.x;
@@ -569,9 +571,9 @@ void UnkStruct_0216ded8::func_ov054_0215a29c() {
     data_ov000_020ca874 = 1;
 }
 
-s32 UnkStruct_0216ded8::DrawObject() {
+s32 FlyingBlock::DrawObject() {
     Vector v1;
-    if (mUnk_5bc == 1) {
+    if (mIsVisible == 1) {
         v1.x = mPos.x;
         v1.y = mPos.y;
         v1.z = mPos.z;
@@ -579,16 +581,16 @@ s32 UnkStruct_0216ded8::DrawObject() {
         UnkStruct_02019948 *v3;
         BOOL v5 = mCurrentFunc == v2;
         if (v5) {
-            v3 = &mUnk_3f4;
+            v3 = &mPataBlockNsbmdAndNsbca;
         } else {
-            Unk0216ded8Fn v4 = &UnkStruct_0216ded8::func_ov054_0215b358;
+            Unk0216ded8Fn v4 = &FlyingBlock::AdvanceBumpUp;
             BOOL v6 = mCurrentFunc == v4;
             if (v6) {
                 v1.y = v1.y + 0x8000;
-                v3 = &mUnk_49c;
+                v3 = &mIHatenaNormalNsbmd;
             } else {
                 v1.y = v1.y + 0x8000;
-                v3 = &mUnk_52c;
+                v3 = &mIHatenaBlockNsbmd;
             }
         }
         func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
@@ -596,28 +598,28 @@ s32 UnkStruct_0216ded8::DrawObject() {
         func_0205a2d8(v3->mUnk_58, 1, 0x80);
         func_0205a2d8(v3->mUnk_58, 1, 0x400);
         v3->mUnk_60 = data_0208b6e8;
-        if (mUnk_5f5 != 0) {
+        if (mIsFading != 0) {
             func_0205a270(v3->mUnk_58, 1, 0x1f0000);
-            NNS_G3dMdlSetMdlAlphaAll(v3->mUnk_58, mUnk_5f8);
+            NNS_G3dMdlSetMdlAlphaAll(v3->mUnk_58, mFadeAlpha);
         }
         v3->DrawWithScale(&mScale);
     }
     return 1;
 }
 
-extern "C" const TileBoundsRecord data_ov054_0216c148 = {0xc0000000, 0x18000, 0x8000};
+extern "C" const TileBoundsRecord gFlyingBlockSideBounds = {0xc0000000, 0x18000, 0x8000};
 extern "C" const s32 gWaveHoldTimerStartValues[3] = {0, 0x180, 0x199};
 extern "C" const u16 gChildKindIds[4] = {0x6b, 0x42, 0x6c, 0};
-extern "C" const TileBoundsRecord data_ov054_0216c160 = {0xc0000000, 0, -65536};
+extern "C" const TileBoundsRecord gFlyingBlockTopBounds = {0xc0000000, 0, -65536};
 
-void UnkStruct_0216ded8::NotifyEndRequested() {}
+void FlyingBlock::NotifyEndRequested() {}
 
-s32 UnkStruct_0216ded8::Release() {
-    mUnk_6c0.RemoveFromList();
+s32 FlyingBlock::Release() {
+    mBounds.RemoveFromList();
     if (((mUnk_08 >> 28) & 0xf) != 0) {
         data_ov000_020ca874 = 0;
     }
-    if (mUnk_5f3 == 0 && mChildId != 0) {
+    if (mIsDestroyed == 0 && mChildId != 0) {
         Process *v2 = func_0204d6a8(mChildId);
         if (v2 != 0) {
             v2->RequestEnd();
@@ -626,8 +628,8 @@ s32 UnkStruct_0216ded8::Release() {
     return 1;
 }
 
-void UnkStruct_0216ded8::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {}
+void FlyingBlock::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {}
 
-BOOL UnkStruct_0216ded8::TryClaimContactFromPlayer(Collider *a, Collider *b) {
+BOOL FlyingBlock::TryClaimContactFromPlayer(Collider *a, Collider *b) {
     return 1;
 }

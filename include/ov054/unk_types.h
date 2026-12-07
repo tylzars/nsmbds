@@ -98,15 +98,15 @@ extern Unk0217199c data_ov054_0217199c;
 extern const Unk0217199cC data_ov054_0216c3b4[3];
 extern s32 data_ov000_020cacf0;
 
-class UnkStruct_0215d25c;
-typedef BOOL (UnkStruct_0215d25c::*Unk0215d25cFn)();
+class HammerBros;
+typedef BOOL (HammerBros::*Unk0215d25cFn)();
 
 class Collider;
 
-class UnkStruct_0215d25c : public AnimatedModelObject {
+class HammerBros : public AnimatedModelObject {
 public:
-    UnkStruct_0215d25c() {}
-    virtual ~UnkStruct_0215d25c();
+    HammerBros() {}
+    virtual ~HammerBros();
     virtual s32 TryInitOnCreate();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
@@ -125,45 +125,45 @@ public:
     virtual void func_v67();
     virtual void RefreshNodePositionsAfterDraw();
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
-    void func_ov054_0215d7e8(void *a);
-    BOOL func_ov054_0215d7f0();
-    void func_ov054_0215db54();
-    void func_ov054_0215db94();
-    void func_ov054_0215dc18();
-    s32 func_ov054_0215dca0();
-    s32 func_ov054_0215dcd0();
-    void func_ov054_0215dd74();
-    void func_ov054_0215dda4(s32 a);
-    void func_ov054_0215de14();
+    void SetRenderObjectUser(void *a);
+    BOOL AdvanceJumpAndThrowHammers();
+    void AdvanceRotationToFacing();
+    void RefreshFacing();
+    void AdvanceNodeAngle();
+    s32 FindPendingThrow();
+    s32 TakeDueThrow();
+    void UpdateThrowTimers();
+    void AddPendingThrow(s32 a);
+    void CreateRandomContent();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0215d25cFn *a);
 
-    /* 4bc */ UnkStruct_02019948 mUnk_4bc;
+    /* 4bc */ UnkStruct_02019948 mProjectileModel;
     /* 54c */ Unk0215d25cFn *mCurrentFuncEntry;
-    /* 550 */ Vector mUnk_550;
-    /* 560 */ Vector mUnk_560;
-    /* 570 */ Rotation mUnk_570;
-    /* 57c */ s32 mUnk_57c;
+    /* 550 */ Vector mThrowNodePos;
+    /* 560 */ Vector mProjectilePos;
+    /* 570 */ Rotation mProjectileRotation;
+    /* 57c */ s32 mNodeAngleAccumulated;
     /* 580 */ u8 pad_580[4];
-    /* 584 */ s32 mUnk_584;
-    /* 588 */ s32 mUnk_588;
-    /* 58c */ s32 mUnk_58c;
-    /* 590 */ s16 mUnk_590;
-    /* 592 */ u16 mUnk_592;
-    /* 594 */ u16 mUnk_594;
+    /* 584 */ s32 mUpperLimit;
+    /* 588 */ s32 mLowerLimit;
+    /* 58c */ s32 mIsHighJump;
+    /* 590 */ s16 mNodeAngle;
+    /* 592 */ u16 mBackAndForthFrames;
+    /* 594 */ u16 mJumpTimer;
     /* 596 */ u8 pad_596[2];
-    /* 598 */ u16 mUnk_598;
-    /* 59a */ u16 mUnk_59a;
+    /* 598 */ u16 mThrowHoldTimer;
+    /* 59a */ u16 mPaletteIndex;
     /* 59c */ u8 pad_59c[6];
-    /* 5a2 */ u16 mUnk_5a2[3];
+    /* 5a2 */ u16 mThrowTimers[3];
     /* 5a8 */ u8 pad_5a8[6];
-    /* 5ae */ u16 mUnk_5ae;
-    /* 5b0 */ u16 mUnk_5b0;
-    /* 5b2 */ u16 mUnk_5b2;
-    /* 5b4 */ u16 mUnk_5b4;
-    /* 5b6 */ u16 mUnk_5b6;
-    /* 5b8 */ u16 mUnk_5b8;
-    /* 5ba */ u16 mUnk_5ba;
+    /* 5ae */ u16 mIsRotatingToFacing;
+    /* 5b0 */ u16 mIsNodeAngleOverridden;
+    /* 5b2 */ u16 mNodeAngleStep;
+    /* 5b4 */ u16 mDropKind;
+    /* 5b6 */ u16 mThrowStep;
+    /* 5b8 */ u16 mThrowsRemaining;
+    /* 5ba */ u16 mRiseTimer;
     /* 5bc */ s8 mUnk_5bc;
     /* 5bd */ s8 mCurrentFuncStep;
     /* 5be */ u8 pad_5be[2];
@@ -419,110 +419,110 @@ void ResolveBlockColliderContact(Collider *ownCollider, Collider *otherCollider)
 extern const Unk020abcfcFn gBlockTopCallbackByOrientation[2];
 extern const ColliderParams gBlockColliderParams;
 
-class UnkStruct_0216d298;
-typedef BOOL (UnkStruct_0216d298::*Unk0216d298Fn)();
+class EntranceCollider;
+typedef BOOL (EntranceCollider::*Unk0216d298Fn)();
 
-class UnkStruct_0216d298 : public ReactiveObject {
+class EntranceCollider : public ReactiveObject {
 public:
-    virtual ~UnkStruct_0216d298();
+    virtual ~EntranceCollider();
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
     virtual BOOL AdvanceNormalState();
-    BOOL func_ov054_02156124();
-    BOOL func_ov054_02156274();
-    void func_ov054_021564c0(SlotPlayer *a);
+    BOOL AdvanceContactThenStartEntrance();
+    BOOL TryStartOnPlayerContact();
+    void StartEntrance(SlotPlayer *a);
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0216d298Fn *a);
 
-    /* 3f4 */ s32 mUnk_3f4[4];
-    /* 404 */ SlotPlayer *mUnk_404;
+    /* 3f4 */ s32 mColliderRect[4];
+    /* 404 */ SlotPlayer *mContactPlayer;
     /* 408 */ Unk0216d298Fn *mCurrentFuncEntry;
-    /* 40c */ s32 mUnk_40c;
-    /* 410 */ u8 mUnk_410;
-    /* 411 */ u8 mUnk_411;
-    /* 412 */ u16 mUnk_412;
-    /* 414 */ u16 mUnk_414;
-    /* 416 */ u16 mUnk_416;
+    /* 40c */ s32 mAllowsGiant;
+    /* 410 */ u8 mEntryId;
+    /* 411 */ u8 mItemHandle;
+    /* 412 */ u16 mWidthTiles;
+    /* 414 */ u16 mHeightTiles;
+    /* 416 */ u16 mConditionKind;
     /* 418 */ u16 mUnk_418;
-    /* 41a */ u16 mUnk_41a;
-    /* 41c */ u16 mUnk_41c;
-    /* 41e */ u16 mUnk_41e;
-    /* 420 */ u16 mUnk_420;
+    /* 41a */ u16 mTimer;
+    /* 41c */ u16 mTimerKind;
+    /* 41e */ u16 mIsImmediateStart;
+    /* 420 */ u16 mStep;
     /* 422 */ s8 mCurrentFuncStep;
 };
 
-class UnkStruct_0216d3c8;
-typedef BOOL (UnkStruct_0216d3c8::*Unk0216d3c8Fn)();
+class FlagTileRect;
+typedef BOOL (FlagTileRect::*Unk0216d3c8Fn)();
 
-class UnkStruct_0216d3c8 : public ReactiveObject {
+class FlagTileRect : public ReactiveObject {
 public:
-    virtual ~UnkStruct_0216d3c8();
+    virtual ~FlagTileRect();
     virtual s32 TryInitOnCreate();
     virtual BOOL AdvanceNormalState();
-    BOOL func_ov054_02156890();
-    void func_ov054_021569cc(s32 a, s32 b);
+    BOOL AdvanceTrackFlag();
+    void RefreshTiles(s32 a, s32 b);
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0216d3c8Fn *a);
 
     /* 3f4 */ Unk0216d3c8Fn *mCurrentFuncEntry;
-    /* 3f8 */ u64 mUnk_3f8;
-    /* 400 */ u32 mUnk_400;
-    /* 404 */ u32 mUnk_404;
-    /* 408 */ s32 mUnk_408;
-    /* 40c */ u32 mUnk_40c;
-    /* 410 */ u32 mUnk_410;
-    /* 414 */ u32 mUnk_414;
-    /* 418 */ u16 mUnk_418;
+    /* 3f8 */ u64 mPrevFlagBits;
+    /* 400 */ u32 mColumnCount;
+    /* 404 */ u32 mRowCount;
+    /* 408 */ s32 mIsInverted;
+    /* 40c */ u32 mTileIndex;
+    /* 410 */ u32 mEndsAfterChange;
+    /* 414 */ u32 mPattern;
+    /* 418 */ u16 mIsFilled;
     /* 41a */ s8 mCurrentFuncStep;
 };
 
-class UnkStruct_0216d4f0;
-typedef BOOL (UnkStruct_0216d4f0::*Unk0216d4f0Fn)();
+class CoinCreator;
+typedef BOOL (CoinCreator::*Unk0216d4f0Fn)();
 
-class UnkStruct_0216d4f0 : public ReactiveObject {
+class CoinCreator : public ReactiveObject {
 public:
-    virtual ~UnkStruct_0216d4f0();
+    virtual ~CoinCreator();
     virtual s32 TryInitOnCreate();
     virtual BOOL AdvanceNormalState();
-    BOOL func_ov054_02156f44();
+    BOOL AdvanceCreateCoins();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0216d4f0Fn *a);
 
     /* 3f4 */ Unk0216d4f0Fn *mCurrentFuncEntry;
-    /* 3f8 */ u32 mUnk_3f8;
-    /* 3fc */ u32 mUnk_3fc;
-    /* 400 */ u32 mUnk_400;
-    /* 404 */ u32 mUnk_404;
-    /* 408 */ s32 mUnk_408;
+    /* 3f8 */ u32 mUsesGlobalCount;
+    /* 3fc */ u32 mCountRemaining;
+    /* 400 */ u32 mReloadCount;
+    /* 404 */ u32 mObjectParam;
+    /* 408 */ s32 mIsActive;
     /* 40c */ s8 mCurrentFuncStep;
 };
 
-class UnkStruct_0216d620;
-typedef BOOL (UnkStruct_0216d620::*Unk0216d620Fn)();
+class ViewTopObjectCreator;
+typedef BOOL (ViewTopObjectCreator::*Unk0216d620Fn)();
 
-class UnkStruct_0216d620 : public ReactiveObject {
+class ViewTopObjectCreator : public ReactiveObject {
 public:
-    virtual ~UnkStruct_0216d620();
+    virtual ~ViewTopObjectCreator();
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
-    void func_ov054_021572c8();
-    BOOL func_ov054_021573f0();
-    BOOL func_ov054_02157580();
-    void func_ov054_021576e8(SlotPlayer *a);
-    void func_ov054_02157768(s8 a);
+    void RequestEndIfNoPlayerInZone();
+    BOOL AdvanceCreateOnce();
+    BOOL AdvanceCreateInRect();
+    void StartCreatingFor(SlotPlayer *a);
+    void CreateObjectAtViewTop(s8 a);
     s32 GetEmptyChildIndex();
     BOOL IsInsideRect(SlotPlayer *a);
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0216d620Fn *a);
-    static BOOL func_ov054_02157a08();
+    static BOOL NopLoadFiles();
 
     /* 3f4 */ s32 mChildIds[8];
-    /* 414 */ u16 mUnk_414[2];
+    /* 414 */ u16 mObjectKinds[2];
     /* 418 */ Unk0216d620Fn *mCurrentFuncEntry;
-    /* 41c */ SlotPlayer *mUnk_41c[2];
-    /* 424 */ u8 mUnk_424;
-    /* 425 */ u8 mUnk_425;
-    /* 426 */ u8 mUnk_426[2];
+    /* 41c */ SlotPlayer *mPlayers[2];
+    /* 424 */ u8 mKindIndex;
+    /* 425 */ u8 mIsOneShot;
+    /* 426 */ u8 mCreateRemaining[2];
     /* 428 */ u8 pad_428;
     /* 429 */ u8 mRectId;
     /* 42a */ s8 mCurrentFuncStep;
@@ -556,130 +556,130 @@ public:
     /* 419 */ u8 pad_419[3];
 };
 
-class UnkStruct_0216d774;
-typedef BOOL (UnkStruct_0216d774::*Unk0216d774Fn)();
+class RouletteBlock;
+typedef BOOL (RouletteBlock::*Unk0216d774Fn)();
 
-class UnkStruct_0216d774 : public UnkStruct_0216d888 {
+class RouletteBlock : public UnkStruct_0216d888 {
 public:
-    UnkStruct_0216d774() {}
-    virtual ~UnkStruct_0216d774();
+    RouletteBlock() {}
+    virtual ~RouletteBlock();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    BOOL func_ov054_02157e38();
-    BOOL func_ov054_02157fc4();
-    BOOL func_ov054_02158150();
+    BOOL AdvanceBumpDown();
+    BOOL AdvanceBumpUp();
+    BOOL AdvanceCycleIcon();
     void CreateAtPosition();
-    BOOL func_ov054_021582b0();
+    BOOL TryResolveContacts();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0216d774Fn *a);
 
-    /* 41c */ Bounds mUnk_41c;
+    /* 41c */ Bounds mBounds;
     /* 488 */ Unk0216d774Fn *mCurrentFuncEntry;
-    /* 48c */ Vector mUnk_48c;
-    /* 49c */ Vector mUnk_49c;
-    /* 4ac */ PlaneVector mUnk_4ac;
-    /* 4b8 */ u16 mUnk_4b8;
-    /* 4ba */ u16 mUnk_4ba;
-    /* 4bc */ u16 mUnk_4bc;
-    /* 4be */ u16 mUnk_4be;
-    /* 4c0 */ u8 mUnk_4c0;
-    /* 4c1 */ u8 mUnk_4c1;
+    /* 48c */ Vector mBoundsScale;
+    /* 49c */ Vector mPointValuePos;
+    /* 4ac */ PlaneVector mIconScale;
+    /* 4b8 */ u16 mIconRow;
+    /* 4ba */ u16 mIconIndex;
+    /* 4bc */ u16 mIconTimer;
+    /* 4be */ u16 mImageIndex;
+    /* 4c0 */ u8 mStrikeKind;
+    /* 4c1 */ u8 mIsUsed;
     /* 4c2 */ u8 mUnk_4c2;
-    /* 4c3 */ s8 mUnk_4c3;
+    /* 4c3 */ s8 mStrikerSlot;
     /* 4c4 */ s8 mCurrentFuncStep;
     /* 4c5 */ u8 pad_4c5[3];
 };
 
-class UnkStruct_0216d9f4;
-typedef BOOL (UnkStruct_0216d9f4::*Unk0216d9f4Fn)();
+class RotatingBlock;
+typedef BOOL (RotatingBlock::*Unk0216d9f4Fn)();
 
-class UnkStruct_0216d9f4 : public UnkStruct_0216d888 {
+class RotatingBlock : public UnkStruct_0216d888 {
 public:
-    UnkStruct_0216d9f4() {}
-    virtual ~UnkStruct_0216d9f4() {}
+    RotatingBlock() {}
+    virtual ~RotatingBlock() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual BOOL AdvanceNormalState();
-    BOOL func_ov054_02158a94();
-    BOOL func_ov054_02158be8();
-    BOOL func_ov054_02158d3c();
-    BOOL func_ov054_02158e8c();
-    void func_ov054_02159118(SlotPlayer *a);
-    void func_ov054_0215914c();
+    BOOL AdvanceBumpDown();
+    BOOL AdvanceBumpUp();
+    BOOL AdvanceRotating();
+    BOOL ResolveContacts();
+    void DamageSlotPlayer(SlotPlayer *a);
+    void CreateContent();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0216d9f4Fn *a);
 
     /* 41c */ Unk0216d9f4Fn *mCurrentFuncEntry;
-    /* 420 */ Bounds mUnk_420;
-    /* 48c */ Vector mUnk_48c;
-    /* 49c */ PlaneVector mUnk_49c;
-    /* 4a8 */ u32 mUnk_4a8;
-    /* 4ac */ s32 mUnk_4ac;
-    /* 4b0 */ u16 mUnk_4b0;
-    /* 4b2 */ u16 mUnk_4b2;
-    /* 4b4 */ u16 mUnk_4b4;
-    /* 4b6 */ u16 mUnk_4b6;
-    /* 4b8 */ u16 mUnk_4b8;
-    /* 4ba */ u16 mUnk_4ba;
-    /* 4bc */ s8 mUnk_4bc;
+    /* 420 */ Bounds mBounds;
+    /* 48c */ Vector mBoundsScale;
+    /* 49c */ PlaneVector mTilePos;
+    /* 4a8 */ u32 mRotationAngle;
+    /* 4ac */ s32 mContentIndex;
+    /* 4b0 */ u16 mSequenceIndex;
+    /* 4b2 */ u16 mLimitIndex;
+    /* 4b4 */ u16 mIsReversed;
+    /* 4b6 */ u16 mHoldTimer;
+    /* 4b8 */ u16 mIsStopped;
+    /* 4ba */ u16 mStrikeKind;
+    /* 4bc */ s8 mStrikerSlot;
     /* 4bd */ s8 mCurrentFuncStep;
     /* 4be */ u8 pad_4be[2];
 };
 
-class UnkStruct_0216dc1c : public UnkStruct_0216d9f4 {
+class UnkStruct_0216dc1c : public RotatingBlock {
 public:
     UnkStruct_0216dc1c() {}
     virtual ~UnkStruct_0216dc1c() {}
 };
 
-class UnkStruct_0216db08 : public UnkStruct_0216d9f4 {
+class UnkStruct_0216db08 : public RotatingBlock {
 public:
     UnkStruct_0216db08() {}
     virtual ~UnkStruct_0216db08() {}
 };
 
-class UnkStruct_0216dd70;
-typedef BOOL (UnkStruct_0216dd70::*Unk0216dd70Fn)();
+class FlagToggleBlock;
+typedef BOOL (FlagToggleBlock::*Unk0216dd70Fn)();
 
-class UnkStruct_0216dd70 : public UnkStruct_0216d888 {
+class FlagToggleBlock : public UnkStruct_0216d888 {
 public:
-    UnkStruct_0216dd70() {}
-    virtual ~UnkStruct_0216dd70();
+    FlagToggleBlock() {}
+    virtual ~FlagToggleBlock();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    BOOL func_ov054_021599a4();
-    BOOL func_ov054_02159ab8();
-    void func_ov054_02159bc4();
-    BOOL func_ov054_02159c94();
-    BOOL func_ov054_02159d0c();
+    BOOL AdvanceBumpDown();
+    BOOL AdvanceBumpUp();
+    void ToggleFlag();
+    BOOL AdvanceTrackFlag();
+    BOOL TryStartBump();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0216dd70Fn *a);
 
-    /* 41c */ Bounds mUnk_41c;
+    /* 41c */ Bounds mBounds;
     /* 488 */ Unk0216dd70Fn *mCurrentFuncEntry;
     /* 48c */ u64 mFlagMask;
-    /* 494 */ Vector mUnk_494;
+    /* 494 */ Vector mBoundsScale;
     /* 4a4 */ u16 mFlagIndex;
-    /* 4a6 */ u16 mUnk_4a6;
-    /* 4a8 */ u16 mUnk_4a8;
+    /* 4a6 */ u16 mIsFlagSet;
+    /* 4a8 */ u16 mSequenceIndex;
     /* 4aa */ u8 mUnk_4aa;
     /* 4ab */ s8 mCurrentFuncStep;
 };
 
-class UnkStruct_0216ded8;
-typedef BOOL (UnkStruct_0216ded8::*Unk0216ded8Fn)(s32);
+class FlyingBlock;
+typedef BOOL (FlyingBlock::*Unk0216ded8Fn)(s32);
 
 class Collider;
 
-class UnkStruct_0216ded8 : public ReactiveObject {
+class FlyingBlock : public ReactiveObject {
 public:
-    UnkStruct_0216ded8() {}
-    virtual ~UnkStruct_0216ded8() {}
+    FlyingBlock() {}
+    virtual ~FlyingBlock() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -688,45 +688,45 @@ public:
     virtual BOOL AdvanceNormalState();
     virtual BOOL TryClaimContactFromPlayer(Collider *a, Collider *b);
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    void func_ov054_0215a29c();
-    u32 func_ov054_0215a964();
-    void func_ov054_0215a9ec();
-    BOOL func_ov054_0215acd0(s32 a);
-    BOOL func_ov054_0215b024(s32 a);
+    void StoreFingerTargetPos();
+    u32 RefreshContactBits();
+    void SetupBounds();
+    BOOL TryCreateContent(s32 a);
+    BOOL TryStartStrike(s32 a);
     BOOL AdvanceWavePosition();
-    BOOL func_ov054_0215b270(s32 a);
-    BOOL func_ov054_0215b308(s32 a);
-    BOOL func_ov054_0215b358(s32 a);
-    BOOL func_ov054_0215b43c(s32 a);
+    BOOL AdvanceRevealUsedBlock(s32 a);
+    BOOL AdvanceUsedBlock(s32 a);
+    BOOL AdvanceBumpUp(s32 a);
+    BOOL AdvanceFlying(s32 a);
     void AdvanceCurrentFunc(s32 a);
     void SetCurrentFunc(Unk0216ded8Fn b, s32 c);
 
-    /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
-    /* 49c */ UnkStruct_02019948 mUnk_49c;
-    /* 52c */ UnkStruct_02019948 mUnk_52c;
-    /* 5bc */ s8 mUnk_5bc;
+    /* 3f4 */ UnkStruct_020194e0 mPataBlockNsbmdAndNsbca;
+    /* 49c */ UnkStruct_02019948 mIHatenaNormalNsbmd;
+    /* 52c */ UnkStruct_02019948 mIHatenaBlockNsbmd;
+    /* 5bc */ s8 mIsVisible;
     /* 5bd */ u8 pad_5bd[3];
     /* 5c0 */ Unk0216ded8Fn mCurrentFunc;
     /* 5c8 */ s8 mCurrentFuncStep;
     /* 5c9 */ s8 mCallbackTimer;
     /* 5ca */ u8 pad_5ca[2];
     /* 5cc */ Vector mPosBeforeWave;
-    /* 5dc */ PlaneVector mUnk_5dc;
+    /* 5dc */ PlaneVector mTilePos;
     /* 5e8 */ s32 mWaveAngle;
     /* 5ec */ s32 mSavedVelocityX;
     /* 5f0 */ s8 mKind;
     /* 5f1 */ u8 pad_5f1;
-    /* 5f2 */ s8 mUnk_5f2;
-    /* 5f3 */ s8 mUnk_5f3;
-    /* 5f4 */ s8 mUnk_5f4;
-    /* 5f5 */ s8 mUnk_5f5;
+    /* 5f2 */ s8 mStrikerSlot;
+    /* 5f3 */ s8 mIsDestroyed;
+    /* 5f4 */ s8 mRemovesBoundsOnPause;
+    /* 5f5 */ s8 mIsFading;
     /* 5f6 */ u8 pad_5f6[2];
-    /* 5f8 */ u32 mUnk_5f8;
+    /* 5f8 */ u32 mFadeAlpha;
     /* 5fc */ s32 mUnk_5fc;
     /* 600 */ s32 mChildId;
     /* 604 */ s32 mHoldTimer;
-    /* 608 */ TileContact mUnk_608;
-    /* 6c0 */ Bounds mUnk_6c0;
+    /* 608 */ TileContact mTileContact;
+    /* 6c0 */ Bounds mBounds;
 };
 
 struct Unk02018f28E {
@@ -734,14 +734,14 @@ struct Unk02018f28E {
     /* 18 */ u8 pad_18[8];
 };
 
-class UnkStruct_0216e058;
-typedef BOOL (UnkStruct_0216e058::*Unk0216e058Fn)(s32);
-typedef BOOL (UnkStruct_0216e058::*Unk0216e058FnB)();
+class FlyingRandomBlock;
+typedef BOOL (FlyingRandomBlock::*Unk0216e058Fn)(s32);
+typedef BOOL (FlyingRandomBlock::*Unk0216e058FnB)();
 
-class UnkStruct_0216e058 : public ReactiveObject {
+class FlyingRandomBlock : public ReactiveObject {
 public:
-    UnkStruct_0216e058() {}
-    virtual ~UnkStruct_0216e058();
+    FlyingRandomBlock() {}
+    virtual ~FlyingRandomBlock();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -749,51 +749,51 @@ public:
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
     virtual BOOL IsOutsideView();
-    BOOL func_ov054_0215bbdc();
+    BOOL IsFarFromPlayer();
     BOOL func_ov054_0215bc40();
-    BOOL func_ov054_0215bca4();
-    BOOL func_ov054_0215bd6c();
-    BOOL func_ov054_0215cb1c(s32 a);
-    BOOL func_ov054_0215c934(s32 a);
-    s32 func_ov054_0215c824();
-    BOOL func_ov054_0215cbd0();
-    BOOL func_ov054_0215ccb4();
-    void func_ov054_0215c3f4();
-    void func_ov054_0215c490();
-    BOOL func_ov054_0215ccfc(s32 a);
-    BOOL func_ov054_0215cdd8(s32 a);
+    BOOL IsFarFromPlayerOrMovingAway();
+    BOOL IsReadyToEnd();
+    BOOL TryStartStrike(s32 a);
+    BOOL TryCreateContent(s32 a);
+    s32 FindWallSide();
+    BOOL AdvanceWavePosition();
+    BOOL AdvanceUsedBlock();
+    void SetupBounds();
+    void RefreshContentIndex();
+    BOOL AdvanceBumpUp(s32 a);
+    BOOL AdvanceFlying(s32 a);
     void AdvanceCurrentFunc(s32 a);
     void SetCurrentFunc(Unk0216e058Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
-    /* 49c */ UnkStruct_02019948 mUnk_49c;
-    /* 52c */ UnkStruct_02019948 mUnk_52c;
-    /* 5bc */ Unk02018f28E mUnk_5bc;
+    /* 3f4 */ UnkStruct_020194e0 mPataBlockNsbmdAndNsbca;
+    /* 49c */ UnkStruct_02019948 mIHatenaPataNsbmd;
+    /* 52c */ UnkStruct_02019948 mIHatenaBlockNsbmd;
+    /* 5bc */ Unk02018f28E mPataBlockNsbtp;
     /* 5dc */ Unk02018f28E mUnk_5dc;
-    /* 5fc */ Unk0216e058FnB mUnk_5fc;
+    /* 5fc */ Unk0216e058FnB mEndTestFunc;
     /* 604 */ u8 mUnk_604;
-    /* 605 */ s8 mUnk_605;
+    /* 605 */ s8 mRemovesBoundsOnPause;
     /* 606 */ u8 mUnk_606;
     /* 607 */ u8 pad_607[9];
     /* 610 */ Unk0216e058Fn mCurrentFunc;
     /* 618 */ s8 mCurrentFuncStep;
     /* 619 */ u8 pad_619[3];
-    /* 61c */ s32 mUnk_61c;
-    /* 620 */ Vector mUnk_620;
-    /* 630 */ PlaneVector mUnk_630;
-    /* 63c */ s32 mUnk_63c;
-    /* 640 */ s32 mUnk_640;
-    /* 644 */ s8 mUnk_644;
+    /* 61c */ s32 mSavedVelocityX;
+    /* 620 */ Vector mPosBeforeWave;
+    /* 630 */ PlaneVector mTilePos;
+    /* 63c */ s32 mWaveAngle;
+    /* 640 */ s32 mWaveAnglePerCall;
+    /* 644 */ s8 mContentIndex;
     /* 645 */ u8 pad_645;
-    /* 646 */ s8 mUnk_646;
-    /* 647 */ s8 mUnk_647;
-    /* 648 */ s8 mUnk_648;
-    /* 649 */ s8 mUnk_649;
+    /* 646 */ s8 mStrikerSlot;
+    /* 647 */ s8 mCallbackTimer;
+    /* 648 */ s8 mIsDestroyed;
+    /* 649 */ s8 mIsInFlaggedTileOrBelowLimit;
     /* 64a */ u8 pad_64a[2];
-    /* 64c */ s32 mUnk_64c;
-    /* 650 */ s32 mUnk_650;
-    /* 654 */ TileContact mUnk_654;
-    /* 70c */ Bounds mUnk_70c;
+    /* 64c */ s32 mChildId;
+    /* 650 */ s32 mHoldTimer;
+    /* 654 */ TileContact mTileContact;
+    /* 70c */ Bounds mBounds;
 };
 
 struct Unk021700e8 {
@@ -1171,7 +1171,7 @@ public:
     /* 134 */ u8 mUnk_134;
 };
 
-extern u16 data_ov054_02171898;
+extern u16 gHammerBrosTexPlttBase;
 
 extern ValueGauge *data_ov054_021718a4;
 extern Unk0215fe4cFn gGaugeLaunchStateFuncs[2];

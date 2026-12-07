@@ -1,20 +1,20 @@
 #include "ov054/code_02155f04_ov054_pch.h"
 
-ProcessKindRecord data_ov054_0216d284 = {{func_ov054_02156638, 0x57, 0x6e}, 0};
+ProcessKindRecord gEntranceColliderRecord = {{CreateEntranceCollider, 0x57, 0x6e}, 0};
 
-extern "C" const ColliderParams data_ov054_0216c088 = {0, 0, 0x10000, 0x10000, 4, 0, 3, 0xfffe, 0, NULL};
+extern "C" const ColliderParams gEntranceColliderParams = {0, 0, 0x10000, 0x10000, 4, 0, 3, 0xfffe, 0, NULL};
 
 inline Vector::Vector() {}
 
-Unk0216d298Fn data_ov054_02171760 = &UnkStruct_0216d298::func_ov054_02156124;
+Unk0216d298Fn gEntranceColliderFuncEntry = &EntranceCollider::AdvanceContactThenStartEntrance;
 
-inline UnkStruct_0216d298::~UnkStruct_0216d298() {}
+inline EntranceCollider::~EntranceCollider() {}
 
-Process *func_ov054_02156638(void) {
-    return new UnkStruct_0216d298;
+Process *CreateEntranceCollider(void) {
+    return new EntranceCollider;
 }
 
-BOOL UnkStruct_0216d298::SetCurrentFunc(Unk0216d298Fn *a) {
+BOOL EntranceCollider::SetCurrentFunc(Unk0216d298Fn *a) {
     if (mCurrentFuncEntry != a) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -27,36 +27,36 @@ BOOL UnkStruct_0216d298::SetCurrentFunc(Unk0216d298Fn *a) {
     return 1;
 }
 
-void UnkStruct_0216d298::AdvanceCurrentFuncOrDefault() {
+void EntranceCollider::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == 0) {
-        SetCurrentFunc(&data_ov054_02171760);
+        SetCurrentFunc(&gEntranceColliderFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
-void UnkStruct_0216d298::func_ov054_021564c0(SlotPlayer *a) {
-    SetFlatItemIndexAndEntryId(mUnk_410, mUnk_411);
+void EntranceCollider::StartEntrance(SlotPlayer *slotPlayer) {
+    SetFlatItemIndexAndEntryId(mEntryId, mItemHandle);
     if (mUnk_418 != 0) {
-        data_02088f48.mUnk_00.mUnk_5c0[a->mOwnerSlot] = 8;
-        data_0208b098[a->mOwnerSlot] = data_0208b098[a->mOwnerSlot] | 2;
+        data_02088f48.mUnk_00.mUnk_5c0[slotPlayer->mOwnerSlot] = 8;
+        data_0208b098[slotPlayer->mOwnerSlot] = data_0208b098[slotPlayer->mOwnerSlot] | 2;
     }
-    if (mUnk_411 != 0) {
+    if (mItemHandle != 0) {
         func_0201e744();
         return;
     }
-    SetSlotEntryById(gEntryId, a->mOwnerSlot);
-    a->StartStopInPlaceAction();
+    SetSlotEntryById(gEntryId, slotPlayer->mOwnerSlot);
+    slotPlayer->StartStopInPlaceAction();
 }
 
-BOOL UnkStruct_0216d298::func_ov054_02156274() {
+BOOL EntranceCollider::TryStartOnPlayerContact() {
     if ((u16) (mCollider.mUnk_a0 & 1) != 0) {
         SlotPlayer *v1 = func_ov000_020a3d68(&mCollider);
-        if (mUnk_40c == 0) {
+        if (mAllowsGiant == 0) {
             if (v1->mPower == 3) {
                 return 0;
             }
         }
-        if (mUnk_416 == 1) {
+        if (mConditionKind == 1) {
             if ((v1->mUnk_778 & 0x10000) == 0) {
                 return 0;
             }
@@ -64,31 +64,31 @@ BOOL UnkStruct_0216d298::func_ov054_02156274() {
         if (v1->mActionsBlocked != 0) {
             return 0;
         }
-        if (mUnk_416 != 3 && mUnk_41e != 0) {
-            mUnk_420 = 2;
+        if (mConditionKind != 3 && mIsImmediateStart != 0) {
+            mStep = 2;
             v1->StartBlockedWithAnimation(1);
             mGroupMask = mGroupMask & ~4;
             data_ov000_020ca8d0 = data_ov000_020ca8d0 | 1;
-            func_ov054_021564c0(mUnk_404);
+            StartEntrance(mContactPlayer);
             return 1;
         }
         BOOL v5 = func_ov054_02156274_inline2(v1);
         if (v5) {
-            if (mUnk_41c == 0) {
-                mUnk_41a = 0x58;
-                mUnk_41c = 2;
-                mUnk_420 = 1;
-                mUnk_404 = v1;
+            if (mTimerKind == 0) {
+                mTimer = 0x58;
+                mTimerKind = 2;
+                mStep = 1;
+                mContactPlayer = v1;
                 v1->StartBlockedWithAnimation(1);
                 mGroupMask = mGroupMask & ~4;
                 data_ov000_020ca8d0 = data_ov000_020ca8d0 | 1;
             }
         } else {
-            if (mUnk_41c == 0) {
-                mUnk_41a = 10;
-                mUnk_41c = 3;
-                mUnk_420 = 1;
-                mUnk_404 = v1;
+            if (mTimerKind == 0) {
+                mTimer = 10;
+                mTimerKind = 3;
+                mStep = 1;
+                mContactPlayer = v1;
                 v1->StartBlockedWithAnimation(1);
                 mGroupMask = mGroupMask & ~4;
                 data_ov000_020ca8d0 = data_ov000_020ca8d0 | 1;
@@ -102,7 +102,7 @@ BOOL UnkStruct_0216d298::func_ov054_02156274() {
     return 0;
 }
 
-BOOL UnkStruct_0216d298::func_ov054_02156124() {
+BOOL EntranceCollider::AdvanceContactThenStartEntrance() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -116,20 +116,20 @@ BOOL UnkStruct_0216d298::func_ov054_02156124() {
             v2++;
         }
         if (v2 != 0) {
-            if (mUnk_420 == 0) {
-                func_ov054_02156274();
-            } else if (mUnk_420 == 1) {
-                if (mUnk_41a != 0) {
-                    mUnk_41a = mUnk_41a - 1;
+            if (mStep == 0) {
+                TryStartOnPlayerContact();
+            } else if (mStep == 1) {
+                if (mTimer != 0) {
+                    mTimer = mTimer - 1;
                 }
-                if (mUnk_41c == 2 && mUnk_41a == 10) {
-                    Vector v3 = mUnk_404->mPos;
-                    if (mUnk_41e == 0) {
+                if (mTimerKind == 2 && mTimer == 10) {
+                    Vector v3 = mContactPlayer->mPos;
+                    if (mIsImmediateStart == 0) {
                         StartSoundIdStacked(0x16a, &v3);
                     }
                 }
-                if (mUnk_41a == 1) {
-                    func_ov054_021564c0(mUnk_404);
+                if (mTimer == 1) {
+                    StartEntrance(mContactPlayer);
                 }
             }
         }
@@ -137,42 +137,42 @@ BOOL UnkStruct_0216d298::func_ov054_02156124() {
     return 1;
 }
 
-s32 UnkStruct_0216d298::TryInitOnCreate() {
-    mUnk_410 = mUnk_08 & 0xf;
-    mUnk_411 = (mUnk_08 >> 20) & 0xf;
-    mUnk_414 = (mUnk_08 >> 4) & 0xf;
-    mUnk_412 = (mUnk_08 >> 8) & 0xf;
-    mUnk_416 = (mUnk_08 >> 16) & 3;
+s32 EntranceCollider::TryInitOnCreate() {
+    mEntryId = mUnk_08 & 0xf;
+    mItemHandle = (mUnk_08 >> 20) & 0xf;
+    mHeightTiles = (mUnk_08 >> 4) & 0xf;
+    mWidthTiles = (mUnk_08 >> 8) & 0xf;
+    mConditionKind = (mUnk_08 >> 16) & 3;
     mUnk_418 = (mUnk_08 >> 19) & 1;
-    mUnk_40c = (mUnk_08 >> 28) & 0xf;
-    mUnk_41e = (mUnk_08 >> 24) & 0xf;
-    mUnk_41a = 0;
-    mUnk_41c = 0;
-    mUnk_420 = 0;
-    mUnk_412 = mUnk_412 + 1;
-    mUnk_414 = mUnk_414 + 1;
-    s32 v1 = (mUnk_412 << 16) >> 1;
-    s32 v2 = (mUnk_414 << 16) >> 1;
-    mUnk_3f4[0] = v1;
-    mUnk_3f4[1] = -v2;
-    mUnk_3f4[2] = v1;
-    mUnk_3f4[3] = v2;
-    mCollider.SetupCollider(this, &data_ov054_0216c088, 0);
-    mCollider.mUnk_14.mOffsetX = mUnk_3f4[0];
-    mCollider.mUnk_14.mOffsetY = mUnk_3f4[1];
-    mCollider.mUnk_14.mHalfWidth = mUnk_3f4[2];
-    mCollider.mUnk_14.mHalfHeight = mUnk_3f4[3];
+    mAllowsGiant = (mUnk_08 >> 28) & 0xf;
+    mIsImmediateStart = (mUnk_08 >> 24) & 0xf;
+    mTimer = 0;
+    mTimerKind = 0;
+    mStep = 0;
+    mWidthTiles = mWidthTiles + 1;
+    mHeightTiles = mHeightTiles + 1;
+    s32 v1 = (mWidthTiles << 16) >> 1;
+    s32 v2 = (mHeightTiles << 16) >> 1;
+    mColliderRect[0] = v1;
+    mColliderRect[1] = -v2;
+    mColliderRect[2] = v1;
+    mColliderRect[3] = v2;
+    mCollider.SetupCollider(this, &gEntranceColliderParams, 0);
+    mCollider.mUnk_14.mOffsetX = mColliderRect[0];
+    mCollider.mUnk_14.mOffsetY = mColliderRect[1];
+    mCollider.mUnk_14.mHalfWidth = mColliderRect[2];
+    mCollider.mUnk_14.mHalfHeight = mColliderRect[3];
     mCollider.AddToColliderList();
-    SetCurrentFunc(&data_ov054_02171760);
+    SetCurrentFunc(&gEntranceColliderFuncEntry);
     return 1;
 }
 
-BOOL UnkStruct_0216d298::AdvanceNormalState() {
+BOOL EntranceCollider::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
     RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 
-s32 UnkStruct_0216d298::DrawObject() {
+s32 EntranceCollider::DrawObject() {
     return 1;
 }

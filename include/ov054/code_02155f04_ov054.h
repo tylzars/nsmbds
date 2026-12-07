@@ -3,6 +3,6 @@
 struct ProcessKindRecord;
 struct ColliderParams;
 
-extern const ColliderParams data_ov054_0216c088;
+extern const ColliderParams gEntranceColliderParams;
 
-extern ProcessKindRecord data_ov054_0216d284;
+extern ProcessKindRecord gEntranceColliderRecord;

@@ -20,25 +20,26 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-ProcessKindRecord data_ov054_0216e16c = {{func_ov054_0215e34c, 0x45, 0x51}, func_ov054_0215e2c4};
+ProcessKindRecord gHammerBrosRecord = {{CreateHammerBros, 0x45, 0x51}, LoadHammerBrosFilesAndTexPlttBase};
 
-extern "C" const TileBoundsRecord data_ov054_0216c208 = {0, 0x8000, 0x8000};
-extern "C" const s32 data_ov054_0216c1d4[2] = {-16384, -16384};
-extern "C" const TileBoundsRecord data_ov054_0216c1f0 = {0, 0, 0};
-extern "C" const u16 data_ov054_0216c1cc[4] = {0x28, 0x20, 0, 0};
-extern "C" const s16 data_ov054_0216c1c8[2] = {0, -32768};
-extern "C" const s32 data_ov054_0216c1dc[2] = {0x10000, 0};
-extern "C" const TileBoundsRecord data_ov054_0216c1fc = {0, 0, 0x1c000};
-extern "C" const s32 data_ov054_0216c1e4[3] = {0x3000, 0x6000, 0x6000};
-const ColliderParams data_ov054_0216c214 = {0, 0xe000, 0x8000, 0xe000, 4, 0, 0xd3, 0xfffe, 0, func_ov000_02098c78};
-extern "C" const u16 data_ov054_0216c1c4[2] = {0, 0};
+extern "C" const TileBoundsRecord gHammerBrosSideBounds = {0, 0x8000, 0x8000};
+extern "C" const s32 gHammerBrosThrowOffsetXByFacing[2] = {-16384, -16384};
+extern "C" const TileBoundsRecord gHammerBrosTopBounds = {0, 0, 0};
+extern "C" const u16 gHammerBrosRiseTimerByIndex[4] = {0x28, 0x20, 0, 0};
+extern "C" const s16 gHammerBrosProjectileAngleYByFacing[2] = {0, -32768};
+extern "C" const s32 gHammerBrosThrowOffsetZByFacing[2] = {0x10000, 0};
+extern "C" const TileBoundsRecord gHammerBrosUndersideBounds = {0, 0, 0x1c000};
+extern "C" const s32 gHammerBrosJumpVelocityByIndex[3] = {0x3000, 0x6000, 0x6000};
+const ColliderParams gHammerBrosColliderParams = {0, 0xe000, 0x8000, 0xe000, 4,
+                                                  0, 0xd3,   0xfffe, 0,      func_ov000_02098c78};
+extern "C" const u16 gHammerBrosPaletteOffsetByIndex[2] = {0, 0};
 
 inline Vector::Vector() {}
 
-u16 data_ov054_02171898;
-Unk0215d25cFn data_ov054_0217189c = &UnkStruct_0215d25c::func_ov054_0215d7f0;
+u16 gHammerBrosTexPlttBase;
+Unk0215d25cFn gHammerBrosFuncEntry = &HammerBros::AdvanceJumpAndThrowHammers;
 
-inline UnkStruct_0215d25c::~UnkStruct_0215d25c() {}
+inline HammerBros::~HammerBros() {}
 
 void func_ov054_0215e444(void) {
     func_0200dee0((u8 *) data_0208b168[13], 0);
@@ -59,11 +60,11 @@ void func_ov054_0215e3a4(void) {
     CombineCourseLowBits(data_02088bdc.mUnk_20, (u8) data_02088bdc.mUnk_28, data_02085a2c);
 }
 
-Process *func_ov054_0215e34c(void) {
-    return new UnkStruct_0215d25c;
+Process *CreateHammerBros(void) {
+    return new HammerBros;
 }
 
-BOOL func_ov054_0215e2c4(void) {
+BOOL LoadHammerBrosFilesAndTexPlttBase(void) {
     NNSG3dResMdlSet *v1;
     NNSG3dResMdl *v2;
     Unk020207f4A *v3;
@@ -77,14 +78,14 @@ BOOL func_ov054_0215e2c4(void) {
         v3 = OFFSET_PTR(Unk020207f4A, v2, v2->mOfsMat);
         NNSG3dResDictEntryHeader *e2 = OFFSET_PTR(NNSG3dResDictEntryHeader, &v3->mUnk_04, v3->mUnk_04.mOfsEntry);
         v4 = OFFSET_PTR(Unk020207f4B, v3, *(u32 *) e2->mData);
-        data_ov054_02171898 = v4->mUnk_1c;
+        gHammerBrosTexPlttBase = v4->mUnk_1c;
     }
     func_02009c64(0x513, 0);
     func_02009c64(0x527, 0);
     return TRUE;
 }
 
-BOOL UnkStruct_0215d25c::SetCurrentFunc(Unk0215d25cFn *a) {
+BOOL HammerBros::SetCurrentFunc(Unk0215d25cFn *a) {
     if (mCurrentFuncEntry != a) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -97,16 +98,16 @@ BOOL UnkStruct_0215d25c::SetCurrentFunc(Unk0215d25cFn *a) {
     return TRUE;
 }
 
-void UnkStruct_0215d25c::AdvanceCurrentFuncOrDefault() {
+void HammerBros::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == 0) {
-        SetCurrentFunc(&data_ov054_0217189c);
+        SetCurrentFunc(&gHammerBrosFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
-void UnkStruct_0215d25c::ResolveEnemyContact(Collider *a, ReactiveObject *b) {}
+void HammerBros::ResolveEnemyContact(Collider *a, ReactiveObject *b) {}
 
-void UnkStruct_0215d25c::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
+void HammerBros::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     if (mBehaviorState == 2) {
         return;
     }
@@ -130,22 +131,22 @@ void UnkStruct_0215d25c::ResolveContactWithPlayer(Collider *a, ReactiveObject *b
     mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
 }
 
-void UnkStruct_0215d25c::ReactToStomp() {
-    func_ov054_0215de14();
+void HammerBros::ReactToStomp() {
+    CreateRandomContent();
     mCollider.RemoveFromColliderList();
 }
 
-void UnkStruct_0215d25c::ReactToPowerThreeContact() {
+void HammerBros::ReactToPowerThreeContact() {
     ReactiveObject::ReactToPowerThreeContact();
-    func_ov054_0215de14();
+    CreateRandomContent();
 }
 
-void UnkStruct_0215d25c::ReactToGroundPoundDive() {
+void HammerBros::ReactToGroundPoundDive() {
     ReactiveObject::ReactToGroundPoundDive();
-    func_ov054_0215de14();
+    CreateRandomContent();
 }
 
-void UnkStruct_0215d25c::ReactToProjectile() {
+void HammerBros::ReactToProjectile() {
     mFacing = mContactSide;
     mCollider.RemoveFromColliderList();
     if (mScoreKind == 0) {
@@ -156,44 +157,44 @@ void UnkStruct_0215d25c::ReactToProjectile() {
     StartSoundId(0x70, &mPos);
     mTargetVelocity.y = -0x4000;
     StartDefeatedFlight(data_ov000_020c4ed4[mFacing], 0x3000, -0x300, 0);
-    func_ov054_0215de14();
+    CreateRandomContent();
 }
 
-void UnkStruct_0215d25c::ReactToMovingPlayer() {
+void HammerBros::ReactToMovingPlayer() {
     ReactiveObject::ReactToMovingPlayer();
-    func_ov054_0215de14();
+    CreateRandomContent();
 }
 
-void UnkStruct_0215d25c::ReactToPlayerAttack() {
+void HammerBros::ReactToPlayerAttack() {
     ReactiveObject::ReactToPlayerAttack();
-    func_ov054_0215de14();
+    CreateRandomContent();
 }
 
-void UnkStruct_0215d25c::ReactToEnemyContact() {
+void HammerBros::ReactToEnemyContact() {
     ReactiveObject::ReactToEnemyContact();
-    func_ov054_0215de14();
+    CreateRandomContent();
 }
 
-void UnkStruct_0215d25c::ReactToBlueShellSlide() {
+void HammerBros::ReactToBlueShellSlide() {
     ReactiveObject::ReactToBlueShellSlide();
-    func_ov054_0215de14();
+    CreateRandomContent();
 }
 
-s32 UnkStruct_0215d25c::ReactToHazard() {
+s32 HammerBros::ReactToHazard() {
     ReactiveObject::ReactToHazard();
-    func_ov054_0215de14();
+    CreateRandomContent();
 }
 
-void UnkStruct_0215d25c::StartKnockedUpward() {
+void HammerBros::StartKnockedUpward() {
     mCollider.RemoveFromColliderList();
     StartDefeatedFlight(0, 0x2000, -0x300, 0);
-    func_ov054_0215de14();
+    CreateRandomContent();
 }
 
-void UnkStruct_0215d25c::func_ov054_0215de14() {
+void HammerBros::CreateRandomContent() {
     u32 v1 = (u16) (((AdvanceRandomAndSetCaller() & 0x7fff) * 10) >> 15);
     s32 v2;
-    if (mUnk_5b4 == 0) {
+    if (mDropKind == 0) {
         if (v1 <= 2) {
             v2 = 4;
         } else if (v1 <= 5) {
@@ -219,38 +220,38 @@ void UnkStruct_0215d25c::func_ov054_0215de14() {
     func_0201293c(0);
 }
 
-void UnkStruct_0215d25c::func_ov054_0215dda4(s32 a) {
-    if (func_ov054_0215dca0() == -1) {
-        mUnk_5b0 = 1;
-        mUnk_590 = 0x2000;
-        mUnk_57c = 0x2000;
+void HammerBros::AddPendingThrow(s32 a) {
+    if (FindPendingThrow() == -1) {
+        mIsNodeAngleOverridden = 1;
+        mNodeAngle = 0x2000;
+        mNodeAngleAccumulated = 0x2000;
     }
     for (u8 v1 = 0; v1 < 3; v1++) {
-        if (mUnk_5a2[v1] == 0) {
-            mUnk_5a2[v1] = a;
+        if (mThrowTimers[v1] == 0) {
+            mThrowTimers[v1] = a;
             return;
         }
     }
 }
 
-void UnkStruct_0215d25c::func_ov054_0215dd74() {
+void HammerBros::UpdateThrowTimers() {
     for (u8 v1 = 0; v1 < 3; v1++) {
-        if (mUnk_5a2[v1] != 0) {
-            mUnk_5a2[v1] = mUnk_5a2[v1] - 1;
+        if (mThrowTimers[v1] != 0) {
+            mThrowTimers[v1] = mThrowTimers[v1] - 1;
         }
     }
 }
 
-s32 UnkStruct_0215d25c::func_ov054_0215dcd0() {
+s32 HammerBros::TakeDueThrow() {
     for (s32 v1 = 0; v1 < 3; v1++) {
-        if (mUnk_5a2[v1] == 1) {
-            if (mUnk_5ae != 0) {
-                mUnk_5a2[v1]++;
+        if (mThrowTimers[v1] == 1) {
+            if (mIsRotatingToFacing != 0) {
+                mThrowTimers[v1]++;
                 return -1;
             }
-            mUnk_5a2[v1] = 0;
-            if (func_ov054_0215dca0() == -1) {
-                mUnk_5b2 = 1;
+            mThrowTimers[v1] = 0;
+            if (FindPendingThrow() == -1) {
+                mNodeAngleStep = 1;
             }
             return v1;
         }
@@ -258,34 +259,34 @@ s32 UnkStruct_0215d25c::func_ov054_0215dcd0() {
     return -1;
 }
 
-s32 UnkStruct_0215d25c::func_ov054_0215dca0() {
+s32 HammerBros::FindPendingThrow() {
     for (s32 v1 = 0; v1 < 3; v1++) {
-        if (mUnk_5a2[v1] != 0) {
+        if (mThrowTimers[v1] != 0) {
             return v1;
         }
     }
     return -1;
 }
 
-void UnkStruct_0215d25c::func_ov054_0215dc18() {
-    if (mUnk_5b2 == 1) {
-        mUnk_57c -= 0x1000;
-        if (mUnk_57c <= -0x8000) {
-            mUnk_57c = -0x8000;
-            mUnk_5b2 = 2;
+void HammerBros::AdvanceNodeAngle() {
+    if (mNodeAngleStep == 1) {
+        mNodeAngleAccumulated -= 0x1000;
+        if (mNodeAngleAccumulated <= -0x8000) {
+            mNodeAngleAccumulated = -0x8000;
+            mNodeAngleStep = 2;
         }
-        mUnk_590 = mUnk_57c;
-    } else if (mUnk_5b2 == 2) {
-        mUnk_57c += 0x1000;
-        if (mUnk_57c >= -0x5000) {
-            mUnk_57c = -0x5000;
-            mUnk_5b2 = 0;
+        mNodeAngle = mNodeAngleAccumulated;
+    } else if (mNodeAngleStep == 2) {
+        mNodeAngleAccumulated += 0x1000;
+        if (mNodeAngleAccumulated >= -0x5000) {
+            mNodeAngleAccumulated = -0x5000;
+            mNodeAngleStep = 0;
         }
-        mUnk_590 = mUnk_57c;
+        mNodeAngle = mNodeAngleAccumulated;
     }
 }
 
-void UnkStruct_0215d25c::func_ov054_0215db94() {
+void HammerBros::RefreshFacing() {
     mFacing = func_ov000_0209acd4(this, &mPos);
     if ((u8) (data_0208b168[0]->mUnk_02 & 0x20) == 0) {
         return;
@@ -293,63 +294,63 @@ void UnkStruct_0215d25c::func_ov054_0215db94() {
     if (data_02085aa4 != 0xfffff) {
         return;
     }
-    SlotPlayer *v1 = FindNearestSlotObject(0, 0);
+    SlotPlayer *nearestSlotObject = FindNearestSlotObject(0, 0);
     mFacing = 0;
-    if (mPos.x >= (v1->mPos.x & 0xfffff)) {
+    if (mPos.x >= (nearestSlotObject->mPos.x & 0xfffff)) {
         mFacing = 1;
     }
 }
 
-void UnkStruct_0215d25c::func_ov054_0215db54() {
-    if (mUnk_5ae == 0) {
+void HammerBros::AdvanceRotationToFacing() {
+    if (mIsRotatingToFacing == 0) {
         return;
     }
     if (AdvanceRotationToLimit(data_ov000_020c4ec8, data_ov000_020c4ed0) != 0) {
-        mUnk_5ae = 0;
+        mIsRotatingToFacing = 0;
     }
 }
 
-BOOL UnkStruct_0215d25c::func_ov054_0215d7f0() {
+BOOL HammerBros::AdvanceJumpAndThrowHammers() {
     s8 v6 = mCurrentFuncStep;
     if (v6 == 0) {
         mModel.StartAnimation(0, 0, 0x1000, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mUnk_5bc = 0;
-        mUnk_5b6 = 0;
-        mUnk_598 = 0;
+        mThrowStep = 0;
+        mThrowHoldTimer = 0;
     } else if (v6 != -1) {
         u8 v1 = mFacing;
-        func_ov054_0215db94();
+        RefreshFacing();
         if (v1 != mFacing) {
-            mUnk_5ae = 1;
+            mIsRotatingToFacing = 1;
         }
-        mUnk_592 = mUnk_592 + 1;
-        if ((mUnk_592 & 0x40) != 0) {
+        mBackAndForthFrames = mBackAndForthFrames + 1;
+        if ((mBackAndForthFrames & 0x40) != 0) {
             mVelocity.x = 0x300;
         } else {
             mVelocity.x = -0x300;
         }
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_5ba == 0) {
+        if (mRiseTimer == 0) {
             if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
                 mVelocity.y = 0;
-                if (mUnk_594 == 0) {
-                    mUnk_594 = ((func_ov000_0209a0e8() >> 16) & 0x3e) + 0xc0;
+                if (mJumpTimer == 0) {
+                    mJumpTimer = ((func_ov000_0209a0e8() >> 16) & 0x3e) + 0xc0;
                     s32 v2 = 0;
-                    if (mUnk_58c != 0) {
+                    if (mIsHighJump != 0) {
                         v2 = 2;
                     } else {
                         s32 v3 = mPos.y;
-                        if (mUnk_588 > v3) {
+                        if (mLowerLimit > v3) {
                             v2 = 1;
                         }
-                        if (mUnk_588 <= v3 && mUnk_584 >= v3) {
+                        if (mLowerLimit <= v3 && mUpperLimit >= v3) {
                             v2 = 1;
                         }
                     }
-                    mVelocity.y = data_ov054_0216c1e4[v2];
-                    mUnk_5ba = data_ov054_0216c1cc[v2];
+                    mVelocity.y = gHammerBrosJumpVelocityByIndex[v2];
+                    mRiseTimer = gHammerBrosRiseTimerByIndex[v2];
                 }
             }
             mUnk_1d0.RefreshSideContactFlags(0, 0);
@@ -357,108 +358,108 @@ BOOL UnkStruct_0215d25c::func_ov054_0215d7f0() {
                 func_v55();
             }
         }
-        if (mUnk_5b6 == 0) {
-            if (mUnk_598 == 0) {
-                mUnk_5b8 = 1;
+        if (mThrowStep == 0) {
+            if (mThrowHoldTimer == 0) {
+                mThrowsRemaining = 1;
                 if (((AdvanceRandomAndSetCaller() & 0x7fff) * 3) >> 15 != 0) {
-                    mUnk_5b8 = 3;
+                    mThrowsRemaining = 3;
                 }
-                mUnk_5b6 = 1;
+                mThrowStep = 1;
             }
-        } else if (mUnk_5b6 == 1) {
-            if (mUnk_598 == 0) {
-                if (mUnk_5ae == 0) {
-                    func_ov054_0215dda4(0x10);
-                    mUnk_5b6 = 2;
+        } else if (mThrowStep == 1) {
+            if (mThrowHoldTimer == 0) {
+                if (mIsRotatingToFacing == 0) {
+                    AddPendingThrow(0x10);
+                    mThrowStep = 2;
                 }
             }
-        } else if (mUnk_5b6 == 2) {
-            mUnk_598 = 0xc;
-        } else if (mUnk_5b6 == 3) {
-            if (mUnk_598 == 0) {
-                mUnk_5b8 = mUnk_5b8 - 1;
-                if (mUnk_5b8 == 0) {
-                    mUnk_5b6 = 0;
-                    mUnk_598 = 0x80;
+        } else if (mThrowStep == 2) {
+            mThrowHoldTimer = 0xc;
+        } else if (mThrowStep == 3) {
+            if (mThrowHoldTimer == 0) {
+                mThrowsRemaining = mThrowsRemaining - 1;
+                if (mThrowsRemaining == 0) {
+                    mThrowStep = 0;
+                    mThrowHoldTimer = 0x80;
                 } else {
-                    mUnk_5b6 = 1;
-                    mUnk_598 = 0x10;
+                    mThrowStep = 1;
+                    mThrowHoldTimer = 0x10;
                 }
             }
         }
-        mUnk_570.mAngleY = data_ov054_0216c1c8[mFacing];
-        if (func_ov054_0215dcd0() != -1) {
-            Vector v4 = mUnk_560;
+        mProjectileRotation.mAngleY = gHammerBrosProjectileAngleYByFacing[mFacing];
+        if (TakeDueThrow() != -1) {
+            Vector v4 = mProjectilePos;
             Vector v5(0x1000, 0x1000, 0x1000);
             AddModelProjectileWithRotation(1, &v4, 0, mFacing | 0x10, &v5, 0);
-            mUnk_5b6 = 3;
+            mThrowStep = 3;
             StartSoundId(0x135, &mPos);
         }
-        func_ov054_0215db54();
+        AdvanceRotationToFacing();
         mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
 
-void UnkStruct_0215d25c::func_ov054_0215d7e8(void *a) {
+void HammerBros::SetRenderObjectUser(void *a) {
     mModel.mRenderObject.mPtrUser = a;
 }
 
-void func_ov054_0215d77c(NNSG3dRS *a) {
+void HammerBrosWriteNodeRotationY(NNSG3dRS *a) {
     if (a->mC[1] != 2) {
         return;
     }
-    UnkStruct_0215d25c *v1 = (UnkStruct_0215d25c *) a->mRenderObj->mPtrUser;
+    HammerBros *v1 = (HammerBros *) a->mRenderObj->mPtrUser;
     if (v1 == 0) {
         return;
     }
-    if (v1->mUnk_5b0 == 0) {
+    if (v1->mIsNodeAngleOverridden == 0) {
         return;
     }
     a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
-    WriteRotationMatrixY(&data_0208b6e8, v1->mUnk_590);
+    WriteRotationMatrixY(&data_0208b6e8, v1->mNodeAngle);
     CopyMatrix(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
 }
 
-void UnkStruct_0215d25c::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
+void HammerBros::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
     mModel.SetRenderObjectCallback(a, 0, 6, 2);
 }
 
-s32 UnkStruct_0215d25c::TryCreateModelsOrLocateTex() {
+s32 HammerBros::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x514);
     void *v2 = FindSlotFileData(0x513);
     if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
-    return mUnk_4bc.InitModelRenderObject(FindSlotFileData(0x527), 0, 0) != 0;
+    return mProjectileModel.InitModelRenderObject(FindSlotFileData(0x527), 0, 0) != 0;
 }
 
-s32 UnkStruct_0215d25c::TryInitOnCreate() {
+s32 HammerBros::TryInitOnCreate() {
     u32 v1 = mUnk_08;
-    mUnk_5b4 = v1 & 0xf;
-    mUnk_58c = (v1 >> 8) & 0xf;
+    mDropKind = v1 & 0xf;
+    mIsHighJump = (v1 >> 8) & 0xf;
     if (func_v13(0x80, data_0208b720) == 0) {
         return FALSE;
     }
-    SetRenderObjectCallback(func_ov054_0215d77c);
-    func_ov054_0215d7e8(this);
-    mUnk_584 = mPos.y + 0x10000;
-    mUnk_588 = mPos.y - 0x10000;
-    func_ov054_0215db94();
+    SetRenderObjectCallback(HammerBrosWriteNodeRotationY);
+    SetRenderObjectUser(this);
+    mUpperLimit = mPos.y + 0x10000;
+    mLowerLimit = mPos.y - 0x10000;
+    RefreshFacing();
     mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
-    mUnk_570.mAngleX = 0;
-    mUnk_570.mAngleY = 0;
-    mUnk_570.mAngleZ = 0;
-    mUnk_5ae = 0;
-    mUnk_590 = 0;
-    mUnk_57c = 0;
-    mUnk_5b0 = 0;
-    mUnk_5b2 = 0;
+    mProjectileRotation.mAngleX = 0;
+    mProjectileRotation.mAngleY = 0;
+    mProjectileRotation.mAngleZ = 0;
+    mIsRotatingToFacing = 0;
+    mNodeAngle = 0;
+    mNodeAngleAccumulated = 0;
+    mIsNodeAngleOverridden = 0;
+    mNodeAngleStep = 0;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mUnk_1d0.SetBoundsFromObject(this, &data_ov054_0216c1f0, &data_ov054_0216c1fc, &data_ov054_0216c208, 0);
-    mCollider.SetupCollider(this, &data_ov054_0216c214, 0);
+    mUnk_1d0.SetBoundsFromObject(this, &gHammerBrosTopBounds, &gHammerBrosUndersideBounds, &gHammerBrosSideBounds, 0);
+    mCollider.SetupCollider(this, &gHammerBrosColliderParams, 0);
     mCollider.AddToColliderList();
     mEndBoundsSize.mX = 0x10;
     mEndBoundsSize.mY = 0x28;
@@ -473,55 +474,55 @@ s32 UnkStruct_0215d25c::TryInitOnCreate() {
     mAlpha = 0xff;
     mIsFogEnabled = 0;
     mUnk_49c = -1;
-    mUnk_59a = 0;
+    mPaletteIndex = 0;
     mVelocity.x = 0;
     mVelocity.y = 0;
     mVelocity.z = 0;
     mScoreKind = 1;
-    mUnk_594 = 0x78;
-    SetCurrentFunc(&data_ov054_0217189c);
+    mJumpTimer = 0x78;
+    SetCurrentFunc(&gHammerBrosFuncEntry);
     return TRUE;
 }
 
-BOOL UnkStruct_0215d25c::AdvanceNormalState() {
-    if (mUnk_594 != 0) {
-        mUnk_594--;
+BOOL HammerBros::AdvanceNormalState() {
+    if (mJumpTimer != 0) {
+        mJumpTimer--;
     }
-    if (mUnk_5ba != 0) {
-        mUnk_5ba--;
+    if (mRiseTimer != 0) {
+        mRiseTimer--;
     }
-    if (mUnk_598 != 0) {
-        mUnk_598--;
+    if (mThrowHoldTimer != 0) {
+        mThrowHoldTimer--;
     }
-    func_ov054_0215dd74();
+    UpdateThrowTimers();
     AdvanceCurrentFuncOrDefault();
-    func_ov054_0215dc18();
+    AdvanceNodeAngle();
     RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 
-void UnkStruct_0215d25c::func_v67() {
+void HammerBros::func_v67() {
     NNSG3dResMatData *v1 = mModel.func_0201980c(0);
-    u16 v2 = data_ov054_0216c1c4[mUnk_59a];
-    v1->mTexPlttBase = v2 + data_ov054_02171898;
+    u16 v2 = gHammerBrosPaletteOffsetByIndex[mPaletteIndex];
+    v1->mTexPlttBase = v2 + gHammerBrosTexPlttBase;
 }
 
-void UnkStruct_0215d25c::RefreshNodePositionsAfterDraw() {
-    mModel.TryGetNodePosition(2, &mUnk_550);
-    mUnk_560.x = mUnk_550.x;
-    mUnk_560.y = mUnk_550.y;
-    mUnk_560.z = mUnk_550.z;
-    if (func_ov054_0215dca0() == -1) {
+void HammerBros::RefreshNodePositionsAfterDraw() {
+    mModel.TryGetNodePosition(2, &mThrowNodePos);
+    mProjectilePos.x = mThrowNodePos.x;
+    mProjectilePos.y = mThrowNodePos.y;
+    mProjectilePos.z = mThrowNodePos.z;
+    if (FindPendingThrow() == -1) {
         return;
     }
-    mUnk_560.x += data_ov054_0216c1d4[mFacing];
-    mUnk_560.y += 0x10000;
-    mUnk_560.z += data_ov054_0216c1dc[mFacing];
-    Rotation v1 = mUnk_570;
-    func_02044814(&data_0208b6e8, mUnk_560.x, mUnk_560.y, mUnk_560.z);
+    mProjectilePos.x += gHammerBrosThrowOffsetXByFacing[mFacing];
+    mProjectilePos.y += 0x10000;
+    mProjectilePos.z += gHammerBrosThrowOffsetZByFacing[mFacing];
+    Rotation v1 = mProjectileRotation;
+    func_02044814(&data_0208b6e8, mProjectilePos.x, mProjectilePos.y, mProjectilePos.z);
     func_02044888(&data_0208b6e8, v1.mAngleY);
     func_020448b4(&data_0208b6e8, v1.mAngleX);
     func_0204485c(&data_0208b6e8, v1.mAngleZ);
-    mUnk_4bc.mUnk_60 = data_0208b6e8;
-    mUnk_4bc.DrawWithScale(&mScale);
+    mProjectileModel.mUnk_60 = data_0208b6e8;
+    mProjectileModel.DrawWithScale(&mScale);
 }

@@ -6,11 +6,11 @@ struct ProcessKindRecord;
 struct BoundsRecord;
 
 extern const u16 data_ov054_0216c108[2];
-extern const u32 data_ov054_0216c10c[2];
-extern const s32 data_ov054_0216c114[3];
-extern const s32 data_ov054_0216c120[4];
+extern const u32 gRotatingBlockAngleLimits[2];
+extern const s32 gRotatingBlockImageIndices[3];
+extern const s32 gRotatingBlockContentKinds[4];
 
-extern ProcessKindRecord data_ov054_0216d9ac;
+extern ProcessKindRecord gRotatingBlockRecord;
 extern ProcessKindRecord data_ov054_0216d9b8;
 extern ProcessKindRecord data_ov054_0216d9c4;
-extern BoundsRecord data_ov054_0216d9d0;
+extern BoundsRecord gRotatingBlockBoundsRecord;

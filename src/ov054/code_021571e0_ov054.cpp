@@ -11,29 +11,30 @@
 #include "ov000/code_020a0500.h"
 #include "ov054/code_021565ac_ov054.h"
 
-Unk0216d620Fn data_ov054_02171780 = &UnkStruct_0216d620::func_ov054_02157580;
-Unk0216d620Fn data_ov054_02171778 = &UnkStruct_0216d620::func_ov054_021573f0;
+Unk0216d620Fn gViewTopInRectFuncEntry = &ViewTopObjectCreator::AdvanceCreateInRect;
+Unk0216d620Fn gViewTopOnceFuncEntry = &ViewTopObjectCreator::AdvanceCreateOnce;
 
-ProcessKindRecord data_ov054_0216d60c = {{func_ov054_02157a10, 0x3e, 0x4c}, UnkStruct_0216d620::func_ov054_02157a08};
+ProcessKindRecord gViewTopObjectCreatorRecord = {{CreateViewTopObjectCreator, 0x3e, 0x4c},
+                                                 ViewTopObjectCreator::NopLoadFiles};
 
-extern "C" const u16 data_ov054_0216c0b0[2] = {0x53, 0x42};
-extern "C" const u16 data_ov054_0216c0b4[2] = {0x42, 0x53};
-extern "C" const s32 data_ov054_0216c0b8[3] = {-65536, 0, 0x10000};
-extern "C" const s32 data_ov054_0216c0c4[5] = {-262144, -131072, 0, 0x20000, 0x40000};
+extern "C" const u16 gViewTopObjectKinds[2] = {0x53, 0x42};
+extern "C" const u16 gViewTopOnceObjectKinds[2] = {0x42, 0x53};
+extern "C" const s32 gViewTopOffsetXByIndex[3] = {-65536, 0, 0x10000};
+extern "C" const s32 gViewTopOffsetXByCount[5] = {-262144, -131072, 0, 0x20000, 0x40000};
 
 inline Vector::Vector() {}
 
-inline UnkStruct_0216d620::~UnkStruct_0216d620() {}
+inline ViewTopObjectCreator::~ViewTopObjectCreator() {}
 
-Process *func_ov054_02157a10(void) {
-    return new UnkStruct_0216d620;
+Process *CreateViewTopObjectCreator(void) {
+    return new ViewTopObjectCreator;
 }
 
-BOOL UnkStruct_0216d620::func_ov054_02157a08() {
+BOOL ViewTopObjectCreator::NopLoadFiles() {
     return 1;
 }
 
-BOOL UnkStruct_0216d620::SetCurrentFunc(Unk0216d620Fn *a) {
+BOOL ViewTopObjectCreator::SetCurrentFunc(Unk0216d620Fn *a) {
     if (mCurrentFuncEntry != a) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -46,14 +47,14 @@ BOOL UnkStruct_0216d620::SetCurrentFunc(Unk0216d620Fn *a) {
     return 1;
 }
 
-void UnkStruct_0216d620::AdvanceCurrentFuncOrDefault() {
+void ViewTopObjectCreator::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == 0) {
-        SetCurrentFunc(&data_ov054_02171780);
+        SetCurrentFunc(&gViewTopInRectFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
-BOOL UnkStruct_0216d620::IsInsideRect(SlotPlayer *a) {
+BOOL ViewTopObjectCreator::IsInsideRect(SlotPlayer *a) {
     s32 v1[4];
     FindZoneRectById(mRectId, v1);
     s32 v3 = v1[0];
@@ -67,7 +68,7 @@ BOOL UnkStruct_0216d620::IsInsideRect(SlotPlayer *a) {
     return 0;
 }
 
-s32 UnkStruct_0216d620::GetEmptyChildIndex() {
+s32 ViewTopObjectCreator::GetEmptyChildIndex() {
     for (s32 i = 0; i < 8; i++) {
         if (mChildIds[i] == 0) {
             return i;
@@ -76,46 +77,46 @@ s32 UnkStruct_0216d620::GetEmptyChildIndex() {
     return -1;
 }
 
-void UnkStruct_0216d620::func_ov054_02157768(s8 a) {
+void ViewTopObjectCreator::CreateObjectAtViewTop(s8 a) {
     Vector v2(0, 0, 0x80000);
     s32 b;
     u32 c;
     v2.y = 0x10000 - gViewTop[a];
     s32 v3 = gViewLeft[a] + (gViewWidth[a] >> 1);
     s32 v1 = 0;
-    if (mUnk_414[a] == 0x42) {
+    if (mObjectKinds[a] == 0x42) {
         v1 = 4;
     }
-    if (mUnk_414[a] == 0x53) {
+    if (mObjectKinds[a] == 0x53) {
         v1 = 1;
     }
-    s32 v4 = GetEmptyChildIndex();
-    if (v4 == -1) {
+    s32 emptyChildIndex = GetEmptyChildIndex();
+    if (emptyChildIndex == -1) {
         return;
     }
     u32 v6 = (AdvanceRandomAndSetCaller() & 0x7fff) * 3;
     c = v6 >> 15;
     c = (s8) c;
-    b = v3 + data_ov054_0216c0c4[mUnk_426[a] - 1];
-    b += data_ov054_0216c0b8[c];
+    b = v3 + gViewTopOffsetXByCount[mCreateRemaining[a] - 1];
+    b += gViewTopOffsetXByIndex[c];
     v2.x = b;
-    Process *v5 = CreateWithStartValues(mUnk_414[a], v1, &v2, 0, 0, 0);
-    if (v5 != 0) {
-        mChildIds[v4] = v5->mId;
+    Process *createdObject = CreateWithStartValues(mObjectKinds[a], v1, &v2, 0, 0, 0);
+    if (createdObject != 0) {
+        mChildIds[emptyChildIndex] = createdObject->mId;
     }
 }
 
-void UnkStruct_0216d620::func_ov054_021576e8(SlotPlayer *a) {
-    s8 v1 = a->mOwnerSlot;
-    if (mUnk_426[v1] != 0) {
+void ViewTopObjectCreator::StartCreatingFor(SlotPlayer *slotPlayer) {
+    s8 v1 = slotPlayer->mOwnerSlot;
+    if (mCreateRemaining[v1] != 0) {
         return;
     }
-    mUnk_426[v1] = 5;
-    mUnk_41c[v1] = a;
-    mUnk_414[v1] = data_ov054_0216c0b0[((AdvanceRandomAndSetCaller() & 0x7fff) * 2) >> 15];
+    mCreateRemaining[v1] = 5;
+    mPlayers[v1] = slotPlayer;
+    mObjectKinds[v1] = gViewTopObjectKinds[((AdvanceRandomAndSetCaller() & 0x7fff) * 2) >> 15];
 }
 
-BOOL UnkStruct_0216d620::func_ov054_02157580() {
+BOOL ViewTopObjectCreator::AdvanceCreateInRect() {
     s32 j;
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
@@ -125,20 +126,20 @@ BOOL UnkStruct_0216d620::func_ov054_02157580() {
             if ((data_ov000_020ca2c0 & 0x1e) != 0) {
                 SlotPlayer *v2 = GetCurrentSlotObject();
                 if (IsInsideRect(v2) != 0) {
-                    func_ov054_021576e8(v2);
+                    StartCreatingFor(v2);
                 }
             }
         } else {
             if ((data_ov000_020ca2c0 & 0xa) != 0) {
                 SlotPlayer *v2 = GetObjectBySlot(0);
                 if (IsInsideRect(v2) != 0) {
-                    func_ov054_021576e8(v2);
+                    StartCreatingFor(v2);
                 }
             }
             if ((data_ov000_020ca2c0 & 0x14) != 0) {
                 SlotPlayer *v2 = GetObjectBySlot(1);
                 if (IsInsideRect(v2) != 0) {
-                    func_ov054_021576e8(v2);
+                    StartCreatingFor(v2);
                 }
             }
         }
@@ -151,42 +152,42 @@ BOOL UnkStruct_0216d620::func_ov054_02157580() {
         }
 
         for (j = 0; j < 2; j++) {
-            if (mUnk_426[j] != 0) {
-                func_ov054_02157768(j);
-                mUnk_426[j] = mUnk_426[j] - 1;
+            if (mCreateRemaining[j] != 0) {
+                CreateObjectAtViewTop(j);
+                mCreateRemaining[j] = mCreateRemaining[j] - 1;
             }
         }
     }
     return 1;
 }
-BOOL UnkStruct_0216d620::func_ov054_021573f0() {
+BOOL ViewTopObjectCreator::AdvanceCreateOnce() {
     s8 v1 = mCurrentFuncStep;
     u32 a;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        SlotPlayer *v6 = GetCurrentSlotObject();
-        mUnk_426[0] = 5;
-        mUnk_41c[0] = v6;
-        mUnk_414[0] = data_ov054_0216c0b4[mUnk_424];
+        SlotPlayer *currentSlotObject = GetCurrentSlotObject();
+        mCreateRemaining[0] = 5;
+        mPlayers[0] = currentSlotObject;
+        mObjectKinds[0] = gViewTopOnceObjectKinds[mKindIndex];
     } else if (v1 != -1) {
-        if (mUnk_426[0] != 0) {
-            s8 v2 = mUnk_41c[0]->mOwnerSlot;
+        if (mCreateRemaining[0] != 0) {
+            s8 v2 = mPlayers[0]->mOwnerSlot;
             Vector v3(0, 0, 0x80000);
             v3.y = 0x10000 - gViewTop[v2];
             s32 v4 = gViewLeft[v2] + (gViewWidth[v2] >> 1);
-            if (CountByRegisteredId(this, mUnk_414[0]) < 6) {
+            if (CountByRegisteredId(this, mObjectKinds[0]) < 6) {
                 u32 v7 = AdvanceRandomAndSetCaller() & 0x7fff;
                 a = v7 * 3 >> 15;
                 a = (s32) a;
-                v3.x = v4 + data_ov054_0216c0c4[mUnk_426[0] - 1] + *(data_ov054_0216c0b8 + a);
-                if (mUnk_414[0] == 0x42) {
-                    CreateWithStartValues(mUnk_414[0], 4, &v3, 0, 0, 0);
+                v3.x = v4 + gViewTopOffsetXByCount[mCreateRemaining[0] - 1] + *(gViewTopOffsetXByIndex + a);
+                if (mObjectKinds[0] == 0x42) {
+                    CreateWithStartValues(mObjectKinds[0], 4, &v3, 0, 0, 0);
                 }
-                if (mUnk_414[0] == 0x53) {
+                if (mObjectKinds[0] == 0x53) {
                     CreateObjectByKind(0x94, 1, &v3);
                 }
             }
-            mUnk_426[0] = mUnk_426[0] - 1;
+            mCreateRemaining[0] = mCreateRemaining[0] - 1;
         } else {
             this->RequestEnd();
         }
@@ -194,31 +195,31 @@ BOOL UnkStruct_0216d620::func_ov054_021573f0() {
     return 1;
 }
 
-s32 UnkStruct_0216d620::TryInitOnCreate() {
+s32 ViewTopObjectCreator::TryInitOnCreate() {
     s32 i;
     u32 v1 = mUnk_08;
     mRectId = v1 >> 8;
-    mUnk_425 = (v1 >> 28) & 0xf;
-    mUnk_426[0] = 0;
-    mUnk_426[1] = 0;
+    mIsOneShot = (v1 >> 28) & 0xf;
+    mCreateRemaining[0] = 0;
+    mCreateRemaining[1] = 0;
     mVisible = 0;
     mPendingReactions = 1;
     for (i = 0; i < 8; i++) {
         mChildIds[i] = 0;
     }
-    if (mUnk_425 == 0) {
-        SetCurrentFunc(&data_ov054_02171780);
+    if (mIsOneShot == 0) {
+        SetCurrentFunc(&gViewTopInRectFuncEntry);
     } else {
-        mUnk_424 = (v1 >> 24) & 0xf;
-        SetCurrentFunc(&data_ov054_02171778);
+        mKindIndex = (v1 >> 24) & 0xf;
+        SetCurrentFunc(&gViewTopOnceFuncEntry);
     }
     return 1;
 }
 
-void UnkStruct_0216d620::func_ov054_021572c8() {
+void ViewTopObjectCreator::RequestEndIfNoPlayerInZone() {
     if (GetSlotCount() == 1) {
-        SlotPlayer *v1 = GetObjectBySlot(data_020887f0);
-        if (v1->mContainingRectId == mContainingRectId) {
+        SlotPlayer *singlePlayer = GetObjectBySlot(data_020887f0);
+        if (singlePlayer->mContainingRectId == mContainingRectId) {
             return;
         }
         RequestEndAndAdjustEntry(1);
@@ -235,10 +236,10 @@ void UnkStruct_0216d620::func_ov054_021572c8() {
     }
 }
 
-s32 UnkStruct_0216d620::AdvanceOnExecute() {
+s32 ViewTopObjectCreator::AdvanceOnExecute() {
     AdvanceCurrentFuncOrDefault();
-    if (mUnk_425 == 0) {
-        func_ov054_021572c8();
+    if (mIsOneShot == 0) {
+        RequestEndIfNoPlayerInZone();
     }
     return 1;
 }

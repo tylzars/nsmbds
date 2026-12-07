@@ -4,12 +4,12 @@
 
 class Process;
 
-extern Unk0216d3c8Fn data_ov054_02171768;
-extern Unk0216d4f0Fn data_ov054_02171770;
-extern Unk0216d620Fn data_ov054_02171778;
-extern Unk0216d620Fn data_ov054_02171780;
+extern Unk0216d3c8Fn gFlagTileRectTrackFlagFuncEntry;
+extern Unk0216d4f0Fn gCoinCreatorFuncEntry;
+extern Unk0216d620Fn gViewTopOnceFuncEntry;
+extern Unk0216d620Fn gViewTopInRectFuncEntry;
 
-Process *func_ov054_02156638(void);
-Process *func_ov054_02156d64(void);
-Process *func_ov054_021571b4(void);
-Process *func_ov054_02157a10(void);
+Process *CreateEntranceCollider(void);
+Process *CreateFlagTileRect(void);
+Process *CreateCoinCreator(void);
+Process *CreateViewTopObjectCreator(void);

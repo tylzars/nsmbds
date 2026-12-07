@@ -9,7 +9,7 @@ class Process;
 extern const ColliderParams data_ov054_0216c06c;
 extern Unk0216d168Fn data_ov054_02171750;
 extern Unk0216d168Fn data_ov054_02171758;
-extern Unk0216d298Fn data_ov054_02171760;
+extern Unk0216d298Fn gEntranceColliderFuncEntry;
 
 void WriteJumpStepNodeScale(NNSG3dRS *a);
 void func_ov054_02155d78(Collider *a, Collider *b);

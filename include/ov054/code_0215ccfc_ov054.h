@@ -5,6 +5,5 @@
 
 class Process;
 
-
-BOOL func_ov054_0215d148(void);
-Process *func_ov054_0215d1ac(void);
+BOOL LoadFlyingRandomBlockFiles(void);
+Process *CreateFlyingRandomBlock(void);

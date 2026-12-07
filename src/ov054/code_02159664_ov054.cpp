@@ -6,26 +6,26 @@
 #include "main/code_0200ce10.h"
 #include "ov010/code_020ced44.h"
 
-Unk0216dd70Fn data_ov054_021717c8 = &UnkStruct_0216dd70::func_ov054_02159c94;
-Unk0216dd70Fn data_ov054_021717c0 = &UnkStruct_0216dd70::func_ov054_02159ab8;
-Unk0216dd70Fn data_ov054_021717b8 = &UnkStruct_0216dd70::func_ov054_021599a4;
+Unk0216dd70Fn gFlagToggleBlockTrackFlagFuncEntry = &FlagToggleBlock::AdvanceTrackFlag;
+Unk0216dd70Fn gFlagToggleBlockBumpUpFuncEntry = &FlagToggleBlock::AdvanceBumpUp;
+Unk0216dd70Fn gFlagToggleBlockBumpDownFuncEntry = &FlagToggleBlock::AdvanceBumpDown;
 
-ProcessKindRecord data_ov054_0216dd40 = {{func_ov054_02159e6c, 0x56, 0x6d}, 0};
+ProcessKindRecord gFlagToggleBlockRecord = {{CreateFlagToggleBlock, 0x56, 0x6d}, 0};
 
-BoundsRecord data_ov054_0216dd4c = {
+BoundsRecord gFlagToggleBlockBoundsRecord = {
     -0x9000, 0x10000, 0x8000, 0, RecordContactSlotAndStrikeObject, (Unk020abcfcFn) RecordStrikerSlotAndStartBump, 0};
 
-extern "C" const u8 data_ov054_0216c130[4] = {7, 6, 0, 0};
+extern "C" const u8 gFlagToggleBlockImageIndices[4] = {7, 6, 0, 0};
 
 inline Vector::Vector() {}
 
-inline UnkStruct_0216dd70::~UnkStruct_0216dd70() {}
+inline FlagToggleBlock::~FlagToggleBlock() {}
 
-Process *func_ov054_02159e6c(void) {
-    return new UnkStruct_0216dd70;
+Process *CreateFlagToggleBlock(void) {
+    return new FlagToggleBlock;
 }
 
-BOOL UnkStruct_0216dd70::SetCurrentFunc(Unk0216dd70Fn *a) {
+BOOL FlagToggleBlock::SetCurrentFunc(Unk0216dd70Fn *a) {
     if (mCurrentFuncEntry != a) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -38,21 +38,21 @@ BOOL UnkStruct_0216dd70::SetCurrentFunc(Unk0216dd70Fn *a) {
     return 1;
 }
 
-void UnkStruct_0216dd70::AdvanceCurrentFuncOrDefault() {
+void FlagToggleBlock::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == 0) {
-        SetCurrentFunc(&data_ov054_021717c8);
+        SetCurrentFunc(&gFlagToggleBlockTrackFlagFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
-BOOL UnkStruct_0216dd70::func_ov054_02159d0c() {
-    if (mUnk_412 != 0 && mCurrentFuncEntry == &data_ov054_021717c8) {
-        SetCurrentFunc(&data_ov054_021717c0);
+BOOL FlagToggleBlock::TryStartBump() {
+    if (mUnk_412 != 0 && mCurrentFuncEntry == &gFlagToggleBlockTrackFlagFuncEntry) {
+        SetCurrentFunc(&gFlagToggleBlockBumpUpFuncEntry);
         return 1;
     }
     u8 v1 = mUnk_413;
-    if (v1 == 2 && mCurrentFuncEntry == &data_ov054_021717c8) {
-        SetCurrentFunc(&data_ov054_021717b8);
+    if (v1 == 2 && mCurrentFuncEntry == &gFlagToggleBlockTrackFlagFuncEntry) {
+        SetCurrentFunc(&gFlagToggleBlockBumpDownFuncEntry);
         return 1;
     }
     if (v1 == 1) {
@@ -61,31 +61,31 @@ BOOL UnkStruct_0216dd70::func_ov054_02159d0c() {
     return 0;
 }
 
-BOOL UnkStruct_0216dd70::func_ov054_02159c94() {
+BOOL FlagToggleBlock::AdvanceTrackFlag() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
     } else if (v1 != -1) {
-        func_ov054_02159d0c();
+        TryStartBump();
         if ((mFlagMask & gFlags) != 0) {
-            mUnk_4a6 = 1;
+            mIsFlagSet = 1;
         } else {
-            mUnk_4a6 = 0;
+            mIsFlagSet = 0;
         }
     }
     return 1;
 }
 
-void UnkStruct_0216dd70::func_ov054_02159bc4() {
+void FlagToggleBlock::ToggleFlag() {
     mUnk_4aa = 0;
-    mUnk_4a8 = 1;
+    mSequenceIndex = 1;
     if ((mFlagMask & gFlags) != 0) {
-        mUnk_4a6 = 1;
+        mIsFlagSet = 1;
     } else {
-        mUnk_4a6 = 0;
+        mIsFlagSet = 0;
     }
-    mUnk_4a6 = mUnk_4a6 ^ 1;
-    if (mUnk_4a6 == 0) {
+    mIsFlagSet = mIsFlagSet ^ 1;
+    if (mIsFlagSet == 0) {
         if (mFirstFlagHandle != 0) {
             func_ov000_020995a4(mFlagIndex, 0, 0, 0, 0);
         }
@@ -96,10 +96,10 @@ void UnkStruct_0216dd70::func_ov054_02159bc4() {
     }
 }
 
-BOOL UnkStruct_0216dd70::func_ov054_02159ab8() {
+BOOL FlagToggleBlock::AdvanceBumpUp() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
-        func_ov054_02159bc4();
+        ToggleFlag();
         mVelocity.y = 0x2000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
@@ -126,17 +126,17 @@ BOOL UnkStruct_0216dd70::func_ov054_02159ab8() {
             mUnk_40c = 0;
             mUnk_3f4.mX = 0x1000;
             mUnk_3f4.mY = 0x1000;
-            SetCurrentFunc(&data_ov054_021717c8);
-            mUnk_4a8 = 0;
+            SetCurrentFunc(&gFlagToggleBlockTrackFlagFuncEntry);
+            mSequenceIndex = 0;
         }
     }
     return 1;
 }
 
-BOOL UnkStruct_0216dd70::func_ov054_021599a4() {
+BOOL FlagToggleBlock::AdvanceBumpDown() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
-        func_ov054_02159bc4();
+        ToggleFlag();
         mVelocity.y = -0x2000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
@@ -164,47 +164,47 @@ BOOL UnkStruct_0216dd70::func_ov054_021599a4() {
             mUnk_40c = 0;
             mUnk_3f4.mX = 0x1000;
             mUnk_3f4.mY = 0x1000;
-            SetCurrentFunc(&data_ov054_021717c8);
-            mUnk_4a8 = 0;
+            SetCurrentFunc(&gFlagToggleBlockTrackFlagFuncEntry);
+            mSequenceIndex = 0;
         }
     }
     return 1;
 }
 
-s32 UnkStruct_0216dd70::TryInitOnCreate() {
+s32 FlagToggleBlock::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mUnk_494.x = mScale.x;
-    mUnk_494.y = mScale.y;
-    mUnk_494.z = mScale.z;
-    mUnk_41c.InitFromRecord(this, &data_ov054_0216dd4c, 0, 0, &mUnk_494);
-    mUnk_41c.AddToList();
+    mBoundsScale.x = mScale.x;
+    mBoundsScale.y = mScale.y;
+    mBoundsScale.z = mScale.z;
+    mBounds.InitFromRecord(this, &gFlagToggleBlockBoundsRecord, 0, 0, &mBoundsScale);
+    mBounds.AddToList();
     mChainCount = 1;
     mHomeY = mPos.y;
     ((BumpingBlock *) this)->ResetBumpState();
-    SetCurrentFunc(&data_ov054_021717c8);
+    SetCurrentFunc(&gFlagToggleBlockTrackFlagFuncEntry);
     mFlagMask = 0;
     u8 v1 = data_ov000_020ca2a4.mUnk_00b[0];
     if (v1 != 0) {
         mFlagIndex = v1 - 1;
         mFlagMask = (u64) 1 << mFlagIndex;
         if ((mFlagMask & gFlags) != 0) {
-            mUnk_4a6 = 1;
+            mIsFlagSet = 1;
         } else {
-            mUnk_4a6 = 0;
+            mIsFlagSet = 0;
         }
     } else {
-        mUnk_4a6 = 0;
+        mIsFlagSet = 0;
     }
-    mUnk_4a8 = 0;
-    UnkStruct_0216dd70::DrawObject();
+    mSequenceIndex = 0;
+    FlagToggleBlock::DrawObject();
     return 1;
 }
 
-s32 UnkStruct_0216dd70::AdvanceOnExecute() {
+s32 FlagToggleBlock::AdvanceOnExecute() {
     AdvanceCurrentFuncOrDefault();
-    mUnk_41c.RefreshBounds();
+    mBounds.RefreshBounds();
     mUnk_412 = 0;
     mUnk_413 = 0;
     mUnk_405 = -1;
@@ -214,13 +214,13 @@ s32 UnkStruct_0216dd70::AdvanceOnExecute() {
     return 1;
 }
 
-s32 UnkStruct_0216dd70::DrawObject() {
-    AddMainOamEntriesScrolled(data_ov011_0212f180[data_ov054_0216c130[mUnk_4a8 & 1]], mPos.x, mPos.y + mUnk_3f4.mY * 8,
-                              0x20, 0, 0, &mUnk_3f4, 0, 0, 0);
+s32 FlagToggleBlock::DrawObject() {
+    AddMainOamEntriesScrolled(data_ov011_0212f180[gFlagToggleBlockImageIndices[mSequenceIndex & 1]], mPos.x,
+                              mPos.y + mUnk_3f4.mY * 8, 0x20, 0, 0, &mUnk_3f4, 0, 0, 0);
     return 1;
 }
 
-s32 UnkStruct_0216dd70::Release() {
-    mUnk_41c.RemoveFromList();
+s32 FlagToggleBlock::Release() {
+    mBounds.RemoveFromList();
     return 1;
 }

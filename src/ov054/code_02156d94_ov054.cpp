@@ -8,19 +8,19 @@
 #include "autoload_2/code_0204c568.h"
 #include "ov054/code_021565ac_ov054.h"
 
-ProcessKindRecord data_ov054_0216d4dc = {{func_ov054_021571b4, 0x5c, 0x77}, 0};
+ProcessKindRecord gCoinCreatorRecord = {{CreateCoinCreator, 0x5c, 0x77}, 0};
 
 inline Vector::Vector() {}
 
-Unk0216d4f0Fn data_ov054_02171770 = &UnkStruct_0216d4f0::func_ov054_02156f44;
+Unk0216d4f0Fn gCoinCreatorFuncEntry = &CoinCreator::AdvanceCreateCoins;
 
-inline UnkStruct_0216d4f0::~UnkStruct_0216d4f0() {}
+inline CoinCreator::~CoinCreator() {}
 
-Process *func_ov054_021571b4(void) {
-    return new UnkStruct_0216d4f0;
+Process *CreateCoinCreator(void) {
+    return new CoinCreator;
 }
 
-BOOL UnkStruct_0216d4f0::SetCurrentFunc(Unk0216d4f0Fn *a) {
+BOOL CoinCreator::SetCurrentFunc(Unk0216d4f0Fn *a) {
     if (mCurrentFuncEntry != a) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -33,46 +33,46 @@ BOOL UnkStruct_0216d4f0::SetCurrentFunc(Unk0216d4f0Fn *a) {
     return 1;
 }
 
-void UnkStruct_0216d4f0::AdvanceCurrentFuncOrDefault() {
+void CoinCreator::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == 0) {
-        SetCurrentFunc(&data_ov054_02171770);
+        SetCurrentFunc(&gCoinCreatorFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
-BOOL UnkStruct_0216d4f0::func_ov054_02156f44() {
+BOOL CoinCreator::AdvanceCreateCoins() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
     } else if (v1 != -1) {
-        if (mUnk_3f8 != 0) {
+        if (mUsesGlobalCount != 0) {
             if ((s32) data_02088b94[0] > 0) {
-                mUnk_408 = 1;
+                mIsActive = 1;
             }
-            if (mUnk_408 != 0) {
+            if (mIsActive != 0) {
                 Vector v2(mPos.x, mPos.y, 0);
                 CreateWithStartValues(0x42, 0xb, &v2, 0, 0, 0);
-                if (mUnk_3fc != 0) {
-                    mUnk_3fc = mUnk_3fc - 1;
+                if (mCountRemaining != 0) {
+                    mCountRemaining = mCountRemaining - 1;
                 }
-                if (mUnk_3fc == 0) {
-                    mUnk_408 = 0;
-                    mUnk_3fc = mUnk_400;
+                if (mCountRemaining == 0) {
+                    mIsActive = 0;
+                    mCountRemaining = mReloadCount;
                 }
             }
         } else {
             if (*(u16 *) &mFirstFlagHandle != 0) {
                 if ((mFlagMask & gFlags) != 0) {
-                    mUnk_408 = 1;
+                    mIsActive = 1;
                 }
             }
-            if (mUnk_408 != 0) {
+            if (mIsActive != 0) {
                 Vector v3(mPos.x, mPos.y, 0);
-                CreateWithStartValues(0x42, (mUnk_404 << 4) | 4, &v3, 0, 0, 0);
-                if (mUnk_3fc != 0) {
-                    mUnk_3fc = mUnk_3fc - 1;
+                CreateWithStartValues(0x42, (mObjectParam << 4) | 4, &v3, 0, 0, 0);
+                if (mCountRemaining != 0) {
+                    mCountRemaining = mCountRemaining - 1;
                 }
-                if (mUnk_3fc == 0) {
+                if (mCountRemaining == 0) {
                     RequestEndAndAdjustEntry(1);
                 }
             }
@@ -81,28 +81,28 @@ BOOL UnkStruct_0216d4f0::func_ov054_02156f44() {
     return 1;
 }
 
-s32 UnkStruct_0216d4f0::TryInitOnCreate() {
+s32 CoinCreator::TryInitOnCreate() {
     u32 v1 = mUnk_08;
-    mUnk_3f8 = (v1 >> 28) & 0xf;
-    if (mUnk_3f8 == 0 && data_ov000_020ca2a4.mUnk_00 != 0) {
+    mUsesGlobalCount = (v1 >> 28) & 0xf;
+    if (mUsesGlobalCount == 0 && data_ov000_020ca2a4.mUnk_00 != 0) {
         if ((data_ov000_020ca2cc.mUnk_00 & gFlags) != 0) {
             return 0;
         }
     }
-    mUnk_3fc = v1 & 0xff;
-    if (mUnk_3fc == 0) {
-        mUnk_3fc = 1;
+    mCountRemaining = v1 & 0xff;
+    if (mCountRemaining == 0) {
+        mCountRemaining = 1;
     }
-    mUnk_400 = mUnk_3fc;
-    mUnk_404 = (v1 >> 8) & 0xf;
-    mUnk_408 = 0;
+    mReloadCount = mCountRemaining;
+    mObjectParam = (v1 >> 8) & 0xf;
+    mIsActive = 0;
     mPendingReactions = 1;
     mVisible = 0;
-    SetCurrentFunc(&data_ov054_02171770);
+    SetCurrentFunc(&gCoinCreatorFuncEntry);
     return 1;
 }
 
-BOOL UnkStruct_0216d4f0::AdvanceNormalState() {
+BOOL CoinCreator::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
     RequestEndIfOutOfBounds(0);
     return 1;

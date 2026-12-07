@@ -5,16 +5,16 @@
 
 struct ProcessKindRecord;
 
-void func_ov054_0215bfd0(UnkStruct_0216e058 *a, SlotPlayer *b);
-void func_ov054_0215c184(UnkStruct_0216e058 *a, SlotPlayer *b);
-void func_ov054_0215c368(UnkStruct_0216e058 *a, SlotPlayer *b);
+void ResolveFlyingRandomSideContact(FlyingRandomBlock *a, SlotPlayer *slotPlayer);
+void ResolveFlyingRandomTopContact(FlyingRandomBlock *a, SlotPlayer *slotPlayer);
+void ResolveFlyingRandomBottomContact(FlyingRandomBlock *a, SlotPlayer *slotPlayer);
 
-extern const s32 data_ov054_0216c1a4[3];
+extern const s32 gFlyingRandomHoldTimerStartValues[3];
 extern const Vec3 data_ov054_0216c198;
-extern const TileBoundsRecord data_ov054_0216c18c;
-extern const TileBoundsRecord data_ov054_0216c180;
-extern const TileBoundsRecord data_ov054_0216c174;
-extern const s8 data_ov054_0216c1b0[2][10];
-extern const u8 data_ov054_0216c16c[8];
+extern const TileBoundsRecord gFlyingRandomSideBounds;
+extern const TileBoundsRecord gFlyingRandomUndersideBounds;
+extern const TileBoundsRecord gFlyingRandomTopBounds;
+extern const s8 gFlyingRandomContentIndices[2][10];
+extern const u8 gFlyingRandomContentKinds[8];
 
-extern ProcessKindRecord data_ov054_0216e044;
+extern ProcessKindRecord gFlyingRandomBlockRecord;

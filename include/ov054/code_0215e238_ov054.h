@@ -4,10 +4,10 @@
 
 class Process;
 
-class UnkStruct_0215d25c;
+class HammerBros;
 
 void func_ov000_020a2eec(void);
 
-BOOL func_ov054_0215e2c4(void);
-Process *func_ov054_0215e34c(void);
+BOOL LoadHammerBrosFilesAndTexPlttBase(void);
+Process *CreateHammerBros(void);
 void func_ov054_0215e3a4(void);

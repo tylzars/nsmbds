@@ -11,32 +11,32 @@
 #include "ov010/code_020ced44.h"
 #include "ov054/code_02157a40_ov054.h"
 
-extern "C" const u32 data_ov054_0216c10c[2] = {0x8000, 0x10000};
+extern "C" const u32 gRotatingBlockAngleLimits[2] = {0x8000, 0x10000};
 
-BoundsRecord data_ov054_0216d9d0 = {-0x8000,
-                                    0x8000,
-                                    0x8000,
-                                    -0x8000,
-                                    RecordContactSlotAndStrikeObject,
-                                    (Unk020abcfcFn) RecordStrikerSlotAndStartBump,
-                                    (Unk020abcfcFn) RecordSideContact};
+BoundsRecord gRotatingBlockBoundsRecord = {-0x8000,
+                                           0x8000,
+                                           0x8000,
+                                           -0x8000,
+                                           RecordContactSlotAndStrikeObject,
+                                           (Unk020abcfcFn) RecordStrikerSlotAndStartBump,
+                                           (Unk020abcfcFn) RecordSideContact};
 
 extern "C" const u16 data_ov054_0216c108[2] = {5, 6};
-extern "C" const s32 data_ov054_0216c120[4] = {0, 1, 3, 3};
-extern "C" const s32 data_ov054_0216c114[3] = {9, 9, 4};
+extern "C" const s32 gRotatingBlockContentKinds[4] = {0, 1, 3, 3};
+extern "C" const s32 gRotatingBlockImageIndices[3] = {9, 9, 4};
 
-ProcessKindRecord data_ov054_0216d9ac = {{func_ov054_021593a4, 0xfb, 0x69}, 0};
+ProcessKindRecord gRotatingBlockRecord = {{CreateRotatingBlock, 0xfb, 0x69}, 0};
 ProcessKindRecord data_ov054_0216d9b8 = {{func_ov054_02159338, 0xfc, 0x6b}, 0};
 ProcessKindRecord data_ov054_0216d9c4 = {{func_ov054_021592cc, 0xfd, 0x6c}, 0};
 
 inline Vector::Vector() {}
 
-Unk0216d9f4Fn data_ov054_021717a8 = &UnkStruct_0216d9f4::func_ov054_02158d3c;
-Unk0216d9f4Fn data_ov054_021717a0 = &UnkStruct_0216d9f4::func_ov054_02158be8;
-Unk0216d9f4Fn data_ov054_021717b0 = &UnkStruct_0216d9f4::func_ov054_02158a94;
+Unk0216d9f4Fn gRotatingBlockRotateFuncEntry = &RotatingBlock::AdvanceRotating;
+Unk0216d9f4Fn gRotatingBlockBumpUpFuncEntry = &RotatingBlock::AdvanceBumpUp;
+Unk0216d9f4Fn gRotatingBlockBumpDownFuncEntry = &RotatingBlock::AdvanceBumpDown;
 
-Process *func_ov054_021593a4(void) {
-    return new UnkStruct_0216d9f4;
+Process *CreateRotatingBlock(void) {
+    return new RotatingBlock;
 }
 
 Process *func_ov054_02159338(void) {
@@ -47,7 +47,7 @@ Process *func_ov054_021592cc(void) {
     return new UnkStruct_0216db08;
 }
 
-BOOL UnkStruct_0216d9f4::SetCurrentFunc(Unk0216d9f4Fn *a) {
+BOOL RotatingBlock::SetCurrentFunc(Unk0216d9f4Fn *a) {
     if (mCurrentFuncEntry != a) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -60,130 +60,130 @@ BOOL UnkStruct_0216d9f4::SetCurrentFunc(Unk0216d9f4Fn *a) {
     return 1;
 }
 
-void UnkStruct_0216d9f4::AdvanceCurrentFuncOrDefault() {
+void RotatingBlock::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == 0) {
-        SetCurrentFunc(&data_ov054_021717a8);
+        SetCurrentFunc(&gRotatingBlockRotateFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
-void UnkStruct_0216d9f4::func_ov054_0215914c() {
+void RotatingBlock::CreateContent() {
     Vector v1(mPos.x, mPos.y - 0x8000, 0);
-    func_ov000_0209e49c(&v1, data_ov054_0216c120[mUnk_4ac], mUnk_4bc, mUnk_4ba << 18, 0, 0);
-    if (mUnk_4ac == 3) {
-        gTileMapView->MarkTileChanged(mUnk_49c.mX, mUnk_49c.mY);
+    func_ov000_0209e49c(&v1, gRotatingBlockContentKinds[mContentIndex], mStrikerSlot, mStrikeKind << 18, 0, 0);
+    if (mContentIndex == 3) {
+        gTileMapView->MarkTileChanged(mTilePos.mX, mTilePos.mY);
     }
 }
 
-void UnkStruct_0216d9f4::func_ov054_02159118(SlotPlayer *a) {
-    a->TryTakeDamage(this, 0, 0x4000, 0);
+void RotatingBlock::DamageSlotPlayer(SlotPlayer *slotPlayer) {
+    slotPlayer->TryTakeDamage(this, 0, 0x4000, 0);
 }
 
-BOOL UnkStruct_0216d9f4::func_ov054_02158e8c() {
+BOOL RotatingBlock::ResolveContacts() {
     if (mUnk_411 != 0) {
         s8 v2;
         s8 v1 = mUnk_40d;
         if (v1 != -1) {
-            mUnk_4bc = v1;
+            mStrikerSlot = v1;
             v2 = mUnk_40f;
         }
         v1 = mUnk_40e;
         if (v1 != -1) {
-            mUnk_4bc = v1;
+            mStrikerSlot = v1;
             v2 = mUnk_410;
         }
-        func_ov000_0209eefc(mPos.x, mPos.y, v2, 0, 1, mUnk_4bc, data_ov054_0216c108[mUnk_4b8]);
-        func_020200d4(mUnk_4bc, 10);
+        func_ov000_0209eefc(mPos.x, mPos.y, v2, 0, 1, mStrikerSlot, data_ov054_0216c108[mIsStopped]);
+        func_020200d4(mStrikerSlot, 10);
         this->RequestEnd();
         return 0;
     }
-    if (mUnk_4b8 != 0) {
+    if (mIsStopped != 0) {
         return 0;
     }
     if (mUnk_412 != 0) {
         s8 v1 = mUnk_407;
         if (v1 != -1) {
-            mUnk_4bc = v1;
+            mStrikerSlot = v1;
         }
         v1 = mUnk_408;
         if (v1 != -1) {
-            mUnk_4bc = v1;
+            mStrikerSlot = v1;
         }
         s16 v3 = mRotation.mAngleZ;
         if (v3 <= 0x4000 && v3 >= -0x4000) {
-            SetCurrentFunc(&data_ov054_021717a0);
-            mUnk_4ba = 2;
-            if (mUnk_4ac == 0) {
-                func_ov054_0215914c();
+            SetCurrentFunc(&gRotatingBlockBumpUpFuncEntry);
+            mStrikeKind = 2;
+            if (mContentIndex == 0) {
+                CreateContent();
             }
         } else {
             if (mUnk_407 != -1) {
-                func_ov054_02159118(GetObjectBySlot(mUnk_407));
+                DamageSlotPlayer(GetObjectBySlot(mUnk_407));
             }
             if (mUnk_408 != -1) {
-                func_ov054_02159118(GetObjectBySlot(mUnk_408));
+                DamageSlotPlayer(GetObjectBySlot(mUnk_408));
             }
         }
     }
     if (mUnk_413 == 2) {
-        u32 v4 = mUnk_4a8;
+        u32 v4 = mRotationAngle;
         if (v4 >= 0x6000 && v4 < 0xa000) {
-            mUnk_4ba = 3;
-            SetCurrentFunc(&data_ov054_021717b0);
-            if (mUnk_4ac == 0) {
-                func_ov054_0215914c();
+            mStrikeKind = 3;
+            SetCurrentFunc(&gRotatingBlockBumpDownFuncEntry);
+            if (mContentIndex == 0) {
+                CreateContent();
             }
         }
         if (mUnk_407 != -1) {
-            func_ov054_02159118(GetObjectBySlot(mUnk_407));
+            DamageSlotPlayer(GetObjectBySlot(mUnk_407));
         }
         if (mUnk_408 != -1) {
-            func_ov054_02159118(GetObjectBySlot(mUnk_408));
+            DamageSlotPlayer(GetObjectBySlot(mUnk_408));
         }
     }
-    u32 v5 = mUnk_4a8;
+    u32 v5 = mRotationAngle;
     if (v5 <= 0x2000 || v5 >= 0xe000) {
         if (mUnk_405 != -1) {
-            func_ov054_02159118(GetObjectBySlot(mUnk_405));
+            DamageSlotPlayer(GetObjectBySlot(mUnk_405));
         }
         if (mUnk_406 != -1) {
-            func_ov054_02159118(GetObjectBySlot(mUnk_406));
+            DamageSlotPlayer(GetObjectBySlot(mUnk_406));
         }
     }
     return 0;
 }
 
-BOOL UnkStruct_0216d9f4::func_ov054_02158d3c() {
+BOOL RotatingBlock::AdvanceRotating() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
     } else if (v1 != -1) {
-        func_ov054_02158e8c();
-        if (mUnk_4b8 != 0) {
+        ResolveContacts();
+        if (mIsStopped != 0) {
             return 1;
         }
-        if (mUnk_4b6 != 0) {
-            mUnk_4b6 = mUnk_4b6 - 1;
+        if (mHoldTimer != 0) {
+            mHoldTimer = mHoldTimer - 1;
         } else {
-            mUnk_4a8 = mUnk_4a8 + 0x800;
-            u16 v2 = mUnk_4b2;
-            u32 v3 = data_ov054_0216c10c[v2];
-            if (mUnk_4a8 >= v3) {
+            mRotationAngle = mRotationAngle + 0x800;
+            u16 v2 = mLimitIndex;
+            u32 v3 = gRotatingBlockAngleLimits[v2];
+            if (mRotationAngle >= v3) {
                 if (v2 == 1) {
-                    mUnk_4a8 = 0;
+                    mRotationAngle = 0;
                 } else {
-                    mUnk_4a8 = v3;
+                    mRotationAngle = v3;
                 }
-                mUnk_4b2 = (mUnk_4b2 + 1) & 1;
-                mUnk_4b6 = 0x50;
+                mLimitIndex = (mLimitIndex + 1) & 1;
+                mHoldTimer = 0x50;
             }
         }
-        if (mUnk_4b4 == 0) {
-            mRotation.mAngleZ = mUnk_4a8;
+        if (mIsReversed == 0) {
+            mRotation.mAngleZ = mRotationAngle;
         } else {
-            mRotation.mAngleZ = -mUnk_4a8;
+            mRotation.mAngleZ = -mRotationAngle;
         }
-        if (mUnk_4b6 == 0) {
+        if (mHoldTimer == 0) {
             s32 v4 = -1;
             if (mUnk_405 != -1) {
                 v4 = mUnk_405;
@@ -192,29 +192,29 @@ BOOL UnkStruct_0216d9f4::func_ov054_02158d3c() {
                 v4 = mUnk_406;
             }
             if (v4 >= 0) {
-                SlotPlayer *v5 = GetObjectBySlot(v4);
-                Vector *v6 = &v5->mVelocity;
+                SlotPlayer *pushedPlayer = GetObjectBySlot(v4);
+                Vector *v6 = &pushedPlayer->mVelocity;
                 s32 v7;
-                if (mUnk_4b4 != 0) {
+                if (mIsReversed != 0) {
                     v7 = -0x3000;
                 } else {
                     v7 = 0x3000;
                 }
                 v6->x = v7;
-                v5->mMoveSpeed = v7;
+                pushedPlayer->mMoveSpeed = v7;
                 s32 v8 = v6->z;
                 s32 v9 = v6->y;
                 s32 v10 = v6->x;
-                v5->mVelocity.x = v10;
-                v5->mVelocity.y = v9;
-                v5->mVelocity.z = v8;
+                pushedPlayer->mVelocity.x = v10;
+                pushedPlayer->mVelocity.y = v9;
+                pushedPlayer->mVelocity.z = v8;
             }
         }
     }
     return 1;
 }
 
-BOOL UnkStruct_0216d9f4::func_ov054_02158be8() {
+BOOL RotatingBlock::AdvanceBumpUp() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mVelocity.y = 0x2800;
@@ -238,13 +238,13 @@ BOOL UnkStruct_0216d9f4::func_ov054_02158be8() {
         mUnk_3f4.mY = mUnk_3f4.mX;
         AdvancePosByVelocity();
         if (mHomeY >= mPos.y) {
-            if (mUnk_4ac != 0) {
-                func_ov054_0215914c();
+            if (mContentIndex != 0) {
+                CreateContent();
             }
             mUnk_3f4.mX = 0x1000;
             mUnk_3f4.mY = 0x1000;
             mPos.y = mHomeY;
-            mUnk_4b8 = 1;
+            mIsStopped = 1;
             mRotation.mAngleZ = 0;
             mUnk_418 = 1;
             mEndBoundsSize.mX = 0x1a0;
@@ -254,13 +254,13 @@ BOOL UnkStruct_0216d9f4::func_ov054_02158be8() {
             mViewBoundsSize.mX = 0x40;
             mViewBoundsSize.mY = 0x40;
             *mEntryFlagsPointer |= 2;
-            SetCurrentFunc(&data_ov054_021717a8);
+            SetCurrentFunc(&gRotatingBlockRotateFuncEntry);
         }
     }
     return 1;
 }
 
-BOOL UnkStruct_0216d9f4::func_ov054_02158a94() {
+BOOL RotatingBlock::AdvanceBumpDown() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mVelocity.y = -0x2800;
@@ -284,13 +284,13 @@ BOOL UnkStruct_0216d9f4::func_ov054_02158a94() {
         mUnk_3f4.mY = mUnk_3f4.mX;
         AdvancePosByVelocity();
         if (mHomeY <= mPos.y) {
-            if (mUnk_4ac != 0) {
-                func_ov054_0215914c();
+            if (mContentIndex != 0) {
+                CreateContent();
             }
             mUnk_3f4.mX = 0x1000;
             mUnk_3f4.mY = 0x1000;
             mPos.y = mHomeY;
-            mUnk_4b8 = 1;
+            mIsStopped = 1;
             mUnk_418 = 1;
             mRotation.mAngleZ = 0;
             mEndBoundsSize.mX = 0x1a0;
@@ -300,22 +300,22 @@ BOOL UnkStruct_0216d9f4::func_ov054_02158a94() {
             mViewBoundsSize.mX = 0x40;
             mViewBoundsSize.mY = 0x40;
             *mEntryFlagsPointer |= 2;
-            SetCurrentFunc(&data_ov054_021717a8);
+            SetCurrentFunc(&gRotatingBlockRotateFuncEntry);
         }
     }
     return 1;
 }
 
-s32 UnkStruct_0216d9f4::TryInitOnCreate() {
+s32 RotatingBlock::TryInitOnCreate() {
     if (mKindNumber == 0xfc) {
-        mUnk_4b0 = 0;
+        mSequenceIndex = 0;
     } else {
-        mUnk_4b0 = 1;
+        mSequenceIndex = 1;
     }
     if ((*data_ov000_020ca2ac & 2) == 0) {
-        mUnk_4b8 = 0;
+        mIsStopped = 0;
     } else {
-        mUnk_4b8 = 1;
+        mIsStopped = 1;
         mUnk_418 = 1;
         mEndBoundsSize.mX = 0x1a0;
         mEndBoundsSize.mY = 0x10;
@@ -324,10 +324,10 @@ s32 UnkStruct_0216d9f4::TryInitOnCreate() {
         mViewBoundsSize.mX = 0x40;
         mViewBoundsSize.mY = 0x40;
     }
-    mUnk_49c.mX = mPos.x >> 12;
-    mUnk_49c.mY = -(mPos.y >> 12);
-    if (gTileMapView->IsTileChanged(mUnk_49c.mX, mUnk_49c.mY) != 0) {
-        mUnk_4b8 = 1;
+    mTilePos.mX = mPos.x >> 12;
+    mTilePos.mY = -(mPos.y >> 12);
+    if (gTileMapView->IsTileChanged(mTilePos.mX, mTilePos.mY) != 0) {
+        mIsStopped = 1;
         mUnk_418 = 1;
         mEndBoundsSize.mX = 0x1a0;
         mEndBoundsSize.mY = 0x10;
@@ -340,28 +340,28 @@ s32 UnkStruct_0216d9f4::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     u32 v1 = mUnk_08;
-    mUnk_4ac = v1 & 0xf;
-    mUnk_4b4 = (v1 >> 4) & 0xf;
-    mUnk_48c.x = mScale.x;
-    mUnk_48c.y = mScale.y;
-    mUnk_48c.z = mScale.z;
-    mUnk_420.InitFromRecord(this, &data_ov054_0216d9d0, 0, 0, &mUnk_48c);
-    mUnk_420.mUnk_60 = 0x80000;
-    mUnk_420.mOptionFlags = 0x10;
-    mUnk_420.AddToList();
+    mContentIndex = v1 & 0xf;
+    mIsReversed = (v1 >> 4) & 0xf;
+    mBoundsScale.x = mScale.x;
+    mBoundsScale.y = mScale.y;
+    mBoundsScale.z = mScale.z;
+    mBounds.InitFromRecord(this, &gRotatingBlockBoundsRecord, 0, 0, &mBoundsScale);
+    mBounds.mUnk_60 = 0x80000;
+    mBounds.mOptionFlags = 0x10;
+    mBounds.AddToList();
     mHomeY = mPos.y;
-    mUnk_4b2 = 0;
-    mUnk_4a8 = 0;
-    mUnk_4b6 = 0;
+    mLimitIndex = 0;
+    mRotationAngle = 0;
+    mHoldTimer = 0;
     ((BumpingBlock *) this)->ResetBumpState();
     mChainCount = 1;
-    SetCurrentFunc(&data_ov054_021717a8);
+    SetCurrentFunc(&gRotatingBlockRotateFuncEntry);
     return 1;
 }
 
-BOOL UnkStruct_0216d9f4::AdvanceNormalState() {
+BOOL RotatingBlock::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
-    mUnk_420.RefreshBounds();
+    mBounds.RefreshBounds();
     mUnk_412 = 0;
     mUnk_407 = -1;
     mUnk_408 = -1;
@@ -377,17 +377,17 @@ BOOL UnkStruct_0216d9f4::AdvanceNormalState() {
     return 1;
 }
 
-s32 UnkStruct_0216d9f4::DrawObject() {
-    u16 v1 = mUnk_4b0;
-    if (mUnk_4b8 != 0) {
+s32 RotatingBlock::DrawObject() {
+    u16 v1 = mSequenceIndex;
+    if (mIsStopped != 0) {
         v1 = 2;
     }
-    AddMainOamEntriesScrolled(data_ov011_0212f180[data_ov054_0216c114[v1]], mPos.x, mPos.y, 0x20, 0, 0, &mUnk_3f4,
-                              mRotation.mAngleZ, 0, 0);
+    AddMainOamEntriesScrolled(data_ov011_0212f180[gRotatingBlockImageIndices[v1]], mPos.x, mPos.y, 0x20, 0, 0,
+                              &mUnk_3f4, mRotation.mAngleZ, 0, 0);
     return 1;
 }
 
-s32 UnkStruct_0216d9f4::Release() {
-    mUnk_420.RemoveFromList();
+s32 RotatingBlock::Release() {
+    mBounds.RemoveFromList();
     return 1;
 }
