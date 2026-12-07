@@ -3,7 +3,7 @@
 #include "autoload_2/code_0204c568.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "main/code_02009560.h"
-#include "main/code_0201a834.h"
+#include "main/code_0201cd7c.h"
 #include "code_02044cc8.h"
 
 inline Vector::Vector() {}
@@ -55,7 +55,7 @@ s32 UnkStruct_021487fc::func_ov048_021473b0() {
 }
 
 void UnkStruct_021487fc::func_ov048_021472f8() {
-    Unk0201b0e8B *v1 = mUnk_51c.mUnk_10;
+    LineAttachment *v1 = mUnk_51c.mUnk_10;
     s32 v2 = 0;
     s32 v3 = 0;
     while (v1 != 0) {

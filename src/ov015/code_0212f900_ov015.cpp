@@ -15,7 +15,7 @@
 #include "main/code_02009560.h"
 #include "main/code_0200aed8.h"
 #include "main/code_0200da60.h"
-#include "main/code_0201a834.h"
+#include "main/code_0201cd7c.h"
 #include "main/code_0201e64c.h"
 #include "main/code_020204d0.h"
 #include "main/code_02021d78.h"
@@ -602,7 +602,7 @@ s32 BossPackun::ApplyBoundsContactDamage() {
         return 0;
     }
     s32 result = 0;
-    Unk0201b0e8B *contactNode = mMiddleBounds.mUnk_10;
+    LineAttachment *contactNode = mMiddleBounds.mUnk_10;
     while (contactNode != 0) {
         u8 kindMiddle = contactNode->mOwner->mGroup;
         if (kindMiddle == 1) {

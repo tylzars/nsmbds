@@ -10,7 +10,7 @@
 #include "autoload_2/code_0204c568.h"
 #include "ov098/unk_types.h"
 #include "autoload_3/data_0208b6e8.h"
-#include "main/code_0201a834.h"
+#include "main/code_0201cd7c.h"
 #include "code_02044cc8.h"
 #include "ov011/code_0212b160.h"
 
@@ -75,7 +75,7 @@ void MHole::AdvanceCurrentFunc(s32 handlerArg) {
 }
 
 s32 MHole::ComputeContactKind() {
-    Unk0201b0e8B *contactNode = mBounds.mUnk_10;
+    LineAttachment *contactNode = mBounds.mUnk_10;
     s32 result = 0;
     while (contactNode != 0) {
         Unk021894a8A *touching = (Unk021894a8A *) contactNode->mOwner;

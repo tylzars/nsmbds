@@ -193,7 +193,7 @@ void UnkStruct_02184390::func_ov090_021844a0(PlaneVector *a, s32 b) {
 s32 UnkStruct_02184390::func_ov090_02184430(s32 a) {
     s32 v1;
     for (v1 = 0; v1 < 3; v1++) {
-        Unk0201b0e8B *v2 = mUnk_14[v1].mUnk_10;
+        LineAttachment *v2 = mUnk_14[v1].mUnk_10;
         while (v2 != 0) {
             ReactiveObject *v3 = v2->mOwner;
             if (v3->mGroup == 1) {

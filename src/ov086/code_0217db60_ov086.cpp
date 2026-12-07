@@ -11,7 +11,7 @@
 #include "autoload_3/data_0208b6e8.h"
 #include "autoload_3/data_02085b10.h"
 #include "main/code_02025a44.h"
-#include "main/code_0201a834.h"
+#include "main/code_0201cd7c.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
@@ -114,7 +114,7 @@ void WheelLift::JumpRidersBelowLimit() {
     UnkStruct_020030e8 *line = mLines;
     UnkStruct_020030e8 *linesEnd = line + 3;
     do {
-        Unk0201b0e8B *riderNode = line->mUnk_10;
+        LineAttachment *riderNode = line->mUnk_10;
         while (riderNode != 0) {
             SlotPlayer *player = (SlotPlayer *) riderNode->mOwner;
             if (player->mGroup == 1) {

@@ -11,7 +11,7 @@
 #include "main/code_02022a50.h"
 #include "ov069/unk_types.h"
 #include "ov010/code_02108bec.h"
-#include "main/code_0201a834.h"
+#include "main/code_0201cd7c.h"
 #include "main/code_0201fb30.h"
 #include "main/code_02021d78.h"
 #include "autoload_2/code_0204c568.h"
@@ -290,7 +290,7 @@ void Gorem::RemoveHeadOnRequest() {
 
 void Gorem::EndIfPlayerCrushes() {
     u8 crusherCount = 0;
-    Unk0201b0e8B *contact = mUnk_5a4.mUnk_10;
+    LineAttachment *contact = mUnk_5a4.mUnk_10;
     while (contact != 0) {
         SlotPlayer *player = (SlotPlayer *) contact->mOwner;
         if (player->mGroup == 1) {

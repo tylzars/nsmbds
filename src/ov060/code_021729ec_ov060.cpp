@@ -4,7 +4,7 @@
 #include "autoload_3/data_02085b10.h"
 #include "main/code_02025a44.h"
 #include "main/code_02009560.h"
-#include "main/code_0201a834.h"
+#include "main/code_0201cd7c.h"
 #include "main/code_02022a50.h"
 #include "ov010/code_020cc2e0_ov010.h"
 #include "ov011/code_0212b160.h"
@@ -62,7 +62,7 @@ void CloudPlatform::UpdateSinkTargets() {
     s32 segmentIndex = 0;
     Unk021734f4B onSurface = {0};
     do {
-        Unk0201b0e8B *riderNode = mSegments[segmentIndex].mUnk_10;
+        LineAttachment *riderNode = mSegments[segmentIndex].mUnk_10;
         while (riderNode != 0) {
             ReactiveObject *riderObject = riderNode->mOwner;
             SlotPlayerState *player = (SlotPlayerState *) riderObject;

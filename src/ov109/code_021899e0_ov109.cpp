@@ -14,7 +14,7 @@
 #include "ov000/code_020af0cc.h"
 #include "ov109/unk_types.h"
 #include "autoload_3/data_0208b0f4.h"
-#include "main/code_0201a834.h"
+#include "main/code_0201cd7c.h"
 #include "ov000/code_020b2408.h"
 #include "code_02044cc8.h"
 
@@ -540,7 +540,7 @@ void UnkStruct_0218ba40::SetupBoundsBetweenEnds() {
 }
 
 BOOL UnkStruct_0218ba40::func_ov109_0218afe8() {
-    Unk0201b0e8B *v1 = mUnk_41c.mUnk_10;
+    LineAttachment *v1 = mUnk_41c.mUnk_10;
     while (v1 != NULL) {
         if (v1->mOwner->mGroup == 1) {
             return TRUE;

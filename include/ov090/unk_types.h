@@ -8,7 +8,7 @@
 #include "main/code_0200a234.h"
 #include "main/code_02018b1c.h"
 #include "main/code_020030d8.h"
-#include "main/code_0201a834.h"
+#include "main/code_0201cd7c.h"
 #include "code_0204baf0.h"
 
 typedef struct Unk02184c00 {
@@ -350,7 +350,7 @@ public:
     void func_ov090_02182c94();
     void func_ov090_02182cac();
     void func_ov090_021830a4();
-    BOOL func_ov090_0218306c(Unk0201b0e8B *a);
+    BOOL func_ov090_0218306c(LineAttachment *a);
     s32 func_ov090_021830f4(u16 a);
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02185244Fn a, s32 b);

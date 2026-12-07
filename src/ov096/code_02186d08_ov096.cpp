@@ -1,7 +1,7 @@
 #include "ov096/code_02186d08_ov096.h"
 #include "main/code_020119e8.h"
 #include "ov000/code_020986e0.h"
-#include "main/code_0201a834.h"
+#include "main/code_0201cd7c.h"
 #include "main/code_02003bf8.h"
 #include "main/code_02005230.h"
 #include "main/code_02006b64.h"
@@ -54,7 +54,7 @@ void Barrel::SetCurrentFunc(Unk0218821cFn newFunc, s32 b) {
 }
 
 BOOL Barrel::func_ov096_02187cb0() {
-    Unk0201b0e8B *v1 = mUnk_4ac.mUnk_10;
+    LineAttachment *v1 = mUnk_4ac.mUnk_10;
     while (v1 != 0) {
         if (v1->mOwner->mGroup == 1) {
             mUnk_4a7 = GetObjectBySlot(mCollider.mUnk_a7)->mPower;

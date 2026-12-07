@@ -5,7 +5,7 @@
 #include "autoload_3/data_0208af3c.h"
 #include "autoload_3/data_02085b10.h"
 #include "main/code_02009560.h"
-#include "main/code_0201a834.h"
+#include "main/code_0201cd7c.h"
 #include "main/code_02021d78.h"
 #include "ov010/code_020d9fe4.h"
 #include "registers.h"
@@ -199,7 +199,7 @@ s32 UnkStruct_02148004::func_ov049_02147b54() {
     UnkStruct_020030e8 *v1 = mUnk_3f4;
     UnkStruct_020030e8 *v4 = v1 + 3;
     do {
-        Unk0201b0e8B *v2 = v1->mUnk_10;
+        LineAttachment *v2 = v1->mUnk_10;
         while (v2 != 0) {
             ReactiveObject *v3 = v2->mOwner;
             if (v3->mGroup == 1) {

@@ -1,5 +1,6 @@
 #include "main/code_0201cd7c.h"
 #include "ov000/code_020a9c8c.h"
+#include "ov000/code_020986e0.h"
 #include "main/code_0201b518.h"
 #include "main/code_020a0edc.h"
 #include "main/code_0201c1e4.h"
@@ -8,7 +9,6 @@
 #include "autoload_2/code_02045760.h"
 #include "main/code_0200aed8.h"
 #include "main/code_02019c88.h"
-#include "main/code_0201a834.h"
 #include "code_01ffc968.h"
 #include "code_01ffcedc.h"
 
@@ -29,7 +29,7 @@ LineAttachment::LineAttachment() {
 LineAttachment::~LineAttachment() {}
 
 void LineAttachment::InitOwner(UnkStruct_020a0edc *a, u8 b) {
-    mOwner = a;
+    mOwner = (ReactiveObject *) a;
     mPosition = &a->mPos;
     mLayer = b;
     mAttachFlags = 0;
@@ -37,7 +37,7 @@ void LineAttachment::InitOwner(UnkStruct_020a0edc *a, u8 b) {
 }
 
 void LineAttachment::SetupPosition(Vector *a, u8 b) {
-    mOwner = data_ov000_020ca8b8;
+    mOwner = (ReactiveObject *) data_ov000_020ca8b8;
     mPosition = a;
     mLayer = b;
     mAttachFlags = 0;
@@ -781,8 +781,8 @@ void UnkStruct_0201c0f4::CarryRidersAlongLine() {
     s32 i;
     s32 s;
     s32 c;
-    Unk0201b0e8B *n;
-    Unk0200b2ac *o;
+    LineAttachment *n;
+    Vector *o;
 
     i = ((u16) mAngle >> 4) * 2;
     n = mUnk_10;
@@ -797,10 +797,10 @@ void UnkStruct_0201c0f4::CarryRidersAlongLine() {
             o = n->mPosition;
             if (mUnk_51 == 1) {
                 if (!(u8) (n->mAttachFlags & 8)) {
-                    o->mUnk_04 += d.x;
+                    o->x += d.x;
                 }
                 if (!(mUnk_4e & 0x40)) {
-                    o->mUnk_08 += d.y;
+                    o->y += d.y;
                 }
             } else {
                 s32 x;
@@ -810,10 +810,10 @@ void UnkStruct_0201c0f4::CarryRidersAlongLine() {
                 y = (s32) (((s64) n->mLineDistance * s + 0x800) >> 12);
                 if (!(u8) (n->mAttachFlags & 8)) {
                     s32 t = mUnk_20.mX + x;
-                    o->mUnk_04 = (o->mUnk_04 & ~data_02085aa4) + (t & data_02085aa4);
+                    o->x = (o->x & ~data_02085aa4) + (t & data_02085aa4);
                 }
                 if (!(mUnk_4e & 0x40)) {
-                    o->mUnk_08 = mUnk_20.mY + y;
+                    o->y = mUnk_20.mY + y;
                 }
             }
         }
@@ -1104,8 +1104,8 @@ void UnkStruct_0201b074::RefreshPointsFromOwner() {
 
 void UnkStruct_0201b074::CarryRidersAlongLine() {
     UnkStruct_020030d8 l;
-    Unk0201b0e8B *n;
-    Unk0200b2ac *q;
+    LineAttachment *n;
+    Vector *q;
     s16 d;
     if (mUnk_51 == 1) {
         l.mX = mUnk_04->mPos.x - mUnk_04->mPrevPos.x;
@@ -1114,9 +1114,9 @@ void UnkStruct_0201b074::CarryRidersAlongLine() {
         while (n != 0) {
             if ((u8) (n->mAttachFlags & 4) == 0) {
                 q = n->mPosition;
-                q->mUnk_04 = q->mUnk_04 + l.mX;
+                q->x = q->x + l.mX;
                 if ((mUnk_4e & 0x40) == 0) {
-                    q->mUnk_08 = q->mUnk_08 + l.mY;
+                    q->y = q->y + l.mY;
                 }
             }
             n = n->mNextObject;
@@ -1129,10 +1129,10 @@ void UnkStruct_0201b074::CarryRidersAlongLine() {
             do {
                 if ((u8) (n->mAttachFlags & 4) == 0) {
                     q = n->mPosition;
-                    l = func_0200b2ac(n->mCenterOffsetX, n->mCenterOffsetY, d);
-                    q->mUnk_04 = l.mX + mUnk_64.mX;
+                    l = func_0200b2ac(n->mCenterOffset.mX, n->mCenterOffset.mY, d);
+                    q->x = l.mX + mUnk_64.mX;
                     if ((mUnk_4e & 0x40) == 0) {
-                        q->mUnk_08 = l.mY + mUnk_64.mY;
+                        q->y = l.mY + mUnk_64.mY;
                     }
                 }
                 n = n->mNextObject;

@@ -4,7 +4,7 @@
 #include "autoload_2/code_0204c568.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "main/code_02009560.h"
-#include "main/code_0201a834.h"
+#include "main/code_0201cd7c.h"
 #include "code_02044cc8.h"
 
 inline Vector::Vector() {}
@@ -45,10 +45,10 @@ void BalanceA::AdvanceCurrentFunc(s32 a) {
 
 void BalanceA::func_ov048_02147a34() {
     s32 v2 = 0;
-    Unk0201b0e8B *v1 = mUnk_48c.mUnk_10;
+    LineAttachment *v1 = mUnk_48c.mUnk_10;
     while (v1 != 0) {
         ReactiveObject *v3 = v1->mOwner;
-        Unk0201b0e8B *v4 = v1->mNextObject;
+        LineAttachment *v4 = v1->mNextObject;
         if (v3->mGroup == 1) {
             v2 = v2 + ((mPos.x - v3->mPos.x) >> 13);
         }

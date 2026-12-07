@@ -11,7 +11,7 @@
 #include "autoload_2/code_0204c568.h"
 #include "ov118/unk_types.h"
 #include "autoload_3/data_0208b6e8.h"
-#include "main/code_0201a834.h"
+#include "main/code_0201cd7c.h"
 #include "main/code_020204d0.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
@@ -49,7 +49,7 @@ void SavageLift::SetCurrentFunc(Unk0218fd9cFn newFunc, s32 argument) {
 }
 
 BOOL SavageLift::func_ov118_0218da5c() {
-    Unk0201b0e8B *v1 = mUnk_484.mUnk_10;
+    LineAttachment *v1 = mUnk_484.mUnk_10;
     while (v1 != 0) {
         ReactiveObject *v2 = v1->mOwner;
         if (v2->mGroup == 1) {

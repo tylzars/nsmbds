@@ -3,7 +3,7 @@
 #include "ov011/code_0212b160.h"
 #include "ov010/code_02108bec.h"
 #include "autoload_2/code_02045760.h"
-#include "main/code_0201a834.h"
+#include "main/code_0201cd7c.h"
 #include "ov000/code_020ac7bc.h"
 #include "ov000/code_020b2408.h"
 #include "ov119/unk_types.h"
@@ -60,7 +60,7 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
     }
     for (i = 0; i < 29; i++) {
         s16 v2;
-        Unk0201b0e8B *v4;
+        LineAttachment *v4;
         mSegmentWaveCount[i]++;
         v2 = mHistoryIndex - i * 8;
         if (v2 < 0) {

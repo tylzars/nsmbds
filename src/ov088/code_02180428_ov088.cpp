@@ -8,7 +8,7 @@
 #include "main/code_02005230.h"
 #include "main/code_02006b64.h"
 #include "main/code_02009560.h"
-#include "main/code_0201a834.h"
+#include "main/code_0201cd7c.h"
 #include "code_01ff9010.h"
 #include "code_02061d7c.h"
 #include "code_0204430c.h"
@@ -58,7 +58,7 @@ void UnkStruct_02182454::AdvanceCurrentFunc(s32 a) {
 }
 
 BOOL UnkStruct_02182454::func_ov088_02180ab4() {
-    Unk0201b0e8B *v1 = mUnk_430.mUnk_10;
+    LineAttachment *v1 = mUnk_430.mUnk_10;
     while (v1 != 0) {
         SlotPlayer *v2 = (SlotPlayer *) v1->mOwner;
         if (v2->mGroup == 1) {

@@ -8,7 +8,7 @@
 #include "main/code_02005230.h"
 #include "main/code_02006b64.h"
 #include "main/code_02009560.h"
-#include "main/code_0201a834.h"
+#include "main/code_0201cd7c.h"
 #include "code_01ff9010.h"
 #include "code_02061d7c.h"
 #include "code_0204430c.h"
@@ -72,7 +72,7 @@ s32 UnkStruct_021822f4::func_ov088_02180168(s32 *a, s32 *b, s32 *c) {
     *a = 0;
     *c = 0;
     u8 v3 = mUnk_4d0;
-    Unk0201b0e8B *v2 = mUnk_44c.mUnk_10;
+    LineAttachment *v2 = mUnk_44c.mUnk_10;
     if (v2 != 0) {
         do {
             ReactiveObject *v4 = v2->mOwner;

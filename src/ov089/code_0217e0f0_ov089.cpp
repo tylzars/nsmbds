@@ -9,7 +9,7 @@
 #include "autoload_2/code_0204c568.h"
 #include "autoload_3/data_0208af3c.h"
 #include "autoload_3/data_0208b6e8.h"
-#include "main/code_0201a834.h"
+#include "main/code_0201cd7c.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
@@ -51,7 +51,7 @@ void Seesaw::AdvanceCurrentFunc(s32 a) {
 BOOL Seesaw::func_ov089_0217e670() {
     s32 v2 = 0;
     s32 v3 = 0;
-    Unk0201b0e8B *v1 = mUnk_484.mUnk_10;
+    LineAttachment *v1 = mUnk_484.mUnk_10;
     while (v1 != 0) {
         ReactiveObject *v4 = v1->mOwner;
         if (v4->mGroup == 1) {

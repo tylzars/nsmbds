@@ -74,7 +74,7 @@ static inline Unk02185244Fn func_ov090_021851e0_inline() {
 
 static inline void func_ov090_02182cac_inline(UnkStruct_02185244 *p) {
     s64 v1;
-    Unk0201b0e8B *v2;
+    LineAttachment *v2;
     if (p->mCurrentFunc == &UnkStruct_02185244::func_ov090_02182970) {
         s32 v5 = p->mUnk_6fc;
         s32 v6 = p->mUnk_6f4;
@@ -251,7 +251,7 @@ void UnkStruct_02185244::func_ov090_021830a4() {
     func_ov000_020a8de8_inline(v2[2].mUnk_58, v4, v6);
 }
 
-BOOL UnkStruct_02185244::func_ov090_0218306c(Unk0201b0e8B *a) {
+BOOL UnkStruct_02185244::func_ov090_0218306c(LineAttachment *a) {
     ReactiveObject *v1 = a->mOwner;
     if (func_ov090_0218306c_inline(v1->mGroup, 2)) {
         return func_ov090_0218306c_inline(v1->mBehaviorState, 9);

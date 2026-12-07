@@ -44,8 +44,7 @@ public:
 typedef Vector UnkStruct_02003080;
 
 struct UnkStruct_020a0edc;
-struct Unk0201b0e8B;
-struct Unk0200b2ac;
+class LineAttachment;
 
 class UnkStruct_0201c0f4 {
 public:
@@ -61,7 +60,7 @@ public:
     /* 0x04 */ UnkStruct_020a0edc *mUnk_04;
     /* 0x08 */ UnkStruct_0201c0f4 *mPrev;
     /* 0x0c */ UnkStruct_0201c0f4 *mNext;
-    /* 0x10 */ Unk0201b0e8B *mUnk_10;
+    /* 0x10 */ LineAttachment *mUnk_10;
     /* 0x14 */ UnkStruct_020030d8 mUnk_14;
     /* 0x20 */ UnkStruct_020030d8 mUnk_20;
     /* 0x2c */ UnkStruct_020030d8 mUnk_2c;

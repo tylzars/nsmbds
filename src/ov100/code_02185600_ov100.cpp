@@ -4,7 +4,6 @@
 #include "main/code_02003bf8.h"
 #include "main/code_0201cd7c.h"
 #include "ov100/unk_types.h"
-#include "main/code_0201a834.h"
 
 UnkStruct_02188fe8::~UnkStruct_02188fe8() {}
 
@@ -46,7 +45,7 @@ ReactiveObject **UnkStruct_02188fe8::func_ov100_02185720() {
     UnkStruct_020030e8 *v2 = mUnk_46c;
     UnkStruct_020030e8 *v3 = v2 + mUnk_468->mUnk_04;
     for (; v2 < v3; v2++) {
-        for (Unk0201b0e8B *v4 = v2->mUnk_10; v4 != 0; v4 = v4->mNextObject) {
+        for (LineAttachment *v4 = v2->mUnk_10; v4 != 0; v4 = v4->mNextObject) {
             ReactiveObject *v5 = v4->mOwner;
             if (v5->mGroup == 1) {
                 u32 v6 = v5->mOwnerSlot;

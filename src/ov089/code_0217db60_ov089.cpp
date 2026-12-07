@@ -10,7 +10,7 @@
 #include "ov010/code_02108bec.h"
 #include "autoload_2/code_0204c568.h"
 #include "autoload_3/data_02085b10.h"
-#include "main/code_0201a834.h"
+#include "main/code_0201cd7c.h"
 
 inline Vector::Vector() {}
 
@@ -40,7 +40,7 @@ void UnkStruct_0217fa64::AdvanceCurrentFunc(s32 a) {
 }
 
 BOOL UnkStruct_0217fa64::func_ov089_0217df40() {
-    Unk0201b0e8B *v1 = mUnk_430.mUnk_10;
+    LineAttachment *v1 = mUnk_430.mUnk_10;
     while (v1 != 0) {
         SlotPlayer *v2 = (SlotPlayer *) v1->mOwner;
         if (v2->mGroup == 1) {

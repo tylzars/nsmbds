@@ -52,7 +52,7 @@ void UnkStruct_02185364::func_ov090_021839a4() {
 }
 
 void UnkStruct_02185364::func_ov090_021838b8() {
-    Unk0201b0e8B *v1 = mUnk_3f4.mUnk_10;
+    LineAttachment *v1 = mUnk_3f4.mUnk_10;
     if (v1 == 0) {
         return;
     }

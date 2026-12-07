@@ -7,6 +7,8 @@ class Vector;
 
 class LineAttachment;
 
+class ReactiveObject;
+
 class UnkStruct_020a0edc;
 
 struct Unk0201c1e4B;
@@ -67,7 +69,7 @@ public:
     s32 TrySnapToSlopedLine(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e);
     s32 TrySnapToRotatedLine(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e);
 
-    /* 04 */ UnkStruct_020a0edc *mOwner;
+    /* 04 */ ReactiveObject *mOwner;
     /* 08 */ Vector *mPosition;
     /* 0c */ LineAttachment *mNextObject;
     /* 10 */ Unk0201cd7c *mLine;

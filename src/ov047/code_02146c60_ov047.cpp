@@ -12,7 +12,7 @@
 #include "main/code_02009560.h"
 #include "main/code_0200aed8.h"
 #include "main/code_020119e8.h"
-#include "main/code_0201a834.h"
+#include "main/code_0201cd7c.h"
 #include "main/code_020204d0.h"
 #include "main/code_02021d78.h"
 #include "code_0205a340.h"
@@ -236,7 +236,7 @@ void Dossy::func_ov047_021478a0() {
 void Dossy::func_ov047_02147840() {
     s32 i;
     for (i = 0; i < 4; i++) {
-        Unk0201b0e8B *v1 = mUnk_678[i]->mUnk_10;
+        LineAttachment *v1 = mUnk_678[i]->mUnk_10;
         while (v1 != 0) {
             if (func_ov047_02147840_inline(v1->mOwner)) {
                 mUnk_708 = 3;

@@ -23,7 +23,7 @@
 #include "code_01ffef50.h"
 #include "autoload_2/code_0204c568.h"
 #include "autoload_3/data_02085b10.h"
-#include "main/code_0201a834.h"
+#include "main/code_0201cd7c.h"
 #include "code_02044cc8.h"
 
 Process *CreateSinkingSurface(void) {
@@ -80,7 +80,7 @@ void SinkingSurface::UpdateTargetsFromRiders() {
     u8 slotPresence[2] = {0, 0};
     s32 segmentIndex = 0;
     do {
-        for (Unk0201b0e8B *riderLink = mSegments[segmentIndex].mUnk_10; riderLink != 0;
+        for (LineAttachment *riderLink = mSegments[segmentIndex].mUnk_10; riderLink != 0;
              riderLink = riderLink->mNextObject) {
             SlotPlayer *rider = (SlotPlayer *) riderLink->mOwner;
             if (rider->mGroup != 1) {

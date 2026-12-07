@@ -1,6 +1,6 @@
 #include "ov096/code_02185b88_ov096.h"
 #include "ov000/code_020986e0.h"
-#include "main/code_0201a834.h"
+#include "main/code_0201cd7c.h"
 #include "main/code_02003bf8.h"
 #include "main/code_02005230.h"
 #include "main/code_02006b64.h"
@@ -129,7 +129,7 @@ BOOL Kuruma4::func_ov096_021867f0(s16 *a) {
     UnkStruct_02185d68 *v1 = mUnk_4b8;
     UnkStruct_02185d68 *v2 = mUnk_4b8 + 4;
     do {
-        Unk0201b0e8B *v3 = v1->mUnk_00.mUnk_10;
+        LineAttachment *v3 = v1->mUnk_00.mUnk_10;
         while (v3 != 0) {
             if (v3->mOwner->mGroup == 1) {
                 *a = v1->mUnk_88;

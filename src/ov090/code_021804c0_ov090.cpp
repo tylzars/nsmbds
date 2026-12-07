@@ -149,7 +149,7 @@ s32 UnkStruct_02184eec::func_ov090_02180b0c() {
     UnkStruct_020030e8 *v2 = mUnk_3f4;
     UnkStruct_020030e8 *v3 = v2 + 3;
     do {
-        Unk0201b0e8B *v4 = v2->mUnk_10;
+        LineAttachment *v4 = v2->mUnk_10;
         while (v4 != 0) {
             SlotPlayer *v5 = (SlotPlayer *) v4->mOwner;
             if (v5->mGroup == 1) {

@@ -8,12 +8,6 @@ struct OamSourceEntry;
 
 extern BoundsRect data_ov000_020caef8[];
 
-struct Unk0200b2ac {
-    /* 00 */ u8 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
 struct FileTableEntry {
     /* 00 */ u32 mFileId;
     /* 04 */ OamSourceEntry **mTables;

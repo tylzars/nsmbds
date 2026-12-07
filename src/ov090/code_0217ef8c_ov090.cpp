@@ -101,7 +101,7 @@ BOOL UnkStruct_02184c9c::func_ov090_0217f7e4() {
     UnkStruct_020030e8 *v3 = mUnk_3f4;
     UnkStruct_020030e8 *v4 = v3 + 3;
     do {
-        Unk0201b0e8B *v1 = v3->mUnk_10;
+        LineAttachment *v1 = v3->mUnk_10;
         while (v1 != 0) {
             ReactiveObject *v2 = v1->mOwner;
             if (v2->mGroup == 1) {

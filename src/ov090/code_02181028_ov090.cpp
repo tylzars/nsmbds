@@ -244,7 +244,7 @@ s32 UnkStruct_0218509c::func_ov090_02181ad8() {
     UnkStruct_020030e8 *v1 = mUnk_3f4;
     UnkStruct_020030e8 *v2 = v1 + 3;
     do {
-        Unk0201b0e8B *v3 = v1->mUnk_10;
+        LineAttachment *v3 = v1->mUnk_10;
         while (v3 != 0) {
             ReactiveObject *v4 = v3->mOwner;
             if (v4->mGroup == 1) {

@@ -19,7 +19,7 @@
 #include "ov011/code_0212b160.h"
 #include "autoload_3/data_0208af3c.h"
 #include "autoload_3/data_0208b6e8.h"
-#include "main/code_0201a834.h"
+#include "main/code_0201cd7c.h"
 #include "code_01ffbcac.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
@@ -332,7 +332,7 @@ s32 WTurntable::ComputeSineFactor(s32 amplitude, s32 angle) {
 }
 
 SlotPlayer *WTurntable::FindKind1Object(s32 *outValue) {
-    Unk0201b0e8B *listEntry = mUnk_484.mUnk_10;
+    LineAttachment *listEntry = mUnk_484.mUnk_10;
     while (listEntry != 0) {
         SlotPlayer *object = (SlotPlayer *) listEntry->mOwner;
         if (func_ov118_0218e288_inline(object) == 0) {
