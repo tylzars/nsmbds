@@ -316,13 +316,13 @@ void UnkStruct_020cccc8::func_ov005_020cc3a4(s32 a) {
 
 void UnkStruct_020cccc8::func_ov005_020cc314() {
     s32 count = 0;
-    func_02014a9c()->func_020157b0(4);
+    GetTextRenderer()->ClearArgumentTexts(4);
     s32 b = -1;
     s32 position = 0;
     for (s32 i = 0; i < 4; i++) {
         if ((mCheckMask & gCheckMaskBits[i]) != 0) {
             b = gCheckBitValues[i];
-            func_020158a0(func_02014a9c(), position, mUnk_dc, &b);
+            func_020158a0(GetTextRenderer(), position, mUnk_dc, &b);
             position = position + 1;
             count = count + 1;
         }

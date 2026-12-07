@@ -50,8 +50,8 @@ struct Unk02014dbcB {
     /* 04 */ u8 *mUnk_04;
 };
 
-class UnkStruct_02015ec0;
-class UnkStruct_020148b4;
+class TextMeasurer;
+class TextRenderer;
 
 struct Unk02015258A {
     /* 00 */ u8 mUnk_00;
@@ -63,7 +63,7 @@ struct Unk02089524 {
     /* 00 */ u8 mUnk_00[12];
 };
 
-typedef void (UnkStruct_020148b4::*Unk020148b4A)(Unk02016b34 *a);
+typedef void (TextRenderer::*Unk020148b4A)(Unk02016b34 *a);
 
 struct Unk0203c244 {
     /* 00 */ u32 mUnk_00;
@@ -71,7 +71,7 @@ struct Unk0203c244 {
     /* 08 */ Unk020148b4A mUnk_08;
 };
 
-typedef void (UnkStruct_02015ec0::*Unk02015ec0Fn)(Unk02016b34 *a);
+typedef void (TextMeasurer::*Unk02015ec0Fn)(Unk02016b34 *a);
 
 struct Unk0203c184 {
     /* 00 */ u32 mUnk_00;
@@ -79,97 +79,97 @@ struct Unk0203c184 {
     /* 08 */ Unk02015ec0Fn mUnk_08;
 };
 
-class UnkStruct_02015ec0 : public UnkStruct_020167f4 {
+class TextMeasurer : public UnkStruct_020167f4 {
 public:
-    UnkStruct_02015ec0(UnkStruct_020148b4 *b);
-    virtual ~UnkStruct_02015ec0();
+    TextMeasurer(TextRenderer *b);
+    virtual ~TextMeasurer();
     virtual void ProcessCharacter(Unk02016c7c *a);
     virtual void ProcessCommand(Unk02016b34 *a);
 
-    /* 18 */ UnkStruct_020148b4 *mUnk_18;
-    /* 1c */ u32 mUnk_1c;
-    /* 20 */ Unk02057268 *mUnk_20;
-    /* 24 */ u8 mUnk_24;
-    /* 28 */ u32 mUnk_28;
-    /* 2c */ u32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
+    /* 18 */ TextRenderer *mRenderer;
+    /* 1c */ u32 mResult;
+    /* 20 */ Unk02057268 *mFont;
+    /* 24 */ u8 mLetterSpacing;
+    /* 28 */ u32 mLineIndex;
+    /* 2c */ u32 mLinesSeen;
+    /* 30 */ s32 mMeasureKind;
 
-    void func_02015a00();
-    void func_02015a34();
-    void func_02015a68();
-    void func_02015a9c();
-    void func_02015ad0();
-    void func_02015b04();
-    u32 func_02015cf4(u32 a);
-    u32 func_02015d48(u8 *a);
-    s32 func_02015da4(u8 *a, Unk02057268 *b, u32 c, u32 d);
-    u32 func_02015e18(UnkStruct_020148b4 *b, Unk02057268 *c, u32 d);
+    void InsertFourthArgumentText();
+    void InsertThirdArgumentText();
+    void InsertSecondArgumentText();
+    void InsertFirstArgumentText();
+    void InsertNumberText();
+    void InsertNicknameText();
+    u32 GetCharacterAdvance(u32 a);
+    u32 CountLines(u8 *a);
+    s32 MeasureLineWidth(u8 *a, Unk02057268 *b, u32 c, u32 d);
+    u32 MeasureCurrentLineWidth(TextRenderer *b, Unk02057268 *c, u32 d);
 };
 
 class Unk02015258 {
 public:
     Unk02015258();
     virtual ~Unk02015258();
-    void func_02015f08();
-    void func_02015fe8();
-    /* 004 */ UnkStruct_02015ec0 *mUnk_004;
-    /* 008 */ u8 *mUnk_08;
-    /* 00c */ u8 *mUnk_0c;
-    /* 010 */ s32 mUnk_10;
-    /* 014 */ u32 mUnk_14;
-    /* 018 */ u32 mUnk_18;
-    /* 01c */ u32 mUnk_1c;
-    /* 020 */ UnkStruct_0201659c mUnk_20;
-    /* 144 */ Unk02057268 *mUnk_144;
-    /* 148 */ u32 mUnk_148;
+    void FillBackground();
+    void CloseCanvas();
+    /* 004 */ TextMeasurer *mMeasurer;
+    /* 008 */ u8 *mPixelBuffer;
+    /* 00c */ u8 *mTileBuffer;
+    /* 010 */ s32 mBufferSize;
+    /* 014 */ u32 mDestination;
+    /* 018 */ u32 mWidthInTiles;
+    /* 01c */ u32 mHeightInTiles;
+    /* 020 */ UnkStruct_0201659c mText;
+    /* 144 */ Unk02057268 *mFont;
+    /* 148 */ u32 mAlignment;
     /* 14c */ u8 mUnk_14c[4];
-    /* 150 */ u8 mUnk_150;
-    /* 151 */ u8 mUnk_151;
-    /* 152 */ u8 mUnk_152;
-    /* 153 */ u8 mUnk_153;
-    /* 154 */ const Unk020148b4C *mUnk_154;
-    /* 158 */ u32 mUnk_158;
+    /* 150 */ u8 mLetterSpacing;
+    /* 151 */ u8 mLineSpacing;
+    /* 152 */ u8 mFirstLineRow;
+    /* 153 */ u8 mHasShadow;
+    /* 154 */ const Unk020148b4C *mTileRecords;
+    /* 158 */ u32 mTileRecordCount;
 };
 
-class UnkStruct_020148b4 : public UnkStruct_020167f4 {
+class TextRenderer : public UnkStruct_020167f4 {
 public:
-    UnkStruct_020148b4();
-    virtual ~UnkStruct_020148b4();
+    TextRenderer();
+    virtual ~TextRenderer();
     virtual void ResetForNewText();
     virtual void FinishText();
     virtual void ProcessCharacter(Unk02016c7c *a);
     virtual void ProcessCommand(Unk02016b34 *a);
-    /* 0018 */ Unk02015258 mUnk_0018[16];
-    /* 15d8 */ Unk02015258 *mUnk_15d8;
-    /* 15dc */ u32 mUnk_15dc;
-    /* 15e0 */ u32 mUnk_15e0;
-    /* 15e4 */ u8 mUnk_15e4;
-    /* 15e5 */ u8 mUnk_15e5;
-    /* 15e6 */ u8 mUnk_15e6;
+    /* 0018 */ Unk02015258 mCanvases[16];
+    /* 15d8 */ Unk02015258 *mCurrentCanvas;
+    /* 15dc */ u32 mCursorColumn;
+    /* 15e0 */ u32 mCursorRow;
+    /* 15e4 */ u8 mPassColumnOffset;
+    /* 15e5 */ u8 mPassRowOffset;
+    /* 15e6 */ u8 mPassPixelValue;
     /* 15e7 */ u8 mUnk_15e7;
-    /* 15e8 */ u32 mUnk_15e8;
-    /* 15ec */ UnkStruct_02016428 mUnk_15ec;
+    /* 15e8 */ u32 mColorIndex;
+    /* 15ec */ UnkStruct_02016428 mNicknameText;
     /* 1628 */ UnkStruct_02016258 mUnk_1628;
-    /* 1664 */ UnkStruct_020163b0 mUnk_1664[4];
-    /* 17f4 */ UnkStruct_02015ec0 mUnk_17f4;
+    /* 1664 */ UnkStruct_020163b0 mArgumentTexts[4];
+    /* 17f4 */ TextMeasurer mMeasurer;
 
-    void func_02014acc(Unk02016b34 *a);
-    void func_02014ae8();
-    void func_02014b18();
-    void func_02014b48();
-    void func_02014b78();
-    void func_02014ba8();
-    void func_02014bd8();
-    void func_02014c08(Unk02015258 *a);
-    void func_02014d24();
-    void func_02014ec8(const Unk020148b4C *a);
-    void func_02014fe8(Unk02014dbcB *a);
-    void func_0201518c(Unk02016c7c *a);
-    Unk02015258 *func_02015258();
-    void func_02015474();
-    void func_020154dc();
-    void func_02015524();
-    void func_020157b0(s32 a);
+    void SetColorIndex(Unk02016b34 *a);
+    void InsertFourthArgumentText();
+    void InsertThirdArgumentText();
+    void InsertSecondArgumentText();
+    void InsertFirstArgumentText();
+    void InsertNumberText();
+    void InsertNicknameText();
+    void RenderCanvas(Unk02015258 *a);
+    void RefreshCursorColumn();
+    void ConvertRecordToTiles(const Unk020148b4C *a);
+    void BlitGlyph(Unk02014dbcB *a);
+    void DrawCharacter(Unk02016c7c *a);
+    Unk02015258 *FindFreeCanvas();
+    void FlushCanvasesToDestination();
+    void RenderBusyCanvases();
+    void ResetTextSources();
+    void ClearArgumentTexts(s32 a);
 };
 
 class UnkStruct_02017254 {
@@ -179,7 +179,7 @@ public:
 
     /* 00 */ Unk02089524 mUnk_00[2];
     /* 18 */ UnkStruct_020170ac mUnk_18;
-    /* 70 */ UnkStruct_020148b4 mUnk_70;
+    /* 70 */ TextRenderer mUnk_70;
 };
 
 extern UnkStruct_02017254 data_02089524;
@@ -187,11 +187,11 @@ extern Unk020148b4C data_0203c044[2];
 extern Unk020148b4C data_0203c1e4[8];
 
 void func_020148b4(const Unk020148b4C *a, s32 b, Unk020148b4B *c, u32 d, u16 e, u16 f);
-void func_02014a30(void);
-void func_02014a44(void);
+void FlushTextCanvases(void);
+void RenderTextCanvases(void);
 void func_02014a58(void);
-UnkStruct_020148b4 *func_02014a9c(void);
+TextRenderer *GetTextRenderer(void);
 UnkStruct_020170ac *func_02014aa8(void);
 Unk02089524 *func_02014ab4(void);
 Unk02089524 *func_02014ac0(void);
-void func_02014dbc(u32 *a, u32 *b, u32 c);
+void GetBlockDimensions(u32 *a, u32 *b, u32 c);

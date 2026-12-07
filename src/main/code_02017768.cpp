@@ -80,7 +80,7 @@ void UnkStruct_02017768::func_0201803c() {
 }
 
 void UnkStruct_02017768::func_02017ff8(s32 *a) {
-    func_02015874(func_02014a9c(), 0, &data_0208adcc);
+    func_02015874(GetTextRenderer(), 0, &data_0208adcc);
     func_020179a0(a, 0xe34, 1);
 }
 
@@ -97,11 +97,11 @@ void UnkStruct_02017768::func_02017e2c(u32 b, u32 c) {
     mUnk_08 = &UnkStruct_02017768::func_020178c8;
     func_02017768();
     v = 0;
-    p = func_0201596c(func_02014a9c(), (u32) func_02017a90_inline4(0x2000), 0x1c, 4, mUnk_04, &v);
+    p = CreateCanvasFromEntry(GetTextRenderer(), (u32) func_02017a90_inline4(0x2000), 0x1c, 4, mUnk_04, &v);
     if (p != NULL) {
         func_020161d8(p, data_02026698, 4);
-        p->mUnk_152 = func_02017740(0x20, func_020161b0(p), 0);
-        p->mUnk_148 = 1;
+        p->mFirstLineRow = func_02017740(0x20, func_020161b0(p), 0);
+        p->mAlignment = 1;
         if (b != 0 && c != 0) {
             p->mUnk_14c[0] = 0xd;
         } else {
@@ -110,11 +110,11 @@ void UnkStruct_02017768::func_02017e2c(u32 b, u32 c) {
         func_020175c0(data_02026698, 4, (Unk020148b4B *) mUnk_10, 0x100, (u16) b, 0);
     }
     w = 1;
-    p = func_0201596c(func_02014a9c(), (u32) func_02017a90_inline4(0x2e00), 0x1c, 4, mUnk_04, &w);
+    p = CreateCanvasFromEntry(GetTextRenderer(), (u32) func_02017a90_inline4(0x2e00), 0x1c, 4, mUnk_04, &w);
     if (p != NULL) {
         func_020161d8(p, data_02026698, 4);
-        p->mUnk_152 = func_02017740(0x20, func_020161b0(p), 0);
-        p->mUnk_148 = 1;
+        p->mFirstLineRow = func_02017740(0x20, func_020161b0(p), 0);
+        p->mAlignment = 1;
         if (b == 0 && c != 0) {
             p->mUnk_14c[0] = 0xd;
         } else {
@@ -145,29 +145,29 @@ const Unk020148b4C data_020266f8[5] = {{0x0, 0x0, 0x0, 0x0, 0x80004000},
                                        {0x10, 0x0, 0x20, 0x0, 0x40000000}};
 
 void UnkStruct_02017768::func_02017c90(s32 a, s32 b, s32 c, s32 d) {
-    UnkStruct_020148b4 *r;
+    TextRenderer *r;
     s32 v8;
     s32 v12;
     Unk02015258 *p;
 
     mUnk_08 = &UnkStruct_02017768::func_0201784c;
     func_02017768();
-    r = func_02014a9c();
+    r = GetTextRenderer();
     v8 = 0x13;
-    p = func_0201596c(r, (u32) func_02017a90_inline3(0x1d700), 0x12, 2, mUnk_04, &v8);
+    p = CreateCanvasFromEntry(r, (u32) func_02017a90_inline3(0x1d700), 0x12, 2, mUnk_04, &v8);
     if (p != NULL) {
         func_020161d8(p, data_020266f8, 5);
-        p->mUnk_152 = func_02017740(0x10, func_020161b0(p), 0);
-        p->mUnk_148 = 0;
+        p->mFirstLineRow = func_02017740(0x10, func_020161b0(p), 0);
+        p->mAlignment = 0;
         func_020148b4(data_020266f8, 5, (Unk020148b4B *) mUnk_10, 0xeb8, 0, 0);
     }
     v12 = 0x14;
     func_02015874(r, 0, &data_0208adcc);
-    p = func_0201596c(r, (u32) func_02017a90_inline3(0x1db80), 0x12, 2, mUnk_04, &v12);
+    p = CreateCanvasFromEntry(r, (u32) func_02017a90_inline3(0x1db80), 0x12, 2, mUnk_04, &v12);
     if (p != NULL) {
         func_020161d8(p, data_020266f8, 5);
-        p->mUnk_152 = func_02017740(0x10, func_020161b0(p), 0);
-        p->mUnk_148 = 0;
+        p->mFirstLineRow = func_02017740(0x10, func_020161b0(p), 0);
+        p->mAlignment = 0;
         func_020148b4(data_020266f8, 5, (Unk020148b4B *) &mUnk_10[5], 0xedc, 0, 0);
     }
     mUnk_98 = a;
@@ -187,11 +187,11 @@ void UnkStruct_02017768::func_02017bc4(s32 *a, s32 b, s32 c) {
 
     mUnk_08 = &UnkStruct_02017768::func_0201780c;
     func_02017768();
-    p = func_0201596c(func_02014a9c(), (u32) func_02017a90_inline4(0x3000), 0x20, 4, mUnk_04, a);
+    p = CreateCanvasFromEntry(GetTextRenderer(), (u32) func_02017a90_inline4(0x3000), 0x20, 4, mUnk_04, a);
     if (p != NULL) {
         func_020161d8(p, data_020266c8, 4);
-        p->mUnk_152 = func_02017740(0x20, func_020161b0(p), 0);
-        p->mUnk_148 = 1;
+        p->mFirstLineRow = func_02017740(0x20, func_020161b0(p), 0);
+        p->mAlignment = 1;
         func_020175c0(data_020266c8, 4, (Unk020148b4B *) mUnk_10, 0x180, 0, 0);
     }
     mUnk_98 = b;
@@ -226,12 +226,12 @@ void UnkStruct_02017768::AdvanceCycle() {
     u32 s = mCycleFrameIndex + 0xe020;
     UnkStruct_02018160 v;
     v.func_02018170(s);
-    UnkStruct_020148b4 *r = func_02014a9c();
-    Unk02015258 *p = func_020158e4(r, (u32) func_02017a90_inline3(0x1c600), 2, 2, &v, func_02014ab4());
+    TextRenderer *r = GetTextRenderer();
+    Unk02015258 *p = CreateCanvasFromText(r, (u32) func_02017a90_inline3(0x1c600), 2, 2, &v, func_02014ab4());
     if (p != NULL) {
         func_020161d8(p, data_0202668c, 1);
         p->mUnk_14c[0] = 0xd;
-        p->mUnk_153 = 0;
+        p->mHasShadow = 0;
         func_020148b4(data_0202668c, 1, (Unk020148b4B *) &mUnk_90, 0xe30, 2, 0);
     }
 }
@@ -247,15 +247,15 @@ void UnkStruct_02017768::func_020179a0(s32 *a, u32 b, u32 c) {
 
     mUnk_08 = &UnkStruct_02017768::func_0201795c;
     func_02017768();
-    p = func_0201596c(func_02014a9c(), (b << 5) + 0x6400000, 0x1b, 0xc, mUnk_04, a);
+    p = CreateCanvasFromEntry(GetTextRenderer(), (b << 5) + 0x6400000, 0x1b, 0xc, mUnk_04, a);
     if (p == NULL) {
         return;
     }
     func_020161d8(p, data_02026734, 0xc);
     n = func_020161b0(p);
-    p->mUnk_152 = func_02017740(0x60, n, 3);
-    p->mUnk_151 = 3;
-    p->mUnk_148 = 1;
+    p->mFirstLineRow = func_02017740(0x60, n, 3);
+    p->mLineSpacing = 3;
+    p->mAlignment = 1;
     p->mUnk_14c[1] = 0xb;
     p->mUnk_14c[2] = 0xb;
     func_020148b4(data_02026734, 0xc, (Unk020148b4B *) mUnk_10, (u16) b, (u16) c, 0);

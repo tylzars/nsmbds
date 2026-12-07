@@ -1048,7 +1048,7 @@ void func_ov000_020a1470(u32 a, u32 b) {
     data_ov000_020ca89c = 1;
     data_ov000_020ca8a4 = n;
     u32 v = data_ov000_020c6d94[a][1];
-    UnkStruct_020148b4 *q = func_02014a9c();
+    TextRenderer *q = GetTextRenderer();
     q->mUnk_1628.WriteDecimal(v);
     s32 k = 13;
     if (b != 0) {

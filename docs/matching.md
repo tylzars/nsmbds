@@ -85,7 +85,7 @@
   (UnkStruct_020e41d4::DrawLifeIcons).
 - A value replaced on a condition by a conditional load and used once more,
   in a register after those of the named locals -> `c = k != 0 ? m : c;`, not `if (k != 0) { c = m; }`
-  (UnkStruct_020148b4::func_02014fe8).
+  (TextRenderer::BlitGlyph).
 - A clamped local in a later register than an abs value written with `?:` -> at least one clamp is a `?:` assignment (`v
   = v > k ? k : v`), not an `if` (func_ov010_021160a4).
 - Values read by a shared inline block in the wrong registers -> order the reads by the registers, the value with the
@@ -492,7 +492,7 @@
   `for` with the table indexed each time, `t[191 - i] = a; t[i] = t[191 - i];` (func_020076ac).
 - Nested copy loops lifted as do-while with hand-stepped offsets -> plain nested `for` loops, the row and column offsets
   (`y * 8`, `x * 4`, the product) in locals at the level where they are computed and the block pointer stepped in the
-  `for` header, `x++, v2 += 32`; the product local is `s32` (func_02014ec8).
+  `for` header, `x++, v2 += 32`; the product local is `s32` (ConvertRecordToTiles).
 - A loop that runs once and is still a loop with a counter and a test -> the limit is an unsigned array count and the
   counter signed, `for (s32 i = 0; i < sizeof(a) / sizeof(a[0]); i++)`; a literal limit folds the loop away
   (KoopaNew::AdvanceBreakIntoPieces).

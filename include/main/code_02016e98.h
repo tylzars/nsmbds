@@ -7,7 +7,7 @@
 #include "main/code_0200bed4.h"
 struct Unk02057268;
 
-class UnkStruct_020148b4;
+class TextRenderer;
 
 class UnkStruct_02039208;
 

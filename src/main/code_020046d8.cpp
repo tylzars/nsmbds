@@ -184,7 +184,7 @@ void MainLoop(void) {
         if (func_02006fb8() != 0) {
             func_020132a0();
             UpdateObjectLists();
-            func_02014a44();
+            RenderTextCanvases();
         }
         data_0208b668++;
         NNS_G3dGeFlushBuffer();
@@ -192,7 +192,7 @@ void MainLoop(void) {
         func_0201031c();
         SuspendUntilIrqCountThenCallback();
         func_02010094();
-        func_02014a30();
+        FlushTextCanvases();
         func_02006f6c();
         UpdateSoundRequest();
     }
