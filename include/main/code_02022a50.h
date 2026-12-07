@@ -7,7 +7,6 @@
 
 struct Unk02022cb4;
 
-struct Unk0204f334;
 struct ParticleFileHeader;
 
 class UnkStruct_02023180;

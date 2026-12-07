@@ -5,8 +5,6 @@
 #include "main/code_020018ec.h"
 #include "main/code_0200e73c.h"
 #include "code_0205339c.h"
-struct Unk0204f334;
-struct Unk0204f4e0F;
 struct Unk0204f4e0M;
 struct Unk0204f4e0P;
 
@@ -65,36 +63,6 @@ class EmitterKeeper {
 public:
     virtual void InitStartedRecord(ParticleEmitter *a);
     virtual BOOL TryKeepRecord(ParticleEmitter *a, s32 b);
-};
-
-struct ParticleEmitter {
-    /* 00 */ u8 pad_00[8];
-    /* 08 */ Unk0204f4e0P *mUnk_08;
-    /* 0c */ u8 pad_0c[8];
-    /* 14 */ Unk0204f4e0P *mUnk_14;
-    /* 18 */ u8 pad_18[8];
-    /* 20 */ Unk0204f4e0F *mUnk_20;
-    /* 24 */ u32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ u8 pad_34[0x1a];
-    /* 4e */ s16 mUnk_4e;
-    /* 50 */ s16 mUnk_50;
-    /* 52 */ s16 mUnk_52;
-    /* 54 */ s16 mUnk_54;
-    /* 56 */ u8 pad_56[2];
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ u8 pad_60[8];
-    /* 68 */ s32 mUnk_68;
-    /* 6c */ s32 mUnk_6c;
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ u16 mUnk_74;
-    /* 76 */ u8 pad_76[2];
-    /* 78 */ s32 mUnk_78;
-    /* 7c */ u8 pad_7c[8];
-    /* 84 */ u8 mUnk_84;
 };
 
 struct EmitterEntry {

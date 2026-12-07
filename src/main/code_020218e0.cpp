@@ -218,13 +218,11 @@ void func_02022be4(void) {
     if (gEmitterManagers == NULL) {
         return;
     }
-    ((void (*)(Unk0204f4e0M *, const MtxFx43 *)) SPLManager_Draw)(gEmitterManagers->mFirstEmitterManager,
-                                                                  &data_02085b20);
+    SPLManager_Draw(gEmitterManagers->mFirstEmitterManager, &data_02085b20);
     if (gEmitterManagers->mSecondEmitterManager == NULL) {
         return;
     }
-    ((void (*)(Unk0204f4e0M *, const MtxFx43 *)) SPLManager_Draw)(gEmitterManagers->mSecondEmitterManager,
-                                                                  &data_02085b20);
+    SPLManager_Draw(gEmitterManagers->mSecondEmitterManager, &data_02085b20);
 }
 
 ParticleEmitter *CreateEmitterAt(u32 a, Vector *b) {
@@ -236,8 +234,7 @@ ParticleEmitter *CreateEmitterAt(u32 a, Vector *b) {
     if (GetMainFunctionIndex() == 0) {
         data_02039968(&v, 1);
     }
-    return (ParticleEmitter *) SPLManager_CreateEmitter((struct Unk0204f334 *) gEmitterManagers->mFirstEmitterManager,
-                                                        a, (s32) &v.x);
+    return SPLManager_CreateEmitter(gEmitterManagers->mFirstEmitterManager, a, &v);
 }
 
 ParticleEmitter *CreateEmitterAtWithOptionalCallback(u32 a, Vector *b, void *c, Unk02022aacFn d) {
@@ -250,10 +247,9 @@ ParticleEmitter *CreateEmitterAtWithOptionalCallback(u32 a, Vector *b, void *c, 
         data_02039968(&v, 1);
     }
     if (c != 0) {
-        return (ParticleEmitter *) SPLManager_CreateEmitterWithCallback(
-            (Unk0204f334 *) gActiveEmitterManager, a, (s32) &v.x, c, (void (*)(Unk0204f334N *, void *)) d);
+        return SPLManager_CreateEmitterWithCallback(gActiveEmitterManager, a, &v, c, d);
     }
-    return (ParticleEmitter *) SPLManager_CreateEmitter((struct Unk0204f334 *) gActiveEmitterManager, a, (s32) &v.x);
+    return SPLManager_CreateEmitter(gActiveEmitterManager, a, &v);
 }
 
 void func_02022a90(ParticleEmitter *a, void *b) {
@@ -569,7 +565,7 @@ void *CreateSecondEmitterAt(u32 a, Vector &b) {
     if (GetMainFunctionIndex() == 0) {
         data_02039968(&v, 1);
     }
-    return SPLManager_CreateEmitter((struct Unk0204f334 *) gEmitterManagers->mSecondEmitterManager, a, (s32) &v.x);
+    return SPLManager_CreateEmitter(gEmitterManagers->mSecondEmitterManager, a, &v);
 }
 
 void *func_020220d8(u32 a, Vector &b, void *c) {
@@ -694,7 +690,7 @@ UnkStruct_02021eb8::UnkStruct_02021eb8() {
 void UnkStruct_02021eb8::InitStartedRecord(ParticleEmitter *b) {
     b->mUnk_24 |= 2;
     b->mUnk_4e = mUnk_04;
-    ((void (*)(Unk0204f4e0M *)) func_0204f324)(gActiveEmitterManager);
+    func_0204f324(gActiveEmitterManager, b);
 }
 
 BOOL UnkStruct_02021eb8::TryKeepRecord(ParticleEmitter *b, s32 c) {
@@ -763,7 +759,7 @@ s32 CreateEmitterEntry(EmitterEntry *a, u32 b, u32 c, s32 *d, const s16 *e, cons
     Unk0204f4e0M *x = gActiveEmitterManager;
     Unk0204f4e0R *p = x->mUnk_28[c].mUnk_00;
     p->mUnk_00.mUnk_b14 = 0;
-    a->mEmitter = (ParticleEmitter *) SPLManager_CreateEmitter((struct Unk0204f334 *) x, c, (s32) d);
+    a->mEmitter = SPLManager_CreateEmitter(x, c, (Vec3 *) d);
     if (a->mEmitter == NULL) {
         return 0;
     }

@@ -2,46 +2,13 @@
 
 #include "types.h"
 
+typedef struct MtxFx43 MtxFx43;
+typedef struct Unk0204f4e0M Unk0204f4e0M;
+typedef struct ParticleEmitter ParticleEmitter;
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-typedef struct Unk0204f334B {
-    /* 00 */ u32 mUnk_0a : 14;
-    /* 00 */ u32 mUnk_0b : 1;
-    /* 00 */ u32 mUnk_0c : 17;
-} Unk0204f334B;
-
-typedef struct Unk0204f334N {
-    /* 00 */ struct Unk0204f334N *mUnk_00;
-    /* 04 */ struct Unk0204f334N *mUnk_04;
-    /* 08 */ u8 mUnk_08[0x18];
-    /* 20 */ Unk0204f334B **mUnk_20;
-    /* 24 */ u32 mUnk_0a : 3;
-    /* 24 */ u32 mUnk_0b : 1;
-    /* 24 */ u32 mUnk_0c : 28;
-} Unk0204f334N;
-
-typedef struct Unk0204f334L {
-    /* 00 */ Unk0204f334N *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ Unk0204f334N *mUnk_08;
-} Unk0204f334L;
-
-typedef struct Unk0204f334 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ Unk0204f334L mUnk_04;
-    /* 10 */ Unk0204f334L mUnk_10;
-    /* 1c */ u8 mUnk_1c[0xc];
-    /* 28 */ u8 *mUnk_28;
-    /* 2c */ u8 mUnk_2c[0xc];
-    /* 38 */ u32 mUnk_0a : 24;
-    /* 38 */ u32 mUnk_0b : 1;
-    /* 38 */ u32 mUnk_0c : 7;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ Unk0204f334N *mUnk_40;
-    /* 44 */ s32 mUnk_44;
-} Unk0204f334;
 
 void func_0204e924(void);
 s32 func_0204ecbc(s32 a);
@@ -55,11 +22,11 @@ void func_0204f1dc(void *a, s32 b);
 void func_0204f20c(u8 *a);
 void func_0204f2d4(void);
 void func_0204f2e0(void *a, s32 b);
-void func_0204f324(Unk0204f334 *a, s32 b);
-Unk0204f334N *SPLManager_CreateEmitterWithCallback(Unk0204f334 *mgr, s32 resourceId, s32 pos, void *param,
-                                                   void (*initCallback)(Unk0204f334N *, void *));
-Unk0204f334N *SPLManager_CreateEmitter(Unk0204f334 *mgr, s32 resourceId, s32 pos);
-void SPLManager_Draw(Unk0204f334 *a, s32 b);
+void func_0204f324(Unk0204f4e0M *a, ParticleEmitter *b);
+ParticleEmitter *SPLManager_CreateEmitterWithCallback(Unk0204f4e0M *mgr, s32 resourceId, Vec3 *pos, void *param,
+                                                      void (*initCallback)(ParticleEmitter *, void *));
+ParticleEmitter *SPLManager_CreateEmitter(Unk0204f4e0M *mgr, s32 resourceId, Vec3 *pos);
+void SPLManager_Draw(Unk0204f4e0M *a, MtxFx43 *b);
 
 #ifdef __cplusplus
 }

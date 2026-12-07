@@ -23,20 +23,20 @@ extern char *data_02085304;
 extern s32 data_02085308;
 extern s32 data_0208530c;
 
-void SPLManager_Draw(Unk0204f334 *a, s32 b) {
-    Unk0204f334N *n;
+void SPLManager_Draw(Unk0204f4e0M *a, MtxFx43 *b) {
+    ParticleEmitter *n;
 
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     a->mUnk_44 = b;
-    if (a->mUnk_0b == 0) {
+    if (a->mUnk_0e == 0) {
         n = a->mUnk_04.mUnk_00;
         if (n == 0) {
             return;
         }
         do {
             a->mUnk_40 = n;
-            if (n->mUnk_0b == 0) {
-                SPLManager_DoDraw((Unk0204f4e0M *)a);
+            if (n->mUnk_24_d == 0) {
+                SPLManager_DoDraw(a);
             }
             n = n->mUnk_00;
         } while (n != 0);
@@ -47,48 +47,48 @@ void SPLManager_Draw(Unk0204f334 *a, s32 b) {
         }
         do {
             a->mUnk_40 = n;
-            if (n->mUnk_0b == 0) {
-                SPLManager_DoDraw((Unk0204f4e0M *)a);
+            if (n->mUnk_24_d == 0) {
+                SPLManager_DoDraw(a);
             }
             n = n->mUnk_04;
         } while (n != 0);
     }
 }
 
-Unk0204f334N *SPLManager_CreateEmitter(Unk0204f334 *mgr, s32 resourceId, s32 pos) {
-    Unk0204f334N *n = 0;
+ParticleEmitter *SPLManager_CreateEmitter(Unk0204f4e0M *mgr, s32 resourceId, Vec3 *pos) {
+    ParticleEmitter *n = 0;
 
     if (mgr->mUnk_10.mUnk_00 != 0) {
-        n = (Unk0204f334N *) SPLList_PopFront((ParticleList *) &mgr->mUnk_10);
-        SPLEmitter_Init((Unk0204f4e0N *) n, (Unk0204f4e0F *) (mgr->mUnk_28 + (resourceId << 5)), (Vec3 *) pos);
+        n = (ParticleEmitter *) SPLList_PopFront((ParticleList *) &mgr->mUnk_10);
+        SPLEmitter_Init(n, mgr->mUnk_28 + resourceId, pos);
         SPLList_PushFront((ParticleList *) &mgr->mUnk_04, (ParticleInstance *) n);
-        if ((**n->mUnk_20).mUnk_0b != 0) {
+        if (n->mUnk_20->mUnk_00->mUnk_00.mUnk_b14 != 0) {
             n = 0;
         }
     }
     return n;
 }
 
-Unk0204f334N *SPLManager_CreateEmitterWithCallback(Unk0204f334 *mgr, s32 resourceId, s32 pos, void *param,
-                                                   void (*initCallback)(Unk0204f334N *, void *)) {
-    Unk0204f334N *n = 0;
+ParticleEmitter *SPLManager_CreateEmitterWithCallback(Unk0204f4e0M *mgr, s32 resourceId, Vec3 *pos, void *param,
+                                                      void (*initCallback)(ParticleEmitter *, void *)) {
+    ParticleEmitter *n = 0;
 
     if (mgr->mUnk_10.mUnk_00 != 0) {
-        n = (Unk0204f334N *) SPLList_PopFront((ParticleList *) &mgr->mUnk_10);
-        SPLEmitter_Init((Unk0204f4e0N *) n, (Unk0204f4e0F *) (mgr->mUnk_28 + (resourceId << 5)), (Vec3 *) pos);
+        n = (ParticleEmitter *) SPLList_PopFront((ParticleList *) &mgr->mUnk_10);
+        SPLEmitter_Init(n, mgr->mUnk_28 + resourceId, pos);
         if (initCallback != 0) {
             initCallback(n, param);
         }
         SPLList_PushFront((ParticleList *) &mgr->mUnk_04, (ParticleInstance *) n);
-        if ((**n->mUnk_20).mUnk_0b != 0) {
+        if (n->mUnk_20->mUnk_00->mUnk_00.mUnk_b14 != 0) {
             n = 0;
         }
     }
     return n;
 }
 
-void func_0204f324(Unk0204f334 *a, s32 b) {
-    func_0204fd18((Unk0204f4e0M *) a, b, a->mUnk_1c);
+void func_0204f324(Unk0204f4e0M *a, ParticleEmitter *b) {
+    func_0204fd18(a, b, &a->mUnk_1c);
 }
 
 void func_0204f2e0(void *a, s32 b) {

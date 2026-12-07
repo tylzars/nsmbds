@@ -5,7 +5,7 @@
 typedef struct ParticleTexture ParticleTexture;
 typedef struct Unk0204f4e0F Unk0204f4e0F;
 typedef struct Unk0204f4e0M Unk0204f4e0M;
-typedef struct Unk0204f4e0N Unk0204f4e0N;
+typedef struct ParticleEmitter ParticleEmitter;
 typedef struct Unk0204f4e0P Unk0204f4e0P;
 
 typedef enum {
@@ -17,7 +17,7 @@ typedef enum {
 extern "C" {
 #endif
 
-void SPLEmitter_Init(Unk0204f4e0N *a, Unk0204f4e0F *b, Vec3 *c);
+void SPLEmitter_Init(ParticleEmitter *a, Unk0204f4e0F *b, Vec3 *c);
 void SPLUtil_SetTextureNop(void);
 void SPLUtil_SetTexture(ParticleTexture *tex);
 void SPLDraw_Child_DirectionalPolygon(Unk0204f4e0M *a, Unk0204f4e0P *b);

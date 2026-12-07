@@ -8,12 +8,12 @@ typedef struct MtxFx43 MtxFx43;
 extern "C" {
 #endif
 
-struct Unk0204f4e0N;
+struct ParticleEmitter;
 
 typedef struct Unk0204f4e0L {
-    /* 00 */ struct Unk0204f4e0N *mUnk_00;
+    /* 00 */ struct ParticleEmitter *mUnk_00;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unk0204f4e0N *mUnk_08;
+    /* 08 */ struct ParticleEmitter *mUnk_08;
 } Unk0204f4e0L;
 
 typedef struct Unk0204f4e0H {
@@ -172,9 +172,9 @@ typedef struct ParticleFileHeader {
     /* 0a */ u16 mTexCount;
 } ParticleFileHeader;
 
-typedef struct Unk0204f4e0N {
-    /* 00 */ struct Unk0204f4e0N *mUnk_00;
-    /* 04 */ struct Unk0204f4e0N *mUnk_04;
+typedef struct ParticleEmitter {
+    /* 00 */ struct ParticleEmitter *mUnk_00;
+    /* 04 */ struct ParticleEmitter *mUnk_04;
     /* 08 */ Unk0204f4e0P *mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ u8 mUnk_10[4];
@@ -203,10 +203,10 @@ typedef struct Unk0204f4e0N {
     /* 44 */ s32 mUnk_44;
     /* 48 */ s32 mUnk_48;
     /* 4c */ u16 mUnk_4c;
-    /* 4e */ u16 mUnk_4e;
-    /* 50 */ u16 mUnk_50;
-    /* 52 */ u16 mUnk_52;
-    /* 54 */ u16 mUnk_54;
+    /* 4e */ s16 mUnk_4e;
+    /* 50 */ s16 mUnk_50;
+    /* 52 */ s16 mUnk_52;
+    /* 54 */ s16 mUnk_54;
     /* 56 */ u16 mUnk_56;
     /* 58 */ s32 mUnk_58;
     /* 5c */ s32 mUnk_5c;
@@ -239,7 +239,7 @@ typedef struct Unk0204f4e0N {
     /* 9c */ s32 mUnk_9c;
     /* a0 */ u16 mUnk_a0;
     /* a2 */ u16 mUnk_a2;
-} Unk0204f4e0N;
+} ParticleEmitter;
 
 typedef struct Unk0204f4e0M {
     /* 00 */ void *(*mUnk_00)(u32);
@@ -259,7 +259,7 @@ typedef struct Unk0204f4e0M {
     /* 38 */ u32 mUnk_0e : 1;
     /* 38 */ u32 mUnk_0f : 7;
     /* 3c */ s32 mUnk_3c;
-    /* 40 */ Unk0204f4e0N *mUnk_40;
+    /* 40 */ ParticleEmitter *mUnk_40;
     /* 44 */ MtxFx43 *mUnk_44;
     /* 48 */ u16 mUnk_48;
 } Unk0204f4e0M;
@@ -274,7 +274,7 @@ Unk0204f4e0M *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 maxPar
                                 u16 maxPolyId);
 s32 SPLUtil_AllocPaletteVRAM(s32 a, s32 b);
 s32 SPLUtil_AllocTextureVRAM(s32 a, s32 b);
-void func_0204fd18(Unk0204f4e0M *a, s32 b, u8 *c);
+void func_0204fd18(Unk0204f4e0M *a, ParticleEmitter *b, Unk0204f4e0L *c);
 void SPLManager_DoDraw(Unk0204f4e0M *a);
 void SPLManager_DrawChildParticles(Unk0204f4e0M *mgr);
 void SPLManager_DrawParticles(Unk0204f4e0M *mgr);

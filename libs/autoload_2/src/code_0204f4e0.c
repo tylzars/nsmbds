@@ -23,7 +23,7 @@ extern u32 (*data_02085340)(s32 a, s32 b, s32 c);
 extern u32 (*data_02085338)(s32 a, s32 b, s32 c);
 
 void SPLManager_DrawParticles(Unk0204f4e0M *mgr) {
-    Unk0204f4e0N *n;
+    ParticleEmitter *n;
     Unk0204f4e0R *r;
     Unk0204f4e0P *p;
     void (*f)(Unk0204f4e0M *, Unk0204f4e0P *);
@@ -67,7 +67,7 @@ void SPLManager_DrawParticles(Unk0204f4e0M *mgr) {
 }
 
 void SPLManager_DrawChildParticles(Unk0204f4e0M *mgr) {
-    Unk0204f4e0N *n;
+    ParticleEmitter *n;
     Unk0204f4e0F *e;
     Unk0204f4e0P *p;
     void (*f)(Unk0204f4e0M *, Unk0204f4e0P *);
@@ -123,7 +123,7 @@ void SPLManager_DoDraw(Unk0204f4e0M *a) {
     }
 }
 
-void func_0204fd18(Unk0204f4e0M *a, s32 b, u8 *c) {
+void func_0204fd18(Unk0204f4e0M *a, ParticleEmitter *b, Unk0204f4e0L *c) {
     SPLEmitter_EmitParticles((Unk020539c4 *) b, (ParticleList *) c, a->mUnk_44);
 }
 
@@ -338,8 +338,8 @@ s32 SPLManager_UploadPalettes(Unk0204f4e0M *a) {
 }
 
 void SPLManager_Update(Unk0204f4e0M *mgr) {
-    Unk0204f4e0N *n;
-    Unk0204f4e0N *m;
+    ParticleEmitter *n;
+    ParticleEmitter *m;
     Unk0204f4e0R *r;
 
     n = mgr->mUnk_04.mUnk_00;

@@ -390,11 +390,11 @@ void SPLUtil_SetTexture(ParticleTexture *tex) {
 
 void SPLUtil_SetTextureNop(void) {}
 
-void SPLEmitter_Init(Unk0204f4e0N *a, Unk0204f4e0F *b, Vec3 *c) {
+void SPLEmitter_Init(ParticleEmitter *a, Unk0204f4e0F *b, Vec3 *c) {
     Unk0204f4e0R *r;
     u16 d;
     u32 e;
-    struct Unk0204f4e0N *f;
+    struct ParticleEmitter *f;
     u16 g;
     a->mUnk_20 = b;
     a->mUnk_24 = 0;
@@ -451,7 +451,7 @@ void SPLEmitter_Init(Unk0204f4e0N *a, Unk0204f4e0F *b, Vec3 *c) {
         }
     }
     a->mUnk_04 = 0;
-    f = *((struct Unk0204f4e0N *volatile *) (&a->mUnk_04));
+    f = *((struct ParticleEmitter *volatile *) (&a->mUnk_04));
     a->mUnk_00 = f;
     a->mUnk_14 = 0;
     a->mUnk_08 = a->mUnk_14;
