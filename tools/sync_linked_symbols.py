@@ -117,6 +117,13 @@ def main():
     for module, delinks in modules:
         mod = SECTION_OF.get(module, module.upper())
         units = [u for u in parse_units(delinks) if u["complete"]]
+        if module == "main":
+            # an autoload's initializers and their .ctor words sit in main (`.maininit` / `.mainctor` ranges)
+            for other, other_delinks in modules:
+                for u in parse_units(other_delinks):
+                    held = {k: v for k, v in u["ranges"].items() if k in (".maininit", ".mainctor")}
+                    if u["complete"] and held and other != "main":
+                        units.append({**u, "ranges": held})
         if not units:
             continue
 

@@ -130,6 +130,7 @@ def analyse(src: str):
                 func_addr[s["st_shndx"]] = syms[s.name]
         text_contents = {idx: sections[idx].data() for idx in func_addr}
 
+        main_bytes: list = []
         base: dict[int, int] = {}
         conflicts = []
 
@@ -156,7 +157,10 @@ def analyse(src: str):
                 tgt = sym["st_shndx"]
                 if not isinstance(tgt, int) or tgt not in data_secs:
                     continue
-                orig = word(src_addr + r["r_offset"])
+                if module.startswith("autoload_") and data_secs.get(src_idx) is not None and data_secs[src_idx].name in (".init", ".ctor"):
+                    orig = sword(src_addr + r["r_offset"])
+                else:
+                    orig = word(src_addr + r["r_offset"])
                 if orig is None:
                     continue
                 addend = r["r_addend"] if r.is_RELA() else struct.unpack_from("<I", data, r["r_offset"])[0]
@@ -199,6 +203,17 @@ def analyse(src: str):
         # A static initializer (.init, `__sinit_<file>`) is called by nothing and named after the file: place it at the
         # one `__sinit_*` row of the module whose bytes equal it (relocated words masked), then its .ctor entry at the
         # word of the module that holds that address.
+        # An autoload's initializers and their .ctor words live in main (`.maininit` / `.mainctor` ranges).
+        if module.startswith("autoload_"):
+            ssyms = load_symbols("main")
+            sbase, sblob = module_bytes("main")
+        else:
+            ssyms, sbase, sblob = syms, mbase, blob
+        main_bytes.append((sbase, sblob))
+
+        def sword(at):
+            off = at - sbase
+            return struct.unpack_from("<I", sblob, off)[0] if 0 <= off <= len(sblob) - 4 else None
         for idx, sec in data_secs.items():
             if sec.name != ".init":
                 continue
@@ -209,23 +224,23 @@ def analyse(src: str):
             data = contents[idx]
             mask = {r["r_offset"] for r in relocs.get(idx, [])}
             def same(at):
-                off = at - mbase
-                if off < 0 or off + len(data) > len(blob):
+                off = at - sbase
+                if off < 0 or off + len(data) > len(sblob):
                     return False
-                return all(blob[off + i:off + i + 4] == data[i:i + 4] for i in range(0, len(data) - 3, 4)
+                return all(sblob[off + i:off + i + 4] == data[i:i + 4] for i in range(0, len(data) - 3, 4)
                            if i not in mask)
             if hits is None:
-                hits = [a for n, a in syms.items() if n.startswith("__sinit_") and same(a)]
-                if len(hits) > 1 and unit["ranges"].get(".init", (None,))[0] in hits:
-                    hits = [unit["ranges"][".init"][0]]   # several identical initializers: the unit's own range
+                hits = [a for n, a in ssyms.items() if n.startswith("__sinit_") and same(a)]
+                if len(hits) > 1 and unit["ranges"].get(".init", unit["ranges"].get(".maininit", (None,)))[0] in hits:
+                    hits = [unit["ranges"].get(".init", unit["ranges"].get(".maininit"))[0]]   # several identical initializers: the unit's own range
             if len(hits) == 1:
                 if idx not in base:
                     place(idx, hits[0], "static initializer bytes")
                 for cidx, csec in data_secs.items():
                     if csec.name == ".ctor" and cidx not in base and csec["sh_size"] == 4:
-                        at = [i for i in range(0, len(blob) - 3, 4) if word(mbase + i) == hits[0]]
+                        at = [i for i in range(0, len(sblob) - 3, 4) if sword(sbase + i) == hits[0]]
                         if len(at) == 1:
-                            place(cidx, mbase + at[0], "holds the static initializer")
+                            place(cidx, sbase + at[0], "holds the static initializer")
         while queue:
             idx = queue.pop()
             if data_secs[idx]["sh_type"] != "SHT_NOBITS":
@@ -266,7 +281,7 @@ def analyse(src: str):
                for u in users[idx]):
             del data_secs[idx]
     reloc_offsets = {idx: [r["r_offset"] for r in relocs.get(idx, [])] for idx in data_secs}
-    return module, delinks_path, unit, data_secs, names_in, base, conflicts, contents, (mbase, blob), reloc_offsets
+    return module, delinks_path, unit, data_secs, names_in, base, conflicts, contents, (mbase, blob), reloc_offsets, main_bytes
 
 
 def main():
@@ -279,7 +294,7 @@ def main():
                     " the unit's other ranges stay as they are)")
     args = ap.parse_args()
     (module, delinks_path, unit, data_secs, names_in, base, conflicts, contents, (mbase, blob),
-     reloc_offsets) = analyse(args.source)
+     reloc_offsets, main_bytes) = analyse(args.source)
 
     # The module's own section bounds (the header of its delinks.txt): a compiled .data section placed inside
     # the original's .rodata means the source disagrees about const-ness, and so on.
@@ -304,6 +319,9 @@ def main():
                 autobss[apath.parent.name] = (int(m.group(1), 16), int(m.group(2), 16))
     kind_of = {}  # section index -> range name, when it is not the section's own name
     for idx, sec in data_secs.items():
+        if module.startswith("autoload_") and sec.name in (".init", ".ctor"):
+            kind_of[idx] = ".main" + sec.name[1:]
+            continue
         if idx in base and sec.name in bounds:
             lo, hi = bounds[sec.name]
             if not (lo <= base[idx] and base[idx] + sec["sh_size"] <= hi):
@@ -334,7 +352,11 @@ def main():
             label = ", ".join(names_in.get(i, [])[:3]) or "(anonymous)"
             same = ""
             if b is not None and sec["sh_type"] != "SHT_NOBITS":
-                orig = bytearray(blob[b - mbase: b - mbase + sec["sh_size"]])
+                if module.startswith("autoload_") and sec.name in (".init", ".ctor") and main_bytes:
+                    ob, oblob = main_bytes[0]
+                else:
+                    ob, oblob = mbase, blob
+                orig = bytearray(oblob[b - ob: b - ob + sec["sh_size"]])
                 mine = bytearray(contents[i])
                 for off in reloc_offsets.get(i, ()):
                     orig[off:off + 4] = mine[off:off + 4] = b"\0\0\0\0"
@@ -431,7 +453,7 @@ def size_last_objects(module: str, ranges: dict[str, tuple[int, int]], bounds: d
 
 
 def write_ranges(path: Path, src: str, ranges: dict[str, tuple[int, int]]):
-    order = [".text", ".init", ".rodata", ".ctor", ".data", ".bss", ".sbss", ".autobss_1", ".autobss_2", ".autobss_3"]
+    order = [".text", ".init", ".maininit", ".rodata", ".ctor", ".mainctor", ".data", ".bss", ".sbss", ".autobss_1", ".autobss_2", ".autobss_3"]
     lines = path.read_text().splitlines()
     out, i = [], 0
     while i < len(lines):
@@ -479,7 +501,7 @@ def add_boundaries(module: str, ranges: dict[str, tuple[int, int]], bounds: dict
     have = {a for a, _ in data_lines}
     new = []
     for name, (lo, hi) in ranges.items():
-        if name == ".init":
+        if name in (".init", ".maininit", ".mainctor"):
             continue  # code: its functions carry their sizes
         kind = "bss" if name in (".bss", ".sbss") else "data(any)"
         for at in (lo, hi):
