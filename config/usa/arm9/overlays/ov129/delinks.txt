@@ -250,6 +250,7 @@ src/ov129/code_020ec240_ov129.cpp:
 
 // provisional: file name and boundaries
 src/ov129/code_020ee7e8_ov129.cpp:
+    complete
     .text       start:0x020ee7e8 end:0x020f0ae8
     .init       start:0x02117414 end:0x02117564
     .ctor       start:0x02118368 end:0x0211836c
