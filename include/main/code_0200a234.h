@@ -100,7 +100,7 @@ public:
     BOOL TryNormalize();
     UnkStruct_02039208 Normalize();
     UnkStruct_02039208 SetToCrossProduct(Vec3 *b, Vec3 *c);
-    UnkStruct_02039208 ComputeCrossProduct(Vec3 *b);
+    UnkStruct_02039208 ComputeCrossProduct(const Vec3 &b);
     s32 ComputeDistanceTo(Vec3 *b);
     BOOL IsNotEqualTo(Vec3 *b);
     BOOL IsEqualTo(Vec3 *b);

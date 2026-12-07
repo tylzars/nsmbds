@@ -56,7 +56,7 @@ void UnkStruct_020c2740::SetupFromPoints(s16 *firstPoint, s16 *secondPoint) {
     mCenter = (ComputeVectorSum(&firstVec, &secondVec)).ComputeMultiplied(2048);
     mDirection = ComputeVectorDifference(&secondVec, &firstVec);
     mDirection.Normalize();
-    mCrossDirection = mDirection.ComputeCrossProduct((Vec3 *) &UnkStruct_02039208(0, 0, 4096).x);
+    mCrossDirection = mDirection.ComputeCrossProduct(UnkStruct_02039208(0, 0, 4096));
     if (mCrossDirection.y < 0) {
         mCrossDirection.x = -mCrossDirection.x;
         mCrossDirection.y = -mCrossDirection.y;

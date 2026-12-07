@@ -669,10 +669,10 @@ void Floater::AdvanceReflectInBounds() {
     StartSquashOrPushOnContact();
 }
 
-static inline void func_ov127_020a0f94_inline(UnkStruct_02039208 *a, Vec3 *b) {
-    a->x = b->x;
-    a->y = b->y;
-    a->z = b->z;
+static inline void func_ov127_020a0f94_inline(UnkStruct_02039208 *a, const Vec3 &b) {
+    a->x = b.x;
+    a->y = b.y;
+    a->z = b.z;
 }
 
 void Floater::StartDiagonalShuttleFalling() {
@@ -969,7 +969,7 @@ void Floater::AdvanceDodge() {
                     if (c > 0) {
                         func_ov127_020a0f94_inline(
                             &closestPoint,
-                            (Vec3 *) &ComputeVectorSum(&targetPos, (Vec3 *) &targetVelocity.ComputeMultiplied(c).x).x);
+                            ComputeVectorSum(&targetPos, (Vec3 *) &targetVelocity.ComputeMultiplied(c).x));
                         distance = mPos.ComputeDistanceTo(&closestPoint);
                         if (distance < nearestDistance) {
                             nearestDistance = distance;
@@ -990,7 +990,7 @@ void Floater::AdvanceDodge() {
                 awayFromPoint.z = 0;
             }
             func_ov127_020a0f94_inline(
-                &mTargetPos, (Vec3 *) &ComputeVectorSum(&mPos, (Vec3 *) &awayFromPoint.ComputeMultiplied(0x40000).x).x);
+                &mTargetPos, ComputeVectorSum(&mPos, (Vec3 *) &awayFromPoint.ComputeMultiplied(0x40000).x));
             c = mTargetPos.x;
             if (c < -0x68000) {
                 c = -0x68000;
@@ -1008,7 +1008,7 @@ void Floater::AdvanceDodge() {
             UnkStruct_02039208 toDestination = ComputeVectorDifference(&mTargetPos, &mPos);
             c = VEC_Mag((Vec3 *) &mStartVelocityX);
             if (toDestination.TryNormalize()) {
-                func_ov127_020a0f94_inline(&mVelocity, (Vec3 *) &toDestination.ComputeMultiplied(c).x);
+                func_ov127_020a0f94_inline(&mVelocity, toDestination.ComputeMultiplied(c));
             } else {
                 c = MUL_FIXED12_ROUNDED(c, 0xb50);
                 mVelocity.x = c;
@@ -1127,12 +1127,12 @@ void Floater::RefreshModelMatrix() {
     mModel.mUnk_60 = data_0208b6e8;
 }
 
-static inline void func_ov127_020a0050_inline(UnkStruct_02039208 *a, Vec3 *b) {
-    VEC_Add(a, b, a);
+static inline void func_ov127_020a0050_inline(UnkStruct_02039208 *a, const Vec3 &b) {
+    VEC_Add(a, &b, a);
 }
 
-static inline void func_ov127_020a0050_inlineB(UnkStruct_02039208 *a, Vec3 *b) {
-    VEC_Subtract(a, b, a);
+static inline void func_ov127_020a0050_inlineB(UnkStruct_02039208 *a, const Vec3 &b) {
+    VEC_Subtract(a, &b, a);
 }
 
 void Floater::StartSquashOrPushOnContact() {
@@ -1349,8 +1349,8 @@ void AdvanceFloatersAndPushApart() {
                     ComputeVectorDifference(firstVelocity, (Vec3 *) (&secondFloater->mVelocity.x));
                 if (offset.func_02043e30_inline() < 0x12000 &&
                     velocityDifference.func_02043e30_inline() < 0x100 && offset.TryNormalize()) {
-                    func_ov127_020a0050_inline(firstPos, (Vec3 *) (&offset.x));
-                    func_ov127_020a0050_inlineB(secondPos, (Vec3 *) (&offset.x));
+                    func_ov127_020a0050_inline(firstPos, offset);
+                    func_ov127_020a0050_inlineB(secondPos, offset);
                     gFloaters[k].mIsBumped = 1;
                     gFloaters[l].mIsBumped = 1;
                 }

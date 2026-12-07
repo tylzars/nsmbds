@@ -264,7 +264,7 @@ void UnkStruct_020c3ab0::func_ov129_020c4ea8(s16 *a, s16 *b, s32 c) {
     mUnk_28 = ComputeVectorDifference(&v4, &v3);
     mUnk_28.Normalize();
     UnkStruct_02039208 v5(0, 0, 0x1000);
-    mUnk_18 = mUnk_28.ComputeCrossProduct(&v5);
+    mUnk_18 = mUnk_28.ComputeCrossProduct(v5);
     if ((mUnk_18.y < 0 && c == 0) || (mUnk_18.y > 0 && c != 0)) {
         mUnk_18.x = -mUnk_18.x;
         mUnk_18.y = -mUnk_18.y;

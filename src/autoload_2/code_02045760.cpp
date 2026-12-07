@@ -164,10 +164,10 @@ s32 UnkStruct_02039208::ComputeDistanceTo(Vec3 *b) {
     return ComputeSquareRoot(c);
 }
 
-UnkStruct_02039208 UnkStruct_02039208::ComputeCrossProduct(Vec3 *b) {
+UnkStruct_02039208 UnkStruct_02039208::ComputeCrossProduct(const Vec3 &b) {
     Vec3 d;
 
-    VEC_CrossProduct(this, b, &d);
+    VEC_CrossProduct(this, &b, &d);
     return UnkStruct_02039208(d);
 }
 

@@ -1199,7 +1199,7 @@ void Missile::Start(UnkStruct_02039208 *startPosPtr, UnkStruct_02039208 *targetP
     mPos = *startPosPtr;
     mVelocity = ComputeVectorDifference(targetPosPtr, (Vec3 *) &startPosPtr->x);
     mVelocity.TryNormalize();
-    mSideDirection = mVelocity.ComputeCrossProduct(&depthAxis);
+    mSideDirection = mVelocity.ComputeCrossProduct(depthAxis);
     mTrailLength = 0;
     mVelocity.MultiplyInPlace(0x7000);
     mIsActive = 1;
