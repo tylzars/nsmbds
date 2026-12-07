@@ -20,10 +20,10 @@ inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
 inline UnkStruct_020e5940::~UnkStruct_020e5940() {}
 
 Process *func_ov008_020cd2c0(void) {
-    return new UnkStruct_020e58f0();
+    return new WorldSelectCamera();
 }
 
-s32 UnkStruct_020e58f0::TryInitOnCreate() {
+s32 WorldSelectCamera::TryInitOnCreate() {
     data_ov000_020caa3c = 0x1000;
     MTX_Identity43_(&data_ov000_020caa54);
     mCamUp.x = 0;
@@ -59,9 +59,9 @@ s32 UnkStruct_020e58f0::TryInitOnCreate() {
     NNS_G3dGlbPolygonAttr(0, 0, 2, 0, 0x1c, 0x800);
     data_02085a74 = 0;
     data_02085a78 = 1;
-    mUnk_118 = 0x113000;
-    mUnk_11c = -0xb00;
-    func_ov008_020ccd48(0);
+    mDistance = 0x113000;
+    mPitchAngle = -0xb00;
+    SetState(0);
     AdvanceOnExecute();
     return 1;
 }
@@ -70,7 +70,7 @@ static inline Vec3 *func_ov008_020ccf6c_inline(Vector *p) {
     return p;
 }
 
-s32 UnkStruct_020e58f0::DrawObject() {
+s32 WorldSelectCamera::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3i_LookAt_(func_ov008_020ccf6c_inline(&mCamPos), func_ov008_020ccf6c_inline(&mCamUp),
                 func_ov008_020ccf6c_inline(&mCamTarget), 1, &mUnk_9c);
@@ -91,11 +91,11 @@ static inline void func_ov008_020ccd7c_inline(Vector *v, s32 a, s32 b, s32 c) {
     v->z = c;
 }
 
-s32 UnkStruct_020e58f0::AdvanceOnExecute() {
+s32 WorldSelectCamera::AdvanceOnExecute() {
     Vector a;
     Vector b;
     NNS_G3dGeFlushBuffer();
-    func_ov008_020cccd4();
+    AdvanceState();
     if ((data_02087650[data_02087634].mDownBits & 0x100) != 0 ||
         (data_02087650[data_02087634].mDownBits & 0x200) != 0) {
         u16 j = data_02087650[data_02087634].mDownBits;
@@ -103,14 +103,14 @@ s32 UnkStruct_020e58f0::AdvanceOnExecute() {
             j = data_02087650[data_02087634].mPressedBits;
         }
         if ((j & 0x80) != 0) {
-            mUnk_11c = mUnk_11c - 0x100;
+            mPitchAngle = mPitchAngle - 0x100;
         } else if ((j & 0x40) != 0) {
-            mUnk_11c = mUnk_11c + 0x100;
+            mPitchAngle = mPitchAngle + 0x100;
         }
         if ((j & 0x400) != 0) {
-            mUnk_118 = mUnk_118 - 0x1000;
+            mDistance = mDistance - 0x1000;
         } else if ((j & 0x800) != 0) {
-            mUnk_118 = mUnk_118 + 0x1000;
+            mDistance = mDistance + 0x1000;
         }
     }
     a.x = 0;
@@ -121,8 +121,8 @@ s32 UnkStruct_020e58f0::AdvanceOnExecute() {
     mCamTarget.z = 0;
     b.x = 0;
     b.y = 0;
-    b.z = mUnk_118;
-    mRotation.mAngleX = mUnk_11c;
+    b.z = mDistance;
+    mRotation.mAngleX = mPitchAngle;
     mRotation.mAngleY = 0;
     mRotation.mAngleZ = 0;
     func_02044774(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
@@ -135,33 +135,33 @@ s32 UnkStruct_020e58f0::AdvanceOnExecute() {
     return 1;
 }
 
-void UnkStruct_020e58f0::func_ov008_020ccd78() {}
+void WorldSelectCamera::func_ov008_020ccd78() {}
 
-void UnkStruct_020e58f0::func_ov008_020ccd74() {}
+void WorldSelectCamera::func_ov008_020ccd74() {}
 
-void UnkStruct_020e58f0::func_ov008_020ccd48(s32 a) {
-    mUnk_110 = a;
-    mUnk_108 = data_ov008_020ee344[a];
-    mUnk_114 = 1;
+void WorldSelectCamera::SetState(s32 a) {
+    mState = a;
+    mStateFunc = data_ov008_020ee344[a];
+    mEnterPending = 1;
 }
 
-void UnkStruct_020e58f0::func_ov008_020cccd4() {
-    if (mUnk_114 != 0) {
-        (this->*data_ov008_020ee34c[mUnk_110])();
-        mUnk_114 = 0;
+void WorldSelectCamera::AdvanceState() {
+    if (mEnterPending != 0) {
+        (this->*data_ov008_020ee34c[mState])();
+        mEnterPending = 0;
     }
-    (this->*mUnk_108)();
+    (this->*mStateFunc)();
 }
 
-inline UnkStruct_020e58f0::~UnkStruct_020e58f0() {}
+inline WorldSelectCamera::~WorldSelectCamera() {}
 
-static inline void (UnkStruct_020e58f0::*data_ov008_020e58e0_inline())() {
-    return &UnkStruct_020e58f0::func_ov008_020ccd74;
+static inline void (WorldSelectCamera::*data_ov008_020e58e0_inline())() {
+    return &WorldSelectCamera::func_ov008_020ccd74;
 }
-static inline void (UnkStruct_020e58f0::*data_ov008_020e58d8_inline())() {
-    return &UnkStruct_020e58f0::func_ov008_020ccd78;
+static inline void (WorldSelectCamera::*data_ov008_020e58d8_inline())() {
+    return &WorldSelectCamera::func_ov008_020ccd78;
 }
 ProcessKind data_ov008_020e58d0 = {func_ov008_020cd2c0, 0x13e, 1};
 
-void (UnkStruct_020e58f0::*data_ov008_020ee34c[])() = {data_ov008_020e58d8_inline()};
-void (UnkStruct_020e58f0::*data_ov008_020ee344[])() = {data_ov008_020e58e0_inline()};
+void (WorldSelectCamera::*data_ov008_020ee34c[])() = {data_ov008_020e58d8_inline()};
+void (WorldSelectCamera::*data_ov008_020ee344[])() = {data_ov008_020e58e0_inline()};

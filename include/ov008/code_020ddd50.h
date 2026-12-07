@@ -6,7 +6,7 @@
 class Process;
 
 struct ProcessKind;
-class UnkStruct_020e9c00;
+class FixedOrthographicCamera;
 
 class UnkStruct_020e9b98 : public UnkStruct_020137b8 {
 public:

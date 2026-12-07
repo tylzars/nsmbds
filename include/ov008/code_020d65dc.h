@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-extern u32 data_ov008_020e955c[];
+extern u32 gExitDirectionBits[];

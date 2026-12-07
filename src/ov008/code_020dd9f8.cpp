@@ -3,112 +3,113 @@
 #include "ov008/code_020d2264.h"
 #include "ov011/code_0212d6a0.h"
 
-const s32 data_ov008_020e3fec[2] = {0, 6};
-const s32 data_ov008_020e3ff4[2] = {2, 8};
-const s32 data_ov008_020e3ffc[2] = {1, 7};
-const s8 data_ov008_020e4004[6][2] = {{1, 0}, {0, 0}, {0, 1}, {1, 0}, {0, 0}, {0, 0}};
-const Unk020e4010B data_ov008_020e4010[6] = {
+const s32 gThirdRecordEntryByCharacter[2] = {0, 6};
+const s32 gSecondRecordEntryByCharacter[2] = {2, 8};
+const s32 gFirstRecordEntryByCharacter[2] = {1, 7};
+const s8 gBodyRows[6][2] = {{1, 0}, {0, 0}, {0, 1}, {1, 0}, {0, 0}, {0, 0}};
+const AnimationRecord gAnimationRecords[6] = {
     {0x6e3, 9, 0x1000, 0, 10, 0}, {0x6e3, 2, 0x1000, 0, 5, 0},          {0x6e3, 0, 0x1000, 0, 5, 0},
     {0x6e3, 3, 0x1000, 0, 0, 0},  {0x6e3, 4, 0x1000, 0x40000000, 0, 0}, {0x6e3, 5, 0x1000, 0x40000000, 0, 0}};
 
-UnkStruct_020dda80::UnkStruct_020dda80() {}
+WorldMapCharacterModel::WorldMapCharacterModel() {}
 
-UnkStruct_020dda80::~UnkStruct_020dda80() {}
+WorldMapCharacterModel::~WorldMapCharacterModel() {}
 
-BOOL UnkStruct_020dda80::func_ov008_020ddc28(u8 a, s32 b, s32 c) {
-    if (mUnk_004.TryInitModels(a, 0x6e3) == 0) {
+BOOL WorldMapCharacterModel::TryInitModel(u8 characterIndex, s32 power, s32 animationIndex) {
+    if (mModel.TryInitModels(characterIndex, 0x6e3) == 0) {
         return 0;
     }
-    mUnk_3d4 = a;
-    switch (b) {
+    mCharacterIndex = characterIndex;
+    switch (power) {
         case 0:
         case 1:
         case 2:
-            mUnk_3d6 = b;
+            mBodyRowIndex = power;
             break;
         case 5:
-            mUnk_3d6 = 4;
+            mBodyRowIndex = 4;
             break;
         default:
-            mUnk_3d6 = 0;
+            mBodyRowIndex = 0;
             break;
     }
-    mUnk_3c8 = data_ov008_020e4004[mUnk_3d6];
-    mUnk_3d5 = mUnk_3c8[0];
-    mUnk_004.mBodyIndex = mUnk_3d5;
-    mUnk_004.mDrawFlags = mUnk_004.mDrawFlags & ~4;
-    mUnk_3cc = -1;
-    func_ov008_020dda80(c, 0);
+    mBodyRow = gBodyRows[mBodyRowIndex];
+    mBodyIndex = mBodyRow[0];
+    mModel.mBodyIndex = mBodyIndex;
+    mModel.mDrawFlags = mModel.mDrawFlags & ~4;
+    mAnimationIndex = -1;
+    StartAnimation(animationIndex, 0);
     return 1;
 }
 
-void UnkStruct_020dda80::func_ov008_020ddbb4(MtxFx43 *a, Vector *b) {
-    if (mUnk_3d6 == 4) {
-        mUnk_004.mDrawFlags = mUnk_004.mDrawFlags | 0x10;
+void WorldMapCharacterModel::DrawWithMatrixAndScale(MtxFx43 *matrix, Vector *scale) {
+    if (mBodyRowIndex == 4) {
+        mModel.mDrawFlags = mModel.mDrawFlags | 0x10;
     } else {
-        mUnk_004.mDrawFlags = mUnk_004.mDrawFlags & ~0x10;
+        mModel.mDrawFlags = mModel.mDrawFlags & ~0x10;
     }
-    mUnk_004.Draw(a, b, mUnk_3c8[1], 0, gMaterialDiffuse, gMaterialAmbient, 0);
+    mModel.Draw(matrix, scale, mBodyRow[1], 0, gMaterialDiffuse, gMaterialAmbient, 0);
 }
 
-void UnkStruct_020dda80::func_ov008_020ddb90(s32 a) {
-    if (a != 0) {
+void WorldMapCharacterModel::AdvanceAnimationUnlessFrozen(s32 freezeFlags) {
+    if (freezeFlags != 0) {
         return;
     }
-    mUnk_004.UpdateAnimations();
+    mModel.UpdateAnimations();
 }
 
-void UnkStruct_020dda80::func_ov008_020dda80(s32 a, s32 b) {
-    mUnk_3cc = a;
-    const Unk020e4010B *v1 = &data_ov008_020e4010[mUnk_3cc];
-    s32 v2 = v1->mUnk_04;
-    u16 v3;
-    if (b == 0) {
-        if (v1->mUnk_08 >= 0) {
-            v3 = 0;
+void WorldMapCharacterModel::StartAnimation(s32 animationIndex, s32 keepCurrentFrame) {
+    mAnimationIndex = animationIndex;
+    const AnimationRecord *tableRow = &gAnimationRecords[mAnimationIndex];
+    s32 entryIndex = tableRow->mEntryIndex;
+    u16 startFrame;
+    if (keepCurrentFrame == 0) {
+        if (tableRow->mAnimationSpeed >= 0) {
+            startFrame = 0;
         } else {
-            v3 = (mUnk_004.GetAnimationFrameCount() - 1);
+            startFrame = (mModel.GetAnimationFrameCount() - 1);
         }
     } else {
-        v3 = mUnk_004.GetAnimationFrameIndex();
+        startFrame = mModel.GetAnimationFrameIndex();
     }
-    switch (mUnk_3cc) {
+    switch (mAnimationIndex) {
         case 0:
-            if (mUnk_3d5 != 1) {
-                v2 = data_ov008_020e3ffc[mUnk_3d4];
+            if (mBodyIndex != 1) {
+                entryIndex = gFirstRecordEntryByCharacter[mCharacterIndex];
             }
             break;
         case 1:
-            v2 = data_ov008_020e3ff4[mUnk_3d4];
+            entryIndex = gSecondRecordEntryByCharacter[mCharacterIndex];
             break;
         case 2:
-            v2 = data_ov008_020e3fec[mUnk_3d4];
+            entryIndex = gThirdRecordEntryByCharacter[mCharacterIndex];
             break;
     }
-    NNSG3dResFileHeader *v4 = FindSlotFileData(v1->mUnk_00);
-    if (v4 != NULL) {
-        void *v5 = func_0205a70c(v4, v2);
-        if (v5 != NULL) {
-            mUnk_004.StartBodyAnimation((Unk02018e74A *) v5, 0, v1->mUnk_0c, v1->mUnk_08, v3);
+    NNSG3dResFileHeader *animationFile = FindSlotFileData(tableRow->mFileId);
+    if (animationFile != NULL) {
+        void *animationResource = func_0205a70c(animationFile, entryIndex);
+        if (animationResource != NULL) {
+            mModel.StartBodyAnimation((Unk02018e74A *) animationResource, 0, tableRow->mClampBits,
+                                      tableRow->mAnimationSpeed, startFrame);
         }
     }
-    func_ov008_020dd9f8(v1->mUnk_14);
+    StartTexturePatternAnimation(tableRow->mTexturePatternIndex);
 }
 
-void UnkStruct_020dda80::func_ov008_020dd9f8(s32 a) {
-    if (mUnk_3d0 == a) {
+void WorldMapCharacterModel::StartTexturePatternAnimation(s32 animationIndex) {
+    if (mTexturePatternAnimationIndex == animationIndex) {
         return;
     }
-    mUnk_3d0 = a;
-    u8 v1 = mUnk_3d4;
-    const Unk0212f714 *v2 = data_ov011_0212f714[v1] + mUnk_3d0;
-    NNSG3dResFileHeader *v3 = FindSlotFileData(gTexturePatternFileIdByCharacter[v1]);
-    if (v3 == NULL) {
+    mTexturePatternAnimationIndex = animationIndex;
+    u8 characterIndex = mCharacterIndex;
+    const Unk0212f714 *row = data_ov011_0212f714[characterIndex] + mTexturePatternAnimationIndex;
+    NNSG3dResFileHeader *texturePatternFile = FindSlotFileData(gTexturePatternFileIdByCharacter[characterIndex]);
+    if (texturePatternFile == NULL) {
         return;
     }
-    void *v4 = func_0205a70c(v3, v2->mUnk_00);
-    if (v4 == NULL) {
+    void *texturePatternResource = func_0205a70c(texturePatternFile, row->mUnk_00);
+    if (texturePatternResource == NULL) {
         return;
     }
-    mUnk_004.StartPartAnimation((Unk02018e74A *) v4, v2->mUnk_04, v2->mUnk_08, v2->mUnk_0c);
+    mModel.StartPartAnimation((Unk02018e74A *) texturePatternResource, row->mUnk_04, row->mUnk_08, row->mUnk_0c);
 }

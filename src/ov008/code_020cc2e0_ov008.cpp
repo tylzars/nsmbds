@@ -22,12 +22,12 @@ inline Vector::Vector() {}
 inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
 
 Process *func_ov008_020cc604(void) {
-    return new UnkStruct_020e5830();
+    return new SaveSlotScene();
 }
 
 ProcessKind data_ov008_020e5820 = {func_ov008_020cc604, 7, 0xf};
 
-s32 UnkStruct_020e5830::TryInitOnCreate() {
+s32 SaveSlotScene::TryInitOnCreate() {
     func_0200f3d8();
     GX_ResetBankForBG();
     GX_ResetBankForOBJ();
@@ -61,31 +61,31 @@ s32 UnkStruct_020e5830::TryInitOnCreate() {
     GXS_LoadBGPltt(&data_ov008_020ee340, 0, 2);
     G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 0x3f, -16);
     mUnk_64 = 0;
-    mUnk_68 = 0;
+    mSelectedIndex = 0;
     ResetHeapAndLoadSeqAndGroupZero(-1);
     return 1;
 }
 
-s32 UnkStruct_020e5830::Release() {
+s32 SaveSlotScene::Release() {
     return 1;
 }
 
-void UnkStruct_020e5830::NotifyEndRequested() {}
+void SaveSlotScene::NotifyEndRequested() {}
 
-s32 UnkStruct_020e5830::DrawObject() {
+s32 SaveSlotScene::DrawObject() {
     return 1;
 }
 
-s32 UnkStruct_020e5830::AdvanceOnExecute() {
+s32 SaveSlotScene::AdvanceOnExecute() {
     if (data_02088f48.mUnk_00.func_02007cb0() == 0) {
         return 1;
     }
     if ((u16) (data_02087650[data_02087634].mDownBits & 0xc) == 0xc) {
         func_020131fc(2, 0);
     } else if ((data_02087650[data_02087634].mPressedBits & 1) != 0) {
-        if (mUnk_68 < 3) {
-            TryReadSlotSaveBlockIntoCounters(mUnk_68, 0, &data_02088bdc);
-            func_020131fc(func_02012934(mUnk_68), data_02088bdc.mUnk_20);
+        if (mSelectedIndex < 3) {
+            TryReadSlotSaveBlockIntoCounters(mSelectedIndex, 0, &data_02088bdc);
+            func_020131fc(func_02012934(mSelectedIndex), data_02088bdc.mUnk_20);
         } else {
             for (s32 i = 0; i < 3; i++) {
                 TryResetAndWriteSlotSaveBlock(i, &data_02088bdc);
@@ -95,18 +95,18 @@ s32 UnkStruct_020e5830::AdvanceOnExecute() {
     } else {
         u16 k = gRepeatBits[0];
         if ((k & 0x80) != 0) {
-            mUnk_68 = mUnk_68 + 1;
-            if (mUnk_68 > 3) {
-                mUnk_68 = 0;
+            mSelectedIndex = mSelectedIndex + 1;
+            if (mSelectedIndex > 3) {
+                mSelectedIndex = 0;
             }
         } else if ((k & 0x40) != 0) {
-            mUnk_68 = mUnk_68 - 1;
-            if (mUnk_68 < 0) {
-                mUnk_68 = 3;
+            mSelectedIndex = mSelectedIndex - 1;
+            if (mSelectedIndex < 0) {
+                mSelectedIndex = 3;
             }
         }
     }
     return 1;
 }
 
-inline UnkStruct_020e5830::~UnkStruct_020e5830() {}
+inline SaveSlotScene::~SaveSlotScene() {}

@@ -212,7 +212,7 @@ extern const u16 data_ov008_020e3de4[27][2];
 extern const u16 data_ov008_020e3e50[29][2];
 extern const u16 data_ov008_020e3ec4[34][2];
 extern const u16 data_ov008_020e3f4c[40][2];
-extern u32 data_ov008_020e9940[2][2];
+extern u32 gRoamingFileIdsByKind[2][2];
 extern const Unk020dc284 *data_ov008_020e99e8[3];
 extern const Unk020dc284 *data_ov008_020e99f4[3];
 extern const Unk020dc284 *data_ov008_020e9a00[5];

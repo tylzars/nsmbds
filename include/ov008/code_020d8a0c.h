@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-extern s32 data_ov008_020e9638[8][2];
-extern s32 data_ov008_020e9588[];
+extern s32 gObjectKindsByWorld[8][2];
+extern s32 gMapEmitterKindByWorld[];
 extern const u8 *gMaterialNames[][2];

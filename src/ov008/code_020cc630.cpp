@@ -25,12 +25,12 @@ inline Vector::Vector() {}
 inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
 
 Process *func_ov008_020ccbd8(void) {
-    return new UnkStruct_020e5888();
+    return new WorldSelectScene();
 }
 
 ProcessKind data_ov008_020e5878 = {func_ov008_020ccbd8, 8, 0x10};
 
-s32 UnkStruct_020e5888::TryInitOnCreate() {
+s32 WorldSelectScene::TryInitOnCreate() {
     u8 b;
     u32 p = mUnk_08;
     data_02085ac4 = p;
@@ -127,19 +127,19 @@ s32 UnkStruct_020e5888::TryInitOnCreate() {
     return 1;
 }
 
-s32 UnkStruct_020e5888::Release() {
+s32 WorldSelectScene::Release() {
     func_02009b64();
     func_02011d40();
     return 1;
 }
 
-void UnkStruct_020e5888::NotifyEndRequested() {}
+void WorldSelectScene::NotifyEndRequested() {}
 
-s32 UnkStruct_020e5888::DrawObject() {
+s32 WorldSelectScene::DrawObject() {
     return 1;
 }
 
-s32 UnkStruct_020e5888::AdvanceOnExecute() {
+s32 WorldSelectScene::AdvanceOnExecute() {
     if ((u16) (data_02087650[data_02087634].mDownBits & 0xc) != 0xc) {
         return 1;
     }
@@ -148,4 +148,4 @@ s32 UnkStruct_020e5888::AdvanceOnExecute() {
     return 1;
 }
 
-inline UnkStruct_020e5888::~UnkStruct_020e5888() {}
+inline WorldSelectScene::~WorldSelectScene() {}

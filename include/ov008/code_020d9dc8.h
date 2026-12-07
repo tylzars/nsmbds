@@ -4,7 +4,7 @@
 
 struct Unk020ee424A;
 
-extern const u8 data_ov008_020e2e3c[8];
+extern const u8 gBridgeBlockedNodes[8];
 
 u8 ComputeRandomChoice(void);
 BOOL func_ov008_020da7f4(s32 a, s32 b, s32 c);

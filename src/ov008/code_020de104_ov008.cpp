@@ -31,7 +31,7 @@ inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
 
 inline UnkStruct_020e5940::~UnkStruct_020e5940() {}
 
-inline UnkStruct_020e9c00::~UnkStruct_020e9c00() {}
+inline FixedOrthographicCamera::~FixedOrthographicCamera() {}
 
 void func_ov008_020df0d8(void) {
     s32 v1 = data_ov008_020ee8b0;
@@ -358,10 +358,10 @@ void func_ov008_020de72c(s32 a, s32 b, s32 c) {
 }
 
 Process *func_ov008_020de6a8(void) {
-    return new UnkStruct_020e9c00();
+    return new FixedOrthographicCamera();
 }
 
-s32 UnkStruct_020e9c00::TryInitOnCreate() {
+s32 FixedOrthographicCamera::TryInitOnCreate() {
     data_ov000_020caa3c = 0x1000;
     MTX_Identity43_(&data_ov000_020caa54);
     mCamUp.x = 0;
@@ -384,14 +384,14 @@ s32 UnkStruct_020e9c00::TryInitOnCreate() {
     NNS_G3dGlbMaterialColorDiffAmb(0x2954, 0x18c6, 0);
     NNS_G3dGlbMaterialColorSpecEmi(0x20a, 0x38c6, 0);
     NNS_G3dGlbPolygonAttr(0, 0, 2, 0, 0x1c, 0x800);
-    func_ov008_020de31c(0);
+    SetState(0);
     data_02085a74 = 1;
     data_02085a78 = 0;
     AdvanceOnExecute();
     return 1;
 }
 
-s32 UnkStruct_020e9c00::DrawObject() {
+s32 FixedOrthographicCamera::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3i_LookAt_(func_ov008_020de424_inline(&mCamPos), func_ov008_020de424_inline(&mCamUp),
                 func_ov008_020de424_inline(&mCamTarget), 1, &mUnk_9c);
@@ -406,15 +406,15 @@ s32 UnkStruct_020e9c00::DrawObject() {
     return UnkStruct_020a3a5c::DrawObject();
 }
 
-s32 UnkStruct_020e9c00::AdvanceOnExecute() {
+s32 FixedOrthographicCamera::AdvanceOnExecute() {
     NNS_G3dGeFlushBuffer();
-    func_ov008_020de2a8();
+    AdvanceState();
     return 1;
 }
 
-void UnkStruct_020e9c00::NopStateHandler() {}
+void FixedOrthographicCamera::NopStateHandler() {}
 
-void UnkStruct_020e9c00::func_ov008_020de348() {
+void FixedOrthographicCamera::AdvanceOrthoView() {
     Vector v = func_ov008_020de288(0, -0xc0000, 0);
     s32 d = v.x;
     s32 f = v.z;
@@ -435,29 +435,29 @@ void UnkStruct_020e9c00::func_ov008_020de348() {
     SetOrthoProjection(0xc0000, 0, 0, 0x100000);
 }
 
-void UnkStruct_020e9c00::func_ov008_020de31c(s32 a) {
-    mUnk_120 = a;
-    mUnk_108 = data_ov008_020ee888[a];
-    mUnk_124 = 1;
+void FixedOrthographicCamera::SetState(s32 a) {
+    mState = a;
+    mStateFunc = data_ov008_020ee888[a];
+    mEnterPending = 1;
 }
 
-void UnkStruct_020e9c00::func_ov008_020de2a8() {
-    if (mUnk_124 != 0) {
-        (this->*data_ov008_020ee890[mUnk_120])();
-        mUnk_124 = 0;
+void FixedOrthographicCamera::AdvanceState() {
+    if (mEnterPending != 0) {
+        (this->*data_ov008_020ee890[mState])();
+        mEnterPending = 0;
     }
-    (this->*mUnk_108)();
+    (this->*mStateFunc)();
 }
 
-Vector UnkStruct_020e9c00::func_ov008_020de288(s32 a, s32 b, s32 c) {
+Vector FixedOrthographicCamera::func_ov008_020de288(s32 a, s32 b, s32 c) {
     return Vector(a, b, c);
 }
 
-void UnkStruct_020e9c00::SetOrthoProjection(s32 a, s32 b, s32 c, s32 d) {
+void FixedOrthographicCamera::SetOrthoProjection(s32 a, s32 b, s32 c, s32 d) {
     G3i_OrthoW_(a, b, c, d, 0x1000, 0x800000, 0x80000, 1, 0);
     G3i_OrthoW_(a, b, c, d, 0x1000, 0x800000, 0x80000, 0, &data_027e00d0);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0x50;
 }
 
-void (UnkStruct_020e9c00::*data_ov008_020ee890[])() = {&UnkStruct_020e9c00::NopStateHandler};
-void (UnkStruct_020e9c00::*data_ov008_020ee888[])() = {&UnkStruct_020e9c00::func_ov008_020de348};
+void (FixedOrthographicCamera::*data_ov008_020ee890[])() = {&FixedOrthographicCamera::NopStateHandler};
+void (FixedOrthographicCamera::*data_ov008_020ee888[])() = {&FixedOrthographicCamera::AdvanceOrthoView};

@@ -29,63 +29,63 @@ extern Unk020ee49c data_ov008_020ee49c;
 extern Vector data_ov008_020f14c0;
 extern Vector data_ov008_020f14f0;
 
-class UnkStruct_020db204 : public UnkStruct_020a0edc {
+class ScriptedCursor : public UnkStruct_020a0edc {
 public:
-    UnkStruct_020db204() {}
-    virtual ~UnkStruct_020db204();
+    ScriptedCursor() {}
+    virtual ~ScriptedCursor();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
     virtual s32 TryCreateModelsOrLocateTex();
-    void func_ov008_020db2e0();
-    void func_ov008_020db354(s32 a);
-    void func_ov008_020db380();
-    void func_ov008_020db3d8();
-    void func_ov008_020db404();
-    void func_ov008_020db48c();
-    void func_ov008_020db498();
-    void func_ov008_020db790();
-    void func_ov008_020db7c4();
+    void AdvanceState();
+    void SetState(s32 a);
+    void AdvanceEndTimer();
+    void EnterEndTimer();
+    void AdvanceHideTimer();
+    void EnterHideTimer();
+    void AdvanceFollowPath();
+    void EnterFollowPath();
+    void AdvanceStartOnHandlersEnabled();
     void NopStateHandler();
 
     /* 120 */ UnkStruct_020194e0 mCursorModel;
-    /* 1c8 */ UnkStruct_020194e0 mUnk_1c8;
-    /* 270 */ u8 *mUnk_270;
+    /* 1c8 */ UnkStruct_020194e0 mPlayerCursorNsbmdAndMoveNsbca;
+    /* 270 */ u8 *mScriptPairPtr;
     /* 274 */ Vector mNodePos;
-    /* 284 */ void (UnkStruct_020db204::*mUnk_284)();
+    /* 284 */ void (ScriptedCursor::*mStateFunc)();
     /* 28c */ s32 mState;
-    /* 290 */ s32 mUnk_290;
-    /* 294 */ s32 mUnk_294;
+    /* 290 */ s32 mEnterPending;
+    /* 294 */ s32 mTimer;
     /* 298 */ s32 mIsAnimationReversed;
     /* 29c */ s32 mIsModelShown;
-    /* 2a0 */ s32 mUnk_2a0;
-    /* 2a4 */ u32 mUnk_2a4;
+    /* 2a0 */ s32 mScriptIndex;
+    /* 2a4 */ u32 mOnGroundObjectId;
     /* 2a8 */ s32 mRemainingDistance;
-    /* 2ac */ s32 mUnk_2ac;
-    /* 2b0 */ u8 mUnk_2b0;
+    /* 2ac */ s32 mPrevHeight;
+    /* 2b0 */ u8 mIsInAir;
     /* 2b1 */ u8 mFilePairIndex;
     /* 2b2 */ u8 pad_2b2[0x2];
 };
 
-extern void (UnkStruct_020db204::*data_ov008_020ee79c[])();
-extern void (UnkStruct_020db204::*data_ov008_020ee7bc[])();
+extern void (ScriptedCursor::*data_ov008_020ee79c[])();
+extern void (ScriptedCursor::*data_ov008_020ee7bc[])();
 
-class UnkStruct_020dc13c {
+class RoamingModel {
 public:
-    UnkStruct_020dc13c();
-    virtual ~UnkStruct_020dc13c();
-    void func_ov008_020dbdd0();
+    RoamingModel();
+    virtual ~RoamingModel();
+    void AdvanceAnimations();
     void DrawModelsWithTexPlttBase(MtxFx43 *a, Vector *b, Vector *c);
     BOOL TryInitModelsAndAnimations(s32 a);
-    void func_ov008_020dbd60(s32 b);
+    void StartAnimations(s32 b);
 
-    /* 004 */ UnkStruct_020194e0 mUnk_004;
-    /* 0ac */ UnkStruct_02018c3c mUnk_0ac;
-    /* 0d8 */ UnkStruct_02019948 mUnk_0d8;
-    /* 168 */ UnkStruct_02018c3c mUnk_168;
-    /* 194 */ s32 mUnk_194;
+    /* 004 */ UnkStruct_020194e0 mBodyNsbmdAndNsbca;
+    /* 0ac */ UnkStruct_02018c3c mBodyNsbtp;
+    /* 0d8 */ UnkStruct_02019948 mSecondNsbmd;
+    /* 168 */ UnkStruct_02018c3c mSecondNsbca;
+    /* 194 */ s32 mKind;
 };
 
 class UnkStruct_020e5940 : public UnkStruct_020a3a5c {
@@ -98,22 +98,22 @@ public:
     /* fc */ Rotation mRotation;
 };
 
-class UnkStruct_020e58f0 : public UnkStruct_020e5940 {
+class WorldSelectCamera : public UnkStruct_020e5940 {
 public:
-    virtual ~UnkStruct_020e58f0();
+    virtual ~WorldSelectCamera();
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     void func_ov008_020ccd74();
     void func_ov008_020ccd78();
-    void func_ov008_020ccd48(s32 a);
-    void func_ov008_020cccd4();
+    void SetState(s32 a);
+    void AdvanceState();
 
-    /* 108 */ void (UnkStruct_020e58f0::*mUnk_108)();
-    /* 110 */ s32 mUnk_110;
-    /* 114 */ s32 mUnk_114;
-    /* 118 */ s32 mUnk_118;
-    /* 11c */ s16 mUnk_11c;
+    /* 108 */ void (WorldSelectCamera::*mStateFunc)();
+    /* 110 */ s32 mState;
+    /* 114 */ s32 mEnterPending;
+    /* 118 */ s32 mDistance;
+    /* 11c */ s16 mPitchAngle;
     /* 11e */ u8 pad_11e[0x2];
 };
 
@@ -147,33 +147,33 @@ public:
 extern void (WorldMapCamera::*gWorldMapCameraStateEnterFuncs[])();
 extern void (WorldMapCamera::*gWorldMapCameraStateAdvanceFuncs[])();
 
-class UnkStruct_020e9c00 : public UnkStruct_020e5940 {
+class FixedOrthographicCamera : public UnkStruct_020e5940 {
 public:
-    virtual ~UnkStruct_020e9c00();
+    virtual ~FixedOrthographicCamera();
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     Vector func_ov008_020de288(s32 a, s32 b, s32 c);
     void SetOrthoProjection(s32 a, s32 b, s32 c, s32 d);
-    void func_ov008_020de2a8();
-    void func_ov008_020de31c(s32 a);
-    void func_ov008_020de348();
+    void AdvanceState();
+    void SetState(s32 a);
+    void AdvanceOrthoView();
     void NopStateHandler();
 
-    /* 108 */ void (UnkStruct_020e9c00::*mUnk_108)();
+    /* 108 */ void (FixedOrthographicCamera::*mStateFunc)();
     /* 110 */ Vector mUnk_110;
-    /* 120 */ s32 mUnk_120;
-    /* 124 */ s32 mUnk_124;
+    /* 120 */ s32 mState;
+    /* 124 */ s32 mEnterPending;
     /* 128 */ u8 pad_128[0x10];
 };
 
-extern void (UnkStruct_020e9c00::*data_ov008_020ee888[])();
-extern void (UnkStruct_020e9c00::*data_ov008_020ee890[])();
+extern void (FixedOrthographicCamera::*data_ov008_020ee888[])();
+extern void (FixedOrthographicCamera::*data_ov008_020ee890[])();
 
-class UnkStruct_020e5830 : public UnkStruct_020137b8 {
+class SaveSlotScene : public UnkStruct_020137b8 {
 public:
-    UnkStruct_020e5830() {}
-    virtual ~UnkStruct_020e5830();
+    SaveSlotScene() {}
+    virtual ~SaveSlotScene();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
@@ -181,13 +181,13 @@ public:
     virtual void NotifyEndRequested();
 
     /* 64 */ s32 mUnk_64;
-    /* 68 */ s32 mUnk_68;
+    /* 68 */ s32 mSelectedIndex;
 };
 
-class UnkStruct_020e5888 : public UnkStruct_020137b8 {
+class WorldSelectScene : public UnkStruct_020137b8 {
 public:
-    UnkStruct_020e5888() {}
-    virtual ~UnkStruct_020e5888();
+    WorldSelectScene() {}
+    virtual ~WorldSelectScene();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
@@ -197,30 +197,30 @@ public:
     /* 64 */ u8 pad_64[0x4];
 };
 
-class UnkStruct_020e59dc : public UnkStruct_020a0edc {
+class WorldSelectRing : public UnkStruct_020a0edc {
 public:
-    virtual ~UnkStruct_020e59dc();
+    virtual ~WorldSelectRing();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
     virtual s32 TryCreateModelsOrLocateTex();
-    void func_ov008_020cd4ac();
+    void AdvanceState();
     void SetState(s32 a);
     void AdvanceSlideOffsetAndSelectedIndex();
-    void func_ov008_020cd5dc();
+    void EnterSlideOffsetAndSelectedIndex();
     void AdvanceSelection();
     void func_ov008_020cd664();
 
-    /* 120 */ UnkStruct_02019948 mUnk_120[8];
-    /* 5a0 */ void (UnkStruct_020e59dc::*mUnk_5a0)();
+    /* 120 */ UnkStruct_02019948 mWorldNsbmd[8];
+    /* 5a0 */ void (WorldSelectRing::*mStateFunc)();
     /* 5a8 */ s32 mStateNumber;
     /* 5ac */ s32 mEnterPending;
-    /* 5b0 */ s32 mUnk_5b0;
-    /* 5b4 */ s32 mUnk_5b4;
-    /* 5b8 */ s16 mUnk_5b8;
-    /* 5ba */ u8 mUnk_5ba;
+    /* 5b0 */ s32 mTimer;
+    /* 5b4 */ s32 mRadius;
+    /* 5b8 */ s16 mAngle;
+    /* 5ba */ u8 mIsSlideReversed;
     /* 5bb */ u8 mSelectedIndex;
 };
 

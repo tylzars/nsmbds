@@ -20,7 +20,7 @@ struct Unk020ee408;
 struct Unk020ee424;
 struct Unk020ee424A;
 class UnkStruct_020141b8;
-class UnkStruct_020e59dc;
+class WorldSelectRing;
 
 #define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
 

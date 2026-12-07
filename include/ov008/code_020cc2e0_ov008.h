@@ -6,21 +6,21 @@ class Process;
 
 struct MtxFx44;
 class Vector;
-class UnkStruct_020e5830;
-class UnkStruct_020e5888;
-class UnkStruct_020e58f0;
-class UnkStruct_020e59dc;
+class SaveSlotScene;
+class WorldSelectScene;
+class WorldSelectCamera;
+class WorldSelectRing;
 
 Process *func_ov008_020cc604(void);
 Process *func_ov008_020ccbd8(void);
 Process *func_ov008_020cd2c0(void);
 BOOL func_ov008_020cd478(void);
 
-extern void (UnkStruct_020e58f0::*data_ov008_020ee344[])();
-extern void (UnkStruct_020e58f0::*data_ov008_020ee34c[])();
-extern void (UnkStruct_020e59dc::*data_ov008_020ee354[])();
-extern void (UnkStruct_020e59dc::*data_ov008_020ee364[])();
-extern u32 data_ov008_020e59b4[8];
+extern void (WorldSelectCamera::*data_ov008_020ee344[])();
+extern void (WorldSelectCamera::*data_ov008_020ee34c[])();
+extern void (WorldSelectRing::*data_ov008_020ee354[])();
+extern void (WorldSelectRing::*data_ov008_020ee364[])();
+extern u32 gWorldNsbmdFileIds[8];
 extern u32 data_ov008_020ee340;
 extern MtxFx44 data_027e00d0;
 extern u16 data_ov000_020caa40[];

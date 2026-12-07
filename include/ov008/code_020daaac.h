@@ -6,7 +6,7 @@ class Process;
 
 struct ProcessKindRecord;
 class UnkStruct_020d2264;
-class UnkStruct_020db204;
+class ScriptedCursor;
 
 typedef struct Unk020daaacA {
     u32 mUnk_00;
@@ -22,7 +22,7 @@ typedef struct Unk020e98d8 {
     /* 04 */ u32 mUnk_04;
 } Unk020e98d8;
 
-extern const u16 data_ov008_020e2e54[2];
+extern const u16 gTexturePaletteOffsetByKind[2];
 extern ProcessKindRecord data_ov008_020e98cc;
 extern Unk020e98d8 gCursorFilePairs[2];
 extern s32 data_ov008_020ee7e0[2];
