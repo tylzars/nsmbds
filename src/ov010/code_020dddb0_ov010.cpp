@@ -25,11 +25,11 @@ static inline BOOL func_ov010_020dcb2c_inline(s32 a, s32 b) {
 
 inline Vector::Vector() {}
 
-extern "C" const Unk0216c014 data_ov010_02121750 = {0, 0, 0xc000};
-extern "C" const Unk020abcfcB data_ov010_02121774 = {1, 0x6000, 0x9000, 0x6000};
+extern "C" const TileBoundsRecord data_ov010_02121750 = {0, 0, 0xc000};
+extern "C" const FixedTileBoundsRecord data_ov010_02121774 = {1, 0x6000, 0x9000, 0x6000};
 extern "C" const s16 gVelocityYByKind[4] = {0x1000, 0x1000, 0x1000, 0};
 Unk021261b4 data_ov010_021261b4 = {func_ov010_020e0668, 0xa3005e, func_ov010_020df358};
-extern "C" const Unk0216c014 data_ov010_0212175c = {0, 0, 0};
+extern "C" const TileBoundsRecord data_ov010_0212175c = {0, 0, 0};
 extern "C" const s16 gVelocityXByKindAndDirection[6] = {0x1e00, -0x1e00, 0x1e00, -0x1e00, 0x2a00, -0x2a00};
 extern "C" const ColliderParams data_ov010_02121784 = {0, 0x8000, 0x8000, 0x8000, 4,
                                                        0, 0xb3,   0xfffe, 0,      func_ov000_02098c78};
@@ -579,10 +579,10 @@ BOOL UnkStruct_021261d4::AdvanceFacingEntry() {
 
 void UnkStruct_021261d4::StartSlide() {
     ReactiveObject::StartSlide();
-    mUnk_438.mUnk_00 = mUnk_438.mUnk_00 | 0x2700000;
-    mUnk_444.mUnk_00 = mUnk_444.mUnk_00 | 0x300000;
-    mUnk_450.mUnk_00 = mUnk_450.mUnk_00 | 0x2700000;
-    mUnk_1d0.SetBoundsFromObject(this, &data_ov000_020c1fa8, &mUnk_438, (Unk0216c014 *) &mUnk_450, 0);
+    mUnk_438.mFlags = mUnk_438.mFlags | 0x2700000;
+    mUnk_444.mFlags = mUnk_444.mFlags | 0x300000;
+    mUnk_450.mFlags = mUnk_450.mFlags | 0x2700000;
+    mUnk_1d0.SetBoundsFromObject(this, &data_ov000_020c1fa8, &mUnk_438, (TileBoundsRecord *) &mUnk_450, 0);
     mUnk_1d0.mOwnerSlot = mOwnerSlot;
     mEntryTable.SetupEntryTable(data_ov011_0212f018, 1, 1, 0x2000, 3);
     mFlags = mFlags | 1;
@@ -595,10 +595,10 @@ void UnkStruct_021261d4::StartSlide() {
 
 void UnkStruct_021261d4::StopSlide() {
     ReactiveObject::StopSlide();
-    mUnk_438.mUnk_00 = mUnk_438.mUnk_00 & ~0x2700000;
-    mUnk_444.mUnk_00 = mUnk_444.mUnk_00 & ~0x300000;
-    mUnk_450.mUnk_00 = mUnk_450.mUnk_00 & ~0x2700000;
-    mUnk_1d0.SetBoundsFromObject(this, &mUnk_444, &mUnk_438, (Unk0216c014 *) &mUnk_450, 0);
+    mUnk_438.mFlags = mUnk_438.mFlags & ~0x2700000;
+    mUnk_444.mFlags = mUnk_444.mFlags & ~0x300000;
+    mUnk_450.mFlags = mUnk_450.mFlags & ~0x2700000;
+    mUnk_1d0.SetBoundsFromObject(this, &mUnk_444, &mUnk_438, (TileBoundsRecord *) &mUnk_450, 0);
     mUnk_1d0.mOwnerSlot = -1;
     mCurrentFuncStep = 0;
     SetCurrentFunc(func_ov010_0212615c_inline());
@@ -694,9 +694,9 @@ BOOL UnkStruct_021261d4::AdvanceBeingCarriedState() {
 
 void UnkStruct_021261d4::StartBeingThrown() {
     ReactiveObject::StartBeingThrown();
-    mUnk_438.mUnk_00 = mUnk_438.mUnk_00 | 0x2700000;
-    mUnk_444.mUnk_00 = mUnk_444.mUnk_00 | 0x300000;
-    mUnk_450.mUnk_00 = mUnk_450.mUnk_00 | 0x2700000;
+    mUnk_438.mFlags = mUnk_438.mFlags | 0x2700000;
+    mUnk_444.mFlags = mUnk_444.mFlags | 0x300000;
+    mUnk_450.mFlags = mUnk_450.mFlags | 0x2700000;
     mUnk_1d0.mOwnerSlot = mOwnerSlot;
     mFlags = mFlags | 1;
     if (mIsHalfRotated != 0) {
@@ -708,9 +708,9 @@ void UnkStruct_021261d4::StartBeingThrown() {
 
 void UnkStruct_021261d4::StopBeingThrown() {
     ReactiveObject::StopBeingThrown();
-    mUnk_438.mUnk_00 = mUnk_438.mUnk_00 & ~0x2700000;
-    mUnk_444.mUnk_00 = mUnk_444.mUnk_00 & ~0x300000;
-    mUnk_450.mUnk_00 = mUnk_450.mUnk_00 & ~0x2700000;
+    mUnk_438.mFlags = mUnk_438.mFlags & ~0x2700000;
+    mUnk_444.mFlags = mUnk_444.mFlags & ~0x300000;
+    mUnk_450.mFlags = mUnk_450.mFlags & ~0x2700000;
     mUnk_1d0.mOwnerSlot = -1;
 }
 
@@ -729,7 +729,7 @@ s32 UnkStruct_021261d4::TryInitOnCreate() {
     mUnk_438 = data_ov010_02121750;
     mUnk_444 = data_ov010_0212175c;
     mUnk_450 = data_ov010_02121774;
-    mUnk_1d0.SetBoundsFromObject(this, &mUnk_444, &mUnk_438, (Unk0216c014 *) &mUnk_450, 0);
+    mUnk_1d0.SetBoundsFromObject(this, &mUnk_444, &mUnk_438, (TileBoundsRecord *) &mUnk_450, 0);
     mUnk_1d0.mPrevPos.mX = mPos.x;
     mColliderParams = data_ov010_02121784;
     mCollider.SetupCollider(this, &mColliderParams, 0);

@@ -317,6 +317,6 @@ BOOL LoadPendulumChainRopeNsbtx() {
     return TRUE;
 }
 
-Unk0204c9a4W data_ov107_0218a870 = {{CreatePendulumChain, 0xc4, 0xf2}, LoadPendulumChainRopeNsbtx};
+ProcessKindRecord data_ov107_0218a870 = {{CreatePendulumChain, 0xc4, 0xf2}, LoadPendulumChainRopeNsbtx};
 
 Unk021899e0Fn data_ov107_0218a9a0[2] = {&PendulumChain::AdvanceFixedAmplitude, &PendulumChain::AdvanceRiderDriven};

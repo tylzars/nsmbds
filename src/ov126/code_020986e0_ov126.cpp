@@ -559,5 +559,5 @@ UnkStruct_0209a698::~UnkStruct_0209a698() {}
 
 UnkStruct_0209a8c0::~UnkStruct_0209a8c0() {}
 
-Unk0204c9a4V data_ov126_0209a840 = {func_ov126_0209a72c, 0x153, 0x153};
+ProcessKind data_ov126_0209a840 = {func_ov126_0209a72c, 0x153, 0x153};
 const s32 data_ov126_0209a758[4] = {5, 5, 3, 5};

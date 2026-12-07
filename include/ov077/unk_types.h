@@ -10,7 +10,7 @@
 #include "main/code_02018fb8.h"
 #include "ov000/code_020a6c28.h"
 
-struct Unk0204c9a4W;
+struct ProcessKindRecord;
 
 class UnkStruct_0217c6b8;
 typedef BOOL (UnkStruct_0217c6b8::*Unk0217c6b8Fn)();
@@ -96,10 +96,10 @@ public:
 
 extern const s16 data_ov077_0217c450[4];
 extern const s16 data_ov077_0217c458[4];
-extern const Unk0216c014 data_ov077_0217c460;
+extern const TileBoundsRecord data_ov077_0217c460;
 extern const s32 data_ov077_0217c46c[4];
 extern const s32 data_ov077_0217c47c[4];
-extern const Unk0216c014 data_ov077_0217c48c;
+extern const TileBoundsRecord data_ov077_0217c48c;
 extern const s32 data_ov077_0217c49c[4];
 extern const s32 data_ov077_0217c4ac[4];
 extern const s32 data_ov077_0217c4bc[4];
@@ -115,7 +115,7 @@ struct Unk0217c690 {
 };
 
 extern Unk0217c690 data_ov077_0217c690[4];
-extern Unk0204c9a4W data_ov077_0217c684;
+extern ProcessKindRecord data_ov077_0217c684;
 extern Unk0217c6b8Fn data_ov077_0217c7e0;
 extern Unk0217c6b8Fn data_ov077_0217c7e8;
 extern Unk0217c6b8Fn data_ov077_0217c7f0;

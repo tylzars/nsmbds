@@ -60,8 +60,8 @@ extern Unk021469c4Fn data_ov040_02146c40;
 extern Unk021469c4Fn data_ov040_02146c48;
 extern Unk021469c4Fn data_ov040_02146c50;
 
-extern const Unk0216c014 data_ov040_021464b0;
-extern const Unk0216c014 data_ov040_021464bc;
+extern const TileBoundsRecord data_ov040_021464b0;
+extern const TileBoundsRecord data_ov040_021464bc;
 extern const ColliderParams data_ov040_021464c8;
 
 extern const s32 data_ov040_021464e4[8][3];

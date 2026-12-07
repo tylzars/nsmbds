@@ -20,8 +20,8 @@ Unk0216cef8Fn data_ov054_02171728 = &UnkStruct_0216cef8::func_ov054_02154090;
 Unk0216cef8Fn data_ov054_02171738 = &UnkStruct_0216cef8::func_ov054_02153ff8;
 Unk0216cef8Fn data_ov054_02171730 = &UnkStruct_0216cef8::func_ov054_02153db4;
 
-Unk020ab18cA data_ov054_0216ced4 = {-0x8000, 0x10000, 0x8000, 0, NULL, NULL, NULL};
-Unk0204c9a4W data_ov054_0216cec8 = {{func_ov054_021543ec, 0x50, 0x5f}, 0};
+BoundsRecord data_ov054_0216ced4 = {-0x8000, 0x10000, 0x8000, 0, NULL, NULL, NULL};
+ProcessKindRecord data_ov054_0216cec8 = {{func_ov054_021543ec, 0x50, 0x5f}, 0};
 
 extern "C" const u16 data_ov054_0216bfb0[4] = {0, 1, 0xe, 1};
 extern "C" const u32 data_ov054_0216bfb8[3] = {0x1088, 0x1089, 0x1087};
@@ -55,7 +55,7 @@ void UnkStruct_0216cef8::AdvanceCurrentFuncOrDefault() {
 }
 
 BOOL UnkStruct_0216cef8::func_ov054_02154208() {
-    if ((mUnk_4a4.mUnk_64 & 0x400000) != 0) {
+    if ((mUnk_4a4.mContactFlags & 0x400000) != 0) {
         TryAddCoin(GetCurrentSlotObject()->mOwnerSlot);
         data_ov000_020ca2d4[mUnk_51c] = data_ov000_020ca2d4[mUnk_51c] + 1;
         Vector v1(mPos.x, mPos.y + 0x8000, 0x200000);

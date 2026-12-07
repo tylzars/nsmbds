@@ -87,10 +87,10 @@ const ColliderParams data_ov032_0214391c = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0x9
 const s16 data_ov032_02143938[16] = {0x2000, 0x6000, 0x3000, 0x5000, 0x6000, 0x2000, 0x5000, 0x3000,
                                      0x2000, 0x2000, 0x1000, 0x1000, 0x2000, 0x2000, 0x1000, 0x1000};
 
-Unk0204c9a4W data_ov032_021439d4 = {{func_ov032_0214377c, 0x18, 0x20}, LoadVPakkunFiles};
-Unk0204c9a4W data_ov032_021439ec = {{func_ov032_021436ac, 0x1a, 0x22}, LoadVPakkunFiles};
-Unk0204c9a4W data_ov032_021439c8 = {{func_ov032_021437e4, 0x17, 0x1f}, LoadVPakkunFiles};
-Unk0204c9a4W data_ov032_021439e0 = {{func_ov032_02143714, 0x19, 0x21}, LoadVPakkunFiles};
+ProcessKindRecord data_ov032_021439d4 = {{func_ov032_0214377c, 0x18, 0x20}, LoadVPakkunFiles};
+ProcessKindRecord data_ov032_021439ec = {{func_ov032_021436ac, 0x1a, 0x22}, LoadVPakkunFiles};
+ProcessKindRecord data_ov032_021439c8 = {{func_ov032_021437e4, 0x17, 0x1f}, LoadVPakkunFiles};
+ProcessKindRecord data_ov032_021439e0 = {{func_ov032_02143714, 0x19, 0x21}, LoadVPakkunFiles};
 
 Process *func_ov032_021437e4(void) {
     return new VPakkun;

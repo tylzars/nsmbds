@@ -32,13 +32,13 @@ struct Unk0218738c {
 
 extern const s16 data_ov101_0218727c[];
 extern const s16 data_ov101_02187284[];
-extern const Unk020ab18cA data_ov101_0218728c;
+extern const BoundsRecord data_ov101_0218728c;
 extern const Unk021872a8 data_ov101_021872a8[];
 extern const ColliderParams data_ov101_021872d8[];
 extern const s16 data_ov101_02187348[];
 extern const s16 data_ov101_02187350[];
 extern const s16 data_ov101_02187358[][3];
-extern const Unk020ab18cA data_ov101_02187370;
+extern const BoundsRecord data_ov101_02187370;
 extern const Unk0218738c data_ov101_0218738c[];
 extern const ColliderParams data_ov101_021873bc[];
 extern const s16 data_ov101_0218742c[];
@@ -63,7 +63,7 @@ public:
     /* 514 */ UnkStruct_02018c3c mUnk_514;
     /* 540 */ Vector mUnk_540;
     /* 550 */ Rotation mUnk_550;
-    /* 55c */ Unk020abcfc mUnk_55c;
+    /* 55c */ Bounds mUnk_55c;
     /* 5c8 */ Unk02185cd8Fn mCurrentFunc;
     /* 5d0 */ Unk02185cd8Fn mPrevFunc;
     /* 5d8 */ u8 pad_5d8[0x10];
@@ -96,7 +96,7 @@ public:
     /* 550 */ Rotation mUnk_550;
     /* 55c */ s16 mUnk_55c[3];
     /* 562 */ u8 pad_562[2];
-    /* 564 */ Unk020abcfc mUnk_564;
+    /* 564 */ Bounds mUnk_564;
     /* 5d0 */ Unk02186a00Fn mCurrentFunc;
     /* 5d8 */ Unk02186a00Fn mPrevFunc;
     /* 5e0 */ s32 mUnk_5e0;

@@ -99,7 +99,7 @@ public:
     void func_ov089_0217f0f4(WCannon *b);
 
     /* 3f4 */ UnkStruct_02018c3c mWCannonNsbtp;
-    /* 420 */ Unk020abcfc mUnk_420;
+    /* 420 */ Bounds mUnk_420;
     /* 48c */ UnkStruct_020194e0 mWCannonNsbmdAndNsbca;
     /* 534 */ Vector mUnk_534;
     /* 544 */ Vector mUnk_544;
@@ -130,7 +130,7 @@ public:
     /* 6f6 */ u8 pad_6f6[2];
 };
 
-extern Unk020ab18cA data_ov089_0217fcfc;
+extern BoundsRecord data_ov089_0217fcfc;
 extern const s16 data_ov089_0217f938[2];
 extern const ColliderParams data_ov089_0217f93c;
 extern Unk0217fd20Fn data_ov089_0217fe40;

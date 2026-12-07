@@ -20,7 +20,7 @@ const u32 gModelFileIdByKind[4] = {0x578, 0x57a, 0x57a, 0x578};
 const s32 gEmitterIdPairs[3][2] = {{5, 6}, {8, 9}, {0x17, 0x18}};
 const u32 gNsbtaFileIdByKind[4] = {0x579, 0x57b, 0x57b, 0x579};
 const ColliderParams gKoopafireColliderParams = {0, 0, 0x5000, 0x5000, 4, 0, 0x83, 4, 0, 0};
-Unk0204c9a4W gKoopafireRecord = {{CreateKoopafire, 0x4e, 0x5a}, 0};
+ProcessKindRecord gKoopafireRecord = {{CreateKoopafire, 0x4e, 0x5a}, 0};
 
 inline Vector::Vector() {}
 

@@ -13,7 +13,7 @@
 #include "main/code_020204d0.h"
 #include "ov010/code_020e6320.h"
 
-extern "C" const Unk0216c014 data_ov010_02121628 = {0x10080000, 0, 0x11000};
+extern "C" const TileBoundsRecord data_ov010_02121628 = {0x10080000, 0, 0x11000};
 
 inline Vector::Vector() {}
 
@@ -111,14 +111,14 @@ s32 UnkStruct_020d5240::TryInitOnCreate() {
             mBoundsScale.y = mScale.y;
             mBoundsScale.z = mScale.z;
             mBoundsRecord.mUnk_10 = RecordContactSlotAndStrikeObject;
-            mBoundsRecord.mUnk_14 = (Unk020abcfcFn) RecordStrikerSlotAndStartBump;
-            mBoundsRecord.mUnk_18 = 0;
-            mBoundsRecord.mUnk_00 = -0x8000;
-            mBoundsRecord.mUnk_04 = 0x10000;
-            mBoundsRecord.mUnk_08 = 0x8000;
-            mBoundsRecord.mUnk_0c = 0;
+            mBoundsRecord.mUndersideContactFunc = (Unk020abcfcFn) RecordStrikerSlotAndStartBump;
+            mBoundsRecord.mSideContactFunc = 0;
+            mBoundsRecord.mLeft = -0x8000;
+            mBoundsRecord.mTop = 0x10000;
+            mBoundsRecord.mRight = 0x8000;
+            mBoundsRecord.mBottom = 0;
             mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mBoundsScale);
-            mBounds.mUnk_6b = 1;
+            mBounds.mOptionFlags = 1;
             mBounds.AddToList();
             mVelocity.y = 0x1000;
             mInList = 1;

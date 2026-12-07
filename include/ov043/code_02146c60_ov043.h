@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk0216c014;
+struct TileBoundsRecord;
 
 struct Unk02146c60A {
     /* 000 */ u8 pad_000[0x568];
@@ -10,7 +10,7 @@ struct Unk02146c60A {
 };
 
 extern const u8 data_ov043_021489c8[8];
-extern const Unk0216c014 data_ov043_021489d0;
+extern const TileBoundsRecord data_ov043_021489d0;
 extern const s32 data_ov043_021489f0[7];
 extern const s32 data_ov043_02148a0c[8];
 extern const s16 data_ov043_02148a2c[7][3];

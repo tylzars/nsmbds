@@ -61,7 +61,7 @@ public:
 
     /* 3f4 */ UnkStruct_02018b68 mUnk_3f4[5];
     /* 41c */ u8 pad_41c[0x4bc - 0x41c];
-    /* 4bc */ Unk020abcfc mUnk_4bc;
+    /* 4bc */ Bounds mUnk_4bc;
     /* 528 */ BoundsRect mUnk_528;
     /* 538 */ Collider mUnk_538[3];
     /* 748 */ UnkStruct_020030e8 mUnk_748[2];
@@ -121,9 +121,9 @@ public:
     /* 474 */ s32 mUnk_474[1];
     /* 478 */ const Unk021331e8Fn *mCurrentFuncEntry;
     /* 47c */ PathProgressTracker mUnk_47c;
-    /* 49c */ Unk0216c014 mUnk_49c;
-    /* 4a8 */ Unk0216c014 mUnk_4a8;
-    /* 4b4 */ Unk0216c014 mUnk_4b4;
+    /* 49c */ TileBoundsRecord mUnk_49c;
+    /* 4a8 */ TileBoundsRecord mUnk_4a8;
+    /* 4b4 */ TileBoundsRecord mUnk_4b4;
     /* 4c0 */ s32 mUnk_4c0;
     /* 4c4 */ u32 mUnk_4c4;
     /* 4c8 */ u32 mUnk_4c8;

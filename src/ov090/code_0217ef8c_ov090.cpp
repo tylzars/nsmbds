@@ -282,4 +282,4 @@ void UnkStruct_02184c9c::func_ov090_0217f0cc() {
     func_ov090_0217f82c(&v4, v6);
 }
 
-Unk0204c9a4W data_ov090_02184c88 = {{func_ov090_0217fac8, 0xbd, 0xeb}, func_ov090_0217faa4};
+ProcessKindRecord data_ov090_02184c88 = {{func_ov090_0217fac8, 0xbd, 0xeb}, func_ov090_0217faa4};

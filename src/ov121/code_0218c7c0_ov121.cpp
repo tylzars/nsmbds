@@ -49,8 +49,8 @@ void IronBall::AdvanceCurrentFunc() {
     (this->*mCurrentFunc)();
 }
 
-Unk0204c9a4W data_ov121_0218dfa8 = {{func_ov121_0218d274, 0x67, 0xe0}, LoadIronBallNsbmd};
-const Unk0216c014 data_ov121_0218dedc = {0x6002001, 0x8000, 0x17000, {0xe000}};
+ProcessKindRecord data_ov121_0218dfa8 = {{func_ov121_0218d274, 0x67, 0xe0}, LoadIronBallNsbmd};
+const TileBoundsRecord data_ov121_0218dedc = {0x6002001, 0x8000, 0x17000, {0xe000}};
 const s32 data_ov121_0218defc[5] = {0x10, 0x20, 0x40, 0x60, 0x80};
 
 void IronBall::func_ov121_0218d088() {
@@ -282,8 +282,8 @@ s32 IronBall::Release() {
 
 s32 IronBall::ReactToHazard() {}
 
-const Unk0216c014 data_ov121_0218decc = {1, -0x8000, 0x7000, {0}};
+const TileBoundsRecord data_ov121_0218decc = {1, -0x8000, 0x7000, {0}};
 const s16 gVelocityXByIndexAndSide[4][2] = {{0, 0}, {0x1000, -0x1000}, {0x1800, -0x1800}, {0x2000, -0x2000}};
-const Unk0216c014 data_ov121_0218debc = {0x6002001, -0x8000, 0x7000, {0x1e000}};
+const TileBoundsRecord data_ov121_0218debc = {0x6002001, -0x8000, 0x7000, {0x1e000}};
 const ColliderParams data_ov121_0218df10 = {0,   0x10000, 0x10000, 0x10000, 4,
                                             0xa, 0x93,    0,       0,       (Unk020a4820Fn) func_ov121_0218cc34};

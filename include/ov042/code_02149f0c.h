@@ -42,7 +42,7 @@ public:
     BOOL AdvanceCreateShotThenRotate(s32 a);
     static BOOL LoadObjRotCannonFiles();
 
-    /* 3f4 */ Unk020abcfc mBounds;
+    /* 3f4 */ Bounds mBounds;
     /* 460 */ u8 mFollowerMask;
     /* 461 */ u8 mSegmentCount;
     /* 462 */ u8 mRotationDirectionMask;
@@ -54,7 +54,7 @@ public:
     /* 4e8 */ UnkStruct_02003080 mFallVelocities[8];
     /* 568 */ UnkStruct_02019948 mModels[2];
     /* 688 */ Unk0214ab14Fn mCurrentFuncs[8];
-    /* 6c8 */ Unk020ab18cA mBoundsRecord;
+    /* 6c8 */ BoundsRecord mBoundsRecord;
     /* 6e4 */ s16 mPitchAngles[8];
     /* 6f4 */ s16 mYawAngles[8];
     /* 704 */ u8 mShotTimers[8];

@@ -487,9 +487,9 @@ Unk0217bff0Fn data_ov080_0217db30 = &Gamaguchi::func_ov080_0217c2bc;
 
 const s32 data_ov080_0217d308[2] = {0x1e00, -0x1e00};
 const s32 data_ov080_0217d300[2] = {-0x34cc, 0x34cc};
-const Unk0216c014 data_ov080_0217d310 = {0, 0, 0x10000};
-const Unk0216c014 data_ov080_0217d31c = {0, 0xc000, 0x8000};
-const Unk0216c014 data_ov080_0217d328 = {0, 0, 0};
+const TileBoundsRecord data_ov080_0217d310 = {0, 0, 0x10000};
+const TileBoundsRecord data_ov080_0217d31c = {0, 0xc000, 0x8000};
+const TileBoundsRecord data_ov080_0217d328 = {0, 0, 0};
 const s32 data_ov080_0217d334[4] = {0x280, 0x280, 0x200, 0x180};
 const ColliderParams data_ov080_0217d344 = {0, 0xc000, 0xc000, 0xc000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
-Unk0204c9a4W data_ov080_0217d968 = {{func_ov080_0217d23c, 0x76, 0x88}, LoadGamaguchiFiles};
+ProcessKindRecord data_ov080_0217d968 = {{func_ov080_0217d23c, 0x76, 0x88}, LoadGamaguchiFiles};

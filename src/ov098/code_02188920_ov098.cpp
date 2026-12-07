@@ -328,4 +328,4 @@ void FlagContact(Collider *ownerCollider, Collider *otherCollider) {
 }
 
 const ColliderParams gMHoleColliderParams = {0, -0x3000, 0x10000, 0x6000, 4, 0, 3, 0, 0, FlagContact};
-Unk0204c9a4W gMHoleRecord = {{CreateMHole, 0xbb, 0xe9}, LoadMHoleNsbmd};
+ProcessKindRecord gMHoleRecord = {{CreateMHole, 0xbb, 0xe9}, LoadMHoleNsbmd};

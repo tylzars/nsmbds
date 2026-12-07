@@ -520,7 +520,7 @@ BOOL UnkStruct_021330a4::func_ov020_02130428() {
 }
 
 const ColliderParams data_ov020_02132ee4 = {0, 0, 0, 0x8000, 4, 0, 0x81, 0, 0, func_ov020_021312c8};
-Unk0204c9a4W data_ov020_02133090 = {{func_ov020_021314a0, 0xa8, 0xcf}, func_ov020_02131488};
+ProcessKindRecord data_ov020_02133090 = {{func_ov020_021314a0, 0xa8, 0xcf}, func_ov020_02131488};
 
 s32 UnkStruct_021330a4::TryInitOnCreate() {
     if (!func_v13(0x40, data_0208b720)) {
@@ -685,13 +685,13 @@ s32 UnkStruct_021330a4::TryInitOnCreate() {
                                 mUnk_8a0 + mUnk_870[1].mY, func_ov020_02130d6c, (Unk020abcfcFn) func_ov020_02130c64,
                                 (Unk020abcfcFn) func_ov020_02130a54, 0, 0xff, 0);
     }
-    mUnk_4bc.mUnk_6b = 2;
+    mUnk_4bc.mOptionFlags = 2;
     switch ((a & 0x60000000) >> 29) {
         case 1:
-            mUnk_4bc.mUnk_6a = 0xa0;
+            mUnk_4bc.mScanFlags = 0xa0;
             break;
         case 2:
-            mUnk_4bc.mUnk_6a = 0x40;
+            mUnk_4bc.mScanFlags = 0x40;
             break;
     }
     mUnk_4bc.AddToList();
@@ -714,8 +714,8 @@ BOOL UnkStruct_021330a4::AdvanceNormalState() {
     func_ov020_02131044();
     func_ov020_02131000();
     {
-        PlaneVector *a = &mUnk_4bc.mUnk_3c;
-        PlaneVector *b = &mUnk_4bc.mUnk_48;
+        PlaneVector *a = &mUnk_4bc.mLocalTopLeft;
+        PlaneVector *b = &mUnk_4bc.mLocalBottomRight;
         PlaneVector v1;
         v1.mX = a->mX;
         v1.mY = a->mY;

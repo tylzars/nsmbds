@@ -125,10 +125,10 @@ void func_ov088_02181938(WNegi *a, ReactiveObject *b) {
     }
 }
 
-void WNegi::func_ov088_02181864(ReactiveObject *b, Unk020abcfc *c) {
+void WNegi::func_ov088_02181864(ReactiveObject *b, Bounds *c) {
     if (func_ov088_02181864_inline1(b)) {
-        s32 v3 = c->mUnk_3c.mX;
-        v3 += c->mUnk_48.mX;
+        s32 v3 = c->mLocalTopLeft.mX;
+        v3 += c->mLocalBottomRight.mX;
         s32 v1 = mPos.x;
         v1 += v3 >> 1;
         if (b->mPos.x < v1) {
@@ -140,8 +140,8 @@ void WNegi::func_ov088_02181864(ReactiveObject *b, Unk020abcfc *c) {
     }
     func_ov088_02181a00(b);
     if (func_ov088_02181864_inline2(b)) {
-        s32 v4 = c->mUnk_3c.mX;
-        v4 += c->mUnk_48.mX;
+        s32 v4 = c->mLocalTopLeft.mX;
+        v4 += c->mLocalBottomRight.mX;
         s32 v2 = mPos.x;
         v2 += v4 >> 1;
         if (b->mPos.x < v2) {
@@ -241,7 +241,7 @@ BOOL WNegi::func_ov088_02181628(s32 a) {
     return TRUE;
 }
 
-Unk0204c9a4W data_ov088_02182578 = {{func_ov088_02181be4, 0xd1, 0x113}, LoadWNegiFiles};
+ProcessKindRecord data_ov088_02182578 = {{func_ov088_02181be4, 0xd1, 0x113}, LoadWNegiFiles};
 
 s32 WNegi::TryInitOnCreate() {
     u32 v2;
@@ -279,11 +279,11 @@ s32 WNegi::TryInitOnCreate() {
     v8 = v4 - 0x10000;
     mUnk_51c.InitWithBounds(this, -v4, -0x17000, -v8, v7 - 0x18000, 0, (Unk020abcfcFn) func_ov088_02181938,
                             (Unk020abcfcFn) func_ov088_021817fc, 0, 0, 0);
-    mUnk_51c.mUnk_6a = 0x20;
+    mUnk_51c.mScanFlags = 0x20;
     mUnk_51c.AddToList();
     mUnk_588.InitWithBounds(this, v8, -0x17000, v4, v7 - 0x18000, 0, (Unk020abcfcFn) func_ov088_02181938,
                             (Unk020abcfcFn) func_ov088_021817c4, 0, 0, 0);
-    mUnk_588.mUnk_6a = 0x20;
+    mUnk_588.mScanFlags = 0x20;
     mUnk_588.AddToList();
     {
         UnkStruct_020030d8 v9(mPos.x, mPos.y);

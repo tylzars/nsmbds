@@ -226,9 +226,8 @@ void Battan::func_ov034_021446c4() {
     }
 }
 
-BOOL Battan::func_ov034_0214467c(const Unk0216c014 *a) {
-    return GetTileValueAtFixedPos(mPos.x + a->mUnk_04 + data_ov034_02144fb0[mFacing], mPos.y + a->mUnk_08 - 0x4000) ==
-           0;
+BOOL Battan::func_ov034_0214467c(const TileBoundsRecord *a) {
+    return GetTileValueAtFixedPos(mPos.x + a->mFirst + data_ov034_02144fb0[mFacing], mPos.y + a->mSecond - 0x4000) == 0;
 }
 
 BOOL Battan::func_ov034_021444b0() {
@@ -865,8 +864,8 @@ const s32 data_ov034_02144fb0[2] = {0x10000, -0x10000};
 const s32 data_ov034_02144fc0[2] = {0x28000, 0x40000};
 const s32 data_ov034_02144fa8[2] = {0x400, -0x400};
 const s32 data_ov034_02144fa0[2] = {0x1000, -0x1000};
-const Unk0216c014 data_ov034_02144fc8 = {0, 0, 0};
-const Unk0216c014 data_ov034_02144fd4 = {0, 0x10000, 0x18000};
+const TileBoundsRecord data_ov034_02144fc8 = {0, 0, 0};
+const TileBoundsRecord data_ov034_02144fd4 = {0, 0x10000, 0x18000};
 const ColliderParams data_ov034_02144fe0 = {0, 0, 0, 0, 4, 0, 0x93, 0, 0, func_ov000_02099fb4};
 
-Unk0204c9a4W data_ov034_02145388 = {{func_ov034_02144f1c, 0x49, 0x55}, LoadBattanFiles};
+ProcessKindRecord data_ov034_02145388 = {{func_ov034_02144f1c, 0x49, 0x55}, LoadBattanFiles};

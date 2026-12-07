@@ -13,15 +13,15 @@
 extern "C" const s32 data_ov054_0216c00c[2] = {0x4000, 0x8000};
 extern "C" const s32 data_ov054_0216c004[2] = {0x4400, 0x6800};
 const ColliderParams data_ov054_0216c06c = {0, 0xc000, 0x8000, 0xc000, 4, 0, 3, 0, 0, func_ov054_02155d78};
-extern "C" const Unk0216c014 data_ov054_0216c02c = {1, -49152, 0xc000, {0x1f000}};
-extern "C" const Unk0216c014 data_ov054_0216c03c = {1, 0x8000, 0x18000, {0xc000}};
-extern "C" const Unk0216c014 data_ov054_0216c04c = {1, 0x3000, 0x13000, {0x8000}};
-extern "C" const Unk0216c014 data_ov054_0216c05c = {1, -49152, 0xc000, {0}};
-extern "C" const Unk0216c014 data_ov054_0216c020 = {0, 0, 0xf000};
+extern "C" const TileBoundsRecord data_ov054_0216c02c = {1, -49152, 0xc000, {0x1f000}};
+extern "C" const TileBoundsRecord data_ov054_0216c03c = {1, 0x8000, 0x18000, {0xc000}};
+extern "C" const TileBoundsRecord data_ov054_0216c04c = {1, 0x3000, 0x13000, {0x8000}};
+extern "C" const TileBoundsRecord data_ov054_0216c05c = {1, -49152, 0xc000, {0}};
+extern "C" const TileBoundsRecord data_ov054_0216c020 = {0, 0, 0xf000};
 extern "C" const u8 data_ov054_0216c000[4] = {0x11, 0x21, 0, 0};
-extern "C" const Unk0216c014 data_ov054_0216c014 = {0, 0, 0};
+extern "C" const TileBoundsRecord data_ov054_0216c014 = {0, 0, 0};
 
-Unk0204c9a4W data_ov054_0216d154 = {{func_ov054_02155ea4, 0xed, 0x32}, JumpStep::LoadJumpStepNsbmd};
+ProcessKindRecord data_ov054_0216d154 = {{func_ov054_02155ea4, 0xed, 0x32}, JumpStep::LoadJumpStepNsbmd};
 
 inline Vector::Vector() {}
 

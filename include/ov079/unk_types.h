@@ -50,7 +50,7 @@ public:
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0217bac8Fn a);
 
-    /* 4bc */ Unk020abcfcB mTileBoundsRecord;
+    /* 4bc */ FixedTileBoundsRecord mTileBoundsRecord;
     /* 4cc */ Collider mFirstPartCollider;
     /* 57c */ Collider mSecondPartCollider;
     /* 62c */ Collider mThirdPartCollider;

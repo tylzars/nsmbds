@@ -45,7 +45,7 @@ void UnkStruct_020ccf0c::func_ov001_020cd030() {}
 
 u8 gSecondStartupThreadDone;
 
-Unk0204c9a4V data_ov001_020ceb24 = {func_ov001_020ccffc, 0x146, 0x146};
+ProcessKind data_ov001_020ceb24 = {func_ov001_020ccffc, 0x146, 0x146};
 
 Process *func_ov001_020ccffc(void) {
     return new UnkStruct_020ceb64();

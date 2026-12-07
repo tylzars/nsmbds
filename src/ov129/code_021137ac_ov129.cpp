@@ -388,23 +388,23 @@ s32 UnkStruct_0211baac::Release() {
 
 Unk02118e0c data_ov129_0211ba78 = {func_ov129_02114db0, 0x1780178, 1, 0xd, data_ov129_0211ba6c};
 
-BOOL UnkStruct_0211baac::TryAllocRibbonForPlayer(Unk02044280 *startPoint, Unk02044280 *endPoint, s32 player) {
-    startPoint->mUnk_02 += 36;
-    endPoint->mUnk_02 += 36;
+BOOL UnkStruct_0211baac::TryAllocRibbonForPlayer(TouchPoint *startPoint, TouchPoint *endPoint, s32 player) {
+    startPoint->mPosY += 36;
+    endPoint->mPosY += 36;
     s32 isMirrored = 0;
     if (GetPlayerSide(player) != 0) {
         isMirrored = 1;
-        startPoint->mUnk_00 = 256 - startPoint->mUnk_00;
-        startPoint->mUnk_02 = -startPoint->mUnk_02;
-        endPoint->mUnk_00 = 256 - endPoint->mUnk_00;
-        endPoint->mUnk_02 = -endPoint->mUnk_02;
+        startPoint->mPosX = 256 - startPoint->mPosX;
+        startPoint->mPosY = -startPoint->mPosY;
+        endPoint->mPosX = 256 - endPoint->mPosX;
+        endPoint->mPosY = -endPoint->mPosY;
     }
-    Unk02044280 mirroredStart;
-    Unk02044280 mirroredEnd;
-    mirroredStart.mUnk_00 = startPoint->mUnk_00;
-    mirroredStart.mUnk_02 = startPoint->mUnk_02;
-    mirroredEnd.mUnk_00 = endPoint->mUnk_00;
-    mirroredEnd.mUnk_02 = endPoint->mUnk_02;
+    TouchPoint mirroredStart;
+    TouchPoint mirroredEnd;
+    mirroredStart.mPosX = startPoint->mPosX;
+    mirroredStart.mPosY = startPoint->mPosY;
+    mirroredEnd.mPosX = endPoint->mPosX;
+    mirroredEnd.mPosY = endPoint->mPosY;
     return func_ov129_020c5a38(&mirroredStart, &mirroredEnd, isMirrored) != 0;
 }
 
@@ -451,12 +451,12 @@ s32 UnkStruct_0211baac::TryContinueFrameStart() {
                 mSwipeStartPos[i].mUnk_00 > 232 && mTouchPos[i].mUnk_00 > 232) {
                 func_ov130_021232bc(9);
             } else {
-                Unk02044280 startPoint;
-                Unk02044280 endPoint;
-                startPoint.mUnk_00 = func_ov129_0211baac_inline(&mSwipeStartPos[i].mUnk_00);
-                startPoint.mUnk_02 = mSwipeStartPos[i].mUnk_02;
-                endPoint.mUnk_00 = mTouchPos[i].mUnk_00;
-                endPoint.mUnk_02 = mTouchPos[i].mUnk_02;
+                TouchPoint startPoint;
+                TouchPoint endPoint;
+                startPoint.mPosX = func_ov129_0211baac_inline(&mSwipeStartPos[i].mUnk_00);
+                startPoint.mPosY = mSwipeStartPos[i].mUnk_02;
+                endPoint.mPosX = mTouchPos[i].mUnk_00;
+                endPoint.mPosY = mTouchPos[i].mUnk_02;
                 if (TryAllocRibbonForPlayer(&startPoint, &endPoint, i) != 0) {
                     s32 startColumn = func_ov129_0211baac_inline(&mSwipeStartPos[i].mUnk_00);
                     s32 endColumn = mTouchPos[i].mUnk_00;

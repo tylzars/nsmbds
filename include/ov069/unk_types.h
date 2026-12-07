@@ -66,10 +66,10 @@ public:
     /* 578 */ UnkStruct_02018c3c mGoremHeadNsbtp;
     /* 5a4 */ UnkStruct_020030e8 mUnk_5a4;
     /* 614 */ u8 pad_614[8];
-    /* 61c */ Unk020abcfc mHeadBounds;
-    /* 688 */ Unk020ab18cA mHeadBoundsRecord;
-    /* 6a4 */ Unk020abcfcB mColliderBox;
-    /* 6b4 */ Unk020abcfcB mUnk_6b4;
+    /* 61c */ Bounds mHeadBounds;
+    /* 688 */ BoundsRecord mHeadBoundsRecord;
+    /* 6a4 */ FixedTileBoundsRecord mColliderBox;
+    /* 6b4 */ FixedTileBoundsRecord mUnk_6b4;
     /* 6c4 */ Vector mNodePos;
     /* 6d4 */ Unk02178464Fn *mCurrentFuncEntry;
     /* 6d8 */ s32 mHeadOffsetY;

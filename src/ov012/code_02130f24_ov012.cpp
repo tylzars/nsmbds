@@ -14,7 +14,7 @@
 
 inline Vector::Vector() {}
 
-Unk0204c9a4W data_ov012_02132364 = {{func_ov012_02131888, 0xb6, 0xdd}, LoadFileAndResetNextZIndex};
+ProcessKindRecord data_ov012_02132364 = {{func_ov012_02131888, 0xb6, 0xdd}, LoadFileAndResetNextZIndex};
 const s16 data_ov012_02131f98[2][4] = {{0x1000, 0x1800, 0x2000, 0x3000}, {-0x1000, -0x1800, -0x2000, -0x3000}};
 
 static inline BOOL func_ov012_02131100_inline(s32 a, s32 b) {

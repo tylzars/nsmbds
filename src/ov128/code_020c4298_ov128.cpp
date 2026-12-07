@@ -75,8 +75,8 @@ Unk02104dd8 *gRibbonTexPlttOffset;
 
 inline Vector::Vector() {}
 
-static inline s32 func_ov128_020c44c8_inline(Unk02044280 *p) {
-    s16 a = p->mUnk_00;
+static inline s32 func_ov128_020c44c8_inline(TouchPoint *p) {
+    s16 a = p->mPosX;
     if (a < 0) {
         a = -a;
     }
@@ -89,15 +89,14 @@ inline UnkStruct_020c2740::UnkStruct_020c2740() {
 
 inline UnkStruct_020c2740::~UnkStruct_020c2740() {}
 
-UnkStruct_020c2740 *TryAllocRibbonFromPoints(Unk02044280 *firstPoint, Unk02044280 *secondPoint) {
-    Unk02044280 c = firstPoint->ComputeDifference(secondPoint);
+UnkStruct_020c2740 *TryAllocRibbonFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint) {
+    TouchPoint c = firstPoint->ComputeDifference(secondPoint);
     if (func_ov128_020c44c8_inline(&c) < 8) {
         return 0;
     }
-    PlaneVector e(c.mUnk_00 << 12, c.mUnk_02 << 12);
-    PlaneVector f((s32) c.mUnk_00 >> 1 << 12, c.mUnk_02 >> 1 << 12);
-    PlaneVector g(firstPoint->mUnk_00 + secondPoint->mUnk_00 >> 1 << 12,
-                  firstPoint->mUnk_02 + secondPoint->mUnk_02 >> 1 << 12);
+    PlaneVector e(c.mPosX << 12, c.mPosY << 12);
+    PlaneVector f((s32) c.mPosX >> 1 << 12, c.mPosY >> 1 << 12);
+    PlaneVector g(firstPoint->mPosX + secondPoint->mPosX >> 1 << 12, firstPoint->mPosY + secondPoint->mPosY >> 1 << 12);
     if (f.TryNormalize() == 0) {
         return 0;
     }
@@ -114,31 +113,27 @@ UnkStruct_020c2740 *TryAllocRibbonFromPoints(Unk02044280 *firstPoint, Unk0204428
         f.MultiplyInPlace(FX_Div(98304, i.ComputeLength()));
         PlaneVector j = g.ComputeSum(&f.mX);
         PlaneVector k = ComputePairDifference(&g, &f.mX);
-        firstPoint->mUnk_00 = j.mX >> 12;
-        firstPoint->mUnk_02 = j.mY >> 12;
-        secondPoint->mUnk_00 = k.mX >> 12;
-        secondPoint->mUnk_02 = k.mY >> 12;
+        firstPoint->mPosX = j.mX >> 12;
+        firstPoint->mPosY = j.mY >> 12;
+        secondPoint->mPosX = k.mX >> 12;
+        secondPoint->mPosY = k.mY >> 12;
     }
     for (s32 slot = 0; slot < 3; slot++) {
         if (gRibbons[slot].mStatus == 0) {
             for (s32 otherSlot = 0; otherSlot < 4; otherSlot++) {
                 if (slot != otherSlot && gRibbons[otherSlot].mStatus == 1) {
-                    Unk02044280 n = secondPoint->ComputeDifference(firstPoint);
-                    Unk02044280 o = gRibbons[otherSlot].mFirstPoint.ComputeDifference(firstPoint);
-                    Unk02044280 p = gRibbons[otherSlot].mSecondPoint.ComputeDifference(firstPoint);
-                    if ((n.mUnk_00 * o.mUnk_02 - n.mUnk_02 * o.mUnk_00) *
-                            (n.mUnk_00 * p.mUnk_02 - n.mUnk_02 * p.mUnk_00) <=
-                        0) {
-                        Unk02044280 q =
+                    TouchPoint n = secondPoint->ComputeDifference(firstPoint);
+                    TouchPoint o = gRibbons[otherSlot].mFirstPoint.ComputeDifference(firstPoint);
+                    TouchPoint p = gRibbons[otherSlot].mSecondPoint.ComputeDifference(firstPoint);
+                    if ((n.mPosX * o.mPosY - n.mPosY * o.mPosX) * (n.mPosX * p.mPosY - n.mPosY * p.mPosX) <= 0) {
+                        TouchPoint q =
                             gRibbons[otherSlot].mSecondPoint.ComputeDifference(&gRibbons[otherSlot].mFirstPoint);
                         n = q;
-                        Unk02044280 r = firstPoint->ComputeDifference(&gRibbons[otherSlot].mFirstPoint);
+                        TouchPoint r = firstPoint->ComputeDifference(&gRibbons[otherSlot].mFirstPoint);
                         o = r;
-                        Unk02044280 s = secondPoint->ComputeDifference(&gRibbons[otherSlot].mFirstPoint);
+                        TouchPoint s = secondPoint->ComputeDifference(&gRibbons[otherSlot].mFirstPoint);
                         p = s;
-                        if ((n.mUnk_00 * o.mUnk_02 - n.mUnk_02 * o.mUnk_00) *
-                                (n.mUnk_00 * p.mUnk_02 - n.mUnk_02 * p.mUnk_00) <=
-                            0) {
+                        if ((n.mPosX * o.mPosY - n.mPosY * o.mPosX) * (n.mPosX * p.mPosY - n.mPosY * p.mPosX) <= 0) {
                             return 0;
                         }
                     }
@@ -147,10 +142,10 @@ UnkStruct_020c2740 *TryAllocRibbonFromPoints(Unk02044280 *firstPoint, Unk0204428
 
             s16 firstPointArray[2];
             s16 secondPointArray[2];
-            firstPointArray[0] = firstPoint->mUnk_00;
-            firstPointArray[1] = firstPoint->mUnk_02;
-            secondPointArray[0] = secondPoint->mUnk_00;
-            secondPointArray[1] = secondPoint->mUnk_02;
+            firstPointArray[0] = firstPoint->mPosX;
+            firstPointArray[1] = firstPoint->mPosY;
+            secondPointArray[0] = secondPoint->mPosX;
+            secondPointArray[1] = secondPoint->mPosY;
             gRibbons[slot].SetupFromPoints(firstPointArray, secondPointArray);
             gRibbons[slot].mCrossesLeft = 1;
             gRibbons[slot].mColorIndex = 0;

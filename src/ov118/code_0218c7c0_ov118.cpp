@@ -222,4 +222,4 @@ s32 UnkStruct_0218fc44::Release() {
 }
 
 const ColliderParams data_ov118_0218fa70 = {0, 0x14000, 0xa000, 0x14000, 4, 0, 3, 0xfffe, 0, func_ov118_0218cdb4};
-Unk0204c9a4W data_ov118_0218fc30 = {{func_ov118_0218cf00, 0x107, 0x106}, UnkStruct_0218fc44::func_ov118_0218c88c};
+ProcessKindRecord data_ov118_0218fc30 = {{func_ov118_0218cf00, 0x107, 0x106}, UnkStruct_0218fc44::func_ov118_0218c88c};

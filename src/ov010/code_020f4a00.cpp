@@ -202,7 +202,7 @@ s32 UnkStruct_021270c8::TryInitOnCreate() {
         case 49:
             mBounds.mUnk_60 = 0x1000000;
             mBounds.AddToList();
-            mBounds.mUnk_6b = 4;
+            mBounds.mOptionFlags = 4;
             SetCurrentFunc(&UnkStruct_021270c8::AdvanceMoveAndShorten, 0);
             break;
         case 13:

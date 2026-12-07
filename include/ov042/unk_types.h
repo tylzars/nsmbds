@@ -155,9 +155,9 @@ public:
     /* 5cc */ ColliderParams mColliderParams;
     /* 5e8 */ s32 mFirstCarrierObjectId;
     /* 5ec */ s32 mSecondCarrierObjectId;
-    /* 5f0 */ Unk0216c014 mUnk_5f0;
-    /* 5fc */ Unk0216c014 mUnk_5fc;
-    /* 608 */ Unk0216c014 mUnk_608;
+    /* 5f0 */ TileBoundsRecord mUnk_5f0;
+    /* 5fc */ TileBoundsRecord mUnk_5fc;
+    /* 608 */ TileBoundsRecord mUnk_608;
     /* 614 */ s32 mUnk_614;
     /* 618 */ u16 mRecoveryHoldRemaining;
     /* 61a */ u8 pad_61a[0x2];

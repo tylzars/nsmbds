@@ -726,13 +726,13 @@ s32 UnkStruct_020ba98c::TryInitOnCreate() {
     }
     mTileWriteRecordIndex = 0;
     for (i = 0; i < 16; i++) {
-        mRegionRecords[i].mUnk_300 = 0;
+        mRegionRecords[i].mPartCount = 0;
         for (m = 0; m < 4; m++) {
-            mRegionRecords[i].mUnk_000[m].mUnk_bd = 0;
-            mRegionRecords[i].mUnk_000[m].mUnk_08.mUnk_00 = 0;
-            mRegionRecords[i].mUnk_000[m].mUnk_08.mUnk_04 = 0;
-            mRegionRecords[i].mUnk_000[m].mUnk_08.mUnk_08 = 0;
-            mRegionRecords[i].mUnk_000[m].mUnk_08.mUnk_0c = 0;
+            mRegionRecords[i].mParts[m].mUnk_bd = 0;
+            mRegionRecords[i].mParts[m].mUnk_08.mUnk_00 = 0;
+            mRegionRecords[i].mParts[m].mUnk_08.mUnk_04 = 0;
+            mRegionRecords[i].mParts[m].mUnk_08.mUnk_08 = 0;
+            mRegionRecords[i].mParts[m].mUnk_08.mUnk_0c = 0;
             for (n = 0; n < 8; n++) {
                 *(s32 *) ((u8 *) this + i * 0x304 + m * 0xc0 + n * 20 + 0x7840) = 0;
                 *(s32 *) ((u8 *) this + i * 0x304 + m * 0xc0 + n * 20 + 0x7844) = 0;
@@ -999,7 +999,7 @@ void TileMapView::func_ov000_020bb010(s32 b, u16 c) {
     if ((s16) e < (s16) d) {
         c = mUnk_474;
         if (c != 0) {
-            g = (u16) (mRegionRecords[mRegionIndex[b]].mUnk_000[(u8) (data_ov000_020cacd8[b] - 1)].mUnk_08.mUnk_0c >>
+            g = (u16) (mRegionRecords[mRegionIndex[b]].mParts[(u8) (data_ov000_020cacd8[b] - 1)].mUnk_08.mUnk_0c >>
                        12) &
                 0xfff0;
             if (!((s16) e <= (s16) g)) {
@@ -1031,7 +1031,7 @@ void TileMapView::func_ov000_020baefc(s32 b, u16 c) {
     if ((s16) e > (s16) d) {
         c = mUnk_472;
         if (c != 0) {
-            g = (u16) (mRegionRecords[mRegionIndex[b]].mUnk_000[(u8) (data_ov000_020cacd8[b] - 1)].mUnk_08.mUnk_0c >>
+            g = (u16) (mRegionRecords[mRegionIndex[b]].mParts[(u8) (data_ov000_020cacd8[b] - 1)].mUnk_08.mUnk_0c >>
                        12) &
                 0xfff0;
             if (!((s16) e >= (s16) g)) {

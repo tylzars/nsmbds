@@ -81,7 +81,7 @@ static inline Unk0215fe4cFn func_ov054_0216e2c0_inline() {
 
 Unk0215fe4cFn gGaugeLaunchStateFuncs[2] = {func_ov054_0216e2f0_inline(), func_ov054_0216e300_inline()};
 
-Unk0204c9a4V data_ov054_0216e2b0 = {func_ov054_0215fea8, 0xa0, 0x6};
+ProcessKind data_ov054_0216e2b0 = {func_ov054_0215fea8, 0xa0, 0x6};
 
 static inline Unk0215fe4cFn func_ov054_0216e2f0_inline() {
     return (Unk0215fe4cFn) &ValueGauge::AdvanceFollowFrameOffset;

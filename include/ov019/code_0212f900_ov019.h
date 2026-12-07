@@ -126,8 +126,8 @@ public:
     /* 74c */ Unk0213746cFn mChoropuCurrentFunc;
     /* 754 */ Unk0213746cFn mChoropuPrevFunc;
     /* 75c */ Unk0213746cFn mPrevFunc;
-    /* 764 */ Unk020abcfc mTireCollider;
-    /* 7d0 */ Unk020ab18cA mTireBounds;
+    /* 764 */ Bounds mTireCollider;
+    /* 7d0 */ BoundsRecord mTireBounds;
     /* 7ec */ s32 mCarriedBombheiId;
     /* 7f0 */ PlaneVector mTireHalfSize;
     /* 7fc */ Vector mTirePos;
@@ -203,10 +203,10 @@ public:
     /* 953 */ u8 pad_953[0x954 - 0x953];
     /* 954 */ UnkStruct_020030d8 mBodyColliderHalfSizes[3];
     /* 978 */ UnkStruct_020030d8 mShotColliderHalfSizes[3];
-    /* 99c */ Unk020abcfc mBodyColliders[3];
-    /* ae0 */ Unk020abcfc mShotColliders[3];
-    /* c24 */ Unk020ab18cA mBodyColliderBounds[3];
-    /* c78 */ Unk020ab18cA mShotColliderBounds[3];
+    /* 99c */ Bounds mBodyColliders[3];
+    /* ae0 */ Bounds mShotColliders[3];
+    /* c24 */ BoundsRecord mBodyColliderBounds[3];
+    /* c78 */ BoundsRecord mShotColliderBounds[3];
     /* ccc */ Unk0213746cC mTireOffsets[3];
     /* cf0 */ UnkStruct_02003070 mTireRotations[3];
     /* d14 */ UnkStruct_02003080 mShotNodeOffsets[3];
@@ -256,7 +256,7 @@ class Process;
 extern const s16 data_ov019_02137190[][2];
 
 extern const Unk0213746cC data_ov019_021371c0[];
-extern const Unk0216c014 data_ov019_02137170;
+extern const TileBoundsRecord data_ov019_02137170;
 
 extern const u8 data_ov019_0213703c[];
 extern const s32 data_ov019_0213706c[];

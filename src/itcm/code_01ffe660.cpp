@@ -23,7 +23,7 @@ u32 TileContact::func_01ffe778(u32 *b, u32 c) {
         f = 0;
     }
     if (mSideBounds != 0) {
-        d = mSideBounds->mUnk_00 | c;
+        d = mSideBounds->mFlags | c;
         if (data_ov000_020cab18 != 0) {
             d &= ~0x1800;
         }
@@ -56,22 +56,22 @@ u32 TileContact::func_01ffe778(u32 *b, u32 c) {
     return e & ~0x80000000;
 }
 
-u32 TileContact::func_01ffe730(const Unk0216c014 *b, u32 c, u32 d) {
+u32 TileContact::func_01ffe730(const TileBoundsRecord *b, u32 c, u32 d) {
     u32 e;
     s32 f;
 
-    f = b->mUnk_04;
+    f = b->mFirst;
     if (c == 1) {
         f = -0x1000 - f;
     }
-    e = func_01ffe0e4(f, b->mUnk_08, d, c, c);
+    e = func_01ffe0e4(f, b->mSecond, d, c, c);
     if (e & 0xc) {
         e |= 0x10 << c;
     }
     return e;
 }
 
-u32 TileContact::func_01ffe660(const Unk0216c014 *b, u32 c, u32 d) {
+u32 TileContact::func_01ffe660(const TileBoundsRecord *b, u32 c, u32 d) {
     s32 e;
     u32 h;
     s32 g;
@@ -79,8 +79,8 @@ u32 TileContact::func_01ffe660(const Unk0216c014 *b, u32 c, u32 d) {
     s32 j;
     u32 i;
     u32 k;
-    f = b->mUnk_08;
-    e = b->mUnk_04;
+    f = b->mSecond;
+    e = b->mFirst;
     if (e < f) {
         g = e;
     } else {
@@ -88,7 +88,7 @@ u32 TileContact::func_01ffe660(const Unk0216c014 *b, u32 c, u32 d) {
         f = e;
     }
     h = 0;
-    e = b->mUnk_0c[0];
+    e = b->mThirdValues[0];
     i = (j = h);
     if (c == 1) {
         e = -0x1000 - e;

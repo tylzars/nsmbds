@@ -26,7 +26,7 @@
 
 u8 gStartupThreadDone;
 
-Unk0204c9a4V data_ov001_020cd0e0 = {func_ov001_020cce88, 0, 7};
+ProcessKind data_ov001_020cd0e0 = {func_ov001_020cce88, 0, 7};
 
 void InitFileIdRangeFromBuildtime(void) {
     SetFileIdCount(0x7a5);

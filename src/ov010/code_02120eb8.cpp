@@ -9,7 +9,7 @@
 #include "code_02044cc8.h"
 #include "code_01ff9010.h"
 
-Unk0204c9a4W data_ov010_021291bc = {{func_ov010_021213e0, 0x10b, 0x110}, LoadPartQuadBarFilesWrapper};
+ProcessKindRecord data_ov010_021291bc = {{func_ov010_021213e0, 0x10b, 0x110}, LoadPartQuadBarFilesWrapper};
 
 static inline BOOL func_ov010_021213a0_inline(ReactiveObject *a) {
     return a->mGroup == 1;
@@ -133,7 +133,7 @@ BOOL UnkStruct_021291d0::AdvanceGrowPartQuadBarLength(s32 argument) {
                 SetCurrentFunc(&UnkStruct_021291d0::AdvanceToBlinkOnSlotSignal, 0);
                 func_020200c4(mOwnerSlot, 2);
             }
-            mBounds.mUnk_3c.mY = mPartQuadBarLength;
+            mBounds.mLocalTopLeft.mY = mPartQuadBarLength;
             mPartQuadBar.mLength = mPartQuadBarLength;
             break;
     }

@@ -1024,7 +1024,7 @@ s32 UnkStruct_0217c6b8::Release() {
 }
 
 Unk0217c6b8Fn data_ov077_0217c7f0;
-const Unk0216c014 data_ov077_0217c460 = {0, 0x4000, 0x4000};
+const TileBoundsRecord data_ov077_0217c460 = {0, 0x4000, 0x4000};
 Unk0217c6b8Fn data_ov077_0217c808;
 Unk0217c6b8Fn data_ov077_0217c810;
 const ColliderParams data_ov077_0217c4ec = {0, 0x8000, 0x6000, 0x6000, 4, 0, 0xd3, 0xfffe, 0, func_ov000_02098c78};
@@ -1033,7 +1033,7 @@ Unk0217c6b8Fn data_ov077_0217c800;
 s16 data_ov077_0217c640[2] = {0x1000, -0x1000};
 const s32 data_ov077_0217c49c[4] = {0, 0, 0x400, -0x400};
 const s32 data_ov077_0217c4ac[4] = {0x400, -0x400, 0, 0};
-Unk0204c9a4W data_ov077_0217c684 = {{func_ov077_0217c318, 0x7e, 0x91}, func_ov077_0217c2d4};
+ProcessKindRecord data_ov077_0217c684 = {{func_ov077_0217c318, 0x7e, 0x91}, func_ov077_0217c2d4};
 Unk0217c6b8Fn data_ov077_0217c818;
 const s16 data_ov077_0217c450[4] = {0, -0x8000, 0x2000, -0x2000};
 const s32 data_ov077_0217c4bc[4] = {0, 0, 0x12000, -0x2000};
@@ -1043,7 +1043,7 @@ const ColliderParams data_ov077_0217c508 = {0, 0x2000, 0x4000, 0x4000, 4, 0, 0xc
 const s32 data_ov077_0217c4dc[4] = {0, -0x10000, 0, 0};
 Unk0217c6b8Fn data_ov077_0217c7e8;
 const s32 data_ov077_0217c46c[4] = {0x10000, 0x10000, -0x8000, 0x18000};
-const Unk0216c014 data_ov077_0217c48c = {0, 0, 0, {0}};
+const TileBoundsRecord data_ov077_0217c48c = {0, 0, 0, {0}};
 const s16 data_ov077_0217c458[4] = {0, -0x8000, 0, 0};
 Unk0217c6b8Fn data_ov077_0217c7e0;
 Unk0217c690 data_ov077_0217c690[4] = {{0x1000, 0}, {0, 0x1000}, {-0x1000, 0}, {0, -0x1000}};

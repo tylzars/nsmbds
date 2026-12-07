@@ -9,7 +9,7 @@ struct Unk0201e1d4C {
     /* 02 */ u16 mUnk_02;
     /* 04 */ u16 mUnk_04;
     /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 mUnk_08;
+    /* 08 */ u8 mEntryId;
     /* 09 */ u8 mUnk_09;
     union {
         /* 0a */ u16 mUnk_0a_u16;
@@ -22,14 +22,14 @@ struct Unk0201e1d4C {
         /* 0c */ u16 mUnk_0c_u16;
         struct {
             /* 0c */ u8 mUnk_0c;
-            /* 0d */ u8 mUnk_0d;
+            /* 0d */ u8 mZoom;
         };
     };
     union {
         /* 0e */ u16 mUnk_0e_u16;
         struct {
-            /* 0e */ u8 mUnk_0e;
-            /* 0f */ u8 mUnk_0f;
+            /* 0e */ u8 mEntranceType;
+            /* 0f */ u8 mFlags;
         };
     };
     /* 10 */ u8 mUnk_10;

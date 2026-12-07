@@ -33,8 +33,8 @@ public:
     /* 38 */ Vector mScale;
     /* 48 */ Vector mUnk_48;
     /* 58 */ Vector mUnk_58;
-    /* 68 */ Unk02044280 mFirstPoint;
-    /* 6c */ Unk02044280 mSecondPoint;
+    /* 68 */ TouchPoint mFirstPoint;
+    /* 6c */ TouchPoint mSecondPoint;
     /* 70 */ s32 mHalfLength;
     /* 74 */ Vec3 mGridPoints[16];
     /* 134 */ Vec3 mInitialGridPoints[16];

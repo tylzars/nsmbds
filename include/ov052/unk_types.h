@@ -371,9 +371,9 @@ class CoinIcons;
 typedef void (CoinIcons::*Unk02159fd4Fn)(PlayerPanel *, s32);
 typedef BOOL (CoinIcons::*Unk02159fd4FnB)();
 
-struct Unk0215cb50 {
-    /* 00 */ Unk02159fd4FnB mUnk_00;
-    /* 08 */ Unk02159fd4Fn mUnk_08;
+struct CoinIconsStateEntry {
+    /* 00 */ Unk02159fd4FnB mEnterFunc;
+    /* 08 */ Unk02159fd4Fn mStateFunc;
 };
 
 class CoinIcons {
@@ -486,6 +486,6 @@ extern const u32 gLivesByLevel[3];
 extern s32 gLastWinnerSlot;
 
 extern RoundScoreboard *gRoundScoreboard;
-extern Unk0215cb50 gCoinIconsStateFuncs[];
+extern CoinIconsStateEntry gCoinIconsStateFuncs[];
 extern Unk0215cc00 gWinMarksStateFuncs[];
 extern Unk0215cba0 gLifeIconsStateFuncs[];

@@ -24,7 +24,7 @@ public:
     BOOL AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk021291d0Fn a, s32 b);
 
-    /* 120 */ Unk020abcfc mBounds;
+    /* 120 */ Bounds mBounds;
     /* 18c */ PartQuadBar mPartQuadBar;
     /* 378 */ Unk021291d0Fn mCurrentFunc;
     /* 380 */ Unk021291d0Fn mPrevFunc;

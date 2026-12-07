@@ -51,10 +51,10 @@ public:
     /* 4c4 */ s32 mUnk_4c4;
     /* 4c8 */ s32 mUnk_4c8;
     /* 4cc */ Unk021899e0Fn *mCurrentFuncEntry;
-    /* 4d0 */ Unk0216c014 mUnk_4d0;
+    /* 4d0 */ TileBoundsRecord mUnk_4d0;
     /* 4dc */ s32 mUnk_4dc;
-    /* 4e0 */ Unk0216c014 mUnk_4e0;
-    /* 4ec */ Unk0216c014 mUnk_4ec;
+    /* 4e0 */ TileBoundsRecord mUnk_4e0;
+    /* 4ec */ TileBoundsRecord mUnk_4ec;
     /* 4f8 */ s32 mUnk_4f8;
     /* 4fc */ s32 mUnk_4fc;
     /* 500 */ s32 mUnk_500;

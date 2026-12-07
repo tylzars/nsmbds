@@ -108,7 +108,7 @@ inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
 const ColliderParams data_ov090_02184bdc = {0, 0, 0, 0x8000, 4, 0, 1, 0, 0, func_ov090_02181d38};
 
-Unk0204c9a4W data_ov090_02185088 = {{func_ov090_02181ee0, 0xbf, 0xed}, func_ov090_02181ec8};
+ProcessKindRecord data_ov090_02185088 = {{func_ov090_02181ee0, 0xbf, 0xed}, func_ov090_02181ec8};
 
 Process *func_ov090_02181ee0(void) {
     return new UnkStruct_0218509c;

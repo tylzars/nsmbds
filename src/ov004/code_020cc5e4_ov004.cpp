@@ -25,7 +25,7 @@ Process *func_ov004_020ccbf0(void) {
     return new UnkStruct_020ccb0c();
 }
 
-Unk0204c9a4W data_ov004_020ccd30 = {{func_ov004_020ccbf0, 0x13b, 0x132}, NULL};
+ProcessKindRecord data_ov004_020ccd30 = {{func_ov004_020ccbf0, 0x13b, 0x132}, NULL};
 
 OamSourceEntry *data_ov004_020ccd3c[8] = {
     &data_ov054_0216f614, &data_ov054_0216f654, &data_ov054_0216f64c, &data_ov054_0216f644,

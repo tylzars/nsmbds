@@ -453,13 +453,13 @@ BOOL UnkStruct_0217babc::func_ov082_0217a6ac() {
     return TRUE;
 }
 
-Unk0204c9a4W data_ov082_0217baa8 = {{func_ov082_0217b7ec, 0x9b, 0xb4}, LoadGabonFilesAndIYukidamaNsbmd};
+ProcessKindRecord data_ov082_0217baa8 = {{func_ov082_0217b7ec, 0x9b, 0xb4}, LoadGabonFilesAndIYukidamaNsbmd};
 const s16 data_ov082_0217b8a4[2] = {0x4000, -0x4000};
 const s32 data_ov082_0217b8b8[2] = {0x2000, -0x2000};
 const s32 data_ov082_0217b8b0[2] = {-0x480, 0x480};
 const s32 data_ov082_0217b8a8[2] = {2, 1};
 const Vec3 data_ov082_0217b8c0 = {0x10000, 0, 0};
-const Unk0216c014 data_ov082_0217b8d8 = {0, 0, 0};
-const Unk0216c014 data_ov082_0217b8e4 = {0, 0xc000, 0xc000};
-const Unk0216c014 data_ov082_0217b8cc = {0, 0, 0x18000};
+const TileBoundsRecord data_ov082_0217b8d8 = {0, 0, 0};
+const TileBoundsRecord data_ov082_0217b8e4 = {0, 0xc000, 0xc000};
+const TileBoundsRecord data_ov082_0217b8cc = {0, 0, 0x18000};
 const ColliderParams data_ov082_0217b8f0 = {0, 0xc000, 0xc000, 0xc000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};

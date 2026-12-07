@@ -45,7 +45,7 @@ public:
     virtual ~UnkStruct_0211baac();
     virtual s32 TryInitOnCreate();
     void InitDrawingBgs();
-    BOOL TryAllocRibbonForPlayer(Unk02044280 *a, Unk02044280 *b, s32 c);
+    BOOL TryAllocRibbonForPlayer(TouchPoint *a, TouchPoint *b, s32 c);
     void AdvanceSwipe();
     void NopHandler();
     void AdvanceEndTimerThenShowResult();

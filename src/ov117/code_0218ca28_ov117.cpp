@@ -560,7 +560,7 @@ BOOL UnkStruct_0218e0c4::func_ov117_0218d050(s32 a) {
     return TRUE;
 }
 
-Unk0204c9a4W data_ov117_0218e0b0 = {{func_ov117_0218de24, 0xd5, 0x103}, func_ov117_0218ddf0};
+ProcessKindRecord data_ov117_0218e0b0 = {{func_ov117_0218de24, 0xd5, 0x103}, func_ov117_0218ddf0};
 
 BOOL UnkStruct_0218e0c4::AdvanceNormalState() {
     (this->*mCurrentFunc)(0);
@@ -617,7 +617,7 @@ s32 UnkStruct_0218e0c4::TryInitOnCreate() {
             mPos.y = mPos.y + 0x1000;
             mUnk_520.InitWithBounds(this, 0, 0x8000, 0x2a000, -0x8000, func_ov117_0218dd4c,
                                     (Unk020abcfcFn) func_ov117_0218dd34, (Unk020abcfcFn) func_ov117_0218dccc, 0, 0, 0);
-            mUnk_520.mUnk_6b = 8;
+            mUnk_520.mOptionFlags = 8;
             mRotation.mAngleZ = -0x4000;
             mUnk_59c = (mFacing & 1) ^ 1;
             break;
@@ -632,7 +632,7 @@ s32 UnkStruct_0218e0c4::TryInitOnCreate() {
             mPos.y = mPos.y + 0x2000;
             mUnk_520.InitWithBounds(this, -0x2a000, 0x8000, 0, -0x8000, func_ov117_0218dd4c,
                                     (Unk020abcfcFn) func_ov117_0218dd34, (Unk020abcfcFn) func_ov117_0218dccc, 0, 0, 0);
-            mUnk_520.mUnk_6b = 8;
+            mUnk_520.mOptionFlags = 8;
             mRotation.mAngleZ = 0x4000;
             mUnk_59c = mFacing & 1;
             break;

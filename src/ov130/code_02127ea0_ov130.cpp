@@ -49,7 +49,7 @@ void UnkStruct_021389d0::RequestEntryScene(s32 entryIndex) {
     mUnk_64 = 0;
 }
 
-Unk0204c9a4V data_ov130_02138954 = {func_ov130_0212804c, 0x149, 0x149};
+ProcessKind data_ov130_02138954 = {func_ov130_0212804c, 0x149, 0x149};
 
 char *gMenuEntryLabels[5] = {"1P MODE", "MULTIBOOT VS MENU MODE", "ROM VS MENU MODE - PARENT", "ROM VS CHILD",
                              "ROM VS FAKE CHILD"};

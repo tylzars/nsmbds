@@ -68,8 +68,8 @@ const u16 data_ov028_02140e2c[4] = {1, 1, 2, 0};
 const u16 data_ov028_02140e24[4] = {2, 2, 3, 0};
 const s32 data_ov028_02140ed8[3] = {0x40, 0x60, 0x80};
 const s32 data_ov028_02140ee4[3] = {0x800, 0x800, 0x1000};
-const Unk0216c014 data_ov028_02140ef0 = {0, 0, 0};
-const Unk0216c014 data_ov028_02140efc = {0, 0x4000, 0x6000};
+const TileBoundsRecord data_ov028_02140ef0 = {0, 0, 0};
+const TileBoundsRecord data_ov028_02140efc = {0, 0x4000, 0x6000};
 const s32 data_ov028_02140f08[3] = {0x60, 0x60, 0xc0};
 const s32 data_ov028_02140f14[3] = {4, 5, 6};
 const s32 data_ov028_02140f20[3] = {0x1000, 0x1000, 0x2000};
@@ -82,7 +82,7 @@ const s32 data_ov028_02140f48[4] = {0x5000, 0x5800, 0x5800, 0x5000};
 const s32 data_ov028_02140f58[4] = {-0x800, -0x1000, -0x1000, -0x800};
 const ColliderParams data_ov028_02140f68 = {0, 0x10000, 0x10000, 0xe000, 4, 0xa, 0x93, -2, 0, func_ov000_02098c78};
 
-Unk0204c9a4W data_ov028_021413d0 = {{CreateKoopaJr, 0x71, 0x83}, LoadKoopaJrFilesAndObjVramFiles};
+ProcessKindRecord data_ov028_021413d0 = {{CreateKoopaJr, 0x71, 0x83}, LoadKoopaJrFilesAndObjVramFiles};
 
 Process *CreateKoopaJr(void) {
     return new KoopaJr;
@@ -556,12 +556,12 @@ BOOL KoopaJr::LowerAnimationSpeed(s32 a) {
     return TRUE;
 }
 
-BOOL KoopaJr::func_ov028_0213fc3c(const Unk0216c014 *a) {
-    s32 v1 = mPos.x + a->mUnk_04 + data_ov028_02140ea4[mFacing];
-    if (GetTileValueAtFixedPos(v1, mPos.y + a->mUnk_08 - 0x4000) == 0) {
+BOOL KoopaJr::func_ov028_0213fc3c(const TileBoundsRecord *a) {
+    s32 v1 = mPos.x + a->mFirst + data_ov028_02140ea4[mFacing];
+    if (GetTileValueAtFixedPos(v1, mPos.y + a->mSecond - 0x4000) == 0) {
         return TRUE;
     }
-    return GetTileValueAtFixedPos(v1, mPos.y + a->mUnk_08 + 0x8000) != 0;
+    return GetTileValueAtFixedPos(v1, mPos.y + a->mSecond + 0x8000) != 0;
 }
 
 void KoopaJr::StartRunSoundAtFrame() {

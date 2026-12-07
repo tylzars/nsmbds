@@ -173,7 +173,7 @@ BOOL UnkStruct_02177634::func_ov070_02176904(s32 a) {
     return TRUE;
 }
 
-Unk0204c9a4W data_ov070_02177620 = {{func_ov070_02176ed4, 0x6c, 0x7c}, LoadKeronpaAndKeronpaBodyFiles};
+ProcessKindRecord data_ov070_02177620 = {{func_ov070_02176ed4, 0x6c, 0x7c}, LoadKeronpaAndKeronpaBodyFiles};
 
 BOOL UnkStruct_02177634::func_ov070_02176808(s32 a) {
     s8 v1 = mCurrentFuncStep;

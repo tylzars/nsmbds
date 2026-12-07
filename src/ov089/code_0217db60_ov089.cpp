@@ -117,4 +117,4 @@ s32 UnkStruct_0217fa64::Release() {
     return TRUE;
 }
 
-Unk0204c9a4W data_ov089_0217fa50 = {{func_ov089_0217e07c, 0xad, 0xd4}, LoadFileAndResetNextZIndex};
+ProcessKindRecord data_ov089_0217fa50 = {{func_ov089_0217e07c, 0xad, 0xd4}, LoadFileAndResetNextZIndex};

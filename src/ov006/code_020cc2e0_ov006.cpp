@@ -17,7 +17,7 @@ Process *func_ov006_020cc59c(void) {
     return new UnkStruct_020cc300();
 }
 
-Unk0204c9a4V data_ov006_020cc5e0 = {func_ov006_020cc59c, 0x10, 0x17};
+ProcessKind data_ov006_020cc5e0 = {func_ov006_020cc59c, 0x10, 0x17};
 
 s32 UnkStruct_020cc300::TryInitOnCreate() {
     GX_ResetBankForBG();

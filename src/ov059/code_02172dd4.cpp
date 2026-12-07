@@ -25,7 +25,7 @@ static inline BOOL func_ov059_02173568_inline(ReactiveObject *a) {
     return a->mGroup == 1;
 }
 
-Unk0204c9a4W data_ov059_02174718 = {{func_ov059_021737a0, 0xcc, 0xfb}, func_ov059_02173780};
+ProcessKindRecord data_ov059_02174718 = {{func_ov059_021737a0, 0xcc, 0xfb}, func_ov059_02173780};
 
 Process *func_ov059_021737a0(void) {
     return new UnkStruct_0217472c;
@@ -60,7 +60,7 @@ void UnkStruct_0217472c::AdvanceCurrentFunc(s32 a) {
 }
 
 BOOL UnkStruct_0217472c::func_ov059_02173568() {
-    TileContact *v1 = mUnk_42c.mUnk_0c[0];
+    TileContact *v1 = mUnk_42c.mAttachedContacts[0];
     while (v1 != 0) {
         s32 v5;
         ReactiveObject *v3 = v1->mOwner;
@@ -134,7 +134,7 @@ BOOL UnkStruct_0217472c::func_ov059_021732fc(s32 a) {
         mUnk_4a4 = 0;
         func_ov059_021732fc_inline(mUnk_4a0);
         mUnk_4a0 = 0;
-        Vector v2(mPos.x, mPos.y + mUnk_42c.mUnk_3c.mY, mPos.z + 0x1000);
+        Vector v2(mPos.x, mPos.y + mUnk_42c.mLocalTopLeft.mY, mPos.z + 0x1000);
         s16 v3[3];
         v3[0] = data_02080304[0x801];
         v3[1] = data_02080304[0x800];
@@ -221,9 +221,9 @@ BOOL UnkStruct_0217472c::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     s32 v1 = mUnk_3f4.func_ov059_0217277c(mUnk_4b0);
     {
-        PlaneVector *v6 = &mUnk_42c.mUnk_3c;
+        PlaneVector *v6 = &mUnk_42c.mLocalTopLeft;
         PlaneVector v2 = *v6;
-        PlaneVector *v7 = &mUnk_42c.mUnk_48;
+        PlaneVector *v7 = &mUnk_42c.mLocalBottomRight;
         PlaneVector v3 = *v7;
         v2.mY = v1 + 0x10000;
         PlaneVector v4 = v2;

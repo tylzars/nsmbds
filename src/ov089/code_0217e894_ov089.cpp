@@ -111,7 +111,7 @@ BOOL WCannon::func_ov089_0217f5a4() {
     return TRUE;
 }
 
-Unk0204c9a4W data_ov089_0217fcf0 = {{func_ov089_0217f8a4, 0x10d, 0x67}, LoadWCannonFiles};
+ProcessKindRecord data_ov089_0217fcf0 = {{func_ov089_0217f8a4, 0x10d, 0x67}, LoadWCannonFiles};
 BOOL WCannon::func_ov089_0217f4f8() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -196,7 +196,7 @@ BOOL WCannon::func_ov089_0217f304() {
 
 inline Vector::Vector() {}
 
-Unk020ab18cA data_ov089_0217fcfc = {-0xc000, 0x18000, 0xc000, -0x10000, func_ov089_0217f738, 0, 0};
+BoundsRecord data_ov089_0217fcfc = {-0xc000, 0x18000, 0xc000, -0x10000, func_ov089_0217f738, 0, 0};
 BOOL WCannon::func_ov089_0217f14c() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;

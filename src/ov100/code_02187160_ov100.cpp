@@ -56,4 +56,4 @@ const Unk02188e4cB data_ov100_02188ef0[4] = {{0x18000, 0x18000, -0x18000, 0},
                                              {0x18000, 0x18000, -0x18000, 0x4000},
                                              {0x18000, 0x18000, -0x18000, 0x8000},
                                              {0x18000, 0x18000, -0x18000, 0xc000}};
-Unk0204c9a4W data_ov100_02189518 = {{func_ov100_021873a0, 0xb5, 0xdc}, LoadSquareLiftNsbmd};
+ProcessKindRecord data_ov100_02189518 = {{func_ov100_021873a0, 0xb5, 0xdc}, LoadSquareLiftNsbmd};

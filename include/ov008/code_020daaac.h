@@ -4,7 +4,7 @@
 
 class Process;
 
-struct Unk0204c9a4W;
+struct ProcessKindRecord;
 class UnkStruct_020d2264;
 class UnkStruct_020db204;
 
@@ -23,7 +23,7 @@ typedef struct Unk020e98d8 {
 } Unk020e98d8;
 
 extern const u16 data_ov008_020e2e54[2];
-extern Unk0204c9a4W data_ov008_020e98cc;
+extern ProcessKindRecord data_ov008_020e98cc;
 extern Unk020e98d8 gCursorFilePairs[2];
 extern s32 data_ov008_020ee7e0[2];
 extern s32 data_ov008_020ee7e8[2][2];

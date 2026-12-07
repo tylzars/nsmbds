@@ -135,7 +135,7 @@ BOOL UnkStruct_021270c8::AdvanceMoveAndShorten(s32 handlerArg) {
                 break;
         }
         if (distance >= (mOffsetTileCount << 15)) {
-            if ((u8) (mBounds.mUnk_6a & 1) == 0) {
+            if ((u8) (mBounds.mScanFlags & 1) == 0) {
                 u8 remainingLength = mLengthInTiles - mOffsetTileCount;
                 switch (mDirection) {
                     case 0:
@@ -165,7 +165,7 @@ BOOL UnkStruct_021270c8::AdvanceMoveAndShorten(s32 handlerArg) {
                 }
             }
         } else {
-            if ((u8) (mBounds.mUnk_6a & 1) == 0) {
+            if ((u8) (mBounds.mScanFlags & 1) == 0) {
                 switch (mDirection) {
                     case 0:
                         mPos.x += 0x1000;

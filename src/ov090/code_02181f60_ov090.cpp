@@ -34,7 +34,7 @@ inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
 const s32 data_ov090_02184bf8[] = {0x40000, 0x18000};
 
-Unk0204c9a4W data_ov090_02185230 = {{func_ov090_021832bc, 0xc1, 0xef}, func_ov090_021832a4};
+ProcessKindRecord data_ov090_02185230 = {{func_ov090_021832bc, 0xc1, 0xef}, func_ov090_021832a4};
 
 static inline Unk02185244Fn func_ov090_02185220_inline() {
     return &UnkStruct_02185244::func_ov090_02182b60;

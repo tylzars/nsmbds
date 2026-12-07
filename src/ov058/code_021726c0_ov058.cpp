@@ -161,7 +161,7 @@ BOOL Togepuku::func_ov058_02172b4c() {
     return TRUE;
 }
 
-Unk0204c9a4W data_ov058_02173680 = {{func_ov058_02173184, 0x96, 0xae}, LoadTogepukuFiles};
+ProcessKindRecord data_ov058_02173680 = {{func_ov058_02173184, 0x96, 0xae}, LoadTogepukuFiles};
 BOOL LoadTogepukuFiles(void) {
     func_02009c64(0x5e9, 0);
     func_02009c64(0x5e8, 0);

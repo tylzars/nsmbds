@@ -170,13 +170,13 @@ const s32 gKuriboMoveVelocityFast[2] = {0x1400, -0x1400};
 const s32 gKuriboMoveVelocitySlow[2] = {0xc00, -0xc00};
 const s32 gKuriboKnockBackSpeed[2] = {0x2000, -0x2000};
 const s32 gKuriboScoreKindByDamageLevel[3] = {4, 5, 6};
-const Unk0216c014 data_ov014_02132f74 = {1, 0x7f000, 0x10000, {0x30000}};
-const Unk0216c014 data_ov014_02132f84 = {1, -0x2c000, 0x2c000, {0x4000, 0, 0}};
+const TileBoundsRecord data_ov014_02132f74 = {1, 0x7f000, 0x10000, {0x30000}};
+const TileBoundsRecord data_ov014_02132f84 = {1, -0x2c000, 0x2c000, {0x4000, 0, 0}};
 const ColliderParams gKuriboSecondColliderParams = {0, 0x18000, 0x20000, 0x16000, 4,
                                                     0, 0xd3,    0xfbfe,  0,       func_ov000_02098c78};
 const ColliderParams gKuriboColliderParams = {0, 0x50000, 0x30000, 0x24000, 4, 0, 0xd3, 0xfbfe, 0, func_ov000_02098c78};
 
-Unk0204c9a4W data_ov014_021330e8 = {{CreateKuribo, 0xef, 0x1e}, Kuribo::LoadKuriboFiles};
+ProcessKindRecord data_ov014_021330e8 = {{CreateKuribo, 0xef, 0x1e}, Kuribo::LoadKuriboFiles};
 
 inline UnkStruct_020030a4::~UnkStruct_020030a4() {}
 

@@ -18,10 +18,10 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-Unk0204c9a4W data_ov054_021702b4 = {{func_ov054_02165f14, 0x117, 0x136}, func_ov054_02165b88};
-Unk0204c9a4W data_ov054_0217029c = {{func_ov054_02165ebc, 0x119, 0x137}, func_ov054_02165b20};
-Unk0204c9a4W data_ov054_02170290 = {{func_ov054_02165ee8, 0x118, 0x134}, func_ov054_02165b54};
-Unk0204c9a4W data_ov054_021702a8 = {{func_ov054_02165f40, 0x116, 0x135}, func_ov054_02165bbc};
+ProcessKindRecord data_ov054_021702b4 = {{func_ov054_02165f14, 0x117, 0x136}, func_ov054_02165b88};
+ProcessKindRecord data_ov054_0217029c = {{func_ov054_02165ebc, 0x119, 0x137}, func_ov054_02165b20};
+ProcessKindRecord data_ov054_02170290 = {{func_ov054_02165ee8, 0x118, 0x134}, func_ov054_02165b54};
+ProcessKindRecord data_ov054_021702a8 = {{func_ov054_02165f40, 0x116, 0x135}, func_ov054_02165bbc};
 
 extern "C" const Unk0216c390 data_ov054_0216c390[6] = {{1, 1}, {-1, -1}, {1, -1}, {-1, 1}, {1, 1}, {-1, -1}};
 

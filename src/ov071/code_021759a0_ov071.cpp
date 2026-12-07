@@ -45,8 +45,8 @@ const s32 gMaxSpeedHorizontal[] = {0xa00, -0xa00, 0x1400, -0x1400, 0x1000, -0x10
 const s32 gMaxSpeedHorizontalDiagonal[] = {0xa00, -0xa00, 0x1400, -0x1400, 0xc00, -0xc00, 0xc00, -0xc00, 0x600, -0x600};
 const s32 gAccelPerCallVertical[] = {0x20, -0x20, 0x80, -0x80, 0x40, -0x40, 0x100, -0x100, 0x20, -0x20};
 
-Unk0204c9a4W data_ov071_02179378 = {{func_ov071_0217752c, 0x29, 0x37}, func_ov071_02177468};
-Unk0204c9a4W data_ov071_02179384 = {{func_ov071_021774c8, 0x2a, 0x38}, LoadBalloonTeresaFiles};
+ProcessKindRecord data_ov071_02179378 = {{func_ov071_0217752c, 0x29, 0x37}, func_ov071_02177468};
+ProcessKindRecord data_ov071_02179384 = {{func_ov071_021774c8, 0x2a, 0x38}, LoadBalloonTeresaFiles};
 
 Process *func_ov071_0217752c(void) {
     return new BalloonTeresa;

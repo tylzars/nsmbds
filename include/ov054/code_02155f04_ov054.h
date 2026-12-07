@@ -1,8 +1,8 @@
 #pragma once
 
-struct Unk0204c9a4W;
+struct ProcessKindRecord;
 struct ColliderParams;
 
 extern const ColliderParams data_ov054_0216c088;
 
-extern Unk0204c9a4W data_ov054_0216d284;
+extern ProcessKindRecord data_ov054_0216d284;

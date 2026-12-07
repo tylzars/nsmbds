@@ -222,7 +222,7 @@ s32 UnkStruct_02151c4c::AdvanceOnExecute() {
     return 1;
 }
 
-Unk0204c9a4W data_ov042_02151c38 = {{func_ov042_021474e8, 0x3a, 0x48}, func_ov042_021474d0};
+ProcessKindRecord data_ov042_02151c38 = {{func_ov042_021474e8, 0x3a, 0x48}, func_ov042_021474d0};
 static inline Unk02151c4cFn data_ov042_02151c28_inline() {
     return &UnkStruct_02151c4c::AdvanceCreateWhilePlayerInRect;
 }

@@ -108,7 +108,7 @@ void UnkStruct_02175574::func_ov057_02172e18() {
 }
 
 s32 UnkStruct_02175574::func_ov057_02172d9c() {
-    TileContact *v1 = mUnk_3f4.mUnk_0c[0];
+    TileContact *v1 = mUnk_3f4.mAttachedContacts[0];
     while (v1 != 0) {
         SlotPlayerState *v2 = (SlotPlayerState *) v1->mOwner;
         if (v2 != 0) {
@@ -127,9 +127,9 @@ s32 UnkStruct_02175574::func_ov057_02172d9c() {
 
 void UnkStruct_02175574::func_ov057_02172d04() {
     s32 v1 = mUnk_480;
-    PlaneVector *v2 = &mUnk_3f4.mUnk_3c;
+    PlaneVector *v2 = &mUnk_3f4.mLocalTopLeft;
     PlaneVector v4 = *v2;
-    PlaneVector *v3 = &mUnk_3f4.mUnk_48;
+    PlaneVector *v3 = &mUnk_3f4.mLocalBottomRight;
     PlaneVector v5 = *v3;
     v4.mY = v1;
     PlaneVector v6 = v4;
@@ -267,6 +267,6 @@ s32 UnkStruct_02175574::Release() {
     return TRUE;
 }
 
-Unk0204c9a4W data_ov057_02175560 = {{func_ov057_02173098, 0x2c, 0x3a}, LoadWPileNsbtxAndWanwanFiles};
+ProcessKindRecord data_ov057_02175560 = {{func_ov057_02173098, 0x2c, 0x3a}, LoadWPileNsbtxAndWanwanFiles};
 const s32 data_ov057_021754cc = 0x1000;
 const s32 data_ov057_021754d0 = 0;

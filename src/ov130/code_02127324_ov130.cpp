@@ -259,7 +259,7 @@ void UnkStruct_02127570::DrawItem() {
     AddOamEntriesWithScaleAndAngle(0, data_02042590[0xe5], 0xf4, mUnk_4c + 0xb0, -1, -1, 0x1000, 0x1000, 0, -1);
 }
 
-Unk0204c9a4V data_ov130_021388c4 = {func_ov130_02127e54, 0x148, 0x148};
+ProcessKind data_ov130_021388c4 = {func_ov130_02127e54, 0x148, 0x148};
 
 const u8 data_ov130_02137c18[2][2] = {{0x60, 0x28}, {0x50, 0x28}};
 

@@ -30,8 +30,8 @@ const s32 gVelocityYByFixedHeading[8] = {0, 0, -0x1000, 0x1000, -0xaaa, -0xaaa, 
 const s32 gSlopeLineByFacing[8] = {0x20000, 0xc000, 0xc000, 0x1c000, -0xc000, 0x1c000, -0x20000, 0xc000};
 const s32 gVelocityXByFixedHeading[8] = {0x1000, -0x1000, 0, 0, -0xaaa, 0xaaa, 0xaaa, -0xaaa};
 
-Unk0204c9a4W data_ov042_02151fb0 = {{func_ov042_0214a95c, 0x1b, 0x26}, LoadKillerNsbmd};
-Unk0204c9a4W data_ov042_02151fbc = {{func_ov042_0214a8f8, 0xee, 0x27}, LoadMagKillerNsbmd};
+ProcessKindRecord data_ov042_02151fb0 = {{func_ov042_0214a95c, 0x1b, 0x26}, LoadKillerNsbmd};
+ProcessKindRecord data_ov042_02151fbc = {{func_ov042_0214a8f8, 0xee, 0x27}, LoadMagKillerNsbmd};
 
 inline Vector::Vector() {}
 inline UnkStruct_020030a4::~UnkStruct_020030a4() {}

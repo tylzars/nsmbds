@@ -113,7 +113,7 @@ BOOL UnkStruct_02186384::AdvanceNormalState() {
 void UnkStruct_02186384::func_ov099_021858d8() {
     s32 a;
     s32 b;
-    if (mUnk_3f4.mUnk_0c[0] != 0) {
+    if (mUnk_3f4.mAttachedContacts[0] != 0) {
         a = 0x800;
         b = 0x100;
     } else {
@@ -136,7 +136,7 @@ void UnkStruct_02186384::func_ov099_021857c0() {
         a = 0x1400;
         b = 0x400;
         if (mScale.y >= 0x1000) {
-            TileContact *n = mUnk_3f4.mUnk_0c[0];
+            TileContact *n = mUnk_3f4.mAttachedContacts[0];
             while (n != 0) {
                 ReactiveObject *o = n->mOwner;
                 u8 t = o->mGroup;
@@ -186,4 +186,4 @@ BOOL func_ov099_021856e8() {
     return TRUE;
 }
 
-Unk0204c9a4W data_ov099_02186370 = {{func_ov099_02185db4, 0xe9, 0xc4}, func_ov099_021856e8};
+ProcessKindRecord data_ov099_02186370 = {{func_ov099_02185db4, 0xe9, 0xc4}, func_ov099_021856e8};

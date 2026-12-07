@@ -11,7 +11,7 @@
 
 inline Vector::Vector() {}
 
-Unk0204c9a4W data_ov059_02174868 = {{func_ov059_02174118, 0xcb, 0xfa}, LoadObjBellowsNsbmd};
+ProcessKindRecord data_ov059_02174868 = {{func_ov059_02174118, 0xcb, 0xfa}, LoadObjBellowsNsbmd};
 
 Process *func_ov059_02174118(void) {
     return new ObjBellows;
@@ -45,7 +45,7 @@ void ObjBellows::AdvanceCurrentFunc(s32 a) {
 
 s32 ObjBellows::func_ov059_02173f28() {
     s32 v1 = 0;
-    TileContact *v2 = mUnk_484.mUnk_0c[0];
+    TileContact *v2 = mUnk_484.mAttachedContacts[0];
     while (v2 != 0) {
         Unk020abcfcC *v3 = (Unk020abcfcC *) v2->mOwner;
         if (v3 != 0 && v3->mUnk_11c == 1) {
@@ -77,9 +77,9 @@ void ObjBellows::func_ov059_02173ed8(s32 a) {
 
 void ObjBellows::func_ov059_02173e28(s32 a) {
     {
-        PlaneVector *v1 = &mUnk_484.mUnk_3c;
+        PlaneVector *v1 = &mUnk_484.mLocalTopLeft;
         PlaneVector v2 = *v1;
-        PlaneVector *v3 = &mUnk_484.mUnk_48;
+        PlaneVector *v3 = &mUnk_484.mLocalBottomRight;
         PlaneVector v4 = *v3;
         v2.mY = a;
         PlaneVector v5 = v2;
@@ -127,7 +127,7 @@ BOOL ObjBellows::func_ov059_02173c74(s32 a) {
         mCurrentFuncStep = v1 + 1;
         StartSoundId(0x1bf, &mPos);
     } else if (v1 != -1) {
-        s32 v2 = mUnk_484.mUnk_3c.mY;
+        s32 v2 = mUnk_484.mLocalTopLeft.mY;
         s32 v3 = 0x10000;
         v3 -= v2;
         v3 = (v3 >> mUnk_506) - 0x200;
@@ -152,7 +152,7 @@ BOOL ObjBellows::func_ov059_02173bd4(s32 a) {
         mCurrentFuncStep = v1 + 1;
         StartSoundId(0x1c0, &mPos);
     } else if (v1 != -1) {
-        s32 v2 = mUnk_484.mUnk_3c.mY;
+        s32 v2 = mUnk_484.mLocalTopLeft.mY;
         s32 v3 = 0x20000;
         v3 -= v2;
         v3 = (v3 >> 2) + 0x200;

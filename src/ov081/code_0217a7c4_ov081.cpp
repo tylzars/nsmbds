@@ -386,12 +386,12 @@ BOOL Pakkun::IsOutsideView() {
 
 s32 Pakkun::ReactToHazard() {}
 
-Unk0204c9a4W data_ov081_0217b884 = {{func_ov081_0217b5e0, 0x65, 0xe5}, LoadPakkunFiles};
+ProcessKindRecord data_ov081_0217b884 = {{func_ov081_0217b5e0, 0x65, 0xe5}, LoadPakkunFiles};
 
-Unk0204c9a4W data_ov081_0217b890 = {{func_ov081_0217b588, 0x66, 0xe6}, LoadPakkunFiles};
+ProcessKindRecord data_ov081_0217b890 = {{func_ov081_0217b588, 0x66, 0xe6}, LoadPakkunFiles};
 const s16 data_ov081_0217b66c[2] = {0x200, -0x200};
 const s16 data_ov081_0217b670[2] = {0x2000, -0x2000};
 const Vec3 data_ov081_0217b680 = {0, 0x7000, 0};
-const Unk0216c014 data_ov081_0217b68c = {0, 0, 0};
+const TileBoundsRecord data_ov081_0217b68c = {0, 0, 0};
 const Vec3 data_ov081_0217b674 = {0, 0xc000, -0x4000};
 const ColliderParams data_ov081_0217b698 = {0, 0x8000, 0x4000, 0x8000, 5, 0, 0x83, 0xfffe, 0, func_ov000_02098c78};

@@ -967,10 +967,10 @@
   func_ov010_020fcacc, func_ov010_020fe118, Sanbo::func_v23).
 - Two members whose values are both made first, the second stored before the first -> an inline setter (a, b)
   (Collider::ResolveSlotObjectContact).
-- Four bytes of frame below the first vector that nothing writes, two halfwords swapped -> a halfword pair (Unk02044280)
+- Four bytes of frame below the first vector that nothing writes, two halfwords swapped -> a halfword pair (TouchPoint)
   in the swap, its members set one by one (UnkStruct_020c2740::SetupFromPoints,
   UnkStruct_020c3ab0::func_ov129_020c4ea8).
-- An 8-byte frame that nothing writes -> a halfword pair with a constructor and a destructor (Unk02044280;
+- An 8-byte frame that nothing writes -> a halfword pair with a constructor and a destructor (TouchPoint;
   ConvertToWorldPos).
 - A three-halfword rotation copied with ldrh, its vtable stored last -> copy construction `T b(other)`, not a
   declaration and an assignment, which loads with ldrsh (func_ov010_020fcacc).

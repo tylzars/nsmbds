@@ -666,7 +666,7 @@ s32 Karon::TryPassExecuteGate() {
     return TRUE;
 }
 
-Unk0204c9a4W data_ov024_0213f450 = {{func_ov024_0213d84c, 0x37, 0x45}, LoadKaronFiles};
+ProcessKindRecord data_ov024_0213f450 = {{func_ov024_0213d84c, 0x37, 0x45}, LoadKaronFiles};
 
 const s32 data_ov024_0213f0e4[2] = {0x4000, -0x4000};
 
@@ -687,28 +687,28 @@ Unk0213f470Fn data_ov024_0213fa80 = &Karon::func_ov024_0213cfbc;
 
 const ColliderParams data_ov024_0213f178 = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0xd3, 0xfffc, 0, func_ov000_02098c78};
 
-const Unk0216c014 data_ov024_0213f120 = {0, 0, 0};
+const TileBoundsRecord data_ov024_0213f120 = {0, 0, 0};
 
-const Unk0216c014 data_ov024_0213f12c = {-0x40000000, 0, 0x8000};
+const TileBoundsRecord data_ov024_0213f12c = {-0x40000000, 0, 0x8000};
 
-const Unk0216c014 data_ov024_0213f138 = {0, 0x2000, 0x3000};
+const TileBoundsRecord data_ov024_0213f138 = {0, 0x2000, 0x3000};
 
 Unk0213f470Fn data_ov024_0213fa70 = &Karon::func_ov024_0213cea4;
 
-Unk0204c9a4W data_ov024_0213f45c = {{func_ov024_0213d7bc, 0x38, 0x46}, LoadKaronFiles};
+ProcessKindRecord data_ov024_0213f45c = {{func_ov024_0213d7bc, 0x38, 0x46}, LoadKaronFiles};
 
 Unk0213f470Fn data_ov024_0213fa78 = &Karon::func_ov024_0213cb80;
 
-const Unk0216c014 data_ov024_0213f108 = {0, 0x4000, 0x6000};
+const TileBoundsRecord data_ov024_0213f108 = {0, 0x4000, 0x6000};
 
-const Unk0216c014 data_ov024_0213f114 = {0, 0x6000, 0x6000};
+const TileBoundsRecord data_ov024_0213f114 = {0, 0x6000, 0x6000};
 
 const s16 data_ov024_0213f144[12] = {-0x1000, 0x1000, -0xc00, 0xc00, -0x800, 0x800,
                                      -0x400,  0x400,  -0x200, 0x200, -0x100, 0x100};
 
 Unk0213f470Fn data_ov024_0213fa60 = &Karon::func_ov024_0213cadc;
 
-const Unk0216c014 data_ov024_0213f0fc = {0, 0, 0};
+const TileBoundsRecord data_ov024_0213f0fc = {0, 0, 0};
 
 const s16 data_ov024_0213f0e0[2] = {0x400, -0x400};
 

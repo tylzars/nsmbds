@@ -60,7 +60,7 @@ public:
     BOOL SetCurrentFunc(Unk021270c8Fn a, s32 b);
 
     /* 3f4 */ PartQuadBar mPartQuadBar;
-    /* 5e0 */ Unk020abcfc mBounds;
+    /* 5e0 */ Bounds mBounds;
     /* 64c */ Vector mInitialPos;
     /* 65c */ Vector mHomePos;
     /* 66c */ s32 mDrawOffsetX;

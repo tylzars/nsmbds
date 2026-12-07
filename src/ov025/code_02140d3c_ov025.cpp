@@ -20,7 +20,7 @@ const s32 data_ov025_02141538[] = {0x1000, -0x1000};
 const u8 data_ov025_02141540[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 7, 6, 5, 4, 3, 2, 1};
 const ColliderParams data_ov025_02141550 = {0, 0, 0x4000, 0x4000, 4, 0, 0x81, 0xfffe, 0, func_ov000_02098c78};
 
-Unk0204c9a4W data_ov025_02141ce4 = {{func_ov025_0214139c, 0x92, 0xa9}, 0};
+ProcessKindRecord data_ov025_02141ce4 = {{func_ov025_0214139c, 0x92, 0xa9}, 0};
 
 Process *func_ov025_0214139c(void) {
     return new UnkStruct_02140d3c;

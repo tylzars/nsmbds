@@ -49,8 +49,8 @@ void BigIronBall::AdvanceCurrentFunc() {
     (this->*mCurrentFunc)();
 }
 
-Unk0204c9a4W data_ov121_0218e0d0 = {{func_ov121_0218dce0, 0xb9, 0xe2}, LoadBigIronBallNsbmd};
-const Unk0216c014 data_ov121_0218df4c = {0x16002001, 0x4000, 0x2c000, {0x18000}};
+ProcessKindRecord data_ov121_0218e0d0 = {{func_ov121_0218dce0, 0xb9, 0xe2}, LoadBigIronBallNsbmd};
+const TileBoundsRecord data_ov121_0218df4c = {0x16002001, 0x4000, 0x2c000, {0x18000}};
 const s32 data_ov121_0218df6c[5] = {0x10, 0x20, 0x40, 0x60, 0x80};
 
 void BigIronBall::func_ov121_0218daf4() {
@@ -270,8 +270,8 @@ s32 BigIronBall::Release() {
 
 s32 BigIronBall::ReactToHazard() {}
 
-const Unk0216c014 data_ov121_0218df3c = {0x6002001, -0x14000, 0x13000, {0}};
+const TileBoundsRecord data_ov121_0218df3c = {0x6002001, -0x14000, 0x13000, {0}};
 const s16 data_ov121_0218df5c[4][2] = {{0, 0}, {0x1000, -0x1000}, {0x1800, -0x1800}, {0x2000, -0x2000}};
-const Unk0216c014 data_ov121_0218df2c = {0x16002001, -0x14000, 0x13000, {0x30000}};
+const TileBoundsRecord data_ov121_0218df2c = {0x16002001, -0x14000, 0x13000, {0x30000}};
 const ColliderParams data_ov121_0218df80 = {0,   0x1f000, 0x18000, 0x18000, 4,
                                             0xa, 0x93,    0,       0,       (Unk020a4820Fn) func_ov121_0218d700};

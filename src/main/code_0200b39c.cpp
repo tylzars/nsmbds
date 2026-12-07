@@ -16,44 +16,44 @@ void ClearFileTableLoadedFlags(void) {
     s32 i;
 
     for (i = 0; i < 28; i++) {
-        data_ov011_0212f62c[i].mUnk_04 = 0;
+        data_ov011_0212f62c[i].mLoaded = 0;
     }
 }
 
 void LoadFileTableToObjVramOnce(s32 index) {
-    if (data_ov011_0212f62c[index].mUnk_04 == 0) {
-        LoadFileTableToObjVram(data_ov011_0212f62c[index].mUnk_00);
-        data_ov011_0212f62c[index].mUnk_04 = 1;
+    if (data_ov011_0212f62c[index].mLoaded == 0) {
+        LoadFileTableToObjVram(data_ov011_0212f62c[index].mTable);
+        data_ov011_0212f62c[index].mLoaded = 1;
     }
 }
 
-void LoadFileTableToObjVram(Unk0200b758 *table) {
+void LoadFileTableToObjVram(FileTableEntry *table) {
     u32 offset;
     u32 loadedSize;
 
     offset = data_02087700;
-    if (table->mUnk_00 != 0x7a5) {
+    if (table->mFileId != 0x7a5) {
         do {
             if (offset < 0x20000) {
-                loadedSize = LoadCompressedFileInto(table->mUnk_00, (void *) (offset + 0x6400000));
+                loadedSize = LoadCompressedFileInto(table->mFileId, (void *) (offset + 0x6400000));
                 RefreshTileIndicesForOffset(table, offset >> 7);
             }
             table++;
             offset += loadedSize;
-        } while (table->mUnk_00 != 0x7a5);
+        } while (table->mFileId != 0x7a5);
     }
     data_02087700 = offset;
 }
 
-void RefreshTileIndicesForOffset(Unk0200b758 *record, s32 newOffset) {
+void RefreshTileIndicesForOffset(FileTableEntry *record, s32 newOffset) {
     OamSourceEntry **tables;
     u32 tableCount;
     OamSourceEntry *entry;
     u32 i;
     s32 oldOffset;
-    tableCount = record->mUnk_08;
-    tables = record->mUnk_04;
-    oldOffset = record->mUnk_0c;
+    tableCount = record->mTableCount;
+    tables = record->mTables;
+    oldOffset = record->mTileOffset;
     for (i = 0; i < tableCount; i++, tables++) {
         entry = *tables;
         while (1) {
@@ -65,19 +65,19 @@ void RefreshTileIndicesForOffset(Unk0200b758 *record, s32 newOffset) {
         }
     }
 
-    record->mUnk_0c = newOffset;
+    record->mTileOffset = newOffset;
 }
 
 void LoadFileTableByIndex(s32 index) {
-    LoadFileTableEntries(data_ov011_0212f62c[index].mUnk_00);
+    LoadFileTableEntries(data_ov011_0212f62c[index].mTable);
 }
 
-void LoadFileTableEntries(Unk0200b758 *table) {
-    if (table->mUnk_00 != 0x7a5) {
+void LoadFileTableEntries(FileTableEntry *table) {
+    if (table->mFileId != 0x7a5) {
         do {
-            func_02009c64(table->mUnk_00, 1);
+            func_02009c64(table->mFileId, 1);
             table++;
-        } while (table->mUnk_00 != 0x7a5);
+        } while (table->mFileId != 0x7a5);
     }
 }
 
@@ -138,10 +138,10 @@ void WriteDecimalDigitTiles(OamSourceEntry *entries, OamSourceEntry **digitEntri
 }
 
 void UnkStruct_0200b39c::SetupEntryTable(void *tables, s32 choice, u8 flags, s32 rate, u16 startIndex) {
-    Unk0200b510A *p;
+    EntryTable *p;
 
-    p = (Unk0200b510A *) tables + choice;
-    mTable = ((Unk0200b510A *) tables)[choice].mTable;
+    p = (EntryTable *) tables + choice;
+    mTable = ((EntryTable *) tables)[choice].mTable;
     if (rate < 0) {
         flags |= 4;
         rate = -rate;
@@ -190,9 +190,9 @@ s32 UnkStruct_0200b39c::AdvanceEntryTable() {
 }
 
 void UnkStruct_0200b39c::func_0200b3f4(s32 a, s32 b, u8 c, u8 d, u8 e, PlaneVector *f, u16 g, void *h, u8 i) {
-    AddMainOamEntriesScrolled(mTable[mTableIndex].mUnk_00, a, b, c, d, e, f, g, (RotationCenter *) h, i);
+    AddMainOamEntriesScrolled(mTable[mTableIndex].mEntries, a, b, c, d, e, f, g, (RotationCenter *) h, i);
 }
 
 void UnkStruct_0200b39c::func_0200b39c(s32 a, s32 b, s32 c, u8 d, u8 e, PlaneVector *f, u16 g, void *h, u8 i) {
-    AddSubOamEntriesWithScale(mTable[mTableIndex].mUnk_00, a, b, c, d, e, (s32 *) f, g, (RotationCenter *) h, i);
+    AddSubOamEntriesWithScale(mTable[mTableIndex].mEntries, a, b, c, d, e, (s32 *) f, g, (RotationCenter *) h, i);
 }

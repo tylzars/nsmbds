@@ -412,7 +412,7 @@ public:
     /* 7818 */ u16 mScrollZoneCount;
     /* 781a */ u8 pad_781a[2];
     /* 781c */ s32 mZoneOffset[2];
-    /* 7824 */ Unk020b063cK mRegionRecords[16];
+    /* 7824 */ RegionRecord mRegionRecords[16];
     /* a864 */ Unk020bbbdcH mUnk_a864[2];
     /* a8c4 */ s32 mUnk_a8c4[2];
     /* a8cc */ u16 *mMirrorBuffer;

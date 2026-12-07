@@ -28,9 +28,9 @@ struct Unk02185fc8A {
     u32 mUnk_02 : 4;
 };
 
-struct Unk021885b0 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+struct PointRecord {
+    /* 00 */ s32 mX;
+    /* 04 */ s32 mY;
     /* 08 */ s32 mUnk_08;
 };
 
@@ -38,7 +38,7 @@ struct Unk021872d0A {
     /* 00 */ u8 pad_00[4];
     /* 04 */ ReactiveObject *mUnk_04;
     /* 08 */ u8 pad_08[0x10];
-    /* 18 */ Unk020abcfcB *mUnk_18;
+    /* 18 */ FixedTileBoundsRecord *mUnk_18;
     /* 1c */ u8 pad_1c[0xc];
     /* 28 */ Unk021872d0A *mUnk_28;
     /* 2c */ Unk021872d0A *mUnk_2c;
@@ -126,9 +126,9 @@ public:
     void func_ov097_02186ecc();
     void func_ov097_021872d0();
 
-    /* 3f4 */ Unk0216c014 mUnk_3f4;
+    /* 3f4 */ TileBoundsRecord mUnk_3f4;
     /* 400 */ UnkStruct_021863d8 mUnk_400;
-    /* 430 */ Unk020abcfc mUnk_430;
+    /* 430 */ Bounds mUnk_430;
     /* 49c */ HeightBump mUnk_49c[1];
     /* 4b4 */ s16 mUnk_4b4[0x42];
     /* 538 */ s32 mUnk_538;
@@ -139,9 +139,9 @@ public:
 extern Unk02188844Fn gStateEnterFuncsOv097[];
 extern Unk02188844Fn gStateAdvanceFuncsOv097[];
 extern s32 data_ov097_021887f0[2];
-extern const Unk021885b0 gPointsPositiveY[12];
-extern const Unk021885b0 gPointsNegativeY[12];
-extern const Unk021885b0 *gPointTables[2];
+extern const PointRecord gPointsPositiveY[12];
+extern const PointRecord gPointsNegativeY[12];
+extern const PointRecord *gPointTables[2];
 extern const u16 gFileIdsOv097[3];
 extern const s32 data_ov097_021886d8[3];
 extern u32 data_ov097_02188c00[28];

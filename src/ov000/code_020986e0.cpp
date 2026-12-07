@@ -43,7 +43,7 @@ extern "C" const s8 data_ov000_020c1f78[12] = {3, 4, 5, 6, 7, 8, 8, 8, 8, 9, 0, 
 extern "C" const s32 data_ov000_020c1f9c[3] = {0, 0x100, 0x2000};
 extern "C" const s8 data_ov000_020c1f84[12] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 0};
 extern "C" const s8 data_ov000_020c1f90[12] = {4, 4, 5, 6, 7, 8, 8, 8, 8, 8, 0, 0};
-extern "C" const Unk0216c014 data_ov000_020c1fa8 = {0x300001, -12288, 0x2000, {0}};
+extern "C" const TileBoundsRecord data_ov000_020c1fa8 = {0x300001, -12288, 0x2000, {0}};
 extern "C" const u8 data_ov000_020c1fb8[16] = {0,    0x10, 0x20, 0x20, 0x10, 0x20, 0x30, 0x30,
                                                0x20, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30};
 extern "C" const u16 data_ov000_020c1fc8[8] = {6, 1, 2, 5, 5, 0, 0, 0};

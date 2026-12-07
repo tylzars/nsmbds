@@ -151,8 +151,8 @@ extern const s32 gKuriboKnockBackSpeed[];
 extern const s32 gKuriboScoreKindByDamageLevel[];
 extern const ColliderParams gKuriboColliderParams;
 extern const ColliderParams gKuriboSecondColliderParams;
-extern const Unk0216c014 data_ov014_02132f84;
-extern const Unk0216c014 data_ov014_02132f74;
+extern const TileBoundsRecord data_ov014_02132f84;
+extern const TileBoundsRecord data_ov014_02132f74;
 
 s32 LoadKoopaKeyNsbmd(void);
 Process *CreateKuribo(void);

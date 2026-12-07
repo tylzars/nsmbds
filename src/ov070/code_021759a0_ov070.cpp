@@ -113,4 +113,4 @@ s32 UnkStruct_0217749c::AdvanceOnExecute() {
     return TRUE;
 }
 
-Unk0204c9a4W data_ov070_02177488 = {{func_ov070_02175dc0, 0x6b, 0x7b}, func_ov070_02175db4};
+ProcessKindRecord data_ov070_02177488 = {{func_ov070_02175dc0, 0x6b, 0x7b}, func_ov070_02175db4};

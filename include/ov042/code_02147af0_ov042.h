@@ -32,8 +32,8 @@ public:
     /* 484 */ UnkStruct_02019948 mIKillerAshibaNsbmd;
     /* 514 */ UnkStruct_02019948 mUnk_514;
     /* 5a4 */ UnkStruct_020194e0 mMagnumBatteryNsbmdAndNsbca;
-    /* 64c */ Unk020ab18cA mBoundsRecord;
-    /* 668 */ Unk020abcfc mBounds;
+    /* 64c */ BoundsRecord mBoundsRecord;
+    /* 668 */ Bounds mBounds;
     /* 6d4 */ Vector mBoundsScale;
     /* 6e4 */ Vector mTopPartPos;
     /* 6f4 */ Vector mMiddlePartPos;

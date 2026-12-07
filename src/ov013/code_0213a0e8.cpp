@@ -16,7 +16,7 @@
 #include "ov013/code_02139138.h"
 #include "ov040/code_02143b94_ov040.h"
 
-Unk0204c9a4W data_ov013_0213bd2c = {{func_ov013_0213b30c, 0x109, 0x9b}, 0};
+ProcessKindRecord data_ov013_0213bd2c = {{func_ov013_0213b30c, 0x109, 0x9b}, 0};
 
 inline Vector::Vector() {}
 

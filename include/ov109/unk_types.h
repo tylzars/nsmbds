@@ -17,8 +17,8 @@ typedef BOOL (UnkStruct_0218ba40::*Unk0218ba40FnB)(s32);
 extern s8 gInstanceCount;
 extern const s32 gDirectionOffsetX[5];
 extern const s32 gDirectionOffsetY[5];
-extern Unk020ab18cA data_ov109_0218c644;
-extern Unk020ab18cA data_ov109_0218c660;
+extern BoundsRecord data_ov109_0218c644;
+extern BoundsRecord data_ov109_0218c660;
 
 class UnkStruct_0218ac40 {
 public:
@@ -39,7 +39,7 @@ public:
     /* 01c */ UnkStruct_020030d8 mVelocity;
     /* 028 */ s16 mTimer;
     /* 02a */ u8 pad_02a[2];
-    /* 02c */ Unk020abcfc mUnk_02c;
+    /* 02c */ Bounds mUnk_02c;
     /* 098 */ UnkStruct_020030e8 mUnk_098;
     /* 108 */ ReactiveObject *mOwner;
 };
@@ -63,7 +63,7 @@ public:
     /* 030 */ s32 mPathIndexReversed;
     /* 034 */ u16 mPathIndex;
     /* 036 */ u8 pad_036[2];
-    /* 038 */ Unk020abcfc mUnk_038;
+    /* 038 */ Bounds mUnk_038;
     /* 0a4 */ UnkStruct_0218ba40 *mOwner;
 };
 

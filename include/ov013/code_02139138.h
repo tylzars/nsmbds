@@ -20,7 +20,7 @@ public:
     void ClearTileRowRight();
     BOOL ClearNextTileDown(u32 a);
 
-    /* 3f4 */ Unk020abcfc mBounds;
+    /* 3f4 */ Bounds mBounds;
     /* 460 */ Vector mLeftwardClearPos;
     /* 470 */ Vector mClearPos;
     /* 480 */ u32 mFoundParam;

@@ -14,7 +14,7 @@
 Unk0216d620Fn data_ov054_02171780 = &UnkStruct_0216d620::func_ov054_02157580;
 Unk0216d620Fn data_ov054_02171778 = &UnkStruct_0216d620::func_ov054_021573f0;
 
-Unk0204c9a4W data_ov054_0216d60c = {{func_ov054_02157a10, 0x3e, 0x4c}, UnkStruct_0216d620::func_ov054_02157a08};
+ProcessKindRecord data_ov054_0216d60c = {{func_ov054_02157a10, 0x3e, 0x4c}, UnkStruct_0216d620::func_ov054_02157a08};
 
 extern "C" const u16 data_ov054_0216c0b0[2] = {0x53, 0x42};
 extern "C" const u16 data_ov054_0216c0b4[2] = {0x42, 0x53};

@@ -5,17 +5,17 @@
 class PlaneVector;
 class Vector;
 
-struct Unk02044280 {
-    Unk02044280 ComputeDifference(Unk02044280 *c);
-    Unk02044280() {}
-    Unk02044280(s16 a, s16 b) {
-        mUnk_00 = a;
-        mUnk_02 = b;
+struct TouchPoint {
+    TouchPoint ComputeDifference(TouchPoint *c);
+    TouchPoint() {}
+    TouchPoint(s16 a, s16 b) {
+        mPosX = a;
+        mPosY = b;
     }
-    ~Unk02044280() {}
+    ~TouchPoint() {}
 
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
+    /* 00 */ s16 mPosX;
+    /* 02 */ s16 mPosY;
 };
 
 u32 AdvanceRandomState(u32 *state);

@@ -41,7 +41,7 @@ public:
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02175574Fn a, s32 b);
 
-    /* 3f4 */ Unk020abcfc mUnk_3f4;
+    /* 3f4 */ Bounds mUnk_3f4;
     /* 460 */ UnkStruct_ov057_021726c0 mUnk_460;
     /* 470 */ s32 mUnk_470;
     /* 474 */ s32 mUnk_474;

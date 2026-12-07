@@ -257,7 +257,7 @@ void RotatingPlatform::AdvanceNodeOffsetAndBounds() {
     if (boundsLowered < 0) {
         boundsLowered = -boundsLowered;
     }
-    mBoundsRecord.mUnk_04 = 0x1d000 - boundsLowered;
+    mBoundsRecord.mTop = 0x1d000 - boundsLowered;
     mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mBoundsScale);
 }
 
@@ -324,13 +324,13 @@ s32 RotatingPlatform::TryInitOnCreate() {
     mBoundsScale.x = mScale.x;
     mBoundsScale.y = mScale.y;
     mBoundsScale.z = mScale.z;
-    mBoundsRecord.mUnk_00 = -0xc000;
-    mBoundsRecord.mUnk_08 = 0xc000;
-    mBoundsRecord.mUnk_04 = 0x1d000;
-    mBoundsRecord.mUnk_0c = 0xc000;
+    mBoundsRecord.mLeft = -0xc000;
+    mBoundsRecord.mRight = 0xc000;
+    mBoundsRecord.mTop = 0x1d000;
+    mBoundsRecord.mBottom = 0xc000;
     mBoundsRecord.mUnk_10 = RecordSlotAndStartTimer;
-    mBoundsRecord.mUnk_14 = NopRotatingPlatformBoundsCallback;
-    mBoundsRecord.mUnk_18 = 0;
+    mBoundsRecord.mUndersideContactFunc = NopRotatingPlatformBoundsCallback;
+    mBoundsRecord.mSideContactFunc = 0;
     mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mBoundsScale);
     mBounds.AddToList();
     u8 flagNumber = data_ov000_020ca2a4.mUnk_00b[0];

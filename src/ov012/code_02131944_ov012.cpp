@@ -129,4 +129,4 @@ BOOL SFlag::func_ov012_02131944(s32 a) {
 
 s32 data_ov012_02132548;
 
-Unk0204c9a4W data_ov012_02132494 = {{func_ov012_02131e78, 0xec, 0xc7}, LoadSFlagFiles};
+ProcessKindRecord data_ov012_02132494 = {{func_ov012_02131e78, 0xec, 0xc7}, LoadSFlagFiles};

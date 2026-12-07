@@ -29,7 +29,7 @@
 #include "main/code_02005eb0.h"
 #include "ov130/unk_types.h"
 
-Unk0204c9a4V data_ov130_02139098 = {func_ov130_021351f8, 0x152, 0x152};
+ProcessKind data_ov130_02139098 = {func_ov130_021351f8, 0x152, 0x152};
 
 u16 gMenuEntryCodes[27] = {
     0x166, 0x169, 0x180, 0x16d, 0x16e, 0x16f, 0x171, 0x172, 0x167, 0x168, 0x16a, 0x16c, 0x170, 0x175,

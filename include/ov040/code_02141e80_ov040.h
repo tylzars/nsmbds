@@ -66,7 +66,7 @@ public:
 };
 
 extern const s32 data_ov040_0214646c[2];
-extern const Unk0216c014 data_ov040_02146474;
+extern const TileBoundsRecord data_ov040_02146474;
 extern Unk02146734Fn data_ov040_02146c00;
 extern Unk02146734Fn data_ov040_02146c08;
 extern Unk02146734Fn data_ov040_02146c10;

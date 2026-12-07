@@ -56,11 +56,11 @@ static inline Unk02170144Fn func_ov054_021629d4_inline1() {
     return (Unk02170144Fn) &WYougan::func_ov054_0216400c;
 }
 
-Unk0204c9a4W data_ov054_02170130 = {{func_ov054_021644ec, 0x79, 0x8c}, LoadWYouganNsbmdAndObjVramFiles};
+ProcessKindRecord data_ov054_02170130 = {{func_ov054_021644ec, 0x79, 0x8c}, LoadWYouganNsbmdAndObjVramFiles};
 
-extern "C" const Unk0216c014 data_ov054_0216c23c = {0x86002000, 0, -32768};
+extern "C" const TileBoundsRecord data_ov054_0216c23c = {0x86002000, 0, -32768};
 extern "C" const s32 gSlotVelocityY[3] = {-3328, -4864, -6400};
-extern "C" const Unk0216c014 data_ov054_0216c254 = {0x86002001, -49152, 0xb000, {-32768}};
+extern "C" const TileBoundsRecord data_ov054_0216c254 = {0x86002001, -49152, 0xb000, {-32768}};
 
 extern "C" const u8 gSlotVelocityIndices[3][10] = {
     {8, 3, 6, 0, 4, 7, 2, 5, 9, 1}, {1, 5, 8, 6, 2, 0, 3, 9, 4, 7}, {4, 7, 1, 3, 2, 9, 5, 6, 0, 8}};

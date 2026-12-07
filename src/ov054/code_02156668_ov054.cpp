@@ -10,7 +10,7 @@
 #include "ov000/code_020b2408.h"
 #include "ov054/code_021565ac_ov054.h"
 
-Unk0204c9a4W data_ov054_0216d3b4 = {{func_ov054_02156d64, 0xce, 0x78}, 0};
+ProcessKindRecord data_ov054_0216d3b4 = {{func_ov054_02156d64, 0xce, 0x78}, 0};
 
 extern "C" const u16 data_ov054_0216c0a4[6] = {0x84, 2, 0x10, 0x81, 0x14, 0};
 

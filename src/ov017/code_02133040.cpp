@@ -214,6 +214,6 @@ void Collider::RecordContactByIndex(Collider *a, Collider *b) {
     StartSoundId(data_ov017_02133cf8[i], &q->mContactPositions[i]);
 }
 
-Unk0204c9a4W data_ov017_02133d08 = {{CreateThunderJugemLightning, 0x61, 0xfd}, 0};
+ProcessKindRecord data_ov017_02133d08 = {{CreateThunderJugemLightning, 0x61, 0xfd}, 0};
 const ColliderParams data_ov017_02133964 = {0, -0x60000, 0x4000, 0x60000, 6,
                                             0, 3,        0,      0,       Collider::RecordContactByIndex};

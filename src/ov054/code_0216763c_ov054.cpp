@@ -4,9 +4,9 @@
 #include "autoload_2/code_0204c568.h"
 #include "main/code_0200ce10.h"
 
-Unk020ab18cA data_ov054_02170688 = {-0x10000, 0x10000, 0x10000, 0x8000, NULL, NULL, NULL};
+BoundsRecord data_ov054_02170688 = {-0x10000, 0x10000, 0x10000, 0x8000, NULL, NULL, NULL};
 
-Unk0204c9a4W data_ov054_0217067c = {{func_ov054_02167abc, 0x48, 0x54}, 0};
+ProcessKindRecord data_ov054_0217067c = {{func_ov054_02167abc, 0x48, 0x54}, 0};
 
 inline Vector::Vector() {}
 
@@ -80,7 +80,7 @@ s32 UnkStruct_021706ac::TryInitOnCreate() {
     mUnk_464.y = mScale.y;
     mUnk_464.z = mScale.z;
     mUnk_3f8.InitFromRecord(this, &data_ov054_02170688, 0, 0, &mUnk_464);
-    mUnk_3f8.mUnk_6a = 0xc0;
+    mUnk_3f8.mScanFlags = 0xc0;
     mUnk_3f8.AddToList();
     mEndBoundsSize.mX = 0x20;
     mEndBoundsSize.mY = 0x10;

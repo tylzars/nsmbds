@@ -59,12 +59,12 @@ const u16 gFallAnimationByKind[3] = {8, 7, 8};
 const s32 gBodyScaleByIndex[2] = {0x1440, 0x1b00};
 const u32 gJumpFramePosThirdKind[2] = {0x2f000, 0x29800};
 const Unk0213b41c gPushXBySide = {{0x2000, -8192}};
-const Unk0213b42c gRecoilSpeeds = {{0x1200, 0x1400}};
+const RecoilSpeedTable gRecoilSpeeds = {{0x1200, 0x1400}};
 const s8 gDefeatPieceIndices[8] = {0, 1, 1, 2, 2, 3, 4, -1};
 const s8 gBreakPieceIndices[8] = {5, 0, 1, 1, 2, 2, 3, 4};
 const u32 gActionFramePosSecondKind[2] = {0x2b000, 0x28800};
 const u32 gAttackFramePosThirdKind[2] = {0x2f000, 0x29800};
-const Unk0213b40c gCarryHeightByScale = {{0xc000, 0x10000}};
+const CarryHeightTable gCarryHeightByScale = {{0xc000, 0x10000}};
 const Unk0213b3f4 gMoveParamByDirection = {{8, 0x10008}};
 const Unk0213b414 gJumpSpeedXByDirection = {{-2048, 0x800}};
 const s32 gPushXByScale[2] = {0x2000, 0x4000};
@@ -80,10 +80,10 @@ const Unk0213b498 gMoveSpeedByKind = {{0x580, 0x840, 0x580}};
 const u32 gJumpEndFramePosByKind[3] = {0x31800, 0x20000, 0x31800};
 const u32 gJumpAirFramePosByKind[3] = {0x23000, 0x10000, 0x23000};
 const s32 gJumpSpeedYByKind[3] = {0x6400, 0x6400, 0x7400};
-const Unk0213b4c8 gThreeObjectParams = {{2, 1, 0x102}};
-const Unk0216c014 data_ov013_0213b4d4 = {0, 0, 0};
-const Unk0216c014 data_ov013_0213b4e0 = {-1073741824, 0, 0x48000};
-const Unk0216c014 data_ov013_0213b4ec = {0, 0x10000, 0x8000};
+const ObjectParamTable gThreeObjectParams = {{2, 1, 0x102}};
+const TileBoundsRecord data_ov013_0213b4d4 = {0, 0, 0};
+const TileBoundsRecord data_ov013_0213b4e0 = {-1073741824, 0, 0x48000};
+const TileBoundsRecord data_ov013_0213b4ec = {0, 0x10000, 0x8000};
 const s32 gDamageLevelValues[3] = {6, 5, 4};
 const u32 gEventParticleIdsByKind[3] = {0xf, 0x10, 0x27};
 const u32 gEventFramePosWindowByKind[3] = {0x800, 0x1800, 0x800};
@@ -91,8 +91,8 @@ const u32 gTripleParticleFirstIdByKind[3] = {0, 3, 0xc};
 const u32 gTripleParticleSecondIdByKind[3] = {1, 4, 0xd};
 const u32 gTripleParticleThirdIdByKind[3] = {2, 5, 0xe};
 const Unk0213b540 data_ov013_0213b540 = {{0x100, 0xc0, 0xc0}};
-const Unk0213b54c gMaxBoundEdgeOffsets = {{{-98304, 0x18000}, {-131072, 0x20000}}};
-const Unk0213b54c gMinBoundEdgeOffsets = {{{0x30000, -196608}, {0x38000, -229376}}};
+const BoundEdgeOffsetTable gMaxBoundEdgeOffsets = {{{-98304, 0x18000}, {-131072, 0x20000}}};
+const BoundEdgeOffsetTable gMinBoundEdgeOffsets = {{{0x30000, -196608}, {0x38000, -229376}}};
 const s16 gAttackTimersFirstKind[8] = {0x19, 0xc, 0x19, 0x19, 0x19, 0xc, 0xc, 0x19};
 const s16 gAttackTimersSecondKind[8] = {0xc, 6, 0xc, 0xc, 0xc, 6, 6, 0xc};
 const s16 gAttackTimersThirdKind[8] = {0x15, 0xa, 0x15, 0x15, 0x15, 0xa, 0xa, 0x15};
@@ -103,9 +103,9 @@ const ColliderParams gBodyBoxSmall = {-0x5000, 0x16000, 0xd000, 0x16000, 4, 0, 0
 const ColliderParams gHeadBoxSmall = {0x7000, 0, 0x10000, 0xa000, 4, 0, 0x93, 2, 0, func_ov000_02098c78};
 const ColliderParams gBodyBoxLarge = {-0x8000, 0x1d000, 0x12000, 0x1d000, 4, 0, 0x93, 2, 0, func_ov000_02098c78};
 const u32 gKindParticleIds[3][5] = {{7, 8, 9, 0xa, 0xb}, {0xa, 0xb, 0xc, 0xd, 0xe}, {0x1b, 0x1c, 0x1d, 0x1e, 0x1f}};
-Unk0204c9a4W gFirstKindRecord = {{CreateKoopaNew, 0x83, 0x95}, LoadFirstKindFiles};
-Unk0204c9a4W gSecondKindRecord = {{func_ov013_021389a4, 0x84, 0x96}, LoadSecondKindFiles};
-Unk0204c9a4W gThirdKindRecord = {{func_ov013_021388a8, 0x85, 0x97}, LoadThirdKindFiles};
+ProcessKindRecord gFirstKindRecord = {{CreateKoopaNew, 0x83, 0x95}, LoadFirstKindFiles};
+ProcessKindRecord gSecondKindRecord = {{func_ov013_021389a4, 0x84, 0x96}, LoadSecondKindFiles};
+ProcessKindRecord gThirdKindRecord = {{func_ov013_021388a8, 0x85, 0x97}, LoadThirdKindFiles};
 const s16 *gAttackTimersByKind[3] = {gAttackTimersFirstKind, gAttackTimersSecondKind, gAttackTimersThirdKind};
 const s16 *gJumpTimersByKind[3] = {gJumpTimersFirstKind, gJumpTimersSecondKind, gJumpTimersThirdKind};
 
@@ -2053,10 +2053,10 @@ void KoopaNew::CreateObjectAtPosWithFlags(Vector *pos) {
 
 void KoopaNew::CreateThreeObjectsAtPos(Vector *pos) {
     s32 kindBits = mKind << 28;
-    Unk0213b4c8 paramTable = gThreeObjectParams;
+    ObjectParamTable paramTable = gThreeObjectParams;
     s32 scaleValue = 0x1400;
     for (s32 i = 0; i < 3; i++) {
-        u32 paramBits = paramTable.mUnk_00[i];
+        u32 paramBits = paramTable.mParams[i];
         CreateWithStartValues(0x4e, paramBits | kindBits, pos, 0, &scaleValue, 0);
     }
 }
@@ -2281,7 +2281,7 @@ BOOL KoopaNew::AdvanceCarryAndJumpSlotObject() {
     } else if (funcStep == -1) {
     } else if (funcStep == 1) {
         AdvanceVisualsAfterMove();
-        Unk0213b40c heightTable = gCarryHeightByScale;
+        CarryHeightTable heightTable = gCarryHeightByScale;
         s32 scaleEntry;
         s32 heightOffset;
         s32 stretchRatio;
@@ -2289,7 +2289,7 @@ BOOL KoopaNew::AdvanceCarryAndJumpSlotObject() {
         s8 scaleIndex;
         scaleIndex = mScaleIndex;
         scaleEntry = gBodyScaleByIndex[scaleIndex];
-        heightOffset = heightTable.mUnk_00[scaleIndex];
+        heightOffset = heightTable.mHeights[scaleIndex];
         stretchRatio = ((mScaleFactor - 0x1000) << 12) / 0x2400 + 0x1000;
         squashDivisor = MUL_FIXED12_ROUNDED(mScaleFactor, 0xa00);
         if (squashDivisor < 0x1000) {
@@ -2559,8 +2559,8 @@ BOOL KoopaNew::AdvanceRecoilAfterContact() {
     if (funcStep == 0) {
         mIsHeadAngleEnabled = 0;
         StartRecoilAnimation();
-        Unk0213b42c speeds = gRecoilSpeeds;
-        s32 startSpeed = speeds.mUnk_00[mHandlerParam & 1];
+        RecoilSpeedTable speeds = gRecoilSpeeds;
+        s32 startSpeed = speeds.mSpeeds[mHandlerParam & 1];
         if (mRecoilDirection != 0) {
             mAccelPerCall = -startSpeed / 80;
             mVelocity.x = startSpeed;
@@ -3995,21 +3995,21 @@ void KoopaNew::StartCarryAnimation() {
 }
 
 s32 KoopaNew::GetMinBoundEdgePosX() {
-    Unk0213b54c edgeOffsets = gMinBoundEdgeOffsets;
+    BoundEdgeOffsetTable edgeOffsets = gMinBoundEdgeOffsets;
     s32 isFlipped = mRotation.mAngleY < 0;
-    return mPos.x + edgeOffsets.mUnk_00[mScaleIndex][isFlipped];
+    return mPos.x + edgeOffsets.mOffsets[mScaleIndex][isFlipped];
 }
 
 s32 KoopaNew::GetMaxBoundEdgePosX() {
-    Unk0213b54c edgeOffsets = gMaxBoundEdgeOffsets;
+    BoundEdgeOffsetTable edgeOffsets = gMaxBoundEdgeOffsets;
     s32 isFlipped = mRotation.mAngleY < 0;
-    return mPos.x + edgeOffsets.mUnk_00[mScaleIndex][isFlipped];
+    return mPos.x + edgeOffsets.mOffsets[mScaleIndex][isFlipped];
 }
 
 void KoopaNew::GetEmitterParticlePositions(Vector *positions, u32 handle, u32 maxCount) {
     Unk0204f4e0P *node;
     u32 count;
-    Unk02021bf0 *record = func_02022a04(handle);
+    ParticleEmitter *record = func_02022a04(handle);
     if (record == 0) {
         return;
     }

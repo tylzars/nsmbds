@@ -26,18 +26,18 @@ inline Vector::Vector() {}
 
 extern "C" const s32 gDirectionVelocityX[4] = {0, 0, -0x800, 0x800};
 extern "C" const u16 gSequenceImagesKindOne[2] = {9, 9};
-extern "C" const Unk0216c014 data_ov010_021217c8 = {0, 0, 0x10000};
+extern "C" const TileBoundsRecord data_ov010_021217c8 = {0, 0, 0x10000};
 extern "C" const s32 gSmallVelocityXByDirection[2] = {0x400, -0x400};
-extern "C" const Unk0216c014 data_ov010_021217d4 = {0, 0x7000, 0x9000};
+extern "C" const TileBoundsRecord data_ov010_021217d4 = {0, 0x7000, 0x9000};
 Unk021263fc data_ov010_021263fc = {func_ov010_020e25f4, 0xa00053, 0};
-extern "C" const Unk0216c014 data_ov010_021217e0 = {0x40000, 0, 0};
+extern "C" const TileBoundsRecord data_ov010_021217e0 = {0x40000, 0, 0};
 extern "C" const u16 gSequenceImagesKindFive[4] = {9, 0xa, 9, 0};
 Unk02126408 data_ov010_02126408 = {func_ov010_020e25b8, 0xa10054, 0};
 extern "C" const u16 gSequenceImagesKindTwo[4] = {0xa, 0xb, 0xa, 0};
 extern "C" const s32 gDirectionVelocityY[4] = {0x800, -0x800, 0, 0};
-extern "C" const Unk0216c014 data_ov010_021217ec = {0, 0, 0};
+extern "C" const TileBoundsRecord data_ov010_021217ec = {0, 0, 0};
 extern "C" const s32 gTargetOffsetXByDirection[4] = {0, 0, -0x10000, 0x10000};
-extern "C" const Unk0216c014 data_ov010_021217f8 = {0x40000, 0xed8, 0xed8};
+extern "C" const TileBoundsRecord data_ov010_021217f8 = {0x40000, 0xed8, 0xed8};
 Unk02126414 data_ov010_02126414 = {func_ov010_020e257c, 0xa20055, 0};
 extern "C" const u16 gSequenceFrameCountsKindOne[2] = {6, 0x20};
 extern "C" const ColliderParams data_ov010_02121854 = {0, 0x8000, 0x7000, 0x8000, 4,
@@ -402,7 +402,7 @@ void UnkStruct_02126428::AdvanceStepsToLanding() {
         }
         if (isClear != 0) {
             mStep = 3;
-            mUnk_40c.mUnk_00 = 0;
+            mUnk_40c.mFlags = 0;
         } else {
             mStep = 2;
         }
@@ -415,7 +415,7 @@ void UnkStruct_02126428::AdvanceStepsToLanding() {
         }
         if (isClear != 0) {
             mStep = 3;
-            mUnk_40c.mUnk_00 = 0;
+            mUnk_40c.mFlags = 0;
         }
     } else {
         if (mUnk_1d0.func_ov000_020a917c() != 0) {
@@ -848,9 +848,9 @@ s32 UnkStruct_02126428::TryInitOnCreate() {
             SetCurrentFunc(func_ov010_02126304_inline(), 0);
         } else if ((initWord & 0xf) == 1) {
             if (GetSlotCount() == 1) {
-                mUnk_40c.mUnk_00 = 0xc0000000;
-                mUnk_40c.mUnk_04 = 0;
-                mUnk_40c.mUnk_08 = 0;
+                mUnk_40c.mFlags = 0xc0000000;
+                mUnk_40c.mFirst = 0;
+                mUnk_40c.mSecond = 0;
                 mUnk_1d0.SetBoundsFromObject(this, &mUnk_40c, 0, &data_ov010_021217d4, 0);
             }
             SetCurrentFunc(func_ov010_0212637c_inline(), 0);

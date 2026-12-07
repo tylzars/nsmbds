@@ -18,7 +18,7 @@ struct Unk020b063cS {
     /* 11 */ u8 pad_11[3];
 };
 
-struct Unk020b063cR {
+struct RegionPart {
     /* 00 */ s32 mUnk_00;
     /* 04 */ u16 mUnk_04;
     /* 06 */ u16 mUnk_06;
@@ -30,15 +30,15 @@ struct Unk020b063cR {
     /* be */ u8 pad_be[2];
 };
 
-struct Unk020b063cK {
-    /* 000 */ Unk020b063cR mUnk_000[4];
-    /* 300 */ u8 mUnk_300;
+struct RegionRecord {
+    /* 000 */ RegionPart mParts[4];
+    /* 300 */ u8 mPartCount;
     /* 301 */ u8 pad_301[3];
 };
 
 struct Unk020b063cH {
     /* 0000 */ u8 pad_0000[0x7824];
-    /* 7824 */ Unk020b063cR mUnk_7824;
+    /* 7824 */ RegionPart mUnk_7824;
 };
 
 struct Unk020b063cA {

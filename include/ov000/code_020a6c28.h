@@ -7,25 +7,25 @@
 #include "code_0204baf0.h"
 #include "itcm/code_01ffef50.h"
 
-struct Unk020abcfc;
+struct Bounds;
 class ReactiveObject;
 struct Unk020abcfcF;
 struct Unk020a94c8D;
 
 struct Unk01ffeff4D;
 
-struct Unk0216c014 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c[];
+struct TileBoundsRecord {
+    /* 00 */ u32 mFlags;
+    /* 04 */ s32 mFirst;
+    /* 08 */ s32 mSecond;
+    /* 0c */ s32 mThirdValues[];
 };
 
-struct Unk020abcfcB {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+struct FixedTileBoundsRecord {
+    /* 00 */ u32 mFlags;
+    /* 04 */ s32 mFirst;
+    /* 08 */ s32 mSecond;
+    /* 0c */ s32 mThird;
 };
 
 class TileContact {
@@ -38,14 +38,14 @@ public:
     u32 GetBestTileType();
     void func_01ffe0a8(u32 b, u32 c);
     u32 func_01ffe0e4(s32 b, s32 c, u32 d, u32 e, u32 f);
-    u32 func_01ffe660(const Unk0216c014 *b, u32 c, u32 d);
-    u32 func_01ffe730(const Unk0216c014 *b, u32 c, u32 d);
+    u32 func_01ffe660(const TileBoundsRecord *b, u32 c, u32 d);
+    u32 func_01ffe730(const TileBoundsRecord *b, u32 c, u32 d);
     u32 func_01ffe778(u32 *b, u32 c);
     u32 func_01ffe8e0(u32 b, s32 c);
     u32 func_01ffeff4(s32 b, s32 c, u32 d, Unk01ffeff4D *e);
     u32 func_01fff290(s32 b, s32 c, u32 d);
-    u32 func_01fff700(const Unk0216c014 *b, u32 c);
-    u32 func_01fff86c(const Unk0216c014 *b, u32 c);
+    u32 func_01fff700(const TileBoundsRecord *b, u32 c);
+    u32 func_01fff86c(const TileBoundsRecord *b, u32 c);
     u32 func_01fff93c(u32 b);
     u32 func_ov000_020a915c(s32 *a, u32 b);
     u32 func_ov000_020a917c();
@@ -63,8 +63,8 @@ public:
     void func_ov000_020a8de8(PlaneVector *a);
     void func_ov000_020a9030(u8 a, u8 b);
     void func_ov000_020a9058(u8 a, u8 b);
-    u32 SetupFromPointers(Vector *a, Vector *b, s8 *c, const Unk0216c014 *d, const Unk0216c014 *e, const Unk0216c014 *f,
-                          UnkStruct_0201d9b8 *g, u8 h);
+    u32 SetupFromPointers(Vector *a, Vector *b, s8 *c, const TileBoundsRecord *d, const TileBoundsRecord *e,
+                          const TileBoundsRecord *f, UnkStruct_0201d9b8 *g, u8 h);
     u32 func_ov000_020a91dc(s32 a, s32 b, s32 c, s32 d);
     u32 func_ov000_020a92c0(Unk020a94c8D *a);
     u32 func_ov000_020a9a58(Unk020a94c8D *a);
@@ -85,22 +85,22 @@ public:
     void func_ov000_020a9da4(u32 a);
     u32 func_ov000_020a9f28(u32 a);
     u32 func_ov000_020aa11c(s32 a, s32 b, u32 c, Unk020abcfcF *d);
-    u32 ProbeTileSpan(const Unk0216c014 *a, u32 b);
-    u32 ProbeTilePoint(const Unk0216c014 *a, u32 b);
+    u32 ProbeTileSpan(const TileBoundsRecord *a, u32 b);
+    u32 ProbeTilePoint(const TileBoundsRecord *a, u32 b);
     void func_ov000_020aaae4();
     void func_ov000_020aab18();
     void func_ov000_020aab44();
     void NopHandler();
     BOOL func_ov000_020aabe4(u32 a);
     u32 func_ov000_020aabfc(u32 a, u32 b);
-    void SetBoundsFromObject(ReactiveObject *a, const Unk0216c014 *b, const Unk0216c014 *c, const Unk0216c014 *d,
-                             const Unk0216c014 *e);
-    void SetBoundsFromPointers(Vector *a, Vector *b, s8 *c, const Unk0216c014 *d, const Unk0216c014 *e,
-                               const Unk0216c014 *f, const Unk0216c014 *g);
+    void SetBoundsFromObject(ReactiveObject *a, const TileBoundsRecord *b, const TileBoundsRecord *c,
+                             const TileBoundsRecord *d, const TileBoundsRecord *e);
+    void SetBoundsFromPointers(Vector *a, Vector *b, s8 *c, const TileBoundsRecord *d, const TileBoundsRecord *e,
+                               const TileBoundsRecord *f, const TileBoundsRecord *g);
     void ResetResult();
     void ResetBounds();
-    u32 func_ov000_020aba68(Unk020abcfc *a, u32 b, s32 c);
-    u32 func_ov000_020abc90(Unk020abcfc *a, u32 b);
+    u32 func_ov000_020aba68(Bounds *a, u32 b, s32 c);
+    u32 func_ov000_020abc90(Bounds *a, u32 b);
     u32 FindSideContactsWithWrap(u32 a, u32 b);
     u32 FindUndersideContacts(u32 a, s32 b);
     u32 FindUndersideContactsWithWrap(u32 a);
@@ -128,17 +128,17 @@ public:
     u32 GetSecondTileType();
 
     /* 04 */ ReactiveObject *mOwner;
-    /* 08 */ const Unk0216c014 *mTopBounds;
-    /* 0c */ const Unk0216c014 *mUndersideBounds;
-    /* 10 */ const Unk0216c014 *mSideBounds;
-    /* 14 */ const Unk0216c014 *mBodyBounds;
+    /* 08 */ const TileBoundsRecord *mTopBounds;
+    /* 0c */ const TileBoundsRecord *mUndersideBounds;
+    /* 10 */ const TileBoundsRecord *mSideBounds;
+    /* 14 */ const TileBoundsRecord *mBodyBounds;
     /* 18 */ Vector *mPosition;
     /* 1c */ Vector *mVelocity;
     /* 20 */ s8 *mOwnerSlotPtr;
     /* 24 */ UnkStruct_0201d9b8 *mUnk_24;
     /* 28 */ TileContact *mNextAttached[3];
-    /* 34 */ Unk020abcfc *mAttachedTo[3];
-    /* 40 */ Unk020abcfc *mAttachCandidates[3];
+    /* 34 */ Bounds *mAttachedTo[3];
+    /* 40 */ Bounds *mAttachCandidates[3];
     /* 4c */ s32 mAttachOffset;
     /* 50 */ s32 mCandidateOffset;
     /* 54 */ Vector mUnk_54;

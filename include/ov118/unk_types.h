@@ -157,12 +157,12 @@ struct Unk0218f498A {
     /* 778 */ u32 mUnk_778;
 };
 
-struct Unk0218f098 {
-    Unk0218f098();
+struct Segment {
+    Segment();
 
-    /* 00 */ Unk020abcfc mUnk_00;
+    /* 00 */ Bounds mBounds;
     /* 6c */ s16 mRiseSpeed;
-    /* 6e */ u8 mUnk_6e;
+    /* 6e */ u8 mTimer;
     /* 6f */ u8 pad_6f;
 };
 
@@ -207,12 +207,12 @@ public:
 
     /* 3f4 */ u16 mBottomCoord;
     /* 3f6 */ u8 pad_3f6[2];
-    /* 3f8 */ Unk0218f098 mSegments[16];
+    /* 3f8 */ Segment mSegments[16];
     /* af8 */ Unk0218f0ac mUnk_af8[2];
     /* b38 */ PlaneVector mControlPoints[0x22];
     /* cd0 */ PlaneVector mCurvePoints[0x81];
     /* 12dc */ PlaneVector *mControlPointsEnd;
-    /* 12e0 */ Unk0218f098 *mSegmentsEnd;
+    /* 12e0 */ Segment *mSegmentsEnd;
     /* 12e4 */ u8 pad_12e4[4];
     /* 12e8 */ s32 mMinLowestY;
     /* 12ec */ u8 mSegmentCount;

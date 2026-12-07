@@ -774,7 +774,7 @@ u32 func_ov008_020dc1f8(s32 a) {
     return data_ov008_020e36c0[func_ov008_020dd038(a)];
 }
 
-Unk0204c9a4V data_ov008_020e9990 = {func_ov008_020dd1f4, 0x141, 0x128};
+ProcessKind data_ov008_020e9990 = {func_ov008_020dd1f4, 0x141, 0x128};
 
 u16 gTexPlttBase __attribute__((aligned(4)));
 s32 data_ov008_020ee7e0[2];

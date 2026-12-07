@@ -4,7 +4,7 @@
 #include "main/code_0200bed4.h"
 #include "main/code_0200aed8.h"
 
-struct Unk0200b758;
+struct FileTableEntry;
 
 struct Unk0212ef34 {
     /* 00 */ void *mUnk_00;
@@ -17,30 +17,30 @@ struct Unk0212f018 {
     /* 04 */ s32 mUnk_04;
 };
 
-extern Unk0200b758 data_ov009_020db1a4;
-extern Unk0200b758 data_ov009_020db1c4;
-extern Unk0200b758 data_ov052_0215c4cc;
-extern Unk0200b758 data_ov052_0215c52c;
-extern Unk0200b758 data_ov052_0215c574;
-extern Unk0200b758 data_ov052_0215c5a4;
-extern Unk0200b758 data_ov052_0215c5d4;
-extern Unk0200b758 data_ov054_0216fb50;
-extern Unk0200b758 data_ov054_0216fb70;
-extern Unk0200b758 data_ov054_0216fb90;
-extern Unk0200b758 data_ov054_0216fbb0;
-extern Unk0200b758 data_ov054_0216fbd0;
-extern Unk0200b758 data_ov054_0216fbf0;
-extern Unk0200b758 data_ov054_0216fc10;
-extern Unk0200b758 data_ov054_0216fc50;
-extern Unk0200b758 data_ov054_0216fc90;
-extern Unk0200b758 data_ov054_0216fcb0;
-extern Unk0200b758 data_ov054_0216fcd0;
-extern Unk0200b758 data_ov054_0216fcf0;
-extern Unk0200b758 data_ov054_0216fd10;
-extern Unk0200b758 data_ov054_0216fd30;
-extern Unk0200b758 data_ov054_0216fdd4;
-extern Unk0200b758 data_ov054_0216fe04;
-extern Unk0200b758 data_ov054_0216fe94;
+extern FileTableEntry data_ov009_020db1a4;
+extern FileTableEntry data_ov009_020db1c4;
+extern FileTableEntry data_ov052_0215c4cc;
+extern FileTableEntry data_ov052_0215c52c;
+extern FileTableEntry data_ov052_0215c574;
+extern FileTableEntry data_ov052_0215c5a4;
+extern FileTableEntry data_ov052_0215c5d4;
+extern FileTableEntry data_ov054_0216fb50;
+extern FileTableEntry data_ov054_0216fb70;
+extern FileTableEntry data_ov054_0216fb90;
+extern FileTableEntry data_ov054_0216fbb0;
+extern FileTableEntry data_ov054_0216fbd0;
+extern FileTableEntry data_ov054_0216fbf0;
+extern FileTableEntry data_ov054_0216fc10;
+extern FileTableEntry data_ov054_0216fc50;
+extern FileTableEntry data_ov054_0216fc90;
+extern FileTableEntry data_ov054_0216fcb0;
+extern FileTableEntry data_ov054_0216fcd0;
+extern FileTableEntry data_ov054_0216fcf0;
+extern FileTableEntry data_ov054_0216fd10;
+extern FileTableEntry data_ov054_0216fd30;
+extern FileTableEntry data_ov054_0216fdd4;
+extern FileTableEntry data_ov054_0216fe04;
+extern FileTableEntry data_ov054_0216fe94;
 
 extern OamSourceEntry data_ov011_0212e6c0;
 extern OamSourceEntry data_ov011_0212e6c8;
@@ -250,11 +250,11 @@ extern OamSourceEntry data_ov011_0212ee2c[];
 extern OamSourceEntry data_ov011_0212ee44[];
 extern OamSourceEntry *data_ov011_0212ee5c[];
 extern OamSourceEntry *data_ov011_0212ee74[];
-extern Unk0200b758 data_ov011_0212ee94[];
+extern FileTableEntry data_ov011_0212ee94[];
 extern OamSourceEntry data_ov011_0212eeb4[];
-extern Unk0200b758 data_ov011_0212eed4[];
+extern FileTableEntry data_ov011_0212eed4[];
 extern OamSourceEntry *data_ov011_0212eef4[];
-extern Unk0200b758 data_ov011_0212ef14[];
+extern FileTableEntry data_ov011_0212ef14[];
 extern Unk0212ef34 data_ov011_0212ef34[];
 extern Unk0212ef34 data_ov011_0212ef58[];
 extern Unk0212ef34 data_ov011_0212ef88[];
@@ -268,7 +268,7 @@ extern Unk0212ef34 data_ov011_0212f12c[];
 extern Unk0212ef34 data_ov011_0212f1dc[];
 extern OamSourceEntry *data_ov011_0212f23c[];
 extern OamSourceEntry *data_ov011_0212f2bc[];
-extern Unk0200b758 data_ov011_0212f344[];
+extern FileTableEntry data_ov011_0212f344[];
 extern OamSourceEntry *data_ov011_0212f3e4[];
 extern Unk0212ef34 data_ov011_0212f48c[];
 extern OamSourceEntry data_ov011_0212f54c[28];

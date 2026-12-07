@@ -139,4 +139,4 @@ const s16 data_ov012_02131f38[8] = {0, 0x2000, 0x4000, 0x6000, -0x8000, -0x6000,
 const s32 data_ov012_02131f48[4] = {0, -0x20000, -0x40000, -0x60000};
 const s32 data_ov012_02131f58[7] = {0, -0x4000, -0x8000, -0xc000, -0x10000, -0x18000, -0x1c000};
 const s32 data_ov012_02131f74[9] = {0, -0x4000, 0x4000, -0x8000, 0x8000, -0x10000, 0x10000, -0x14000, 0x14000};
-Unk0204c9a4W data_ov012_021321ec = {{func_ov012_02130ed0, 0x4d, 0x59}, LoadYajirusiFiles};
+ProcessKindRecord data_ov012_021321ec = {{func_ov012_02130ed0, 0x4d, 0x59}, LoadYajirusiFiles};

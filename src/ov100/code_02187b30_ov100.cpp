@@ -470,5 +470,5 @@ const s16 data_ov100_02188f38[2] = {0x200, -0x200};
 const s32 data_ov100_02188f40[2] = {0x7000, 0x14000};
 const ColliderParams data_ov100_02188f48 = {0, -0x4000, 0x12000, 0x12000, 4, 0, 0x13, 0, 0, func_ov100_02188ab0};
 const ColliderParams data_ov100_02188f64 = {0, 0, 0x60000, 0x20000, 4, 0, 0x13, 0, 0, func_ov100_02188ab0};
-Unk0204c9a4W data_ov100_02189780 = {{func_ov100_02188c28, 0x30, 0x3e}, func_ov100_02188a68};
-Unk0204c9a4W data_ov100_0218978c = {{func_ov100_02188c9c, 0x2f, 0x3d}, func_ov100_02188a68};
+ProcessKindRecord data_ov100_02189780 = {{func_ov100_02188c28, 0x30, 0x3e}, func_ov100_02188a68};
+ProcessKindRecord data_ov100_0218978c = {{func_ov100_02188c9c, 0x2f, 0x3d}, func_ov100_02188a68};

@@ -228,4 +228,4 @@ s32 Firebar1::Release() {
 Unk0213f93cFn data_ov024_0213fac0 = &Firebar1::func_ov024_0213ecc0;
 
 const ColliderParams data_ov024_0213f230 = {0, 0x8000, 0x4000, 0x4000, 4, 0, 0x83, 4, 0, func_ov000_02098c78};
-Unk0204c9a4W data_ov024_0213f928 = {{func_ov024_0213f030, 0x41, 0x4f}, LoadFirebar1Files};
+ProcessKindRecord data_ov024_0213f928 = {{func_ov024_0213f030, 0x41, 0x4f}, LoadFirebar1Files};

@@ -205,7 +205,7 @@ void CoinIcons::StaggerPulseAngles() {
 }
 
 void CoinIcons::Init(PlayerPanel *panel) {
-    const s32 *layoutIndexPtr = gCoinIconsLayoutByCharacter[panel->mCharacter].mUnk_04;
+    const s32 *layoutIndexPtr = gCoinIconsLayoutByCharacter[panel->mCharacter].mIconIndices;
     UnkStruct_02026014 *positionPtr = &mIconPositions[0][0];
     s32 i;
     s32 j;
@@ -238,11 +238,11 @@ void CoinIcons::Init(PlayerPanel *panel) {
 
 void CoinIcons::EnterStateByIndex(s32 stateIndex) {
     if (stateIndex < 5) {
-        Unk0215cb50 *stateEntry = &gCoinIconsStateFuncs[stateIndex];
-        if (stateEntry->mUnk_00 && !(this->*stateEntry->mUnk_00)()) {
+        CoinIconsStateEntry *stateEntry = &gCoinIconsStateFuncs[stateIndex];
+        if (stateEntry->mEnterFunc && !(this->*stateEntry->mEnterFunc)()) {
             return;
         }
-        mStateFunc = stateEntry->mUnk_08;
+        mStateFunc = stateEntry->mStateFunc;
     } else {
         mStateFunc = 0;
     }
@@ -475,10 +475,10 @@ void CoinIcons::DrawIcons(PlayerPanel *panel) {
     s32 scaleOffset = 0;
     s32 i;
     Unk02159fd4A iconPosition;
-    const Unk0215af30 *layout = &gCoinIconsLayoutByCharacter[panel->mCharacter];
+    const CoinIconsLayout *layout = &gCoinIconsLayoutByCharacter[panel->mCharacter];
     if (mRowIndex == 1) {
         Unk02003bf8D markerPosition;
-        func_0200429c(&markerPosition, layout->mUnk_00);
+        func_0200429c(&markerPosition, layout->mMarkerIndex);
         iconPosition = *(Unk02159fd4A *) &markerPosition;
         AddMainOamEntriesWithScale(gCoinIconsOamEntries[1], iconPosition.x, iconPosition.y, scaleOffset, 0, 0,
                                    &mIconScales[0], 0, 0, 0);
@@ -853,7 +853,7 @@ static inline Unk02159fd4Fn func_ov052_0215a170_inline() {
     return &CoinIcons::AdvanceSlideIconsApart;
 }
 
-Unk0215cb50 gCoinIconsStateFuncs[5] = {
+CoinIconsStateEntry gCoinIconsStateFuncs[5] = {
     {func_ov052_0215a73c_inline(), func_ov052_0215a4d8_inline()},
     {func_ov052_0215a47c_inline(), func_ov052_0215a438_inline()},
     {func_ov052_0215a3d4_inline(), func_ov052_0215a3ac_inline()},
@@ -865,7 +865,7 @@ static inline Unk02159b68Fn func_ov052_02159ddc_inline() {
     return &LifeIcons::EnterBlinkShownState;
 }
 
-Unk0204c9a4V data_ov052_0215c67c = {CreateRoundScoreboard, 0x130, 5};
+ProcessKind data_ov052_0215c67c = {CreateRoundScoreboard, 0x130, 5};
 
 static inline Unk02159680FnB func_ov052_02159938_inline() {
     return &WinMarks::AdvanceShrinkNewMark;
@@ -957,7 +957,7 @@ Unk0215cc00 gWinMarksStateFuncs[6] = {
     {func_ov052_02159858_inline(), 0},
 };
 
-extern "C" const Unk0215af30 gCoinIconsLayoutByCharacter[2] = {
+extern "C" const CoinIconsLayout gCoinIconsLayoutByCharacter[2] = {
     {0x10, {0xb, 0xc, 0xd, 0xe, 0xf, 0x11, 0x12, 0x13, 0x14, 0x15}},
     {0x1b, {0x16, 0x17, 0x18, 0x19, 0x1a, 0x1c, 0x1d, 0x1e, 0x1f, 0x20}},
 };

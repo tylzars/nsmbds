@@ -277,7 +277,7 @@ BOOL UnkStruct_021822f4::func_ov088_0217fc88(s32 a) {
     return TRUE;
 }
 
-Unk0204c9a4W data_ov088_021822e0 = {{func_ov088_021803e0, 0xc6, 0xf5}, func_ov088_021803c8};
+ProcessKindRecord data_ov088_021822e0 = {{func_ov088_021803e0, 0xc6, 0xf5}, func_ov088_021803c8};
 
 s32 UnkStruct_021822f4::TryInitOnCreate() {
     mUnk_4c4 = 0;

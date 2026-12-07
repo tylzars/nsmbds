@@ -18,7 +18,7 @@
 
 inline Vector::Vector() {}
 
-Unk0204c9a4W data_ov096_02188040 = {{func_ov096_02186bf8, 0xb7, 0xde}, LoadKuruma4FilesAndResetNextZIndex};
+ProcessKindRecord data_ov096_02188040 = {{func_ov096_02186bf8, 0xb7, 0xde}, LoadKuruma4FilesAndResetNextZIndex};
 
 UnkStruct_02185d68::UnkStruct_02185d68() {}
 

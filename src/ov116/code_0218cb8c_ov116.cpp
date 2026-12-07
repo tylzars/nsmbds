@@ -324,7 +324,7 @@ s32 SinkingSurface::DrawObject() {
     return TRUE;
 }
 
-Unk0204c9a4W data_ov116_0218efc0 = {{CreateSinkingSurface, 0xc8, 0xf7}, LoadIYukiYukaNsbtxWrapper};
+ProcessKindRecord data_ov116_0218efc0 = {{CreateSinkingSurface, 0xc8, 0xf7}, LoadIYukiYukaNsbtxWrapper};
 const s32 data_ov116_0218ef1c[2] = {0xd800, 0xd800};
 const s32 data_ov116_0218ef24[2] = {0xb000, 0xb000};
 const s32 data_ov116_0218ef2c[2] = {0xb000, 0xb000};

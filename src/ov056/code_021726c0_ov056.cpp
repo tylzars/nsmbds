@@ -596,9 +596,9 @@ static inline Unk021726c0Fn func_ov056_0217336c_inline() {
 
 Unk021726c0Fn data_ov056_0217594c = func_ov056_02172e18_inline();
 const s32 data_ov056_021752b0[2] = {0x10000, 0};
-const Unk0216c014 data_ov056_021752c0 = {0, 0, 0};
-const Unk0216c014 data_ov056_021752cc = {0, 0x8000, 0x8000};
+const TileBoundsRecord data_ov056_021752c0 = {0, 0, 0};
+const TileBoundsRecord data_ov056_021752cc = {0, 0x8000, 0x8000};
 const ColliderParams data_ov056_021752d8 = {0, 0xe000, 0x8000, 0xe000, 4, 0, 0xd3, 0xfffe, 0, func_ov000_02098c78};
-Unk0204c9a4W data_ov056_02175490 = {{func_ov056_02173b70, 0x59, 0x70}, AllKindsLoadFilesAndTexPlttBase};
-Unk0204c9a4W data_ov056_02175478 = {{func_ov056_02173c40, 0x44, 0x50}, AllKindsLoadFilesAndTexPlttBase};
-Unk0204c9a4W data_ov056_02175484 = {{func_ov056_02173bd8, 0x58, 0x6f}, AllKindsLoadFilesAndTexPlttBase};
+ProcessKindRecord data_ov056_02175490 = {{func_ov056_02173b70, 0x59, 0x70}, AllKindsLoadFilesAndTexPlttBase};
+ProcessKindRecord data_ov056_02175478 = {{func_ov056_02173c40, 0x44, 0x50}, AllKindsLoadFilesAndTexPlttBase};
+ProcessKindRecord data_ov056_02175484 = {{func_ov056_02173bd8, 0x58, 0x6f}, AllKindsLoadFilesAndTexPlttBase};

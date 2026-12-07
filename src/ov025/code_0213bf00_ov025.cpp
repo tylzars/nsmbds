@@ -15,7 +15,7 @@ const u8 data_ov025_021413d4[] = {6, 7, 0, 0};
 const u16 data_ov025_021413d8[] = {0x38, 0x18, 0x28, 8};
 const u32 data_ov025_021413e0[] = {0x10000, 0, 0, 0xffff0000};
 
-Unk0204c9a4W data_ov025_021416b0 = {{func_ov025_0213cf48, 0x3c, 0x4a}, func_ov025_0213cf30};
+ProcessKindRecord data_ov025_021416b0 = {{func_ov025_0213cf48, 0x3c, 0x4a}, func_ov025_0213cf30};
 
 Process *func_ov025_0213cf48(void) {
     return new UnkStruct_021416c4;

@@ -242,6 +242,6 @@ void UnkStruct_021487fc::func_ov048_02146da0(s32 *a, s32 *b) {
     *a = mPos.x - v1;
 }
 
-Unk0204c9a4W data_ov048_021487e8 = {{func_ov048_02147584, 0xa9, 0xd0}, func_ov048_02147550};
+ProcessKindRecord data_ov048_021487e8 = {{func_ov048_02147584, 0xa9, 0xd0}, func_ov048_02147550};
 
 const u16 data_ov048_021486f8[4] = {0x2a00, 0x1500, 0xa80, 0x540};

@@ -116,7 +116,7 @@ void CourseScene::InitCourseSetup() {
     if ((data_02085abc & 2) != 0) {
         data_ov000_020ca878 = 1;
     }
-    if ((gSlotEntries[gCurrentSlot]->mUnk_0f & 1) != 0) {
+    if ((gSlotEntries[gCurrentSlot]->mFlags & 1) != 0) {
         reg_GX_POWCNT &= ~0x8000;
         data_0208b098[gCurrentSlot] |= 1;
     } else {

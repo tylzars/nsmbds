@@ -111,8 +111,8 @@ const s16 data_ov033_021444fc[2] = {0x1000, -0x1000};
 const s16 data_ov033_021444f8[2] = {0x400, -0x400};
 const s32 data_ov033_02144508[2] = {0xa000, 0x14000};
 const s16 data_ov033_02144500[2][2] = {{0x800, -0x800}, {0x1000, -0x1000}};
-const Unk0216c014 data_ov033_02144510 = {0, 0, 0};
-const Unk020abcfcB data_ov033_0214451c = {0x80000001, -0x8000, 0x7000, 0};
+const TileBoundsRecord data_ov033_02144510 = {0, 0, 0};
+const FixedTileBoundsRecord data_ov033_0214451c = {0x80000001, -0x8000, 0x7000, 0};
 const u32 data_ov033_02144540[5] = {0x518, 0x519, 0x51a, 0x51b, 0x51c};
 const u32 data_ov033_02144554[5] = {0x520, 0x4c4, 0x4c6, 0x4c8, 0x4ca};
 const u32 data_ov033_0214452c[5] = {0x51f, 0x4c3, 0x4c5, 0x4c7, 0x4c9};
@@ -125,7 +125,7 @@ const Unk021445c4 data_ov033_021445c4[5] = {{0x4000, 0x8000, 0x6000, 0x8000},
                                             {0, 0x8000, 0x6000, 0x8000},
                                             {0, 0x8000, 0x6000, 0x8000}};
 
-Unk0204c9a4W data_ov033_021446d0 = {{func_ov033_021443dc, 0x6f, 0x81}, func_ov033_0214425c};
+ProcessKindRecord data_ov033_021446d0 = {{func_ov033_021443dc, 0x6f, 0x81}, func_ov033_0214425c};
 
 Process *func_ov033_021443dc(void) {
     return new UnkStruct_021446e4;
@@ -416,9 +416,9 @@ s32 UnkStruct_021446e4::TryInitOnCreate() {
     mTargetVelocity.x = 0;
     mTargetVelocity.y = -0x4000;
     mTargetVelocity.z = 0;
-    mUnk_1d0.SetBoundsFromObject(this, &data_ov033_02144510, 0, (const Unk0216c014 *) data_ov033_02144568[v1], 0);
+    mUnk_1d0.SetBoundsFromObject(this, &data_ov033_02144510, 0, (const TileBoundsRecord *) data_ov033_02144568[v1], 0);
     mUnk_4e4 = data_ov033_0214451c;
-    mUnk_42c.SetBoundsFromObject(this, (Unk0216c014 *) &mUnk_4e4, 0, 0, 0);
+    mUnk_42c.SetBoundsFromObject(this, (TileBoundsRecord *) &mUnk_4e4, 0, 0, 0);
     for (s32 i = 0; i < 120; i++) {
         mUnk_4f4[i].x = mPos.x;
         mUnk_4f4[i].y = mPos.y;
@@ -632,16 +632,16 @@ void UnkStruct_021446e4::func_ov033_02142e20() {
 }
 
 BOOL UnkStruct_021446e4::AdvanceNormalState() {
-    mUnk_4e4.mUnk_04 = 0;
-    mUnk_4e4.mUnk_08 = mUnk_136c[4].x - mUnk_136c[0].x;
+    mUnk_4e4.mFirst = 0;
+    mUnk_4e4.mSecond = mUnk_136c[4].x - mUnk_136c[0].x;
     for (s32 i = 0; i < 5; i++) {
         s32 v1 = mUnk_136c[i].x - mUnk_136c[0].x;
-        if (v1 < mUnk_4e4.mUnk_04) {
-            mUnk_4e4.mUnk_04 = v1;
+        if (v1 < mUnk_4e4.mFirst) {
+            mUnk_4e4.mFirst = v1;
         }
         s32 v2 = mUnk_136c[i].x - mUnk_136c[0].x;
-        if (v2 > mUnk_4e4.mUnk_08) {
-            mUnk_4e4.mUnk_08 = v2;
+        if (v2 > mUnk_4e4.mSecond) {
+            mUnk_4e4.mSecond = v2;
         }
     }
     AdvanceCurrentFunc();

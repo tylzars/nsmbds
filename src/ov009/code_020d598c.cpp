@@ -11,7 +11,7 @@
 
 inline Vector::Vector() {}
 
-Unk0204c9a4W data_ov009_020dacdc = {{func_ov009_020d5d58, 0x133, 0x12a}, LoadShellGreenBNsbmd};
+ProcessKindRecord data_ov009_020dacdc = {{func_ov009_020d5d58, 0x133, 0x12a}, LoadShellGreenBNsbmd};
 
 Unk020d598cFn data_ov009_020dbf9c[4] = {
     &ShellGreenB::MoveLeftOnCreatorState,

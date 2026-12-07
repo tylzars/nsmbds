@@ -10,7 +10,7 @@ inline Vector::Vector() {}
 
 Unk0213c55cFn data_ov022_0213c680 = &UnkStruct_0213c55c::func_ov022_0213c034;
 
-Unk0204c9a4W data_ov022_0213c548 = {{func_ov022_0213c490, 0x40, 0x4e}, func_ov022_0213c45c};
+ProcessKindRecord data_ov022_0213c548 = {{func_ov022_0213c490, 0x40, 0x4e}, func_ov022_0213c45c};
 
 Process *func_ov022_0213c490() {
     return new UnkStruct_0213c55c;

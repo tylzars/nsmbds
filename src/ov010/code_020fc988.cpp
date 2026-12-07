@@ -5910,7 +5910,7 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                         position = func_0201e64c(gSlotEntryIds[slot], slot);
                         mPos.x = position.x;
                         mPos.y = position.y;
-                        entranceType = gSlotEntries[slot]->mUnk_0e;
+                        entranceType = gSlotEntries[slot]->mEntranceType;
                         if (entranceType != 2 && entranceType != 14 && entranceType != 15) {
                             mUnk_77c &= ~8;
                             mUnk_7b5 = 1;
@@ -5924,8 +5924,8 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                     ResetSlotZoom(func_0201e460(gSlotEntryIds[slot]), (u8) slot);
                     data_02088b8c[slot] = 0;
                     func_ov010_02118e6c();
-                    StartAnimationByEntranceType(gSlotEntries[slot]->mUnk_0e);
-                    SetupByEntranceType(gSlotEntries[slot]->mUnk_0e);
+                    StartAnimationByEntranceType(gSlotEntries[slot]->mEntranceType);
+                    SetupByEntranceType(gSlotEntries[slot]->mEntranceType);
                     mUnk_7b2 = 0;
                     position.x = mPos.x;
                     position.y = mPos.y;
@@ -5960,7 +5960,7 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                             *valuePtr = func_02013b98(GetSlotCharacter(slot));
                         }
                     }
-                    if ((gSlotEntries[slot]->mUnk_0f & 1) != 0) {
+                    if ((gSlotEntries[slot]->mFlags & 1) != 0) {
                         *flagsPtr |= 1;
                     } else {
                         *flagsPtr &= ~1;
@@ -5984,7 +5984,7 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                                 }
                             }
                         }
-                        if ((gSlotEntries[slot]->mUnk_0f & 1) != 0) {
+                        if ((gSlotEntries[slot]->mFlags & 1) != 0) {
                             reg_GX_POWCNT &= ~0x8000;
                         } else {
                             reg_GX_POWCNT |= 0x8000;
@@ -5994,7 +5994,7 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                 }
                 case 4:
                     if (mUnk_7b6 == 1) {
-                        StartActionByEntranceType(gSlotEntries[slot]->mUnk_0e);
+                        StartActionByEntranceType(gSlotEntries[slot]->mEntranceType);
                         break;
                     }
                     if (func_ov010_0211870c_inline2(data_02085a84)) {
@@ -6004,7 +6004,7 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                                 if (mUnk_b68 != 0) {
                                     func_ov010_0211f3f8();
                                 } else {
-                                    StartActionByEntranceType(gSlotEntries[slot]->mUnk_0e);
+                                    StartActionByEntranceType(gSlotEntries[slot]->mEntranceType);
                                 }
                             }
                         }
@@ -6013,7 +6013,7 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                         if (mUnk_b68 != 0) {
                             func_ov010_0211f3f8();
                         } else {
-                            StartActionByEntranceType(gSlotEntries[slot]->mUnk_0e);
+                            StartActionByEntranceType(gSlotEntries[slot]->mEntranceType);
                         }
                     }
                     break;
@@ -6049,7 +6049,7 @@ BOOL SlotPlayer::AdvanceEntranceSetupAndStart() {
                     break;
                 case 2:
                     data_ov000_020cbfc0[slot] = 1;
-                    SetupByEntranceType(gSlotEntries[slot]->mUnk_0e);
+                    SetupByEntranceType(gSlotEntries[slot]->mEntranceType);
                     mActionFuncStep++;
                     break;
                 case 3:
@@ -6062,7 +6062,7 @@ BOOL SlotPlayer::AdvanceEntranceSetupAndStart() {
                     if (func_ov010_02118554_inline2(data_02088f48.mUnk_00.mUnk_5be[slot]) != 0) {
                         data_02088f48.mUnk_00.mUnk_5bc[slot] |= 1;
                         data_02088f48.mUnk_00.mUnk_5bc[slot] &= ~2;
-                        StartActionByEntranceType(gSlotEntries[slot]->mUnk_0e);
+                        StartActionByEntranceType(gSlotEntries[slot]->mEntranceType);
                     }
                     break;
             }
@@ -13586,8 +13586,9 @@ void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
         mUnk_80c = g11;
         mUnk_810 = g12;
     }
-    mUnk_1d0.SetBoundsFromObject((ReactiveObject *) this, (Unk0216c014 *) &mUnk_7e4, (Unk0216c014 *) &mUnk_7d4,
-                                 (Unk0216c014 *) &mUnk_7f4, (Unk0216c014 *) &mUnk_804);
+    mUnk_1d0.SetBoundsFromObject((ReactiveObject *) this, (TileBoundsRecord *) &mUnk_7e4,
+                                 (TileBoundsRecord *) &mUnk_7d4, (TileBoundsRecord *) &mUnk_7f4,
+                                 (TileBoundsRecord *) &mUnk_804);
     ApproachTargetValueByFraction(&mUnk_af8, mPowerRecord->mUnk_38, 0x100, 0x1000, 0x10);
     ApproachTargetValueByFraction(&mUnk_afc, mPowerRecord->mUnk_3c, 0x100, 0x1000, 0x10);
     if (func_ov010_02107e44_inline1(mAnimationIndex, 0x11)) {

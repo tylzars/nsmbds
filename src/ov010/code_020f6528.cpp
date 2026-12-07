@@ -120,7 +120,7 @@ BOOL SegmentChain::TryFindCarried() {
     if (horizontalLimit > mPos.x) {
         return 0;
     }
-    boundsEntry = mBounds.mUnk_0c[0];
+    boundsEntry = mBounds.mAttachedContacts[0];
     for (; boundsEntry != 0; boundsEntry = boundsEntry->mNextAttached[0]) {
         owner = boundsEntry->mOwner;
         if (owner != 0) {

@@ -197,4 +197,4 @@ Unk0217b918Fn data_ov080_0217db10 = &UnkStruct_0217b918::func_ov080_0217bad0;
 const s32 data_ov080_0217d2e0[4] = {0x20000, 0x10000, 0x20000, 0x20000};
 const u16 data_ov080_0217d2f0[8] = {0xf0, 0x12c, 0xf0, 0x12c, 0xf0, 0xb4, 0xf0, 0x12c};
 const s32 data_ov080_0217d2d0[4] = {0x20000, 0x20000, 0x18000, 0x10000};
-Unk0204c9a4W data_ov080_0217d810 = {{func_ov080_0217bfb4, 0x3f, 0x4d}, func_ov080_0217bf9c};
+ProcessKindRecord data_ov080_0217d810 = {{func_ov080_0217bfb4, 0x3f, 0x4d}, func_ov080_0217bf9c};

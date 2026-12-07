@@ -28,7 +28,7 @@
 
 inline Vector::Vector() {}
 
-Unk0204c9a4W data_ov088_02181f00 = {{func_ov088_0217e4c8, 0xe6, 0xc1}, func_ov088_0217dcb8};
+ProcessKindRecord data_ov088_02181f00 = {{func_ov088_0217e4c8, 0xe6, 0xc1}, func_ov088_0217dcb8};
 Unk0201bc50A data_ov088_02181f0c[2] = {{-0x10000, 0, 0, 0x10000, 0, 0, 0}, {0x10000, 0, 0, 0, -0x10000, 0, 0}};
 
 Process *func_ov088_0217e4c8(void) {

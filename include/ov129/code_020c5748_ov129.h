@@ -5,7 +5,7 @@
 #include "ov129/code_020bcfc4_ov129.h"
 #include "main/code_020030d8.h"
 
-struct Unk02044280;
+struct TouchPoint;
 class UnkStruct_020c3ab0;
 
 extern u16 data_ov129_021189fc[512];
@@ -104,4 +104,4 @@ void func_ov129_020c5748(void);
 void func_ov129_020c58e4(void);
 void func_ov129_020c5930(s32 a);
 void func_ov129_020c598c(UnkStruct_020c3ab0 *a, s32 b);
-UnkStruct_020c3ab0 *func_ov129_020c5a38(Unk02044280 *a, Unk02044280 *b, s32 c);
+UnkStruct_020c3ab0 *func_ov129_020c5a38(TouchPoint *a, TouchPoint *b, s32 c);

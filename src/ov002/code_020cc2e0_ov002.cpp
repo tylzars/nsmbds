@@ -53,7 +53,7 @@ char data_ov002_020cd280[] = "WORLD";
 char data_ov002_020cd270[] = "SOUND";
 const u8 gChoiceBits[4] = {0, 1, 3, 0};
 char data_ov002_020cd224[] = "KEY";
-Unk0204c9a4V data_ov002_020cd298 = {func_ov002_020cd0e8, 2, 9};
+ProcessKind data_ov002_020cd298 = {func_ov002_020cd0e8, 2, 9};
 s32 data_ov002_020cd304;
 u8 data_ov002_020cd240[3][2] = {{0, 0}, {1, 0}, {0, 1}};
 void (UnkStruct_020cd2b8::*data_ov002_020cd308[2])() = {&UnkStruct_020cd2b8::func_ov002_020cc514,

@@ -487,4 +487,4 @@ static Init sInit;
 const s16 gAnglePerFrameBySide[2] = {0x200, -0x200};
 const Vec3 gJointOffset = {-0x10000, 0xa000, 0};
 s16 gAngleBySide[2] = {0, -0x8000};
-Unk0204c9a4W data_ov118_0218feec = {{func_ov118_0218ecbc, 0xd2, 0x100}, LoadWTurntableNsbmd};
+ProcessKindRecord data_ov118_0218feec = {{func_ov118_0218ecbc, 0xd2, 0x100}, LoadWTurntableNsbmd};

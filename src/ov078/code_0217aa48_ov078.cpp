@@ -205,7 +205,7 @@ s32 UnkStruct_0217b4d4::AdvanceOnExecute() {
     return TRUE;
 }
 
-Unk0204c9a4W data_ov078_0217b4c0 = {{func_ov078_0217b1bc, 0x3d, 0x4b}, func_ov078_0217b1a4};
+ProcessKindRecord data_ov078_0217b4c0 = {{func_ov078_0217b1bc, 0x3d, 0x4b}, func_ov078_0217b1a4};
 const s32 data_ov078_0217b2c8[3] = {0x40000, 0x30000, 0x20000};
 const s32 data_ov078_0217b2bc[3] = {-0x28000, 0x38000, 0x38000};
 const s32 data_ov078_0217b2d4[3] = {-0x40000, -0xb0000, -0x80000};

@@ -537,8 +537,8 @@ s32 KoopaKey::DrawObject() {
 Unk021469c4Fn data_ov040_02146c40 = func_ov040_02144e80_inline1();
 Unk021469c4Fn data_ov040_02146c50 = func_ov040_02144e80_inline2();
 Unk021469c4Fn data_ov040_02146c48 = func_ov040_02144e80_inline3();
-const Unk0216c014 data_ov040_021464b0 = {0, 0xc000, 0x8000};
-const Unk0216c014 data_ov040_021464bc = {0, 0, 0};
+const TileBoundsRecord data_ov040_021464b0 = {0, 0xc000, 0x8000};
+const TileBoundsRecord data_ov040_021464bc = {0, 0, 0};
 const ColliderParams data_ov040_021464c8 = {0, 0x12000, 0xc000, 0x12000, 6, 0, 3, 0xfffe, 0, 0};
 const s32 data_ov040_021464e4[8][3] = {{0x2e8000, 0xffe30000, 0},
                                        {0x388000, 0xfff20000, 0},
@@ -548,4 +548,4 @@ const s32 data_ov040_021464e4[8][3] = {{0x2e8000, 0xffe30000, 0},
                                        {0, 0, 0},
                                        {0, 0, 0},
                                        {0, 0, 0}};
-Unk0204c9a4W data_ov040_021469b0 = {{func_ov040_021462ec, 0x5d, 0x79}, LoadKoopaKeyNsbmd};
+ProcessKindRecord data_ov040_021469b0 = {{func_ov040_021462ec, 0x5d, 0x79}, LoadKoopaKeyNsbmd};

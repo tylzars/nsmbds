@@ -17,7 +17,7 @@
 #include "code_02059220.h"
 #include "code_0205a094.h"
 
-Unk0204c9a4W data_ov054_0216dec4 = {{func_ov054_0215b6f0, 0x104, 0x104}, func_ov054_0215b69c};
+ProcessKindRecord data_ov054_0216dec4 = {{func_ov054_0215b6f0, 0x104, 0x104}, func_ov054_0215b69c};
 
 inline Vector::Vector() {}
 
@@ -125,8 +125,8 @@ BOOL UnkStruct_0216ded8::func_ov054_0215b358(s32 a) {
 
 BOOL UnkStruct_0216ded8::func_ov054_0215b308(s32 a) {
     if (mCurrentFuncStep == 0) {
-        mUnk_6c0.mUnk_6b = 0;
-        mUnk_6c0.mUnk_6b = 0x10;
+        mUnk_6c0.mOptionFlags = 0;
+        mUnk_6c0.mOptionFlags = 0x10;
         mUnk_5f4 = 1;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
@@ -137,8 +137,8 @@ BOOL UnkStruct_0216ded8::func_ov054_0215b308(s32 a) {
 
 BOOL UnkStruct_0216ded8::func_ov054_0215b270(s32 a) {
     if (mCurrentFuncStep == 0) {
-        mUnk_6c0.mUnk_6b = 0;
-        mUnk_6c0.mUnk_6b = 0x10;
+        mUnk_6c0.mOptionFlags = 0;
+        mUnk_6c0.mOptionFlags = 0x10;
         mUnk_5f5 = 1;
         mUnk_5f8 = 0;
         mUnk_5fc = a;
@@ -213,7 +213,7 @@ BOOL UnkStruct_0216ded8::func_ov054_0215b024(s32 a) {
     return 1;
 }
 
-extern "C" const Unk0216c014 data_ov054_0216c13c = {0xc0000000, 0, 0x20000};
+extern "C" const TileBoundsRecord data_ov054_0216c13c = {0xc0000000, 0, 0x20000};
 
 BOOL UnkStruct_0216ded8::func_ov054_0215acd0(s32 a) {
     Unk0216ded8Fn v1 = &UnkStruct_0216ded8::func_ov054_0215b43c;
@@ -334,17 +334,17 @@ s32 UnkStruct_0216ded8::TryInitOnCreate() {
 }
 
 void UnkStruct_0216ded8::func_ov054_0215a9ec() {
-    Unk020ab18cA v1;
-    v1.mUnk_00 = -0x8000;
-    v1.mUnk_04 = 0xf000;
-    v1.mUnk_08 = 0x6000;
-    v1.mUnk_0c = 0;
+    BoundsRecord v1;
+    v1.mLeft = -0x8000;
+    v1.mTop = 0xf000;
+    v1.mRight = 0x6000;
+    v1.mBottom = 0;
     v1.mUnk_10 = func_ov054_0215a6f4;
-    v1.mUnk_14 = (Unk020abcfcFn) func_ov054_0215a8d8;
-    v1.mUnk_18 = (Unk020abcfcFn) func_ov054_0215a540;
+    v1.mUndersideContactFunc = (Unk020abcfcFn) func_ov054_0215a8d8;
+    v1.mSideContactFunc = (Unk020abcfcFn) func_ov054_0215a540;
     mUnk_6c0.InitFromRecord(this, &v1, 0, 0, &mScale);
     mUnk_6c0.mUnk_60 = 0x40000;
-    mUnk_6c0.mUnk_6b = 0x10;
+    mUnk_6c0.mOptionFlags = 0x10;
     mUnk_6c0.AddToList();
 }
 
@@ -499,7 +499,7 @@ BOOL UnkStruct_0216ded8::AdvanceNormalState() {
         func_ov054_0215a29c();
     }
     if (mCallbackTimer <= 0) {
-        if ((mUnk_6c0.mUnk_64 & 0x20000000) != 0) {
+        if ((mUnk_6c0.mContactFlags & 0x20000000) != 0) {
             u8 v8 = data_ov000_020ca850 & 0x24;
             s32 v7 = gCurrentSlot;
             if (v8 != 0) {
@@ -605,10 +605,10 @@ s32 UnkStruct_0216ded8::DrawObject() {
     return 1;
 }
 
-extern "C" const Unk0216c014 data_ov054_0216c148 = {0xc0000000, 0x18000, 0x8000};
+extern "C" const TileBoundsRecord data_ov054_0216c148 = {0xc0000000, 0x18000, 0x8000};
 extern "C" const s32 gWaveHoldTimerStartValues[3] = {0, 0x180, 0x199};
 extern "C" const u16 gChildKindIds[4] = {0x6b, 0x42, 0x6c, 0};
-extern "C" const Unk0216c014 data_ov054_0216c160 = {0xc0000000, 0, -65536};
+extern "C" const TileBoundsRecord data_ov054_0216c160 = {0xc0000000, 0, -65536};
 
 void UnkStruct_0216ded8::NotifyEndRequested() {}
 

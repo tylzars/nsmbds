@@ -160,16 +160,16 @@ const s16 gMoveVelocityXByFacing[2] = {0x800, -0x800};
 const u8 gTransientInitByteByTileValue[4] = {5, 2, 1, 6};
 const s16 gPushVelocityXByFacing[2] = {0x2800, -0x2800};
 const s16 gYawPerCallByFacing[2] = {0x400, -0x400};
-const Unk0216c014 data_ov042_021519f8 = {0, 0, 0};
-const Unk0216c014 data_ov042_02151a04 = {0, 0x6000, 0x6000};
-const Unk0216c014 data_ov042_021519ec = {0, 0, 0x10000};
+const TileBoundsRecord data_ov042_021519f8 = {0, 0, 0};
+const TileBoundsRecord data_ov042_02151a04 = {0, 0x6000, 0x6000};
+const TileBoundsRecord data_ov042_021519ec = {0, 0, 0x10000};
 const s32 gStartVelocityXByKind[4] = {0, 0, -0x800, 0x800};
 const s32 gStartVelocityYByKind[4] = {0x800, -0x800, 0, 0};
 const ColliderParams gBombheiColliderParams = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
 const u16 gExplosionTileOffsets[18] = {0xfff0, 0,      0x10,   0xfff0, 0, 0x10, 0xfff0, 0,    0x10,
                                        0xfff0, 0xfff0, 0xfff0, 0,      0, 0,    0x10,   0x10, 0x10};
 
-Unk0204c9a4W gBombheiRecord = {{CreateBombhei, 0x23, 0x30}, LoadBombheiFiles};
+ProcessKindRecord gBombheiRecord = {{CreateBombhei, 0x23, 0x30}, LoadBombheiFiles};
 
 static inline BOOL func_ov042_0214c758_inline(Unk0214bcecFn *a, Unk0214bcecFn b) {
     return *a == b;

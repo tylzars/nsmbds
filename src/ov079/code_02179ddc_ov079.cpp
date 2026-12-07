@@ -676,11 +676,11 @@ s32 Moray::TryInitOnCreate() {
         mPos.x = mPos.x + gMorayStartOffsetX[mFacing];
         mRectId = params >> 8;
         mBoundToRect = boundToRect;
-        mTileBoundsRecord.mUnk_00 = 0x96002001;
-        mTileBoundsRecord.mUnk_04 = -0x24000;
-        mTileBoundsRecord.mUnk_08 = 0x3c000;
-        mTileBoundsRecord.mUnk_0c = data_ov079_0217c0dc[mFacing];
-        mUnk_1d0.SetBoundsFromObject(this, 0, 0, (Unk0216c014 *) &mTileBoundsRecord, 0);
+        mTileBoundsRecord.mFlags = 0x96002001;
+        mTileBoundsRecord.mFirst = -0x24000;
+        mTileBoundsRecord.mSecond = 0x3c000;
+        mTileBoundsRecord.mThird = data_ov079_0217c0dc[mFacing];
+        mUnk_1d0.SetBoundsFromObject(this, 0, 0, (TileBoundsRecord *) &mTileBoundsRecord, 0);
     } else {
         if (mKind == 0) {
             mPos.x = mPos.x + data_ov079_0217c0d4[mFacing];
@@ -894,9 +894,9 @@ s32 Moray::TryInitOnCreate() {
     return TRUE;
 }
 
-Unk0204c9a4W data_ov079_0217c1c0 = {{CreateMoray, 0x4b, 0x57}, LoadMorayFiles};
+ProcessKindRecord data_ov079_0217c1c0 = {{CreateMoray, 0x4b, 0x57}, LoadMorayFiles};
 
-Unk0204c9a4W data_ov079_0217c1cc = {{CreateMorayBig, 0x4c, 0x58}, LoadMorayFiles};
+ProcessKindRecord data_ov079_0217c1cc = {{CreateMorayBig, 0x4c, 0x58}, LoadMorayFiles};
 const s16 gMorayRotationByFacing[2] = {0x4000, -0x4000};
 const s32 data_ov079_0217c0d4[2] = {0x40000, 0x40000};
 const s32 gMorayMoveVelocity[2] = {0x800, -0x800};

@@ -105,7 +105,7 @@ void UnkStruct_0218c4d0::InitFromRecordAndAddToList() {
     v4->mPos.z = mPos.z;
     Vector v2(0x1000, 0x1000, 0x1000);
     mUnk_038.InitFromRecord(mOwner, &data_ov109_0218c644, 0, 0, &v2);
-    mUnk_038.mUnk_6b = 4;
+    mUnk_038.mOptionFlags = 4;
     mUnk_038.AddToList();
     v4 = mOwner;
     v4->mPos.x = v1.x;
@@ -175,7 +175,7 @@ void UnkStruct_0218ac40::InitFromRecordAndAddToList() {
     v5->mPos.z = v2.z;
     Vector v3(0x1000, 0x1000, 0x1000);
     mUnk_02c.InitFromRecord(mOwner, &data_ov109_0218c660, 0, 0, &v3);
-    mUnk_02c.mUnk_6b = 4;
+    mUnk_02c.mOptionFlags = 4;
     mUnk_02c.AddToList();
     v5 = mOwner;
     v5->mPos.x = v1.x;
@@ -1120,9 +1120,9 @@ BOOL UnkStruct_0218ba40::IsOutsideView() {
 
 const s32 gDirectionOffsetX[5] = {0, 0, 0, -1, 1};
 const s32 gDirectionOffsetY[5] = {0, 1, -1, 0, 0};
-Unk0204c9a4W data_ov109_0218c638 = {{func_ov109_0218c558, 0xd6, 0x114}, func_ov109_0218b7e0};
-Unk020ab18cA data_ov109_0218c660 = {0, 0, 0x10000, -0x10000, 0, 0, 0};
-Unk020ab18cA data_ov109_0218c644 = {0,
+ProcessKindRecord data_ov109_0218c638 = {{func_ov109_0218c558, 0xd6, 0x114}, func_ov109_0218b7e0};
+BoundsRecord data_ov109_0218c660 = {0, 0, 0x10000, -0x10000, 0, 0, 0};
+BoundsRecord data_ov109_0218c644 = {0,
                                     0,
                                     0x10000,
                                     -0x10000,

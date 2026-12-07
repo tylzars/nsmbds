@@ -16,7 +16,7 @@ TtlBird *data_ov009_020dc1a0;
 
 const Unk020d9930 data_ov009_020d9930[2] = {{0x28, -30, 0x6500}, {0x32, -40, -0x6000}};
 
-Unk0204c9a4W data_ov009_020db134 = {{func_ov009_020d95f8, 0x139, 0x130}, LoadTtlBirdFiles};
+ProcessKindRecord data_ov009_020db134 = {{func_ov009_020d95f8, 0x139, 0x130}, LoadTtlBirdFiles};
 
 Unk020d8fe8Fn data_ov009_020dc1a4[4] = {
     &TtlBirdEntry::StartWhenChildrenShown,

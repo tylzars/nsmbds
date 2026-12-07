@@ -146,4 +146,4 @@ s32 BalanceA::Release() {
     return 1;
 }
 
-Unk0204c9a4W data_ov048_02148920 = {{func_ov048_02147c20, 0xaa, 0xd1}, LoadBalanceANsbmd};
+ProcessKindRecord data_ov048_02148920 = {{func_ov048_02147c20, 0xaa, 0xd1}, LoadBalanceANsbmd};

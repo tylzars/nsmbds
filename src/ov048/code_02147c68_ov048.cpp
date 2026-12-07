@@ -267,7 +267,7 @@ s32 UnkStruct_02148a5c::DrawObject() {
     return 1;
 }
 
-Unk0204c9a4W data_ov048_02148a48 = {{func_ov048_0214869c, 0x39, 0x47}, func_ov048_02148680};
+ProcessKindRecord data_ov048_02148a48 = {{func_ov048_0214869c, 0x39, 0x47}, func_ov048_02148680};
 
 const u16 data_ov048_02148700[2] = {0, 0x20};
 const ColliderParams data_ov048_02148704 = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0x83, 4, 0, func_ov000_02098c78};

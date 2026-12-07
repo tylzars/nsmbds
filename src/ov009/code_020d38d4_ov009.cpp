@@ -40,7 +40,7 @@ static inline void func_ov009_020daaec_inline2(s32 a, const Vector &v) {
     func_ov000_020a3c40(a, &x);
 }
 
-Unk0204c9a4V data_ov009_020daadc = {func_ov009_020d3d74, 0x143, 3};
+ProcessKind data_ov009_020daadc = {func_ov009_020d3d74, 0x143, 3};
 
 Process *func_ov009_020d3d74(void) {
     return new OrthographicCamera();

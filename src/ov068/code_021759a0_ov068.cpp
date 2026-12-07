@@ -263,13 +263,13 @@ void UnkStruct_02179194::StartSlide() {
     Unk02179194Fn f = func_ov068_021759a0_inline5();
     BOOL e = mCurrentFunc == f;
     if (e != 0) {
-        mUnk_558.mUnk_00 = mUnk_558.mUnk_00 | 0x2400000;
-        mUnk_570.mUnk_00 = mUnk_570.mUnk_00 | 0x2400000;
+        mUnk_558.mFlags = mUnk_558.mFlags | 0x2400000;
+        mUnk_570.mFlags = mUnk_570.mFlags | 0x2400000;
         mUnk_1d0.SetBoundsFromObject(this, &data_ov068_02178fa4, &mUnk_558, &mUnk_570, 0);
         mUnk_1d0.mOwnerSlot = -1;
     } else {
-        mUnk_558.mUnk_00 = mUnk_558.mUnk_00 | 0x2700000;
-        mUnk_570.mUnk_00 = mUnk_570.mUnk_00 | 0x2700000;
+        mUnk_558.mFlags = mUnk_558.mFlags | 0x2700000;
+        mUnk_570.mFlags = mUnk_570.mFlags | 0x2700000;
         mUnk_1d0.SetBoundsFromObject(this, &data_ov000_020c1fa8, &mUnk_558, &mUnk_570, 0);
         mUnk_1d0.mOwnerSlot = mOwnerSlot;
     }
@@ -283,9 +283,9 @@ void UnkStruct_02179194::StartSlide() {
 
 void UnkStruct_02179194::StopSlide() {
     ReactiveObject::StopSlide();
-    mUnk_558.mUnk_00 = mUnk_558.mUnk_00 & ~0x2700000;
-    mUnk_564.mUnk_00 = mUnk_564.mUnk_00 & ~0x300000;
-    mUnk_570.mUnk_00 = mUnk_570.mUnk_00 & ~0x2700000;
+    mUnk_558.mFlags = mUnk_558.mFlags & ~0x2700000;
+    mUnk_564.mFlags = mUnk_564.mFlags & ~0x300000;
+    mUnk_570.mFlags = mUnk_570.mFlags & ~0x2700000;
     mUnk_1d0.SetBoundsFromObject(this, &mUnk_564, &mUnk_558, &mUnk_570, 0);
     mUnk_1d0.mOwnerSlot = -1;
     mUnk_3df = 0;
@@ -328,9 +328,9 @@ BOOL UnkStruct_02179194::AdvanceBeingCarriedState() {
 
 void UnkStruct_02179194::StartBeingThrown() {
     ReactiveObject::StartBeingThrown();
-    mUnk_558.mUnk_00 = mUnk_558.mUnk_00 | 0x2700000;
-    mUnk_564.mUnk_00 = mUnk_564.mUnk_00 | 0x300000;
-    mUnk_570.mUnk_00 = mUnk_570.mUnk_00 | 0x2700000;
+    mUnk_558.mFlags = mUnk_558.mFlags | 0x2700000;
+    mUnk_564.mFlags = mUnk_564.mFlags | 0x300000;
+    mUnk_570.mFlags = mUnk_570.mFlags | 0x2700000;
     mUnk_1d0.mOwnerSlot = mOwnerSlot;
     mFlags = mFlags | 1;
     if (mUnk_580 != 0) {
@@ -342,9 +342,9 @@ void UnkStruct_02179194::StartBeingThrown() {
 
 void UnkStruct_02179194::StopBeingThrown() {
     ReactiveObject::StopBeingThrown();
-    mUnk_558.mUnk_00 = mUnk_558.mUnk_00 & ~0x2700000;
-    mUnk_564.mUnk_00 = mUnk_564.mUnk_00 & ~0x300000;
-    mUnk_570.mUnk_00 = mUnk_570.mUnk_00 & ~0x2700000;
+    mUnk_558.mFlags = mUnk_558.mFlags & ~0x2700000;
+    mUnk_564.mFlags = mUnk_564.mFlags & ~0x300000;
+    mUnk_570.mFlags = mUnk_570.mFlags & ~0x2700000;
     mUnk_1d0.mOwnerSlot = -1;
 }
 
@@ -701,10 +701,10 @@ const s16 data_ov068_02178f78[2] = {0x1800, -0x1800};
 const s16 data_ov068_02178f74[2] = {-0x6000, 0x6000};
 const u16 data_ov068_02178f70[2] = {0xa00, 0xf600};
 const s16 data_ov068_02178f7c[2] = {0x800, -0x800};
-const Unk0216c014 data_ov068_02178f80 = {0x0, 0x0, 0xc000};
-const Unk0216c014 data_ov068_02178f8c = {0x0, 0x0, 0x0};
-const Unk0216c014 data_ov068_02178f98 = {0x0, 0x6000, 0x6000};
-const Unk0216c014 data_ov068_02178fa4 = {0x1, -0x3000, 0x2000, {0x0}};
+const TileBoundsRecord data_ov068_02178f80 = {0x0, 0x0, 0xc000};
+const TileBoundsRecord data_ov068_02178f8c = {0x0, 0x0, 0x0};
+const TileBoundsRecord data_ov068_02178f98 = {0x0, 0x6000, 0x6000};
+const TileBoundsRecord data_ov068_02178fa4 = {0x1, -0x3000, 0x2000, {0x0}};
 const ColliderParams data_ov068_02178fb4 = {0x0, 0x7800, 0x8000, 0x7800, 0x4,
                                             0x0, 0x93,   0xfffc, 0x0,    func_ov000_02098c78};
-Unk0204c9a4W data_ov068_02179180 = {{func_ov068_021775b4, 0x36, 0x44}, LoadMetBodyMetShellNsbmdAndMetNsbca};
+ProcessKindRecord data_ov068_02179180 = {{func_ov068_021775b4, 0x36, 0x44}, LoadMetBodyMetShellNsbmdAndMetNsbca};

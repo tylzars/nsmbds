@@ -66,8 +66,8 @@ public:
 extern const s32 data_ov036_02143560[2];
 extern const s32 data_ov036_02143568[2];
 extern const s32 data_ov036_02143570[2];
-extern const Unk0216c014 data_ov036_02143578;
-extern const Unk0216c014 data_ov036_02143584;
+extern const TileBoundsRecord data_ov036_02143578;
+extern const TileBoundsRecord data_ov036_02143584;
 extern const ColliderParams data_ov036_02143590;
 extern Unk02143784Fn data_ov036_021438a0;
 extern Unk02143784Fn data_ov036_021438a8;

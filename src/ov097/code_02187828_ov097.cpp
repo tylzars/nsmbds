@@ -337,4 +337,4 @@ s32 UnkStruct_02188aac::Release() {
 
 const s16 data_ov097_021886e4[2] = {-0x400, 0x400};
 const s32 data_ov097_021886e8[2] = {0x800, -0x800};
-Unk0204c9a4W data_ov097_02188a98 = {{func_ov097_021884d8, 0xb8, 0xdf}, LoadWNegiNsbmdAndWBouNsbtx};
+ProcessKindRecord data_ov097_02188a98 = {{func_ov097_021884d8, 0xb8, 0xdf}, LoadWNegiNsbmdAndWBouNsbtx};

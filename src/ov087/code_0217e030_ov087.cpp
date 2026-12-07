@@ -314,10 +314,10 @@ const ColliderParams data_ov087_0217f560[4] = {
     {-0x30000, 0x0, 0x30000, 0xe000, 4, 0, 0x3, 0xfffe, 0x0, 0},
 };
 
-Unk0204c9a4W data_ov087_0217f744 = {{func_ov087_0217ea04, 0x35, 0x43}, func_ov087_0217e9e8};
+ProcessKindRecord data_ov087_0217f744 = {{func_ov087_0217ea04, 0x35, 0x43}, func_ov087_0217e9e8};
 
-Unk0204c9a4W data_ov087_0217f75c = {{func_ov087_0217eb3c, 0x32, 0x40}, func_ov087_0217e9e8};
+ProcessKindRecord data_ov087_0217f75c = {{func_ov087_0217eb3c, 0x32, 0x40}, func_ov087_0217e9e8};
 
-Unk0204c9a4W data_ov087_0217f738 = {{func_ov087_0217ead4, 0x33, 0x41}, func_ov087_0217e9e8};
+ProcessKindRecord data_ov087_0217f738 = {{func_ov087_0217ead4, 0x33, 0x41}, func_ov087_0217e9e8};
 
-Unk0204c9a4W data_ov087_0217f750 = {{func_ov087_0217ea6c, 0x34, 0x42}, func_ov087_0217e9e8};
+ProcessKindRecord data_ov087_0217f750 = {{func_ov087_0217ea6c, 0x34, 0x42}, func_ov087_0217e9e8};

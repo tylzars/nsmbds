@@ -65,15 +65,15 @@ static inline Unk0216e058Fn func_ov054_0215b778_inline10() {
     return &UnkStruct_0216e058::func_ov054_0215ccfc;
 }
 
-Unk0204c9a4W data_ov054_0216e044 = {{func_ov054_0215d1ac, 0x105, 0x105}, func_ov054_0215d148};
+ProcessKindRecord data_ov054_0216e044 = {{func_ov054_0215d1ac, 0x105, 0x105}, func_ov054_0215d148};
 
 extern "C" const s8 data_ov054_0216c1b0[2][10] = {{0, 0, 0, 3, 3, 3, 2, 1, 1, 1}, {0, 0, 3, 3, 4, 4, 4, 4, 1, 1}};
-extern "C" const Unk0216c014 data_ov054_0216c18c = {0xc0000000, 0x18000, 0x8000};
+extern "C" const TileBoundsRecord data_ov054_0216c18c = {0xc0000000, 0x18000, 0x8000};
 extern "C" const Vec3 data_ov054_0216c198 = {-1073741824, 0x18000, 0x8000};
 extern "C" const s32 data_ov054_0216c1a4[3] = {0, 0x180, 0x199};
 extern "C" const u8 data_ov054_0216c16c[8] = {4, 5, 3, 6, 7, 0, 0, 0};
-extern "C" const Unk0216c014 data_ov054_0216c174 = {0xc0000000, 0, -65536};
-extern "C" const Unk0216c014 data_ov054_0216c180 = {0xc0000000, 0, 0x20000};
+extern "C" const TileBoundsRecord data_ov054_0216c174 = {0xc0000000, 0, -65536};
+extern "C" const TileBoundsRecord data_ov054_0216c180 = {0xc0000000, 0, 0x20000};
 
 inline Vector::Vector() {}
 
@@ -196,8 +196,8 @@ BOOL UnkStruct_0216e058::func_ov054_0215ccfc(s32 a) {
 
 BOOL UnkStruct_0216e058::func_ov054_0215ccb4() {
     if (mCurrentFuncStep == 0) {
-        mUnk_70c.mUnk_6b = 0;
-        mUnk_70c.mUnk_6b = 16;
+        mUnk_70c.mOptionFlags = 0;
+        mUnk_70c.mOptionFlags = 16;
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
@@ -286,7 +286,7 @@ s32 UnkStruct_0216e058::func_ov054_0215c824() {
     static TileContact v1;
     Vec3 v2 = data_ov054_0216c198;
     for (s32 v3 = 0; v3 < 2; v3++) {
-        v1.SetBoundsFromObject(this, 0, 0, (Unk0216c014 *) &v2, 0);
+        v1.SetBoundsFromObject(this, 0, 0, (TileBoundsRecord *) &v2, 0);
         u32 v4 = -0x1000;
         if (v1.func_01ffe778(&v4, 0) != 0) {
             return 0;
@@ -387,17 +387,17 @@ void UnkStruct_0216e058::func_ov054_0215c490() {
 }
 
 void UnkStruct_0216e058::func_ov054_0215c3f4() {
-    Unk020ab18cA v1;
-    v1.mUnk_00 = -0x8000;
-    v1.mUnk_04 = 0xf000;
-    v1.mUnk_08 = 0x6000;
-    v1.mUnk_0c = 0;
+    BoundsRecord v1;
+    v1.mLeft = -0x8000;
+    v1.mTop = 0xf000;
+    v1.mRight = 0x6000;
+    v1.mBottom = 0;
     v1.mUnk_10 = func_ov054_0215c184;
-    v1.mUnk_14 = (Unk020abcfcFn) func_ov054_0215c368;
-    v1.mUnk_18 = (Unk020abcfcFn) func_ov054_0215bfd0;
+    v1.mUndersideContactFunc = (Unk020abcfcFn) func_ov054_0215c368;
+    v1.mSideContactFunc = (Unk020abcfcFn) func_ov054_0215bfd0;
     mUnk_70c.InitFromRecord(this, &v1, 0, 0, &mScale);
     mUnk_70c.mUnk_60 = 0x40000;
-    mUnk_70c.mUnk_6b = 16;
+    mUnk_70c.mOptionFlags = 16;
     mUnk_70c.AddToList();
 }
 
@@ -538,7 +538,7 @@ void func_ov054_0215bfd0(UnkStruct_0216e058 *a, SlotPlayer *b) {
 BOOL UnkStruct_0216e058::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     if (mUnk_647 <= 0) {
-        if ((mUnk_70c.mUnk_64 & 0x20000000) != 0) {
+        if ((mUnk_70c.mContactFlags & 0x20000000) != 0) {
             s32 v1 = gCurrentSlot;
             if ((u8) (data_ov000_020ca850 & 0x24) != 0) {
                 return 1;

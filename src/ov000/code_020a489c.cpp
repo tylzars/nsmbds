@@ -313,8 +313,8 @@ void TileContact::ResetResult() {
     mUnk_54.z = 0;
 }
 
-void TileContact::SetBoundsFromObject(ReactiveObject *a, const Unk0216c014 *b, const Unk0216c014 *c,
-                                      const Unk0216c014 *d, const Unk0216c014 *e) {
+void TileContact::SetBoundsFromObject(ReactiveObject *a, const TileBoundsRecord *b, const TileBoundsRecord *c,
+                                      const TileBoundsRecord *d, const TileBoundsRecord *e) {
     mOwner = a;
     mTopBounds = b;
     mUndersideBounds = c;
@@ -326,8 +326,9 @@ void TileContact::SetBoundsFromObject(ReactiveObject *a, const Unk0216c014 *b, c
     mOwnerSlot = *mOwnerSlotPtr;
 }
 
-void TileContact::SetBoundsFromPointers(Vector *a, Vector *b, s8 *c, const Unk0216c014 *d, const Unk0216c014 *e,
-                                        const Unk0216c014 *f, const Unk0216c014 *g) {
+void TileContact::SetBoundsFromPointers(Vector *a, Vector *b, s8 *c, const TileBoundsRecord *d,
+                                        const TileBoundsRecord *e, const TileBoundsRecord *f,
+                                        const TileBoundsRecord *g) {
     mOwner = 0;
     mTopBounds = d;
     mUndersideBounds = e;
@@ -341,23 +342,23 @@ void TileContact::SetBoundsFromPointers(Vector *a, Vector *b, s8 *c, const Unk02
 
 BOOL func_ov000_020aaf30(void *a, Vector *b) {
     TileContact *t = (TileContact *) a;
-    const Unk0216c014 *p = t->mTopBounds;
+    const TileBoundsRecord *p = t->mTopBounds;
     if (p != 0) {
-        switch (p->mUnk_00 & 1) {
+        switch (p->mFlags & 1) {
             case 0:
-                b->x = p->mUnk_04;
-                b->y = t->mTopBounds->mUnk_04;
-                b->z = t->mTopBounds->mUnk_08;
+                b->x = p->mFirst;
+                b->y = t->mTopBounds->mFirst;
+                b->z = t->mTopBounds->mSecond;
                 break;
             case 1:
-                if (p->mUnk_04 < p->mUnk_08) {
-                    b->x = p->mUnk_04;
-                    b->y = t->mTopBounds->mUnk_08;
+                if (p->mFirst < p->mSecond) {
+                    b->x = p->mFirst;
+                    b->y = t->mTopBounds->mSecond;
                 } else {
-                    b->x = p->mUnk_08;
-                    b->y = t->mTopBounds->mUnk_04;
+                    b->x = p->mSecond;
+                    b->y = t->mTopBounds->mFirst;
                 }
-                b->z = t->mTopBounds->mUnk_0c[0];
+                b->z = t->mTopBounds->mThirdValues[0];
                 break;
         }
         return TRUE;
@@ -366,23 +367,23 @@ BOOL func_ov000_020aaf30(void *a, Vector *b) {
 }
 
 BOOL TileContact::TryGetUndersideBounds(Vector *a) {
-    const Unk0216c014 *p = mUndersideBounds;
+    const TileBoundsRecord *p = mUndersideBounds;
     if (p != 0) {
-        switch (p->mUnk_00 & 1) {
+        switch (p->mFlags & 1) {
             case 0:
-                a->x = p->mUnk_04;
-                a->y = mUndersideBounds->mUnk_04;
-                a->z = mUndersideBounds->mUnk_08;
+                a->x = p->mFirst;
+                a->y = mUndersideBounds->mFirst;
+                a->z = mUndersideBounds->mSecond;
                 break;
             case 1:
-                if (p->mUnk_04 < p->mUnk_08) {
-                    a->x = p->mUnk_04;
-                    a->y = mUndersideBounds->mUnk_08;
+                if (p->mFirst < p->mSecond) {
+                    a->x = p->mFirst;
+                    a->y = mUndersideBounds->mSecond;
                 } else {
-                    a->x = p->mUnk_08;
-                    a->y = mUndersideBounds->mUnk_04;
+                    a->x = p->mSecond;
+                    a->y = mUndersideBounds->mFirst;
                 }
-                a->z = mUndersideBounds->mUnk_0c[0];
+                a->z = mUndersideBounds->mThirdValues[0];
                 break;
         }
         return TRUE;
@@ -391,22 +392,22 @@ BOOL TileContact::TryGetUndersideBounds(Vector *a) {
 }
 
 BOOL TileContact::TryGetSideBounds(Vector *a, u32 b) {
-    const Unk0216c014 *p = mSideBounds;
+    const TileBoundsRecord *p = mSideBounds;
     if (p != 0) {
-        switch (p->mUnk_00 & 1) {
+        switch (p->mFlags & 1) {
             case 0:
-                a->x = p->mUnk_04;
-                a->y = mSideBounds->mUnk_08;
-                a->z = mSideBounds->mUnk_08;
+                a->x = p->mFirst;
+                a->y = mSideBounds->mSecond;
+                a->z = mSideBounds->mSecond;
                 break;
             case 1:
-                a->x = p->mUnk_0c[0];
-                if (mSideBounds->mUnk_04 < mSideBounds->mUnk_08) {
-                    a->y = mSideBounds->mUnk_04;
-                    a->z = mSideBounds->mUnk_08;
+                a->x = p->mThirdValues[0];
+                if (mSideBounds->mFirst < mSideBounds->mSecond) {
+                    a->y = mSideBounds->mFirst;
+                    a->z = mSideBounds->mSecond;
                 } else {
-                    a->y = mSideBounds->mUnk_08;
-                    a->z = mSideBounds->mUnk_04;
+                    a->y = mSideBounds->mSecond;
+                    a->z = mSideBounds->mFirst;
                 }
                 break;
         }
@@ -511,7 +512,7 @@ s32 func_ov000_020aab74(void *a, s32 b) {
 void TileContact::NopHandler() {}
 
 void TileContact::func_ov000_020aab44() {
-    if (mTopBounds->mUnk_00 & 0x20000) {
+    if (mTopBounds->mFlags & 0x20000) {
         return;
     }
     if (mVelocity->y <= 0) {
@@ -520,7 +521,7 @@ void TileContact::func_ov000_020aab44() {
 }
 
 void TileContact::func_ov000_020aab18() {
-    if (mTopBounds->mUnk_00 & 0x10000) {
+    if (mTopBounds->mFlags & 0x10000) {
         return;
     }
     if (mUnk_84 & 1) {
@@ -531,7 +532,7 @@ void TileContact::func_ov000_020aab18() {
 }
 
 void TileContact::func_ov000_020aaae4() {
-    if (mTopBounds->mUnk_00 & 0x10000) {
+    if (mTopBounds->mFlags & 0x10000) {
         return;
     }
     if (mUnk_84 & 1) {
@@ -554,7 +555,7 @@ u32 TileContact::RefreshContactFlags(u32 a) {
     t->mUnk_b0 &= ~2;
     t->mAttachedTo[1] = 0;
     if (t->mUndersideBounds != 0) {
-        f = t->mUndersideBounds->mUnk_00;
+        f = t->mUndersideBounds->mFlags;
         if (data_ov000_020cab18 != 0) {
             f &= ~0x1800;
         }
@@ -588,21 +589,21 @@ u32 TileContact::RefreshContactFlags(u32 a) {
     return r;
 }
 
-u32 TileContact::ProbeTilePoint(const Unk0216c014 *a, u32 b) {
-    u32 r = func_ov000_020aa3c4(a->mUnk_04, a->mUnk_08, b) & 0x7fffffff;
+u32 TileContact::ProbeTilePoint(const TileBoundsRecord *a, u32 b) {
+    u32 r = func_ov000_020aa3c4(a->mFirst, a->mSecond, b) & 0x7fffffff;
     Unk020abcfcF f;
     data_ov000_020cab10 = 0xffff;
     data_ov000_020cab0c = 0xffff;
     f.mUnk_08 = 0;
-    r |= func_ov000_020aa11c(a->mUnk_04, a->mUnk_08, b, &f);
+    r |= func_ov000_020aa11c(a->mFirst, a->mSecond, b, &f);
     if (f.mUnk_08 != 0 && (f.mUnk_08 & 0x40000)) {
         func_ov000_0209e7d0(f.mUnk_00, f.mUnk_04, f.mUnk_08 & 0xc3f, 0, 2, 0, mOwnerSlot, func_ov000_020a6ca8());
     }
-    func_ov000_020aa09c(r, a->mUnk_08, b);
+    func_ov000_020aa09c(r, a->mSecond, b);
     return r;
 }
 
-u32 TileContact::ProbeTileSpan(const Unk0216c014 *a, u32 b) {
+u32 TileContact::ProbeTileSpan(const TileBoundsRecord *a, u32 b) {
     s32 n1;
     u32 r;
     s32 v1;
@@ -613,15 +614,15 @@ u32 TileContact::ProbeTileSpan(const Unk0216c014 *a, u32 b) {
     s32 i;
     Unk020abcfcF f;
     r = 0;
-    v2 = a->mUnk_08;
-    p = a->mUnk_04;
+    v2 = a->mSecond;
+    p = a->mFirst;
     if (p < v2) {
         v1 = p;
     } else {
         v1 = v2;
         v2 = p;
     }
-    t = a->mUnk_0c[0];
+    t = a->mThirdValues[0];
     n1 = 0;
     n2 = 0;
     for (i = v1; i < v2; i += 0x10000) {
@@ -642,7 +643,7 @@ u32 TileContact::ProbeTileSpan(const Unk0216c014 *a, u32 b) {
     }
     data_ov000_020cab10 = 0xffff;
     data_ov000_020cab0c = 0xffff;
-    t = a->mUnk_0c[0];
+    t = a->mThirdValues[0];
     if (r & 0x80000000) {
         v1 -= 0x1000;
         v2 += 0x1000;
@@ -867,13 +868,13 @@ u32 TileContact::func_ov000_020a9f28(u32 a) {
     b = -y;
     x = mPosition->x;
     r = 0;
-    switch (mUndersideBounds->mUnk_00 & 1) {
+    switch (mUndersideBounds->mFlags & 1) {
         case 0:
-            b -= mUndersideBounds->mUnk_08;
+            b -= mUndersideBounds->mSecond;
             break;
 
         case 1:
-            b -= mUndersideBounds->mUnk_0c[0];
+            b -= mUndersideBounds->mThirdValues[0];
             break;
     }
 
@@ -926,13 +927,13 @@ u32 TileContact::func_ov000_020a9dd0(u32) {
     b = -y;
     x = mPosition->x;
     r = 0;
-    switch (mUndersideBounds->mUnk_00 & 1) {
+    switch (mUndersideBounds->mFlags & 1) {
         case 0:
-            b -= mUndersideBounds->mUnk_08;
+            b -= mUndersideBounds->mSecond;
             break;
 
         case 1:
-            b -= mUndersideBounds->mUnk_0c[0];
+            b -= mUndersideBounds->mThirdValues[0];
             break;
     }
 
@@ -1008,7 +1009,7 @@ u32 TileContact::func_ov000_020a9c8c() {
 u32 TileContact::func_ov000_020a9a58(Unk020a94c8D *a) {
     u32 t;
     u32 f;
-    const Unk0216c014 *p;
+    const TileBoundsRecord *p;
     Unk0201cd7c *q;
     u8 g;
     s32 v1;
@@ -1029,7 +1030,7 @@ u32 TileContact::func_ov000_020a9a58(Unk020a94c8D *a) {
     r |= t;
     if (mAttachedTo[0] != 0) {
         if (a->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
-            mAttachedTo[0]->mUnk_6a |= 1;
+            mAttachedTo[0]->mScanFlags |= 1;
         }
     }
     if (mUnk_24 != 0) {
@@ -1069,13 +1070,13 @@ u32 TileContact::func_ov000_020a9a58(Unk020a94c8D *a) {
     if ((mContactFlags & 0x1f40) == 0) {
         p = mTopBounds;
         r |= 0x800000;
-        h = p->mUnk_0c[0];
-        if (p->mUnk_04 < p->mUnk_08) {
-            v1 = p->mUnk_04;
-            v2 = p->mUnk_08;
+        h = p->mThirdValues[0];
+        if (p->mFirst < p->mSecond) {
+            v1 = p->mFirst;
+            v2 = p->mSecond;
         } else {
-            v1 = p->mUnk_08;
-            v2 = p->mUnk_04;
+            v1 = p->mSecond;
+            v2 = p->mFirst;
         }
         for (; v1 < v2; v1 += 0x10000) {
             if (GetTileValueAt((u16) ((mPosition->x + v1) >> 12), -(mPosition->y + h) >> 12) != 0xa000) {
@@ -1098,7 +1099,7 @@ u32 TileContact::func_ov000_020a94c8(Unk020a94c8D *a) {
     s32 y;
     u32 z;
     u32 g;
-    const Unk0216c014 *d;
+    const TileBoundsRecord *d;
     u32 e;
     u32 f;
     s32 h;
@@ -1132,18 +1133,18 @@ u32 TileContact::func_ov000_020a94c8(Unk020a94c8D *a) {
     e = 0;
     f = 0;
     x = 0;
-    q = d->mUnk_00;
+    q = d->mFlags;
     if (data_ov000_020cab18 != 0) {
         q &= ~0x1800;
     }
-    t = d->mUnk_08;
-    if (d->mUnk_04 < t) {
-        r = d->mUnk_04;
+    t = d->mSecond;
+    if (d->mFirst < t) {
+        r = d->mFirst;
     } else {
         r = t;
-        t = d->mUnk_04;
+        t = d->mFirst;
     }
-    y = mPosition->x + d->mUnk_0c[0] - 0x1000;
+    y = mPosition->x + d->mThirdValues[0] - 0x1000;
     s32 yy = mPosition->y;
     u = yy + r;
     v = yy + t;
@@ -1165,7 +1166,7 @@ u32 TileContact::func_ov000_020a94c8(Unk020a94c8D *a) {
     }
     w = 0;
     u = mPosition->y + r;
-    o = mPosition->x - d->mUnk_0c[0];
+    o = mPosition->x - d->mThirdValues[0];
     l = 0;
     for (; u < v; u += 0x10000) {
         if (func_ov000_020a75cc(o, u)) {
@@ -1193,7 +1194,7 @@ u32 TileContact::func_ov000_020a94c8(Unk020a94c8D *a) {
             }
         }
     }
-    n = d->mUnk_0c[0];
+    n = d->mThirdValues[0];
     s = r;
     u2 = 0;
     g = 0;
@@ -1329,13 +1330,13 @@ u32 TileContact::func_ov000_020a92c0(Unk020a94c8D *a) {
         }
     }
     mUnk_ab = 0;
-    c = mBodyBounds->mUnk_08;
-    b = mBodyBounds->mUnk_04;
+    c = mBodyBounds->mSecond;
+    b = mBodyBounds->mFirst;
     if (b >= c) {
         c = b;
     }
     e = mPosition->y;
-    d = mBodyBounds->mUnk_0c[0];
+    d = mBodyBounds->mThirdValues[0];
     b = mPosition->x;
     t = e + c;
     h = func_ov000_020a91dc(t, e + 0x1000, b + d, b - (d + 0x1000));
@@ -1429,8 +1430,8 @@ u32 TileContact::func_ov000_020a915c(s32 *a, u32 b) {
     return r;
 }
 
-u32 TileContact::SetupFromPointers(Vector *a, Vector *b, s8 *c, const Unk0216c014 *d, const Unk0216c014 *e,
-                                   const Unk0216c014 *f, UnkStruct_0201d9b8 *g, u8 h) {
+u32 TileContact::SetupFromPointers(Vector *a, Vector *b, s8 *c, const TileBoundsRecord *d, const TileBoundsRecord *e,
+                                   const TileBoundsRecord *f, UnkStruct_0201d9b8 *g, u8 h) {
     u32 r;
 
     mUnk_24 = g;
@@ -1603,7 +1604,7 @@ u32 TileContact::func_ov000_020a8c70() {
     u32 r;
 
     mUnk_b0 &= ~1;
-    v = mTopBounds->mUnk_00 & ~0x7c00000;
+    v = mTopBounds->mFlags & ~0x7c00000;
     r = func_01ffe8e0(v, 0);
     if (r == 0) {
         mSlopeIndex = 10;
@@ -1688,7 +1689,7 @@ u32 TileContact::func_ov000_020a8964() {
     data_ov000_020cab10 = 0xffff;
     data_ov000_020cab0c = 0xffff;
     mUnk_b0 &= ~2;
-    v = mUndersideBounds->mUnk_00;
+    v = mUndersideBounds->mFlags;
     r = func_ov000_020a9dd0(v & ~0x7c00000);
     if (r == 0) {
         v &= ~0x7c00000;
@@ -1774,7 +1775,7 @@ u32 TileContact::func_ov000_020a8680() {
 
     mUnk_b0 &= ~8;
     mPosition->x += 0x1000;
-    r = func_01ffe0e4(0, 0, mSideBounds->mUnk_00 & ~0x7c00000, 0, 0);
+    r = func_01ffe0e4(0, 0, mSideBounds->mFlags & ~0x7c00000, 0, 0);
     mContactFlags &= ~0x80000003;
     mContactFlags |= r;
     if (r != 0) {
@@ -1853,7 +1854,7 @@ u32 TileContact::func_ov000_020a83ac() {
 
     mUnk_b0 &= ~4;
     mPosition->x -= 0x1000;
-    r = func_01ffe0e4(0, 0, mSideBounds->mUnk_00 & ~0x7c00000, 1, 1);
+    r = func_01ffe0e4(0, 0, mSideBounds->mFlags & ~0x7c00000, 1, 1);
     mContactFlags &= ~0x80000003;
     mContactFlags |= r;
     if (r != 0) {
@@ -2087,10 +2088,10 @@ u32 TileContact::func_ov000_020a7c34(Vector *a) {
     s32 v2;
     s32 d;
     s32 z;
-    const Unk0216c014 *p = mTopBounds;
+    const TileBoundsRecord *p = mTopBounds;
     u16 u;
-    v1 = p->mUnk_08;
-    x = p->mUnk_04;
+    v1 = p->mSecond;
+    x = p->mFirst;
     r = 0;
     if (x < v1) {
         v2 = x;
@@ -2157,9 +2158,9 @@ u32 TileContact::func_ov000_020a7a4c(Vector *a) {
     u32 t;
     s32 e;
     s32 z;
-    const Unk0216c014 *p = mUndersideBounds;
-    s32 v1 = p->mUnk_08;
-    s32 x = p->mUnk_04;
+    const TileBoundsRecord *p = mUndersideBounds;
+    s32 v1 = p->mSecond;
+    s32 x = p->mFirst;
     s32 v2;
     u16 u;
     u16 w;
@@ -2179,7 +2180,7 @@ u32 TileContact::func_ov000_020a7a4c(Vector *a) {
     z = mPosition->z;
     u = d + v2 >> 12;
     u = (u16) u;
-    w = -(e + p->mUnk_0c[0] + 0x1000) >> 12;
+    w = -(e + p->mThirdValues[0] + 0x1000) >> 12;
     k = 16;
     t = GetTileValueAt(u, w) & ~0xe0;
     t = (s32) t;
@@ -2222,7 +2223,7 @@ u32 TileContact::func_ov000_020a7a4c(Vector *a) {
 }
 
 u32 TileContact::func_ov000_020a7818(Vector *a, s32 b) {
-    const Unk0216c014 *p = mSideBounds;
+    const TileBoundsRecord *p = mSideBounds;
     s32 x;
     s32 d;
     s32 e;
@@ -2238,15 +2239,15 @@ u32 TileContact::func_ov000_020a7818(Vector *a, s32 b) {
     s32 m;
     s32 n;
     s32 c;
-    v1 = p->mUnk_08;
-    x = p->mUnk_04;
+    v1 = p->mSecond;
+    x = p->mFirst;
     if (x < v1) {
         v2 = x;
     } else {
         v2 = v1;
         v1 = x;
     }
-    z = p->mUnk_0c[0] + 0x1000;
+    z = p->mThirdValues[0] + 0x1000;
     d = mPosition->x;
     e = mPosition->y;
     f = mPosition->z;
@@ -2314,7 +2315,7 @@ u32 TileContact::func_ov000_020a76ec(Vector *a) {
     y = p->y;
     x = p->x;
     z = p->z;
-    t = GetTileValueAt((u16) (x >> 12), (u16) (-(y + mTopBounds->mUnk_0c[0] + 0x1000) >> 12));
+    t = GetTileValueAt((u16) (x >> 12), (u16) (-(y + mTopBounds->mThirdValues[0] + 0x1000) >> 12));
     if ((t & 0x1000000) && !(t & 0x10000)) {
         if (t == 0x01000002) {
             if (mOwnerSlot < 0) {

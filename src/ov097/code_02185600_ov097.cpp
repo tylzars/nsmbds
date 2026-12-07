@@ -11,16 +11,16 @@
 #include "main/code_02025a44.h"
 #include "code_02044cc8.h"
 
-const Unk021885b0 gPointsNegativeY[12] = {{0x0, 0x0, 0x0},          {0x20000, 0x0, -0x10000}, {0x40000, 0x0, -0x30000},
+const PointRecord gPointsNegativeY[12] = {{0x0, 0x0, 0x0},          {0x20000, 0x0, -0x10000}, {0x40000, 0x0, -0x30000},
                                           {0x50000, 0x0, -0x50000}, {0x58000, 0x0, -0x58000}, {0x60000, 0x0, -0x60000},
                                           {0xb0000, 0x0, -0x60000}, {0xb8000, 0x0, -0x58000}, {0xc0000, 0x0, -0x50000},
                                           {0xd0000, 0x0, -0x30000}, {0xf0000, 0x0, -0x10000}, {0x110000, 0x0, 0x0}};
-Unk0204c9a4W data_ov097_02188830 = {{func_ov097_021861e4, 0xe7, 0xc2}, func_ov097_02185790};
+ProcessKindRecord data_ov097_02188830 = {{func_ov097_021861e4, 0xe7, 0xc2}, func_ov097_02185790};
 s32 data_ov097_021887f0[2] = {-0x80000, -0x100000};
-const Unk021885b0 *gPointTables[2] = {gPointsPositiveY, gPointsNegativeY};
+const PointRecord *gPointTables[2] = {gPointsPositiveY, gPointsNegativeY};
 u32 data_ov097_02188c00[28];
 s16 data_ov097_02188c70[56];
-const Unk021885b0 gPointsPositiveY[12] = {{0x0, 0x0, 0x0},         {0x20000, 0x0, 0x10000}, {0x40000, 0x0, 0x30000},
+const PointRecord gPointsPositiveY[12] = {{0x0, 0x0, 0x0},         {0x20000, 0x0, 0x10000}, {0x40000, 0x0, 0x30000},
                                           {0x50000, 0x0, 0x50000}, {0x58000, 0x0, 0x58000}, {0x68000, 0x0, 0x60000},
                                           {0xa8000, 0x0, 0x60000}, {0xb8000, 0x0, 0x58000}, {0xc0000, 0x0, 0x50000},
                                           {0xd0000, 0x0, 0x30000}, {0xf0000, 0x0, 0x10000}, {0x110000, 0x0, 0x0}};
@@ -59,12 +59,12 @@ s32 UnkStruct_02188844::TryInitOnCreate() {
     SetState(0);
     mUnk_9e4.Reset(0x400, 0x180, 0, 0x7fffffff);
     u8 v2 = v1.mUnk_01 & 1;
-    const Unk021885b0 *v3 = gPointTables[v2];
+    const PointRecord *v3 = gPointTables[v2];
     mUnk_a28 = data_ov097_021887f0[v2];
     for (i = 0; i < 12; i++) {
-        mPoints[i].mX = v3[i].mUnk_00 - 0x80000;
-        mPoints[i].mY = v3[i].mUnk_04;
-        mPointRanges[i].mX = v3[i].mUnk_04;
+        mPoints[i].mX = v3[i].mX - 0x80000;
+        mPoints[i].mY = v3[i].mY;
+        mPointRanges[i].mX = v3[i].mY;
         mPointRanges[i].mY = v3[i].mUnk_08;
     }
     for (i = 0; i < 11; i++) {

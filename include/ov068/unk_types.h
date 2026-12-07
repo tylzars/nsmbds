@@ -52,9 +52,9 @@ public:
     /* 52c */ Unk02179194Fn mCurrentFunc;
     /* 534 */ Unk02179194Fn mPrevFunc;
     /* 53c */ ColliderParams mUnk_53c;
-    /* 558 */ Unk0216c014 mUnk_558;
-    /* 564 */ Unk0216c014 mUnk_564;
-    /* 570 */ Unk0216c014 mUnk_570;
+    /* 558 */ TileBoundsRecord mUnk_558;
+    /* 564 */ TileBoundsRecord mUnk_564;
+    /* 570 */ TileBoundsRecord mUnk_570;
     /* 57c */ u16 mUnk_57c;
     /* 57e */ u16 mUnk_57e;
     /* 580 */ u8 mUnk_580;
@@ -67,10 +67,10 @@ extern const u16 data_ov068_02178f70[2];
 extern const s16 data_ov068_02178f74[2];
 extern const s16 data_ov068_02178f78[2];
 extern const s16 data_ov068_02178f7c[2];
-extern const Unk0216c014 data_ov068_02178f80;
-extern const Unk0216c014 data_ov068_02178f8c;
-extern const Unk0216c014 data_ov068_02178f98;
-extern const Unk0216c014 data_ov068_02178fa4;
+extern const TileBoundsRecord data_ov068_02178f80;
+extern const TileBoundsRecord data_ov068_02178f8c;
+extern const TileBoundsRecord data_ov068_02178f98;
+extern const TileBoundsRecord data_ov068_02178fa4;
 extern const ColliderParams data_ov068_02178fb4;
 
 class TogeMetBody;
@@ -129,7 +129,7 @@ extern const u8 data_ov068_02178fdc[4];
 extern const u8 data_ov068_02178fd4[4];
 extern const u8 data_ov068_02178fd0[4];
 extern const ColliderParams data_ov068_0217906c;
-extern const Unk0216c014 data_ov068_02178ff0;
+extern const TileBoundsRecord data_ov068_02178ff0;
 
 class UnkStruct_02179434;
 typedef BOOL (UnkStruct_02179434::*Unk02179434Fn)(s32);

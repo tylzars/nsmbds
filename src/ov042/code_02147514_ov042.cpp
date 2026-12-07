@@ -24,11 +24,11 @@ inline UnkStruct_020030a4::~UnkStruct_020030a4() {}
 
 const s32 gHeapSizeByKind[2] = {0x60, 0x40};
 const s32 gCreateVerticalOffsetByKind[2] = {0x30000, 0x18000};
-Unk0204c9a4W data_ov042_02151d68 = {{func_ov042_021491f8, 0xf9, 0x25}, func_ov042_02148a20};
+ProcessKindRecord data_ov042_02151d68 = {{func_ov042_021491f8, 0xf9, 0x25}, func_ov042_02148a20};
 const s32 gPartVelocityXPairs[8] = {-0x7000, 0x7000, -0x6000, 0x6000, -0x6800, 0x6800, -0x7800, 0x7800};
 const s32 gVelocityXPerCallBySide[2] = {0x100, -0x100};
 Unk02151d88Fn gAdvanceCreateOrBreakApartFunc = &UnkStruct_02151d88::AdvanceCreateOrBreakApart;
-Unk0204c9a4W data_ov042_02151d74 = {{func_ov042_02149228, 0xf8, 0x24}, func_ov042_02148a68};
+ProcessKindRecord data_ov042_02151d74 = {{func_ov042_02149228, 0xf8, 0x24}, func_ov042_02148a68};
 Unk02151d88Fn data_ov042_02152818 = &UnkStruct_02151d88::AdvanceDefeatedFlightState;
 const s32 gPartVelocityYTable[4] = {0x4000, 0x3800, 0x3000, 0x4800};
 
@@ -476,26 +476,26 @@ s32 UnkStruct_02151d88::TryInitOnCreate() {
     mPulseToggle = 0;
     mPulseState = 0;
     if (mKind == 0) {
-        mBoundsRecord.mUnk_00 = -0x20000;
-        mBoundsRecord.mUnk_04 = 0x4e000;
-        mBoundsRecord.mUnk_08 = 0x20000;
-        mBoundsRecord.mUnk_0c = 0;
+        mBoundsRecord.mLeft = -0x20000;
+        mBoundsRecord.mTop = 0x4e000;
+        mBoundsRecord.mRight = 0x20000;
+        mBoundsRecord.mBottom = 0;
     } else {
-        mBoundsRecord.mUnk_00 = -0x8000;
-        mBoundsRecord.mUnk_04 = extraHeight + 0x21000;
-        mBoundsRecord.mUnk_08 = 0x8000;
-        mBoundsRecord.mUnk_0c = 0;
+        mBoundsRecord.mLeft = -0x8000;
+        mBoundsRecord.mTop = extraHeight + 0x21000;
+        mBoundsRecord.mRight = 0x8000;
+        mBoundsRecord.mBottom = 0;
     }
     mBoundsRecord.mUnk_10 = FlagStrikeOrResetTimerUnlessBlocked;
-    mBoundsRecord.mUnk_14 = 0;
-    mBoundsRecord.mUnk_18 = (Unk020abcfcFn) FlagStrikeUnlessBlockedOrResetTimer;
+    mBoundsRecord.mUndersideContactFunc = 0;
+    mBoundsRecord.mSideContactFunc = (Unk020abcfcFn) FlagStrikeUnlessBlockedOrResetTimer;
     mBoundsScale.x = mScale.x;
     mBoundsScale.y = mScale.y;
     mBoundsScale.z = mScale.z;
     mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mBoundsScale);
     if (mKind != 0) {
         mBounds.mUnk_60 = 0x80000;
-        mBounds.mUnk_6b = 16;
+        mBounds.mOptionFlags = 16;
     }
     mBounds.AddToList();
     SetCurrentFunc(&gAdvanceCreateOrBreakApartFunc);

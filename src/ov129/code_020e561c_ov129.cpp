@@ -328,7 +328,7 @@ void UnkStruct_020e561c::NopHandler() {}
 
 s32 UnkStruct_020e561c::AdvanceOnExecute() {
     mUnk_2a28 = func_02022754(mUnk_2a28, 3, 524288, 1048576, -589824, 0);
-    Unk02021bf0 *v1 = func_02022a04(mUnk_2a28);
+    ParticleEmitter *v1 = func_02022a04(mUnk_2a28);
     if (v1 != NULL) {
         v1->mUnk_70 = 16384;
         v1->mUnk_84 = 44;

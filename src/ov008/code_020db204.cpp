@@ -408,4 +408,4 @@ BOOL func_ov008_020db28c(void) {
 
 inline UnkStruct_020db204::~UnkStruct_020db204() {}
 
-Unk0204c9a4W data_ov008_020e98cc = {{func_ov008_020dbc40, 0x140, 0x127}, func_ov008_020db28c};
+ProcessKindRecord data_ov008_020e98cc = {{func_ov008_020dbc40, 0x140, 0x127}, func_ov008_020db28c};

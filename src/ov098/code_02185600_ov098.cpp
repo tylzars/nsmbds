@@ -357,7 +357,7 @@ s32 UnkStruct_021894a8::TryInitOnCreate() {
     mBoundsScale.z = mScale.z;
     mBounds.InitFromRecord(this, &gCurveBoundsRecord, 0, 0, &mBoundsScale);
     mBounds.mUnk_60 = 0x80000;
-    mBounds.mUnk_6b = 0x10;
+    mBounds.mOptionFlags = 0x10;
     mBounds.AddToList();
     if (startedCount == 0) {
         SetCurrentFunc(&gCurveInitialFuncEntry);
@@ -447,8 +447,8 @@ struct Init {
 static Init sInit;
 
 const u16 gCurveBreakValues[2] = {3, 6};
-Unk0204c9a4W gCurveRecord = {{func_ov098_02186664, 0xfa, 0x6a}, func_ov098_02186414};
-Unk020ab18cA gCurveBoundsRecord = {-0x8000,
+ProcessKindRecord gCurveRecord = {{func_ov098_02186664, 0xfa, 0x6a}, func_ov098_02186414};
+BoundsRecord gCurveBoundsRecord = {-0x8000,
                                    0x8000,
                                    0x8000,
                                    -0x8000,

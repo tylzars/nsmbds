@@ -71,7 +71,7 @@ public:
     BOOL TryStartAttack();
     u32 AdvanceAttackIndex();
     void StartRunSoundAtFrame();
-    BOOL func_ov028_0213fc3c(const Unk0216c014 *a);
+    BOOL func_ov028_0213fc3c(const TileBoundsRecord *a);
     BOOL LowerAnimationSpeed(s32 a);
     BOOL RaiseAnimationSpeed(s32 a, s32 b);
     u32 GetDamageLevel();
@@ -223,8 +223,8 @@ void StartShakeOnMatchingSlots(s32 a, u8 b);
 void SetAttackRaised(s32 a);
 
 extern const u16 data_ov028_02140e84[];
-extern const Unk0216c014 data_ov028_02140ef0;
-extern const Unk0216c014 data_ov028_02140efc;
+extern const TileBoundsRecord data_ov028_02140ef0;
+extern const TileBoundsRecord data_ov028_02140efc;
 extern const s32 data_ov028_02140f38[];
 extern const ColliderParams data_ov028_02140f68;
 extern Unk021413e4Fn data_ov028_02141500;

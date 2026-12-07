@@ -59,15 +59,15 @@ struct TouchRect {
     /* 07 */ u8 mRectLimitY;
 };
 
-struct Unk02021bf0;
+struct ParticleEmitter;
 
 class EmitterKeeper {
 public:
-    virtual void InitStartedRecord(Unk02021bf0 *a);
-    virtual BOOL TryKeepRecord(Unk02021bf0 *a, s32 b);
+    virtual void InitStartedRecord(ParticleEmitter *a);
+    virtual BOOL TryKeepRecord(ParticleEmitter *a, s32 b);
 };
 
-struct Unk02021bf0 {
+struct ParticleEmitter {
     /* 00 */ u8 pad_00[8];
     /* 08 */ Unk0204f4e0P *mUnk_08;
     /* 0c */ u8 pad_0c[8];
@@ -102,7 +102,7 @@ struct EmitterEntry {
     /* 04 */ s32 mEmitterIndex;
     /* 08 */ u8 mIsKept;
     /* 09 */ u8 pad_09[3];
-    /* 0c */ Unk02021bf0 *mEmitter;
+    /* 0c */ ParticleEmitter *mEmitter;
     /* 10 */ EmitterKeeper *mKeeper;
     /* 14 */ EmitterEntry *mPrev;
     /* 18 */ EmitterEntry *mNext;

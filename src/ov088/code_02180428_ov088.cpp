@@ -155,7 +155,7 @@ BOOL UnkStruct_02182454::func_ov088_021807d0(s32 a) {
 
 void UnkStruct_02182454::func_ov088_021807cc() {}
 
-Unk0204c9a4W data_ov088_02182440 = {{func_ov088_02180bfc, 0xae, 0xd5}, LoadFileAndResetNextZIndex};
+ProcessKindRecord data_ov088_02182440 = {{func_ov088_02180bfc, 0xae, 0xd5}, LoadFileAndResetNextZIndex};
 
 void UnkStruct_02182454::FlushBufferAndDrawAtRoundedPosition() {
     Vector position = mPos;

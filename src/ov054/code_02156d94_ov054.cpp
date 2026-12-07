@@ -8,7 +8,7 @@
 #include "autoload_2/code_0204c568.h"
 #include "ov054/code_021565ac_ov054.h"
 
-Unk0204c9a4W data_ov054_0216d4dc = {{func_ov054_021571b4, 0x5c, 0x77}, 0};
+ProcessKindRecord data_ov054_0216d4dc = {{func_ov054_021571b4, 0x5c, 0x77}, 0};
 
 inline Vector::Vector() {}
 

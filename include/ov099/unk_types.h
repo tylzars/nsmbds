@@ -34,7 +34,7 @@ public:
     void func_ov099_021857c0();
     void func_ov099_021858d8();
 
-    /* 3f4 */ Unk020abcfc mUnk_3f4;
+    /* 3f4 */ Bounds mUnk_3f4;
     /* 460 */ u8 pad_460[0x480 - 0x460];
     /* 480 */ UnkStruct_02018b68 mUnk_480;
     /* 488 */ u32 mUnk_488;

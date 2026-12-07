@@ -1,6 +1,6 @@
 #include "ov054/code_02155f04_ov054_pch.h"
 
-Unk0204c9a4W data_ov054_0216d284 = {{func_ov054_02156638, 0x57, 0x6e}, 0};
+ProcessKindRecord data_ov054_0216d284 = {{func_ov054_02156638, 0x57, 0x6e}, 0};
 
 extern "C" const ColliderParams data_ov054_0216c088 = {0, 0, 0x10000, 0x10000, 4, 0, 3, 0xfffe, 0, NULL};
 

@@ -329,17 +329,17 @@ void Gorem::EndIfPlayerCrushes() {
 void Gorem::RefreshHeadBoundsFixed() {
     u16 headCount = mHeadsRemaining;
     if (headCount != 0) {
-        mHeadBoundsRecord.mUnk_00 = -0x8000;
+        mHeadBoundsRecord.mLeft = -0x8000;
         s32 countShifted = mHeadsRemaining << 12;
-        mHeadBoundsRecord.mUnk_04 = (s32) (((s64) countShifted * 0x10000 + 0x800) >> 12) + 0x10000;
-        mHeadBoundsRecord.mUnk_08 = 0x8000;
-        mHeadBoundsRecord.mUnk_0c = 0x10000;
+        mHeadBoundsRecord.mTop = (s32) (((s64) countShifted * 0x10000 + 0x800) >> 12) + 0x10000;
+        mHeadBoundsRecord.mRight = 0x8000;
+        mHeadBoundsRecord.mBottom = 0x10000;
         mHeadBounds.InitFromRecord(this, &mHeadBoundsRecord, 0, 0, &mScale);
         s32 countShiftedSecond = mHeadsRemaining << 12;
-        mUnk_6b4.mUnk_08 = (s32) (((s64) countShiftedSecond * 0x10000 + 0x800) >> 12) + 0xc000;
+        mUnk_6b4.mSecond = (s32) (((s64) countShiftedSecond * 0x10000 + 0x800) >> 12) + 0xc000;
     } else {
         mUnk_5a4.func_0201bc30(mNodePos.y - mPos.y + data_ov069_0217821c[headCount], mScale.y);
-        mUnk_6b4.mUnk_08 = 0x10000;
+        mUnk_6b4.mSecond = 0x10000;
     }
 }
 
@@ -348,14 +348,14 @@ void Gorem::RefreshHeadBoundsFromNode() {
     if (headCount != 0) {
         s32 countShifted = headCount << 12;
         s32 boundsBase = mHeadOffsetY + (mNodePos.y - mPos.y);
-        mHeadBoundsRecord.mUnk_04 = boundsBase + (s32) (((s64) countShifted * 0x10000 + 0x800) >> 12);
-        mHeadBoundsRecord.mUnk_0c = boundsBase;
+        mHeadBoundsRecord.mTop = boundsBase + (s32) (((s64) countShifted * 0x10000 + 0x800) >> 12);
+        mHeadBoundsRecord.mBottom = boundsBase;
         mHeadBounds.InitFromRecord(this, &mHeadBoundsRecord, 0, 0, &mScale);
         s32 countShiftedSecond = mHeadsRemaining << 12;
-        mUnk_6b4.mUnk_08 = (s32) (((s64) countShiftedSecond * 0x10000 + 0x800) >> 12) + 0xc000;
+        mUnk_6b4.mSecond = (s32) (((s64) countShiftedSecond * 0x10000 + 0x800) >> 12) + 0xc000;
     } else {
         mUnk_5a4.func_0201bc30(mNodePos.y - mPos.y + data_ov069_02178208[headCount], mScale.y);
-        mUnk_6b4.mUnk_08 = 0x10000;
+        mUnk_6b4.mSecond = 0x10000;
     }
 }
 
@@ -577,14 +577,14 @@ BOOL Gorem::AdvanceCrouchThenLeap() {
         if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
             TryBoostOnContact(1);
             if (mUnk_3f4.mUnk_90.func_0201fe34() != 0) {
-                mColliderBox.mUnk_00 = 0;
-                mColliderBox.mUnk_04 = (((s64) mScale.y * 0xc000 + 0x800) >> 12);
-                mColliderBox.mUnk_08 = (((s64) mScale.x * 0x8000 + 0x800) >> 12);
-                mColliderBox.mUnk_0c = (((s64) mScale.y * 0xc000 + 0x800) >> 12);
-                mCollider.mUnk_14.mOffsetX = mColliderBox.mUnk_00;
-                mCollider.mUnk_14.mOffsetY = mColliderBox.mUnk_04;
-                mCollider.mUnk_14.mHalfWidth = mColliderBox.mUnk_08;
-                mCollider.mUnk_14.mHalfHeight = mColliderBox.mUnk_0c;
+                mColliderBox.mFlags = 0;
+                mColliderBox.mFirst = (((s64) mScale.y * 0xc000 + 0x800) >> 12);
+                mColliderBox.mSecond = (((s64) mScale.x * 0x8000 + 0x800) >> 12);
+                mColliderBox.mThird = (((s64) mScale.y * 0xc000 + 0x800) >> 12);
+                mCollider.mUnk_14.mOffsetX = mColliderBox.mFlags;
+                mCollider.mUnk_14.mOffsetY = mColliderBox.mFirst;
+                mCollider.mUnk_14.mHalfWidth = mColliderBox.mSecond;
+                mCollider.mUnk_14.mHalfHeight = mColliderBox.mThird;
                 if (mUnk_702 != 0) {
                     SetCurrentFunc(&gLeapFuncEntry);
                 } else if (mPlayerContactTimer != 0 || airborneAtLanding != 0 || mAirborne == 0) {
@@ -810,14 +810,14 @@ BOOL Gorem::AdvanceReverseAnimation() {
         mCurrentFuncStep = step + 1;
         mVelocity.x = 0;
         mUnk_3f4.StartAnimation(3, 0x40000000, -0x800, mUnk_3f4.mUnk_90.func_0201fe88());
-        mColliderBox.mUnk_00 = 0;
-        mColliderBox.mUnk_04 = (((s64) mScale.y * 0x8000 + 0x800) >> 12);
-        mColliderBox.mUnk_08 = (((s64) mScale.x * 0x8000 + 0x800) >> 12);
-        mColliderBox.mUnk_0c = (((s64) mScale.y * 0x8000 + 0x800) >> 12);
-        mCollider.mUnk_14.mOffsetX = mColliderBox.mUnk_00;
-        mCollider.mUnk_14.mOffsetY = mColliderBox.mUnk_04;
-        mCollider.mUnk_14.mHalfWidth = mColliderBox.mUnk_08;
-        mCollider.mUnk_14.mHalfHeight = mColliderBox.mUnk_0c;
+        mColliderBox.mFlags = 0;
+        mColliderBox.mFirst = (((s64) mScale.y * 0x8000 + 0x800) >> 12);
+        mColliderBox.mSecond = (((s64) mScale.x * 0x8000 + 0x800) >> 12);
+        mColliderBox.mThird = (((s64) mScale.y * 0x8000 + 0x800) >> 12);
+        mCollider.mUnk_14.mOffsetX = mColliderBox.mFlags;
+        mCollider.mUnk_14.mOffsetY = mColliderBox.mFirst;
+        mCollider.mUnk_14.mHalfWidth = mColliderBox.mSecond;
+        mCollider.mUnk_14.mHalfHeight = mColliderBox.mThird;
         StartSoundId(0xaf, &mPos);
         mAnimationHoldTimer = 8;
     } else if (step != -1) {
@@ -934,32 +934,33 @@ s32 Gorem::TryInitOnCreate() {
         mHeadsRemaining = 1;
     }
     mHeadOffsetY = 0x4000;
-    mHeadBoundsRecord.mUnk_00 = -0x8000;
+    mHeadBoundsRecord.mLeft = -0x8000;
     s32 v3 = mHeadsRemaining << 12;
-    mHeadBoundsRecord.mUnk_04 = (s32) (((s64) v3 * 0x10000 + 0x800) >> 12) + 0x10000;
-    mHeadBoundsRecord.mUnk_08 = 0x8000;
-    mHeadBoundsRecord.mUnk_0c = 0x10000;
+    mHeadBoundsRecord.mTop = (s32) (((s64) v3 * 0x10000 + 0x800) >> 12) + 0x10000;
+    mHeadBoundsRecord.mRight = 0x8000;
+    mHeadBoundsRecord.mBottom = 0x10000;
     mHeadBoundsRecord.mUnk_10 = RequestRemoveHeadOnContact;
-    mHeadBoundsRecord.mUnk_14 = 0;
-    mHeadBoundsRecord.mUnk_18 = (Unk020abcfcFn) RequestRemoveAllHeadsOnContact;
+    mHeadBoundsRecord.mUndersideContactFunc = 0;
+    mHeadBoundsRecord.mSideContactFunc = (Unk020abcfcFn) RequestRemoveAllHeadsOnContact;
     mHeadBounds.InitFromRecord(this, &mHeadBoundsRecord, 0, 0, &mScale);
     mHeadBounds.AddToList();
-    mUnk_6b4.mUnk_00 = 1;
-    mUnk_6b4.mUnk_04 = 0x8000;
+    mUnk_6b4.mFlags = 1;
+    mUnk_6b4.mFirst = 0x8000;
     s32 v4 = mHeadsRemaining << 12;
-    mUnk_6b4.mUnk_08 = (s32) (((s64) v4 * 0x10000 + 0x800) >> 12) + 0xc000;
-    mUnk_6b4.mUnk_0c = 0xc000;
-    mUnk_1d0.SetBoundsFromObject(this, (const Unk0216c014 *) data_ov069_021781ec, 0, (Unk0216c014 *) &mUnk_6b4, 0);
+    mUnk_6b4.mSecond = (s32) (((s64) v4 * 0x10000 + 0x800) >> 12) + 0xc000;
+    mUnk_6b4.mThird = 0xc000;
+    mUnk_1d0.SetBoundsFromObject(this, (const TileBoundsRecord *) data_ov069_021781ec, 0,
+                                 (TileBoundsRecord *) &mUnk_6b4, 0);
     mCollider.SetupCollider(this, &data_ov069_02178230, 0);
     mCollider.AddToColliderList();
-    mColliderBox.mUnk_00 = 0;
-    mColliderBox.mUnk_04 = (((s64) mScale.y * 0x8000 + 0x800) >> 12);
-    mColliderBox.mUnk_08 = (((s64) mScale.x * 0x8000 + 0x800) >> 12);
-    mColliderBox.mUnk_0c = (((s64) mScale.y * 0x8000 + 0x800) >> 12);
-    mCollider.mUnk_14.mOffsetX = mColliderBox.mUnk_00;
-    mCollider.mUnk_14.mOffsetY = mColliderBox.mUnk_04;
-    mCollider.mUnk_14.mHalfWidth = mColliderBox.mUnk_08;
-    mCollider.mUnk_14.mHalfHeight = mColliderBox.mUnk_0c;
+    mColliderBox.mFlags = 0;
+    mColliderBox.mFirst = (((s64) mScale.y * 0x8000 + 0x800) >> 12);
+    mColliderBox.mSecond = (((s64) mScale.x * 0x8000 + 0x800) >> 12);
+    mColliderBox.mThird = (((s64) mScale.y * 0x8000 + 0x800) >> 12);
+    mCollider.mUnk_14.mOffsetX = mColliderBox.mFlags;
+    mCollider.mUnk_14.mOffsetY = mColliderBox.mFirst;
+    mCollider.mUnk_14.mHalfWidth = mColliderBox.mSecond;
+    mCollider.mUnk_14.mHalfHeight = mColliderBox.mThird;
     mUnk_4a0.mX = 0;
     mUnk_4a0.mY = 0;
     mUnk_4ac.mX = 0;
@@ -1145,4 +1146,4 @@ static inline Unk02178464Fn func_ov069_02176bd0_inline() {
     return &Gorem::AdvanceLeap;
 }
 
-Unk0204c9a4W data_ov069_02178438 = {{CreateGorem, 0x103, 0x90}, LoadGoremFiles};
+ProcessKindRecord data_ov069_02178438 = {{CreateGorem, 0x103, 0x90}, LoadGoremFiles};

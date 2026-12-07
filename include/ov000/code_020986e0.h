@@ -52,7 +52,7 @@ extern SlotPlayer *(*gNearestFinder)(s32 a, s32 b, void *c, void *d);
 extern u32 data_ov000_020ca8d0;
 
 extern "C" {}
-struct Unk02021bf0;
+struct ParticleEmitter;
 BOOL AddTransientForSlotToPool(s8 a, Vector *b, s8 c);
 BOOL TryAddPosXAndFlagDirection(SlotPlayer *a, s32 b);
 void TryAddClampedPosX(SlotPlayer *a, s32 b);
@@ -87,7 +87,7 @@ class Vector;
 
 struct Unk0209dab8A;
 
-struct Unk0216c014;
+struct TileBoundsRecord;
 
 class ReactiveObject;
 class SlotPlayer;
@@ -514,7 +514,7 @@ extern const s8 data_ov000_020c1f78[12];
 extern const s32 data_ov000_020c1f9c[3];
 extern const s8 data_ov000_020c1f84[12];
 extern const s8 data_ov000_020c1f90[12];
-extern const Unk0216c014 data_ov000_020c1fa8;
+extern const TileBoundsRecord data_ov000_020c1fa8;
 extern const u8 data_ov000_020c1fb8[16];
 extern const u16 data_ov000_020c1fc8[8];
 extern const s32 data_ov000_020c1fd8[6];

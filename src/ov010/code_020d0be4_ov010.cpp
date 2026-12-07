@@ -24,12 +24,12 @@ static inline BOOL func_ov010_020cf290_inline(ReactiveObject *a) {
 
 inline Vector::Vector() {}
 
-const Unk0216c014 data_ov010_02121520 = {0, 0, 0x18000};
-const Unk0216c014 data_ov010_021214fc = {0, 0, 0};
-const Unk0216c014 data_ov010_02121508 = {0, 0, 0x10000};
-const Unk0216c014 data_ov010_02121514 = {0, 0, 0xf000};
-const Unk0216c014 data_ov010_0212152c = {1, 0x2000, 0xd000, {0x8000}};
-const Unk0216c014 data_ov010_0212153c = {1, 0x2000, 0x16000, {0x12000}};
+const TileBoundsRecord data_ov010_02121520 = {0, 0, 0x18000};
+const TileBoundsRecord data_ov010_021214fc = {0, 0, 0};
+const TileBoundsRecord data_ov010_02121508 = {0, 0, 0x10000};
+const TileBoundsRecord data_ov010_02121514 = {0, 0, 0xf000};
+const TileBoundsRecord data_ov010_0212152c = {1, 0x2000, 0xd000, {0x8000}};
+const TileBoundsRecord data_ov010_0212153c = {1, 0x2000, 0x16000, {0x12000}};
 u16 gMatTexPlttBaseAddend;
 Unk0212435c data_ov010_0212435c = {func_ov010_020d506c, 0x2d0020, func_ov010_020d4fd8};
 Unk02124350 data_ov010_02124350 = {CreateContentObject, 0x2c001f, func_ov010_020d4fd8};
@@ -605,7 +605,7 @@ void ContentObject::AdvanceDropUntilContact() {
         }
         if (v2) {
             mDropStep = 3;
-            mUnk_530.mUnk_00 = 0;
+            mUnk_530.mFlags = 0;
         } else {
             mDropStep = 2;
         }
@@ -625,7 +625,7 @@ void ContentObject::AdvanceDropUntilContact() {
         }
         if (v2) {
             mDropStep = 3;
-            mUnk_530.mUnk_00 = 0;
+            mUnk_530.mFlags = 0;
         }
         return;
     }
@@ -668,9 +668,9 @@ BOOL ContentObject::AdvanceDropInFromAbove() {
         mIntroTimer = 0x40;
         mIntroScaleShrinking = 0;
         mDropStep = 1;
-        mUnk_530.mUnk_00 = 0xc0000400;
-        mUnk_530.mUnk_04 = 0;
-        mUnk_530.mUnk_08 = 0;
+        mUnk_530.mFlags = 0xc0000400;
+        mUnk_530.mFirst = 0;
+        mUnk_530.mSecond = 0;
         mUnk_1d0.SetBoundsFromObject(this, &mUnk_530, &data_ov010_02121508, &data_ov010_0212152c, 0);
         mUnk_1d0.mPrevPos.mX = mPos.x;
     } else {
@@ -1058,9 +1058,9 @@ BOOL ContentObject::AdvanceFallFromCreation() {
         mIntroStep = 0;
         mUnk_5ae = 0;
         mDropStep = 1;
-        mUnk_530.mUnk_00 = 0xc0000400;
-        mUnk_530.mUnk_04 = 0;
-        mUnk_530.mUnk_08 = 0;
+        mUnk_530.mFlags = 0xc0000400;
+        mUnk_530.mFirst = 0;
+        mUnk_530.mSecond = 0;
         mUnk_1d0.SetBoundsFromObject(this, &mUnk_530, &data_ov010_02121508, &data_ov010_0212152c, 0);
         mUnk_1d0.mPrevPos.mX = mPos.x;
     } else {

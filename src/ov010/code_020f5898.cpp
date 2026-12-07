@@ -241,7 +241,7 @@ void ResetTextureMatrix(void) {
     reg_G3_MTX_MODE = 2;
 }
 
-Unk0204c9a4W data_ov010_021271dc = {{func_ov010_020f5d1c, 0x10c, 0x9d}, 0};
+ProcessKindRecord data_ov010_021271dc = {{func_ov010_020f5d1c, 0x10c, 0x9d}, 0};
 
 void Vector::SetTranslateScaleRotZTwoSidedAttr(Vector *scale, u16 angle) {
     s32 translateDepth = z;

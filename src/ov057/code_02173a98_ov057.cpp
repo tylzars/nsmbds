@@ -749,7 +749,7 @@ void Wanwan::ReactToPowerThreeContact() {
 
 UnkStruct_021730d8::~UnkStruct_021730d8() {}
 
-Unk0204c9a4W data_ov057_02175750 = {{func_ov057_021753f0, 0x2d, 0x3b}, LoadWanwanFiles};
+ProcessKindRecord data_ov057_02175750 = {{func_ov057_021753f0, 0x2d, 0x3b}, LoadWanwanFiles};
 const s16 data_ov057_021754e8[2] = {0x4000, -0x4000};
 const s32 data_ov057_021754e0 = 0x8000;
 const s32 data_ov057_021754d8 = 0x8000;

@@ -8,7 +8,7 @@
 
 inline Vector::Vector() {}
 
-Unk0204c9a4W data_ov038_02143490 = {{func_ov038_0214329c, 0x9a, 0xb3}, func_ov038_02143284};
+ProcessKindRecord data_ov038_02143490 = {{func_ov038_0214329c, 0x9a, 0xb3}, func_ov038_02143284};
 
 Process *func_ov038_0214329c(void) {
     return new UnkStruct_021434a4;

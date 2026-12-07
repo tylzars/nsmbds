@@ -247,4 +247,4 @@ BOOL LoadRopeEndNsbmdAndRopeNsbtx(void) {
     LoadRopeNsbtx();
     return TRUE;
 }
-Unk0204c9a4W data_ov098_02189718 = {{func_ov098_0218882c, 0xe8, 0xc3}, LoadRopeEndNsbmdAndRopeNsbtx};
+ProcessKindRecord data_ov098_02189718 = {{func_ov098_0218882c, 0xe8, 0xc3}, LoadRopeEndNsbmdAndRopeNsbtx};

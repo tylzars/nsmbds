@@ -31,7 +31,7 @@ BOOL func_ov068_02178ea8(void) {
     return TRUE;
 }
 
-Unk0204c9a4W data_ov068_02179420 = {{func_ov068_02178f08, 0x6e, 0x80}, func_ov068_02178ea8};
+ProcessKindRecord data_ov068_02179420 = {{func_ov068_02178f08, 0x6e, 0x80}, func_ov068_02178ea8};
 const ColliderParams data_ov068_02179088 = {0x0, 0x0, 0xa000, 0xa000, 0x4, 0x0, 0x91, 0x0, 0x0, func_ov000_02098c78};
 
 BOOL UnkStruct_02179434::SetCurrentFunc(Unk02179434Fn newFunc, s32 b) {

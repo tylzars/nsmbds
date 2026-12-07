@@ -1047,8 +1047,8 @@ BOOL UnkStruct_02178b04::func_ov066_02176198() {
 
 const s16 data_ov066_02178898[2] = {0x4000, -0x4000};
 const s32 data_ov066_0217889c[2] = {0x2000, -0x2000};
-const Unk0216c014 data_ov066_021788a4 = {0x80000000, 0, 0};
+const TileBoundsRecord data_ov066_021788a4 = {0x80000000, 0, 0};
 const ColliderParams data_ov066_021788b0 = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0x93, 0xffde, 0, func_ov000_02098c78};
 const ColliderParams data_ov066_021788cc = {0, 0, 0xc000, 0xc000, 5, 0, 3, 0, 0, func_ov000_02098c78};
 const BoundsRect data_ov066_021788e8[2] = {{0, 0, 0x10000, 0x10000}, {0, 0x8000, 0x10000, 0x10000}};
-Unk0204c9a4W data_ov066_02178af0 = {{func_ov066_02178810, 0x27, 0x35}, func_ov066_021787ac};
+ProcessKindRecord data_ov066_02178af0 = {{func_ov066_02178810, 0x27, 0x35}, func_ov066_021787ac};

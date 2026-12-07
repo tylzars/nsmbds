@@ -78,8 +78,8 @@ public:
     /* 3e50 */ s32 mFirstImageOffsetX;
     /* 3e54 */ s32 mSecondImageOffsetX;
     /* 3e58 */ s32 mUnk_3e58;
-    /* 3e5c */ Unk02044280 mTouchPos;
-    /* 3e60 */ Unk02044280 mSwipeStartPos;
+    /* 3e5c */ TouchPoint mTouchPos;
+    /* 3e60 */ TouchPoint mSwipeStartPos;
     /* 3e64 */ s16 mTouchEnabled;
     /* 3e66 */ s16 mSide;
     /* 3e68 */ s16 mSideSwapRemaining;

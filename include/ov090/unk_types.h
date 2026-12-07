@@ -27,7 +27,7 @@ typedef BOOL (UnkStruct_02184dcc::*Unk02184dccFn)();
 extern Unk02184dccFn gDefaultFuncEntryOv090;
 extern Unk02184dccFn data_ov090_021855e8;
 extern const u32 data_ov090_02184bc8[];
-extern const Unk0216c014 data_ov090_02184bd0;
+extern const TileBoundsRecord data_ov090_02184bd0;
 
 BOOL func_ov054_02160ca8(u32 a);
 

@@ -20,15 +20,15 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-Unk0204c9a4W data_ov054_0216e16c = {{func_ov054_0215e34c, 0x45, 0x51}, func_ov054_0215e2c4};
+ProcessKindRecord data_ov054_0216e16c = {{func_ov054_0215e34c, 0x45, 0x51}, func_ov054_0215e2c4};
 
-extern "C" const Unk0216c014 data_ov054_0216c208 = {0, 0x8000, 0x8000};
+extern "C" const TileBoundsRecord data_ov054_0216c208 = {0, 0x8000, 0x8000};
 extern "C" const s32 data_ov054_0216c1d4[2] = {-16384, -16384};
-extern "C" const Unk0216c014 data_ov054_0216c1f0 = {0, 0, 0};
+extern "C" const TileBoundsRecord data_ov054_0216c1f0 = {0, 0, 0};
 extern "C" const u16 data_ov054_0216c1cc[4] = {0x28, 0x20, 0, 0};
 extern "C" const s16 data_ov054_0216c1c8[2] = {0, -32768};
 extern "C" const s32 data_ov054_0216c1dc[2] = {0x10000, 0};
-extern "C" const Unk0216c014 data_ov054_0216c1fc = {0, 0, 0x1c000};
+extern "C" const TileBoundsRecord data_ov054_0216c1fc = {0, 0, 0x1c000};
 extern "C" const s32 data_ov054_0216c1e4[3] = {0x3000, 0x6000, 0x6000};
 const ColliderParams data_ov054_0216c214 = {0, 0xe000, 0x8000, 0xe000, 4, 0, 0xd3, 0xfffe, 0, func_ov000_02098c78};
 extern "C" const u16 data_ov054_0216c1c4[2] = {0, 0};

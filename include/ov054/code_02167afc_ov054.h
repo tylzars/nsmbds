@@ -2,14 +2,14 @@
 
 #include "types.h"
 
-struct Unk0204c9a4W;
+struct ProcessKindRecord;
 
 extern const u16 data_ov054_0216c43c[6];
 
-extern Unk0204c9a4W data_ov054_021707f0;
-extern Unk0204c9a4W data_ov054_021707fc;
-extern Unk0204c9a4W data_ov054_02170808;
-extern Unk0204c9a4W data_ov054_02170814;
-extern Unk0204c9a4W data_ov054_02170820;
-extern Unk0204c9a4W data_ov054_0217082c;
-extern Unk0204c9a4W data_ov054_02170838;
+extern ProcessKindRecord data_ov054_021707f0;
+extern ProcessKindRecord data_ov054_021707fc;
+extern ProcessKindRecord data_ov054_02170808;
+extern ProcessKindRecord data_ov054_02170814;
+extern ProcessKindRecord data_ov054_02170820;
+extern ProcessKindRecord data_ov054_0217082c;
+extern ProcessKindRecord data_ov054_02170838;

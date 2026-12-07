@@ -95,7 +95,7 @@ public:
     void FlushAndDraw();
     void NopDraw();
 
-    /* 4bc */ Unk020abcfc mBounds;
+    /* 4bc */ Bounds mBounds;
     /* 528 */ Unk02125c9cFn mDrawFunc;
     /* 530 */ s32 mHalfLength;
 };

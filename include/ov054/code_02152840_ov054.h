@@ -11,8 +11,8 @@
 
 class Process;
 
-struct Unk0204c9a4V;
-struct Unk0204c9a4W;
+struct ProcessKind;
+struct ProcessKindRecord;
 
 class UnkStruct_0216ccd8 : public UnkStruct_020137b8 {
 public:
@@ -81,7 +81,7 @@ public:
     BOOL SetCurrentFunc(Unk0216cef8Fn *b);
 
     /* 4a0 */ Unk0216cef8Fn *mCurrentFuncEntry;
-    /* 4a4 */ Unk020abcfc mUnk_4a4;
+    /* 4a4 */ Bounds mUnk_4a4;
     /* 510 */ PlaneVector mUnk_510;
     /* 51c */ u32 mUnk_51c;
     /* 520 */ u32 mUnk_520;
@@ -110,7 +110,7 @@ struct Unk0216efe4 {
 extern OamSourceEntry *data_ov054_0216cca8[];
 extern void *data_ov054_0216cd20[];
 extern void *data_ov054_0216cd24[];
-extern Unk020ab18cA data_ov054_0216ced4;
+extern BoundsRecord data_ov054_0216ced4;
 extern u16 data_ov054_02171720[];
 extern u16 data_ov054_02171724[];
 extern Unk0216cef8Fn data_ov054_02171728;
@@ -129,6 +129,6 @@ void func_ov054_0215eea0(u32 a);
 extern const u16 data_ov054_0216bfb0[4];
 extern const u32 data_ov054_0216bfb8[3];
 
-extern Unk0204c9a4V data_ov054_0216cca0;
-extern Unk0204c9a4W data_ov054_0216cd90;
-extern Unk0204c9a4W data_ov054_0216cec8;
+extern ProcessKind data_ov054_0216cca0;
+extern ProcessKindRecord data_ov054_0216cd90;
+extern ProcessKindRecord data_ov054_0216cec8;

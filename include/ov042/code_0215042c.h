@@ -7,7 +7,7 @@ struct Unk02151a74 {
     s16 mUnk_00[2];
 };
 
-extern const Unk0216c014 data_ov042_02151aec;
+extern const TileBoundsRecord data_ov042_02151aec;
 extern const Unk02151a74 gStartYawByFacing;
 extern const u16 gRecoveryPitchOffsets[2];
 extern const s16 gLandedVelocityXByFacing[2];

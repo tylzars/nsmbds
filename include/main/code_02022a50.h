@@ -20,25 +20,25 @@ struct Unk02022d98 {
 class UnkStruct_02021eb8 : public EmitterKeeper {
 public:
     UnkStruct_02021eb8();
-    virtual void InitStartedRecord(Unk02021bf0 *b);
-    virtual BOOL TryKeepRecord(Unk02021bf0 *b, s32 c);
+    virtual void InitStartedRecord(ParticleEmitter *b);
+    virtual BOOL TryKeepRecord(ParticleEmitter *b, s32 c);
 
     /* 04 */ s16 mUnk_04;
 };
 
 class UnkStruct_02021d20 : public EmitterKeeper {
 public:
-    virtual BOOL TryKeepRecord(Unk02021bf0 *b, s32 c);
+    virtual BOOL TryKeepRecord(ParticleEmitter *b, s32 c);
 };
 
 class UnkStruct_02021e00 : public UnkStruct_02021eb8 {
 public:
-    virtual BOOL TryKeepRecord(Unk02021bf0 *b, s32 c);
+    virtual BOOL TryKeepRecord(ParticleEmitter *b, s32 c);
 };
 
 class UnkStruct_02021d78 : public EmitterKeeper {
 public:
-    virtual BOOL TryKeepRecord(Unk02021bf0 *b, s32 c);
+    virtual BOOL TryKeepRecord(ParticleEmitter *b, s32 c);
 };
 
 struct Unk02021eb8 {
@@ -46,7 +46,7 @@ struct Unk02021eb8 {
     /* 08 */ s32 mUnk_08;
 };
 
-typedef void (*Unk02022aacFn)(Unk02021bf0 *, void *);
+typedef void (*Unk02022aacFn)(ParticleEmitter *, void *);
 
 class UnkStruct_02023180 {
 public:
@@ -86,13 +86,13 @@ extern const Unk02022d98 data_02026c80[9];
 class ReactiveObject;
 void AllocTextureOffsetFromEnd(s32 *a, s32 b);
 
-Unk02021bf0 *func_02022a50(u32 a, Vector *b, void *c);
-void func_02022a64(Unk02021bf0 *a, void *b);
-void func_02022a70(Unk02021bf0 *a, void *b);
-Unk02021bf0 *func_02022a7c(u32 a, Vector *b, void *c);
-void func_02022a90(Unk02021bf0 *a, void *b);
-Unk02021bf0 *CreateEmitterAtWithOptionalCallback(u32 a, Vector *b, void *c, Unk02022aacFn d);
-Unk02021bf0 *CreateEmitterAt(u32 a, Vector *b);
+ParticleEmitter *func_02022a50(u32 a, Vector *b, void *c);
+void func_02022a64(ParticleEmitter *a, void *b);
+void func_02022a70(ParticleEmitter *a, void *b);
+ParticleEmitter *func_02022a7c(u32 a, Vector *b, void *c);
+void func_02022a90(ParticleEmitter *a, void *b);
+ParticleEmitter *CreateEmitterAtWithOptionalCallback(u32 a, Vector *b, void *c, Unk02022aacFn d);
+ParticleEmitter *CreateEmitterAt(u32 a, Vector *b);
 void func_02022be4(void);
 u32 func_02022d68(void);
 const Unk02022d98 *func_02022d98(s32 a);

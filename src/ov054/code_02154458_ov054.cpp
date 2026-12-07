@@ -17,7 +17,7 @@
 extern "C" const u8 data_ov054_0216bfc4[4] = {1, 2, 4, 0};
 extern "C" const ColliderParams data_ov054_0216bfe4 = {0, -4096, 0xc000, 0xd000, 6, 0, 0x93, 0x400, 0x8000, NULL};
 extern "C" const ColliderParams data_ov054_0216bfc8 = {0, -12288, 0xc000, 0xf000, 6, 0, 0x93, 0x400, 0x8000, NULL};
-Unk0204c9a4W data_ov054_0216d01c = {{func_ov054_02154e94, 0x43, 0x9f}, func_ov054_02154e60};
+ProcessKindRecord data_ov054_0216d01c = {{func_ov054_02154e94, 0x43, 0x9f}, func_ov054_02154e60};
 Unk0216d030Fn data_ov054_02171740 = &UnkStruct_0216d030::func_ov054_02154b44;
 Unk0216d030Fn data_ov054_02171748 = &UnkStruct_0216d030::func_ov054_02154918;
 

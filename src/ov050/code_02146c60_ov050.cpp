@@ -94,7 +94,7 @@ inline Vector::Vector() {}
 const s16 data_ov050_02148298[2] = {0x3000, -0x3000};
 const s32 data_ov050_0214829c[2] = {0x1000, -0x1000};
 const s32 data_ov050_021482b0[3] = {0x400, 0x800, 0xc00};
-const Unk0216c014 data_ov050_021482bc = {0, 0, -0x10000};
+const TileBoundsRecord data_ov050_021482bc = {0, 0, -0x10000};
 const s32 data_ov050_021482c8[3] = {-0x400, -0x600, -0x800};
 const s32 data_ov050_021482a4[3] = {0x100, 0x200, 0x400};
 const u16 data_ov050_021482d4[4][2] = {{0x6000, 0x2000}, {0x6400, 0x1c00}, {0x6200, 0x1e00}, {0x5e00, 0x1c00}};
@@ -102,7 +102,7 @@ const u16 data_ov050_021482e4[8] = {0x7000, 0x2000, 0x5400, 0x1c00, 0x5200, 0x1e
 const s32 data_ov050_021482f4[3][2] = {{0x2000, -0x2000}, {0x3000, -0x3000}, {0x4000, -0x4000}};
 const ColliderParams data_ov050_0214830c = {0, 0, 0x4000, 0x4000, 4, 0, 0x93, -2, 0, func_ov000_02098c78};
 
-Unk0204c9a4W data_ov050_021483b0 = {{func_ov050_02148260, 0x88, 0x9a}, LoadPukupukuFiles};
+ProcessKindRecord data_ov050_021483b0 = {{func_ov050_02148260, 0x88, 0x9a}, LoadPukupukuFiles};
 
 void UnkStruct_021483c4::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     s32 v1 = 0;

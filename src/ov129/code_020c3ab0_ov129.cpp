@@ -56,17 +56,17 @@ UnkStruct_020c3ab0 *data_ov129_02121bf0[6];
 
 inline Vector::Vector() {}
 
-UnkStruct_020c3ab0 *func_ov129_020c5a38(Unk02044280 *a, Unk02044280 *b, s32 c) {
+UnkStruct_020c3ab0 *func_ov129_020c5a38(TouchPoint *a, TouchPoint *b, s32 c) {
     if ((c != 0 && data_ov129_02121bd8 > 2) || (c == 0 && data_ov129_02121bcc > 2)) {
         return NULL;
     }
-    Unk02044280 d = a->ComputeDifference(b);
+    TouchPoint d = a->ComputeDifference(b);
     if (func_ov129_020c5a38_inline((s16 *) &d) < 8) {
         return NULL;
     }
-    PlaneVector e(d.mUnk_00 << 12, d.mUnk_02 << 12);
-    PlaneVector f((d.mUnk_00 >> 1) << 12, (d.mUnk_02 >> 1) << 12);
-    PlaneVector g(((a->mUnk_00 + b->mUnk_00) >> 1) << 12, ((a->mUnk_02 + b->mUnk_02) >> 1) << 12);
+    PlaneVector e(d.mPosX << 12, d.mPosY << 12);
+    PlaneVector f((d.mPosX >> 1) << 12, (d.mPosY >> 1) << 12);
+    PlaneVector g(((a->mPosX + b->mPosX) >> 1) << 12, ((a->mPosY + b->mPosY) >> 1) << 12);
     if (f.TryNormalize() == 0) {
         return NULL;
     }
@@ -83,32 +83,28 @@ UnkStruct_020c3ab0 *func_ov129_020c5a38(Unk02044280 *a, Unk02044280 *b, s32 c) {
         f.MultiplyInPlace(FX_Div(98304, i.ComputeLength()));
         PlaneVector j = g.ComputeSum(&f.mX);
         PlaneVector k = ComputePairDifference(&g, &f.mX);
-        a->mUnk_00 = j.mX >> 12;
-        a->mUnk_02 = j.mY >> 12;
-        b->mUnk_00 = k.mX >> 12;
-        b->mUnk_02 = k.mY >> 12;
+        a->mPosX = j.mX >> 12;
+        a->mPosY = j.mY >> 12;
+        b->mPosX = k.mX >> 12;
+        b->mPosY = k.mY >> 12;
     }
     for (s32 l = 0; l < data_ov129_02121bc8; l++) {
         if (data_ov129_02121bf0[l]->mUnk_344 == 0) {
             for (s32 m = 0; m < data_ov129_02121bc8; m++) {
                 if (l != m && data_ov129_02121bf0[m]->mUnk_344 != 0 && c == data_ov129_02121bf0[m]->mUnk_334 &&
                     data_ov129_02121bf0[m]->mUnk_344 == 1) {
-                    Unk02044280 n = b->ComputeDifference(a);
-                    Unk02044280 o = data_ov129_02121bf0[m]->mUnk_68.ComputeDifference(a);
-                    Unk02044280 p = data_ov129_02121bf0[m]->mUnk_6c.ComputeDifference(a);
-                    if ((n.mUnk_00 * o.mUnk_02 - n.mUnk_02 * o.mUnk_00) *
-                            (n.mUnk_00 * p.mUnk_02 - n.mUnk_02 * p.mUnk_00) <=
-                        0) {
-                        Unk02044280 q =
+                    TouchPoint n = b->ComputeDifference(a);
+                    TouchPoint o = data_ov129_02121bf0[m]->mUnk_68.ComputeDifference(a);
+                    TouchPoint p = data_ov129_02121bf0[m]->mUnk_6c.ComputeDifference(a);
+                    if ((n.mPosX * o.mPosY - n.mPosY * o.mPosX) * (n.mPosX * p.mPosY - n.mPosY * p.mPosX) <= 0) {
+                        TouchPoint q =
                             data_ov129_02121bf0[m]->mUnk_6c.ComputeDifference(&data_ov129_02121bf0[m]->mUnk_68);
                         n = q;
-                        Unk02044280 r = a->ComputeDifference(&data_ov129_02121bf0[m]->mUnk_68);
+                        TouchPoint r = a->ComputeDifference(&data_ov129_02121bf0[m]->mUnk_68);
                         o = r;
-                        Unk02044280 s = b->ComputeDifference(&data_ov129_02121bf0[m]->mUnk_68);
+                        TouchPoint s = b->ComputeDifference(&data_ov129_02121bf0[m]->mUnk_68);
                         p = s;
-                        if ((n.mUnk_00 * o.mUnk_02 - n.mUnk_02 * o.mUnk_00) *
-                                (n.mUnk_00 * p.mUnk_02 - n.mUnk_02 * p.mUnk_00) <=
-                            0) {
+                        if ((n.mPosX * o.mPosY - n.mPosY * o.mPosX) * (n.mPosX * p.mPosY - n.mPosY * p.mPosX) <= 0) {
                             return NULL;
                         }
                     }
@@ -116,10 +112,10 @@ UnkStruct_020c3ab0 *func_ov129_020c5a38(Unk02044280 *a, Unk02044280 *b, s32 c) {
             }
             s16 t[2];
             s16 u[2];
-            t[0] = a->mUnk_00;
-            t[1] = a->mUnk_02;
-            u[0] = b->mUnk_00;
-            u[1] = b->mUnk_02;
+            t[0] = a->mPosX;
+            t[1] = a->mPosY;
+            u[0] = b->mPosX;
+            u[1] = b->mPosY;
             data_ov129_02121bf0[l]->func_ov129_020c4ea8(t, u, c);
             data_ov129_02121bf0[l]->mUnk_340 = 1;
             data_ov129_02121bf0[l]->mUnk_342 = 0;
@@ -241,22 +237,22 @@ u16 data_ov129_021189fc[512] = {
     0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff};
 
 void UnkStruct_020c3ab0::func_ov129_020c4ea8(s16 *a, s16 *b, s32 c) {
-    mUnk_68.mUnk_00 = a[0];
-    mUnk_68.mUnk_02 = a[1];
-    mUnk_6c.mUnk_00 = b[0];
-    mUnk_6c.mUnk_02 = b[1];
+    mUnk_68.mPosX = a[0];
+    mUnk_68.mPosY = a[1];
+    mUnk_6c.mPosX = b[0];
+    mUnk_6c.mPosY = b[1];
     a[0] = a[0] - 128;
     a[1] = -a[1];
     b[0] = b[0] - 128;
     b[1] = -b[1];
     if (((const s16 *) a)[0] > ((const s16 *) b)[0]) {
-        Unk02044280 v1;
-        v1.mUnk_00 = a[0];
-        v1.mUnk_02 = a[1];
+        TouchPoint v1;
+        v1.mPosX = a[0];
+        v1.mPosY = a[1];
         a[0] = b[0];
         a[1] = b[1];
-        b[0] = v1.mUnk_00;
-        b[1] = v1.mUnk_02;
+        b[0] = v1.mPosX;
+        b[1] = v1.mPosY;
     }
     Vector v3(a[0] << 12, a[1] << 12, 0);
     Vector v4(b[0] << 12, b[1] << 12, 0);

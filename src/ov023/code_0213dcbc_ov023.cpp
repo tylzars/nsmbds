@@ -159,8 +159,8 @@ void UnkStruct_0213ed58::func_ov023_0213e484() {
     func_ov023_0213e58c();
 }
 
-Unk0204c9a4W data_ov023_0213ed44 = {{func_ov023_0213e9f4, 0x6a, 0x7a}, func_ov023_0213e8b8};
-const Unk0216c014 data_ov023_0213eb8c = {0, 0, 0};
+ProcessKindRecord data_ov023_0213ed44 = {{func_ov023_0213e9f4, 0x6a, 0x7a}, func_ov023_0213e8b8};
+const TileBoundsRecord data_ov023_0213eb8c = {0, 0, 0};
 const s32 data_ov023_0213eb84[2] = {0x2000, 0x2800};
 
 void UnkStruct_0213ed58::func_ov023_0213e37c() {
@@ -252,7 +252,7 @@ BOOL UnkStruct_0213ed58::func_ov023_0213e0fc(s32 a) {
 }
 
 const ColliderParams data_ov023_0213ebb4 = {0, 0x4000, 0x4000, 0x4000, 5, 0, 0x91, 0x400, 0, func_ov000_02098c78};
-Unk0204c9a4W data_ov023_0213ed38 = {{func_ov023_0213e90c, 0x2e, 0x3c}, func_ov023_0213e8b8};
+ProcessKindRecord data_ov023_0213ed38 = {{func_ov023_0213e90c, 0x2e, 0x3c}, func_ov023_0213e8b8};
 
 s32 UnkStruct_0213ed58::TryInitOnCreate() {
     if (func_v13(0x80, data_0208b720) == 0) {

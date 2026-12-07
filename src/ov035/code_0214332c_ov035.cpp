@@ -54,8 +54,8 @@ void Bakudan::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     mPendingReactions = mPendingReactions | 0x2000;
 }
 
-const Unk0216c014 data_ov035_02143a38 = {0x86002001, -0x8000, 0x7000, {0}};
-Unk0204c9a4W data_ov035_02143c18 = {{func_ov035_021439bc, 0x7a, 0x8d}, LoadBakudanFiles};
+const TileBoundsRecord data_ov035_02143a38 = {0x86002001, -0x8000, 0x7000, {0}};
+ProcessKindRecord data_ov035_02143c18 = {{func_ov035_021439bc, 0x7a, 0x8d}, LoadBakudanFiles};
 
 void Bakudan::ReactToStomp() {
     StartSoundId(0x70, &mPos);

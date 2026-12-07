@@ -20,14 +20,14 @@ struct Unk0215c734 {
     /* 04 */ s32 mUnk_04[5];
 };
 
-struct Unk0215af30 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04[10];
+struct CoinIconsLayout {
+    /* 00 */ s32 mMarkerIndex;
+    /* 04 */ s32 mIconIndices[10];
 };
 
 extern Unk0215c7b4 gWinMarksLayoutByCharacter[];
 extern Unk0215c734 gLifeIconLayoutByCharacter[];
-extern const Unk0215af30 gCoinIconsLayoutByCharacter[2];
+extern const CoinIconsLayout gCoinIconsLayoutByCharacter[2];
 extern OamSourceEntry *gCoinIconsOamEntries[2];
 
 BOOL IsPlayerDying(s32 slotIndex);

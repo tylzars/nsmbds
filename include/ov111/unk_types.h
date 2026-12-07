@@ -42,8 +42,8 @@ public:
     BOOL SetCurrentFunc(Unk0218a52cFn *a);
     BOOL func_ov111_0218a1b4_inline(Unk0218a52cFn *a);
 
-    /* 41c */ Unk020abcfc mUnk_41c;
-    /* 488 */ Unk020ab18cA mUnk_488;
+    /* 41c */ Bounds mUnk_41c;
+    /* 488 */ BoundsRecord mUnk_488;
     /* 4a4 */ Vector mUnk_4a4;
     /* 4b4 */ Unk0218a52cFn *mCurrentFuncEntry;
     /* 4b8 */ s32 mHeight;

@@ -60,10 +60,10 @@ static inline Unk02143b04Fn data_ov035_02143a98_inline() {
 
 const s32 data_ov035_02143a08[2] = {0x6000, -0x6000};
 const s32 data_ov035_02143a00[2] = {0x4000, -0x4000};
-const Unk0216c014 data_ov035_02143a10 = {0, 0x14000, 0x8000};
+const TileBoundsRecord data_ov035_02143a10 = {0, 0x14000, 0x8000};
 const ColliderParams data_ov035_02143a1c = {0, 0x6000, 0xa000, 0x6000, 5, 0, 0x93, -2, 0, func_ov000_02098c78};
 
-Unk0204c9a4W data_ov035_02143af0 = {{func_ov035_02143094, 0x51, 0x66}, LoadBombMenboFiles};
+ProcessKindRecord data_ov035_02143af0 = {{func_ov035_02143094, 0x51, 0x66}, LoadBombMenboFiles};
 
 Process *func_ov035_02143094(void) {
     return new BombMenbo;

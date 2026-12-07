@@ -36,7 +36,7 @@ const s32 data_ov067_021766b0[2] = {-0x100, 0x100};
 const s32 data_ov067_021766d0[2] = {-0x100, 0x100};
 const ColliderParams data_ov067_021766d8 = {0, 0, 0x16000, 0x16000, 5, 0, 0x93, 0x406, 0, func_ov000_02098c78};
 
-Unk0204c9a4W data_ov067_02176770 = {{func_ov067_02176668, 0x1d, 0x29}, LoadBigPukupukuFilesAndTexPlttBase};
+ProcessKindRecord data_ov067_02176770 = {{func_ov067_02176668, 0x1d, 0x29}, LoadBigPukupukuFilesAndTexPlttBase};
 
 Process *func_ov067_02176668(void) {
     return new BigPukupuku;

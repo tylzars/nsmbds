@@ -31,7 +31,7 @@ inline Vector::Vector() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
-Unk0204c9a4W data_ov088_021821a0 = {{func_ov088_0217f384, 0xba, 0xe7}, LoadAJikuFilesAndResetNextZIndex};
+ProcessKindRecord data_ov088_021821a0 = {{func_ov088_0217f384, 0xba, 0xe7}, LoadAJikuFilesAndResetNextZIndex};
 
 Process *func_ov088_0217f384(void) {
     return new AJiku();

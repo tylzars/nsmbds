@@ -76,9 +76,9 @@ public:
     /* 105b */ u8 pad_105b;
 };
 
-extern const Unk0216c014 data_ov025_021414bc;
-extern const Unk0216c014 data_ov025_021414c8;
-extern const Unk0216c014 data_ov025_021414d4;
+extern const TileBoundsRecord data_ov025_021414bc;
+extern const TileBoundsRecord data_ov025_021414c8;
+extern const TileBoundsRecord data_ov025_021414d4;
 extern const s32 data_ov025_021414e0[];
 extern const s32 data_ov025_021414f4[];
 extern const ColliderParams data_ov025_02141508;

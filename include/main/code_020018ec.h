@@ -178,14 +178,14 @@ public:
     UnkStruct_02003128();
 };
 
-struct Unk0200b44cA {
-    /* 00 */ OamSourceEntry *mUnk_00;
+struct EntryTableRow {
+    /* 00 */ OamSourceEntry *mEntries;
     /* 04 */ s32 mFrameCount;
     /* 08 */ u32 mUnk_08;
 };
 
-struct Unk0200b510A {
-    /* 00 */ Unk0200b44cA *mTable;
+struct EntryTable {
+    /* 00 */ EntryTableRow *mTable;
     /* 04 */ s32 mTableCount;
 };
 
@@ -196,7 +196,7 @@ public:
     s32 AdvanceEntryTable();
     void SetupEntryTable(void *a, s32 b, u8 c, s32 d, u16 e);
 
-    /* 0x00 */ Unk0200b44cA *mTable;
+    /* 0x00 */ EntryTableRow *mTable;
     /* 0x04 */ s32 mTableChoice;
     /* 0x08 */ s32 mEntryRemaining;
     /* 0x0c */ s32 mEntryRemainingPerCall;

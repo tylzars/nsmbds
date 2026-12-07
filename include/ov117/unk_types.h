@@ -54,7 +54,7 @@ public:
 
     /* 3f4 */ UnkStruct_02019948 mUnk_3f4[2];
     /* 514 */ Rotation mUnk_514;
-    /* 520 */ Unk020abcfc mUnk_520;
+    /* 520 */ Bounds mUnk_520;
     /* 58c */ Unk0218e0c4Fn mCurrentFunc;
     /* 594 */ s16 mCurrentFuncStep;
     /* 596 */ u8 pad_596[2];

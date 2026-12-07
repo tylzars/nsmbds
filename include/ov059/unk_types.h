@@ -54,7 +54,7 @@ public:
     BOOL SetCurrentFunc(Unk0217472cFn a, s32 b);
 
     /* 3f4 */ Unk0217472cA mUnk_3f4;
-    /* 42c */ Unk020abcfc mUnk_42c;
+    /* 42c */ Bounds mUnk_42c;
     /* 498 */ Unk0217472cFn mCurrentFunc;
     /* 4a0 */ ObjCork *mUnk_4a0;
     /* 4a4 */ ObjBellows *mUnk_4a4;
@@ -91,7 +91,7 @@ public:
     BOOL SetCurrentFunc(Unk0217487cFn a, s32 b);
 
     /* 3f4 */ UnkStruct_02019948 mObjBellowsNsbmd;
-    /* 484 */ Unk020abcfc mUnk_484;
+    /* 484 */ Bounds mUnk_484;
     /* 4f0 */ s32 mUnk_4f0;
     /* 4f4 */ s32 mUnk_4f4;
     /* 4f8 */ Unk0217487cFn mCurrentFunc;
@@ -117,7 +117,7 @@ public:
     BOOL SetCurrentFunc(Unk021749a4Fn a, s32 b);
 
     /* 3f4 */ UnkStruct_02019948 mObjCorkNsbmd;
-    /* 484 */ Unk020abcfc mUnk_484;
+    /* 484 */ Bounds mUnk_484;
     /* 4f0 */ Unk021749a4Fn mCurrentFunc;
     /* 4f8 */ u32 mUnk_4f8;
     /* 4fc */ s8 mCurrentFuncStep;

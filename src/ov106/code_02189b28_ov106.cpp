@@ -27,7 +27,7 @@ inline Vector::Vector() {}
 
 static const s32 data_ov106_unused[2] = {0, 0};
 
-Unk0204c9a4W data_ov106_0218ad60 = {{func_ov106_0218ac64, 0xac, 0xd3}, LoadSPulleyFilesAndResetNextZIndex};
+ProcessKindRecord data_ov106_0218ad60 = {{func_ov106_0218ac64, 0xac, 0xd3}, LoadSPulleyFilesAndResetNextZIndex};
 
 Process *func_ov106_0218ac64(void) {
     return new SPulley();

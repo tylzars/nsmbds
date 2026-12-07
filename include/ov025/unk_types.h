@@ -148,7 +148,7 @@ extern const s32 data_ov025_02141450[];
 extern const u16 data_ov025_02141458[];
 extern const s32 data_ov025_02141464[];
 extern const s32 data_ov025_02141470[];
-extern const Unk0216c014 data_ov025_02141480;
+extern const TileBoundsRecord data_ov025_02141480;
 extern const s32 data_ov025_02141490[];
 extern const ColliderParams data_ov025_021414a0[];
 

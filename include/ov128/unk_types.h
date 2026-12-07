@@ -309,9 +309,9 @@ public:
     /* 24e8 */ s32 mOpenCount;
     /* 24ec */ s32 mPrevOpenCount;
     /* 24f0 */ s32 mUnk_24f0;
-    /* 24f4 */ Unk02044280 mFirstButtonPos;
-    /* 24f8 */ Unk02044280 mSecondButtonPos;
-    /* 24fc */ Unk02044280 mThirdButtonPos;
+    /* 24f4 */ TouchPoint mFirstButtonPos;
+    /* 24f8 */ TouchPoint mSecondButtonPos;
+    /* 24fc */ TouchPoint mThirdButtonPos;
     /* 2500 */ s32 mButtonChoiceProgress;
     /* 2504 */ s16 mButtonChoiceRemaining;
     /* 2506 */ s16 mButtonChoice;

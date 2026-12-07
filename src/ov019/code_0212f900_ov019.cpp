@@ -107,13 +107,13 @@ const s32 data_ov019_0213709c[3] = {0x28, 0x22, 0x1f};
 Unk0213746cFnC data_ov019_02137440[3] = {ResolveFirstBodyContact, ResolveSecondBodyContact, ResolveThirdBodyContact};
 Unk0213746cFnC data_ov019_0213744c[3] = {ResolveFirstShotColliderContact, ResolveSecondShotColliderContact,
                                          ResolveThirdShotColliderContact};
-Unk0204c9a4W data_ov019_02137458 = {{CreateChorotank, 0x2b, 0x39}, LoadChorotankFiles};
+ProcessKindRecord data_ov019_02137458 = {{CreateChorotank, 0x2b, 0x39}, LoadChorotankFiles};
 const s32 data_ov019_021370b4[3] = {0xe800, 0x26000, 0x3d800};
 const s16 data_ov019_021370c0[3][2] = {{-0x6, 0x6}, {-0x5, 0x5}, {-0x4, 0x4}};
 const s16 data_ov019_021370cc[3][2] = {{0x280, -0x280}, {0x200, -0x200}, {0x180, -0x180}};
 const s32 data_ov019_02137150[4] = {0x10000, 0xd800, 0xc000, 0xd800};
 const s32 data_ov019_02137160[4] = {0xc000, 0xa000, 0xb000, 0xa000};
-const Unk0216c014 data_ov019_02137170 = {1, -0x18000, 0x17000, {0}};
+const TileBoundsRecord data_ov019_02137170 = {1, -0x18000, 0x17000, {0}};
 const s32 data_ov019_02137180[4] = {0x4, 0x5, 0x6, 0x6};
 const s16 data_ov019_02137190[5][2] = {
     {0x380, -0x380}, {0x300, -0x300}, {0x280, -0x280}, {0x200, -0x200}, {0x180, -0x180}};
@@ -830,35 +830,35 @@ s32 Chorotank::TryInitOnCreate() {
     mUnk_1d0.SetBoundsFromObject(this, &data_ov019_02137170, 0, 0, 0);
     mTireHalfSize.mX = 0x12000;
     mTireHalfSize.mY = 0x6000;
-    mTireBounds.mUnk_00 = mTirePos.x - mTireHalfSize.mX;
-    mTireBounds.mUnk_04 = mTirePos.y + mTireHalfSize.mY;
-    mTireBounds.mUnk_08 = mTirePos.x + mTireHalfSize.mX;
-    mTireBounds.mUnk_0c = mTirePos.y - mTireHalfSize.mY;
+    mTireBounds.mLeft = mTirePos.x - mTireHalfSize.mX;
+    mTireBounds.mTop = mTirePos.y + mTireHalfSize.mY;
+    mTireBounds.mRight = mTirePos.x + mTireHalfSize.mX;
+    mTireBounds.mBottom = mTirePos.y - mTireHalfSize.mY;
     mTireBounds.mUnk_10 = 0;
-    mTireBounds.mUnk_14 = 0;
-    mTireBounds.mUnk_18 = (Unk020abcfcFn) ResolveTireContact;
+    mTireBounds.mUndersideContactFunc = 0;
+    mTireBounds.mSideContactFunc = (Unk020abcfcFn) ResolveTireContact;
     mTireCollider.InitFromRecord(this, &mTireBounds, 0, 0, &mScale);
     mTireCollider.AddToList();
     mBodyColliderHalfSizes[0].mX = 0x12000;
     mBodyColliderHalfSizes[0].mY = 0x10000;
-    mBodyColliderBounds[0].mUnk_00 = mBodyPos[0].x - mBodyColliderHalfSizes[0].mX;
-    mBodyColliderBounds[0].mUnk_04 = mBodyPos[0].y + mBodyColliderHalfSizes[0].mY;
-    mBodyColliderBounds[0].mUnk_08 = mBodyPos[0].x + mBodyColliderHalfSizes[0].mX;
-    mBodyColliderBounds[0].mUnk_0c = mBodyPos[0].y - mBodyColliderHalfSizes[0].mY;
+    mBodyColliderBounds[0].mLeft = mBodyPos[0].x - mBodyColliderHalfSizes[0].mX;
+    mBodyColliderBounds[0].mTop = mBodyPos[0].y + mBodyColliderHalfSizes[0].mY;
+    mBodyColliderBounds[0].mRight = mBodyPos[0].x + mBodyColliderHalfSizes[0].mX;
+    mBodyColliderBounds[0].mBottom = mBodyPos[0].y - mBodyColliderHalfSizes[0].mY;
     mBodyColliderBounds[0].mUnk_10 = ResolveBodyTopContact;
-    mBodyColliderBounds[0].mUnk_14 = (Unk020abcfcFn) ExplodeBombheiOnContact;
-    mBodyColliderBounds[0].mUnk_18 = (Unk020abcfcFn) ResolveFirstBodyContact;
+    mBodyColliderBounds[0].mUndersideContactFunc = (Unk020abcfcFn) ExplodeBombheiOnContact;
+    mBodyColliderBounds[0].mSideContactFunc = (Unk020abcfcFn) ResolveFirstBodyContact;
     mBodyColliders[0].InitFromRecord(this, &mBodyColliderBounds[0], 0, 0, &mScale);
     mBodyColliders[0].AddToList();
     mShotColliderHalfSizes[0].mX = 0x10000;
     mShotColliderHalfSizes[0].mY = 0x10000;
-    mShotColliderBounds[0].mUnk_00 = mShotNodeOffsets[0].x - mShotColliderHalfSizes[0].mX;
-    mShotColliderBounds[0].mUnk_04 = mShotNodeOffsets[0].y + mShotColliderHalfSizes[0].mY;
-    mShotColliderBounds[0].mUnk_08 = mShotNodeOffsets[0].x + mShotColliderHalfSizes[0].mX;
-    mShotColliderBounds[0].mUnk_0c = mShotNodeOffsets[0].y - mShotColliderHalfSizes[0].mY;
+    mShotColliderBounds[0].mLeft = mShotNodeOffsets[0].x - mShotColliderHalfSizes[0].mX;
+    mShotColliderBounds[0].mTop = mShotNodeOffsets[0].y + mShotColliderHalfSizes[0].mY;
+    mShotColliderBounds[0].mRight = mShotNodeOffsets[0].x + mShotColliderHalfSizes[0].mX;
+    mShotColliderBounds[0].mBottom = mShotNodeOffsets[0].y - mShotColliderHalfSizes[0].mY;
     mShotColliderBounds[0].mUnk_10 = ResolveBodyTopContact;
-    mShotColliderBounds[0].mUnk_14 = (Unk020abcfcFn) ExplodeBombheiOnContact;
-    mShotColliderBounds[0].mUnk_18 = (Unk020abcfcFn) ResolveFirstShotColliderContact;
+    mShotColliderBounds[0].mUndersideContactFunc = (Unk020abcfcFn) ExplodeBombheiOnContact;
+    mShotColliderBounds[0].mSideContactFunc = (Unk020abcfcFn) ResolveFirstShotColliderContact;
     mShotColliders[0].InitFromRecord(this, &mShotColliderBounds[0], 0, 0, &mScale);
     mShotColliders[0].AddToList();
     mRightwardEmitterEntries[0] = 0;
@@ -1121,12 +1121,12 @@ void Chorotank::AdvanceBodySweepFire(s32 a) {
         mBodyModels[a].mUnk_90.mUnk_04 = 0;
         mShotEmitterTimers[a] = 0;
         mBodyAngleSpeeds[a] = data_ov019_021370cc[a][mBodySides[a]];
-        mBodyColliders[a].mUnk_6b = 4;
+        mBodyColliders[a].mOptionFlags = 4;
         mSweepShotTimers[a] = 0;
         mSweepShotTimer = 0;
         mBodyStateSteps[a]++;
     } else if (mBodyStateSteps[a] == -1) {
-        mBodyColliders[a].mUnk_6b = 0;
+        mBodyColliders[a].mOptionFlags = 0;
     } else {
         mBodyRotations[a].mAngleY += mBodyAngleSpeeds[a];
         if (mSweepTimer != 0) {
@@ -1215,24 +1215,24 @@ void Chorotank::AdvanceBodyActivate(s32 a) {
         mBodyActivating = 1;
         mBodyColliderHalfSizes[a].mX = data_ov019_02137150[(a - 1) * 2];
         mBodyColliderHalfSizes[a].mY = data_ov019_02137150[(a - 1) * 2 + 1];
-        mBodyColliderBounds[a].mUnk_00 = mBodyPos[a].x - mBodyColliderHalfSizes[a].mX;
-        mBodyColliderBounds[a].mUnk_04 = mBodyPos[a].y + mBodyColliderHalfSizes[a].mY;
-        mBodyColliderBounds[a].mUnk_08 = mBodyPos[a].x + mBodyColliderHalfSizes[a].mX;
-        mBodyColliderBounds[a].mUnk_0c = mBodyPos[a].y - mBodyColliderHalfSizes[a].mY;
+        mBodyColliderBounds[a].mLeft = mBodyPos[a].x - mBodyColliderHalfSizes[a].mX;
+        mBodyColliderBounds[a].mTop = mBodyPos[a].y + mBodyColliderHalfSizes[a].mY;
+        mBodyColliderBounds[a].mRight = mBodyPos[a].x + mBodyColliderHalfSizes[a].mX;
+        mBodyColliderBounds[a].mBottom = mBodyPos[a].y - mBodyColliderHalfSizes[a].mY;
         mBodyColliderBounds[a].mUnk_10 = ResolveBodyTopContact;
-        mBodyColliderBounds[a].mUnk_14 = (Unk020abcfcFn) ExplodeBombheiOnContact;
-        mBodyColliderBounds[a].mUnk_18 = (Unk020abcfcFn) data_ov019_02137440[a];
+        mBodyColliderBounds[a].mUndersideContactFunc = (Unk020abcfcFn) ExplodeBombheiOnContact;
+        mBodyColliderBounds[a].mSideContactFunc = (Unk020abcfcFn) data_ov019_02137440[a];
         mBodyColliders[a].InitFromRecord(this, &mBodyColliderBounds[a], 0, 0, &mScale);
         mBodyColliders[a].AddToList();
         mShotColliderHalfSizes[a].mX = data_ov019_02137160[(a - 1) * 2];
         mShotColliderHalfSizes[a].mY = data_ov019_02137160[(a - 1) * 2 + 1];
-        mShotColliderBounds[a].mUnk_00 = mShotNodeOffsets[a].x - mShotColliderHalfSizes[a].mX;
-        mShotColliderBounds[a].mUnk_04 = mShotNodeOffsets[a].y + mShotColliderHalfSizes[a].mY;
-        mShotColliderBounds[a].mUnk_08 = mShotNodeOffsets[a].x + mShotColliderHalfSizes[a].mX;
-        mShotColliderBounds[a].mUnk_0c = mShotNodeOffsets[a].y - mShotColliderHalfSizes[a].mY;
+        mShotColliderBounds[a].mLeft = mShotNodeOffsets[a].x - mShotColliderHalfSizes[a].mX;
+        mShotColliderBounds[a].mTop = mShotNodeOffsets[a].y + mShotColliderHalfSizes[a].mY;
+        mShotColliderBounds[a].mRight = mShotNodeOffsets[a].x + mShotColliderHalfSizes[a].mX;
+        mShotColliderBounds[a].mBottom = mShotNodeOffsets[a].y - mShotColliderHalfSizes[a].mY;
         mShotColliderBounds[a].mUnk_10 = ResolveBodyTopContact;
-        mShotColliderBounds[a].mUnk_14 = (Unk020abcfcFn) ExplodeBombheiOnContact;
-        mShotColliderBounds[a].mUnk_18 = (Unk020abcfcFn) data_ov019_0213744c[a];
+        mShotColliderBounds[a].mUndersideContactFunc = (Unk020abcfcFn) ExplodeBombheiOnContact;
+        mShotColliderBounds[a].mSideContactFunc = (Unk020abcfcFn) data_ov019_0213744c[a];
         mShotColliders[a].InitFromRecord(this, &mShotColliderBounds[a], 0, 0, &mScale);
         mShotColliders[a].AddToList();
         (*p)++;
@@ -1849,10 +1849,10 @@ s32 Chorotank::DrawObject() {
     }
     mTireModel.TryGetNodePosition(2, &mTirePos);
     mTirePos.func_ov128_020c0abc_inline(mPos);
-    mTireBounds.mUnk_00 = mTirePos.x - mTireHalfSize.mX;
-    mTireBounds.mUnk_04 = mTirePos.y + mTireHalfSize.mY;
-    mTireBounds.mUnk_08 = mTirePos.x + mTireHalfSize.mX;
-    mTireBounds.mUnk_0c = mTirePos.y - mTireHalfSize.mY;
+    mTireBounds.mLeft = mTirePos.x - mTireHalfSize.mX;
+    mTireBounds.mTop = mTirePos.y + mTireHalfSize.mY;
+    mTireBounds.mRight = mTirePos.x + mTireHalfSize.mX;
+    mTireBounds.mBottom = mTirePos.y - mTireHalfSize.mY;
     mTireCollider.SetBoundsFromRecord(&mTireBounds, &mScale);
     for (i = 0; i < 3; i++) {
         if (i <= mLastBodyIndex) {
@@ -1876,18 +1876,18 @@ s32 Chorotank::DrawObject() {
             }
             mBodyModels[i].TryGetNodePosition(0, mBodyPos + i);
             mBodyPos[i].func_ov128_020c0abc_inline(mPos);
-            mBodyColliderBounds[i].mUnk_00 = mBodyPos[i].x - mBodyColliderHalfSizes[i].mX;
-            mBodyColliderBounds[i].mUnk_04 = mBodyPos[i].y + mBodyColliderHalfSizes[i].mY;
-            mBodyColliderBounds[i].mUnk_08 = mBodyPos[i].x + mBodyColliderHalfSizes[i].mX;
-            mBodyColliderBounds[i].mUnk_0c = mBodyPos[i].y - mBodyColliderHalfSizes[i].mY;
+            mBodyColliderBounds[i].mLeft = mBodyPos[i].x - mBodyColliderHalfSizes[i].mX;
+            mBodyColliderBounds[i].mTop = mBodyPos[i].y + mBodyColliderHalfSizes[i].mY;
+            mBodyColliderBounds[i].mRight = mBodyPos[i].x + mBodyColliderHalfSizes[i].mX;
+            mBodyColliderBounds[i].mBottom = mBodyPos[i].y - mBodyColliderHalfSizes[i].mY;
             mBodyColliders[i].SetBoundsFromRecord(&mBodyColliderBounds[i], &mScale);
             if (mBodyStates[i] != 6) {
                 RefreshNodeOffset(i);
                 s32 t = (i != 0) ? mShotNodeOffsets[i].y : mShotNodeOffsets[i].y - 0x6000;
-                mShotColliderBounds[i].mUnk_00 = mShotNodeOffsets[i].x - mShotColliderHalfSizes[i].mX;
-                mShotColliderBounds[i].mUnk_04 = t + mShotColliderHalfSizes[i].mY;
-                mShotColliderBounds[i].mUnk_08 = mShotNodeOffsets[i].x + mShotColliderHalfSizes[i].mX;
-                mShotColliderBounds[i].mUnk_0c = t - mShotColliderHalfSizes[i].mY;
+                mShotColliderBounds[i].mLeft = mShotNodeOffsets[i].x - mShotColliderHalfSizes[i].mX;
+                mShotColliderBounds[i].mTop = t + mShotColliderHalfSizes[i].mY;
+                mShotColliderBounds[i].mRight = mShotNodeOffsets[i].x + mShotColliderHalfSizes[i].mX;
+                mShotColliderBounds[i].mBottom = t - mShotColliderHalfSizes[i].mY;
                 mShotColliders[i].SetBoundsFromRecord(&mShotColliderBounds[i], &mScale);
             }
         }
@@ -1960,8 +1960,8 @@ s32 Chorotank::Release() {
     }
     mTireCollider.RemoveFromList();
     s32 i;
-    Unk020abcfc *p = mBodyColliders;
-    Unk020abcfc *q = mShotColliders;
+    Bounds *p = mBodyColliders;
+    Bounds *q = mShotColliders;
     for (i = 0; i < 3; i++) {
         p->RemoveFromList();
         q->RemoveFromList();

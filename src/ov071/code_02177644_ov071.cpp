@@ -22,7 +22,7 @@
 
 inline Vector::Vector() {}
 
-Unk0204c9a4W data_ov071_021795d0 = {{func_ov071_02177c84, 0x98, 0xb0}, LoadFingerFiles};
+ProcessKindRecord data_ov071_021795d0 = {{func_ov071_02177c84, 0x98, 0xb0}, LoadFingerFiles};
 
 Process *func_ov071_02177c84(void) {
     return new Finger;

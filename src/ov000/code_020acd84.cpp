@@ -4279,7 +4279,7 @@ void TileMapView::func_ov000_020b163c(s32 a) {
 void TileMapView::func_ov000_020b1510(s32 a) {
     SlotPlayer *p;
     Unk020b063cA *q;
-    Unk020b063cR *r;
+    RegionPart *r;
     s32 d;
     s32 e;
     u16 h;
@@ -4291,7 +4291,7 @@ void TileMapView::func_ov000_020b1510(s32 a) {
     p = GetObjectBySlot(a);
     i = data_ov000_020cacb8[a] - 1;
     j = data_ov000_020cacd8[a] - 1;
-    r = &mRegionRecords[i].mUnk_000[j];
+    r = &mRegionRecords[i].mParts[j];
     d = p->mPos.x;
     p->mPos.x = d & 0xffff;
     p->mPos.x += r->mUnk_00;
@@ -4330,7 +4330,7 @@ void TileMapView::func_ov000_020b1194(Unk020b063cB *a, u8 b) {
     i = mRegionIndex[b];
     j = c0 - 1;
     y = a->mUnk_08;
-    r = &mRegionRecords[i].mUnk_000[j].mUnk_08;
+    r = &mRegionRecords[i].mParts[j].mUnk_08;
     x = -y;
     if (r->mUnk_00 < x) {
         if (r->mUnk_04 > x) {
@@ -4344,7 +4344,7 @@ void TileMapView::func_ov000_020b1194(Unk020b063cB *a, u8 b) {
     }
     if (f == 0) {
         if (data_ov000_020cacb8[b] != 0) {
-            if (mRegionRecords[i].mUnk_000[j].mUnk_bc != 0) {
+            if (mRegionRecords[i].mParts[j].mUnk_bc != 0) {
                 if (r->mUnk_08 >= a->mUnk_04) {
                     f++;
                 }
@@ -4363,16 +4363,16 @@ void TileMapView::func_ov000_020b1194(Unk020b063cB *a, u8 b) {
             data_ov000_020cacd8[b] = 0;
         }
         m = 0;
-        for (; m < mRegionRecords[i].mUnk_000[j].mUnk_bd; m++) {
-            mRegionRecords[i].mUnk_000[j].mUnk_1c[(u8) m].mUnk_10 = 0;
+        for (; m < mRegionRecords[i].mParts[j].mUnk_bd; m++) {
+            mRegionRecords[i].mParts[j].mUnk_1c[(u8) m].mUnk_10 = 0;
         }
         return;
     }
     if (data_ov000_020cacb8[b] != 0) {
         return;
     }
-    for (f = 0; f < mRegionRecords[i].mUnk_000[j].mUnk_bd; f++) {
-        s = &mRegionRecords[i].mUnk_000[j].mUnk_1c[f];
+    for (f = 0; f < mRegionRecords[i].mParts[j].mUnk_bd; f++) {
+        s = &mRegionRecords[i].mParts[j].mUnk_1c[f];
         y = a->mUnk_04;
         if (s->mUnk_08 > y) {
             continue;
@@ -4385,10 +4385,10 @@ void TileMapView::func_ov000_020b1194(Unk020b063cB *a, u8 b) {
                 if (s->mUnk_10 != 0) {
                     continue;
                 }
-                mRegionRecords[i].mUnk_000[j].mUnk_06 = (u16) ((u16) (x >> 12) & 0xfff0) - mFilledTop;
-                t = (u16) (mRegionRecords[i].mUnk_000[j].mUnk_00 >> 12) & 0xfff0;
-                mRegionRecords[i].mUnk_000[j].mUnk_04 = t - mFilledLeft;
-                if (mRegionRecords[i].mUnk_000[j].mUnk_bc != 0) {
+                mRegionRecords[i].mParts[j].mUnk_06 = (u16) ((u16) (x >> 12) & 0xfff0) - mFilledTop;
+                t = (u16) (mRegionRecords[i].mParts[j].mUnk_00 >> 12) & 0xfff0;
+                mRegionRecords[i].mParts[j].mUnk_04 = t - mFilledLeft;
+                if (mRegionRecords[i].mParts[j].mUnk_bc != 0) {
                     mUnk_472 = t;
                     mFilledLeft += 0x70;
                 } else {
@@ -4419,7 +4419,7 @@ void TileMapView::func_ov000_020b10b4(Unk020b063cB *a, u8 b) {
     u8 *q;
 
     i = mRegionIndex[b];
-    n = mRegionRecords[i].mUnk_300;
+    n = mRegionRecords[i].mPartCount;
     if (n == 0) {
         return;
     }
@@ -4429,7 +4429,7 @@ void TileMapView::func_ov000_020b10b4(Unk020b063cB *a, u8 b) {
     }
     x = -a->mUnk_08;
     for (j = 0; j < n; j++) {
-        r = &mRegionRecords[i].mUnk_000[j].mUnk_08;
+        r = &mRegionRecords[i].mParts[j].mUnk_08;
         if (r->mUnk_00 < x && r->mUnk_04 > x) {
             if (r->mUnk_08 < a->mUnk_04 && r->mUnk_0c > a->mUnk_04) {
                 *q = j + 1;
@@ -4442,7 +4442,7 @@ void TileMapView::func_ov000_020b10b4(Unk020b063cB *a, u8 b) {
 }
 
 void TileMapView::func_ov000_020b1040(Unk020b063cB *a, u8 b, u8 c) {
-    u8 n = mRegionRecords[b].mUnk_000[c].mUnk_bd;
+    u8 n = mRegionRecords[b].mParts[c].mUnk_bd;
     Unk020b063cH *s = (Unk020b063cH *) ((s32) this + b * 0x304 + c * 0xc0 + n * 0x14);
     u16 d;
     s->mUnk_7824.mUnk_1c[0].mUnk_00 = a->mUnk_00;
@@ -4451,11 +4451,11 @@ void TileMapView::func_ov000_020b1040(Unk020b063cB *a, u8 b, u8 c) {
     s->mUnk_7824.mUnk_1c[0].mUnk_0c = a->mUnk_0c;
     s->mUnk_7824.mUnk_1c[0].mUnk_10 = 0;
     d = (u16) b;
-    mRegionRecords[d].mUnk_000[c].mUnk_bd++;
+    mRegionRecords[d].mParts[c].mUnk_bd++;
 }
 
 void TileMapView::func_ov000_020b0f8c(Unk020b063cB *a, s32 b, u8 c, u8 d, u8 e) {
-    Unk020b063cB *r = &mRegionRecords[c].mUnk_000[e].mUnk_08;
+    Unk020b063cB *r = &mRegionRecords[c].mParts[e].mUnk_08;
     u32 f;
     if (r->mUnk_00 != 0) {
         return;
@@ -4463,12 +4463,12 @@ void TileMapView::func_ov000_020b0f8c(Unk020b063cB *a, s32 b, u8 c, u8 d, u8 e) 
     Unk020b063cH *h = (Unk020b063cH *) ((u8 *) this + c * 0x304 + e * 0xc0);
     h->mUnk_7824.mUnk_00 = b;
     f = (u32) c;
-    mRegionRecords[f].mUnk_000[e].mUnk_08.mUnk_00 = a->mUnk_00;
+    mRegionRecords[f].mParts[e].mUnk_08.mUnk_00 = a->mUnk_00;
     h->mUnk_7824.mUnk_08.mUnk_04 = a->mUnk_04;
     h->mUnk_7824.mUnk_08.mUnk_08 = a->mUnk_08;
     h->mUnk_7824.mUnk_08.mUnk_0c = a->mUnk_0c;
     h->mUnk_7824.mUnk_bc = d;
-    ++mRegionRecords[(s32) c].mUnk_300;
+    ++mRegionRecords[(s32) c].mPartCount;
     data_ov000_020cacb4[gCurrentSlot] = 1;
 }
 

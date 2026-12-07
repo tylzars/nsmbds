@@ -108,7 +108,7 @@ const s32 data_ov068_02178fe8[2] = {0x400, -0x400};
 const s32 data_ov068_0217904c[4] = {0x7000, 0x0, -0x7000, 0x0};
 const ColliderParams data_ov068_0217906c = {0x0, 0x8000, 0x6000, 0x6000, 0x4,
                                             0x0, 0x93,   0xfffc, 0x0,    func_ov000_02098c78};
-Unk0204c9a4W data_ov068_021792c0 = {{func_ov068_021784c8, 0x93, 0xaa}, LoadTogeMetBodyNsbmdAndMetNsbca};
+ProcessKindRecord data_ov068_021792c0 = {{func_ov068_021784c8, 0x93, 0xaa}, LoadTogeMetBodyNsbmdAndMetNsbca};
 s32 data_ov068_021792cc[4] = {0x1000, 0x0, -0x1000, 0x0};
 
 BOOL TogeMetBody::func_ov068_02177cb0(s32 a) {
@@ -297,4 +297,4 @@ s32 TogeMetBody::ReactToHazard() {}
 
 const u8 data_ov068_02178fd0[4] = {0x4, 0x3c, 0x0, 0x0};
 const s32 data_ov068_0217903c[4] = {0x0, 0x8000, 0x11000, 0x8000};
-const Unk0216c014 data_ov068_02178ff0 = {0, 0, 0};
+const TileBoundsRecord data_ov068_02178ff0 = {0, 0, 0};

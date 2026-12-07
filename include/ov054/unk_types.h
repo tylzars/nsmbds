@@ -261,12 +261,12 @@ public:
     void StartBumpOrFlip();
     void StartTopPlayersJump();
 
-    /* 4bc */ Unk020ab18cA mBoundsRecord;
+    /* 4bc */ BoundsRecord mBoundsRecord;
     /* 4d8 */ s32 mColliderOffsetX;
     /* 4dc */ s32 mColliderOffsetY;
     /* 4e0 */ s32 mColliderHalfWidth;
     /* 4e4 */ s32 mColliderHalfHeight;
-    /* 4e8 */ Unk020abcfc mBounds;
+    /* 4e8 */ Bounds mBounds;
     /* 554 */ Vector mBoundsScale;
     /* 564 */ Unk02169a28Fn *mCurrentFuncEntry;
     /* 568 */ s32 mUnk_568;
@@ -575,7 +575,7 @@ public:
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0216d774Fn *a);
 
-    /* 41c */ Unk020abcfc mUnk_41c;
+    /* 41c */ Bounds mUnk_41c;
     /* 488 */ Unk0216d774Fn *mCurrentFuncEntry;
     /* 48c */ Vector mUnk_48c;
     /* 49c */ Vector mUnk_49c;
@@ -613,7 +613,7 @@ public:
     BOOL SetCurrentFunc(Unk0216d9f4Fn *a);
 
     /* 41c */ Unk0216d9f4Fn *mCurrentFuncEntry;
-    /* 420 */ Unk020abcfc mUnk_420;
+    /* 420 */ Bounds mUnk_420;
     /* 48c */ Vector mUnk_48c;
     /* 49c */ PlaneVector mUnk_49c;
     /* 4a8 */ u32 mUnk_4a8;
@@ -660,7 +660,7 @@ public:
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0216dd70Fn *a);
 
-    /* 41c */ Unk020abcfc mUnk_41c;
+    /* 41c */ Bounds mUnk_41c;
     /* 488 */ Unk0216dd70Fn *mCurrentFuncEntry;
     /* 48c */ u64 mFlagMask;
     /* 494 */ Vector mUnk_494;
@@ -726,7 +726,7 @@ public:
     /* 600 */ s32 mChildId;
     /* 604 */ s32 mHoldTimer;
     /* 608 */ TileContact mUnk_608;
-    /* 6c0 */ Unk020abcfc mUnk_6c0;
+    /* 6c0 */ Bounds mUnk_6c0;
 };
 
 struct Unk02018f28E {
@@ -793,7 +793,7 @@ public:
     /* 64c */ s32 mUnk_64c;
     /* 650 */ s32 mUnk_650;
     /* 654 */ TileContact mUnk_654;
-    /* 70c */ Unk020abcfc mUnk_70c;
+    /* 70c */ Bounds mUnk_70c;
 };
 
 struct Unk021700e8 {
@@ -1032,7 +1032,7 @@ public:
     BOOL SetCurrentFunc(Unk02170568Fn *a);
 
     /* 3f4 */ Unk02170568Fn *mCurrentFuncEntry;
-    /* 3f8 */ Unk020abcfc mUnk_3f8;
+    /* 3f8 */ Bounds mUnk_3f8;
     /* 464 */ Vector mUnk_464;
     /* 474 */ s32 mOffsetX;
     /* 478 */ u16 mUnk_478;
@@ -1059,7 +1059,7 @@ public:
     BOOL SetCurrentFunc(Unk021706acFn *a);
 
     /* 3f4 */ Unk021706acFn *mCurrentFuncEntry;
-    /* 3f8 */ Unk020abcfc mUnk_3f8;
+    /* 3f8 */ Bounds mUnk_3f8;
     /* 464 */ Vector mUnk_464;
     /* 474 */ s32 mUnk_474;
     /* 478 */ u16 mUnk_478;
@@ -1071,8 +1071,8 @@ public:
 
 extern Unk02170568Fn data_ov054_0217261c;
 extern Unk021706acFn data_ov054_02172624;
-extern Unk020ab18cA data_ov054_02170544;
-extern Unk020ab18cA data_ov054_02170688;
+extern BoundsRecord data_ov054_02170544;
+extern BoundsRecord data_ov054_02170688;
 
 typedef struct Unk0216e294 {
     /* 00 */ u32 mUnk_00;

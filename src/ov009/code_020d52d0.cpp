@@ -43,7 +43,7 @@ Unk020d52d0Fn data_ov009_020dbf5c[8] = {
     data_ov009_020dac28_inline(), data_ov009_020dac30_inline(),
 };
 
-Unk0204c9a4W data_ov009_020dac58 = {{func_ov009_020d5958, 0x132, 0x129}, func_ov009_020d5330};
+ProcessKindRecord data_ov009_020dac58 = {{func_ov009_020d5958, 0x132, 0x129}, func_ov009_020d5330};
 
 Process *func_ov009_020d5958(void) {
     return new UnkStruct_020d52d0();

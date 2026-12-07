@@ -41,7 +41,7 @@ s32 UnkStruct_02188984::TryCreateModelsOrLocateTex() {
 }
 
 void UnkStruct_02188984::func_ov097_021872d0() {
-    Unk021872d0A *v1 = (Unk021872d0A *) mUnk_430.mUnk_0c[1];
+    Unk021872d0A *v1 = (Unk021872d0A *) mUnk_430.mAttachedContacts[1];
     if (v1 != 0) {
         do {
             ReactiveObject *v2 = v1->mUnk_04;
@@ -50,9 +50,9 @@ void UnkStruct_02188984::func_ov097_021872d0() {
                 if (v3) {
                     s32 v4 = v1->mUnk_8e;
                     if ((u32) v4 < 2) {
-                        s32 v5 = v1->mUnk_18->mUnk_04;
+                        s32 v5 = v1->mUnk_18->mFirst;
                         if (mUnk_49c[0].TryStart(v5 + 0x3000 - mPos.x, v4)) {
-                            mUnk_3f4.mUnk_04 = v5 + 0x3000 - mPos.x;
+                            mUnk_3f4.mFirst = v5 + 0x3000 - mPos.x;
                             mUnk_1d0.SetBoundsFromObject(this, 0, &mUnk_3f4, 0, 0);
                             mUnk_1d0.mOwnerSlot = v4;
                             mOwnerSlot = v4;
@@ -63,7 +63,7 @@ void UnkStruct_02188984::func_ov097_021872d0() {
             v1 = v1->mUnk_2c;
         } while (v1 != 0);
     }
-    Unk021872d0A *v6 = (Unk021872d0A *) mUnk_430.mUnk_0c[0];
+    Unk021872d0A *v6 = (Unk021872d0A *) mUnk_430.mAttachedContacts[0];
     if (v6 == 0) {
         return;
     }
@@ -127,9 +127,9 @@ s32 UnkStruct_02188984::TryInitOnCreate() {
     mUnk_430.InitWithBounds(this, v4 + 0x2000, 0x4000, -(v4 + 0x2000), -0x8000, NULL, NULL, NULL, 0, 0, NULL);
     mUnk_430.AddToList();
     mUnk_53c = v1 * 4 + 1;
-    mUnk_3f4.mUnk_00 = data_ov097_021886d8[0];
-    mUnk_3f4.mUnk_04 = data_ov097_021886d8[1];
-    mUnk_3f4.mUnk_08 = data_ov097_021886d8[2];
+    mUnk_3f4.mFlags = data_ov097_021886d8[0];
+    mUnk_3f4.mFirst = data_ov097_021886d8[1];
+    mUnk_3f4.mSecond = data_ov097_021886d8[2];
     mViewBoundsSize.mX = v1 << 4;
     mViewBoundsSize.mY = 0x20;
     HeightBump *v2 = mUnk_49c;
@@ -240,4 +240,4 @@ s32 UnkStruct_02188984::Release() {
 }
 
 const s32 data_ov097_021886d8[3] = {(s32) 0x90080000, 0, 0xc000};
-Unk0204c9a4W data_ov097_02188970 = {{func_ov097_021875c0, 0xbc, 0xea}, UnkStruct_021863d8::func_ov097_021875a8};
+ProcessKindRecord data_ov097_02188970 = {{func_ov097_021875c0, 0xbc, 0xea}, UnkStruct_021863d8::func_ov097_021875a8};

@@ -109,11 +109,11 @@ inline Vector::Vector() {}
 
 const s16 data_ov026_0213d780[2] = {0x1800, -0x1800};
 const s16 data_ov026_0213d784[2] = {0x800, -0x800};
-const Unk0216c014 data_ov026_0213d788 = {0, 0, 0};
-const Unk0216c014 data_ov026_0213d794 = {0, 0x6000, 0x6000};
+const TileBoundsRecord data_ov026_0213d788 = {0, 0, 0};
+const TileBoundsRecord data_ov026_0213d794 = {0, 0x6000, 0x6000};
 const ColliderParams data_ov026_0213d7a0 = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0x293, -2, 0, func_ov000_02098c78};
 
-Unk0204c9a4W data_ov026_0213d878 = {{func_ov026_0213d72c, 0x95, 0xad}, LoadHanabiFiles};
+ProcessKindRecord data_ov026_0213d878 = {{func_ov026_0213d72c, 0x95, 0xad}, LoadHanabiFiles};
 
 Process *func_ov026_0213d72c(void) {
     return new Hanabi;

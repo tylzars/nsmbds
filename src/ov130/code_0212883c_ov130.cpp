@@ -612,7 +612,7 @@ inline LobbyScreen::~LobbyScreen() {}
 
 s16 gStartButtonPosX[2] = {-128, 104};
 
-Unk0204c9a4V data_ov130_02138aa4 = {CreateLobbyScreen, 0x14e, 0x14e};
+ProcessKind data_ov130_02138aa4 = {CreateLobbyScreen, 0x14e, 0x14e};
 
 u8 gSlotButtonRowByCount[5][4] = {
     {0xd0, 0xd0, 0xd0, 0xd0}, {0x60, 0xd0, 0xd0, 0xd0}, {0x38, 0x80, 0xd0, 0xd0},

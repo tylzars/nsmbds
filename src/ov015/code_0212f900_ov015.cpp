@@ -52,7 +52,7 @@ const s16 gTargetVelocityXByTierAndFacing[3][2] = {{0x3000, -0x3000}, {0x3400, -
 const s32 gTransientIndexByDamageStage[4] = {4, 5, 6, 6};
 const ColliderParams gBossPackunColliderParams = {0x18000, 0x10000, 0x14000, 0x10000, 4,
                                                   0,       0xd3,    0xfffe,  0,       func_ov000_02098c78};
-Unk0204c9a4W gBossPackunRecord = {{CreateBossPackun, 0x77, 0x8a}, BossPackun::LoadBossPackunFiles};
+ProcessKindRecord gBossPackunRecord = {{CreateBossPackun, 0x77, 0x8a}, BossPackun::LoadBossPackunFiles};
 
 static inline Unk0213473cFn func_ov015_02134570_inline();
 static inline Unk0213473cFn func_ov015_021345b0_inline();

@@ -25,9 +25,9 @@ const ColliderParams data_ov101_021873bc[4] = {{0x38000, 0, 0x30000, 0x5000, 4, 
                                                {0, -0x38000, 0x5000, 0x30000, 4, 0, 1, 0, 0, func_ov101_02186ac4}};
 const Unk0218738c data_ov101_0218738c[4] = {{0x8000, 0, 0}, {-0x8000, 0, 0}, {0, 0x8000, 0}, {0, -0x8000, 0}};
 const s16 data_ov101_02187358[4][3] = {{0x1000, 0, 0}, {-0x1000, 0, 0}, {0, 0x1000, 0}, {0, -0x1000, 0}};
-const Unk020ab18cA data_ov101_02187370 = {-0x8000, 0x8000, 0x8000, -0x8000, 0, 0, 0};
+const BoundsRecord data_ov101_02187370 = {-0x8000, 0x8000, 0x8000, -0x8000, 0, 0, 0};
 const s16 data_ov101_02187350[4] = {0, 0, 0x4000, 0x4000};
-Unk0204c9a4W data_ov101_021875b0 = {{func_ov101_02186b58, 0xeb, 0xc6}, func_ov101_02186b14};
+ProcessKindRecord data_ov101_021875b0 = {{func_ov101_02186b58, 0xeb, 0xc6}, func_ov101_02186b14};
 
 Process *func_ov101_02186b58(void) {
     return new UnkStruct_02186a00;
@@ -102,7 +102,7 @@ s32 UnkStruct_02186a00::TryInitOnCreate() {
     mUnk_55c[1] = data_ov101_02187358[v1][1];
     mUnk_55c[2] = data_ov101_02187358[v1][2];
     mCollider.SetupCollider(this, &data_ov101_021873bc[v1], 0);
-    mUnk_564.InitFromRecord(this, (Unk020ab18cA *) &data_ov101_02187370, 0, 0, 0);
+    mUnk_564.InitFromRecord(this, (BoundsRecord *) &data_ov101_02187370, 0, 0, 0);
     mUnk_564.AddToList();
     SetCurrentFunc(&UnkStruct_02186a00::func_ov101_0218604c, 0);
     if (data_0208b168[0]->mUnk_0c == 0x2f) {

@@ -13,7 +13,7 @@
 
 extern "C" const u32 data_ov054_0216c10c[2] = {0x8000, 0x10000};
 
-Unk020ab18cA data_ov054_0216d9d0 = {-0x8000,
+BoundsRecord data_ov054_0216d9d0 = {-0x8000,
                                     0x8000,
                                     0x8000,
                                     -0x8000,
@@ -25,9 +25,9 @@ extern "C" const u16 data_ov054_0216c108[2] = {5, 6};
 extern "C" const s32 data_ov054_0216c120[4] = {0, 1, 3, 3};
 extern "C" const s32 data_ov054_0216c114[3] = {9, 9, 4};
 
-Unk0204c9a4W data_ov054_0216d9ac = {{func_ov054_021593a4, 0xfb, 0x69}, 0};
-Unk0204c9a4W data_ov054_0216d9b8 = {{func_ov054_02159338, 0xfc, 0x6b}, 0};
-Unk0204c9a4W data_ov054_0216d9c4 = {{func_ov054_021592cc, 0xfd, 0x6c}, 0};
+ProcessKindRecord data_ov054_0216d9ac = {{func_ov054_021593a4, 0xfb, 0x69}, 0};
+ProcessKindRecord data_ov054_0216d9b8 = {{func_ov054_02159338, 0xfc, 0x6b}, 0};
+ProcessKindRecord data_ov054_0216d9c4 = {{func_ov054_021592cc, 0xfd, 0x6c}, 0};
 
 inline Vector::Vector() {}
 
@@ -347,7 +347,7 @@ s32 UnkStruct_0216d9f4::TryInitOnCreate() {
     mUnk_48c.z = mScale.z;
     mUnk_420.InitFromRecord(this, &data_ov054_0216d9d0, 0, 0, &mUnk_48c);
     mUnk_420.mUnk_60 = 0x80000;
-    mUnk_420.mUnk_6b = 0x10;
+    mUnk_420.mOptionFlags = 0x10;
     mUnk_420.AddToList();
     mHomeY = mPos.y;
     mUnk_4b2 = 0;

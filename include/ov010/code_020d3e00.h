@@ -28,8 +28,8 @@ public:
     void AdvanceCurrentFuncOrDefault(u8 a);
     BOOL SetCurrentFunc(Unk020d5240Fn a, u8 b);
 
-    /* 41c */ Unk020abcfc mBounds;
-    /* 488 */ Unk020ab18cA mBoundsRecord;
+    /* 41c */ Bounds mBounds;
+    /* 488 */ BoundsRecord mBoundsRecord;
     /* 4a4 */ Vector mBoundsScale;
     /* 4b4 */ Unk020d5240Fn mCurrentFuncs[5];
     /* 4dc */ u16 mEndTimer;

@@ -201,5 +201,5 @@ BOOL UnkStruct_02184dcc::AdvanceNormalState() {
 
 Unk02184dccFn gDefaultFuncEntryOv090 = &UnkStruct_02184dcc::func_ov090_021801f4;
 Unk02184dccFn data_ov090_021855e8 = &UnkStruct_02184dcc::func_ov090_0217ff28;
-const Unk0216c014 data_ov090_02184bd0 = {0, 0x10000, 0x10000};
-Unk0204c9a4W data_ov090_02184db8 = {{func_ov090_0218036c, 0xc3, 0xf1}, func_ov090_0217faa4};
+const TileBoundsRecord data_ov090_02184bd0 = {0, 0x10000, 0x10000};
+ProcessKindRecord data_ov090_02184db8 = {{func_ov090_0218036c, 0xc3, 0xf1}, func_ov090_0217faa4};

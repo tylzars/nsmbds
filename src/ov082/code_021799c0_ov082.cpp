@@ -84,17 +84,17 @@ BOOL IYukidama::func_ov082_0217a0ac(s32 a) {
                     mScale.y = v5;
                     mScale.z = v5;
                     s32 v6 = MUL_FIXED12_ROUNDED(mUnk_4cc, -0x4000);
-                    mUnk_48c.mUnk_04 = v6;
-                    mUnk_49c.mUnk_04 = v6;
+                    mUnk_48c.mFirst = v6;
+                    mUnk_49c.mFirst = v6;
                     s32 v7 = MUL_FIXED12_ROUNDED(mUnk_4cc, 0x3000);
-                    mUnk_48c.mUnk_08 = v7;
-                    mUnk_49c.mUnk_08 = v7;
-                    mUnk_48c.mUnk_0c = MUL_FIXED12_ROUNDED(mUnk_4cc, 0x8000);
-                    mUnk_4ac.mUnk_04 = MUL_FIXED12_ROUNDED(mUnk_4cc, 0x6000);
-                    mUnk_4ac.mUnk_08 = MUL_FIXED12_ROUNDED(mUnk_4cc, 0x7000);
-                    mUnk_4ac.mUnk_0c = MUL_FIXED12_ROUNDED(mUnk_4cc, 0x7000);
-                    mUnk_1d0.SetBoundsFromObject(this, (Unk0216c014 *) &mUnk_49c, (Unk0216c014 *) &mUnk_48c,
-                                                 (Unk0216c014 *) &mUnk_4ac, 0);
+                    mUnk_48c.mSecond = v7;
+                    mUnk_49c.mSecond = v7;
+                    mUnk_48c.mThird = MUL_FIXED12_ROUNDED(mUnk_4cc, 0x8000);
+                    mUnk_4ac.mFirst = MUL_FIXED12_ROUNDED(mUnk_4cc, 0x6000);
+                    mUnk_4ac.mSecond = MUL_FIXED12_ROUNDED(mUnk_4cc, 0x7000);
+                    mUnk_4ac.mThird = MUL_FIXED12_ROUNDED(mUnk_4cc, 0x7000);
+                    mUnk_1d0.SetBoundsFromObject(this, (TileBoundsRecord *) &mUnk_49c, (TileBoundsRecord *) &mUnk_48c,
+                                                 (TileBoundsRecord *) &mUnk_4ac, 0);
                     s32 v4 = MUL_FIXED12_ROUNDED(mUnk_4cc, 0x7000);
                     mCollider.mUnk_14.mHalfWidth = v4;
                     mCollider.mUnk_14.mHalfHeight = v4;
@@ -196,8 +196,8 @@ s32 IYukidama::TryInitOnCreate() {
     mUnk_48c = data_ov082_0217b858;
     mUnk_49c = data_ov082_0217b868;
     mUnk_4ac = data_ov082_0217b878;
-    mUnk_1d0.SetBoundsFromObject(this, (Unk0216c014 *) &mUnk_49c, (Unk0216c014 *) &mUnk_48c, (Unk0216c014 *) &mUnk_4ac,
-                                 0);
+    mUnk_1d0.SetBoundsFromObject(this, (TileBoundsRecord *) &mUnk_49c, (TileBoundsRecord *) &mUnk_48c,
+                                 (TileBoundsRecord *) &mUnk_4ac, 0);
     mVerticalAcceleration = -0x300;
     mTargetVelocity.x = 0;
     mTargetVelocity.y = -0x4000;
@@ -212,8 +212,8 @@ BOOL IYukidama::AdvanceNormalState() {
     return TRUE;
 }
 
-Unk0204c9a4W data_ov082_0217b928 = {{func_ov082_0217a53c, 0x9c, 0xb5}, LoadIYukidamaNsbmd};
-const Unk020abcfcB data_ov082_0217b868 = {1, -0x4000, 0x3000, 0};
+ProcessKindRecord data_ov082_0217b928 = {{func_ov082_0217a53c, 0x9c, 0xb5}, LoadIYukidamaNsbmd};
+const FixedTileBoundsRecord data_ov082_0217b868 = {1, -0x4000, 0x3000, 0};
 
 s32 IYukidama::DrawObject() {
     Vector v1 = mPos;
@@ -273,7 +273,7 @@ void IYukidama::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
     mRotation.mAngleY = v1;
 }
 
-const Unk020abcfcB data_ov082_0217b878 = {1, 0x6000, 0x7000, 0x7000};
-const Unk020abcfcB data_ov082_0217b858 = {1, -0x4000, 0x3000, 0x8000};
+const FixedTileBoundsRecord data_ov082_0217b878 = {1, 0x6000, 0x7000, 0x7000};
+const FixedTileBoundsRecord data_ov082_0217b858 = {1, -0x4000, 0x3000, 0x8000};
 const ColliderParams data_ov082_0217b888 = {0,  0x8000, 0x7000, 0x7000, 4,
                                             10, 0x93,   0,      0,      (Unk020a4820Fn) func_ov082_02179f7c};

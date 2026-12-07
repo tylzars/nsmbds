@@ -21,7 +21,7 @@
 inline Vector::Vector() {}
 
 s16 data_ov047_02148260[2] = {0x4000, -0x4000};
-Unk0204c9a4W data_ov047_02148284 = {{func_ov047_02148114, 0x4f, 0x5e}, LoadDossyFiles};
+ProcessKindRecord data_ov047_02148284 = {{func_ov047_02148114, 0x4f, 0x5e}, LoadDossyFiles};
 
 static inline Unk021482f4Fn data_ov047_0214826c_inline() {
     return &Dossy::func_ov047_0214793c;

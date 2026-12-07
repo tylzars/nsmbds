@@ -5,7 +5,7 @@
 #include "autoload_3/data_0208af3c.h"
 #include "ov000/code_020ac7bc.h"
 
-Unk0204c9a4W data_ov099_021864d0 = {{func_ov099_0218624c, 0xe5, 0xc0}, func_ov099_02185eb4};
+ProcessKindRecord data_ov099_021864d0 = {{func_ov099_0218624c, 0xe5, 0xc0}, func_ov099_02185eb4};
 
 Unk021864e4Fn gStateEnterFuncsOv099[4] = {
     &UnkStruct_021864e4::func_ov099_021860f0, &UnkStruct_021864e4::func_ov099_02186080,

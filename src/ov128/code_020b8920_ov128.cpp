@@ -560,12 +560,12 @@ void UnkStruct_020bb3b4::func_v30() {
         return;
     }
     func_ov130_02123624();
-    mFirstButtonPos.mUnk_00 = -128;
-    mFirstButtonPos.mUnk_02 = 64;
-    mSecondButtonPos.mUnk_00 = 384;
-    mSecondButtonPos.mUnk_02 = 128;
-    mThirdButtonPos.mUnk_00 = 128;
-    mThirdButtonPos.mUnk_02 = 240;
+    mFirstButtonPos.mPosX = -128;
+    mFirstButtonPos.mPosY = 64;
+    mSecondButtonPos.mPosX = 384;
+    mSecondButtonPos.mPosY = 128;
+    mThirdButtonPos.mPosX = 128;
+    mThirdButtonPos.mPosY = 240;
     mIsEntryEnabled = 0;
     mButtonChoice = -1;
     mButtonChoiceProgress = 0;
@@ -632,28 +632,27 @@ void UnkStruct_020bb3b4::func_v33() {
 
 void UnkStruct_020bb3b4::AdvanceButtons() {
     u32 touchIndex;
-    Unk02044280 touchPos;
+    TouchPoint touchPos;
     u16 pressedBits = data_02087650[data_02087634].mPressedBits;
     if ((pressedBits & 0x40) || (pressedBits & 0x80) || (pressedBits & 0x20) || (pressedBits & 0x10)) {
         func_ov130_021232bc(9);
     }
-    func_0204354c(&mFirstButtonPos.mUnk_00, 128, 16);
-    func_0204354c(&mSecondButtonPos.mUnk_00, 128, 16);
-    func_0204354c(&mThirdButtonPos.mUnk_02, 144, 5);
+    func_0204354c(&mFirstButtonPos.mPosX, 128, 16);
+    func_0204354c(&mSecondButtonPos.mPosX, 128, 16);
+    func_0204354c(&mThirdButtonPos.mPosY, 144, 5);
     touchIndex = data_020887f0;
     if (func_02021514(&touchIndex) && mButtonChoice < 0) {
-        touchPos.mUnk_00 = data_0208b4c8[touchIndex].mX;
-        touchPos.mUnk_02 = data_0208b4c8[touchIndex].mY;
-        Unk02044280 firstOffset = touchPos.ComputeDifference(&mFirstButtonPos);
-        Unk02044280 secondOffset = touchPos.ComputeDifference(&mSecondButtonPos);
-        Unk02044280 thirdOffset = touchPos.ComputeDifference(&mThirdButtonPos);
-        if (func_ov128_020b9850_inline(firstOffset.mUnk_00) < 96 &&
-            func_ov128_020b9850_inline(firstOffset.mUnk_02) < 24) {
+        touchPos.mPosX = data_0208b4c8[touchIndex].mX;
+        touchPos.mPosY = data_0208b4c8[touchIndex].mY;
+        TouchPoint firstOffset = touchPos.ComputeDifference(&mFirstButtonPos);
+        TouchPoint secondOffset = touchPos.ComputeDifference(&mSecondButtonPos);
+        TouchPoint thirdOffset = touchPos.ComputeDifference(&mThirdButtonPos);
+        if (func_ov128_020b9850_inline(firstOffset.mPosX) < 96 && func_ov128_020b9850_inline(firstOffset.mPosY) < 24) {
             func_ov130_021232bc(30);
             mButtonChoice = 0;
             mButtonChoiceRemaining = 16;
-        } else if (func_ov128_020b9850_inline(secondOffset.mUnk_00) < 64 &&
-                   func_ov128_020b9850_inline(secondOffset.mUnk_02) < 19) {
+        } else if (func_ov128_020b9850_inline(secondOffset.mPosX) < 64 &&
+                   func_ov128_020b9850_inline(secondOffset.mPosY) < 19) {
             func_ov130_021232bc(31);
             mButtonChoice = 1;
             mButtonChoiceRemaining = 0;
@@ -688,7 +687,7 @@ void UnkStruct_020bb3b4::AdvanceButtons() {
 }
 
 void UnkStruct_020bb3b4::DrawButtonsAndScaledEntries() {
-    Unk02044280 *buttonPos[3];
+    TouchPoint *buttonPos[3];
     s32 i;
     OamSourceEntry *entry;
     s32 wavePosition;
@@ -698,10 +697,9 @@ void UnkStruct_020bb3b4::DrawButtonsAndScaledEntries() {
     buttonPos[2] = &mThirdButtonPos;
     for (i = 0; i < 2; i++) {
         if (i == mButtonChoice) {
-            DrawEachEntryOnLowerWithMatrix(data_ov128_02100e44[i * 2 + 1], buttonPos[i]->mUnk_00, buttonPos[i]->mUnk_02,
-                                           0);
+            DrawEachEntryOnLowerWithMatrix(data_ov128_02100e44[i * 2 + 1], buttonPos[i]->mPosX, buttonPos[i]->mPosY, 0);
         } else {
-            DrawEachEntryOnLowerWithMatrix(data_ov128_02100e44[i * 2], buttonPos[i]->mUnk_00, buttonPos[i]->mUnk_02, 0);
+            DrawEachEntryOnLowerWithMatrix(data_ov128_02100e44[i * 2], buttonPos[i]->mPosX, buttonPos[i]->mPosY, 0);
         }
     }
     entry = data_ov128_02101214;

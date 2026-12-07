@@ -41,7 +41,7 @@
 #include "code_02066e98.h"
 #include "code_0207d1b8.h"
 
-Unk0204c9a4V data_ov052_0215bdec = {func_ov052_02159388, 6, 0xe};
+ProcessKind data_ov052_0215bdec = {func_ov052_02159388, 6, 0xe};
 
 void StartShowingAllWins(void) {
     s32 i;

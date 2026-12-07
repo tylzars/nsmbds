@@ -14,7 +14,7 @@ inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
 inline Vector::Vector() {}
 
-Unk0204c9a4W data_ov020_02133414 = {{func_ov020_02132e38, 0xb2, 0xd9}, LoadFileAndResetNextZIndex};
+ProcessKindRecord data_ov020_02133414 = {{func_ov020_02132e38, 0xb2, 0xd9}, LoadFileAndResetNextZIndex};
 
 Process *func_ov020_02132e38() {
     return new UnkStruct_02133428;

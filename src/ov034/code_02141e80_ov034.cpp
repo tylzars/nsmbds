@@ -379,15 +379,15 @@ s32 NetNokonoko::ReactToHazard() {
     StartDefeatedFlight(data_ov000_020c4ed4[mFacing], 0x3000, -0x300, 0);
 }
 
-s32 NetNokonoko::func_ov034_02142138(const Unk0216c014 *a) {
+s32 NetNokonoko::func_ov034_02142138(const TileBoundsRecord *a) {
     u32 v4 = mFacing;
     s32 v5 = data_ov000_020c4ec4[v4 ^ 1];
-    s32 v1 = a->mUnk_04 * v5 + mPos.x;
+    s32 v1 = a->mFirst * v5 + mPos.x;
     s32 v2;
     if (v4 != 0) {
         v1 = v1 - 0x1000;
     }
-    v2 = (s64) (mPos.y + a->mUnk_08);
+    v2 = (s64) (mPos.y + a->mSecond);
     v2 = v2 + 0x1000;
     s32 v3 = GetTileValueAtFixedPos(v1, v2);
     if (v3 & 0x4000000) {
@@ -463,11 +463,11 @@ const s16 data_ov034_02144f54[2] = {0xc00, -0xc00};
 const s16 data_ov034_02144f58[2] = {-0x8000, 0};
 const s16 data_ov034_02144f50[2] = {0x800, -0x800};
 const u16 data_ov034_02144f4c[2] = {0, 2};
-const Unk0216c014 data_ov034_02144f5c = {0, 0x3000, 0x6000};
-const Unk0216c014 data_ov034_02144f68 = {0, 0, 0xc000};
-const Unk0216c014 data_ov034_02144f74 = {0, 0, 0};
+const TileBoundsRecord data_ov034_02144f5c = {0, 0x3000, 0x6000};
+const TileBoundsRecord data_ov034_02144f68 = {0, 0, 0xc000};
+const TileBoundsRecord data_ov034_02144f74 = {0, 0, 0};
 const ColliderParams data_ov034_02144f80 = {0, 0xb000, 0x8000, 0xb000, 4, 0, 0x93, 0xfffe, 0, func_ov034_02141f58};
 
-Unk0204c9a4W data_ov034_02145200 = {{func_ov034_02143038, 0x60, 0xf4}, LoadNetNokonokoFiles};
+ProcessKindRecord data_ov034_02145200 = {{func_ov034_02143038, 0x60, 0xf4}, LoadNetNokonokoFiles};
 
 u16 gNetNokonokoTexPlttBase;

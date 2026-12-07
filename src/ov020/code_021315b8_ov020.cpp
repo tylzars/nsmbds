@@ -309,15 +309,15 @@ BOOL UnkStruct_021331e8::func_ov020_02131c54() {
         mUnk_4d6 = 600;
         mUnk_4d4 = 0;
         mUnk_4ea = 0;
-        mUnk_49c.mUnk_00 = 0xc0000000;
-        mUnk_49c.mUnk_04 = 0;
-        mUnk_49c.mUnk_08 = 0;
-        mUnk_4a8.mUnk_00 = 0xc0000000;
-        mUnk_4a8.mUnk_04 = 0;
-        mUnk_4a8.mUnk_08 = 0x20000;
-        mUnk_4b4.mUnk_00 = 0xc0000000;
-        mUnk_4b4.mUnk_04 = 0x10000;
-        mUnk_4b4.mUnk_08 = 0x10000;
+        mUnk_49c.mFlags = 0xc0000000;
+        mUnk_49c.mFirst = 0;
+        mUnk_49c.mSecond = 0;
+        mUnk_4a8.mFlags = 0xc0000000;
+        mUnk_4a8.mFirst = 0;
+        mUnk_4a8.mSecond = 0x20000;
+        mUnk_4b4.mFlags = 0xc0000000;
+        mUnk_4b4.mFirst = 0x10000;
+        mUnk_4b4.mSecond = 0x10000;
         mUnk_1d0.SetBoundsFromObject(this, &mUnk_49c, &mUnk_4a8, &mUnk_4b4, 0);
     } else if (mCurrentFuncStep != -1) {
         mUnk_4ec = 0;
@@ -352,9 +352,9 @@ BOOL UnkStruct_021331e8::func_ov020_02131c54() {
                     }
                     if (a == 0) {
                         mUnk_4d4 = 1;
-                        mUnk_49c.mUnk_00 = 0;
-                        mUnk_4a8.mUnk_00 = 0;
-                        mUnk_4b4.mUnk_00 = 0;
+                        mUnk_49c.mFlags = 0;
+                        mUnk_4a8.mFlags = 0;
+                        mUnk_4b4.mFlags = 0;
                     }
                 }
                 mUnk_4ea = 0;
@@ -562,12 +562,12 @@ s32 UnkStruct_021331e8::Release() {
     return TRUE;
 }
 
-Unk0204c9a4W data_ov020_021331d4 = {{func_ov020_021326ec, 0x22, 0x2f}, 0};
+ProcessKindRecord data_ov020_021331d4 = {{func_ov020_021326ec, 0x22, 0x2f}, 0};
 const ColliderParams data_ov020_02132f18 = {0, 0xd000, 0xc000, 0xf000, 6, 0, 0x13, 0x1f8, 0x8000, func_ov000_02098c78};
 Unk021331e8Fn data_ov020_02133550 = &UnkStruct_021331e8::func_ov020_0213203c;
 const s32 data_ov020_02132f10[] = {0x1000, -0x1000};
 Unk021331e8Fn data_ov020_02133548 = &UnkStruct_021331e8::func_ov020_02131f7c;
-Unk0204c9a4W data_ov020_021331c8 = {{func_ov020_02132718, 0x21, 0x2e}, 0};
+ProcessKindRecord data_ov020_021331c8 = {{func_ov020_02132718, 0x21, 0x2e}, 0};
 Unk021331e8Fn data_ov020_02133540 = &UnkStruct_021331e8::func_ov020_02131c54;
 const s32 data_ov020_02132f08[] = {0x1c00, -0x1c00};
 const s32 data_ov020_02132f00[] = {0x1400, -0x1400};

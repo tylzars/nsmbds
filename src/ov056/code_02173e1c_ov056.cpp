@@ -378,7 +378,7 @@ BOOL UnkStruct_02173e1c::func_ov056_021744ec() {
         mVelocity.y = 0x5800;
         CreateEmitterAt(0xa0, &mPos);
     } else if (mCurrentFuncStep == -1) {
-        mUnk_610.mUnk_00 = 1;
+        mUnk_610.mFlags = 1;
     } else {
         if (mUnk_692 != 2) {
             func_ov056_02174aa4();
@@ -401,9 +401,9 @@ BOOL UnkStruct_02173e1c::func_ov056_021744ec() {
         }
         if (mUnk_692 == 2) {
             if (mVelocity.y < 0) {
-                mUnk_610.mUnk_00 = 0x16002001;
+                mUnk_610.mFlags = 0x16002001;
             } else {
-                mUnk_610.mUnk_00 = 1;
+                mUnk_610.mFlags = 1;
             }
         }
         if (mUnk_1d0.func_ov000_020a917c() != 0) {
@@ -472,11 +472,11 @@ s32 UnkStruct_02173e1c::TryInitOnCreate() {
     mUnk_650.x = 0x1000;
     mUnk_650.y = 0x1000;
     mUnk_650.z = 0x1000;
-    mUnk_610.mUnk_00 = 1;
-    mUnk_610.mUnk_04 = -0x8000;
-    mUnk_610.mUnk_08 = 0x8000;
-    mUnk_610.mUnk_0c = 0;
-    mUnk_1d0.SetBoundsFromObject(this, (Unk0216c014 *) &mUnk_610, 0, 0, 0);
+    mUnk_610.mFlags = 1;
+    mUnk_610.mFirst = -0x8000;
+    mUnk_610.mSecond = 0x8000;
+    mUnk_610.mThird = 0;
+    mUnk_1d0.SetBoundsFromObject(this, (TileBoundsRecord *) &mUnk_610, 0, 0, 0);
     mCollider.SetupCollider(this, &data_ov056_021752f4, 0);
     mUnk_4bc.SetupCollider(this, &data_ov056_02175310, 0);
     mCollider.AddToColliderList();
@@ -618,4 +618,4 @@ s32 UnkStruct_02173e1c::Release() {
 
 const ColliderParams data_ov056_02175310 = {0, 0x8000, 0xc000, 0x8000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
 const ColliderParams data_ov056_021752f4 = {0, 0x14000, 0x8000, 0x4000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
-Unk0204c9a4W data_ov056_02175818 = {{func_ov056_0217521c, 0x46, 0x52}, func_ov056_021751d8};
+ProcessKindRecord data_ov056_02175818 = {{func_ov056_0217521c, 0x46, 0x52}, func_ov056_021751d8};

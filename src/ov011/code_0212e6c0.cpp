@@ -213,14 +213,14 @@ OamSourceEntry data_ov011_0212edfc[3] = {{0x51fb20e1, 0x2069}, {0x91f7a0ed, 0x20
 OamSourceEntry *data_ov011_0212ee74[8] = {&data_ov011_0212ea48, &data_ov011_0212ea40, &data_ov011_0212ea38,
                                           &data_ov011_0212ea30, &data_ov011_0212ea28, &data_ov011_0212ea20,
                                           &data_ov011_0212ea18, &data_ov011_0212ea10};
-Unk0200b758 data_ov011_0212ee94[2] = {{0xc50e06a9, data_ov011_0212f2bc, 0x22, 0}, {0x7a5, 0, 1, 0}};
+FileTableEntry data_ov011_0212ee94[2] = {{0xc50e06a9, data_ov011_0212f2bc, 0x22, 0}, {0x7a5, 0, 1, 0}};
 OamSourceEntry data_ov011_0212eeb4[4] = {
     {0x51fc20e2, 0x2059}, {0x11f4a0e2, 0x205b}, {0x11fc60f2, 0x205c}, {0x11f420f2, 0xffff205d}};
-Unk0200b758 data_ov011_0212eed4[2] = {{0xc00706ad, data_ov011_0212f3e4, 0x2a, 0}, {0x7a5, 0, 1, 0}};
+FileTableEntry data_ov011_0212eed4[2] = {{0xc00706ad, data_ov011_0212f3e4, 0x2a, 0}, {0x7a5, 0, 1, 0}};
 OamSourceEntry *data_ov011_0212eef4[8] = {&data_ov011_0212eb20, &data_ov011_0212eb18, &data_ov011_0212e8d0,
                                           &data_ov011_0212eb08, &data_ov011_0212eb00, &data_ov011_0212eaf8,
                                           &data_ov011_0212eaf0, &data_ov011_0212eae8};
-Unk0200b758 data_ov011_0212ef14[2] = {{0xc51a0799, data_ov011_0212ec90, 0x4, 0}, {0x7a5, 0, 1, 0}};
+FileTableEntry data_ov011_0212ef14[2] = {{0xc51a0799, data_ov011_0212ec90, 0x4, 0}, {0x7a5, 0, 1, 0}};
 Unk0212ef34 data_ov011_0212ef34[3] = {
     {&data_ov011_0212e938, 3, 0}, {&data_ov011_0212e930, 3, 0}, {&data_ov011_0212e928, 3, 0}};
 Unk0212ef34 data_ov011_0212ef88[4] = {{&data_ov011_0212eb00, 3, 0},
@@ -285,7 +285,7 @@ OamSourceEntry *data_ov011_0212f2bc[34] = {
     &data_ov011_0212e8f0, &data_ov011_0212e8e0, &data_ov011_0212eb28, data_ov011_0212ecd0,  &data_ov011_0212eae0,
     &data_ov011_0212ead8, data_ov011_0212ed30,  data_ov011_0212ed40,  data_ov011_0212ed50,  data_ov011_0212ed60,
     data_ov011_0212ec50,  data_ov011_0212ec60,  data_ov011_0212ec70,  data_ov011_0212ec80};
-Unk0200b758 data_ov011_0212f344[10] = {
+FileTableEntry data_ov011_0212f344[10] = {
     {0xc50d06a8, data_ov011_0212f08c, 0x13, 0x0}, {0xc50a06a2, data_ov011_0212eef4, 0x8, 0x0},
     {0xc51106b2, data_ov011_0212ee5c, 0x6, 0x0},  {0xc51006b1, data_ov011_0212ed70, 0x5, 0x0},
     {0xc509069b, data_ov011_0212ea58, 0x2, 0x0},  {0xc502068b, data_ov011_0212f180, 0x17, 0x0},
@@ -315,32 +315,32 @@ OamSourceEntry data_ov011_0212f54c[28] = {
     {0x81f000c8, 0x9}, {0xa1d00018, 0x9}, {0x81d00000, 0xd},       {0x81d000e0, 0xd}, {0x81d000c8, 0x9},
     {0xa1b00018, 0x9}, {0x81b00000, 0xd}, {0x81b000e0, 0xd},       {0x81b000c8, 0x9}, {0x81900000, 0x1},
     {0x819000e0, 0x1}, {0xa1900018, 0x5}, {0x819000c8, 0xffff0005}};
-Unk0212f62c data_ov011_0212f62c[29] = {{data_ov011_0212ef14, 0},
-                                       {&data_ov054_0216fb90, 0},
-                                       {&data_ov054_0216fbb0, 0},
-                                       {&data_ov052_0215c4cc, 0},
-                                       {&data_ov009_020db1a4, 0},
-                                       {&data_ov009_020db1c4, 0},
-                                       {&data_ov054_0216fd10, 0},
-                                       {&data_ov054_0216fbd0, 0},
-                                       {&data_ov052_0215c52c, 0},
-                                       {data_ov011_0212f344, 0},
-                                       {&data_ov054_0216fe94, 0},
-                                       {&data_ov052_0215c5d4, 0},
-                                       {&data_ov054_0216fdd4, 0},
-                                       {&data_ov054_0216fe04, 0},
-                                       {&data_ov052_0215c574, 0},
-                                       {&data_ov052_0215c5a4, 0},
-                                       {data_ov011_0212ee94, 0},
-                                       {data_ov011_0212eed4, 0},
-                                       {&data_ov054_0216fbf0, 0},
-                                       {&data_ov054_0216fc10, 0},
-                                       {&data_ov054_0216fc90, 0},
-                                       {&data_ov054_0216fcf0, 0},
-                                       {&data_ov054_0216fb50, 0},
-                                       {&data_ov054_0216fb70, 0},
-                                       {&data_ov054_0216fc50, 0},
-                                       {&data_ov054_0216fcb0, 0},
-                                       {&data_ov054_0216fcd0, 0},
-                                       {&data_ov054_0216fd30, 0},
-                                       {NULL, 0}};
+FileTableSlot data_ov011_0212f62c[29] = {{data_ov011_0212ef14, 0},
+                                         {&data_ov054_0216fb90, 0},
+                                         {&data_ov054_0216fbb0, 0},
+                                         {&data_ov052_0215c4cc, 0},
+                                         {&data_ov009_020db1a4, 0},
+                                         {&data_ov009_020db1c4, 0},
+                                         {&data_ov054_0216fd10, 0},
+                                         {&data_ov054_0216fbd0, 0},
+                                         {&data_ov052_0215c52c, 0},
+                                         {data_ov011_0212f344, 0},
+                                         {&data_ov054_0216fe94, 0},
+                                         {&data_ov052_0215c5d4, 0},
+                                         {&data_ov054_0216fdd4, 0},
+                                         {&data_ov054_0216fe04, 0},
+                                         {&data_ov052_0215c574, 0},
+                                         {&data_ov052_0215c5a4, 0},
+                                         {data_ov011_0212ee94, 0},
+                                         {data_ov011_0212eed4, 0},
+                                         {&data_ov054_0216fbf0, 0},
+                                         {&data_ov054_0216fc10, 0},
+                                         {&data_ov054_0216fc90, 0},
+                                         {&data_ov054_0216fcf0, 0},
+                                         {&data_ov054_0216fb50, 0},
+                                         {&data_ov054_0216fb70, 0},
+                                         {&data_ov054_0216fc50, 0},
+                                         {&data_ov054_0216fcb0, 0},
+                                         {&data_ov054_0216fcd0, 0},
+                                         {&data_ov054_0216fd30, 0},
+                                         {NULL, 0}};

@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk0216c014;
+struct TileBoundsRecord;
 class UnkStruct_020d5240;
 class UnkStruct_021246e8;
 class UnkStruct_02124814;
@@ -120,4 +120,4 @@ struct Unk02124ca4 {
 
 extern Unk02124ca4 data_ov010_02124ca4;
 
-extern const Unk0216c014 data_ov010_02121628;
+extern const TileBoundsRecord data_ov010_02121628;

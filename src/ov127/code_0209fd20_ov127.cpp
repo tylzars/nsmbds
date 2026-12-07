@@ -1061,8 +1061,8 @@ void Floater::AdvanceSquash() {
 void Floater::AddScoreAndPark() {
     s32 screenColumn;
     s32 screenRow;
-    Unk02021bf0 *firstCreated;
-    Unk02021bf0 *secondCreated;
+    ParticleEmitter *firstCreated;
+    ParticleEmitter *secondCreated;
     s32 c;
     Camera *camera;
     u16 d;

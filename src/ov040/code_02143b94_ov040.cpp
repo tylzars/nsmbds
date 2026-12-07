@@ -40,9 +40,9 @@ static inline Unk02146884Fn func_ov040_02143b94_inline2() {
 
 inline Vector::Vector() {}
 
-const Unk0216c014 data_ov040_021464a4 = {0, 0, 0};
+const TileBoundsRecord data_ov040_021464a4 = {0, 0, 0};
 
-Unk0204c9a4W data_ov040_02146870 = {{func_ov040_02144e20, 0x73, 0x85}, LoadPeachFilesAndW3SignAndW6Sign};
+ProcessKindRecord data_ov040_02146870 = {{func_ov040_02144e20, 0x73, 0x85}, LoadPeachFilesAndW3SignAndW6Sign};
 
 Process *func_ov040_02144e20(void) {
     return new UnkStruct_02146884();

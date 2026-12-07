@@ -349,8 +349,8 @@ BOOL Crasher::func_ov108_0218a150() {
         mVelocity.x = 0;
         mVelocity.y = 0x2000;
         mUnk_3f4.StartAnimation(3, 0, 0x1000, 0);
-        mUnk_4e0.mUnk_00 = 0x200;
-        mUnk_4ec.mUnk_00 = 0x201;
+        mUnk_4e0.mFlags = 0x200;
+        mUnk_4ec.mFlags = 0x201;
     } else if (v1 != -1) {
         u8 v2 = mFacing;
         mFacing = func_ov000_0209acd4(this, &mPos);
@@ -388,10 +388,10 @@ BOOL Crasher::func_ov108_02189ec0() {
         mSpeedPerCall = 0x80;
         mUnk_3f4.StartAnimation(3, 0, 0, 0);
     } else if (v1 == -1) {
-        mUnk_4ec.mUnk_00 = 1;
-        mUnk_4e0.mUnk_00 = 0;
+        mUnk_4ec.mFlags = 1;
+        mUnk_4e0.mFlags = 0;
     } else {
-        mUnk_4ec.mUnk_00 = 0x16002201;
+        mUnk_4ec.mFlags = 0x16002201;
         if (mFacing != func_ov000_0209acd4(this, &mPos) && mUnk_524 == 0) {
             if (func_ov108_0218a858() != 0) {
                 mUnk_524 = 1;
@@ -502,16 +502,16 @@ s32 Crasher::TryInitOnCreate() {
     mScale.z = 0xc00;
     mUnk_500 = mPos.x;
     mPendingReactions &= ~6;
-    mUnk_4d0.mUnk_00 = 1;
-    mUnk_4d0.mUnk_04 = -0x8000;
-    mUnk_4d0.mUnk_08 = 0x8000;
+    mUnk_4d0.mFlags = 1;
+    mUnk_4d0.mFirst = -0x8000;
+    mUnk_4d0.mSecond = 0x8000;
     mUnk_4dc = 0;
-    mUnk_4e0.mUnk_00 = 0;
-    mUnk_4e0.mUnk_04 = 0;
-    mUnk_4e0.mUnk_08 = 0x20000;
-    mUnk_4ec.mUnk_00 = 1;
-    mUnk_4ec.mUnk_04 = 0x2000;
-    mUnk_4ec.mUnk_08 = 0x1c000;
+    mUnk_4e0.mFlags = 0;
+    mUnk_4e0.mFirst = 0;
+    mUnk_4e0.mSecond = 0x20000;
+    mUnk_4ec.mFlags = 1;
+    mUnk_4ec.mFirst = 0x2000;
+    mUnk_4ec.mSecond = 0x1c000;
     mUnk_4f8 = 0xc000;
     mUnk_1d0.SetBoundsFromObject(this, &mUnk_4d0, &mUnk_4e0, &mUnk_4ec, 0);
     mCollider.SetupCollider(this, &data_ov108_0218adb4, 0);
@@ -579,4 +579,4 @@ Unk021899e0Fn data_ov108_0218b028 = &Crasher::func_ov108_02189de0;
 const s32 data_ov108_0218adac[2] = {0x800, -0x800};
 const s32 data_ov108_0218ada4[2] = {0x1800, -0x1800};
 const ColliderParams data_ov108_0218adb4 = {0, 0x16000, 0xe000, 0x16000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
-Unk0204c9a4W data_ov108_0218aef0 = {{func_ov108_0218ad74, 0x78, 0x8b}, LoadCrasherFiles};
+ProcessKindRecord data_ov108_0218aef0 = {{func_ov108_0218ad74, 0x78, 0x8b}, LoadCrasherFiles};

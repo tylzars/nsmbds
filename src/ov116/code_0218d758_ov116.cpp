@@ -653,6 +653,6 @@ static inline Unk0218f17cFn func_ov116_0218f0f8_inline() {
     return &UnkStruct_0218f17c::func_ov116_0218e058;
 }
 
-Unk0204c9a4W data_ov116_0218f168 = {{func_ov116_0218ee90, 0xd4, 0x102}, func_ov116_0218ee3c};
-const Unk0216c014 data_ov116_0218ef8c = {0, 0x8000, 0};
+ProcessKindRecord data_ov116_0218f168 = {{func_ov116_0218ee90, 0xd4, 0x102}, func_ov116_0218ee3c};
+const TileBoundsRecord data_ov116_0218ef8c = {0, 0x8000, 0};
 const ColliderParams data_ov116_0218ef98 = {0, 0, 0xc000, 0x6000, 4, 0, 3, 0, 0, func_ov000_02098c78};

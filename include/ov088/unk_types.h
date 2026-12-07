@@ -262,14 +262,14 @@ public:
     void func_ov088_02181a40(u32 a);
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk0218258cFnA a, s32 b);
-    void func_ov088_02181864(ReactiveObject *b, Unk020abcfc *c);
+    void func_ov088_02181864(ReactiveObject *b, Bounds *c);
     void func_ov088_02181a00(ReactiveObject *b);
 
     /* 3f4 */ UnkStruct_02019948 mWNegiNsbmd;
     /* 484 */ Unk0218258cA mUnk_484;
-    /* 4b0 */ Unk020abcfc mUnk_4b0;
-    /* 51c */ Unk020abcfc mUnk_51c;
-    /* 588 */ Unk020abcfc mUnk_588;
+    /* 4b0 */ Bounds mUnk_4b0;
+    /* 51c */ Bounds mUnk_51c;
+    /* 588 */ Bounds mUnk_588;
     /* 5f4 */ TileFollower mUnk_5f4;
     /* 668 */ Vector mUnk_668;
     /* 678 */ u8 mUnk_678[2];

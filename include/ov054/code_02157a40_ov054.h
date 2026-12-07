@@ -5,9 +5,9 @@
 
 class Process;
 
-struct Unk0204c9a4W;
+struct ProcessKindRecord;
 
-extern Unk020ab18cA data_ov054_0216d750;
+extern BoundsRecord data_ov054_0216d750;
 extern Unk0216d774Fn data_ov054_02171788;
 extern Unk0216d774Fn data_ov054_02171790;
 extern Unk0216d774Fn data_ov054_02171798;
@@ -18,4 +18,4 @@ Process *func_ov054_02158574(void);
 extern const u16 data_ov054_0216c0d8[8];
 extern const s32 data_ov054_0216c0e8[8];
 
-extern Unk0204c9a4W data_ov054_0216d744;
+extern ProcessKindRecord data_ov054_0216d744;

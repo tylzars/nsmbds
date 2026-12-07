@@ -32,8 +32,8 @@ public:
     /* 38 */ Vector mUnk_38;
     /* 48 */ Vector mUnk_48;
     /* 58 */ Vector mUnk_58;
-    /* 68 */ Unk02044280 mUnk_68;
-    /* 6c */ Unk02044280 mUnk_6c;
+    /* 68 */ TouchPoint mUnk_68;
+    /* 6c */ TouchPoint mUnk_6c;
     /* 70 */ s32 mUnk_70;
     /* 74 */ Vec3 mUnk_74[16];
     /* 134 */ Vec3 mUnk_134[16];

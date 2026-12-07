@@ -26,7 +26,7 @@ Process *func_ov005_020cccf0(void) {
     return new UnkStruct_020cccc8();
 }
 
-Unk0204c9a4V data_ov005_020ccd40 = {func_ov005_020cccf0, 0x0b, 0x12};
+ProcessKind data_ov005_020ccd40 = {func_ov005_020cccf0, 0x0b, 0x12};
 
 UnkStruct_020cccc8::UnkStruct_020cccc8() {}
 

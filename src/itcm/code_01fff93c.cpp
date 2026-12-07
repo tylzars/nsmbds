@@ -135,7 +135,7 @@ u32 TileContact::func_01fff93c(u32 b) {
     mUnk_84 = 0;
     mUnk_ac &= ~1;
     if (mTopBounds != 0) {
-        e = mTopBounds->mUnk_00;
+        e = mTopBounds->mFlags;
         if (data_ov000_020cab18 != 0) {
             e &= ~0x1800;
         }
@@ -170,7 +170,7 @@ u32 TileContact::func_01fff93c(u32 b) {
             mSlopeIndex = 10;
             mUnk_b2 = 2;
             d &= ~2;
-            switch (mTopBounds->mUnk_00 & 1) {
+            switch (mTopBounds->mFlags & 1) {
                 case 0:
                     c = func_01fff86c(mTopBounds, e);
                     break;

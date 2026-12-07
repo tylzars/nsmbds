@@ -481,9 +481,9 @@ void func_ov129_0210c490(s32 playerIndex, ScreenPoint *screenPointPtr) {
 
 void ScreenPoint::ConvertToWorldPos(Vector *worldPosPtr) {
     s32 screenOffset = data_ov129_0211b5ac;
-    Unk02044280 v(mPosX, mPosY);
-    worldPosPtr->x = (v.mUnk_00 - 128) << 12;
-    worldPosPtr->y = -(s16) (v.mUnk_02 + ((screenOffset << 15) >> 16)) << 12;
+    TouchPoint v(mPosX, mPosY);
+    worldPosPtr->x = (v.mPosX - 128) << 12;
+    worldPosPtr->y = -(s16) (v.mPosY + ((screenOffset << 15) >> 16)) << 12;
     worldPosPtr->z = 0;
 }
 
@@ -534,8 +534,8 @@ void Vector::StartBurstAtPos() {
         Vector v4(x, y, z);
         secondBurstId = func_02022890(0, 5, v4, 0, 0, 0, 0);
     }
-    Unk02021bf0 *firstBurstPtr = func_02022a04(firstBurstId);
-    Unk02021bf0 *secondBurstPtr = func_02022a04(secondBurstId);
+    ParticleEmitter *firstBurstPtr = func_02022a04(firstBurstId);
+    ParticleEmitter *secondBurstPtr = func_02022a04(secondBurstId);
     if (firstBurstPtr != 0) {
         firstBurstPtr->mUnk_70 = 0x1000;
         firstBurstPtr->mUnk_68 = 0xc00;

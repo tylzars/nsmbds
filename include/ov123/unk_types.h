@@ -141,8 +141,8 @@ public:
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0218f564Fn *a);
 
-    /* 420 */ Unk020abcfc mUnk_420;
-    /* 48c */ Unk020ab18cA mUnk_48c;
+    /* 420 */ Bounds mUnk_420;
+    /* 48c */ BoundsRecord mUnk_48c;
     /* 4a8 */ Vector mUnk_4a8;
     /* 4b8 */ Vector mHomePos;
     /* 4c8 */ Unk0218f564Fn *mCurrentFuncEntry;

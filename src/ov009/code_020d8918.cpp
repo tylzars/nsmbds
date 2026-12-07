@@ -13,7 +13,7 @@
 
 inline Vector::Vector() {}
 
-Unk0204c9a4W data_ov009_020db04c = {{func_ov009_020d8c1c, 0x137, 0x12e}, LoadSLogoNsbmd};
+ProcessKindRecord data_ov009_020db04c = {{func_ov009_020d8c1c, 0x137, 0x12e}, LoadSLogoNsbmd};
 
 Unk020d8918Fn data_ov009_020dc188[3] = {
     &SLogo::StartBlendAlphaOnCreatorState,

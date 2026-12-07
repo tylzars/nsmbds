@@ -101,7 +101,7 @@ inline Vector::Vector() {}
 const u16 gBosspukuJumpVelocities[4] = {0x6000, 0x6200, 0x6400, 0x6800};
 const s32 gBosspukuKnockBackSpeed[2] = {0x2000, -0x2000};
 const s32 gBosspukuActionTimerMinimums[3] = {0x78, 0x3c, 0x1e};
-const Unk0216c014 data_ov018_021323bc = {0, 0, -0x10000};
+const TileBoundsRecord data_ov018_021323bc = {0, 0, -0x10000};
 const Vec3 gNodeOffset = {0, -0x4000, 0};
 const s32 gBosspukuScoreKindByDamageLevel[4] = {4, 5, 6, 6};
 const s32 gBosspukuMoveVelocityByLevel[3][2] = {{0x2800, -0x2800}, {0x3800, -0x3800}, {0x4800, -0x4800}};
@@ -110,7 +110,7 @@ const u8 gBosspukuActionOrders[8][4] = {{0, 2, 1, 3}, {1, 3, 2, 0}, {3, 2, 1, 0}
                                         {1, 3, 0, 2}, {2, 1, 0, 3}, {0, 2, 3, 1}, {3, 0, 1, 2}};
 const s32 gBosspukuFogStartAdjustments[11] = {-0x14, -0x14, -0x14, -0x14, -0xa, 0, 5, 0xa, 0xf, 0x14, 0x32};
 
-Unk0204c9a4W data_ov018_021324f8 = {{CreateBosspuku, 0x87, 0x99}, Bosspuku::LoadBosspukuFiles};
+ProcessKindRecord data_ov018_021324f8 = {{CreateBosspuku, 0x87, 0x99}, Bosspuku::LoadBosspukuFiles};
 
 Process *CreateBosspuku(void) {
     return new Bosspuku();

@@ -38,4 +38,4 @@ s32 UnkStruct_0218e204::Release() {
     return TRUE;
 }
 
-Unk0204c9a4W data_ov121_0218e1f0 = {{func_ov121_0218de90, 0x68, 0xe1}, 0};
+ProcessKindRecord data_ov121_0218e1f0 = {{func_ov121_0218de90, 0x68, 0xe1}, 0};

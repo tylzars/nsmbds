@@ -66,8 +66,8 @@ public:
     BOOL SetCurrentFunc(Unk020cf544Fn *a);
     BOOL func_ov010_020d060c(u16 b);
 
-    /* 41c */ Unk020abcfc mUnk_41c;
-    /* 488 */ Unk020ab18cA mUnk_488;
+    /* 41c */ Bounds mUnk_41c;
+    /* 488 */ BoundsRecord mUnk_488;
     /* 4a4 */ u8 pad_4a4[0x4b4 - 0x4a4];
     /* 4b4 */ Vector mUnk_4b4;
     /* 4c4 */ Vector mUnk_4c4;
@@ -105,8 +105,8 @@ void RecordContactSlotAndMarkContent(BumpingBlock *block, ReactiveObject *touchi
 void RecordContactSlotAndStrikeObject(BumpingBlock *block, ReactiveObject *touchingObject);
 
 extern const s32 data_ov010_02121438[2];
-extern const Unk0216c014 data_ov010_02121440;
-extern const Unk0216c014 data_ov010_0212144c;
+extern const TileBoundsRecord data_ov010_02121440;
+extern const TileBoundsRecord data_ov010_0212144c;
 extern const u16 data_ov010_02121458[10];
 extern const ColliderParams data_ov010_0212146c;
 extern const s32 data_ov010_02121488[9];

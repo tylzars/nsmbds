@@ -239,9 +239,9 @@ s32 HorizontalMover::TryInitOnCreate() {
     mBoundsLength = length - 0x2000;
     mBounds.InitWithBounds(this, 0x1000, v3 << 15, length - 0x2000, 0x1000 - (v3 << 15), func_ov010_020ddb68,
                            (Unk020abcfcFn) func_ov010_020ddb30, (Unk020abcfcFn) func_ov010_020dda58, 0, 0xff, 0);
-    mBounds.mUnk_6b = 2;
+    mBounds.mOptionFlags = 2;
     if ((initWord & 0x100000) != 0) {
-        mBounds.mUnk_6b = mBounds.mUnk_6b | 0x80;
+        mBounds.mOptionFlags = mBounds.mOptionFlags | 0x80;
     }
     mBounds.AddToList();
     s32 distance = (initWord & 0xf00) >> 8;
@@ -275,8 +275,8 @@ BOOL HorizontalMover::AdvanceNormalState() {
     }
     AdvanceCurrentFunc(0);
     {
-        PlaneVector *v1 = &mBounds.mUnk_3c;
-        PlaneVector *v2 = &mBounds.mUnk_48;
+        PlaneVector *v1 = &mBounds.mLocalTopLeft;
+        PlaneVector *v2 = &mBounds.mLocalBottomRight;
         PlaneVector a = *v1;
         PlaneVector b = *v2;
         a.mX = mOffsetX + 0x1000;

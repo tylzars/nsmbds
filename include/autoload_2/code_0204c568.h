@@ -5,16 +5,16 @@
 struct Unk0204d2acN;
 class Process;
 
-typedef struct Unk0204c9a4V {
-    /* 00 */ Process *(*mUnk_00)(void);
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-} Unk0204c9a4V;
+typedef struct ProcessKind {
+    /* 00 */ Process *(*mCreateFunc)(void);
+    /* 04 */ u16 mFirstPriority;
+    /* 06 */ u16 mSecondPriority;
+} ProcessKind;
 
-typedef struct Unk0204c9a4W {
-    /* 00 */ Unk0204c9a4V mUnk_00;
-    /* 08 */ BOOL (*mUnk_08)(void);
-} Unk0204c9a4W;
+typedef struct ProcessKindRecord {
+    /* 00 */ ProcessKind mKind;
+    /* 08 */ BOOL (*mLoadFunc)(void);
+} ProcessKindRecord;
 
 s32 WriteBackupBlockToBothHalves(u8 *a, u32 b, u32 c);
 s32 InitBackupAndStoreString(void *a, u8 *b);

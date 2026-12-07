@@ -530,7 +530,7 @@ BOOL UnkStruct_0218f564::func_ov123_0218deb8() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mUnk_4dc = 1;
         mUnk_48c.mUnk_10 = 0;
-        mUnk_48c.mUnk_14 = 0;
+        mUnk_48c.mUndersideContactFunc = 0;
         mUnk_420.InitFromRecord(this, &mUnk_48c, 0, 0, &mUnk_4a8);
     }
     return TRUE;
@@ -608,23 +608,23 @@ s32 UnkStruct_0218f564::TryInitOnCreate() {
     mUnk_4a8.y = mScale.y;
     mUnk_4a8.z = mScale.z;
     mUnk_48c.mUnk_10 = RecordContactSlotAndStrikeObject;
-    mUnk_48c.mUnk_14 = (Unk020abcfcFn) RecordStrikerSlotAndStartBump;
-    mUnk_48c.mUnk_18 = 0;
+    mUnk_48c.mUndersideContactFunc = (Unk020abcfcFn) RecordStrikerSlotAndStartBump;
+    mUnk_48c.mSideContactFunc = 0;
     if (mKind == 0) {
-        mUnk_48c.mUnk_00 = -0x8000;
-        mUnk_48c.mUnk_04 = 0x10000;
-        mUnk_48c.mUnk_08 = 0x8000;
-        mUnk_48c.mUnk_0c = 0;
+        mUnk_48c.mLeft = -0x8000;
+        mUnk_48c.mTop = 0x10000;
+        mUnk_48c.mRight = 0x8000;
+        mUnk_48c.mBottom = 0;
     } else if (mKind == 3) {
-        mUnk_48c.mUnk_00 = -0x10000;
-        mUnk_48c.mUnk_04 = 0x19000;
-        mUnk_48c.mUnk_08 = 0x10000;
-        mUnk_48c.mUnk_0c = -0xa000;
+        mUnk_48c.mLeft = -0x10000;
+        mUnk_48c.mTop = 0x19000;
+        mUnk_48c.mRight = 0x10000;
+        mUnk_48c.mBottom = -0xa000;
     } else {
-        mUnk_48c.mUnk_00 = -0x14000;
-        mUnk_48c.mUnk_04 = 0x1a000;
-        mUnk_48c.mUnk_08 = 0x14000;
-        mUnk_48c.mUnk_0c = -0xa000;
+        mUnk_48c.mLeft = -0x14000;
+        mUnk_48c.mTop = 0x1a000;
+        mUnk_48c.mRight = 0x14000;
+        mUnk_48c.mBottom = -0xa000;
     }
     mUnk_420.InitFromRecord(this, &mUnk_48c, 0, 0, &mUnk_4a8);
     mUnk_420.mUnk_60 = 0x5002f;
@@ -737,7 +737,7 @@ static inline Unk0218f564Fn func_ov123_0218e8f4_inline() {
 
 Unk0218f564Fn data_ov123_0218f800 = func_ov123_0218df24_inline();
 
-Unk0204c9a4W data_ov123_0218f550 = {{func_ov123_0218efec, 0x108, 0xb9}, 0};
+ProcessKindRecord data_ov123_0218f550 = {{func_ov123_0218efec, 0x108, 0xb9}, 0};
 const u8 data_ov123_0218f130[4] = {5, 6, 7, 8};
 const u8 data_ov123_0218f128[4] = {28, 28, 28, 28};
 const u8 data_ov123_0218f12c[4] = {0, 2, 3, 4};

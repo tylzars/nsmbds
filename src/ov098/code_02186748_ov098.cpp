@@ -439,7 +439,7 @@ s32 UnkStruct_02189604::TryInitOnCreate() {
     mBoundsScale.z = mScale.z;
     mBounds.InitFromRecord(this, &gStripBoundsRecord, 0, 0, &mBoundsScale);
     mBounds.mUnk_60 = 0x80000;
-    mBounds.mUnk_6b = 0x10;
+    mBounds.mOptionFlags = 0x10;
     mBounds.AddToList();
     mUnk_a5c = mPos.y;
     mUnk_a80 = 0;
@@ -556,8 +556,8 @@ static Init sInit;
 const u16 gStripBreakValues[2] = {3, 6};
 const u8 gStripTimerValues[4] = {7, 0xf, 0x17, 0x1f};
 const s32 gStripSideOffsets[2] = {0x2000, -0x2000};
-Unk0204c9a4W gStripRecord = {{func_ov098_021879e0, 0x102, 0xab}, func_ov098_0218778c};
-Unk020ab18cA gStripBoundsRecord = {-0x8000,
+ProcessKindRecord gStripRecord = {{func_ov098_021879e0, 0x102, 0xab}, func_ov098_0218778c};
+BoundsRecord gStripBoundsRecord = {-0x8000,
                                    0x8000,
                                    0x8000,
                                    -0x8000,

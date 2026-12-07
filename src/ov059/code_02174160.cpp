@@ -114,4 +114,4 @@ s32 ObjCork::Release() {
     return TRUE;
 }
 
-Unk0204c9a4W data_ov059_02174990 = {{func_ov059_02174694, 0xcd, 0xfc}, LoadObjCorkNsbmd};
+ProcessKindRecord data_ov059_02174990 = {{func_ov059_02174694, 0xcd, 0xfc}, LoadObjCorkNsbmd};

@@ -68,7 +68,7 @@ u32 func_0201e944(s32 a, s32 b, s32 c) {
     p = GetEntries();
     n = GetEntryCount();
     for (i = 0; i < n; i++, p++) {
-        f = p->mUnk_0f;
+        f = p->mFlags;
         x = p->mUnk_00 << 12;
         y = p->mUnk_02 << 12;
         if (f & 0x80) {
@@ -77,7 +77,7 @@ u32 func_0201e944(s32 a, s32 b, s32 c) {
         if (f & data_0203c6bc[c]) {
             continue;
         }
-        switch (p->mUnk_0e) {
+        switch (p->mEntranceType) {
             default:
                 w = 0x20000;
                 h = 0x10000;
@@ -154,7 +154,7 @@ u32 func_0201e944(s32 a, s32 b, s32 c) {
                     data_02088f48.mUnk_00.mUnk_5c0[c] = 9;
                     *q |= 5;
                 }
-            } else if (GetEntryById(gEntryId)->mUnk_0f & 1) {
+            } else if (GetEntryById(gEntryId)->mFlags & 1) {
                 if ((u8) (*q & 1) == 0) {
                     *q |= 2;
                 }
@@ -241,8 +241,8 @@ Vector func_0201e64c(u32 a, s32 b) {
     r.x = p->mUnk_00 << 12;
     r.y = -p->mUnk_02 << 12;
     r.z = 0;
-    t = p->mUnk_0e;
-    f = p->mUnk_0f;
+    t = p->mEntranceType;
+    f = p->mFlags;
     r.x += data_0203c6dc[t][0];
     r.y += data_0203c6dc[t][1];
     if ((f & 0x40) == 0) {
@@ -284,7 +284,7 @@ Vector func_0201e4d0(s32 a) {
 u8 func_0201e4a8(s32 a) {
     u8 r = 0;
     Unk0201e1d4C *p = GetEntryById(a);
-    u32 i = p->mUnk_0e;
+    u32 i = p->mEntranceType;
     if (i < 22) {
         r = data_0203c6c4[i];
     }
@@ -293,7 +293,7 @@ u8 func_0201e4a8(s32 a) {
 
 s32 func_0201e460(s32 a) {
     Unk0201e1d4C *p = GetEntryById(a);
-    u32 v = p->mUnk_0d;
+    u32 v = p->mZoom;
     if (v == 255) {
         return 0;
     }
@@ -330,7 +330,7 @@ s32 GetEntryIndexById(s32 entryId) {
     s32 count = GetEntryCount();
     s32 i;
     for (i = 0; i < count; i++, entry++) {
-        if (entry->mUnk_08 == entryId) {
+        if (entry->mEntryId == entryId) {
             return i;
         }
     }
@@ -357,7 +357,7 @@ void func_0201e1d4(s32 a, s32 b, s32 c, u8 d, s32 e, u8 f) {
         v.z = 0;
         h = GetContainingRectId(&v);
     }
-    data_0208b0cc[c].mUnk_08 = c;
+    data_0208b0cc[c].mEntryId = c;
     data_0208b0cc[c].mUnk_00 = a >> 16;
     data_0208b0cc[c].mUnk_02 = -b >> 16;
     data_0208b0cc[c].mUnk_04 = 0;
@@ -366,9 +366,9 @@ void func_0201e1d4(s32 a, s32 b, s32 c, u8 d, s32 e, u8 f) {
     data_0208b0cc[c].mUnk_0a = 0;
     data_0208b0cc[c].mUnk_0b = 0;
     data_0208b0cc[c].mUnk_0c = 0;
-    data_0208b0cc[c].mUnk_0d = 16;
-    data_0208b0cc[c].mUnk_0e = d;
-    data_0208b0cc[c].mUnk_0f = g;
+    data_0208b0cc[c].mZoom = 16;
+    data_0208b0cc[c].mEntranceType = d;
+    data_0208b0cc[c].mFlags = g;
     data_0208b0cc[c].mUnk_10 = 0;
     data_0208b0cc[c].mUnk_11 = 0;
     data_0208b0cc[c].mUnk_12 = h;

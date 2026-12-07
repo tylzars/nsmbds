@@ -29,7 +29,7 @@ inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
 inline Vector::Vector() {}
 
-Unk0204c9a4W data_ov088_02182050 = {{func_ov088_0217e9e4, 0xe4, 0xbf}, LoadSwingNsbmd};
+ProcessKindRecord data_ov088_02182050 = {{func_ov088_0217e9e4, 0xe4, 0xbf}, LoadSwingNsbmd};
 
 Process *func_ov088_0217e9e4(void) {
     return new Swing();

@@ -10,7 +10,7 @@
 
 inline Vector::Vector() {}
 
-Unk0204c9a4W data_ov009_020daf4c = {{func_ov009_020d7cf0, 0x135, 0x12c}, LoadPeachFiles};
+ProcessKindRecord data_ov009_020daf4c = {{func_ov009_020d7cf0, 0x135, 0x12c}, LoadPeachFiles};
 
 Unk020d76e0Fn data_ov009_020dc11c[9] = {
     &Peach::StartOnCreatorHalt,

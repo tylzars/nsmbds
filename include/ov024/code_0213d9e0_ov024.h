@@ -37,7 +37,7 @@ public:
 
     /* 4a0 */ UnkStruct_02018c3c mDossunNsbtp;
     /* 4cc */ Unk0213f6f0Fn *mCurrentFuncEntry;
-    /* 4d0 */ Unk0216c014 mUnk_4d0;
+    /* 4d0 */ TileBoundsRecord mUnk_4d0;
     /* 4dc */ s32 mUnk_4dc;
     /* 4e0 */ u8 pad_4e0[4];
     /* 4e4 */ s32 mUnk_4e4;
@@ -57,9 +57,9 @@ public:
 
 extern const s32 data_ov024_0213f1b8[2];
 extern const s32 data_ov024_0213f1c0[2];
-extern const Unk0216c014 data_ov024_0213f1c8;
-extern const Unk0216c014 data_ov024_0213f1d8;
-extern const Unk0216c014 data_ov024_0213f1e8;
+extern const TileBoundsRecord data_ov024_0213f1c8;
+extern const TileBoundsRecord data_ov024_0213f1d8;
+extern const TileBoundsRecord data_ov024_0213f1e8;
 extern const ColliderParams data_ov024_0213f1f8;
 extern const ColliderParams data_ov024_0213f214;
 extern Unk0213f6f0Fn data_ov024_0213fa90;

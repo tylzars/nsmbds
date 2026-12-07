@@ -115,10 +115,10 @@ inline UnkStruct_020ee494::UnkStruct_020ee494() {
 
 void UnkStruct_020ee494::ResetForStartCode(s32 a) {
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 62, 16, 16);
-    mSwipeStartPos.mUnk_00 = data_0208b674.mUnk_00;
-    mSwipeStartPos.mUnk_02 = data_0208b674.mUnk_02;
-    mTouchPos.mUnk_00 = data_0208b674.mUnk_00;
-    mTouchPos.mUnk_02 = data_0208b674.mUnk_02;
+    mSwipeStartPos.mPosX = data_0208b674.mUnk_00;
+    mSwipeStartPos.mPosY = data_0208b674.mUnk_02;
+    mTouchPos.mPosX = data_0208b674.mUnk_00;
+    mTouchPos.mPosY = data_0208b674.mUnk_02;
     UnblockSideSwap();
     mUnk_64 = 0;
     if ((u32) mUnk_64 > 9998) {
@@ -154,11 +154,11 @@ BOOL UnkStruct_020ee494::TryAllowSceneFinish(s32 a) {
 void UnkStruct_020ee494::EnterScriptedSwipe() {
     mTimer = 90;
     s16 startColumn = data_ov128_020fb348[0];
-    mSwipeStartPos.mUnk_00 = startColumn;
+    mSwipeStartPos.mPosX = startColumn;
     s16 startRow = data_ov128_020fb340[0];
-    mSwipeStartPos.mUnk_02 = startRow;
-    mTouchPos.mUnk_00 = startColumn;
-    mTouchPos.mUnk_02 = startRow;
+    mSwipeStartPos.mPosY = startRow;
+    mTouchPos.mPosX = startColumn;
+    mTouchPos.mPosY = startRow;
     mUnk_3e58 = 0;
     mHandlerFunc = &UnkStruct_020ee494::AdvanceScriptedSwipe;
 }
@@ -179,12 +179,12 @@ void UnkStruct_020ee494::AdvanceScriptedSwipe() {
         return;
     }
     s32 remainingRatio = FX_Div(mTimer << 12, 368640);
-    Unk02044280 prevPoint = mTouchPos;
+    TouchPoint prevPoint = mTouchPos;
     s32 blendedColumn = data_ov128_020fb348[0] * remainingRatio + data_ov128_020fb344[0] * (4096 - remainingRatio);
-    mTouchPos.mUnk_00 = blendedColumn >> 12;
-    mTouchPos.mUnk_02 = data_ov128_020fb340[0];
-    mTouchPos.mUnk_02 += (AdvanceRandomAndSetCallerShifted() - 2048) * 4 >> 12;
-    DrawLine(prevPoint.mUnk_00, prevPoint.mUnk_02, mTouchPos.mUnk_00, mTouchPos.mUnk_02, 2, 12);
+    mTouchPos.mPosX = blendedColumn >> 12;
+    mTouchPos.mPosY = data_ov128_020fb340[0];
+    mTouchPos.mPosY += (AdvanceRandomAndSetCallerShifted() - 2048) * 4 >> 12;
+    DrawLine(prevPoint.mPosX, prevPoint.mPosY, mTouchPos.mPosX, mTouchPos.mPosY, 2, 12);
     mUnk_3e58 = func_ov130_02123120(mUnk_3e58, 1, 319, 2, 0, func_ov130_02123200(blendedColumn), 0, 0);
 }
 
@@ -360,10 +360,10 @@ void UnkStruct_020ee494::AdvanceSwipe() {
         }
     }
     if (v1 != 0) {
-        mTouchPos.mUnk_00 = data_0208b4c8[data_0208b4c4].mX;
-        mSwipeStartPos.mUnk_00 = mTouchPos.mUnk_00;
-        mTouchPos.mUnk_02 = data_0208b4c8[data_0208b4c4].mY;
-        mSwipeStartPos.mUnk_02 = mTouchPos.mUnk_02;
+        mTouchPos.mPosX = data_0208b4c8[data_0208b4c4].mX;
+        mSwipeStartPos.mPosX = mTouchPos.mPosX;
+        mTouchPos.mPosY = data_0208b4c8[data_0208b4c4].mY;
+        mSwipeStartPos.mPosY = mTouchPos.mPosY;
         mIsSwiping = 1;
         mUnk_3e58 = 0;
     }
@@ -371,11 +371,11 @@ void UnkStruct_020ee494::AdvanceSwipe() {
         return;
     }
     if (data_0208b4c8[data_0208b4c4].mDown != 0) {
-        DrawLine(mTouchPos.mUnk_00, mTouchPos.mUnk_02, data_0208b4c8[data_0208b4c4].mX, data_0208b4c8[data_0208b4c4].mY,
-                 2, 4);
-        mTouchPos.mUnk_00 = data_0208b4c8[data_0208b4c4].mX;
-        mTouchPos.mUnk_02 = data_0208b4c8[data_0208b4c4].mY;
-        mUnk_3e58 = func_ov130_02123120(mUnk_3e58, 1, 319, 2, 0, func_ov130_02123200(mTouchPos.mUnk_00 << 12), 0, 0);
+        DrawLine(mTouchPos.mPosX, mTouchPos.mPosY, data_0208b4c8[data_0208b4c4].mX, data_0208b4c8[data_0208b4c4].mY, 2,
+                 4);
+        mTouchPos.mPosX = data_0208b4c8[data_0208b4c4].mX;
+        mTouchPos.mPosY = data_0208b4c8[data_0208b4c4].mY;
+        mUnk_3e58 = func_ov130_02123120(mUnk_3e58, 1, 319, 2, 0, func_ov130_02123200(mTouchPos.mPosX << 12), 0, 0);
         return;
     }
     s32 v2 = data_0208b4c8[data_0208b4c4].mDown == 0 && data_0208b4c8[data_0208b4c4].mUnk_01 != 0;
@@ -480,14 +480,14 @@ s32 UnkStruct_020ee494::TryContinueFrameStart() {
         return 0;
     }
     if (mSwipeFinished != 0) {
-        if ((mSwipeStartPos.mUnk_00 < 36 && mTouchPos.mUnk_00 < 36) ||
-            (mSwipeStartPos.mUnk_00 > 212 && mTouchPos.mUnk_00 > 212)) {
+        if ((mSwipeStartPos.mPosX < 36 && mTouchPos.mPosX < 36) ||
+            (mSwipeStartPos.mPosX > 212 && mTouchPos.mPosX > 212)) {
             func_ov130_021232bc(9);
         } else {
-            Unk02044280 startPoint = mSwipeStartPos;
-            Unk02044280 endPoint = mTouchPos;
+            TouchPoint startPoint = mSwipeStartPos;
+            TouchPoint endPoint = mTouchPos;
             if (TryAllocRibbonFromPoints(&startPoint, &endPoint) != NULL) {
-                func_ov130_02123270(318, (mSwipeStartPos.mUnk_00 + mTouchPos.mUnk_00) << 11);
+                func_ov130_02123270(318, (mSwipeStartPos.mPosX + mTouchPos.mPosX) << 11);
             } else {
                 func_ov130_021232bc(9);
             }

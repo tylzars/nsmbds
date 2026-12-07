@@ -17,18 +17,18 @@
 #include "ov000/code_020b2408.h"
 #include "ov010/code_020e6320.h"
 
-Unk0204c9a4W data_ov054_0217102c = {{func_ov054_0216bb2c, 0xf3, 0x61}, 0};
-Unk0204c9a4W data_ov054_02171038 = {{func_ov054_0216bac4, 0xf4, 0x62}, 0};
-Unk0204c9a4W data_ov054_02171044 = {{func_ov054_0216ba5c, 0xf5, 0x63}, 0};
-Unk0204c9a4W data_ov054_0217105c = {{func_ov054_0216b98c, 0xf7, 0x65}, 0};
-Unk0204c9a4W data_ov054_02171050 = {{func_ov054_0216b9f4, 0xf6, 0x64}, 0};
-Unk0204c9a4W data_ov054_02171020 = {{CreateBlock, 0xf2, 0x60}, 0};
+ProcessKindRecord data_ov054_0217102c = {{func_ov054_0216bb2c, 0xf3, 0x61}, 0};
+ProcessKindRecord data_ov054_02171038 = {{func_ov054_0216bac4, 0xf4, 0x62}, 0};
+ProcessKindRecord data_ov054_02171044 = {{func_ov054_0216ba5c, 0xf5, 0x63}, 0};
+ProcessKindRecord data_ov054_0217105c = {{func_ov054_0216b98c, 0xf7, 0x65}, 0};
+ProcessKindRecord data_ov054_02171050 = {{func_ov054_0216b9f4, 0xf6, 0x64}, 0};
+ProcessKindRecord data_ov054_02171020 = {{CreateBlock, 0xf2, 0x60}, 0};
 
 extern "C" const u16 gHoldTimerStartValues[10] = {0, 0x165, 0x56, 0xab, 0x50, 0x64, 0x78, 0x8c, 0xb4, 0};
 const Unk020abcfcFn gBlockTopCallbackByOrientation[2] = {(Unk020abcfcFn) ResolveBlockPlayerContact, NULL};
 const ColliderParams gBlockColliderParams = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0xd3, 0, 0, ResolveBlockColliderContact};
 const Unk020abcfcFn gBlockBottomCallbackByOrientation[2] = {NULL, (Unk020abcfcFn) ResolveBlockPlayerContact};
-extern "C" const Unk0216c014 gBlockZeroBoundsRecord = {0, 0, 0};
+extern "C" const TileBoundsRecord gBlockZeroBoundsRecord = {0, 0, 0};
 extern "C" const u16 gBlockTileImageIndices[4] = {0xa, 0xb, 0xc, 0xd};
 extern "C" const u16 gBlockSequenceImageIndices[12] = {0, 1, 2, 0, 3, 4, 5, 0, 6, 7, 8, 0};
 
@@ -283,7 +283,7 @@ void Block::StartBumpOrFlip() {
         contactSlot = mSideContactSlotPlayerTwo;
         bumpKind = 1;
     }
-    if ((mBounds.mUnk_64 & 0x1000000) != 0) {
+    if ((mBounds.mContactFlags & 0x1000000) != 0) {
         if (bumpKind == 1) {
             if (mIsFlippable != 0) {
                 mUnk_5c2 = 1;
@@ -297,7 +297,7 @@ void Block::StartBumpOrFlip() {
         }
         return;
     }
-    if ((mBounds.mUnk_64 & 0x10000000) == 0 && (mBounds.mUnk_64 & 0x20000000) == 0) {
+    if ((mBounds.mContactFlags & 0x10000000) == 0 && (mBounds.mContactFlags & 0x20000000) == 0) {
         return;
     }
     if (mIsFlippable != 0) {
@@ -309,7 +309,7 @@ void Block::StartBumpOrFlip() {
             SetCurrentFunc(&gBlockFallUntilContactFuncEntry);
             Vector emitterPos = mPos;
             emitterPos.y += 0x4000;
-            if ((mBounds.mUnk_64 & 0x20000000) != 0) {
+            if ((mBounds.mContactFlags & 0x20000000) != 0) {
                 mBounds.RemoveFromList();
             } else {
                 AddTransientToPool(22, &emitterPos, 0, 0, contactSlot, 2);
@@ -320,7 +320,7 @@ void Block::StartBumpOrFlip() {
             mCallbackTimer = 4;
             StartObjectForm(0);
             SetCurrentFunc(&gBlockFallUntilContactFuncEntry);
-            if ((mBounds.mUnk_64 & 0x20000000) != 0) {
+            if ((mBounds.mContactFlags & 0x20000000) != 0) {
                 mBounds.RemoveFromList();
             } else {
                 AddTransientToPool(22, &mPos, 0, 0, contactSlot, 3);
@@ -328,12 +328,12 @@ void Block::StartBumpOrFlip() {
         }
     } else if (bumpKind == 1) {
         SetCurrentFunc(&gBlockBumpUpFuncEntry);
-        if ((mBounds.mUnk_64 & 0x20000000) != 0) {
+        if ((mBounds.mContactFlags & 0x20000000) != 0) {
             mBounds.RemoveFromList();
         }
     } else if (bumpKind == 2) {
         SetCurrentFunc(&gBlockBumpDownFuncEntry);
-        if ((mBounds.mUnk_64 & 0x20000000) != 0) {
+        if ((mBounds.mContactFlags & 0x20000000) != 0) {
             mBounds.RemoveFromList();
         }
     }
@@ -366,10 +366,10 @@ void Block::AdvanceCurrentFuncOrDefault() {
 }
 
 void Block::SetupBounds() {
-    mBoundsRecord.mUnk_00 = -0x8000;
-    mBoundsRecord.mUnk_08 = 0x8000;
-    mBoundsRecord.mUnk_04 = 0x10000;
-    mBoundsRecord.mUnk_0c = 0;
+    mBoundsRecord.mLeft = -0x8000;
+    mBoundsRecord.mRight = 0x8000;
+    mBoundsRecord.mTop = 0x10000;
+    mBoundsRecord.mBottom = 0;
     mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mBoundsScale);
     mBounds.AddToList();
 }
@@ -442,9 +442,9 @@ BOOL Block::AdvanceActivate() {
         mSequenceTimer = 2;
         StartSoundId(8, &mPos);
         if (mIsUpsideDown == 0) {
-            mBoundsRecord.mUnk_04 = 0x4000;
+            mBoundsRecord.mTop = 0x4000;
         } else if (mIsUpsideDown == 1) {
-            mBoundsRecord.mUnk_0c = 0xc000;
+            mBoundsRecord.mBottom = 0xc000;
         }
         mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mBoundsScale);
         mContactFrames = 0;
@@ -784,8 +784,8 @@ void Block::SetupObjectForm() {
     mBoundsScale.y = 0x1000;
     mBoundsScale.z = 0x1000;
     mBoundsRecord.mUnk_10 = gBlockTopCallbackByOrientation[mIsUpsideDown];
-    mBoundsRecord.mUnk_14 = gBlockBottomCallbackByOrientation[mIsUpsideDown];
-    mBoundsRecord.mUnk_18 = 0;
+    mBoundsRecord.mUndersideContactFunc = gBlockBottomCallbackByOrientation[mIsUpsideDown];
+    mBoundsRecord.mSideContactFunc = 0;
     SetupBounds();
 }
 
@@ -796,13 +796,13 @@ void Block::SetupTileForm() {
     mBoundsScale.x = 0x1000;
     mBoundsScale.y = 0x1000;
     mBoundsScale.z = 0x1000;
-    mBoundsRecord.mUnk_00 = -0x8000;
-    mBoundsRecord.mUnk_04 = 0x10000;
-    mBoundsRecord.mUnk_08 = 0x8000;
-    mBoundsRecord.mUnk_0c = 0;
+    mBoundsRecord.mLeft = -0x8000;
+    mBoundsRecord.mTop = 0x10000;
+    mBoundsRecord.mRight = 0x8000;
+    mBoundsRecord.mBottom = 0;
     mBoundsRecord.mUnk_10 = ResolveBlockTopContact;
-    mBoundsRecord.mUnk_14 = (Unk020abcfcFn) ResolveBlockBottomContact;
-    mBoundsRecord.mUnk_18 = (Unk020abcfcFn) ResolveBlockSideContact;
+    mBoundsRecord.mUndersideContactFunc = (Unk020abcfcFn) ResolveBlockBottomContact;
+    mBoundsRecord.mSideContactFunc = (Unk020abcfcFn) ResolveBlockSideContact;
     mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mBoundsScale);
     mBounds.mUnk_60 = 0x100000;
     mBounds.AddToList();

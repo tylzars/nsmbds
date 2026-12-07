@@ -65,7 +65,7 @@ BOOL UnkStruct_0218a52c::func_ov111_0218a1b4() {
 }
 
 void UnkStruct_0218a52c::func_ov111_0218a160() {
-    mUnk_488.mUnk_04 = mHeight + 0x10000;
+    mUnk_488.mTop = mHeight + 0x10000;
     mUnk_41c.InitFromRecord(this, &mUnk_488, 0, 0, &mUnk_4a4);
 }
 
@@ -190,12 +190,12 @@ s32 UnkStruct_0218a52c::TryInitOnCreate() {
     mUnk_4a4.y = mScale.y;
     mUnk_4a4.z = mScale.z;
     mUnk_488.mUnk_10 = RecordContactSlotAndStrikeObject;
-    mUnk_488.mUnk_14 = (Unk020abcfcFn) RecordStrikerSlotAndStartBump;
-    mUnk_488.mUnk_18 = 0;
-    mUnk_488.mUnk_00 = -0x8000;
-    mUnk_488.mUnk_04 = 0x10000;
-    mUnk_488.mUnk_08 = 0x8000;
-    mUnk_488.mUnk_0c = 0;
+    mUnk_488.mUndersideContactFunc = (Unk020abcfcFn) RecordStrikerSlotAndStartBump;
+    mUnk_488.mSideContactFunc = 0;
+    mUnk_488.mLeft = -0x8000;
+    mUnk_488.mTop = 0x10000;
+    mUnk_488.mRight = 0x8000;
+    mUnk_488.mBottom = 0;
     mUnk_41c.InitFromRecord(this, &mUnk_488, 0, 0, &mUnk_4a4);
     mUnk_41c.AddToList();
     ((BumpingBlock *) this)->ResetBumpState();
@@ -245,5 +245,5 @@ s32 UnkStruct_0218a52c::Release() {
     return 1;
 }
 
-Unk0204c9a4W data_ov111_0218a518 = {{func_ov111_0218a354, 0x52, 0x68}, 0};
+ProcessKindRecord data_ov111_0218a518 = {{func_ov111_0218a354, 0x52, 0x68}, 0};
 const s32 gHeightLimits[4] = {0, 0x10000, 0x20000, 0x30000};

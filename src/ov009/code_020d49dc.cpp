@@ -16,7 +16,7 @@
 
 inline Vector::Vector() {}
 
-Unk0204c9a4W data_ov009_020dabb4 = {{func_ov009_020d52a8, 0x131, 0xb}, func_ov009_020d49dc};
+ProcessKindRecord data_ov009_020dabb4 = {{func_ov009_020d52a8, 0x131, 0xb}, func_ov009_020d49dc};
 
 const s32 data_ov009_020d98c8[3] = {0xc0000, 0xb1000, 0xcf000};
 

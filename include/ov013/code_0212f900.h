@@ -16,8 +16,8 @@ struct Unk0212f900A {
     /* 04 */ s32 mUnk_04;
 };
 
-struct Unk0213b54c {
-    /* 00 */ s32 mUnk_00[2][2];
+struct BoundEdgeOffsetTable {
+    /* 00 */ s32 mOffsets[2][2];
 };
 
 class UnkStruct_0212fae0 {

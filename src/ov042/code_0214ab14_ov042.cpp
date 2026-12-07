@@ -120,7 +120,7 @@ BOOL ObjRotCannon::AdvanceCreateShotThenRotate(s32 segmentIndex) {
     return 1;
 }
 
-Unk0204c9a4W gObjRotCannonRecord = {{CreateObjRotCannon, 0x106, 0x23}, ObjRotCannon::LoadObjRotCannonFiles};
+ProcessKindRecord gObjRotCannonRecord = {{CreateObjRotCannon, 0x106, 0x23}, ObjRotCannon::LoadObjRotCannonFiles};
 
 BOOL ObjRotCannon::AdvanceFlipFacingAndRotate(s32 segmentIndex) {
     s8 *stepPtr = &mCurrentFuncSteps[segmentIndex];
@@ -220,16 +220,16 @@ s32 ObjRotCannon::TryInitOnCreate() {
     mBoundsOffset.mY = 0x40;
     mViewBoundsSize.mX = 0x18;
     mViewBoundsSize.mY = 0x80;
-    mBoundsRecord.mUnk_00 = -0x8000;
-    mBoundsRecord.mUnk_04 = mSegmentCount << 16;
-    mBoundsRecord.mUnk_08 = 0x8000;
-    mBoundsRecord.mUnk_0c = 0;
+    mBoundsRecord.mLeft = -0x8000;
+    mBoundsRecord.mTop = mSegmentCount << 16;
+    mBoundsRecord.mRight = 0x8000;
+    mBoundsRecord.mBottom = 0;
     mBoundsRecord.mUnk_10 = FlagContactAndFallOnGiant;
-    mBoundsRecord.mUnk_14 = 0;
-    mBoundsRecord.mUnk_18 = (Unk020abcfcFn) func_ov042_0214b024;
+    mBoundsRecord.mUndersideContactFunc = 0;
+    mBoundsRecord.mSideContactFunc = (Unk020abcfcFn) func_ov042_0214b024;
     mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mScale);
     mBounds.mUnk_60 = 0x80000;
-    mBounds.mUnk_6b = 0x10;
+    mBounds.mOptionFlags = 0x10;
     mBounds.AddToList();
     mSegmentMask = 0;
     segmentIndex = 0;

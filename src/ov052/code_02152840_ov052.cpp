@@ -22,7 +22,7 @@
 #include "code_02060d78.h"
 #include "code_02060f04.h"
 
-Unk0204c9a4V data_ov052_0215b5c0 = {func_ov052_02152bc8, 0xf, 0x16};
+ProcessKind data_ov052_0215b5c0 = {func_ov052_02152bc8, 0xf, 0x16};
 u16 data_ov052_0215c880[2];
 
 void func_ov052_02152c7c(void) {

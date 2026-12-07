@@ -7,7 +7,7 @@
 #include "main/code_02018fb8.h"
 #include "ov000/code_020a6c28.h"
 
-struct Unk0204c9a4W;
+struct ProcessKindRecord;
 
 class NetNokonoko;
 class Battan;
@@ -31,7 +31,7 @@ public:
     virtual void ReactToStomp();
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
-    s32 func_ov034_02142138(const Unk0216c014 *a);
+    s32 func_ov034_02142138(const TileBoundsRecord *a);
     BOOL func_ov034_02142660(s32 a);
     BOOL func_ov034_021427f0(s32 a);
     BOOL func_ov034_02142900(s32 a);
@@ -73,7 +73,7 @@ public:
     BOOL func_ov034_02144278();
     BOOL func_ov034_021443b8();
     BOOL func_ov034_021444b0();
-    BOOL func_ov034_0214467c(const Unk0216c014 *a);
+    BOOL func_ov034_0214467c(const TileBoundsRecord *a);
     void func_ov034_021446c4();
     BOOL func_ov034_02144794();
     BOOL func_ov034_02144800(s32 a);
@@ -116,9 +116,9 @@ extern const u16 data_ov034_02144f4c[];
 extern const s16 data_ov034_02144f50[];
 extern const s16 data_ov034_02144f54[];
 extern const s16 data_ov034_02144f58[];
-extern const Unk0216c014 data_ov034_02144f5c;
-extern const Unk0216c014 data_ov034_02144f68;
-extern const Unk0216c014 data_ov034_02144f74;
+extern const TileBoundsRecord data_ov034_02144f5c;
+extern const TileBoundsRecord data_ov034_02144f68;
+extern const TileBoundsRecord data_ov034_02144f74;
 extern const ColliderParams data_ov034_02144f80;
 extern const s16 data_ov034_02144f9c[];
 extern const s32 data_ov034_02144fa0[];
@@ -126,7 +126,7 @@ extern const s32 data_ov034_02144fa8[];
 extern const s32 data_ov034_02144fb0[];
 extern const s32 data_ov034_02144fb8[];
 extern const s32 data_ov034_02144fc0[];
-extern const Unk0216c014 data_ov034_02144fc8;
+extern const TileBoundsRecord data_ov034_02144fc8;
 
 extern Unk0214539cFn data_ov034_021454c4;
 extern Unk0214539cFn data_ov034_021454cc;
@@ -141,8 +141,8 @@ extern Unk0214539cFn data_ov034_0214550c;
 extern Unk0214539cFn data_ov034_02145514;
 extern Unk0214539cFn data_ov034_0214551c;
 extern Unk0214539cFn data_ov034_02145524;
-extern const Unk0216c014 data_ov034_02144fd4;
-extern Unk0204c9a4W data_ov034_02145200;
-extern Unk0204c9a4W data_ov034_02145388;
+extern const TileBoundsRecord data_ov034_02144fd4;
+extern ProcessKindRecord data_ov034_02145200;
+extern ProcessKindRecord data_ov034_02145388;
 
 void func_ov034_02141f58(Collider *a, Collider *b);

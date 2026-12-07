@@ -18,10 +18,10 @@ extern "C" const s32 data_ov010_02121418[2] = {0x10000, -0x10000};
 extern "C" const s32 data_ov010_02121420[2] = {0, -0xc000};
 extern "C" const s32 data_ov010_02121428[2] = {0x6000, -0x6000};
 extern "C" const s32 data_ov010_02121408[2] = {0x18000, -0xc000};
-Unk0204c9a4W data_ov010_02124014 = {{func_ov010_020d0aac, 0xf0, 0x2b}, 0};
+ProcessKindRecord data_ov010_02124014 = {{func_ov010_020d0aac, 0xf0, 0x2b}, 0};
 extern "C" const s32 data_ov010_02121410[2] = {0x18000, -0x8000};
-extern "C" const Unk0216c014 data_ov010_02121440 = {0x80000000, 0, 0};
-extern "C" const Unk0216c014 data_ov010_0212144c = {0x90080000, 0, 0x10000};
+extern "C" const TileBoundsRecord data_ov010_02121440 = {0x80000000, 0, 0};
+extern "C" const TileBoundsRecord data_ov010_0212144c = {0x90080000, 0, 0x10000};
 extern "C" const s32 data_ov010_02121438[2] = {0x20000, -0x20000};
 extern "C" const s32 data_ov010_02121430[2] = {0x1a000, -0xa000};
 extern "C" const u16 data_ov010_02121458[10] = {1, 2, 0, 0, 1, 1, 3, 5, 0x11, 0};
@@ -535,14 +535,14 @@ s32 UnkStruct_020cf544::TryInitOnCreate() {
     mUnk_4b4.y = mScale.y;
     mUnk_4b4.z = mScale.z;
     mUnk_488.mUnk_10 = RecordContactSlotAndMarkContent;
-    mUnk_488.mUnk_14 = (Unk020abcfcFn) RecordStrikerSlot;
-    mUnk_488.mUnk_18 = 0;
-    mUnk_488.mUnk_00 = -0x8000;
-    mUnk_488.mUnk_04 = 0x10000;
-    mUnk_488.mUnk_08 = 0x8000;
-    mUnk_488.mUnk_0c = 0;
+    mUnk_488.mUndersideContactFunc = (Unk020abcfcFn) RecordStrikerSlot;
+    mUnk_488.mSideContactFunc = 0;
+    mUnk_488.mLeft = -0x8000;
+    mUnk_488.mTop = 0x10000;
+    mUnk_488.mRight = 0x8000;
+    mUnk_488.mBottom = 0;
     mUnk_41c.InitFromRecord(this, &mUnk_488, 0, 0, &mUnk_4b4);
-    mUnk_41c.mUnk_69 = 0xff;
+    mUnk_41c.mDepthFilter = 0xff;
     mUnk_41c.mUnk_60 = 0x5002f;
     mUnk_41c.AddToList();
     mCollider.SetupCollider(this, &data_ov010_0212146c, 0);
@@ -552,7 +552,7 @@ s32 UnkStruct_020cf544::TryInitOnCreate() {
 }
 
 s32 UnkStruct_020cf544::AdvanceOnExecute() {
-    if (mUnk_41c.mUnk_64 & 0x20000000) {
+    if (mUnk_41c.mContactFlags & 0x20000000) {
         this->RequestEnd();
         return 1;
     }

@@ -21,8 +21,8 @@ u32 AdvanceRandomState(u32 *state) {
     return multiplier;
 }
 
-Unk02044280 Unk02044280::ComputeDifference(Unk02044280 *c) {
-    return Unk02044280(mUnk_00 - c->mUnk_00, mUnk_02 - c->mUnk_02);
+TouchPoint TouchPoint::ComputeDifference(TouchPoint *c) {
+    return TouchPoint(mPosX - c->mPosX, mPosY - c->mPosY);
 }
 
 s32 Vector::ApproachTarget(Vector *target, s32 fraction, s32 maxLength, s32 minLength) {

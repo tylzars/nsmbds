@@ -1601,7 +1601,7 @@ static inline Unk0212f900Fn func_ov017_02131008_inline() {
     return &ThunderJugem::AdvanceFlyThenThrow;
 }
 
-Unk0204c9a4W data_ov017_02133bd0 = {{CreateThunderJugem, 0x81, 0x93}, LoadThunderJugemFiles};
+ProcessKindRecord data_ov017_02133bd0 = {{CreateThunderJugem, 0x81, 0x93}, LoadThunderJugemFiles};
 const s32 data_ov017_021338e4[2] = {0x5000, -0x5000};
 static inline Unk0212f900Fn func_ov017_0213093c_inline() {
     return &ThunderJugem::AdvanceFlyAndCreateLightning;
@@ -1627,12 +1627,12 @@ static inline Unk0212f900Fn func_ov017_0212fd14_inline() {
 }
 
 const ColliderParams data_ov017_02133948 = {0, 0x6000, 0xe000, 0xa000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
-const Unk0216c014 data_ov017_02133928 = {1, -0xe000, 0xe000, {-0x8000}};
+const TileBoundsRecord data_ov017_02133928 = {1, -0xe000, 0xe000, {-0x8000}};
 const s32 data_ov017_02133904[3] = {4, 5, 6};
 const s32 data_ov017_021338ec[2] = {0x10000, -0x10000};
 const s32 data_ov017_021338cc[2] = {0x4800, -0x4800};
 const u8 data_ov017_02133894[4] = {0x7f, 0x46, 0x28, 0};
-const Unk0216c014 data_ov017_02133938 = {1, 0x8000, 0, {0x10000}};
+const TileBoundsRecord data_ov017_02133938 = {1, 0x8000, 0, {0x10000}};
 const u8 data_ov017_0213391c[12] = {0, 0, 2, 0, 0, 1, 0, 1, 0, 2, 0, 1};
 const s32 data_ov017_0213389c[2] = {0x3c00, -0x3c00};
 static inline Unk0212f900Fn func_ov017_0213040c_inline() {

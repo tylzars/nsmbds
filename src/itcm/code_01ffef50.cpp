@@ -10,30 +10,30 @@
 #include "ov000/code_020b2408.h"
 #include "code_01ffef50.h"
 
-u32 TileContact::func_01fff86c(const Unk0216c014 *b, u32 c) {
+u32 TileContact::func_01fff86c(const TileBoundsRecord *b, u32 c) {
     u32 d;
     Unk01ffeff4D e;
 
-    d = func_01fff290(b->mUnk_04, b->mUnk_08, c) & ~0x80000000;
+    d = func_01fff290(b->mFirst, b->mSecond, c) & ~0x80000000;
     data_ov000_020cab10 = 0xffff;
     data_ov000_020cab0c = 0xffff;
     e.mUnk_08 = 0;
-    d |= func_01ffeff4(b->mUnk_04, b->mUnk_08, c, &e);
+    d |= func_01ffeff4(b->mFirst, b->mSecond, c, &e);
     if (e.mUnk_08 != 0 && (e.mUnk_08 & 0x40000)) {
         func_ov000_0209e7d0(e.mUnk_00, e.mUnk_04, e.mUnk_08 & 0xc3f, 0, 3, 0, mOwnerSlot, func_ov000_020a6ca8());
     }
     return d;
 }
 
-u32 TileContact::func_01fff700(const Unk0216c014 *b, u32 c) {
+u32 TileContact::func_01fff700(const TileBoundsRecord *b, u32 c) {
     u32 h;
     s32 d;
     s32 e;
     s32 f;
     s32 g;
     Unk01ffeff4D i;
-    e = b->mUnk_08;
-    f = b->mUnk_04;
+    e = b->mSecond;
+    f = b->mFirst;
     h = 0;
     if (f < e) {
         d = f;
@@ -42,7 +42,7 @@ u32 TileContact::func_01fff700(const Unk0216c014 *b, u32 c) {
         e = f;
     }
     g = d;
-    f = b->mUnk_0c[0];
+    f = b->mThirdValues[0];
     if (d < e) {
         do {
             h |= func_01fff290(g, f, c);
@@ -52,7 +52,7 @@ u32 TileContact::func_01fff700(const Unk0216c014 *b, u32 c) {
     h |= func_01fff290(e, f, c);
     data_ov000_020cab10 = 0xffff;
     data_ov000_020cab0c = 0xffff;
-    f = b->mUnk_0c[0];
+    f = b->mThirdValues[0];
     if (h & 0x80000000) {
         d -= 0x1000;
         e += 0x1000;

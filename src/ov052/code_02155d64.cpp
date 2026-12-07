@@ -80,7 +80,7 @@ static inline Unk02155d64Fn func_ov052_0215bb6c_inline() {
     return &UnkStruct_02155d64::func_ov052_021564f8;
 }
 
-Unk0204c9a4V data_ov052_0215bb9c = {func_ov052_02157088, 0xa, 0x11};
+ProcessKind data_ov052_0215bb9c = {func_ov052_02157088, 0xa, 0x11};
 static inline Unk02155d64Fn func_ov052_0215bb14_inline() {
     return &UnkStruct_02155d64::func_ov052_02155fac;
 }

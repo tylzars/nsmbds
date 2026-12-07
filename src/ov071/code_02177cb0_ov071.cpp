@@ -21,7 +21,7 @@ inline Vector::Vector() {}
 
 const ColliderParams data_ov071_02179288 = {0, 0, 0x8000, 0x8000, 4, 0, 0x83, 0, 0, func_ov000_02098c78};
 
-Unk0204c9a4W data_ov071_02179710 = {{func_ov071_02178350, 0x99, 0xb1}, func_ov071_02178334};
+ProcessKindRecord data_ov071_02179710 = {{func_ov071_02178350, 0x99, 0xb1}, func_ov071_02178334};
 const s32 data_ov071_02179280[] = {0x1000, -0x1000};
 
 Process *func_ov071_02178350(void) {

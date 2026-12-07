@@ -34,22 +34,22 @@ static inline s32 func_ov128_020c39d8_inline3(s32 a, s32 b) {
 }
 
 void UnkStruct_020c2740::SetupFromPoints(s16 *firstPoint, s16 *secondPoint) {
-    mFirstPoint.mUnk_00 = firstPoint[0];
-    mFirstPoint.mUnk_02 = firstPoint[1];
-    mSecondPoint.mUnk_00 = secondPoint[0];
-    mSecondPoint.mUnk_02 = secondPoint[1];
+    mFirstPoint.mPosX = firstPoint[0];
+    mFirstPoint.mPosY = firstPoint[1];
+    mSecondPoint.mPosX = secondPoint[0];
+    mSecondPoint.mPosY = secondPoint[1];
     firstPoint[0] = firstPoint[0] - 128;
     firstPoint[1] = -firstPoint[1];
     secondPoint[0] = secondPoint[0] - 128;
     secondPoint[1] = -secondPoint[1];
     if (((const s16 *) firstPoint)[0] > ((const s16 *) secondPoint)[0]) {
-        Unk02044280 a;
-        a.mUnk_00 = firstPoint[0];
-        a.mUnk_02 = firstPoint[1];
+        TouchPoint a;
+        a.mPosX = firstPoint[0];
+        a.mPosY = firstPoint[1];
         firstPoint[0] = secondPoint[0];
         firstPoint[1] = secondPoint[1];
-        secondPoint[0] = a.mUnk_00;
-        secondPoint[1] = a.mUnk_02;
+        secondPoint[0] = a.mPosX;
+        secondPoint[1] = a.mPosY;
     }
     Vector firstVec(firstPoint[0] << 12, firstPoint[1] << 12, 0);
     Vector secondVec(secondPoint[0] << 12, secondPoint[1] << 12, 0);

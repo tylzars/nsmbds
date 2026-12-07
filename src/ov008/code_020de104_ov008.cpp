@@ -160,7 +160,7 @@ void func_ov008_020dec88(s32 a) {
     }
 }
 
-Unk0204c9a4V data_ov008_020e9bf0 = {func_ov008_020de6a8, 0x144, 4};
+ProcessKind data_ov008_020e9bf0 = {func_ov008_020de6a8, 0x144, 4};
 
 s32 func_ov008_020dec40(void) {
     for (s32 i = 0; i < 4; i++) {

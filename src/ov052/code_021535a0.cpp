@@ -155,7 +155,7 @@ static inline Unk0215ae64Fn func_ov052_0215b6d0_inline() {
 
 void *data_ov052_0215b6b0[2] = {data_ov052_0215bae4, data_ov052_0215ba54};
 
-Unk0204c9a4V data_ov052_0215b6c0 = {CreateSettingsScreen, 5, 0xd};
+ProcessKind data_ov052_0215b6c0 = {CreateSettingsScreen, 5, 0xd};
 
 static inline Unk0215ae64Fn func_ov052_0215b6c8_inline() {
     return &SettingsScreen::func_ov052_02154238;

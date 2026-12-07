@@ -35,9 +35,9 @@ public:
 
     /* 3f4 */ UnkStruct_02019948 mIYukidamaNsbmd;
     /* 484 */ Unk0217b93cFn mCurrentFunc;
-    /* 48c */ Unk020abcfcB mUnk_48c;
-    /* 49c */ Unk020abcfcB mUnk_49c;
-    /* 4ac */ Unk020abcfcB mUnk_4ac;
+    /* 48c */ FixedTileBoundsRecord mUnk_48c;
+    /* 49c */ FixedTileBoundsRecord mUnk_49c;
+    /* 4ac */ FixedTileBoundsRecord mUnk_4ac;
     /* 4bc */ s32 mUnk_4bc;
     /* 4c0 */ s32 mUnk_4c0;
     /* 4c4 */ s32 mUnk_4c4;
@@ -93,18 +93,18 @@ public:
     /* 59d */ u8 pad_59d[3];
 };
 
-extern const Unk020abcfcB data_ov082_0217b858;
-extern const Unk020abcfcB data_ov082_0217b868;
-extern const Unk020abcfcB data_ov082_0217b878;
+extern const FixedTileBoundsRecord data_ov082_0217b858;
+extern const FixedTileBoundsRecord data_ov082_0217b868;
+extern const FixedTileBoundsRecord data_ov082_0217b878;
 extern const ColliderParams data_ov082_0217b888;
 extern const s16 data_ov082_0217b8a4[2];
 extern const s32 data_ov082_0217b8a8[2];
 extern const s32 data_ov082_0217b8b0[2];
 extern const s32 data_ov082_0217b8b8[2];
 extern const Vec3 data_ov082_0217b8c0;
-extern const Unk0216c014 data_ov082_0217b8cc;
-extern const Unk0216c014 data_ov082_0217b8d8;
-extern const Unk0216c014 data_ov082_0217b8e4;
+extern const TileBoundsRecord data_ov082_0217b8cc;
+extern const TileBoundsRecord data_ov082_0217b8d8;
+extern const TileBoundsRecord data_ov082_0217b8e4;
 extern const ColliderParams data_ov082_0217b8f0;
 
 BOOL func_ov082_02179f7c(Collider *a, Collider *b);

@@ -5,7 +5,7 @@
 
 class Process;
 
-struct Unk0204c9a4V;
+struct ProcessKind;
 class UnkStruct_020e9c00;
 
 class UnkStruct_020e9b98 : public UnkStruct_020137b8 {
@@ -78,8 +78,8 @@ extern const s32 data_ov008_020e40bc[22];
 extern const s32 data_ov008_020e40a0[7];
 extern u32 data_ov008_020e9b78[2];
 extern u32 data_ov008_020e9b80[2];
-extern Unk0204c9a4V data_ov008_020e9b88;
-extern Unk0204c9a4V data_ov008_020e9bf0;
+extern ProcessKind data_ov008_020e9b88;
+extern ProcessKind data_ov008_020e9bf0;
 
 Process *func_ov008_020de0d8(void);
 Process *func_ov008_020de6a8(void);

@@ -16,13 +16,13 @@ inline Vector::Vector() {}
 
 const s16 data_ov101_02187284[4] = {0, 0, 0x4000, 0x4000};
 const s16 data_ov101_0218727c[4] = {0, -0x8000, 0x4000, -0x4000};
-const Unk020ab18cA data_ov101_0218728c = {-0x8000, 0x8000, 0x8000, -0x8000, 0, 0, 0};
+const BoundsRecord data_ov101_0218728c = {-0x8000, 0x8000, 0x8000, -0x8000, 0, 0, 0};
 const Unk021872a8 data_ov101_021872a8[4] = {{0x8000, 0, 0}, {-0x8000, 0, 0}, {0, 0x8000, 0}, {0, -0x8000, 0}};
 const ColliderParams data_ov101_021872d8[4] = {{0x1c000, 0, 0x14000, 0x5000, 4, 0, 1, 0, 0, func_ov101_02185d9c},
                                                {-0x1c000, 0, 0x14000, 0x5000, 4, 0, 1, 0, 0, func_ov101_02185d9c},
                                                {0, 0x1c000, 0x5000, 0x14000, 4, 0, 1, 0, 0, func_ov101_02185d9c},
                                                {0, -0x20000, 0x5000, 0x18000, 4, 0, 1, 0, 0, func_ov101_02185d9c}};
-Unk0204c9a4W data_ov101_02187468 = {{func_ov101_02185e30, 0xea, 0xc5}, func_ov101_02185dec};
+ProcessKindRecord data_ov101_02187468 = {{func_ov101_02185e30, 0xea, 0xc5}, func_ov101_02185dec};
 
 Process *func_ov101_02185e30(void) {
     return new UnkStruct_02185cd8;
@@ -93,7 +93,7 @@ s32 UnkStruct_02185cd8::TryInitOnCreate() {
     mUnk_550.mAngleZ = data_ov101_02187284[v1];
     mCollider.SetupCollider(this, &data_ov101_021872d8[v1], 0);
     mCollider.AddToColliderList();
-    mUnk_55c.InitFromRecord(this, (Unk020ab18cA *) &data_ov101_0218728c, 0, 0, 0);
+    mUnk_55c.InitFromRecord(this, (BoundsRecord *) &data_ov101_0218728c, 0, 0, 0);
     mUnk_55c.AddToList();
     return TRUE;
 }

@@ -44,7 +44,7 @@ BOOL UnkStruct_02189664::SetCurrentFunc(Unk02189664Fn newFunc, s32 b) {
 }
 
 const u32 gFileIdsOv100[2] = {0x5bf, 0x5be};
-Unk0204c9a4W data_ov100_02189650 = {{func_ov100_02187abc, 0xa4, 0xcb}, func_ov100_02187a88};
+ProcessKindRecord data_ov100_02189650 = {{func_ov100_02187abc, 0xa4, 0xcb}, func_ov100_02187a88};
 
 void UnkStruct_02189664::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);

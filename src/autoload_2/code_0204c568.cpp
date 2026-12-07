@@ -91,8 +91,8 @@ Process::Process() : mLinks(this) {
     func_02043acc(&data_0208fb0c, &mLinks, data_0208faf8);
     func_020438b0(&data_0208fb58[mLinks.func_0204d6dc()], &mLinks.mUnk_34);
     e = data_0208fb98[mKindNumber];
-    func_0204d2ac_inline(&mLinks.mUnk_14, e->mUnk_00.mUnk_04);
-    func_0204d2ac_inline(&mLinks.mUnk_24, e->mUnk_00.mUnk_06);
+    func_0204d2ac_inline(&mLinks.mUnk_14, e->mUnk_00.mFirstPriority);
+    func_0204d2ac_inline(&mLinks.mUnk_24, e->mUnk_00.mSecondPriority);
     p = GetParent();
     if (p != 0) {
         if ((p->mGateBlockFlags & 1) || (p->mGateBlockFlags & 2)) {
@@ -387,7 +387,7 @@ Process *func_0204c9a4(u16 a, Unk0204d2acN *b, u32 c, u32 d) {
     gCreatingObjectStep = 2;
     func_0204ca80(a, b, c, d);
     gCreatingObjectStep = 3;
-    r = data_0208fb98[a]->mUnk_00.mUnk_00();
+    r = data_0208fb98[a]->mUnk_00.mCreateFunc();
     if (r == 0) {
         gCreatingObjectStep = 0;
         gCreatingObjectId = 0xffff;

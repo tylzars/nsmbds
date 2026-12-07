@@ -92,7 +92,7 @@ BOOL Dossun::func_ov024_0213e0cc() {
         mUnk_4f1 = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
         if (mUnk_4e4 != 0) {
-            mUnk_4d0.mUnk_00 = 0x16002001;
+            mUnk_4d0.mFlags = 0x16002001;
         }
     } else if (v1 != -1) {
         u8 v2 = mUnk_4f1;
@@ -168,7 +168,7 @@ BOOL Dossun::func_ov024_0213de60() {
                 }
             }
             if (v2 & 0x10000000) {
-                mUnk_4d0.mUnk_00 = 1;
+                mUnk_4d0.mFlags = 1;
                 mVelocity.y = 0;
                 StartShakeOnMatchingSlots(3, mContainingRectId);
                 CreateEmittersAtPosition();
@@ -258,9 +258,9 @@ s32 Dossun::TryInitOnCreate() {
         mViewBoundsSize.mY = 0x40;
     } else {
         mUnk_4e4 = 1;
-        mUnk_4d0.mUnk_00 = 0x16002001;
-        mUnk_4d0.mUnk_04 = -0x1f000;
-        mUnk_4d0.mUnk_08 = 0x1f000;
+        mUnk_4d0.mFlags = 0x16002001;
+        mUnk_4d0.mFirst = -0x1f000;
+        mUnk_4d0.mSecond = 0x1f000;
         mUnk_4dc = 0x1000;
         mCollider.SetupCollider(this, &data_ov024_0213f214, 0);
         mUnk_1d0.SetBoundsFromObject(this, &mUnk_4d0, &data_ov024_0213f1c8, 0, 0);
@@ -296,16 +296,16 @@ Unk0213f6f0Fn data_ov024_0213faa0;
 Unk0213f6f0Fn data_ov024_0213fab0;
 Unk0213f6f0Fn data_ov024_0213faa8;
 const ColliderParams data_ov024_0213f214 = {0, 0x23000, 0x18000, 0x1d000, 4, 0, 0x83, 4, 0, func_ov000_02098c78};
-const Unk0216c014 data_ov024_0213f1e8 = {1, -0xf000, 0xf000, {0x24000}};
+const TileBoundsRecord data_ov024_0213f1e8 = {1, -0xf000, 0xf000, {0x24000}};
 const s32 data_ov024_0213f1c0[2] = {0x2000, 0};
 Unk0213f6f0Fn data_ov024_0213fa90;
 Unk0213f6f0Fn data_ov024_0213fab8;
-Unk0204c9a4W data_ov024_0213f6d0 = {{func_ov024_0213e400, 0x25, 0x33}, LoadDossunFiles};
-const Unk0216c014 data_ov024_0213f1c8 = {1, -0x1f000, 0x1f000, {0x48000}};
+ProcessKindRecord data_ov024_0213f6d0 = {{func_ov024_0213e400, 0x25, 0x33}, LoadDossunFiles};
+const TileBoundsRecord data_ov024_0213f1c8 = {1, -0x1f000, 0x1f000, {0x48000}};
 const ColliderParams data_ov024_0213f1f8 = {0, 0x12000, 0xd000, 0xf000, 4, 0, 0x83, 4, 0, func_ov000_02098c78};
 const s32 data_ov024_0213f1b8[2] = {0x30000, 0x50000};
-const Unk0216c014 data_ov024_0213f1d8 = {1, -0xf000, 0xf000, {0x1000}};
-Unk0204c9a4W data_ov024_0213f6dc = {{func_ov024_0213e398, 0x26, 0x34}, LoadDossunFiles};
+const TileBoundsRecord data_ov024_0213f1d8 = {1, -0xf000, 0xf000, {0x1000}};
+ProcessKindRecord data_ov024_0213f6dc = {{func_ov024_0213e398, 0x26, 0x34}, LoadDossunFiles};
 Unk0213f6f0Fn data_ov024_0213fa98;
 
 static inline Unk0213f6f0Fn func_ov024_0213e04c_inline() {

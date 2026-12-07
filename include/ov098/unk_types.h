@@ -92,7 +92,7 @@ public:
 
     /* 4a0 */ UnkStruct_020cd5c8 mCurve;
     /* 58c */ UnkStruct_02019948 mIHatenaBlockNsbmd;
-    /* 61c */ Unk020abcfc mBounds;
+    /* 61c */ Bounds mBounds;
     /* 688 */ Vector mBoundsScale;
     /* 698 */ Vector mCurveStartPos;
     /* 6a8 */ PlaneVector mTilePos;
@@ -157,7 +157,7 @@ public:
     /* 92c */ UnkStruct_02019948 mIHatenaBlockNsbmd;
     /* 9bc */ Unk02189604Fn *mCurrentFuncEntry;
     /* 9c0 */ s32 mContentObjectId;
-    /* 9c4 */ Unk020abcfc mBounds;
+    /* 9c4 */ Bounds mBounds;
     /* a30 */ Unk021894a8B *mContentObject;
     /* a34 */ Vector mBoundsScale;
     /* a44 */ PlaneVector mTilePos;
@@ -268,6 +268,6 @@ extern const u16 gCurveBreakValues[2];
 extern const u16 gStripBreakValues[2];
 extern const u8 gStripTimerValues[4];
 extern const s32 gStripSideOffsets[2];
-extern Unk020ab18cA gCurveBoundsRecord;
+extern BoundsRecord gCurveBoundsRecord;
 void FlagContact(Collider *ownerCollider, Collider *otherCollider);
-extern Unk020ab18cA gStripBoundsRecord;
+extern BoundsRecord gStripBoundsRecord;

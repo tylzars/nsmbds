@@ -17,7 +17,7 @@ Process *func_ov007_020cc5d8(void) {
     return new UnkStruct_020cc5d8();
 }
 
-Unk0204c9a4V data_ov007_020cc620 = {func_ov007_020cc5d8, 0x11, 0x18};
+ProcessKind data_ov007_020cc620 = {func_ov007_020cc5d8, 0x11, 0x18};
 u16 gChoiceValues[6] = {1, 2, 0x400, 0x800, 0x200, 0x100};
 s32 gChoiceTargetIndices[6] = {0, 1, 10, 11, 9, 8};
 

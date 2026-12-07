@@ -317,7 +317,7 @@ void SavageLift::func_ov118_0218d140(s32 a) {
     mUnk_484.mUnk_4e = mUnk_484.mUnk_4e & ~a;
 }
 
-Unk0204c9a4W data_ov118_0218fd88 = {{func_ov118_0218dce0, 0xd7, 0x107}, LoadSavageLiftNsbmd};
+ProcessKindRecord data_ov118_0218fd88 = {{func_ov118_0218dce0, 0xd7, 0x107}, LoadSavageLiftNsbmd};
 const Unk0218fa8c gSequenceTable[14] = {{1, 0},          {5, 0},        {2, 0x80008},  {4, 0}, {2, 0x80008},
                                         {3, 8},          {6, 8},        {2, 0x100010}, {4, 0}, {2, 0x10480018},
                                         {4, 0x10000000}, {2, 0x400040}, {4, 0},        {0, 0}};

@@ -200,11 +200,11 @@ const Unk02151ad4 data_ov042_02151ad4 = {0, 0, 0};
 const Unk02151ae0 data_ov042_02151ae0 = {0, 0x6000, 0x6000};
 const Unk02151aa4 data_ov042_02151aa4 = {0, 0, 0xc000};
 const Unk02151ab0 data_ov042_02151ab0 = {0, 0, 0};
-const Unk0216c014 data_ov042_02151aec = {1, -0x3000, 0x2000, {0}};
+const TileBoundsRecord data_ov042_02151aec = {1, -0x3000, 0x2000, {0}};
 const ColliderParams gColliderParams = {0, 0x6000, 0x8000, 0x6000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
 
-Unk0204c9a4W data_ov042_021526c0 = {{func_ov042_02151798, 0x28, 0x36}, LoadTogezoPaipoAndShellFiles};
-Unk0204c9a4W data_ov042_021526cc = {{func_ov042_02151744, 0x7b, 0x8e}, LoadTogezoPaipoAndShellFiles};
+ProcessKindRecord data_ov042_021526c0 = {{func_ov042_02151798, 0x28, 0x36}, LoadTogezoPaipoAndShellFiles};
+ProcessKindRecord data_ov042_021526cc = {{func_ov042_02151744, 0x7b, 0x8e}, LoadTogezoPaipoAndShellFiles};
 
 Process *func_ov042_02151798(void) {
     return new UnkStruct_021526e0();
@@ -284,9 +284,9 @@ BOOL UnkStruct_021526e0::AdvanceUntilNotCarried() {
         mCollider.mUnk_14.mHalfWidth = 0x6000;
         mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
     } else if (mIsCarried == 0) {
-        mUnk_5f0.mUnk_00 |= 0xc0000000;
-        mUnk_5fc.mUnk_00 |= 0xc0000000;
-        mUnk_608.mUnk_00 |= 0xc0000000;
+        mUnk_5f0.mFlags |= 0xc0000000;
+        mUnk_5fc.mFlags |= 0xc0000000;
+        mUnk_608.mFlags |= 0xc0000000;
         mUnk_1d0.SetBoundsFromObject(this, &mUnk_5fc, &mUnk_5f0, &mUnk_608, 0);
         mPos.z = 0x80000;
         SetCurrentFunc(func_ov042_0214e308_inline38());
@@ -317,13 +317,13 @@ BOOL UnkStruct_021526e0::func_ov042_02150f18() {
         RefreshSurfaceVelocity();
         mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
         func_ov000_02099040();
-        if ((mUnk_5f0.mUnk_00 & 0xc0000000) != 0) {
+        if ((mUnk_5f0.mFlags & 0xc0000000) != 0) {
             if (mUnk_1d0.mContactFlags != 0) {
                 mUnk_1d0.mContactFlags = 0;
             } else {
-                mUnk_5f0.mUnk_00 &= ~0xc0000000;
-                mUnk_5fc.mUnk_00 &= ~0xc0000000;
-                mUnk_608.mUnk_00 = mUnk_608.mUnk_00 & ~0xc0000000;
+                mUnk_5f0.mFlags &= ~0xc0000000;
+                mUnk_5fc.mFlags &= ~0xc0000000;
+                mUnk_608.mFlags = mUnk_608.mFlags & ~0xc0000000;
                 mUnk_1d0.SetBoundsFromObject(this, &mUnk_5fc, &mUnk_5f0, &mUnk_608, 0);
             }
         }
@@ -568,8 +568,8 @@ BOOL UnkStruct_021526e0::func_ov042_0215061c() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step == -1) {
         if (mUnk_622 == 0) {
-            mUnk_5f0.mUnk_00 = mUnk_5f0.mUnk_00 | 0x2400000;
-            mUnk_608.mUnk_00 = mUnk_608.mUnk_00 | 0x2400000;
+            mUnk_5f0.mFlags = mUnk_5f0.mFlags | 0x2400000;
+            mUnk_608.mFlags = mUnk_608.mFlags | 0x2400000;
             mUnk_1d0.SetBoundsFromObject(this, &mUnk_5fc, &mUnk_5f0, &mUnk_608, 0);
         }
     } else {
@@ -642,8 +642,8 @@ void UnkStruct_021526e0::StartSlideFromStriker(ReactiveObject *striker) {
     mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask | 0x140;
     mCollider.mUnk_14.mUnk_11 = 10;
     mCollider.mUnk_14.mContactCallback = func_ov000_02099b6c;
-    mUnk_5f0.mUnk_00 = mUnk_5f0.mUnk_00 | 0x2400000;
-    mUnk_608.mUnk_00 = mUnk_608.mUnk_00 | 0x2400000;
+    mUnk_5f0.mFlags = mUnk_5f0.mFlags | 0x2400000;
+    mUnk_608.mFlags = mUnk_608.mFlags | 0x2400000;
     Unk021526e0Fn kindFourFunc = func_ov042_0214e308_inline2();
     BOOL isKindFourFunc = mCurrentFunc == kindFourFunc;
     if (isKindFourFunc != 0) {
@@ -685,9 +685,9 @@ BOOL UnkStruct_021526e0::AdvanceSlideState() {
 
 void UnkStruct_021526e0::StartSlide() {
     ReactiveObject::StartSlide();
-    mUnk_5f0.mUnk_00 = mUnk_5f0.mUnk_00 | 0x2700000;
-    mUnk_5fc.mUnk_00 = mUnk_5fc.mUnk_00 | 0x300000;
-    mUnk_608.mUnk_00 = mUnk_608.mUnk_00 | 0x2700000;
+    mUnk_5f0.mFlags = mUnk_5f0.mFlags | 0x2700000;
+    mUnk_5fc.mFlags = mUnk_5fc.mFlags | 0x300000;
+    mUnk_608.mFlags = mUnk_608.mFlags | 0x2700000;
     mUnk_1d0.SetBoundsFromObject(this, &data_ov000_020c1fa8, &mUnk_5f0, &mUnk_608, 0);
     mUnk_1d0.mOwnerSlot = mOwnerSlot;
     mFlags = mFlags | 1;
@@ -700,9 +700,9 @@ void UnkStruct_021526e0::StartSlide() {
 
 void UnkStruct_021526e0::StopSlide() {
     ReactiveObject::StopSlide();
-    mUnk_5f0.mUnk_00 = mUnk_5f0.mUnk_00 & ~0x2700000;
-    mUnk_5fc.mUnk_00 = mUnk_5fc.mUnk_00 & ~0x300000;
-    mUnk_608.mUnk_00 = mUnk_608.mUnk_00 & ~0x2700000;
+    mUnk_5f0.mFlags = mUnk_5f0.mFlags & ~0x2700000;
+    mUnk_5fc.mFlags = mUnk_5fc.mFlags & ~0x300000;
+    mUnk_608.mFlags = mUnk_608.mFlags & ~0x2700000;
     mUnk_1d0.SetBoundsFromObject(this, &mUnk_5fc, &mUnk_5f0, &mUnk_608, 0);
     mUnk_1d0.mOwnerSlot = -1;
     mUnk_3df = 0;
@@ -751,9 +751,9 @@ BOOL UnkStruct_021526e0::AdvanceBeingCarriedState() {
 
 void UnkStruct_021526e0::StartBeingThrown() {
     ReactiveObject::StartBeingThrown();
-    mUnk_5f0.mUnk_00 = mUnk_5f0.mUnk_00 | 0x2500000;
-    mUnk_5fc.mUnk_00 = mUnk_5fc.mUnk_00 | 0x100000;
-    mUnk_608.mUnk_00 = mUnk_608.mUnk_00 | 0x2500000;
+    mUnk_5f0.mFlags = mUnk_5f0.mFlags | 0x2500000;
+    mUnk_5fc.mFlags = mUnk_5fc.mFlags | 0x100000;
+    mUnk_608.mFlags = mUnk_608.mFlags | 0x2500000;
     mUnk_1d0.mOwnerSlot = mOwnerSlot;
     mFlags = mFlags | 1;
     if (mIsUpsideDown != 0) {
@@ -765,9 +765,9 @@ void UnkStruct_021526e0::StartBeingThrown() {
 
 void UnkStruct_021526e0::StopBeingThrown() {
     ReactiveObject::StopBeingThrown();
-    mUnk_5f0.mUnk_00 = mUnk_5f0.mUnk_00 & ~0x2500000;
-    mUnk_5fc.mUnk_00 = mUnk_5fc.mUnk_00 & ~0x100000;
-    mUnk_608.mUnk_00 = mUnk_608.mUnk_00 & ~0x2500000;
+    mUnk_5f0.mFlags = mUnk_5f0.mFlags & ~0x2500000;
+    mUnk_5fc.mFlags = mUnk_5fc.mFlags & ~0x100000;
+    mUnk_608.mFlags = mUnk_608.mFlags & ~0x2500000;
     mUnk_1d0.mOwnerSlot = -1;
 }
 
@@ -848,15 +848,15 @@ BOOL UnkStruct_021526e0::AdvanceRotatePitchDown() {
             mScale.y = 0x1b00;
             mScale.z = 0x1b00;
             mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
-            mUnk_5f0.mUnk_00 = data_ov042_02151ac8.mUnk_00;
-            mUnk_5f0.mUnk_04 = data_ov042_02151ac8.mUnk_04;
-            mUnk_5f0.mUnk_08 = data_ov042_02151ac8.mUnk_08;
-            mUnk_5fc.mUnk_00 = data_ov042_02151ad4.mUnk_00;
-            mUnk_5fc.mUnk_04 = data_ov042_02151ad4.mUnk_04;
-            mUnk_5fc.mUnk_08 = data_ov042_02151ad4.mUnk_08;
-            mUnk_608.mUnk_00 = data_ov042_02151ae0.mUnk_00;
-            mUnk_608.mUnk_04 = data_ov042_02151ae0.mUnk_04;
-            mUnk_608.mUnk_08 = data_ov042_02151ae0.mUnk_08;
+            mUnk_5f0.mFlags = data_ov042_02151ac8.mUnk_00;
+            mUnk_5f0.mFirst = data_ov042_02151ac8.mUnk_04;
+            mUnk_5f0.mSecond = data_ov042_02151ac8.mUnk_08;
+            mUnk_5fc.mFlags = data_ov042_02151ad4.mUnk_00;
+            mUnk_5fc.mFirst = data_ov042_02151ad4.mUnk_04;
+            mUnk_5fc.mSecond = data_ov042_02151ad4.mUnk_08;
+            mUnk_608.mFlags = data_ov042_02151ae0.mUnk_00;
+            mUnk_608.mFirst = data_ov042_02151ae0.mUnk_04;
+            mUnk_608.mSecond = data_ov042_02151ae0.mUnk_08;
             mCollider.mUnk_14.mHalfWidth = 0x6000;
         }
         mSpeedPerCall = 0;
@@ -983,25 +983,25 @@ s32 UnkStruct_021526e0::TryInitOnCreate() {
         mCollider.SetupCollider(this, &mColliderParams, 0);
         mCollider.AddToColliderList();
         mFacing = func_ov000_0209acd4(this, &mPos);
-        mUnk_5f0.mUnk_00 = data_ov042_02151aa4.mUnk_00;
-        mUnk_5f0.mUnk_04 = data_ov042_02151aa4.mUnk_04;
-        mUnk_5f0.mUnk_08 = data_ov042_02151aa4.mUnk_08;
-        mUnk_5fc.mUnk_00 = data_ov042_02151ab0.mUnk_00;
-        mUnk_5fc.mUnk_04 = data_ov042_02151ab0.mUnk_04;
-        mUnk_5fc.mUnk_08 = data_ov042_02151ab0.mUnk_08;
-        mUnk_608.mUnk_00 = data_ov042_02151abc.mUnk_00;
-        mUnk_608.mUnk_04 = data_ov042_02151abc.mUnk_04;
-        mUnk_608.mUnk_08 = data_ov042_02151abc.mUnk_08;
+        mUnk_5f0.mFlags = data_ov042_02151aa4.mUnk_00;
+        mUnk_5f0.mFirst = data_ov042_02151aa4.mUnk_04;
+        mUnk_5f0.mSecond = data_ov042_02151aa4.mUnk_08;
+        mUnk_5fc.mFlags = data_ov042_02151ab0.mUnk_00;
+        mUnk_5fc.mFirst = data_ov042_02151ab0.mUnk_04;
+        mUnk_5fc.mSecond = data_ov042_02151ab0.mUnk_08;
+        mUnk_608.mFlags = data_ov042_02151abc.mUnk_00;
+        mUnk_608.mFirst = data_ov042_02151abc.mUnk_04;
+        mUnk_608.mSecond = data_ov042_02151abc.mUnk_08;
     } else if (mModelKind == 1) {
-        mUnk_5f0.mUnk_00 = data_ov042_02151ac8.mUnk_00;
-        mUnk_5f0.mUnk_04 = data_ov042_02151ac8.mUnk_04;
-        mUnk_5f0.mUnk_08 = data_ov042_02151ac8.mUnk_08;
-        mUnk_5fc.mUnk_00 = data_ov042_02151ad4.mUnk_00;
-        mUnk_5fc.mUnk_04 = data_ov042_02151ad4.mUnk_04;
-        mUnk_5fc.mUnk_08 = data_ov042_02151ad4.mUnk_08;
-        mUnk_608.mUnk_00 = data_ov042_02151ae0.mUnk_00;
-        mUnk_608.mUnk_04 = data_ov042_02151ae0.mUnk_04;
-        mUnk_608.mUnk_08 = data_ov042_02151ae0.mUnk_08;
+        mUnk_5f0.mFlags = data_ov042_02151ac8.mUnk_00;
+        mUnk_5f0.mFirst = data_ov042_02151ac8.mUnk_04;
+        mUnk_5f0.mSecond = data_ov042_02151ac8.mUnk_08;
+        mUnk_5fc.mFlags = data_ov042_02151ad4.mUnk_00;
+        mUnk_5fc.mFirst = data_ov042_02151ad4.mUnk_04;
+        mUnk_5fc.mSecond = data_ov042_02151ad4.mUnk_08;
+        mUnk_608.mFlags = data_ov042_02151ae0.mUnk_00;
+        mUnk_608.mFirst = data_ov042_02151ae0.mUnk_04;
+        mUnk_608.mSecond = data_ov042_02151ae0.mUnk_08;
     } else {
         mColliderParams.mOffsetX = gColliderParams.mOffsetX;
         mColliderParams.mOffsetY = gColliderParams.mOffsetY;
@@ -1016,15 +1016,15 @@ s32 UnkStruct_021526e0::TryInitOnCreate() {
         mCollider.SetupCollider(this, &mColliderParams, 0);
         mCollider.AddToColliderList();
         mFacing = func_ov000_0209acd4(this, &mPos);
-        mUnk_5f0.mUnk_00 = data_ov042_02151aa4.mUnk_00;
-        mUnk_5f0.mUnk_04 = data_ov042_02151aa4.mUnk_04;
-        mUnk_5f0.mUnk_08 = data_ov042_02151aa4.mUnk_08;
-        mUnk_5fc.mUnk_00 = data_ov042_02151ab0.mUnk_00;
-        mUnk_5fc.mUnk_04 = data_ov042_02151ab0.mUnk_04;
-        mUnk_5fc.mUnk_08 = data_ov042_02151ab0.mUnk_08;
-        mUnk_608.mUnk_00 = data_ov042_02151abc.mUnk_00;
-        mUnk_608.mUnk_04 = data_ov042_02151abc.mUnk_04;
-        mUnk_608.mUnk_08 = data_ov042_02151abc.mUnk_08;
+        mUnk_5f0.mFlags = data_ov042_02151aa4.mUnk_00;
+        mUnk_5f0.mFirst = data_ov042_02151aa4.mUnk_04;
+        mUnk_5f0.mSecond = data_ov042_02151aa4.mUnk_08;
+        mUnk_5fc.mFlags = data_ov042_02151ab0.mUnk_00;
+        mUnk_5fc.mFirst = data_ov042_02151ab0.mUnk_04;
+        mUnk_5fc.mSecond = data_ov042_02151ab0.mUnk_08;
+        mUnk_608.mFlags = data_ov042_02151abc.mUnk_00;
+        mUnk_608.mFirst = data_ov042_02151abc.mUnk_04;
+        mUnk_608.mSecond = data_ov042_02151abc.mUnk_08;
     }
     mUnk_1d0.SetBoundsFromObject(this, &mUnk_5fc, &mUnk_5f0, &mUnk_608, 0);
     mUnk_1d0.mPrevPos.mX = mPos.x;
@@ -1099,15 +1099,15 @@ BOOL UnkStruct_021526e0::AdvanceNormalState() {
 void UnkStruct_021526e0::ResetToKindZero() {
     mModelKind = 0;
     mRotation.mAngleX = 0;
-    mUnk_5f0.mUnk_00 = data_ov042_02151aa4.mUnk_00;
-    mUnk_5f0.mUnk_04 = data_ov042_02151aa4.mUnk_04;
-    mUnk_5f0.mUnk_08 = data_ov042_02151aa4.mUnk_08;
-    mUnk_5fc.mUnk_00 = data_ov042_02151ab0.mUnk_00;
-    mUnk_5fc.mUnk_04 = data_ov042_02151ab0.mUnk_04;
-    mUnk_5fc.mUnk_08 = data_ov042_02151ab0.mUnk_08;
-    mUnk_608.mUnk_00 = data_ov042_02151abc.mUnk_00;
-    mUnk_608.mUnk_04 = data_ov042_02151abc.mUnk_04;
-    mUnk_608.mUnk_08 = data_ov042_02151abc.mUnk_08;
+    mUnk_5f0.mFlags = data_ov042_02151aa4.mUnk_00;
+    mUnk_5f0.mFirst = data_ov042_02151aa4.mUnk_04;
+    mUnk_5f0.mSecond = data_ov042_02151aa4.mUnk_08;
+    mUnk_5fc.mFlags = data_ov042_02151ab0.mUnk_00;
+    mUnk_5fc.mFirst = data_ov042_02151ab0.mUnk_04;
+    mUnk_5fc.mSecond = data_ov042_02151ab0.mUnk_08;
+    mUnk_608.mFlags = data_ov042_02151abc.mUnk_00;
+    mUnk_608.mFirst = data_ov042_02151abc.mUnk_04;
+    mUnk_608.mSecond = data_ov042_02151abc.mUnk_08;
     mCollider.mUnk_14.mHalfWidth = 0x8000;
     mScale.x = 0x1b00;
     mScale.y = 0x1b00;

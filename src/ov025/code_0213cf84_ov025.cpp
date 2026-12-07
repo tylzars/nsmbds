@@ -43,12 +43,12 @@ const s32 data_ov025_02141420[] = {-0x600, 0x600};
 const u16 data_ov025_02141458[] = {0x80, 0x68, 0x50, 0x38, 0x20, 0};
 const s32 data_ov025_02141464[] = {0x10000, 0x20000, 0x30000};
 const s32 data_ov025_02141470[] = {-1, 0, 0x14000, 0};
-const Unk0216c014 data_ov025_02141480 = {0, 0, 0, {0}};
+const TileBoundsRecord data_ov025_02141480 = {0, 0, 0, {0}};
 const s32 data_ov025_02141490[] = {0, 0x9000, 0, -0x9000};
 const ColliderParams data_ov025_021414a0[] = {{0, 0x2000, 0x8000, 0x6000, 5, 0, 0x93, 0x406, 0, func_ov000_02098c78}};
 
-Unk0204c9a4W data_ov025_0214180c = {{func_ov025_0213edb4, 0x1e, 0x2a}, LoadPukupukuFilesAndTexPlttBase};
-Unk0204c9a4W data_ov025_02141800 = {{func_ov025_0213edf8, 0x1c, 0x28}, LoadPukupukuFilesAndTexPlttBase};
+ProcessKindRecord data_ov025_0214180c = {{func_ov025_0213edb4, 0x1e, 0x2a}, LoadPukupukuFilesAndTexPlttBase};
+ProcessKindRecord data_ov025_02141800 = {{func_ov025_0213edf8, 0x1c, 0x28}, LoadPukupukuFilesAndTexPlttBase};
 
 Process *func_ov025_0213edf8(void) {
     return new Pukupuku;

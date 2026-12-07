@@ -1,5 +1,5 @@
 #pragma once
 
-struct Unk020ab18cA;
+struct BoundsRecord;
 
-extern Unk020ab18cA data_ov010_02125204;
+extern BoundsRecord data_ov010_02125204;

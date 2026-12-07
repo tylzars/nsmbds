@@ -24,7 +24,7 @@ BOOL LoadSeesawNsbmd(void) {
     return TRUE;
 }
 
-Unk0204c9a4W data_ov089_0217fba0 = {{func_ov089_0217e84c, 0xab, 0xd2}, LoadSeesawNsbmd};
+ProcessKindRecord data_ov089_0217fba0 = {{func_ov089_0217e84c, 0xab, 0xd2}, LoadSeesawNsbmd};
 
 s32 Seesaw::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x5d4);

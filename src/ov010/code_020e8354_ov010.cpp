@@ -21,9 +21,9 @@ inline Vector::Vector() {}
 
 extern "C" const ColliderParams gFourthKindColliderParams = {0, 0, 0x6000, 0x6000, 4, 0, 1, 0, 0, NULL};
 extern "C" const BoundsRect gFourthKindBoundsRect = {0, 0x8000, 0x10000, 0x10000};
-extern "C" const Unk0216c014 data_ov010_02121e44 = {0, 0x4000, 0};
-extern "C" const Unk0216c014 data_ov010_02121e50 = {0, 0, 0x4000};
-extern "C" const Unk0216c014 data_ov010_02121e5c = {0, 0, -0x4000};
+extern "C" const TileBoundsRecord data_ov010_02121e44 = {0, 0x4000, 0};
+extern "C" const TileBoundsRecord data_ov010_02121e50 = {0, 0, 0x4000};
+extern "C" const TileBoundsRecord data_ov010_02121e5c = {0, 0, -0x4000};
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 

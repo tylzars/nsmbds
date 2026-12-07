@@ -114,7 +114,7 @@ public:
 extern const s32 gBosspukuKnockBackSpeed[2];
 extern const u16 gBosspukuJumpVelocities[4];
 extern const s32 gBosspukuActionTimerMinimums[3];
-extern const Unk0216c014 data_ov018_021323bc;
+extern const TileBoundsRecord data_ov018_021323bc;
 extern const Vec3 gNodeOffset;
 extern const s32 gBosspukuScoreKindByDamageLevel[4];
 extern const s32 gBosspukuFogStartAdjustments[11];

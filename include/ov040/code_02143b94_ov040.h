@@ -43,7 +43,7 @@ public:
 };
 
 extern const s32 data_ov040_02146480[];
-extern const Unk0216c014 data_ov040_021464a4;
+extern const TileBoundsRecord data_ov040_021464a4;
 
 Process *func_ov040_02144e20(void);
 BOOL LoadPeachFilesAndW3SignAndW6Sign(void);

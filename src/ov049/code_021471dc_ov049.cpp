@@ -73,7 +73,7 @@ inline Vector::Vector() {}
 
 const ColliderParams data_ov049_02147f5c = {0, 0, 0, 0x8000, 4, 0, 1, 0, 0, func_ov049_02147d38};
 
-Unk0204c9a4W data_ov049_02147ff0 = {{func_ov049_02147edc, 0xc0, 0xee}, func_ov049_02147ec4};
+ProcessKindRecord data_ov049_02147ff0 = {{func_ov049_02147edc, 0xc0, 0xee}, func_ov049_02147ec4};
 
 Process *func_ov049_02147edc(void) {
     return new UnkStruct_02148004();

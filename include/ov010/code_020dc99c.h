@@ -67,7 +67,7 @@ public:
 
     /* 4bc */ Unk02125f48Fn mCurrentFunc;
     /* 4c4 */ Unk02125f48FnB mDrawFunc;
-    /* 4cc */ Unk020abcfc mBounds;
+    /* 4cc */ Bounds mBounds;
     /* 538 */ BoundsRect mOverlapBox;
     /* 548 */ s32 mBoundsLength;
     /* 54c */ s32 mOffsetX;
@@ -132,9 +132,9 @@ public:
     /* 40c */ Unk021261d4Fn mCurrentFunc;
     /* 414 */ Unk021261d4Fn mPrevFunc;
     /* 41c */ ColliderParams mColliderParams;
-    /* 438 */ Unk0216c014 mUnk_438;
-    /* 444 */ Unk0216c014 mUnk_444;
-    /* 450 */ Unk020abcfcB mUnk_450;
+    /* 438 */ TileBoundsRecord mUnk_438;
+    /* 444 */ TileBoundsRecord mUnk_444;
+    /* 450 */ FixedTileBoundsRecord mUnk_450;
     /* 460 */ u16 mEndTimer;
     /* 462 */ u16 mEndToggleTimer;
     /* 464 */ u16 mEndToggle;

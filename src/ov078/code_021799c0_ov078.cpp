@@ -498,7 +498,7 @@ s32 Hojiro::Release() {
 Unk021799c0Fn data_ov078_0217b5e0 = &Hojiro::func_ov078_0217a430;
 Unk021799c0Fn data_ov078_0217b5e8 = &Hojiro::func_ov078_02179f74;
 
-Unk0204c9a4W data_ov078_0217b390 = {{func_ov078_0217aa0c, 0x4a, 0x56}, LoadHojiroFiles};
+ProcessKindRecord data_ov078_0217b390 = {{func_ov078_0217aa0c, 0x4a, 0x56}, LoadHojiroFiles};
 const s16 data_ov078_0217b1fc[2] = {0x4000, -0x4000};
 const s16 data_ov078_0217b1f8[2] = {0x200, -0x200};
 const s32 data_ov078_0217b218[2] = {0x3000, -0x3000};

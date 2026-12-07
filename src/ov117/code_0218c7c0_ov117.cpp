@@ -61,6 +61,6 @@ s32 UnkStruct_0218def4::Release() {
     return TRUE;
 }
 
-Unk0204c9a4W data_ov117_0218dee0 = {{func_ov117_0218c9f8, 0x7d, 0xb6}, func_ov117_0218c88c};
+ProcessKindRecord data_ov117_0218dee0 = {{func_ov117_0218c9f8, 0x7d, 0xb6}, func_ov117_0218c88c};
 const u8 data_ov117_0218de90[4] = {0, 0x10, 0x20, 0x30};
 const u8 gListIndexByKind[8] = {0, 4, 2, 6, 1, 7, 3, 5};

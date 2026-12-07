@@ -38,7 +38,7 @@ u32 TileContact::FindTopContacts(u32 a, s32 b) {
     u32 r;
     u32 h;
     s32 k;
-    Unk020abcfc *n;
+    Bounds *n;
     s32 l;
     s32 j;
     u32 f;
@@ -59,22 +59,22 @@ u32 TileContact::FindTopContacts(u32 a, s32 b) {
     n = data_ov000_020cabe8;
     mAttachCandidates[0] = 0;
     while (n != 0) {
-        if ((u8) (n->mUnk_6b & 1) && (a & 0x2000)) {
+        if ((u8) (n->mOptionFlags & 1) && (a & 0x2000)) {
             goto next;
         }
-        if ((u8) (n->mUnk_6a & 0x20)) {
+        if ((u8) (n->mScanFlags & 0x20)) {
             goto next;
         }
-        if (mDepthFilter != n->mUnk_69 && mDepthFilter != 0xff && n->mUnk_69 != 0xff) {
+        if (mDepthFilter != n->mDepthFilter && mDepthFilter != 0xff && n->mDepthFilter != 0xff) {
             goto next;
         }
-        if ((u8) (n->mUnk_6a & 6)) {
+        if ((u8) (n->mScanFlags & 6)) {
             goto next;
         }
         if (mOwner == n->mOwner) {
             goto next;
         }
-        if ((u8) (n->mUnk_6a & 0x10) && (mContactFlags & 0x100)) {
+        if ((u8) (n->mScanFlags & 0x10) && (mContactFlags & 0x100)) {
             goto next;
         }
         o1.x = o2.x;
@@ -83,19 +83,19 @@ u32 TileContact::FindTopContacts(u32 a, s32 b) {
         o1.x += o3.x;
         o1.y += o3.x;
         o1.z += o3.y;
-        k = b + n->mUnk_24.mX;
-        l = b + n->mUnk_30.mX;
+        k = b + n->mTopLeft.mX;
+        l = b + n->mBottomRight.mX;
         if (o1.x > l) {
             goto next;
         }
         if (o1.y < k) {
             goto next;
         }
-        j = n->mUnk_24.mY;
+        j = n->mTopLeft.mY;
         if (o1.z > j) {
             goto next;
         }
-        m = n->mUnk_30.mY;
+        m = n->mBottomRight.mY;
         if (o1.z < (s32) m) {
             goto next;
         }
@@ -105,21 +105,21 @@ u32 TileContact::FindTopContacts(u32 a, s32 b) {
                 if (f != 0x20002) {
                     Vector o4;
                     o4.x = k;
-                    o4.y = n->mUnk_24.mY;
+                    o4.y = n->mTopLeft.mY;
                     o4.z = 0;
                     func_ov000_020aad48(0, 0, 0, &o4);
                 }
                 h = 0x400000;
-                n->mUnk_6a |= 4;
+                n->mScanFlags |= 4;
             }
         } else {
             h = 0x1000;
-            if ((u8) (n->mUnk_6b & 0x80)) {
+            if ((u8) (n->mOptionFlags & 0x80)) {
                 h |= 0x40;
             }
             if ((a & 0x2002000) == 0x2002000 && (f & 0x1c0000)) {
                 h = 0x20000000;
-                if (!(u8) (n->mUnk_6b & 0x10)) {
+                if (!(u8) (n->mOptionFlags & 0x10)) {
                     g = 1;
                     if (f & 0x40000) {
                         g = 0;
@@ -154,22 +154,22 @@ u32 TileContact::FindTopContacts(u32 a, s32 b) {
             }
             if (mOwner != 0) {
                 mAttachCandidates[0] = n;
-                mCandidateOffset = o3.x - mAttachCandidates[0]->mUnk_24.mX;
+                mCandidateOffset = o3.x - mAttachCandidates[0]->mTopLeft.mX;
             }
         }
         if (h & ~0x400000) {
             e = 1;
         }
-        if ((u8) (n->mUnk_6b & 8)) {
+        if ((u8) (n->mOptionFlags & 8)) {
             h &= ~0x1040;
         }
-        n->mUnk_64 |= h;
+        n->mContactFlags |= h;
         r |= h & ~0x400000;
         if (n->mUnk_18 != 0 && mOwner != 0) {
             ((void (*)(void *, void *)) n->mUnk_18)(n->mOwner, mOwner);
         }
     next:
-        n = n->mUnk_04;
+        n = n->mNext;
     }
     if (e != 0) {
         s32 t = mPosition->y + 0x8000;

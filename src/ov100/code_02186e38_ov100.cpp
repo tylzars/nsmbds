@@ -54,4 +54,4 @@ s32 TriLift::DrawObject() {
 const Unk02188e4cA data_ov100_02188eb0 = {data_ov100_02188eb8, 3};
 const Unk02188e4cB data_ov100_02188eb8[3] = {
     {0xd000, 0x18000, -0x18000, 0}, {0xd000, 0x18000, -0x18000, 0x5555}, {0xd000, 0x18000, -0x18000, 0xaaaa}};
-Unk0204c9a4W data_ov100_021893f8 = {{func_ov100_02187084, 0xb4, 0xdb}, LoadTriLiftNsbmd};
+ProcessKindRecord data_ov100_021893f8 = {{func_ov100_02187084, 0xb4, 0xdb}, LoadTriLiftNsbmd};

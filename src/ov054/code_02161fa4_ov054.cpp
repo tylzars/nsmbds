@@ -20,8 +20,8 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-Unk0204c9a4W data_ov054_0216ff64 = {{func_ov054_021626cc, 0x9e, 0xba}, LoadSFlagNsbmdAndNsbca};
-Unk0204c9a4W data_ov054_0216ff58 = {{func_ov054_02162684, 0x9f, 0xbb}, LoadSFlagNsbmdAndNsbca};
+ProcessKindRecord data_ov054_0216ff64 = {{func_ov054_021626cc, 0x9e, 0xba}, LoadSFlagNsbmdAndNsbca};
+ProcessKindRecord data_ov054_0216ff58 = {{func_ov054_02162684, 0x9f, 0xbb}, LoadSFlagNsbmdAndNsbca};
 
 inline Vector::Vector() {}
 

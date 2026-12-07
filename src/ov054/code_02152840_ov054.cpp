@@ -30,7 +30,7 @@
 #include "code_02066e98.h"
 #include "code_01ffa9a0.h"
 
-Unk0204c9a4V data_ov054_0216cca0 = {func_ov054_02152e9c, 0xd, 0x14};
+ProcessKind data_ov054_0216cca0 = {func_ov054_02152e9c, 0xd, 0x14};
 OamSourceEntry *data_ov054_0216cca8[10] = {
     &data_ov054_0216ee9c, &data_ov054_0216ee5c, &data_ov054_0216ee7c, &data_ov054_0216ee6c, &data_ov054_0216ee74,
     &data_ov054_0216ee84, &data_ov054_0216ee64, &data_ov054_0216ee94, &data_ov054_0216ee8c, &data_ov054_0216ee54};

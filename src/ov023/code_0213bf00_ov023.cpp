@@ -54,7 +54,7 @@ const s16 data_ov023_0213eb14[9][2] = {{0, 0},          {0x700, -0x700}, {0x600,
                                        {0x500, -0x500}, {0x400, -0x400}, {0x300, -0x300},
                                        {0x200, -0x200}, {0x100, -0x100}, {0x80, -0x80}};
 const s16 data_ov023_0213eadc[2] = {0x1000, -0x1000};
-const Unk0216c014 data_ov023_0213eaec = {0, 0x8000, 0x8000};
+const TileBoundsRecord data_ov023_0213eaec = {0, 0x8000, 0x8000};
 const s32 data_ov023_0213eb38[9][2] = {{0x400, 0x1800},  {-0x800, 0x1e00}, {0x1200, 0x2a00},
                                        {-0xc00, 0x2400}, {0x1400, 0x3000}, {-0x1200, 0x3600},
                                        {0x800, 0x4200},  {-0x400, 0x3c00}, {0x200, 0x4800}};
@@ -182,8 +182,8 @@ BOOL Sanbo::func_ov023_0213d53c(s32 a) {
     return TRUE;
 }
 
-const Unk0216c014 data_ov023_0213eae0 = {0, 0, 0};
-Unk0204c9a4W data_ov023_0213ebf0 = {{func_ov023_0213dbdc, 0x62, 0xe8}, LoadSanboFiles};
+const TileBoundsRecord data_ov023_0213eae0 = {0, 0, 0};
+ProcessKindRecord data_ov023_0213ebf0 = {{func_ov023_0213dbdc, 0x62, 0xe8}, LoadSanboFiles};
 
 s32 Sanbo::TryInitOnCreate() {
     u32 b;

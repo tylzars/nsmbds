@@ -114,7 +114,7 @@ void UnkStruct_02148b1c::RefreshNodePosition() {
     MTX_MultVec43(&b, &a, &mNodePosition);
 }
 
-const Unk0216c014 data_ov043_021489d0 = {0, 0, -0x8000};
+const TileBoundsRecord data_ov043_021489d0 = {0, 0, -0x8000};
 
 s32 UnkStruct_02148b1c::TryInitOnCreate() {
     if (func_v13(0xe0, data_0208b720) == 0) {
@@ -248,7 +248,7 @@ BOOL UnkStruct_02148b1c::func_ov043_02147864(s32 a) {
     return 1;
 }
 
-Unk0204c9a4W data_ov043_02148b08 = {{func_ov043_02148888, 0x74, 0x86}, func_ov043_021487d0};
+ProcessKindRecord data_ov043_02148b08 = {{func_ov043_02148888, 0x74, 0x86}, func_ov043_021487d0};
 
 BOOL UnkStruct_02148b1c::func_ov043_0214790c(s32 a) {
     s16 v1 = mCurrentFuncStep;

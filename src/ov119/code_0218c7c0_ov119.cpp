@@ -152,4 +152,4 @@ BOOL ApplySegmentShiftToObject(Collider *segmentCollider, Collider *otherCollide
 
 inline UnkStruct_0218e194::~UnkStruct_0218e194() {}
 
-Unk0204c9a4W data_ov119_0218e180 = {{func_ov119_0218df84, 0xe0, 0xb2}, func_ov119_0218df34};
+ProcessKindRecord data_ov119_0218e180 = {{func_ov119_0218df84, 0xe0, 0xb2}, func_ov119_0218df34};

@@ -25,7 +25,7 @@ extern const s32 data_ov116_0218ef34[3];
 extern const s32 data_ov116_0218ef40[5];
 extern const s32 data_ov116_0218ef54[7];
 extern const s32 data_ov116_0218ef70[7];
-extern const Unk0216c014 data_ov116_0218ef8c;
+extern const TileBoundsRecord data_ov116_0218ef8c;
 extern const ColliderParams data_ov116_0218ef98;
 
 class SurfaceDrawer : public UnkStruct_02018b68 {
