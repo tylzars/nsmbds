@@ -456,7 +456,7 @@ static inline Unk02020608Fn1 func_ov010_02127b78_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127950_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;
+    return &SlotPlayer::AdvanceFall;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127c18_inline() {
@@ -486,7 +486,7 @@ const Unk02122710 data_ov010_02122924[3] = {
 };
 
 static inline Unk02020608Fn1 func_ov010_021278f0_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceSpinJump;
+    return &SlotPlayer::AdvanceSpinJump;
 }
 
 static inline Unk02020608Fn1 func_ov010_021278d8_inline() {
@@ -494,7 +494,7 @@ static inline Unk02020608Fn1 func_ov010_021278d8_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02128230_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;
+    return &SlotPlayer::AdvanceFall;
 }
 
 static inline Unk02020608Fn0 func_ov010_02128268_inline() {
@@ -502,11 +502,11 @@ static inline Unk02020608Fn0 func_ov010_02128268_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_021279f0_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127d68_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;
+    return &SlotPlayer::AdvanceFall;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127ae8_inline() {
@@ -514,15 +514,15 @@ static inline Unk02020608Fn1 func_ov010_02127ae8_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127d50_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;
+    return &SlotPlayer::AdvanceFall;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127d48_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;
+    return &SlotPlayer::AdvanceFall;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127998_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02128070_inline() {
@@ -538,7 +538,7 @@ static inline Unk02020608Fn1 func_ov010_02127e00_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127b38_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceSwim;
+    return &SlotPlayer::AdvanceSwim;
 }
 
 static inline Unk02020608Fn1 func_ov010_021279d8_inline() {
@@ -550,7 +550,7 @@ static inline Unk02020608Fn1 func_ov010_021279d0_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127920_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_021278c0_inline() {
@@ -566,7 +566,7 @@ static inline Unk02020608Fn1 func_ov010_02128078_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127a08_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127938_inline() {
@@ -574,7 +574,7 @@ static inline Unk02020608Fn1 func_ov010_02127938_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_021278d0_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_021278a0_inline() {
@@ -612,7 +612,7 @@ static inline Unk02020608Fn1 func_ov010_021279e8_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127928_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127ae0_inline() {
@@ -620,11 +620,11 @@ static inline Unk02020608Fn1 func_ov010_02127ae0_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_021279a8_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127908_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceSwim;
+    return &SlotPlayer::AdvanceSwim;
 }
 
 static inline Unk02020608Fn1 func_ov010_021278b0_inline() {
@@ -632,7 +632,7 @@ static inline Unk02020608Fn1 func_ov010_021278b0_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_021280f0_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 const u32 gSoundIdByPower[8] = {
@@ -644,15 +644,15 @@ static inline Unk02020608Fn1 func_ov010_02127898_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02128150_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127890_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02128450_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceBlockedWithAnimation;
+    return &SlotPlayer::AdvanceBlockedWithAnimation;
 }
 
 static inline Unk02020608Fn1 func_ov010_02128448_inline() {
@@ -660,15 +660,15 @@ static inline Unk02020608Fn1 func_ov010_02128448_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02128440_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02128438_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::func_ov010_02119ed4;
+    return &SlotPlayer::func_ov010_02119ed4;
 }
 
 static inline Unk02020608Fn1 func_ov010_02128430_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02128428_inline() {
@@ -676,7 +676,7 @@ static inline Unk02020608Fn1 func_ov010_02128428_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02128420_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02128418_inline() {
@@ -684,7 +684,7 @@ static inline Unk02020608Fn1 func_ov010_02128418_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02128410_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02128408_inline() {
@@ -696,7 +696,7 @@ static inline Unk02020608Fn1 func_ov010_02128400_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_021283f8_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_021283f0_inline() {
@@ -712,7 +712,7 @@ static inline Unk02020608Fn1 func_ov010_021283e0_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_021283d8_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;
+    return &SlotPlayer::AdvanceFall;
 }
 
 static inline Unk02020608Fn1 func_ov010_021283d0_inline() {
@@ -728,7 +728,7 @@ const s32 data_ov010_02122904[8] = {
 };
 
 static inline Unk02020608Fn1 func_ov010_021283b8_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 const s32 data_ov010_0212299c[12] = {
@@ -787,7 +787,7 @@ static inline Unk02020608Fn1 func_ov010_02128348_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02128340_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02128338_inline() {
@@ -807,7 +807,7 @@ static inline Unk02020608Fn1 func_ov010_02128320_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02128318_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02128310_inline() {
@@ -831,7 +831,7 @@ static inline Unk02020608Fn1 func_ov010_021282f0_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_021282e8_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_021282e0_inline() {
@@ -855,11 +855,11 @@ static inline Unk02020608Fn1 func_ov010_021282c0_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_021282b8_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;
+    return &SlotPlayer::AdvanceFall;
 }
 
 static inline Unk02020608Fn1 func_ov010_021282b0_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn0 func_ov010_021282a8_inline() {
@@ -1030,11 +1030,11 @@ static inline Unk02020608Fn1 func_ov010_02128170_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02128168_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::func_ov010_021106d8;
+    return &SlotPlayer::func_ov010_021106d8;
 }
 
 static inline Unk02020608Fn1 func_ov010_02128160_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02128158_inline() {
@@ -1062,11 +1062,11 @@ static inline Unk02020608Fn1 func_ov010_02128130_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02128128_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;
+    return &SlotPlayer::AdvanceFall;
 }
 
 static inline Unk02020608Fn1 func_ov010_02128120_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceSwim;
+    return &SlotPlayer::AdvanceSwim;
 }
 
 static inline Unk02020608Fn0 func_ov010_02128118_inline() {
@@ -1074,7 +1074,7 @@ static inline Unk02020608Fn0 func_ov010_02128118_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02128110_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;
+    return &SlotPlayer::AdvanceFall;
 }
 
 static inline Unk02020608Fn1 func_ov010_02128108_inline() {
@@ -1082,15 +1082,15 @@ static inline Unk02020608Fn1 func_ov010_02128108_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02128100_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceSwim;
+    return &SlotPlayer::AdvanceSwim;
 }
 
 static inline Unk02020608Fn1 func_ov010_021280f8_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127cb0_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn0 func_ov010_021280e8_inline() {
@@ -1098,7 +1098,7 @@ static inline Unk02020608Fn0 func_ov010_021280e8_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_021280e0_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 const BoundsRect data_ov010_021228d4 = {0x1000, 0x2000, 0x3000, 0x2000};
@@ -1120,7 +1120,7 @@ const s32 data_ov010_02122d84[32] = {
 };
 
 static inline Unk02020608Fn1 func_ov010_021280b8_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceSwim;
+    return &SlotPlayer::AdvanceSwim;
 }
 
 static inline Unk02020608Fn1 func_ov010_021280b0_inline() {
@@ -1132,7 +1132,7 @@ static inline Unk02020608Fn1 func_ov010_021280a8_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_021280a0_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02128098_inline() {
@@ -1144,15 +1144,15 @@ static inline Unk02020608Fn1 func_ov010_02128090_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02128088_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02128080_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127978_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127a70_inline() {
@@ -1168,7 +1168,7 @@ static inline Unk02020608Fn1 func_ov010_02128060_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02128058_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;
+    return &SlotPlayer::AdvanceFall;
 }
 
 static inline Unk02020608Fn1 func_ov010_02128050_inline() {
@@ -1180,7 +1180,7 @@ static inline Unk02020608Fn1 func_ov010_02128048_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02128040_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;
+    return &SlotPlayer::AdvanceFall;
 }
 
 static inline Unk02020608Fn0 func_ov010_02128038_inline() {
@@ -1192,7 +1192,7 @@ static inline Unk02020608Fn0 func_ov010_02128030_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02128028_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;
+    return &SlotPlayer::AdvanceFall;
 }
 
 static inline Unk02020608Fn0 func_ov010_02128020_inline() {
@@ -1212,7 +1212,7 @@ static inline Unk02020608Fn1 func_ov010_02128008_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02128000_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;
+    return &SlotPlayer::AdvanceFall;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127ff8_inline() {
@@ -1220,7 +1220,7 @@ static inline Unk02020608Fn1 func_ov010_02127ff8_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127ff0_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127fe8_inline() {
@@ -1240,7 +1240,7 @@ static inline Unk02020608Fn1 func_ov010_02127fd0_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127fc8_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 const s32 data_ov010_02122e04[2][17] = {{-0x580, -0x100, -0x400, -0x400, -0xb0, -0x70, -0x180, -0x200, -0x100, -0x800,
@@ -1320,7 +1320,7 @@ const Unk02107e44B data_ov010_02123214 = {{
 }};
 
 static inline Unk02020608Fn1 func_ov010_02127f90_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;
+    return &SlotPlayer::AdvanceFall;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127f88_inline() {
@@ -1332,7 +1332,7 @@ static inline Unk02020608Fn1 func_ov010_02127f80_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127f78_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127f70_inline() {
@@ -1344,11 +1344,11 @@ static inline Unk02020608Fn1 func_ov010_02127f68_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127f60_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127f58_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127f50_inline() {
@@ -1372,7 +1372,7 @@ static inline Unk02020608Fn1 func_ov010_02127f30_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127f28_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;
+    return &SlotPlayer::AdvanceFall;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127f20_inline() {
@@ -1384,11 +1384,11 @@ static inline Unk02020608Fn1 func_ov010_02127f18_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127f10_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127f08_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127a88_inline() {
@@ -1423,23 +1423,23 @@ Unk02128458 data_ov010_02128458 = {func_ov010_02120e14, 0x1c0015, LoadSlotPlayer
 s32 data_ov010_02128494[5] = {0xa, 0xa, 0xa, 0xa, 0xa};
 
 static inline Unk02020608Fn1 func_ov010_02127ed8_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127ed0_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127ec8_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127ec0_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127eb8_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127eb0_inline() {
@@ -1451,11 +1451,11 @@ static inline Unk02020608Fn1 func_ov010_02127ea8_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127ea0_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127900_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;
+    return &SlotPlayer::AdvanceFall;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127e90_inline() {
@@ -1465,17 +1465,17 @@ static inline Unk02020608Fn1 func_ov010_02127e90_inline() {
 s32 data_ov010_021284a8[7] = {6, 6, 6, 6, 6, 0x59, 0x77};
 
 static inline Unk02020608Fn1 func_ov010_02127e80_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;
+    return &SlotPlayer::AdvanceFall;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127e78_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceSwim;
+    return &SlotPlayer::AdvanceSwim;
 }
 
 s32 data_ov010_021284c4[7] = {7, 7, 7, 7, 7, 7, 0x78};
 
 static inline Unk02020608Fn1 func_ov010_02127e68_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceSwim;
+    return &SlotPlayer::AdvanceSwim;
 }
 
 StartAnimationRow gStartAnimationTable[148] = {
@@ -1538,15 +1538,15 @@ static inline Unk02020608Fn1 func_ov010_02127e48_inline() {
 
 Vector data_ov010_0212afd0;
 static inline Unk02020608Fn1 func_ov010_02127e30_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;
+    return &SlotPlayer::AdvanceFall;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127e28_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;
+    return &SlotPlayer::AdvanceFall;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127e20_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;
+    return &SlotPlayer::AdvanceFall;
 }
 
 static inline Unk02020608Fn1 func_ov010_021283c0_inline() {
@@ -1566,7 +1566,7 @@ static inline Unk02020608Fn1 func_ov010_02128398_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127df8_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;
+    return &SlotPlayer::AdvanceFall;
 }
 
 static inline Unk02020608Fn1 func_ov010_02128378_inline() {
@@ -1578,7 +1578,7 @@ static inline Unk02020608Fn1 func_ov010_02128368_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127de0_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceSwim;
+    return &SlotPlayer::AdvanceSwim;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127dd8_inline() {
@@ -1586,7 +1586,7 @@ static inline Unk02020608Fn1 func_ov010_02127dd8_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127dd0_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;
+    return &SlotPlayer::AdvanceFall;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127dc8_inline() {
@@ -1606,31 +1606,31 @@ static inline Unk02020608Fn1 func_ov010_02127db0_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127da8_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127da0_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127d98_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;
+    return &SlotPlayer::AdvanceFall;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127d90_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127d88_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;
+    return &SlotPlayer::AdvanceFall;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127d80_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;
+    return &SlotPlayer::AdvanceFall;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127d78_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn0 func_ov010_02128270_inline() {
@@ -1642,11 +1642,11 @@ static inline Unk02020608Fn0 func_ov010_02128260_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02128250_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02128240_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 PlaneVector data_ov010_0212afa8(0x6000, 0x6000);
@@ -1667,7 +1667,7 @@ static inline Unk02020608Fn1 func_ov010_02127d28_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127d20_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceSwim;
+    return &SlotPlayer::AdvanceSwim;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127d18_inline() {
@@ -1675,7 +1675,7 @@ static inline Unk02020608Fn1 func_ov010_02127d18_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127d10_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127d08_inline() {
@@ -1687,7 +1687,7 @@ static inline Unk02020608Fn1 func_ov010_02127d00_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127cf8_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127cf0_inline() {
@@ -1699,7 +1699,7 @@ static inline Unk02020608Fn1 func_ov010_02127ce8_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127aa8_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127cd8_inline() {
@@ -1707,7 +1707,7 @@ static inline Unk02020608Fn1 func_ov010_02127cd8_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127cd0_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127cc8_inline() {
@@ -1727,7 +1727,7 @@ static inline Unk02020608Fn1 func_ov010_02127a90_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127ca8_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceSpinJump;
+    return &SlotPlayer::AdvanceSpinJump;
 }
 
 static inline Unk02020608Fn1 func_ov010_021280d8_inline() {
@@ -1735,19 +1735,19 @@ static inline Unk02020608Fn1 func_ov010_021280d8_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_021280c0_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127c90_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceSwim;
+    return &SlotPlayer::AdvanceSwim;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127c88_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceSpinJump;
+    return &SlotPlayer::AdvanceSpinJump;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127c80_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127970_inline() {
@@ -1775,7 +1775,7 @@ static inline Unk02020608Fn1 func_ov010_02127c50_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127c48_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;
+    return &SlotPlayer::AdvanceFall;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127c40_inline() {
@@ -1787,11 +1787,11 @@ static inline Unk02020608Fn1 func_ov010_02127c38_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127c30_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;
+    return &SlotPlayer::AdvanceFall;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127c28_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceShootFlight;
+    return &SlotPlayer::AdvanceShootFlight;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127c20_inline() {
@@ -1799,7 +1799,7 @@ static inline Unk02020608Fn1 func_ov010_02127c20_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127fc0_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127fb0_inline() {
@@ -1811,7 +1811,7 @@ static inline Unk02020608Fn1 func_ov010_02127fa0_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127f98_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;
+    return &SlotPlayer::AdvanceFall;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127bf8_inline() {
@@ -1819,15 +1819,15 @@ static inline Unk02020608Fn1 func_ov010_02127bf8_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127bf0_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127be8_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceSpinJump;
+    return &SlotPlayer::AdvanceSpinJump;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127be0_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;
+    return &SlotPlayer::AdvanceFall;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127bd8_inline() {
@@ -1839,7 +1839,7 @@ static inline Unk02020608Fn1 func_ov010_02127bd0_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127bc8_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127bc0_inline() {
@@ -1847,15 +1847,15 @@ static inline Unk02020608Fn1 func_ov010_02127bc0_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127f00_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceSpinJump;
+    return &SlotPlayer::AdvanceSpinJump;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127ef8_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127ee0_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127ba0_inline() {
@@ -1879,11 +1879,11 @@ static inline Unk02020608Fn1 func_ov010_02127e98_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127e88_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceSwim;
+    return &SlotPlayer::AdvanceSwim;
 }
 
 static inline Unk02020608Fn1 func_ov010_021278c8_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127e60_inline() {
@@ -1891,23 +1891,23 @@ static inline Unk02020608Fn1 func_ov010_02127e60_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127e50_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127e40_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceSwim;
+    return &SlotPlayer::AdvanceSwim;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127e38_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::func_ov010_021106d8;
+    return &SlotPlayer::func_ov010_021106d8;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127b48_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::func_ov010_021103b8;
+    return &SlotPlayer::func_ov010_021103b8;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127e10_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_021283a8_inline() {
@@ -1915,7 +1915,7 @@ static inline Unk02020608Fn1 func_ov010_021283a8_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127df0_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceSpinJump;
+    return &SlotPlayer::AdvanceSpinJump;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127de8_inline() {
@@ -1927,7 +1927,7 @@ static inline Unk02020608Fn1 func_ov010_02127b20_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127b18_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127b10_inline() {
@@ -1951,7 +1951,7 @@ static inline Unk02020608Fn1 func_ov010_02127d70_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127d60_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;
+    return &SlotPlayer::AdvanceFall;
 }
 
 PlaneVector data_ov010_0212af9c(0x6000, 0x4000);
@@ -1960,7 +1960,7 @@ static inline Unk02020608Fn1 func_ov010_02127ad0_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127ac8_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 Vector gContactPosition(0, 0, 0);
@@ -5265,7 +5265,8 @@ BOOL SlotPlayer::func_ov010_0211a370(s32 b) {
     return TRUE;
 }
 
-BOOL SlotPlayer::AdvanceBlockedWithAnimation(u8 *hiddenFlagPtr) {
+BOOL SlotPlayer::AdvanceBlockedWithAnimation(s32 b) {
+    u8 *hiddenFlagPtr = (u8 *) b;
     switch (mActionFuncStep) {
         case 0:
             if (hiddenFlagPtr != 0) {
@@ -5299,7 +5300,8 @@ BOOL SlotPlayer::AdvanceBlockedWithAnimation(u8 *hiddenFlagPtr) {
     return 1;
 }
 
-BOOL SlotPlayer::func_ov010_02119ed4(Unk02119ed4 *record) {
+BOOL SlotPlayer::func_ov010_02119ed4(s32 b) {
+    Unk02119ed4 *record = (Unk02119ed4 *) b;
     SlotPlayer *object = this;
     switch (object->mActionFuncStep) {
         case 0:
@@ -7256,11 +7258,11 @@ void SlotPlayer::AdvanceAnimationWithRopeWalkSound() {
     }
 }
 
-BOOL SlotPlayer::AdvanceGroundMove(s32 *b) {
+BOOL SlotPlayer::AdvanceGroundMove(s32 b) {
     switch (mCurrentFuncStep) {
         case 0:
             if (b != 0) {
-                EnterGroundStepBySpeed(*b);
+                EnterGroundStepBySpeed(*(s32 *) b);
             } else {
                 EnterGroundStepBySpeed(0);
             }
@@ -8326,7 +8328,7 @@ BOOL SlotPlayer::AdvanceFallLandedStep() {
     return 1;
 }
 
-BOOL SlotPlayer::AdvanceFall(JumpStartParams *b) {
+BOOL SlotPlayer::AdvanceFall(s32 b) {
     SlotPlayer *a = this;
     switch (a->mCurrentFuncStep) {
         case 0:
@@ -8340,7 +8342,7 @@ BOOL SlotPlayer::AdvanceFall(JumpStartParams *b) {
             if (b == 0) {
                 a->StartFallAnimation();
             } else {
-                StartFallWithJumpParams(a, b);
+                StartFallWithJumpParams(a, (JumpStartParams *) b);
             }
             break;
         case -1:
@@ -8509,13 +8511,13 @@ static inline BOOL func_ov010_02112a20_inline(s32 a, s32 b) {
     return a == b;
 }
 
-BOOL SlotPlayer::AdvanceSpinJump(SpinJumpStartParams *b) {
+BOOL SlotPlayer::AdvanceSpinJump(s32 b) {
     SlotPlayer *a = this;
     JumpStartParams funcArgument;
     SpinJumpStartParams unusedRecord;
     switch (a->mCurrentFuncStep) {
         case 0:
-            StartSpinJumpWithParams(a, b);
+            StartSpinJumpWithParams(a, (SpinJumpStartParams *) b);
             a->func_ov010_020fded0();
             gZoomFactorCounts[a->mOwnerSlot][2]++;
             a->mUnk_778 |= 0x80000000;
@@ -9388,11 +9390,11 @@ static inline Unk02020608Fn1 func_ov010_02127ca0_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_021280c8_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;
+    return &SlotPlayer::AdvanceFall;
 }
 
 static inline Unk02020608Fn1 func_ov010_021278f8_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127c70_inline() {
@@ -9404,7 +9406,7 @@ static inline Unk02020608Fn1 func_ov010_02127a68_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127a60_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceSwim;
+    return &SlotPlayer::AdvanceSwim;
 }
 
 BOOL SlotPlayer::AdvanceAddProjectile(s32 b) {
@@ -9465,7 +9467,7 @@ BOOL SlotPlayer::AdvanceAddProjectile(s32 b) {
             }
             if (IsAnimationAtEnd() != 0) {
                 if ((mContactFlags & 1) != 0) {
-                    if (mPrevFunc == (Unk02020608Fn1) &SlotPlayer::AdvanceFall) {
+                    if (mPrevFunc == &SlotPlayer::AdvanceFall) {
                         s32 v3 = 1;
                         SetCurrentFunc(func_ov010_021279f0_inline(), (s32) &v3);
                     } else {
@@ -9483,16 +9485,17 @@ BOOL SlotPlayer::AdvanceAddProjectile(s32 b) {
     return 1;
 }
 
-BOOL SlotPlayer::AdvanceKnockBack(Unk02110b60A *b) {
+BOOL SlotPlayer::AdvanceKnockBack(s32 b) {
+    Unk02110b60A *record = (Unk02110b60A *) b;
     SlotPlayer *a = this;
     switch (a->mCurrentFuncStep) {
         case 0:
             a->mCurrentFuncStep++;
             a->mUnk_77c |= 2;
-            if (b != 0) {
-                a->mUnk_b50 = b->mUnk_0c;
-                a->mMoveSpeed = data_ov011_0212e230[a->mFacing] * (b->mUnk_04 * data_ov010_0212278c[a->mUnk_b50]);
-                a->mVelocity.y = b->mUnk_08;
+            if (record != 0) {
+                a->mUnk_b50 = record->mUnk_0c;
+                a->mMoveSpeed = data_ov011_0212e230[a->mFacing] * (record->mUnk_04 * data_ov010_0212278c[a->mUnk_b50]);
+                a->mVelocity.y = record->mUnk_08;
             } else {
                 a->mUnk_b50 = 0;
                 a->mMoveSpeed = data_ov011_0212e230[a->mFacing] * (data_ov010_0212278c[a->mUnk_b50] * 0x3000);
@@ -9586,7 +9589,8 @@ BOOL SlotPlayer::func_ov010_021109d0(s32 b) {
     return 1;
 }
 
-BOOL SlotPlayer::func_ov010_021106d8(Unk02020608D *b) {
+BOOL SlotPlayer::func_ov010_021106d8(s32 b) {
+    Unk02020608D *record = (Unk02020608D *) b;
     s32 c;
     switch (mCurrentFuncStep) {
         case 0:
@@ -9603,9 +9607,9 @@ BOOL SlotPlayer::func_ov010_021106d8(Unk02020608D *b) {
             } else {
                 v1 = 0;
             }
-            if (b != 0) {
-                mMoveSpeed = b->mUnk_04;
-                mVelocity.y = b->mUnk_08;
+            if (record != 0) {
+                mMoveSpeed = record->mUnk_04;
+                mVelocity.y = record->mUnk_08;
             } else {
                 mMoveSpeed = data_ov011_0212e230[mFacing] << 12;
                 mVelocity.y = 0x2000;
@@ -9703,7 +9707,8 @@ static inline BOOL func_ov010_021103b8_inline2(SlotPlayer *a) {
     return a->mPower == 3;
 }
 
-BOOL SlotPlayer::func_ov010_021103b8(Unk02020608B *b) {
+BOOL SlotPlayer::func_ov010_021103b8(s32 b) {
+    Unk02020608B *record = (Unk02020608B *) b;
     s32 c;
     switch (mCurrentFuncStep) {
         case 0:
@@ -9716,10 +9721,10 @@ BOOL SlotPlayer::func_ov010_021103b8(Unk02020608B *b) {
             mVerticalAcceleration = *mUnk_7cc;
             mRotation.mAngleY = ComputeFacingAngle(mFacing);
             s32 v1;
-            if (b != 0) {
-                mMoveSpeed = b->mUnk_00->mId;
-                mVelocity.y = b->mUnk_00->mUnk_08;
-                v1 = b->mUnk_04;
+            if (record != 0) {
+                mMoveSpeed = record->mUnk_00->mId;
+                mVelocity.y = record->mUnk_00->mUnk_08;
+                v1 = record->mUnk_04;
             } else {
                 mMoveSpeed = data_ov011_0212e230[mFacing] << 12;
                 mVelocity.y = 0x2000;
@@ -10701,7 +10706,7 @@ static inline BOOL func_ov010_0210dd94_inline2(SlotPlayer *a) {
     return a->mLinkedObject != 0;
 }
 
-BOOL SlotPlayer::AdvanceSwim(s32 *b) {
+BOOL SlotPlayer::AdvanceSwim(s32 b) {
     mUnk_7b7 = 0;
     switch (mCurrentFuncStep) {
         case 0:
@@ -10715,14 +10720,14 @@ BOOL SlotPlayer::AdvanceSwim(s32 *b) {
             if ((mUnk_77c & 1) != 0) {
                 StartPaddleCarryAnimationOnce();
                 if (b != 0) {
-                    if (*b == 1) {
+                    if (*(s32 *) b == 1) {
                         mVelocity.y = 0;
                     } else {
                         mVelocity.y = 0x1400;
                     }
                 }
             } else if (b != 0) {
-                if (*b == 1) {
+                if (*(s32 *) b == 1) {
                     mVelocity.y = 0;
                     if (IsJumpKeyDown() != 0) {
                         StartSwimAnimation(1);
@@ -11394,7 +11399,8 @@ static inline BOOL func_ov010_0210c640_inline(SlotPlayer *a) {
     return data_0208b350[a->mOwnerSlot] != 0;
 }
 
-BOOL SlotPlayer::AdvanceShootFlight(Unk0210c640A *b) {
+BOOL SlotPlayer::AdvanceShootFlight(s32 b) {
+    Unk0210c640A *record = (Unk0210c640A *) b;
     switch (mCurrentFuncStep) {
         case 0: {
             mCurrentFuncStep++;
@@ -11409,19 +11415,19 @@ BOOL SlotPlayer::AdvanceShootFlight(Unk0210c640A *b) {
             mUnk_b58 = 0;
             s32 launchSpeed;
             s32 launchVerticalSpeed;
-            if (b != 0) {
-                s32 angleIndex = (b->mUnk_08 >> 4) * 2;
-                launchSpeed = MUL_FIXED12_ROUNDED(b->mUnk_00, data_02080304[angleIndex + 1]);
-                launchVerticalSpeed = MUL_FIXED12_ROUNDED(b->mUnk_00, data_02080304[angleIndex]);
-                if (b->mUnk_0a < 0) {
+            if (record != 0) {
+                s32 angleIndex = (record->mUnk_08 >> 4) * 2;
+                launchSpeed = MUL_FIXED12_ROUNDED(record->mUnk_00, data_02080304[angleIndex + 1]);
+                launchVerticalSpeed = MUL_FIXED12_ROUNDED(record->mUnk_00, data_02080304[angleIndex]);
+                if (record->mUnk_0a < 0) {
                     launchSpeed *= -1;
                 }
-                mUnk_b56 = b->mUnk_04;
-                if ((s16) b->mUnk_08 == 0x4000) {
+                mUnk_b56 = record->mUnk_04;
+                if ((s16) record->mUnk_08 == 0x4000) {
                     mUnk_b58 = 1;
                 }
                 if (mUnk_b56 != 0) {
-                    mUnk_b50 = b->mUnk_0c;
+                    mUnk_b50 = record->mUnk_0c;
                 } else {
                     mUnk_b50 = 0;
                 }
@@ -18379,15 +18385,15 @@ SpinJumpStartParams::SpinJumpStartParams(s32 a, s16 b, u8 c) {
 SpinJumpStartParams::~SpinJumpStartParams() {}
 
 static inline Unk02020608Fn1 func_ov010_02127a50_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;
+    return &SlotPlayer::AdvanceFall;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127a48_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127fb8_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;
+    return &SlotPlayer::AdvanceFall;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127c00_inline() {
@@ -18403,7 +18409,7 @@ static inline Unk02020608Fn1 func_ov010_02127a28_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127a20_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127a18_inline() {
@@ -18411,11 +18417,11 @@ static inline Unk02020608Fn1 func_ov010_02127a18_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127bb0_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceSwim;
+    return &SlotPlayer::AdvanceSwim;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127ee8_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127a00_inline() {
@@ -18427,7 +18433,7 @@ static inline Unk02020608Fn1 func_ov010_02127b80_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127e70_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127b68_inline() {
@@ -18435,15 +18441,15 @@ static inline Unk02020608Fn1 func_ov010_02127b68_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127b50_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::func_ov010_021103b8;
+    return &SlotPlayer::func_ov010_021103b8;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127e18_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127b30_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::func_ov010_021106d8;
+    return &SlotPlayer::func_ov010_021106d8;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127b28_inline() {
@@ -18455,7 +18461,7 @@ static inline Unk02020608Fn1 func_ov010_021279c0_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_021279b8_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceSwim;
+    return &SlotPlayer::AdvanceSwim;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127af0_inline() {
@@ -18463,7 +18469,7 @@ static inline Unk02020608Fn1 func_ov010_02127af0_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127d58_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn0 func_ov010_02128220_inline() {
@@ -18475,11 +18481,11 @@ static inline Unk02020608Fn1 func_ov010_02127ac0_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127ab0_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;
+    return &SlotPlayer::AdvanceFall;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127988_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceSwim;
+    return &SlotPlayer::AdvanceSwim;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127a98_inline() {
@@ -18487,7 +18493,7 @@ static inline Unk02020608Fn1 func_ov010_02127a98_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127c98_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceSwim;
+    return &SlotPlayer::AdvanceSwim;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127c78_inline() {
@@ -18495,7 +18501,7 @@ static inline Unk02020608Fn1 func_ov010_02127c78_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127968_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceKnockBack;
+    return &SlotPlayer::AdvanceKnockBack;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127960_inline() {
@@ -18511,11 +18517,11 @@ static inline Unk02020608Fn1 func_ov010_02127fa8_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127948_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceSwim;
+    return &SlotPlayer::AdvanceSwim;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127bb8_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127ba8_inline() {
@@ -18539,7 +18545,7 @@ static inline Unk02020608Fn1 func_ov010_021279c8_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_021279b0_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn0 func_ov010_02128228_inline() {
@@ -18575,11 +18581,11 @@ static inline Unk02020608Fn1 func_ov010_02127b70_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127b58_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::func_ov010_021106d8;
+    return &SlotPlayer::func_ov010_021106d8;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127910_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceGroundMove;
+    return &SlotPlayer::AdvanceGroundMove;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127990_inline() {
@@ -18595,11 +18601,11 @@ static inline Unk02020608Fn1 func_ov010_02127a38_inline() {
 }
 
 static inline Unk02020608Fn1 func_ov010_02127940_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::AdvanceFall;
+    return &SlotPlayer::AdvanceFall;
 }
 
 static inline Unk02020608Fn1 func_ov010_02127b40_inline() {
-    return (Unk02020608Fn1) &SlotPlayer::func_ov010_021106d8;
+    return &SlotPlayer::func_ov010_021106d8;
 }
 
 s32 *data_ov010_02128484[4] = {data_ov010_021284c4, data_ov010_02128494, data_ov010_02128494, data_ov010_021284c4};

@@ -736,7 +736,7 @@ void Bounds::OffsetMembersByOwnerDelta() {
 
 Bounds *data_ov000_020cabe4;
 static inline BOOL func_ov000_020ac288_inline3(SlotPlayer *a) {
-    return func_ov000_020ac288_inline2(a, (Unk02020608Fn1) &SlotPlayer::AdvanceShootFlight);
+    return func_ov000_020ac288_inline2(a, &SlotPlayer::AdvanceShootFlight);
 }
 Bounds *data_ov000_020cabe8;
 Unk020cac04Fn data_ov000_020cabec;

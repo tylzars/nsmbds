@@ -17,5 +17,5 @@ static inline BOOL func_ov054_02156274_inline1(SlotPlayer *v1, Unk02020608Fn1 a)
 }
 
 static inline BOOL func_ov054_02156274_inline2(SlotPlayer *v1) {
-    return func_ov054_02156274_inline1(v1, (Unk02020608Fn1) &SlotPlayer::AdvanceShootFlight);
+    return func_ov054_02156274_inline1(v1, &SlotPlayer::AdvanceShootFlight);
 }

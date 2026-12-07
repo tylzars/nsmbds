@@ -275,7 +275,7 @@ public:
     void StartMonkeyStartAnimation();
     BOOL func_ov010_0210c380(s32 b);
     BOOL func_ov010_0210c504(s32 b);
-    BOOL AdvanceShootFlight(Unk0210c640A *b);
+    BOOL AdvanceShootFlight(s32 b);
     BOOL AdvanceShootPose(s32 b);
     BOOL AdvanceMonkeyStartAndWaitRight(s32 b);
     BOOL func_ov010_0210ce70(s32 b);
@@ -292,7 +292,7 @@ public:
     void PlaceRotatedAroundCenter(s32 b, s32 c, s32 d);
     BOOL StartRotationAroundPoint(Vector *b);
     BOOL func_ov010_0210dd18();
-    BOOL AdvanceSwim(s32 *b);
+    BOOL AdvanceSwim(s32 b);
     void CreateSurfaceEmitters();
     BOOL func_ov010_0210e518();
     void StartPaddleCarryAnimationOnce();
@@ -319,8 +319,8 @@ public:
     BOOL AdvanceEShockThenDamage(s32 b);
     BOOL func_ov010_02110194(s32 b);
     BOOL func_ov010_02110264(s32 b);
-    BOOL func_ov010_021103b8(Unk02020608B *b);
-    BOOL func_ov010_021106d8(Unk02020608D *b);
+    BOOL func_ov010_021103b8(s32 b);
+    BOOL func_ov010_021106d8(s32 b);
     BOOL func_ov010_021109d0(s32 b);
     BOOL AdvanceAddProjectile(s32 b);
     BOOL TryJumpFromGround();
@@ -368,7 +368,7 @@ public:
     void StartWallAnimationBySpeedSign();
     void StartSoundAtAnimationFrameOne();
     BOOL AdvanceSlopeRotation(s32 b);
-    BOOL AdvanceGroundMove(s32 *b);
+    BOOL AdvanceGroundMove(s32 b);
     void AdvanceAnimationWithRopeWalkSound();
     void func_ov010_02115c30();
     BOOL AdvanceGroundMoving();
@@ -453,7 +453,7 @@ public:
     BOOL AdvanceApproachPointAction(s32 b);
     BOOL AdvanceStoppedAnimation(s32 b);
     BOOL AdvanceStoppedFacing(s32 b);
-    BOOL AdvanceBlockedWithAnimation(u8 *b);
+    BOOL AdvanceBlockedWithAnimation(s32 b);
     BOOL func_ov010_0211a370(s32 b);
     BOOL func_ov010_0211a9a8(s32 b);
     BOOL func_ov010_0211ab7c(s32 b);
@@ -507,11 +507,11 @@ public:
     BOOL func_ov010_0211ecec();
     BOOL AdvanceActionFuncOrDefault(s32 b);
     BOOL SetActionFunc(Unk02020608Fn1 b, s32 c);
-    BOOL AdvanceFall(JumpStartParams *b);
-    BOOL AdvanceSpinJump(SpinJumpStartParams *b);
-    BOOL AdvanceKnockBack(Unk02110b60A *b);
+    BOOL AdvanceFall(s32 b);
+    BOOL AdvanceSpinJump(s32 b);
+    BOOL AdvanceKnockBack(s32 b);
     void StartDefaultActionAndJump();
-    BOOL func_ov010_02119ed4(Unk02119ed4 *record);
+    BOOL func_ov010_02119ed4(s32 b);
     void func_ov010_0211ee7c();
     void StartDefaultActionAndFall();
     void StartDefaultActionAtDepthZero();
