@@ -20,7 +20,7 @@ See CONTRIBUTING.md.
 | Overall accuracy (fuzzy) | 100.00% |
 | Matched functions | 15,682 / 15,682 |
 | Matched data | 100.00% (926,180 / 926,188 bytes) |
-| Linked data (complete units) | 87.53% (810,652 bytes) |
+| Linked data (complete units) | 94.33% (873,676 bytes) |
 
 _Last updated 2026-12-07. Over time: [graph](progress/usa/progress.svg), [`progress/usa/history.csv`](progress/usa/history.csv)._
 <!-- progress:usa:end -->
