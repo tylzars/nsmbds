@@ -1607,7 +1607,7 @@ static inline Unk020f9824FnB func_ov129_020fa954_inline() {
     return &UnkStruct_020f9824::StartTouchCounterSlideIn;
 }
 
-s32 data_ov129_0211ac84[2] = {0x1fc00fc, -0xdf67};
+u16 data_ov129_0211ac84[4] = {252, 508, 8345, 65535};
 static inline Unk020f9824FnB func_ov129_020fbffc_inline() {
     return &UnkStruct_020f9824::AdvanceTouchState;
 }

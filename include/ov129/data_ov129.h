@@ -826,7 +826,7 @@ extern const s32 gEllipseStartThreePlayers[];
 extern const s32 gTwoAngleStartFourPlayers[];
 extern const s32 gEllipseStartFourPlayers[];
 extern s32 data_ov129_0211abf4[];
-extern s32 data_ov129_0211ac84[];
+extern u16 data_ov129_0211ac84[];
 extern s32 data_ov129_0211ad48[];
 extern s32 data_ov129_0211ad58[];
 extern Unk02118e0c data_ov129_0211ad68;
