@@ -54,7 +54,7 @@ Unk02048890N *func_020490f4(Unk02048890 *h, s32 a, s32 b);
 Unk02048890N *func_0204916c(Unk02048890 *h, s32 a, s32 b);
 void RegisterBlockForNode(Unk02048890 *h, Unk02048890N *n, u32 k);
 
-extern u8 data_0208025c[0x20];
+extern const u8 data_0208025c[0x20];
 
 #ifdef __cplusplus
 }

@@ -57,6 +57,7 @@
 #include "code_02071f88.h"
 #include "code_0206ff3c.h"
 #include "code_0207012c.h"
+extern const u8 data_0208025c[0x20] = {0};
 u8 data_020851f4 = 3;
 u16 gParticipantCount = 1;
 u16 gFakeScanState = 2;
@@ -1990,7 +1991,7 @@ void RegisterBlockForNode(Unk02048890 *h, Unk02048890N *n, u32 k) {
                 buf = n->mUnk_c0[0];
             }
             a = c;
-            WBT_RegisterBlock((Unk02072fc4N *) &n->mUnk_04, a, data_0208025c, buf, len, 0);
+            WBT_RegisterBlock((Unk02072fc4N *) &n->mUnk_04, a, (void *) data_0208025c, buf, len, 0);
             func_02048fbc(h, n);
         }
         p = &n->mUnk_84;
@@ -2553,7 +2554,7 @@ void StartParentBlockSession(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, vo
         j->mUnk_3544 = l;
         l->mUnk_084 = 1;
         MI_CpuFill8(l, 0, 0x8c0);
-        WBT_RegisterBlock((Unk02072fc4N *) l->mUnk_004, 0x20000, data_0208025c, i->mUnk_20, data_0208b7c4->mUnk_24, 0);
+        WBT_RegisterBlock((Unk02072fc4N *) l->mUnk_004, 0x20000, (void *) data_0208025c, i->mUnk_20, data_0208b7c4->mUnk_24, 0);
         i->mUnk_0c = 1;
         func_02047cf0();
         return;

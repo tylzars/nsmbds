@@ -25,7 +25,7 @@ extern u64 _ll_udiv(u64 a, u64 b);
 #include "autoload_3/data_0208fb98.h"
 extern s32 gLoopProcNumber;
 
-extern s32 data_0208027c[];
+extern const char *const data_0208027c[6];
 
 void StopMatchingSeqArcSlots(s32 a, s32 b) {
     s32 i;
@@ -298,7 +298,7 @@ Unk0204d2acA *Unk0204d7b4::func_0204d6fc(s32 b, Unk0204d2acA *c) {
 }
 
 s32 LookupLoopProcName(s32 loopNumber) {
-    return data_0208027c[loopNumber];
+    return (s32) data_0208027c[loopNumber];
 }
 
 s32 Unk0204d2acN::func_0204d6dc() {
@@ -429,6 +429,14 @@ inline Unk0204d46c::Unk0204d46c(Unk0204d46cM &a) {
 extern "C" s32 _ZN7Process21AdvanceListMembershipEv(void);
 extern "C" s32 _ZN7Process13RunDeletePassEv(void);
 
+extern char data_020852ac[];
+extern char data_020852bc[];
+extern char data_020852c4[];
+extern char data_020852f4[];
+extern char data_020852ec[];
+extern char data_020852b4[];
+extern const char *const data_0208027c[6] = {data_020852b4, data_020852ec, data_020852c4,
+                                             data_020852f4, data_020852bc, data_020852ac};
 char data_020852ac[] = "DRAW";
 char data_020852bc[] = "DELETE";
 char data_020852c4[] = "CREATE";

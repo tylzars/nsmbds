@@ -4,7 +4,7 @@
 #include "code_0205803c.h"
 struct MtxFx44;
 
-extern MtxFx43 data_0208022c;
+extern const MtxFx43 data_0208022c;
 
 extern "C" {}
 

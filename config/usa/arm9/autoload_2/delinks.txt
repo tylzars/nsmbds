@@ -1,6 +1,6 @@
     .text       start:0x02043380 end:0x02080224 kind:code align:32
-    .rodata     start:0x02080224 end:0x02080240 kind:rodata align:4
-    .data       start:0x02080240 end:0x02085880 kind:data align:32
+    .rodata     start:0x02080224 end:0x02080304 kind:rodata align:4
+    .data       start:0x02080304 end:0x02085880 kind:data align:4
     .bss        start:0x02085880 end:0x02085880 kind:bss align:32
 
 // provisional: file name and boundaries
@@ -51,6 +51,7 @@ libs/autoload_2/src/code_020442dc.cpp:
 // provisional: file name and boundaries
 libs/autoload_2/src/code_0204430c.cpp:
     .text       start:0x0204430c end:0x02044cc8
+    .rodata     start:0x02080224 end:0x0208025c
     .maininit   start:0x02026070 end:0x02026074
     .autobss_3  start:0x0208b690 end:0x0208b6e8
 
@@ -77,6 +78,7 @@ libs/autoload_2/src/code_02046080.cpp:
 libs/autoload_2/src/code_02046644.cpp:
     complete
     .text       start:0x02046644 end:0x0204c568
+    .rodata     start:0x0208025c end:0x0208027c
     .data       start:0x020851f4 end:0x02085224
 
 // provisional: file name and boundaries
@@ -90,6 +92,7 @@ src/autoload_2/code_0204c568.cpp:
 src/autoload_2/code_0204d428.cpp:
     complete
     .text       start:0x0204d428 end:0x0204de10
+    .rodata     start:0x0208027c end:0x02080294
     .data       start:0x020852a8 end:0x02085304
     .maininit   start:0x0202614c end:0x02026244
     .mainctor   start:0x020391c8 end:0x020391cc
@@ -156,6 +159,7 @@ libs/autoload_2/src/code_020539c4.c:
 libs/autoload_2/src/code_02054a64.c:
     complete
     .text       start:0x02054a64 end:0x02055710
+    .rodata     start:0x02080294 end:0x0208029c
 
 // provisional: file name and boundaries
 libs/spl/src/code_02055710.c:
@@ -375,6 +379,7 @@ libs/autoload_2/src/code_0205a70c.c:
 libs/autoload_2/src/code_0205ae44.c:
     complete
     .text       start:0x0205ae44 end:0x0205b2e4
+    .rodata     start:0x0208029c end:0x02080304
 
 // provisional: file name and boundaries
 libs/NitroSystem/g3d/src/code_0205b2e4.c:

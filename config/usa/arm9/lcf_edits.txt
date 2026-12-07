@@ -4500,6 +4500,12 @@ alias data_ov129_021188b4 _ZTV18UnkStruct_020bfab8 8
 alias data_ov129_0211b508 _ZTV12Unk02105e3cB 8
 alias data_ov127_020b88d8 gMicState 0x34
 alias data_02085260 _ZTV7Process 8
+alias data_020802bd data_020802bc 1
+alias data_020802be data_020802bc 2
+alias data_020802bf data_020802bc 3
+alias data_020802e1 data_020802e0 1
+alias data_020802e2 data_020802e0 2
+alias data_020802e3 data_020802e0 3
 alias data_ov054_0216e310 _ZTV10ValueGauge 8
 alias data_ov054_021702c8 _ZTV18UnkStruct_021702c8 8
 alias data_ov054_02171070 _ZTV5Block 8

@@ -128,6 +128,7 @@ public:
     virtual s32 TryPassDrawGate();
     void AdvanceMirrorTransition(s32 a);
     void ToggleMirrorAndBuildScreen(s32 a);
+    void func_ov000_020b0a24();
     void AdvanceRotationAndStartSound();
     void ApproachZeroOffsets(s32 a);
     void StartMirrorTransitionIfChanged(s32 a);

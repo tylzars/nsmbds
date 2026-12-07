@@ -83,7 +83,7 @@ src/ov000/code_020acd84.cpp:
     .text       start:0x020acd84 end:0x020ba98c
     .init       start:0x020c356c end:0x020c4608
     .ctor       start:0x020c4e98 end:0x020c4e9c
-    .data       start:0x020c754c end:0x020c9104
+    .data       start:0x020c7234 end:0x020c9104
     .bss        start:0x020cac6c end:0x020cbd60
 
 // provisional: file name and boundaries

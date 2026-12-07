@@ -47,8 +47,6 @@ struct Unk020b063cA {
     /* 64 */ s32 mUnk_64;
 };
 
-void func_ov000_020b0a24(void);
-
 extern u8 data_ov000_020cacc4[];
 extern u32 data_ov000_020ca8d0;
 extern s32 gCurrentSlot;

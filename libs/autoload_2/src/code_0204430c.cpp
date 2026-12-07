@@ -13,8 +13,8 @@
 
 extern "C" {
 
-extern Unk02044444 data_02080224;
-extern MtxFx43 data_0208022c;
+extern const Unk02044444 data_02080224 = {0xff, 0xff, 0, 0};
+extern const MtxFx43 data_0208022c;
 extern const s16 data_02080304[];
 
 void HaltWithRegisters(void);
@@ -414,3 +414,4 @@ void *(*data_0208b690)(u32);
 u32 data_0208b694;
 Unk02044444 gTouch;
 Unk02044444 gTouchHistory[9];
+extern const MtxFx43 data_0208022c = {{{{0x1000, 0, 0}, {0, 0x1000, 0}, {0, 0, 0x1000}, {0, 0, 0}}}};

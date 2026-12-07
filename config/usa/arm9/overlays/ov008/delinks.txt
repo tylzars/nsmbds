@@ -41,7 +41,7 @@ src/ov008/code_020cd9ac.cpp:
     .init       start:0x020e4de4 end:0x020e4f0c
     .rodata     start:0x020e2d34 end:0x020e2e3c
     .ctor       start:0x020e57ec end:0x020e57f0
-    .data       start:0x020e5d40 end:0x020e8bd4
+    .data       start:0x020e5a2c end:0x020e8bd4
     .bss        start:0x020ee374 end:0x020ee604
 
 // provisional: file name and boundaries

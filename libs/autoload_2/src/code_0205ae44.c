@@ -7,6 +7,16 @@
 
 extern NNSG3dRS *data_0208feac;
 
+const u32 data_0208029c[8] = {0, 0x7fff, 0x7fff0000, 0x7fff7fff, 0x8000, 0xffff, 0x7fff8000, 0x7fffffff};
+const u8 data_020802bc[9][4] = {
+    {4, 5, 7, 8}, {3, 5, 6, 8}, {3, 4, 6, 7}, {1, 2, 7, 8}, {0, 2, 6, 8},
+    {0, 1, 6, 7}, {1, 2, 4, 5}, {0, 2, 3, 5}, {0, 1, 3, 4},
+};
+const u8 data_020802e0[9][4] = {
+    {4, 5, 7, 8}, {3, 5, 6, 8}, {3, 4, 6, 7}, {1, 2, 7, 8}, {0, 2, 6, 8},
+    {0, 1, 6, 7}, {1, 2, 4, 5}, {0, 2, 3, 5}, {0, 1, 3, 4},
+};
+
 void getMdlScale_(NNSG3dJntAnmResult *out) {
     NNSG3dRS *rs;
     NNSG3dResDict *nodeInfo;
