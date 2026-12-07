@@ -125,7 +125,7 @@ public:
 #if !__option(dont_inline)
     Vector(const Vec3 *a) : Unk02039208A(*a) {}
 #endif
-    virtual ~Vector() {}
+    virtual ~Vector();
     void func_ov010_02105640_inline(s32 a, s32 b, s32 c) {
         x = a;
         y = b;

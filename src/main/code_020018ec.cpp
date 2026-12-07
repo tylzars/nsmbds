@@ -47,6 +47,10 @@ UnkStruct_02008558::~UnkStruct_02008558() {}
 
 Rotation::~Rotation() {}
 
+PlaneVector::~PlaneVector() {}
+
+Vector::~Vector() {}
+
 int main(void) {
     u32 a;
     u32 b;

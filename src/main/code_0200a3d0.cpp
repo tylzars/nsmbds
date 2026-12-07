@@ -12,6 +12,7 @@
 #include "main/code_02006b64.h"
 #include "main/code_0200e73c.h"
 #include "code_01ffc968.h"
+#include "main/code_020a0edc.h"
 
 const s16 data_020262ec[16] = {0, 16384, -16384, 16384, -32768, 24576, -24576, 24576,
                                0, 8192,  -8192,  8192,  -32768, 24576, -24576, 24576};

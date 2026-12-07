@@ -3,6 +3,7 @@
 #include "ov127/code_02099c38_ov127.h"
 #include "ov127/code_0209b898_ov127.h"
 #include "ov127/unk_types.h"
+#include "main/code_020a0edc.h"
 
 s32 gFallOutCount;
 void **gFallMarkerImages;

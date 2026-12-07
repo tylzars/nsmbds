@@ -21,6 +21,7 @@
 #include "code_02067258.h"
 #include "code_0206a2f0.h"
 #include "code_0206af5c.h"
+#include "main/code_020a0edc.h"
 
 char data_0203a280[] = "dFS_OpenFile";
 char data_0203a290[] = "dFS_ReadFile";

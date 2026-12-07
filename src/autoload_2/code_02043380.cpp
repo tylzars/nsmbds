@@ -3,6 +3,7 @@
 #include "autoload_2/code_0204d23c.h"
 #include "main/code_02026014.h"
 #include "code_01ffc968.h"
+#include "main/code_020a0edc.h"
 
 u16 data_020848e4[1026] = {
     0x0,    0xa,    0x14,   0x1f,   0x29,   0x33,   0x3d,   0x47,   0x51,   0x5c,   0x66,   0x70,   0x7a,   0x84,

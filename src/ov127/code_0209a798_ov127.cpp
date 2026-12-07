@@ -19,6 +19,7 @@
 #include "ov127/code_020986e0_ov127.h"
 #include "code_02067258.h"
 #include "code_01ffc968.h"
+#include "main/code_020a0edc.h"
 
 extern u8 data_ov130_021391cc[];
 

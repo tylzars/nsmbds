@@ -2,6 +2,7 @@
 #include "main/code_0200da60.h"
 #include "main/code_0200ce10.h"
 #include "code_01ffc968.h"
+#include "main/code_020a0edc.h"
 
 BOOL func_0200c7d4(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s32 q, s32 h, RotationCenter *i, u8 j) {
     s32 x;

@@ -8,6 +8,10 @@ inline Rotation::Rotation() {}
 
 inline Rotation::~Rotation() {}
 
+inline PlaneVector::~PlaneVector() {}
+
+inline Vector::~Vector() {}
+
 class UnkStruct_020a0edc : public EndOnFailedCreateProcess {
 public:
     UnkStruct_020a0edc();

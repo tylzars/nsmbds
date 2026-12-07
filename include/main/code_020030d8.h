@@ -34,7 +34,7 @@ public:
         mX = a;
         mY = b;
     }
-    virtual ~PlaneVector() {}
+    virtual ~PlaneVector();
     void func_ov000_020a8de8_inline(s32 a, s32 b) {
         mX = a;
         mY = b;

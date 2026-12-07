@@ -40,6 +40,7 @@
 #include "code_02061ac4.h"
 #include "code_02066e98.h"
 #include "code_0207d1b8.h"
+#include "main/code_020a0edc.h"
 
 ProcessKind data_ov052_0215bdec = {func_ov052_02159388, 6, 0xe};
 

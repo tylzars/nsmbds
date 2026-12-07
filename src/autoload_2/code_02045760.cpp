@@ -2,6 +2,7 @@
 #include "main/code_02019c88.h"
 #include "registers.h"
 #include "code_01ffc968.h"
+#include "main/code_020a0edc.h"
 
 extern const s16 data_02080304[];
 

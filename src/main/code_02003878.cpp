@@ -16,6 +16,7 @@
 #include "main/code_02019c88.h"
 #include "code_02046644.h"
 #include "code_0205582c.h"
+#include "main/code_020a0edc.h"
 
 extern OamSourceEntry data_0203970c;
 extern OamSourceEntry data_02039714;

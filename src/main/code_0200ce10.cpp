@@ -15,6 +15,7 @@
 #include "code_02066e98.h"
 #include "code_01ffaa50.h"
 #include "code_01ffc968.h"
+#include "main/code_020a0edc.h"
 
 u8 data_0203ab68[4] = {0, 1, 2, 3};
 
