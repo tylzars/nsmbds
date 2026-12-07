@@ -411,16 +411,16 @@ UnkStruct_021366b0::~UnkStruct_021366b0() {}
 
 void UnkStruct_021366b0::func_ov130_02136630(s32 a, s32 b, s32 c, s32 d) {
     if (d == data_020887f0) {
-        mUnk_40 = data_ov130_02139538[b];
+        mImageIndex = data_ov130_02139538[b];
     } else {
-        mUnk_40 = data_ov130_02139530[b];
+        mImageIndex = data_ov130_02139530[b];
     }
     mUnk_44 = c;
     InitMovingWidget(1, 384, (s16) (48 * (a + 1)), 72, 16);
 }
 
 void UnkStruct_021366b0::DrawItem() {
-    AddOamEntriesToSecondList(data_02042590[mUnk_40 + mIsAlternateImage], mPosX, mPosY);
+    AddOamEntriesToSecondList(data_02042590[mImageIndex + mIsAlternateImage], mPosX, mPosY);
 }
 
 BOOL UnkStruct_021366b0::func_ov130_021365c8(s32 a) {
@@ -458,13 +458,13 @@ void UnkStruct_021364f8::func_ov130_021364a0(s32 a, s32 b, s32 c) {
 }
 
 void UnkStruct_021364f8::DrawItem() {
-    AddOamEntriesToSecondList(data_02042590[mUnk_20 + mIsAlternateImage], mPosX, mPosY);
+    AddOamEntriesToSecondList(data_02042590[mImageIndex + mIsAlternateImage], mPosX, mPosY);
 }
 
 BOOL UnkStruct_021364f8::func_ov130_02136424() {
     BOOL v1 = TryTakePress(-1);
     if (v1 != 0) {
-        if (mUnk_20 == 120) {
+        if (mImageIndex == 120) {
             ShowAlternateImageOrFlip();
         } else {
             FlipImageAndStartTimer();
@@ -474,7 +474,7 @@ BOOL UnkStruct_021364f8::func_ov130_02136424() {
 }
 
 void UnkStruct_021364f8::func_ov130_0213640c(s32 a) {
-    mUnk_20 = data_ov130_0213954c[a];
+    mImageIndex = data_ov130_0213954c[a];
 }
 
 UnkStruct_021363a4::UnkStruct_021363a4() {}

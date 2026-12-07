@@ -20,8 +20,8 @@ struct Unk020c2abc {
 };
 
 u32 GetTileValueAt(u32 coordColumn, u16 coordRow);
-s32 func_ov000_020aab74(void *a, s32 b);
-BOOL func_ov000_020aaf30(void *a, Vector *b);
+s32 TrySetBestTileType(void *a, s32 b);
+BOOL TryGetTopBounds(void *a, Vector *b);
 
 class TileMapView;
 extern "C" {

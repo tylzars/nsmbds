@@ -211,7 +211,7 @@ BOOL UnkStruct_0213ed58::func_ov023_0213e1ec(s32 a) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mVelocity.y < 0) {
-            if (mUnk_1d0.func_01fff93c(0) != 0) {
+            if (mUnk_1d0.RefreshTopContactFlags(0) != 0) {
                 SetCurrentFunc(&UnkStruct_0213ed58::func_ov023_0213e180, 0);
             }
         }

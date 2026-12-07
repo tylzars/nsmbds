@@ -105,7 +105,7 @@ BOOL UnkStruct_0217babc::func_ov082_0217b5fc() {
     } else if (v1 != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
         if (mFirstTimer != 0) {
@@ -132,7 +132,7 @@ BOOL UnkStruct_0217babc::func_ov082_0217b500() {
     } else if (v1 != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
         mRotation.mAngleY = mRotation.mAngleY + data_ov000_020c4ed0[mFacing];
@@ -158,7 +158,7 @@ BOOL UnkStruct_0217babc::func_ov082_0217b38c() {
     } else if (v1 != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
         mUnk_3f4.mUnk_90.func_0201feb8();
@@ -193,7 +193,7 @@ BOOL UnkStruct_0217babc::func_ov082_0217b294() {
     } else if (v1 != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
         mUnk_55c.x = mUnk_54c.x;
@@ -219,7 +219,7 @@ BOOL UnkStruct_0217babc::func_ov082_0217b100() {
     } else if (v1 != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
         mUnk_3f4.mUnk_90.func_0201feb8();

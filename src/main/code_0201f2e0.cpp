@@ -387,16 +387,16 @@ Unk0201f340 *func_0201f340(u32 a) {
     return b;
 }
 
-Unk020adc74C *func_0201f2e0(u32 a) {
-    Unk020adc74C *e;
+BackgroundEntry *func_0201f2e0(u32 a) {
+    BackgroundEntry *e;
     u32 i;
     u32 n;
-    Unk020adc74C *b;
-    b = (Unk020adc74C *) data_0208b168[2];
+    BackgroundEntry *b;
+    b = (BackgroundEntry *) data_0208b168[2];
     n = gTableRecordCounts[2];
     e = b;
     for (i = 0; i < n; i++, e++) {
-        if (e->mUnk_00 == a) {
+        if (e->mBackgroundId == a) {
             return e;
         }
     }

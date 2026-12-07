@@ -81,7 +81,7 @@ BOOL BigIronBall::func_ov121_0218d850() {
             mFacing = 1;
         }
         mPrevBits = mUnk_1d0.mContactFlags & 0x1f40;
-        mUnk_1d0.func_ov000_020a917c();
+        mUnk_1d0.RefreshTopContactWithLine();
         if (mUnk_4a4 != 0) {
             DecayVelocityOnGround(0x300, 0x1000, 0x800);
             if (mVelocity.y == 0) {
@@ -108,7 +108,7 @@ BOOL BigIronBall::func_ov121_0218d850() {
         if (mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags) != 0) {
             mVelocity.y = 0;
         }
-        mUnk_1d0.func_01ffe778(0, 0);
+        mUnk_1d0.RefreshSideContactFlags(0, 0);
         if ((mUnk_1d0.mContactFlags & (0x15 << mFacing)) != 0) {
             if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
                 mUnk_4a4 = 1;
@@ -231,7 +231,7 @@ s32 BigIronBall::TryInitOnCreate() {
     mCollider.mUnk_aa = 1;
     mCollider.AddToColliderList();
     mUnk_1d0.SetBoundsFromObject(this, &data_ov121_0218df3c, &data_ov121_0218df2c, &data_ov121_0218df4c, 0);
-    mUnk_1d0.func_ov000_020a917c();
+    mUnk_1d0.RefreshTopContactWithLine();
     mPrevBits = mUnk_1d0.mContactFlags & 0x1f40;
     if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
         mUnk_4a4 = 0;

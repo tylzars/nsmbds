@@ -4,10 +4,10 @@
 #include "main/code_0200a234.h"
 #include "main/code_020030d8.h"
 
-struct Unk020adc74C {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
+struct BackgroundEntry {
+    /* 00 */ u16 mBackgroundId;
+    /* 02 */ u16 mScreenIndex;
+    /* 04 */ u16 mPaletteIndex;
     /* 06 */ u8 pad_06[4];
     /* 0a */ u16 mUnk_0a;
     /* 0c */ u16 mUnk_0c;
@@ -15,9 +15,9 @@ struct Unk020adc74C {
     /* 10 */ u8 pad_10[4];
 };
 
-struct Unk0201e1d4C {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
+struct LevelEntry {
+    /* 00 */ u16 mPosX;
+    /* 02 */ u16 mPosY;
     /* 04 */ u16 mUnk_04;
     /* 06 */ u16 mUnk_06;
     /* 08 */ u8 mEntryId;
@@ -110,9 +110,9 @@ extern s32 data_02085a84;
 extern s32 data_02085a94;
 extern u8 data_0208b08c[4];
 extern u8 gSlotEntryIds[];
-extern Unk0201e1d4C *gSlotEntries[];
+extern LevelEntry *gSlotEntries[];
 extern PlaneVector data_0208b0b4[];
-extern Unk0201e1d4C data_0208b0cc[];
+extern LevelEntry data_0208b0cc[];
 
 extern "C" {
 s32 ClampZoom(s32 a);
@@ -138,8 +138,8 @@ void func_0201e1d4(s32 a, s32 b, s32 c, u8 d, s32 e, u8 f);
 void SetSlotEntryById(s32 a, s32 b);
 s32 GetEntryIndexById(s32 a);
 s32 GetEntryCount(void);
-Unk0201e1d4C *GetEntryById(s32 a);
-Unk0201e1d4C *GetEntries(void);
+LevelEntry *GetEntryById(s32 a);
+LevelEntry *GetEntries(void);
 s32 func_0201e460(s32 a);
 u8 func_0201e4a8(s32 a);
 Vector func_0201e4d0(s32 a);

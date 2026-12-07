@@ -975,7 +975,7 @@
 - A three-halfword rotation copied with ldrh, its vtable stored last -> copy construction `T b(other)`, not a
   declaration and an assignment, which loads with ldrsh (func_ov010_020fcacc).
 - A two-word pair class whose vtable store comes after the first load of its values -> copy construction from the object
-  (`T c(*p)`), not a set of the two members (func_ov000_020a8de8).
+  (`T c(*p)`), not a set of the two members (ReverseCrawlAt).
 - A temporary's vtable stored first, then each member loaded and stored in turn -> copy construction `T(m)`, not `T(m.x,
   m.y)`, which loads both first (UnkStruct_020ee5b0::ResolveContacts).
 - A vector copied through three loads and stores -> one whole-object assignment, also between array elements; a new
@@ -1012,12 +1012,12 @@
   written before the `if` (UnkStruct_020e67ec::func_v0).
 - A conditional store placed late, after values made for the code that follows, and the next bit test after a spill ->
   the zero locals used further down are set after the `if` of the store, not before it
-  (TileContact::func_01fff290).
+  (TileContact::ProbeTopTile).
 - Compare of a value placed before a three-instruction sum where the sum should come first -> counters of the following
   loop that are zeroed several statements early are zeroed right before the loop instead
-  (TileContact::func_ov000_020a94c8).
+  (TileContact::RefreshPlayerSideContacts).
 - `a |= b` written as its own statement before a masked store of a member, then `z |= a & mask` after it -> the `orr`
-  gets the register after the one of the stored value (TileContact::func_ov000_020a94c8).
+  gets the register after the one of the stored value (TileContact::RefreshPlayerSideContacts).
 - A mask kept in r3 through a block although it is only shifted after it, with the zero of the block in r6 -> the masked
   and shifted value set in one statement between the other reads, before the conditional, its local declared first
   (UnkStruct_02184c9c::func_v0).

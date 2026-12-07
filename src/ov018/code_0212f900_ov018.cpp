@@ -536,7 +536,7 @@ BOOL Bosspuku::AdvanceJumpArc(s32 a) {
         u32 v = 0;
         if (mGiantContactHandled == 0 && mPos.x > mViewLeftX + 0x20000 && mPos.x < mViewRightX - 0x20000 &&
             mPos.y + 0x5000 >= data_ov000_020cae0c[gCurrentSlot]) {
-            v = mUnk_1d0.func_ov000_020a917c();
+            v = mUnk_1d0.RefreshTopContactWithLine();
         } else {
             mUnk_1d0.mContactFlags = 0;
         }

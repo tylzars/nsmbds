@@ -18,7 +18,7 @@ static UnkStruct_020c2fd8 sUnk_020c2fd8;
 inline Vector::Vector() {}
 
 ColliderObject::ColliderObject() {
-    mUnk_1d0.mUnk_24 = &mUnk_288;
+    mUnk_1d0.mLineAttachment = &mUnk_288;
     mUnk_288.InitOwner(this, 0);
     mUnk_288.mUnk_18 = &mUnk_1d0;
     mUnk_2bc = 0;

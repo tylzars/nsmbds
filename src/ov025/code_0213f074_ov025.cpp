@@ -145,13 +145,13 @@ BOOL Gesso::func_ov025_021404c0(s32 a) {
         ApproachTargetVelocityX();
         UpdateVerticalVelocityToTarget();
         AdvancePosByVelocity();
-        if (mUnk_1d0.func_01fff93c(0) != 0) {
+        if (mUnk_1d0.RefreshTopContactFlags(0) != 0) {
             if (mUnk_1050 == 0) {
                 mUnk_3f4[0].StartAnimation(2, 0x40000000, 0x800, 0);
             }
         }
         mUnk_1050 = mUnk_1d0.mContactFlags & 0x1f40;
-        mUnk_1d0.func_01ffe778(0, 0);
+        mUnk_1d0.RefreshSideContactFlags(0, 0);
         if (mVelocity.x == 0 && mVelocity.y == -0x800) {
             if (mUnk_104f != 0) {
                 mUnk_104f = mUnk_104f - 1;
@@ -216,7 +216,7 @@ BOOL Gesso::func_ov025_021402fc(s32 a) {
         UpdateVerticalVelocityToTarget();
         AdvancePosByVelocity();
         mUnk_1d0.RefreshContactFlags(0);
-        mUnk_1d0.func_01ffe778(0, 0);
+        mUnk_1d0.RefreshSideContactFlags(0, 0);
         s32 v3 = mVelocity.y;
         if (v3 <= 0 && mTargetVelocity.y == -0x800) {
             SetCurrentFunc(&Gesso::func_ov025_021404c0, 0);

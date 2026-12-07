@@ -2,8 +2,8 @@
 
 #include "types.h"
 
-struct Unk0201e1d4C;
-struct Unk020adc74C;
+struct LevelEntry;
+struct BackgroundEntry;
 struct Rect;
 struct RectRecord;
 class Vector;
@@ -51,7 +51,7 @@ void func_ov000_020a183c(s32 a, u32 b);
 u32 func_0201e744(void);
 void func_0201e808(u8 a);
 void SetFlatItemIndexAndEntryId(u8 a, s32 b);
-void SetFlatItemIndexAndEntryIdFromEntry(Unk0201e1d4C *a);
+void SetFlatItemIndexAndEntryIdFromEntry(LevelEntry *a);
 u32 func_0201e944(s32 a, s32 b, s32 c);
 u32 SetFlatItemIndexAndEntryIdFromId(u32 a);
 u8 func_0201ec88(u32 a);
@@ -70,8 +70,8 @@ u32 func_0201f0f4(u32 a);
 u32 func_0201f118(u32 a);
 u32 func_0201f13c(u32 a);
 u32 func_0201f160(u32 a);
-Unk020adc74C *func_0201f220(u32 a);
-Unk020adc74C *func_0201f280(u32 a);
+BackgroundEntry *func_0201f220(u32 a);
+BackgroundEntry *func_0201f280(u32 a);
 
 extern const u8 data_02026bb4[188];
 extern const u8 data_02026af8[188];

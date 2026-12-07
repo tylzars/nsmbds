@@ -123,7 +123,7 @@ BOOL NetNokonoko::func_ov034_02142c54(s32 a) {
         if (v1 < 0x8000) {
             mUnk_4ac = mUnk_4ac + (mPos.x - mPrevPos.x);
         }
-        mUnk_1d0.func_01ffe778(0, 0);
+        mUnk_1d0.RefreshSideContactFlags(0, 0);
         if ((mUnk_1d0.mContactFlags & (0x15 << mFacing)) != 0) {
             mUnk_4ac = 0;
             mFacing = mFacing ^ 1;

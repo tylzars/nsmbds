@@ -69,7 +69,7 @@ BOOL UnkStruct_0217472c::func_ov059_02173568() {
             if ((u32) v4 < 2) {
                 v5 = v3->mPos.x;
                 Vector v2;
-                func_ov000_020aaf30(&v3->mUnk_1d0, &v2);
+                TryGetTopBounds(&v3->mUnk_1d0, &v2);
                 s32 v6 = mPos.x;
                 if (v5 + v2.x > v6 - 0x10000 && v5 + v2.y < v6 + 0x10000) {
                     if (((SlotPlayer *) v3)->TryClaimForApproach() != 0) {

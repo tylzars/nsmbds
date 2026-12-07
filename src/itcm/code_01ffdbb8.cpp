@@ -7,15 +7,15 @@
 #include "main/code_02019c88.h"
 #include "main/code_02025a44.h"
 
-void TileContact::func_01ffe0a8(u32 b, u32 c) {
-    u32 d;
-    u8 e;
+void TileContact::KeepBestSideTile(u32 tileValue, u32 side) {
+    u32 tileKey;
+    u8 rank;
 
-    d = b & 0xf0ff;
-    e = data_ov000_020c2598[d >> 12];
-    if (mUnk_a4[c] > e) {
-        mUnk_a4[c] = e;
-        mUnk_a0[c] = d;
+    tileKey = tileValue & 0xf0ff;
+    rank = data_ov000_020c2598[tileKey >> 12];
+    if (mSideTileRanks[side] > rank) {
+        mSideTileRanks[side] = rank;
+        mSideTileValues[side] = tileKey;
     }
 }
 

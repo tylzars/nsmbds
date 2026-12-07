@@ -148,13 +148,13 @@ UnkStruct_02128218::~UnkStruct_02128218() {}
 void UnkStruct_02128218::func_ov130_021281a8(s32 a) {
     InitMovingWidget(1, data_ov130_02138a30[a][0], data_ov130_02138a30[a][1], data_ov130_02138a24[a][0],
                      data_ov130_02138a24[a][1]);
-    mUnk_40 = data_ov130_02137c28[a];
+    mImageIndex = data_ov130_02137c28[a];
 }
 
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
 void UnkStruct_02128218::DrawItem() {
-    AddOamEntriesToSecondList(data_02042590[mUnk_40 + mIsAlternateImage], mPosX, mPosY);
+    AddOamEntriesToSecondList(data_02042590[mImageIndex + mIsAlternateImage], mPosX, mPosY);
 }
 
 BOOL UnkStruct_02128218::func_ov130_02128134() {

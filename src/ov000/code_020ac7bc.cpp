@@ -49,7 +49,7 @@ u32 TileContact::FindTopContacts(u32 a, s32 b) {
     e = 0;
     r = 0;
     h = 0;
-    if (!func_ov000_020aaf30(this, &o2)) {
+    if (!TryGetTopBounds(this, &o2)) {
         return 0;
     }
     o3 = *mPosition;
@@ -107,7 +107,7 @@ u32 TileContact::FindTopContacts(u32 a, s32 b) {
                     o4.x = k;
                     o4.y = n->mTopLeft.mY;
                     o4.z = 0;
-                    func_ov000_020aad48(0, 0, 0, &o4);
+                    CollectCoinTile(0, 0, 0, &o4);
                 }
                 h = 0x400000;
                 n->mScanFlags |= 4;

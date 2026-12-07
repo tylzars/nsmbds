@@ -75,7 +75,7 @@ BOOL IronBall::func_ov121_0218cd6c() {
         if (mGroupId != 0 && mStartRequested == 0) {
             AdvanceVelocityY();
             mPos.y = mPos.y + mVelocity.y;
-            if (mUnk_1d0.func_ov000_020a917c() != 0) {
+            if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
                 mVelocity.y = 0;
             }
             return TRUE;
@@ -84,7 +84,7 @@ BOOL IronBall::func_ov121_0218cd6c() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         mPrevBits = mUnk_1d0.mContactFlags & 0x1f40;
-        mUnk_1d0.func_ov000_020a917c();
+        mUnk_1d0.RefreshTopContactWithLine();
         if (mUnk_4a4 != 0) {
             DecayVelocityOnGround(0x300, 0x1000, 0x800);
             if (mVelocity.y == 0) {
@@ -116,7 +116,7 @@ BOOL IronBall::func_ov121_0218cd6c() {
         } else if (mVelocity.x < 0) {
             mFacing = 1;
         }
-        mUnk_1d0.func_01ffe778(0, 0);
+        mUnk_1d0.RefreshSideContactFlags(0, 0);
         if ((mUnk_1d0.mContactFlags & (0x15 << mFacing)) != 0) {
             if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
                 mUnk_4a4 = 1;
@@ -243,7 +243,7 @@ s32 IronBall::TryInitOnCreate() {
     mCollider.mUnk_aa = 1;
     mCollider.AddToColliderList();
     mUnk_1d0.SetBoundsFromObject(this, &data_ov121_0218decc, &data_ov121_0218debc, &data_ov121_0218dedc, 0);
-    mUnk_1d0.func_ov000_020a917c();
+    mUnk_1d0.RefreshTopContactWithLine();
     mPrevBits = mUnk_1d0.mContactFlags & 0x1f40;
     if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
         mUnk_4a4 = 0;

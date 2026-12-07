@@ -8,7 +8,7 @@ class UnkStruct_020d2264;
 class UnkStruct_020e67ec;
 class WorldMapCamera;
 
-extern s32 gWorldMapCameraOffsetDirections[8][2];
+extern s32 gWorldMapCameraShakeDirections[8][2];
 
 extern s32 gSineByDegree[450];
 extern u32 data_ov008_020e952c[];

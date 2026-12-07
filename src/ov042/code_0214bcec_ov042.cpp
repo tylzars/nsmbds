@@ -687,7 +687,7 @@ miss:
         BOOL isParamVelocity = mCurrentFunc == paramVelocityFunc;
         if (isParamVelocity) {
             sideValue = data_ov000_020c4ec4[mFacing ^ 1];
-            mUnk_1d0.func_01ffe778((u32 *) &sideValue, 0);
+            mUnk_1d0.RefreshSideContactFlags((u32 *) &sideValue, 0);
         }
         mVelocity.x = 0;
         mVelocity.y = 0;

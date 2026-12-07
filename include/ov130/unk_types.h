@@ -193,7 +193,7 @@ public:
     BOOL func_ov130_021365c8(s32 a);
     void func_ov130_02136630(s32 a, s32 b, s32 c, s32 d);
 
-    /* 40 */ s32 mUnk_40;
+    /* 40 */ s32 mImageIndex;
     /* 44 */ s32 mUnk_44;
 };
 
@@ -206,7 +206,7 @@ public:
     BOOL func_ov130_02136424();
     void func_ov130_021364a0(s32 a, s32 b, s32 c);
 
-    /* 20 */ s32 mUnk_20;
+    /* 20 */ s32 mImageIndex;
 };
 
 class UnkStruct_02124000 : public MovingWidget {
@@ -241,7 +241,7 @@ public:
     /* 50 */ s32 mUnk_50;
     /* 54 */ s32 mUnk_54;
     /* 58 */ s32 mUnk_58;
-    /* 5c */ u16 mUnk_5c;
+    /* 5c */ u16 mImageIndex;
 };
 
 class UnkStruct_021241bc : public MovingWidget {
@@ -257,7 +257,7 @@ public:
     /* 44 */ s32 mUnk_44;
     /* 48 */ s32 mUnk_48;
     /* 4c */ s32 mUnk_4c;
-    /* 50 */ u16 mUnk_50;
+    /* 50 */ u16 mImageIndex;
     /* 52 */ u8 mUnk_52;
 };
 
@@ -269,7 +269,7 @@ public:
     BOOL func_ov130_021275d8();
     void func_ov130_0212764c(s32 a);
 
-    /* 40 */ s32 mUnk_40;
+    /* 40 */ s32 mImageIndex;
 };
 
 class UnkStruct_02127570 : public MovingWidget {
@@ -293,7 +293,7 @@ public:
     BOOL func_ov130_02128134();
     void func_ov130_021281a8(s32 a);
 
-    /* 40 */ s32 mUnk_40;
+    /* 40 */ s32 mImageIndex;
 };
 
 class UnkStruct_021389d0 : public UnkStruct_02126a38 {
@@ -472,7 +472,7 @@ public:
     void func_ov130_021321bc(s32 a);
 
     /* 40 */ s32 mUnk_40;
-    /* 44 */ u8 mUnk_44;
+    /* 44 */ u8 mImageIndex;
     /* 45 */ u8 pad_45[0x3];
 };
 

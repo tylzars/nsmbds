@@ -130,7 +130,7 @@ BOOL SegmentChain::TryFindCarried() {
                 if ((u32) slot < 2) {
                     ownerX = owner->mPos.x;
                     Vector ownerRange;
-                    func_ov000_020aaf30(&owner->mUnk_1d0, &ownerRange);
+                    TryGetTopBounds(&owner->mUnk_1d0, &ownerRange);
                     if (ownerX + ownerRange.x > mPos.x - 0x10000) {
                         if (ownerX + ownerRange.y < mPos.x + 0x10000) {
                             if (((SlotPlayerState *) owner)->TryClaimForApproach() == 0) {

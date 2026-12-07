@@ -47,7 +47,7 @@ s32 gSineByDegree[450] = {
     3396,  3435,  3474,  3511,  3547,  3582,  3617,  3650,  3681,  3712,  3742,  3770,  3798,  3824,  3849,  3873,
     3896,  3917,  3937,  3956,  3974,  3991,  4006,  4021,  4034,  4046,  4056,  4065,  4074,  4080,  4086,  4090,
     4094,  4095};
-s32 gWorldMapCameraOffsetDirections[8][2] = {{0, 1}, {1, 1}, {1, 0}, {1, -1}, {0, -1}, {-1, -1}, {-1, 0}, {-1, 1}};
+s32 gWorldMapCameraShakeDirections[8][2] = {{0, 1}, {1, 1}, {1, 0}, {1, -1}, {0, -1}, {-1, -1}, {-1, 0}, {-1, 1}};
 
 inline Vector::Vector() {}
 inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
@@ -249,8 +249,8 @@ s32 WorldMapCamera::AdvanceOnExecute() {
     if (h != 0) {
         u32 i = AdvanceRandomAndSetCaller();
         i = ((i & 0x7fff) << 3) >> 15;
-        c.x = h * gWorldMapCameraOffsetDirections[i][0];
-        c.y = h * gWorldMapCameraOffsetDirections[i][1];
+        c.x = h * gWorldMapCameraShakeDirections[i][0];
+        c.y = h * gWorldMapCameraShakeDirections[i][1];
         c.z = 0;
         MTX_MultVec43(&c, &data_0208b6e8, &c);
         a.func_ov000_020a0aac_inline(c);

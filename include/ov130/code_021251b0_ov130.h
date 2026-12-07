@@ -8,7 +8,6 @@ struct NNSG3dResFileHeader;
 struct NNSG3dResMdl;
 struct NNSG3dResTex;
 
-
 NNSG3dResMdl *FindModelAndTextureUnguarded(NNSG3dResFileHeader *a, s32 b, NNSG3dResTex **c);
 s32 FindOrAddMatrix(Unk020247c8 *records, s32 *usedCountPointer, s32 *matrix);
 void AddOamEntriesToSecondList(void *entries, s32 anchorColumn, s32 anchorRow);

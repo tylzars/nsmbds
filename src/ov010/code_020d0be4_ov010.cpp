@@ -456,7 +456,7 @@ BOOL ContentObject::TryGiveToPlayer() {
 
 void ContentObject::EndIfCenterInTile() {
     Vector vectorSum = ComputeVectorSum(&mPos, &mCenterOffset);
-    if (func_ov000_020a75cc(vectorSum.x, vectorSum.y) != 0) {
+    if (GetSolidBitsAtPosition(vectorSum.x, vectorSum.y) != 0) {
         Vector centerPos;
         centerPos.x = mPos.x;
         centerPos.y = mPos.y;
@@ -589,7 +589,7 @@ void ContentObject::AdvanceDropUntilContact() {
         return;
     }
     if (mDropStep == 1) {
-        u32 contactBits = mUnk_1d0.func_ov000_020a917c();
+        u32 contactBits = mUnk_1d0.RefreshTopContactWithLine();
         if (this->RefreshFallSlowdown(&mPos, -0x280) == 0) {
             mTargetVelocity.y = -0x8000;
         }
@@ -612,7 +612,7 @@ void ContentObject::AdvanceDropUntilContact() {
         return;
     }
     if (mDropStep == 2) {
-        u32 contactBits = mUnk_1d0.func_ov000_020a917c();
+        u32 contactBits = mUnk_1d0.RefreshTopContactWithLine();
         if (this->RefreshFallSlowdown(&mPos, -0x280) == 0) {
             mTargetVelocity.y = -0x8000;
         }
@@ -629,7 +629,7 @@ void ContentObject::AdvanceDropUntilContact() {
         }
         return;
     }
-    if (mUnk_1d0.func_ov000_020a917c() != 0) {
+    if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
         mVelocity.y = 0;
         mVerticalAcceleration = -0x300;
         StartEndTimerWhenTwoSlots();
@@ -1201,7 +1201,7 @@ BOOL ContentObject::AdvanceGrowTileTrail() {
                 mTargetPosY = rowBase - 0x10000;
                 mModelVisible = 0;
                 mDrawFlags = 0x10;
-                if (mUnk_1d0.func_ov000_020a917c() != 0) {
+                if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
                     CreateEmittersAtOffsetY(1);
                     this->RequestEnd();
                 }

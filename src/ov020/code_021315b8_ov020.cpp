@@ -341,13 +341,13 @@ BOOL UnkStruct_021331e8::func_ov020_02131c54() {
             if (mUnk_4d4 == 0) {
                 if (mVelocity.y < 0) {
                     s32 a = 0;
-                    if (mUnk_1d0.func_ov000_020a917c()) {
+                    if (mUnk_1d0.RefreshTopContactWithLine()) {
                         a = 1;
                     }
                     if (mUnk_1d0.RefreshContactFlags(0)) {
                         a = 1;
                     }
-                    if (mUnk_1d0.func_01ffe778(0, 0)) {
+                    if (mUnk_1d0.RefreshSideContactFlags(0, 0)) {
                         a = 1;
                     }
                     if (a == 0) {
@@ -515,7 +515,7 @@ BOOL UnkStruct_021331e8::AdvanceNormalState() {
         }
         if (mUnk_4d8 == 0) {
             Vector v1(mPos);
-            if (func_ov000_020a76d4(v1.x, v1.y + 0x10000)) {
+            if (IsSolidAtWrappedPosition(v1.x, v1.y + 0x10000)) {
                 mUnk_4ea = 8;
             }
         }

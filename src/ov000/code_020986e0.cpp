@@ -592,12 +592,12 @@ BOOL ReactiveObject::func_ov000_020a0048(SlotPlayer *a) {
 
 BOOL ReactiveObject::func_ov000_0209ff98() {
     s32 v = data_ov000_020c4ec4[mFacing];
-    mUnk_1d0.func_01ffe778((u32 *) &v, 0);
+    mUnk_1d0.RefreshSideContactFlags((u32 *) &v, 0);
     if (mFlags & 0x8000) {
         Vector t(mPos);
         Vec3 *w = (Vec3 *) ((s32 *) &t + 1);
         VEC_Add(w, &mCenterOffset, w);
-        if (func_ov000_020a76d4(t.x, t.y)) {
+        if (IsSolidAtWrappedPosition(t.x, t.y)) {
             return TRUE;
         }
     }
@@ -733,7 +733,7 @@ BOOL ReactiveObject::AdvanceThrownReverseKeepSpeedState() {
     BOOL f = data_02085a84 != 0;
     if (f) {
         Vector v = ComputeVectorSum(&mPos, &mCenterOffset);
-        if (func_ov000_020a76d4(v.x, v.y)) {
+        if (IsSolidAtWrappedPosition(v.x, v.y)) {
             func_v55();
             return TRUE;
         }
@@ -869,7 +869,7 @@ void ReactiveObject::StartSlide() {
         a = mPos.y + mCenterOffset.y;
         v.mX = mPos.x + mCenterOffset.x + k * 0x10000;
         v.mY = a;
-        if (func_ov000_020a76d4(v.mX, v.mY)) {
+        if (IsSolidAtWrappedPosition(v.mX, v.mY)) {
             u32 t = mPos.x + mCenterOffset.x & 0xffff;
             if (t > 0x400 && t <= 0x8000) {
                 s32 d = mVelocity.x;
@@ -923,7 +923,7 @@ BOOL ReactiveObject::AdvanceSlideState() {
     BOOL f = data_02085a84 != 0;
     if (f) {
         Vector v = ComputeVectorSum(&mPos, &mCenterOffset);
-        if (func_ov000_020a76d4(v.x, v.y)) {
+        if (IsSolidAtWrappedPosition(v.x, v.y)) {
             func_v55();
             return TRUE;
         }
@@ -3771,7 +3771,7 @@ void ReactiveObject::func_v58() {
 s32 ReactiveObject::RefreshSurfaceVelocity() {
     mUnk_3ea = 0;
     mUnk_3eb = 0;
-    s32 probeResult = mUnk_1d0.func_ov000_020a917c();
+    s32 probeResult = mUnk_1d0.RefreshTopContactWithLine();
     if (mUnk_1d0.mContactFlags & 0x1f40) {
         if (mUnk_1d0.GetBestTileType() == 0x3000) {
             mUnk_3ea = 1;
@@ -3779,7 +3779,7 @@ s32 ReactiveObject::RefreshSurfaceVelocity() {
         if (mUnk_1d0.GetBestTileType() == 0x1000) {
             mUnk_3eb = 1;
         }
-        Vector *surfaceVelocity = &mUnk_1d0.mUnk_54;
+        Vector *surfaceVelocity = &mUnk_1d0.mSurfaceVelocity;
         mSurfaceVelocity.x = surfaceVelocity->x;
         mSurfaceVelocity.y = surfaceVelocity->y;
         mSurfaceVelocity.z = surfaceVelocity->z;
@@ -3794,11 +3794,11 @@ s32 ReactiveObject::RefreshSurfaceVelocity() {
 s32 ReactiveObject::func_ov000_02099040() {
     u8 i = (u32) ((mPos.x - mUnk_1d0.mPrevPos.mX) & 0x80000000) >> 31;
     s32 v = data_ov000_020c4ec4[i];
-    s32 r = mUnk_1d0.func_ov000_020a915c(&v, 0);
+    s32 r = mUnk_1d0.RefreshSideContactFlagsAndStorePrev(&v, 0);
     v = data_ov000_020c4ec4[(u8) (i ^ 1)];
-    mUnk_1d0.func_ov000_020a915c(&v, 0x40000000);
+    mUnk_1d0.RefreshSideContactFlagsAndStorePrev(&v, 0x40000000);
     if (mPushedSideBits & 3) {
-        mUnk_1d0.func_ov000_020a915c(&v, 0);
+        mUnk_1d0.RefreshSideContactFlagsAndStorePrev(&v, 0);
     }
     return r;
 }

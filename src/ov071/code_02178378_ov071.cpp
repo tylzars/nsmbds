@@ -233,8 +233,8 @@ BOOL Kabochan::func_ov071_0217892c(s32 a) {
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        u32 v1 = mUnk_1d0.func_ov000_020a917c();
-        u32 v2 = mUnk_1d0.func_01ffe778((u32 *) &mVelocity.x, 0);
+        u32 v1 = mUnk_1d0.RefreshTopContactWithLine();
+        u32 v2 = mUnk_1d0.RefreshSideContactFlags((u32 *) &mVelocity.x, 0);
         if (v1 != 0) {
             mVelocity.y = 0;
         }
@@ -260,7 +260,7 @@ BOOL Kabochan::func_ov071_02178824(s32 a) {
         AdvanceVelocityY();
         Vector v1(0, mVelocity.y, 0);
         AddPosVector(&v1);
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
         mKabochanNsbmdAndNsbca.mUnk_90.func_0201feb8();

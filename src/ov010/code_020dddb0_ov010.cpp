@@ -458,7 +458,7 @@ BOOL UnkStruct_021261d4::AdvanceGroundMove() {
                 mPos.x = mPrevPos.x;
                 mPos.y = mPrevPos.y;
                 mPos.z = mPrevPos.z;
-                mUnk_1d0.func_ov000_020a917c();
+                mUnk_1d0.RefreshTopContactWithLine();
                 SetCurrentFunc(func_ov010_02126194_inline());
                 return 1;
             }

@@ -529,7 +529,7 @@ BOOL Moray::AdvanceChasePlayer() {
             }
             AdvancePosByVelocity();
         }
-        mUnk_1d0.func_01ffe778(0, 0);
+        mUnk_1d0.RefreshSideContactFlags(0, 0);
         if (mBoundToRect != 0) {
             TryWrapToHomePos();
         }

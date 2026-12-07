@@ -242,7 +242,7 @@ BOOL Battan::func_ov034_021444b0() {
         func_ov034_021449c4();
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         } else {
             mPos.x = mPrevPos.x;
@@ -251,7 +251,7 @@ BOOL Battan::func_ov034_021444b0() {
             mPos.x = mPrevPos.x;
             SetCurrentFunc(&data_ov034_021454c4);
         }
-        if (mUnk_1d0.func_01ffe778(0, 0) != 0) {
+        if (mUnk_1d0.RefreshSideContactFlags(0, 0) != 0) {
             SetCurrentFunc(&data_ov034_021454c4);
         }
         mUnk_508 = mUnk_508 + 1;
@@ -286,10 +286,10 @@ BOOL Battan::func_ov034_021443b8() {
         func_ov034_021449c4();
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        mUnk_1d0.func_01ffe778(0, 0);
+        mUnk_1d0.RefreshSideContactFlags(0, 0);
         if (AdvanceRotationToLimit(data_ov000_020c4ec8, data_ov000_020c4ed0) != 0) {
             if (mUnk_516 != 0) {
                 SetCurrentFunc(&data_ov034_02145524);
@@ -313,7 +313,7 @@ BOOL Battan::func_ov034_02144278() {
         func_ov034_021449c4();
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         } else {
             mPos.x = mPrevPos.x;
@@ -322,7 +322,7 @@ BOOL Battan::func_ov034_02144278() {
             mPos.x = mPrevPos.x;
             SetCurrentFunc(&data_ov034_021454c4);
         }
-        if (mUnk_1d0.func_01ffe778(0, 0) != 0) {
+        if (mUnk_1d0.RefreshSideContactFlags(0, 0) != 0) {
             SetCurrentFunc(&data_ov034_021454c4);
         }
         s32 v1 = 0;
@@ -374,10 +374,10 @@ BOOL Battan::func_ov034_02144030() {
         }
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        mUnk_1d0.func_01ffe778(0, 0);
+        mUnk_1d0.RefreshSideContactFlags(0, 0);
         mRotation.mAngleX = mRotation.mAngleX + 0x400;
         if (mUnk_506 == 0 && mRotation.mAngleX >= 0x3000) {
             mUnk_50c = 1;
@@ -419,10 +419,10 @@ BOOL Battan::func_ov034_02143f0c() {
         func_ov034_02144794();
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        mUnk_1d0.func_01ffe778(0, 0);
+        mUnk_1d0.RefreshSideContactFlags(0, 0);
         if (mUnk_506 != 0) {
             mUnk_506 = mUnk_506 - 1;
             if (mUnk_506 < 0x22) {
@@ -453,10 +453,10 @@ BOOL Battan::func_ov034_02143db0() {
         }
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        mUnk_1d0.func_01ffe778(0, 0);
+        mUnk_1d0.RefreshSideContactFlags(0, 0);
         mRotation.mAngleX = mRotation.mAngleX - 0x100;
         if (mRotation.mAngleX <= 0) {
             mRotation.mAngleX = 0;
@@ -487,7 +487,7 @@ BOOL Battan::func_ov034_02143d08() {
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
         if (IsPlayerWithinDistance(0x48000) != 0) {
@@ -535,7 +535,7 @@ BOOL Battan::func_ov034_02143ad0() {
         }
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
         mRotation.mAngleX = mRotation.mAngleX + 0x400;
@@ -574,7 +574,7 @@ BOOL Battan::func_ov034_021439a8() {
         func_ov034_02144794();
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
         if (mUnk_506 != 0) {
@@ -604,7 +604,7 @@ BOOL Battan::func_ov034_021438b4() {
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
         mRotation.mAngleX = mRotation.mAngleX - 0x100;

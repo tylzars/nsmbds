@@ -149,7 +149,7 @@ BOOL UnkStruct_02178b04::func_ov066_02178468(s32 a) {
         AdvancePosByVelocity();
         Vector *v7 = &data_ov000_020caed8[v4];
         mPos.x = mPos.x + v7->x;
-        mUnk_1d0.func_01fff93c(0);
+        mUnk_1d0.RefreshTopContactFlags(0);
         func_02043604(&mRotation.mAngleY, func_02043b6c(v1[0], -v1[1]), 0x10, 0x200);
         mUnk_3f4[0].mUnk_90.func_0201feb8();
         mUnk_3f4[1].mUnk_90.func_0201feb8();
@@ -281,7 +281,7 @@ BOOL UnkStruct_02178b04::func_ov066_02177dc8(s32 a) {
         AdvancePosByVelocity();
         Vector *v7 = &data_ov000_020caed8[v4];
         mPos.x = mPos.x + v7->x;
-        mUnk_1d0.func_01fff93c(0);
+        mUnk_1d0.RefreshTopContactFlags(0);
         if (mVelocity.x == mTargetVelocity.x) {
             func_ov066_02177fd8(v4);
         }
@@ -368,7 +368,7 @@ BOOL UnkStruct_02178b04::func_ov066_02177ac8(s32 a) {
         AdvancePosByVelocity();
         Vector *v7 = &data_ov000_020caed8[v5];
         mPos.x = mPos.x + v7->x;
-        mUnk_1d0.func_01fff93c(0);
+        mUnk_1d0.RefreshTopContactFlags(0);
         if (mVelocity.x == mTargetVelocity.x) {
             func_ov066_02177fd8(v5);
         }

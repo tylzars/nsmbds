@@ -125,7 +125,7 @@ BOOL UnkStruct_02146734::func_ov040_02143634() {
         }
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
         s32 b;
@@ -175,7 +175,7 @@ BOOL UnkStruct_02146734::func_ov040_02143550() {
             mUnk_3f4.mUnk_90.func_0201feb8();
             AdvanceVelocityY();
             AdvancePositionByAngle();
-            if (mUnk_1d0.func_ov000_020a917c() != 0) {
+            if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
                 if (mUnk_524 == 1) {
                     func_ov040_02142b2c();
                 }
@@ -259,7 +259,7 @@ BOOL UnkStruct_02146734::func_ov040_02143190() {
             case 2:
                 AdvanceVelocityY();
                 AdvancePositionByAngle();
-                if (mUnk_1d0.func_ov000_020a917c() != 0) {
+                if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
                     mVelocity.x = 0;
                     mVelocity.y = 0;
                     StartSoundId(55, &mPos);

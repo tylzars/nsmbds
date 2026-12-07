@@ -143,7 +143,7 @@ BOOL Hanabi::func_ov026_0213d500() {
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             mUnk_4f1 = 1;
             mVelocity.y = 0;
         } else if (mUnk_4f1 != 0) {
@@ -151,11 +151,11 @@ BOOL Hanabi::func_ov026_0213d500() {
             mPos.x = mPrevPos.x;
             mPos.y = mPrevPos.y;
             mPos.z = mPrevPos.z;
-            mUnk_1d0.func_ov000_020a917c();
+            mUnk_1d0.RefreshTopContactWithLine();
             SetCurrentFunc(func_ov026_0213bf00_inline1());
             return TRUE;
         }
-        if (mUnk_1d0.func_01ffe778(0, 0) != 0) {
+        if (mUnk_1d0.RefreshSideContactFlags(0, 0) != 0) {
             SetCurrentFunc(func_ov026_0213bf00_inline2());
             return TRUE;
         }
@@ -177,7 +177,7 @@ BOOL Hanabi::func_ov026_0213d2b4() {
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
         s32 v2 = data_ov000_020c4ed0[mFacing];
@@ -235,7 +235,7 @@ BOOL Hanabi::func_ov026_0213cfe0() {
         mUnk_4e4 = func_02022890(mUnk_4e4, 0xb1, mUnk_4cc, 0, 0, 0, 0);
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             u8 v1 = func_ov000_0209acd4(this, &mPos);
             mVelocity.y = 0;
             mUnk_4e8 = 0x18000;
@@ -262,14 +262,14 @@ BOOL Hanabi::func_ov026_0213cd88() {
         mUnk_4e4 = func_02022890(mUnk_4e4, 0xb1, mUnk_4cc, 0, 0, 0, 0);
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
         if (mUnk_4ec < 0x30) {
             SetCurrentFunc(func_ov026_0213bf00_inline12());
             return TRUE;
         }
-        if (mUnk_1d0.func_01ffe778(0, 0) != 0) {
+        if (mUnk_1d0.RefreshSideContactFlags(0, 0) != 0) {
             mUnk_4f1 = 0x20;
             mUnk_4e8 = 0x30000;
             SetCurrentFunc(func_ov026_0213bf00_inline13());
@@ -323,7 +323,7 @@ BOOL Hanabi::func_ov026_0213cc44() {
         mUnk_4e4 = func_02022890(mUnk_4e4, 0xb1, mUnk_4cc, 0, 0, 0, 0);
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
         if (mUnk_4ec == 0) {

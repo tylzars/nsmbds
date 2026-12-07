@@ -1,116 +1,116 @@
 #include "ov000/code_020a6c28.h"
 #include "ov000/code_020a94c8.h"
 
-u32 TileContact::func_01ffe778(u32 *b, u32 c) {
-    u32 e;
-    u32 d;
-    s32 f;
-    u32 g;
-    s32 h;
-    s32 i;
-    mUnk_b0 &= ~0xc;
+u32 TileContact::RefreshSideContactFlags(u32 *velocityPtr, u32 extraFlags) {
+    u32 result;
+    u32 requestFlags;
+    s32 side;
+    u32 resultPart;
+    s32 horizontalVelocity;
+    s32 clearedBits;
+    mDamageFlags &= ~0xc;
     mUnk_a8 &= ~2;
-    e = 0;
+    result = 0;
     mAttachedTo[2] = NULL;
-    if (b != 0) {
-        h = *b;
+    if (velocityPtr != 0) {
+        horizontalVelocity = *velocityPtr;
     } else {
-        h = mVelocity->x;
+        horizontalVelocity = mVelocity->x;
     }
-    if (h < 0) {
-        f = 1;
+    if (horizontalVelocity < 0) {
+        side = 1;
     } else {
-        f = 0;
+        side = 0;
     }
     if (mSideBounds != 0) {
-        d = mSideBounds->mFlags | c;
+        requestFlags = mSideBounds->mFlags | extraFlags;
         if (data_ov000_020cab18 != 0) {
-            d &= ~0x1800;
+            requestFlags &= ~0x1800;
         }
-        *(mUnk_a4 + f + 2) = mUnk_a4[f];
-        mUnk_a4[f] = 0x10;
-        mUnk_a0[f] = 0;
-        switch (d & 1) {
+        *(mSideTileRanks + side + 2) = mSideTileRanks[side];
+        mSideTileRanks[side] = 0x10;
+        mSideTileValues[side] = 0;
+        switch (requestFlags & 1) {
             case 0:
-                e = func_01ffe730(mSideBounds, f, d);
+                result = ProbeSideTilePoint(mSideBounds, side, requestFlags);
                 break;
 
             case 1:
-                e = func_01ffe660(mSideBounds, f, d);
+                result = ProbeSideTileSpan(mSideBounds, side, requestFlags);
                 break;
         }
 
-        if ((d & 0x200) == 0) {
-            g = (this->*data_ov000_020cabfc)(d, f, 0);
-            if (g != 0) {
-                i = e & ~(0x15 << f);
-                e = i | g;
+        if ((requestFlags & 0x200) == 0) {
+            resultPart = (this->*data_ov000_020cabfc)(requestFlags, side, 0);
+            if (resultPart != 0) {
+                clearedBits = result & ~(0x15 << side);
+                result = clearedBits | resultPart;
             }
         }
     }
-    if (mUnk_b0 & 0x80) {
-        mUnk_b0 &= ~0x8c;
+    if (mDamageFlags & 0x80) {
+        mDamageFlags &= ~0x8c;
     }
-    mContactFlags &= ~(0x15 << f);
-    mContactFlags |= e & ~0x80000000;
-    return e & ~0x80000000;
+    mContactFlags &= ~(0x15 << side);
+    mContactFlags |= result & ~0x80000000;
+    return result & ~0x80000000;
 }
 
-u32 TileContact::func_01ffe730(const TileBoundsRecord *b, u32 c, u32 d) {
-    u32 e;
-    s32 f;
+u32 TileContact::ProbeSideTilePoint(const TileBoundsRecord *bounds, u32 side, u32 requestFlags) {
+    u32 result;
+    s32 column;
 
-    f = b->mFirst;
-    if (c == 1) {
-        f = -0x1000 - f;
+    column = bounds->mFirst;
+    if (side == 1) {
+        column = -0x1000 - column;
     }
-    e = func_01ffe0e4(f, b->mSecond, d, c, c);
-    if (e & 0xc) {
-        e |= 0x10 << c;
+    result = ProbeSideTile(column, bounds->mSecond, requestFlags, side, side);
+    if (result & 0xc) {
+        result |= 0x10 << side;
     }
-    return e;
+    return result;
 }
 
-u32 TileContact::func_01ffe660(const TileBoundsRecord *b, u32 c, u32 d) {
-    s32 e;
-    u32 h;
-    s32 g;
-    s32 f;
-    s32 j;
-    u32 i;
-    u32 k;
-    f = b->mSecond;
-    e = b->mFirst;
-    if (e < f) {
-        g = e;
+u32 TileContact::ProbeSideTileSpan(const TileBoundsRecord *bounds, u32 side, u32 requestFlags) {
+    s32 column;
+    u32 result;
+    s32 rowStart;
+    s32 rowEnd;
+    s32 sampleCount;
+    u32 fullCount;
+    u32 sampleResult;
+    rowEnd = bounds->mSecond;
+    column = bounds->mFirst;
+    if (column < rowEnd) {
+        rowStart = column;
     } else {
-        g = f;
-        f = e;
+        rowStart = rowEnd;
+        rowEnd = column;
     }
-    h = 0;
-    e = b->mThirdValues[0];
-    i = (j = h);
-    if (c == 1) {
-        e = -0x1000 - e;
+    result = 0;
+    column = bounds->mThirdValues[0];
+    fullCount = (sampleCount = result);
+    if (side == 1) {
+        column = -0x1000 - column;
     }
-    if (g < f) {
+    if (rowStart < rowEnd) {
         do {
-            k = func_01ffe0e4(e, g, d, c, c);
-            h |= k;
-            if (k & 0xc) {
-                i++;
+            sampleResult = ProbeSideTile(column, rowStart, requestFlags, side, side);
+            result |= sampleResult;
+            if (sampleResult & 0xc) {
+                fullCount++;
             }
-            g += 0x10000;
-            j++;
-        } while (g < f);
+            rowStart += 0x10000;
+            sampleCount++;
+        } while (rowStart < rowEnd);
     }
-    k = func_01ffe0e4(e, f, d, c, c);
-    h |= k;
-    if (k & 0xc) {
-        i++;
+    sampleResult = ProbeSideTile(column, rowEnd, requestFlags, side, side);
+    result |= sampleResult;
+    if (sampleResult & 0xc) {
+        fullCount++;
     }
-    if (j + 1 == i) {
-        h |= 0x10 << c;
+    if (sampleCount + 1 == fullCount) {
+        result |= 0x10 << side;
     }
-    return h;
+    return result;
 }

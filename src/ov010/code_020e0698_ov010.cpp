@@ -390,7 +390,7 @@ void UnkStruct_02126428::AdvanceStepsToLanding() {
             mStep = 1;
         }
     } else if (mStep == 1) {
-        u32 contactBits = mUnk_1d0.func_ov000_020a917c();
+        u32 contactBits = mUnk_1d0.RefreshTopContactWithLine();
         RefreshFallSlowdown(&mPos, -0x300);
         BOOL isClear;
         if ((contactBits & 0x1440) != 0) {
@@ -407,7 +407,7 @@ void UnkStruct_02126428::AdvanceStepsToLanding() {
             mStep = 2;
         }
     } else if (mStep == 2) {
-        u32 contactBits = mUnk_1d0.func_ov000_020a917c();
+        u32 contactBits = mUnk_1d0.RefreshTopContactWithLine();
         RefreshFallSlowdown(&mPos, -0x300);
         BOOL isClear = 0;
         if (contactBits == 0) {
@@ -418,7 +418,7 @@ void UnkStruct_02126428::AdvanceStepsToLanding() {
             mUnk_40c.mFlags = 0;
         }
     } else {
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
             mRotation.mAngleX = 0;
             SetCurrentFunc(func_ov010_02126354_inline(), 0);
@@ -873,7 +873,7 @@ BOOL UnkStruct_02126428::AdvanceNormalState() {
     BOOL v1 = data_02085a84 != 0;
     if (v1) {
         Vector v2 = ComputeVectorSum(&mPos, &mCenterOffset);
-        if (func_ov000_020a76d4(v2.x, v2.y)) {
+        if (IsSolidAtWrappedPosition(v2.x, v2.y)) {
             func_v55();
             return 1;
         }

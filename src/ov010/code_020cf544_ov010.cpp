@@ -383,7 +383,7 @@ BOOL UnkStruct_020cf544::func_ov010_020cfe0c() {
             v2 = 1;
         }
         if (v2 == 0) {
-            if (mUnk_1d0.func_01fff93c(0) != 0) {
+            if (mUnk_1d0.RefreshTopContactFlags(0) != 0) {
                 mUnk_508 = 1;
             }
         }

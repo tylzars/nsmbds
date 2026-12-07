@@ -8,105 +8,107 @@
 #include "ov000/code_020a94c8.h"
 #include "ov000/code_020b2408.h"
 
-u32 TileContact::func_01ffe0e4(s32 b, s32 c, u32 d, u32 e, u32 f) {
-    u32 p;
-    s32 i;
-    u16 k;
-    u16 l;
-    s32 m;
-    s32 n;
-    u32 o;
-    s32 h2;
-    Vector *g;
-    u32 q;
-    s32 h;
-    u32 j;
+u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags, u32 side, u32 wallSide) {
+    u32 pushed;
+    s32 sampleColumn;
+    u16 tileColumn;
+    u16 tileRow;
+    s32 tileLeft;
+    s32 tileTop;
+    u32 solidMask;
+    s32 sampleRow;
+    Vector *positionPtr;
+    u32 resultBits;
+    s32 column;
+    u32 tileValue;
     u32 r;
     s32 s;
     s32 t;
 
-    g = mPosition;
-    q = 0;
-    h = g->x;
-    h2 = g->y + c;
-    i = h + b;
-    k = i >> 12;
-    l = -h2 >> 12;
-    m = (k & 0xfff0) << 12;
-    n = -((l & 0xfff0) << 12);
-    p = 0;
-    j = GetTileValueAt(k, l);
-    o = 0x08990000;
+    positionPtr = mPosition;
+    resultBits = 0;
+    column = positionPtr->x;
+    sampleRow = positionPtr->y + rowOffset;
+    sampleColumn = column + columnOffset;
+    tileColumn = sampleColumn >> 12;
+    tileRow = -sampleRow >> 12;
+    tileLeft = (tileColumn & 0xfff0) << 12;
+    tileTop = -((tileRow & 0xfff0) << 12);
+    pushed = 0;
+    tileValue = GetTileValueAt(tileColumn, tileRow);
+    solidMask = 0x08990000;
     if (mContactFlags & 0x200) {
-        o &= ~0x800000;
+        solidMask &= ~0x800000;
     }
     if (data_ov000_020cab18 != 0) {
-        if (j & 0x40000) {
-            j &= ~0x10000;
+        if (tileValue & 0x40000) {
+            tileValue &= ~0x10000;
         }
-        j &= ~0x1c0000;
+        tileValue &= ~0x1c0000;
     }
-    Vector u(m + 0x8000, n - 0x8000, 0);
-    if (j >= 0x28 && j < 0x2b) {
-        if (d & 0x200000) {
-            gTileMapView->QueueTileWriteWithTimer(j, k, l);
-        }
-        goto end;
-    }
-    if (j & 0x20000) {
-        if (d & 0x100000) {
-            func_ov000_020aad48(k, l, j, &u);
+    Vector u(tileLeft + 0x8000, tileTop - 0x8000, 0);
+    if (tileValue >= 0x28 && tileValue < 0x2b) {
+        if (requestFlags & 0x200000) {
+            gTileMapView->QueueTileWriteWithTimer(tileValue, tileColumn, tileRow);
         }
         goto end;
     }
-    if ((d & 0x2000) && (j & 0x1c0000) && !(j & 0x20000000)) {
+    if (tileValue & 0x20000) {
+        if (requestFlags & 0x100000) {
+            CollectCoinTile(tileColumn, tileRow, tileValue, &u);
+        }
+        goto end;
+    }
+    if ((requestFlags & 0x2000) && (tileValue & 0x1c0000) && !(tileValue & 0x20000000)) {
         s = 1;
-        if (j & 0x40000) {
+        if (tileValue & 0x40000) {
             s = 0;
         }
-        if (j & 0x80000) {
+        if (tileValue & 0x80000) {
             s = 2;
         }
-        func_ov000_0209e660(m, n, j & 0xff, s, e & 0xff, mOwnerSlot, func_ov000_020a6ca8());
+        func_ov000_0209e660(tileLeft, tileTop, tileValue & 0xff, s, side & 0xff, mOwnerSlot, func_ov000_020a6ca8());
         if (func_ov000_020a6ca8() == 1) {
             func_020200d4(mOwnerSlot, 10);
         }
-        if (d & 0x4000000) {
+        if (requestFlags & 0x4000000) {
             StartSoundId(0x178, &u);
         }
-        q |= 0x10000000;
+        resultBits |= 0x10000000;
         goto end;
     }
-    if (j & 0x40000) {
-        if (j >= 0x20040030) {
+    if (tileValue & 0x40000) {
+        if (tileValue >= 0x20040030) {
             return 0;
         }
-        if (d & 0x400000) {
-            func_ov000_0209e7d0(m, n, j & 0xff, 0, e & 0xff, 0, mOwnerSlot, func_ov000_020a6ca8());
-            q |= 0x80000000;
+        if (requestFlags & 0x400000) {
+            func_ov000_0209e7d0(tileLeft, tileTop, tileValue & 0xff, 0, side & 0xff, 0, mOwnerSlot,
+                                func_ov000_020a6ca8());
+            resultBits |= 0x80000000;
         }
     }
-    if (j & o) {
-        s = func_01ffe0e4_inline(j, d);
+    if (tileValue & solidMask) {
+        s = func_01ffe0e4_inline(tileValue, requestFlags);
         if (s != 0) {
-            if (func_ov000_0209e7d0(m, n, j & 0xff, 1, e & 0xff, 0, mOwnerSlot, func_ov000_020a6ca8()) != 0) {
-                q |= 0x80000000;
+            if (func_ov000_0209e7d0(tileLeft, tileTop, tileValue & 0xff, 1, side & 0xff, 0, mOwnerSlot,
+                                    func_ov000_020a6ca8()) != 0) {
+                resultBits |= 0x80000000;
             }
-            if (d & 0x4000000) {
+            if (requestFlags & 0x4000000) {
                 StartSoundId(0x178, &u);
             }
-            if (d & 0x10000000) {
+            if (requestFlags & 0x10000000) {
                 return 0;
             }
-            if ((j & 0x100) && (d & 0x8000000)) {
+            if ((tileValue & 0x100) && (requestFlags & 0x8000000)) {
                 return 0;
             }
-        } else if ((j & 0x1000000) && (d & 0x1800) && !(u8)(mUnk_a8 & 2)) {
+        } else if ((tileValue & 0x1000000) && (requestFlags & 0x1800) && !(u8) (mUnk_a8 & 2)) {
             u8 v = 0;
             if (mVelocity->x < 0) {
                 v = 1;
             }
-            t = func_ov000_020a5b28(j, k, l, v, mOwnerSlot);
+            t = func_ov000_020a5b28(tileValue, tileColumn, tileRow, v, mOwnerSlot);
             if (t >= 0) {
                 mUnk_a8 |= 2;
                 if (t == 0) {
@@ -114,20 +116,20 @@ u32 TileContact::func_01ffe0e4(s32 b, s32 c, u32 d, u32 e, u32 f) {
                 }
             }
         }
-        if (j & 0x8000000) {
-            if ((j & 0xf) & (1 << (((k & 8) >> 3) + ((l & 8) >> 2)))) {
-                p = 1;
+        if (tileValue & 0x8000000) {
+            if ((tileValue & 0xf) & (1 << (((tileColumn & 8) >> 3) + ((tileRow & 8) >> 2)))) {
+                pushed = 1;
                 r = 0x7000;
             }
         } else {
             r = 0xf000;
-            p = 1;
+            pushed = 1;
         }
-        if (p != 0) {
-            h &= ~0xfff;
-            if (e != 0) {
+        if (pushed != 0) {
+            column &= ~0xfff;
+            if (side != 0) {
                 s = mPosDelta.mX;
-                t = r - (r & i);
+                t = r - (r & sampleColumn);
                 if (s != 0) {
                     s = -s;
                     if (s < 0x2000) {
@@ -139,7 +141,7 @@ u32 TileContact::func_01ffe0e4(s32 b, s32 c, u32 d, u32 e, u32 f) {
                 }
             } else {
                 s = mPosDelta.mX;
-                t = -(i & r);
+                t = -(sampleColumn & r);
                 if (s != 0) {
                     s = -s;
                     if (s > -0x2000) {
@@ -149,49 +151,49 @@ u32 TileContact::func_01ffe0e4(s32 b, s32 c, u32 d, u32 e, u32 f) {
                         t = s;
                     }
                 }
-                h += 0xfffLL;
+                column += 0xfffLL;
             }
-            h += t;
-            if (t != 0 && !(d & 0xc0000000)) {
-                mPosition->x = h;
+            column += t;
+            if (t != 0 && !(requestFlags & 0xc0000000)) {
+                mPosition->x = column;
             }
             if (t != 0) {
-                if (e != 0) {
-                    q |= 2;
+                if (side != 0) {
+                    resultBits |= 2;
                 } else {
-                    q |= 1;
+                    resultBits |= 1;
                 }
             }
-            if (e != 0) {
-                q |= 8;
+            if (side != 0) {
+                resultBits |= 8;
             } else {
-                q |= 4;
+                resultBits |= 4;
             }
-            func_01ffe0a8(j, e);
+            KeepBestSideTile(tileValue, side);
         }
     }
     s = 0;
-    if (j & 0x10000000) {
-        if (j & 4) {
+    if (tileValue & 0x10000000) {
+        if (tileValue & 4) {
             s = 1;
-        } else if (e == f && (j & 3) == f) {
-            if ((e == 0 && mPosDelta.mX > 0) || (e == 1 && mPosDelta.mX < 0)) {
+        } else if (side == wallSide && (tileValue & 3) == wallSide) {
+            if ((side == 0 && mPosDelta.mX > 0) || (side == 1 && mPosDelta.mX < 0)) {
                 s = 1;
             }
         }
     }
     if (s != 0) {
-        if (f != 0) {
-            mUnk_b0 |= 4;
+        if (wallSide != 0) {
+            mDamageFlags |= 4;
         } else {
-            mUnk_b0 |= 8;
+            mDamageFlags |= 8;
         }
-        if (mUnk_b1 < (s8)(u8)j) {
-            mUnk_b1 = (u8)j;
+        if (mDamageKind < (s8) (u8) tileValue) {
+            mDamageKind = (u8) tileValue;
         }
-    } else if (j & 0x08990000) {
-        mUnk_b0 |= 0x80;
+    } else if (tileValue & 0x08990000) {
+        mDamageFlags |= 0x80;
     }
 end:
-    return q;
+    return resultBits;
 }

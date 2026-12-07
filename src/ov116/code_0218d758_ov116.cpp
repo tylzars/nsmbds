@@ -292,7 +292,7 @@ BOOL UnkStruct_0218f17c::func_ov116_0218e2c4(s32 a) {
         mUnk_648.x = mPos.x;
         mUnk_648.y = mPos.y;
         mUnk_648.z = mPos.z;
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             if (mUnk_634 == 0) {
                 Vector z(mPos);
                 mUnk_648.y = z.y - 0x4000;
@@ -546,7 +546,7 @@ s32 UnkStruct_0218f17c::TryInitOnCreate() {
     mCollider.SetupCollider(this, &data_ov116_0218ef98, 0);
     mCollider.AddToColliderList();
     mUnk_1d0.SetBoundsFromObject(this, &data_ov116_0218ef8c, 0, 0, 0);
-    mUnk_1d0.mUnk_24 = 0;
+    mUnk_1d0.mLineAttachment = 0;
     mUnk_6c4 = (mUnk_08 & 1) != 0;
     mUnk_688.mAngleX = mRotation.mAngleX;
     mUnk_688.mAngleY = mRotation.mAngleY;

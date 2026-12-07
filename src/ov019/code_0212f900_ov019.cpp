@@ -365,7 +365,7 @@ void Chorotank::AdvanceIntroDrive() {
             mBodyColliders[i].RefreshBounds();
             mShotColliders[i].RefreshBounds();
         }
-        mUnk_1d0.func_01fff93c(0);
+        mUnk_1d0.RefreshTopContactFlags(0);
         DecayVelocityOnGround(0x300, 0x1000, 0x800);
         if (mScrollLimitTracker.mReachedTarget != 0) {
             if (mIntroStep != 0) {
@@ -444,7 +444,7 @@ void Chorotank::AdvanceAttack() {
             mBodyColliders[i].RefreshBounds();
             mShotColliders[i].RefreshBounds();
         }
-        mUnk_1d0.func_01fff93c(0);
+        mUnk_1d0.RefreshTopContactFlags(0);
         DecayVelocityOnGround(0x300, 0x1000, 0x800);
         AdvanceBodyStates();
         if (mLastBodyIndex != 0) {
@@ -525,7 +525,7 @@ void Chorotank::AdvanceStopForSweep() {
             mBodyColliders[i].RefreshBounds();
             mShotColliders[i].RefreshBounds();
         }
-        mUnk_1d0.func_01fff93c(0);
+        mUnk_1d0.RefreshTopContactFlags(0);
         DecayVelocityOnGround(0x300, 0x1000, 0x800);
         AdvanceBodyStates();
         if (mReadyBodyBits != data_ov019_0213703c[mLastBodyIndex]) {
@@ -552,7 +552,7 @@ void Chorotank::AdvanceSweepAcross() {
             mBodyColliders[i].RefreshBounds();
             mShotColliders[i].RefreshBounds();
         }
-        mUnk_1d0.func_01fff93c(0);
+        mUnk_1d0.RefreshTopContactFlags(0);
         DecayVelocityOnGround(0x300, 0x1000, 0x800);
         AdvanceBodyStates();
         s32 v = mPos.x - func_0200acc4(0);
@@ -592,7 +592,7 @@ void Chorotank::AdvanceStopSweep() {
             mBodyColliders[i].RefreshBounds();
             mShotColliders[i].RefreshBounds();
         }
-        mUnk_1d0.func_01fff93c(0);
+        mUnk_1d0.RefreshTopContactFlags(0);
         DecayVelocityOnGround(0x300, 0x1000, 0x800);
         AdvanceBodyStates();
         if (mVelocity.x != 0) {

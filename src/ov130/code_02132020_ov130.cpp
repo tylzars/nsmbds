@@ -824,7 +824,7 @@ UnkStruct_02132210::~UnkStruct_02132210() {}
 
 void UnkStruct_02132210::func_ov130_021321bc(s32 a) {
     InitMovingWidget(1, data_ov130_02138e30[a], 65, 12, 16);
-    mUnk_44 = data_ov130_02138e34[a];
+    mImageIndex = data_ov130_02138e34[a];
     mUnk_40 = a;
 }
 
@@ -832,7 +832,7 @@ void UnkStruct_02132210::DrawItem() {
     if (IsChoiceOwnIndex() == 0) {
         return;
     }
-    AddOamEntriesToSecondList(data_02042590[mUnk_44 + mIsAlternateImage], mPosX, mPosY);
+    AddOamEntriesToSecondList(data_02042590[mImageIndex + mIsAlternateImage], mPosX, mPosY);
 }
 
 inline UnkStruct_02138f3c::~UnkStruct_02138f3c() {}

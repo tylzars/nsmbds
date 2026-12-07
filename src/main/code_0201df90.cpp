@@ -47,7 +47,7 @@ extern "C" s32 data_0203c6dc[22][4] = {{0, -65536, 0x8000, 0},
 inline Vector::Vector() {}
 
 u32 SetFlatItemIndexAndEntryIdFromId(u32 a) {
-    Unk0201e1d4C *p = GetEntries();
+    LevelEntry *p = GetEntries();
 
     SetFlatItemIndexAndEntryIdFromEntry(&p[GetEntryIndexById((u8) a)]);
     return 1;
@@ -61,7 +61,7 @@ u32 func_0201e944(s32 a, s32 b, s32 c) {
     s32 w;
     s32 h;
     u32 d;
-    Unk0201e1d4C *p;
+    LevelEntry *p;
     s32 i;
     a &= data_02085aa4;
     b = -b;
@@ -69,8 +69,8 @@ u32 func_0201e944(s32 a, s32 b, s32 c) {
     n = GetEntryCount();
     for (i = 0; i < n; i++, p++) {
         f = p->mFlags;
-        x = p->mUnk_00 << 12;
-        y = p->mUnk_02 << 12;
+        x = p->mPosX << 12;
+        y = p->mPosY << 12;
         if (f & 0x80) {
             continue;
         }
@@ -170,7 +170,7 @@ u32 func_0201e944(s32 a, s32 b, s32 c) {
     return 0;
 }
 
-void SetFlatItemIndexAndEntryIdFromEntry(Unk0201e1d4C *a) {
+void SetFlatItemIndexAndEntryIdFromEntry(LevelEntry *a) {
     u8 v = a->mUnk_09;
 
     if (v == 0) {
@@ -233,13 +233,13 @@ u32 func_0201e744(void) {
 }
 
 Vector func_0201e64c(u32 a, s32 b) {
-    Unk0201e1d4C *p = GetEntryById(a);
+    LevelEntry *p = GetEntryById(a);
     Vector r;
     u8 t;
     u8 f;
 
-    r.x = p->mUnk_00 << 12;
-    r.y = -p->mUnk_02 << 12;
+    r.x = p->mPosX << 12;
+    r.y = -p->mPosY << 12;
     r.z = 0;
     t = p->mEntranceType;
     f = p->mFlags;
@@ -283,7 +283,7 @@ Vector func_0201e4d0(s32 a) {
 
 u8 func_0201e4a8(s32 a) {
     u8 r = 0;
-    Unk0201e1d4C *p = GetEntryById(a);
+    LevelEntry *p = GetEntryById(a);
     u32 i = p->mEntranceType;
     if (i < 22) {
         r = data_0203c6c4[i];
@@ -292,7 +292,7 @@ u8 func_0201e4a8(s32 a) {
 }
 
 s32 func_0201e460(s32 a) {
-    Unk0201e1d4C *p = GetEntryById(a);
+    LevelEntry *p = GetEntryById(a);
     u32 v = p->mZoom;
     if (v == 255) {
         return 0;
@@ -309,11 +309,11 @@ s32 func_0201e460(s32 a) {
     return ClampZoom(v << 8);
 }
 
-Unk0201e1d4C *GetEntries(void) {
-    return (Unk0201e1d4C *) data_0208b168[5];
+LevelEntry *GetEntries(void) {
+    return (LevelEntry *) data_0208b168[5];
 }
 
-Unk0201e1d4C *GetEntryById(s32 a) {
+LevelEntry *GetEntryById(s32 a) {
     s32 s = (s8) a;
     if (s < 0) {
         return gSlotEntries[-1 - s];
@@ -326,7 +326,7 @@ s32 GetEntryCount(void) {
 }
 
 s32 GetEntryIndexById(s32 entryId) {
-    Unk0201e1d4C *entry = GetEntries();
+    LevelEntry *entry = GetEntries();
     s32 count = GetEntryCount();
     s32 i;
     for (i = 0; i < count; i++, entry++) {
@@ -339,7 +339,7 @@ s32 GetEntryIndexById(s32 entryId) {
 
 void SetSlotEntryById(s32 entryId, s32 slot) {
     gSlotEntryIds[slot] = entryId;
-    Unk0201e1d4C *entries = GetEntries();
+    LevelEntry *entries = GetEntries();
     s32 index = GetEntryIndexById((u8) entryId);
     gSlotEntries[slot] = entries + index;
 }
@@ -358,8 +358,8 @@ void func_0201e1d4(s32 a, s32 b, s32 c, u8 d, s32 e, u8 f) {
         h = GetContainingRectId(&v);
     }
     data_0208b0cc[c].mEntryId = c;
-    data_0208b0cc[c].mUnk_00 = a >> 16;
-    data_0208b0cc[c].mUnk_02 = -b >> 16;
+    data_0208b0cc[c].mPosX = a >> 16;
+    data_0208b0cc[c].mPosY = -b >> 16;
     data_0208b0cc[c].mUnk_04 = 0;
     data_0208b0cc[c].mUnk_06 = 0;
     data_0208b0cc[c].mUnk_09 = 0;
@@ -463,8 +463,8 @@ u8 gEntryId;
 u8 data_0208b098[4];
 u8 data_0208b08c[4];
 s32 gFlatItemIndex;
-Unk0201e1d4C *gSlotEntries[2];
-Unk0201e1d4C data_0208b0cc[2];
+LevelEntry *gSlotEntries[2];
+LevelEntry data_0208b0cc[2];
 u8 gSlotEntryIds[4];
 PlaneVector data_0208b0b4[2];
 u8 data_0208b090[4];

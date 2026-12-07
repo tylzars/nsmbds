@@ -487,7 +487,7 @@ BOOL Gorem::AdvanceUntilPlayerNear() {
         ApproachTargetVelocityX();
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
             CreateLandingEmitterIfAirborne();
         }
@@ -496,7 +496,7 @@ BOOL Gorem::AdvanceUntilPlayerNear() {
                 SetCurrentFunc(&gWhilePlayerNearFuncEntry);
             }
         }
-        if (mUnk_1d0.func_01ffe778(0, 0) != 0) {
+        if (mUnk_1d0.RefreshSideContactFlags(0, 0) != 0) {
             mVelocity.x = 0;
         }
         StartMoveAwayFromPlayerOnContact();
@@ -515,7 +515,7 @@ BOOL Gorem::AdvanceWhilePlayerNear() {
         ApproachTargetVelocityX();
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
             CreateLandingEmitterIfAirborne();
         }
@@ -524,7 +524,7 @@ BOOL Gorem::AdvanceWhilePlayerNear() {
                 SetCurrentFunc(&gCrouchThenLeapFuncEntry);
             }
         }
-        if (mUnk_1d0.func_01ffe778(0, 0) != 0) {
+        if (mUnk_1d0.RefreshSideContactFlags(0, 0) != 0) {
             mVelocity.x = 0;
         }
         if (IsPlayerNear(0x50000, 0x60000) == 0) {
@@ -566,12 +566,12 @@ BOOL Gorem::AdvanceCrouchThenLeap() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         u8 airborneAtLanding = 0;
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
             airborneAtLanding = mAirborne;
             CreateLandingEmitterIfAirborne();
         }
-        if (mUnk_1d0.func_01ffe778(0, 0) != 0) {
+        if (mUnk_1d0.RefreshSideContactFlags(0, 0) != 0) {
             mVelocity.x = 0;
         }
         if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
@@ -619,7 +619,7 @@ BOOL Gorem::AdvanceLeap() {
     } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             mVelocity.x = 0;
             mVelocity.y = 0;
             SetCurrentFunc(&gLandAnimationFuncEntry);
@@ -628,7 +628,7 @@ BOOL Gorem::AdvanceLeap() {
                 mUnk_5a4.mUnk_4e &= ~0x2000;
             }
         }
-        if (mUnk_1d0.func_01ffe778(0, 0) != 0) {
+        if (mUnk_1d0.RefreshSideContactFlags(0, 0) != 0) {
             mVelocity.x = 0;
         }
         AdvanceRotationIfRotating();
@@ -646,7 +646,7 @@ BOOL Gorem::AdvanceLandAnimation() {
     } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
         if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
@@ -675,7 +675,7 @@ BOOL Gorem::AdvanceHoldThenMatchFacing() {
     } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
             CreateLandingEmitterIfAirborne();
         }
@@ -713,14 +713,14 @@ BOOL Gorem::AdvanceStride() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         BOOL blocked = FALSE;
-        if (mUnk_1d0.func_ov000_020a917c() == 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() == 0) {
             blocked = TRUE;
             mPos.x = mPrevPos.x;
         } else {
             mVelocity.y = 0;
             CreateLandingEmitterIfAirborne();
         }
-        if (mUnk_1d0.func_01ffe778(0, 0) != 0) {
+        if (mUnk_1d0.RefreshSideContactFlags(0, 0) != 0) {
             blocked = TRUE;
         }
         if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
@@ -767,7 +767,7 @@ BOOL Gorem::AdvanceFlipFacingAndRotate() {
     } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
             CreateLandingEmitterIfAirborne();
         }
@@ -791,7 +791,7 @@ BOOL Gorem::AdvanceRotateToZero() {
     } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
             CreateLandingEmitterIfAirborne();
         }
@@ -826,7 +826,7 @@ BOOL Gorem::AdvanceReverseAnimation() {
         }
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
             CreateLandingEmitterIfAirborne();
         }
@@ -860,7 +860,7 @@ BOOL Gorem::AdvanceHoldAfterHeadRemoved() {
     } else {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
         if (mHoldTimer != 0) {

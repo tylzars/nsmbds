@@ -827,7 +827,7 @@ BOOL KoopaJr::AdvanceReady() {
         if ((func_ov000_020991f8() & 1) == 0) {
             mVelocity.y = 0;
             mPos.x = mPrevPos.x;
-            mUnk_1d0.func_ov000_020a917c();
+            mUnk_1d0.RefreshTopContactWithLine();
             if (mRotating == 0) {
                 mFacing = mFacing ^ 1;
                 mRotating = 1;
@@ -888,7 +888,7 @@ BOOL KoopaJr::AdvanceRunAtFixedSpeed() {
         if ((v2 & 1) == 0) {
             mVelocity.y = 0;
             mPos.x = mPrevPos.x;
-            mUnk_1d0.func_ov000_020a917c();
+            mUnk_1d0.RefreshTopContactWithLine();
             if (mRotating == 0) {
                 mFacing = mFacing ^ 1;
                 mRotating = 1;
@@ -990,7 +990,7 @@ BOOL KoopaJr::AdvanceRunTowardPlayer() {
         if ((v2 & 1) == 0) {
             mVelocity.y = 0;
             mPos.x = mPrevPos.x;
-            mUnk_1d0.func_ov000_020a917c();
+            mUnk_1d0.RefreshTopContactWithLine();
             if (mRotating == 0) {
                 mFacing = mFacing ^ 1;
                 mRotating = 1;
@@ -1064,7 +1064,7 @@ BOOL KoopaJr::AdvanceSlowToStop() {
             mVelocity.x = 0;
             mVelocity.y = 0;
             mPos.x = mPrevPos.x;
-            mUnk_1d0.func_ov000_020a917c();
+            mUnk_1d0.RefreshTopContactWithLine();
         }
         if ((v1 & 4) != 0) {
             mVelocity.x = 0;
@@ -1293,7 +1293,7 @@ BOOL KoopaJr::AdvanceGuard() {
             mVelocity.x = 0;
             mVelocity.y = 0;
             mPos.x = mPrevPos.x;
-            mUnk_1d0.func_ov000_020a917c();
+            mUnk_1d0.RefreshTopContactWithLine();
             if (mRotating == 0) {
                 mFacing = mFacing ^ 1;
                 mRotating = 1;
@@ -1362,7 +1362,7 @@ BOOL KoopaJr::AdvanceGuardEnd() {
             mVelocity.x = 0;
             mVelocity.y = 0;
             mPos.x = mPrevPos.x;
-            mUnk_1d0.func_ov000_020a917c();
+            mUnk_1d0.RefreshTopContactWithLine();
             if (mRotating == 0) {
                 mFacing = mFacing ^ 1;
                 mRotating = 1;

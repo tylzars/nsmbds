@@ -118,7 +118,7 @@ u32 TileContact::FindUndersideContacts(u32 a, s32 b) {
                     o5.x = k;
                     o5.y = n->mTopLeft.mY;
                     o5.z = 0;
-                    func_ov000_020aad48(0, 0, 0, &o5);
+                    CollectCoinTile(0, 0, 0, &o5);
                 }
                 h = 0x400000;
                 n->mScanFlags |= 4;
@@ -285,7 +285,7 @@ u32 TileContact::FindSideContacts(u32 a, u32 b, s32 c) {
                     o4.x = k;
                     o4.y = n->mTopLeft.mY;
                     o4.z = 0;
-                    func_ov000_020aad48(0, 0, 0, &o4);
+                    CollectCoinTile(0, 0, 0, &o4);
                 }
                 h = 0x400000;
                 n->mScanFlags |= 4;

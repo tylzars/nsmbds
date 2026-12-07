@@ -6,7 +6,7 @@
 #include "ov000/code_020a6d3c.h"
 #include "main/code_0200aed8.h"
 
-u32 TileContact::func_01ffe8e0(u32 b, s32 c) {
+u32 TileContact::SnapToTopSlope(u32 b, s32 c) {
     u32 z2;
     u32 z;
     s32 y;
@@ -58,10 +58,10 @@ u32 TileContact::func_01ffe8e0(u32 b, s32 c) {
     if (i == 0x80000000 || i == 0x10000) {
         goto fin;
     }
-    if (g != mUnk_94 || q != mUnk_96) {
+    if (g != mSlopeTileColumn || q != mSlopeTileRow) {
         mUnk_b5 = mUnk_b4;
         mUnk_b4 = 0;
-        if (q > mUnk_96) {
+        if (q > mSlopeTileRow) {
             if (data_ov000_020c25c0[p] != data_ov000_020c25c0[i & 0xff]) {
                 j = 0;
             }
@@ -70,7 +70,7 @@ u32 TileContact::func_01ffe8e0(u32 b, s32 c) {
     if ((i & 0xf000) == 0xd000) {
         mUnk_b4 = 1;
     }
-    if (j != 0 && mVelocity->y <= 0 && mUnk_b6 != 0) {
+    if (j != 0 && mVelocity->y <= 0 && mHadSlopeContact != 0) {
         l = 2;
         m = 1;
         f = (f & 0xffff0000) + 0xffff;
@@ -101,7 +101,7 @@ again:
             y = i & 0xff;
             w = data_ov000_020c29d8[y].mUnk_00 + (s32)(((s64)(e & 0xffff) * data_ov000_020c29d8[y].mUnk_04 + 0x800) >> 12);
             if ((f & 0xffff) >= w - 1) {
-                f1 = func_ov000_020aabfc(i, b);
+                f1 = GetSlopeSnapSkipBits(i, b);
                 if (f1 != 0) {
                     k = f1 & 0x8000000;
                     goto done;
@@ -133,24 +133,24 @@ again:
                     mPosition->y = -g1;
                     mSlopeIndex = y;
                     if (y == 10) {
-                        mUnk_b2 = 2;
+                        mUphillKind = 2;
                     } else {
-                        mUnk_b2 = func_ov000_020a7fb4(n);
+                        mUphillKind = IsUphillToward(n);
                     }
                 } else {
                     mSlopeIndex = 10;
-                    mUnk_b2 = 2;
+                    mUphillKind = 2;
                 }
                 TryStoreBestTile(i);
                 if (p != 10) {
                     if (GetSlopeSide() != o) {
-                        mUnk_ac |= 1;
+                        mSlopeSideChangeFlags |= 1;
                     }
                 }
                 if (mBestTileRank == 6) {
                     mVelocity->y = 0;
                 }
-                mUnk_b6 = 1;
+                mHadSlopeContact = 1;
                 goto fin;
             }
         }
@@ -192,13 +192,13 @@ again:
         }
     }
 done:
-    mUnk_b6 = 0;
+    mHadSlopeContact = 0;
 fin:
-    mUnk_94 = g2;
-    mUnk_96 = s;
+    mSlopeTileColumn = g2;
+    mSlopeTileRow = s;
     if (k & 0x200) {
-        if (mUnk_84 == 0) {
-            mUnk_84 = i;
+        if (mTopTileValue == 0) {
+            mTopTileValue = i;
         }
     }
     return k;

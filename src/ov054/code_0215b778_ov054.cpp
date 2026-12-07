@@ -249,7 +249,7 @@ BOOL UnkStruct_0216e058::func_ov054_0215c934(s32 a) {
     }
     if (a == 0x80000 && mUnk_654.RefreshContactFlags(0) != 0) {
         a = 0xc0000;
-    } else if (a == 0xc0000 && mUnk_654.func_01fff93c(0) != 0) {
+    } else if (a == 0xc0000 && mUnk_654.RefreshTopContactFlags(0) != 0) {
         a = 0x80000;
     }
     Vector v1;
@@ -288,11 +288,11 @@ s32 UnkStruct_0216e058::func_ov054_0215c824() {
     for (s32 v3 = 0; v3 < 2; v3++) {
         v1.SetBoundsFromObject(this, 0, 0, (TileBoundsRecord *) &v2, 0);
         u32 v4 = -0x1000;
-        if (v1.func_01ffe778(&v4, 0) != 0) {
+        if (v1.RefreshSideContactFlags(&v4, 0) != 0) {
             return 0;
         }
         v4 = 0x1000;
-        if (v1.func_01ffe778(&v4, 0) != 0) {
+        if (v1.RefreshSideContactFlags(&v4, 0) != 0) {
             return 1;
         }
         v2.y = v2.y - 0x10000;

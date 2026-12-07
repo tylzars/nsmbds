@@ -1234,7 +1234,7 @@ BOOL ThunderJugem::AdvanceSquash() {
         Vector w(*q);
         w.y = mCarryNodePos.y;
         objectBySlot->mPos.func_ov010_02105640_inline(w.x, w.y, w.z);
-        u32 r = mUnk_1d0.func_ov000_020a917c();
+        u32 r = mUnk_1d0.RefreshTopContactWithLine();
         if (r != 0) {
             mVelocity.y = 0;
         }
@@ -1383,7 +1383,7 @@ BOOL ThunderJugem::AdvanceDefeat() {
                 mGroundCheckTimer--;
             }
             if (mGroundCheckTimer == 0) {
-                if (mUnk_1d0.func_ov000_020a917c() != 0) {
+                if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
                     mGroundContactHeight = mPos.y;
                     mGroundContactCount++;
                     mVerticalAcceleration = -0x500;
@@ -1398,7 +1398,7 @@ BOOL ThunderJugem::AdvanceDefeat() {
                         mVelocity.y = MUL_FIXED12_ROUNDED(mVelocity.y, 0xe00);
                     }
                 }
-                if (mUnk_1d0.func_01ffe778(0, 0) != 0) {
+                if (mUnk_1d0.RefreshSideContactFlags(0, 0) != 0) {
                     mVelocity.x = -mVelocity.x;
                 }
                 if (mGroundContactCount >= 3) {
@@ -1409,7 +1409,7 @@ BOOL ThunderJugem::AdvanceDefeat() {
                 }
             }
         } else {
-            mUnk_1d0.func_ov000_020a917c();
+            mUnk_1d0.RefreshTopContactWithLine();
             s32 t = mUnk_4ac.mY - 0x1000;
             if (t <= -0x8000) {
                 t = -0x8000;

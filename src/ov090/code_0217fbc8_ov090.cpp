@@ -101,7 +101,7 @@ BOOL UnkStruct_02184dcc::func_ov090_0217ff28() {
             ApproachTargetVelocityX();
             AdvancePositionByAngle();
             mUnk_6c8.x = mPos.x;
-            if (mUnk_1d0.func_01ffe778(0, 0) != 0) {
+            if (mUnk_1d0.RefreshSideContactFlags(0, 0) != 0) {
                 mFacing = mFacing ^ 1;
                 mTargetVelocity.x = mUnk_778[mFacing];
                 mVelocity.x = -mVelocity.x;

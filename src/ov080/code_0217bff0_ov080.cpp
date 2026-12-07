@@ -220,11 +220,11 @@ BOOL Gamaguchi::func_ov080_0217c9e4() {
     } else if (v1 != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
         mUnk_1d0.RefreshContactFlags(0);
-        mUnk_1d0.func_01ffe778(0, 0);
+        mUnk_1d0.RefreshSideContactFlags(0, 0);
         if (mFirstTimer == 0) {
             mUnk_4d4 = 0;
             SetCurrentFunc(&data_ov080_0217db48);
@@ -256,7 +256,7 @@ BOOL Gamaguchi::func_ov080_0217c5f8() {
         s32 v3 = 0;
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             mVelocity.y = v3;
             if (mUnk_4d8 == 0) {
                 mUnk_4d8 = 1;
@@ -300,7 +300,7 @@ BOOL Gamaguchi::func_ov080_0217c5f8() {
         if (mUnk_1d0.RefreshContactFlags(0) != 0) {
             mVelocity.y = -mVelocity.y;
         }
-        if (mUnk_1d0.func_01ffe778(0, 0) != 0) {
+        if (mUnk_1d0.RefreshSideContactFlags(0, 0) != 0) {
             mVelocity.x = 0;
             mFacing = func_ov000_0209acd4(this, &mPos);
         }
@@ -334,11 +334,11 @@ BOOL Gamaguchi::func_ov080_0217c450() {
     } else if (v1 != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
         mUnk_1d0.RefreshContactFlags(0);
-        mUnk_1d0.func_01ffe778(0, 0);
+        mUnk_1d0.RefreshSideContactFlags(0, 0);
         if (mUnk_4d2 != 0) {
             mUnk_4d2 = mUnk_4d2 - 1;
         }

@@ -160,7 +160,7 @@ BOOL Dossun::func_ov024_0213de60() {
     } else if (v1 != -1) {
         AdvanceVelocityY();
         AdvancePosByVelocity();
-        u32 v2 = mUnk_1d0.func_ov000_020a917c();
+        u32 v2 = mUnk_1d0.RefreshTopContactWithLine();
         if (v2 != 0) {
             if (mUnk_4e8 != 0) {
                 if (v2 & 0x400) {

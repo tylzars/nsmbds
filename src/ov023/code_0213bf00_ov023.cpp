@@ -153,7 +153,7 @@ BOOL Sanbo::func_ov023_0213d53c(s32 a) {
                 mPos.z = v1.z;
             }
         }
-        if (mUnk_1d0.func_ov000_020a917c()) {
+        if (mUnk_1d0.RefreshTopContactWithLine()) {
             Vector v3;
             for (i = mUnk_ff9 - 1; i > 0; i--) {
                 if (!(mUnk_ff0 & (1 << i)) && !(mUnk_ff4 & (1 << i))) {
@@ -172,7 +172,7 @@ BOOL Sanbo::func_ov023_0213d53c(s32 a) {
             mFacing = mFacing ^ 1;
             mVelocity.x = -mVelocity.x;
         }
-        if (mUnk_1d0.func_01ffe778(0, 0) != 0) {
+        if (mUnk_1d0.RefreshSideContactFlags(0, 0) != 0) {
             mFacing = mFacing ^ 1;
             mVelocity.x = -mVelocity.x;
         }

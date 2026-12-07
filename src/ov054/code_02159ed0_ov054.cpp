@@ -353,7 +353,7 @@ u32 UnkStruct_0216ded8::func_ov054_0215a964() {
     if (mUnk_608.RefreshContactFlags(0) != 0) {
         v1 |= 1;
     }
-    if (mUnk_608.func_01fff93c(0) != 0) {
+    if (mUnk_608.RefreshTopContactFlags(0) != 0) {
         v1 |= 2;
     }
     u32 *v2;
@@ -362,7 +362,7 @@ u32 UnkStruct_0216ded8::func_ov054_0215a964() {
     } else {
         v2 = 0;
     }
-    u32 v3 = mUnk_608.func_01ffe778(v2, 0);
+    u32 v3 = mUnk_608.RefreshSideContactFlags(v2, 0);
     if ((v3 & 0x15) != 0) {
         v1 |= 4;
     }

@@ -1340,10 +1340,10 @@ BOOL KoopaNew::AdvancePauseAtEdge() {
         }
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mTileContact.func_ov000_020a917c() != 0) {
+        if (mTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        if (mTileContact.func_01ffe778(0, 0) != 0) {
+        if (mTileContact.RefreshSideContactFlags(0, 0) != 0) {
             mVelocity.x = 0;
         }
         if (mFaceTimer > 0) {
@@ -1434,7 +1434,7 @@ BOOL KoopaNew::AdvanceIntroLandingFirstKind() {
             AdvanceVisualsAfterMove();
             AdvanceVelocityY();
             AdvancePositionByAngle();
-            if (mTileContact.func_ov000_020a917c() != 0) {
+            if (mTileContact.RefreshTopContactWithLine() != 0) {
                 mVelocity.x = 0;
                 mVelocity.y = 0;
                 mVelocity.z = 0;
@@ -1478,7 +1478,7 @@ BOOL KoopaNew::AdvanceIntroLandingSecondKind() {
             AdvanceVisualsAfterMove();
             AdvanceVelocityY();
             AdvancePositionByAngle();
-            if (mTileContact.func_ov000_020a917c() != 0) {
+            if (mTileContact.RefreshTopContactWithLine() != 0) {
                 mVelocity.x = 0;
                 mVelocity.y = 0;
                 mVelocity.z = 0;
@@ -1519,10 +1519,10 @@ BOOL KoopaNew::AdvanceIntroMoveInSecondKind() {
             AdvanceVisualsAfterMove();
             AdvanceVelocityY();
             AdvancePositionByAngle();
-            if (mTileContact.func_ov000_020a917c() != 0) {
+            if (mTileContact.RefreshTopContactWithLine() != 0) {
                 mVelocity.y = 0;
             }
-            if (mTileContact.func_01ffe778(0, 0) != 0) {
+            if (mTileContact.RefreshSideContactFlags(0, 0) != 0) {
                 mVelocity.x = 0;
             }
             (this->*mMoveEventsFunc)();
@@ -1551,7 +1551,7 @@ BOOL KoopaNew::AdvanceIntroThirdKind() {
             AdvanceVisualsAfterMove();
             AdvanceVelocityY();
             AdvancePositionByAngle();
-            if (mTileContact.func_ov000_020a917c() != 0) {
+            if (mTileContact.RefreshTopContactWithLine() != 0) {
                 mVelocity.x = 0;
                 mVelocity.y = 0;
                 mVelocity.z = 0;
@@ -1660,10 +1660,10 @@ BOOL KoopaNew::AdvanceMoveToEdge() {
         }
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mTileContact.func_ov000_020a917c() != 0) {
+        if (mTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        if (mTileContact.func_01ffe778(0, 0) != 0) {
+        if (mTileContact.RefreshSideContactFlags(0, 0) != 0) {
             mVelocity.x = 0;
         }
         (this->*mMoveEventsFunc)();
@@ -1823,7 +1823,7 @@ BOOL KoopaNew::AdvanceLanding() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         UpdateHeadAngleTowardSlotObject();
-        if (mTileContact.func_ov000_020a917c() != 0) {
+        if (mTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.x = 0;
             mVelocity.y = 0;
             mVelocity.z = 0;
@@ -1885,7 +1885,7 @@ BOOL KoopaNew::AdvanceCreateObjectNearHead() {
                 return 1;
             }
             func_ov013_02130f48();
-            if (mTileContact.func_ov000_020a917c() != 0) {
+            if (mTileContact.RefreshTopContactWithLine() != 0) {
                 mVelocity.y = 0;
             }
             u32 framePos = mBodyModel.mFrameIndexCounter.mUnk_04;
@@ -1931,7 +1931,7 @@ BOOL KoopaNew::AdvanceObjectThenImpact() {
             AdvanceVelocityY();
             AdvancePositionByAngle();
             func_ov013_02130f48();
-            if (mTileContact.func_ov000_020a917c() != 0) {
+            if (mTileContact.RefreshTopContactWithLine() != 0) {
                 mVelocity.y = 0;
             }
             (this->*mSetFourthBodyBoxFunc)();
@@ -1990,7 +1990,7 @@ BOOL KoopaNew::AdvanceThrows() {
             AdvanceVelocityY();
             AdvancePositionByAngle();
             func_ov013_02130f28();
-            if (mTileContact.func_ov000_020a917c() != 0) {
+            if (mTileContact.RefreshTopContactWithLine() != 0) {
                 mVelocity.y = 0;
             }
             u32 framePos = mBodyModel.mFrameIndexCounter.mUnk_04;
@@ -2117,7 +2117,7 @@ BOOL KoopaNew::AdvanceRotateThenMoveToEdge() {
         mBodyModel.AdvanceAnimationBlend();
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mTileContact.func_ov000_020a917c() != 0) {
+        if (mTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
         (this->*mSetSecondBodyBoxFunc)();
@@ -2163,10 +2163,10 @@ BOOL KoopaNew::AdvanceRotateAndAccelerate() {
             mVelocity.x = 0x1080;
         }
         AdvancePositionByAngle();
-        if (mTileContact.func_ov000_020a917c() != 0) {
+        if (mTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        if (mTileContact.func_01ffe778(0, 0) != 0) {
+        if (mTileContact.RefreshSideContactFlags(0, 0) != 0) {
             mVelocity.x = 0;
         }
         (this->*mSetSecondBodyBoxFunc)();
@@ -2217,10 +2217,10 @@ BOOL KoopaNew::AdvanceAccelerateToBound() {
             }
         }
         AdvancePositionByAngle();
-        if (mTileContact.func_ov000_020a917c() != 0) {
+        if (mTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        if (mTileContact.func_01ffe778(0, 0) != 0) {
+        if (mTileContact.RefreshSideContactFlags(0, 0) != 0) {
             mVelocity.x = 0;
         }
         UpdateHeadAngleTowardSlotObject();
@@ -2241,10 +2241,10 @@ BOOL KoopaNew::AdvanceReduceSpeedToStop() {
         mBodyModel.AdvanceAnimationBlend();
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mTileContact.func_ov000_020a917c() != 0) {
+        if (mTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        if (mTileContact.func_01ffe778(0, 0) != 0) {
+        if (mTileContact.RefreshSideContactFlags(0, 0) != 0) {
             mVelocity.x = 0;
         }
         if (mPos.x > mMaxBoundPosX - 0x12000) {
@@ -2537,10 +2537,10 @@ BOOL KoopaNew::AdvanceRecoilAfterDamage() {
             }
         }
         AdvancePositionByAngle();
-        if (mTileContact.func_ov000_020a917c() != 0) {
+        if (mTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        if (mTileContact.func_01ffe778(0, 0) != 0) {
+        if (mTileContact.RefreshSideContactFlags(0, 0) != 0) {
             mVelocity.x = 0;
         }
         if (mBodyModel.mFrameIndexCounter.func_0201fe34() != 0) {
@@ -2610,10 +2610,10 @@ BOOL KoopaNew::AdvanceRecoilAfterContact() {
             }
         }
         AdvancePositionByAngle();
-        if (mTileContact.func_ov000_020a917c() != 0) {
+        if (mTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        if (mTileContact.func_01ffe778(0, 0) != 0) {
+        if (mTileContact.RefreshSideContactFlags(0, 0) != 0) {
             mVelocity.x = 0;
         }
         if (mBodyModel.mFrameIndexCounter.func_0201fe34() != 0) {

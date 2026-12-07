@@ -401,7 +401,7 @@ void Block::AdvanceFall() {
     }
     AdvanceVelocityY();
     AdvancePositionByAngle();
-    if (mUnk_1d0.func_ov000_020a917c() != 0) {
+    if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
         mVelocity.y = 0;
     }
 }
@@ -423,7 +423,7 @@ BOOL Block::AdvanceFallUntilContact() {
             if (mHasGravity != 0) {
                 AdvanceVelocityY();
                 AdvancePositionByAngle();
-                if (mUnk_1d0.func_ov000_020a917c() != 0) {
+                if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
                     mVelocity.y = 0;
                 }
             }
@@ -755,7 +755,7 @@ BOOL Block::AdvanceFallUntilGrounded() {
         } else if (mIsUpsideDown == 1) {
             EnterActivateStateIfContact();
         }
-        if (mUnk_1d0.func_ov000_020a917c() != 0) {
+        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
             SetCurrentFunc(&gBlockFallUntilContactFuncEntry);
         }

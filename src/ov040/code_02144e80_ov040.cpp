@@ -146,7 +146,7 @@ BOOL KoopaKey::func_ov040_02145dec() {
             func_ov040_02146118();
             AdvanceVelocityY();
             AdvancePositionByAngle();
-            if (mUnk_1d0.func_ov000_020a917c() != 0) {
+            if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
                 if (mVelocity.y < 0) {
                     mVelocity.y = -mVelocity.y;
                     if (mVelocity.y <= 0x300) {

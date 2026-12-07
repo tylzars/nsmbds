@@ -173,10 +173,10 @@ u32 Karon::func_ov024_0213d1e8() {
     } else {
         b = -1;
     }
-    if (mUnk_1d0.func_01ffe778((u32 *) &a, 0) != 0) {
+    if (mUnk_1d0.RefreshSideContactFlags((u32 *) &a, 0) != 0) {
         v1 |= 4;
     }
-    mUnk_1d0.func_01ffe778((u32 *) &b, 0);
+    mUnk_1d0.RefreshSideContactFlags((u32 *) &b, 0);
     return v1;
 }
 
@@ -206,7 +206,7 @@ BOOL Karon::func_ov024_0213d070() {
                 mVelocity.x = mUnk_6a8;
             } else {
                 mPos.x = mPrevPos.x;
-                mUnk_1d0.func_ov000_020a917c();
+                mUnk_1d0.RefreshTopContactWithLine();
                 SetCurrentFunc(&data_ov024_0213fa80);
             }
             mUnk_6b4 = 0;
@@ -290,7 +290,7 @@ void Karon::func_ov024_0213cd4c() {
         mUnk_650.y = b.y;
         mUnk_650.z = b.z;
     }
-    mUnk_564.func_ov000_020a917c();
+    mUnk_564.RefreshTopContactWithLine();
     if ((mUnk_564.mContactFlags & 0x1f40) != 0) {
         mUnk_660.y = 0;
         if (mUnk_6c2 >= 2) {
@@ -301,7 +301,7 @@ void Karon::func_ov024_0213cd4c() {
             mUnk_6c2 = mUnk_6c2 + 1;
             mUnk_6b2 = mUnk_6b2 - 0x100;
         }
-        Vector *c = &mUnk_564.mUnk_54;
+        Vector *c = &mUnk_564.mSurfaceVelocity;
         mUnk_680.x = c->x;
         mUnk_680.y = c->y;
         mUnk_680.z = c->z;
@@ -311,7 +311,7 @@ void Karon::func_ov024_0213cd4c() {
         mUnk_680.z = 0;
     }
     mUnk_564.RefreshContactFlags(0);
-    if (mUnk_564.func_01ffe778(0, 0) != 0) {
+    if (mUnk_564.RefreshSideContactFlags(0, 0) != 0) {
         mUnk_660.x = -mUnk_660.x;
     }
 }
@@ -596,7 +596,7 @@ s32 Karon::TryInitOnCreate() {
     mUnk_564.SetBoundsFromPointers(&mUnk_650, &mUnk_660, &mOwnerSlot, &data_ov024_0213f120, &data_ov024_0213f12c,
                                    &data_ov024_0213f138, 0);
     mUnk_564.mOwner = this;
-    mUnk_564.mUnk_24 = &mUnk_61c;
+    mUnk_564.mLineAttachment = &mUnk_61c;
     mUnk_61c.SetupPosition(&mUnk_650, 0);
     mUnk_61c.mUnk_18 = &mUnk_564;
     mFacing = func_ov000_0209acd4(this, &mPos);

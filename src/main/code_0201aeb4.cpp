@@ -157,14 +157,14 @@ s32 UnkStruct_0201d9b8::func_0201d624(Unk0201cd7c *a, s32 b, s32 c, s32 d) {
         mUnk_31 = k;
         if (mUnk_18 != 0) {
             if (a->mUnk_55 != 0) {
-                func_ov000_020aab74(mUnk_18, a->mUnk_55);
+                TrySetBestTileType(mUnk_18, a->mUnk_55);
             } else {
                 v = mAngle;
                 if (v < 0) {
                     v = -v;
                 }
                 if (v >= 0x3000) {
-                    func_ov000_020aab74(mUnk_18, 7);
+                    TrySetBestTileType(mUnk_18, 7);
                 }
             }
         }
@@ -201,14 +201,14 @@ s32 UnkStruct_0201d9b8::func_0201d49c(Unk0201cd7c *a, s32 b, s32 c, s32 d) {
         mUnk_31 = k;
         if (mUnk_18 != NULL) {
             if (a->mUnk_55 != 0) {
-                func_ov000_020aab74(mUnk_18, a->mUnk_55);
+                TrySetBestTileType(mUnk_18, a->mUnk_55);
             } else {
                 v = mAngle;
                 if (v < 0) {
                     v = -v;
                 }
                 if (v >= 0x3000) {
-                    func_ov000_020aab74(mUnk_18, 7);
+                    TrySetBestTileType(mUnk_18, 7);
                 }
             }
         }
@@ -670,7 +670,7 @@ BOOL UnkStruct_0201d9b8::func_0201c254(Unk0201c1e4B *a, s32 b, s32 c, s32 d) {
     if (mUnk_18 == 0) {
         return 0;
     }
-    if (func_ov000_020aaf30(mUnk_18, &v) == 0) {
+    if (TryGetTopBounds(mUnk_18, &v) == 0) {
         return 0;
     }
     s = mPosition;

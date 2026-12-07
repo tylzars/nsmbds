@@ -229,7 +229,7 @@ BOOL UnkStruct_02179194::func_ov068_02176f04(s32 a) {
         AdvancePositionByAngle();
         SlotPlayer *v4 = FindNearestSlotObject(&v2.mX, &v2.mY);
         mUnk_1d0.RefreshContactFlags(0);
-        mUnk_1d0.func_01ffe778(0, 0);
+        mUnk_1d0.RefreshSideContactFlags(0, 0);
         if ((mUnk_1d0.mContactFlags & 0xe000) != 0) {
             mUnk_57e = 1;
             mVelocity.y = 0;

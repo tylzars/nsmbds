@@ -440,13 +440,13 @@ BOOL Pukupuku::func_ov025_0213ddf0() {
             mVelocity.z = 0;
             AdvancePosByVelocity();
             mUnk_d42 = (((u16) mRotation.mAngleX + 0x2000) & 0xc000) >> 14;
-            if (mUnk_1d0.func_ov000_020a8d20() == 0) {
+            if (mUnk_1d0.AdvanceCrawl() == 0) {
                 mUnk_d3a = 1;
             }
             ApproachTargetAngleByDivisor(&mRotation.mAngleX, (s16) v1, 8, 0x2000, 0x100);
             mCollider.func_ov000_020a4758(mRotation.mAngleX, 0, 0x8000);
         } else {
-            if (mUnk_1d0.func_ov000_020a8d20() != 0) {
+            if (mUnk_1d0.AdvanceCrawl() != 0) {
                 mUnk_d3a = 0;
             }
         }
@@ -698,7 +698,7 @@ s32 Pukupuku::TryInitOnCreate() {
         mUnk_4ac.mX = 0;
         mUnk_4ac.mY = 0;
         mUnk_1d0.SetBoundsFromObject(this, &data_ov025_02141480, &data_ov025_02141480, &data_ov025_02141480, 0);
-        mUnk_1d0.func_ov000_020a9030(data_ov025_021413f0[mUnk_d1c], mFacing);
+        mUnk_1d0.SetCrawlSideAndDirection(data_ov025_021413f0[mUnk_d1c], mFacing);
         mRotation.mAngleX = mUnk_1d0.mSlopeAngle;
         SetCurrentFunc(&data_ov025_02141e4c);
     } else if (mUnk_d14 == 1) {

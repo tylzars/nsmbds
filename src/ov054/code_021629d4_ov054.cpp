@@ -341,7 +341,7 @@ BOOL WYougan::func_ov054_021636f0() {
                         mPos.y = mSlotPositions[i].mY;
                         mVelocity.y = -0x800;
                         mUnk_1d0.mOwnerSlot = -1;
-                        u32 v6 = mUnk_1d0.func_ov000_020a917c();
+                        u32 v6 = mUnk_1d0.RefreshTopContactWithLine();
                         if (v6 != 0) {
                             func_ov054_02162c44(i);
                             if ((u16) (mKindMask & v4) != 0) {

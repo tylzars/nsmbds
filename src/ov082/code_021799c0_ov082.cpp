@@ -65,7 +65,7 @@ BOOL IYukidama::func_ov082_0217a0ac(s32 a) {
         ApproachTargetVelocityX();
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        u32 v2 = mUnk_1d0.func_ov000_020a917c();
+        u32 v2 = mUnk_1d0.RefreshTopContactWithLine();
         if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
             s32 v3 = mVelocity.x;
             if (v3 < 0) {
@@ -111,7 +111,7 @@ BOOL IYukidama::func_ov082_0217a0ac(s32 a) {
             mPendingReactions = mPendingReactions | 0x40;
             return TRUE;
         }
-        mUnk_1d0.func_01ffe778(0, 0);
+        mUnk_1d0.RefreshSideContactFlags(0, 0);
         if ((mUnk_1d0.mContactFlags & (0x15 << mFacing)) != 0) {
             mPendingReactions = mPendingReactions | 0x40;
             return TRUE;

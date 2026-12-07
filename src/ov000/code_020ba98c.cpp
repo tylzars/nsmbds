@@ -256,7 +256,7 @@ void func_ov000_020bcdbc(void *a, u16 b) {
 void TileMapView::FreeBuffersAndLoadBgPalettes() {
     u8 *p;
     u16 b;
-    Unk020adc74C *e;
+    BackgroundEntry *e;
 
     if (gFirstPaletteTable != NULL) {
         func_0204c0ac(gFirstPaletteTable);
@@ -271,8 +271,8 @@ void TileMapView::FreeBuffersAndLoadBgPalettes() {
         gSecondPaletteTable = NULL;
     }
     p = BG2_SCR_U8();
-    e = (Unk020adc74C *) data_0208b168[2];
-    b = e->mUnk_04;
+    e = (BackgroundEntry *) data_0208b168[2];
+    b = e->mPaletteIndex;
     if (b != 0xffff && data_ov000_020c9a44[b] != 0x7a5) {
         LoadCompressedFileInto(data_ov000_020c9a44[b], p);
         func_ov000_020bcf40(this, b);
@@ -282,8 +282,8 @@ void TileMapView::FreeBuffersAndLoadBgPalettes() {
         GX_EndLoadBGExtPltt();
     }
     data_ov000_020cac7c = 0;
-    e = (Unk020adc74C *) data_0208b168[3];
-    b = e->mUnk_04;
+    e = (BackgroundEntry *) data_0208b168[3];
+    b = e->mPaletteIndex;
     if (b != 0xffff && data_ov000_020c9b74[b] != 0x7a5) {
         LoadCompressedFileInto(data_ov000_020c9b74[b], p);
         func_ov000_020bce40(b);
@@ -292,8 +292,8 @@ void TileMapView::FreeBuffersAndLoadBgPalettes() {
         GX_LoadBGExtPltt(p, 0x4400, 0x800);
         GX_EndLoadBGExtPltt();
     }
-    e = (Unk020adc74C *) data_0208b168[4];
-    b = e->mUnk_04;
+    e = (BackgroundEntry *) data_0208b168[4];
+    b = e->mPaletteIndex;
     if (b == 0xffff) {
         return;
     }
@@ -313,8 +313,8 @@ void TileMapView::LoadBg1AndBg3ScreenData() {
     u8 i;
     u32 t;
     u8 *s;
-    Unk020adc74C *g;
-    Unk020adc74C *e;
+    BackgroundEntry *g;
+    BackgroundEntry *e;
     u8 *v1;
     u32 h;
     u16 j;
@@ -325,10 +325,10 @@ void TileMapView::LoadBg1AndBg3ScreenData() {
     w = gCurrentSlot;
     v1 = (u8 *) AllocFromHeapEx(gMainHeap, 0x2000, -4);
     d = BG1_SCR_U8();
-    e = (Unk020adc74C *) data_0208b168[2];
+    e = (BackgroundEntry *) data_0208b168[2];
     for (i = 0; i < gTableRecordCounts[2]; i++, e++) {
-        if (e->mUnk_02 != 0xffff && e->mUnk_0c != 0xffff) {
-            h = data_ov000_020c9914[(u8) e->mUnk_02];
+        if (e->mScreenIndex != 0xffff && e->mUnk_0c != 0xffff) {
+            h = data_ov000_020c9914[(u8) e->mScreenIndex];
             if (h != 0x7a5) {
                 LoadCompressedFileInto(h, v1);
                 s = d;
@@ -344,9 +344,9 @@ void TileMapView::LoadBg1AndBg3ScreenData() {
     }
     mBg3Layers[(u32) w].mUnk_04 = func_0201f220(func_0201f0f4(gSlotEntries[w]->mUnk_12))->mUnk_0c;
     v2 = BG3_SCR_U8();
-    g = (Unk020adc74C *) data_0208b168[4];
+    g = (BackgroundEntry *) data_0208b168[4];
     for (i = 0; i < gTableRecordCounts[4]; g++, i++) {
-        z = g->mUnk_02;
+        z = g->mScreenIndex;
         if (z != 0xffff) {
             if (g->mUnk_0c != 0xffff) {
                 h = data_ov000_020c97e4[(u8) z];
@@ -392,7 +392,7 @@ void TileMapView::func_ov000_020bc870() {
 
 void TileMapView::LoadThemeFilesAndResetBg3Sequence(u32 b) {
     LoadFileTableToObjVramOnce(19);
-    if (func_0201f220(b)->mUnk_02 == 15 || func_0201f220(b)->mUnk_02 == 16) {
+    if (func_0201f220(b)->mScreenIndex == 15 || func_0201f220(b)->mScreenIndex == 16) {
         LoadWYouganNsbmdAndObjVramFiles();
     }
     data_ov000_020cad0c = 31;
@@ -605,7 +605,7 @@ void TileMapView::ResetSlot(Vector *b, s32 c, BOOL d) {
     mBg3Layers[c].mUnk_02 = u;
     data_ov000_020cae0c[c] = 0xff000000;
     data_ov000_020cadac[c] = 0xff000000;
-    g = func_0201f220(h)->mUnk_02;
+    g = func_0201f220(h)->mScreenIndex;
     if ((c == data_020887f0 || d != 0) && g != 0xffff) {
         if (data_ov000_020cbd60[(u8) g] != 0) {
             (this->*((Unk020bbbdcFn) data_ov000_020cbd60[(u8) g]))(h);
@@ -1166,7 +1166,7 @@ s32 UnkStruct_020ba98c::AdvanceOnExecute() {
 s32 func_ov000_020baa2c(u32 a) {
     u16 v;
 
-    v = func_0201f2e0(func_0201f13c(a))->mUnk_02;
+    v = func_0201f2e0(func_0201f13c(a))->mScreenIndex;
     if (v >= 0x4c) {
         v = 0;
     }

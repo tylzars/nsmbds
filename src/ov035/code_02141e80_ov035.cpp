@@ -214,7 +214,7 @@ BOOL BombMenbo::func_ov035_02142944() {
         if (mPos.y == mPrevPos.y) {
             ApproachTargetVelocityX();
             mPos.x = mPos.x + mVelocity.x;
-            if (mUnk_1d0.func_01ffe778(0, 0) != 0) {
+            if (mUnk_1d0.RefreshSideContactFlags(0, 0) != 0) {
                 mUnk_4b5 = 1;
                 mVelocity.x = 0;
             }

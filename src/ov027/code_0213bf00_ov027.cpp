@@ -77,7 +77,7 @@ BOOL Basabasa::func_ov027_0213c814() {
         s32 v1;
         s32 v2;
         SlotPlayer *v3 = FindNearestSlotObject(&v1, &v2);
-        if (func_ov000_020a76d4(mPos.x, mPos.y + 0x11000) == 0) {
+        if (IsSolidAtWrappedPosition(mPos.x, mPos.y + 0x11000) == 0) {
             mFacing = (((v1 & 0x80000000) >> 31)) ^ 1;
             s8 v4 = v3->mOwnerSlot;
             AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, v4);
@@ -196,7 +196,7 @@ s32 Basabasa::TryCreateModelsOrLocateTex() {
 }
 
 s32 Basabasa::TryInitOnCreate() {
-    if (func_ov000_020a76d4(mPos.x, mPos.y + 0x11000) == 0) {
+    if (IsSolidAtWrappedPosition(mPos.x, mPos.y + 0x11000) == 0) {
         return FALSE;
     }
     mUnk_54e = 0;

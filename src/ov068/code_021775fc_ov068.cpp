@@ -34,7 +34,7 @@ s32 TogeMetBody::TryInitOnCreate() {
     mRotation.mAngleY = data_ov000_020c4ec8[mUnk_7bc];
     mPos.x = mPos.x + data_ov068_0217902c[mUnk_7bd];
     mPos.y = mPos.y + data_ov068_0217903c[mUnk_7bd];
-    if (func_ov000_020a76d4(mPos.x, mPos.y) == 0) {
+    if (IsSolidAtWrappedPosition(mPos.x, mPos.y) == 0) {
         return FALSE;
     }
     mCollider.SetupCollider(this, &data_ov068_0217906c, 0);
@@ -50,7 +50,7 @@ s32 TogeMetBody::TryInitOnCreate() {
     u8 v1 = mUnk_7bd;
     mUnk_4a4.func_ov010_02105640_inline(mPos.x + data_ov068_0217904c[v1], mPos.y + data_ov068_0217905c[v1], mPos.z);
     mUnk_1d0.mPosition = &mUnk_4a4;
-    mUnk_1d0.func_ov000_020a9030(data_ov068_02178fdc[mUnk_7bd], mUnk_7bc);
+    mUnk_1d0.SetCrawlSideAndDirection(data_ov068_02178fdc[mUnk_7bd], mUnk_7bc);
     mRotation.mAngleX = mUnk_1d0.mSlopeAngle;
     if (mUnk_7bc == 0) {
         mRotation.mAngleX = -mRotation.mAngleX;
@@ -123,7 +123,7 @@ BOOL TogeMetBody::func_ov068_02177cb0(s32 a) {
         mVelocity.y = (((s64) mMoveSpeed * data_02080304[v3 * 2] + 0x800) >> 12);
         mVelocity.z = 0;
         mUnk_4a4.func_ov000_020a0aac_inline(*&mVelocity);
-        if (mUnk_1d0.func_ov000_020a8d20() == 0) {
+        if (mUnk_1d0.AdvanceCrawl() == 0) {
             mMoveSpeed = 0;
             mCollider.RemoveFromColliderList();
             mTargetVelocity.y = -0x4000;
@@ -165,9 +165,9 @@ BOOL TogeMetBody::func_ov068_02177cb0(s32 a) {
 BOOL TogeMetBody::func_ov068_02177ba4(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
-        mUnk_1d0.func_ov000_020a8de8(&mUnk_4b4[mUnk_7bb]);
-        mUnk_7bd = mUnk_1d0.mUnk_ad;
-        mUnk_7bc = mUnk_1d0.mUnk_ae;
+        mUnk_1d0.ReverseCrawlAt(&mUnk_4b4[mUnk_7bb]);
+        mUnk_7bd = mUnk_1d0.mCrawlSide;
+        mUnk_7bc = mUnk_1d0.mCrawlDirection;
         mUnk_7b4 = data_ov000_020c4ec4[mUnk_7bc];
         u8 v2 = mUnk_7b9;
         mUnk_7b9 = mUnk_7bb;

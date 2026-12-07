@@ -247,9 +247,9 @@ UnkStruct_02124450::~UnkStruct_02124450() {
 
 void UnkStruct_02124450::func_ov130_021243c4(s16 a, s16 b, s32 c, u8 d) {
     if (c != 0) {
-        mUnk_5c = 0x46;
+        mImageIndex = 0x46;
     } else {
-        mUnk_5c = 0x9d;
+        mImageIndex = 0x9d;
     }
     mUnk_50 = a << 12;
     mUnk_54 = b << 12;
@@ -276,7 +276,7 @@ void UnkStruct_02124450::UpdateItem() {
 }
 
 void UnkStruct_02124450::DrawItem() {
-    AddOamEntriesToSecondList(data_02042590[mUnk_5c + mIsAlternateImage], mPosX, mPosY);
+    AddOamEntriesToSecondList(data_02042590[mImageIndex + mIsAlternateImage], mPosX, mPosY);
 }
 
 BOOL UnkStruct_02124450::func_ov130_021242c4(s32 a) {
@@ -316,7 +316,7 @@ UnkStruct_021241bc::~UnkStruct_021241bc() {
 }
 
 void UnkStruct_021241bc::func_ov130_02124154(s16 a, s16 b, u8 c, u8 d) {
-    mUnk_50 = 150;
+    mImageIndex = 150;
     mUnk_44 = a << 12;
     mUnk_48 = b << 12;
     mUnk_4c = d;
@@ -338,7 +338,7 @@ void UnkStruct_021241bc::DrawItem() {
     if (mUnk_52 == 0) {
         return;
     }
-    AddOamEntriesToSecondList(data_02042590[mUnk_50 + mIsAlternateImage], mPosX, mPosY);
+    AddOamEntriesToSecondList(data_02042590[mImageIndex + mIsAlternateImage], mPosX, mPosY);
 }
 
 void UnkStruct_021241bc::func_ov130_02124088() {

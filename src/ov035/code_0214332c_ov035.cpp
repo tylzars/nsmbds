@@ -146,7 +146,7 @@ BOOL Bakudan::func_ov035_021434ac(s32 a) {
         } else {
             mPos.y = v;
         }
-        u32 r = mUnk_1d0.func_ov000_020a917c();
+        u32 r = mUnk_1d0.RefreshTopContactWithLine();
         if (r != 0 && (r & 0x10000000) == 0) {
             ReactToStomp();
             return TRUE;

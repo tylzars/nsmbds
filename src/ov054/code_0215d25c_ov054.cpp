@@ -332,7 +332,7 @@ BOOL UnkStruct_0215d25c::func_ov054_0215d7f0() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mUnk_5ba == 0) {
-            if (mUnk_1d0.func_ov000_020a917c() != 0) {
+            if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
                 mVelocity.y = 0;
                 if (mUnk_594 == 0) {
                     mUnk_594 = ((func_ov000_0209a0e8() >> 16) & 0x3e) + 0xc0;
@@ -352,7 +352,7 @@ BOOL UnkStruct_0215d25c::func_ov054_0215d7f0() {
                     mUnk_5ba = data_ov054_0216c1cc[v2];
                 }
             }
-            mUnk_1d0.func_01ffe778(0, 0);
+            mUnk_1d0.RefreshSideContactFlags(0, 0);
             if (TryCreateEmittersAtEndPos(&mPos) != 0) {
                 func_v55();
             }

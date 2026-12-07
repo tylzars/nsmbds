@@ -10,22 +10,23 @@
 #include "ov000/code_020b2408.h"
 #include "code_01ffef50.h"
 
-u32 TileContact::func_01fff86c(const TileBoundsRecord *b, u32 c) {
-    u32 d;
-    Unk01ffeff4D e;
+u32 TileContact::ProbeTopTilePoint(const TileBoundsRecord *bounds, u32 requestFlags) {
+    u32 result;
+    Unk01ffeff4D pending;
 
-    d = func_01fff290(b->mFirst, b->mSecond, c) & ~0x80000000;
+    result = ProbeTopTile(bounds->mFirst, bounds->mSecond, requestFlags) & ~0x80000000;
     data_ov000_020cab10 = 0xffff;
     data_ov000_020cab0c = 0xffff;
-    e.mUnk_08 = 0;
-    d |= func_01ffeff4(b->mFirst, b->mSecond, c, &e);
-    if (e.mUnk_08 != 0 && (e.mUnk_08 & 0x40000)) {
-        func_ov000_0209e7d0(e.mUnk_00, e.mUnk_04, e.mUnk_08 & 0xc3f, 0, 3, 0, mOwnerSlot, func_ov000_020a6ca8());
+    pending.mUnk_08 = 0;
+    result |= ProbeTopBumpTile(bounds->mFirst, bounds->mSecond, requestFlags, &pending);
+    if (pending.mUnk_08 != 0 && (pending.mUnk_08 & 0x40000)) {
+        func_ov000_0209e7d0(pending.mUnk_00, pending.mUnk_04, pending.mUnk_08 & 0xc3f, 0, 3, 0, mOwnerSlot,
+                            func_ov000_020a6ca8());
     }
-    return d;
+    return result;
 }
 
-u32 TileContact::func_01fff700(const TileBoundsRecord *b, u32 c) {
+u32 TileContact::ProbeTopTileSpan(const TileBoundsRecord *b, u32 c) {
     u32 h;
     s32 d;
     s32 e;
@@ -45,11 +46,11 @@ u32 TileContact::func_01fff700(const TileBoundsRecord *b, u32 c) {
     f = b->mThirdValues[0];
     if (d < e) {
         do {
-            h |= func_01fff290(g, f, c);
+            h |= ProbeTopTile(g, f, c);
             g += 0x10000;
         } while (g < e);
     }
-    h |= func_01fff290(e, f, c);
+    h |= ProbeTopTile(e, f, c);
     data_ov000_020cab10 = 0xffff;
     data_ov000_020cab0c = 0xffff;
     f = b->mThirdValues[0];
@@ -61,18 +62,18 @@ u32 TileContact::func_01fff700(const TileBoundsRecord *b, u32 c) {
     i.mUnk_08 = 0;
     if (d < e) {
         do {
-            h |= func_01ffeff4(d, f, c, &i);
+            h |= ProbeTopBumpTile(d, f, c, &i);
             d += 0x10000;
         } while (d < e);
     }
-    h |= func_01ffeff4(e, f, c, &i);
+    h |= ProbeTopBumpTile(e, f, c, &i);
     if (i.mUnk_08 != 0 && i.mUnk_08 & 0x40000) {
         func_ov000_0209e7d0(i.mUnk_00, i.mUnk_04, i.mUnk_08 & 0xc3f, 0, 3, 0, mOwnerSlot, func_ov000_020a6ca8());
     }
     return h;
 }
 
-u32 TileContact::func_01fff290(s32 b, s32 c, u32 d) {
+u32 TileContact::ProbeTopTile(s32 b, s32 c, u32 d) {
     s32 f;
     s32 g;
     s32 v;
@@ -100,8 +101,8 @@ u32 TileContact::func_01fff290(s32 b, s32 c, u32 d) {
     if (j == 0x100007) {
         return 0;
     }
-    if (mUnk_84 == 0) {
-        mUnk_84 = j;
+    if (mTopTileValue == 0) {
+        mTopTileValue = j;
     }
     k = 0;
     v = 0;
@@ -122,7 +123,7 @@ u32 TileContact::func_01fff290(s32 b, s32 c, u32 d) {
         }
     } else if (j & 0x20000) {
         if (d & 0x100000) {
-            func_ov000_020aad48(h, i, j, &u);
+            CollectCoinTile(h, i, j, &u);
         }
     } else if ((d & 0x02002000) == 0x02002000 && (j & 0x1c0000) && !(j & 0x20000000)) {
         p = 1;
@@ -147,12 +148,12 @@ u32 TileContact::func_01fff290(s32 b, s32 c, u32 d) {
                func_ov000_020a5b28(j, h, i, 2, mOwnerSlot) != -1) {
     } else {
         if ((j & 0x10000000) && ((j & 4) || (j & 3) == 2)) {
-            mUnk_b0 |= 1;
-            if (mUnk_b1 < (s8) (j & 0xff)) {
-                mUnk_b1 = j & 0xff;
+            mDamageFlags |= 1;
+            if (mDamageKind < (s8) (j & 0xff)) {
+                mDamageKind = j & 0xff;
             }
         } else if (j & o) {
-            mUnk_b0 |= 0x80;
+            mDamageFlags |= 0x80;
         }
         if ((j & (o & 0x7ffffbff)) != 0 || ((j & o) != 0 && (j & 0x200000) == 0)) {
             if (j & 0x140000) {
@@ -190,7 +191,7 @@ u32 TileContact::func_01fff290(s32 b, s32 c, u32 d) {
                 } else {
                     d &= ~0x40000000;
                 }
-                if (func_ov000_020aabe4(j) != 0 && (d & 0xc0000000) == 0) {
+                if (TryStoreBestTileSevenAsZero(j) != 0 && (d & 0xc0000000) == 0) {
                     c = -f & -0x1000;
                     b = -(g & w);
                     if (mPosDelta.mY != 0) {
@@ -214,7 +215,7 @@ u32 TileContact::func_01fff290(s32 b, s32 c, u32 d) {
     return k;
 }
 
-u32 TileContact::func_01ffeff4(s32 b, s32 c, u32 d, Unk01ffeff4D *e) {
+u32 TileContact::ProbeTopBumpTile(s32 b, s32 c, u32 d, Unk01ffeff4D *e) {
     Vector *f;
     s32 g;
     u16 h;
