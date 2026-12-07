@@ -18,64 +18,64 @@
 #include "ov000/code_020b2408.h"
 #include "code_02044cc8.h"
 
-static inline Unk0218ba40Fn func_ov109_021899e0_inline7() {
-    return (Unk0218ba40Fn) &UnkStruct_0218ba40::func_ov109_0218a534;
+static inline Unk0218ba40FnB func_ov109_021899e0_inline7() {
+    return &UnkStruct_0218ba40::func_ov109_0218a534;
 }
 
 static inline Unk0218ba40Fn func_ov109_021899e0_inline11() {
-    return (Unk0218ba40Fn) &UnkStruct_0218ba40::WriteEndTiles;
+    return &UnkStruct_0218ba40::WriteEndTiles;
 }
 
-static inline Unk0218ba40Fn func_ov109_021899e0_inline10() {
-    return (Unk0218ba40Fn) &UnkStruct_0218ba40::func_ov109_0218b118;
+static inline Unk0218ba40FnB func_ov109_021899e0_inline10() {
+    return &UnkStruct_0218ba40::func_ov109_0218b118;
 }
 
 static inline Unk0218ba40Fn func_ov109_021899e0_inline14() {
-    return (Unk0218ba40Fn) &UnkStruct_0218ba40::func_ov109_0218b3cc;
+    return &UnkStruct_0218ba40::func_ov109_0218b3cc;
 }
 
 static inline Unk0218ba40Fn func_ov109_021899e0_inline9() {
-    return (Unk0218ba40Fn) &UnkStruct_0218ba40::DrawEnds;
+    return &UnkStruct_0218ba40::DrawEnds;
 }
 
-static inline Unk0218ba40Fn func_ov109_021899e0_inline8() {
-    return (Unk0218ba40Fn) &UnkStruct_0218ba40::AdvanceElementsByVelocity;
+static inline Unk0218ba40FnB func_ov109_021899e0_inline8() {
+    return &UnkStruct_0218ba40::AdvanceElementsByVelocity;
 }
 
 static inline Unk0218ba40Fn func_ov109_021899e0_inline13() {
-    return (Unk0218ba40Fn) &UnkStruct_0218ba40::ReversePath;
+    return &UnkStruct_0218ba40::ReversePath;
 }
 
 static inline Unk0218ba40Fn func_ov109_021899e0_inline1() {
-    return (Unk0218ba40Fn) &UnkStruct_0218ba40::DrawElementsWrapper;
+    return &UnkStruct_0218ba40::DrawElementsWrapper;
 }
 
-static inline Unk0218ba40Fn func_ov109_021899e0_inline2() {
-    return (Unk0218ba40Fn) &UnkStruct_0218ba40::func_ov109_0218ae20;
+static inline Unk0218ba40FnB func_ov109_021899e0_inline2() {
+    return &UnkStruct_0218ba40::func_ov109_0218ae20;
 }
 
 static inline Unk0218ba40Fn func_ov109_021899e0_inline3() {
-    return (Unk0218ba40Fn) &UnkStruct_0218ba40::DrawElementsWrapper;
+    return &UnkStruct_0218ba40::DrawElementsWrapper;
 }
 
-static inline Unk0218ba40Fn func_ov109_021899e0_inline4() {
-    return (Unk0218ba40Fn) &UnkStruct_0218ba40::func_ov109_0218ae20;
+static inline Unk0218ba40FnB func_ov109_021899e0_inline4() {
+    return &UnkStruct_0218ba40::func_ov109_0218ae20;
 }
 
-static inline Unk0218ba40Fn func_ov109_021899e0_inline5() {
-    return (Unk0218ba40Fn) &UnkStruct_0218ba40::AdvanceEndsOrRunPathEndHandler;
+static inline Unk0218ba40FnB func_ov109_021899e0_inline5() {
+    return &UnkStruct_0218ba40::AdvanceEndsOrRunPathEndHandler;
 }
 
 static inline Unk0218ba40Fn func_ov109_021899e0_inline12() {
-    return (Unk0218ba40Fn) &UnkStruct_0218ba40::func_ov109_0218b194;
+    return &UnkStruct_0218ba40::func_ov109_0218b194;
 }
 
-static inline Unk0218ba40Fn func_ov109_021899e0_inline6() {
-    return (Unk0218ba40Fn) &UnkStruct_0218ba40::func_ov109_0218a70c;
+static inline Unk0218ba40FnB func_ov109_021899e0_inline6() {
+    return &UnkStruct_0218ba40::func_ov109_0218a70c;
 }
 
 static inline Unk0218ba40Fn func_ov109_021899e0_inline15() {
-    return (Unk0218ba40Fn) &UnkStruct_0218ba40::func_ov109_0218b194;
+    return &UnkStruct_0218ba40::func_ov109_0218b194;
 }
 
 inline Vector::Vector() {}
@@ -379,15 +379,15 @@ void UnkStruct_0218ba40::func_ov109_0218b6ec(UnkStruct_0218ba40 *a, SlotPlayer *
     }
 }
 
-void UnkStruct_0218ba40::SetCurrentFunc(Unk0218ba40Fn newFunc, s32 b) {
+void UnkStruct_0218ba40::SetCurrentFunc(Unk0218ba40FnB newFunc, s32 b) {
     if (mCurrentFunc != 0) {
         mCurrentFuncStep = -1;
-        (this->*(Unk0218ba40FnB) mCurrentFunc)(b);
+        (this->*mCurrentFunc)(b);
     }
     mCurrentFunc = newFunc;
     mCurrentFuncStep = 0;
     if (newFunc != 0) {
-        (this->*(Unk0218ba40FnB) mCurrentFunc)(b);
+        (this->*mCurrentFunc)(b);
     }
 }
 
@@ -395,10 +395,10 @@ BOOL UnkStruct_0218ba40::AdvanceCurrentFunc(s32 a) {
     if (mCurrentFunc == 0) {
         return TRUE;
     }
-    return (this->*(Unk0218ba40FnB) mCurrentFunc)(a);
+    return (this->*mCurrentFunc)(a);
 }
 
-BOOL UnkStruct_0218ba40::AdvanceEndsOrRunPathEndHandler() {
+BOOL UnkStruct_0218ba40::AdvanceEndsOrRunPathEndHandler(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
@@ -504,7 +504,7 @@ void UnkStruct_0218ba40::func_ov109_0218b194() {
     SetCurrentFunc(func_ov109_021899e0_inline4(), 1);
 }
 
-BOOL UnkStruct_0218ba40::func_ov109_0218b118() {
+BOOL UnkStruct_0218ba40::func_ov109_0218b118(s32 a) {
     if (mCurrentFuncStep == 0) {
         SetupBoundsBetweenEnds();
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -550,7 +550,7 @@ BOOL UnkStruct_0218ba40::func_ov109_0218afe8() {
     return FALSE;
 }
 
-BOOL UnkStruct_0218ba40::func_ov109_0218ae20() {
+BOOL UnkStruct_0218ba40::func_ov109_0218ae20(s32 a) {
     if (mCurrentFuncStep == 0) {
         mVelocity.x = 0x1000;
         mVelocity.y = 0;
@@ -597,7 +597,7 @@ BOOL UnkStruct_0218ba40::func_ov109_0218ae20() {
     return TRUE;
 }
 
-BOOL UnkStruct_0218ba40::AdvanceElementsByVelocity() {
+BOOL UnkStruct_0218ba40::AdvanceElementsByVelocity(s32 a) {
     s32 i;
     if (mCurrentFuncStep == 0) {
         mVelocity.x = 0;
@@ -707,7 +707,7 @@ void UnkStruct_0218ba40::InitElements() {
     }
 }
 
-BOOL UnkStruct_0218ba40::func_ov109_0218a70c() {
+BOOL UnkStruct_0218ba40::func_ov109_0218a70c(s32 a) {
     s32 v1;
     s32 v2;
     UnkStruct_0218ac40 *v3;
@@ -777,7 +777,7 @@ BOOL UnkStruct_0218ba40::func_ov109_0218a70c() {
     return TRUE;
 }
 
-BOOL UnkStruct_0218ba40::func_ov109_0218a534() {
+BOOL UnkStruct_0218ba40::func_ov109_0218a534(s32 a) {
     UnkStruct_0218ac40 *v1;
     s32 i;
     if (mCurrentFuncStep == 0) {

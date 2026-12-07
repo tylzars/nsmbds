@@ -90,22 +90,22 @@ public:
     void InitEnds();
     void InitPathEndHandler();
     void InitSpeed();
-    BOOL func_ov109_0218a534();
-    BOOL func_ov109_0218a70c();
+    BOOL func_ov109_0218a534(s32 a);
+    BOOL func_ov109_0218a70c(s32 a);
     void InitElements();
-    BOOL AdvanceElementsByVelocity();
-    BOOL func_ov109_0218ae20();
+    BOOL AdvanceElementsByVelocity(s32 a);
+    BOOL func_ov109_0218ae20(s32 a);
     BOOL func_ov109_0218afe8();
     void SetupBoundsBetweenEnds();
-    BOOL func_ov109_0218b118();
+    BOOL func_ov109_0218b118(s32 a);
     void func_ov109_0218b194();
     void ReversePath();
     void func_ov109_0218b3cc();
     void WriteEndTiles();
     BOOL IsAtPathEnd();
-    BOOL AdvanceEndsOrRunPathEndHandler();
+    BOOL AdvanceEndsOrRunPathEndHandler(s32 a);
     BOOL AdvanceCurrentFunc(s32 a);
-    void SetCurrentFunc(Unk0218ba40Fn a, s32 b);
+    void SetCurrentFunc(Unk0218ba40FnB a, s32 b);
     static void func_ov109_0218b6ec(UnkStruct_0218ba40 *a, SlotPlayer *b);
     static void func_ov109_0218b764(UnkStruct_0218ba40 *a, SlotPlayer *b);
 
@@ -127,7 +127,7 @@ public:
     /* 414 */ u8 pad_414[4];
     /* 418 */ s32 mSpeed;
     /* 41c */ UnkStruct_020030e8 mUnk_41c;
-    /* 48c */ Unk0218ba40Fn mCurrentFunc;
+    /* 48c */ Unk0218ba40FnB mCurrentFunc;
     /* 494 */ s8 mCurrentFuncStep;
     /* 495 */ u8 pad_495[3];
     /* 498 */ Unk0218ba40Fn mUnk_498;
