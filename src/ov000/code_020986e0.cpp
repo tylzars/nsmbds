@@ -3981,7 +3981,7 @@ BOOL ReactiveObject::TryClaimContactFromPlayer(UnkStruct_020a4820 *a, UnkStruct_
 void ReactiveObject::ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b) {}
 
 static inline BOOL func_02098a10_inline(ReactiveObject *a) {
-    return ((SlotPlayer *) a)->mUnk_79c != 0 || ((SlotPlayer *) a)->mUnk_7c1 != 0;
+    return ((SlotPlayer *) a)->mInvulnerableTimer != 0 || ((SlotPlayer *) a)->mUnk_7c1 != 0;
 }
 
 void ReactiveObject::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {

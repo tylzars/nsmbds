@@ -104,7 +104,7 @@ void func_ov088_0218199c(WNegi *a, ReactiveObject *b) {
     if (a->mMoveDelta.y > 0) {
         if (func_ov088_02181864_inline2(b)) {
             SlotPlayer *p = (SlotPlayer *) b;
-            p->mUnk_9c4 = p->mUnk_9c4 | 1;
+            p->mMoverPushedSideBits = p->mMoverPushedSideBits | 1;
         }
     }
 }
@@ -120,7 +120,7 @@ void func_ov088_02181938(WNegi *a, ReactiveObject *b) {
     if (a->mMoveDelta.y < 0) {
         if (func_ov088_02181864_inline2(b)) {
             SlotPlayer *p = (SlotPlayer *) b;
-            p->mUnk_9c4 = p->mUnk_9c4 | 2;
+            p->mMoverPushedSideBits = p->mMoverPushedSideBits | 2;
         }
     }
 }
@@ -147,12 +147,12 @@ void WNegi::func_ov088_02181864(ReactiveObject *b, Unk020abcfc *c) {
         if (b->mPos.x < v2) {
             if (mMoveDelta.x < 0) {
                 SlotPlayer *p = (SlotPlayer *) b;
-                p->mUnk_9c4 = p->mUnk_9c4 | 4;
+                p->mMoverPushedSideBits = p->mMoverPushedSideBits | 4;
             }
         } else {
             if (mMoveDelta.x > 0) {
                 SlotPlayer *p = (SlotPlayer *) b;
-                p->mUnk_9c4 = p->mUnk_9c4 | 8;
+                p->mMoverPushedSideBits = p->mMoverPushedSideBits | 8;
             }
         }
     }

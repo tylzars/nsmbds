@@ -162,7 +162,7 @@ void KoopaJr::DamageOrKnockBackPlayer(ReactiveObject *a) {
         mKnockBackTimer = 10;
         return;
     }
-    BOOL v4 = ((SlotPlayer *) a)->mUnk_79c != 0 || ((SlotPlayer *) a)->mUnk_7c1 != 0;
+    BOOL v4 = ((SlotPlayer *) a)->mInvulnerableTimer != 0 || ((SlotPlayer *) a)->mUnk_7c1 != 0;
     if (v4 != 0) {
         return;
     }

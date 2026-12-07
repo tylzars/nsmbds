@@ -62,7 +62,7 @@ BOOL UnkStruct_02182454::func_ov088_02180ab4() {
     while (v1 != 0) {
         SlotPlayer *v2 = (SlotPlayer *) v1->mUnk_04;
         if (v2->mGroup == 1) {
-            v2->mUnk_9c4 = v2->mUnk_9c4 | 1;
+            v2->mMoverPushedSideBits = v2->mMoverPushedSideBits | 1;
             return TRUE;
         }
         v1 = v1->mUnk_0c;

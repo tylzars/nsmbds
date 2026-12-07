@@ -393,7 +393,7 @@ BOOL UnkStruct_020d0be4::func_ov010_020d475c() {
             v7 = 0;
             u32 v6 = func_02020240(slotIndex);
             if (mMode == 1) {
-                collisionObject->func_ov011_0212b878(600);
+                collisionObject->StartInvincibleTimer(600);
                 StartSoundId(0x163, &mPos);
                 v7 = 1;
             } else if (mMode == 7) {

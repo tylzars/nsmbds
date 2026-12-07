@@ -21,7 +21,7 @@
 #include "code_02044cc8.h"
 
 static inline BOOL func_ov046_02148178_inline(SlotPlayer *a) {
-    return a->mUnk_79c != 0 || a->mUnk_7c1 != 0;
+    return a->mInvulnerableTimer != 0 || a->mUnk_7c1 != 0;
 }
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
@@ -546,7 +546,7 @@ BOOL Bakubaku::func_ov046_021470c8() {
             mUnk_5ce--;
         } else {
             SlotPlayer *p = GetObjectBySlot(mUnk_5dd);
-            p->func_ov010_02104a74((s32) this, 0, 0, 6);
+            p->TryStartDamageReaction((s32) this, 0, 0, 6);
             SetCurrentFunc(&data_ov046_02148690);
         }
         mUnk_3f4.mUnk_90.func_0201feb8();

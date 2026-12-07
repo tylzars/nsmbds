@@ -132,7 +132,7 @@ static inline BOOL func_ov013_02137d88_inline(u16 a) {
 }
 
 static inline BOOL func_ov013_02137e38_inline(SlotPlayer *a) {
-    return a->mUnk_79c != 0 || a->mUnk_7c1 != 0;
+    return a->mInvulnerableTimer != 0 || a->mUnk_7c1 != 0;
 }
 
 static inline BOOL func_ov013_02138154_inline_fn(Unk021388a8Fn *a, Unk021388a8Fn *b) {
@@ -929,7 +929,7 @@ void KoopaNew::func_ov013_02137d88(SlotPlayer *slotObject) {
     if (func_ov013_02137d88_inline(mFlashTimer)) {
         slotObject->TryTakeDamage(this, 0, 0x4000, 0);
     }
-    slotObject->mUnk_79c = 127;
+    slotObject->mInvulnerableTimer = 127;
     slotObject->TryKnockBackHeavy(&pushVelocity, 0);
 }
 

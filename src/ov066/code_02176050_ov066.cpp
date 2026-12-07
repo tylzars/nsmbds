@@ -574,11 +574,11 @@ BOOL UnkStruct_02178b04::func_ov066_02177260(s32 a) {
                 mVerticalAcceleration = -0x80;
                 mVerticalTarget = -0x300;
             }
-            if (((ReactiveObject *) v1)->func_ov011_0212c8cc() != 0) {
+            if (((ReactiveObject *) v1)->IsLeftKeyDown() != 0) {
                 mFacing = 1;
                 mSpeedPerCall = 0x100;
                 mTargetVelocity.x = -0x1000;
-            } else if (((ReactiveObject *) v1)->func_ov011_0212c8bc() == 0) {
+            } else if (((ReactiveObject *) v1)->IsRightKeyDown() == 0) {
                 mSpeedPerCall = 0x80;
                 mTargetVelocity.x = 0;
             } else {

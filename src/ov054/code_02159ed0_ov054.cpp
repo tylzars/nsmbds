@@ -405,7 +405,7 @@ void func_ov054_0215a6f4(UnkStruct_0216ded8 *a, SlotPlayer *b) {
                 return;
             }
             if (func_ov054_0215a6f4_inline(b->mPower)) {
-                b->func_ov010_02102108();
+                b->TryResistCrush();
                 return;
             }
             a->mCallbackTimer = 0x18;

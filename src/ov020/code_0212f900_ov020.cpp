@@ -29,7 +29,7 @@ static inline BOOL func_ov020_02130a54_inline(s32 a, s32 b) {
 }
 
 static inline BOOL func_ov020_02130a54_inline_b(SlotPlayer *a) {
-    if (a->mUnk_79c != 0 || a->mUnk_7c1 != 0) {
+    if (a->mInvulnerableTimer != 0 || a->mUnk_7c1 != 0) {
         return TRUE;
     }
     return FALSE;
@@ -223,7 +223,7 @@ void func_ov020_02130d6c(UnkStruct_021330a4 *e, SlotPlayer *a) {
         return;
     }
     if (e->mUnk_89c > 0) {
-        a->mUnk_9c4 |= 1;
+        a->mMoverPushedSideBits |= 1;
     }
 }
 
@@ -247,7 +247,7 @@ void func_ov020_02130c64(UnkStruct_021330a4 *e, SlotPlayer *a) {
         return;
     }
     if (e->mUnk_89c < 0) {
-        a->mUnk_9c4 |= 2;
+        a->mMoverPushedSideBits |= 2;
     }
 }
 
@@ -299,11 +299,11 @@ void func_ov020_02130a54(UnkStruct_021330a4 *e, SlotPlayer *a) {
     }
     if (d < c) {
         if (e->mUnk_89c < 0) {
-            a->mUnk_9c4 |= 4;
+            a->mMoverPushedSideBits |= 4;
         }
     } else {
         if (e->mUnk_89c > 0) {
-            a->mUnk_9c4 |= 8;
+            a->mMoverPushedSideBits |= 8;
         }
     }
 }

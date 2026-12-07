@@ -61,7 +61,7 @@ void Hojiro::func_ov078_0217a888() {
 
 void Hojiro::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
     SlotPlayer *v1 = (SlotPlayer *) b;
-    BOOL e1 = v1->mUnk_79c != 0 || v1->mUnk_7c1 != 0;
+    BOOL e1 = v1->mInvulnerableTimer != 0 || v1->mUnk_7c1 != 0;
     if (e1) {
         return;
     }

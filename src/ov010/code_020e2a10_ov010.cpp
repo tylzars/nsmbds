@@ -24,7 +24,7 @@ static inline BOOL func_ov010_020e2a3c_inline2(SlotPlayer *slotObject) {
 }
 
 static inline BOOL func_ov010_020e2a3c_inline(SlotPlayer *slotObject) {
-    return slotObject->mUnk_79c != 0 || slotObject->mUnk_7c1 != 0;
+    return slotObject->mInvulnerableTimer != 0 || slotObject->mUnk_7c1 != 0;
 }
 
 static inline BOOL IsPlayerTiny(SlotPlayer *slotObject) {

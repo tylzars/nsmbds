@@ -159,7 +159,7 @@ BOOL UnkStruct_02185364::AdvanceNormalState() {
         if (v3[0] != 0) {
             v2 = GetObjectBySlot(v1);
             if (v2 != 0) {
-                if (v2->func_ov011_0212c63c() != 0) {
+                if (v2->IsJumpKeyPressed() != 0) {
                     v3[1] = 1;
                 }
                 v3[0] = v3[0] - 1;

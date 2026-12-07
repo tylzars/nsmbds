@@ -27,7 +27,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 static inline BOOL func_ov071_021772e4_inline(ReactiveObject *a) {
     SlotPlayer *p = (SlotPlayer *) a;
-    return p->mUnk_79c != 0 || p->mUnk_7c1 != 0;
+    return p->mInvulnerableTimer != 0 || p->mUnk_7c1 != 0;
 }
 
 const s16 data_ov071_02179138[] = {0x2000, -0x2000};

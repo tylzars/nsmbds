@@ -755,7 +755,7 @@
 ## Calls, Parameters And Frames
 - A callback call that also loads r1 -> the pointer type has a second parameter (func_ov000_020ac288). When r1 is not
   touched before the call, it is the first argument passed on (AdvanceMirrorTransition); a base address kept in r1 up to a
-  call is the second argument (func_ov011_0212b2bc).
+  call is the second argument (RemoveLifeOnce).
 - A pointer loaded, tested, and called without reloading its register -> the callback takes the first argument still in
   `r0`; give the function pointer its real parameter instead of `(void)`.
 - A value left in r3 (or the next argument register) up to a call through a pointer, with the pointer itself in ip ->

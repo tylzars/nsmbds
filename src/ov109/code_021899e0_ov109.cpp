@@ -354,7 +354,7 @@ void UnkStruct_0218ba40::func_ov109_0218b764(UnkStruct_0218ba40 *a, SlotPlayer *
     if ((b->mPrevContactFlags & 2) == 0) {
         return;
     }
-    b->func_ov010_02102108();
+    b->TryResistCrush();
 }
 
 void UnkStruct_0218ba40::func_ov109_0218b6ec(UnkStruct_0218ba40 *a, SlotPlayer *b) {
@@ -370,11 +370,11 @@ void UnkStruct_0218ba40::func_ov109_0218b6ec(UnkStruct_0218ba40 *a, SlotPlayer *
     s32 v3 = b->mPos.x;
     if (v2 == 4) {
         if (v3 >= v1 + 0x8000) {
-            b->mUnk_9c4 |= 8;
+            b->mMoverPushedSideBits |= 8;
         }
     } else if (v2 == 3) {
         if (v3 <= v1 - 0x8000) {
-            b->mUnk_9c4 |= 4;
+            b->mMoverPushedSideBits |= 4;
         }
     }
 }

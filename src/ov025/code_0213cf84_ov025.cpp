@@ -19,7 +19,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 static inline BOOL func_02098a10_inline(ReactiveObject *a) {
     SlotPlayer *p = (SlotPlayer *) a;
-    return p->mUnk_79c != 0 || p->mUnk_7c1 != 0;
+    return p->mInvulnerableTimer != 0 || p->mUnk_7c1 != 0;
 }
 
 static inline Unk0213cf84Fn func_ov025_0213e398_inline();

@@ -223,8 +223,8 @@ public:
     BOOL IsAnySlotObjectInSameRect();
     BOOL func_ov011_0212c598();
     BOOL func_ov011_0212c5a4();
-    BOOL func_ov011_0212c8bc();
-    BOOL func_ov011_0212c8cc();
+    BOOL IsRightKeyDown();
+    BOOL IsLeftKeyDown();
     void func_ov081_02179b68(u8 b);
     void func_ov088_0217f734();
     void PlaceAtCarrier(s32 a, s32 b, s32 c);

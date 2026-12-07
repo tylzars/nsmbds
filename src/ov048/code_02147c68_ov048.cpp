@@ -14,7 +14,7 @@
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 static inline BOOL func_ov048_02148524_inline(SlotPlayer *a) {
-    return a->mUnk_79c != 0 || a->mUnk_7c1 != 0;
+    return a->mInvulnerableTimer != 0 || a->mUnk_7c1 != 0;
 }
 
 Unk02148a5cFn data_ov048_02148b80 = &UnkStruct_02148a5c::func_ov048_02147fd0;

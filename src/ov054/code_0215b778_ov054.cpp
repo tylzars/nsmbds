@@ -438,7 +438,7 @@ void func_ov054_0215c184(UnkStruct_0216e058 *a, SlotPlayer *b) {
             }
             BOOL v2 = b->mPower == 3;
             if (v2 != 0) {
-                b->func_ov010_02102108();
+                b->TryResistCrush();
                 return;
             }
             a->mUnk_647 = 0x18;

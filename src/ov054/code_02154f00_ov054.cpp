@@ -127,11 +127,11 @@ BOOL JumpStep::func_ov054_02155be0() {
 
 BOOL JumpStep::func_ov054_02155b6c(SlotPlayer *a, s32 b) {
     if (mUnk_4ec[b] != 0) {
-        if (a->func_ov011_0212c630() == 0) {
+        if (a->IsJumpKeyDown() == 0) {
             mUnk_4ec[b] = 0;
             return 1;
         }
-    } else if (a->func_ov011_0212c63c() != 0) {
+    } else if (a->IsJumpKeyPressed() != 0) {
         return 1;
     }
     return 0;

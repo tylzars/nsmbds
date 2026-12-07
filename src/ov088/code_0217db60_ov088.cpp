@@ -224,7 +224,7 @@ void UnkStruct_02181f44::func_ov088_0217dd7c() {
         while (v1 != 0) {
             SlotPlayer *v2 = (SlotPlayer *) v1->mUnk_04;
             if (v2->mGroup == 1) {
-                v2->mUnk_9c4 = v2->mUnk_9c4 | 1;
+                v2->mMoverPushedSideBits = v2->mMoverPushedSideBits | 1;
             }
             v1 = v1->mUnk_0c;
         }

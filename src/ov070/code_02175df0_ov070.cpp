@@ -17,7 +17,7 @@ static const s32 data_ov070_unused[2] = {0, 0};
 
 static inline BOOL func_ov070_0217606c_inline(ReactiveObject *a) {
     SlotPlayer *p = (SlotPlayer *) a;
-    return p->mUnk_79c != 0 || p->mUnk_7c1 != 0;
+    return p->mInvulnerableTimer != 0 || p->mUnk_7c1 != 0;
 }
 
 Process *func_ov070_02176ed4(void) {

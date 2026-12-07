@@ -19,7 +19,7 @@ static inline u8 func_ov000_02098a10_inline2(UnkStruct_02039208 *b, void *a) {
 }
 
 static inline BOOL func_ov000_02098a10_inline(SlotPlayer *p) {
-    return p->mUnk_79c != 0 || p->mUnk_7c1 != 0;
+    return p->mInvulnerableTimer != 0 || p->mUnk_7c1 != 0;
 }
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
