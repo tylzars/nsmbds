@@ -83,7 +83,6 @@ void BuildAndUploadOam(void) {
     unsigned long i;
     u32 j;
     s32 k;
-    s32 n2;
     u32 s;
     s32 d;
     s32 n;
@@ -112,26 +111,26 @@ void BuildAndUploadOam(void) {
     }
     k = 0;
     for (i = 0; i < 8; i++) {
-        n2 = gSubEntryLists[i].mUnk_04;
-        d = k + n2 - 1;
+        n = gSubEntryLists[i].mUnk_04;
+        d = k + n - 1;
         s = gSubEntryLists[i].mUnk_00;
-        for (j = 0; j < n2; j++) {
+        for (j = 0; j < n; j++) {
             gSubOamRecords[d].mUnk_00 = gSubEntryPool[s].mUnk_00;
             gSubOamRecords[d].mUnk_04h = gSubEntryPool[s].mUnk_04h;
             s = gSubEntryPool[s].mUnk_06;
             d--;
         }
-        k += n2;
+        k += n;
         d = k;
         s = gSubEntryLists[i].mUnk_02;
-        n2 = gSubEntryLists[i].mUnk_06;
-        for (j = 0; j < n2; j++) {
+        n = gSubEntryLists[i].mUnk_06;
+        for (j = 0; j < n; j++) {
             gSubOamRecords[d].mUnk_00 = gSubEntryPool[s].mUnk_00;
             gSubOamRecords[d].mUnk_04h = gSubEntryPool[s].mUnk_04h;
             s = gSubEntryPool[s].mUnk_06;
             d++;
         }
-        k += n2;
+        k += n;
     }
     FlushCacheRangeOrAll(data_020877e0, 0x400);
     GX_LoadOAM(data_020877e0, 0, 0x400);
