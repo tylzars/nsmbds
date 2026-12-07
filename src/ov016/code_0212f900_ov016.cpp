@@ -1457,17 +1457,17 @@ BOOL UnkStruct_02133a9c::func_ov016_02130434() {
 }
 
 s32 UnkStruct_02133a9c::TryCreateModelsOrLocateTex() {
-    void *a = FindSlotFileData(0x5d1);
+    NNSG3dResFileHeader *a = FindSlotFileData(0x5d1);
     void *b = FindSlotFileData(0x5d0);
-    if (!mUnk_3f4.TryInitModelAndAnm((NNSG3dResFileHeader *) a, b, 0, 0, 0)) {
+    if (!mUnk_3f4.TryInitModelAndAnm(a, b, 0, 0, 0)) {
         return 0;
     }
     void *c = FindSlotFileData(0x5d2);
     if (!((UnkStruct_02018c3c *) &mUnk_54c)->InitAnimationObject(&mUnk_3f4.mUnk_04, c, 0, 0)) {
         return 0;
     }
-    void *d = FindSlotFileData(0x550);
-    return mUnk_4bc.InitModelRenderObject((NNSG3dResFileHeader *) d, 0, 0) != 0;
+    NNSG3dResFileHeader *d = FindSlotFileData(0x550);
+    return mUnk_4bc.InitModelRenderObject(d, 0, 0) != 0;
 }
 
 void UnkStruct_02133a9c::func_ov016_02130368(void *a) {

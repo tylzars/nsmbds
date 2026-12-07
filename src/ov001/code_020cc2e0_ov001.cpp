@@ -62,9 +62,9 @@ s32 UnkStruct_020cd0f0::TryInitOnCreate() {
         reg_G2_BG0CNT = (reg_G2_BG0CNT & 0x43) | 0x1700;
         reg_G2_BG0CNT = reg_G2_BG0CNT & ~0x40;
         reg_G2_BG0OFS = 0;
-        func_02067258(gMainBg0CharData, (u16 *) G2_GetBG0CharPtr());
+        func_02067258(gMainBg0CharData, G2_GetBG0CharPtr());
         GX_LoadBGPltt(gMainBgPalette, 0, 0x200);
-        func_02067258(gMainBg0ScrData, (u16 *) G2_GetBG0ScrPtr());
+        func_02067258(gMainBg0ScrData, G2_GetBG0ScrPtr());
         reg_G2_BG3CNT = reg_G2_BG3CNT & ~3;
         reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1100;
         reg_G2_BG3CNT = reg_G2_BG3CNT & ~0x40;
@@ -81,9 +81,9 @@ s32 UnkStruct_020cd0f0::TryInitOnCreate() {
         reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
         reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x310;
         reg_G2_BG2OFS = 0;
-        func_02067258(gSubBg2CharData, (u16 *) G2S_GetBG2CharPtr());
+        func_02067258(gSubBg2CharData, G2S_GetBG2CharPtr());
         GXS_LoadBGPltt(gSubBgPalette, 0, 0x20);
-        func_02067258(gSubBg2ScrData, (u16 *) G2S_GetBG2ScrPtr());
+        func_02067258(gSubBg2ScrData, G2S_GetBG2ScrPtr());
         data_02085a88 = 1;
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x400;
     }
@@ -288,7 +288,7 @@ void UnkStruct_020cd0f0::RefreshSelectionTiles() {
     s32 i;
     for (i = 0; i < 2; i++) {
         u16 paletteBits = (i == mSelectedIndex && mSelectionOffTimer == 0) ? (0x2000) : (0x1000);
-        u16 *rowPtr = (u16 *) ((u8 *) G2S_GetBG1ScrPtr() + 0x4c0) + i * 16;
+        u16 *rowPtr = (u16 *) G2S_GetBG1ScrPtr() + 0x260 + i * 16;
         s32 j;
         for (j = 0; j < 16; j++) {
             rowPtr[j] = paletteBits + (rowPtr[j] & 0x3ff);

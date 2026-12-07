@@ -578,7 +578,7 @@ void func_ov023_0213c1bc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
             c->func_ov023_0213c188(a);
             return;
         }
-        ((ReactiveObject *) d)->func_v25((ReactiveObject *) c, 0, 0x4000, 0);
+        ((ReactiveObject *) d)->func_v25(c, 0, 0x4000, 0);
     } else if (d->mGroup == 2) {
         if (b->mUnk_14.mUnk_11 == 10) {
             c->func_ov023_0213c188(a);

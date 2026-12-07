@@ -737,20 +737,20 @@ BOOL LoadThirdKindFiles() {
 s32 KoopaNew::TryCreateModelsOrLocateTex() {
     s32 kind = mKind;
     if (kind == 0) {
-        void *modelFile = FindSlotFileData(0x577);
+        NNSG3dResFileHeader *modelFile = FindSlotFileData(0x577);
         void *pairFile = FindSlotFileData(0x576);
-        if (mBodyModel.TryInitModelAndAnmEntries((NNSG3dResFileHeader *) modelFile, pairFile, 0, 0, 0) == 0) {
+        if (mBodyModel.TryInitModelAndAnmEntries(modelFile, pairFile, 0, 0, 0) == 0) {
             return 0;
         }
         modelFile = FindSlotFileData(0x4d9);
         pairFile = FindSlotFileData(0x4da);
-        if (mSecondModel.TryInitModelAndAnm((NNSG3dResFileHeader *) modelFile, pairFile, 0, 0, 0) == 0) {
+        if (mSecondModel.TryInitModelAndAnm(modelFile, pairFile, 0, 0, 0) == 0) {
             return 0;
         }
     } else if (kind == 1) {
-        void *modelFile = FindSlotFileData(0x4d9);
+        NNSG3dResFileHeader *modelFile = FindSlotFileData(0x4d9);
         void *pairFile = FindSlotFileData(0x4d8);
-        if (mBodyModel.TryInitModelAndAnmEntries((NNSG3dResFileHeader *) modelFile, pairFile, 0, 0, 0) == 0) {
+        if (mBodyModel.TryInitModelAndAnmEntries(modelFile, pairFile, 0, 0, 0) == 0) {
             return 0;
         }
         Unk0213b59c fileIds = gPieceModelFileIds;
@@ -760,9 +760,9 @@ s32 KoopaNew::TryCreateModelsOrLocateTex() {
             }
         }
     } else if (kind == 2) {
-        void *modelFile = FindSlotFileData(0x577);
+        NNSG3dResFileHeader *modelFile = FindSlotFileData(0x577);
         void *pairFile = FindSlotFileData(0x576);
-        if (mBodyModel.TryInitModelAndAnmEntries((NNSG3dResFileHeader *) modelFile, pairFile, 0, 0, 0) == 0) {
+        if (mBodyModel.TryInitModelAndAnmEntries(modelFile, pairFile, 0, 0, 0) == 0) {
             return 0;
         }
     }
@@ -2390,16 +2390,16 @@ BOOL KoopaNew::AdvanceBreakIntoPieces() {
         UnkStruct_02039208 startPos;
         func_ov013_02134054_inline(&startPos, mPos.x, mPos.y + 0x18000, mPos.z);
         mFirstEmitterHandle =
-            KeepOrCreateSecondEmitterEntry(mFirstEmitterHandle, 0, startPos, 0, 0, 0, (s32 *) GetEmitterKeeper());
+            KeepOrCreateSecondEmitterEntry(mFirstEmitterHandle, 0, startPos, 0, 0, 0, GetEmitterKeeper());
         mSecondEmitterHandle =
-            KeepOrCreateSecondEmitterEntry(mSecondEmitterHandle, 1, startPos, 0, 0, 0, (s32 *) GetEmitterKeeper());
+            KeepOrCreateSecondEmitterEntry(mSecondEmitterHandle, 1, startPos, 0, 0, 0, GetEmitterKeeper());
         if (mTimer != 0) {
             mTimer--;
         }
         if (func_ov013_02133c9c_inline(mTimer)) {
             UnkStruct_02039208 burstPos;
             func_ov013_02134054_inline(&burstPos, mPos.x, mPos.y + 0x18000, mPos.z);
-            ResetPieces(&burstPos, (s8 *) gBreakPieceIndices, 8);
+            ResetPieces(&burstPos, gBreakPieceIndices, 8);
             mTimer = 200;
             mDrawFunc = func_ov013_0213b940_inline();
             mCurrentFuncStep = 2;
@@ -2409,9 +2409,9 @@ BOOL KoopaNew::AdvanceBreakIntoPieces() {
         UnkStruct_02039208 updatePos;
         func_ov013_02134054_inline(&updatePos, mPos.x, mPos.y + 0x18000, mPos.z);
         mFirstEmitterHandle =
-            KeepOrCreateSecondEmitterEntry(mFirstEmitterHandle, 0, updatePos, 0, 0, 0, (s32 *) GetEmitterKeeper());
+            KeepOrCreateSecondEmitterEntry(mFirstEmitterHandle, 0, updatePos, 0, 0, 0, GetEmitterKeeper());
         mSecondEmitterHandle =
-            KeepOrCreateSecondEmitterEntry(mSecondEmitterHandle, 1, updatePos, 0, 0, 0, (s32 *) GetEmitterKeeper());
+            KeepOrCreateSecondEmitterEntry(mSecondEmitterHandle, 1, updatePos, 0, 0, 0, GetEmitterKeeper());
         UnkStruct_02039208 firstPositions[1];
         UnkStruct_02039208 secondPositions[7];
         GetEmitterParticlePositions(firstPositions, mFirstEmitterHandle, 1);
@@ -3149,7 +3149,7 @@ BOOL KoopaNew::AdvanceDefeatedIntoPieces() {
         UnkStruct_02039208 burstPos;
         func_ov013_021322f4_inline(&burstPos, mPos.x, data_ov000_020cad94[gCurrentSlot] - 0x90000, mPos.z);
         mFirstEmitterHandle = 0;
-        ResetPieces(&burstPos, (s8 *) gDefeatPieceIndices, 8);
+        ResetPieces(&burstPos, gDefeatPieceIndices, 8);
         mTimer = 200;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep == -1) {
@@ -3160,7 +3160,7 @@ BOOL KoopaNew::AdvanceDefeatedIntoPieces() {
         emitterPos.y = -0x90000 - data_ov000_020cad94[gCurrentSlot];
         emitterPos.z = 0x200000;
         mFirstEmitterHandle =
-            KeepOrCreateSecondEmitterEntry(mFirstEmitterHandle, 2, emitterPos, 0, 0, 0, (s32 *) GetEmitterKeeper());
+            KeepOrCreateSecondEmitterEntry(mFirstEmitterHandle, 2, emitterPos, 0, 0, 0, GetEmitterKeeper());
         UnkStruct_02039208 piecePositions[7];
         GetEmitterParticlePositions(piecePositions, mFirstEmitterHandle, 7);
         mPieces[0].AdvanceAtPos(&piecePositions[0]);
@@ -3821,7 +3821,7 @@ void KoopaNew::DrawThirdKind() {
     }
 }
 
-void KoopaNew::ResetPieces(UnkStruct_02039208 *pos, s8 *pieceIndices, s32 pieceCount) {
+void KoopaNew::ResetPieces(UnkStruct_02039208 *pos, const s8 *pieceIndices, s32 pieceCount) {
     s32 i;
     for (i = 0; i < 8; i++) {
         if (i >= pieceCount) {
@@ -3875,7 +3875,7 @@ void RotateJointByHeadAngle(Unk02021108A *callbackInfo) {
 
 void KoopaNew::func_ov013_021305a0() {
     u16 indicesByKind[3] = {0, 0, 0};
-    mBodyModel.func_02018fb8(*(u16 *) ((s32) (indicesByKind + mKind)), 10, 0, 0x800, 0);
+    mBodyModel.func_02018fb8(indicesByKind[mKind], 10, 0, 0x800, 0);
 }
 
 void KoopaNew::func_ov013_02130540() {

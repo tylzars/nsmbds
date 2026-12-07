@@ -419,5 +419,5 @@ static Init sInit;
 const Unk020a47a0 data_ov012_02131ef0 = {0x8000, 0x210000, 0x6000, 0x180000, 4,
                                          0,      3,        0,      0,        UnkStruct_020a4820::func_ov012_021307c0};
 Unk020ab18cA data_ov012_021320ac = {
-    -0x10000, 0, 0x10000, -0x10000, (void *) func_ov012_02130860, 0, (Unk020abcfcFn) func_ov012_0213085c};
+    -0x10000, 0, 0x10000, -0x10000, func_ov012_02130860, 0, (Unk020abcfcFn) func_ov012_0213085c};
 Unk0204c9a4W data_ov012_021320a0 = {{func_ov012_021308cc, 0x24, 0x31}, func_ov012_02130864};

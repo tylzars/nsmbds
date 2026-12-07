@@ -87,14 +87,14 @@ s32 UnkStruct_020ee2dc::Release() {
 }
 
 BOOL UnkStruct_020e1120::TryInitModelsAndAnimations() {
-    void *v1 = FindSlotFileData(0x434);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(0x434);
     void *v2 = FindSlotFileData(0x433);
-    if (TryInitModelAndAnm((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) == 0) {
+    if (TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return 0;
     }
-    void *v3 = FindSlotFileData(0x49f);
+    NNSG3dResFileHeader *v3 = FindSlotFileData(0x49f);
     void *v4 = FindSlotFileData(0x433);
-    if (mUnk_a8.TryInitModelAndAnm((NNSG3dResFileHeader *) v3, v4, 0, 0, 0) == 0) {
+    if (mUnk_a8.TryInitModelAndAnm(v3, v4, 0, 0, 0) == 0) {
         return 0;
     }
     return mUnk_150.func_02018cf4(&mUnk_04, FindSlotFileData(0x435), 0, mUnk_5c) != 0;
@@ -388,9 +388,9 @@ BOOL UnkStruct_020e1120::NopTryEnterState() {
 void UnkStruct_020e1120::NopStateHandler() {}
 
 BOOL EndKp::TryInitModelAndAnmEntries() {
-    void *v1 = FindSlotFileData(0x431);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(0x431);
     void *v2 = FindSlotFileData(0x430);
-    return UnkStruct_02018fb8::TryInitModelAndAnmEntries((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0;
+    return UnkStruct_02018fb8::TryInitModelAndAnmEntries(v1, v2, 0, 0, 0) != 0;
 }
 
 BOOL EndKp::func_ov008_020e1070() {
@@ -562,9 +562,9 @@ void EndKp::func_ov008_020e0a7c() {
 }
 
 BOOL UnkStruct_020e0590::TryInitModelAndAnmEntries() {
-    void *v1 = FindSlotFileData(0x57e);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(0x57e);
     void *v2 = FindSlotFileData(0x432);
-    return UnkStruct_02018fb8::TryInitModelAndAnmEntries((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0;
+    return UnkStruct_02018fb8::TryInitModelAndAnmEntries(v1, v2, 0, 0, 0) != 0;
 }
 
 BOOL UnkStruct_020e0590::func_ov008_020e09c8() {

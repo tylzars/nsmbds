@@ -383,9 +383,9 @@ BOOL UnkStruct_02151d88::AdvanceDefeatedFlightState() {
 
 s32 UnkStruct_02151d88::TryCreateModelsOrLocateTex() {
     if (mKind == 0) {
-        void *modelFile = FindSlotFileData(0x58d);
+        NNSG3dResFileHeader *modelFile = FindSlotFileData(0x58d);
         void *nsbcaFile = FindSlotFileData(0x58c);
-        if (mMagnumBatteryNsbmdAndNsbca.TryInitModelAndAnm((NNSG3dResFileHeader *) modelFile, nsbcaFile, 0, 0, 0) ==
+        if (mMagnumBatteryNsbmdAndNsbca.TryInitModelAndAnm(modelFile, nsbcaFile, 0, 0, 0) ==
             0) {
             return 0;
         }
@@ -487,7 +487,7 @@ s32 UnkStruct_02151d88::TryInitOnCreate() {
         mBoundsRecord.mUnk_08 = 0x8000;
         mBoundsRecord.mUnk_0c = 0;
     }
-    mBoundsRecord.mUnk_10 = (void *) FlagStrikeOrResetTimerUnlessBlocked;
+    mBoundsRecord.mUnk_10 = FlagStrikeOrResetTimerUnlessBlocked;
     mBoundsRecord.mUnk_14 = 0;
     mBoundsRecord.mUnk_18 = (Unk020abcfcFn) FlagStrikeUnlessBlockedOrResetTimer;
     mBoundsScale.x = mScale.x;
@@ -526,14 +526,14 @@ s32 UnkStruct_02151d88::DrawObject() {
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
         ConcatRotationsYXZ(&data_0208b6e8, mRotation.mUnk_04, mRotation.mUnk_06, mRotation.mUnk_08);
         mUnk_514.mUnk_60 = data_0208b6e8;
-        mUnk_514.DrawWithScale((Vec3 *) &drawScale.x);
+        mUnk_514.DrawWithScale(&drawScale);
         drawScale.x = mPulseScale.x;
         drawScale.y = mPulseScale.y;
         drawScale.z = mPulseScale.z;
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
         ConcatRotationsYXZ(&data_0208b6e8, mRotation.mUnk_04, mRotation.mUnk_06, mRotation.mUnk_08);
         mMagnumBatteryNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
-        mMagnumBatteryNsbmdAndNsbca.DrawWithScale((Vec3 *) &drawScale.x);
+        mMagnumBatteryNsbmdAndNsbca.DrawWithScale(&drawScale);
         return 1;
     } else if (mIsBrokenApart != 0) {
         if (mSegmentCount != 0) {
@@ -577,14 +577,14 @@ s32 UnkStruct_02151d88::DrawObject() {
                 func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
                 ConcatRotationsYXZ(&data_0208b6e8, mRotation.mUnk_04, mRotation.mUnk_06, mRotation.mUnk_08);
                 mUnk_514.mUnk_60 = data_0208b6e8;
-                mUnk_514.DrawWithScale((Vec3 *) &drawScale.x);
+                mUnk_514.DrawWithScale(&drawScale);
                 drawPos.y = drawPos.y + (drawScale.y << 4);
             }
         }
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
         ConcatRotationsYXZ(&data_0208b6e8, mRotation.mUnk_04, mRotation.mUnk_06, mRotation.mUnk_08);
         mIKillerAshibaNsbmd.mUnk_60 = data_0208b6e8;
-        mIKillerAshibaNsbmd.DrawWithScale((Vec3 *) &mScale.x);
+        mIKillerAshibaNsbmd.DrawWithScale(&mScale);
         drawScale.x = mPulseScale.x;
         drawScale.y = mPulseScale.y;
         drawScale.z = mPulseScale.z;

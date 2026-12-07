@@ -224,7 +224,7 @@ s32 ObjRotCannon::TryInitOnCreate() {
     mBoundsRecord.mUnk_04 = mSegmentCount << 16;
     mBoundsRecord.mUnk_08 = 0x8000;
     mBoundsRecord.mUnk_0c = 0;
-    mBoundsRecord.mUnk_10 = (void *) FlagContactAndFallOnGiant;
+    mBoundsRecord.mUnk_10 = FlagContactAndFallOnGiant;
     mBoundsRecord.mUnk_14 = 0;
     mBoundsRecord.mUnk_18 = (Unk020abcfcFn) func_ov042_0214b024;
     mBounds.func_ov000_020ab7b8(this, &mBoundsRecord, 0, 0, &mScale);

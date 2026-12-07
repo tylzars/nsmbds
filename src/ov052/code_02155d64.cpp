@@ -514,7 +514,7 @@ void UnkStruct_02155d64::CycleBg1BitsAndPalette() {
         mUnk_76++;
     }
     mUnk_78 = 6;
-    MIi_CpuCopy32((const u32 *) (mUnk_7c + (mUnk_76 << 5)), (u32 *) 0x05000140, 0x20);
+    MIi_CpuCopy32(mUnk_7c + (mUnk_76 << 5), (u32 *) 0x05000140, 0x20);
 }
 
 void UnkStruct_02155d64::CycleBg1BitsByTable() {

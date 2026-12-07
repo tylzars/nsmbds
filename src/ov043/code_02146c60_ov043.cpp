@@ -527,14 +527,14 @@ BOOL UnkStruct_02148b1c::SetCurrentFunc(Unk02148b1cFn newFunc, s32 b) {
 }
 
 s32 UnkStruct_02148b1c::TryCreateModelsOrLocateTex() {
-    void *a = FindSlotFileData(0x5ba);
+    NNSG3dResFileHeader *a = FindSlotFileData(0x5ba);
     void *b = FindSlotFileData(0x5b9);
-    if (mUnk_3f4.TryInitModelAndAnm((NNSG3dResFileHeader *) a, b, 0, 0, 0) == 0) {
+    if (mUnk_3f4.TryInitModelAndAnm(a, b, 0, 0, 0) == 0) {
         return 0;
     }
-    void *c = FindSlotFileData(0x573);
+    NNSG3dResFileHeader *c = FindSlotFileData(0x573);
     void *d = FindSlotFileData(0x580);
-    if (mUnk_49c.TryInitModelAndAnm((NNSG3dResFileHeader *) c, d, 0, 0, 0) == 0) {
+    if (mUnk_49c.TryInitModelAndAnm(c, d, 0, 0, 0) == 0) {
         return 0;
     }
     void *e = FindSlotFileData(0x574);

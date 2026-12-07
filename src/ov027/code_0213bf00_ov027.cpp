@@ -150,7 +150,7 @@ BOOL Basabasa::func_ov027_0213c5a0() {
         if (v2 != data_ov000_020c4ec8[mFacing]) {
             mRotation.mUnk_06 = v2 + (data_ov000_020c4ed0[mFacing] << 2);
         } else {
-            u16 v3 = *(u16 *) &mRotation.mUnk_04 - 0x800;
+            u16 v3 = (u16) mRotation.mUnk_04 - 0x800;
             if (v3 > 0x8000) {
                 v3 = 0;
             }

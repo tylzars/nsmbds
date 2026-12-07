@@ -98,7 +98,7 @@ BOOL UnkStruct_0213b30c::AdvanceContactThenEnterClear(s32 handlerArg) {
         mTimer = 2;
         mFlagIndex = mUnk_33c - 1;
         StartSoundId(8, &mPos);
-        mBounds.func_ov000_020ab81c(this, -0x8000, 0x4000, 0x8000, 0, (void *) FlagContacted,
+        mBounds.func_ov000_020ab81c(this, -0x8000, 0x4000, 0x8000, 0, FlagContacted,
                                     (Unk020abcfcFn) func_ov013_0213b2d8, (Unk020abcfcFn) func_ov013_0213b2d4, 0, 0, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
@@ -413,7 +413,7 @@ s32 UnkStruct_0213b30c::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mBounds.func_ov000_020ab81c(this, -0x8000, 0x10000, 0x10000, 0, (void *) FlagContacted,
+    mBounds.func_ov000_020ab81c(this, -0x8000, 0x10000, 0x10000, 0, FlagContacted,
                                 (Unk020abcfcFn) func_ov013_0213b2d8, (Unk020abcfcFn) func_ov013_0213b2d4, 0, 0, 0);
     mBounds.func_ov000_020ab3b4();
     mIsContacted = 0;
@@ -436,7 +436,7 @@ s32 UnkStruct_0213b30c::DrawObject() {
         drawOffset.mUnk_00 = 0;
         drawOffset.mCenterY = -8;
         AddMainOamEntriesScrolled(data_ov054_0216fda4[gDrawEntryIndices[mTimerEndCount]], mPos.x, mPos.y, 0, 0, 0,
-                                  &scalePair, *(u16 *) &angles.mUnk_08, &drawOffset, 0);
+                                  &scalePair, angles.mUnk_08, &drawOffset, 0);
     }
     return 1;
 }

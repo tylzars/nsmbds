@@ -253,7 +253,7 @@ BOOL UnkStruct_021446e4::func_ov033_02143db0() {
             mVelocity.y = 0;
             mUnk_401 = 1;
         }
-        u16 v2 = *(u16 *) &mRotation.mUnk_08 + 0x800;
+        u16 v2 = (u16) mRotation.mUnk_08 + 0x800;
         if (v2 >= 0x8000) {
             v2 = 0x8000;
         }
@@ -288,7 +288,7 @@ BOOL UnkStruct_021446e4::func_ov033_02143ca4() {
         if (mUnk_3ff != 0) {
             mUnk_3ff = mUnk_3ff - 1;
         } else {
-            u16 v1 = *(u16 *) &mRotation.mUnk_08 + 0x800;
+            u16 v1 = (u16) mRotation.mUnk_08 + 0x800;
             mRotation.mUnk_08 = v1;
             if (v1 == 0) {
                 SetCurrentFunc(func_ov033_02141e80_inline5());

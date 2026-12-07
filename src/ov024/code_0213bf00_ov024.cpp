@@ -593,9 +593,9 @@ s32 Karon::TryInitOnCreate() {
     }
     mUnk_1d0.mUnk_64.mUnk_04 = mPos.x;
     mCollider.func_ov000_020a46bc();
-    mUnk_564.SetBoundsFromPointers(&mUnk_650, &mUnk_660, (s8 *) &mOwnerSlot, &data_ov024_0213f120, &data_ov024_0213f12c,
+    mUnk_564.SetBoundsFromPointers(&mUnk_650, &mUnk_660, &mOwnerSlot, &data_ov024_0213f120, &data_ov024_0213f12c,
                                    &data_ov024_0213f138, 0);
-    mUnk_564.mOwner = (ReactiveObject *) this;
+    mUnk_564.mOwner = this;
     mUnk_564.mUnk_24 = &mUnk_61c;
     mUnk_61c.SetupPosition(&mUnk_650, 0);
     mUnk_61c.mUnk_18 = &mUnk_564;

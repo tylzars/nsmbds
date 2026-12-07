@@ -81,7 +81,7 @@ public:
     void func_ov013_02130540();
     void func_ov013_021305a0();
     void DrawPieces();
-    void ResetPieces(UnkStruct_02039208 *a, s8 *b, s32 c);
+    void ResetPieces(UnkStruct_02039208 *a, const s8 *b, s32 c);
     void DrawThirdKind();
     void DrawSecondKind();
     void DrawSecondModel();

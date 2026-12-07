@@ -1339,8 +1339,8 @@ BOOL Kuribo::func_ov014_021300b8() {
     } else if (s != -1) {
         UnkStruct_02039208 v = mPos;
         v.y += 0x10000;
-        mUnk_76c = KeepOrCreateSecondEmitterEntry(mUnk_76c, 6, v, 0, 0, 0, (s32 *) GetEmitterKeeper());
-        mUnk_770 = KeepOrCreateSecondEmitterEntry(mUnk_770, 7, v, 0, 0, 0, (s32 *) GetEmitterKeeper());
+        mUnk_76c = KeepOrCreateSecondEmitterEntry(mUnk_76c, 6, v, 0, 0, 0, GetEmitterKeeper());
+        mUnk_770 = KeepOrCreateSecondEmitterEntry(mUnk_770, 7, v, 0, 0, 0, GetEmitterKeeper());
         AdvanceFogTable();
         if (mUnk_2cd == 1) {
             StartSoundId(0x62, &mPos);
@@ -1385,9 +1385,9 @@ BOOL Kuribo::func_ov014_0212ffbc() {
 }
 
 s32 Kuribo::TryCreateModelsOrLocateTex() {
-    void *a = FindSlotFileData(0x583);
+    NNSG3dResFileHeader *a = FindSlotFileData(0x583);
     void *b = FindSlotFileData(0x582);
-    if (mUnk_3f4.TryInitModelAndAnm((NNSG3dResFileHeader *) a, b, 0, 0, 0) == 0) {
+    if (mUnk_3f4.TryInitModelAndAnm(a, b, 0, 0, 0) == 0) {
         return 0;
     }
     void *c = FindSlotFileData(0x584);

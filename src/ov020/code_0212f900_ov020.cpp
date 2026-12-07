@@ -678,12 +678,12 @@ s32 UnkStruct_021330a4::TryInitOnCreate() {
     }
     if (b != 0) {
         mUnk_4bc.func_ov000_020ab81c(this, mUnk_8a0 + mUnk_870[0].mUnk_04, mUnk_870[0].mUnk_08,
-                                     mUnk_8a0 + mUnk_870[1].mUnk_04, mUnk_870[1].mUnk_08, (void *) func_ov020_02130d6c,
+                                     mUnk_8a0 + mUnk_870[1].mUnk_04, mUnk_870[1].mUnk_08, func_ov020_02130d6c,
                                      (Unk020abcfcFn) func_ov020_02130c64, (Unk020abcfcFn) func_ov020_02130a54, 0, 0xff,
                                      0);
     } else {
         mUnk_4bc.func_ov000_020ab81c(this, mUnk_870[0].mUnk_04, mUnk_8a0 + mUnk_870[0].mUnk_08, mUnk_870[1].mUnk_04,
-                                     mUnk_8a0 + mUnk_870[1].mUnk_08, (void *) func_ov020_02130d6c,
+                                     mUnk_8a0 + mUnk_870[1].mUnk_08, func_ov020_02130d6c,
                                      (Unk020abcfcFn) func_ov020_02130c64, (Unk020abcfcFn) func_ov020_02130a54, 0, 0xff,
                                      0);
     }

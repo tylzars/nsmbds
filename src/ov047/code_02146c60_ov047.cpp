@@ -222,7 +222,7 @@ void Dossy::func_ov047_021478a0() {
     }
     s32 i;
     for (i = 0; i < 2; i++) {
-        SlotPlayer *v1 = (SlotPlayer *) GetObjectBySlot(i);
+        SlotPlayer *v1 = GetObjectBySlot(i);
         if (v1 != 0) {
             v1->EnterDefaultAction();
         }
