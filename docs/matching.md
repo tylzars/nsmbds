@@ -1045,7 +1045,7 @@
   (func_ov000_020ac288).
 - Two halvings at the end of both arms in the wrong order, each half also used as a shifted operand before -> a local
   for each half, made before the first use in that order, not a shift at the end
-  (UnkStruct_0217bac8::func_ov079_0217b558).
+  (Moray::RefreshSegmentBounds).
 - Two limits set before a loop, the first from a `?:` and the second from the next field -> store the fields first, then
   compute both limits as expressions.
 - A difference that the last block reads before the calls -> a local declared at the top of that block.
@@ -1060,7 +1060,7 @@
   (UnkStruct_020c2740::DrawVertexGrid, UnkStruct_020c3ab0::func_ov129_020c3d84).
 - `mov r, #0` before a search loop although the variable is already 0 there -> `g = 0;` written again (PrintHaltScreenInfo).
 - A test of a point against a rectangle -> the far edges computed first, then a pointer to the point and its two fields,
-  then one `&&` chain on the array elements (IsObjectInRect, func_ov079_0217af9c).
+  then one `&&` chain on the array elements (IsObjectInRect, IsObjectInRectBounds).
 
 ## Data Order
 - The 8 byte member-pointer constants of a file are `&Class::func` written at their uses, the functions in descending

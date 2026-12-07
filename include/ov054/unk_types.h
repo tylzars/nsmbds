@@ -224,13 +224,13 @@ public:
     /* cc */ s32 mUnk_cc;
 };
 
-class UnkStruct_02169a28;
-typedef BOOL (UnkStruct_02169a28::*Unk02169a28Fn)();
+class Block;
+typedef BOOL (Block::*Unk02169a28Fn)();
 
-class UnkStruct_02169a28 : public UnkStruct_020cee34 {
+class Block : public UnkStruct_020cee34 {
 public:
-    UnkStruct_02169a28() {}
-    virtual ~UnkStruct_02169a28() {}
+    Block() {}
+    virtual ~Block() {}
     virtual s32 Release();
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
@@ -241,9 +241,9 @@ public:
     void func_ov054_0216a390();
     void func_ov054_0216a44c();
     BOOL func_ov054_0216a510();
-    BOOL func_ov054_0216a5d4();
-    BOOL func_ov054_0216a6c0();
-    BOOL func_ov054_0216a7ac();
+    BOOL AdvanceBumpDown();
+    BOOL AdvanceBumpUp();
+    BOOL FinishBump();
     void func_ov054_0216a890(s32 a);
     BOOL func_ov054_0216a944();
     BOOL func_ov054_0216a980();
@@ -262,15 +262,15 @@ public:
     void func_ov054_0216b634();
 
     /* 4bc */ Unk020ab18cA mUnk_4bc;
-    /* 4d8 */ s32 mUnk_4d8;
-    /* 4dc */ s32 mUnk_4dc;
-    /* 4e0 */ s32 mUnk_4e0;
-    /* 4e4 */ s32 mUnk_4e4;
+    /* 4d8 */ s32 mColliderOffsetX;
+    /* 4dc */ s32 mColliderOffsetY;
+    /* 4e0 */ s32 mColliderHalfWidth;
+    /* 4e4 */ s32 mColliderHalfHeight;
     /* 4e8 */ Unk020abcfc mUnk_4e8;
     /* 554 */ UnkStruct_02039208 mUnk_554;
     /* 564 */ Unk02169a28Fn *mCurrentFuncEntry;
     /* 568 */ s32 mUnk_568;
-    /* 56c */ UnkStruct_020391e8 mUnk_56c;
+    /* 56c */ UnkStruct_020391e8 mPointValuePos;
     /* 578 */ s32 mUnk_578;
     /* 57c */ s32 mUnk_57c;
     /* 580 */ u32 mUnk_580;
@@ -305,7 +305,7 @@ public:
     /* 5da */ s8 mUnk_5da;
     /* 5db */ s8 mUnk_5db;
     /* 5dc */ u8 pad_5dc[0x1];
-    /* 5dd */ u8 mUnk_5dd;
+    /* 5dd */ u8 mBumpDownward;
     /* 5de */ u8 pad_5de[0x2];
     /* 5e0 */ u8 mUnk_5e0;
     /* 5e1 */ u8 mUnk_5e1;
@@ -410,11 +410,11 @@ extern Unk02169a28Fn data_ov054_02172694;
 extern Unk02169a28Fn data_ov054_0217269c;
 extern Unk02169a28Fn data_ov054_021726a4;
 extern Unk02169a28Fn data_ov054_021726ac;
-void func_ov054_0216b780(UnkStruct_02169a28 *a, ReactiveObject *b);
-void func_ov054_0216b7b8(UnkStruct_02169a28 *a, SlotPlayer *b);
-void func_ov054_0216b8dc(UnkStruct_02169a28 *a, ReactiveObject *b);
+void func_ov054_0216b780(Block *a, ReactiveObject *b);
+void func_ov054_0216b7b8(Block *a, SlotPlayer *b);
+void func_ov054_0216b8dc(Block *a, ReactiveObject *b);
 extern const Unk020abcfcFn data_ov054_0216c448[2];
-void func_ov054_0216b920(UnkStruct_02169a28 *a, ReactiveObject *b);
+void func_ov054_0216b920(Block *a, ReactiveObject *b);
 void func_ov054_0216b6c8(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
 extern const Unk020abcfcFn data_ov054_0216c450[2];
 extern const Unk020a47a0 data_ov054_0216c498;

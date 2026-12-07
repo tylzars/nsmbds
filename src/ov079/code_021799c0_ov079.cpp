@@ -7,10 +7,10 @@
 #include "main/code_02025a44.h"
 #include "ov079/unk_types.h"
 
-BOOL UnkStruct_0217bac8::AdvanceNormalState() {
+BOOL Moray::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
-    if (mUnk_e1c == 2) {
-        if (mUnk_e24 == 0) {
+    if (mKind == 2) {
+        if (mBoundToRect == 0) {
             RequestEndIfOutOfBounds(0);
         } else {
             s32 v1;
@@ -24,82 +24,82 @@ BOOL UnkStruct_0217bac8::AdvanceNormalState() {
                 RequestEndIfOutOfBounds(0);
             }
         }
-        mUnk_4cc.func_ov000_020a4714();
-        mUnk_57c.func_ov000_020a4714();
-        mUnk_62c.func_ov000_020a4714();
-        mUnk_6dc.func_ov000_020a4714();
-        mUnk_78c.func_ov000_020a4714();
-        mUnk_83c.func_ov000_020a4714();
-        mUnk_8ec.func_ov000_020a4714();
-        mUnk_99c.func_ov000_020a4714();
-        mUnk_a4c.func_ov000_020a4714();
-        mUnk_afc.func_ov000_020a4714();
-        mUnk_bac.func_ov000_020a4714();
+        mFirstPartCollider.func_ov000_020a4714();
+        mSecondPartCollider.func_ov000_020a4714();
+        mThirdPartCollider.func_ov000_020a4714();
+        mFourthPartCollider.func_ov000_020a4714();
+        mFifthPartCollider.func_ov000_020a4714();
+        mSixthPartCollider.func_ov000_020a4714();
+        mFirstSegmentCollider.func_ov000_020a4714();
+        mSecondSegmentCollider.func_ov000_020a4714();
+        mThirdSegmentCollider.func_ov000_020a4714();
+        mFourthSegmentCollider.func_ov000_020a4714();
+        mFifthSegmentCollider.func_ov000_020a4714();
     } else {
         RequestEndIfOutOfBounds(0);
     }
     return TRUE;
 }
 
-void UnkStruct_0217bac8::func_v67() {
-    if (mUnk_e1c != 2) {
+void Moray::func_v67() {
+    if (mKind != 2) {
         return;
     }
-    if ((mUnk_e10 & 1) != 0) {
+    if ((mOutsideEndBounds & 1) != 0) {
         mUnk_3f4.mUnk_04.mFlag |= 4;
     } else {
         mUnk_3f4.mUnk_04.mFlag &= ~4;
     }
 }
 
-void UnkStruct_0217bac8::RefreshNodePositionsAfterDraw() {
-    if (mUnk_e1c == 2) {
-        mUnk_3f4.TryGetNodePosition(2, &mUnk_d98);
-        mUnk_3f4.TryGetNodePosition(3, &mUnk_da8);
-        mUnk_3f4.TryGetNodePosition(4, &mUnk_db8);
-        mUnk_3f4.TryGetNodePosition(5, &mUnk_dc8);
-        mUnk_3f4.TryGetNodePosition(6, &mUnk_dd8);
-        mUnk_3f4.TryGetNodePosition(7, &mUnk_de8);
-        mUnk_3f4.TryGetNodePosition(8, &mUnk_d28);
-        mUnk_3f4.TryGetNodePosition(10, &mUnk_d38);
-        mUnk_3f4.TryGetNodePosition(9, &mUnk_d48);
-        mUnk_3f4.TryGetNodePosition(11, &mUnk_d68);
-        mUnk_3f4.TryGetNodePosition(13, &mUnk_d78);
-        mUnk_3f4.TryGetNodePosition(12, &mUnk_d88);
+void Moray::RefreshNodePositionsAfterDraw() {
+    if (mKind == 2) {
+        mUnk_3f4.TryGetNodePosition(2, &mSecondChainPos);
+        mUnk_3f4.TryGetNodePosition(3, &mThirdChainPos);
+        mUnk_3f4.TryGetNodePosition(4, &mFourthChainPos);
+        mUnk_3f4.TryGetNodePosition(5, &mFifthChainPos);
+        mUnk_3f4.TryGetNodePosition(6, &mSixthChainPos);
+        mUnk_3f4.TryGetNodePosition(7, &mFirstChainPos);
+        mUnk_3f4.TryGetNodePosition(8, &mFirstPartPos);
+        mUnk_3f4.TryGetNodePosition(10, &mSecondPartPos);
+        mUnk_3f4.TryGetNodePosition(9, &mThirdPartPos);
+        mUnk_3f4.TryGetNodePosition(11, &mFourthPartPos);
+        mUnk_3f4.TryGetNodePosition(13, &mFifthPartPos);
+        mUnk_3f4.TryGetNodePosition(12, &mSixthPartPos);
     } else {
-        mUnk_3f4.TryGetNodePosition(5, &mUnk_d58);
+        mUnk_3f4.TryGetNodePosition(5, &mStrikeNodePos);
     }
 }
 
-void UnkStruct_0217bac8::NotifyEndRequested() {}
+void Moray::NotifyEndRequested() {}
 
-s32 UnkStruct_0217bac8::Release() {
-    if (mUnk_e1c == 2) {
-        mUnk_4cc.func_ov000_020a4658();
-        mUnk_57c.func_ov000_020a4658();
-        mUnk_62c.func_ov000_020a4658();
-        mUnk_6dc.func_ov000_020a4658();
-        mUnk_78c.func_ov000_020a4658();
-        mUnk_83c.func_ov000_020a4658();
-        mUnk_8ec.func_ov000_020a4658();
-        mUnk_99c.func_ov000_020a4658();
-        mUnk_a4c.func_ov000_020a4658();
-        mUnk_afc.func_ov000_020a4658();
-        mUnk_bac.func_ov000_020a4658();
+s32 Moray::Release() {
+    if (mKind == 2) {
+        mFirstPartCollider.func_ov000_020a4658();
+        mSecondPartCollider.func_ov000_020a4658();
+        mThirdPartCollider.func_ov000_020a4658();
+        mFourthPartCollider.func_ov000_020a4658();
+        mFifthPartCollider.func_ov000_020a4658();
+        mSixthPartCollider.func_ov000_020a4658();
+        mFirstSegmentCollider.func_ov000_020a4658();
+        mSecondSegmentCollider.func_ov000_020a4658();
+        mThirdSegmentCollider.func_ov000_020a4658();
+        mFourthSegmentCollider.func_ov000_020a4658();
+        mFifthSegmentCollider.func_ov000_020a4658();
     }
     return TRUE;
 }
 
-BOOL UnkStruct_0217bac8::IsOutsideView() {
-    if (mUnk_e1c == 2) {
-        mUnk_e10 = 0;
+BOOL Moray::IsOutsideView() {
+    if (mKind == 2) {
+        mOutsideEndBounds = 0;
         Unk0200ace4 v1;
         v1.mUnk_00 = mBoundsOffset.mUnk_04 << 12;
         v1.mUnk_04 = mBoundsOffset.mUnk_08 << 12;
         v1.mUnk_08 = mEndBoundsSize.mUnk_04 << 11;
         v1.mUnk_0c = mEndBoundsSize.mUnk_08 << 11;
         if (func_0200ae9c(&mPos, &v1, gCurrentSlot) != 0) {
-            mUnk_e10 = 1;
+            mOutsideEndBounds = 1;
         }
         return FALSE;
     }

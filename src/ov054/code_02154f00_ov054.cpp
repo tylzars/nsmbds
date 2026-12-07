@@ -21,8 +21,7 @@ extern "C" const Unk0216c014 data_ov054_0216c020 = {0, 0, 0xf000};
 extern "C" const u8 data_ov054_0216c000[4] = {0x11, 0x21, 0, 0};
 extern "C" const Unk0216c014 data_ov054_0216c014 = {0, 0, 0};
 
-Unk0204c9a4W data_ov054_0216d154 = {{func_ov054_02155ea4, 0xed, 0x32},
-                                    JumpStep::LoadJumpStepNsbmd};
+Unk0204c9a4W data_ov054_0216d154 = {{func_ov054_02155ea4, 0xed, 0x32}, JumpStep::LoadJumpStepNsbmd};
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

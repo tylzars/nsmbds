@@ -276,7 +276,7 @@ BOOL UnkStruct_021483c4::func_ov050_02147860(s32 a) {
                     if (mUnk_49c != 0) {
                         Process *v10 = func_0204d6a8(mUnk_49c);
                         if (v10 != 0) {
-                            v8 = ((Bosspuku *) v10)->func_ov018_021301ac(mUnk_4a0);
+                            v8 = ((Bosspuku *) v10)->AdvanceActionOrder(mUnk_4a0);
                         }
                         if (v8 == 0) {
                             mUnk_4c2 = 1;
@@ -340,7 +340,7 @@ BOOL UnkStruct_021483c4::func_ov050_02147618(s32 a) {
             if (mUnk_49c != 0) {
                 Process *v1 = func_0204d6a8(mUnk_49c);
                 if (v1 != 0) {
-                    mUnk_4c0 = ((Bosspuku *) v1)->mUnk_53e / 30;
+                    mUnk_4c0 = ((Bosspuku *) v1)->mDamage / 30;
                 }
             }
             mVerticalAcceleration = data_ov050_021482c8[mUnk_4c0];
@@ -449,7 +449,7 @@ BOOL UnkStruct_021483c4::func_ov050_0214729c(s32 a) {
                     if (mUnk_49c != 0) {
                         Process *v6 = func_0204d6a8(mUnk_49c);
                         if (v6 != 0) {
-                            ((Bosspuku *) v6)->func_ov018_021300dc(mUnk_4a0);
+                            ((Bosspuku *) v6)->FinishActorAction(mUnk_4a0);
                             mUnk_4c2 = 0;
                         }
                     }
@@ -492,7 +492,7 @@ BOOL UnkStruct_021483c4::func_ov050_02147078(s32 a) {
         if (mUnk_49c != 0) {
             Process *v2 = func_0204d6a8(mUnk_49c);
             if (v2 != 0) {
-                ((Bosspuku *) v2)->func_ov018_021300dc(mUnk_4a0);
+                ((Bosspuku *) v2)->FinishActorAction(mUnk_4a0);
             }
         }
         mUnk_4c2 = 0;
@@ -543,7 +543,7 @@ BOOL UnkStruct_021483c4::func_ov050_0214702c(s32 a) {
         if (mUnk_49c != 0) {
             Process *v1 = func_0204d6a8(mUnk_49c);
             if (v1 != 0) {
-                ((Bosspuku *) v1)->func_ov018_021302d8(mUnk_4a0);
+                ((Bosspuku *) v1)->ClearChild(mUnk_4a0);
             }
         }
         RequestEndAndAdjustEntry(mDefeated);

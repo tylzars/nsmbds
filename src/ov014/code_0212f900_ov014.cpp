@@ -19,135 +19,135 @@
 #include "code_02044cc8.h"
 
 static inline Unk021330fcFn func_ov014_0212f900_inline28() {
-    return (Unk021330fcFn) &Kuribo::func_ov014_021305f8;
+    return (Unk021330fcFn) &Kuribo::AdvanceDefeatWithoutPlayer;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline24() {
-    return (Unk021330fcFn) &Kuribo::func_ov014_02130c10;
+    return (Unk021330fcFn) &Kuribo::AdvanceRecoil;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline9() {
-    return (Unk021330fcFn) &Kuribo::func_ov014_02130858;
+    return (Unk021330fcFn) &Kuribo::AdvanceHurtThrowPlayerAway;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline32() {
-    return (Unk021330fcFn) &Kuribo::func_ov014_0212ffbc;
+    return (Unk021330fcFn) &Kuribo::AdvanceDefeatFinish;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline7() {
-    return (Unk021330fcFn) &Kuribo::func_ov014_02130858;
+    return (Unk021330fcFn) &Kuribo::AdvanceHurtThrowPlayerAway;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline29() {
-    return (Unk021330fcFn) &Kuribo::func_ov014_021300b8;
+    return (Unk021330fcFn) &Kuribo::AdvanceDefeatFog;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline31() {
-    return (Unk021330fcFn) &Kuribo::func_ov014_021300b8;
+    return (Unk021330fcFn) &Kuribo::AdvanceDefeatFog;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline33() {
-    return (Unk021330fcFn) &Kuribo::func_ov014_02131544;
+    return (Unk021330fcFn) &Kuribo::AdvanceUntilFlag;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline16() {
-    return (Unk021330fcFn) &Kuribo::func_ov014_02131410;
+    return (Unk021330fcFn) &Kuribo::AdvanceMoveToHome;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline17() {
-    return (Unk021330fcFn) &Kuribo::func_ov014_0213127c;
+    return (Unk021330fcFn) &Kuribo::AdvanceGrow;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline1() {
-    return (Unk021330fcFn) &Kuribo::func_ov014_02130f30;
+    return (Unk021330fcFn) &Kuribo::AdvanceMoveInFacing;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline18() {
-    return (Unk021330fcFn) &Kuribo::func_ov014_02130f30;
+    return (Unk021330fcFn) &Kuribo::AdvanceMoveInFacing;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline2() {
-    return (Unk021330fcFn) &Kuribo::func_ov014_02130c10;
+    return (Unk021330fcFn) &Kuribo::AdvanceRecoil;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline3() {
-    return (Unk021330fcFn) &Kuribo::func_ov014_0213040c;
+    return (Unk021330fcFn) &Kuribo::AdvanceDefeatCarryPlayer;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline27() {
-    return (Unk021330fcFn) &Kuribo::func_ov014_02130d60;
+    return (Unk021330fcFn) &Kuribo::AdvanceFlipFacingAndRotate;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline5() {
-    return (Unk021330fcFn) &Kuribo::func_ov014_021305f8;
+    return (Unk021330fcFn) &Kuribo::AdvanceDefeatWithoutPlayer;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline6() {
-    return (Unk021330fcFn) &Kuribo::func_ov014_0213040c;
+    return (Unk021330fcFn) &Kuribo::AdvanceDefeatCarryPlayer;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline26() {
-    return (Unk021330fcFn) &Kuribo::func_ov014_02130d60;
+    return (Unk021330fcFn) &Kuribo::AdvanceFlipFacingAndRotate;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline8() {
-    return (Unk021330fcFn) &Kuribo::func_ov014_02130a44;
+    return (Unk021330fcFn) &Kuribo::AdvanceHurtCarryPlayer;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline21() {
-    return (Unk021330fcFn) &Kuribo::func_ov014_02130d60;
+    return (Unk021330fcFn) &Kuribo::AdvanceFlipFacingAndRotate;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline10() {
-    return (Unk021330fcFn) &Kuribo::func_ov014_02130a44;
+    return (Unk021330fcFn) &Kuribo::AdvanceHurtCarryPlayer;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline20() {
-    return (Unk021330fcFn) &Kuribo::func_ov014_02130d60;
+    return (Unk021330fcFn) &Kuribo::AdvanceFlipFacingAndRotate;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline12() {
-    return (Unk021330fcFn) &Kuribo::func_ov014_02130858;
+    return (Unk021330fcFn) &Kuribo::AdvanceHurtThrowPlayerAway;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline11() {
-    return (Unk021330fcFn) &Kuribo::func_ov014_02130d60;
+    return (Unk021330fcFn) &Kuribo::AdvanceFlipFacingAndRotate;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline23() {
-    return (Unk021330fcFn) &Kuribo::func_ov014_02130f30;
+    return (Unk021330fcFn) &Kuribo::AdvanceMoveInFacing;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline13() {
-    return (Unk021330fcFn) &Kuribo::func_ov014_02130700;
+    return (Unk021330fcFn) &Kuribo::AdvanceSpinThenDefeat;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline14() {
-    return (Unk021330fcFn) &Kuribo::func_ov014_02130c10;
+    return (Unk021330fcFn) &Kuribo::AdvanceRecoil;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline15() {
-    return (Unk021330fcFn) &Kuribo::func_ov014_02130c10;
+    return (Unk021330fcFn) &Kuribo::AdvanceRecoil;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline30() {
-    return (Unk021330fcFn) &Kuribo::func_ov014_0213028c;
+    return (Unk021330fcFn) &Kuribo::AdvanceDefeatReleasePlayer;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline25() {
-    return (Unk021330fcFn) &Kuribo::func_ov014_02130858;
+    return (Unk021330fcFn) &Kuribo::AdvanceHurtThrowPlayerAway;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline4() {
-    return (Unk021330fcFn) &Kuribo::func_ov014_02130a44;
+    return (Unk021330fcFn) &Kuribo::AdvanceHurtCarryPlayer;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline19() {
-    return (Unk021330fcFn) &Kuribo::func_ov014_02130d60;
+    return (Unk021330fcFn) &Kuribo::AdvanceFlipFacingAndRotate;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline22() {
-    return (Unk021330fcFn) &Kuribo::func_ov014_02130f30;
+    return (Unk021330fcFn) &Kuribo::AdvanceMoveInFacing;
 }
 
 static inline BOOL func_ov014_02132264_inline(Unk021330fcFn *a, Unk021330fcFn *b) {
@@ -160,26 +160,27 @@ static inline BOOL func_ov014_021329ec_inline(Unk021330fcFn *a, Unk021330fcFn *b
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-const s16 data_ov014_02132f2c[2] = {0x400, -0x400};
-const s16 data_ov014_02132f28[2] = {0x200, -0x200};
-const s32 data_ov014_02132f58[2] = {0x4000, -0x4000};
-const s32 data_ov014_02132f50[2] = {0x2c000, -0x2c000};
-const s32 data_ov014_02132f48[2] = {-0x10000, 0x10000};
-const s32 data_ov014_02132f40[2] = {0x1000, -0x1000};
-const s32 data_ov014_02132f38[2] = {0x1400, -0x1400};
-const s32 data_ov014_02132f30[2] = {0xc00, -0xc00};
-const s32 data_ov014_02132f60[2] = {0x2000, -0x2000};
-const s32 data_ov014_02132f68[3] = {4, 5, 6};
+const s16 gKuriboFlipRotationStepsByWall[2] = {0x400, -0x400};
+const s16 gKuriboFlipRotationStepsByChance[2] = {0x200, -0x200};
+const s32 gKuriboRecoilVelocityX[2] = {0x4000, -0x4000};
+const s32 gKuriboGiantEmitterOffsetX[2] = {0x2c000, -0x2c000};
+const s32 gKuriboContactEmitterOffsetX[2] = {-0x10000, 0x10000};
+const s32 gKuriboMoveVelocityMedium[2] = {0x1000, -0x1000};
+const s32 gKuriboMoveVelocityFast[2] = {0x1400, -0x1400};
+const s32 gKuriboMoveVelocitySlow[2] = {0xc00, -0xc00};
+const s32 gKuriboKnockBackSpeed[2] = {0x2000, -0x2000};
+const s32 gKuriboScoreKindByDamageLevel[3] = {4, 5, 6};
 const Unk0216c014 data_ov014_02132f74 = {1, 0x7f000, 0x10000, {0x30000}};
 const Unk0216c014 data_ov014_02132f84 = {1, -0x2c000, 0x2c000, {0x4000, 0, 0}};
-const Unk020a47a0 data_ov014_02132fb8 = {0, 0x18000, 0x20000, 0x16000, 4, 0, 0xd3, 0xfbfe, 0, func_ov000_02098c78};
-const Unk020a47a0 data_ov014_02132f9c = {0, 0x50000, 0x30000, 0x24000, 4, 0, 0xd3, 0xfbfe, 0, func_ov000_02098c78};
+const Unk020a47a0 gKuriboSecondColliderParams = {0, 0x18000, 0x20000, 0x16000, 4,
+                                                 0, 0xd3,    0xfbfe,  0,       func_ov000_02098c78};
+const Unk020a47a0 gKuriboColliderParams = {0, 0x50000, 0x30000, 0x24000, 4, 0, 0xd3, 0xfbfe, 0, func_ov000_02098c78};
 
-Unk0204c9a4W data_ov014_021330e8 = {{func_ov014_02132e94, 0xef, 0x1e}, Kuribo::LoadKuriboFiles};
+Unk0204c9a4W data_ov014_021330e8 = {{CreateKuribo, 0xef, 0x1e}, Kuribo::LoadKuriboFiles};
 
 inline UnkStruct_020030a4::~UnkStruct_020030a4() {}
 
-Process *func_ov014_02132e94(void) {
+Process *CreateKuribo(void) {
     return new Kuribo();
 }
 
@@ -227,92 +228,92 @@ void Kuribo::UpdateScalePulse() {
     }
 }
 
-void Kuribo::func_ov014_02132c04() {
-    mUnk_5b8.func_0201b918(this, mUnk_718.x - 0x10000 - mPos.x, mUnk_718.y + 0x28000 - mPos.y,
-                           mUnk_718.x + 0x10000 - mPos.x, mUnk_718.y + 0x28000 - mPos.y);
-    mUnk_5b8.mUnk_4e = 0x200;
-    mUnk_5b8.AddToList();
-    mUnk_79c = 1;
+void Kuribo::PlaceAndAddMiddleBounds() {
+    mMiddleBounds.func_0201b918(this, mBoundsAnchorPos.x - 0x10000 - mPos.x, mBoundsAnchorPos.y + 0x28000 - mPos.y,
+                                mBoundsAnchorPos.x + 0x10000 - mPos.x, mBoundsAnchorPos.y + 0x28000 - mPos.y);
+    mMiddleBounds.mUnk_4e = 0x200;
+    mMiddleBounds.AddToList();
+    mBoundsActive = 1;
 }
 
-void Kuribo::func_ov014_02132b80() {
-    mUnk_628.func_0201b918(this, mUnk_718.x - 0x30000 - mPos.x, mUnk_718.y - 0x14000 - mPos.y,
-                           mUnk_718.x - 0x10000 - mPos.x, mUnk_718.y + 0x28000 - mPos.y);
-    mUnk_628.mUnk_4e = 0x200;
-    mUnk_628.AddToList();
-    mUnk_79c = 1;
+void Kuribo::PlaceAndAddLeftBounds() {
+    mLeftBounds.func_0201b918(this, mBoundsAnchorPos.x - 0x30000 - mPos.x, mBoundsAnchorPos.y - 0x14000 - mPos.y,
+                              mBoundsAnchorPos.x - 0x10000 - mPos.x, mBoundsAnchorPos.y + 0x28000 - mPos.y);
+    mLeftBounds.mUnk_4e = 0x200;
+    mLeftBounds.AddToList();
+    mBoundsActive = 1;
 }
 
-void Kuribo::func_ov014_02132afc() {
-    mUnk_698.func_0201b918(this, mUnk_718.x + 0x30000 - mPos.x, mUnk_718.y - 0x14000 - mPos.y,
-                           mUnk_718.x + 0x10000 - mPos.x, mUnk_718.y + 0x28000 - mPos.y);
-    mUnk_698.mUnk_4e = 0x200;
-    mUnk_698.AddToList();
-    mUnk_79c = 1;
+void Kuribo::PlaceAndAddRightBounds() {
+    mRightBounds.func_0201b918(this, mBoundsAnchorPos.x + 0x30000 - mPos.x, mBoundsAnchorPos.y - 0x14000 - mPos.y,
+                               mBoundsAnchorPos.x + 0x10000 - mPos.x, mBoundsAnchorPos.y + 0x28000 - mPos.y);
+    mRightBounds.mUnk_4e = 0x200;
+    mRightBounds.AddToList();
+    mBoundsActive = 1;
 }
 
-void Kuribo::func_ov014_021329ec(SlotPlayer *a, s32 b) {
-    if (mUnk_77a < 0x12) {
+void Kuribo::StartSquashAndRepelPlayerUp(SlotPlayer *player, s32 isSmallJump) {
+    if (mSquashTimer < 0x12) {
         Unk021330fcFn t = func_ov014_0212f900_inline2();
         if (!func_ov014_021329ec_inline(&mCurrentFunc, &t)) {
-            mUnk_77a = 0x20;
-            mUnk_78a = 0;
+            mSquashTimer = 0x20;
+            mSquashFrames = 0;
         }
     }
-    a->mMoveSpeed = 0;
-    s32 *q = (s32 *) &a->mVelocity;
+    player->mMoveSpeed = 0;
+    s32 *q = (s32 *) &player->mVelocity;
     s32 v = q[3];
     s32 w = q[2];
-    a->mVelocity.x = 0;
-    a->mVelocity.y = w;
-    a->mVelocity.z = v;
-    if (b != 0) {
-        a->TryJumpWithSpeed(0x4000, 0, 1, 1, 0);
+    player->mVelocity.x = 0;
+    player->mVelocity.y = w;
+    player->mVelocity.z = v;
+    if (isSmallJump != 0) {
+        player->TryJumpWithSpeed(0x4000, 0, 1, 1, 0);
     } else {
-        a->TryJumpWithSpeed(0x6000, 0, 1, 1, 0);
+        player->TryJumpWithSpeed(0x6000, 0, 1, 1, 0);
     }
 }
 
-BOOL Kuribo::func_ov014_021328b8(s32 a) {
-    BOOL r = 0;
-    if (a == 0) {
-        if (mUnk_786 >= 0x10e) {
-            mUnk_798 = 0;
-            func_ov014_021321a4();
-            mUnk_7a4 = 0;
+BOOL Kuribo::StartHurtOrDefeat(s32 defeatOnly) {
+    BOOL defeated = 0;
+    if (defeatOnly == 0) {
+        if (mDamage >= 0x10e) {
+            mHaltPlayer = 0;
+            DisableContacts();
+            mDefeatWithoutPlayer = 0;
             SetCurrentFunc(func_ov014_0212f900_inline3(), 0);
             func_ov000_0209ab90(6, 0, 0x48000, mOwnerSlot);
-            r = 1;
+            defeated = 1;
         } else {
             SetCurrentFunc(func_ov014_0212f900_inline4(), 0);
         }
-    } else if (mUnk_786 >= 0x10e) {
-        mUnk_798 = 0;
-        func_ov014_021321a4();
-        mUnk_7a4 = 1;
+    } else if (mDamage >= 0x10e) {
+        mHaltPlayer = 0;
+        DisableContacts();
+        mDefeatWithoutPlayer = 1;
         SetCurrentFunc(func_ov014_0212f900_inline5(), 0);
         func_ov000_0209ab90(6, 0, 0x48000, mOwnerSlot);
-        r = 1;
+        defeated = 1;
     }
-    if (mUnk_786 < 0x5a) {
-        mUnk_782 = 0;
-    } else if (mUnk_786 < 0xb4) {
-        mUnk_782 = 1;
+    if (mDamage < 0x5a) {
+        mDamageLevel = 0;
+    } else if (mDamage < 0xb4) {
+        mDamageLevel = 1;
     } else {
-        mUnk_782 = 2;
+        mDamageLevel = 2;
     }
-    return r;
+    return defeated;
 }
 
-void Kuribo::func_ov014_02132264() {
-    if (mUnk_79c == 0) {
+void Kuribo::ResolveBoundsContacts() {
+    if (mBoundsActive == 0) {
         return;
     }
     UnkStruct_02039208 v;
     s32 v1 = 0;
     s32 v2 = 0;
     SlotPlayer *v3;
-    Unk02132264A *n = (Unk02132264A *) mUnk_5b8.mUnk_10;
+    Unk02132264A *n = (Unk02132264A *) mMiddleBounds.mUnk_10;
     while (n != 0) {
         SlotPlayer *p = n->mUnk_04;
         if (p->mGroup == 1) {
@@ -323,7 +324,7 @@ void Kuribo::func_ov014_02132264() {
         }
         n = n->mUnk_0c;
     }
-    n = (Unk02132264A *) mUnk_698.mUnk_10;
+    n = (Unk02132264A *) mRightBounds.mUnk_10;
     while (n != 0) {
         SlotPlayer *p = n->mUnk_04;
         if (p->mGroup == 1) {
@@ -334,7 +335,7 @@ void Kuribo::func_ov014_02132264() {
         }
         n = n->mUnk_0c;
     }
-    n = (Unk02132264A *) mUnk_628.mUnk_10;
+    n = (Unk02132264A *) mLeftBounds.mUnk_10;
     while (n != 0) {
         SlotPlayer *p = n->mUnk_04;
         if (p->mGroup == 1) {
@@ -348,17 +349,17 @@ void Kuribo::func_ov014_02132264() {
     if (v1 != 0) {
         mOwnerSlot = v3->mOwnerSlot;
         if (v3->mPower == 3) {
-            if (mUnk_75c < 0) {
-                mUnk_798 = 1;
-                mUnk_7a4 = 0;
-                func_ov014_02132080();
+            if (mPlayerVelocityY < 0) {
+                mHaltPlayer = 1;
+                mDefeatWithoutPlayer = 0;
+                StartFlash();
                 SetCurrentFunc(func_ov014_0212f900_inline6(), 0);
-                mUnk_7b2 = v3->mOwnerSlot;
-                func_020200d4((s8) mUnk_7b2, 10);
+                mStomperSlot = v3->mOwnerSlot;
+                func_020200d4((s8) mStomperSlot, 10);
                 StartSoundId(100, &mPos);
                 StartSoundId(0x14e, &mPos);
                 func_ov000_0209ab90(6, 0, 0x48000, mOwnerSlot);
-                func_ov014_021321a4();
+                DisableContacts();
             } else {
                 UnkStruct_02039208 *s = &v3->mPos;
                 v.x = s->x;
@@ -394,13 +395,13 @@ void Kuribo::func_ov014_02132264() {
                             UnkStruct_02039208 w(v.x, v.y, v.z + 0x40000);
                             CreateEmitterAt(0xe2, &w);
                         }
-                        mUnk_7a2 = 5;
-                        mUnk_79e = 1;
-                        mUnk_786 += 0x1e;
+                        mFlashRemaining = 5;
+                        mFlashToggle = 1;
+                        mDamage += 0x1e;
                         StartSoundId(0x6e, &mPos);
-                        func_ov014_021328b8(1);
+                        StartHurtOrDefeat(1);
                     }
-                    func_ov014_021329ec(v3, 1);
+                    StartSquashAndRepelPlayerUp(v3, 1);
                 }
             }
         } else if ((v3->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
@@ -412,16 +413,16 @@ void Kuribo::func_ov014_02132264() {
                     v.x = s->x;
                     v.y = s->y;
                     v.z = s->z;
-                    func_ov014_02132080();
-                    mUnk_758 = v.y;
-                    mUnk_7b2 = v3->mOwnerSlot;
-                    mUnk_5b0 = func_ov014_0212f900_inline11();
+                    StartFlash();
+                    mStomperPosY = v.y;
+                    mStomperSlot = v3->mOwnerSlot;
+                    mResumeFunc = func_ov014_0212f900_inline11();
                     v3->func_ov010_02102aec(1);
                     StartSoundId(0x60, &mPos);
-                    mUnk_786 += 0x5a;
-                    u16 k = mUnk_782;
-                    if (!func_ov014_021328b8(0)) {
-                        (this)->func_ov000_0209ab90(data_ov014_02132f68[k], 0, 0x48000, mOwnerSlot);
+                    mDamage += 0x5a;
+                    u16 k = mDamageLevel;
+                    if (!StartHurtOrDefeat(0)) {
+                        (this)->func_ov000_0209ab90(gKuriboScoreKindByDamageLevel[k], 0, 0x48000, mOwnerSlot);
                     }
                 }
             }
@@ -436,7 +437,7 @@ void Kuribo::func_ov014_02132264() {
                 }
                 return;
             } else {
-                func_ov014_021329ec(v3, 0);
+                StartSquashAndRepelPlayerUp(v3, 0);
             }
         }
     } else if (v2 != 0) {
@@ -447,53 +448,53 @@ void Kuribo::func_ov014_02132264() {
     }
 }
 
-void Kuribo::func_ov014_02132204() {
-    mUnk_79c = 1;
+void Kuribo::EnableContacts() {
+    mBoundsActive = 1;
     mCollider.func_ov000_020a46bc();
     mUnk_4e8.func_ov000_020a46bc();
-    mUnk_5b8.AddToList();
-    mUnk_628.AddToList();
-    mUnk_698.AddToList();
+    mMiddleBounds.AddToList();
+    mLeftBounds.AddToList();
+    mRightBounds.AddToList();
 }
 
-void Kuribo::func_ov014_021321a4() {
-    mUnk_79c = 0;
+void Kuribo::DisableContacts() {
+    mBoundsActive = 0;
     mCollider.func_ov000_020a4658();
     mUnk_4e8.func_ov000_020a4658();
-    mUnk_5b8.RemoveFromList();
-    mUnk_628.RemoveFromList();
-    mUnk_698.RemoveFromList();
+    mMiddleBounds.RemoveFromList();
+    mLeftBounds.RemoveFromList();
+    mRightBounds.RemoveFromList();
 }
 
 static inline BOOL func_ov014_02130c10_inline(Unk021330fcFn *a, Unk021330fcFn *b) {
     return *a == *b;
 }
 
-void Kuribo::func_ov014_021320f0() {
+void Kuribo::RefreshColliderBounds() {
     s32 a = GetObjectBySlot(gCurrentSlot)->mPower;
-    u16 o = mUnk_7aa;
+    u16 o = mPlayerIsGiant;
     if (a == 3) {
-        mUnk_7aa = 1;
+        mPlayerIsGiant = 1;
     } else {
-        mUnk_7aa = 0;
+        mPlayerIsGiant = 0;
     }
-    if (o != mUnk_7aa) {
-        if (mUnk_7aa != 0) {
-            mUnk_598 = 0;
-            mUnk_59c = 0x38000;
-            mUnk_5a0 = 0;
-            mUnk_5a4 = 0x10000;
+    if (o != mPlayerIsGiant) {
+        if (mPlayerIsGiant != 0) {
+            mColliderOffsetX = 0;
+            mColliderOffsetY = 0x38000;
+            mColliderHalfWidth = 0;
+            mColliderHalfHeight = 0x10000;
         } else {
-            mUnk_598 = 0;
-            mUnk_59c = 0x50000;
-            mUnk_5a0 = 0;
-            mUnk_5a4 = 0x24000;
+            mColliderOffsetX = 0;
+            mColliderOffsetY = 0x50000;
+            mColliderHalfWidth = 0;
+            mColliderHalfHeight = 0x24000;
         }
     }
-    mCollider.mUnk_14.mUnk_00 = mUnk_598;
-    mCollider.mUnk_14.mUnk_04 = mUnk_59c;
-    mCollider.mUnk_14.mUnk_08 = mUnk_5a0;
-    mCollider.mUnk_14.mUnk_0c = mUnk_5a4;
+    mCollider.mUnk_14.mUnk_00 = mColliderOffsetX;
+    mCollider.mUnk_14.mUnk_04 = mColliderOffsetY;
+    mCollider.mUnk_14.mUnk_08 = mColliderHalfWidth;
+    mCollider.mUnk_14.mUnk_0c = mColliderHalfHeight;
 }
 
 static inline BOOL func_ov014_02130f30_inline(Unk021330fcFn *a, Unk021330fcFn *b) {
@@ -504,40 +505,40 @@ static inline BOOL func_ov014_02131cf8_inline(Unk021330fcFn *a, Unk021330fcFn *b
     return *a == *b;
 }
 
-void Kuribo::func_ov014_0213209c() {
-    if (mUnk_7a0 != 0) {
+void Kuribo::UpdateFlash() {
+    if (mFlashIntervalTimer != 0) {
         return;
     }
-    if (mUnk_7a2 <= 1) {
+    if (mFlashRemaining <= 1) {
         return;
     }
-    mUnk_79e = (mUnk_79e + 1) & 1;
-    if (mUnk_79e == 0) {
+    mFlashToggle = (mFlashToggle + 1) & 1;
+    if (mFlashToggle == 0) {
         mUnk_4b8 = 1;
     } else {
         mUnk_4b8 = 0;
     }
-    mUnk_7a0 = 8;
+    mFlashIntervalTimer = 8;
 }
 
-void Kuribo::func_ov014_02132080() {
-    mUnk_79e = 0;
-    mUnk_7a0 = 0;
-    mUnk_7a2 = 0x40;
+void Kuribo::StartFlash() {
+    mFlashToggle = 0;
+    mFlashIntervalTimer = 0;
+    mFlashRemaining = 0x40;
 }
 
 void Kuribo::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
     if (GetBlueShellSlideKind(b) == 1) {
         u8 k = func_ov000_0209acd4(this, &mPos);
         UnkStruct_020391e8 w;
-        w.mUnk_04 = data_ov014_02132f60[k];
+        w.mUnk_04 = gKuriboKnockBackSpeed[k];
         w.mUnk_08 = 0x2000;
-        if (mUnk_79a == 0) {
+        if (mKnockBackTimer == 0) {
             ((SlotPlayer *) b)->KnockBackOrNudgeLight(&w);
-            mUnk_79a = 0x10;
+            mKnockBackTimer = 0x10;
             UnkStruct_02039208 *s = &b->mPos;
             UnkStruct_02039208 v = *s;
-            v.x += data_ov014_02132f48[k];
+            v.x += gKuriboContactEmitterOffsetX[k];
             v.y += 0x8000;
             v.z = 0x200000;
             CreateEmitterAt(0x56, &v);
@@ -551,27 +552,27 @@ void Kuribo::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) 
 void Kuribo::ReactToStomp() {}
 
 void Kuribo::ReactToProjectile() {
-    if (mUnk_7a2 != 0) {
+    if (mFlashRemaining != 0) {
         return;
     }
-    mUnk_7a2 = 5;
-    mUnk_79e = 1;
+    mFlashRemaining = 5;
+    mFlashToggle = 1;
     StartSoundId(0x1ae, &mPos);
-    mUnk_786 += 10;
-    if (func_ov014_021328b8(1) != 0) {
+    mDamage += 10;
+    if (StartHurtOrDefeat(1) != 0) {
         StartSoundId(0x70, &mPos);
     }
 }
 
 void Kuribo::ReactToPlayerAttack() {
-    func_ov014_021321a4();
+    DisableContacts();
     SetCurrentFunc(func_ov014_0212f900_inline13(), 0);
     StartSoundId(0x134, &mPos);
 }
 
 void Kuribo::ReactToPowerThreeContact() {
     ReactiveObject *p = (ReactiveObject *) GetObjectBySlot(mOwnerSlot);
-    if (mUnk_77e != 0) {
+    if (mRecoilTimer != 0) {
         return;
     }
     u8 k = func_ov000_0209acd4(this, &mPos);
@@ -579,25 +580,25 @@ void Kuribo::ReactToPowerThreeContact() {
     s32 y = mPos.y;
     s32 x = mPos.x;
     s32 z = y + 0x50000;
-    v.x = x + data_ov014_02132f50[k];
+    v.x = x + gKuriboGiantEmitterOffsetX[k];
     v.y = z;
     v.z = 0x200000;
     CreateSecondEmitterAt(8, v);
     CreateSecondEmitterAt(9, v);
     CreateSecondEmitterAt(10, v);
     UnkStruct_020391e8 w;
-    w.mUnk_04 = data_ov014_02132f60[k];
+    w.mUnk_04 = gKuriboKnockBackSpeed[k];
     w.mUnk_08 = 0x2000;
-    if (mUnk_79a == 0) {
+    if (mKnockBackTimer == 0) {
         ((SlotPlayer *) p)->KnockBackOrNudgeLight(&w);
-        mUnk_79a = 0x10;
+        mKnockBackTimer = 0x10;
     }
     Unk021330fcFn u = func_ov014_0212f900_inline14();
     if (!func_ov014_02131cf8_inline(&mCurrentFunc, &u)) {
-        mUnk_77e = 0x20;
-        mVelocity.x = data_ov014_02132f58[k ^ 1];
+        mRecoilTimer = 0x20;
+        mVelocity.x = gKuriboRecoilVelocityX[k ^ 1];
         mTargetVelocity.x = 0;
-        mUnk_5b0 = mCurrentFunc;
+        mResumeFunc = mCurrentFunc;
         SetCurrentFunc(func_ov014_0212f900_inline15(), 0);
     }
 }
@@ -611,12 +612,12 @@ void Kuribo::ReactToMovingPlayer() {}
 void Kuribo::ReactToGroundPoundDive() {}
 
 void Kuribo::ReactToBlueShellSlide() {
-    func_ov014_02132080();
-    mUnk_786 += 90;
+    StartFlash();
+    mDamage += 90;
     StartSoundId(0x1ae, &mPos);
-    u16 s = mUnk_782;
-    if (func_ov014_021328b8(1) == 0) {
-        func_ov000_0209ab90(data_ov014_02132f68[s], 0, 0x48000, mOwnerSlot);
+    u16 s = mDamageLevel;
+    if (StartHurtOrDefeat(1) == 0) {
+        func_ov000_0209ab90(gKuriboScoreKindByDamageLevel[s], 0, 0x48000, mOwnerSlot);
     } else {
         StartSoundId(0x70, &mPos);
     }
@@ -626,7 +627,7 @@ void Kuribo::ReactToBlueShellSlide() {
 void Kuribo::AdvanceFogTable() {
     switch (mFogState) {
         case 0: {
-            mUnk_7d8 = 1;
+            mFogPulseDirection = 1;
             mUnk_7db = 0;
             G3X_SetFog(1, 0, 2, 0x1800);
             mFogTableByte = 0x80;
@@ -650,19 +651,19 @@ void Kuribo::AdvanceFogTable() {
             func_02021f58(0x8000);
             break;
         case 2: {
-            if (mUnk_7d8 == 1) {
+            if (mFogPulseDirection == 1) {
                 mFogTableByte += 12;
                 mFogPulseTimer--;
                 if (mFogPulseTimer == 0) {
                     mFogPulseTimer = 4;
-                    mUnk_7d8 = 2;
+                    mFogPulseDirection = 2;
                 }
-            } else if (mUnk_7d8 == 2) {
+            } else if (mFogPulseDirection == 2) {
                 mFogTableByte -= 12;
                 mFogPulseTimer--;
                 if (mFogPulseTimer == 0) {
                     mFogPulseTimer = 6;
-                    mUnk_7d8 = 1;
+                    mFogPulseDirection = 1;
                     mFogPulseCount++;
                     if (mFogPulseCount == 2) {
                         mFogState = 3;
@@ -704,119 +705,119 @@ void Kuribo::AdvanceFogTable() {
     }
 }
 
-void Kuribo::func_ov014_02131934() {
-    if (mUnk_77a != 0) {
-        mUnk_77a--;
+void Kuribo::UpdateSquash() {
+    if (mSquashTimer != 0) {
+        mSquashTimer--;
     } else {
         return;
     }
-    if (mUnk_77a >= 24) {
-        mUnk_750 = 0x400;
-    } else if (mUnk_77a >= 8) {
-        mUnk_750 = 0x200;
-    } else if (mUnk_77a == 1) {
-        mUnk_74c = mScale.x;
-        mScale.y = mUnk_74c;
+    if (mSquashTimer >= 24) {
+        mSquashPerCall = 0x400;
+    } else if (mSquashTimer >= 8) {
+        mSquashPerCall = 0x200;
+    } else if (mSquashTimer == 1) {
+        mSquashScaleY = mScale.x;
+        mScale.y = mSquashScaleY;
         return;
     } else {
-        mUnk_750 = 0x100;
+        mSquashPerCall = 0x100;
     }
-    if (mUnk_788 == 0) {
-        mUnk_78a++;
-        mUnk_74c -= mUnk_750;
-        if (mUnk_78a >= 4) {
-            mUnk_788 ^= 1;
-            mUnk_78a = 0;
+    if (mSquashRecovering == 0) {
+        mSquashFrames++;
+        mSquashScaleY -= mSquashPerCall;
+        if (mSquashFrames >= 4) {
+            mSquashRecovering ^= 1;
+            mSquashFrames = 0;
         }
     } else {
-        mUnk_74c += mUnk_750;
-        if (mUnk_74c >= mScale.x) {
-            mUnk_74c = mScale.x;
-            mUnk_788 ^= 1;
+        mSquashScaleY += mSquashPerCall;
+        if (mSquashScaleY >= mScale.x) {
+            mSquashScaleY = mScale.x;
+            mSquashRecovering ^= 1;
         }
     }
-    mScale.y = mUnk_74c;
+    mScale.y = mSquashScaleY;
 }
 
-void Kuribo::func_ov014_0213186c() {
-    s32 t = (mUnk_3f4.mUnk_90.mUnk_04 + 0x1000) & -0x1000;
-    if (mUnk_780 != 0) {
-        mUnk_780--;
+void Kuribo::StartFootstepSoundAtFrame() {
+    s32 frame = (mUnk_3f4.mUnk_90.mUnk_04 + 0x1000) & -0x1000;
+    if (mFootstepTimer != 0) {
+        mFootstepTimer--;
     }
-    if (mUnk_780 != 0) {
+    if (mFootstepTimer != 0) {
         return;
     }
-    if (mUnk_782 == 2) {
-        if (t == 0x1000 || t == 0x2000 || t == 0x10000 || t == 0x11000) {
-            mUnk_780 = 4;
+    if (mDamageLevel == 2) {
+        if (frame == 0x1000 || frame == 0x2000 || frame == 0x10000 || frame == 0x11000) {
+            mFootstepTimer = 4;
             StartSoundId(0x65, &mPos);
         }
-    } else if (t == 0x1000 || t == 0x10000) {
-        mUnk_780 = 3;
+    } else if (frame == 0x1000 || frame == 0x10000) {
+        mFootstepTimer = 3;
         StartSoundId(0x65, &mPos);
     }
 }
 
-void Kuribo::func_ov014_02131684() {
-    s32 t = mUnk_3f4.mUnk_90.mUnk_04 + 0x1000 & -0x1000;
-    if (mUnk_780 != 0) {
-        mUnk_780--;
+void Kuribo::StartFootstepImpactAtFrame() {
+    s32 frame = mUnk_3f4.mUnk_90.mUnk_04 + 0x1000 & -0x1000;
+    if (mFootstepTimer != 0) {
+        mFootstepTimer--;
     }
-    s32 r = 0;
-    if (mUnk_780 == 0) {
-        if (mUnk_782 == 2) {
-            if (t == 0x1000 || t == 0x2000 || t == 0x10000 || t == 0x11000) {
-                mUnk_780 = 4;
+    s32 footNumber = 0;
+    if (mFootstepTimer == 0) {
+        if (mDamageLevel == 2) {
+            if (frame == 0x1000 || frame == 0x2000 || frame == 0x10000 || frame == 0x11000) {
+                mFootstepTimer = 4;
                 StartShakeOnMatchingSlots(4, mContainingRectId);
                 StartSoundId(0x5f, &mPos);
             }
-        } else if (t == 0x1000 || t == 0x10000) {
-            mUnk_780 = 3;
+        } else if (frame == 0x1000 || frame == 0x10000) {
+            mFootstepTimer = 3;
             StartShakeOnMatchingSlots(4, mContainingRectId);
             StartSoundId(0x5f, &mPos);
         }
     }
-    if (mUnk_7ac != 0) {
-        mUnk_7ac--;
+    if (mFootstepEmitterTimer != 0) {
+        mFootstepEmitterTimer--;
     }
-    if (mUnk_7ac == 0) {
-        if (mUnk_782 == 2) {
-            if (t == 0xf000 || t == 0x10000 || t == 0x1e000 || t == 0x1f000) {
-                mUnk_7ac = 4;
-                if (t == 0xf000 || t == 0x10000) {
-                    r = 2;
+    if (mFootstepEmitterTimer == 0) {
+        if (mDamageLevel == 2) {
+            if (frame == 0xf000 || frame == 0x10000 || frame == 0x1e000 || frame == 0x1f000) {
+                mFootstepEmitterTimer = 4;
+                if (frame == 0xf000 || frame == 0x10000) {
+                    footNumber = 2;
                 } else {
-                    r = 1;
+                    footNumber = 1;
                 }
             }
-        } else if (t == 0xf000 || t == 0x1e000) {
-            mUnk_7ac = 3;
-            if (t == 0xf000) {
-                r = 2;
+        } else if (frame == 0xf000 || frame == 0x1e000) {
+            mFootstepEmitterTimer = 3;
+            if (frame == 0xf000) {
+                footNumber = 2;
             } else {
-                r = 1;
+                footNumber = 1;
             }
         }
     }
-    if (r == 0) {
+    if (footNumber == 0) {
         return;
     }
     if (mRotation.mUnk_06 >= 0) {
-        if (r == 1) {
-            CreateSecondEmitterAt(18, mUnk_728);
+        if (footNumber == 1) {
+            CreateSecondEmitterAt(18, mFirstFootstepPos);
         } else {
-            CreateSecondEmitterAt(19, mUnk_738);
+            CreateSecondEmitterAt(19, mSecondFootstepPos);
         }
     } else {
-        if (r == 1) {
-            CreateSecondEmitterAt(20, mUnk_728);
+        if (footNumber == 1) {
+            CreateSecondEmitterAt(20, mFirstFootstepPos);
         } else {
-            CreateSecondEmitterAt(21, mUnk_738);
+            CreateSecondEmitterAt(21, mSecondFootstepPos);
         }
     }
 }
 
-BOOL Kuribo::func_ov014_02131650() {
+BOOL Kuribo::TryFlagPlayerInRect() {
     u8 o = GetObjectBySlot((GetCurrentSlotObject())->mOwnerSlot)->mContainingRectId;
     if (o == mContainingRectId) {
         mUnk_7b0 = 1;
@@ -825,16 +826,16 @@ BOOL Kuribo::func_ov014_02131650() {
     return 0;
 }
 
-BOOL Kuribo::func_ov014_02131544() {
-    s32 s = mCurrentFuncStep;
-    if (s == 0) {
-        mCurrentFuncStep = s + 1;
-        mUnk_784 = 0x10;
+BOOL Kuribo::AdvanceUntilFlag() {
+    s32 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mFlipHoldTimer = 0x10;
         mUnk_3f4.func_02019440(3, 0, 0x800, 0);
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
-    } else if (s != -1) {
+    } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         func_ov000_020991f8();
@@ -848,34 +849,34 @@ BOOL Kuribo::func_ov014_02131544() {
     return 1;
 }
 
-BOOL Kuribo::func_ov014_02131410() {
-    s32 s = mCurrentFuncStep;
-    if (s == 0) {
-        mCurrentFuncStep = s + 1;
+BOOL Kuribo::AdvanceMoveToHome() {
+    s32 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
         mUnk_3f4.func_02019440(0, 0, 0xc00, 0);
         mVelocity.x = -0x800;
         mVelocity.y = 0;
         mVelocity.z = 0;
-        mUnk_7a8 = 0;
-        mUnk_7b3 = 1;
-    } else if (s != -1) {
+        mArrived = 0;
+        mAimPosShared = 1;
+    } else if (step != -1) {
         AdvancePositionByAngle();
-        if (mUnk_7a8 == 0) {
-            func_ov014_0213186c();
-            if (mPos.x <= mUnk_748) {
-                mPos.x = mUnk_748;
-                mUnk_7a8 = 1;
-                mUnk_7a6 = 30;
+        if (mArrived == 0) {
+            StartFootstepSoundAtFrame();
+            if (mPos.x <= mHomePosX) {
+                mPos.x = mHomePosX;
+                mArrived = 1;
+                mGrowStartTimer = 30;
                 mVelocity.x = 0;
                 mVelocity.y = 0;
                 mVelocity.z = 0;
                 mUnk_3f4.func_02019440(3, 0, 0x800, 0);
             }
         } else {
-            if (mUnk_7a6 != 0) {
-                mUnk_7a6--;
+            if (mGrowStartTimer != 0) {
+                mGrowStartTimer--;
             }
-            if (mUnk_7a6 == 0) {
+            if (mGrowStartTimer == 0) {
                 SetCurrentFunc(func_ov014_0212f900_inline17(), 0);
             }
         }
@@ -884,19 +885,19 @@ BOOL Kuribo::func_ov014_02131410() {
     return 1;
 }
 
-BOOL Kuribo::func_ov014_0213127c() {
-    s32 s = mCurrentFuncStep;
-    if (s == 0) {
-        mCurrentFuncStep = s + 1;
+BOOL Kuribo::AdvanceGrow() {
+    s32 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
         mUnk_3f4.func_02019440(4, 0x40000000, 0x800, 0);
         StartSoundId(0x5e, &mPos);
         StartSeqUnlessCurrent(7, 0);
         StartShakeOnMatchingSlots(7, mContainingRectId);
-        mUnk_7ae = 1;
+        mEdgeZoomActive = 1;
         func_0202000c(1);
-    } else if (s == -1) {
+    } else if (step == -1) {
         mUnk_760 &= ~1;
-        func_ov014_02132204();
+        EnableContacts();
     } else {
         mScale.x += 0x400;
         mUnk_754 += 0x3d7;
@@ -912,9 +913,9 @@ BOOL Kuribo::func_ov014_0213127c() {
             func_ov010_0211f2ec(GetObjectBySlot(0));
             data_ov000_020ca880 &= ~1;
             data_ov000_020ca898 &= ~0x10;
-            func_ov014_02132c04();
-            func_ov014_02132b80();
-            func_ov014_02132afc();
+            PlaceAndAddMiddleBounds();
+            PlaceAndAddLeftBounds();
+            PlaceAndAddRightBounds();
             mUnk_754 = 0x6000;
             mUnk_4ac.mUnk_08 = mUnk_754;
             ClearShakesWrapper();
@@ -925,72 +926,72 @@ BOOL Kuribo::func_ov014_0213127c() {
     return 1;
 }
 
-void Kuribo::func_ov014_021311e0() {
-    if (mUnk_776 != 0) {
-        mUnk_776--;
+void Kuribo::UpdateRandomTexturePattern() {
+    if (mTexturePatternTimer != 0) {
+        mTexturePatternTimer--;
     } else {
-        u32 r = func_ov000_0209a0e8() >> 16;
-        if ((r & 1) != 0) {
-            mUnk_776 = (r & 0x7f) + 0x40;
-            mUnk_774 = 1;
+        u32 random = func_ov000_0209a0e8() >> 16;
+        if ((random & 1) != 0) {
+            mTexturePatternTimer = (random & 0x7f) + 0x40;
+            mTexturePatternPlaying = 1;
             mKuriboNsbtp.func_02018c3c(0);
         }
     }
-    if (mUnk_774 == 0) {
+    if (mTexturePatternPlaying == 0) {
         return;
     }
     mKuriboNsbtp.func_02018c54();
     if (mKuriboNsbtp.mUnk_20.func_0201fe34() != 0) {
-        mUnk_774 = 0;
+        mTexturePatternPlaying = 0;
     }
 }
 
-BOOL Kuribo::func_ov014_02130f30() {
-    s32 s = mCurrentFuncStep;
+BOOL Kuribo::AdvanceMoveInFacing() {
+    s32 step = mCurrentFuncStep;
     u8 t = mFacing;
-    if (s == 0) {
-        mCurrentFuncStep = s + 1;
-        mUnk_77a = 0;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mSquashTimer = 0;
         mKuriboNsbtp.func_02018c74(0, 0x40000000, 0x1000, 0);
-        if (mUnk_782 == 0) {
+        if (mDamageLevel == 0) {
             mUnk_3f4.func_02019440(0, 0, 0xc00, 0);
-            mVelocity.x = data_ov014_02132f30[t];
+            mVelocity.x = gKuriboMoveVelocitySlow[t];
             mVelocity.y = 0;
             mVelocity.z = 0;
             mKuriboNsbtp.mUnk_20.mUnk_08 = 0xc00;
-        } else if (mUnk_782 == 1) {
+        } else if (mDamageLevel == 1) {
             mUnk_3f4.func_02019440(0, 0, 0x1000, 0);
-            mVelocity.x = data_ov014_02132f40[t];
+            mVelocity.x = gKuriboMoveVelocityMedium[t];
             mVelocity.y = 0;
             mVelocity.z = 0;
         } else {
             mUnk_3f4.func_02019440(0, 0, 0x1400, 0);
-            mVelocity.x = data_ov014_02132f38[t];
+            mVelocity.x = gKuriboMoveVelocityFast[t];
             mVelocity.y = 0;
             mVelocity.z = 0;
             mKuriboNsbtp.mUnk_20.mUnk_08 = 0x1400;
         }
         mVerticalAcceleration = -0x300;
-        mUnk_74c = mScale.y;
-    } else if (s != -1) {
-        func_ov014_021311e0();
-        func_ov014_02131934();
+        mSquashScaleY = mScale.y;
+    } else if (step != -1) {
+        UpdateRandomTexturePattern();
+        UpdateSquash();
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if ((func_ov000_020991f8() & 4) != 0) {
             SetCurrentFunc(func_ov014_0212f900_inline19(), 0);
-            mUnk_78c = 0;
-            mUnk_77c += 0x20;
+            mFlipByChance = 0;
+            mFlipTimer += 0x20;
         }
-        func_ov014_02131684();
-        if (mUnk_77c != 0) {
-            mUnk_77c--;
+        StartFootstepImpactAtFrame();
+        if (mFlipTimer != 0) {
+            mFlipTimer--;
         } else {
             u32 r = func_ov000_0209a0e8() >> 16;
-            if (mUnk_782 == 2) {
-                mUnk_77c = (r & 0x7f) + 0x80;
+            if (mDamageLevel == 2) {
+                mFlipTimer = (r & 0x7f) + 0x80;
             } else {
-                mUnk_77c = (u16) ((r >> 8) & 0xff) + 0xc0;
+                mFlipTimer = (u16) ((r >> 8) & 0xff) + 0xc0;
             }
             BOOL f = 1;
             if ((r & 2) != 0) {
@@ -1000,7 +1001,7 @@ BOOL Kuribo::func_ov014_02130f30() {
                 Unk021330fcFn u = func_ov014_0212f900_inline20();
                 if (!func_ov014_02130f30_inline(&mCurrentFunc, &u)) {
                     SetCurrentFunc(func_ov014_0212f900_inline21(), 0);
-                    mUnk_78c = 1;
+                    mFlipByChance = 1;
                 }
             }
         }
@@ -1009,50 +1010,50 @@ BOOL Kuribo::func_ov014_02130f30() {
     return 1;
 }
 
-BOOL Kuribo::func_ov014_02130d60() {
-    s32 s = mCurrentFuncStep;
-    if (s == 0) {
-        mCurrentFuncStep = s + 1;
+BOOL Kuribo::AdvanceFlipFacingAndRotate() {
+    s32 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
         mTargetVelocity.x = 0x1000;
         mTargetVelocity.y = -0x8000;
         mTargetVelocity.z = 0;
         mVerticalAcceleration = -0x300;
         mFacing ^= 1;
-        mUnk_784 = 0x20;
-        mUnk_78e = 0;
+        mFlipHoldTimer = 0x20;
+        mFlipAnimationEnded = 0;
         mUnk_3f4.mUnk_90.func_0201fe74(0x40000000);
-    } else if (s != -1) {
-        func_ov014_021311e0();
-        func_ov014_02131934();
+    } else if (step != -1) {
+        UpdateRandomTexturePattern();
+        UpdateSquash();
         AdvanceVelocityY();
         AdvancePositionByAngle();
         func_ov000_020991f8();
-        if (mUnk_78e == 0) {
+        if (mFlipAnimationEnded == 0) {
             if (mUnk_3f4.mUnk_90.func_0201fe34() != 0) {
-                mUnk_78e++;
+                mFlipAnimationEnded++;
                 mVelocity.x = 0;
                 mVelocity.y = 0;
                 mVelocity.z = 0;
             }
-            func_ov014_02131684();
+            StartFootstepImpactAtFrame();
         } else {
-            if (mUnk_784 != 0) {
-                mUnk_784--;
+            if (mFlipHoldTimer != 0) {
+                mFlipHoldTimer--;
             }
-            if (mUnk_784 == 1) {
+            if (mFlipHoldTimer == 1) {
                 mUnk_3f4.mUnk_90.func_0201fe74(0);
             }
-            if (mUnk_784 == 0) {
-                if (mUnk_78c != 0) {
-                    if (AdvanceRotationToLimit(data_ov000_020c4ec8, data_ov014_02132f28) != 0) {
+            if (mFlipHoldTimer == 0) {
+                if (mFlipByChance != 0) {
+                    if (AdvanceRotationToLimit(data_ov000_020c4ec8, gKuriboFlipRotationStepsByChance) != 0) {
                         SetCurrentFunc(func_ov014_0212f900_inline22(), 0);
                     }
                 } else {
-                    if (AdvanceRotationToLimit(data_ov000_020c4ec8, data_ov014_02132f2c) != 0) {
+                    if (AdvanceRotationToLimit(data_ov000_020c4ec8, gKuriboFlipRotationStepsByWall) != 0) {
                         SetCurrentFunc(func_ov014_0212f900_inline23(), 0);
                     }
                 }
-                func_ov014_02131684();
+                StartFootstepImpactAtFrame();
             }
         }
         mUnk_3f4.mUnk_90.func_0201feb8();
@@ -1060,14 +1061,14 @@ BOOL Kuribo::func_ov014_02130d60() {
     return 1;
 }
 
-BOOL Kuribo::func_ov014_02130c10() {
-    s32 s = mCurrentFuncStep;
-    if (s == 0) {
-        mCurrentFuncStep = s + 1;
+BOOL Kuribo::AdvanceRecoil() {
+    s32 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
         mUnk_3f4.func_02019440(7, 0x40000000, 0x800, 0);
         mKuriboNsbtp.func_02018c74(2, 0x40000000, 0x800, 0);
         mSpeedPerCall = 0x200;
-    } else if (s != -1) {
+    } else if (step != -1) {
         ApproachTargetVelocityX();
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -1075,7 +1076,7 @@ BOOL Kuribo::func_ov014_02130c10() {
         if (mUnk_3f4.mUnk_90.func_0201fe34() != 0) {
             Unk021330fcFn t = func_ov014_0212f900_inline24();
             if (func_ov014_02130c10_inline(&mCurrentFunc, &t)) {
-                SetCurrentFunc(mUnk_5b0, 0);
+                SetCurrentFunc(mResumeFunc, 0);
             }
         }
         mUnk_3f4.mUnk_90.func_0201feb8();
@@ -1084,10 +1085,10 @@ BOOL Kuribo::func_ov014_02130c10() {
     return 1;
 }
 
-BOOL Kuribo::func_ov014_02130a44() {
-    s32 s = mCurrentFuncStep;
-    if (s == 0) {
-        mCurrentFuncStep = s + 1;
+BOOL Kuribo::AdvanceHurtCarryPlayer() {
+    s32 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
         mUnk_3f4.func_02019440(1, 0x40000000, 0x800, 0);
         mKuriboNsbtp.func_02018c74(1, 0x40000000, 0x800, 0);
         mVelocity.x = 0;
@@ -1101,11 +1102,11 @@ BOOL Kuribo::func_ov014_02130a44() {
         CreateSecondEmitterAt(13, v);
         CreateSecondEmitterAt(14, v);
         CreateSecondEmitterAt(15, v);
-    } else if (s != -1) {
+    } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         func_ov000_020991f8();
-        SlotPlayer *p = GetObjectBySlot(mUnk_7b2);
+        SlotPlayer *p = GetObjectBySlot(mStomperSlot);
         UnkStruct_02039208 w;
         UnkStruct_02039208 *q = &p->mPos;
         s32 x = q->x;
@@ -1113,7 +1114,7 @@ BOOL Kuribo::func_ov014_02130a44() {
         w.y = q->y;
         s32 z = q->z;
         w.z = z;
-        s32 t = mUnk_718.y;
+        s32 t = mBoundsAnchorPos.y;
         w.y = t;
         p->mPos.x = x;
         p->mPos.y = t;
@@ -1127,11 +1128,11 @@ BOOL Kuribo::func_ov014_02130a44() {
     return 1;
 }
 
-BOOL Kuribo::func_ov014_02130858() {
-    s32 s = mCurrentFuncStep;
-    if (s == 0) {
-        SlotPlayer *p = GetObjectBySlot(mUnk_7b2);
-        mUnk_7b1 = mUnk_7b2;
+BOOL Kuribo::AdvanceHurtThrowPlayerAway() {
+    s32 step = mCurrentFuncStep;
+    if (step == 0) {
+        SlotPlayer *p = GetObjectBySlot(mStomperSlot);
+        mThrownPlayerSlot = mStomperSlot;
         p->EnterDefaultAction();
         UnkStruct_02039208 v;
         UnkStruct_02039208 *w = &p->mPos;
@@ -1149,7 +1150,7 @@ BOOL Kuribo::func_ov014_02130858() {
         p->mVelocity.y = y;
         p->mVelocity.z = z;
         (p)->func_ov011_0212beb8(0x3800, 8, 1, 1, 0);
-        s32 t = mUnk_758;
+        s32 t = mStomperPosY;
         s32 c = v.z;
         s32 a = v.x;
         v.y = t;
@@ -1160,16 +1161,16 @@ BOOL Kuribo::func_ov014_02130858() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mUnk_3f4.func_02019440(2, 0x40000000, 0x800, 0);
         mKuriboNsbtp.func_02018c74(4, 0x40000000, 0x800, 0);
-        mUnk_5b0 = func_ov014_0212f900_inline26();
-    } else if (s == -1) {
-        GetObjectBySlot(mUnk_7b1)->mUnk_778 &= ~0x80000;
+        mResumeFunc = func_ov014_0212f900_inline26();
+    } else if (step == -1) {
+        GetObjectBySlot(mThrownPlayerSlot)->mUnk_778 &= ~0x80000;
     } else {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         func_ov000_020991f8();
         if (mUnk_3f4.mUnk_90.func_0201fe34() != 0) {
             SetCurrentFunc(func_ov014_0212f900_inline27(), 0);
-            mUnk_78c = 0;
+            mFlipByChance = 0;
         }
         mUnk_3f4.mUnk_90.func_0201feb8();
         mKuriboNsbtp.func_02018c54();
@@ -1177,35 +1178,35 @@ BOOL Kuribo::func_ov014_02130858() {
     return 1;
 }
 
-BOOL Kuribo::func_ov014_02130700() {
-    s32 s = mCurrentFuncStep;
-    if (s == 0) {
-        mCurrentFuncStep = s + 1;
+BOOL Kuribo::AdvanceSpinThenDefeat() {
+    s32 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
-        mUnk_794 = func_ov000_0209acd4(this, &mPos);
-        mUnk_790 = 0x2000;
-        mUnk_768 = 0;
-        mUnk_792 = 0x80;
+        mSpinDirection = func_ov000_0209acd4(this, &mPos);
+        mSpinSpeed = 0x2000;
+        mSpinTotal = 0;
+        mSpinSlowdownPerCall = 0x80;
         mUnk_796 = 1;
-    } else if (s != -1) {
+    } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         func_ov000_020991f8();
-        mUnk_768 = mUnk_768 + (u16) mUnk_790;
-        mUnk_790 = mUnk_790 - mUnk_792;
-        if (mUnk_790 <= 0x100) {
-            mUnk_790 = 0x100;
+        mSpinTotal = mSpinTotal + (u16) mSpinSpeed;
+        mSpinSpeed = mSpinSpeed - mSpinSlowdownPerCall;
+        if (mSpinSpeed <= 0x100) {
+            mSpinSpeed = 0x100;
         }
-        if (mUnk_794 != 0) {
-            mRotation.mUnk_06 = mRotation.mUnk_06 + mUnk_790;
+        if (mSpinDirection != 0) {
+            mRotation.mUnk_06 = mRotation.mUnk_06 + mSpinSpeed;
         } else {
-            mRotation.mUnk_06 = mRotation.mUnk_06 - mUnk_790;
+            mRotation.mUnk_06 = mRotation.mUnk_06 - mSpinSpeed;
         }
-        if (mUnk_768 >= 0x10000) {
+        if (mSpinTotal >= 0x10000) {
             if (mRotation.mUnk_06 < 0x4000 && mRotation.mUnk_06 > -0x4000) {
-                mUnk_792 = 0x100;
+                mSpinSlowdownPerCall = 0x100;
                 if (mRotation.mUnk_06 < 0x400 && mRotation.mUnk_06 > -0x400) {
                     mRotation.mUnk_06 = 0;
                     SetCurrentFunc(func_ov014_0212f900_inline28(), 0);
@@ -1216,17 +1217,17 @@ BOOL Kuribo::func_ov014_02130700() {
     return 1;
 }
 
-BOOL Kuribo::func_ov014_021305f8() {
-    s32 s = mCurrentFuncStep;
-    if (s == 0) {
-        mCurrentFuncStep = s + 1;
+BOOL Kuribo::AdvanceDefeatWithoutPlayer() {
+    s32 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
         mUnk_3f4.func_02019440(6, 0x40000000, 0x800, 0);
         mKuriboNsbtp.func_02018c74(5, 0x40000000, 0x800, 0);
         data_ov000_020cad08 |= 1;
-    } else if (s != -1) {
+    } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         func_ov000_020991f8();
@@ -1240,10 +1241,10 @@ BOOL Kuribo::func_ov014_021305f8() {
     return 1;
 }
 
-BOOL Kuribo::func_ov014_0213040c() {
-    s32 s = mCurrentFuncStep;
-    if (s == 0) {
-        mCurrentFuncStep = s + 1;
+BOOL Kuribo::AdvanceDefeatCarryPlayer() {
+    s32 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
         mUnk_3f4.func_02019440(1, 0x40000000, 0x800, 0);
         mKuriboNsbtp.func_02018c74(1, 0x40000000, 0x800, 0);
         UnkStruct_02039208 v = mPos;
@@ -1253,7 +1254,7 @@ BOOL Kuribo::func_ov014_0213040c() {
         CreateSecondEmitterAt(13, v);
         CreateSecondEmitterAt(14, v);
         CreateSecondEmitterAt(15, v);
-        mUnk_7ae = 0;
+        mEdgeZoomActive = 0;
         data_ov000_020cad08 |= 1;
         mVelocity.x = 0;
         mVelocity.y = 0;
@@ -1261,17 +1262,17 @@ BOOL Kuribo::func_ov014_0213040c() {
         mRotation.mUnk_06 = 0;
         mUnk_2cc = 0x40;
         mUnk_796 = 1;
-    } else if (s != -1) {
-        if (mUnk_7a4 == 0) {
-            SlotPlayer *p = GetObjectBySlot(mUnk_7b2);
+    } else if (step != -1) {
+        if (mDefeatWithoutPlayer == 0) {
+            SlotPlayer *p = GetObjectBySlot(mStomperSlot);
             UnkStruct_02039208 *w = &p->mPos;
             s32 z = w->z;
             s32 x = w->x;
-            s32 y = mUnk_718.y;
+            s32 y = mBoundsAnchorPos.y;
             p->mPos.x = x;
             p->mPos.y = y;
             p->mPos.z = z;
-            if (mUnk_798 != 0) {
+            if (mHaltPlayer != 0) {
                 p->mVelocity.x = 0;
                 p->mMoveSpeed = 0;
             }
@@ -1279,7 +1280,7 @@ BOOL Kuribo::func_ov014_0213040c() {
         if (mUnk_3f4.mUnk_90.func_0201fe34() != 0) {
             SetCurrentFunc(func_ov014_0212f900_inline30(), 0);
             StartShakeOnMatchingSlots(4, mContainingRectId);
-            mUnk_798 = 0;
+            mHaltPlayer = 0;
         }
         mUnk_3f4.mUnk_90.func_0201feb8();
         mKuriboNsbtp.func_02018c54();
@@ -1287,27 +1288,27 @@ BOOL Kuribo::func_ov014_0213040c() {
     return 1;
 }
 
-BOOL Kuribo::func_ov014_0213028c() {
-    s32 s = mCurrentFuncStep;
-    if (s == 0) {
+BOOL Kuribo::AdvanceDefeatReleasePlayer() {
+    s32 step = mCurrentFuncStep;
+    if (step == 0) {
         mUnk_2cd = 0x80;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        if (mUnk_7a4 == 0) {
-            GetObjectBySlot(mUnk_7b2)->EnterDefaultAction();
+        if (mDefeatWithoutPlayer == 0) {
+            GetObjectBySlot(mStomperSlot)->EnterDefaultAction();
         }
         mUnk_3f4.func_02019440(5, 0x40000000, 0x800, 0);
         mKuriboNsbtp.func_02018c74(3, 0x40000000, 0x800, 0);
-        mUnk_780 = 0;
-        if (func_ov014_02131650() != 0) {
+        mFootstepTimer = 0;
+        if (TryFlagPlayerInRect() != 0) {
             StopSeqAndClearRequest(0x1e);
         }
-    } else if (s != -1) {
+    } else if (step != -1) {
         s32 t = (mUnk_3f4.mUnk_90.mUnk_04 + 0x1000) & -0x1000;
-        if (mUnk_780 != 0) {
-            mUnk_780--;
+        if (mFootstepTimer != 0) {
+            mFootstepTimer--;
         }
-        if (mUnk_780 == 0 && t == 0x2c000) {
-            mUnk_780 = 3;
+        if (mFootstepTimer == 0 && t == 0x2c000) {
+            mFootstepTimer = 3;
             StartSoundId(0x61, &mPos);
             StartShakeOnMatchingSlots(4, mContainingRectId);
         }
@@ -1321,26 +1322,28 @@ BOOL Kuribo::func_ov014_0213028c() {
     return 1;
 }
 
-BOOL Kuribo::func_ov014_021300b8() {
-    s32 s = mCurrentFuncStep;
-    if (s == 0) {
+BOOL Kuribo::AdvanceDefeatFog() {
+    s32 step = mCurrentFuncStep;
+    if (step == 0) {
         mUnk_2cd = 2;
         mCurrentFuncStep = mCurrentFuncStep + 1;
         data_ov000_020ca298 = 0;
-        mUnk_7ae = 0;
+        mEdgeZoomActive = 0;
         data_ov000_020ca8c0 |= 1;
         StopSeqAndClearRequest(0x3c);
         mUnk_3e6 = 1;
         mFogState = 0;
         AdvanceFogTable();
-        if (mUnk_7a4 == 0) {
+        if (mDefeatWithoutPlayer == 0) {
             GetObjectBySlot(data_ov000_020ca298)->mUnk_7b7 = 0;
         }
-    } else if (s != -1) {
+    } else if (step != -1) {
         UnkStruct_02039208 v = mPos;
         v.y += 0x10000;
-        mUnk_76c = KeepOrCreateSecondEmitterEntry(mUnk_76c, 6, v, 0, 0, 0, GetEmitterKeeper());
-        mUnk_770 = KeepOrCreateSecondEmitterEntry(mUnk_770, 7, v, 0, 0, 0, GetEmitterKeeper());
+        mFirstDefeatEmitterEntry =
+            KeepOrCreateSecondEmitterEntry(mFirstDefeatEmitterEntry, 6, v, 0, 0, 0, GetEmitterKeeper());
+        mSecondDefeatEmitterEntry =
+            KeepOrCreateSecondEmitterEntry(mSecondDefeatEmitterEntry, 7, v, 0, 0, 0, GetEmitterKeeper());
         AdvanceFogTable();
         if (mUnk_2cd == 1) {
             StartSoundId(0x62, &mPos);
@@ -1362,10 +1365,10 @@ BOOL Kuribo::func_ov014_021300b8() {
     return 1;
 }
 
-BOOL Kuribo::func_ov014_0212ffbc() {
-    s32 s = mCurrentFuncStep;
-    if (s == 0) {
-        mCurrentFuncStep = s + 1;
+BOOL Kuribo::AdvanceDefeatFinish() {
+    s32 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
         UnkStruct_02039208 v = mPos;
         v.y += 0x40000;
         func_ov000_020a0b64(0x5d, 0, &v, 0, 0, 0);
@@ -1398,18 +1401,18 @@ s32 Kuribo::TryInitOnCreate() {
     if (func_v13(0xa0, data_0208b720) == 0) {
         return 0;
     }
-    mUnk_748 = mPos.x;
+    mHomePosX = mPos.x;
     mPos.x += 0x48000;
-    mCollider.func_ov000_020a47a0(this, &data_ov014_02132f9c, 0);
+    mCollider.func_ov000_020a47a0(this, &gKuriboColliderParams, 0);
     mCollider.mUnk_aa = 3;
     mCollider.mUnk_8c = -0xc000;
     mCollider.mUnk_90 = 0xc000;
     mCollider.mUnk_94 = -0x30000;
     mCollider.mUnk_98 = 0x30000;
     mCollider.mUnk_9c = 0;
-    mUnk_7aa = 0xff;
-    func_ov014_021320f0();
-    mUnk_4e8.func_ov000_020a47a0(this, &data_ov014_02132fb8, 0);
+    mPlayerIsGiant = 0xff;
+    RefreshColliderBounds();
+    mUnk_4e8.func_ov000_020a47a0(this, &gKuriboSecondColliderParams, 0);
     mUnk_4e8.mUnk_9c = 1;
     mUnk_3ec = 2;
     mScale.x = 0x1200;
@@ -1419,34 +1422,34 @@ s32 Kuribo::TryInitOnCreate() {
     mFacing = func_ov000_0209acd4(this, &mPos);
     mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
     mUnk_754 = 0;
-    mUnk_782 = 0;
+    mDamageLevel = 0;
     s32 t = mUnk_754;
     mUnk_4a0.mUnk_04 = 0;
     mUnk_4a0.mUnk_08 = 0x40000;
     mUnk_4ac.mUnk_04 = 0;
     mUnk_4ac.mUnk_08 = t;
     u8 u = func_ov000_0209a0e8() > 16 ? 1 : 0;
-    mUnk_77c = u + 0x100;
+    mFlipTimer = u + 0x100;
     mUnk_4b9 = 0xff;
     mUnk_4b8 = 0;
     mUnk_49c = -1;
-    mUnk_786 = 0;
-    mUnk_77a = 0;
-    mUnk_780 = 0;
+    mDamage = 0;
+    mSquashTimer = 0;
+    mFootstepTimer = 0;
     mUnk_760 = 0;
     mUnk_796 = 0;
     mUnk_778 = 0;
     mUnk_7b0 = 0;
-    mUnk_776 = 0x80;
-    mUnk_774 = 0;
-    mUnk_798 = 0;
-    mUnk_79c = 0;
-    mUnk_7a4 = 0;
-    mUnk_7ae = 0;
-    mUnk_76c = 0;
-    mUnk_770 = 0;
+    mTexturePatternTimer = 0x80;
+    mTexturePatternPlaying = 0;
+    mHaltPlayer = 0;
+    mBoundsActive = 0;
+    mDefeatWithoutPlayer = 0;
+    mEdgeZoomActive = 0;
+    mFirstDefeatEmitterEntry = 0;
+    mSecondDefeatEmitterEntry = 0;
     mAlwaysInView = 1;
-    mUnk_7b3 = 0;
+    mAimPosShared = 0;
     mUnk_4ac.mUnk_08 = 0x6000;
     mEndBoundsSize.mUnk_04 = 0x100;
     mEndBoundsSize.mUnk_08 = 0x100;
@@ -1458,60 +1461,60 @@ s32 Kuribo::TryInitOnCreate() {
 }
 
 BOOL Kuribo::AdvanceNormalState() {
-    func_ov014_02132264();
+    ResolveBoundsContacts();
     if (mUnk_778 != 0) {
         mUnk_778--;
     }
-    if (mUnk_77e != 0) {
-        mUnk_77e--;
+    if (mRecoilTimer != 0) {
+        mRecoilTimer--;
     }
-    if (mUnk_79a != 0) {
-        mUnk_79a--;
+    if (mKnockBackTimer != 0) {
+        mKnockBackTimer--;
     }
-    if (mUnk_7a0 != 0) {
-        mUnk_7a0--;
+    if (mFlashIntervalTimer != 0) {
+        mFlashIntervalTimer--;
     }
-    if (mUnk_7a2 != 0) {
-        mUnk_7a2--;
-        if (mUnk_7a2 == 1) {
+    if (mFlashRemaining != 0) {
+        mFlashRemaining--;
+        if (mFlashRemaining == 1) {
             mUnk_4b8 = 0;
         }
-        func_ov014_0213209c();
+        UpdateFlash();
     }
     AdvanceCurrentFuncOrDefault(0);
-    func_ov014_021320f0();
-    if (mUnk_7b3 != 0) {
+    RefreshColliderBounds();
+    if (mAimPosShared != 0) {
         {
-            UnkStruct_02039208 v = mUnk_708;
+            UnkStruct_02039208 v = mAimNodePos;
             func_0202004c(&v);
         }
         func_0202002c(1);
     }
-    if (mUnk_79c != 0) {
-        mUnk_5b8.RefreshPointsFromOwner();
-        mUnk_698.RefreshPointsFromOwner();
-        mUnk_628.RefreshPointsFromOwner();
+    if (mBoundsActive != 0) {
+        mMiddleBounds.RefreshPointsFromOwner();
+        mRightBounds.RefreshPointsFromOwner();
+        mLeftBounds.RefreshPointsFromOwner();
     }
-    if (mUnk_7ae != 0) {
+    if (mEdgeZoomActive != 0) {
         RequestEdgeZoom(mPos.x);
         mUnk_760 &= ~4;
     }
     mUnk_4e8.func_ov000_020a4714();
-    mUnk_75c = GetObjectBySlot(gCurrentSlot)->mVelocity.y;
+    mPlayerVelocityY = GetObjectBySlot(gCurrentSlot)->mVelocity.y;
     return 1;
 }
 
 void Kuribo::RefreshNodePositionsAfterDraw() {
-    mUnk_3f4.TryGetNodePosition(2, &mUnk_728);
-    mUnk_3f4.TryGetNodePosition(3, &mUnk_738);
-    mUnk_3f4.TryGetNodePosition(5, &mUnk_708);
-    mUnk_3f4.TryGetNodePosition(6, &mUnk_718);
+    mUnk_3f4.TryGetNodePosition(2, &mFirstFootstepPos);
+    mUnk_3f4.TryGetNodePosition(3, &mSecondFootstepPos);
+    mUnk_3f4.TryGetNodePosition(5, &mAimNodePos);
+    mUnk_3f4.TryGetNodePosition(6, &mBoundsAnchorPos);
 }
 
 s32 Kuribo::Release() {
     mUnk_4e8.func_ov000_020a4658();
-    mUnk_5b8.RemoveFromList();
-    mUnk_628.RemoveFromList();
-    mUnk_698.RemoveFromList();
+    mMiddleBounds.RemoveFromList();
+    mLeftBounds.RemoveFromList();
+    mRightBounds.RemoveFromList();
     return 1;
 }
