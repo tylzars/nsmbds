@@ -15,31 +15,31 @@
 #include "ov011/code_0212b160.h"
 
 static inline Unk02189884Fn func_ov098_02188920_inline2() {
-    return (Unk02189884Fn) &MHole::AdvanceDecayFromNegativeOffset;
+    return &MHole::AdvanceDecayFromNegativeOffset;
 }
 
 static inline Unk02189884Fn func_ov098_02188920_inline1() {
-    return (Unk02189884Fn) &MHole::AdvanceDecayFromPositiveOffset;
+    return &MHole::AdvanceDecayFromPositiveOffset;
 }
 
 static inline Unk02189884Fn func_ov098_02188920_inline7() {
-    return (Unk02189884Fn) &MHole::AdvanceDecayFromNegativeOffset;
+    return &MHole::AdvanceDecayFromNegativeOffset;
 }
 
 static inline Unk02189884Fn func_ov098_02188920_inline6() {
-    return (Unk02189884Fn) &MHole::AdvanceDecayFromPositiveOffset;
+    return &MHole::AdvanceDecayFromPositiveOffset;
 }
 
 static inline Unk02189884Fn func_ov098_02188920_inline5() {
-    return (Unk02189884Fn) &MHole::AdvanceWaveOnContact;
+    return &MHole::AdvanceWaveOnContact;
 }
 
 static inline Unk02189884Fn func_ov098_02188920_inline4() {
-    return (Unk02189884Fn) &MHole::AdvanceWaveOnContact;
+    return &MHole::AdvanceWaveOnContact;
 }
 
 static inline Unk02189884Fn func_ov098_02188920_inline3() {
-    return (Unk02189884Fn) &MHole::AdvanceWaveOnContact;
+    return &MHole::AdvanceWaveOnContact;
 }
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}

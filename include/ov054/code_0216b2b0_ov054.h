@@ -2,6 +2,8 @@
 
 #include "ov054/unk_types.h"
 
+class Process;
+
 class UnkStruct_021715fc : public UnkStruct_02169a28 {
 public:
     UnkStruct_021715fc() {}
@@ -32,9 +34,9 @@ public:
     virtual ~UnkStruct_0217118c() {}
 };
 
-UnkStruct_0217118c *func_ov054_0216b98c(void);
-UnkStruct_021712a8 *func_ov054_0216b9f4(void);
-UnkStruct_021713c4 *func_ov054_0216ba5c(void);
-UnkStruct_021714e0 *func_ov054_0216bac4(void);
-UnkStruct_021715fc *func_ov054_0216bb2c(void);
-UnkStruct_02169a28 *func_ov054_0216bb94(void);
+Process *func_ov054_0216b98c(void);
+Process *func_ov054_0216b9f4(void);
+Process *func_ov054_0216ba5c(void);
+Process *func_ov054_0216bac4(void);
+Process *func_ov054_0216bb2c(void);
+Process *func_ov054_0216bb94(void);

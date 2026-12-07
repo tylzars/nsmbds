@@ -114,7 +114,8 @@ void UnkStruct_0217bac8::func_ov079_0217b8ac() {
 
 void UnkStruct_0217bac8::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
     BOOL v1;
-    if (((SlotPlayer *) b)->mUnk_79c != 0 || ((SlotPlayer *) b)->mUnk_7c1 != 0) {
+    SlotPlayer *p = (SlotPlayer *) b;
+    if (p->mUnk_79c != 0 || p->mUnk_7c1 != 0) {
         v1 = TRUE;
     } else {
         v1 = FALSE;

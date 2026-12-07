@@ -2,8 +2,10 @@
 
 #include "types.h"
 
+class Process;
+
 class NetNokonoko;
 
 BOOL LoadNetNokonokoFiles(void);
 void LoadNetNokonokoNsbmdAndTexPlttBase(void);
-NetNokonoko *func_ov034_02143038(void);
+Process *func_ov034_02143038(void);

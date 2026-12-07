@@ -8,7 +8,7 @@
 #include "autoload_2/code_0204c568.h"
 #include "ov054/code_021565ac_ov054.h"
 
-Unk0204c9a4W data_ov054_0216d4dc = {{(Process * (*) (void) ) func_ov054_021571b4, 0x5c, 0x77}, 0};
+Unk0204c9a4W data_ov054_0216d4dc = {{func_ov054_021571b4, 0x5c, 0x77}, 0};
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -16,7 +16,7 @@ Unk0216d4f0Fn data_ov054_02171770 = &UnkStruct_0216d4f0::func_ov054_02156f44;
 
 inline UnkStruct_0216d4f0::~UnkStruct_0216d4f0() {}
 
-UnkStruct_0216d4f0 *func_ov054_021571b4(void) {
+Process *func_ov054_021571b4(void) {
     return new UnkStruct_0216d4f0;
 }
 

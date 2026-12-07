@@ -35,8 +35,8 @@ BOOL LoadWNegiNsbmdAndWBouNsbtx(void) {
 }
 
 s32 UnkStruct_02188aac::TryCreateModelsOrLocateTex() {
-    void *v1 = FindSlotFileData(0x5fd);
-    if (mWNegiNsbmd.InitModelRenderObject((NNSG3dResFileHeader *) v1, 0, 0) == 0) {
+    NNSG3dResFileHeader *v1 = FindSlotFileData(0x5fd);
+    if (mWNegiNsbmd.InitModelRenderObject(v1, 0, 0) == 0) {
         return FALSE;
     }
     return mUnk_484.TryLocateWBouTexture();

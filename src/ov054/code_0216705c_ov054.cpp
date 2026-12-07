@@ -8,7 +8,7 @@
 Unk020ab18cA data_ov054_02170544 = {-0x8000, 0x10000, 0x8000, 0x8000, (void *) UnkStruct_02170568::func_ov054_021674ec,
                                     0,       0};
 
-Unk0204c9a4W data_ov054_02170538 = {{(Process * (*) (void) ) func_ov054_021675f8, 0x47, 0x53}, 0};
+Unk0204c9a4W data_ov054_02170538 = {{func_ov054_021675f8, 0x47, 0x53}, 0};
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -16,7 +16,7 @@ Unk02170568Fn data_ov054_0217261c = &UnkStruct_02170568::func_ov054_0216732c;
 
 inline UnkStruct_02170568::~UnkStruct_02170568() {}
 
-UnkStruct_02170568 *func_ov054_021675f8(void) {
+Process *func_ov054_021675f8(void) {
     return new UnkStruct_02170568;
 }
 

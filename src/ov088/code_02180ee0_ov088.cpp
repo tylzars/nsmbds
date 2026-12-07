@@ -103,7 +103,8 @@ void func_ov088_0218199c(WNegi *a, ReactiveObject *b) {
     }
     if (a->mMoveDelta.y > 0) {
         if (func_ov088_02181864_inline2(b)) {
-            ((SlotPlayer *) b)->mUnk_9c4 = ((SlotPlayer *) b)->mUnk_9c4 | 1;
+            SlotPlayer *p = (SlotPlayer *) b;
+            p->mUnk_9c4 = p->mUnk_9c4 | 1;
         }
     }
 }
@@ -118,7 +119,8 @@ void func_ov088_02181938(WNegi *a, ReactiveObject *b) {
     }
     if (a->mMoveDelta.y < 0) {
         if (func_ov088_02181864_inline2(b)) {
-            ((SlotPlayer *) b)->mUnk_9c4 = ((SlotPlayer *) b)->mUnk_9c4 | 2;
+            SlotPlayer *p = (SlotPlayer *) b;
+            p->mUnk_9c4 = p->mUnk_9c4 | 2;
         }
     }
 }
@@ -144,11 +146,13 @@ void WNegi::func_ov088_02181864(ReactiveObject *b, Unk020abcfc *c) {
         v2 += v4 >> 1;
         if (b->mPos.x < v2) {
             if (mMoveDelta.x < 0) {
-                ((SlotPlayer *) b)->mUnk_9c4 = ((SlotPlayer *) b)->mUnk_9c4 | 4;
+                SlotPlayer *p = (SlotPlayer *) b;
+                p->mUnk_9c4 = p->mUnk_9c4 | 4;
             }
         } else {
             if (mMoveDelta.x > 0) {
-                ((SlotPlayer *) b)->mUnk_9c4 = ((SlotPlayer *) b)->mUnk_9c4 | 8;
+                SlotPlayer *p = (SlotPlayer *) b;
+                p->mUnk_9c4 = p->mUnk_9c4 | 8;
             }
         }
     }
@@ -188,8 +192,7 @@ void WNegi::func_ov088_02181770() {
     }
 }
 
-static inline void func_0218258c_v0_inline(void *q) {
-    u8 *p = (u8 *) q;
+static inline void func_0218258c_v0_inline(u8 *p) {
     *p++ = 0;
     *p++ = 0;
 }

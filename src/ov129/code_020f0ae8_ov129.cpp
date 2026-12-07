@@ -801,7 +801,7 @@ void UnkStruct_020f0ae8::PlotBg2Block(s32 plotHorizontal, s32 pixelRow, s32 colo
                     bitmapStart = (u8 *) G2_GetBG2CharPtr();
                 }
             }
-            u8 *blockAddress = (u8 *) bitmapStart + ((blockColumn + blockRowOffset) << 5);
+            u8 *blockAddress = bitmapStart + ((blockColumn + blockRowOffset) << 5);
             *(u32 *) (blockAddress + pixelRowOffset) |= colorIndex << ((plotHorizontal & 7) << 2);
         }
     }
@@ -1490,7 +1490,7 @@ void UnkStruct_020f0ae8::DrawSecondsRemaining() {
         return;
     }
     s32 layerOffset = GetScreenGap();
-    s32 drawVertical = (*(s32 *) ((u8 *) &mEntriesAndCounters + 0xc) >> 12) - 184 - layerOffset;
+    s32 drawVertical = (mEntriesAndCounters.mOffset.mUnk_08 >> 12) - 184 - layerOffset;
     DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[3], 128, drawVertical, 0);
     DrawNumberByDivision(128, drawVertical + 16, mSecondsRemaining, -1, 0, 0, 0);
 }

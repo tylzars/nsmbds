@@ -533,9 +533,8 @@ BOOL UnkStruct_0217c6b8::func_ov077_0217a3d8() {
     if (mCurrentFuncStep == 0) {
         mUnk_1d0.func_ov000_020a9030(0, mFacing);
         mRotation.mUnk_08 = mUnk_1d0.mSlopeAngle;
-        ((TileContact *) &mUnk_5c0)
-            ->SetBoundsFromObject(this, &data_ov077_0217c48c, &data_ov077_0217c48c, &data_ov077_0217c48c, 0);
-        ((TileContact *) &mUnk_5c0)->func_ov000_020a9030(0, mFacing);
+        mUnk_5c0.SetBoundsFromObject(this, &data_ov077_0217c48c, &data_ov077_0217c48c, &data_ov077_0217c48c, 0);
+        mUnk_5c0.func_ov000_020a9030(0, mFacing);
         mUnk_5c0.mPosition = &mUnk_678;
         u8 v1 = mFacing * 2;
         s32 v2 = mPos.x - data_ov077_0217c690[v1].mUnk_00;

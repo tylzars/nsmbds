@@ -160,7 +160,7 @@ void UnkStruct_0209a850::func_ov126_02099770() {
 }
 
 void UnkStruct_0209a850::CopyBgPalettesAndFlush() {
-    MIi_CpuCopy32((u32 *) HW_BG_PLTT, (u32 *) mSavedBgPalettes, 0x200);
+    MIi_CpuCopy32((u32 *) HW_BG_PLTT, mSavedBgPalettes, 0x200);
     MIi_CpuCopy32((u32 *) HW_DB_BG_PLTT, (u32 *) ((u8 *) mSavedBgPalettes + 0x200), 0x200);
     FlushCacheRangeOrAll(mSavedBgPalettes, 0x400);
 }

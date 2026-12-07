@@ -147,9 +147,9 @@ void Donketu::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b)
             mVelocity.x = 0;
             mSpeedPerCall = 0;
         }
-        s32 *v8 = (s32 *) ((u8 *) b + 0xcc);
-        s32 v9 = v8[3];
-        s32 v10 = v8[2];
+        UnkStruct_02039208 *v8 = &b->mVelocity;
+        s32 v9 = v8->z;
+        s32 v10 = v8->y;
         b->mVelocity.x = 0;
         b->mVelocity.y = v10;
         b->mVelocity.z = v9;

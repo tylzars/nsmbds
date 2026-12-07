@@ -103,8 +103,9 @@ void UnkStruct_02178464::ResolveContactWithPlayer(UnkStruct_020a4820 *a, Reactiv
     if (v5 == 0) {
         return;
     }
-    ((SlotPlayer *) b)->mMoveSpeed = 0;
-    TryAddClampedPosX((SlotPlayer *) b, -v4 * 2);
+    SlotPlayer *p = (SlotPlayer *) b;
+    p->mMoveSpeed = 0;
+    TryAddClampedPosX(p, -v4 * 2);
 }
 
 void UnkStruct_02178464::ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b) {

@@ -767,9 +767,9 @@ BOOL Gasagoso::AdvanceSoundStartedFlightState() {
 }
 
 s32 Gasagoso::TryCreateModelsOrLocateTex() {
-    void *v1 = FindSlotFileData(0x50a);
+    NNSG3dResFileHeader *v1 = FindSlotFileData(0x50a);
     void *v2 = FindSlotFileData(0x509);
-    if (mUnk_3f4.TryInitModelAndAnm((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0) {
+    if (mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0) {
         return TRUE;
     }
     return FALSE;
@@ -826,7 +826,7 @@ s32 Gasagoso::TryInitOnCreate() {
             mUnk_5fe = 1;
         }
     }
-    SetRenderObjectCallback((NNSG3dSbcCallBackFunc) WriteGasagosoNodeRotationX);
+    SetRenderObjectCallback(WriteGasagosoNodeRotationX);
     func_ov080_0217a068(this);
     mScale.x = 0x2000;
     mScale.y = 0x2000;

@@ -20,7 +20,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-Unk0204c9a4W data_ov054_0216e16c = {{(Process * (*) (void) ) func_ov054_0215e34c, 0x45, 0x51}, func_ov054_0215e2c4};
+Unk0204c9a4W data_ov054_0216e16c = {{func_ov054_0215e34c, 0x45, 0x51}, func_ov054_0215e2c4};
 
 extern "C" const Unk0216c014 data_ov054_0216c208 = {0, 0x8000, 0x8000};
 extern "C" const s32 data_ov054_0216c1d4[2] = {-16384, -16384};
@@ -59,7 +59,7 @@ void func_ov054_0215e3a4(void) {
     CombineCourseLowBits(data_02088bdc.mUnk_20, (u8) data_02088bdc.mUnk_28, data_02085a2c);
 }
 
-UnkStruct_0215d25c *func_ov054_0215e34c(void) {
+Process *func_ov054_0215e34c(void) {
     return new UnkStruct_0215d25c;
 }
 
@@ -72,9 +72,11 @@ BOOL func_ov054_0215e2c4(void) {
     Unk02022cb4 *v5 = func_02009c64(0x514, 0);
     if (v5 != 0) {
         v1 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) v5);
-        v2 = OFFSET_PTR(NNSG3dResMdl, v1, *(u32 *) ((u8 *) v1 + v1->mDict.mOfsEntry + 12));
+        NNSG3dResDictEntryHeader *e1 = OFFSET_PTR(NNSG3dResDictEntryHeader, &v1->mDict, v1->mDict.mOfsEntry);
+        v2 = OFFSET_PTR(NNSG3dResMdl, v1, *(u32 *) e1->mData);
         v3 = OFFSET_PTR(Unk020207f4A, v2, v2->mOfsMat);
-        v4 = OFFSET_PTR(Unk020207f4B, v3, *(u32 *) ((u8 *) v3 + v3->mUnk_04.mOfsEntry + 8));
+        NNSG3dResDictEntryHeader *e2 = OFFSET_PTR(NNSG3dResDictEntryHeader, &v3->mUnk_04, v3->mUnk_04.mOfsEntry);
+        v4 = OFFSET_PTR(Unk020207f4B, v3, *(u32 *) e2->mData);
         data_ov054_02171898 = v4->mUnk_1c;
     }
     func_02009c64(0x513, 0);

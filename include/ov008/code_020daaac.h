@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+class Process;
+
 struct Unk0204c9a4W;
 class UnkStruct_020d2264;
 class UnkStruct_020db204;
@@ -32,5 +34,5 @@ s32 func_ov008_020db0b8(s32 a, s32 b, s32 c);
 BOOL func_ov008_020db0c8(s32 a, s32 b, s32 *c);
 UnkStruct_020d2264 *func_ov008_020db1d8(void);
 BOOL func_ov008_020db28c(void);
-UnkStruct_020db204 *func_ov008_020dbc40(void);
+Process *func_ov008_020dbc40(void);
 BOOL LoadFilesAndTexPlttBase(void);

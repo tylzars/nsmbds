@@ -51,9 +51,11 @@ BOOL LoadBigPukupukuFilesAndTexPlttBase(void) {
     Unk02022cb4 *v5 = func_02009c64(0x4bf, 0);
     if (v5 != 0) {
         v1 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) v5);
-        v2 = OFFSET_PTR(NNSG3dResMdl, v1, *(u32 *) ((u8 *) v1 + v1->mDict.mOfsEntry + 12));
+        NNSG3dResDictEntryHeader *e1 = OFFSET_PTR(NNSG3dResDictEntryHeader, &v1->mDict, v1->mDict.mOfsEntry);
+        v2 = OFFSET_PTR(NNSG3dResMdl, v1, *(u32 *) e1->mData);
         v3 = OFFSET_PTR(Unk020207f4A, v2, v2->mOfsMat);
-        v4 = OFFSET_PTR(Unk020207f4B, v3, *(u32 *) ((u8 *) v3 + v3->mUnk_04.mOfsEntry + 8));
+        NNSG3dResDictEntryHeader *e2 = OFFSET_PTR(NNSG3dResDictEntryHeader, &v3->mUnk_04, v3->mUnk_04.mOfsEntry);
+        v4 = OFFSET_PTR(Unk020207f4B, v3, *(u32 *) e2->mData);
         gBigPukupukuTexPlttBase = v4->mUnk_1c;
     }
     func_02009c64(0x4be, 0);

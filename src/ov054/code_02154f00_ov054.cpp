@@ -21,7 +21,7 @@ extern "C" const Unk0216c014 data_ov054_0216c020 = {0, 0, 0xf000};
 extern "C" const u8 data_ov054_0216c000[4] = {0x11, 0x21, 0, 0};
 extern "C" const Unk0216c014 data_ov054_0216c014 = {0, 0, 0};
 
-Unk0204c9a4W data_ov054_0216d154 = {{(Process * (*) (void) ) func_ov054_02155ea4, 0xed, 0x32},
+Unk0204c9a4W data_ov054_0216d154 = {{func_ov054_02155ea4, 0xed, 0x32},
                                     JumpStep::LoadJumpStepNsbmd};
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
@@ -31,7 +31,7 @@ Unk0216d168Fn data_ov054_02171758 = &JumpStep::func_ov054_02155520;
 
 inline JumpStep::~JumpStep() {}
 
-JumpStep *func_ov054_02155ea4(void) {
+Process *func_ov054_02155ea4(void) {
     return new JumpStep;
 }
 
@@ -118,7 +118,7 @@ BOOL JumpStep::func_ov054_02155be0() {
         }
     }
     if (mUnk_500 == 0 && mUnk_506 == 0 && mUnk_505 == 0 && (u16) (mCollider.mUnk_a0 & 1) != 0) {
-        if (func_ov000_020a0048(func_ov000_020a3d68((UnkStruct_020a4820 *) &mCollider)) != 0) {
+        if (func_ov000_020a0048(func_ov000_020a3d68(&mCollider)) != 0) {
             mCollider.mUnk_14.mUnk_18 = 0;
             SetCurrentFunc(&data_ov054_02171758);
         }
@@ -345,7 +345,7 @@ void JumpStep::StartBeingThrown() {
 void JumpStep::StopBeingThrown() {
     mPos.z = 0x80000;
     SetCurrentFunc(&data_ov054_02171750);
-    mCollider.mUnk_14.mUnk_18 = (Unk020a4820Fn) func_ov054_02155d78;
+    mCollider.mUnk_14.mUnk_18 = func_ov054_02155d78;
 }
 
 void JumpStep::func_ov054_0215545c(void *a) {

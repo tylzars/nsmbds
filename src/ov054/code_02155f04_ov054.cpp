@@ -1,6 +1,6 @@
 #include "ov054/code_02155f04_ov054_pch.h"
 
-Unk0204c9a4W data_ov054_0216d284 = {{(Process * (*) (void) ) func_ov054_02156638, 0x57, 0x6e}, 0};
+Unk0204c9a4W data_ov054_0216d284 = {{func_ov054_02156638, 0x57, 0x6e}, 0};
 
 extern "C" const Unk020a47a0 data_ov054_0216c088 = {0, 0, 0x10000, 0x10000, 4, 0, 3, 0xfffe, 0, NULL};
 
@@ -10,7 +10,7 @@ Unk0216d298Fn data_ov054_02171760 = &UnkStruct_0216d298::func_ov054_02156124;
 
 inline UnkStruct_0216d298::~UnkStruct_0216d298() {}
 
-UnkStruct_0216d298 *func_ov054_02156638(void) {
+Process *func_ov054_02156638(void) {
     return new UnkStruct_0216d298;
 }
 
@@ -50,7 +50,7 @@ void UnkStruct_0216d298::func_ov054_021564c0(SlotPlayer *a) {
 
 BOOL UnkStruct_0216d298::func_ov054_02156274() {
     if ((u16) (mCollider.mUnk_a0 & 1) != 0) {
-        SlotPlayer *v1 = func_ov000_020a3d68((UnkStruct_020a4820 *) &mCollider);
+        SlotPlayer *v1 = func_ov000_020a3d68(&mCollider);
         if (mUnk_40c == 0) {
             if (v1->mPower == 3) {
                 return 0;

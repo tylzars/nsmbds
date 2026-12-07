@@ -1,6 +1,7 @@
 #include "code_01ff8be0.h"
 #include "code_01ff8720.h"
 #include "code_02059220.h"
+#include "code_02055adc.h"
 #include "code_02066e98.h"
 #include "code_0205803c.h"
 
@@ -54,18 +55,18 @@ void G3dDrawInternal_Loop_(NNSG3dRS *renderState) {
 }
 
 void G3dDrawInternal_(NNSG3dRS *renderState, NNSG3dRenderObj *renderObj) {
-    MIi_CpuClearFast(0, (u32 *) renderState, 0x188);
+    MIi_CpuClearFast(0, renderState, 0x188);
     renderState->mIsScaleCacheOne[0] = 1;
     renderState->mFlag = 1;
     if (renderObj->mPtrUserSbc != 0) {
         renderState->mC = renderObj->mPtrUserSbc;
     } else {
-        renderState->mC = (u8 *) renderObj->mResMdl + renderObj->mResMdl->mOfsSbc;
+        renderState->mC = OFFSET_PTR(u8, renderObj->mResMdl, renderObj->mResMdl->mOfsSbc);
     }
     renderState->mRenderObj = renderObj;
     renderState->mResNodeInfo = &renderObj->mResMdl->mNodeInfo;
-    renderState->mResMat = (NNSG3dResMat *) ((u8 *) renderObj->mResMdl + renderObj->mResMdl->mOfsMat);
-    renderState->mResShp = (u8 *) renderObj->mResMdl + renderObj->mResMdl->mOfsShp;
+    renderState->mResMat = OFFSET_PTR(NNSG3dResMat, renderObj->mResMdl, renderObj->mResMdl->mOfsMat);
+    renderState->mResShp = OFFSET_PTR(u8, renderObj->mResMdl, renderObj->mResMdl->mOfsShp);
     renderState->mFuncJntScale = NNS_G3dGetJointScale_FuncArray[renderObj->mResMdl->mInfo.mScalingRule];
     renderState->mFuncJntMtx = NNS_G3dSendJointSRT_FuncArray[renderObj->mResMdl->mInfo.mScalingRule];
     renderState->mFuncTexMtx = NNS_G3dSendTexSRT_FuncArray[renderObj->mResMdl->mInfo.mTexMtxMode];

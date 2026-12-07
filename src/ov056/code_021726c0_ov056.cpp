@@ -14,7 +14,7 @@
 #include "code_02044cc8.h"
 
 static inline Unk021726c0Fn func_ov056_021726c0_inline1() {
-    return (Unk021726c0Fn) &UnkStruct_ov056_021726c0::func_ov056_021730c0;
+    return &UnkStruct_ov056_021726c0::func_ov056_021730c0;
 }
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
@@ -40,9 +40,11 @@ BOOL AllKindsLoadFilesAndTexPlttBase(void) {
     Unk02022cb4 *v5 = func_02009c64(0x514, 0);
     if (v5 != 0) {
         v1 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) v5);
-        v2 = OFFSET_PTR(NNSG3dResMdl, v1, *(u32 *) ((u8 *) v1 + v1->mDict.mOfsEntry + 12));
+        NNSG3dResDictEntryHeader *e1 = OFFSET_PTR(NNSG3dResDictEntryHeader, &v1->mDict, v1->mDict.mOfsEntry);
+        v2 = OFFSET_PTR(NNSG3dResMdl, v1, *(u32 *) e1->mData);
         v3 = OFFSET_PTR(Unk020207f4A, v2, v2->mOfsMat);
-        v4 = OFFSET_PTR(Unk020207f4B, v3, *(u32 *) ((u8 *) v3 + v3->mUnk_04.mOfsEntry + 8));
+        NNSG3dResDictEntryHeader *e2 = OFFSET_PTR(NNSG3dResDictEntryHeader, &v3->mUnk_04, v3->mUnk_04.mOfsEntry);
+        v4 = OFFSET_PTR(Unk020207f4B, v3, *(u32 *) e2->mData);
         data_ov056_02175940 = v4->mUnk_1c;
     }
     func_02009c64(0x513, 0);
@@ -582,14 +584,14 @@ u16 data_ov056_02175940;
 static inline Unk021726c0Fn func_ov056_0217336c_inline();
 
 static inline Unk021726c0Fn func_ov056_02172e18_inline() {
-    return (Unk021726c0Fn) &UnkStruct_ov056_021726c0::func_ov056_02172e18;
+    return &UnkStruct_ov056_021726c0::func_ov056_02172e18;
 }
 
 Unk021726c0Fn data_ov056_02175944 = func_ov056_0217336c_inline();
 Unk021726c0Fn data_ov056_02175954 = func_ov056_021726c0_inline1();
 
 static inline Unk021726c0Fn func_ov056_0217336c_inline() {
-    return (Unk021726c0Fn) &UnkStruct_ov056_021726c0::func_ov056_0217336c;
+    return &UnkStruct_ov056_021726c0::func_ov056_0217336c;
 }
 
 Unk021726c0Fn data_ov056_0217594c = func_ov056_02172e18_inline();

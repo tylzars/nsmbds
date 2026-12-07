@@ -135,9 +135,10 @@ BOOL func_ov082_02179f7c(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
         if (func_ov000_02098dd8(v2->mPos.y, a, v1->mOwnerSlot) != 0) {
             return TRUE;
         }
-        if (func_ov082_02179f7c_inline(((SlotPlayer *) v1)->mPower, 3) != 0 ||
+        SlotPlayer *p = (SlotPlayer *) v1;
+        if (func_ov082_02179f7c_inline(p->mPower, 3) != 0 ||
             func_ov082_02179f7c_inline2(data_0208b350[v1->mOwnerSlot]) != 0 ||
-            (((SlotPlayer *) v1)->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
+            (p->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
             v2->mContactSide = v3 ^ 1;
             v2->mPendingReactions = v2->mPendingReactions | 0x40;
         } else {

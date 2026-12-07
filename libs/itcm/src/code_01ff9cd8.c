@@ -181,7 +181,7 @@ void NNSi_G3dFuncSbc_SHP(UnkStruct_01ff9cd8 *renderState, u32 option) {
     c = renderState->mUnk_08;
     if ((c & 0x200) == 0 && (c & 1) != 0 && (c & 2) == 0) {
         d = renderState->mUnk_dc;
-        g = *((u8 *) (&renderState->mUnk_00[1]));
+        g = renderState->mUnk_00[1];
         e = d + *((u16 *) (d + 6));
         f = d + *((u32 *) (e + *((u16 *) e) * g + 4));
         data_02085498[*((u16 *) f)](renderState, option, f, g);

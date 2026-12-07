@@ -17,7 +17,7 @@
 #include "code_02059220.h"
 #include "code_0205a094.h"
 
-Unk0204c9a4W data_ov054_0216dec4 = {{(Process * (*) (void) ) func_ov054_0215b6f0, 0x104, 0x104}, func_ov054_0215b69c};
+Unk0204c9a4W data_ov054_0216dec4 = {{func_ov054_0215b6f0, 0x104, 0x104}, func_ov054_0215b69c};
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -39,7 +39,7 @@ template <class T> static inline Unk0216ded8Fn func_v9_inline(T *a) {
     return &T::func_ov054_0215b43c;
 }
 
-UnkStruct_0216ded8 *func_ov054_0215b6f0(void) {
+Process *func_ov054_0215b6f0(void) {
     return new UnkStruct_0216ded8();
 }
 

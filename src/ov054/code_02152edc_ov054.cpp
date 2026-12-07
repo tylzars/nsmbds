@@ -18,7 +18,7 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-ObjE3Ring *func_ov054_02153954(void) {
+Process *func_ov054_02153954(void) {
     return new ObjE3Ring;
 }
 
@@ -258,4 +258,4 @@ s32 ObjE3Ring::Release() {
 
 inline ObjE3Ring::~ObjE3Ring() {}
 
-Unk0204c9a4W data_ov054_0216cd90 = {{(Process * (*) (void) ) func_ov054_02153954, 0x97, 0xaf}, LoadObjE3RingFiles};
+Unk0204c9a4W data_ov054_0216cd90 = {{func_ov054_02153954, 0x97, 0xaf}, LoadObjE3RingFiles};

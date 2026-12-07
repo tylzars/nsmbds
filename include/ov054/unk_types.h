@@ -284,8 +284,7 @@ public:
     /* 5a0 */ u32 mKind;
     /* 5a4 */ s32 mHoldIndex;
     /* 5a8 */ u8 pad_5a8[0x2];
-    /* 5aa */ u16 mUnk_5aa;
-    /* 5ac */ u16 mUnk_5ac;
+    /* 5aa */ u16 mUnk_5aa[2];
     /* 5ae */ u16 mUnk_5ae;
     /* 5b0 */ u16 mUnk_5b0;
     /* 5b2 */ u16 mUnk_5b2;
@@ -1180,7 +1179,7 @@ extern Unk021718b8 data_ov054_021718b8[5];
 extern OamSourceEntry *data_ov054_0216e294;
 extern OamSourceEntry *data_ov054_0216e298;
 extern OamSourceEntry *data_ov054_0216e29c;
-extern Unk0216e294 *data_ov054_0216e358[];
+extern OamSourceEntry *data_ov054_0216e358[];
 
 class UnkStruct_02160bd4 {
 public:

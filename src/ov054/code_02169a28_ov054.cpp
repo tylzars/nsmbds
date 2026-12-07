@@ -17,12 +17,12 @@
 #include "ov000/code_020b2408.h"
 #include "ov010/code_020e6320.h"
 
-Unk0204c9a4W data_ov054_0217102c = {{(Process * (*) (void) ) func_ov054_0216bb2c, 0xf3, 0x61}, 0};
-Unk0204c9a4W data_ov054_02171038 = {{(Process * (*) (void) ) func_ov054_0216bac4, 0xf4, 0x62}, 0};
-Unk0204c9a4W data_ov054_02171044 = {{(Process * (*) (void) ) func_ov054_0216ba5c, 0xf5, 0x63}, 0};
-Unk0204c9a4W data_ov054_0217105c = {{(Process * (*) (void) ) func_ov054_0216b98c, 0xf7, 0x65}, 0};
-Unk0204c9a4W data_ov054_02171050 = {{(Process * (*) (void) ) func_ov054_0216b9f4, 0xf6, 0x64}, 0};
-Unk0204c9a4W data_ov054_02171020 = {{(Process * (*) (void) ) func_ov054_0216bb94, 0xf2, 0x60}, 0};
+Unk0204c9a4W data_ov054_0217102c = {{func_ov054_0216bb2c, 0xf3, 0x61}, 0};
+Unk0204c9a4W data_ov054_02171038 = {{func_ov054_0216bac4, 0xf4, 0x62}, 0};
+Unk0204c9a4W data_ov054_02171044 = {{func_ov054_0216ba5c, 0xf5, 0x63}, 0};
+Unk0204c9a4W data_ov054_0217105c = {{func_ov054_0216b98c, 0xf7, 0x65}, 0};
+Unk0204c9a4W data_ov054_02171050 = {{func_ov054_0216b9f4, 0xf6, 0x64}, 0};
+Unk0204c9a4W data_ov054_02171020 = {{func_ov054_0216bb94, 0xf2, 0x60}, 0};
 
 extern "C" const u16 gHoldTimerStartValues[10] = {0, 0x165, 0x56, 0xab, 0x50, 0x64, 0x78, 0x8c, 0xb4, 0};
 const Unk020abcfcFn data_ov054_0216c450[2] = {(Unk020abcfcFn) func_ov054_0216b920, NULL};
@@ -105,27 +105,27 @@ struct Init {
 };
 static Init sInit;
 
-UnkStruct_02169a28 *func_ov054_0216bb94(void) {
+Process *func_ov054_0216bb94(void) {
     return new UnkStruct_02169a28;
 }
 
-UnkStruct_021715fc *func_ov054_0216bb2c(void) {
+Process *func_ov054_0216bb2c(void) {
     return new UnkStruct_021715fc;
 }
 
-UnkStruct_021714e0 *func_ov054_0216bac4(void) {
+Process *func_ov054_0216bac4(void) {
     return new UnkStruct_021714e0;
 }
 
-UnkStruct_021713c4 *func_ov054_0216ba5c(void) {
+Process *func_ov054_0216ba5c(void) {
     return new UnkStruct_021713c4;
 }
 
-UnkStruct_021712a8 *func_ov054_0216b9f4(void) {
+Process *func_ov054_0216b9f4(void) {
     return new UnkStruct_021712a8;
 }
 
-UnkStruct_0217118c *func_ov054_0216b98c(void) {
+Process *func_ov054_0216b98c(void) {
     return new UnkStruct_0217118c;
 }
 
@@ -211,16 +211,15 @@ void func_ov054_0216b6c8(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     ReactiveObject *v1 = (ReactiveObject *) b->mUnk_04;
     UnkStruct_02169a28 *v2 = (UnkStruct_02169a28 *) a->mUnk_04;
     if (v1->mGroup == 1) {
-        u16 *v3 = (u16 *) ((u8 *) v2 + v1->mOwnerSlot * 2);
-        if (v3[0x2d5] != 0) {
+        if (v2->mUnk_5aa[v1->mOwnerSlot] != 0) {
             return;
         }
         if (v2->mUnk_580 != 1) {
-            v3[0x2d5] = 1;
+            v2->mUnk_5aa[v1->mOwnerSlot] = 1;
             v2->mUnk_5ae = 1;
             return;
         }
-        v3[0x2d5] = 1;
+        v2->mUnk_5aa[v1->mOwnerSlot] = 1;
         v1->mVelocity.y = -0x3000;
     } else if (v1->mGroup == 2) {
         u16 v4 = v1->mKindNumber;
@@ -248,10 +247,10 @@ void func_ov054_0216b6c8(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
 }
 
 void UnkStruct_02169a28::func_ov054_0216b634() {
-    if (mUnk_5d8 != -1 && mUnk_5aa != 0) {
+    if (mUnk_5d8 != -1 && mUnk_5aa[0] != 0) {
         (GetObjectBySlot(mUnk_5d8))->func_ov011_0212beb8(0x6000, 0, 1, 1, 0);
     }
-    if (mUnk_5d9 != -1 && mUnk_5ac != 0) {
+    if (mUnk_5d9 != -1 && mUnk_5aa[1] != 0) {
         (GetObjectBySlot(mUnk_5d9))->func_ov011_0212beb8(0x6000, 0, 1, 1, 0);
     }
 }
@@ -592,8 +591,8 @@ BOOL UnkStruct_02169a28::func_ov054_0216a980() {
             mCollider.func_ov000_020a46bc();
             mUnk_5ba = 1;
             mUnk_5bc = 2;
-            mUnk_5aa = 0;
-            mUnk_5ac = 0;
+            mUnk_5aa[0] = 0;
+            mUnk_5aa[1] = 0;
             mHoldTimer = 0;
         }
     } else if (step == -1) {
@@ -608,8 +607,8 @@ BOOL UnkStruct_02169a28::func_ov054_0216a980() {
             mCollider.func_ov000_020a46bc();
             mUnk_5ba = 1;
             mUnk_5bc = 2;
-            mUnk_5aa = 0;
-            mUnk_5ac = 0;
+            mUnk_5aa[0] = 0;
+            mUnk_5aa[1] = 0;
             mHoldTimer = 0;
         }
         if (mHoldTimer == 0) {
@@ -918,8 +917,8 @@ s32 UnkStruct_02169a28::TryInitOnCreate() {
     u8 v4 = 0;
     mUnk_5b4 = 0;
     mUnk_5b2 = 0;
-    mUnk_5aa = 0;
-    mUnk_5ac = 0;
+    mUnk_5aa[0] = 0;
+    mUnk_5aa[1] = 0;
     mCallbackTimer = 0;
     mPendingReactions = 1;
     mUnk_5e1 = 0;

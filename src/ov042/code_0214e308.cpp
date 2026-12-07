@@ -26,163 +26,163 @@
 #include "code_02044cc8.h"
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline5() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::AdvanceUpsideDownUntilRecovered;
+    return &UnkStruct_021526e0::AdvanceUpsideDownUntilRecovered;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline26() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::AdvanceRotatePitchDown;
+    return &UnkStruct_021526e0::AdvanceRotatePitchDown;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline9() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::AdvanceUpsideDownUntilRecovered;
+    return &UnkStruct_021526e0::AdvanceUpsideDownUntilRecovered;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline28() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::AdvanceFlipFacingAndRotateYaw;
+    return &UnkStruct_021526e0::AdvanceFlipFacingAndRotateYaw;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline4() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::AdvanceUntilNotCarried;
+    return &UnkStruct_021526e0::AdvanceUntilNotCarried;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline6() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::AdvanceUntilNotCarried;
+    return &UnkStruct_021526e0::AdvanceUntilNotCarried;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline30() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::AdvanceMoveUntilWallOrTile;
+    return &UnkStruct_021526e0::AdvanceMoveUntilWallOrTile;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline2() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::func_ov042_0215061c;
+    return &UnkStruct_021526e0::func_ov042_0215061c;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline1() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::AdvanceRotatePitchDown;
+    return &UnkStruct_021526e0::AdvanceRotatePitchDown;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline3() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::AdvanceMoveUntilWallOrTile;
+    return &UnkStruct_021526e0::AdvanceMoveUntilWallOrTile;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline40() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::AdvanceUpsideDownUntilRecovered;
+    return &UnkStruct_021526e0::AdvanceUpsideDownUntilRecovered;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline39() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::AdvanceUpsideDownUntilRecovered;
+    return &UnkStruct_021526e0::AdvanceUpsideDownUntilRecovered;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline38() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::func_ov042_02150f18;
+    return &UnkStruct_021526e0::func_ov042_02150f18;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline37() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::AdvanceFlipFacingAndRotateYaw;
+    return &UnkStruct_021526e0::AdvanceFlipFacingAndRotateYaw;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline36() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::AdvanceRotatePitchUp;
+    return &UnkStruct_021526e0::AdvanceRotatePitchUp;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline35() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::AdvanceFlipFacingAndRotateYaw;
+    return &UnkStruct_021526e0::AdvanceFlipFacingAndRotateYaw;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline34() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::AdvanceRotatePitchUp;
+    return &UnkStruct_021526e0::AdvanceRotatePitchUp;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline33() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::AdvanceFlipFacingAndRotateYaw;
+    return &UnkStruct_021526e0::AdvanceFlipFacingAndRotateYaw;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline32() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::AdvanceRotatePitchDown;
+    return &UnkStruct_021526e0::AdvanceRotatePitchDown;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline31() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::AdvanceFlipFacingAndRotateYaw;
+    return &UnkStruct_021526e0::AdvanceFlipFacingAndRotateYaw;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline10() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::AdvanceMoveUntilWallOrTile;
+    return &UnkStruct_021526e0::AdvanceMoveUntilWallOrTile;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline29() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::AdvanceRotatePitchDown;
+    return &UnkStruct_021526e0::AdvanceRotatePitchDown;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline7() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::AdvanceRotatePitchDown;
+    return &UnkStruct_021526e0::AdvanceRotatePitchDown;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline27() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::AdvanceRotatePitchDown;
+    return &UnkStruct_021526e0::AdvanceRotatePitchDown;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline8() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::AdvanceUpsideDownUntilRecovered;
+    return &UnkStruct_021526e0::AdvanceUpsideDownUntilRecovered;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline22() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::AdvanceUpsideDownUntilRecovered;
+    return &UnkStruct_021526e0::AdvanceUpsideDownUntilRecovered;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline23() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::AdvanceMoveUntilWallOrTile;
+    return &UnkStruct_021526e0::AdvanceMoveUntilWallOrTile;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline24() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::AdvanceFlipFacingAndRotateYaw;
+    return &UnkStruct_021526e0::AdvanceFlipFacingAndRotateYaw;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline25() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::AdvanceMoveUntilWallOrTile;
+    return &UnkStruct_021526e0::AdvanceMoveUntilWallOrTile;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline21() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::func_ov042_0215061c;
+    return &UnkStruct_021526e0::func_ov042_0215061c;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline20() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::AdvanceUpsideDownUntilRecovered;
+    return &UnkStruct_021526e0::AdvanceUpsideDownUntilRecovered;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline19() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::AdvanceFlipFacingAndRotateYaw;
+    return &UnkStruct_021526e0::AdvanceFlipFacingAndRotateYaw;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline18() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::AdvanceUpsideDownUntilRecovered;
+    return &UnkStruct_021526e0::AdvanceUpsideDownUntilRecovered;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline17() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::AdvanceMoveUntilWallOrTile;
+    return &UnkStruct_021526e0::AdvanceMoveUntilWallOrTile;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline16() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::AdvanceRotatePitchDown;
+    return &UnkStruct_021526e0::AdvanceRotatePitchDown;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline15() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::AdvanceRotatePitchUp;
+    return &UnkStruct_021526e0::AdvanceRotatePitchUp;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline14() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::func_ov042_0215061c;
+    return &UnkStruct_021526e0::func_ov042_0215061c;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline13() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::AdvanceRotatePitchDown;
+    return &UnkStruct_021526e0::AdvanceRotatePitchDown;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline12() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::AdvanceMoveUntilWallOrTile;
+    return &UnkStruct_021526e0::AdvanceMoveUntilWallOrTile;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline11() {
-    return (Unk021526e0Fn) &UnkStruct_021526e0::func_ov042_02150f18;
+    return &UnkStruct_021526e0::func_ov042_02150f18;
 }
 
 const s16 gSlideVelocityXByFacing[2] = {0x1800, -0x1800};
@@ -643,7 +643,7 @@ void UnkStruct_021526e0::StartSlideFromStriker(ReactiveObject *striker) {
     mTargetVelocity.z = 0;
     mCollider.mUnk_14.mUnk_12 = mCollider.mUnk_14.mUnk_12 | 0x140;
     mCollider.mUnk_14.mUnk_11 = 10;
-    mCollider.mUnk_14.mUnk_18 = (Unk020a4820Fn) func_ov000_02099b6c;
+    mCollider.mUnk_14.mUnk_18 = func_ov000_02099b6c;
     mUnk_5f0.mUnk_00 = mUnk_5f0.mUnk_00 | 0x2400000;
     mUnk_608.mUnk_00 = mUnk_608.mUnk_00 | 0x2400000;
     Unk021526e0Fn kindFourFunc = func_ov042_0214e308_inline2();

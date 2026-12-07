@@ -257,7 +257,7 @@ BOOL UnkStruct_02125378::TryInitModelAndAnm(NNSG3dResFileHeader *a, Unk0205a70c 
         return 0;
     }
     mUnk_a8 = d;
-    NNS_G3dAnmObjInit(mAnimationObject, (const NNSG3dResAnmHeader *) mUnk_a0, mUnk_58, 0);
+    NNS_G3dAnmObjInit(mAnimationObject, mUnk_a0, mUnk_58, 0);
     mUnk_90.func_0201fe9c(mUnk_a0->mUnk_04, 0, 0x1000, 0);
     NNS_G3dRenderObjAddAnmObj(&mRenderObject, mAnimationObject);
     return 1;
@@ -289,7 +289,7 @@ void UnkStruct_02125378::StartAnm(Unk0205a70c *a, s32 b, u32 c, s32 d, u16 e) {
     mUnk_a4 = a;
     mUnk_a8 = b;
     NNS_G3dRenderObjRemoveAnmObj(&mRenderObject, mAnimationObject);
-    NNS_G3dAnmObjInit(mAnimationObject, (const NNSG3dResAnmHeader *) v1, mUnk_58, 0);
+    NNS_G3dAnmObjInit(mAnimationObject, v1, mUnk_58, 0);
     mUnk_90.func_0201fe9c(v1->mUnk_04, c, d, e);
     NNS_G3dRenderObjAddAnmObj(&mRenderObject, mAnimationObject);
 }
@@ -456,13 +456,15 @@ void UnkStruct_02124c48::func_ov130_02124a70(MtxFx43 *a, s32 b, s32 c, s32 d, u8
     v1[1] = c;
     v1[2] = d;
     t = OFFSET_PTR(Unk020207f4A, mUnk_04, mUnk_04->mOfsMat);
-    m = OFFSET_PTR(NNSG3dResMatData, t, *(u32 *) ((u8 *) t + t->mUnk_04.mOfsEntry + 8));
+    NNSG3dResDictEntryHeader *e2 = OFFSET_PTR(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
+    m = OFFSET_PTR(NNSG3dResMatData, t, *(u32 *) e2->mData);
     m->mPolyAttr &= 0xc0e0ff0f;
     m->mPolyAttr |= (e << 16) | 0x70;
     data_0208b6e8 = *a;
     data_0208b6e8.mRows[3].y += 0x2000;
     DrawMaterialShape(&data_0208b6e8, 1, v1, 0, 0);
-    m = OFFSET_PTR(NNSG3dResMatData, t, *(u32 *) ((u8 *) t + t->mUnk_04.mOfsEntry + 8));
+    NNSG3dResDictEntryHeader *e3 = OFFSET_PTR(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
+    m = OFFSET_PTR(NNSG3dResMatData, t, *(u32 *) e3->mData);
     m->mPolyAttr &= 0xc0ffff0f;
     m->mPolyAttr |= 0x010000b0;
     DrawMaterialShape(&data_0208b6e8, 1, v1, 0, 0);

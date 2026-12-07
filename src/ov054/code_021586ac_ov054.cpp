@@ -25,9 +25,9 @@ extern "C" const u16 data_ov054_0216c108[2] = {5, 6};
 extern "C" const s32 data_ov054_0216c120[4] = {0, 1, 3, 3};
 extern "C" const s32 data_ov054_0216c114[3] = {9, 9, 4};
 
-Unk0204c9a4W data_ov054_0216d9ac = {{(Process * (*) (void) ) func_ov054_021593a4, 0xfb, 0x69}, 0};
-Unk0204c9a4W data_ov054_0216d9b8 = {{(Process * (*) (void) ) func_ov054_02159338, 0xfc, 0x6b}, 0};
-Unk0204c9a4W data_ov054_0216d9c4 = {{(Process * (*) (void) ) func_ov054_021592cc, 0xfd, 0x6c}, 0};
+Unk0204c9a4W data_ov054_0216d9ac = {{func_ov054_021593a4, 0xfb, 0x69}, 0};
+Unk0204c9a4W data_ov054_0216d9b8 = {{func_ov054_02159338, 0xfc, 0x6b}, 0};
+Unk0204c9a4W data_ov054_0216d9c4 = {{func_ov054_021592cc, 0xfd, 0x6c}, 0};
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -35,15 +35,15 @@ Unk0216d9f4Fn data_ov054_021717a8 = &UnkStruct_0216d9f4::func_ov054_02158d3c;
 Unk0216d9f4Fn data_ov054_021717a0 = &UnkStruct_0216d9f4::func_ov054_02158be8;
 Unk0216d9f4Fn data_ov054_021717b0 = &UnkStruct_0216d9f4::func_ov054_02158a94;
 
-UnkStruct_0216d9f4 *func_ov054_021593a4(void) {
+Process *func_ov054_021593a4(void) {
     return new UnkStruct_0216d9f4;
 }
 
-UnkStruct_0216dc1c *func_ov054_02159338(void) {
+Process *func_ov054_02159338(void) {
     return new UnkStruct_0216dc1c;
 }
 
-UnkStruct_0216db08 *func_ov054_021592cc(void) {
+Process *func_ov054_021592cc(void) {
     return new UnkStruct_0216db08;
 }
 

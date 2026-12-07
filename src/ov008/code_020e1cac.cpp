@@ -72,7 +72,7 @@ s32 Unk020207f4B::ComputePaletteOffset() {
 }
 
 s32 GetMaterialIndexByName(NNSG3dResMdl *model, const char *name) {
-    return GetDictionaryIndexByName((NNSG3dResDict *) ((u8 *) model + model->mOfsMat + 4), (const u8 *) name);
+    return GetDictionaryIndexByName(&OFFSET_PTR(NNSG3dResMat, model, model->mOfsMat)->mDict, (const u8 *) name);
 }
 
 void InitStateAndLoadObjFiles(void) {
@@ -430,7 +430,8 @@ void DrawQuadWithModelTexture(s32 a, NNSG3dResMdl *b, u32 c, u32 d) {
     MtxFx43 v3;
     NNS_G3dGeFlushBuffer();
     v1 = OFFSET_PTR(Unk020207f4A, b, b->mOfsMat);
-    v2 = OFFSET_PTR(Unk020207f4B, v1, *(u32 *) ((u8 *) v1 + v1->mUnk_04.mOfsEntry + 8));
+    NNSG3dResDictEntryHeader *e2 = OFFSET_PTR(NNSG3dResDictEntryHeader, &v1->mUnk_04, v1->mUnk_04.mOfsEntry);
+    v2 = OFFSET_PTR(Unk020207f4B, v1, *(u32 *) e2->mData);
     reg_G3_TEXIMAGE_PARAM = v2->mUnk_14 + (c >> 3);
     reg_G3_TEXPLTT_BASE = v2->mUnk_1c + (d >> 4);
     func_02044814(&data_0208b6e8, 0x80000, -0x60000, a);

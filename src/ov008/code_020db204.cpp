@@ -109,11 +109,13 @@ BOOL LoadFilesAndTexPlttBase(void) {
     Unk02022cb4 *modelFile = func_02009c64(0x514, 0);
     if (modelFile != 0) {
         NNSG3dResMdlSet *modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) modelFile);
-        NNSG3dResMdl *model =
-            OFFSET_PTR(NNSG3dResMdl, modelSet, *(u32 *) ((u8 *) modelSet + modelSet->mDict.mOfsEntry + 12));
+        NNSG3dResDictEntryHeader *e1 =
+            OFFSET_PTR(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
+        NNSG3dResMdl *model = OFFSET_PTR(NNSG3dResMdl, modelSet, *(u32 *) e1->mData);
         Unk020207f4A *materialBlock = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
-        Unk020207f4B *materialEntry = OFFSET_PTR(
-            Unk020207f4B, materialBlock, *(u32 *) ((u8 *) materialBlock + materialBlock->mUnk_04.mOfsEntry + 8));
+        NNSG3dResDictEntryHeader *e2 =
+            OFFSET_PTR(NNSG3dResDictEntryHeader, &materialBlock->mUnk_04, materialBlock->mUnk_04.mOfsEntry);
+        Unk020207f4B *materialEntry = OFFSET_PTR(Unk020207f4B, materialBlock, *(u32 *) e2->mData);
         gTexPlttBase = materialEntry->mUnk_1c;
     }
     func_02009c64(0x513, 0);
@@ -126,7 +128,7 @@ BOOL LoadFilesAndTexPlttBase(void) {
     return TRUE;
 }
 
-UnkStruct_020db204 *func_ov008_020dbc40(void) {
+Process *func_ov008_020dbc40(void) {
     return new UnkStruct_020db204();
 }
 
@@ -171,14 +173,14 @@ s32 UnkStruct_020db204::TryCreateModelsOrLocateTex() {
     Unk020daaacA v1 = *(Unk020daaacA *) &mUnk_08;
     s32 v2 = data_02088bdc.mUnk_20;
     mFilePairIndex = (v1.mUnk_00 >> 28) & 1;
-    void *v3 = FindSlotFileData(gCursorFilePairs[mFilePairIndex].mUnk_00);
+    NNSG3dResFileHeader *v3 = FindSlotFileData(gCursorFilePairs[mFilePairIndex].mUnk_00);
     void *v4 = FindSlotFileData(gCursorFilePairs[mFilePairIndex].mUnk_04);
-    if (mCursorModel.TryInitModelAndAnm((NNSG3dResFileHeader *) v3, v4, 0, 0, 0) == 0) {
+    if (mCursorModel.TryInitModelAndAnm(v3, v4, 0, 0, 0) == 0) {
         return 0;
     }
-    void *v5 = FindSlotFileData(0x629);
+    NNSG3dResFileHeader *v5 = FindSlotFileData(0x629);
     void *v6 = FindSlotFileData(func_ov008_020ce214(v2, 1));
-    if (mUnk_1c8.TryInitModelAndAnm((NNSG3dResFileHeader *) v5, v6, 0, 0, 0) != 0) {
+    if (mUnk_1c8.TryInitModelAndAnm(v5, v6, 0, 0, 0) != 0) {
         return 1;
     }
     return 0;
@@ -406,4 +408,4 @@ BOOL func_ov008_020db28c(void) {
 
 inline UnkStruct_020db204::~UnkStruct_020db204() {}
 
-Unk0204c9a4W data_ov008_020e98cc = {{(Process * (*) (void) ) func_ov008_020dbc40, 0x140, 0x127}, func_ov008_020db28c};
+Unk0204c9a4W data_ov008_020e98cc = {{func_ov008_020dbc40, 0x140, 0x127}, func_ov008_020db28c};
