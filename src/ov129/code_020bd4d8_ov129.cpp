@@ -144,7 +144,7 @@ void MultiCharacter::StartHiddenTimer() {
     mPos.y = gAppearPosY;
     mVelocity.y = 0;
     mModelAndAnimation.StartAnm(gCharacterWjmpAnm, 0, 0x40000000, 2048, 0);
-    mHandlerFunc = data_ov129_02118820;
+    mHandlerFunc = &MultiCharacter::AdvanceHiddenTimerThenAppear;
 }
 
 void MultiCharacter::AdvanceHiddenTimerThenAppear() {
@@ -172,7 +172,7 @@ void MultiCharacter::AdvanceHiddenTimerThenAppear() {
 void MultiCharacter::StartHidden() {
     mIsVisible = 0;
     mPos.y = 0;
-    mHandlerFunc = data_ov129_021187d0;
+    mHandlerFunc = &MultiCharacter::AdvanceHidden;
 }
 
 void MultiCharacter::AdvanceHidden() {
@@ -181,7 +181,7 @@ void MultiCharacter::AdvanceHidden() {
 
 void MultiCharacter::StartLaunchAfterTimer(s32 timer) {
     mTimer = timer;
-    mHandlerFunc = data_ov129_021187d8;
+    mHandlerFunc = &MultiCharacter::AdvanceLaunchAfterTimer;
 }
 
 void MultiCharacter::AdvanceLaunchAfterTimer() {
@@ -198,7 +198,7 @@ void MultiCharacter::AdvanceLaunchAfterTimer() {
 }
 
 void MultiCharacter::StartRisingMove() {
-    mHandlerFunc = data_ov129_021187e8;
+    mHandlerFunc = &MultiCharacter::AdvanceRisingMove;
 }
 
 void MultiCharacter::AdvanceRisingMove() {
@@ -252,13 +252,13 @@ void MultiCharacter::AdvanceRisingMove() {
 void MultiCharacter::StartRisingMoveWithSound() {
     mModelAndAnimation.StartAnm(gCharacterRollJumpAnm, 0, 0x40000000, 2048, 0);
     mModelAndAnimation.mUnk_90.mUnk_04 = 0;
-    if (mHandlerFunc == data_ov129_021187f0) {
+    if (mHandlerFunc == &MultiCharacter::AdvanceLaunchAfterTimer) {
         func_ov130_02123270(mPlayerIndex + 152, mScreenPosX << 12);
     } else {
         func_ov130_02123270(mPlayerIndex + 156, mScreenPosX << 12);
     }
     func_ov130_02123270(324, mScreenPosX << 12);
-    mHandlerFunc = data_ov129_02118800;
+    mHandlerFunc = &MultiCharacter::AdvanceRisingMove;
 }
 
 void MultiCharacter::StartRiseOffscreen() {
@@ -271,7 +271,7 @@ void MultiCharacter::StartRiseOffscreen() {
     mModelAndAnimation.mUnk_90.mUnk_04 = 0;
     func_ov130_021232a8(mPlayerIndex + 168);
     func_ov130_02123270(324, mScreenPosX << 12);
-    mHandlerFunc = data_ov129_02118808;
+    mHandlerFunc = &MultiCharacter::AdvanceRiseOffscreen;
 }
 
 void MultiCharacter::AdvanceRiseOffscreen() {
@@ -288,7 +288,7 @@ void MultiCharacter::AdvanceRiseOffscreen() {
 }
 
 void MultiCharacter::StartLowerOffscreen() {
-    if (mHandlerFunc == data_ov129_02118768) {
+    if (mHandlerFunc == &MultiCharacter::AdvanceHiddenTimerThenAppear) {
         mVelocity.y = 0;
         StartHidden();
         return;
@@ -301,7 +301,7 @@ void MultiCharacter::StartLowerOffscreen() {
     func_ov130_021232a8(mPlayerIndex + 164);
     mModelAndAnimation.StartAnm(gCharacterStruggleAnm, 0, 0, 2048, 0);
     mModelAndAnimation.mUnk_90.mUnk_04 = 0;
-    mHandlerFunc = data_ov129_02118770;
+    mHandlerFunc = &MultiCharacter::AdvanceLowerOffscreen;
 }
 
 void MultiCharacter::AdvanceLowerOffscreen() {
@@ -312,7 +312,7 @@ void MultiCharacter::AdvanceLowerOffscreen() {
 }
 
 void MultiCharacter::StartFallingMove() {
-    mHandlerFunc = data_ov129_02118780;
+    mHandlerFunc = &MultiCharacter::AdvanceFallingMove;
 }
 
 void MultiCharacter::AdvanceFallingMove() {
@@ -431,7 +431,7 @@ void MultiCharacter::StartHurtWithPush() {
     mModelAndAnimation.mUnk_90.mUnk_04 = 0;
     StartSoundWithPanFromX(mPlayerIndex + 160, mPos.x);
     mTimer = 32;
-    mHandlerFunc = data_ov129_02118788;
+    mHandlerFunc = &MultiCharacter::AdvanceHurtTimer;
 }
 
 void MultiCharacter::AdvanceHurtTimer() {
@@ -498,14 +498,14 @@ void MultiCharacter::StartHurtInPlace() {
     mModelAndAnimation.mUnk_90.mUnk_04 = 0;
     StartSoundWithPanFromX(mPlayerIndex + 160, mPos.x);
     mTimer = 32;
-    mHandlerFunc = data_ov129_02118798;
+    mHandlerFunc = &MultiCharacter::AdvanceHurtTimer;
 }
 
 void MultiCharacter::StartFallOutWithTimer() {
     func_ov130_021232a8(mPlayerIndex + 164);
     mModelAndAnimation.StartAnm(gCharacterStruggleAnm, 0, 0, 2048, 0);
     mTimer = 40;
-    mHandlerFunc = data_ov129_021187a0;
+    mHandlerFunc = &MultiCharacter::AdvanceTimerThenRestart;
 }
 
 void MultiCharacter::AdvanceTimerThenRestart() {
@@ -536,7 +536,7 @@ void MultiCharacter::StartFallOutLaunched() {
     mVelocity.x = 0;
     mVelocity.y = 12288;
     mRotation.mUnk_06 = 0;
-    mHandlerFunc = data_ov129_021187b0;
+    mHandlerFunc = &MultiCharacter::AdvanceFallOutThenRestart;
 }
 
 void MultiCharacter::AdvanceFallOutThenRestart() {
@@ -554,7 +554,7 @@ void MultiCharacter::AdvanceFallOutThenRestart() {
 }
 
 void MultiCharacter::AdvanceHandlerAndMove() {
-    if (mHandlerFunc != data_ov129_021187b8 && mHandlerFunc != data_ov129_021187c0) {
+    if (mHandlerFunc != &MultiCharacter::AdvanceRiseOffscreen && mHandlerFunc != &MultiCharacter::AdvanceFallOutThenRestart) {
         ApproachTargetValue(&mVelocity.y, gCharacterMaxFallVelocityY, gCharacterGravity);
     }
     mPos.func_ov000_020a0aac_inline(mVelocity);
@@ -616,10 +616,10 @@ UnkStruct_02039208 *MultiCharacter::GetVelocity() {
 }
 
 BOOL MultiCharacter::IsContactable() {
-    return mHandlerFunc != data_ov129_021187c8 && mHandlerFunc != data_ov129_021187e0 &&
-           mHandlerFunc != data_ov129_021187f8 && mHandlerFunc != data_ov129_02118810 &&
-           mHandlerFunc != data_ov129_02118778 && mHandlerFunc != data_ov129_02118790 &&
-           mHandlerFunc != data_ov129_021187a8;
+    return mHandlerFunc != &MultiCharacter::AdvanceHidden && mHandlerFunc != &MultiCharacter::AdvanceLaunchAfterTimer &&
+           mHandlerFunc != &MultiCharacter::AdvanceLowerOffscreen && mHandlerFunc != &MultiCharacter::AdvanceTimerThenRestart &&
+           mHandlerFunc != &MultiCharacter::AdvanceFallOutThenRestart && mHandlerFunc != &MultiCharacter::AdvanceRiseOffscreen &&
+           mHandlerFunc != &MultiCharacter::AdvanceHiddenTimerThenAppear;
 }
 
 BOOL MultiCharacter::TryInitCharacters(s32 playerCount) {
@@ -683,7 +683,7 @@ void StartRiseOrLowerCharactersOffscreen(u8 *riseFlags) {
 
 BOOL DoAllCharactersHidden(void) {
     for (s32 characterIndex = 0; characterIndex < gCharacterCount; characterIndex++) {
-        if (gCharacters[characterIndex].mHandlerFunc != data_ov129_02118818) {
+        if (gCharacters[characterIndex].mHandlerFunc != &MultiCharacter::AdvanceHidden) {
             return 0;
         }
     }

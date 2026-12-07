@@ -92,10 +92,6 @@ public:
     /* 29b8 */ u8 pad_29b8[0x10c];
 };
 
-extern Unk021089d0Fn gAdvanceSlideAndTickFunc;
-extern Unk021089d0Fn gAdvanceHoldThenStartPlayersFunc;
-extern Unk021089d0Fn gAdvanceTickThenEnterHoldStateFunc;
-extern Unk021089d0Fn gAdvanceSlideAndTickInDrawFunc;
 extern const s32 gTeamRowsThreePlayers[][4];
 extern const s32 gTeamRowsFourPlayers[][4];
 extern void *data_ov129_0211d344[];

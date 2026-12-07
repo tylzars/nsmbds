@@ -68,30 +68,6 @@ public:
     /* 110 */ u8 pad_110[0x8];
 };
 
-extern Unk020bf710Fn data_ov129_02118818;
-extern Unk020bf710Fn data_ov129_021187b8;
-extern Unk020bf710Fn data_ov129_021187c0;
-extern Unk020bf710Fn data_ov129_021187c8;
-extern Unk020bf710Fn data_ov129_021187e0;
-extern Unk020bf710Fn data_ov129_021187f8;
-extern Unk020bf710Fn data_ov129_02118810;
-extern Unk020bf710Fn data_ov129_02118778;
-extern Unk020bf710Fn data_ov129_02118790;
-extern Unk020bf710Fn data_ov129_021187a8;
-extern Unk020bf710Fn data_ov129_021187b0;
-extern Unk020bf710Fn data_ov129_021187a0;
-extern Unk020bf710Fn data_ov129_02118798;
-extern Unk020bf710Fn data_ov129_02118788;
-extern Unk020bf710Fn data_ov129_02118780;
-extern Unk020bf710Fn data_ov129_02118768;
-extern Unk020bf710Fn data_ov129_02118770;
-extern Unk020bf710Fn data_ov129_02118808;
-extern Unk020bf710Fn data_ov129_021187f0;
-extern Unk020bf710Fn data_ov129_02118800;
-extern Unk020bf710Fn data_ov129_021187e8;
-extern Unk020bf710Fn data_ov129_021187d8;
-extern Unk020bf710Fn data_ov129_021187d0;
-extern Unk020bf710Fn data_ov129_02118820;
 extern Unk0205a70c **gCharacterAnmTable[];
 
 extern s32 gStartPosXForSix[];

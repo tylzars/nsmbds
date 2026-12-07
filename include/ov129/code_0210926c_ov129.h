@@ -4,15 +4,6 @@
 #include "ov129/unk_types.h"
 #include "ov130/code_02124a70_ov130.h"
 
-extern Unk02108954Fn gAdvanceTouchNearInMissileFunc;
-extern Unk02108954Fn gSupplyNopHandlerFunc;
-extern Unk02108954Fn data_ov129_0211b5d0;
-extern Unk02108954Fn data_ov129_0211b5d8;
-extern Unk02108954Fn gAdvanceTouchNearInPushFunc;
-extern Unk02108954Fn gAdvanceScaleUpInDrawFunc;
-extern Unk02108954Fn gAdvanceScaleUpFunc;
-extern Unk02108954Fn gAdvanceTouchNearThenEnterBurstFunc;
-extern Unk02108954Fn gAdvanceScaleDownThenEnterReadyFunc;
 extern Unk02125a7c data_ov129_0211e678[];
 extern Unk02125a7c data_ov129_0211e878;
 extern const Vec3 gMissileScale;

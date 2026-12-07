@@ -23,11 +23,6 @@ extern Unk02125a7c data_ov129_0211e8a8;
 extern const s32 gPlayerTexPlttOffsets[];
 extern const Unk0211610c gHalfScaleMatrix;
 extern const Unk021160e0 gLoserPoseOrders;
-extern Unk021087acFn gAdvanceRouletteFunc;
-extern Unk021087acFn gNopHandlerAfterResultFunc;
-extern Unk021087acFn gAdvanceSecondsThenEnterEndFunc;
-extern Unk021087acFn gAdvanceEndTimerThenEnterResultFunc;
-extern Unk021087acFn gAdvanceCountdownThenEnterMainFunc;
 
 void SetRenderCallbacks(NNSG3dRS *renderState);
 void SetMaterialPaletteWrapper(NNSG3dRS *renderState);
