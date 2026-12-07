@@ -91,8 +91,8 @@ _Z19func_ov100_02188ab0P18UnkStruct_020a4820S0_ kind:function(arm,size=0x128) ad
 _ZN18UnkStruct_021897a018TryPassExecuteGateEv kind:function(arm,size=0x50) addr:0x02188bd8
 _Z19func_ov100_02188c28v kind:function(arm,size=0x74) addr:0x02188c28
 _Z19func_ov100_02188c9cv kind:function(arm,size=0x68) addr:0x02188c9c
-_ZN18UnkStruct_021898b4D1Ev kind:function(arm,size=0xa0) addr:0x02188d04
-_ZN18UnkStruct_021898b4D0Ev kind:function(arm,size=0xa8) addr:0x02188da4
+_ZN18UnkStruct_021898b4D1Ev kind:function(arm,size=0xa0) addr:0x02188d04 weak
+_ZN18UnkStruct_021898b4D0Ev kind:function(arm,size=0xa8) addr:0x02188da4 weak
 data_ov100_02188e4c kind:data(word[2]) addr:0x02188e4c
 data_ov100_02188e54 kind:data(any) addr:0x02188e54
 data_ov100_02188e58 kind:data(any) addr:0x02188e58
@@ -150,7 +150,7 @@ data_ov100_02189650 kind:data(any) addr:0x02189650 ambiguous
 @6294 kind:data(any) addr:0x02189778 local
 data_ov100_02189780 kind:data(any) addr:0x02189780 ambiguous
 data_ov100_0218978c kind:data(any) addr:0x0218978c ambiguous
-_ZTV18UnkStruct_021898b4 kind:data(any) addr:0x021898ac
+_ZTV18UnkStruct_021898b4 kind:data(any) addr:0x021898ac weak
 data_ov100_021899c0 kind:bss addr:0x021899c0
 gDefaultFuncEntryOv100 kind:bss(size=0x8) addr:0x021899c8
 _ZTV8RectLift kind:data(word[69]) addr:0x021892e4

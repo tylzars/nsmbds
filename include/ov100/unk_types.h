@@ -209,7 +209,7 @@ public:
 
 class UnkStruct_021898b4 : public UnkStruct_021897a0 {
 public:
-    virtual ~UnkStruct_021898b4();
+    virtual ~UnkStruct_021898b4() {}
 };
 
 BOOL ResetNextZIndex(void);
