@@ -42,14 +42,14 @@ public:
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
     void SetRenderObjectUser(void *a);
     BOOL AdvanceRunOffAndEnd();
-    BOOL func_ov028_0213caac();
+    BOOL AdvanceEndAfterTimer();
     BOOL AdvanceJumpOutOfView();
-    BOOL func_ov028_0213cce4();
-    BOOL func_ov028_0213cdd4();
-    BOOL func_ov028_0213cec8();
-    BOOL func_ov028_0213d070();
+    BOOL AdvanceExitJumpStart();
+    BOOL AdvanceRotateToFaceRight();
+    BOOL AdvanceAnimationAfterSignal();
+    BOOL AdvanceUntilPlayerSignal();
     BOOL AdvanceDefeatGroundContacts();
-    BOOL func_ov028_0213d3dc();
+    BOOL AdvanceAnimationThenReady();
     BOOL AdvanceHurtAfterStomp();
     BOOL AdvanceStunned();
     BOOL AdvanceKnockedUp();
@@ -64,7 +64,7 @@ public:
     BOOL AdvanceJumpStart();
     BOOL AdvanceSlowToStop();
     BOOL AdvanceRunTowardPlayer();
-    BOOL func_ov028_0213eef4();
+    BOOL AdvanceRunAtFixedSpeed();
     BOOL AdvanceJumpThenRun();
     BOOL AdvanceReady();
     BOOL AdvanceIntro();
@@ -108,7 +108,7 @@ public:
     /* 544 */ s32 mLastSoundFrame;
     /* 548 */ s32 mDefaultVisibilityFrame;
     /* 54c */ s32 mAnimationFrame;
-    /* 550 */ s32 mUnk_550;
+    /* 550 */ s32 mGuardRepeatFrame;
     /* 554 */ s32 mFirstGuardEmitterEntry;
     /* 558 */ s32 mSecondGuardEmitterEntry;
     /* 55c */ s32 mStunnedEmitterEntry;
@@ -122,7 +122,7 @@ public:
     /* 57a */ u8 pad_57a[2];
     /* 57c */ u16 mUnk_57c;
     /* 57e */ u16 mUnk_57e;
-    /* 580 */ u16 mUnk_580;
+    /* 580 */ u16 mProjectileColliderTimer;
     /* 582 */ u16 mRotating;
     /* 584 */ u16 mThrowEntryActive;
     /* 586 */ u16 mProjectileHoldTimer;
@@ -131,7 +131,7 @@ public:
     /* 58c */ u16 mUnk_58c;
     /* 58e */ u16 mGuardTimer;
     /* 590 */ u16 mAttackTimer;
-    /* 592 */ u16 mUnk_592;
+    /* 592 */ u16 mHoldTimer;
     /* 594 */ u16 mHurtTimer;
     /* 596 */ u16 mPlayerReleaseTimer;
     /* 598 */ u16 mRunTimer;
@@ -157,7 +157,7 @@ public:
     /* 5ba */ u8 mStompCount;
     /* 5bb */ u8 mFallAnimationStarted;
     /* 5bc */ u8 mGroundContactCount;
-    /* 5bd */ u8 mUnk_5bd;
+    /* 5bd */ u8 mEndStep;
     /* 5be */ u8 mProjectileCreated;
     /* 5bf */ u8 mStomperSlot;
     /* 5c0 */ u8 mIntroSoundStarted;

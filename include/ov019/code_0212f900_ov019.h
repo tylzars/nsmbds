@@ -134,7 +134,7 @@ public:
     /* 80c */ UnkStruct_02039208 mChoropuPos;
     /* 81c */ UnkStruct_02039208 mChoropuVelocity;
     /* 82c */ UnkStruct_02039208 mChoropuMinVelocity;
-    /* 83c */ UnkStruct_02039208 mUnk_83c;
+    /* 83c */ UnkStruct_02039208 mNodeOffsetPos;
     /* 84c */ UnkStruct_020391f8 mChoropuRotation;
     /* 858 */ UnkStruct_02039208 mTireVelocity;
     /* 868 */ s32 mChoropuGravity;

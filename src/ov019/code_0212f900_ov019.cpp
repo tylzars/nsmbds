@@ -1763,7 +1763,7 @@ void Chorotank::RefreshNodeOffsetPosition() {
     MtxFx43 a;
     mChoropuModel.TryGetNodeMatrix(5, &a);
     Vec3 b = data_ov019_02137144;
-    MTX_MultVec43(&b, &a, &mUnk_83c);
+    MTX_MultVec43(&b, &a, &mNodeOffsetPos);
 }
 
 s32 Chorotank::DrawObject() {
