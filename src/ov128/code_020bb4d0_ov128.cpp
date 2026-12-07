@@ -25,13 +25,13 @@
 #include "code_0206320c.h"
 #include "code_02067258.h"
 
-void *data_ov128_02104398;
-const u8 data_ov128_020fb2c4[5] = {0, 0x40, 0x80, 0xc0, 0xc0};
 Camera *data_ov128_0210438c;
+const u8 data_ov128_020fb2c4[5] = {0, 0x40, 0x80, 0xc0, 0xc0};
 Camera *data_ov128_0210439c;
+void *data_ov128_02104398;
 Unk021043a0 data_ov128_021043a0[128];
-void *data_ov128_02104394;
 Camera *data_ov128_02104390;
+void *data_ov128_02104394;
 
 static inline void *func_v32_inline() {
     return (void *) HW_OBJ_VRAM;
@@ -46,97 +46,6 @@ static inline s16 func_ov128_020b9850_inline(s16 a) {
         a = -a;
     }
     return a;
-}
-
-void UnkStruct_020bbd50::func_v36() {
-    reg_GXS_DB_DISPCNT |= 0x10000;
-    gScreenGap = 0;
-    ClearBgScrolls();
-    DisableAllVramBanks();
-    data_0208b594 = 16;
-    data_0208b590 = 16;
-    reg_GX_DISPCNT &= ~0x7000000;
-    reg_GX_DISPCNT &= ~0x38000000;
-    GX_SetBankForBG(2);
-    GX_SetBankForOBJ(16);
-    GX_SetBankForTex(1);
-    GX_SetBankForTexPltt(32);
-    GX_SetGraphicsMode(1, 0, 1);
-    reg_GX_DISPCNT &= 0xffcfffef;
-    GX_SetBankForSubBG(4);
-    GX_SetBankForSubOBJ(8);
-    void *v1 = LoadFileToHeapAndStoreCache(0xd404);
-    u16 *a = (u16 *) HW_OBJ_VRAM;
-    u16 *b = (u16 *) HW_DB_OBJ_VRAM;
-    func_02067258(v1, a + 0x2000);
-    func_02067258(v1, b + 0x2000);
-    FreeBlockIfNotNull(v1);
-    v1 = LoadFileToHeapAndStoreCache(0xd403);
-    FlushCacheRangeOrAll(v1, 256);
-    GX_LoadOBJPltt(v1, 256, 256);
-    GXS_LoadOBJPltt(v1, 256, 256);
-    FreeBlockIfNotNull(v1);
-    ResetButtonsParticlesAndTileSlots();
-    func_02006674(1);
-    G3X_SetFog(0, 0, 2, 4096);
-    ResetVramAllocators();
-    RemoveButtonsOfKind(47);
-    reg_G3_LIGHT_COLOR = 0x7fff;
-    reg_G3_LIGHT_COLOR = 0x40007fff;
-}
-
-void UnkStruct_020bbd50::ProcessCreateResult(s32 a) {
-    if (a == 2) {
-        mUnk_25e8.InitEmitterManagers(0);
-    }
-    UnkStruct_020bb3b4::ProcessCreateResult(a);
-}
-
-s32 UnkStruct_020bbd50::TryPassExecuteGate() {
-    if (UnkStruct_020bb3b4::TryPassExecuteGate() == 0) {
-        return 0;
-    }
-    if ((data_0208b668 & 1) != 0) {
-        mUnk_25e8.AdvanceEmitterManagers();
-    }
-    return 1;
-}
-
-s32 UnkStruct_020bbd50::TryPassDrawGate() {
-    if (UnkStruct_020bb3b4::TryPassDrawGate() == 0) {
-        return 0;
-    }
-    func_02022be4();
-    return 1;
-}
-
-void UnkStruct_020bbd50::ProcessDeleteResult(s32 a) {
-    if (a == 2) {
-        NNS_G3dGlbLightVector(0, 0, -2896, -2896);
-        NNS_G3dGlbLightColor(0, 0x7fff);
-    }
-    UnkStruct_020bb3b4::ProcessDeleteResult(a);
-}
-
-BOOL UnkStruct_020bbd50::func_v27() {
-    return 1;
-}
-
-void UnkStruct_020bbd50::LoadSubBg3() {
-    void *v1 = LoadFileToHeapAndStoreCache(52480);
-    data_0208b590 |= 8;
-    reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x214;
-    func_02067258(v1, G2S_GetBG3CharPtr());
-    FreeBlockIfNotNull(v1);
-    v1 = LoadFileToHeapAndStoreCache(0xcd01);
-    GXS_LoadBGPltt(v1, 96, 416);
-    FreeBlockIfNotNull(v1);
-    v1 = LoadFileToHeapAndStoreCache(0xcd02);
-    GXS_LoadBG3Scr(v1, 0, 2048);
-    FreeBlockIfNotNull(v1);
-    reg_G2S_DB_BG3CNT &= ~0x40;
-    reg_G2S_DB_BG3OFS = 0;
-    reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
 }
 
 void SetupSubBgBanksAndCapture(void) {

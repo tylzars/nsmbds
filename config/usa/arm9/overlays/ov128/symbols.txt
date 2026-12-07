@@ -64,8 +64,8 @@ _ZN18UnkStruct_020bb3b4D2Ev kind:function(arm,size=0x30) addr:0x020bb31c
 _ZN18UnkStruct_020bb3b4D0Ev kind:function(arm,size=0x38) addr:0x020bb34c
 _ZN18UnkStruct_020bb3b4D1Ev kind:function(arm,size=0x30) addr:0x020bb384
 _ZN18UnkStruct_020bb3b4C2Ev kind:function(arm,size=0x11c) addr:0x020bb3b4
-_ZN18UnkStruct_020bb4d0D1Ev kind:function(arm,size=0x34) addr:0x020bb4d0
-_ZN18UnkStruct_020bb4d0D0Ev kind:function(arm,size=0x3c) addr:0x020bb504
+_ZN18UnkStruct_020bb4d0D1Ev kind:function(arm,size=0x34) addr:0x020bb4d0 weak
+_ZN18UnkStruct_020bb4d0D0Ev kind:function(arm,size=0x3c) addr:0x020bb504 weak
 _ZN18UnkStruct_020bb4d08func_v33Ev kind:function(arm,size=0x68) addr:0x020bb540
 _ZN18UnkStruct_020bb4d08func_v32Ev kind:function(arm,size=0x38) addr:0x020bb5a8
 _ZN18UnkStruct_020bb4d08func_v31Ev kind:function(arm,size=0xc) addr:0x020bb5e0
@@ -89,8 +89,8 @@ _Z19UploadSubOamEntriesv kind:function(arm,size=0x1c) addr:0x020bbb10
 _Z17InitSubOamEntriesv kind:function(arm,size=0xd4) addr:0x020bbb2c
 _Z26SetupSubObjBanksAndCapturev kind:function(arm,size=0x90) addr:0x020bbc00
 _Z25SetupSubBgBanksAndCapturev kind:function(arm,size=0xc0) addr:0x020bbc90
-_ZN18UnkStruct_020bbd50D1Ev kind:function(arm,size=0x34) addr:0x020bbd50
-_ZN18UnkStruct_020bbd50D0Ev kind:function(arm,size=0x3c) addr:0x020bbd84
+_ZN18UnkStruct_020bbd50D1Ev kind:function(arm,size=0x34) addr:0x020bbd50 weak
+_ZN18UnkStruct_020bbd50D0Ev kind:function(arm,size=0x3c) addr:0x020bbd84 weak
 _ZN18UnkStruct_020bbd5010LoadSubBg3Ev kind:function(arm,size=0xd0) addr:0x020bbdc0
 _ZN18UnkStruct_020bbd508func_v27Ev kind:function(arm,size=0x8) addr:0x020bbe90
 _ZN18UnkStruct_020bbd5019ProcessDeleteResultEi kind:function(arm,size=0x54) addr:0x020bbe98
@@ -1389,7 +1389,7 @@ gDecorPosX kind:data(any) addr:0x020fbd68
 gFollowerTargetYTriple kind:data(any) addr:0x020fbd74 local
 gObstacleOrbitStartOffsetX kind:data(any) addr:0x020fbd80
 gObstacleOrbitStartOffsetY kind:data(any) addr:0x020fbd90
-__sinit_ov128_020fbda0 kind:function(arm,size=0x4) addr:0x020fbda0
+__sinit_code_020bb4d0_ov128.cpp kind:function(arm,size=0x4) addr:0x020fbda0 local
 __sinit_ov128_020fbda4 kind:function(arm,size=0x50) addr:0x020fbda4
 __sinit_ov128_020fbdf4 kind:function(arm,size=0x2dc) addr:0x020fbdf4
 __sinit_ov128_020fc0d0 kind:function(arm,size=0x50) addr:0x020fc0d0
@@ -1406,7 +1406,7 @@ __sinit_code_020e6094_ov128.cpp kind:function(arm,size=0x314) addr:0x020fd470 lo
 __sinit_code_020e90c0_ov128.cpp kind:function(arm,size=0x2c0) addr:0x020fd784 local
 __sinit_ov128_020fda44 kind:function(arm,size=0x188) addr:0x020fda44
 __sinit_code_020f7968_ov128.cpp kind:function(arm,size=0x1cc) addr:0x020fdbcc local
-.p__sinit_ov128_020fbda0 kind:data(word) addr:0x020fdd98
+.p__sinit_code_020bb4d0_ov128.cpp kind:data(word) addr:0x020fdd98 local
 .p__sinit_ov128_020fbda4 kind:data(word) addr:0x020fdd9c
 .p__sinit_ov128_020fbdf4 kind:data(word) addr:0x020fdda0
 .p__sinit_ov128_020fc0d0 kind:data(word) addr:0x020fdda4
@@ -1424,7 +1424,7 @@ __sinit_code_020f7968_ov128.cpp kind:function(arm,size=0x1cc) addr:0x020fdbcc lo
 .p__sinit_ov128_020fda44 kind:data(word) addr:0x020fddd4
 .p__sinit_code_020f7968_ov128.cpp kind:data(word) addr:0x020fddd8 local
 _ZTV18UnkStruct_020bb3b4 kind:data(word[40]) addr:0x020fdde0
-_ZTV18UnkStruct_020bb4d0 kind:data(any) addr:0x020fde80
+_ZTV18UnkStruct_020bb4d0 kind:data(word[40]) addr:0x020fde80
 data_ov128_020fdfc0 kind:data(any) addr:0x020fdfc0
 data_ov128_020fe000 kind:data(any) addr:0x020fe000
 gLatestValueCenteredX kind:data(any) addr:0x020fe3b8
@@ -2412,7 +2412,7 @@ gFollowerStateAdvanceFuncs kind:bss addr:0x02106594
 gObstacleStateAdvanceFuncs kind:bss addr:0x021065ac
 gClimbStateAdvanceFuncs kind:bss addr:0x021065cc
 gPlayerStateAdvanceFuncs kind:bss(size=0x30) addr:0x021065ec
-_ZTV18UnkStruct_020bbd50 kind:data(any) addr:0x020fdf20
+_ZTV18UnkStruct_020bbd50 kind:data(word[40]) addr:0x020fdf20
 _ZTV3Die kind:data(any) addr:0x020feebc
 _ZTV10NoTouchDie kind:data(any) addr:0x020feed0
 _ZTV18UnkStruct_020cbb68 kind:data(word[40]) addr:0x020fef78
