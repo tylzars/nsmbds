@@ -108,7 +108,7 @@ if not dsd_config.is_file():
 # Linker-script inputs the build depends on (tools/lcf_force_active.py); empty until a unit needs them.
 for name, text in (("force_active.txt", "# Data symbols the link keeps although nothing references them.\n"),
                    ("lcf_edits.txt", "# place / alias / inner edits for the linker script, see tools/lcf_force_active.py.\n"),
-                   ("keep_multidef.txt", "# <object path suffix> <symbol>: stays multidef, see tools/demote_multidef.py.\n")):
+                   ("keep_multidef.txt", "# <object path suffix> <symbol> [local]: stays multidef or becomes local, see tools/demote_multidef.py.\n")):
     if not (config_dir / name).is_file():
         (config_dir / name).write_text(text)
 delinks = json.loads(subprocess.run([DSD, "json", "delinks", "-c", str(dsd_config)],

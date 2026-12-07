@@ -14,6 +14,13 @@ that object. Overlays that share a class each emit their own copy of its inline 
 definition. A multidef copy wins over the weak copies of the other modules, so the overlay whose copy sits in the ROM
 keeps it.
 
+`<object path suffix> <symbol> local` makes the symbol local to that object instead. One link keeps one copy of a
+weak name, so a unit whose inline function (a constructor, a destructor, a vtable) also exists in another module
+cannot have its own copy by either binding: weak loses to the other module's copy, multidef beats it and takes the
+name from the other module. Local, the references inside the object bind to its own copy, which the link keeps
+where the object places it, and the global name stays with the other module. Only references from inside the object
+see the copy: a relocation from another unit to that address cannot name it.
+
 Usage: demote_multidef.py <object.o>...
 """
 import sys
@@ -23,32 +30,38 @@ from elf32 import SHN_UNDEF, Elf
 
 STB_MW_MULTIDEF = 13
 STB_MW_WEAK = 14
+STB_LOCAL = 0
 
 
 ROOT = Path(__file__).resolve().parent.parent
 
 
 def kept(path):
-    names = set()
+    """(symbols that stay multidef, made local, made weak, made global) for the object at PATH."""
+    names, local, weak, glob = set(), set(), set(), set()
     for listing in ROOT.glob("config/*/arm9/keep_multidef.txt"):
         for line in listing.read_text().splitlines():
             words = line.split("#", 1)[0].split()
-            if len(words) == 2 and path.as_posix().endswith(words[0]):
-                names.add(words[1])
-    return names
+            if len(words) in (2, 3) and path.as_posix().endswith(words[0]):
+                target = {"local": local, "weak": weak, "global": glob}.get(words[2] if len(words) == 3 else "", names)
+                target.add(words[1])
+    return names, local, weak, glob
 
 
 def demote(path):
-    keep = kept(path)
+    keep, local, weak, glob = kept(path)
     data = bytearray(path.read_bytes())
     elf = Elf(data)
     symtab = elf.section(".symtab")
     if symtab is None:
         return
     for i, name, _, _, shndx in elf.symbols(symtab):
+        p = symtab.offset + i * symtab.entsize + 12  # st_info
+        if name in local and shndx != SHN_UNDEF:
+            data[p] = (STB_LOCAL << 4) | (data[p] & 0xF)
+            continue
         if name in keep:
             continue
-        p = symtab.offset + i * symtab.entsize + 12  # st_info
         if data[p] >> 4 == STB_MW_MULTIDEF and shndx != SHN_UNDEF:
             data[p] = (STB_MW_WEAK << 4) | (data[p] & 0xF)
     path.write_bytes(data)

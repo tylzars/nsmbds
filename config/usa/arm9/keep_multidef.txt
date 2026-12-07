@@ -1,2 +1,7 @@
-# object path suffix, symbol
+# <object path suffix> <symbol> [local], see tools/demote_multidef.py.
+# no third word: the symbol stays multidef in that object, so the link keeps this object's copy over the weak copies of
+#   other modules.
+# local: the symbol becomes local to that object, for a unit that needs its own copy of an inline function (or vtable)
+#   that another module also has: references inside the object bind to its copy and the global name stays with the
+#   other module. Relocations from other units cannot name a local copy.
 ov088/code_0217db60_ov088.o _ZN13ThreePartQuadD1Ev
