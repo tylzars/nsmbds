@@ -75,13 +75,13 @@ public:
 class UnkStruct_02173c9c : public UnkStruct_ov056_021726c0 {
 public:
     UnkStruct_02173c9c() {}
-    virtual ~UnkStruct_02173c9c();
+    virtual ~UnkStruct_02173c9c() {}
 };
 
 class UnkStruct_02173d5c : public UnkStruct_ov056_021726c0 {
 public:
     UnkStruct_02173d5c() {}
-    virtual ~UnkStruct_02173d5c();
+    virtual ~UnkStruct_02173d5c() {}
 };
 
 class UnkStruct_02173e1c;
