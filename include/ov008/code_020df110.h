@@ -6,6 +6,7 @@
 #include "main/code_02018b1c.h"
 #include "main/code_02018fb8.h"
 #include "main/code_020a0edc.h"
+#include "ov008/code_020e0634.h"
 
 struct OamSourceEntry;
 
@@ -17,51 +18,7 @@ typedef struct Unk020ea678 {
     /* 07 */ u8 mUnk_07;
 } Unk020ea678;
 
-class Unk020ee2dcB {
-public:
-    /* 00 */ UnkStruct_02018f28 mUnk_00;
-    /* 18 */ u8 pad_18[8];
-};
-
-class Unk020ee2dcC {
-public:
-    /* 00 */ UnkStruct_02018fb8 mUnk_00;
-    /* c4 */ UnkStruct_02039208 mUnk_c4;
-    /* d4 */ u8 pad_d4[0x8];
-    /* dc */ UnkStruct_02008558 mUnk_dc;
-};
-
-class Unk020ee2dcD {
-public:
-    /* 00 */ UnkStruct_02018fb8 mUnk_00;
-    /* c4 */ Unk020ee2dcB mUnk_c4;
-    /* e4 */ UnkStruct_02039208 mUnk_e4;
-    /* f4 */ u8 pad_f4[0x8];
-};
-
-class Unk020ee2dcE {
-public:
-    /* 00 */ UnkStruct_020194e0 mUnk_00;
-    /* a8 */ UnkStruct_020194e0 mUnk_a8;
-    /* 150 */ UnkStruct_02018c3c mUnk_150;
-    /* 17c */ u8 pad_17c[0x20];
-};
-
-class UnkStruct_020ee2dc : public UnkStruct_020a0edc {
-public:
-    virtual ~UnkStruct_020ee2dc() {}
-    virtual s32 TryInitOnCreate();
-    virtual s32 Release();
-    virtual s32 AdvanceOnExecute();
-    virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTex();
-
-    /* 120 */ Unk020ee2dcC mEndKp;
-    /* 7c4 */ Unk020ee2dcD mUnk_7c4;
-    /* 8c0 */ Unk020ee2dcE mUnk_8c0;
-};
-
-class UnkStruct_020e0590 : public UnkStruct_02018fb8 {
+class UnkStruct_020e0590 {
 public:
     void func_ov008_020e0558();
     BOOL func_ov008_020e0564();
@@ -79,11 +36,28 @@ public:
     BOOL func_ov008_020e09c8();
     BOOL TryInitModelAndAnmEntries();
 
-    /* c4 */ u8 pad_c4[0x20];
+    /* 00 */ UnkStruct_02018fb8 mUnk_00;
+    /* c4 */ UnkStruct_02018f28 mUnk_c4;
+    /* dc */ u8 pad_dc[0x8];
     /* e4 */ UnkStruct_02039208 mUnk_e4;
     /* f4 */ u8 pad_f4[0x4];
     /* f8 */ s32 mUnk_f8;
 };
+
+class UnkStruct_020ee2dc : public UnkStruct_020a0edc {
+public:
+    virtual ~UnkStruct_020ee2dc() {}
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
+    virtual s32 TryCreateModelsOrLocateTex();
+
+    /* 120 */ EndKp mEndKp;
+    /* 7c4 */ UnkStruct_020e0590 mUnk_7c4;
+    /* 8c0 */ UnkStruct_020e1120 mUnk_8c0;
+};
+
 
 extern Unk020ea678 data_ov008_020ea678[115];
 extern u8 data_ov008_020ea3a8[0x68];

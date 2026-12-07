@@ -8,7 +8,7 @@
 
 struct Unk0204c9a4W;
 
-class EndKp : public UnkStruct_02018fb8 {
+class EndKp {
 public:
     void func_ov008_020e0a7c();
     BOOL func_ov008_020e0c74();
@@ -26,13 +26,14 @@ public:
     BOOL func_ov008_020e1070();
     BOOL TryInitModelAndAnmEntries();
 
+    /* 00 */ UnkStruct_02018fb8 mUnk_00;
     /* c4 */ UnkStruct_02039208 mPos;
     /* d4 */ u8 mUnk_d4;
     /* d5 */ u8 mUnk_d5;
     /* d6 */ u8 mUnk_d6;
     /* d7 */ u8 pad_d7;
     /* d8 */ s32 mState;
-    /* dc */ UnkStruct_020076ac mUnk_dc;
+    /* dc */ UnkStruct_02008558 mUnk_dc;
 };
 
 typedef struct Unk020e4198 {
@@ -44,7 +45,7 @@ typedef struct Unk020e4198 {
     /* 1b */ u8 pad_1b;
 } Unk020e4198;
 
-class UnkStruct_020e1120 : public UnkStruct_020194e0 {
+class UnkStruct_020e1120 {
 public:
     void NopStateHandler();
     BOOL NopTryEnterState();
@@ -66,6 +67,7 @@ public:
     BOOL func_ov008_020e1a64();
     BOOL TryInitModelsAndAnimations();
 
+    /* 00 */ UnkStruct_020194e0 mUnk_00;
     /* a8 */ UnkStruct_020194e0 mUnk_a8;
     /* 150 */ UnkStruct_02018c3c mUnk_150;
     /* 17c */ u16 mUnk_17c;
