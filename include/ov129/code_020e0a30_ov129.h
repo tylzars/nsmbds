@@ -35,7 +35,7 @@ public:
     void InitRandomPositions(s32 a);
     void func_ov129_020e2cc8();
     void InitRowWithRandomTargetAngle(s32 a);
-    BOOL AdvanceHeadAngleToTargetAngle();
+    void AdvanceHeadAngleToTargetAngle();
     void InitAtAlternatingSide(s32 a);
     void InitForMoveKind(s32 a, s32 b);
 

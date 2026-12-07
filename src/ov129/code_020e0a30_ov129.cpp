@@ -47,7 +47,7 @@ static inline const Unk020e0a30Fn &data_ov129_02119e0c_inline() {
 }
 
 static inline const Unk020e0b50Fn &data_ov129_02119ddc_inline() {
-    return (Unk020e0b50Fn) &UnkStruct_020e0b50::AdvanceHeadAngleToTargetAngle;
+    return &UnkStruct_020e0b50::AdvanceHeadAngleToTargetAngle;
 }
 
 static inline const Unk020e0a30Fn &data_ov129_02119dfc_inline() {
@@ -91,7 +91,7 @@ static inline const Unk020e0a30Fn &data_ov129_02119db4_inline() {
 }
 
 static inline const Unk020e0b50Fn &data_ov129_02119dac_inline() {
-    return (Unk020e0b50Fn) &UnkStruct_020e0b50::AdvanceHeadAngleToTargetAngle;
+    return &UnkStruct_020e0b50::AdvanceHeadAngleToTargetAngle;
 }
 
 static inline const Unk020e0b50Fn &data_ov129_02119da4_inline() {
@@ -107,7 +107,7 @@ static inline const Unk020e0b50Fn &data_ov129_02119d84_inline() {
 }
 
 static inline const Unk020e0b50Fn &data_ov129_02119d94_inline() {
-    return (Unk020e0b50Fn) &UnkStruct_020e0b50::AdvanceHeadAngleToTargetAngle;
+    return &UnkStruct_020e0b50::AdvanceHeadAngleToTargetAngle;
 }
 
 static inline const Unk020e0a30Fn &data_ov129_02119dbc_inline() {
@@ -119,15 +119,15 @@ static inline const Unk020e0b50Fn &data_ov129_02119e04_inline() {
 }
 
 static inline const Unk020e0b50Fn &data_ov129_02119d74_inline() {
-    return (Unk020e0b50Fn) &UnkStruct_020e0b50::AdvanceHeadAngleToTargetAngle;
+    return &UnkStruct_020e0b50::AdvanceHeadAngleToTargetAngle;
 }
 
 static inline const Unk020e0b50Fn &data_ov129_02119d3c_inline() {
-    return (Unk020e0b50Fn) &UnkStruct_020e0b50::AdvanceHeadAngleToTargetAngle;
+    return &UnkStruct_020e0b50::AdvanceHeadAngleToTargetAngle;
 }
 
 static inline const Unk020e0b50Fn &data_ov129_02119d64_inline() {
-    return (Unk020e0b50Fn) &UnkStruct_020e0b50::AdvanceHeadAngleToTargetAngle;
+    return &UnkStruct_020e0b50::AdvanceHeadAngleToTargetAngle;
 }
 
 static inline const Unk020e0b50Fn &data_ov129_02119d44_inline() {
@@ -563,8 +563,8 @@ void UnkStruct_020e0b50::InitAtAlternatingSide(s32 chainIndex) {
     mMoveHandlerFunc = mHandlerFunc;
 }
 
-BOOL UnkStruct_020e0b50::AdvanceHeadAngleToTargetAngle() {
-    return func_020433f8(&mSegmentAngle[0], mTargetAngle - 8192, 256);
+void UnkStruct_020e0b50::AdvanceHeadAngleToTargetAngle() {
+    func_020433f8(&mSegmentAngle[0], mTargetAngle - 8192, 256);
 }
 
 void UnkStruct_020e0b50::InitRowWithRandomTargetAngle(s32 chainIndex) {

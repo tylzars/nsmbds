@@ -2524,11 +2524,11 @@ data_ov129_02119c9c kind:data(any) addr:0x02119c9c
 _ZTV18UnkStruct_020def04 kind:data(word[34]) addr:0x02119cb0
 gMultiChainCount kind:data(any) addr:0x02119d38
 @2271 kind:data(any) addr:0x02119d3c local
-@2280 kind:data(any) addr:0x02119d44 local
+@2282 kind:data(any) addr:0x02119d44 local
 @2285 kind:data(any) addr:0x02119d4c local
 @2244 kind:data(any) addr:0x02119d54 local
 @2225 kind:data(any) addr:0x02119d5c local
-@2275 kind:data(any) addr:0x02119d64 local
+@2277 kind:data(any) addr:0x02119d64 local
 @2205 kind:data(any) addr:0x02119d6c local
 @2267 kind:data(any) addr:0x02119d74 local
 @2161 kind:data(any) addr:0x02119d7c local
