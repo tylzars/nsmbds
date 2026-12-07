@@ -49,17 +49,7 @@ extern UnkStruct_020b9698 *gLiveScene;
 class UnkStruct_020bba38;
 extern UnkStruct_020bba38 *gLivePool;
 
-class UnkStruct_021249ecD : public Unk0204430c {
-public:
-    UnkStruct_021249ecD(u32 a);
-    ~UnkStruct_021249ecD();
-};
-
-class UnkStruct_02124a5cD : public Unk0204430c {
-public:
-    UnkStruct_02124a5cD(u32 a);
-    ~UnkStruct_02124a5cD();
-};
+#include "ov130/code_02123944_ov130.h"
 
 extern UnkStruct_021249ecD gCharacterJumpAnmFile;
 extern UnkStruct_02124a5cD gModelFileForFirstPlayer;
