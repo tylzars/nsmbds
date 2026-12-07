@@ -71,7 +71,7 @@ void UnkStruct_0216d3c8::func_ov054_021569cc(s32 a, s32 b) {
         u16 j;
         for (j = 0; j < mUnk_400; j++) {
             if (v4 != 0) {
-                data_ov000_020cad40->WriteTileValueFromTable(v7, v3, v6, 0);
+                gTileMapView->WriteTileValueFromTable(v7, v3, v6, 0);
                 if (b == 0) {
                     if (a == 0) {
                         if (mUnk_40c != 2) {
@@ -89,7 +89,7 @@ void UnkStruct_0216d3c8::func_ov054_021569cc(s32 a, s32 b) {
                         v1.x = (v7 + 8) << 12;
                         v1.z = mPos.z;
                         if (mUnk_40c != 2) {
-                            func_ov000_020a6e70(v1.x, v1.y, 0, -1);
+                            IsInFlaggedTileOrBelowLimit(v1.x, v1.y, 0, -1);
                             CreateEmitterAt(0x76, &v1);
                             CreateEmitterAt(0x77, &v1);
                             CreateEmitterAt(0x78, &v1);

@@ -39,13 +39,13 @@ BOOL func_0200b104(UnkStruct_02039208 *a, const Unk0200ace4 *b, s8 c, s32 d) {
         p = b->mUnk_08 + 0x50000;
         UnkStruct_02039208 o(p, 0, 0);
         x = a->x + b->mUnk_00 - p;
-        tab1c = data_ov000_020cae1c[c];
+        tab1c = gViewLeft[c];
         x &= data_02085aa4;
         maskPlusOne = data_02085aa4 + 1;
         x -= maskPlusOne;
         diff = x;
         diff -= tab1c;
-        bound = data_ov000_020cada4[c] + p * 2;
+        bound = gViewWidth[c] + p * 2;
         if ((diff + p * 2) <= bound) {
             k++;
         }
@@ -71,10 +71,10 @@ BOOL func_0200b104(UnkStruct_02039208 *a, const Unk0200ace4 *b, s8 c, s32 d) {
     }
     s32 q = a->y + b->mUnk_04;
     UnkStruct_02039208 o2(0, r, 0);
-    s32 w = q + o2.y + data_ov000_020cad94[c];
+    s32 w = q + o2.y + gViewTop[c];
     w = -w;
     UnkStruct_02039208 v(0, w, 0);
-    return (u32) (v.y + o2.y * 2) > (u32) (data_ov000_020cad8c[c] + o2.y * 2);
+    return (u32) (v.y + o2.y * 2) > (u32) (gViewHeight[c] + o2.y * 2);
 }
 
 u16 func_0200b0f0(s32 a) {
@@ -86,15 +86,15 @@ BOOL func_0200b000(UnkStruct_02039208 *a, const Unk0200ace4 *b, s8 c, s32 d) {
     s32 r = (u8) (data_0208b168[0]->mUnk_02 & 8) ? b->mUnk_0c + 0xc0000 : b->mUnk_0c + 0x100000;
     UnkStruct_02039208 o(w, r, 0);
     s32 py = a->y + b->mUnk_04;
-    s32 relX = (a->x + b->mUnk_00) - o.x - data_ov000_020cae1c[c];
-    s32 relY = -(py + o.y + data_ov000_020cad94[c]);
+    s32 relX = (a->x + b->mUnk_00) - o.x - gViewLeft[c];
+    s32 relY = -(py + o.y + gViewTop[c]);
     UnkStruct_02039208 u(relX, relY, 0);
     if (!(data_ov000_020ca8d0 & 0x1000) && func_0200b0f0(d) != 0x27) {
-        if ((u32) (u.x + o.x * 2) > (u32) (data_ov000_020cada4[c] + o.x * 2)) {
+        if ((u32) (u.x + o.x * 2) > (u32) (gViewWidth[c] + o.x * 2)) {
             return 1;
         }
     }
-    return (u32) (u.y + o.y * 2) > (u32) (data_ov000_020cad8c[c] + o.y * 2);
+    return (u32) (u.y + o.y * 2) > (u32) (gViewHeight[c] + o.y * 2);
 }
 
 BOOL func_0200aed8(UnkStruct_02039208 *a, const Unk0200ace4 *b, s32 c) {

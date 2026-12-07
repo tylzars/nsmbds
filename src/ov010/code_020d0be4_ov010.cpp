@@ -581,7 +581,7 @@ BOOL UnkStruct_020d0be4::func_ov010_020d4340() {
 
 void UnkStruct_020d0be4::func_ov010_020d410c() {
     if (mUnk_5c1 == 0) {
-        if (mPos.y - 0x10000 <= -data_ov000_020cad94[mSlotIndex]) {
+        if (mPos.y - 0x10000 <= -gViewTop[mSlotIndex]) {
             mUnk_5c1 = 1;
         }
         return;
@@ -675,9 +675,9 @@ BOOL UnkStruct_020d0be4::func_ov010_020d3e88() {
         if (mUnk_59e == 0) {
             if (mUnk_58c == 0) {
                 mPos.x = GetObjectBySlot(mSlotIndex)->mPos.x;
-                mPos.y = -0x20000 - data_ov000_020cad94[mSlotIndex];
+                mPos.y = -0x20000 - gViewTop[mSlotIndex];
             } else {
-                mPos.x = mUnk_570 + data_ov000_020cae1c[mSlotIndex];
+                mPos.x = mUnk_570 + gViewLeft[mSlotIndex];
             }
             if (mUnk_5a8 == 0) {
                 if (mKind == 4) {
@@ -1183,7 +1183,7 @@ BOOL UnkStruct_020d0be4::func_ov010_020d2e00() {
             mTimer = 6;
         }
         s32 v1 = mPos.y + gMotionDirectionOffsetY[mDirection];
-        s32 v2 = data_ov000_020cad40->GetTileFlagsForSlot((u16) (mPos.x >> 12), (u16) (-v1 >> 12), gCurrentSlot);
+        s32 v2 = gTileMapView->GetTileFlagsForSlot((u16) (mPos.x >> 12), (u16) (-v1 >> 12), gCurrentSlot);
         if (mDirection == 3) {
             if (mPos.y <= (s32) 0xff000000 || v2 == 0x23) {
                 ((Process *) this)->RequestEnd();
@@ -1193,8 +1193,8 @@ BOOL UnkStruct_020d0be4::func_ov010_020d2e00() {
             if (mUnk_568 >= mPos.y) {
                 s32 v3 = mPos.y & 0xffff0000;
                 u16 v4 = (v3 >> 16) & 1;
-                data_ov000_020cad40->WriteTileValueFromTable((u16) (mPos.x >> 12), (u16) (-((v3 + 0x10000) >> 12)),
-                                                             data_ov010_021214b0[v4], 0);
+                gTileMapView->WriteTileValueFromTable((u16) (mPos.x >> 12), (u16) (-((v3 + 0x10000) >> 12)),
+                                                      data_ov010_021214b0[v4], 0);
                 mUnk_568 = v3 - 0x10000;
                 mModelVisible = 0;
                 mUnk_5c9 = 0x10;
@@ -1220,13 +1220,13 @@ BOOL UnkStruct_020d0be4::func_ov010_020d2e00() {
             if (mUnk_568 <= mPos.y) {
                 s32 v3 = mPos.y & 0xffff0000;
                 u16 v4 = (v3 >> 16) & 1;
-                data_ov000_020cad40->WriteTileValueFromTable((u16) (mPos.x >> 12), (u16) (-((v3 + 0x10000) >> 12)),
-                                                             data_ov010_021214b0[v4], 0);
+                gTileMapView->WriteTileValueFromTable((u16) (mPos.x >> 12), (u16) (-((v3 + 0x10000) >> 12)),
+                                                      data_ov010_021214b0[v4], 0);
                 mUnk_568 = v3 + 0x10000;
                 mModelVisible = 0;
                 mUnk_5c9 = 0x10;
             }
-            if (mUnk_1d0.func_ov000_020aa990(0) != 0) {
+            if (mUnk_1d0.RefreshContactFlags(0) != 0) {
                 CreateEmittersAtOffsetY(0);
                 this->RequestEnd();
             }
@@ -1808,7 +1808,7 @@ BOOL UnkStruct_020d0be4::TryInitOnCreate() {
         }
         if (v6 != 0) {
             mModelAndAnimation.StartAnimation(1, 0, 0x1000, 0);
-            mPos.y = -0x20000 - data_ov000_020cad94[mSlotIndex];
+            mPos.y = -0x20000 - gViewTop[mSlotIndex];
             SetHandlerFunc(func_ov010_021242a0_inline());
             mModelVisible = 0;
         } else if (mUnk_594 == 1) {
@@ -1844,7 +1844,7 @@ BOOL UnkStruct_020d0be4::TryInitOnCreate() {
         return 1;
     }
     if (mUnk_58c != 0) {
-        mUnk_570 = mPos.x - data_ov000_020cae1c[mSlotIndex];
+        mUnk_570 = mPos.x - gViewLeft[mSlotIndex];
         SetHandlerFunc(func_ov010_02124290_inline());
         mUnk_5c9 = 0;
         return 1;
@@ -1857,7 +1857,7 @@ BOOL UnkStruct_020d0be4::TryInitOnCreate() {
         return 1;
     }
     if (v6 != 0) {
-        mPos.y = -0x20000 - data_ov000_020cad94[mSlotIndex];
+        mPos.y = -0x20000 - gViewTop[mSlotIndex];
         SetHandlerFunc(func_ov010_021242e0_inline());
         mUnk_5c9 = 0;
         return 1;

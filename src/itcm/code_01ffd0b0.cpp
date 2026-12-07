@@ -25,7 +25,7 @@ void IrqWakeThreadsAndStopOrResetDma(void) {
     OS_WakeupThread(&data_020859b0);
     p = (u32 *) data_027e0000 + 0xc00;
     p[0x3fe] |= 1;
-    data_ov000_020cad40->StopOrResetDmaChannels();
+    gTileMapView->StopOrResetDmaChannels();
 }
 
 void func_01ffd0b4(void) {

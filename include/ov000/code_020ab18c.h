@@ -6,7 +6,7 @@ struct Unk020abcfc;
 class TileContact;
 
 BOOL func_ov000_020ab918(s32 a, s32 b, u32 c);
-BOOL func_ov000_020ab9ac(TileContact *a);
+BOOL TryAddToParentLists(TileContact *a);
 void func_ov000_020aba48(TileContact *a);
 
 extern Unk020abcfc *data_ov000_020cabe4;

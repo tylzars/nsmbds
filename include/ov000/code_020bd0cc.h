@@ -22,12 +22,12 @@ void func_ov000_020c1708(void);
 
 UnkStruct_020ba98c *func_ov000_020bd0cc(void);
 void UploadSubObjGraphicsAndPalette(void);
-void func_ov000_020bd2e0(void);
+void UploadMenuOptionSubObjGraphics(void);
 void LoadSubObjGraphicsFiles(void);
-void func_ov000_020bd474(void);
-void func_ov000_020bd504(void);
+void LoadMenuOptionFiles(void);
+void Load1PGameInFiles(void);
 void func_ov000_020bd594(void);
-void func_ov000_020bd5ac(void);
-void func_ov000_020bd5c4(void);
-void func_ov000_020bd604(void);
+void Load1PGameInAndMenuOptionFiles(void);
+void Load1PGameInTenPalette(void);
+void LoadMenuCommonSubObjGraphics(void);
 void LoadSubBg2Graphics(void);

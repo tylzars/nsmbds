@@ -137,7 +137,7 @@ BOOL UnkStruct_0218a52c::func_ov111_02189e98() {
                 v3.mUnk_04 = mPos.x - 0x8000;
                 v3.mUnk_08 = mPos.y + 0x10000;
                 for (s32 v4 = 0; v4 < 4; v4++) {
-                    data_ov000_020cad40->WriteTileValueFromTable(v3.mUnk_04 >> 12, -(v3.mUnk_08 >> 12), 1, 0);
+                    gTileMapView->WriteTileValueFromTable(v3.mUnk_04 >> 12, -(v3.mUnk_08 >> 12), 1, 0);
                     v3.mUnk_08 = v3.mUnk_08 + 0x10000;
                 }
             } else {

@@ -229,8 +229,8 @@ BOOL UnkStruct_021483c4::func_ov050_02147860(s32 a) {
             s32 v2 = mVelocity.x;
             s32 v3 = mTargetVelocity.x;
             if (v3 == v2) {
-                if ((v2 > 0 && data_ov000_020cae1c[0] + data_ov000_020cada4[0] - 0x30000 < mPos.x) ||
-                    (v2 < 0 && data_ov000_020cae1c[0] + 0x30000 > mPos.x)) {
+                if ((v2 > 0 && gViewLeft[0] + gViewWidth[0] - 0x30000 < mPos.x) ||
+                    (v2 < 0 && gViewLeft[0] + 0x30000 > mPos.x)) {
                     mTargetVelocity.x = -v3;
                 }
             }
@@ -307,7 +307,7 @@ BOOL UnkStruct_021483c4::func_ov050_02147860(s32 a) {
                 if (v18 < 0x2800) {
                     v16 = -0x10000;
                 }
-                s32 v19 = data_ov000_020cae1c[0];
+                s32 v19 = gViewLeft[0];
                 if (v17 != 0) {
                     if (mPos.x - (v19 + 0x100000) <= v16) {
                         v15 = 1;
@@ -591,7 +591,7 @@ s32 UnkStruct_021483c4::TryInitOnCreate() {
         mTargetVelocity.x = mVelocity.x;
     }
     mUnk_49c = 0;
-    mUnk_4a8 = data_ov000_020cae1c[0];
+    mUnk_4a8 = gViewLeft[0];
     mUnk_4ac = mUnk_4a8 + 0x100000;
     mPukupukuNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
     SetCurrentFunc(func_ov050_02146c60_inline14(), 0);

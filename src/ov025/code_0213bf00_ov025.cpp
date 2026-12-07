@@ -72,7 +72,7 @@ void UnkStruct_021416c4::func_ov025_0213cc8c(SlotPlayer *a, s32 b) {
         v2 = 1;
     }
     s32 c;
-    v1.x = data_ov000_020cae1c[v3] + data_ov000_020cada4[v3] + 0x8000;
+    v1.x = gViewLeft[v3] + gViewWidth[v3] + 0x8000;
     u32 v4;
     if (v2 != 0) {
         v4 = 0;
@@ -85,12 +85,12 @@ void UnkStruct_021416c4::func_ov025_0213cc8c(SlotPlayer *a, s32 b) {
         v5 = v5 & 7;
     }
     mUnk_438 = v5;
-    v1.y = -0x20000 - (data_ov000_020cad94[v3] + (v5 << 16));
+    v1.y = -0x20000 - (gViewTop[v3] + (v5 << 16));
     Process *v6 = func_ov000_020a0b64(0x1c, mUnk_43b | 0x80000000 | v4 << 12, &v1, 0, 0, 0);
     if (v6 != 0) {
         mUnk_3f4[b] = v6->mId;
-        c = data_ov000_020cad94[v3];
-        v1.x = data_ov000_020cae1c[v3] + 0x80000;
+        c = gViewTop[v3];
+        v1.x = gViewLeft[v3] + 0x80000;
         v1.y = -0x10000 - c;
         ((ReactiveObject *) v6)->RefreshRectIdAt(&v1);
     }
@@ -177,16 +177,16 @@ void UnkStruct_021416c4::func_ov025_0213c7ec(SlotPlayer *a) {
     if (mUnk_43b != 6) {
         if (v4 != 0) {
             v11 = 0;
-            v2.x = data_ov000_020cae1c[v3] - 0x10000 - (v6 << 16);
+            v2.x = gViewLeft[v3] - 0x10000 - (v6 << 16);
         } else {
             v11 = 1;
-            v2.x = data_ov000_020cae1c[v3] + data_ov000_020cada4[v3] + 0x8000 + (v6 << 16);
+            v2.x = gViewLeft[v3] + gViewWidth[v3] + 0x8000 + (v6 << 16);
         }
     } else {
         if (v5 <= -0x800) {
             v1 = 1;
         }
-        v2.x = data_ov000_020cae1c[v3] + data_ov000_020cada4[v3] + 0x8000 + (v6 << 16);
+        v2.x = gViewLeft[v3] + gViewWidth[v3] + 0x8000 + (v6 << 16);
         v11 = 1;
     }
     u8 v8 = (AdvanceRandomAndSetCaller() & 0x7fff) * 9 >> 15;
@@ -220,11 +220,11 @@ void UnkStruct_021416c4::func_ov025_0213c7ec(SlotPlayer *a) {
     mUnk_42e = mUnk_42e | (1 << v6);
     mUnk_430 = mUnk_430 | (1 << v7);
     mUnk_42a = mUnk_42a | (1 << v8);
-    v2.y = -0x20000 - (data_ov000_020cad94[v3] + (v7 << 16));
+    v2.y = -0x20000 - (gViewTop[v3] + (v7 << 16));
     Process *v10 = func_ov000_020a0b64(0x1c, mUnk_43b | (v11 << 31) | (v9 << 12), &v2, 0, 0, 0);
     if (v10 != 0) {
-        v2.x = data_ov000_020cae1c[v3] + 0x80000;
-        v2.y = -0x10000 - data_ov000_020cad94[v3];
+        v2.x = gViewLeft[v3] + 0x80000;
+        v2.y = -0x10000 - gViewTop[v3];
         ((ReactiveObject *) v10)->RefreshRectIdAt(&v2);
     }
     if (mUnk_428 != 0) {
@@ -249,15 +249,15 @@ void UnkStruct_021416c4::func_ov025_0213c628(SlotPlayer *a, SlotPlayer *b, u8 c)
     u8 v3 = a->mFacing;
     s8 v4 = a->mOwnerSlot;
     if (v3 != 0) {
-        v2.x = data_ov000_020cae1c[v4] - 0x10000;
+        v2.x = gViewLeft[v4] - 0x10000;
     } else {
         v1 = 1;
-        v2.x = data_ov000_020cae1c[v4] + data_ov000_020cada4[v4] + 0x8000;
+        v2.x = gViewLeft[v4] + gViewWidth[v4] + 0x8000;
     }
     if (mUnk_439 != 0) {
         v2.y = a->mPos.y + a->mCenterOffset.y;
     } else {
-        v2.y = ((((func_ov000_0209a0e8() >> 18) & 0x7f) + 0x20) << 12) - data_ov000_020cad94[v4];
+        v2.y = ((((func_ov000_0209a0e8() >> 18) & 0x7f) + 0x20) << 12) - gViewTop[v4];
     }
     v2.y = v2.y + data_ov025_021413e0[c];
     Unk0200ace4 v6;
@@ -267,15 +267,15 @@ void UnkStruct_021416c4::func_ov025_0213c628(SlotPlayer *a, SlotPlayer *b, u8 c)
     v6.mUnk_0c = mEndBoundsSize.mUnk_08 << 11;
     if (func_0200ae9c(&v2, &v6, v5) == 0) {
         if (v3 != 0) {
-            v2.x = data_ov000_020cae1c[v5] - 0x10000;
+            v2.x = gViewLeft[v5] - 0x10000;
         } else {
-            v2.x = data_ov000_020cae1c[v5] + data_ov000_020cada4[v5] + 0x8000;
+            v2.x = gViewLeft[v5] + gViewWidth[v5] + 0x8000;
         }
     }
     Process *v7 = func_ov000_020a0b64(0x1c, mUnk_43b | (v1 << 31), &v2, 0, 0, 0);
     if (v7 != 0) {
-        v2.x = data_ov000_020cae1c[v4] + 0x80000;
-        v2.y = -0x10000 - data_ov000_020cad94[v4];
+        v2.x = gViewLeft[v4] + 0x80000;
+        v2.y = -0x10000 - gViewTop[v4];
         ((ReactiveObject *) v7)->RefreshRectIdAt(&v2);
     }
 }

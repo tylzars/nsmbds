@@ -29,7 +29,7 @@ Process *func_ov008_020de0d8(void) {
 }
 
 s32 UnkStruct_020e9b98::TryInitOnCreate() {
-    data_ov000_020cadb4[0] = 0x1000;
+    gZoom[0] = 0x1000;
     reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;
     GX_ResetBankForBG();
     GX_ResetBankForOBJ();
@@ -68,8 +68,8 @@ s32 UnkStruct_020e9b98::TryInitOnCreate() {
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     data_02085e0c = 0;
     data_ov000_020caa38 = (UnkStruct_020a0edc *) func_02013188(0x144, this, 0, 0);
-    data_ov000_020cada4[0] = 0x100000;
-    data_ov000_020cad8c[0] = 0xc0000;
+    gViewWidth[0] = 0x100000;
+    gViewHeight[0] = 0xc0000;
     func_ov008_020e2d20();
     func_020058b0(UploadLastQueued);
     func_02013bdc();
@@ -79,8 +79,8 @@ s32 UnkStruct_020e9b98::TryInitOnCreate() {
     func_ov000_020a0b64(0x13a, 0, 0, 0, 0, 0);
     ResetHeapAndLoadSeqAndGroupLists(data_ov008_020e9b80, data_ov008_020e9b78);
     data_02085aa4 = -1;
-    data_ov000_020cae1c[0] = 0;
-    data_ov000_020cad94[0] = 0;
+    gViewLeft[0] = 0;
+    gViewTop[0] = 0;
     func_02012da4();
     func_ov008_020ce0a0();
     return 1;

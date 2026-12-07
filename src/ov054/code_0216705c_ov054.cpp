@@ -66,7 +66,7 @@ void UnkStruct_02170568::func_ov054_02167414() {
         mUnk_47a -= 1;
         return;
     }
-    data_ov000_020cad40->WriteTileValueFromTable(((mPos.x - 0x8000) >> 12), (-((mPos.y + 0x10000) >> 12)), 9, 0);
+    gTileMapView->WriteTileValueFromTable(((mPos.x - 0x8000) >> 12), (-((mPos.y + 0x10000) >> 12)), 9, 0);
     this->RequestEnd();
 }
 

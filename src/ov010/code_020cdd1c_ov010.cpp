@@ -88,7 +88,7 @@ s32 UnkStruct_02123cc0::DrawObject() {
 
 s32 UnkStruct_02123cc0::AdvanceOnExecute() {
     NNS_G3dGeFlushBuffer();
-    data_02085ab4 = data_ov000_020cae1c[gCurrentSlot];
+    data_02085ab4 = gViewLeft[gCurrentSlot];
     AdvanceState();
     return 1;
 }
@@ -97,11 +97,11 @@ void UnkStruct_02123cc0::func_ov010_020ce428() {}
 
 void UnkStruct_02123cc0::func_ov010_020ce304() {
     s32 k = gCurrentSlot;
-    s32 b = data_ov000_020cada4[k];
-    s32 c = data_ov000_020cad8c[k];
-    s32 d = data_ov000_020cad94[k];
+    s32 b = gViewWidth[k];
+    s32 c = gViewHeight[k];
+    s32 d = gViewTop[k];
     d = (d + 0xfff) & -0x1000;
-    s32 e = data_ov000_020cae1c[k];
+    s32 e = gViewLeft[k];
     s32 g = (e + 0xfff) & -0x1000;
     d = -(c + d);
     UnkStruct_02039208 v = func_ov010_020cdeb0(g, d, 0);
@@ -114,16 +114,16 @@ void UnkStruct_02123cc0::func_ov010_020ce304() {
     w.y = w.y + v.y;
     w.z = w.z + v.z;
     mCamPos.func_ov010_02105640_inline(w.x, w.y, w.z);
-    func_ov010_020cddf4(c, 0, 0, b, data_ov000_020cadb4[k]);
+    func_ov010_020cddf4(c, 0, 0, b, gZoom[k]);
 }
 
 void UnkStruct_02123cc0::func_ov010_020ce238() {
     SlotPlayer *p = GetCurrentSlotObject();
     s32 i = p->ComputeScaleLevel();
-    mUnk_128 = data_ov000_020cada4[gCurrentSlot] >> 1;
+    mUnk_128 = gViewWidth[gCurrentSlot] >> 1;
     mUnk_12c = data_ov010_02123c88[i].mUnk_00;
-    mUnk_110.x = data_ov000_020cae1c[gCurrentSlot];
-    mUnk_110.y = data_ov000_020cad94[gCurrentSlot];
+    mUnk_110.x = gViewLeft[gCurrentSlot];
+    mUnk_110.y = gViewTop[gCurrentSlot];
     mUnk_110.x = mUnk_110.x + mUnk_128;
     mUnk_110.y = mUnk_110.y + (mUnk_128 * 3) / 4;
     mUnk_110.y = -mUnk_110.y;

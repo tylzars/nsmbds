@@ -7,7 +7,7 @@ typedef s32 (Process::*Unk01ffd524FnA)();
 typedef void (Process::*Unk01ffd524FnB)(s32);
 
 class TileMapView;
-extern TileMapView *data_ov000_020cad40;
+extern TileMapView *gTileMapView;
 
 s32 func_01ffd524(Process *a, Unk01ffd524FnA b, Unk01ffd524FnA c, Unk01ffd524FnB d);
 void RunExecutePass(void *process);

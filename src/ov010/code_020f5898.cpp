@@ -151,7 +151,7 @@ void RotatedStrip::FlushAndDrawStrip(UnkStruct_02039208 *pos) {
     s32 translateHorizontal = drawPos.x;
     s32 translateVertical = drawPos.y;
     const s32 translateDepth = drawPos.z;
-    if (data_ov000_020cadb4[gCurrentSlot] != 0x1000) {
+    if (gZoom[gCurrentSlot] != 0x1000) {
         translateHorizontal += 0x1000;
         translateVertical -= 0x1000;
     }

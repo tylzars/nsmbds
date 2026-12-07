@@ -657,7 +657,7 @@ BOOL Block::FinishBump() {
     if (mUnk_5c2 != 0) {
         return SetCurrentFunc(&data_ov054_021726a4);
     }
-    data_ov000_020cad40->WriteTileValueFromTable((mPos.x - 0x8000) >> 12, -((mPos.y + 0x10000) >> 12), 1, 0);
+    gTileMapView->WriteTileValueFromTable((mPos.x - 0x8000) >> 12, -((mPos.y + 0x10000) >> 12), 1, 0);
     if (mBumpDownward != 0) {
         mPos.y -= 0x10000;
     } else {
@@ -838,7 +838,7 @@ BOOL Block::func_ov054_0216a284() {
 }
 
 BOOL Block::func_ov054_0216a21c() {
-    data_ov000_020cad40->WriteTileValueFromTable((mPos.x - 0x8000) >> 12, -((mPos.y + 0x10000) >> 12), 0, 0);
+    gTileMapView->WriteTileValueFromTable((mPos.x - 0x8000) >> 12, -((mPos.y + 0x10000) >> 12), 0, 0);
     SetCurrentFunc(&data_ov054_021726a4);
     return 1;
 }
@@ -935,8 +935,7 @@ s32 Block::TryInitOnCreate() {
                 }
             }
             if (v4 != 0) {
-                data_ov000_020cad40->WriteTileValueFromTable((mPos.x - 0x8000) >> 12, -((mPos.y + 0x10000) >> 12), 1,
-                                                             0);
+                gTileMapView->WriteTileValueFromTable((mPos.x - 0x8000) >> 12, -((mPos.y + 0x10000) >> 12), 1, 0);
                 return 0;
             }
         } else if (mKind == 1) {

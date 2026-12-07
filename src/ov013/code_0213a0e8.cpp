@@ -132,7 +132,7 @@ BOOL UnkStruct_0213b30c::AdvanceContactThenEnterClear(s32 handlerArg) {
 }
 
 BOOL UnkStruct_0213b30c::ClearNextTileDown(u32 clearTotal) {
-    data_ov000_020cad40->WriteTileValueFromTable((u16) (mClearPos.x >> 12), (u16) (-mClearPos.y >> 12), 0, 0);
+    gTileMapView->WriteTileValueFromTable((u16) (mClearPos.x >> 12), (u16) (-mClearPos.y >> 12), 0, 0);
     func_ov000_0209ee64(mClearPos.x, mClearPos.y, 2, 1, 0, 3, 7);
     UnkStruct_02039208 burstPos(mClearPos);
     burstPos.x = burstPos.x + 0x8000;
@@ -148,7 +148,7 @@ BOOL UnkStruct_0213b30c::ClearNextTileDown(u32 clearTotal) {
 
 void UnkStruct_0213b30c::ClearTileRowRight() {
     for (s32 i = 0; i < 4; i++) {
-        data_ov000_020cad40->WriteTileValueFromTable((u16) (mClearPos.x >> 12), (u16) (-mClearPos.y >> 12), 0, 0);
+        gTileMapView->WriteTileValueFromTable((u16) (mClearPos.x >> 12), (u16) (-mClearPos.y >> 12), 0, 0);
         func_ov000_0209ee64(mClearPos.x, mClearPos.y, 2, 1, 0, 3, 4);
         UnkStruct_02039208 burstPos(mClearPos);
         burstPos.x = burstPos.x + 0x8000;
@@ -188,8 +188,8 @@ BOOL UnkStruct_0213b30c::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                 mTimer = mTimer - 1;
                 if (mTimer == 0) {
                     func_02022220(mLeftwardClearPos);
-                    data_ov000_020cad40->WriteTileValueFromTable((u16) (mLeftwardClearPos.x >> 12),
-                                                                 (u16) (-mLeftwardClearPos.y >> 12), 0, 0);
+                    gTileMapView->WriteTileValueFromTable((u16) (mLeftwardClearPos.x >> 12),
+                                                          (u16) (-mLeftwardClearPos.y >> 12), 0, 0);
                     func_ov000_0209ee64(mLeftwardClearPos.x, mLeftwardClearPos.y, 2, 1, 0, 3, 4);
                     mTimer = 5;
                     mLeftwardClearPos.x = mLeftwardClearPos.x - 0x10000;
@@ -251,7 +251,7 @@ BOOL UnkStruct_0213b30c::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                 mStepTimer = mStepTimer - 1;
                 if (mStepTimer == 0) {
                     if (mKind != 8) {
-                        mCameraGoalX = (data_ov000_020cae1c[0] + 0xc0000) & 0xfff000;
+                        mCameraGoalX = (gViewLeft[0] + 0xc0000) & 0xfff000;
                         mStepTimer = 68;
                         mTilesCleared = 0;
                         mStep = 4;
@@ -329,21 +329,21 @@ BOOL UnkStruct_0213b30c::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                 }
                 break;
             case 6:
-                if (data_ov000_020cae1c[0] >= mCameraGoalX - 0x30000) {
+                if (gViewLeft[0] >= mCameraGoalX - 0x30000) {
                     data_ov000_020ca8c0 = data_ov000_020ca8c0 & ~0x40000;
                     mStep = 7;
                 }
                 break;
             case 7:
-                if (data_ov000_020cae1c[0] >= mCameraGoalX - 0x38000) {
+                if (gViewLeft[0] >= mCameraGoalX - 0x38000) {
                     data_ov000_020ca8c0 = data_ov000_020ca8c0 | 0x200000;
                     mStep = 8;
                 }
                 break;
             case 8:
-                if (mCameraGoalX == data_ov000_020cae1c[0]) {
-                    data_ov000_020cad40->StoreScrollLimit((s16) (mCameraGoalX >> 12), 1);
-                    data_ov000_020cad40->StoreScrollLimit((s16) ((mCameraGoalX >> 12) + 0x100), 0);
+                if (mCameraGoalX == gViewLeft[0]) {
+                    gTileMapView->StoreScrollLimit((s16) (mCameraGoalX >> 12), 1);
+                    gTileMapView->StoreScrollLimit((s16) ((mCameraGoalX >> 12) + 0x100), 0);
                     data_ov000_020cac80 = 1;
                     StartZoomChange(0xc00, 20, 0, 0);
                     mStep = 10;

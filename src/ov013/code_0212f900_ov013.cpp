@@ -1400,7 +1400,7 @@ BOOL KoopaNew::AdvanceFallToGround() {
         UnkStruct_02039208 ownPos;
         UnkStruct_02039208 groundPos;
         func_ov013_02136990_inline(&ownPos, mPos.x, mPos.y, mPos.z);
-        if (ownPos.func_ov000_020a6d3c(&groundPos) != 0) {
+        if (ownPos.TryFindTileTopBelow(&groundPos) != 0) {
             if (mPos.y - groundPos.y <= 0x2000) {
                 if (mKind == 1) {
                     SetKoopaNewCurrentFunc(this, func_ov013_0213b9b0_inline(), 1);
@@ -1784,7 +1784,7 @@ BOOL KoopaNew::AdvanceJump() {
             UnkStruct_02039208 ownPos;
             UnkStruct_02039208 groundPos;
             func_ov013_021352cc_inline(&ownPos, mPos.x, mPos.y, mPos.z);
-            BOOL hasGround = ownPos.func_ov000_020a6d3c(&groundPos);
+            BOOL hasGround = ownPos.TryFindTileTopBelow(&groundPos);
             if (mVelocity.y < 0 && hasGround != 0) {
                 if (mPos.y - groundPos.y <= 0x10000) {
                     SetKoopaNewCurrentFunc(this, func_ov013_0213b720_inline(), 1);
@@ -2661,7 +2661,7 @@ BOOL KoopaNew::AdvanceDefeatOnFlag() {
         } else if (mPos.x >= mMaxBoundPosX - 0x8000) {
             mTimer = 64;
             mCurrentFuncStep = mCurrentFuncStep + 1;
-        } else if (mPos.func_ov000_020a6d3c(&groundPos) == 0) {
+        } else if (mPos.TryFindTileTopBelow(&groundPos) == 0) {
             mTimer = 38;
             mCurrentFuncStep = mCurrentFuncStep + 1;
         }
@@ -3147,7 +3147,7 @@ BOOL KoopaNew::AdvanceDefeatedIntoPieces() {
         mIsHeadAngleEnabled = 0;
         mDrawFunc = func_ov013_0213b910_inline();
         UnkStruct_02039208 burstPos;
-        func_ov013_021322f4_inline(&burstPos, mPos.x, data_ov000_020cad94[gCurrentSlot] - 0x90000, mPos.z);
+        func_ov013_021322f4_inline(&burstPos, mPos.x, gViewTop[gCurrentSlot] - 0x90000, mPos.z);
         mFirstEmitterHandle = 0;
         ResetPieces(&burstPos, gDefeatPieceIndices, 8);
         mTimer = 200;
@@ -3157,7 +3157,7 @@ BOOL KoopaNew::AdvanceDefeatedIntoPieces() {
     } else if (funcStep == 1) {
         UnkStruct_02039208 emitterPos;
         emitterPos.x = mPos.x;
-        emitterPos.y = -0x90000 - data_ov000_020cad94[gCurrentSlot];
+        emitterPos.y = -0x90000 - gViewTop[gCurrentSlot];
         emitterPos.z = 0x200000;
         mFirstEmitterHandle =
             KeepOrCreateSecondEmitterEntry(mFirstEmitterHandle, 2, emitterPos, 0, 0, 0, GetEmitterKeeper());
@@ -3250,7 +3250,7 @@ BOOL KoopaNew::AdvanceDefeatThirdKind() {
         }
         if (func_ov013_02132570_inline(mTimer)) {
             UnkStruct_02039208 emitterPos;
-            emitterPos.x = data_ov000_020cae1c[gCurrentSlot] + 0x80000;
+            emitterPos.x = gViewLeft[gCurrentSlot] + 0x80000;
             emitterPos.y = -0x1a0000;
             emitterPos.z = 0x101000;
             CreateSecondEmitterAt(7, emitterPos);

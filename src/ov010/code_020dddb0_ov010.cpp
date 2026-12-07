@@ -377,7 +377,7 @@ BOOL UnkStruct_021261d4::AdvanceJumpOnLanding() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
-        mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mContactFlags);
+        mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
         func_ov000_02099040();
         if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
             mVelocity.y = 0x3900;
@@ -410,7 +410,7 @@ BOOL UnkStruct_021261d4::AdvanceReverseThenPrevFunc() {
         ApproachTargetVelocityX();
         AdvanceVelocityY();
         RefreshSurfaceVelocity();
-        mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mContactFlags);
+        mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
         func_ov000_02099040();
         if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
             mVelocity.y = 0x3900;
@@ -448,7 +448,7 @@ BOOL UnkStruct_021261d4::AdvanceGroundMove() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
-        mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mContactFlags);
+        mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
         func_ov000_02099040();
         if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
             mIsGrounded = 1;
@@ -520,7 +520,7 @@ BOOL UnkStruct_021261d4::AdvanceUntilCounterEnds() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
-        mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mContactFlags);
+        mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
         func_ov000_02099040();
         if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
             DecayVelocityOnGround(0x300, 0x800, 0x800);
@@ -560,7 +560,7 @@ BOOL UnkStruct_021261d4::AdvanceFacingEntry() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
-        mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mContactFlags);
+        mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
         func_ov000_02099040();
         if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
             mVelocity.y = 0;
@@ -617,7 +617,7 @@ BOOL UnkStruct_021261d4::AdvanceFlipDirectionEntry() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
-        mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mContactFlags);
+        mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
         func_ov000_02099040();
         if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
             mIsGrounded = 1;
@@ -646,7 +646,7 @@ BOOL UnkStruct_021261d4::AdvanceResetDirectionYEntry() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
-        mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mContactFlags);
+        mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
         func_ov000_02099040();
         if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
             mIsGrounded = 1;

@@ -107,7 +107,7 @@ BOOL IYukidama::func_ov082_0217a0ac(s32 a) {
             mUnk_4d4 = func_02022890(mUnk_4d4, 0xf2, mPos, 0, 0, 0, 0);
             StartSoundIdUnlessRunning(0xb7, &mPos);
         }
-        if (mUnk_1d0.func_ov000_020aa990(v2) != 0) {
+        if (mUnk_1d0.RefreshContactFlags(v2) != 0) {
             mPendingReactions = mPendingReactions | 0x40;
             return TRUE;
         }

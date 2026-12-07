@@ -344,7 +344,7 @@ BOOL UnkStruct_021331e8::func_ov020_02131c54() {
                     if (mUnk_1d0.func_ov000_020a917c()) {
                         a = 1;
                     }
-                    if (mUnk_1d0.func_ov000_020aa990(0)) {
+                    if (mUnk_1d0.RefreshContactFlags(0)) {
                         a = 1;
                     }
                     if (mUnk_1d0.func_01ffe778(0, 0)) {

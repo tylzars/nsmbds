@@ -43,14 +43,14 @@ struct Unk020a70a0 {
     /* 20 */ s32 mUnk_20;
 };
 
-BOOL func_ov000_020a6e70(s32 a, s32 b, s32 *c, s32 d);
+BOOL IsInFlaggedTileOrBelowLimit(s32 a, s32 b, s32 *c, s32 d);
 u32 func_ov000_020a6f50(s32 a, s32 b, s32 c, s32 d);
 u32 func_ov000_020a7560(u32 a, s32 b, s32 c, u32 d);
 u32 func_ov000_020a75cc(s32 a, s32 b);
 u32 GetTileBitsAtWrappedPos(u32 a, s32 b, u32 c);
 BOOL func_ov000_020a7684(u32 a, s32 b);
 BOOL func_ov000_020a76d4(s32 a, s32 b);
-void func_ov000_020a76e8();
+void NopAfterFogInit();
 u32 func_ov000_020a7ff8(s16 a);
 void func_ov000_020a8154(TileContact *a, u16 b, u16 c);
 void func_ov000_020a8170(TileContact *a, s32 b, s32 c);

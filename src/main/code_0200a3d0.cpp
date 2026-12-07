@@ -30,11 +30,11 @@ BOOL func_0200adf8(const UnkStruct_02039208 *a, const Unk0200ace4 *b, s32 c) {
     s32 px = a->x + b->mUnk_00;
     s32 py = a->y + b->mUnk_04;
     UnkStruct_02039208 o(b->mUnk_08, b->mUnk_0c, 0);
-    UnkStruct_02039208 u(px - o.x - data_ov000_020cae1c[c], -(py + o.y + data_ov000_020cad94[c]), 0);
-    if ((u32) (u.x + o.x * 2) > (u32) (data_ov000_020cada4[c] + o.x * 2)) {
+    UnkStruct_02039208 u(px - o.x - gViewLeft[c], -(py + o.y + gViewTop[c]), 0);
+    if ((u32) (u.x + o.x * 2) > (u32) (gViewWidth[c] + o.x * 2)) {
         return 1;
     }
-    return (u32) (u.y + o.y * 2) > (u32) (data_ov000_020cad8c[c] + o.y * 2);
+    return (u32) (u.y + o.y * 2) > (u32) (gViewHeight[c] + o.y * 2);
 }
 
 BOOL func_0200ace4(const UnkStruct_02039208 *a, const Unk0200ace4 *b, s32 c) {
@@ -42,8 +42,8 @@ BOOL func_0200ace4(const UnkStruct_02039208 *a, const Unk0200ace4 *b, s32 c) {
     u32 x;
     UnkStruct_02039208 z(0, 0, 0);
     UnkStruct_02039208 o(b->mUnk_08, b->mUnk_0c, 0);
-    s32 v2 = data_ov000_020cae1c[c];
-    s32 v3 = data_ov000_020cada4[c] + o.x * 2;
+    s32 v2 = gViewLeft[c];
+    s32 v3 = gViewWidth[c] + o.x * 2;
     x = a->x + b->mUnk_00 - o.x;
     x &= data_02085aa4;
     x -= data_02085aa4 + 1;
@@ -65,16 +65,15 @@ BOOL func_0200ace4(const UnkStruct_02039208 *a, const Unk0200ace4 *b, s32 c) {
         return 1;
     }
     s32 v4 = a->y + b->mUnk_04;
-    return (u32) ((b->mUnk_0c << 1) - (v4 + b->mUnk_0c + data_ov000_020cad94[c])) >
-           (u32) (data_ov000_020cad8c[c] + (b->mUnk_0c << 1));
+    return (u32) ((b->mUnk_0c << 1) - (v4 + b->mUnk_0c + gViewTop[c])) > (u32) (gViewHeight[c] + (b->mUnk_0c << 1));
 }
 
 s32 func_0200acc4(s32 a) {
-    return data_ov000_020cae1c[a] + (data_ov000_020cada4[a] >> 1);
+    return gViewLeft[a] + (gViewWidth[a] >> 1);
 }
 
 s32 func_0200aca0(s32 a) {
-    return -(data_ov000_020cad94[a] + (data_ov000_020cad8c[a] >> 1));
+    return -(gViewTop[a] + (gViewHeight[a] >> 1));
 }
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}

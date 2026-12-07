@@ -28,4 +28,4 @@ public:
 
 class TileMapView;
 
-extern TileMapView *data_ov000_020cad40;
+extern TileMapView *gTileMapView;

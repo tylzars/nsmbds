@@ -155,7 +155,7 @@ BOOL UnkStruct_02146734::func_ov040_02143634() {
                 } else {
                     s32 e[8];
                     FindZoneRectById(mUnk_520 & 0xff, &e[4]);
-                    data_ov000_020cad40->StoreScrollLimit((e[4] << 4) >> 16, 1);
+                    gTileMapView->StoreScrollLimit((e[4] << 4) >> 16, 1);
                     mUnk_514 = e[4];
                 }
                 SetCurrentFunc(&data_ov040_02146c08);
@@ -353,12 +353,12 @@ void UnkStruct_02146734::func_ov040_02142f14() {
     s32 v1[4];
     FindZoneRectById(mUnk_520 & 0xff, v1);
     s32 v2 = v1[0] + v1[2];
-    data_ov000_020cad40->StoreScrollLimit((v1[0] << 4) >> 16, 1);
-    data_ov000_020cad40->StoreScrollLimit((v2 << 4) >> 16, 0);
+    gTileMapView->StoreScrollLimit((v1[0] << 4) >> 16, 1);
+    gTileMapView->StoreScrollLimit((v2 << 4) >> 16, 0);
 }
 
 void UnkStruct_02146734::func_ov040_02142e28(u32 a, BOOL b) {
-    data_ov000_020cad40->WriteTileValueFromTable(mUnk_4f8.x >> 12, -mUnk_4f8.y >> 12, 0x88, 0);
+    gTileMapView->WriteTileValueFromTable(mUnk_4f8.x >> 12, -mUnk_4f8.y >> 12, 0x88, 0);
     if (b != 0) {
         UnkStruct_02039208 v1(mUnk_4f8);
         v1.x += 0x8000;
@@ -376,7 +376,7 @@ void UnkStruct_02146734::func_ov040_02142e28(u32 a, BOOL b) {
 }
 
 void UnkStruct_02146734::func_ov040_02142cb0(u32 a, UnkStruct_02039208 *b, BOOL c) {
-    data_ov000_020cad40->WriteTileValueFromTable((b->x + 0x10000) >> 12, -b->y >> 12, 0x88, 0);
+    gTileMapView->WriteTileValueFromTable((b->x + 0x10000) >> 12, -b->y >> 12, 0x88, 0);
     UnkStruct_02039208 v1;
     v1.x = b->x;
     v1.y = b->y;
@@ -389,21 +389,20 @@ void UnkStruct_02146734::func_ov040_02142cb0(u32 a, UnkStruct_02039208 *b, BOOL 
     }
     if (mUnk_524 == 0 || mUnk_524 == 4) {
         if (mUnk_52e >= a) {
-            data_ov000_020cad40->WriteTileValueFromTable((b->x + 0x10000) >> 12, -mUnk_4f8.y >> 12, 0x88, 0);
+            gTileMapView->WriteTileValueFromTable((b->x + 0x10000) >> 12, -mUnk_4f8.y >> 12, 0x88, 0);
             if (c != 0) {
                 v1.y += 0x18000;
                 func_02022220(v1);
             }
             if (mUnk_524 == 4) {
-                data_ov000_020cad40->WriteTileValueFromTable((b->x + 0x10000) >> 12, -(mUnk_4f8.y + 0x10000) >> 12,
-                                                             0x88, 0);
+                gTileMapView->WriteTileValueFromTable((b->x + 0x10000) >> 12, -(mUnk_4f8.y + 0x10000) >> 12, 0x88, 0);
             }
         }
     }
 }
 
 void UnkStruct_02146734::func_ov040_02142bd0(u32 a) {
-    data_ov000_020cad40->WriteTileValueFromTable(mUnk_4f8.x >> 12, -mUnk_4f8.y >> 12, 0x88, 0);
+    gTileMapView->WriteTileValueFromTable(mUnk_4f8.x >> 12, -mUnk_4f8.y >> 12, 0x88, 0);
     UnkStruct_02039208 v1(mUnk_4f8);
     v1.x += 0x8000;
     v1.y -= 0x8000;
@@ -423,7 +422,7 @@ void UnkStruct_02146734::func_ov040_02142b2c() {
     v1.y += 0xe0000;
     v1.x -= 0x190000;
     for (s32 i = 0; i < 9; i++) {
-        data_ov000_020cad40->WriteTileValueFromTable(v1.x >> 12, -v1.y >> 12, 0x88, 0);
+        gTileMapView->WriteTileValueFromTable(v1.x >> 12, -v1.y >> 12, 0x88, 0);
         v1.y -= 0x10000;
     }
 }
@@ -460,7 +459,7 @@ BOOL UnkStruct_02146734::func_ov040_02142620() {
                 } else if (w == 2) {
                     BOOL t = 1;
                     if (mUnk_538 != 0) {
-                        if ((mUnk_514 & 0xfff000) != data_ov000_020cae1c[0]) {
+                        if ((mUnk_514 & 0xfff000) != gViewLeft[0]) {
                             t = 0;
                         }
                     }
@@ -593,7 +592,7 @@ BOOL UnkStruct_02146734::func_ov040_021421cc() {
                 }
                 break;
             case 21:
-                if (data_ov000_020cadb4[0] == 0xc00) {
+                if (gZoom[0] == 0xc00) {
                     mUnk_52c = 10;
                     mUnk_532 = 22;
                 }
@@ -752,7 +751,7 @@ s32 UnkStruct_02146734::TryInitOnCreate() {
     if (mUnk_524 != 5) {
         s32 v4[4];
         FindZoneRectById(mUnk_520 & 0xff, v4);
-        data_ov000_020cad40->StoreScrollLimit((v4[0] + v4[2]) << 4 >> 16, 0);
+        gTileMapView->StoreScrollLimit((v4[0] + v4[2]) << 4 >> 16, 0);
     }
     return TRUE;
 }

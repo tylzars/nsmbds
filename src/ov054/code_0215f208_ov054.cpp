@@ -377,9 +377,9 @@ void UnkStruct_0215fe4c::func_ov054_0215f400() {
     if (v10 != 0) {
         v2 = data_020876fc;
         v3 = gCurrentSlot;
-        v4 = data_ov000_020cad94[v3];
-        v5 = data_ov000_020cae1c[v3];
-        v6 = data_ov000_020cadb4[v3];
+        v4 = gViewTop[v3];
+        v5 = gViewLeft[v3];
+        v6 = gZoom[v3];
         v7 = -v4;
         v7 += 0x8000 - MUL_FIXED12_ROUNDED(v2, 0x8000);
         for (s32 v8 = 0; v8 < 5; v8++) {

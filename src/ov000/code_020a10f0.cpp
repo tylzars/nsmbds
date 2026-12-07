@@ -47,7 +47,7 @@ void ColliderObject::ProcessExecuteResult(s32 b) {
     if ((u8) (data_ov000_020ca850 & mGroupMask) == 0) {
         mCollider.func_ov000_020a4714();
         if (mEndRequested == 0) {
-            func_ov000_020ab9ac(&mUnk_1d0);
+            TryAddToParentLists(&mUnk_1d0);
             mUnk_288.func_0201d730();
         }
     }

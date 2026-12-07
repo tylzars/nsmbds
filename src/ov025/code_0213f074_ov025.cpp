@@ -215,7 +215,7 @@ BOOL Gesso::func_ov025_021402fc(s32 a) {
         ApproachTargetVelocityX();
         UpdateVerticalVelocityToTarget();
         AdvancePosByVelocity();
-        mUnk_1d0.func_ov000_020aa990(0);
+        mUnk_1d0.RefreshContactFlags(0);
         mUnk_1d0.func_01ffe778(0, 0);
         s32 v3 = mVelocity.y;
         if (v3 <= 0 && mTargetVelocity.y == -0x800) {

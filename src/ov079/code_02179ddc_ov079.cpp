@@ -340,11 +340,11 @@ void Moray::RefreshBodyColliders() {
 BOOL Moray::IsBeyondViewEdge(s32 a) {
     u8 v1 = 0;
     if (mFacing != 0) {
-        if (data_ov000_020cae1c[a] >= mPos.x + (mEndBoundsSize.mUnk_04 << 11)) {
+        if (gViewLeft[a] >= mPos.x + (mEndBoundsSize.mUnk_04 << 11)) {
             v1++;
         }
     } else {
-        if (data_ov000_020cae1c[a] + data_ov000_020cada4[a] <= mPos.x - (mEndBoundsSize.mUnk_04 << 11)) {
+        if (gViewLeft[a] + gViewWidth[a] <= mPos.x - (mEndBoundsSize.mUnk_04 << 11)) {
             v1++;
         }
     }

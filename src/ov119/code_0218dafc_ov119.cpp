@@ -69,7 +69,7 @@ s32 UnkStruct_0218e194::TryInitOnCreate() {
     mWaveAnglePerFrame = 0;
     mUnk_2cd = 0;
     mHistoryIndex = 0;
-    data_ov000_020cad40->StoreScrollLimit(((data_ov000_020cae1c[0] + data_ov000_020cada4[0]) << 4) >> 16, 0);
+    gTileMapView->StoreScrollLimit(((gViewLeft[0] + gViewWidth[0]) << 4) >> 16, 0);
     if ((u16) (mUnk_3f4.mPointBits & 0x100)) {
         mUnk_43e = 1;
     } else if ((u16) (mUnk_3f4.mPointBits & 0x200)) {

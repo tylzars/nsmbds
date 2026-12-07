@@ -9,10 +9,10 @@ extern s32 data_02085a84;
 extern s32 gCurrentSlot;
 extern u8 data_02088f34;
 class TileMapView;
-extern TileMapView *data_ov000_020cad40;
-extern s32 data_ov000_020cadb4[];
-extern s32 data_ov000_020cae1c[];
-extern s32 data_ov000_020cad94[];
+extern TileMapView *gTileMapView;
+extern s32 gZoom[];
+extern s32 gViewLeft[];
+extern s32 gViewTop[];
 extern u32 gSoundSeqArcTable[451][2];
 extern u8 data_02037450[];
 

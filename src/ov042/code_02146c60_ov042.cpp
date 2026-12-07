@@ -85,9 +85,9 @@ void UnkStruct_02151c4c::CreateObjectAtHeightKind(SlotPlayer *player) {
     createPos.y = 0;
     createPos.z = 0x80000;
     s8 slotIndex = player->mOwnerSlot;
-    createPos.x = data_ov000_020cae1c[slotIndex] + data_ov000_020cada4[slotIndex] + 0x8000;
+    createPos.x = gViewLeft[slotIndex] + gViewWidth[slotIndex] + 0x8000;
     if (mHeightKind == 0) {
-        createPos.y = ((((func_ov000_0209a0e8() >> 18) & 0x7f) + 32) << 12) - data_ov000_020cad94[slotIndex];
+        createPos.y = ((((func_ov000_0209a0e8() >> 18) & 0x7f) + 32) << 12) - gViewTop[slotIndex];
     } else if (mHeightKind == 1) {
         createPos.y = player->mPos.y + player->mCenterOffset.y;
     } else {
@@ -111,7 +111,7 @@ BOOL UnkStruct_02151c4c::AdvanceCreateWhilePlayerInRect() {
             if (mTimer == 30) {
                 s8 slotIndex = player->mOwnerSlot;
                 UnkStruct_02039208 soundPos;
-                soundPos.x = data_ov000_020cae1c[slotIndex] + data_ov000_020cada4[slotIndex] + 0x40000;
+                soundPos.x = gViewLeft[slotIndex] + gViewWidth[slotIndex] + 0x40000;
                 soundPos.y = player->mPos.y;
                 soundPos.z = 0;
                 StartSoundId(104, &soundPos);
@@ -141,8 +141,8 @@ BOOL UnkStruct_02151c4c::AdvanceCreateAtHeadOffsets() {
                 createPos.y = 0;
                 createPos.z = 0;
                 for (u8 i = 0; i < 4; i++) {
-                    createPos.x = data_ov042_021517ec[i] + data_ov000_020cae1c[mSlotIndex];
-                    createPos.y = -(data_ov000_020cad94[mSlotIndex] + data_ov042_0215180c[i]);
+                    createPos.x = data_ov042_021517ec[i] + gViewLeft[mSlotIndex];
+                    createPos.y = -(gViewTop[mSlotIndex] + data_ov042_0215180c[i]);
                     createPos.z = 0x80000;
                     func_ov000_020a0b64(27, i + 2, &createPos, 0, 0, 0);
                     StartSoundId(104, &createPos);
@@ -169,8 +169,8 @@ BOOL UnkStruct_02151c4c::AdvanceCreateAtTailOffsets() {
                 createPos.y = 0;
                 createPos.z = 0;
                 for (u8 i = 4; i < 8; i++) {
-                    createPos.x = data_ov042_021517ec[i] + data_ov000_020cae1c[mSlotIndex];
-                    createPos.y = -(data_ov000_020cad94[mSlotIndex] + data_ov042_0215180c[i]);
+                    createPos.x = data_ov042_021517ec[i] + gViewLeft[mSlotIndex];
+                    createPos.y = -(gViewTop[mSlotIndex] + data_ov042_0215180c[i]);
                     createPos.z = 0x80000;
                     func_ov000_020a0b64(27, i + 2, &createPos, 0, 0, 0);
                     StartSoundId(104, &createPos);

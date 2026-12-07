@@ -35,7 +35,7 @@ s32 UnkStruct_02170414::TryInitOnCreate() {
             v1.mUnk_0c = v5;
             v1.mUnk_08 = v5 - (v6 << 12);
         }
-        data_ov000_020cad40->func_ov000_020b0f8c(&v1, mPos.x, mContainingRectId, v4, v2 & 0xf);
+        gTileMapView->func_ov000_020b0f8c(&v1, mPos.x, mContainingRectId, v4, v2 & 0xf);
     } else {
         s32 v3 = -mPos.y;
         v1.mUnk_04 = v3;
@@ -43,7 +43,7 @@ s32 UnkStruct_02170414::TryInitOnCreate() {
         s32 v5 = mPos.x;
         v1.mUnk_0c = v5 + 0x10000;
         v1.mUnk_08 = v5;
-        data_ov000_020cad40->func_ov000_020b1040(&v1, mContainingRectId, v2 & 0xf);
+        gTileMapView->func_ov000_020b1040(&v1, mContainingRectId, v2 & 0xf);
     }
     if (data_ov000_020ca2ac != 0) {
         *data_ov000_020ca2ac |= 1;

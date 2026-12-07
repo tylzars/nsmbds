@@ -81,7 +81,7 @@ s32 UnkStruct_02124958::TryInitOnCreate() {
         }
         a.mUnk_00 = mPos.x >> 12;
         a.mUnk_02 = 0;
-        data_ov000_020cad40->AddAttributeRect(&a, mContainingRectId, 1, (u8) ((v1 >> 8) & 0xf));
+        gTileMapView->AddAttributeRect(&a, mContainingRectId, 1, (u8) ((v1 >> 8) & 0xf));
     }
     if (mKindNumber == 0x113 || mKindNumber == 0x11c) {
         if (mKindNumber == 0x11c) {
@@ -89,7 +89,7 @@ s32 UnkStruct_02124958::TryInitOnCreate() {
         }
         a.mUnk_00 = 0;
         a.mUnk_02 = mPos.x >> 12;
-        data_ov000_020cad40->AddAttributeRect(&a, mContainingRectId, 2, (u8) ((v1 >> 8) & 0xf));
+        gTileMapView->AddAttributeRect(&a, mContainingRectId, 2, (u8) ((v1 >> 8) & 0xf));
     }
     if (data_ov000_020ca2ac != 0) {
         *data_ov000_020ca2ac |= 1;

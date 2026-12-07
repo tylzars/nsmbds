@@ -32,7 +32,7 @@ void ResetZoom(s32 zoom) {
     for (i = 0; i < 2; i++) {
         gTargetZoom[i] = zoom;
         gZoomBeforeFactor[i] = gTargetZoom[i];
-        data_ov000_020cadb4[i] = zoom;
+        gZoom[i] = zoom;
         gPrevZoom[i] = zoom;
         gZoomPerCall[i] = 0;
         data_ov010_0212ae40[i] = 0;
@@ -53,8 +53,8 @@ void ResetZoom(s32 zoom) {
 }
 
 BOOL UpdateEdgeYOffset(s32 firstX, s32 secondX) {
-    s32 leftLimit = data_ov000_020cae1c[0];
-    s32 rightLimit = leftLimit + data_ov000_020cada4[0];
+    s32 leftLimit = gViewLeft[0];
+    s32 rightLimit = leftLimit + gViewWidth[0];
     s32 v3 = data_ov000_020caf18[0].mUnk_08 - leftLimit;
     if (firstX < leftLimit + 0x10000 || rightLimit - 0x10000 < firstX) {
         if (firstX < leftLimit + 0x10000) {
@@ -102,7 +102,7 @@ void AdvanceEdgeZoom(void) {
             firstX = secondX;
         }
         BOOL nearEdge = UpdateEdgeYOffset(firstX, secondX);
-        zoom = data_ov000_020cadb4[0];
+        zoom = gZoom[0];
         if (nearEdge != 0) {
             gZoomHoldTimer = 60;
             zoom += gZoomIncreasePerCall >> 12;
@@ -119,7 +119,7 @@ void AdvanceEdgeZoom(void) {
                 gZoomDecreasePerCall = 0;
             } else {
                 gZoomIncreasePerCall = 0;
-                gZoomYOffset = data_ov000_020cad40->ApproachZero(gZoomYOffset, 0x100);
+                gZoomYOffset = gTileMapView->ApproachZero(gZoomYOffset, 0x100);
                 zoom -= gZoomDecreasePerCall >> 12;
                 if (zoom < 0x1000) {
                     zoom = 0x1000;
@@ -129,9 +129,9 @@ void AdvanceEdgeZoom(void) {
                     gZoomDecreasePerCall = 0x10000;
                 }
             }
-            data_ov000_020cacfc = gZoomYOffset - (data_ov000_020caf18[0].mUnk_08 - data_ov000_020cae1c[0]);
+            data_ov000_020cacfc = gZoomYOffset - (data_ov000_020caf18[0].mUnk_08 - gViewLeft[0]);
         }
-        data_ov000_020cadb4[0] = zoom;
+        gZoom[0] = zoom;
     }
     for (i = 0; i < 2; i++) {
         gEdgeZoomRequestXs[i] = 0;
@@ -148,13 +148,13 @@ void AdvanceZoomToNormal(void) {
         gZoomState = 1;
         return;
     }
-    yOffset = data_ov000_020cad40->ApproachZero(data_ov000_020cacfc, 0x800);
+    yOffset = gTileMapView->ApproachZero(data_ov000_020cacfc, 0x800);
     data_ov000_020cacfc = yOffset;
-    zoom = data_ov000_020cadb4[0] - 16;
+    zoom = gZoom[0] - 16;
     if (zoom < 0x1000) {
         zoom = 0x1000;
     }
-    data_ov000_020cadb4[0] = zoom;
+    gZoom[0] = zoom;
     if (zoom == 0x1000 && yOffset == 0) {
         gZoomState = 0;
     }
@@ -165,7 +165,7 @@ void AdvanceZoomToNormal(void) {
 
 void AdvanceZoomToTarget(void) {
     u32 zoom;
-    zoom = data_ov000_020cadb4[0];
+    zoom = gZoom[0];
     zoom = (s32) zoom;
     s32 newZoom = zoom + gZoomPerCall[0];
     s32 step = gZoomPerCall[0];
@@ -184,7 +184,7 @@ void AdvanceZoomToTarget(void) {
             gZoomState = 0;
         }
     }
-    data_ov000_020cadb4[0] = newZoom;
+    gZoom[0] = newZoom;
 }
 
 void UpdateZoom(void) {
@@ -242,8 +242,8 @@ void UpdateZoom(void) {
                 if (GetRectWidth(rectId) <= 0x100 || GetRectHeight(rectId) <= 0xc0) {
                     factorTarget = 0x1000;
                 }
-                if (factorTarget > data_ov000_020cae24[i]) {
-                    factorTarget = data_ov000_020cae24[i];
+                if (factorTarget > gZoomFactorMax[i]) {
+                    factorTarget = gZoomFactorMax[i];
                 }
                 if (factorTarget != gZoomFactor[i]) {
                     ApproachTargetValue(&gZoomFactor[i], factorTarget, 0x40);
@@ -258,13 +258,13 @@ void UpdateZoom(void) {
                     changed = 1;
                 }
             }
-            gPrevZoom[i] = data_ov000_020cadb4[i];
+            gPrevZoom[i] = gZoom[i];
             if (changed != 0) {
                 finalZoom = ((s64) gZoomBeforeFactor[i] * gZoomFactor[i] + 0x800) >> 12;
                 if (gUseZoomClamp[i] != 0) {
-                    finalZoom = func_ov000_020b05ac(finalZoom);
+                    finalZoom = ClampZoom(finalZoom);
                 }
-                data_ov000_020cadb4[i] = finalZoom;
+                gZoom[i] = finalZoom;
             }
         }
     }
@@ -275,12 +275,12 @@ void StartZoomChange(s32 target, s32 frameCount, u8 slot, u8 useClamp) {
         return;
     }
     if (useClamp != 0) {
-        target = func_ov000_020b05ac(target);
+        target = ClampZoom(target);
     }
     if (target == gTargetZoom[slot]) {
         return;
     }
-    gZoomBeforeFactor[slot] = data_ov000_020cadb4[slot];
+    gZoomBeforeFactor[slot] = gZoom[slot];
     gTargetZoom[slot] = target;
     gZoomFrameCount[slot] = frameCount;
     gZoomPerCall[slot] = (target - gZoomBeforeFactor[slot]) / frameCount;
@@ -291,13 +291,13 @@ void SetSlotZoom(s32 zoom, s32 slot) {
     if (zoom == 0) {
         return;
     }
-    s32 clamped = func_ov000_020b05ac(zoom);
+    s32 clamped = ClampZoom(zoom);
     gZoomBeforeFactor[slot] = clamped;
     gTargetZoom[slot] = clamped;
     gZoomFrameCount[slot] = 1;
     gZoomPerCall[slot] = 0;
     gUseZoomClamp[slot] = 1;
-    data_ov000_020cadb4[slot] = clamped;
+    gZoom[slot] = clamped;
     gPrevZoom[slot] = clamped;
 }
 
@@ -305,10 +305,10 @@ void ResetSlotZoom(s32 zoom, s32 slot) {
     if (zoom == 0) {
         return;
     }
-    s32 clamped = func_ov000_020b05ac(zoom);
+    s32 clamped = ClampZoom(zoom);
     gZoomBeforeFactor[slot] = clamped;
     gTargetZoom[slot] = clamped;
-    data_ov000_020cadb4[slot] = clamped;
+    gZoom[slot] = clamped;
     gPrevZoom[slot] = clamped;
     gZoomFrameCount[slot] = 1;
     gZoomPerCall[slot] = 0;
@@ -373,7 +373,7 @@ void UnkStruct_02039208::UpdateSlotPositionsAndZoom(u32 b, u8 rectId) {
             objectX = object->mPos.x;
             horizontalDifference = x - objectX;
             v8 = horizontalDifference < 0 ? -horizontalDifference : horizontalDifference;
-            s32 zoom = data_ov000_020cadb4[i];
+            s32 zoom = gZoom[i];
             if (b == 0 && v1 == 0) {
                 if (v2 != 0) {
                     StartZoomChange(0x1200, 16, i, 1);
@@ -424,7 +424,7 @@ void UnkStruct_02039208::UpdateSlotPositionsAndZoom(u32 b, u8 rectId) {
 
 void RequestEdgeZoom(s32 requestedX) {
     s32 i;
-    data_ov000_020cae24[0] = 0x1800;
+    gZoomFactorMax[0] = 0x1800;
     for (i = 0; i < 2; i++) {
         if (gEdgeZoomRequestXs[i] == 0) {
             gEdgeZoomRequestXs[i] = requestedX;

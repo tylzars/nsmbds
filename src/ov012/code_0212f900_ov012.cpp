@@ -157,12 +157,12 @@ void UnkStruct_021320d0::func_ov012_021302e4() {
     s32 c = a + 16;
     s32 i;
     for (i = 0; i < 9; i++) {
-        data_ov000_020cad40->WriteTileValueFromTable(a, b, 0, 0);
-        data_ov000_020cad40->WriteTileValueFromTable(c, b, 0, 0);
+        gTileMapView->WriteTileValueFromTable(a, b, 0, 0);
+        gTileMapView->WriteTileValueFromTable(c, b, 0, 0);
         b += 16;
     }
-    data_ov000_020cad40->WriteTileValueFromTable(a, b, 0x86, 0);
-    data_ov000_020cad40->WriteTileValueFromTable(c, b, 0x87, 0);
+    gTileMapView->WriteTileValueFromTable(a, b, 0x86, 0);
+    gTileMapView->WriteTileValueFromTable(c, b, 0x87, 0);
     s32 e = 0x8000 - (b << 12);
     s32 d = c << 12;
     func_ov000_0209ee64(d, e, 2, 1, 0, -1, 2);

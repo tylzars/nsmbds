@@ -510,8 +510,8 @@ void ThunderJugem::StartNextAttack() {
 
 s32 ThunderJugem::IsRightOfBoundsCenter(s32 a, s32 b) {
     s32 c;
-    s32 v1 = data_ov000_020cae1c[b];
-    c = data_ov000_020cada4[b];
+    s32 v1 = gViewLeft[b];
+    c = gViewWidth[b];
     c = v1 + (c >> 1);
     u32 m = data_02085aa4;
     s32 d = c - a;
@@ -520,7 +520,7 @@ s32 ThunderJugem::IsRightOfBoundsCenter(s32 a, s32 b) {
         d = -d;
     }
     if (d > h) {
-        c = data_ov000_020cada4[b];
+        c = gViewWidth[b];
         c = v1 + (c >> 1);
         if (a < h) {
             a += m + 0x1000;
@@ -572,8 +572,8 @@ void ThunderJugem::AdvanceSidewaysFlight(s32 a) {
         }
     }
     if (a == 2 && mAtBoundsEdge == 0) {
-        s32 v2 = data_ov000_020cae1c[t];
-        s32 v3 = v2 + data_ov000_020cada4[t];
+        s32 v2 = gViewLeft[t];
+        s32 v3 = v2 + gViewWidth[t];
         s32 c = mPos.x;
         if (c - 0x8000 <= v2) {
             mPos.x = v2 + 0x8000;
@@ -652,7 +652,7 @@ BOOL ThunderJugem::AdvanceUntilFlag() {
             mCollider.func_ov000_020a46bc();
             mUnk_581 = 0;
             mVisible = 1;
-            mPos.x = data_ov000_020cae1c[mUnk_581] + data_ov000_020cada4[mUnk_581] - 0x40000;
+            mPos.x = gViewLeft[mUnk_581] + gViewWidth[mUnk_581] - 0x40000;
             SetCurrentFunc(&data_ov017_02133e50);
             mUnk_534 |= 0x80000001;
             data_ov000_020cac80 = 1;
@@ -675,7 +675,7 @@ BOOL ThunderJugem::AdvanceIntroGrow() {
         mScale.z = 0;
         mAngleProgress = 0;
         mIntroSwayAmplitude = 0x20000;
-        mPos.x = data_ov000_020cae1c[t] + data_ov000_020cada4[t] - 0x40000;
+        mPos.x = gViewLeft[t] + gViewWidth[t] - 0x40000;
         mIntroSwayCenter = mPos.x;
         StartSoundId(0x59, &mPos);
         mUnk_583 = 1;
@@ -796,7 +796,7 @@ void ThunderJugem::StartSwoop() {
     v.z = c->z;
     s32 a = IsRightOfBoundsCenter(mPos.x, t);
     s32 b = IsRightOfBoundsCenter(v.x, t);
-    s32 d = v.x - data_ov000_020cae1c[t];
+    s32 d = v.x - gViewLeft[t];
     if (d <= 0x30000) {
         if (a != 0) {
             mSwoopKind = 2;
@@ -994,8 +994,8 @@ void ThunderJugem::CreateEmitterAtBoundsCenter() {
     s8 t = FindNearestSlotObject(0, 0)->mOwnerSlot;
     UnkStruct_02039208 v;
     s32 z = mPos.z;
-    s32 x = data_ov000_020cad94[t] + (data_ov000_020cad8c[t] >> 1);
-    s32 y = data_ov000_020cae1c[t] + (data_ov000_020cada4[t] >> 1);
+    s32 x = gViewTop[t] + (gViewHeight[t] >> 1);
+    s32 y = gViewLeft[t] + (gViewWidth[t] >> 1);
     v.x = y;
     v.y = -x;
     v.z = z;
@@ -1006,8 +1006,8 @@ void ThunderJugem::RefreshEdgeAndClearContact() {
     s8 t = FindNearestSlotObject(0, 0)->mOwnerSlot;
     mAtBoundsEdge = 0;
     mLightningContact = 0;
-    s32 v1 = data_ov000_020cae1c[t];
-    s32 v2 = v1 + data_ov000_020cada4[t];
+    s32 v1 = gViewLeft[t];
+    s32 v2 = v1 + gViewWidth[t];
     s32 x = mPos.x;
     if (x - 0x8000 <= v1) {
         mAtBoundsEdge = 1;
@@ -1038,8 +1038,8 @@ BOOL ThunderJugem::AdvanceFlyAndCreateLightning() {
     } else {
         if (mLightningContact == 0) {
             if (mAtBoundsEdge != 0) {
-                s32 v1 = data_ov000_020cae1c[t];
-                s32 v2 = data_ov000_020cada4[t];
+                s32 v1 = gViewLeft[t];
+                s32 v2 = gViewWidth[t];
                 s32 x = mPos.x;
                 s32 v3 = v1 + v2;
                 if (x - 0x8000 > v1 && x + 0x8000 < v3) {
@@ -1322,8 +1322,8 @@ void ThunderJugem::WriteDefeatTiles() {
     s32 y = mGroundContactHeight + 0x10000;
     for (; i < 11; i++) {
         s32 q = -y >> 12;
-        data_ov000_020cad40->WriteTileValueFromTable(0x210, q, 0, 0);
-        data_ov000_020cad40->WriteTileValueFromTable(0x360, q, 0, 0);
+        gTileMapView->WriteTileValueFromTable(0x210, q, 0, 0);
+        gTileMapView->WriteTileValueFromTable(0x360, q, 0, 0);
         y += 0x10000;
     }
 }
@@ -1361,7 +1361,7 @@ BOOL ThunderJugem::AdvanceDefeat() {
             if (mPos.y <= t) {
                 mPos.y = t;
                 mDefeatStep = 1;
-                s32 d = mPos.x - data_ov000_020cae1c[0];
+                s32 d = mPos.x - gViewLeft[0];
                 s32 i = 1;
                 if (d <= 0x40000) {
                     i = 0;

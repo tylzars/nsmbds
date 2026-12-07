@@ -52,28 +52,28 @@ void LoadSubBg2Graphics(void) {
     LoadCompressedFileInto(0x771, (void *) (HW_DB_BG_PLTT + 0x1a0));
 }
 
-void func_ov000_020bd604(void) {
+void LoadMenuCommonSubObjGraphics(void) {
     u8 *a = (u8 *) HW_DB_OBJ_VRAM;
     LoadCompressedFileInto(0x773, a + 0x2140);
     LoadCompressedFileInto(0x774, (void *) (HW_DB_OBJ_PLTT + 0x1c0));
 }
 
-void func_ov000_020bd5c4(void) {
+void Load1PGameInTenPalette(void) {
     data_ov000_020cbfe8 = (Unk020cbfe8 *) func_02009c64(0x75b, 1);
     data_ov000_020cbfec = GetFileUncompressedSize(0x75b);
 }
 
-void func_ov000_020bd5ac(void) {
-    func_ov000_020bd504();
-    func_ov000_020bd474();
+void Load1PGameInAndMenuOptionFiles(void) {
+    Load1PGameInFiles();
+    LoadMenuOptionFiles();
 }
 
 void func_ov000_020bd594(void) {
     LoadSubObjGraphicsFiles();
-    func_ov000_020bd474();
+    LoadMenuOptionFiles();
 }
 
-void func_ov000_020bd504(void) {
+void Load1PGameInFiles(void) {
     func_02009c64(0x785, 0);
     func_02009c64(0x784, 0);
     data_ov000_020cbfd4 = (u32 *) func_02009c64(0x786, 1);
@@ -82,7 +82,7 @@ void func_ov000_020bd504(void) {
     data_ov000_020cbfe0 = GetFileUncompressedSize(0x75a);
 }
 
-void func_ov000_020bd474(void) {
+void LoadMenuOptionFiles(void) {
     func_02009c64(0x79b, 0);
     func_02009c64(0x79a, 0);
     data_ov000_020cbff0 = (u32 *) func_02009c64(0x79c, 1);
@@ -100,14 +100,14 @@ void LoadSubObjGraphicsFiles(void) {
     data_ov000_020cbfe0 = GetFileSizeById(0x780);
 }
 
-void func_ov000_020bd364(void) {
+void Upload1PGameInSubObjGraphics(void) {
     data_0208588c[1] = (Unk02003bf8E *) FindSlotFileData(0x785);
     data_02085884[1] = (Unk02055a0c *) FindSlotFileData(0x784);
     MIi_CpuCopyFast(data_ov000_020cbfd4, (u32 *) HW_DB_OBJ_VRAM, data_ov000_020cbfc8);
     MIi_CpuCopyFast(data_ov000_020cbfdc, (u32 *) HW_DB_OBJ_PLTT, data_ov000_020cbfe0);
 }
 
-void func_ov000_020bd2e0(void) {
+void UploadMenuOptionSubObjGraphics(void) {
     data_0208588c[1] = (Unk02003bf8E *) FindSlotFileData(0x79b);
     data_02085884[1] = (Unk02055a0c *) FindSlotFileData(0x79a);
     MIi_CpuCopyFast(data_ov000_020cbff0, (u32 *) HW_DB_OBJ_VRAM, data_ov000_020cbfcc);
@@ -211,8 +211,8 @@ void func_ov000_020bcf40(void *a, u16 b) {
 
     for (i = 0; data_ov000_020c9110[i] != 0x4c; i++) {
         if (b == data_ov000_020c9110[i]) {
-            data_ov000_020cad4c = (u8 *) func_0204c0c4(data_ov000_020c9108[i] << 1);
-            LoadCompressedFileInto(data_ov000_020c9394[i], data_ov000_020cad4c);
+            gFirstPaletteTable = (u8 *) func_0204c0c4(data_ov000_020c9108[i] << 1);
+            LoadCompressedFileInto(data_ov000_020c9394[i], gFirstPaletteTable);
             return;
         }
     }
@@ -230,8 +230,8 @@ void TileMapView::func_ov000_020bce40(u16 b) {
     }
     for (i = 0; data_ov000_020c9118[i] != 0x4c; i++) {
         if (b == data_ov000_020c9118[i]) {
-            data_ov000_020cad3c = (u16 *) func_0204c0c4(data_ov000_020c910c[i] << 1);
-            LoadCompressedFileInto(data_ov000_020c93a0[i], data_ov000_020cad3c);
+            gPaletteCycleTable = (u16 *) func_0204c0c4(data_ov000_020c910c[i] << 1);
+            LoadCompressedFileInto(data_ov000_020c93a0[i], gPaletteCycleTable);
             for (j = 0; j < 4; j++) {
                 mPaletteCycles[j].mUnk_02 = 0;
                 mPaletteCycles[j].mUnk_00 = 0;
@@ -246,8 +246,8 @@ void func_ov000_020bcdbc(void *a, u16 b) {
 
     for (i = 0; data_ov000_020c9120[i] != 0x4c; i++) {
         if (b == data_ov000_020c9120[i]) {
-            data_ov000_020cad04 = (u8 *) func_0204c0c4(data_ov000_020c9104[i] << 1);
-            LoadCompressedFileInto(data_ov000_020c93ac[i], data_ov000_020cad04);
+            gSecondPaletteTable = (u8 *) func_0204c0c4(data_ov000_020c9104[i] << 1);
+            LoadCompressedFileInto(data_ov000_020c93ac[i], gSecondPaletteTable);
             return;
         }
     }
@@ -258,17 +258,17 @@ void TileMapView::FreeBuffersAndLoadBgPalettes() {
     u16 b;
     Unk020bc67cA *e;
 
-    if (data_ov000_020cad4c != NULL) {
-        func_0204c0ac(data_ov000_020cad4c);
-        data_ov000_020cad4c = NULL;
+    if (gFirstPaletteTable != NULL) {
+        func_0204c0ac(gFirstPaletteTable);
+        gFirstPaletteTable = NULL;
     }
-    if (data_ov000_020cad3c != NULL) {
-        func_0204c0ac(data_ov000_020cad3c);
-        data_ov000_020cad3c = NULL;
+    if (gPaletteCycleTable != NULL) {
+        func_0204c0ac(gPaletteCycleTable);
+        gPaletteCycleTable = NULL;
     }
-    if (data_ov000_020cad04 != NULL) {
-        func_0204c0ac(data_ov000_020cad04);
-        data_ov000_020cad04 = NULL;
+    if (gSecondPaletteTable != NULL) {
+        func_0204c0ac(gSecondPaletteTable);
+        gSecondPaletteTable = NULL;
     }
     p = (u8 *) G2_GetBG2ScrPtr();
     e = (Unk020bc67cA *) data_0208b168[2];
@@ -687,9 +687,9 @@ s32 UnkStruct_020ba98c::TryInitOnCreate() {
         mUnk_544[i][1] = 0;
         mUnk_554[i][0] = 0;
         mUnk_554[i][1] = 0;
-        data_ov000_020cadb4[i] = 0x1000;
+        gZoom[i] = 0x1000;
         mPrevScale[i] = 0x1000;
-        data_ov000_020cae24[i] = 0x1000;
+        gZoomFactorMax[i] = 0x1000;
         mUnk_5bc[i] = 0;
         mUnk_5ac[i] = 0;
         data_ov000_020cace0[i] = 0;
@@ -827,10 +827,10 @@ s32 UnkStruct_020ba98c::Release() {
         data_ov000_020cad5c[1] = 0;
     }
     for (i = 0; i < 128; i++) {
-        if (data_ov000_020cafe0[i] != 0) {
-            func_0204c0ac(data_ov000_020cafe0[i]);
+        if (gTilePages[i] != 0) {
+            func_0204c0ac(gTilePages[i]);
         }
-        data_ov000_020cafe0[i] = 0;
+        gTilePages[i] = 0;
         if (i >= 6) {
             if (data_ov000_020cb1e0[i] != 0) {
                 func_0204c0ac(data_ov000_020cb1e0[i]);
@@ -850,17 +850,17 @@ s32 UnkStruct_020ba98c::Release() {
         func_0204c0ac(data_ov000_020cad48);
         data_ov000_020cad48 = 0;
     }
-    if (data_ov000_020cad4c != 0) {
-        func_0204c0ac(data_ov000_020cad4c);
-        data_ov000_020cad4c = 0;
+    if (gFirstPaletteTable != 0) {
+        func_0204c0ac(gFirstPaletteTable);
+        gFirstPaletteTable = 0;
     }
-    if (data_ov000_020cad3c != 0) {
-        func_0204c0ac(data_ov000_020cad3c);
-        data_ov000_020cad3c = 0;
+    if (gPaletteCycleTable != 0) {
+        func_0204c0ac(gPaletteCycleTable);
+        gPaletteCycleTable = 0;
     }
-    if (data_ov000_020cad04 != 0) {
-        func_0204c0ac(data_ov000_020cad04);
-        data_ov000_020cad04 = 0;
+    if (gSecondPaletteTable != 0) {
+        func_0204c0ac(gSecondPaletteTable);
+        gSecondPaletteTable = 0;
     }
     return 1;
 }
@@ -1115,7 +1115,7 @@ s32 UnkStruct_020ba98c::AdvanceOnExecute() {
         RestoreTilePagesFromBackup();
     }
     if (data_ov000_020ca870 != 0) {
-        mPrevScale[s] = data_ov000_020cadb4[s];
+        mPrevScale[s] = gZoom[s];
         return 1;
     }
     if (mMirrorBuffer != 0) {
@@ -1157,7 +1157,7 @@ s32 UnkStruct_020ba98c::AdvanceOnExecute() {
     }
     func_ov000_020bace8(s);
     RefreshBgScrollPositions(s);
-    mPrevScale[s] = data_ov000_020cadb4[s];
+    mPrevScale[s] = gZoom[s];
     return 1;
 }
 

@@ -111,7 +111,7 @@ s32 UnkStruct_021570b0::TryInitOnCreate() {
     LoadCompressedFileInto(0x762, G2S_GetBG3ScrPtr());
     LoadCompressedFileInto(0x760, (void *) HW_DB_BG_PLTT);
     LoadCompressedFileInto(0x78f, (void *) HW_DB_OBJ_VRAM);
-    func_ov000_020bd604();
+    LoadMenuCommonSubObjGraphics();
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
     LoadCompressedFileInto(0x763, (void *) HW_DB_OBJ_PLTT);
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;

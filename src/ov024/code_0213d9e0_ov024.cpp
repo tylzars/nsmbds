@@ -214,7 +214,7 @@ BOOL Dossun::func_ov024_0213dd74() {
     } else if (v1 != -1) {
         mVelocity.y = 0xe00;
         AdvancePosByVelocity();
-        if (mUnk_1d0.func_ov000_020aa990(0) != 0) {
+        if (mUnk_1d0.RefreshContactFlags(0) != 0) {
             SetCurrentFunc(&data_ov024_0213faa0);
             mUnk_4f1 = 12;
         }

@@ -55,11 +55,11 @@ s32 UnkStruct_02124cb8::TryInitOnCreate() {
             a.mUnk_02 += 16;
             a.mUnk_14 = 0x80;
         }
-        data_ov000_020cad40->ApplyAttributeRect(&a);
+        gTileMapView->ApplyAttributeRect(&a);
     } else if (v1 & 1) {
-        data_ov000_020cad40->func_ov000_020b85fc(mPos.x, (u16) (v1 & 1), mContainingRectId, v2);
+        gTileMapView->func_ov000_020b85fc(mPos.x, (u16) (v1 & 1), mContainingRectId, v2);
     } else {
-        data_ov000_020cad40->func_ov000_020b85fc(mPos.x + 0x10000, (u16) (v1 & 1), mContainingRectId, v2);
+        gTileMapView->func_ov000_020b85fc(mPos.x + 0x10000, (u16) (v1 & 1), mContainingRectId, v2);
     }
     if (data_ov000_020ca2ac != 0) {
         *data_ov000_020ca2ac |= 1;

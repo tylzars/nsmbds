@@ -293,16 +293,16 @@ BOOL UnkStruct_02151d88::AdvanceDefeatedFlightState() {
                 mSegmentPos[i].y = partPos.y;
                 mSegmentVelocity[i].x = gPartVelocityXPairs[mIsRightOfPlayer + (u8) segmentPairOffset];
                 mSegmentVelocity[i].y = gPartVelocityYTable[(AdvanceRandomAndSetCaller() & 0x7fff) * 4 >> 15];
-                data_ov000_020cad40->WriteTileValueFromTable(tileColumn, -(partPos.y + 0x10000 >> 12 & 0xfff0), 0, 0);
+                gTileMapView->WriteTileValueFromTable(tileColumn, -(partPos.y + 0x10000 >> 12 & 0xfff0), 0, 0);
                 partPos.y = partPos.y + (mScale.y << 4);
             }
         }
         mMiddlePartPos.y = partPos.y;
         tileRow = partPos.y + 0x10000 >> 12 & 0xfff0;
         tileRow = -tileRow;
-        data_ov000_020cad40->WriteTileValueFromTable(tileColumn, tileRow, 0, 0);
+        gTileMapView->WriteTileValueFromTable(tileColumn, tileRow, 0, 0);
         partPos.y = partPos.y + (mScale.y << 4);
-        data_ov000_020cad40->WriteTileValueFromTable(tileColumn, -(partPos.y + 0x10000 >> 12 & 0xfff0), 0, 0);
+        gTileMapView->WriteTileValueFromTable(tileColumn, -(partPos.y + 0x10000 >> 12 & 0xfff0), 0, 0);
         mTopPartPos.y = partPos.y;
         u8 topPairOffset = ((AdvanceRandomAndSetCaller() & 0x7fff) * 4 >> 15) * 2;
         mTopPartVelocity.x = gPartVelocityXPairs[mIsRightOfPlayer + topPairOffset];

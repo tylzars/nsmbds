@@ -306,7 +306,7 @@ s32 func_0201e460(s32 a) {
     if (v > 24) {
         v = 24;
     }
-    return func_ov000_020b05ac(v << 8);
+    return ClampZoom(v << 8);
 }
 
 Unk0201e1d4C *GetEntries(void) {

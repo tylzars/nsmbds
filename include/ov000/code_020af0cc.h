@@ -21,8 +21,8 @@ struct Unk020af0ccB {
 extern s32 gCurrentSlot;
 extern s32 data_02085a84;
 extern u32 data_02085aa4;
-extern u8 data_ov000_020cac84;
-extern u8 data_ov000_020cac90;
+extern u8 gTileMapViewVisible;
+extern u8 gTileMapViewEnabled;
 extern u8 data_ov000_020c7c80[];
 extern u8 data_ov000_020c7cec[];
 extern u32 data_ov000_020c8224[];
@@ -43,4 +43,4 @@ s32 func_ov010_020f4658(void *a);
 void LoadTextureParamTable(void *a);
 void LoadIDokanNsbtx(void);
 
-s32 func_ov000_020b05ac(s32 a);
+s32 ClampZoom(s32 a);

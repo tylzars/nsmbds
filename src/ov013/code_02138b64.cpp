@@ -460,10 +460,10 @@ BOOL Koopafire::AdvanceNormalState() {
 
 BOOL Koopafire::IsOffscreenLeftTopBottom() {
     s32 slotIndex = gCurrentSlot;
-    if (mPos.x + 0x14000 < data_ov000_020cae1c[slotIndex] - 0x20000) {
+    if (mPos.x + 0x14000 < gViewLeft[slotIndex] - 0x20000) {
         return 1;
     }
-    s32 scrollVertical = data_ov000_020cad94[slotIndex];
+    s32 scrollVertical = gViewTop[slotIndex];
     s32 shotVertical = mPos.y;
     if (shotVertical - 0x14000 > 0x20000 - scrollVertical) {
         return 1;

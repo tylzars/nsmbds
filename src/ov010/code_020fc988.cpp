@@ -3348,7 +3348,7 @@ BOOL SlotPlayer::func_ov010_0211e024(s32 kind) {
             break;
 
         case -1:
-            data_ov000_020cad40->func_ov000_020ae454(mOwnerSlot);
+            gTileMapView->func_ov000_020ae454(mOwnerSlot);
             mUnk_780 &= ~0x400000;
             mUnk_784 |= 2;
             RefreshSurfaceAndCopyPrevFlags();
@@ -3528,7 +3528,7 @@ BOOL SlotPlayer::func_ov010_0211db34(s32 kind) {
         }
 
         case -1:
-            data_ov000_020cad40->func_ov000_020ae454(mOwnerSlot);
+            gTileMapView->func_ov000_020ae454(mOwnerSlot);
             mUnk_780 &= ~0x400000;
             mUnk_784 |= 2;
             RefreshSurfaceAndCopyPrevFlags();
@@ -3714,7 +3714,7 @@ BOOL SlotPlayer::func_ov010_0211d53c(s32 kind) {
             BlockActions();
             break;
         case -1:
-            data_ov000_020cad40->func_ov000_020ae454(mOwnerSlot);
+            gTileMapView->func_ov000_020ae454(mOwnerSlot);
             mUnk_780 &= ~0x400000;
             mUnk_784 |= 2;
             RefreshSurfaceAndCopyPrevFlags();
@@ -3900,7 +3900,7 @@ BOOL SlotPlayer::func_ov010_0211cf44(s32 kind) {
             BlockActions();
             break;
         case -1:
-            data_ov000_020cad40->func_ov000_020ae454(mOwnerSlot);
+            gTileMapView->func_ov000_020ae454(mOwnerSlot);
             mUnk_780 &= ~0x400000;
             mUnk_784 |= 2;
             RefreshSurfaceAndCopyPrevFlags();
@@ -4161,7 +4161,7 @@ BOOL SlotPlayer::func_ov010_0211c61c(s32 kind) {
             break;
         case -1:
             mUnk_780 &= ~0x2000000;
-            data_ov000_020cad40->func_ov000_020ae454(mOwnerSlot);
+            gTileMapView->func_ov000_020ae454(mOwnerSlot);
             mUnk_784 |= 2;
             RefreshSurfaceAndCopyPrevFlags();
             if ((mContactFlags & 0x20) != 0) {
@@ -4362,7 +4362,7 @@ BOOL SlotPlayer::func_ov010_0211c1b8() {
             BlockActions();
             break;
         case -1:
-            data_ov000_020cad40->func_ov000_020ae454(mOwnerSlot);
+            gTileMapView->func_ov000_020ae454(mOwnerSlot);
             break;
         default:
             switch (mActionFuncStep) {
@@ -4376,7 +4376,7 @@ BOOL SlotPlayer::func_ov010_0211c1b8() {
                 case 2:
                     func_ov010_0210da18(0);
                     mPos.y += mVelocity.y;
-                    mUnk_1d0.func_ov000_020aa990(0);
+                    mUnk_1d0.RefreshContactFlags(0);
                     if (DecrementTimer() != 0) {
                         func_ov010_0211ee7c();
                         return 1;
@@ -4449,9 +4449,8 @@ void SlotPlayer::func_ov010_0211be68() {
     s32 sine = data_02080304[angleIndex * 2];
     s32 cosine = data_02080304[angleIndex * 2 + 1];
     s32 fixedRadius = scaledRadius << 12;
-    UnkStruct_02039208 position(
-        row->mUnk_00 + data_ov000_020cae1c[slot] + (s32) (((s64) cosine * fixedRadius + 0x800) >> 12),
-        row->mUnk_04 - data_ov000_020cad94[slot] + (s32) (((s64) sine * fixedRadius + 0x800) >> 12), 0);
+    UnkStruct_02039208 position(row->mUnk_00 + gViewLeft[slot] + (s32) (((s64) cosine * fixedRadius + 0x800) >> 12),
+                                row->mUnk_04 - gViewTop[slot] + (s32) (((s64) sine * fixedRadius + 0x800) >> 12), 0);
     func_ov010_020fdbcc(&position);
     StartSoundStacked(0x128, &mPos);
     AddScore(slot, 4000);
@@ -5642,7 +5641,7 @@ BOOL SlotPlayer::func_ov010_021196b0() {
             mVelocity.y = 0;
             mRotation.mUnk_06 = 0;
             mPos.z = 0x180000;
-            s32 verticalPosition = -(data_ov000_020cad94[mOwnerSlot] + data_ov000_020cad8c[mOwnerSlot]);
+            s32 verticalPosition = -(gViewTop[mOwnerSlot] + gViewHeight[mOwnerSlot]);
             s32 depthPosition = mPos.z;
             s32 horizontalPosition = mPos.x;
             position.x = horizontalPosition;
@@ -5933,7 +5932,7 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                     data_ov000_020caeb8[slot].x = position.x;
                     data_ov000_020caeb8[slot].y = position.y;
                     data_ov000_020caeb8[slot].z = position.z;
-                    data_ov000_020cad40->ResetSlot(&data_ov000_020caeb8[slot], (u16) slot, 0);
+                    gTileMapView->ResetSlot(&data_ov000_020caeb8[slot], (u16) slot, 0);
                     mActionFuncStep++;
                     if (!func_ov010_0211870c_inline2(data_02085a84)) {
                         LoadGroupWhenIdDiffers();
@@ -5944,7 +5943,7 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                     break;
                 case 3: {
                     func_ov000_0209c2f8((u8) slot);
-                    data_ov000_020cad40->ApplyRectsAndRefreshSlots();
+                    gTileMapView->ApplyRectsAndRefreshSlots();
                     mActionFuncStep++;
                     flagsPtr = &data_0208b098[slot];
                     if ((u8) (*flagsPtr & 8) != 0) {
@@ -15297,7 +15296,7 @@ void SlotPlayer::RefreshSurfaceFlags() {
     if (func_ov010_0210407c_inline(mPower, 4) == 0) {
         mUnk_780 &= ~0x400000;
     }
-    if (func_ov000_020a6e70(mPos.x, mPos.y, &mSurfacePosY, -1) != 0) {
+    if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y, &mSurfacePosY, -1) != 0) {
         mContactFlags |= 0x400000;
         if ((mContactFlags & 2) != 0) {
             mUnk_780 &= ~0x400000;
@@ -15677,11 +15676,11 @@ void SlotPlayer::RefreshContactFlags(BOOL a) {
         }
     }
     UnkStruct_02039208 v16;
-    if (v1->mPos.func_ov000_020a6d3c(&v16) != 0) {
+    if (v1->mPos.TryFindTileTopBelow(&v16) != 0) {
         v1->mContactFlags |= 0x2000;
     }
     if (data_ov000_020cacd4[v2] != 0) {
-        s32 v17 = data_ov000_020cad40->func_ov000_020b5ac8(v2);
+        s32 v17 = gTileMapView->func_ov000_020b5ac8(v2);
         if (v17 < 0) {
             if ((v1->mContactFlags & 0x400) != 0) {
                 if (v1->mPos.x > data_ov000_020cadec[v2]) {

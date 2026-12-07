@@ -34,7 +34,7 @@ s32 UnkStruct_02124a78::TryInitOnCreate() {
     a.mUnk_00 = -mPos.y >> 12;
     a.mUnk_02 = a.mUnk_00 + (s16) ((v1 >> 16) & 0xff);
     a.mUnk_0c = FX_Div(v2 << 12, (a.mUnk_06 - a.mUnk_04) << 12);
-    data_ov000_020cad40->func_ov000_020b8530(&a, mContainingRectId);
+    gTileMapView->func_ov000_020b8530(&a, mContainingRectId);
     if (data_ov000_020ca2ac != 0) {
         *data_ov000_020ca2ac |= 1;
     }

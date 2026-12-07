@@ -361,12 +361,12 @@ void Hojiro::func_ov078_02179e34() {
     UnkStruct_02039208 v4 = v1->mPos;
     UnkStruct_02039208 v5 = v1->mCenterOffset;
     s32 v2 = v1->mOwnerSlot;
-    mPos.x = data_ov000_020cae1c[v2] - 0x20000;
-    s32 v3 = -(v4.y + v5.y + data_ov000_020cad94[v2]);
+    mPos.x = gViewLeft[v2] - 0x20000;
+    s32 v3 = -(v4.y + v5.y + gViewTop[v2]);
     if (v3 >= 0x60000) {
-        mPos.y = -0x30000 - data_ov000_020cad94[v2];
+        mPos.y = -0x30000 - gViewTop[v2];
     } else {
-        mPos.y = -0xb0000 - data_ov000_020cad94[v2];
+        mPos.y = -0xb0000 - gViewTop[v2];
     }
 }
 

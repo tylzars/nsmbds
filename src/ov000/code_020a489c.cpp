@@ -62,10 +62,10 @@ static inline Unk020a8d20Fn data_ov000_020c6f48_inline() {
 extern "C" const u8 data_ov000_020c2598[20] = {0x3, 0x5, 0xd, 0x4, 0x0, 0x1, 0x2,  0x6, 0x7, 0x8,
                                                0x9, 0xa, 0xb, 0xc, 0xe, 0xf, 0x10, 0x0, 0x0, 0x0};
 static inline Unk020a6c28VFn data_ov000_020c6f60_inline() {
-    return &TileContact::func_ov000_020aab70;
+    return &TileContact::NopHandler;
 }
 static inline Unk020a6c28VFn data_ov000_020c6f20_inline() {
-    return &TileContact::func_ov000_020aab70;
+    return &TileContact::NopHandler;
 }
 static inline Unk020a6c28VFn data_ov000_020c6f18_inline() {
     return &TileContact::func_ov000_020aab44;
@@ -85,7 +85,7 @@ static inline Unk020a8d20Fn data_ov000_020c6f90_inline() {
 extern "C" const s32 data_ov000_020c25d4[5] = {0x1000, 0x1a00, 0x2b00, 0x3000, 0x1a00};
 extern "C" const s32 data_ov000_020c25fc[6] = {0x10000, 0x0, 0x8000, 0x18000, 0x8000, -0x8000};
 static inline Unk020a6c28VFn data_ov000_020c6f40_inline() {
-    return &TileContact::func_ov000_020aab70;
+    return &TileContact::NopHandler;
 }
 extern "C" const Unk020c2614 data_ov000_020c2614[19] = {
     {0x2000, -0x2000}, {-0x2000, 0x2000}, {0x12ea, -0x12ea}, {0x12ea, -0x12ea}, {-0x12ea, 0x12ea},
@@ -93,17 +93,17 @@ extern "C" const Unk020c2614 data_ov000_020c2614[19] = {
     {0x0, 0x0},        {0x9fb, -0x9fb},   {0x9fb, -0x9fb},   {0x9fb, -0x9fb},   {0x9fb, -0x9fb},
     {-0x9fb, 0x9fb},   {-0x9fb, 0x9fb},   {-0x9fb, 0x9fb},   {-0x9fb, 0x9fb}};
 static inline Unk020a6c28VFn data_ov000_020c6fe8_inline() {
-    return &TileContact::func_ov000_020aab70;
+    return &TileContact::NopHandler;
 }
 static inline Unk020a6c28VFn data_ov000_020c6f28_inline() {
-    return &TileContact::func_ov000_020aab70;
+    return &TileContact::NopHandler;
 }
 extern "C" const s16 data_ov000_020c2660[38] = {
     0x6000,  -0x2000, -0x6000, 0x2000,  0x6d16,  -0x12ea, 0x6d16,  -0x12ea, -0x6d16, 0x12ea, -0x6d16, 0x12ea, 0x52ea,
     -0x2d16, 0x52ea,  -0x2d16, -0x52ea, 0x2d16,  -0x52ea, 0x2d16,  -0x8000, 0x0,     0x7605, -0x9fb,  0x7605, -0x9fb,
     0x7605,  -0x9fb,  0x7605,  -0x9fb,  -0x7605, 0x9fb,   -0x7605, 0x9fb,   -0x7605, 0x9fb,  -0x7605, 0x9fb};
 static inline Unk020a6c28VFn data_ov000_020c6ff8_inline() {
-    return &TileContact::func_ov000_020aab70;
+    return &TileContact::NopHandler;
 }
 extern "C" const Unk020c26ac data_ov000_020c26ac[8][2] = {
     {{0x8000, 0x3, 0x2}, {0x8000, 0x4, 0x5}},   {{0x8000, 0xc, 0xb}, {0x8000, 0x11, 0x12}},
@@ -111,7 +111,7 @@ extern "C" const Unk020c26ac data_ov000_020c26ac[8][2] = {
     {{0xa57e, 0x0, 0x0}, {0x5a82, 0x1, 0x1}},   {{0x8000, 0x2, 0x3}, {0x8000, 0x5, 0x4}},
     {{0xb619, 0x6, 0x7}, {0x49e7, 0x8, 0x9}},   {{0x8000, 0xb, 0xe}, {0x8000, 0x12, 0xf}}};
 static inline Unk020a6c28VFn data_ov000_020c6f88_inline() {
-    return &TileContact::func_ov000_020aab70;
+    return &TileContact::NopHandler;
 }
 extern "C" const s32 data_ov000_020c272c[19][2] = {{0x500, 0x1100}, {0x1100, 0x500}, {0x800, 0x1100},  {0x800, 0x1100},
                                                    {0x1100, 0x800}, {0x1100, 0x800}, {0x200, 0x1100},  {0x200, 0x1100},
@@ -138,7 +138,7 @@ extern "C" const Unk020c28f4 data_ov000_020c28f4[19] = {
     {0x4000, 0x400, 0x1000},    {0x8000, 0x400, 0x1000},    {0xc000, 0x400, 0x1000}, {0x10000, -0x400, 0x1000},
     {0xc000, -0x400, 0x1000},   {0x8000, -0x400, 0x1000},   {0x4000, -0x400, 0x1000}};
 static inline Unk020a6c28VFn data_ov000_020c6fb8_inline() {
-    return &TileContact::func_ov000_020aab70;
+    return &TileContact::NopHandler;
 }
 extern "C" const Unk020c29d8 data_ov000_020c29d8[19] = {{0x10000, -0x1000, 0x1000},
                                                         {0x0, 0x1000, 0x1000},
@@ -180,15 +180,15 @@ static inline Unk020a8d20Fn data_ov000_020c6f98_inline() {
     return &TileContact::func_ov000_020a8728;
 }
 static inline Unk020a6c28VFn data_ov000_020c6f30_inline() {
-    return &TileContact::func_ov000_020aab70;
+    return &TileContact::NopHandler;
 }
 static inline Unk020a6c28VFn data_ov000_020c6f38_inline() {
-    return &TileContact::func_ov000_020aab70;
+    return &TileContact::NopHandler;
 }
 u16 data_ov000_020cab10;
 u32 data_ov000_020c6f68[2] = {0x200000, 0x400000};
 static inline Unk020a6c28VFn data_ov000_020c6ff0_inline() {
-    return &TileContact::func_ov000_020aab70;
+    return &TileContact::NopHandler;
 }
 u16 data_ov000_020cab0c;
 s32 data_ov000_020cab18;
@@ -200,7 +200,7 @@ static inline Unk020a8d20Fn data_ov000_020c6fc0_inline() {
 }
 u32 data_ov000_020c6fa8[2] = {0x400000, 0x200000};
 static inline Unk020a6c28VFn data_ov000_020c6f70_inline() {
-    return &TileContact::func_ov000_020aab70;
+    return &TileContact::NopHandler;
 }
 s32 data_ov000_020cab14;
 u32 data_ov000_020c6f80[2] = {0x48d90000, 0x88b90000};
@@ -213,7 +213,7 @@ Unk020a6c28VFn data_ov000_020cab5c[17] = {
     data_ov000_020c6f28_inline(), data_ov000_020c6ff8_inline(),
 };
 static inline Unk020a6c28VFn data_ov000_020c6f58_inline() {
-    return &TileContact::func_ov000_020aab70;
+    return &TileContact::NopHandler;
 }
 static inline Unk020a8d20Fn data_ov000_020c6fe0_inline() {
     return &TileContact::func_ov000_020a8c70;
@@ -225,7 +225,7 @@ Unk020a8d20Fn data_ov000_020cab1c[4] = {
     data_ov000_020c6f50_inline(),
 };
 static inline Unk020a6c28VFn data_ov000_020c6fd8_inline() {
-    return &TileContact::func_ov000_020aab70;
+    return &TileContact::NopHandler;
 }
 static inline Unk020a8d20Fn data_ov000_020c6fb0_inline() {
     return &TileContact::func_ov000_020a8680;
@@ -427,7 +427,7 @@ void TileContact::func_ov000_020aad48(u16 a, u16 b, s32 c, UnkStruct_02039208 *d
     TryAddCoin(mUnk_8e);
     AddScore(mUnk_8e, 100);
     if (c != 0) {
-        data_ov000_020cad40->WriteTileValueFromTable(a, b, 0, 0);
+        gTileMapView->WriteTileValueFromTable(a, b, 0, 0);
     }
     d->func_ov000_020aad00(c);
     StartSoundId(364, d);
@@ -508,7 +508,7 @@ s32 func_ov000_020aab74(void *a, s32 b) {
     return t->mBestTileRank != 4;
 }
 
-void TileContact::func_ov000_020aab70() {}
+void TileContact::NopHandler() {}
 
 void TileContact::func_ov000_020aab44() {
     if (mUnk_08->mUnk_00 & 0x20000) {
@@ -541,7 +541,7 @@ void TileContact::func_ov000_020aaae4() {
     }
 }
 
-u32 TileContact::func_ov000_020aa990(u32 a) {
+u32 TileContact::RefreshContactFlags(u32 a) {
     TileContact *t = this;
     u32 r;
     u32 f;
@@ -697,7 +697,7 @@ u32 TileContact::func_ov000_020aa3c4(s32 a, s32 b, u32 c) {
         o.z = 0;
         if (v >= 0x28 && v < 0x2b) {
             if (c & 0x200000) {
-                data_ov000_020cad40->QueueTileWriteWithTimer(v, v1, v2);
+                gTileMapView->QueueTileWriteWithTimer(v, v1, v2);
             }
         } else if (v & 0x20000) {
             if (c & 0x100000) {
@@ -987,8 +987,7 @@ s32 TileContact::TrySetTileBlock(s32 a, s32 b) {
 }
 
 u32 GetTileValueAt(u32 coordColumn, u16 coordRow) {
-    return data_ov000_020cad40->GetTileFlagsForSlot((u16) (coordColumn & ((s32) data_02085aa4 >> 12)), coordRow,
-                                                    gCurrentSlot);
+    return gTileMapView->GetTileFlagsForSlot((u16) (coordColumn & ((s32) data_02085aa4 >> 12)), coordRow, gCurrentSlot);
 }
 
 u32 TileContact::func_ov000_020a9c8c() {
@@ -1092,7 +1091,7 @@ u32 TileContact::func_ov000_020a9a58(Unk020a94c8D *a) {
     if (c) {
         t &= ~0x1000;
     }
-    return r | func_ov000_020aa990(t);
+    return r | RefreshContactFlags(t);
 }
 
 u32 TileContact::func_ov000_020a94c8(Unk020a94c8D *a) {
@@ -1430,8 +1429,8 @@ u32 TileContact::func_ov000_020a915c(s32 *a, u32 b) {
     return r;
 }
 
-u32 TileContact::func_ov000_020a9090(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s8 *c, const Unk0216c014 *d,
-                                     const Unk0216c014 *e, const Unk0216c014 *f, UnkStruct_0201d9b8 *g, u8 h) {
+u32 TileContact::SetupFromPointers(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s8 *c, const Unk0216c014 *d,
+                                   const Unk0216c014 *e, const Unk0216c014 *f, UnkStruct_0201d9b8 *g, u8 h) {
     u32 r;
 
     mUnk_24 = g;
@@ -1446,7 +1445,7 @@ u32 TileContact::func_ov000_020a9090(UnkStruct_02039208 *a, UnkStruct_02039208 *
             mContactFlags |= 0x400;
         }
     }
-    func_ov000_020aa990(0);
+    RefreshContactFlags(0);
     func_01ffe778(0, 0);
     return mContactFlags;
 }
@@ -2338,7 +2337,7 @@ u32 TileContact::func_ov000_020a76ec(UnkStruct_02039208 *a) {
     return 0;
 }
 
-void func_ov000_020a76e8() {}
+void NopAfterFogInit() {}
 
 BOOL func_ov000_020a76d4(s32 a, s32 b) {
     return GetTileBitsAtWrappedPos(a, b, 0x08990000);
@@ -2460,7 +2459,7 @@ void Unk020a70a0::func_ov000_020a70a0(u32 a, u8 b, s8 c, u8 d) {
                 }
             } else if (v >= 40 && v < 43) {
                 if (m4 != 0) {
-                    data_ov000_020cad40->QueueTileWriteWithTimer(v, x, y);
+                    gTileMapView->QueueTileWriteWithTimer(v, x, y);
                 }
             } else if (v & 0x20000) {
                 if (m5 != 0) {
@@ -2470,7 +2469,7 @@ void Unk020a70a0::func_ov000_020a70a0(u32 a, u8 b, s8 c, u8 d) {
                     }
                     TryAddCoin(e);
                     AddScore(q->mOwnerSlot, 100);
-                    data_ov000_020cad40->WriteTileValueFromTable(x, y, 0, 0);
+                    gTileMapView->WriteTileValueFromTable(x, y, 0, 0);
                     o.func_ov000_020aad00(v);
                     StartSoundId(0x16c, &o);
                 }
@@ -2542,7 +2541,7 @@ u32 func_ov000_020a6f50(s32 a, s32 b, s32 c, s32 d) {
     return 0;
 }
 
-BOOL func_ov000_020a6e70(s32 a, s32 b, s32 *c, s32 d) {
+BOOL IsInFlaggedTileOrBelowLimit(s32 a, s32 b, s32 *c, s32 d) {
     s32 r = data_ov000_020cae0c[gCurrentSlot];
     u32 x;
     u16 y;
@@ -2573,7 +2572,7 @@ BOOL func_ov000_020a6e70(s32 a, s32 b, s32 *c, s32 d) {
     return 0;
 }
 
-BOOL UnkStruct_02039208::func_ov000_020a6d3c(UnkStruct_02039208 *b) {
+BOOL UnkStruct_02039208::TryFindTileTopBelow(UnkStruct_02039208 *b) {
     u32 v;
     u16 x;
     u16 y;
@@ -2780,22 +2779,22 @@ void UnkStruct_020a6568::func_ov000_020a6568() {
             mUnk_00 = 2;
             v = GetTileValueAt(x, (u16) (y3 - 16));
             if ((v & 0x1000000) && v == 4) {
-                data_ov000_020cad40->WriteTileValueFromTable(x, y3 - 16, data_ov000_020c7068[s + 6], 0);
-                data_ov000_020cad40->WriteTileValueFromTable(x + 16, y3 - 16, data_ov000_020c7068[s + 7], 0);
+                gTileMapView->WriteTileValueFromTable(x, y3 - 16, data_ov000_020c7068[s + 6], 0);
+                gTileMapView->WriteTileValueFromTable(x + 16, y3 - 16, data_ov000_020c7068[s + 7], 0);
             }
             y3 += n * 16;
             v = GetTileValueAt(x, y3);
             if ((v & 0x1000000) && (v & 0x1f) == 4) {
-                data_ov000_020cad40->WriteTileValueFromTable(x, y3, data_ov000_020c7068[s], 0);
-                data_ov000_020cad40->WriteTileValueFromTable(x + 16, y3, data_ov000_020c7068[s + 1], 0);
+                gTileMapView->WriteTileValueFromTable(x, y3, data_ov000_020c7068[s], 0);
+                gTileMapView->WriteTileValueFromTable(x + 16, y3, data_ov000_020c7068[s + 1], 0);
             }
         } else if (b == 2) {
             mUnk_00 = 1;
             y = y3;
             v = GetTileValueAt(x, (u16) (y3 - 16));
             if ((v & 0x1000000) && (v & 0x1f) == 4) {
-                data_ov000_020cad40->WriteTileValueFromTable(x, y3 - 16, data_ov000_020c7068[s + 6], 0);
-                data_ov000_020cad40->WriteTileValueFromTable(x + 16, y3 - 16, data_ov000_020c7068[s + 7], 0);
+                gTileMapView->WriteTileValueFromTable(x, y3 - 16, data_ov000_020c7068[s + 6], 0);
+                gTileMapView->WriteTileValueFromTable(x + 16, y3 - 16, data_ov000_020c7068[s + 7], 0);
             }
         } else if (a == 0) {
             y = y3;
@@ -2803,8 +2802,8 @@ void UnkStruct_020a6568::func_ov000_020a6568() {
             mUnk_00 = 0;
             v = GetTileValueAt(x, y3);
             if ((v & 0x1000000) && (v & 0x1f) == 4) {
-                data_ov000_020cad40->WriteTileValueFromTable(x, y3, data_ov000_020c7068[s], 0);
-                data_ov000_020cad40->WriteTileValueFromTable(x + 16, y3, data_ov000_020c7068[s + 1], 0);
+                gTileMapView->WriteTileValueFromTable(x, y3, data_ov000_020c7068[s], 0);
+                gTileMapView->WriteTileValueFromTable(x + 16, y3, data_ov000_020c7068[s + 1], 0);
             }
         }
         func_ov000_020a6b24();
@@ -2819,8 +2818,8 @@ void UnkStruct_020a6568::func_ov000_020a6568() {
         return;
     }
     do {
-        data_ov000_020cad40->WriteTileValueFromTable(x, y, 0, 0);
-        data_ov000_020cad40->WriteTileValueFromTable(x + 16, y, 0, 0);
+        gTileMapView->WriteTileValueFromTable(x, y, 0, 0);
+        gTileMapView->WriteTileValueFromTable(x + 16, y, 0, 0);
         y += 16;
     } while (--n);
 }
@@ -2899,8 +2898,8 @@ void UnkStruct_020a6568::func_ov000_020a62d0() {
         return;
     }
     do {
-        data_ov000_020cad40->WriteTileValueFromTable(x, (u32) y, 0, 0);
-        data_ov000_020cad40->WriteTileValueFromTable(x, y + 16, 0, 0);
+        gTileMapView->WriteTileValueFromTable(x, (u32) y, 0, 0);
+        gTileMapView->WriteTileValueFromTable(x, y + 16, 0, 0);
         x += 16;
     } while (--n);
 }
@@ -2983,12 +2982,12 @@ void UnkStruct_020a6568::func_ov000_020a5ed0() {
             mUnk_00 = 27;
             v = GetTileValueAt(x, e);
             if ((v & 0x1000000) && v == 28) {
-                data_ov000_020cad40->WriteTileValueFromTable(x, e, 120, 0);
+                gTileMapView->WriteTileValueFromTable(x, e, 120, 0);
             }
             v1 += n * 16;
             v = GetTileValueAt(x, v1);
             if ((v & 0x1000000) && (v & 0x1f) == 28) {
-                data_ov000_020cad40->WriteTileValueFromTable(x, v1, 119, 0);
+                gTileMapView->WriteTileValueFromTable(x, v1, 119, 0);
             }
         } else {
             if (f == 18) {
@@ -2997,7 +2996,7 @@ void UnkStruct_020a6568::func_ov000_020a5ed0() {
                 mUnk_00 = 26;
                 e = GetTileValueAt(x, g);
                 if ((e & 0x1000000) && (e & 0x1f) == 28) {
-                    data_ov000_020cad40->WriteTileValueFromTable(x, g, 119, 0);
+                    gTileMapView->WriteTileValueFromTable(x, g, 119, 0);
                 }
             }
             if (e == 16) {
@@ -3006,7 +3005,7 @@ void UnkStruct_020a6568::func_ov000_020a5ed0() {
                 mUnk_00 = 25;
                 v = GetTileValueAt(x, v1);
                 if ((v & 0x1000000) && (v & 0x1f) == 28) {
-                    data_ov000_020cad40->WriteTileValueFromTable(x, v1, 120, 0);
+                    gTileMapView->WriteTileValueFromTable(x, v1, 120, 0);
                 }
             }
         }
@@ -3020,7 +3019,7 @@ void UnkStruct_020a6568::func_ov000_020a5ed0() {
         return;
     }
     do {
-        data_ov000_020cad40->WriteTileValueFromTable(x, y, 0, 0);
+        gTileMapView->WriteTileValueFromTable(x, y, 0, 0);
         y += 16;
     } while (--n);
 }
@@ -3094,7 +3093,7 @@ void UnkStruct_020a6568::func_ov000_020a5cbc() {
         return;
     }
     do {
-        data_ov000_020cad40->WriteTileValueFromTable(x, (u32) y, 0, 0);
+        gTileMapView->WriteTileValueFromTable(x, (u32) y, 0, 0);
         x += 16;
     } while (--n);
 }
@@ -3194,8 +3193,8 @@ BOOL UnkStruct_020a521c::func_ov000_020a57dc() {
         }
         if (mUnk_04 == 1) {
             u16 r = func_ov000_020a5af8(39);
-            data_ov000_020cad40->WriteTileValueFromTable(x, y + 16, r, 0);
-            data_ov000_020cad40->WriteTileValueFromTable(x + 16, y + 16, r + 1, 0);
+            gTileMapView->WriteTileValueFromTable(x, y + 16, r, 0);
+            gTileMapView->WriteTileValueFromTable(x + 16, y + 16, r + 1, 0);
             return TRUE;
         }
     }
@@ -3227,8 +3226,8 @@ BOOL UnkStruct_020a521c::func_ov000_020a57dc() {
                 i = 37;
             }
             r = func_ov000_020a5af8(i);
-            data_ov000_020cad40->WriteTileValueFromTable(x, z, r, 0);
-            data_ov000_020cad40->WriteTileValueFromTable(x + 16, z, r + 1, 0);
+            gTileMapView->WriteTileValueFromTable(x, z, r, 0);
+            gTileMapView->WriteTileValueFromTable(x + 16, z, r + 1, 0);
             mUnk_02 += 16;
             mUnk_04--;
             return mUnk_04 <= 0;
@@ -3248,8 +3247,8 @@ BOOL UnkStruct_020a521c::func_ov000_020a57dc() {
         i = (v & 0x20) ? data_ov000_020c7020[k].mUnk_00 : data_ov000_020c7020[k].mUnk_02;
     }
     r = func_ov000_020a5af8(i);
-    data_ov000_020cad40->WriteTileValueFromTable(x, z, r, 0);
-    data_ov000_020cad40->WriteTileValueFromTable(x + 16, z, r + 1, 0);
+    gTileMapView->WriteTileValueFromTable(x, z, r, 0);
+    gTileMapView->WriteTileValueFromTable(x + 16, z, r + 1, 0);
     mUnk_02 += 16;
     mUnk_04--;
     return mUnk_04 <= 0;
@@ -3266,8 +3265,8 @@ BOOL UnkStruct_020a521c::func_ov000_020a56f8() {
             } else {
                 r = func_ov000_020a5af8(37);
             }
-            data_ov000_020cad40->WriteTileValueFromTable(x, mUnk_02, r, 0);
-            data_ov000_020cad40->WriteTileValueFromTable(b, mUnk_02, r + 1, 0);
+            gTileMapView->WriteTileValueFromTable(x, mUnk_02, r, 0);
+            gTileMapView->WriteTileValueFromTable(b, mUnk_02, r + 1, 0);
             mUnk_02 += 16;
             mUnk_04--;
         } while (mUnk_04 > 1);
@@ -3289,8 +3288,8 @@ void UnkStruct_020a521c::func_ov000_020a5610() {
         }
     }
     u16 r = func_ov000_020a5af8((v & 0x20) ? data_ov000_020c7100[k].mUnk_00 : data_ov000_020c7100[k].mUnk_02);
-    data_ov000_020cad40->WriteTileValueFromTable(x, mUnk_02, r, 0);
-    data_ov000_020cad40->WriteTileValueFromTable(x + 16, mUnk_02, r + 1, 0);
+    gTileMapView->WriteTileValueFromTable(x, mUnk_02, r, 0);
+    gTileMapView->WriteTileValueFromTable(x + 16, mUnk_02, r + 1, 0);
 }
 
 BOOL UnkStruct_020a521c::func_ov000_020a53b4() {
@@ -3324,8 +3323,8 @@ BOOL UnkStruct_020a521c::func_ov000_020a53b4() {
                 i = 45;
             }
             r = func_ov000_020a5af8(i);
-            data_ov000_020cad40->WriteTileValueFromTable(x, y, r, 0);
-            data_ov000_020cad40->WriteTileValueFromTable(x, y + 16, r + 1, 0);
+            gTileMapView->WriteTileValueFromTable(x, y, r, 0);
+            gTileMapView->WriteTileValueFromTable(x, y + 16, r + 1, 0);
             mUnk_00 += 16;
             mUnk_04--;
             return mUnk_04 <= 0;
@@ -3349,8 +3348,8 @@ BOOL UnkStruct_020a521c::func_ov000_020a53b4() {
         i = (v & 0x20) ? data_ov000_020c7010[k].mUnk_00 : data_ov000_020c7010[k].mUnk_02;
     }
     r = func_ov000_020a5af8(i);
-    data_ov000_020cad40->WriteTileValueFromTable(x, y, r, 0);
-    data_ov000_020cad40->WriteTileValueFromTable(x, y + 16, r + 1, 0);
+    gTileMapView->WriteTileValueFromTable(x, y, r, 0);
+    gTileMapView->WriteTileValueFromTable(x, y + 16, r + 1, 0);
     mUnk_00 += 16;
     mUnk_04--;
     return mUnk_04 < 0;
@@ -3372,16 +3371,16 @@ BOOL UnkStruct_020a521c::func_ov000_020a521c() {
     if (mUnk_04 == 0) {
         u32 r = func_ov000_020a5af8(47);
         if (mUnk_08 == 21 || mUnk_08 == 23) {
-            data_ov000_020cad40->WriteTileValueFromTable(mUnk_00, y, r, 0);
-            data_ov000_020cad40->WriteTileValueFromTable(mUnk_00, y + 16, r + 1, 0);
+            gTileMapView->WriteTileValueFromTable(mUnk_00, y, r, 0);
+            gTileMapView->WriteTileValueFromTable(mUnk_00, y + 16, r + 1, 0);
             return 1;
         }
     }
     u32 r = func_ov000_020a5af8(45);
     while (mUnk_04 > 1) {
-        data_ov000_020cad40->WriteTileValueFromTable(mUnk_00, y, r, 0);
+        gTileMapView->WriteTileValueFromTable(mUnk_00, y, r, 0);
         a = r + 1;
-        data_ov000_020cad40->WriteTileValueFromTable(mUnk_00, (s32) y + 16, a, 0);
+        gTileMapView->WriteTileValueFromTable(mUnk_00, (s32) y + 16, a, 0);
         mUnk_00 += 16;
         mUnk_04--;
     }
@@ -3409,8 +3408,8 @@ void UnkStruct_020a521c::func_ov000_020a5130() {
         d = data_ov000_020c7080[c].mUnk_02;
     }
     u16 e = func_ov000_020a5af8(d);
-    data_ov000_020cad40->WriteTileValueFromTable(mUnk_00, b, e, 0);
-    data_ov000_020cad40->WriteTileValueFromTable(mUnk_00, b + 16, e + 1, 0);
+    gTileMapView->WriteTileValueFromTable(mUnk_00, b, e, 0);
+    gTileMapView->WriteTileValueFromTable(mUnk_00, b + 16, e + 1, 0);
 }
 
 BOOL UnkStruct_020a521c::func_ov000_020a4f7c() {
@@ -3436,7 +3435,7 @@ BOOL UnkStruct_020a521c::func_ov000_020a4f7c() {
             } else {
                 e = 121;
             }
-            data_ov000_020cad40->WriteTileValueFromTable(b, f, e, 0);
+            gTileMapView->WriteTileValueFromTable(b, f, e, 0);
             mUnk_02 += 16;
             mUnk_04 -= 1;
             return mUnk_04 <= 0;
@@ -3459,7 +3458,7 @@ BOOL UnkStruct_020a521c::func_ov000_020a4f7c() {
     } else {
         e = data_ov000_020c7040[d].mUnk_02;
     }
-    data_ov000_020cad40->WriteTileValueFromTable(b, c, e, 0);
+    gTileMapView->WriteTileValueFromTable(b, c, e, 0);
     mUnk_02 += 16;
     mUnk_04 -= 1;
     return mUnk_04 <= 0;
@@ -3479,7 +3478,7 @@ BOOL UnkStruct_020a521c::func_ov000_020a4ee8() {
             } else {
                 c = 121;
             }
-            data_ov000_020cad40->WriteTileValueFromTable(b, mUnk_02, c, 0);
+            gTileMapView->WriteTileValueFromTable(b, mUnk_02, c, 0);
             mUnk_02 += 16;
             mUnk_04 -= 1;
         } while (mUnk_04 > 1);
@@ -3506,7 +3505,7 @@ void UnkStruct_020a521c::func_ov000_020a4e3c() {
     } else {
         d = data_ov000_020c7134[c].mUnk_02;
     }
-    data_ov000_020cad40->WriteTileValueFromTable(b, mUnk_02, d, 0);
+    gTileMapView->WriteTileValueFromTable(b, mUnk_02, d, 0);
 }
 
 BOOL UnkStruct_020a521c::func_ov000_020a4c54() {
@@ -3540,7 +3539,7 @@ BOOL UnkStruct_020a521c::func_ov000_020a4c54() {
                 g = 122;
             }
             e = func_ov000_020a5af8(g);
-            data_ov000_020cad40->WriteTileValueFromTable(f, c, e, 0);
+            gTileMapView->WriteTileValueFromTable(f, c, e, 0);
             mUnk_00 += 16;
             mUnk_04 -= 1;
             return mUnk_04 <= 0;
@@ -3563,7 +3562,7 @@ BOOL UnkStruct_020a521c::func_ov000_020a4c54() {
     } else {
         e = data_ov000_020c7030[d].mUnk_02;
     }
-    data_ov000_020cad40->WriteTileValueFromTable(b, c, e, 0);
+    gTileMapView->WriteTileValueFromTable(b, c, e, 0);
     mUnk_00 += 16;
     mUnk_04 -= 1;
     return mUnk_04 < 0;
@@ -3582,13 +3581,13 @@ BOOL UnkStruct_020a521c::func_ov000_020a4b50() {
     }
     if (mUnk_04 == 0) {
         if (mUnk_08 == 46 || mUnk_08 == 48) {
-            data_ov000_020cad40->WriteTileValueFromTable(mUnk_00, mUnk_02, 126, 0);
+            gTileMapView->WriteTileValueFromTable(mUnk_00, mUnk_02, 126, 0);
             return TRUE;
         }
     }
     if (mUnk_04 > 1) {
         do {
-            data_ov000_020cad40->WriteTileValueFromTable(mUnk_00, mUnk_02, 122, 0);
+            gTileMapView->WriteTileValueFromTable(mUnk_00, mUnk_02, 122, 0);
             mUnk_00 += 16;
             mUnk_04 -= 1;
         } while (mUnk_04 > 1);
@@ -3615,7 +3614,7 @@ void UnkStruct_020a521c::func_ov000_020a4aa4() {
     } else {
         d = data_ov000_020c70e0[c].mUnk_02;
     }
-    data_ov000_020cad40->WriteTileValueFromTable(mUnk_00, b, d, 0);
+    gTileMapView->WriteTileValueFromTable(mUnk_00, b, d, 0);
 }
 
 void func_ov000_020a4970(s32 a, s32 b, s32 c, s32 d, s32 e) {

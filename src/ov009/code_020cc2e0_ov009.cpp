@@ -214,7 +214,7 @@ s32 TitleMenu::TryInitOnCreate() {
         GX_SetBankForSubOBJ(256);
         LoadMenuTitleSubScreenFiles();
         LoadSubBg2Graphics();
-        func_ov000_020bd604();
+        LoadMenuCommonSubObjGraphics();
         a = 0;
         GXS_LoadBGPltt(&a, 0, 2);
         reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 1;
@@ -510,7 +510,7 @@ void TitleMenu::LoadMenuSelectSubScreenFiles() {
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
     LoadCompressedFileInto(0x79f, (void *) HW_DB_OBJ_VRAM);
     LoadCompressedFileInto(0x776, (void *) HW_DB_OBJ_PLTT);
-    func_ov000_020bd604();
+    LoadMenuCommonSubObjGraphics();
 }
 
 void TitleMenu::ResetSlotList() {
@@ -2705,9 +2705,9 @@ void Unk020dbbb0::InitVramLoadFilesAndEnterState(TitleMenu *a) {
     data_ov009_020dbba8 = a;
     data_ov009_020dbbb0 = this;
     data_ov009_020dbbac = this;
-    data_ov000_020cadb4[0] = 0x1000;
-    data_ov000_020cae1c[0] = 0;
-    data_ov000_020cad94[0] = 0;
+    gZoom[0] = 0x1000;
+    gViewLeft[0] = 0;
+    gViewTop[0] = 0;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x20e | 0x20e;
     GX_ResetBankForBG();
     GX_ResetBankForOBJ();
@@ -3569,8 +3569,8 @@ UnkStruct_020cc70c::~UnkStruct_020cc70c() {}
 
 void UnkStruct_020cc70c::func_ov009_020cc810() {
     func_02013bdc();
-    data_ov000_020cada4[0] = 0x100000;
-    data_ov000_020cad8c[0] = 0xc0000;
+    gViewWidth[0] = 0x100000;
+    gViewHeight[0] = 0xc0000;
     mUnk_00 = 0;
     mUnk_04 = 0;
     mUnk_08 = 1;
@@ -3736,8 +3736,7 @@ void UnkStruct_020cc2e0::func_ov009_020cc310() {
     s16 a = mAngle;
     u16 b = a;
     mUnk_04 = (mAmplitude * data_02080304[(b >> 4) * 2 + 1]) >> 12;
-    p->mVelocity = UnkStruct_02039208(data_ov000_020cae1c[0] & -0x1000,
-                                      -((data_ov000_020cad94[0] & -0x1000) + data_ov000_020cad8c[0] + mUnk_04), 0);
+    p->mVelocity = UnkStruct_02039208(gViewLeft[0] & -0x1000, -((gViewTop[0] & -0x1000) + gViewHeight[0] + mUnk_04), 0);
 }
 
 void UnkStruct_020cc2e0::func_ov009_020cc304() {

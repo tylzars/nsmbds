@@ -157,7 +157,7 @@ s32 Gasagoso::ReactToHazard() {
 }
 
 void Gasagoso::UpdateColliderByHeight() {
-    if (-data_ov000_020cad94[gCurrentSlot] < mPos.y) {
+    if (-gViewTop[gCurrentSlot] < mPos.y) {
         if (mIsColliderAdded != 0) {
             mCollider.func_ov000_020a4658();
             mIsColliderAdded = 0;

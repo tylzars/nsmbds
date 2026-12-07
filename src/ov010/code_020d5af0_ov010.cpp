@@ -57,14 +57,14 @@ s32 UnkStruct_02124814::TryInitOnCreate() {
     if (mKindNumber == 0x110) {
         record.mUnk_00 = mPos.x >> 12;
         record.mUnk_02 = 0;
-        data_ov000_020cad40->AddAttributeRect(&record, mContainingRectId, 1, (u8) ((initWord >> 8) & 0xf));
+        gTileMapView->AddAttributeRect(&record, mContainingRectId, 1, (u8) ((initWord >> 8) & 0xf));
     }
     if (mKindNumber == 0x111) {
         u8 v3 = (initWord >> 8) & 0xf;
         record.mUnk_00 = 0;
         record.mUnk_02 = mPos.x >> 12;
         record.mUnk_02 += (s16) ((initWord & 0xf00) >> 4);
-        data_ov000_020cad40->AddAttributeRect(&record, mContainingRectId, 2, v3);
+        gTileMapView->AddAttributeRect(&record, mContainingRectId, 2, v3);
     }
     if (data_ov000_020ca2ac != 0) {
         *data_ov000_020ca2ac |= 1;

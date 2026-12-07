@@ -105,7 +105,7 @@ BOOL BigIronBall::func_ov121_0218d850() {
         } else {
             mSpeedPerCall = 0;
         }
-        if (mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mContactFlags) != 0) {
+        if (mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags) != 0) {
             mVelocity.y = 0;
         }
         mUnk_1d0.func_01ffe778(0, 0);

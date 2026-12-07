@@ -67,13 +67,13 @@ BOOL UnkStruct_02162628::func_ov054_021624bc() {
         mUnk_40.x = v3;
         mUnk_40.y = v3;
         mUnk_40.z = v3;
-        mUnk_30.x = (v1->mPos.x & data_02085aa4) - 0x10000 - data_ov000_020cae1c[0];
+        mUnk_30.x = (v1->mPos.x & data_02085aa4) - 0x10000 - gViewLeft[0];
         {
             UnkStruct_02039208 v4 = func_ov011_0212bbdc(v1);
-            mUnk_30.y = v4.y + 0x8000 + data_ov000_020cad94[0];
+            mUnk_30.y = v4.y + 0x8000 + gViewTop[0];
         }
         v2.x = func_ov000_020be490() << 12;
-        v2.y = -(data_ov000_020cad8c[0] + 0x20000);
+        v2.y = -(gViewHeight[0] + 0x20000);
         v2.z = 0x200000;
         mUnk_04.func_0200abc4(&v2, (s32) &mUnk_30, 0x60000, 0x40);
         return 0;
@@ -87,8 +87,8 @@ BOOL UnkStruct_02162628::func_ov054_021624bc() {
 void UnkStruct_02162628::func_ov054_021623a0() {
     UnkStruct_02039208 v1(mUnk_30);
     if (mUnk_56 != 0) {
-        v1.x += data_ov000_020cae1c[0];
-        v1.y -= data_ov000_020cad94[0];
+        v1.x += gViewLeft[0];
+        v1.y -= gViewTop[0];
         if ((mUnk_50 & 0x8000) == 0) {
             u16 v3 = mUnk_54;
             UnkStruct_020391f8 v2;

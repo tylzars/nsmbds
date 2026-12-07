@@ -116,7 +116,7 @@ BOOL SegmentChain::TryFindCarried() {
     s32 ownerX;
     ReactiveObject *owner;
 
-    horizontalLimit = data_ov000_020cae1c[(s8) gCurrentSlot] + 0xa000;
+    horizontalLimit = gViewLeft[(s8) gCurrentSlot] + 0xa000;
     if (horizontalLimit > mPos.x) {
         return 0;
     }
@@ -247,7 +247,7 @@ s32 SegmentChain::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     UnkStruct_02039208 v1(mPos);
-    if (data_ov000_020cadb4[gCurrentSlot] != 0x1000) {
+    if (gZoom[gCurrentSlot] != 0x1000) {
         v1.x += 0x1000;
         v1.y -= 0x1000;
     }

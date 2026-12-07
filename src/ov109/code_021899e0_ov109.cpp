@@ -419,10 +419,10 @@ BOOL UnkStruct_0218ba40::IsAtPathEnd() {
 void UnkStruct_0218ba40::func_ov109_0218b43c() {
     UnkStruct_02039208 *v2 = &mEnds[0].mPos;
     UnkStruct_02039208 v1 = *v2;
-    data_ov000_020cad40->WriteTileValueFromTable(v1.x >> 12 & 0xffff, -v1.y >> 12 & 0xffff, 13, 0);
+    gTileMapView->WriteTileValueFromTable(v1.x >> 12 & 0xffff, -v1.y >> 12 & 0xffff, 13, 0);
     UnkStruct_02039208 *v3 = &mEnds[1].mPos;
     v1 = *v3;
-    data_ov000_020cad40->WriteTileValueFromTable(v1.x >> 12 & 0xffff, -v1.y >> 12 & 0xffff, 13, 0);
+    gTileMapView->WriteTileValueFromTable(v1.x >> 12 & 0xffff, -v1.y >> 12 & 0xffff, 13, 0);
     mUnk_408 = 0;
     mPendingReactions |= 0x2000;
 }
@@ -950,11 +950,11 @@ void UnkStruct_0218ba40::func_ov109_02189f60() {
     if (mPositions == NULL) {
         return;
     }
-    data_ov000_020cad40->WriteTileValueFromTable(mPositions[v1 + 1].mUnk_04 >> 12 & 0xffff,
-                                                 -mPositions[v1 + 1].mUnk_08 >> 12 & 0xffff, 0, 0);
+    gTileMapView->WriteTileValueFromTable(mPositions[v1 + 1].mUnk_04 >> 12 & 0xffff,
+                                          -mPositions[v1 + 1].mUnk_08 >> 12 & 0xffff, 0, 0);
     for (i = 0; i < v1 + 1; i++) {
-        data_ov000_020cad40->WriteTileValueFromTable(mPositions[i].mUnk_04 >> 12 & 0xffff,
-                                                     -mPositions[i].mUnk_08 >> 12 & 0xffff, 13, 0);
+        gTileMapView->WriteTileValueFromTable(mPositions[i].mUnk_04 >> 12 & 0xffff,
+                                              -mPositions[i].mUnk_08 >> 12 & 0xffff, 13, 0);
     }
 }
 
@@ -968,8 +968,8 @@ void UnkStruct_0218ba40::func_ov109_02189ec4() {
         return;
     }
     for (i = 0; i < v1 + 2; i++) {
-        data_ov000_020cad40->WriteTileValueFromTable(mPositions[i].mUnk_04 >> 12 & 0xffff,
-                                                     -mPositions[i].mUnk_08 >> 12 & 0xffff, 0, 0);
+        gTileMapView->WriteTileValueFromTable(mPositions[i].mUnk_04 >> 12 & 0xffff,
+                                              -mPositions[i].mUnk_08 >> 12 & 0xffff, 0, 0);
     }
 }
 

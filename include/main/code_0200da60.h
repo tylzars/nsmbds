@@ -17,7 +17,7 @@ public:
     virtual void func_0200e510();
 };
 
-extern s32 data_ov000_020cadb4[];
+extern s32 gZoom[];
 extern u8 data_0203ab68[];
 extern const u32 data_0202630c[2];
 extern u32 data_02087708;

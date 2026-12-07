@@ -1237,7 +1237,7 @@ void InitMainScreenLoadOverlaysAndFiles(void) {
     LoadFileTableToObjVramOnce(0xb);
     RunCallbacksAndSavePaletteState();
     data_02087710 = (Unk02087710 *) data_02087700;
-    data_ov000_020cad40->LoadFilesAndUploadBgPalettes();
+    gTileMapView->LoadFilesAndUploadBgPalettes();
     SetEmitterResourceFile((Unk02022cb4 *) LoadFileToHeapAndStoreCache(0x6cd));
     data_ov000_020ca8d4 = func_02009c64(0xc00e0797, 0);
     data_ov000_020ca8cc = func_02009c64(func_02017190(4), 0);

@@ -79,8 +79,8 @@ void UnkStruct_020076ac::func_02013c00(s32 a, s32 *b, s32 c, s32 d, s32 e) {
         SlotPlayer *o = GetObjectBySlot(h);
         UnkStruct_02039208 *q = &o->mPos;
         UnkStruct_02039208 t = *q;
-        s32 x = ((t.x - data_ov000_020cae1c[0] + 1) & -0x1000) + 0x8000;
-        s32 y = -(t.y + data_ov000_020cad94[0]);
+        s32 x = ((t.x - gViewLeft[0] + 1) & -0x1000) + 0x8000;
+        s32 y = -(t.y + gViewTop[0]);
 
         v1.x = x;
         v1.y = y;
@@ -115,8 +115,8 @@ void UnkStruct_020076ac::func_02013c00(s32 a, s32 *b, s32 c, s32 d, s32 e) {
         func_02013c00_inline(&v1, p);
     }
     if (e != 3 && e != 4) {
-        v1.x += data_ov000_020cada4[k] / 2;
-        v1.y += data_ov000_020cad8c[k] / 2;
+        v1.x += gViewWidth[k] / 2;
+        v1.y += gViewHeight[k] / 2;
     }
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     MTX_Concat43(&data_ov000_020caa54, &data_0208b6e8, &data_0208b6e8);

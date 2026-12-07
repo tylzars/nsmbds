@@ -60,7 +60,7 @@ BOOL UnkStruct_020d5240::func_ov010_020d561c(u8 slot) {
         *stepPointer = *stepPointer + 1;
         mUnk_412 = 1;
     } else if (*stepPointer != -1) {
-        mUnk_1d0.func_ov000_020aa990(0);
+        mUnk_1d0.RefreshContactFlags(0);
         if (mEndTimer != 0) {
             mEndTimer--;
             func_ov010_020d56b0();

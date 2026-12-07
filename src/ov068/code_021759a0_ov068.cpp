@@ -160,7 +160,7 @@ BOOL UnkStruct_02179194::func_ov068_0217731c(s32 a) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
-        mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mContactFlags);
+        mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
         func_ov000_02099040();
         if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
             mVelocity.y = 0;
@@ -228,7 +228,7 @@ BOOL UnkStruct_02179194::func_ov068_02176f04(s32 a) {
         ApproachTargetVelocityY();
         AdvancePositionByAngle();
         SlotPlayer *v4 = FindNearestSlotObject(&v2.mUnk_04, &v2.mUnk_08);
-        mUnk_1d0.func_ov000_020aa990(0);
+        mUnk_1d0.RefreshContactFlags(0);
         mUnk_1d0.func_01ffe778(0, 0);
         if ((mUnk_1d0.mContactFlags & 0xe000) != 0) {
             mUnk_57e = 1;
@@ -385,7 +385,7 @@ BOOL UnkStruct_02179194::func_ov068_02176914(s32 a) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
-        mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mContactFlags);
+        mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
         func_ov000_02099040();
         if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
             DecayVelocityOnGround(0x300, 0x800, 0x800);
@@ -421,7 +421,7 @@ BOOL UnkStruct_02179194::func_ov068_021767c0(s32 a) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
-        mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mContactFlags);
+        mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
         func_ov000_02099040();
         if (mUnk_581 == 0) {
             if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {

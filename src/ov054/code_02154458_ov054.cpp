@@ -109,8 +109,7 @@ BOOL UnkStruct_0216d030::func_ov054_02154b8c(UnkStruct_02039208 *a, Unk0216d030A
     q.mUnk_08 = b->mUnk_04;
     r.mUnk_08 = b->mUnk_0c;
     p.y = a->y + q.mUnk_08;
-    return (u32) (r.mUnk_08 * 2 - (p.y + r.mUnk_08 + data_ov000_020cad94[c])) >
-           (u32) (data_ov000_020cad8c[c] + r.mUnk_08 * 2);
+    return (u32) (r.mUnk_08 * 2 - (p.y + r.mUnk_08 + gViewTop[c])) > (u32) (gViewHeight[c] + r.mUnk_08 * 2);
 }
 
 BOOL UnkStruct_0216d030::func_ov054_02154b44() {

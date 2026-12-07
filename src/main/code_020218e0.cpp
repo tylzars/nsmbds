@@ -707,7 +707,7 @@ BOOL UnkStruct_02021e00::TryKeepRecord(Unk02021bf0 *b, s32 c) {
     Unk0204f4e0P *n = b->mUnk_08;
 
     while (n != NULL) {
-        if (func_ov000_020a6e70(n->mUnk_08.x + n->mUnk_38.x, n->mUnk_08.y + n->mUnk_38.y, 0, -1) == 0) {
+        if (IsInFlaggedTileOrBelowLimit(n->mUnk_08.x + n->mUnk_38.x, n->mUnk_08.y + n->mUnk_38.y, 0, -1) == 0) {
             n->mUnk_26 = n->mUnk_24;
         }
         n = n->mUnk_00;
@@ -727,7 +727,7 @@ BOOL UnkStruct_02021d78::TryKeepRecord(Unk02021bf0 *b, s32 c) {
         }
     }
     while (n != NULL) {
-        if (func_ov000_020a6e70(n->mUnk_08.x + n->mUnk_38.x, n->mUnk_08.y + n->mUnk_38.y, 0, -1) == 0) {
+        if (IsInFlaggedTileOrBelowLimit(n->mUnk_08.x + n->mUnk_38.x, n->mUnk_08.y + n->mUnk_38.y, 0, -1) == 0) {
             n->mUnk_26 = n->mUnk_24;
         }
         n = n->mUnk_00;

@@ -225,7 +225,7 @@ BOOL Bombhei::AdvanceMoveUntilWall(s32 handlerArg) {
         if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
             mVelocity.y = 0;
         }
-        mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mContactFlags);
+        mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
         func_ov000_02099040();
         if ((mUnk_1d0.mContactFlags & (0x15 << mFacing)) != 0) {
             SetCurrentFunc(func_ov042_0214bcec_inline32(), 0);
@@ -251,7 +251,7 @@ BOOL Bombhei::AdvanceFlipFacingAndRotate(s32 handlerArg) {
         if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
             mVelocity.y = 0;
         }
-        mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mContactFlags);
+        mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
         func_ov000_02099040();
         s16 yaw = mRotation.mUnk_06;
         if (yaw == data_ov000_020c4ec8[mFacing]) {
@@ -292,7 +292,7 @@ BOOL Bombhei::AdvanceMoveAndCountFuse(s32 handlerArg) {
                     StartSoundId(0x1bd, &mPos);
                 }
             }
-            mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mContactFlags);
+            mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
             func_ov000_02099040();
         }
         if (TryExpireFuse() != 0) {
@@ -336,7 +336,7 @@ BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
                 DecayVelocityOnGround(0x300, 0x800, 0x800);
             }
         }
-        mUnk_1d0.func_ov000_020aa990(contactBits);
+        mUnk_1d0.RefreshContactFlags(contactBits);
         func_ov000_02099040();
         if ((mUnk_1d0.mContactFlags & (0x15 << mFacing)) != 0) {
             mFacing ^= 1;
@@ -434,7 +434,7 @@ BOOL Bombhei::AdvanceMoveAndReverseAtWalls() {
         AdvancePositionByAngle();
         s32 contactBits = RefreshSurfaceVelocity();
         DecayVelocityOnGround(0x300, 0x800, 0x800);
-        mUnk_1d0.func_ov000_020aa990(contactBits);
+        mUnk_1d0.RefreshContactFlags(contactBits);
         func_ov000_02099040();
         u8 facingBit = mFacing;
         if ((mUnk_1d0.mContactFlags & (0x15 << facingBit)) != 0) {
@@ -506,9 +506,9 @@ BOOL Bombhei::AdvanceExplodeAndBreakTiles() {
             s32 l14 = cellIndex;
             s32 transientKind = 22;
             for (; cellIndex < 2; cellIndex++) {
-                s32 tileFlags = data_ov000_020cad40->GetTileFlagsForSlot(blockColumn, blockRow, gCurrentSlot);
+                s32 tileFlags = gTileMapView->GetTileFlagsForSlot(blockColumn, blockRow, gCurrentSlot);
                 if ((tileFlags & 0x1c0000) != 0) {
-                    data_ov000_020cad40->WriteTileValueFromTable(blockColumn, blockRow, l8, l8);
+                    gTileMapView->WriteTileValueFromTable(blockColumn, blockRow, l8, l8);
                     UnkStruct_02039208 piecePosition(blockColumn << 12, blockWorldY, 0x200000);
                     u32 initByte;
                     if ((tileFlags & 0x40000) != 0) {

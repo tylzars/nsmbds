@@ -179,8 +179,8 @@ BOOL BombMenbo::func_ov035_02142944() {
     u32 v4 = 0;
     p = func_ov035_021424fc(&a, &b);
     s8 v1 = p->mOwnerSlot;
-    s32 v2 = data_ov000_020cae1c[v1];
-    if (mPos.x < v2 || v2 + data_ov000_020cada4[v1] < mPos.x) {
+    s32 v2 = gViewLeft[v1];
+    if (mPos.x < v2 || v2 + gViewWidth[v1] < mPos.x) {
         v4 = 1;
     }
     s8 v3 = mCurrentFuncStep;
@@ -299,8 +299,8 @@ BOOL BombMenbo::func_ov035_02142568() {
                 u32 v4 = 0;
                 ReactiveObject *p = func_ov035_021424fc(&a, &b);
                 s8 v2 = p->mOwnerSlot;
-                s32 v3 = data_ov000_020cae1c[v2];
-                if (mPos.x < v3 || v3 + data_ov000_020cada4[v2] < mPos.x) {
+                s32 v3 = gViewLeft[v2];
+                if (mPos.x < v3 || v3 + gViewWidth[v2] < mPos.x) {
                     v4 = 1;
                 }
                 if (mUnk_4b5 != 0) {

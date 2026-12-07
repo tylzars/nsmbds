@@ -37,9 +37,9 @@ extern u8 data_02087634;
 extern u16 data_02087664[];
 extern const s16 data_020262ec[16];
 extern u32 data_02085aa4;
-extern s32 data_ov000_020cad94[];
-extern s32 data_ov000_020cada4[];
-extern s32 data_ov000_020cae1c[];
+extern s32 gViewTop[];
+extern s32 gViewWidth[];
+extern s32 gViewLeft[];
 
 extern "C" {
 void DC_StoreRange(const void *address, u32 size);
@@ -79,7 +79,7 @@ class UnkStruct_02039208 : public Unk02039208A {
 public:
     UnkStruct_02039208();
     s32 func_ov000_0209c590(UnkStruct_02039208 *b, s32 c, BOOL d);
-    BOOL func_ov000_020a6d3c(UnkStruct_02039208 *b);
+    BOOL TryFindTileTopBelow(UnkStruct_02039208 *b);
     void func_ov000_020aad00(u32 b);
     void func_ov008_020e0534();
     void CreateWithVelocityAtThis(UnkStruct_02039208 *b);

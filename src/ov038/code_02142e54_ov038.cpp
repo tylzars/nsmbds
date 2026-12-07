@@ -42,8 +42,8 @@ s32 UnkStruct_021434a4::func_ov038_021430a4(ReactiveObject *a) {
     UnkStruct_02039208 *r = &data_ov000_020caed8[v1];
     s32 v2 = r->x;
     u8 v3 = (v2 & 0x80000000) >> 31;
-    s32 v4 = data_ov000_020cada4[v1];
-    s32 v5 = data_ov000_020cae1c[v1];
+    s32 v4 = gViewWidth[v1];
+    s32 v5 = gViewLeft[v1];
     s32 v6 = v4 >> 1;
     v.x = v5 + v6;
     v.x = v.x + data_ov000_020c4ec4[v3] * (v6 + 0x20000);

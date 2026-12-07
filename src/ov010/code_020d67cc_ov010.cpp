@@ -295,7 +295,7 @@ s32 ScrollingQuadGrid::TryInitOnCreate() {
                 v10 = 0;
             }
             if (v10 == 0) {
-                data_ov000_020cad40->func_ov000_020b163c(v2);
+                gTileMapView->func_ov000_020b163c(v2);
             }
             mKind = 0;
             SetTextureOffsetFine(v1);
@@ -387,9 +387,9 @@ s32 ScrollingQuadGrid::TryInitOnCreate() {
     mQuadHeight = gQuadHeightByKind[mKind];
     mGridWidth = mQuadWidth * gColumnCountByKind[mKind];
     mGridHeight = mQuadHeight * gRowCountByKind[mKind];
-    s32 t1 = data_ov000_020cae1c[v2];
+    s32 t1 = gViewLeft[v2];
     mPos.x = MUL_FIXED12_ROUNDED(t1, mSlotPosScale.mUnk_04);
-    s32 t2 = -data_ov000_020cad94[v2];
+    s32 t2 = -gViewTop[v2];
     mPos.y = MUL_FIXED12_ROUNDED(t2, mSlotPosScale.mUnk_08);
     mDrawPos.z = 0x3ef000;
     mDrawPos.z = mDrawPos.z - (v3 << 12);
@@ -421,20 +421,20 @@ s32 ScrollingQuadGrid::TryInitOnCreate() {
     data_ov000_020cacb0 = v3;
     s32 v6 = mQuadWidth << 8;
     s32 m4 = -1;
-    s32 v7 = data_ov000_020cae1c[v2] - mPos.x;
+    s32 v7 = gViewLeft[v2] - mPos.x;
     if (v7 < 0) {
         v7 = v7 * m4;
     }
     while (v7 >= v6) {
         ComputePosX();
-        v7 = data_ov000_020cae1c[v2] - mPos.x;
+        v7 = gViewLeft[v2] - mPos.x;
         if (v7 < 0) {
             v7 = v7 * m4;
         }
     }
     s32 v8 = mQuadHeight << 8;
     s32 m5 = -1;
-    s32 t4 = data_ov000_020cad94[v2];
+    s32 t4 = gViewTop[v2];
     s32 w1 = t4 + mPos.y;
     s32 v9 = -w1;
     if (v9 < 0) {
@@ -442,7 +442,7 @@ s32 ScrollingQuadGrid::TryInitOnCreate() {
     }
     while (v9 >= v8) {
         ComputePosY();
-        t4 = data_ov000_020cad94[v2];
+        t4 = gViewTop[v2];
         w1 = t4 + mPos.y;
         v9 = -w1;
         if (v9 < 0) {
@@ -456,10 +456,10 @@ void ScrollingQuadGrid::ComputePosX() {
     s8 slotIndex = gCurrentSlot;
     s32 quadWidth = mQuadWidth;
     s64 tableValue;
-    tableValue = (s64) data_ov000_020cae1c[slotIndex];
+    tableValue = (s64) gViewLeft[slotIndex];
     mPos.x = (s32) (tableValue * mSlotPosScale.mUnk_04 + 0x800 >> 12);
     s32 quadSize = quadWidth << 8;
-    s32 distance = data_ov000_020cae1c[slotIndex] - (mPos.x + mQuadOffset.mUnk_04);
+    s32 distance = gViewLeft[slotIndex] - (mPos.x + mQuadOffset.mUnk_04);
     if (distance >= quadSize) {
         mQuadOffset.mUnk_04 += quadSize;
     } else if (distance <= -quadSize) {
@@ -473,10 +473,10 @@ void ScrollingQuadGrid::ComputePosY() {
     s32 slotIndex = (s8) gCurrentSlot;
     s32 quadHeight = mQuadHeight;
     s32 tableValue;
-    tableValue = data_ov000_020cad94[slotIndex];
+    tableValue = gViewTop[slotIndex];
     mPos.y = (s32) (-tableValue * (s64) mSlotPosScale.mUnk_08 + 0x800 >> 12);
     s32 quadSize = quadHeight << 8;
-    s32 distance = -(data_ov000_020cad94[slotIndex] + (mPos.y + mQuadOffset.mUnk_08));
+    s32 distance = -(gViewTop[slotIndex] + (mPos.y + mQuadOffset.mUnk_08));
     if (distance >= quadSize) {
         mQuadOffset.mUnk_08 += quadSize;
     } else if (distance <= -quadSize) {

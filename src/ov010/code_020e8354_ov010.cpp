@@ -98,7 +98,7 @@ BOOL ModelProjectile::AdvanceFourthKind() {
             CreateSecondEmitterAt(0x1b, emitterPos);
             CreateSecondEmitterAt(0x1c, emitterPos);
             CreateSecondEmitterAt(0x1d, emitterPos);
-            s32 emitterArgument = -0xa0000 - data_ov000_020cad94[gCurrentSlot];
+            s32 emitterArgument = -0xa0000 - gViewTop[gCurrentSlot];
             func_020220d8(0x1e, emitterPos, &emitterArgument);
             StartSoundId(0x177, &mPos);
             RemoveFromPool();
@@ -162,7 +162,7 @@ BOOL ModelProjectile::ApplyFourthKindContact() {
                 if (func_ov000_02098dd8(mPos.y, collider, object->mOwnerSlot) != 0) {
                     return 1;
                 }
-                s32 emitterArgument = -0xa0000 - data_ov000_020cad94[gCurrentSlot];
+                s32 emitterArgument = -0xa0000 - gViewTop[gCurrentSlot];
                 CreateSecondEmitterAt(0x1b, emitterPos);
                 CreateSecondEmitterAt(0x1c, emitterPos);
                 CreateSecondEmitterAt(0x1d, emitterPos);
@@ -176,9 +176,9 @@ BOOL ModelProjectile::ApplyFourthKindContact() {
 }
 
 s32 ModelProjectile::ClassifyContact() {
-    u32 contactBits = gModelProjectileContact.func_ov000_020a9090(&mPos, &mVelocity, &mUnk_b0, &data_ov010_02121e5c,
-                                                                  &data_ov010_02121e50, &data_ov010_02121e44,
-                                                                  &gModelProjectilePlacement, 0);
+    u32 contactBits = gModelProjectileContact.SetupFromPointers(&mPos, &mVelocity, &mUnk_b0, &data_ov010_02121e5c,
+                                                                &data_ov010_02121e50, &data_ov010_02121e44,
+                                                                &gModelProjectilePlacement, 0);
     if ((contactBits & 0x1f40) != 0) {
         return 1;
     }

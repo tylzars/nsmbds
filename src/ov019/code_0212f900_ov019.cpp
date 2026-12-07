@@ -167,15 +167,15 @@ void ScrollLimitTracker::Reset(ReactiveObject *a, s32 b, s32 c, s32 d, s32 e, s8
     }
     mOwner = a;
     mLimitIndex = f;
-    mLimitX = data_ov000_020cae1c[f];
+    mLimitX = gViewLeft[f];
     mTargetX = b + a->mPos.x;
     mTargetOffsetX = b;
     mSpeedX = c;
     mMaxSpeed = d;
     mSpeedPerCall = e;
     mReachedTarget = 0;
-    data_ov000_020cad40->StoreScrollLimit((s16) (mLimitX >> 12), 1);
-    data_ov000_020cad40->StoreScrollLimit((s16) ((mLimitX + data_ov000_020cada4[f]) >> 12), 0);
+    gTileMapView->StoreScrollLimit((s16) (mLimitX >> 12), 1);
+    gTileMapView->StoreScrollLimit((s16) ((mLimitX + gViewWidth[f]) >> 12), 0);
 }
 
 void ScrollLimitTracker::SetTargetOffsetX(s32 a) {
@@ -249,8 +249,8 @@ BOOL ScrollLimitTracker::Update() {
         }
     }
     mLimitX += mSpeedX + mOwner->mVelocity.x;
-    data_ov000_020cad40->StoreScrollLimit((s16) (mLimitX >> 12), 1);
-    data_ov000_020cad40->StoreScrollLimit((s16) ((mLimitX + data_ov000_020cada4[mLimitIndex]) >> 12), 0);
+    gTileMapView->StoreScrollLimit((s16) (mLimitX >> 12), 1);
+    gTileMapView->StoreScrollLimit((s16) ((mLimitX + gViewWidth[mLimitIndex]) >> 12), 0);
     return mReachedTarget;
 }
 
@@ -897,7 +897,7 @@ void Chorotank::UpdateTires() {
         mTirePos.func_ov000_020a0aac_inline(mTireVelocity);
         mRotation.mUnk_04 -= 0x200;
         mRotation.mUnk_08 += 0x400;
-        s32 v = -0x40000 - (data_ov000_020cad94[0] + data_ov000_020cad8c[0]);
+        s32 v = -0x40000 - (gViewTop[0] + gViewHeight[0]);
         if (mTirePos.y < v) {
             mTirePos.y = v;
             mDefeated |= 0x10;
@@ -1275,7 +1275,7 @@ void Chorotank::AdvanceBodyFallAway(s32 a) {
             mBodyPos[a].func_ov000_020a0aac_inline(mBodyVelocities[a]);
             mBodyRotations[a].mAngleX += data_ov019_02137114[a];
             mBodyRotations[a].mAngleZ += data_ov019_02137120[a];
-            s32 v = -0x40000 - (data_ov000_020cad94[0] + data_ov000_020cad8c[0]);
+            s32 v = -0x40000 - (gViewTop[0] + gViewHeight[0]);
             if (mBodyPos[a].y < v) {
                 mBodyPos[a].y = v;
                 mDefeated |= 1 << a;
@@ -1608,7 +1608,7 @@ void Chorotank::AdvanceChoropuBlownOff() {
     } else if (mChoropuCurrentFuncStep != -1 && (mDefeated & 8) == 0) {
         UpdateChoropuFallSpeed();
         mChoropuPos.func_ov000_020a0aac_inline(mChoropuVelocity);
-        s32 v = -0x40000 - (data_ov000_020cad94[0] + data_ov000_020cad8c[0]);
+        s32 v = -0x40000 - (gViewTop[0] + gViewHeight[0]);
         if (mChoropuPos.y < v) {
             mChoropuPos.y = v;
             mChoropuVelocity.y = 0;
@@ -1687,7 +1687,7 @@ void Chorotank::AdvanceChoropuDefeatFall() {
                 mChoropuPos.z = 0x1c0000;
             }
             mChoropuPos.func_ov000_020a0aac_inline(mChoropuVelocity);
-            s32 v = -0x40000 - (data_ov000_020cad94[0] + data_ov000_020cad8c[0]);
+            s32 v = -0x40000 - (gViewTop[0] + gViewHeight[0]);
             if (mChoropuPos.y < v) {
                 mChoropuPos.y = v;
                 mChoropuVelocity.y = 0;

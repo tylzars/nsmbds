@@ -94,7 +94,7 @@ extern UnkStruct_020391e8 data_0208b0b4[];
 extern Unk0201e1d4C data_0208b0cc[];
 
 extern "C" {
-s32 func_ov000_020b05ac(s32 a);
+s32 ClampZoom(s32 a);
 }
 
 Unk0201f184 *FindRectById(u32 a, s32 *b);

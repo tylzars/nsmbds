@@ -85,8 +85,8 @@ void UnkStruct_020a1d3c::func_ov054_0215e46c() {
     data_0208588c[0] = (Unk02003bf8E *) data_ov000_020ca8d4;
     data_ov000_020ca850 = 6;
     data_ov000_020ca84c = 0;
-    data_ov000_020cac90 = 1;
-    data_ov000_020cac84 = 1;
+    gTileMapViewEnabled = 1;
+    gTileMapViewVisible = 1;
     data_ov000_020ca2c0 = 0;
     if (data_02085a5c != 0) {
         u16 v6 = data_0208b168[0]->mUnk_04;
@@ -171,7 +171,7 @@ void UnkStruct_020a1d3c::func_ov054_0215e46c() {
         data_ov000_020caeb8[v8].z = v12;
         data_ov000_020caed8[v8].z = v9;
     }
-    data_ov000_020cad40 = (TileMapView *) func_02013188(0x12f, this, 0, 0);
+    gTileMapView = (TileMapView *) func_02013188(0x12f, this, 0, 0);
     data_ov000_020ca8d0 &= ~0x1000;
     s32 v13 = 0;
     if ((u8) (data_0208b168[0]->mUnk_02 & 0x20) != 0) {
@@ -209,7 +209,7 @@ void UnkStruct_020a1d3c::func_ov054_0215e46c() {
     }
     data_ov000_020caa38 = (UnkStruct_020a0edc *) func_02013188(0x13c, this, 0, 0);
     InitFogAndClearTables();
-    func_ov000_020a76e8();
+    NopAfterFogInit();
     data_02088f48.mUnk_00.SetupTransition(2, 0, 0);
     u8 v24 = data_0208b098[0];
     if ((u8) (v24 & 2) != 0) {
@@ -232,7 +232,7 @@ void UnkStruct_020a1d3c::func_ov054_0215e46c() {
             v25++;
         } while (v25 < 2);
     }
-    data_ov000_020cad40->ApplyRectsAndRefreshSlots();
+    gTileMapView->ApplyRectsAndRefreshSlots();
     func_ov010_020f9a38();
     ResetToonTable();
     s32 v26;

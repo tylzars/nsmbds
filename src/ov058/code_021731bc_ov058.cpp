@@ -38,8 +38,8 @@ s32 UnkStruct_021737bc::func_ov058_02173424(ReactiveObject *a) {
     s8 v2 = a->mOwnerSlot;
     UnkStruct_02039208 *v7 = &data_ov000_020caed8[v2];
     u8 v3 = (v7->x & 0x80000000) >> 31;
-    s32 v4 = data_ov000_020cada4[v2];
-    s32 v5 = data_ov000_020cae1c[v2] + (v4 >> 1);
+    s32 v4 = gViewWidth[v2];
+    s32 v5 = gViewLeft[v2] + (v4 >> 1);
     v1.x = v5;
     v1.x = v5 + data_ov000_020c4ec4[v3] * ((v4 >> 1) + 0x20000);
     v1.y = mPos.y;

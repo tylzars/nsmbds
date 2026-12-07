@@ -381,7 +381,7 @@ BOOL Bosspuku::AdvanceUntilBitSet(s32 a) {
     } else if (mCurrentFuncStep != -1) {
         if ((mUnk_334 & gFlags) != 0) {
             func_ov010_0211f2ec(GetObjectBySlot(0));
-            mViewLeftX = data_ov000_020cae1c[0];
+            mViewLeftX = gViewLeft[0];
             mViewRightX = mViewLeftX + 0x100000;
             data_ov000_020ca880 &= ~1;
             data_ov000_020ca898 &= ~0x10;
@@ -421,8 +421,8 @@ BOOL Bosspuku::AdvanceMoveBetweenLimits(s32 a) {
         }
         s32 t = mVelocity.x;
         if (mTargetVelocity.x == t) {
-            if ((t > 0 && data_ov000_020cae1c[r] + data_ov000_020cada4[r] - 0x30000 < mPos.x) ||
-                (t < 0 && data_ov000_020cae1c[r] + 0x30000 > mPos.x)) {
+            if ((t > 0 && gViewLeft[r] + gViewWidth[r] - 0x30000 < mPos.x) ||
+                (t < 0 && gViewLeft[r] + 0x30000 > mPos.x)) {
                 mTargetVelocity.x = -mTargetVelocity.x;
             }
         }

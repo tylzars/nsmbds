@@ -386,7 +386,7 @@ void UnkStruct_02126428::NudgeUpLight() {
 
 void UnkStruct_02126428::AdvanceStepsToLanding() {
     if (mStep == 0) {
-        if (mPos.y - 0x10000 <= -data_ov000_020cad94[GetObjectBySlot(gCurrentSlot)->mOwnerSlot]) {
+        if (mPos.y - 0x10000 <= -gViewTop[GetObjectBySlot(gCurrentSlot)->mOwnerSlot]) {
             mStep = 1;
         }
     } else if (mStep == 1) {

@@ -97,7 +97,7 @@ s32 UnkStruct_02188844::DrawObject() {
     s32 v6;
     UnkStruct_020030d8 *v2 = mPoints;
     UnkStruct_02039208 v1 = mPos;
-    if (data_ov000_020cadb4[gCurrentSlot] != 0x1000) {
+    if (gZoom[gCurrentSlot] != 0x1000) {
         v1.y -= 0x1000;
     }
     v5 = (v2->mUnk_04 - 0x2000) >> 8;

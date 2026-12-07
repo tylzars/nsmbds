@@ -184,7 +184,7 @@ BOOL UnkStruct_0216ded8::AdvanceWavePosition() {
 
 BOOL UnkStruct_0216ded8::func_ov054_0215b024(s32 a) {
     if (mKind == 3) {
-        data_ov000_020cad40->MarkTileChanged(mUnk_5dc.mUnk_04, mUnk_5dc.mUnk_08);
+        gTileMapView->MarkTileChanged(mUnk_5dc.mUnk_04, mUnk_5dc.mUnk_08);
     }
     if (func_ov054_0215acd0(a) == 0) {
         return 0;
@@ -268,7 +268,7 @@ BOOL UnkStruct_0216ded8::func_ov054_0215acd0(s32 a) {
 s32 UnkStruct_0216ded8::TryInitOnCreate() {
     mUnk_5dc.mUnk_04 = mPos.x >> 12;
     mUnk_5dc.mUnk_08 = -(mPos.y >> 12);
-    if (data_ov000_020cad40->IsTileChanged(mUnk_5dc.mUnk_04, mUnk_5dc.mUnk_08) != 0) {
+    if (gTileMapView->IsTileChanged(mUnk_5dc.mUnk_04, mUnk_5dc.mUnk_08) != 0) {
         return 0;
     }
     if (func_v13(0x60, data_0208b720) == 0) {
@@ -350,7 +350,7 @@ void UnkStruct_0216ded8::func_ov054_0215a9ec() {
 
 u32 UnkStruct_0216ded8::func_ov054_0215a964() {
     u32 v1 = 0;
-    if (mUnk_608.func_ov000_020aa990(0) != 0) {
+    if (mUnk_608.RefreshContactFlags(0) != 0) {
         v1 |= 1;
     }
     if (mUnk_608.func_01fff93c(0) != 0) {

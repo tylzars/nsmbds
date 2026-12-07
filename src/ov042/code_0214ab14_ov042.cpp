@@ -103,8 +103,8 @@ BOOL ObjRotCannon::AdvanceCreateShotThenRotate(s32 segmentIndex) {
                 s32 verticalOffset = (segmentIndex << 16) + 0x8000;
                 shotPosition.y = mPos.y + verticalOffset;
                 shotPosition.z = 0;
-                if (shotPosition.y < -(data_ov000_020cad94[0] - 0x8000) &&
-                    -(data_ov000_020cad94[0] + data_ov000_020cad8c[0] + 0x8000) < shotPosition.y) {
+                if (shotPosition.y < -(gViewTop[0] - 0x8000) &&
+                    -(gViewTop[0] + gViewHeight[0] + 0x8000) < shotPosition.y) {
                     u8 shotFacingBit = (mFacing & segmentBit) >> segmentIndex;
                     TryCreateSmallShotBelowCount(&shotPosition, (shotFacingBit << 4) | 1, 10);
                 }
@@ -176,7 +176,7 @@ BOOL ObjRotCannon::AdvanceFallWithSpin(s32 segmentIndex) {
         s32 segmentBit = 1 << segmentIndex;
         u8 *maskPtr = &mBelowScreenMask;
         mBelowScreenMask = mBelowScreenMask & (u8) ~segmentBit;
-        if (mFallPositions[segmentIndex].y < -(data_ov000_020cad94[0] + data_ov000_020cad8c[0] + 0x40000)) {
+        if (mFallPositions[segmentIndex].y < -(gViewTop[0] + gViewHeight[0] + 0x40000)) {
             *maskPtr = *maskPtr | (u8) segmentBit;
         }
     }

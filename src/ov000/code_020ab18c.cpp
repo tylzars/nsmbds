@@ -470,7 +470,7 @@ void func_ov000_020aba48(TileContact *a) {
     }
 }
 
-BOOL func_ov000_020ab9ac(TileContact *a) {
+BOOL TryAddToParentLists(TileContact *a) {
     BOOL r;
     BOOL f;
     Unk020abcfc *p;

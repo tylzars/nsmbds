@@ -280,8 +280,8 @@ BOOL Projectile::AdvanceSlotKind() {
         UpdateVelocityY();
         contact->ResetResult();
         gProjectilePlacements[mPoolIndex].func_0201d954(0);
-        contact->func_ov000_020a9090(&mPos, &mVelocity, &mKind, &data_ov010_0212189c, &data_ov010_021218a8,
-                                     &data_ov010_021218b4, placement, 0);
+        contact->SetupFromPointers(&mPos, &mVelocity, &mKind, &data_ov010_0212189c, &data_ov010_021218a8,
+                                   &data_ov010_021218b4, placement, 0);
         UpdateTileDrawBits(&mPos);
         if (mPos.func_ov000_0209c590(&mPrevPos, 1, 1) == 2) {
             StartSoundId(0x125, &mPos);
@@ -557,8 +557,8 @@ BOOL Projectile::AdvanceKindThree() {
         UpdateVelocityY();
         contact->ResetResult();
         gProjectilePlacements[mPoolIndex].func_0201d954(0);
-        contact->func_ov000_020a9090(&mPos, &mVelocity, &mKind, &data_ov010_0212189c, &data_ov010_021218a8,
-                                     &data_ov010_021218b4, &gProjectilePlacements[mPoolIndex], 0);
+        contact->SetupFromPointers(&mPos, &mVelocity, &mKind, &data_ov010_0212189c, &data_ov010_021218a8,
+                                   &data_ov010_021218b4, &gProjectilePlacements[mPoolIndex], 0);
         if (mPos.func_ov000_0209c590(&mPrevPos, 1, 1) == 2) {
             StartSoundId(0x125, &mPos);
             CreateEmittersAndRemove();

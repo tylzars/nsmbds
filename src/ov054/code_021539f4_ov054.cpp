@@ -81,7 +81,7 @@ void UnkStruct_0216cef8::func_ov054_0215410c() {
     UnkStruct_02039208 *v6 = &v2->mPos;
     UnkStruct_02039208 v3 = *v6;
     v1.x = v3.x & data_02085aa4;
-    v1.y = -0x2000 - data_ov000_020cad94[0];
+    v1.y = -0x2000 - gViewTop[0];
     s32 v4;
     s8 v5 = v2->mPower;
     if (v5 == 0 || v5 == 4) {

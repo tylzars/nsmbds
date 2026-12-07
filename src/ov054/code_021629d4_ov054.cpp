@@ -191,7 +191,7 @@ BOOL WYougan::func_ov054_0216400c() {
                 }
                 mSlotScales[i].mUnk_08 = mSlotScales[i].mUnk_04;
                 mHiddenMask &= (u16) ~(1 << i);
-                if (mSlotPositions[i].mUnk_08 - 0x20000 > -data_ov000_020cad94[mUnk_d5b]) {
+                if (mSlotPositions[i].mUnk_08 - 0x20000 > -gViewTop[mUnk_d5b]) {
                     mHiddenMask |= (u16) (1 << i);
                 }
             }
@@ -233,9 +233,9 @@ void WYougan::SetupSlotAtOffset(s32 a) {
         v2 = 0x8000;
     }
     u16 v8 = gSlotOffsetX[mOffsetIndex * 10 + a];
-    b = data_ov000_020cae1c[mUnk_d5b];
+    b = gViewLeft[mUnk_d5b];
     mSlotPositions[a].mUnk_04 = b + (v1->mVelocity.x << 5) + (v8 << 12);
-    mSlotPositions[a].mUnk_08 = v2 - data_ov000_020cad94[mUnk_d5b];
+    mSlotPositions[a].mUnk_08 = v2 - gViewTop[mUnk_d5b];
     ReactiveObject *v3 = (ReactiveObject *) FindNextObjectOfKind(0x24, 0);
     if (v3 != 0 && mContainingRectId == v3->mContainingRectId && mSlotPositions[a].mUnk_04 > v3->mPos.x - 0x20000) {
         mUnk_d54 |= (u16) (1 << a);
@@ -372,8 +372,7 @@ BOOL WYougan::func_ov054_021636f0() {
                     mUnk_48c[i].mUnk_14.mUnk_00 = v8;
                     mUnk_48c[i].mUnk_14.mUnk_04 = v7;
                     if ((u16) (mHiddenMask & v4) == 0) {
-                        if (mSlotPositions[i].mUnk_08 <
-                            -0x20000 - (data_ov000_020cad94[mUnk_d5b] + data_ov000_020cada4[mUnk_d5b])) {
+                        if (mSlotPositions[i].mUnk_08 < -0x20000 - (gViewTop[mUnk_d5b] + gViewWidth[mUnk_d5b])) {
                             mHiddenMask |= (u16) (1 << i);
                             mUnk_48c[i].func_ov000_020a4658();
                         }

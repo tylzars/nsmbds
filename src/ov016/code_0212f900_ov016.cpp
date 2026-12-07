@@ -602,7 +602,7 @@ BOOL SandWorm::AdvanceUntilFlag() {
             StartShakeOnMatchingSlots(7, mContainingRectId);
             mUnk_94c = 1;
             s16 h = (u16) ((mHomePos.x - 0x20000) >> 12);
-            data_ov000_020cad40->StoreScrollLimit(h, 1);
+            gTileMapView->StoreScrollLimit(h, 1);
         }
     }
     return 1;

@@ -114,8 +114,8 @@ void UnkStruct_021702c8::DrawQuadIfInRange() {
     if (mUnk_434 == 0) {
         return;
     }
-    s32 v2 = -data_ov000_020cad94[v1];
-    s32 v3 = v2 - data_ov000_020cad8c[v1];
+    s32 v2 = -gViewTop[v1];
+    s32 v3 = v2 - gViewHeight[v1];
     if (mOffsetPosition.y < v3) {
         return;
     }
@@ -162,7 +162,7 @@ void UnkStruct_021702c8::DrawIfSetAndNotBelowBound() {
     v1.x = v3;
     v1.z = v5;
     v1.y += 0x2000;
-    if (mOffsetPosition.y < -0x50000 - (data_ov000_020cad94[v2] + data_ov000_020cad8c[v2])) {
+    if (mOffsetPosition.y < -0x50000 - (gViewTop[v2] + gViewHeight[v2])) {
         return;
     }
     G3_LoadMtx43(v6);
@@ -279,12 +279,12 @@ void UnkStruct_021702c8::func_ov054_02165768() {
     mUnk_428 = 0;
     mUnk_43c = 0;
     mUnk_438 = 0;
-    mUnk_440 = data_ov000_020cae1c[v2];
+    mUnk_440 = gViewLeft[v2];
     mUnk_444 = 0;
     mUnk_47a = 0;
     mHoldTimer = 0;
     mUnk_480 = 0;
-    mUnk_45c = data_ov000_020cae1c[v2];
+    mUnk_45c = gViewLeft[v2];
     if ((v1 & 0xff000000) != 0) {
         SetState(2);
     } else if (data_ov000_020ca2cc.mUnk_00 != 0) {
@@ -325,7 +325,7 @@ BOOL UnkStruct_021702c8::func_ov054_0216561c() {
     data_ov000_020cace0[v2] = 1;
     BOOL v3 = data_02085a84 != 0;
     if (v3 == 0) {
-        data_ov000_020cad40->func_ov000_020b163c(v2);
+        gTileMapView->func_ov000_020b163c(v2);
     }
     mUnk_434 = (u16) ((v1 >> 16) & 0xff);
     data_ov000_020cacf0 = mUnk_434;
@@ -361,7 +361,7 @@ BOOL UnkStruct_021702c8::func_ov054_02165458() {
     RequestEndIfOutOfBounds(2);
     if (data_02085a1c != 0 && mUnk_42c != 0 && data_ov000_020ca2cc.mUnk_00 == 0) {
         s32 v2 = gCurrentSlot;
-        mOffsetY = -(data_ov000_020cad94[v2] + data_ov000_020cad8c[v2]);
+        mOffsetY = -(gViewTop[v2] + gViewHeight[v2]);
         mOffsetY = mOffsetY - mPos.y;
     }
     return 1;
@@ -416,13 +416,13 @@ void UnkStruct_021702c8::func_ov054_0216511c() {
         BOOL v2 = data_02085a84 != 0;
         s32 v3;
         if (v2) {
-            s32 v4 = data_ov000_020cad94[1];
-            s32 v5 = data_ov000_020cad94[0];
+            s32 v4 = gViewTop[1];
+            s32 v5 = gViewTop[0];
             v3 = v5 < v4 ? -v4 : -v5;
         } else {
-            v3 = -data_ov000_020cad94[v1];
+            v3 = -gViewTop[v1];
         }
-        s32 v7 = v3 - data_ov000_020cad8c[v1];
+        s32 v7 = v3 - gViewHeight[v1];
         if (data_ov000_020cacd4[v1] >= 2) {
             if (data_ov000_020cacd4[v1] != 0x7f) {
                 if (v7 + 0x10000 < mOffsetPosition.y) {
@@ -619,8 +619,8 @@ BOOL UnkStruct_021702c8::AdvanceNormalState() {
     AdvanceState();
     if (mKindNumber == 0x119) {
         UnkStruct_02039208 v2;
-        v2.x = data_ov000_020cae1c[v1];
-        v2.x += data_ov000_020cada4[v1] >> 1;
+        v2.x = gViewLeft[v1];
+        v2.x += gViewWidth[v1] >> 1;
         v2.y = mOffsetPosition.y;
         v2.y -= 0x20000;
         v2.z = mOffsetPosition.z;
@@ -631,11 +631,11 @@ BOOL UnkStruct_021702c8::AdvanceNormalState() {
     if (mOffsetPosition.y + v3 >= 0x70000) {
         mOffsetPosition.y = 0x70000 - v3;
     }
-    s32 v4 = data_ov000_020cadb4[v1];
+    s32 v4 = gZoom[v1];
     mScale.x = v4;
     mScale.y = v4;
     mScale.z = v4;
-    s32 v5 = data_ov000_020cae1c[v1];
+    s32 v5 = gViewLeft[v1];
     if (data_ov000_020cacdc[v1] == 0) {
         mUnk_45c = v5;
     } else {
@@ -666,7 +666,7 @@ void UnkStruct_021702c8::func_ov054_02164744() {
         mUnk_444 += v6;
         v5.x = data_ov000_020caf18[v1].mUnk_08 - mPos.x;
     } else {
-        mUnk_440 = data_ov000_020cae1c[v1];
+        mUnk_440 = gViewLeft[v1];
         mUnk_444 = 0;
     }
     mUnk_438 = data_ov000_020caf18[v1].mUnk_08;

@@ -90,7 +90,7 @@ extern UnkStruct_020a0edc *data_ov000_020caa38;
 extern s32 data_ov000_020caa3c;
 extern MtxFx43 data_ov000_020caa54;
 extern MtxFx43 data_0208b6e8;
-extern s32 data_ov000_020cada4[];
+extern s32 gViewWidth[];
 
 extern "C" {
 UnkStruct_02039208 *func_ov008_020e0528(void);

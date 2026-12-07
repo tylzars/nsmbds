@@ -195,8 +195,8 @@ BOOL UnkStruct_02148b1c::func_ov043_02147684(s32 a) {
         s32 v2[3];
         FindZoneRectById(0, v2);
         s32 v3 = v2[0] + v2[2];
-        data_ov000_020cad40->StoreScrollLimit((v2[0] << 4) >> 16, 1);
-        data_ov000_020cad40->StoreScrollLimit((v3 << 4) >> 16, 0);
+        gTileMapView->StoreScrollLimit((v2[0] << 4) >> 16, 1);
+        gTileMapView->StoreScrollLimit((v3 << 4) >> 16, 0);
         ResetFollowXAndHoldTimer();
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
@@ -461,8 +461,8 @@ BOOL UnkStruct_02148b1c::func_ov043_021481bc(s32 a) {
                     s32 v6[4];
                     FindZoneRectById(0, v6);
                     s32 v7 = v6[0] + v6[2];
-                    data_ov000_020cad40->StoreScrollLimit((v6[0] << 4) >> 16, 1);
-                    data_ov000_020cad40->StoreScrollLimit((v7 << 4) >> 16, 0);
+                    gTileMapView->StoreScrollLimit((v6[0] << 4) >> 16, 1);
+                    gTileMapView->StoreScrollLimit((v7 << 4) >> 16, 0);
                     mUnk_ac2 = 1;
                 }
             }

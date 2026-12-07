@@ -146,7 +146,7 @@ void UnkStruct_02189604::CreateContentAndSetPointValue() {
         func_ov000_0209e49c(&createPos, mContentKind, mStrikerSlot, contentFlags | (strikeCode << 18), 0, 0)->mUnk_004;
     SetPointValue(mStartPos.mUnk_04, mStartPos.mUnk_08, 1);
     if (mContentKind == 3) {
-        data_ov000_020cad40->MarkTileChanged(mTilePos.mUnk_04, mTilePos.mUnk_08);
+        gTileMapView->MarkTileChanged(mTilePos.mUnk_04, mTilePos.mUnk_08);
     }
 }
 
@@ -390,7 +390,7 @@ s32 UnkStruct_02189604::TryInitOnCreate() {
     mTilePos.mUnk_08 = -(mPos.y >> 12);
     mStartPos.mUnk_04 = mPos.x;
     mStartPos.mUnk_08 = mPos.y;
-    if (data_ov000_020cad40->IsTileChanged(mTilePos.mUnk_04, mTilePos.mUnk_08) != 0) {
+    if (gTileMapView->IsTileChanged(mTilePos.mUnk_04, mTilePos.mUnk_08) != 0) {
         return FALSE;
     }
     if (func_v13(0x40, data_0208b720) == 0) {

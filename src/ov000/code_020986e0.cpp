@@ -741,7 +741,7 @@ BOOL ReactiveObject::AdvanceThrownReverseKeepSpeedState() {
     AdvanceVelocityY();
     AdvancePositionByAngle();
     RefreshSurfaceVelocity();
-    mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mContactFlags);
+    mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
     func_ov000_02099040();
     if (IsPushedIntoSurface()) {
         func_ov000_0209ab90(1, 0, 0x18000, mOwnerSlot);
@@ -786,7 +786,7 @@ BOOL ReactiveObject::func_v29() {
     AdvanceVelocityY();
     AdvancePositionByAngle();
     RefreshSurfaceVelocity();
-    mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mContactFlags);
+    mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
     func_ov000_02099040();
     if (IsPushedIntoSurface()) {
         func_ov000_0209ab90(1, 0, 0x18000, mOwnerSlot);
@@ -931,7 +931,7 @@ BOOL ReactiveObject::AdvanceSlideState() {
     AdvancePositionByAngle();
     func_ov000_02099040();
     RefreshSurfaceVelocity();
-    mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mContactFlags);
+    mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
     if (IsPushedIntoSurface()) {
         s32 v1 = mOwnerSlot;
         func_ov000_0209ab90(1, 0, 0x18000, v1);
@@ -1142,7 +1142,7 @@ BOOL func_ov000_0209e7d0(u32 a, s32 b, u32 c, s32 d, u8 e, u8 f, s8 g, u8 h) {
         n = data_ov000_020c2010[c & 0x3f];
         c = data_ov000_020c20f0[c & 0x3f];
         if ((c == 15 || c == 31) && f == 0) {
-            data_ov000_020cad40->WriteTileValueFromTable(a >> 12, -(b >> 12), 0, 0x39);
+            gTileMapView->WriteTileValueFromTable(a >> 12, -(b >> 12), 0, 0x39);
             if (c == 15) {
                 func_ov000_0209eefc(a, b, e, 0, h, g, 0);
             } else {
@@ -1162,7 +1162,7 @@ BOOL func_ov000_0209e7d0(u32 a, s32 b, u32 c, s32 d, u8 e, u8 f, s8 g, u8 h) {
             }
         }
     } else if (d == 2) {
-        data_ov000_020cad40->WriteTileValueFromTable(a >> 12, -(b >> 12), 0, 0);
+        gTileMapView->WriteTileValueFromTable(a >> 12, -(b >> 12), 0, 0);
         func_ov000_0209eefc(a, b, e, 1, h, g, 0);
         return FALSE;
     } else {
@@ -1185,9 +1185,9 @@ BOOL func_ov000_0209e7d0(u32 a, s32 b, u32 c, s32 d, u8 e, u8 f, s8 g, u8 h) {
         }
     }
     if (((SlotPlayer *) p)->mPower == 4 && k3 == 0) {
-        data_ov000_020cad40->WriteTileValueFromTable(a >> 12, -(b >> 12), 0x13, n);
+        gTileMapView->WriteTileValueFromTable(a >> 12, -(b >> 12), 0x13, n);
     } else {
-        data_ov000_020cad40->WriteTileValueFromTable(a >> 12, -(b >> 12), 0, 0);
+        gTileMapView->WriteTileValueFromTable(a >> 12, -(b >> 12), 0, 0);
     }
     v.x = a;
     v.y = b;
@@ -1228,9 +1228,9 @@ BOOL func_ov000_0209e660(u32 a, s32 b, u32 c, s32 d, u8 e, s8 f, u8 g) {
         }
     }
     if (k == 0) {
-        data_ov000_020cad40->WriteTileValueFromTable(a >> 12, -(b >> 12), 0, n);
+        gTileMapView->WriteTileValueFromTable(a >> 12, -(b >> 12), 0, n);
     } else {
-        data_ov000_020cad40->WriteTileValueFromTable(a >> 12, -(b >> 12), 15, n);
+        gTileMapView->WriteTileValueFromTable(a >> 12, -(b >> 12), 15, n);
     }
     if (e != 2) {
         func_ov000_0209ee64(a, b, e, 1, g, f, w);
@@ -1246,7 +1246,7 @@ void func_ov000_0209e5a8(u32 a, u32 b, s32 c) {
         c = 3;
     }
     b &= -0x1000;
-    data_ov000_020cad40->WriteTileValueFromTable((a & -0x1000) >> 12, -((s32) b >> 12), 0, 0);
+    gTileMapView->WriteTileValueFromTable((a & -0x1000) >> 12, -((s32) b >> 12), 0, 0);
     UnkStruct_02039208 v;
     v.x = a & -0x1000;
     v.y = b;
@@ -1300,15 +1300,15 @@ void func_ov000_0209e2c8(u32 a, s32 b, s32 c) {
     v.y = b;
     v.z = 0;
     if (c == 0) {
-        data_ov000_020cad40->WriteTileValueFromTable(x >> 12, -(b >> 12), 0, 0);
+        gTileMapView->WriteTileValueFromTable(x >> 12, -(b >> 12), 0, 0);
         func_ov000_020a0b64(0x47, 0, &v, 0, 0, 0);
     } else {
         if (c == 2) {
             v.x = x - 0x10000;
             v.y = b;
         }
-        data_ov000_020cad40->WriteTileValueFromTable((u32) v.x >> 12, -(v.y >> 12), 0, 0);
-        data_ov000_020cad40->WriteTileValueFromTable((u32) (v.x + 0x10000) >> 12, -(v.y >> 12), 0, 0);
+        gTileMapView->WriteTileValueFromTable((u32) v.x >> 12, -(v.y >> 12), 0, 0);
+        gTileMapView->WriteTileValueFromTable((u32) (v.x + 0x10000) >> 12, -(v.y >> 12), 0, 0);
         func_ov000_020a0b64(0x48, 0, &v, 0, 0, 0);
     }
 }
@@ -2016,7 +2016,7 @@ void ReactiveObject::func_ov000_0209c7a0(UnkStruct_02039208 *a, s32 b) {
 }
 
 BOOL ReactiveObject::RefreshFallSlowdown(UnkStruct_02039208 *position, s32 normalAcceleration) {
-    if (func_ov000_020a6e70(position->x, position->y, 0, -1)) {
+    if (IsInFlaggedTileOrBelowLimit(position->x, position->y, 0, -1)) {
         mVerticalAcceleration = -0x100;
         if (mTargetVelocity.y < -0x1000) {
             mTargetVelocity.y = -0x1000;
@@ -2269,10 +2269,10 @@ BOOL func_ov000_0209bddc(Unk0209b040A *a, Unk0209b040B *b, s32 c) {
 
     f = data_0208b168[0]->mUnk_02;
     v2 = b->mUnk_06 << 4;
-    c5 = data_ov000_020cada4[c] >> 13;
-    c7 = data_ov000_020cad8c[c] >> 13;
-    c2 = c5 + (data_ov000_020cae1c[c] >> 12);
-    c4 = c7 + (data_ov000_020cad94[c] >> 12);
+    c5 = gViewWidth[c] >> 13;
+    c7 = gViewHeight[c] >> 13;
+    c2 = c5 + (gViewLeft[c] >> 12);
+    c4 = c7 + (gViewTop[c] >> 12);
     v1 = b->mUnk_04 << 4;
     halfV1 = v1 >> 1;
     k = a->mUnk_04 + b->mUnk_0a << 4;
@@ -2438,10 +2438,10 @@ void func_ov000_0209ba94(Unk0209b7e8A *a, s32 b, s32 c) {
 void func_ov000_0209b7e8(s32 a) {
     UnkStruct_02039208 l;
     Unk0209b7e8A q;
-    s32 v1 = data_ov000_020cad8c[a];
-    s32 v2 = data_ov000_020cada4[a];
-    s32 v3 = data_ov000_020cae1c[a];
-    s32 v4 = data_ov000_020cad94[a];
+    s32 v1 = gViewHeight[a];
+    s32 v2 = gViewWidth[a];
+    s32 v3 = gViewLeft[a];
+    s32 v4 = gViewTop[a];
     enum { M = -1, Z = 0, P = 1 } u = Z, v = Z;
     s32 f9;
     s32 f5;
@@ -2462,7 +2462,7 @@ void func_ov000_0209b7e8(s32 a) {
             p6 &= m >> 16;
         }
     }
-    if (data_ov000_020cadb4[a] != gPrevZoom[a]) {
+    if (gZoom[a] != gPrevZoom[a]) {
         q.mUnk_00 = p6;
         q.mUnk_04 = p1;
         q.mUnk_08 = p6;
@@ -2602,10 +2602,10 @@ void func_ov000_0209b320(s32 a) {
     s32 h0;
     s32 x1;
     s32 y1;
-    s32 v3 = data_ov000_020cad8c[a];
-    s32 v5 = data_ov000_020cada4[a];
-    s32 v4 = data_ov000_020cae1c[a] >> 12;
-    s32 v6 = data_ov000_020cad94[a] >> 12;
+    s32 v3 = gViewHeight[a];
+    s32 v5 = gViewWidth[a];
+    s32 v4 = gViewLeft[a] >> 12;
+    s32 v6 = gViewTop[a] >> 12;
     Unk0201ed98A r;
     u16 k;
     u16 h;
@@ -2749,10 +2749,10 @@ void func_ov000_0209b040(s32 a) {
     v1 = data_0208b1a0[t];
     v2 = gEntryFlagTable + data_0208b2a0[t];
     v3 = gEntryTimerTable + data_0208b2a0[t];
-    s32 v7 = data_ov000_020cad8c[a];
-    s32 v5 = data_ov000_020cada4[a];
-    s32 v4 = data_ov000_020cae1c[a] >> 12;
-    s32 v6 = data_ov000_020cad94[a] >> 12;
+    s32 v7 = gViewHeight[a];
+    s32 v5 = gViewWidth[a];
+    s32 v4 = gViewLeft[a] >> 12;
+    s32 v6 = gViewTop[a] >> 12;
     y1 = (v7 >> 12) + 32 + v6;
     y0 = v6 - 16;
     h0 = y1 - y0;
@@ -3739,7 +3739,7 @@ u32 ReactiveObject::func_ov000_020991f8() {
         mVelocity.y = r;
         r |= 1;
     }
-    if (mUnk_1d0.func_ov000_020aa990(v)) {
+    if (mUnk_1d0.RefreshContactFlags(v)) {
         r |= 2;
     }
     if (func_ov000_02099040()) {
@@ -3878,7 +3878,7 @@ BOOL ReactiveObject::TryRequestGroundPoundDive(ReactiveObject *other) {
 }
 
 BOOL func_ov000_02098dd8(s32 a, UnkStruct_020a4820 *b, s32 c) {
-    return -(a + b->mUnk_14.mUnk_04 - b->mUnk_14.mUnk_0c) < data_ov000_020cad94[c];
+    return -(a + b->mUnk_14.mUnk_04 - b->mUnk_14.mUnk_0c) < gViewTop[c];
 }
 
 void func_ov000_02098c78(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {

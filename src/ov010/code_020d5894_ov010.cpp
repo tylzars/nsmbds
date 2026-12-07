@@ -49,7 +49,7 @@ s32 UnkStruct_021246e8::TryInitOnCreate() {
     if (mKindNumber == 0x10e) {
         record.mUnk_14 |= 8;
     }
-    data_ov000_020cad40->AddAttributeRect(&record, mContainingRectId, 0, 0);
+    gTileMapView->AddAttributeRect(&record, mContainingRectId, 0, 0);
     if (data_ov000_020ca2ac != 0) {
         *data_ov000_020ca2ac |= 1;
     }

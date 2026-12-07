@@ -183,17 +183,17 @@ BOOL StartSeqArcIfWithinBounds(u32 seqArc, u32 index, UnkStruct_02039208 *positi
             s32 g = data_02085aa4;
 
             if (g == -1) {
-                f[0] = (position->x - data_ov000_020cae1c[gCurrentSlot]) >> 12;
+                f[0] = (position->x - gViewLeft[gCurrentSlot]) >> 12;
             } else {
                 s32 h = position->x & g;
-                s32 i = data_ov000_020cae1c[gCurrentSlot];
+                s32 i = gViewLeft[gCurrentSlot];
 
                 if (i > h) {
                     h += g + 1;
                 }
                 f[0] = (h - i) >> 12;
             }
-            f[1] = -(position->y + data_ov000_020cad94[gCurrentSlot]) >> 12;
+            f[1] = -(position->y + gViewTop[gCurrentSlot]) >> 12;
         }
         if (f[0] < gSoundBounds[0]) {
             return 0;
@@ -221,7 +221,7 @@ BOOL StartSeqArcIfWithinBounds(u32 seqArc, u32 index, UnkStruct_02039208 *positi
 }
 
 void RefreshSoundBounds(void) {
-    s64 a = data_ov000_020cadb4[gCurrentSlot];
+    s64 a = gZoom[gCurrentSlot];
 
     gSoundBounds[0] = (a * -128 + 0x800) >> 12;
     gSoundBounds[1] = (a * 0x17f + 0x800) >> 12;
@@ -427,7 +427,7 @@ void CreatePlayerHeapOrLoadSequences(void) {
     func_0204ef04();
     data_02088b5c = 0;
     if (data_02085a90 != -2) {
-        if (func_ov000_020ad01c(data_ov000_020cad40, data_0208b168[2]->mUnk_02) != 0) {
+        if (func_ov000_020ad01c(gTileMapView, data_0208b168[2]->mUnk_02) != 0) {
             if (CreatePlayerHeapAndSaveState() != 0) {
                 data_02088b5c = 1;
             }

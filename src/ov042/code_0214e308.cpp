@@ -315,7 +315,7 @@ BOOL UnkStruct_021526e0::func_ov042_02150f18() {
         ApproachTargetVelocityY();
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
-        mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mContactFlags);
+        mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
         func_ov000_02099040();
         if ((mUnk_5f0.mUnk_00 & 0xc0000000) != 0) {
             if (mUnk_1d0.mContactFlags != 0) {
@@ -327,7 +327,7 @@ BOOL UnkStruct_021526e0::func_ov042_02150f18() {
                 mUnk_1d0.SetBoundsFromObject(this, &mUnk_5fc, &mUnk_5f0, &mUnk_608, 0);
             }
         }
-        mIsInFlaggedTileOrBelowLimit = func_ov000_020a6e70(mPos.x, mPos.y + 0x6000, 0, -1);
+        mIsInFlaggedTileOrBelowLimit = IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, 0, -1);
         if (mIsInFlaggedTileOrBelowLimit != 0) {
             if (mWasInFlaggedTileOrBelowLimit == 0) {
                 if (mUnk_620 != 0) {
@@ -425,7 +425,7 @@ BOOL UnkStruct_021526e0::AdvanceMoveUntilWallOrTile() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
-        mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mContactFlags);
+        mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
         func_ov000_02099040();
         if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
             mVelocity.y = 0;
@@ -454,7 +454,7 @@ BOOL UnkStruct_021526e0::AdvanceMoveUntilWallOrTile() {
                 }
             }
         }
-        if (func_ov000_020a6e70(mPos.x, mPos.y + 0x6000, 0, -1) != 0) {
+        if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, 0, -1) != 0) {
             SetCurrentFunc(func_ov042_0214e308_inline32());
             return 1;
         }
@@ -513,7 +513,7 @@ BOOL UnkStruct_021526e0::AdvanceUpsideDownUntilRecovered() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
-        mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mContactFlags);
+        mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
         func_ov000_02099040();
         if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
             DecayVelocityOnGround(0x300, 0x800, 0x800);
@@ -526,7 +526,7 @@ BOOL UnkStruct_021526e0::AdvanceUpsideDownUntilRecovered() {
             mVelocity.x = -mVelocity.x;
             mTargetVelocity.x = -mTargetVelocity.x;
         }
-        if (func_ov000_020a6e70(mPos.x, mPos.y + 0x6000, 0, -1) != 0) {
+        if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, 0, -1) != 0) {
             SetCurrentFunc(func_ov042_0214e308_inline29());
             return 1;
         }
@@ -556,7 +556,7 @@ BOOL UnkStruct_021526e0::func_ov042_0215061c() {
             UnkStruct_020391e8 firstNearestOffset;
             SlotPlayer *firstNearestObject =
                 FindNearestSlotObject(&firstNearestOffset.mUnk_04, &firstNearestOffset.mUnk_08);
-            if (mUnk_1d0.func_ov000_020aa990(0) == 0) {
+            if (mUnk_1d0.RefreshContactFlags(0) == 0) {
                 StartSlideFromStriker((ReactiveObject *) firstNearestObject);
                 return 1;
             }
@@ -582,11 +582,11 @@ BOOL UnkStruct_021526e0::func_ov042_0215061c() {
         }
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        u32 contactFlags = mUnk_1d0.func_ov000_020aa990(0);
+        u32 contactFlags = mUnk_1d0.RefreshContactFlags(0);
         if (contactFlags != 0) {
             mVelocity.y = 0;
         }
-        if (func_ov000_020a6e70(mPos.x, mPos.y + 0x6000, 0, -1) != 0) {
+        if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, 0, -1) != 0) {
             SetCurrentFunc(func_ov042_0214e308_inline27());
             return 1;
         }
@@ -659,7 +659,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 BOOL UnkStruct_021526e0::AdvanceThrownReverseKeepSpeedState() {
     ReactiveObject::AdvanceThrownReverseKeepSpeedState();
-    if (func_ov000_020a6e70(mPos.x, mPos.y + 0x6000, 0, -1) != 0) {
+    if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, 0, -1) != 0) {
         StopBeingThrown();
         mBehaviorState = 0;
         SetCurrentFunc(func_ov042_0214e308_inline7());
@@ -670,7 +670,7 @@ BOOL UnkStruct_021526e0::AdvanceThrownReverseKeepSpeedState() {
 
 BOOL UnkStruct_021526e0::AdvanceSlideState() {
     ReactiveObject::AdvanceSlideState();
-    if (func_ov000_020a6e70(mPos.x, mPos.y + 0x6000, 0, -1) != 0) {
+    if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, 0, -1) != 0) {
         StopSlide();
         mBehaviorState = 0;
         SetCurrentFunc(func_ov042_0214e308_inline1());
@@ -793,12 +793,12 @@ BOOL UnkStruct_021526e0::AdvanceFlipFacingAndRotateYaw() {
             mVelocity.y = 0;
             AdvancePositionByAngle();
             RefreshSurfaceVelocity();
-            mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mContactFlags);
+            mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
             func_ov000_02099040();
             if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
                 mVelocity.y = 0;
             }
-            if (func_ov000_020a6e70(mPos.x, mPos.y + 0x6000, 0, -1) != 0) {
+            if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, 0, -1) != 0) {
                 SetCurrentFunc(func_ov042_0214e308_inline16());
                 return 1;
             }
@@ -813,7 +813,7 @@ BOOL UnkStruct_021526e0::AdvanceFlipFacingAndRotateYaw() {
             AdvanceVelocityY();
             AdvancePositionByAngle();
             RefreshSurfaceVelocity();
-            mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mContactFlags);
+            mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
             func_ov000_02099040();
             if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
                 mVelocity.y = 0;
@@ -822,7 +822,7 @@ BOOL UnkStruct_021526e0::AdvanceFlipFacingAndRotateYaw() {
                     mVelocity.y = 0x2000;
                 }
             }
-            if (func_ov000_020a6e70(mPos.x, mPos.y + 0x6000, 0, -1) != 0) {
+            if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, 0, -1) != 0) {
                 SetCurrentFunc(func_ov042_0214e308_inline13());
                 return 1;
             }
@@ -867,9 +867,9 @@ BOOL UnkStruct_021526e0::AdvanceRotatePitchDown() {
         ApproachTargetVelocityY();
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
-        mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mContactFlags);
+        mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
         func_ov000_02099040();
-        mIsInFlaggedTileOrBelowLimit = func_ov000_020a6e70(mPos.x, mPos.y + 0x6000, 0, -1);
+        mIsInFlaggedTileOrBelowLimit = IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, 0, -1);
         if (mIsInFlaggedTileOrBelowLimit != 0) {
             if (mWasInFlaggedTileOrBelowLimit == 0) {
                 if (mUnk_620 != 0) {
@@ -925,9 +925,9 @@ BOOL UnkStruct_021526e0::AdvanceRotatePitchUp() {
         ApproachTargetVelocityY();
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
-        mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mContactFlags);
+        mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
         func_ov000_02099040();
-        if (func_ov000_020a6e70(mPos.x, mPos.y + 0x6000, 0, -1) != 0) {
+        if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, 0, -1) != 0) {
             SetCurrentFunc(func_ov042_0214e308_inline26());
             return 1;
         }

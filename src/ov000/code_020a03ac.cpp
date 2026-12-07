@@ -338,7 +338,7 @@ UnkStruct_02039208 UnkStruct_020a0edc::ComputeCenterPos() {
 
 BOOL UnkStruct_020a0edc::func_ov000_020a06dc(UnkStruct_02039208 *a, u32 b) {
     s32 u = a->x;
-    s32 t = data_ov000_020cad94[b] + data_ov000_020cad8c[b];
+    s32 t = gViewTop[b] + gViewHeight[b];
     s32 v = mPos.y + u + 0x18000;
 
     return v + a->z < -t;

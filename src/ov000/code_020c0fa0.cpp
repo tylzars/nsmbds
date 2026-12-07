@@ -266,7 +266,7 @@ void func_ov000_020c164c(void) {
 }
 
 void func_ov000_020c15e8(void) {
-    func_ov000_020bd2e0();
+    UploadMenuOptionSubObjGraphics();
     data_ov000_020cc2b8 = 0;
     data_ov000_020cc2d4 = data_02085ad4[0];
     data_ov000_020cc2d0 = data_02088bdc.mUnk_33c.mUnk_08;
@@ -274,7 +274,7 @@ void func_ov000_020c15e8(void) {
 }
 
 void func_ov000_020c153c(void) {
-    func_ov000_020bd364();
+    Upload1PGameInSubObjGraphics();
     if ((data_02085acc & 0x20) != 0 || data_02085a9c == 16) {
         func_020c14e0_inline2(func_020c14e0_inline1() | 4);
     } else {

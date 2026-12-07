@@ -14,7 +14,7 @@
 #include "ov010/code_020cd7e0.h"
 
 static inline s32 func_ov010_020e51c8_inline(s32 slot) {
-    return data_ov000_020cae1c[slot];
+    return gViewLeft[slot];
 }
 
 static inline Vec3 *func_ov010_020e5920_inline(UnkStruct_02039208 *vector) {
@@ -605,7 +605,7 @@ void Transient::AdvanceUntilTimerOrChange() {
         mVelocity.y = 0xc00;
     }
     UpdatePos();
-    s32 verticalLimit = -data_ov000_020cad94[mSlotIndex];
+    s32 verticalLimit = -gViewTop[mSlotIndex];
     if (mKind == 8) {
         verticalLimit = verticalLimit - 0x8000;
     } else {
@@ -775,7 +775,7 @@ void Transient::AdvanceToCountPosition() {
         UnkStruct_02039208 destination;
         s32 currentSlot = gCurrentSlot;
         s32 viewLeft = func_ov010_020e51c8_inline(currentSlot);
-        s32 viewVerticalOffset = data_ov000_020cad94[currentSlot];
+        s32 viewVerticalOffset = gViewTop[currentSlot];
         s32 viewTop = -viewVerticalOffset;
         destination.x = gCountPositionXs[count - 1];
         destination.y = 0x20000;
@@ -801,8 +801,8 @@ void Transient::AdvanceToCountPosition() {
 void Transient::AdvanceFallOnScreen() {
     s32 currentSlot = gCurrentSlot;
     s32 viewTop;
-    s32 viewLeft = data_ov000_020cae1c[currentSlot];
-    viewTop = -data_ov000_020cad94[currentSlot];
+    s32 viewLeft = gViewLeft[currentSlot];
+    viewTop = -gViewTop[currentSlot];
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mUnk_a0 = 0;
@@ -848,7 +848,7 @@ void Transient::AdvanceFallInWorld() {
         UpdateVelocityY();
         UpdatePos();
         mUnk_a0 = mUnk_a0 + 1;
-        s32 viewVerticalOffset = data_ov000_020cad94[gCurrentSlot];
+        s32 viewVerticalOffset = gViewTop[gCurrentSlot];
         if (-(viewVerticalOffset + mPos.y) >= 0xe0000) {
             RemoveTransientFromPool(mPoolIndex);
         }

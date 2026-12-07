@@ -268,8 +268,8 @@ void UnkStruct_020cf544::func_ov010_020d0058() {
     if (mUnk_4f0 == 8) {
         v1 = 0;
     }
-    data_ov000_020cad40->WriteTileValueFromTable((mPos.x - 0x8000) >> 12, -((mPos.y + 0x10000) >> 12),
-                                                 data_ov010_02121458[v1], mUnk_41a);
+    gTileMapView->WriteTileValueFromTable((mPos.x - 0x8000) >> 12, -((mPos.y + 0x10000) >> 12), data_ov010_02121458[v1],
+                                          mUnk_41a);
     s32 v4 = mUnk_4ec;
     if (v4 == 15) {
         return;
@@ -332,7 +332,7 @@ BOOL UnkStruct_020cf544::func_ov010_020cff44() {
         mUnk_3f4.mUnk_08 = mUnk_3f4.mUnk_04;
         this->AdvancePosByVelocity();
         func_ov010_020d07e8();
-        mUnk_1d0.func_ov000_020aa990(0);
+        mUnk_1d0.RefreshContactFlags(0);
         mPos.x = mUnk_4c4.x + 0x8000;
         if (mUnk_400 >= mPos.y) {
             mPos.y = mUnk_400;
@@ -443,8 +443,8 @@ BOOL UnkStruct_020cf544::func_ov010_020cfb84() {
             mUnk_506 = mUnk_506 - 0x300;
             if (mUnk_506 < 0) {
                 mUnk_506 = 0;
-                data_ov000_020cad40->WriteTileValueFromTable((mPos.x - 0x8000) >> 12, -((mUnk_400 + 0x10000) >> 12), 1,
-                                                             mUnk_41a);
+                gTileMapView->WriteTileValueFromTable((mPos.x - 0x8000) >> 12, -((mUnk_400 + 0x10000) >> 12), 1,
+                                                      mUnk_41a);
                 this->RequestEnd();
             }
         }

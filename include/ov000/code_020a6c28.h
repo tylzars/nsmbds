@@ -49,7 +49,7 @@ public:
     u32 func_01fff93c(u32 b);
     u32 func_ov000_020a915c(s32 *a, u32 b);
     u32 func_ov000_020a917c();
-    u32 func_ov000_020aa990(u32 a);
+    u32 RefreshContactFlags(u32 a);
     u32 GetSlopeDirectionAngle(u8 b);
     u32 func_ov000_020a8198();
     u32 func_ov000_020a83ac();
@@ -63,8 +63,8 @@ public:
     void func_ov000_020a8de8(UnkStruct_020391e8 *a);
     void func_ov000_020a9030(u8 a, u8 b);
     void func_ov000_020a9058(u8 a, u8 b);
-    u32 func_ov000_020a9090(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s8 *c, const Unk0216c014 *d,
-                            const Unk0216c014 *e, const Unk0216c014 *f, UnkStruct_0201d9b8 *g, u8 h);
+    u32 SetupFromPointers(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s8 *c, const Unk0216c014 *d,
+                          const Unk0216c014 *e, const Unk0216c014 *f, UnkStruct_0201d9b8 *g, u8 h);
     u32 func_ov000_020a91dc(s32 a, s32 b, s32 c, s32 d);
     u32 func_ov000_020a92c0(Unk020a94c8D *a);
     u32 func_ov000_020a9a58(Unk020a94c8D *a);
@@ -90,7 +90,7 @@ public:
     void func_ov000_020aaae4();
     void func_ov000_020aab18();
     void func_ov000_020aab44();
-    void func_ov000_020aab70();
+    void NopHandler();
     BOOL func_ov000_020aabe4(u32 a);
     u32 func_ov000_020aabfc(u32 a, u32 b);
     void SetBoundsFromObject(ReactiveObject *a, const Unk0216c014 *b, const Unk0216c014 *c, const Unk0216c014 *d,

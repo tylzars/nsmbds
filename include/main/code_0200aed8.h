@@ -28,9 +28,9 @@ struct Unk0212f62c {
 
 extern s32 gCurrentSlot;
 extern u32 data_ov000_020ca8d0;
-extern s32 data_ov000_020cad94[];
-extern s32 data_ov000_020cae1c[];
-extern s32 data_ov000_020cada4[];
+extern s32 gViewTop[];
+extern s32 gViewLeft[];
+extern s32 gViewWidth[];
 extern u32 data_02085aa4;
 extern u32 data_02087700;
 extern Unk0212f62c data_ov011_0212f62c[];

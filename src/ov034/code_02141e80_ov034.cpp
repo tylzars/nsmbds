@@ -161,7 +161,7 @@ BOOL NetNokonoko::func_ov034_02142aa0(s32 a) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         AdvancePosByVelocity();
-        if (mUnk_1d0.func_ov000_020aa990(0) != 0) {
+        if (mUnk_1d0.RefreshContactFlags(0) != 0) {
             mFacing = mFacing ^ 1;
             mPos.y = mPrevPos.y;
             mVelocity.y = -mVelocity.y;

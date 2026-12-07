@@ -354,7 +354,7 @@ BOOL SegmentChain::AdvanceUntilZoomMatchesMinCalls(s32 a) {
         u8 carriedSlot = mCarriedSlot;
         SlotPlayer *carried = (SlotPlayer *) mCarried;
         mTimer--;
-        if ((data_ov000_020cadb4[carriedSlot] == gPrevZoom[carriedSlot] || mTimer == 0) && mTimer <= 0x62) {
+        if ((gZoom[carriedSlot] == gPrevZoom[carriedSlot] || mTimer == 0) && mTimer <= 0x62) {
             carryPos.x += mPos.x;
             carryPos.y += mPos.y;
             carried->TryEnterCarriedStateAtPoint(this, &carryPos, mTiltAngle, mParams->mUnk_04);

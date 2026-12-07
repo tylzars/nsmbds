@@ -80,8 +80,8 @@ void UnkStruct_0216d620::func_ov054_02157768(s8 a) {
     UnkStruct_02039208 v2(0, 0, 0x80000);
     s32 b;
     u32 c;
-    v2.y = 0x10000 - data_ov000_020cad94[a];
-    s32 v3 = data_ov000_020cae1c[a] + (data_ov000_020cada4[a] >> 1);
+    v2.y = 0x10000 - gViewTop[a];
+    s32 v3 = gViewLeft[a] + (gViewWidth[a] >> 1);
     s32 v1 = 0;
     if (mUnk_414[a] == 0x42) {
         v1 = 4;
@@ -172,8 +172,8 @@ BOOL UnkStruct_0216d620::func_ov054_021573f0() {
         if (mUnk_426[0] != 0) {
             s8 v2 = mUnk_41c[0]->mOwnerSlot;
             UnkStruct_02039208 v3(0, 0, 0x80000);
-            v3.y = 0x10000 - data_ov000_020cad94[v2];
-            s32 v4 = data_ov000_020cae1c[v2] + (data_ov000_020cada4[v2] >> 1);
+            v3.y = 0x10000 - gViewTop[v2];
+            s32 v4 = gViewLeft[v2] + (gViewWidth[v2] >> 1);
             if (func_ov000_020a0bf8(this, mUnk_414[0]) < 6) {
                 u32 v7 = AdvanceRandomAndSetCaller() & 0x7fff;
                 a = v7 * 3 >> 15;

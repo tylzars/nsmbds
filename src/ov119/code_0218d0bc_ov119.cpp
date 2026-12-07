@@ -14,11 +14,11 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
     s32 v1 = mSegmentPos[0].x + 0x50000;
     s32 i;
     if (v1 < data_ov000_020cae60[0][1]) {
-        if (v1 > data_ov000_020cae1c[0] + data_ov000_020cada4[0]) {
-            data_ov000_020cad40->StoreScrollLimit((v1 << 4) >> 16, 0);
+        if (v1 > gViewLeft[0] + gViewWidth[0]) {
+            gTileMapView->StoreScrollLimit((v1 << 4) >> 16, 0);
         }
     } else {
-        data_ov000_020cad40->StoreScrollLimit(0, 0);
+        gTileMapView->StoreScrollLimit(0, 0);
     }
     if ((u16) (mUnk_3f4.mFlags & 8) == 0 && mUnk_2cd == 0) {
         mWaveCount++;

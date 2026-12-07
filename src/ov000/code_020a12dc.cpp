@@ -277,8 +277,8 @@ s32 UnkStruct_020a1d3c::Release() {
     }
     data_ov000_020ca850 = 0;
     data_ov000_020ca84c = 0;
-    data_ov000_020cac90 = 1;
-    data_ov000_020cac84 = 1;
+    gTileMapViewEnabled = 1;
+    gTileMapViewVisible = 1;
     data_02085aa4 = -1;
     data_02085aa8 = -1;
     data_02085a98 = 0;
@@ -480,7 +480,7 @@ void UnkStruct_020a1d3c::func_ov000_020a25ac() {
     {
         BOOL g = data_ov000_020ca880 == 0;
         if (g) {
-            if (data_ov000_020cad40->func_ov000_020ace0c()) {
+            if (gTileMapView->func_ov000_020ace0c()) {
                 data_ov000_020ca89c = 1;
                 data_ov000_020ca8a4 = 9;
                 func_ov000_020a163c(15, 0, data_ov000_020ca8cc);

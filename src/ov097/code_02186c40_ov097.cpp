@@ -150,7 +150,7 @@ BOOL UnkStruct_02188984::AdvanceNormalState() {
     for (; v1 < v2; v1++) {
         BOOL v3 = func_ov097_02186c40_inline(v1);
         if (!v3) {
-            mUnk_1d0.func_ov000_020aa990(0);
+            mUnk_1d0.RefreshContactFlags(0);
         }
         v1->AdvanceHandler();
     }

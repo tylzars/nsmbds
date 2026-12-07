@@ -143,7 +143,7 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 b) {
             GXS_LoadBGPltt(p, 0, 0x120);
             FreeBlockIfNotNull(p);
             MI_CpuCopy8((u8 *) (HW_DB_BG_PLTT + 0x102), (u8 *) (HW_DB_BG_PLTT + 0x100), 2);
-            func_ov000_020bd364();
+            Upload1PGameInSubObjGraphics();
         } else {
             reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x8e00;
             reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x8c00;
@@ -313,7 +313,7 @@ void SubScreenPanel::RefreshSlotPanel(s32 b) {
         mUnk_38[b] = data_ov000_020c2d70[v4];
         mUnk_3c[b] = data_ov000_020c2da8[v4] | ((b & 1) << 16);
         mUnk_10[b] = l.x;
-        mUnk_18[b] = -0x20000 - data_ov000_020cad94[b];
+        mUnk_18[b] = -0x20000 - gViewTop[b];
         v5 = gCurrentSlot;
         data_ov000_020cc0e0[b] = 4;
         data_ov000_020cc0e8[b] = 5;
@@ -719,7 +719,7 @@ void func_ov000_020bf150(s32 a) {
     UnkStruct_02039208 v5(*p);
     UnkStruct_02039208 v6(0, 0, 0);
     v6.x = v5.x & data_02085aa4;
-    v6.y = -0x2000 - data_ov000_020cad94[a];
+    v6.y = -0x2000 - gViewTop[a];
     i = a ^ 1;
     v2 = (s32) func_0202046c(a) - (s32) func_0202046c(i);
     if (v2 < 0) {

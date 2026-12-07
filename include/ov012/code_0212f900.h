@@ -97,7 +97,7 @@ extern s32 data_ov000_020ca8bc;
 extern s32 data_ov000_020ca8b4;
 extern u32 data_ov000_020ca8c0;
 class TileMapView;
-extern TileMapView *data_ov000_020cad40;
+extern TileMapView *gTileMapView;
 
 void func_ov012_0213085c(void);
 void func_ov012_02130860(void);

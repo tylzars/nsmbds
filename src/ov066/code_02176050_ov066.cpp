@@ -166,7 +166,7 @@ BOOL UnkStruct_02178b04::func_ov066_02178088(s32 a) {
     if (v3 == 0) {
         mUnk_3f4[1].StartAnimation(0, 0, 0x800, 0);
         mUnk_5e3 = 0;
-        if (mPos.x > data_ov000_020cae1c[v4] + (data_ov000_020cada4[v4] >> 1)) {
+        if (mPos.x > gViewLeft[v4] + (gViewWidth[v4] >> 1)) {
             mTargetVelocity.x = data_ov066_0217889c[1];
         } else {
             mTargetVelocity.x = data_ov066_0217889c[0];
@@ -191,7 +191,7 @@ BOOL UnkStruct_02178b04::func_ov066_02178088(s32 a) {
             if (mUnk_5e3 < 3) {
                 mUnk_5e3 = mUnk_5e3 + 1;
             }
-            if (mPos.x > data_ov000_020cae1c[v4] + (data_ov000_020cada4[v4] >> 1)) {
+            if (mPos.x > gViewLeft[v4] + (gViewWidth[v4] >> 1)) {
                 mTargetVelocity.x = data_ov066_0217889c[1];
             } else {
                 mTargetVelocity.x = data_ov066_0217889c[0];
@@ -606,14 +606,14 @@ BOOL UnkStruct_02178b04::func_ov066_02177260(s32 a) {
         ApproachTargetVelocityX();
         ApproachTargetVelocityY();
         AdvancePosByVelocity();
-        s32 v9 = data_ov000_020cae1c[mUnk_5e2];
+        s32 v9 = gViewLeft[mUnk_5e2];
         if (v9 > mPos.x) {
             mPos.x = v9;
             if (mVelocity.x < 0) {
                 mVelocity.x = 0;
             }
         } else {
-            s32 v10 = v9 + data_ov000_020cada4[mUnk_5e2];
+            s32 v10 = v9 + gViewWidth[mUnk_5e2];
             if (v10 < mPos.x) {
                 mPos.x = v10;
                 if (mVelocity.x > 0) {
@@ -629,7 +629,7 @@ BOOL UnkStruct_02178b04::func_ov066_02177260(s32 a) {
             }
         }
         s32 v12 = mUnk_5e2;
-        if (-data_ov000_020cad94[v12] < mPos.y + 0x10000) {
+        if (-gViewTop[v12] < mPos.y + 0x10000) {
             mPos.y = -0x10000 - data_ov000_020cad74[v12];
             if (mVelocity.y > 0) {
                 mVelocity.y = 0;
@@ -671,7 +671,7 @@ s32 UnkStruct_02178b04::TryInitOnCreate() {
     mCollider.func_ov000_020a46bc();
     if (mUnk_08 & 0x100) {
         s32 v3 = v2->mOwnerSlot;
-        mPos.x = data_ov000_020cae1c[v3] + MUL_FIXED12_ROUNDED(data_ov000_020cadb4[v3], 0x80000);
+        mPos.x = gViewLeft[v3] + MUL_FIXED12_ROUNDED(gZoom[v3], 0x80000);
         mFacing = 0;
         mScale.x = 1;
         mScale.y = 1;

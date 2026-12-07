@@ -27,7 +27,7 @@ extern s32 data_02085a90;
 extern void (*data_02085b18)(void);
 extern u16 data_0203bd34;
 class TileMapView;
-extern TileMapView *data_ov000_020cad40;
+extern TileMapView *gTileMapView;
 extern const u16 gDefaultToonTable[32];
 extern u32 data_02085bc0;
 extern s32 data_02085be4[];

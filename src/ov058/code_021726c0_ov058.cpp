@@ -65,8 +65,8 @@ BOOL Togepuku::func_ov058_02172dd8() {
         if (mUnk_2ca == 0) {
             s32 v3 = mVelocity.x;
             if (mTargetVelocity.x == v3) {
-                if ((v3 > 0 && data_ov000_020cae1c[v2] + data_ov000_020cada4[v2] - 0x40000 < mPos.x) ||
-                    (v3 < 0 && data_ov000_020cae1c[v2] + 0x40000 > mPos.x)) {
+                if ((v3 > 0 && gViewLeft[v2] + gViewWidth[v2] - 0x40000 < mPos.x) ||
+                    (v3 < 0 && gViewLeft[v2] + 0x40000 > mPos.x)) {
                     mTargetVelocity.x = -mTargetVelocity.x;
                     mUnk_4b6 = mUnk_4b6 + 1;
                     if ((mUnk_4b6 & 1) == 0) {

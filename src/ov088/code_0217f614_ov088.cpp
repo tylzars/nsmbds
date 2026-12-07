@@ -95,7 +95,7 @@ s32 UnkStruct_021822f4::func_ov088_02180168(s32 *a, s32 *b, s32 *c) {
                     }
                 }
             } else if (v4->mGroup == 2) {
-                if (v4->mUnk_1d0.func_ov000_020aa990(0) != 0) {
+                if (v4->mUnk_1d0.RefreshContactFlags(0) != 0) {
                     v4->mContactSide = ((v2->mUnk_28 - 0x3c000) >> 31) & 1;
                     v4->func_ov088_0217f734();
                 }

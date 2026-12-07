@@ -71,7 +71,7 @@ void UnkStruct_0216d9f4::func_ov054_0215914c() {
     UnkStruct_02039208 v1(mPos.x, mPos.y - 0x8000, 0);
     func_ov000_0209e49c(&v1, data_ov054_0216c120[mUnk_4ac], mUnk_4bc, mUnk_4ba << 18, 0, 0);
     if (mUnk_4ac == 3) {
-        data_ov000_020cad40->MarkTileChanged(mUnk_49c.mUnk_04, mUnk_49c.mUnk_08);
+        gTileMapView->MarkTileChanged(mUnk_49c.mUnk_04, mUnk_49c.mUnk_08);
     }
 }
 
@@ -326,7 +326,7 @@ s32 UnkStruct_0216d9f4::TryInitOnCreate() {
     }
     mUnk_49c.mUnk_04 = mPos.x >> 12;
     mUnk_49c.mUnk_08 = -(mPos.y >> 12);
-    if (data_ov000_020cad40->IsTileChanged(mUnk_49c.mUnk_04, mUnk_49c.mUnk_08) != 0) {
+    if (gTileMapView->IsTileChanged(mUnk_49c.mUnk_04, mUnk_49c.mUnk_08) != 0) {
         mUnk_4b8 = 1;
         mUnk_418 = 1;
         mEndBoundsSize.mUnk_04 = 0x1a0;

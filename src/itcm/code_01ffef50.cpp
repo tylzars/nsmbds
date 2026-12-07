@@ -118,7 +118,7 @@ u32 TileContact::func_01fff290(s32 b, s32 c, u32 d) {
     UnkStruct_02039208 u(m + 0x8000, n - 0x8000, 0);
     if (j >= 0x28 && j < 0x2b) {
         if (d & 0x200000) {
-            data_ov000_020cad40->QueueTileWriteWithTimer(j, h, i);
+            gTileMapView->QueueTileWriteWithTimer(j, h, i);
         }
     } else if (j & 0x20000) {
         if (d & 0x100000) {

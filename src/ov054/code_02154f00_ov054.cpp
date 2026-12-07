@@ -277,7 +277,7 @@ BOOL JumpStep::AdvanceThrownReverseKeepSpeedState() {
     AdvanceVelocityY();
     AdvancePositionByAngle();
     RefreshSurfaceVelocity();
-    mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mContactFlags);
+    mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
     func_ov000_02099040();
     if (IsPushedIntoSurface() != 0) {
         func_ov000_0209ab90(1, 0, 0x18000, mOwnerSlot);
@@ -337,7 +337,7 @@ void JumpStep::StopBeingCarried() {
 
 void JumpStep::StartBeingThrown() {
     RefreshSurfaceVelocity();
-    mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mContactFlags);
+    mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
     func_ov000_02099040();
 }
 

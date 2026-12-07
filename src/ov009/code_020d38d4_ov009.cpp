@@ -68,9 +68,9 @@ s32 UnkStruct_020daaec::TryInitOnCreate() {
     NNS_G3dGlbPolygonAttr(0, 0, 2, 0, 0x1c, 0x800);
     data_02085a74 = 1;
     data_02085a78 = 0;
-    s32 a = data_ov000_020cad94[0] & ~0xfff;
-    mCamTarget = UnkStruct_02039208(data_ov000_020cae1c[0] & ~0xfff, -(a + data_ov000_020cad8c[0]), 0);
-    SetOrthoProjection(data_ov000_020cad8c[0], 0, 0, data_ov000_020cada4[0]);
+    s32 a = gViewTop[0] & ~0xfff;
+    mCamTarget = UnkStruct_02039208(gViewLeft[0] & ~0xfff, -(a + gViewHeight[0]), 0);
+    SetOrthoProjection(gViewHeight[0], 0, 0, gViewWidth[0]);
     AdvanceOnExecute();
     return 1;
 }

@@ -367,7 +367,7 @@ void func_ov000_0209e2c8(u32 a, s32 b, s32 c);
 void func_ov000_0209e038(void);
 
 extern s32 data_02085a84;
-extern TileMapView *data_ov000_020cad40;
+extern TileMapView *gTileMapView;
 extern Unk0209dab8B data_ov000_020ca32c[];
 
 struct Unk0209b7e8A {

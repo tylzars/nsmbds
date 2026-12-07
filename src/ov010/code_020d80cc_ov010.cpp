@@ -146,7 +146,7 @@ void func_ov010_020d9cf0(UnkStruct_ov010_02125228 *self, ReactiveObject *a) {
 BOOL UnkStruct_ov010_02125228::func_ov010_020d9c78() {
     if (mUnk_444.mUnk_64 & 0x400000) {
         if (mKind == 0) {
-            data_ov000_020cad40->MarkTileChanged(mUnk_408.x >> 12, -(mUnk_408.y >> 12));
+            gTileMapView->MarkTileChanged(mUnk_408.x >> 12, -(mUnk_408.y >> 12));
         }
         this->RequestEnd();
         return 1;
@@ -346,7 +346,7 @@ BOOL UnkStruct_ov010_02125228::func_ov010_020d9634() {
                 mVelocity.x = 0;
             }
         }
-        if (mUnk_1d0.func_ov000_020aa990(0)) {
+        if (mUnk_1d0.RefreshContactFlags(0)) {
             mVelocity.y = -0x2000;
         }
         if (mUnk_1d0.func_01ffe778(0, 0)) {
@@ -650,7 +650,7 @@ BOOL UnkStruct_ov010_02125228::func_ov010_020d8b9c() {
                     mVelocity.x = 0;
                 }
             }
-            if (mUnk_1d0.func_ov000_020aa990(0)) {
+            if (mUnk_1d0.RefreshContactFlags(0)) {
                 mVelocity.y = -0x2000;
             }
             if (mUnk_1d0.func_01ffe778(0, 0)) {
@@ -726,7 +726,7 @@ s32 UnkStruct_ov010_02125228::TryInitOnCreate() {
         }
         s32 v4 = mUnk_408.y;
         s32 v5 = mUnk_408.x;
-        if (data_ov000_020cad40->IsTileChanged(v5 >> 12, -(v4 >> 12)) != 0) {
+        if (gTileMapView->IsTileChanged(v5 >> 12, -(v4 >> 12)) != 0) {
             *data_ov000_020ca2ac = *data_ov000_020ca2ac | 1;
             return 0;
         }

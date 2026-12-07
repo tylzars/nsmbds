@@ -674,7 +674,7 @@ void func_02006f6c(void) {
     WriteBgScrollRegisters();
     BuildAndUploadOam();
     if (data_0203bd34 == 3) {
-        data_ov000_020cad40->ApplyPendingScreenChanges();
+        gTileMapView->ApplyPendingScreenChanges();
     }
 }
 

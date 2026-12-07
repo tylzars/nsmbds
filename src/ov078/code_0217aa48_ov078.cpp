@@ -72,8 +72,8 @@ Process *UnkStruct_0217b4d4::func_ov078_0217ae78(ReactiveObject *a) {
     UnkStruct_02039208 v1;
     s32 v2 = a->mOwnerSlot;
     mUnk_41e = ((AdvanceRandomAndSetCaller() & 0x7fff) * 3) >> 15;
-    v1.x = data_ov000_020cae1c[v2] + data_ov000_020cada4[v2] + 0x30000;
-    v1.y = data_ov078_0217b2d4[mUnk_41e] - data_ov000_020cad94[v2];
+    v1.x = gViewLeft[v2] + gViewWidth[v2] + 0x30000;
+    v1.y = data_ov078_0217b2d4[mUnk_41e] - gViewTop[v2];
     v1.z = 0x80000;
     s32 v3 = v1.x + 0x10000;
     s32 v4 = v1.y + data_ov078_0217b2b0[mUnk_41e];

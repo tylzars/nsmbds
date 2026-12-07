@@ -15,7 +15,7 @@ typedef struct Unk020c26ac {
 
 extern const Unk020c26ac data_ov000_020c26ac[8][2];
 class TileMapView;
-extern TileMapView *data_ov000_020cad40;
+extern TileMapView *gTileMapView;
 
 #ifdef __cplusplus
 }

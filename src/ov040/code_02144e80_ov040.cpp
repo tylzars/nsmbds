@@ -174,7 +174,7 @@ BOOL KoopaKey::func_ov040_02145dec() {
 }
 
 BOOL KoopaKey::func_ov040_02145d04(u32 a) {
-    data_ov000_020cad40->WriteTileValueFromTable(mUnk_4b8.x >> 12, -mUnk_4b8.y >> 12, 0, 0);
+    gTileMapView->WriteTileValueFromTable(mUnk_4b8.x >> 12, -mUnk_4b8.y >> 12, 0, 0);
     func_ov000_0209ee64(mUnk_4b8.x, mUnk_4b8.y, 2, 1, 0, 3, 7);
     UnkStruct_02039208 b(mUnk_4b8);
     b.z = mPos.z;
@@ -211,9 +211,9 @@ BOOL KoopaKey::func_ov040_0214560c() {
                         mUnk_4b8.x = mUnk_4b8.x + 0x10000;
                         mUnk_4b8.y = mUnk_4b8.y + 0x40000;
                         if ((mUnk_08 & 1) != 0) {
-                            mUnk_50c = (data_ov000_020cae1c[0] + (data_ov000_020cada4[0] + 0xa0000)) & 0x0ffff000;
+                            mUnk_50c = (gViewLeft[0] + (gViewWidth[0] + 0xa0000)) & 0x0ffff000;
                         } else {
-                            mUnk_50c = (data_ov000_020cae1c[0] + data_ov000_020cada4[0]) & 0x0ffff000;
+                            mUnk_50c = (gViewLeft[0] + gViewWidth[0]) & 0x0ffff000;
                         }
                         if (mUnk_518 != 5) {
                             switch (mUnk_518) {
@@ -308,7 +308,7 @@ BOOL KoopaKey::func_ov040_0214560c() {
                 }
                 break;
             case 4:
-                if (data_ov000_020cae1c[0] >= mUnk_50c - 0x50000) {
+                if (gViewLeft[0] >= mUnk_50c - 0x50000) {
                     data_ov000_020ca8c0 &= ~0x40000;
                     if (func_020129b0() == 0) {
                         mUnk_530 = 5;
@@ -319,15 +319,15 @@ BOOL KoopaKey::func_ov040_0214560c() {
                 }
                 break;
             case 5:
-                if (data_ov000_020cae1c[0] >= mUnk_50c - 0x38000) {
+                if (gViewLeft[0] >= mUnk_50c - 0x38000) {
                     data_ov000_020ca8c0 |= 0x200000;
                     mUnk_530 = 6;
                 }
                 break;
             case 6:
-                if (mUnk_50c == data_ov000_020cae1c[0]) {
-                    data_ov000_020cad40->StoreScrollLimit((mUnk_50c << 4) >> 16, 1);
-                    data_ov000_020cad40->StoreScrollLimit((s16) ((mUnk_50c >> 12) + 0x100), 0);
+                if (mUnk_50c == gViewLeft[0]) {
+                    gTileMapView->StoreScrollLimit((mUnk_50c << 4) >> 16, 1);
+                    gTileMapView->StoreScrollLimit((s16) ((mUnk_50c >> 12) + 0x100), 0);
                     data_ov000_020cac80 = 1;
                     StartZoomChange(0xc00, 20, 0, 0);
                     mUnk_530 = 7;
@@ -432,20 +432,20 @@ s32 KoopaKey::TryInitOnCreate() {
     mFacing = func_ov000_0209acd4(this, &mPos);
     mUnk_49d = 0xff;
     if (mUnk_08 & 1) {
-        s32 v1 = data_ov000_020cae1c[0] << 4 >> 16;
-        data_ov000_020cad40->StoreScrollLimit(v1, 1);
-        data_ov000_020cad40->StoreScrollLimit((s16) (v1 + 0x100), 0);
+        s32 v1 = gViewLeft[0] << 4 >> 16;
+        gTileMapView->StoreScrollLimit(v1, 1);
+        gTileMapView->StoreScrollLimit((s16) (v1 + 0x100), 0);
         UnkStruct_02146aec *v2 = (UnkStruct_02146aec *) FindNextObjectOfKind(0x10a, 0);
         UnkStruct_02039208 *w = &v2->mPos;
         UnkStruct_02039208 a = *w;
-        a.x = (data_ov000_020cae1c[0] & 0x0ffff000) + 0xf0000;
+        a.x = (gViewLeft[0] & 0x0ffff000) + 0xf0000;
         v2->mPos = a;
         a.y = a.y - 0x10000;
-        a.x = (data_ov000_020cae1c[0] & 0x0ffff000) + 0x230000;
+        a.x = (gViewLeft[0] & 0x0ffff000) + 0x230000;
         func_ov000_020a0b64(0x72, 0x15, &a, 0, 0, 0);
-        u16 v3 = ((vu32) (data_ov000_020cae1c[0] << 4) >> 16) + 15 & 0xfff0;
-        u16 v4 = ((u32) (data_ov000_020cad94[0] << 4) >> 16) + 15 & 0xfff0;
-        data_ov000_020cad40->CopyTileRegion(v3 + 0x180, v4, 0, v4 + 0x100);
+        u16 v3 = ((vu32) (gViewLeft[0] << 4) >> 16) + 15 & 0xfff0;
+        u16 v4 = ((u32) (gViewTop[0] << 4) >> 16) + 15 & 0xfff0;
+        gTileMapView->CopyTileRegion(v3 + 0x180, v4, 0, v4 + 0x100);
     }
     mUnk_4a4 = FindNextObjectOfKind(0x72, 0)->mId;
     mUnk_510 = func_0204d6a8(mUnk_4a4)->mUnk_08;

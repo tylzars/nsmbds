@@ -72,7 +72,7 @@ Process *UnkStruct_0217b918::func_ov080_0217bd28(SlotPlayer *a) {
     UnkStruct_02039208 *v8 = &a->mPos;
     UnkStruct_02039208 v2(*v8);
     v1.x = a->mPos.x + 0x80000;
-    v1.y = data_ov080_0217d2e0[mUnk_40c & 3] - data_ov000_020cad94[v7];
+    v1.y = data_ov080_0217d2e0[mUnk_40c & 3] - gViewTop[v7];
     v1.z = 0x80000;
     s32 v4;
     if (v2.y >= -0x268000) {
@@ -80,7 +80,7 @@ Process *UnkStruct_0217b918::func_ov080_0217bd28(SlotPlayer *a) {
     } else {
         v4 = a->mPos.x;
     }
-    s32 v5 = data_ov080_0217d2d0[mUnk_40c & 3] - data_ov000_020cad94[v7];
+    s32 v5 = data_ov080_0217d2d0[mUnk_40c & 3] - gViewTop[v7];
     Process *v6 = func_ov000_020a0b64(0x75, 0x10000041, &v1, 0, 0, 0);
     v1.x = v4;
     v1.y = v5;

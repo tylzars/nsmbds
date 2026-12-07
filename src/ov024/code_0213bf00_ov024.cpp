@@ -163,7 +163,7 @@ u32 Karon::func_ov024_0213d1e8() {
         mVelocity.y = 0;
         v1 |= 1;
     }
-    if (mUnk_1d0.func_ov000_020aa990(0) != 0) {
+    if (mUnk_1d0.RefreshContactFlags(0) != 0) {
         v1 |= 2;
     }
     s32 a = 0;
@@ -310,7 +310,7 @@ void Karon::func_ov024_0213cd4c() {
         mUnk_680.y = 0;
         mUnk_680.z = 0;
     }
-    mUnk_564.func_ov000_020aa990(0);
+    mUnk_564.RefreshContactFlags(0);
     if (mUnk_564.func_01ffe778(0, 0) != 0) {
         mUnk_660.x = -mUnk_660.x;
     }
@@ -719,7 +719,7 @@ const s16 data_ov024_0213f0dc[2] = {0x2000, -0x2000};
 void Karon::ProcessExecuteResult(s32 a) {
     u8 v1 = data_ov000_020ca850 & mGroupMask;
     if (v1 == 0 && mEndRequested == 0) {
-        func_ov000_020ab9ac(&mUnk_564);
+        TryAddToParentLists(&mUnk_564);
     }
     ReactiveObject::ProcessExecuteResult(a);
 }

@@ -142,7 +142,7 @@ extern u8 data_ov000_020cac98;
 
 extern u8 data_ov000_020cc2b4;
 
-extern u8 *data_ov000_020cad04;
+extern u8 *gSecondPaletteTable;
 
 extern u8 *data_ov000_020cad10;
 
@@ -150,14 +150,14 @@ extern u32 *data_ov000_020cad28;
 
 extern u8 *data_ov000_020cad30;
 
-extern u16 *data_ov000_020cad3c;
+extern u16 *gPaletteCycleTable;
 
 extern u8 *data_ov000_020cad44;
 
 typedef struct Unk020cad48 Unk020cad48;
 extern Unk020cad48 *data_ov000_020cad48;
 
-extern u8 *data_ov000_020cad4c;
+extern u8 *gFirstPaletteTable;
 
 extern u32 data_ov000_020cbfc8;
 
@@ -184,16 +184,16 @@ extern u8 data_ov000_020cacd4[2];
 extern u16 data_ov000_020cad50[2];
 extern s32 data_ov000_020cad6c[2];
 extern s32 data_ov000_020cad74[2];
-extern s32 data_ov000_020cad94[2];
-extern s32 data_ov000_020cada4[2];
-extern s32 data_ov000_020cadb4[2];
+extern s32 gViewTop[2];
+extern s32 gViewWidth[2];
+extern s32 gZoom[2];
 extern s32 data_ov000_020cadc4[2];
 extern s32 data_ov000_020cadec[2];
 extern s32 data_ov000_020cadf4[2];
 extern u16 gMaterialAmbient;
 extern u16 gMaterialDiffuse;
-extern s32 data_ov000_020cae1c[2];
-extern s32 data_ov000_020cae24[2];
+extern s32 gViewLeft[2];
+extern s32 gZoomFactorMax[2];
 extern s32 data_ov000_020cc004[];
 extern u16 *data_ov000_020cae50[4];
 extern ReservedByte data_ov000_020cad84;

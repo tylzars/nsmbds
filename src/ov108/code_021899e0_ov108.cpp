@@ -364,7 +364,7 @@ BOOL Crasher::func_ov108_0218a150() {
             mVelocity.y = 0;
             SetCurrentFunc(&data_ov108_0218b030);
         }
-        if (mUnk_1d0.func_ov000_020aa990(v3) != 0) {
+        if (mUnk_1d0.RefreshContactFlags(v3) != 0) {
             mVelocity.y = -0x2000;
         }
         mUnk_1d0.func_01ffe778(0, 0);
