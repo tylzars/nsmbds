@@ -18,6 +18,13 @@
 
 inline Vector::Vector() {}
 
+static inline const Unk021792e4Fn &func_ov068_02177cb0_inline1();
+static inline const Unk021792e4Fn &func_ov068_02177cb0_inline2();
+
+static inline const Unk021792e4Fn &func_ov068_02177ba4_inline() {
+    return &TogeMetBody::func_ov068_02177ba4;
+}
+
 Process *func_ov068_021784c8(void) {
     return new TogeMetBody;
 }
@@ -74,7 +81,7 @@ s32 TogeMetBody::TryInitOnCreate() {
     mUnk_4a4.y = mUnk_4b4[mUnk_7b9].mY;
     mPos.x = mUnk_4b4[mUnk_7ba].mX;
     mPos.y = mUnk_4b4[mUnk_7ba].mY;
-    SetCurrentFunc(&TogeMetBody::func_ov068_02177cb0, 0);
+    SetCurrentFunc(func_ov068_02177cb0_inline1(), 0);
     return TRUE;
 }
 
@@ -110,6 +117,10 @@ const ColliderParams data_ov068_0217906c = {0x0, 0x8000, 0x6000, 0x6000, 0x4,
                                             0x0, 0x93,   0xfffc, 0x0,    func_ov000_02098c78};
 ProcessKindRecord data_ov068_021792c0 = {{func_ov068_021784c8, 0x93, 0xaa}, LoadTogeMetBodyNsbmdAndMetNsbca};
 s32 data_ov068_021792cc[4] = {0x1000, 0x0, -0x1000, 0x0};
+
+static inline const Unk021792e4Fn &func_ov068_02177cb0_inline1() {
+    return &TogeMetBody::func_ov068_02177cb0;
+}
 
 BOOL TogeMetBody::func_ov068_02177cb0(s32 a) {
     s8 v1 = mCurrentFuncStep;
@@ -180,7 +191,7 @@ BOOL TogeMetBody::func_ov068_02177ba4(s32 a) {
     } else if (v1 != -1) {
         mRotation.mAngleY = mRotation.mAngleY + data_ov000_020c4ed0[mUnk_7bc];
         if (mRotation.mAngleY == data_ov000_020c4ec8[mUnk_7bc]) {
-            SetCurrentFunc(&TogeMetBody::func_ov068_02177cb0, 0);
+            SetCurrentFunc(func_ov068_02177cb0_inline2(), 0);
             return TRUE;
         }
     }
@@ -209,12 +220,12 @@ s32 TogeMetBody::DrawObject() {
     return TRUE;
 }
 
-const s16 data_ov068_02178fe4[2] = {0x4000, -0x4000};
-const u8 data_ov068_02178fd4[4] = {0x3c, 0x4, 0x0, 0x0};
 const s16 data_ov068_02178fd8[2] = {0x300, -0x300};
+const s16 data_ov068_02178fe0[2] = {0xc00, -0xc00};
+const u8 data_ov068_02178fdc[4] = {0x0, 0x1, 0x2, 0x3};
+const s32 data_ov068_02178ffc[4] = {0x0, -0x8, 0x0, 0x8};
 const s32 data_ov068_0217900c[4] = {0x8, 0x0, -0x8, 0x0};
-const s32 data_ov068_0217901c[4] = {0x0, 0x1000, 0x0, -0x1000};
-const s32 data_ov068_0217905c[4] = {0x0, -0x7000, 0x0, 0x7000};
+const s32 data_ov068_0217903c[4] = {0x0, 0x8000, 0x11000, 0x8000};
 
 BOOL TogeMetBody::AdvanceNormalState() {
     u32 v1 = data_ov000_020ca2c0;
@@ -246,9 +257,13 @@ void TogeMetBody::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
         s32 v2 = a->mUnk_3c[4];
         s32 v1 = mVelocity.x;
         if ((v1 < 0 && v2 > 0) || (v1 > 0 && v2 < 0)) {
-            SetCurrentFunc(&TogeMetBody::func_ov068_02177ba4, 0);
+            SetCurrentFunc(func_ov068_02177ba4_inline(), 0);
         }
     }
+}
+
+static inline const Unk021792e4Fn &func_ov068_02177cb0_inline2() {
+    return &TogeMetBody::func_ov068_02177cb0;
 }
 
 BOOL LoadTogeMetBodyNsbmdAndMetNsbca(void) {
@@ -282,10 +297,10 @@ BOOL TogeMetBody::AdvanceSoundStartedFlightState() {
     return TRUE;
 }
 
-const u8 data_ov068_02178fdc[4] = {0x0, 0x1, 0x2, 0x3};
-const s16 data_ov068_02178fe0[2] = {0xc00, -0xc00};
-const s32 data_ov068_02178ffc[4] = {0x0, -0x8, 0x0, 0x8};
-const s32 data_ov068_0217902c[4] = {0x0, 0x8000, 0x0, -0x9000};
+const u8 data_ov068_02178fd0[4] = {0x4, 0x3c, 0x0, 0x0};
+const s16 data_ov068_02178fe4[2] = {0x4000, -0x4000};
+const s32 data_ov068_0217901c[4] = {0x0, 0x1000, 0x0, -0x1000};
+const s32 data_ov068_0217905c[4] = {0x0, -0x7000, 0x0, 0x7000};
 
 void TogeMetBody::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
     s16 v1 = mRotation.mAngleY;
@@ -295,6 +310,6 @@ void TogeMetBody::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
 
 s32 TogeMetBody::ReactToHazard() {}
 
-const u8 data_ov068_02178fd0[4] = {0x4, 0x3c, 0x0, 0x0};
-const s32 data_ov068_0217903c[4] = {0x0, 0x8000, 0x11000, 0x8000};
+const u8 data_ov068_02178fd4[4] = {0x3c, 0x4, 0x0, 0x0};
+const s32 data_ov068_0217902c[4] = {0x0, 0x8000, 0x0, -0x9000};
 const TileBoundsRecord data_ov068_02178ff0 = {0, 0, 0};

@@ -24,11 +24,43 @@ Process *func_ov118_0218dce0(void) {
     return new SavageLift;
 }
 
+static inline Unk0218fd9cFn func_ov118_0218d3b0_inline() {
+    return &SavageLift::func_ov118_0218d3b0;
+}
+
+static inline Unk0218fd9cFn func_ov118_0218d61c_inline() {
+    return &SavageLift::AdvanceVelocityUntilDistance;
+}
+
+static inline Unk0218fd9cFn func_ov118_0218d950_inline() {
+    return &SavageLift::func_ov118_0218d950;
+}
+
+static inline Unk0218fd9cFn func_ov118_0218d9f8_inline() {
+    return &SavageLift::func_ov118_0218d9f8;
+}
+
+static inline Unk0218fd9cFn func_ov118_0218d400_inline() {
+    return &SavageLift::AdvanceWaitTimer;
+}
+
+static inline Unk0218fd9cFn func_ov118_0218d470_inline() {
+    return &SavageLift::func_ov118_0218d470;
+}
+
+static inline Unk0218fd9cFn func_ov118_0218d70c_inline() {
+    return &SavageLift::func_ov118_0218d70c;
+}
+
 void SavageLift::AdvanceSequence() {
     static Unk0218fd9cFn kindHandlers[7] = {
-        &SavageLift::func_ov118_0218d3b0, &SavageLift::func_ov118_0218d9f8, &SavageLift::AdvanceVelocityUntilDistance,
-        &SavageLift::func_ov118_0218d470, &SavageLift::func_ov118_0218d70c, &SavageLift::func_ov118_0218d950,
-        &SavageLift::AdvanceWaitTimer};
+        func_ov118_0218d3b0_inline(),
+        func_ov118_0218d9f8_inline(),
+        func_ov118_0218d61c_inline(),
+        func_ov118_0218d470_inline(),
+        func_ov118_0218d70c_inline(),
+        func_ov118_0218d950_inline(),
+        func_ov118_0218d400_inline()};
     mSequenceTableIndex = mSequenceTableIndex + 1;
     SetCurrentFunc(kindHandlers[gSequenceTable[mSequenceTableIndex].mKind],
                    gSequenceTable[mSequenceTableIndex].mFuncArgument);

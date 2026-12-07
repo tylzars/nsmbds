@@ -15,6 +15,10 @@ inline Vector::Vector() {}
 
 static const s32 data_ov070_unused[2] = {0, 0};
 
+static inline const Unk02177634Fn &func_ov070_02176904_inline1();
+static inline const Unk02177634Fn &func_ov070_02176a58_inline1();
+static inline const Unk02177634Fn &func_ov070_02176904_inline2();
+
 static inline BOOL func_ov070_0217606c_inline(ReactiveObject *a) {
     SlotPlayer *p = (SlotPlayer *) a;
     return p->mInvulnerableTimer != 0 || p->mUnk_7c1 != 0;
@@ -125,6 +129,18 @@ void UnkStruct_02177634::func_ov070_02176af4() {
     mTargetVelocity.y = v3;
 }
 
+static inline const Unk02177634Fn &func_ov070_02176770_inline2() {
+    return &UnkStruct_02177634::func_ov070_02176770;
+}
+
+static inline const Unk02177634Fn &func_ov070_02176a58_inline3() {
+    return &UnkStruct_02177634::func_ov070_02176a58;
+}
+
+static inline const Unk02177634Fn &func_ov070_02176808_inline1() {
+    return &UnkStruct_02177634::func_ov070_02176808;
+}
+
 BOOL UnkStruct_02177634::func_ov070_02176a58(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
@@ -137,9 +153,9 @@ BOOL UnkStruct_02177634::func_ov070_02176a58(s32 a) {
         }
         if (mUnk_85a == 0) {
             if (mUnk_857 != 0) {
-                SetCurrentFunc(&UnkStruct_02177634::func_ov070_02176904, 0);
+                SetCurrentFunc(func_ov070_02176904_inline1(), 0);
             } else {
-                SetCurrentFunc(&UnkStruct_02177634::func_ov070_02176808, 0);
+                SetCurrentFunc(func_ov070_02176808_inline1(), 0);
             }
         }
     }
@@ -167,13 +183,25 @@ BOOL UnkStruct_02177634::func_ov070_02176904(s32 a) {
         } else if (mUnk_85a == 0) {
             mUnk_857 = mUnk_857 - 1;
             mUnk_85a = 0xc0;
-            SetCurrentFunc(&UnkStruct_02177634::func_ov070_02176a58, 0);
+            SetCurrentFunc(func_ov070_02176a58_inline1(), 0);
         }
     }
     return TRUE;
 }
 
 ProcessKindRecord data_ov070_02177620 = {{func_ov070_02176ed4, 0x6c, 0x7c}, LoadKeronpaAndKeronpaBodyFiles};
+
+static inline const Unk02177634Fn &func_ov070_02176770_inline1() {
+    return &UnkStruct_02177634::func_ov070_02176770;
+}
+
+static inline const Unk02177634Fn &func_ov070_02176a58_inline2() {
+    return &UnkStruct_02177634::func_ov070_02176a58;
+}
+
+static inline const Unk02177634Fn &func_ov070_02176808_inline2() {
+    return &UnkStruct_02177634::func_ov070_02176808;
+}
 
 BOOL UnkStruct_02177634::func_ov070_02176808(s32 a) {
     s8 v1 = mCurrentFuncStep;
@@ -257,7 +285,7 @@ s32 UnkStruct_02177634::TryInitOnCreate() {
     mUnk_859 = 8;
     mUnk_85a = 0x40;
     mCurrentFunc = 0;
-    SetCurrentFunc(&UnkStruct_02177634::func_ov070_02176a58, 0);
+    SetCurrentFunc(func_ov070_02176a58_inline2(), 0);
     func_ov070_02176c50();
     mUnk_857 = 4;
     mUnk_858 = 0;
@@ -286,11 +314,11 @@ BOOL UnkStruct_02177634::AdvanceNormalState() {
 }
 
 s32 UnkStruct_02177634::DrawObject() {
-    if (mCurrentFunc == &UnkStruct_02177634::func_ov070_02176808) {
+    if (mCurrentFunc == func_ov070_02176808_inline2()) {
         return TRUE;
     }
     RefreshDrawScale();
-    if (mCurrentFunc == &UnkStruct_02177634::func_ov070_02176a58 && mUnk_857 == 0 && mUnk_85a < 0x40 &&
+    if (mCurrentFunc == func_ov070_02176a58_inline3() && mUnk_857 == 0 && mUnk_85a < 0x40 &&
         ((mUnk_85a >> 2) & 1) != 0) {
         return TRUE;
     }
@@ -312,7 +340,7 @@ s32 UnkStruct_02177634::DrawObject() {
         mKeronpaBodyNsbmd.DrawWithScale(&v6);
         v3 = v3 - 0x1000;
     }
-    if (mCurrentFunc == &UnkStruct_02177634::func_ov070_02176904) {
+    if (mCurrentFunc == func_ov070_02176904_inline2()) {
         s32 v7 = mUnk_854 >> 4;
         s32 v8 = mUnk_85a - 1;
         s32 v9 = 0x1000;
@@ -326,8 +354,44 @@ s32 UnkStruct_02177634::DrawObject() {
     return TRUE;
 }
 
+static inline const Unk02177634Fn &func_ov070_02176770_inline4() {
+    return &UnkStruct_02177634::func_ov070_02176770;
+}
+
+static inline const Unk02177634Fn &func_ov070_02176904_inline2() {
+    return &UnkStruct_02177634::func_ov070_02176904;
+}
+
+static inline const Unk02177634Fn &func_ov070_02176a58_inline1() {
+    return &UnkStruct_02177634::func_ov070_02176a58;
+}
+
+static inline const Unk02177634Fn &func_ov070_02176770_inline5() {
+    return &UnkStruct_02177634::func_ov070_02176770;
+}
+
+static inline const Unk02177634Fn &func_ov070_02176770_inline7() {
+    return &UnkStruct_02177634::func_ov070_02176770;
+}
+
+static inline const Unk02177634Fn &func_ov070_02176770_inline3() {
+    return &UnkStruct_02177634::func_ov070_02176770;
+}
+
+static inline const Unk02177634Fn &func_ov070_02176770_inline6() {
+    return &UnkStruct_02177634::func_ov070_02176770;
+}
+
+static inline const Unk02177634Fn &func_ov070_02176808_inline3() {
+    return &UnkStruct_02177634::func_ov070_02176808;
+}
+
+static inline const Unk02177634Fn &func_ov070_02176904_inline1() {
+    return &UnkStruct_02177634::func_ov070_02176904;
+}
+
 void UnkStruct_02177634::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    if (mCurrentFunc == &UnkStruct_02177634::func_ov070_02176808) {
+    if (mCurrentFunc == func_ov070_02176808_inline3()) {
         if (func_ov070_0217606c_inline(b)) {
             return;
         }
@@ -352,43 +416,43 @@ void UnkStruct_02177634::ResolveContactWithPlayer(Collider *a, ReactiveObject *b
 }
 
 void UnkStruct_02177634::ReactToStomp() {
-    SetCurrentFunc(&UnkStruct_02177634::func_ov070_02176770, 0);
+    SetCurrentFunc(func_ov070_02176770_inline1(), 0);
 }
 
 void UnkStruct_02177634::ReactToEnemyContact() {
     ReactiveObject::ReactToEnemyContact();
     mBehaviorState = 0;
-    SetCurrentFunc(&UnkStruct_02177634::func_ov070_02176770, 0);
+    SetCurrentFunc(func_ov070_02176770_inline2(), 0);
 }
 
 void UnkStruct_02177634::ReactToProjectile() {
     ReactiveObject::ReactToProjectile();
     mBehaviorState = 0;
-    SetCurrentFunc(&UnkStruct_02177634::func_ov070_02176770, 0);
+    SetCurrentFunc(func_ov070_02176770_inline3(), 0);
 }
 
 void UnkStruct_02177634::ReactToPlayerAttack() {
     ReactiveObject::ReactToPlayerAttack();
     mBehaviorState = 0;
-    SetCurrentFunc(&UnkStruct_02177634::func_ov070_02176770, 0);
+    SetCurrentFunc(func_ov070_02176770_inline4(), 0);
 }
 
 void UnkStruct_02177634::ReactToMovingPlayer() {
     ReactiveObject::ReactToMovingPlayer();
     mBehaviorState = 0;
-    SetCurrentFunc(&UnkStruct_02177634::func_ov070_02176770, 0);
+    SetCurrentFunc(func_ov070_02176770_inline5(), 0);
 }
 
 void UnkStruct_02177634::ReactToBlueShellSlide() {
     ReactiveObject::ReactToBlueShellSlide();
     mBehaviorState = 0;
-    SetCurrentFunc(&UnkStruct_02177634::func_ov070_02176770, 0);
+    SetCurrentFunc(func_ov070_02176770_inline6(), 0);
 }
 
 void UnkStruct_02177634::ReactToPowerThreeContact() {
     ReactiveObject::ReactToPowerThreeContact();
     mBehaviorState = 0;
-    SetCurrentFunc(&UnkStruct_02177634::func_ov070_02176770, 0);
+    SetCurrentFunc(func_ov070_02176770_inline7(), 0);
 }
 
 const ColliderParams data_ov070_02177444 = {0, 0, 0x8000, 0x8000, 5, 0, 0x93, 0x402, 0, func_ov000_02098c78};

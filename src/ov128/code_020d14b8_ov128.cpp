@@ -35,6 +35,138 @@ Unk020ff2bc data_ov128_020ff2bc = {func_ov128_020d49b4, 353, 353, 2, 14, data_ov
 const s16 gMoveKindByLatestValue[10] = {0x0, 0x0, 0x0, 0x1, 0x1, 0x2, 0x2, 0x2, 0x3, 0x3};
 const s32 gChainCountByLatestValue[10] = {0x3, 0x4, 0x5, 0x4, 0x6, 0x3, 0x4, 0x5, 0xf, 0xf};
 
+static inline const Unk020d0f3cFn &func_ov128_020d200c_inline() {
+    return &UnkStruct_020d0f3c::AdvanceHeadAngleAndBlinkThenResume;
+}
+
+static inline const Unk020d0f3cFn &func_ov128_020d1f54_inline1() {
+    return &UnkStruct_020d0f3c::AdvanceReactionStartTimerThenReact;
+}
+
+static inline const Unk020d0eacFn &func_ov128_020d3e14_inline() {
+    return &UnkStruct_020d0eac::NopHandler;
+}
+
+static inline const Unk020d0eacFn &func_ov128_020d3e18_inline1() {
+    return &UnkStruct_020d0eac::AdvanceUntilTimerOrTouch;
+}
+
+static inline const Unk020d0f3cFn &func_ov128_020d306c_inline() {
+    return &UnkStruct_020d0f3c::WrapRowAtEdges;
+}
+
+static inline const Unk020d0f3cFn &func_ov128_020d3734_inline7() {
+    return &UnkStruct_020d0f3c::AdvanceHeadAngleToTargetAngle;
+}
+
+static inline const Unk020d0f3cFn &func_ov128_020d3734_inline1() {
+    return &UnkStruct_020d0f3c::AdvanceHeadAngleToTargetAngle;
+}
+
+static inline const Unk020d0f3cFn &func_ov128_020d3734_inline2() {
+    return &UnkStruct_020d0f3c::AdvanceHeadAngleToTargetAngle;
+}
+
+static inline const Unk020d0f3cFn &func_ov128_020d330c_inline2() {
+    return &UnkStruct_020d0f3c::AdvanceTargetAngleToRandomPoint;
+}
+
+static inline const Unk020d0eacFn &func_ov128_020d3edc_inline1() {
+    return &UnkStruct_020d0eac::func_ov128_020d3edc;
+}
+
+static inline const Unk020d0eacFn &func_ov128_020d3f00_inline1() {
+    return &UnkStruct_020d0eac::AdvanceRevealThenEnterByTouch;
+}
+
+static inline const Unk020d0f3cFn &func_ov128_020d1f54_inline3() {
+    return &UnkStruct_020d0f3c::AdvanceReactionStartTimerThenReact;
+}
+
+static inline const Unk020d0eacFn &func_ov128_020d4024_inline2() {
+    return &UnkStruct_020d0eac::AdvanceTouchOrCountdown;
+}
+
+static inline const Unk020d0eacFn &func_ov128_020d3f00_inline2() {
+    return &UnkStruct_020d0eac::AdvanceRevealThenEnterByTouch;
+}
+
+static inline const Unk020d0eacFn &func_ov128_020d3edc_inline2() {
+    return &UnkStruct_020d0eac::func_ov128_020d3edc;
+}
+
+static inline const Unk020d0eacFn &func_ov128_020d3e18_inline2() {
+    return &UnkStruct_020d0eac::AdvanceUntilTimerOrTouch;
+}
+
+static inline const Unk020d0eacFn &func_ov128_020d43f8_inline2() {
+    return &UnkStruct_020d0eac::AdvanceStartTimerThenEnterTouch;
+}
+
+static inline const Unk020d0f3cFn &func_ov128_020d3734_inline3() {
+    return &UnkStruct_020d0f3c::AdvanceHeadAngleToTargetAngle;
+}
+
+static inline const Unk020d0f3cFn &func_ov128_020d1d0c_inline2() {
+    return &UnkStruct_020d0f3c::AdvanceReactionStartTimerThenShrink;
+}
+
+static inline const Unk020d0f3cFn &func_ov128_020d330c_inline1() {
+    return &UnkStruct_020d0f3c::AdvanceTargetAngleToRandomPoint;
+}
+
+static inline const Unk020d0f3cFn &func_ov128_020d1f54_inline2() {
+    return &UnkStruct_020d0f3c::AdvanceReactionStartTimerThenReact;
+}
+
+static inline const Unk020d0eacFn &func_ov128_020d4024_inline1() {
+    return &UnkStruct_020d0eac::AdvanceTouchOrCountdown;
+}
+
+static inline const Unk020d0f3cFn &func_ov128_020d1e18_inline2() {
+    return &UnkStruct_020d0f3c::AdvanceHeadAngleAndBlink;
+}
+
+static inline const Unk020d0f3cFn &func_ov128_020d3734_inline5() {
+    return &UnkStruct_020d0f3c::AdvanceHeadAngleToTargetAngle;
+}
+
+static inline const Unk020d0f3cFn &func_ov128_020d3734_inline4() {
+    return &UnkStruct_020d0f3c::AdvanceHeadAngleToTargetAngle;
+}
+
+static inline const Unk020d0f3cFn &func_ov128_020d3734_inline10() {
+    return &UnkStruct_020d0f3c::AdvanceHeadAngleToTargetAngle;
+}
+
+static inline const Unk020d0f3cFn &func_ov128_020d1d0c_inline1() {
+    return &UnkStruct_020d0f3c::AdvanceReactionStartTimerThenShrink;
+}
+
+static inline const Unk020d0f3cFn &func_ov128_020d3500_inline() {
+    return &UnkStruct_020d0f3c::func_ov128_020d3500;
+}
+
+static inline const Unk020d0f3cFn &func_ov128_020d1f54_inline4() {
+    return &UnkStruct_020d0f3c::AdvanceReactionStartTimerThenReact;
+}
+
+static inline const Unk020d0eacFn &func_ov128_020d43f8_inline1() {
+    return &UnkStruct_020d0eac::AdvanceStartTimerThenEnterTouch;
+}
+
+static inline const Unk020d0f3cFn &func_ov128_020d1e18_inline1() {
+    return &UnkStruct_020d0f3c::AdvanceHeadAngleAndBlink;
+}
+
+static inline const Unk020d0f3cFn &func_ov128_020d3734_inline9() {
+    return &UnkStruct_020d0f3c::AdvanceHeadAngleToTargetAngle;
+}
+
+static inline const Unk020d0f3cFn &func_ov128_020d3734_inline6();
+static inline const Unk020d0f3cFn &func_ov128_020d1c68_inline();
+static inline const Unk020d0f3cFn &func_ov128_020d3734_inline8();
+
 static inline void func_ov128_020d2ea4_inline(UnkStruct_020030d8 *p, const PlaneVector &t) {
     p->mX = t.mX;
     p->mY = t.mY;
@@ -141,7 +273,7 @@ void UnkStruct_020d0eac::InitChainsAndTarget() {
     OpenButton(14, 128, 80, 1, -1, 16);
     mSecondTimer = 60;
     mIsTargetTouched = 0;
-    mHandlerFunc = &UnkStruct_020d0eac::AdvanceStartTimerThenEnterTouch;
+    mHandlerFunc = func_ov128_020d43f8_inline1();
 }
 
 void UnkStruct_020d0eac::AdvanceStartTimerThenEnterTouch() {
@@ -159,7 +291,7 @@ void UnkStruct_020d0eac::AdvanceStartTimerThenEnterTouch() {
 
 void UnkStruct_020d0eac::EnterTouch() {
     mTimer = 1200;
-    mHandlerFunc = &UnkStruct_020d0eac::AdvanceTouchOrCountdown;
+    mHandlerFunc = func_ov128_020d4024_inline1();
 }
 
 void UnkStruct_020d0eac::AdvanceTouchOrCountdown() {
@@ -176,7 +308,7 @@ void UnkStruct_020d0eac::AdvanceTouchOrCountdown() {
         if (mTargetChain->IsTouchable() && mTargetChain->IsAnySegmentNearPoint(&p)) {
             mIsTargetTouched = 1;
             func_ov130_021232bc(18);
-            if (mTargetChain->mHandlerFunc == &UnkStruct_020d0f3c::AdvanceHeadAngleToTargetAngle) {
+            if (mTargetChain->mHandlerFunc == func_ov128_020d3734_inline1()) {
                 func_ov130_021232a8(370);
             } else {
                 func_ov130_021232a8(369);
@@ -199,7 +331,7 @@ void UnkStruct_020d0eac::AdvanceTouchOrCountdown() {
 
         if (c != -1) {
             d = &mChains[c];
-            if (mChains[c].mHandlerFunc == &UnkStruct_020d0f3c::AdvanceHeadAngleToTargetAngle) {
+            if (mChains[c].mHandlerFunc == func_ov128_020d3734_inline2()) {
                 func_ov130_021232a8(366);
             } else {
                 func_ov130_021232a8(368);
@@ -249,7 +381,7 @@ void UnkStruct_020d0eac::EnterReveal() {
     } else {
         mTimer = 228;
     }
-    mHandlerFunc = &UnkStruct_020d0eac::AdvanceRevealThenEnterByTouch;
+    mHandlerFunc = func_ov128_020d3f00_inline1();
 }
 
 void UnkStruct_020d0eac::AdvanceRevealThenEnterByTouch() {
@@ -274,14 +406,14 @@ void UnkStruct_020d0eac::AdvanceRevealThenEnterByTouch() {
 }
 
 void UnkStruct_020d0eac::EnterNopHandler() {
-    mHandlerFunc = &UnkStruct_020d0eac::func_ov128_020d3edc;
+    mHandlerFunc = func_ov128_020d3edc_inline1();
 }
 
 void UnkStruct_020d0eac::func_ov128_020d3edc() {}
 
 void UnkStruct_020d0eac::EnterUntilTimerOrTouch() {
     mTimer = 180;
-    mHandlerFunc = &UnkStruct_020d0eac::AdvanceUntilTimerOrTouch;
+    mHandlerFunc = func_ov128_020d3e18_inline1();
 }
 
 void UnkStruct_020d0eac::AdvanceUntilTimerOrTouch() {
@@ -301,7 +433,7 @@ void UnkStruct_020d0eac::AdvanceUntilTimerOrTouch() {
             return;
         }
     }
-    mHandlerFunc = &UnkStruct_020d0eac::NopHandler;
+    mHandlerFunc = func_ov128_020d3e14_inline();
 }
 
 void UnkStruct_020d0eac::NopHandler() {}
@@ -324,11 +456,11 @@ s32 UnkStruct_020d0eac::DrawObject() {
     DrawTally(224, 20, 1);
     DrawDropMarkers();
     DrawRiseMarker();
-    if (mHandlerFunc == &UnkStruct_020d0eac::AdvanceTouchOrCountdown) {
+    if (mHandlerFunc == func_ov128_020d4024_inline2()) {
         for (s32 i = 0; i < gChainCount; i++) {
             mChains[i].DrawSegments();
         }
-    } else if (mHandlerFunc == &UnkStruct_020d0eac::AdvanceRevealThenEnterByTouch) {
+    } else if (mHandlerFunc == func_ov128_020d3f00_inline2()) {
         if ((mIsTargetTouched != 0 && mTimer < 90) || (mIsTargetTouched == 0 && mTimer < 138)) {
             mTargetChain->DrawSegments();
         } else {
@@ -336,12 +468,11 @@ s32 UnkStruct_020d0eac::DrawObject() {
                 mChains[i].DrawSegments();
             }
         }
-    } else if (mHandlerFunc == &UnkStruct_020d0eac::func_ov128_020d3edc ||
-               mHandlerFunc == &UnkStruct_020d0eac::AdvanceUntilTimerOrTouch) {
+    } else if (mHandlerFunc == func_ov128_020d3edc_inline2() || mHandlerFunc == func_ov128_020d3e18_inline2()) {
         mTargetChain->DrawSegments();
     }
     mTargetChain->DrawSegmentsInRow();
-    if (mHandlerFunc != &UnkStruct_020d0eac::AdvanceStartTimerThenEnterTouch) {
+    if (mHandlerFunc != func_ov128_020d43f8_inline2()) {
         DrawMatrixEntryOnUpperAsIs(data_ov128_02100dec[3], 128, 16, 0);
         DrawNumberWithMatrix(128, 40, mSecondsRemaining, 1, -1, 2048, 0);
     }
@@ -421,7 +552,7 @@ void UnkStruct_020d0f3c::InitAtAlternatingSide(s32 a) {
     mSegmentAngle[0] = mTargetAngle - 8192;
     Rotate(c, mSegmentAngle[0]);
     func_ov128_020d2ea4_inline(&mSegmentPos[0], ComputeSum(mSegmentPos[1], &c.mX));
-    mHandlerFunc = &UnkStruct_020d0f3c::AdvanceHeadAngleToTargetAngle;
+    mHandlerFunc = func_ov128_020d3734_inline3();
     mMoveHandlerFunc = mHandlerFunc;
 }
 
@@ -460,7 +591,7 @@ void UnkStruct_020d0f3c::InitRowWithRandomTargetAngle(s32 a) {
     RefreshSegmentsFromAnchor();
     mUnk_7c = 0;
     mUnk_80 = 367;
-    mHandlerFunc = &UnkStruct_020d0f3c::func_ov128_020d3500;
+    mHandlerFunc = func_ov128_020d3500_inline();
     mMoveHandlerFunc = mHandlerFunc;
 }
 
@@ -490,7 +621,7 @@ void UnkStruct_020d0f3c::InitRandomPositions(s32 a) {
     mTimer = 30;
     mUnk_7c = 0;
     mUnk_80 = 367;
-    mHandlerFunc = &UnkStruct_020d0f3c::AdvanceTargetAngleToRandomPoint;
+    mHandlerFunc = func_ov128_020d330c_inline1();
     mMoveHandlerFunc = mHandlerFunc;
 }
 
@@ -575,7 +706,7 @@ void UnkStruct_020d0f3c::InitInThreeColumnGrid(s32 a) {
     RefreshSegmentsFromAnchor();
     mUnk_7c = 0;
     mUnk_80 = 367;
-    mHandlerFunc = &UnkStruct_020d0f3c::WrapRowAtEdges;
+    mHandlerFunc = func_ov128_020d306c_inline();
     mMoveHandlerFunc = mHandlerFunc;
 }
 
@@ -787,8 +918,7 @@ s32 UnkStruct_020d0f3c::ComputeSegmentDrawArg(s32 a) {
         } else if (t > 0) {
             v = 4;
         }
-    } else if (mHandlerFunc == &UnkStruct_020d0f3c::AdvanceReactionStartTimerThenReact ||
-               mHandlerFunc == &UnkStruct_020d0f3c::AdvanceReactionStartTimerThenShrink) {
+    } else if (mHandlerFunc == func_ov128_020d1f54_inline1() || mHandlerFunc == func_ov128_020d1d0c_inline1()) {
         s16 t = mReactionStartTimer;
         if (t < 16) {
             v = 5;
@@ -805,27 +935,27 @@ s32 UnkStruct_020d0f3c::ComputeSegmentDrawArg(s32 a) {
 
 void UnkStruct_020d0f3c::StartReactionOrHeadBlink(s32 a) {
     mReactionCount++;
-    if (mMoveHandlerFunc == &UnkStruct_020d0f3c::AdvanceHeadAngleToTargetAngle && mReactionCount < 3) {
+    if (mMoveHandlerFunc == func_ov128_020d3734_inline4() && mReactionCount < 3) {
         mIsReacting = 0;
         mTimer = (AdvanceRandomAndSetCaller() & 32) + 96;
         if (mReactionCount == 1) {
-            mResumeHandlerFunc = &UnkStruct_020d0f3c::AdvanceHeadAngleToTargetAngle;
+            mResumeHandlerFunc = func_ov128_020d3734_inline5();
             mMoveHandlerFunc = mResumeHandlerFunc;
         } else {
-            mResumeHandlerFunc = &UnkStruct_020d0f3c::AdvanceTargetAngleToRandomPoint;
+            mResumeHandlerFunc = func_ov128_020d330c_inline2();
             mMoveHandlerFunc = mResumeHandlerFunc;
         }
         if (mIsSilent == 0) {
             func_ov130_021232a8(364);
         }
-        mHandlerFunc = &UnkStruct_020d0f3c::AdvanceHeadAngleAndBlinkThenResume;
+        mHandlerFunc = func_ov128_020d200c_inline();
         return;
     }
     s32 b = a >> 12;
     mSpeed = 0;
     mReactionStartTimer = b / 4 + 49;
     mResumeHandlerFunc = mMoveHandlerFunc;
-    mHandlerFunc = &UnkStruct_020d0f3c::AdvanceReactionStartTimerThenReact;
+    mHandlerFunc = func_ov128_020d1f54_inline2();
 }
 
 void UnkStruct_020d0f3c::ResetAfterReaction() {
@@ -838,38 +968,38 @@ void UnkStruct_020d0f3c::ResetAfterReaction() {
 }
 
 void UnkStruct_020d0f3c::StartShrinkOrHeadBlink() {
-    if (mHandlerFunc == &UnkStruct_020d0f3c::AdvanceHeadAngleToTargetAngle) {
+    if (mHandlerFunc == func_ov128_020d3734_inline6()) {
         mIsReacting = 0;
         mTimer = 96;
         if (mIsSilent == 0) {
             func_ov130_021232a8(364);
         }
-        mHandlerFunc = &UnkStruct_020d0f3c::AdvanceHeadAngleAndBlink;
+        mHandlerFunc = func_ov128_020d1e18_inline1();
         return;
     }
     mHeadImageIndex = 5;
     mShrinkFrames = 0;
     mResumeHandlerFunc = mMoveHandlerFunc;
-    mHandlerFunc = &UnkStruct_020d0f3c::AdvanceMoveThenShrink;
+    mHandlerFunc = func_ov128_020d1c68_inline();
 }
 
 void UnkStruct_020d0f3c::StartShrinkOrHeadBlinkAfterMiss() {
-    if (mHandlerFunc == &UnkStruct_020d0f3c::AdvanceHeadAngleToTargetAngle) {
+    if (mHandlerFunc == func_ov128_020d3734_inline7()) {
         mIsReacting = 0;
         mTimer = 96;
         if (mIsSilent == 0) {
             func_ov130_021232a8(364);
         }
-        mHandlerFunc = &UnkStruct_020d0f3c::AdvanceHeadAngleAndBlink;
+        mHandlerFunc = func_ov128_020d1e18_inline2();
         return;
     }
-    if (mHandlerFunc != &UnkStruct_020d0f3c::AdvanceReactionStartTimerThenReact) {
+    if (mHandlerFunc != func_ov128_020d1f54_inline3()) {
         mReactionStartTimer = 49;
         mResumeHandlerFunc = mMoveHandlerFunc;
         func_ov130_021232a8(368);
     }
     mShrinkFrames = 0;
-    mHandlerFunc = &UnkStruct_020d0f3c::AdvanceReactionStartTimerThenShrink;
+    mHandlerFunc = func_ov128_020d1d0c_inline2();
 }
 
 BOOL UnkStruct_020d0f3c::IsTouchable() {
@@ -924,7 +1054,7 @@ void UnkStruct_020d0f3c::UpdateSpeedAndHandlerFunc() {
 }
 
 void UnkStruct_020d0f3c::AdvanceWaveAngle() {
-    if (mHandlerFunc == &UnkStruct_020d0f3c::AdvanceHeadAngleToTargetAngle && mIsSilent == 0) {
+    if (mHandlerFunc == func_ov128_020d3734_inline8() && mIsSilent == 0) {
         s16 a = mWaveAngle;
         if (a < 0 && (s16) (a + mWaveAnglePerCall) > 0) {
             func_ov130_021232a8(363);
@@ -937,11 +1067,23 @@ void UnkStruct_020d0f3c::AdvanceWaveAngle() {
 
 s32 data_ov128_020ff1a4[2] = {0x10, 0x2f};
 
+static inline const Unk020d0f3cFn &func_ov128_020d1c68_inline() {
+    return &UnkStruct_020d0f3c::AdvanceMoveThenShrink;
+}
+
+static inline const Unk020d0f3cFn &func_ov128_020d3734_inline8() {
+    return &UnkStruct_020d0f3c::AdvanceHeadAngleToTargetAngle;
+}
+
+static inline const Unk020d0f3cFn &func_ov128_020d3734_inline6() {
+    return &UnkStruct_020d0f3c::AdvanceHeadAngleToTargetAngle;
+}
+
 void UnkStruct_020d0f3c::AdvanceHeadAngleAndBlinkThenResume() {
     ApproachTargetValue(&mUnk_5c, 0, 512);
     mTimer--;
     if (mTimer == 0) {
-        if (mResumeHandlerFunc == &UnkStruct_020d0f3c::AdvanceHeadAngleToTargetAngle) {
+        if (mResumeHandlerFunc == func_ov128_020d3734_inline9()) {
             mUnk_a8 = 1;
             mUnk_5c = 12288;
             mIsReacting = 0;
@@ -998,7 +1140,7 @@ void UnkStruct_020d0f3c::AdvanceReactionStartTimerThenReact() {
 void UnkStruct_020d0f3c::AdvanceHeadAngleAndBlink() {
     ApproachTargetValue(&mUnk_5c, 0, 512);
     if (func_0204354c(&mTimer, 0, 1)) {
-        if (mResumeHandlerFunc == &UnkStruct_020d0f3c::AdvanceHeadAngleToTargetAngle) {
+        if (mResumeHandlerFunc == func_ov128_020d3734_inline10()) {
             mUnk_a8 = 1;
             mUnk_5c = 12288;
             mIsReacting = 0;
@@ -1096,7 +1238,7 @@ void UnkStruct_020d0f3c::DrawSegments() {
                 g.mY += b.mY;
                 s32 h = e != 0 ? 4096 : FX_Inv((data_02080304[((u16) d >> 4) * 2] >> 2) + 3072);
                 AddOamEntryWithScaleAndAngle(1, data_ov127_020b3f14[e], g.mX >> 12, g.mY >> 12, -1, -1, h, (u16) c);
-            } else if (mHandlerFunc == &UnkStruct_020d0f3c::AdvanceReactionStartTimerThenReact) {
+            } else if (mHandlerFunc == func_ov128_020d1f54_inline4()) {
                 if (mReactionStartTimer > 26 && mReactionStartTimer < 48) {
                     PlaneVector g(0, -81920);
                     s32 m = 0;

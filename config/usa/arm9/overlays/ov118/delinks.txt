@@ -14,6 +14,7 @@ src/ov118/code_0218c7c0_ov118.cpp:
 
 // provisional: file name and boundaries
 src/ov118/code_0218cf2c_ov118.cpp:
+    complete
     .text       start:0x0218cf2c end:0x0218dd28
     .rodata     start:0x0218fa8c end:0x0218fafc
     .data       start:0x0218fd50 end:0x0218fea8

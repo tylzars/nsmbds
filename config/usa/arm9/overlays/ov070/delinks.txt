@@ -12,6 +12,7 @@ src/ov070/code_021759a0_ov070.cpp:
 
 // provisional: file name and boundaries
 src/ov070/code_02175df0_ov070.cpp:
+    complete
     .text       start:0x02175df0 end:0x02176f60
     .rodata     start:0x02177444 end:0x02177460
     .data       start:0x021775a8 end:0x02177740
