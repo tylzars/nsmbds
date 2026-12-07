@@ -2,12 +2,12 @@
 
 #include "types.h"
 #include "main/code_020247a8.h"
+#include "main/data_02039210.h"
 
 struct NNSG3dResFileHeader;
 struct NNSG3dResMdl;
 struct NNSG3dResTex;
 
-extern u8 data_02039210[];
 
 NNSG3dResMdl *FindModelAndTextureUnguarded(NNSG3dResFileHeader *a, s32 b, NNSG3dResTex **c);
 s32 FindOrAddMatrix(Unk020247c8 *records, s32 *usedCountPointer, s32 *matrix);

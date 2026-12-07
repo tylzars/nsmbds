@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/data_02039210.h"
 
 struct UnkStruct_020859b8;
 
@@ -13,7 +14,6 @@ extern void (*data_02039818)(void);
 extern void (*gMainFunctions[2])(void);
 extern void (*data_02039828[2])(void);
 extern u8 data_027e0000[];
-extern u16 data_02039218[];
 extern u16 data_02039838[48];
 
 #ifdef __cplusplus
