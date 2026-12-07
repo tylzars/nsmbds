@@ -96,9 +96,9 @@ _ZN17RoundResultScreenD0Ev kind:function(arm,size=0x4c) addr:0x02156fa4
 _ZN17RoundResultScreenD1Ev kind:function(arm,size=0x44) addr:0x02156ff0
 _ZN17RoundResultScreenC1Ev kind:function(arm,size=0x54) addr:0x02157034
 _Z23CreateRoundResultScreenv kind:function(arm,size=0x28) addr:0x02157088
-_ZN20OpponentSearchScreenD1Ev kind:function(arm,size=0x6c) addr:0x021570b0
-_ZN20OpponentSearchScreenD0Ev kind:function(arm,size=0x74) addr:0x0215711c
-_ZN13SlidingButtonD1Ev kind:function(arm,size=0x20) addr:0x02157190
+_ZN20OpponentSearchScreenD1Ev kind:function(arm,size=0x6c) addr:0x021570b0 weak
+_ZN20OpponentSearchScreenD0Ev kind:function(arm,size=0x74) addr:0x0215711c weak
+_ZN13SlidingButtonD1Ev kind:function(arm,size=0x20) addr:0x02157190 weak
 _ZN13LabeledButtonD1Ev kind:function(arm,size=0x2c) addr:0x021571b0
 _ZN13LabeledButton22StartSlideAndSetScreenEiiP20OpponentSearchScreen kind:function(arm,size=0x20) addr:0x021571dc
 _ZN13LabeledButton14DrawAtPositionEv kind:function(arm,size=0x60) addr:0x021571fc
@@ -148,8 +148,8 @@ _ZN20OpponentSearchScreen15TryInitOnCreateEv kind:function(arm,size=0x364) addr:
 _Z25InitMainScreenThreadEntryj kind:function(arm,size=0x24) addr:0x0215934c
 _Z24ReceiveSlotValueCallbackiP18UnkStruct_020031f0 kind:function(arm,size=0x18) addr:0x02159370
 _Z26CreateOpponentSearchScreenv kind:function(arm,size=0xdc) addr:0x02159388
-_ZN13LabeledButtonC1Ev kind:function(arm,size=0x38) addr:0x02159464
-_ZN13SlidingButtonC1Ev kind:function(arm,size=0x28) addr:0x0215949c
+_ZN13LabeledButtonC1Ev kind:function(arm,size=0x38) addr:0x02159464 weak
+_ZN13SlidingButtonC1Ev kind:function(arm,size=0x28) addr:0x0215949c weak
 _Z15HideAllWinMarksv kind:function(arm,size=0x44) addr:0x021594c4
 _Z19StartShowingAllWinsv kind:function(arm,size=0x44) addr:0x02159508
 _ZN11PlayerPanel12HideWinMarksEv kind:function(arm,size=0x14) addr:0x0215954c
@@ -240,10 +240,10 @@ data_ov052_0215af1c kind:data(word[2]) addr:0x0215af1c
 gSearchMessageByKind kind:data(word[3]) addr:0x0215af24
 gCoinIconsLayoutByCharacter kind:data(any) addr:0x0215af30
 __sinit_code_021535a0.cpp kind:function(arm,size=0x34) addr:0x0215af88 local
-__sinit_ov052_0215afbc kind:function(arm,size=0x2b8) addr:0x0215afbc
+__sinit_code_021570b0.cpp kind:function(arm,size=0x2b8) addr:0x0215afbc local
 __sinit_code_02159680.cpp kind:function(arm,size=0x33c) addr:0x0215b274 local
 .p__sinit_code_021535a0.cpp kind:data(word) addr:0x0215b5b0 local
-.p__sinit_ov052_0215afbc kind:data(word) addr:0x0215b5b4
+.p__sinit_code_021570b0.cpp kind:data(word) addr:0x0215b5b4 local
 .p__sinit_code_02159680.cpp kind:data(word) addr:0x0215b5b8 local
 gTwoPlayerCourseIntroScreenKind kind:data(any) addr:0x0215b5c0
 data_ov052_0215b618 kind:data(any) addr:0x0215b618
@@ -546,4 +546,4 @@ gWinMarksStateFuncs kind:bss addr:0x0215cc00
 _ZTV26TwoPlayerCourseIntroScreen kind:data(word[20]) addr:0x0215b5c8
 _ZTV13SlidingButton kind:data(any) addr:0x0215be7c
 _ZTV13LabeledButton kind:data(any) addr:0x0215be8c
-_ZTV20OpponentSearchScreen kind:data(any) addr:0x0215be9c
+_ZTV20OpponentSearchScreen kind:data(word[20]) addr:0x0215be9c

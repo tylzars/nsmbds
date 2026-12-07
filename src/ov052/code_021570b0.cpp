@@ -64,7 +64,7 @@ void HideAllWinMarks(void) {
     }
 }
 
-LabeledButton::LabeledButton() : mScreen(0) {}
+inline LabeledButton::LabeledButton() : mScreen(0) {}
 
 Process *CreateOpponentSearchScreen(void) {
     return new OpponentSearchScreen();
@@ -1039,5 +1039,3 @@ void LabeledButton::StartSlideAndSetScreen(s32 horizontal, s32 vertical, Opponen
 }
 
 LabeledButton::~LabeledButton() {}
-
-OpponentSearchScreen::~OpponentSearchScreen() {}

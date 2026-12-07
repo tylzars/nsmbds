@@ -37,6 +37,7 @@ src/ov052/code_02155d64.cpp:
 
 // provisional: file name and boundaries
 src/ov052/code_021570b0.cpp:
+    complete
     .text       start:0x021570b0 end:0x0215954c
     .init       start:0x0215afbc end:0x0215b274
     .rodata     start:0x0215af24 end:0x0215af30

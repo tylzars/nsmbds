@@ -200,7 +200,6 @@ struct Page {
 class OpponentSearchScreen : public UnkStruct_020137b8 {
 public:
     OpponentSearchScreen() {}
-    virtual ~OpponentSearchScreen();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
