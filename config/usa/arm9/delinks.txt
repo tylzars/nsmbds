@@ -162,6 +162,7 @@ src/main/code_0200a234.cpp:
 src/main/code_0200a3d0.cpp:
     .text       start:0x0200a3d0 end:0x0200aed8
     .init       start:0x02025b08 end:0x02025b0c
+    .ctor       start:0x0203917c end:0x02039180
     .autobss_3  start:0x02087630 end:0x020876e0
     .rodata     start:0x020262ec end:0x0202630c
 
@@ -196,6 +197,7 @@ src/main/code_0200c7d4.cpp:
 src/main/code_0200ce10.cpp:
     .text       start:0x0200ce10 end:0x0200dee0
     .init       start:0x02025b0c end:0x02025b5c
+    .ctor       start:0x02039180 end:0x02039184
     .autobss_3  start:0x020876e0 end:0x020887e0
     .rodata     start:0x0202630c end:0x0202632c
     .data       start:0x0203ab68 end:0x0203ab6c
@@ -251,6 +253,7 @@ src/main/code_02012638.cpp:
 src/main/code_020132a0.cpp:
     .text       start:0x020132a0 end:0x02013c00
     .init       start:0x02025bf8 end:0x02025c2c
+    .ctor       start:0x0203918c end:0x02039190
     .data       start:0x0203bd28 end:0x0203bd88
     .autobss_3  start:0x02088f2c end:0x02089510
 
@@ -284,6 +287,7 @@ src/main/code_02017768.cpp:
     .rodata     start:0x02026684 end:0x020267c4
     .data       start:0x0203c2b4 end:0x0203c30c
     .init       start:0x02025c70 end:0x02025ca4
+    .ctor       start:0x02039194 end:0x02039198
     .autobss_3  start:0x0208adbc end:0x0208ae08
 
 // provisional: file name and boundaries
@@ -310,6 +314,7 @@ src/main/code_02019c18.cpp:
 src/main/code_0201aeb4.cpp:
     .text       start:0x0201aeb4 end:0x0201da28
     .init       start:0x02025ca4 end:0x02025e7c
+    .ctor       start:0x02039198 end:0x0203919c
     .autobss_3  start:0x0208ae8c end:0x0208af3c
     .data       start:0x0203c620 end:0x0203c6bc
 
@@ -323,6 +328,7 @@ src/main/code_0201da28.cpp:
 src/main/code_0201df90.cpp:
     .text       start:0x0201df90 end:0x0201f2e0
     .init       start:0x02025e7c end:0x02025ecc
+    .ctor       start:0x0203919c end:0x020391a0
     .rodata     start:0x02026af8 end:0x02026c70
     .data       start:0x0203c6bc end:0x0203c83c
     .autobss_3  start:0x0208b084 end:0x0208b0f4
@@ -352,6 +358,7 @@ src/main/code_020204d0.cpp:
 // provisional: file name and boundaries
 src/main/code_02021108.cpp:
     .init       start:0x02025ecc end:0x02025f14
+    .ctor       start:0x020391a0 end:0x020391a4
     .autobss_3  start:0x0208b494 end:0x0208b4c4
     .text       start:0x02021108 end:0x02021514
 
@@ -431,6 +438,7 @@ src/main/code_020247a8.cpp:
 src/main/code_020249dc.cpp:
     .text       start:0x020249dc end:0x02024f1c
     .init       start:0x02025f50 end:0x02026014
+    .ctor       start:0x020391ac end:0x020391b0
     .data       start:0x0203d2ac end:0x0203d318
     .autobss_3  start:0x0208b614 end:0x0208b668
 
