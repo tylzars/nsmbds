@@ -59,7 +59,7 @@ def fuzzy_match(a: str, b: str) -> bool:
 def scope_of(bind) -> str:
     if bind == "STB_LOCAL":
         return "local"
-    if bind == "STB_GLOBAL":
+    if bind in ("STB_GLOBAL", "STB_LOPROC", 13):  # 13 = mwldarm's multidef: dsd reads it as non-weak
         return "global"
     return "weak"  # pyelftools reports mwldarm's binding 14 as a number
 

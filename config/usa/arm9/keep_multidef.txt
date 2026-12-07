@@ -1,0 +1,2 @@
+# object path suffix, symbol
+ov088/code_0217db60_ov088.o _ZN13ThreePartQuadD1Ev

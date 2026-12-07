@@ -107,7 +107,8 @@ if not dsd_config.is_file():
         subprocess.run([sys.executable, "tools/tag_placeholders.py", ver, "--write"], check=True)
 # Linker-script inputs the build depends on (tools/lcf_force_active.py); empty until a unit needs them.
 for name, text in (("force_active.txt", "# Data symbols the link keeps although nothing references them.\n"),
-                   ("lcf_edits.txt", "# place / alias / inner edits for the linker script, see tools/lcf_force_active.py.\n")):
+                   ("lcf_edits.txt", "# place / alias / inner edits for the linker script, see tools/lcf_force_active.py.\n"),
+                   ("keep_multidef.txt", "# <object path suffix> <symbol>: stays multidef, see tools/demote_multidef.py.\n")):
     if not (config_dir / name).is_file():
         (config_dir / name).write_text(text)
 delinks = json.loads(subprocess.run([DSD, "json", "delinks", "-c", str(dsd_config)],
@@ -239,7 +240,7 @@ for src in sources:
     # sources are src/ and libs/ files only: each one's object edge also writes its protos file
     protos.append(str((build_dir / "protos" / src).with_suffix(".txt")))
     build(f"{obj} | {protos[-1]}", "mwcc", [str(src)],
-          implicit=[cc, "tools/demote_multidef.py", "tools/mark_data.py", "tools/check_protos.py", "tools/transform_dep.py",
+          implicit=[cc, "tools/demote_multidef.py", str(Path(config_dir) / "keep_multidef.txt"), "tools/mark_data.py", "tools/check_protos.py", "tools/transform_dep.py",
                     "tools/elf32.py",
                     "tools/protos_prefix.h"] + ([mch] if mch else []) + tool_outputs, variables={
         "cc": cc,
