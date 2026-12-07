@@ -137,8 +137,8 @@ public:
     void MoveReactiveObjectsToMirroredScroll(s32 a);
     void AddRegionPart(Unk020b063cB *a, s32 b, u8 c, u8 d, u8 e);
     void AddRegionPartEntry(Unk020b063cB *a, u8 b, u8 c);
-    void ActivateRegionPartAtPlayer(Unk020b063cB *a, u8 b);
-    void UpdateActiveRegionPart(Unk020b063cB *a, u8 b);
+    void ActivateRegionPartAtPlayer(Vector *a, u8 b);
+    void UpdateActiveRegionPart(Vector *a, u8 b);
     void MovePlayerToRegionPart(s32 a);
     void ResetBgWaves(s32 a);
     void ResetBg3LineScroll(s32 a, u16 b);

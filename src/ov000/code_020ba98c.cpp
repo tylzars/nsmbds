@@ -1144,8 +1144,8 @@ s32 UnkStruct_020ba98c::AdvanceOnExecute() {
             data_ov000_020caed8[i].y = data_ov000_020caf38[i].mUnk_08 - y;
             data_ov000_020caed8[i].z = 0;
             AdvanceMirrorTransition(i);
-            ActivateRegionPartAtPlayer((Unk020b063cB *) &v, i);
-            UpdateActiveRegionPart((Unk020b063cB *) &v, i);
+            ActivateRegionPartAtPlayer(&v, i);
+            UpdateActiveRegionPart(&v, i);
         }
     }
     if ((u8) (data_ov000_020ca850 & 4) == 0 && (data_ov000_020ca8c0 & 3) == 0) {

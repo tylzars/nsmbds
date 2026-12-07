@@ -4305,7 +4305,7 @@ void TileMapView::MovePlayerToRegionPart(s32 slot) {
     gRegionTransitionRecordNumber[slot] = 0;
 }
 
-void TileMapView::UpdateActiveRegionPart(Unk020b063cB *playerPos, u8 slot) {
+void TileMapView::UpdateActiveRegionPart(Vector *playerPos, u8 slot) {
     u16 destinationColumn;
     u8 f;
     s32 negatedVerticalPos;
@@ -4324,12 +4324,12 @@ void TileMapView::UpdateActiveRegionPart(Unk020b063cB *playerPos, u8 slot) {
     }
     recordIndex = mRegionIndex[slot];
     partIndex = c0 - 1;
-    y = playerPos->mUnk_08;
+    y = playerPos->y;
     partBounds = &mRegionRecords[recordIndex].mParts[partIndex].mBounds;
     negatedVerticalPos = -y;
     if (partBounds->mUnk_00 < negatedVerticalPos) {
         if (partBounds->mUnk_04 > negatedVerticalPos) {
-            y = playerPos->mUnk_04;
+            y = playerPos->x;
             if (partBounds->mUnk_08 < y) {
                 if (partBounds->mUnk_0c > y) {
                     f++;
@@ -4340,11 +4340,11 @@ void TileMapView::UpdateActiveRegionPart(Unk020b063cB *playerPos, u8 slot) {
     if (f == 0) {
         if (gRegionTransitionRecordNumber[slot] != 0) {
             if (mRegionRecords[recordIndex].mParts[partIndex].mExtendsLeft != 0) {
-                if (partBounds->mUnk_08 >= playerPos->mUnk_04) {
+                if (partBounds->mUnk_08 >= playerPos->x) {
                     f++;
                 }
             } else {
-                if (partBounds->mUnk_0c <= playerPos->mUnk_04) {
+                if (partBounds->mUnk_0c <= playerPos->x) {
                     f++;
                 }
             }
@@ -4368,7 +4368,7 @@ void TileMapView::UpdateActiveRegionPart(Unk020b063cB *playerPos, u8 slot) {
     }
     for (f = 0; f < mRegionRecords[recordIndex].mParts[partIndex].mEntryCount; f++) {
         entry = &mRegionRecords[recordIndex].mParts[partIndex].mEntries[f];
-        y = playerPos->mUnk_04;
+        y = playerPos->x;
         if (entry->mHorizontalMin > y) {
             continue;
         }
@@ -4407,7 +4407,7 @@ void TileMapView::UpdateActiveRegionPart(Unk020b063cB *playerPos, u8 slot) {
     }
 }
 
-void TileMapView::ActivateRegionPartAtPlayer(Unk020b063cB *playerPos, u8 slot) {
+void TileMapView::ActivateRegionPartAtPlayer(Vector *playerPos, u8 slot) {
     s32 negatedVerticalPos;
     u8 partIndex;
     u8 partCount;
@@ -4424,11 +4424,11 @@ void TileMapView::ActivateRegionPartAtPlayer(Unk020b063cB *playerPos, u8 slot) {
     if (*activePartNumberPtr != 0) {
         return;
     }
-    negatedVerticalPos = -playerPos->mUnk_08;
+    negatedVerticalPos = -playerPos->y;
     for (partIndex = 0; partIndex < partCount; partIndex++) {
         partBounds = &mRegionRecords[recordIndex].mParts[partIndex].mBounds;
         if (partBounds->mUnk_00 < negatedVerticalPos && partBounds->mUnk_04 > negatedVerticalPos) {
-            if (partBounds->mUnk_08 < playerPos->mUnk_04 && partBounds->mUnk_0c > playerPos->mUnk_04) {
+            if (partBounds->mUnk_08 < playerPos->x && partBounds->mUnk_0c > playerPos->x) {
                 *activePartNumberPtr = partIndex + 1;
                 gRegionTransitionRecordNumber[slot] = 0;
                 gRegionEntryPassCount[slot] = 0;
