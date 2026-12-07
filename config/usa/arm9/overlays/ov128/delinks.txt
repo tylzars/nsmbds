@@ -72,6 +72,7 @@ src/ov128/code_020c4298_ov128.cpp:
 
 // provisional: file name and boundaries
 src/ov128/code_020fdfc0_ov128.cpp:
+    complete
     .data       start:0x020fdfc0 end:0x020fe3b8
 
 // provisional: file name and boundaries
@@ -248,96 +249,120 @@ src/ov128/code_020f7968_ov128.cpp:
 
 // provisional: file name and boundaries
 src/ov128/code_02100cf4_ov128.cpp:
+    complete
     .data       start:0x02100cf4 end:0x02100e44
 
 // provisional: file name and boundaries
 src/ov128/code_02100e44_ov128.cpp:
+    complete
     .data       start:0x02100e44 end:0x02101214
 
 // provisional: file name and boundaries
 src/ov128/code_02101214_ov128.cpp:
+    complete
     .data       start:0x02101214 end:0x0210123c
 
 // provisional: file name and boundaries
 src/ov128/code_0210123c_ov128.cpp:
+    complete
     .data       start:0x0210123c end:0x02101260
 
 // provisional: file name and boundaries
 src/ov128/code_02101260_ov128.cpp:
+    complete
     .data       start:0x02101260 end:0x021012c4
 
 // provisional: file name and boundaries
 src/ov128/code_021012c4_ov128.cpp:
+    complete
     .data       start:0x021012c4 end:0x02101508
 
 // provisional: file name and boundaries
 src/ov128/code_02101508_ov128.cpp:
+    complete
     .data       start:0x02101508 end:0x0210152c
 
 // provisional: file name and boundaries
 src/ov128/code_0210152c_ov128.cpp:
+    complete
     .data       start:0x0210152c end:0x02101544
 
 // provisional: file name and boundaries
 src/ov128/code_02101544_ov128.cpp:
+    complete
     .data       start:0x02101544 end:0x02101558
 
 // provisional: file name and boundaries
 src/ov128/code_02101558_ov128.cpp:
+    complete
     .data       start:0x02101558 end:0x02101564
 
 // provisional: file name and boundaries
 src/ov128/code_02101564_ov128.cpp:
+    complete
     .data       start:0x02101564 end:0x0210245c
 
 // provisional: file name and boundaries
 src/ov128/code_0210245c_ov128.cpp:
+    complete
     .data       start:0x0210245c end:0x02102e08
 
 // provisional: file name and boundaries
 src/ov128/code_02102e08_ov128.cpp:
+    complete
     .data       start:0x02102e08 end:0x02102e74
 
 // provisional: file name and boundaries
 src/ov128/code_02102e74_ov128.cpp:
+    complete
     .data       start:0x02102e74 end:0x02102e9c
 
 // provisional: file name and boundaries
 src/ov128/code_02102e9c_ov128.cpp:
+    complete
     .data       start:0x02102e9c end:0x02103178
 
 // provisional: file name and boundaries
 src/ov128/code_02103178_ov128.cpp:
+    complete
     .data       start:0x02103178 end:0x02103184
 
 // provisional: file name and boundaries
 src/ov128/code_02103184_ov128.cpp:
+    complete
     .data       start:0x02103184 end:0x02104130
 
 // provisional: file name and boundaries
 src/ov128/code_02104130_ov128.cpp:
+    complete
     .data       start:0x02104130 end:0x02104144
 
 // provisional: file name and boundaries
 src/ov128/code_02104144_ov128.cpp:
+    complete
     .data       start:0x02104144 end:0x0210418c
 
 // provisional: file name and boundaries
 src/ov128/code_0210418c_ov128.cpp:
+    complete
     .data       start:0x0210418c end:0x02104224
 
 // provisional: file name and boundaries
 src/ov128/code_02104224_ov128.cpp:
+    complete
     .data       start:0x02104224 end:0x021042c0
 
 // provisional: file name and boundaries
 src/ov128/code_021042c0_ov128.cpp:
+    complete
     .data       start:0x021042c0 end:0x02104328
 
 // provisional: file name and boundaries
 src/ov128/code_02104328_ov128.cpp:
+    complete
     .data       start:0x02104328 end:0x02104358
 
 // provisional: file name and boundaries
 src/ov128/code_02104358_ov128.cpp:
+    complete
     .data       start:0x02104358 end:0x02104364

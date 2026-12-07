@@ -120,13 +120,16 @@ src/ov000/code_020c0fa0.cpp:
 
 // provisional: file name and boundaries
 src/ov000/code_020c7010.cpp:
+    complete
     .data       start:0x020c7010 end:0x020c71cc
 
 // provisional: file name and boundaries
 src/ov000/code_020ca134.cpp:
+    complete
     .data       start:0x020ca134 end:0x020ca210
 
 // provisional: file name and boundaries
 src/ov000/code_020ca210.cpp:
+    complete
     .data       start:0x020ca210 end:0x020ca280
 

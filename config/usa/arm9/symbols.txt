@@ -1689,8 +1689,8 @@ data_0203be5c kind:data(any) addr:0x0203be5c
 data_0203be9c kind:data(any) addr:0x0203be9c
 data_0203bedc kind:data(any) addr:0x0203bedc
 data_0203bf1c kind:data(any) addr:0x0203bf1c
-data_0203bf5c kind:data(any) addr:0x0203bf5c
-data_0203bf9c kind:data(any) addr:0x0203bf9c
+data_0203bf5c kind:data(word[16]) addr:0x0203bf5c
+data_0203bf9c kind:data(word[8]) addr:0x0203bf9c
 @1849 kind:data(any) addr:0x0203bfbc local
 @2564 kind:data(any) addr:0x0203bfc4 local
 @2624 kind:data(any) addr:0x0203bfcc local
@@ -2046,8 +2046,8 @@ data_02042040 kind:data(any) addr:0x02042040
 data_02042190 kind:data(any) addr:0x02042190
 data_020422e0 kind:data(any) addr:0x020422e0
 data_02042438 kind:data(any) addr:0x02042438
-data_02042590 kind:data(any) addr:0x02042590
+data_02042590 kind:data(word[230]) addr:0x02042590
 SDK_OVERLAYTABLE_DIGEST kind:data(any) addr:0x02042928
-OverlaySignatures kind:data(any) addr:0x0204293c
+OverlaySignatures kind:data(word[655]) addr:0x0204293c
 SDK_OVERLAY_DIGEST_END kind:data(any) addr:0x02043378
 _ZTV18UnkStruct_02018160 kind:data(word[10]) addr:0x0203c2e4

@@ -119,20 +119,25 @@ src/ov009/code_020d8fe8.cpp:
 
 // provisional: file name and boundaries
 src/ov009/code_020db198.cpp:
+    complete
     .data       start:0x020db198 end:0x020db304
 
 // provisional: file name and boundaries
 src/ov009/code_020db304.cpp:
+    complete
     .data       start:0x020db304 end:0x020db644
 
 // provisional: file name and boundaries
 src/ov009/code_020db644.cpp:
+    complete
     .data       start:0x020db644 end:0x020db704
 
 // provisional: file name and boundaries
 src/ov009/code_020db704.cpp:
+    complete
     .data       start:0x020db704 end:0x020db9e4
 
 // provisional: file name and boundaries
 src/ov009/code_020db9e4.cpp:
+    complete
     .data       start:0x020db9e4 end:0x020dbb70

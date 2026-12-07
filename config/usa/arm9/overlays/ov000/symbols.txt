@@ -1222,7 +1222,7 @@ data_ov000_020ca12c kind:data(any) addr:0x020ca12c
 data_ov000_020ca134 kind:data(any) addr:0x020ca134
 data_ov000_020ca150 kind:data(any) addr:0x020ca150
 data_ov000_020ca180 kind:data(any) addr:0x020ca180
-data_ov000_020ca1b0 kind:data(any) addr:0x020ca1b0
+data_ov000_020ca1b0 kind:data(word[24]) addr:0x020ca1b0
 data_ov000_020ca210 kind:data(any) addr:0x020ca210
 data_ov000_020ca218 kind:data(any) addr:0x020ca218
 data_ov000_020ca220 kind:data(any) addr:0x020ca220

@@ -609,7 +609,7 @@ _ZTV19UnkStruct_0212509cB kind:data(word[8]) addr:0x02138758
 _ZTV18UnkStruct_021255fc kind:data(word[8]) addr:0x02138778
 _ZTV18UnkStruct_02125378 kind:data(word[8]) addr:0x02138798
 _ZTV13FrameSequence kind:data(word[4]) addr:0x021387b8
-data_ov130_021387c8 kind:data(any) addr:0x021387c8
+data_ov130_021387c8 kind:data(word[40]) addr:0x021387c8
 _ZTV18UnkStruct_02126a38 kind:data(word[23]) addr:0x02138868
 data_ov130_021388c4 kind:data(any) addr:0x021388c4
 @4170 kind:data(any) addr:0x0213894c local

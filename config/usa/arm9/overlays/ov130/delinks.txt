@@ -51,6 +51,7 @@ src/ov130/code_02126290_ov130.cpp:
 
 // provisional: file name and boundaries
 src/ov130/code_021387c8_ov130.cpp:
+    complete
     .data       start:0x021387c8 end:0x02138868
 
 // provisional: file name and boundaries

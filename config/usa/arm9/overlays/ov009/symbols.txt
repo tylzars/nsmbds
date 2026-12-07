@@ -691,12 +691,12 @@ data_ov009_020db1a4 kind:data(any) addr:0x020db1a4
 data_ov009_020db1c4 kind:data(any) addr:0x020db1c4
 data_ov009_020db1e4 kind:data(any) addr:0x020db1e4
 data_ov009_020db214 kind:data(any) addr:0x020db214
-data_ov009_020db274 kind:data(any) addr:0x020db274
+data_ov009_020db274 kind:data(word[36]) addr:0x020db274
 data_ov009_020db304 kind:data(any) addr:0x020db304
 data_ov009_020db34c kind:data(any) addr:0x020db34c
 data_ov009_020db3fc kind:data(any) addr:0x020db3fc
 data_ov009_020db4ac kind:data(any) addr:0x020db4ac
-data_ov009_020db56c kind:data(any) addr:0x020db56c
+data_ov009_020db56c kind:data(word[54]) addr:0x020db56c
 data_ov009_020db644 kind:data(any) addr:0x020db644
 data_ov009_020db64c kind:data(any) addr:0x020db64c
 data_ov009_020db654 kind:data(any) addr:0x020db654
@@ -720,7 +720,7 @@ data_ov009_020db7f4 kind:data(any) addr:0x020db7f4
 data_ov009_020db854 kind:data(any) addr:0x020db854
 data_ov009_020db8b4 kind:data(any) addr:0x020db8b4
 data_ov009_020db914 kind:data(any) addr:0x020db914
-data_ov009_020db974 kind:data(any) addr:0x020db974
+data_ov009_020db974 kind:data(word[28]) addr:0x020db974
 data_ov009_020db9e4 kind:data(any) addr:0x020db9e4
 data_ov009_020db9ec kind:data(any) addr:0x020db9ec
 data_ov009_020db9f4 kind:data(any) addr:0x020db9f4

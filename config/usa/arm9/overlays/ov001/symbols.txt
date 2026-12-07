@@ -26,10 +26,10 @@ _ZN18UnkStruct_020ccf0cC1Ev kind:function(arm,size=0x3c) addr:0x020cd098
 data_ov001_020cd0e0 kind:data(any) addr:0x020cd0e0 ambiguous
 @3700 kind:data(byte[11]) addr:0x020cd138 local
 gMainBg0CharData kind:data(byte[1518]) addr:0x020cd144
-gMainBgPalette kind:data(any) addr:0x020cd734
+gMainBgPalette kind:data(word[128]) addr:0x020cd734
 gMainBg0ScrData kind:data(byte[494]) addr:0x020cd934
-gSubBg2CharData kind:data(any) addr:0x020cdb24
-gSubBgPalette kind:data(any) addr:0x020ce84c
+gSubBg2CharData kind:data(word[842]) addr:0x020cdb24
+gSubBgPalette kind:data(word[8]) addr:0x020ce84c
 gSubBg2ScrData kind:data(any) addr:0x020ce86c
 data_ov001_020ce92c kind:data(any) addr:0x020ce92c ambiguous
 data_ov001_020ceac0 kind:data(any) addr:0x020ceac0 ambiguous

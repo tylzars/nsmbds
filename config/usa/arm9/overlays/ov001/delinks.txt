@@ -12,22 +12,27 @@ src/ov001/code_020cc2e0_ov001.cpp:
 
 // provisional: file name and boundaries
 src/ov001/code_020cd144_ov001.cpp:
+    complete
     .data       start:0x020cd144 end:0x020cd734
 
 // provisional: file name and boundaries
 src/ov001/code_020cd734_ov001.cpp:
+    complete
     .data       start:0x020cd734 end:0x020cd934
 
 // provisional: file name and boundaries
 src/ov001/code_020cd934_ov001.cpp:
+    complete
     .data       start:0x020cd934 end:0x020cdb24
 
 // provisional: file name and boundaries
 src/ov001/code_020cdb24_ov001.cpp:
+    complete
     .data       start:0x020cdb24 end:0x020ce84c
 
 // provisional: file name and boundaries
 src/ov001/code_020ce84c_ov001.cpp:
+    complete
     .data       start:0x020ce84c end:0x020ce86c
 
 // provisional: file name and boundaries
