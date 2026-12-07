@@ -110,12 +110,12 @@ extern u8 data_ov079_0217c1cc[];
 extern u8 data_ov012_021321ec[];
 extern u8 gKoopafireRecord[];
 extern u8 data_ov047_02148284[];
-extern u8 gSeriesCoinRecord[];
+extern u8 gRedCoinRecord[];
 extern u8 data_ov035_02143af0[];
 extern u8 data_ov111_0218a518[];
-extern u8 data_ov010_021263fc[];
-extern u8 data_ov010_02126408[];
-extern u8 data_ov010_02126414[];
+extern u8 gGoombaRecord[];
+extern u8 gParagoombaRecord[];
+extern u8 gSmallGoombaRecord[];
 extern u8 gFlagToggleBlockRecord[];
 extern u8 gEntranceColliderRecord[];
 extern u8 gFireBrosRecord[];
@@ -124,8 +124,8 @@ extern u8 data_ov027_0213cd18[];
 extern u8 data_ov036_02143770[];
 extern u8 gCoinCreatorRecord[];
 extern u8 data_ov040_021469b0[];
-extern u8 data_ov010_021261b4[];
-extern u8 data_ov010_021261c0[];
+extern u8 gKoopaTroopaRecord[];
+extern u8 gParatroopaRecord[];
 extern u8 data_ov034_02145200[];
 extern u8 data_ov017_02133d08[];
 extern u8 data_ov023_0213ebf0[];
@@ -181,7 +181,7 @@ extern u8 data_ov068_021792c0[];
 extern u8 data_ov038_02143368[];
 extern u8 data_ov026_0213d878[];
 extern u8 data_ov058_02173680[];
-extern u8 data_ov054_0216cd90[];
+extern u8 gObjE3RingRecord[];
 extern u8 data_ov071_021795d0[];
 extern u8 data_ov071_02179710[];
 extern u8 data_ov038_02143490[];
@@ -500,12 +500,12 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov012_021321ec,
                             gKoopafireRecord,
                             data_ov047_02148284,
-                            gSeriesCoinRecord,
+                            gRedCoinRecord,
                             data_ov035_02143af0,
                             data_ov111_0218a518,
-                            data_ov010_021263fc,
-                            data_ov010_02126408,
-                            data_ov010_02126414,
+                            gGoombaRecord,
+                            gParagoombaRecord,
+                            gSmallGoombaRecord,
                             gFlagToggleBlockRecord,
                             gEntranceColliderRecord,
                             gFireBrosRecord,
@@ -514,8 +514,8 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov036_02143770,
                             gCoinCreatorRecord,
                             data_ov040_021469b0,
-                            data_ov010_021261b4,
-                            data_ov010_021261c0,
+                            gKoopaTroopaRecord,
+                            gParatroopaRecord,
                             data_ov034_02145200,
                             data_ov017_02133d08,
                             data_ov023_0213ebf0,
@@ -571,7 +571,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov038_02143368,
                             data_ov026_0213d878,
                             data_ov058_02173680,
-                            data_ov054_0216cd90,
+                            gObjE3RingRecord,
                             data_ov071_021795d0,
                             data_ov071_02179710,
                             data_ov038_02143490,

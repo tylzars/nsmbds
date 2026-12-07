@@ -1181,7 +1181,7 @@ void KoopaJr::CreateProjectile() {
     if (mProjectileCreated != 0) {
         return;
     }
-    UnkStruct_021261d4 *v1 = (UnkStruct_021261d4 *) CreateWithStartValues(0x5e, 0x10000010, &mThrowNodePos, 0, 0, 0);
+    KoopaTroopa *v1 = (KoopaTroopa *) CreateWithStartValues(0x5e, 0x10000010, &mThrowNodePos, 0, 0, 0);
     if (v1 != 0) {
         if (mScripted != 0) {
             v1->SetupDirectionAndKind(mFacing, 0);
@@ -2021,7 +2021,7 @@ BOOL KoopaJr::AdvanceNormalState() {
         mProjectileColliderTimer = mProjectileColliderTimer - 1;
         if (mProjectileColliderTimer == 1) {
             mProjectileColliderTimer = 0;
-            UnkStruct_021261d4 *v4 = (UnkStruct_021261d4 *) func_0204d6a8(mProjectileId);
+            KoopaTroopa *v4 = (KoopaTroopa *) func_0204d6a8(mProjectileId);
             if (v4 != 0) {
                 v4->SetColliderFlag();
             }

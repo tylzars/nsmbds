@@ -26,179 +26,179 @@ inline Vector::Vector() {}
 
 extern "C" const s32 gDirectionVelocityX[4] = {0, 0, -0x800, 0x800};
 extern "C" const u16 gSequenceImagesKindOne[2] = {9, 9};
-extern "C" const TileBoundsRecord data_ov010_021217c8 = {0, 0, 0x10000};
+extern "C" const TileBoundsRecord gParagoombaUndersideBounds = {0, 0, 0x10000};
 extern "C" const s32 gSmallVelocityXByDirection[2] = {0x400, -0x400};
-extern "C" const TileBoundsRecord data_ov010_021217d4 = {0, 0x7000, 0x9000};
-Unk021263fc data_ov010_021263fc = {func_ov010_020e25f4, 0xa00053, 0};
-extern "C" const TileBoundsRecord data_ov010_021217e0 = {0x40000, 0, 0};
+extern "C" const TileBoundsRecord gGoombaSideBounds = {0, 0x7000, 0x9000};
+Unk021263fc gGoombaRecord = {CreateGoomba, 0xa00053, 0};
+extern "C" const TileBoundsRecord gSmallGoombaTopBounds = {0x40000, 0, 0};
 extern "C" const u16 gSequenceImagesKindFive[4] = {9, 0xa, 9, 0};
-Unk02126408 data_ov010_02126408 = {func_ov010_020e25b8, 0xa10054, 0};
+Unk02126408 gParagoombaRecord = {CreateParagoomba, 0xa10054, 0};
 extern "C" const u16 gSequenceImagesKindTwo[4] = {0xa, 0xb, 0xa, 0};
 extern "C" const s32 gDirectionVelocityY[4] = {0x800, -0x800, 0, 0};
-extern "C" const TileBoundsRecord data_ov010_021217ec = {0, 0, 0};
+extern "C" const TileBoundsRecord gGoombaTopBounds = {0, 0, 0};
 extern "C" const s32 gTargetOffsetXByDirection[4] = {0, 0, -0x10000, 0x10000};
-extern "C" const TileBoundsRecord data_ov010_021217f8 = {0x40000, 0xed8, 0xed8};
-Unk02126414 data_ov010_02126414 = {func_ov010_020e257c, 0xa20055, 0};
+extern "C" const TileBoundsRecord gSmallGoombaSideBounds = {0x40000, 0xed8, 0xed8};
+Unk02126414 gSmallGoombaRecord = {CreateSmallGoomba, 0xa20055, 0};
 extern "C" const u16 gSequenceFrameCountsKindOne[2] = {6, 0x20};
-extern "C" const ColliderParams data_ov010_02121854 = {0, 0x8000, 0x7000, 0x8000, 4,
-                                                       0, 0xd3,   0xfffe, 0,      func_ov000_02098c78};
+extern "C" const ColliderParams gGoombaColliderParams = {0, 0x8000, 0x7000, 0x8000, 4,
+                                                         0, 0xd3,   0xfffe, 0,      func_ov000_02098c78};
 extern "C" const u16 gSequenceImagesKindThree[8] = {0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x13};
 extern "C" const s32 gTargetOffsetYByDirection[4] = {0x10000, -0x10000, 0, 0};
 extern "C" const s32 gVelocityXByDirection[2] = {0x800, -0x800};
 
 static inline Unk02126428Fn func_ov010_021263cc_inline() {
-    return &UnkStruct_02126428::AdvanceStopFlipSequence;
+    return &Goomba::AdvanceStopFlipSequence;
 }
 
 static inline Unk02126428Fn func_ov010_021263c4_inline() {
-    return &UnkStruct_02126428::AdvanceSpinFall;
+    return &Goomba::AdvanceSpinFall;
 }
 
 static inline Unk02126428Fn func_ov010_021263bc_inline() {
-    return &UnkStruct_02126428::AdvanceRemoveAfterTimer;
+    return &Goomba::AdvanceRemoveAfterTimer;
 }
 
 static inline Unk02126428Fn func_ov010_02126334_inline() {
-    return &UnkStruct_02126428::AdvanceFacingMove;
+    return &Goomba::AdvanceFacingMove;
 }
 
 static inline Unk02126428Fn func_ov010_0212633c_inline() {
-    return &UnkStruct_02126428::AdvanceDefaultMove;
+    return &Goomba::AdvanceDefaultMove;
 }
 
 static inline Unk02126428Fn func_ov010_021263a4_inline() {
-    return &UnkStruct_02126428::AdvanceToTarget;
+    return &Goomba::AdvanceToTarget;
 }
 
 static inline Unk02126428Fn func_ov010_0212639c_inline() {
-    return &UnkStruct_02126428::AdvanceRemoveAfterTimer;
+    return &Goomba::AdvanceRemoveAfterTimer;
 }
 
 static inline Unk02126428Fn func_ov010_02126394_inline() {
-    return &UnkStruct_02126428::AdvanceRemoveAfterTimer;
+    return &Goomba::AdvanceRemoveAfterTimer;
 }
 
 static inline Unk02126428Fn func_ov010_021262fc_inline() {
-    return &UnkStruct_02126428::AdvanceReverseFlipSequence;
+    return &Goomba::AdvanceReverseFlipSequence;
 }
 
 static inline Unk02126428Fn func_ov010_0212635c_inline() {
-    return &UnkStruct_02126428::AdvanceDefaultMove;
+    return &Goomba::AdvanceDefaultMove;
 }
 
 static inline Unk02126428Fn func_ov010_0212630c_inline() {
-    return &UnkStruct_02126428::AdvanceSpinFall;
+    return &Goomba::AdvanceSpinFall;
 }
 
 static inline Unk02126428Fn func_ov010_02126314_inline() {
-    return &UnkStruct_02126428::AdvanceFacingMove;
+    return &Goomba::AdvanceFacingMove;
 }
 
 static inline Unk02126428Fn func_ov010_021263ec_inline() {
-    return &UnkStruct_02126428::AdvanceDefaultMove;
+    return &Goomba::AdvanceDefaultMove;
 }
 
 static inline Unk02126428Fn func_ov010_02126384_inline() {
-    return &UnkStruct_02126428::AdvanceDefaultMove;
+    return &Goomba::AdvanceDefaultMove;
 }
 
 static inline Unk02126428Fn func_ov010_021262ec_inline() {
-    return &UnkStruct_02126428::AdvanceDefaultMove;
+    return &Goomba::AdvanceDefaultMove;
 }
 
 static inline Unk02126428Fn func_ov010_021263f4_inline() {
-    return &UnkStruct_02126428::AdvanceStopFlipSequence;
+    return &Goomba::AdvanceStopFlipSequence;
 }
 
 static inline Unk02126428Fn func_ov010_021263e4_inline() {
-    return &UnkStruct_02126428::AdvanceDefaultMove;
+    return &Goomba::AdvanceDefaultMove;
 }
 
 static inline Unk02126428Fn func_ov010_021263d4_inline() {
-    return &UnkStruct_02126428::AdvanceReverseFlipSequence;
+    return &Goomba::AdvanceReverseFlipSequence;
 }
 
 static inline Unk02126428Fn func_ov010_02126344_inline() {
-    return &UnkStruct_02126428::AdvanceToTarget;
+    return &Goomba::AdvanceToTarget;
 }
 
 static inline Unk02126428Fn func_ov010_02126304_inline() {
-    return &UnkStruct_02126428::AdvanceDefaultMove;
+    return &Goomba::AdvanceDefaultMove;
 }
 
 static inline Unk02126428Fn func_ov010_021263ac_inline() {
-    return &UnkStruct_02126428::AdvanceRemoveAfterTimer;
+    return &Goomba::AdvanceRemoveAfterTimer;
 }
 
 static inline Unk02126428Fn func_ov010_0212632c_inline() {
-    return &UnkStruct_02126428::AdvanceFallUntilGround;
+    return &Goomba::AdvanceFallUntilGround;
 }
 
 static inline Unk02126428Fn func_ov010_0212638c_inline() {
-    return &UnkStruct_02126428::AdvanceStopFlipSequence;
+    return &Goomba::AdvanceStopFlipSequence;
 }
 
 static inline Unk02126428Fn func_ov010_0212637c_inline() {
-    return &UnkStruct_02126428::AdvanceSpinFall;
+    return &Goomba::AdvanceSpinFall;
 }
 
 static inline Unk02126428Fn func_ov010_0212636c_inline() {
-    return &UnkStruct_02126428::AdvanceReverseFlipSequence;
+    return &Goomba::AdvanceReverseFlipSequence;
 }
 
 static inline Unk02126428Fn func_ov010_0212631c_inline() {
-    return &UnkStruct_02126428::AdvanceFacingMove;
+    return &Goomba::AdvanceFacingMove;
 }
 
 static inline Unk02126428Fn func_ov010_02126354_inline() {
-    return &UnkStruct_02126428::AdvanceDefaultMove;
+    return &Goomba::AdvanceDefaultMove;
 }
 
 static inline Unk02126428Fn func_ov010_021263dc_inline() {
-    return &UnkStruct_02126428::AdvanceReverseFlipSequence;
+    return &Goomba::AdvanceReverseFlipSequence;
 }
 
 static inline Unk02126428Fn func_ov010_021263b4_inline() {
-    return &UnkStruct_02126428::AdvanceStopFlipSequence;
+    return &Goomba::AdvanceStopFlipSequence;
 }
 
 static inline Unk02126428Fn func_ov010_02126324_inline() {
-    return &UnkStruct_02126428::AdvanceReverseFlipSequence;
+    return &Goomba::AdvanceReverseFlipSequence;
 }
 
 static inline Unk02126428Fn func_ov010_02126374_inline() {
-    return &UnkStruct_02126428::AdvanceFacingMove;
+    return &Goomba::AdvanceFacingMove;
 }
 
 static inline Unk02126428Fn func_ov010_021262e4_inline() {
-    return &UnkStruct_02126428::AdvanceFacingMove;
+    return &Goomba::AdvanceFacingMove;
 }
 
 static inline Unk02126428Fn func_ov010_0212634c_inline() {
-    return &UnkStruct_02126428::AdvanceStopFlipSequence;
+    return &Goomba::AdvanceStopFlipSequence;
 }
 
 static inline Unk02126428Fn func_ov010_021262f4_inline() {
-    return &UnkStruct_02126428::AdvanceStopFlipSequence;
+    return &Goomba::AdvanceStopFlipSequence;
 }
 
 static inline Unk02126428Fn func_ov010_02126364_inline() {
-    return &UnkStruct_02126428::AdvanceDefaultMove;
+    return &Goomba::AdvanceDefaultMove;
 }
 
-UnkStruct_02126428 *func_ov010_020e25f4(void) {
-    return new UnkStruct_02126428();
+Goomba *CreateGoomba(void) {
+    return new Goomba();
 }
 
-UnkStruct_02126650 *func_ov010_020e25b8(void) {
-    return new UnkStruct_02126650();
+Paragoomba *CreateParagoomba(void) {
+    return new Paragoomba();
 }
 
-UnkStruct_0212653c *func_ov010_020e257c(void) {
-    return new UnkStruct_0212653c();
+SmallGoomba *CreateSmallGoomba(void) {
+    return new SmallGoomba();
 }
 
-BOOL UnkStruct_02126428::SetCurrentFunc(Unk02126428Fn newFunc, s32 funcArgument) {
+BOOL Goomba::SetCurrentFunc(Unk02126428Fn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -211,14 +211,14 @@ BOOL UnkStruct_02126428::SetCurrentFunc(Unk02126428Fn newFunc, s32 funcArgument)
     return 1;
 }
 
-void UnkStruct_02126428::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
+void Goomba::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
     if (mCurrentFunc == 0) {
         SetCurrentFunc(func_ov010_021263e4_inline(), 0);
     }
     (this->*mCurrentFunc)(funcArgument);
 }
 
-BOOL UnkStruct_02126428::TrySetVelocityY(s32 velocityVertical) {
+BOOL Goomba::TrySetVelocityY(s32 velocityVertical) {
     if (mIsSetup != 0 && (s32) data_02088b94[2] > 0) {
         if (velocityVertical == 0x3000) {
             mVelocity.y = velocityVertical;
@@ -233,33 +233,33 @@ BOOL UnkStruct_02126428::TrySetVelocityY(s32 velocityVertical) {
     return 0;
 }
 
-void UnkStruct_02126428::StartPlayerStompJump(SlotPlayer *a, s32 b) {
-    s32 c;
+void Goomba::StartPlayerStompJump(SlotPlayer *player, s32 b) {
+    s32 jumpSpeed;
 
-    c = b + a->mPowerRecord->mUnk_20;
+    jumpSpeed = b + player->mPowerRecord->mUnk_20;
     if (b == 1) {
-        c = 0x1000;
-    } else if (a->mPower == 4) {
-        c = (s32) (((s64) c * 0xd00 + 0x800) >> 12);
-    } else if (func_ov011_0212bb90(a)) {
-        c = (s32) (((s64) c * 0xd80 + 0x800) >> 12);
+        jumpSpeed = 0x1000;
+    } else if (player->mPower == 4) {
+        jumpSpeed = (s32) (((s64) jumpSpeed * 0xd00 + 0x800) >> 12);
+    } else if (func_ov011_0212bb90(player)) {
+        jumpSpeed = (s32) (((s64) jumpSpeed * 0xd80 + 0x800) >> 12);
     }
-    if (a->mUnk_778 & 0x80000000) {
-        s32 y = a->mPos.y;
-        s32 x = a->mPos.x;
-        Vector v;
-        v.x = x;
-        v.y = y;
-        v.z = 0x200000;
-        CreateEmitterAt(0xf5, &v);
-        CreateEmitterAt(0xf6, &v);
-        CreateEmitterAt(0xf7, &v);
+    if (player->mUnk_778 & 0x80000000) {
+        s32 y = player->mPos.y;
+        s32 x = player->mPos.x;
+        Vector emitterPos;
+        emitterPos.x = x;
+        emitterPos.y = y;
+        emitterPos.z = 0x200000;
+        CreateEmitterAt(0xf5, &emitterPos);
+        CreateEmitterAt(0xf6, &emitterPos);
+        CreateEmitterAt(0xf7, &emitterPos);
     }
-    a->TryJumpWithSpeed(c, 0, 0, 1, a->mUnk_7b8);
+    player->TryJumpWithSpeed(jumpSpeed, 0, 0, 1, player->mUnk_7b8);
     data_ov000_020ca290 = 4;
 }
 
-BOOL UnkStruct_02126428::TryClaimContactFromPlayer(Collider *collider, Collider *otherCollider) {
+BOOL Goomba::TryClaimContactFromPlayer(Collider *collider, Collider *otherCollider) {
     ReactiveObject *other = (ReactiveObject *) otherCollider->mOwner;
     if (other->mGroup != 1) {
         return 0;
@@ -276,11 +276,11 @@ BOOL UnkStruct_02126428::TryClaimContactFromPlayer(Collider *collider, Collider 
     return ReactiveObject::TryClaimContactFromPlayer(collider, otherCollider);
 }
 
-void UnkStruct_02126428::ResolveEnemyContact(Collider *collider, ReactiveObject *other) {
+void Goomba::ResolveEnemyContact(Collider *collider, ReactiveObject *other) {
     s32 v2 = mCollider.mUnk_3c[4];
     u8 v1 = mFacing;
     if ((v1 == 1 && v2 > 0) || (v1 == 0 && v2 < 0)) {
-        if (mUsesSecondDrawSet == 1) {
+        if (mHasWings == 1) {
             if (func_ov010_020e0764_inline(&mCurrentFunc, func_ov010_021263dc_inline()) == 0) {
                 SetCurrentFunc(func_ov010_021263d4_inline(), 0);
             }
@@ -292,7 +292,7 @@ void UnkStruct_02126428::ResolveEnemyContact(Collider *collider, ReactiveObject 
     }
 }
 
-void UnkStruct_02126428::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other) {
+void Goomba::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other) {
     if (func_ov010_020e0764_inline(&mCurrentFunc, func_ov010_021263ac_inline()) != 0) {
         return;
     }
@@ -300,19 +300,19 @@ void UnkStruct_02126428::ResolveContactWithPlayer(Collider *collider, ReactiveOb
     if (mIsSmall != 0 && mFallSlowed != 0 && ((SlotPlayer *) other)->mPower == 4) {
         v1 = 1;
     }
-    s32 v2 = this->func_ov000_0209a80c(collider, v1, 1, 0);
-    if (v2 != 0) {
-        if (mUsesSecondDrawSet == 1) {
-            if (v2 == 2) {
+    s32 contactResult = this->func_ov000_0209a80c(collider, v1, 1, 0);
+    if (contactResult != 0) {
+        if (mHasWings == 1) {
+            if (contactResult == 2) {
                 return;
             }
-            mUsesSecondDrawSet = 0;
+            mHasWings = 0;
             SetCurrentFunc(func_ov010_02126364_inline(), 0);
             return;
         }
         if (mIsSmall != 0) {
             SetCurrentFunc(func_ov010_0212639c_inline(), 0);
-            if (v2 != 2) {
+            if (contactResult != 2) {
                 return;
             }
             RequestStomp(other);
@@ -328,16 +328,16 @@ void UnkStruct_02126428::ResolveContactWithPlayer(Collider *collider, ReactiveOb
             AddScoreAtOffsetUnlessTwoSlots(p->mUnk_7b7, 0, 0x18000, p->mOwnerSlot);
             return;
         }
-        if (v2 == 2) {
+        if (contactResult == 2) {
             return;
         }
         SetCurrentFunc(func_ov010_02126394_inline(), 0);
         RequestStomp(other);
         return;
     }
-    u8 v3 = ((u32) collider->mUnk_3c[0] & 0x80000000) >> 31;
+    u8 contactSide = ((u32) collider->mUnk_3c[0] & 0x80000000) >> 31;
     if (func_ov000_02098998(collider, other) != 0) {
-        if (mFacing == v3) {
+        if (mFacing == contactSide) {
             return;
         }
         if (func_ov010_020e0764_inline(&mCurrentFunc, func_ov010_0212638c_inline()) != 0) {
@@ -353,7 +353,7 @@ void UnkStruct_02126428::ResolveContactWithPlayer(Collider *collider, ReactiveOb
     if (GetSlotCount() == 1) {
         mUnk_3d2 = 2;
     }
-    if (mUsesSecondDrawSet == 1) {
+    if (mHasWings == 1) {
         if (func_ov010_020e0764_inline(&mCurrentFunc, func_ov010_021262fc_inline()) != 0) {
             SetCurrentFunc(func_ov010_02126374_inline(), 0);
         }
@@ -372,19 +372,19 @@ void UnkStruct_02126428::ResolveContactWithPlayer(Collider *collider, ReactiveOb
     }
 }
 
-void UnkStruct_02126428::ReactToStomp() {
+void Goomba::ReactToStomp() {
     mFlags = mFlags | 0xff0;
     mCollider.mUnk_14.mSecondCategoryMask = mCollider.mUnk_14.mSecondCategoryMask & 0xfffffbfd;
     mCollider.mUnk_14.mUnk_16 = mCollider.mUnk_14.mUnk_16 | 0x8000;
 }
 
-void UnkStruct_02126428::NudgeUpLight() {
+void Goomba::NudgeUpLight() {
     if (func_ov010_020e0764_inline(&mCurrentFunc, func_ov010_0212630c_inline()) == 0) {
         mVelocity.y = 0x2000;
     }
 }
 
-void UnkStruct_02126428::AdvanceStepsToLanding() {
+void Goomba::AdvanceStepsToLanding() {
     if (mStep == 0) {
         if (mPos.y - 0x10000 <= -gViewTop[GetObjectBySlot(gCurrentSlot)->mOwnerSlot]) {
             mStep = 1;
@@ -402,7 +402,7 @@ void UnkStruct_02126428::AdvanceStepsToLanding() {
         }
         if (isClear != 0) {
             mStep = 3;
-            mUnk_40c.mFlags = 0;
+            mFallingTopBounds.mFlags = 0;
         } else {
             mStep = 2;
         }
@@ -415,7 +415,7 @@ void UnkStruct_02126428::AdvanceStepsToLanding() {
         }
         if (isClear != 0) {
             mStep = 3;
-            mUnk_40c.mFlags = 0;
+            mFallingTopBounds.mFlags = 0;
         }
     } else {
         if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
@@ -427,7 +427,7 @@ void UnkStruct_02126428::AdvanceStepsToLanding() {
     }
 }
 
-BOOL UnkStruct_02126428::AdvanceDrawIndex() {
+BOOL Goomba::AdvanceDrawIndex() {
     if (mUnk_448 != 0) {
         if (mUnk_44c != 0) {
             mUnk_44c = mUnk_44c - 1;
@@ -437,10 +437,10 @@ BOOL UnkStruct_02126428::AdvanceDrawIndex() {
             if (mUnk_44a >= 13) {
                 mUnk_448 = 0;
                 mSkipMove = 0;
-                mUsesSecondDrawSet = 0;
+                mHasWings = 0;
             }
         }
-        if (mUsesSecondDrawSet != 0) {
+        if (mHasWings != 0) {
             mDrawIndex = 13;
             return 0;
         }
@@ -518,7 +518,7 @@ BOOL UnkStruct_02126428::AdvanceDrawIndex() {
     return 0;
 }
 
-BOOL UnkStruct_02126428::AdvanceDefeatedFlightState() {
+BOOL Goomba::AdvanceDefeatedFlightState() {
     mRotation.mAngleX = mRotation.mAngleX + 0x800;
     AdvanceVelocityY();
     AdvancePosByVelocity();
@@ -528,7 +528,7 @@ BOOL UnkStruct_02126428::AdvanceDefeatedFlightState() {
     return 1;
 }
 
-BOOL UnkStruct_02126428::AdvanceDefaultMove(s32 a) {
+BOOL Goomba::AdvanceDefaultMove(s32 a) {
     u8 direction = mFacing;
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -564,7 +564,7 @@ BOOL UnkStruct_02126428::AdvanceDefaultMove(s32 a) {
     return 1;
 }
 
-BOOL UnkStruct_02126428::AdvanceStopFlipSequence(s32 a) {
+BOOL Goomba::AdvanceStopFlipSequence(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVelocity.x = 0;
@@ -588,7 +588,7 @@ BOOL UnkStruct_02126428::AdvanceStopFlipSequence(s32 a) {
     return 1;
 }
 
-BOOL UnkStruct_02126428::AdvanceRemoveAfterTimer(s32 a) {
+BOOL Goomba::AdvanceRemoveAfterTimer(s32 a) {
     if (mCurrentFuncStep == 0) {
         mSequenceKind = 1;
         mSequenceIndex = 0;
@@ -611,7 +611,7 @@ BOOL UnkStruct_02126428::AdvanceRemoveAfterTimer(s32 a) {
     return 1;
 }
 
-BOOL UnkStruct_02126428::AdvanceSpinFall(s32 a) {
+BOOL Goomba::AdvanceSpinFall(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVerticalAcceleration = -0x300;
@@ -634,7 +634,7 @@ BOOL UnkStruct_02126428::AdvanceSpinFall(s32 a) {
     return 1;
 }
 
-BOOL UnkStruct_02126428::AdvanceFallUntilGround(s32 a) {
+BOOL Goomba::AdvanceFallUntilGround(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVerticalAcceleration = -0x300;
@@ -656,7 +656,7 @@ BOOL UnkStruct_02126428::AdvanceFallUntilGround(s32 a) {
     return 1;
 }
 
-BOOL UnkStruct_02126428::AdvanceFacingMove(s32 a) {
+BOOL Goomba::AdvanceFacingMove(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mSequenceKind = 3;
@@ -710,7 +710,7 @@ BOOL UnkStruct_02126428::AdvanceFacingMove(s32 a) {
     return 1;
 }
 
-BOOL UnkStruct_02126428::AdvanceReverseFlipSequence(s32 a) {
+BOOL Goomba::AdvanceReverseFlipSequence(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVelocity.x = -mVelocity.x;
@@ -736,7 +736,7 @@ BOOL UnkStruct_02126428::AdvanceReverseFlipSequence(s32 a) {
     return 1;
 }
 
-BOOL UnkStruct_02126428::AdvanceToTarget(s32 funcArgument) {
+BOOL Goomba::AdvanceToTarget(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         u16 direction = mDirection;
@@ -789,10 +789,10 @@ BOOL UnkStruct_02126428::AdvanceToTarget(s32 funcArgument) {
     return 1;
 }
 
-s32 UnkStruct_02126428::TryInitOnCreate() {
+s32 Goomba::TryInitOnCreate() {
     u32 initWord = mUnk_08;
     u16 kind = mKindNumber;
-    mCollider.SetupCollider(this, &data_ov010_02121854, 0);
+    mCollider.SetupCollider(this, &gGoombaColliderParams, 0);
     mIsSmall = 0;
     mIsSetup = 0;
     if (kind == 0x55) {
@@ -829,29 +829,29 @@ s32 UnkStruct_02126428::TryInitOnCreate() {
     mSequenceFrames = 0;
     mUnk_448 = 0;
     mSkipMove = 0;
-    mUsesSecondDrawSet = 0;
+    mHasWings = 0;
     mSpinByFacing = 1;
     mIsSetup = 1;
     if (kind == 0x54) {
-        mUnk_1d0.SetBoundsFromObject(this, &data_ov010_021217ec, &data_ov010_021217c8, &data_ov010_021217d4, 0);
+        mUnk_1d0.SetBoundsFromObject(this, &gGoombaTopBounds, &gParagoombaUndersideBounds, &gGoombaSideBounds, 0);
         mFacingFrames = 0;
         mGroundContactCount = 0;
         SetCurrentFunc(func_ov010_021262e4_inline(), 0);
-        mUsesSecondDrawSet = 1;
+        mHasWings = 1;
     } else {
         if (mIsSmall != 0) {
-            mUnk_1d0.SetBoundsFromObject(this, &data_ov010_021217e0, 0, &data_ov010_021217f8, 0);
+            mUnk_1d0.SetBoundsFromObject(this, &gSmallGoombaTopBounds, 0, &gSmallGoombaSideBounds, 0);
         } else {
-            mUnk_1d0.SetBoundsFromObject(this, &data_ov010_021217ec, 0, &data_ov010_021217d4, 0);
+            mUnk_1d0.SetBoundsFromObject(this, &gGoombaTopBounds, 0, &gGoombaSideBounds, 0);
         }
         if (mIsSmall != 0) {
             SetCurrentFunc(func_ov010_02126304_inline(), 0);
         } else if ((initWord & 0xf) == 1) {
             if (GetSlotCount() == 1) {
-                mUnk_40c.mFlags = 0xc0000000;
-                mUnk_40c.mFirst = 0;
-                mUnk_40c.mSecond = 0;
-                mUnk_1d0.SetBoundsFromObject(this, &mUnk_40c, 0, &data_ov010_021217d4, 0);
+                mFallingTopBounds.mFlags = 0xc0000000;
+                mFallingTopBounds.mFirst = 0;
+                mFallingTopBounds.mSecond = 0;
+                mUnk_1d0.SetBoundsFromObject(this, &mFallingTopBounds, 0, &gGoombaSideBounds, 0);
             }
             SetCurrentFunc(func_ov010_0212637c_inline(), 0);
         } else if ((initWord & 0xf) == 2) {
@@ -865,15 +865,15 @@ s32 UnkStruct_02126428::TryInitOnCreate() {
     return 1;
 }
 
-BOOL UnkStruct_02126428::AdvanceNormalState() {
+BOOL Goomba::AdvanceNormalState() {
     if (mUnk_43c != 0) {
         mUnk_43c = mUnk_43c - 1;
     }
     AdvanceCurrentFuncOrDefault(0);
     BOOL v1 = data_02085a84 != 0;
     if (v1) {
-        Vector v2 = ComputeVectorSum(mPos, mCenterOffset);
-        if (IsSolidAtWrappedPosition(v2.x, v2.y)) {
+        Vector centerPos = ComputeVectorSum(mPos, mCenterOffset);
+        if (IsSolidAtWrappedPosition(centerPos.x, centerPos.y)) {
             func_v55();
             return 1;
         }
@@ -885,13 +885,13 @@ BOOL UnkStruct_02126428::AdvanceNormalState() {
     return 1;
 }
 
-s32 UnkStruct_02126428::DrawObject() {
+s32 Goomba::DrawObject() {
     Vector position(mPos);
-    Rotation v2(mRotation);
-    func_ov000_020a04c0(&position, &v2, 1);
-    u8 v3 = 0;
+    Rotation rotation(mRotation);
+    func_ov000_020a04c0(&position, &rotation, 1);
+    u8 drawFlags = 0;
     if (mFacing != 0) {
-        v3 = 1;
+        drawFlags = 1;
     }
     u8 v4;
     if (func_ov010_020e0764_inline(&mCurrentFunc, func_ov010_02126344_inline()) != 0 && mDefeated == 0) {
@@ -899,24 +899,24 @@ s32 UnkStruct_02126428::DrawObject() {
     } else {
         v4 = func_ov000_02098798(0);
     }
-    s32 v6;
-    PlaneVector v5(0x1000, 0x1000);
-    v3 |= v4;
+    s32 imageSetOffset;
+    PlaneVector drawScale(0x1000, 0x1000);
+    drawFlags |= v4;
     if (mIsSmall != 0) {
-        v5.mX = 0x880;
-        v5.mY = 0x880;
+        drawScale.mX = 0x880;
+        drawScale.mY = 0x880;
     }
-    RotationCenter v7;
-    v7.mCenterY = -8;
-    v7.mUnk_00 = v6 = 0;
-    if (mUsesSecondDrawSet == 1) {
-        v6 = 14;
+    RotationCenter rotationCenter;
+    rotationCenter.mCenterY = -8;
+    rotationCenter.mUnk_00 = imageSetOffset = 0;
+    if (mHasWings == 1) {
+        imageSetOffset = 14;
     }
     if (mHidden != 0) {
         return 1;
     }
-    AddMainOamEntriesScrolled(data_ov011_0212f2bc[mDrawIndex + v6], position.x, position.y, v3, 0, 3, &v5,
-                              (u16) v2.mAngleX, &v7, 0);
+    AddMainOamEntriesScrolled(data_ov011_0212f2bc[mDrawIndex + imageSetOffset], position.x, position.y, drawFlags, 0, 3,
+                              &drawScale, (u16) rotation.mAngleX, &rotationCenter, 0);
     if (data_02085a98 == 1) {
         BOOL shifted = 0;
         if (position.x < 0x10000) {
@@ -927,15 +927,15 @@ s32 UnkStruct_02126428::DrawObject() {
             shifted = 1;
         }
         if (shifted != 0) {
-            AddMainOamEntriesScrolled(data_ov011_0212f2bc[mDrawIndex + v6], position.x, position.y, v3, 0, 3, &v5,
-                                      (u16) v2.mAngleX, &v7, 2);
+            AddMainOamEntriesScrolled(data_ov011_0212f2bc[mDrawIndex + imageSetOffset], position.x, position.y,
+                                      drawFlags, 0, 3, &drawScale, (u16) rotation.mAngleX, &rotationCenter, 2);
         }
     }
     return 1;
 }
 
-void UnkStruct_02126428::NotifyEndRequested() {}
+void Goomba::NotifyEndRequested() {}
 
-s32 UnkStruct_02126428::Release() {
+s32 Goomba::Release() {
     return 1;
 }

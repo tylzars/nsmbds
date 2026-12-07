@@ -41,33 +41,33 @@ public:
     virtual void NotifyEndRequested();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    void func_ov054_021532bc(s32 a);
-    BOOL func_ov054_02153370(s32 a);
-    BOOL func_ov054_021534cc(s32 a);
-    void func_ov054_021535cc(s16 *a, s16 b, s32 c);
-    BOOL func_ov054_02153604(s32 a);
-    BOOL func_ov054_02153804(s32 a);
+    void RefreshPlayerOffset(s32 a);
+    BOOL IsPlayerInside(s32 a);
+    BOOL AdvanceShrinkAndRemove(s32 a);
+    void ApproachTargetValuePerCall(s16 *a, s16 b, s32 c);
+    BOOL AdvanceUntilPlayerInside(s32 a);
+    BOOL AdvanceAngleThenCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk0216cda4Fn a, s32 b);
 
     /* 3f4 */ UnkStruct_02019948 mObjE3RingNsbmd;
-    /* 484 */ Unk02018f28E mUnk_484;
+    /* 484 */ Unk02018f28E mTexturePatternAnimation;
     /* 4a4 */ Unk0216cda4Fn mCurrentFunc;
     /* 4ac */ Unk0216cda4Fn mPrevFunc;
-    /* 4b4 */ UnkStruct_020030d8 mUnk_4b4[2];
-    /* 4cc */ UnkStruct_020030d8 mUnk_4cc[2];
+    /* 4b4 */ UnkStruct_020030d8 mPlayerOffsets[2];
+    /* 4cc */ UnkStruct_020030d8 mPrevPlayerOffsets[2];
     /* 4e4 */ u8 pad_4e4[4];
-    /* 4e8 */ s16 mUnk_4e8;
-    /* 4ea */ s8 mUnk_4ea;
+    /* 4e8 */ s16 mSpinAnglePerCall;
+    /* 4ea */ s8 mSpeedHoldTimer;
     /* 4eb */ s8 mCurrentFuncStep;
 };
 
-class SeriesCoin;
-typedef BOOL (SeriesCoin::*Unk0216cef8Fn)();
+class RedCoin;
+typedef BOOL (RedCoin::*Unk0216cef8Fn)();
 
-class SeriesCoin : public ModelObject {
+class RedCoin : public ModelObject {
 public:
-    SeriesCoin() {}
-    virtual ~SeriesCoin();
+    RedCoin() {}
+    virtual ~RedCoin();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -83,12 +83,12 @@ public:
     /* 4a0 */ Unk0216cef8Fn *mCurrentFuncEntry;
     /* 4a4 */ Bounds mBounds;
     /* 510 */ PlaneVector mDrawScale;
-    /* 51c */ u32 mSeriesIndex;
+    /* 51c */ u32 mCounterIndex;
     /* 520 */ u32 mParameter;
     /* 524 */ u16 mStep;
     /* 526 */ u16 mTimer;
     /* 528 */ u16 mIsEnabled;
-    /* 52a */ u16 mSeriesCount;
+    /* 52a */ u16 mCollectedCount;
     /* 52c */ u16 mSequenceTimer;
     /* 52e */ u16 mSequenceIndex;
     /* 530 */ u16 mImageIndex;
@@ -110,25 +110,25 @@ struct Unk0216efe4 {
 extern OamSourceEntry *gDigitEntries[];
 extern void *data_ov054_0216cd20[];
 extern void *data_ov054_0216cd24[];
-extern BoundsRecord gSeriesCoinBoundsRecord;
+extern BoundsRecord gRedCoinBoundsRecord;
 extern u16 data_ov054_02171720[];
 extern u16 data_ov054_02171724[];
-extern Unk0216cef8Fn gSeriesCoinUntilFlagSetFuncEntry;
-extern Unk0216cef8Fn gSeriesCoinJumpAndPulseFuncEntry;
-extern Unk0216cef8Fn gSeriesCoinDefaultFuncEntry;
+extern Unk0216cef8Fn gRedCoinUntilFlagSetFuncEntry;
+extern Unk0216cef8Fn gRedCoinJumpAndPulseFuncEntry;
+extern Unk0216cef8Fn gRedCoinDefaultFuncEntry;
 
 BOOL LoadObjE3RingFiles(void);
-Process *func_ov054_02153954(void);
+Process *CreateObjE3Ring(void);
 void RunCourseLoadThread(CourseIntroScreen *a);
 Process *CreateCourseIntroScreen(void);
 
 void func_ov054_0215e444(void);
-Process *CreateSeriesCoin(void);
+Process *CreateRedCoin(void);
 void SetupCourseEntries(u32 a);
 
-extern const u16 gSeriesCoinImageSequence[4];
-extern const u32 gSeriesCoinContentKinds[3];
+extern const u16 gRedCoinImageSequence[4];
+extern const u32 gRedCoinContentKinds[3];
 
 extern ProcessKind gCourseIntroScreenKind;
-extern ProcessKindRecord data_ov054_0216cd90;
-extern ProcessKindRecord gSeriesCoinRecord;
+extern ProcessKindRecord gObjE3RingRecord;
+extern ProcessKindRecord gRedCoinRecord;

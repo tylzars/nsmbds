@@ -15,30 +15,30 @@ _ZN9ObjE3Ring18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x02153054
 _ZN9ObjE3Ring10DrawObjectEv kind:function(arm,size=0xf8) addr:0x02153058
 _ZN9ObjE3Ring18AdvanceNormalStateEv kind:function(arm,size=0x24) addr:0x02153150
 _ZN9ObjE3Ring15TryInitOnCreateEv kind:function(arm,size=0x148) addr:0x02153174
-_ZN9ObjE3Ring19func_ov054_021532bcEi kind:function(arm,size=0xb4) addr:0x021532bc
-_ZN9ObjE3Ring19func_ov054_02153370Ei kind:function(arm,size=0x8c) addr:0x02153370
+_ZN9ObjE3Ring19RefreshPlayerOffsetEi kind:function(arm,size=0xb4) addr:0x021532bc
+_ZN9ObjE3Ring14IsPlayerInsideEi kind:function(arm,size=0x8c) addr:0x02153370
 _ZN9ObjE3Ring26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x9c) addr:0x021533fc
 _Z18LoadObjE3RingFilesv kind:function(arm,size=0x34) addr:0x02153498
-_ZN9ObjE3Ring19func_ov054_021534ccEi kind:function(arm,size=0x100) addr:0x021534cc
-_ZN9ObjE3Ring19func_ov054_021535ccEPssi kind:function(arm,size=0x38) addr:0x021535cc
-_ZN9ObjE3Ring19func_ov054_02153604Ei kind:function(arm,size=0x200) addr:0x02153604
-_ZN9ObjE3Ring19func_ov054_02153804Ei kind:function(arm,size=0x5c) addr:0x02153804
+_ZN9ObjE3Ring22AdvanceShrinkAndRemoveEi kind:function(arm,size=0x100) addr:0x021534cc
+_ZN9ObjE3Ring26ApproachTargetValuePerCallEPssi kind:function(arm,size=0x38) addr:0x021535cc
+_ZN9ObjE3Ring24AdvanceUntilPlayerInsideEi kind:function(arm,size=0x200) addr:0x02153604
+_ZN9ObjE3Ring27AdvanceAngleThenCurrentFuncEi kind:function(arm,size=0x5c) addr:0x02153804
 _ZN9ObjE3Ring14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xf4) addr:0x02153860
-_Z19func_ov054_02153954v kind:function(arm,size=0xa0) addr:0x02153954
-_ZN10SeriesCoinD1Ev kind:function(arm,size=0x98) addr:0x021539f4 weak
-_ZN10SeriesCoinD0Ev kind:function(arm,size=0xa0) addr:0x02153a8c weak
-_ZN10SeriesCoin10DrawObjectEv kind:function(arm,size=0xe8) addr:0x02153b2c
-_ZN10SeriesCoin18AdvanceNormalStateEv kind:function(arm,size=0x50) addr:0x02153c14
-_ZN10SeriesCoin7ReleaseEv kind:function(arm,size=0x24) addr:0x02153c64
-_ZN10SeriesCoin15TryInitOnCreateEv kind:function(arm,size=0x12c) addr:0x02153c88
-_ZN10SeriesCoin19AdvanceJumpAndPulseEv kind:function(arm,size=0x244) addr:0x02153db4
-_ZN10SeriesCoin28AdvanceCollectUntilFlagClearEv kind:function(arm,size=0x98) addr:0x02153ff8
-_ZN10SeriesCoin19AdvanceUntilFlagSetEv kind:function(arm,size=0x7c) addr:0x02154090
-_ZN10SeriesCoin20CreateContentByPowerEv kind:function(arm,size=0xfc) addr:0x0215410c
-_ZN10SeriesCoin19TryCollectOnContactEv kind:function(arm,size=0x110) addr:0x02154208
-_ZN10SeriesCoin27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x02154318
-_ZN10SeriesCoin14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x02154360
-_Z16CreateSeriesCoinv kind:function(arm,size=0x6c) addr:0x021543ec
+_Z15CreateObjE3Ringv kind:function(arm,size=0xa0) addr:0x02153954
+_ZN7RedCoinD1Ev kind:function(arm,size=0x98) addr:0x021539f4 weak
+_ZN7RedCoinD0Ev kind:function(arm,size=0xa0) addr:0x02153a8c weak
+_ZN7RedCoin10DrawObjectEv kind:function(arm,size=0xe8) addr:0x02153b2c
+_ZN7RedCoin18AdvanceNormalStateEv kind:function(arm,size=0x50) addr:0x02153c14
+_ZN7RedCoin7ReleaseEv kind:function(arm,size=0x24) addr:0x02153c64
+_ZN7RedCoin15TryInitOnCreateEv kind:function(arm,size=0x12c) addr:0x02153c88
+_ZN7RedCoin19AdvanceJumpAndPulseEv kind:function(arm,size=0x244) addr:0x02153db4
+_ZN7RedCoin28AdvanceCollectUntilFlagClearEv kind:function(arm,size=0x98) addr:0x02153ff8
+_ZN7RedCoin19AdvanceUntilFlagSetEv kind:function(arm,size=0x7c) addr:0x02154090
+_ZN7RedCoin20CreateContentByPowerEv kind:function(arm,size=0xfc) addr:0x0215410c
+_ZN7RedCoin19TryCollectOnContactEv kind:function(arm,size=0x110) addr:0x02154208
+_ZN7RedCoin27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x02154318
+_ZN7RedCoin14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x02154360
+_Z13CreateRedCoinv kind:function(arm,size=0x6c) addr:0x021543ec
 _ZN8StarCoinD1Ev kind:function(arm,size=0x98) addr:0x02154458 weak
 _ZN8StarCoinD0Ev kind:function(arm,size=0xa0) addr:0x021544f0 weak
 _ZN8StarCoin7ReleaseEv kind:function(arm,size=0x30) addr:0x02154590
@@ -561,8 +561,8 @@ _ZN9RedSwitchD1Ev kind:function(arm,size=0x5c) addr:0x0216be30 weak
 _ZN9RedSwitchD0Ev kind:function(arm,size=0x64) addr:0x0216be8c weak
 _ZN13RedTileSwitchD1Ev kind:function(arm,size=0x5c) addr:0x0216bef0 weak
 _ZN13RedTileSwitchD0Ev kind:function(arm,size=0x64) addr:0x0216bf4c weak
-gSeriesCoinImageSequence kind:data(any) addr:0x0216bfb0
-gSeriesCoinContentKinds kind:data(word[3]) addr:0x0216bfb8
+gRedCoinImageSequence kind:data(any) addr:0x0216bfb0
+gRedCoinContentKinds kind:data(word[3]) addr:0x0216bfb8
 gStarCoinBitByIndex kind:data(any) addr:0x0216bfc4
 gStarCoinColliderParams kind:data(any) addr:0x0216bfc8
 gStarCoinRaisedColliderParams kind:data(word[7]) addr:0x0216bfe4
@@ -676,14 +676,14 @@ data_ov054_0216cd20 kind:data(any) addr:0x0216cd20
 data_ov054_0216cd24 kind:data(word[23]) addr:0x0216cd24
 @6521 kind:data(any) addr:0x0216cd80 local
 @6645 kind:data(any) addr:0x0216cd88 local
-data_ov054_0216cd90 kind:data(any) addr:0x0216cd90 ambiguous
+gObjE3RingRecord kind:data(any) addr:0x0216cd90 ambiguous
 _ZTV9ObjE3Ring kind:data(word[69]) addr:0x0216cd9c
 @6472 kind:data(any) addr:0x0216ceb0 local
 @6470 kind:data(any) addr:0x0216ceb8 local
 @6474 kind:data(any) addr:0x0216cec0 local
-gSeriesCoinRecord kind:data(any) addr:0x0216cec8 ambiguous
-gSeriesCoinBoundsRecord kind:data(any) addr:0x0216ced4
-_ZTV10SeriesCoin kind:data(word[71]) addr:0x0216cef0
+gRedCoinRecord kind:data(any) addr:0x0216cec8 ambiguous
+gRedCoinBoundsRecord kind:data(any) addr:0x0216ced4
+_ZTV7RedCoin kind:data(word[71]) addr:0x0216cef0
 @6545 kind:data(any) addr:0x0216d00c local
 @6543 kind:data(any) addr:0x0216d014 local
 gStarCoinRecord kind:data(word[3]) addr:0x0216d01c ambiguous
@@ -987,8 +987,8 @@ data_ov054_0216f65c kind:data(any) addr:0x0216f65c
 data_ov054_0216f684 kind:data(word[16]) addr:0x0216f684
 data_ov054_0216f6c4 kind:data(any) addr:0x0216f6c4
 data_ov054_0216f6c8 kind:data(word[8]) addr:0x0216f6c8
-data_ov054_0216f6e8 kind:data(any) addr:0x0216f6e8
-data_ov054_0216f6ec kind:data(word[8]) addr:0x0216f6ec
+gTimeUpTextEntriesPtr kind:data(any) addr:0x0216f6e8
+gTimeUpTextEntries kind:data(word[8]) addr:0x0216f6ec
 data_ov054_0216f70c kind:data(any) addr:0x0216f70c
 data_ov054_0216f710 kind:data(any) addr:0x0216f710
 data_ov054_0216f714 kind:data(any) addr:0x0216f714
@@ -1217,9 +1217,9 @@ _ZTV9TileBlock kind:data(word[71]) addr:0x021715f4 weak
 data_ov054_021715fc kind:data(word[69]) addr:0x021715fc
 data_ov054_02171720 kind:bss addr:0x02171720
 data_ov054_02171724 kind:bss(size=0x4) addr:0x02171724
-gSeriesCoinUntilFlagSetFuncEntry kind:bss addr:0x02171728
-gSeriesCoinJumpAndPulseFuncEntry kind:bss addr:0x02171730
-gSeriesCoinDefaultFuncEntry kind:bss(size=0x8) addr:0x02171738
+gRedCoinUntilFlagSetFuncEntry kind:bss addr:0x02171728
+gRedCoinJumpAndPulseFuncEntry kind:bss addr:0x02171730
+gRedCoinDefaultFuncEntry kind:bss(size=0x8) addr:0x02171738
 gStarCoinDefaultFuncEntry kind:bss addr:0x02171740
 gRiseHoldAndFallFuncEntry kind:bss(size=0x8) addr:0x02171748
 gJumpStepDefaultFuncEntry kind:bss addr:0x02171750

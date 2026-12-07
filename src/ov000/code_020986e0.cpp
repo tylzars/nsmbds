@@ -467,7 +467,7 @@ s32 data_ov000_020ca2b0;
 u32 data_ov000_020ca2c0;
 u8 *data_ov000_020ca2ac;
 Unk0209bf10C data_ov000_020ca2cc;
-u8 data_ov000_020ca2d4[8];
+u8 gRedCoinCounts[8];
 s32 data_ov000_020ca2dc[2];
 s32 data_ov000_020ca2e4[2];
 s32 data_ov000_020ca2ec[2];
@@ -2090,7 +2090,7 @@ void InitFogAndClearTables(void) {
         data_ov000_020ca2fc[i] = 0;
     }
     for (i = 0; i < 8; i++) {
-        data_ov000_020ca2d4[i] = 0;
+        gRedCoinCounts[i] = 0;
     }
     k = 0;
     data_ov000_020ca2ec[0] = k;

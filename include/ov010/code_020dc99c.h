@@ -82,14 +82,14 @@ public:
 };
 
 class SlotPlayer;
-class UnkStruct_021261d4;
-typedef BOOL (UnkStruct_021261d4::*Unk021261d4Fn)();
+class KoopaTroopa;
+typedef BOOL (KoopaTroopa::*Unk021261d4Fn)();
 
 class Collider;
 
-class UnkStruct_021261d4 : public ReactiveObject {
+class KoopaTroopa : public ReactiveObject {
 public:
-    virtual ~UnkStruct_021261d4() {}
+    virtual ~KoopaTroopa() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -167,10 +167,10 @@ void func_ov010_020ddb30(HorizontalMover *mover, Unk020dcb2c *other);
 void func_ov010_020ddb68(HorizontalMover *mover, Unk020dcb2c *other);
 HorizontalMover *CreateHorizontalMover(void);
 HorizontalMover *func_ov010_020ddd38(void);
-BOOL func_ov010_020df358(void);
+BOOL LoadKoopaTroopaObjVramFiles(void);
 
 struct Unk021261b4 {
-    /* 00 */ UnkStruct_021261d4 *(*mUnk_00)(void);
+    /* 00 */ KoopaTroopa *(*mUnk_00)(void);
     /* 04 */ u32 mUnk_04;
     /* 08 */ BOOL (*mUnk_08)(void);
 };

@@ -775,7 +775,7 @@
   && g(c, m, w) != 0)`, while the size argument keeps its register (LoadOpenFileStreamed).
 - Arguments of a call prepared in pieces around two `cond ? a : b` arguments (`sub` and `eor` first, their `and #255`
   later) -> each piece in its own local before the call, the narrowing one in a `u8` local placed before the last
-  conditional; the local of the first piece declared before the others (ObjE3Ring::func_ov054_02153604).
+  conditional; the local of the first piece declared before the others (ObjE3Ring::AdvanceUntilPlayerInside).
 - The address of the second argument loaded before the address of the first one -> a `cond ? x : x` with the same value
   in both arms as that argument: the value is still worked out first (InitSoundEngine; also the first argument, an
   address made before the stores that precede the call: NinePartQuad::DrawCorners).

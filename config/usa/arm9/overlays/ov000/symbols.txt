@@ -1251,7 +1251,7 @@ data_ov000_020ca2bc kind:bss addr:0x020ca2bc
 data_ov000_020ca2c0 kind:bss addr:0x020ca2c0
 data_ov000_020ca2c4 kind:bss addr:0x020ca2c4
 data_ov000_020ca2cc kind:bss addr:0x020ca2cc
-data_ov000_020ca2d4 kind:bss addr:0x020ca2d4
+gRedCoinCounts kind:bss addr:0x020ca2d4
 data_ov000_020ca2dc kind:bss addr:0x020ca2dc
 data_ov000_020ca2e4 kind:bss addr:0x020ca2e4
 data_ov000_020ca2ec kind:bss addr:0x020ca2ec

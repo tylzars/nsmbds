@@ -18,9 +18,9 @@
 
 inline Vector::Vector() {}
 
-ProcessKindRecord data_ov054_0216cd90 = {{func_ov054_02153954, 0x97, 0xaf}, LoadObjE3RingFiles};
+ProcessKindRecord gObjE3RingRecord = {{CreateObjE3Ring, 0x97, 0xaf}, LoadObjE3RingFiles};
 
-Process *func_ov054_02153954(void) {
+Process *CreateObjE3Ring(void) {
     return new ObjE3Ring;
 }
 
@@ -38,45 +38,45 @@ BOOL ObjE3Ring::SetCurrentFunc(Unk0216cda4Fn a, s32 b) {
     return TRUE;
 }
 
-BOOL ObjE3Ring::func_ov054_02153804(s32 a) {
+BOOL ObjE3Ring::AdvanceAngleThenCurrentFunc(s32 funcArgument) {
     if (mBehaviorState != 0) {
         return TRUE;
     }
     mRotation.mAngleZ += 0x400;
-    return (this->*mCurrentFunc)(a);
+    return (this->*mCurrentFunc)(funcArgument);
 }
 
-BOOL ObjE3Ring::func_ov054_02153604(s32 a) {
+BOOL ObjE3Ring::AdvanceUntilPlayerInside(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         for (s32 i = 0; i < GetSlotCount(); i++) {
-            SlotPlayer *v1 = GetObjectBySlot(i);
-            if (v1 == 0) {
+            SlotPlayer *player = GetObjectBySlot(i);
+            if (player == 0) {
                 continue;
             }
-            BOOL v7 = v1->mUnk_7a9 == 5;
+            BOOL v7 = player->mUnk_7a9 == 5;
             if (v7) {
                 continue;
             }
-            mUnk_4cc[i].mX = mUnk_4b4[i].mX;
-            mUnk_4cc[i].mY = mUnk_4b4[i].mY;
-            func_ov054_021532bc(i);
-            if (func_ov054_02153370(i) == 0) {
+            mPrevPlayerOffsets[i].mX = mPlayerOffsets[i].mX;
+            mPrevPlayerOffsets[i].mY = mPlayerOffsets[i].mY;
+            RefreshPlayerOffset(i);
+            if (IsPlayerInside(i) == 0) {
                 continue;
             }
             SetPointValue(mPos.x, mPos.y, 1);
             StartSoundId(0x17f, &mPos);
-            AddScoreAtOffsetUnlessTwoSlots(4, 0, mCenterOffset.y + mUnk_4cc[i].mY + 0x18000, i);
+            AddScoreAtOffsetUnlessTwoSlots(4, 0, mCenterOffset.y + mPrevPlayerOffsets[i].mY + 0x18000, i);
             u8 v2 = (mUnk_08 & 0xf00000) >> 20;
             if (mFirstFlagHandle != 0) {
-                s32 v5;
+                s32 flagIndex;
                 u8 v3 = (mUnk_08 & 0xf000) >> 12;
-                v5 = mFirstFlagHandle - 1;
+                flagIndex = mFirstFlagHandle - 1;
                 s32 v8 = v3 ^ 1;
                 u8 v6 = v2 != 0 ? UNK_020986e0_A_0 : UNK_020986e0_A_1;
-                u8 v9 = v5;
-                func_ov000_020995a4(v9, v2 != 0 ? 0 : 0x36, (u8) v8, v3, v6);
+                u8 flagIndexByte = flagIndex;
+                func_ov000_020995a4(flagIndexByte, v2 != 0 ? 0 : 0x36, (u8) v8, v3, v6);
             }
             u8 v4 = (mUnk_08 & 0xf0000) >> 16;
             if (v4 != 0) {
@@ -89,52 +89,52 @@ BOOL ObjE3Ring::func_ov054_02153604(s32 a) {
                     data_ov000_020cace4 = 0;
                 }
             }
-            SetCurrentFunc(&ObjE3Ring::func_ov054_021534cc, 0);
+            SetCurrentFunc(&ObjE3Ring::AdvanceShrinkAndRemove, 0);
             return TRUE;
         }
     }
     return TRUE;
 }
 
-void ObjE3Ring::func_ov054_021535cc(s16 *a, s16 b, s32 c) {
-    s32 v1 = *a;
-    if (v1 < b) {
-        v1 += c;
-        if (v1 > b) {
-            v1 = b;
+void ObjE3Ring::ApproachTargetValuePerCall(s16 *valuePtr, s16 target, s32 amount) {
+    s32 value = *valuePtr;
+    if (value < target) {
+        value += amount;
+        if (value > target) {
+            value = target;
         }
-    } else if (v1 > b) {
-        v1 -= c;
-        if (v1 < b) {
-            v1 = b;
+    } else if (value > target) {
+        value -= amount;
+        if (value < target) {
+            value = target;
         }
     }
-    *a = v1;
+    *valuePtr = value;
 }
 
-BOOL ObjE3Ring::func_ov054_021534cc(s32 a) {
+BOOL ObjE3Ring::AdvanceShrinkAndRemove(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mDefeated = 1;
-        mUnk_4e8 = data_ov000_020c4ec4[mFacing ^ 1] * 0xd00;
-        mUnk_4ea = 9;
+        mSpinAnglePerCall = data_ov000_020c4ec4[mFacing ^ 1] * 0xd00;
+        mSpeedHoldTimer = 9;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         if (mDefeated != 0) {
-            s32 v1 = mScale.x - 0x120;
-            if (v1 < 0) {
+            s32 newScale = mScale.x - 0x120;
+            if (newScale < 0) {
                 RequestEndAndAdjustEntry(mDefeated);
                 return TRUE;
             }
-            mScale.x = v1;
-            mScale.y = v1;
-            mScale.z = v1;
+            mScale.x = newScale;
+            mScale.y = newScale;
+            mScale.z = newScale;
         }
-        mRotation.mAngleY = mRotation.mAngleY + mUnk_4e8;
-        s8 v2 = mUnk_4ea;
-        if (v2 != 0) {
-            mUnk_4ea = v2 - 1;
+        mRotation.mAngleY = mRotation.mAngleY + mSpinAnglePerCall;
+        s8 holdTimer = mSpeedHoldTimer;
+        if (holdTimer != 0) {
+            mSpeedHoldTimer = holdTimer - 1;
         } else {
-            func_ov054_021535cc(&mUnk_4e8, data_ov000_020c4ec4[mFacing ^ 1] * 0x300, 0x20);
+            ApproachTargetValuePerCall(&mSpinAnglePerCall, data_ov000_020c4ec4[mFacing ^ 1] * 0x300, 0x20);
         }
     }
     return TRUE;
@@ -150,54 +150,54 @@ s32 ObjE3Ring::TryCreateModelsOrLocateTex() {
     if (mObjE3RingNsbmd.InitModelRenderObject(FindSlotFileData(0x5a5), 0, 0) == 0) {
         return FALSE;
     }
-    if (((UnkStruct_02018c3c *) &mUnk_484.mUnk_00)
+    if (((UnkStruct_02018c3c *) &mTexturePatternAnimation.mUnk_00)
             ->InitAnimationObject(&mObjE3RingNsbmd.mRenderObject, FindSlotFileData(0x5a6), 0,
                                   mObjE3RingNsbmd.mUnk_5c) == 0) {
         return FALSE;
     }
-    ((UnkStruct_02018c3c *) &mUnk_484.mUnk_00)->func_02018e28(0, 0);
+    ((UnkStruct_02018c3c *) &mTexturePatternAnimation.mUnk_00)->func_02018e28(0, 0);
     return TRUE;
 }
 
-BOOL ObjE3Ring::func_ov054_02153370(s32 a) {
-    BOOL isGiant = GetObjectBySlot(a)->mPower == 3;
-    s32 v1 = 0x10000;
-    s32 v2 = 0x18000;
+BOOL ObjE3Ring::IsPlayerInside(s32 slot) {
+    BOOL isGiant = GetObjectBySlot(slot)->mPower == 3;
+    s32 halfWidth = 0x10000;
+    s32 halfHeight = 0x18000;
     if (isGiant) {
-        v1 += 0x10000;
-        v2 += 0x10000;
+        halfWidth += 0x10000;
+        halfHeight += 0x10000;
     }
-    s32 v3 = mUnk_4b4[a].mX;
-    if (v3 < 0) {
-        v3 = -v3;
+    s32 horizontalOffset = mPlayerOffsets[slot].mX;
+    if (horizontalOffset < 0) {
+        horizontalOffset = -horizontalOffset;
     }
-    if (v3 > v1) {
+    if (horizontalOffset > halfWidth) {
         return 0;
     }
-    s32 v4 = mUnk_4b4[a].mY;
-    if (v4 < 0) {
-        v4 = -v4;
+    s32 verticalOffset = mPlayerOffsets[slot].mY;
+    if (verticalOffset < 0) {
+        verticalOffset = -verticalOffset;
     }
-    if (v4 > v2) {
+    if (verticalOffset > halfHeight) {
         return 0;
     } else {
         return 1;
     }
 }
 
-void ObjE3Ring::func_ov054_021532bc(s32 a) {
-    SlotPlayer *v1 = GetObjectBySlot(a);
-    if (v1 != 0) {
-        Vector *v2 = &v1->mPos;
-        Vector *v3 = &v1->mCenterOffset;
-        mUnk_4b4[a].mX = v2->x + v3->x;
-        mUnk_4b4[a].mX &= data_02085aa4;
-        mUnk_4b4[a].mX -= mPos.x + mCenterOffset.x;
-        mUnk_4b4[a].mY = (v2->y + v3->y) - (mPos.y + mCenterOffset.y);
+void ObjE3Ring::RefreshPlayerOffset(s32 slot) {
+    SlotPlayer *player = GetObjectBySlot(slot);
+    if (player != 0) {
+        Vector *playerPos = &player->mPos;
+        Vector *playerCenterOffset = &player->mCenterOffset;
+        mPlayerOffsets[slot].mX = playerPos->x + playerCenterOffset->x;
+        mPlayerOffsets[slot].mX &= data_02085aa4;
+        mPlayerOffsets[slot].mX -= mPos.x + mCenterOffset.x;
+        mPlayerOffsets[slot].mY = (playerPos->y + playerCenterOffset->y) - (mPos.y + mCenterOffset.y);
         return;
     }
-    mUnk_4b4[a].mX = 0x7fffffff;
-    mUnk_4b4[a].mY = 0x7fffffff;
+    mPlayerOffsets[slot].mX = 0x7fffffff;
+    mPlayerOffsets[slot].mY = 0x7fffffff;
 }
 
 s32 ObjE3Ring::TryInitOnCreate() {
@@ -219,17 +219,17 @@ s32 ObjE3Ring::TryInitOnCreate() {
     mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
     mPos.z = 0x100000;
     for (s32 i = 0; i < GetSlotCount(); i++) {
-        func_ov054_021532bc(i);
-        mUnk_4cc[i].mX = mUnk_4b4[i].mX;
-        mUnk_4cc[i].mY = mUnk_4b4[i].mY;
+        RefreshPlayerOffset(i);
+        mPrevPlayerOffsets[i].mX = mPlayerOffsets[i].mX;
+        mPrevPlayerOffsets[i].mY = mPlayerOffsets[i].mY;
     }
-    *mUnk_484.mUnk_00.mUnk_14 = 0x1000;
-    SetCurrentFunc(&ObjE3Ring::func_ov054_02153604, 0);
+    *mTexturePatternAnimation.mUnk_00.mUnk_14 = 0x1000;
+    SetCurrentFunc(&ObjE3Ring::AdvanceUntilPlayerInside, 0);
     return TRUE;
 }
 
 BOOL ObjE3Ring::AdvanceNormalState() {
-    func_ov054_02153804(0);
+    AdvanceAngleThenCurrentFunc(0);
     RequestEndIfOutOfBounds(0);
     return TRUE;
 }

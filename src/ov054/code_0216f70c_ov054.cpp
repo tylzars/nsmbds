@@ -152,7 +152,7 @@ extern "C" OamSourceEntry *data_ov054_0216fda4[12] = {&data_ov054_0216f788, &dat
                                                       &data_ov054_0216f7a8, &data_ov054_0216f890, &data_ov054_0216f7b8,
                                                       &data_ov054_0216f7c0, &data_ov054_0216f7d8, &data_ov054_0216f758};
 extern "C" FileTableEntry data_ov054_0216fdd4[3] = {
-    {0x692, &data_ov054_0216f6c4, 1, 0}, {0x697, &data_ov054_0216f6e8, 1, 0}, {0x7a5, NULL, 1, 0}};
+    {0x692, &data_ov054_0216f6c4, 1, 0}, {0x697, &gTimeUpTextEntriesPtr, 1, 0}, {0x7a5, NULL, 1, 0}};
 extern "C" Unk0216fe34 data_ov054_0216fe34[4] = {{&data_ov054_0216f738, 3, 0},
                                                  {&data_ov054_0216f768, 3, 0},
                                                  {&data_ov054_0216f980, 3, 0},
@@ -162,7 +162,7 @@ extern "C" Unk0216fe34 data_ov054_0216fe64[4] = {{&data_ov054_0216f8c8, 3, 0},
                                                  {&data_ov054_0216f760, 3, 0},
                                                  {&data_ov054_0216f720, 3, 0}};
 extern "C" FileTableEntry data_ov054_0216fe04[3] = {
-    {0x68e, &data_ov054_0216f6c4, 1, 0}, {0x697, &data_ov054_0216f6e8, 1, 0}, {0x7a5, NULL, 1, 0}};
+    {0x68e, &data_ov054_0216f6c4, 1, 0}, {0x697, &gTimeUpTextEntriesPtr, 1, 0}, {0x7a5, NULL, 1, 0}};
 extern "C" FileTableEntry data_ov054_0216fe94[5] = {{0x6b7, data_ov054_0216fd50, 0xa, 0},
                                                     {0x6b9, data_ov054_0216fda4, 0xc, 0},
                                                     {0x6b6, &data_ov054_0216f70c, 1, 0},

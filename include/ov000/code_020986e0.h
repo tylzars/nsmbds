@@ -553,5 +553,5 @@ extern u32 data_ov000_020ca2c4[2];
 extern Unk0209bf10C data_ov000_020ca2cc;
 extern s32 data_ov000_020ca2dc[2];
 extern s32 data_ov000_020ca2e4[2];
-extern u8 data_ov000_020ca2d4[8];
+extern u8 gRedCoinCounts[8];
 extern u16 data_ov000_020ca2fc[24];

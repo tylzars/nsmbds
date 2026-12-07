@@ -9,7 +9,7 @@ extern OamSourceEntry *data_ov052_0215c4c0[3];
 extern OamSourceEntry data_ov052_0215c4ec;
 extern OamSourceEntry data_ov052_0215c50c;
 extern OamSourceEntry *data_ov052_0215c54c[10];
-extern OamSourceEntry data_ov054_0216f6ec;
+extern OamSourceEntry gTimeUpTextEntries;
 typedef void (RoundBanner::*Unk02127840Fn)(void);
 
 struct Unk021277d4 {

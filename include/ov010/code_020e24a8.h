@@ -5,35 +5,35 @@
 #include "ov010/code_020df9f8.h"
 #include "types.h"
 
-class UnkStruct_02126650 : public UnkStruct_02126428 {
+class Paragoomba : public Goomba {
 public:
-    virtual ~UnkStruct_02126650() {}
+    virtual ~Paragoomba() {}
 };
 
-class UnkStruct_0212653c : public UnkStruct_02126428 {
+class SmallGoomba : public Goomba {
 public:
-    virtual ~UnkStruct_0212653c() {}
+    virtual ~SmallGoomba() {}
 };
 
-UnkStruct_0212653c *func_ov010_020e257c(void);
-UnkStruct_02126650 *func_ov010_020e25b8(void);
-UnkStruct_02126428 *func_ov010_020e25f4(void);
+SmallGoomba *CreateSmallGoomba(void);
+Paragoomba *CreateParagoomba(void);
+Goomba *CreateGoomba(void);
 BOOL UpdateFrameCycles(void);
 
 struct Unk021263fc {
-    /* 00 */ UnkStruct_02126428 *(*mUnk_00)(void);
+    /* 00 */ Goomba *(*mUnk_00)(void);
     /* 04 */ u32 mUnk_04;
     /* 08 */ u32 mUnk_08;
 };
 
 struct Unk02126408 {
-    /* 00 */ UnkStruct_02126650 *(*mUnk_00)(void);
+    /* 00 */ Paragoomba *(*mUnk_00)(void);
     /* 04 */ u32 mUnk_04;
     /* 08 */ u32 mUnk_08;
 };
 
 struct Unk02126414 {
-    /* 00 */ UnkStruct_0212653c *(*mUnk_00)(void);
+    /* 00 */ SmallGoomba *(*mUnk_00)(void);
     /* 04 */ u32 mUnk_04;
     /* 08 */ u32 mUnk_08;
 };

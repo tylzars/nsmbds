@@ -447,7 +447,7 @@ void RoundBanner::InitScaleIn() {
 }
 
 void RoundBanner::DrawAtScreenCenter() {
-    AddMainOamEntriesWithScale(&data_ov054_0216f6ec, 0x80, 0x60, 0, 0, 0, (PlaneVector *) &mScale, 0, 0, 0);
+    AddMainOamEntriesWithScale(&gTimeUpTextEntries, 0x80, 0x60, 0, 0, 0, (PlaneVector *) &mScale, 0, 0, 0);
 }
 
 void RoundBanner::AdvanceScaleOrRequestEnd() {
@@ -459,7 +459,7 @@ void RoundBanner::AdvanceScaleOrRequestEnd() {
 }
 
 void RoundBanner::InitRecordAndY() {
-    mOamSourceEntry = &data_ov054_0216f6ec;
+    mOamSourceEntry = &gTimeUpTextEntries;
     mTargetPosY = 0x5c;
     mValuesVisible = 0;
     func_02009a98(0x697, 0);

@@ -6,15 +6,15 @@
 #include "ov010/code_020dc99c.h"
 #include "types.h"
 
-class UnkStruct_02126428;
-typedef BOOL (UnkStruct_02126428::*Unk02126428Fn)(s32);
+class Goomba;
+typedef BOOL (Goomba::*Unk02126428Fn)(s32);
 
 class Collider;
 class SlotPlayer;
 
-class UnkStruct_02126428 : public ReactiveObject {
+class Goomba : public ReactiveObject {
 public:
-    virtual ~UnkStruct_02126428() {}
+    virtual ~Goomba() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -46,7 +46,7 @@ public:
     /* 400 */ s32 mColliderY;
     /* 404 */ s32 mColliderWidth;
     /* 408 */ s32 mColliderHeight;
-    /* 40c */ TileBoundsRecord mUnk_40c;
+    /* 40c */ TileBoundsRecord mFallingTopBounds;
     /* 418 */ u8 pad_418[4];
     /* 41c */ s32 mTargetX;
     /* 420 */ s32 mTargetY;
@@ -54,7 +54,7 @@ public:
     /* 428 */ s32 mIsSetup;
     /* 42c */ s16 mEndTimer;
     /* 42e */ u8 pad_42e[0x434 - 0x42e];
-    /* 434 */ u16 mUsesSecondDrawSet;
+    /* 434 */ u16 mHasWings;
     /* 436 */ u8 pad_436[0x43c - 0x436];
     /* 43c */ u16 mUnk_43c;
     /* 43e */ u8 pad_43e[0x440 - 0x43e];
@@ -82,5 +82,5 @@ static inline BOOL func_ov010_020e0764_inline(Unk02126428Fn *a, Unk02126428Fn b)
 
 extern OamSourceEntry *data_ov011_0212f2bc[];
 
-UnkStruct_021261d4 *func_ov010_020e0638(void);
-UnkStruct_021261d4 *func_ov010_020e0668(void);
+KoopaTroopa *func_ov010_020e0638(void);
+KoopaTroopa *CreateKoopaTroopa(void);
