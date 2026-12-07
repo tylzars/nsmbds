@@ -4643,12 +4643,12 @@ void TileMapView::ToggleMirrorAndBuildScreen(s32 a) {
     w = MUL_FIXED12_ROUNDED(e->mUnk_10, x) + MUL_FIXED12_ROUNDED(e->mUnk_14, y);
     w += e->mUnk_06 << 12;
     o1.y = w;
-    x = data_ov000_020cae70[a][0];
-    y = data_ov000_020cae70[a][1];
-    x = -x;
-    x = w - x;
-    y = -y;
-    mMirroredScrollY = y - x;
+    s32 x2 = data_ov000_020cae70[a][0];
+    s32 y2 = data_ov000_020cae70[a][1];
+    x2 = -x2;
+    x2 = w - x2;
+    y2 = -y2;
+    mMirroredScrollY = y2 - x2;
     u16 c;
     s32 g;
     u16 l;
