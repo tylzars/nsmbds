@@ -2437,22 +2437,15 @@ void TileMapView::StoreDecodedTile(Unk020b4d94A *a) {
 }
 
 void TileMapView::func_ov000_020b4d94(Unk020b4d94A *a, s32 *b, s32 c) {
-    u8 *n;
-    s32 p;
-    s32 d;
-    s32 e;
-    s32 f;
     s32 h;
     s32 i;
     s32 g;
     s32 j;
-    s32 k;
     s32 l;
-    u32 m;
 
-    d = *b;
-    e = d;
-    n = a->mUnk_c00 + e;
+    s32 d = *b;
+    s32 e = d;
+    u8 *n = a->mUnk_c00 + e;
     for (;;) {
         if ((*n & 1) == 1) {
             break;
@@ -2463,7 +2456,7 @@ void TileMapView::func_ov000_020b4d94(Unk020b4d94A *a, s32 *b, s32 c) {
         n += 3;
         e += 3;
     }
-    f = e;
+    s32 f = e;
     n = a->mUnk_c00 + f;
     for (;;) {
         if ((*n & 1) != 1) {
@@ -2484,7 +2477,7 @@ void TileMapView::func_ov000_020b4d94(Unk020b4d94A *a, s32 *b, s32 c) {
         g++;
         n++;
     }
-    m = a->mUnk_c0c;
+    u32 m = a->mUnk_c0c;
     if (e == f && e == g) {
         if (c < 0) {
             c = -c;
@@ -2514,7 +2507,7 @@ void TileMapView::func_ov000_020b4d94(Unk020b4d94A *a, s32 *b, s32 c) {
                     }
                 }
                 if (i >= d && a->mUnk_c00[i] == 4) {
-                    p = e;
+                    s32 p = e;
                     j = c - (i / 3 + 1);
                     for (; h < j; h++) {
                         ReadTileEntry(a, p + 1);
@@ -2625,7 +2618,7 @@ void TileMapView::func_ov000_020b4d94(Unk020b4d94A *a, s32 *b, s32 c) {
             }
         }
     } else {
-        k = (g - f) / 3;
+        s32 k = (g - f) / 3;
         if (c < 0) {
             c = -c;
         }
