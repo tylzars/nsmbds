@@ -116,7 +116,7 @@ void Gasagoso::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b
 }
 
 void Gasagoso::ReactToStomp() {
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     if (mKind == 1 && mCurveLengthDownProgress != 0 && mRotationDoneFlags != 0) {
         SetCurrentFunc(&gSquashThenEndFuncEntry);
         return;
@@ -159,12 +159,12 @@ s32 Gasagoso::ReactToHazard() {
 void Gasagoso::UpdateColliderByHeight() {
     if (-gViewTop[gCurrentSlot] < mPos.y) {
         if (mIsColliderAdded != 0) {
-            mCollider.func_ov000_020a4658();
+            mCollider.RemoveFromColliderList();
             mIsColliderAdded = 0;
         }
     } else {
         if (mIsColliderAdded == 0) {
-            mCollider.func_ov000_020a46bc();
+            mCollider.AddToColliderList();
             mIsColliderAdded = 1;
         }
     }
@@ -536,10 +536,10 @@ BOOL Gasagoso::AdvanceDropToGround() {
         mColliderOffsetVertical = MUL_FIXED12_ROUNDED(mScale.y, 0x5000);
         mColliderSizeHorizontal = MUL_FIXED12_ROUNDED(mScale.x, 0x5000);
         mColliderSizeVertical = MUL_FIXED12_ROUNDED(mScale.y, 0x5000);
-        mCollider.mUnk_14.mUnk_00 = mColliderOffsetHorizontal;
-        mCollider.mUnk_14.mUnk_04 = mColliderOffsetVertical;
-        mCollider.mUnk_14.mUnk_08 = mColliderSizeHorizontal;
-        mCollider.mUnk_14.mUnk_0c = mColliderSizeVertical;
+        mCollider.mUnk_14.mOffsetX = mColliderOffsetHorizontal;
+        mCollider.mUnk_14.mOffsetY = mColliderOffsetVertical;
+        mCollider.mUnk_14.mHalfWidth = mColliderSizeHorizontal;
+        mCollider.mUnk_14.mHalfHeight = mColliderSizeVertical;
         s32 v2 = MUL_FIXED12_ROUNDED(mScale.y, 0x5000);
         mCenterOffset.x = 0;
         mCenterOffset.y = v2;
@@ -646,10 +646,10 @@ BOOL Gasagoso::AdvanceReverseFacingToJump() {
             SetCurrentFunc(&gJumpFuncEntry);
         }
         mColliderOffsetHorizontal = 0;
-        mCollider.mUnk_14.mUnk_00 = mColliderOffsetHorizontal;
-        mCollider.mUnk_14.mUnk_04 = mColliderOffsetVertical;
-        mCollider.mUnk_14.mUnk_08 = mColliderSizeHorizontal;
-        mCollider.mUnk_14.mUnk_0c = mColliderSizeVertical;
+        mCollider.mUnk_14.mOffsetX = mColliderOffsetHorizontal;
+        mCollider.mUnk_14.mOffsetY = mColliderOffsetVertical;
+        mCollider.mUnk_14.mHalfWidth = mColliderSizeHorizontal;
+        mCollider.mUnk_14.mHalfHeight = mColliderSizeVertical;
         UpdateMoveSound();
         mUnk_3f4.mUnk_90.func_0201feb8();
     }
@@ -780,10 +780,10 @@ BOOL Gasagoso::AdvanceReverseFacingToMove() {
             SetCurrentFunc(&gMoveOnGroundFuncEntry);
         }
         mColliderOffsetHorizontal = 0;
-        mCollider.mUnk_14.mUnk_00 = mColliderOffsetHorizontal;
-        mCollider.mUnk_14.mUnk_04 = mColliderOffsetVertical;
-        mCollider.mUnk_14.mUnk_08 = mColliderSizeHorizontal;
-        mCollider.mUnk_14.mUnk_0c = mColliderSizeVertical;
+        mCollider.mUnk_14.mOffsetX = mColliderOffsetHorizontal;
+        mCollider.mUnk_14.mOffsetY = mColliderOffsetVertical;
+        mCollider.mUnk_14.mHalfWidth = mColliderSizeHorizontal;
+        mCollider.mUnk_14.mHalfHeight = mColliderSizeVertical;
         UpdateMoveSound();
         mUnk_3f4.mUnk_90.func_0201feb8();
     }
@@ -915,15 +915,15 @@ s32 Gasagoso::TryInitOnCreate() {
     mScale.x = 0x2000;
     mScale.y = 0x2000;
     mScale.z = 0x2000;
-    mCollider.func_ov000_020a47a0(this, &data_ov080_0217d2b4, 0);
+    mCollider.SetupCollider(this, &data_ov080_0217d2b4, 0);
     mColliderOffsetHorizontal = 0;
     mColliderOffsetVertical = MUL_FIXED12_ROUNDED(mScale.y, 0x1000);
     mColliderSizeHorizontal = MUL_FIXED12_ROUNDED(mScale.x, 0x6000);
     mColliderSizeVertical = MUL_FIXED12_ROUNDED(mScale.y, 0x7000);
-    mCollider.mUnk_14.mUnk_00 = mColliderOffsetHorizontal;
-    mCollider.mUnk_14.mUnk_04 = mColliderOffsetVertical;
-    mCollider.mUnk_14.mUnk_08 = mColliderSizeHorizontal;
-    mCollider.mUnk_14.mUnk_0c = mColliderSizeVertical;
+    mCollider.mUnk_14.mOffsetX = mColliderOffsetHorizontal;
+    mCollider.mUnk_14.mOffsetY = mColliderOffsetVertical;
+    mCollider.mUnk_14.mHalfWidth = mColliderSizeHorizontal;
+    mCollider.mUnk_14.mHalfHeight = mColliderSizeVertical;
     mIsColliderAdded = 0;
     mUnk_4a0.mUnk_04 = 0;
     mUnk_4a0.mUnk_08 = 0x10000;

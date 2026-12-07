@@ -834,7 +834,7 @@ void Transient::AdvanceFallInWorld() {
     s32 unusedHorizontal;
     s32 unusedVertical;
     if (mCurrentFuncStep == 0) {
-        SlotPlayer *nearestObject = data_ov000_020ca858(mPos.x >> 12, mPos.y >> 12, &unusedHorizontal, &unusedVertical);
+        SlotPlayer *nearestObject = gNearestFinder(mPos.x >> 12, mPos.y >> 12, &unusedHorizontal, &unusedVertical);
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mUnk_a0 = 0;
         mVelocity.x = gFallInWorldVelocityXs[nearestObject->mFacing ^ 1];

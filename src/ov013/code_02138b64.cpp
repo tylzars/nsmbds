@@ -352,8 +352,8 @@ s32 Koopafire::TryInitOnCreate() {
     }
     gLastPolygonIdOffset = (s8) (gLastPolygonIdOffset + 1) % 5;
     mPolygonIdOffset = gLastPolygonIdOffset;
-    mCollider.func_ov000_020a47a0(this, &gKoopafireColliderParams, 0);
-    mCollider.func_ov000_020a46bc();
+    mCollider.SetupCollider(this, &gKoopafireColliderParams, 0);
+    mCollider.AddToColliderList();
     mVelocity.x = (gVerticalOffsetsAndVelocities + 2)[mFacing];
     mVelocity.y = 0;
     mVelocity.z = 0;

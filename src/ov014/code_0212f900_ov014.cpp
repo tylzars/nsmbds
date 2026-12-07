@@ -451,8 +451,8 @@ void Kuribo::ResolveBoundsContacts() {
 
 void Kuribo::EnableContacts() {
     mBoundsActive = 1;
-    mCollider.func_ov000_020a46bc();
-    mUnk_4e8.func_ov000_020a46bc();
+    mCollider.AddToColliderList();
+    mUnk_4e8.AddToColliderList();
     mMiddleBounds.AddToList();
     mLeftBounds.AddToList();
     mRightBounds.AddToList();
@@ -460,8 +460,8 @@ void Kuribo::EnableContacts() {
 
 void Kuribo::DisableContacts() {
     mBoundsActive = 0;
-    mCollider.func_ov000_020a4658();
-    mUnk_4e8.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
+    mUnk_4e8.RemoveFromColliderList();
     mMiddleBounds.RemoveFromList();
     mLeftBounds.RemoveFromList();
     mRightBounds.RemoveFromList();
@@ -492,10 +492,10 @@ void Kuribo::RefreshColliderBounds() {
             mColliderHalfHeight = 0x24000;
         }
     }
-    mCollider.mUnk_14.mUnk_00 = mColliderOffsetX;
-    mCollider.mUnk_14.mUnk_04 = mColliderOffsetY;
-    mCollider.mUnk_14.mUnk_08 = mColliderHalfWidth;
-    mCollider.mUnk_14.mUnk_0c = mColliderHalfHeight;
+    mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
+    mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
+    mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
+    mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
 }
 
 static inline BOOL func_ov014_02130f30_inline(Unk021330fcFn *a, Unk021330fcFn *b) {
@@ -1372,7 +1372,7 @@ BOOL Kuribo::AdvanceDefeatFinish() {
         mCurrentFuncStep = step + 1;
         UnkStruct_02039208 v = mPos;
         v.y += 0x40000;
-        func_ov000_020a0b64(0x5d, 0, &v, 0, 0, 0);
+        CreateWithStartValues(0x5d, 0, &v, 0, 0, 0);
         data_ov000_020cac80 = 0;
         mUnk_760 |= 8;
         v.y = mPos.y;
@@ -1404,7 +1404,7 @@ s32 Kuribo::TryInitOnCreate() {
     }
     mHomePosX = mPos.x;
     mPos.x += 0x48000;
-    mCollider.func_ov000_020a47a0(this, &gKuriboColliderParams, 0);
+    mCollider.SetupCollider(this, &gKuriboColliderParams, 0);
     mCollider.mUnk_aa = 3;
     mCollider.mUnk_8c = -0xc000;
     mCollider.mUnk_90 = 0xc000;
@@ -1413,7 +1413,7 @@ s32 Kuribo::TryInitOnCreate() {
     mCollider.mUnk_9c = 0;
     mPlayerIsGiant = 0xff;
     RefreshColliderBounds();
-    mUnk_4e8.func_ov000_020a47a0(this, &gKuriboSecondColliderParams, 0);
+    mUnk_4e8.SetupCollider(this, &gKuriboSecondColliderParams, 0);
     mUnk_4e8.mUnk_9c = 1;
     mUnk_3ec = 2;
     mScale.x = 0x1200;
@@ -1513,7 +1513,7 @@ void Kuribo::RefreshNodePositionsAfterDraw() {
 }
 
 s32 Kuribo::Release() {
-    mUnk_4e8.func_ov000_020a4658();
+    mUnk_4e8.RemoveFromColliderList();
     mMiddleBounds.RemoveFromList();
     mLeftBounds.RemoveFromList();
     mRightBounds.RemoveFromList();

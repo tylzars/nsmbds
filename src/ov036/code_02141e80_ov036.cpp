@@ -476,10 +476,10 @@ BOOL Donketu::func_ov036_021425bc() {
             SetCurrentFunc(&data_ov036_021438a8);
         }
         mUnk_4bc = ((0x800 - (s64) (mRotation.mUnk_06 << 12)) >> 12);
-        mCollider.mUnk_14.mUnk_00 = mUnk_4bc;
-        mCollider.mUnk_14.mUnk_04 = mUnk_4c0;
-        mCollider.mUnk_14.mUnk_08 = mUnk_4c4;
-        mCollider.mUnk_14.mUnk_0c = mUnk_4c8;
+        mCollider.mUnk_14.mOffsetX = mUnk_4bc;
+        mCollider.mUnk_14.mOffsetY = mUnk_4c0;
+        mCollider.mUnk_14.mHalfWidth = mUnk_4c4;
+        mCollider.mUnk_14.mHalfHeight = mUnk_4c8;
         mUnk_3f4.mUnk_90.func_0201feb8();
     }
     return TRUE;
@@ -567,7 +567,7 @@ BOOL Donketu::func_ov036_02142204() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVelocity.x = 0;
         mVelocity.y = 0;
-        mCollider.func_ov000_020a4658();
+        mCollider.RemoveFromColliderList();
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -604,16 +604,16 @@ s32 Donketu::TryInitOnCreate() {
     mCenterOffset.x = 0;
     mCenterOffset.y = v1;
     mCenterOffset.z = 0;
-    mCollider.func_ov000_020a47a0(this, &data_ov036_02143590, 0);
-    mCollider.func_ov000_020a46bc();
+    mCollider.SetupCollider(this, &data_ov036_02143590, 0);
+    mCollider.AddToColliderList();
     mUnk_4c0 = MUL_FIXED12_ROUNDED(mScale.y, 0xc000);
     mUnk_4c4 = MUL_FIXED12_ROUNDED(mScale.x, 0xd000);
     mUnk_4c8 = MUL_FIXED12_ROUNDED(mScale.y, 0xc000);
     mUnk_4bc = (s32) ((0x800 - (s64) (mRotation.mUnk_06 << 12)) >> 12);
-    mCollider.mUnk_14.mUnk_00 = mUnk_4bc;
-    mCollider.mUnk_14.mUnk_04 = mUnk_4c0;
-    mCollider.mUnk_14.mUnk_08 = mUnk_4c4;
-    mCollider.mUnk_14.mUnk_0c = mUnk_4c8;
+    mCollider.mUnk_14.mOffsetX = mUnk_4bc;
+    mCollider.mUnk_14.mOffsetY = mUnk_4c0;
+    mCollider.mUnk_14.mHalfWidth = mUnk_4c4;
+    mCollider.mUnk_14.mHalfHeight = mUnk_4c8;
     mUnk_1d0.SetBoundsFromObject(this, &data_ov036_02143578, 0, &data_ov036_02143584, 0);
     mUnk_4a0.mUnk_04 = 0;
     mUnk_4a0.mUnk_08 = 0x10000;

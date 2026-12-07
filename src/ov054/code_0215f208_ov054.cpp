@@ -348,7 +348,7 @@ void ValueGauge::FillLaunchVelocity(UnkStruct_02039208 *outVelocity, UnkStruct_0
 }
 
 void ValueGauge::CreateContentAtIcon(UnkStruct_02039208 *iconPosition, s32 iconIndex) {
-    func_ov000_020a0b64(0x1f, 0x1887, iconPosition, 0, 0, 0);
+    CreateWithStartValues(0x1f, 0x1887, iconPosition, 0, 0, 0);
 }
 
 void ValueGauge::CreateContentWithVelocityAtIcon(UnkStruct_02039208 *iconPosition, s32 iconIndex) {

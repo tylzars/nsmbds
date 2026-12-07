@@ -55,14 +55,14 @@ void UnkStruct_ov123_0218c7c0::func_ov123_0218d614() {
     UnkStruct_02039208 v2 = mPos;
     v2.x -= 0x10000;
     v2.y += 0x18000;
-    func_ov000_020a0b64(0x20, data_ov123_0218f110[v1] | (v1 << 8) | 0x20, &v2, 0, 0, 0);
+    CreateWithStartValues(0x20, data_ov123_0218f110[v1] | (v1 << 8) | 0x20, &v2, 0, 0, 0);
 }
 
 void UnkStruct_ov123_0218c7c0::func_ov123_0218d5a4() {
     UnkStruct_02039208 v1 = mPos;
     v1.x -= 0x20000;
     v1.y += 0x30000;
-    func_ov000_020a0b64(0x108, (mKind - 1) << 16, &v1, 0, 0, 0);
+    CreateWithStartValues(0x108, (mKind - 1) << 16, &v1, 0, 0, 0);
 }
 
 u8 UnkStruct_ov123_0218c7c0::PickRandomFreeIndex(u32 usedMask) {
@@ -192,7 +192,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218d028() {
             }
             if (v3 == (mUnk_514 & v2)) {
                 SetCurrentFunc(&data_ov123_0218f7d8);
-            } else if (func_ov000_020a0bf8(this, 32) == 0) {
+            } else if (CountByRegisteredId(this, 32) == 0) {
                 SetCurrentFunc(&data_ov123_0218f7d0);
             }
         }
@@ -246,7 +246,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218cec8() {
         }
     } else if (v1 != -1) {
         if (mTimeoutLatch == 0) {
-            if (func_ov000_020a0bf8(this, 32) != 0) {
+            if (CountByRegisteredId(this, 32) != 0) {
                 SetCurrentFunc(&data_ov123_0218f7e0);
             } else if (mFirstTimer == 0) {
                 StopSeqAndClearRequest(30);
@@ -331,11 +331,11 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218cbbc() {
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
     } else if (v1 != -1) {
-        s32 v2 = func_ov000_020a0bf8(this, 0x44);
-        s32 v3 = func_ov000_020a0bf8(this, 0x58);
-        s32 v4 = func_ov000_020a0bf8(this, 0x59);
-        s32 v5 = func_ov000_020a0bf8(this, 0x46);
-        s32 v6 = func_ov000_020a0bf8(this, 0x5b);
+        s32 v2 = CountByRegisteredId(this, 0x44);
+        s32 v3 = CountByRegisteredId(this, 0x58);
+        s32 v4 = CountByRegisteredId(this, 0x59);
+        s32 v5 = CountByRegisteredId(this, 0x46);
+        s32 v6 = CountByRegisteredId(this, 0x5b);
         if (v2 + v3 + v4 + v5 + v6 == 0) {
             SetCurrentFunc(&data_ov123_0218f7a8);
         }

@@ -222,8 +222,8 @@ s32 Crow::TryInitOnCreate() {
     mCenterOffset.z = 0;
     mStompSoundId = 0x6f;
     mUnk_4ac = data_ov038_02143318;
-    mCollider.func_ov000_020a47a0(this, &mUnk_4ac, 0);
-    mCollider.func_ov000_020a46bc();
+    mCollider.SetupCollider(this, &mUnk_4ac, 0);
+    mCollider.AddToColliderList();
     SetCurrentFunc(&Crow::func_ov038_02142c00);
     return TRUE;
 }

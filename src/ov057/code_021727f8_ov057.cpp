@@ -66,7 +66,7 @@ void UnkStruct_02175574::func_ov057_02172eb8(s32 a) {
     UnkStruct_02039208 v2(mPos.x, mPos.y, 0x81000);
     s32 *v3 = v1 + a;
     for (; v1 < v3; v1++) {
-        Process *v4 = func_ov000_020a0b64(0x2d, 0, &v2, 0, 0, 0);
+        Process *v4 = CreateWithStartValues(0x2d, 0, &v2, 0, 0, 0);
         if (v4 != 0) {
             *v1 = v4->mId;
         } else {
@@ -190,7 +190,7 @@ BOOL UnkStruct_02175574::func_ov057_02172b30(s32 a) {
             } else {
                 mUnk_48a = 2;
                 for (s32 i = 0; i < 3; i++) {
-                    func_ov000_020a0b64(0x42, 0xb, &mPos, 0, 0, 0);
+                    CreateWithStartValues(0x42, 0xb, &mPos, 0, 0, 0);
                 }
                 RequestEnd();
                 if (mEntryFlagsPointer != 0) {
@@ -229,8 +229,8 @@ s32 UnkStruct_02175574::TryInitOnCreate() {
     mUnk_480 = v3;
     mUnk_484 = v3;
     mUnk_460.func_ov057_0217278c();
-    mUnk_3f4.func_ov000_020ab81c(this, -0x7000, v3, 0x6000, -0xf000, 0, 0, 0, 0, 0, 0);
-    mUnk_3f4.func_ov000_020ab3b4();
+    mUnk_3f4.InitWithBounds(this, -0x7000, v3, 0x6000, -0xf000, 0, 0, 0, 0, 0, 0);
+    mUnk_3f4.AddToList();
     mCurrentFunc = 0;
     SetCurrentFunc(func_ov057_021727f8_inline4(), 0);
     return TRUE;
@@ -241,7 +241,7 @@ BOOL UnkStruct_02175574::AdvanceNormalState() {
         return TRUE;
     }
     AdvanceCurrentFunc(0);
-    mUnk_3f4.func_ov000_020ab2cc();
+    mUnk_3f4.RefreshBounds();
     return TRUE;
 }
 
@@ -263,7 +263,7 @@ s32 UnkStruct_02175574::Release() {
     } else {
         func_ov057_02172e68();
     }
-    mUnk_3f4.func_ov000_020ab350();
+    mUnk_3f4.RemoveFromList();
     return TRUE;
 }
 

@@ -146,11 +146,11 @@ void SPulley::func_ov106_0218a6e8() {
     v1.y = mPos.y;
     v1.y = v1.y - mUnk_4c8;
     v1.y = v1.y - 0x8000;
-    v2[0].SetPlatform((WavePlatform *) func_ov000_020a0b64(0xb0, 3, &v1, 0, 0, 0));
+    v2[0].SetPlatform((WavePlatform *) CreateWithStartValues(0xb0, 3, &v1, 0, 0, 0));
     v1.x = v1.x + mUnk_4c0;
     v1.y = mUnk_4c8 + (mPos.y - mUnk_4c4);
     v1.y = v1.y - 0x8000;
-    v2[1].SetPlatform((WavePlatform *) func_ov000_020a0b64(0xb0, 3, &v1, 0, 0, 0));
+    v2[1].SetPlatform((WavePlatform *) CreateWithStartValues(0xb0, 3, &v1, 0, 0, 0));
 }
 
 void SPulley::func_ov106_0218a6a8() {

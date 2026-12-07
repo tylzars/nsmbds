@@ -19,24 +19,24 @@ UnkStruct_020a4820::UnkStruct_020a4820() {
 UnkStruct_020a4820::~UnkStruct_020a4820() {}
 
 void UnkStruct_020a4820::func_ov000_020a4808() {
-    mUnk_0c = NULL;
-    mUnk_10 = NULL;
+    mNext = NULL;
+    mPrev = NULL;
     mUnk_a9 = 0;
-    mUnk_a8 = 0;
+    mInList = 0;
 }
 
-void UnkStruct_020a4820::func_ov000_020a47a0(UnkStruct_020a0edc *b, const Unk020a47a0 *c, u8 d) {
-    mUnk_04 = b;
-    mUnk_14.mUnk_00 = c->mUnk_00;
-    mUnk_14.mUnk_04 = c->mUnk_04;
-    mUnk_14.mUnk_08 = c->mUnk_08;
-    mUnk_14.mUnk_0c = c->mUnk_0c;
+void UnkStruct_020a4820::SetupCollider(UnkStruct_020a0edc *b, const Unk020a47a0 *c, u8 d) {
+    mOwner = b;
+    mUnk_14.mOffsetX = c->mOffsetX;
+    mUnk_14.mOffsetY = c->mOffsetY;
+    mUnk_14.mHalfWidth = c->mHalfWidth;
+    mUnk_14.mHalfHeight = c->mHalfHeight;
     mUnk_14.mUnk_10 = c->mUnk_10;
     mUnk_14.mUnk_11 = c->mUnk_11;
     mUnk_14.mUnk_12 = c->mUnk_12;
     mUnk_14.mUnk_14 = c->mUnk_14;
     mUnk_14.mUnk_16 = c->mUnk_16;
-    mUnk_14.mUnk_18 = c->mUnk_18;
+    mUnk_14.mContactCallback = c->mContactCallback;
     mUnk_a4 = d;
     mUnk_a5 = 0;
     mUnk_a6 = 0;
@@ -44,8 +44,8 @@ void UnkStruct_020a4820::func_ov000_020a47a0(UnkStruct_020a0edc *b, const Unk020
 
 void UnkStruct_020a4820::func_ov000_020a4758(s16 b, s32 c, s32 d) {
     UnkStruct_020391e8 e = func_0200b2ac(c, d, b);
-    mUnk_14.mUnk_00 = e.mUnk_04;
-    mUnk_14.mUnk_04 = e.mUnk_08;
+    mUnk_14.mOffsetX = e.mUnk_04;
+    mUnk_14.mOffsetY = e.mUnk_08;
 }
 
 void UnkStruct_020a4820::func_ov000_020a4714() {
@@ -61,41 +61,41 @@ void UnkStruct_020a4820::func_ov000_020a4714() {
     }
 }
 
-void UnkStruct_020a4820::func_ov000_020a46bc() {
-    if (mUnk_a8 != 0) {
+void UnkStruct_020a4820::AddToColliderList() {
+    if (mInList != 0) {
         return;
     }
-    mUnk_0c = data_ov000_020caac8;
-    data_ov000_020caac8 = this;
-    if (mUnk_0c == NULL) {
-        mUnk_10 = data_ov000_020caac4;
-        data_ov000_020caac4 = this;
+    mNext = gColliderHead;
+    gColliderHead = this;
+    if (mNext == NULL) {
+        mPrev = gColliderTail;
+        gColliderTail = this;
     } else {
-        mUnk_10 = mUnk_0c->mUnk_10;
-        mUnk_0c->mUnk_10 = this;
+        mPrev = mNext->mPrev;
+        mNext->mPrev = this;
     }
-    mUnk_a8 = 1;
+    mInList = 1;
 }
 
-void UnkStruct_020a4820::func_ov000_020a4658() {
-    if (mUnk_a8 == 0) {
+void UnkStruct_020a4820::RemoveFromColliderList() {
+    if (mInList == 0) {
         return;
     }
-    if (mUnk_0c != NULL) {
-        mUnk_0c->mUnk_10 = mUnk_10;
+    if (mNext != NULL) {
+        mNext->mPrev = mPrev;
     } else {
-        data_ov000_020caac4 = mUnk_10;
+        gColliderTail = mPrev;
     }
-    if (mUnk_10 != NULL) {
-        mUnk_10->mUnk_0c = mUnk_0c;
+    if (mPrev != NULL) {
+        mPrev->mNext = mNext;
     } else {
-        data_ov000_020caac8 = mUnk_0c;
+        gColliderHead = mNext;
     }
     func_ov000_020a4808();
 }
 
 u16 UnkStruct_020a4820::func_ov000_020a44b0(s32 b) {
-    UnkStruct_020a4820 *c = data_ov000_020caac8;
+    UnkStruct_020a4820 *c = gColliderHead;
     u8 d;
     u8 e;
     u16 g;
@@ -129,7 +129,7 @@ u16 UnkStruct_020a4820::func_ov000_020a44b0(s32 b) {
                                 if ((n & f) != 0) {
                                     a = &c->mUnk_14;
                                     if (mUnk_a4 == 0xff || c->mUnk_a4 == 0xff || mUnk_a4 == c->mUnk_a4) {
-                                        if (data_ov000_020caacc[(u8) (mUnk_aa + c->mUnk_aa * 4)](this, c) != 0) {
+                                        if (gOverlapFuncs[(u8) (mUnk_aa + c->mUnk_aa * 4)](this, c) != 0) {
                                             mUnk_a0 |= i;
                                             c->mUnk_a0 |= f;
                                             if (e != 0) {
@@ -140,11 +140,11 @@ u16 UnkStruct_020a4820::func_ov000_020a44b0(s32 b) {
                                                     c->mUnk_a5 |= 2;
                                                 }
                                             }
-                                            if (mUnk_14.mUnk_18 != 0) {
-                                                mUnk_14.mUnk_18(this, c);
+                                            if (mUnk_14.mContactCallback != 0) {
+                                                mUnk_14.mContactCallback(this, c);
                                             }
-                                            if (a->mUnk_18 != 0) {
-                                                a->mUnk_18(c, this);
+                                            if (a->mContactCallback != 0) {
+                                                a->mContactCallback(c, this);
                                             }
                                         }
                                     }
@@ -153,7 +153,7 @@ u16 UnkStruct_020a4820::func_ov000_020a44b0(s32 b) {
                         }
                     }
                 }
-                c = c->mUnk_0c;
+                c = c->mNext;
             } while (c != 0);
         }
     }
@@ -161,7 +161,7 @@ u16 UnkStruct_020a4820::func_ov000_020a44b0(s32 b) {
 }
 
 u16 UnkStruct_020a4820::func_ov000_020a445c(UnkStruct_02039208 *b, const Unk020a47a0 *c, u8 d, s32 e) {
-    func_ov000_020a47a0(data_ov000_020ca8b8, c, d);
+    SetupCollider(data_ov000_020ca8b8, c, d);
     UnkStruct_020a0edc *f = data_ov000_020ca8b8;
     f->mPos.x = b->x;
     f->mPos.y = b->y;
@@ -169,15 +169,15 @@ u16 UnkStruct_020a4820::func_ov000_020a445c(UnkStruct_02039208 *b, const Unk020a
     return func_ov000_020a44b0(e);
 }
 
-void func_ov000_020a4434(void) {
-    data_ov000_020caac8 = NULL;
-    data_ov000_020caac4 = NULL;
-    func_ov000_020a3d78(0);
+void InitColliderList(void) {
+    gColliderHead = NULL;
+    gColliderTail = NULL;
+    InitOverlapFuncs(0);
 }
 
 BOOL func_ov000_020a4344(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
-    UnkStruct_020a0edc *f = a->mUnk_04;
-    UnkStruct_020a0edc *g = b->mUnk_04;
+    UnkStruct_020a0edc *f = a->mOwner;
+    UnkStruct_020a0edc *g = b->mOwner;
     if (f == g) {
         return FALSE;
     }
@@ -186,13 +186,13 @@ BOOL func_ov000_020a4344(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     UnkStruct_020391e8 e;
     Unk020a47a0 *h = &a->mUnk_14;
     Unk020a47a0 *i = &b->mUnk_14;
-    c.mUnk_04 = h->mUnk_00 + f->mPos.x;
-    c.mUnk_08 = h->mUnk_04 + f->mPos.y;
-    d.mUnk_04 = i->mUnk_00 + g->mPos.x;
-    d.mUnk_08 = i->mUnk_04 + g->mPos.y;
+    c.mUnk_04 = h->mOffsetX + f->mPos.x;
+    c.mUnk_08 = h->mOffsetY + f->mPos.y;
+    d.mUnk_04 = i->mOffsetX + g->mPos.x;
+    d.mUnk_08 = i->mOffsetY + g->mPos.y;
     e.mUnk_04 = d.mUnk_04 - c.mUnk_04;
     e.mUnk_08 = d.mUnk_08 - c.mUnk_08;
-    if (e.ComputeLength() <= (h->mUnk_08 + h->mUnk_0c + i->mUnk_08 + i->mUnk_0c) / 2) {
+    if (e.ComputeLength() <= (h->mHalfWidth + h->mHalfHeight + i->mHalfWidth + i->mHalfHeight) / 2) {
         return TRUE;
     }
     return FALSE;
@@ -229,34 +229,34 @@ BOOL func_ov000_020a4264(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
 }
 
 BOOL func_ov000_020a40a4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
-    UnkStruct_020a0edc *c = a->mUnk_04;
-    UnkStruct_020a0edc *d = b->mUnk_04;
+    UnkStruct_020a0edc *c = a->mOwner;
+    UnkStruct_020a0edc *d = b->mOwner;
     if (c == d) {
         return 0;
     }
     Unk020a47a0 *e = &a->mUnk_14;
     Unk020a47a0 *f = &b->mUnk_14;
-    s32 h = e->mUnk_00 + c->mPos.x;
-    s32 g = f->mUnk_00 + d->mPos.x;
+    s32 h = e->mOffsetX + c->mPos.x;
+    s32 g = f->mOffsetX + d->mPos.x;
     s32 i = h - g;
     if (i < 0) {
         i = -i;
     }
-    if (i - (e->mUnk_08 + f->mUnk_08) >= 0) {
+    if (i - (e->mHalfWidth + f->mHalfWidth) >= 0) {
         return 0;
     }
-    s32 j = e->mUnk_04 + c->mPos.y;
-    s32 k = f->mUnk_04 + d->mPos.y;
-    s32 l = h - e->mUnk_08;
-    s32 m = h + e->mUnk_08;
+    s32 j = e->mOffsetY + c->mPos.y;
+    s32 k = f->mOffsetY + d->mPos.y;
+    s32 l = h - e->mHalfWidth;
+    s32 m = h + e->mHalfWidth;
     s32 o = j + a->mUnk_8c;
     s32 q = j + a->mUnk_90;
     s32 n = j + a->mUnk_94;
     s32 r = j + a->mUnk_98;
-    s32 s = g - f->mUnk_08;
-    s32 t = g + f->mUnk_08;
-    s32 u = k + f->mUnk_0c;
-    s32 p = k - f->mUnk_0c;
+    s32 s = g - f->mHalfWidth;
+    s32 t = g + f->mHalfWidth;
+    s32 u = k + f->mHalfHeight;
+    s32 p = k - f->mHalfHeight;
     if (o <= p) {
         if (n <= p) {
             return 0;
@@ -313,34 +313,34 @@ BOOL func_ov000_020a3fc4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
 }
 
 BOOL func_ov000_020a3e04(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
-    UnkStruct_020a0edc *c = a->mUnk_04;
-    UnkStruct_020a0edc *d = b->mUnk_04;
+    UnkStruct_020a0edc *c = a->mOwner;
+    UnkStruct_020a0edc *d = b->mOwner;
     if (c == d) {
         return 0;
     }
     Unk020a47a0 *e = &a->mUnk_14;
     Unk020a47a0 *f = &b->mUnk_14;
-    s32 g = e->mUnk_04 + c->mPos.y;
-    s32 h = f->mUnk_04 + d->mPos.y;
+    s32 g = e->mOffsetY + c->mPos.y;
+    s32 h = f->mOffsetY + d->mPos.y;
     s32 i = g - h;
     if (i < 0) {
         i = -i;
     }
-    if (i - (e->mUnk_0c + f->mUnk_0c) >= 0) {
+    if (i - (e->mHalfHeight + f->mHalfHeight) >= 0) {
         return 0;
     }
-    s32 j = e->mUnk_00 + c->mPos.x;
-    s32 k = f->mUnk_00 + d->mPos.x;
+    s32 j = e->mOffsetX + c->mPos.x;
+    s32 k = f->mOffsetX + d->mPos.x;
     s32 o = j + a->mUnk_8c;
     s32 q = j + a->mUnk_90;
     s32 n = j + a->mUnk_94;
     s32 r = j + a->mUnk_98;
-    s32 m = g + e->mUnk_0c;
-    s32 p = g - e->mUnk_0c;
-    s32 t = k - f->mUnk_08;
-    s32 l = k + f->mUnk_08;
-    s32 s = h + f->mUnk_0c;
-    s32 u = h - f->mUnk_0c;
+    s32 m = g + e->mHalfHeight;
+    s32 p = g - e->mHalfHeight;
+    s32 t = k - f->mHalfWidth;
+    s32 l = k + f->mHalfWidth;
+    s32 s = h + f->mHalfHeight;
+    s32 u = h - f->mHalfHeight;
     if (o >= l) {
         if (n >= l) {
             return 0;
@@ -366,23 +366,23 @@ BOOL func_ov000_020a3e04(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     return 1;
 }
 
-void func_ov000_020a3d78(s32 a) {
-    data_ov000_020caacc[0] = data_ov000_020c6efc[a];
-    data_ov000_020caacc[1] = func_ov000_020a4344;
-    data_ov000_020caacc[2] = func_ov000_020a40a4;
-    data_ov000_020caacc[3] = func_ov000_020a3e04;
-    data_ov000_020caacc[4] = func_ov000_020a4344;
-    data_ov000_020caacc[5] = func_ov000_020a4344;
-    data_ov000_020caacc[6] = func_ov000_020a40a4;
-    data_ov000_020caacc[7] = func_ov000_020a3e04;
-    data_ov000_020caacc[8] = func_ov000_020a4264;
-    data_ov000_020caacc[9] = func_ov000_020a4264;
-    data_ov000_020caacc[10] = func_ov000_020a4264;
-    data_ov000_020caacc[11] = func_ov000_020a4264;
-    data_ov000_020caacc[12] = func_ov000_020a3fc4;
-    data_ov000_020caacc[13] = func_ov000_020a3fc4;
-    data_ov000_020caacc[14] = func_ov000_020a3fc4;
-    data_ov000_020caacc[15] = func_ov000_020a3fc4;
+void InitOverlapFuncs(s32 a) {
+    gOverlapFuncs[0] = data_ov000_020c6efc[a];
+    gOverlapFuncs[1] = func_ov000_020a4344;
+    gOverlapFuncs[2] = func_ov000_020a40a4;
+    gOverlapFuncs[3] = func_ov000_020a3e04;
+    gOverlapFuncs[4] = func_ov000_020a4344;
+    gOverlapFuncs[5] = func_ov000_020a4344;
+    gOverlapFuncs[6] = func_ov000_020a40a4;
+    gOverlapFuncs[7] = func_ov000_020a3e04;
+    gOverlapFuncs[8] = func_ov000_020a4264;
+    gOverlapFuncs[9] = func_ov000_020a4264;
+    gOverlapFuncs[10] = func_ov000_020a4264;
+    gOverlapFuncs[11] = func_ov000_020a4264;
+    gOverlapFuncs[12] = func_ov000_020a3fc4;
+    gOverlapFuncs[13] = func_ov000_020a3fc4;
+    gOverlapFuncs[14] = func_ov000_020a3fc4;
+    gOverlapFuncs[15] = func_ov000_020a3fc4;
 }
 
 SlotPlayer *func_ov000_020a3d68(UnkStruct_020a4820 *a) {
@@ -390,10 +390,10 @@ SlotPlayer *func_ov000_020a3d68(UnkStruct_020a4820 *a) {
 }
 
 BOOL UnkStruct_020a4820::func_ov000_020a3cc0(UnkStruct_020a4820 *a) {
-    UnkStruct_020a0edc *b = mUnk_04;
-    UnkStruct_020a0edc *c = a->mUnk_04;
-    s32 *i = &mUnk_14.mUnk_00;
-    s32 *h = &a->mUnk_14.mUnk_00;
+    UnkStruct_020a0edc *b = mOwner;
+    UnkStruct_020a0edc *c = a->mOwner;
+    s32 *i = &mUnk_14.mOffsetX;
+    s32 *h = &a->mUnk_14.mOffsetX;
     s32 d = i[0] + b->mPos.x;
     s32 e = h[0] + c->mPos.x;
     if (d + i[2] < e + h[2]) {
@@ -410,6 +410,6 @@ BOOL UnkStruct_020a4820::func_ov000_020a3cc0(UnkStruct_020a4820 *a) {
     return f - i[3] <= g - h[3];
 }
 
-UnkStruct_020a4820 *data_ov000_020caac4;
-UnkStruct_020a4820 *data_ov000_020caac8;
-BOOL (*data_ov000_020caacc[16])(UnkStruct_020a4820 *, UnkStruct_020a4820 *);
+UnkStruct_020a4820 *gColliderTail;
+UnkStruct_020a4820 *gColliderHead;
+BOOL (*gOverlapFuncs[16])(UnkStruct_020a4820 *, UnkStruct_020a4820 *);

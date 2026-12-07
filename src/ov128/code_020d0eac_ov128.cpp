@@ -24,7 +24,6 @@ void *gSegmentImages[11] = {data_ov127_020b3e0c,         data_ov127_020b3e18,   
                             data_ov127_020b3f20.mUnk_04, data_ov127_020b3eb4[0], data_ov127_020b3eb4[3],
                             data_ov127_020b3eb4[6],      data_ov127_020b3eb4[9]};
 
-
 void ClearInactiveDropMarkers(void) {
     for (s32 i = 0; i < 16; i++) {
         if (gDropMarkers[i].mIsActive == 0) {

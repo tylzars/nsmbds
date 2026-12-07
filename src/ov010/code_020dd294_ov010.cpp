@@ -146,7 +146,7 @@ BOOL HorizontalMover::AdvanceHiddenState(s32 funcArgument) {
         mOffsetX = 0;
         mVelocityX = 0;
         mFacing = mStartLimitIndex;
-        mBounds.func_ov000_020ab350();
+        mBounds.RemoveFromList();
     } else if (step != -1) {
         if ((gFlags & mFlagMask) != 0) {
             SetCurrentFunc(func_ov010_02125f10_inline(), 0);
@@ -170,7 +170,7 @@ BOOL HorizontalMover::AdvanceMovingState(s32 funcArgument) {
     if (step == 0) {
         mCurrentFuncStep = step + 1;
         mDrawFunc = func_ov010_02125ef8_inline();
-        mBounds.func_ov000_020ab3b4();
+        mBounds.AddToList();
     } else if (step != -1) {
         direction = mFacing & 1;
         offset = mOffsetX;
@@ -237,13 +237,13 @@ s32 HorizontalMover::TryInitOnCreate() {
     mCenterOffset.y = 0;
     mCenterOffset.z = 0;
     mBoundsLength = length - 0x2000;
-    mBounds.func_ov000_020ab81c(this, 0x1000, v3 << 15, length - 0x2000, 0x1000 - (v3 << 15), func_ov010_020ddb68,
-                                (Unk020abcfcFn) func_ov010_020ddb30, (Unk020abcfcFn) func_ov010_020dda58, 0, 0xff, 0);
+    mBounds.InitWithBounds(this, 0x1000, v3 << 15, length - 0x2000, 0x1000 - (v3 << 15), func_ov010_020ddb68,
+                           (Unk020abcfcFn) func_ov010_020ddb30, (Unk020abcfcFn) func_ov010_020dda58, 0, 0xff, 0);
     mBounds.mUnk_6b = 2;
     if ((initWord & 0x100000) != 0) {
         mBounds.mUnk_6b = mBounds.mUnk_6b | 0x80;
     }
-    mBounds.func_ov000_020ab3b4();
+    mBounds.AddToList();
     s32 distance = (initWord & 0xf00) >> 8;
     u32 startDirection = (initWord & 0x10000) >> 16;
     mStartLimitIndex = startDirection;
@@ -288,7 +288,7 @@ BOOL HorizontalMover::AdvanceNormalState() {
     mCenterOffset.x = mHalfLength + mOffsetX;
     mCenterOffset.y = 0;
     mCenterOffset.z = 0;
-    mBounds.func_ov000_020ab2cc();
+    mBounds.RefreshBounds();
     return 1;
 }
 
@@ -298,7 +298,7 @@ s32 HorizontalMover::DrawObject() {
 }
 
 s32 HorizontalMover::Release() {
-    mBounds.func_ov000_020ab350();
+    mBounds.RemoveFromList();
     return 1;
 }
 

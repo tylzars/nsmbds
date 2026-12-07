@@ -68,8 +68,8 @@ s32 UnkStruct_02178264::TryInitOnCreate() {
     data_ov000_020ca918.x = mPos.x;
     data_ov000_020ca918.y = mPos.y;
     data_ov000_020ca918.z = mPos.z;
-    mCollider.func_ov000_020a47a0(this, &data_ov071_02179288, 0);
-    mCollider.func_ov000_020a46bc();
+    mCollider.SetupCollider(this, &data_ov071_02179288, 0);
+    mCollider.AddToColliderList();
     mBoundsOffset.mUnk_04 = 0;
     mBoundsOffset.mUnk_08 = 0;
     mEndBoundsSize.mUnk_04 = 0x100;

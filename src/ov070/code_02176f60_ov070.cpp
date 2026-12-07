@@ -79,8 +79,8 @@ s32 KeronpaBody::TryInitOnCreate() {
     mTargetVelocity.y = 0;
     mTargetVelocity.z = 0;
     mVerticalAcceleration = 0;
-    mCollider.func_ov000_020a47a0(this, &data_ov070_02177460, 0);
-    mCollider.func_ov000_020a46bc();
+    mCollider.SetupCollider(this, &data_ov070_02177460, 0);
+    mCollider.AddToColliderList();
     mUnk_4ac = 0;
     return TRUE;
 }

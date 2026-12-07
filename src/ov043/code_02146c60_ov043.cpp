@@ -299,7 +299,7 @@ BOOL UnkStruct_02148b1c::func_ov043_0214790c(s32 a) {
                     u16 v3 = ((Unk0209bf10B *) FindNextObjectOfKind(0x109, 0))->mUnk_33c;
                     UnkStruct_02039208 v4(mPos);
                     v4.z = 0x80000;
-                    ((Unk0209bf10B *) func_ov000_020a0b64(0x85, 1, &v4, 0, 0, 0))->mUnk_33c = v3 << 8;
+                    ((Unk0209bf10B *) CreateWithStartValues(0x85, 1, &v4, 0, 0, 0))->mUnk_33c = v3 << 8;
                     SetCurrentFunc(&UnkStruct_02148b1c::func_ov043_02147864, 0);
                     CreateSecondEmitterAt(0, mPos);
                     CreateSecondEmitterAt(1, mPos);

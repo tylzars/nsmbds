@@ -185,8 +185,8 @@ s32 ObjBellows::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mUnk_484.func_ov000_020ab81c(this, -0xf000, 0x20000, 0xf000, 0, 0, 0, 0, 0, 0, 0);
-    mUnk_484.func_ov000_020ab3b4();
+    mUnk_484.InitWithBounds(this, -0xf000, 0x20000, 0xf000, 0, 0, 0, 0, 0, 0, 0);
+    mUnk_484.AddToList();
     mUnk_500 = 0;
     mUnk_505 = 0;
     mUnk_4f0 = 0x1000;
@@ -201,7 +201,7 @@ s32 ObjBellows::TryInitOnCreate() {
 BOOL ObjBellows::AdvanceNormalState() {
     func_ov059_02173f28();
     AdvanceCurrentFunc(0);
-    mUnk_484.func_ov000_020ab2cc();
+    mUnk_484.RefreshBounds();
     return TRUE;
 }
 
@@ -218,7 +218,7 @@ s32 ObjBellows::Release() {
         v1.y += 0x8000;
         func_02022244(v1);
     }
-    mUnk_484.func_ov000_020ab350();
+    mUnk_484.RemoveFromList();
     return TRUE;
 }
 

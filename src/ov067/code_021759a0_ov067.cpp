@@ -105,7 +105,7 @@ void BigPukupuku::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject
 }
 
 s32 BigPukupuku::ReactToHazard() {
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     mTargetVelocity.y = -0x1000;
     StartDefeatedFlight(data_ov067_021766c8[mHazardSide], 0x1800, -0x100, 0);
     return StartSoundId(0x70, &mPos);
@@ -119,13 +119,13 @@ void BigPukupuku::ReactToPlayerAttack() {
 }
 
 void BigPukupuku::ReactToEnemyContact() {
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     mTargetVelocity.y = -0x1000;
     StartDefeatedFlight(data_ov067_021766c8[mFacing], 0x1800, -0x100, 0);
 }
 
 void BigPukupuku::ReactToProjectile() {
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     func_ov000_0209d694();
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     StartSoundId(0x70, &mPos);
@@ -301,8 +301,8 @@ s32 BigPukupuku::TryInitOnCreate() {
     mScale.y = 0x4330;
     mScale.z = 0x4330;
     mCollider.mUnk_aa = 1;
-    mCollider.func_ov000_020a47a0(this, &data_ov067_021766d8, 0);
-    mCollider.func_ov000_020a46bc();
+    mCollider.SetupCollider(this, &data_ov067_021766d8, 0);
+    mCollider.AddToColliderList();
     mUnk_4a0.mUnk_04 = 0;
     mUnk_4a0.mUnk_08 = 0;
     mUnk_4ac.mUnk_04 = 0;

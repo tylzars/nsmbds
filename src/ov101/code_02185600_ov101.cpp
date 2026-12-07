@@ -36,8 +36,8 @@ BOOL func_ov101_02185dec(void) {
 }
 
 void func_ov101_02185d9c(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
-    ReactiveObject *v1 = (ReactiveObject *) a->mUnk_04;
-    ReactiveObject *v2 = (ReactiveObject *) b->mUnk_04;
+    ReactiveObject *v1 = (ReactiveObject *) a->mOwner;
+    ReactiveObject *v2 = (ReactiveObject *) b->mOwner;
     BOOL v3 = v2->mGroup == 1;
     if (v3 != 0) {
         v2->func_v25(v1, 0, 0x4000, 0);
@@ -91,10 +91,10 @@ s32 UnkStruct_02185cd8::TryInitOnCreate() {
     mUnk_550.mUnk_04 = 0;
     mUnk_550.mUnk_06 = 0;
     mUnk_550.mUnk_08 = data_ov101_02187284[v1];
-    mCollider.func_ov000_020a47a0(this, &data_ov101_021872d8[v1], 0);
-    mCollider.func_ov000_020a46bc();
-    mUnk_55c.func_ov000_020ab7b8(this, (Unk020ab18cA *) &data_ov101_0218728c, 0, 0, 0);
-    mUnk_55c.func_ov000_020ab3b4();
+    mCollider.SetupCollider(this, &data_ov101_021872d8[v1], 0);
+    mCollider.AddToColliderList();
+    mUnk_55c.InitFromRecord(this, (Unk020ab18cA *) &data_ov101_0218728c, 0, 0, 0);
+    mUnk_55c.AddToList();
     return TRUE;
 }
 
@@ -124,7 +124,7 @@ s32 UnkStruct_02185cd8::DrawObject() {
 BOOL UnkStruct_02185cd8::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault(0);
     RequestEndIfOutOfBounds(0);
-    mUnk_55c.func_ov000_020ab2cc();
+    mUnk_55c.RefreshBounds();
     return TRUE;
 }
 

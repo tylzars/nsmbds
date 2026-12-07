@@ -64,7 +64,7 @@ BOOL UnkStruct_0217b918::func_ov080_0217be58(SlotPlayer *a) {
 }
 
 Process *UnkStruct_0217b918::func_ov080_0217bd28(SlotPlayer *a) {
-    if (func_ov000_020a0bf8(this, 0x75) >= 6) {
+    if (CountByRegisteredId(this, 0x75) >= 6) {
         return NULL;
     }
     UnkStruct_02039208 v1;
@@ -81,10 +81,10 @@ Process *UnkStruct_0217b918::func_ov080_0217bd28(SlotPlayer *a) {
         v4 = a->mPos.x;
     }
     s32 v5 = data_ov080_0217d2d0[mUnk_40c & 3] - gViewTop[v7];
-    Process *v6 = func_ov000_020a0b64(0x75, 0x10000041, &v1, 0, 0, 0);
+    Process *v6 = CreateWithStartValues(0x75, 0x10000041, &v1, 0, 0, 0);
     v1.x = v4;
     v1.y = v5;
-    func_ov000_020a0b64(0x75, 0x10000041, &v1, 0, 0, 0);
+    CreateWithStartValues(0x75, 0x10000041, &v1, 0, 0, 0);
     return v6;
 }
 

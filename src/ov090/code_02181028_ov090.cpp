@@ -149,8 +149,8 @@ void UnkStruct_0218509c::AdvanceCurrentFunc(s32 a) {
 }
 
 void func_ov090_02181d38(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
-    ReactiveObject *v1 = (ReactiveObject *) b->mUnk_04;
-    ReactiveObject *v2 = (ReactiveObject *) a->mUnk_04;
+    ReactiveObject *v1 = (ReactiveObject *) b->mOwner;
+    ReactiveObject *v2 = (ReactiveObject *) a->mOwner;
     if ((v1)->mGroup == 1) {
         v2->ResolveContactWithPlayer(a, v1);
     }
@@ -271,7 +271,7 @@ BOOL UnkStruct_0218509c::func_ov090_0218199c(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mCollider.func_ov000_020a4658();
+        mCollider.RemoveFromColliderList();
         func_ov090_02181ce4();
         mUnk_578 = func_ov090_02181028_inline1();
     } else if (v1 != -1) {
@@ -279,7 +279,7 @@ BOOL UnkStruct_0218509c::func_ov090_0218199c(s32 a) {
             if (mUnk_59c != 0) {
                 mUnk_588 = mUnk_58c;
                 mUnk_598 = 0;
-                mCollider.func_ov000_020a46bc();
+                mCollider.AddToColliderList();
                 func_ov090_02181a80();
                 SetCurrentFunc(func_ov090_02181028_inline2(), 0);
             } else {
@@ -330,7 +330,7 @@ BOOL UnkStruct_0218509c::func_ov090_021816f8(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mCollider.func_ov000_020a46bc();
+        mCollider.AddToColliderList();
         func_ov090_02181d08();
         mUnk_578 = func_ov090_02181028_inline8();
     } else if (v1 != -1) {
@@ -345,7 +345,7 @@ BOOL UnkStruct_0218509c::func_ov090_021816f8(s32 a) {
             SetCurrentFunc(func_ov090_02181028_inline10(), 0);
         }
         mUnk_59e = 0;
-        mCollider.mUnk_14.mUnk_04 = mUnk_588 + 0x1d000;
+        mCollider.mUnk_14.mOffsetY = mUnk_588 + 0x1d000;
     }
     return TRUE;
 }
@@ -354,7 +354,7 @@ BOOL UnkStruct_0218509c::func_ov090_021815f4(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mCollider.func_ov000_020a46bc();
+        mCollider.AddToColliderList();
         func_ov090_02181d08();
         mUnk_578 = func_ov090_02181028_inline11();
     } else if (v1 != -1) {
@@ -367,7 +367,7 @@ BOOL UnkStruct_0218509c::func_ov090_021815f4(s32 a) {
             func_ov090_02181b30();
         }
         mUnk_59e = 0;
-        mCollider.mUnk_14.mUnk_04 = mUnk_588 + 0x1d000;
+        mCollider.mUnk_14.mOffsetY = mUnk_588 + 0x1d000;
     }
     return TRUE;
 }
@@ -442,13 +442,13 @@ s32 UnkStruct_0218509c::TryInitOnCreate() {
     }
     mUnk_544.func_ov090_0217ef24(v6 > v5 ? v6 : v5, (u32) v4 << 16, v7);
     mUnk_598 = 0;
-    mCollider.func_ov000_020a47a0(this, &data_ov090_02184bdc, 0);
+    mCollider.SetupCollider(this, &data_ov090_02184bdc, 0);
     if (v6 > (s32) ((u32) v4 << 16)) {
-        mCollider.mUnk_14.mUnk_08 = v8 + 0x9000;
+        mCollider.mUnk_14.mHalfWidth = v8 + 0x9000;
     } else {
-        mCollider.mUnk_14.mUnk_08 = v8 + 0x11000;
+        mCollider.mUnk_14.mHalfWidth = v8 + 0x11000;
     }
-    mCollider.mUnk_14.mUnk_04 = v5 + 0x1d000;
+    mCollider.mUnk_14.mOffsetY = v5 + 0x1d000;
     u32 v13 = (v1 & 0x1000) >> 12;
     mUnk_59e = 0;
     mUnk_59c = v13;

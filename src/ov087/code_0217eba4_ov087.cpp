@@ -23,7 +23,7 @@
 #include "code_02044cc8.h"
 
 static inline SlotPlayer *func_ov087_0217f388_inline2(UnkStruct_020a4820 *b) {
-    return (SlotPlayer *) b->mUnk_04;
+    return (SlotPlayer *) b->mOwner;
 }
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
@@ -46,7 +46,7 @@ BOOL LoadWaterlandUzuFiles(void) {
 }
 
 void func_ov087_0217f388(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
-    SlotPlayer *v2 = (SlotPlayer *) a->mUnk_04;
+    SlotPlayer *v2 = (SlotPlayer *) a->mOwner;
     SlotPlayer *v1 = func_ov087_0217f388_inline2(b);
     if (!func_ov087_0217f388_inline(v1->mGroup, 1)) {
         return;
@@ -120,8 +120,8 @@ s32 WaterlandUzu::TryInitOnCreate() {
     mWaterlandUzuNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
     mWaterlandUzuNsbta.StartAnimation(0, 0, 0x800, 0);
     mUnk_4e5 = mUnk_08 & 1;
-    mCollider.func_ov000_020a47a0(this, &data_ov087_0217f5e0, 0);
-    mCollider.func_ov000_020a46bc();
+    mCollider.SetupCollider(this, &data_ov087_0217f5e0, 0);
+    mCollider.AddToColliderList();
     return TRUE;
 }
 
@@ -181,7 +181,7 @@ BOOL WaterlandUzu::func_ov087_0217ed44(s32 a) {
         if (v1 == 0) {
             mCurrentFuncStep = v1 + 1;
             mUnk_4dc = 0xd2;
-            mCollider.func_ov000_020a46bc();
+            mCollider.AddToColliderList();
         } else {
             if (v1 == 1) {
                 s32 v2 = func_0200ae9c(&mPos, &data_ov087_0217f5d0, 0);
@@ -204,7 +204,7 @@ BOOL WaterlandUzu::func_ov087_0217ec48(s32 a) {
     if (v1 != -1) {
         if (v1 == 0) {
             mCurrentFuncStep = v1 + 1;
-            mCollider.func_ov000_020a4658();
+            mCollider.RemoveFromColliderList();
             mUnk_4dc = 0xf0;
         } else if (v1 == 1) {
             s32 v2 = ApproachTargetValueByFraction(&mScale.x, mUnk_4e5 != 0 ? 0 : 0x200, 0x200, 0x1000, 0x10);

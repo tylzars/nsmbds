@@ -272,19 +272,19 @@ s32 WNegi::TryInitOnCreate() {
     mUnk_684 = data_ov088_02181d30[v6][v5];
     mUnk_686 = 0;
     mTimer = 0;
-    mUnk_4b0.func_ov000_020ab81c(this, -v4, -0x8000, v4, -0x17000, func_ov088_0218199c,
-                                 (Unk020abcfcFn) func_ov088_02181938, (Unk020abcfcFn) func_ov088_02181834, 0, 0, 0);
-    mUnk_4b0.func_ov000_020ab3b4();
+    mUnk_4b0.InitWithBounds(this, -v4, -0x8000, v4, -0x17000, func_ov088_0218199c, (Unk020abcfcFn) func_ov088_02181938,
+                            (Unk020abcfcFn) func_ov088_02181834, 0, 0, 0);
+    mUnk_4b0.AddToList();
     v7 = -(v3 + 3) << 16;
     v8 = v4 - 0x10000;
-    mUnk_51c.func_ov000_020ab81c(this, -v4, -0x17000, -v8, v7 - 0x18000, 0, (Unk020abcfcFn) func_ov088_02181938,
-                                 (Unk020abcfcFn) func_ov088_021817fc, 0, 0, 0);
+    mUnk_51c.InitWithBounds(this, -v4, -0x17000, -v8, v7 - 0x18000, 0, (Unk020abcfcFn) func_ov088_02181938,
+                            (Unk020abcfcFn) func_ov088_021817fc, 0, 0, 0);
     mUnk_51c.mUnk_6a = 0x20;
-    mUnk_51c.func_ov000_020ab3b4();
-    mUnk_588.func_ov000_020ab81c(this, v8, -0x17000, v4, v7 - 0x18000, 0, (Unk020abcfcFn) func_ov088_02181938,
-                                 (Unk020abcfcFn) func_ov088_021817c4, 0, 0, 0);
+    mUnk_51c.AddToList();
+    mUnk_588.InitWithBounds(this, v8, -0x17000, v4, v7 - 0x18000, 0, (Unk020abcfcFn) func_ov088_02181938,
+                            (Unk020abcfcFn) func_ov088_021817c4, 0, 0, 0);
     mUnk_588.mUnk_6a = 0x20;
-    mUnk_588.func_ov000_020ab3b4();
+    mUnk_588.AddToList();
     {
         UnkStruct_020030d8 v9(mPos.x, mPos.y);
         mUnk_5f4.InitAtPosWithSpeed(&v9, data_ov088_02181d40[v6][v5], 0);
@@ -308,9 +308,9 @@ BOOL WNegi::AdvanceNormalState() {
     }
     AdvanceCurrentFunc(0);
     func_ov088_02181770();
-    mUnk_4b0.func_ov000_020ab2cc();
-    mUnk_51c.func_ov000_020ab2cc();
-    mUnk_588.func_ov000_020ab2cc();
+    mUnk_4b0.RefreshBounds();
+    mUnk_51c.RefreshBounds();
+    mUnk_588.RefreshBounds();
     u8 *p = mUnk_678;
     p[0] = 0;
     p[1] = 0;
@@ -342,9 +342,9 @@ s32 WNegi::DrawObject() {
 }
 
 s32 WNegi::Release() {
-    mUnk_4b0.func_ov000_020ab350();
-    mUnk_51c.func_ov000_020ab350();
-    mUnk_588.func_ov000_020ab350();
+    mUnk_4b0.RemoveFromList();
+    mUnk_51c.RemoveFromList();
+    mUnk_588.RemoveFromList();
     return TRUE;
 }
 

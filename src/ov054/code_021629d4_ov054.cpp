@@ -261,18 +261,18 @@ void WYougan::SetupSlotAtOffset(s32 a) {
     mContactMask &= (u16) (~(1 << a));
     mPresentMask |= (u16) (1 << a);
     mHiddenMask &= (u16) (~(1 << a));
-    mUnk_48c[a].func_ov000_020a47a0(this, &data_ov054_0216c278, 0);
-    mUnk_48c[a].func_ov000_020a46bc();
+    mUnk_48c[a].SetupCollider(this, &data_ov054_0216c278, 0);
+    mUnk_48c[a].AddToColliderList();
     s32 v6 = mSlotPositions[a].mUnk_04 - mPos.x;
     s32 v7 = mSlotPositions[a].mUnk_08 - mPos.y;
-    mUnk_48c[a].mUnk_14.mUnk_00 = v6;
-    mUnk_48c[a].mUnk_14.mUnk_04 = v7;
+    mUnk_48c[a].mUnk_14.mOffsetX = v6;
+    mUnk_48c[a].mUnk_14.mOffsetY = v7;
     if ((u16) (mKindMask & (u16) (1 << a)) != 0) {
-        mUnk_48c[a].mUnk_14.mUnk_08 = 0x8000;
-        mUnk_48c[a].mUnk_14.mUnk_0c = 0x8000;
+        mUnk_48c[a].mUnk_14.mHalfWidth = 0x8000;
+        mUnk_48c[a].mUnk_14.mHalfHeight = 0x8000;
     } else {
-        mUnk_48c[a].mUnk_14.mUnk_08 = 0x4000;
-        mUnk_48c[a].mUnk_14.mUnk_0c = 0x4000;
+        mUnk_48c[a].mUnk_14.mHalfWidth = 0x4000;
+        mUnk_48c[a].mUnk_14.mHalfHeight = 0x4000;
     }
 }
 
@@ -311,7 +311,7 @@ BOOL WYougan::func_ov054_021636f0() {
             if ((u16) (mPresentMask & v4) != 0) {
                 if ((u16) (mContactMask & v4) != 0) {
                     func_ov054_02162c44(i);
-                    mUnk_48c[i].func_ov000_020a4658();
+                    mUnk_48c[i].RemoveFromColliderList();
                     mPresentMask &= (u16) ~(1 << i);
                     mHiddenMask |= (u16) (1 << i);
                     if (mHiddenMask == 0xffff) {
@@ -352,7 +352,7 @@ BOOL WYougan::func_ov054_021636f0() {
                             if ((v6 & 0x10000000) == 0) {
                                 StartSoundId(0x42, &v1);
                             }
-                            mUnk_48c[i].func_ov000_020a4658();
+                            mUnk_48c[i].RemoveFromColliderList();
                             mPresentMask &= (u16) ~(1 << i);
                             mHiddenMask |= (u16) (1 << i);
                             if (mHiddenMask == 0xffff) {
@@ -369,12 +369,12 @@ BOOL WYougan::func_ov054_021636f0() {
                     mSlotAngles[i].mAngleZ += 0x700;
                     s32 v7 = mSlotPositions[i].mUnk_08 - mPos.y;
                     s32 v8 = mSlotPositions[i].mUnk_04 - mPos.x;
-                    mUnk_48c[i].mUnk_14.mUnk_00 = v8;
-                    mUnk_48c[i].mUnk_14.mUnk_04 = v7;
+                    mUnk_48c[i].mUnk_14.mOffsetX = v8;
+                    mUnk_48c[i].mUnk_14.mOffsetY = v7;
                     if ((u16) (mHiddenMask & v4) == 0) {
                         if (mSlotPositions[i].mUnk_08 < -0x20000 - (gViewTop[mUnk_d5b] + gViewWidth[mUnk_d5b])) {
                             mHiddenMask |= (u16) (1 << i);
-                            mUnk_48c[i].func_ov000_020a4658();
+                            mUnk_48c[i].RemoveFromColliderList();
                         }
                     }
                 }
@@ -385,8 +385,8 @@ BOOL WYougan::func_ov054_021636f0() {
 }
 
 BOOL func_ov054_021634f4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
-    WYougan *v2 = (WYougan *) a->mUnk_04;
-    SlotPlayer *v1 = (SlotPlayer *) b->mUnk_04;
+    WYougan *v2 = (WYougan *) a->mOwner;
+    SlotPlayer *v1 = (SlotPlayer *) b->mOwner;
     s32 y;
     UnkStruct_020030d8 *c;
     if (v1->mGroup == 1) {
@@ -510,7 +510,7 @@ void WYougan::NotifyEndRequested() {}
 s32 WYougan::Release() {
     s32 i;
     for (i = 0; i < 10; i++) {
-        mUnk_48c[i].func_ov000_020a4658();
+        mUnk_48c[i].RemoveFromColliderList();
     }
     return 1;
 }
@@ -525,7 +525,7 @@ s32 UnkStruct_02039208::func_ov054_02162f00(u8 b) {
         return 0;
     }
     StartSoundId(0x43, this);
-    return (s32) func_ov000_020a0b64(0x79, 0, this, NULL, NULL, NULL);
+    return (s32) CreateWithStartValues(0x79, 0, this, NULL, NULL, NULL);
 }
 
 void WYougan::RequestEndOnEvent(ReactiveObject *a) {
@@ -533,7 +533,7 @@ void WYougan::RequestEndOnEvent(ReactiveObject *a) {
     for (i = 0; i < 10; i++) {
         if ((u16) (mPresentMask & (u16) (1 << i)) != 0 && (u16) (mHiddenMask & (u16) (1 << i)) == 0) {
             func_ov054_02162c44(i);
-            mUnk_48c[i].func_ov000_020a4658();
+            mUnk_48c[i].RemoveFromColliderList();
             mHiddenMask |= (u16) (1 << i);
             mPresentMask &= (u16) ~(1 << i);
         }

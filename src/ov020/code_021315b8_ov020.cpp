@@ -78,7 +78,7 @@ void UnkStruct_021331e8::func_ov020_02132510(SlotPlayer *a, s32 b) {
 }
 
 void UnkStruct_021331e8::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
-    UnkStruct_021331e8 *c = (UnkStruct_021331e8 *) a->mUnk_04;
+    UnkStruct_021331e8 *c = (UnkStruct_021331e8 *) a->mOwner;
     if (c->mUnk_4e4 != 0) {
         return;
     }
@@ -232,7 +232,7 @@ void UnkStruct_021331e8::func_ov020_021320dc(s32 a) {
     v1.x = data_ov000_020ca4cc[d].mUnk_00 + 0x10000;
     v1.y = data_ov000_020ca4cc[d].mUnk_04 - 0x20000;
     v1.z = 0x180000;
-    Process *p = func_ov000_020a0b64(0x22, 1, &v1, 0, 0, 0);
+    Process *p = CreateWithStartValues(0x22, 1, &v1, 0, 0, 0);
     if (p != 0) {
         mUnk_474[b] = p->mId;
         mUnk_4da[b] = d;
@@ -274,7 +274,7 @@ BOOL UnkStruct_021331e8::func_ov020_02131f7c() {
             if (mScale.x >= 0x1800) {
                 mScale.x = 0x1800;
                 mUnk_4e8 = 1;
-                mCollider.func_ov000_020a46bc();
+                mCollider.AddToColliderList();
             }
             mScale.y = mScale.x;
         } else if (mUnk_4e8 == 1) {
@@ -328,7 +328,7 @@ BOOL UnkStruct_021331e8::func_ov020_02131c54() {
             mUnk_4d8--;
         }
         if (mUnk_4d8 == 0) {
-            mCollider.func_ov000_020a46bc();
+            mCollider.AddToColliderList();
         }
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -414,7 +414,7 @@ void UnkStruct_021331e8::func_ov020_02131bbc() {
     v1.x = q->x;
     v1.y = q->y;
     v1.z = q->z;
-    func_ov000_020a0b64(0x22, (b << 31) | 3, &v1, 0, 0, 0);
+    CreateWithStartValues(0x22, (b << 31) | 3, &v1, 0, 0, 0);
 }
 
 s32 UnkStruct_021331e8::TryInitOnCreate() {
@@ -460,7 +460,7 @@ s32 UnkStruct_021331e8::TryInitOnCreate() {
             mScale.y = 0x1000;
             mScale.z = 0x1000;
         }
-        mCollider.func_ov000_020a47a0(this, &data_ov020_02132f18, 0);
+        mCollider.SetupCollider(this, &data_ov020_02132f18, 0);
         mCenterOffset.x = 0;
         mCenterOffset.y = 0x10000;
         mCenterOffset.z = 0;

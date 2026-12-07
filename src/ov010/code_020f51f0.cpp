@@ -90,12 +90,12 @@ BOOL UnkStruct_021270c8::AdvanceRotateAndAccelerate(s32 handlerArg) {
 
 BOOL UnkStruct_021270c8::AdvanceEndTimerAlternateOffset(s32 handlerArg) {
     if (mCurrentFuncStep == 0) {
-        mCollider.func_ov000_020a47a0(this, &data_ov010_02122568, 0);
+        mCollider.SetupCollider(this, &data_ov010_02122568, 0);
         mEndTimer = 0xb4;
         StartSoundId(0x89, &mPos);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep == -1) {
-        mCollider.func_ov000_020a4658();
+        mCollider.RemoveFromColliderList();
     } else {
         mEndTimer = mEndTimer - 1;
         if (mEndTimer == 0) {
@@ -118,7 +118,7 @@ BOOL UnkStruct_021270c8::AdvanceMoveAndShorten(s32 handlerArg) {
         mShortenAmount = 1;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep == -1) {
-        mBounds.func_ov000_020ab350();
+        mBounds.RemoveFromList();
     } else {
         switch (mDirection) {
             case 0:
@@ -189,7 +189,7 @@ BOOL UnkStruct_021270c8::AdvanceMoveAndShorten(s32 handlerArg) {
                 }
             }
         }
-        mBounds.func_ov000_020ab2cc();
+        mBounds.RefreshBounds();
     }
     return 1;
 }

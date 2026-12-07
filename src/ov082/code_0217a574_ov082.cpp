@@ -235,7 +235,7 @@ BOOL UnkStruct_0217babc::func_ov082_0217b100() {
             mUnk_59b = 0;
             UnkStruct_02039208 v2 = mUnk_55c;
             v2.y = v2.y - 0x8000;
-            ReactiveObject *v3 = (ReactiveObject *) func_ov000_020a0b64(0x9c, 0, &v2, 0, 0, 0);
+            ReactiveObject *v3 = (ReactiveObject *) CreateWithStartValues(0x9c, 0, &v2, 0, 0, 0);
             if (v3 != 0) {
                 v3->mVelocity.x = data_ov082_0217b8b8[mFacing];
                 v3->mVelocity.y = 0;
@@ -281,8 +281,8 @@ s32 UnkStruct_0217babc::TryInitOnCreate() {
     mCenterOffset.z = 0;
     mStompSoundId = 0x6f;
     mUnk_1d0.SetBoundsFromObject(this, &data_ov082_0217b8d8, &data_ov082_0217b8cc, &data_ov082_0217b8e4, 0);
-    mCollider.func_ov000_020a47a0(this, &data_ov082_0217b8f0, 0);
-    mCollider.func_ov000_020a46bc();
+    mCollider.SetupCollider(this, &data_ov082_0217b8f0, 0);
+    mCollider.AddToColliderList();
     SetCurrentFunc(func_ov082_0217b5fc_inline3());
     return TRUE;
 }
@@ -328,7 +328,7 @@ BOOL UnkStruct_0217babc::func_ov082_0217ada8(ReactiveObject *a) {
 }
 
 void UnkStruct_0217babc::ReactToStomp() {
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     mFacing = mContactSide;
     mTargetVelocity.y = -0x4000;
     StartDefeatedFlight(0, 0xc00, -0x300, 0);

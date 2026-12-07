@@ -130,7 +130,7 @@ void UnkStruct_021483c4::ResolveContactWithPlayer(UnkStruct_020a4820 *a, Reactiv
 
 void UnkStruct_021483c4::ReactToStomp() {
     mFacing = mContactSide;
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     s16 v1 = mRotation.mUnk_06;
     mTargetVelocity.y = -0x4000;
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, 0);
@@ -153,7 +153,7 @@ void UnkStruct_021483c4::ReactToBlueShellSlide() {
 void UnkStruct_021483c4::ReactToGroundPoundDive() {
     SlotPlayer *v1 = GetObjectBySlot(mOwnerSlot);
     UnkStruct_02039208 v2 = ComputeVectorSum(&mPos, &mCenterOffset);
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     if (v1->mUnk_7b7 < 10) {
         v1->mUnk_7b7 = v1->mUnk_7b7 + 1;
     }
@@ -487,7 +487,7 @@ BOOL UnkStruct_021483c4::func_ov050_02147078(s32 a) {
                 mRotation.mUnk_06 = -0x4000;
             }
             mVelocity.x = 0;
-            mCollider.func_ov000_020a4658();
+            mCollider.RemoveFromColliderList();
         }
         if (mUnk_49c != 0) {
             Process *v2 = func_0204d6a8(mUnk_49c);
@@ -577,8 +577,8 @@ s32 UnkStruct_021483c4::TryInitOnCreate() {
     mCenterOffset.x = 0;
     mCenterOffset.y = 0;
     mCenterOffset.z = 0;
-    mCollider.func_ov000_020a47a0(this, &data_ov050_0214830c, 0);
-    mCollider.func_ov000_020a46bc();
+    mCollider.SetupCollider(this, &data_ov050_0214830c, 0);
+    mCollider.AddToColliderList();
     mUnk_1d0.SetBoundsFromObject(this, &data_ov050_021482bc, 0, 0, 0);
     mUnk_4c5 = 0;
     mUnk_4c2 = 0;

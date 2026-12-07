@@ -117,9 +117,9 @@ s32 UnkStruct_020d5240::TryInitOnCreate() {
             mBoundsRecord.mUnk_04 = 0x10000;
             mBoundsRecord.mUnk_08 = 0x8000;
             mBoundsRecord.mUnk_0c = 0;
-            mBounds.func_ov000_020ab7b8(this, &mBoundsRecord, 0, 0, &mBoundsScale);
+            mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mBoundsScale);
             mBounds.mUnk_6b = 1;
-            mBounds.func_ov000_020ab3b4();
+            mBounds.AddToList();
             mVelocity.y = 0x1000;
             mInList = 1;
         }
@@ -133,7 +133,7 @@ s32 UnkStruct_020d5240::TryInitOnCreate() {
 s32 UnkStruct_020d5240::AdvanceOnExecute() {
     AdvanceCurrentFuncOrDefault(mCurrentFuncSlot);
     if (mInList != 0) {
-        mBounds.func_ov000_020ab2cc();
+        mBounds.RefreshBounds();
     }
     mContactSlots[0] = -1;
     mContactSlots[1] = -1;
@@ -153,7 +153,7 @@ void UnkStruct_020d5240::NotifyEndRequested() {}
 
 s32 UnkStruct_020d5240::Release() {
     if (mInList != 0) {
-        mBounds.func_ov000_020ab350();
+        mBounds.RemoveFromList();
     }
     return 1;
 }

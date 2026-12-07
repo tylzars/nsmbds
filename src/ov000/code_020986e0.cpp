@@ -522,13 +522,13 @@ BOOL ReactiveObject::AdvanceSoundStartedFlightState() {
 }
 
 BOOL ReactiveObject::func_v64() {
-    mCollider.mUnk_14.mUnk_18 = 0;
+    mCollider.mUnk_14.mContactCallback = 0;
 }
 
 void ReactiveObject::func_v65() {
     mFacing ^= 1;
     mVelocity.x = -mVelocity.x;
-    mCollider.mUnk_14.mUnk_18 = (Unk020a4820Fn) func_ov000_02098c78;
+    mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) func_ov000_02098c78;
 }
 
 void ReactiveObject::func_ov000_020a020c() {
@@ -563,7 +563,7 @@ void ReactiveObject::StartBeingCarried() {
     mUnk_1d0.mDepthFilter = data_ov000_020c4ec0[mDepthIndex];
     mCollider.mUnk_14.mUnk_12 |= 0x100;
     mCollider.mUnk_14.mUnk_11 = 10;
-    mCollider.mUnk_14.mUnk_18 = func_ov000_0209997c;
+    mCollider.mUnk_14.mContactCallback = func_ov000_0209997c;
 }
 
 void ReactiveObject::StopBeingCarried() {
@@ -573,7 +573,7 @@ void ReactiveObject::StopBeingCarried() {
     TryUnlinkObject(GetObjectBySlot(mOwnerSlot), this);
     mCollider.mUnk_14.mUnk_12 &= ~0x100;
     mCollider.mUnk_14.mUnk_11 = 0;
-    mCollider.mUnk_14.mUnk_18 = (Unk020a4820Fn) func_ov000_02098c78;
+    mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) func_ov000_02098c78;
     mOwnerSlot = -1;
     mUnk_288.func_0201d954(NULL);
     mUnk_1d0.mContactFlags = 0;
@@ -642,7 +642,7 @@ BOOL ReactiveObject::AdvanceBeingCarriedState() {
             mVelocity.y = y;
             mVelocity.z = 0;
             if (func_ov000_0209ff98()) {
-                mCollider.func_ov000_020a4658();
+                mCollider.RemoveFromColliderList();
                 StartSoundId(0x70, &mPos);
                 AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, p->mOwnerSlot);
                 StartDefeatedFlight(0, 0x3000, -0x300, 0);
@@ -667,7 +667,7 @@ BOOL ReactiveObject::AdvanceBeingCarriedState() {
             mVelocity.y = 0;
             mVelocity.z = 0;
             if (func_ov000_0209ff98()) {
-                mCollider.func_ov000_020a4658();
+                mCollider.RemoveFromColliderList();
                 StartSoundId(0x70, &mPos);
                 AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, p->mOwnerSlot);
                 StartDefeatedFlight(0, 0x3000, -0x300, 0);
@@ -711,14 +711,14 @@ void ReactiveObject::StartBeingThrown() {
     mCollider.mUnk_14.mUnk_12 |= 0x140;
     if (mUnk_3c2 != 0) {
         mCollider.mUnk_14.mUnk_11 = 10;
-        mCollider.mUnk_14.mUnk_18 = (Unk020a4820Fn) func_ov000_02099b6c;
+        mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) func_ov000_02099b6c;
     }
 }
 
 void ReactiveObject::StopBeingThrown() {
     mCollider.mUnk_14.mUnk_12 &= ~0x140;
     mCollider.mUnk_14.mUnk_11 = 0;
-    mCollider.mUnk_14.mUnk_18 = (Unk020a4820Fn) func_ov000_02098c78;
+    mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) func_ov000_02098c78;
     mSpeedPerCall = 0;
     mTargetVelocity.x = 0;
     mFlags &= 0xfffe;
@@ -891,7 +891,7 @@ void ReactiveObject::StartSlide() {
     }
     mCollider.mUnk_14.mUnk_12 |= 0x140;
     mCollider.mUnk_14.mUnk_11 = 10;
-    mCollider.mUnk_14.mUnk_18 = (Unk020a4820Fn) func_ov000_02099b6c;
+    mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) func_ov000_02099b6c;
     mSpeedPerCall = 0x100;
     mVerticalAcceleration = -0x300;
     mTargetVelocity.x = mVelocity.x;
@@ -907,7 +907,7 @@ void ReactiveObject::StopSlide() {
     }
     mCollider.mUnk_14.mUnk_12 &= ~0x140;
     mCollider.mUnk_14.mUnk_11 = 0;
-    mCollider.mUnk_14.mUnk_18 = (Unk020a4820Fn) func_ov000_02098c78;
+    mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) func_ov000_02098c78;
     mIsLimitedSlide = 0;
     mSpeedPerCall = 0;
     mTargetVelocity.x = 0;
@@ -1009,7 +1009,7 @@ void func_ov000_0209eefc(s32 a, s32 b, u8 c, u32 d, u8 e, s8 f, u16 g) {
     v.y = b;
     v.z = 0;
     u32 h = (c << 4) | (d << 8) | (((u32) e << 24) & 0x3000000) | ((f & 3) << 16) | (g << 20);
-    func_ov000_020a0b64(0xf1, h, &v, 0, 0, 0);
+    CreateWithStartValues(0xf1, h, &v, 0, 0, 0);
     if ((f & 3) != 3) {
         AddScore(f, 10);
     }
@@ -1064,7 +1064,7 @@ u32 func_ov000_0209ece4(s32 a, s32 b) {
     v.z = 0;
     for (i = 0; i < 10; i++) {
         if (data_ov000_020ca32c[i].mUnk_00 == 0) {
-            data_ov000_020ca32c[i].mUnk_00 = ((Unk0209dab8A *) func_ov000_020a0b64(0x13, 0, &v, 0, 0, 0))->mUnk_004;
+            data_ov000_020ca32c[i].mUnk_00 = ((Unk0209dab8A *) CreateWithStartValues(0x13, 0, &v, 0, 0, 0))->mUnk_004;
             data_ov000_020ca32c[i].mUnk_04 = a;
             data_ov000_020ca32c[i].mUnk_08 = b;
             data_ov000_020ca32c[i].mUnk_0c = 1;
@@ -1192,7 +1192,7 @@ BOOL func_ov000_0209e7d0(u32 a, s32 b, u32 c, s32 d, u8 e, u8 f, s8 g, u8 h) {
     v.x = a;
     v.y = b;
     v.z = 0;
-    s = (Unk0209dab8A *) func_ov000_020a0b64(
+    s = (Unk0209dab8A *) CreateWithStartValues(
         0xf0, ((k4 >= 0x30) ? 0x800000 : 0) | ((c & 31) | r << 31 | (d & 7) << 5 | k2 | k1 | g << 16 | k5 | k6), &v, 0,
         0, 0);
     if (s != NULL) {
@@ -1251,7 +1251,7 @@ void func_ov000_0209e5a8(u32 a, u32 b, s32 c) {
     v.x = a & -0x1000;
     v.y = b;
     v.z = 0;
-    func_ov000_020a0b64(0x42, (((u8) c & 0xf) << 12) | 9, &v, 0, 0, 0);
+    CreateWithStartValues(0x42, (((u8) c & 0xf) << 12) | 9, &v, 0, 0, 0);
 }
 
 Unk0209dab8A *ReactiveObject::func_ov000_0209e49c(UnkStruct_02039208 *a, u32 b, u32 c, u32 d, u8 e, u8 f) {
@@ -1267,7 +1267,7 @@ Unk0209dab8A *ReactiveObject::func_ov000_0209e49c(UnkStruct_02039208 *a, u32 b, 
     if (f != 0) {
         d |= 0x1000;
     }
-    r = (Unk0209dab8A *) func_ov000_020a0b64(0x1f, d, a, 0, 0, 0);
+    r = (Unk0209dab8A *) CreateWithStartValues(0x1f, d, a, 0, 0, 0);
     if (t == 2) {
         StartSoundId(0x16c, &mPos);
     } else if (t == 5) {
@@ -1282,7 +1282,7 @@ Unk0209dab8A *ReactiveObject::func_ov000_0209e3f8(UnkStruct_02039208 *a, u32 b, 
     Unk0209dab8A *r;
     u32 t = data_ov000_020c2130[b];
     d = d | t | (e << 31) | (c << 16) | 0x1000;
-    r = (Unk0209dab8A *) func_ov000_020a0b64(0x1f, d, a, 0, 0, 0);
+    r = (Unk0209dab8A *) CreateWithStartValues(0x1f, d, a, 0, 0, 0);
     if (t == 2) {
         StartSoundId(0x16c, &mPos);
     } else if (t == 5) {
@@ -1301,7 +1301,7 @@ void func_ov000_0209e2c8(u32 a, s32 b, s32 c) {
     v.z = 0;
     if (c == 0) {
         gTileMapView->WriteTileValueFromTable(x >> 12, -(b >> 12), 0, 0);
-        func_ov000_020a0b64(0x47, 0, &v, 0, 0, 0);
+        CreateWithStartValues(0x47, 0, &v, 0, 0, 0);
     } else {
         if (c == 2) {
             v.x = x - 0x10000;
@@ -1309,7 +1309,7 @@ void func_ov000_0209e2c8(u32 a, s32 b, s32 c) {
         }
         gTileMapView->WriteTileValueFromTable((u32) v.x >> 12, -(v.y >> 12), 0, 0);
         gTileMapView->WriteTileValueFromTable((u32) (v.x + 0x10000) >> 12, -(v.y >> 12), 0, 0);
-        func_ov000_020a0b64(0x48, 0, &v, 0, 0, 0);
+        CreateWithStartValues(0x48, 0, &v, 0, 0, 0);
     }
 }
 
@@ -1363,7 +1363,7 @@ void ReactiveObject::func_ov000_0209e13c(BOOL a, BOOL b) {
         v.y -= 0x10000;
     }
     d = (s64) mFacing << 31;
-    func_ov000_020a0b64(0x22, d | 2 | ((a != 0) ? (16) : (0)) | c << 8 | k << 12, &v, 0, 0, 0);
+    CreateWithStartValues(0x22, d | 2 | ((a != 0) ? (16) : (0)) | c << 8 | k << 12, &v, 0, 0, 0);
 }
 
 void func_ov000_0209e038(void) {
@@ -1388,7 +1388,7 @@ void func_ov000_0209e038(void) {
         return;
     }
     UnkStruct_02039208 v = GetCurrentSlotObject()->mPos;
-    func_ov000_020a0b64(0x3e, ((n & 3) << 24) | 0x10000000, &v, 0, 0, 0);
+    CreateWithStartValues(0x3e, ((n & 3) << 24) | 0x10000000, &v, 0, 0, 0);
 }
 
 ReactiveObject::ReactiveObject() {
@@ -1577,7 +1577,7 @@ void func_ov000_0209da00(void) {
 void ReactiveObject::AdvanceVisualsAfterMove() {}
 
 s32 ReactiveObject::ReactToHazard() {
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     mTargetVelocity.y = -0x4000;
     StartSoundId(0x70, &mPos);
     mFacing = mHazardSide;
@@ -1586,14 +1586,14 @@ s32 ReactiveObject::ReactToHazard() {
 
 void ReactiveObject::ReactToEnemyContact() {
     mFacing = mContactSide;
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     mTargetVelocity.y = -0x4000;
     StartDefeatedFlight(data_ov000_020c4ed4[mFacing], 0x3000, -0x300, 0);
 }
 
 void ReactiveObject::ReactToProjectile() {
     mFacing = mContactSide;
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     func_ov000_0209d694();
     if (mScoreKind == 0) {
         AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
@@ -1641,7 +1641,7 @@ BOOL ReactiveObject::func_ov000_0209d708(ReactiveObject *a) {
 void ReactiveObject::func_ov000_0209d694() {
     UnkStruct_02039208 v = ComputeVectorSum(&mPos, &mCenterOffset);
     v.x &= data_02085aa4;
-    ReactiveObject *p = (ReactiveObject *) func_ov000_020a0b64(0x42, 5, &v, 0, 0, 0);
+    ReactiveObject *p = (ReactiveObject *) CreateWithStartValues(0x42, 5, &v, 0, 0, 0);
     if (p != NULL) {
         p->mPos.x -= 0x8000;
     }
@@ -1662,7 +1662,7 @@ void ReactiveObject::ReactToPlayerAttack() {
         AddScoreAtOffset(r, 0, 0x18000, mOwnerSlot);
     }
     mFacing = mContactSide;
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     if (p->mUnk_7b9 < 8) {
         StartSoundId(r + 0x70, &mPos);
     } else {
@@ -1687,7 +1687,7 @@ void ReactiveObject::ReactToMovingPlayer() {
         AddScoreAtOffset(r, 0, 0x18000, mOwnerSlot);
     }
     mFacing = mContactSide;
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     if (p->mUnk_7ba < 8) {
         StartSoundId(r + 0x70, &mPos);
     } else {
@@ -1716,7 +1716,7 @@ void ReactiveObject::ReactToPowerThreeContact() {
         AddScoreAtOffsetUnlessTwoSlots(4, 0, 0x18000, mOwnerSlot);
     }
     func_020200d4(mOwnerSlot, 10);
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     mFacing = mContactSide;
     s32 d = (p->mVelocity.x - mVelocity.x) + (data_ov000_020c4ec4[mFacing] << 12);
     if (d > 0x6000) {
@@ -1753,7 +1753,7 @@ void ReactiveObject::func_v47() {
     } else if (mScoreKind == 1) {
         AddScoreAtOffsetUnlessTwoSlots(4, 0, 0x18000, mOwnerSlot);
     }
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     mFacing = mContactSide;
     {
         s32 e = mOwnContactPoint.mUnk_08;
@@ -1785,7 +1785,7 @@ void ReactiveObject::func_v48() {
     } else if (mScoreKind == 1) {
         AddScoreAtOffsetUnlessTwoSlots(4, 0, 0x18000, mOwnerSlot);
     }
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     mFacing = mContactSide;
     StartSoundId(0x70, &mPos);
     mTargetVelocity.y = -0x4000;
@@ -1806,7 +1806,7 @@ void ReactiveObject::ReactToGroundPoundDive() {
     UnkStruct_02039208 w = ComputeVectorSum(&mPos, &mCenterOffset);
     u32 a;
     mDefeated = 1;
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     for (s32 i = 0; i < GetSlotCount(); i++) {
         SlotPlayer *q = GetObjectBySlot(i);
         if (q != 0 && q->mLinkedObject == this) {
@@ -1850,7 +1850,7 @@ void ReactiveObject::func_v55() {
     SlotPlayer *q;
     UnkStruct_02039208 &w = mCenterOffset;
     UnkStruct_02039208 v = mPos;
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     mDefeated = 1;
     for (i = 0; i < GetSlotCount(); i++) {
         q = GetObjectBySlot(i);
@@ -1877,7 +1877,7 @@ BOOL ReactiveObject::TryRequestBlueShellSlide(ReactiveObject *other) {
 
 void ReactiveObject::ReactToBlueShellSlide() {
     GetObjectBySlot(mOwnerSlot);
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     mFacing = mContactSide;
     if (mScoreKind == 0) {
         AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
@@ -1891,7 +1891,7 @@ void ReactiveObject::ReactToBlueShellSlide() {
 
 void ReactiveObject::func_v52() {
     SlotPlayer *p = GetObjectBySlot(mOwnerSlot);
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     mFacing = mContactSide;
     if (p->mUnk_7bc < 10) {
         p->mUnk_7bc++;
@@ -2123,7 +2123,7 @@ void InitFogAndClearTables(void) {
         l.x = 0;
         l.y = 0;
         l.z = 0;
-        func_ov000_020a0b64(0x21, 0, &l, 0, 0, 0);
+        CreateWithStartValues(0x21, 0, &l, 0, 0, 0);
         func_ov000_0209aff8(0, 0);
         func_ov000_0209aff8(1, 0);
     } else {
@@ -2171,7 +2171,7 @@ Unk0209bf10B *CreateObjectByKind(u32 a, u32 b, UnkStruct_02039208 *c) {
         return 0;
     }
     e = &data_ov000_020c529c[a];
-    r = (Unk0209bf10B *) func_ov000_020a0b64(data_ov000_020c22b8[a], b, c, 0, 0, 0);
+    r = (Unk0209bf10B *) CreateWithStartValues(data_ov000_020c22b8[a], b, c, 0, 0, 0);
     if (r == 0) {
         return r;
     }
@@ -2215,7 +2215,7 @@ Unk0209bf10B *func_ov000_0209bf10(Unk0209b040A *a, Unk0209b040B *b, u8 *c, u16 *
     if (data_ov000_020ca2a4.mUnk_00b[1] != 0) {
         data_ov000_020ca2cc.mUnk_00 |= (u64) 1 << (data_ov000_020ca2a4.mUnk_00b[1] - 1);
     }
-    r = (Unk0209bf10B *) func_ov000_020a0b64(data_ov000_020c22b8[a->mUnk_00], a->mUnk_08, &l, 0, 0, 0);
+    r = (Unk0209bf10B *) CreateWithStartValues(data_ov000_020c22b8[a->mUnk_00], a->mUnk_08, &l, 0, 0, 0);
     if (r != 0) {
         if (a->mUnk_00 >= 10) {
             r->mUnk_2be = e;
@@ -2892,14 +2892,14 @@ BOOL ReactiveObject::IsOutsideView() {
 u8 func_ov000_0209acd4(void *a, UnkStruct_02039208 *b) {
     u32 r;
 
-    data_ov000_020ca858(b->x >> 12, b->y >> 12, &r, 0);
+    gNearestFinder(b->x >> 12, b->y >> 12, &r, 0);
     return (r & 0x80000000) >> 31;
 }
 
 u8 func_ov000_0209ac8c(void *a, UnkStruct_02039208 *b) {
     u32 r;
 
-    data_ov000_020ca858(b->x >> 12, b->y >> 12, 0, &r);
+    gNearestFinder(b->x >> 12, b->y >> 12, 0, &r);
     return (r & 0x80000000) >> 31;
 }
 
@@ -3133,18 +3133,18 @@ u32 ReactiveObject::func_ov000_0209a23c(s32 a, u32 b, s32 c) {
     if (other == 0) {
         return 0;
     }
-    otherSize = other->mCollider.mUnk_14.mUnk_0c;
+    otherSize = other->mCollider.mUnk_14.mHalfHeight;
     otherPos = &other->mPos;
-    otherY = otherPos->y + other->mCollider.mUnk_14.mUnk_04;
+    otherY = otherPos->y + other->mCollider.mUnk_14.mOffsetY;
     otherPosX = otherPos->x;
     offsetX = mPlayerContactRecords[c].mUnk_04;
     otherState = (Unk0209a23c *) &other->mVelocity;
-    otherX = otherPosX + other->mCollider.mUnk_14.mUnk_00;
-    k = mCollider.mUnk_14.mUnk_08;
-    selfX = mPos.x + mCollider.mUnk_14.mUnk_00;
-    selfSize = mCollider.mUnk_14.mUnk_0c;
+    otherX = otherPosX + other->mCollider.mUnk_14.mOffsetX;
+    k = mCollider.mUnk_14.mHalfWidth;
+    selfX = mPos.x + mCollider.mUnk_14.mOffsetX;
+    selfSize = mCollider.mUnk_14.mHalfHeight;
     offsetY = mPlayerContactRecords[c].mUnk_08;
-    selfY = mPos.y + mCollider.mUnk_14.mUnk_04;
+    selfY = mPos.y + mCollider.mUnk_14.mOffsetY;
     selfLow = selfY - selfSize;
     if (otherY > selfLow && otherY < selfY + selfSize) {
         yHit++;
@@ -3254,7 +3254,7 @@ BOOL func_ov000_0209a070(s32 a, s32 b, u32 c, u32 d, u8 e, u8 f, s8 g) {
     v.x = a;
     v.y = b;
     v.z = 0;
-    if (func_ov000_020a0b64(0xd3, d | (e << 8) | (c << 16) | (f << 28) | (g << 31), &v, 0, 0, 0) == 0) {
+    if (CreateWithStartValues(0xd3, d | (e << 8) | (c << 16) | (f << 28) | (g << 31), &v, 0, 0, 0) == 0) {
         return FALSE;
     }
     return TRUE;
@@ -3265,11 +3265,11 @@ void func_ov000_02099fb4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     ReactiveObject *o;
     u8 i;
 
-    r = (ReactiveObject *) b->mUnk_04;
+    r = (ReactiveObject *) b->mOwner;
     if (r->mGroup != 1) {
         return;
     }
-    o = (ReactiveObject *) a->mUnk_04;
+    o = (ReactiveObject *) a->mOwner;
     i = r->mOwnerSlot;
     if (b->mUnk_14.mUnk_10 == 0) {
         o->mPlayerContactRecords[i].mUnk_00 = r;
@@ -3299,10 +3299,10 @@ void func_ov000_02099b6c(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     s16 c;
     UnkStruct_0209ae88 *d;
     UnkStruct_0209ae88 *e;
-    r = (ReactiveObject *) a->mUnk_04;
-    s = (SlotPlayer *) b->mUnk_04;
+    r = (ReactiveObject *) a->mOwner;
+    s = (SlotPlayer *) b->mOwner;
     viewOfS = (ReactiveObject *) s;
-    t = r->IsLeftOfOther((ReactiveObject *) b->mUnk_04);
+    t = r->IsLeftOfOther((ReactiveObject *) b->mOwner);
     p0 = &a->mUnk_30;
     r->mOwnContactPoint.mUnk_04 = p0->mUnk_04;
     r->mOwnContactPoint.mUnk_08 = p0->mUnk_08;
@@ -3437,9 +3437,9 @@ void func_ov000_02099b6c(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
 }
 
 void func_ov000_0209997c(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
-    ReactiveObject *p = (ReactiveObject *) a->mUnk_04;
+    ReactiveObject *p = (ReactiveObject *) a->mOwner;
     u8 r;
-    ReactiveObject *q = (ReactiveObject *) b->mUnk_04;
+    ReactiveObject *q = (ReactiveObject *) b->mOwner;
     u32 c;
     r = p->IsLeftOfOther(q);
     r = r;
@@ -3831,7 +3831,7 @@ BOOL ReactiveObject::IsPushedIntoSurface() {
 }
 
 void ReactiveObject::StartKnockedUpward() {
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     StartDefeatedFlight(0, 0x2000, -0x300, 0);
 }
 
@@ -3876,13 +3876,13 @@ BOOL ReactiveObject::TryRequestGroundPoundDive(ReactiveObject *other) {
 }
 
 BOOL func_ov000_02098dd8(s32 a, UnkStruct_020a4820 *b, s32 c) {
-    return -(a + b->mUnk_14.mUnk_04 - b->mUnk_14.mUnk_0c) < gViewTop[c];
+    return -(a + b->mUnk_14.mOffsetY - b->mUnk_14.mHalfHeight) < gViewTop[c];
 }
 
 void func_ov000_02098c78(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     UnkStruct_020391e8 *v = &a->mUnk_30;
-    ReactiveObject *p = (ReactiveObject *) a->mUnk_04;
-    ReactiveObject *q = (ReactiveObject *) b->mUnk_04;
+    ReactiveObject *p = (ReactiveObject *) a->mOwner;
+    ReactiveObject *q = (ReactiveObject *) b->mOwner;
     UnkStruct_020391e8 *w = &b->mUnk_30;
     p->mOwnContactPoint.mUnk_04 = v->mUnk_04;
     p->mOwnContactPoint.mUnk_08 = v->mUnk_08;
@@ -3926,7 +3926,7 @@ static inline BOOL func_02098a94_inline2(SlotPlayer *a) {
 }
 
 BOOL ReactiveObject::TryClaimContactFromPlayer(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
-    ReactiveObject *p = (ReactiveObject *) b->mUnk_04;
+    ReactiveObject *p = (ReactiveObject *) b->mOwner;
     SlotPlayer *pView = (SlotPlayer *) p;
     IsLeftOfOther(p);
     if (p->mGroup != 1) {

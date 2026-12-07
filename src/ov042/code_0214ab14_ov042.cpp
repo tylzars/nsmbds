@@ -149,7 +149,7 @@ BOOL ObjRotCannon::AdvanceFallWithSpin(s32 segmentIndex) {
     s8 *stepPtr = &mCurrentFuncSteps[segmentIndex];
     if (*stepPtr == 0) {
         if (segmentIndex == 0) {
-            mBounds.func_ov000_020ab350();
+            mBounds.RemoveFromList();
             func_020200d4(0, 100);
         }
         mDefeated = mDefeated | (u8) (1 << segmentIndex);
@@ -227,10 +227,10 @@ s32 ObjRotCannon::TryInitOnCreate() {
     mBoundsRecord.mUnk_10 = FlagContactAndFallOnGiant;
     mBoundsRecord.mUnk_14 = 0;
     mBoundsRecord.mUnk_18 = (Unk020abcfcFn) func_ov042_0214b024;
-    mBounds.func_ov000_020ab7b8(this, &mBoundsRecord, 0, 0, &mScale);
+    mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mScale);
     mBounds.mUnk_60 = 0x80000;
     mBounds.mUnk_6b = 0x10;
-    mBounds.func_ov000_020ab3b4();
+    mBounds.AddToList();
     mSegmentMask = 0;
     segmentIndex = 0;
     if (segmentIndex < mSegmentCount) {
@@ -296,7 +296,7 @@ BOOL ObjRotCannon::AdvanceNormalState() {
         AdvanceCurrentFunc(segmentIndex);
     }
     mHasPlayerContact = 0;
-    mBounds.func_ov000_020ab2cc();
+    mBounds.RefreshBounds();
     if (mDefeated != 0) {
         if (mBelowScreenMask == mSegmentMask) {
             RequestEndAndAdjustEntry(1);
@@ -357,7 +357,7 @@ s32 ObjRotCannon::DrawObject() {
 void ObjRotCannon::NotifyEndRequested() {}
 
 s32 ObjRotCannon::Release() {
-    mBounds.func_ov000_020ab350();
+    mBounds.RemoveFromList();
     return 1;
 }
 

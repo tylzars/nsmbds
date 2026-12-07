@@ -288,8 +288,8 @@ s32 NetNokonoko::TryInitOnCreate() {
     mCenterOffset.y = 0x8000;
     mCenterOffset.z = 0;
     mUnk_1d0.SetBoundsFromObject(this, &data_ov034_02144f74, &data_ov034_02144f68, &data_ov034_02144f5c, 0);
-    mCollider.func_ov000_020a47a0(this, &data_ov034_02144f80, 0);
-    mCollider.func_ov000_020a46bc();
+    mCollider.SetupCollider(this, &data_ov034_02144f80, 0);
+    mCollider.AddToColliderList();
     mUnk_3ec = 4;
     mUnk_4ac = 0x10000;
     mUnk_4b4 = (mUnk_08 & 0x10) >> 4;
@@ -328,7 +328,7 @@ void NetNokonoko::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
 }
 
 void NetNokonoko::ReactToStomp() {
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     mFacing = mContactSide;
     StartDefeatedFlight(0, 0, -0x300, 0);
 }
@@ -373,7 +373,7 @@ s32 NetNokonoko::Release() {
 
 s32 NetNokonoko::ReactToHazard() {
     StartSoundId(0x70, &mPos);
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     mFacing = mHazardSide;
     mTargetVelocity.y = -0x4000;
     StartDefeatedFlight(data_ov000_020c4ed4[mFacing], 0x3000, -0x300, 0);
@@ -406,8 +406,8 @@ void UnkStruct_020194e0::func_ov034_02142104(u32 b, u32 c) {
 }
 
 void func_ov034_02141f58(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
-    ReactiveObject *p = (ReactiveObject *) a->mUnk_04;
-    ReactiveObject *q = (ReactiveObject *) b->mUnk_04;
+    ReactiveObject *p = (ReactiveObject *) a->mOwner;
+    ReactiveObject *q = (ReactiveObject *) b->mOwner;
     UnkStruct_020391e8 *v = &a->mUnk_30;
     UnkStruct_020391e8 *w = &b->mUnk_30;
     p->mOwnContactPoint.mUnk_04 = v->mUnk_04;

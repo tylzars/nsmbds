@@ -100,7 +100,7 @@ BOOL WCannon::func_ov089_0217f5a4() {
             if ((v4->mUnk_77c & 0x80000) != 0) {
                 mUnk_6f3 = mUnk_6f4;
                 mUnk_6d8 = 1;
-                mUnk_420.func_ov000_020ab350();
+                mUnk_420.RemoveFromList();
                 mUnk_564.RemoveFromList();
                 mUnk_5d4.RemoveFromList();
                 mUnk_644.RemoveFromList();
@@ -330,12 +330,12 @@ s32 WCannon::TryInitOnCreate() {
         mUnk_6ec = 0;
     }
     mWCannonNsbtp.func_02018c3c(mUnk_6ec);
-    mCollider.func_ov000_020a47a0(this, &data_ov089_0217f93c, 0);
+    mCollider.SetupCollider(this, &data_ov089_0217f93c, 0);
     mUnk_554.x = 0x1200;
     mUnk_554.y = 0x1200;
     mUnk_554.z = 0x1200;
-    mUnk_420.func_ov000_020ab7b8(this, &data_ov089_0217fcfc, 0, 0, &mUnk_554);
-    mUnk_420.func_ov000_020ab3b4();
+    mUnk_420.InitFromRecord(this, &data_ov089_0217fcfc, 0, 0, &mUnk_554);
+    mUnk_420.AddToList();
     func_ov089_0217eea0();
     mEndBoundsSize.mUnk_04 = 0x100;
     mEndBoundsSize.mUnk_08 = 0x100;
@@ -345,13 +345,13 @@ s32 WCannon::TryInitOnCreate() {
     mViewBoundsSize.mUnk_08 = 0x100;
     mWCannonNsbmdAndNsbca.StartAnimation(0, 0x40000000, 0x1000, 0);
     SetCurrentFunc(&gWCannonDefaultFuncEntry);
-    mCollider.func_ov000_020a46bc();
+    mCollider.AddToColliderList();
     return TRUE;
 }
 
 BOOL WCannon::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
-    mUnk_420.func_ov000_020ab2cc();
+    mUnk_420.RefreshBounds();
     mUnk_564.RefreshPointsFromOwner();
     mUnk_5d4.RefreshPointsFromOwner();
     mUnk_644.RefreshPointsFromOwner();
@@ -390,7 +390,7 @@ void WCannon::AdvanceVisualsAfterMove() {}
 void WCannon::NotifyEndRequested() {}
 
 s32 WCannon::Release() {
-    mUnk_420.func_ov000_020ab350();
+    mUnk_420.RemoveFromList();
     mUnk_564.RemoveFromList();
     mUnk_5d4.RemoveFromList();
     mUnk_644.RemoveFromList();

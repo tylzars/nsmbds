@@ -49,7 +49,7 @@ s32 UnkStruct_021434a4::func_ov038_021430a4(ReactiveObject *a) {
     v.x = v.x + data_ov000_020c4ec4[v3] * (v6 + 0x20000);
     v.y = mPos.y;
     v.z = 0x80000;
-    ReactiveObject *p = (ReactiveObject *) func_ov000_020a0b64(0x94, 0, &v, 0, 0, 0);
+    ReactiveObject *p = (ReactiveObject *) CreateWithStartValues(0x94, 0, &v, 0, 0, 0);
     if (p == 0) {
         return 0;
     }

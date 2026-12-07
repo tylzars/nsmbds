@@ -39,7 +39,7 @@ static inline Unk0218e0c4Fn func_ov117_0218e0a8_inline() {
 }
 
 static inline BOOL func_ov117_0218dc30_inline2(UnkStruct_020a4820 *a) {
-    UnkStruct_0218e0c4 *v1 = (UnkStruct_0218e0c4 *) a->mUnk_04;
+    UnkStruct_0218e0c4 *v1 = (UnkStruct_0218e0c4 *) a->mOwner;
     Unk0218e0c4Fn v2 = &UnkStruct_0218e0c4::func_ov117_0218d970;
     BOOL v3 = !func_ov117_0218dc30_inline(&v1->mCurrentFunc, &v2);
     if (v3) {
@@ -566,7 +566,7 @@ BOOL UnkStruct_0218e0c4::AdvanceNormalState() {
     (this->*mCurrentFunc)(0);
     RequestEndIfOutOfBounds(0);
     mUnk_59d = 0;
-    mUnk_520.func_ov000_020ab2cc();
+    mUnk_520.RefreshBounds();
     return TRUE;
 }
 
@@ -594,63 +594,57 @@ s32 UnkStruct_0218e0c4::TryInitOnCreate() {
         case 1:
             mPos.x = mPos.x - 0x1000;
         case 0:
-            mUnk_520.func_ov000_020ab81c(this, -0x8000, 0x2a000, 0x8000, 0, func_ov117_0218dd4c,
-                                         (Unk020abcfcFn) func_ov117_0218dd34, (Unk020abcfcFn) func_ov117_0218dccc, 0, 0,
-                                         0);
+            mUnk_520.InitWithBounds(this, -0x8000, 0x2a000, 0x8000, 0, func_ov117_0218dd4c,
+                                    (Unk020abcfcFn) func_ov117_0218dd34, (Unk020abcfcFn) func_ov117_0218dccc, 0, 0, 0);
             mRotation.mUnk_08 = 0;
             mUnk_59c = mFacing & 1;
             break;
         case 2:
         case 3:
             mPos.y = mPos.y + 0x1000;
-            mUnk_520.func_ov000_020ab81c(this, -0x8000, 0, 0x8000, -0x28000, func_ov117_0218dd4c,
-                                         (Unk020abcfcFn) func_ov117_0218dd34, (Unk020abcfcFn) func_ov117_0218dccc, 0, 0,
-                                         0);
+            mUnk_520.InitWithBounds(this, -0x8000, 0, 0x8000, -0x28000, func_ov117_0218dd4c,
+                                    (Unk020abcfcFn) func_ov117_0218dd34, (Unk020abcfcFn) func_ov117_0218dccc, 0, 0, 0);
             mRotation.mUnk_08 = -0x8000;
             mUnk_59c = (mFacing & 1) ^ 1;
             break;
         case 4:
-            mUnk_520.func_ov000_020ab81c(this, 0, 0x8000, 0x2a000, 0x2000, func_ov117_0218dd4c,
-                                         (Unk020abcfcFn) func_ov117_0218dd34, (Unk020abcfcFn) func_ov117_0218dccc, 0, 0,
-                                         0);
+            mUnk_520.InitWithBounds(this, 0, 0x8000, 0x2a000, 0x2000, func_ov117_0218dd4c,
+                                    (Unk020abcfcFn) func_ov117_0218dd34, (Unk020abcfcFn) func_ov117_0218dccc, 0, 0, 0);
             mRotation.mUnk_08 = -0x4000;
             mUnk_59c = (mFacing & 1) ^ 1;
             break;
         case 5:
             mPos.y = mPos.y + 0x1000;
-            mUnk_520.func_ov000_020ab81c(this, 0, 0x8000, 0x2a000, -0x8000, func_ov117_0218dd4c,
-                                         (Unk020abcfcFn) func_ov117_0218dd34, (Unk020abcfcFn) func_ov117_0218dccc, 0, 0,
-                                         0);
+            mUnk_520.InitWithBounds(this, 0, 0x8000, 0x2a000, -0x8000, func_ov117_0218dd4c,
+                                    (Unk020abcfcFn) func_ov117_0218dd34, (Unk020abcfcFn) func_ov117_0218dccc, 0, 0, 0);
             mUnk_520.mUnk_6b = 8;
             mRotation.mUnk_08 = -0x4000;
             mUnk_59c = (mFacing & 1) ^ 1;
             break;
         case 6:
             mPos.x = mPos.x - 0x1000;
-            mUnk_520.func_ov000_020ab81c(this, -0x2a000, 0x8000, 0, 0x2000, func_ov117_0218dd4c,
-                                         (Unk020abcfcFn) func_ov117_0218dd34, (Unk020abcfcFn) func_ov117_0218dccc, 0, 0,
-                                         0);
+            mUnk_520.InitWithBounds(this, -0x2a000, 0x8000, 0, 0x2000, func_ov117_0218dd4c,
+                                    (Unk020abcfcFn) func_ov117_0218dd34, (Unk020abcfcFn) func_ov117_0218dccc, 0, 0, 0);
             mRotation.mUnk_08 = 0x4000;
             mUnk_59c = mFacing & 1;
             break;
         case 7:
             mPos.y = mPos.y + 0x2000;
-            mUnk_520.func_ov000_020ab81c(this, -0x2a000, 0x8000, 0, -0x8000, func_ov117_0218dd4c,
-                                         (Unk020abcfcFn) func_ov117_0218dd34, (Unk020abcfcFn) func_ov117_0218dccc, 0, 0,
-                                         0);
+            mUnk_520.InitWithBounds(this, -0x2a000, 0x8000, 0, -0x8000, func_ov117_0218dd4c,
+                                    (Unk020abcfcFn) func_ov117_0218dd34, (Unk020abcfcFn) func_ov117_0218dccc, 0, 0, 0);
             mUnk_520.mUnk_6b = 8;
             mRotation.mUnk_08 = 0x4000;
             mUnk_59c = mFacing & 1;
             break;
     }
     if (mFacing == 4) {
-        mCollider.func_ov000_020a47a0(this, &data_ov117_0218de9c, 0);
-        mCollider.func_ov000_020a46bc();
+        mCollider.SetupCollider(this, &data_ov117_0218de9c, 0);
+        mCollider.AddToColliderList();
     } else if (mFacing == 6) {
-        mCollider.func_ov000_020a47a0(this, &data_ov117_0218deb8, 0);
-        mCollider.func_ov000_020a46bc();
+        mCollider.SetupCollider(this, &data_ov117_0218deb8, 0);
+        mCollider.AddToColliderList();
     }
-    mUnk_520.func_ov000_020ab3b4();
+    mUnk_520.AddToList();
     mUnk_514.mUnk_04 = mRotation.mUnk_04;
     mUnk_514.mUnk_06 = mRotation.mUnk_06;
     mUnk_514.mUnk_08 = mRotation.mUnk_08;

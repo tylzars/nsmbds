@@ -570,7 +570,7 @@ public:
     BOOL func_ov054_02157e38();
     BOOL func_ov054_02157fc4();
     BOOL func_ov054_02158150();
-    void func_ov054_021581fc();
+    void CreateAtPosition();
     BOOL func_ov054_021582b0();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0216d774Fn *a);

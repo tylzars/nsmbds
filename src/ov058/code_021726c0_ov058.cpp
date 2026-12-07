@@ -186,8 +186,8 @@ s32 Togepuku::TryInitOnCreate() {
     mCenterOffset.x = 0;
     mCenterOffset.y = 0;
     mCenterOffset.z = 0;
-    mCollider.func_ov000_020a47a0(this, &data_ov058_02173638, 0);
-    mCollider.func_ov000_020a46bc();
+    mCollider.SetupCollider(this, &data_ov058_02173638, 0);
+    mCollider.AddToColliderList();
     mUnk_4b6 = 0;
     mUnk_4b5 = 0;
     mVelocity.x = data_ov058_02173630[mFacing];

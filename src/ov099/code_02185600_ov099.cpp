@@ -44,8 +44,8 @@ s32 UnkStruct_02186384::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mUnk_3f4.func_ov000_020ab81c(this, -0x30000, 0x40000, 0x30000, 0, 0, 0, 0, 0, 0, &mScale);
-    mUnk_3f4.func_ov000_020ab3b4();
+    mUnk_3f4.InitWithBounds(this, -0x30000, 0x40000, 0x30000, 0, 0, 0, 0, 0, 0, &mScale);
+    mUnk_3f4.AddToList();
     mUnk_49c = 4;
     mPendingReactions = 1;
     return 1;
@@ -56,7 +56,7 @@ s32 UnkStruct_02186384::TryCreateModelsOrLocateTex() {
 }
 
 s32 UnkStruct_02186384::Release() {
-    mUnk_3f4.func_ov000_020ab350();
+    mUnk_3f4.RemoveFromList();
     return 1;
 }
 
@@ -103,7 +103,7 @@ s32 UnkStruct_02186384::DrawObject() {
 BOOL UnkStruct_02186384::AdvanceNormalState() {
     if (RequestEndIfOutOfBounds(0) == 0) {
         AdvanceState();
-        mUnk_3f4.func_ov000_020ab81c(this, -0x30000, 0x40000, 0x30000, 0, 0, 0, 0, 0, 0, &mScale);
+        mUnk_3f4.InitWithBounds(this, -0x30000, 0x40000, 0x30000, 0, 0, 0, 0, 0, 0, &mScale);
         mUnk_4a2 = MUL_FIXED12_ROUNDED(mScale.y, 0x40000) >> 8;
         mUnk_4a2 = FX_Div(mUnk_4a2, 0x8000);
     }

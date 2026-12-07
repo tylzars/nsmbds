@@ -76,7 +76,7 @@ s32 UnkStruct_020e9b98::TryInitOnCreate() {
     LoadStaffrollAndEndFiles();
     LoadScreenGraphics();
     InitStateAndLoadObjFiles();
-    func_ov000_020a0b64(0x13a, 0, 0, 0, 0, 0);
+    CreateWithStartValues(0x13a, 0, 0, 0, 0, 0);
     ResetHeapAndLoadSeqAndGroupLists(data_ov008_020e9b80, data_ov008_020e9b78);
     data_02085aa4 = -1;
     gViewLeft[0] = 0;

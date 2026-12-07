@@ -65,7 +65,7 @@ void Basabasa::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b
 }
 
 void Basabasa::ReactToStomp() {
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     StartDefeatedFlight(0, 0, -0x300, 0);
 }
 
@@ -207,7 +207,7 @@ s32 Basabasa::TryInitOnCreate() {
         mScale.x = 0x2000;
         mScale.y = 0x2000;
         mScale.z = 0x2000;
-        mCollider.func_ov000_020a47a0(this, &data_ov027_0213cca8, 0);
+        mCollider.SetupCollider(this, &data_ov027_0213cca8, 0);
         mCenterOffset.x = 0;
         mCenterOffset.y = 0x10000;
         mCenterOffset.z = 0;
@@ -215,12 +215,12 @@ s32 Basabasa::TryInitOnCreate() {
         mScale.x = 0x1000;
         mScale.y = 0x1000;
         mScale.z = 0x1000;
-        mCollider.func_ov000_020a47a0(this, &data_ov027_0213cc8c, 0);
+        mCollider.SetupCollider(this, &data_ov027_0213cc8c, 0);
         mCenterOffset.x = 0;
         mCenterOffset.y = 0x8000;
         mCenterOffset.z = 0;
     }
-    mCollider.func_ov000_020a46bc();
+    mCollider.AddToColliderList();
     mRotation.mUnk_04 = -0x8000;
     mRotation.mUnk_06 = -0x8000;
     mRotation.mUnk_08 = 0;

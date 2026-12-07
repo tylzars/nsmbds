@@ -64,7 +64,7 @@ void UnkStruct_0217b4d4::func_ov078_0217afac() {
     UnkStruct_02039208 v1 = mUnk_3f4;
     v1.x += data_ov078_0217b2c8[mUnk_41f - 1];
     v1.y += data_ov078_0217b2bc[mUnk_420];
-    func_ov000_020a0b64(0x42, (mUnk_421 << 28) | 6, &v1, 0, 0, 0);
+    CreateWithStartValues(0x42, (mUnk_421 << 28) | 6, &v1, 0, 0, 0);
     mUnk_41f--;
 }
 
@@ -84,10 +84,10 @@ Process *UnkStruct_0217b4d4::func_ov078_0217ae78(ReactiveObject *a) {
     } else {
         v5 |= 0x2010;
     }
-    Process *v6 = func_ov000_020a0b64(0x4a, v5, &v1, 0, 0, 0);
+    Process *v6 = CreateWithStartValues(0x4a, v5, &v1, 0, 0, 0);
     v1.x = v3;
     v1.y = v4;
-    func_ov000_020a0b64(0x4a, 0x1012, &v1, 0, 0, 0);
+    CreateWithStartValues(0x4a, 0x1012, &v1, 0, 0, 0);
     return v6;
 }
 

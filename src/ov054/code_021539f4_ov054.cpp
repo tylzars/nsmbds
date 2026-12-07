@@ -71,7 +71,7 @@ BOOL UnkStruct_0216cef8::func_ov054_02154208() {
         SetCurrentFunc(&data_ov054_02171730);
         return TRUE;
     }
-    mUnk_4a4.func_ov000_020ab3b4();
+    mUnk_4a4.AddToList();
     return FALSE;
 }
 
@@ -94,7 +94,7 @@ void UnkStruct_0216cef8::func_ov054_0215410c() {
     if (v4 == 2) {
         StartSoundId(0x17e, &mPos);
     }
-    func_ov000_020a0b64(0x1f, data_ov054_0216bfb8[v4], &v1, 0, 0, 0);
+    CreateWithStartValues(0x1f, data_ov054_0216bfb8[v4], &v1, 0, 0, 0);
 }
 
 BOOL UnkStruct_0216cef8::func_ov054_02154090() {
@@ -207,8 +207,8 @@ s32 UnkStruct_0216cef8::TryInitOnCreate() {
     mUnk_520 = mUnk_08;
     mUnk_51c = mUnk_520 & 0xf;
     mUnk_52a = 0;
-    mUnk_4a4.func_ov000_020ab7b8(this, &data_ov054_0216ced4, 0x20002, 0, 0);
-    mUnk_4a4.func_ov000_020ab3b4();
+    mUnk_4a4.InitFromRecord(this, &data_ov054_0216ced4, 0x20002, 0, 0);
+    mUnk_4a4.AddToList();
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
@@ -235,16 +235,16 @@ s32 UnkStruct_0216cef8::TryInitOnCreate() {
 }
 
 s32 UnkStruct_0216cef8::Release() {
-    mUnk_4a4.func_ov000_020ab350();
+    mUnk_4a4.RemoveFromList();
     return TRUE;
 }
 
 BOOL UnkStruct_0216cef8::AdvanceNormalState() {
-    mUnk_4a4.func_ov000_020ab350();
+    mUnk_4a4.RemoveFromList();
     AdvanceCurrentFuncOrDefault();
     RequestEndIfOutOfBounds(0);
     if (mUnk_528 != 0) {
-        mUnk_4a4.func_ov000_020ab2cc();
+        mUnk_4a4.RefreshBounds();
     }
     return TRUE;
 }

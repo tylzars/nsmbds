@@ -41,8 +41,8 @@ BOOL func_ov101_02186b14(void) {
 }
 
 void func_ov101_02186ac4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
-    ReactiveObject *v1 = (ReactiveObject *) a->mUnk_04;
-    ReactiveObject *v2 = (ReactiveObject *) b->mUnk_04;
+    ReactiveObject *v1 = (ReactiveObject *) a->mOwner;
+    ReactiveObject *v2 = (ReactiveObject *) b->mOwner;
     BOOL v3 = v2->mGroup == 1;
     if (v3 != 0) {
         v2->func_v25(v1, 0, 0x4000, 0);
@@ -101,9 +101,9 @@ s32 UnkStruct_02186a00::TryInitOnCreate() {
     mUnk_55c[0] = data_ov101_02187358[v1][0];
     mUnk_55c[1] = data_ov101_02187358[v1][1];
     mUnk_55c[2] = data_ov101_02187358[v1][2];
-    mCollider.func_ov000_020a47a0(this, &data_ov101_021873bc[v1], 0);
-    mUnk_564.func_ov000_020ab7b8(this, (Unk020ab18cA *) &data_ov101_02187370, 0, 0, 0);
-    mUnk_564.func_ov000_020ab3b4();
+    mCollider.SetupCollider(this, &data_ov101_021873bc[v1], 0);
+    mUnk_564.InitFromRecord(this, (Unk020ab18cA *) &data_ov101_02187370, 0, 0, 0);
+    mUnk_564.AddToList();
     SetCurrentFunc(&UnkStruct_02186a00::func_ov101_0218604c, 0);
     if (data_0208b168[0]->mUnk_0c == 0x2f) {
         mUnk_3e6 = 1;
@@ -145,7 +145,7 @@ BOOL UnkStruct_02186a00::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault(0);
     RequestEndIfOutOfBounds(0);
     mUnk_514.AdvanceAnimationFrame();
-    mUnk_564.func_ov000_020ab2cc();
+    mUnk_564.RefreshBounds();
     return TRUE;
 }
 
@@ -246,30 +246,30 @@ BOOL UnkStruct_02186a00::func_ov101_0218604c(s32 a) {
 }
 
 void UnkStruct_02186a00::func_ov101_02185fd0() {
-    mCollider.mUnk_14.mUnk_00 = MUL_FIXED12_ROUNDED(data_ov101_021873bc[0].mUnk_00, mScale.x);
-    mCollider.mUnk_14.mUnk_08 = MUL_FIXED12_ROUNDED(data_ov101_021873bc[0].mUnk_08, mScale.x);
-    mCollider.mUnk_14.mUnk_0c = MUL_FIXED12_ROUNDED(data_ov101_021873bc[0].mUnk_0c, mScale.x);
+    mCollider.mUnk_14.mOffsetX = MUL_FIXED12_ROUNDED(data_ov101_021873bc[0].mOffsetX, mScale.x);
+    mCollider.mUnk_14.mHalfWidth = MUL_FIXED12_ROUNDED(data_ov101_021873bc[0].mHalfWidth, mScale.x);
+    mCollider.mUnk_14.mHalfHeight = MUL_FIXED12_ROUNDED(data_ov101_021873bc[0].mHalfHeight, mScale.x);
 }
 
 void UnkStruct_02186a00::func_ov101_02185f54() {
     const Unk020a47a0 *a;
     a = &data_ov101_021873bc[1];
-    mCollider.mUnk_14.mUnk_00 = ((s64) a->mUnk_00 * mScale.x + 0x800 >> 12);
-    mCollider.mUnk_14.mUnk_08 = ((s64) a->mUnk_08 * mScale.x + 0x800 >> 12);
-    mCollider.mUnk_14.mUnk_0c = ((s64) a->mUnk_0c * mScale.x + 0x800 >> 12);
+    mCollider.mUnk_14.mOffsetX = ((s64) a->mOffsetX * mScale.x + 0x800 >> 12);
+    mCollider.mUnk_14.mHalfWidth = ((s64) a->mHalfWidth * mScale.x + 0x800 >> 12);
+    mCollider.mUnk_14.mHalfHeight = ((s64) a->mHalfHeight * mScale.x + 0x800 >> 12);
 }
 
 void UnkStruct_02186a00::func_ov101_02185ed8() {
     const Unk020a47a0 *a;
     a = &data_ov101_021873bc[2];
-    mCollider.mUnk_14.mUnk_04 = ((s64) a->mUnk_04 * mScale.x + 0x800 >> 12);
-    mCollider.mUnk_14.mUnk_08 = ((s64) a->mUnk_08 * mScale.x + 0x800 >> 12);
-    mCollider.mUnk_14.mUnk_0c = ((s64) a->mUnk_0c * mScale.x + 0x800 >> 12);
+    mCollider.mUnk_14.mOffsetY = ((s64) a->mOffsetY * mScale.x + 0x800 >> 12);
+    mCollider.mUnk_14.mHalfWidth = ((s64) a->mHalfWidth * mScale.x + 0x800 >> 12);
+    mCollider.mUnk_14.mHalfHeight = ((s64) a->mHalfHeight * mScale.x + 0x800 >> 12);
 }
 
 void UnkStruct_02186a00::func_ov101_02185e5c() {
     const Unk020a47a0 *const a = &data_ov101_021873bc[3];
-    mCollider.mUnk_14.mUnk_04 = ((s64) a->mUnk_04 * mScale.x + 0x800 >> 12);
-    mCollider.mUnk_14.mUnk_08 = ((s64) a->mUnk_08 * mScale.x + 0x800 >> 12);
-    mCollider.mUnk_14.mUnk_0c = ((s64) a->mUnk_0c * mScale.x + 0x800 >> 12);
+    mCollider.mUnk_14.mOffsetY = ((s64) a->mOffsetY * mScale.x + 0x800 >> 12);
+    mCollider.mUnk_14.mHalfWidth = ((s64) a->mHalfWidth * mScale.x + 0x800 >> 12);
+    mCollider.mUnk_14.mHalfHeight = ((s64) a->mHalfHeight * mScale.x + 0x800 >> 12);
 }

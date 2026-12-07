@@ -2822,12 +2822,12 @@ BOOL UnkStruct_020d2264::func_ov008_020d2e00() {
         }
     }
     if (v1 != 0) {
-        if (func_ov000_020a0b64(0x140, mUnk_226c, 0, 0, 0, 0) != 0) {
+        if (CreateWithStartValues(0x140, mUnk_226c, 0, 0, 0, 0) != 0) {
             if (mUnk_22eb == 0) {
                 data_ov008_020ee3d8 = data_ov008_020ee3d8 | 1;
             }
             mUnk_22eb = 0;
-            func_ov000_020a0b64(0x140, mUnk_226c | 0x10000000, 0, 0, 0, 0);
+            CreateWithStartValues(0x140, mUnk_226c | 0x10000000, 0, 0, 0, 0);
             SetState(14);
             return 1;
         }

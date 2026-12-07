@@ -61,9 +61,9 @@ s32 ITekkyu::TryInitOnCreate() {
     for (s32 i = 0; i < 2; i++) {
         mUnk_4ac[i].z = mPos.z;
     }
-    mCollider.func_ov000_020a47a0(this, &data_ov101_02187440, 0);
+    mCollider.SetupCollider(this, &data_ov101_02187440, 0);
     mCollider.mUnk_aa = 1;
-    mCollider.func_ov000_020a46bc();
+    mCollider.AddToColliderList();
     func_ov101_02186b84();
     return TRUE;
 }
@@ -137,8 +137,8 @@ void ITekkyu::func_ov101_02186b84() {
     s16 v3 = data_02080304[(v1 >> 4) * 2];
     s32 v5 = MUL_FIXED12_ROUNDED(data_ov101_02187430[0], v2);
     s32 v4 = MUL_FIXED12_ROUNDED(data_ov101_02187430[0], v3);
-    mCollider.mUnk_14.mUnk_00 = v5;
-    mCollider.mUnk_14.mUnk_04 = v4 - 0x3000;
+    mCollider.mUnk_14.mOffsetX = v5;
+    mCollider.mUnk_14.mOffsetY = v4 - 0x3000;
     mUnk_4ac[0].x = mPos.x + v5;
     mUnk_4ac[0].y = mPos.y + v4;
     mUnk_4ac[1].x = mPos.x + MUL_FIXED12_ROUNDED(data_ov101_02187430[1], v2);

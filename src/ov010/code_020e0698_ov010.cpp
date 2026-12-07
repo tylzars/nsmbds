@@ -260,7 +260,7 @@ void UnkStruct_02126428::StartPlayerStompJump(SlotPlayer *a, s32 b) {
 }
 
 BOOL UnkStruct_02126428::TryClaimContactFromPlayer(UnkStruct_020a4820 *collider, UnkStruct_020a4820 *otherCollider) {
-    ReactiveObject *other = (ReactiveObject *) otherCollider->mUnk_04;
+    ReactiveObject *other = (ReactiveObject *) otherCollider->mOwner;
     if (other->mGroup != 1) {
         return 0;
     }
@@ -603,7 +603,7 @@ BOOL UnkStruct_02126428::AdvanceRemoveAfterTimer() {
         if (mEndTimer != 0) {
             mEndTimer = mEndTimer - 1;
         } else {
-            mCollider.func_ov000_020a4658();
+            mCollider.RemoveFromColliderList();
             RequestEndAndAdjustEntry(1);
         }
         AdvanceDrawIndex();
@@ -792,7 +792,7 @@ BOOL UnkStruct_02126428::AdvanceToTarget(s32 funcArgument) {
 s32 UnkStruct_02126428::TryInitOnCreate() {
     u32 initWord = mUnk_08;
     u16 kind = mKindNumber;
-    mCollider.func_ov000_020a47a0(this, &data_ov010_02121854, 0);
+    mCollider.SetupCollider(this, &data_ov010_02121854, 0);
     mIsSmall = 0;
     mIsSetup = 0;
     if (kind == 0x55) {
@@ -808,10 +808,10 @@ s32 UnkStruct_02126428::TryInitOnCreate() {
         mColliderY = 0x4000;
         mColliderWidth = 0x5000;
         mColliderHeight = 0x4000;
-        mCollider.mUnk_14.mUnk_00 = mColliderX;
-        mCollider.mUnk_14.mUnk_04 = mColliderY;
-        mCollider.mUnk_14.mUnk_08 = mColliderWidth;
-        mCollider.mUnk_14.mUnk_0c = mColliderHeight;
+        mCollider.mUnk_14.mOffsetX = mColliderX;
+        mCollider.mUnk_14.mOffsetY = mColliderY;
+        mCollider.mUnk_14.mHalfWidth = mColliderWidth;
+        mCollider.mUnk_14.mHalfHeight = mColliderHeight;
         mCenterOffset.x = 0;
         mCenterOffset.y = 0x4000;
         mCenterOffset.z = 0;
@@ -820,7 +820,7 @@ s32 UnkStruct_02126428::TryInitOnCreate() {
         mCenterOffset.y = 0x8000;
         mCenterOffset.z = 0;
     }
-    mCollider.func_ov000_020a46bc();
+    mCollider.AddToColliderList();
     mFacing = func_ov000_0209acd4(this, &mPos);
     mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
     mSequenceIndex = 0;

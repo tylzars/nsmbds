@@ -95,8 +95,8 @@ void UnkStruct_0213ed58::func_ov023_0213e5c0() {
     UnkStruct_020a4820 *r = mUnk_55c;
     UnkStruct_020a4820 *s = r + 4;
     do {
-        r->func_ov000_020a47a0(this, &data_ov023_0213eb98, 0);
-        r->func_ov000_020a46bc();
+        r->SetupCollider(this, &data_ov023_0213eb98, 0);
+        r->AddToColliderList();
         r++;
     } while (r < s);
 }
@@ -105,7 +105,7 @@ void UnkStruct_0213ed58::func_ov023_0213e58c() {
     UnkStruct_020a4820 *p = mUnk_55c;
     UnkStruct_020a4820 *q = p + 4;
     do {
-        (p)->func_ov000_020a4658();
+        (p)->RemoveFromColliderList();
         p++;
     } while (p < q);
 }
@@ -139,8 +139,8 @@ void UnkStruct_0213ed58::func_ov023_0213e4c4() {
         s32 d1 = mPos.y;
         a1 -= c1;
         b1 -= d1;
-        r->mUnk_14.mUnk_00 = a1;
-        r->mUnk_14.mUnk_04 = b1 + 0x4000;
+        r->mUnk_14.mOffsetX = a1;
+        r->mUnk_14.mOffsetY = b1 + 0x4000;
         r++;
         t++;
     } while (r < s);
@@ -235,7 +235,7 @@ BOOL UnkStruct_0213ed58::func_ov023_0213e180(s32 a) {
 BOOL UnkStruct_0213ed58::func_ov023_0213e0fc(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mCollider.func_ov000_020a4658();
+        mCollider.RemoveFromColliderList();
         func_ov023_0213e484();
         mVelocity.x = 0;
         mVelocity.y = 0x3000;
@@ -262,8 +262,8 @@ s32 UnkStruct_0213ed58::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     mUnk_1d0.SetBoundsFromObject(this, &data_ov023_0213eb8c, 0, 0, 0);
-    mCollider.func_ov000_020a47a0(this, &data_ov023_0213ebb4, 0);
-    mCollider.func_ov000_020a46bc();
+    mCollider.SetupCollider(this, &data_ov023_0213ebb4, 0);
+    mCollider.AddToColliderList();
     func_ov023_0213e2e0();
     mCurrentFunc = 0;
     SetCurrentFunc(&UnkStruct_0213ed58::func_ov023_0213e1ec, 0);

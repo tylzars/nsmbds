@@ -129,11 +129,11 @@ BOOL UnkStruct_0218e194::IsOutsideView() {
 }
 
 BOOL func_ov119_0218ca48(UnkStruct_020a4820 *segmentCollider, UnkStruct_020a4820 *otherCollider) {
-    ReactiveObject *object = (ReactiveObject *) otherCollider->mUnk_04;
+    ReactiveObject *object = (ReactiveObject *) otherCollider->mOwner;
     s32 shift = segmentCollider->mUnk_3c[0];
     if (object->mGroup == 1) {
         shift = shift * 2;
-        s32 allowance = otherCollider->mUnk_14.mUnk_08;
+        s32 allowance = otherCollider->mUnk_14.mHalfWidth;
         s32 absShift = shift < 0 ? -shift : shift;
         if (absShift > allowance) {
             if (shift > 0) {

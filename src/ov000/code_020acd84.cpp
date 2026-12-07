@@ -6459,97 +6459,241 @@ s32 data_ov000_020cae04[2];
 s32 data_ov000_020caddc[2];
 u16 data_ov000_020c74d4[4] = {0x93, 0x94, 0x29, 0xffff};
 s32 gViewWidth[2];
-static inline const Unk020c356cFnB &data_ov000_020c737c_inline() { return &TileMapView::func_ov000_020b5930; }
+static inline const Unk020c356cFnB &data_ov000_020c737c_inline() {
+    return &TileMapView::func_ov000_020b5930;
+}
 s32 data_ov000_020cadf4[2];
 s32 data_ov000_020cadcc[2];
 s32 data_ov000_020cae0c[2];
 s32 data_ov000_020cae14[2];
 s32 gViewLeft[2];
-static inline const Unk020c356cFnB &data_ov000_020c7294_inline() { return &TileMapView::func_ov000_020b5930; }
-static inline const Unk020c356cFnB &data_ov000_020c72cc_inline() { return &TileMapView::func_ov000_020b5810; }
-static inline const Unk020c356cFn &data_ov000_020c74fc_inline() { return &TileMapView::func_ov000_020b7264; }
-static inline const Unk020c356cFnB &data_ov000_020c750c_inline() { return &TileMapView::func_ov000_020b585c; }
-static inline const Unk020c356cFn &data_ov000_020c7464_inline() { return (Unk020c356cFn) &TileMapView::func_ov000_020ba33c; }
-static inline const Unk020c356cFn &data_ov000_020c73ec_inline() { return &TileMapView::CycleBg1FourTileImages; }
-static inline const Unk020c356cFnB &data_ov000_020c72b4_inline() { return &TileMapView::func_ov000_020b5810; }
+static inline const Unk020c356cFnB &data_ov000_020c7294_inline() {
+    return &TileMapView::func_ov000_020b5930;
+}
+static inline const Unk020c356cFnB &data_ov000_020c72cc_inline() {
+    return &TileMapView::func_ov000_020b5810;
+}
+static inline const Unk020c356cFn &data_ov000_020c74fc_inline() {
+    return &TileMapView::func_ov000_020b7264;
+}
+static inline const Unk020c356cFnB &data_ov000_020c750c_inline() {
+    return &TileMapView::func_ov000_020b585c;
+}
+static inline const Unk020c356cFn &data_ov000_020c7464_inline() {
+    return (Unk020c356cFn) &TileMapView::func_ov000_020ba33c;
+}
+static inline const Unk020c356cFn &data_ov000_020c73ec_inline() {
+    return &TileMapView::CycleBg1FourTileImages;
+}
+static inline const Unk020c356cFnB &data_ov000_020c72b4_inline() {
+    return &TileMapView::func_ov000_020b5810;
+}
 u8 *data_ov000_020cad5c[2];
 s32 data_ov000_020cad9c[2];
-static inline const Unk020c356cFnB &data_ov000_020c73dc_inline() { return &TileMapView::func_ov000_020b5778; }
-static inline const Unk020c356cFn &data_ov000_020c742c_inline() { return (Unk020c356cFn) &TileMapView::RefreshBg3FromTopCopyHalves; }
-static inline const Unk020c356cFnB &data_ov000_020c73d4_inline() { return &TileMapView::func_ov000_020b5778; }
+static inline const Unk020c356cFnB &data_ov000_020c73dc_inline() {
+    return &TileMapView::func_ov000_020b5778;
+}
+static inline const Unk020c356cFn &data_ov000_020c742c_inline() {
+    return (Unk020c356cFn) &TileMapView::RefreshBg3FromTopCopyHalves;
+}
+static inline const Unk020c356cFnB &data_ov000_020c73d4_inline() {
+    return &TileMapView::func_ov000_020b5778;
+}
 s32 gZoom[2];
-static inline const Unk020c356cFnB &data_ov000_020c72c4_inline() { return &TileMapView::func_ov000_020b5810; }
-static inline const Unk020c356cFn &data_ov000_020c727c_inline() { return &TileMapView::CycleBg3ThreeTileImageSet; }
-static inline const Unk020c356cFnB &data_ov000_020c729c_inline() { return &TileMapView::func_ov000_020b57c4; }
-static inline const Unk020c356cFnB &data_ov000_020c72ec_inline() { return &TileMapView::func_ov000_020b5930; }
-static inline const Unk020c356cFn &data_ov000_020c73bc_inline() { return (Unk020c356cFn) &TileMapView::func_ov000_020ba49c; }
+static inline const Unk020c356cFnB &data_ov000_020c72c4_inline() {
+    return &TileMapView::func_ov000_020b5810;
+}
+static inline const Unk020c356cFn &data_ov000_020c727c_inline() {
+    return &TileMapView::CycleBg3ThreeTileImageSet;
+}
+static inline const Unk020c356cFnB &data_ov000_020c729c_inline() {
+    return &TileMapView::func_ov000_020b57c4;
+}
+static inline const Unk020c356cFnB &data_ov000_020c72ec_inline() {
+    return &TileMapView::func_ov000_020b5930;
+}
+static inline const Unk020c356cFn &data_ov000_020c73bc_inline() {
+    return (Unk020c356cFn) &TileMapView::func_ov000_020ba49c;
+}
 s32 data_ov000_020cad7c[2];
 u16 data_ov000_020c725c[4] = {0x16, 0x10, 0x2, 0x0};
-static inline const Unk020c356cFn &data_ov000_020c7494_inline() { return &TileMapView::CycleBg1FiveTileImageSet; }
-static inline const Unk020c356cFnB &data_ov000_020c73ac_inline() { return &TileMapView::func_ov000_020b5930; }
-static inline const Unk020c356cFn &data_ov000_020c73a4_inline() { return (Unk020c356cFn) &TileMapView::RefreshBg1FromBottom; }
+static inline const Unk020c356cFn &data_ov000_020c7494_inline() {
+    return &TileMapView::CycleBg1FiveTileImageSet;
+}
+static inline const Unk020c356cFnB &data_ov000_020c73ac_inline() {
+    return &TileMapView::func_ov000_020b5930;
+}
+static inline const Unk020c356cFn &data_ov000_020c73a4_inline() {
+    return (Unk020c356cFn) &TileMapView::RefreshBg1FromBottom;
+}
 u8 data_ov000_020c726c[8] = {0x0, 0xf0, 0xf1, 0xf2, 0xf3, 0xf4, 0x0, 0x0};
 s32 data_ov000_020cad64[2];
-static inline const Unk020c356cFn &data_ov000_020c739c_inline() { return (Unk020c356cFn) &TileMapView::func_ov000_020ba770; }
-static inline const Unk020c356cFnB &data_ov000_020c732c_inline() { return &TileMapView::func_ov000_020b5930; }
-static inline const Unk020c356cFnB &data_ov000_020c7274_inline() { return &TileMapView::func_ov000_020b5930; }
-static inline const Unk020c356cFnB &data_ov000_020c7514_inline() { return &TileMapView::func_ov000_020b5930; }
-static inline const Unk020c356cFn &data_ov000_020c738c_inline() { return &TileMapView::CycleBg3FiveTileImageSet; }
-static inline const Unk020c356cFn &data_ov000_020c74c4_inline() { return &TileMapView::AdvanceFlagFadeImagesAndBg3Cycle; }
-static inline const Unk020c356cFn &data_ov000_020c7384_inline() { return &TileMapView::AdvanceBg3ImageSequence; }
-static inline const Unk020c356cFn &data_ov000_020c744c_inline() { return (Unk020c356cFn) &TileMapView::func_ov000_020b9064; }
-static inline const Unk020c356cFn &data_ov000_020c746c_inline() { return &TileMapView::CycleBg1SixTileImageSet; }
-static inline const Unk020c356cFn &data_ov000_020c752c_inline() { return &TileMapView::CycleBg3FourTileImages; }
-static inline const Unk020c356cFnB &data_ov000_020c728c_inline() { return &TileMapView::func_ov000_020b585c; }
-static inline const Unk020c356cFn &data_ov000_020c7394_inline() { return &TileMapView::CycleBg3FiveTileImageSet; }
-static inline const Unk020c356cFnB &data_ov000_020c736c_inline() { return &TileMapView::func_ov000_020b5810; }
-static inline const Unk020c356cFnB &data_ov000_020c7364_inline() { return &TileMapView::func_ov000_020b5930; }
-static inline const Unk020c356cFnB &data_ov000_020c72ac_inline() { return &TileMapView::func_ov000_020b585c; }
-static inline const Unk020c356cFn &data_ov000_020c72f4_inline() { return &TileMapView::CycleFourBgPalettes; }
-static inline const Unk020c356cFnB &data_ov000_020c735c_inline() { return &TileMapView::func_ov000_020b585c; }
-static inline const Unk020c356cFnB &data_ov000_020c74cc_inline() { return &TileMapView::func_ov000_020b58a8; }
-static inline const Unk020c356cFn &data_ov000_020c74bc_inline() { return &TileMapView::func_ov000_020b7264; }
-static inline const Unk020c356cFn &data_ov000_020c74dc_inline() { return &TileMapView::func_ov000_020b793c; }
-static inline const Unk020c356cFn &data_ov000_020c734c_inline() { return &TileMapView::CycleBg2SixTileImages; }
-static inline const Unk020c356cFn &data_ov000_020c7454_inline() { return (Unk020c356cFn) &TileMapView::func_ov000_020b90dc; }
-static inline const Unk020c356cFnB &data_ov000_020c7344_inline() { return &TileMapView::func_ov000_020b58a8; }
-static inline const Unk020c356cFnB &data_ov000_020c7474_inline() { return &TileMapView::func_ov000_020b5930; }
-static inline const Unk020c356cFn &data_ov000_020c73b4_inline() { return (Unk020c356cFn) &TileMapView::RefreshBg1FromTop; }
-static inline const Unk020c356cFnB &data_ov000_020c72d4_inline() { return &TileMapView::func_ov000_020b58a8; }
-static inline const Unk020c356cFnB &data_ov000_020c72dc_inline() { return &TileMapView::func_ov000_020b5930; }
+static inline const Unk020c356cFn &data_ov000_020c739c_inline() {
+    return (Unk020c356cFn) &TileMapView::func_ov000_020ba770;
+}
+static inline const Unk020c356cFnB &data_ov000_020c732c_inline() {
+    return &TileMapView::func_ov000_020b5930;
+}
+static inline const Unk020c356cFnB &data_ov000_020c7274_inline() {
+    return &TileMapView::func_ov000_020b5930;
+}
+static inline const Unk020c356cFnB &data_ov000_020c7514_inline() {
+    return &TileMapView::func_ov000_020b5930;
+}
+static inline const Unk020c356cFn &data_ov000_020c738c_inline() {
+    return &TileMapView::CycleBg3FiveTileImageSet;
+}
+static inline const Unk020c356cFn &data_ov000_020c74c4_inline() {
+    return &TileMapView::AdvanceFlagFadeImagesAndBg3Cycle;
+}
+static inline const Unk020c356cFn &data_ov000_020c7384_inline() {
+    return &TileMapView::AdvanceBg3ImageSequence;
+}
+static inline const Unk020c356cFn &data_ov000_020c744c_inline() {
+    return (Unk020c356cFn) &TileMapView::func_ov000_020b9064;
+}
+static inline const Unk020c356cFn &data_ov000_020c746c_inline() {
+    return &TileMapView::CycleBg1SixTileImageSet;
+}
+static inline const Unk020c356cFn &data_ov000_020c752c_inline() {
+    return &TileMapView::CycleBg3FourTileImages;
+}
+static inline const Unk020c356cFnB &data_ov000_020c728c_inline() {
+    return &TileMapView::func_ov000_020b585c;
+}
+static inline const Unk020c356cFn &data_ov000_020c7394_inline() {
+    return &TileMapView::CycleBg3FiveTileImageSet;
+}
+static inline const Unk020c356cFnB &data_ov000_020c736c_inline() {
+    return &TileMapView::func_ov000_020b5810;
+}
+static inline const Unk020c356cFnB &data_ov000_020c7364_inline() {
+    return &TileMapView::func_ov000_020b5930;
+}
+static inline const Unk020c356cFnB &data_ov000_020c72ac_inline() {
+    return &TileMapView::func_ov000_020b585c;
+}
+static inline const Unk020c356cFn &data_ov000_020c72f4_inline() {
+    return &TileMapView::CycleFourBgPalettes;
+}
+static inline const Unk020c356cFnB &data_ov000_020c735c_inline() {
+    return &TileMapView::func_ov000_020b585c;
+}
+static inline const Unk020c356cFnB &data_ov000_020c74cc_inline() {
+    return &TileMapView::func_ov000_020b58a8;
+}
+static inline const Unk020c356cFn &data_ov000_020c74bc_inline() {
+    return &TileMapView::func_ov000_020b7264;
+}
+static inline const Unk020c356cFn &data_ov000_020c74dc_inline() {
+    return &TileMapView::func_ov000_020b793c;
+}
+static inline const Unk020c356cFn &data_ov000_020c734c_inline() {
+    return &TileMapView::CycleBg2SixTileImages;
+}
+static inline const Unk020c356cFn &data_ov000_020c7454_inline() {
+    return (Unk020c356cFn) &TileMapView::func_ov000_020b90dc;
+}
+static inline const Unk020c356cFnB &data_ov000_020c7344_inline() {
+    return &TileMapView::func_ov000_020b58a8;
+}
+static inline const Unk020c356cFnB &data_ov000_020c7474_inline() {
+    return &TileMapView::func_ov000_020b5930;
+}
+static inline const Unk020c356cFn &data_ov000_020c73b4_inline() {
+    return (Unk020c356cFn) &TileMapView::RefreshBg1FromTop;
+}
+static inline const Unk020c356cFnB &data_ov000_020c72d4_inline() {
+    return &TileMapView::func_ov000_020b58a8;
+}
+static inline const Unk020c356cFnB &data_ov000_020c72dc_inline() {
+    return &TileMapView::func_ov000_020b5930;
+}
 s32 data_ov000_020cad6c[2];
 u16 data_ov000_020c7264[4] = {0x9680, 0x8680, 0x7680, 0x0};
-static inline const Unk020c356cFn &data_ov000_020c72bc_inline() { return &TileMapView::CycleBg1ThreeTileImageSetLow; }
+static inline const Unk020c356cFn &data_ov000_020c72bc_inline() {
+    return &TileMapView::CycleBg1ThreeTileImageSetLow;
+}
 u16 data_ov000_020c7324[4] = {0x100, 0x101, 0x102, 0x100};
 s32 gViewHeight[2];
-static inline const Unk020c356cFn &data_ov000_020c731c_inline() { return &TileMapView::CycleTwoBgPalettes; }
-static inline const Unk020c356cFn &data_ov000_020c753c_inline() { return &TileMapView::AdvanceBg3ImageSequence; }
-static inline const Unk020c356cFnB &data_ov000_020c7314_inline() { return &TileMapView::func_ov000_020b585c; }
-static inline const Unk020c356cFnB &data_ov000_020c749c_inline() { return &TileMapView::func_ov000_020b5930; }
-static inline const Unk020c356cFn &data_ov000_020c72fc_inline() { return &TileMapView::CycleFourBgPalettes; }
-static inline const Unk020c356cFnC &data_ov000_020c7304_inline() { return &TileMapView::ApproachZeroOffsets; }
-static inline const Unk020c356cFnC &data_ov000_020c730c_inline() { return &TileMapView::ToggleMirrorAndBuildScreen; }
-static inline const Unk020c356cFnB &data_ov000_020c72a4_inline() { return &TileMapView::func_ov000_020b5930; }
-static inline const Unk020c356cFnC &data_ov000_020c7334_inline() { return (Unk020c356cFnC) &TileMapView::AdvanceRotationAndStartSound; }
+static inline const Unk020c356cFn &data_ov000_020c731c_inline() {
+    return &TileMapView::CycleTwoBgPalettes;
+}
+static inline const Unk020c356cFn &data_ov000_020c753c_inline() {
+    return &TileMapView::AdvanceBg3ImageSequence;
+}
+static inline const Unk020c356cFnB &data_ov000_020c7314_inline() {
+    return &TileMapView::func_ov000_020b585c;
+}
+static inline const Unk020c356cFnB &data_ov000_020c749c_inline() {
+    return &TileMapView::func_ov000_020b5930;
+}
+static inline const Unk020c356cFn &data_ov000_020c72fc_inline() {
+    return &TileMapView::CycleFourBgPalettes;
+}
+static inline const Unk020c356cFnC &data_ov000_020c7304_inline() {
+    return &TileMapView::ApproachZeroOffsets;
+}
+static inline const Unk020c356cFnC &data_ov000_020c730c_inline() {
+    return &TileMapView::ToggleMirrorAndBuildScreen;
+}
+static inline const Unk020c356cFnB &data_ov000_020c72a4_inline() {
+    return &TileMapView::func_ov000_020b5930;
+}
+static inline const Unk020c356cFnC &data_ov000_020c7334_inline() {
+    return (Unk020c356cFnC) &TileMapView::AdvanceRotationAndStartSound;
+}
 u16 data_ov000_020c733c[4] = {0x10, 0x4, 0x4, 0x10};
 u16 data_ov000_020c7374[4] = {0x0, 0x6, 0x20, 0x26};
-static inline const Unk020c356cFnB &data_ov000_020c7544_inline() { return &TileMapView::func_ov000_020b5810; }
-static inline const Unk020c356cFnB &data_ov000_020c73c4_inline() { return &TileMapView::func_ov000_020b571c; }
-static inline const Unk020c356cFn &data_ov000_020c7534_inline() { return &TileMapView::AdvanceBg3ImageSequence; }
-static inline const Unk020c356cFn &data_ov000_020c73e4_inline() { return &TileMapView::func_ov000_020b7264; }
-static inline const Unk020c356cFnB &data_ov000_020c7524_inline() { return &TileMapView::func_ov000_020b5930; }
-static inline const Unk020c356cFnC &data_ov000_020c751c_inline() { return &TileMapView::StartMirrorTransitionIfChanged; }
-static inline const Unk020c356cFn &data_ov000_020c7404_inline() { return &TileMapView::CycleBg1ThreeTileImageSetHigh; }
-static inline const Unk020c356cFnB &data_ov000_020c740c_inline() { return &TileMapView::func_ov000_020b571c; }
-static inline const Unk020c356cFnC &data_ov000_020c7504_inline() { return (Unk020c356cFnC) &TileMapView::func_ov000_020b0a24; }
-static inline const Unk020c356cFnB &data_ov000_020c741c_inline() { return &TileMapView::func_ov000_020b571c; }
-static inline const Unk020c356cFn &data_ov000_020c74f4_inline() { return &TileMapView::func_ov000_020b7264; }
-static inline const Unk020c356cFnB &data_ov000_020c74ec_inline() { return &TileMapView::func_ov000_020b5930; }
-static inline const Unk020c356cFn &data_ov000_020c74e4_inline() { return &TileMapView::func_ov000_020b7264; }
-static inline const Unk020c356cFn &data_ov000_020c7434_inline() { return (Unk020c356cFn) &TileMapView::RefreshBg3FromBottomCopyHalves; }
-static inline const Unk020c356cFn &data_ov000_020c743c_inline() { return (Unk020c356cFn) &TileMapView::RefreshBg3FromTop; }
+static inline const Unk020c356cFnB &data_ov000_020c7544_inline() {
+    return &TileMapView::func_ov000_020b5810;
+}
+static inline const Unk020c356cFnB &data_ov000_020c73c4_inline() {
+    return &TileMapView::func_ov000_020b571c;
+}
+static inline const Unk020c356cFn &data_ov000_020c7534_inline() {
+    return &TileMapView::AdvanceBg3ImageSequence;
+}
+static inline const Unk020c356cFn &data_ov000_020c73e4_inline() {
+    return &TileMapView::func_ov000_020b7264;
+}
+static inline const Unk020c356cFnB &data_ov000_020c7524_inline() {
+    return &TileMapView::func_ov000_020b5930;
+}
+static inline const Unk020c356cFnC &data_ov000_020c751c_inline() {
+    return &TileMapView::StartMirrorTransitionIfChanged;
+}
+static inline const Unk020c356cFn &data_ov000_020c7404_inline() {
+    return &TileMapView::CycleBg1ThreeTileImageSetHigh;
+}
+static inline const Unk020c356cFnB &data_ov000_020c740c_inline() {
+    return &TileMapView::func_ov000_020b571c;
+}
+static inline const Unk020c356cFnC &data_ov000_020c7504_inline() {
+    return (Unk020c356cFnC) &TileMapView::func_ov000_020b0a24;
+}
+static inline const Unk020c356cFnB &data_ov000_020c741c_inline() {
+    return &TileMapView::func_ov000_020b571c;
+}
+static inline const Unk020c356cFn &data_ov000_020c74f4_inline() {
+    return &TileMapView::func_ov000_020b7264;
+}
+static inline const Unk020c356cFnB &data_ov000_020c74ec_inline() {
+    return &TileMapView::func_ov000_020b5930;
+}
+static inline const Unk020c356cFn &data_ov000_020c74e4_inline() {
+    return &TileMapView::func_ov000_020b7264;
+}
+static inline const Unk020c356cFn &data_ov000_020c7434_inline() {
+    return (Unk020c356cFn) &TileMapView::RefreshBg3FromBottomCopyHalves;
+}
+static inline const Unk020c356cFn &data_ov000_020c743c_inline() {
+    return (Unk020c356cFn) &TileMapView::RefreshBg3FromTop;
+}
 u8 data_ov000_020c7238[4] = {0x1, 0x2, 0x4, 0x0};
-static inline const Unk020c356cFnB &data_ov000_020c745c_inline() { return &TileMapView::func_ov000_020b57c4; }
+static inline const Unk020c356cFnB &data_ov000_020c745c_inline() {
+    return &TileMapView::func_ov000_020b57c4;
+}
 u8 data_ov000_020cac9c;
 u8 data_ov000_020cace8[2];
 u16 data_ov000_020cacbc;
@@ -6581,10 +6725,16 @@ Unk020b16a0C data_ov000_020c79b8[4] = {
     {0x7fff, {}, 0x1000, 0x0, {}},
 };
 s32 data_ov000_020cacfc;
-static inline const Unk020c356cFnB &data_ov000_020c748c_inline() { return &TileMapView::func_ov000_020b5930; }
-static inline const Unk020c356cFn &data_ov000_020c74a4_inline() { return &TileMapView::func_ov000_020b7264; }
+static inline const Unk020c356cFnB &data_ov000_020c748c_inline() {
+    return &TileMapView::func_ov000_020b5930;
+}
+static inline const Unk020c356cFn &data_ov000_020c74a4_inline() {
+    return &TileMapView::func_ov000_020b7264;
+}
 u8 data_ov000_020cacc8[2];
-static inline const Unk020c356cFnB &data_ov000_020c74ac_inline() { return &TileMapView::func_ov000_020b57c4; }
+static inline const Unk020c356cFnB &data_ov000_020c74ac_inline() {
+    return &TileMapView::func_ov000_020b57c4;
+}
 u32 data_ov000_020c8354[76] = {
     0x7a5, 0xc30e00d9, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0xd4,  0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0xdd,
     0xdf,  0x7a5,      0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0xdb,  0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5,
@@ -6804,7 +6954,9 @@ u16 data_ov000_020c77f8[16] = {
 u16 data_ov000_020c75d8[8] = {
     0x0, 0x4, 0x8, 0xc, 0x40, 0x44, 0x48, 0x4c,
 };
-static inline const Unk020c356cFnB &data_ov000_020c72e4_inline() { return &TileMapView::func_ov000_020b58a8; }
+static inline const Unk020c356cFnB &data_ov000_020c72e4_inline() {
+    return &TileMapView::func_ov000_020b58a8;
+}
 u16 data_ov000_020c7eac[140] = {
     0x0,  0x18, 0x50, 0x55, 0x94, 0x22, 0x29, 0x16, 0x17, 0x1c, 0x47, 0x54, 0x5f, 0x28, 0x1,  0xb3, 0x2d, 0x1d,
     0x3c, 0x8,  0x19, 0x70, 0x71, 0x80, 0x81, 0x72, 0x82, 0x73, 0x83, 0x8a, 0x8b, 0x74, 0x84, 0x75, 0x85, 0x7a,
@@ -6828,8 +6980,12 @@ u16 data_ov000_020c75e8[8] = {
     0x0, 0x4, 0x8, 0xc, 0x60, 0x64, 0x68, 0x6c,
 };
 u16 data_ov000_020cacec;
-static inline const Unk020c356cFnB &data_ov000_020c73f4_inline() { return &TileMapView::func_ov000_020b5930; }
-static inline const Unk020c356cFn &data_ov000_020c73fc_inline() { return &TileMapView::CycleBg1ThreeTileImageSetHigh; }
+static inline const Unk020c356cFnB &data_ov000_020c73f4_inline() {
+    return &TileMapView::func_ov000_020b5930;
+}
+static inline const Unk020c356cFn &data_ov000_020c73fc_inline() {
+    return &TileMapView::CycleBg1ThreeTileImageSetHigh;
+}
 u32 data_ov000_020c770c[6] = {
     0x10000, 0x800000a, 0x10000, 0x10000, 0x10000, 0x8000005,
 };
@@ -6839,7 +6995,9 @@ Unk020b16a0C data_ov000_020c7724[2] = {
     {0x7fff, {}, 0x1a00, 0x0, {}},
 };
 u8 data_ov000_020cac80;
-static inline const Unk020c356cFn &data_ov000_020c7444_inline() { return (Unk020c356cFn) &TileMapView::RefreshBg3FromBottom; }
+static inline const Unk020c356cFn &data_ov000_020c7444_inline() {
+    return (Unk020c356cFn) &TileMapView::RefreshBg3FromBottom;
+}
 u8 data_ov000_020cac8c;
 s32 *data_ov000_020cad1c;
 u32 data_ov000_020c80f4[76] = {
@@ -6853,7 +7011,9 @@ u32 data_ov000_020c80f4[76] = {
 };
 s32 *data_ov000_020cad20;
 s32 data_ov000_020cad54;
-static inline const Unk020c356cFn &data_ov000_020c747c_inline() { return (Unk020c356cFn) &TileMapView::func_ov000_020ba6f8; }
+static inline const Unk020c356cFn &data_ov000_020c747c_inline() {
+    return (Unk020c356cFn) &TileMapView::func_ov000_020ba6f8;
+}
 u16 *data_ov000_020c7608[4] = {
     data_ov000_020c7250,
     data_ov000_020c7244,
@@ -7137,7 +7297,9 @@ Unk020c356cFn data_ov000_020cb3e0[76] = {
     0,
     0,
 };
-static inline const Unk020c356cFnB &data_ov000_020c7284_inline() { return &TileMapView::func_ov000_020b57c4; }
+static inline const Unk020c356cFnB &data_ov000_020c7284_inline() {
+    return &TileMapView::func_ov000_020b57c4;
+}
 Unk020b16a0C data_ov000_020c785c[3] = {
     {0x147, {}, 0x200, 0x4, {}},
     {0x18f, {}, 0x100, 0x5, {}},
@@ -7163,7 +7325,9 @@ Unk020b16a0C data_ov000_020c7988[4] = {
     {0x7fff, {}, 0x1000, 0x0, {}},
 };
 u8 data_ov000_020cacc0[2];
-static inline const Unk020c356cFn &data_ov000_020c7414_inline() { return &TileMapView::CycleBg1ThreeTileImageSetLow; }
+static inline const Unk020c356cFn &data_ov000_020c7414_inline() {
+    return &TileMapView::CycleBg1ThreeTileImageSetLow;
+}
 Unk020b16a0C data_ov000_020c773c[2] = {
     {0x158, {}, 0x200, 0x2, {}},
     {0x7fff, {}, 0x1000, 0x0, {}},
@@ -7233,7 +7397,9 @@ Unk020b16a0C data_ov000_020c7838[3] = {
     {0x158, {}, 0x200, 0x3, {}},
     {0x7fff, {}, 0x1000, 0x0, {}},
 };
-static inline const Unk020c356cFnB &data_ov000_020c7354_inline() { return &TileMapView::func_ov000_020b585c; }
+static inline const Unk020c356cFnB &data_ov000_020c7354_inline() {
+    return &TileMapView::func_ov000_020b585c;
+}
 Unk020b16a0C data_ov000_020c78a4[3] = {
     {0x147, {}, 0x400, 0x2, {}},
     {0x167, {}, 0x200, 0x3, {}},
@@ -7343,8 +7509,12 @@ u32 data_ov000_020c8224[76] = {
     0x53, 0x53,       0x39,       0x45,       0x3f, 0x5d,       0x65, 0x48, 0x3a, 0x63,       0x62,       0x52, 0x3b,
     0x53, 0x3b,       0x4b,       0x4b,       0x4b, 0x4b,       0x4b, 0x4b, 0x33, 0x4a,       0xc204004d,
 };
-static inline const Unk020c356cFnB &data_ov000_020c7484_inline() { return &TileMapView::func_ov000_020b5930; }
-static inline const Unk020c356cFnB &data_ov000_020c74b4_inline() { return &TileMapView::func_ov000_020b5810; }
+static inline const Unk020c356cFnB &data_ov000_020c7484_inline() {
+    return &TileMapView::func_ov000_020b5930;
+}
+static inline const Unk020c356cFnB &data_ov000_020c74b4_inline() {
+    return &TileMapView::func_ov000_020b5810;
+}
 Unk020b16a0C data_ov000_020c75ac[1] = {
     {0x7fff, {}, 0x400, 0x2, {}},
 };
@@ -7371,12 +7541,17 @@ Unk020b16a0C data_ov000_020c7910[3] = {
     {0x7fff, {}, 0x1000, 0x0, {}},
 };
 Unk020c356cFnC data_ov000_020caf58[5] = {
-    data_ov000_020c751c_inline(), data_ov000_020c7304_inline(), data_ov000_020c7504_inline(), data_ov000_020c7334_inline(), data_ov000_020c730c_inline(),
+    data_ov000_020c751c_inline(), data_ov000_020c7304_inline(), data_ov000_020c7504_inline(),
+    data_ov000_020c7334_inline(), data_ov000_020c730c_inline(),
 };
 s32 data_ov000_020cadbc[2];
-static inline const Unk020c356cFnB &data_ov000_020c73cc_inline() { return &TileMapView::func_ov000_020b5810; }
+static inline const Unk020c356cFnB &data_ov000_020c73cc_inline() {
+    return &TileMapView::func_ov000_020b5810;
+}
 TileMapView *gTileMapView;
-static inline const Unk020c356cFn &data_ov000_020c7424_inline() { return &TileMapView::CycleBg1FourTileImageSet; }
+static inline const Unk020c356cFn &data_ov000_020c7424_inline() {
+    return &TileMapView::CycleBg1FourTileImageSet;
+}
 Unk020b16a0C data_ov000_020c7934[3] = {
     {0x15f, {}, 0x200, 0x2, {}},
     {0x187, {}, 0x100, 0x3, {}},

@@ -558,7 +558,7 @@ s32 Karon::TryInitOnCreate() {
         mScale.x = 0x1e00;
         mScale.y = 0x1e00;
         mScale.z = 0x1e00;
-        mCollider.func_ov000_020a47a0(this, &data_ov024_0213f178, 0);
+        mCollider.SetupCollider(this, &data_ov024_0213f178, 0);
         mUnk_1d0.SetBoundsFromObject(this, &data_ov024_0213f0fc, 0, &data_ov024_0213f108, 0);
         mUnk_6a4 = 0x8000;
         mUnk_6ba = 0;
@@ -577,7 +577,7 @@ s32 Karon::TryInitOnCreate() {
         mScale.x = 0x3000;
         mScale.y = 0x3000;
         mScale.z = 0x3000;
-        mCollider.func_ov000_020a47a0(this, &data_ov024_0213f15c, 0);
+        mCollider.SetupCollider(this, &data_ov024_0213f15c, 0);
         mUnk_1d0.SetBoundsFromObject(this, &data_ov024_0213f0fc, 0, &data_ov024_0213f114, 0);
         mUnk_6a4 = 0xa000;
         mUnk_6ba = 1;
@@ -592,7 +592,7 @@ s32 Karon::TryInitOnCreate() {
         mViewBoundsSize.mUnk_08 = 0x40;
     }
     mUnk_1d0.mPrevPos.mUnk_04 = mPos.x;
-    mCollider.func_ov000_020a46bc();
+    mCollider.AddToColliderList();
     mUnk_564.SetBoundsFromPointers(&mUnk_650, &mUnk_660, &mOwnerSlot, &data_ov024_0213f120, &data_ov024_0213f12c,
                                    &data_ov024_0213f138, 0);
     mUnk_564.mOwner = this;

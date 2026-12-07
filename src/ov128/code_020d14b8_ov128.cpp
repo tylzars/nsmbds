@@ -336,7 +336,8 @@ s32 UnkStruct_020d0eac::DrawObject() {
                 mChains[i].DrawSegments();
             }
         }
-    } else if (mHandlerFunc == &UnkStruct_020d0eac::func_ov128_020d3edc || mHandlerFunc == &UnkStruct_020d0eac::AdvanceUntilTimerOrTouch) {
+    } else if (mHandlerFunc == &UnkStruct_020d0eac::func_ov128_020d3edc ||
+               mHandlerFunc == &UnkStruct_020d0eac::AdvanceUntilTimerOrTouch) {
         mTargetChain->DrawSegments();
     }
     mTargetChain->DrawSegmentsInRow();
@@ -788,7 +789,8 @@ s32 UnkStruct_020d0f3c::ComputeSegmentDrawArg(s32 a) {
         } else if (t > 0) {
             v = 4;
         }
-    } else if (mHandlerFunc == &UnkStruct_020d0f3c::AdvanceReactionStartTimerThenReact || mHandlerFunc == &UnkStruct_020d0f3c::AdvanceReactionStartTimerThenShrink) {
+    } else if (mHandlerFunc == &UnkStruct_020d0f3c::AdvanceReactionStartTimerThenReact ||
+               mHandlerFunc == &UnkStruct_020d0f3c::AdvanceReactionStartTimerThenShrink) {
         s16 t = mReactionStartTimer;
         if (t < 16) {
             v = 5;

@@ -116,7 +116,7 @@ BOOL UnkStruct_02146734::func_ov040_02143634() {
                             break;
                     }
                 }
-                Process *q = func_ov000_020a0b64(115, 1, &a, 0, 0, 0);
+                Process *q = CreateWithStartValues(115, 1, &a, 0, 0, 0);
                 if (q != 0) {
                     mUnk_4e0 = q->mId;
                     mUnk_4dc = func_0204d6a8(mUnk_4e0);
@@ -742,7 +742,7 @@ s32 UnkStruct_02146734::TryInitOnCreate() {
         SetCurrentFunc(&data_ov040_02146c10);
         UnkStruct_02039208 v2(mPos);
         v2.x += 0x20000;
-        Process *v3 = func_ov000_020a0b64(0x73, 1, &v2, 0, 0, 0);
+        Process *v3 = CreateWithStartValues(0x73, 1, &v2, 0, 0, 0);
         if (v3 != 0) {
             mUnk_4e0 = v3->mId;
             mUnk_4dc = func_0204d6a8(mUnk_4e0);

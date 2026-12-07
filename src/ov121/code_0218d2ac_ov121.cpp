@@ -144,8 +144,8 @@ BOOL BigIronBall::func_ov121_0218d850() {
 
 BOOL func_ov121_0218d700(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     BigIronBall *v2;
-    ReactiveObject *v1 = (ReactiveObject *) b->mUnk_04;
-    v2 = (BigIronBall *) a->mUnk_04;
+    ReactiveObject *v1 = (ReactiveObject *) b->mOwner;
+    v2 = (BigIronBall *) a->mOwner;
     if (v1->mGroup == 1) {
         if (func_ov000_02098dd8(v2->mPos.y, a, v1->mOwnerSlot) != 0) {
             return TRUE;
@@ -223,13 +223,13 @@ s32 BigIronBall::TryInitOnCreate() {
     mColliderY = 0x1a000;
     mColliderWidth = 0x1a000;
     mColliderHeight = 0x1a000;
-    mCollider.func_ov000_020a47a0(this, &data_ov121_0218df80, 0);
-    mCollider.mUnk_14.mUnk_00 = mColliderX;
-    mCollider.mUnk_14.mUnk_04 = mColliderY;
-    mCollider.mUnk_14.mUnk_08 = mColliderWidth;
-    mCollider.mUnk_14.mUnk_0c = mColliderHeight;
+    mCollider.SetupCollider(this, &data_ov121_0218df80, 0);
+    mCollider.mUnk_14.mOffsetX = mColliderX;
+    mCollider.mUnk_14.mOffsetY = mColliderY;
+    mCollider.mUnk_14.mHalfWidth = mColliderWidth;
+    mCollider.mUnk_14.mHalfHeight = mColliderHeight;
     mCollider.mUnk_aa = 1;
-    mCollider.func_ov000_020a46bc();
+    mCollider.AddToColliderList();
     mUnk_1d0.SetBoundsFromObject(this, &data_ov121_0218df3c, &data_ov121_0218df2c, &data_ov121_0218df4c, 0);
     mUnk_1d0.func_ov000_020a917c();
     mPrevBits = mUnk_1d0.mContactFlags & 0x1f40;

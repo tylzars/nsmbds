@@ -368,9 +368,9 @@ BOOL Hanabi::func_ov026_0213ca74() {
         mCollider.mUnk_14.mUnk_11 = 10;
         mCollider.mUnk_14.mUnk_12 = 0x13;
         mCollider.mUnk_14.mUnk_14 = 0;
-        mCollider.mUnk_14.mUnk_08 = 0x12000;
-        mCollider.mUnk_14.mUnk_0c = 0x12000;
-        mCollider.mUnk_14.mUnk_18 = (Unk020a4820Fn) func_ov026_0213c030;
+        mCollider.mUnk_14.mHalfWidth = 0x12000;
+        mCollider.mUnk_14.mHalfHeight = 0x12000;
+        mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) func_ov026_0213c030;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         mUnk_4f1 = mUnk_4f1 + 1;
@@ -418,8 +418,8 @@ s32 Hanabi::TryInitOnCreate() {
     mCenterOffset.z = 0;
     mUnk_4f0 = 0;
     mStompSoundId = 0x6f;
-    mCollider.func_ov000_020a47a0(this, &data_ov026_0213d7a0, 0);
-    mCollider.func_ov000_020a46bc();
+    mCollider.SetupCollider(this, &data_ov026_0213d7a0, 0);
+    mCollider.AddToColliderList();
     mUnk_1d0.SetBoundsFromObject(this, &data_ov026_0213d788, 0, &data_ov026_0213d794, 0);
     mUnk_4dc = 0;
     mUnk_4e0 = 0;
@@ -523,7 +523,7 @@ void Hanabi::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
 }
 
 void Hanabi::ReactToStomp() {
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     mFacing = mContactSide;
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     mTargetVelocity.y = -0x4000;
@@ -581,8 +581,8 @@ s32 Hanabi::Release() {
 }
 
 void func_ov026_0213c030(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
-    Hanabi *v1 = (Hanabi *) a->mUnk_04;
-    ReactiveObject *v2 = (ReactiveObject *) b->mUnk_04;
+    Hanabi *v1 = (Hanabi *) a->mOwner;
+    ReactiveObject *v2 = (ReactiveObject *) b->mOwner;
     u8 v3 = v1->IsLeftOfOther(v2);
     UnkStruct_020391e8 *v4 = &a->mUnk_30;
     UnkStruct_020391e8 *v5 = &b->mUnk_30;

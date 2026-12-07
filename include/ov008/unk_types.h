@@ -207,21 +207,21 @@ public:
     virtual void NotifyEndRequested();
     virtual s32 TryCreateModelsOrLocateTex();
     void func_ov008_020cd4ac();
-    void func_ov008_020cd520(s32 a);
-    void func_ov008_020cd54c();
+    void SetState(s32 a);
+    void AdvanceSlideOffsetAndSelectedIndex();
     void func_ov008_020cd5dc();
-    void func_ov008_020cd5e8();
+    void AdvanceSelection();
     void func_ov008_020cd664();
 
     /* 120 */ UnkStruct_02019948 mUnk_120[8];
     /* 5a0 */ void (UnkStruct_020e59dc::*mUnk_5a0)();
-    /* 5a8 */ s32 mUnk_5a8;
-    /* 5ac */ s32 mUnk_5ac;
+    /* 5a8 */ s32 mStateNumber;
+    /* 5ac */ s32 mEnterPending;
     /* 5b0 */ s32 mUnk_5b0;
     /* 5b4 */ s32 mUnk_5b4;
     /* 5b8 */ s16 mUnk_5b8;
     /* 5ba */ u8 mUnk_5ba;
-    /* 5bb */ u8 mUnk_5bb;
+    /* 5bb */ u8 mSelectedIndex;
 };
 
 extern s32 data_ov008_020ee210;

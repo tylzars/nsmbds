@@ -87,7 +87,7 @@ void UnkStruct_0218f17c::ResolveContactWithPlayer(UnkStruct_020a4820 *a, Reactiv
     mUnk_634 = (SlotPlayer *) b;
     if (!func_ov116_0218ec28_inline(mUnk_634) && !func_ov116_0218ec28_inlineB(mUnk_634)) {
         mUnk_634->TryEnterStruggleState();
-        mCollider.func_ov000_020a4658();
+        mCollider.RemoveFromColliderList();
         mUnk_648.z = 0x200000;
         func_ov116_0218ec28_inlineC(this);
     } else {
@@ -312,10 +312,10 @@ BOOL UnkStruct_0218f17c::func_ov116_0218e2c4(s32 a) {
         }
         mPos = v1;
         mUnk_698 = mUnk_648.y - mUnk_658.y + 0x5000;
-        mCollider.mUnk_14.mUnk_00 = mUnk_694;
-        mCollider.mUnk_14.mUnk_04 = mUnk_698;
-        mCollider.mUnk_14.mUnk_08 = mUnk_69c;
-        mCollider.mUnk_14.mUnk_0c = mUnk_6a0;
+        mCollider.mUnk_14.mOffsetX = mUnk_694;
+        mCollider.mUnk_14.mOffsetY = mUnk_698;
+        mCollider.mUnk_14.mHalfWidth = mUnk_69c;
+        mCollider.mUnk_14.mHalfHeight = mUnk_6a0;
         s32 v3[4];
         s32 v4 = mBoundsOffset.mUnk_08 << 12;
         s32 v5 = mEndBoundsSize.mUnk_08 << 11;
@@ -346,7 +346,7 @@ BOOL UnkStruct_0218f17c::func_ov116_0218e2c4(s32 a) {
 
 BOOL UnkStruct_0218f17c::func_ov116_0218e058(s32 a) {
     if (mCurrentFuncStep == 0) {
-        mCollider.func_ov000_020a4658();
+        mCollider.RemoveFromColliderList();
         mUnk_648.z = 0x200000;
         StartSoundId(0xb6, &mUnk_648);
         mUnk_6c2 = 4;
@@ -491,7 +491,7 @@ BOOL UnkStruct_0218f17c::func_ov116_0218ddc4(s32 a) {
 
 BOOL UnkStruct_0218f17c::func_ov116_0218dd6c(s32 a) {
     if (mCurrentFuncStep == 0) {
-        mCollider.func_ov000_020a4658();
+        mCollider.RemoveFromColliderList();
         if (a == 0) {
             StartSoundId(0xb6, &mPos);
         }
@@ -543,8 +543,8 @@ s32 UnkStruct_0218f17c::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mCollider.func_ov000_020a47a0(this, &data_ov116_0218ef98, 0);
-    mCollider.func_ov000_020a46bc();
+    mCollider.SetupCollider(this, &data_ov116_0218ef98, 0);
+    mCollider.AddToColliderList();
     mUnk_1d0.SetBoundsFromObject(this, &data_ov116_0218ef8c, 0, 0, 0);
     mUnk_1d0.mUnk_24 = 0;
     mUnk_6c4 = (mUnk_08 & 1) != 0;
@@ -577,10 +577,10 @@ s32 UnkStruct_0218f17c::TryInitOnCreate() {
     }
     mUnk_69c = 0xc000;
     mUnk_6a0 = 0x6000;
-    mCollider.mUnk_14.mUnk_00 = mUnk_694;
-    mCollider.mUnk_14.mUnk_04 = mUnk_698;
-    mCollider.mUnk_14.mUnk_08 = mUnk_69c;
-    mCollider.mUnk_14.mUnk_0c = mUnk_6a0;
+    mCollider.mUnk_14.mOffsetX = mUnk_694;
+    mCollider.mUnk_14.mOffsetY = mUnk_698;
+    mCollider.mUnk_14.mHalfWidth = mUnk_69c;
+    mCollider.mUnk_14.mHalfHeight = mUnk_6a0;
     mRotation.mUnk_08 = mUnk_688.mUnk_08;
     mUnk_658.x = mUnk_648.x;
     mUnk_658.y = mUnk_648.y;

@@ -215,11 +215,11 @@ BOOL VPakkun::func_ov032_021430d8(s32 a) {
         mTargetVelocity.y = 0;
         mTargetVelocity.z = 0;
         mCollider.mUnk_14.mUnk_14 = mCollider.mUnk_14.mUnk_14 & ~2;
-        mCollider.mUnk_14.mUnk_18 = 0;
+        mCollider.mUnk_14.mContactCallback = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep == -1) {
         mCollider.mUnk_14.mUnk_14 = mCollider.mUnk_14.mUnk_14 | 2;
-        mCollider.mUnk_14.mUnk_18 = (Unk020a4820Fn) func_ov000_02098c78;
+        mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) func_ov000_02098c78;
     } else {
         UnkStruct_020391e8 v1;
         SlotPlayer *v3 = FindNearestSlotObject(&v1.mUnk_04, 0);
@@ -438,8 +438,8 @@ BOOL VPakkun::func_ov032_0214288c(s32 a) {
         v1.x = v1.x + v3->x;
         v1.y = v1.y + v3->y;
         func_02022220(v1);
-        mCollider.func_ov000_020a4658();
-        mUnk_4dc.func_ov000_020a4658();
+        mCollider.RemoveFromColliderList();
+        mUnk_4dc.RemoveFromColliderList();
         RequestEndAndAdjustEntry(1);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     }
@@ -475,13 +475,13 @@ s32 VPakkun::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mCollider.func_ov000_020a47a0(this, &data_ov032_0214391c, 0);
-    mCollider.func_ov000_020a46bc();
-    mUnk_4dc.func_ov000_020a47a0(this, &data_ov032_0214391c, 0);
+    mCollider.SetupCollider(this, &data_ov032_0214391c, 0);
+    mCollider.AddToColliderList();
+    mUnk_4dc.SetupCollider(this, &data_ov032_0214391c, 0);
     u8 v2 = mUnk_598;
-    mUnk_4dc.mUnk_14.mUnk_00 = data_ov032_0214391c.mUnk_00 + data_ov032_0214389c[v2];
-    mUnk_4dc.mUnk_14.mUnk_04 = data_ov032_0214391c.mUnk_04 + data_ov032_021438bc[v2];
-    mUnk_4dc.func_ov000_020a46bc();
+    mUnk_4dc.mUnk_14.mOffsetX = data_ov032_0214391c.mOffsetX + data_ov032_0214389c[v2];
+    mUnk_4dc.mUnk_14.mOffsetY = data_ov032_0214391c.mOffsetY + data_ov032_021438bc[v2];
+    mUnk_4dc.AddToColliderList();
     func_ov032_02143468();
     mRotation.mUnk_08 = data_ov032_02143858[mUnk_598];
     mVerticalAcceleration = 0;
@@ -501,8 +501,8 @@ BOOL VPakkun::AdvanceNormalState() {
     s32 v2 = mPos.x;
     s32 v3 = mUnk_4b4.y;
     s32 v4 = mPos.y;
-    mCollider.mUnk_14.mUnk_00 = v1 - v2;
-    mCollider.mUnk_14.mUnk_04 = v3 - v4;
+    mCollider.mUnk_14.mOffsetX = v1 - v2;
+    mCollider.mUnk_14.mOffsetY = v3 - v4;
     mUnk_4dc.func_ov000_020a4714();
     return TRUE;
 }
@@ -545,7 +545,7 @@ s32 VPakkun::DrawObject() {
 void VPakkun::NotifyEndRequested() {}
 
 s32 VPakkun::Release() {
-    mUnk_4dc.func_ov000_020a4658();
+    mUnk_4dc.RemoveFromColliderList();
     return TRUE;
 }
 
@@ -625,7 +625,7 @@ void VPakkun::func_ov032_02141fd4() {
     v1.x = mUnk_4c4.mUnk_04;
     v1.y = mUnk_4c4.mUnk_08;
     v1.z = 0x80000;
-    ReactiveObject *v2 = (ReactiveObject *) func_ov000_020a0b64(0x42, 5, &v1, 0, 0, 0);
+    ReactiveObject *v2 = (ReactiveObject *) CreateWithStartValues(0x42, 5, &v1, 0, 0, 0);
     if (v2 != 0) {
         v2->mPos.x = v2->mPos.x - 0x8000;
         v2->mVelocity.x = data_ov032_021438ac[mUnk_598];

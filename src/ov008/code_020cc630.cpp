@@ -122,7 +122,7 @@ s32 UnkStruct_020e5888::TryInitOnCreate() {
         q++;
     }
     data_ov000_020caa38 = (UnkStruct_020a0edc *) func_02013188(0x13e, this, 0, 0);
-    func_ov000_020a0b64(0x13d, p, 0, 0, 0, 0);
+    CreateWithStartValues(0x13d, p, 0, 0, 0, 0);
     ResetHeapAndLoadSeqAndGroupZero(-1);
     return 1;
 }

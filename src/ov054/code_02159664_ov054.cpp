@@ -178,8 +178,8 @@ s32 UnkStruct_0216dd70::TryInitOnCreate() {
     mUnk_494.x = mScale.x;
     mUnk_494.y = mScale.y;
     mUnk_494.z = mScale.z;
-    mUnk_41c.func_ov000_020ab7b8(this, &data_ov054_0216dd4c, 0, 0, &mUnk_494);
-    mUnk_41c.func_ov000_020ab3b4();
+    mUnk_41c.InitFromRecord(this, &data_ov054_0216dd4c, 0, 0, &mUnk_494);
+    mUnk_41c.AddToList();
     mChainCount = 1;
     mHomeY = mPos.y;
     ((BumpingBlock *) this)->ResetBumpState();
@@ -204,7 +204,7 @@ s32 UnkStruct_0216dd70::TryInitOnCreate() {
 
 s32 UnkStruct_0216dd70::AdvanceOnExecute() {
     AdvanceCurrentFuncOrDefault();
-    mUnk_41c.func_ov000_020ab2cc();
+    mUnk_41c.RefreshBounds();
     mUnk_412 = 0;
     mUnk_413 = 0;
     mUnk_405 = -1;
@@ -221,6 +221,6 @@ s32 UnkStruct_0216dd70::DrawObject() {
 }
 
 s32 UnkStruct_0216dd70::Release() {
-    mUnk_41c.func_ov000_020ab350();
+    mUnk_41c.RemoveFromList();
     return 1;
 }

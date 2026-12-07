@@ -82,7 +82,7 @@ void Crasher::ReactToStomp() {
     if (mUnk_516 >= 3) {
         mTargetVelocity.y = -0x4000;
         StartDefeatedFlight(0, 0, -0x300, 0);
-        mCollider.func_ov000_020a4658();
+        mCollider.RemoveFromColliderList();
         func_ov108_0218ab00();
     } else {
         SetCurrentFunc(&data_ov108_0218b028);
@@ -468,7 +468,7 @@ BOOL Crasher::func_ov108_02189de0() {
             mUnk_526--;
         }
         if (mUnk_526 == 0) {
-            mCollider.func_ov000_020a46bc();
+            mCollider.AddToColliderList();
             SetCurrentFunc(&data_ov108_0218b030);
         }
         mUnk_3f4.mUnk_90.func_0201feb8();
@@ -514,16 +514,16 @@ s32 Crasher::TryInitOnCreate() {
     mUnk_4ec.mUnk_08 = 0x1c000;
     mUnk_4f8 = 0xc000;
     mUnk_1d0.SetBoundsFromObject(this, &mUnk_4d0, &mUnk_4e0, &mUnk_4ec, 0);
-    mCollider.func_ov000_020a47a0(this, &data_ov108_0218adb4, 0);
+    mCollider.SetupCollider(this, &data_ov108_0218adb4, 0);
     mUnk_4bc = 0;
     mUnk_4c0 = MUL_FIXED12_ROUNDED(mScale.y, 0x16000);
     mUnk_4c4 = MUL_FIXED12_ROUNDED(mScale.x, 0xe000);
     mUnk_4c8 = MUL_FIXED12_ROUNDED(mScale.y, 0x16000);
-    mCollider.func_ov000_020a46bc();
-    mCollider.mUnk_14.mUnk_00 = mUnk_4bc;
-    mCollider.mUnk_14.mUnk_04 = mUnk_4c0;
-    mCollider.mUnk_14.mUnk_08 = mUnk_4c4;
-    mCollider.mUnk_14.mUnk_0c = mUnk_4c8;
+    mCollider.AddToColliderList();
+    mCollider.mUnk_14.mOffsetX = mUnk_4bc;
+    mCollider.mUnk_14.mOffsetY = mUnk_4c0;
+    mCollider.mUnk_14.mHalfWidth = mUnk_4c4;
+    mCollider.mUnk_14.mHalfHeight = mUnk_4c8;
     mUnk_4a0.mUnk_04 = 0;
     mUnk_4a0.mUnk_08 = 0x10000;
     mUnk_4ac.mUnk_04 = 0;

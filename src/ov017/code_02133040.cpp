@@ -33,18 +33,18 @@ void ThunderJugemLightning::AdvanceCurrentFunc(s32 a) {
 BOOL ThunderJugemLightning::AdvanceStrike(s32 a) {
     if (mCurrentFuncStep == 0) {
         mAlwaysInView = 1;
-        mCollider.func_ov000_020a47a0(this, &data_ov017_02133964, 0);
+        mCollider.SetupCollider(this, &data_ov017_02133964, 0);
         mColliderOffsetX = 0;
         mColliderOffsetY = -0x8000;
         mColliderHalfWidth = 0x4000;
         mColliderHalfHeight = 0x8000;
         mBarHalfHeight = 0x8000;
         mBarOffsetBelow = 0x8000;
-        mCollider.mUnk_14.mUnk_00 = mColliderOffsetX;
-        mCollider.mUnk_14.mUnk_04 = mColliderOffsetY;
-        mCollider.mUnk_14.mUnk_08 = mColliderHalfWidth;
-        mCollider.mUnk_14.mUnk_0c = mColliderHalfHeight;
-        mCollider.func_ov000_020a46bc();
+        mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
+        mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
+        mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
+        mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
+        mCollider.AddToColliderList();
         mActiveTimer = 16;
         mEnding = 0;
         mImpactEmitterTimer = 7;
@@ -74,7 +74,7 @@ BOOL ThunderJugemLightning::AdvanceStrike(s32 a) {
                 mEndTimer--;
             }
             if (mEndTimer == 4) {
-                mCollider.func_ov000_020a4658();
+                mCollider.RemoveFromColliderList();
             }
             if (mEndTimer == 0) {
                 RequestEnd();
@@ -134,10 +134,10 @@ BOOL ThunderJugemLightning::AdvanceStrike(s32 a) {
         }
         mColliderOffsetY = -mBarOffsetBelow;
         mColliderHalfHeight = mBarHalfHeight;
-        mCollider.mUnk_14.mUnk_00 = mColliderOffsetX;
-        mCollider.mUnk_14.mUnk_04 = mColliderOffsetY;
-        mCollider.mUnk_14.mUnk_08 = mColliderHalfWidth;
-        mCollider.mUnk_14.mUnk_0c = mColliderHalfHeight;
+        mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
+        mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
+        mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
+        mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
     }
     return TRUE;
 }
@@ -185,16 +185,16 @@ s32 ThunderJugemLightning::Release() {
 }
 
 ThunderJugemLightning *CreateThunderJugemLightningObject(UnkStruct_02039208 *a) {
-    return (ThunderJugemLightning *) func_ov000_020a0b64(0x61, 0, a, 0, 0, 0);
+    return (ThunderJugemLightning *) CreateWithStartValues(0x61, 0, a, 0, 0, 0);
 }
 
 void ThunderJugemLightning::SetOwner(ThunderJugem *owner) {
     mOwner = owner;
 }
 
-void UnkStruct_020a4820::func_ov017_02133138(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
-    ThunderJugemLightning *q = (ThunderJugemLightning *) a->mUnk_04;
-    ReactiveObject *p = (ReactiveObject *) b->mUnk_04;
+void UnkStruct_020a4820::RecordContactByIndex(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
+    ThunderJugemLightning *q = (ThunderJugemLightning *) a->mOwner;
+    ReactiveObject *p = (ReactiveObject *) b->mOwner;
     if (p->mGroup != 1) {
         return;
     }
@@ -216,4 +216,4 @@ void UnkStruct_020a4820::func_ov017_02133138(UnkStruct_020a4820 *a, UnkStruct_02
 
 Unk0204c9a4W data_ov017_02133d08 = {{CreateThunderJugemLightning, 0x61, 0xfd}, 0};
 const Unk020a47a0 data_ov017_02133964 = {0, -0x60000, 0x4000, 0x60000, 6,
-                                         0, 3,        0,      0,       UnkStruct_020a4820::func_ov017_02133138};
+                                         0, 3,        0,      0,       UnkStruct_020a4820::RecordContactByIndex};

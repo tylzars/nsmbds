@@ -489,7 +489,7 @@ BOOL Bosspuku::AdvanceDiveThenRise(s32 a) {
             CreateEmitterAt(0x10f, &x);
             CreateEmitterAt(0x113, &x);
             x.y = x.y - 0x8000;
-            func_ov000_020a0b64(0x12e, 0, &x, 0, &h, 0);
+            CreateWithStartValues(0x12e, 0, &x, 0, &h, 0);
             StartSoundId(0x173, &mPos);
             func_ov054_021646e0(mPos.x, 3);
             SetCurrentFunc(func_ov018_0212f900_inline10(), 0);
@@ -563,7 +563,7 @@ BOOL Bosspuku::AdvanceJumpArc(s32 a) {
                 CreateEmitterAt(0x10f, &x);
                 CreateEmitterAt(0x113, &x);
                 x.y = x.y - 0x8000;
-                func_ov000_020a0b64(0x12e, 0, &x, 0, &h, 0);
+                CreateWithStartValues(0x12e, 0, &x, 0, &h, 0);
                 StartSoundId(0x173, &mPos);
                 func_ov054_021646e0(mPos.x, 3);
                 mVelocity.x = gBosspukuMoveVelocityByLevel[mDamage / 30][mFacing];
@@ -638,7 +638,7 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
         data_ov000_020ca8c0 |= 1;
         StopSeqAndClearRequest(60);
         mUnk_3e6 = 1;
-        mCollider.func_ov000_020a4658();
+        mCollider.RemoveFromColliderList();
         mUnk_579 = 0;
         mDefeatStep = 0;
         mFirstDefeatEmitterEntry = 0;
@@ -706,7 +706,7 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
                 }
                 if (mPos.y < data_ov000_020cae0c[gCurrentSlot] && mDefeatStep == 2) {
                     UnkStruct_02039208 v(mPos);
-                    func_ov000_020a0b64(0x5d, 0, &v, 0, 0, 0);
+                    CreateWithStartValues(0x5d, 0, &v, 0, 0, 0);
                     mDefeatStep = 3;
                     mDefeatTimerRunning = 0;
                     CreateSecondEmitterAt(0, v);
@@ -726,11 +726,11 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
                     CreateEmitterAt(0x10f, &x);
                     CreateEmitterAt(0x113, &x);
                     x.y = x.y - 0x8000;
-                    func_ov000_020a0b64(0x12e, 0, &x, 0, &h, 0);
+                    CreateWithStartValues(0x12e, 0, &x, 0, &h, 0);
                     StartSoundId(0x173, &mPos);
                     func_ov054_021646e0(mPos.x, 3);
                     UnkStruct_02039208 y(mPos);
-                    func_ov000_020a0b64(0x5d, 0, &y, 0, 0, 0);
+                    CreateWithStartValues(0x5d, 0, &y, 0, 0, 0);
                     mDefeatStep = 3;
                     mDefeatTimerRunning = 0;
                     CreateSecondEmitterAt(0, y);
@@ -809,7 +809,7 @@ void Bosspuku::AdvanceCurrentFunc(s32 a) {
 
 Unk02130324 *Bosspuku::CreateChild(s32 a) {
     UnkStruct_02039208 v(mChildCreatePos.x, mChildCreatePos.y, 0x80000);
-    Unk02130324 *r = (Unk02130324 *) func_ov000_020a0b64(0x88, a | 0x10, &v, 0, 0, 0);
+    Unk02130324 *r = (Unk02130324 *) CreateWithStartValues(0x88, a | 0x10, &v, 0, 0, 0);
     mActorActive[a] = 0;
     return r;
 }
@@ -930,10 +930,10 @@ BOOL Bosspuku::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     mColliderOffsetX = mNodeOffsetPosition.x - mPos.x + ((mFacing != 0 ? -4 : 4) << 12);
     mColliderOffsetY = mNodeOffsetPosition.y - mPos.y;
-    mCollider.mUnk_14.mUnk_00 = mColliderOffsetX;
-    mCollider.mUnk_14.mUnk_04 = mColliderOffsetY;
-    mCollider.mUnk_14.mUnk_08 = mColliderHalfWidth;
-    mCollider.mUnk_14.mUnk_0c = mColliderHalfHeight;
+    mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
+    mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
+    mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
+    mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
     UpdateChildCreation();
     UpdateFlash();
     Unk0213250cFn t = func_ov018_0212f900_inline13();
@@ -964,8 +964,8 @@ s32 Bosspuku::TryInitOnCreate() {
     mCenterOffset.z = 0;
     mColliderHalfWidth = 0x10000;
     mColliderHalfHeight = 0xa000;
-    mCollider.func_ov000_020a47a0(this, &gBosspukuColliderParams, 0);
-    mCollider.func_ov000_020a46bc();
+    mCollider.SetupCollider(this, &gBosspukuColliderParams, 0);
+    mCollider.AddToColliderList();
     mUnk_1d0.SetBoundsFromObject(this, &data_ov018_021323bc, 0, 0, 0);
     mUnk_578 = 0;
     mUnk_579 = 0;
@@ -1012,7 +1012,7 @@ void Bosspuku::UpdateFlash() {
     }
     Unk0213250cFn t = func_ov018_0212f900_inline15();
     if (!func_ov018_0212fbd4_inline(&mCurrentFunc, &t)) {
-        mCollider.func_ov000_020a46bc();
+        mCollider.AddToColliderList();
     }
     mFlashToggle = 0;
 }
@@ -1048,10 +1048,10 @@ s32 Bosspuku::DrawObject() {
 }
 
 void Bosspuku::NotifyEndRequested() {
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
 }
 
 s32 Bosspuku::Release() {
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     return 1;
 }

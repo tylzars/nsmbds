@@ -159,7 +159,7 @@ BOOL UnkStruct_02177634::func_ov070_02176904(s32 a) {
             s32 v2 = mUnk_854 >> 4;
             UnkStruct_02039208 v3(mPos.x + (data_02080304[v2 * 2 + 1] << 2), mPos.y + (data_02080304[v2 * 2] << 2),
                                   mPos.z + 0x20000);
-            Process *v4 = func_ov000_020a0b64(0x6d, 0, &v3, 0, 0, 0);
+            Process *v4 = CreateWithStartValues(0x6d, 0, &v3, 0, 0, 0);
             if (v4 != 0) {
                 StartSoundId(0x8c, &mPos);
                 ((KeronpaBody *) v4)->func_ov070_02177108(mUnk_854);
@@ -180,7 +180,7 @@ BOOL UnkStruct_02177634::func_ov070_02176808(s32 a) {
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
         mUnk_85a = 0x10;
-        mCollider.func_ov000_020a4658();
+        mCollider.RemoveFromColliderList();
         CreateEmitterAt(0x13, &mPos);
         CreateEmitterAt(0x14, &mPos);
         CreateEmitterAt(0x15, &mPos);
@@ -190,12 +190,12 @@ BOOL UnkStruct_02177634::func_ov070_02176808(s32 a) {
         CreateEmitterAt(0x19, &mPos);
         StartSoundId(0x69, &mPos);
         mCollider.mUnk_14.mUnk_14 = 0;
-        mCollider.mUnk_14.mUnk_08 = 0x12000;
-        mCollider.mUnk_14.mUnk_0c = 0x12000;
+        mCollider.mUnk_14.mHalfWidth = 0x12000;
+        mCollider.mUnk_14.mHalfHeight = 0x12000;
         mFlags = 0x67f0;
         mUnk_2c8 = 0;
     } else if (v1 != -1) {
-        mCollider.func_ov000_020a46bc();
+        mCollider.AddToColliderList();
         mUnk_85a = mUnk_85a - 1;
         if (mUnk_85a == 0) {
             RequestEnd();
@@ -208,7 +208,7 @@ BOOL UnkStruct_02177634::func_ov070_02176770(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mCollider.func_ov000_020a4658();
+        mCollider.RemoveFromColliderList();
         mVelocity.x = 0;
         mVelocity.y = 0x3000;
         mVelocity.z = 0;
@@ -251,8 +251,8 @@ s32 UnkStruct_02177634::TryInitOnCreate() {
     mTargetVelocity.y = 0;
     mTargetVelocity.z = 0;
     mVerticalAcceleration = 0;
-    mCollider.func_ov000_020a47a0(this, &data_ov070_02177444, 0);
-    mCollider.func_ov000_020a46bc();
+    mCollider.SetupCollider(this, &data_ov070_02177444, 0);
+    mCollider.AddToColliderList();
     mKeronpaNsbmdAndNsbca.StartAnimation(0, 0, 0x1000, 0);
     mUnk_859 = 8;
     mUnk_85a = 0x40;

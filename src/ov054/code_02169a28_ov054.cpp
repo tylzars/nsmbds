@@ -208,8 +208,8 @@ void ResolveBlockBottomContact(Block *block, ReactiveObject *other) {
 }
 
 void ResolveBlockColliderContact(UnkStruct_020a4820 *ownCollider, UnkStruct_020a4820 *otherCollider) {
-    ReactiveObject *other = (ReactiveObject *) otherCollider->mUnk_04;
-    Block *block = (Block *) ownCollider->mUnk_04;
+    ReactiveObject *other = (ReactiveObject *) otherCollider->mOwner;
+    Block *block = (Block *) ownCollider->mOwner;
     if (other->mGroup == 1) {
         if (block->mPlayerColliderLatches[other->mOwnerSlot] != 0) {
             return;
@@ -310,7 +310,7 @@ void Block::StartBumpOrFlip() {
             UnkStruct_02039208 emitterPos = mPos;
             emitterPos.y += 0x4000;
             if ((mBounds.mUnk_64 & 0x20000000) != 0) {
-                mBounds.func_ov000_020ab350();
+                mBounds.RemoveFromList();
             } else {
                 AddTransientToPool(22, &emitterPos, 0, 0, contactSlot, 2);
             }
@@ -321,7 +321,7 @@ void Block::StartBumpOrFlip() {
             StartObjectForm(0);
             SetCurrentFunc(&gBlockFallUntilContactFuncEntry);
             if ((mBounds.mUnk_64 & 0x20000000) != 0) {
-                mBounds.func_ov000_020ab350();
+                mBounds.RemoveFromList();
             } else {
                 AddTransientToPool(22, &mPos, 0, 0, contactSlot, 3);
             }
@@ -329,12 +329,12 @@ void Block::StartBumpOrFlip() {
     } else if (bumpKind == 1) {
         SetCurrentFunc(&gBlockBumpUpFuncEntry);
         if ((mBounds.mUnk_64 & 0x20000000) != 0) {
-            mBounds.func_ov000_020ab350();
+            mBounds.RemoveFromList();
         }
     } else if (bumpKind == 2) {
         SetCurrentFunc(&gBlockBumpDownFuncEntry);
         if ((mBounds.mUnk_64 & 0x20000000) != 0) {
-            mBounds.func_ov000_020ab350();
+            mBounds.RemoveFromList();
         }
     }
 }
@@ -370,8 +370,8 @@ void Block::SetupBounds() {
     mBoundsRecord.mUnk_08 = 0x8000;
     mBoundsRecord.mUnk_04 = 0x10000;
     mBoundsRecord.mUnk_0c = 0;
-    mBounds.func_ov000_020ab7b8(this, &mBoundsRecord, 0, 0, &mBoundsScale);
-    mBounds.func_ov000_020ab3b4();
+    mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mBoundsScale);
+    mBounds.AddToList();
 }
 
 void Block::EnterActivateStateAfterTwoContacts() {
@@ -446,7 +446,7 @@ BOOL Block::AdvanceActivate() {
         } else if (mIsUpsideDown == 1) {
             mBoundsRecord.mUnk_0c = 0xc000;
         }
-        mBounds.func_ov000_020ab7b8(this, &mBoundsRecord, 0, 0, &mBoundsScale);
+        mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mBoundsScale);
         mContactFrames = 0;
     } else if (step != -1) {
         AdvanceFall();
@@ -535,8 +535,8 @@ BOOL Block::AdvanceHideUntilFlagClear() {
     if (step == 0) {
         mCurrentFuncStep = step + 1;
         mVisible = 0;
-        mCollider.func_ov000_020a4658();
-        mBounds.func_ov000_020ab350();
+        mCollider.RemoveFromColliderList();
+        mBounds.RemoveFromList();
     } else if (step != -1) {
         if ((mFlagMask & gFlags) == 0) {
             RequestEndAndAdjustEntry(1);
@@ -588,7 +588,7 @@ BOOL Block::AdvanceHoldThenReset() {
         if (holdIndex != 0) {
             mHoldTimer = gHoldTimerStartValues[holdIndex];
         } else {
-            mCollider.func_ov000_020a46bc();
+            mCollider.AddToColliderList();
             mSequenceIndex = 1;
             mSequenceTimer = 2;
             mPlayerColliderLatches[0] = 0;
@@ -596,7 +596,7 @@ BOOL Block::AdvanceHoldThenReset() {
             mHoldTimer = 0;
         }
     } else if (step == -1) {
-        mCollider.func_ov000_020a4658();
+        mCollider.RemoveFromColliderList();
         SetupBounds();
     } else {
         AdvanceFall();
@@ -604,7 +604,7 @@ BOOL Block::AdvanceHoldThenReset() {
             mHoldTimer -= 1;
         }
         if (mHoldTimer == 1) {
-            mCollider.func_ov000_020a46bc();
+            mCollider.AddToColliderList();
             mSequenceIndex = 1;
             mSequenceTimer = 2;
             mPlayerColliderLatches[0] = 0;
@@ -645,7 +645,7 @@ void Block::StartObjectForm(s32 heightOffset) {
         mPos.x -= 0x1000;
     }
     SetupObjectForm();
-    mBounds.func_ov000_020ab3b4();
+    mBounds.AddToList();
     UnkStruct_02039208 emitterPos(mPos.x, mPos.y + 0x8000 + heightOffset, 0x200000);
     CreateEmitterAt(0x76, &emitterPos);
     CreateEmitterAt(0x77, &emitterPos);
@@ -771,15 +771,15 @@ void Block::SetupObjectForm() {
     mCenterOffset.y = 0x8000;
     mCenterOffset.z = 0;
     mUnk_578 = 0x8000;
-    mCollider.func_ov000_020a47a0(this, &gBlockColliderParams, 0);
+    mCollider.SetupCollider(this, &gBlockColliderParams, 0);
     mColliderOffsetX = 0;
     mColliderOffsetY = 0x8000;
     mColliderHalfWidth = 0x8000;
     mColliderHalfHeight = 0x8000;
-    mCollider.mUnk_14.mUnk_00 = mColliderOffsetX;
-    mCollider.mUnk_14.mUnk_04 = mColliderOffsetY;
-    mCollider.mUnk_14.mUnk_08 = mColliderHalfWidth;
-    mCollider.mUnk_14.mUnk_0c = mColliderHalfHeight;
+    mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
+    mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
+    mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
+    mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
     mBoundsScale.x = 0x1000;
     mBoundsScale.y = 0x1000;
     mBoundsScale.z = 0x1000;
@@ -803,9 +803,9 @@ void Block::SetupTileForm() {
     mBoundsRecord.mUnk_10 = ResolveBlockTopContact;
     mBoundsRecord.mUnk_14 = (Unk020abcfcFn) ResolveBlockBottomContact;
     mBoundsRecord.mUnk_18 = (Unk020abcfcFn) ResolveBlockSideContact;
-    mBounds.func_ov000_020ab7b8(this, &mBoundsRecord, 0, 0, &mBoundsScale);
+    mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mBoundsScale);
     mBounds.mUnk_60 = 0x100000;
-    mBounds.func_ov000_020ab3b4();
+    mBounds.AddToList();
 }
 
 BOOL Block::TryEnterStartState() {
@@ -974,7 +974,7 @@ s32 Block::TryInitOnCreate() {
     if (mIsTileKind == 0) {
         mUnk_5e6 = func_ov000_02098798(0);
         SetupObjectForm();
-        mBounds.func_ov000_020ab3b4();
+        mBounds.AddToList();
         return TryEnterStartState();
     }
     mUnk_5e6 = 0x20;
@@ -990,7 +990,7 @@ BOOL Block::AdvanceNormalState() {
     }
     if (mIsTileForm != 0) {
         AdvanceCurrentFuncOrDefault();
-        mBounds.func_ov000_020ab2cc();
+        mBounds.RefreshBounds();
         mHasBottomContact = 0;
         mBottomContactSlotPlayerOne = -1;
         mBottomContactSlotPlayerTwo = -1;
@@ -1000,18 +1000,18 @@ BOOL Block::AdvanceNormalState() {
     } else {
         u8 v1 = 1;
         if (mSecondFlagHandle != 0) {
-            mBounds.func_ov000_020ab350();
+            mBounds.RemoveFromList();
             if ((gFlags & ((u64) 1 << (mSecondFlagHandle - 1))) == 0) {
                 v1 = 0;
                 mVisible = 0;
             } else {
                 mVisible = 1;
-                mBounds.func_ov000_020ab3b4();
+                mBounds.AddToList();
             }
         }
         if (v1 != 0) {
             AdvanceCurrentFuncOrDefault();
-            mBounds.func_ov000_020ab2cc();
+            mBounds.RefreshBounds();
         }
         if (mCurrentFuncEntry == &gBlockFallUntilContactFuncEntry) {
             RequestEndIfOutOfBounds(0);
@@ -1041,6 +1041,6 @@ s32 Block::DrawObject() {
 }
 
 s32 Block::Release() {
-    mBounds.func_ov000_020ab350();
+    mBounds.RemoveFromList();
     return 1;
 }

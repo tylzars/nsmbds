@@ -26,7 +26,7 @@ ColliderObject::ColliderObject() {
 }
 
 ColliderObject::~ColliderObject() {
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
 }
 
 s32 ColliderObject::TryPassExecuteGate() {

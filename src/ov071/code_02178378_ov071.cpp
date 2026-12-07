@@ -122,7 +122,7 @@ void Kabochan::AdvanceCurrentFuncOrDefault(s32 a) {
 }
 
 BOOL Kabochan::TryClaimContactFromPlayer(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
-    if (b->mUnk_04->mGroup != 1) {
+    if (b->mOwner->mGroup != 1) {
         return FALSE;
     }
     return ReactiveObject::TryClaimContactFromPlayer(a, b);
@@ -298,8 +298,8 @@ s32 Kabochan::TryInitOnCreate() {
     mUnk_4cc = 0x1000;
     mUnk_4d0 = 0x120;
     mUnk_1d0.SetBoundsFromObject(this, &data_ov071_021792b0, &data_ov071_021792bc, &data_ov071_021792c8, 0);
-    mCollider.func_ov000_020a47a0(this, &data_ov071_021792d4, 0);
-    mCollider.func_ov000_020a46bc();
+    mCollider.SetupCollider(this, &data_ov071_021792d4, 0);
+    mCollider.AddToColliderList();
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x8000;
     mCenterOffset.z = 0;

@@ -157,12 +157,12 @@ s32 UnkStruct_0216d298::TryInitOnCreate() {
     mUnk_3f4[1] = -v2;
     mUnk_3f4[2] = v1;
     mUnk_3f4[3] = v2;
-    mCollider.func_ov000_020a47a0(this, &data_ov054_0216c088, 0);
-    mCollider.mUnk_14.mUnk_00 = mUnk_3f4[0];
-    mCollider.mUnk_14.mUnk_04 = mUnk_3f4[1];
-    mCollider.mUnk_14.mUnk_08 = mUnk_3f4[2];
-    mCollider.mUnk_14.mUnk_0c = mUnk_3f4[3];
-    mCollider.func_ov000_020a46bc();
+    mCollider.SetupCollider(this, &data_ov054_0216c088, 0);
+    mCollider.mUnk_14.mOffsetX = mUnk_3f4[0];
+    mCollider.mUnk_14.mOffsetY = mUnk_3f4[1];
+    mCollider.mUnk_14.mHalfWidth = mUnk_3f4[2];
+    mCollider.mUnk_14.mHalfHeight = mUnk_3f4[3];
+    mCollider.AddToColliderList();
     SetCurrentFunc(&data_ov054_02171760);
     return 1;
 }

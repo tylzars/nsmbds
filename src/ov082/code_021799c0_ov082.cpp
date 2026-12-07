@@ -96,10 +96,10 @@ BOOL IYukidama::func_ov082_0217a0ac(s32 a) {
                     mUnk_1d0.SetBoundsFromObject(this, (Unk0216c014 *) &mUnk_49c, (Unk0216c014 *) &mUnk_48c,
                                                  (Unk0216c014 *) &mUnk_4ac, 0);
                     s32 v4 = MUL_FIXED12_ROUNDED(mUnk_4cc, 0x7000);
-                    mCollider.mUnk_14.mUnk_08 = v4;
-                    mCollider.mUnk_14.mUnk_0c = v4;
+                    mCollider.mUnk_14.mHalfWidth = v4;
+                    mCollider.mUnk_14.mHalfHeight = v4;
                     mCenterOffset.y = v4;
-                    mCollider.mUnk_14.mUnk_04 = v4;
+                    mCollider.mUnk_14.mOffsetY = v4;
                     mBoundsOffset.mUnk_08 = v4 >> 12;
                 }
             }
@@ -128,8 +128,8 @@ BOOL IYukidama::func_ov082_0217a0ac(s32 a) {
 BOOL func_ov082_02179f7c(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     ReactiveObject *v2;
     u8 v3;
-    ReactiveObject *v1 = (ReactiveObject *) b->mUnk_04;
-    v2 = (ReactiveObject *) a->mUnk_04;
+    ReactiveObject *v1 = (ReactiveObject *) b->mOwner;
+    v2 = (ReactiveObject *) a->mOwner;
     v3 = v2->IsRightOfOther(v1);
     if (v1->mGroup == 1) {
         if (func_ov000_02098dd8(v2->mPos.y, a, v1->mOwnerSlot) != 0) {
@@ -183,13 +183,13 @@ s32 IYukidama::TryInitOnCreate() {
     mUnk_4c0 = 0x8000;
     mUnk_4c4 = 0x7000;
     mUnk_4c8 = 0x7000;
-    mCollider.func_ov000_020a47a0(this, &data_ov082_0217b888, 0);
-    mCollider.mUnk_14.mUnk_00 = mUnk_4bc;
-    mCollider.mUnk_14.mUnk_04 = mUnk_4c0;
-    mCollider.mUnk_14.mUnk_08 = mUnk_4c4;
-    mCollider.mUnk_14.mUnk_0c = mUnk_4c8;
+    mCollider.SetupCollider(this, &data_ov082_0217b888, 0);
+    mCollider.mUnk_14.mOffsetX = mUnk_4bc;
+    mCollider.mUnk_14.mOffsetY = mUnk_4c0;
+    mCollider.mUnk_14.mHalfWidth = mUnk_4c4;
+    mCollider.mUnk_14.mHalfHeight = mUnk_4c8;
     mCollider.mUnk_aa = 1;
-    mCollider.func_ov000_020a46bc();
+    mCollider.AddToColliderList();
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x8000;
     mCenterOffset.z = 0;

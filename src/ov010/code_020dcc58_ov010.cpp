@@ -46,7 +46,7 @@ BOOL VerticalMover::AdvanceHiddenState(s32 funcArgument) {
         func_ov010_020dd03c_inline(this);
         mPos.y = mHomeY;
         mLimitIndex = mStartLimitIndex;
-        mBounds.func_ov000_020ab350();
+        mBounds.RemoveFromList();
     } else if (step != -1) {
         if ((gFlags & mFlagMask) != 0) {
             SetCurrentFunc(&VerticalMover::AdvanceMovingState, 0);
@@ -67,7 +67,7 @@ BOOL VerticalMover::AdvanceMovingState(s32 funcArgument) {
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
         func_ov010_020dcee8_inline(this);
-        mBounds.func_ov000_020ab3b4();
+        mBounds.AddToList();
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;

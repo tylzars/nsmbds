@@ -311,8 +311,8 @@ Process *func_ov010_020f5d1c(void) {
 const u32 gIDokanTextureIndices[6] = {0x12, 0x13, 0x14, 0x15, 6, 8};
 
 void UnkStruct_020a4820::ShiftPlayerAndFlagUpwardContact(UnkStruct_020a4820 *self, UnkStruct_020a4820 *otherCollider) {
-    ReactiveObject *other = (ReactiveObject *) otherCollider->mUnk_04;
-    UnkStruct_021271f0 *owner = (UnkStruct_021271f0 *) self->mUnk_04;
+    ReactiveObject *other = (ReactiveObject *) otherCollider->mOwner;
+    UnkStruct_021271f0 *owner = (UnkStruct_021271f0 *) self->mOwner;
     if (other->mGroup != 1) {
         return;
     }
@@ -416,8 +416,8 @@ s32 UnkStruct_021271f0::TryInitOnCreate() {
     mOffsetDirectionX = (packedParams >> 16) & 0xf;
     mPlayerUpwardContact = 0;
     mOffsetTileFilled = 0;
-    mCollider.func_ov000_020a47a0(this, &data_ov010_02122584, 0);
-    mCollider.func_ov000_020a46bc();
+    mCollider.SetupCollider(this, &data_ov010_02122584, 0);
+    mCollider.AddToColliderList();
     SetCurrentFunc(&gDefaultCurrentFunc);
     mPendingReactions = 1;
     return 1;

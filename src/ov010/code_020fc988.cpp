@@ -2407,10 +2407,10 @@ BOOL SlotPlayer::AdvancePowerGrow() {
         s32 funcArgument = 1;
         SetCurrentFunc(0, 0);
         SetCurrentFunc(func_ov010_02127a48_inline(), (s32) &funcArgument);
-        mUnk_814.mUnk_14.mUnk_08 = 0x12000;
-        mUnk_814.mUnk_14.mUnk_0c = 0x34800;
-        mUnk_814.mUnk_14.mUnk_00 = 0;
-        mUnk_814.mUnk_14.mUnk_04 = 0x34800;
+        mUnk_814.mUnk_14.mHalfWidth = 0x12000;
+        mUnk_814.mUnk_14.mHalfHeight = 0x34800;
+        mUnk_814.mUnk_14.mOffsetX = 0;
+        mUnk_814.mUnk_14.mOffsetY = 0x34800;
         ((Unk020a70a0 *) &mUnk_814)->func_ov000_020a70a0(0x6502800, mFacing, mOwnerSlot, mGroup);
     } else {
         AdvanceAnimation();
@@ -4260,7 +4260,7 @@ BOOL SlotPlayer::func_ov010_0211c434() {
             createPosition.x = currentHorizontal;
             createPosition.y = currentVertical;
             createPosition.z = 0;
-            func_ov000_020a0b64(0x10b, 0, &createPosition, 0, 0, &createdSlot);
+            CreateWithStartValues(0x10b, 0, &createPosition, 0, 0, &createdSlot);
             mPos.y += 0x8000;
             func_020200c4(createdSlot, 1);
             break;
@@ -4516,7 +4516,7 @@ BOOL SlotPlayer::AdvanceGoalPole() {
         default:
             func_020433b0(&mUnk_b68);
             mCollider.mUnk_a4 = 0xff;
-            mCollider.func_ov000_020a46bc();
+            mCollider.AddToColliderList();
             mCollider.mUnk_a6 &= ~1;
             switch (mActionFuncStep) {
                 case 1:
@@ -4741,7 +4741,7 @@ BOOL SlotPlayer::AdvanceTimeUp() {
                 StartSoundStacked(0x152, &mPos);
                 StopSequence(0);
                 u32 createArgument = ComputeCreateArgument(4, mTableSetIndex, 0);
-                func_ov000_020a0b64(0x12, createArgument, 0, 0, 0, 0);
+                CreateWithStartValues(0x12, createArgument, 0, 0, 0, 0);
             }
             break;
         case -1:
@@ -4769,7 +4769,7 @@ BOOL SlotPlayer::func_ov010_0211b32c() {
             } else {
                 createArgument = ComputeCreateArgument(6, mTableSetIndex ^ 1, 0);
             }
-            func_ov000_020a0b64(0x12, createArgument, 0, 0, 0, 0);
+            CreateWithStartValues(0x12, createArgument, 0, 0, 0, 0);
             break;
         case -1:
             break;
@@ -10344,11 +10344,12 @@ BOOL SlotPlayer::AdvanceSlip() {
                         break;
                 }
                 s32 v11 = MUL_FIXED12_ROUNDED(v9->mUnk_04, mPowerScale);
-                mUnk_814.mUnk_14.mUnk_00 = data_ov011_0212e230[mFacing] * MUL_FIXED12_ROUNDED(v9->mUnk_00, mPowerScale);
-                mUnk_814.mUnk_14.mUnk_04 = v11;
+                mUnk_814.mUnk_14.mOffsetX =
+                    data_ov011_0212e230[mFacing] * MUL_FIXED12_ROUNDED(v9->mUnk_00, mPowerScale);
+                mUnk_814.mUnk_14.mOffsetY = v11;
                 s32 v15 = MUL_FIXED12_ROUNDED(v9->mUnk_0c, mPowerScale);
-                mUnk_814.mUnk_14.mUnk_08 = MUL_FIXED12_ROUNDED(v9->mUnk_08, mPowerScale);
-                mUnk_814.mUnk_14.mUnk_0c = v15;
+                mUnk_814.mUnk_14.mHalfWidth = MUL_FIXED12_ROUNDED(v9->mUnk_08, mPowerScale);
+                mUnk_814.mUnk_14.mHalfHeight = v15;
                 mUnk_814.mUnk_14.mUnk_11 = 5;
                 func_ov010_020ff684();
                 if (func_ov010_0210efdc_inline1(mPower, 3)) {
@@ -11248,11 +11249,11 @@ BOOL SlotPlayer::func_ov010_0210d044() {
                 return 1;
             }
             if (v1 < 24) {
-                mUnk_814.mUnk_14.mUnk_00 = v2;
-                mUnk_814.mUnk_14.mUnk_04 = v3;
+                mUnk_814.mUnk_14.mOffsetX = v2;
+                mUnk_814.mUnk_14.mOffsetY = v3;
                 s32 v8 = mPowerScale;
-                mUnk_814.mUnk_14.mUnk_08 = MUL_FIXED12_ROUNDED(data_ov010_021227ac[2], v8);
-                mUnk_814.mUnk_14.mUnk_0c = MUL_FIXED12_ROUNDED(data_ov010_021227ac[3], v8);
+                mUnk_814.mUnk_14.mHalfWidth = MUL_FIXED12_ROUNDED(data_ov010_021227ac[2], v8);
+                mUnk_814.mUnk_14.mHalfHeight = MUL_FIXED12_ROUNDED(data_ov010_021227ac[3], v8);
                 mUnk_814.mUnk_14.mUnk_11 = 9;
                 mUnk_7bc = 0;
                 func_ov010_020ff638();
@@ -12675,8 +12676,8 @@ static inline BOOL func_ov010_02109614_inline3(SlotPlayer *a) {
 }
 
 void UnkStruct_020a4820::ResolveSlotObjectContact(UnkStruct_020a4820 *self, UnkStruct_020a4820 *otherCollider) {
-    SlotPlayer *firstObject = (SlotPlayer *) self->mUnk_04;
-    SlotPlayer *secondObject = (SlotPlayer *) otherCollider->mUnk_04;
+    SlotPlayer *firstObject = (SlotPlayer *) self->mOwner;
+    SlotPlayer *secondObject = (SlotPlayer *) otherCollider->mOwner;
     if (!func_ov010_02109614_inline1(secondObject->mGroup, 1)) {
         otherCollider->mUnk_a7 = firstObject->mOwnerSlot;
     }
@@ -12944,7 +12945,7 @@ static inline BOOL func_ov010_02109180_inline(s32 a, s32 b) {
 void NopContactCallback(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {}
 
 void SlotPlayer::SetNopContactCallback() {
-    mUnk_814.mUnk_14.mUnk_18 = NopContactCallback;
+    mUnk_814.mUnk_14.mContactCallback = NopContactCallback;
 }
 
 void SlotPlayer::AdvanceVelocity() {
@@ -13253,14 +13254,14 @@ void SlotPlayer::RefreshColliderFromPowerTable() {
         s32 powerScale = mPowerScale;
         s32 v3 = MUL_FIXED12_ROUNDED(data_ov010_0212afa8.mUnk_08, powerScale);
         s32 v4 = MUL_FIXED12_ROUNDED(data_ov010_0212afa8.mUnk_04, powerScale);
-        mCollider.mUnk_14.mUnk_08 = v4;
-        mCollider.mUnk_14.mUnk_0c = v3;
+        mCollider.mUnk_14.mHalfWidth = v4;
+        mCollider.mUnk_14.mHalfHeight = v3;
     } else {
         const Unk0200ace4 *v5 = tableRow->mUnk_08;
         s32 v6 = v5->mUnk_0c;
         s32 v7 = v5->mUnk_08;
-        mCollider.mUnk_14.mUnk_08 = v7;
-        mCollider.mUnk_14.mUnk_0c = v6;
+        mCollider.mUnk_14.mHalfWidth = v7;
+        mCollider.mUnk_14.mHalfHeight = v6;
     }
 }
 
@@ -13344,8 +13345,8 @@ void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
             }
             mUnk_95c.mUnk_04 = c;
             mUnk_95c.mUnk_08 = d;
-            mCollider.mUnk_14.mUnk_08 = e;
-            mCollider.mUnk_14.mUnk_0c = f;
+            mCollider.mUnk_14.mHalfWidth = e;
+            mCollider.mUnk_14.mHalfHeight = f;
             break;
         }
         case 74:
@@ -13421,8 +13422,8 @@ void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
             }
             mUnk_95c.mUnk_04 = c;
             mUnk_95c.mUnk_08 = d;
-            mCollider.mUnk_14.mUnk_08 = e;
-            mCollider.mUnk_14.mUnk_0c = f;
+            mCollider.mUnk_14.mHalfWidth = e;
+            mCollider.mUnk_14.mHalfHeight = f;
             break;
         }
         default: {
@@ -13523,13 +13524,13 @@ void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
     if (func_ov010_02107e44_inline1(mPower, 3) && mPrevPower != 3) {
         ApproachTargetValueByFraction(&mUnk_95c.mUnk_04, c, 0x100, 0x4000, 0x100);
         ApproachTargetValueByFraction(&mUnk_95c.mUnk_08, d, 0x100, 0x4000, 0x100);
-        ApproachTargetValueByFraction(&mCollider.mUnk_14.mUnk_08, e, 0x100, 0x4000, 0x100);
-        ApproachTargetValueByFraction(&mCollider.mUnk_14.mUnk_0c, f, 0x100, 0x4000, 0x100);
+        ApproachTargetValueByFraction(&mCollider.mUnk_14.mHalfWidth, e, 0x100, 0x4000, 0x100);
+        ApproachTargetValueByFraction(&mCollider.mUnk_14.mHalfHeight, f, 0x100, 0x4000, 0x100);
     } else {
         mUnk_95c.mUnk_04 = c;
         mUnk_95c.mUnk_08 = d;
-        mCollider.mUnk_14.mUnk_08 = e;
-        mCollider.mUnk_14.mUnk_0c = f;
+        mCollider.mUnk_14.mHalfWidth = e;
+        mCollider.mUnk_14.mHalfHeight = f;
     }
     switch (mAnimationIndex) {
         case 74:
@@ -13538,13 +13539,13 @@ void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
         case 77:
         case 78:
         case 121:
-            mCollider.mUnk_14.mUnk_00 = mUnk_2c4.mNodeMatrices[5].mRows[3].x - mPos.x;
-            mCollider.mUnk_14.mUnk_04 = mUnk_2c4.mNodeMatrices[5].mRows[3].y - mPos.y;
+            mCollider.mUnk_14.mOffsetX = mUnk_2c4.mNodeMatrices[5].mRows[3].x - mPos.x;
+            mCollider.mUnk_14.mOffsetY = mUnk_2c4.mNodeMatrices[5].mRows[3].y - mPos.y;
             break;
         default:
             v3 = func_0200b288(&mUnk_95c, mSlopeTiltAngle);
-            mCollider.mUnk_14.mUnk_00 = v3.mUnk_04;
-            mCollider.mUnk_14.mUnk_04 = v3.mUnk_08;
+            mCollider.mUnk_14.mOffsetX = v3.mUnk_04;
+            mCollider.mUnk_14.mOffsetY = v3.mUnk_08;
             break;
     }
     s32 h, i, j;
@@ -16933,8 +16934,8 @@ void SlotPlayer::ResetState() {
     mUnk_b98 = 0;
     mUnk_1d0.ResetBounds();
     s32 v4 = mPowerScale;
-    mUnk_95c.mUnk_04 = MUL_FIXED12_ROUNDED(data_ov010_0212288c.mUnk_00, v4);
-    mUnk_95c.mUnk_08 = MUL_FIXED12_ROUNDED(data_ov010_0212288c.mUnk_04, v4);
+    mUnk_95c.mUnk_04 = MUL_FIXED12_ROUNDED(data_ov010_0212288c.mOffsetX, v4);
+    mUnk_95c.mUnk_08 = MUL_FIXED12_ROUNDED(data_ov010_0212288c.mOffsetY, v4);
     RefreshCollidersByAnimation(0);
     mUnk_1d0.mPrevPos.mUnk_04 = mUnk_1d0.mPosition->x;
     mUnk_1d0.mPrevPos.mUnk_08 = mUnk_1d0.mPosition->y;
@@ -17197,9 +17198,9 @@ s32 SlotPlayer::TryInitOnCreate() {
             v1->func_ov010_02103074(0);
             break;
     }
-    v1->mCollider.func_ov000_020a47a0(this, &data_ov010_0212288c, 0);
-    v1->mCollider.func_ov000_020a46bc();
-    mUnk_814.func_ov000_020a47a0(this, &data_ov010_021228a8, 0);
+    v1->mCollider.SetupCollider(this, &data_ov010_0212288c, 0);
+    v1->mCollider.AddToColliderList();
+    mUnk_814.SetupCollider(this, &data_ov010_021228a8, 0);
     mUnk_8c4.SetObjectAndLayer(this, 0);
     v1->mLifeRemoved = 0;
     mPathProgressTracker.InitForOwner((ReactiveObject *) this);
@@ -17237,7 +17238,7 @@ BOOL SlotPlayer::TryStartTimeUp() {
                 SetActionFunc(func_ov010_021278d8_inline(), 0);
             } else {
                 SetActionFunc(func_ov010_02127aa0_inline(), 0);
-                func_ov000_020a0b64(0x12, ComputeCreateArgument(3, mTableSetIndex, 0), 0, 0, 0, 0);
+                CreateWithStartValues(0x12, ComputeCreateArgument(3, mTableSetIndex, 0), 0, 0, 0, 0);
             }
             return 1;
         }
@@ -17270,7 +17271,7 @@ void SlotPlayer::func_ov010_020ff6d0() {
         mUnk_1d0.mDepthFilter = 1;
         mUnk_288.mUnk_30 = 1;
     }
-    mCollider.func_ov000_020a46bc();
+    mCollider.AddToColliderList();
 }
 
 static inline BOOL IsGiantForEmitters(SlotPlayer *a) {
@@ -17555,7 +17556,7 @@ void SlotPlayer::CreateEmittersOnSurfaceBitFlip() {
                         break;
                 }
                 groundPos.y = groundPos.y - 0x8000;
-                func_ov000_020a0b64(0x12e, 0, &groundPos, 0, &sizeArgument, 0);
+                CreateWithStartValues(0x12e, 0, &groundPos, 0, &sizeArgument, 0);
                 if (mPower == 4) {
                     StartSoundStacked(0x165, &mPos);
                 } else {
@@ -17693,7 +17694,7 @@ void SlotPlayer::func_ov010_020fe118() {
                     CreateEmitterAt(0x10e, &emitterPos);
                     CreateEmitterAt(0x10f, &emitterPos);
                     CreateEmitterAt(0x113, &emitterPos);
-                    func_ov000_020a0b64(0x12e, 0, &emitterPos, 0, &sizeArgument, 0);
+                    CreateWithStartValues(0x12e, 0, &emitterPos, 0, &sizeArgument, 0);
                     if (data_ov000_020cace0[mOwnerSlot] == 1) {
                         func_ov054_021646e0(mPos.x, 2);
                     }
@@ -18044,7 +18045,7 @@ BOOL SlotPlayer::AdvanceOnExecute() {
         ClearHorizontalInputBits();
     }
     AdvanceInputFrameCounters();
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     mUnk_774 = 0;
     if (mUnk_af4 != 0) {
         if (mUnk_af4 < 0) {

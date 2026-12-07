@@ -86,7 +86,7 @@ void UnkStruct_021416c4::func_ov025_0213cc8c(SlotPlayer *a, s32 b) {
     }
     mUnk_438 = v5;
     v1.y = -0x20000 - (gViewTop[v3] + (v5 << 16));
-    Process *v6 = func_ov000_020a0b64(0x1c, mUnk_43b | 0x80000000 | v4 << 12, &v1, 0, 0, 0);
+    Process *v6 = CreateWithStartValues(0x1c, mUnk_43b | 0x80000000 | v4 << 12, &v1, 0, 0, 0);
     if (v6 != 0) {
         mUnk_3f4[b] = v6->mId;
         c = gViewTop[v3];
@@ -221,7 +221,7 @@ void UnkStruct_021416c4::func_ov025_0213c7ec(SlotPlayer *a) {
     mUnk_430 = mUnk_430 | (1 << v7);
     mUnk_42a = mUnk_42a | (1 << v8);
     v2.y = -0x20000 - (gViewTop[v3] + (v7 << 16));
-    Process *v10 = func_ov000_020a0b64(0x1c, mUnk_43b | (v11 << 31) | (v9 << 12), &v2, 0, 0, 0);
+    Process *v10 = CreateWithStartValues(0x1c, mUnk_43b | (v11 << 31) | (v9 << 12), &v2, 0, 0, 0);
     if (v10 != 0) {
         v2.x = gViewLeft[v3] + 0x80000;
         v2.y = -0x10000 - gViewTop[v3];
@@ -272,7 +272,7 @@ void UnkStruct_021416c4::func_ov025_0213c628(SlotPlayer *a, SlotPlayer *b, u8 c)
             v2.x = gViewLeft[v5] + gViewWidth[v5] + 0x8000;
         }
     }
-    Process *v7 = func_ov000_020a0b64(0x1c, mUnk_43b | (v1 << 31), &v2, 0, 0, 0);
+    Process *v7 = CreateWithStartValues(0x1c, mUnk_43b | (v1 << 31), &v2, 0, 0, 0);
     if (v7 != 0) {
         v2.x = gViewLeft[v4] + 0x80000;
         v2.y = -0x10000 - gViewTop[v4];

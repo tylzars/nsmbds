@@ -60,7 +60,7 @@ void WAwa::AdvanceCurrentFuncOrDefault() {
 }
 
 void WAwa::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
-    UnkStruct_020a0edc *v1 = a->mUnk_04;
+    UnkStruct_020a0edc *v1 = a->mOwner;
     UnkStruct_02039208 *v10 = &v1->mPos;
     UnkStruct_02039208 v2 = *v10;
     UnkStruct_02039208 *v11 = &b->mPos;
@@ -236,7 +236,7 @@ BOOL WAwa::func_ov110_02189efc() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mCollider.func_ov000_020a4658();
+        mCollider.RemoveFromColliderList();
         mScale.x = 0x1000;
         mScale.y = 0x1000;
         mScale.z = 0x1000;
@@ -273,7 +273,7 @@ BOOL WAwa::func_ov110_02189de0() {
         mScale.y = 0;
         mScale.z = 0;
     } else if (v1 == -1) {
-        mCollider.func_ov000_020a46bc();
+        mCollider.AddToColliderList();
     } else {
         mScale.x += 0x400;
         if (mScale.x >= 0x1000) {
@@ -309,9 +309,9 @@ s32 WAwa::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mCollider.func_ov000_020a47a0(this, &data_ov110_0218a724, 0);
+    mCollider.SetupCollider(this, &data_ov110_0218a724, 0);
     mCollider.mUnk_aa = 1;
-    mCollider.func_ov000_020a46bc();
+    mCollider.AddToColliderList();
     mUnk_484.mUnk_04 = 0;
     mUnk_484.mUnk_08 = 0;
     mUnk_490.mUnk_04 = 0;

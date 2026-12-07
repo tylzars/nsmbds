@@ -242,7 +242,7 @@ s32 Dossun::TryInitOnCreate() {
     mUnk_4e4 = 0;
     mUnk_4e8 = mUnk_08 & 0xf;
     if (mKindNumber == 0x25) {
-        mCollider.func_ov000_020a47a0(this, &data_ov024_0213f1f8, 0);
+        mCollider.SetupCollider(this, &data_ov024_0213f1f8, 0);
         mUnk_1d0.SetBoundsFromObject(this, &data_ov024_0213f1d8, &data_ov024_0213f1e8, 0, 0);
         mScale.x = 0xb33;
         mScale.y = 0xb33;
@@ -262,7 +262,7 @@ s32 Dossun::TryInitOnCreate() {
         mUnk_4d0.mUnk_04 = -0x1f000;
         mUnk_4d0.mUnk_08 = 0x1f000;
         mUnk_4dc = 0x1000;
-        mCollider.func_ov000_020a47a0(this, &data_ov024_0213f214, 0);
+        mCollider.SetupCollider(this, &data_ov024_0213f214, 0);
         mUnk_1d0.SetBoundsFromObject(this, &mUnk_4d0, &data_ov024_0213f1c8, 0, 0);
         mScale.x = 0x1666;
         mScale.y = 0x1666;
@@ -271,7 +271,7 @@ s32 Dossun::TryInitOnCreate() {
         mCenterOffset.y = 0x24000;
         mCenterOffset.z = 0;
     }
-    mCollider.func_ov000_020a46bc();
+    mCollider.AddToColliderList();
     mUnk_49d = 0xff;
     mUnk_49c = 0;
     mUnk_484.mUnk_04 = 0;

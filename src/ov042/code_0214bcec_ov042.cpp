@@ -315,7 +315,7 @@ BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
         mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
         mSlotContactBlockRemaining[mOwnerSlot] = 10;
         mCollider.mUnk_14.mUnk_11 = 10;
-        mCollider.mUnk_14.mUnk_18 = (Unk020a4820Fn) ResolveSlidingContact;
+        mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) ResolveSlidingContact;
         StartSoundId(0x70, &mPos);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step == -1) {
@@ -323,7 +323,7 @@ BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
         mSpeedPerCall = 0;
         mTargetVelocity.x = 0;
         mCollider.mUnk_14.mUnk_11 = 0;
-        mCollider.mUnk_14.mUnk_18 = (Unk020a4820Fn) func_ov000_02098c78;
+        mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) func_ov000_02098c78;
     } else {
         ApproachTargetVelocityX();
         AdvanceVelocityY();
@@ -360,7 +360,7 @@ void Bombhei::StartBeingCarried() {
     mBombheiNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
     mCollider.mUnk_14.mUnk_12 = mCollider.mUnk_14.mUnk_12 | 0x100;
     mCollider.mUnk_14.mUnk_11 = 10;
-    mCollider.mUnk_14.mUnk_18 = func_ov000_0209997c;
+    mCollider.mUnk_14.mContactCallback = func_ov000_0209997c;
 }
 
 void Bombhei::StopBeingCarried() {
@@ -372,7 +372,7 @@ void Bombhei::StopBeingCarried() {
 void Bombhei::StartBeingThrown() {
     ReactiveObject::StartBeingThrown();
     mCollider.mUnk_14.mUnk_11 = 0;
-    mCollider.mUnk_14.mUnk_18 = (Unk020a4820Fn) ResolveMovingContact;
+    mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) ResolveMovingContact;
 }
 
 void Bombhei::StopBeingThrown() {
@@ -384,7 +384,7 @@ BOOL Bombhei::AdvanceBeingCarriedState() {
     if (TryExpireFuse() != 0) {
         mFacing = GetObjectBySlot(mOwnerSlot)->mFacing;
         if (func_ov000_0209ff98() != 0) {
-            mCollider.func_ov000_020a4658();
+            mCollider.RemoveFromColliderList();
             StartSoundId(0x70, &mPos);
             AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
             StartDefeatedFlight(0, 0x3000, -0x300, 0);
@@ -422,13 +422,13 @@ BOOL Bombhei::AdvanceMoveAndReverseAtWalls() {
     if (step == 0) {
         StartSoundId(0x70, &mPos);
         mChainCount = 0;
-        mCollider.mUnk_14.mUnk_18 = (Unk020a4820Fn) ResolveMovingContact;
+        mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) ResolveMovingContact;
         mVerticalAcceleration = -0x300;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step == -1) {
         mChainCount = 0;
         mCollider.mUnk_14.mUnk_12 = mCollider.mUnk_14.mUnk_12 & ~0x140;
-        mCollider.mUnk_14.mUnk_18 = (Unk020a4820Fn) func_ov000_02098c78;
+        mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) func_ov000_02098c78;
     } else {
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -471,7 +471,7 @@ BOOL Bombhei::AdvanceExplodeAndBreakTiles() {
         mExplosionFrames = 0;
         mColliderStartTimer = 1;
         mCollider.mUnk_14.mUnk_12 = 0;
-        mCollider.mUnk_14.mUnk_18 = 0;
+        mCollider.mUnk_14.mContactCallback = 0;
         mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
         mPos.y = mPos.y + 0x8000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -484,11 +484,11 @@ BOOL Bombhei::AdvanceExplodeAndBreakTiles() {
             mCollider.mUnk_14.mUnk_11 = 10;
             mCollider.mUnk_14.mUnk_12 = mCollider.mUnk_14.mUnk_12 | 0x1b3;
             mCollider.mUnk_14.mUnk_14 = 0;
-            mCollider.mUnk_14.mUnk_00 = 0;
-            mCollider.mUnk_14.mUnk_04 = 0;
-            mCollider.mUnk_14.mUnk_08 = 0x12000;
-            mCollider.mUnk_14.mUnk_0c = 0x12000;
-            mCollider.mUnk_14.mUnk_18 = (Unk020a4820Fn) ResolveExplosionContact;
+            mCollider.mUnk_14.mOffsetX = 0;
+            mCollider.mUnk_14.mOffsetY = 0;
+            mCollider.mUnk_14.mHalfWidth = 0x12000;
+            mCollider.mUnk_14.mHalfHeight = 0x12000;
+            mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) ResolveExplosionContact;
         }
         u16 offsetIndex = mExplosionFrames;
         if (offsetIndex < 9) {
@@ -539,8 +539,8 @@ BOOL Bombhei::AdvanceWhileCarried() {
         mBombheiNsbmdAndNsbca.StartAnimation(2, 0, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step == -1) {
-        mCollider.func_ov000_020a47a0(this, &gBombheiColliderParams, 0);
-        mCollider.func_ov000_020a46bc();
+        mCollider.SetupCollider(this, &gBombheiColliderParams, 0);
+        mCollider.AddToColliderList();
         mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
     } else {
         if (mIsCarried == 0) {
@@ -558,8 +558,8 @@ BOOL Bombhei::AdvanceMoveFromParamVelocity() {
     if (step == 0) {
         u8 kindBits = mUnk_08 & 3;
         mBombheiNsbmdAndNsbca.StartAnimation(1, 0, 0x800, 0);
-        mCollider.func_ov000_020a47a0(this, &gBombheiColliderParams, 0);
-        mCollider.func_ov000_020a46bc();
+        mCollider.SetupCollider(this, &gBombheiColliderParams, 0);
+        mCollider.AddToColliderList();
         if ((kindBits & 2) != 0) {
             mFacing = (kindBits & 1) ^ 1;
         } else {
@@ -587,7 +587,7 @@ BOOL Bombhei::AdvanceMoveFromParamVelocity() {
 }
 
 void Bombhei::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     ReactiveObject::StartDefeatedFlight(a, b, c, d);
 }
 
@@ -628,14 +628,14 @@ s32 Bombhei::TryInitOnCreate() {
     } else if ((t & 0x20000000) != 0) {
         mHasCreatorBit = 1;
         mStartTimer = 5;
-        mCollider.func_ov000_020a47a0(this, &gBombheiColliderParams, 0);
-        mCollider.func_ov000_020a46bc();
+        mCollider.SetupCollider(this, &gBombheiColliderParams, 0);
+        mCollider.AddToColliderList();
         SetCurrentFunc(func_ov042_0214bcec_inline3(), 0);
     } else {
         mFacing = func_ov000_0209acd4(this, &mPos);
         mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
-        mCollider.func_ov000_020a47a0(this, &gBombheiColliderParams, 0);
-        mCollider.func_ov000_020a46bc();
+        mCollider.SetupCollider(this, &gBombheiColliderParams, 0);
+        mCollider.AddToColliderList();
         SetCurrentFunc(func_ov042_0214bcec_inline4(), 0);
     }
     return 1;
@@ -850,8 +850,8 @@ void Bombhei::ReactToGroundPoundDive() {
 }
 
 void ResolveExplosionContact(UnkStruct_020a4820 *ownCollider, UnkStruct_020a4820 *otherCollider) {
-    Bombhei *bomb = (Bombhei *) ownCollider->mUnk_04;
-    ReactiveObject *other = (ReactiveObject *) otherCollider->mUnk_04;
+    Bombhei *bomb = (Bombhei *) ownCollider->mOwner;
+    ReactiveObject *other = (ReactiveObject *) otherCollider->mOwner;
     u8 side = bomb->IsLeftOfOther(other);
     UnkStruct_020391e8 *ownPointPtr = &ownCollider->mUnk_30;
     UnkStruct_020391e8 *otherPointPtr = &otherCollider->mUnk_30;
@@ -900,8 +900,8 @@ void ResolveExplosionContact(UnkStruct_020a4820 *ownCollider, UnkStruct_020a4820
 }
 
 void ResolveMovingContact(UnkStruct_020a4820 *ownCollider, UnkStruct_020a4820 *otherCollider) {
-    Bombhei *bomb = (Bombhei *) ownCollider->mUnk_04;
-    ReactiveObject *other = (ReactiveObject *) otherCollider->mUnk_04;
+    Bombhei *bomb = (Bombhei *) ownCollider->mOwner;
+    ReactiveObject *other = (ReactiveObject *) otherCollider->mOwner;
     u8 side = bomb->IsLeftOfOther(other);
     UnkStruct_020391e8 *ownPointPtr = &ownCollider->mUnk_30;
     UnkStruct_020391e8 *otherPointPtr;
@@ -978,8 +978,8 @@ void ResolveMovingContact(UnkStruct_020a4820 *ownCollider, UnkStruct_020a4820 *o
 }
 
 void ResolveSlidingContact(UnkStruct_020a4820 *ownCollider, UnkStruct_020a4820 *otherCollider) {
-    Bombhei *bomb = (Bombhei *) ownCollider->mUnk_04;
-    ReactiveObject *other = (ReactiveObject *) otherCollider->mUnk_04;
+    Bombhei *bomb = (Bombhei *) ownCollider->mOwner;
+    ReactiveObject *other = (ReactiveObject *) otherCollider->mOwner;
     u8 side = bomb->IsLeftOfOther(other);
     UnkStruct_020391e8 *ownPointPtr = &ownCollider->mUnk_30;
     UnkStruct_020391e8 *otherPointPtr = &otherCollider->mUnk_30;
@@ -1074,7 +1074,7 @@ BOOL Bombhei::ResetStateValueAndStartExplode() {
 }
 
 Process *CreateBombheiByKind(UnkStruct_02039208 *position, s32 kind) {
-    return func_ov000_020a0b64(0x23, kind == 0 ? 0x80000000 : 0x20000000, position, 0, 0, 0);
+    return CreateWithStartValues(0x23, kind == 0 ? 0x80000000 : 0x20000000, position, 0, 0, 0);
 }
 
 inline Bombhei::~Bombhei() {}

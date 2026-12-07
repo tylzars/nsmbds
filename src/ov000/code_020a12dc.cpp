@@ -282,8 +282,8 @@ s32 CourseScene::Release() {
     data_02085aa4 = -1;
     data_02085aa8 = -1;
     data_02085a98 = 0;
-    func_ov000_020a03ac(0);
-    func_ov000_020a3d78(0);
+    SetWrapLevel(0);
+    InitOverlapFuncs(0);
     SetHandler(0);
     func_ov000_020acce4(0);
     data_02085b18 = 0;
@@ -871,14 +871,14 @@ void CourseScene::AdvanceCourseEndState() {
         data_ov000_020ca8c0 &= ~0x400;
         UnkStruct_02039208 v2(0x80, data_ov000_020c6ddc[GetCurrentSlotObject()->ComputeScaleLevel()].mUnk_08, 0);
         if (data_ov000_020ca8c0 & (1 << gCurrentSlot)) {
-            func_ov000_020a0b64(0x12, ComputeCreateArgument(1, GetSlotCharacter(gCurrentSlot), 0), &v2, 0, 0, 0);
+            CreateWithStartValues(0x12, ComputeCreateArgument(1, GetSlotCharacter(gCurrentSlot), 0), &v2, 0, 0, 0);
         }
     }
     if (data_ov000_020ca8c0 & 0x10000) {
         data_ov000_020ca8c0 &= ~0x10000;
         UnkStruct_02039208 v3(0x80, data_ov000_020c6ddc[GetCurrentSlotObject()->ComputeScaleLevel()].mUnk_09, 0);
         if (!(data_ov000_020ca8c0 & (1 << gCurrentSlot))) {
-            func_ov000_020a0b64(0x12, ComputeCreateArgument(2, GetSlotCharacter(gCurrentSlot), 0), &v3, 0, 0, 0);
+            CreateWithStartValues(0x12, ComputeCreateArgument(2, GetSlotCharacter(gCurrentSlot), 0), &v3, 0, 0, 0);
         }
     }
     if (data_ov000_020ca8c0 & 0x10) {

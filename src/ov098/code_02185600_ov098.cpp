@@ -209,7 +209,7 @@ BOOL UnkStruct_021894a8::ResolveStrikeAndBreak() {
         }
         mCurve.func_ov010_020cd5c8();
         mIsHidden = 1;
-        mBounds.func_ov000_020ab350();
+        mBounds.RemoveFromList();
         SetCurrentFunc(&gCurveBrokenFuncEntry);
         func_ov000_0209eefc(mPos.x, mPos.y, breakCode, 0, 1, mStrikerSlot, gCurveBreakValues[mIsUsed]);
         func_020200d4(mStrikerSlot, 10);
@@ -355,10 +355,10 @@ s32 UnkStruct_021894a8::TryInitOnCreate() {
     mBoundsScale.x = mScale.x;
     mBoundsScale.y = mScale.y;
     mBoundsScale.z = mScale.z;
-    mBounds.func_ov000_020ab7b8(this, &gCurveBoundsRecord, 0, 0, &mBoundsScale);
+    mBounds.InitFromRecord(this, &gCurveBoundsRecord, 0, 0, &mBoundsScale);
     mBounds.mUnk_60 = 0x80000;
     mBounds.mUnk_6b = 0x10;
-    mBounds.func_ov000_020ab3b4();
+    mBounds.AddToList();
     if (startedCount == 0) {
         SetCurrentFunc(&gCurveInitialFuncEntry);
     } else {
@@ -378,7 +378,7 @@ BOOL UnkStruct_021894a8::AdvanceNormalState() {
     mPos.y = endOffset.mUnk_08 + mCurveStartPos.y - 0x7000;
     AdvanceCurrentFuncOrDefault();
     UpdateContentOffsetAndPos();
-    mBounds.func_ov000_020ab2cc();
+    mBounds.RefreshBounds();
     mIsVerticalContact = 0;
     mSideContactCode = 0;
     mStrikeKind = 0;
@@ -415,7 +415,7 @@ s32 UnkStruct_021894a8::DrawObject() {
 }
 
 s32 UnkStruct_021894a8::Release() {
-    mBounds.func_ov000_020ab350();
+    mBounds.RemoveFromList();
     return TRUE;
 }
 

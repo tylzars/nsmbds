@@ -55,7 +55,7 @@ void Gamaguchi::AdvanceCurrentFuncOrDefault() {
 
 void Gamaguchi::func_ov080_0217d0dc() {
     UnkStruct_02039208 v1(mPos.x, mPos.y + 0x8000, 0);
-    func_ov000_020a0b64(0x42, 3, &v1, 0, 0, 0);
+    CreateWithStartValues(0x42, 3, &v1, 0, 0, 0);
 }
 
 static inline BOOL func_ov080_0217c5f8_inline(Unk0217bff0Fn *a, Unk0217bff0Fn *b) {
@@ -118,7 +118,7 @@ void Gamaguchi::ReactToGroundPoundDive() {
     func_ov080_0217c32c_inline(this, 0x6c);
     func_ov080_0217c32c_inline(this, 0x6d);
     mDefeated = 1;
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     SlotPlayer *v3 = GetObjectBySlot(mOwnerSlot);
     UnkStruct_02039208 v4 = ComputeVectorSum(&mPos, &mCenterOffset);
     if (v3->mUnk_7b7 < 10) {
@@ -421,8 +421,8 @@ s32 Gamaguchi::TryInitOnCreate() {
     mScale.y = 0x1800;
     mScale.z = 0x1800;
     mUnk_1d0.SetBoundsFromObject(this, &data_ov080_0217d328, &data_ov080_0217d310, &data_ov080_0217d31c, 0);
-    mCollider.func_ov000_020a47a0(this, &data_ov080_0217d344, 0);
-    mCollider.func_ov000_020a46bc();
+    mCollider.SetupCollider(this, &data_ov080_0217d344, 0);
+    mCollider.AddToColliderList();
     mUnk_4a0.mUnk_04 = 0;
     mUnk_4a0.mUnk_08 = 0x10000;
     mUnk_4ac.mUnk_04 = 0;

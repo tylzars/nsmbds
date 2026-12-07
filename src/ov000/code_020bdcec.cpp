@@ -662,7 +662,7 @@ void SubScreenPanel::func_ov000_020bf530(s32 b) {
     u32 c;
     v1.x = mUnk_10[b] & func_ov000_020bf530_inline();
     v1.y = mUnk_18[b];
-    func_ov000_020a0b64(mUnk_38[b], mUnk_3c[b], &v1, 0, 0, 0);
+    CreateWithStartValues(mUnk_38[b], mUnk_3c[b], &v1, 0, 0, 0);
     func_02020250(b, 0);
     data_ov000_020cc14c[b].mUnk_04 = data_ov000_020cc164[0].mUnk_04;
     c = data_ov000_020cc164[0].mUnk_08;
@@ -808,7 +808,7 @@ void func_ov000_020bf150(s32 a) {
             i = 4;
         }
     }
-    func_ov000_020a0b64(data_ov000_020c2d7c[i], data_ov000_020c2dbc[i] | (a & 1) << 16, &v6, 0, 0, 0);
+    CreateWithStartValues(data_ov000_020c2d7c[i], data_ov000_020c2dbc[i] | (a & 1) << 16, &v6, 0, 0, 0);
     StartSoundId(0x17e, 0);
 }
 

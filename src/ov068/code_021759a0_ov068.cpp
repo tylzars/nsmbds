@@ -309,7 +309,7 @@ BOOL UnkStruct_02179194::AdvanceBeingCarriedState() {
     if (func_ov068_02176a84() != 0) {
         mFacing = (GetObjectBySlot(mOwnerSlot))->mFacing;
         if (func_ov000_0209ff98() != 0) {
-            mCollider.func_ov000_020a4658();
+            mCollider.RemoveFromColliderList();
             StartSoundId(0x70, &mPos);
             AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
             StartDefeatedFlight(0, 0x3000, -0x300, 0);
@@ -486,8 +486,8 @@ s32 UnkStruct_02179194::TryInitOnCreate() {
     mUnk_1d0.SetBoundsFromObject(this, &mUnk_564, &mUnk_558, &mUnk_570, 0);
     mUnk_1d0.mPrevPos.mUnk_04 = mPos.x;
     mUnk_53c = data_ov068_02178fb4;
-    mCollider.func_ov000_020a47a0(this, &mUnk_53c, 0);
-    mCollider.func_ov000_020a46bc();
+    mCollider.SetupCollider(this, &mUnk_53c, 0);
+    mCollider.AddToColliderList();
     if ((mUnk_581 & 2) != 0) {
         mUnk_581 = 2;
         mVelocity.y = 0;

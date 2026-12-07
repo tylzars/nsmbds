@@ -161,10 +161,10 @@ void UnkStruct_0214929c::ResolveContactWithPlayer(UnkStruct_020a4820 *collider, 
 void UnkStruct_0214929c::ReactToStomp() {
     mTargetVelocity.y = -0x4000;
     StartDefeatedFlight(0, 0, -0x300, 0);
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     if (mHasSlopeLineAndCollider != 0) {
         mSlopeLine.RemoveFromList();
-        mSecondCollider.func_ov000_020a4658();
+        mSecondCollider.RemoveFromColliderList();
     }
     if (mIsSmall != 0) {
         mScale.x = 0x1000;
@@ -177,7 +177,7 @@ void UnkStruct_0214929c::ReactToPowerThreeContact() {
     ReactiveObject::ReactToPowerThreeContact();
     if (mHasSlopeLineAndCollider != 0) {
         mSlopeLine.RemoveFromList();
-        mSecondCollider.func_ov000_020a4658();
+        mSecondCollider.RemoveFromColliderList();
     }
     if (mIsSmall != 0) {
         mScale.x = 0x1000;
@@ -199,9 +199,9 @@ void UnkStruct_0214929c::ReactToGroundPoundDive() {
     SlotPlayer *slotObject = GetObjectBySlot(mOwnerSlot);
     UnkStruct_02039208 centerPosition = ComputeVectorSum(&mPos, &mCenterOffset);
     mDefeated = 1;
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     mSlopeLine.RemoveFromList();
-    mSecondCollider.func_ov000_020a4658();
+    mSecondCollider.RemoveFromColliderList();
     s32 slotIndex;
     for (slotIndex = 0; slotIndex < GetSlotCount(); slotIndex++) {
         SlotPlayer *otherSlotObject = GetObjectBySlot(slotIndex);
@@ -454,7 +454,7 @@ s32 UnkStruct_0214929c::TryInitOnCreate() {
         mScale.x = 0x5000;
         mScale.y = 0x5000;
         mScale.z = 0x5000;
-        mCollider.func_ov000_020a47a0(this, &gBigShotColliderParams, 0);
+        mCollider.SetupCollider(this, &gBigShotColliderParams, 0);
         mCenterOffset.x = 0;
         mCenterOffset.y = 0;
         mCenterOffset.z = 0;
@@ -466,7 +466,7 @@ s32 UnkStruct_0214929c::TryInitOnCreate() {
         mScale.x = 0x1000;
         mScale.y = 0x1000;
         mScale.z = 0x1000;
-        mCollider.func_ov000_020a47a0(this, &gSmallShotColliderParams, 0);
+        mCollider.SetupCollider(this, &gSmallShotColliderParams, 0);
         mCenterOffset.x = 0;
         mCenterOffset.y = 0;
         mCenterOffset.z = 0;
@@ -475,7 +475,7 @@ s32 UnkStruct_0214929c::TryInitOnCreate() {
         mViewBoundsSize.mUnk_04 = 0x20;
         mViewBoundsSize.mUnk_08 = 0x10;
     }
-    mCollider.func_ov000_020a46bc();
+    mCollider.AddToColliderList();
     if (heading <= 1) {
         if (heading == 1) {
             mFacing = direction;
@@ -517,7 +517,7 @@ s32 UnkStruct_0214929c::TryInitOnCreate() {
     }
     if (mIsSmall == 0) {
         InitSlopeLine();
-        mSecondCollider.func_ov000_020a47a0(this, &gBigShotColliderParams, 0);
+        mSecondCollider.SetupCollider(this, &gBigShotColliderParams, 0);
         mSecondCollider.mUnk_aa = 2;
         mColliderOffsetY = 0;
         mColliderHalfWidth = 0x15000;
@@ -531,41 +531,41 @@ s32 UnkStruct_0214929c::TryInitOnCreate() {
         s32 w = 0x18000;
         if (mFacing != 0) {
             mColliderOffsetX = colliderOffset;
-            mSecondCollider.mUnk_14.mUnk_00 = -0x16000;
-            mSecondCollider.mUnk_14.mUnk_04 = 0;
-            mSecondCollider.mUnk_14.mUnk_08 = 0xb000;
-            mSecondCollider.mUnk_14.mUnk_0c = 0;
+            mSecondCollider.mUnk_14.mOffsetX = -0x16000;
+            mSecondCollider.mUnk_14.mOffsetY = 0;
+            mSecondCollider.mUnk_14.mHalfWidth = 0xb000;
+            mSecondCollider.mUnk_14.mHalfHeight = 0;
             t4 = -colliderOffset;
             t3 = -w;
             t5 = 0x3000;
             t2 = 0x14000;
         } else {
             mColliderOffsetX = -colliderOffset;
-            mSecondCollider.mUnk_14.mUnk_00 = 0x16000;
-            mSecondCollider.mUnk_14.mUnk_04 = 0;
-            mSecondCollider.mUnk_14.mUnk_08 = 0xb000;
-            mSecondCollider.mUnk_14.mUnk_0c = 0;
+            mSecondCollider.mUnk_14.mOffsetX = 0x16000;
+            mSecondCollider.mUnk_14.mOffsetY = 0;
+            mSecondCollider.mUnk_14.mHalfWidth = 0xb000;
+            mSecondCollider.mUnk_14.mHalfHeight = 0;
             t4 = -w;
             t5 = 0x14000;
             t2 = 0x3000;
             t3 = -colliderOffset;
         }
-        mCollider.mUnk_14.mUnk_00 = mColliderOffsetX;
-        mCollider.mUnk_14.mUnk_04 = mColliderOffsetY;
-        mCollider.mUnk_14.mUnk_08 = mColliderHalfWidth;
-        mCollider.mUnk_14.mUnk_0c = mColliderHalfHeight;
+        mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
+        mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
+        mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
+        mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
         mSecondCollider.mUnk_8c = t5;
         mSecondCollider.mUnk_90 = t4;
         mSecondCollider.mUnk_94 = t2;
         mSecondCollider.mUnk_98 = t3;
-        mSecondCollider.func_ov000_020a46bc();
+        mSecondCollider.AddToColliderList();
     } else {
         if (mFacing != 0) {
-            mCollider.mUnk_14.mUnk_00 = -0x2000;
+            mCollider.mUnk_14.mOffsetX = -0x2000;
         } else {
-            mCollider.mUnk_14.mUnk_00 = 0x2000;
+            mCollider.mUnk_14.mOffsetX = 0x2000;
         }
-        mCollider.mUnk_14.mUnk_08 = 0xc000;
+        mCollider.mUnk_14.mHalfWidth = 0xc000;
     }
     return 1;
 }
@@ -610,7 +610,7 @@ s32 UnkStruct_0214929c::Release() {
     }
     if (mHasSlopeLineAndCollider != 0) {
         mSlopeLine.RemoveFromList();
-        mSecondCollider.func_ov000_020a4658();
+        mSecondCollider.RemoveFromColliderList();
     }
     return 1;
 }
@@ -626,10 +626,10 @@ Process *TryCreateSmallShotBelowCount(UnkStruct_02039208 *position, u32 paramete
     } else {
         StartSoundId(0x68, position);
     }
-    return func_ov000_020a0b64(0x1b, parameter, position, 0, 0, 0);
+    return CreateWithStartValues(0x1b, parameter, position, 0, 0, 0);
 }
 
 Process *CreateBigShot(UnkStruct_02039208 *position, u32 parameter) {
     StartSoundId(0x68, position);
-    return func_ov000_020a0b64(0xee, parameter, position, 0, 0, 0);
+    return CreateWithStartValues(0xee, parameter, position, 0, 0, 0);
 }

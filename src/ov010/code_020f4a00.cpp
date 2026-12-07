@@ -52,9 +52,8 @@ s32 UnkStruct_021270c8::TryInitOnCreate() {
         case 16:
             mPos.x += 0x10000;
             mPos.y -= v2;
-            mBounds.func_ov000_020ab81c(this, -0x10000, v2, 0x10000, -v2, NopPartQuadBarBoundsCallback,
-                                        (Unk020abcfcFn) func_ov010_020f5834, (Unk020abcfcFn) func_ov010_020f5830, 0, 0,
-                                        0);
+            mBounds.InitWithBounds(this, -0x10000, v2, 0x10000, -v2, NopPartQuadBarBoundsCallback,
+                                   (Unk020abcfcFn) func_ov010_020f5834, (Unk020abcfcFn) func_ov010_020f5830, 0, 0, 0);
             v2 = (v2 >> 12) << 1;
             mEndBoundsSize.mUnk_04 = v2;
             mEndBoundsSize.mUnk_08 = v2;
@@ -80,9 +79,8 @@ s32 UnkStruct_021270c8::TryInitOnCreate() {
         case 41:
             mPos.x += 0x8000;
             mPos.y -= v2;
-            mBounds.func_ov000_020ab81c(this, -0x8000, v2, 0x8000, -v2, NopPartQuadBarBoundsCallback,
-                                        (Unk020abcfcFn) func_ov010_020f5834, (Unk020abcfcFn) func_ov010_020f5830, 0, 0,
-                                        0);
+            mBounds.InitWithBounds(this, -0x8000, v2, 0x8000, -v2, NopPartQuadBarBoundsCallback,
+                                   (Unk020abcfcFn) func_ov010_020f5834, (Unk020abcfcFn) func_ov010_020f5830, 0, 0, 0);
             mHalfTileBit = 0x100;
             v2 = (v2 >> 12) << 1;
             mEndBoundsSize.mUnk_04 = v2;
@@ -100,9 +98,8 @@ s32 UnkStruct_021270c8::TryInitOnCreate() {
         case 24:
             mPos.x += v2;
             mPos.y -= 0x10000;
-            mBounds.func_ov000_020ab81c(this, -v2, 0x10000, v2, -0x10000, NopPartQuadBarBoundsCallback,
-                                        (Unk020abcfcFn) func_ov010_020f5834, (Unk020abcfcFn) func_ov010_020f5830, 0, 0,
-                                        0);
+            mBounds.InitWithBounds(this, -v2, 0x10000, v2, -0x10000, NopPartQuadBarBoundsCallback,
+                                   (Unk020abcfcFn) func_ov010_020f5834, (Unk020abcfcFn) func_ov010_020f5830, 0, 0, 0);
             v2 = (v2 >> 12) << 1;
             mEndBoundsSize.mUnk_04 = v2;
             mEndBoundsSize.mUnk_08 = v2;
@@ -119,9 +116,8 @@ s32 UnkStruct_021270c8::TryInitOnCreate() {
         case 49:
             mPos.x += v2;
             mPos.y -= 0x8000;
-            mBounds.func_ov000_020ab81c(this, -v2, 0x8000, v2, -0x8000, NopPartQuadBarBoundsCallback,
-                                        (Unk020abcfcFn) func_ov010_020f5834, (Unk020abcfcFn) func_ov010_020f5830, 0, 0,
-                                        0);
+            mBounds.InitWithBounds(this, -v2, 0x8000, v2, -0x8000, NopPartQuadBarBoundsCallback,
+                                   (Unk020abcfcFn) func_ov010_020f5834, (Unk020abcfcFn) func_ov010_020f5830, 0, 0, 0);
             mHalfTileBit = 0x100;
             v2 = (v2 >> 12) << 1;
             mEndBoundsSize.mUnk_04 = v2;
@@ -193,7 +189,7 @@ s32 UnkStruct_021270c8::TryInitOnCreate() {
         case 43:
         case 44:
         case 45:
-            mBounds.func_ov000_020ab3b4();
+            mBounds.AddToList();
             SetCurrentFunc(&UnkStruct_021270c8::AdvanceEndTimerAlternateOffset, 0);
             break;
         case 21:
@@ -205,7 +201,7 @@ s32 UnkStruct_021270c8::TryInitOnCreate() {
         case 48:
         case 49:
             mBounds.mUnk_60 = 0x1000000;
-            mBounds.func_ov000_020ab3b4();
+            mBounds.AddToList();
             mBounds.mUnk_6b = 4;
             SetCurrentFunc(&UnkStruct_021270c8::AdvanceMoveAndShorten, 0);
             break;
@@ -218,7 +214,7 @@ s32 UnkStruct_021270c8::TryInitOnCreate() {
         case 40:
         case 41:
             mBounds.mUnk_60 = 0x1000000;
-            mBounds.func_ov000_020ab3b4();
+            mBounds.AddToList();
             SetCurrentFunc(&UnkStruct_021270c8::AdvanceMoveAndShorten, 0);
             break;
     }
@@ -226,14 +222,14 @@ s32 UnkStruct_021270c8::TryInitOnCreate() {
 }
 
 s32 UnkStruct_021270c8::Release() {
-    mBounds.func_ov000_020ab350();
-    mCollider.func_ov000_020a4658();
+    mBounds.RemoveFromList();
+    mCollider.RemoveFromColliderList();
     return 1;
 }
 
 void UnkStruct_021270c8::RequestEndOnEvent(ReactiveObject *a) {
-    mBounds.func_ov000_020ab350();
-    mCollider.func_ov000_020a4658();
+    mBounds.RemoveFromList();
+    mCollider.RemoveFromColliderList();
     this->RequestEnd();
 }
 

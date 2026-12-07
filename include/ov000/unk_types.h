@@ -30,16 +30,16 @@ class UnkStruct_020a4820;
 typedef void (*Unk020a4820Fn)(UnkStruct_020a4820 *, UnkStruct_020a4820 *);
 
 typedef struct Unk020a47a0 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 00 */ s32 mOffsetX;
+    /* 04 */ s32 mOffsetY;
+    /* 08 */ s32 mHalfWidth;
+    /* 0c */ s32 mHalfHeight;
     /* 10 */ u8 mUnk_10;
     /* 11 */ u8 mUnk_11;
     /* 12 */ u16 mUnk_12;
     /* 14 */ u16 mUnk_14;
     /* 16 */ u16 mUnk_16;
-    /* 18 */ Unk020a4820Fn mUnk_18;
+    /* 18 */ Unk020a4820Fn mContactCallback;
 } Unk020a47a0;
 
 class UnkStruct_020a4820 {
@@ -51,11 +51,11 @@ public:
     }
     u16 func_ov000_020a445c(UnkStruct_02039208 *b, const Unk020a47a0 *c, u8 d, s32 e);
     u16 func_ov000_020a44b0(s32 b);
-    void func_ov000_020a4658();
-    void func_ov000_020a46bc();
+    void RemoveFromColliderList();
+    void AddToColliderList();
     void func_ov000_020a4714();
     void func_ov000_020a4758(s16 b, s32 c, s32 d);
-    void func_ov000_020a47a0(UnkStruct_020a0edc *b, const Unk020a47a0 *c, u8 d);
+    void SetupCollider(UnkStruct_020a0edc *b, const Unk020a47a0 *c, u8 d);
     void func_ov000_020a4808();
     static void ResolveSlotObjectContact(UnkStruct_020a4820 *self, UnkStruct_020a4820 *otherCollider);
     BOOL func_ov000_020a3cc0(UnkStruct_020a4820 *a);
@@ -64,16 +64,16 @@ public:
     static void ShiftPlayerAndFlagUpwardContact(UnkStruct_020a4820 *self, UnkStruct_020a4820 *otherCollider);
     static void func_ov012_021307c0(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
     static void func_ov012_0213082c(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
-    static void func_ov017_02133138(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
+    static void RecordContactByIndex(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
     void func_ov020_021312c8(UnkStruct_020a4820 *b);
     void func_ov025_0213f5fc(UnkStruct_020a4820 *b);
     void func_ov090_02181d38(UnkStruct_020a4820 *b);
     BOOL TrySetPairOverlapAtX(UnkStruct_020a4820 *b, s32 c, s32 d);
 
-    /* 04 */ UnkStruct_020a0edc *mUnk_04;
+    /* 04 */ UnkStruct_020a0edc *mOwner;
     /* 08 */ u8 pad_08[4];
-    /* 0c */ UnkStruct_020a4820 *mUnk_0c;
-    /* 10 */ UnkStruct_020a4820 *mUnk_10;
+    /* 0c */ UnkStruct_020a4820 *mNext;
+    /* 10 */ UnkStruct_020a4820 *mPrev;
     /* 14 */ Unk020a47a0 mUnk_14;
     /* 30 */ UnkStruct_020391e8 mUnk_30;
     /* 3c */ s32 mUnk_3c[10];
@@ -89,7 +89,7 @@ public:
     /* a5 */ u8 mUnk_a5;
     /* a6 */ u8 mUnk_a6;
     /* a7 */ s8 mUnk_a7;
-    /* a8 */ u8 mUnk_a8;
+    /* a8 */ u8 mInList;
     /* a9 */ u8 mUnk_a9;
     /* aa */ u8 mUnk_aa;
     /* ab */ u8 pad_ab;

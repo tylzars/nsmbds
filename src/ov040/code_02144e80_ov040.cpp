@@ -71,7 +71,7 @@ s32 KoopaKey::ReactToHazard() {
 BOOL KoopaKey::func_ov040_02146118() {
     if ((u16) (mCollider.mUnk_a0 & 1) != 0) {
         data_ov000_020ca298 = mCollider.mUnk_a7;
-        mCollider.func_ov000_020a4658();
+        mCollider.RemoveFromColliderList();
         SetCurrentFunc(&data_ov040_02146c48);
         SlotPlayer *v1;
         if (GetSlotCount() == 1) {
@@ -131,7 +131,7 @@ BOOL KoopaKey::func_ov040_02145dec() {
             if (mUnk_4d8.func_0200ab24(&mPos) != 0) {
                 mVelocity.x = 0;
                 mMoveSpeed = 0;
-                mCollider.func_ov000_020a46bc();
+                mCollider.AddToColliderList();
                 mCurrentFuncStep = mCurrentFuncStep + 1;
                 mVelocity.y = 0x2000;
                 mUnk_4a8.x = mPos.x;
@@ -400,7 +400,7 @@ void KoopaKey::StartBeingThrown() {
 }
 
 void KoopaKey::StopBeingThrown() {
-    mCollider.mUnk_14.mUnk_18 = (Unk020a4820Fn) func_ov000_02099fb4;
+    mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) func_ov000_02099fb4;
     SetCurrentFunc(&data_ov040_02146c40);
 }
 
@@ -426,8 +426,8 @@ s32 KoopaKey::TryInitOnCreate() {
     mScale.x = 0x4800;
     mScale.y = 0x4800;
     mScale.z = 0x4800;
-    mCollider.func_ov000_020a47a0(this, &data_ov040_021464c8, 0);
-    mCollider.func_ov000_020a4658();
+    mCollider.SetupCollider(this, &data_ov040_021464c8, 0);
+    mCollider.RemoveFromColliderList();
     mUnk_1d0.SetBoundsFromObject(this, &data_ov040_021464bc, 0, &data_ov040_021464b0, 0);
     mFacing = func_ov000_0209acd4(this, &mPos);
     mUnk_49d = 0xff;
@@ -442,7 +442,7 @@ s32 KoopaKey::TryInitOnCreate() {
         v2->mPos = a;
         a.y = a.y - 0x10000;
         a.x = (gViewLeft[0] & 0x0ffff000) + 0x230000;
-        func_ov000_020a0b64(0x72, 0x15, &a, 0, 0, 0);
+        CreateWithStartValues(0x72, 0x15, &a, 0, 0, 0);
         u16 v3 = ((vu32) (gViewLeft[0] << 4) >> 16) + 15 & 0xfff0;
         u16 v4 = ((u32) (gViewTop[0] << 4) >> 16) + 15 & 0xfff0;
         gTileMapView->CopyTileRegion(v3 + 0x180, v4, 0, v4 + 0x100);

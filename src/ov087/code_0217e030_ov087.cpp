@@ -77,18 +77,18 @@ s32 UnkStruct_0217f770::TryInitOnCreate() {
         mUnk_478.mUnk_08 = mUnk_478.mUnk_08 + data_ov087_0217f520[mUnk_486];
     } while (v1 < 8);
     const Unk020a47a0 *v3 = &data_ov087_0217f560[mUnk_486];
-    mUnk_45c.mUnk_00 = v3->mUnk_00;
-    mUnk_45c.mUnk_04 = v3->mUnk_04;
-    mUnk_45c.mUnk_08 = v3->mUnk_08;
-    mUnk_45c.mUnk_0c = v3->mUnk_0c;
+    mUnk_45c.mOffsetX = v3->mOffsetX;
+    mUnk_45c.mOffsetY = v3->mOffsetY;
+    mUnk_45c.mHalfWidth = v3->mHalfWidth;
+    mUnk_45c.mHalfHeight = v3->mHalfHeight;
     mUnk_45c.mUnk_10 = v3->mUnk_10;
     mUnk_45c.mUnk_11 = v3->mUnk_11;
     mUnk_45c.mUnk_12 = v3->mUnk_12;
     mUnk_45c.mUnk_14 = v3->mUnk_14;
     mUnk_45c.mUnk_16 = v3->mUnk_16;
-    mUnk_45c.mUnk_18 = v3->mUnk_18;
-    mCollider.func_ov000_020a47a0(this, &mUnk_45c, 0);
-    mCollider.func_ov000_020a46bc();
+    mUnk_45c.mContactCallback = v3->mContactCallback;
+    mCollider.SetupCollider(this, &mUnk_45c, 0);
+    mCollider.AddToColliderList();
     return TRUE;
 }
 

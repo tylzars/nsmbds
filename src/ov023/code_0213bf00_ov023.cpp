@@ -211,13 +211,13 @@ s32 Sanbo::TryInitOnCreate() {
         mUnk_904[i].y = a;
         mUnk_904[i].z = 0;
         mUnk_fd4 = data_ov023_0213eaf8;
-        mUnk_fd4.mUnk_04 = a;
-        mUnk_994[i].func_ov000_020a47a0(this, &mUnk_fd4, 0);
+        mUnk_fd4.mOffsetY = a;
+        mUnk_994[i].SetupCollider(this, &mUnk_fd4, 0);
         if (i == 0) {
-            mUnk_994[0].mUnk_14.mUnk_08 = 0x4000;
-            mUnk_994[0].mUnk_14.mUnk_0c = 0x4000;
+            mUnk_994[0].mUnk_14.mHalfWidth = 0x4000;
+            mUnk_994[0].mUnk_14.mHalfHeight = 0x4000;
         }
-        mUnk_994[i].func_ov000_020a46bc();
+        mUnk_994[i].AddToColliderList();
         mUnk_ff0 = 0;
         mUnk_ff2 = 0;
         mUnk_ff6 |= (u16) (1 << i);
@@ -239,7 +239,7 @@ void Sanbo::func_ov023_0213d1cc() {
         s32 a = 1 << i;
         if (!(mUnk_ff0 & a)) {
             mUnk_ff0 |= (u16) a;
-            mUnk_994[i].func_ov000_020a4658();
+            mUnk_994[i].RemoveFromColliderList();
             mUnk_ffc[i].mUnk_04 = mVelocity.x + data_ov023_0213eb38[i][0];
             mUnk_ffc[i].mUnk_08 = mVelocity.y + data_ov023_0213eb38[i][1];
         }
@@ -256,7 +256,7 @@ void Sanbo::func_ov023_0213d0b8() {
         s32 a = 1 << i;
         if (!(mUnk_ff0 & a)) {
             mUnk_ff0 |= (u16) a;
-            mUnk_994[i].func_ov000_020a4658();
+            mUnk_994[i].RemoveFromColliderList();
             mUnk_ffc[i].mUnk_04 = mVelocity.x + data_ov023_0213eb38[i][0];
             mUnk_ffc[i].mUnk_08 = mVelocity.y + data_ov023_0213eb38[i][1];
         }
@@ -342,8 +342,8 @@ BOOL Sanbo::AdvanceNormalState() {
     for (s32 i = 0; i < mUnk_ff9; i++) {
         s32 a = mUnk_904[i].y;
         s32 b = mUnk_904[i].x;
-        mUnk_994[i].mUnk_14.mUnk_00 = b;
-        mUnk_994[i].mUnk_14.mUnk_04 = a + 0x8000;
+        mUnk_994[i].mUnk_14.mOffsetX = b;
+        mUnk_994[i].mUnk_14.mOffsetY = a + 0x8000;
         mUnk_994[i].func_ov000_020a4714();
         if (!(mUnk_ff0 & (1 << i))) {
             mUnk_ff2 &= ~(1 << i);
@@ -389,7 +389,7 @@ void Sanbo::func_ov023_0213c8f8() {
     s32 b = 0;
     for (i = 0; i < mUnk_ff9; i++) {
         if (i == mUnk_ffb) {
-            mUnk_994[i].func_ov000_020a4658();
+            mUnk_994[i].RemoveFromColliderList();
             u16 c = 1 << i;
             mUnk_ff0 |= c;
             mUnk_ffc[i].mUnk_04 = data_ov000_020c4ed4[mContactSide];
@@ -436,7 +436,7 @@ void Sanbo::ReactToProjectile() {
     if (mUnk_ffb == 0) {
         UnkStruct_02039208 a = ComputeVectorSum(&mPos, &mUnk_904[mUnk_ffb]);
         a.x = a.x & data_02085aa4;
-        ReactiveObject *b = (ReactiveObject *) func_ov000_020a0b64(0x42, 5, &a, 0, 0, 0);
+        ReactiveObject *b = (ReactiveObject *) CreateWithStartValues(0x42, 5, &a, 0, 0, 0);
         if (b != 0) {
             b->mPos.x = b->mPos.x - 0x8000;
         }
@@ -509,7 +509,7 @@ void Sanbo::NotifyEndRequested() {}
 
 s32 Sanbo::Release() {
     for (s32 i = 0; i < mUnk_ff9; i++) {
-        mUnk_994[i].func_ov000_020a4658();
+        mUnk_994[i].RemoveFromColliderList();
     }
     return TRUE;
 }
@@ -525,8 +525,8 @@ s8 Sanbo::func_ov023_0213c4a4(UnkStruct_020a4820 *a) {
 }
 
 void func_ov023_0213c1bc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
-    Sanbo *c = (Sanbo *) a->mUnk_04;
-    SlotPlayer *d = (SlotPlayer *) b->mUnk_04;
+    Sanbo *c = (Sanbo *) a->mOwner;
+    SlotPlayer *d = (SlotPlayer *) b->mOwner;
     a->mUnk_a6 |= 2;
     if (d->mGroup == 0) {
         if (b->mUnk_14.mUnk_11 != 1) {

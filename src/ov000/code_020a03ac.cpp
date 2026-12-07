@@ -14,14 +14,14 @@
 #include "ov000/code_020ac7bc.h"
 
 extern "C" SlotPlayer *(*data_ov000_020c6c14[3])(s32 a, s32 b, void *c, void *d) = {
-    (SlotPlayer * (*) (s32, s32, void *, void *) ) func_ov000_020a05f8,
-    (SlotPlayer * (*) (s32, s32, void *, void *) ) func_ov000_020a0500,
-    (SlotPlayer * (*) (s32, s32, void *, void *) ) func_ov000_020a0500,
+    (SlotPlayer * (*) (s32, s32, void *, void *) ) FindNearest,
+    (SlotPlayer * (*) (s32, s32, void *, void *) ) FindNearestWrapped,
+    (SlotPlayer * (*) (s32, s32, void *, void *) ) FindNearestWrapped,
 };
 extern "C" u8 (*data_ov000_020c6c20[3])(s32 a, s32 b) = {
-    (u8(*)(s32, s32)) func_ov000_020a0434,
-    (u8(*)(s32, s32)) func_ov000_020a03e8,
-    (u8(*)(s32, s32)) func_ov000_020a03e8,
+    (u8(*)(s32, s32)) IsLess,
+    (u8(*)(s32, s32)) IsLessWrapped,
+    (u8(*)(s32, s32)) IsLessWrapped,
 };
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
@@ -49,9 +49,9 @@ BOOL ReactiveObject::IsAnySlotObjectInSameRect() {
 }
 
 UnkStruct_020a0edc::UnkStruct_020a0edc() {
-    if (data_ov000_020ca85c != 0) {
-        func_ov000_020a0edc_inline(&mPos, data_ov000_020ca85c);
-        func_ov000_020a0edc_inline(&mPrevPos, data_ov000_020ca85c);
+    if (gStartPosition != 0) {
+        func_ov000_020a0edc_inline(&mPos, gStartPosition);
+        func_ov000_020a0edc_inline(&mPrevPos, gStartPosition);
         mMoveDelta.x = 0;
         mMoveDelta.y = 0;
         mMoveDelta.z = 0;
@@ -145,26 +145,26 @@ void UnkStruct_020a0edc::ProcessDrawResult(s32 a) {
     Process::ProcessDrawResult(a);
 }
 
-s32 func_ov000_020a0bf8(void *a, s32 b) {
-    s32 n = 0;
-    Process *p = FindNextObjectOfKind(b, 0);
+s32 CountByRegisteredId(void *a, s32 registeredId) {
+    s32 count = 0;
+    Process *object = FindNextObjectOfKind(registeredId, 0);
 
-    while (p != 0) {
-        n++;
-        p = FindNextObjectOfKind(b, p);
+    while (object != 0) {
+        count++;
+        object = FindNextObjectOfKind(registeredId, object);
     }
-    return n;
+    return count;
 }
 
 void SetInitialValueInputs(UnkStruct_02039208 *position, UnkStruct_020391f8 *rotation, s32 *scale, s8 *ownerSlot) {
-    data_ov000_020ca85c = position;
+    gStartPosition = position;
     data_ov000_020ca860 = rotation;
     data_ov000_020ca868 = scale;
     data_ov000_020ca864 = ownerSlot;
 }
 
-Process *func_ov000_020a0b64(u16 kind, u32 param, UnkStruct_02039208 *position, UnkStruct_020391f8 *rotation,
-                             s32 *scale, s8 *ownerSlot) {
+Process *CreateWithStartValues(u16 kind, u32 param, UnkStruct_02039208 *position, UnkStruct_020391f8 *rotation,
+                               s32 *scale, s8 *ownerSlot) {
     SetInitialValueInputs(position, rotation, scale, ownerSlot);
     return func_02013188(kind, FindNextObjectOfKind(data_0203bd34, 0), param, 2);
 }
@@ -345,86 +345,86 @@ BOOL UnkStruct_020a0edc::func_ov000_020a06dc(UnkStruct_02039208 *a, u32 b) {
 }
 
 SlotPlayer *ReactiveObject::FindNearestSlotObject(void *horizontalOut, void *verticalOut) {
-    return data_ov000_020ca858((mPos.x + mCenterOffset.x) >> 12, (mPos.y + mCenterOffset.y) >> 12, horizontalOut,
-                               verticalOut);
+    return gNearestFinder((mPos.x + mCenterOffset.x) >> 12, (mPos.y + mCenterOffset.y) >> 12, horizontalOut,
+                          verticalOut);
 }
 
-SlotPlayer *func_ov000_020a05f8(s32 a, s32 b, s32 *c, s32 *d) {
+SlotPlayer *FindNearest(s32 goalColumn, s32 goalRow, s32 *outColumn, s32 *outRow) {
     s32 i;
-    s32 v1 = 0x7fffffff;
-    SlotPlayer *r = 0;
+    s32 smallestDistanceSquared = 0x7fffffff;
+    SlotPlayer *nearest = 0;
     for (i = 0; i < GetSlotCount(); i++) {
-        SlotPlayer *p = GetObjectBySlot(i);
-        if (p != 0) {
-            s32 x = (p->mPos.x + p->mCenterOffset.x >> 12) - a;
-            s32 y = (p->mPos.y + p->mCenterOffset.y >> 12) - b;
-            s32 d2 = x * x + y * y;
-            if (v1 > d2) {
-                if (c != 0) {
-                    *c = x;
+        SlotPlayer *object = GetObjectBySlot(i);
+        if (object != 0) {
+            s32 x = (object->mPos.x + object->mCenterOffset.x >> 12) - goalColumn;
+            s32 y = (object->mPos.y + object->mCenterOffset.y >> 12) - goalRow;
+            s32 distanceSquared = x * x + y * y;
+            if (smallestDistanceSquared > distanceSquared) {
+                if (outColumn != 0) {
+                    *outColumn = x;
                 }
-                r = p;
-                if (d != 0) {
-                    *d = y;
+                nearest = object;
+                if (outRow != 0) {
+                    *outRow = y;
                 }
-                v1 = d2;
+                smallestDistanceSquared = distanceSquared;
             }
         }
     }
 
-    return r;
+    return nearest;
 }
 
-SlotPlayer *func_ov000_020a0500(s32 a, s32 b, s32 *c, s32 *d) {
+SlotPlayer *FindNearestWrapped(s32 goalColumn, s32 goalRow, s32 *outColumn, s32 *outRow) {
     s32 i;
     s32 y;
-    s32 h;
-    SlotPlayer *p;
-    s32 m;
-    s32 v1;
+    s32 halfPeriod;
+    SlotPlayer *object;
+    s32 mask;
+    s32 smallestDistanceSquared;
     s32 x;
-    s32 d2;
+    s32 distanceSquared;
 
     i = 0;
-    SlotPlayer *r = 0;
+    SlotPlayer *nearest = 0;
 
-    a &= ((s32) data_02085aa4) >> 12;
-    v1 = 0x7fffffff;
+    goalColumn &= ((s32) data_02085aa4) >> 12;
+    smallestDistanceSquared = 0x7fffffff;
     for (i = 0; i < GetSlotCount(); i++) {
-        p = GetObjectBySlot(i);
-        if (p != 0) {
-            m = data_02085aa4;
-            y = (p->mPos.y + p->mCenterOffset.y) >> 12;
-            h = (m + 1) / 2 >> 12;
-            x = p->mPos.x + p->mCenterOffset.x;
-            x = (x & m) >> 12;
-            x -= a;
+        object = GetObjectBySlot(i);
+        if (object != 0) {
+            mask = data_02085aa4;
+            y = (object->mPos.y + object->mCenterOffset.y) >> 12;
+            halfPeriod = (mask + 1) / 2 >> 12;
+            x = object->mPos.x + object->mCenterOffset.x;
+            x = (x & mask) >> 12;
+            x -= goalColumn;
             if (x < 0) {
-                if (x < -h) {
-                    x += h * 2;
+                if (x < -halfPeriod) {
+                    x += halfPeriod * 2;
                 }
-            } else if (x > h) {
-                x = -(h * 2 - x);
+            } else if (x > halfPeriod) {
+                x = -(halfPeriod * 2 - x);
             }
-            y -= b;
-            d2 = x * x + y * y;
-            if (v1 > d2) {
-                if (c != 0) {
-                    *c = x;
+            y -= goalRow;
+            distanceSquared = x * x + y * y;
+            if (smallestDistanceSquared > distanceSquared) {
+                if (outColumn != 0) {
+                    *outColumn = x;
                 }
-                r = p;
-                if (d != 0) {
-                    *d = y;
+                nearest = object;
+                if (outRow != 0) {
+                    *outRow = y;
                 }
-                v1 = d2;
+                smallestDistanceSquared = distanceSquared;
             }
         }
     }
-    return r;
+    return nearest;
 }
 
-void func_ov000_020a04e4(u32 a) {
-    data_ov000_020ca858 = data_ov000_020c6c14[a];
+void SetNearestFinder(u32 a) {
+    gNearestFinder = data_ov000_020c6c14[a];
 }
 
 void func_ov000_020a04c0(void *a, void *b, s32 c) {
@@ -436,42 +436,42 @@ void func_ov000_020a04b4(u32 a) {
 }
 
 u8 ReactiveObject::IsLeftOfOther(ReactiveObject *other) {
-    return data_ov000_020ca854(mPos.x + mCenterOffset.x, other->mPos.x + other->mCenterOffset.x);
+    return gLessFunc(mPos.x + mCenterOffset.x, other->mPos.x + other->mCenterOffset.x);
 }
 
 u8 ReactiveObject::IsRightOfOther(ReactiveObject *other) {
-    return data_ov000_020ca854(other->mPos.x + other->mCenterOffset.x, mPos.x + mCenterOffset.x);
+    return gLessFunc(other->mPos.x + other->mCenterOffset.x, mPos.x + mCenterOffset.x);
 }
 
-BOOL func_ov000_020a0434(s32 a, s32 b) {
+BOOL IsLess(s32 a, s32 b) {
     return a < b;
 }
 
-BOOL func_ov000_020a03e8(s32 a, s32 b) {
-    s32 m = data_02085aa4;
-    s32 d = (a & m) - (b & m);
-    s32 h = (m + 1) / 2;
-    if (d < 0) {
-        return d >= -h;
+BOOL IsLessWrapped(s32 a, s32 b) {
+    s32 mask = data_02085aa4;
+    s32 difference = (a & mask) - (b & mask);
+    s32 halfPeriod = (mask + 1) / 2;
+    if (difference < 0) {
+        return difference >= -halfPeriod;
     }
-    return d > h;
+    return difference > halfPeriod;
 }
 
-void func_ov000_020a03cc(u32 a) {
-    data_ov000_020ca854 = data_ov000_020c6c20[a];
+void SetLessFunc(u32 a) {
+    gLessFunc = data_ov000_020c6c20[a];
 }
 
-void func_ov000_020a03ac(u32 a) {
+void SetWrapLevel(u32 a) {
     func_ov000_020a04b4(a);
-    func_ov000_020a04e4(a);
-    func_ov000_020a03cc(a);
+    SetNearestFinder(a);
+    SetLessFunc(a);
 }
 
 u8 data_ov000_020ca850;
 u8 data_ov000_020ca84c;
 UnkStruct_020391f8 *data_ov000_020ca860;
-UnkStruct_02039208 *data_ov000_020ca85c;
+UnkStruct_02039208 *gStartPosition;
 s32 *data_ov000_020ca868;
 s8 *data_ov000_020ca864;
-u8 (*data_ov000_020ca854)(s32 a, s32 b);
-SlotPlayer *(*data_ov000_020ca858)(s32 a, s32 b, void *c, void *d);
+u8 (*gLessFunc)(s32 a, s32 b);
+SlotPlayer *(*gNearestFinder)(s32 a, s32 b, void *c, void *d);

@@ -132,8 +132,8 @@ s32 UnkStruct_02179434::TryInitOnCreate() {
     mDepthIndex = mUnk_08 & 1;
     mPos.z = data_ov000_020c4ed8[mDepthIndex];
     mUnk_580 = data_ov068_02179088;
-    mCollider.func_ov000_020a47a0(this, &mUnk_580, 0);
-    mCollider.func_ov000_020a46bc();
+    mCollider.SetupCollider(this, &mUnk_580, 0);
+    mCollider.AddToColliderList();
     mCollider.mUnk_a4 = data_ov000_020c4ec0[mDepthIndex];
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x8000;

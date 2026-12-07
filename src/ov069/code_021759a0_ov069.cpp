@@ -66,7 +66,7 @@ void Gorem::AdvanceCurrentFuncOrDefault() {
 
 void Gorem::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
     UnkStruct_020a4820 *v1 = a;
-    Gorem *v2 = (Gorem *) v1->mUnk_04;
+    Gorem *v2 = (Gorem *) v1->mOwner;
     u8 v5;
     s32 v3 = v1->mUnk_64[0];
     s32 v4 = v1->mUnk_3c[0];
@@ -126,7 +126,7 @@ void Gorem::ReactToStomp() {
     func_02022244(v1);
     CreateDropFromIndex();
     mUnk_5a4.RemoveFromList();
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     RequestEndAndAdjustEntry(1);
 }
 
@@ -135,7 +135,7 @@ void Gorem::ReactToPowerThreeContact() {
     if (mHeadsRemaining == 0) {
         mUnk_5a4.RemoveFromList();
     } else {
-        mHeadBounds.func_ov000_020ab350();
+        mHeadBounds.RemoveFromList();
     }
     func_020200d4(mOwnerSlot, 10);
     ReactiveObject::ReactToBlueShellSlide();
@@ -149,14 +149,14 @@ void Gorem::ReactToBlueShellSlide() {
     if (mHeadsRemaining == 0) {
         mUnk_5a4.RemoveFromList();
     } else {
-        mHeadBounds.func_ov000_020ab350();
+        mHeadBounds.RemoveFromList();
     }
     ReactiveObject::ReactToBlueShellSlide();
 }
 
 void Gorem::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
     mUnk_5a4.RemoveFromList();
-    mHeadBounds.func_ov000_020ab350();
+    mHeadBounds.RemoveFromList();
     ReactiveObject::StartDefeatedFlight(a, b, c, d);
 }
 
@@ -173,11 +173,11 @@ void Gorem::RemoveAllHeads() {
         headCount--;
     }
     mHeadsRemaining = 0;
-    mHeadBounds.func_ov000_020ab350();
+    mHeadBounds.RemoveFromList();
     mUnk_5a4.SetupFromRecord(this, &data_ov069_02178444, &mScale);
     mUnk_5a4.mUnk_51 = 1;
     mUnk_5a4.AddToList();
-    mHeadBounds.func_ov000_020ab350();
+    mHeadBounds.RemoveFromList();
 }
 
 void Gorem::CreateDropFromIndex() {
@@ -274,7 +274,7 @@ void Gorem::RemoveHeadOnRequest() {
         }
     }
     if (mHeadsRemaining == 0) {
-        mHeadBounds.func_ov000_020ab350();
+        mHeadBounds.RemoveFromList();
         mUnk_5a4.SetupFromRecord(this, &data_ov069_02178444, &mScale);
         mUnk_5a4.mUnk_51 = 1;
         mUnk_5a4.AddToList();
@@ -322,7 +322,7 @@ void Gorem::EndIfPlayerCrushes() {
     func_02022244(raisedPos);
     CreateDropFromIndex();
     mUnk_5a4.RemoveFromList();
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     RequestEndAndAdjustEntry(1);
 }
 
@@ -334,7 +334,7 @@ void Gorem::RefreshHeadBoundsFixed() {
         mHeadBoundsRecord.mUnk_04 = (s32) (((s64) countShifted * 0x10000 + 0x800) >> 12) + 0x10000;
         mHeadBoundsRecord.mUnk_08 = 0x8000;
         mHeadBoundsRecord.mUnk_0c = 0x10000;
-        mHeadBounds.func_ov000_020ab7b8(this, &mHeadBoundsRecord, 0, 0, &mScale);
+        mHeadBounds.InitFromRecord(this, &mHeadBoundsRecord, 0, 0, &mScale);
         s32 countShiftedSecond = mHeadsRemaining << 12;
         mUnk_6b4.mUnk_08 = (s32) (((s64) countShiftedSecond * 0x10000 + 0x800) >> 12) + 0xc000;
     } else {
@@ -350,7 +350,7 @@ void Gorem::RefreshHeadBoundsFromNode() {
         s32 boundsBase = mHeadOffsetY + (mNodePos.y - mPos.y);
         mHeadBoundsRecord.mUnk_04 = boundsBase + (s32) (((s64) countShifted * 0x10000 + 0x800) >> 12);
         mHeadBoundsRecord.mUnk_0c = boundsBase;
-        mHeadBounds.func_ov000_020ab7b8(this, &mHeadBoundsRecord, 0, 0, &mScale);
+        mHeadBounds.InitFromRecord(this, &mHeadBoundsRecord, 0, 0, &mScale);
         s32 countShiftedSecond = mHeadsRemaining << 12;
         mUnk_6b4.mUnk_08 = (s32) (((s64) countShiftedSecond * 0x10000 + 0x800) >> 12) + 0xc000;
     } else {
@@ -446,7 +446,7 @@ void Gorem::StartMoveAwayFromPlayerOnContact() {
     }
     playerObject = GetCurrentSlotObject();
     playerPos = &playerObject->mPos;
-    playerCenter = playerPos->x + playerObject->mCollider.mUnk_14.mUnk_00;
+    playerCenter = playerPos->x + playerObject->mCollider.mUnk_14.mOffsetX;
     playerPower = playerObject->mPower;
     rangeIndex = 0;
     if (playerPower == 3) {
@@ -581,10 +581,10 @@ BOOL Gorem::AdvanceCrouchThenLeap() {
                 mColliderBox.mUnk_04 = (((s64) mScale.y * 0xc000 + 0x800) >> 12);
                 mColliderBox.mUnk_08 = (((s64) mScale.x * 0x8000 + 0x800) >> 12);
                 mColliderBox.mUnk_0c = (((s64) mScale.y * 0xc000 + 0x800) >> 12);
-                mCollider.mUnk_14.mUnk_00 = mColliderBox.mUnk_00;
-                mCollider.mUnk_14.mUnk_04 = mColliderBox.mUnk_04;
-                mCollider.mUnk_14.mUnk_08 = mColliderBox.mUnk_08;
-                mCollider.mUnk_14.mUnk_0c = mColliderBox.mUnk_0c;
+                mCollider.mUnk_14.mOffsetX = mColliderBox.mUnk_00;
+                mCollider.mUnk_14.mOffsetY = mColliderBox.mUnk_04;
+                mCollider.mUnk_14.mHalfWidth = mColliderBox.mUnk_08;
+                mCollider.mUnk_14.mHalfHeight = mColliderBox.mUnk_0c;
                 if (mUnk_702 != 0) {
                     SetCurrentFunc(&gLeapFuncEntry);
                 } else if (mPlayerContactTimer != 0 || airborneAtLanding != 0 || mAirborne == 0) {
@@ -814,10 +814,10 @@ BOOL Gorem::AdvanceReverseAnimation() {
         mColliderBox.mUnk_04 = (((s64) mScale.y * 0x8000 + 0x800) >> 12);
         mColliderBox.mUnk_08 = (((s64) mScale.x * 0x8000 + 0x800) >> 12);
         mColliderBox.mUnk_0c = (((s64) mScale.y * 0x8000 + 0x800) >> 12);
-        mCollider.mUnk_14.mUnk_00 = mColliderBox.mUnk_00;
-        mCollider.mUnk_14.mUnk_04 = mColliderBox.mUnk_04;
-        mCollider.mUnk_14.mUnk_08 = mColliderBox.mUnk_08;
-        mCollider.mUnk_14.mUnk_0c = mColliderBox.mUnk_0c;
+        mCollider.mUnk_14.mOffsetX = mColliderBox.mUnk_00;
+        mCollider.mUnk_14.mOffsetY = mColliderBox.mUnk_04;
+        mCollider.mUnk_14.mHalfWidth = mColliderBox.mUnk_08;
+        mCollider.mUnk_14.mHalfHeight = mColliderBox.mUnk_0c;
         StartSoundId(0xaf, &mPos);
         mAnimationHoldTimer = 8;
     } else if (step != -1) {
@@ -942,24 +942,24 @@ s32 Gorem::TryInitOnCreate() {
     mHeadBoundsRecord.mUnk_10 = RequestRemoveHeadOnContact;
     mHeadBoundsRecord.mUnk_14 = 0;
     mHeadBoundsRecord.mUnk_18 = (Unk020abcfcFn) RequestRemoveAllHeadsOnContact;
-    mHeadBounds.func_ov000_020ab7b8(this, &mHeadBoundsRecord, 0, 0, &mScale);
-    mHeadBounds.func_ov000_020ab3b4();
+    mHeadBounds.InitFromRecord(this, &mHeadBoundsRecord, 0, 0, &mScale);
+    mHeadBounds.AddToList();
     mUnk_6b4.mUnk_00 = 1;
     mUnk_6b4.mUnk_04 = 0x8000;
     s32 v4 = mHeadsRemaining << 12;
     mUnk_6b4.mUnk_08 = (s32) (((s64) v4 * 0x10000 + 0x800) >> 12) + 0xc000;
     mUnk_6b4.mUnk_0c = 0xc000;
     mUnk_1d0.SetBoundsFromObject(this, (const Unk0216c014 *) data_ov069_021781ec, 0, (Unk0216c014 *) &mUnk_6b4, 0);
-    mCollider.func_ov000_020a47a0(this, &data_ov069_02178230, 0);
-    mCollider.func_ov000_020a46bc();
+    mCollider.SetupCollider(this, &data_ov069_02178230, 0);
+    mCollider.AddToColliderList();
     mColliderBox.mUnk_00 = 0;
     mColliderBox.mUnk_04 = (((s64) mScale.y * 0x8000 + 0x800) >> 12);
     mColliderBox.mUnk_08 = (((s64) mScale.x * 0x8000 + 0x800) >> 12);
     mColliderBox.mUnk_0c = (((s64) mScale.y * 0x8000 + 0x800) >> 12);
-    mCollider.mUnk_14.mUnk_00 = mColliderBox.mUnk_00;
-    mCollider.mUnk_14.mUnk_04 = mColliderBox.mUnk_04;
-    mCollider.mUnk_14.mUnk_08 = mColliderBox.mUnk_08;
-    mCollider.mUnk_14.mUnk_0c = mColliderBox.mUnk_0c;
+    mCollider.mUnk_14.mOffsetX = mColliderBox.mUnk_00;
+    mCollider.mUnk_14.mOffsetY = mColliderBox.mUnk_04;
+    mCollider.mUnk_14.mHalfWidth = mColliderBox.mUnk_08;
+    mCollider.mUnk_14.mHalfHeight = mColliderBox.mUnk_0c;
     mUnk_4a0.mUnk_04 = 0;
     mUnk_4a0.mUnk_08 = 0;
     mUnk_4ac.mUnk_04 = 0;
@@ -1031,7 +1031,7 @@ BOOL Gorem::AdvanceNormalState() {
     if (mHeadsRemaining == 0) {
         mUnk_5a4.RefreshPointsFromOwner();
     } else {
-        mHeadBounds.func_ov000_020ab2cc();
+        mHeadBounds.RefreshBounds();
     }
     RequestEndIfOutOfBounds(0);
     mRemoveHeadRequest = 0;
@@ -1044,7 +1044,7 @@ s32 Gorem::Release() {
     if (mHeadsRemaining == 0) {
         mUnk_5a4.RemoveFromList();
     } else {
-        mHeadBounds.func_ov000_020ab350();
+        mHeadBounds.RemoveFromList();
     }
     return TRUE;
 }

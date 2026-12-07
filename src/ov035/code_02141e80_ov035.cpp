@@ -86,7 +86,7 @@ BOOL BombMenbo::AdvanceCurrentFunc() {
 
 s32 BombMenbo::TryInitOnCreate() {
     if ((mUnk_08 & 0x10) != 0) {
-        if (func_ov000_020a0bf8(this, 0x51) >= 2) {
+        if (CountByRegisteredId(this, 0x51) >= 2) {
             return FALSE;
         }
     }
@@ -105,8 +105,8 @@ s32 BombMenbo::TryInitOnCreate() {
     mFacing = func_ov000_0209acd4(this, &mPos);
     mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
     mPos.y = data_ov000_020cae0c[gCurrentSlot];
-    mCollider.func_ov000_020a47a0(this, &data_ov035_02143a1c, 0);
-    mCollider.func_ov000_020a46bc();
+    mCollider.SetupCollider(this, &data_ov035_02143a1c, 0);
+    mCollider.AddToColliderList();
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x8000;
     mCenterOffset.z = 0;
@@ -162,8 +162,8 @@ BOOL BombMenbo::AdvanceNormalState() {
     mPos.y = data_ov000_020cae0c[gCurrentSlot];
     AdvanceCurrentFunc();
     s32 v = mUnk_4a4.y + 0x4000;
-    mCollider.mUnk_14.mUnk_00 = mUnk_4a4.x;
-    mCollider.mUnk_14.mUnk_04 = v;
+    mCollider.mUnk_14.mOffsetX = mUnk_4a4.x;
+    mCollider.mUnk_14.mOffsetY = v;
     if ((mUnk_08 & 0x100) != 0) {
         RequestEndIfOutOfBounds(2);
     } else {
@@ -324,7 +324,7 @@ BOOL BombMenbo::func_ov035_02142568() {
         } else if (mBombMenboNsbmdAndNsbca.mUnk_90.mUnk_04 == 0x45000) {
             UnkStruct_02039208 w(mPos);
             w.y = w.y - 0x8000;
-            func_ov000_020a0b64(0x7a, 0, &w, 0, 0, 0);
+            CreateWithStartValues(0x7a, 0, &w, 0, 0, 0);
             mUnk_4b4 = mUnk_4b4 + 1;
         }
     }
@@ -374,7 +374,7 @@ void BombMenbo::ReactToStomp() {
     UnkStruct_02039208 *q = &mCenterOffset;
     w.x = w.x + q->x;
     w.y = w.y + q->y;
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     func_02022220(w);
     RequestEnd();
 }
@@ -384,7 +384,7 @@ void BombMenbo::ReactToProjectile() {
     UnkStruct_02039208 *q = &mCenterOffset;
     w.x = w.x + q->x;
     w.y = w.y + q->y;
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     func_ov000_0209d694();
     AddScoreAtOffsetUnlessTwoSlots(1, q->x, q->y, mOwnerSlot);
     StartSoundId(0x70, &w);
@@ -395,7 +395,7 @@ void BombMenbo::ReactToProjectile() {
 void BombMenbo::ReactToEnemyContact() {
     UnkStruct_02039208 w(mPos);
     UnkStruct_02039208 *q = &mCenterOffset;
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     w.x = w.x + q->x;
     w.y = w.y + q->y;
     func_02022220(w);
@@ -408,7 +408,7 @@ void BombMenbo::ReactToPlayerAttack() {
     UnkStruct_02039208 *q = &mCenterOffset;
     w.x = w.x + q->x;
     w.y = w.y + q->y;
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     if (p->mUnk_7b9 < 10) {
         p->mUnk_7b9 = p->mUnk_7b9 + 1;
     }
@@ -432,7 +432,7 @@ void BombMenbo::ReactToPowerThreeContact() {
     UnkStruct_02039208 *q = &mCenterOffset;
     w.x = w.x + q->x;
     w.y = w.y + q->y;
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     AddScoreAtOffsetUnlessTwoSlots(1, q->x, q->y, mOwnerSlot);
     func_020200d4(mOwnerSlot, 10);
     StartSoundId(0x178, &w);
@@ -446,7 +446,7 @@ void BombMenbo::ReactToBlueShellSlide() {
     UnkStruct_02039208 *q = &mCenterOffset;
     w.x = w.x + q->x;
     w.y = w.y + q->y;
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     if (p->mUnk_7bb < 10) {
         p->mUnk_7bb = p->mUnk_7bb + 1;
     }

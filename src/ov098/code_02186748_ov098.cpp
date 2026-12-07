@@ -215,7 +215,7 @@ BOOL UnkStruct_02189604::ResolveStrikeBreakAndSide() {
         mUnk_a88 = 1;
         mFirstTimer = 0;
         mIsHidden = 1;
-        mBounds.func_ov000_020ab350();
+        mBounds.RemoveFromList();
         SetCurrentFunc(&gStripBrokenFuncEntry);
         func_ov000_0209eefc(mPos.x, mPos.y, breakCode, 0, 1, mStrikerSlot, gStripBreakValues[mIsUsed]);
         func_020200d4(mStrikerSlot, 10);
@@ -437,10 +437,10 @@ s32 UnkStruct_02189604::TryInitOnCreate() {
     mBoundsScale.x = mScale.x;
     mBoundsScale.y = mScale.y;
     mBoundsScale.z = mScale.z;
-    mBounds.func_ov000_020ab7b8(this, &gStripBoundsRecord, 0, 0, &mBoundsScale);
+    mBounds.InitFromRecord(this, &gStripBoundsRecord, 0, 0, &mBoundsScale);
     mBounds.mUnk_60 = 0x80000;
     mBounds.mUnk_6b = 0x10;
-    mBounds.func_ov000_020ab3b4();
+    mBounds.AddToList();
     mUnk_a5c = mPos.y;
     mUnk_a80 = 0;
     mUnk_a68 = 0;
@@ -480,7 +480,7 @@ BOOL UnkStruct_02189604::AdvanceNormalState() {
     UpdateStripScaleThenEnd();
     mStrip.mUnk_480 = mStripScale;
     UpdateContentOffsetAndPos();
-    mBounds.func_ov000_020ab2cc();
+    mBounds.RefreshBounds();
     mIsVerticalContact = 0;
     mSideContactCode = 0;
     mUnk_a9e = 0;
@@ -522,7 +522,7 @@ s32 UnkStruct_02189604::DrawObject() {
 }
 
 s32 UnkStruct_02189604::Release() {
-    mBounds.func_ov000_020ab350();
+    mBounds.RemoveFromList();
     return TRUE;
 }
 

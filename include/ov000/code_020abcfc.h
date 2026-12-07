@@ -31,19 +31,19 @@ struct Unk020abcfcC {
 struct Unk020abcfc {
     Unk020abcfc();
     ~Unk020abcfc();
-    void func_ov000_020ab18c();
-    void func_ov000_020ab2cc();
-    void func_ov000_020ab350();
-    void func_ov000_020ab3b4();
-    void func_ov000_020ab40c(const Unk020ab18cA *a, UnkStruct_02039208 *b);
+    void OffsetMembersByOwnerDelta();
+    void RefreshBounds();
+    void RemoveFromList();
+    void AddToList();
+    void SetBoundsFromRecord(const Unk020ab18cA *a, UnkStruct_02039208 *b);
     void func_ov000_020ab560(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c);
     void func_ov000_020ab6bc(s32 a, s32 b, s32 c, s32 d, UnkStruct_02039208 *e);
-    void func_ov000_020ab7b8(ReactiveObject *a, Unk020ab18cA *b, u32 c, u8 d, UnkStruct_02039208 *e);
-    void func_ov000_020ab81c(ReactiveObject *a, s32 b, s32 c, s32 d, s32 e, void *f, Unk020abcfcFn g, Unk020abcfcFn h,
-                             u32 i, u8 j, UnkStruct_02039208 *k);
+    void InitFromRecord(ReactiveObject *a, Unk020ab18cA *b, u32 c, u8 d, UnkStruct_02039208 *e);
+    void InitWithBounds(ReactiveObject *a, s32 b, s32 c, s32 d, s32 e, void *f, Unk020abcfcFn g, Unk020abcfcFn h, u32 i,
+                        u8 j, UnkStruct_02039208 *k);
     void func_ov000_020ab898();
 
-    /* 00 */ ReactiveObject *mUnk_00;
+    /* 00 */ ReactiveObject *mOwner;
     /* 04 */ Unk020abcfc *mUnk_04;
     /* 08 */ Unk020abcfc *mUnk_08;
     /* 0c */ TileContact *mUnk_0c[3];

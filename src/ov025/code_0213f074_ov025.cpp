@@ -235,15 +235,15 @@ BOOL Gesso::func_ov025_021402fc(s32 a) {
 void Gesso::func_ov025_021401b4() {
     for (s32 i = 0; i < mUnk_104e; i++) {
         mUnk_744 = data_ov025_02141508;
-        mUnk_744.mUnk_08 = data_ov025_021414f4[i];
-        mUnk_744.mUnk_0c = data_ov025_021414e0[i];
+        mUnk_744.mHalfWidth = data_ov025_021414f4[i];
+        mUnk_744.mHalfHeight = data_ov025_021414e0[i];
         if (i != 0) {
             mUnk_744.mUnk_10 = 5;
             mUnk_744.mUnk_12 = mUnk_744.mUnk_12 | 0x10;
         }
-        mUnk_760[i].func_ov000_020a47a0(this, &mUnk_744, 0);
+        mUnk_760[i].SetupCollider(this, &mUnk_744, 0);
         mUnk_760[i].mUnk_9c = i;
-        mUnk_760[i].func_ov000_020a46bc();
+        mUnk_760[i].AddToColliderList();
     }
 }
 
@@ -369,8 +369,8 @@ void Gesso::func_ov025_0213fcd0() {
         mUnk_1024[i] = mUnk_ea0[mUnk_103d[i]];
         mUnk_1010[i] = mUnk_de0[mUnk_103d[i]];
         a = mUnk_fc0[i].y - mUnk_fc0[0].y;
-        mUnk_760[i].mUnk_14.mUnk_00 = mUnk_fc0[i].x - mUnk_fc0[0].x;
-        mUnk_760[i].mUnk_14.mUnk_04 = a;
+        mUnk_760[i].mUnk_14.mOffsetX = mUnk_fc0[i].x - mUnk_fc0[0].x;
+        mUnk_760[i].mUnk_14.mOffsetY = a;
         mUnk_3f4[i].StartAnimation(mUnk_1024[i], 0x40000000, 0x800, 0);
         mUnk_3f4[i].mUnk_90.mUnk_04 = mUnk_1010[i];
     }
@@ -407,7 +407,7 @@ BOOL Gesso::AdvanceNormalState() {
                         if ((mUnk_1059 & (1 << i)) == 0) {
                             mUnk_105a++;
                         }
-                        mUnk_760[i].func_ov000_020a4658();
+                        mUnk_760[i].RemoveFromColliderList();
                     }
                     mUnk_104e = 1;
                     mUnk_1057 = 0;
@@ -420,11 +420,11 @@ BOOL Gesso::AdvanceNormalState() {
                         mUnk_1056 = 0x40;
                     } else {
                         mUnk_744 = data_ov025_02141508;
-                        mUnk_744.mUnk_08 = data_ov025_021414f4[mUnk_104e];
-                        mUnk_744.mUnk_0c = data_ov025_021414e0[mUnk_104e];
-                        mUnk_760[mUnk_104e].func_ov000_020a47a0(this, &mUnk_744, 0);
+                        mUnk_744.mHalfWidth = data_ov025_021414f4[mUnk_104e];
+                        mUnk_744.mHalfHeight = data_ov025_021414e0[mUnk_104e];
+                        mUnk_760[mUnk_104e].SetupCollider(this, &mUnk_744, 0);
                         mUnk_760[mUnk_104e].mUnk_9c = mUnk_104e;
-                        mUnk_760[mUnk_104e].func_ov000_020a46bc();
+                        mUnk_760[mUnk_104e].AddToColliderList();
                         mUnk_104e = mUnk_104e + 1;
                     }
                 }
@@ -434,7 +434,7 @@ BOOL Gesso::AdvanceNormalState() {
                 for (s32 i = 1; i < 5; i++) {
                     if ((mUnk_1059 & (1 << i)) == 0) {
                         mUnk_1059 |= (u8) (1 << i);
-                        func_ov000_020a0b64(0x92, (i - 1) | 0xff0, &mUnk_ad0, 0, &v1, 0);
+                        CreateWithStartValues(0x92, (i - 1) | 0xff0, &mUnk_ad0, 0, &v1, 0);
                     }
                 }
             }
@@ -486,14 +486,14 @@ void Gesso::NotifyEndRequested() {}
 
 s32 Gesso::Release() {
     for (s32 i = 0; i < mUnk_104e; i++) {
-        mUnk_760[i].func_ov000_020a4658();
+        mUnk_760[i].RemoveFromColliderList();
     }
     return TRUE;
 }
 
 void func_ov025_0213f5fc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
-    Gesso *v1 = (Gesso *) a->mUnk_04;
-    ReactiveObject *v2 = (ReactiveObject *) b->mUnk_04;
+    Gesso *v1 = (Gesso *) a->mOwner;
+    ReactiveObject *v2 = (ReactiveObject *) b->mOwner;
     u8 v3 = a->mUnk_9c;
     a->mUnk_a6 = a->mUnk_a6 | 2;
     if (v2->mGroup == 1) {
@@ -539,7 +539,7 @@ void func_ov025_0213f5fc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
 
 void Gesso::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
     for (s32 i = 0; i < mUnk_104e; i++) {
-        mUnk_760[i].func_ov000_020a4658();
+        mUnk_760[i].RemoveFromColliderList();
     }
     ReactiveObject::StartDefeatedFlight(0, b, c, d);
     mUnk_1056 = 0;
@@ -557,7 +557,7 @@ void Gesso::StartDefeatedFlightWithSound(s32 a, s32 b, s32 c) {
 void Gesso::ReactToEnemyContact() {
     u8 v1 = mUnk_1058;
     if (v1 != 0) {
-        mUnk_760[v1].func_ov000_020a4658();
+        mUnk_760[v1].RemoveFromColliderList();
         mUnk_1057 = mUnk_1057 | (u8) (1 << mUnk_1058);
         func_02022220(mUnk_fc0[mUnk_1058]);
         StartSoundId(0x70, &mUnk_fc0[mUnk_1058]);
@@ -569,7 +569,7 @@ void Gesso::ReactToEnemyContact() {
 void Gesso::ReactToPlayerAttack() {
     u8 v1 = mUnk_1058;
     if (v1 != 0) {
-        mUnk_760[v1].func_ov000_020a4658();
+        mUnk_760[v1].RemoveFromColliderList();
         mUnk_1057 = mUnk_1057 | (u8) (1 << mUnk_1058);
         func_02022220(mUnk_fc0[mUnk_1058]);
         StartSoundId(0x70, &mUnk_fc0[mUnk_1058]);
@@ -586,11 +586,11 @@ void Gesso::ReactToProjectile() {
         v2.x = v4->x;
         v2.y = v4->y;
         v2.z = v4->z;
-        ReactiveObject *v3 = (ReactiveObject *) func_ov000_020a0b64(0x42, 5, &v2, 0, 0, 0);
+        ReactiveObject *v3 = (ReactiveObject *) CreateWithStartValues(0x42, 5, &v2, 0, 0, 0);
         if (v3 != 0) {
             v3->mPos.x = v3->mPos.x - 0x8000;
         }
-        mUnk_760[mUnk_1058].func_ov000_020a4658();
+        mUnk_760[mUnk_1058].RemoveFromColliderList();
         mUnk_1057 = mUnk_1057 | (u8) (1 << mUnk_1058);
         func_02022220(mUnk_fc0[mUnk_1058]);
         StartSoundId(0x70, &mUnk_fc0[mUnk_1058]);
@@ -602,7 +602,7 @@ void Gesso::ReactToProjectile() {
 void Gesso::ReactToPowerThreeContact() {
     u8 v1 = mUnk_1058;
     if (v1 != 0) {
-        mUnk_760[v1].func_ov000_020a4658();
+        mUnk_760[v1].RemoveFromColliderList();
         mUnk_1057 = mUnk_1057 | (u8) (1 << mUnk_1058);
         func_02022220(mUnk_fc0[mUnk_1058]);
         StartSoundId(0x70, &mUnk_fc0[mUnk_1058]);
@@ -614,7 +614,7 @@ void Gesso::ReactToPowerThreeContact() {
 void Gesso::func_v47() {
     u8 v1 = mUnk_1058;
     if (v1 != 0) {
-        mUnk_760[v1].func_ov000_020a4658();
+        mUnk_760[v1].RemoveFromColliderList();
         mUnk_1057 = mUnk_1057 | (u8) (1 << mUnk_1058);
         func_02022220(mUnk_fc0[mUnk_1058]);
         StartSoundId(0x70, &mUnk_fc0[mUnk_1058]);

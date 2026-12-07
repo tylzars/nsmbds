@@ -21,7 +21,7 @@ s32 Unk0217472cA::func_ov059_0217277c(s32 a) {
     return MUL_FIXED12_ROUNDED(v1, 0x20000);
 }
 
-void Unk0217472cA::func_ov059_021726c0(UnkStruct_02039208 *a) {
+void Unk0217472cA::DrawAtPosition(UnkStruct_02039208 *a) {
     func_ov059_021726c0_inline(a->x, a->y, a->z);
     func_ov059_021726c0_inline_b(0x10000, 0x10000, 0x10000);
     s32 v1 = mUnk_30;

@@ -53,7 +53,7 @@ s32 UnkStruct_0217749c::func_ov070_02175c14(ReactiveObject *a) {
     v1.x = v1.x + 0x10000;
     v1.y = mPos.y;
     v1.z = 0x80000;
-    Process *v3 = func_ov000_020a0b64(0x6c, 0, &v1, 0, 0, 0);
+    Process *v3 = CreateWithStartValues(0x6c, 0, &v1, 0, 0, 0);
     if (v3 != 0) {
         return v3->mId;
     }

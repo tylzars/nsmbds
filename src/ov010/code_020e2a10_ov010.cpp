@@ -387,8 +387,8 @@ void SlotColliderCallback(UnkStruct_020a4820 *self, UnkStruct_020a4820 *other) {
     if ((u16) (other->mUnk_14.mUnk_14 & 2) == 0) {
         return;
     }
-    ReactiveObject *selfOwner = (ReactiveObject *) self->mUnk_04;
-    ReactiveObject *otherOwner = (ReactiveObject *) other->mUnk_04;
+    ReactiveObject *selfOwner = (ReactiveObject *) self->mOwner;
+    ReactiveObject *otherOwner = (ReactiveObject *) other->mOwner;
     self->mUnk_a6 = self->mUnk_a6 | 2;
     if (otherOwner->mGroup == 2) {
         if ((otherOwner->mPendingReactions & 0x20) != 0) {
@@ -462,7 +462,7 @@ void Projectile::SetupDiagonal() {
     s32 offCenter = 0;
     u32 pixelRow;
     pixelRow = mPos.y >> 12;
-    data_ov000_020ca858(mPos.x >> 12, pixelRow, &screenPos.mUnk_04, &screenPos.mUnk_08);
+    gNearestFinder(mPos.x >> 12, pixelRow, &screenPos.mUnk_04, &screenPos.mUnk_08);
     if (screenPos.mUnk_04 <= -0x50 || screenPos.mUnk_04 >= 0x50) {
         offCenter = 1;
     }

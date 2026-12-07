@@ -459,45 +459,45 @@ s32 SandWorm::GetDamageLevel() {
 void SandWorm::RefreshPartColliderBounds() {
     mColliderBounds[0].mUnk_00 = mAimNodePos.x - mPos.x;
     mColliderBounds[0].mUnk_04 = mAimNodePos.y - mPos.y - 0x2000;
-    mCollider.mUnk_14.mUnk_00 = mColliderBounds[0].mUnk_00;
-    mCollider.mUnk_14.mUnk_04 = mColliderBounds[0].mUnk_04;
-    mCollider.mUnk_14.mUnk_08 = mColliderBounds[0].mUnk_08;
-    mCollider.mUnk_14.mUnk_0c = mColliderBounds[0].mUnk_0c;
+    mCollider.mUnk_14.mOffsetX = mColliderBounds[0].mUnk_00;
+    mCollider.mUnk_14.mOffsetY = mColliderBounds[0].mUnk_04;
+    mCollider.mUnk_14.mHalfWidth = mColliderBounds[0].mUnk_08;
+    mCollider.mUnk_14.mHalfHeight = mColliderBounds[0].mUnk_0c;
     mColliderBounds[1].mUnk_00 = mFirstPartPos.x - mPos.x;
     mColliderBounds[1].mUnk_04 = mFirstPartPos.y - mPos.y;
-    mFirstPartCollider.mUnk_14.mUnk_00 = mColliderBounds[1].mUnk_00;
-    mFirstPartCollider.mUnk_14.mUnk_04 = mColliderBounds[1].mUnk_04;
-    mFirstPartCollider.mUnk_14.mUnk_08 = mColliderBounds[1].mUnk_08;
-    mFirstPartCollider.mUnk_14.mUnk_0c = mColliderBounds[1].mUnk_0c;
+    mFirstPartCollider.mUnk_14.mOffsetX = mColliderBounds[1].mUnk_00;
+    mFirstPartCollider.mUnk_14.mOffsetY = mColliderBounds[1].mUnk_04;
+    mFirstPartCollider.mUnk_14.mHalfWidth = mColliderBounds[1].mUnk_08;
+    mFirstPartCollider.mUnk_14.mHalfHeight = mColliderBounds[1].mUnk_0c;
     mColliderBounds[2].mUnk_00 = mSecondPartPos.x - mPos.x;
     mColliderBounds[2].mUnk_04 = mSecondPartPos.y - mPos.y;
-    mSecondPartCollider.mUnk_14.mUnk_00 = mColliderBounds[2].mUnk_00;
-    mSecondPartCollider.mUnk_14.mUnk_04 = mColliderBounds[2].mUnk_04;
-    mSecondPartCollider.mUnk_14.mUnk_08 = mColliderBounds[2].mUnk_08;
-    mSecondPartCollider.mUnk_14.mUnk_0c = mColliderBounds[2].mUnk_0c;
+    mSecondPartCollider.mUnk_14.mOffsetX = mColliderBounds[2].mUnk_00;
+    mSecondPartCollider.mUnk_14.mOffsetY = mColliderBounds[2].mUnk_04;
+    mSecondPartCollider.mUnk_14.mHalfWidth = mColliderBounds[2].mUnk_08;
+    mSecondPartCollider.mUnk_14.mHalfHeight = mColliderBounds[2].mUnk_0c;
     mColliderBounds[3].mUnk_00 = mThirdPartPos.x - mPos.x;
     mColliderBounds[3].mUnk_04 = mThirdPartPos.y - mPos.y;
-    mThirdPartCollider.mUnk_14.mUnk_00 = mColliderBounds[3].mUnk_00;
-    mThirdPartCollider.mUnk_14.mUnk_04 = mColliderBounds[3].mUnk_04;
-    mThirdPartCollider.mUnk_14.mUnk_08 = mColliderBounds[3].mUnk_08;
-    mThirdPartCollider.mUnk_14.mUnk_0c = mColliderBounds[3].mUnk_0c;
+    mThirdPartCollider.mUnk_14.mOffsetX = mColliderBounds[3].mUnk_00;
+    mThirdPartCollider.mUnk_14.mOffsetY = mColliderBounds[3].mUnk_04;
+    mThirdPartCollider.mUnk_14.mHalfWidth = mColliderBounds[3].mUnk_08;
+    mThirdPartCollider.mUnk_14.mHalfHeight = mColliderBounds[3].mUnk_0c;
     mColliderBounds[4].mUnk_00 = mFourthPartPos.x - mPos.x;
     mColliderBounds[4].mUnk_04 = mFourthPartPos.y - mPos.y;
-    mFourthPartCollider.mUnk_14.mUnk_00 = mColliderBounds[4].mUnk_00;
-    mFourthPartCollider.mUnk_14.mUnk_04 = mColliderBounds[4].mUnk_04;
-    mFourthPartCollider.mUnk_14.mUnk_08 = mColliderBounds[4].mUnk_08;
-    mFourthPartCollider.mUnk_14.mUnk_0c = mColliderBounds[4].mUnk_0c;
+    mFourthPartCollider.mUnk_14.mOffsetX = mColliderBounds[4].mUnk_00;
+    mFourthPartCollider.mUnk_14.mOffsetY = mColliderBounds[4].mUnk_04;
+    mFourthPartCollider.mUnk_14.mHalfWidth = mColliderBounds[4].mUnk_08;
+    mFourthPartCollider.mUnk_14.mHalfHeight = mColliderBounds[4].mUnk_0c;
 }
 
 void SandWorm::RemovePartColliders() {
     if (mCollidersInList == 0) {
         return;
     }
-    mCollider.func_ov000_020a4658();
-    mFirstPartCollider.func_ov000_020a4658();
-    mSecondPartCollider.func_ov000_020a4658();
-    mThirdPartCollider.func_ov000_020a4658();
-    mFourthPartCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
+    mFirstPartCollider.RemoveFromColliderList();
+    mSecondPartCollider.RemoveFromColliderList();
+    mThirdPartCollider.RemoveFromColliderList();
+    mFourthPartCollider.RemoveFromColliderList();
     mCollidersInList = 0;
 }
 
@@ -505,11 +505,11 @@ void SandWorm::AddPartColliders() {
     if (mCollidersInList != 0) {
         return;
     }
-    mCollider.func_ov000_020a46bc();
-    mFirstPartCollider.func_ov000_020a46bc();
-    mSecondPartCollider.func_ov000_020a46bc();
-    mThirdPartCollider.func_ov000_020a46bc();
-    mFourthPartCollider.func_ov000_020a46bc();
+    mCollider.AddToColliderList();
+    mFirstPartCollider.AddToColliderList();
+    mSecondPartCollider.AddToColliderList();
+    mThirdPartCollider.AddToColliderList();
+    mFourthPartCollider.AddToColliderList();
     mCollidersInList = 1;
 }
 
@@ -1448,7 +1448,7 @@ BOOL SandWorm::AdvanceDefeatFinish() {
         if (mHandlerTimer == 0 && mDefeatPartCount >= 5) {
             UnkStruct_02039208 v(mAimNodePos);
             v.y += 0x8000;
-            func_ov000_020a0b64(0x5d, 0, &v, 0, 0, 0);
+            CreateWithStartValues(0x5d, 0, &v, 0, 0, 0);
             RequestEndAndAdjustEntry(1);
         }
         mUnk_3f4.mUnk_90.func_0201feb8();
@@ -1557,56 +1557,56 @@ s32 SandWorm::TryInitOnCreate() {
     mColliderBounds[0].mUnk_04 = 0;
     mColliderBounds[0].mUnk_08 = 0x8000;
     mColliderBounds[0].mUnk_0c = 0x6000;
-    mCollider.func_ov000_020a47a0(this, &data_ov016_0213378c, 0);
-    mCollider.mUnk_14.mUnk_00 = mColliderBounds[0].mUnk_00;
-    mCollider.mUnk_14.mUnk_04 = mColliderBounds[0].mUnk_04;
-    mCollider.mUnk_14.mUnk_08 = mColliderBounds[0].mUnk_08;
-    mCollider.mUnk_14.mUnk_0c = mColliderBounds[0].mUnk_0c;
-    mCollider.func_ov000_020a46bc();
+    mCollider.SetupCollider(this, &data_ov016_0213378c, 0);
+    mCollider.mUnk_14.mOffsetX = mColliderBounds[0].mUnk_00;
+    mCollider.mUnk_14.mOffsetY = mColliderBounds[0].mUnk_04;
+    mCollider.mUnk_14.mHalfWidth = mColliderBounds[0].mUnk_08;
+    mCollider.mUnk_14.mHalfHeight = mColliderBounds[0].mUnk_0c;
+    mCollider.AddToColliderList();
     mColliderBounds[1].mUnk_00 = 0;
     mColliderBounds[1].mUnk_04 = 0;
     mColliderBounds[1].mUnk_08 = 0x8000;
     mColliderBounds[1].mUnk_0c = 0x8000;
-    mFirstPartCollider.func_ov000_020a47a0(this, &data_ov016_0213378c, 0);
-    mFirstPartCollider.mUnk_14.mUnk_00 = mColliderBounds[1].mUnk_00;
-    mFirstPartCollider.mUnk_14.mUnk_04 = mColliderBounds[1].mUnk_04;
-    mFirstPartCollider.mUnk_14.mUnk_08 = mColliderBounds[1].mUnk_08;
-    mFirstPartCollider.mUnk_14.mUnk_0c = mColliderBounds[1].mUnk_0c;
+    mFirstPartCollider.SetupCollider(this, &data_ov016_0213378c, 0);
+    mFirstPartCollider.mUnk_14.mOffsetX = mColliderBounds[1].mUnk_00;
+    mFirstPartCollider.mUnk_14.mOffsetY = mColliderBounds[1].mUnk_04;
+    mFirstPartCollider.mUnk_14.mHalfWidth = mColliderBounds[1].mUnk_08;
+    mFirstPartCollider.mUnk_14.mHalfHeight = mColliderBounds[1].mUnk_0c;
     mFirstPartCollider.mUnk_aa = 1;
-    mFirstPartCollider.func_ov000_020a46bc();
+    mFirstPartCollider.AddToColliderList();
     mColliderBounds[2].mUnk_00 = 0;
     mColliderBounds[2].mUnk_04 = 0;
     mColliderBounds[2].mUnk_08 = 0x8000;
     mColliderBounds[2].mUnk_0c = 0x8000;
-    mSecondPartCollider.func_ov000_020a47a0(this, &data_ov016_0213378c, 0);
-    mSecondPartCollider.mUnk_14.mUnk_00 = mColliderBounds[2].mUnk_00;
-    mSecondPartCollider.mUnk_14.mUnk_04 = mColliderBounds[2].mUnk_04;
-    mSecondPartCollider.mUnk_14.mUnk_08 = mColliderBounds[2].mUnk_08;
-    mSecondPartCollider.mUnk_14.mUnk_0c = mColliderBounds[2].mUnk_0c;
+    mSecondPartCollider.SetupCollider(this, &data_ov016_0213378c, 0);
+    mSecondPartCollider.mUnk_14.mOffsetX = mColliderBounds[2].mUnk_00;
+    mSecondPartCollider.mUnk_14.mOffsetY = mColliderBounds[2].mUnk_04;
+    mSecondPartCollider.mUnk_14.mHalfWidth = mColliderBounds[2].mUnk_08;
+    mSecondPartCollider.mUnk_14.mHalfHeight = mColliderBounds[2].mUnk_0c;
     mSecondPartCollider.mUnk_aa = 1;
-    mSecondPartCollider.func_ov000_020a46bc();
+    mSecondPartCollider.AddToColliderList();
     mColliderBounds[3].mUnk_00 = 0;
     mColliderBounds[3].mUnk_04 = 0;
     mColliderBounds[3].mUnk_08 = 0x8000;
     mColliderBounds[3].mUnk_0c = 0x8000;
-    mThirdPartCollider.func_ov000_020a47a0(this, &data_ov016_0213378c, 0);
-    mThirdPartCollider.mUnk_14.mUnk_00 = mColliderBounds[3].mUnk_00;
-    mThirdPartCollider.mUnk_14.mUnk_04 = mColliderBounds[3].mUnk_04;
-    mThirdPartCollider.mUnk_14.mUnk_08 = mColliderBounds[3].mUnk_08;
-    mThirdPartCollider.mUnk_14.mUnk_0c = mColliderBounds[3].mUnk_0c;
+    mThirdPartCollider.SetupCollider(this, &data_ov016_0213378c, 0);
+    mThirdPartCollider.mUnk_14.mOffsetX = mColliderBounds[3].mUnk_00;
+    mThirdPartCollider.mUnk_14.mOffsetY = mColliderBounds[3].mUnk_04;
+    mThirdPartCollider.mUnk_14.mHalfWidth = mColliderBounds[3].mUnk_08;
+    mThirdPartCollider.mUnk_14.mHalfHeight = mColliderBounds[3].mUnk_0c;
     mThirdPartCollider.mUnk_aa = 1;
-    mThirdPartCollider.func_ov000_020a46bc();
+    mThirdPartCollider.AddToColliderList();
     mColliderBounds[4].mUnk_00 = 0;
     mColliderBounds[4].mUnk_04 = 0;
     mColliderBounds[4].mUnk_08 = 0x8000;
     mColliderBounds[4].mUnk_0c = 0x8000;
-    mFourthPartCollider.func_ov000_020a47a0(this, &data_ov016_0213378c, 0);
-    mFourthPartCollider.mUnk_14.mUnk_00 = mColliderBounds[4].mUnk_00;
-    mFourthPartCollider.mUnk_14.mUnk_04 = mColliderBounds[4].mUnk_04;
-    mFourthPartCollider.mUnk_14.mUnk_08 = mColliderBounds[4].mUnk_08;
-    mFourthPartCollider.mUnk_14.mUnk_0c = mColliderBounds[4].mUnk_0c;
+    mFourthPartCollider.SetupCollider(this, &data_ov016_0213378c, 0);
+    mFourthPartCollider.mUnk_14.mOffsetX = mColliderBounds[4].mUnk_00;
+    mFourthPartCollider.mUnk_14.mOffsetY = mColliderBounds[4].mUnk_04;
+    mFourthPartCollider.mUnk_14.mHalfWidth = mColliderBounds[4].mUnk_08;
+    mFourthPartCollider.mUnk_14.mHalfHeight = mColliderBounds[4].mUnk_0c;
     mFourthPartCollider.mUnk_aa = 1;
-    mFourthPartCollider.func_ov000_020a46bc();
+    mFourthPartCollider.AddToColliderList();
     mEndBoundsSize.mUnk_04 = 0x200;
     mEndBoundsSize.mUnk_08 = 0x100;
     mBoundsOffset.mUnk_04 = 0;
@@ -1725,10 +1725,10 @@ void SandWorm::RefreshNodePositionsAfterDraw() {
 }
 
 void SandWorm::NotifyEndRequested() {
-    mFirstPartCollider.func_ov000_020a4658();
-    mSecondPartCollider.func_ov000_020a4658();
-    mThirdPartCollider.func_ov000_020a4658();
-    mFourthPartCollider.func_ov000_020a4658();
+    mFirstPartCollider.RemoveFromColliderList();
+    mSecondPartCollider.RemoveFromColliderList();
+    mThirdPartCollider.RemoveFromColliderList();
+    mFourthPartCollider.RemoveFromColliderList();
 }
 
 s32 SandWorm::Release() {

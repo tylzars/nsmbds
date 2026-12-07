@@ -182,7 +182,7 @@ s32 UnkStruct_0217472c::TryInitOnCreate() {
         v1.x += 0x1000;
         v1.y += 0x30000;
         v1.z -= 0x10000;
-        mUnk_4a0 = (ObjCork *) func_ov000_020a0b64(0xcd, 0, &v1, 0, 0, 0);
+        mUnk_4a0 = (ObjCork *) CreateWithStartValues(0xcd, 0, &v1, 0, 0, 0);
         if (mUnk_4a0 == 0) {
             return FALSE;
         }
@@ -198,7 +198,7 @@ s32 UnkStruct_0217472c::TryInitOnCreate() {
         UnkStruct_02039208 v2 = mPos;
         v2.x += v4;
         v2.y += (s32) ((v3 & 0x1f000) >> 12) << 27 >> 11;
-        mUnk_4a4 = (ObjBellows *) func_ov000_020a0b64(0xcb, 0, &v2, 0, 0, 0);
+        mUnk_4a4 = (ObjBellows *) CreateWithStartValues(0xcb, 0, &v2, 0, 0, 0);
         if (mUnk_4a4 == 0) {
             return FALSE;
         }
@@ -207,8 +207,8 @@ s32 UnkStruct_0217472c::TryInitOnCreate() {
     mUnk_4b8 = (v3 & 0xf00000) >> 20;
     mUnk_4b0 = 0;
     s32 v7 = mUnk_3f4.func_ov059_0217277c(mUnk_4b0);
-    mUnk_42c.func_ov000_020ab81c(this, -0x10000, v7 + 0x10000, 0x10000, 0, 0, 0, 0, 0, 0, 0);
-    mUnk_42c.func_ov000_020ab3b4();
+    mUnk_42c.InitWithBounds(this, -0x10000, v7 + 0x10000, 0x10000, 0, 0, 0, 0, 0, 0, 0);
+    mUnk_42c.AddToList();
     mCurrentFunc = 0;
     SetCurrentFunc(&UnkStruct_0217472c::func_ov059_021734c8, 0);
     return TRUE;
@@ -230,19 +230,19 @@ BOOL UnkStruct_0217472c::AdvanceNormalState() {
         UnkStruct_020391e8 v5 = v3;
         mUnk_42c.func_ov000_020ab560(&v4, &v5, 0);
     }
-    mUnk_42c.func_ov000_020ab2cc();
+    mUnk_42c.RefreshBounds();
     return TRUE;
 }
 
 s32 UnkStruct_0217472c::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    mUnk_3f4.func_ov059_021726c0(&mPos);
+    mUnk_3f4.DrawAtPosition(&mPos);
     return TRUE;
 }
 
 s32 UnkStruct_0217472c::Release() {
-    mUnk_42c.func_ov000_020ab350();
+    mUnk_42c.RemoveFromList();
     if (mUnk_4a0 != 0) {
         mUnk_4a0->RequestEnd();
     }

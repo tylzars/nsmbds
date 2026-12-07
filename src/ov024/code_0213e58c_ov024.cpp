@@ -78,8 +78,8 @@ BOOL Firebar1::func_ov024_0213ecc0() {
             mUnk_1ab4[i].y = v3 * data_02080304[v5];
             s32 x = mUnk_1ab4[i].x;
             s32 y = mUnk_1ab4[i].y + 0x8000;
-            mUnk_4b4[i].mUnk_14.mUnk_00 = x;
-            mUnk_4b4[i].mUnk_14.mUnk_04 = y;
+            mUnk_4b4[i].mUnk_14.mOffsetX = x;
+            mUnk_4b4[i].mUnk_14.mOffsetY = y;
             if (mUnk_1cbc == 1) {
                 mUnk_4b4[i + mUnk_1cba].mUnk_a0 = 0;
                 s32 v7 = (u16) (s16) ((s16) mUnk_1cb8 + 0x8000) >> 4;
@@ -90,8 +90,8 @@ BOOL Firebar1::func_ov024_0213ecc0() {
                 s32 x = mUnk_1ab4[k].x;
                 s32 y = mUnk_1ab4[k].y + 0x8000;
                 UnkStruct_020a4820 *q = &mUnk_4b4[k];
-                q->mUnk_14.mUnk_00 = x;
-                q->mUnk_14.mUnk_04 = y;
+                q->mUnk_14.mOffsetX = x;
+                q->mUnk_14.mOffsetY = y;
             }
             v3 += 12;
         }
@@ -132,15 +132,15 @@ s32 Firebar1::TryInitOnCreate() {
         v2 = v2 << 1;
         v2 = (u16) v2;
     }
-    mCollider.func_ov000_020a47a0(this, &data_ov024_0213f230, 0);
-    mCollider.mUnk_14.mUnk_00 = 0;
-    mCollider.mUnk_14.mUnk_04 = 0x8000;
-    mCollider.mUnk_14.mUnk_08 = 0x8000;
-    mCollider.mUnk_14.mUnk_0c = 0x8000;
-    mCollider.func_ov000_020a46bc();
+    mCollider.SetupCollider(this, &data_ov024_0213f230, 0);
+    mCollider.mUnk_14.mOffsetX = 0;
+    mCollider.mUnk_14.mOffsetY = 0x8000;
+    mCollider.mUnk_14.mHalfWidth = 0x8000;
+    mCollider.mUnk_14.mHalfHeight = 0x8000;
+    mCollider.AddToColliderList();
     for (u8 i = 0; i < v2; i++) {
-        ((&mUnk_4b4[i]))->func_ov000_020a47a0(this, &data_ov024_0213f230, 0);
-        ((&mUnk_4b4[i]))->func_ov000_020a46bc();
+        ((&mUnk_4b4[i]))->SetupCollider(this, &data_ov024_0213f230, 0);
+        ((&mUnk_4b4[i]))->AddToColliderList();
     }
 
     s32 v3 = 12;
@@ -220,7 +220,7 @@ void Firebar1::NotifyEndRequested() {}
 
 s32 Firebar1::Release() {
     for (u8 i = 0; i < 32; i++) {
-        mUnk_4b4[i].func_ov000_020a4658();
+        mUnk_4b4[i].RemoveFromColliderList();
     }
     return TRUE;
 }

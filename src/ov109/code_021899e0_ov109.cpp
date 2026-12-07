@@ -104,9 +104,9 @@ void UnkStruct_0218c4d0::func_ov109_0218c1dc() {
     v4->mPos.y = mPos.y;
     v4->mPos.z = mPos.z;
     UnkStruct_02039208 v2(0x1000, 0x1000, 0x1000);
-    mUnk_038.func_ov000_020ab7b8(mOwner, &data_ov109_0218c644, 0, 0, &v2);
+    mUnk_038.InitFromRecord(mOwner, &data_ov109_0218c644, 0, 0, &v2);
     mUnk_038.mUnk_6b = 4;
-    mUnk_038.func_ov000_020ab3b4();
+    mUnk_038.AddToList();
     v4 = mOwner;
     v4->mPos.x = v1.x;
     v4->mPos.y = v1.y;
@@ -130,7 +130,7 @@ void UnkStruct_0218c4d0::func_ov109_0218c0e4() {
     v5->mPrevPos.x = v6->x;
     v5->mPrevPos.y = v6->y;
     v5->mPrevPos.z = v6->z;
-    mUnk_038.func_ov000_020ab2cc();
+    mUnk_038.RefreshBounds();
     v5 = mOwner;
     v5->mPos.x = v1.x;
     v5->mPos.y = v1.y;
@@ -151,7 +151,7 @@ void UnkStruct_0218c4d0::func_ov109_0218c050() {
     v3->mPos.x = mPos.x;
     v3->mPos.y = mPos.y;
     v3->mPos.z = mPos.z;
-    mUnk_038.func_ov000_020ab350();
+    mUnk_038.RemoveFromList();
     v3 = mOwner;
     v3->mPos.x = v1.x;
     v3->mPos.y = v1.y;
@@ -174,9 +174,9 @@ void UnkStruct_0218ac40::func_ov109_0218bf5c() {
     v5->mPos.y = v2.y;
     v5->mPos.z = v2.z;
     UnkStruct_02039208 v3(0x1000, 0x1000, 0x1000);
-    mUnk_02c.func_ov000_020ab7b8(mOwner, &data_ov109_0218c660, 0, 0, &v3);
+    mUnk_02c.InitFromRecord(mOwner, &data_ov109_0218c660, 0, 0, &v3);
     mUnk_02c.mUnk_6b = 4;
-    mUnk_02c.func_ov000_020ab3b4();
+    mUnk_02c.AddToList();
     v5 = mOwner;
     v5->mPos.x = v1.x;
     v5->mPos.y = v1.y;
@@ -204,7 +204,7 @@ void UnkStruct_0218ac40::func_ov109_0218be3c() {
     v7->mPrevPos.x = v4.x;
     v7->mPrevPos.y = v4.y;
     v7->mPrevPos.z = v4.z;
-    mUnk_02c.func_ov000_020ab2cc();
+    mUnk_02c.RefreshBounds();
     v7 = mOwner;
     v7->mPos.x = v1.x;
     v7->mPos.y = v1.y;
@@ -226,7 +226,7 @@ void UnkStruct_0218ac40::func_ov109_0218bd98() {
     v4->mPos.x = v2.x;
     v4->mPos.y = v2.y;
     v4->mPos.z = v2.z;
-    mUnk_02c.func_ov000_020ab350();
+    mUnk_02c.RemoveFromList();
     v4 = mOwner;
     v4->mPos.x = v1.x;
     v4->mPos.y = v1.y;

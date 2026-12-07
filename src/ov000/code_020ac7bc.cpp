@@ -71,7 +71,7 @@ u32 TileContact::FindTopContacts(u32 a, s32 b) {
         if ((u8) (n->mUnk_6a & 6)) {
             goto next;
         }
-        if (mOwner == n->mUnk_00) {
+        if (mOwner == n->mOwner) {
             goto next;
         }
         if ((u8) (n->mUnk_6a & 0x10) && (mContactFlags & 0x100)) {
@@ -143,7 +143,7 @@ u32 TileContact::FindTopContacts(u32 a, s32 b) {
                 if ((a & 0xc0000000) == 0) {
                     if ((f & 0x1000000) && mOwner != 0 && func_ov000_020ac7bc_inline1((Unk020abcfcC *) mOwner)) {
                         p = o1.z - j;
-                        ((Unk020abcfcC *) n->mUnk_00)->mUnk_64 += p;
+                        ((Unk020abcfcC *) n->mOwner)->mUnk_64 += p;
                         if (((Unk020abcfcC *) mOwner)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
                             h = 0;
                         }
@@ -166,7 +166,7 @@ u32 TileContact::FindTopContacts(u32 a, s32 b) {
         n->mUnk_64 |= h;
         r |= h & ~0x400000;
         if (n->mUnk_18 != 0 && mOwner != 0) {
-            ((void (*)(void *, void *)) n->mUnk_18)(n->mUnk_00, mOwner);
+            ((void (*)(void *, void *)) n->mUnk_18)(n->mOwner, mOwner);
         }
     next:
         n = n->mUnk_04;

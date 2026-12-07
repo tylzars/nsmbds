@@ -96,7 +96,7 @@ BOOL ThunderJugem::StartHurtOrDefeat() {
     mUnk_4b8 = 1;
     mFlashToggle = 0;
     mFlashIntervalTimer = 0;
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     return r;
 }
 
@@ -305,7 +305,7 @@ void ThunderJugem::ReactToGroundPoundDive() {
         mFlashToggle = 0;
         mFlashIntervalTimer = 0;
         mFlashRemaining = 16;
-        mCollider.func_ov000_020a4658();
+        mCollider.RemoveFromColliderList();
     } else {
         mSavedFuncEntry = mCurrentFuncEntry;
         SetCurrentFunc(&data_ov017_02133e78);
@@ -313,7 +313,7 @@ void ThunderJugem::ReactToGroundPoundDive() {
         mFlashToggle = 0;
         mFlashIntervalTimer = 0;
         mFlashRemaining = 0x40;
-        mCollider.func_ov000_020a4658();
+        mCollider.RemoveFromColliderList();
         AddScoreAtOffsetUnlessTwoSlots(5, 0, 0x18000, mOwnerSlot);
     }
     mGroundPoundCount++;
@@ -649,7 +649,7 @@ BOOL ThunderJugem::AdvanceUntilFlag() {
         mCurrentFuncStep = s + 1;
     } else if (s != -1) {
         if ((gFlags & ((u64) 1 << (mFirstFlagHandle - 1))) != 0) {
-            mCollider.func_ov000_020a46bc();
+            mCollider.AddToColliderList();
             mUnk_581 = 0;
             mVisible = 1;
             mPos.x = gViewLeft[mUnk_581] + gViewWidth[mUnk_581] - 0x40000;
@@ -1157,7 +1157,7 @@ BOOL ThunderJugem::AdvanceKnockBackSpin() {
         mSavedRotation = mRotation.mUnk_06;
         mKnockBackSpinPerCall = 0x1000;
         mSubStep = 0;
-        mCollider.func_ov000_020a4658();
+        mCollider.RemoveFromColliderList();
     } else if (s != -1) {
         ApproachTargetVelocityX();
         AdvancePositionByAngle();
@@ -1192,7 +1192,7 @@ BOOL ThunderJugem::AdvanceKnockBackSpin() {
                         StartSwoop();
                     }
                     SetCurrentFuncOnly(mSavedFuncEntry);
-                    mCollider.func_ov000_020a46bc();
+                    mCollider.AddToColliderList();
                 }
             }
         }
@@ -1215,7 +1215,7 @@ BOOL ThunderJugem::AdvanceSquash() {
         mFlashIntervalTimer = 0;
         mFlashRemaining = 0x20;
         mUnk_1d0.SetBoundsFromObject(this, &data_ov017_02133928, 0, &data_ov017_02133938, 0);
-        mCollider.func_ov000_020a4658();
+        mCollider.RemoveFromColliderList();
         mVelocity.x = 0;
         mVelocity.y = -0x4000;
         UnkStruct_02039208 v(mPos);
@@ -1423,7 +1423,7 @@ BOOL ThunderJugem::AdvanceDefeat() {
             if (mDefeatTimer == 0) {
                 WriteDefeatTiles();
                 data_ov000_020cac80 = 0;
-                func_ov000_020a0b64(0x5d, 0, &v, 0, 0, 0);
+                CreateWithStartValues(0x5d, 0, &v, 0, 0, 0);
                 CreateSecondEmitterAt(0, v);
                 CreateSecondEmitterAt(1, v);
                 CreateSecondEmitterAt(2, v);
@@ -1466,7 +1466,7 @@ s32 ThunderJugem::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mCollider.func_ov000_020a47a0(this, &data_ov017_02133948, 0);
+    mCollider.SetupCollider(this, &data_ov017_02133948, 0);
     mVisible = 0;
     mAlwaysInView = 1;
     mAttackTableIndex = 0;
@@ -1533,13 +1533,13 @@ BOOL ThunderJugem::AdvanceNormalState() {
             mUnk_4b8 = 0;
             if (!func_ov017_0212f9b8_inline((s32) mCurrentFuncEntry, (s32) &data_ov017_02133e78) &&
                 !func_ov017_0212f9b8_inline((s32) mCurrentFuncEntry, (s32) &data_ov017_02133e70)) {
-                mCollider.func_ov000_020a46bc();
+                mCollider.AddToColliderList();
             }
         }
         UpdateFlash();
     }
     if (mColliderEnableTimer == 1) {
-        mCollider.func_ov000_020a46bc();
+        mCollider.AddToColliderList();
     }
     AdvanceCurrentFuncOrDefault();
     if (mUnk_583 != 0) {

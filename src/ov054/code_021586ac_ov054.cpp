@@ -345,10 +345,10 @@ s32 UnkStruct_0216d9f4::TryInitOnCreate() {
     mUnk_48c.x = mScale.x;
     mUnk_48c.y = mScale.y;
     mUnk_48c.z = mScale.z;
-    mUnk_420.func_ov000_020ab7b8(this, &data_ov054_0216d9d0, 0, 0, &mUnk_48c);
+    mUnk_420.InitFromRecord(this, &data_ov054_0216d9d0, 0, 0, &mUnk_48c);
     mUnk_420.mUnk_60 = 0x80000;
     mUnk_420.mUnk_6b = 0x10;
-    mUnk_420.func_ov000_020ab3b4();
+    mUnk_420.AddToList();
     mHomeY = mPos.y;
     mUnk_4b2 = 0;
     mUnk_4a8 = 0;
@@ -361,7 +361,7 @@ s32 UnkStruct_0216d9f4::TryInitOnCreate() {
 
 BOOL UnkStruct_0216d9f4::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
-    mUnk_420.func_ov000_020ab2cc();
+    mUnk_420.RefreshBounds();
     mUnk_412 = 0;
     mUnk_407 = -1;
     mUnk_408 = -1;
@@ -388,6 +388,6 @@ s32 UnkStruct_0216d9f4::DrawObject() {
 }
 
 s32 UnkStruct_0216d9f4::Release() {
-    mUnk_420.func_ov000_020ab350();
+    mUnk_420.RemoveFromList();
     return 1;
 }

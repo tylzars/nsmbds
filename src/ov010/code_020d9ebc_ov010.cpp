@@ -258,7 +258,7 @@ void RotatingPlatform::AdvanceNodeOffsetAndBounds() {
         boundsLowered = -boundsLowered;
     }
     mBoundsRecord.mUnk_04 = 0x1d000 - boundsLowered;
-    mBounds.func_ov000_020ab7b8(this, &mBoundsRecord, 0, 0, &mBoundsScale);
+    mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mBoundsScale);
 }
 
 BOOL RotatingPlatform::AdvanceMotion() {
@@ -331,15 +331,15 @@ s32 RotatingPlatform::TryInitOnCreate() {
     mBoundsRecord.mUnk_10 = RecordSlotAndStartTimer;
     mBoundsRecord.mUnk_14 = NopRotatingPlatformBoundsCallback;
     mBoundsRecord.mUnk_18 = 0;
-    mBounds.func_ov000_020ab7b8(this, &mBoundsRecord, 0, 0, &mBoundsScale);
-    mBounds.func_ov000_020ab3b4();
+    mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mBoundsScale);
+    mBounds.AddToList();
     u8 flagNumber = data_ov000_020ca2a4.mUnk_00b[0];
     if (flagNumber != 0) {
         if ((gFlags & ((u64) 1 << (flagNumber - 1))) == 0) {
             mVisible = 0;
-            mBounds.func_ov000_020ab350();
+            mBounds.RemoveFromList();
         } else {
-            mBounds.func_ov000_020ab3b4();
+            mBounds.AddToList();
             mVisible = 1;
         }
     }
@@ -381,15 +381,15 @@ BOOL RotatingPlatform::AdvanceNormalState() {
         if ((gFlags & ((u64) enabled << (mFirstFlagHandle - 1))) == 0) {
             mVisible = 0;
             enabled = 0;
-            mBounds.func_ov000_020ab350();
+            mBounds.RemoveFromList();
         } else {
-            mBounds.func_ov000_020ab3b4();
+            mBounds.AddToList();
             mVisible = enabled;
         }
     }
     if (enabled != 0) {
         AdvanceCurrentFuncOrDefault();
-        mBounds.func_ov000_020ab2cc();
+        mBounds.RefreshBounds();
     }
     mRecordedSlots[0] = -1;
     mRecordedSlots[1] = -1;
@@ -398,6 +398,6 @@ BOOL RotatingPlatform::AdvanceNormalState() {
 }
 
 s32 RotatingPlatform::Release() {
-    mBounds.func_ov000_020ab350();
+    mBounds.RemoveFromList();
     return 1;
 }

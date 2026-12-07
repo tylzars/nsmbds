@@ -81,7 +81,7 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
         mPrevSegmentOutOfBounds[i] = mSegmentOutOfBounds[i];
         mSegmentOutOfBounds[i] = IsSegmentOutOfBounds(i);
         if (mPrevSegmentOutOfBounds[i] == 0 && mSegmentOutOfBounds[i] != 0) {
-            mSegmentColliders[i].func_ov000_020a4658();
+            mSegmentColliders[i].RemoveFromColliderList();
             mUnk_bdc[i].RemoveFromList();
             if (i == 0) {
                 mUnk_bdc[29].RemoveFromList();
@@ -99,8 +99,8 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
                 mUnk_bdc[29].mUnk_4e = 17;
                 mUnk_bdc[29].AddToList();
             }
-            mSegmentColliders[i].func_ov000_020a47a0(this, &gSegmentColliderParams, 0);
-            mSegmentColliders[i].func_ov000_020a46bc();
+            mSegmentColliders[i].SetupCollider(this, &gSegmentColliderParams, 0);
+            mSegmentColliders[i].AddToColliderList();
         }
         {
             UnkStruct_02039208 v3 = ComputeVectorDifference(&mSegmentPos[i], &mPos);
@@ -201,11 +201,11 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
             }
             s32 v13 = mUnk_3034[i].y - gSegmentExtent[mSegmentKind[i]] + 0x8000;
             s32 v14 = mUnk_3034[i].x;
-            mSegmentColliders[i].mUnk_14.mUnk_00 = v14;
-            mSegmentColliders[i].mUnk_14.mUnk_04 = v13;
+            mSegmentColliders[i].mUnk_14.mOffsetX = v14;
+            mSegmentColliders[i].mUnk_14.mOffsetY = v13;
             s32 v19 = gSegmentExtent[mSegmentKind[i]];
-            mSegmentColliders[i].mUnk_14.mUnk_08 = v19;
-            mSegmentColliders[i].mUnk_14.mUnk_0c = v19;
+            mSegmentColliders[i].mUnk_14.mHalfWidth = v19;
+            mSegmentColliders[i].mUnk_14.mHalfHeight = v19;
             mSegmentColliders[i].func_ov000_020a4714();
         }
         mPrevSegmentPos[i].x = mSegmentPos[i].x;

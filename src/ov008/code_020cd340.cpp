@@ -60,8 +60,8 @@ s32 UnkStruct_020e59dc::TryInitOnCreate() {
     mScale.z = 0x1000;
     mUnk_5b4 = 0x30000;
     mUnk_5b8 = 0;
-    mUnk_5bb = 0;
-    func_ov008_020cd520(0);
+    mSelectedIndex = 0;
+    SetState(0);
     return 1;
 }
 
@@ -87,7 +87,7 @@ s32 UnkStruct_020e59dc::DrawObject() {
     a.y = 0;
     for (s32 i = 0; i < 8; i++) {
         u16 e;
-        if (i == ((u32) (u16) mUnk_5b8 >> 13) && mUnk_5a8 == 0) {
+        if (i == ((u32) (u16) mUnk_5b8 >> 13) && mStateNumber == 0) {
             b.x = 0x1800;
             b.y = 0x1800;
             b.z = 0x1800;
@@ -126,21 +126,21 @@ s32 UnkStruct_020e59dc::AdvanceOnExecute() {
 
 void UnkStruct_020e59dc::func_ov008_020cd664() {}
 
-void UnkStruct_020e59dc::func_ov008_020cd5e8() {
+void UnkStruct_020e59dc::AdvanceSelection() {
     u16 k = data_02087650[data_02087634].mPressedBits;
     if ((k & 1) != 0) {
         StartSoundId(0x2c, 0);
-        func_020131fc(9, mUnk_5bb);
+        func_020131fc(9, mSelectedIndex);
         return;
     }
     if ((k & 0x10) != 0) {
         mUnk_5ba = 0;
-        func_ov008_020cd520(1);
+        SetState(1);
         return;
     }
     if ((k & 0x20) != 0) {
         mUnk_5ba = 1;
-        func_ov008_020cd520(1);
+        SetState(1);
     }
 }
 
@@ -148,7 +148,7 @@ void UnkStruct_020e59dc::func_ov008_020cd5dc() {
     mUnk_5b0 = 0x20;
 }
 
-void UnkStruct_020e59dc::func_ov008_020cd54c() {
+void UnkStruct_020e59dc::AdvanceSlideOffsetAndSelectedIndex() {
     if (mUnk_5ba != 0) {
         mUnk_5b8 = mUnk_5b8 - 0x100;
     } else {
@@ -159,25 +159,25 @@ void UnkStruct_020e59dc::func_ov008_020cd54c() {
         return;
     }
     StartSoundId(0x16, 0);
-    func_ov008_020cd520(0);
+    SetState(0);
     if (mUnk_5ba != 0) {
-        mUnk_5bb = mUnk_5bb - 1;
+        mSelectedIndex = mSelectedIndex - 1;
     } else {
-        mUnk_5bb = mUnk_5bb + 1;
+        mSelectedIndex = mSelectedIndex + 1;
     }
-    mUnk_5bb = mUnk_5bb & 7;
+    mSelectedIndex = mSelectedIndex & 7;
 }
 
-void UnkStruct_020e59dc::func_ov008_020cd520(s32 a) {
-    mUnk_5a8 = a;
+void UnkStruct_020e59dc::SetState(s32 a) {
+    mStateNumber = a;
     mUnk_5a0 = data_ov008_020ee364[a];
-    mUnk_5ac = 1;
+    mEnterPending = 1;
 }
 
 void UnkStruct_020e59dc::func_ov008_020cd4ac() {
-    if (mUnk_5ac != 0) {
-        (this->*data_ov008_020ee354[mUnk_5a8])();
-        mUnk_5ac = 0;
+    if (mEnterPending != 0) {
+        (this->*data_ov008_020ee354[mStateNumber])();
+        mEnterPending = 0;
     }
     (this->*mUnk_5a0)();
 }
@@ -195,5 +195,5 @@ inline UnkStruct_020e59dc::~UnkStruct_020e59dc() {}
 
 void (UnkStruct_020e59dc::*data_ov008_020ee354[])() = {&UnkStruct_020e59dc::func_ov008_020cd664,
                                                        &UnkStruct_020e59dc::func_ov008_020cd5dc};
-void (UnkStruct_020e59dc::*data_ov008_020ee364[])() = {&UnkStruct_020e59dc::func_ov008_020cd5e8,
-                                                       &UnkStruct_020e59dc::func_ov008_020cd54c};
+void (UnkStruct_020e59dc::*data_ov008_020ee364[])() = {&UnkStruct_020e59dc::AdvanceSelection,
+                                                       &UnkStruct_020e59dc::AdvanceSlideOffsetAndSelectedIndex};

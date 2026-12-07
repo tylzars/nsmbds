@@ -109,7 +109,7 @@ void Bakubaku::ReactToProjectile() {
         return;
     }
     mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
-    mUnk_4bc.func_ov000_020a4658();
+    mUnk_4bc.RemoveFromColliderList();
     ReactiveObject::ReactToProjectile();
     mScalePulseRemaining = 0x18;
     mScalePulse = 0x1000;
@@ -146,18 +146,18 @@ void Bakubaku::func_ov046_02147f58() {
     s32 v1 = (u16) mRotation.mUnk_04 >> 4;
     s32 v2 = (u16) mRotation.mUnk_06 >> 4;
     s32 v3 = MUL_FIXED12_ROUNDED(data_02080304[v1 * 2 + 1], 0x10000);
-    mUnk_4bc.mUnk_14.mUnk_00 = MUL_FIXED12_ROUNDED(v3, data_02080304[v2 * 2]);
+    mUnk_4bc.mUnk_14.mOffsetX = MUL_FIXED12_ROUNDED(v3, data_02080304[v2 * 2]);
     s32 v4 = MUL_FIXED12_ROUNDED(data_02080304[v1 * 2], 0x10000);
-    mUnk_4bc.mUnk_14.mUnk_04 = -v4;
+    mUnk_4bc.mUnk_14.mOffsetY = -v4;
 }
 
 void Bakubaku::func_ov046_02147f14() {
     mUnk_56c = mUnk_58c.x - mPos.x;
     mUnk_570 = mUnk_58c.y - mPos.y;
-    mCollider.mUnk_14.mUnk_00 = mUnk_56c;
-    mCollider.mUnk_14.mUnk_04 = mUnk_570;
-    mCollider.mUnk_14.mUnk_08 = mUnk_574;
-    mCollider.mUnk_14.mUnk_0c = mUnk_578;
+    mCollider.mUnk_14.mOffsetX = mUnk_56c;
+    mCollider.mUnk_14.mOffsetY = mUnk_570;
+    mCollider.mUnk_14.mHalfWidth = mUnk_574;
+    mCollider.mUnk_14.mHalfHeight = mUnk_578;
 }
 
 void Bakubaku::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
@@ -564,7 +564,7 @@ s32 Bakubaku::TryCreateModelsOrLocateTex() {
 }
 
 BOOL Bakubaku::TryInitOnCreate() {
-    if (func_ov000_020a0bf8(this, 0x70) >= 2) {
+    if (CountByRegisteredId(this, 0x70) >= 2) {
         return 0;
     }
     if (func_v13(0x80, data_0208b720) == 0) {
@@ -579,15 +579,15 @@ BOOL Bakubaku::TryInitOnCreate() {
     mUnk_570 = 0;
     mUnk_574 = 0x10000;
     mUnk_578 = 0x10000;
-    mCollider.func_ov000_020a47a0(this, &data_ov046_02148438, 0);
-    mCollider.mUnk_14.mUnk_00 = mUnk_56c;
-    mCollider.mUnk_14.mUnk_04 = mUnk_570;
-    mCollider.mUnk_14.mUnk_08 = mUnk_574;
-    mCollider.mUnk_14.mUnk_0c = mUnk_578;
+    mCollider.SetupCollider(this, &data_ov046_02148438, 0);
+    mCollider.mUnk_14.mOffsetX = mUnk_56c;
+    mCollider.mUnk_14.mOffsetY = mUnk_570;
+    mCollider.mUnk_14.mHalfWidth = mUnk_574;
+    mCollider.mUnk_14.mHalfHeight = mUnk_578;
     mCollider.mUnk_aa = 1;
-    mCollider.func_ov000_020a46bc();
-    mUnk_4bc.func_ov000_020a47a0(this, &data_ov046_0214841c, 0);
-    mUnk_4bc.func_ov000_020a46bc();
+    mCollider.AddToColliderList();
+    mUnk_4bc.SetupCollider(this, &data_ov046_0214841c, 0);
+    mUnk_4bc.AddToColliderList();
     mFacing = func_ov000_0209acd4(this, &mPos);
     mUnk_4a0.mUnk_04 = 0;
     mUnk_4a0.mUnk_08 = 0;
@@ -648,7 +648,7 @@ void Bakubaku::RefreshNodePositionsAfterDraw() {
 }
 
 s32 Bakubaku::Release() {
-    mUnk_4bc.func_ov000_020a4658();
+    mUnk_4bc.RemoveFromColliderList();
     return 1;
 }
 

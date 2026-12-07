@@ -95,8 +95,8 @@ s32 UnkStruct_02140d3c::TryInitOnCreate() {
     mUnk_4a6 = data_ov025_02141528[mFacing];
     mVelocity.x = data_ov025_02141534[mFacing] << 8;
     mVelocity.y = -data_ov025_02141530[mFacing] << 8;
-    mCollider.func_ov000_020a47a0(this, &data_ov025_02141550, 0);
-    mCollider.func_ov000_020a46bc();
+    mCollider.SetupCollider(this, &data_ov025_02141550, 0);
+    mCollider.AddToColliderList();
     SetCurrentFunc(&UnkStruct_02140d3c::func_ov025_021410a4);
     return TRUE;
 }
@@ -137,7 +137,7 @@ s32 UnkStruct_02140d3c::DrawObject() {
 void UnkStruct_02140d3c::NotifyEndRequested() {}
 
 s32 UnkStruct_02140d3c::Release() {
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     return TRUE;
 }
 

@@ -41,8 +41,8 @@ s32 UnkStruct_021897a0::TryPassExecuteGate() {
 
 void func_ov100_02188ab0(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     UnkStruct_021897a0 *v2;
-    SlotPlayer *v1 = (SlotPlayer *) b->mUnk_04;
-    v2 = (UnkStruct_021897a0 *) a->mUnk_04;
+    SlotPlayer *v1 = (SlotPlayer *) b->mOwner;
+    v2 = (UnkStruct_021897a0 *) a->mOwner;
     if (v1->mGroup == 1) {
         if (a->func_ov000_020a3cc0(&v1->mCollider) == 0) {
             return;
@@ -75,7 +75,7 @@ void func_ov100_02188ab0(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
         if (a->func_ov000_020a3cc0(b) == 0) {
             return;
         }
-        ReactiveObject *v5 = (ReactiveObject *) b->mUnk_04;
+        ReactiveObject *v5 = (ReactiveObject *) b->mOwner;
         if (v5->mKindNumber == 0x60 || v5->mKindNumber == 0x6e) {
             v2->mUnk_550[v2->mUnk_6f6] = v5->mId;
             v2->mUnk_6f6++;
@@ -388,10 +388,10 @@ s32 UnkStruct_021897a0::TryInitOnCreate() {
         return FALSE;
     }
     if (mUnk_6ec == 0) {
-        mCollider.func_ov000_020a47a0(this, &data_ov100_02188f48, 0xff);
+        mCollider.SetupCollider(this, &data_ov100_02188f48, 0xff);
     } else {
         mUnk_3f4.InitWithAngle(0);
-        mCollider.func_ov000_020a47a0(this, &data_ov100_02188f64, 0xff);
+        mCollider.SetupCollider(this, &data_ov100_02188f64, 0xff);
     }
     mScale.x = 0x1000;
     mScale.y = 0x1000;
@@ -407,7 +407,7 @@ s32 UnkStruct_021897a0::TryInitOnCreate() {
     mUnk_6fc[1] = 0;
     mUnk_6fa = 0;
     mUnk_6f6 = 0;
-    mCollider.func_ov000_020a46bc();
+    mCollider.AddToColliderList();
     SetCurrentFunc(&gDefaultFuncEntryOv100);
     return TRUE;
 }

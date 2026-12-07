@@ -213,8 +213,8 @@ s32 UnkStruct_02148a5c::TryInitOnCreate() {
     mScale.x = 0x3f00;
     mScale.y = 0x3f00;
     mScale.z = 0x3f00;
-    mCollider.func_ov000_020a47a0(this, &data_ov048_02148704, 0);
-    mCollider.func_ov000_020a46bc();
+    mCollider.SetupCollider(this, &data_ov048_02148704, 0);
+    mCollider.AddToColliderList();
     mVerticalAcceleration = -0x200;
     mVelocity.x = 0;
     mVelocity.y = 0x4000;

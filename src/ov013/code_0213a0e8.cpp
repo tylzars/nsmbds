@@ -74,7 +74,7 @@ BOOL UnkStruct_0213b30c::AdvanceReadKindUntilContact(s32 handlerArg) {
             }
         }
         if (mIsContacted != 0) {
-            mBounds.func_ov000_020ab350();
+            mBounds.RemoveFromList();
             SetCurrentFunc(&UnkStruct_0213b30c::AdvanceContactThenEnterClear, 0);
             if (mKind == 0x3ffff) {
                 mKind = 8;
@@ -98,8 +98,8 @@ BOOL UnkStruct_0213b30c::AdvanceContactThenEnterClear(s32 handlerArg) {
         mTimer = 2;
         mFlagIndex = mFirstFlagHandle - 1;
         StartSoundId(8, &mPos);
-        mBounds.func_ov000_020ab81c(this, -0x8000, 0x4000, 0x8000, 0, FlagContacted,
-                                    (Unk020abcfcFn) func_ov013_0213b2d8, (Unk020abcfcFn) func_ov013_0213b2d4, 0, 0, 0);
+        mBounds.InitWithBounds(this, -0x8000, 0x4000, 0x8000, 0, FlagContacted, (Unk020abcfcFn) func_ov013_0213b2d8,
+                               (Unk020abcfcFn) func_ov013_0213b2d4, 0, 0, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
         if (mTimer != 0) {
@@ -403,7 +403,7 @@ void UnkStruct_0213b30c::AdvanceCurrentFunc(s32 a) {
 
 BOOL UnkStruct_0213b30c::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
-    mBounds.func_ov000_020ab2cc();
+    mBounds.RefreshBounds();
     return 1;
 }
 
@@ -413,9 +413,9 @@ s32 UnkStruct_0213b30c::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mBounds.func_ov000_020ab81c(this, -0x8000, 0x10000, 0x10000, 0, FlagContacted, (Unk020abcfcFn) func_ov013_0213b2d8,
-                                (Unk020abcfcFn) func_ov013_0213b2d4, 0, 0, 0);
-    mBounds.func_ov000_020ab3b4();
+    mBounds.InitWithBounds(this, -0x8000, 0x10000, 0x10000, 0, FlagContacted, (Unk020abcfcFn) func_ov013_0213b2d8,
+                           (Unk020abcfcFn) func_ov013_0213b2d4, 0, 0, 0);
+    mBounds.AddToList();
     mIsContacted = 0;
     mTimerEndCount = 0;
     mKind = 0x3ffff;
@@ -444,6 +444,6 @@ s32 UnkStruct_0213b30c::DrawObject() {
 const u16 gDrawEntryIndices[3] = {9, 0xa, 0xb};
 
 s32 UnkStruct_0213b30c::Release() {
-    mBounds.func_ov000_020ab350();
+    mBounds.RemoveFromList();
     return 1;
 }

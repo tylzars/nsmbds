@@ -367,12 +367,12 @@ BOOL UnkStruct_021261d4::AdvanceJumpOnLanding() {
         mVerticalAcceleration = -0x240;
         mVelocity.x = gJumpVelocityXByDirection[mFacing];
         mTargetVelocity.y = -0x4000;
-        mCollider.mUnk_14.mUnk_04 = 0x5000;
-        mCollider.mUnk_14.mUnk_08 = 0x6000;
+        mCollider.mUnk_14.mOffsetY = 0x5000;
+        mCollider.mUnk_14.mHalfWidth = 0x6000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep == -1) {
-        mCollider.mUnk_14.mUnk_04 = 0x8000;
-        mCollider.mUnk_14.mUnk_08 = 0x8000;
+        mCollider.mUnk_14.mOffsetY = 0x8000;
+        mCollider.mUnk_14.mHalfWidth = 0x8000;
     } else {
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -399,12 +399,12 @@ BOOL UnkStruct_021261d4::AdvanceReverseThenPrevFunc() {
         mEntryTable.SetupEntryTable(data_ov011_0212f018, 5, 2, 0x1000, 0);
         mFacing = mFacing ^ 1;
         mVelocity.x = -mVelocity.x;
-        mCollider.mUnk_14.mUnk_04 = 0x5000;
-        mCollider.mUnk_14.mUnk_08 = 0x6000;
+        mCollider.mUnk_14.mOffsetY = 0x5000;
+        mCollider.mUnk_14.mHalfWidth = 0x6000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep == -1) {
-        mCollider.mUnk_14.mUnk_04 = 0x8000;
-        mCollider.mUnk_14.mUnk_08 = 0x8000;
+        mCollider.mUnk_14.mOffsetY = 0x8000;
+        mCollider.mUnk_14.mHalfWidth = 0x8000;
     } else {
         AdvancePositionByAngle();
         ApproachTargetVelocityX();
@@ -678,7 +678,7 @@ BOOL UnkStruct_021261d4::AdvanceBeingCarriedState() {
     if (DecrementStateCounter() != 0) {
         mFacing = GetObjectBySlot(mOwnerSlot)->mFacing;
         if (func_ov000_0209ff98() != 0) {
-            mCollider.func_ov000_020a4658();
+            mCollider.RemoveFromColliderList();
             StartSoundId(0x70, &mPos);
             AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
             StartDefeatedFlight(0, 0x3000, -0x300, 0);
@@ -732,8 +732,8 @@ s32 UnkStruct_021261d4::TryInitOnCreate() {
     mUnk_1d0.SetBoundsFromObject(this, &mUnk_444, &mUnk_438, (Unk0216c014 *) &mUnk_450, 0);
     mUnk_1d0.mPrevPos.mUnk_04 = mPos.x;
     mColliderParams = data_ov010_02121784;
-    mCollider.func_ov000_020a47a0(this, &mColliderParams, 0);
-    mCollider.func_ov000_020a46bc();
+    mCollider.SetupCollider(this, &mColliderParams, 0);
+    mCollider.AddToColliderList();
     mEndBoundsSize.mUnk_04 = 0x50;
     mEndBoundsSize.mUnk_08 = 0x20;
     mBoundsOffset.mUnk_04 = 0;
@@ -758,7 +758,7 @@ s32 UnkStruct_021261d4::TryInitOnCreate() {
         }
     } else if (mKindNumber == 0x5f) {
         mUnk_3ec = 1;
-        mCollider.mUnk_14.mUnk_08 = 0x6000;
+        mCollider.mUnk_14.mHalfWidth = 0x6000;
         u32 v1 = mUnk_08;
         u8 v2 = (v1 & 0x30) >> 4;
         u8 v3 = (v1 & 0x3000) >> 12;
@@ -1092,7 +1092,7 @@ void UnkStruct_021261d4::ReactToGroundPoundDive() {
     UnkStruct_02039208 position;
     u8 side = IsLeftOfOther((ReactiveObject *) object);
     if ((mUnk_08 & 3) > 1) {
-        mCollider.func_ov000_020a4658();
+        mCollider.RemoveFromColliderList();
         s8 slotIndex = mOwnerSlot;
         AddScoreAtOffsetUnlessTwoSlots(4, 0, 0x18000, slotIndex);
         if (func_ov010_020ddeec_inline(object->mPower, 5) != 0) {

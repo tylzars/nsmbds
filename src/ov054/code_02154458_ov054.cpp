@@ -76,10 +76,10 @@ void UnkStruct_0216d030::func_ov054_02154c4c() {
     CreateEmitterAt(0xf9, &v1);
     CreateEmitterAt(0xfa, &v1);
     if (mUnk_508 != 0) {
-        mCollider.func_ov000_020a4658();
+        mCollider.RemoveFromColliderList();
         this->RequestEnd();
     } else {
-        mCollider.func_ov000_020a4658();
+        mCollider.RemoveFromColliderList();
         SetCurrentFunc(&data_ov054_02171748);
     }
 }
@@ -250,11 +250,11 @@ s32 UnkStruct_0216d030::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     if (((v1 >> 16) & 0xf) != 0) {
-        mCollider.func_ov000_020a47a0(this, &data_ov054_0216bfe4, 0);
+        mCollider.SetupCollider(this, &data_ov054_0216bfe4, 0);
     } else {
-        mCollider.func_ov000_020a47a0(this, &data_ov054_0216bfc8, 0);
+        mCollider.SetupCollider(this, &data_ov054_0216bfc8, 0);
     }
-    mCollider.func_ov000_020a46bc();
+    mCollider.AddToColliderList();
     if (mUnk_510 != 0) {
         if (mUnk_510 == 2) {
             mPos.z = 0x100000;

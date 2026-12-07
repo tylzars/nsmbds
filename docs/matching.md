@@ -320,7 +320,7 @@
 - `and rX, sum, mask` where the plain expression gives `and rX, mask, sum` -> both sums in s32 locals first
   (WriteTileValueFromTable).
 - A masked sum whose operands come out in the wrong order -> the sum is a local of its own and the mask is applied on
-  the next line, `x = a + b; x = (x & m) >> 12;` (func_ov000_020a0500).
+  the next line, `x = a + b; x = (x & m) >> 12;` (FindNearestWrapped).
 - A sum of two squares compared against a limit -> built in steps, `v = a * a; v += b * b; v -= limit;`
   (DoesMotionCrossCircle).
 - A sum started in both arms of an `if` and finished differently -> two statements in each arm (`v = a + b; v += c;`);
@@ -779,7 +779,7 @@
 - The address of the second argument loaded before the address of the first one -> a `cond ? x : x` with the same value
   in both arms as that argument: the value is still worked out first (InitSoundEngine; also the first argument, an
   address made before the stores that precede the call: NinePartQuad::DrawCorners).
-- A value computed before the vector copy that precedes its call -> a local for the value (func_ov054_021581fc).
+- A value computed before the vector copy that precedes its call -> a local for the value (CreateAtPosition).
 - A frame that nothing is stored to -> objects of a class with a destructor, default constructed and filled field by
   field, keep their stack slots while their fields live in registers; the slot sizes say which classes
   (func_ov054_02154b8c, func_ov054_02164744).

@@ -2938,40 +2938,40 @@ void TitleSequence::CreateChildren() {
     if (data_ov009_020dbba8->mUnk_08 != 0) {
         creationValue |= 4;
     }
-    TitleCharacter *firstCharacter = (TitleCharacter *) func_ov000_020a0b64(0x134, creationValue, 0, 0, 0, 0);
+    TitleCharacter *firstCharacter = (TitleCharacter *) CreateWithStartValues(0x134, creationValue, 0, 0, 0, 0);
     firstCharacter->mCreator = this;
     mFirstCharacter = firstCharacter;
     if (mFirstCharacterIndex == 0) {
-        TitleCharacter *secondCharacter = (TitleCharacter *) func_ov000_020a0b64(0x134, 3, 0, 0, 0, 0);
+        TitleCharacter *secondCharacter = (TitleCharacter *) CreateWithStartValues(0x134, 3, 0, 0, 0, 0);
         secondCharacter->mCreator = this;
         mSecondCharacter = secondCharacter;
     }
     UnkStruct_020d52d0 *koopajrDemo =
-        (UnkStruct_020d52d0 *) func_ov000_020a0b64(0x132, data_ov009_020dbba8->mUnk_08, 0, 0, 0, 0);
+        (UnkStruct_020d52d0 *) CreateWithStartValues(0x132, data_ov009_020dbba8->mUnk_08, 0, 0, 0, 0);
     koopajrDemo->mCreator = this;
     mKoopajr = koopajrDemo;
-    UnkStruct_020d5238 *v4 = (UnkStruct_020d5238 *) func_ov000_020a0b64(0x131, 0, 0, 0, 0, 0);
+    UnkStruct_020d5238 *v4 = (UnkStruct_020d5238 *) CreateWithStartValues(0x131, 0, 0, 0, 0, 0);
     v4->mCreator = this;
     mUnk_024 = v4;
-    ShellGreenB *shellGreenB = (ShellGreenB *) func_ov000_020a0b64(0x133, 0, 0, 0, 0, 0);
+    ShellGreenB *shellGreenB = (ShellGreenB *) CreateWithStartValues(0x133, 0, 0, 0, 0, 0);
     shellGreenB->mCreator = this;
     mShellGreenB = shellGreenB;
-    Peach *peach = (Peach *) func_ov000_020a0b64(0x135, 0, 0, 0, 0, 0);
+    Peach *peach = (Peach *) CreateWithStartValues(0x135, 0, 0, 0, 0, 0);
     peach->mCreator = this;
     mPeach = peach;
-    Kinoji *kinoji = (Kinoji *) func_ov000_020a0b64(0x136, 0, 0, 0, 0, 0);
+    Kinoji *kinoji = (Kinoji *) CreateWithStartValues(0x136, 0, 0, 0, 0, 0);
     kinoji->mCreator = this;
     mKinoji = kinoji;
-    SLogo *sLogoObject = (SLogo *) func_ov000_020a0b64(0x137, 0, 0, 0, 0, 0);
+    SLogo *sLogoObject = (SLogo *) CreateWithStartValues(0x137, 0, 0, 0, 0, 0);
     sLogoObject->mCreator = this;
     mSLogo = sLogoObject;
-    SHana *firstHana = (SHana *) func_ov000_020a0b64(0x138, 0, 0, 0, 0, 0);
+    SHana *firstHana = (SHana *) CreateWithStartValues(0x138, 0, 0, 0, 0, 0);
     firstHana->mCreator = this;
     mFirstHana = firstHana;
-    SHana *secondHana = (SHana *) func_ov000_020a0b64(0x138, 1, 0, 0, 0, 0);
+    SHana *secondHana = (SHana *) CreateWithStartValues(0x138, 1, 0, 0, 0, 0);
     secondHana->mCreator = this;
     mSecondHana = secondHana;
-    TtlBird *ttlBird = (TtlBird *) func_ov000_020a0b64(0x139, 0, 0, 0, 0, 0);
+    TtlBird *ttlBird = (TtlBird *) CreateWithStartValues(0x139, 0, 0, 0, 0, 0);
     ttlBird->mCreator = this;
     mTtlBird = ttlBird;
 }

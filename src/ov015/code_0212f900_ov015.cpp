@@ -258,14 +258,14 @@ Process *CreateBossPackun() {
 }
 
 void BossPackun::NotifyEndRequested() {
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     mFirstBounds.RemoveFromList();
     mSecondBounds.RemoveFromList();
     mMiddleBounds.RemoveFromList();
 }
 
 s32 BossPackun::Release() {
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     mFirstBounds.RemoveFromList();
     mSecondBounds.RemoveFromList();
     mMiddleBounds.RemoveFromList();
@@ -298,7 +298,7 @@ void BossPackun::AddDamageAndStartBlink(s32 amount) {
         AddScoreAtOffsetUnlessTwoSlots(gTransientIndexByDamageStage[clamped / 0x1e - 1], 0, 0x18000, 0);
     }
     StartSoundId(0xc0, &mPos);
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     mColliderHalfWidth = 0x10000;
     mFirstBounds.RemoveFromList();
     mSecondBounds.RemoveFromList();
@@ -765,7 +765,7 @@ BOOL BossPackun::AdvanceUntilBitSet() {
                 mCounter = 0;
             }
             if ((mFlagMask & gFlags) != 0) {
-                mCollider.func_ov000_020a46bc();
+                mCollider.AddToColliderList();
                 SetCurrentFunc(func_ov015_02134658_inline(), 0);
             }
         } else {
@@ -780,7 +780,7 @@ BOOL BossPackun::AdvanceUntilBitSet() {
             if ((mFlagMask & gFlags) != 0) {
                 AddDamageAndStartBlink(0);
                 mBlinkTimer = 0x5a;
-                mCollider.func_ov000_020a46bc();
+                mCollider.AddToColliderList();
                 SetCurrentFunc(func_ov015_02134650_inline(), 0);
             }
         }
@@ -1715,7 +1715,7 @@ BOOL BossPackun::AdvanceDefeatFog() {
                     } else {
                         w.x = w.x + 0x10000;
                     }
-                    func_ov000_020a0b64(0x5d, 0, &w, 0, 0, 0);
+                    CreateWithStartValues(0x5d, 0, &w, 0, 0, 0);
                     CreateSecondEmitterAt(0, w);
                     CreateSecondEmitterAt(1, w);
                     CreateSecondEmitterAt(2, w);
@@ -1766,7 +1766,7 @@ void BossPackun::UpdateBlink() {
     if (mBlinkTimer != 0) {
         return;
     }
-    mCollider.func_ov000_020a46bc();
+    mCollider.AddToColliderList();
     mIsFogEnabled = 0;
 }
 
@@ -1795,7 +1795,7 @@ BOOL BossPackun::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     UpdateBlink();
     if (mBlinkTimer != 0 || mCurrentFunc == (Unk0213473cFn) &BossPackun::AdvanceDefeatFog || mDamageTaken >= 0x5a) {
-        mCollider.func_ov000_020a4658();
+        mCollider.RemoveFromColliderList();
         mFirstBounds.RemoveFromList();
         mSecondBounds.RemoveFromList();
         mMiddleBounds.RemoveFromList();
@@ -1806,10 +1806,10 @@ BOOL BossPackun::AdvanceNormalState() {
         mColliderOffsetY = mColliderAnchorPos.y - mPos.y;
         mColliderHalfWidth = 0x2c000;
         mColliderHalfHeight = 0x10000;
-        mCollider.mUnk_14.mUnk_00 = mColliderOffsetX;
-        mCollider.mUnk_14.mUnk_04 = mColliderOffsetY;
-        mCollider.mUnk_14.mUnk_08 = mColliderHalfWidth;
-        mCollider.mUnk_14.mUnk_0c = mColliderHalfHeight;
+        mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
+        mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
+        mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
+        mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
         UnkStruct_0201c0f4 *boundsPtr = &mFirstBounds;
         boundsPtr->RefreshPointsFromOwner();
         boundsPtr = &mSecondBounds;
@@ -1833,10 +1833,10 @@ BOOL BossPackun::AdvanceNormalState() {
         mColliderOffsetY = mColliderAnchorPos.y - mPos.y;
         func_ov015_02130100_inline(this);
         mColliderHalfHeight = 0x10000;
-        mCollider.mUnk_14.mUnk_00 = mColliderOffsetX;
-        mCollider.mUnk_14.mUnk_04 = mColliderOffsetY;
-        mCollider.mUnk_14.mUnk_08 = mColliderHalfWidth;
-        mCollider.mUnk_14.mUnk_0c = mColliderHalfHeight;
+        mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
+        mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
+        mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
+        mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
         UnkStruct_0201c0f4 *boundsPtrAgain = &mFirstBounds;
         boundsPtrAgain->RefreshPointsFromOwner();
         boundsPtrAgain = &mSecondBounds;
@@ -1848,10 +1848,10 @@ BOOL BossPackun::AdvanceNormalState() {
         mColliderOffsetY = mColliderAnchorPos.y - mPos.y + 0x4000;
         mColliderHalfWidth = 0x10000;
         mColliderHalfHeight = 0x12000;
-        mCollider.mUnk_14.mUnk_00 = mColliderOffsetX;
-        mCollider.mUnk_14.mUnk_04 = mColliderOffsetY;
-        mCollider.mUnk_14.mUnk_08 = mColliderHalfWidth;
-        mCollider.mUnk_14.mUnk_0c = mColliderHalfHeight;
+        mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
+        mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
+        mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
+        mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
         mFirstBounds.RemoveFromList();
         mSecondBounds.RemoveFromList();
         mMiddleBounds.RemoveFromList();
@@ -1988,8 +1988,8 @@ s32 BossPackun::TryInitOnCreate() {
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;
-    mCollider.func_ov000_020a47a0(this, &gBossPackunColliderParams, 0);
-    mCollider.func_ov000_020a4658();
+    mCollider.SetupCollider(this, &gBossPackunColliderParams, 0);
+    mCollider.RemoveFromColliderList();
     mFirstBounds.SetupFromArgs(this, 0, 0x10000, -0x1000, 0x18000, -0x18000, 0x2000, 0, 0);
     mFirstBounds.mUnk_4e = 0x200;
     mSecondBounds.SetupFromArgs(this, 0, 0x10000, -0x1000, 0x18000, -0x18000, -0x2000, 0, 0);

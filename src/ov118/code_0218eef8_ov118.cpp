@@ -110,8 +110,8 @@ void UnkStruct_02190048::InitSegments(s32 bottom) {
     Unk0218f098 *segmentsEnd = mSegmentsEnd;
     do {
         v3 += 0x10000;
-        segment->mUnk_00.func_ov000_020ab81c(this, v2, 0, v3, bottom, 0, 0, 0, 0, 0, 0);
-        segment->mUnk_00.func_ov000_020ab3b4();
+        segment->mUnk_00.InitWithBounds(this, v2, 0, v3, bottom, 0, 0, 0, 0, 0, 0);
+        segment->mUnk_00.AddToList();
         segment->mRiseSpeed = 0x200;
         segment->mUnk_6e = 0;
         segment++;
@@ -123,7 +123,7 @@ void UnkStruct_02190048::func_ov118_0218f6d8() {
     Unk0218f098 *v1 = mSegments;
     Unk0218f098 *v2 = mSegmentsEnd;
     do {
-        v1->mUnk_00.func_ov000_020ab2cc();
+        v1->mUnk_00.RefreshBounds();
         v1++;
     } while (v1 < v2);
 }
@@ -132,7 +132,7 @@ void UnkStruct_02190048::func_ov118_0218f6a8() {
     Unk0218f098 *v1 = mSegments;
     Unk0218f098 *v2 = mSegmentsEnd;
     do {
-        v1->mUnk_00.func_ov000_020ab350();
+        v1->mUnk_00.RemoveFromList();
         v1++;
     } while (v1 < v2);
 }

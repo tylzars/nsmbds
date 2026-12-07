@@ -99,7 +99,7 @@ void UnkStruct_0216d620::func_ov054_02157768(s8 a) {
     b = v3 + data_ov054_0216c0c4[mUnk_426[a] - 1];
     b += data_ov054_0216c0b8[c];
     v2.x = b;
-    Process *v5 = func_ov000_020a0b64(mUnk_414[a], v1, &v2, 0, 0, 0);
+    Process *v5 = CreateWithStartValues(mUnk_414[a], v1, &v2, 0, 0, 0);
     if (v5 != 0) {
         mChildIds[v4] = v5->mId;
     }
@@ -174,13 +174,13 @@ BOOL UnkStruct_0216d620::func_ov054_021573f0() {
             UnkStruct_02039208 v3(0, 0, 0x80000);
             v3.y = 0x10000 - gViewTop[v2];
             s32 v4 = gViewLeft[v2] + (gViewWidth[v2] >> 1);
-            if (func_ov000_020a0bf8(this, mUnk_414[0]) < 6) {
+            if (CountByRegisteredId(this, mUnk_414[0]) < 6) {
                 u32 v7 = AdvanceRandomAndSetCaller() & 0x7fff;
                 a = v7 * 3 >> 15;
                 a = (s32) a;
                 v3.x = v4 + data_ov054_0216c0c4[mUnk_426[0] - 1] + *(data_ov054_0216c0b8 + a);
                 if (mUnk_414[0] == 0x42) {
-                    func_ov000_020a0b64(mUnk_414[0], 4, &v3, 0, 0, 0);
+                    CreateWithStartValues(mUnk_414[0], 4, &v3, 0, 0, 0);
                 }
                 if (mUnk_414[0] == 0x53) {
                     CreateObjectByKind(0x94, 1, &v3);

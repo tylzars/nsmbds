@@ -151,7 +151,7 @@ BOOL UnkStruct_ov010_02125228::func_ov010_020d9c78() {
         this->RequestEnd();
         return 1;
     }
-    mUnk_444.func_ov000_020ab3b4();
+    mUnk_444.AddToList();
     return 0;
 }
 
@@ -276,7 +276,7 @@ BOOL UnkStruct_ov010_02125228::func_ov010_020d9890() {
                     v3.y += 0x8000;
                     mDefeated = 1;
                     func_02022220(v3);
-                    mUnk_444.func_ov000_020ab350();
+                    mUnk_444.RemoveFromList();
                     RequestEndAndAdjustEntry(1);
                 }
             }
@@ -518,7 +518,7 @@ BOOL UnkStruct_ov010_02125228::func_ov010_020d9004() {
                 v2.x = v3 - data_ov010_0212166c[mUnk_4da];
             }
             v2.y += data_ov010_02121678[mUnk_4da];
-            func_ov000_020a0b64(0x42, ((mUnk_4da - 1) << 8) | 1, &v2, 0, 0, 0);
+            CreateWithStartValues(0x42, ((mUnk_4da - 1) << 8) | 1, &v2, 0, 0, 0);
             mUnk_4da -= 1;
         }
     }
@@ -552,7 +552,7 @@ BOOL UnkStruct_ov010_02125228::func_ov010_020d8eec() {
         if (mUnk_4c8 != 0) {
             mUnk_4c8 -= 1;
         } else {
-            mUnk_444.func_ov000_020ab3b4();
+            mUnk_444.AddToList();
             this->func_ov000_0209c820(-0x300);
         }
         if (mUnk_4c8 == 1) {
@@ -702,7 +702,7 @@ s32 UnkStruct_ov010_02125228::TryInitOnCreate() {
     mScale.y = 0x1200;
     mScale.z = 0x1200;
     mPendingReactions = mPendingReactions & ~6;
-    mUnk_444.func_ov000_020ab7b8(this, &data_ov010_02125204, 0x20000, 0, 0);
+    mUnk_444.InitFromRecord(this, &data_ov010_02125204, 0x20000, 0, 0);
     if (mUnk_4c4 != 0) {
         mUnk_444.mUnk_69 = data_ov000_020c4ec0[mUnk_4c4];
     } else {
@@ -815,7 +815,7 @@ s32 UnkStruct_ov010_02125228::TryInitOnCreate() {
 }
 
 s32 UnkStruct_ov010_02125228::Release() {
-    mUnk_444.func_ov000_020ab350();
+    mUnk_444.RemoveFromList();
     return 1;
 }
 
@@ -830,7 +830,7 @@ void UnkStruct_ov010_02125228::RequestEndOnEvent(ReactiveObject *a) {
 }
 
 BOOL UnkStruct_ov010_02125228::AdvanceNormalState() {
-    mUnk_444.func_ov000_020ab350();
+    mUnk_444.RemoveFromList();
     AdvanceCurrentFuncOrDefault();
     if (mKind - 1 <= 1u) {
         if (IsOutsideView() == 0) {
@@ -840,7 +840,7 @@ BOOL UnkStruct_ov010_02125228::AdvanceNormalState() {
     AdvanceDrawFrameAndFlicker();
     AdvanceExtraScale();
     this->RequestEndIfOutOfBounds(0);
-    mUnk_444.func_ov000_020ab2cc();
+    mUnk_444.RefreshBounds();
     return 1;
 }
 

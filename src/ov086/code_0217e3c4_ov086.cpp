@@ -35,8 +35,8 @@ BOOL LoadSandTornadoFiles(void) {
 }
 
 void func_ov086_0217e8fc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
-    SlotPlayer *v1 = (SlotPlayer *) b->mUnk_04;
-    ReactiveObject *v2 = (ReactiveObject *) a->mUnk_04;
+    SlotPlayer *v1 = (SlotPlayer *) b->mOwner;
+    ReactiveObject *v2 = (ReactiveObject *) a->mOwner;
     if (!func_ov086_0217e8fc_inline(v1->mGroup, 1)) {
         return;
     }
@@ -115,8 +115,8 @@ s32 SandTornado::TryInitOnCreate() {
     NNS_G3dMdlSetMdlPolygonID(mSandTornadoNsbmdAndNsbca.mUnk_58, 1, 6);
     mSandTornadoNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
     mSandTornadoNsbta.StartAnimation(0, 0, 0x800, 0);
-    mCollider.func_ov000_020a47a0(this, &data_ov086_0217eb40, 0);
-    mCollider.func_ov000_020a46bc();
+    mCollider.SetupCollider(this, &data_ov086_0217eb40, 0);
+    mCollider.AddToColliderList();
     return TRUE;
 }
 

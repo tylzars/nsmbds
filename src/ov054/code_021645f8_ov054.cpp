@@ -248,7 +248,7 @@ s32 UnkStruct_021702c8::TryCreateModelsOrLocateTex() {
 }
 
 s32 UnkStruct_021702c8::TryInitOnCreate() {
-    if (func_ov000_020a0bf8(this, mKindNumber) >= 2) {
+    if (CountByRegisteredId(this, mKindNumber) >= 2) {
         return 0;
     }
     mAlwaysInView = 1;

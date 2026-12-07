@@ -1,4 +1,4 @@
-_ZN12Unk0217472cA19func_ov059_021726c0EP18UnkStruct_02039208 kind:function(arm,size=0xbc) addr:0x021726c0
+_ZN12Unk0217472cA14DrawAtPositionEP18UnkStruct_02039208 kind:function(arm,size=0xbc) addr:0x021726c0
 _ZN12Unk0217472cA19func_ov059_0217277cEi kind:function(arm,size=0x64) addr:0x0217277c
 _ZN12Unk0217472cA19func_ov059_021727e0Ei kind:function(arm,size=0x5b8) addr:0x021727e0
 _ZN12Unk0217472cA19func_ov059_02172d98Ei kind:function(arm,size=0x3c) addr:0x02172d98

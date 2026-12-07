@@ -94,7 +94,7 @@ void UnkStruct_02151c4c::CreateObjectAtHeightKind(SlotPlayer *player) {
         u8 spreadTiles = mSpreadTiles;
         createPos.y = mHomeY + (((spreadTiles * (AdvanceRandomAndSetCaller() & 0x7fff)) >> 15) << 12) - 0x8000;
     }
-    func_ov000_020a0b64(27, 3, &createPos, 0, 0, 0);
+    CreateWithStartValues(27, 3, &createPos, 0, 0, 0);
 }
 
 BOOL UnkStruct_02151c4c::AdvanceCreateWhilePlayerInRect() {
@@ -144,7 +144,7 @@ BOOL UnkStruct_02151c4c::AdvanceCreateAtHeadOffsets() {
                     createPos.x = data_ov042_021517ec[i] + gViewLeft[mSlotIndex];
                     createPos.y = -(gViewTop[mSlotIndex] + data_ov042_0215180c[i]);
                     createPos.z = 0x80000;
-                    func_ov000_020a0b64(27, i + 2, &createPos, 0, 0, 0);
+                    CreateWithStartValues(27, i + 2, &createPos, 0, 0, 0);
                     StartSoundId(104, &createPos);
                 }
             }
@@ -172,7 +172,7 @@ BOOL UnkStruct_02151c4c::AdvanceCreateAtTailOffsets() {
                     createPos.x = data_ov042_021517ec[i] + gViewLeft[mSlotIndex];
                     createPos.y = -(gViewTop[mSlotIndex] + data_ov042_0215180c[i]);
                     createPos.z = 0x80000;
-                    func_ov000_020a0b64(27, i + 2, &createPos, 0, 0, 0);
+                    CreateWithStartValues(27, i + 2, &createPos, 0, 0, 0);
                     StartSoundId(104, &createPos);
                 }
             }

@@ -28,7 +28,7 @@ BOOL func_ov012_02131dc4(void) {
     c.x = data_ov000_020cad54;
     c.y = data_ov000_020cad2c;
     c.z = -0x80000;
-    if (func_ov000_020a0b64(0xec, 0, &c, 0, 0, 0) == 0) {
+    if (CreateWithStartValues(0xec, 0, &c, 0, 0, 0) == 0) {
         return 0;
     }
     return 1;

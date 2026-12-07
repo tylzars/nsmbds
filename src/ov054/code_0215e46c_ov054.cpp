@@ -126,8 +126,8 @@ void CourseScene::InitCourseSetup() {
     ((UnkStruct_020bdc78 *) &mSubScreen)->InitSubScreen();
     u16 v7 = 0;
     GXS_LoadBGPltt(&v7, 0, 2);
-    data_ov000_020ca8b8 = (UnkStruct_020a0edc *) func_ov000_020a0b64(0x145, 0, 0, 0, 0, 0);
-    func_ov000_020a4434();
+    data_ov000_020ca8b8 = (UnkStruct_020a0edc *) CreateWithStartValues(0x145, 0, 0, 0, 0, 0);
+    InitColliderList();
     gListTail = 0;
     gListHead = 0;
     data_0208ae64 = 0;
@@ -186,8 +186,8 @@ void CourseScene::InitCourseSetup() {
         data_02085aa8 = v14;
     }
     data_02085a98 = v13;
-    func_ov000_020a03ac(v13);
-    func_ov000_020a3d78(v13);
+    SetWrapLevel(v13);
+    InitOverlapFuncs(v13);
     SetHandler(v13);
     func_ov000_020acce4(v13);
     func_ov010_020ce60c(gSlotEntries[gCurrentSlot]->mUnk_12);
@@ -243,7 +243,7 @@ void CourseScene::InitCourseSetup() {
         }
     }
     u32 v28 = ComputeCreateArgument(0, GetSlotCharacter(gCurrentSlot), data_02085a5c);
-    func_ov000_020a0b64(0x12, v28, 0, 0, 0, 0);
+    CreateWithStartValues(0x12, v28, 0, 0, 0, 0);
     if (((data_ov000_020ca8b4 + 0xfff) >> 12) <= 100) {
         TrySetTempoRatio(0x166);
     }

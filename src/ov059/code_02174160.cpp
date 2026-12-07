@@ -87,8 +87,8 @@ s32 ObjCork::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     mRotation.mUnk_04 = 0;
-    mUnk_484.func_ov000_020ab81c(this, -0xc000, 0x18000, 0xc000, -0x18000, 0, 0, 0, 0, 0, 0);
-    mUnk_484.func_ov000_020ab3b4();
+    mUnk_484.InitWithBounds(this, -0xc000, 0x18000, 0xc000, -0x18000, 0, 0, 0, 0, 0, 0);
+    mUnk_484.AddToList();
     mUnk_4f8 = 0;
     mCurrentFunc = 0;
     SetCurrentFunc(&ObjCork::func_ov059_02174514, 0);
@@ -97,7 +97,7 @@ s32 ObjCork::TryInitOnCreate() {
 
 BOOL ObjCork::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
-    mUnk_484.func_ov000_020ab2cc();
+    mUnk_484.RefreshBounds();
     return TRUE;
 }
 
@@ -110,7 +110,7 @@ s32 ObjCork::DrawObject() {
 }
 
 s32 ObjCork::Release() {
-    mUnk_484.func_ov000_020ab350();
+    mUnk_484.RemoveFromList();
     return TRUE;
 }
 

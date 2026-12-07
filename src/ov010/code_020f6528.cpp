@@ -233,13 +233,13 @@ s32 SegmentChain::TryInitOnCreate() {
     mAngle = 0x4000;
     mSquashAmount = 0;
     UpdateSegmentsAndOffsets();
-    mBounds.func_ov000_020ab81c(this, -0x10000, 0x40000, 0x10000, 0, 0, 0, 0, 0, 0, 0);
-    mBounds.func_ov000_020ab3b4();
+    mBounds.InitWithBounds(this, -0x10000, 0x40000, 0x10000, 0, 0, 0, 0, 0, 0, 0);
+    mBounds.AddToList();
     return 1;
 }
 
 BOOL SegmentChain::AdvanceNormalState() {
-    mBounds.func_ov000_020ab2cc();
+    mBounds.RefreshBounds();
     return 1;
 }
 
@@ -261,7 +261,7 @@ s32 SegmentChain::DrawObject() {
 }
 
 s32 SegmentChain::Release() {
-    mBounds.func_ov000_020ab350();
+    mBounds.RemoveFromList();
     return 1;
 }
 

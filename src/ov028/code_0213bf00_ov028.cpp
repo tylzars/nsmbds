@@ -178,7 +178,7 @@ BOOL KoopaJr::StartHurtOrDefeat(s32 a) {
         mAlwaysInView = 0;
         StartSoundId(0x35, &mPos);
         SetCurrentFunc(&data_ov028_02141580);
-        mCollider.func_ov000_020a4658();
+        mCollider.RemoveFromColliderList();
         mVelocity.x = 0;
         mFlashRemaining = 0x10;
         AddScoreAtOffsetUnlessTwoSlots(6, 0, 0x18000, mOwnerSlot);
@@ -186,7 +186,7 @@ BOOL KoopaJr::StartHurtOrDefeat(s32 a) {
     }
     StartSoundId(0x34, &mPos);
     if (a == 0) {
-        mCollider.func_ov000_020a4658();
+        mCollider.RemoveFromColliderList();
         SlotPlayer *v1 = GetObjectBySlot(mOwnerSlot);
         mStomperSlot = mOwnerSlot;
         mStomperSpeed = v1->mMoveSpeed;
@@ -381,7 +381,7 @@ void KoopaJr::ReactToProjectile() {
         mFlashToggle = 1;
         StartSoundId(0x1ae, &mPos);
         if (mDamage >= 0x90) {
-            mCollider.func_ov000_020a4658();
+            mCollider.RemoveFromColliderList();
             SetCurrentFunc(&data_ov028_02141580);
             StartSoundId(0x70, &mPos);
         }
@@ -489,10 +489,10 @@ BOOL KoopaJr::TryFinishRotation(s32 a) {
         }
         s32 v2 = MUL_FIXED12_ROUNDED(mRotation.mUnk_06, 0x800);
         mColliderOffsetX = MUL_FIXED12_ROUNDED(v2, mScale.y);
-        mCollider.mUnk_14.mUnk_00 = mColliderOffsetX;
-        mCollider.mUnk_14.mUnk_04 = mColliderOffsetY;
-        mCollider.mUnk_14.mUnk_08 = mColliderHalfWidth;
-        mCollider.mUnk_14.mUnk_0c = mColliderHalfHeight;
+        mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
+        mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
+        mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
+        mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
     }
     return FALSE;
 }
@@ -691,7 +691,7 @@ BOOL KoopaJr::TryStartAttack() {
         if (mAttackTimer == 0 && mRotating == 0) {
             u32 v6 = AdvanceAttackIndex();
             if (v6 == 2) {
-                if (func_ov000_020a0bf8(this, 0x5e) >= 11) {
+                if (CountByRegisteredId(this, 0x5e) >= 11) {
                     v6 = 1;
                 }
             }
@@ -1181,7 +1181,7 @@ void KoopaJr::CreateProjectile() {
     if (mProjectileCreated != 0) {
         return;
     }
-    UnkStruct_021261d4 *v1 = (UnkStruct_021261d4 *) func_ov000_020a0b64(0x5e, 0x10000010, &mThrowNodePos, 0, 0, 0);
+    UnkStruct_021261d4 *v1 = (UnkStruct_021261d4 *) CreateWithStartValues(0x5e, 0x10000010, &mThrowNodePos, 0, 0, 0);
     if (v1 != 0) {
         if (mScripted != 0) {
             v1->SetupDirectionAndKind(mFacing, 0);
@@ -1277,10 +1277,10 @@ BOOL KoopaJr::AdvanceGuard() {
         mColliderOffsetY = MUL_FIXED12_ROUNDED(mScale.y, 0x7500);
         mColliderHalfWidth = MUL_FIXED12_ROUNDED(mScale.y, 0xb600);
         mColliderHalfHeight = MUL_FIXED12_ROUNDED(mScale.y, 0x7500);
-        mCollider.mUnk_14.mUnk_00 = mColliderOffsetX;
-        mCollider.mUnk_14.mUnk_04 = mColliderOffsetY;
-        mCollider.mUnk_14.mUnk_08 = mColliderHalfWidth;
-        mCollider.mUnk_14.mUnk_0c = mColliderHalfHeight;
+        mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
+        mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
+        mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
+        mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
         StartSoundId(0x39, &mPos);
     } else if (mCurrentFuncStep != -1) {
         if (mKind == 0 || mKind == 3) {
@@ -1347,10 +1347,10 @@ BOOL KoopaJr::AdvanceGuardEnd() {
         mColliderOffsetY = MUL_FIXED12_ROUNDED(mScale.y, 0xd000);
         mColliderHalfWidth = MUL_FIXED12_ROUNDED(mScale.x, 0xb600);
         mColliderHalfHeight = MUL_FIXED12_ROUNDED(mScale.y, 0xd000);
-        mCollider.mUnk_14.mUnk_00 = mColliderOffsetX;
-        mCollider.mUnk_14.mUnk_04 = mColliderOffsetY;
-        mCollider.mUnk_14.mUnk_08 = mColliderHalfWidth;
-        mCollider.mUnk_14.mUnk_0c = mColliderHalfHeight;
+        mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
+        mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
+        mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
+        mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
     } else {
         if (mKind == 0 || mKind == 3) {
             ApproachTargetVelocityX();
@@ -1434,10 +1434,10 @@ BOOL KoopaJr::AdvanceStunned() {
         mColliderOffsetY = MUL_FIXED12_ROUNDED(mScale.y, 0x7500);
         mColliderHalfWidth = MUL_FIXED12_ROUNDED(mScale.y, 0xb600);
         mColliderHalfHeight = MUL_FIXED12_ROUNDED(mScale.y, 0x7500);
-        mCollider.mUnk_14.mUnk_00 = mColliderOffsetX;
-        mCollider.mUnk_14.mUnk_04 = mColliderOffsetY;
-        mCollider.mUnk_14.mUnk_08 = mColliderHalfWidth;
-        mCollider.mUnk_14.mUnk_0c = mColliderHalfHeight;
+        mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
+        mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
+        mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
+        mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
         mStunTimer = 0x100;
         mUnk_3f4.StartAnimation(9, 0, 0x800, 0);
         mOscillationFrames = 0;
@@ -1462,10 +1462,10 @@ BOOL KoopaJr::AdvanceStunned() {
             mColliderOffsetY = MUL_FIXED12_ROUNDED(mScale.y, 0xd000);
             mColliderHalfWidth = MUL_FIXED12_ROUNDED(mScale.x, 0xb600);
             mColliderHalfHeight = MUL_FIXED12_ROUNDED(mScale.y, 0xd000);
-            mCollider.mUnk_14.mUnk_00 = mColliderOffsetX;
-            mCollider.mUnk_14.mUnk_04 = mColliderOffsetY;
-            mCollider.mUnk_14.mUnk_08 = mColliderHalfWidth;
-            mCollider.mUnk_14.mUnk_0c = mColliderHalfHeight;
+            mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
+            mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
+            mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
+            mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
             SetCurrentFunc(&data_ov028_02141598);
         }
         mStunnedEmitterEntry = func_02022890(mStunnedEmitterEntry, 0x54, mPos, 0, 0, 0, 0);
@@ -1536,7 +1536,7 @@ BOOL KoopaJr::AdvanceHurtAfterStomp() {
             } else {
                 mRotation.mUnk_04 = 0;
                 mCollider.mUnk_14.mUnk_14 = mCollider.mUnk_14.mUnk_14 | 0x400;
-                mCollider.func_ov000_020a46bc();
+                mCollider.AddToColliderList();
                 SetCurrentFunc(&data_ov028_02141598);
             }
             if (mDamageLevel != 2) {
@@ -1576,7 +1576,7 @@ BOOL KoopaJr::AdvanceDefeatGroundContacts() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVelocity.x = 0;
         mVelocity.y = 0x6000;
-        mCollider.func_ov000_020a4658();
+        mCollider.RemoveFromColliderList();
         mSpinAngle = 0;
         mEndStep = 0;
         mUnk_5b8 = 0;
@@ -1929,17 +1929,17 @@ s32 KoopaJr::TryInitOnCreate() {
     mDefaultVisibilityFrame = data_ov028_02140f38[mKind];
     *mKoopaJrNsbva.mUnk_14 = mDefaultVisibilityFrame;
     mUnk_1d0.SetBoundsFromObject(this, &data_ov028_02140ef0, 0, &data_ov028_02140efc, 0);
-    mCollider.func_ov000_020a47a0(this, &data_ov028_02140f68, 0);
+    mCollider.SetupCollider(this, &data_ov028_02140f68, 0);
     s32 v2 = MUL_FIXED12_ROUNDED(mRotation.mUnk_06, 0x800);
     mColliderOffsetX = MUL_FIXED12_ROUNDED(v2, mScale.x);
     mColliderOffsetY = MUL_FIXED12_ROUNDED(mScale.y, 0xd000);
     mColliderHalfWidth = MUL_FIXED12_ROUNDED(mScale.x, 0xb600);
     mColliderHalfHeight = MUL_FIXED12_ROUNDED(mScale.y, 0xd000);
-    mCollider.func_ov000_020a46bc();
-    mCollider.mUnk_14.mUnk_00 = mColliderOffsetX;
-    mCollider.mUnk_14.mUnk_04 = mColliderOffsetY;
-    mCollider.mUnk_14.mUnk_08 = mColliderHalfWidth;
-    mCollider.mUnk_14.mUnk_0c = mColliderHalfHeight;
+    mCollider.AddToColliderList();
+    mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
+    mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
+    mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
+    mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
     mEndBoundsSize.mUnk_04 = 0x20;
     mEndBoundsSize.mUnk_08 = 0x20;
     mBoundsOffset.mUnk_04 = 0;
@@ -2102,7 +2102,7 @@ s32 KoopaJr::Release() {
 }
 
 Process *UnkStruct_02039208::CreateKoopaJrObject() {
-    return func_ov000_020a0b64(0x71, 0x1000000, this, 0, 0, 0);
+    return CreateWithStartValues(0x71, 0x1000000, this, 0, 0, 0);
 }
 
 Unk021413e4Fn data_ov028_02141590;

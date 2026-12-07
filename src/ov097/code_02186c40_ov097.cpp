@@ -124,8 +124,8 @@ s32 UnkStruct_02188984::TryInitOnCreate() {
     s32 v1 = (mUnk_08 & 15) + 1;
     s32 v4 = -v1 << 15;
     mUnk_538 = v4;
-    mUnk_430.func_ov000_020ab81c(this, v4 + 0x2000, 0x4000, -(v4 + 0x2000), -0x8000, NULL, NULL, NULL, 0, 0, NULL);
-    mUnk_430.func_ov000_020ab3b4();
+    mUnk_430.InitWithBounds(this, v4 + 0x2000, 0x4000, -(v4 + 0x2000), -0x8000, NULL, NULL, NULL, 0, 0, NULL);
+    mUnk_430.AddToList();
     mUnk_53c = v1 * 4 + 1;
     mUnk_3f4.mUnk_00 = data_ov097_021886d8[0];
     mUnk_3f4.mUnk_04 = data_ov097_021886d8[1];
@@ -154,7 +154,7 @@ BOOL UnkStruct_02188984::AdvanceNormalState() {
         }
         v1->AdvanceHandler();
     }
-    mUnk_430.func_ov000_020ab2cc();
+    mUnk_430.RefreshBounds();
     return TRUE;
 }
 
@@ -235,7 +235,7 @@ s32 UnkStruct_02188984::DrawObject() {
 }
 
 s32 UnkStruct_02188984::Release() {
-    mUnk_430.func_ov000_020ab350();
+    mUnk_430.RemoveFromList();
     return TRUE;
 }
 

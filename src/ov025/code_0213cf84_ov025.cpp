@@ -117,7 +117,7 @@ void Pukupuku::func_ov025_0213ebc4() {
 }
 
 void Pukupuku::ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b) {
-    Pukupuku *v1 = (Pukupuku *) a->mUnk_04;
+    Pukupuku *v1 = (Pukupuku *) a->mOwner;
     if (b->mKindNumber == 0xe2) {
         v1->mUnk_d3e = 1;
     }
@@ -161,7 +161,7 @@ void Pukupuku::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b
 }
 
 void Pukupuku::ReactToStomp() {
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
 }
 
 s32 Pukupuku::ReactToHazard() {
@@ -169,7 +169,7 @@ s32 Pukupuku::ReactToHazard() {
         ReactiveObject::ReactToHazard();
         return;
     }
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     mTargetVelocity.y = -0x1000;
     StartDefeatedFlight(data_ov025_02141440[mHazardSide], 0x1800, -0x100, 0);
     StartSoundId(0x70, &mPos);
@@ -191,7 +191,7 @@ void Pukupuku::ReactToPlayerAttack() {
 }
 
 void Pukupuku::ReactToEnemyContact() {
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     mUnk_3f4.mUnk_90.mUnk_08 = 0x800;
     func_ov025_0213ebc4();
     if (mUnk_d14 == 2) {
@@ -204,7 +204,7 @@ void Pukupuku::ReactToEnemyContact() {
 }
 
 void Pukupuku::ReactToProjectile() {
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     mUnk_3f4.mUnk_90.mUnk_08 = 0x800;
     func_ov025_0213ebc4();
     if (mUnk_d14 == 2) {
@@ -622,8 +622,8 @@ s32 Pukupuku::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mCollider.func_ov000_020a47a0(this, data_ov025_021414a0, 0);
-    mCollider.func_ov000_020a46bc();
+    mCollider.SetupCollider(this, data_ov025_021414a0, 0);
+    mCollider.AddToColliderList();
     u8 v1 = 0;
     mUnk_4a0.mUnk_04 = 0;
     mUnk_4a0.mUnk_08 = 0;
@@ -741,7 +741,7 @@ void Pukupuku::func_ov025_0213d2c4() {
         v1.x = mPos.x;
         v1.y = mPos.y;
         v1.z = mPos.z;
-        Process *v2 = func_ov000_020a0b64(0x42, 8, &v1, 0, 0, 0);
+        Process *v2 = CreateWithStartValues(0x42, 8, &v1, 0, 0, 0);
         if (v2 != 0) {
             mUnk_4bc[mUnk_d4a - 1] = v2->mId;
         }

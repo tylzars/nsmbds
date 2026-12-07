@@ -186,8 +186,8 @@ s32 Bakudan::TryInitOnCreate() {
     StartSoundId(0x96, &mPos);
     mUnk_1d0.SetBoundsFromObject(this, &data_ov035_02143a38, 0, 0, 0);
     mUnk_4c4 = data_ov000_020cae0c[gCurrentSlot];
-    mCollider.func_ov000_020a47a0(this, &data_ov035_02143a48, 0);
-    mCollider.func_ov000_020a46bc();
+    mCollider.SetupCollider(this, &data_ov035_02143a48, 0);
+    mCollider.AddToColliderList();
     mEndBoundsSize.mUnk_04 = 0x10;
     mEndBoundsSize.mUnk_08 = 0x10;
     mBoundsOffset.mUnk_04 = 0;
@@ -222,7 +222,7 @@ s32 Bakudan::DrawObject() {
 }
 
 void Bakudan::NotifyEndRequested() {
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
 }
 
 s32 Bakudan::Release() {

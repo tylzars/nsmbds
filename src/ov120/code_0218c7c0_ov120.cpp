@@ -437,8 +437,8 @@ void ITestKui::InitCurves() {
 void ITestKui::InitColliders() {
     switch (mUnk_3f3) {
         case 0:
-            mUnk_488.func_ov000_020a47a0(this, &data_ov120_0218dbdc, 0);
-            mUnk_538.func_ov000_020a47a0(this, &data_ov120_0218db50, 0);
+            mUnk_488.SetupCollider(this, &data_ov120_0218dbdc, 0);
+            mUnk_538.SetupCollider(this, &data_ov120_0218db50, 0);
             mUnk_538.mUnk_aa = 3;
             mUnk_538.mUnk_8c = -0x10000;
             mUnk_538.mUnk_90 = 0x10000;
@@ -446,8 +446,8 @@ void ITestKui::InitColliders() {
             mUnk_538.mUnk_98 = 0x1000;
             break;
         case 1:
-            mUnk_488.func_ov000_020a47a0(this, &data_ov120_0218db6c, 0);
-            mUnk_538.func_ov000_020a47a0(this, &data_ov120_0218db88, 0);
+            mUnk_488.SetupCollider(this, &data_ov120_0218db6c, 0);
+            mUnk_538.SetupCollider(this, &data_ov120_0218db88, 0);
             mUnk_538.mUnk_aa = 3;
             mUnk_538.mUnk_8c = -0x1000;
             mUnk_538.mUnk_90 = 0x1000;
@@ -455,8 +455,8 @@ void ITestKui::InitColliders() {
             mUnk_538.mUnk_98 = 0x10000;
             break;
         case 2:
-            mUnk_488.func_ov000_020a47a0(this, &data_ov120_0218dba4, 0);
-            mUnk_538.func_ov000_020a47a0(this, &data_ov120_0218dbc0, 0);
+            mUnk_488.SetupCollider(this, &data_ov120_0218dba4, 0);
+            mUnk_538.SetupCollider(this, &data_ov120_0218dbc0, 0);
             mUnk_538.mUnk_aa = 2;
             mUnk_538.mUnk_8c = 0x1000;
             mUnk_538.mUnk_90 = -0x1000;
@@ -464,8 +464,8 @@ void ITestKui::InitColliders() {
             mUnk_538.mUnk_98 = -0x10000;
             break;
         case 3:
-            mUnk_488.func_ov000_020a47a0(this, &data_ov120_0218dbf8, 0);
-            mUnk_538.func_ov000_020a47a0(this, &data_ov120_0218dc14, 0);
+            mUnk_488.SetupCollider(this, &data_ov120_0218dbf8, 0);
+            mUnk_538.SetupCollider(this, &data_ov120_0218dc14, 0);
             mUnk_538.mUnk_aa = 2;
             mUnk_538.mUnk_8c = 0x10000;
             mUnk_538.mUnk_90 = -0x10000;
@@ -475,8 +475,8 @@ void ITestKui::InitColliders() {
     }
     mUnk_488.mUnk_a4 = data_ov000_020c4ec0[(mUnk_08 >> 31) & 1];
     mUnk_538.mUnk_a4 = data_ov000_020c4ec0[(mUnk_08 >> 31) & 1];
-    mUnk_488.func_ov000_020a46bc();
-    mUnk_538.func_ov000_020a46bc();
+    mUnk_488.AddToColliderList();
+    mUnk_538.AddToColliderList();
 }
 
 void ITestKui::InitCycleFrames() {
@@ -531,8 +531,8 @@ void ITestKui::NotifyEndRequested() {}
 
 s32 ITestKui::Release() {
     gGroups[mGroupIndex].RemoveMember(this);
-    mUnk_488.func_ov000_020a4658();
-    mUnk_538.func_ov000_020a4658();
+    mUnk_488.RemoveFromColliderList();
+    mUnk_538.RemoveFromColliderList();
     return TRUE;
 }
 

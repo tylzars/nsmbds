@@ -187,8 +187,8 @@ void Wanwan::func_ov057_02174ebc() {
     s32 v2 = (u16) mRotation.mUnk_06 >> 4;
     s32 v3 = mUnk_898;
     s32 v4 = MUL_FIXED12_ROUNDED(v3, data_02080304[v1 * 2 + 1]);
-    mCollider.mUnk_14.mUnk_00 = MUL_FIXED12_ROUNDED(v4, data_02080304[v2 * 2]);
-    mCollider.mUnk_14.mUnk_04 = MUL_FIXED12_ROUNDED(v3, data_02080304[v1 * 2]);
+    mCollider.mUnk_14.mOffsetX = MUL_FIXED12_ROUNDED(v4, data_02080304[v2 * 2]);
+    mCollider.mUnk_14.mOffsetY = MUL_FIXED12_ROUNDED(v3, data_02080304[v1 * 2]);
 }
 
 BOOL Wanwan::func_ov057_02174e6c(UnkStruct_02039208 *a, Unk0200ace4 *b) {
@@ -591,7 +591,7 @@ BOOL Wanwan::func_ov057_0217416c(s32 a) {
         mPos.z = mUnk_874.z;
         mUnk_3f4.func_ov057_02173200();
         mAlwaysInView = 1;
-        mCollider.func_ov000_020a4658();
+        mCollider.RemoveFromColliderList();
         s32 v2 = (((mFacing ^ 1) * 2) - 1) << 12;
         mVelocity.x = v2;
         mVelocity.y = 0x4000;
@@ -641,9 +641,9 @@ s32 Wanwan::TryInitOnCreate() {
     mUnk_884.y = mUnk_884.y + data_ov057_021754f0;
     mUnk_898 = data_ov057_021754dc;
     mPos.y = mPos.y + data_ov057_021754d8;
-    mCollider.func_ov000_020a47a0(this, &data_ov057_0217550c, 0);
+    mCollider.SetupCollider(this, &data_ov057_0217550c, 0);
     mCollider.mUnk_aa = 1;
-    mCollider.func_ov000_020a46bc();
+    mCollider.AddToColliderList();
     mFacing = func_ov000_0209acd4(this, &mPos);
     mUnk_3f4.func_ov057_021734ec(&mUnk_884);
     mUnk_8a6 = 0;

@@ -37,8 +37,8 @@ s32 TogeMetBody::TryInitOnCreate() {
     if (func_ov000_020a76d4(mPos.x, mPos.y) == 0) {
         return FALSE;
     }
-    mCollider.func_ov000_020a47a0(this, &data_ov068_0217906c, 0);
-    mCollider.func_ov000_020a46bc();
+    mCollider.SetupCollider(this, &data_ov068_0217906c, 0);
+    mCollider.AddToColliderList();
     u8 v7 = mUnk_7bd;
     mEndBoundsSize.mUnk_04 = 0x30;
     mEndBoundsSize.mUnk_08 = 0x30;
@@ -124,7 +124,7 @@ BOOL TogeMetBody::func_ov068_02177cb0(s32 a) {
         mUnk_4a4.func_ov000_020a0aac_inline(*&mVelocity);
         if (mUnk_1d0.func_ov000_020a8d20() == 0) {
             mMoveSpeed = 0;
-            mCollider.func_ov000_020a4658();
+            mCollider.RemoveFromColliderList();
             mTargetVelocity.y = -0x4000;
             StartSoundId(0x70, &mPos);
             mFacing = ((mPos.x & 0x8000) >> 15) ^ 1;
@@ -157,8 +157,8 @@ BOOL TogeMetBody::func_ov068_02177cb0(s32 a) {
                 FX_Atan2Idx(mUnk_4b4[mUnk_7bb].mUnk_08 - mUnk_4a4.y, mUnk_4a4.x - mUnk_4b4[mUnk_7bb].mUnk_04);
             mCollider.func_ov000_020a4758(-mRotation.mUnk_04, 0, 0x8000);
         }
-        mBoundsOffset.mUnk_04 = mCollider.mUnk_14.mUnk_00 >> 12;
-        mBoundsOffset.mUnk_08 = mCollider.mUnk_14.mUnk_04 >> 12;
+        mBoundsOffset.mUnk_04 = mCollider.mUnk_14.mOffsetX >> 12;
+        mBoundsOffset.mUnk_08 = mCollider.mUnk_14.mOffsetY >> 12;
     }
     return TRUE;
 }

@@ -48,7 +48,7 @@ struct Unk0209a23cB {
 };
 
 class SlotPlayer;
-extern SlotPlayer *(*data_ov000_020ca858)(s32 a, s32 b, void *c, void *d);
+extern SlotPlayer *(*gNearestFinder)(s32 a, s32 b, void *c, void *d);
 extern u32 data_ov000_020ca8d0;
 
 extern "C" {}
@@ -61,8 +61,8 @@ UnkStruct_02039208 func_ov011_0212bbdc(SlotPlayer *a);
 BOOL func_ov000_020a6c9c(void *a);
 class UnkStruct_020391f8;
 class Process;
-Process *func_ov000_020a0b64(u16 kind, u32 param, UnkStruct_02039208 *position, UnkStruct_020391f8 *rotation,
-                             s32 *scale, s8 *ownerSlot);
+Process *CreateWithStartValues(u16 kind, u32 param, UnkStruct_02039208 *position, UnkStruct_020391f8 *rotation,
+                               s32 *scale, s8 *ownerSlot);
 SlotPlayer *func_ov000_020a3d68(UnkStruct_020a4820 *a);
 BOOL func_ov000_02098dd8(s32 a, UnkStruct_020a4820 *b, s32 c);
 
@@ -487,18 +487,18 @@ public:
 class SlotPlayer;
 extern SlotPlayer *(*data_ov000_020c6c14[])(s32 a, s32 b, void *c, void *d);
 extern u8 (*data_ov000_020c6c20[])(s32 a, s32 b);
-extern u8 (*data_ov000_020ca854)(s32 a, s32 b);
-extern SlotPlayer *(*data_ov000_020ca858)(s32 a, s32 b, void *c, void *d);
+extern u8 (*gLessFunc)(s32 a, s32 b);
+extern SlotPlayer *(*gNearestFinder)(s32 a, s32 b, void *c, void *d);
 
 void func_ov000_02098c78(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
 void func_ov000_0209997c(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
-void func_ov000_020a04e4(u32 a);
+void SetNearestFinder(u32 a);
 void func_ov000_020a04c0(void *a, void *b, s32 c);
 void func_ov000_020a04b4(u32 a);
-void func_ov000_020a03cc(u32 a);
-void func_ov000_020a03ac(u32 a);
-BOOL func_ov000_020a03e8(s32 a, s32 b);
-BOOL func_ov000_020a0434(s32 a, s32 b);
+void SetLessFunc(u32 a);
+void SetWrapLevel(u32 a);
+BOOL IsLessWrapped(s32 a, s32 b);
+BOOL IsLess(s32 a, s32 b);
 
 extern const s16 data_ov000_020c1f3c[2];
 extern const u16 data_ov000_020c1f4c[2];

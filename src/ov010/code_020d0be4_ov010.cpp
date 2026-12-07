@@ -179,8 +179,8 @@ BOOL func_ov010_020d4fd8(void) {
 void RecordSlotOrReverseVelocityX(UnkStruct_020a4820 *self, UnkStruct_020a4820 *other) {
     s8 slotIndex = -1;
     ReactiveObject *collisionObject = 0;
-    ContentObject *owner = (ContentObject *) self->mUnk_04;
-    ReactiveObject *otherOwner = (ReactiveObject *) other->mUnk_04;
+    ContentObject *owner = (ContentObject *) self->mOwner;
+    ReactiveObject *otherOwner = (ReactiveObject *) other->mOwner;
     if (otherOwner->mGroup == 2) {
         if (otherOwner->mKindNumber != 0xf0) {
             return;
@@ -462,7 +462,7 @@ void ContentObject::EndIfCenterInTile() {
         centerPos.y = mPos.y;
         centerPos.z = mPos.z;
         UnkStruct_02039208 &centerOffset = mCenterOffset;
-        mCollider.func_ov000_020a4658();
+        mCollider.RemoveFromColliderList();
         mDefeated = 1;
         s32 slotIndex = 0;
         while (slotIndex < GetSlotCount()) {
@@ -556,7 +556,7 @@ BOOL ContentObject::AdvanceRise() {
     giveHeight = (u32) giveHeight;
     if (mPos.y >= giveHeight) {
         if (mStartKind != 3) {
-            ((UnkStruct_020a4820 *) (&mCollider))->func_ov000_020a46bc();
+            ((UnkStruct_020a4820 *) (&mCollider))->AddToColliderList();
         }
         TryGiveToPlayer();
     }
@@ -574,7 +574,7 @@ BOOL ContentObject::AdvanceLower() {
         mPos.y = mTargetPosY;
         ResetMotionAndSetHandlerFuncByKind();
         if (mStartKind != 3) {
-            mCollider.func_ov000_020a46bc();
+            mCollider.AddToColliderList();
         }
     }
     AdvancePulseScale();
@@ -642,7 +642,7 @@ void ContentObject::AdvanceDropUntilContact() {
             SetHandlerFunc(func_ov010_021242f0_inline());
             mIntroStep = 2;
             mModelAndAnimation.StartAnimation(1, 0, 0x1000, 0);
-            mCollider.func_ov000_020a46bc();
+            mCollider.AddToColliderList();
         } else {
             SetHandlerFunc(func_ov010_021242f8_inline());
         }
@@ -722,7 +722,7 @@ BOOL ContentObject::AdvanceDropInFromAbove() {
                     mScale.y = 0x1000;
                 }
                 mIntroStep = 1;
-                mCollider.func_ov000_020a46bc();
+                mCollider.AddToColliderList();
             }
         } else {
             TryGiveToPlayer();
@@ -778,7 +778,7 @@ BOOL ContentObject::AdvanceFallAndStay() {
         if (mStartKind == 3) {
             if (mUnk_584 == 0) {
                 if (mVelocity.y <= 0) {
-                    mCollider.func_ov000_020a46bc();
+                    mCollider.AddToColliderList();
                     mStartKind = 1;
                 }
             } else {
@@ -786,7 +786,7 @@ BOOL ContentObject::AdvanceFallAndStay() {
                     mStepTimer--;
                 }
                 if (mStepTimer == 1) {
-                    mCollider.func_ov000_020a46bc();
+                    mCollider.AddToColliderList();
                     mStartKind = 1;
                 }
             }
@@ -838,7 +838,7 @@ BOOL ContentObject::AdvanceRun() {
         }
         mDrawFlags = ComputeDrawFlags();
         if (mStartKind == 3 && mVelocity.y <= 0) {
-            mCollider.func_ov000_020a46bc();
+            mCollider.AddToColliderList();
             mStartKind = 1;
         }
         if (TryGiveToPlayer() == 0) {
@@ -948,7 +948,7 @@ BOOL ContentObject::AdvanceRunAfterAnimation() {
     } else {
         if (mIntroStep == 0) {
             if (((mModelAndAnimation.mUnk_90.mUnk_04 + 0x1000) & -0x1000) == 0x46000) {
-                mCollider.func_ov000_020a46bc();
+                mCollider.AddToColliderList();
             }
             if (mModelAndAnimation.mUnk_90.func_0201fe34() != 0) {
                 mPos.z = 0xc0000;
@@ -956,7 +956,7 @@ BOOL ContentObject::AdvanceRunAfterAnimation() {
                 mIntroStep = 1;
                 mTimer = 20;
                 mModelAndAnimation.StartAnimation(1, 0, 0x1000, 0);
-                mCollider.func_ov000_020a46bc();
+                mCollider.AddToColliderList();
             }
         } else if (mIntroStep == 1) {
             if (mTimer == 0) {
@@ -966,7 +966,7 @@ BOOL ContentObject::AdvanceRunAfterAnimation() {
             this->AdvanceVelocityY();
             this->AdvancePositionByAngle();
             if (mStartKind == 3 && mVelocity.y <= 0) {
-                mCollider.func_ov000_020a46bc();
+                mCollider.AddToColliderList();
                 mStartKind = 1;
             }
             u32 contactBits = this->func_ov000_020991f8();
@@ -1016,7 +1016,7 @@ BOOL ContentObject::AdvanceLaunch() {
         }
         if (mUnk_5ae == 0) {
             ResetMotionAndSetHandlerFuncByKind();
-            mCollider.func_ov000_020a46bc();
+            mCollider.AddToColliderList();
         }
         if (mKind == 4) {
             mModelAndAnimation.mUnk_90.func_0201feb8();
@@ -1039,7 +1039,7 @@ BOOL ContentObject::func_ov010_020d34cc() {
         }
         if (mUnk_5ae == 0) {
             ResetMotionAndSetHandlerFuncByKind();
-            mCollider.func_ov000_020a46bc();
+            mCollider.AddToColliderList();
         }
         if (mKind == 4) {
             mModelAndAnimation.mUnk_90.func_0201feb8();
@@ -1071,7 +1071,7 @@ BOOL ContentObject::AdvanceFallFromCreation() {
         this->AdvancePositionByAngle();
         if (mVelocity.y <= 0) {
             if (mUnk_5ae == 0) {
-                mCollider.func_ov000_020a46bc();
+                mCollider.AddToColliderList();
                 mUnk_5ae = 1;
             }
             AdvanceDropUntilContact();
@@ -1243,7 +1243,7 @@ BOOL ContentObject::AdvanceUntilFlagSet() {
         mHandlerFuncStep++;
     } else if (mUnk_5ca != 0) {
         ResetMotionAndSetHandlerFuncByKind();
-        mCollider.func_ov000_020a46bc();
+        mCollider.AddToColliderList();
     }
     return 1;
 }
@@ -1251,12 +1251,12 @@ BOOL ContentObject::AdvanceUntilFlagSet() {
 void ContentObject::CreateWithStartValuesAtOffsetY() {
     UnkStruct_02039208 position(mPos);
     position.y -= 0x10000;
-    func_ov000_020a0b64(0x20, (mMode | 0x10) | (mChildIndex << 8), &position, 0, 0, 0);
+    CreateWithStartValues(0x20, (mMode | 0x10) | (mChildIndex << 8), &position, 0, 0, 0);
 }
 
 void ContentObject::CreateWithStartValuesAtPos() {
     UnkStruct_02039208 position(mPos);
-    func_ov000_020a0b64(0x20, mFacing, &position, 0, 0, 0);
+    CreateWithStartValues(0x20, mFacing, &position, 0, 0, 0);
 }
 
 void ContentObject::StartFlungKind() {
@@ -1274,7 +1274,7 @@ void ContentObject::StartFlungKind() {
     mStartKind = 4;
     mScaleStep = 0;
     ResetMotionAndSetHandlerFuncByKind();
-    mCollider.func_ov000_020a46bc();
+    mCollider.AddToColliderList();
     mVelocity.y = 0x3a00;
     u8 randomIndex = ((AdvanceRandomAndSetCaller() & 0x7fff) * 3) >> 15;
     mVelocity.x = gFlungSpeedX[mFacing + randomIndex * 2];
@@ -1596,7 +1596,7 @@ void ContentObject::InitChildKind() {
     mUnk_1d0.SetBoundsFromObject(this, &data_ov010_021214fc, &data_ov010_02121514, &data_ov010_0212152c, 0);
     mUnk_1d0.mPrevPos.mUnk_04 = mPos.x;
     ResetMotionAndSetHandlerFuncByKind();
-    mCollider.func_ov000_020a46bc();
+    mCollider.AddToColliderList();
     mStartKind = 4;
     mFacing = (initWord >> 4) & 1;
     mVelocity.y = 0x3a00;
@@ -1627,7 +1627,7 @@ BOOL ContentObject::InitPrizeKind() {
 }
 
 BOOL ContentObject::TryInitOnCreate() {
-    mCollider.func_ov000_020a47a0(this, &data_ov010_02121564, 0xff);
+    mCollider.SetupCollider(this, &data_ov010_02121564, 0xff);
     mTimer = 0;
     mFrameTableIndex = 0;
     mDrawToggleTimer = 0;
@@ -1723,10 +1723,10 @@ BOOL ContentObject::TryInitOnCreate() {
         mCenterOffset.x = 0x1000;
         mCenterOffset.y = 0x5000;
         mCenterOffset.z = 0;
-        mCollider.mUnk_14.mUnk_00 = 0x1000;
-        mCollider.mUnk_14.mUnk_04 = 0x5000;
-        mCollider.mUnk_14.mUnk_08 = 0x6000;
-        mCollider.mUnk_14.mUnk_0c = 0x5000;
+        mCollider.mUnk_14.mOffsetX = 0x1000;
+        mCollider.mUnk_14.mOffsetY = 0x5000;
+        mCollider.mUnk_14.mHalfWidth = 0x6000;
+        mCollider.mUnk_14.mHalfHeight = 0x5000;
     } else if (mMode == 2 || mMode == 4 || (u32) (mMode - 19) <= 1) {
         mKind = 3;
         mPos.y += 0x10000;
@@ -1794,10 +1794,10 @@ BOOL ContentObject::TryInitOnCreate() {
         mScale.x = 0x700;
         mScale.y = 0x700;
         mScale.z = 0x700;
-        mCollider.mUnk_14.mUnk_00 = 0;
-        mCollider.mUnk_14.mUnk_04 = 0x10000;
-        mCollider.mUnk_14.mUnk_08 = 0xe000;
-        mCollider.mUnk_14.mUnk_0c = 0x10000;
+        mCollider.mUnk_14.mOffsetX = 0;
+        mCollider.mUnk_14.mOffsetY = 0x10000;
+        mCollider.mUnk_14.mHalfWidth = 0xe000;
+        mCollider.mUnk_14.mHalfHeight = 0x10000;
         mEndBoundsSize.mUnk_04 = 0x1a0;
         mEndBoundsSize.mUnk_08 = 0x10;
         mBoundsOffset.mUnk_04 = 0;
@@ -1880,7 +1880,7 @@ BOOL ContentObject::TryInitOnCreate() {
     }
     if (mStartKind == 1) {
         ResetMotionAndSetHandlerFuncByKind();
-        mCollider.func_ov000_020a46bc();
+        mCollider.AddToColliderList();
         mVelocity.y = 0x3000;
         mVelocity.x = gRunSpeedByFacing[mFacing];
         return 1;
@@ -1910,7 +1910,7 @@ BOOL ContentObject::TryInitOnCreate() {
     }
     if (mStartKind == 4) {
         ResetMotionAndSetHandlerFuncByKind();
-        mCollider.func_ov000_020a46bc();
+        mCollider.AddToColliderList();
         mVelocity.y = 0x3a00;
         mVelocity.x = gFastRunSpeedByFacing[mFacing];
         mHoldTimer = 6;
@@ -2087,7 +2087,7 @@ s32 ContentObject::Release() {
 }
 
 void UnkStruct_02039208::CreateWithVelocityAtThis(UnkStruct_02039208 *velocity) {
-    ContentObject *created = (ContentObject *) func_ov000_020a0b64(0x1f, 0x1487, this, 0, 0, 0);
+    ContentObject *created = (ContentObject *) CreateWithStartValues(0x1f, 0x1487, this, 0, 0, 0);
     if (created == 0) {
         return;
     }
@@ -2101,5 +2101,5 @@ void UnkStruct_02039208::CreateWithVelocityAtThis(UnkStruct_02039208 *velocity) 
 }
 
 Process *CreateWithStartValuesAtPosition(UnkStruct_02039208 *a) {
-    return func_ov000_020a0b64(0x1f, 0x12, a, 0, 0, 0);
+    return CreateWithStartValues(0x1f, 0x12, a, 0, 0, 0);
 }

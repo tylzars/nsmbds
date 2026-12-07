@@ -274,8 +274,8 @@ s32 MHole::TryInitOnCreate() {
     mScale.z = 0x1000;
     mRotation.mUnk_04 = -0x4000;
     mBounds.SetupFromArgs(this, 0, 0, 0x3000, 0x10000, -0x10000, 0, 0, 0);
-    mCollider.func_ov000_020a47a0(this, &gMHoleColliderParams, 0);
-    mCollider.func_ov000_020a46bc();
+    mCollider.SetupCollider(this, &gMHoleColliderParams, 0);
+    mCollider.AddToColliderList();
     mPitchOffset = 0;
     mWaveAngle = 0;
     mWaveAmplitude = 0;
@@ -313,8 +313,8 @@ s32 MHole::Release() {
 }
 
 void FlagContact(UnkStruct_020a4820 *ownerCollider, UnkStruct_020a4820 *otherCollider) {
-    MHole *owner = (MHole *) ownerCollider->mUnk_04;
-    Unk021894a8A *touching = (Unk021894a8A *) otherCollider->mUnk_04;
+    MHole *owner = (MHole *) ownerCollider->mOwner;
+    Unk021894a8A *touching = (Unk021894a8A *) otherCollider->mOwner;
     if (touching->mUnk_11c != 1) {
         return;
     }

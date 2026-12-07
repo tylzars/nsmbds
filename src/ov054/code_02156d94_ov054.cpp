@@ -51,7 +51,7 @@ BOOL UnkStruct_0216d4f0::func_ov054_02156f44() {
             }
             if (mUnk_408 != 0) {
                 UnkStruct_02039208 v2(mPos.x, mPos.y, 0);
-                func_ov000_020a0b64(0x42, 0xb, &v2, 0, 0, 0);
+                CreateWithStartValues(0x42, 0xb, &v2, 0, 0, 0);
                 if (mUnk_3fc != 0) {
                     mUnk_3fc = mUnk_3fc - 1;
                 }
@@ -68,7 +68,7 @@ BOOL UnkStruct_0216d4f0::func_ov054_02156f44() {
             }
             if (mUnk_408 != 0) {
                 UnkStruct_02039208 v3(mPos.x, mPos.y, 0);
-                func_ov000_020a0b64(0x42, (mUnk_404 << 4) | 4, &v3, 0, 0, 0);
+                CreateWithStartValues(0x42, (mUnk_404 << 4) | 4, &v3, 0, 0, 0);
                 if (mUnk_3fc != 0) {
                     mUnk_3fc = mUnk_3fc - 1;
                 }

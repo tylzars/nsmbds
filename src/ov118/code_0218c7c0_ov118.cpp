@@ -51,11 +51,11 @@ Process *func_ov118_0218cf00(void) {
 }
 
 void func_ov118_0218cdb4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
-    UnkStruct_0218fc44 *v1 = (UnkStruct_0218fc44 *) a->mUnk_04;
+    UnkStruct_0218fc44 *v1 = (UnkStruct_0218fc44 *) a->mOwner;
     if (v1->mEnabled == 0) {
         return;
     }
-    if (b->mUnk_04->mGroup != 1) {
+    if (b->mOwner->mGroup != 1) {
         return;
     }
     if (GetSlotCount() == 1) {
@@ -160,8 +160,8 @@ s32 UnkStruct_0218fc44::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
-    mCollider.func_ov000_020a47a0(this, &data_ov118_0218fa70, 0);
-    mCollider.func_ov000_020a46bc();
+    mCollider.SetupCollider(this, &data_ov118_0218fa70, 0);
+    mCollider.AddToColliderList();
     if ((data_ov000_020ca2cc.mUnk_00 & gFlags) != 0) {
         mBitSet = 1;
         mPrevBitSet = 1;

@@ -54,9 +54,9 @@ s32 UnkStruct_021291d0::TryInitOnCreate() {
     }
     mPartQuadBarLength = 0;
     mHasSlotContact = 0;
-    mBounds.func_ov000_020ab81c((ReactiveObject *) this, -0x10000, mPartQuadBarLength, 0xf000, 0, FlagSameSlotContact,
-                                0, 0, 0, 0, 0);
-    mBounds.func_ov000_020ab3b4();
+    mBounds.InitWithBounds((ReactiveObject *) this, -0x10000, mPartQuadBarLength, 0xf000, 0, FlagSameSlotContact, 0, 0,
+                           0, 0, 0);
+    mBounds.AddToList();
     mPartQuadBar.SetupLengthAndParts(mPartQuadBarLength, 0, 0, 0, 1, 0);
     SetCurrentFunc(&UnkStruct_021291d0::AdvanceGrowPartQuadBarLength, 0);
     return 1;
@@ -76,7 +76,7 @@ s32 UnkStruct_021291d0::DrawObject() {
 
 s32 UnkStruct_021291d0::AdvanceOnExecute() {
     AdvanceCurrentFuncOrDefault(0);
-    mBounds.func_ov000_020ab2cc();
+    mBounds.RefreshBounds();
     mHasSlotContact = 0;
     return 1;
 }

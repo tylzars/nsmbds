@@ -132,7 +132,7 @@ void UnkStruct_0215d25c::ResolveContactWithPlayer(UnkStruct_020a4820 *a, Reactiv
 
 void UnkStruct_0215d25c::ReactToStomp() {
     func_ov054_0215de14();
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
 }
 
 void UnkStruct_0215d25c::ReactToPowerThreeContact() {
@@ -147,7 +147,7 @@ void UnkStruct_0215d25c::ReactToGroundPoundDive() {
 
 void UnkStruct_0215d25c::ReactToProjectile() {
     mFacing = mContactSide;
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     if (mScoreKind == 0) {
         AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     } else if (mScoreKind == 1) {
@@ -185,7 +185,7 @@ s32 UnkStruct_0215d25c::ReactToHazard() {
 }
 
 void UnkStruct_0215d25c::StartKnockedUpward() {
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
     StartDefeatedFlight(0, 0x2000, -0x300, 0);
     func_ov054_0215de14();
 }
@@ -458,8 +458,8 @@ s32 UnkStruct_0215d25c::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     mUnk_1d0.SetBoundsFromObject(this, &data_ov054_0216c1f0, &data_ov054_0216c1fc, &data_ov054_0216c208, 0);
-    mCollider.func_ov000_020a47a0(this, &data_ov054_0216c214, 0);
-    mCollider.func_ov000_020a46bc();
+    mCollider.SetupCollider(this, &data_ov054_0216c214, 0);
+    mCollider.AddToColliderList();
     mEndBoundsSize.mUnk_04 = 0x10;
     mEndBoundsSize.mUnk_08 = 0x28;
     mBoundsOffset.mUnk_04 = 0;

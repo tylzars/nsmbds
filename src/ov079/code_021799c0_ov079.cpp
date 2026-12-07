@@ -75,17 +75,17 @@ void Moray::NotifyEndRequested() {}
 
 s32 Moray::Release() {
     if (mKind == 2) {
-        mFirstPartCollider.func_ov000_020a4658();
-        mSecondPartCollider.func_ov000_020a4658();
-        mThirdPartCollider.func_ov000_020a4658();
-        mFourthPartCollider.func_ov000_020a4658();
-        mFifthPartCollider.func_ov000_020a4658();
-        mSixthPartCollider.func_ov000_020a4658();
-        mFirstSegmentCollider.func_ov000_020a4658();
-        mSecondSegmentCollider.func_ov000_020a4658();
-        mThirdSegmentCollider.func_ov000_020a4658();
-        mFourthSegmentCollider.func_ov000_020a4658();
-        mFifthSegmentCollider.func_ov000_020a4658();
+        mFirstPartCollider.RemoveFromColliderList();
+        mSecondPartCollider.RemoveFromColliderList();
+        mThirdPartCollider.RemoveFromColliderList();
+        mFourthPartCollider.RemoveFromColliderList();
+        mFifthPartCollider.RemoveFromColliderList();
+        mSixthPartCollider.RemoveFromColliderList();
+        mFirstSegmentCollider.RemoveFromColliderList();
+        mSecondSegmentCollider.RemoveFromColliderList();
+        mThirdSegmentCollider.RemoveFromColliderList();
+        mFourthSegmentCollider.RemoveFromColliderList();
+        mFifthSegmentCollider.RemoveFromColliderList();
     }
     return TRUE;
 }

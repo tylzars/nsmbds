@@ -395,10 +395,10 @@ void UnkStruct_0216e058::func_ov054_0215c3f4() {
     v1.mUnk_10 = func_ov054_0215c184;
     v1.mUnk_14 = (Unk020abcfcFn) func_ov054_0215c368;
     v1.mUnk_18 = (Unk020abcfcFn) func_ov054_0215bfd0;
-    mUnk_70c.func_ov000_020ab7b8(this, &v1, 0, 0, &mScale);
+    mUnk_70c.InitFromRecord(this, &v1, 0, 0, &mScale);
     mUnk_70c.mUnk_60 = 0x40000;
     mUnk_70c.mUnk_6b = 16;
-    mUnk_70c.func_ov000_020ab3b4();
+    mUnk_70c.AddToList();
 }
 
 void func_ov054_0215c368(UnkStruct_0216e058 *a, SlotPlayer *b) {
@@ -555,22 +555,22 @@ BOOL UnkStruct_0216e058::AdvanceNormalState() {
             func_020200d4((s8) v1, 10);
             AddTransientToPool(0x16, &mPos, 0, 0, mOwnerSlot, v5 | v2);
             StartSoundId(0x177, &mPos);
-            mUnk_70c.func_ov000_020ab350();
+            mUnk_70c.RemoveFromList();
             mUnk_648 = 1;
             RequestEndAndAdjustEntry(1);
             return 1;
         } else {
-            mUnk_70c.func_ov000_020ab2cc();
+            mUnk_70c.RefreshBounds();
         }
     } else {
         mUnk_647 = mUnk_647 - 1;
         if (mUnk_605 == 0) {
-            mUnk_70c.func_ov000_020ab2cc();
+            mUnk_70c.RefreshBounds();
             if (mUnk_647 == 0) {
                 mVelocity.x = mUnk_61c;
             }
         } else {
-            mUnk_70c.func_ov000_020ab350();
+            mUnk_70c.RemoveFromList();
             if (mUnk_647 == 0) {
                 func_ov054_0215c3f4();
             }
@@ -703,7 +703,7 @@ s32 UnkStruct_0216e058::DrawObject() {
 void UnkStruct_0216e058::NotifyEndRequested() {}
 
 s32 UnkStruct_0216e058::Release() {
-    mUnk_70c.func_ov000_020ab350();
+    mUnk_70c.RemoveFromList();
     if (mUnk_648 == 0 && mUnk_64c != 0) {
         Process *v1 = func_0204d6a8(mUnk_64c);
         if (v1 != 0) {

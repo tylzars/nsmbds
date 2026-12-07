@@ -99,7 +99,7 @@ void UnkStruct_ov056_021726c0::ResolveContactWithPlayer(UnkStruct_020a4820 *a, R
 }
 
 void UnkStruct_ov056_021726c0::ReactToStomp() {
-    mCollider.func_ov000_020a4658();
+    mCollider.RemoveFromColliderList();
 }
 
 void UnkStruct_ov056_021726c0::func_ov056_02173880(s32 a) {
@@ -482,8 +482,8 @@ s32 UnkStruct_ov056_021726c0::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     mUnk_1d0.SetBoundsFromObject(this, &data_ov056_021752c0, 0, &data_ov056_021752cc, 0);
-    mCollider.func_ov000_020a47a0(this, &data_ov056_021752d8, 0);
-    mCollider.func_ov000_020a46bc();
+    mCollider.SetupCollider(this, &data_ov056_021752d8, 0);
+    mCollider.AddToColliderList();
     mUnk_4a0.mUnk_04 = 0;
     mUnk_4a0.mUnk_08 = 0xe000;
     mUnk_4ac.mUnk_04 = 0;

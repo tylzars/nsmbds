@@ -314,7 +314,7 @@ BOOL UnkStruct_02151d88::AdvanceDefeatedFlightState() {
         StartSoundId(0x171, &partPos);
         mIsBrokenApart = 1;
         mEndTimer = 600;
-        mBounds.func_ov000_020ab350();
+        mBounds.RemoveFromList();
         mDefeated = 1;
     } else if (mCurrentFuncStep != -1) {
         mTopPartAngle.mUnk_08 = mTopPartAngle.mUnk_08 + 0x1000;
@@ -492,12 +492,12 @@ s32 UnkStruct_02151d88::TryInitOnCreate() {
     mBoundsScale.x = mScale.x;
     mBoundsScale.y = mScale.y;
     mBoundsScale.z = mScale.z;
-    mBounds.func_ov000_020ab7b8(this, &mBoundsRecord, 0, 0, &mBoundsScale);
+    mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mBoundsScale);
     if (mKind != 0) {
         mBounds.mUnk_60 = 0x80000;
         mBounds.mUnk_6b = 16;
     }
-    mBounds.func_ov000_020ab3b4();
+    mBounds.AddToList();
     SetCurrentFunc(&gAdvanceCreateOrBreakApartFunc);
     return 1;
 }
@@ -505,7 +505,7 @@ s32 UnkStruct_02151d88::TryInitOnCreate() {
 s32 UnkStruct_02151d88::AdvanceOnExecute() {
     AdvanceCurrentFuncOrDefault();
     AdvancePulseScale();
-    mBounds.func_ov000_020ab2cc();
+    mBounds.RefreshBounds();
     if (mIsBrokenApart == 0) {
         RequestEndIfOutOfBounds(0);
     }
@@ -600,6 +600,6 @@ s32 UnkStruct_02151d88::DrawObject() {
 void UnkStruct_02151d88::NotifyEndRequested() {}
 
 s32 UnkStruct_02151d88::Release() {
-    mBounds.func_ov000_020ab350();
+    mBounds.RemoveFromList();
     return 1;
 }
