@@ -428,8 +428,8 @@ data_0208b668 kind:bss addr:0x0208b668
 data_0208b66c kind:bss addr:0x0208b66c
 data_0208b670 kind:bss addr:0x0208b670
 data_0208b674 kind:bss addr:0x0208b674
-data_0208b678 kind:bss addr:0x0208b678
-data_0208b684 kind:bss addr:0x0208b684
+@1096 kind:bss addr:0x0208b678 local
+@1097 kind:bss(size=0xc) addr:0x0208b684 local
 data_0208b690 kind:bss addr:0x0208b690
 data_0208b694 kind:bss addr:0x0208b694
 gTouch kind:bss addr:0x0208b698
