@@ -21,7 +21,7 @@
 u8 data_0203d2ac = 1;
 u16 gRequestedObjectId = 0x181;
 
-UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
+inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
 #pragma thumb on
 UnkStruct_0203d2d0::UnkStruct_0203d2d0() {

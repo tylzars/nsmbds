@@ -1044,7 +1044,7 @@ _Z26SetFlatItemIndexAndEntryIdhi kind:function(arm,size=0x60) addr:0x0201e864
 _Z13func_0201e8c4P12Unk0201e1d4C kind:function(arm,size=0x80) addr:0x0201e8c4
 _Z13func_0201e944iii kind:function(arm,size=0x2ec) addr:0x0201e944
 _Z13func_0201ec30j kind:function(arm,size=0x34) addr:0x0201ec30
-__arraydtor$2784 kind:function(arm,size=0x24) addr:0x0201ec64
+__arraydtor$1323 kind:function(arm,size=0x24) addr:0x0201ec64 local
 _Z13func_0201ec88j kind:function(arm,size=0x84) addr:0x0201ec88
 _Z13func_0201ed0cj kind:function(arm,size=0x2c) addr:0x0201ed0c
 _Z13func_0201ed38j kind:function(arm,size=0x18) addr:0x0201ed38
@@ -1327,8 +1327,8 @@ _Z13func_0202486cv kind:function(thumb,size=0x70) addr:0x0202486c
 _Z13func_020248dcv kind:function(thumb,size=0x28) addr:0x020248dc
 _Z9UploadOamv kind:function(thumb,size=0x98) addr:0x02024904
 _Z13func_0202499cv kind:function(thumb,size=0x40) addr:0x0202499c
-_ZN18UnkStruct_0203d2d0D1Ev kind:function(arm,size=0x2c) addr:0x020249dc
-_ZN18UnkStruct_0203d2d0D0Ev kind:function(arm,size=0x34) addr:0x02024a08
+_ZN18UnkStruct_0203d2d0D1Ev kind:function(arm,size=0x2c) addr:0x020249dc weak
+_ZN18UnkStruct_0203d2d0D0Ev kind:function(arm,size=0x34) addr:0x02024a08 weak
 _ZN18UnkStruct_02024a9013func_0200e510Ev kind:function(thumb,size=0x38) addr:0x02024a3c
 _ZN18UnkStruct_02024a90D0Ev kind:function(thumb,size=0x1c) addr:0x02024a74
 _ZN18UnkStruct_02024a90D1Ev kind:function(thumb,size=0x14) addr:0x02024a90
@@ -1407,11 +1407,11 @@ __sinit_02025bf8 kind:function(arm,size=0x34) addr:0x02025bf8
 __sinit_code_020141b8.cpp kind:function(arm,size=0x44) addr:0x02025c2c local
 __sinit_02025c70 kind:function(arm,size=0x34) addr:0x02025c70
 __sinit_02025ca4 kind:function(arm,size=0x1d8) addr:0x02025ca4
-__sinit_02025e7c kind:function(arm,size=0x50) addr:0x02025e7c
-__sinit_code_02021108.cpp kind:function(arm,size=0x48) addr:0x02025ecc
+__sinit_code_0201df90.cpp kind:function(arm,size=0x50) addr:0x02025e7c local
+__sinit_code_02021108.cpp kind:function(arm,size=0x48) addr:0x02025ecc local
 __sinit_code_02021514.cpp kind:function(arm,size=0x4) addr:0x02025f14 local
 __sinit_code_02023f04.cpp kind:function(arm,size=0x38) addr:0x02025f18 local
-__sinit_code_020249dc.cpp kind:function(arm,size=0xc4) addr:0x02025f50
+__sinit_code_020249dc.cpp kind:function(arm,size=0xc4) addr:0x02025f50 local
 __sinit_code_02043380.cpp kind:function(arm,size=0x5c) addr:0x02026014
 __sinit_code_0204430c.cpp kind:function(arm,size=0x4) addr:0x02026070
 __sinit_code_02044cc8.cpp kind:function(arm,size=0x48) addr:0x02026074
@@ -1445,8 +1445,8 @@ gGlyphMasks kind:data(any) addr:0x020267cc
 data_020267d4 kind:data(any) addr:0x020267d4
 gGlyphCodes kind:data(word[194]) addr:0x020267dc
 data_02026ae4 kind:data(any) addr:0x02026ae4
-data_02026af8 kind:data(any) addr:0x02026af8
-data_02026bb4 kind:data(any) addr:0x02026bb4
+data_02026af8 kind:data(word[47]) addr:0x02026af8
+data_02026bb4 kind:data(word[47]) addr:0x02026bb4
 data_02026c70 kind:data(word) addr:0x02026c70
 data_02026c74 kind:data(any) addr:0x02026c74
 data_02026c80 kind:data(word[18]) addr:0x02026c80
@@ -1466,11 +1466,11 @@ __sinit__ kind:data(word) addr:0x02039170
 .p__sinit_code_020141b8.cpp kind:data(word) addr:0x02039190 local
 .p__sinit_02025c70 kind:data(word) addr:0x02039194
 .p__sinit_02025ca4 kind:data(word) addr:0x02039198
-.p__sinit_02025e7c kind:data(word) addr:0x0203919c
-.p__sinit_02025ecc kind:data(word) addr:0x020391a0
+.p__sinit_code_0201df90.cpp kind:data(word) addr:0x0203919c local
+.p__sinit_code_02021108.cpp kind:data(word) addr:0x020391a0 local
 .p__sinit_code_02021514.cpp kind:data(word) addr:0x020391a4 local
 .p__sinit_code_02023f04.cpp kind:data(word) addr:0x020391a8 local
-.p__sinit_02025f50 kind:data(word) addr:0x020391ac
+.p__sinit_code_020249dc.cpp kind:data(word) addr:0x020391ac local
 .p__sinit_02026014 kind:data(word) addr:0x020391b0
 .p__sinit_02026070 kind:data(word) addr:0x020391b4
 .p__sinit_02026074 kind:data(word) addr:0x020391b8
@@ -1766,7 +1766,7 @@ _ZTV18UnkStruct_0201c0f4 kind:data(any) addr:0x0203c6a0
 data_0203c6bc kind:data(any) addr:0x0203c6bc
 data_0203c6c0 kind:data(any) addr:0x0203c6c0
 data_0203c6c4 kind:data(any) addr:0x0203c6c4
-data_0203c6dc kind:data(any) addr:0x0203c6dc
+data_0203c6dc kind:data(word[88]) addr:0x0203c6dc
 data_0203c83c kind:data(any) addr:0x0203c83c
 data_0203c840 kind:data(any) addr:0x0203c840
 data_0203c848 kind:data(any) addr:0x0203c848
@@ -1811,7 +1811,7 @@ data_0203d230 kind:data(byte[122]) addr:0x0203d230
 data_0203d2ac kind:data(byte[1]) addr:0x0203d2ac
 gRequestedObjectId kind:data(byte[2]) addr:0x0203d2b0
 _ZTV18UnkStruct_02024a90 kind:data(any) addr:0x0203d2b4
-_ZTV18UnkStruct_0203d2d0 kind:data(any) addr:0x0203d2c8
+_ZTV18UnkStruct_0203d2d0 kind:data(word[20]) addr:0x0203d2c8
 gNextObjectId kind:data(any) addr:0x0203d318
 data_0203d31c kind:data(any) addr:0x0203d31c
 data_0203d320 kind:data(any) addr:0x0203d320
