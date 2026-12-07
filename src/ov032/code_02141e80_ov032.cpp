@@ -178,12 +178,15 @@ BOOL VPakkun::func_ov032_021433c4() {
 void VPakkun::func_ov032_02143324() {
     Vector v1(mUnk_4a4);
     u8 v2;
+    u8 v4;
     if ((mUnk_598 & 2) != 0) {
         v2 = mUnk_598 & 1;
-        v2 |= (u8) (mFacing << 1);
+        v4 = mFacing << 1;
+        v2 |= v4;
     } else {
         v2 = mFacing;
-        v2 |= (u8) (mUnk_597 << 1);
+        v4 = mUnk_597 << 1;
+        v2 |= v4;
     }
     Vector v3(0x1e99, 0x1e99, 0x1e99);
     AddDiagonalProjectile(v1, v2, &v3);
