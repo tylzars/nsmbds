@@ -7,18 +7,6 @@
 #include "main/code_02016e98.h"
 #include "main/code_020030d8.h"
 
-struct Unk02159fd4A {
-    /* 0 */ s16 x;
-    /* 2 */ s16 y;
-
-    Unk02159fd4A() {}
-    Unk02159fd4A(const Unk02159fd4A &a) {
-        x = a.x;
-        y = a.y;
-    }
-    ~Unk02159fd4A() {}
-};
-
 class OpponentSearchScreen;
 
 class SlidingButton {

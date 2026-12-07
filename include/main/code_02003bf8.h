@@ -13,6 +13,13 @@ class Vector;
 struct Unk02003bf8D {
     /* 0 */ s16 x;
     /* 2 */ s16 y;
+
+    Unk02003bf8D() {}
+    Unk02003bf8D(const Unk02003bf8D &a) {
+        x = a.x;
+        y = a.y;
+    }
+    ~Unk02003bf8D() {}
 };
 
 struct Unk02003bf8B {

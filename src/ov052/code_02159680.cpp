@@ -474,19 +474,19 @@ void CoinIcons::DrawIcons(PlayerPanel *panel) {
     s32 goalCount = GetGoalCount();
     s32 scaleOffset = 0;
     s32 i;
-    Unk02159fd4A iconPosition;
+    Unk02003bf8D iconPosition;
     const CoinIconsLayout *layout = &gCoinIconsLayoutByCharacter[panel->mCharacter];
     if (mRowIndex == 1) {
         Unk02003bf8D markerPosition;
         func_0200429c(&markerPosition, layout->mMarkerIndex);
-        iconPosition = *(Unk02159fd4A *) &markerPosition;
+        iconPosition = markerPosition;
         AddMainOamEntriesWithScale(gCoinIconsOamEntries[1], iconPosition.x, iconPosition.y, scaleOffset, 0, 0,
                                    &mIconScales[0], 0, 0, 0);
         scaleOffset++;
     }
     for (i = 0; i < goalCount; i++) {
         if ((mShownIconBits >> i) & 1) {
-            iconPosition = *(Unk02159fd4A *) &mIconPositions[mRowIndex][i];
+            iconPosition = *(Unk02003bf8D *) &mIconPositions[mRowIndex][i];
             iconPosition.x += mIconOffsetX[i];
             AddMainOamEntriesWithScale(gCoinIconsOamEntries[0], iconPosition.x, iconPosition.y, 0, 0, 0,
                                        &mIconScales[scaleOffset + i], 0, 0, 0);

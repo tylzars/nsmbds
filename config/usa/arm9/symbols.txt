@@ -1491,12 +1491,12 @@ data_02039678 kind:data(any) addr:0x02039678
 data_0203967c kind:data(any) addr:0x0203967c
 _ZTV18UnkStruct_020031f0 kind:data(any) addr:0x02039684
 data_0203968c kind:data(word[18]) addr:0x0203968c
-@1143 kind:data(any) addr:0x020396d4 local
+@1159 kind:data(any) addr:0x020396d4 local
 @1348 kind:data(any) addr:0x020396dc local
 @1317 kind:data(any) addr:0x020396e4 local
 @1082 kind:data(any) addr:0x020396ec local
-@1149 kind:data(any) addr:0x020396f4 local
-@1137 kind:data(any) addr:0x020396fc local
+@1165 kind:data(any) addr:0x020396f4 local
+@1153 kind:data(any) addr:0x020396fc local
 @1245 kind:data(any) addr:0x02039704 local
 gFirstMarkerEntry kind:data(any) addr:0x0203970c
 gSecondMarkerFirstEntry kind:data(any) addr:0x02039714
