@@ -19,8 +19,6 @@
 #pragma thumb on
 UnkStruct_02023a8c::~UnkStruct_02023a8c() {}
 
-UnkStruct_02023a8c::UnkStruct_02023a8c() {}
-
 void UnkStruct_02023a8c::UpdateFade() {
     s32 a = mUnk_04;
     func_02023934();
@@ -93,8 +91,6 @@ void UnkStruct_02023a8c::func_02023934() {
 }
 
 UnkStruct_02023920::~UnkStruct_02023920() {}
-
-UnkStruct_02023920::UnkStruct_02023920() {}
 
 void UnkStruct_02023920::UpdateFade() {
     s32 a = mUnk_04;
