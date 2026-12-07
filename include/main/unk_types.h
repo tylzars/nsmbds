@@ -424,8 +424,8 @@ extern Unk02087710 *data_02087710;
 
 extern s32 data_ov000_020cc2c4;
 
-typedef struct Unk020dbbb0 Unk020dbbb0;
-extern Unk020dbbb0 *data_ov009_020dbbac;
+typedef struct TitleSequence TitleSequence;
+extern TitleSequence *data_ov009_020dbbac;
 
 extern s32 gProgressMarkerCount;
 

@@ -14,84 +14,84 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 Unk0204c9a4W data_ov009_020db0b0 = {{func_ov009_020d8fb4, 0x138, 0x12f}, func_ov009_020d8cb0};
 
 Process *func_ov009_020d8fb4(void) {
-    return new UnkStruct_020d8c50();
+    return new SHana();
 }
 
 const s32 data_ov009_020d9928[2] = {0xb1d9c, 0x130d9c};
 
-s32 UnkStruct_020d8c50::TryInitOnCreate() {
+s32 SHana::TryInitOnCreate() {
     return func_v13(0x80, data_0208b720);
 }
 
-void func_ov009_020d8f1c(UnkStruct_020d8c50 *a) {
+void func_ov009_020d8f1c(SHana *a) {
     a->mPos.x = data_ov009_020d9928[a->mUnk_08];
     a->mPos.y = -0xa0000;
     a->mPos.z = -0xc8000;
     a->mScale.x = 0x1000;
     a->mScale.y = 0x1000;
     a->mScale.z = 0x1000;
-    a->mUnk_120.StartAnimation(0, 0, 0x1000, 0);
-    a->mUnk_1cc = NULL;
+    a->mSHanaNsbmdAndNsbca.StartAnimation(0, 0, 0x1000, 0);
+    a->mTriggerObject = NULL;
 }
 
-s32 UnkStruct_020d8c50::TryCreateModelsOrLocateTex() {
+s32 SHana::TryCreateModelsOrLocateTex() {
     if (mUnk_08 == 0) {
         void *v1 = FindSlotFileData(0x5c7);
         void *v2 = FindSlotFileData(0x5c6);
-        if (!mUnk_120.TryInitModelAndAnm((NNSG3dResFileHeader *) v1, v2, 0, 0, 0)) {
+        if (!mSHanaNsbmdAndNsbca.TryInitModelAndAnm((NNSG3dResFileHeader *) v1, v2, 0, 0, 0)) {
             return FALSE;
         }
     } else {
         void *v1 = FindSlotFileData(0x5c8);
         void *v2 = FindSlotFileData(0x5c6);
-        if (!mUnk_120.TryInitModelAndAnm((NNSG3dResFileHeader *) v1, v2, 0, 0, 0)) {
+        if (!mSHanaNsbmdAndNsbca.TryInitModelAndAnm((NNSG3dResFileHeader *) v1, v2, 0, 0, 0)) {
             return FALSE;
         }
     }
     return TRUE;
 }
 
-s32 UnkStruct_020d8c50::Release() {
+s32 SHana::Release() {
     return TRUE;
 }
 
-void UnkStruct_020d8c50::NotifyEndRequested() {}
+void SHana::NotifyEndRequested() {}
 
-s32 UnkStruct_020d8c50::DrawObject() {
+s32 SHana::DrawObject() {
     UnkStruct_02039208 v1(mPos);
-    v1.x = v1.x - mCreator->mUnk_044;
+    v1.x = v1.x - mCreator->mScrollOffset;
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    mUnk_120.mUnk_60 = data_0208b6e8;
-    mUnk_120.DrawWithScale(&mScale);
+    mSHanaNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
+    mSHanaNsbmdAndNsbca.DrawWithScale(&mScale);
     return TRUE;
 }
 
-s32 UnkStruct_020d8c50::AdvanceOnExecute() {
-    UnkStruct_020cc4ec v1 = mCreator->mUnk_0ec;
-    if (v1.mUnk_00 == 0) {
+s32 SHana::AdvanceOnExecute() {
+    BackgroundPriority v1 = mCreator->mBackgroundPriority;
+    if (v1.mBackgroundTwoInFront == 0) {
         mPos.z = -0xc8000;
     } else {
         mPos.z = 0xc8000;
     }
-    mUnk_120.mUnk_90.func_0201feb8();
-    switch (mUnk_120.mUnk_a4) {
+    mSHanaNsbmdAndNsbca.mUnk_90.func_0201feb8();
+    switch (mSHanaNsbmdAndNsbca.mUnk_a4) {
         case 1:
         case 2:
-            if (mUnk_120.mUnk_90.func_0201fe34()) {
-                mUnk_120.StartAnimation(0, 0, 0x1000, 0);
-                mUnk_1cc = NULL;
+            if (mSHanaNsbmdAndNsbca.mUnk_90.func_0201fe34()) {
+                mSHanaNsbmdAndNsbca.StartAnimation(0, 0, 0x1000, 0);
+                mTriggerObject = NULL;
             }
             break;
     }
     return TRUE;
 }
 
-void func_ov009_020d8cf4(UnkStruct_020d8c50 *a, UnkStruct_020a0edc *b, s32 c) {
-    if (b == a->mUnk_1cc && c == a->mUnk_120.mUnk_a4) {
+void func_ov009_020d8cf4(SHana *a, UnkStruct_020a0edc *b, s32 c) {
+    if (b == a->mTriggerObject && c == a->mSHanaNsbmdAndNsbca.mUnk_a4) {
         return;
     }
-    a->mUnk_1cc = b;
-    a->mUnk_120.StartAnimation(c, 0x40000000, 0x1000, 0);
+    a->mTriggerObject = b;
+    a->mSHanaNsbmdAndNsbca.StartAnimation(c, 0x40000000, 0x1000, 0);
 }
 
 BOOL func_ov009_020d8cb0(void) {

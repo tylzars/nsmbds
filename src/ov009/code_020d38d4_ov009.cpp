@@ -43,10 +43,10 @@ static inline void func_ov009_020daaec_inline2(s32 a, const UnkStruct_02039208 &
 Unk0204c9a4V data_ov009_020daadc = {func_ov009_020d3d74, 0x143, 3};
 
 Process *func_ov009_020d3d74(void) {
-    return new UnkStruct_020daaec();
+    return new OrthographicCamera();
 }
 
-s32 UnkStruct_020daaec::TryInitOnCreate() {
+s32 OrthographicCamera::TryInitOnCreate() {
     data_ov000_020caa3c = 0x1000;
     MTX_Identity43_(&data_ov000_020caa54);
     mCamUp.x = 0;
@@ -75,7 +75,7 @@ s32 UnkStruct_020daaec::TryInitOnCreate() {
     return 1;
 }
 
-s32 UnkStruct_020daaec::DrawObject() {
+s32 OrthographicCamera::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3i_LookAt_(func_ov009_020d3a94_inline(&mCamPos), func_ov009_020d3a94_inline(&mCamUp),
                 func_ov009_020d3a94_inline(&mCamTarget), 1, &mUnk_9c);
@@ -90,7 +90,7 @@ s32 UnkStruct_020daaec::DrawObject() {
     return UnkStruct_020a3a5c::DrawObject();
 }
 
-s32 UnkStruct_020daaec::AdvanceOnExecute() {
+s32 OrthographicCamera::AdvanceOnExecute() {
     NNS_G3dGeFlushBuffer();
     UnkStruct_02039208 w;
     w.x = 0;
@@ -104,7 +104,7 @@ s32 UnkStruct_020daaec::AdvanceOnExecute() {
     return 1;
 }
 
-void UnkStruct_020daaec::SetOrthoProjection(s32 a, s32 b, s32 c, s32 d) {
+void OrthographicCamera::SetOrthoProjection(s32 a, s32 b, s32 c, s32 d) {
     G3i_OrthoW_(a, b, c, d, 0x1000, 0x800000, 0x80000, 1, 0);
     G3i_OrthoW_(a, b, c, d, 0x1000, 0x800000, 0x80000, 0, &data_027e00d0);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0x50;

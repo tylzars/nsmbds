@@ -85,12 +85,12 @@ void SLogo::func_ov009_020d89c4() {
     mUnk_1c0 = mUnk_1c0 + 0x100;
     if (mUnk_1c0 >= 0x2000) {
         mUnk_1c0 = 0x1fff;
-        if (mCreator->mUnk_905 == 0) {
+        if (mCreator->mAlternateSequence == 0) {
             mCreator->SetState(0x16);
         } else {
             mCreator->SetState(0x14);
         }
-        mCreator->mUnk_048.mUnk_78 = 1;
+        mCreator->mLogo.mExtraLayersShown = 1;
         SetState(2);
     }
     NNS_G3dMdlSetMdlAlphaAll(mSLogoNsbmd.mUnk_58, mUnk_1c0 >> 8);

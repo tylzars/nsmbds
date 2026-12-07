@@ -24,10 +24,10 @@ const Unk020d98f4 data_ov009_020d98f4[5] = {
 Kinoji *data_ov009_020dc164;
 
 Unk020d7d24Fn data_ov009_020dc168[4] = {
-    &UnkStruct_020d7d24::func_ov009_020d8400,
-    &UnkStruct_020d7d24::func_ov009_020d8360,
-    &UnkStruct_020d7d24::func_ov009_020d813c,
-    &UnkStruct_020d7d24::func_ov009_020d7f48,
+    &KinojiEntry::StartJumpAfterFrames,
+    &KinojiEntry::AdvanceJumpToTarget,
+    &KinojiEntry::AdvanceRandomMotion,
+    &KinojiEntry::AdvanceTowardPoint,
 };
 
 void func_ov009_020d88c8(s32 *a, s32 b, s16 c) {
@@ -50,11 +50,11 @@ Kinoji::Kinoji() {
 
 Kinoji::~Kinoji() {}
 
-UnkStruct_020d7d24::UnkStruct_020d7d24() {
+KinojiEntry::KinojiEntry() {
     mState = 0;
 }
 
-UnkStruct_020d7d24::~UnkStruct_020d7d24() {}
+KinojiEntry::~KinojiEntry() {}
 
 s32 Kinoji::TryInitOnCreate() {
     if (!func_v13(0x80, data_0208b720)) {
@@ -116,13 +116,13 @@ BOOL LoadKinojiFiles(void) {
     return TRUE;
 }
 
-void UnkStruct_020d7d24::AdvanceState() {
+void KinojiEntry::AdvanceState() {
     if (data_ov009_020dc168[mState]) {
         (this->*data_ov009_020dc168[mState])();
     }
 }
 
-void UnkStruct_020d7d24::func_ov009_020d8400() {
+void KinojiEntry::StartJumpAfterFrames() {
     if (data_ov009_020dc164->mCreator->mState != 5) {
         return;
     }
@@ -134,13 +134,13 @@ void UnkStruct_020d7d24::func_ov009_020d8400() {
     mMotionQuadraticCoefficient = 0x10;
     mWaitFrames = 0;
     StartMotion(1, 0x87);
-    const Unk020d98f4 *v1 = &data_ov009_020d98f4[mTableIndex];
-    mUnk_20 = v1->mUnk_06 << 12;
+    const Unk020d98f4 *tableRow = &data_ov009_020d98f4[mTableIndex];
+    mUnk_20 = tableRow->mUnk_06 << 12;
 }
 
-void UnkStruct_020d7d24::func_ov009_020d8360() {
-    const Unk020d98f4 *v1 = &data_ov009_020d98f4[mTableIndex];
-    func_020437a4(&mPos.x, v1->mTargetX << 12, 0xa000, 0x4cd);
+void KinojiEntry::AdvanceJumpToTarget() {
+    const Unk020d98f4 *tableRow = &data_ov009_020d98f4[mTableIndex];
+    func_020437a4(&mPos.x, tableRow->mTargetX << 12, 0xa000, 0x4cd);
     if (AdvanceVerticalMotion()) {
         mState = 2;
         mMotionQuadraticCoefficient = 0x29;
@@ -152,7 +152,7 @@ void UnkStruct_020d7d24::func_ov009_020d8360() {
     mMotionFrames = mMotionFrames + 1;
 }
 
-void UnkStruct_020d7d24::func_ov009_020d813c() {
+void KinojiEntry::AdvanceRandomMotion() {
     switch (mMotionKind) {
         case 0:
             if (AdvanceVerticalMotion() && mMotionFrames > 0x1e) {
@@ -166,9 +166,9 @@ void UnkStruct_020d7d24::func_ov009_020d813c() {
             }
             break;
         case 2: {
-            s32 v1 = mDirectionSign * 0x4cd;
-            func_ov009_020d88c8(&mPos.x, v1, mAngle);
-            func_ov009_020d8870(&mPos.y, v1, mAngle);
+            s32 distancePerCall = mDirectionSign * 0x4cd;
+            func_ov009_020d88c8(&mPos.x, distancePerCall, mAngle);
+            func_ov009_020d8870(&mPos.y, distancePerCall, mAngle);
             ClampPosYToArea();
             if (mMotionFrames > 0x19) {
                 StartRandomMotion(0, 1, 0x11f, 0);
@@ -200,17 +200,17 @@ void UnkStruct_020d7d24::func_ov009_020d813c() {
     mMotionFrames = mMotionFrames + 1;
 }
 
-void UnkStruct_020d7d24::func_ov009_020d7f48() {
+void KinojiEntry::AdvanceTowardPoint() {
     if (mMotionKind == 4) {
         if (func_020433f8(&mAngle, 0x1000, 0x222)) {
             if (func_020433f8(&mUnk_06, mUnk_08, 0x500)) {
                 mUnk_08 *= -1;
             }
             if (mWaitFrames > mWaitLimit) {
-                s32 v2;
-                UnkStruct_020d7d24 *v1 = data_ov009_020dc164->mEntries;
-                for (v2 = 0; v2 < 5; v2++, v1++) {
-                    if (v1->mState == 2) {
+                s32 entryIndex;
+                KinojiEntry *entryPtr = data_ov009_020dc164->mEntries;
+                for (entryIndex = 0; entryIndex < 5; entryIndex++, entryPtr++) {
+                    if (entryPtr->mState == 2) {
                         return;
                     }
                 }
@@ -225,21 +225,21 @@ void UnkStruct_020d7d24::func_ov009_020d7f48() {
             ClampPosX();
         }
     } else if (mMotionKind == 5) {
-        UnkStruct_02039208 v3(0xc0000, -0x8a000, 0x1000);
-        const Unk020d98f4 *v6 = &data_ov009_020d98f4[mTableIndex];
-        s32 v4 = (v6->mUnk_08 << 12) / 100;
-        mUnk_0a = func_ov009_020d7f24(&mPos, &v3);
+        UnkStruct_02039208 targetPoint(0xc0000, -0x8a000, 0x1000);
+        const Unk020d98f4 *tableRow = &data_ov009_020d98f4[mTableIndex];
+        s32 lengthPerCall = (tableRow->mUnk_08 << 12) / 100;
+        mUnk_0a = ComputeAngleToPoint(&mPos, &targetPoint);
         func_020433f8(&mAngle, mUnk_0a, 0x222);
-        s32 v5 = 0x11;
+        s32 reachedBits = 0x11;
         if (mPos.x < 0xbb000 || mPos.x > 0xc5000) {
-            func_ov009_020d88c8(&mPos.x, v4, mAngle);
-            v5 = v5 & 0x10;
+            func_ov009_020d88c8(&mPos.x, lengthPerCall, mAngle);
+            reachedBits = reachedBits & 0x10;
         }
         if (mPos.y < -0x8a000) {
-            v5 = v5 & 1;
+            reachedBits = reachedBits & 1;
             mPos.y = mPos.y + 0x19a;
         }
-        if (v5 == 0x11) {
+        if (reachedBits == 0x11) {
             mState = 0;
             mWaitFrames = 0;
             mMotionFrames = 0;
@@ -248,11 +248,11 @@ void UnkStruct_020d7d24::func_ov009_020d7f48() {
     ClampPosYToArea();
 }
 
-s16 UnkStruct_020d7d24::func_ov009_020d7f24(UnkStruct_02039208 *a, UnkStruct_02039208 *b) {
-    return func_02043b6c(b->x - a->x, b->y - a->y);
+s16 KinojiEntry::ComputeAngleToPoint(UnkStruct_02039208 *fromPoint, UnkStruct_02039208 *toPoint) {
+    return func_02043b6c(toPoint->x - fromPoint->x, toPoint->y - fromPoint->y);
 }
 
-BOOL UnkStruct_020d7d24::AdvanceVerticalMotion() {
+BOOL KinojiEntry::AdvanceVerticalMotion() {
     s32 v1 =
         mMotionLinearCoefficient * mMotionFrames - (mMotionQuadraticCoefficient * (mMotionFrames * mMotionFrames) >> 1);
     mPos.y = mPos.y + v1;
@@ -263,14 +263,14 @@ BOOL UnkStruct_020d7d24::AdvanceVerticalMotion() {
     return FALSE;
 }
 
-void UnkStruct_020d7d24::StartMotion(s32 a, s32 b) {
+void KinojiEntry::StartMotion(s32 a, s32 b) {
     mMotionKind = a;
     mMotionFrames = 0;
     mMotionLinearCoefficient = b;
     mUnk_20 = mPos.y;
 }
 
-void UnkStruct_020d7d24::StartRandomMotion(s32 a, s32 b, s32 c, u8 d) {
+void KinojiEntry::StartRandomMotion(s32 a, s32 b, s32 c, u8 d) {
     if ((AdvanceRandomAndSetCaller() >> 16 & 1) == 0) {
         a = b;
     }
@@ -281,7 +281,7 @@ void UnkStruct_020d7d24::StartRandomMotion(s32 a, s32 b, s32 c, u8 d) {
     mDirectionSign = (AdvanceRandomAndSetCaller() >> 16 & 1) != 0 ? 1 : -1;
 }
 
-void UnkStruct_020d7d24::ClampPosX() {
+void KinojiEntry::ClampPosX() {
     if (mPos.x < 0x78000) {
         mPos.x = 0x78000;
         return;
@@ -291,7 +291,7 @@ void UnkStruct_020d7d24::ClampPosX() {
     }
 }
 
-void UnkStruct_020d7d24::ClampPosYToArea() {
+void KinojiEntry::ClampPosYToArea() {
     s32 v1 = mPos.y;
     if (v1 < -0x92000) {
         mPos.y = -0x92000;
@@ -306,7 +306,7 @@ void UnkStruct_020d7d24::ClampPosYToArea() {
     mPos.y = FX_Sqrt(v4) - 0x17f000;
 }
 
-void UnkStruct_020d7d24::InitFromTable(s32 a) {
+void KinojiEntry::InitFromTable(s32 a) {
     u32 b;
     mState = 0;
     const Unk020d98f4 *v1 = &data_ov009_020d98f4[a];

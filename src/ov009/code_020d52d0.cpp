@@ -103,7 +103,7 @@ s32 UnkStruct_020d52d0::AdvanceOnExecute() {
     mKoopajrDemoNsbmdAndKoopajrTtlNsbca.mUnk_90.func_0201feb8();
     (this->*mStateHandler)();
     if (mStateNumber < 6) {
-        mCreator->func_ov009_020cd224(this);
+        mCreator->StartHanaAnimationOnPass(this);
     }
     return TRUE;
 }
@@ -130,7 +130,7 @@ void UnkStruct_020d52d0::func_ov009_020d5634() {
     if (mKoopajrDemoNsbmdAndKoopajrTtlNsbca.mUnk_90.func_0201fe34() != 1) {
         return;
     }
-    func_ov009_020d8cf4(mCreator->mUnk_030, this, 2);
+    func_ov009_020d8cf4(mCreator->mFirstHana, this, 2);
     mKoopajrDemoNsbmdAndKoopajrTtlNsbca.StartAnimation(1, 0x40000000, 0x1000, 0);
     SetState(2);
     mCreator->SetState(7);

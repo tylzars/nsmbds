@@ -130,7 +130,7 @@ void UnkStruct_020d5238::func_ov009_020d4dd8() {
     } else if ((mUnk_120 & 1) != 0) {
         SetLightLevel(10);
         func_ov009_020d4a54(mUnk_120 >> 4);
-        mCreator->mUnk_0c4.func_ov009_020cc2f8();
+        mCreator->mViewOscillation.RequestLarge();
         if (mStateFrames >= 8) {
             mStateFrames = 0;
             mUnk_120 = mUnk_120 + 16;

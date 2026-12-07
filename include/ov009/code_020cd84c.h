@@ -170,7 +170,7 @@ public:
     /* 124 */ Unk020ce6c4A mUnk_124[2];
     /* 144 */ Unk020ce6c4A mUnk_144[2];
     /* 164 */ SlotSummary mSlotInfos[3];
-    /* 1ac */ Unk020dbbb0 mUnk_1ac;
+    /* 1ac */ TitleSequence mUnk_1ac;
     /* ab4 */ UnkStruct_02017768 mUnk_ab4;
 };
 
@@ -184,7 +184,7 @@ extern OamSourceEntry data_ov009_020daa54[];
 extern u16 data_ov009_020dbb88[];
 
 void func_ov009_020d8bb8(SLogo *a);
-void func_ov009_020d8f1c(UnkStruct_020d8c50 *a);
+void func_ov009_020d8f1c(SHana *a);
 void func_ov009_020d92d0(TtlBird *a);
 BOOL LoadSLogoNsbmd(void);
 BOOL LoadMatTextureParamsCallback(void);

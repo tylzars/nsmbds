@@ -16,19 +16,19 @@
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 static inline Unk020d5d8cFn data_ov009_020dae28_inline() {
-    return &TitleCharacter::func_ov009_020d6ae0;
+    return &TitleCharacter::NotifyCreatorAtRightLimit;
 }
 static inline Unk020d5d8cFn data_ov009_020dad40_inline() {
-    return &TitleCharacter::func_ov009_020d72f8;
+    return &TitleCharacter::StopOnCreatorHalt;
 }
 static inline Unk020d5d8cFn data_ov009_020dae98_inline() {
-    return &TitleCharacter::func_ov009_020d7298;
+    return &TitleCharacter::StartSoundAfterAnimationEnd;
 }
 static inline Unk020d5d8cFn data_ov009_020dae90_inline() {
-    return &TitleCharacter::func_ov009_020d7238;
+    return &TitleCharacter::StartSoundOnCreatorSurprise;
 }
 static inline Unk020d5d8cFn data_ov009_020dae88_inline() {
-    return &TitleCharacter::func_ov009_020d71b8;
+    return &TitleCharacter::StartMovingAfterAnimationEnd;
 }
 static inline Unk020d5d8cFn data_ov009_020dae80_inline() {
     return &TitleCharacter::AdvanceShrinkAndIncreaseAngle;
@@ -37,13 +37,13 @@ static inline Unk020d5d8cFn data_ov009_020dae78_inline() {
     return &TitleCharacter::AdvanceShrinkAndDecreaseAngle;
 }
 static inline Unk020d5d8cFn data_ov009_020dae70_inline() {
-    return &TitleCharacter::func_ov009_020d6fd0;
+    return &TitleCharacter::StartSoundAndAnimationAfterFrames;
 }
 static inline Unk020d5d8cFn data_ov009_020dae68_inline() {
-    return &TitleCharacter::func_ov009_020d6f5c;
+    return &TitleCharacter::StartSoundOnCreatorCatch;
 }
 static inline Unk020d5d8cFn data_ov009_020dae60_inline() {
-    return &TitleCharacter::func_ov009_020d6f00;
+    return &TitleCharacter::StartMovingAfterAnimationFrame;
 }
 static inline Unk020d5d8cFn data_ov009_020dae58_inline() {
     return &TitleCharacter::AdvanceGrowAndIncreaseAngle;
@@ -52,100 +52,100 @@ static inline Unk020d5d8cFn data_ov009_020dae50_inline() {
     return &TitleCharacter::AdvanceGrowAndDecreaseAngle;
 }
 static inline Unk020d5d8cFn data_ov009_020dae48_inline() {
-    return &TitleCharacter::func_ov009_020d6cec;
+    return &TitleCharacter::GrowAndStopAfterFrames;
 }
 static inline Unk020d5d8cFn data_ov009_020dae40_inline() {
-    return &TitleCharacter::func_ov009_020d6c74;
+    return &TitleCharacter::StartMovingLeftAfterAnimationFrame;
 }
 static inline Unk020d5d8cFn data_ov009_020dae38_inline() {
-    return &TitleCharacter::func_ov009_020d6bb8;
+    return &TitleCharacter::StopAtLeftLimitAndNotifyCreator;
 }
 static inline Unk020d5d8cFn data_ov009_020dae30_inline() {
-    return &TitleCharacter::func_ov009_020d6b58;
+    return &TitleCharacter::MoveRightFromEdgeOnCreator;
 }
 static inline Unk020d5d8cFn data_ov009_020dad48_inline() {
     return &TitleCharacter::AdvanceAroundCircle;
 }
 static inline Unk020d5d8cFn data_ov009_020dae20_inline() {
-    return &TitleCharacter::func_ov009_020d6a80;
+    return &TitleCharacter::MoveLeftOnCreatorState;
 }
 static inline Unk020d5d8cFn data_ov009_020dae18_inline() {
-    return &TitleCharacter::func_ov009_020d6a04;
+    return &TitleCharacter::StartBrakingAtLeftPosition;
 }
 static inline Unk020d5d8cFn data_ov009_020dae10_inline() {
-    return &TitleCharacter::func_ov009_020d6998;
+    return &TitleCharacter::EmitAndStartAnimationWhenSlowLeft;
 }
 static inline Unk020d5d8cFn data_ov009_020dae08_inline() {
-    return &TitleCharacter::func_ov009_020d6904;
+    return &TitleCharacter::FaceRightAfterAnimationEnd;
 }
 static inline Unk020d5d8cFn data_ov009_020dae00_inline() {
-    return &TitleCharacter::func_ov009_020d6880;
+    return &TitleCharacter::StartMovingLeftWithRunAnimation;
 }
 static inline Unk020d5d8cFn data_ov009_020dadf8_inline() {
-    return &TitleCharacter::func_ov009_020d6808;
+    return &TitleCharacter::ResetScaleAtLeftLimit;
 }
 static inline Unk020d5d8cFn data_ov009_020dadf0_inline() {
-    return &TitleCharacter::func_ov009_020d67a8;
+    return &TitleCharacter::MoveRightOnCreatorState;
 }
 static inline Unk020d5d8cFn data_ov009_020dade8_inline() {
-    return &TitleCharacter::func_ov009_020d61b0;
+    return &TitleCharacter::NotifyCreatorAtPosition;
 }
 static inline Unk020d5d8cFn data_ov009_020dade0_inline() {
-    return &TitleCharacter::func_ov009_020d66b0;
+    return &TitleCharacter::EmitAndStartAnimationWhenSlowRight;
 }
 static inline Unk020d5d8cFn data_ov009_020dadd8_inline() {
-    return &TitleCharacter::func_ov009_020d6614;
+    return &TitleCharacter::FaceLeftAfterAnimationEnd;
 }
 static inline Unk020d5d8cFn data_ov009_020dadd0_inline() {
-    return &TitleCharacter::func_ov009_020d65a0;
+    return &TitleCharacter::StartJumpAfterFrames;
 }
 static inline Unk020d5d8cFn data_ov009_020dadc8_inline() {
-    return &TitleCharacter::func_ov009_020d6470;
+    return &TitleCharacter::AdvanceJumpUntilLanding;
 }
 static inline Unk020d5d8cFn data_ov009_020dadc0_inline() {
-    return &TitleCharacter::func_ov009_020d6434;
+    return &TitleCharacter::StartAnimationWhenSlow;
 }
 static inline Unk020d5d8cFn data_ov009_020dadb8_inline() {
-    return &TitleCharacter::func_ov009_020d63e4;
+    return &TitleCharacter::FaceRightWhenStopped;
 }
 static inline Unk020d5d8cFn data_ov009_020dadb0_inline() {
-    return &TitleCharacter::func_ov009_020d6388;
+    return &TitleCharacter::StartMovingAfterFrames;
 }
 static inline Unk020d5d8cFn data_ov009_020dad68_inline() {
-    return &TitleCharacter::func_ov009_020d6014;
+    return &TitleCharacter::StopAtLeftLimitAndResetScale;
 }
 static inline Unk020d5d8cFn data_ov009_020dada0_inline() {
-    return &TitleCharacter::func_ov009_020d62d0;
+    return &TitleCharacter::StartCircleOnCreatorState;
 }
 static inline Unk020d5d8cFn data_ov009_020dad98_inline() {
     return &TitleCharacter::AdvanceAroundCircleAndNotifyCreator;
 }
 static inline Unk020d5d8cFn data_ov009_020dad90_inline() {
-    return &TitleCharacter::func_ov009_020d61e4;
+    return &TitleCharacter::StartMovingOnCreatorState;
 }
 static inline Unk020d5d8cFn data_ov009_020dad88_inline() {
-    return &TitleCharacter::func_ov009_020d5f14;
+    return &TitleCharacter::StopAtRightLimitAndNotifyCreator;
 }
 static inline Unk020d5d8cFn data_ov009_020dad80_inline() {
-    return &TitleCharacter::func_ov009_020d6168;
+    return &TitleCharacter::StopAtPositionAndStartSound;
 }
 static inline Unk020d5d8cFn data_ov009_020dad78_inline() {
-    return &TitleCharacter::func_ov009_020d6128;
+    return &TitleCharacter::StartSoundAndAnimationAfterStop;
 }
 static inline Unk020d5d8cFn data_ov009_020dad70_inline() {
-    return &TitleCharacter::func_ov009_020d60a4;
+    return &TitleCharacter::StartMovingLeftWithLRunAnimation;
 }
 static inline Unk020d5d8cFn data_ov009_020dada8_inline() {
-    return &TitleCharacter::func_ov009_020d632c;
+    return &TitleCharacter::EmitUntilRightLimit;
 }
 static inline Unk020d5d8cFn data_ov009_020dad60_inline() {
-    return &TitleCharacter::func_ov009_020d5fa8;
+    return &TitleCharacter::MoveRightWithLRunOnCreatorState;
 }
 static inline Unk020d5d8cFn data_ov009_020dad58_inline() {
-    return &TitleCharacter::func_ov009_020d6724;
+    return &TitleCharacter::StartBrakingAtRightPosition;
 }
 static inline Unk020d5d8cFn data_ov009_020dad50_inline() {
-    return &TitleCharacter::func_ov009_020d5eb0;
+    return &TitleCharacter::StartCircleWithLRunOnCreatorState;
 }
 Unk020d5d8cFn data_ov009_020dbfbc[44] = {
     data_ov009_020dad40_inline(), data_ov009_020dae98_inline(), data_ov009_020dae90_inline(),
@@ -195,13 +195,13 @@ void func_ov009_020d75ac(TitleCharacter *a) {
     a->mVerticalTarget = 0;
     a->mVelocity.y = 0;
     if ((a->mUnk_08 & 2) == 0) {
-        a->mModel.func_ov009_020d47a0(0, 0);
+        a->mModel.StartAnimation(0, 0);
         a->mMoveSpeed = 0x800;
         a->mTargetSpeed = 0x800;
         a->mSpeedPerCall = 0;
         a->SetState(0);
     } else {
-        a->mModel.func_ov009_020d47a0(0x11, 0);
+        a->mModel.StartAnimation(0x11, 0);
         a->mMoveSpeed = 0;
         a->mSpeedPerCall = 0;
         a->SetState(0x22);
@@ -209,7 +209,7 @@ void func_ov009_020d75ac(TitleCharacter *a) {
 }
 
 s32 TitleCharacter::TryCreateModelsOrLocateTex() {
-    return mModel.func_ov009_020d48d8((u8) (mUnk_08 & 1), 0);
+    return mModel.TryInitModel((u8) (mUnk_08 & 1), 0);
 }
 
 s32 TitleCharacter::Release() {
@@ -224,7 +224,7 @@ s32 TitleCharacter::DrawObject() {
     }
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     ConcatRotationsZYX(&data_0208b6e8, mRotation.mUnk_04, mRotation.mUnk_06, mRotation.mUnk_08);
-    mModel.func_ov009_020d4870(&mScale);
+    mModel.DrawWithScale(&mScale);
     return TRUE;
 }
 
@@ -234,26 +234,26 @@ s32 TitleCharacter::AdvanceOnExecute() {
     }
     mStateFrames = mStateFrames + 1;
     ApproachSpeedAndVelocityY();
-    mVelocity.x = mVelocity.x - mCreator->mUnk_040;
+    mVelocity.x = mVelocity.x - mCreator->mScrollSpeed;
     AdvancePosFromSpeed(0);
     mPos.z = 0;
     u32 v1 = mModel.mUnk_004.func_ov011_0212ccc4();
     (this->*mStateHandler)();
-    mModel.func_ov009_020d4860();
+    mModel.AdvanceAnimation();
     StartSoundOnAnimationFrames(v1);
     if (mScale.x != 0x200) {
-        mCreator->func_ov009_020cd224(this);
+        mCreator->StartHanaAnimationOnPass(this);
     }
     return TRUE;
 }
 
 void TitleCharacter::StartSoundOnAnimationFrames(u32 frameBefore) {
-    UnkStruct_020cc4ec v1 = mCreator->mUnk_0ec;
-    if (v1.mUnk_00 != 0) {
+    BackgroundPriority v1 = mCreator->mBackgroundPriority;
+    if (v1.mBackgroundTwoInFront != 0) {
         return;
     }
     u32 frameAfter = mModel.mUnk_004.func_ov011_0212ccc4();
-    switch (mModel.mUnk_3cc) {
+    switch (mModel.mAnimationIndex) {
         case 2:
             if ((frameBefore <= 7 && frameAfter >= 8) || (frameBefore <= 0x25 && frameAfter >= 0x26)) {
                 StartSoundId(0x106, &mPos);
@@ -276,18 +276,18 @@ BOOL LoadMatTextureParamsCallback(void) {
     return LoadMatTextureParams();
 }
 
-void TitleCharacter::func_ov009_020d72f8() {
+void TitleCharacter::StopOnCreatorHalt() {
     if (mCreator->mState != 3) {
         return;
     }
     mMoveSpeed = 0;
     mTargetSpeed = 0;
-    mModel.func_ov009_020d47a0(8, 0);
+    mModel.StartAnimation(8, 0);
     mUnk_510 = mPos.x;
     SetState(1);
 }
 
-void TitleCharacter::func_ov009_020d7298() {
+void TitleCharacter::StartSoundAfterAnimationEnd() {
     if (mModel.mUnk_004.func_ov011_0212cce0() == 0) {
         return;
     }
@@ -296,11 +296,11 @@ void TitleCharacter::func_ov009_020d7298() {
     } else {
         StartSoundId(0xf9, &mPos);
     }
-    mModel.func_ov009_020d47a0(9, 0);
+    mModel.StartAnimation(9, 0);
     SetState(2);
 }
 
-void TitleCharacter::func_ov009_020d7238() {
+void TitleCharacter::StartSoundOnCreatorSurprise() {
     if (mCreator->mState != 5) {
         return;
     }
@@ -309,11 +309,11 @@ void TitleCharacter::func_ov009_020d7238() {
     } else {
         StartSoundId(0xfb, &mPos);
     }
-    mModel.func_ov009_020d47a0(10, 0);
+    mModel.StartAnimation(10, 0);
     SetState(3);
 }
 
-void TitleCharacter::func_ov009_020d71b8() {
+void TitleCharacter::StartMovingAfterAnimationEnd() {
     if (mModel.mUnk_004.func_ov011_0212ccc4() == 0xb) {
         CreateEmitterAt(3, &mPos);
     }
@@ -325,7 +325,7 @@ void TitleCharacter::func_ov009_020d71b8() {
     mRotation.mUnk_04 = 0;
     mRotation.mUnk_06 = 0x71c7;
     mRotation.mUnk_08 = 0;
-    mModel.func_ov009_020d47a0(1, 0);
+    mModel.StartAnimation(1, 0);
     mAngle = 0;
     SetState(4);
 }
@@ -360,14 +360,14 @@ void TitleCharacter::AdvanceShrinkAndDecreaseAngle() {
     }
     mMoveSpeed = 0;
     mTargetSpeed = 0;
-    mModel.func_ov009_020d47a0(0xb, 0);
+    mModel.StartAnimation(0xb, 0);
     mRotation.mUnk_04 = 0;
     mRotation.mUnk_06 = 0x71c7;
     mRotation.mUnk_08 = 0;
     SetState(6);
 }
 
-void TitleCharacter::func_ov009_020d6fd0() {
+void TitleCharacter::StartSoundAndAnimationAfterFrames() {
     if (mStateFrames <= 0x4c) {
         return;
     }
@@ -376,11 +376,11 @@ void TitleCharacter::func_ov009_020d6fd0() {
     } else {
         StartSoundId(0xf7, &mPos);
     }
-    mModel.func_ov009_020d47a0(0xc, 0);
+    mModel.StartAnimation(0xc, 0);
     SetState(7);
 }
 
-void TitleCharacter::func_ov009_020d6f5c() {
+void TitleCharacter::StartSoundOnCreatorCatch() {
     if (mCreator->mState != 7) {
         return;
     }
@@ -392,11 +392,11 @@ void TitleCharacter::func_ov009_020d6f5c() {
     mRotation.mUnk_04 = 0;
     mRotation.mUnk_06 = -0xe39;
     mRotation.mUnk_08 = 0;
-    mModel.func_ov009_020d47a0(0xd, 0);
+    mModel.StartAnimation(0xd, 0);
     SetState(8);
 }
 
-void TitleCharacter::func_ov009_020d6f00() {
+void TitleCharacter::StartMovingAfterAnimationFrame() {
     if (mModel.mUnk_004.func_ov011_0212ccc4() < 0x3c) {
         return;
     }
@@ -405,7 +405,7 @@ void TitleCharacter::func_ov009_020d6f00() {
     mMoveRotation.mUnk_04 = 0;
     mMoveRotation.mUnk_06 = -0xe39;
     mMoveRotation.mUnk_08 = 0;
-    mModel.func_ov009_020d47a0(1, 0);
+    mModel.StartAnimation(1, 0);
     SetState(9);
 }
 
@@ -443,19 +443,19 @@ void TitleCharacter::AdvanceGrowAndDecreaseAngle() {
         return;
     }
     StartSoundId(0x108, &mPos);
-    mModel.func_ov009_020d47a0(7, 0);
+    mModel.StartAnimation(7, 0);
     SetState(0xb);
 }
 
-void TitleCharacter::func_ov009_020d6cec() {
+void TitleCharacter::GrowAndStopAfterFrames() {
     mObjectId = func_02022890(mObjectId, 6, mPos, NULL, NULL, NULL, NULL);
-    s32 v1 = mScale.x + 0x29;
-    if (v1 > 0x2000) {
-        v1 = 0x2000;
+    s32 grownScale = mScale.x + 0x29;
+    if (grownScale > 0x2000) {
+        grownScale = 0x2000;
     }
-    mScale.x = v1;
-    mScale.y = v1;
-    mScale.z = v1;
+    mScale.x = grownScale;
+    mScale.y = grownScale;
+    mScale.z = grownScale;
     if (mStateFrames <= 0x28) {
         return;
     }
@@ -464,11 +464,11 @@ void TitleCharacter::func_ov009_020d6cec() {
     mRotation.mUnk_04 = 0;
     mRotation.mUnk_06 = -0x4000;
     mRotation.mUnk_08 = 0;
-    mModel.func_ov009_020d47a0(0xd, 0);
+    mModel.StartAnimation(0xd, 0);
     SetState(0xc);
 }
 
-void TitleCharacter::func_ov009_020d6c74() {
+void TitleCharacter::StartMovingLeftAfterAnimationFrame() {
     if (mModel.mUnk_004.func_ov011_0212ccc4() == 0xd) {
         CreateEmitterAt(3, &mPos);
     }
@@ -480,11 +480,11 @@ void TitleCharacter::func_ov009_020d6c74() {
     mMoveRotation.mUnk_04 = 0;
     mMoveRotation.mUnk_06 = -0x4000;
     mMoveRotation.mUnk_08 = 0;
-    mModel.func_ov009_020d47a0(1, 0);
+    mModel.StartAnimation(1, 0);
     SetState(0xd);
 }
 
-void TitleCharacter::func_ov009_020d6bb8() {
+void TitleCharacter::StopAtLeftLimitAndNotifyCreator() {
     mObjectId = func_02022890(mObjectId, 7, mPos, NULL, NULL, NULL, NULL);
     if (mPos.x >= -0x20000) {
         return;
@@ -496,7 +496,7 @@ void TitleCharacter::func_ov009_020d6bb8() {
     if ((mUnk_08 & 4) == 0) {
         return;
     }
-    mCreator->mUnk_0c4.func_ov009_020cc304();
+    mCreator->mViewOscillation.RequestLargest();
     StartSoundId(0x103, NULL);
     mScale.x = 0x1000;
     mScale.y = 0x1000;
@@ -504,7 +504,7 @@ void TitleCharacter::func_ov009_020d6bb8() {
     mModel.func_ov009_020d46d0(0);
 }
 
-void TitleCharacter::func_ov009_020d6b58() {
+void TitleCharacter::MoveRightFromEdgeOnCreator() {
     if (mCreator->mState != 9) {
         return;
     }
@@ -519,12 +519,12 @@ void TitleCharacter::func_ov009_020d6b58() {
     SetState(0xf);
 }
 
-void TitleCharacter::func_ov009_020d6ae0() {
+void TitleCharacter::NotifyCreatorAtRightLimit() {
     mObjectId = func_02022890(mObjectId, 7, mPos, NULL, NULL, NULL, NULL);
     if (mPos.x <= 0x120000) {
         return;
     }
-    if (mCreator->mUnk_905 == 0) {
+    if (mCreator->mAlternateSequence == 0) {
         mCreator->SetState(10);
     } else {
         mCreator->SetState(11);
@@ -532,7 +532,7 @@ void TitleCharacter::func_ov009_020d6ae0() {
     SetState(0x10);
 }
 
-void TitleCharacter::func_ov009_020d6a80() {
+void TitleCharacter::MoveLeftOnCreatorState() {
     if (mCreator->mState != 0xd) {
         return;
     }
@@ -543,11 +543,11 @@ void TitleCharacter::func_ov009_020d6a80() {
     mRotation.mUnk_04 = 0;
     mRotation.mUnk_06 = -0x4000;
     mRotation.mUnk_08 = 0;
-    mModel.func_ov009_020d47a0(2, 0);
+    mModel.StartAnimation(2, 0);
     SetState(0x11);
 }
 
-void TitleCharacter::func_ov009_020d6a04() {
+void TitleCharacter::StartBrakingAtLeftPosition() {
     mObjectId = func_02022890(mObjectId, 7, mPos, NULL, NULL, NULL, NULL);
     if (mPos.x >= 0x64000) {
         return;
@@ -555,20 +555,20 @@ void TitleCharacter::func_ov009_020d6a04() {
     StartSoundId(0x108, &mPos);
     mTargetSpeed = 0;
     mSpeedPerCall = 0x140;
-    mModel.func_ov009_020d47a0(5, 0);
+    mModel.StartAnimation(5, 0);
     SetState(0x12);
 }
 
-void TitleCharacter::func_ov009_020d6998() {
+void TitleCharacter::EmitAndStartAnimationWhenSlowLeft() {
     mObjectId = func_02022890(mObjectId, 6, mPos, NULL, NULL, NULL, NULL);
     if (mVelocity.x <= -0x1000) {
         return;
     }
-    mModel.func_ov009_020d47a0(6, 0);
+    mModel.StartAnimation(6, 0);
     SetState(0x13);
 }
 
-void TitleCharacter::func_ov009_020d6904() {
+void TitleCharacter::FaceRightAfterAnimationEnd() {
     mObjectId = func_02022890(mObjectId, 6, mPos, NULL, NULL, NULL, NULL);
     if (mModel.mUnk_004.func_ov011_0212cce0() == 0) {
         return;
@@ -578,11 +578,11 @@ void TitleCharacter::func_ov009_020d6904() {
     mRotation.mUnk_06 = 0x4000;
     mRotation.mUnk_08 = 0;
     mCreator->SetState(0xe);
-    mModel.func_ov009_020d47a0(0xd, 0);
+    mModel.StartAnimation(0xd, 0);
     SetState(0x14);
 }
 
-void TitleCharacter::func_ov009_020d6880() {
+void TitleCharacter::StartMovingLeftWithRunAnimation() {
     if (mModel.mUnk_004.func_ov011_0212ccc4() == 0xd) {
         CreateEmitterAt(3, &mPos);
     }
@@ -597,11 +597,11 @@ void TitleCharacter::func_ov009_020d6880() {
     mRotation.mUnk_04 = 0;
     mRotation.mUnk_06 = -0x4000;
     mRotation.mUnk_08 = 0;
-    mModel.func_ov009_020d47a0(2, 0);
+    mModel.StartAnimation(2, 0);
     SetState(0x15);
 }
 
-void TitleCharacter::func_ov009_020d6808() {
+void TitleCharacter::ResetScaleAtLeftLimit() {
     mObjectId = func_02022890(mObjectId, 7, mPos, NULL, NULL, NULL, NULL);
     if (mPos.x >= -0x20000) {
         return;
@@ -613,7 +613,7 @@ void TitleCharacter::func_ov009_020d6808() {
     SetState(0x16);
 }
 
-void TitleCharacter::func_ov009_020d67a8() {
+void TitleCharacter::MoveRightOnCreatorState() {
     if (mCreator->mState != 0x10) {
         return;
     }
@@ -629,7 +629,7 @@ void TitleCharacter::func_ov009_020d67a8() {
     SetState(0x17);
 }
 
-void TitleCharacter::func_ov009_020d6724() {
+void TitleCharacter::StartBrakingAtRightPosition() {
     mObjectId = func_02022890(mObjectId, 7, mPos, NULL, NULL, data_ov009_020d98f0, NULL);
     if (mPos.x <= 0xa0000) {
         return;
@@ -637,20 +637,20 @@ void TitleCharacter::func_ov009_020d6724() {
     StartSoundId(0x108, &mPos);
     mTargetSpeed = 0;
     mSpeedPerCall = 0x140;
-    mModel.func_ov009_020d47a0(5, 0);
+    mModel.StartAnimation(5, 0);
     SetState(0x18);
 }
 
-void TitleCharacter::func_ov009_020d66b0() {
+void TitleCharacter::EmitAndStartAnimationWhenSlowRight() {
     mObjectId = func_02022890(mObjectId, 6, mPos, NULL, NULL, data_ov009_020d98f0, NULL);
     if (mVelocity.x <= -0x1000) {
         return;
     }
-    mModel.func_ov009_020d47a0(6, 0);
+    mModel.StartAnimation(6, 0);
     SetState(0x19);
 }
 
-void TitleCharacter::func_ov009_020d6614() {
+void TitleCharacter::FaceLeftAfterAnimationEnd() {
     mObjectId = func_02022890(mObjectId, 6, mPos, NULL, NULL, data_ov009_020d98f0, NULL);
     if (mModel.mUnk_004.func_ov011_0212cce0() == 0) {
         return;
@@ -662,11 +662,11 @@ void TitleCharacter::func_ov009_020d6614() {
     mRotation.mUnk_04 = 0;
     mRotation.mUnk_06 = -0x4000;
     mRotation.mUnk_08 = 0;
-    mModel.func_ov009_020d47a0(0xe, 0);
+    mModel.StartAnimation(0xe, 0);
     SetState(0x1a);
 }
 
-void TitleCharacter::func_ov009_020d65a0() {
+void TitleCharacter::StartJumpAfterFrames() {
     if (mStateFrames < 0x32) {
         return;
     }
@@ -676,12 +676,12 @@ void TitleCharacter::func_ov009_020d65a0() {
     mVelocity.y = 0x4000;
     mMoveSpeed = 0x3000;
     mSpeedPerCall = 0;
-    mModel.func_ov009_020d47a0(3, 0);
+    mModel.StartAnimation(3, 0);
     CreateEmitterAt(3, &mPos);
     SetState(0x1b);
 }
 
-void TitleCharacter::func_ov009_020d6470() {
+void TitleCharacter::AdvanceJumpUntilLanding() {
     if (mVelocity.y > 0x2800) {
         mVerticalAcceleration = -0x100;
     } else if (mVelocity.y > 0x1800) {
@@ -690,13 +690,13 @@ void TitleCharacter::func_ov009_020d6470() {
         if (mCreator->mState == 0x10) {
             mCreator->SetState(0x11);
             {
-                UnkStruct_02039208 v1 = mPos;
-                v1.y += 0x18000;
-                CreateEmitterAt(4, &v1);
-                CreateEmitterAt(5, &v1);
+                UnkStruct_02039208 emitterPoint = mPos;
+                emitterPoint.y += 0x18000;
+                CreateEmitterAt(4, &emitterPoint);
+                CreateEmitterAt(5, &emitterPoint);
             }
             StartSoundId(0x109, &mPos);
-            mCreator->mUnk_0c4.func_ov009_020cc2ec();
+            mCreator->mViewOscillation.RequestSmall();
         }
         mVerticalAcceleration = -0x580;
     }
@@ -711,20 +711,20 @@ void TitleCharacter::func_ov009_020d6470() {
     mSpeedPerCall = 0x280;
     mVelocity.y = 0;
     mVerticalAcceleration = 0;
-    mModel.func_ov009_020d47a0(4, 0);
+    mModel.StartAnimation(4, 0);
     CreateEmitterAt(3, &mPos);
     SetState(0x1c);
 }
 
-void TitleCharacter::func_ov009_020d6434() {
+void TitleCharacter::StartAnimationWhenSlow() {
     if (mVelocity.x <= -0x1000) {
         return;
     }
-    mModel.func_ov009_020d47a0(6, 0);
+    mModel.StartAnimation(6, 0);
     SetState(0x1d);
 }
 
-void TitleCharacter::func_ov009_020d63e4() {
+void TitleCharacter::FaceRightWhenStopped() {
     if (mVelocity.x != 0) {
         return;
     }
@@ -734,11 +734,11 @@ void TitleCharacter::func_ov009_020d63e4() {
     mMoveRotation.mUnk_04 = 0;
     mMoveRotation.mUnk_06 = 0x4000;
     mMoveRotation.mUnk_08 = 0;
-    mModel.func_ov009_020d47a0(0xe, 0);
+    mModel.StartAnimation(0xe, 0);
     SetState(0x1e);
 }
 
-void TitleCharacter::func_ov009_020d6388() {
+void TitleCharacter::StartMovingAfterFrames() {
     if (mStateFrames == 0x3c) {
         StartSoundId(0xf5, &mPos);
     }
@@ -747,11 +747,11 @@ void TitleCharacter::func_ov009_020d6388() {
     }
     mTargetSpeed = 0x2300;
     mSpeedPerCall = 0x200;
-    mModel.func_ov009_020d47a0(2, 0);
+    mModel.StartAnimation(2, 0);
     SetState(0x1f);
 }
 
-void TitleCharacter::func_ov009_020d632c() {
+void TitleCharacter::EmitUntilRightLimit() {
     mObjectId = func_02022890(mObjectId, 7, mPos, NULL, NULL, data_ov009_020d98f0, NULL);
     if (mPos.x <= 0x120000) {
         return;
@@ -759,7 +759,7 @@ void TitleCharacter::func_ov009_020d632c() {
     SetState(0x20);
 }
 
-void TitleCharacter::func_ov009_020d62d0() {
+void TitleCharacter::StartCircleOnCreatorState() {
     if (mCreator->mState != 0x17) {
         return;
     }
@@ -785,7 +785,7 @@ void TitleCharacter::AdvanceAroundCircleAndNotifyCreator() {
     mPos.y = -(data_02080304[((u16) (s16) mAngle >> 4) * 2 + 1] * 0xf6 + 0x181000);
 }
 
-void TitleCharacter::func_ov009_020d61e4() {
+void TitleCharacter::StartMovingOnCreatorState() {
     if (mCreator->mState != 0xc) {
         return;
     }
@@ -793,7 +793,7 @@ void TitleCharacter::func_ov009_020d61e4() {
     SetState(0x23);
 }
 
-void TitleCharacter::func_ov009_020d61b0() {
+void TitleCharacter::NotifyCreatorAtPosition() {
     if (mPos.x <= -0x18000) {
         return;
     }
@@ -801,27 +801,27 @@ void TitleCharacter::func_ov009_020d61b0() {
     mCreator->SetState(0xd);
 }
 
-void TitleCharacter::func_ov009_020d6168() {
+void TitleCharacter::StopAtPositionAndStartSound() {
     if (mPos.x <= 0x28000) {
         return;
     }
     StartSoundId(0xf9, &mPos);
     mMoveSpeed = 0;
     mTargetSpeed = 0;
-    mModel.func_ov009_020d47a0(0x10, 0);
+    mModel.StartAnimation(0x10, 0);
     SetState(0x25);
 }
 
-void TitleCharacter::func_ov009_020d6128() {
+void TitleCharacter::StartSoundAndAnimationAfterStop() {
     if (mStateFrames <= 0x78) {
         return;
     }
     StartSoundId(0xfb, &mPos);
-    mModel.func_ov009_020d47a0(0xd, 0);
+    mModel.StartAnimation(0xd, 0);
     SetState(0x26);
 }
 
-void TitleCharacter::func_ov009_020d60a4() {
+void TitleCharacter::StartMovingLeftWithLRunAnimation() {
     if (mModel.mUnk_004.func_ov011_0212ccc4() == 0xd) {
         CreateEmitterAt(3, &mPos);
     }
@@ -836,11 +836,11 @@ void TitleCharacter::func_ov009_020d60a4() {
     mRotation.mUnk_04 = 0;
     mRotation.mUnk_06 = -0x4000;
     mRotation.mUnk_08 = 0;
-    mModel.func_ov009_020d47a0(0xf, 0);
+    mModel.StartAnimation(0xf, 0);
     SetState(0x27);
 }
 
-void TitleCharacter::func_ov009_020d6014() {
+void TitleCharacter::StopAtLeftLimitAndResetScale() {
     mObjectId = func_02022890(mObjectId, 7, mPos, NULL, NULL, NULL, NULL);
     if (mPos.x >= -0x20000) {
         return;
@@ -851,11 +851,11 @@ void TitleCharacter::func_ov009_020d6014() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     mModel.func_ov009_020d46d0(0);
-    mModel.func_ov009_020d47a0(0x10, 0);
+    mModel.StartAnimation(0x10, 0);
     SetState(0x28);
 }
 
-void TitleCharacter::func_ov009_020d5fa8() {
+void TitleCharacter::MoveRightWithLRunOnCreatorState() {
     if (mCreator->mState != 0x15) {
         return;
     }
@@ -867,12 +867,12 @@ void TitleCharacter::func_ov009_020d5fa8() {
     mRotation.mUnk_04 = 0;
     mRotation.mUnk_06 = 0x4000;
     mRotation.mUnk_08 = 0;
-    mModel.func_ov009_020d47a0(0xf, 0);
+    mModel.StartAnimation(0xf, 0);
     StartSoundId(0xfb, &mPos);
     SetState(0x29);
 }
 
-void TitleCharacter::func_ov009_020d5f14() {
+void TitleCharacter::StopAtRightLimitAndNotifyCreator() {
     mObjectId = func_02022890(mObjectId, 7, mPos, NULL, NULL, data_ov009_020d98f0, NULL);
     if (mPos.x <= 0x120000) {
         return;
@@ -882,12 +882,12 @@ void TitleCharacter::func_ov009_020d5f14() {
     mRotation.mUnk_04 = 0;
     mRotation.mUnk_06 = -0x4000;
     mRotation.mUnk_08 = 0;
-    mModel.func_ov009_020d47a0(0x10, 0);
+    mModel.StartAnimation(0x10, 0);
     SetState(0x2a);
     mCreator->SetState(0x16);
 }
 
-void TitleCharacter::func_ov009_020d5eb0() {
+void TitleCharacter::StartCircleWithLRunOnCreatorState() {
     if (mCreator->mState != 0x17) {
         return;
     }
@@ -898,7 +898,7 @@ void TitleCharacter::func_ov009_020d5eb0() {
     mRotation.mUnk_04 = 0;
     mRotation.mUnk_06 = -0x4000;
     mRotation.mUnk_08 = 0;
-    mModel.func_ov009_020d47a0(0xf, 0);
+    mModel.StartAnimation(0xf, 0);
     SetState(0x2b);
 }
 

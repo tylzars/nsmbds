@@ -24,64 +24,65 @@ const Unk020d9718 data_ov009_020d9718[18] = {
     {0x6e5, 0x10, 0x2000, 0x0, 0x5, 0x0},       {0x6e5, 0x11, 0x2000, 0x0, 0x5, 0x0},
 };
 
-UnkStruct_020d4968::UnkStruct_020d4968() {}
+TitleCharacterModel::TitleCharacterModel() {}
 
-UnkStruct_020d4968::~UnkStruct_020d4968() {}
+TitleCharacterModel::~TitleCharacterModel() {}
 
-BOOL UnkStruct_020d4968::func_ov009_020d48d8(u8 a, s32 b) {
-    if (!mUnk_004.func_ov011_0212db00(a, 0x6e5)) {
+BOOL TitleCharacterModel::TryInitModel(u8 characterIndex, s32 animationIndex) {
+    if (!mUnk_004.func_ov011_0212db00(characterIndex, 0x6e5)) {
         return FALSE;
     }
-    mUnk_3d4 = a;
+    mCharacterIndex = characterIndex;
     mUnk_3d6 = 1;
     mUnk_3c8 = data_ov009_020d96cc[mUnk_3d6];
     mUnk_3d5 = mUnk_3c8[0];
     mUnk_004.mUnk_3c1 = mUnk_3d5;
     mUnk_004.mUnk_3c3 = mUnk_004.mUnk_3c3 & ~4;
-    mUnk_3cc = -1;
-    func_ov009_020d47a0(b, 0);
+    mAnimationIndex = -1;
+    StartAnimation(animationIndex, 0);
     return TRUE;
 }
 
-void UnkStruct_020d4968::func_ov009_020d4870(UnkStruct_02039208 *a) {
+void TitleCharacterModel::DrawWithScale(UnkStruct_02039208 *a) {
     mUnk_004.mUnk_3c3 = mUnk_004.mUnk_3c3 & ~0x10;
     mUnk_004.func_ov011_0212d154(&data_0208b6e8, a, mUnk_3c8[1], 0, gMaterialDiffuse, gMaterialAmbient, 0);
 }
 
-void UnkStruct_020d4968::func_ov009_020d4860() {
+void TitleCharacterModel::AdvanceAnimation() {
     mUnk_004.func_ov011_0212ccf0();
 }
 
-void UnkStruct_020d4968::func_ov009_020d47a0(s32 a, s32 b) {
-    mUnk_3cc = a;
-    const Unk020d9718 *v1 = &data_ov009_020d9718[mUnk_3cc];
-    u16 v2;
-    if (b == 0) {
-        if (v1->mUnk_08 >= 0) {
-            v2 = 0;
+void TitleCharacterModel::StartAnimation(s32 animationIndex, s32 keepCurrentFrame) {
+    mAnimationIndex = animationIndex;
+    const Unk020d9718 *tableRow = &data_ov009_020d9718[mAnimationIndex];
+    u16 startFrame;
+    if (keepCurrentFrame == 0) {
+        if (tableRow->mUnk_08 >= 0) {
+            startFrame = 0;
         } else {
-            v2 = (u16) (mUnk_004.func_ov011_0212ccac() - 1);
+            startFrame = (u16) (mUnk_004.func_ov011_0212ccac() - 1);
         }
     } else {
-        v2 = mUnk_004.func_ov011_0212ccc4();
+        startFrame = mUnk_004.func_ov011_0212ccc4();
     }
-    u32 v3 = data_ov009_020d96d0[a];
-    NNSG3dResFileHeader *v4 = FindSlotFileData(v1->mUnk_00);
-    if (v4 != NULL) {
-        void *v5 = func_0205a70c(v4, v3);
-        if (v5 != NULL) {
-            mUnk_004.func_ov011_0212ce50((Unk02018e74A *) v5, 0, v1->mUnk_0c, v1->mUnk_08, v2);
+    u32 fileAnimationIndex = data_ov009_020d96d0[animationIndex];
+    NNSG3dResFileHeader *animationFile = FindSlotFileData(tableRow->mUnk_00);
+    if (animationFile != NULL) {
+        void *animationResource = func_0205a70c(animationFile, fileAnimationIndex);
+        if (animationResource != NULL) {
+            mUnk_004.func_ov011_0212ce50((Unk02018e74A *) animationResource, 0, tableRow->mUnk_0c, tableRow->mUnk_08,
+                                         startFrame);
         }
     }
-    func_ov009_020d4718(v1->mUnk_14);
+    func_ov009_020d4718(tableRow->mUnk_14);
 }
 
-void UnkStruct_020d4968::func_ov009_020d4718(s32 a) {
+void TitleCharacterModel::func_ov009_020d4718(s32 a) {
     if (mUnk_3d0 == a) {
         return;
     }
     mUnk_3d0 = a;
-    u8 v1 = mUnk_3d4;
+    u8 v1 = mCharacterIndex;
     const Unk0212f714 *v2 = data_ov011_0212f714[v1] + mUnk_3d0;
     NNSG3dResFileHeader *v3 = FindSlotFileData(data_ov011_0212e228[v1]);
     if (v3 == NULL) {
@@ -94,7 +95,7 @@ void UnkStruct_020d4968::func_ov009_020d4718(s32 a) {
     mUnk_004.func_ov011_0212cd64((Unk02018e74A *) v4, v2->mUnk_04, v2->mUnk_08, v2->mUnk_0c);
 }
 
-void UnkStruct_020d4968::func_ov009_020d46d0(s32 a) {
+void TitleCharacterModel::func_ov009_020d46d0(s32 a) {
     if (a == mUnk_3d6) {
         return;
     }
@@ -103,7 +104,7 @@ void UnkStruct_020d4968::func_ov009_020d46d0(s32 a) {
     func_ov009_020d4688(mUnk_3c8[0]);
 }
 
-void UnkStruct_020d4968::func_ov009_020d4688(s32 a) {
+void TitleCharacterModel::func_ov009_020d4688(s32 a) {
     if (a == mUnk_3d5) {
         return;
     }

@@ -19,10 +19,10 @@ const Unk020d9930 data_ov009_020d9930[2] = {{0x28, -30, 0x6500}, {0x32, -40, -0x
 Unk0204c9a4W data_ov009_020db134 = {{func_ov009_020d95f8, 0x139, 0x130}, LoadTtlBirdFiles};
 
 Unk020d8fe8Fn data_ov009_020dc1a4[4] = {
-    &UnkStruct_020d8fe8::func_ov009_020d91ac,
-    &UnkStruct_020d8fe8::func_ov009_020d914c,
-    &UnkStruct_020d8fe8::func_ov009_020d90c8,
-    &UnkStruct_020d8fe8::func_ov009_020d9060,
+    &TtlBirdEntry::StartWhenChildrenShown,
+    &TtlBirdEntry::AdvanceUntilHalt,
+    &TtlBirdEntry::AdvanceUntilSurprise,
+    &TtlBirdEntry::ShrinkUntilOffScreen,
 };
 
 Process *func_ov009_020d95f8(void) {
@@ -35,11 +35,11 @@ TtlBird::TtlBird() {
 
 TtlBird::~TtlBird() {}
 
-UnkStruct_020d8fe8::UnkStruct_020d8fe8() {
+TtlBirdEntry::TtlBirdEntry() {
     mState = 0;
 }
 
-UnkStruct_020d8fe8::~UnkStruct_020d8fe8() {}
+TtlBirdEntry::~TtlBirdEntry() {}
 
 s32 TtlBird::TryInitOnCreate() {
     if (!func_v13(0x60, data_0208b720)) {
@@ -100,7 +100,7 @@ BOOL LoadTtlBirdFiles(void) {
     return TRUE;
 }
 
-void UnkStruct_020d8fe8::AdvanceState() {
+void TtlBirdEntry::AdvanceState() {
     if (data_ov009_020dc1a4[mState] != NULL) {
         (this->*data_ov009_020dc1a4[mState])();
     }
@@ -113,13 +113,13 @@ void UnkStruct_020d8fe8::AdvanceState() {
     mPos.x = mPos.x + MUL_FIXED12_ROUNDED(v2, mAmplitudeX);
 }
 
-void UnkStruct_020d8fe8::func_ov009_020d91ac() {
+void TtlBirdEntry::StartWhenChildrenShown() {
     if (data_ov009_020dc1a0->mCreator->mState == 1) {
         mState = 1;
     }
 }
 
-void UnkStruct_020d8fe8::func_ov009_020d914c() {
+void TtlBirdEntry::AdvanceUntilHalt() {
     if (data_ov009_020dc1a0->mCreator->mState == 3) {
         mState = 2;
         data_ov009_020dc1a0->mTtlBirdNsbmdAndNsbca.mUnk_90.mUnk_08 = 0x800;
@@ -128,10 +128,10 @@ void UnkStruct_020d8fe8::func_ov009_020d914c() {
     mAngleY = mAngleY + (((AdvanceRandomAndSetCaller() >> 16) & 0x7ff) + 0x100);
 }
 
-void UnkStruct_020d8fe8::func_ov009_020d90c8() {
-    TtlBird *v1 = data_ov009_020dc1a0;
-    if (v1->mCreator->mState == 5) {
-        v1->mTtlBirdNsbmdAndNsbca.mUnk_90.mUnk_08 = 0x800;
+void TtlBirdEntry::AdvanceUntilSurprise() {
+    TtlBird *birdObject = data_ov009_020dc1a0;
+    if (birdObject->mCreator->mState == 5) {
+        birdObject->mTtlBirdNsbmdAndNsbca.mUnk_90.mUnk_08 = 0x800;
         mState = 3;
         mAmplitudeX = 0x14cd;
         mAngleY = 0x4000;
@@ -141,9 +141,9 @@ void UnkStruct_020d8fe8::func_ov009_020d90c8() {
     mAngleY = mAngleY + (((AdvanceRandomAndSetCaller() >> 16) & 0x7ff) + 0x100);
 }
 
-void UnkStruct_020d8fe8::func_ov009_020d9060() {
-    const Unk020d9930 *v1 = &data_ov009_020d9930[mTableIndex];
-    func_020433f8(&mAngleX, v1->mTargetAngleX, 0x550);
+void TtlBirdEntry::ShrinkUntilOffScreen() {
+    const Unk020d9930 *tableRow = &data_ov009_020d9930[mTableIndex];
+    func_020433f8(&mAngleX, tableRow->mTargetAngleX, 0x550);
     ApproachTargetValue(&mScale, 0, 10);
     if (mPos.x > 0x120000 || mPos.x < -0x20000) {
         mState = 0;
@@ -152,7 +152,7 @@ void UnkStruct_020d8fe8::func_ov009_020d9060() {
     }
 }
 
-void UnkStruct_020d8fe8::InitFromTable(s32 a) {
+void TtlBirdEntry::InitFromTable(s32 a) {
     s8 c;
     u32 d;
     s32 b;

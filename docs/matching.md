@@ -794,7 +794,7 @@
   loop by values kept on the stack -> each pair is a local of a class with an empty destructor, in a block of its own,
   changed by inlines that return a reference to it (`f(g(t, k), x, y)`) (DrawSegmentChain).
 - A class temporary in the wrong stack slot -> temporaries of calls made inside a static inline come after the
-  function's own; put the call, its array or its vector in one (UnkStruct_020daaec::func_v0, DrawModelAndTail).
+  function's own; put the call, its array or its vector in one (OrthographicCamera::func_v0, DrawModelAndTail).
 - A pair passed by address sits in the frame above pairs declared later, below the pairs of later calls -> it is a
   temporary in the call (`f(&T(d, e), &h)`), and so are the copies passed to the later calls (`&T(t)`); temporaries come
   after all declared objects (UnkStruct_0210d5cc::AdvanceRound).

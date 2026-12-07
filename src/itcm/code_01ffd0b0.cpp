@@ -35,7 +35,7 @@ void func_01ffd0b4(void) {
     OS_WakeupThread(&data_020859b0);
     p = (u32 *) data_027e0000 + 0xc00;
     p[0x3fe] |= 1;
-    data_ov009_020dbbac->mUnk_0f0.func_ov009_020ce048();
+    data_ov009_020dbbac->mScrollingBackground.WriteScrollAndTileData();
 }
 
 void func_01ffd0b0(void) {

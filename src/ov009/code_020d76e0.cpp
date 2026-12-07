@@ -13,9 +13,15 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 Unk0204c9a4W data_ov009_020daf4c = {{func_ov009_020d7cf0, 0x135, 0x12c}, LoadPeachFiles};
 
 Unk020d76e0Fn data_ov009_020dc11c[9] = {
-    &Peach::func_ov009_020d7abc, &Peach::func_ov009_020d7a68, &Peach::func_ov009_020d7a1c,
-    &Peach::func_ov009_020d79b0, &Peach::func_ov009_020d7964, &Peach::func_ov009_020d78f0,
-    &Peach::func_ov009_020d7858, &Peach::func_ov009_020d77bc, &Peach::func_ov009_020d77a0,
+    &Peach::StartOnCreatorHalt,
+    &Peach::StopAndStartNoticeAfterFrames,
+    &Peach::StartNoticeWaitAfterNoticeEnd,
+    &Peach::StartAnimationOnCreatorSurprise,
+    &Peach::StartPersonAfterSurpriseEnd,
+    &Peach::StartAnimationOnCreatorCatch,
+    &Peach::MoveAfterAnimationEnd,
+    &Peach::FollowKoopajrAndStartSound,
+    &Peach::FollowKoopajr,
 };
 
 Process *func_ov009_020d7cf0(void) {
@@ -79,14 +85,14 @@ s32 Peach::AdvanceOnExecute() {
     return TRUE;
 }
 
-void Peach::func_ov009_020d7abc() {
+void Peach::StartOnCreatorHalt() {
     if (mCreator->mState != 3) {
         return;
     }
     SetState(1);
 }
 
-void Peach::func_ov009_020d7a68() {
+void Peach::StopAndStartNoticeAfterFrames() {
     if (mStateFrames < 0x1e) {
         return;
     }
@@ -96,7 +102,7 @@ void Peach::func_ov009_020d7a68() {
     SetState(2);
 }
 
-void Peach::func_ov009_020d7a1c() {
+void Peach::StartNoticeWaitAfterNoticeEnd() {
     if (!mPeachNsbmdAndPeachTtlNsbca.mUnk_90.func_0201fe34()) {
         return;
     }
@@ -104,7 +110,7 @@ void Peach::func_ov009_020d7a1c() {
     SetState(3);
 }
 
-void Peach::func_ov009_020d79b0() {
+void Peach::StartAnimationOnCreatorSurprise() {
     if (mCreator->mState != 5) {
         return;
     }
@@ -116,7 +122,7 @@ void Peach::func_ov009_020d79b0() {
     SetState(4);
 }
 
-void Peach::func_ov009_020d7964() {
+void Peach::StartPersonAfterSurpriseEnd() {
     if (!mPeachNsbmdAndPeachTtlNsbca.mUnk_90.func_0201fe34()) {
         return;
     }
@@ -124,7 +130,7 @@ void Peach::func_ov009_020d7964() {
     SetState(5);
 }
 
-void Peach::func_ov009_020d78f0() {
+void Peach::StartAnimationOnCreatorCatch() {
     if (mCreator->mState != 7) {
         return;
     }
@@ -136,7 +142,7 @@ void Peach::func_ov009_020d78f0() {
     SetState(6);
 }
 
-void Peach::func_ov009_020d7858() {
+void Peach::MoveAfterAnimationEnd() {
     if (mPeachNsbmdAndPeachTtlNsbca.mUnk_90.func_0201fe34()) {
         mMoveSpeed = 0x2300;
         mMoveRotation.mUnk_04 = 0;
@@ -155,8 +161,8 @@ void Peach::func_ov009_020d7858() {
     SetState(7);
 }
 
-void Peach::func_ov009_020d77bc() {
-    mPos.x = mCreator->mUnk_018->mPos.x;
+void Peach::FollowKoopajrAndStartSound() {
+    mPos.x = mCreator->mKoopajr->mPos.x;
     if (mStateFrames == 4) {
         UnkStruct_02039208 v1;
         StartSoundId(0x10b, &mPos);
@@ -173,10 +179,10 @@ void Peach::func_ov009_020d77bc() {
     SetState(8);
 }
 
-void Peach::func_ov009_020d77a0() {
-    UnkStruct_020d52d0 *v1 = mCreator->mUnk_018;
-    mPos.x = v1->mPos.x;
-    mPos.y = v1->mPos.y;
+void Peach::FollowKoopajr() {
+    UnkStruct_020d52d0 *koopajr = mCreator->mKoopajr;
+    mPos.x = koopajr->mPos.x;
+    mPos.y = koopajr->mPos.y;
 }
 
 void Peach::SetState(s32 a) {

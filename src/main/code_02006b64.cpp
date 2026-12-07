@@ -692,7 +692,7 @@ void func_02006f14(void) {
 
 void func_02006ee8(void) {
     if (data_02085b10 != 0) {
-        data_02085b10->func_ov009_020cc5f8();
+        data_02085b10->WriteWindowRegisters();
     }
 }
 

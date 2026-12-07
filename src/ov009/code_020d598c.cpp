@@ -14,10 +14,10 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 Unk0204c9a4W data_ov009_020dacdc = {{func_ov009_020d5d58, 0x133, 0x12a}, LoadShellGreenBNsbmd};
 
 Unk020d598cFn data_ov009_020dbf9c[4] = {
-    &ShellGreenB::func_ov009_020d5b48,
-    &ShellGreenB::func_ov009_020d5ae0,
-    &ShellGreenB::func_ov009_020d5a94,
-    &ShellGreenB::func_ov009_020d5a40,
+    &ShellGreenB::MoveLeftOnCreatorState,
+    &ShellGreenB::StopAtLeftLimit,
+    &ShellGreenB::RequestViewOscillationAfterFrames,
+    &ShellGreenB::StartHanaAnimationsAtFrames,
 };
 
 Process *func_ov009_020d5d58(void) {
@@ -72,11 +72,11 @@ s32 ShellGreenB::AdvanceOnExecute() {
     AdvancePosFromSpeed(0);
     (this->*mStateHandler)();
     mRotation.mUnk_06 = mRotation.mUnk_06 + 0x1000;
-    mCreator->func_ov009_020cd224(this);
+    mCreator->StartHanaAnimationOnPass(this);
     return TRUE;
 }
 
-void ShellGreenB::func_ov009_020d5b48() {
+void ShellGreenB::MoveLeftOnCreatorState() {
     if (mCreator->mState != 0xe) {
         return;
     }
@@ -87,7 +87,7 @@ void ShellGreenB::func_ov009_020d5b48() {
     SetState(1);
 }
 
-void ShellGreenB::func_ov009_020d5ae0() {
+void ShellGreenB::StopAtLeftLimit() {
     mKind6Id = func_02022890(mKind6Id, 6, mPos, NULL, NULL, NULL, NULL);
     if (mPos.x >= -0x20000) {
         return;
@@ -97,25 +97,25 @@ void ShellGreenB::func_ov009_020d5ae0() {
     SetState(2);
 }
 
-void ShellGreenB::func_ov009_020d5a94() {
+void ShellGreenB::RequestViewOscillationAfterFrames() {
     if (mStateFrames < 0x1e) {
         return;
     }
-    mCreator->mUnk_0c4.func_ov009_020cc304();
+    mCreator->mViewOscillation.RequestLargest();
     mCreator->SetState(0xf);
     StartSoundId(0x103, NULL);
     SetState(3);
 }
 
-void ShellGreenB::func_ov009_020d5a40() {
+void ShellGreenB::StartHanaAnimationsAtFrames() {
     if (mStateFrames == 4) {
-        func_ov009_020d8cf4(mCreator->mUnk_030, this, 1);
+        func_ov009_020d8cf4(mCreator->mFirstHana, this, 1);
         return;
     }
     if (mStateFrames != 8) {
         return;
     }
-    func_ov009_020d8cf4(mCreator->mUnk_034, this, 1);
+    func_ov009_020d8cf4(mCreator->mSecondHana, this, 1);
 }
 
 void ShellGreenB::SetState(s32 a) {
