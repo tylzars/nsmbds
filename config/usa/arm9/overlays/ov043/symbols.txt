@@ -1,5 +1,5 @@
-_ZN18UnkStruct_02148b1cD1Ev kind:function(arm,size=0x12c) addr:0x02146c60
-_ZN18UnkStruct_02148b1cD0Ev kind:function(arm,size=0x134) addr:0x02146d8c
+_ZN18UnkStruct_02148b1cD1Ev kind:function(arm,size=0x12c) addr:0x02146c60 weak
+_ZN18UnkStruct_02148b1cD0Ev kind:function(arm,size=0x134) addr:0x02146d8c weak
 _ZN11ParabolaSet15AdvanceParabolaEP6Vectori kind:function(arm,size=0xc8) addr:0x02146ec0
 _ZN11ParabolaSet13ResetParabolaEP6VectorS1_iii kind:function(arm,size=0xc8) addr:0x02146f88
 _ZN11ParabolaSetD1Ev kind:function(arm,size=0x10) addr:0x02147050

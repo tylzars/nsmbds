@@ -6,6 +6,7 @@
 
 // provisional: file name and boundaries
 src/ov043/code_02146c60_ov043.cpp:
+    complete
     .text       start:0x02146c60 end:0x021489b0
     .rodata     start:0x021489b0 end:0x02148aac
     .data       start:0x02148ac0 end:0x02148c28

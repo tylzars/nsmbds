@@ -21,415 +21,101 @@
 
 inline Vector::Vector() {}
 
-BOOL ParabolaSet::AdvanceParabola(UnkStruct_02003080 *a, s32 b) {
-    if (mElapsedFrames[b] < mFrameCounts[b]) {
-        mElapsedFrames[b] = mElapsedFrames[b] + 1;
-        s32 elapsedFrames = mElapsedFrames[b];
-        s32 heightOffset =
-            MUL_FIXED12_ROUNDED(mHeightFactor[b], (elapsedFrames * (mFrameCounts[b] - elapsedFrames)) << 12);
-        s32 horizontalSpeed = mHorizontalSpeedPerCall[b];
-        func_020434d8(&a->x, mTarget.x, horizontalSpeed);
-        a->y = a->y - mLastHeight[b];
-        func_020434d8(&a->y, mTarget.y, mVerticalSpeedPerCall[b]);
-        a->y = a->y + heightOffset;
-        mLastHeight[b] = heightOffset;
-        return 0;
-    }
+Process *func_ov043_02148888(void) {
+    return new UnkStruct_02148b1c();
+}
+
+BOOL func_ov043_021487d0(void) {
+    AcquireBufferFileInActiveSlots(0x5ba, 0);
+    AcquireBufferFileInActiveSlots(0x5b9, 0);
+    func_02009c64(0x573, 0);
+    func_02009c64(0x574, 0);
+    func_02009c64(0x580, 0);
+    LoadThirdKindFiles();
+    AcquireBufferFileInActiveSlots(0x4d3, 0);
+    AcquireBufferFileInActiveSlots(0x4d4, 0);
+    AcquireBufferFileInActiveSlots(0x4d5, 0);
+    AcquireBufferFileInActiveSlots(0x4d6, 0);
+    AcquireBufferFileInActiveSlots(0x4d7, 0);
+    LoadKoopaJrFilesAndObjVramFiles();
     return 1;
 }
 
-void ParabolaSet::ResetParabola(Vector *targetPtr, UnkStruct_02003080 *startPtr, s32 index, s32 peakHeight,
-                                s32 frameCount) {
-    Vector difference = ComputeVectorDifference(*targetPtr, *startPtr);
-    mElapsedFrames[index] = 0;
-    mTarget.x = targetPtr->x;
-    mTarget.y = targetPtr->y;
-    mTarget.z = targetPtr->z;
-    mLastHeight[index] = 0;
-    mFrameCounts[index] = frameCount;
-    mHeightFactor[index] = FX_Div(peakHeight << 3, (mFrameCounts[index] * mFrameCounts[index]) << 12) >> 1;
-    s32 frameCountFixedPoint = mFrameCounts[index] << 12;
-    s32 verticalSpeed = FX_Div(difference.y, frameCountFixedPoint);
-    if (verticalSpeed < 0) {
-        verticalSpeed = -verticalSpeed;
+s32 UnkStruct_02148b1c::TryCreateModelsOrLocateTex() {
+    NNSG3dResFileHeader *a = FindSlotFileData(0x5ba);
+    void *b = FindSlotFileData(0x5b9);
+    if (mPotModel.TryInitModelAndAnm(a, b, 0, 0, 0) == 0) {
+        return 0;
     }
-    mVerticalSpeedPerCall[index] = verticalSpeed;
-    s32 horizontalSpeed = FX_Div(difference.x, frameCountFixedPoint);
-    if (horizontalSpeed < 0) {
-        horizontalSpeed = -horizontalSpeed;
+    NNSG3dResFileHeader *c = FindSlotFileData(0x573);
+    void *d = FindSlotFileData(0x580);
+    if (mKoopaJrModel.TryInitModelAndAnm(c, d, 0, 0, 0) == 0) {
+        return 0;
     }
-    mHorizontalSpeedPerCall[index] = horizontalSpeed;
-}
-
-ParabolaSet::~ParabolaSet() {}
-
-ParabolaSet::ParabolaSet() {}
-
-s32 UnkStruct_02148b1c::DrawObject() {
-    Vector v1(mPos);
-    Rotation v2 = mRotation;
-    if (mPotHidden == 0) {
-        func_ov000_020a04c0(&v1, &v2, 1);
-        func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-        ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
-        mPotModel.mUnk_60 = data_0208b6e8;
-        mPotModel.DrawWithScale(&mScale);
-        RefreshNodePosition();
+    void *e = FindSlotFileData(0x574);
+    if (((UnkStruct_02018c3c *) &mKoopaJrNsbva)->InitAnimationObject(&mKoopaJrModel.mRenderObject, e, 0, 0) == 0) {
+        return 0;
     }
-    v1.x = mKoopaJrPos.x;
-    v1.y = mKoopaJrPos.y;
-    v1.z = mKoopaJrPos.z;
-    v2.mAngleX = mKoopaJrRotation.mAngleX;
-    v2.mAngleY = mKoopaJrRotation.mAngleY;
-    v2.mAngleZ = mKoopaJrRotation.mAngleZ;
-    func_ov000_020a04c0(&v1, &v2, 1);
-    func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
-    mKoopaJrModel.mUnk_60 = data_0208b6e8;
-    mKoopaJrModel.DrawWithScale(&mKoopaJrScale);
-    if (mBonesShown == 1) {
-        Vector v3;
-        v3.x = 0x1000;
-        v3.y = 0x1000;
-        v3.z = 0x1000;
-        for (s32 i = 0; i < 7; i++) {
-            v2.mAngleX = mBoneRotations[i].mAngleX;
-            v2.mAngleY = mBoneRotations[i].mAngleY;
-            v2.mAngleZ = mBoneRotations[i].mAngleZ;
-            v1.x = mBonePositions[i].x;
-            v1.y = mBonePositions[i].y;
-            v1.z = mBonePositions[i].z;
-            func_ov000_020a04c0(&v1, &v2, 1);
-            func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-            ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
-            mBoneModels[gBoneModelIndex[i]].mUnk_60 = data_0208b6e8;
-            mBoneModels[gBoneModelIndex[i]].DrawWithScale(&v3);
+    u32 v1[5] = {0x4d3, 0x4d4, 0x4d5, 0x4d6, 0x4d7};
+    for (s32 i = 0; i < 5; i++) {
+        if (mBoneModels[i].InitModelRenderObject(FindSlotFileData(v1[i]), 0, 0) == 0) {
+            return 0;
         }
     }
     return 1;
 }
 
-void UnkStruct_02148b1c::RefreshNodePosition() {
-    MtxFx43 a;
-    mPotModel.TryGetNodeMatrix(1, &a);
-    Vec3 b = {0, 0, 0};
-    MTX_MultVec43(&b, &a, &mNodePosition);
+BOOL UnkStruct_02148b1c::SetCurrentFunc(Unk02148b1cFn newFunc, s32 b) {
+    if (mCurrentFunc != newFunc) {
+        if (mCurrentFunc != 0) {
+            mCurrentFuncStep = -1;
+            (this->*mCurrentFunc)(b);
+        }
+        mCurrentFunc = newFunc;
+        if (mCurrentFunc != 0) {
+            mCurrentFuncStep = 0;
+            (this->*mCurrentFunc)(b);
+        }
+    }
+    return TRUE;
+}
+
+static inline Unk02148b1cFn func_ov043_02147598_inline() {
+    return &UnkStruct_02148b1c::AdvanceCreateKoopaJr;
 }
 
 const TileBoundsRecord gTopBounds = {0, 0, -0x8000};
 
-s32 UnkStruct_02148b1c::TryInitOnCreate() {
-    if (func_v13(0xe0, data_0208b720) == 0) {
-        return 0;
-    }
-    mScale.x = 0x1000;
-    mScale.y = 0x1000;
-    mScale.z = 0x1000;
-    mPos.z = 0x100000;
-    mKoopaJrPos.x = mPos.x;
-    mKoopaJrPos.y = mPos.y;
-    mKoopaJrPos.z = mPos.z;
-    mKoopaJrPos.z = 0xc0000;
-    mKoopaJrPos.x = mKoopaJrPos.x - 0x50000;
-    mKoopaJrRotation.mAngleY = data_ov000_020c4ec8[1];
-    mKoopaJrScale.x = 0x1000;
-    mKoopaJrScale.y = 0x1000;
-    mKoopaJrScale.z = 0x1000;
-    mVisibilityFrame = 0;
-    *mKoopaJrNsbva.mUnk_14 = mVisibilityFrame;
-    mMainTileContact.SetBoundsFromObject(this, &gTopBounds, 0, 0, 0);
-    for (s32 i = 0; i < 7; i++) {
-        mBonePositions[i].x = mKoopaJrPos.x;
-        mBonePositions[i].y = mKoopaJrPos.y;
-        mBonePositions[i].z = mKoopaJrPos.z;
-        mBonePositions[i].x = mBonePositions[i].x - gBoneStartOffset[i][0];
-        mBonePositions[i].y = mBonePositions[i].y + gBoneStartOffset[i][1];
-        mBonePositions[i].z = gBoneStartOffset[i][2] + 0x80000;
-        mBoneRotations[i].mAngleX = gBoneStartRotation[i][0];
-        mBoneRotations[i].mAngleY = gBoneStartRotation[i][1];
-        mBoneRotations[i].mAngleZ = gBoneStartRotation[i][2];
-    }
-    mPotHidden = 0;
-    mBonesShown = 1;
-    mNodeEmitterEntry = 0;
-    mFirstEmitterEntry = 0;
-    mSecondEmitterEntry = 0;
-    mUnk_3e6 = 1;
-    mPendingReactions = 1;
-    SetCurrentFunc(&UnkStruct_02148b1c::AdvanceTiltBonesUntilPlayerNear, 0);
-    return 1;
+static inline Unk02148b1cFn func_ov043_02147684_inline() {
+    return &UnkStruct_02148b1c::AdvanceUntilSignaled;
 }
 
-BOOL UnkStruct_02148b1c::AdvanceNormalState() {
-    AdvanceCurrentFunc(0);
-    UpdateSlotPositionsAndZoom(mPos, 1, mContainingRectId);
-    return 1;
+static inline Unk02148b1cFn func_ov043_021481bc_inline() {
+    return &UnkStruct_02148b1c::AdvanceTiltBonesUntilPlayerNear;
 }
 
-BOOL UnkStruct_02148b1c::AdvanceCurrentFunc(s32 a) {
-    return (this->*mCurrentFunc)(a);
+static inline Unk02148b1cFn func_ov043_02147cec_inline() {
+    return &UnkStruct_02148b1c::AdvanceRotateToFirstAngle;
 }
 
-BOOL UnkStruct_02148b1c::AdvanceCreateKoopaJr(s32 a) {
-    s16 step = mCurrentFuncStep;
-    if (step == 0) {
-        mCurrentFuncStep = step + 1;
-    } else if (step != -1) {
-        mKoopaJrModel.mUnk_90.func_0201feb8();
-        if ((u16) (mKoopaJrModel.mUnk_90.mUnk_04 >> 12) == 0x24) {
-            ((Unk02146c60A *) FindNextObjectOfKind(0x73, 0))->mUnk_568 = 1;
-            u16 carriedValue = ((Unk0209bf10B *) FindNextObjectOfKind(0x109, 0))->mUnk_33c;
-            Vector spawnPosition(mKoopaJrPos);
-            spawnPosition.z = 0x80000;
-            ((Unk0209bf10B *) CreateKoopaJrObject(spawnPosition))->mUnk_33c = carriedValue;
-            RequestEnd();
-            data_ov000_020ca8d0 = data_ov000_020ca8d0 & ~0x8000;
-        }
-    }
-    return 1;
-}
-
-BOOL UnkStruct_02148b1c::AdvanceUntilSignaled(s32 a) {
-    s16 step = mCurrentFuncStep;
-    if (step == 0) {
-        mKoopaJrModel.StartAnimation(4, 0x40000000, 0x800, 0);
-        StartSoundId(0x193, &mPos);
-        s32 zoneRect[3];
-        FindZoneRectById(0, zoneRect);
-        s32 rightEdge = zoneRect[0] + zoneRect[2];
-        gTileMapView->StoreScrollLimit((zoneRect[0] << 4) >> 16, 1);
-        gTileMapView->StoreScrollLimit((rightEdge << 4) >> 16, 0);
-        ResetFollowXAndHoldTimer();
-        mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
-        mKoopaJrModel.mUnk_90.func_0201feb8();
-        if ((u16) (mKoopaJrModel.mUnk_90.mUnk_04 >> 12) == 9) {
-            mVisibilityFrame = 0x1000;
-            *mKoopaJrNsbva.mUnk_14 = mVisibilityFrame;
-        }
-        if (mSignaled != 0) {
-            SetCurrentFunc(&UnkStruct_02148b1c::AdvanceCreateKoopaJr, 0);
-        }
-    }
-    return 1;
-}
-
-const s16 gBoneStartRotation[7][3] = {{0, -0x2000, 0}, {0, -0x2000, 0}, {0x4000, -0x4000, 0}, {0, -0x2000, 0},
-                                      {0, -0x2000, 0}, {0, -0x2000, 0}, {0, -0x2000, 0}};
-const s32 gBoneStartOffset[7][3] = {{0x2c000, 0x8000, 0x30000}, {0x1c000, 0x4000, 0x20000}, {0x20000, 0x10000, 0x10000},
-                                    {0x18000, 0x8000, 0},       {0x10000, 0x8000, 0x30000}, {0x4000, 0x4000, 0x10000},
-                                    {0xc000, 0x8000, 0}};
-const s16 gTiltCenterAngle[4] = {0, 0, 0x4000, 0};
-
-BOOL UnkStruct_02148b1c::AdvanceRotateToSecondAngle(s32 a) {
-    s16 step = mCurrentFuncStep;
-    if (step == 0) {
-        mKoopaJrModel.StartAnimation(3, 0, 0x800, 0);
-        mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
-        mKoopaJrRotation.mAngleY = mKoopaJrRotation.mAngleY + data_ov000_020c4ed0[1];
-        if (mKoopaJrRotation.mAngleY == -0x4000) {
-            SetCurrentFunc(&UnkStruct_02148b1c::AdvanceUntilSignaled, 0);
-        }
-        mKoopaJrModel.mUnk_90.func_0201feb8();
-    }
-    return 1;
-}
-
-BOOL UnkStruct_02148b1c::AdvanceAnimationBeforeSecondAngle(s32 a) {
-    s16 step = mCurrentFuncStep;
-    if (step == 0) {
-        mKoopaJrModel.StartAnimation(2, 0x40000000, 0x800, 0);
-        mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
-        if (mKoopaJrModel.mUnk_90.func_0201fe34() != 0) {
-            SetCurrentFunc(&UnkStruct_02148b1c::AdvanceRotateToSecondAngle, 0);
-        }
-        mKoopaJrModel.mUnk_90.func_0201feb8();
-    }
-    return 1;
-}
-
-ProcessKindRecord data_ov043_02148b08 = {{func_ov043_02148888, 0x74, 0x86}, func_ov043_021487d0};
-
-BOOL UnkStruct_02148b1c::AdvancePotSequence(s32 a) {
-    s16 step = mCurrentFuncStep;
-    if (step == 0) {
-        mPotModel.StartAnimation(0, 0x40000000, 0x800, 0);
-        mKoopaJrModel.StartAnimation(6, 0, 0x800, 0);
-        StartSoundId(0x172, &mPos);
-        mStateCounter = 0;
-        mStep = 0;
-        mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
-        switch (mStep) {
-            case 0: {
-                u16 frameIndex = mPotModel.mUnk_90.mUnk_04 >> 12;
-                if (frameIndex == 10) {
-                    StartSoundId(0x1a8, &mPos);
-                } else if (frameIndex == 27) {
-                    mPotModel.StartAnimation(1, 0, 0x800, 0);
-                    mStateCounter = 0;
-                    mStep = 1;
-                }
-                break;
-            }
-            case 1:
-                if ((u16) (mPotModel.mUnk_90.mUnk_04 >> 12) == 0) {
-                    mStateCounter = mStateCounter + 1;
-                    if (mStateCounter == 10) {
-                        mPotModel.StartAnimation(0, 0x40000000, 0x800, 0);
-                        mPotModel.mUnk_90.mUnk_04 = 0x1b000;
-                        mStep = 2;
-                        StartShakeOnMatchingSlots(7, (GetCurrentSlotObject())->mContainingRectId);
-                    }
-                }
-                break;
-            case 2:
-                if (mPotModel.mUnk_90.func_0201fe34() != 0) {
-                    mPotModel.StartAnimation(2, 0x40000000, 0x800, 0);
-                    mStateCounter = 0;
-                    mNodeEmitterEntry = 0;
-                    mStep = 3;
-                } else if ((u16) (mPotModel.mUnk_90.mUnk_04 >> 12) == 0x23) {
-                    StartSoundId(0x1aa, &mPos);
-                }
-                break;
-            case 3:
-                if (mPotModel.mUnk_90.func_0201fe34() != 0) {
-                    mPotHidden = 1;
-                    u16 carriedValue = ((Unk0209bf10B *) FindNextObjectOfKind(0x109, 0))->mUnk_33c;
-                    Vector spawnPosition(mPos);
-                    spawnPosition.z = 0x80000;
-                    ((Unk0209bf10B *) CreateWithStartValues(0x85, 1, &spawnPosition, 0, 0, 0))->mUnk_33c = carriedValue
-                                                                                                           << 8;
-                    SetCurrentFunc(&UnkStruct_02148b1c::AdvanceAnimationBeforeSecondAngle, 0);
-                    CreateSecondEmitterAt(0, mPos);
-                    CreateSecondEmitterAt(1, mPos);
-                    CreateSecondEmitterAt(2, mPos);
-                    CreateSecondEmitterAt(3, mPos);
-                    CreateSecondEmitterAt(4, mPos);
-                    CreateSecondEmitterAt(5, mPos);
-                    CreateSecondEmitterAt(6, mPos);
-                    StartShakeOnMatchingSlots(2, (GetCurrentSlotObject())->mContainingRectId);
-                    StartSeqRememberingId(0x15);
-                    StartSoundId(0x1a9, &mPos);
-                    ((Unk02146c60A *) FindNextObjectOfKind(0x73, 0))->mUnk_568 = 1;
-                } else if ((u16) (mPotModel.mUnk_90.mUnk_04 >> 12) == 14) {
-                    ClearShakesWrapper();
-                }
-                break;
-        }
-        mPotModel.mUnk_90.func_0201feb8();
-        mKoopaJrModel.mUnk_90.func_0201feb8();
-        mNodeEmitterFrames = mNodeEmitterFrames + 1;
-        if (mNodeEmitterFrames < 0xf0) {
-            mNodeEmitterEntry = KeepOrCreateSecondEmitterEntry(mNodeEmitterEntry, 16, mNodePosition, 0, 0, 0, 0);
-        } else {
-            mNodeEmitterEntry = KeepOrCreateSecondEmitterEntry(mNodeEmitterEntry, 15, mNodePosition, 0, 0, 0, 0);
-        }
-    }
-    return 1;
-}
-
-BOOL UnkStruct_02148b1c::AdvanceRotateToFirstAngle(s32 a) {
-    s16 step = mCurrentFuncStep;
-    if (step == 0) {
-        mStateCounter = 0;
-        mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
-        mKoopaJrRotation.mAngleY = mKoopaJrRotation.mAngleY + data_ov000_020c4ed0[0];
-        if (mKoopaJrRotation.mAngleY == data_ov000_020c4ec8[0]) {
-            SetCurrentFunc(&UnkStruct_02148b1c::AdvancePotSequence, 0);
-        }
-        mPotModel.mUnk_90.func_0201feb8();
-        mKoopaJrModel.mUnk_90.func_0201feb8();
-        mNodeEmitterEntry = KeepOrCreateSecondEmitterEntry(mNodeEmitterEntry, 16, mNodePosition, 0, 0, 0, 0);
-        mNodeEmitterFrames = mNodeEmitterFrames + 1;
-    }
-    return 1;
-}
-
-const s16 gTiltAmplitude[4] = {0x400, 0x400, 0x200, 0};
-
-BOOL UnkStruct_02148b1c::AdvanceFlyBones(s32 a) {
-    s16 step = mCurrentFuncStep;
-    if (step == 0) {
-        mKoopaJrModel.StartAnimation(1, 0x40000000, 0x800, 0);
-        mBoneTarget.x = mPos.x;
-        mBoneTarget.y = mPos.y;
-        mBoneTarget.z = mPos.z;
-        mBoneTarget.y = mBoneTarget.y + 0x10000;
-        for (s32 i = 0; i < 7; i++) {
-            mBoneParabolas.ResetParabola(&mBoneTarget, &mBonePositions[i], i, gBonePeakHeight[i],
-                                         gBoneFrameCounts[i] + 10);
-        }
-        mStateCounter = 30;
-        mUnk_ac6 = 0;
-        mNodeEmitterFrames = 0;
-        mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
-        if (mStateCounter == 0) {
-            for (s32 i = 0; i < 7; i++) {
-                mBoneParabolas.AdvanceParabola(&mBonePositions[i], i);
-                if (i == 0 || i == 2) {
-                    mBoneRotations[i].mAngleY = mBoneRotations[i].mAngleY + 0x400;
-                }
-            }
-        }
-        if (mKoopaJrModel.mUnk_90.func_0201fe34() != 0) {
-            mBonesShown = 0;
-            SetCurrentFunc(&UnkStruct_02148b1c::AdvanceRotateToFirstAngle, 0);
-        } else if ((u16) (mKoopaJrModel.mUnk_90.mUnk_04 >> 12) == 18) {
-            mStateCounter = 0;
-            if (mUnk_ac6 == 0) {
-                StartSoundId(0x191, &mPos);
-                StartSoundId(0x1a6, &mKoopaJrPos);
-                mUnk_ac6 = 1;
-            }
-        }
-        u16 frameIndex = mKoopaJrModel.mUnk_90.mUnk_04 >> 12;
-        if (frameIndex >= 40) {
-            if (frameIndex == 40) {
-                StartSoundId(0x1a7, &mPos);
-                CreateSecondEmitterAt(35, mPos);
-                CreateSecondEmitterAt(36, mPos);
-            }
-            mPotModel.mUnk_90.func_0201feb8();
-        } else {
-            mFirstEmitterEntry = KeepOrCreateSecondEmitterEntry(mFirstEmitterEntry, 37, mPos, 0, 0, 0, 0);
-            mSecondEmitterEntry = KeepOrCreateSecondEmitterEntry(mSecondEmitterEntry, 38, mPos, 0, 0, 0, 0);
-        }
-        mKoopaJrModel.mUnk_90.func_0201feb8();
-    }
-    return 1;
-}
-
-const s32 gBonePeakHeight[7] = {0x60000, 0x4c000, 0x50000, 0x38000, 0x40000, 0x34000, 0x48000};
-
-BOOL UnkStruct_02148b1c::AdvanceAnimationBeforeFlyBones(s32 a) {
-    s16 step = mCurrentFuncStep;
-    if (step == 0) {
-        mKoopaJrModel.StartAnimation(0, 0x40000000, 0x800, 0);
-        mUnk_ac6 = 20;
-        mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (step != -1) {
-        mUnk_ac6 = mUnk_ac6 - 1;
-        if (mUnk_ac6 == 0) {
-            StartSoundId(0x193, &mPos);
-        }
-        if (mKoopaJrModel.mUnk_90.func_0201fe34() != 0) {
-            SetCurrentFunc(&UnkStruct_02148b1c::AdvanceFlyBones, 0);
-        }
-        mKoopaJrModel.mUnk_90.func_0201feb8();
-        mFirstEmitterEntry = KeepOrCreateSecondEmitterEntry(mFirstEmitterEntry, 37, mPos, 0, 0, 0, 0);
-        mSecondEmitterEntry = KeepOrCreateSecondEmitterEntry(mSecondEmitterEntry, 38, mPos, 0, 0, 0, 0);
-    }
-    return 1;
+static inline Unk02148b1cFn func_ov043_02147ddc_inline() {
+    return &UnkStruct_02148b1c::AdvanceFlyBones;
 }
 
 const u8 gBoneModelIndex[8] = {2, 0, 4, 0, 1, 3, 1, 0};
-const s32 gBoneFrameCounts[8] = {0x3c, 0x32, 0x28, 0x34, 0x26, 0x2d, 0x2a, 0x30};
+
+const s16 gBoneStartRotation[7][3] = {{0, -0x2000, 0}, {0, -0x2000, 0}, {0x4000, -0x4000, 0}, {0, -0x2000, 0},
+                                      {0, -0x2000, 0}, {0, -0x2000, 0}, {0, -0x2000, 0}};
+
+const s32 gBoneStartOffset[7][3] = {{0x2c000, 0x8000, 0x30000}, {0x1c000, 0x4000, 0x20000}, {0x20000, 0x10000, 0x10000},
+                                    {0x18000, 0x8000, 0},       {0x10000, 0x8000, 0x30000}, {0x4000, 0x4000, 0x10000},
+                                    {0xc000, 0x8000, 0}};
+
+static inline Unk02148b1cFn func_ov043_0214790c_inline() {
+    return &UnkStruct_02148b1c::AdvancePotSequence;
+}
+
+const s16 gTiltCenterAngle[4] = {0, 0, 0x4000, 0};
 
 BOOL UnkStruct_02148b1c::AdvanceTiltBonesUntilPlayerNear(s32 a) {
     s16 step = mCurrentFuncStep;
@@ -514,64 +200,406 @@ BOOL UnkStruct_02148b1c::AdvanceTiltBonesUntilPlayerNear(s32 a) {
     return 1;
 }
 
-BOOL UnkStruct_02148b1c::SetCurrentFunc(Unk02148b1cFn newFunc, s32 b) {
-    if (mCurrentFunc != newFunc) {
-        if (mCurrentFunc != 0) {
-            mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+ProcessKindRecord data_ov043_02148b08 = {{func_ov043_02148888, 0x74, 0x86}, func_ov043_021487d0};
+
+BOOL UnkStruct_02148b1c::AdvanceAnimationBeforeFlyBones(s32 a) {
+    s16 step = mCurrentFuncStep;
+    if (step == 0) {
+        mKoopaJrModel.StartAnimation(0, 0x40000000, 0x800, 0);
+        mUnk_ac6 = 20;
+        mCurrentFuncStep = mCurrentFuncStep + 1;
+    } else if (step != -1) {
+        mUnk_ac6 = mUnk_ac6 - 1;
+        if (mUnk_ac6 == 0) {
+            StartSoundId(0x193, &mPos);
         }
-        mCurrentFunc = newFunc;
-        if (mCurrentFunc != 0) {
-            mCurrentFuncStep = 0;
-            (this->*mCurrentFunc)(b);
+        if (mKoopaJrModel.mUnk_90.func_0201fe34() != 0) {
+            SetCurrentFunc(func_ov043_02147ddc_inline(), 0);
         }
+        mKoopaJrModel.mUnk_90.func_0201feb8();
+        mFirstEmitterEntry = KeepOrCreateSecondEmitterEntry(mFirstEmitterEntry, 37, mPos, 0, 0, 0, 0);
+        mSecondEmitterEntry = KeepOrCreateSecondEmitterEntry(mSecondEmitterEntry, 38, mPos, 0, 0, 0, 0);
     }
-    return TRUE;
+    return 1;
 }
 
-s32 UnkStruct_02148b1c::TryCreateModelsOrLocateTex() {
-    NNSG3dResFileHeader *a = FindSlotFileData(0x5ba);
-    void *b = FindSlotFileData(0x5b9);
-    if (mPotModel.TryInitModelAndAnm(a, b, 0, 0, 0) == 0) {
-        return 0;
+BOOL UnkStruct_02148b1c::AdvanceFlyBones(s32 a) {
+    s16 step = mCurrentFuncStep;
+    if (step == 0) {
+        mKoopaJrModel.StartAnimation(1, 0x40000000, 0x800, 0);
+        mBoneTarget.x = mPos.x;
+        mBoneTarget.y = mPos.y;
+        mBoneTarget.z = mPos.z;
+        mBoneTarget.y = mBoneTarget.y + 0x10000;
+        for (s32 i = 0; i < 7; i++) {
+            mBoneParabolas.ResetParabola(&mBoneTarget, &mBonePositions[i], i, gBonePeakHeight[i],
+                                         gBoneFrameCounts[i] + 10);
+        }
+        mStateCounter = 30;
+        mUnk_ac6 = 0;
+        mNodeEmitterFrames = 0;
+        mCurrentFuncStep = mCurrentFuncStep + 1;
+    } else if (step != -1) {
+        if (mStateCounter == 0) {
+            for (s32 i = 0; i < 7; i++) {
+                mBoneParabolas.AdvanceParabola(&mBonePositions[i], i);
+                if (i == 0 || i == 2) {
+                    mBoneRotations[i].mAngleY = mBoneRotations[i].mAngleY + 0x400;
+                }
+            }
+        }
+        if (mKoopaJrModel.mUnk_90.func_0201fe34() != 0) {
+            mBonesShown = 0;
+            SetCurrentFunc(func_ov043_02147cec_inline(), 0);
+        } else if ((u16) (mKoopaJrModel.mUnk_90.mUnk_04 >> 12) == 18) {
+            mStateCounter = 0;
+            if (mUnk_ac6 == 0) {
+                StartSoundId(0x191, &mPos);
+                StartSoundId(0x1a6, &mKoopaJrPos);
+                mUnk_ac6 = 1;
+            }
+        }
+        u16 frameIndex = mKoopaJrModel.mUnk_90.mUnk_04 >> 12;
+        if (frameIndex >= 40) {
+            if (frameIndex == 40) {
+                StartSoundId(0x1a7, &mPos);
+                CreateSecondEmitterAt(35, mPos);
+                CreateSecondEmitterAt(36, mPos);
+            }
+            mPotModel.mUnk_90.func_0201feb8();
+        } else {
+            mFirstEmitterEntry = KeepOrCreateSecondEmitterEntry(mFirstEmitterEntry, 37, mPos, 0, 0, 0, 0);
+            mSecondEmitterEntry = KeepOrCreateSecondEmitterEntry(mSecondEmitterEntry, 38, mPos, 0, 0, 0, 0);
+        }
+        mKoopaJrModel.mUnk_90.func_0201feb8();
     }
-    NNSG3dResFileHeader *c = FindSlotFileData(0x573);
-    void *d = FindSlotFileData(0x580);
-    if (mKoopaJrModel.TryInitModelAndAnm(c, d, 0, 0, 0) == 0) {
-        return 0;
+    return 1;
+}
+
+BOOL UnkStruct_02148b1c::AdvanceRotateToFirstAngle(s32 a) {
+    s16 step = mCurrentFuncStep;
+    if (step == 0) {
+        mStateCounter = 0;
+        mCurrentFuncStep = mCurrentFuncStep + 1;
+    } else if (step != -1) {
+        mKoopaJrRotation.mAngleY = mKoopaJrRotation.mAngleY + data_ov000_020c4ed0[0];
+        if (mKoopaJrRotation.mAngleY == data_ov000_020c4ec8[0]) {
+            SetCurrentFunc(func_ov043_0214790c_inline(), 0);
+        }
+        mPotModel.mUnk_90.func_0201feb8();
+        mKoopaJrModel.mUnk_90.func_0201feb8();
+        mNodeEmitterEntry = KeepOrCreateSecondEmitterEntry(mNodeEmitterEntry, 16, mNodePosition, 0, 0, 0, 0);
+        mNodeEmitterFrames = mNodeEmitterFrames + 1;
     }
-    void *e = FindSlotFileData(0x574);
-    if (((UnkStruct_02018c3c *) &mKoopaJrNsbva)->InitAnimationObject(&mKoopaJrModel.mRenderObject, e, 0, 0) == 0) {
-        return 0;
-    }
-    u32 v1[5] = {0x4d3, 0x4d4, 0x4d5, 0x4d6, 0x4d7};
-    for (s32 i = 0; i < 5; i++) {
-        if (mBoneModels[i].InitModelRenderObject(FindSlotFileData(v1[i]), 0, 0) == 0) {
-            return 0;
+    return 1;
+}
+
+BOOL UnkStruct_02148b1c::AdvancePotSequence(s32 a) {
+    s16 step = mCurrentFuncStep;
+    if (step == 0) {
+        mPotModel.StartAnimation(0, 0x40000000, 0x800, 0);
+        mKoopaJrModel.StartAnimation(6, 0, 0x800, 0);
+        StartSoundId(0x172, &mPos);
+        mStateCounter = 0;
+        mStep = 0;
+        mCurrentFuncStep = mCurrentFuncStep + 1;
+    } else if (step != -1) {
+        switch (mStep) {
+            case 0: {
+                u16 frameIndex = mPotModel.mUnk_90.mUnk_04 >> 12;
+                if (frameIndex == 10) {
+                    StartSoundId(0x1a8, &mPos);
+                } else if (frameIndex == 27) {
+                    mPotModel.StartAnimation(1, 0, 0x800, 0);
+                    mStateCounter = 0;
+                    mStep = 1;
+                }
+                break;
+            }
+            case 1:
+                if ((u16) (mPotModel.mUnk_90.mUnk_04 >> 12) == 0) {
+                    mStateCounter = mStateCounter + 1;
+                    if (mStateCounter == 10) {
+                        mPotModel.StartAnimation(0, 0x40000000, 0x800, 0);
+                        mPotModel.mUnk_90.mUnk_04 = 0x1b000;
+                        mStep = 2;
+                        StartShakeOnMatchingSlots(7, (GetCurrentSlotObject())->mContainingRectId);
+                    }
+                }
+                break;
+            case 2:
+                if (mPotModel.mUnk_90.func_0201fe34() != 0) {
+                    mPotModel.StartAnimation(2, 0x40000000, 0x800, 0);
+                    mStateCounter = 0;
+                    mNodeEmitterEntry = 0;
+                    mStep = 3;
+                } else if ((u16) (mPotModel.mUnk_90.mUnk_04 >> 12) == 0x23) {
+                    StartSoundId(0x1aa, &mPos);
+                }
+                break;
+            case 3:
+                if (mPotModel.mUnk_90.func_0201fe34() != 0) {
+                    mPotHidden = 1;
+                    u16 carriedValue = ((Unk0209bf10B *) FindNextObjectOfKind(0x109, 0))->mUnk_33c;
+                    Vector spawnPosition(mPos);
+                    spawnPosition.z = 0x80000;
+                    ((Unk0209bf10B *) CreateWithStartValues(0x85, 1, &spawnPosition, 0, 0, 0))->mUnk_33c = carriedValue
+                                                                                                           << 8;
+                    SetCurrentFunc(&UnkStruct_02148b1c::AdvanceAnimationBeforeSecondAngle, 0);
+                    CreateSecondEmitterAt(0, mPos);
+                    CreateSecondEmitterAt(1, mPos);
+                    CreateSecondEmitterAt(2, mPos);
+                    CreateSecondEmitterAt(3, mPos);
+                    CreateSecondEmitterAt(4, mPos);
+                    CreateSecondEmitterAt(5, mPos);
+                    CreateSecondEmitterAt(6, mPos);
+                    StartShakeOnMatchingSlots(2, (GetCurrentSlotObject())->mContainingRectId);
+                    StartSeqRememberingId(0x15);
+                    StartSoundId(0x1a9, &mPos);
+                    ((Unk02146c60A *) FindNextObjectOfKind(0x73, 0))->mUnk_568 = 1;
+                } else if ((u16) (mPotModel.mUnk_90.mUnk_04 >> 12) == 14) {
+                    ClearShakesWrapper();
+                }
+                break;
+        }
+        mPotModel.mUnk_90.func_0201feb8();
+        mKoopaJrModel.mUnk_90.func_0201feb8();
+        mNodeEmitterFrames = mNodeEmitterFrames + 1;
+        if (mNodeEmitterFrames < 0xf0) {
+            mNodeEmitterEntry = KeepOrCreateSecondEmitterEntry(mNodeEmitterEntry, 16, mNodePosition, 0, 0, 0, 0);
+        } else {
+            mNodeEmitterEntry = KeepOrCreateSecondEmitterEntry(mNodeEmitterEntry, 15, mNodePosition, 0, 0, 0, 0);
         }
     }
     return 1;
 }
 
-BOOL func_ov043_021487d0(void) {
-    AcquireBufferFileInActiveSlots(0x5ba, 0);
-    AcquireBufferFileInActiveSlots(0x5b9, 0);
-    func_02009c64(0x573, 0);
-    func_02009c64(0x574, 0);
-    func_02009c64(0x580, 0);
-    LoadThirdKindFiles();
-    AcquireBufferFileInActiveSlots(0x4d3, 0);
-    AcquireBufferFileInActiveSlots(0x4d4, 0);
-    AcquireBufferFileInActiveSlots(0x4d5, 0);
-    AcquireBufferFileInActiveSlots(0x4d6, 0);
-    AcquireBufferFileInActiveSlots(0x4d7, 0);
-    LoadKoopaJrFilesAndObjVramFiles();
+const s32 gBonePeakHeight[7] = {0x60000, 0x4c000, 0x50000, 0x38000, 0x40000, 0x34000, 0x48000};
+
+BOOL UnkStruct_02148b1c::AdvanceAnimationBeforeSecondAngle(s32 a) {
+    s16 step = mCurrentFuncStep;
+    if (step == 0) {
+        mKoopaJrModel.StartAnimation(2, 0x40000000, 0x800, 0);
+        mCurrentFuncStep = mCurrentFuncStep + 1;
+    } else if (step != -1) {
+        if (mKoopaJrModel.mUnk_90.func_0201fe34() != 0) {
+            SetCurrentFunc(&UnkStruct_02148b1c::AdvanceRotateToSecondAngle, 0);
+        }
+        mKoopaJrModel.mUnk_90.func_0201feb8();
+    }
     return 1;
 }
 
-Process *func_ov043_02148888(void) {
-    return new UnkStruct_02148b1c();
+const s16 gTiltAmplitude[4] = {0x400, 0x400, 0x200, 0};
+
+BOOL UnkStruct_02148b1c::AdvanceRotateToSecondAngle(s32 a) {
+    s16 step = mCurrentFuncStep;
+    if (step == 0) {
+        mKoopaJrModel.StartAnimation(3, 0, 0x800, 0);
+        mCurrentFuncStep = mCurrentFuncStep + 1;
+    } else if (step != -1) {
+        mKoopaJrRotation.mAngleY = mKoopaJrRotation.mAngleY + data_ov000_020c4ed0[1];
+        if (mKoopaJrRotation.mAngleY == -0x4000) {
+            SetCurrentFunc(func_ov043_02147684_inline(), 0);
+        }
+        mKoopaJrModel.mUnk_90.func_0201feb8();
+    }
+    return 1;
 }
+
+BOOL UnkStruct_02148b1c::AdvanceUntilSignaled(s32 a) {
+    s16 step = mCurrentFuncStep;
+    if (step == 0) {
+        mKoopaJrModel.StartAnimation(4, 0x40000000, 0x800, 0);
+        StartSoundId(0x193, &mPos);
+        s32 zoneRect[3];
+        FindZoneRectById(0, zoneRect);
+        s32 rightEdge = zoneRect[0] + zoneRect[2];
+        gTileMapView->StoreScrollLimit((zoneRect[0] << 4) >> 16, 1);
+        gTileMapView->StoreScrollLimit((rightEdge << 4) >> 16, 0);
+        ResetFollowXAndHoldTimer();
+        mCurrentFuncStep = mCurrentFuncStep + 1;
+    } else if (step != -1) {
+        mKoopaJrModel.mUnk_90.func_0201feb8();
+        if ((u16) (mKoopaJrModel.mUnk_90.mUnk_04 >> 12) == 9) {
+            mVisibilityFrame = 0x1000;
+            *mKoopaJrNsbva.mUnk_14 = mVisibilityFrame;
+        }
+        if (mSignaled != 0) {
+            SetCurrentFunc(func_ov043_02147598_inline(), 0);
+        }
+    }
+    return 1;
+}
+
+BOOL UnkStruct_02148b1c::AdvanceCreateKoopaJr(s32 a) {
+    s16 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+    } else if (step != -1) {
+        mKoopaJrModel.mUnk_90.func_0201feb8();
+        if ((u16) (mKoopaJrModel.mUnk_90.mUnk_04 >> 12) == 0x24) {
+            ((Unk02146c60A *) FindNextObjectOfKind(0x73, 0))->mUnk_568 = 1;
+            u16 carriedValue = ((Unk0209bf10B *) FindNextObjectOfKind(0x109, 0))->mUnk_33c;
+            Vector spawnPosition(mKoopaJrPos);
+            spawnPosition.z = 0x80000;
+            ((Unk0209bf10B *) CreateKoopaJrObject(spawnPosition))->mUnk_33c = carriedValue;
+            RequestEnd();
+            data_ov000_020ca8d0 = data_ov000_020ca8d0 & ~0x8000;
+        }
+    }
+    return 1;
+}
+
+BOOL UnkStruct_02148b1c::AdvanceCurrentFunc(s32 a) {
+    return (this->*mCurrentFunc)(a);
+}
+
+BOOL UnkStruct_02148b1c::AdvanceNormalState() {
+    AdvanceCurrentFunc(0);
+    UpdateSlotPositionsAndZoom(mPos, 1, mContainingRectId);
+    return 1;
+}
+
+s32 UnkStruct_02148b1c::TryInitOnCreate() {
+    if (func_v13(0xe0, data_0208b720) == 0) {
+        return 0;
+    }
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
+    mPos.z = 0x100000;
+    mKoopaJrPos.x = mPos.x;
+    mKoopaJrPos.y = mPos.y;
+    mKoopaJrPos.z = mPos.z;
+    mKoopaJrPos.z = 0xc0000;
+    mKoopaJrPos.x = mKoopaJrPos.x - 0x50000;
+    mKoopaJrRotation.mAngleY = data_ov000_020c4ec8[1];
+    mKoopaJrScale.x = 0x1000;
+    mKoopaJrScale.y = 0x1000;
+    mKoopaJrScale.z = 0x1000;
+    mVisibilityFrame = 0;
+    *mKoopaJrNsbva.mUnk_14 = mVisibilityFrame;
+    mMainTileContact.SetBoundsFromObject(this, &gTopBounds, 0, 0, 0);
+    for (s32 i = 0; i < 7; i++) {
+        mBonePositions[i].x = mKoopaJrPos.x;
+        mBonePositions[i].y = mKoopaJrPos.y;
+        mBonePositions[i].z = mKoopaJrPos.z;
+        mBonePositions[i].x = mBonePositions[i].x - gBoneStartOffset[i][0];
+        mBonePositions[i].y = mBonePositions[i].y + gBoneStartOffset[i][1];
+        mBonePositions[i].z = gBoneStartOffset[i][2] + 0x80000;
+        mBoneRotations[i].mAngleX = gBoneStartRotation[i][0];
+        mBoneRotations[i].mAngleY = gBoneStartRotation[i][1];
+        mBoneRotations[i].mAngleZ = gBoneStartRotation[i][2];
+    }
+    mPotHidden = 0;
+    mBonesShown = 1;
+    mNodeEmitterEntry = 0;
+    mFirstEmitterEntry = 0;
+    mSecondEmitterEntry = 0;
+    mUnk_3e6 = 1;
+    mPendingReactions = 1;
+    SetCurrentFunc(func_ov043_021481bc_inline(), 0);
+    return 1;
+}
+
+void UnkStruct_02148b1c::RefreshNodePosition() {
+    MtxFx43 a;
+    mPotModel.TryGetNodeMatrix(1, &a);
+    Vec3 b = {0, 0, 0};
+    MTX_MultVec43(&b, &a, &mNodePosition);
+}
+
+s32 UnkStruct_02148b1c::DrawObject() {
+    Vector v1(mPos);
+    Rotation v2 = mRotation;
+    if (mPotHidden == 0) {
+        func_ov000_020a04c0(&v1, &v2, 1);
+        func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
+        ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
+        mPotModel.mUnk_60 = data_0208b6e8;
+        mPotModel.DrawWithScale(&mScale);
+        RefreshNodePosition();
+    }
+    v1.x = mKoopaJrPos.x;
+    v1.y = mKoopaJrPos.y;
+    v1.z = mKoopaJrPos.z;
+    v2.mAngleX = mKoopaJrRotation.mAngleX;
+    v2.mAngleY = mKoopaJrRotation.mAngleY;
+    v2.mAngleZ = mKoopaJrRotation.mAngleZ;
+    func_ov000_020a04c0(&v1, &v2, 1);
+    func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
+    ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
+    mKoopaJrModel.mUnk_60 = data_0208b6e8;
+    mKoopaJrModel.DrawWithScale(&mKoopaJrScale);
+    if (mBonesShown == 1) {
+        Vector v3;
+        v3.x = 0x1000;
+        v3.y = 0x1000;
+        v3.z = 0x1000;
+        for (s32 i = 0; i < 7; i++) {
+            v2.mAngleX = mBoneRotations[i].mAngleX;
+            v2.mAngleY = mBoneRotations[i].mAngleY;
+            v2.mAngleZ = mBoneRotations[i].mAngleZ;
+            v1.x = mBonePositions[i].x;
+            v1.y = mBonePositions[i].y;
+            v1.z = mBonePositions[i].z;
+            func_ov000_020a04c0(&v1, &v2, 1);
+            func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
+            ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
+            mBoneModels[gBoneModelIndex[i]].mUnk_60 = data_0208b6e8;
+            mBoneModels[gBoneModelIndex[i]].DrawWithScale(&v3);
+        }
+    }
+    return 1;
+}
+
+ParabolaSet::ParabolaSet() {}
+
+ParabolaSet::~ParabolaSet() {}
+
+void ParabolaSet::ResetParabola(Vector *targetPtr, UnkStruct_02003080 *startPtr, s32 index, s32 peakHeight,
+                                s32 frameCount) {
+    Vector difference = ComputeVectorDifference(*targetPtr, *startPtr);
+    mElapsedFrames[index] = 0;
+    mTarget.x = targetPtr->x;
+    mTarget.y = targetPtr->y;
+    mTarget.z = targetPtr->z;
+    mLastHeight[index] = 0;
+    mFrameCounts[index] = frameCount;
+    mHeightFactor[index] = FX_Div(peakHeight << 3, (mFrameCounts[index] * mFrameCounts[index]) << 12) >> 1;
+    s32 frameCountFixedPoint = mFrameCounts[index] << 12;
+    s32 verticalSpeed = FX_Div(difference.y, frameCountFixedPoint);
+    if (verticalSpeed < 0) {
+        verticalSpeed = -verticalSpeed;
+    }
+    mVerticalSpeedPerCall[index] = verticalSpeed;
+    s32 horizontalSpeed = FX_Div(difference.x, frameCountFixedPoint);
+    if (horizontalSpeed < 0) {
+        horizontalSpeed = -horizontalSpeed;
+    }
+    mHorizontalSpeedPerCall[index] = horizontalSpeed;
+}
+
+BOOL ParabolaSet::AdvanceParabola(UnkStruct_02003080 *a, s32 b) {
+    if (mElapsedFrames[b] < mFrameCounts[b]) {
+        mElapsedFrames[b] = mElapsedFrames[b] + 1;
+        s32 elapsedFrames = mElapsedFrames[b];
+        s32 heightOffset =
+            MUL_FIXED12_ROUNDED(mHeightFactor[b], (elapsedFrames * (mFrameCounts[b] - elapsedFrames)) << 12);
+        s32 horizontalSpeed = mHorizontalSpeedPerCall[b];
+        func_020434d8(&a->x, mTarget.x, horizontalSpeed);
+        a->y = a->y - mLastHeight[b];
+        func_020434d8(&a->y, mTarget.y, mVerticalSpeedPerCall[b]);
+        a->y = a->y + heightOffset;
+        mLastHeight[b] = heightOffset;
+        return 0;
+    }
+    return 1;
+}
+
+const s32 gBoneFrameCounts[8] = {0x3c, 0x32, 0x28, 0x34, 0x26, 0x2d, 0x2a, 0x30};
+
+const u8 gTiltTimers[4] = {4, 4, 3, 0};
 
 const u8 gTiltCounts[4] = {0xb, 7, 0xb, 0};
-const u8 gTiltTimers[4] = {4, 4, 3, 0};
