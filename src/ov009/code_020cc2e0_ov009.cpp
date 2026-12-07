@@ -494,7 +494,7 @@ static inline Unk020ce6c4Fn h_020da78c() {
     return &TitleMenu::DrawState2;
 }
 static inline Unk020dbbb0Fn h_020da96c() {
-    return &TitleSequence::MoveSecondCharacterRightAfterFrames;
+    return &TitleSequence::MoveLuigiRightAfterFrames;
 }
 void TitleMenu::AdvanceState1() {
     static Unk020ce6c4Fn v1[8] = {
@@ -1920,7 +1920,7 @@ static inline Unk020ce6c4Fn h_020da82c() {
     return &TitleMenu::AdvanceButtonRowsSlideOutToMenu;
 }
 static inline Unk020dbbb0Fn h_020da824() {
-    return &TitleSequence::StartSecondCharacterAfterFrames;
+    return &TitleSequence::StartLuigiMovingAfterFrames;
 }
 static inline Unk020ce6c4Fn h_020da7a4() {
     return &TitleMenu::AdvanceState0;
@@ -2944,7 +2944,7 @@ void TitleSequence::CreateChildren() {
     if (mFirstCharacterIndex == 0) {
         TitleCharacter *secondCharacter = (TitleCharacter *) CreateWithStartValues(0x134, 3, 0, 0, 0, 0);
         secondCharacter->mCreator = this;
-        mSecondCharacter = secondCharacter;
+        mSecondLuigiCharacter = secondCharacter;
     }
     UnkStruct_020d52d0 *koopajrDemo =
         (UnkStruct_020d52d0 *) CreateWithStartValues(0x132, data_ov009_020dbba8->mUnk_08, 0, 0, 0, 0);
@@ -2993,8 +2993,8 @@ void TitleSequence::ResetToLogoScreen() {
 
 void TitleSequence::ResetAndEnterHiddenState() {
     func_ov009_020d75ac(mFirstCharacter);
-    if (mSecondCharacter != 0) {
-        func_ov009_020d75ac(mSecondCharacter);
+    if (mSecondLuigiCharacter != 0) {
+        func_ov009_020d75ac(mSecondLuigiCharacter);
     }
     func_ov009_020d58ac(mKoopajr);
     func_ov009_020d7c3c(mPeach);
@@ -3125,7 +3125,7 @@ void TitleSequence::FinishDemoOrContinueAfterFrames() {
     SetState(13);
 }
 
-void TitleSequence::StartSecondCharacterAfterFrames() {
+void TitleSequence::StartLuigiMovingAfterFrames() {
     if (mStateFrames < 30) {
         return;
     }
@@ -3139,7 +3139,7 @@ void TitleSequence::MoveFirstCharacterRightAfterFrames() {
     SetState(16);
 }
 
-void TitleSequence::MoveSecondCharacterRightAfterFrames() {
+void TitleSequence::MoveLuigiRightAfterFrames() {
     if (mStateFrames < 360) {
         return;
     }

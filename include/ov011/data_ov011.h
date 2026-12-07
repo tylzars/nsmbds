@@ -9,7 +9,7 @@ extern const s16 data_ov011_0212e218[];
 extern const s16 data_ov011_0212e21c[];
 extern const s16 data_ov011_0212e220[];
 extern const u8 data_ov011_0212e224[];
-extern const u32 data_ov011_0212e228[];
+extern const u32 gTexturePatternFileIdByCharacter[];
 extern const s32 data_ov011_0212e230[];
 extern const u32 data_ov011_0212e238[];
 extern const u32 data_ov011_0212e240[];

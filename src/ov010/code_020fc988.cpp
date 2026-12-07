@@ -2191,7 +2191,7 @@ void SlotPlayer::StartTexturePatternAnimation(s32 animationIndex) {
     }
     mTexturePatternAnimationIndex = animationIndex;
     const Unk0212f714 *row = data_ov011_0212f714[tableSetIndex] + mTexturePatternAnimationIndex;
-    NNSG3dResFileHeader *file = FindSlotFileData(data_ov011_0212e228[tableSetIndex]);
+    NNSG3dResFileHeader *file = FindSlotFileData(gTexturePatternFileIdByCharacter[tableSetIndex]);
     if (file == NULL) {
         return;
     }

@@ -133,19 +133,19 @@ static inline Unk020d5d8cFn data_ov009_020dad78_inline() {
     return &TitleCharacter::StartSoundAndAnimationAfterStop;
 }
 static inline Unk020d5d8cFn data_ov009_020dad70_inline() {
-    return &TitleCharacter::StartMovingLeftWithLRunAnimation;
+    return &TitleCharacter::StartMovingLeftLuigiRun;
 }
 static inline Unk020d5d8cFn data_ov009_020dada8_inline() {
     return &TitleCharacter::EmitUntilRightLimit;
 }
 static inline Unk020d5d8cFn data_ov009_020dad60_inline() {
-    return &TitleCharacter::MoveRightWithLRunOnCreatorState;
+    return &TitleCharacter::MoveRightLuigiRunOnCreatorState;
 }
 static inline Unk020d5d8cFn data_ov009_020dad58_inline() {
     return &TitleCharacter::StartBrakingAtRightPosition;
 }
 static inline Unk020d5d8cFn data_ov009_020dad50_inline() {
-    return &TitleCharacter::StartCircleWithLRunOnCreatorState;
+    return &TitleCharacter::StartCircleLuigiRunOnCreatorState;
 }
 Unk020d5d8cFn data_ov009_020dbfbc[44] = {
     data_ov009_020dad40_inline(), data_ov009_020dae98_inline(), data_ov009_020dae90_inline(),
@@ -821,7 +821,7 @@ void TitleCharacter::StartSoundAndAnimationAfterStop() {
     SetState(0x26);
 }
 
-void TitleCharacter::StartMovingLeftWithLRunAnimation() {
+void TitleCharacter::StartMovingLeftLuigiRun() {
     if (mModel.mUnk_004.GetAnimationFrameIndex() == 0xd) {
         CreateEmitterAt(3, &mPos);
     }
@@ -855,7 +855,7 @@ void TitleCharacter::StopAtLeftLimitAndResetScale() {
     SetState(0x28);
 }
 
-void TitleCharacter::MoveRightWithLRunOnCreatorState() {
+void TitleCharacter::MoveRightLuigiRunOnCreatorState() {
     if (mCreator->mState != 0x15) {
         return;
     }
@@ -887,7 +887,7 @@ void TitleCharacter::StopAtRightLimitAndNotifyCreator() {
     mCreator->SetState(0x16);
 }
 
-void TitleCharacter::StartCircleWithLRunOnCreatorState() {
+void TitleCharacter::StartCircleLuigiRunOnCreatorState() {
     if (mCreator->mState != 0x17) {
         return;
     }

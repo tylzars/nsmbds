@@ -171,9 +171,9 @@ typedef struct TitleSequence {
     void ResetSceneAfterTransition();
     void RequestTransitionAfterFrames();
     void PutBackgroundTwoInFrontAfterFrames();
-    void MoveSecondCharacterRightAfterFrames();
+    void MoveLuigiRightAfterFrames();
     void MoveFirstCharacterRightAfterFrames();
-    void StartSecondCharacterAfterFrames();
+    void StartLuigiMovingAfterFrames();
     void FinishDemoOrContinueAfterFrames();
     void DisableWindowAfterFrames();
     void EnterKoopajrStateAfterFrames();
@@ -187,7 +187,7 @@ typedef struct TitleSequence {
     /* 004 */ s32 mState;
     /* 008 */ Unk020dbbb0Fn mStateHandler;
     /* 010 */ TitleCharacter *mFirstCharacter;
-    /* 014 */ TitleCharacter *mSecondCharacter;
+    /* 014 */ TitleCharacter *mSecondLuigiCharacter;
     /* 018 */ UnkStruct_020d52d0 *mKoopajr;
     /* 01c */ Peach *mPeach;
     /* 020 */ ShellGreenB *mShellGreenB;
@@ -230,9 +230,9 @@ public:
         ::operator delete(a);
     }
     BOOL TryInitModel(u8 a, s32 b);
-    void func_ov009_020d4688(s32 a);
+    void SetBodyIndex(s32 a);
     void func_ov009_020d46d0(s32 a);
-    void func_ov009_020d4718(s32 a);
+    void StartTexturePatternAnimation(s32 a);
     void StartAnimation(s32 a, s32 b);
     void AdvanceAnimation();
     void DrawWithScale(Vector *a);
@@ -240,9 +240,9 @@ public:
     /* 004 */ CharacterModel mUnk_004;
     /* 3c8 */ const s8 *mUnk_3c8;
     /* 3cc */ s32 mAnimationIndex;
-    /* 3d0 */ s32 mUnk_3d0;
+    /* 3d0 */ s32 mTexturePatternAnimationIndex;
     /* 3d4 */ u8 mCharacterIndex;
-    /* 3d5 */ s8 mUnk_3d5;
+    /* 3d5 */ s8 mBodyIndex;
     /* 3d6 */ s8 mUnk_3d6;
     /* 3d7 */ u8 pad_3d7;
 };
@@ -364,11 +364,11 @@ public:
     void StartSoundOnAnimationFrames(u32 a);
     void SetState(s32 a);
     void AdvanceAroundCircle();
-    void StartCircleWithLRunOnCreatorState();
+    void StartCircleLuigiRunOnCreatorState();
     void StopAtRightLimitAndNotifyCreator();
-    void MoveRightWithLRunOnCreatorState();
+    void MoveRightLuigiRunOnCreatorState();
     void StopAtLeftLimitAndResetScale();
-    void StartMovingLeftWithLRunAnimation();
+    void StartMovingLeftLuigiRun();
     void StartSoundAndAnimationAfterStop();
     void StopAtPositionAndStartSound();
     void NotifyCreatorAtPosition();

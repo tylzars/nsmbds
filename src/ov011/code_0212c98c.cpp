@@ -20,7 +20,7 @@ inline void *UnkStruct_02019948::operator new(unsigned long a) {
     return func_0204c0d0(a);
 }
 
-const u32 data_ov011_0212e53c[2] = {0xc52c06dc, 0xc52606d6};
+const u32 gBodyModelFileIdByCharacter[2] = {0xc52c06dc, 0xc52606d6};
 const u16 data_ov011_0212e534[4] = {0x0, 0x20, 0x0, 0x20};
 const u32 data_ov011_0212e524[2] = {0x0, 0x1};
 const u16 data_ov011_0212e52c[4] = {0x0, 0x20, 0x40, 0x60};
@@ -29,8 +29,8 @@ const u32 data_ov011_0212e564[2][2] = {{0x4, 0x5}, {0xa, 0xb}};
 const u32 data_ov011_0212e574[2][2] = {{0x0, 0x1}, {0x0, 0x1}};
 const u32 data_ov011_0212e544[2][2] = {{0x2, 0x3}, {0x8, 0x9}};
 const u32 data_ov011_0212e554[2][2] = {{0x0, 0x1}, {0x6, 0x7}};
-const u32 data_ov011_0212e584[2][4] = {{0xc52a06d9, 0xc52b06da, 0xc52806d7, 0xc52906d8},
-                                       {0xc52406d3, 0xc52506d4, 0xc52206d1, 0xc52306d2}};
+const u32 gPartModelFileIdByCharacter[2][4] = {{0xc52a06d9, 0xc52b06da, 0xc52806d7, 0xc52906d8},
+                                               {0xc52406d3, 0xc52506d4, 0xc52206d1, 0xc52306d2}};
 u32 data_ov011_0212f870[2][2][4] = {{{0x2, 0x6, 0xa, 0xe}, {0x4, 0x8, 0xa, 0xe}},
                                     {{0x12, 0x16, 0x1a, 0x1e}, {0x14, 0x18, 0x1a, 0x1e}}};
 u16 gMatTexPlttBases[2];
@@ -90,7 +90,7 @@ BOOL CharacterModel::TryInitBodyModelsAndAnimation(u32 animationFileId) {
         if (mModelSets[i].mUnk_00 == 0) {
             return 0;
         }
-        if (mModelSets[i].mUnk_00->InitModelRenderObject(FindSlotFileData(data_ov011_0212e53c[mCharacterIndex]),
+        if (mModelSets[i].mUnk_00->InitModelRenderObject(FindSlotFileData(gBodyModelFileIdByCharacter[mCharacterIndex]),
                                                          data_ov011_0212e524[i], 1) == 0) {
             return 0;
         }
@@ -161,7 +161,7 @@ BOOL CharacterModel::TryInitPartModels() {
                 modelIndex = 0;
             }
             if (mModelSets[i].mUnk_04[j]->InitModelRenderObject(
-                    FindSlotFileData(data_ov011_0212e584[mCharacterIndex][j]), modelIndex, 1) == 0) {
+                    FindSlotFileData(gPartModelFileIdByCharacter[mCharacterIndex][j]), modelIndex, 1) == 0) {
                 return 0;
             }
             NNS_G3dMdlSetMdlPolygonIDAll(mModelSets[i].mUnk_04[j]->mUnk_58, 1);
@@ -169,7 +169,7 @@ BOOL CharacterModel::TryInitPartModels() {
         }
     }
     modelRes = mModelSets[0].mUnk_04[0]->mUnk_58;
-    fileData = FindSlotFileData(data_ov011_0212e228[mCharacterIndex]);
+    fileData = FindSlotFileData(gTexturePatternFileIdByCharacter[mCharacterIndex]);
     if (fileData == 0) {
         return 0;
     }

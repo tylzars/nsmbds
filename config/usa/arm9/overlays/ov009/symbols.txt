@@ -53,9 +53,9 @@ _ZN13TitleSequence32ResetToLogoScreenAfterTransitionEv kind:function(arm,size=0x
 _ZN13TitleSequence25ResetSceneAfterTransitionEv kind:function(arm,size=0x70) addr:0x020cd580
 _ZN13TitleSequence28RequestTransitionAfterFramesEv kind:function(arm,size=0x44) addr:0x020cd5f0
 _ZN13TitleSequence34PutBackgroundTwoInFrontAfterFramesEv kind:function(arm,size=0x2c) addr:0x020cd634
-_ZN13TitleSequence35MoveSecondCharacterRightAfterFramesEv kind:function(arm,size=0x28) addr:0x020cd660
+_ZN13TitleSequence25MoveLuigiRightAfterFramesEv kind:function(arm,size=0x28) addr:0x020cd660
 _ZN13TitleSequence34MoveFirstCharacterRightAfterFramesEv kind:function(arm,size=0x28) addr:0x020cd688
-_ZN13TitleSequence31StartSecondCharacterAfterFramesEv kind:function(arm,size=0x28) addr:0x020cd6b0
+_ZN13TitleSequence27StartLuigiMovingAfterFramesEv kind:function(arm,size=0x28) addr:0x020cd6b0
 _ZN13TitleSequence31FinishDemoOrContinueAfterFramesEv kind:function(arm,size=0x68) addr:0x020cd6d8
 _ZN13TitleSequence24DisableWindowAfterFramesEv kind:function(arm,size=0x30) addr:0x020cd740
 _ZN13TitleSequence28EnterKoopajrStateAfterFramesEv kind:function(arm,size=0x28) addr:0x020cd770
@@ -198,9 +198,9 @@ _Z19func_ov009_020d3d74v kind:function(arm,size=0x80) addr:0x020d3d74
 _ZN18UnkStruct_020dab3cD1Ev kind:function(arm,size=0x58) addr:0x020d3df4 weak
 _ZN18UnkStruct_020dab3cD0Ev kind:function(arm,size=0x60) addr:0x020d3e4c weak
 _Z20LoadMatTextureParamsv kind:function(arm,size=0x7dc) addr:0x020d3eac
-_ZN19TitleCharacterModel19func_ov009_020d4688Ei kind:function(arm,size=0x48) addr:0x020d4688
+_ZN19TitleCharacterModel12SetBodyIndexEi kind:function(arm,size=0x48) addr:0x020d4688
 _ZN19TitleCharacterModel19func_ov009_020d46d0Ei kind:function(arm,size=0x48) addr:0x020d46d0
-_ZN19TitleCharacterModel19func_ov009_020d4718Ei kind:function(arm,size=0x88) addr:0x020d4718
+_ZN19TitleCharacterModel28StartTexturePatternAnimationEi kind:function(arm,size=0x88) addr:0x020d4718
 _ZN19TitleCharacterModel14StartAnimationEii kind:function(arm,size=0xc0) addr:0x020d47a0
 _ZN19TitleCharacterModel16AdvanceAnimationEv kind:function(arm,size=0x10) addr:0x020d4860
 _ZN19TitleCharacterModel13DrawWithScaleEP6Vector kind:function(arm,size=0x68) addr:0x020d4870
@@ -267,11 +267,11 @@ _ZN14TitleCharacterD1Ev kind:function(arm,size=0x2c) addr:0x020d5d8c weak
 _ZN14TitleCharacterD0Ev kind:function(arm,size=0x34) addr:0x020d5db8 weak
 _ZN14TitleCharacter8SetStateEi kind:function(arm,size=0x30) addr:0x020d5dec
 _ZN14TitleCharacter19AdvanceAroundCircleEv kind:function(arm,size=0x94) addr:0x020d5e1c
-_ZN14TitleCharacter33StartCircleWithLRunOnCreatorStateEv kind:function(arm,size=0x64) addr:0x020d5eb0
+_ZN14TitleCharacter33StartCircleLuigiRunOnCreatorStateEv kind:function(arm,size=0x64) addr:0x020d5eb0
 _ZN14TitleCharacter32StopAtRightLimitAndNotifyCreatorEv kind:function(arm,size=0x94) addr:0x020d5f14
-_ZN14TitleCharacter31MoveRightWithLRunOnCreatorStateEv kind:function(arm,size=0x6c) addr:0x020d5fa8
+_ZN14TitleCharacter31MoveRightLuigiRunOnCreatorStateEv kind:function(arm,size=0x6c) addr:0x020d5fa8
 _ZN14TitleCharacter28StopAtLeftLimitAndResetScaleEv kind:function(arm,size=0x90) addr:0x020d6014
-_ZN14TitleCharacter32StartMovingLeftWithLRunAnimationEv kind:function(arm,size=0x84) addr:0x020d60a4
+_ZN14TitleCharacter23StartMovingLeftLuigiRunEv kind:function(arm,size=0x84) addr:0x020d60a4
 _ZN14TitleCharacter31StartSoundAndAnimationAfterStopEv kind:function(arm,size=0x40) addr:0x020d6128
 _ZN14TitleCharacter27StopAtPositionAndStartSoundEv kind:function(arm,size=0x48) addr:0x020d6168
 _ZN14TitleCharacter23NotifyCreatorAtPositionEv kind:function(arm,size=0x34) addr:0x020d61b0
@@ -423,8 +423,8 @@ data_ov009_020d965c kind:data(any) addr:0x020d965c
 data_ov009_020d966c kind:data(any) addr:0x020d966c
 data_ov009_020d9684 kind:data(word[18]) addr:0x020d9684
 data_ov009_020d96cc kind:data(any) addr:0x020d96cc
-data_ov009_020d96d0 kind:data(any) addr:0x020d96d0
-data_ov009_020d9718 kind:data(word[108]) addr:0x020d9718
+gFileAnimationIndexByAnimation kind:data(any) addr:0x020d96d0
+gTitleAnimationRecords kind:data(word[108]) addr:0x020d9718
 data_ov009_020d98c8 kind:data(word[3]) addr:0x020d98c8
 data_ov009_020d98d4 kind:data(any) addr:0x020d98d4
 data_ov009_020d98e0 kind:data(word[4]) addr:0x020d98e0

@@ -187,7 +187,7 @@ data_ov011_0212e218 kind:data(any) addr:0x0212e218
 data_ov011_0212e21c kind:data(any) addr:0x0212e21c
 data_ov011_0212e220 kind:data(any) addr:0x0212e220
 data_ov011_0212e224 kind:data(any) addr:0x0212e224
-data_ov011_0212e228 kind:data(any) addr:0x0212e228
+gTexturePatternFileIdByCharacter kind:data(any) addr:0x0212e228
 data_ov011_0212e230 kind:data(any) addr:0x0212e230
 data_ov011_0212e238 kind:data(any) addr:0x0212e238
 data_ov011_0212e240 kind:data(any) addr:0x0212e240
@@ -206,12 +206,12 @@ data_ov011_0212e494 kind:data(any) addr:0x0212e494
 data_ov011_0212e524 kind:data(any) addr:0x0212e524
 data_ov011_0212e52c kind:data(any) addr:0x0212e52c
 data_ov011_0212e534 kind:data(any) addr:0x0212e534
-data_ov011_0212e53c kind:data(any) addr:0x0212e53c
+gBodyModelFileIdByCharacter kind:data(any) addr:0x0212e53c
 data_ov011_0212e544 kind:data(any) addr:0x0212e544
 data_ov011_0212e554 kind:data(any) addr:0x0212e554
 data_ov011_0212e564 kind:data(any) addr:0x0212e564
 data_ov011_0212e574 kind:data(any) addr:0x0212e574
-data_ov011_0212e584 kind:data(word[8]) addr:0x0212e584
+gPartModelFileIdByCharacter kind:data(word[8]) addr:0x0212e584
 data_ov011_0212e5a4 kind:data(any) addr:0x0212e5a4
 data_ov011_0212e5ac kind:data(any) addr:0x0212e5ac
 data_ov011_0212e5b4 kind:data(any) addr:0x0212e5b4
