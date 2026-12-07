@@ -965,7 +965,7 @@ void Floater::AdvanceDodge() {
                 targetVelocity.z = vectorPtr->z;
                 if (targetVelocity.TryNormalize()) {
                     Vector closestPoint;
-                    c = targetVelocity.func_ov128_020c0abc_inline2(offsetFromTarget);
+                    c = func_ov128_020c0abc_inline2(targetVelocity, offsetFromTarget);
                     if (c > 0) {
                         func_ov127_020a0f94_inline(
                             &closestPoint,
@@ -1180,7 +1180,7 @@ void Floater::StartSquashOrPushOnContact() {
                 return;
             }
             Vector upDirection(0, 0x1000, 0);
-            if (upDirection.func_ov128_020c0abc_inline2(offset) > 0) {
+            if (func_ov128_020c0abc_inline2(upDirection, offset) > 0) {
                 gContactTargets[targetIndex]->mRequestCode = 1;
                 contactTarget = gContactTargets[targetIndex];
                 contactTarget->mContactPos.x = mPos.x;
@@ -1237,7 +1237,7 @@ void Floater::StartSquashOnLandingFromAbove() {
                 StartSquash();
             }
             Vector upDirection(0, 0x1000, 0);
-            if (upDirection.func_ov128_020c0abc_inline2(offset) > 0 && relativeVelocity.y < 0) {
+            if (func_ov128_020c0abc_inline2(upDirection, offset) > 0 && relativeVelocity.y < 0) {
                 gContactTargets[i]->mRequestCode = 1;
                 contactTarget = gContactTargets[i];
                 contactTarget->mContactPos.x = mPos.x;

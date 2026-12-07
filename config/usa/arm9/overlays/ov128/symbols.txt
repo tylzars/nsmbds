@@ -1518,10 +1518,10 @@ gSignedNumberEnabled kind:data(any) addr:0x020fe5c0
 @4923 kind:data(any) addr:0x020fe604 local
 @4950 kind:data(word[2]) addr:0x020fe60c local
 data_ov128_020fe614 kind:data(any) addr:0x020fe614
-@2029 kind:data(any) addr:0x020fe618 local
+@2028 kind:data(any) addr:0x020fe618 local
 @2017 kind:data(any) addr:0x020fe620 local
 @1990 kind:data(any) addr:0x020fe628 local
-@2064 kind:data(any) addr:0x020fe630 local
+@2063 kind:data(any) addr:0x020fe630 local
 @1950 kind:data(any) addr:0x020fe638 local
 @1922 kind:data(any) addr:0x020fe640 local
 @1945 kind:data(any) addr:0x020fe648 local
@@ -1532,7 +1532,7 @@ data_ov128_020fe614 kind:data(any) addr:0x020fe614
 @2023 kind:data(any) addr:0x020fe670 local
 @2035 kind:data(any) addr:0x020fe678 local
 @2040 kind:data(any) addr:0x020fe680 local
-@2058 kind:data(any) addr:0x020fe688 local
+@2057 kind:data(any) addr:0x020fe688 local
 @2076 kind:data(any) addr:0x020fe690 local
 @2082 kind:data(any) addr:0x020fe698 local
 @2087 kind:data(any) addr:0x020fe6a0 local

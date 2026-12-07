@@ -602,7 +602,7 @@ void UnkStruct_020c2008::func_ov128_020c0ff0() {
     Vector *p1 = &mCrossDirection;
     Vector d(*p1);
     {
-        Vector e = d.ComputeMultiplied((s32) (((s64) mVelocity.func_ov128_020c0abc_inline2(d) * 4608 + 0x800) >> 12));
+        Vector e = d.ComputeMultiplied((s32) (((s64) func_ov128_020c0abc_inline2(mVelocity, d) * 4608 + 0x800) >> 12));
         mVelocity.func_ov128_020c0abc_inline(e);
     }
     s32 c = FX_Div(b, b + a);
@@ -711,7 +711,7 @@ void UnkStruct_020c2008::func_ov128_020c0abc() {
     Vector *p1 = &mCrossDirection;
     Vector d(*p1);
     {
-        Vector e = d.ComputeMultiplied((s32) (((s64) mVelocity.func_ov128_020c0abc_inline2(d) * 5120 + 0x800) >> 12));
+        Vector e = d.ComputeMultiplied((s32) (((s64) func_ov128_020c0abc_inline2(mVelocity, d) * 5120 + 0x800) >> 12));
         mVelocity.func_ov128_020c0abc_inline(e);
     }
     b = FX_Div(b, b + a);
