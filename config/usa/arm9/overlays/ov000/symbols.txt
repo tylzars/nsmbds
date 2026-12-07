@@ -1486,8 +1486,6 @@ data_ov000_020cc0f0 kind:bss addr:0x020cc0f0
 @4632 kind:bss addr:0x020cc128 local
 v1$4482 kind:bss addr:0x020cc134 local
 data_ov000_020cc14c kind:bss addr:0x020cc14c
-data_ov000_020cc150 kind:bss addr:0x020cc150
-data_ov000_020cc154 kind:bss addr:0x020cc154
 data_ov000_020cc164 kind:bss addr:0x020cc164
 v1$3929 kind:bss addr:0x020cc194 local
 v1$3760 kind:bss addr:0x020cc1d4 local
