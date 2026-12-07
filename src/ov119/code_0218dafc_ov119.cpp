@@ -108,7 +108,7 @@ s32 UnkStruct_0218e194::TryInitOnCreate() {
         mPrevSegmentPos[i].x = mSegmentPos[i].x;
         mPrevSegmentPos[i].y = mSegmentPos[i].y;
         mPrevSegmentPos[i].z = mSegmentPos[i].z;
-        UnkStruct_02039208 v2 = ComputeVectorDifference((UnkStruct_02039208 *) &mSegmentPos[i], &mPos);
+        UnkStruct_02039208 v2 = ComputeVectorDifference(&mSegmentPos[i], &mPos);
         mUnk_3034[i].x = v2.x;
         mUnk_3034[i].y = v2.y;
         mUnk_3034[i].z = v2.z;

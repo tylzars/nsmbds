@@ -40,7 +40,7 @@ public:
     void func_ov008_020dd9f8(s32 a);
     void func_ov008_020dda80(s32 a, s32 b);
     void func_ov008_020ddb90(s32 a);
-    void func_ov008_020ddbb4(MtxFx43 *a, Unk02018e74A *b);
+    void func_ov008_020ddbb4(MtxFx43 *a, UnkStruct_02039208 *b);
     BOOL func_ov008_020ddc28(u8 a, s32 b, s32 c);
 
     /* 004 */ UnkStruct_0212db78 mUnk_004;

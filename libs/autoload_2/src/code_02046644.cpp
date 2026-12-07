@@ -504,7 +504,7 @@ BOOL TryStartScanOnNextChannel(void) {
     t = data_0208b7a4;
     if (t == 0) {
         do {
-            ((Unk0204ae54C *) (&data_0208b880))->mUnk_04 = ((Unk0204ae54C *) (&data_0208b880))->mUnk_04 + 1;
+            (&data_0208b880)->mUnk_04 = ((Unk0204ae54C *) (&data_0208b880))->mUnk_04 + 1;
             if (data_0208b880.mUnk_04 > 16) {
                 data_0208b880.mUnk_04 = 1;
             }

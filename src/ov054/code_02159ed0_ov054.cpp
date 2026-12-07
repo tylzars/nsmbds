@@ -339,7 +339,7 @@ void UnkStruct_0216ded8::func_ov054_0215a9ec() {
     v1.mUnk_04 = 0xf000;
     v1.mUnk_08 = 0x6000;
     v1.mUnk_0c = 0;
-    v1.mUnk_10 = (void *) func_ov054_0215a6f4;
+    v1.mUnk_10 = func_ov054_0215a6f4;
     v1.mUnk_14 = (Unk020abcfcFn) func_ov054_0215a8d8;
     v1.mUnk_18 = (Unk020abcfcFn) func_ov054_0215a540;
     mUnk_6c0.func_ov000_020ab7b8(this, &v1, 0, 0, &mScale);

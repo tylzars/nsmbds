@@ -67,10 +67,9 @@ BOOL NNS_G3dBindMdlTex(NNSG3dResMdl *mdl, NNSG3dResTex *tex) {
     if (g < d->mNumEntry) {
         h = 0;
         do {
-            i = NNS_G3dGetResDataByName((NNSG3dResDict *) &tex->mDict,
-                                        (Unk0205a390K *) ((u8 *) d + d->mOfsEntry +
-                                                          ((NNSG3dResDictPlttData *) ((u8 *) d + d->mOfsEntry))->mFlag +
-                                                          h));
+            i = NNS_G3dGetResDataByName(
+                &tex->mDict, (Unk0205a390K *) ((u8 *) d + d->mOfsEntry +
+                                               ((NNSG3dResDictPlttData *) ((u8 *) d + d->mOfsEntry))->mFlag + h));
             if (i != 0) {
                 j = (Unk0205a390E *) ((u8 *) d + d->mOfsEntry);
                 e = (NNSG3dResDictTexToMatIdxData *) ((u8 *) (j + 1) + j->mUnk_00 * g);

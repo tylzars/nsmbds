@@ -179,7 +179,7 @@ s32 UnkStruct_020e7260::TryInitOnCreate() {
     data_0208b594 |= 8;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1218;
-    func_02067258(bg3Chars, (u16 *) G2_GetBG3CharPtr());
+    func_02067258(bg3Chars, G2_GetBG3CharPtr());
     void *bg3Palette = LoadFileToHeapAndStoreCache(0xd701);
     GX_LoadBGPltt(bg3Palette, 96, 416);
     FreeBlockIfNotNull(bg3Palette);
@@ -192,7 +192,7 @@ s32 UnkStruct_020e7260::TryInitOnCreate() {
     reg_G2_BG2OFS = 0;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x1410;
     void *bg2Chars = LoadFileToHeapAndStoreCache(0xd704);
-    func_02067258(bg2Chars, (u16 *) ((u8 *) G2_GetBG2CharPtr() + 0x4000));
+    func_02067258(bg2Chars, (u8 *) G2_GetBG2CharPtr() + 0x4000);
     FreeBlockIfNotNull(bg2Chars);
     void *bg2Palette = LoadFileToHeapAndStoreCache(0xd705);
     GX_LoadBGPltt(bg2Palette, 64, 32);
@@ -207,7 +207,7 @@ s32 UnkStruct_020e7260::TryInitOnCreate() {
     reg_G2S_DB_BG2OFS = 0;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x1210;
     void *subBg2Chars = LoadFileToHeapAndStoreCache(0xd704);
-    func_02067258(subBg2Chars, (u16 *) ((u8 *) G2S_GetBG2CharPtr() + 0x4000));
+    func_02067258(subBg2Chars, (u8 *) G2S_GetBG2CharPtr() + 0x4000);
     FreeBlockIfNotNull(subBg2Chars);
     void *subBg2Palette = LoadFileToHeapAndStoreCache(0xd705);
     GXS_LoadBGPltt(subBg2Palette, 480, 32);
@@ -718,7 +718,7 @@ u8 *gMultiPatternPieceStatesByLevel[3] = {gMultiPatternPieceStatesLevelZero, gMu
                                           gMultiPatternPieceStatesLevelTwo};
 u8 *gMultiTargetFirstFlagsByLevel[3] = {gMultiTargetFirstFlagsLevelZero, gMultiTargetFirstFlagsLevelOne,
                                         gMultiTargetFirstFlagsLevelTwo};
-Unk02118e0c data_ov129_0211a2ac = {(void *) func_ov129_020eac90, 0x1800180, 1, 0xa, data_ov129_0211a1d0};
+Unk02118e0c data_ov129_0211a2ac = {func_ov129_020eac90, 0x1800180, 1, 0xa, data_ov129_0211a1d0};
 
 void UnkStruct_020e7260::AdvancePieceTouch() {
     for (s32 i = 0; i < 4; i++) {
@@ -1469,7 +1469,7 @@ void UnkStruct_020e7260::RefreshCircleWindowEdges(s32 windowIndex) {
 
 void WriteMultiCircleWindowFirstLine(void) {
     data_ov130_0213acf4 = data_ov130_0213acf8;
-    MIi_CpuCopy32((u32 *) data_ov130_0213ad34[data_ov130_0213acf4], (u32 *) &reg_G2_WIN0H, 4);
+    MIi_CpuCopy32(data_ov130_0213ad34[data_ov130_0213acf4], (u32 *) &reg_G2_WIN0H, 4);
 }
 
 void WriteMultiCircleWindowNextLine(void) {
@@ -1489,7 +1489,7 @@ void WriteMultiCircleWindowNextLine(void) {
     if ((reg_GX_DISPSTAT & 2) == 0) {
         return;
     }
-    MIi_CpuCopy32((u32 *) data_ov130_0213ad34[data_ov130_0213acf4] + nextLine, (u32 *) &reg_G2_WIN0H, 4);
+    MIi_CpuCopy32(data_ov130_0213ad34[data_ov130_0213acf4] + nextLine, (u32 *) &reg_G2_WIN0H, 4);
 }
 
 void UnkStruct_020e7260::ProcessDeleteResult(s32 a) {

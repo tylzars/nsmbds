@@ -338,7 +338,7 @@ BOOL TileFollower::TryGetCrossingOnSlopeLine(s32 lineSlope, s32 xLimit, UnkStruc
             }
             if (crossing.mUnk_04 >= lowHorizontal && crossing.mUnk_04 <= highHorizontal) {
                 outPoint->mUnk_04 = ((UnkStruct_020391e8 *) (&crossing))->mUnk_04;
-                outPoint->mUnk_08 = ((UnkStruct_020391e8 *) (&crossing))->mUnk_08;
+                outPoint->mUnk_08 = (&crossing)->mUnk_08;
                 return 1;
             }
         }

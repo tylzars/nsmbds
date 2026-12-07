@@ -418,7 +418,7 @@ void func_ov130_02122db8(void) {
 
 void StopAndStartOutputEffect(void) {
     NNS_SndCaptureStopOutputEffect();
-    NNS_SndCaptureStartOutputEffect((void *) (data_ov130_02139c60), ((void *) 0x1000), data_0208b57c);
+    NNS_SndCaptureStartOutputEffect(data_ov130_02139c60, ((void *) 0x1000), data_0208b57c);
 }
 
 s32 CountPlayingSeqsOfPlayerOne(void) {

@@ -95,7 +95,7 @@ void UnkStruct_020bb3b4::func_v35(s32 unusedArgument) {
     MIi_CpuClearFast(0, (u32 *) G2_GetBG1ScrPtr(), 2048);
     u8 *backgroundChars = (u8 *) G2_GetBG1CharPtr();
     u8 *backgroundScreen = (u8 *) G2_GetBG1ScrPtr();
-    SetupTextTargetsAndClearMap((u8 *) backgroundChars, 128, 0, (u16 *) (backgroundScreen + 2048), 100, 24, 12);
+    SetupTextTargetsAndClearMap(backgroundChars, 128, 0, (u16 *) (backgroundScreen + 2048), 100, 24, 12);
     RenderTextToScreenMap(161, 0, 0, 1, 0);
     MIi_CpuClear16(0xffff, (void *) 0x0500001e, 2);
     mSavedSubObjBank = GX_GetBankForSubOBJ();
@@ -124,8 +124,8 @@ void UnkStruct_020bb3b4::func_v36() {
     void *loadedFile = LoadFileToHeapAndStoreCache(0xd404);
     u16 *mainObjVram = (u16 *) HW_OBJ_VRAM;
     u16 *subObjVram = (u16 *) HW_DB_OBJ_VRAM;
-    func_02067258((const u8 *) loadedFile, mainObjVram + 0x2000);
-    func_02067258((const u8 *) loadedFile, subObjVram + 0x2000);
+    func_02067258(loadedFile, mainObjVram + 0x2000);
+    func_02067258(loadedFile, subObjVram + 0x2000);
     FreeBlockIfNotNull(loadedFile);
     loadedFile = LoadFileToHeapAndStoreCache(0xd403);
     FlushCacheRangeOrAll(loadedFile, 256);
@@ -595,7 +595,7 @@ void UnkStruct_020bb3b4::func_v32() {
     MIi_CpuClear16(0, (void *) HW_DB_BG_PLTT, 2);
     void *const objVram = func_v32_inline();
     MIi_CpuCopy32(objVram, mObjVramCopy, 4096);
-    func_02067258(data_ov128_020fe000, (u16 *) objVram);
+    func_02067258(data_ov128_020fe000, objVram);
     FlushCacheRangeOrAll(mObjVramCopy, 4096);
     FlushCacheRangeOrAll(mObjPlttCopy, 1024);
     data_0208b594 = 18;

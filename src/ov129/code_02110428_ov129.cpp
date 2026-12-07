@@ -28,7 +28,7 @@ const s32 gMultiRoamerSpeedKindByPattern[5] = {1, 3, 7, 1, 7};
 const s32 gMultiRoamerStartKindByPattern[5] = {0, 0, 0, 0, 0};
 const s32 gMultiRoamerCountByPattern[15] = {6, 0xa, 3, 0xc, 4, 0xa, 0x10, 4, 0x14, 5, 0xc, 0x14, 5, 0x18, 6};
 s32 data_ov129_0211b97c[3] = {0x19, 0x2c, 0x2f};
-Unk02118e0c data_ov129_0211b988 = {(void *) func_ov129_02113768, 0x1730173, 1, 0xb, data_ov129_0211b97c};
+Unk02118e0c data_ov129_0211b988 = {func_ov129_02113768, 0x1730173, 1, 0xb, data_ov129_0211b97c};
 s32 gMultiStampMask[8] = {0x111100, 0x1111110, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x1111110, 0x111100};
 
 UnkStruct_02110428 *func_ov129_02113768() {
@@ -47,7 +47,7 @@ s32 UnkStruct_02110428::TryInitOnCreate() {
     reg_G2_BG3OFS = 0;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x9310;
     void *fileData = LoadFileToHeapAndStoreCache(0xd900);
-    func_02067258(fileData, (u16 *) G2_GetBG2CharPtr());
+    func_02067258(fileData, G2_GetBG2CharPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(0xd901);
     GX_LoadBGPltt(fileData, 0x60, 0x1a0);
@@ -75,7 +75,7 @@ s32 UnkStruct_02110428::TryInitOnCreate() {
     reg_G2S_DB_BG2OFS = 0;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x408;
     fileData = LoadFileToHeapAndStoreCache(0xd904);
-    func_02067258(fileData, (u16 *) G2S_GetBG2CharPtr());
+    func_02067258(fileData, G2S_GetBG2CharPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(0xd905);
     GXS_LoadBGPltt(fileData, 0x60, 0x1a0);

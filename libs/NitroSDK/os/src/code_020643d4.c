@@ -248,7 +248,7 @@ int OS_VSNPrintf(char *dst, size_t len, const char *fmt, char *args) {
         } else {
             if (flag & 0x100) {
                 args += 4;
-                value = *(s8 *) (args - 4);
+                value = *(args - 4);
             } else if (flag & 0x40) {
                 args += 4;
                 value = *(s16 *) (args - 4);

@@ -32,7 +32,7 @@ inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
 inline UnkStruct_02126a38::~UnkStruct_02126a38() {}
 
-UnkStruct_02138fb8 *func_ov130_02134e14(void) {
+Process *func_ov130_02134e14(void) {
     return new UnkStruct_02138fb8();
 }
 
@@ -244,7 +244,7 @@ BOOL UnkStruct_02134608::func_ov130_02134528() {
     return v1;
 }
 
-Unk0204c9a4V data_ov130_02138f90 = {(Process * (*) (void) ) func_ov130_02134e14, 0x14a, 0x14a};
+Unk0204c9a4V data_ov130_02138f90 = {func_ov130_02134e14, 0x14a, 0x14a};
 
 u8 data_ov130_02138f84[2] = {0x36, 0x8e};
 

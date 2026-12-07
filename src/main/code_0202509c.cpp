@@ -70,7 +70,7 @@ s32 UnkStruct_0203d330::TryInitOnCreate() {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x108;
     p = LoadFileToHeapAndStoreCache(0xc80d);
     n = *(u32 *) p >> 8;
-    func_02067258(p, (u16 *) G2_GetBG3CharPtr());
+    func_02067258(p, G2_GetBG3CharPtr());
     q = (u32 *) G2S_GetBG3CharPtr();
     MIi_CpuCopyFast(G2_GetBG3CharPtr(), q, n);
     FreeBlockIfNotNull(p);
@@ -82,7 +82,7 @@ s32 UnkStruct_0203d330::TryInitOnCreate() {
     LoadCompressedFileInto(0xc804, G2_GetBG2ScrPtr());
     p = LoadFileToHeapAndStoreCache(0xc807);
     n = *(u32 *) p >> 8;
-    func_02067258(p, (u16 *) G2_GetBG3ScrPtr());
+    func_02067258(p, G2_GetBG3ScrPtr());
     q = (u32 *) G2S_GetBG3ScrPtr();
     MIi_CpuCopyFast(G2_GetBG3ScrPtr(), q, n);
     FreeBlockIfNotNull(p);

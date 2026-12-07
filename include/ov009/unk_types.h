@@ -235,7 +235,7 @@ public:
     void func_ov009_020d4718(s32 a);
     void func_ov009_020d47a0(s32 a, s32 b);
     void func_ov009_020d4860();
-    void func_ov009_020d4870(Unk02018e74A *a);
+    void func_ov009_020d4870(UnkStruct_02039208 *a);
 
     /* 004 */ UnkStruct_0212db78 mUnk_004;
     /* 3c8 */ const s8 *mUnk_3c8;

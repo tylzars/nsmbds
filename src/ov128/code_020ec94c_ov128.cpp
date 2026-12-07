@@ -58,8 +58,8 @@ void UnkStruct_020ee494::LoadBgAndObjGraphics() {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x9110;
     reg_G2_BG2CNT &= ~0x40;
     MIi_CpuClear16(0, G2_GetBG2CharPtr(), 0x4000);
-    func_02067258(bg2CharData, (u16 *) ((u8 *) G2_GetBG2CharPtr() + 0x4c00));
-    func_02067258(bg2ScreenData, (u16 *) G2_GetBG2ScrPtr());
+    func_02067258(bg2CharData, (u8 *) G2_GetBG2CharPtr() + 0x4c00);
+    func_02067258(bg2ScreenData, G2_GetBG2ScrPtr());
     GX_LoadBGPltt(bgPaletteData, 288, 224);
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1318;

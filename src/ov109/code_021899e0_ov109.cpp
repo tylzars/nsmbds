@@ -1128,7 +1128,7 @@ Unk020ab18cA data_ov109_0218c644 = {0,
                                     0,
                                     0x10000,
                                     -0x10000,
-                                    (void *) UnkStruct_0218ba40::func_ov109_0218b764,
+                                    UnkStruct_0218ba40::func_ov109_0218b764,
                                     0,
                                     (Unk020abcfcFn) UnkStruct_0218ba40::func_ov109_0218b6ec};
 s8 gInstanceCount;

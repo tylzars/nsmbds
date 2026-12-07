@@ -39,8 +39,8 @@ s32 NNS_SndCaptureStartEffect(void *buffer, s32 bufSize, s32 format, s32 rate, s
     }
     MIi_CpuClear32(0, buffer, bufSize);
     DC_FlushRange(buffer, bufSize);
-    return NNSi_SndCaptureStart(1, buffer, (u8 *) buffer + ((u32) bufSize >> 1), (u32) bufSize >> 1, format, 0, 0, 1,
-                                rate, 127, 0, 127, interval, callback, arg);
+    return NNSi_SndCaptureStart(1, buffer, buffer + ((u32) bufSize >> 1), (u32) bufSize >> 1, format, 0, 0, 1, rate,
+                                127, 0, 127, interval, callback, arg);
 }
 
 void NNS_SndCaptureStopEffect(void) {
@@ -254,8 +254,8 @@ void AlarmCallback(Unk0205e464 *arg) {
 
     n = arg->mUnk_18;
     off = n * arg->mUnk_1c;
-    p = (u8 *) arg->mUnk_0c + off;
-    q = (u8 *) arg->mUnk_10 + off;
+    p = arg->mUnk_0c + off;
+    q = arg->mUnk_10 + off;
 
     if (sIsThreadCreated != 0) {
         data_020935e4[data_027e0390].mUnk_00 = arg;

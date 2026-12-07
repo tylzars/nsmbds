@@ -42,7 +42,7 @@ BOOL UnkStruct_020dda80::func_ov008_020ddc28(u8 a, s32 b, s32 c) {
     return 1;
 }
 
-void UnkStruct_020dda80::func_ov008_020ddbb4(MtxFx43 *a, Unk02018e74A *b) {
+void UnkStruct_020dda80::func_ov008_020ddbb4(MtxFx43 *a, UnkStruct_02039208 *b) {
     if (mUnk_3d6 == 4) {
         mUnk_004.mUnk_3c3 = mUnk_004.mUnk_3c3 | 0x10;
     } else {

@@ -177,7 +177,7 @@ BOOL ITestKui::func_ov120_0218d5e0() {
         {0xfff20000, 0, 0x1c0000, 0x20000},
     };
     SlotPlayer *v2 = FindNearestSlotObject(0, 0);
-    return func_0200ae9c((Unk0200ace4 *) &mPos, &v1[mUnk_3f3], v2->mOwnerSlot) == 0;
+    return func_0200ae9c(&mPos, &v1[mUnk_3f3], v2->mOwnerSlot) == 0;
 }
 
 void ITestKui::AdvanceMotion() {

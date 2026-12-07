@@ -2,7 +2,7 @@
 #include "main/code_0200da60.h"
 #include "ov008/code_020d2264.h"
 
-UnkStruct_020d2264 *func_ov008_020db1d8(void) {
+Process *func_ov008_020db1d8(void) {
     return new UnkStruct_020d2264();
 }
 

@@ -11,8 +11,7 @@
 #include "code_01ffc968.h"
 
 s32 gFallOutsRemainingBySide[2] = {3, 3};
-Unk0205a70c **gObjectAnimationRefs[3] = {(Unk0205a70c **) &data_ov129_02121af8, (Unk0205a70c **) &data_ov129_02121ae8,
-                                         (Unk0205a70c **) &data_ov129_02121ae0};
+Unk0205a70c **gObjectAnimationRefs[3] = {&data_ov129_02121af8, &data_ov129_02121ae8, &data_ov129_02121ae0};
 
 static inline void func_ov129_020c1ed0_inline(UnkStruct_02039208 *a, const Vec3 &b) {
     VEC_Subtract(a, &b, a);

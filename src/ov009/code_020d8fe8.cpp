@@ -158,7 +158,7 @@ void UnkStruct_020d8fe8::InitFromTable(s32 a) {
     s32 b;
     mState = 0;
     c = ((const Unk020d9930 *) (&data_ov009_020d9930[a]))->mStartY;
-    d = ((const Unk020d9930 *) (&data_ov009_020d9930[a]))->mStartOffsetX;
+    d = (&data_ov009_020d9930[a])->mStartOffsetX;
     b = c << 1 << 11;
     mPos.x = -0x20000 - (d << 12);
     mPos.y = b;

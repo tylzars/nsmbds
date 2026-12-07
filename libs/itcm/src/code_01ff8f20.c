@@ -32,5 +32,5 @@ void NNS_G3dGeBufferOP_N(u32 command, const void *parameters, u32 parameterCount
         NNS_G3dGeWaitSendDL();
     }
     reg_G3X_GXFIFO = command;
-    MIi_CpuSend32(parameters, (void *) &reg_G3X_GXFIFO, parameterCount * 4);
+    MIi_CpuSend32(parameters, &reg_G3X_GXFIFO, parameterCount * 4);
 }

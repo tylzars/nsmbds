@@ -160,8 +160,8 @@ void WmReceiveFifo(u32 tag, Unk0206f558M *callback, s32 err) {
                 } else {
                     MIi_CpuClear16(0, data_02096b98.mUnk_24, 24);
                 }
-                ((Unk0206f558P *) &data_02096b98)->mUnk_40 = m == 0 ? h : l;
-                ((Unk0206f558P *) &data_02096b98)->mUnk_42 = m == 0 ? l : h;
+                data_02096b98.mUnk_40 = m == 0 ? h : l;
+                data_02096b98.mUnk_42 = m == 0 ? l : h;
                 n = &data_02096b98;
                 for (d = 0; d < 16; d++) {
                     n->mUnk_06 = d;

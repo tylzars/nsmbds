@@ -345,7 +345,7 @@ void TileFollower::AdvanceShallowRiseBottom() {
     if (TryReverseOnBlock()) {
         UnkStruct_020391e8 v6;
         mPos.mUnk_04 = prevPos.mUnk_04;
-        prevPosPtr = (UnkStruct_020391e8 *) (&prevPos);
+        prevPosPtr = &prevPos;
         mPos.mUnk_08 = prevPosPtr->mUnk_08;
         mVelocity.mUnk_04 = mSpeed;
         mVelocity.mUnk_04 = mVelocity.mUnk_04 * 0xe42;
@@ -354,7 +354,7 @@ void TileFollower::AdvanceShallowRiseBottom() {
     } else {
         UnkStruct_020391e8 lookupPos;
         lookupPos.mUnk_04 = mPos.mUnk_04;
-        lookupPosPtr = (UnkStruct_020391e8 *) (&lookupPos);
+        lookupPosPtr = &lookupPos;
         lookupPosPtr->mUnk_08 = mPos.mUnk_08;
         lookupPos.mUnk_08 += 0x10000;
         lookupPos.mUnk_08 &= -0x10000;

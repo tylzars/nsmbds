@@ -278,18 +278,17 @@ BOOL Projectile::AdvanceSlotKind() {
         UnkStruct_0201d9b8 *placement = &gProjectilePlacements[mPoolIndex];
         VEC_Add(func_ov010_020e2a3c_inline3(&mPos), &mVelocity, func_ov010_020e2a3c_inline3(&mPos));
         UpdateVelocityY();
-        ((TileContact *) contact)->ResetResult();
+        contact->ResetResult();
         gProjectilePlacements[mPoolIndex].func_0201d954(0);
-        ((TileContact *) contact)
-            ->func_ov000_020a9090(&mPos, (UnkStruct_02039208 *) &mVelocity, (s8 *) &mKind, &data_ov010_0212189c,
-                                  &data_ov010_021218a8, &data_ov010_021218b4, placement, 0);
+        contact->func_ov000_020a9090(&mPos, &mVelocity, &mKind, &data_ov010_0212189c, &data_ov010_021218a8,
+                                     &data_ov010_021218b4, placement, 0);
         UpdateTileDrawBits(&mPos);
         if (mPos.func_ov000_0209c590(&mPrevPos, 1, 1) == 2) {
             StartSoundId(0x125, &mPos);
             CreateEmittersAndRemove();
             return 1;
         }
-        u32 contactBits = ((TileContact *) contact)->mContactFlags;
+        u32 contactBits = contact->mContactFlags;
         if ((contactBits & 0xff7f) != 0) {
             if ((contactBits & 0xe03f) != 0) {
                 StartSoundId(0x125, &mPos);
@@ -298,10 +297,10 @@ BOOL Projectile::AdvanceSlotKind() {
             }
             if ((contactBits & 0x1f40) != 0 &&
                 ((contactBits & 0x400) == 0 || gProjectilePlacements[mPoolIndex].func_0201c1e4(0x200) == 0)) {
-                if (((TileContact *) contact)->GetBestTileType() != 0x3000) {
-                    BOOL slopeClass = ((TileContact *) contact)->GetSlopeClass();
-                    u8 slopeSide = ((TileContact *) contact)->GetSlopeSide();
-                    if (((TileContact *) contact)->GetSlopeAngle(mDirection) >= 0x2d16) {
+                if (contact->GetBestTileType() != 0x3000) {
+                    BOOL slopeClass = contact->GetSlopeClass();
+                    u8 slopeSide = contact->GetSlopeSide();
+                    if (contact->GetSlopeAngle(mDirection) >= 0x2d16) {
                         StartSoundId(0x125, &mPos);
                         CreateEmittersAndRemove();
                         return 1;
@@ -318,9 +317,9 @@ BOOL Projectile::AdvanceSlotKind() {
             (placement->func_0201d940() != 0 && (u16) (placement->func_0201d940()->mUnk_4e & 0x1000) != 0)) {
             if ((u16) (gProjectileCollider.mUnk_a0 & 1) != 0) {
                 UnkStruct_020a4820 *collider = (UnkStruct_020a4820 *) &gProjectileCollider;
-                SlotPlayer *hitObject = (SlotPlayer *) func_ov000_020a3d68(collider);
-                SlotPlayer *hitObjectForSlot = (SlotPlayer *) func_ov000_020a3d68(collider);
-                if (func_ov000_02098dd8(mPos.y, (UnkStruct_020a4820 *) collider, hitObjectForSlot->mOwnerSlot) == 0) {
+                SlotPlayer *hitObject = func_ov000_020a3d68(collider);
+                SlotPlayer *hitObjectForSlot = func_ov000_020a3d68(collider);
+                if (func_ov000_02098dd8(mPos.y, collider, hitObjectForSlot->mOwnerSlot) == 0) {
                     if (func_ov010_020e2a3c_inline2(hitObject) ||
                         (hitObject->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
                         StartSoundId(0x125, &mPos);
@@ -520,8 +519,7 @@ BOOL Projectile::AdvanceDiagonal() {
 
 BOOL Projectile::IsOverlappingObject() {
     gProjectileCollider.func_ov000_020a4714();
-    ((UnkStruct_020a4820 *) &gProjectileCollider)
-        ->func_ov000_020a445c(&mPos, (Unk020a47a0 *) &gOverlapColliderParams, 0, 0);
+    gProjectileCollider.func_ov000_020a445c(&mPos, (Unk020a47a0 *) &gOverlapColliderParams, 0, 0);
     return (u16) (gProjectileCollider.mUnk_a0 & 1) != 0;
 }
 
@@ -557,11 +555,10 @@ BOOL Projectile::AdvanceKindThree() {
         TileContact *contact = &gProjectileContacts[mPoolIndex];
         VEC_Add(func_ov010_020e2a3c_inline3(&mPos), &mVelocity, func_ov010_020e2a3c_inline3(&mPos));
         UpdateVelocityY();
-        ((TileContact *) contact)->ResetResult();
+        contact->ResetResult();
         gProjectilePlacements[mPoolIndex].func_0201d954(0);
-        ((TileContact *) contact)
-            ->func_ov000_020a9090(&mPos, (UnkStruct_02039208 *) &mVelocity, (s8 *) &mKind, &data_ov010_0212189c,
-                                  &data_ov010_021218a8, &data_ov010_021218b4, &gProjectilePlacements[mPoolIndex], 0);
+        contact->func_ov000_020a9090(&mPos, &mVelocity, &mKind, &data_ov010_0212189c, &data_ov010_021218a8,
+                                     &data_ov010_021218b4, &gProjectilePlacements[mPoolIndex], 0);
         if (mPos.func_ov000_0209c590(&mPrevPos, 1, 1) == 2) {
             StartSoundId(0x125, &mPos);
             CreateEmittersAndRemove();

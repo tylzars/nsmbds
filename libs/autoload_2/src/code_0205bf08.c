@@ -442,8 +442,8 @@ void NNSi_G3dGetJointScaleSi3d(NNSG3dJntAnmResult *a, void *b, u8 *c, u32 d) {
             a->mFlag |= 0x18;
             return;
         }
-        MIi_CpuCopy32((const u32 *)data_02090cb0[m], (u32 *)data_02090cb0[n], 24);
-        MIi_CpuCopy32((const u32 *)data_02090cb0[m], (u32 *)&a->mScaleEx0, 24);
+        MIi_CpuCopy32(data_02090cb0[m], data_02090cb0[n], 24);
+        MIi_CpuCopy32(data_02090cb0[m], &a->mScaleEx0, 24);
         return;
     }
     a->mScale.x = p[0];
@@ -451,7 +451,7 @@ void NNSi_G3dGetJointScaleSi3d(NNSG3dJntAnmResult *a, void *b, u8 *c, u32 d) {
     a->mScale.z = p[2];
     rs = data_0208feac;
     if (rs->mIsScaleCacheOne[m >> 5] & 1 << (m & 31)) {
-        MIi_CpuCopy32((const u32 *)p, (u32 *)data_02090cb0[n], 24);
+        MIi_CpuCopy32(p, data_02090cb0[n], 24);
         rs = data_0208feac;
         rs->mIsScaleCacheOne[n >> 5] &= ~(1 << (n & 31));
         a->mFlag |= 0x18;
@@ -464,7 +464,7 @@ void NNSi_G3dGetJointScaleSi3d(NNSG3dJntAnmResult *a, void *b, u8 *c, u32 d) {
     data_02090cb0[n][3] = (s64) p[3] * data_02090cb0[m][3] >> 12;
     data_02090cb0[n][4] = (s64) p[4] * data_02090cb0[m][4] >> 12;
     data_02090cb0[n][5] = (s64) p[5] * data_02090cb0[m][5] >> 12;
-    MIi_CpuCopy32((const u32 *)data_02090cb0[m], (u32 *)&a->mScaleEx0, 24);
+    MIi_CpuCopy32(data_02090cb0[m], &a->mScaleEx0, 24);
 }
 
 void NNSi_G3dSendTexSRTSi3d(NNSG3dMatAnmResult *a) {

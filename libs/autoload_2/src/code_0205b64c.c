@@ -88,7 +88,7 @@ u16 GetMatColAnmValue_(const void *pAnm, u32 info, u32 frame) {
     if (info & 0x20000000) {
         return info;
     }
-    p = (const u8 *) pAnm + (info & 0xffff);
+    p = pAnm + (info & 0xffff);
     if (!(info & 0xc0000000)) {
         return ((const u16 *) p)[frame];
     }

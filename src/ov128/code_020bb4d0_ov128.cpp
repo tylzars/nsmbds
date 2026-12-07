@@ -126,7 +126,7 @@ void UnkStruct_020bbd50::LoadSubBg3() {
     void *v1 = LoadFileToHeapAndStoreCache(52480);
     data_0208b590 |= 8;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x214;
-    func_02067258(v1, (u16 *) G2S_GetBG3CharPtr());
+    func_02067258(v1, G2S_GetBG3CharPtr());
     FreeBlockIfNotNull(v1);
     v1 = LoadFileToHeapAndStoreCache(0xcd01);
     GXS_LoadBGPltt(v1, 96, 416);

@@ -196,7 +196,7 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 b) {
     mUnk_7c[b].mUnk_04 = 0;
     mUnk_94[b].mUnk_00 = 0x100000;
     mUnk_94[b].mUnk_04 = 0;
-    MI_CpuFill8((u8 *) &mUnk_94[1].mUnk_08, 0, 4);
+    MI_CpuFill8(&mUnk_94[1].mUnk_08, 0, 4);
     mUnk_b2[0] = 0;
     mUnk_b2[1] = 0xfb;
     func_ov000_020bde28();
@@ -264,7 +264,7 @@ void SubScreenPanel::RefreshSlotPanel(s32 b) {
         return;
     }
     v3 = GetObjectBySlot(b);
-    if (func_ov000_020be144(b) == 0 || ((SlotPlayerState *) v3)->func_v64() == 0) {
+    if (func_ov000_020be144(b) == 0 || v3->func_v64() == 0) {
         if (func_020c01f4_inline1(b) == 0) {
             return;
         }

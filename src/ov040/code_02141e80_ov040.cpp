@@ -338,7 +338,7 @@ BOOL UnkStruct_02146734::func_ov040_02142f74() {
         v1.mUnk_04 = mBoundsOffset.mUnk_08 << 12;
         v1.mUnk_08 = 0x10000;
         v1.mUnk_0c = mViewBoundsSize.mUnk_08 << 11;
-        if (func_0200ae9c((Unk0200ace4 *) &mPos, &v1, gCurrentSlot) != 0) {
+        if (func_0200ae9c(&mPos, &v1, gCurrentSlot) != 0) {
             SetCurrentFunc(&data_ov040_02146c18);
             if (mUnk_524 == 1) {
                 func_ov000_020995a4((mUnk_33c - 1), 0, 1, 0, 0);

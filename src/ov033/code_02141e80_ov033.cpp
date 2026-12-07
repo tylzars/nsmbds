@@ -417,7 +417,7 @@ s32 UnkStruct_021446e4::TryInitOnCreate() {
     mTargetVelocity.z = 0;
     mUnk_1d0.SetBoundsFromObject(this, &data_ov033_02144510, 0, (const Unk0216c014 *) data_ov033_02144568[v1], 0);
     mUnk_4e4 = data_ov033_0214451c;
-    ((TileContact *) &mUnk_42c)->SetBoundsFromObject(this, (Unk0216c014 *) &mUnk_4e4, 0, 0, 0);
+    mUnk_42c.SetBoundsFromObject(this, (Unk0216c014 *) &mUnk_4e4, 0, 0, 0);
     for (s32 i = 0; i < 120; i++) {
         mUnk_4f4[i].x = mPos.x;
         mUnk_4f4[i].y = mPos.y;

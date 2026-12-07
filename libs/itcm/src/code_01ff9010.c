@@ -126,7 +126,7 @@ void NNSi_G3dFuncSbc_NODEDESC(UnkStruct_01ff9010 *a, u32 b) {
                     w = (l & 0xf0) >> 4;
                     y = *((s16 *) f);
                     z = *((s16 *) (f + 2));
-                    MI_Zero36B((struct MtxFx33 *) r->mUnk_28);
+                    MI_Zero36B(r->mUnk_28);
                     f += 4;
                     r->mUnk_28[w] = (*((u16 *) e) & 0x100) ? (-0x1000) : (0x1000);
                     r->mUnk_28[data_020802bc[w][0]] = y;
@@ -414,7 +414,7 @@ void NNSi_G3dFuncSbc_MAT(UnkStruct_01ff9010 *renderState, void *option) {
 
     h = renderState->mUnk_08;
     if ((h & 0x200) == 0) {
-        c = *((u8 *) (&renderState->mUnk_00[1]));
+        c = *(&renderState->mUnk_00[1]);
         if ((h & 1) != 0 || (h & 8) == 0 || c != renderState->mUnk_ad) {
             d = renderState->mUnk_d8;
             e = d + 4 + *((u16 *) (d + 10));

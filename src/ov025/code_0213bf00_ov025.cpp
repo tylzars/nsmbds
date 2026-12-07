@@ -265,7 +265,7 @@ void UnkStruct_021416c4::func_ov025_0213c628(SlotPlayer *a, SlotPlayer *b, u8 c)
     v6.mUnk_04 = mBoundsOffset.mUnk_08 << 12;
     v6.mUnk_08 = mEndBoundsSize.mUnk_04 << 11;
     v6.mUnk_0c = mEndBoundsSize.mUnk_08 << 11;
-    if (func_0200ae9c((Unk0200ace4 *) &v2, &v6, v5) == 0) {
+    if (func_0200ae9c(&v2, &v6, v5) == 0) {
         if (v3 != 0) {
             v2.x = data_ov000_020cae1c[v5] - 0x10000;
         } else {

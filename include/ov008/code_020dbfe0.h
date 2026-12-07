@@ -3,6 +3,8 @@
 #include "types.h"
 #include "main/code_020018ec.h"
 
+class Process;
+
 class UnkStruct_020dc238;
 class UnkStruct_020dc430;
 class UnkStruct_020dc7d8;
@@ -335,4 +337,4 @@ u32 func_ov008_020dc218(s32 a);
 u32 func_ov008_020dc3a8(void);
 const Unk020dc408 *func_ov008_020dc408(s32 a);
 s32 func_ov008_020dd038(s32 a);
-UnkStruct_020dd184 *func_ov008_020dd1f4(void);
+Process *func_ov008_020dd1f4(void);

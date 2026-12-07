@@ -147,7 +147,7 @@ NNSG3dResMat *UnkStruct_02019948::func_020197fc() {
 }
 
 s32 UnkStruct_02019948::GetMatIndexByName(u8 *a) {
-    return NNS_G3dGetResDictIdxByName((struct NNSG3dResDict *) &func_020197fc()->mDict, (struct Unk0205a390K *) a);
+    return NNS_G3dGetResDictIdxByName(&func_020197fc()->mDict, (struct Unk0205a390K *) a);
 }
 
 NNSG3dResDict *UnkStruct_02019948::func_020197d4() {
@@ -155,7 +155,7 @@ NNSG3dResDict *UnkStruct_02019948::func_020197d4() {
 }
 
 s32 UnkStruct_02019948::GetNodeIndexByName(u8 *a) {
-    return NNS_G3dGetResDictIdxByName((struct NNSG3dResDict *) func_020197d4(), (struct Unk0205a390K *) a);
+    return NNS_G3dGetResDictIdxByName(func_020197d4(), (struct Unk0205a390K *) a);
 }
 
 BOOL TryGetNodeMatrixFromDict(NNSG3dResDict *a, s32 b, MtxFx43 *c) {

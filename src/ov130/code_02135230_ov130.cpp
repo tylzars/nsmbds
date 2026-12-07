@@ -348,8 +348,8 @@ void func_ov130_02135808(void) {
     if ((reg_GX_DISPSTAT & 2) == 0) {
         return;
     }
-    MIi_CpuCopy32((u32 *) data_ov130_0213ad34[data_ov130_0213acf4] + v1, (u32 *) &reg_G2_WIN0H, 4);
-    MIi_CpuCopy32((u32 *) data_ov130_0213ad34[data_ov130_0213acf4] + v1, (u32 *) &reg_G2S_DB_WIN0H, 4);
+    MIi_CpuCopy32(data_ov130_0213ad34[data_ov130_0213acf4] + v1, (u32 *) &reg_G2_WIN0H, 4);
+    MIi_CpuCopy32(data_ov130_0213ad34[data_ov130_0213acf4] + v1, (u32 *) &reg_G2S_DB_WIN0H, 4);
     data_ov130_0213ace8 = 0;
 }
 

@@ -50,13 +50,13 @@ s32 StartMpFromParameterBlock(void (*messageHandler)(void *), void *recvBuf, s32
         }
     }
     WMi_SetCallbackTable(14, messageHandler);
-    MIi_CpuClear32(0, (u32 *) &command, 0x30);
+    MIi_CpuClear32(0, &command, 0x30);
     command.mUnk_00 = 14;
     command.mUnk_04 = recvBuf;
     command.mUnk_08 = (u32) recvBufSize >> 1;
     command.mUnk_0c = sendBuf;
     command.mUnk_10 = sendBufSize;
-    MIi_CpuCopy32((const u32 *) parameterBlock, (u32 *) command.mUnk_14, 28);
+    MIi_CpuCopy32(parameterBlock, command.mUnk_14, 28);
     result = WMi_SendCommandDirect(&command, 0x30);
     if (result == 0) {
         result = 2;
@@ -68,7 +68,7 @@ s32 WM_StartMPEx(void (*callback)(void *), void *recvBuf, s32 recvBufSize, u32 s
                  u16 defaultRetryCount, s32 minPollBmpMode, s32 singlePacketMode, s32 fixFreqMode,
                  s32 ignoreFatalError) {
     Unk02070e48 parameterBlock;
-    MIi_CpuClear32(0, (u32 *) &parameterBlock, 28);
+    MIi_CpuClear32(0, &parameterBlock, 28);
     parameterBlock.mUnk_00 = 0x1e03;
     parameterBlock.mUnk_04 = mpFreq;
     parameterBlock.mUnk_16 = defaultRetryCount;
@@ -87,7 +87,7 @@ s32 StartMpWithDefaultOptions(void (*messageHandler)(void *), void *recvBuf, u16
                               u16 sendBufSize, u16 mpFreq) {
     Unk02070e48 parameterBlock;
 
-    MIi_CpuClear32(0, (u32 *) &parameterBlock, 28);
+    MIi_CpuClear32(0, &parameterBlock, 28);
     parameterBlock.mUnk_00 = 3;
     parameterBlock.mUnk_04 = mpFreq;
     parameterBlock.mUnk_06 = mpFreq;
@@ -104,9 +104,9 @@ s32 SetMpParameterFromBlock(void (*messageHandler)(void *), void *parameterBlock
         return result;
     }
     WMi_SetCallbackTable(0x23, messageHandler);
-    MIi_CpuClear32(0, (u32 *) &command, 0x20);
+    MIi_CpuClear32(0, &command, 0x20);
     command.mUnk_00 = 0x23;
-    MIi_CpuCopy32((const u32 *) parameterBlock, (u32 *) command.mUnk_04, 28);
+    MIi_CpuCopy32(parameterBlock, command.mUnk_04, 28);
     result = WMi_SendCommandDirect(&command, 0x20);
     if (result == 0) {
         result = 2;
@@ -117,7 +117,7 @@ s32 SetMpParameterFromBlock(void (*messageHandler)(void *), void *parameterBlock
 s32 SetMpParameterWithFrequency(void (*messageHandler)(void *), u16 mpFreq) {
     Unk02070e48 parameterBlock;
 
-    MIi_CpuClear32(0, (u32 *) &parameterBlock, 28);
+    MIi_CpuClear32(0, &parameterBlock, 28);
     parameterBlock.mUnk_00 = 3;
     parameterBlock.mUnk_04 = mpFreq;
     parameterBlock.mUnk_06 = mpFreq;

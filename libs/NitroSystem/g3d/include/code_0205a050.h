@@ -11,7 +11,10 @@ extern "C" {
 typedef struct NNSG3dResDictEntryHeader {
     /* 00 */ u16 mSizeUnit;
     /* 02 */ u16 mOfsName;
-    /* 04 */ u8 mData[4];
+    union {
+        /* 04 */ u8 mData[4];
+        /* 04 */ u32 mUnk_04;
+    };
 } NNSG3dResDictEntryHeader;
 
 #define MATERIAL_POLY_FOG_BIT 0x8000

@@ -1520,7 +1520,7 @@ BOOL UnkStruct_020d0be4::func_ov010_020d2314() {
         v2.mUnk_04 = 0;
         v2.mUnk_08 = 0x14000;
         v2.mUnk_0c = 0x14000;
-        if (func_0200ae9c((Unk0200ace4 *) &mPos, &v2, (s8) gCurrentSlot)) {
+        if (func_0200ae9c(&mPos, &v2, (s8) gCurrentSlot)) {
             mParent->mUnk_500 |= 1;
             s32 v3 = gCurrentSlot;
             GetObjectBySlot(v3);

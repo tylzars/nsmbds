@@ -109,7 +109,7 @@ void UnkStruct_020a0edc::ProcessDeleteResult(s32 b) {
 }
 
 s32 UnkStruct_020a0edc::TryPassExecuteGate() {
-    if (((Process *) this)->Process::TryPassExecuteGate() == 0) {
+    if (this->Process::TryPassExecuteGate() == 0) {
         return 0;
     }
     if (data_ov000_020ca850 & mGroupMask) {
@@ -132,8 +132,7 @@ void UnkStruct_020a0edc::ProcessExecuteResult(s32 b) {
 }
 
 s32 UnkStruct_020a0edc::TryPassDrawGate() {
-    if (!((Process *) this)->Process::TryPassDrawGate() ||
-        (u8) (data_ov000_020ca84c & (u8) ((1 << mGroup) | 0x80)) != 0) {
+    if (!this->Process::TryPassDrawGate() || (u8) (data_ov000_020ca84c & (u8) ((1 << mGroup) | 0x80)) != 0) {
         return 0;
     }
     if (mVisible == 0) {

@@ -94,7 +94,7 @@ s32 UnkStruct_020d5a10::TryInitOnCreate() {
     data_0208b594 |= 8;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1218;
-    func_02067258(v1, (u16 *) G2_GetBG3CharPtr());
+    func_02067258(v1, G2_GetBG3CharPtr());
     void *v2 = LoadFileToHeapAndStoreCache(0xd701);
     GX_LoadBGPltt(v2, 96, 416);
     FreeBlockIfNotNull(v2);
@@ -107,7 +107,7 @@ s32 UnkStruct_020d5a10::TryInitOnCreate() {
     reg_G2_BG2OFS = 0;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x1410;
     v2 = LoadFileToHeapAndStoreCache(0xd704);
-    func_02067258(v2, (u16 *) ((u8 *) G2_GetBG2CharPtr() + 16384));
+    func_02067258(v2, (u8 *) G2_GetBG2CharPtr() + 16384);
     FreeBlockIfNotNull(v2);
     v2 = LoadFileToHeapAndStoreCache(0xd705);
     GX_LoadBGPltt(v2, 64, 32);
@@ -122,7 +122,7 @@ s32 UnkStruct_020d5a10::TryInitOnCreate() {
     reg_G2S_DB_BG2OFS = 0;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x1210;
     v2 = LoadFileToHeapAndStoreCache(0xd704);
-    func_02067258(v2, (u16 *) ((u8 *) G2S_GetBG2CharPtr() + 16384));
+    func_02067258(v2, (u8 *) G2S_GetBG2CharPtr() + 16384);
     FreeBlockIfNotNull(v2);
     v2 = LoadFileToHeapAndStoreCache(0xd705);
     GXS_LoadBGPltt(v2, 480, 32);
@@ -1428,7 +1428,7 @@ void UnkStruct_020d5a10::RefreshCircleWindowEdges(s32 windowIndex) {
 
 void WriteCircleWindowFirstLine(void) {
     data_ov130_0213acf4 = data_ov130_0213acf8;
-    MIi_CpuCopy32((u32 *) data_ov130_0213ad34[data_ov130_0213acf4], (u32 *) &reg_G2_WIN0H, 4);
+    MIi_CpuCopy32(data_ov130_0213ad34[data_ov130_0213acf4], (u32 *) &reg_G2_WIN0H, 4);
 }
 
 void WriteCircleWindowNextLine(void) {
@@ -1448,7 +1448,7 @@ void WriteCircleWindowNextLine(void) {
     if ((reg_GX_DISPSTAT & 2) == 0) {
         return;
     }
-    MIi_CpuCopy32((u32 *) data_ov130_0213ad34[data_ov130_0213acf4] + v1, (u32 *) &reg_G2_WIN0H, 4);
+    MIi_CpuCopy32(data_ov130_0213ad34[data_ov130_0213acf4] + v1, (u32 *) &reg_G2_WIN0H, 4);
 }
 
 void UnkStruct_020d5a10::ProcessDeleteResult(s32 a) {

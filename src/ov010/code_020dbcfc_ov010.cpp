@@ -218,7 +218,7 @@ BOOL HorizontalQuadMover::IsOutsideView() {
     }
     UnkStruct_02039208 overlapPos(mPos);
     overlapPos.x = overlapPos.x + mOffsetX;
-    if (func_0200ae9c((Unk0200ace4 *) &overlapPos, &mOverlapBox, (s8) gCurrentSlot) != 0) {
+    if (func_0200ae9c(&overlapPos, &mOverlapBox, (s8) gCurrentSlot) != 0) {
         return 1;
     }
     return 0;

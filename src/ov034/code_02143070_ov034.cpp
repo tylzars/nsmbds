@@ -22,7 +22,7 @@ static inline BOOL func_ov034_02144a6c_inline(Unk0214539cFn *a, Unk0214539cFn *b
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-Battan *func_ov034_02144f1c(void) {
+Process *func_ov034_02144f1c(void) {
     return new Battan;
 }
 
@@ -869,4 +869,4 @@ const Unk0216c014 data_ov034_02144fc8 = {0, 0, 0};
 const Unk0216c014 data_ov034_02144fd4 = {0, 0x10000, 0x18000};
 const Unk020a47a0 data_ov034_02144fe0 = {0, 0, 0, 0, 4, 0, 0x93, 0, 0, func_ov000_02099fb4};
 
-Unk0204c9a4W data_ov034_02145388 = {{(Process * (*) (void) ) func_ov034_02144f1c, 0x49, 0x55}, LoadBattanFiles};
+Unk0204c9a4W data_ov034_02145388 = {{func_ov034_02144f1c, 0x49, 0x55}, LoadBattanFiles};

@@ -7,6 +7,8 @@
 #include "types.h"
 #include "code_02057b94.h"
 
+class Process;
+
 class UnkStruct_0216d030;
 typedef BOOL (UnkStruct_0216d030::*Unk0216d030Fn)();
 
@@ -118,4 +120,4 @@ public:
 extern Unk0216d030Fn data_ov054_02171740;
 extern Unk0216d030Fn data_ov054_02171748;
 
-UnkStruct_0216d030 *func_ov054_02154e94(void);
+Process *func_ov054_02154e94(void);

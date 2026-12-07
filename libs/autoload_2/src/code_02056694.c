@@ -16,7 +16,7 @@ u32 func_02056694(NNSFndHeapHandle a, void *b, u32 c) {
     c = (c + 3) & ~3;
     f = d->mHeadAllocator;
     e = (u8 *) (c + (u32) b);
-    g = f - (u8 *) b;
+    g = f - b;
     if (c == g) {
         return c;
     }
@@ -25,7 +25,7 @@ u32 func_02056694(NNSFndHeapHandle a, void *b, u32 c) {
             return 0;
         }
         if ((u16) (a->mAttribute & 0xff) & 1) {
-            MIi_CpuClear32(0, (u32 *)f, c - g);
+            MIi_CpuClear32(0, f, c - g);
         }
     }
     d->mHeadAllocator = e;

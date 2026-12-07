@@ -166,13 +166,13 @@ Unk0204f4e0M *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 maxPar
     MI_CpuFill8(p, 0, maxEmitters * 164);
     for (i = 0; i < maxEmitters; i++) {
         SPLList_PushFront((ParticleList *)&m->mUnk_10, p);
-        p = (u8 *) p + 164;
+        p = p + 164;
     }
     q = alloc(maxParticles * 68);
     MI_CpuFill8(q, 0, maxParticles * 68);
     for (j = 0; j < maxParticles; j++) {
         SPLList_PushFront((ParticleList *)&m->mUnk_1c, q);
-        q = (u8 *) q + 68;
+        q = q + 68;
     }
     m->mUnk_28 = 0;
     m->mUnk_2c = 0;
@@ -361,7 +361,7 @@ void SPLManager_Update(Unk0204f4e0M *mgr) {
             if ((r->mUnk_00.mUnk_b14 != 0 && r->mUnk_40 != 0 && n->mUnk_24_e != 0 && n->mUnk_4c > r->mUnk_40) || n->mUnk_24_a != 0) {
                 if (n->mUnk_0c == 0 && n->mUnk_18 == 0) {
                     SPLList_PushFront((ParticleList *) &mgr->mUnk_10,
-                                      (ParticleInstance *) ((Unk0204f4e0N *) SPLList_Erase(
+                                      (ParticleInstance *) (SPLList_Erase(
                                           (ParticleList *) &mgr->mUnk_04, (ParticleInstance *) n)));
                 }
             }

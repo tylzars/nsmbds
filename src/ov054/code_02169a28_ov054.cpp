@@ -783,7 +783,7 @@ void UnkStruct_02169a28::func_ov054_0216a44c() {
     mUnk_554.x = 0x1000;
     mUnk_554.y = 0x1000;
     mUnk_554.z = 0x1000;
-    mUnk_4bc.mUnk_10 = (void *) data_ov054_0216c450[mUnk_580];
+    mUnk_4bc.mUnk_10 = data_ov054_0216c450[mUnk_580];
     mUnk_4bc.mUnk_14 = data_ov054_0216c448[mUnk_580];
     mUnk_4bc.mUnk_18 = 0;
     func_ov054_0216b1f4();
@@ -800,7 +800,7 @@ void UnkStruct_02169a28::func_ov054_0216a390() {
     mUnk_4bc.mUnk_04 = 0x10000;
     mUnk_4bc.mUnk_08 = 0x8000;
     mUnk_4bc.mUnk_0c = 0;
-    mUnk_4bc.mUnk_10 = (void *) func_ov054_0216b7b8;
+    mUnk_4bc.mUnk_10 = func_ov054_0216b7b8;
     mUnk_4bc.mUnk_14 = (Unk020abcfcFn) func_ov054_0216b780;
     mUnk_4bc.mUnk_18 = (Unk020abcfcFn) func_ov054_0216b8dc;
     mUnk_4e8.func_ov000_020ab7b8(this, &mUnk_4bc, 0, 0, &mUnk_554);

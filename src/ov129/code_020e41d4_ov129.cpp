@@ -77,16 +77,16 @@ void UnkStruct_020e41d4::LoadMainBg1ToBg3() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x8008;
     reg_G2_BG3CNT &= ~0x40;
     MIi_CpuClear16(0, G2_GetBG3CharPtr(), 0x3800);
-    func_02067258(bg3Chars, (u16 *) ((u8 *) G2_GetBG3CharPtr() + 0x3800));
-    func_02067258(bg3Screen, (u16 *) G2_GetBG3ScrPtr());
+    func_02067258(bg3Chars, (u8 *) G2_GetBG3CharPtr() + 0x3800);
+    func_02067258(bg3Screen, G2_GetBG3ScrPtr());
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x8408;
     reg_G2_BG2CNT &= ~0x40;
-    func_02067258(bg2Screen, (u16 *) G2_GetBG2ScrPtr());
+    func_02067258(bg2Screen, G2_GetBG2ScrPtr());
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 2;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x8808;
     MIi_CpuClear16(0, G2_GetBG1ScrPtr(), 0x800);
-    func_02067258(backgroundOneScreen, (u16 *) ((u8 *) G2_GetBG1ScrPtr() + 0x800));
+    func_02067258(backgroundOneScreen, (u8 *) G2_GetBG1ScrPtr() + 0x800);
     GX_LoadBGPltt(backgroundPalette, 96, 416);
     FreeBlockIfNotNull(bg3Chars);
     FreeBlockIfNotNull(bg3Screen);
@@ -163,7 +163,7 @@ void UnkStruct_020e41d4::AddGravityToCharactersAndScroll() {
 }
 
 s32 data_ov129_02119f20[4] = {0x13, 0x1c, 0x2a, 0x2f};
-Unk02118e0c data_ov129_02119f30 = {(void *) func_ov129_020e5550, 0x1670167, 1, 0xc, data_ov129_02119f20};
+Unk02118e0c data_ov129_02119f30 = {func_ov129_020e5550, 0x1670167, 1, 0xc, data_ov129_02119f20};
 
 void UnkStruct_020e41d4::ResetScrollAndTimers() {
     mTimer = 120;

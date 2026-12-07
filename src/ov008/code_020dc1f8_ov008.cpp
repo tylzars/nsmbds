@@ -298,7 +298,7 @@ const Unk020dc284 *data_ov008_020e9ae4[13] = {
     &data_ov008_020e301c, &data_ov008_020e2fd4, &data_ov008_020e3064, &data_ov008_020e2f8c, &data_ov008_020e2f44,
     &data_ov008_020e3088, &data_ov008_020e3178, &data_ov008_020e2ff8};
 
-UnkStruct_020dd184 *func_ov008_020dd1f4(void) {
+Process *func_ov008_020dd1f4(void) {
     return new UnkStruct_020dd184();
 }
 
@@ -773,7 +773,7 @@ u32 func_ov008_020dc1f8(s32 a) {
     return data_ov008_020e36c0[func_ov008_020dd038(a)];
 }
 
-Unk0204c9a4V data_ov008_020e9990 = {(Process * (*) (void) ) func_ov008_020dd1f4, 0x141, 0x128};
+Unk0204c9a4V data_ov008_020e9990 = {func_ov008_020dd1f4, 0x141, 0x128};
 
 u16 gTexPlttBase __attribute__((aligned(4)));
 s32 data_ov008_020ee7e0[2];

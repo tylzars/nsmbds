@@ -48,7 +48,7 @@ static inline Unk020e561cFn data_ov129_02119fe4_inline() {
 }
 
 s32 data_ov129_0211a00c[4] = {0x13, 0x1c, 0x11, 0x2f};
-Unk02118e0c data_ov129_0211a01c = {(void *) func_ov129_020e701c, 0x1680168, 1, 0xc, data_ov129_0211a00c};
+Unk02118e0c data_ov129_0211a01c = {func_ov129_020e701c, 0x1680168, 1, 0xc, data_ov129_0211a00c};
 
 UnkStruct_020e582c::UnkStruct_020e582c() {}
 
@@ -128,8 +128,8 @@ void UnkStruct_020e561c::LoadMainBg2() {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x8008;
     reg_G2_BG2CNT &= ~0x40;
     MIi_CpuClear16(0, G2_GetBG2CharPtr(), 16384);
-    func_02067258(bg2Chars, (u16 *) ((u8 *) G2_GetBG2CharPtr() + 16384));
-    func_02067258(bg2Screen, (u16 *) G2_GetBG2ScrPtr());
+    func_02067258(bg2Chars, (u8 *) G2_GetBG2CharPtr() + 16384);
+    func_02067258(bg2Screen, G2_GetBG2ScrPtr());
     GX_LoadBGPltt(backgroundPalette, 96, 416);
     FreeBlockIfNotNull(bg2Chars);
     FreeBlockIfNotNull(bg2Screen);

@@ -30,24 +30,24 @@ s32 UnkStruct_020d3018::TryInitOnCreate() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
     void *a = LoadFileToHeapAndStoreCache(0xcc06);
-    func_02067258(a, (u16 *) ((u8 *) G2_GetBG3CharPtr() + 0x2000));
+    func_02067258(a, (u8 *) G2_GetBG3CharPtr() + 0x2000);
     FreeBlockIfNotNull(a);
     void *b = LoadFileToHeapAndStoreCache(0xcc07);
     GX_LoadBGPltt(b, 96, 416);
     FreeBlockIfNotNull(b);
     void *c = LoadFileToHeapAndStoreCache(0xcc0a);
-    func_02067258(c, (u16 *) G2_GetBG3ScrPtr());
+    func_02067258(c, G2_GetBG3ScrPtr());
     FreeBlockIfNotNull(c);
     data_0208b594 |= 4;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x1610;
     void *d = LoadFileToHeapAndStoreCache(0xcc0b);
-    func_02067258(d, (u16 *) G2_GetBG2ScrPtr());
+    func_02067258(d, G2_GetBG2ScrPtr());
     data_0208b594 |= 1;
     reg_G2_BG0CNT = reg_G2_BG0CNT & ~3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & 0x43) | 0x1810;
     void *e = LoadFileToHeapAndStoreCache(0xcc0c);
-    func_02067258(e, (u16 *) G2_GetBG0ScrPtr());
+    func_02067258(e, G2_GetBG0ScrPtr());
     FreeBlockIfNotNull(e);
     void *f = LoadFileToHeapAndStoreCache(0xcc0d);
     void *g = LoadFileToHeapAndStoreCache(0xcc0e);
@@ -57,19 +57,19 @@ s32 UnkStruct_020d3018::TryInitOnCreate() {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 2;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x210;
     void *h = LoadFileToHeapAndStoreCache(0xcc06);
-    func_02067258(h, (u16 *) ((u8 *) G2S_GetBG3CharPtr() + 0x2000));
+    func_02067258(h, (u8 *) G2S_GetBG3CharPtr() + 0x2000);
     FreeBlockIfNotNull(h);
     void *i = LoadFileToHeapAndStoreCache(0xcc07);
     GXS_LoadBGPltt(i, 96, 416);
     FreeBlockIfNotNull(i);
     void *j = LoadFileToHeapAndStoreCache(0xcc08);
-    func_02067258(j, (u16 *) G2S_GetBG3ScrPtr());
+    func_02067258(j, G2S_GetBG3ScrPtr());
     FreeBlockIfNotNull(j);
     data_0208b590 |= 4;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x1610;
     void *k = LoadFileToHeapAndStoreCache(0xcc09);
-    func_02067258(k, (u16 *) G2S_GetBG2ScrPtr());
+    func_02067258(k, G2S_GetBG2ScrPtr());
     func_02067258(f, (u16 *) 0x6600000);
     GXS_LoadOBJPltt(g, 0, 256);
     FreeBlockIfNotNull(f);
@@ -266,7 +266,7 @@ static inline Unk020d3018Fn func_ov129_020d46fc_inline() {
 
 u8 gFirstSetMissedImageIndices[20] = {0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0x1f, 0x20, 0x21,
                                       0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x28, 0x29, 0x22, 0};
-Unk02118e0c data_ov129_02119598 = {(void *) func_ov129_020d51d8, 0x1700170, 1, 8, data_ov129_02119544};
+Unk02118e0c data_ov129_02119598 = {func_ov129_020d51d8, 0x1700170, 1, 8, data_ov129_02119544};
 u8 *gFirstSetImageIndices[5] = {gFirstSetMovingImageIndices, data_ov129_021194c4, data_ov129_021194bc,
                                 gFirstSetRemovalImageIndices, gFirstSetMissedImageIndices};
 u8 *gSecondSetImageIndices[5] = {gSecondSetMovingImageIndices, data_ov129_021194b8, data_ov129_021194c0,

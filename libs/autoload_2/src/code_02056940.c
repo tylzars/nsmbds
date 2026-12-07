@@ -24,7 +24,7 @@ u32 ArchiveLoadFromMemory(NNSFndArchive *archive, const u8 *name, void *header) 
     if (!ArchiveHeaderMatches(header)) {
         return 0;
     }
-    g = (Unk02056aecA *) ((u8 *) header + ((NNSiFndArchiveHeader *) header)->mHeaderSize);
+    g = (Unk02056aecA *) (header + ((NNSiFndArchiveHeader *) header)->mHeaderSize);
     for (h = 0; h < ((NNSiFndArchiveHeader *) header)->mDataBlocks; h++) {
         switch (g->mUnk_00) {
             case 0x46415442:
@@ -117,14 +117,14 @@ void *AllocFromHead_(NNSiFndFrmHeapHead *a, u32 b, u32 c) {
     }
     g = e - f;
     if ((u16) (((NNSiFndHeapHead *) a - 1)->mAttribute & 0xff) & 1) {
-        MIi_CpuClear32(0, (u32 *)f, g);
+        MIi_CpuClear32(0, f, g);
     }
     a->mHeadAllocator = e;
     return d;
 }
 
 static inline void func_02056940_inline(s32 a, void *b, u32 c) {
-    MIi_CpuClear32(a, (u32 *)b, c);
+    MIi_CpuClear32(a, b, c);
 }
 
 void *AllocFromTail_(NNSiFndFrmHeapHead *frmHeap, u32 size, u32 alignment) {

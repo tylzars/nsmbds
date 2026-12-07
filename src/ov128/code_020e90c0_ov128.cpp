@@ -80,7 +80,7 @@ s32 UnkStruct_020e90c0::TryInitOnCreate() {
     reg_G2_BG3OFS = 0;
     reg_G2_BG3CNT = reg_G2_BG3CNT & 0x43 | 0x9310;
     void *fileData = LoadFileToHeapAndStoreCache(0xd900);
-    func_02067258(fileData, (u16 *) G2_GetBG2CharPtr());
+    func_02067258(fileData, G2_GetBG2CharPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(0xd901);
     GX_LoadBGPltt(fileData, 96, 416);
@@ -108,7 +108,7 @@ s32 UnkStruct_020e90c0::TryInitOnCreate() {
     reg_G2S_DB_BG2OFS = 0;
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & 0x43 | 0x408;
     fileData = LoadFileToHeapAndStoreCache(0xd904);
-    func_02067258(fileData, (u16 *) G2S_GetBG2CharPtr());
+    func_02067258(fileData, G2S_GetBG2CharPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(0xd905);
     GXS_LoadBGPltt(fileData, 96, 416);

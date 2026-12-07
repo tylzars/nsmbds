@@ -21,7 +21,7 @@
 #include "code_02067258.h"
 
 s32 data_ov129_0211a694[3] = {0x26, 0x2e, 0x2f};
-Unk02118e0c data_ov129_0211a6a0 = {(void *) func_ov129_020ee638, 0x1790179, 1, 0xb, data_ov129_0211a694};
+Unk02118e0c data_ov129_0211a6a0 = {func_ov129_020ee638, 0x1790179, 1, 0xb, data_ov129_0211a694};
 s32 gMultiPenaltyTouchCount;
 
 MultiRisingTarget::MultiRisingTarget() {}
@@ -610,10 +610,10 @@ s32 UnkStruct_020ec240::TryInitOnCreate() {
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~3;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
     void *fileData = LoadFileToHeapAndStoreCache(0xe604);
-    func_02067258(fileData, (u16 *) G2_GetBG3CharPtr());
+    func_02067258(fileData, G2_GetBG3CharPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(0xe606);
-    func_02067258(fileData, (u16 *) G2_GetBG3ScrPtr());
+    func_02067258(fileData, G2_GetBG3ScrPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(0xe605);
     FlushCacheRangeOrAll(fileData, 416);
@@ -625,14 +625,14 @@ s32 UnkStruct_020ec240::TryInitOnCreate() {
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x1010;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x1810;
     fileData = LoadFileToHeapAndStoreCache(0xe602);
-    func_02067258(fileData, (u16 *) G2S_GetBG2CharPtr());
-    func_02067258(fileData, (u16 *) G2S_GetBG3CharPtr());
+    func_02067258(fileData, G2S_GetBG2CharPtr());
+    func_02067258(fileData, G2S_GetBG3CharPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(0xe601);
-    func_02067258(fileData, (u16 *) G2S_GetBG2ScrPtr());
+    func_02067258(fileData, G2S_GetBG2ScrPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(0xe600);
-    func_02067258(fileData, (u16 *) G2S_GetBG3ScrPtr());
+    func_02067258(fileData, G2S_GetBG3ScrPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(0xe603);
     FlushCacheRangeOrAll(fileData, 416);

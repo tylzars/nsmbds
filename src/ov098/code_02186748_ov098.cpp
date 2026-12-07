@@ -561,6 +561,6 @@ Unk020ab18cA gStripBoundsRecord = {-0x8000,
                                    0x8000,
                                    0x8000,
                                    -0x8000,
-                                   (void *) UnkStruct_02189604::RecordContactAndScoreChain,
+                                   UnkStruct_02189604::RecordContactAndScoreChain,
                                    (Unk020abcfcFn) UnkStruct_02189604::RecordVerticalStrikeAndBreak,
                                    (Unk020abcfcFn) UnkStruct_02189604::RecordSideAndBreakOnGiant};

@@ -5,6 +5,8 @@
 #include "ov010/unk_types.h"
 #include "types.h"
 
+class Process;
+
 struct Unk0212a86c;
 class UnkStruct_021270c8;
 
@@ -59,7 +61,7 @@ void func_ov010_020f5830(void);
 void func_ov010_020f5834(void);
 void NopPartQuadBarBoundsCallback(void);
 UnkStruct_021270c8 *func_ov010_020f584c(void);
-UnkStruct_021271f0 *func_ov010_020f5d1c(void);
+Process *func_ov010_020f5d1c(void);
 void ApplyRotZByAngle(s32 angle);
 void LoadIKaitenAmiNsbtx(void);
 BOOL TryFillIDokanTextureParams(Unk0212a86c *records);

@@ -45,7 +45,7 @@ static inline BOOL func_ov130_02127794_inlineB(void) {
 
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
-UnkStruct_02138904 *func_ov130_02127e54(void) {
+Process *func_ov130_02127e54(void) {
     return new UnkStruct_02138904();
 }
 
@@ -259,7 +259,7 @@ void UnkStruct_02127570::DrawItem() {
     func_ov130_02125c28(0, data_02042590[0xe5], 0xf4, mUnk_4c + 0xb0, -1, -1, 0x1000, 0x1000, 0, -1);
 }
 
-Unk0204c9a4V data_ov130_021388c4 = {(Process * (*) (void) ) func_ov130_02127e54, 0x148, 0x148};
+Unk0204c9a4V data_ov130_021388c4 = {func_ov130_02127e54, 0x148, 0x148};
 
 const u8 data_ov130_02137c18[2][2] = {{0x60, 0x28}, {0x50, 0x28}};
 

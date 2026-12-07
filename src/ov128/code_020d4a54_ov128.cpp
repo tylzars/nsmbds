@@ -69,8 +69,8 @@ void UnkStruct_020d4a54::LoadBg2() {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x9110;
     reg_G2_BG2CNT &= ~0x40;
     MIi_CpuClear16(0, G2_GetBG2CharPtr(), 16384);
-    func_02067258(v1, (u16 *) ((u8 *) G2_GetBG2CharPtr() + 16384));
-    func_02067258(v2, (u16 *) G2_GetBG2ScrPtr());
+    func_02067258(v1, (u8 *) G2_GetBG2CharPtr() + 16384);
+    func_02067258(v2, G2_GetBG2ScrPtr());
     GX_LoadBGPltt(v3, 96, 416);
     FreeBlockIfNotNull(v1);
     FreeBlockIfNotNull(v2);

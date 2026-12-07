@@ -9,6 +9,8 @@
 #include "main/code_020030d8.h"
 #include "main/code_02018fb8.h"
 
+class Process;
+
 struct Unk0204c9a4V;
 struct Unk0204c9a4W;
 
@@ -121,7 +123,7 @@ void func_ov054_02152ec4(UnkStruct_0216ccd8 *a);
 Process *func_ov054_02152e9c(void);
 
 void func_ov054_0215e444(void);
-UnkStruct_0216cef8 *func_ov054_021543ec(void);
+Process *func_ov054_021543ec(void);
 void func_ov054_0215eea0(u32 a);
 
 extern const u16 data_ov054_0216bfb0[4];

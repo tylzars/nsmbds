@@ -1198,10 +1198,10 @@ void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, 
         case 0:
             mUsesTwoTileSlots = 1;
             if (primaryVram != 0) {
-                func_02067258(gKindChars[kind], (u16 *) (primaryVram + 0x6000));
+                func_02067258(gKindChars[kind], primaryVram + 0x6000);
             }
             if (secondaryVram != 0) {
-                func_02067258(gKindChars[kind], (u16 *) (secondaryVram + 0x6000));
+                func_02067258(gKindChars[kind], secondaryVram + 0x6000);
             }
             mFirstTileSlot = 1;
             SetTileSlotInUse(screen, 1);
@@ -1231,10 +1231,10 @@ void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, 
             mUsesTwoTileSlots = 1;
             if (IsTileSlotInUse(screen, 0) == 0) {
                 if (primaryVram != 0) {
-                    func_02067258(gKindChars[kind], (u16 *) (primaryVram + 0x7000));
+                    func_02067258(gKindChars[kind], primaryVram + 0x7000);
                 }
                 if (secondaryVram != 0) {
-                    func_02067258(gKindChars[kind], (u16 *) (secondaryVram + 0x7000));
+                    func_02067258(gKindChars[kind], secondaryVram + 0x7000);
                 }
                 mFirstTileSlot = 0;
                 SetTileSlotInUse(screen, 0);
@@ -1247,10 +1247,10 @@ void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, 
                 return;
             }
             if (primaryVram != 0) {
-                func_02067258(gKindChars[kind], (u16 *) (primaryVram + 0x6000));
+                func_02067258(gKindChars[kind], primaryVram + 0x6000);
             }
             if (secondaryVram != 0) {
-                func_02067258(gKindChars[kind], (u16 *) (secondaryVram + 0x6000));
+                func_02067258(gKindChars[kind], secondaryVram + 0x6000);
             }
             mFirstTileSlot = 1;
             SetTileSlotInUse(screen, 1);
@@ -1260,10 +1260,10 @@ void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, 
             mUsesTwoTileSlots = 0;
             if (IsTileSlotInUse(screen, 1) == 0) {
                 if (primaryVram != 0) {
-                    func_02067258(gKindChars[kind], (u16 *) (primaryVram + 0x6000));
+                    func_02067258(gKindChars[kind], primaryVram + 0x6000);
                 }
                 if (secondaryVram != 0) {
-                    func_02067258(gKindChars[kind], (u16 *) (secondaryVram + 0x6000));
+                    func_02067258(gKindChars[kind], secondaryVram + 0x6000);
                 }
                 mFirstTileSlot = 1;
                 SetTileSlotInUse(screen, 1);
@@ -1271,10 +1271,10 @@ void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, 
             }
             if (IsTileSlotInUse(screen, 2) == 0) {
                 if (primaryVram != 0) {
-                    func_02067258(gKindChars[kind], (u16 *) (primaryVram + 0x6800));
+                    func_02067258(gKindChars[kind], primaryVram + 0x6800);
                 }
                 if (secondaryVram != 0) {
-                    func_02067258(gKindChars[kind], (u16 *) (secondaryVram + 0x6800));
+                    func_02067258(gKindChars[kind], secondaryVram + 0x6800);
                 }
                 mFirstTileSlot = 2;
                 SetTileSlotInUse(screen, 2);
@@ -1284,10 +1284,10 @@ void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, 
                 return;
             }
             if (primaryVram != 0) {
-                func_02067258(gKindChars[kind], (u16 *) (primaryVram + 0x7000));
+                func_02067258(gKindChars[kind], primaryVram + 0x7000);
             }
             if (secondaryVram != 0) {
-                func_02067258(gKindChars[kind], (u16 *) (secondaryVram + 0x7000));
+                func_02067258(gKindChars[kind], secondaryVram + 0x7000);
             }
             mFirstTileSlot = 0;
             SetTileSlotInUse(screen, 0);

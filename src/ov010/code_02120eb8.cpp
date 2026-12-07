@@ -9,14 +9,13 @@
 #include "code_02044cc8.h"
 #include "code_01ff9010.h"
 
-Unk0204c9a4W data_ov010_021291bc = {{(Process * (*) (void) ) func_ov010_021213e0, 0x10b, 0x110},
-                                    LoadPartQuadBarFilesWrapper};
+Unk0204c9a4W data_ov010_021291bc = {{func_ov010_021213e0, 0x10b, 0x110}, LoadPartQuadBarFilesWrapper};
 
 static inline BOOL func_ov010_021213a0_inline(ReactiveObject *a) {
     return a->mGroup == 1;
 }
 
-UnkStruct_021291d0 *func_ov010_021213e0(void) {
+Process *func_ov010_021213e0(void) {
     return new UnkStruct_021291d0();
 }
 

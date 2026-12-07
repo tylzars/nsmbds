@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+class Process;
+
 class UnkStruct_02138bc8;
 
-UnkStruct_02138bc8 *func_ov130_0212d688(void);
+Process *func_ov130_0212d688(void);

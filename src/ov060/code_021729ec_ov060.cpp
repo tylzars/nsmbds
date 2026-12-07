@@ -278,7 +278,7 @@ BOOL UnkStruct_021734f4::IsOutsideView() {
     if (mBehaviorState == 5) {
         return FALSE;
     }
-    return func_0200ae9c((Unk0200ace4 *) &mPos, &mUnk_3f4.mUnk_18, gCurrentSlot) != 0;
+    return func_0200ae9c(&mPos, &mUnk_3f4.mUnk_18, gCurrentSlot) != 0;
 }
 
 const s32 data_ov060_0217348c[2] = {0xb000, 0xb000};

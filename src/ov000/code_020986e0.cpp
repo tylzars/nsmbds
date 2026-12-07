@@ -1554,7 +1554,7 @@ void ReactiveObject::ProcessExecuteResult(s32 a) {
 }
 
 s32 ReactiveObject::TryPassDrawGate() {
-    if (((UnkStruct_020a0edc *) this)->UnkStruct_020a0edc::TryPassDrawGate() == 0) {
+    if (this->UnkStruct_020a0edc::TryPassDrawGate() == 0) {
         return FALSE;
     }
     return IsOutsideView() == 0;
@@ -2082,8 +2082,8 @@ void InitFogAndClearTables(void) {
     reg_G3X_FOG_COLOR = 0x1f001f;
     G3X_SetFogTable(data_ov000_020c1ff0);
     G3X_SetFog(1, 0, 6, 0);
-    MIi_CpuClearFast(0, (u32 *) gEntryFlagTable, 0x100);
-    MIi_CpuClearFast(0, (u32 *) gEntryTimerTable, 0x100);
+    MIi_CpuClearFast(0, gEntryFlagTable, 0x100);
+    MIi_CpuClearFast(0, gEntryTimerTable, 0x100);
     for (i = 0; i < 10; i++) {
         data_ov000_020ca32c[i].mUnk_00 = 0;
     }
@@ -2884,7 +2884,7 @@ BOOL ReactiveObject::IsOutsideView() {
     r.mUnk_04 = mBoundsOffset.mUnk_08 << 12;
     r.mUnk_08 = mViewBoundsSize.mUnk_04 << 11;
     r.mUnk_0c = mViewBoundsSize.mUnk_08 << 11;
-    if (func_0200ae9c((Unk0200ace4 *) &mPos, &r, (s8) gCurrentSlot)) {
+    if (func_0200ae9c(&mPos, &r, (s8) gCurrentSlot)) {
         return TRUE;
     }
     return FALSE;
@@ -3528,7 +3528,7 @@ void ReactiveObject::DecayVelocityOnGround(s32 minimumVelocity, s32 horizontalFa
 }
 
 void ReactiveObject::RequestEndAndAdjustEntry(u8 a) {
-    ((Process *) this)->RequestEnd();
+    this->RequestEnd();
     u8 *p = mEntryFlagsPointer;
     u16 *q = mEntryTimerPointer;
     if (a == 0) {
@@ -3780,7 +3780,7 @@ s32 ReactiveObject::RefreshSurfaceVelocity() {
         if (mUnk_1d0.GetBestTileType() == 0x1000) {
             mUnk_3eb = 1;
         }
-        UnkStruct_02039208 *surfaceVelocity = (UnkStruct_02039208 *) &mUnk_1d0.mUnk_54;
+        UnkStruct_02039208 *surfaceVelocity = &mUnk_1d0.mUnk_54;
         mSurfaceVelocity.x = surfaceVelocity->x;
         mSurfaceVelocity.y = surfaceVelocity->y;
         mSurfaceVelocity.z = surfaceVelocity->z;

@@ -50,7 +50,7 @@ static inline BOOL func_ov130_02128b88_inline(s32 a) {
     return a != 0;
 }
 
-UnkStruct_02138af8 *func_ov130_02129e98(void) {
+Process *func_ov130_02129e98(void) {
     return new UnkStruct_02138af8();
 }
 
@@ -98,7 +98,7 @@ s32 UnkStruct_02138af8::TryInitOnCreate() {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x108;
     void *v2 = LoadFileToHeapAndStoreCache(0xc80d);
     u32 v3 = *(u32 *) v2 >> 8;
-    func_02067258(v2, (u16 *) G2_GetBG3CharPtr());
+    func_02067258(v2, G2_GetBG3CharPtr());
     u32 *v10 = (u32 *) G2S_GetBG3CharPtr();
     MIi_CpuCopyFast((const u32 *) G2_GetBG3CharPtr(), v10, v3);
     FreeBlockIfNotNull(v2);
@@ -110,7 +110,7 @@ s32 UnkStruct_02138af8::TryInitOnCreate() {
     LoadCompressedFileInto(0xc804, G2_GetBG2ScrPtr());
     void *v5 = LoadFileToHeapAndStoreCache(0xc807);
     u32 v6 = *(u32 *) v5 >> 8;
-    func_02067258(v5, (u16 *) G2_GetBG3ScrPtr());
+    func_02067258(v5, G2_GetBG3ScrPtr());
     u32 *v11 = (u32 *) G2S_GetBG3ScrPtr();
     MIi_CpuCopyFast((const u32 *) G2_GetBG3ScrPtr(), v11, v6);
     FreeBlockIfNotNull(v5);
@@ -612,7 +612,7 @@ inline UnkStruct_02138af8::~UnkStruct_02138af8() {}
 
 s16 data_ov130_02138aa0[2] = {-128, 104};
 
-Unk0204c9a4V data_ov130_02138aa4 = {(Process * (*) (void) ) func_ov130_02129e98, 0x14e, 0x14e};
+Unk0204c9a4V data_ov130_02138aa4 = {func_ov130_02129e98, 0x14e, 0x14e};
 
 u8 data_ov130_02138aac[5][4] = {
     {0xd0, 0xd0, 0xd0, 0xd0}, {0x60, 0xd0, 0xd0, 0xd0}, {0x38, 0x80, 0xd0, 0xd0},

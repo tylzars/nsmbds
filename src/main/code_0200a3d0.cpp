@@ -16,7 +16,7 @@
 const s16 data_020262ec[16] = {0, 16384, -16384, 16384, -32768, 24576, -24576, 24576,
                                0, 8192,  -8192,  8192,  -32768, 24576, -24576, 24576};
 
-BOOL func_0200ae9c(const Unk0200ace4 *a, const Unk0200ace4 *b, s8 c) {
+BOOL func_0200ae9c(const UnkStruct_02039208 *a, const Unk0200ace4 *b, s8 c) {
     u8 v;
 
     v = data_0208b168[0]->mUnk_02 & 0x20;
@@ -26,9 +26,9 @@ BOOL func_0200ae9c(const Unk0200ace4 *a, const Unk0200ace4 *b, s8 c) {
     return func_0200adf8(a, b, c);
 }
 
-BOOL func_0200adf8(const Unk0200ace4 *a, const Unk0200ace4 *b, s32 c) {
-    s32 px = a->mUnk_04 + b->mUnk_00;
-    s32 py = a->mUnk_08 + b->mUnk_04;
+BOOL func_0200adf8(const UnkStruct_02039208 *a, const Unk0200ace4 *b, s32 c) {
+    s32 px = a->x + b->mUnk_00;
+    s32 py = a->y + b->mUnk_04;
     UnkStruct_02039208 o(b->mUnk_08, b->mUnk_0c, 0);
     UnkStruct_02039208 u(px - o.x - data_ov000_020cae1c[c], -(py + o.y + data_ov000_020cad94[c]), 0);
     if ((u32) (u.x + o.x * 2) > (u32) (data_ov000_020cada4[c] + o.x * 2)) {
@@ -37,14 +37,14 @@ BOOL func_0200adf8(const Unk0200ace4 *a, const Unk0200ace4 *b, s32 c) {
     return (u32) (u.y + o.y * 2) > (u32) (data_ov000_020cad8c[c] + o.y * 2);
 }
 
-BOOL func_0200ace4(const Unk0200ace4 *a, const Unk0200ace4 *b, s32 c) {
+BOOL func_0200ace4(const UnkStruct_02039208 *a, const Unk0200ace4 *b, s32 c) {
     u8 v1;
     u32 x;
     UnkStruct_02039208 z(0, 0, 0);
     UnkStruct_02039208 o(b->mUnk_08, b->mUnk_0c, 0);
     s32 v2 = data_ov000_020cae1c[c];
     s32 v3 = data_ov000_020cada4[c] + o.x * 2;
-    x = a->mUnk_04 + b->mUnk_00 - o.x;
+    x = a->x + b->mUnk_00 - o.x;
     x &= data_02085aa4;
     x -= data_02085aa4 + 1;
     v1 = 0;
@@ -64,7 +64,7 @@ BOOL func_0200ace4(const Unk0200ace4 *a, const Unk0200ace4 *b, s32 c) {
     if (v1 == 0) {
         return 1;
     }
-    s32 v4 = a->mUnk_08 + b->mUnk_04;
+    s32 v4 = a->y + b->mUnk_04;
     return (u32) ((b->mUnk_0c << 1) - (v4 + b->mUnk_0c + data_ov000_020cad94[c])) >
            (u32) (data_ov000_020cad8c[c] + (b->mUnk_0c << 1));
 }

@@ -32,7 +32,7 @@ void func_ov008_020daf34(u8 *a, s32 b, u8 *c, u8 *d, s32 *e, s32 f);
 void func_ov008_020db030(u8 *a, s32 b, s32 c, u8 *d, u8 *e, s32 *f, s32 g);
 s32 func_ov008_020db0b8(s32 a, s32 b, s32 c);
 BOOL func_ov008_020db0c8(s32 a, s32 b, s32 *c);
-UnkStruct_020d2264 *func_ov008_020db1d8(void);
+Process *func_ov008_020db1d8(void);
 BOOL func_ov008_020db28c(void);
 Process *func_ov008_020dbc40(void);
 BOOL LoadFilesAndTexPlttBase(void);

@@ -66,8 +66,7 @@ MultiCharacter *gCharacters;
 UnkStruct_02124a5cD gModelFileForFirstPlayer(0xd307);
 const Vec3 gCharacterDrawScale = {0x2000, 0x2000, 0x2000};
 u8 gIsCharacterIndicatorShown;
-Unk0205a70c **gCharacterAnmTable[3] = {(Unk0205a70c **) &gCharacterJumpAnm, (Unk0205a70c **) &gCharacter2jmp1Anm,
-                                       (Unk0205a70c **) &gCharacterWjmpAnm};
+Unk0205a70c **gCharacterAnmTable[3] = {&gCharacterJumpAnm, &gCharacter2jmp1Anm, &gCharacterWjmpAnm};
 s32 gCharacterMaxFallVelocityY = -0x2400;
 s32 gCharacterOffscreenCount;
 s32 gCharacterLaunchVelocityXPerPixel = 0x200;

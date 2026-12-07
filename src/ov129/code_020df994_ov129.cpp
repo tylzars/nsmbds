@@ -20,7 +20,7 @@
 #include "registers.h"
 
 s32 data_ov129_02119c8c[4] = {0x16, 0x25, 0xf, 0x2f};
-Unk02118e0c data_ov129_02119c9c = {(void *) func_ov129_020e093c, 0x16c016c, 2, 0xf, data_ov129_02119c8c};
+Unk02118e0c data_ov129_02119c9c = {func_ov129_020e093c, 0x16c016c, 2, 0xf, data_ov129_02119c8c};
 
 RingPiece::RingPiece() {}
 
@@ -43,17 +43,17 @@ s32 UnkStruct_020def04::TryInitOnCreate() {
     reg_G2S_DB_BG3OFS = 0;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     void *mainBgChars = LoadFileToHeapAndStoreCache(0xd603);
-    func_02067258(mainBgChars, (u16 *) G2_GetBG2CharPtr());
+    func_02067258(mainBgChars, G2_GetBG2CharPtr());
     FreeBlockIfNotNull(mainBgChars);
     void *subBgChars = LoadFileToHeapAndStoreCache(0xd600);
-    func_02067258(subBgChars, (u16 *) G2S_GetBG2CharPtr());
+    func_02067258(subBgChars, G2S_GetBG2CharPtr());
     FreeBlockIfNotNull(subBgChars);
     void *mainBgScreen = LoadFileToHeapAndStoreCache(0xd605);
-    func_02067258(mainBgScreen, (u16 *) G2_GetBG2ScrPtr());
+    func_02067258(mainBgScreen, G2_GetBG2ScrPtr());
     FreeBlockIfNotNull(mainBgScreen);
     void *subBgScreen = LoadFileToHeapAndStoreCache(0xd602);
-    func_02067258(subBgScreen, (u16 *) G2S_GetBG2ScrPtr());
-    func_02067258(subBgScreen, (u16 *) G2S_GetBG3ScrPtr());
+    func_02067258(subBgScreen, G2S_GetBG2ScrPtr());
+    func_02067258(subBgScreen, G2S_GetBG3ScrPtr());
     FreeBlockIfNotNull(subBgScreen);
     void *mainBgPalette = LoadFileToHeapAndStoreCache(0xd604);
     FlushCacheRangeOrAll(mainBgPalette, 416);

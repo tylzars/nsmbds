@@ -18,7 +18,7 @@ extern "C" const s32 data_ov010_02121418[2] = {0x10000, -0x10000};
 extern "C" const s32 data_ov010_02121420[2] = {0, -0xc000};
 extern "C" const s32 data_ov010_02121428[2] = {0x6000, -0x6000};
 extern "C" const s32 data_ov010_02121408[2] = {0x18000, -0xc000};
-Unk0204c9a4W data_ov010_02124014 = {{(Process * (*) (void) ) func_ov010_020d0aac, 0xf0, 0x2b}, 0};
+Unk0204c9a4W data_ov010_02124014 = {{func_ov010_020d0aac, 0xf0, 0x2b}, 0};
 extern "C" const s32 data_ov010_02121410[2] = {0x18000, -0x8000};
 extern "C" const Unk0216c014 data_ov010_02121440 = {0x80000000, 0, 0};
 extern "C" const Unk0216c014 data_ov010_0212144c = {0x90080000, 0, 0x10000};
@@ -34,7 +34,7 @@ Unk020cf544Fn data_ov010_02129358 = &UnkStruct_020cf544::func_ov010_020cfdf0;
 Unk020cf544Fn data_ov010_02129360 = &UnkStruct_020cf544::func_ov010_020cfb84;
 extern "C" const s32 data_ov010_02121488[9] = {0, 5, 0, 0, 0, 0, 0, 0, 4};
 
-UnkStruct_020cf544 *func_ov010_020d0aac(void) {
+Process *func_ov010_020d0aac(void) {
     return new UnkStruct_020cf544();
 }
 
@@ -445,7 +445,7 @@ BOOL UnkStruct_020cf544::func_ov010_020cfb84() {
                 mUnk_506 = 0;
                 data_ov000_020cad40->WriteTileValueFromTable((mPos.x - 0x8000) >> 12, -((mUnk_400 + 0x10000) >> 12), 1,
                                                              mUnk_41a);
-                ((Process *) this)->RequestEnd();
+                this->RequestEnd();
             }
         }
         func_ov010_020cfd10();

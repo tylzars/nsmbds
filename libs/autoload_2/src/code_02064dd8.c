@@ -114,7 +114,7 @@ void OS_CreateThread(OSThread *thread, void (*func)(u32), u32 arg, u8 *stack, u3
     ThreadInitContext(thread, func, stack - 4);
     thread->mR0 = arg;
     thread->mLr = OS_ExitThread;
-    MIi_CpuClear32(0, (u32 *) (h + 4), stackSize - 8);
+    MIi_CpuClear32(0, h + 4, stackSize - 8);
     thread->mMutex = 0;
     thread->mMutexQueue.mHead = 0;
     thread->mMutexQueue.mTail = 0;
@@ -122,7 +122,7 @@ void OS_CreateThread(OSThread *thread, void (*func)(u32), u32 arg, u8 *stack, u3
     thread->mQueue = 0;
     thread->mLinkNext = 0;
     thread->mLinkPrev = thread->mLinkNext;
-    MIi_CpuClear32(0, (u32 *) thread->mSpecific, 12);
+    MIi_CpuClear32(0, thread->mSpecific, 12);
     thread->mAlarmForSleep = 0;
     OS_RestoreInterrupts(g);
 }
@@ -261,7 +261,7 @@ u32 OS_GetThreadPriority(OSThread *thread) {
 
 void *OS_SetSwitchThreadCallback(void *callback) {
     u32 b = OS_DisableInterrupts();
-    void *c = (void *) data_020942b4.mUnk_0c;
+    void *c = data_020942b4.mUnk_0c;
 
     data_020942b4.mUnk_0c = (void (*)(OSThread *, OSThread *)) callback;
     OS_RestoreInterrupts(b);

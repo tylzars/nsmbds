@@ -17,7 +17,7 @@ Unk020ab18cA data_ov054_0216d9d0 = {-0x8000,
                                     0x8000,
                                     0x8000,
                                     -0x8000,
-                                    (void *) func_ov010_020cf384,
+                                    func_ov010_020cf384,
                                     (Unk020abcfcFn) func_ov010_020cf210,
                                     (Unk020abcfcFn) func_ov010_020cf0f0};
 

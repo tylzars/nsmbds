@@ -203,7 +203,7 @@ s32 UnkStruct_020e1544::TryInitOnCreate() {
     reg_G2_BG3OFS = 0;
     reg_G2_BG3CNT = reg_G2_BG3CNT & 0x43 | 0x1210;
     a = LoadFileToHeapAndStoreCache(0xeb06);
-    func_02067258((const u8 *) a, (u16 *) G2_GetBG3CharPtr());
+    func_02067258((const u8 *) a, G2_GetBG3CharPtr());
     FreeBlockIfNotNull(a);
     a = LoadFileToHeapAndStoreCache(0xeb07);
     GX_LoadBGPltt(a, 96, 416);
@@ -215,7 +215,7 @@ s32 UnkStruct_020e1544::TryInitOnCreate() {
     reg_G2_BG2CNT &= ~0x40;
     reg_G2_BG2CNT = reg_G2_BG2CNT & 0x43 | 0x5418;
     a = LoadFileToHeapAndStoreCache(0xeb02);
-    func_02067258((const u8 *) a, (u16 *) G2_GetBG2CharPtr());
+    func_02067258((const u8 *) a, G2_GetBG2CharPtr());
     FreeBlockIfNotNull(a);
     MIi_CpuClear16(0x3073, G2_GetBG2ScrPtr(), 0x1000);
     a = LoadFileToHeapAndStoreCache(0xeb01);
@@ -245,7 +245,7 @@ s32 UnkStruct_020e1544::TryInitOnCreate() {
     reg_G2S_DB_BG3OFS = 0;
     reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & 0x43 | 0x208;
     a = LoadFileToHeapAndStoreCache(0xeb03);
-    func_02067258((const u8 *) a, (u16 *) G2S_GetBG3CharPtr());
+    func_02067258((const u8 *) a, G2S_GetBG3CharPtr());
     FreeBlockIfNotNull(a);
     a = LoadFileToHeapAndStoreCache(0xeb04);
     GXS_LoadBGPltt(a, 96, 416);

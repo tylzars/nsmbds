@@ -184,7 +184,7 @@ s32 UnkStruct_020e6094::TryInitOnCreate() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
     void *fileBlock = LoadFileToHeapAndStoreCache(0xde01);
-    func_02067258(fileBlock, (u16 *) ((u8 *) G2_GetBG3CharPtr() + 0x4000));
+    func_02067258(fileBlock, (u8 *) G2_GetBG3CharPtr() + 0x4000);
     FreeBlockIfNotNull(fileBlock);
     fileBlock = LoadFileToHeapAndStoreCache(0xde02);
     GX_LoadBGPltt(fileBlock, 416, 96);
@@ -212,7 +212,7 @@ s32 UnkStruct_020e6094::TryInitOnCreate() {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x210;
     fileBlock = LoadFileToHeapAndStoreCache(0xde01);
-    func_02067258(fileBlock, (u16 *) ((u8 *) G2S_GetBG3CharPtr() + 0x4000));
+    func_02067258(fileBlock, (u8 *) G2S_GetBG3CharPtr() + 0x4000);
     FreeBlockIfNotNull(fileBlock);
     fileBlock = LoadFileToHeapAndStoreCache(0xde02);
     GXS_LoadBGPltt(fileBlock, 416, 96);
@@ -701,7 +701,7 @@ void UnkStruct_020e6094::RefreshCellsAndScramble() {
             mCellPosX[cell] = gCellPosXTables[gridTableIndex][cell] << 12;
             mCellPosY[cell] = gCellPosYTables[gridTableIndex][cell] << 12;
             mCellValues[cell] = gPatternCells[patternIndex][cell];
-            mTargetValues[cell] = ((u8 *) ((u32 *) gPatternCells)[patternIndex])[cell];
+            mTargetValues[cell] = gPatternCells[patternIndex][cell];
         }
         for (touch = 0, touchCount = mScrambleTouchCount; touch < touchCount; touch++) {
             scrambleCell = cellCount * (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) >> 15;
@@ -1654,9 +1654,8 @@ void UnkStruct_020e6094::DrawParticles() {
 
 inline UnkStruct_020e6094::~UnkStruct_020e6094() {}
 
-void *gCellEntries[6] = {(void *) data_ov127_020b3d54.mUnk_00, (void *) data_ov127_020b3d54.mUnk_04,
-                         (void *) data_ov127_020b3d54.mUnk_08, (void *) data_ov127_020b3d80.mUnk_00,
-                         (void *) data_ov127_020b3d80.mUnk_04, (void *) data_ov127_020b3d80.mUnk_08};
+void *gCellEntries[6] = {data_ov127_020b3d54.mUnk_00, data_ov127_020b3d54.mUnk_04, data_ov127_020b3d54.mUnk_08,
+                         data_ov127_020b3d80.mUnk_00, data_ov127_020b3d80.mUnk_04, data_ov127_020b3d80.mUnk_08};
 
 static inline Unk020e6094FnB func_ov128_020e8510_inline();
 static inline Unk020e6094FnB func_ov128_020e6b64_inline();

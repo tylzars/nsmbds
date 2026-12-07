@@ -10,7 +10,7 @@ const u8 gMultiDrifterFastNextStep[4] = {1, 2, 0, 0};
 const u8 gMultiDrifterSlowNextStep[4] = {1, 2, 0, 0};
 const s32 gMultiDrifterNextState[2] = {1, 2};
 s32 data_ov129_0211b4f4[3] = {0x1f, 0x29, 0x2f};
-Unk02118e0c data_ov129_0211b510 = {(void *) func_ov129_02108780, 0x1690169, 1, 9, data_ov129_0211b4f4};
+Unk02118e0c data_ov129_0211b510 = {func_ov129_02108780, 0x1690169, 1, 9, data_ov129_0211b4f4};
 
 UnkStruct_02105e3c *func_ov129_02108780() {
     return new UnkStruct_02105e3c();

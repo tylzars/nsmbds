@@ -378,7 +378,7 @@ BOOL Pakkun::IsOutsideView() {
     v1.mUnk_08 = mViewBoundsSize.mUnk_04 << 11;
     v1.mUnk_0c = mViewBoundsSize.mUnk_08 << 11;
     mUnk_593 = 0;
-    if (func_0200ae9c((Unk0200ace4 *) &mPos, &v1, gCurrentSlot) != 0) {
+    if (func_0200ae9c(&mPos, &v1, gCurrentSlot) != 0) {
         mUnk_593 = 1;
     }
     return FALSE;

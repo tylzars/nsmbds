@@ -57,7 +57,7 @@ static inline BOOL func_ov016_02131b38_inline(s32 a, s32 b) {
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-SandWorm *CreateSandWorm() {
+Process *CreateSandWorm() {
     return new SandWorm();
 }
 
@@ -1735,7 +1735,7 @@ s32 SandWorm::Release() {
     return 1;
 }
 
-Unk0204c9a4W data_ov016_02133a88 = {{(Process * (*) (void) ) CreateSandWorm, 0x80, 0x92}, LoadSandWormFiles};
+Unk0204c9a4W data_ov016_02133a88 = {{CreateSandWorm, 0x80, 0x92}, LoadSandWormFiles};
 
 Unk02133a9cFn data_ov016_02133bc0;
 Unk02133a9cFn data_ov016_02133c20;

@@ -1793,7 +1793,7 @@ BOOL KoopaJr::AdvanceJumpOutOfView() {
         v2.mUnk_04 = mBoundsOffset.mUnk_08 << 12;
         v2.mUnk_08 = 0x10000;
         v2.mUnk_0c = mViewBoundsSize.mUnk_08 << 11;
-        if (func_0200ae9c((Unk0200ace4 *) &mPos, &v2, gCurrentSlot) != 0) {
+        if (func_0200ae9c(&mPos, &v2, gCurrentSlot) != 0) {
             mVisible = 0;
             SetCurrentFunc(&data_ov028_02141548);
             data_ov000_020ca28c = 0;
@@ -1851,7 +1851,7 @@ BOOL KoopaJr::AdvanceRunOffAndEnd() {
             v1.mUnk_04 = mBoundsOffset.mUnk_08 << 12;
             v1.mUnk_08 = 0x10000;
             v1.mUnk_0c = mViewBoundsSize.mUnk_08 << 11;
-            if (func_0200ae9c((Unk0200ace4 *) &mPos, &v1, gCurrentSlot) != 0) {
+            if (func_0200ae9c(&mPos, &v1, gCurrentSlot) != 0) {
                 mVisible = 0;
                 RequestEnd();
             }

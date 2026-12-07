@@ -594,7 +594,7 @@ s32 UnkStruct_0218e0c4::TryInitOnCreate() {
         case 1:
             mPos.x = mPos.x - 0x1000;
         case 0:
-            mUnk_520.func_ov000_020ab81c(this, -0x8000, 0x2a000, 0x8000, 0, (void *) func_ov117_0218dd4c,
+            mUnk_520.func_ov000_020ab81c(this, -0x8000, 0x2a000, 0x8000, 0, func_ov117_0218dd4c,
                                          (Unk020abcfcFn) func_ov117_0218dd34, (Unk020abcfcFn) func_ov117_0218dccc, 0, 0,
                                          0);
             mRotation.mUnk_08 = 0;
@@ -603,14 +603,14 @@ s32 UnkStruct_0218e0c4::TryInitOnCreate() {
         case 2:
         case 3:
             mPos.y = mPos.y + 0x1000;
-            mUnk_520.func_ov000_020ab81c(this, -0x8000, 0, 0x8000, -0x28000, (void *) func_ov117_0218dd4c,
+            mUnk_520.func_ov000_020ab81c(this, -0x8000, 0, 0x8000, -0x28000, func_ov117_0218dd4c,
                                          (Unk020abcfcFn) func_ov117_0218dd34, (Unk020abcfcFn) func_ov117_0218dccc, 0, 0,
                                          0);
             mRotation.mUnk_08 = -0x8000;
             mUnk_59c = (mFacing & 1) ^ 1;
             break;
         case 4:
-            mUnk_520.func_ov000_020ab81c(this, 0, 0x8000, 0x2a000, 0x2000, (void *) func_ov117_0218dd4c,
+            mUnk_520.func_ov000_020ab81c(this, 0, 0x8000, 0x2a000, 0x2000, func_ov117_0218dd4c,
                                          (Unk020abcfcFn) func_ov117_0218dd34, (Unk020abcfcFn) func_ov117_0218dccc, 0, 0,
                                          0);
             mRotation.mUnk_08 = -0x4000;
@@ -618,7 +618,7 @@ s32 UnkStruct_0218e0c4::TryInitOnCreate() {
             break;
         case 5:
             mPos.y = mPos.y + 0x1000;
-            mUnk_520.func_ov000_020ab81c(this, 0, 0x8000, 0x2a000, -0x8000, (void *) func_ov117_0218dd4c,
+            mUnk_520.func_ov000_020ab81c(this, 0, 0x8000, 0x2a000, -0x8000, func_ov117_0218dd4c,
                                          (Unk020abcfcFn) func_ov117_0218dd34, (Unk020abcfcFn) func_ov117_0218dccc, 0, 0,
                                          0);
             mUnk_520.mUnk_6b = 8;
@@ -627,7 +627,7 @@ s32 UnkStruct_0218e0c4::TryInitOnCreate() {
             break;
         case 6:
             mPos.x = mPos.x - 0x1000;
-            mUnk_520.func_ov000_020ab81c(this, -0x2a000, 0x8000, 0, 0x2000, (void *) func_ov117_0218dd4c,
+            mUnk_520.func_ov000_020ab81c(this, -0x2a000, 0x8000, 0, 0x2000, func_ov117_0218dd4c,
                                          (Unk020abcfcFn) func_ov117_0218dd34, (Unk020abcfcFn) func_ov117_0218dccc, 0, 0,
                                          0);
             mRotation.mUnk_08 = 0x4000;
@@ -635,7 +635,7 @@ s32 UnkStruct_0218e0c4::TryInitOnCreate() {
             break;
         case 7:
             mPos.y = mPos.y + 0x2000;
-            mUnk_520.func_ov000_020ab81c(this, -0x2a000, 0x8000, 0, -0x8000, (void *) func_ov117_0218dd4c,
+            mUnk_520.func_ov000_020ab81c(this, -0x2a000, 0x8000, 0, -0x8000, func_ov117_0218dd4c,
                                          (Unk020abcfcFn) func_ov117_0218dd34, (Unk020abcfcFn) func_ov117_0218dccc, 0, 0,
                                          0);
             mUnk_520.mUnk_6b = 8;

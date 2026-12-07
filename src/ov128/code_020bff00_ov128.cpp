@@ -1011,7 +1011,7 @@ void UnkStruct_020c2008::RefreshModelMatrix() {
 
 void UnkStruct_020c2008::func_ov128_020bffb8() {
     UnkStruct_02125378 *a = &mModelAndAnimation;
-    a->DrawWithScale((Vec3 *) &data_ov128_020fb2ec);
+    a->DrawWithScale(&data_ov128_020fb2ec);
 }
 
 UnkStruct_02039208 *UnkStruct_020c2008::GetPosition() {

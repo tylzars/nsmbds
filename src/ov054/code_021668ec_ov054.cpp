@@ -4,14 +4,14 @@
 #include "autoload_2/code_0204c568.h"
 #include "ov000/code_020b2408.h"
 
-Unk0204c9a4W data_ov054_02170400 = {{(Process * (*) (void) ) func_ov054_02166b00, 0x11d, 0x121}, 0};
-Unk0204c9a4W data_ov054_021703f4 = {{(Process * (*) (void) ) func_ov054_02166ad4, 0x11e, 0x122}, 0};
+Unk0204c9a4W data_ov054_02170400 = {{func_ov054_02166b00, 0x11d, 0x121}, 0};
+Unk0204c9a4W data_ov054_021703f4 = {{func_ov054_02166ad4, 0x11e, 0x122}, 0};
 
-UnkStruct_02170414 *func_ov054_02166b00(void) {
+Process *func_ov054_02166b00(void) {
     return new UnkStruct_02170414;
 }
 
-UnkStruct_02170414 *func_ov054_02166ad4(void) {
+Process *func_ov054_02166ad4(void) {
     return new UnkStruct_02170414;
 }
 

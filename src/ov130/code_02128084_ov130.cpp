@@ -35,7 +35,7 @@ static inline BOOL func_ov130_021282ec_inline(void) {
     return v1;
 }
 
-UnkStruct_02138a58 *func_ov130_021287f8(void) {
+Process *func_ov130_021287f8(void) {
     return new UnkStruct_02138a58();
 }
 
@@ -176,6 +176,6 @@ s16 data_ov130_02138a30[2][2] = {
     {384, 116},
 };
 
-Unk0204c9a4V data_ov130_02138a28 = {(Process * (*) (void) ) func_ov130_021287f8, 0x14d, 0x14d};
+Unk0204c9a4V data_ov130_02138a28 = {func_ov130_021287f8, 0x14d, 0x14d};
 
 const u16 data_ov130_02137c28[2] = {0x7e, 0x80};

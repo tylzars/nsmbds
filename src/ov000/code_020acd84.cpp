@@ -4442,7 +4442,7 @@ void TileMapView::func_ov000_020b10b4(Unk020b063cB *a, u8 b) {
 
 void TileMapView::func_ov000_020b1040(Unk020b063cB *a, u8 b, u8 c) {
     u8 n = mUnk_7824[b].mUnk_000[c].mUnk_bd;
-    Unk020b063cH *s = (Unk020b063cH *) ((s32) ((u8 *) this) + b * 0x304 + c * 0xc0 + n * 0x14);
+    Unk020b063cH *s = (Unk020b063cH *) ((s32) this + b * 0x304 + c * 0xc0 + n * 0x14);
     u16 d;
     s->mUnk_7824.mUnk_1c[0].mUnk_00 = a->mUnk_00;
     s->mUnk_7824.mUnk_1c[0].mUnk_04 = a->mUnk_04;
@@ -4753,8 +4753,8 @@ void TileMapView::LoadTileMap() {
     BOOL b;
 
     mNextTilePageIndex = 1;
-    MIi_CpuClear32(0, (u32 *) mTilePageIndices, 0x200);
-    MIi_CpuClear32(0, (u32 *) mAttributePageIndices, 0x200);
+    MIi_CpuClear32(0, mTilePageIndices, 0x200);
+    MIi_CpuClear32(0, mAttributePageIndices, 0x200);
     for (i = 0; i < 0x80; i++) {
         data_ov000_020cafe0[i] = 0;
     }

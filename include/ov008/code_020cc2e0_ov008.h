@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+class Process;
+
 struct MtxFx44;
 class UnkStruct_02039208;
 class UnkStruct_020e5830;
@@ -9,9 +11,9 @@ class UnkStruct_020e5888;
 class UnkStruct_020e58f0;
 class UnkStruct_020e59dc;
 
-UnkStruct_020e5830 *func_ov008_020cc604(void);
-UnkStruct_020e5888 *func_ov008_020ccbd8(void);
-UnkStruct_020e58f0 *func_ov008_020cd2c0(void);
+Process *func_ov008_020cc604(void);
+Process *func_ov008_020ccbd8(void);
+Process *func_ov008_020cd2c0(void);
 BOOL func_ov008_020cd478(void);
 
 extern void (UnkStruct_020e58f0::*data_ov008_020ee344[])();

@@ -29,7 +29,7 @@ const s16 gMultiMoveKindByLatestValue[8] = {0, 0, 1, 1, 2, 2, 3, 3};
 const s32 gMultiChainCountByLatestValue[8] = {3, 4, 3, 4, 3, 4, 0xf, 0xf};
 extern s32 gMultiChainCount;
 extern s32 data_ov129_02119d9c[2];
-Unk02118e0c data_ov129_02119e1c = {(void *) func_ov129_020e4064, 0x1660166, 1, 0xe, data_ov129_02119d9c};
+Unk02118e0c data_ov129_02119e1c = {func_ov129_020e4064, 0x1660166, 1, 0xe, data_ov129_02119d9c};
 
 static inline BOOL func_ov129_020e37f8_inline(s32 a) {
     if (data_0208b4c8[a].mDown != 0 && data_0208b4c8[a].mUnk_01 != 0) {
@@ -64,7 +64,7 @@ void UnkStruct_020e0a30::LoadMainAndSubBg3() {
     void *backgroundPalette = LoadFileToHeapAndStoreCache(0xd001);
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x614;
-    func_02067258(backgroundChars, (u16 *) G2_GetBG3CharPtr());
+    func_02067258(backgroundChars, G2_GetBG3CharPtr());
     GX_LoadBG3Scr(bgScreen, 0, 2048);
     GX_LoadBGPltt(backgroundPalette, 96, 416);
     data_0208b594 |= 8;
@@ -76,7 +76,7 @@ void UnkStruct_020e0a30::LoadMainAndSubBg3() {
     backgroundPalette = LoadFileToHeapAndStoreCache(0xd004);
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 2;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x614;
-    func_02067258(backgroundChars, (u16 *) G2S_GetBG3CharPtr());
+    func_02067258(backgroundChars, G2S_GetBG3CharPtr());
     GXS_LoadBG3Scr(bgScreen, 0, 2048);
     GXS_LoadBGPltt(backgroundPalette, 96, 416);
     data_0208b590 |= 8;
@@ -642,8 +642,7 @@ void UnkStruct_020e0b50::RefreshSegmentsFromAnchor() {
             mSegmentAngle[i] = linkAngle;
             linkVector.Rotate(bendOverflow - (linkAngle - mSegmentAngle[i]));
         }
-        func_ov129_020e2288_inline(&mSegmentPos[i],
-                                   ((UnkStruct_020391e8 *) &mSegmentPos[0] + j)->ComputeSum(&linkVector.mUnk_04));
+        func_ov129_020e2288_inline(&mSegmentPos[i], (&mSegmentPos[0] + j)->ComputeSum(&linkVector.mUnk_04));
     }
     UnkStruct_020391e8 headOffset(0, -65536);
     mSegmentAngle[0] = mSegmentAngle[1] + (((mSegmentAngle[1] - mSegmentAngle[2]) << 14) >> 16);

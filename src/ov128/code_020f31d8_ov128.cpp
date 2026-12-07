@@ -215,79 +215,69 @@ void RisingTarget::Draw() {
                 return;
             }
             if (mOffset.mUnk_08 >= 0x10000) {
-                DrawEntriesOnLower((void *) data_ov127_020b49c4.mUnk_00,
-                                   (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                DrawEntriesOnLower(data_ov127_020b49c4.mUnk_00, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
                                    (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
                 return;
             }
             if (mOffset.mUnk_08 >= 0x8000) {
-                DrawEntriesOnLower((void *) data_ov127_020b49c4.mUnk_00,
-                                   (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                DrawEntriesOnLower(data_ov127_020b49c4.mUnk_00, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
                                    (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 2);
                 return;
             }
-            DrawEntriesOnLower((void *) data_ov127_020b49c4.mUnk_00, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+            DrawEntriesOnLower(data_ov127_020b49c4.mUnk_00, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
                                (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 2);
-            DrawEntriesOnLower((void *) data_ov127_020b49c4.mUnk_04, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+            DrawEntriesOnLower(data_ov127_020b49c4.mUnk_04, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
                                (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
             return;
         case 3:
-            DrawEntriesOnLower((void *) data_ov127_020b49c4.mUnk_08, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+            DrawEntriesOnLower(data_ov127_020b49c4.mUnk_08, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
                                (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 2);
             if (mOffset.mUnk_08 >= 0x8000) {
                 return;
             }
-            DrawEntriesOnLower((void *) data_ov127_020b49c4.mUnk_0c, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+            DrawEntriesOnLower(data_ov127_020b49c4.mUnk_0c, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
                                (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
             return;
         case 4:
             if (mOffset.mUnk_08 >= 0x18000) {
-                DrawEntriesOnLower((void *) data_ov127_020b4a14.mUnk_00,
-                                   (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                DrawEntriesOnLower(data_ov127_020b4a14.mUnk_00, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
                                    (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
                 return;
             }
             if (mOffset.mUnk_08 >= 0x10000) {
-                DrawEntriesOnLower((void *) data_ov127_020b4a14.mUnk_00,
-                                   (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                DrawEntriesOnLower(data_ov127_020b4a14.mUnk_00, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
                                    (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
-                DrawEntriesOnLower((void *) data_ov127_020b4a14.mUnk_04,
-                                   (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                DrawEntriesOnLower(data_ov127_020b4a14.mUnk_04, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
                                    (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
                 return;
             }
             if (mOffset.mUnk_08 >= 0x8000) {
-                DrawEntriesOnLower((void *) data_ov127_020b4a14.mUnk_00,
-                                   (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                DrawEntriesOnLower(data_ov127_020b4a14.mUnk_00, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
                                    (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 1);
-                DrawEntriesOnLower((void *) data_ov127_020b4a14.mUnk_04,
-                                   (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                DrawEntriesOnLower(data_ov127_020b4a14.mUnk_04, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
                                    (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
-                DrawEntriesOnLower((void *) data_ov127_020b4a14.mUnk_08,
-                                   (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                DrawEntriesOnLower(data_ov127_020b4a14.mUnk_08, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
                                    (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
                 return;
             }
-            DrawEntriesOnLower((void *) data_ov127_020b4a14.mUnk_00, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+            DrawEntriesOnLower(data_ov127_020b4a14.mUnk_00, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
                                (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 1);
-            DrawEntriesOnLower((void *) data_ov127_020b4a14.mUnk_04, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+            DrawEntriesOnLower(data_ov127_020b4a14.mUnk_04, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
                                (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 2);
-            DrawEntriesOnLower((void *) data_ov127_020b4a14.mUnk_08, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+            DrawEntriesOnLower(data_ov127_020b4a14.mUnk_08, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
                                (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
-            DrawEntriesOnLower((void *) data_ov127_020b4a14.mUnk_0c, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+            DrawEntriesOnLower(data_ov127_020b4a14.mUnk_0c, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
                                (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
             return;
         case 6:
-            DrawEntriesOnLower((void *) data_ov127_020b4a14.mUnk_10, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+            DrawEntriesOnLower(data_ov127_020b4a14.mUnk_10, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
                                (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 1);
-            DrawEntriesOnLower((void *) data_ov127_020b4a14.mUnk_14, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+            DrawEntriesOnLower(data_ov127_020b4a14.mUnk_14, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
                                (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
             if (mOffset.mUnk_08 < 0x8000) {
-                DrawEntriesOnLower((void *) data_ov127_020b4a14.mUnk_18,
-                                   (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                DrawEntriesOnLower(data_ov127_020b4a14.mUnk_18, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
                                    (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
-                DrawEntriesOnLower((void *) data_ov127_020b4a14.mUnk_1c,
-                                   (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                DrawEntriesOnLower(data_ov127_020b4a14.mUnk_1c, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
                                    (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
             }
             return;
@@ -518,10 +508,10 @@ s32 UnkStruct_020f31d8::TryInitOnCreate() {
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~3;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
     void *fileData = LoadFileToHeapAndStoreCache(0xe604);
-    func_02067258(fileData, (u16 *) G2_GetBG3CharPtr());
+    func_02067258(fileData, G2_GetBG3CharPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(0xe606);
-    func_02067258(fileData, (u16 *) G2_GetBG3ScrPtr());
+    func_02067258(fileData, G2_GetBG3ScrPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(0xe605);
     FlushCacheRangeOrAll(fileData, 416);
@@ -533,14 +523,14 @@ s32 UnkStruct_020f31d8::TryInitOnCreate() {
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x1010;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x1810;
     fileData = LoadFileToHeapAndStoreCache(0xe602);
-    func_02067258(fileData, (u16 *) G2S_GetBG2CharPtr());
-    func_02067258(fileData, (u16 *) G2S_GetBG3CharPtr());
+    func_02067258(fileData, G2S_GetBG2CharPtr());
+    func_02067258(fileData, G2S_GetBG3CharPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(0xe601);
-    func_02067258(fileData, (u16 *) G2S_GetBG2ScrPtr());
+    func_02067258(fileData, G2S_GetBG2ScrPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(0xe600);
-    func_02067258(fileData, (u16 *) G2S_GetBG3ScrPtr());
+    func_02067258(fileData, G2S_GetBG3ScrPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(0xe603);
     FlushCacheRangeOrAll(fileData, 416);

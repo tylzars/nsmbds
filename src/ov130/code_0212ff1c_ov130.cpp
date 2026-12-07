@@ -73,7 +73,7 @@ inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
 UnkStruct_0213008c::UnkStruct_0213008c() {}
 
-UnkStruct_02138de4 *func_ov130_02131f44(void) {
+Process *func_ov130_02131f44(void) {
     return new UnkStruct_02138de4();
 }
 
@@ -293,8 +293,8 @@ s32 UnkStruct_02138de4::AdvanceOnExecute() {
             for (s32 v1 = 0; v1 < 4; v1++) {
                 mUnk_68[v1].func_ov130_021301c0();
             }
-            s32 v3 = (ComputePairDifference((UnkStruct_020391e8 *) &mUnk_68[3].mPos, &mUnk_68[3].mTargetPos.mUnk_04))
-                         .ComputeLengthSquared() == 0;
+            s32 v3 =
+                (ComputePairDifference(&mUnk_68[3].mPos, &mUnk_68[3].mTargetPos.mUnk_04)).ComputeLengthSquared() == 0;
             if (v3 != 0) {
                 mUnk_88c.mUnk_58 = 1;
                 mUnk_8ec.mUnk_4c = 1;
@@ -748,7 +748,7 @@ void UnkStruct_0213008c::func_ov130_021301c0() {
         mTimer--;
         return;
     }
-    ((UnkStruct_020391e8 *) &mPos)->ApproachTarget((UnkStruct_020391e8 *) &mTargetPos, 0x400, mUnk_18, 0x800);
+    mPos.ApproachTarget(&mTargetPos, 0x400, mUnk_18, 0x800);
 }
 
 void UnkStruct_0213008c::func_ov130_021300a0(s32 a) {
@@ -765,6 +765,6 @@ void UnkStruct_0213008c::func_ov130_021300a0(s32 a) {
 
 UnkStruct_0213008c::~UnkStruct_0213008c() {}
 
-Unk0204c9a4V data_ov130_02138d90 = {(Process * (*) (void) ) func_ov130_02131f44, 0x150, 0x150};
+Unk0204c9a4V data_ov130_02138d90 = {func_ov130_02131f44, 0x150, 0x150};
 
 const s32 gEntryCounts[4] = {6, 6, 6, 8};

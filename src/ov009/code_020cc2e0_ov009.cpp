@@ -2276,7 +2276,7 @@ static inline Unk020dbbb0Fn h_020da6fc() {
 static inline Unk020dbbb0Fn h_020da6f4() {
     return &Unk020dbbb0::NopStateHandler;
 }
-void *data_ov009_020da814[2] = {(void *) func_ov009_020d38a8, (void *) 0xc0004};
+void *data_ov009_020da814[2] = {func_ov009_020d38a8, (void *) 0xc0004};
 static inline Unk020dbbb0Fn h_020da804() {
     return &Unk020dbbb0::NopStateHandler;
 }

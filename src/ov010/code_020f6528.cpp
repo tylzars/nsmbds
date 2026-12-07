@@ -126,7 +126,7 @@ BOOL SegmentChain::TryFindCarried() {
         if (owner != 0) {
             kindMatches = func_ov010_020f8200_inline(owner);
             if (kindMatches != 0) {
-                slot = *(s8 *) ((u8 *) boundsEntry + 0x8e);
+                slot = *((u8 *) boundsEntry + 0x8e);
                 if ((u32) slot < 2) {
                     ownerX = owner->mPos.x;
                     UnkStruct_02039208 ownerRange;

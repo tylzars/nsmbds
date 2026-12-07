@@ -481,10 +481,10 @@ void UnkStruct_02099be0::StampLinePoint(s32 centerColumn, s32 centerRow, s32 col
                 }
             }
             charPtr = charPtr + (pixelColumn / 8 + pixelRow / 8 * 32 << 5) + (pixelRow & 7) * 4;
-            MIi_CpuCopy32((const u32 *) charPtr, &gDotRowScratch, 4);
+            MIi_CpuCopy32(charPtr, &gDotRowScratch, 4);
             gDotRowScratch = gDotRowScratch & (-1 ^ nibbleMask << (pixelColumn & 7) * 4) | color
                                                                                                << (pixelColumn & 7) * 4;
-            MIi_CpuCopy32(&gDotRowScratch, (u32 *) charPtr, 4);
+            MIi_CpuCopy32(&gDotRowScratch, charPtr, 4);
         }
     }
 }

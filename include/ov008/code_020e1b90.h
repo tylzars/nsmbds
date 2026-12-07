@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+class Process;
+
 struct NNSG3dResDict;
 
 struct NNSG3dResMdl;
@@ -39,4 +41,4 @@ void func_ov008_020e2514(void);
 BOOL LoadEndKpjrFiles(void);
 BOOL LoadEndKpFiles(void);
 BOOL LoadStaffrollFiles(void);
-UnkStruct_020ee2dc *func_ov008_020e236c(void);
+Process *func_ov008_020e236c(void);

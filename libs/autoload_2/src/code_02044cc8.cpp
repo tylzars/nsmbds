@@ -32,55 +32,55 @@ extern void (*gPreviousSwitchCallback)(void *a, void *b);
 u16 gHeapOptionFlags __attribute__((aligned(4))) = 3;
 void *gExpHeapSlotTable[22] = {0,
                                0,
-                               (void *) func_020454e8,
-                               (void *) func_020454c0,
-                               (void *) func_020451bc,
-                               (void *) func_020451ac,
-                               (void *) func_0204519c,
-                               (void *) func_0204510c,
-                               (void *) func_02044fe0,
-                               (void *) func_02044d70,
-                               (void *) func_02044d1c,
-                               (void *) func_02044fa4,
-                               (void *) func_02044f70,
-                               (void *) func_02044e10,
-                               (void *) func_02044cb8,
-                               (void *) func_02044f20,
-                               (void *) func_02044ef8,
-                               (void *) func_02044e94,
-                               (void *) func_02044e74,
-                               (void *) func_02044c60,
-                               (void *) func_02044c48,
-                               (void *) func_02044bec};
+                               func_020454e8,
+                               func_020454c0,
+                               func_020451bc,
+                               func_020451ac,
+                               func_0204519c,
+                               func_0204510c,
+                               func_02044fe0,
+                               func_02044d70,
+                               func_02044d1c,
+                               func_02044fa4,
+                               func_02044f70,
+                               func_02044e10,
+                               func_02044cb8,
+                               func_02044f20,
+                               func_02044ef8,
+                               func_02044e94,
+                               func_02044e74,
+                               func_02044c60,
+                               func_02044c48,
+                               func_02044bec};
 void *gFrameHeapSlotTable[22] = {0,
                                  0,
-                                 (void *) func_020454a0,
-                                 (void *) func_02045478,
-                                 (void *) func_020451d8,
-                                 (void *) func_020451d4,
-                                 (void *) func_020451cc,
-                                 (void *) func_020450f0,
-                                 (void *) func_02044fac,
-                                 (void *) func_02044d50,
-                                 (void *) func_02044d08,
-                                 (void *) func_02044f9c,
-                                 (void *) func_02044f6c,
-                                 (void *) func_02044e00,
-                                 (void *) func_02044cb0,
-                                 (void *) func_02044f0c,
-                                 (void *) func_02044ee4,
-                                 (void *) func_02044e84,
-                                 (void *) func_02044e60,
-                                 (void *) func_02044c58,
-                                 (void *) func_02044c40,
-                                 (void *) func_02044ba0};
+                                 func_020454a0,
+                                 func_02045478,
+                                 func_020451d8,
+                                 func_020451d4,
+                                 func_020451cc,
+                                 func_020450f0,
+                                 func_02044fac,
+                                 func_02044d50,
+                                 func_02044d08,
+                                 func_02044f9c,
+                                 func_02044f6c,
+                                 func_02044e00,
+                                 func_02044cb0,
+                                 func_02044f0c,
+                                 func_02044ee4,
+                                 func_02044e84,
+                                 func_02044e60,
+                                 func_02044c58,
+                                 func_02044c40,
+                                 func_02044ba0};
 void *gDefaultHeapSlotTable[22] = {0,
                                    0,
-                                   (void *) func_02045538,
-                                   (void *) func_02045518,
-                                   (void *) func_020451d8,
-                                   (void *) func_020451d4,
-                                   (void *) func_020451cc,
+                                   func_02045538,
+                                   func_02045518,
+                                   func_020451d8,
+                                   func_020451d4,
+                                   func_020451cc,
                                    0,
                                    0,
                                    0,
@@ -124,12 +124,12 @@ void HookThreadSwitch(void) {
 }
 
 void *CreateMainHeapInBlock(void *block, s32 size) {
-    void *heap;
+    Heap *heap;
 
     heap = CreateExpHeapInBlock(block, size);
     if (heap != NULL) {
-        gMainHeap = (Heap *) heap;
-        gCurrentHeap = (Heap *) heap;
+        gMainHeap = heap;
+        gCurrentHeap = heap;
     }
     data_0208b718 = 1;
     return heap;
@@ -213,7 +213,7 @@ Heap *func_02045478(Heap *self) {
     return self;
 }
 
-void *CreateExpHeapInBlock(void *block, s32 size) {
+Heap *CreateExpHeapInBlock(void *block, s32 size) {
     s32 innerSize;
     void *innerStart;
     NNSFndHeapHandle handle;
@@ -225,7 +225,7 @@ void *CreateExpHeapInBlock(void *block, s32 size) {
         if (block != NULL) {
             InitExpHeapWithMutex((Heap *) block, innerStart, innerSize, NULL, handle);
         }
-        return block;
+        return (Heap *) block;
     }
     return NULL;
 }

@@ -1112,9 +1112,9 @@ void UnkStruct_020cbb68::DrawValueColumnAndConfirmButton() {
         return;
     }
     if (mTouchDice->DoesEveryDieHaveState(2) == 0) {
-        DrawEntriesOnLower((void *) data_ov127_020b3320.mUnk_00, 128, 88, -1, -1);
+        DrawEntriesOnLower(data_ov127_020b3320.mUnk_00, 128, 88, -1, -1);
     } else {
-        DrawEntriesOnLower((void *) data_ov127_020b3320.mUnk_04, 128, 88, -1, -1);
+        DrawEntriesOnLower(data_ov127_020b3320.mUnk_04, 128, 88, -1, -1);
     }
 }
 

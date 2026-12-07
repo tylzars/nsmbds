@@ -377,7 +377,7 @@ BOOL NNSi_G3dAnmBlendJnt(NNSG3dJntAnmResult *result, NNSG3dAnmObj *anmObj, u32 n
         x->mFuncAnm(result, x, x->mMapData[nodeId] & 0xff);
         return 1;
     }
-    MIi_CpuClearFast(0, (u32 *) result, 0x58);
+    MIi_CpuClearFast(0, result, 0x58);
     result->mFlag = -1;
     do {
         m = anmObj->mMapData[nodeId];

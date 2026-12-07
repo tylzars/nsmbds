@@ -52,9 +52,9 @@ void func_ov010_020cf384(UnkStruct_020cee6c *a, ReactiveObject *b) {
         u8 v4 = a->mUnk_3dd;
         if (v3 != 2) {
             if (v3 == 0) {
-                ((ReactiveObject *) a)->func_ov000_0209ab90(v4, 0, 0x18000, 0);
+                a->func_ov000_0209ab90(v4, 0, 0x18000, 0);
             } else {
-                ((ReactiveObject *) a)->func_ov000_0209aa04(v4, 0, 0x18000, 0);
+                a->func_ov000_0209aa04(v4, 0, 0x18000, 0);
             }
         }
         if (v4 < 8) {
@@ -64,7 +64,7 @@ void func_ov010_020cf384(UnkStruct_020cee6c *a, ReactiveObject *b) {
     }
     b->SetOwnerSlot(a->mOwnerSlot);
     b->mPendingReactions = b->mPendingReactions | 0x80;
-    b->mHazardSide = ((ReactiveObject *) a)->IsRightOfOther(b);
+    b->mHazardSide = a->IsRightOfOther(b);
     if (b->mKindNumber != 0x1f) {
         return;
     }

@@ -224,7 +224,7 @@ s32 TitleCharacter::DrawObject() {
     }
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     ConcatRotationsZYX(&data_0208b6e8, mRotation.mUnk_04, mRotation.mUnk_06, mRotation.mUnk_08);
-    mModel.func_ov009_020d4870((Unk02018e74A *) &mScale);
+    mModel.func_ov009_020d4870(&mScale);
     return TRUE;
 }
 

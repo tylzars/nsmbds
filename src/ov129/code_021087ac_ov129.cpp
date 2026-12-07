@@ -70,9 +70,9 @@ void UnkStruct_021087ac::LoadBgAndObjGraphics() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x8408;
     reg_G2_BG2CNT &= ~0x40;
     MIi_CpuClear16(0, G2_GetBG2CharPtr(), 0x4000);
-    func_02067258(backgroundChars, (u16 *) ((u8 *) G2_GetBG2CharPtr() + 0x4000));
-    func_02067258(foregroundScreen, (u16 *) G2_GetBG2ScrPtr());
-    func_02067258(backgroundScreen, (u16 *) G2_GetBG3ScrPtr());
+    func_02067258(backgroundChars, (u8 *) G2_GetBG2CharPtr() + 0x4000);
+    func_02067258(foregroundScreen, G2_GetBG2ScrPtr());
+    func_02067258(backgroundScreen, G2_GetBG3ScrPtr());
     GX_LoadBGPltt(backgroundPalette, 256, 256);
     func_02067258(objectChars, (u16 *) 0x06400000);
     GX_LoadOBJPltt(objectPalette, 0, 256);
@@ -638,7 +638,7 @@ s32 gPlayerCount;
 const Vec3 gPlayerModelScale = {0x1c00, 0x1c00, 0x1c00};
 const u16 gShadowVertices[24] = {0xff00, 0,      0, 0xff4b, 0x5a, 0, 0xff4b, 0xffa5, 0, 0,     0x80, 0,
                                  0,      0xff80, 0, 0xb5,   0x5a, 0, 0xb5,   0xffa5, 0, 0x100, 0,    0};
-Unk02118e0c data_ov129_0211b6e8 = {(void *) func_ov129_0210d474, 0x17e017e, 1, 9, data_ov129_0211b6b4};
+Unk02118e0c data_ov129_0211b6e8 = {func_ov129_0210d474, 0x17e017e, 1, 9, data_ov129_0211b6b4};
 Unk0211b72c gTeamStartPositions[4] = {0x40000,  -0xa0000, 0, -0x40000, 0xa0000, 0,
                                       -0x40000, -0xa0000, 0, 0x40000,  0xa0000, 0};
 
@@ -1175,8 +1175,8 @@ Missile::~Missile() {
 
 void Missile::InitModel() {
     mModel.LocateModelAndTex(func_ov130_02124a00(&gMissileModelFile), 0, NULL);
-    NNS_G3dMdlSetMdlDiffAll((NNSG3dResMdl *) mModel.mUnk_04, 0x7fff);
-    NNS_G3dMdlSetMdlAmbAll((NNSG3dResMdl *) mModel.mUnk_04, 0x418c);
+    NNS_G3dMdlSetMdlDiffAll(mModel.mUnk_04, 0x7fff);
+    NNS_G3dMdlSetMdlAmbAll(mModel.mUnk_04, 0x418c);
     mIsActive = 0;
 }
 

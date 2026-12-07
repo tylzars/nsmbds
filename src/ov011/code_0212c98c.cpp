@@ -198,7 +198,7 @@ void UnkStruct_0212db78::func_ov011_0212d6a0(void *a) {
     }
 }
 
-void UnkStruct_0212db78::func_ov011_0212d154(MtxFx43 *a, Unk02018e74A *b, u32 c, BOOL d, u32 e, u32 f, BOOL g) {
+void UnkStruct_0212db78::func_ov011_0212d154(MtxFx43 *a, UnkStruct_02039208 *b, u32 c, BOOL d, u32 e, u32 f, BOOL g) {
     NNSG3dResMatData *m;
     NNSG3dResMatData *m0;
     NNSG3dResMatData *m2;
@@ -272,10 +272,7 @@ void UnkStruct_0212db78::func_ov011_0212d154(MtxFx43 *a, Unk02018e74A *b, u32 c,
     q->mRatio = 0x1000 - mUnk_3ac;
     if (g != 0) {
         func_ov011_0212d140(p);
-        if (b != 0) {
-            b = (Unk02018e74A *) ((u8 *) b + 4);
-        }
-        p->DrawWithScale((Vec3 *) b);
+        p->DrawWithScale(b);
         func_ov011_0212d118(p);
         v0 = 8;
         NNS_G3dGeBufferOP_N(20, &v0, 1);
@@ -291,10 +288,7 @@ void UnkStruct_0212db78::func_ov011_0212d154(MtxFx43 *a, Unk02018e74A *b, u32 c,
         t->DrawWithoutTransformSetup();
         func_ov011_0212d104(t);
     } else {
-        if (b != 0) {
-            b = (Unk02018e74A *) ((u8 *) b + 4);
-        }
-        p->DrawWithScale((Vec3 *) b);
+        p->DrawWithScale(b);
         v4 = 8;
         NNS_G3dGeBufferOP_N(20, &v4, 1);
         v5 = 30;

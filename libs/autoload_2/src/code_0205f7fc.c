@@ -187,7 +187,7 @@ s32 StartSeq(void *handle, s32 playerNo, u32 bankNo, s32 playerPrio, Unk0205f7fc
         NNSi_SndPlayerFreeSeqPlayer(p);
         return 0;
     }
-    NNSi_SndPlayerStartSeq(p, (u8 *) s + ((Unk0205f7fcF *) s)->mUnk_18, 0, r);
+    NNSi_SndPlayerStartSeq(p, s + ((Unk0205f7fcF *) s)->mUnk_18, 0, r);
     NNS_SndPlayerSetInitialVolume(handle, info->mUnk_06);
     NNS_SndPlayerSetChannelPriority(handle, info->mUnk_07);
     NNS_SndPlayerSetSeqNo(handle, seqNo);
@@ -207,7 +207,7 @@ s32 StartSeqArc(void *handle, s32 playerNo, u32 bankNo, s32 playerPrio, Unk0205f
         NNSi_SndPlayerFreeSeqPlayer(p);
         return 0;
     }
-    NNSi_SndPlayerStartSeq(p, (u8 *) seqArc + ((Unk0205f7fcF *) seqArc)->mUnk_18, sound->mUnk_00, r);
+    NNSi_SndPlayerStartSeq(p, seqArc + ((Unk0205f7fcF *) seqArc)->mUnk_18, sound->mUnk_00, r);
     NNS_SndPlayerSetInitialVolume(handle, sound->mUnk_06);
     NNS_SndPlayerSetChannelPriority(handle, sound->mUnk_07);
     NNS_SndPlayerSetSeqArcNo(handle, seqArcNo, index);
@@ -502,8 +502,8 @@ void *LoadWaveArcTable(u32 fileId, void *heap, s32 bSetAddr) {
         if (NNS_SndArcReadFile(fileId, r, n + 60, 0) != func_0205f7fc_inline(n)) {
             return 0;
         }
-        MI_CpuCopy8((u8 *) r + 60, (u8 *) r + 60 + ((s32 *) r)[14] * 4, n);
-        MI_CpuFill8((u8 *) r + 60, 0, n);
+        MI_CpuCopy8(r + 60, r + 60 + ((s32 *) r)[14] * 4, n);
+        MI_CpuFill8(r + 60, 0, n);
         DC_StoreRange(r, q);
         if (bSetAddr != 0) {
             NNS_SndArcSetFileAddress(fileId, r);

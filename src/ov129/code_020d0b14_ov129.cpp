@@ -149,13 +149,13 @@ s32 UnkStruct_020d0b14::TryInitOnCreate() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
     void *a = LoadFileToHeapAndStoreCache(0xcc06);
-    func_02067258(a, (u16 *) ((u8 *) G2_GetBG3CharPtr() + 0x2000));
+    func_02067258(a, (u8 *) G2_GetBG3CharPtr() + 0x2000);
     FreeBlockIfNotNull(a);
     void *b = LoadFileToHeapAndStoreCache(0xcc07);
     GX_LoadBGPltt(b, 96, 416);
     FreeBlockIfNotNull(b);
     void *c = LoadFileToHeapAndStoreCache(0xcc05);
-    func_02067258(c, (u16 *) G2_GetBG3ScrPtr());
+    func_02067258(c, G2_GetBG3ScrPtr());
     FreeBlockIfNotNull(c);
     void *d = LoadFileToHeapAndStoreCache(0xcc0d);
     void *e = LoadFileToHeapAndStoreCache(0xcc0e);
@@ -165,13 +165,13 @@ s32 UnkStruct_020d0b14::TryInitOnCreate() {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 2;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x210;
     void *f = LoadFileToHeapAndStoreCache(0xcc06);
-    func_02067258(f, (u16 *) ((u8 *) G2S_GetBG3CharPtr() + 0x2000));
+    func_02067258(f, (u8 *) G2S_GetBG3CharPtr() + 0x2000);
     FreeBlockIfNotNull(f);
     void *g = LoadFileToHeapAndStoreCache(0xcc07);
     GXS_LoadBGPltt(g, 96, 416);
     FreeBlockIfNotNull(g);
     void *h = LoadFileToHeapAndStoreCache(0xcc05);
-    func_02067258(h, (u16 *) G2S_GetBG3ScrPtr());
+    func_02067258(h, G2S_GetBG3ScrPtr());
     FreeBlockIfNotNull(h);
     func_02067258(d, (u16 *) 0x6600000);
     GXS_LoadOBJPltt(e, 0, 256);
@@ -1176,7 +1176,7 @@ Unk020d0b14Fn gZoneTileBlockStateFuncs[3] = {func_ov129_020d0d88_inline(), func_
 
 u8 *gPieceImageFrameCountsByGroup[4] = {gPieceZoneImageFrameCounts, gPieceMovingImageFrameCounts,
                                         gPieceExpiringImageFrameCounts, gPieceRemovalImageFrameCounts};
-Unk02118e0c data_ov129_021193ac = {(void *) func_ov129_020d2fe8, 0x16f016f, 1, 8, data_ov129_021192fc};
+Unk02118e0c data_ov129_021193ac = {func_ov129_020d2fe8, 0x16f016f, 1, 8, data_ov129_021192fc};
 
 void UnkStruct_020d0b14::func_ov129_020d0d88() {}
 

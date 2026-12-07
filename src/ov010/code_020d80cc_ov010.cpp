@@ -125,7 +125,7 @@ s32 UnkStruct_ov010_02125228::ReactToHazard() {
         func_ov000_0209aad0(&mPos, v2, v1);
     }
     StartSoundId(0x16c, &mPos);
-    ((Process *) this)->RequestEnd();
+    this->RequestEnd();
 }
 
 void UnkStruct_ov010_02125228::AdvanceLifeTimerAndBlink() {

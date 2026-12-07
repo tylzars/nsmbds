@@ -255,7 +255,7 @@ void UnkStruct_02127840::func_ov010_020fc2b4() {
         return;
     }
     data_ov000_020ca880 &= ~8;
-    ((Process *) this)->RequestEnd();
+    this->RequestEnd();
 }
 
 static inline BOOL IsEndBitClear(void) {
@@ -339,7 +339,7 @@ void UnkStruct_02127840::AdvanceSlideInAndOut() {
     if (IsEndBitClear() != 0) {
         return;
     }
-    ((Process *) this)->RequestEnd();
+    this->RequestEnd();
 }
 
 void UnkStruct_02127840::InitDropIn() {
@@ -435,7 +435,7 @@ void UnkStruct_02127840::AdvanceDropInAndOut() {
     if (IsEndBitClear() != 0) {
         return;
     }
-    ((Process *) this)->RequestEnd();
+    this->RequestEnd();
 }
 
 void UnkStruct_02127840::InitScaleIn() {

@@ -47,7 +47,7 @@ s32 Path::ComputeLength() {
             point++;
             segmentVector.mUnk_04 = (point->mX - startPoint.mUnk_04) << 12;
             segmentVector.mUnk_08 = (point->mY - startPoint.mUnk_08) << 12;
-            totalLength += ((UnkStruct_020391e8 *) &segmentVector)->ComputeLength();
+            totalLength += segmentVector.ComputeLength();
         }
     }
     return totalLength;
@@ -66,7 +66,7 @@ s32 Path::ComputeLengthToPoint(s32 pointIndex) {
             point++;
             segmentVector.mUnk_04 = (point->mX - startPoint.mUnk_04) << 12;
             segmentVector.mUnk_08 = (point->mY - startPoint.mUnk_08) << 12;
-            totalLength += ((UnkStruct_020391e8 *) &segmentVector)->ComputeLength();
+            totalLength += segmentVector.ComputeLength();
         }
     }
     return totalLength;

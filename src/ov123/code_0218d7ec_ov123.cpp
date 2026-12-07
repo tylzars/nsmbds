@@ -607,7 +607,7 @@ s32 UnkStruct_0218f564::TryInitOnCreate() {
     mUnk_4a8.x = mScale.x;
     mUnk_4a8.y = mScale.y;
     mUnk_4a8.z = mScale.z;
-    mUnk_48c.mUnk_10 = (void *) func_ov010_020cf384;
+    mUnk_48c.mUnk_10 = func_ov010_020cf384;
     mUnk_48c.mUnk_14 = (Unk020abcfcFn) func_ov010_020cf210;
     mUnk_48c.mUnk_18 = 0;
     if (mKind == 0) {

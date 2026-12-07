@@ -272,7 +272,7 @@ s32 WNegi::TryInitOnCreate() {
     mUnk_684 = data_ov088_02181d30[v6][v5];
     mUnk_686 = 0;
     mTimer = 0;
-    mUnk_4b0.func_ov000_020ab81c(this, -v4, -0x8000, v4, -0x17000, (void *) func_ov088_0218199c,
+    mUnk_4b0.func_ov000_020ab81c(this, -v4, -0x8000, v4, -0x17000, func_ov088_0218199c,
                                  (Unk020abcfcFn) func_ov088_02181938, (Unk020abcfcFn) func_ov088_02181834, 0, 0, 0);
     mUnk_4b0.func_ov000_020ab3b4();
     v7 = -(v3 + 3) << 16;

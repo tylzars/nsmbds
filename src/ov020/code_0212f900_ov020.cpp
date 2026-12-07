@@ -780,7 +780,7 @@ BOOL UnkStruct_021330a4::IsOutsideView() {
     } else {
         v1.y = v1.y + mUnk_8a0;
     }
-    if (func_0200ae9c((Unk0200ace4 *) &v1, &mUnk_528, gCurrentSlot)) {
+    if (func_0200ae9c(&v1, &mUnk_528, gCurrentSlot)) {
         return TRUE;
     }
     return FALSE;

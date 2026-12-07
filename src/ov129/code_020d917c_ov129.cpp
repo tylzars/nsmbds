@@ -32,7 +32,7 @@ const Unk0211554c gOtherStartPosYByPlayerCount = {-0x1000, -0x48000, -0x70000};
 s32 gCurrentBannerId = 0x2f;
 void **data_ov129_02119964 = data_ov129_0211d12c;
 s32 data_ov129_021199e4[5] = {0x12, 0xe, 0xd, 0x21, 0x2f};
-Unk02118e0c data_ov129_021199f8 = {(void *) func_ov129_020dbb30, 0x17b017b, 2, 6, data_ov129_021199e4};
+Unk02118e0c data_ov129_021199f8 = {func_ov129_020dbb30, 0x17b017b, 2, 6, data_ov129_021199e4};
 
 s32 gPlayerOrderOffset;
 u64 gDeckAvailableMask;
@@ -98,7 +98,7 @@ s32 UnkStruct_020d917c::TryInitOnCreate() {
     void *bgPaletteFile = LoadFileToHeapAndStoreCache(0xcd05);
     void *bgScreenFile = LoadFileToHeapAndStoreCache(0xcd12);
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x410;
-    func_02067258(bgCharFile, (u16 *) G2_GetBG2CharPtr());
+    func_02067258(bgCharFile, G2_GetBG2CharPtr());
     GX_LoadBGPltt(bgPaletteFile, 448, 64);
     GX_LoadBG2Scr(bgScreenFile, 0, 2048);
     FreeBlockIfNotNull(bgCharFile);

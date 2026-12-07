@@ -7,6 +7,8 @@
 #include "main/code_020030d8.h"
 #include "main/code_0200a234.h"
 
+class Process;
+
 struct Unk020e2dfc;
 struct Unk020e6e38;
 
@@ -136,7 +138,7 @@ public:
 
 extern void (UnkStruct_020e67ec::*gStateHandlerTable[])();
 
-UnkStruct_020e59dc *func_ov008_020cd950(void);
+Process *func_ov008_020cd950(void);
 u8 func_ov008_020cda24(s32 a, s32 b, u32 c);
 u16 func_ov008_020cda4c(s32 a, s32 b, u32 c);
 u16 func_ov008_020cda7c(s32 a);

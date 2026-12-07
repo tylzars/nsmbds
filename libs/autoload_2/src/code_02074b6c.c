@@ -180,7 +180,7 @@ s32 MBi_CommParentSendBlock(void) {
                 best->mSrc = addr & ~31;
                 t->mUnk_10 = best;
                 t->mUnk_14 = q;
-                MBi_SetTask((struct Unk0207a414 *) t, (void *) MBi_ReloadCache, 0, 4);
+                MBi_SetTask((struct Unk0207a414 *) t, MBi_ReloadCache, 0, 4);
             }
         }
         return 21;

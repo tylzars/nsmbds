@@ -201,7 +201,7 @@ u8 *MBi_MakeChildSendBuffer(Unk0207c474 *message, u8 *buffer) {
 
 u8 MBi_SendRequestDataPiece(void *a, void *b) {
     data_02098090 = (data_02098090 + 1) % data_02098098.mUnk_04;
-    MI_CpuCopy8((u8 *) b + data_02098090 * data_02098098.mUnk_00, a, data_02098098.mUnk_00);
+    MI_CpuCopy8(b + data_02098090 * data_02098098.mUnk_00, a, data_02098098.mUnk_00);
     return data_02098090;
 }
 

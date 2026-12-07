@@ -452,6 +452,6 @@ Unk020ab18cA gCurveBoundsRecord = {-0x8000,
                                    0x8000,
                                    0x8000,
                                    -0x8000,
-                                   (void *) UnkStruct_021894a8::RecordContactAndScoreChain,
+                                   UnkStruct_021894a8::RecordContactAndScoreChain,
                                    (Unk020abcfcFn) UnkStruct_021894a8::RecordVerticalStrikeAndBreak,
                                    (Unk020abcfcFn) UnkStruct_021894a8::RecordSideAndBreakOnGiant};

@@ -53,7 +53,7 @@ u16 gMultiDieImageIndices[36] = {0, 0, 0, 0, 0, 0,   1, 2, 4, 3, 0,   1,   2, 6,
                                  8, 7, 0, 1, 2, 0xa, 9, 0, 1, 2, 0xc, 0xb, 0, 1, 2, 0xe, 0xd, 0};
 s32 data_ov129_02121d98;
 const s16 gMultiAmountByRepeatKind[8] = {0, 2, 3, 4, 8, 0xa, 0x10, 0};
-Unk02118e0c data_ov129_0211981c = {(void *) func_ov129_020d9000, 0x1740174, 2, 6, data_ov129_021197f8};
+Unk02118e0c data_ov129_0211981c = {func_ov129_020d9000, 0x1740174, 2, 6, data_ov129_021197f8};
 const Unk02115534 gPayoutStartPosYByPlayerCount = {0, -0x40, -0x80};
 
 UnkStruct_020bbea0::UnkStruct_020bbea0() {}
@@ -71,7 +71,7 @@ s32 UnkStruct_020d9000::TryInitOnCreate() {
     void *bgPaletteFile = LoadFileToHeapAndStoreCache(0xcd05);
     void *bgScreenFile = LoadFileToHeapAndStoreCache(0xcd06);
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x410;
-    func_02067258(bgCharsFile, (u16 *) G2_GetBG2CharPtr());
+    func_02067258(bgCharsFile, G2_GetBG2CharPtr());
     GX_LoadBGPltt(bgPaletteFile, 448, 64);
     GX_LoadBG2Scr(bgScreenFile, 0, 2048);
     FreeBlockIfNotNull(bgCharsFile);
@@ -297,7 +297,7 @@ void LoadChangeIconsToSubObjVram(void) {
     u8 *iconDest = func_ov129_020d87a0_inline() + 0x3000;
     for (s32 i = 0; i < 4; i++) {
         void *iconFile = LoadFileToHeapAndStoreCache(gChangeIconFileIds[i]);
-        func_02067258(iconFile, (u16 *) iconDest);
+        func_02067258(iconFile, iconDest);
         iconDest += 1024;
         FreeBlockIfNotNull(iconFile);
     }
@@ -307,7 +307,7 @@ void LoadKonomamaIconsToSubObjVram(void) {
     u8 *iconDest = func_ov129_020d87a0_inline() + 0x3000;
     for (s32 i = 0; i < 4; i++) {
         void *iconFile = LoadFileToHeapAndStoreCache(gKonomamaIconFileIds[i]);
-        func_02067258(iconFile, (u16 *) iconDest);
+        func_02067258(iconFile, iconDest);
         iconDest += 1024;
         FreeBlockIfNotNull(iconFile);
     }

@@ -467,7 +467,7 @@ BOOL BombMenbo::IsOutsideView() {
     v.mUnk_08 = mEndBoundsSize.mUnk_04 << 11;
     v.mUnk_0c = mEndBoundsSize.mUnk_08 << 11;
     mUnk_4b8 = 0;
-    if (func_0200ae9c((Unk0200ace4 *) &mPos, &v, gCurrentSlot) != 0) {
+    if (func_0200ae9c(&mPos, &v, gCurrentSlot) != 0) {
         mUnk_4b8 = 1;
     }
     return FALSE;

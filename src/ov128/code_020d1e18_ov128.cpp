@@ -155,8 +155,8 @@ void UnkStruct_020d0eac::AdvanceTouchOrCountdown() {
     }
     if (a != 0) {
         UnkStruct_020391e8 p(data_0208b4c8[b].mX << 12, data_0208b4c8[b].mY << 12);
-        UnkStruct_020391e8 q = *((UnkStruct_020391e8 *) &mTargetChain->mSegmentPos[0]);
-        if (mTargetChain->IsTouchable() && mTargetChain->IsAnySegmentNearPoint((UnkStruct_020030d8 *) (&p))) {
+        UnkStruct_020391e8 q = mTargetChain->mSegmentPos[0];
+        if (mTargetChain->IsTouchable() && mTargetChain->IsAnySegmentNearPoint(&p)) {
             mIsTargetTouched = 1;
             func_ov130_021232bc(18);
             if (mTargetChain->mHandlerFunc == data_ov128_020ff274) {
@@ -174,7 +174,7 @@ void UnkStruct_020d0eac::AdvanceTouchOrCountdown() {
         s32 c = -1;
         UnkStruct_020d0f3c *d;
         for (s32 i = 0; i < gChainCount; i++) {
-            if (mChains[i].IsTouchable() && mChains[i].IsAnySegmentNearPoint((UnkStruct_020030d8 *) (&p))) {
+            if (mChains[i].IsTouchable() && mChains[i].IsAnySegmentNearPoint(&p)) {
                 c = i;
                 break;
             }
@@ -189,13 +189,13 @@ void UnkStruct_020d0eac::AdvanceTouchOrCountdown() {
             }
             for (s32 i = 0; i < gChainCount; i++) {
                 UnkStruct_020d0f3c *e = &mChains[i];
-                UnkStruct_020391e8 *u = (UnkStruct_020391e8 *) &e->mSegmentPos[0];
+                UnkStruct_020391e8 *u = &e->mSegmentPos[0];
                 q = *u;
                 e->StartReactionOrHeadBlink(q.ComputeDistanceTo(&p.mUnk_04));
             }
 
             func_ov130_021232bc(9);
-            UnkStruct_020391e8 *w = (UnkStruct_020391e8 *) &d->mSegmentPos[0];
+            UnkStruct_020391e8 *w = &d->mSegmentPos[0];
             UnkStruct_020391e8 r = *w;
             if (gMoveKind == 0) {
                 r.mUnk_04 -= 163840;
@@ -595,8 +595,7 @@ void UnkStruct_020d0f3c::RefreshSegmentsFromAnchor() {
             mSegmentAngle[i] = y;
             a.Rotate(x - (y - mSegmentAngle[i]));
         }
-        func_ov128_020d2ea4_inline(&mSegmentPos[i],
-                                   ((UnkStruct_020391e8 *) &mSegmentPos[0] + j)->ComputeSum(&a.mUnk_04));
+        func_ov128_020d2ea4_inline(&mSegmentPos[i], (&mSegmentPos[0] + j)->ComputeSum(&a.mUnk_04));
     }
     UnkStruct_020391e8 c(0, -65536);
     mSegmentAngle[0] = mSegmentAngle[1] + (((mSegmentAngle[1] - mSegmentAngle[2]) << 14) >> 16);
@@ -657,7 +656,7 @@ void UnkStruct_020d0f3c::UpdateSegmentAngles() {
             b = (s16) b;
             a.Rotate(x - (y - b));
         }
-        func_ov128_020d2ea4_inline(&mSegmentPos[i], ((UnkStruct_020391e8 *) &mSegmentPos[j])->ComputeSum(&a.mUnk_04));
+        func_ov128_020d2ea4_inline(&mSegmentPos[i], mSegmentPos[j].ComputeSum(&a.mUnk_04));
     }
 
     s16 v = mTargetAngle - mSegmentAngle[1];

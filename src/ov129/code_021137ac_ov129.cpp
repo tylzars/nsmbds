@@ -70,8 +70,8 @@ void UnkStruct_0211baac::LoadBgAndObjGraphics() {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x8008;
     reg_G2_BG2CNT &= ~0x40;
     MIi_CpuClear16(0, G2_GetBG2CharPtr(), 0x4c00);
-    func_02067258(backgroundCharData, (u16 *) ((u8 *) G2_GetBG2CharPtr() + 0x4c00));
-    func_02067258(backgroundScreenData, (u16 *) G2_GetBG2ScrPtr());
+    func_02067258(backgroundCharData, (u8 *) G2_GetBG2CharPtr() + 0x4c00);
+    func_02067258(backgroundScreenData, G2_GetBG2ScrPtr());
     GX_LoadBGPltt(backgroundPaletteData, 288, 224);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 1;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x410;
@@ -386,7 +386,7 @@ s32 UnkStruct_0211baac::Release() {
     return 1;
 }
 
-Unk02118e0c data_ov129_0211ba78 = {(void *) func_ov129_02114db0, 0x1780178, 1, 0xd, data_ov129_0211ba6c};
+Unk02118e0c data_ov129_0211ba78 = {func_ov129_02114db0, 0x1780178, 1, 0xd, data_ov129_0211ba6c};
 
 BOOL UnkStruct_0211baac::TryAllocRibbonForPlayer(Unk02044280 *startPoint, Unk02044280 *endPoint, s32 player) {
     startPoint->mUnk_02 += 36;

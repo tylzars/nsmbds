@@ -7,6 +7,8 @@
 #include "ov000/code_020a6c28.h"
 #include "types.h"
 
+class Process;
+
 class UnkStruct_020cf544;
 
 struct Unk020d0be4A {
@@ -142,7 +144,7 @@ public:
 };
 
 Process *CreateWithStartValuesAtPosition(UnkStruct_02039208 *a);
-UnkStruct_020cf544 *func_ov010_020d0aac(void);
+Process *func_ov010_020d0aac(void);
 
 void RecordSlotOrReverseVelocityX(UnkStruct_020a4820 *self, UnkStruct_020a4820 *other);
 

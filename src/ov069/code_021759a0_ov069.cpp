@@ -937,7 +937,7 @@ s32 UnkStruct_02178464::TryInitOnCreate() {
     mUnk_688.mUnk_04 = (s32) (((s64) v3 * 0x10000 + 0x800) >> 12) + 0x10000;
     mUnk_688.mUnk_08 = 0x8000;
     mUnk_688.mUnk_0c = 0x10000;
-    mUnk_688.mUnk_10 = (void *) func_ov069_02177adc;
+    mUnk_688.mUnk_10 = func_ov069_02177adc;
     mUnk_688.mUnk_14 = 0;
     mUnk_688.mUnk_18 = (Unk020abcfcFn) func_ov069_02177a7c;
     mUnk_61c.func_ov000_020ab7b8(this, &mUnk_688, 0, 0, &mScale);

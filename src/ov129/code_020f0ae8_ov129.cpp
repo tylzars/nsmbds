@@ -36,7 +36,7 @@ static inline s32 func_ov129_020f4128_inline2(s32 k) {
 }
 
 s32 data_ov129_0211a93c[3] = {0x27, 0x1d, 0x2f};
-Unk02118e0c data_ov129_0211a948 = {(void *) func_ov129_020f53a4, 0x1710171, 1, 8, data_ov129_0211a93c};
+Unk02118e0c data_ov129_0211a948 = {func_ov129_020f53a4, 0x1710171, 1, 8, data_ov129_0211a93c};
 
 UnkStruct_020f0ae8 *func_ov129_020f53a4(void) {
     return new UnkStruct_020f0ae8();
@@ -53,20 +53,20 @@ s32 UnkStruct_020f0ae8::TryInitOnCreate() {
     reg_G2_BG3OFS = 0;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x9200;
     void *loadedFile = LoadFileToHeapAndStoreCache(0xe704);
-    func_02067258(loadedFile, (u16 *) G2_GetBG3CharPtr());
+    func_02067258(loadedFile, G2_GetBG3CharPtr());
     FreeBlockIfNotNull(loadedFile);
     loadedFile = LoadFileToHeapAndStoreCache(0xe705);
     GX_LoadBGPltt(loadedFile, 96, 416);
     FreeBlockIfNotNull(loadedFile);
     loadedFile = LoadFileToHeapAndStoreCache(0xe706);
-    func_02067258(loadedFile, (u16 *) G2_GetBG3ScrPtr());
+    func_02067258(loadedFile, G2_GetBG3ScrPtr());
     FreeBlockIfNotNull(loadedFile);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     reg_G2_BG0CNT = reg_G2_BG0CNT & ~0x40;
     reg_G2_BG0OFS = 0;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & 0x43) | 0x1600;
     loadedFile = LoadFileToHeapAndStoreCache(0xe707);
-    func_02067258(loadedFile, (u16 *) G2_GetBG0ScrPtr());
+    func_02067258(loadedFile, G2_GetBG0ScrPtr());
     FreeBlockIfNotNull(loadedFile);
     void *objChars = LoadFileToHeapAndStoreCache(0xdd00);
     void *objPalette = LoadFileToHeapAndStoreCache(0xdd01);
@@ -83,20 +83,20 @@ s32 UnkStruct_020f0ae8::TryInitOnCreate() {
     reg_G2S_DB_BG3OFS = 0;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x208;
     loadedFile = LoadFileToHeapAndStoreCache(0xe700);
-    func_02067258(loadedFile, (u16 *) G2S_GetBG3CharPtr());
+    func_02067258(loadedFile, G2S_GetBG3CharPtr());
     FreeBlockIfNotNull(loadedFile);
     loadedFile = LoadFileToHeapAndStoreCache(0xe701);
     GXS_LoadBGPltt(loadedFile, 96, 416);
     FreeBlockIfNotNull(loadedFile);
     loadedFile = LoadFileToHeapAndStoreCache(0xe702);
-    func_02067258(loadedFile, (u16 *) G2S_GetBG3ScrPtr());
+    func_02067258(loadedFile, G2S_GetBG3ScrPtr());
     FreeBlockIfNotNull(loadedFile);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 1;
     reg_G2S_DB_BG0CNT = reg_G2S_DB_BG0CNT & ~0x40;
     reg_G2S_DB_BG0OFS = 0;
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x608;
     loadedFile = LoadFileToHeapAndStoreCache(0xe703);
-    func_02067258(loadedFile, (u16 *) G2S_GetBG0ScrPtr());
+    func_02067258(loadedFile, G2S_GetBG0ScrPtr());
     FreeBlockIfNotNull(loadedFile);
     func_02067258(objChars, (u16 *) HW_DB_OBJ_VRAM);
     GXS_LoadOBJPltt(objPalette, 0, 256);

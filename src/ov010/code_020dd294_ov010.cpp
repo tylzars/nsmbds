@@ -311,7 +311,7 @@ BOOL HorizontalMover::IsOutsideView() {
     }
     UnkStruct_02039208 position(mPos);
     position.x = position.x + mOffsetX;
-    if (func_0200ae9c((Unk0200ace4 *) &position, &mOverlapBox, (s8) gCurrentSlot) != 0) {
+    if (func_0200ae9c(&position, &mOverlapBox, (s8) gCurrentSlot) != 0) {
         return 1;
     }
     return 0;

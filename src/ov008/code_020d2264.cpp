@@ -169,7 +169,7 @@ const u8 *gMaterialNames[2][2] = {{(const u8 *) "mat_move00", (const u8 *) "mat_
                                   {(const u8 *) "mat_move010", (const u8 *) "mat_move0B"}};
 const u8 data_ov008_020e2e44[16] = {8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 0, 0, 0, 0};
 
-Unk0204c9a4W data_ov008_020e9520 = {{(Process * (*) (void) ) func_ov008_020db1d8, 0x13f, 0x125}, 0};
+Unk0204c9a4W data_ov008_020e9520 = {{func_ov008_020db1d8, 0x13f, 0x125}, 0};
 s32 data_ov008_020e954c[4] = {15, 13, 12, 14};
 u32 data_ov008_020e955c[4] = {0x80, 0x10, 0x40, 0x20};
 s32 data_ov008_020e956c[7] = {0x1000, 0x1800, 0x1800, 0x8000, 0xa00, 0x1800, 0x1800};
@@ -926,7 +926,7 @@ s32 UnkStruct_020d2264::DrawObject() {
                 v4.mAxes.mElements[a] = data_ov008_020e96d0[mFacingIndex][a];
             }
         }
-        mCharacterModels[mCharacterIndex].func_ov008_020ddbb4(&v4, (Unk02018e74A *) &mCharacterScale);
+        mCharacterModels[mCharacterIndex].func_ov008_020ddbb4(&v4, &mCharacterScale);
     }
     for (a = 0; a < 2; a++) {
         if (mUnk_2080[a] >= 0) {

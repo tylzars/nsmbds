@@ -168,7 +168,7 @@ s32 TrySetNextRequest(Unk02072498E *a) {
         OS_RestoreInterrupts(s);
         return 0;
     }
-    MIi_CpuCopy32((const u32 *)a, (u32 *)&data_02097674.mUnk_9c, 156);
+    MIi_CpuCopy32(a, &data_02097674.mUnk_9c, 156);
     OS_RestoreInterrupts(s);
     return 1;
 }
@@ -331,7 +331,7 @@ s32 TryRequestBlockNode(s32 targetBitmap, s32 blockId, void *bufferTable, u32 me
     request.mUnk_00 = 6;
     request.mUnk_10.mUnk_w = messageHandler;
     request.mUnk_14.d.mUnk_18 = 40;
-    MIi_CpuCopy32((const u32 *) bufferTable, (u32 *) request.mUnk_14.d.mUnk_1c, 64);
+    MIi_CpuCopy32(bufferTable, request.mUnk_14.d.mUnk_1c, 64);
     return TrySetNextRequest(&request);
 }
 
@@ -344,8 +344,8 @@ s32 TryRequestBlockData(s32 targetBitmap, s32 blockId, void *bufferTable, s32 bl
     request.mUnk_00 = 4;
     request.mUnk_10.mUnk_w = messageHandler;
     request.mUnk_14.d.mUnk_18 = blockSize;
-    MIi_CpuCopy32((const u32 *) bufferTable, (u32 *) request.mUnk_14.d.mUnk_1c, 64);
-    MIi_CpuCopy32((const u32 *) bitmapTable, (u32 *) request.mUnk_14.d.mUnk_5c, 64);
+    MIi_CpuCopy32(bufferTable, request.mUnk_14.d.mUnk_1c, 64);
+    MIi_CpuCopy32(bitmapTable, request.mUnk_14.d.mUnk_5c, 64);
     return TrySetNextRequest(&request);
 }
 

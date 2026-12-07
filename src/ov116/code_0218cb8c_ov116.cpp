@@ -319,9 +319,7 @@ s32 UnkStruct_0218efd4::DrawObject() {
     UnkStruct_02039208 v1(mPos);
     v1.x &= -0x1000;
     v1.y &= -0x1000;
-    ((UnkStruct_ov116_0218c7c0 *) &mUnk_3f4)
-        ->func_ov116_0218c7c0(&v1, (UnkStruct_020391e8 *) mUnk_141c, (UnkStruct_020391e8 *) mUnk_1cdc,
-                              (UnkStruct_020391e8 *) mUnk_15b4);
+    ((UnkStruct_ov116_0218c7c0 *) &mUnk_3f4)->func_ov116_0218c7c0(&v1, mUnk_141c, mUnk_1cdc, mUnk_15b4);
     return TRUE;
 }
 

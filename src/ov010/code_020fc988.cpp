@@ -2295,7 +2295,7 @@ void SlotPlayer::StartPowerScale() {
     func_ov010_021207d8();
     mUnk_784 |= 0x40;
     TransferAnimationToPowerModel();
-    powerRow = (const Unk02122c94 *) (&gPowerTable[mRequestedPower]);
+    powerRow = &gPowerTable[mRequestedPower];
     powerRow = gPowerTable;
     powerRow += mRequestedPower;
     s32 scaleDistance = powerRow->mUnk_00->mUnk_00 - mPowerScale;
@@ -4512,7 +4512,7 @@ BOOL SlotPlayer::func_ov010_0211b5c8() {
         default:
             func_020433b0(&mUnk_b68);
             mCollider.mUnk_a4 = 0xff;
-            ((UnkStruct_020a4820 *) &mCollider)->func_ov000_020a46bc();
+            mCollider.func_ov000_020a46bc();
             mCollider.mUnk_a6 &= ~1;
             switch (mActionFuncStep) {
                 case 1:
@@ -5329,7 +5329,7 @@ BOOL SlotPlayer::func_ov010_02119ed4(Unk02119ed4 *record) {
                 case 2:
                     object->mMoveRotation.mUnk_04 = func_02043b6c(object->mVelocity.y, object->mMoveSpeed);
                     object->mRotation.mUnk_04 = object->mMoveRotation.mUnk_04;
-                    ((ReactiveObject *) object)->AdvancePosByVelocity();
+                    object->AdvancePosByVelocity();
                     if (func_020433b0(&object->mUnk_b68) == 0) {
                         if (object->mVelocity.y < 0x1000) {
                             object->mVerticalAcceleration = -0x100;
@@ -15153,7 +15153,7 @@ BOOL SlotPlayer::KnockBackOrNudgeLight(UnkStruct_020391e8 *b) {
 
 BOOL SlotPlayer::KnockBackOrNudgeHeavy(UnkStruct_020391e8 *b) {
     if ((mContactFlags & 1) != 0) {
-        TryKnockBackHeavy((UnkStruct_020391e8 *) b, 0);
+        TryKnockBackHeavy(b, 0);
     } else {
         s32 v1 = b->mUnk_04 < 0 ? -0x3400 : 0x3400;
         mMoveSpeed = v1;
@@ -15378,9 +15378,9 @@ void SlotPlayer::RefreshContactFlags(BOOL a) {
     v1->ClampPosXToBounds();
     if (func_ov010_021031b4_inline1(v1)) {
         v4 = v1->mUnk_1d0.func_ov000_020a92c0((Unk020a94c8D *) v1);
-        v5 = ((TileContact *) &v1->mUnk_1d0)->GetBestTileType();
-        v6 = ((TileContact *) &v1->mUnk_1d0)->func_ov000_020a8114(0);
-        v7 = ((TileContact *) &v1->mUnk_1d0)->func_ov000_020a8114(1);
+        v5 = v1->mUnk_1d0.GetBestTileType();
+        v6 = v1->mUnk_1d0.func_ov000_020a8114(0);
+        v7 = v1->mUnk_1d0.func_ov000_020a8114(1);
         v8 = &v1->mUnk_1d0.mUnk_54;
         v9 = v4 & 0xe000;
         v1->mUnk_9c8 = v1->mUnk_1d0.mUnk_84;
@@ -15404,7 +15404,7 @@ void SlotPlayer::RefreshContactFlags(BOOL a) {
                 v12.mRows[3].y = 0;
                 v12.mRows[3].x = 0;
                 MTX_MultVec43(&v11, &v12, &v11);
-                ((UnkStruct_02039208 *) &v11)->MultiplyInPlace(0x249);
+                v11.MultiplyInPlace(0x249);
                 VEC_Add((Vec3 *) ((u8 *) &v10 + 4), &v11, (Vec3 *) ((u8 *) &v10 + 4));
                 v1->mUnk_a88 = func_020227bc(v1->mUnk_a88, 0x85, v10.x, v10.y, v10.z, 0);
             } else {
@@ -15431,7 +15431,7 @@ void SlotPlayer::RefreshContactFlags(BOOL a) {
         }
         if (v9 != 0) {
             v1->mUnk_780 |= 0x800;
-            if (((TileContact *) &v1->mUnk_1d0)->GetSecondTileType() == 0x6000) {
+            if (v1->mUnk_1d0.GetSecondTileType() == 0x6000) {
                 v1->mContactFlags |= 0x40000;
             } else if (v1->mVelocity.y > 0) {
                 if (!func_ov010_021031b4_inline3(v1, func_ov010_02127ae8_inline()) &&
@@ -15475,8 +15475,8 @@ void SlotPlayer::RefreshContactFlags(BOOL a) {
         }
         if ((v4 & 0x1f40) != 0) {
             v1->mContactFlags |= 0x8000000;
-            v1->mUnk_b7e = ((TileContact *) &v1->mUnk_1d0)->GetSlopeAngle(v1->mFacing);
-            v1->mUnk_bb4 = ((TileContact *) &v1->mUnk_1d0)->GetSlopeClass();
+            v1->mUnk_b7e = v1->mUnk_1d0.GetSlopeAngle(v1->mFacing);
+            v1->mUnk_bb4 = v1->mUnk_1d0.GetSlopeClass();
             if ((v4 & 0x10000000) != 0) {
                 v1->mSurfaceFlags |= 0x100;
             }
@@ -15567,7 +15567,7 @@ void SlotPlayer::RefreshContactFlags(BOOL a) {
                     v1->func_ov010_02108dc8(0);
                     v1->mUnk_94c.func_ov010_02105640_inline(v8->x, v8->y, v8->z);
                 }
-            } else if (((TileContact *) &v1->mUnk_1d0)->func_ov000_020a6c28() != 0 || (v1->mUnk_77c & 0x10) != 0 ||
+            } else if (v1->mUnk_1d0.func_ov000_020a6c28() != 0 || (v1->mUnk_77c & 0x10) != 0 ||
                        (v1->mUnk_780 & 0x200000) != 0) {
                 v1->func_ov010_02108dc8(0);
             } else if ((v1->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
@@ -15673,7 +15673,7 @@ void SlotPlayer::RefreshContactFlags(BOOL a) {
         }
     }
     UnkStruct_02039208 v16;
-    if (((UnkStruct_02039208 *) &v1->mPos)->func_ov000_020a6d3c((UnkStruct_02039208 *) &v16) != 0) {
+    if (v1->mPos.func_ov000_020a6d3c(&v16) != 0) {
         v1->mContactFlags |= 0x2000;
     }
     if (data_ov000_020cacd4[v2] != 0) {
@@ -15719,7 +15719,7 @@ void SlotPlayer::RefreshContactFlags(BOOL a) {
         if ((v1->mContactFlags & 0xc00) != 0 || v1->mVelocity.y > 0) {
             v1->mUnk_9b8 = 0;
         }
-        if (func_02043380((u32 *) &v1->mUnk_9b8) != 0) {
+        if (func_02043380(&v1->mUnk_9b8) != 0) {
             if (v1->mVelocity.y < 0) {
                 v1->mVelocity.y = 0;
             }
@@ -17190,8 +17190,8 @@ s32 SlotPlayer::TryInitOnCreate() {
             v1->func_ov010_02103074(0);
             break;
     }
-    ((UnkStruct_020a4820 *) &v1->mCollider)->func_ov000_020a47a0(this, &data_ov010_0212288c, 0);
-    ((UnkStruct_020a4820 *) &v1->mCollider)->func_ov000_020a46bc();
+    v1->mCollider.func_ov000_020a47a0(this, &data_ov010_0212288c, 0);
+    v1->mCollider.func_ov000_020a46bc();
     mUnk_814.func_ov000_020a47a0(this, &data_ov010_021228a8, 0);
     mUnk_8c4.func_0201af68(this, 0);
     v1->mUnk_7b3 = 0;
@@ -17263,7 +17263,7 @@ void SlotPlayer::func_ov010_020ff6d0() {
         mUnk_1d0.mUnk_b7 = 1;
         mUnk_288.mUnk_30 = 1;
     }
-    ((UnkStruct_020a4820 *) &mCollider)->func_ov000_020a46bc();
+    mCollider.func_ov000_020a46bc();
 }
 
 static inline BOOL IsGiantForEmitters(SlotPlayer *a) {
@@ -17590,10 +17590,10 @@ void SlotPlayer::func_ov010_020fe908() {
 void SlotPlayer::func_ov010_020fe790() {
     UnkStruct_02039208 emitterPos = ComputeCenterPos();
     if (mPower == 0 || mPower == 4) {
-        mUnk_9e0[0] = func_02022890(mUnk_9e0[0], 0x62, emitterPos, 0, 0, 0, (s32 *) GetEmitterKeeper());
-        mUnk_9e0[1] = func_02022890(mUnk_9e0[1], 0x63, emitterPos, 0, 0, 0, (s32 *) GetEmitterKeeper());
-        mUnk_9e0[2] = func_02022890(mUnk_9e0[2], 0x64, emitterPos, 0, 0, 0, (s32 *) GetEmitterKeeper());
-        mUnk_9e0[3] = func_02022890(mUnk_9e0[3], 0x65, emitterPos, 0, 0, 0, (s32 *) GetEmitterKeeper());
+        mUnk_9e0[0] = func_02022890(mUnk_9e0[0], 0x62, emitterPos, 0, 0, 0, GetEmitterKeeper());
+        mUnk_9e0[1] = func_02022890(mUnk_9e0[1], 0x63, emitterPos, 0, 0, 0, GetEmitterKeeper());
+        mUnk_9e0[2] = func_02022890(mUnk_9e0[2], 0x64, emitterPos, 0, 0, 0, GetEmitterKeeper());
+        mUnk_9e0[3] = func_02022890(mUnk_9e0[3], 0x65, emitterPos, 0, 0, 0, GetEmitterKeeper());
     } else {
         mUnk_9e0[4] = func_02022890(mUnk_9e0[4], 0x66, emitterPos, 0, 0, 0, 0);
         mUnk_9e0[5] = func_02022890(mUnk_9e0[5], 0x67, emitterPos, 0, 0, 0, 0);
@@ -18033,7 +18033,7 @@ BOOL SlotPlayer::AdvanceOnExecute() {
         ClearHorizontalInputBits();
     }
     func_ov010_020fd8b0();
-    ((UnkStruct_020a4820 *) &mCollider)->func_ov000_020a4658();
+    mCollider.func_ov000_020a4658();
     mUnk_774 = 0;
     if (mUnk_af4 != 0) {
         if (mUnk_af4 < 0) {
@@ -18195,13 +18195,13 @@ void SlotPlayer::DrawModelWithViewFlag() {
     } else if (func_ov010_020fd00c_inline(this)) {
         drawFlag = FALSE;
     } else {
-        drawFlag = func_0200ae9c((Unk0200ace4 *) &data_ov010_0212afc0, &mUnk_6c0, mOwnerSlot);
+        drawFlag = func_0200ae9c(&data_ov010_0212afc0, &mUnk_6c0, mOwnerSlot);
     }
     DrawModel(drawFlag);
 }
 
 void SlotPlayer::DrawModel(s32 drawFlag) {
-    mUnk_2c4.func_ov011_0212d154(&data_0208b6e8, (Unk02018e74A *) &data_ov010_0212afd0, mUnk_bb6, drawFlag,
+    mUnk_2c4.func_ov011_0212d154(&data_0208b6e8, &data_ov010_0212afd0, mUnk_bb6, drawFlag,
                                  (u16) ((mUnk_6f4.mChannels[0] >> 8) | ((mUnk_6f4.mChannels[1] >> 8) << 5) |
                                         ((mUnk_6f4.mChannels[2] >> 8) << 10)),
                                  (u16) ((mUnk_70c.mChannels[0] >> 8) | ((mUnk_70c.mChannels[1] >> 8) << 5) |

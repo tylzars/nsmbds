@@ -457,7 +457,7 @@ BOOL ThunderJugem::func_ov017_02132118(s32 a) {
     r.mUnk_04 = mBoundsOffset.mUnk_08 << 12;
     r.mUnk_08 = data_ov017_02133910[a] << 11;
     r.mUnk_0c = mViewBoundsSize.mUnk_08 << 11;
-    if (func_0200ae9c((Unk0200ace4 *) &mPos, &r, gCurrentSlot)) {
+    if (func_0200ae9c(&mPos, &r, gCurrentSlot)) {
         return TRUE;
     }
     return FALSE;

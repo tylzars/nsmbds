@@ -5,6 +5,8 @@
 #include "main/code_020a0edc.h"
 #include "types.h"
 
+class Process;
+
 class UnkStruct_021291d0;
 typedef BOOL (UnkStruct_021291d0::*Unk021291d0Fn)(s32);
 
@@ -33,6 +35,6 @@ public:
     /* 395 */ u8 pad_395[3];
 };
 
-UnkStruct_021291d0 *func_ov010_021213e0(void);
+Process *func_ov010_021213e0(void);
 BOOL LoadPartQuadBarFilesWrapper(void);
 void FlagSameSlotContact(UnkStruct_021291d0 *owner, ReactiveObject *other);

@@ -60,7 +60,7 @@ static inline void func_ov129_0210a1ac_inline1(s32 a, s32 b, s32 c) {
 
 inline UnkStruct_02110428::UnkStruct_02110428() {}
 s32 data_ov129_0211b7f0[2] = {0x24, 0x2f};
-Unk02118e0c data_ov129_0211b838 = {(void *) func_ov129_02110304, 0x17a017a, 1, 0x1e, data_ov129_0211b7f0};
+Unk02118e0c data_ov129_0211b838 = {func_ov129_02110304, 0x17a017a, 1, 0x1e, data_ov129_0211b7f0};
 
 MultiDraggedActor::MultiDraggedActor() {}
 
@@ -538,24 +538,24 @@ s32 UnkStruct_0210d5cc::TryInitOnCreate() {
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & 0x43) | 0x1210;
     void *fileData = LoadFileToHeapAndStoreCache(0xe403);
-    func_02067258(fileData, (u16 *) G2_GetBG0ScrPtr());
+    func_02067258(fileData, G2_GetBG0ScrPtr());
     FreeBlockIfNotNull(fileData);
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x5410;
     fileData = LoadFileToHeapAndStoreCache(0xe404);
-    func_02067258(fileData, (u16 *) G2_GetBG2ScrPtr());
+    func_02067258(fileData, G2_GetBG2ScrPtr());
     FreeBlockIfNotNull(fileData);
     bg2Scr = (u8 *) G2_GetBG2ScrPtr() + 0x800;
     MIi_CpuClear16(0x37f, bg2Scr, 0x800);
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x5610;
     fileData = LoadFileToHeapAndStoreCache(0xe405);
-    func_02067258(fileData, (u16 *) G2_GetBG3ScrPtr());
+    func_02067258(fileData, G2_GetBG3ScrPtr());
     FreeBlockIfNotNull(fileData);
     bg3Scr = (u8 *) G2_GetBG3ScrPtr() + 0x800;
     MIi_CpuClear16(0x37f, bg3Scr, 0x800);
     fileData = LoadFileToHeapAndStoreCache(0xe406);
-    func_02067258(fileData, (u16 *) G2_GetBG3CharPtr());
+    func_02067258(fileData, G2_GetBG3CharPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(0xe407);
     FlushCacheRangeOrAll(fileData, 416);
@@ -567,10 +567,10 @@ s32 UnkStruct_0210d5cc::TryInitOnCreate() {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x1210;
     fileData = LoadFileToHeapAndStoreCache(0xe400);
-    func_02067258(fileData, (u16 *) G2S_GetBG3CharPtr());
+    func_02067258(fileData, G2S_GetBG3CharPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(0xe402);
-    func_02067258(fileData, (u16 *) G2S_GetBG3ScrPtr());
+    func_02067258(fileData, G2S_GetBG3ScrPtr());
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(0xe401);
     FlushCacheRangeOrAll(fileData, 416);

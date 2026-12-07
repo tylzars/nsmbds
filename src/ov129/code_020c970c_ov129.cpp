@@ -19,7 +19,7 @@
 #include "ov127/code_02099c38_ov127.h"
 
 s32 data_ov129_02118fbc[5] = {0x12, 0xe, 0xd, 0x21, 0x2f};
-Unk02118e0c data_ov129_02118fd0 = {(void *) func_ov129_020ccc6c, 0x1760176, 2, 6, data_ov129_02118fbc};
+Unk02118e0c data_ov129_02118fd0 = {func_ov129_020ccc6c, 0x1760176, 2, 6, data_ov129_02118fbc};
 
 UnkStruct_020c984c::UnkStruct_020c984c() {}
 
@@ -112,7 +112,7 @@ s32 UnkStruct_020c970c::TryInitOnCreate() {
     void *backgroundPalette = LoadFileToHeapAndStoreCache(0xcd05);
     void *bgScreenMap = LoadFileToHeapAndStoreCache(0xcd04);
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x410;
-    func_02067258(backgroundChars, (u16 *) G2S_GetBG2CharPtr());
+    func_02067258(backgroundChars, G2S_GetBG2CharPtr());
     GXS_LoadBGPltt(backgroundPalette, 0x1c0, 0x40);
     GXS_LoadBG2Scr(bgScreenMap, 0, 0x800);
     FreeBlockIfNotNull(backgroundChars);

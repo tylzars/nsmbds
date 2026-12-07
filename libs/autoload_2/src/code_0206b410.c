@@ -125,5 +125,5 @@ void DGT_Hash2GetDigest(DGTHash2Context *a, u8 *b, ...) {
     b[18] = g >> 8;
     b[19] = g;
     a->mBufferLen = 0;
-    MIi_CpuClear32(0, (u32 *)&a, 4);
+    MIi_CpuClear32(0, &a, 4);
 }

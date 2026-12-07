@@ -49,7 +49,7 @@ s32 UnkStruct_020f53e4::TryInitOnCreate() {
     reg_G2_BG3OFS = 0;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
     void *loadedFile = LoadFileToHeapAndStoreCache(0xeb06);
-    func_02067258(loadedFile, (u16 *) G2_GetBG3CharPtr());
+    func_02067258(loadedFile, G2_GetBG3CharPtr());
     FreeBlockIfNotNull(loadedFile);
     loadedFile = LoadFileToHeapAndStoreCache(0xeb07);
     GX_LoadBGPltt(loadedFile, 96, 416);
@@ -79,7 +79,7 @@ s32 UnkStruct_020f53e4::TryInitOnCreate() {
     reg_G2S_DB_BG3OFS = 0;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x208;
     loadedFile = LoadFileToHeapAndStoreCache(0xeb03);
-    func_02067258(loadedFile, (u16 *) G2S_GetBG3CharPtr());
+    func_02067258(loadedFile, G2S_GetBG3CharPtr());
     FreeBlockIfNotNull(loadedFile);
     loadedFile = LoadFileToHeapAndStoreCache(0xeb04);
     GXS_LoadBGPltt(loadedFile, 96, 416);
@@ -373,7 +373,7 @@ const s32 *gRectangleStartByPlayerCount[5] = {gRectangleStartTwoPlayers, gRectan
 const s32 *gRectangleStartRowsYByPlayerCount[5] = {gRectangleStartRowsYTwoPlayers, gRectangleStartRowsYTwoPlayers,
                                                    gRectangleStartRowsYTwoPlayers, gRectangleStartRowsYThreePlayers,
                                                    gRectangleStartRowsYFourPlayers};
-Unk02118e0c data_ov129_0211ab44 = {(void *) func_ov129_020f97ec, 0x1720172, 1, 7, data_ov129_0211aad4};
+Unk02118e0c data_ov129_0211ab44 = {func_ov129_020f97ec, 0x1720172, 1, 7, data_ov129_0211aad4};
 
 const u8 gMultiShotGroundImages[4] = {1, 2, 3, 4};
 const u8 gMultiRunnerReverseImagesFromLeft[4] = {4, 5, 6, 0};

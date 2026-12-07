@@ -1387,7 +1387,7 @@ BOOL UnkStruct_021526e0::IsOutsideView() {
     viewRect.mUnk_08 = mViewBoundsSize.mUnk_04 << 11;
     viewRect.mUnk_0c = mViewBoundsSize.mUnk_08 << 11;
     mIsHidden = 0;
-    if (func_0200ae9c((Unk0200ace4 *) &mPos, &viewRect, (s8) gCurrentSlot) != 0) {
+    if (func_0200ae9c(&mPos, &viewRect, (s8) gCurrentSlot) != 0) {
         mIsHidden = 1;
         return 0;
     }

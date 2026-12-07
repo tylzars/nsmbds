@@ -43,7 +43,7 @@ BOOL UnkStruct_020d4968::func_ov009_020d48d8(u8 a, s32 b) {
     return TRUE;
 }
 
-void UnkStruct_020d4968::func_ov009_020d4870(Unk02018e74A *a) {
+void UnkStruct_020d4968::func_ov009_020d4870(UnkStruct_02039208 *a) {
     mUnk_004.mUnk_3c3 = mUnk_004.mUnk_3c3 & ~0x10;
     mUnk_004.func_ov011_0212d154(&data_0208b6e8, a, mUnk_3c8[1], 0, gMaterialDiffuse, gMaterialAmbient, 0);
 }

@@ -260,7 +260,7 @@ void func_ov008_020e23fc(s32 a, s32 b) {
     data_ov008_020f15d0.func_020146d0(data_ov008_020f15c0, &v1[0]);
 }
 
-UnkStruct_020ee2dc *func_ov008_020e236c(void) {
+Process *func_ov008_020e236c(void) {
     return new UnkStruct_020ee2dc();
 }
 

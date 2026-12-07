@@ -256,7 +256,7 @@ const s32 gMultiFallRowExtent[6] = {0x10, 0x10, 0x10, 0x18, 0x18, 0x18};
 const s32 gMultiSeekRowY[6] = {-0xa8, -0x6c, -0x30, 0x30, 0x70, 0xb0};
 const s32 gPlayerColumnStartSpacingXByCount[10] = {0, 0, 0x80, 0x80, 0x50, 0x60, 0x30, 0x50, 0x20, 0x40};
 s32 data_ov129_02119b38[2] = {0x2d, 0x2f};
-Unk02118e0c data_ov129_02119ba0 = {(void *) func_ov129_020deec4, 0x16d016d, 1, 0xb, data_ov129_02119b38};
+Unk02118e0c data_ov129_02119ba0 = {func_ov129_020deec4, 0x16d016d, 1, 0xb, data_ov129_02119b38};
 
 void UnkStruct_020def04::StartRankMessage() {
     mUnk_23ff = 0;
@@ -307,13 +307,13 @@ s32 UnkStruct_020dbc74::TryInitOnCreate() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 3;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
     void *topCharFile = LoadFileToHeapAndStoreCache(0xed06);
-    func_02067258(topCharFile, (u16 *) ((u8 *) G2_GetBG3CharPtr() + 0x4000));
+    func_02067258(topCharFile, (u8 *) G2_GetBG3CharPtr() + 0x4000);
     FreeBlockIfNotNull(topCharFile);
     void *topPaletteFile = LoadFileToHeapAndStoreCache(0xed01);
     GX_LoadBGPltt(topPaletteFile, 288, 224);
     FreeBlockIfNotNull(topPaletteFile);
     void *topScreenFile = LoadFileToHeapAndStoreCache(0xed02);
-    func_02067258(topScreenFile, (u16 *) G2_GetBG3ScrPtr());
+    func_02067258(topScreenFile, G2_GetBG3ScrPtr());
     FreeBlockIfNotNull(topScreenFile);
     void *objCharFile = LoadFileToHeapAndStoreCache(0xed03);
     void *objPaletteFile = LoadFileToHeapAndStoreCache(0xed04);
@@ -323,13 +323,13 @@ s32 UnkStruct_020dbc74::TryInitOnCreate() {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x1210;
     void *subCharFile = LoadFileToHeapAndStoreCache(0xed06);
-    func_02067258(subCharFile, (u16 *) ((u8 *) G2S_GetBG3CharPtr() + 0x4000));
+    func_02067258(subCharFile, (u8 *) G2S_GetBG3CharPtr() + 0x4000);
     FreeBlockIfNotNull(subCharFile);
     void *subPaletteFile = LoadFileToHeapAndStoreCache(0xed01);
     GXS_LoadBGPltt(subPaletteFile, 288, 224);
     FreeBlockIfNotNull(subPaletteFile);
     void *subScreenFile = LoadFileToHeapAndStoreCache(0xed00);
-    func_02067258(subScreenFile, (u16 *) G2S_GetBG3ScrPtr());
+    func_02067258(subScreenFile, G2S_GetBG3ScrPtr());
     FreeBlockIfNotNull(subScreenFile);
     data_0208b590 |= 4;
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~3;
@@ -340,7 +340,7 @@ s32 UnkStruct_020dbc74::TryInitOnCreate() {
     reg_G2S_DB_BG0OFS = 0;
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x1610;
     void *passScreenFile = LoadFileToHeapAndStoreCache(0xed05);
-    func_02067258(passScreenFile, (u16 *) G2S_GetBG0ScrPtr());
+    func_02067258(passScreenFile, G2S_GetBG0ScrPtr());
     FreeBlockIfNotNull(passScreenFile);
     func_02067258(objCharFile, (u16 *) 0x6600000);
     GXS_LoadOBJPltt(objPaletteFile, 0, 256);

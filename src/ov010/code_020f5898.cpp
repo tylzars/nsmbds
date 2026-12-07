@@ -241,7 +241,7 @@ void ResetTextureMatrix(void) {
     reg_G3_MTX_MODE = 2;
 }
 
-Unk0204c9a4W data_ov010_021271dc = {{(Process * (*) (void) ) func_ov010_020f5d1c, 0x10c, 0x9d}, 0};
+Unk0204c9a4W data_ov010_021271dc = {{func_ov010_020f5d1c, 0x10c, 0x9d}, 0};
 
 void UnkStruct_02039208::SetTranslateScaleRotZTwoSidedAttr(UnkStruct_02039208 *scale, u16 angle) {
     s32 translateDepth = z;
@@ -304,7 +304,7 @@ void SetTexImageParamAndPlttBase(TextureParams *textureParams) {
     reg_G3_TEXPLTT_BASE = textureParams->mTexPlttBase;
 }
 
-UnkStruct_021271f0 *func_ov010_020f5d1c(void) {
+Process *func_ov010_020f5d1c(void) {
     return new UnkStruct_021271f0;
 }
 

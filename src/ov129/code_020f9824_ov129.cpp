@@ -42,7 +42,7 @@ s32 UnkStruct_020f9824::TryInitOnCreate() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
     void *fileBlock = LoadFileToHeapAndStoreCache(0xde01);
-    func_02067258(fileBlock, (u16 *) ((u8 *) G2_GetBG3CharPtr() + 0x4000));
+    func_02067258(fileBlock, (u8 *) G2_GetBG3CharPtr() + 0x4000);
     FreeBlockIfNotNull(fileBlock);
     fileBlock = LoadFileToHeapAndStoreCache(0xde02);
     GX_LoadBGPltt(fileBlock, 416, 96);
@@ -70,7 +70,7 @@ s32 UnkStruct_020f9824::TryInitOnCreate() {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x210;
     fileBlock = LoadFileToHeapAndStoreCache(0xde01);
-    func_02067258(fileBlock, (u16 *) ((u8 *) G2S_GetBG3CharPtr() + 0x4000));
+    func_02067258(fileBlock, (u8 *) G2S_GetBG3CharPtr() + 0x4000);
     FreeBlockIfNotNull(fileBlock);
     fileBlock = LoadFileToHeapAndStoreCache(0xde02);
     GXS_LoadBGPltt(fileBlock, 416, 96);
@@ -1191,7 +1191,7 @@ void UnkStruct_020f9824::AdvanceAlternatingOffsetThenScroll() {
 
 u8 data_ov129_0211ad18[16] = {0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 1};
 u8 data_ov129_0211ad08[16] = {1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1};
-Unk02118e0c data_ov129_0211ad68 = {(void *) func_ov129_020fc6d8, 0x1770177, 2, 5, data_ov129_0211abf4};
+Unk02118e0c data_ov129_0211ad68 = {func_ov129_020fc6d8, 0x1770177, 2, 5, data_ov129_0211abf4};
 s32 data_ov129_0211adac[6] = {0x500f5, 0x2079, 0x41f800f8, 0x207a, 0x1f500f5, -0xdf67};
 void *gMultiParticleEntries[8] = {data_ov129_0211b01c, data_ov129_0211af3c, data_ov129_0211af64, data_ov129_0211ad48,
                                   data_ov129_0211af8c, data_ov129_0211adac, data_ov129_0211ad58, data_ov129_0211ac84};

@@ -124,8 +124,8 @@ BOOL ModelProjectile::AdvanceFourthKind() {
             reverseDirection[1] = -unitVelocity.y;
             reverseDirection[2] = -unitVelocity.z;
             emitterPos.func_ov010_02105640_inline(mPos.x, mPos.y, mPos.z);
-            mUnk_8c = KeepOrCreateSecondEmitterEntry(mUnk_8c, 0x14, emitterPos, reverseDirection, 0, 0,
-                                                     (s32 *) GetEmitterKeeper());
+            mUnk_8c =
+                KeepOrCreateSecondEmitterEntry(mUnk_8c, 0x14, emitterPos, reverseDirection, 0, 0, GetEmitterKeeper());
             emitterPos.func_ov010_02105640_inline(mPos.x, mPos.y, mPos.z);
             mUnk_90 = KeepOrCreateSecondEmitterEntry(mUnk_90, 0x15, emitterPos, reverseDirection, 0, 0, 0);
         }
@@ -176,9 +176,9 @@ BOOL ModelProjectile::ApplyFourthKindContact() {
 }
 
 s32 ModelProjectile::ClassifyContact() {
-    u32 contactBits = gModelProjectileContact.func_ov000_020a9090(
-        &mPos, &mVelocity, (s8 *) &mUnk_b0, (Unk0216c014 *) &data_ov010_02121e5c, (Unk0216c014 *) &data_ov010_02121e50,
-        (Unk0216c014 *) &data_ov010_02121e44, &gModelProjectilePlacement, 0);
+    u32 contactBits = gModelProjectileContact.func_ov000_020a9090(&mPos, &mVelocity, &mUnk_b0, &data_ov010_02121e5c,
+                                                                  &data_ov010_02121e50, &data_ov010_02121e44,
+                                                                  &gModelProjectilePlacement, 0);
     if ((contactBits & 0x1f40) != 0) {
         return 1;
     }

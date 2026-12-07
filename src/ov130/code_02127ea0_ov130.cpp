@@ -7,7 +7,7 @@ inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
 inline UnkStruct_02126a38::~UnkStruct_02126a38() {}
 
-UnkStruct_021389d0 *func_ov130_0212804c(void) {
+Process *func_ov130_0212804c(void) {
     return new UnkStruct_021389d0();
 }
 
@@ -49,7 +49,7 @@ void UnkStruct_021389d0::RequestEntryScene(s32 a) {
     mUnk_64 = 0;
 }
 
-Unk0204c9a4V data_ov130_02138954 = {(Process * (*) (void) ) func_ov130_0212804c, 0x149, 0x149};
+Unk0204c9a4V data_ov130_02138954 = {func_ov130_0212804c, 0x149, 0x149};
 
 char *data_ov130_02138980[5] = {"1P MODE", "MULTIBOOT VS MENU MODE", "ROM VS MENU MODE - PARENT", "ROM VS CHILD",
                                 "ROM VS FAKE CHILD"};

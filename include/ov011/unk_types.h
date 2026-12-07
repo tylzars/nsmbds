@@ -66,7 +66,7 @@ public:
     BOOL func_ov011_0212d710();
     void func_ov011_0212d6c0(NNSG3dSbcCallBackFunc a);
     void func_ov011_0212d6a0(void *a);
-    void func_ov011_0212d154(MtxFx43 *a, Unk02018e74A *b, u32 c, BOOL d, u32 e, u32 f, BOOL g);
+    void func_ov011_0212d154(MtxFx43 *a, UnkStruct_02039208 *b, u32 c, BOOL d, u32 e, u32 f, BOOL g);
     void func_ov011_0212d140(UnkStruct_02019948 *a);
     void func_ov011_0212d12c(UnkStruct_02019948 *a);
     void func_ov011_0212d118(UnkStruct_02019948 *a);

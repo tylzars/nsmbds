@@ -158,7 +158,7 @@ s32 UnkStruct_020e6064::TryInitOnCreate() {
     reg_G2_BG3OFS = 0;
     reg_G2_BG3CNT = reg_G2_BG3CNT & 0x43 | 0x1210;
     a = LoadFileToHeapAndStoreCache(0xeb06);
-    func_02067258((const u8 *) a, (u16 *) G2_GetBG3CharPtr());
+    func_02067258((const u8 *) a, G2_GetBG3CharPtr());
     const u16 *data_ov128_020ffcc4[2] = {data_ov128_020fba64, data_ov128_020fba74};
     FreeBlockIfNotNull(a);
     a = LoadFileToHeapAndStoreCache(0xeb07);
@@ -191,7 +191,7 @@ s32 UnkStruct_020e6064::TryInitOnCreate() {
     reg_G2S_DB_BG3OFS = 0;
     reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & 0x43 | 0x208;
     a = LoadFileToHeapAndStoreCache(0xeb03);
-    func_02067258((const u8 *) a, (u16 *) G2S_GetBG3CharPtr());
+    func_02067258((const u8 *) a, G2S_GetBG3CharPtr());
     FreeBlockIfNotNull(a);
     a = LoadFileToHeapAndStoreCache(0xeb04);
     GXS_LoadBGPltt(a, 96, 416);

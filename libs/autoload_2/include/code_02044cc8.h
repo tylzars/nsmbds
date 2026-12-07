@@ -108,7 +108,7 @@ void LockHeap(Heap *self);
 Heap *CreateFrameHeap(s32 a, Heap *b);
 Heap *CreateFrameHeapEx(s32 a, Heap *b, s32 c);
 Heap *CreateExpHeap(s32 a, Heap *b);
-void *CreateExpHeapInBlock(void *block, s32 size);
+Heap *CreateExpHeapInBlock(void *block, s32 size);
 Heap *func_02045478(Heap *self);
 Heap *func_020454a0(Heap *self);
 Heap *func_020454c0(Heap *self);

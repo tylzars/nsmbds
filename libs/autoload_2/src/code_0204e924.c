@@ -116,7 +116,7 @@ void func_0204f20c(u8 *a) {
     NNS_SndArcPlayerSetup(0);
     p = data_0208fd48;
     for (i = 0; i < 16; i++, p++) {
-        MIi_CpuClear32(0, (u32 *)p, 20);
+        MIi_CpuClear32(0, p, 20);
         NNS_SndHandleInit(&p->mUnk_00);
     }
     data_0208fba4 = 1;
@@ -179,12 +179,12 @@ void func_0204ef5c(void) {
     handles = (u32 *) data_0208fc08;
     MIi_CpuClear32(0, handles, 16);
     NNS_SndHandleInit((NNSSndHandle *) handles);
-    MIi_CpuClear32(0, (u32 *) &data_0208fc18, 16);
+    MIi_CpuClear32(0, &data_0208fc18, 16);
     NNS_SndHandleInit(&data_0208fc18.mUnk_00);
     if (data_0208fba8 == 0) {
         p = data_0208fd48;
         for (i = 0; i < 16; i++, p++) {
-            MIi_CpuClear32(0, (u32 *)p, 20);
+            MIi_CpuClear32(0, p, 20);
             NNS_SndHandleInit(&p->mUnk_00);
         }
     }

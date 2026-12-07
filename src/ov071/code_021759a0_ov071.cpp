@@ -155,7 +155,7 @@ BOOL BalloonTeresa::func_ov071_02177128() {
     v1.mUnk_04 = mBoundsOffset.mUnk_08 << 12;
     v1.mUnk_08 = mViewBoundsSize.mUnk_04 << 11;
     v1.mUnk_0c = mViewBoundsSize.mUnk_08 << 11;
-    return func_0200ae9c((Unk0200ace4 *) &mPos, &v1, (s8) gCurrentSlot) != 0;
+    return func_0200ae9c(&mPos, &v1, (s8) gCurrentSlot) != 0;
 }
 
 BOOL BalloonTeresa::func_ov071_021770a0() {
@@ -837,8 +837,7 @@ s32 BalloonTeresa::DrawObject() {
         v8.mUnk_00 = 0;
         v8.mCenterY = 0;
         v5 |= v6;
-        AddMainOamEntriesScrolled(data_ov054_0216fb34[mUnk_59e], v3.x, v3.y, v5, 0, 3, &v7, *(u16 *) &mRotation.mUnk_04,
-                                  &v8, 0);
+        AddMainOamEntriesScrolled(data_ov054_0216fb34[mUnk_59e], v3.x, v3.y, v5, 0, 3, &v7, mRotation.mUnk_04, &v8, 0);
     }
     return 1;
 }

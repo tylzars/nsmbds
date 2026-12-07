@@ -894,7 +894,7 @@ BOOL UnkStruct_0217c6b8::AdvanceNormalState() {
     a.mUnk_04 = mBoundsOffset.mUnk_08 << 12;
     a.mUnk_08 = mEndBoundsSize.mUnk_04 << 11;
     a.mUnk_0c = mEndBoundsSize.mUnk_08 << 11;
-    if (func_0200ae9c((Unk0200ace4 *) &mPos, &a, 0) != 0) {
+    if (func_0200ae9c(&mPos, &a, 0) != 0) {
         RequestEndAndAdjustEntry(mDefeated);
     }
     return TRUE;

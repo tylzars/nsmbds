@@ -215,7 +215,7 @@ WMMpRecvData *WM_ReadMPData(WMMpRecvHeader *header, u32 aid) {
         i++;
         c = *((volatile u16 *) (&header->mLength));
         d = *((WMMpRecvData *volatile *) (&arr[i - 1]));
-        arr[i] = (WMMpRecvData *) (c + (u32) ((u8 *) d));
+        arr[i] = (WMMpRecvData *) (c + (u32) d);
     } while (i < header->mCount);
     return 0;
 }

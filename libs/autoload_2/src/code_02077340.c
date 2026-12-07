@@ -88,7 +88,7 @@ s32 MB_Init(u32 buffer, MBUserInfo *user, u32 ggid, u32 tgid, u32 dmaNo) {
     WM_DMA_NO = dmaNo;
     p_mbi_param = f;
     data_0209804c = g;
-    MIi_CpuClear32(0, (u32 *)f, 0x1e00);
+    MIi_CpuClear32(0, f, 0x1e00);
     MIi_CpuClear16(0, g, 0x1340);
     m = f->mUnk_530;
     for (i = 0; i < user->mNameLength; i++) {
@@ -426,7 +426,7 @@ u32 MBi_ReadIconInfo(const u8 *path, void *buffer, s32 isLarge) {
 
     e = isLarge != 0 ? 0x200 : 0x20;
     if (isLarge != 0) {
-        buffer = (u8 *) buffer + 32;
+        buffer = buffer + 32;
     }
     if (path == 0) {
         return 0;
@@ -594,7 +594,7 @@ void MBi_SendFixedBeacon(u32 ggid, u16 tgid, u32 attr) {
     data_02097f00.mUnk_04b = mbss.mUnk_04->mUnk_4b5;
     data_02097f00.mUnk_07 = mbss.mUnk_11++;
     data_02097f00.mUnk_08 = 0;
-    data_02097f00.mUnk_08 = MBi_calc_cksum((const u16 *) &data_02097f00.mUnk_08, 0x68);
+    data_02097f00.mUnk_08 = MBi_calc_cksum(&data_02097f00.mUnk_08, 0x68);
     mbss.mUnk_0f++;
     if (mbss.mUnk_0f < mbss.mUnk_10) {
         mbss.mUnk_08 += 0x62;
@@ -659,7 +659,7 @@ void MBi_SendVolatBeacon(u32 ggid, u16 tgid, u32 attr) {
         ((Unk02097f10 *) data_02097f00.mUnk_10)[d].mUnk_00 &= ~0xf0;
     }
     data_02097f00.mUnk_08 = 0;
-    data_02097f00.mUnk_08 = MBi_calc_cksum((const u16 *) &data_02097f00.mUnk_08, 0x68);
+    data_02097f00.mUnk_08 = MBi_calc_cksum(&data_02097f00.mUnk_08, 0x68);
     if (mbss.mUnk_04->mUnk_4b0 == mbss.mUnk_04->mUnk_35a) {
         mbss.mUnk_0c = 1;
     }
@@ -684,7 +684,7 @@ u32 MB_RecvGameInfoBeacon(u32 a, u16 b, void *c) {
     e = (Unk02097ed8 *) (&data_02097fd0);
     c = &data_02097f80;
     brecvBuffp = &data_02097fd0;
-    if (MBi_calc_cksum((const u16 *) &e->mUnk_08, 0x68) != 0) {
+    if (MBi_calc_cksum(&e->mUnk_08, 0x68) != 0) {
         return 0;
     }
     d = MBi_GetStoreElement(c, (void (*)(s32, void *, s32)) a);

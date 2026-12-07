@@ -184,8 +184,8 @@ BOOL WaterlandUzu::func_ov087_0217ed44(s32 a) {
             mCollider.func_ov000_020a46bc();
         } else {
             if (v1 == 1) {
-                s32 v2 = func_0200ae9c((Unk0200ace4 *) &mPos, &data_ov087_0217f5d0, 0);
-                s32 v3 = func_0200ae9c((Unk0200ace4 *) &mPos, &data_ov087_0217f5d0, 1);
+                s32 v2 = func_0200ae9c(&mPos, &data_ov087_0217f5d0, 0);
+                s32 v3 = func_0200ae9c(&mPos, &data_ov087_0217f5d0, 1);
                 if (v2 == 0 || v3 == 0) {
                     mCurrentFuncStep = mCurrentFuncStep + 1;
                 }

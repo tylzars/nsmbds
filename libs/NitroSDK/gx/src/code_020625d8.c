@@ -55,7 +55,7 @@ void G3X_Reset(void) {
 
 // Writes 128 zero words to the geometry FIFO, then waits for the geometry engine.
 void G3X_ClearFifo(void) {
-    GXi_NopClearFifo128_((void *) &reg_G3X_GXFIFO);
+    GXi_NopClearFifo128_(&reg_G3X_GXFIFO);
     while (reg_G3X_GXSTAT & 0x8000000) {
     }
 }

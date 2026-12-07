@@ -67,7 +67,7 @@ char data_ov002_020cd238[] = "KINO3";
 char data_ov002_020cd268[] = "ENTRY";
 
 static inline u32 func_ov002_020cc514_inline(void) {
-    return ((vu16 *) gRepeatBits)[0];
+    return (gRepeatBits)[0];
 }
 
 Process *func_ov002_020cd0e8(void) {

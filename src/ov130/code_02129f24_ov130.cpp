@@ -57,7 +57,7 @@ static inline u32 func_02022890_inline(u32 a, u32 b, s32 c, s32 d, s32 e) {
 
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
-UnkStruct_02138bc8 *func_ov130_0212d688(void) {
+Process *func_ov130_0212d688(void) {
     return new UnkStruct_02138bc8();
 }
 
@@ -1364,7 +1364,7 @@ u8 data_ov130_02138b44[2] = {0x8c, 0xc9};
 
 u8 gOffsetY[4] = {0x00, 0x48, 0x3c, 0x30};
 
-Unk0204c9a4V data_ov130_02138b58 = {(Process * (*) (void) ) func_ov130_0212d688, 0x14f, 0x14f};
+Unk0204c9a4V data_ov130_02138b58 = {func_ov130_0212d688, 0x14f, 0x14f};
 
 u8 data_ov130_02138b40[2] = {0x8a, 0xc7};
 

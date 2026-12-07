@@ -981,7 +981,7 @@ BOOL UnkStruct_02178b04::IsOutsideView() {
         v1.mUnk_04 = data_ov066_021788e8[0].mUnk_04;
         v1.mUnk_08 = data_ov066_021788e8[0].mUnk_08;
         v1.mUnk_0c = data_ov066_021788e8[0].mUnk_0c;
-        if (func_0200ae9c((Unk0200ace4 *) &mPos, &v1, gCurrentSlot) != 0) {
+        if (func_0200ae9c(&mPos, &v1, gCurrentSlot) != 0) {
             mUnk_5de = mUnk_5de | 1;
         }
     }
@@ -999,7 +999,7 @@ BOOL UnkStruct_02178b04::IsOutsideView() {
             v2.y = mPos.y;
             v2.z = mPos.z;
         }
-        if (func_0200ae9c((Unk0200ace4 *) &v2, &v1, gCurrentSlot) != 0) {
+        if (func_0200ae9c(&v2, &v1, gCurrentSlot) != 0) {
             mUnk_5de = mUnk_5de | 2;
         }
     }

@@ -844,7 +844,7 @@ s32 Chorotank::TryInitOnCreate() {
     mBodyColliderBounds[0].mUnk_04 = mBodyPos[0].y + mBodyColliderHalfSizes[0].mUnk_08;
     mBodyColliderBounds[0].mUnk_08 = mBodyPos[0].x + mBodyColliderHalfSizes[0].mUnk_04;
     mBodyColliderBounds[0].mUnk_0c = mBodyPos[0].y - mBodyColliderHalfSizes[0].mUnk_08;
-    mBodyColliderBounds[0].mUnk_10 = (void *) ResolveBodyTopContact;
+    mBodyColliderBounds[0].mUnk_10 = ResolveBodyTopContact;
     mBodyColliderBounds[0].mUnk_14 = (Unk020abcfcFn) ExplodeBombheiOnContact;
     mBodyColliderBounds[0].mUnk_18 = (Unk020abcfcFn) ResolveFirstBodyContact;
     mBodyColliders[0].func_ov000_020ab7b8(this, &mBodyColliderBounds[0], 0, 0, &mScale);
@@ -855,7 +855,7 @@ s32 Chorotank::TryInitOnCreate() {
     mShotColliderBounds[0].mUnk_04 = mShotNodeOffsets[0].y + mShotColliderHalfSizes[0].mUnk_08;
     mShotColliderBounds[0].mUnk_08 = mShotNodeOffsets[0].x + mShotColliderHalfSizes[0].mUnk_04;
     mShotColliderBounds[0].mUnk_0c = mShotNodeOffsets[0].y - mShotColliderHalfSizes[0].mUnk_08;
-    mShotColliderBounds[0].mUnk_10 = (void *) ResolveBodyTopContact;
+    mShotColliderBounds[0].mUnk_10 = ResolveBodyTopContact;
     mShotColliderBounds[0].mUnk_14 = (Unk020abcfcFn) ExplodeBombheiOnContact;
     mShotColliderBounds[0].mUnk_18 = (Unk020abcfcFn) ResolveFirstShotColliderContact;
     mShotColliders[0].func_ov000_020ab7b8(this, &mShotColliderBounds[0], 0, 0, &mScale);
@@ -1218,7 +1218,7 @@ void Chorotank::AdvanceBodyActivate(s32 a) {
         mBodyColliderBounds[a].mUnk_04 = mBodyPos[a].y + mBodyColliderHalfSizes[a].mUnk_08;
         mBodyColliderBounds[a].mUnk_08 = mBodyPos[a].x + mBodyColliderHalfSizes[a].mUnk_04;
         mBodyColliderBounds[a].mUnk_0c = mBodyPos[a].y - mBodyColliderHalfSizes[a].mUnk_08;
-        mBodyColliderBounds[a].mUnk_10 = (void *) ResolveBodyTopContact;
+        mBodyColliderBounds[a].mUnk_10 = ResolveBodyTopContact;
         mBodyColliderBounds[a].mUnk_14 = (Unk020abcfcFn) ExplodeBombheiOnContact;
         mBodyColliderBounds[a].mUnk_18 = (Unk020abcfcFn) data_ov019_02137440[a];
         mBodyColliders[a].func_ov000_020ab7b8(this, &mBodyColliderBounds[a], 0, 0, &mScale);
@@ -1229,7 +1229,7 @@ void Chorotank::AdvanceBodyActivate(s32 a) {
         mShotColliderBounds[a].mUnk_04 = mShotNodeOffsets[a].y + mShotColliderHalfSizes[a].mUnk_08;
         mShotColliderBounds[a].mUnk_08 = mShotNodeOffsets[a].x + mShotColliderHalfSizes[a].mUnk_04;
         mShotColliderBounds[a].mUnk_0c = mShotNodeOffsets[a].y - mShotColliderHalfSizes[a].mUnk_08;
-        mShotColliderBounds[a].mUnk_10 = (void *) ResolveBodyTopContact;
+        mShotColliderBounds[a].mUnk_10 = ResolveBodyTopContact;
         mShotColliderBounds[a].mUnk_14 = (Unk020abcfcFn) ExplodeBombheiOnContact;
         mShotColliderBounds[a].mUnk_18 = (Unk020abcfcFn) data_ov019_0213744c[a];
         mShotColliders[a].func_ov000_020ab7b8(this, &mShotColliderBounds[a], 0, 0, &mScale);

@@ -32,13 +32,13 @@ s32 WBTi_SwitchNextCommand(Unk02072230 *a, void *b, s32 unused) {
     t = GetRequestId();
     switch (*q) {
     case 2:
-        MIi_CpuCopy32((const u32 *)q, (u32 *)a, 0x9c);
+        MIi_CpuCopy32(q, a, 0x9c);
         a->mUnk_0c = t;
         r = WBT_GetOwnPacketLength();
         r = WriteBlockCountRequestPacket(b, a->mUnk_08, a->mUnk_0c, r, WBT_GetPeerPacketLength());
         break;
     case 6:
-        MIi_CpuCopy32((const u32 *)q, (u32 *)a, 0x9c);
+        MIi_CpuCopy32(q, a, 0x9c);
         a->mUnk_0c = t;
         p = a->mUnk_1f8;
         for (i = 0; i < 16; i++, p++) {
@@ -53,7 +53,7 @@ s32 WBTi_SwitchNextCommand(Unk02072230 *a, void *b, s32 unused) {
         }
         break;
     case 4:
-        MIi_CpuCopy32((const u32 *)q, (u32 *)a, 0x9c);
+        MIi_CpuCopy32(q, a, 0x9c);
         a->mUnk_0c = t;
         p = a->mUnk_1f8;
         for (i = 0; i < 16; i++, p++) {
@@ -68,7 +68,7 @@ s32 WBTi_SwitchNextCommand(Unk02072230 *a, void *b, s32 unused) {
         }
         break;
     case 10:
-        MIi_CpuCopy32((const u32 *)q, (u32 *)a, 0x9c);
+        MIi_CpuCopy32(q, a, 0x9c);
         a->mUnk_0c = t;
         r = WriteBytesPacket(b, a->mUnk_08, a->mUnk_0c, &a->mUnk_14, a->mUnk_1c_b.mUnk_1d);
         break;
