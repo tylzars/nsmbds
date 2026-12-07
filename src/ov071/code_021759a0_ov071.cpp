@@ -30,11 +30,12 @@ static inline BOOL func_ov071_021772e4_inline(ReactiveObject *a) {
     return p->mInvulnerableTimer != 0 || p->mUnk_7c1 != 0;
 }
 
-const s16 gRotationLimitSlow[] = {0x2000, -0x2000};
-const s16 gRotationLimitFast[] = {0x2000, -0x2000};
-const s16 gRotationPerCallFast[] = {0x400, -0x400};
 const s16 gRotationPerCallSlow[] = {0x100, -0x100};
+const s16 gRotationLimitSlow[] = {0x2000, -0x2000};
+const s16 gRotationPerCallFast[] = {0x400, -0x400};
+const s16 gRotationLimitFast[] = {0x2000, -0x2000};
 const u16 gImageSequenceNormal[] = {0, 1, 2, 1};
+Unk02179398Fn data_ov071_021799a8 = &BalloonTeresa::AdvanceApproachSlotObject;
 const u16 gImageSequenceRotate[] = {4, 5, 6, 0, 6, 5, 4, 0};
 const ColliderParams data_ov071_02179154 = {0, 0x7000, 0x12000, 0x12000, 4, 0, 0x83, 4, 0, func_ov000_02098c78};
 const s32 gTargetOffsetByIndex[] = {0, 0x8000, 0x10000, -0x8000, 0xc000, -0x10000, 0x8000, -0x4000};
@@ -44,9 +45,10 @@ const s32 gAccelPerCallHorizontalDiagonal[] = {0x20, -0x20, 0x80, -0x80, 0xc0, -
 const s32 gMaxSpeedHorizontal[] = {0xa00, -0xa00, 0x1400, -0x1400, 0x1000, -0x1000, 0x1000, -0x1000, 0x600, -0x600};
 const s32 gMaxSpeedHorizontalDiagonal[] = {0xa00, -0xa00, 0x1400, -0x1400, 0xc00, -0xc00, 0xc00, -0xc00, 0x600, -0x600};
 const s32 gAccelPerCallVertical[] = {0x20, -0x20, 0x80, -0x80, 0x40, -0x40, 0x100, -0x100, 0x20, -0x20};
-
 ProcessKindRecord data_ov071_02179378 = {{func_ov071_0217752c, 0x29, 0x37}, func_ov071_02177468};
 ProcessKindRecord data_ov071_02179384 = {{func_ov071_021774c8, 0x2a, 0x38}, LoadBalloonTeresaFiles};
+Unk02179398Fn data_ov071_021799b0 = &BalloonTeresa::AdvanceShrinkOnFlag;
+Unk02179398Fn data_ov071_021799a0 = &BalloonTeresa::AdvanceGrowWhileApproaching;
 
 Process *func_ov071_0217752c(void) {
     return new BalloonTeresa;
@@ -845,20 +847,3 @@ s32 BalloonTeresa::DrawObject() {
     return 1;
 }
 
-static inline Unk02179398Fn func_ov071_02176298_inline();
-
-static inline Unk02179398Fn func_ov071_021763ac_inline() {
-    return &BalloonTeresa::AdvanceApproachSlotObject;
-}
-
-static inline Unk02179398Fn func_ov071_02176184_inline() {
-    return &BalloonTeresa::AdvanceGrowWhileApproaching;
-}
-
-Unk02179398Fn data_ov071_021799a8 = func_ov071_021763ac_inline();
-Unk02179398Fn data_ov071_021799b0 = func_ov071_02176298_inline();
-Unk02179398Fn data_ov071_021799a0 = func_ov071_02176184_inline();
-
-static inline Unk02179398Fn func_ov071_02176298_inline() {
-    return &BalloonTeresa::AdvanceShrinkOnFlag;
-}

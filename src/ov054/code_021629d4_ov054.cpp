@@ -20,66 +20,24 @@
 #include "code_02044cc8.h"
 #include "code_0205a094.h"
 
-static inline Unk02170144Fn func_ov054_021629d4_inline9() {
-    return &WYougan::func_ov054_02163f5c;
-}
-
-static inline Unk02170144Fn func_ov054_021629d4_inline7() {
-    return &WYougan::func_ov054_0216400c;
-}
-
-static inline Unk02170144Fn func_ov054_021629d4_inline5() {
-    return &WYougan::func_ov054_021636f0;
-}
-
-static inline Unk02170144Fn func_ov054_021629d4_inline8() {
-    return &WYougan::func_ov054_0216400c;
-}
-
-static inline Unk02170144Fn func_ov054_021629d4_inline6() {
-    return &WYougan::func_ov054_0216400c;
-}
-
-static inline Unk02170144Fn func_ov054_021629d4_inline2() {
-    return &WYougan::func_ov054_0216400c;
-}
-
-static inline Unk02170144Fn func_ov054_021629d4_inline3() {
-    return &WYougan::func_ov054_02163f5c;
-}
-
-static inline Unk02170144Fn func_ov054_021629d4_inline4() {
-    return &WYougan::func_ov054_0216400c;
-}
-
-static inline Unk02170144Fn func_ov054_021629d4_inline1() {
-    return &WYougan::func_ov054_0216400c;
-}
-
-ProcessKindRecord data_ov054_02170130 = {{func_ov054_021644ec, 0x79, 0x8c}, LoadWYouganNsbmdAndObjVramFiles};
-
-extern "C" const TileBoundsRecord data_ov054_0216c23c = {0x86002000, 0, -32768};
-extern "C" const s32 gSlotVelocityY[3] = {-3328, -4864, -6400};
 extern "C" const TileBoundsRecord data_ov054_0216c254 = {0x86002001, -49152, 0xb000, {-32768}};
-
-extern "C" const u8 gSlotVelocityIndices[3][10] = {
-    {8, 3, 6, 0, 4, 7, 2, 5, 9, 1}, {1, 5, 8, 6, 2, 0, 3, 9, 4, 7}, {4, 7, 1, 3, 2, 9, 5, 6, 0, 8}};
+ProcessKindRecord data_ov054_02170130 = {{func_ov054_021644ec, 0x79, 0x8c}, LoadWYouganNsbmdAndObjVramFiles};
 extern "C" const u8 gSlotKinds[100] __attribute__((aligned(4))) = {
     0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0,
     0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0,
     0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0};
+extern "C" const s32 gSlotVelocityY[3] = {-3328, -4864, -6400};
+extern "C" const s16 gSlotVelocityX[10] = {-2176, -896, -512, -128, 0x100, 0x280, 0x400, 0x800, 0x200, 0x80};
+extern "C" const u8 gSlotVelocityIndices[3][10] = {
+    {8, 3, 6, 0, 4, 7, 2, 5, 9, 1}, {1, 5, 8, 6, 2, 0, 3, 9, 4, 7}, {4, 7, 1, 3, 2, 9, 5, 6, 0, 8}};
 extern "C" const u16 gSlotOffsetX[60] = {0x80, 0xa0, 0x40, 0x70, 0xc0, 0x60, 0xb0, 0x30, 0x90, 0x50, 0xf0, 0x60,
                                          0x90, 0x50, 0xc0, 0x20, 0x80, 0xa0, 0x60, 0x70, 0x40, 0xe0, 0x50, 0xf0,
                                          0x70, 0xa0, 0x60, 0xb0, 0xd0, 0xc0, 0x30, 0xb0, 0x80, 0x10, 0xe0, 0x40,
                                          0x60, 0x90, 0x50, 0x20, 0x80, 0x40, 0xe0, 0xc0, 0x90, 0x30, 0x70, 0x60,
                                          0x20, 0x40, 0xb0, 0xa0, 0x60, 0xf0, 0x30, 0xd0, 0xe0, 0x60, 0x30, 0x10};
-
-extern "C" const s16 gSlotVelocityX[10] = {-2176, -896, -512, -128, 0x100, 0x280, 0x400, 0x800, 0x200, 0x80};
+extern "C" const TileBoundsRecord data_ov054_0216c23c = {0x86002000, 0, -32768};
 
 inline Vector::Vector() {}
-
-const ColliderParams data_ov054_0216c278 = {0, 0,    0x6000, 0x6000, 9,
-                                            0, 0x93, 0,      0x8000, (Unk020a4820Fn) func_ov054_021634f4};
 
 static inline BOOL func_ov054_02162c44_inline(Unk02170144Fn *a, Unk02170144Fn b) {
     return *a == b;
@@ -112,7 +70,7 @@ BOOL WYougan::SetCurrentFunc(Unk02170144Fn a) {
 
 void WYougan::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFunc == 0) {
-        SetCurrentFunc(func_ov054_021629d4_inline2());
+        SetCurrentFunc(&WYougan::func_ov054_0216400c);
     }
     (this->*mCurrentFunc)();
 }
@@ -162,7 +120,7 @@ BOOL WYougan::func_ov054_0216400c() {
     } else if (mCurrentFuncStep != -1) {
         if (mPresentMask != 0 && mHiddenMask == 0xffff) {
             mPresentMask = 0;
-            SetCurrentFunc(func_ov054_021629d4_inline9());
+            SetCurrentFunc(&WYougan::func_ov054_02163f5c);
             return 1;
         }
         if (mTimer != 0) {
@@ -212,11 +170,14 @@ BOOL WYougan::func_ov054_02163f5c() {
     } else if (mCurrentFuncStep == -1) {
         data_ov000_020ca294--;
     } else if (mFirstTimer == 0) {
-        SetCurrentFunc(func_ov054_021629d4_inline5());
+        SetCurrentFunc(&WYougan::func_ov054_021636f0);
         return 1;
     }
     return 1;
 }
+
+const ColliderParams data_ov054_0216c278 = {0, 0,    0x6000, 0x6000, 9,
+                                            0, 0x93, 0,      0x8000, (Unk020a4820Fn) func_ov054_021634f4};
 
 void WYougan::SetupSlotAtOffset(s32 a) {
     SlotPlayer *v1 = GetObjectBySlot(mViewSlot);
@@ -452,7 +413,7 @@ s32 WYougan::TryInitOnCreate() {
     v2.mY = data_ov000_020caf38[v3].mUnk_0c;
     mPos.x = v2.mX + (mPos.x - v1.mX);
     mPos.y = -(v2.mY - (mPos.y + v1.mY));
-    SetCurrentFunc(func_ov054_021629d4_inline8());
+    SetCurrentFunc(&WYougan::func_ov054_0216400c);
     return 1;
 }
 
@@ -468,10 +429,10 @@ s32 WYougan::DrawObject() {
     PlaneVector v5;
     PlaneVector v6;
     s32 v7 = gCurrentSlot;
-    if (func_ov054_02162c44_inline(&mCurrentFunc, func_ov054_021629d4_inline3())) {
+    if (func_ov054_02162c44_inline(&mCurrentFunc, &WYougan::func_ov054_02163f5c)) {
         return 1;
     }
-    if (func_ov054_02162c44_inline(&mCurrentFunc, func_ov054_021629d4_inline4())) {
+    if (func_ov054_02162c44_inline(&mCurrentFunc, &WYougan::func_ov054_0216400c)) {
         v5.mX = data_ov000_020caf18[v7].mUnk_08;
         v5.mY = data_ov000_020caf38[v7].mUnk_08;
         v6.mX = data_ov000_020caf18[v7].mUnk_0c;
@@ -481,7 +442,7 @@ s32 WYougan::DrawObject() {
     for (i = 0; i < 10; i++) {
         u16 v13 = 1 << i;
         if ((u16) (mHiddenMask & v13) == 0) {
-            if (func_ov054_02162c44_inline(&mCurrentFunc, func_ov054_021629d4_inline6())) {
+            if (func_ov054_02162c44_inline(&mCurrentFunc, &WYougan::func_ov054_0216400c)) {
                 v4.mX = mSlotPositions[i].mX - v6.mX + v5.mX;
                 s32 k = mSlotPositions[i].mY;
                 v4.mY = -(v5.mY - (k + v6.mY));
@@ -546,13 +507,13 @@ void WYougan::func_ov054_02162c44(s32 a) {
     PlaneVector v3;
     s32 v5 = gCurrentSlot;
     v1.z = 0x200000;
-    if (func_ov054_02162c44_inline(&mCurrentFunc, func_ov054_021629d4_inline1())) {
+    if (func_ov054_02162c44_inline(&mCurrentFunc, &WYougan::func_ov054_0216400c)) {
         v2.mX = data_ov000_020caf18[v5].mUnk_08;
         v2.mY = data_ov000_020caf38[v5].mUnk_08;
         v3.mX = data_ov000_020caf18[v5].mUnk_0c;
         v3.mY = data_ov000_020caf38[v5].mUnk_0c;
     }
-    if (func_ov054_02162c44_inline(&mCurrentFunc, func_ov054_021629d4_inline7())) {
+    if (func_ov054_02162c44_inline(&mCurrentFunc, &WYougan::func_ov054_0216400c)) {
         v1.x = v2.mX + (mSlotPositions[a].mX - v3.mX);
         s32 k = mSlotPositions[a].mY;
         v1.y = -(v2.mY - (k + v3.mY));

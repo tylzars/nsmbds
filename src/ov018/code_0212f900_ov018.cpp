@@ -24,66 +24,6 @@
 #include "code_02044cc8.h"
 #include "code_02059220.h"
 
-static inline Unk0213250cFn func_ov018_0212f900_inline12() {
-    return &Bosspuku::AdvanceDefeatFog;
-}
-
-static inline Unk0213250cFn func_ov018_0212f900_inline8() {
-    return &Bosspuku::AdvanceMoveBetweenLimits;
-}
-
-static inline Unk0213250cFn func_ov018_0212f900_inline13() {
-    return &Bosspuku::AdvanceUntilBitSet;
-}
-
-static inline Unk0213250cFn func_ov018_0212f900_inline11() {
-    return &Bosspuku::AdvanceMoveBetweenLimits;
-}
-
-static inline Unk0213250cFn func_ov018_0212f900_inline1() {
-    return &Bosspuku::AdvanceJumpArc;
-}
-
-static inline Unk0213250cFn func_ov018_0212f900_inline9() {
-    return &Bosspuku::AdvanceDiveThenRise;
-}
-
-static inline Unk0213250cFn func_ov018_0212f900_inline15() {
-    return &Bosspuku::AdvanceDefeatFog;
-}
-
-static inline Unk0213250cFn func_ov018_0212f900_inline14() {
-    return &Bosspuku::AdvanceUntilBitSet;
-}
-
-static inline Unk0213250cFn func_ov018_0212f900_inline10() {
-    return &Bosspuku::AdvanceJumpArc;
-}
-
-static inline Unk0213250cFn func_ov018_0212f900_inline2() {
-    return &Bosspuku::AdvanceDefeatSquash;
-}
-
-static inline Unk0213250cFn func_ov018_0212f900_inline3() {
-    return &Bosspuku::AdvanceDefeatFog;
-}
-
-static inline Unk0213250cFn func_ov018_0212f900_inline4() {
-    return &Bosspuku::AdvanceDefeatFog;
-}
-
-static inline Unk0213250cFn func_ov018_0212f900_inline5() {
-    return &Bosspuku::AdvanceDefeatFog;
-}
-
-static inline Unk0213250cFn func_ov018_0212f900_inline6() {
-    return &Bosspuku::AdvanceDefeatSquash;
-}
-
-static inline Unk0213250cFn func_ov018_0212f900_inline7() {
-    return &Bosspuku::AdvanceDefeatFog;
-}
-
 static inline BOOL func_ov018_021318d8_inline(s32 a, s32 b) {
     return a == b;
 }
@@ -98,19 +38,14 @@ static inline BOOL func_ov018_0212fbd4_inline(Unk0213250cFn *a, Unk0213250cFn *b
 
 inline Vector::Vector() {}
 
-const u16 gBosspukuJumpVelocities[4] = {0x6000, 0x6200, 0x6400, 0x6800};
 const s32 gBosspukuKnockBackSpeed[2] = {0x2000, -0x2000};
-const s32 gBosspukuActionTimerMinimums[3] = {0x78, 0x3c, 0x1e};
-const TileBoundsRecord data_ov018_021323bc = {0, 0, -0x10000};
-const Vec3 gNodeOffset = {0, -0x4000, 0};
-const s32 gBosspukuScoreKindByDamageLevel[4] = {4, 5, 6, 6};
 const s32 gBosspukuMoveVelocityByLevel[3][2] = {{0x2800, -0x2800}, {0x3800, -0x3800}, {0x4800, -0x4800}};
 const ColliderParams gBosspukuColliderParams = {-0x4000, 0, 0x10000, 0xa000, 5, 0, 0x93, -2, 0, func_ov000_02098c78};
-const u8 gBosspukuActionOrders[8][4] = {{0, 2, 1, 3}, {1, 3, 2, 0}, {3, 2, 1, 0}, {2, 0, 3, 1},
-                                        {1, 3, 0, 2}, {2, 1, 0, 3}, {0, 2, 3, 1}, {3, 0, 1, 2}};
-const s32 gBosspukuFogStartAdjustments[11] = {-0x14, -0x14, -0x14, -0x14, -0xa, 0, 5, 0xa, 0xf, 0x14, 0x32};
-
+const s32 gBosspukuActionTimerMinimums[3] = {0x78, 0x3c, 0x1e};
+const u16 gBosspukuJumpVelocities[4] = {0x6000, 0x6200, 0x6400, 0x6800};
 ProcessKindRecord data_ov018_021324f8 = {{CreateBosspuku, 0x87, 0x99}, Bosspuku::LoadBosspukuFiles};
+const TileBoundsRecord data_ov018_021323bc = {0, 0, -0x10000};
+const Vec3 gNodeOffset = {0, -0x4000, 0};
 
 Process *CreateBosspuku(void) {
     return new Bosspuku();
@@ -185,7 +120,7 @@ void Bosspuku::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
         CreateEmitterAt(0x56, &v);
         CreateEmitterAt(0x57, &v);
     } else {
-        Unk0213250cFn t = func_ov018_0212f900_inline1();
+        Unk0213250cFn t = &Bosspuku::AdvanceJumpArc;
         if (func_ov018_021317f0_inline(&mCurrentFunc, &t)) {
             s32 k = mStompSoundId;
             if (p->mPower == 4) {
@@ -214,9 +149,9 @@ void Bosspuku::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
                 }
             } else {
                 if (func_ov018_021318d8_inline(p->mPower, 3)) {
-                    SetCurrentFunc(func_ov018_0212f900_inline2(), 0);
+                    SetCurrentFunc(&Bosspuku::AdvanceDefeatSquash, 0);
                 } else {
-                    SetCurrentFunc(func_ov018_0212f900_inline3(), 0);
+                    SetCurrentFunc(&Bosspuku::AdvanceDefeatFog, 0);
                 }
             }
         } else if (r == 2) {
@@ -278,7 +213,7 @@ void Bosspuku::ReactToProjectile() {
     mPreviousAnimationKind = mAnimationKind;
     mAnimationKind = 2;
     StartSoundId(0x70, &mPos);
-    SetCurrentFunc(func_ov018_0212f900_inline4(), 0);
+    SetCurrentFunc(&Bosspuku::AdvanceDefeatFog, 0);
 }
 
 void Bosspuku::ReactToBlueShellSlide() {
@@ -304,7 +239,7 @@ void Bosspuku::ReactToBlueShellSlide() {
         mPreviousAnimationKind = mAnimationKind;
         mAnimationKind = 2;
         StartSoundId(0x70, &mPos);
-        SetCurrentFunc(func_ov018_0212f900_inline5(), 0);
+        SetCurrentFunc(&Bosspuku::AdvanceDefeatFog, 0);
     }
 }
 
@@ -346,9 +281,9 @@ void Bosspuku::ReactToGroundPoundDive() {
         mPreviousAnimationKind = mAnimationKind;
         mAnimationKind = 2;
         if (func_ov018_021318d8_inline(p->mPower, 3)) {
-            SetCurrentFunc(func_ov018_0212f900_inline6(), 0);
+            SetCurrentFunc(&Bosspuku::AdvanceDefeatSquash, 0);
         } else {
-            SetCurrentFunc(func_ov018_0212f900_inline7(), 0);
+            SetCurrentFunc(&Bosspuku::AdvanceDefeatFog, 0);
         }
     }
 }
@@ -385,7 +320,7 @@ BOOL Bosspuku::AdvanceUntilBitSet(s32 a) {
             mViewRightX = mViewLeftX + 0x100000;
             data_ov000_020ca880 &= ~1;
             data_ov000_020ca898 &= ~0x10;
-            SetCurrentFunc(func_ov018_0212f900_inline8(), 0);
+            SetCurrentFunc(&Bosspuku::AdvanceMoveBetweenLimits, 0);
             for (s32 i = 0; i < 4; i++) {
                 mActorActive[i] = 0;
             }
@@ -460,7 +395,7 @@ BOOL Bosspuku::AdvanceMoveBetweenLimits(s32 a) {
             }
             if (k != 0 && AdvanceActionOrder(3) == 0) {
                 mUnk_579 = 1;
-                SetCurrentFunc(func_ov018_0212f900_inline9(), 0);
+                SetCurrentFunc(&Bosspuku::AdvanceDiveThenRise, 0);
             }
         }
     }
@@ -492,7 +427,7 @@ BOOL Bosspuku::AdvanceDiveThenRise(s32 a) {
             CreateWithStartValues(0x12e, 0, &x, 0, &h, 0);
             StartSoundId(0x173, &mPos);
             AddSurfaceRipple(mPos.x, 3);
-            SetCurrentFunc(func_ov018_0212f900_inline10(), 0);
+            SetCurrentFunc(&Bosspuku::AdvanceJumpArc, 0);
             return 1;
         }
         if (mVelocity.y == mVerticalTarget) {
@@ -505,6 +440,8 @@ BOOL Bosspuku::AdvanceDiveThenRise(s32 a) {
     }
     return 1;
 }
+
+const s32 gBosspukuScoreKindByDamageLevel[4] = {4, 5, 6, 6};
 
 BOOL Bosspuku::AdvanceJumpArc(s32 a) {
     FindNearestSlotObject(0, 0);
@@ -569,7 +506,7 @@ BOOL Bosspuku::AdvanceJumpArc(s32 a) {
                 mVelocity.x = gBosspukuMoveVelocityByLevel[mDamage / 30][mFacing];
                 mVelocity.y = -0x1800;
                 mGiantContactHandled = 0;
-                SetCurrentFunc(func_ov018_0212f900_inline11(), 0);
+                SetCurrentFunc(&Bosspuku::AdvanceMoveBetweenLimits, 0);
                 return 1;
             }
         }
@@ -625,11 +562,15 @@ BOOL Bosspuku::AdvanceDefeatSquash(s32 a) {
             mDrawScale.y = mScale.y;
             mDrawScale.z = mScale.z;
             mDrawScaleOverride = 0;
-            SetCurrentFunc(func_ov018_0212f900_inline12(), 0);
+            SetCurrentFunc(&Bosspuku::AdvanceDefeatFog, 0);
         }
     }
     return 1;
 }
+
+const u8 gBosspukuActionOrders[8][4] = {{0, 2, 1, 3}, {1, 3, 2, 0}, {3, 2, 1, 0}, {2, 0, 3, 1},
+                                        {1, 3, 0, 2}, {2, 1, 0, 3}, {0, 2, 3, 1}, {3, 0, 1, 2}};
+const s32 gBosspukuFogStartAdjustments[11] = {-0x14, -0x14, -0x14, -0x14, -0xa, 0, 5, 0xa, 0xf, 0x14, 0x32};
 
 BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
     if (mCurrentFuncStep == 0) {
@@ -936,7 +877,7 @@ BOOL Bosspuku::AdvanceNormalState() {
     mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
     UpdateChildCreation();
     UpdateFlash();
-    Unk0213250cFn t = func_ov018_0212f900_inline13();
+    Unk0213250cFn t = &Bosspuku::AdvanceUntilBitSet;
     if (!func_ov018_0212fbd4_inline(&mCurrentFunc, &t)) {
         {
             Vector v(mNodeOffsetPosition);
@@ -991,7 +932,7 @@ s32 Bosspuku::TryInitOnCreate() {
     mSquashScale.z = 0x1000;
     mFogState = 0;
     mKnockBackTimer = 0;
-    SetCurrentFunc(func_ov018_0212f900_inline14(), 0);
+    SetCurrentFunc(&Bosspuku::AdvanceUntilBitSet, 0);
     mPendingReactions = 1;
     return 1;
 }
@@ -1010,7 +951,7 @@ void Bosspuku::UpdateFlash() {
     if (mFlashRemaining != 0) {
         return;
     }
-    Unk0213250cFn t = func_ov018_0212f900_inline15();
+    Unk0213250cFn t = &Bosspuku::AdvanceDefeatFog;
     if (!func_ov018_0212fbd4_inline(&mCurrentFunc, &t)) {
         mCollider.AddToColliderList();
     }

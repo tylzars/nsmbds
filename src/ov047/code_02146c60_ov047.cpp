@@ -23,28 +23,12 @@ inline Vector::Vector() {}
 s16 data_ov047_02148260[2] = {0x4000, -0x4000};
 ProcessKindRecord data_ov047_02148284 = {{func_ov047_02148114, 0x4f, 0x5e}, LoadDossyFiles};
 
-static inline Unk021482f4Fn data_ov047_0214826c_inline() {
-    return &Dossy::func_ov047_0214793c;
-}
-
-static inline Unk021482f4Fn data_ov047_02148264_inline() {
-    return &Dossy::func_ov047_021478a0;
-}
-
-static inline Unk021482f4Fn data_ov047_0214827c_inline() {
-    return &Dossy::func_ov047_02147840;
-}
-
-static inline Unk021482f4Fn data_ov047_02148274_inline() {
-    return &Dossy::func_ov047_02147488;
-}
-
 struct Init {
     Init() {
-        data_ov047_02148400[0] = data_ov047_0214826c_inline();
-        data_ov047_02148400[1] = data_ov047_02148264_inline();
-        data_ov047_02148400[2] = data_ov047_0214827c_inline();
-        data_ov047_02148400[3] = data_ov047_02148274_inline();
+        data_ov047_02148400[0] = &Dossy::func_ov047_0214793c;
+        data_ov047_02148400[1] = &Dossy::func_ov047_021478a0;
+        data_ov047_02148400[2] = &Dossy::func_ov047_02147840;
+        data_ov047_02148400[3] = &Dossy::func_ov047_02147488;
     }
 };
 static Init sInit;

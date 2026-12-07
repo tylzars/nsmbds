@@ -381,42 +381,27 @@ s32 UnkStruct_021320d0::Release() {
 }
 
 Unk021320d0Fn data_ov012_02132510;
+const ColliderParams data_ov012_02131ef0 = {0x8000, 0x210000, 0x6000, 0x180000, 4,
+                                            0,      3,        0,      0,        Collider::func_ov012_021307c0};
 Unk021320d0Fn data_ov012_02132500;
-const u16 data_ov012_02131ea8[8] = {8, 7, 6, 5, 4, 3, 2, 1};
-const ColliderParams data_ov012_02131eb8 = {0, 0x48000, 0x3000, 0x48000, 4, 0, 3, 0, 0, 0};
-const s32 data_ov012_02131f0c[8] = {0x1f40, 0xfa0, 0x7d0, 0x3e8, 0x320, 0x190, 0xc8, 0x64};
-const ColliderParams data_ov012_02131ed4 = {0, 0x93000, 0x3000, 0x3000, 4, 0, 3, 0, 0, Collider::func_ov012_0213082c};
 Unk021320d0Fn data_ov012_02132518;
+const u16 data_ov012_02131ea8[8] = {8, 7, 6, 5, 4, 3, 2, 1};
+BoundsRecord data_ov012_021320ac = {
+    -0x10000, 0, 0x10000, -0x10000, func_ov012_02130860, 0, (Unk020abcfcFn) func_ov012_0213085c};
 const s32 data_ov012_02131ea0[2] = {-0x4000, 0x4000};
-Unk021320d0Fn data_ov012_02132508;
-
-static inline Unk021320d0Fn func_ov012_021301e0_inline() {
-    return &UnkStruct_021320d0::func_ov012_021301e0;
-}
-
-static inline Unk021320d0Fn func_ov012_02130104_inline() {
-    return &UnkStruct_021320d0::func_ov012_02130104;
-}
-
-static inline Unk021320d0Fn func_ov012_021300bc_inline() {
-    return &UnkStruct_021320d0::func_ov012_021300bc;
-}
-
-static inline Unk021320d0Fn func_ov012_0213029c_inline() {
-    return &UnkStruct_021320d0::func_ov012_0213029c;
-}
+const ColliderParams data_ov012_02131eb8 = {0, 0x48000, 0x3000, 0x48000, 4, 0, 3, 0, 0, 0};
+const ColliderParams data_ov012_02131ed4 = {0, 0x93000, 0x3000, 0x3000, 4, 0, 3, 0, 0, Collider::func_ov012_0213082c};
 
 struct Init {
     Init() {
-        data_ov012_02132508 = func_ov012_0213029c_inline();
-        data_ov012_02132510 = func_ov012_021301e0_inline();
-        data_ov012_02132500 = func_ov012_02130104_inline();
-        data_ov012_02132518 = func_ov012_021300bc_inline();
+        data_ov012_02132508 = &UnkStruct_021320d0::func_ov012_0213029c;
+        data_ov012_02132510 = &UnkStruct_021320d0::func_ov012_021301e0;
+        data_ov012_02132500 = &UnkStruct_021320d0::func_ov012_02130104;
+        data_ov012_02132518 = &UnkStruct_021320d0::func_ov012_021300bc;
     }
 };
+
+Unk021320d0Fn data_ov012_02132508;
 static Init sInit;
-const ColliderParams data_ov012_02131ef0 = {0x8000, 0x210000, 0x6000, 0x180000, 4,
-                                            0,      3,        0,      0,        Collider::func_ov012_021307c0};
-BoundsRecord data_ov012_021320ac = {
-    -0x10000, 0, 0x10000, -0x10000, func_ov012_02130860, 0, (Unk020abcfcFn) func_ov012_0213085c};
 ProcessKindRecord data_ov012_021320a0 = {{func_ov012_021308cc, 0x24, 0x31}, func_ov012_02130864};
+const s32 data_ov012_02131f0c[8] = {0x1f40, 0xfa0, 0x7d0, 0x3e8, 0x320, 0x190, 0xc8, 0x64};

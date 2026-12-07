@@ -13,107 +13,14 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-static inline Unk0213d88cFn func_ov026_0213bf00_inline12() {
-    return &Hanabi::func_ov026_0213cc44;
-}
-
-static inline Unk0213d88cFn func_ov026_0213bf00_inline5() {
-    return &Hanabi::func_ov026_0213cd88;
-}
-
-static inline Unk0213d88cFn func_ov026_0213bf00_inline10() {
-    return &Hanabi::func_ov026_0213d2b4;
-}
-
-static inline Unk0213d88cFn func_ov026_0213bf00_inline1() {
-    return &Hanabi::func_ov026_0213d2b4;
-}
-
-static inline Unk0213d88cFn func_ov026_0213bf00_inline23() {
-    return &Hanabi::func_ov026_0213ca74;
-}
-
-static inline Unk0213d88cFn func_ov026_0213bf00_inline21() {
-    return &Hanabi::func_ov026_0213d500;
-}
-
-static inline Unk0213d88cFn func_ov026_0213bf00_inline13() {
-    return &Hanabi::func_ov026_0213d2b4;
-}
-
-static inline Unk0213d88cFn func_ov026_0213bf00_inline2() {
-    return &Hanabi::func_ov026_0213d2b4;
-}
-
-static inline Unk0213d88cFn func_ov026_0213bf00_inline3() {
-    return &Hanabi::func_ov026_0213d500;
-}
-
-static inline Unk0213d88cFn func_ov026_0213bf00_inline4() {
-    return &Hanabi::func_ov026_0213cc44;
-}
-
-static inline Unk0213d88cFn func_ov026_0213bf00_inline15() {
-    return &Hanabi::func_ov026_0213d2b4;
-}
-
-static inline Unk0213d88cFn func_ov026_0213bf00_inline6() {
-    return &Hanabi::func_ov026_0213d500;
-}
-
-static inline Unk0213d88cFn func_ov026_0213bf00_inline7() {
-    return &Hanabi::func_ov026_0213d500;
-}
-
-static inline Unk0213d88cFn func_ov026_0213bf00_inline8() {
-    return &Hanabi::func_ov026_0213d2b4;
-}
-
-static inline Unk0213d88cFn func_ov026_0213bf00_inline9() {
-    return &Hanabi::func_ov026_0213cfe0;
-}
-
-static inline Unk0213d88cFn func_ov026_0213bf00_inline18() {
-    return &Hanabi::func_ov026_0213d500;
-}
-
-static inline Unk0213d88cFn func_ov026_0213bf00_inline11() {
-    return &Hanabi::func_ov026_0213cd88;
-}
-
-static inline Unk0213d88cFn func_ov026_0213bf00_inline19() {
-    return &Hanabi::func_ov026_0213d500;
-}
-
-static inline Unk0213d88cFn func_ov026_0213bf00_inline22() {
-    return &Hanabi::func_ov026_0213d2b4;
-}
-
-static inline Unk0213d88cFn func_ov026_0213bf00_inline14() {
-    return &Hanabi::func_ov026_0213d2b4;
-}
-
-static inline Unk0213d88cFn func_ov026_0213bf00_inline20() {
-    return &Hanabi::func_ov026_0213d2b4;
-}
-
-static inline Unk0213d88cFn func_ov026_0213bf00_inline16() {
-    return &Hanabi::func_ov026_0213cb64;
-}
-
-static inline Unk0213d88cFn func_ov026_0213bf00_inline17() {
-    return &Hanabi::func_ov026_0213ca74;
-}
-
 inline Vector::Vector() {}
 
-const s16 data_ov026_0213d780[2] = {0x1800, -0x1800};
-const s16 data_ov026_0213d784[2] = {0x800, -0x800};
 const TileBoundsRecord data_ov026_0213d788 = {0, 0, 0};
 const TileBoundsRecord data_ov026_0213d794 = {0, 0x6000, 0x6000};
-const ColliderParams data_ov026_0213d7a0 = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0x293, -2, 0, func_ov000_02098c78};
-
 ProcessKindRecord data_ov026_0213d878 = {{func_ov026_0213d72c, 0x95, 0xad}, LoadHanabiFiles};
+const ColliderParams data_ov026_0213d7a0 = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0x293, -2, 0, func_ov000_02098c78};
+const s16 data_ov026_0213d784[2] = {0x800, -0x800};
+const s16 data_ov026_0213d780[2] = {0x1800, -0x1800};
 
 Process *func_ov026_0213d72c(void) {
     return new Hanabi;
@@ -152,11 +59,11 @@ BOOL Hanabi::func_ov026_0213d500() {
             mPos.y = mPrevPos.y;
             mPos.z = mPrevPos.z;
             mMainTileContact.RefreshTopContactWithLine();
-            SetCurrentFunc(func_ov026_0213bf00_inline1());
+            SetCurrentFunc(&Hanabi::func_ov026_0213d2b4);
             return TRUE;
         }
         if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
-            SetCurrentFunc(func_ov026_0213bf00_inline2());
+            SetCurrentFunc(&Hanabi::func_ov026_0213d2b4);
             return TRUE;
         }
         mHanabiNsbmdAndNsbca.mUnk_90.func_0201feb8();
@@ -166,7 +73,7 @@ BOOL Hanabi::func_ov026_0213d500() {
 
 BOOL Hanabi::func_ov026_0213d2b4() {
     if (mCurrentFuncStep == 0) {
-        if (func_ov026_0213c1d4_inline(&mPrevFunc, func_ov026_0213bf00_inline3())) {
+        if (func_ov026_0213c1d4_inline(&mPrevFunc, &Hanabi::func_ov026_0213d500)) {
             mHanabiNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
         } else {
             mHanabiNsbmdAndNsbca.StartAnimation(1, 0, 0x800, 0);
@@ -185,7 +92,7 @@ BOOL Hanabi::func_ov026_0213d2b4() {
             mUnk_4e0 = func_02022890(mUnk_4e0, 0xb0, mUnk_4cc, 0, 0, 0, 0);
             mUnk_4e4 = func_02022890(mUnk_4e4, 0xb1, mUnk_4cc, 0, 0, 0, 0);
             if (mUnk_4ec < 0x30) {
-                SetCurrentFunc(func_ov026_0213bf00_inline4());
+                SetCurrentFunc(&Hanabi::func_ov026_0213cc44);
                 return TRUE;
             }
             v2 = v2 << 2;
@@ -194,9 +101,9 @@ BOOL Hanabi::func_ov026_0213d2b4() {
         mRotation.mAngleY = mRotation.mAngleY + v2;
         if (mRotation.mAngleY == data_ov000_020c4ec8[mFacing]) {
             if (mUnk_4f0 != 0) {
-                SetCurrentFunc(func_ov026_0213bf00_inline5());
+                SetCurrentFunc(&Hanabi::func_ov026_0213cd88);
             } else {
-                SetCurrentFunc(func_ov026_0213bf00_inline6());
+                SetCurrentFunc(&Hanabi::func_ov026_0213d500);
             }
             return TRUE;
         }
@@ -210,9 +117,9 @@ BOOL Hanabi::func_ov026_0213d1a0() {
         return FALSE;
     }
     mUnk_4f0 = 1;
-    if (func_ov026_0213c1d4_inline(&mCurrentFunc, func_ov026_0213bf00_inline7()) ||
-        func_ov026_0213c1d4_inline(&mCurrentFunc, func_ov026_0213bf00_inline8())) {
-        SetCurrentFunc(func_ov026_0213bf00_inline9());
+    if (func_ov026_0213c1d4_inline(&mCurrentFunc, &Hanabi::func_ov026_0213d500) ||
+        func_ov026_0213c1d4_inline(&mCurrentFunc, &Hanabi::func_ov026_0213d2b4)) {
+        SetCurrentFunc(&Hanabi::func_ov026_0213cfe0);
         return TRUE;
     }
     return FALSE;
@@ -240,9 +147,9 @@ BOOL Hanabi::func_ov026_0213cfe0() {
             mVelocity.y = 0;
             mUnk_4e8 = 0x18000;
             if ((v1 ^ mFacing) != 0) {
-                SetCurrentFunc(func_ov026_0213bf00_inline10());
+                SetCurrentFunc(&Hanabi::func_ov026_0213d2b4);
             } else {
-                SetCurrentFunc(func_ov026_0213bf00_inline11());
+                SetCurrentFunc(&Hanabi::func_ov026_0213cd88);
             }
             return TRUE;
         }
@@ -266,13 +173,13 @@ BOOL Hanabi::func_ov026_0213cd88() {
             mVelocity.y = 0;
         }
         if (mUnk_4ec < 0x30) {
-            SetCurrentFunc(func_ov026_0213bf00_inline12());
+            SetCurrentFunc(&Hanabi::func_ov026_0213cc44);
             return TRUE;
         }
         if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
             mUnk_4f1 = 0x20;
             mUnk_4e8 = 0x30000;
-            SetCurrentFunc(func_ov026_0213bf00_inline13());
+            SetCurrentFunc(&Hanabi::func_ov026_0213d2b4);
             return TRUE;
         }
         if ((mUnk_08 & 1) != 0) {
@@ -288,7 +195,7 @@ BOOL Hanabi::func_ov026_0213cd88() {
                 if (mUnk_4f1 != 0) {
                     mUnk_4f1 = mUnk_4f1 - 1;
                 } else if ((((v1 & 0x80000000) >> 31) ^ mFacing) != 0) {
-                    SetCurrentFunc(func_ov026_0213bf00_inline14());
+                    SetCurrentFunc(&Hanabi::func_ov026_0213d2b4);
                     return TRUE;
                 }
             }
@@ -300,7 +207,7 @@ BOOL Hanabi::func_ov026_0213cd88() {
             mUnk_4e8 = mUnk_4e8 - v3;
             if (mUnk_4e8 < 0) {
                 mUnk_4e8 = 0x30000;
-                SetCurrentFunc(func_ov026_0213bf00_inline15());
+                SetCurrentFunc(&Hanabi::func_ov026_0213d2b4);
                 return TRUE;
             }
         }
@@ -327,7 +234,7 @@ BOOL Hanabi::func_ov026_0213cc44() {
             mVelocity.y = 0;
         }
         if (mUnk_4ec == 0) {
-            SetCurrentFunc(func_ov026_0213bf00_inline16());
+            SetCurrentFunc(&Hanabi::func_ov026_0213cb64);
             return TRUE;
         }
         mHanabiNsbmdAndNsbca.mUnk_90.func_0201feb8();
@@ -347,7 +254,7 @@ BOOL Hanabi::func_ov026_0213cb64() {
         AdvancePositionByAngle();
         mRotation.mAngleY = mRotation.mAngleY + (data_ov000_020c4ed0[mFacing] << 2);
         if (mUnk_4ec == 0) {
-            SetCurrentFunc(func_ov026_0213bf00_inline17());
+            SetCurrentFunc(&Hanabi::func_ov026_0213ca74);
             return TRUE;
         }
         mHanabiNsbmdAndNsbca.mUnk_90.func_0201feb8();
@@ -424,7 +331,7 @@ s32 Hanabi::TryInitOnCreate() {
     mUnk_4dc = 0;
     mUnk_4e0 = 0;
     mUnk_4e4 = 0;
-    SetCurrentFunc(func_ov026_0213bf00_inline18());
+    SetCurrentFunc(&Hanabi::func_ov026_0213d500);
     return TRUE;
 }
 
@@ -472,10 +379,10 @@ void Hanabi::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
             if (mFacing == v1) {
                 return;
             }
-            if (!func_ov026_0213c1d4_inline(&mCurrentFunc, func_ov026_0213bf00_inline19())) {
+            if (!func_ov026_0213c1d4_inline(&mCurrentFunc, &Hanabi::func_ov026_0213d500)) {
                 return;
             }
-            SetCurrentFunc(func_ov026_0213bf00_inline20());
+            SetCurrentFunc(&Hanabi::func_ov026_0213d2b4);
         } else {
             func_ov026_0213c5e4(b);
         }
@@ -501,7 +408,7 @@ void Hanabi::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
         return;
     }
     s32 v1 = a->mUnk_3c[4];
-    if (!func_ov026_0213c1d4_inline(&mCurrentFunc, func_ov026_0213bf00_inline21())) {
+    if (!func_ov026_0213c1d4_inline(&mCurrentFunc, &Hanabi::func_ov026_0213d500)) {
         return;
     }
     if (b->mKindNumber == 0x95) {
@@ -512,7 +419,7 @@ void Hanabi::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
     u8 v3 = mFacing;
     if ((v3 == 1 && v1 > 0) || (v3 == 0 && v1 < 0)) {
         mUnk_4e8 = 0x30000;
-        SetCurrentFunc(func_ov026_0213bf00_inline22());
+        SetCurrentFunc(&Hanabi::func_ov026_0213d2b4);
         return;
     }
 }
@@ -547,7 +454,7 @@ void Hanabi::ReactToProjectile() {
 s32 Hanabi::DrawObject() {
     Vector a = mPos;
     Rotation b = mRotation;
-    if (func_ov026_0213c1d4_inline(&mCurrentFunc, func_ov026_0213bf00_inline23())) {
+    if (func_ov026_0213c1d4_inline(&mCurrentFunc, &Hanabi::func_ov026_0213ca74)) {
         return TRUE;
     }
     if (mReflectTimer != 0) {

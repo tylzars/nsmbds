@@ -292,57 +292,34 @@ BOOL Dossun::AdvanceNormalState() {
     return TRUE;
 }
 
+const ColliderParams data_ov024_0213f214 = {0, 0x23000, 0x18000, 0x1d000, 4, 0, 0x83, 4, 0, func_ov000_02098c78};
 Unk0213f6f0Fn data_ov024_0213faa0;
 Unk0213f6f0Fn data_ov024_0213fab0;
 Unk0213f6f0Fn data_ov024_0213faa8;
-const ColliderParams data_ov024_0213f214 = {0, 0x23000, 0x18000, 0x1d000, 4, 0, 0x83, 4, 0, func_ov000_02098c78};
-const TileBoundsRecord data_ov024_0213f1e8 = {1, -0xf000, 0xf000, {0x24000}};
-const s32 data_ov024_0213f1c0[2] = {0x2000, 0};
 Unk0213f6f0Fn data_ov024_0213fa90;
-Unk0213f6f0Fn data_ov024_0213fab8;
-ProcessKindRecord data_ov024_0213f6d0 = {{func_ov024_0213e400, 0x25, 0x33}, LoadDossunFiles};
-const TileBoundsRecord data_ov024_0213f1c8 = {1, -0x1f000, 0x1f000, {0x48000}};
-const ColliderParams data_ov024_0213f1f8 = {0, 0x12000, 0xd000, 0xf000, 4, 0, 0x83, 4, 0, func_ov000_02098c78};
 const s32 data_ov024_0213f1b8[2] = {0x30000, 0x50000};
-const TileBoundsRecord data_ov024_0213f1d8 = {1, -0xf000, 0xf000, {0x1000}};
+const TileBoundsRecord data_ov024_0213f1e8 = {1, -0xf000, 0xf000, {0x24000}};
 ProcessKindRecord data_ov024_0213f6dc = {{func_ov024_0213e398, 0x26, 0x34}, LoadDossunFiles};
-Unk0213f6f0Fn data_ov024_0213fa98;
-
-static inline Unk0213f6f0Fn func_ov024_0213e04c_inline() {
-    return &Dossun::func_ov024_0213e04c;
-}
-
-static inline Unk0213f6f0Fn func_ov024_0213ddec_inline() {
-    return &Dossun::func_ov024_0213ddec;
-}
-
-static inline Unk0213f6f0Fn func_ov024_0213dd74_inline() {
-    return &Dossun::func_ov024_0213dd74;
-}
-
-static inline Unk0213f6f0Fn func_ov024_0213de60_inline() {
-    return &Dossun::func_ov024_0213de60;
-}
-
-static inline Unk0213f6f0Fn func_ov024_0213e0cc_inline() {
-    return &Dossun::func_ov024_0213e0cc;
-}
-
-static inline Unk0213f6f0Fn func_ov024_0213dfa8_inline() {
-    return &Dossun::func_ov024_0213dfa8;
-}
+const ColliderParams data_ov024_0213f1f8 = {0, 0x12000, 0xd000, 0xf000, 4, 0, 0x83, 4, 0, func_ov000_02098c78};
+const TileBoundsRecord data_ov024_0213f1c8 = {1, -0x1f000, 0x1f000, {0x48000}};
+Unk0213f6f0Fn data_ov024_0213fab8;
 
 struct Init {
     Init() {
-        data_ov024_0213faa0 = func_ov024_0213e0cc_inline();
-        data_ov024_0213faa8 = func_ov024_0213e04c_inline();
-        data_ov024_0213fa98 = func_ov024_0213dfa8_inline();
-        data_ov024_0213fa90 = func_ov024_0213de60_inline();
-        data_ov024_0213fab8 = func_ov024_0213ddec_inline();
-        data_ov024_0213fab0 = func_ov024_0213dd74_inline();
+        data_ov024_0213faa0 = &Dossun::func_ov024_0213e0cc;
+        data_ov024_0213faa8 = &Dossun::func_ov024_0213e04c;
+        data_ov024_0213fa98 = &Dossun::func_ov024_0213dfa8;
+        data_ov024_0213fa90 = &Dossun::func_ov024_0213de60;
+        data_ov024_0213fab8 = &Dossun::func_ov024_0213ddec;
+        data_ov024_0213fab0 = &Dossun::func_ov024_0213dd74;
     }
 };
+
+Unk0213f6f0Fn data_ov024_0213fa98;
+const TileBoundsRecord data_ov024_0213f1d8 = {1, -0xf000, 0xf000, {0x1000}};
 static Init sInit;
+const s32 data_ov024_0213f1c0[2] = {0x2000, 0};
+ProcessKindRecord data_ov024_0213f6d0 = {{func_ov024_0213e400, 0x25, 0x33}, LoadDossunFiles};
 
 s32 Dossun::Release() {
     return TRUE;

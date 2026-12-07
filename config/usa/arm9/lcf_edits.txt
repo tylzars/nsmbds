@@ -4612,7 +4612,7 @@ alias data_02097fd0 data_02097f80 0x50
 inner gSubBg2ScrData 0x2b8
 alias data_ov002_020cd2b8 _ZTV18UnkStruct_020cd2b8 8
 alias data_ov097_02188844 _ZTV18UnkStruct_02188844 8
-inner ov018:@3823 8
+inner ov018:@4436 8
 alias _ZN19UnkStruct_02018f28DC1Ev _ZN18UnkStruct_02018f28C1Ev 0
 alias _ZN19UnkStruct_02018f28DD1Ev _ZN18UnkStruct_02018f28D1Ev 0
 alias data_ov010_02126a0c _ZTV13TransientPool 8

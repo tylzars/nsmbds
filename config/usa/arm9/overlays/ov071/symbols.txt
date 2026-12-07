@@ -105,9 +105,9 @@ data_ov071_021792c8 kind:data(any) addr:0x021792c8
 data_ov071_021792d4 kind:data(any) addr:0x021792d4
 __sinit_code_021759a0_ov071.cpp kind:function(arm,size=0x68) addr:0x021792f0 local
 .p__sinit_code_021759a0_ov071.cpp kind:data(word) addr:0x02179358 local
-@3996 kind:data(any) addr:0x02179360 local
-@4002 kind:data(any) addr:0x02179368 local
-@3990 kind:data(any) addr:0x02179370 local
+@3471 kind:data(any) addr:0x02179360 local
+@3469 kind:data(any) addr:0x02179368 local
+@3467 kind:data(any) addr:0x02179370 local
 data_ov071_02179378 kind:data(any) addr:0x02179378 ambiguous
 data_ov071_02179384 kind:data(any) addr:0x02179384 ambiguous
 _ZTV13BalloonTeresa kind:data(word[71]) addr:0x02179390
@@ -119,16 +119,16 @@ data_ov071_021795d0 kind:data(any) addr:0x021795d0 ambiguous
 @3440 kind:data(any) addr:0x02179700 local
 @3337 kind:data(any) addr:0x02179708 local
 data_ov071_02179710 kind:data(any) addr:0x02179710 ambiguous
-@3531 kind:data(any) addr:0x02179830 local
-@3525 kind:data(any) addr:0x02179838 local
-@3537 kind:data(any) addr:0x02179840 local
-@3489 kind:data(any) addr:0x02179848 local
-@3501 kind:data(any) addr:0x02179850 local
-@3543 kind:data(any) addr:0x02179858 local
-@3507 kind:data(any) addr:0x02179860 local
-@3513 kind:data(any) addr:0x02179868 local
-@3495 kind:data(any) addr:0x02179870 local
-@3519 kind:data(any) addr:0x02179878 local
+@3655 kind:data(any) addr:0x02179830 local
+@3641 kind:data(any) addr:0x02179838 local
+@3719 kind:data(any) addr:0x02179840 local
+@3688 kind:data(any) addr:0x02179848 local
+@3704 kind:data(any) addr:0x02179850 local
+@3579 kind:data(any) addr:0x02179858 local
+@3549 kind:data(any) addr:0x02179860 local
+@3587 kind:data(any) addr:0x02179868 local
+@3633 kind:data(any) addr:0x02179870 local
+@3625 kind:data(any) addr:0x02179878 local
 data_ov071_02179880 kind:data(any) addr:0x02179880 ambiguous
 data_ov071_021799a0 kind:bss addr:0x021799a0
 data_ov071_021799a8 kind:bss addr:0x021799a8

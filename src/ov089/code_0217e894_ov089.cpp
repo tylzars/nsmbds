@@ -35,7 +35,9 @@ BOOL LoadWCannonFiles(void) {
     return TRUE;
 }
 
-const ColliderParams data_ov089_0217f93c = {0, -0x18000, 0x18000, 0x16000, 4, 0, 3, 0xfffe, 0, 0};
+Unk0217fd20Fn data_ov089_0217fe68;
+ProcessKindRecord data_ov089_0217fcf0 = {{func_ov089_0217f8a4, 0x10d, 0x67}, LoadWCannonFiles};
+Unk0217fd20Fn data_ov089_0217fe60;
 BOOL WCannon::SetCurrentFunc(Unk0217fd20Fn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != 0) {
@@ -111,7 +113,6 @@ BOOL WCannon::func_ov089_0217f5a4() {
     return TRUE;
 }
 
-ProcessKindRecord data_ov089_0217fcf0 = {{func_ov089_0217f8a4, 0x10d, 0x67}, LoadWCannonFiles};
 BOOL WCannon::func_ov089_0217f4f8() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -196,7 +197,6 @@ BOOL WCannon::func_ov089_0217f304() {
 
 inline Vector::Vector() {}
 
-BoundsRecord data_ov089_0217fcfc = {-0xc000, 0x18000, 0xc000, -0x10000, func_ov089_0217f738, 0, 0};
 BOOL WCannon::func_ov089_0217f14c() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -384,7 +384,6 @@ s32 WCannon::DrawObject() {
     return TRUE;
 }
 
-const s16 data_ov089_0217f938[2] = {-0x1c00, 0x1c00};
 void WCannon::AdvanceVisualsAfterMove() {}
 
 void WCannon::NotifyEndRequested() {}
@@ -397,45 +396,22 @@ s32 WCannon::Release() {
     return TRUE;
 }
 
-Unk0217fd20Fn data_ov089_0217fe68;
-Unk0217fd20Fn data_ov089_0217fe60;
-Unk0217fd20Fn data_ov089_0217fe58;
-Unk0217fd20Fn data_ov089_0217fe50;
-Unk0217fd20Fn gWCannonDefaultFuncEntry;
-Unk0217fd20Fn data_ov089_0217fe40;
-
-static inline Unk0217fd20Fn func_ov089_0217f3c4_inline() {
-    return &WCannon::func_ov089_0217f3c4;
-}
-
-static inline Unk0217fd20Fn func_ov089_0217f304_inline() {
-    return &WCannon::func_ov089_0217f304;
-}
-
-static inline Unk0217fd20Fn func_ov089_0217f14c_inline() {
-    return &WCannon::func_ov089_0217f14c;
-}
-
-static inline Unk0217fd20Fn func_ov089_0217f0fc_inline() {
-    return &WCannon::func_ov089_0217f0fc;
-}
-
-static inline Unk0217fd20Fn func_ov089_0217f5a4_inline() {
-    return &WCannon::func_ov089_0217f5a4;
-}
-
-static inline Unk0217fd20Fn func_ov089_0217f4f8_inline() {
-    return &WCannon::func_ov089_0217f4f8;
-}
-
 struct Init {
     Init() {
-        gWCannonDefaultFuncEntry = func_ov089_0217f5a4_inline();
-        data_ov089_0217fe58 = func_ov089_0217f4f8_inline();
-        data_ov089_0217fe68 = func_ov089_0217f3c4_inline();
-        data_ov089_0217fe40 = func_ov089_0217f304_inline();
-        data_ov089_0217fe50 = func_ov089_0217f14c_inline();
-        data_ov089_0217fe60 = func_ov089_0217f0fc_inline();
+        gWCannonDefaultFuncEntry = &WCannon::func_ov089_0217f5a4;
+        data_ov089_0217fe58 = &WCannon::func_ov089_0217f4f8;
+        data_ov089_0217fe68 = &WCannon::func_ov089_0217f3c4;
+        data_ov089_0217fe40 = &WCannon::func_ov089_0217f304;
+        data_ov089_0217fe50 = &WCannon::func_ov089_0217f14c;
+        data_ov089_0217fe60 = &WCannon::func_ov089_0217f0fc;
     }
 };
+
+Unk0217fd20Fn data_ov089_0217fe58;
+BoundsRecord data_ov089_0217fcfc = {-0xc000, 0x18000, 0xc000, -0x10000, func_ov089_0217f738, 0, 0};
+const s16 data_ov089_0217f938[2] = {-0x1c00, 0x1c00};
+Unk0217fd20Fn data_ov089_0217fe50;
+Unk0217fd20Fn gWCannonDefaultFuncEntry;
+const ColliderParams data_ov089_0217f93c = {0, -0x18000, 0x18000, 0x16000, 4, 0, 3, 0xfffe, 0, 0};
+Unk0217fd20Fn data_ov089_0217fe40;
 static Init sInit;

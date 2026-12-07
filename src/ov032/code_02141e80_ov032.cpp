@@ -12,85 +12,28 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-static inline Unk02143a00Fn func_ov032_02141e80_inline9() {
-    return &VPakkun::func_ov032_0214288c;
-}
-
-static inline Unk02143a00Fn func_ov032_02141e80_inline11() {
-    return &VPakkun::func_ov032_0214288c;
-}
-
-static inline Unk02143a00Fn func_ov032_02141e80_inline8() {
-    return &VPakkun::func_ov032_0214288c;
-}
-
-static inline Unk02143a00Fn func_ov032_02141e80_inline13() {
-    return &VPakkun::func_ov032_0214288c;
-}
-
-static inline Unk02143a00Fn func_ov032_02141e80_inline10() {
-    return &VPakkun::func_ov032_0214288c;
-}
-
-static inline Unk02143a00Fn func_ov032_02141e80_inline7() {
-    return &VPakkun::func_ov032_021430d8;
-}
-
-static inline Unk02143a00Fn func_ov032_02141e80_inline12() {
-    return &VPakkun::func_ov032_0214288c;
-}
-
-static inline Unk02143a00Fn func_ov032_02141e80_inline1() {
-    return &VPakkun::func_ov032_021430d8;
-}
-
-static inline Unk02143a00Fn func_ov032_02141e80_inline6() {
-    return &VPakkun::func_ov032_021430d8;
-}
-
-static inline Unk02143a00Fn func_ov032_02141e80_inline3() {
-    return &VPakkun::func_ov032_02142bb8;
-}
-
-static inline Unk02143a00Fn func_ov032_02141e80_inline2() {
-    return &VPakkun::func_ov032_02142ebc;
-}
-
-static inline Unk02143a00Fn func_ov032_02141e80_inline4() {
-    return &VPakkun::func_ov032_02142938;
-}
-
-static inline Unk02143a00Fn func_ov032_02141e80_inline5() {
-    return &VPakkun::func_ov032_021430d8;
-}
-
 inline Vector::Vector() {}
 
-const s16 data_ov032_02143854[2] = {0x4000, -0x4000};
+const s32 data_ov032_02143868[2] = {0x1000, -0x1000};
 const s16 data_ov032_0214384c[2] = {0x30, 0x60};
+ProcessKindRecord data_ov032_021439e0 = {{func_ov032_02143714, 0x19, 0x21}, LoadVPakkunFiles};
 const s16 data_ov032_02143850[2] = {0x600, -0x600};
 const s16 data_ov032_02143858[4] = {0, -0x8000, -0x4000, 0x4000};
-const s32 data_ov032_02143860[2] = {1, 3};
-const s32 data_ov032_02143868[2] = {0x1000, -0x1000};
 const Vec3 data_ov032_02143870 = {0, 0xc000, 0};
-const s32 data_ov032_021438ec[4] = {0x18000, -0x18000, 0, 0};
-const s32 data_ov032_021438fc[4] = {0, 0, 0x10000, -0x10000};
+const s32 data_ov032_02143860[2] = {1, 3};
 const s32 data_ov032_0214387c[4] = {0, 0, 0x28000, -0x28000};
 const s32 data_ov032_0214388c[4] = {0x20000, -0x30000, -0x8000, -0x8000};
 const s32 data_ov032_0214389c[4] = {0, 0, 0x8000, -0x8000};
 const s32 data_ov032_021438ac[4] = {0, 0, 0x1000, -0x1000};
 const s32 data_ov032_021438bc[4] = {0, -0x10000, -0x8000, -0x8000};
+ProcessKindRecord data_ov032_021439c8 = {{func_ov032_021437e4, 0x17, 0x1f}, LoadVPakkunFiles};
 const s32 data_ov032_021438cc[4] = {0x10000, -0x10000, 0, 0};
 const s32 data_ov032_021438dc[4] = {0, 0, 0x18000, -0x18000};
+const s32 data_ov032_021438ec[4] = {0x18000, -0x18000, 0, 0};
+const s32 data_ov032_021438fc[4] = {0, 0, 0x10000, -0x10000};
 const s32 data_ov032_0214390c[4] = {0x1800, 0, 0, 0};
-const ColliderParams data_ov032_0214391c = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0x93, -2, 2, func_ov000_02098c78};
-const s16 data_ov032_02143938[16] = {0x2000, 0x6000, 0x3000, 0x5000, 0x6000, 0x2000, 0x5000, 0x3000,
-                                     0x2000, 0x2000, 0x1000, 0x1000, 0x2000, 0x2000, 0x1000, 0x1000};
-
 ProcessKindRecord data_ov032_021439d4 = {{func_ov032_0214377c, 0x18, 0x20}, LoadVPakkunFiles};
-ProcessKindRecord data_ov032_021439ec = {{func_ov032_021436ac, 0x1a, 0x22}, LoadVPakkunFiles};
-ProcessKindRecord data_ov032_021439c8 = {{func_ov032_021437e4, 0x17, 0x1f}, LoadVPakkunFiles};
-ProcessKindRecord data_ov032_021439e0 = {{func_ov032_02143714, 0x19, 0x21}, LoadVPakkunFiles};
+const ColliderParams data_ov032_0214391c = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0x93, -2, 2, func_ov000_02098c78};
 
 Process *func_ov032_021437e4(void) {
     return new VPakkun;
@@ -135,10 +78,12 @@ BOOL VPakkun::SetCurrentFunc(Unk02143a00Fn newFunc, s32 b) {
 
 void VPakkun::AdvanceCurrentFuncOrDefault(s32 a) {
     if (mCurrentFunc == 0) {
-        SetCurrentFunc(func_ov032_02141e80_inline1(), 0);
+        SetCurrentFunc(&VPakkun::func_ov032_021430d8, 0);
     }
     (this->*mCurrentFunc)(a);
 }
+
+ProcessKindRecord data_ov032_021439ec = {{func_ov032_021436ac, 0x1a, 0x22}, LoadVPakkunFiles};
 
 void VPakkun::func_ov032_02143468() {
     if ((mUnk_598 & 2) != 0) {
@@ -243,7 +188,7 @@ BOOL VPakkun::func_ov032_021430d8(s32 a) {
         if (v5 < 0x1c && (mUnk_598 & 2) == 0 && mUnk_598 == 0) {
             return TRUE;
         }
-        SetCurrentFunc(func_ov032_02141e80_inline2(), 0);
+        SetCurrentFunc(&VPakkun::func_ov032_02142ebc, 0);
     }
     return TRUE;
 }
@@ -293,7 +238,7 @@ BOOL VPakkun::func_ov032_02142ebc(s32 a) {
             } else {
                 mUnk_590 = data_ov032_0214384c[mUnk_596];
             }
-            SetCurrentFunc(func_ov032_02141e80_inline3(), 0);
+            SetCurrentFunc(&VPakkun::func_ov032_02142bb8, 0);
             return TRUE;
         }
     }
@@ -366,7 +311,7 @@ BOOL VPakkun::func_ov032_02142bb8(s32 a) {
                 }
             }
         } else if (v1 != 0) {
-            SetCurrentFunc(func_ov032_02141e80_inline4(), 0);
+            SetCurrentFunc(&VPakkun::func_ov032_02142938, 0);
             return TRUE;
         }
         mVPakkunNsbmdAndNsbca.mUnk_90.func_0201feb8();
@@ -421,12 +366,12 @@ BOOL VPakkun::func_ov032_02142938(s32 a) {
             if ((mUnk_598 & 2) != 0) {
                 mPos.x = mUnk_58c;
                 mUnk_590 = data_ov032_0214384c[mUnk_596];
-                SetCurrentFunc(func_ov032_02141e80_inline5(), 0);
+                SetCurrentFunc(&VPakkun::func_ov032_021430d8, 0);
                 return TRUE;
             } else {
                 mPos.y = mUnk_58c;
                 mUnk_590 = data_ov032_0214384c[mUnk_596];
-                SetCurrentFunc(func_ov032_02141e80_inline6(), 0);
+                SetCurrentFunc(&VPakkun::func_ov032_021430d8, 0);
                 return TRUE;
             }
         }
@@ -488,7 +433,7 @@ s32 VPakkun::TryInitOnCreate() {
     func_ov032_02143468();
     mRotation.mAngleZ = data_ov032_02143858[mUnk_598];
     mVerticalAcceleration = 0;
-    SetCurrentFunc(func_ov032_02141e80_inline7(), 0);
+    SetCurrentFunc(&VPakkun::func_ov032_021430d8, 0);
     mPendingReactions = mPendingReactions & ~6;
     return TRUE;
 }
@@ -560,8 +505,11 @@ void VPakkun::ReactToProjectile() {
     func_ov032_02141fd4();
     AddScoreAtOffsetUnlessTwoSlots(1, v3->x, v3->y, mOwnerSlot);
     StartSoundId(0x7b, &v1);
-    SetCurrentFunc(func_ov032_02141e80_inline8(), 0);
+    SetCurrentFunc(&VPakkun::func_ov032_0214288c, 0);
 }
+
+const s16 data_ov032_02143938[16] = {0x2000, 0x6000, 0x3000, 0x5000, 0x6000, 0x2000, 0x5000, 0x3000,
+                                     0x2000, 0x2000, 0x1000, 0x1000, 0x2000, 0x2000, 0x1000, 0x1000};
 
 void VPakkun::func_v48() {
     Vector v1(mPos);
@@ -570,13 +518,15 @@ void VPakkun::func_v48() {
     v1.y = v1.y + v3->y;
     AddScoreAtOffsetUnlessTwoSlots(1, v3->x, v3->y, mOwnerSlot);
     StartSoundId(0x7b, &v1);
-    SetCurrentFunc(func_ov032_02141e80_inline9(), 0);
+    SetCurrentFunc(&VPakkun::func_ov032_0214288c, 0);
 }
 
 void VPakkun::ReactToEnemyContact() {
-    SetCurrentFunc(func_ov032_02141e80_inline10(), 0);
+    SetCurrentFunc(&VPakkun::func_ov032_0214288c, 0);
     StartSoundId(0x7b, &mPos);
 }
+
+const s16 data_ov032_02143854[2] = {0x4000, -0x4000};
 
 void VPakkun::ReactToPlayerAttack() {
     SlotPlayer *v2 = GetObjectBySlot(mOwnerSlot);
@@ -592,7 +542,7 @@ void VPakkun::ReactToPlayerAttack() {
     }
     AddScoreAtOffsetUnlessTwoSlots(v2->mUnk_7b9, v3->x, v3->y, mOwnerSlot);
     StartSoundId(0x7b, &v1);
-    SetCurrentFunc(func_ov032_02141e80_inline11(), 0);
+    SetCurrentFunc(&VPakkun::func_ov032_0214288c, 0);
 }
 
 void VPakkun::func_v47() {
@@ -609,7 +559,7 @@ void VPakkun::ReactToPowerThreeContact() {
     func_020200d4(mOwnerSlot, 10);
     StartSoundId(0x178, &v1);
     StartSoundId(0x7b, &v1);
-    SetCurrentFunc(func_ov032_02141e80_inline12(), 0);
+    SetCurrentFunc(&VPakkun::func_ov032_0214288c, 0);
 }
 
 void VPakkun::ReactToBlueShellSlide() {
@@ -620,7 +570,7 @@ void VPakkun::ReactToBlueShellSlide() {
     v1.y = v1.y + v3->y;
     AddScoreAtOffsetUnlessTwoSlots(1, v3->x, v3->y, mOwnerSlot);
     StartSoundId(0x7b, &v1);
-    SetCurrentFunc(func_ov032_02141e80_inline13(), 0);
+    SetCurrentFunc(&VPakkun::func_ov032_0214288c, 0);
 }
 
 void VPakkun::func_ov032_02141fd4() {

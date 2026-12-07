@@ -526,37 +526,19 @@ s32 UnkStruct_02189604::Release() {
     return TRUE;
 }
 
-Unk02189604Fn gStripBrokenFuncEntry;
-
-static inline Unk02189604Fn func_ov098_021895bc_inline() {
-    return &UnkStruct_02189604::AdvanceResolveStrikeBreakAndSide;
-}
-
-Unk02189604Fn gStripDefaultFuncEntry;
-
-static inline Unk02189604Fn func_ov098_021895c4_inline() {
-    return &UnkStruct_02189604::AdvanceBroken;
-}
-
-Unk02189604Fn gStripStruckFuncEntry;
-
-static inline Unk02189604Fn func_ov098_021895cc_inline() {
-    return &UnkStruct_02189604::AdvanceStripOffsetThenDefault;
-}
+const u8 gStripTimerValues[4] = {7, 0xf, 0x17, 0x1f};
 
 struct Init {
     Init() {
-        gStripDefaultFuncEntry = func_ov098_021895bc_inline();
-        gStripStruckFuncEntry = func_ov098_021895cc_inline();
-        gStripBrokenFuncEntry = func_ov098_021895c4_inline();
+        gStripDefaultFuncEntry = &UnkStruct_02189604::AdvanceResolveStrikeBreakAndSide;
+        gStripStruckFuncEntry = &UnkStruct_02189604::AdvanceStripOffsetThenDefault;
+        gStripBrokenFuncEntry = &UnkStruct_02189604::AdvanceBroken;
     }
 };
-static Init sInit;
 
-const u16 gStripBreakValues[2] = {3, 6};
-const u8 gStripTimerValues[4] = {7, 0xf, 0x17, 0x1f};
 const s32 gStripSideOffsets[2] = {0x2000, -0x2000};
-ProcessKindRecord gStripRecord = {{func_ov098_021879e0, 0x102, 0xab}, func_ov098_0218778c};
+const u16 gStripBreakValues[2] = {3, 6};
+Unk02189604Fn gStripBrokenFuncEntry;
 BoundsRecord gStripBoundsRecord = {-0x8000,
                                    0x8000,
                                    0x8000,
@@ -564,3 +546,8 @@ BoundsRecord gStripBoundsRecord = {-0x8000,
                                    UnkStruct_02189604::RecordContactAndScoreChain,
                                    (Unk020abcfcFn) UnkStruct_02189604::RecordVerticalStrikeAndBreak,
                                    (Unk020abcfcFn) UnkStruct_02189604::RecordSideAndBreakOnGiant};
+Unk02189604Fn gStripDefaultFuncEntry;
+ProcessKindRecord gStripRecord = {{func_ov098_021879e0, 0x102, 0xab}, func_ov098_0218778c};
+Unk02189604Fn gStripStruckFuncEntry;
+static Init sInit;
+

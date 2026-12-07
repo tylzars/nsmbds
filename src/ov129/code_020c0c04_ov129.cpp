@@ -21,32 +21,6 @@
 #include "code_0205a70c.h"
 #include "code_01ffc968.h"
 
-const s32 gRankRowLayoutYByCount[10] = {0, 0, 0, 0, 0x54, 0x18, 0x48, 0x18, 0x44, 0x18};
-
-static inline Unk020c0c04Fn AdvanceRevealFirst_inline() {
-    return &UnkStruct_020c0c04::AdvanceRevealFirst;
-}
-
-static inline Unk020c0c04Fn AdvanceRevealFourth_inline() {
-    return &UnkStruct_020c0c04::AdvanceRevealFourth;
-}
-
-static inline Unk020c0c04Fn AdvanceBlinkLocalRow_inline() {
-    return &UnkStruct_020c0c04::AdvanceBlinkLocalRow;
-}
-
-static inline Unk020c0c04Fn AdvanceRankAndPlaceRows_inline() {
-    return &UnkStruct_020c0c04::AdvanceRankAndPlaceRows;
-}
-
-static inline Unk020c0c04Fn AdvanceRevealSecond_inline() {
-    return &UnkStruct_020c0c04::AdvanceRevealSecond;
-}
-
-static inline Unk020c0c04Fn AdvanceRevealThird_inline() {
-    return &UnkStruct_020c0c04::AdvanceRevealThird;
-}
-
 void UnkStruct_020c0c04::ResetAll() {
     ClearRowsAndHandler();
     for (s32 i = 0; i < 4; i++) {
@@ -137,8 +111,10 @@ void UnkStruct_020c0c04::EnableTimeMode() {
 }
 
 void UnkStruct_020c0c04::StartRanking() {
-    mHandlerFunc = AdvanceRankAndPlaceRows_inline();
+    mHandlerFunc = &UnkStruct_020c0c04::AdvanceRankAndPlaceRows;
 }
+
+const s32 gRankRowLayoutYByCount[10] = {0, 0, 0, 0, 0x54, 0x18, 0x48, 0x18, 0x44, 0x18};
 
 void UnkStruct_020c0c04::SetRowValue(s32 playerIndex, s32 value) {
     mRows[playerIndex].mValue = value;
@@ -317,7 +293,7 @@ void UnkStruct_020c0c04::AdvanceRankAndPlaceRows() {
         mRows[i].mPosX = 128;
     }
 
-    mHandlerFunc = AdvanceRevealFourth_inline();
+    mHandlerFunc = &UnkStruct_020c0c04::AdvanceRevealFourth;
     mTimer = 48;
     mRevealedCount = 0;
 }
@@ -335,7 +311,7 @@ void UnkStruct_020c0c04::AdvanceRevealFirst() {
             func_ov130_021232a8(331);
         }
     }
-    mHandlerFunc = AdvanceBlinkLocalRow_inline();
+    mHandlerFunc = &UnkStruct_020c0c04::AdvanceBlinkLocalRow;
 }
 
 void UnkStruct_020c0c04::AdvanceRevealSecond() {
@@ -357,7 +333,7 @@ void UnkStruct_020c0c04::AdvanceRevealSecond() {
     } else {
         mTimer = 48;
     }
-    mHandlerFunc = AdvanceRevealFirst_inline();
+    mHandlerFunc = &UnkStruct_020c0c04::AdvanceRevealFirst;
 }
 
 void UnkStruct_020c0c04::AdvanceRevealThird() {
@@ -378,7 +354,7 @@ void UnkStruct_020c0c04::AdvanceRevealThird() {
     if (v1 == 0) {
         mTimer = 0;
     }
-    mHandlerFunc = AdvanceRevealSecond_inline();
+    mHandlerFunc = &UnkStruct_020c0c04::AdvanceRevealSecond;
 }
 
 void UnkStruct_020c0c04::AdvanceRevealFourth() {
@@ -400,7 +376,7 @@ void UnkStruct_020c0c04::AdvanceRevealFourth() {
     } else {
         mTimer = 48;
     }
-    mHandlerFunc = AdvanceRevealThird_inline();
+    mHandlerFunc = &UnkStruct_020c0c04::AdvanceRevealThird;
 }
 
 void UnkStruct_020c0c04::AdvanceBlinkLocalRow() {

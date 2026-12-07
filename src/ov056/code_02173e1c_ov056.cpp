@@ -534,36 +534,20 @@ Unk02173e1cFn gBackAndForthFuncEntry;
 Unk02173e1cFn gLandingAnimationFuncEntry;
 Unk02173e1cFn gAnimationThenJumpFuncEntry;
 Unk02173e1cFn gSledgeBrosJumpFuncEntry;
-
-static inline Unk02173e1cFn GetLandingAnimationFunc() {
-    return &SledgeBros::AdvanceLandingAnimation;
-}
-
-static inline Unk02173e1cFn GetBackAndForthFunc() {
-    return &SledgeBros::AdvanceBackAndForth;
-}
-
-static inline Unk02173e1cFn GetThrowThenJumpFunc() {
-    return &SledgeBros::AdvanceThrowThenJump;
-}
-
-static inline Unk02173e1cFn GetAnimationThenJumpFunc() {
-    return &SledgeBros::AdvanceAnimationThenJump;
-}
-
-static inline Unk02173e1cFn GetJumpFunc() {
-    return &SledgeBros::AdvanceJump;
-}
+const ColliderParams gSecondColliderParams = {0, 0x8000, 0xc000, 0x8000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
 
 struct Init {
     Init() {
-        gBackAndForthFuncEntry = GetBackAndForthFunc();
-        gThrowThenJumpFuncEntry = GetThrowThenJumpFunc();
-        gAnimationThenJumpFuncEntry = GetAnimationThenJumpFunc();
-        gSledgeBrosJumpFuncEntry = GetJumpFunc();
-        gLandingAnimationFuncEntry = GetLandingAnimationFunc();
+        gBackAndForthFuncEntry = &SledgeBros::AdvanceBackAndForth;
+        gThrowThenJumpFuncEntry = &SledgeBros::AdvanceThrowThenJump;
+        gAnimationThenJumpFuncEntry = &SledgeBros::AdvanceAnimationThenJump;
+        gSledgeBrosJumpFuncEntry = &SledgeBros::AdvanceJump;
+        gLandingAnimationFuncEntry = &SledgeBros::AdvanceLandingAnimation;
     }
 };
+
+ProcessKindRecord gSledgeBrosRecord = {{CreateSledgeBros, 0x46, 0x52}, LoadSledgeBrosFiles};
+const ColliderParams gMainColliderParams = {0, 0x14000, 0x8000, 0x4000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
 static Init sInit;
 
 BOOL SledgeBros::AdvanceNormalState() {
@@ -617,6 +601,3 @@ s32 SledgeBros::Release() {
     return TRUE;
 }
 
-const ColliderParams gSecondColliderParams = {0, 0x8000, 0xc000, 0x8000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
-const ColliderParams gMainColliderParams = {0, 0x14000, 0x8000, 0x4000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
-ProcessKindRecord gSledgeBrosRecord = {{CreateSledgeBros, 0x46, 0x52}, LoadSledgeBrosFiles};

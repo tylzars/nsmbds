@@ -15,55 +15,11 @@
 
 inline Vector::Vector() {}
 
-static inline Unk02143b04Fn data_ov035_02143a88_inline() {
-    return &BombMenbo::func_ov035_02142944;
-}
-static inline Unk02143b04Fn data_ov035_02143a90_inline() {
-    return &BombMenbo::func_ov035_02142568;
-}
-static inline Unk02143b04Fn data_ov035_02143a80_inline() {
-    return &BombMenbo::func_ov035_02142944;
-}
-static inline Unk02143b04Fn data_ov035_02143ae8_inline() {
-    return &BombMenbo::func_ov035_02142944;
-}
-static inline Unk02143b04Fn data_ov035_02143ae0_inline() {
-    return &BombMenbo::func_ov035_02142568;
-}
-static inline Unk02143b04Fn data_ov035_02143ad8_inline() {
-    return &BombMenbo::func_ov035_02142944;
-}
-static inline Unk02143b04Fn data_ov035_02143ad0_inline() {
-    return &BombMenbo::func_ov035_021427b8;
-}
-static inline Unk02143b04Fn data_ov035_02143ac8_inline() {
-    return &BombMenbo::func_ov035_021427b8;
-}
-static inline Unk02143b04Fn data_ov035_02143ac0_inline() {
-    return &BombMenbo::func_ov035_02142944;
-}
-static inline Unk02143b04Fn data_ov035_02143ab8_inline() {
-    return &BombMenbo::func_ov035_02142944;
-}
-static inline Unk02143b04Fn data_ov035_02143ab0_inline() {
-    return &BombMenbo::func_ov035_02142944;
-}
-static inline Unk02143b04Fn data_ov035_02143aa8_inline() {
-    return &BombMenbo::func_ov035_021427b8;
-}
-static inline Unk02143b04Fn data_ov035_02143aa0_inline() {
-    return &BombMenbo::func_ov035_02142568;
-}
-static inline Unk02143b04Fn data_ov035_02143a98_inline() {
-    return &BombMenbo::func_ov035_021427b8;
-}
-
-const s32 data_ov035_02143a08[2] = {0x6000, -0x6000};
-const s32 data_ov035_02143a00[2] = {0x4000, -0x4000};
-const TileBoundsRecord data_ov035_02143a10 = {0, 0x14000, 0x8000};
-const ColliderParams data_ov035_02143a1c = {0, 0x6000, 0xa000, 0x6000, 5, 0, 0x93, -2, 0, func_ov000_02098c78};
-
 ProcessKindRecord data_ov035_02143af0 = {{func_ov035_02143094, 0x51, 0x66}, LoadBombMenboFiles};
+const ColliderParams data_ov035_02143a1c = {0, 0x6000, 0xa000, 0x6000, 5, 0, 0x93, -2, 0, func_ov000_02098c78};
+const s32 data_ov035_02143a00[2] = {0x4000, -0x4000};
+const s32 data_ov035_02143a08[2] = {0x6000, -0x6000};
+const TileBoundsRecord data_ov035_02143a10 = {0, 0x14000, 0x8000};
 
 Process *func_ov035_02143094(void) {
     return new BombMenbo;
@@ -114,9 +70,9 @@ s32 BombMenbo::TryInitOnCreate() {
     mStompSoundId = 0x6f;
     mUnk_4b4 = 0;
     if ((mUnk_08 & 1) != 0) {
-        SetCurrentFunc(data_ov035_02143ae0_inline());
+        SetCurrentFunc(&BombMenbo::func_ov035_02142568);
     } else {
-        SetCurrentFunc(data_ov035_02143ad8_inline());
+        SetCurrentFunc(&BombMenbo::func_ov035_02142944);
     }
     return TRUE;
 }
@@ -222,17 +178,17 @@ BOOL BombMenbo::func_ov035_02142944() {
         mBombMenboNsbmdAndNsbca.mUnk_90.func_0201feb8();
         if (mBombMenboNsbmdAndNsbca.mUnk_90.func_0201fe34() != 0 && mVelocity.x == 0) {
             if (mUnk_4b5 != 0) {
-                SetCurrentFunc(data_ov035_02143ad0_inline());
+                SetCurrentFunc(&BombMenbo::func_ov035_021427b8);
             } else if (v4 != 0) {
                 if (mFacing != (u8) (((u32) a & 0x80000000) >> 31)) {
-                    SetCurrentFunc(data_ov035_02143ac8_inline());
+                    SetCurrentFunc(&BombMenbo::func_ov035_021427b8);
                 } else {
-                    SetCurrentFunc(data_ov035_02143ac0_inline());
+                    SetCurrentFunc(&BombMenbo::func_ov035_02142944);
                 }
             } else if (data_ov000_020ca294 != 0) {
-                SetCurrentFunc(data_ov035_02143a88_inline());
+                SetCurrentFunc(&BombMenbo::func_ov035_02142944);
             } else {
-                SetCurrentFunc(data_ov035_02143a90_inline());
+                SetCurrentFunc(&BombMenbo::func_ov035_02142568);
             }
         }
     }
@@ -254,17 +210,17 @@ BOOL BombMenbo::func_ov035_021427b8() {
         if (mRotation.mAngleY == data_ov000_020c4ec8[mFacing]) {
             if (mUnk_4b5 != 0) {
                 if (data_ov000_020ca294 != 0) {
-                    SetCurrentFunc(data_ov035_02143ae8_inline());
+                    SetCurrentFunc(&BombMenbo::func_ov035_02142944);
                 } else {
-                    SetCurrentFunc(data_ov035_02143aa0_inline());
+                    SetCurrentFunc(&BombMenbo::func_ov035_02142568);
                 }
                 return TRUE;
             }
             if (b <= 0 && mFacing != (u8) (((u32) a & 0x80000000) >> 31)) {
-                SetCurrentFunc(data_ov035_02143a98_inline());
+                SetCurrentFunc(&BombMenbo::func_ov035_021427b8);
                 return TRUE;
             }
-            SetCurrentFunc(data_ov035_02143ab8_inline());
+            SetCurrentFunc(&BombMenbo::func_ov035_02142944);
             return TRUE;
         }
         mBombMenboNsbmdAndNsbca.mUnk_90.func_0201feb8();
@@ -304,7 +260,7 @@ BOOL BombMenbo::func_ov035_02142568() {
                     v4 = 1;
                 }
                 if (mUnk_4b5 != 0) {
-                    SetCurrentFunc(data_ov035_02143ab0_inline());
+                    SetCurrentFunc(&BombMenbo::func_ov035_02142944);
                 } else {
                     u8 v;
                     if (v4 != 0) {
@@ -315,9 +271,9 @@ BOOL BombMenbo::func_ov035_02142568() {
                         v = (((AdvanceRandomAndSetCaller() & 0x7fff) << 1) >> 15);
                     }
                     if (mFacing == v) {
-                        SetCurrentFunc(data_ov035_02143a80_inline());
+                        SetCurrentFunc(&BombMenbo::func_ov035_02142944);
                     } else {
-                        SetCurrentFunc(data_ov035_02143aa8_inline());
+                        SetCurrentFunc(&BombMenbo::func_ov035_021427b8);
                     }
                 }
             }

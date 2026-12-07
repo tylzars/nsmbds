@@ -419,35 +419,6 @@ s32 UnkStruct_021894a8::Release() {
     return TRUE;
 }
 
-Unk021894a8Fn gCurveDefaultFuncEntry;
-
-static inline Unk021894a8Fn func_ov098_02189468_inline() {
-    return &UnkStruct_021894a8::AdvanceEndWhenCurveFinished;
-}
-
-Unk021894a8Fn gCurveInitialFuncEntry;
-
-static inline Unk021894a8Fn func_ov098_02189470_inline() {
-    return &UnkStruct_021894a8::AdvanceStartCurveWhenFlagged;
-}
-
-Unk021894a8Fn gCurveBrokenFuncEntry;
-
-static inline Unk021894a8Fn func_ov098_02189460_inline() {
-    return &UnkStruct_021894a8::AdvanceResolveStrikeAndBreak;
-}
-
-struct Init {
-    Init() {
-        gCurveDefaultFuncEntry = func_ov098_02189460_inline();
-        gCurveInitialFuncEntry = func_ov098_02189470_inline();
-        gCurveBrokenFuncEntry = func_ov098_02189468_inline();
-    }
-};
-static Init sInit;
-
-const u16 gCurveBreakValues[2] = {3, 6};
-ProcessKindRecord gCurveRecord = {{func_ov098_02186664, 0xfa, 0x6a}, func_ov098_02186414};
 BoundsRecord gCurveBoundsRecord = {-0x8000,
                                    0x8000,
                                    0x8000,
@@ -455,3 +426,19 @@ BoundsRecord gCurveBoundsRecord = {-0x8000,
                                    UnkStruct_021894a8::RecordContactAndScoreChain,
                                    (Unk020abcfcFn) UnkStruct_021894a8::RecordVerticalStrikeAndBreak,
                                    (Unk020abcfcFn) UnkStruct_021894a8::RecordSideAndBreakOnGiant};
+
+struct Init {
+    Init() {
+        gCurveDefaultFuncEntry = &UnkStruct_021894a8::AdvanceResolveStrikeAndBreak;
+        gCurveInitialFuncEntry = &UnkStruct_021894a8::AdvanceStartCurveWhenFlagged;
+        gCurveBrokenFuncEntry = &UnkStruct_021894a8::AdvanceEndWhenCurveFinished;
+    }
+};
+
+const u16 gCurveBreakValues[2] = {3, 6};
+Unk021894a8Fn gCurveDefaultFuncEntry;
+Unk021894a8Fn gCurveInitialFuncEntry;
+ProcessKindRecord gCurveRecord = {{func_ov098_02186664, 0xfa, 0x6a}, func_ov098_02186414};
+Unk021894a8Fn gCurveBrokenFuncEntry;
+static Init sInit;
+

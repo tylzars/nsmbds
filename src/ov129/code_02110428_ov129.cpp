@@ -24,12 +24,29 @@ static inline const s16 *func_ov129_02112668_inline(s32 i) {
     return &data_02080304[i];
 }
 
-const s32 gMultiRoamerSpeedKindByPattern[5] = {1, 3, 7, 1, 7};
-const s32 gMultiRoamerStartKindByPattern[5] = {0, 0, 0, 0, 0};
-const s32 gMultiRoamerCountByPattern[15] = {6, 0xa, 3, 0xc, 4, 0xa, 0x10, 4, 0x14, 5, 0xc, 0x14, 5, 0x18, 6};
 s32 data_ov129_0211b97c[3] = {0x19, 0x2c, 0x2f};
+const s32 gMultiRoamerStartKindByPattern[5] = {0, 0, 0, 0, 0};
+const u8 gMultiIntroActorStandImages[8] = {0, 1, 2, 3, 4, 3, 2, 1};
+Unk02110428FnB gMultiRoundStateAdvanceFuncs[5] = {&UnkStruct_02110428::AdvanceStartThenEnterIntro, &UnkStruct_02110428::AdvanceIntro,
+                                                  &UnkStruct_02110428::AdvanceDrawingAndCountdown, &UnkStruct_02110428::AdvanceNumberingThenEnterResult,
+                                                  &UnkStruct_02110428::AdvanceResultThenMessageOrRank};
+const s32 gMultiRoamerCountByPattern[15] = {6, 0xa, 3, 0xc, 4, 0xa, 0x10, 4, 0x14, 5, 0xc, 0x14, 5, 0x18, 6};
+const s32 gMultiRoamerSpeedKindByPattern[5] = {1, 3, 7, 1, 7};
 Unk02118e0c data_ov129_0211b988 = {func_ov129_02113768, 0x1730173, 1, 0xb, data_ov129_0211b97c};
+Unk02110428Fn gMultiRoamerStateAdvanceFuncs[8] = {&UnkStruct_02110428::AdvanceSetupThenEnterMove, &UnkStruct_02110428::AdvanceMoveUntilIntroEnds,
+                                                  &UnkStruct_02110428::AdvanceFadeThenEnterMoveAndTrap, &UnkStruct_02110428::AdvanceMoveStopAndTrap,
+                                                  &UnkStruct_02110428::AdvanceMoveAndTrapUntilTimer, &UnkStruct_02110428::AdvanceTimerThenAddBurstAndRemove,
+                                                  &UnkStruct_02110428::AdvanceFadeThenEnterReverseTimer, &UnkStruct_02110428::AdvanceTimerThenReverseAndFade};
 s32 gMultiStampMask[8] = {0x111100, 0x1111110, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x1111110, 0x111100};
+Unk02110428Fn gMultiIntroActorStateAdvanceFuncs[5] = {&UnkStruct_02110428::AdvanceStartThenEnterMoveIn, &UnkStruct_02110428::AdvanceMoveInThenEnterPose,
+                                                      &UnkStruct_02110428::AdvanceStandThenEnterLower, &UnkStruct_02110428::AdvanceLowerThenRise,
+                                                      &UnkStruct_02110428::AdvanceTimerThenEndIntro};
+const u8 gMultiIntroActorMoveImages[8] = {0, 1, 2, 3, 4, 3, 2, 1};
+const s32 gExtraImageIndices[8] = {0, 1, 2, 3, 4, 3, 2, 1};
+const u16 gMultiBlinkStepFrameCounts[8] = {0x18, 0x18, 8, 8, 4, 4, 4, 4};
+Unk02110428Fn gReflectingImageStateAdvanceFuncs[3] = {&UnkStruct_02110428::AdvanceStartThenEnterMove, &UnkStruct_02110428::AdvanceMoveAndReflect,
+                                                      &UnkStruct_02110428::AdvanceStopReflectingImage};
+const s32 gMultiTrapPointOffsets[10] = {0, 0, -6, -6, -6, 6, 6, -6, 6, 6};
 
 UnkStruct_02110428 *func_ov129_02113768() {
     return new UnkStruct_02110428();
@@ -516,9 +533,6 @@ void UnkStruct_02110428::MoveAlongAngle(s32 roamerIndex) {
     s16 sine = data_02080304[(mRoamers[roamerIndex].mAngle >> 4) * 2];
     mRoamers[roamerIndex].mPosY += (s32) ((s64) sine * mRoamers[roamerIndex].mSpeed + 0x800 >> 12);
 }
-
-const u8 gMultiIntroActorStandImages[8] = {0, 1, 2, 3, 4, 3, 2, 1};
-const s32 gMultiTrapPointOffsets[10] = {0, 0, -6, -6, -6, 6, 6, -6, 6, 6};
 
 void UnkStruct_02110428::ReflectAtWalls(s32 roamerIndex) {
     s32 pixelColumn = mRoamers[roamerIndex].mPosX >> 12;
@@ -1166,132 +1180,6 @@ void UnkStruct_02110428::AdvanceMoveInThenEnterPose(s32 actorIndex) {
     mIntroActors[actorIndex].mImageIndex = 0;
     mIntroActors[actorIndex].mImageShownFrames = 0;
     mIntroActors[actorIndex].mVelocityX = 0;
-}
-
-const u8 gMultiIntroActorMoveImages[8] = {0, 1, 2, 3, 4, 3, 2, 1};
-const u16 gMultiBlinkStepFrameCounts[8] = {0x18, 0x18, 8, 8, 4, 4, 4, 4};
-const s32 gExtraImageIndices[8] = {0, 1, 2, 3, 4, 3, 2, 1};
-
-static inline Unk02110428Fn func_ov129_0211240c_inline();
-static inline Unk02110428Fn func_ov129_0211234c_inline();
-static inline Unk02110428Fn func_ov129_021122d8_inline();
-static inline Unk02110428Fn func_ov129_02112108_inline();
-static inline Unk02110428Fn func_ov129_02110608_inline();
-static inline Unk02110428Fn func_ov129_02110f3c_inline();
-static inline Unk02110428Fn func_ov129_02111158_inline();
-static inline Unk02110428FnB func_ov129_021130ec_inline();
-static inline Unk02110428FnB func_ov129_0211314c_inline();
-static inline Unk02110428Fn func_ov129_021110b0_inline();
-static inline Unk02110428Fn func_ov129_021127b4_inline();
-static inline Unk02110428Fn func_ov129_02112480_inline();
-static inline Unk02110428FnB func_ov129_02112f88_inline();
-static inline Unk02110428Fn func_ov129_02111ef0_inline();
-static inline Unk02110428FnB func_ov129_02112e48_inline();
-static inline Unk02110428FnB func_ov129_0211312c_inline();
-static inline Unk02110428Fn func_ov129_02112740_inline();
-static inline Unk02110428Fn func_ov129_02110630_inline();
-static inline Unk02110428Fn func_ov129_021107e0_inline();
-static inline Unk02110428Fn func_ov129_02110e48_inline();
-static inline Unk02110428Fn func_ov129_021112a8_inline();
-
-Unk02110428FnB gMultiRoundStateAdvanceFuncs[5] = {func_ov129_0211314c_inline(), func_ov129_0211312c_inline(),
-                                                  func_ov129_021130ec_inline(), func_ov129_02112f88_inline(),
-                                                  func_ov129_02112e48_inline()};
-
-Unk02110428Fn gMultiRoamerStateAdvanceFuncs[8] = {func_ov129_021127b4_inline(), func_ov129_02112740_inline(),
-                                                  func_ov129_02112480_inline(), func_ov129_0211240c_inline(),
-                                                  func_ov129_0211234c_inline(), func_ov129_021122d8_inline(),
-                                                  func_ov129_02112108_inline(), func_ov129_02111ef0_inline()};
-
-Unk02110428Fn gMultiIntroActorStateAdvanceFuncs[5] = {func_ov129_021112a8_inline(), func_ov129_02111158_inline(),
-                                                      func_ov129_021110b0_inline(), func_ov129_02110f3c_inline(),
-                                                      func_ov129_02110e48_inline()};
-
-Unk02110428Fn gReflectingImageStateAdvanceFuncs[3] = {func_ov129_021107e0_inline(), func_ov129_02110630_inline(),
-                                                      func_ov129_02110608_inline()};
-
-static inline Unk02110428Fn func_ov129_0211240c_inline() {
-    return &UnkStruct_02110428::AdvanceMoveStopAndTrap;
-}
-
-static inline Unk02110428Fn func_ov129_0211234c_inline() {
-    return &UnkStruct_02110428::AdvanceMoveAndTrapUntilTimer;
-}
-
-static inline Unk02110428Fn func_ov129_021122d8_inline() {
-    return &UnkStruct_02110428::AdvanceTimerThenAddBurstAndRemove;
-}
-
-static inline Unk02110428Fn func_ov129_02112108_inline() {
-    return &UnkStruct_02110428::AdvanceFadeThenEnterReverseTimer;
-}
-
-static inline Unk02110428Fn func_ov129_02110608_inline() {
-    return &UnkStruct_02110428::AdvanceStopReflectingImage;
-}
-
-static inline Unk02110428Fn func_ov129_02110f3c_inline() {
-    return &UnkStruct_02110428::AdvanceLowerThenRise;
-}
-
-static inline Unk02110428Fn func_ov129_02111158_inline() {
-    return &UnkStruct_02110428::AdvanceMoveInThenEnterPose;
-}
-
-static inline Unk02110428FnB func_ov129_021130ec_inline() {
-    return &UnkStruct_02110428::AdvanceDrawingAndCountdown;
-}
-
-static inline Unk02110428FnB func_ov129_0211314c_inline() {
-    return &UnkStruct_02110428::AdvanceStartThenEnterIntro;
-}
-
-static inline Unk02110428Fn func_ov129_021110b0_inline() {
-    return &UnkStruct_02110428::AdvanceStandThenEnterLower;
-}
-
-static inline Unk02110428Fn func_ov129_021127b4_inline() {
-    return &UnkStruct_02110428::AdvanceSetupThenEnterMove;
-}
-
-static inline Unk02110428Fn func_ov129_02112480_inline() {
-    return &UnkStruct_02110428::AdvanceFadeThenEnterMoveAndTrap;
-}
-
-static inline Unk02110428FnB func_ov129_02112f88_inline() {
-    return &UnkStruct_02110428::AdvanceNumberingThenEnterResult;
-}
-
-static inline Unk02110428Fn func_ov129_02111ef0_inline() {
-    return &UnkStruct_02110428::AdvanceTimerThenReverseAndFade;
-}
-
-static inline Unk02110428FnB func_ov129_02112e48_inline() {
-    return &UnkStruct_02110428::AdvanceResultThenMessageOrRank;
-}
-
-static inline Unk02110428FnB func_ov129_0211312c_inline() {
-    return &UnkStruct_02110428::AdvanceIntro;
-}
-
-static inline Unk02110428Fn func_ov129_02112740_inline() {
-    return &UnkStruct_02110428::AdvanceMoveUntilIntroEnds;
-}
-
-static inline Unk02110428Fn func_ov129_02110630_inline() {
-    return &UnkStruct_02110428::AdvanceMoveAndReflect;
-}
-
-static inline Unk02110428Fn func_ov129_021107e0_inline() {
-    return &UnkStruct_02110428::AdvanceStartThenEnterMove;
-}
-
-static inline Unk02110428Fn func_ov129_02110e48_inline() {
-    return &UnkStruct_02110428::AdvanceTimerThenEndIntro;
-}
-
-static inline Unk02110428Fn func_ov129_021112a8_inline() {
-    return &UnkStruct_02110428::AdvanceStartThenEnterMoveIn;
 }
 
 void UnkStruct_02110428::AdvanceStandThenEnterLower(s32 actorIndex) {

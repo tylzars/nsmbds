@@ -13,10 +13,6 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-static inline Unk021726c0Fn func_ov056_021726c0_inline1() {
-    return &ThrowingBros::AdvanceJumpAndThrowKindThree;
-}
-
 inline Vector::Vector() {}
 
 Process *CreateThrowingBros(void) {
@@ -576,31 +572,21 @@ void ThrowingBros::RefreshNodePositionsAfterDraw() {
     }
 }
 
-const s16 gProjectileAngleYByFacing[2] = {0, -0x8000};
-const s16 gProjectileAngleZByFacing[2] = {0x2000, -0x2000};
-const u16 gRiseTimerByIndex[2] = {0x28, 0x20};
-const u16 gPaletteOffsetByIndex[4] = {0, 2, 4, 0};
-const s32 gProjectileOffsetXByFacing[2] = {-0x4000, -0x4000};
-const s32 gJumpVelocityByIndex[2] = {0x3000, 0x6000};
-u16 gAllKindsPaletteBase;
-static inline Unk021726c0Fn func_ov056_0217336c_inline();
-
-static inline Unk021726c0Fn func_ov056_02172e18_inline() {
-    return &ThrowingBros::AdvanceMoveAndThrowBoomerangs;
-}
-
-Unk021726c0Fn gJumpAndThrowHammersFuncEntry = func_ov056_0217336c_inline();
-Unk021726c0Fn gJumpAndThrowKindThreeFuncEntry = func_ov056_021726c0_inline1();
-
-static inline Unk021726c0Fn func_ov056_0217336c_inline() {
-    return &ThrowingBros::AdvanceJumpAndThrowHammers;
-}
-
-Unk021726c0Fn gMoveAndThrowBoomerangsFuncEntry = func_ov056_02172e18_inline();
 const s32 gProjectileOffsetZByFacing[2] = {0x10000, 0};
-const TileBoundsRecord gAllKindsTopBounds = {0, 0, 0};
-const TileBoundsRecord gAllKindsSideBounds = {0, 0x8000, 0x8000};
-const ColliderParams gAllKindsColliderParams = {0, 0xe000, 0x8000, 0xe000, 4, 0, 0xd3, 0xfffe, 0, func_ov000_02098c78};
-ProcessKindRecord gBoomerangBrosRecord = {{CreateBoomerangBros, 0x59, 0x70}, AllKindsLoadFilesAndTexPlttBase};
-ProcessKindRecord gThrowingBrosRecord = {{CreateThrowingBros, 0x44, 0x50}, AllKindsLoadFilesAndTexPlttBase};
+u16 gAllKindsPaletteBase;
+Unk021726c0Fn gJumpAndThrowHammersFuncEntry = &ThrowingBros::AdvanceJumpAndThrowHammers;
+Unk021726c0Fn gJumpAndThrowKindThreeFuncEntry = &ThrowingBros::AdvanceJumpAndThrowKindThree;
+const s32 gJumpVelocityByIndex[2] = {0x3000, 0x6000};
+const s32 gProjectileOffsetXByFacing[2] = {-0x4000, -0x4000};
+const u16 gPaletteOffsetByIndex[4] = {0, 2, 4, 0};
+Unk021726c0Fn gMoveAndThrowBoomerangsFuncEntry = &ThrowingBros::AdvanceMoveAndThrowBoomerangs;
 ProcessKindRecord gFireBrosRecord = {{CreateFireBros, 0x58, 0x6f}, AllKindsLoadFilesAndTexPlttBase};
+const s16 gProjectileAngleZByFacing[2] = {0x2000, -0x2000};
+const ColliderParams gAllKindsColliderParams = {0, 0xe000, 0x8000, 0xe000, 4, 0, 0xd3, 0xfffe, 0, func_ov000_02098c78};
+const TileBoundsRecord gAllKindsTopBounds = {0, 0, 0};
+ProcessKindRecord gThrowingBrosRecord = {{CreateThrowingBros, 0x44, 0x50}, AllKindsLoadFilesAndTexPlttBase};
+ProcessKindRecord gBoomerangBrosRecord = {{CreateBoomerangBros, 0x59, 0x70}, AllKindsLoadFilesAndTexPlttBase};
+const s16 gProjectileAngleYByFacing[2] = {0, -0x8000};
+const u16 gRiseTimerByIndex[2] = {0x28, 0x20};
+const TileBoundsRecord gAllKindsSideBounds = {0, 0x8000, 0x8000};
+
