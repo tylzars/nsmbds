@@ -9,7 +9,7 @@ class KoopaKey;
 
 typedef BOOL (KoopaKey::*Unk021469c4Fn)();
 
-class KoopaKey : public UnkStruct_020ce83c {
+class KoopaKey : public ModelObject {
 public:
     KoopaKey() {}
     virtual ~KoopaKey() {}

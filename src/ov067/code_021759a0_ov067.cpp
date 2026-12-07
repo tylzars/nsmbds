@@ -165,7 +165,7 @@ BOOL BigPukupuku::func_ov067_02176150() {
             func_020433f8(&mRotation.mAngleX, v3, 0x40);
         }
         AdvancePosByVelocity();
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -208,7 +208,7 @@ BOOL BigPukupuku::func_ov067_02175cfc() {
             }
             if (c.x >= v5->x && d.x <= v5->x && c.y <= v5->y && d.y >= v5->y && mUnk_4d0 == 0) {
                 mUnk_4ce = 1;
-                mUnk_3f4.StartAnimation(0, 0, 0x2000, 0);
+                mModel.StartAnimation(0, 0, 0x2000, 0);
             }
             func_ov067_02176150();
             func_ov067_021764e8();
@@ -270,16 +270,16 @@ BOOL BigPukupuku::func_ov067_02175cfc() {
                 mVelocity.y = 0;
                 mVelocity.z = 0;
                 mUnk_4cf = 0;
-                mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
+                mModel.StartAnimation(0, 0, 0x800, 0);
             }
-            mUnk_3f4.mUnk_90.func_0201feb8();
+            mModel.mUnk_90.func_0201feb8();
         }
     }
     return TRUE;
 }
 
 s32 BigPukupuku::TryCreateModelsOrLocateTex() {
-    return mUnk_3f4.TryInitModelAndAnm(FindSlotFileData(0x4bf), FindSlotFileData(0x4be), 0, 0, 0) != 0;
+    return mModel.TryInitModelAndAnm(FindSlotFileData(0x4bf), FindSlotFileData(0x4be), 0, 0, 0) != 0;
 }
 
 s32 BigPukupuku::TryInitOnCreate() {
@@ -303,16 +303,16 @@ s32 BigPukupuku::TryInitOnCreate() {
     mCollider.mUnk_aa = 1;
     mCollider.SetupCollider(this, &data_ov067_021766d8, 0);
     mCollider.AddToColliderList();
-    mUnk_4a0.mX = 0;
-    mUnk_4a0.mY = 0;
-    mUnk_4ac.mX = 0;
-    mUnk_4ac.mY = 0;
-    mUnk_4b9 = 0xff;
-    mUnk_4b8 = 0;
+    mRotationOffset.mX = 0;
+    mRotationOffset.mY = 0;
+    mDrawOffset.mX = 0;
+    mDrawOffset.mY = 0;
+    mAlpha = 0xff;
+    mIsFogEnabled = 0;
     mUnk_49c = -1;
     mUnk_4c8 = (-((mPos.y + 0x10000) >> 12)) >> 4;
     func_ov000_020988d0(mUnk_4c8);
-    mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
+    mModel.StartAnimation(0, 0, 0x800, 0);
     mFacing = func_ov000_0209acd4(this, &mPos);
     mRotation.mAngleY = data_ov067_0217669c[mFacing];
     if (mUnk_4c4 != 0) {
@@ -352,7 +352,7 @@ BOOL BigPukupuku::AdvanceNormalState() {
 }
 
 void BigPukupuku::func_v67() {
-    NNSG3dResMatData *v1 = mUnk_3f4.func_0201980c(0);
+    NNSG3dResMatData *v1 = mModel.func_0201980c(0);
     u16 v2 = data_ov067_02176698[mUnk_4cc];
     v1->mTexPlttBase = v2 + gBigPukupukuTexPlttBase;
 }

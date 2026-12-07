@@ -76,9 +76,9 @@ void ThunderJugem::UpdateFlash() {
     }
     mFlashToggle = (mFlashToggle + 1) & 1;
     if (mFlashToggle == 0) {
-        mUnk_4b8 = 1;
+        mIsFogEnabled = 1;
     } else {
-        mUnk_4b8 = 0;
+        mIsFogEnabled = 0;
     }
     mFlashIntervalTimer = 8;
 }
@@ -93,7 +93,7 @@ BOOL ThunderJugem::StartHurtOrDefeat() {
         mFlashRemaining = 16;
         r = 1;
     }
-    mUnk_4b8 = 1;
+    mIsFogEnabled = 1;
     mFlashToggle = 0;
     mFlashIntervalTimer = 0;
     mCollider.RemoveFromColliderList();
@@ -155,7 +155,7 @@ void ThunderJugem::ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiv
     }
     s32 k = IsRightOfOther(reactiveObject);
     mUnk_3d2 = 2;
-    mUnk_49e = data_ov017_02133898[k];
+    mDrawAngleY = data_ov017_02133898[k];
 }
 
 void ThunderJugem::ReactToStomp() {
@@ -301,7 +301,7 @@ void ThunderJugem::ReactToGroundPoundDive() {
     if (mDamage >= 150) {
         SetCurrentFunc(&data_ov017_02133e70);
         AddScoreAtOffsetUnlessTwoSlots(6, 0, 0x18000, mOwnerSlot);
-        mUnk_4b8 = 1;
+        mIsFogEnabled = 1;
         mFlashToggle = 0;
         mFlashIntervalTimer = 0;
         mFlashRemaining = 16;
@@ -309,7 +309,7 @@ void ThunderJugem::ReactToGroundPoundDive() {
     } else {
         mSavedFuncEntry = mCurrentFuncEntry;
         SetCurrentFunc(&data_ov017_02133e78);
-        mUnk_4b8 = 1;
+        mIsFogEnabled = 1;
         mFlashToggle = 0;
         mFlashIntervalTimer = 0;
         mFlashRemaining = 0x40;
@@ -323,9 +323,9 @@ void ThunderJugem::ReactToProjectile() {
     if (mFlashRemaining != 0) {
         return;
     }
-    mUnk_530 = mUnk_3f4.mUnk_a4;
+    mUnk_530 = mModel.mUnk_a4;
     mUnk_572 = 1;
-    mUnk_3f4.StartAnimation(2, 0x40000000, 0x800, 0);
+    mModel.StartAnimation(2, 0x40000000, 0x800, 0);
     StartSoundId(0x1ae, &mPos);
     mDamage += 10;
     if (StartHurtOrDefeat() != 0) {
@@ -389,7 +389,7 @@ void ThunderJugem::AdvanceFogTable() {
             reg_G3X_FOG_COLOR = 0x1f7fff;
             mFogState = 1;
             mFogPulseCount = 0;
-            mUnk_4b8 = 1;
+            mIsFogEnabled = 1;
             break;
         case 1:
             mUnk_5ab = 1;
@@ -669,7 +669,7 @@ BOOL ThunderJugem::AdvanceIntroGrow() {
     s8 t = nearestSlotObject->mOwnerSlot;
     if (s == 0) {
         mCurrentFuncStep = s + 1;
-        mUnk_3f4.StartAnimation(8, 0, 0x800, 0);
+        mModel.StartAnimation(8, 0, 0x800, 0);
         mScale.x = 0;
         mScale.y = 0;
         mScale.z = 0;
@@ -702,7 +702,7 @@ BOOL ThunderJugem::AdvanceIntroGrow() {
             StartSeqRememberingId(7);
             SetCurrentFunc(&data_ov017_02133e48);
         }
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return 1;
 }
@@ -714,7 +714,7 @@ BOOL ThunderJugem::AdvanceIntroLightning() {
         mChargeTimer = 0x40;
         mChargeEmitterTimer = 0x4f;
         mStrikeEmitterTimer = 0;
-        mUnk_3f4.StartAnimation(4, 0x40000000, 0x800, 0);
+        mModel.StartAnimation(4, 0x40000000, 0x800, 0);
         KeepChargeEmitters();
         StartSoundId(0x5a, &mPos);
     } else if (s != -1) {
@@ -740,7 +740,7 @@ BOOL ThunderJugem::AdvanceIntroLightning() {
             KeepStrikeEmitters();
         }
         if (mChargeTimer == 1) {
-            mUnk_3f4.StartAnimation(5, 0x40000000, 0x800, 0);
+            mModel.StartAnimation(5, 0x40000000, 0x800, 0);
             StopChargeEmitters();
             Vector v(mPos);
             ThunderJugemLightning *thunderJugemLightningObject = CreateThunderJugemLightningObject(&v);
@@ -753,11 +753,11 @@ BOOL ThunderJugem::AdvanceIntroLightning() {
             mSecondTimer = 0x40;
             mLightningCount++;
         }
-        if (mUnk_3f4.mUnk_a4 == 5 && mUnk_3f4.mUnk_90.func_0201fe34() != 0) {
-            mUnk_3f4.StartAnimation(8, 0, 0x800, 0);
+        if (mModel.mUnk_a4 == 5 && mModel.mUnk_90.func_0201fe34() != 0) {
+            mModel.StartAnimation(8, 0, 0x800, 0);
             SetCurrentFunc(&data_ov017_02133e68);
         }
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return 1;
 }
@@ -781,7 +781,7 @@ BOOL ThunderJugem::AdvanceIntroEnd() {
             mEdgeZoomActive = 1;
             mUnk_534 &= ~1;
         }
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return 1;
 }
@@ -827,7 +827,7 @@ void ThunderJugem::StartSwoop() {
     mVelocity.x = 0;
     mVelocity.y = -0x3800;
     mSpeedPerCall = mSwoopSpeedPerCall;
-    mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
+    mModel.StartAnimation(0, 0, 0x800, 0);
 }
 
 BOOL ThunderJugem::AdvanceCircleAndSwoop() {
@@ -870,7 +870,7 @@ BOOL ThunderJugem::AdvanceCircleAndSwoop() {
                 StartNextAttack();
             }
         }
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return 1;
 }
@@ -884,13 +884,13 @@ BOOL ThunderJugem::AdvanceFlipFacing() {
         mFacing ^= 1;
         mTargetVelocity.x = data_ov017_021338fc[mFacing];
         mSpeedPerCall = 0x80;
-        mUnk_3f4.StartAnimation(8, 0, 0x800, 0);
+        mModel.StartAnimation(8, 0, 0x800, 0);
     } else if (s != -1) {
         AdvanceSidewaysFlight(1);
         if (mFirstTimer == 0) {
             SetCurrentFunc(&data_ov017_02133e60);
         }
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return 1;
 }
@@ -906,7 +906,7 @@ BOOL ThunderJugem::AdvanceFlyThenThrow() {
         mVelocity.y = 0;
         mSpeedPerCall = 0x80;
         mThrowTimer = 0x20;
-        mUnk_3f4.StartAnimation(8, 0, 0x800, 0);
+        mModel.StartAnimation(8, 0, 0x800, 0);
     } else if (s != -1) {
         AdvanceSidewaysFlight(0);
         if (mThrowCount < 2) {
@@ -925,7 +925,7 @@ BOOL ThunderJugem::AdvanceFlyThenThrow() {
                 StartNextAttack();
             }
         }
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return 1;
 }
@@ -957,12 +957,12 @@ BOOL ThunderJugem::AdvanceCreateAndThrow() {
             q->mIsCarried = 1;
             mCarriedObjectId = q->mId;
         }
-        mUnk_3f4.StartAnimation(3, 0x40000000, 0x1000, 0);
+        mModel.StartAnimation(3, 0x40000000, 0x1000, 0);
     } else if (s == -1) {
-        mUnk_3f4.StartAnimation(8, 0, 0x800, 0);
+        mModel.StartAnimation(8, 0, 0x800, 0);
     } else {
         AdvanceSidewaysFlight(0);
-        if ((((u32) mUnk_3f4.mUnk_90.mUnk_04 << 4) >> 16) == 0x37 && mCarriedObjectId != 0) {
+        if ((((u32) mModel.mUnk_90.mUnk_04 << 4) >> 16) == 0x37 && mCarriedObjectId != 0) {
             UnkStruct_021526e0 *r = (UnkStruct_021526e0 *) func_0204d6a8(mCarriedObjectId);
             if (r != 0) {
                 r->mIsCarried = 0;
@@ -975,7 +975,7 @@ BOOL ThunderJugem::AdvanceCreateAndThrow() {
             }
             mCarriedObjectId = 0;
         }
-        if (mUnk_3f4.mUnk_90.func_0201fe34() != 0) {
+        if (mModel.mUnk_90.func_0201fe34() != 0) {
             mThrowCount++;
             SetCurrentFunc(&data_ov017_02133ea0);
             if (mThrowCount > 2) {
@@ -985,7 +985,7 @@ BOOL ThunderJugem::AdvanceCreateAndThrow() {
             }
             mThrowTimer = 10;
         }
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return 1;
 }
@@ -1032,7 +1032,7 @@ BOOL ThunderJugem::AdvanceFlyAndCreateLightning() {
         mFirstTimer = 0x40;
         mChargeTimer = 0;
         RefreshEdgeAndClearContact();
-        mUnk_3f4.StartAnimation(8, 0, 0x800, 0);
+        mModel.StartAnimation(8, 0, 0x800, 0);
     } else if (s == -1) {
         mVisible = 1;
     } else {
@@ -1075,7 +1075,7 @@ BOOL ThunderJugem::AdvanceFlyAndCreateLightning() {
                 mChargeTimer = 0x40;
                 mChargeEmitterTimer = 0x4f;
                 mStrikeEmitterTimer = 0;
-                mUnk_3f4.StartAnimation(4, 0x40000000, 0x800, 0);
+                mModel.StartAnimation(4, 0x40000000, 0x800, 0);
                 KeepChargeEmitters();
                 StartSoundId(0x5a, &mPos);
             }
@@ -1102,7 +1102,7 @@ BOOL ThunderJugem::AdvanceFlyAndCreateLightning() {
             KeepStrikeEmitters();
         }
         if (mChargeTimer == 1) {
-            mUnk_3f4.StartAnimation(5, 0x40000000, 0x800, 0);
+            mModel.StartAnimation(5, 0x40000000, 0x800, 0);
             StopChargeEmitters();
             Vector v(mPos);
             ThunderJugemLightning *thunderJugemLightningObject = CreateThunderJugemLightningObject(&v);
@@ -1115,12 +1115,12 @@ BOOL ThunderJugem::AdvanceFlyAndCreateLightning() {
             mSecondTimer = 0x40;
             mLightningCount++;
         }
-        if (mUnk_3f4.mUnk_a4 == 5) {
-            if (mUnk_3f4.mUnk_90.func_0201fe34() != 0) {
-                mUnk_3f4.StartAnimation(8, 0, 0x800, 0);
+        if (mModel.mUnk_a4 == 5) {
+            if (mModel.mUnk_90.func_0201fe34() != 0) {
+                mModel.StartAnimation(8, 0, 0x800, 0);
             }
         }
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return 1;
 }
@@ -1129,7 +1129,7 @@ BOOL ThunderJugem::AdvanceHurtAfterStomp() {
     s8 s = mCurrentFuncStep;
     if (s == 0) {
         mCurrentFuncStep = s + 1;
-        mUnk_3f4.StartAnimation(2, 0x40000000, 0x800, 0);
+        mModel.StartAnimation(2, 0x40000000, 0x800, 0);
     } else if (s != -1) {
         s32 a;
         s32 b;
@@ -1141,7 +1141,7 @@ BOOL ThunderJugem::AdvanceHurtAfterStomp() {
         if (mHurtTimer == 0) {
             SetCurrentFuncOnly(mSavedFuncEntry);
         }
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return 1;
 }
@@ -1150,7 +1150,7 @@ BOOL ThunderJugem::AdvanceKnockBackSpin() {
     s8 s = mCurrentFuncStep;
     if (s == 0) {
         mCurrentFuncStep = s + 1;
-        mUnk_3f4.StartAnimation(2, 0x40000000, 0x800, 0);
+        mModel.StartAnimation(2, 0x40000000, 0x800, 0);
         mSpeedPerCall = 0x300;
         mVelocity.y = 0;
         mTargetVelocity.x = 0;
@@ -1196,7 +1196,7 @@ BOOL ThunderJugem::AdvanceKnockBackSpin() {
                 }
             }
         }
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return 1;
 }
@@ -1210,7 +1210,7 @@ BOOL ThunderJugem::AdvanceSquash() {
         mScale.z = 0x1000;
         GetObjectBySlot(mStomperSlot)->TryEnterInertAction(1);
         mSubStep = 0;
-        mUnk_4b8 = 1;
+        mIsFogEnabled = 1;
         mFlashToggle = 0;
         mFlashIntervalTimer = 0;
         mFlashRemaining = 0x20;
@@ -1265,7 +1265,7 @@ BOOL ThunderJugem::AdvanceSquash() {
                 SetCurrentFunc(&data_ov017_02133e70);
             }
         }
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return 1;
 }
@@ -1312,7 +1312,7 @@ BOOL ThunderJugem::AdvanceSpinToHomeHeight() {
             mColliderEnableTimer = 0x10;
             SetCurrentFuncOnly(mSavedFuncEntry);
         }
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return 1;
 }
@@ -1335,7 +1335,7 @@ BOOL ThunderJugem::AdvanceDefeat() {
         mDefeatTimer = 0x60;
         mUnk_564 = 0x10;
         mUnk_566 = 0;
-        mUnk_3f4.StartAnimation(6, 0x40000000, 0x800, 0);
+        mModel.StartAnimation(6, 0x40000000, 0x800, 0);
         data_ov000_020ca298 = 0;
         data_ov000_020ca8c0 |= 1;
         StopSeqAndClearRequest(0x3c);
@@ -1405,16 +1405,16 @@ BOOL ThunderJugem::AdvanceDefeat() {
                     mVelocity.x = 0;
                     mVelocity.y = 0;
                     mDefeatStep = 2;
-                    mUnk_3f4.StartAnimation(7, 0x40000000, 0x800, 0);
+                    mModel.StartAnimation(7, 0x40000000, 0x800, 0);
                 }
             }
         } else {
             mUnk_1d0.RefreshTopContactWithLine();
-            s32 t = mUnk_4ac.mY - 0x1000;
+            s32 t = mDrawOffset.mY - 0x1000;
             if (t <= -0x8000) {
                 t = -0x8000;
             }
-            mUnk_4ac.mY = t;
+            mDrawOffset.mY = t;
             Vector v(mPos);
             v.y += 0x8000;
             if (mDefeatTimer != 0) {
@@ -1444,7 +1444,7 @@ BOOL ThunderJugem::AdvanceDefeat() {
                 AdvanceFogTable();
             }
         }
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return 1;
 }
@@ -1452,7 +1452,7 @@ BOOL ThunderJugem::AdvanceDefeat() {
 s32 ThunderJugem::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *a = FindSlotFileData(0x5e5);
     void *b = FindSlotFileData(0x5e4);
-    return mUnk_3f4.TryInitModelAndAnm(a, b, 0, 0, 0) != 0;
+    return mModel.TryInitModelAndAnm(a, b, 0, 0, 0) != 0;
 }
 
 s32 ThunderJugem::TryInitOnCreate() {
@@ -1496,14 +1496,14 @@ s32 ThunderJugem::TryInitOnCreate() {
     mBoundsOffset.mY = 0x18;
     mViewBoundsSize.mX = 0x30;
     mViewBoundsSize.mY = 0x30;
-    mUnk_4a0.mX = 0;
-    mUnk_4a0.mY = 0x8000;
-    mUnk_4ac.mX = 0;
-    mUnk_4ac.mY = 0;
+    mRotationOffset.mX = 0;
+    mRotationOffset.mY = 0x8000;
+    mDrawOffset.mX = 0;
+    mDrawOffset.mY = 0;
     mVerticalAcceleration = -0x300;
     mHomeHeight = mPos.y;
-    mUnk_4b9 = 0xff;
-    mUnk_4b8 = 0;
+    mAlpha = 0xff;
+    mIsFogEnabled = 0;
     mUnk_49c = -1;
     mPendingReactions = 1;
     mTargetVelocity.x = 0;
@@ -1530,7 +1530,7 @@ BOOL ThunderJugem::AdvanceNormalState() {
         mFlashRemaining--;
         if (mFlashRemaining == 1) {
             mUnk_572 = 0;
-            mUnk_4b8 = 0;
+            mIsFogEnabled = 0;
             if (!func_ov017_0212f9b8_inline((s32) mCurrentFuncEntry, (s32) &data_ov017_02133e78) &&
                 !func_ov017_0212f9b8_inline((s32) mCurrentFuncEntry, (s32) &data_ov017_02133e70)) {
                 mCollider.AddToColliderList();
@@ -1560,9 +1560,9 @@ BOOL ThunderJugem::AdvanceNormalState() {
 }
 
 void ThunderJugem::RefreshNodePositionsAfterDraw() {
-    mUnk_3f4.TryGetNodePosition(5, &mThrowNodePos);
+    mModel.TryGetNodePosition(5, &mThrowNodePos);
     mThrowNodePos.y -= 0x4000;
-    mUnk_3f4.TryGetNodePosition(6, &mCarryNodePos);
+    mModel.TryGetNodePosition(6, &mCarryNodePos);
 }
 
 static inline Unk0212f900Fn func_ov017_021319b0_inline();

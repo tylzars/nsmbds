@@ -901,7 +901,7 @@ BOOL UnkStruct_0217c6b8::AdvanceNormalState() {
 }
 
 s32 UnkStruct_0217c6b8::TryCreateModelsOrLocateTex() {
-    if (mUnk_3f4.InitModelRenderObject(FindSlotFileData(0x60b), 0, 0) == 0) {
+    if (mModel.InitModelRenderObject(FindSlotFileData(0x60b), 0, 0) == 0) {
         return FALSE;
     }
     if (mUnk_4a0.InitModelRenderObject(FindSlotFileData(0x60c), 0, 0) == 0) {
@@ -914,8 +914,8 @@ s32 UnkStruct_0217c6b8::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
-    func_0205a2d8(mUnk_3f4.mUnk_58, 1, 0x80);
-    func_0205a2d8(mUnk_3f4.mUnk_58, 1, 0x400);
+    func_0205a2d8(mModel.mUnk_58, 1, 0x80);
+    func_0205a2d8(mModel.mUnk_58, 1, 0x400);
     func_0205a2d8(mUnk_4a0.mUnk_58, 1, 0x80);
     func_0205a2d8(mUnk_4a0.mUnk_58, 1, 0x400);
     func_0205a2d8(mUnk_530.mUnk_58, 1, 0x80);
@@ -935,11 +935,11 @@ s32 UnkStruct_0217c6b8::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mUnk_484.mX = 0;
-    mUnk_484.mY = 0;
-    mUnk_490.mX = 0;
-    mUnk_490.mY = 0;
-    mUnk_49d = 0xff;
+    mRotationOffset.mX = 0;
+    mRotationOffset.mY = 0;
+    mDrawOffset.mX = 0;
+    mDrawOffset.mY = 0;
+    mAlpha = 0xff;
     mUnk_49c = 0;
     mCollider.SetupCollider(this, &data_ov077_0217c4ec, 0);
     mUnk_1298.SetupCollider(this, &data_ov077_0217c508, 0);
@@ -984,8 +984,8 @@ s32 UnkStruct_0217c6b8::DrawObject() {
     }
     func_02044888(&data_0208b6e8, b.mAngleY);
     if (mUnk_17c5 == 0) {
-        mUnk_3f4.mUnk_60 = data_0208b6e8;
-        mUnk_3f4.DrawWithScale(&mDrawScale);
+        mModel.mUnk_60 = data_0208b6e8;
+        mModel.DrawWithScale(&mDrawScale);
     } else {
         mUnk_4a0.mUnk_60 = data_0208b6e8;
         mUnk_4a0.DrawWithScale(&mDrawScale);

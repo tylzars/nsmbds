@@ -17,7 +17,7 @@ typedef BOOL (KoopaJr::*Unk021413e4Fn)();
 class Collider;
 
 // KoopaJr is Bowser Jr.
-class KoopaJr : public UnkStruct_020cee34 {
+class KoopaJr : public AnimatedModelObject {
 public:
     KoopaJr() {}
     virtual ~KoopaJr() {}

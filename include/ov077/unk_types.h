@@ -17,7 +17,7 @@ typedef BOOL (UnkStruct_0217c6b8::*Unk0217c6b8Fn)();
 
 class Collider;
 
-class UnkStruct_0217c6b8 : public UnkStruct_020ce83c {
+class UnkStruct_0217c6b8 : public ModelObject {
 public:
     UnkStruct_0217c6b8() {}
     virtual ~UnkStruct_0217c6b8() {}

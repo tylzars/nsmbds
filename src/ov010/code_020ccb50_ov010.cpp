@@ -14,33 +14,34 @@ inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
 
 inline UnkStruct_02123d10::~UnkStruct_02123d10() {}
 
-void UnkStruct_020cd5c8::func_ov010_020cd420() {
-    s32 i = mUnk_a4 >> 4;
-    s32 r = mUnk_a0;
-    s32 k;
-    s64 s = data_02080304[(s32) (i * 2)];
-    k = (s64) data_02080304[i * 2 + 1];
-    mEndOffset.mX = (s32) ((s64) ((s64) r) * k + 0x800 >> 12);
-    mEndOffset.mY = (s32) ((s64) r * s + 0x800 >> 12);
-    s32 w = mUnk_9c >> 1;
-    s32 q = (s32) ((s64) w * (s64) w + 0x800 >> 12) - (s32) ((r >> 1) * (s64) (r >> 1) + 0x800 >> 12);
-    if (q < 0) {
-        q = 0;
+void BulgeCurveStrip::RefreshControlPoints() {
+    s32 i = mEndAngle >> 4;
+    s32 endDistance = mEndDistance;
+    s32 cosine;
+    s64 sine = data_02080304[(s32) (i * 2)];
+    cosine = (s64) data_02080304[i * 2 + 1];
+    mEndOffset.mX = (s32) ((s64) ((s64) endDistance) * cosine + 0x800 >> 12);
+    mEndOffset.mY = (s32) ((s64) endDistance * sine + 0x800 >> 12);
+    s32 halfCurveLength = mCurveLength >> 1;
+    s32 squaredDifference = (s32) ((s64) halfCurveLength * (s64) halfCurveLength + 0x800 >> 12) -
+                            (s32) ((endDistance >> 1) * (s64) (endDistance >> 1) + 0x800 >> 12);
+    if (squaredDifference < 0) {
+        squaredDifference = 0;
     }
-    s32 v = FX_Sqrt(q);
-    if (mUnk_a6 & 1) {
-        v = -v;
+    s32 sideDistance = FX_Sqrt(squaredDifference);
+    if (mSideCount & 1) {
+        sideDistance = -sideDistance;
     }
-    mControlPoints[1].mX = (s32) ((s64) v * s + 0x800 >> 12);
-    mControlPoints[1].mY = (s32) ((s64) v * -k + 0x800 >> 12);
+    mControlPoints[1].mX = (s32) ((s64) sideDistance * sine + 0x800 >> 12);
+    mControlPoints[1].mY = (s32) ((s64) sideDistance * -cosine + 0x800 >> 12);
     mControlPoints[1].mX = mControlPoints[1].mX + (mEndOffset.mX >> 1);
     mControlPoints[1].mY = mControlPoints[1].mY + (mEndOffset.mY >> 1);
     mControlPoints[0].mX = -mControlPoints[1].mX;
     mControlPoints[0].mY = -mControlPoints[1].mY;
     {
-        PlaneVector g = ComputePairDifference(&mEndOffset, &mControlPoints[1].mX);
-        mControlPoints[2].mX = g.mX;
-        mControlPoints[2].mY = g.mY;
+        PlaneVector difference = ComputePairDifference(&mEndOffset, &mControlPoints[1].mX);
+        mControlPoints[2].mX = difference.mX;
+        mControlPoints[2].mY = difference.mY;
     }
     mControlPoints[2].mX = mControlPoints[2].mX << 1;
     mControlPoints[2].mY = mControlPoints[2].mY << 1;
@@ -48,15 +49,15 @@ void UnkStruct_020cd5c8::func_ov010_020cd420() {
     mControlPoints[2].mY = mControlPoints[2].mY + mControlPoints[1].mY;
 }
 
-void UnkStruct_020cd5c8::func_ov010_020cd400(s32 a, s32 b, u16 c, s32 d) {
-    mUnk_9c = a;
-    mUnk_a0 = b;
-    mUnk_a4 = c;
-    mUnk_a6 = d;
-    func_ov010_020cd420();
+void BulgeCurveStrip::InitControlPoints(s32 curveLength, s32 endDistance, u16 endAngle, s32 sideCount) {
+    mCurveLength = curveLength;
+    mEndDistance = endDistance;
+    mEndAngle = endAngle;
+    mSideCount = sideCount;
+    RefreshControlPoints();
 }
 
-void UnkStruct_020cd5c8::DrawCurveStripAt(Vector *position) {
+void BulgeCurveStrip::DrawCurveStripAt(Vector *position) {
     PlaneVector *e =
         WriteCurveFromControlPoints((PlaneVector *) this, &mControlPoints[3], &mControlPoints[3], 8, 0x200);
     s32 z = position->z;
@@ -91,7 +92,7 @@ void UnkStruct_020cd5c8::DrawCurveStripAt(Vector *position) {
     reg_G3_END_VTXS = 0;
 }
 
-void UnkStruct_020ccb50::DrawCurveStrip() {
+void TipCurveStrip::DrawCurveStrip() {
     PlaneVector *e = WriteCurveFromControlPoints(mControlPoints, &mControlPoints[4], &mControlPoints[4], 4, 0x400);
     reg_G3_BEGIN_VTXS = 3;
     PlaneVector *p = &mControlPoints[4];
@@ -111,7 +112,7 @@ void UnkStruct_020ccb50::DrawCurveStrip() {
     reg_G3_END_VTXS = 0;
 }
 
-void UnkStruct_020ccb50::func_ov010_020cd09c() {
+void TipCurveStrip::DrawTipQuad() {
     reg_G3_BEGIN_VTXS = 1;
     reg_G3_VTX_16 = 0x40000080;
     reg_G3_VTX_16 = 0;
@@ -122,105 +123,105 @@ void UnkStruct_020ccb50::func_ov010_020cd09c() {
     reg_G3_END_VTXS = 0;
 }
 
-void UnkStruct_020ccb50::NopUpdate() {}
+void TipCurveStrip::NopUpdate() {}
 
-void UnkStruct_020ccb50::func_ov010_020ccfc0() {
-    s32 a = mUnk_cc + 0x400;
-    s32 c = mUnk_d4;
-    if (a > 0x4000) {
-        a = 0x4000;
+void TipCurveStrip::AdvanceLengthToTarget() {
+    s32 velocity = mLengthVelocity + 0x400;
+    s32 targetLength = mTargetLength;
+    if (velocity > 0x4000) {
+        velocity = 0x4000;
     }
-    s32 b = mUnk_d0 + a;
-    if (b >= c) {
-        a = MUL_FIXED12_ROUNDED(a, -0xc00);
-        b = c;
+    s32 newLength = mLength + velocity;
+    if (newLength >= targetLength) {
+        velocity = MUL_FIXED12_ROUNDED(velocity, -0xc00);
+        newLength = targetLength;
     }
-    mUnk_d0 = b;
-    mUnk_cc = a;
-    s32 i = (u16) (mUnk_dc - 0x4000) >> 4;
-    mOffset.x = MUL_FIXED12_ROUNDED(b, data_02080304[i * 2 + 1]);
-    mOffset.y = MUL_FIXED12_ROUNDED(b, data_02080304[i * 2]);
+    mLength = newLength;
+    mLengthVelocity = velocity;
+    s32 i = (u16) (mDirectionAngle - 0x4000) >> 4;
+    mOffset.x = MUL_FIXED12_ROUNDED(newLength, data_02080304[i * 2 + 1]);
+    mOffset.y = MUL_FIXED12_ROUNDED(newLength, data_02080304[i * 2]);
 }
 
-void UnkStruct_020ccb50::func_ov010_020ccf1c() {
-    u16 n = mUnk_de + 0x400;
-    s32 i = n >> 4;
-    mUnk_de = n;
-    u32 m = (u32) (data_02080304[i * 2] << 13) >> 16;
-    s32 j = (u16) (m - 0x4000) >> 4;
-    mUnk_dc = m;
-    mUnk_d0 = mUnk_d4;
-    s32 d = mUnk_d0;
-    mOffset.x = MUL_FIXED12_ROUNDED(d, data_02080304[j * 2 + 1]);
-    mOffset.y = MUL_FIXED12_ROUNDED(d, data_02080304[j * 2]);
+void TipCurveStrip::AdvanceWaveDirection() {
+    u16 phase = mWaveAngle + 0x400;
+    s32 i = phase >> 4;
+    mWaveAngle = phase;
+    u32 angle = (u32) (data_02080304[i * 2] << 13) >> 16;
+    s32 j = (u16) (angle - 0x4000) >> 4;
+    mDirectionAngle = angle;
+    mLength = mTargetLength;
+    s32 length = mLength;
+    mOffset.x = MUL_FIXED12_ROUNDED(length, data_02080304[j * 2 + 1]);
+    mOffset.y = MUL_FIXED12_ROUNDED(length, data_02080304[j * 2]);
 }
 
-void UnkStruct_020ccb50::func_ov010_020cccf8() {
-    u16 q = 0x4000;
-    u16 e = mUnk_e0;
-    u16 d = q;
-    d -= e;
-    d >>= 4;
-    d += 0x40;
-    u16 n = e + d;
-    if (n >= 0x4000) {
+void TipCurveStrip::AdvanceZigzag() {
+    u16 limit = 0x4000;
+    u16 angle = mZigzagAngle;
+    u16 step = limit;
+    step -= angle;
+    step >>= 4;
+    step += 0x40;
+    u16 newAngle = angle + step;
+    if (newAngle >= 0x4000) {
         mFinished = 1;
-        mUpdateFunc = &UnkStruct_020ccb50::NopUpdate;
-        n = q;
+        mUpdateFunc = &TipCurveStrip::NopUpdate;
+        newAngle = limit;
     }
-    s32 i = (u16) (n - 0x4000) >> 4;
-    mUnk_e0 = n;
-    PlaneVector r(MUL_FIXED12_ROUNDED(mUnk_d8, data_02080304[i * 2 + 1]),
-                  MUL_FIXED12_ROUNDED(mUnk_d8, data_02080304[i * 2]));
-    mControlPoints[0].mX = -r.mX >> 1;
-    mControlPoints[0].mY = -r.mY >> 1;
-    PlaneVector *p = mControlPoints;
-    PlaneVector *e1 = &mControlPoints[3];
+    s32 i = (u16) (newAngle - 0x4000) >> 4;
+    mZigzagAngle = newAngle;
+    PlaneVector amplitudeVector(MUL_FIXED12_ROUNDED(mAmplitude, data_02080304[i * 2 + 1]),
+                                MUL_FIXED12_ROUNDED(mAmplitude, data_02080304[i * 2]));
+    mControlPoints[0].mX = -amplitudeVector.mX >> 1;
+    mControlPoints[0].mY = -amplitudeVector.mY >> 1;
+    PlaneVector *pointPtr = mControlPoints;
+    PlaneVector *pointsEnd = &mControlPoints[3];
     do {
-        p[1].mX = p[0].mX;
-        p[1].mY = p[0].mY;
-        p[1].mX += r.mX;
-        p[1].mY += r.mY;
-        r.mX = -r.mX;
-        p++;
-    } while (p < e1);
-    s32 j = mUnk_dc >> 4;
-    s32 v2 = data_02080304[j * 2 + 1];
-    s32 v1 = data_02080304[j * 2];
-    PlaneVector *p2 = mControlPoints;
-    PlaneVector *e2 = &mControlPoints[4];
+        pointPtr[1].mX = pointPtr[0].mX;
+        pointPtr[1].mY = pointPtr[0].mY;
+        pointPtr[1].mX += amplitudeVector.mX;
+        pointPtr[1].mY += amplitudeVector.mY;
+        amplitudeVector.mX = -amplitudeVector.mX;
+        pointPtr++;
+    } while (pointPtr < pointsEnd);
+    s32 j = mDirectionAngle >> 4;
+    s32 cosine = data_02080304[j * 2 + 1];
+    s32 sine = data_02080304[j * 2];
+    PlaneVector *rotatedPtr = mControlPoints;
+    PlaneVector *rotatedEnd = &mControlPoints[4];
     do {
-        PlaneVector w(MUL_FIXED12_ROUNDED(p2->mX, v2) - MUL_FIXED12_ROUNDED(p2->mY, v1),
-                      MUL_FIXED12_ROUNDED(p2->mX, v1) + MUL_FIXED12_ROUNDED(p2->mY, v2));
-        *p2 = w;
-        p2++;
-    } while (p2 < e2);
-    mDrawFunc = &UnkStruct_020ccb50::DrawCurveStrip;
+        PlaneVector rotated(MUL_FIXED12_ROUNDED(rotatedPtr->mX, cosine) - MUL_FIXED12_ROUNDED(rotatedPtr->mY, sine),
+                            MUL_FIXED12_ROUNDED(rotatedPtr->mX, sine) + MUL_FIXED12_ROUNDED(rotatedPtr->mY, cosine));
+        *rotatedPtr = rotated;
+        rotatedPtr++;
+    } while (rotatedPtr < rotatedEnd);
+    mDrawFunc = &TipCurveStrip::DrawCurveStrip;
 }
 
-void UnkStruct_020ccb50::InitAtPosition(Vector *position) {
+void TipCurveStrip::InitAtPosition(Vector *position) {
     mPosition.x = position->x;
     mPosition.y = position->y;
     mPosition.z = position->z;
     mOffset.x = 0;
     mOffset.y = 0;
     mOffset.z = 0;
-    mUpdateFunc = &UnkStruct_020ccb50::NopUpdate;
-    mDrawFunc = &UnkStruct_020ccb50::func_ov010_020cd09c;
-    mUnk_cc = 0;
-    mUnk_d0 = 0;
-    mUnk_d4 = 0;
-    mUnk_dc = 0;
-    mUnk_de = 0;
-    mUnk_e0 = 0;
+    mUpdateFunc = &TipCurveStrip::NopUpdate;
+    mDrawFunc = &TipCurveStrip::DrawTipQuad;
+    mLengthVelocity = 0;
+    mLength = 0;
+    mTargetLength = 0;
+    mDirectionAngle = 0;
+    mWaveAngle = 0;
+    mZigzagAngle = 0;
     mFinished = 0;
 }
 
-void UnkStruct_020ccb50::Update() {
+void TipCurveStrip::Update() {
     (this->*mUpdateFunc)();
 }
 
-void UnkStruct_020ccb50::FlushAndDraw() {
+void TipCurveStrip::FlushAndDraw() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     s32 z = mPosition.z;
@@ -239,11 +240,11 @@ void UnkStruct_020ccb50::FlushAndDraw() {
     (this->*mDrawFunc)();
 }
 
-Vector UnkStruct_020ccb50::GetOffsetPosition() {
+Vector TipCurveStrip::GetOffsetPosition() {
     return ComputeVectorSum(&mOffset, &mPosition);
 }
 
-void UnkStruct_020ccb50::func_ov010_020ccb50() {
-    mUnk_d8 = mUnk_d0 >> 1;
-    mUpdateFunc = &UnkStruct_020ccb50::func_ov010_020cccf8;
+void TipCurveStrip::StartZigzag() {
+    mAmplitude = mLength >> 1;
+    mUpdateFunc = &TipCurveStrip::AdvanceZigzag;
 }

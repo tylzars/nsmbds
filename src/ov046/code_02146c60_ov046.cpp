@@ -108,7 +108,7 @@ void Bakubaku::ReactToProjectile() {
     if (mUnk_5d2 != 0) {
         return;
     }
-    mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
+    mModel.StartAnimation(0, 0, 0x800, 0);
     mUnk_4bc.RemoveFromColliderList();
     ReactiveObject::ReactToProjectile();
     mScalePulseRemaining = 0x18;
@@ -199,7 +199,7 @@ BOOL Bakubaku::func_ov046_02147d88() {
             mFacing ^= 1;
             mUnk_5de = 1;
             mUnk_5dc = 1;
-            mUnk_3f4.mUnk_90.mUnk_08 = 0x1800;
+            mModel.mUnk_90.mUnk_08 = 0x1800;
         }
         mSpeedPerCall = 0x40;
         mTargetVelocity.x = 0;
@@ -255,13 +255,13 @@ BOOL Bakubaku::func_ov046_02147a18() {
         mVelocity.z = 0;
         mVelocity.x = 0;
         mVelocity.y = 0;
-        mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
+        mModel.StartAnimation(0, 0, 0x800, 0);
         mSpeedPerCall = 16;
         mUnk_5dc = 0;
     } else if (v1 != -1) {
         func_ov046_02147c14();
         if (func_ov046_02147d3c()) {
-            mUnk_3f4.mUnk_90.mUnk_08 = 0x800;
+            mModel.mUnk_90.mUnk_08 = 0x800;
         }
         if (mUnk_5de == 0) {
             SlotPlayer *p = FindNearestSlotObject(0, 0);
@@ -292,7 +292,7 @@ BOOL Bakubaku::func_ov046_02147a18() {
                 }
             }
         }
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return 1;
 }
@@ -359,7 +359,7 @@ BOOL Bakubaku::func_ov046_021476a8() {
     s32 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
+        mModel.StartAnimation(0, 0, 0x800, 0);
     } else if (v1 != -1) {
         func_ov046_02147884(0x1400);
         func_ov046_02147d3c();
@@ -377,7 +377,7 @@ BOOL Bakubaku::func_ov046_021476a8() {
                 SetCurrentFunc(&data_ov046_02148698);
             }
         }
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return 1;
 }
@@ -389,7 +389,7 @@ BOOL Bakubaku::func_ov046_02147278() {
     if (v3 == 0) {
         mCurrentFuncStep = v3 + 1;
         s32 v4 = 0;
-        mUnk_3f4.StartAnimation(1, 0x40000000, 0x800, v4);
+        mModel.StartAnimation(1, 0x40000000, 0x800, v4);
         mPos.z = 0x100000;
         mUnk_5c4 = 0xc00;
         mUnk_5db = v4;
@@ -399,7 +399,7 @@ BOOL Bakubaku::func_ov046_02147278() {
     } else if (v3 == -1) {
         mPos.z = 0x80000;
     } else {
-        v2 = (mUnk_3f4.mUnk_90.mUnk_04 + 0x1000) & -0x1000;
+        v2 = (mModel.mUnk_90.mUnk_04 + 0x1000) & -0x1000;
         if (v2 == 0x10000 && mUnk_5bc != v2) {
             StartSoundId(0x93, &mPos);
         }
@@ -501,7 +501,7 @@ BOOL Bakubaku::func_ov046_02147278() {
             }
         }
         if (mUnk_5d4 == 0) {
-            mUnk_3f4.mUnk_90.func_0201feb8();
+            mModel.mUnk_90.func_0201feb8();
         }
     }
     return 1;
@@ -512,14 +512,14 @@ BOOL Bakubaku::func_ov046_021471dc() {
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
         mFirstTimer = 0x5a;
-        mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
+        mModel.StartAnimation(0, 0, 0x800, 0);
     } else if (v1 != -1) {
         func_ov046_0214779c(mUnk_5c4);
         func_ov046_02147d3c();
         if (mFirstTimer == 0) {
             SetCurrentFunc(&data_ov046_02148688);
         }
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return 1;
 }
@@ -531,7 +531,7 @@ BOOL Bakubaku::func_ov046_021470c8() {
         mUnk_5ce = 0x40;
         StartSoundId(0x99, &mPos);
     } else if (v1 != -1) {
-        s32 v2 = (mUnk_3f4.mUnk_90.mUnk_04 + 0x1000) & -0x1000;
+        s32 v2 = (mModel.mUnk_90.mUnk_04 + 0x1000) & -0x1000;
         if (v2 == 0x2a000 && mUnk_5bc != v2) {
             StartSoundId(0x94, &mPos);
         }
@@ -549,7 +549,7 @@ BOOL Bakubaku::func_ov046_021470c8() {
             p->TryStartDamageReaction((s32) this, 0, 0, 6);
             SetCurrentFunc(&data_ov046_02148690);
         }
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return 1;
 }
@@ -557,7 +557,7 @@ BOOL Bakubaku::func_ov046_021470c8() {
 s32 Bakubaku::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *a = FindSlotFileData(0x4ae);
     void *b = FindSlotFileData(0x4ad);
-    if (mUnk_3f4.TryInitModelAndAnm(a, b, 0, 0, 0)) {
+    if (mModel.TryInitModelAndAnm(a, b, 0, 0, 0)) {
         return 1;
     }
     return 0;
@@ -589,12 +589,12 @@ BOOL Bakubaku::TryInitOnCreate() {
     mUnk_4bc.SetupCollider(this, &data_ov046_0214841c, 0);
     mUnk_4bc.AddToColliderList();
     mFacing = func_ov000_0209acd4(this, &mPos);
-    mUnk_4a0.mX = 0;
-    mUnk_4a0.mY = 0;
-    mUnk_4ac.mX = 0;
-    mUnk_4ac.mY = 0;
-    mUnk_4b9 = 0xff;
-    mUnk_4b8 = 0;
+    mRotationOffset.mX = 0;
+    mRotationOffset.mY = 0;
+    mDrawOffset.mX = 0;
+    mDrawOffset.mY = 0;
+    mAlpha = 0xff;
+    mIsFogEnabled = 0;
     mUnk_49c = -1;
     mUnk_5d6[0] = -1;
     mUnk_5d6[1] = -1;
@@ -636,15 +636,15 @@ BOOL Bakubaku::AdvanceNormalState() {
 
 void Bakubaku::func_v67() {
     if (mUnk_5b8 & 1) {
-        mUnk_3f4.mRenderObject.mFlag |= 4;
+        mModel.mRenderObject.mFlag |= 4;
     } else {
-        mUnk_3f4.mRenderObject.mFlag &= ~4;
+        mModel.mRenderObject.mFlag &= ~4;
     }
 }
 
 void Bakubaku::RefreshNodePositionsAfterDraw() {
     Vector a;
-    mUnk_3f4.TryGetNodePosition(0, &mUnk_58c);
+    mModel.TryGetNodePosition(0, &mUnk_58c);
 }
 
 s32 Bakubaku::Release() {

@@ -64,7 +64,7 @@ public:
 class UnkStruct_0216cef8;
 typedef BOOL (UnkStruct_0216cef8::*Unk0216cef8Fn)();
 
-class UnkStruct_0216cef8 : public UnkStruct_020ce83c {
+class UnkStruct_0216cef8 : public ModelObject {
 public:
     UnkStruct_0216cef8() {}
     virtual ~UnkStruct_0216cef8();

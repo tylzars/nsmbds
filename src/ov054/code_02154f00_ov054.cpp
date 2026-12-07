@@ -348,7 +348,7 @@ void JumpStep::StopBeingThrown() {
 }
 
 void JumpStep::func_ov054_0215545c(void *a) {
-    mUnk_3f4.mRenderObject.mPtrUser = a;
+    mModel.mRenderObject.mPtrUser = a;
 }
 
 void WriteJumpStepNodeScale(NNSG3dRS *a) {
@@ -373,11 +373,11 @@ void WriteJumpStepNodeScale(NNSG3dRS *a) {
 }
 
 void JumpStep::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
-    mUnk_3f4.SetRenderObjectCallback(a, 0, 6, 2);
+    mModel.SetRenderObjectCallback(a, 0, 6, 2);
 }
 
 s32 JumpStep::TryCreateModelsOrLocateTex() {
-    return mUnk_3f4.InitModelRenderObject(FindSlotFileData(0x563), 0, 0) != 0;
+    return mModel.InitModelRenderObject(FindSlotFileData(0x563), 0, 0) != 0;
 }
 
 s32 JumpStep::TryInitOnCreate() {
@@ -430,12 +430,12 @@ s32 JumpStep::TryInitOnCreate() {
     mUnk_4f2[0] = 0;
     mUnk_4f2[1] = 0;
     mVerticalAcceleration = -0x200;
-    mUnk_49d = 0xff;
+    mAlpha = 0xff;
     mUnk_49c = 0;
-    mUnk_484.mX = 0;
-    mUnk_484.mY = 0;
-    mUnk_490.mX = 0;
-    mUnk_490.mY = 0;
+    mRotationOffset.mX = 0;
+    mRotationOffset.mY = 0;
+    mDrawOffset.mX = 0;
+    mDrawOffset.mY = 0;
     mPendingReactions = mPendingReactions & ~6;
     SetCurrentFunc(&data_ov054_02171750);
     return 1;
@@ -459,7 +459,7 @@ BOOL JumpStep::AdvanceNormalState() {
 void JumpStep::func_v67() {}
 
 void JumpStep::RefreshNodePositionsAfterDraw() {
-    mUnk_3f4.TryGetNodePosition(2, &mUnk_4b4);
+    mModel.TryGetNodePosition(2, &mUnk_4b4);
 }
 
 BOOL JumpStep::AdvanceBeingCarriedState() {

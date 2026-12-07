@@ -31,43 +31,43 @@ struct Unk02123d58 {
     /* 08 */ u32 mUnk_08;
 };
 
-class UnkStruct_020ce83c : public ReactiveObject {
+class ModelObject : public ReactiveObject {
 public:
-    UnkStruct_020ce83c() {}
+    ModelObject() {}
 #ifdef UNK_020CE83C_OUT_OF_LINE
-    virtual ~UnkStruct_020ce83c();
+    virtual ~ModelObject();
 #else
-    virtual ~UnkStruct_020ce83c() {}
+    virtual ~ModelObject() {}
 #endif
     virtual s32 DrawObject();
     virtual void func_v67();
     virtual void RefreshNodePositionsAfterDraw();
 
-    /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
-    /* 484 */ PlaneVector mUnk_484;
-    /* 490 */ PlaneVector mUnk_490;
+    /* 3f4 */ UnkStruct_02019948 mModel;
+    /* 484 */ PlaneVector mRotationOffset;
+    /* 490 */ PlaneVector mDrawOffset;
     /* 49c */ u8 mUnk_49c;
-    /* 49d */ u8 mUnk_49d;
+    /* 49d */ u8 mAlpha;
     /* 49e */ u8 pad_49e[2];
 };
 
-class UnkStruct_020cee34 : public ReactiveObject {
+class AnimatedModelObject : public ReactiveObject {
 public:
-    UnkStruct_020cee34();
-    virtual ~UnkStruct_020cee34();
+    AnimatedModelObject();
+    virtual ~AnimatedModelObject();
     virtual s32 DrawObject();
     virtual void AdvanceVisualsAfterMove();
     virtual void func_v67();
     virtual void RefreshNodePositionsAfterDraw();
 
-    /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
+    /* 3f4 */ UnkStruct_020194e0 mModel;
     /* 49c */ s8 mUnk_49c;
     /* 49d */ u8 pad_49d;
-    /* 49e */ s16 mUnk_49e;
-    /* 4a0 */ PlaneVector mUnk_4a0;
-    /* 4ac */ PlaneVector mUnk_4ac;
-    /* 4b8 */ u8 mUnk_4b8;
-    /* 4b9 */ u8 mUnk_4b9;
+    /* 49e */ s16 mDrawAngleY;
+    /* 4a0 */ PlaneVector mRotationOffset;
+    /* 4ac */ PlaneVector mDrawOffset;
+    /* 4b8 */ u8 mIsFogEnabled;
+    /* 4b9 */ u8 mAlpha;
 };
 
 UnkStruct_02123cc0 *func_ov010_020ce658(void);

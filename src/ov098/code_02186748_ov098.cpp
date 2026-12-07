@@ -242,7 +242,7 @@ BOOL UnkStruct_02189604::ResolveStrikeBreakAndSide() {
         }
         if (mStrikeKind == 1) {
             mSideKind = 0;
-            ((UnkStruct_020cc2e0B *) &mStrip)->func_ov010_020cc2e0();
+            ((HangingStrip *) &mStrip)->StartLengthShrink();
             KnockBackContactSlots();
             SetCurrentFunc(&gStripStruckFuncEntry);
             return TRUE;
@@ -285,15 +285,15 @@ BOOL UnkStruct_02189604::AdvanceStripOffsetThenDefault() {
         if (mStripOffsetTimer != 0) {
             mStripOffsetTimer = mStripOffsetTimer - 1;
             if (mSideKind != 0) {
-                mStrip.mUnk_46c = gStripSideOffsets[mSideKind - 2];
+                mStrip.mSideOffset = gStripSideOffsets[mSideKind - 2];
             } else {
-                ((UnkStruct_020cc2e0B *) &mStrip)->func_ov010_020cc2e0();
+                ((HangingStrip *) &mStrip)->StartLengthShrink();
             }
         } else {
             if (mSideKind != 0) {
-                mStrip.mUnk_46c = 0;
+                mStrip.mSideOffset = 0;
             } else {
-                ((UnkStruct_020cc2e0B *) &mStrip)->func_ov010_020cc2e0();
+                ((HangingStrip *) &mStrip)->StartLengthShrink();
             }
             SetCurrentFunc(&gStripDefaultFuncEntry);
         }
@@ -379,7 +379,7 @@ void UnkStruct_02189604::UpdateStripScaleThenEnd() {
 }
 
 s32 UnkStruct_02189604::TryCreateModelsOrLocateTex() {
-    if (mUnk_3f4.InitModelRenderObject(FindSlotFileData(0x529), 0, 0) == 0) {
+    if (mModel.InitModelRenderObject(FindSlotFileData(0x529), 0, 0) == 0) {
         return FALSE;
     }
     return mIHatenaBlockNsbmd.InitModelRenderObject(FindSlotFileData(0xc50b0528), 0, 0) != 0;
@@ -396,8 +396,8 @@ s32 UnkStruct_02189604::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
-    func_0205a2d8(mUnk_3f4.mUnk_58, 1, 0x80);
-    func_0205a2d8(mUnk_3f4.mUnk_58, 1, 0x400);
+    func_0205a2d8(mModel.mUnk_58, 1, 0x80);
+    func_0205a2d8(mModel.mUnk_58, 1, 0x400);
     func_0205a2d8(mIHatenaBlockNsbmd.mUnk_58, 1, 0x80);
     func_0205a2d8(mIHatenaBlockNsbmd.mUnk_58, 1, 0x400);
     mScale.x = 0x1000;
@@ -420,7 +420,7 @@ s32 UnkStruct_02189604::TryInitOnCreate() {
     }
     mPos.y += 0x80000;
     Vector stripPos(mPos.x, mPos.y + 0x8000, mPos.z);
-    ((UnkStruct_020cc2e0B *) &mStrip)->InitAtPosition(&stripPos, 1);
+    ((HangingStrip *) &mStrip)->InitAtPosition(&stripPos, 1);
     if (stretchedCount != 0) {
         mStripScale = 0x4800;
     } else {
@@ -428,10 +428,10 @@ s32 UnkStruct_02189604::TryInitOnCreate() {
         mStripScale = 0x1000;
     }
     mUnk_a78 = mStripScale;
-    mStrip.mUnk_480 = mStripScale;
+    mStrip.mTargetLengthScale = mStripScale;
     PlaneVector endPoint;
     u16 endAngle;
-    ((UnkStruct_020cc2e0B *) &mStrip)->GetPointPastEndAndAngle(&endPoint.mX, &endPoint.mY, &endAngle, 0x1000);
+    ((HangingStrip *) &mStrip)->GetPointPastEndAndAngle(&endPoint.mX, &endPoint.mY, &endAngle, 0x1000);
     mPos.x = endPoint.mX;
     mPos.y = endPoint.mY;
     mBoundsScale.x = mScale.x;
@@ -469,16 +469,16 @@ BOOL UnkStruct_02189604::AdvanceNormalState() {
     if (mUnk_a7c != 0) {
         mUnk_a7c = mUnk_a7c - 1;
     }
-    ((UnkStruct_020cc2e0B *) &mStrip)->Update();
+    ((HangingStrip *) &mStrip)->Update();
     PlaneVector endPoint;
     u16 endAngle;
-    ((UnkStruct_020cc2e0B *) &mStrip)->GetPointPastEndAndAngle(&endPoint.mX, &endPoint.mY, &endAngle, 0x1000);
+    ((HangingStrip *) &mStrip)->GetPointPastEndAndAngle(&endPoint.mX, &endPoint.mY, &endAngle, 0x1000);
     mPos.x = endPoint.mX;
     mPos.y = endPoint.mY;
     AdvanceCurrentFuncOrDefault();
     UpdateStripScaleState();
     UpdateStripScaleThenEnd();
-    mStrip.mUnk_480 = mStripScale;
+    mStrip.mTargetLengthScale = mStripScale;
     UpdateContentOffsetAndPos();
     mBounds.RefreshBounds();
     mIsVerticalContact = 0;
@@ -501,7 +501,7 @@ BOOL UnkStruct_02189604::AdvanceNormalState() {
 }
 
 s32 UnkStruct_02189604::DrawObject() {
-    ((UnkStruct_020cc2e0B *) &mStrip)->Draw();
+    ((HangingStrip *) &mStrip)->Draw();
     if (mIsHidden == 0) {
         Vector drawPos = mPos;
         Rotation drawAngles = mRotation;
@@ -509,8 +509,8 @@ s32 UnkStruct_02189604::DrawObject() {
             drawPos.y += 0x8000 - (data_02080304[(((u16) mRotation.mAngleX >> 4) << 1) + 1] << 3);
             func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
             ConcatRotationsYXZ(&data_0208b6e8, drawAngles.mAngleX, drawAngles.mAngleY, drawAngles.mAngleZ);
-            mUnk_3f4.mUnk_60 = data_0208b6e8;
-            mUnk_3f4.DrawWithScale(&mScale);
+            mModel.mUnk_60 = data_0208b6e8;
+            mModel.DrawWithScale(&mScale);
         } else {
             func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
             ConcatRotationsYXZ(&data_0208b6e8, drawAngles.mAngleX, drawAngles.mAngleY, drawAngles.mAngleZ);

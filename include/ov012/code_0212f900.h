@@ -13,7 +13,7 @@ class Yajirusi;
 typedef void (UnkStruct_021320d0::*Unk021320d0Fn)();
 typedef void (Yajirusi::*Unk02132200Fn)();
 
-class UnkStruct_021320d0 : public UnkStruct_020cee34 {
+class UnkStruct_021320d0 : public AnimatedModelObject {
 public:
     UnkStruct_021320d0() {}
     virtual ~UnkStruct_021320d0() {}
@@ -54,7 +54,7 @@ public:
 };
 
 // Yajirusi is Japanese for an arrow sign.
-class Yajirusi : public UnkStruct_020ce83c {
+class Yajirusi : public ModelObject {
 public:
     virtual ~Yajirusi() {}
     virtual s32 TryInitOnCreate();

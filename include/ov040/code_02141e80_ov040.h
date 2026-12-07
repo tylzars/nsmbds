@@ -10,7 +10,7 @@ class UnkStruct_02146734;
 
 typedef BOOL (UnkStruct_02146734::*Unk02146734Fn)();
 
-class UnkStruct_02146734 : public UnkStruct_020cee34 {
+class UnkStruct_02146734 : public AnimatedModelObject {
 public:
     UnkStruct_02146734() {}
     virtual ~UnkStruct_02146734() {}

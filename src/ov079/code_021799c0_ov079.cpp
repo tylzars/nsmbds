@@ -46,28 +46,28 @@ void Moray::func_v67() {
         return;
     }
     if ((mOutsideEndBounds & 1) != 0) {
-        mUnk_3f4.mRenderObject.mFlag |= 4;
+        mModel.mRenderObject.mFlag |= 4;
     } else {
-        mUnk_3f4.mRenderObject.mFlag &= ~4;
+        mModel.mRenderObject.mFlag &= ~4;
     }
 }
 
 void Moray::RefreshNodePositionsAfterDraw() {
     if (mKind == 2) {
-        mUnk_3f4.TryGetNodePosition(2, &mSecondChainPos);
-        mUnk_3f4.TryGetNodePosition(3, &mThirdChainPos);
-        mUnk_3f4.TryGetNodePosition(4, &mFourthChainPos);
-        mUnk_3f4.TryGetNodePosition(5, &mFifthChainPos);
-        mUnk_3f4.TryGetNodePosition(6, &mSixthChainPos);
-        mUnk_3f4.TryGetNodePosition(7, &mFirstChainPos);
-        mUnk_3f4.TryGetNodePosition(8, &mFirstPartPos);
-        mUnk_3f4.TryGetNodePosition(10, &mSecondPartPos);
-        mUnk_3f4.TryGetNodePosition(9, &mThirdPartPos);
-        mUnk_3f4.TryGetNodePosition(11, &mFourthPartPos);
-        mUnk_3f4.TryGetNodePosition(13, &mFifthPartPos);
-        mUnk_3f4.TryGetNodePosition(12, &mSixthPartPos);
+        mModel.TryGetNodePosition(2, &mSecondChainPos);
+        mModel.TryGetNodePosition(3, &mThirdChainPos);
+        mModel.TryGetNodePosition(4, &mFourthChainPos);
+        mModel.TryGetNodePosition(5, &mFifthChainPos);
+        mModel.TryGetNodePosition(6, &mSixthChainPos);
+        mModel.TryGetNodePosition(7, &mFirstChainPos);
+        mModel.TryGetNodePosition(8, &mFirstPartPos);
+        mModel.TryGetNodePosition(10, &mSecondPartPos);
+        mModel.TryGetNodePosition(9, &mThirdPartPos);
+        mModel.TryGetNodePosition(11, &mFourthPartPos);
+        mModel.TryGetNodePosition(13, &mFifthPartPos);
+        mModel.TryGetNodePosition(12, &mSixthPartPos);
     } else {
-        mUnk_3f4.TryGetNodePosition(5, &mStrikeNodePos);
+        mModel.TryGetNodePosition(5, &mStrikeNodePos);
     }
 }
 

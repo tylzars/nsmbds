@@ -14,7 +14,7 @@ typedef BOOL (Bakubaku::*Unk02146c60Fn)();
 class Collider;
 
 // Bakubaku is a Japanese word for the sound of munching.
-class Bakubaku : public UnkStruct_020cee34 {
+class Bakubaku : public AnimatedModelObject {
 public:
     Bakubaku() {}
     virtual ~Bakubaku() {}

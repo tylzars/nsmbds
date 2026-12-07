@@ -40,7 +40,7 @@ extern const u8 data_ov123_0218f134[8];
 extern const u8 data_ov123_0218f13c[8];
 extern OamSourceEntry *data_ov054_0216fad8[];
 
-class UnkStruct_ov123_0218c7c0 : public UnkStruct_020cee34 {
+class UnkStruct_ov123_0218c7c0 : public AnimatedModelObject {
 public:
     UnkStruct_ov123_0218c7c0() {}
     virtual ~UnkStruct_ov123_0218c7c0() {}

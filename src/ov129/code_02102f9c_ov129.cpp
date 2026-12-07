@@ -2028,7 +2028,7 @@ void UnkStruct_02105e3c::ResolvePlayerContacts() {
                             Unk02105e3cB *pairSecondPtr = mPlayers[otherIndex];
                             Unk02105e3cB *firstBallPtr = mPlayers[i];
                             func_ov000_020a8de8_inline(offset, firstBallPtr->mPos.mX - pairSecondPtr->mPos.mX,
-                                                              firstBallPtr->mPos.mY - pairSecondPtr->mPos.mY);
+                                                       firstBallPtr->mPos.mY - pairSecondPtr->mPos.mY);
                             if (ComputeLengthSquared(offset) < firstReachSquared + secondReachSquared) {
                                 PlaneVector firstVelocity;
                                 PlaneVector secondVelocity;

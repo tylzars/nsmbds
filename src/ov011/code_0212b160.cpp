@@ -948,6 +948,6 @@ s32 SlotPlayer::ComputeScaleLevel() {
     return 3;
 }
 
-UnkStruct_0212b160::UnkStruct_0212b160() : mUnk_04(0, 0, 0) {}
+ApproachPoint::ApproachPoint() : mPos(0, 0, 0) {}
 
-UnkStruct_0212b160::~UnkStruct_0212b160() {}
+ApproachPoint::~ApproachPoint() {}

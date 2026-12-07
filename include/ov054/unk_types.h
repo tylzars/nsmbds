@@ -103,7 +103,7 @@ typedef BOOL (UnkStruct_0215d25c::*Unk0215d25cFn)();
 
 class Collider;
 
-class UnkStruct_0215d25c : public UnkStruct_020cee34 {
+class UnkStruct_0215d25c : public AnimatedModelObject {
 public:
     UnkStruct_0215d25c() {}
     virtual ~UnkStruct_0215d25c();
@@ -227,7 +227,7 @@ public:
 class Block;
 typedef BOOL (Block::*Unk02169a28Fn)();
 
-class Block : public UnkStruct_020cee34 {
+class Block : public AnimatedModelObject {
 public:
     Block() {}
     virtual ~Block() {}

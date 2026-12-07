@@ -4,7 +4,7 @@
 #include "ov010/code_020cd7e0.h"
 
 // ObjWakame: wakame is Japanese for seaweed.
-class ObjWakame : public UnkStruct_020cee34 {
+class ObjWakame : public AnimatedModelObject {
 public:
     ObjWakame() {}
     virtual ~ObjWakame();

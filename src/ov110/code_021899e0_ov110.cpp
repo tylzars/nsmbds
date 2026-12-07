@@ -287,7 +287,7 @@ BOOL WAwa::func_ov110_02189de0() {
 }
 
 s32 WAwa::TryCreateModelsOrLocateTex() {
-    return mUnk_3f4.InitModelRenderObject(FindSlotFileData(0x5f4), 0, 0) != 0;
+    return mModel.InitModelRenderObject(FindSlotFileData(0x5f4), 0, 0) != 0;
 }
 
 s32 WAwa::TryInitOnCreate() {
@@ -312,11 +312,11 @@ s32 WAwa::TryInitOnCreate() {
     mCollider.SetupCollider(this, &data_ov110_0218a724, 0);
     mCollider.mUnk_aa = 1;
     mCollider.AddToColliderList();
-    mUnk_484.mX = 0;
-    mUnk_484.mY = 0;
-    mUnk_490.mX = 0;
-    mUnk_490.mY = 0;
-    mUnk_49d = 0xff;
+    mRotationOffset.mX = 0;
+    mRotationOffset.mY = 0;
+    mDrawOffset.mX = 0;
+    mDrawOffset.mY = 0;
+    mAlpha = 0xff;
     mUnk_49c = 0;
     mCenterOffset.x = 0;
     mCenterOffset.y = 0;
@@ -348,8 +348,8 @@ s32 WAwa::DrawObject() {
     func_02044888(&data_0208b6e8, v2.mAngleY);
     func_020448b4(&data_0208b6e8, v2.mAngleX);
     func_0204485c(&data_0208b6e8, v2.mAngleZ);
-    mUnk_3f4.mUnk_60 = data_0208b6e8;
-    UnkStruct_02019948 *p = &mUnk_3f4;
+    mModel.mUnk_60 = data_0208b6e8;
+    UnkStruct_02019948 *p = &mModel;
     p->DrawWithScale(&mDrawScale);
     return 1;
 }

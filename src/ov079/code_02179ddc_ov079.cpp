@@ -411,7 +411,7 @@ BOOL Moray::IsObjectInRectBounds(ReactiveObject *a, u8 b) {
 inline Vector::Vector() {}
 
 void Moray::StartSoundAtFrame() {
-    s32 v1 = (mUnk_3f4.mUnk_90.mUnk_04 + 0x1000) & -0x1000;
+    s32 v1 = (mModel.mUnk_90.mUnk_04 + 0x1000) & -0x1000;
     if (v1 == 0x6000 || v1 == 0x19000 || v1 == 0x2e000 || v1 == 0x42000) {
         if (mLastSoundFrame != v1) {
             if (mHasPartColliders != 0) {
@@ -430,7 +430,7 @@ BOOL Moray::AdvanceMoveAcross() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mUnk_3f4.StartAnimation(1, 0, 0x1000, 0);
+        mModel.StartAnimation(1, 0, 0x1000, 0);
         mVelocity.x = gMorayMoveVelocity[mFacing];
     } else if (v1 != -1) {
         AdvancePosByVelocity();
@@ -438,7 +438,7 @@ BOOL Moray::AdvanceMoveAcross() {
             FlipAtViewEdge((GetCurrentSlotObject())->mOwnerSlot);
         }
         StartSoundAtFrame();
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -447,7 +447,7 @@ BOOL Moray::AdvanceUntilPlayerInRect() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
+        mModel.StartAnimation(0, 0, 0x800, 0);
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
@@ -469,7 +469,7 @@ BOOL Moray::AdvanceUntilPlayerInRect() {
             SetCurrentFunc(func_ov079_0217ab18_inline());
         }
         RefreshBodyColliders();
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -478,7 +478,7 @@ BOOL Moray::AdvanceChasePlayer() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
+        mModel.StartAnimation(0, 0, 0x800, 0);
         if (mSpeedKind == 0) {
             mVelocity.x = gMorayChaseVelocitySpeedKindZero[mFacing];
         } else {
@@ -535,7 +535,7 @@ BOOL Moray::AdvanceChasePlayer() {
         }
         StartSoundAtFrame();
         RefreshBodyColliders();
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -544,7 +544,7 @@ BOOL Moray::AdvanceUntilPlayerNear() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mUnk_3f4.StartAnimation(5, 0, 0x800, 0);
+        mModel.StartAnimation(5, 0, 0x800, 0);
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
@@ -576,7 +576,7 @@ BOOL Moray::AdvanceUntilPlayerNear() {
                 SetCurrentFunc(func_ov079_0217a8b4_inline());
             }
         }
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -586,9 +586,9 @@ BOOL Moray::AdvanceStrike() {
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
         if (func_ov000_0209acd4(this, &mPos) != 0) {
-            mUnk_3f4.StartAnimation(4, 0x40000000, 0x800, 0);
+            mModel.StartAnimation(4, 0x40000000, 0x800, 0);
         } else {
-            mUnk_3f4.StartAnimation(3, 0x40000000, 0x800, 0);
+            mModel.StartAnimation(3, 0x40000000, 0x800, 0);
         }
         StartSoundId(0x95, &mPos);
     } else if (v1 != -1) {
@@ -596,7 +596,7 @@ BOOL Moray::AdvanceStrike() {
         s32 v3 = mStrikeNodePos.x - v2;
         mPos.x = v2 + (v3 >> 2);
         mColliderOffsetX = (mStrikeNodePos.x - mPos.x) + (v3 >> 2);
-        if (mUnk_3f4.mUnk_90.func_0201fe34() == 1) {
+        if (mModel.mUnk_90.func_0201fe34() == 1) {
             SetCurrentFunc(func_ov079_0217a9d8_inline());
             mNearestPlayerTimer = 0x80;
         }
@@ -604,7 +604,7 @@ BOOL Moray::AdvanceStrike() {
         mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
         mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
         mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -616,7 +616,7 @@ BOOL Moray::AdvanceDefeatedFlightState() {
     }
     AdvanceVelocityY();
     AdvancePosByVelocity();
-    mUnk_3f4.mUnk_90.func_0201feb8();
+    mModel.mUnk_90.func_0201feb8();
     RequestEndIfOutOfBounds(0);
     return TRUE;
 }
@@ -625,13 +625,13 @@ s32 Moray::TryCreateModelsOrLocateTex() {
     if (mKindNumber == 0x4c) {
         NNSG3dResFileHeader *v1 = FindSlotFileData(0x595);
         void *v2 = FindSlotFileData(0x594);
-        if (mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
+        if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
             return FALSE;
         }
     } else {
         NNSG3dResFileHeader *v1 = FindSlotFileData(0x593);
         void *v2 = FindSlotFileData(0x592);
-        if (mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
+        if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
             return FALSE;
         }
     }
@@ -705,15 +705,15 @@ s32 Moray::TryInitOnCreate() {
     mHalfWidthPerRotation = ((s64) mScale.z * 22 + 0x800 >> 12);
     mUnk_e08 = 0;
     mHalfWidthExtra = 0;
-    mUnk_4a0.mX = 0;
-    mUnk_4a0.mY = 0x6000;
-    mUnk_4ac.mX = 0;
-    mUnk_4ac.mY = 0;
+    mRotationOffset.mX = 0;
+    mRotationOffset.mY = 0x6000;
+    mDrawOffset.mX = 0;
+    mDrawOffset.mY = 0;
     mCenterOffset.x = 0;
     mCenterOffset.y = 0;
     mCenterOffset.z = 0;
-    mUnk_4b9 = 0xff;
-    mUnk_4b8 = 0;
+    mAlpha = 0xff;
+    mIsFogEnabled = 0;
     mUnk_49c = -1;
     mUnk_e20 = 0;
     mHomePosX = mPos.x;

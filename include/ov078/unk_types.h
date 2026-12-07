@@ -15,7 +15,7 @@ typedef BOOL (UnkStruct_0217b4d4::*Unk0217b4d4Fn)();
 
 class Collider;
 
-class Hojiro : public UnkStruct_020cee34 {
+class Hojiro : public AnimatedModelObject {
 public:
     Hojiro() {}
     virtual ~Hojiro() {}

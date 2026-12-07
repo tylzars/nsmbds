@@ -19,7 +19,7 @@ struct Unk0216d030A {
     /* 0c */ s32 mUnk_0c;
 };
 
-class UnkStruct_0216d030 : public UnkStruct_020ce83c {
+class UnkStruct_0216d030 : public ModelObject {
 public:
     UnkStruct_0216d030() {}
     virtual ~UnkStruct_0216d030();
@@ -60,7 +60,7 @@ public:
 class JumpStep;
 typedef BOOL (JumpStep::*Unk0216d168Fn)();
 
-class JumpStep : public UnkStruct_020ce83c {
+class JumpStep : public ModelObject {
 public:
     JumpStep() {}
     virtual ~JumpStep();

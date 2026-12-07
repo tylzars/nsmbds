@@ -427,7 +427,7 @@ void Gorem::EnterCrouchStateOnContact() {
         return;
     }
     SetCurrentFunc(&gCrouchThenLeapFuncEntry);
-    mUnk_3f4.mUnk_90.mUnk_04 = 0;
+    mModel.mUnk_90.mUnk_04 = 0;
 }
 
 void Gorem::StartMoveAwayFromPlayerOnContact() {
@@ -478,7 +478,7 @@ BOOL Gorem::AdvanceUntilPlayerNear() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
-        mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
+        mModel.StartAnimation(0, 0, 0x800, 0);
         mVelocity.x = 0;
     } else if (step != -1) {
         if (mNearSwitchTimer != 0) {
@@ -501,7 +501,7 @@ BOOL Gorem::AdvanceUntilPlayerNear() {
         }
         StartMoveAwayFromPlayerOnContact();
         RefreshHeadBoundsFixed();
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -510,7 +510,7 @@ BOOL Gorem::AdvanceWhilePlayerNear() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
-        mUnk_3f4.StartAnimation(2, 0, 0x800, 0);
+        mModel.StartAnimation(2, 0, 0x800, 0);
     } else if (step != -1) {
         ApproachTargetVelocityX();
         AdvanceVelocityY();
@@ -543,7 +543,7 @@ BOOL Gorem::AdvanceWhilePlayerNear() {
         }
         StartMoveAwayFromPlayerOnContact();
         StartSoundIdUnlessRunning(0xb2, &mPos);
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -552,10 +552,10 @@ BOOL Gorem::AdvanceCrouchThenLeap() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
-        mUnk_3f4.StartAnimation(3, 0x40000000, 0x800, 0);
+        mModel.StartAnimation(3, 0x40000000, 0x800, 0);
         mUnk_702 = 0;
         if (mPlayerContactTimer == 0) {
-            mUnk_3f4.mUnk_90.mUnk_04 = mUnk_3f4.mUnk_90.func_0201fe88() << 12;
+            mModel.mUnk_90.mUnk_04 = mModel.mUnk_90.func_0201fe88() << 12;
             mUnk_702 = 1;
         }
         RefreshHeadBoundsFromNode();
@@ -576,7 +576,7 @@ BOOL Gorem::AdvanceCrouchThenLeap() {
         }
         if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
             TryBoostOnContact(1);
-            if (mUnk_3f4.mUnk_90.func_0201fe34() != 0) {
+            if (mModel.mUnk_90.func_0201fe34() != 0) {
                 mColliderBox.mFlags = 0;
                 mColliderBox.mFirst = (((s64) mScale.y * 0xc000 + 0x800) >> 12);
                 mColliderBox.mSecond = (((s64) mScale.x * 0x8000 + 0x800) >> 12);
@@ -598,7 +598,7 @@ BOOL Gorem::AdvanceCrouchThenLeap() {
             }
         }
         RefreshHeadBoundsFromNode();
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -633,7 +633,7 @@ BOOL Gorem::AdvanceLeap() {
         }
         AdvanceRotationIfRotating();
         RefreshHeadBoundsFromNode();
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -642,7 +642,7 @@ BOOL Gorem::AdvanceLandAnimation() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
-        mUnk_3f4.StartAnimation(1, 0x40000000, 0x800, 0);
+        mModel.StartAnimation(1, 0x40000000, 0x800, 0);
     } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -650,7 +650,7 @@ BOOL Gorem::AdvanceLandAnimation() {
             mVelocity.y = 0;
         }
         if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
-            if (mUnk_3f4.mUnk_90.func_0201fe34() != 0) {
+            if (mModel.mUnk_90.func_0201fe34() != 0) {
                 if (mPlayerContactTimer != 0) {
                     SetCurrentFunc(&gHoldThenMatchFacingFuncEntry);
                     mHoldTimer = 0x80;
@@ -661,7 +661,7 @@ BOOL Gorem::AdvanceLandAnimation() {
         }
         AdvanceRotationIfRotating();
         RefreshHeadBoundsFromNode();
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -670,7 +670,7 @@ BOOL Gorem::AdvanceHoldThenMatchFacing() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
-        mUnk_3f4.StartAnimation(4, 0, 0x800, 0);
+        mModel.StartAnimation(4, 0, 0x800, 0);
         mVelocity.x = 0;
     } else if (step != -1) {
         AdvanceVelocityY();
@@ -695,7 +695,7 @@ BOOL Gorem::AdvanceHoldThenMatchFacing() {
             }
         }
         RefreshHeadBoundsFromNode();
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -704,7 +704,7 @@ BOOL Gorem::AdvanceStride() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
-        mUnk_3f4.StartAnimation(5, 0, 0x1000, 0);
+        mModel.StartAnimation(5, 0, 0x1000, 0);
         mVelocity.x = gStrideSpeedX[mFacing];
         mVelocity.y = 0;
         mLastFootstepFrame = 0;
@@ -744,7 +744,7 @@ BOOL Gorem::AdvanceStride() {
                     mHoldTimer = 0x10;
                 }
             }
-            s32 animationFrame = (mUnk_3f4.mUnk_90.mUnk_04 + 0x1000) & -0x1000;
+            s32 animationFrame = (mModel.mUnk_90.mUnk_04 + 0x1000) & -0x1000;
             if (animationFrame == 0x1000 || animationFrame == 0xd000) {
                 if (mLastFootstepFrame != animationFrame) {
                     StartSoundId(0xb0, &mPos);
@@ -753,7 +753,7 @@ BOOL Gorem::AdvanceStride() {
             }
         }
         RefreshHeadBoundsFromNode();
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -778,7 +778,7 @@ BOOL Gorem::AdvanceFlipFacingAndRotate() {
             }
         }
         RefreshHeadBoundsFromNode();
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -799,7 +799,7 @@ BOOL Gorem::AdvanceRotateToZero() {
             SetCurrentFunc(&gReverseAnimationFuncEntry);
         }
         RefreshHeadBoundsFromNode();
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -809,7 +809,7 @@ BOOL Gorem::AdvanceReverseAnimation() {
     if (step == 0) {
         mCurrentFuncStep = step + 1;
         mVelocity.x = 0;
-        mUnk_3f4.StartAnimation(3, 0x40000000, -0x800, mUnk_3f4.mUnk_90.func_0201fe88());
+        mModel.StartAnimation(3, 0x40000000, -0x800, mModel.mUnk_90.func_0201fe88());
         mColliderBox.mFlags = 0;
         mColliderBox.mFirst = (((s64) mScale.y * 0x8000 + 0x800) >> 12);
         mColliderBox.mSecond = (((s64) mScale.x * 0x8000 + 0x800) >> 12);
@@ -830,7 +830,7 @@ BOOL Gorem::AdvanceReverseAnimation() {
             mVelocity.y = 0;
             CreateLandingEmitterIfAirborne();
         }
-        if (mUnk_3f4.mUnk_90.func_0201fe34() != 0 && (mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+        if (mModel.mUnk_90.func_0201fe34() != 0 && (mUnk_1d0.mContactFlags & 0x1f40) != 0) {
             Unk02178464Fn *entry = mCurrentFuncEntry;
             BOOL isReverseEntry = entry == &gReverseAnimationFuncEntry;
             if (isReverseEntry) {
@@ -840,7 +840,7 @@ BOOL Gorem::AdvanceReverseAnimation() {
         }
         RefreshHeadBoundsFromNode();
         if (mAnimationHoldTimer == 0) {
-            mUnk_3f4.mUnk_90.func_0201feb8();
+            mModel.mUnk_90.func_0201feb8();
         }
     }
     return TRUE;
@@ -852,7 +852,7 @@ BOOL Gorem::AdvanceHoldAfterHeadRemoved() {
         mCurrentFuncStep = step + 1;
         mVelocity.x = 0;
         mVelocity.y = 0;
-        mUnk_3f4.StartAnimation(3, 0x40000000, 0x800, 0);
+        mModel.StartAnimation(3, 0x40000000, 0x800, 0);
         mHoldTimer = 0x30;
         mUnk_6fc = 0;
     } else if (step == -1) {
@@ -881,7 +881,7 @@ BOOL Gorem::AdvanceHoldAfterHeadRemoved() {
             }
         }
         RefreshHeadBoundsFromNode();
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -897,13 +897,13 @@ BOOL Gorem::AdvanceDefeatedFlightState() {
 s32 Gorem::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x50f);
     void *v2 = FindSlotFileData(0x50d);
-    if (mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
+    if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
     if (mGoremHead1Nsbmd.InitModelRenderObject(FindSlotFileData(0x512), 0, 0) == 0) {
         return FALSE;
     }
-    if (mGoremNsbtp.func_02018cf4(&mUnk_3f4.mRenderObject, FindSlotFileData(0x50e), 0, mUnk_3f4.mUnk_5c) == 0) {
+    if (mGoremNsbtp.func_02018cf4(&mModel.mRenderObject, FindSlotFileData(0x50e), 0, mModel.mUnk_5c) == 0) {
         return FALSE;
     }
     return mGoremHeadNsbtp.func_02018cf4(&mGoremHead1Nsbmd.mRenderObject, FindSlotFileData(0x511), 0,
@@ -914,8 +914,8 @@ s32 Gorem::TryInitOnCreate() {
     if (func_v13(0xc0, data_0208b720) == 0) {
         return FALSE;
     }
-    func_0205a2d8(mUnk_3f4.mUnk_58, 1, 0x80);
-    func_0205a2d8(mUnk_3f4.mUnk_58, 1, 0x400);
+    func_0205a2d8(mModel.mUnk_58, 1, 0x80);
+    func_0205a2d8(mModel.mUnk_58, 1, 0x400);
     func_0205a2d8(mGoremHead1Nsbmd.mUnk_58, 1, 0x80);
     func_0205a2d8(mGoremHead1Nsbmd.mUnk_58, 1, 0x400);
     mScale.x = 0x1000;
@@ -961,10 +961,10 @@ s32 Gorem::TryInitOnCreate() {
     mCollider.mUnk_14.mOffsetY = mColliderBox.mFirst;
     mCollider.mUnk_14.mHalfWidth = mColliderBox.mSecond;
     mCollider.mUnk_14.mHalfHeight = mColliderBox.mThird;
-    mUnk_4a0.mX = 0;
-    mUnk_4a0.mY = 0;
-    mUnk_4ac.mX = 0;
-    mUnk_4ac.mY = -0x1000;
+    mRotationOffset.mX = 0;
+    mRotationOffset.mY = 0;
+    mDrawOffset.mX = 0;
+    mDrawOffset.mY = -0x1000;
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x10000;
     mCenterOffset.z = 0;
@@ -975,8 +975,8 @@ s32 Gorem::TryInitOnCreate() {
     mBoundsOffset.mY = 0x40;
     mViewBoundsSize.mX = 0;
     mViewBoundsSize.mY = 0;
-    mUnk_4b9 = 0xff;
-    mUnk_4b8 = 0;
+    mAlpha = 0xff;
+    mIsFogEnabled = 0;
     mUnk_49c = -1;
     mVelocity.x = 0;
     mVelocity.y = 0;
@@ -1051,11 +1051,11 @@ s32 Gorem::Release() {
 }
 
 void Gorem::RefreshNodePositionsAfterDraw() {
-    mUnk_3f4.TryGetNodePosition(5, &mNodePos);
+    mModel.TryGetNodePosition(5, &mNodePos);
     if (mHeadsRemaining != 0) {
         Vector v1 = mNodePos;
         s32 v3 = v1.y + mHeadOffsetY;
-        v1.y = v3 + mUnk_4ac.mY;
+        v1.y = v3 + mDrawOffset.mY;
         s32 v2 = 0;
         while (v2 < mHeadsRemaining) {
             func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);

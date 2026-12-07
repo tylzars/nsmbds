@@ -13,41 +13,41 @@ inline Vector::Vector() {}
 inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
 inline UnkStruct_02123d10::~UnkStruct_02123d10() {}
 
-void UnkStruct_020cc2e0B::func_ov010_020cca2c() {
-    s32 e;
+void HangingStrip::UpdateLengthScale() {
+    s32 scale;
     s32 m;
-    s32 f = mUnk_484;
-    e = mUnk_47c + f;
-    if (mUnk_489 != 0) {
-        if (mUnk_48a == 2) {
-            mUnk_48a = 0;
-            mUnk_46c = 0;
+    s32 scaleVelocity = mLengthScaleVelocity;
+    scale = mLengthScale + scaleVelocity;
+    if (mIsCappedAtTarget != 0) {
+        if (mState == 2) {
+            mState = 0;
+            mSideOffset = 0;
         }
-        m = mUnk_480;
-        if (e > m) {
-            f = (s32) ((s64) (-f) * 0xc00 + 0x800 >> 12);
-            e = m;
-            if (mUnk_48a == 1) {
-                mUnk_48a = 2;
-                mUnk_46c = 0x400;
+        m = mTargetLengthScale;
+        if (scale > m) {
+            scaleVelocity = (s32) ((s64) (-scaleVelocity) * 0xc00 + 0x800 >> 12);
+            scale = m;
+            if (mState == 1) {
+                mState = 2;
+                mSideOffset = 0x400;
             }
         }
-        f += 0x20;
+        scaleVelocity += 0x20;
     } else {
-        m = f;
-        m += (s32) ((s64) (mUnk_480 - e) * 12 + 0x800 >> 12);
-        f = (s32) ((s64) m * 0xf85 + 0x800 >> 12);
+        m = scaleVelocity;
+        m += (s32) ((s64) (mTargetLengthScale - scale) * 12 + 0x800 >> 12);
+        scaleVelocity = (s32) ((s64) m * 0xf85 + 0x800 >> 12);
     }
-    mUnk_484 = f;
-    mUnk_47c = e;
-    mPointSpacing = (s32) ((s64) e * mUnk_486 + 0x800 >> 12);
+    mLengthScaleVelocity = scaleVelocity;
+    mLengthScale = scale;
+    mPointSpacing = (s32) ((s64) scale * mSpacingFactor + 0x800 >> 12);
 }
 
-void UnkStruct_020cc2e0B::func_ov010_020cc6b0() {
-    s32 *b = mVelocities;
-    s32 *c = mUnk_3f0;
-    s32 *q = b + 1;
-    s32 *e = b + 31;
+void HangingStrip::UpdateOffsetsAndVelocities() {
+    s32 *velocityPtr = mVelocities;
+    s32 *curvaturePtr = mCurvatures;
+    s32 *q = velocityPtr + 1;
+    s32 *e = velocityPtr + 31;
     s32 *p = mOffsetsX;
     do {
         s32 y = p[1];
@@ -60,11 +60,11 @@ void UnkStruct_020cc2e0B::func_ov010_020cc6b0() {
     s32 *eSecond;
     s32 *pSecond;
     s32 *rSecond;
-    *c = 0;
-    qSecond = b + 1;
-    eSecond = b + 30;
+    *curvaturePtr = 0;
+    qSecond = velocityPtr + 1;
+    eSecond = velocityPtr + 30;
     pSecond = mOffsetsX;
-    rSecond = c + 1;
+    rSecond = curvaturePtr + 1;
     do {
         *qSecond += MUL_FIXED12_ROUNDED(pSecond[2] - pSecond[1], 0xcc);
         *rSecond = pSecond[0] / 2 + pSecond[2] / 2 - pSecond[1];
@@ -73,14 +73,14 @@ void UnkStruct_020cc2e0B::func_ov010_020cc6b0() {
         rSecond++;
     } while (qSecond < eSecond);
     *rSecond = pSecond[0] - pSecond[1];
-    if (mUnk_46c != 0) {
+    if (mSideOffset != 0) {
         s32 g;
         s32 *s;
         s32 *z;
         s32 m;
-        m = MUL_FIXED12_ROUNDED(mUnk_46c, mPointSpacing);
-        s = b + 31;
-        z = b + 22;
+        m = MUL_FIXED12_ROUNDED(mSideOffset, mPointSpacing);
+        s = velocityPtr + 31;
+        z = velocityPtr + 22;
         g = 0;
         while (s > z) {
             s32 h = data_02080304[(g >> 4) * 2 + 1];
@@ -106,13 +106,13 @@ void UnkStruct_020cc2e0B::func_ov010_020cc6b0() {
     s32 *p3;
     s32 *r3;
     s32 v2;
-    q3 = b + 1;
-    e3 = b + 31;
+    q3 = velocityPtr + 1;
+    e3 = velocityPtr + 31;
     v1 = MUL_FIXED12_ROUNDED(mPointSpacing, 0xcc);
     k = 0xe66;
     v2 = 0;
     p3 = mOffsetsX;
-    r3 = c + 1;
+    r3 = curvaturePtr + 1;
     do {
         s32 t = MUL_FIXED12_ROUNDED(*q3, k);
         if (t < 0) {
@@ -141,10 +141,10 @@ void UnkStruct_020cc2e0B::func_ov010_020cc6b0() {
         r3++;
     } while (q3 < e3);
     u16 n = FX_Atan2Idx(v2, mPointSpacing * 30);
-    mUnk_486 = data_02080304[(n >> 4) * 2 + 1];
+    mSpacingFactor = data_02080304[(n >> 4) * 2 + 1];
 }
 
-void UnkStruct_020cc2e0B::UpdateStripPointPairs() {
+void HangingStrip::UpdateStripPointPairs() {
     s32 b = -0x78000;
     s32 a = mPointSpacing;
     StripPointPair *q = mStripPointPairs;
@@ -161,7 +161,7 @@ void UnkStruct_020cc2e0B::UpdateStripPointPairs() {
     } while (q < e);
 }
 
-void UnkStruct_020cc2e0B::FlushAndDrawStrip() {
+void HangingStrip::FlushAndDrawStrip() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     s32 z = mTranslationZ;
@@ -198,8 +198,8 @@ void UnkStruct_020cc2e0B::FlushAndDrawStrip() {
     reg_G3_END_VTXS = 0;
 }
 
-void UnkStruct_020cc2e0B::InitAtPosition(Vector *position, u8 b) {
-    mUnk_489 = b;
+void HangingStrip::InitAtPosition(Vector *position, u8 b) {
+    mIsCappedAtTarget = b;
     s32 y = position->y + 0x78000;
     s32 z = position->z;
     s32 x = position->x;
@@ -208,26 +208,26 @@ void UnkStruct_020cc2e0B::InitAtPosition(Vector *position, u8 b) {
     mTranslationZ = z;
     MIi_CpuClear32(0, mOffsetsX, 0x7c);
     MIi_CpuClear32(0, mVelocities, 0x7c);
-    MIi_CpuClear32(0, mUnk_3f0, 0x7c);
-    mUnk_46c = 0;
+    MIi_CpuClear32(0, mCurvatures, 0x7c);
+    mSideOffset = 0;
     mPointSpacing = 0x1000;
-    mUnk_484 = 0;
-    mUnk_47c = 0x1000;
-    mUnk_480 = 0x1000;
-    mUnk_486 = 0x1000;
+    mLengthScaleVelocity = 0;
+    mLengthScale = 0x1000;
+    mTargetLengthScale = 0x1000;
+    mSpacingFactor = 0x1000;
     mUnk_488 = 0;
-    mUnk_48a = 1;
+    mState = 1;
     UpdateStripPointPairs();
-    mDrawFunc = &UnkStruct_020cc2e0B::FlushAndDrawStrip;
+    mDrawFunc = &HangingStrip::FlushAndDrawStrip;
 }
 
-void UnkStruct_020cc2e0B::Update() {
-    func_ov010_020cca2c();
-    func_ov010_020cc6b0();
+void HangingStrip::Update() {
+    UpdateLengthScale();
+    UpdateOffsetsAndVelocities();
     UpdateStripPointPairs();
 }
 
-void UnkStruct_020cc2e0B::GetPointPastEndAndAngle(s32 *outX, s32 *outY, u16 *outAngle, s32 distance) {
+void HangingStrip::GetPointPastEndAndAngle(s32 *outX, s32 *outY, u16 *outAngle, s32 distance) {
     StripPointPair *p = mStripPointPairs;
     u16 angle = FX_Atan2Idx(p[30].mSecondX - p[25].mSecondX, p[25].mSecondY - p[30].mSecondY);
     s32 e;
@@ -243,11 +243,11 @@ void UnkStruct_020cc2e0B::GetPointPastEndAndAngle(s32 *outX, s32 *outY, u16 *out
     *outY = f + mTranslationY;
 }
 
-void UnkStruct_020cc2e0B::Draw() {
+void HangingStrip::Draw() {
     (this->*mDrawFunc)();
 }
 
-void UnkStruct_020cc2e0B::func_ov010_020cc2e0() {
-    mUnk_484 = -0x100;
-    mUnk_48a = 1;
+void HangingStrip::StartLengthShrink() {
+    mLengthScaleVelocity = -0x100;
+    mState = 1;
 }

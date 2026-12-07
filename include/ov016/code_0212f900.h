@@ -23,7 +23,7 @@ struct Unk02133a9cA {
     /* 0c */ s32 mUnk_0c;
 };
 
-class SandWorm : public UnkStruct_020cee34 {
+class SandWorm : public AnimatedModelObject {
 public:
     SandWorm() {}
     virtual ~SandWorm() {}

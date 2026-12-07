@@ -6,13 +6,13 @@
 
 #define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
 
-class UnkStruct_020cc2e0B;
-class UnkStruct_020ccb50;
-class UnkStruct_020cd5c8;
+class HangingStrip;
+class TipCurveStrip;
+class BulgeCurveStrip;
 
-typedef void (UnkStruct_020cc2e0B::*Unk020cc2e0Fn)();
-typedef void (UnkStruct_020ccb50::*Unk020ccb50Fn)();
-typedef void (UnkStruct_020cd5c8::*Unk020cd5c8Fn)();
+typedef void (HangingStrip::*Unk020cc2e0Fn)();
+typedef void (TipCurveStrip::*Unk020ccb50Fn)();
+typedef void (BulgeCurveStrip::*Unk020cd5c8Fn)();
 
 struct StripPointPair {
     /* 00 */ s32 mUnk_00;
@@ -23,17 +23,17 @@ struct StripPointPair {
     /* 14 */ s32 mSecondY;
 };
 
-class UnkStruct_020cc2e0B {
+class HangingStrip {
 public:
-    void func_ov010_020cc2e0();
+    void StartLengthShrink();
     void Draw();
     void GetPointPastEndAndAngle(s32 *a, s32 *b, u16 *c, s32 d);
     void Update();
     void InitAtPosition(Vector *a, u8 b);
     void FlushAndDrawStrip();
     void UpdateStripPointPairs();
-    void func_ov010_020cc6b0();
-    void func_ov010_020cca2c();
+    void UpdateOffsetsAndVelocities();
+    void UpdateLengthScale();
 
     /* 000 */ u8 pad_000[0x4];
     /* 004 */ s32 mTranslationX;
@@ -42,31 +42,31 @@ public:
     /* 010 */ StripPointPair mStripPointPairs[31];
     /* 2f8 */ s32 mOffsetsX[31];
     /* 374 */ s32 mVelocities[31];
-    /* 3f0 */ s32 mUnk_3f0[31];
-    /* 46c */ s32 mUnk_46c;
+    /* 3f0 */ s32 mCurvatures[31];
+    /* 46c */ s32 mSideOffset;
     /* 470 */ Unk020cc2e0Fn mDrawFunc;
     /* 478 */ s32 mPointSpacing;
-    /* 47c */ s32 mUnk_47c;
-    /* 480 */ s32 mUnk_480;
-    /* 484 */ s16 mUnk_484;
-    /* 486 */ s16 mUnk_486;
+    /* 47c */ s32 mLengthScale;
+    /* 480 */ s32 mTargetLengthScale;
+    /* 484 */ s16 mLengthScaleVelocity;
+    /* 486 */ s16 mSpacingFactor;
     /* 488 */ u8 mUnk_488;
-    /* 489 */ u8 mUnk_489;
-    /* 48a */ u8 mUnk_48a;
+    /* 489 */ u8 mIsCappedAtTarget;
+    /* 48a */ u8 mState;
 };
 
-class UnkStruct_020ccb50 {
+class TipCurveStrip {
 public:
-    void func_ov010_020ccb50();
+    void StartZigzag();
     Vector GetOffsetPosition();
     void FlushAndDraw();
     void Update();
     void InitAtPosition(Vector *a);
-    void func_ov010_020cccf8();
-    void func_ov010_020ccf1c();
-    void func_ov010_020ccfc0();
+    void AdvanceZigzag();
+    void AdvanceWaveDirection();
+    void AdvanceLengthToTarget();
     void NopUpdate();
-    void func_ov010_020cd09c();
+    void DrawTipQuad();
     void DrawCurveStrip();
 
     /* 000 */ PlaneVector mControlPoints[4];
@@ -75,63 +75,63 @@ public:
     /* 0ac */ Vector mOffset;
     /* 0bc */ Unk020ccb50Fn mUpdateFunc;
     /* 0c4 */ Unk020ccb50Fn mDrawFunc;
-    /* 0cc */ s32 mUnk_cc;
-    /* 0d0 */ s32 mUnk_d0;
-    /* 0d4 */ s32 mUnk_d4;
-    /* 0d8 */ s32 mUnk_d8;
-    /* 0dc */ u16 mUnk_dc;
-    /* 0de */ u16 mUnk_de;
-    /* 0e0 */ u16 mUnk_e0;
+    /* 0cc */ s32 mLengthVelocity;
+    /* 0d0 */ s32 mLength;
+    /* 0d4 */ s32 mTargetLength;
+    /* 0d8 */ s32 mAmplitude;
+    /* 0dc */ u16 mDirectionAngle;
+    /* 0de */ u16 mWaveAngle;
+    /* 0e0 */ u16 mZigzagAngle;
     /* 0e2 */ u8 mFinished;
 };
 
-class UnkStruct_020cd5c8 {
+class BulgeCurveStrip {
 public:
     void DrawCurveStripAt(Vector *a);
-    void func_ov010_020cd400(s32 a, s32 b, u16 c, s32 d);
-    void func_ov010_020cd420();
-    void func_ov010_020cd5c8();
-    void func_ov010_020cd5e4();
-    void func_ov010_020cd644(u8 a, u8 b);
+    void InitControlPoints(s32 a, s32 b, u16 c, s32 d);
+    void RefreshControlPoints();
+    void StartRetract();
+    void StartDecayedCycle();
+    void StartCycle(u8 a, u8 b);
     void GetEndOffset(PlaneVector *a);
     void FlushAndDraw();
     void Update();
     void InitAtPosition(Vector *a, s32 b, s32 c);
-    void func_ov010_020cd7e0();
-    void func_ov010_020cd86c();
-    void func_ov010_020cd8e0();
-    void func_ov010_020cd95c();
-    void func_ov010_020cda10();
-    void func_ov010_020cda1c(s32 a, s32 b);
-    void func_ov010_020cdaa0();
-    void func_ov010_020cdad0();
-    void func_ov010_020cdb04();
-    s32 func_ov010_020cdb64();
+    void AdvanceRetract();
+    void AdvanceDecayedCycle();
+    void AdvanceWaveCycle();
+    void AdvanceFirstQuarter();
+    void AdvanceWaveEndAngleOnly();
+    void ReduceWaveAmplitude(s32 a, s32 b);
+    void UpdateRiseOffset();
+    void RefreshWaveEndAngle();
+    void RefreshExtent();
+    s32 UpdateExtentAmplitude();
 
     /* 000 */ PlaneVector mControlPoints[3];
-    /* 024 */ PlaneVector mUnk_24[9];
+    /* 024 */ PlaneVector mCurvePoints[9];
     /* 090 */ PlaneVector mEndOffset;
-    /* 09c */ s32 mUnk_9c;
-    /* 0a0 */ s32 mUnk_a0;
-    /* 0a4 */ u16 mUnk_a4;
-    /* 0a6 */ u8 mUnk_a6;
+    /* 09c */ s32 mCurveLength;
+    /* 0a0 */ s32 mEndDistance;
+    /* 0a4 */ u16 mEndAngle;
+    /* 0a6 */ u8 mSideCount;
     /* 0a8 */ Vector mPosition;
     /* 0b8 */ Unk020cd5c8Fn mUpdateFunc;
-    /* 0c0 */ s32 mUnk_c0;
-    /* 0c4 */ s32 mUnk_c4;
-    /* 0c8 */ s32 mUnk_c8;
-    /* 0cc */ s32 mUnk_cc;
-    /* 0d0 */ s32 mUnk_d0;
-    /* 0d4 */ s32 mUnk_d4;
-    /* 0d8 */ s32 mUnk_d8;
-    /* 0dc */ u16 mUnk_dc;
-    /* 0de */ s16 mUnk_de;
-    /* 0e0 */ u16 mUnk_e0;
-    /* 0e2 */ u16 mUnk_e2;
-    /* 0e4 */ u16 mUnk_e4;
-    /* 0e6 */ u16 mUnk_e6;
-    /* 0e8 */ u8 mUnk_e8;
-    /* 0e9 */ u8 mUnk_e9;
+    /* 0c0 */ s32 mExtent;
+    /* 0c4 */ s32 mMaxExtent;
+    /* 0c8 */ s32 mExtentAmplitude;
+    /* 0cc */ s32 mExtentAmplitudePerCall;
+    /* 0d0 */ s32 mRiseVelocity;
+    /* 0d4 */ s32 mRiseOffset;
+    /* 0d8 */ s32 mTargetPosY;
+    /* 0dc */ u16 mWaveAngle;
+    /* 0de */ s16 mWaveAnglePerCall;
+    /* 0e0 */ u16 mExtentAngle;
+    /* 0e2 */ u16 mPrevExtentAngle;
+    /* 0e4 */ u16 mWaveEndAngle;
+    /* 0e6 */ u16 mWaveAmplitude;
+    /* 0e8 */ u8 mIsWaveAnglePerCallRandom;
+    /* 0e9 */ u8 mIsDecayedAfterFirstQuarter;
     /* 0ea */ u8 mFinished;
 };
 

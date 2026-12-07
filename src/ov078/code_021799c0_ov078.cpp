@@ -163,7 +163,7 @@ void Hojiro::func_ov078_0217a564(s32 a) {
     if (mUnk_59c <= 0x1000) {
         mUnk_59c = 0x1000;
     }
-    mUnk_3f4.mUnk_90.mUnk_08 = mUnk_59c;
+    mModel.mUnk_90.mUnk_08 = mUnk_59c;
 }
 
 BOOL Hojiro::func_ov078_0217a430() {
@@ -195,7 +195,7 @@ BOOL Hojiro::func_ov078_0217a430() {
                 mUnk_4bc.mUnk_14.mHalfHeight = mUnk_588;
             }
         }
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -241,7 +241,7 @@ BOOL Hojiro::func_ov078_02179f74() {
             }
             if (mUnk_5b8 == 6) {
                 mUnk_59c = 0x3000;
-                mUnk_3f4.mUnk_90.mUnk_08 = mUnk_59c;
+                mModel.mUnk_90.mUnk_08 = mUnk_59c;
             }
             if (mUnk_5b8 == 0) {
                 mRotation.mAngleZ = 0;
@@ -333,7 +333,7 @@ BOOL Hojiro::func_ov078_02179f74() {
                 }
             }
         }
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -345,7 +345,7 @@ BOOL Hojiro::AdvanceDefeatedFlightState() {
     }
     AdvanceVelocityY();
     AdvancePosByVelocity();
-    mUnk_3f4.mUnk_90.func_0201feb8();
+    mModel.mUnk_90.func_0201feb8();
     RequestEndIfOutOfBounds(0);
     return TRUE;
 }
@@ -353,7 +353,7 @@ BOOL Hojiro::AdvanceDefeatedFlightState() {
 s32 Hojiro::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x524);
     void *v2 = FindSlotFileData(0x523);
-    return mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
+    return mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
 }
 
 void Hojiro::func_ov078_02179e34() {
@@ -412,12 +412,12 @@ s32 Hojiro::TryInitOnCreate() {
         mUnk_598 = 0x4000;
     }
     mCollider.AddToColliderList();
-    mUnk_4a0.mX = 0;
-    mUnk_4a0.mY = 0x8000;
-    mUnk_4ac.mX = 0;
-    mUnk_4ac.mY = 0;
-    mUnk_4b9 = 0xff;
-    mUnk_4b8 = 0;
+    mRotationOffset.mX = 0;
+    mRotationOffset.mY = 0x8000;
+    mDrawOffset.mX = 0;
+    mDrawOffset.mY = 0;
+    mAlpha = 0xff;
+    mIsFogEnabled = 0;
     mUnk_49c = -1;
     mPos.z = 0xc0000;
     if (mUnk_5a4 == 2) {
@@ -441,7 +441,7 @@ s32 Hojiro::TryInitOnCreate() {
         mFacing = func_ov000_0209acd4(this, &mPos);
     }
     mRotation.mAngleY = data_ov078_0217b1fc[mFacing];
-    mUnk_3f4.StartAnimation(0, 0, 0x1000, 0);
+    mModel.StartAnimation(0, 0, 0x1000, 0);
     mVelocity.x = data_ov078_0217b238[mFacing];
     mVelocity.y = 0;
     mVelocity.z = 0;
@@ -469,7 +469,7 @@ s32 Hojiro::TryInitOnCreate() {
         } else {
             SetCurrentFunc(&data_ov078_0217b5e8);
         }
-        mUnk_3f4.mUnk_90.mUnk_08 = 0x2000;
+        mModel.mUnk_90.mUnk_08 = 0x2000;
     }
     return TRUE;
 }
@@ -484,7 +484,7 @@ BOOL Hojiro::AdvanceNormalState() {
 }
 
 s32 Hojiro::DrawObject() {
-    UnkStruct_020cee34::DrawObject();
+    AnimatedModelObject::DrawObject();
     return TRUE;
 }
 

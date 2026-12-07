@@ -312,7 +312,7 @@ void UnkStruct_0215d25c::func_ov054_0215db54() {
 BOOL UnkStruct_0215d25c::func_ov054_0215d7f0() {
     s8 v6 = mCurrentFuncStep;
     if (v6 == 0) {
-        mUnk_3f4.StartAnimation(0, 0, 0x1000, 0);
+        mModel.StartAnimation(0, 0, 0x1000, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mUnk_5bc = 0;
         mUnk_5b6 = 0;
@@ -395,13 +395,13 @@ BOOL UnkStruct_0215d25c::func_ov054_0215d7f0() {
             StartSoundId(0x135, &mPos);
         }
         func_ov054_0215db54();
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
 
 void UnkStruct_0215d25c::func_ov054_0215d7e8(void *a) {
-    mUnk_3f4.mRenderObject.mPtrUser = a;
+    mModel.mRenderObject.mPtrUser = a;
 }
 
 void func_ov054_0215d77c(NNSG3dRS *a) {
@@ -421,13 +421,13 @@ void func_ov054_0215d77c(NNSG3dRS *a) {
 }
 
 void UnkStruct_0215d25c::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
-    mUnk_3f4.SetRenderObjectCallback(a, 0, 6, 2);
+    mModel.SetRenderObjectCallback(a, 0, 6, 2);
 }
 
 s32 UnkStruct_0215d25c::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x514);
     void *v2 = FindSlotFileData(0x513);
-    if (mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
+    if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
     return mUnk_4bc.InitModelRenderObject(FindSlotFileData(0x527), 0, 0) != 0;
@@ -466,12 +466,12 @@ s32 UnkStruct_0215d25c::TryInitOnCreate() {
     mBoundsOffset.mY = 0xe;
     mViewBoundsSize.mX = 0x10;
     mViewBoundsSize.mY = 0x28;
-    mUnk_4a0.mX = 0;
-    mUnk_4a0.mY = 0xe000;
-    mUnk_4ac.mX = 0;
-    mUnk_4ac.mY = -0x1000;
-    mUnk_4b9 = 0xff;
-    mUnk_4b8 = 0;
+    mRotationOffset.mX = 0;
+    mRotationOffset.mY = 0xe000;
+    mDrawOffset.mX = 0;
+    mDrawOffset.mY = -0x1000;
+    mAlpha = 0xff;
+    mIsFogEnabled = 0;
     mUnk_49c = -1;
     mUnk_59a = 0;
     mVelocity.x = 0;
@@ -501,13 +501,13 @@ BOOL UnkStruct_0215d25c::AdvanceNormalState() {
 }
 
 void UnkStruct_0215d25c::func_v67() {
-    NNSG3dResMatData *v1 = mUnk_3f4.func_0201980c(0);
+    NNSG3dResMatData *v1 = mModel.func_0201980c(0);
     u16 v2 = data_ov054_0216c1c4[mUnk_59a];
     v1->mTexPlttBase = v2 + data_ov054_02171898;
 }
 
 void UnkStruct_0215d25c::RefreshNodePositionsAfterDraw() {
-    mUnk_3f4.TryGetNodePosition(2, &mUnk_550);
+    mModel.TryGetNodePosition(2, &mUnk_550);
     mUnk_560.x = mUnk_550.x;
     mUnk_560.y = mUnk_550.y;
     mUnk_560.z = mUnk_550.z;

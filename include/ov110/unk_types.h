@@ -12,7 +12,7 @@ typedef BOOL (WAwa::*Unk0218a814Fn)();
 class Collider;
 
 // WAwa: awa is Japanese for bubbles or foam.
-class WAwa : public UnkStruct_020ce83c {
+class WAwa : public ModelObject {
 public:
     WAwa() {}
     virtual ~WAwa() {}

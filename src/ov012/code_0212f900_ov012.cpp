@@ -175,7 +175,7 @@ BOOL UnkStruct_021320d0::func_ov012_0213029c() {
         mCurrentFuncStep = s + 1;
     } else if (s != -1) {
         func_ov012_0213042c();
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return 1;
 }
@@ -223,7 +223,7 @@ BOOL UnkStruct_021320d0::func_ov012_02130104() {
                 p->mUnk_778 |= 0x8000;
             }
         }
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return 1;
 }
@@ -233,7 +233,7 @@ BOOL UnkStruct_021320d0::func_ov012_021300bc() {
     if (s == 0) {
         mCurrentFuncStep = s + 1;
     } else if (s != -1) {
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return 1;
 }
@@ -242,7 +242,7 @@ s32 UnkStruct_021320d0::TryCreateModelsOrLocateTex() {
     if (mUnk_74c == 0) {
         NNSG3dResFileHeader *a = FindSlotFileData(0x5a8);
         void *b = FindSlotFileData(0x5a7);
-        if (mUnk_3f4.TryInitModelAndAnm(a, b, 0, 0, 0) == 0) {
+        if (mModel.TryInitModelAndAnm(a, b, 0, 0, 0) == 0) {
             return 0;
         }
         if (mUnk_4c0.InitModelRenderObject(FindSlotFileData(0x4aa), 0, 0) == 0) {
@@ -251,7 +251,7 @@ s32 UnkStruct_021320d0::TryCreateModelsOrLocateTex() {
     } else {
         NNSG3dResFileHeader *a = FindSlotFileData(0x5a9);
         void *b = FindSlotFileData(0x5a7);
-        if (mUnk_3f4.TryInitModelAndAnm(a, b, 0, 0, 0) == 0) {
+        if (mModel.TryInitModelAndAnm(a, b, 0, 0, 0) == 0) {
             return 0;
         }
         if (mUnk_4c0.InitModelRenderObject(FindSlotFileData(0x4ab), 0, 0) == 0) {
@@ -299,7 +299,7 @@ s32 UnkStruct_021320d0::TryInitOnCreate() {
     mRotation.mAngleY = -0x4000;
     data_ov000_020ca2b4 = mPos.x + 0x2000;
     SetCurrentFunc(&data_ov012_02132508);
-    mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
+    mModel.StartAnimation(0, 0, 0x800, 0);
     mPendingReactions = 0;
     return 1;
 }
@@ -359,8 +359,8 @@ s32 UnkStruct_021320d0::DrawObject() {
         func_020448b4(&data_0208b6e8, b.mAngleX);
         func_02044888(&data_0208b6e8, b.mAngleY);
         func_0204485c(&data_0208b6e8, b.mAngleZ);
-        mUnk_3f4.mUnk_60 = data_0208b6e8;
-        mUnk_3f4.DrawWithScale(&mDrawScale);
+        mModel.mUnk_60 = data_0208b6e8;
+        mModel.DrawWithScale(&mDrawScale);
         if (mUnk_754 != 0) {
             Vector d(mPos);
             d.x = d.x - 0x10000;

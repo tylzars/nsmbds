@@ -17,7 +17,7 @@ typedef BOOL (Karon::*Unk0213f470Fn)();
 
 class Collider;
 
-class Karon : public UnkStruct_020cee34 {
+class Karon : public AnimatedModelObject {
 public:
     Karon() {}
     virtual ~Karon() {}

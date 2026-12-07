@@ -10,7 +10,7 @@ class Collider;
 
 typedef BOOL (BigPukupuku::*Unk021759a0Fn)();
 
-class BigPukupuku : public UnkStruct_020cee34 {
+class BigPukupuku : public AnimatedModelObject {
 public:
     BigPukupuku() {}
     virtual ~BigPukupuku() {}

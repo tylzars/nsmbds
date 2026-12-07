@@ -248,7 +248,7 @@ void BalloonTeresa::UpdateGrowSound() {
     if (mGrowSoundTimer != 0) {
         return;
     }
-    if (((mUnk_3f4.mUnk_90.mUnk_04 + 0x1000) & -0x1000) != 0x4000) {
+    if (((mModel.mUnk_90.mUnk_04 + 0x1000) & -0x1000) != 0x4000) {
         return;
     }
     StartSoundId(0xa7, &mPos);
@@ -433,22 +433,22 @@ void BalloonTeresa::UpdateScaleAndCollider(s32 a) {
             mColliderOffsetVertical = mNodeOffset.y;
             if (v1 == 1) {
                 StartSoundIdUnlessRunning(0xa6, &mPos);
-                if (mUnk_3f4.mUnk_a4 != 1) {
-                    mUnk_3f4.StartAnimation(1, 0, 0x800, 0);
+                if (mModel.mUnk_a4 != 1) {
+                    mModel.StartAnimation(1, 0, 0x800, 0);
                     mBalloonTeresaNsbtp.StartAnimation(0, 0, 0x800, 0);
                 }
                 UpdateShrinkSound();
                 UpdateShrinkEmitters();
             } else if (v1 == 2) {
                 UpdateGrowSound();
-                if (mUnk_3f4.mUnk_a4 != 2) {
-                    mUnk_3f4.StartAnimation(2, 0, 0x800, 0);
+                if (mModel.mUnk_a4 != 2) {
+                    mModel.StartAnimation(2, 0, 0x800, 0);
                     mBalloonTeresaNsbtp.StartAnimation(1, 0, 0x800, 0);
                 }
                 UpdateGrowEmitters();
             } else {
-                if (mUnk_3f4.mUnk_a4 != 0) {
-                    mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
+                if (mModel.mUnk_a4 != 0) {
+                    mModel.StartAnimation(0, 0, 0x800, 0);
                     mBalloonTeresaNsbtp.StartAnimation(0, 0, 0x800, 0);
                 }
                 if (mStopKind != 2) {
@@ -556,7 +556,7 @@ BOOL BalloonTeresa::AdvanceApproachSlotObject() {
             mSequenceKind = 0;
             mIsRotating = 0;
         } else {
-            mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
+            mModel.StartAnimation(0, 0, 0x800, 0);
             mBalloonTeresaNsbtp.StartAnimation(0, 0, 0x800, 0);
         }
     } else if (v1 != -1) {
@@ -585,7 +585,7 @@ BOOL BalloonTeresa::AdvanceApproachSlotObject() {
         }
         if (mUsesModel != 0) {
             mBalloonTeresaNsbtp.AdvanceAnimationFrame();
-            mUnk_3f4.mUnk_90.func_0201feb8();
+            mModel.mUnk_90.func_0201feb8();
         } else {
             AdvanceImageSequence();
         }
@@ -615,7 +615,7 @@ BOOL BalloonTeresa::AdvanceShrinkOnFlag() {
         mCollider.mUnk_14.mOffsetY = mColliderOffsetVertical;
         mCollider.mUnk_14.mHalfWidth = mColliderSizeHorizontal;
         mCollider.mUnk_14.mHalfHeight = mColliderSizeVertical;
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -642,7 +642,7 @@ BOOL BalloonTeresa::AdvanceGrowWhileApproaching() {
         mCollider.mUnk_14.mOffsetY = mColliderOffsetVertical;
         mCollider.mUnk_14.mHalfWidth = mColliderSizeHorizontal;
         mCollider.mUnk_14.mHalfHeight = mColliderSizeVertical;
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -650,11 +650,11 @@ BOOL BalloonTeresa::AdvanceGrowWhileApproaching() {
 s32 BalloonTeresa::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x4b4);
     void *v2 = FindSlotFileData(0x4b3);
-    if (mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
+    if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return 0;
     }
     void *v3 = FindSlotFileData(0x4b5);
-    if (mBalloonTeresaNsbtp.func_02018cf4(&mUnk_3f4.mRenderObject, v3, 0, mUnk_3f4.mUnk_5c)) {
+    if (mBalloonTeresaNsbtp.func_02018cf4(&mModel.mRenderObject, v3, 0, mModel.mUnk_5c)) {
         return 1;
     }
     return 0;
@@ -735,12 +735,12 @@ s32 BalloonTeresa::TryInitOnCreate() {
     mCollider.mUnk_14.mOffsetY = mColliderOffsetVertical;
     mCollider.mUnk_14.mHalfWidth = mColliderSizeHorizontal;
     mCollider.mUnk_14.mHalfHeight = mColliderSizeVertical;
-    mUnk_4a0.mX = 0;
-    mUnk_4a0.mY = 0;
-    mUnk_4ac.mX = 0;
-    mUnk_4ac.mY = 0;
-    mUnk_4b9 = 0xff;
-    mUnk_4b8 = 0;
+    mRotationOffset.mX = 0;
+    mRotationOffset.mY = 0;
+    mDrawOffset.mX = 0;
+    mDrawOffset.mY = 0;
+    mAlpha = 0xff;
+    mIsFogEnabled = 0;
     mUnk_49c = -1;
     mSequenceKind = 0;
     mSequenceIndex = 0;
@@ -817,13 +817,13 @@ BOOL BalloonTeresa::AdvanceNormalState() {
 
 s32 BalloonTeresa::DrawObject() {
     if (mUsesModel != 0) {
-        UnkStruct_020cee34::DrawObject();
+        AnimatedModelObject::DrawObject();
         Vector v1;
-        mUnk_3f4.TryGetNodePosition(0, &v1);
+        mModel.TryGetNodePosition(0, &v1);
         mNodeOffset = ComputeVectorDifference(&v1, &mPos);
         mNodeOffset.y = mNodeOffset.y - 0x6000;
-        mUnk_3f4.TryGetNodePosition(4, &mShrinkEmitterPos);
-        mUnk_3f4.TryGetNodePosition(3, &mGrowEmitterPos);
+        mModel.TryGetNodePosition(4, &mShrinkEmitterPos);
+        mModel.TryGetNodePosition(3, &mGrowEmitterPos);
     } else {
         Vector v3(mPos);
         Rotation v4(mRotation);

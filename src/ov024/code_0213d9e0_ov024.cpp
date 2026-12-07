@@ -131,10 +131,10 @@ BOOL Dossun::func_ov024_0213dfa8() {
             mUnk_4ec = mUnk_4ec - 1;
             if (mUnk_4ec & 2) {
                 mUnk_4ee = mUnk_4ee ^ 1;
-                mUnk_490.mX = data_ov024_0213f1c0[mUnk_4ee];
+                mDrawOffset.mX = data_ov024_0213f1c0[mUnk_4ee];
             }
         } else {
-            mUnk_490.mX = 0;
+            mDrawOffset.mX = 0;
             SetCurrentFunc(&data_ov024_0213fa90);
         }
     }
@@ -224,11 +224,11 @@ BOOL Dossun::func_ov024_0213dd74() {
 
 s32 Dossun::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x4f2);
-    if (mUnk_3f4.InitModelRenderObject(v1, 0, 0) == 0) {
+    if (mModel.InitModelRenderObject(v1, 0, 0) == 0) {
         return FALSE;
     }
     void *v2 = FindSlotFileData(0x4f3);
-    if (mDossunNsbtp.func_02018cf4(&mUnk_3f4.mRenderObject, v2, 0, mUnk_3f4.mUnk_5c) != 0) {
+    if (mDossunNsbtp.func_02018cf4(&mModel.mRenderObject, v2, 0, mModel.mUnk_5c) != 0) {
         return TRUE;
     }
     return FALSE;
@@ -272,12 +272,12 @@ s32 Dossun::TryInitOnCreate() {
         mCenterOffset.z = 0;
     }
     mCollider.AddToColliderList();
-    mUnk_49d = 0xff;
+    mAlpha = 0xff;
     mUnk_49c = 0;
-    mUnk_484.mX = 0;
-    mUnk_484.mY = 0;
-    mUnk_490.mX = 0;
-    mUnk_490.mY = 0;
+    mRotationOffset.mX = 0;
+    mRotationOffset.mY = 0;
+    mDrawOffset.mX = 0;
+    mDrawOffset.mY = 0;
     mTargetVelocity.x = 0;
     mTargetVelocity.y = -0x8000;
     mTargetVelocity.z = 0;

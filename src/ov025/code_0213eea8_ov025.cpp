@@ -25,7 +25,7 @@ BOOL LoadObjWakameFiles(void) {
 s32 ObjWakame::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x5af);
     void *v2 = FindSlotFileData(0x5ae);
-    return mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 3) != 0;
+    return mModel.TryInitModelAndAnm(v1, v2, 0, 0, 3) != 0;
 }
 
 s32 ObjWakame::TryInitOnCreate() {
@@ -35,19 +35,19 @@ s32 ObjWakame::TryInitOnCreate() {
     mScale.x = 0x2400;
     mScale.y = 0x2400;
     mScale.z = 0x2400;
-    mUnk_4a0.mX = 0x10000;
-    mUnk_4a0.mY = 0x10000;
-    mUnk_4ac.mX = 0;
-    mUnk_4ac.mY = 0;
-    mUnk_4b9 = 0xff;
-    mUnk_4b8 = 0;
+    mRotationOffset.mX = 0x10000;
+    mRotationOffset.mY = 0x10000;
+    mDrawOffset.mX = 0;
+    mDrawOffset.mY = 0;
+    mAlpha = 0xff;
+    mIsFogEnabled = 0;
     mPos.z = -0x180000;
-    mUnk_3f4.StartAnimation(0, 0, 0x1000, 0);
+    mModel.StartAnimation(0, 0, 0x1000, 0);
     return TRUE;
 }
 
 BOOL ObjWakame::AdvanceNormalState() {
-    mUnk_3f4.mUnk_90.func_0201feb8();
+    mModel.mUnk_90.func_0201feb8();
     RequestEndIfOutOfBounds(0);
     return TRUE;
 }

@@ -17,7 +17,7 @@ class Collider;
 typedef BOOL (Gorem::*Unk02178464Fn)();
 
 // Gorem: gorem is the Japanese spelling of golem (gooremu), the stem of the gorem_* enemy files.
-class Gorem : public UnkStruct_020cee34 {
+class Gorem : public AnimatedModelObject {
 public:
     virtual ~Gorem() {}
     virtual s32 TryInitOnCreate();

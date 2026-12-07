@@ -14,38 +14,38 @@ Unk02123d58 data_ov010_02123d58 = {func_ov010_020ce810, 0x1330145, 0};
 
 inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
 
-void UnkStruct_020ce83c::func_v67() {}
+void ModelObject::func_v67() {}
 
-void UnkStruct_020ce83c::RefreshNodePositionsAfterDraw() {}
+void ModelObject::RefreshNodePositionsAfterDraw() {}
 
-s32 UnkStruct_020ce83c::DrawObject() {
-    Vector a(mPos);
-    Rotation b = mRotation;
+s32 ModelObject::DrawObject() {
+    Vector drawPos(mPos);
+    Rotation drawAngles = mRotation;
     func_v67();
-    if (mUnk_49d != 0xff) {
-        NNS_G3dMdlSetMdlAlphaAll(mUnk_3f4.mUnk_58, mUnk_49d);
+    if (mAlpha != 0xff) {
+        NNS_G3dMdlSetMdlAlphaAll(mModel.mUnk_58, mAlpha);
     }
-    a.x = a.x + mUnk_490.mX;
-    a.y = a.y + mUnk_490.mY;
+    drawPos.x = drawPos.x + mDrawOffset.mX;
+    drawPos.y = drawPos.y + mDrawOffset.mY;
     this->RefreshDrawScale();
-    func_ov000_020a04c0(&a, &b, 1);
-    func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-    func_02044888(&data_0208b6e8, b.mAngleY);
-    if (mUnk_484.mY == 0) {
-        func_020448b4(&data_0208b6e8, b.mAngleX);
+    func_ov000_020a04c0(&drawPos, &drawAngles, 1);
+    func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
+    func_02044888(&data_0208b6e8, drawAngles.mAngleY);
+    if (mRotationOffset.mY == 0) {
+        func_020448b4(&data_0208b6e8, drawAngles.mAngleX);
     } else {
-        ConcatTranslationMatrix(&data_0208b6e8, 0, mUnk_484.mY, 0);
-        func_020448b4(&data_0208b6e8, b.mAngleX);
-        ConcatTranslationMatrix(&data_0208b6e8, 0, -mUnk_484.mY, 0);
+        ConcatTranslationMatrix(&data_0208b6e8, 0, mRotationOffset.mY, 0);
+        func_020448b4(&data_0208b6e8, drawAngles.mAngleX);
+        ConcatTranslationMatrix(&data_0208b6e8, 0, -mRotationOffset.mY, 0);
     }
-    func_0204485c(&data_0208b6e8, b.mAngleZ);
-    mUnk_3f4.mUnk_60 = data_0208b6e8;
-    mUnk_3f4.DrawWithScale(&mDrawScale);
+    func_0204485c(&data_0208b6e8, drawAngles.mAngleZ);
+    mModel.mUnk_60 = data_0208b6e8;
+    mModel.DrawWithScale(&mDrawScale);
     RefreshNodePositionsAfterDraw();
     return 1;
 }
 
-UnkStruct_020ce83c::~UnkStruct_020ce83c() {}
+ModelObject::~ModelObject() {}
 
 UnkStruct_020ce794 *func_ov010_020ce810(void) {
     return new UnkStruct_020ce794();

@@ -64,144 +64,146 @@ void SetPointValue(u32 positionX, u32 positionY, u16 value) {
     }
 }
 
-s32 UnkStruct_020cd5c8::func_ov010_020cdb64() {
-    s32 v = mUnk_c8 + mUnk_cc;
-    if (v < 0) {
-        v = 0;
+s32 BulgeCurveStrip::UpdateExtentAmplitude() {
+    s32 amplitude = mExtentAmplitude + mExtentAmplitudePerCall;
+    if (amplitude < 0) {
+        amplitude = 0;
     }
-    mUnk_c8 = v;
-    return v;
+    mExtentAmplitude = amplitude;
+    return amplitude;
 }
 
-void UnkStruct_020cd5c8::func_ov010_020cdb04() {
-    s32 a = func_ov010_020cdb64();
-    s32 b = MUL_FIXED12_ROUNDED(a, data_02080304[((u16) (mUnk_e0 - 0x4000) >> 4) * 2]);
-    if (b > 0) {
-        b = -b;
+void BulgeCurveStrip::RefreshExtent() {
+    s32 amplitude = UpdateExtentAmplitude();
+    s32 term = MUL_FIXED12_ROUNDED(amplitude, data_02080304[((u16) (mExtentAngle - 0x4000) >> 4) * 2]);
+    if (term > 0) {
+        term = -term;
     }
-    mUnk_c0 = b + mUnk_c4;
+    mExtent = term + mMaxExtent;
 }
 
-void UnkStruct_020cd5c8::func_ov010_020cdad0() {
-    s32 v = data_02080304[(mUnk_dc >> 4) * 2];
-    mUnk_e4 = (((u32) (v * mUnk_e6) << 4) >> 16) - 0x4000;
+void BulgeCurveStrip::RefreshWaveEndAngle() {
+    s32 sine = data_02080304[(mWaveAngle >> 4) * 2];
+    mWaveEndAngle = (((u32) (sine * mWaveAmplitude) << 4) >> 16) - 0x4000;
 }
 
-void UnkStruct_020cd5c8::func_ov010_020cdaa0() {
-    s32 v = mUnk_d0 - 0x400;
-    if (v < -0x2000) {
-        v = -0x2000;
+void BulgeCurveStrip::UpdateRiseOffset() {
+    s32 riseVelocity = mRiseVelocity - 0x400;
+    if (riseVelocity < -0x2000) {
+        riseVelocity = -0x2000;
     }
-    mUnk_d0 = v;
-    s32 w = mUnk_d4 + v;
-    if (w < 0) {
-        w = 0;
+    mRiseVelocity = riseVelocity;
+    s32 riseOffset = mRiseOffset + riseVelocity;
+    if (riseOffset < 0) {
+        riseOffset = 0;
     }
-    mUnk_d4 = w;
+    mRiseOffset = riseOffset;
 }
 
-void UnkStruct_020cd5c8::func_ov010_020cda1c(s32 a, s32 b) {
-    s16 v = mUnk_e6;
-    s16 d = 0;
-    d -= v;
-    s16 c = d;
-    if (d < 0) {
-        d = -d;
+void BulgeCurveStrip::ReduceWaveAmplitude(s32 shift, s32 constantStep) {
+    s16 amplitude = mWaveAmplitude;
+    s16 step = 0;
+    step -= amplitude;
+    s16 negatedAmplitude = step;
+    if (step < 0) {
+        step = -step;
     }
-    d >>= a;
-    d += b;
-    if (c < 0) {
-        d = -d;
+    step >>= shift;
+    step += constantStep;
+    if (negatedAmplitude < 0) {
+        step = -step;
     }
-    v += d;
-    s16 e = 0;
-    e -= v;
-    if ((s16) (c ^ e) < 0) {
-        v = 0;
+    amplitude += step;
+    s16 negatedResult = 0;
+    negatedResult -= amplitude;
+    if ((s16) (negatedAmplitude ^ negatedResult) < 0) {
+        amplitude = 0;
     }
-    mUnk_e6 = v;
+    mWaveAmplitude = amplitude;
 }
 
-void UnkStruct_020cd5c8::func_ov010_020cda10() {
-    func_ov010_020cdad0();
+void BulgeCurveStrip::AdvanceWaveEndAngleOnly() {
+    RefreshWaveEndAngle();
 }
 
-void UnkStruct_020cd5c8::func_ov010_020cd95c() {
-    mUnk_e0 = mUnk_e0 + 0x180;
-    func_ov010_020cdb04();
-    if (mUnk_e0 >= 0x4000) {
-        mUnk_a6 = mUnk_a6 + 1;
-        mUnk_dc = 0;
-        if (mUnk_e9 != 0) {
-            mUpdateFunc = &UnkStruct_020cd5c8::func_ov010_020cd86c;
-            mUnk_cc = -0x400;
+void BulgeCurveStrip::AdvanceFirstQuarter() {
+    mExtentAngle = mExtentAngle + 0x180;
+    RefreshExtent();
+    if (mExtentAngle >= 0x4000) {
+        mSideCount = mSideCount + 1;
+        mWaveAngle = 0;
+        if (mIsDecayedAfterFirstQuarter != 0) {
+            mUpdateFunc = &BulgeCurveStrip::AdvanceDecayedCycle;
+            mExtentAmplitudePerCall = -0x400;
         } else {
-            mUnk_e6 = 0x1000;
-            mUpdateFunc = &UnkStruct_020cd5c8::func_ov010_020cd8e0;
+            mWaveAmplitude = 0x1000;
+            mUpdateFunc = &BulgeCurveStrip::AdvanceWaveCycle;
         }
     } else {
-        s16 v = (s16) mUnk_e6;
-        if (v < 0) {
-            v = 0;
+        s16 amplitude = (s16) mWaveAmplitude;
+        if (amplitude < 0) {
+            amplitude = 0;
         }
-        mUnk_e6 = v;
-        func_ov010_020cdad0();
+        mWaveAmplitude = amplitude;
+        RefreshWaveEndAngle();
     }
-    mUnk_e2 = mUnk_e0;
+    mPrevExtentAngle = mExtentAngle;
 }
 
-void UnkStruct_020cd5c8::func_ov010_020cd8e0() {
-    mUnk_e0 = mUnk_e0 + 0x180;
-    func_ov010_020cdb04();
-    if ((mUnk_e2 < 0x4000 && mUnk_e0 >= 0x4000) || (mUnk_e2 < 0xc000 && mUnk_e0 >= 0xc000)) {
-        mUnk_a6 = mUnk_a6 + 1;
-        if (mUnk_e8 != 0) {
-            mUnk_de = (s32) AdvanceRandomAndSetCaller() >> 22;
+void BulgeCurveStrip::AdvanceWaveCycle() {
+    mExtentAngle = mExtentAngle + 0x180;
+    RefreshExtent();
+    if ((mPrevExtentAngle < 0x4000 && mExtentAngle >= 0x4000) ||
+        (mPrevExtentAngle < 0xc000 && mExtentAngle >= 0xc000)) {
+        mSideCount = mSideCount + 1;
+        if (mIsWaveAnglePerCallRandom != 0) {
+            mWaveAnglePerCall = (s32) AdvanceRandomAndSetCaller() >> 22;
         }
     }
-    func_ov010_020cdad0();
-    mUnk_e2 = mUnk_e0;
+    RefreshWaveEndAngle();
+    mPrevExtentAngle = mExtentAngle;
 }
 
-void UnkStruct_020cd5c8::func_ov010_020cd86c() {
-    mUnk_e0 = mUnk_e0 + 0x180;
-    func_ov010_020cdb04();
-    func_ov010_020cda1c(7, 2);
-    if ((mUnk_e2 < 0x4000 && mUnk_e0 >= 0x4000) || (mUnk_e2 < 0xc000 && mUnk_e0 >= 0xc000)) {
-        mUnk_a6 = mUnk_a6 + 1;
+void BulgeCurveStrip::AdvanceDecayedCycle() {
+    mExtentAngle = mExtentAngle + 0x180;
+    RefreshExtent();
+    ReduceWaveAmplitude(7, 2);
+    if ((mPrevExtentAngle < 0x4000 && mExtentAngle >= 0x4000) ||
+        (mPrevExtentAngle < 0xc000 && mExtentAngle >= 0xc000)) {
+        mSideCount = mSideCount + 1;
     }
-    func_ov010_020cdad0();
-    mUnk_e2 = mUnk_e0;
+    RefreshWaveEndAngle();
+    mPrevExtentAngle = mExtentAngle;
 }
 
-void UnkStruct_020cd5c8::func_ov010_020cd7e0() {
-    s32 v = mUnk_c0;
-    v = v - ((v >> 3) + 0x200);
-    if (v < 0) {
-        v = 0;
+void BulgeCurveStrip::AdvanceRetract() {
+    s32 extent = mExtent;
+    extent = extent - ((extent >> 3) + 0x200);
+    if (extent < 0) {
+        extent = 0;
     }
-    mUnk_c0 = v;
-    s32 a = mPosition.y;
-    s32 b = mUnk_d8;
-    s32 c = a + (((b - a) >> 3) + 0x200);
-    if (c > b) {
-        c = b;
+    mExtent = extent;
+    s32 height = mPosition.y;
+    s32 targetHeight = mTargetPosY;
+    s32 nextHeight = height + (((targetHeight - height) >> 3) + 0x200);
+    if (nextHeight > targetHeight) {
+        nextHeight = targetHeight;
     }
-    mPosition.y = c;
-    func_ov010_020cda1c(3, 2);
-    func_ov010_020cdad0();
-    if (mUnk_c0 > 0) {
+    mPosition.y = nextHeight;
+    ReduceWaveAmplitude(3, 2);
+    RefreshWaveEndAngle();
+    if (mExtent > 0) {
         return;
     }
-    if (mUnk_e6 != 0) {
+    if (mWaveAmplitude != 0) {
         return;
     }
-    if (mPosition.y >= mUnk_d8) {
+    if (mPosition.y >= mTargetPosY) {
         mFinished = 1;
     }
 }
 
-void UnkStruct_020cd5c8::InitAtPosition(Vector *position, s32 b, s32 c) {
+void BulgeCurveStrip::InitAtPosition(Vector *position, s32 b, s32 c) {
     mPosition.x = position->x;
     if (b == 0) {
         b = 0x40000;
@@ -211,36 +213,36 @@ void UnkStruct_020cd5c8::InitAtPosition(Vector *position, s32 b, s32 c) {
     if (c == 0) {
         c = 0x80000;
     }
-    mUnk_c0 = b;
-    mUnk_c4 = c;
-    mUnk_c8 = c - b;
-    mUnk_cc = 0;
-    mUnk_e8 = 0;
-    mUnk_e9 = 0;
-    mUnk_d0 = 0;
-    mUnk_d4 = 0;
-    mUpdateFunc = &UnkStruct_020cd5c8::func_ov010_020cda10;
-    mUnk_dc = 0;
-    mUnk_de = 0x100;
-    mUnk_e0 = 0;
-    mUnk_e2 = 0;
-    mUnk_e4 = 0xc000;
-    mUnk_e6 = 0;
-    mUnk_d8 = mPosition.y + 0x10000;
+    mExtent = b;
+    mMaxExtent = c;
+    mExtentAmplitude = c - b;
+    mExtentAmplitudePerCall = 0;
+    mIsWaveAnglePerCallRandom = 0;
+    mIsDecayedAfterFirstQuarter = 0;
+    mRiseVelocity = 0;
+    mRiseOffset = 0;
+    mUpdateFunc = &BulgeCurveStrip::AdvanceWaveEndAngleOnly;
+    mWaveAngle = 0;
+    mWaveAnglePerCall = 0x100;
+    mExtentAngle = 0;
+    mPrevExtentAngle = 0;
+    mWaveEndAngle = 0xc000;
+    mWaveAmplitude = 0;
+    mTargetPosY = mPosition.y + 0x10000;
     mFinished = 0;
-    func_ov010_020cd400(c - 0x1000, mUnk_c0, mUnk_e4, 0);
+    InitControlPoints(c - 0x1000, mExtent, mWaveEndAngle, 0);
 }
 
-void UnkStruct_020cd5c8::Update() {
-    mUnk_dc = mUnk_dc + mUnk_de;
+void BulgeCurveStrip::Update() {
+    mWaveAngle = mWaveAngle + mWaveAnglePerCall;
     (this->*mUpdateFunc)();
-    mUnk_a0 = mUnk_c0;
-    mUnk_a4 = mUnk_e4;
-    func_ov010_020cd420();
-    func_ov010_020cdaa0();
+    mEndDistance = mExtent;
+    mEndAngle = mWaveEndAngle;
+    RefreshControlPoints();
+    UpdateRiseOffset();
 }
 
-void UnkStruct_020cd5c8::FlushAndDraw() {
+void BulgeCurveStrip::FlushAndDraw() {
     if (mFinished != 0) {
         return;
     }
@@ -249,34 +251,34 @@ void UnkStruct_020cd5c8::FlushAndDraw() {
     DrawCurveStripAt(&mPosition);
 }
 
-void UnkStruct_020cd5c8::GetEndOffset(PlaneVector *endOffset) {
+void BulgeCurveStrip::GetEndOffset(PlaneVector *endOffset) {
     PlaneVector *p = &mEndOffset;
     endOffset->mX = p->mX;
     endOffset->mY = p->mY;
-    endOffset->mY = endOffset->mY + mUnk_d4;
+    endOffset->mY = endOffset->mY + mRiseOffset;
 }
 
-void UnkStruct_020cd5c8::func_ov010_020cd644(u8 a, u8 b) {
-    mUpdateFunc = &UnkStruct_020cd5c8::func_ov010_020cd95c;
-    mUnk_e8 = a;
-    mUnk_e9 = b;
+void BulgeCurveStrip::StartCycle(u8 a, u8 b) {
+    mUpdateFunc = &BulgeCurveStrip::AdvanceFirstQuarter;
+    mIsWaveAnglePerCallRandom = a;
+    mIsDecayedAfterFirstQuarter = b;
 }
 
-void UnkStruct_020cd5c8::func_ov010_020cd5e4() {
-    if (mUnk_d4 != 0) {
+void BulgeCurveStrip::StartDecayedCycle() {
+    if (mRiseOffset != 0) {
         return;
     }
-    mUpdateFunc = &UnkStruct_020cd5c8::func_ov010_020cd86c;
-    mUnk_cc = -0x400;
-    mUnk_c8 = mUnk_c4 - mUnk_c0;
-    mUnk_de = 0x100;
-    mUnk_e0 = 0;
-    mUnk_e2 = 0;
-    mUnk_d0 = 0x2000;
+    mUpdateFunc = &BulgeCurveStrip::AdvanceDecayedCycle;
+    mExtentAmplitudePerCall = -0x400;
+    mExtentAmplitude = mMaxExtent - mExtent;
+    mWaveAnglePerCall = 0x100;
+    mExtentAngle = 0;
+    mPrevExtentAngle = 0;
+    mRiseVelocity = 0x2000;
 }
 
-void UnkStruct_020cd5c8::func_ov010_020cd5c8() {
-    mUpdateFunc = &UnkStruct_020cd5c8::func_ov010_020cd7e0;
+void BulgeCurveStrip::StartRetract() {
+    mUpdateFunc = &BulgeCurveStrip::AdvanceRetract;
 }
 
 PointValue gPointValues[32];

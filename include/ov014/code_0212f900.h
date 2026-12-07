@@ -12,7 +12,7 @@ class Kuribo;
 typedef void (Kuribo::*Unk021330fcFn)(s32);
 
 // Kuribo: kuri is Japanese for a chestnut.
-class Kuribo : public UnkStruct_020cee34 {
+class Kuribo : public AnimatedModelObject {
 public:
     Kuribo() {}
     virtual ~Kuribo() {}

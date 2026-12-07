@@ -60,7 +60,7 @@
 - Two later loops whose counter sits after the halfword stepped beside it, the first loop's counter shared with them ->
   a counter of its own for each loop, declared before the halfword (ResolveContacts).
 - Pointers of a run of loops in other registers in each loop -> own locals per loop, declared in the opposite order of
-  their registers (UnkStruct_020cc2e0B::func_ov010_020cc6b0).
+  their registers (HangingStrip::UpdateOffsetsAndVelocities).
 - A direction flag that takes its register before `this`, and three counters of separate loops in the lowest register ->
   a separate variable for the flag declared first, one counter variable for all the loops
   (UnkStruct_021416c4::func_ov025_0213c7ec).
@@ -458,8 +458,8 @@
   register -> the add on its own, before the product's statement, with a cast to the value's own type (`u = (s32) (u +
   0x1000);`), not `u += 0x1000;` (AdvanceCarryAndJumpSlotObject).
 - `mov r3, #0; sub r3, r3, ip` of a halfword, and an `asr`, a `lsl` by 16 and an `add ..., asr #16` apart from each
-  other -> s16 locals changed in steps: `d = 0; d -= v; ... d >>= a; d += b;` (UnkStruct_020cd5c8::func_ov010_020cda1c,
-  UnkStruct_020ccb50::func_ov010_020cccf8).
+  other -> s16 locals changed in steps: `d = 0; d -= v; ... d >>= a; d += b;` (BulgeCurveStrip::ReduceWaveAmplitude,
+  TipCurveStrip::AdvanceZigzag).
 - A `u16` computed in several steps with the constant loaded after the first ones -> one variable assigned step by step
   (`d = k - x; d = c - d; d &= 0xfff0;`) (Unk020ba33cA::func_ov000_020baefc, Unk020ba33cA::func_ov000_020bb010).
 - A scaled random value in lr and a byte member loaded after it in ip -> the sum `r + k` in the local itself, not a
@@ -581,8 +581,8 @@
 - The counter of an inner loop set before the values worked out ahead of the loop -> set it as a statement before them,
   not in the `for`.
 - A step value computed before the stores of the body -> its statement first in the body
-  (UnkStruct_020cc2e0B::func_ov010_020cc6b0).
-- A limit kept on the stack -> a local set with the pointers (UnkStruct_020cc2e0B::func_ov010_020cc6b0).
+  (HangingStrip::UpdateOffsetsAndVelocities).
+- A limit kept on the stack -> a local set with the pointers (HangingStrip::UpdateOffsetsAndVelocities).
 - A row number kept as a counter of its own (+4) and the bases `this + N` added again in every outer iteration -> the
   row spelled out at each use, `p = &a[c * 4]`, `t[(c + 1) * 4 + l]`, no local for it
   (UnkStruct_020c2740::DrawVertexGrid, UnkStruct_020c3ab0::func_ov129_020c3d84).
@@ -907,7 +907,7 @@
 - A frame larger by 12 to 16 bytes per pair that nothing reads, two products made and stored together in a loop, the two
   table values loaded before both -> the two values are a pair object (`T w(x, y); *p = w;`), its members added
   afterwards; a scaled sine and cosine kept through a loop too; loop ends and the table values in locals of their own
-  (UnkStruct_020ccb50::func_ov010_020cccf8, UnkStruct_021847cc::func_ov090_02184890).
+  (TipCurveStrip::AdvanceZigzag, UnkStruct_021847cc::func_ov090_02184890).
 - A 2x2 matrix from an angle and a scale: both products, then four stores -> `data_02080304_inline4` of
   `autoload_2/data_02080304.h`: the sine and cosine read in `s32` inlines of a `u16` angle and **all four** members
   written as products (`o[2]` a negated product, not `-o[1]`); the repeated products are merged. Set the values that the

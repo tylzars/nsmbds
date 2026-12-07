@@ -174,7 +174,7 @@ BOOL Gasagoso::TryStartCurveLengthDown() {
     if (mCurveLengthDownProgress != 0) {
         return FALSE;
     }
-    ((UnkStruct_020ccb50 *) &mCurve)->func_ov010_020ccb50();
+    ((TipCurveStrip *) &mCurve)->StartZigzag();
     mCurveLengthDownProgress = 1;
     mCurveLengthDownIndex = 1;
     return TRUE;
@@ -196,12 +196,12 @@ BOOL Gasagoso::TryFinishRotationsAfterDrop() {
     }
     u8 v1 = mRotationDoneFlags;
     if ((v1 & 4) == 0) {
-        s32 v2 = mUnk_4ac.mY + 0x2000;
+        s32 v2 = mDrawOffset.mY + 0x2000;
         if (v2 >= 0) {
             mRotationDoneFlags = v1 | 4;
             v2 = 0;
         }
-        mUnk_4ac.mY = v2;
+        mDrawOffset.mY = v2;
     }
     if ((mRotationDoneFlags & 8) == 0) {
         mNodeRotationX = mNodeRotationX + 0x800;
@@ -253,7 +253,7 @@ BOOL Gasagoso::AdvanceUntilSlotObjectClose() {
             SetCurrentFunc(&gNearOrLengthDownFuncEntry);
             mIsInactive = 0;
         }
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -271,7 +271,7 @@ BOOL Gasagoso::AdvanceUntilSlotObjectNear() {
                 SetCurrentFunc(&gNearOrLengthDownFuncEntry);
             }
         }
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -289,7 +289,7 @@ BOOL Gasagoso::AdvanceNearOrLengthDown() {
         } else {
             SetCurrentFunc(&gCountdownThenCurveFuncEntry);
         }
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -303,7 +303,7 @@ static inline const Unk021799c0Fn &data_ov080_0217d670_inline() {
 }
 
 static inline const Unk020ccb50Fn &data_ov080_0217d668_inline() {
-    return &UnkStruct_020ccb50::func_ov010_020ccf1c;
+    return &TipCurveStrip::AdvanceWaveDirection;
 }
 
 static inline const Unk021799c0Fn &data_ov080_0217d678_inline() {
@@ -323,7 +323,7 @@ static inline const Unk021799c0Fn &data_ov080_0217d6c8_inline() {
 }
 
 static inline const Unk020ccb50Fn &data_ov080_0217d6c0_inline() {
-    return &UnkStruct_020ccb50::func_ov010_020ccfc0;
+    return &TipCurveStrip::AdvanceLengthToTarget;
 }
 
 static inline const Unk021799c0Fn &data_ov080_0217d6b8_inline() {
@@ -406,7 +406,7 @@ BOOL Gasagoso::AdvanceCountdownThenCurve() {
         mFirstTimer = 0x30;
     } else if (v1 != -1) {
         if (mFirstTimer == 0) {
-            mCurve.mUnk_bc = data_ov080_0217d668_inline();
+            mCurve.mUpdateFunc = data_ov080_0217d668_inline();
             mCurveLength = mCurve.mUnk_d0;
             if (mKind == 0) {
                 SetCurrentFunc(&gSpinWithOscillationFuncEntry);
@@ -414,7 +414,7 @@ BOOL Gasagoso::AdvanceCountdownThenCurve() {
                 SetCurrentFunc(&gDropToGroundFuncEntry);
             }
         }
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -496,7 +496,7 @@ BOOL Gasagoso::AdvanceSpinWithOscillation() {
             }
         }
         mRotation.mAngleY += mSpinSpeed;
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -512,7 +512,7 @@ BOOL Gasagoso::AdvanceLengthDownToStart() {
             SetCurrentFunc(&gUntilSlotObjectNearFuncEntry);
         }
         func_020433f8(&mRotation.mAngleY, 0, 0x800);
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -547,7 +547,7 @@ BOOL Gasagoso::AdvanceDropToGround() {
         mHoldTimer = 8;
         mUnk_5fc = 0;
         mHasDropped = 1;
-        mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
+        mModel.StartAnimation(0, 0, 0x800, 0);
     } else if (v1 != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -561,13 +561,13 @@ BOOL Gasagoso::AdvanceDropToGround() {
             SetCurrentFunc(&gMoveOnGroundFuncEntry);
         }
         mUnk_1d0.RefreshSideContactFlags(0, 0);
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
 
 void Gasagoso::UpdateMoveSound() {
-    s32 v1 = (mUnk_3f4.mUnk_90.mUnk_04 + 0x1000) & 0xfffff000;
+    s32 v1 = (mModel.mUnk_90.mUnk_04 + 0x1000) & 0xfffff000;
     if (v1 == 0x1000 || v1 == 0x2000) {
         if (mLastSoundFramePos >= 0x8000) {
             mLastSoundFramePos = v1;
@@ -622,8 +622,8 @@ BOOL Gasagoso::AdvanceMoveOnGround() {
             }
         }
         UpdateMoveSound();
-        mUnk_3f4.mUnk_90.mUnk_08 = mAnimationSpeed;
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.mUnk_08 = mAnimationSpeed;
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -651,7 +651,7 @@ BOOL Gasagoso::AdvanceReverseFacingToJump() {
         mCollider.mUnk_14.mHalfWidth = mColliderSizeHorizontal;
         mCollider.mUnk_14.mHalfHeight = mColliderSizeVertical;
         UpdateMoveSound();
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -671,7 +671,7 @@ BOOL Gasagoso::AdvanceJump() {
             mVelocity.y = 0;
             SetCurrentFunc(&gMoveFastFuncEntry);
         }
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -683,7 +683,7 @@ BOOL Gasagoso::AdvanceMoveFast() {
         mSpeedPerCall = 0x180;
         mAnimationSpeed = 0;
         mIsAtWall = 0;
-        mUnk_3f4.mUnk_90.mUnk_08 = mAnimationSpeed;
+        mModel.mUnk_90.mUnk_08 = mAnimationSpeed;
     } else if (v1 != -1) {
         if (TryFinishRotationsAfterDrop() != 0) {
             mAnimationSpeed += 0x200;
@@ -717,8 +717,8 @@ BOOL Gasagoso::AdvanceMoveFast() {
             }
         }
         UpdateMoveSound();
-        mUnk_3f4.mUnk_90.mUnk_08 = mAnimationSpeed;
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.mUnk_08 = mAnimationSpeed;
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -752,8 +752,8 @@ BOOL Gasagoso::AdvanceSlowToStop() {
             SetCurrentFunc(&gReverseFacingToMoveFuncEntry);
         }
         UpdateMoveSound();
-        mUnk_3f4.mUnk_90.mUnk_08 = mAnimationSpeed;
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.mUnk_08 = mAnimationSpeed;
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -785,7 +785,7 @@ BOOL Gasagoso::AdvanceReverseFacingToMove() {
         mCollider.mUnk_14.mHalfWidth = mColliderSizeHorizontal;
         mCollider.mUnk_14.mHalfHeight = mColliderSizeVertical;
         UpdateMoveSound();
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -817,15 +817,15 @@ BOOL Gasagoso::AdvanceDefeatedFlightState() {
     if (mCurveLengthDownProgress != 2 && mCurveLengthDownProgress == 1) {
         AdvanceCurveLengthDown();
     }
-    ((UnkStruct_020ccb50 *) &mCurve)->Update();
+    ((TipCurveStrip *) &mCurve)->Update();
     mRotation.mAngleX += 0x300;
     AdvanceVelocityY();
     AdvancePosByVelocity();
     func_ov000_0209c590(mPos, &mPrevPos, mUnk_350, 1);
-    mUnk_3f4.mUnk_90.func_0201feb8();
+    mModel.mUnk_90.func_0201feb8();
     if (mCurveLengthDownProgress == 2) {
-        mCurve.mUnk_d4 = mCurveLength;
-        if (mCurve.mUnk_e2 != 0) {
+        mCurve.mTargetLength = mCurveLength;
+        if (mCurve.mFinished != 0) {
             RequestEndIfOutOfBounds(((u32) (mFlags & 2) << 15) >> 16);
         }
     }
@@ -836,14 +836,14 @@ BOOL Gasagoso::AdvanceSoundStartedFlightState() {
     if (mCurveLengthDownProgress != 2 && mCurveLengthDownProgress == 1) {
         AdvanceCurveLengthDown();
     }
-    ((UnkStruct_020ccb50 *) &mCurve)->Update();
+    ((TipCurveStrip *) &mCurve)->Update();
     mRotation.mAngleX += 0xc00;
     AdvancePosByVelocity();
     AdvanceVelocityY();
-    mUnk_3f4.mUnk_90.func_0201feb8();
+    mModel.mUnk_90.func_0201feb8();
     if (mCurveLengthDownProgress == 2) {
-        mCurve.mUnk_d4 = mCurveLength;
-        if (mCurve.mUnk_e2 != 0) {
+        mCurve.mTargetLength = mCurveLength;
+        if (mCurve.mFinished != 0) {
             RequestEndIfOutOfBounds(((u32) (mFlags & 2) << 15) >> 16);
         }
     }
@@ -853,14 +853,14 @@ BOOL Gasagoso::AdvanceSoundStartedFlightState() {
 s32 Gasagoso::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x50a);
     void *v2 = FindSlotFileData(0x509);
-    if (mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0) {
+    if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0) {
         return TRUE;
     }
     return FALSE;
 }
 
 void Gasagoso::SetRenderObjectUser(void *a) {
-    mUnk_3f4.mRenderObject.mPtrUser = a;
+    mModel.mRenderObject.mPtrUser = a;
 }
 
 void WriteGasagosoNodeRotationX(NNSG3dRS *a) {
@@ -877,7 +877,7 @@ void WriteGasagosoNodeRotationX(NNSG3dRS *a) {
 }
 
 void Gasagoso::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
-    mUnk_3f4.SetRenderObjectCallback(a, 0, 6, 2);
+    mModel.SetRenderObjectCallback(a, 0, 6, 2);
 }
 
 s32 Gasagoso::TryInitOnCreate() {
@@ -925,16 +925,16 @@ s32 Gasagoso::TryInitOnCreate() {
     mCollider.mUnk_14.mHalfWidth = mColliderSizeHorizontal;
     mCollider.mUnk_14.mHalfHeight = mColliderSizeVertical;
     mIsColliderAdded = 0;
-    mUnk_4a0.mX = 0;
-    mUnk_4a0.mY = 0x10000;
-    mUnk_4ac.mX = 0;
-    mUnk_4ac.mY = -0x8000;
+    mRotationOffset.mX = 0;
+    mRotationOffset.mY = 0x10000;
+    mDrawOffset.mX = 0;
+    mDrawOffset.mY = -0x8000;
     s32 v4 = MUL_FIXED12_ROUNDED(mScale.y, 0x1000);
     mCenterOffset.x = 0;
     mCenterOffset.y = v4;
     mCenterOffset.z = 0;
-    mUnk_4b9 = 0xff;
-    mUnk_4b8 = 0;
+    mAlpha = 0xff;
+    mIsFogEnabled = 0;
     mUnk_49c = -1;
     if (mNearRangeIndex != 0) {
         mEndBoundsSize.mX = 0x20;
@@ -958,16 +958,16 @@ s32 Gasagoso::TryInitOnCreate() {
     mUnk_5b0.x = v2.x;
     mUnk_5b0.y = v2.y;
     mUnk_5b0.z = v2.z;
-    ((UnkStruct_020ccb50 *) &mCurve)->InitAtPosition(&v2);
-    mCurve.mUnk_bc = data_ov080_0217d6c0_inline();
-    mCurve.mUnk_d4 = 0x40000;
-    ((UnkStruct_020ccb50 *) &mCurve)->Update();
-    v3 = ((UnkStruct_020ccb50 *) &mCurve)->GetOffsetPosition();
+    ((TipCurveStrip *) &mCurve)->InitAtPosition(&v2);
+    mCurve.mUpdateFunc = data_ov080_0217d6c0_inline();
+    mCurve.mTargetLength = 0x40000;
+    ((TipCurveStrip *) &mCurve)->Update();
+    v3 = ((TipCurveStrip *) &mCurve)->GetOffsetPosition();
     mPos.x = v3.x;
     mPos.y = v3.y;
     mRotation.mAngleX = 0x3c00;
     mNodeRotationX = -0x3000;
-    mUnk_3f4.StartAnimation(1, 0, 0x800, 0);
+    mModel.StartAnimation(1, 0, 0x800, 0);
     if (mIsInactive != 0) {
         SetCurrentFunc(&gUntilSlotObjectCloseFuncEntry);
     } else {
@@ -978,14 +978,14 @@ s32 Gasagoso::TryInitOnCreate() {
 
 BOOL Gasagoso::AdvanceNormalState() {
     if (mIsInactive == 0) {
-        ((UnkStruct_020ccb50 *) &mCurve)->Update();
+        ((TipCurveStrip *) &mCurve)->Update();
     }
     if (mCurveLengthDownProgress != 2) {
         if (mCurveLengthDownProgress == 1) {
             AdvanceCurveLengthDown();
         }
         Vector v1;
-        v1 = ((UnkStruct_020ccb50 *) &mCurve)->GetOffsetPosition();
+        v1 = ((TipCurveStrip *) &mCurve)->GetOffsetPosition();
         if (mCurveLengthDownProgress == 0) {
             mPos.x = v1.x;
             mPos.y = v1.y;
@@ -1001,15 +1001,15 @@ BOOL Gasagoso::AdvanceNormalState() {
         mContactTimer--;
     }
     AdvanceCurrentFuncOrDefault();
-    mCurve.mUnk_d4 = mCurveLength;
+    mCurve.mTargetLength = mCurveLength;
     UpdateColliderByHeight();
     RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 
 void Gasagoso::func_v67() {
-    if (mCurve.mUnk_e2 == 0) {
-        ((UnkStruct_020ccb50 *) &mCurve)->FlushAndDraw();
+    if (mCurve.mFinished == 0) {
+        ((TipCurveStrip *) &mCurve)->FlushAndDraw();
     }
 }
 

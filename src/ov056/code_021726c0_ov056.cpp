@@ -181,7 +181,7 @@ void UnkStruct_ov056_021726c0::func_ov056_021736b4() {
 BOOL UnkStruct_ov056_021726c0::func_ov056_0217336c() {
     s8 v6 = mCurrentFuncStep;
     if (v6 == 0) {
-        mUnk_3f4.StartAnimation(0, 0, 0x1000, 0);
+        mModel.StartAnimation(0, 0, 0x1000, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mUnk_5aa = 0;
         mUnk_5a6 = 0;
@@ -258,7 +258,7 @@ BOOL UnkStruct_ov056_021726c0::func_ov056_0217336c() {
             mUnk_5a6 = 3;
         }
         func_ov056_021736b4();
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -266,7 +266,7 @@ BOOL UnkStruct_ov056_021726c0::func_ov056_0217336c() {
 BOOL UnkStruct_ov056_021726c0::func_ov056_021730c0() {
     s8 v6 = mCurrentFuncStep;
     if (v6 == 0) {
-        mUnk_3f4.StartAnimation(0, 0, 0x1000, 0);
+        mModel.StartAnimation(0, 0, 0x1000, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mUnk_590 = 0;
         mUnk_592 = 0;
@@ -336,7 +336,7 @@ BOOL UnkStruct_ov056_021726c0::func_ov056_021730c0() {
             StartSoundId(0x168, &mPos);
         }
         func_ov056_021736b4();
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -372,7 +372,7 @@ void UnkStruct_ov056_021726c0::func_ov056_02173000(s32 a) {
 BOOL UnkStruct_ov056_021726c0::func_ov056_02172e18() {
     s8 v4 = mCurrentFuncStep;
     if (v4 == 0) {
-        mUnk_3f4.StartAnimation(0, 0, 0x1000, 0);
+        mModel.StartAnimation(0, 0, 0x1000, 0);
         mUnk_590 = (func_ov000_0209a0e8() >> 16) & 3;
         mUnk_588 = 0;
         mUnk_5aa = 0;
@@ -407,13 +407,13 @@ BOOL UnkStruct_ov056_021726c0::func_ov056_02172e18() {
         }
         mUnk_570.mAngleZ = data_ov056_02175294[mFacing];
         func_ov056_021736b4();
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
 
 void UnkStruct_ov056_021726c0::func_ov056_02172e10(void *a) {
-    mUnk_3f4.mRenderObject.mPtrUser = a;
+    mModel.mRenderObject.mPtrUser = a;
 }
 
 void AllKindsWriteNodeRotationY(NNSG3dRS *a) {
@@ -433,13 +433,13 @@ void AllKindsWriteNodeRotationY(NNSG3dRS *a) {
 }
 
 void UnkStruct_ov056_021726c0::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
-    mUnk_3f4.SetRenderObjectCallback(a, 0, 6, 2);
+    mModel.SetRenderObjectCallback(a, 0, 6, 2);
 }
 
 s32 UnkStruct_ov056_021726c0::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x514);
     void *v2 = FindSlotFileData(0x513);
-    if (mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
+    if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
     if (mUnk_58e == 2) {
@@ -484,18 +484,18 @@ s32 UnkStruct_ov056_021726c0::TryInitOnCreate() {
     mUnk_1d0.SetBoundsFromObject(this, &data_ov056_021752c0, 0, &data_ov056_021752cc, 0);
     mCollider.SetupCollider(this, &data_ov056_021752d8, 0);
     mCollider.AddToColliderList();
-    mUnk_4a0.mX = 0;
-    mUnk_4a0.mY = 0xe000;
-    mUnk_4ac.mX = 0;
-    mUnk_4ac.mY = -0x1000;
+    mRotationOffset.mX = 0;
+    mRotationOffset.mY = 0xe000;
+    mDrawOffset.mX = 0;
+    mDrawOffset.mY = -0x1000;
     mEndBoundsSize.mX = 0x10;
     mEndBoundsSize.mY = 0x28;
     mBoundsOffset.mX = 0;
     mBoundsOffset.mY = 0xe;
     mViewBoundsSize.mX = 0x10;
     mViewBoundsSize.mY = 0x28;
-    mUnk_4b9 = 0xff;
-    mUnk_4b8 = 0;
+    mAlpha = 0xff;
+    mIsFogEnabled = 0;
     mUnk_49c = -1;
     mUnk_58c = mUnk_58e;
     mVelocity.x = 0;
@@ -534,13 +534,13 @@ BOOL UnkStruct_ov056_021726c0::AdvanceNormalState() {
 }
 
 void UnkStruct_ov056_021726c0::func_v67() {
-    NNSG3dResMatData *v1 = mUnk_3f4.func_0201980c(0);
+    NNSG3dResMatData *v1 = mModel.func_0201980c(0);
     u16 v2 = data_ov056_021752a0[mUnk_58c];
     v1->mTexPlttBase = v2 + data_ov056_02175940;
 }
 
 void UnkStruct_ov056_021726c0::RefreshNodePositionsAfterDraw() {
-    mUnk_3f4.TryGetNodePosition(2, &mUnk_550);
+    mModel.TryGetNodePosition(2, &mUnk_550);
     mUnk_560.x = mUnk_550.x;
     mUnk_560.y = mUnk_550.y;
     mUnk_560.z = mUnk_550.z;

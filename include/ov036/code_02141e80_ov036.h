@@ -11,7 +11,7 @@ typedef BOOL (Donketu::*Unk02143784Fn)();
 
 class Collider;
 
-class Donketu : public UnkStruct_020cee34 {
+class Donketu : public AnimatedModelObject {
 public:
     Donketu() {}
     virtual ~Donketu() {}

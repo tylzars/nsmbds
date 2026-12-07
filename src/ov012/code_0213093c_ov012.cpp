@@ -55,11 +55,11 @@ BOOL Yajirusi::func_ov012_02130d84() {
 
 s32 Yajirusi::TryCreateModelsOrLocateTex() {
     if ((mUnk_08 & 1) == 0) {
-        if (mUnk_3f4.InitModelRenderObject(FindSlotFileData(0x615), 0, 0) == 0) {
+        if (mModel.InitModelRenderObject(FindSlotFileData(0x615), 0, 0) == 0) {
             return 0;
         }
     } else {
-        if (mUnk_3f4.InitModelRenderObject(FindSlotFileData(0x616), 0, 0) == 0) {
+        if (mModel.InitModelRenderObject(FindSlotFileData(0x616), 0, 0) == 0) {
             return 0;
         }
     }
@@ -85,20 +85,20 @@ s32 Yajirusi::TryInitOnCreate() {
         mScale.x = 0x900;
         mScale.y = 0x900;
         mScale.z = 0x900;
-        mUnk_484.mX = 0;
-        mUnk_484.mY = 0xc000;
-        mUnk_490.mX = 0;
-        mUnk_490.mY = 0;
+        mRotationOffset.mX = 0;
+        mRotationOffset.mY = 0xc000;
+        mDrawOffset.mX = 0;
+        mDrawOffset.mY = 0;
     } else {
         mScale.x = 0x1200;
         mScale.y = 0x1200;
         mScale.z = 0x1200;
-        mUnk_484.mX = 0;
-        mUnk_484.mY = 0x18000;
-        mUnk_490.mX = 0;
-        mUnk_490.mY = 0;
+        mRotationOffset.mX = 0;
+        mRotationOffset.mY = 0x18000;
+        mDrawOffset.mX = 0;
+        mDrawOffset.mY = 0;
     }
-    mUnk_49d = 0xff;
+    mAlpha = 0xff;
     mUnk_49c = 0;
     SetCurrentFunc(&data_ov012_02132520);
     return 1;
@@ -118,11 +118,11 @@ s32 Yajirusi::DrawObject() {
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
     func_02044888(&data_0208b6e8, b.mAngleY);
     func_020448b4(&data_0208b6e8, b.mAngleX);
-    ConcatTranslationMatrix(&data_0208b6e8, 0, mUnk_484.mY, 0);
+    ConcatTranslationMatrix(&data_0208b6e8, 0, mRotationOffset.mY, 0);
     func_0204485c(&data_0208b6e8, b.mAngleZ);
-    ConcatTranslationMatrix(&data_0208b6e8, 0, -mUnk_484.mY, 0);
-    mUnk_3f4.mUnk_60 = data_0208b6e8;
-    mUnk_3f4.DrawWithScale(&mDrawScale);
+    ConcatTranslationMatrix(&data_0208b6e8, 0, -mRotationOffset.mY, 0);
+    mModel.mUnk_60 = data_0208b6e8;
+    mModel.DrawWithScale(&mDrawScale);
     return 1;
 }
 

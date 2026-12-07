@@ -423,7 +423,7 @@ void func_ov000_020bffdc(s32 a, u32 b) {
     data_ov000_020cc0e8[a] = 15;
     data_ov000_020cc0e0[a] = 8;
     func_ov000_020a8de8_inline(data_ov000_020cc14c[a], 0x1333 - data_ov000_020cc0e8[a] * 0x133,
-                                                      0x1333 - data_ov000_020cc0e8[a] * 0x133);
+                               0x1333 - data_ov000_020cc0e8[a] * 0x133);
     data_ov000_020cc0d0[a] = 0;
     data_ov000_020cc0d8[a] = 0;
     if (a == gCurrentSlot) {

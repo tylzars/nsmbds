@@ -576,7 +576,7 @@ public:
 
     /* 814 */ Collider mUnk_814;
     /* 8c4 */ LineRider mUnk_8c4;
-    /* 8e0 */ UnkStruct_0212b160 mApproachPoint;
+    /* 8e0 */ ApproachPoint mApproachPoint;
     /* 8f4 */ PathProgressTracker mPathProgressTracker;
     /* 914 */ Rotation mUnk_914;
     /* 920 */ Rotation mUnk_920;

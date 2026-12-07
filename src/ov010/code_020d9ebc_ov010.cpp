@@ -274,7 +274,7 @@ BOOL RotatingPlatform::AdvanceMotion() {
 }
 
 void RotatingPlatform::SetCallbackUser(void *user) {
-    mUnk_3f4.mRenderObject.mPtrUser = user;
+    mModel.mRenderObject.mPtrUser = user;
 }
 
 void WriteNodeTranslation(NNSG3dRS *renderState) {
@@ -299,19 +299,19 @@ void WriteNodeTranslation(NNSG3dRS *renderState) {
 }
 
 void RotatingPlatform::SetRenderObjectCallback(NNSG3dSbcCallBackFunc callback) {
-    mUnk_3f4.SetRenderObjectCallback(callback, 0, 6, 2);
+    mModel.SetRenderObjectCallback(callback, 0, 6, 2);
 }
 
 s32 RotatingPlatform::TryCreateModelsOrLocateTex() {
-    return mUnk_3f4.InitModelRenderObject(FindSlotFileData(0xc70d05d6), 0, 0) != 0;
+    return mModel.InitModelRenderObject(FindSlotFileData(0xc70d05d6), 0, 0) != 0;
 }
 
 s32 RotatingPlatform::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;
     }
-    func_0205a2d8(mUnk_3f4.mUnk_58, 1, 0x80);
-    func_0205a2d8(mUnk_3f4.mUnk_58, 1, 0x400);
+    func_0205a2d8(mModel.mUnk_58, 1, 0x80);
+    func_0205a2d8(mModel.mUnk_58, 1, 0x400);
     SetRenderObjectCallback(WriteNodeTranslation);
     SetCallbackUser(this);
     mPos.y -= 0xc000;
@@ -356,11 +356,11 @@ s32 RotatingPlatform::TryInitOnCreate() {
     mChainCount = 1;
     mPendingReactions = 1;
     mAnglePerCallRamp = 0;
-    mUnk_484.mX = 0;
-    mUnk_484.mY = 0x8000;
-    mUnk_490.mX = 0;
-    mUnk_490.mY = 0x10000;
-    mUnk_49d = 0xff;
+    mRotationOffset.mX = 0;
+    mRotationOffset.mY = 0x8000;
+    mDrawOffset.mX = 0;
+    mDrawOffset.mY = 0x10000;
+    mAlpha = 0xff;
     mUnk_49c = 0;
     SetCurrentFunc(&gRotatingPlatformDefaultFuncEntry);
     return 1;

@@ -60,9 +60,9 @@ public:
     /* 000 */ Vector mUnk_000;
     /* 010 */ UnkStruct_020030d8 mUnk_010[62];
     /* 2f8 */ u8 pad_2f8[0x46c - 0x2f8];
-    /* 46c */ s32 mUnk_46c;
+    /* 46c */ s32 mSideOffset;
     /* 470 */ u8 pad_470[0x480 - 0x470];
-    /* 480 */ s32 mUnk_480;
+    /* 480 */ s32 mTargetLengthScale;
     /* 484 */ u8 pad_484[8];
 };
 
@@ -70,7 +70,7 @@ BOOL LoadRopeNsbtx(void);
 void SetPointValue(u32 a, u32 b, u16 c);
 u16 GetPointValue(u32 a, u32 b);
 
-class UnkStruct_021894a8 : public UnkStruct_020ce83c {
+class UnkStruct_021894a8 : public ModelObject {
 public:
     UnkStruct_021894a8() {}
     virtual ~UnkStruct_021894a8() {}
@@ -90,7 +90,7 @@ public:
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk021894a8Fn *a);
 
-    /* 4a0 */ UnkStruct_020cd5c8 mCurve;
+    /* 4a0 */ BulgeCurveStrip mCurve;
     /* 58c */ UnkStruct_02019948 mIHatenaBlockNsbmd;
     /* 61c */ Bounds mBounds;
     /* 688 */ Vector mBoundsScale;
@@ -131,7 +131,7 @@ public:
     static void RecordSideAndBreakOnGiant(UnkStruct_021894a8 *self, Unk021894a8A *contactObject);
 };
 
-class UnkStruct_02189604 : public UnkStruct_020ce83c {
+class UnkStruct_02189604 : public ModelObject {
 public:
     UnkStruct_02189604() {}
     virtual ~UnkStruct_02189604() {}

@@ -12,7 +12,7 @@ typedef BOOL (Crasher::*Unk021899e0Fn)();
 
 class Collider;
 
-class Crasher : public UnkStruct_020cee34 {
+class Crasher : public AnimatedModelObject {
 public:
     Crasher() {}
     virtual ~Crasher() {}

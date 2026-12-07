@@ -10,7 +10,7 @@
 class RotatingPlatform;
 typedef BOOL (RotatingPlatform::*Unk02125368Fn)();
 
-class RotatingPlatform : public UnkStruct_020ce83c {
+class RotatingPlatform : public ModelObject {
 public:
     RotatingPlatform() {}
     virtual ~RotatingPlatform();

@@ -6087,7 +6087,7 @@ void SlotPlayer::StartFootstepSoundBySurface() {
 }
 
 void SlotPlayer::StartApproachPointX() {
-    Vector position(mApproachPoint.mUnk_04.x, mApproachPoint.mUnk_04.y, mApproachPoint.mUnk_04.z);
+    Vector position(mApproachPoint.mPos.x, mApproachPoint.mPos.y, mApproachPoint.mPos.z);
     u8 isRight = mPos.x > position.x;
     mFacing = isRight;
     mVelocity.x = 0;
@@ -6102,7 +6102,7 @@ void SlotPlayer::StartApproachPointX() {
 BOOL SlotPlayer::AdvanceApproachPointX() {
     BOOL isArrived = 0;
     if (ApproachFacingAngle(0) != 0) {
-        Vector *pointPtr = &mApproachPoint.mUnk_04;
+        Vector *pointPtr = &mApproachPoint.mPos;
         Vector point = *pointPtr;
         s32 distance = point.x - mPos.x;
         if (distance < 0) {
@@ -6133,8 +6133,8 @@ BOOL SlotPlayer::AdvanceApproachPointX() {
 }
 
 void SlotPlayer::func_ov010_021182e8() {
-    Vector v1(mApproachPoint.mUnk_04.x, mApproachPoint.mUnk_04.y, mApproachPoint.mUnk_04.z);
-    if (mPos.z > mApproachPoint.mUnk_04.z) {
+    Vector v1(mApproachPoint.mPos.x, mApproachPoint.mPos.y, mApproachPoint.mPos.z);
+    if (mPos.z > mApproachPoint.mPos.z) {
         mUnk_b60 = -0x8000;
     } else {
         mUnk_b60 = 0;
@@ -6150,7 +6150,7 @@ BOOL SlotPlayer::AdvanceAngleToTarget() {
 }
 
 void SlotPlayer::func_ov010_02118218() {
-    Vector *pointPtr = &mApproachPoint.mUnk_04;
+    Vector *pointPtr = &mApproachPoint.mPos;
     Vector point = *pointPtr;
     StartAnm(PLAYER_ANIMATION_JUMP, 0, 0, 0x800, 0);
     mVelocity.z = -0x7000;
@@ -6160,7 +6160,7 @@ void SlotPlayer::func_ov010_02118218() {
 }
 
 BOOL SlotPlayer::AdvanceLowerToPointY() {
-    Vector *pointPtr = &mApproachPoint.mUnk_04;
+    Vector *pointPtr = &mApproachPoint.mPos;
     Vector point = *pointPtr;
     BOOL isLanded = 0;
     mPos.y = mPos.y + mVelocity.y;
@@ -16000,9 +16000,9 @@ void SlotPlayer::StartApproachPoint(s32 b) {
 }
 
 void SlotPlayer::SetApproachPoint(s32 b, s32 c, s32 d) {
-    mApproachPoint.mUnk_04.x = b;
-    mApproachPoint.mUnk_04.y = c;
-    mApproachPoint.mUnk_04.z = d;
+    mApproachPoint.mPos.x = b;
+    mApproachPoint.mPos.y = c;
+    mApproachPoint.mPos.z = d;
 }
 
 Vector SlotPlayer::GetAttachPosition() {
@@ -17690,7 +17690,7 @@ void SlotPlayer::func_ov010_020fe118() {
                 if (DoesAnimationReachFrame(0) != 0 || DoesAnimationReachFrame(0x13) != 0) {
                     sizeArgument = 0x1800;
                     func_ov010_02105640_inline(emitterPos, mPos.x + (mFacing == 1 ? -0x10000 : 0x10000), mSurfacePosY,
-                                                          mPos.z + 0x20000);
+                                               mPos.z + 0x20000);
                     CreateEmitterAt(0x10e, &emitterPos);
                     CreateEmitterAt(0x10f, &emitterPos);
                     CreateEmitterAt(0x113, &emitterPos);
@@ -18242,8 +18242,8 @@ BOOL SlotPlayer::DrawObject() {
     data_ov010_0212afc0.x = mPos.x;
     data_ov010_0212afc0.y = mPos.y;
     data_ov010_0212afc0.z = mPos.z;
-    func_ov010_02105640_inline(data_ov010_0212afd0, 
-        func_ov010_020fcacc_inline3(func_ov010_020fcacc_inline3(mScale.x, mUnk_ae4), mUnk_af8),
+    func_ov010_02105640_inline(
+        data_ov010_0212afd0, func_ov010_020fcacc_inline3(func_ov010_020fcacc_inline3(mScale.x, mUnk_ae4), mUnk_af8),
         func_ov010_020fcacc_inline3(
             func_ov010_020fcacc_inline3(func_ov010_020fcacc_inline3(mScale.y, mUnk_ae4), mUnk_afc), mScaleYFactor),
         func_ov010_020fcacc_inline3(func_ov010_020fcacc_inline3(mScale.z, mUnk_ae4), mUnk_af8));

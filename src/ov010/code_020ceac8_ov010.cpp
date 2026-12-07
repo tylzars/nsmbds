@@ -22,50 +22,50 @@ static inline BOOL func_ov010_020cf290_inline(ReactiveObject *a) {
 
 inline Vector::Vector() {}
 
-UnkStruct_020cee34::UnkStruct_020cee34() {}
+AnimatedModelObject::AnimatedModelObject() {}
 
-UnkStruct_020cee34::~UnkStruct_020cee34() {}
+AnimatedModelObject::~AnimatedModelObject() {}
 
-void UnkStruct_020cee34::func_v67() {}
+void AnimatedModelObject::func_v67() {}
 
-void UnkStruct_020cee34::RefreshNodePositionsAfterDraw() {}
+void AnimatedModelObject::RefreshNodePositionsAfterDraw() {}
 
-s32 UnkStruct_020cee34::DrawObject() {
-    Vector a(mPos);
-    Rotation b = mRotation;
+s32 AnimatedModelObject::DrawObject() {
+    Vector drawPos(mPos);
+    Rotation drawAngles = mRotation;
     if (mUnk_3d2 != 0) {
-        b.mAngleY = mUnk_49e;
+        drawAngles.mAngleY = mDrawAngleY;
     }
     func_v67();
-    if (mUnk_4b9 != 0xff) {
-        NNS_G3dMdlSetMdlAlphaAll(mUnk_3f4.mUnk_58, mUnk_4b9);
+    if (mAlpha != 0xff) {
+        NNS_G3dMdlSetMdlAlphaAll(mModel.mUnk_58, mAlpha);
     }
-    a.x = a.x + mUnk_4ac.mX;
-    a.y = a.y + mUnk_4ac.mY;
+    drawPos.x = drawPos.x + mDrawOffset.mX;
+    drawPos.y = drawPos.y + mDrawOffset.mY;
     this->RefreshDrawScale();
-    func_ov000_020a04c0(&a, &b, 1);
-    func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-    func_02044888(&data_0208b6e8, b.mAngleY);
-    if (mUnk_4a0.mY == 0) {
-        func_020448b4(&data_0208b6e8, b.mAngleX);
+    func_ov000_020a04c0(&drawPos, &drawAngles, 1);
+    func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
+    func_02044888(&data_0208b6e8, drawAngles.mAngleY);
+    if (mRotationOffset.mY == 0) {
+        func_020448b4(&data_0208b6e8, drawAngles.mAngleX);
     } else {
-        ConcatTranslationMatrix(&data_0208b6e8, 0, mUnk_4a0.mY, 0);
-        func_020448b4(&data_0208b6e8, b.mAngleX);
-        ConcatTranslationMatrix(&data_0208b6e8, 0, -mUnk_4a0.mY, 0);
+        ConcatTranslationMatrix(&data_0208b6e8, 0, mRotationOffset.mY, 0);
+        func_020448b4(&data_0208b6e8, drawAngles.mAngleX);
+        ConcatTranslationMatrix(&data_0208b6e8, 0, -mRotationOffset.mY, 0);
     }
-    func_0204485c(&data_0208b6e8, b.mAngleZ);
-    mUnk_3f4.mUnk_60 = data_0208b6e8;
-    if (mUnk_4b8 != 0) {
-        NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_3f4.mUnk_58, 1);
-        mUnk_3f4.DrawWithScale(&mDrawScale);
-        NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_3f4.mUnk_58, 0);
+    func_0204485c(&data_0208b6e8, drawAngles.mAngleZ);
+    mModel.mUnk_60 = data_0208b6e8;
+    if (mIsFogEnabled != 0) {
+        NNS_G3dMdlSetMdlFogEnableFlagAll(mModel.mUnk_58, 1);
+        mModel.DrawWithScale(&mDrawScale);
+        NNS_G3dMdlSetMdlFogEnableFlagAll(mModel.mUnk_58, 0);
     } else {
-        mUnk_3f4.DrawWithScale(&mDrawScale);
+        mModel.DrawWithScale(&mDrawScale);
     }
     RefreshNodePositionsAfterDraw();
     return 1;
 }
 
-void UnkStruct_020cee34::AdvanceVisualsAfterMove() {
-    mUnk_3f4.mUnk_90.func_0201feb8();
+void AnimatedModelObject::AdvanceVisualsAfterMove() {
+    mModel.mUnk_90.func_0201feb8();
 }

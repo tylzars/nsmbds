@@ -17,12 +17,12 @@ typedef struct Unk0212f714 {
 
 extern const Unk0212f714 *data_ov011_0212f714[];
 
-class UnkStruct_0212b160 {
+class ApproachPoint {
 public:
-    UnkStruct_0212b160();
-    virtual ~UnkStruct_0212b160();
+    ApproachPoint();
+    virtual ~ApproachPoint();
 
-    /* 04 */ Vector mUnk_04;
+    /* 04 */ Vector mPos;
 };
 
 struct Unk0212db78A {

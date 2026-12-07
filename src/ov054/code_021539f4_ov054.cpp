@@ -212,12 +212,12 @@ s32 UnkStruct_0216cef8::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mUnk_49d = 0xff;
+    mAlpha = 0xff;
     mUnk_49c = 0;
-    mUnk_484.mX = 0;
-    mUnk_484.mY = 0;
-    mUnk_490.mX = 0;
-    mUnk_490.mY = 0;
+    mRotationOffset.mX = 0;
+    mRotationOffset.mY = 0;
+    mDrawOffset.mX = 0;
+    mDrawOffset.mY = 0;
     mEndBoundsSize.mX = 0x10;
     mEndBoundsSize.mY = 0x10;
     mBoundsOffset.mX = 0;

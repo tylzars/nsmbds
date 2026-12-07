@@ -51,7 +51,7 @@ public:
 };
 
 // Battan is a Japanese word for the sound of something dropping or slamming flat.
-class Battan : public UnkStruct_020cee34 {
+class Battan : public AnimatedModelObject {
 public:
     Battan() {}
     virtual ~Battan() {}

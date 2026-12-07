@@ -57,7 +57,7 @@ struct Collider;
 
 typedef BOOL (ThunderJugem::*Unk0212f900Fn)();
 
-class ThunderJugem : public UnkStruct_020cee34 {
+class ThunderJugem : public AnimatedModelObject {
 public:
     virtual ~ThunderJugem() {}
     virtual s32 TryInitOnCreate();

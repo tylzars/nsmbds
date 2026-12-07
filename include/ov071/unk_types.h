@@ -115,7 +115,7 @@ typedef BOOL (BalloonTeresa::*Unk02179398Fn)();
 class Collider;
 
 // BalloonTeresa: teresa is the Japanese name of the Boo.
-class BalloonTeresa : public UnkStruct_020cee34 {
+class BalloonTeresa : public AnimatedModelObject {
 public:
     virtual ~BalloonTeresa() {}
     virtual s32 TryInitOnCreate();

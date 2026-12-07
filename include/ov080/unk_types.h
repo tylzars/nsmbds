@@ -25,20 +25,20 @@ struct Unk021799c0A {
     /* 30 */ UnkStruct_020030d8 mUnk_30[9];
     /* 9c */ Vector mUnk_9c;
     /* ac */ Vector mUnk_ac;
-    /* bc */ Unk020ccb50Fn mUnk_bc;
+    /* bc */ Unk020ccb50Fn mUpdateFunc;
     /* c4 */ Unk020ccb50Fn mUnk_c4;
     /* cc */ u8 pad_cc[4];
     /* d0 */ s32 mUnk_d0;
-    /* d4 */ s32 mUnk_d4;
+    /* d4 */ s32 mTargetLength;
     /* d8 */ u8 pad_d8[10];
-    /* e2 */ u8 mUnk_e2;
+    /* e2 */ u8 mFinished;
     /* e3 */ u8 pad_e3;
 };
 
 class Collider;
 
 // Gasagoso is a Japanese word for the sound of rustling.
-class Gasagoso : public UnkStruct_020cee34 {
+class Gasagoso : public AnimatedModelObject {
 public:
     virtual ~Gasagoso() {}
     virtual s32 TryInitOnCreate();
@@ -147,7 +147,7 @@ public:
 class Collider;
 
 // Gamaguchi: gama is Japanese for a toad and guchi for a mouth.
-class Gamaguchi : public UnkStruct_020cee34 {
+class Gamaguchi : public AnimatedModelObject {
 public:
     virtual ~Gamaguchi() {}
     virtual s32 TryInitOnCreate();

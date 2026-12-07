@@ -405,7 +405,7 @@ void KoopaKey::StopBeingThrown() {
 }
 
 s32 KoopaKey::TryCreateModelsOrLocateTex() {
-    return mUnk_3f4.InitModelRenderObject(FindSlotFileData(0x575), 0, 0) != 0;
+    return mModel.InitModelRenderObject(FindSlotFileData(0x575), 0, 0) != 0;
 }
 
 s32 KoopaKey::TryInitOnCreate() {
@@ -418,10 +418,10 @@ s32 KoopaKey::TryInitOnCreate() {
     mBoundsOffset.mY = 0x20;
     mViewBoundsSize.mX = 0x40;
     mViewBoundsSize.mY = 0x40;
-    mUnk_484.mX = 0;
-    mUnk_484.mY = 0;
-    mUnk_490.mX = 0;
-    mUnk_490.mY = 0;
+    mRotationOffset.mX = 0;
+    mRotationOffset.mY = 0;
+    mDrawOffset.mX = 0;
+    mDrawOffset.mY = 0;
     mPos.z = 0x180000;
     mScale.x = 0x4800;
     mScale.y = 0x4800;
@@ -430,7 +430,7 @@ s32 KoopaKey::TryInitOnCreate() {
     mCollider.RemoveFromColliderList();
     mUnk_1d0.SetBoundsFromObject(this, &data_ov040_021464bc, 0, &data_ov040_021464b0, 0);
     mFacing = func_ov000_0209acd4(this, &mPos);
-    mUnk_49d = 0xff;
+    mAlpha = 0xff;
     if (mUnk_08 & 1) {
         s32 v1 = gViewLeft[0] << 4 >> 16;
         gTileMapView->StoreScrollLimit(v1, 1);
@@ -528,8 +528,8 @@ s32 KoopaKey::DrawObject() {
         func_020448b4(&data_0208b6e8, b.mAngleX);
         func_02044888(&data_0208b6e8, b.mAngleY);
         func_0204485c(&data_0208b6e8, b.mAngleZ);
-        mUnk_3f4.mUnk_60 = data_0208b6e8;
-        mUnk_3f4.DrawWithScale(&mDrawScale);
+        mModel.mUnk_60 = data_0208b6e8;
+        mModel.DrawWithScale(&mDrawScale);
     }
     return 1;
 }

@@ -17,7 +17,7 @@ typedef BOOL (UnkStruct_ov056_021726c0::*Unk021726c0Fn)();
 
 class Collider;
 
-class UnkStruct_ov056_021726c0 : public UnkStruct_020cee34 {
+class UnkStruct_ov056_021726c0 : public AnimatedModelObject {
 public:
     UnkStruct_ov056_021726c0() {}
     virtual ~UnkStruct_ov056_021726c0() {}
@@ -90,7 +90,7 @@ typedef BOOL (UnkStruct_02173e1c::*Unk02173e1cFn)();
 
 class Collider;
 
-class UnkStruct_02173e1c : public UnkStruct_020cee34 {
+class UnkStruct_02173e1c : public AnimatedModelObject {
 public:
     UnkStruct_02173e1c() {}
     virtual ~UnkStruct_02173e1c() {}
@@ -107,48 +107,48 @@ public:
     virtual void ReactToBlueShellSlide();
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     virtual void RefreshNodePositionsAfterDraw();
-    void func_ov056_02174d98();
-    void func_ov056_02174de4(s32 a);
-    void func_ov056_02174e50();
-    void func_ov056_02174e90();
-    void func_ov056_02174aa4();
-    void func_ov056_02174b24();
+    void ClearCapturedSlots();
+    void CaptureSlot(s32 a);
+    void AdvanceRotationToFacing();
+    void CreateProjectile();
+    void UpdateThrow();
+    void AdvanceThrow();
     void AdvanceCurrentFuncOrDefault();
-    BOOL func_ov056_021743f4();
-    BOOL func_ov056_021744ec();
-    BOOL func_ov056_02174684();
-    BOOL func_ov056_02174758();
-    BOOL func_ov056_02174804();
+    BOOL AdvanceLandingAnimation();
+    BOOL AdvanceJump();
+    BOOL AdvanceAnimationThenJump();
+    BOOL AdvanceThrowThenJump();
+    BOOL AdvanceBackAndForth();
     BOOL SetCurrentFunc(Unk02173e1cFn *a);
 
     /* 4ba */ u8 pad_4ba[2];
-    /* 4bc */ Collider mUnk_4bc;
-    /* 56c */ s32 mUnk_56c;
-    /* 570 */ s32 mUnk_570;
-    /* 574 */ s32 mUnk_574;
-    /* 578 */ s32 mUnk_578;
-    /* 57c */ UnkStruct_02019948 mUnk_57c;
+    /* 4bc */ Collider mSecondCollider;
+    /* 56c */ s32 mColliderOffsetX;
+    /* 570 */ s32 mColliderOffsetY;
+    /* 574 */ s32 mColliderHalfWidth;
+    /* 578 */ s32 mColliderHalfHeight;
+    /* 57c */ UnkStruct_02019948 mProjectileModel;
     /* 60c */ Unk02173e1cFn *mCurrentFuncEntry;
-    /* 610 */ FixedTileBoundsRecord mUnk_610;
-    /* 620 */ Vector mUnk_620;
-    /* 630 */ Vector mUnk_630;
-    /* 640 */ Vector mUnk_640;
-    /* 650 */ Vector mUnk_650;
-    /* 660 */ Rotation mUnk_660;
+    /* 610 */ FixedTileBoundsRecord mTileBoundsRecord;
+    /* 620 */ Vector mThrowNodePos;
+    /* 630 */ Vector mProjectilePos;
+    /* 640 */ Vector mColliderNodePos;
+    /* 650 */ Vector mProjectileScale;
+    /* 660 */ Rotation mProjectileRotation;
     /* 66c */ Rotation mUnk_66c;
-    /* 678 */ s32 mUnk_678;
+    /* 678 */ s32 mProjectileUniformScale;
     /* 67c */ u8 pad_67c[6];
-    /* 682 */ u16 mUnk_682;
-    /* 684 */ u16 mUnk_684;
-    /* 686 */ u16 mUnk_686;
+    /* 682 */ u16 mProjectileHoldTimer;
+    /* 684 */ u16 mCycleIndex;
+    /* 686 */ u16 mCycleTimer;
     /* 688 */ u16 mUnk_688;
-    /* 68a */ u16 mUnk_68a;
-    /* 68c */ u16 mUnk_68c;
-    /* 68e */ u16 mUnk_68e;
-    /* 690 */ u16 mUnk_690;
-    /* 692 */ u16 mUnk_692;
-    /* 694 */ u16 mUnk_694;
-    /* 696 */ s8 mUnk_696[2];
+    /* 68a */ u16 mIsThrowing;
+    /* 68c */ u16 mIsRotatingToFacing;
+    /* 68e */ u16 mCaptureTimer;
+    /* 690 */ u16 mThrowStep;
+    /* 692 */ u16 mJumpKind;
+    /* 694 */ u16 mIsActionPending;
+    /* 696 */ s8 mCapturedSlots[2];
     /* 698 */ s8 mCurrentFuncStep;
     /* 699 */ u8 pad_699[3];
 };

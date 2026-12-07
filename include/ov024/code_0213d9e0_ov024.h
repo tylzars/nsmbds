@@ -10,7 +10,7 @@ class Dossun;
 typedef BOOL (Dossun::*Unk0213f6f0Fn)();
 
 // Dossun is a Japanese word for the sound of a heavy thud.
-class Dossun : public UnkStruct_020ce83c {
+class Dossun : public ModelObject {
 public:
     Dossun() {}
     virtual ~Dossun() {}

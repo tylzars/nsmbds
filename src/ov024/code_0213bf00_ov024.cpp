@@ -184,7 +184,7 @@ BOOL Karon::func_ov024_0213d070() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mUnk_3f4.StartAnimation(2, 0, 0x800, 0);
+        mModel.StartAnimation(2, 0, 0x800, 0);
         mKaronHeadNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
         mVelocity.x = data_ov024_0213f0ec[mFacing];
         mUnk_6a8 = 0;
@@ -216,7 +216,7 @@ BOOL Karon::func_ov024_0213d070() {
                 SetCurrentFunc(&data_ov024_0213fa80);
             }
         }
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -235,7 +235,7 @@ BOOL Karon::func_ov024_0213cfbc() {
         if (AdvanceRotationToLimit(data_ov024_0213f0dc, data_ov024_0213f0d8) != 0) {
             SetCurrentFunc(&data_ov024_0213fa88);
         }
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -321,7 +321,7 @@ void Karon::func_ov024_0213cc5c() {
     if (mUnk_6be == 0) {
         return;
     }
-    u32 v1 = (u32) (mUnk_3f4.mUnk_90.mUnk_04 << 4) >> 16;
+    u32 v1 = (u32) (mModel.mUnk_90.mUnk_04 << 4) >> 16;
     if (v1 == 7) {
         mUnk_6c1 = 1;
         mUnk_650.x = mUnk_670.x;
@@ -347,7 +347,7 @@ BOOL Karon::func_ov024_0213cb80() {
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
-        mUnk_3f4.StartAnimation(0, 0x40000000, 0x800, 0);
+        mModel.StartAnimation(0, 0x40000000, 0x800, 0);
         mAlwaysInView = 1;
         mUnk_6be = 1;
         mCollider.mUnk_14.mUnk_14 = mCollider.mUnk_14.mUnk_14 & ~0x400;
@@ -357,10 +357,10 @@ BOOL Karon::func_ov024_0213cb80() {
         AdvancePositionByAngle();
         func_ov024_0213d1e8();
         func_ov024_0213cc5c();
-        if (mUnk_3f4.mUnk_90.func_0201fe34() == 1) {
+        if (mModel.mUnk_90.func_0201fe34() == 1) {
             SetCurrentFunc(&data_ov024_0213fa60);
         }
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -384,7 +384,7 @@ BOOL Karon::func_ov024_0213cadc() {
         } else {
             SetCurrentFunc(&data_ov024_0213fa68);
         }
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
@@ -452,7 +452,7 @@ BOOL Karon::func_ov024_0213c710() {
         if (mPos.y - mUnk_650.y < 0x10000) {
             v2 = FALSE;
             if (mUnk_6c3 == 0) {
-                if (((u32) (mUnk_3f4.mUnk_90.mUnk_04 << 4) >> 16) == 0x37) {
+                if (((u32) (mModel.mUnk_90.mUnk_04 << 4) >> 16) == 0x37) {
                     v2 = TRUE;
                 }
             }
@@ -462,12 +462,12 @@ BOOL Karon::func_ov024_0213c710() {
         if (v2 == 0 && mUnk_6b8 == 0) {
             mUnk_6b8 = 1;
             StartSoundId(0x8e, &mPos);
-            mUnk_3f4.StartAnimation(1, 0x40000000, 0x800, 0);
+            mModel.StartAnimation(1, 0x40000000, 0x800, 0);
         }
-        if (((u32) (mUnk_3f4.mUnk_90.mUnk_04 << 4) >> 16) >= 0x38) {
+        if (((u32) (mModel.mUnk_90.mUnk_04 << 4) >> 16) >= 0x38) {
             mUnk_6c1 = 0;
         }
-        if (mUnk_6b8 != 0 && mUnk_3f4.mUnk_90.func_0201fe34() == 1) {
+        if (mUnk_6b8 != 0 && mModel.mUnk_90.func_0201fe34() == 1) {
             if (mSavedFuncEntry == &data_ov024_0213fa80) {
                 SetCurrentFunc(mSavedFuncEntry);
             } else if (mSavedFuncEntry == &data_ov024_0213fa70) {
@@ -484,7 +484,7 @@ BOOL Karon::func_ov024_0213c710() {
             mAlwaysInView = 0;
         }
         if (v2 == 0 && mUnk_6b8 != 0) {
-            mUnk_3f4.mUnk_90.func_0201feb8();
+            mModel.mUnk_90.func_0201feb8();
         }
         if (mUnk_6c0 == 0) {
             mKaronHeadNsbmdAndNsbca.mUnk_90.func_0201feb8();
@@ -515,7 +515,7 @@ BOOL Karon::func_ov024_0213c664() {
 s32 Karon::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x568);
     void *v2 = FindSlotFileData(0x567);
-    if (mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
+    if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
     NNSG3dResFileHeader *v3 = FindSlotFileData(0x56a);
@@ -527,7 +527,7 @@ s32 Karon::TryCreateModelsOrLocateTex() {
 }
 
 void Karon::func_ov024_0213c5b4(void *a) {
-    mUnk_3f4.mRenderObject.mPtrUser = a;
+    mModel.mRenderObject.mPtrUser = a;
 }
 
 void WriteKaronNodeRotationZ(NNSG3dRS *a) {
@@ -547,7 +547,7 @@ void WriteKaronNodeRotationZ(NNSG3dRS *a) {
 }
 
 void Karon::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
-    mUnk_3f4.SetRenderObjectCallback(a, 0, 6, 2);
+    mModel.SetRenderObjectCallback(a, 0, 6, 2);
 }
 
 s32 Karon::TryInitOnCreate() {
@@ -601,13 +601,13 @@ s32 Karon::TryInitOnCreate() {
     mUnk_61c.mUnk_18 = &mUnk_564;
     mFacing = func_ov000_0209acd4(this, &mPos);
     mRotation.mAngleY = data_ov024_0213f0dc[mFacing];
-    mUnk_4a0.mX = 0;
-    mUnk_4a0.mY = 0x8000;
-    mUnk_4ac.mX = 0;
-    mUnk_4ac.mY = 0;
+    mRotationOffset.mX = 0;
+    mRotationOffset.mY = 0x8000;
+    mDrawOffset.mX = 0;
+    mDrawOffset.mY = 0;
     mVerticalAcceleration = -0x300;
-    mUnk_4b9 = 0xff;
-    mUnk_4b8 = 0;
+    mAlpha = 0xff;
+    mIsFogEnabled = 0;
     mUnk_49c = -1;
     mUnk_6c1 = 0;
     mUnk_6b4 = 0;
@@ -637,7 +637,7 @@ BOOL Karon::AdvanceNormalState() {
 }
 
 void Karon::RefreshNodePositionsAfterDraw() {
-    mUnk_3f4.TryGetNodePosition(3, &mUnk_670);
+    mModel.TryGetNodePosition(3, &mUnk_670);
     if (mUnk_6c1 == 0) {
         return;
     }

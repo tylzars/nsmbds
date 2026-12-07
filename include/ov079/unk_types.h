@@ -13,7 +13,7 @@ typedef BOOL (Moray::*Unk0217bac8Fn)();
 
 class Collider;
 
-class Moray : public UnkStruct_020cee34 {
+class Moray : public AnimatedModelObject {
 public:
     Moray();
     virtual ~Moray();
