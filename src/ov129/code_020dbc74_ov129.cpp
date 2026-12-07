@@ -33,16 +33,16 @@ static inline BOOL func_ov129_020dd614_inline2(u8 playerIndex) {
     return data_0208b4c8[playerIndex].mDown != 0 && data_0208b4c8[playerIndex].mUnk_01 != 0;
 }
 
-const s32 gMultiFallVelocityChoicesX[3] = {0, 0xc00, -0xc00};
-const u8 gMultiActorSequenceImages[16] = {0, 1, 2, 3, 4, 5, 6, 5, 6, 5, 6, 5, 6, 7, 0, 0};
-const s32 gMultiSpinnerRowExtent[6] = {0x12, 0x12, 0x12, 0x1a, 0x1a, 0x1a};
+const u8 gMultiActorUnblockFrameCounts[12] = {0x1e, 4, 3, 3, 3, 3, 3, 3, 3, 3, 4, 0x78};
+const u16 gMultiDropImageFrameCounts[8] = {4, 4, 4, 4, 4, 4, 4, 0};
 const s32 gMultiSpinnerRowY[6] = {-0xa8, -0x6c, -0x30, 0x30, 0x70, 0xb0};
-const s32 gMultiSeekRowExtent[6] = {0x10, 0x10, 0x10, 0x18, 0x18, 0x18};
+const s32 gMultiSpinnerRowExtent[6] = {0x12, 0x12, 0x12, 0x1a, 0x1a, 0x1a};
 const s32 gMultiFallRowY[6] = {-0xa8, -0x6c, -0x30, 0x30, 0x70, 0xb0};
 const s32 gMultiFallRowExtent[6] = {0x10, 0x10, 0x10, 0x18, 0x18, 0x18};
 const s32 gMultiSeekRowY[6] = {-0xa8, -0x6c, -0x30, 0x30, 0x70, 0xb0};
+const s32 gMultiSeekRowExtent[6] = {0x10, 0x10, 0x10, 0x18, 0x18, 0x18};
 const s32 gPlayerColumnStartSpacingXByCount[10] = {0, 0, 0x80, 0x80, 0x50, 0x60, 0x30, 0x50, 0x20, 0x40};
-s32 data_ov129_02119b38[2] = {0x2d, 0x2f};
+extern s32 data_ov129_02119b38[2];
 Unk02118e0c data_ov129_02119ba0 = {func_ov129_020deec4, 0x16d016d, 1, 0xb, data_ov129_02119b38};
 
 UnkStruct_020dbc74 *func_ov129_020deec4(void) {
@@ -583,38 +583,132 @@ void UnkStruct_020dbc74::AdvanceDropRiseThenStartMove(s32 dropIndex) {
     AddToParticlePool(1, 32, &startPos, &startPos, &targetPos, 0);
 }
 
-Unk020dbc74FnB gMultiGameStateAdvanceFuncs[6] = {&UnkStruct_020dbc74::NopHandler,
-                                                 &UnkStruct_020dbc74::AdvanceDropsAndBinsBeforeTouch,
-                                                 &UnkStruct_020dbc74::AdvanceDropsBinsUntilAllTouched,
-                                                 &UnkStruct_020dbc74::AdvanceDropsBinsThenEndMessage,
-                                                 &UnkStruct_020dbc74::AdvanceTimerThenBlankBinTiles,
-                                                 &UnkStruct_020dbc74::AdvanceTimerShowingRankMessage};
+static inline const Unk020dbc74Fn &MultiActorStateFunc1() {
+    return &UnkStruct_020dbc74::AdvanceActorSequenceThenNextState;
+}
 
-Unk020dbc74Fn gMultiDropStateAdvanceFuncs[6] = {
-    &UnkStruct_020dbc74::AdvanceDropTimerThenFall, &UnkStruct_020dbc74::AdvanceDropFallThroughRows,
-    &UnkStruct_020dbc74::AdvanceDropSeekBin,       &UnkStruct_020dbc74::AdvanceDropIntoBin,
-    &UnkStruct_020dbc74::func_ov129_020dddf4,      &UnkStruct_020dbc74::AdvanceDropRiseThenStartMove};
+static inline const Unk020dbc74Fn &MultiBinStateFunc4() {
+    return &UnkStruct_020dbc74::ClearBinActive;
+}
 
-Unk020dbc74Fn gMultiBinStateAdvanceFuncs[5] = {
-    &UnkStruct_020dbc74::AdvanceBinImageAndHandleTouch, &UnkStruct_020dbc74::AdvanceBinJump,
-    &UnkStruct_020dbc74::AdvanceBinTimerThenStartCountNumber, &UnkStruct_020dbc74::AdvanceBinTimerThenFinishStep,
-    &UnkStruct_020dbc74::ClearBinActive};
+static inline const Unk020dbc74Fn &MultiBinStateFunc3() {
+    return &UnkStruct_020dbc74::AdvanceBinTimerThenFinishStep;
+}
 
-Unk020dbc74Fn gMultiActorStateAdvanceFuncs[5] = {
-    &UnkStruct_020dbc74::AdvanceActorTimer, &UnkStruct_020dbc74::AdvanceActorSequenceThenNextState,
-    &UnkStruct_020dbc74::AdvanceActorCycleThenTimer, &UnkStruct_020dbc74::ClearActorImageIndex,
-    &UnkStruct_020dbc74::AdvanceActorSequenceAndUnblock};
+static inline const Unk020dbc74FnB &MultiGameStateFunc3() {
+    return &UnkStruct_020dbc74::AdvanceDropsBinsThenEndMessage;
+}
 
-Unk020dbc74Fn gMultiSpinnerStateAdvanceFuncs[4] = {
-    (Unk020dbc74Fn) &UnkStruct_020dbc74::func_ov129_020dcb0c, &UnkStruct_020dbc74::AdvanceSpinnerRise,
-    &UnkStruct_020dbc74::AdvanceSpinnerTimerThenFall, &UnkStruct_020dbc74::AdvanceSpinnerFall};
+static inline const Unk020dbc74FnB &MultiGameStateFunc2() {
+    return &UnkStruct_020dbc74::AdvanceDropsBinsUntilAllTouched;
+}
+
+static inline const Unk020dbc74Fn &MultiDropStateFunc4() {
+    return &UnkStruct_020dbc74::func_ov129_020dddf4;
+}
+
+static inline const Unk020dbc74FnB &MultiGameStateFunc5() {
+    return &UnkStruct_020dbc74::AdvanceTimerShowingRankMessage;
+}
+
+static inline const Unk020dbc74Fn &MultiSpinnerStateFunc2() {
+    return &UnkStruct_020dbc74::AdvanceSpinnerTimerThenFall;
+}
+
+static inline const Unk020dbc74Fn &MultiDropStateFunc2() {
+    return &UnkStruct_020dbc74::AdvanceDropSeekBin;
+}
+
+static inline const Unk020dbc74Fn &MultiBinStateFunc0() {
+    return &UnkStruct_020dbc74::AdvanceBinImageAndHandleTouch;
+}
+
+static inline const Unk020dbc74Fn &MultiSpinnerStateFunc1() {
+    return &UnkStruct_020dbc74::AdvanceSpinnerRise;
+}
+
+static inline const Unk020dbc74Fn &MultiActorStateFunc3() {
+    return &UnkStruct_020dbc74::ClearActorImageIndex;
+}
+
+static inline const Unk020dbc74Fn &MultiSpinnerStateFunc3() {
+    return &UnkStruct_020dbc74::AdvanceSpinnerFall;
+}
+
+static inline const Unk020dbc74FnB &MultiGameStateFunc1() {
+    return &UnkStruct_020dbc74::AdvanceDropsAndBinsBeforeTouch;
+}
+
+static inline const Unk020dbc74Fn &MultiBinStateFunc1() {
+    return &UnkStruct_020dbc74::AdvanceBinJump;
+}
+
+static inline const Unk020dbc74FnB &MultiGameStateFunc4() {
+    return &UnkStruct_020dbc74::AdvanceTimerThenBlankBinTiles;
+}
+
+static inline const Unk020dbc74Fn &MultiBinStateFunc2() {
+    return &UnkStruct_020dbc74::AdvanceBinTimerThenStartCountNumber;
+}
+
+static inline const Unk020dbc74Fn &MultiDropStateFunc5() {
+    return &UnkStruct_020dbc74::AdvanceDropRiseThenStartMove;
+}
+
+static inline const Unk020dbc74FnB &MultiGameStateFunc0() {
+    return &UnkStruct_020dbc74::NopHandler;
+}
+
+static inline const Unk020dbc74Fn &MultiDropStateFunc3() {
+    return &UnkStruct_020dbc74::AdvanceDropIntoBin;
+}
+
+static inline const Unk020dbc74Fn &MultiActorStateFunc4() {
+    return &UnkStruct_020dbc74::AdvanceActorSequenceAndUnblock;
+}
+
+static inline const Unk020dbc74Fn &MultiActorStateFunc0() {
+    return &UnkStruct_020dbc74::AdvanceActorTimer;
+}
+
+static inline const Unk020dbc74Fn &MultiSpinnerStateFunc0() {
+    return (Unk020dbc74Fn) &UnkStruct_020dbc74::func_ov129_020dcb0c;
+}
+
+static inline const Unk020dbc74Fn &MultiActorStateFunc2() {
+    return &UnkStruct_020dbc74::AdvanceActorCycleThenTimer;
+}
+
+s32 data_ov129_02119b38[2] = {0x2d, 0x2f};
+static inline const Unk020dbc74Fn &MultiDropStateFunc0() {
+    return &UnkStruct_020dbc74::AdvanceDropTimerThenFall;
+}
+
+static inline const Unk020dbc74Fn &MultiDropStateFunc1() {
+    return &UnkStruct_020dbc74::AdvanceDropFallThroughRows;
+}
+
+Unk020dbc74FnB gMultiGameStateAdvanceFuncs[6] = {MultiGameStateFunc0(), MultiGameStateFunc1(), MultiGameStateFunc2(),
+                                                 MultiGameStateFunc3(), MultiGameStateFunc4(), MultiGameStateFunc5()};
+
+Unk020dbc74Fn gMultiDropStateAdvanceFuncs[6] = {MultiDropStateFunc0(), MultiDropStateFunc1(), MultiDropStateFunc2(),
+                                                MultiDropStateFunc3(), MultiDropStateFunc4(), MultiDropStateFunc5()};
+
+Unk020dbc74Fn gMultiBinStateAdvanceFuncs[5] = {MultiBinStateFunc0(), MultiBinStateFunc1(), MultiBinStateFunc2(),
+                                               MultiBinStateFunc3(), MultiBinStateFunc4()};
+
+Unk020dbc74Fn gMultiActorStateAdvanceFuncs[5] = {MultiActorStateFunc0(), MultiActorStateFunc1(), MultiActorStateFunc2(),
+                                                 MultiActorStateFunc3(), MultiActorStateFunc4()};
+
+Unk020dbc74Fn gMultiSpinnerStateAdvanceFuncs[4] = {MultiSpinnerStateFunc0(), MultiSpinnerStateFunc1(),
+                                                   MultiSpinnerStateFunc2(), MultiSpinnerStateFunc3()};
 const u8 gMultiActorCycleFrameCounts[4] = {4, 4, 6, 4};
 const u8 gMultiActorCycleImages[4] = {0, 8, 9, 8};
 const u16 gBinMarkerTileByPlayer[4] = {0xd300, 0xc304, 0xb308, 0xa30c};
-const u8 gMultiActorUnblockFrameCounts[12] = {0x1e, 4, 3, 3, 3, 3, 3, 3, 3, 3, 4, 0x78};
+const s32 gMultiFallVelocityChoicesX[3] = {0, 0xc00, -0xc00};
 const u8 gMultiActorUnblockImages[12] = {0, 0xa, 0xb, 0xc, 0xd, 0xe, 0xd, 0xe, 0xd, 0xe, 0xd, 0xe};
 const s32 gMultiBinRowY[3] = {0x30, 0x70, 0xb0};
-const u16 gMultiDropImageFrameCounts[8] = {4, 4, 4, 4, 4, 4, 4, 0};
+const u8 gMultiActorSequenceImages[16] = {0, 1, 2, 3, 4, 5, 6, 5, 6, 5, 6, 5, 6, 7, 0, 0};
 const s32 gMultiIntoBinRowY[6] = {-0xa8, -0x6c, -0x30, 0x30, 0x70, 0xb0};
 const s32 gMultiRiseExitRowY[6] = {-0xa8, -0x6c, -0x30, 0x30, 0x70, 0xb0};
 const u16 gMultiActorSequenceFrameCounts[14] = {0x3c, 6, 4, 2, 2, 2, 2, 2, 2, 3, 3, 4, 0x28, 4};
@@ -1490,4 +1584,4 @@ void UnkStruct_020dbc74::AdvanceTimerAndAlternatingOffset() {
     func_02023b80(0, offsetAmount);
 }
 
-UnkStruct_020dbc74::~UnkStruct_020dbc74() {}
+inline UnkStruct_020dbc74::~UnkStruct_020dbc74() {}

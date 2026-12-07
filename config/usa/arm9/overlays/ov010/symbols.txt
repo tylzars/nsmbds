@@ -1757,15 +1757,10 @@ data_ov010_021225b8 kind:data(any) addr:0x021225b8
 data_ov010_021225bc kind:data(any) addr:0x021225bc
 data_ov010_021225c0 kind:data(any) addr:0x021225c0
 data_ov010_021225c4 kind:data(any) addr:0x021225c4
-data_ov010_021225c5 kind:data(any) addr:0x021225c5
 data_ov010_021225cc kind:data(any) addr:0x021225cc
-data_ov010_021225cd kind:data(any) addr:0x021225cd
 data_ov010_021225d4 kind:data(any) addr:0x021225d4
-data_ov010_021225d5 kind:data(any) addr:0x021225d5
 data_ov010_021225e0 kind:data(any) addr:0x021225e0
-data_ov010_021225e1 kind:data(any) addr:0x021225e1
 data_ov010_021225ec kind:data(any) addr:0x021225ec
-data_ov010_021225ed kind:data(any) addr:0x021225ed
 gPartQuadBarTextureSourceIndices kind:data(any) addr:0x021225f8
 data_ov010_02122630 kind:data(any) addr:0x02122630
 gChainParams kind:data(any) addr:0x02122638
@@ -1858,7 +1853,7 @@ __sinit_code_020e2a10_ov010.cpp kind:function(arm,size=0xb4) addr:0x02123864 loc
 __sinit_code_020e694c_ov010.cpp kind:function(arm,size=0xfc) addr:0x02123918 local
 __sinit_code_020f3860.cpp kind:function(arm,size=0x4) addr:0x02123a14 local
 __sinit_code_020f5898.cpp kind:function(arm,size=0x24) addr:0x02123a18 local
-__sinit_ov010_02123a3c kind:function(arm,size=0x48) addr:0x02123a3c
+__sinit_code_020f6528.cpp kind:function(arm,size=0x48) addr:0x02123a3c local
 __sinit_code_020f8354.cpp kind:function(arm,size=0x44) addr:0x02123a84 local
 __sinit_code_020f9620.cpp kind:function(arm,size=0x4) addr:0x02123ac8 local
 __sinit_code_020f9a44.cpp kind:function(arm,size=0x4) addr:0x02123acc local
@@ -1874,7 +1869,7 @@ __sinit_ov010_02123ad0 kind:function(arm,size=0xec) addr:0x02123ad0
 .p__sinit_code_020e694c_ov010.cpp kind:data(word) addr:0x02123bdc local
 .p__sinit_code_020f3860.cpp kind:data(word) addr:0x02123be0 local
 .p__sinit_code_020f5898.cpp kind:data(word) addr:0x02123be4 local
-.p__sinit_ov010_02123a3c kind:data(word) addr:0x02123be8
+.p__sinit_code_020f6528.cpp kind:data(word) addr:0x02123be8 local
 .p__sinit_code_020f8354.cpp kind:data(word) addr:0x02123bec local
 .p__sinit_code_020f9620.cpp kind:data(word) addr:0x02123bf0 local
 .p__sinit_code_020f9a44.cpp kind:data(word) addr:0x02123bf4 local

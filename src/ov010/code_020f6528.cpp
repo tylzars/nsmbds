@@ -1,3 +1,4 @@
+#define UNK_SEGMENT_CHAIN_OUT_OF_LINE
 #include "ov010/code_020f51f0.h"
 #include "main/code_020119e8.h"
 #include "ov010/code_02108bec.h"
@@ -17,11 +18,11 @@
 #include "code_02044cc8.h"
 #include "code_01ff9010.h"
 
-const u8 data_ov010_021225c0[2] = {0x15, 0x17};
-const u8 data_ov010_021225bc[2] = {0x10, 0x14};
-const u8 data_ov010_021225b8[2] = {0x16, 0x13};
-const u8 data_ov010_021225cc[3][2] = {{0xd, 0xf}, {0x25, 0x27}, {0x35, 0x37}};
-const u8 data_ov010_021225c4[3][2] = {{0xc, 0xe}, {0x24, 0x26}, {0x34, 0x36}};
+const u8 data_ov010_021225c0[2] __attribute__((aligned(4))) = {0x15, 0x17};
+const u8 data_ov010_021225bc[2] __attribute__((aligned(4))) = {0x10, 0x14};
+const u8 data_ov010_021225b8[2] __attribute__((aligned(4))) = {0x16, 0x13};
+const u8 data_ov010_021225cc[3][2] __attribute__((aligned(4))) = {{0xd, 0xf}, {0x25, 0x27}, {0x35, 0x37}};
+const u8 data_ov010_021225c4[3][2] __attribute__((aligned(4))) = {{0xc, 0xe}, {0x24, 0x26}, {0x34, 0x36}};
 const u8 data_ov010_021225d4[3][2][2] = {
     {{0, 1}, {0xa, 9}}, {{0x18, 0x19}, {0x22, 0x21}}, {{0x28, 0x29}, {0x32, 0x31}}};
 const u8 data_ov010_021225e0[3][2][2] = {{{3, 5}, {8, 7}}, {{0x1b, 0x1d}, {0x20, 0x1f}}, {{0x2b, 0x2d}, {0x30, 0x2f}}};
@@ -264,6 +265,8 @@ s32 SegmentChain::Release() {
     mBounds.RemoveFromList();
     return 1;
 }
+
+SegmentChain::~SegmentChain() {}
 
 s32 ComputeSegmentLengthSum(void *a, ChainSegment *segment, ChainSegment *segmentsEnd) {
     s32 total = 0;
@@ -788,6 +791,22 @@ BOOL TryFillPartQuadBarTextureParams(TextureParams *textureParams) {
     return 1;
 }
 
+static inline const Unk020f6528Fn &DrawSingleHorizontalPtr() {
+    return &PartQuadBar::DrawSingleHorizontal;
+}
+
+static inline const Unk020f6528Fn &DrawSingleVerticalPtr() {
+    return &PartQuadBar::DrawSingleVertical;
+}
+
+static inline const Unk020f6528Fn &DrawDoubleVerticalPtr() {
+    return &PartQuadBar::DrawDoubleVertical;
+}
+
+static inline const Unk020f6528Fn &DrawDoubleHorizontalPtr() {
+    return &PartQuadBar::DrawDoubleHorizontal;
+}
+
 void PartQuadBar::SetupLengthAndParts(s32 length, u32 setIndex, u32 shapeBits, u32 firstPartKind, u32 lastPartKind,
                                       u32 reversed) {
     u32 horizontalBit = shapeBits & 1;
@@ -818,13 +837,13 @@ void PartQuadBar::SetupLengthAndParts(s32 length, u32 setIndex, u32 shapeBits, u
     SetupPartTextureParams(setIndex, singleBit, horizontalBit, firstPartKind, lastPartKind);
     if (singleBit != 0) {
         if (horizontalBit != 0) {
-            mDrawFunc = &PartQuadBar::DrawSingleHorizontal;
+            mDrawFunc = DrawSingleHorizontalPtr();
         } else {
-            mDrawFunc = &PartQuadBar::DrawSingleVertical;
+            mDrawFunc = DrawSingleVerticalPtr();
         }
     } else if (horizontalBit != 0) {
-        mDrawFunc = &PartQuadBar::DrawDoubleHorizontal;
+        mDrawFunc = DrawDoubleHorizontalPtr();
     } else {
-        mDrawFunc = &PartQuadBar::DrawDoubleVertical;
+        mDrawFunc = DrawDoubleVerticalPtr();
     }
 }

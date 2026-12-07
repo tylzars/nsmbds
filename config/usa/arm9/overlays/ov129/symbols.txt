@@ -752,8 +752,8 @@ _ZN18UnkStruct_020d917c17ResetForStartCodeEi kind:function(arm,size=0x288) addr:
 _ZN18UnkStruct_020d917c15TryInitOnCreateEv kind:function(arm,size=0x33c) addr:0x020db7f4
 _Z19func_ov129_020dbb30v kind:function(arm,size=0x118) addr:0x020dbb30
 _ZN18UnkStruct_020d9314C1Ev kind:function(arm,size=0x2c) addr:0x020dbc48
-_ZN18UnkStruct_020dbc74D1Ev kind:function(arm,size=0x2c) addr:0x020dbc74
-_ZN18UnkStruct_020dbc74D0Ev kind:function(arm,size=0x34) addr:0x020dbca0
+_ZN18UnkStruct_020dbc74D1Ev kind:function(arm,size=0x2c) addr:0x020dbc74 weak
+_ZN18UnkStruct_020dbc74D0Ev kind:function(arm,size=0x34) addr:0x020dbca0 weak
 _ZN18UnkStruct_020dbc7432AdvanceTimerAndAlternatingOffsetEv kind:function(arm,size=0x74) addr:0x020dbcd4
 _ZN18UnkStruct_020dbc7419WriteBinMarkerTilesEi kind:function(arm,size=0xb4) addr:0x020dbd48
 _ZN18UnkStruct_020dbc7413WriteBinTilesEi kind:function(arm,size=0xdc) addr:0x020dbdfc
@@ -2093,7 +2093,7 @@ __sinit_code_020ccd94_ov129.cpp kind:function(arm,size=0x1cc) addr:0x021165ac lo
 __sinit_code_020d0b14_ov129.cpp kind:function(arm,size=0x238) addr:0x02116778 local
 __sinit_code_020d3018_ov129.cpp kind:function(arm,size=0x150) addr:0x021169b0 local
 __sinit_code_020d5f98_ov129.cpp kind:function(arm,size=0x98) addr:0x02116b00 local
-__sinit_ov129_02116b98 kind:function(arm,size=0x2ac) addr:0x02116b98
+__sinit_code_020dbc74_ov129.cpp kind:function(arm,size=0x2ac) addr:0x02116b98 local
 __sinit_code_020e0a30_ov129.cpp kind:function(arm,size=0xa0) addr:0x02116e44 local
 __sinit_code_020e7260_ov129.cpp kind:function(arm,size=0x250) addr:0x02116ee4 local
 __sinit_code_020ead90_ov129.cpp kind:function(arm,size=0x2e0) addr:0x02117134 local
@@ -2111,7 +2111,7 @@ __sinit_code_02110428_ov129.cpp kind:function(arm,size=0x228) addr:0x02118114 lo
 .p__sinit_code_020d0b14_ov129.cpp kind:data(word) addr:0x0211834c local
 .p__sinit_code_020d3018_ov129.cpp kind:data(word) addr:0x02118350 local
 .p__sinit_code_020d5f98_ov129.cpp kind:data(word) addr:0x02118354 local
-.p__sinit_ov129_02116b98 kind:data(word) addr:0x02118358
+.p__sinit_code_020dbc74_ov129.cpp kind:data(word) addr:0x02118358 local
 .p__sinit_code_020e0a30_ov129.cpp kind:data(word) addr:0x0211835c local
 .p__sinit_code_020e7260_ov129.cpp kind:data(word) addr:0x02118360 local
 .p__sinit_code_020ead90_ov129.cpp kind:data(word) addr:0x02118364 local
