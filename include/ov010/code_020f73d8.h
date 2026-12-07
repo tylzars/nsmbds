@@ -15,16 +15,13 @@ struct Unk020f73d8B {
     s32 mUnk_04;
 };
 
-struct Unk020f73d8C {
+struct Unk020f73d8C : public Unk020f73d8B {
     Unk020f73d8C() {}
     Unk020f73d8C(s32 a, s32 b) {
         mUnk_00 = a;
         mUnk_04 = b;
     }
     ~Unk020f73d8C() {}
-
-    s32 mUnk_00;
-    s32 mUnk_04;
 };
 
 void DrawSegmentChain(TextureParams *textureParams, ChainSegment *segment, ChainSegment *segmentsEnd, s32 squashAmount);

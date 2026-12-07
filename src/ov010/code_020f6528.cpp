@@ -62,6 +62,12 @@ static inline Unk020f73d8C &func_ov010_020f73d8_inline5(Unk020f73d8C &a, s32 b, 
     return a;
 }
 
+static inline Unk020f73d8C &func_ov010_020f73d8_inline5(Unk020f73d8C &a, const Unk020f73d8B &b) {
+    a.mUnk_00 += b.mUnk_00;
+    a.mUnk_04 += b.mUnk_04;
+    return a;
+}
+
 static inline Unk020f73d8C &func_ov010_020f73d8_inline6(Unk020f73d8C &a, s32 b) {
     a.mUnk_00 <<= b;
     a.mUnk_04 <<= b;
@@ -77,16 +83,6 @@ static inline Unk020f73d8C &func_ov010_020f73d8_inline7(Unk020f73d8C &a, s32 b) 
 static inline Unk020f73d8C &func_ov010_020f73d8_inline8(Unk020f73d8C &a, const Unk020f73d8C &b) {
     a.mUnk_00 += b.mUnk_00;
     a.mUnk_04 += b.mUnk_04;
-    return a;
-}
-
-static inline const Unk020f73d8B &func_ov010_020f73d8_inline9(const Unk020f73d8B &a) {
-    return a;
-}
-
-static inline Unk020f73d8B &func_ov010_020f73d8_inline10(Unk020f73d8B &a, const Unk020f73d8C &b) {
-    a.mUnk_00 = b.mUnk_00;
-    a.mUnk_04 = b.mUnk_04;
     return a;
 }
 
@@ -400,10 +396,10 @@ void DrawSegmentChain(TextureParams *textureParams, ChainSegment *segment, Chain
         s32 v34 = v15 - v33;
         {
             Unk020f73d8C v38(func_ov010_020f73d8_inline1(v25, v33), func_ov010_020f73d8_inline1(v24, v33));
-            func_ov010_020f73d8_inline10(v30, func_ov010_020f73d8_inline5(v38, v16, v17));
+            v30 = func_ov010_020f73d8_inline5(v38, v16, v17);
         }
         {
-            Unk020f73d8C v38(func_ov010_020f73d8_inline9(v30).mUnk_00, func_ov010_020f73d8_inline9(v30).mUnk_04);
+            Unk020f73d8C v38(v30.mUnk_00, v30.mUnk_04);
             func_ov010_020f73d8_inline3(&v7, v38);
         }
         s32 v35 = func_ov010_020f73d8_inline1(squashAmount, v31) + 0x10000;
@@ -412,16 +408,14 @@ void DrawSegmentChain(TextureParams *textureParams, ChainSegment *segment, Chain
             v38.mUnk_04 = v26;
             v38.mUnk_00 = v27;
             func_ov010_020f73d8_inline3(&v8, func_ov010_020f73d8_inline5(func_ov010_020f73d8_inline4(v38, v35),
-                                                                         func_ov010_020f73d8_inline9(v30).mUnk_00,
-                                                                         func_ov010_020f73d8_inline9(v30).mUnk_04));
+                                                                         v30));
         }
         {
             Unk020f73d8C v38;
             v38.mUnk_04 = v28;
             v38.mUnk_00 = v29;
             func_ov010_020f73d8_inline3(&v9, func_ov010_020f73d8_inline5(func_ov010_020f73d8_inline4(v38, v35),
-                                                                         func_ov010_020f73d8_inline9(v30).mUnk_00,
-                                                                         func_ov010_020f73d8_inline9(v30).mUnk_04));
+                                                                         v30));
         }
         DrawQuadFromPoints(textureParams, (Unk020f7b4cA *) &v2, (Unk020f7b4cA *) &v1, (Unk020f7b4cA *) &v8,
                            (Unk020f7b4cA *) &v7, v13, v34, textureParams);
@@ -437,29 +431,27 @@ void DrawSegmentChain(TextureParams *textureParams, ChainSegment *segment, Chain
         v23++;
         v13 = v34;
     } while (v23 < 4);
-    s32 v36;
-    s32 v37;
+    Unk020f73d8B v36;
     {
         Unk020f73d8C v39((s64) v25, (s64) v24);
         Unk020f73d8C v38;
         func_ov010_020f73d8_inline5(func_ov010_020f73d8_inline11(v38, v39, 0x10000),
-                                    func_ov010_020f73d8_inline9(v30).mUnk_00, func_ov010_020f73d8_inline9(v30).mUnk_04);
-        v36 = v38.mUnk_00;
-        v37 = v38.mUnk_04;
+                                    v30);
+        v36 = v38;
     }
     {
-        Unk020f73d8C v38(v36, v37);
+        Unk020f73d8C v38(v36.mUnk_00, v36.mUnk_04);
         func_ov010_020f73d8_inline3(&v10, v38);
     }
     {
         Unk020f73d8C v38(data_02080304[(((u16) (v19 + 0x4000) >> 4) << 1) + 1],
                          data_02080304[((u16) (v19 + 0x4000) >> 4) << 1]);
-        func_ov010_020f73d8_inline3(&v11, func_ov010_020f73d8_inline5(func_ov010_020f73d8_inline6(v38, 4), v36, v37));
+        func_ov010_020f73d8_inline3(&v11, func_ov010_020f73d8_inline5(func_ov010_020f73d8_inline6(v38, 4), v36));
     }
     {
         Unk020f73d8C v38(data_02080304[(((u16) (v19 - 0x4000) >> 4) << 1) + 1],
                          data_02080304[((u16) (v19 - 0x4000) >> 4) << 1]);
-        func_ov010_020f73d8_inline3(&v12, func_ov010_020f73d8_inline5(func_ov010_020f73d8_inline6(v38, 4), v36, v37));
+        func_ov010_020f73d8_inline3(&v12, func_ov010_020f73d8_inline5(func_ov010_020f73d8_inline6(v38, 4), v36));
     }
     DrawQuadFromPoints(textureParams, (Unk020f7b4cA *) &v2, (Unk020f7b4cA *) &v1, (Unk020f7b4cA *) &v11,
                        (Unk020f7b4cA *) &v10, 0x10000, 0, (textureParams + 1));
