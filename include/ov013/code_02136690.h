@@ -17,7 +17,6 @@ struct Unk0213b484 {
     /* 00 */ s32 mUnk_00[2];
 };
 
-typedef BOOL (KoopaNew::*Unk021388a8FnB)(s32);
 
 class SlotPlayer;
 

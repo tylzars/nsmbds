@@ -6,8 +6,9 @@ struct ColliderParams;
 class KoopaNew;
 
 typedef void (KoopaNew::*Unk021388a8Fn)();
+typedef BOOL (KoopaNew::*Unk021388a8FnB)(s32);
 
-BOOL SetKoopaNewCurrentFunc(KoopaNew *boss, Unk021388a8Fn newFunc, s32 argument);
+BOOL SetKoopaNewCurrentFunc(KoopaNew *boss, Unk021388a8FnB newFunc, s32 argument);
 
 extern const ColliderParams gHeadBoxSmall;
 extern const ColliderParams gHeadBoxLarge;
