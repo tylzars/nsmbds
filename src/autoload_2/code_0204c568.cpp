@@ -470,7 +470,6 @@ s32 InitBackupAndStoreString(void *a, u8 *b) {
 s32 WriteBackupBlockToBothHalves(u8 *a, u32 b, u32 c) {
     u8 v1[10];
     s32 r7;
-    u32 r8;
     u32 i;
     u16 s;
     s32 v2;
@@ -481,13 +480,11 @@ s32 WriteBackupBlockToBothHalves(u8 *a, u32 b, u32 c) {
         return 1;
     }
     r7 = CARD_GetBackupTotalSize() >> 1;
-    r8 = c << 7;
-    f = (u32) r8;
-    r8 = f;
-    if (r7 <= r8) {
+    f = c << 7;
+    if (r7 <= f) {
         return 1;
     }
-    if (b > r7 - r8 - 10) {
+    if (b > r7 - f - 10) {
         return 1;
     }
     s = 0;
@@ -512,7 +509,7 @@ s32 WriteBackupBlockToBothHalves(u8 *a, u32 b, u32 c) {
         return 1;
     }
     CARD_LockBackup(v2);
-    r7 = r7 + r8;
+    r7 = r7 + f;
     p = v1;
     if (CARDi_RequestStreamCommand((u32) p, r7, 10, 0, 0, 0, 8, 10, 2) != 1 ||
         CARDi_RequestStreamCommand((u32) a, r7 + 10, b, 0, 0, 0, 8, 10, 2) != 1) {
@@ -522,8 +519,8 @@ s32 WriteBackupBlockToBothHalves(u8 *a, u32 b, u32 c) {
     }
     CARD_UnlockBackup(v2);
     CARD_LockBackup(v2);
-    if (CARDi_RequestStreamCommand((u32) p, r8, 10, 0, 0, 0, 8, 10, 2) != 1 ||
-        CARDi_RequestStreamCommand((u32) a, r8 + 10, b, 0, 0, 0, 8, 10, 2) != 1) {
+    if (CARDi_RequestStreamCommand((u32) p, f, 10, 0, 0, 0, 8, 10, 2) != 1 ||
+        CARDi_RequestStreamCommand((u32) a, f + 10, b, 0, 0, 0, 8, 10, 2) != 1) {
         CARD_UnlockBackup(v2);
         OS_ReleaseLockID(v2);
         return 1;
