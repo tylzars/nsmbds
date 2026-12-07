@@ -40,7 +40,7 @@ s32 ComputeAngleFromSineRatio(s32 numerator, s32 denominator) {
     return low;
 }
 
-PlaneVector *PlaneVector::WriteCurvePoints(PlaneVector *secondPoint, PlaneVector *thirdPoint, PlaneVector *out,
+PlaneVector *WriteCurvePoints(PlaneVector &a, PlaneVector *secondPoint, PlaneVector *thirdPoint, PlaneVector *out,
                                            s32 count, s32 step) {
     PlaneVector *outEnd = out + count;
     s32 curveParam = 0;
@@ -48,8 +48,8 @@ PlaneVector *PlaneVector::WriteCurvePoints(PlaneVector *secondPoint, PlaneVector
         s64 firstWeight = GetCurveWeightFirst(curveParam);
         s64 middleWeight = GetCurveWeightMiddle(curveParam);
         s64 lastWeight = GetCurveWeightLast(curveParam);
-        out->mX = ComputeWeightedSum(mX, secondPoint->mX, thirdPoint->mX, firstWeight, middleWeight, lastWeight);
-        out->mY = ComputeWeightedSum(mY, secondPoint->mY, thirdPoint->mY, firstWeight, middleWeight, lastWeight);
+        out->mX = ComputeWeightedSum(a.mX, secondPoint->mX, thirdPoint->mX, firstWeight, middleWeight, lastWeight);
+        out->mY = ComputeWeightedSum(a.mY, secondPoint->mY, thirdPoint->mY, firstWeight, middleWeight, lastWeight);
         out++;
         curveParam += step;
     } while (out < outEnd);
@@ -61,7 +61,7 @@ PlaneVector *WriteCurveFromControlPoints(PlaneVector *firstPoint, PlaneVector *c
     PlaneVector *thirdPoint = firstPoint + 2;
     PlaneVector *secondPoint = firstPoint + 1;
     for (; thirdPoint < controlEnd; thirdPoint++) {
-        out = firstPoint->WriteCurvePoints(secondPoint, thirdPoint, out, count, step);
+        out = WriteCurvePoints(*firstPoint, secondPoint, thirdPoint, out, count, step);
         firstPoint++;
         secondPoint++;
     }

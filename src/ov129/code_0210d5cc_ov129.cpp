@@ -152,7 +152,7 @@ void MultiDraggedActor::AdvanceMoveToTouch() {
         if (*(volatile s32 *) &mVelocity.mX != 0 || mVelocity.mY != 0) {
             mPos.mX += mVelocity.mX;
             mPos.mY += mVelocity.mY;
-            s32 velocityLength = mVelocity.ComputeLength();
+            s32 velocityLength = ComputeLength(mVelocity);
             if (velocityLength - 0x200 < 0) {
                 mVelocity.mX = 0;
                 mVelocity.mY = 0;
@@ -166,8 +166,8 @@ void MultiDraggedActor::AdvanceMoveToTouch() {
             PlaneVector dragDelta;
             mPos.mX = (data_0208b4c8[mTouchIndex].mX - mTouchOffset.mX) << 12;
             mPos.mY = (data_0208b4c8[mTouchIndex].mY - mTouchOffset.mY) << 12;
-            dragDelta.func_ov000_020a8de8_inline(mPos.mX - mPrevPos.mX, mPos.mY - mPrevPos.mY);
-            s32 dragDistance = dragDelta.ComputeLength();
+            func_ov000_020a8de8_inline(dragDelta, mPos.mX - mPrevPos.mX, mPos.mY - mPrevPos.mY);
+            s32 dragDistance = ComputeLength(dragDelta);
             if (mIsDragging == 1 && dragDistance >= 0x10000) {
                 if (dragDelta.TryNormalize() != 0) {
                     mPos.mX = mPrevPos.mX;
@@ -289,7 +289,7 @@ void MultiDraggedActor::StartPushedAwayFrom(PlaneVector *otherPosBeforeSeparatio
     }
     mIsPushedThisCall = 1;
     PlaneVector awayDirection = ComputePairDifference(&mPos, &otherPosAfterSeparation->mX);
-    awayDirection.ComputeLength();
+    ComputeLength(awayDirection);
     PlaneVector toOtherDelta(otherPosBeforeSeparation->mX - mPrevPos.mX, otherPosBeforeSeparation->mY - mPrevPos.mY);
     if (awayDirection.TryNormalize() != 0) {
         if (toOtherDelta.TryNormalize() != 0) {
@@ -393,7 +393,7 @@ BOOL MultiDraggedActor::TrySeparateFrom(MultiDraggedActor *otherActor) {
     separation.mX = horizontalDelta;
     separation.mY = verticalDelta;
     if (distanceSquared <= 0x100000) {
-        s32 overlap = 0x10000 - separation.ComputeLength();
+        s32 overlap = 0x10000 - ComputeLength(separation);
         if (separation.TryNormalize() != 0) {
             if (overlap - 16 <= 0) {
                 return 0;

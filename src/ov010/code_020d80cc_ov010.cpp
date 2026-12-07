@@ -272,7 +272,7 @@ BOOL UnkStruct_ov010_02125228::func_ov010_020d9890() {
                 if (data_ov000_020cae0c[v2] >= mPos.y) {
                     Vector v3(mPos);
                     Vector *v5 = &mCenterOffset;
-                    v3.func_ov000_020a0aac_inline(*v5);
+                    func_ov000_020a0aac_inline(v3, *v5);
                     v3.y += 0x8000;
                     mDefeated = 1;
                     func_02022220(v3);
@@ -824,7 +824,7 @@ void UnkStruct_ov010_02125228::RequestEndOnEvent(ReactiveObject *a) {
     Vector v1(mPos);
     AddScoreAtOffsetUnlessTwoSlots(0, 0, 0x18000, a->mOwnerSlot);
     TryAddCoin(a->mOwnerSlot);
-    v1.func_ov000_020a0aac_inline(*v2);
+    func_ov000_020a0aac_inline(v1, *v2);
     StartSoundId(0x70, &v1);
     RequestEndAndAdjustEntry(1);
 }

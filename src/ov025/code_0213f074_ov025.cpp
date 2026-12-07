@@ -468,7 +468,7 @@ s32 Gesso::DrawObject() {
                 v2.y = mDrawScale.y;
                 v2.z = mDrawScale.z;
             } else {
-                v2.func_ov010_02105640_inline(mScale.x >> 1, mScale.y >> 1, mScale.z >> 1);
+                func_ov010_02105640_inline(v2, mScale.x >> 1, mScale.y >> 1, mScale.z >> 1);
             }
             if (mUnk_1056 != 0) {
                 NNS_G3dMdlSetMdlPolygonModeAll(mUnk_3f4[i].mUnk_58, 2);

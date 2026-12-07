@@ -36,7 +36,7 @@ void RemoveLifeAndStartMarkerOfCharacter(MultiCharacter *character) {
     PlaneVector startPos;
     startPos.mX = characterPos.mX;
     startPos.mY = 786432;
-    startPos.RemoveLifeAndStartMarkerAtPos(character->GetPlayerIndex());
+    RemoveLifeAndStartMarkerAtPos(startPos, character->GetPlayerIndex());
 }
 
 void UnkStruct_020e41d4::ResetForStartCode(s32 restartArg) {
@@ -300,8 +300,8 @@ s32 UnkStruct_020e41d4::AdvanceOnExecute() {
 
 void SetGlobalLight(void) {
     Vector lightVector(0, 0, -4088);
-    lightVector.RotateYZ(0);
-    lightVector.RotateXZ(12288);
+    RotateYZ(lightVector, 0);
+    RotateXZ(lightVector, 12288);
     NNS_G3dGlbLightColor(0, 0x7fff);
     NNS_G3dGlbLightVector(0, lightVector.x, lightVector.y, lightVector.z);
 }
@@ -466,13 +466,13 @@ s32 UnkStruct_020e41d4::TryContinueVBlankWrite() {
     return 1;
 }
 
-void PlaneVector::RemoveLifeAndStartMarkerAtPos(s16 playerIndex) {
+void RemoveLifeAndStartMarkerAtPos(PlaneVector &a, s16 playerIndex) {
     UnkStruct_020e41d4 *scene = (UnkStruct_020e41d4 *) gLiveScene;
     UnkStruct_020bba38 *markerSlots = OFFSET_PTR(UnkStruct_020bba38, scene, 0x15ac);
     if (scene->mLivesRemaining[playerIndex] != 0) {
         scene->mLivesRemaining[playerIndex]--;
     }
-    PlaneVector startPos = *this;
+    PlaneVector startPos = a;
     markerSlots->StartFirstFreeSlotAtPos(&startPos, playerIndex);
 }
 

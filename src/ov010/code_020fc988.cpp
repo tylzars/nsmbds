@@ -4252,7 +4252,7 @@ BOOL SlotPlayer::func_ov010_0211c434() {
     switch (mActionFuncStep) {
         case 0:
             mActionFuncStep++;
-            mTargetPos.func_ov010_02105640_inline(mPos.x, mPos.y + 0x30000, mPos.z);
+            func_ov010_02105640_inline(mTargetPos, mPos.x, mPos.y + 0x30000, mPos.z);
             StopAndPlaceBehindLayer();
             BlockActions();
             s32 currentVertical = mPos.y;
@@ -6598,7 +6598,7 @@ void SlotPlayer::StartMoveToFirstPathPoint() {
     PathPoint *point = (PathPoint *) data_0208b168[11] + (path->mFirstPointIndex + mUnk_b60);
     offsetToPoint.mX = (point->mX << 12) - mPos.x;
     offsetToPoint.mY = (-point->mY << 12) - mPos.y;
-    s32 distance = offsetToPoint.ComputeLength() & -0x1000;
+    s32 distance = ComputeLength(offsetToPoint) & -0x1000;
     mUnk_b62 = distance >> 13;
     s32 stepVertical = FX_Div(offsetToPoint.mY, distance) << 1;
     mUnk_974.mX = FX_Div(offsetToPoint.mX, distance) << 1;
@@ -6631,7 +6631,7 @@ BOOL SlotPlayer::FollowPath(u16 *pointBitsOut) {
         *pointBitsOut = nextPoint->mBits;
         offsetToNext.mX = (nextPoint->mX << 12) - mPos.x;
         offsetToNext.mY = (-nextPoint->mY << 12) - mPos.y;
-        s32 distance = offsetToNext.ComputeLength() & -0x1000;
+        s32 distance = ComputeLength(offsetToNext) & -0x1000;
         mUnk_b62 = distance >> 13;
         s32 stepVertical = FX_Div(offsetToNext.mY, distance) << 1;
         mUnk_974.mX = FX_Div(offsetToNext.mX, distance) << 1;
@@ -12222,9 +12222,9 @@ BOOL SlotPlayer::AdvanceTreeClimb() {
     return 1;
 }
 
-void Vector::CreateEmittersAtThis() {
-    CreateEmitterAt(0x5c, this);
-    CreateEmitterAt(0x5d, this);
+void CreateEmittersAtThis(Vector &a) {
+    CreateEmitterAt(0x5c, &a);
+    CreateEmitterAt(0x5d, &a);
 }
 
 s32 SlotPlayer::ComputeContactSide(SlotPlayer *other) {
@@ -12267,7 +12267,7 @@ void SlotPlayer::ShoveWithSpeedX(s32 *speedPtr, s32 shoveArgument, s32 createEmi
     PlaneVector record(*speedPtr, ScaleForTinyPower(0x3000));
     TryKnockBackHeavy(&record, shoveArgument);
     if (createEmitters != 0) {
-        gContactPosition.CreateEmittersAtThis();
+        CreateEmittersAtThis(gContactPosition);
     }
 }
 
@@ -12829,20 +12829,20 @@ void Collider::ResolveSlotObjectContact(Collider *self, Collider *otherCollider)
                     BOOL u = func_ov010_02109614_inline3(firstObject);
                     if (!(u || func_ov010_02109614_inline3(secondObject) || func_ov010_02109614_inline1(a, 1) ||
                           func_ov010_02109614_inline1(secondObject->mUnk_7a9, 1) || t < 0x4c00)) {
-                        g.func_ov000_020a8de8_inline(-0x2000, 0x3000);
+                        func_ov000_020a8de8_inline(g, -0x2000, 0x3000);
                         firstObject->KnockBackOrNudgeHeavy(&g);
                         g.mX = 0x2000;
                         secondObject->KnockBackOrNudgeHeavy(&g);
-                        gContactPosition.CreateEmittersAtThis();
+                        CreateEmittersAtThis(gContactPosition);
                     } else if (!(u || func_ov010_02109614_inline3(secondObject) || func_ov010_02109614_inline1(a, 1) ||
                                  func_ov010_02109614_inline1(secondObject->mUnk_7a9, 1) || t <= 0x1800)) {
                         s32 v = t < 0x3e00 ? 0x1800 : 0x2000;
                         f = v;
-                        g.func_ov000_020a8de8_inline(-v, 0x3000);
+                        func_ov000_020a8de8_inline(g, -v, 0x3000);
                         firstObject->KnockBackOrNudgeLight(&g);
                         g.mX = f;
                         secondObject->KnockBackOrNudgeLight(&g);
-                        gContactPosition.CreateEmittersAtThis();
+                        CreateEmittersAtThis(gContactPosition);
                     } else if (r > 0 && s > 0) {
                         if (firstObject->mTargetSpeed > 0 && r > s && r > 0x1800) {
                             firstObject->AcceptSpeedInsideTarget(s + 0x100);
@@ -12867,20 +12867,20 @@ void Collider::ResolveSlotObjectContact(Collider *self, Collider *otherCollider)
                     BOOL u = func_ov010_02109614_inline3(firstObject);
                     if (!(u || func_ov010_02109614_inline3(secondObject) || func_ov010_02109614_inline1(a, 1) ||
                           func_ov010_02109614_inline1(secondObject->mUnk_7a9, 1) || t < 0x4c00)) {
-                        g.func_ov000_020a8de8_inline(0x2000, 0x3000);
+                        func_ov000_020a8de8_inline(g, 0x2000, 0x3000);
                         firstObject->KnockBackOrNudgeHeavy(&g);
                         g.mX = -0x2000;
                         secondObject->KnockBackOrNudgeHeavy(&g);
-                        gContactPosition.CreateEmittersAtThis();
+                        CreateEmittersAtThis(gContactPosition);
                     } else if (!(u || func_ov010_02109614_inline3(secondObject) || func_ov010_02109614_inline1(a, 1) ||
                                  func_ov010_02109614_inline1(secondObject->mUnk_7a9, 1) || t <= 0x1800)) {
                         s32 v = t < 0x3e00 ? 0x1800 : 0x2000;
                         f = v;
-                        g.func_ov000_020a8de8_inline(v, 0x3000);
+                        func_ov000_020a8de8_inline(g, v, 0x3000);
                         firstObject->KnockBackOrNudgeLight(&g);
                         g.mX = -f;
                         secondObject->KnockBackOrNudgeLight(&g);
-                        gContactPosition.CreateEmittersAtThis();
+                        CreateEmittersAtThis(gContactPosition);
                     } else if (r < 0 && s < 0) {
                         if (firstObject->mTargetSpeed < 0 && r < s && r < -0x1800) {
                             firstObject->AcceptSpeedInsideTarget(s - 0x100);
@@ -14830,7 +14830,7 @@ void SlotPlayer::PlaceAtOffsetFromPointWithAngles(Vector *anchorPoint, s32 first
     s32 v9 = data_02080304[(v3 >> 4) * 2 + 1];
     s32 v10 = MUL_FIXED12_ROUNDED(v6, v9);
     s32 v11 = MUL_FIXED12_ROUNDED(v6, v8);
-    mPos.func_ov010_02105640_inline(anchorPoint->x + v11, anchorPoint->y + v7, anchorPoint->z + v10);
+    func_ov010_02105640_inline(mPos, anchorPoint->x + v11, anchorPoint->y + v7, anchorPoint->z + v10);
 }
 
 BOOL SlotPlayer::TryLaunchFromCarriedState(ReactiveObject *b, s32 c, s32 d, s16 e, s32 f, s32 g, s16 h) {
@@ -15413,7 +15413,7 @@ void SlotPlayer::RefreshContactFlags(BOOL a) {
                 v12.mRows[3].x = 0;
                 MTX_MultVec43(&v11, &v12, &v11);
                 v11.MultiplyInPlace(0x249);
-                v10.func_ov000_020a0aac_inline(v11);
+                func_ov000_020a0aac_inline(v10, v11);
                 v1->mUnk_a88 = func_020227bc(v1->mUnk_a88, 0x85, v10.x, v10.y, v10.z, 0);
             } else {
                 v10.z += 0x40000;
@@ -15529,7 +15529,7 @@ void SlotPlayer::RefreshContactFlags(BOOL a) {
                 } else {
                     v1->mSurfaceFlags |= 0x10;
                 }
-                v1->mUnk_94c.func_ov010_02105640_inline(v8->x, v8->y, v8->z);
+                func_ov010_02105640_inline(v1->mUnk_94c, v8->x, v8->y, v8->z);
                 v1->mSurfaceSpeed = v8->x;
             }
             if (v1->mUnk_288.func_0201d940() != 0) {
@@ -15573,7 +15573,7 @@ void SlotPlayer::RefreshContactFlags(BOOL a) {
                         v1->CreateSingleEmitterAtBody();
                     }
                     v1->func_ov010_02108dc8(0);
-                    v1->mUnk_94c.func_ov010_02105640_inline(v8->x, v8->y, v8->z);
+                    func_ov010_02105640_inline(v1->mUnk_94c, v8->x, v8->y, v8->z);
                 }
             } else if (v1->mUnk_1d0.GetSlopeContactBit() != 0 || (v1->mUnk_77c & 0x10) != 0 ||
                        (v1->mUnk_780 & 0x200000) != 0) {
@@ -15681,7 +15681,7 @@ void SlotPlayer::RefreshContactFlags(BOOL a) {
         }
     }
     Vector v16;
-    if (v1->mPos.TryFindTileTopBelow(&v16) != 0) {
+    if (TryFindTileTopBelow(v1->mPos, &v16) != 0) {
         v1->mContactFlags |= 0x2000;
     }
     if (data_ov000_020cacd4[v2] != 0) {
@@ -15834,7 +15834,7 @@ void SlotPlayer::AdvanceMovement() {
         ApproachSlopeTilt();
         AdvanceVelocity();
         if (!func_ov010_02102108_inline(mUnk_7a9, 6)) {
-            mPos.func_ov000_020a0aac_inline(mUnk_94c);
+            func_ov000_020a0aac_inline(mPos, mUnk_94c);
         }
         if (!func_ov010_02102108_inline(mPower, 3) && !func_ov010_02102534_inline1(this) && (mUnk_77c & 0x40) != 0) {
             if (mUnk_8c4.TryAttachToListedLine() != 0) {
@@ -17689,7 +17689,7 @@ void SlotPlayer::func_ov010_020fe118() {
             } else if (surfaceDistance < 0x10000) {
                 if (DoesAnimationReachFrame(0) != 0 || DoesAnimationReachFrame(0x13) != 0) {
                     sizeArgument = 0x1800;
-                    emitterPos.func_ov010_02105640_inline(mPos.x + (mFacing == 1 ? -0x10000 : 0x10000), mSurfacePosY,
+                    func_ov010_02105640_inline(emitterPos, mPos.x + (mFacing == 1 ? -0x10000 : 0x10000), mSurfacePosY,
                                                           mPos.z + 0x20000);
                     CreateEmitterAt(0x10e, &emitterPos);
                     CreateEmitterAt(0x10f, &emitterPos);
@@ -18242,7 +18242,7 @@ BOOL SlotPlayer::DrawObject() {
     data_ov010_0212afc0.x = mPos.x;
     data_ov010_0212afc0.y = mPos.y;
     data_ov010_0212afc0.z = mPos.z;
-    data_ov010_0212afd0.func_ov010_02105640_inline(
+    func_ov010_02105640_inline(data_ov010_0212afd0, 
         func_ov010_020fcacc_inline3(func_ov010_020fcacc_inline3(mScale.x, mUnk_ae4), mUnk_af8),
         func_ov010_020fcacc_inline3(
             func_ov010_020fcacc_inline3(func_ov010_020fcacc_inline3(mScale.y, mUnk_ae4), mUnk_afc), mScaleYFactor),

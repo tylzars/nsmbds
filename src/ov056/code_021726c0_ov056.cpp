@@ -332,7 +332,7 @@ BOOL UnkStruct_ov056_021726c0::func_ov056_021730c0() {
         }
         if (func_ov056_021737ac() != -1) {
             Vector v3 = mUnk_560;
-            v3.AddKindThreeProjectile(mFacing);
+            AddKindThreeProjectile(v3, mFacing);
             StartSoundId(0x168, &mPos);
         }
         func_ov056_021736b4();

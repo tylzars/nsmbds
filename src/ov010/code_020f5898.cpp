@@ -243,10 +243,10 @@ void ResetTextureMatrix(void) {
 
 ProcessKindRecord data_ov010_021271dc = {{func_ov010_020f5d1c, 0x10c, 0x9d}, 0};
 
-void Vector::SetTranslateScaleRotZTwoSidedAttr(Vector *scale, u16 angle) {
-    s32 translateDepth = z;
-    s32 translateVertical = y;
-    s32 translateHorizontal = x;
+void SetTranslateScaleRotZTwoSidedAttr(Vector &a, Vector *scale, u16 angle) {
+    s32 translateDepth = a.z;
+    s32 translateVertical = a.y;
+    s32 translateHorizontal = a.x;
     reg_G3_MTX_TRANS = translateHorizontal;
     reg_G3_MTX_TRANS = translateVertical;
     reg_G3_MTX_TRANS = translateDepth;
@@ -262,10 +262,10 @@ void Vector::SetTranslateScaleRotZTwoSidedAttr(Vector *scale, u16 angle) {
     ResetTextureMatrix();
 }
 
-void Vector::SetTranslateScaleRotZAndAttr(Vector *scale, u16 angle) {
-    s32 translateDepth = z;
-    s32 translateVertical = y;
-    s32 translateHorizontal = x;
+void SetTranslateScaleRotZAndAttr(Vector &a, Vector *scale, u16 angle) {
+    s32 translateDepth = a.z;
+    s32 translateVertical = a.y;
+    s32 translateHorizontal = a.x;
     reg_G3_MTX_TRANS = translateHorizontal;
     reg_G3_MTX_TRANS = translateVertical;
     reg_G3_MTX_TRANS = translateDepth;
@@ -281,10 +281,10 @@ void Vector::SetTranslateScaleRotZAndAttr(Vector *scale, u16 angle) {
     ResetTextureMatrix();
 }
 
-void Vector::SetTranslateScaleAndAttr(Vector *scale) {
-    s32 translateDepth = z;
-    s32 translateVertical = y;
-    s32 translateHorizontal = x;
+void SetTranslateScaleAndAttr(Vector &a, Vector *scale) {
+    s32 translateDepth = a.z;
+    s32 translateVertical = a.y;
+    s32 translateHorizontal = a.x;
     reg_G3_MTX_TRANS = translateHorizontal;
     reg_G3_MTX_TRANS = translateVertical;
     reg_G3_MTX_TRANS = translateDepth;

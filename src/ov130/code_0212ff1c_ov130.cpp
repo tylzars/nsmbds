@@ -293,7 +293,7 @@ s32 UnkStruct_02138de4::AdvanceOnExecute() {
             for (s32 v1 = 0; v1 < 4; v1++) {
                 mUnk_68[v1].func_ov130_021301c0();
             }
-            s32 v3 = (ComputePairDifference(&mUnk_68[3].mPos, &mUnk_68[3].mTargetPos.mX)).ComputeLengthSquared() == 0;
+            s32 v3 = ComputeLengthSquared((ComputePairDifference(&mUnk_68[3].mPos, &mUnk_68[3].mTargetPos.mX))) == 0;
             if (v3 != 0) {
                 mUnk_88c.mIsShown = 1;
                 mUnk_8ec.mIsShown = 1;

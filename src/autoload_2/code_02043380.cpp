@@ -86,7 +86,7 @@ void func_02043f10(PlaneVector *a, PlaneVector *b, s32 c, s32 d) {
 
     if (a->IsNotEqualTo(&b->mX)) {
         e = (ComputePairDifference(a, &b->mX)).ComputeMultiplied(c);
-        if (e.ComputeLength() > d) {
+        if (ComputeLength(e) > d) {
             e.Normalize();
             e.MultiplyInPlace(d);
         }
@@ -98,7 +98,7 @@ void func_02043f10(PlaneVector *a, PlaneVector *b, s32 c, s32 d) {
 BOOL func_02043e30(Vector *a, Vector *b, s32 c) {
     if (c != 0) {
         Vector d = ComputeVectorDifference(a, (Vec3 *) &b->x);
-        s32 f = d.func_02043e30_inline();
+        s32 f = func_02043e30_inline(d);
         if (f == 0 || f <= c) {
             a->x = b->x;
             a->y = b->y;
@@ -118,7 +118,7 @@ BOOL func_02043e30(Vector *a, Vector *b, s32 c) {
 BOOL func_02043d5c(PlaneVector *a, PlaneVector *b, s32 c) {
     if (c != 0) {
         PlaneVector d = ComputePairDifference(a, &b->mX);
-        s32 f = d.ComputeLength();
+        s32 f = ComputeLength(d);
         if (f == 0 || f <= c) {
             a->mX = b->mX;
             a->mY = b->mY;

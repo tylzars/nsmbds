@@ -302,7 +302,7 @@ s32 UnkStruct_0201d9b8::func_0201d174(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e
         }
         if (p != 0) {
             mAngle = a->mUnk_4c;
-            mUnk_28 = l.ComputeLength();
+            mUnk_28 = ComputeLength(l);
             if (e != 0) {
                 mUnk_28 -= 0x8000;
             }
@@ -524,7 +524,7 @@ BOOL UnkStruct_0201d9b8::func_0201c73c(Unk0201c1e4B *a) {
             Unk0201c1e4A *k = &a->mUnk_68;
             w.mX -= k->mUnk_00;
             w.mY -= k->mUnk_04;
-            d = w.ComputeLength();
+            d = ComputeLength(w);
             r = a->mUnk_7c;
             if (f & 1) {
                 if (d <= r && w.mY >= 0) {
@@ -603,7 +603,7 @@ BOOL UnkStruct_0201d9b8::func_0201c39c(Unk0201c1e4B *a) {
             Unk0201c1e4A *k = &a->mUnk_68;
             w.mX -= k->mUnk_00;
             w.mY -= k->mUnk_04;
-            d = w.ComputeLength();
+            d = ComputeLength(w);
             r = a->mUnk_7c;
             if (f & 1) {
                 if (d >= r) {
@@ -916,14 +916,14 @@ void UnkStruct_020030a4::func_0201b964(UnkStruct_020a0edc *a, UnkStruct_020030d8
     mUnk_04 = a;
     func_0201b8c0(*b, *c);
     RefreshPointsFromOwner();
-    mUnk_44 = mUnk_2c.ComputeLength();
+    mUnk_44 = ComputeLength(mUnk_2c);
 }
 
 void UnkStruct_020030a4::func_0201b918(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e) {
     mUnk_04 = a;
     func_0201b88c(b, c, d, e);
     RefreshPointsFromOwner();
-    mUnk_44 = mUnk_2c.ComputeLength();
+    mUnk_44 = ComputeLength(mUnk_2c);
 }
 
 void UnkStruct_020030a4::func_0201b8c0(PlaneVector a, PlaneVector b) {
@@ -984,7 +984,7 @@ void UnkStruct_0201afec::func_0201b6d4(UnkStruct_020a0edc *a, UnkStruct_020030d8
     mUnk_94.mX = e->mX;
     mUnk_94.mY = e->mY;
     RefreshPointsFromOwner();
-    mUnk_44 = mUnk_2c.ComputeLength();
+    mUnk_44 = ComputeLength(mUnk_2c);
 }
 
 void UnkStruct_0201afec::func_0201b67c(PlaneVector a, PlaneVector b) {

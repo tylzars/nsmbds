@@ -213,7 +213,7 @@ void SegmentChain::UpdateSegmentsAndOffsets() {
     u16 lastAngle = runningAngle >> 12;
     segment->mLength = 0x10000;
     segment->mAngle = lastAngle;
-    mTipOffset.func_ov000_020a8de8_inline(mCarryOffset.x, mCarryOffset.y);
+    func_ov000_020a8de8_inline(mTipOffset, mCarryOffset.x, mCarryOffset.y);
     s32 lastTableIndex = (lastAngle >> 4) * 2;
     s16 cosine = data_02080304[lastTableIndex + 1];
     s16 sine = data_02080304[lastTableIndex];
@@ -568,7 +568,7 @@ void PartQuadBar::DrawSingleVertical(Vector *pos, u16 angle) {
     if (remaining <= 0) {
         return;
     }
-    pos->SetTranslateScaleRotZAndAttr(&gDrawScale, angle);
+    SetTranslateScaleRotZAndAttr(*pos, &gDrawScale, angle);
     PlaneVector v2(-0x8000, remaining >> 1);
     TextureParams **v3 = mPartTextureParams;
     s32 partLength;
@@ -602,7 +602,7 @@ void PartQuadBar::DrawSingleHorizontal(Vector *pos, u16 angle) {
     if (remaining <= 0) {
         return;
     }
-    pos->SetTranslateScaleRotZAndAttr(&gDrawScale, angle);
+    SetTranslateScaleRotZAndAttr(*pos, &gDrawScale, angle);
     PlaneVector v2(-remaining >> 1, 0x8000);
     TextureParams **v3 = mPartTextureParams;
     s32 partLength;
@@ -636,7 +636,7 @@ void PartQuadBar::DrawDoubleVertical(Vector *pos, u16 angle) {
     if (remaining <= 0) {
         return;
     }
-    pos->SetTranslateScaleRotZAndAttr(&gDrawScale, angle);
+    SetTranslateScaleRotZAndAttr(*pos, &gDrawScale, angle);
     PlaneVector v2(-0x10000, remaining >> 1);
     PlaneVector v3(0, remaining >> 1);
     TextureParams **v4 = mPartTextureParams;
@@ -676,7 +676,7 @@ void PartQuadBar::DrawDoubleHorizontal(Vector *pos, u16 angle) {
     if (remaining <= 0) {
         return;
     }
-    pos->SetTranslateScaleRotZAndAttr(&gDrawScale, angle);
+    SetTranslateScaleRotZAndAttr(*pos, &gDrawScale, angle);
     if (mReversed != 0) {
         TextureParams **v2 = mPartTextureParamsEnd;
         PlaneVector v3(remaining >> 1, 0x10000);

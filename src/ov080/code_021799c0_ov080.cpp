@@ -821,7 +821,7 @@ BOOL Gasagoso::AdvanceDefeatedFlightState() {
     mRotation.mAngleX += 0x300;
     AdvanceVelocityY();
     AdvancePosByVelocity();
-    mPos.func_ov000_0209c590(&mPrevPos, mUnk_350, 1);
+    func_ov000_0209c590(mPos, &mPrevPos, mUnk_350, 1);
     mUnk_3f4.mUnk_90.func_0201feb8();
     if (mCurveLengthDownProgress == 2) {
         mCurve.mUnk_d4 = mCurveLength;

@@ -1858,7 +1858,7 @@ void ReactiveObject::func_v55() {
             TryUnlinkObject(q, this);
         }
     }
-    v.func_ov000_020a0aac_inline(w);
+    func_ov000_020a0aac_inline(v, w);
     func_02022220(v);
     StartSoundId(0x70, &v);
     RequestEndAndAdjustEntry(1);
@@ -1990,7 +1990,7 @@ void ReactiveObject::AdvancePositionByAngle() {
 void ReactiveObject::func_ov000_0209c820(s32 a) {
     func_ov000_0209c7a0(&mPos, a);
     if (mFlags & 4) {
-        mPos.func_ov000_0209c590(&mPrevPos, mUnk_350, TRUE);
+        func_ov000_0209c590(mPos, &mPrevPos, mUnk_350, TRUE);
     }
 }
 
@@ -2040,15 +2040,15 @@ BOOL ReactiveObject::RefreshFallSlowdown(Vector *position, s32 normalAcceleratio
     return FALSE;
 }
 
-s32 Vector::func_ov000_0209c590(Vector *b, s32 c, BOOL d) {
+s32 func_ov000_0209c590(Vector &a, Vector *b, s32 c, BOOL d) {
     s32 e = data_ov000_020cadac[gCurrentSlot];
     s32 f = data_ov000_020cae0c[gCurrentSlot];
     s32 g = b->y;
-    if ((g <= e && f < y) || (y < f && e <= g)) {
-        func_ov054_021646e0(x, c);
+    if ((g <= e && f < a.y) || (a.y < f && e <= g)) {
+        func_ov054_021646e0(a.x, c);
         Vector v;
-        s32 h = z;
-        s32 i = x;
+        s32 h = a.z;
+        s32 i = a.x;
         v.x = i;
         v.y = f;
         v.z = h;
@@ -2057,17 +2057,17 @@ s32 Vector::func_ov000_0209c590(Vector *b, s32 c, BOOL d) {
             v.y = f + 0x8000;
             func_020221b4(v);
             if (d) {
-                StartSoundId(0x173, this);
+                StartSoundId(0x173, &a);
             }
             return 4;
         }
         if (t == 2) {
-            func_020221d8(*this);
+            func_020221d8(a);
             return 2;
         }
         func_020221fc(v);
         if (d) {
-            StartSoundId(0x173, this);
+            StartSoundId(0x173, &a);
         }
         return 1;
     }
@@ -3215,8 +3215,8 @@ u32 ReactiveObject::func_ov000_0209a23c(s32 a, u32 b, s32 c) {
             result |= 2;
         }
     }
-    other->mVelocity.func_ov010_02105640_inline(otherState->mUnk_04, otherState->mUnk_08, otherState->mUnk_0c);
-    other->mPos.func_ov010_02105640_inline(otherPos->x, otherPos->y, otherPos->z);
+    func_ov010_02105640_inline(other->mVelocity, otherState->mUnk_04, otherState->mUnk_08, otherState->mUnk_0c);
+    func_ov010_02105640_inline(other->mPos, otherPos->x, otherPos->y, otherPos->z);
     return result;
 }
 
@@ -3836,7 +3836,7 @@ void ReactiveObject::StartKnockedUpward() {
 }
 
 static inline void func_02098e7c_inline(Vector *a, Vector &b) {
-    a->func_ov000_020a0aac_inline(b);
+    func_ov000_020a0aac_inline(*a, b);
 }
 
 void ReactiveObject::RequestEndOnEvent(ReactiveObject *a) {

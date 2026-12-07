@@ -472,7 +472,7 @@ void ContentObject::EndIfCenterInTile() {
             }
             slotIndex++;
         }
-        centerPos.func_ov000_020a0aac_inline(centerOffset);
+        func_ov000_020a0aac_inline(centerPos, centerOffset);
         func_02022220(centerPos);
         StartSoundId(0x7c, &mPos);
         RequestEndAndAdjustEntry(1);
@@ -2085,8 +2085,8 @@ s32 ContentObject::Release() {
     return 1;
 }
 
-void Vector::CreateWithVelocityAtThis(Vector *velocity) {
-    ContentObject *created = (ContentObject *) CreateWithStartValues(0x1f, 0x1487, this, 0, 0, 0);
+void CreateWithVelocityAtThis(Vector &a, Vector *velocity) {
+    ContentObject *created = (ContentObject *) CreateWithStartValues(0x1f, 0x1487, &a, 0, 0, 0);
     if (created == 0) {
         return;
     }

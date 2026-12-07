@@ -1415,7 +1415,7 @@ void MultiDie::DrawDieImage(PlaneVector groupPos) {
     }
     PlaneVector screenPos;
     if (mOwner->mPlayerIndex == data_020887f0) {
-        screenPos = mPos.ComputeSum(&groupPos.mX);
+        screenPos = ComputeSum(mPos, &groupPos.mX);
     } else {
         screenPos.mX = (s32) (((s64) (mPos.mX - 180224) * 3277 + 2048) >> 12) + 180224;
         screenPos.mY = mPos.mY;
@@ -1717,8 +1717,8 @@ void UnkStruct_020d53f8::InitForPlayerWithAmount(s32 a, s32 playerIndex) {
 }
 
 PlaneVector UnkStruct_020d53f8::GetAmountPos() {
-    PlaneVector v2 = mAmountPos.ComputeSum(&mAnchorPos->mX);
-    PlaneVector v1 = v2.ComputeSum(&mOffsetPos.mX);
+    PlaneVector v2 = ComputeSum(mAmountPos, &mAnchorPos->mX);
+    PlaneVector v1 = ComputeSum(v2, &mOffsetPos.mX);
     return v1;
 }
 
@@ -1727,12 +1727,12 @@ PlaneVector UnkStruct_020d53f8::GetTouchPos() {
 }
 
 PlaneVector UnkStruct_020d53f8::GetTallyPos() {
-    return mTallyPos.ComputeSum(&mAnchorPos->mX);
+    return ComputeSum(mTallyPos, &mAnchorPos->mX);
 }
 
 PlaneVector UnkStruct_020d53f8::GetMarkerPos() {
-    PlaneVector v2 = mMarkerPos.ComputeSum(&mAnchorPos->mX);
-    PlaneVector v1 = v2.ComputeSum(&mOffsetPos.mX);
+    PlaneVector v2 = ComputeSum(mMarkerPos, &mAnchorPos->mX);
+    PlaneVector v1 = ComputeSum(v2, &mOffsetPos.mX);
     return v1;
 }
 
@@ -1787,7 +1787,7 @@ BOOL UnkStruct_020d53f8::AdvanceTokenPayoutAndIsDone(s16 *payoutStartTimer, s16 
                         loserCounter->RemoveFromTally(1);
                         loserCounter->RemoveFromAmount(1);
                         PlaneVector tokenPos = loserCounter->GetAmountPos();
-                        tokenPos.StartTokenToAmount(j, 1, loserCounter->mLayer);
+                        StartTokenToAmount(tokenPos, j, 1, loserCounter->mLayer);
                         hasMoved = 1;
                     }
                     loserCounter++;
@@ -1810,7 +1810,7 @@ void UnkStruct_020d53f8::StartOffsetMoveToPos(PlaneVector *point) {
         mOffsetPos.mY -= (GetScreenGap() + 192) << 12;
         mLayer = -1;
     }
-    mSpeedPerCall = (ComputePairDifference(&mOffsetPos, &mTargetOffsetPos.mX)).ComputeLength();
+    mSpeedPerCall = ComputeLength((ComputePairDifference(&mOffsetPos, &mTargetOffsetPos.mX)));
     mSpeedPerCall = mSpeedPerCall / 32;
 }
 

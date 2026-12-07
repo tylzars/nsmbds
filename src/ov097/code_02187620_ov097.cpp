@@ -44,7 +44,7 @@ void UnkStruct_02187620::func_ov097_0218775c(s32 a) {
 }
 
 void UnkStruct_02187620::func_ov097_02187620(Vector *a, u16 b) {
-    a->SetTranslateScaleRotZAndAttr(&gDrawScale, b);
+    SetTranslateScaleRotZAndAttr(*a, &gDrawScale, b);
     s16 v1 = -mUnk_20;
     SetTexImageParamAndPlttBase(&mUnk_08[0]);
     reg_G3_BEGIN_VTXS = 1;

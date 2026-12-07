@@ -125,7 +125,7 @@ void WriteQuaternionBetweenVectors(Quaternion *a, Vector *b, Vector *c) {
     if (v1.TryNormalize() != 0 && v2.TryNormalize() != 0) {
         s32 s = FX_Sqrt((func_ov128_020c0abc_inline2(v2, v1) + 0x1000) << 1);
         Vector v3(v1.x, v1.y, v1.z);
-        v1 = v1.SetToCrossProduct(&v2, &v3);
+        v1 = SetToCrossProduct(v1, &v2, &v3);
         s32 v4 = s < 0 ? -s : s;
         if (v4 > 4) {
             s32 v5 = FX_Div(0x1000, s);

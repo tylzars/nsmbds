@@ -305,7 +305,7 @@ void UnkStruct_020def04::ResetForStartCode(s32 restartArg) {
         mPieces[i].mAngle = ringStartAngle + (i * 65536) / mPiecesRemaining;
         mPieces[i].mPos.mX = 0;
         mPieces[i].mPos.mY = 196608;
-        mPieces[i].mPos.Rotate((s16) mPieces[i].mAngle);
+        Rotate(mPieces[i].mPos, (s16) mPieces[i].mAngle);
         mPieces[i].mPos.mX += 524288;
         mPieces[i].mPos.mY += 393216;
         mPieces[i].mIsActive = 1;
@@ -494,7 +494,7 @@ void UnkStruct_020def04::AdvanceDraggingAndTakePieces() {
                         BOOL isNearPiece;
                         {
                             PlaneVector offsetToPiece = ComputePairDifference((&mPieces[i].mPos), &mUnk_23e0.mX);
-                            isNearPiece = offsetToPiece.ComputeLength() < 0x18000;
+                            isNearPiece = ComputeLength(offsetToPiece) < 0x18000;
                         }
                         if (isNearPiece) {
                             func_ov130_021232a8(239);
@@ -520,7 +520,7 @@ void UnkStruct_020def04::AdvanceDraggingAndTakePieces() {
                             BOOL isNearOwnPiece;
                             {
                                 PlaneVector offsetToOwnPiece = ComputePairDifference((&mPieces[i].mPos), &mUnk_23e0.mX);
-                                isNearOwnPiece = offsetToOwnPiece.ComputeLength() < 0x18000;
+                                isNearOwnPiece = ComputeLength(offsetToOwnPiece) < 0x18000;
                             }
                             if (isNearOwnPiece) {
                                 mPieces[i].mIsDragged = 1;

@@ -165,7 +165,7 @@ BOOL UnkStruct_0216ded8::AdvanceWavePosition() {
     } else {
         v1 = MUL_FIXED12_ROUNDED(data_02080304[(mWaveAngle >> 4) * 2], 0x10000);
     }
-    mPosBeforeWave.func_ov000_020a0aac_inline(*&mVelocity);
+    func_ov000_020a0aac_inline(mPosBeforeWave, *&mVelocity);
     mPos.x = mPosBeforeWave.x;
     mPos.y = mPosBeforeWave.y + v1;
     mPos.z = mPosBeforeWave.z;

@@ -450,7 +450,7 @@ void func_0201dfe8(void) {
 }
 
 void func_0201df90(s32 a, s32 b, s32 c) {
-    data_0208b0b4[a].func_ov000_020a8de8_inline(b, c);
+    func_ov000_020a8de8_inline(data_0208b0b4[a], b, c);
     if ((u8) (data_0208b098[a] & 1) == 0) {
         data_0208b08c[a] = 0;
     } else {

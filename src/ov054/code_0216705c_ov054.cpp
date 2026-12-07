@@ -93,7 +93,7 @@ BOOL UnkStruct_02170568::func_ov054_0216732c() {
                 if (RefreshFallSlowdown(&mPos, -0x300) == 0) {
                     mTargetVelocity.y = -0x2000;
                 }
-                mPos.func_ov000_0209c590(&mPrevPos, mUnk_350, 1);
+                func_ov000_0209c590(mPos, &mPrevPos, mUnk_350, 1);
             }
         }
     }

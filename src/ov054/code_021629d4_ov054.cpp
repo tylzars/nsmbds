@@ -488,11 +488,11 @@ s32 WYougan::DrawObject() {
                 AddMainOamEntriesScrolled(&data_ov054_0216f838, v4.mX, v4.mY, mUnk_d5c[i], 0, 0, &mSlotScales[i],
                                           mSlotAngles[i].mAngleX, 0, 0);
             } else {
-                v2.func_ov010_02105640_inline(mSlotPositions[i].mX, mSlotPositions[i].mY, 0x80000);
+                func_ov010_02105640_inline(v2, mSlotPositions[i].mX, mSlotPositions[i].mY, 0x80000);
                 v3.mAngleX = mSlotAngles[i].mAngleX;
                 v3.mAngleY = mSlotAngles[i].mAngleY;
                 v3.mAngleZ = mSlotAngles[i].mAngleZ;
-                mScale.func_ov010_02105640_inline(mSlotScales[i].mX, mSlotScales[i].mX, mSlotScales[i].mX);
+                func_ov010_02105640_inline(mScale, mSlotScales[i].mX, mSlotScales[i].mX, mSlotScales[i].mX);
                 func_ov000_020a04c0(&v2, &v3, 1);
                 func_02044814(&data_0208b6e8, v2.x, v2.y, v2.z);
                 ConcatRotationsYXZ(&data_0208b6e8, v3.mAngleX, v3.mAngleY, v3.mAngleZ);
@@ -514,17 +514,17 @@ s32 WYougan::Release() {
     return 1;
 }
 
-s32 Vector::func_ov054_02162f00(u8 b) {
+s32 func_ov054_02162f00(Vector &a, u8 b) {
     BoundsRect v1;
     v1.mUnk_00 = 0;
     v1.mUnk_04 = 0;
     v1.mUnk_08 = 0x8000;
     v1.mUnk_0c = 0x8000;
-    if (func_0200aed8(this, &v1, b) != 0) {
+    if (func_0200aed8(&a, &v1, b) != 0) {
         return 0;
     }
-    StartSoundId(0x43, this);
-    return (s32) CreateWithStartValues(0x79, 0, this, NULL, NULL, NULL);
+    StartSoundId(0x43, &a);
+    return (s32) CreateWithStartValues(0x79, 0, &a, NULL, NULL, NULL);
 }
 
 void WYougan::RequestEndOnEvent(ReactiveObject *a) {

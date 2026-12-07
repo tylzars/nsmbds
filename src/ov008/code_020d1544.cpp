@@ -243,7 +243,7 @@ s32 WorldMapCamera::AdvanceOnExecute() {
     func_020448b4(&data_0208b6e8, mRotation.mAngleX);
     MTX_MultVec43(&b, &data_0208b6e8, &b);
     data_ov000_020caa54 = data_0208b6e8;
-    b.func_ov000_020a0aac_inline(a);
+    func_ov000_020a0aac_inline(b, a);
     Vector c;
     s32 h = data_ov008_020ee3ec;
     if (h != 0) {
@@ -253,8 +253,8 @@ s32 WorldMapCamera::AdvanceOnExecute() {
         c.y = h * gWorldMapCameraShakeDirections[i][1];
         c.z = 0;
         MTX_MultVec43(&c, &data_0208b6e8, &c);
-        a.func_ov000_020a0aac_inline(c);
-        b.func_ov000_020a0aac_inline(c);
+        func_ov000_020a0aac_inline(a, c);
+        func_ov000_020a0aac_inline(b, c);
     }
     func_ov008_020d1884_inline(&mCamTarget, a.x, a.y, a.z);
     func_ov008_020d1884_inline(&mCamPos, b.x, b.y, b.z);

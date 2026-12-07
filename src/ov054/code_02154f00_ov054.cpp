@@ -422,7 +422,7 @@ s32 JumpStep::TryInitOnCreate() {
     mCollider.mUnk_14.mHalfWidth = mUnk_4ac;
     mCollider.mUnk_14.mHalfHeight = mUnk_4b0;
     mCollider.AddToColliderList();
-    mCenterOffset.func_ov010_02105640_inline(mUnk_4a4, mUnk_4a8, 0);
+    func_ov010_02105640_inline(mCenterOffset, mUnk_4a4, mUnk_4a8, 0);
     mUnk_506 = 0;
     mUnk_505 = 0;
     mUnk_4ec[0] = 0;

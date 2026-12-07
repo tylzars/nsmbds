@@ -54,7 +54,7 @@ void UnkStruct_02161f04::func_ov054_021618f0(Vector *a, UnkStruct_02185938 *b, U
     {
         Vector v3(*a);
         v3.x += 0x800;
-        v3.SetTranslateScaleAndAttr(&gDrawScale);
+        SetTranslateScaleAndAttr(v3, &gDrawScale);
     }
     reg_G3_MTX_MODE = 3;
     reg_G3_MTX_TRANS = -0x8000;
@@ -79,7 +79,7 @@ void UnkStruct_02161f04::func_ov054_021618f0(Vector *a, UnkStruct_02185938 *b, U
         v12.mY <<= 4;
         u32 v13;
         {
-            PlaneVector v14 = b->mUnk_00.ComputeSum(&v12.mX);
+            PlaneVector v14 = ComputeSum(b->mUnk_00, &v12.mX);
             v13 = (u16) (s16) (v7 >> 8);
             v38 = v14.mX >> 6;
             v39 = v14.mY >> 6;
@@ -116,7 +116,7 @@ void UnkStruct_02161f04::func_ov054_021618f0(Vector *a, UnkStruct_02185938 *b, U
         u32 v24;
         u32 v25;
         {
-            PlaneVector v26 = b->mUnk_00.ComputeSum(&v22.mX);
+            PlaneVector v26 = ComputeSum(b->mUnk_00, &v22.mX);
             v25 = (u16) (s16) (v19 >> 8);
             v40 = v26.mX >> 6;
             v41 = v26.mY >> 6;
@@ -159,7 +159,7 @@ void UnkStruct_02161f04::func_ov054_021618f0(Vector *a, UnkStruct_02185938 *b, U
         v31.mY <<= 4;
         u32 v32;
         {
-            PlaneVector v33 = b->mUnk_00.ComputeSum(&v31.mX);
+            PlaneVector v33 = ComputeSum(b->mUnk_00, &v31.mX);
             v32 = (u16) (s16) (v37 >> 8);
             v38 = v33.mX >> 6;
             v39 = v33.mY >> 6;
@@ -204,7 +204,7 @@ PlaneVector *UnkStruct_02161f04::func_ov054_021617fc(s32 a) {
     PlaneVector v5 = ComputePairDifference(v2, &v2[-1].mX);
     v5.mX = v5.mX << 1;
     v5.mY = v5.mY << 1;
-    PlaneVector v6 = v5.ComputeSum(&v2[-1].mX);
+    PlaneVector v6 = ComputeSum(v5, &v2[-1].mX);
     v3->mX = v6.mX;
     v3->mY = v6.mY;
     return v3 + 1;
@@ -249,7 +249,7 @@ PlaneVector *UnkStruct_02160bd4::func_ov054_02161664(s32 a) {
     PlaneVector v5 = ComputePairDifference(v2, &v2[-1].mX);
     v5.mX = v5.mX << 1;
     v5.mY = v5.mY << 1;
-    PlaneVector v6 = v5.ComputeSum(&v2[-1].mX);
+    PlaneVector v6 = ComputeSum(v5, &v2[-1].mX);
     v3->mX = v6.mX;
     v3->mY = v6.mY;
     return v3 + 1;
@@ -565,7 +565,7 @@ void UnkStruct_02160bd4::func_ov054_02160678(Vector *a, UnkStruct_0200314c *b, U
     {
         Vector v3(*a);
         v3.x += 0x800;
-        v3.SetTranslateScaleAndAttr(&gDrawScale);
+        SetTranslateScaleAndAttr(v3, &gDrawScale);
     }
     reg_G3_MTX_MODE = 3;
     reg_G3_MTX_TRANS = -0x8000;
@@ -584,7 +584,7 @@ void UnkStruct_02160bd4::func_ov054_02160678(Vector *a, UnkStruct_0200314c *b, U
         v9.mX *= v4;
         v9.mY *= v4;
         {
-            PlaneVector v10 = b->mUnk_00.ComputeSum(&v9.mX);
+            PlaneVector v10 = ComputeSum(b->mUnk_00, &v9.mX);
             v28 = v10.mY >> 6;
             v29 = v10.mX >> 6;
             u32 v11 = (u16) v29 | ((u16) v28 << 16);
@@ -612,7 +612,7 @@ void UnkStruct_02160bd4::func_ov054_02160678(Vector *a, UnkStruct_0200314c *b, U
             v16.mX *= v4;
             v16.mY *= v4;
             {
-                PlaneVector v17 = b->mUnk_00.ComputeSum(&v16.mX);
+                PlaneVector v17 = ComputeSum(b->mUnk_00, &v16.mX);
                 v28 = v17.mY >> 6;
                 v29 = v17.mX >> 6;
                 u32 v18 = (u16) v29 | ((u16) v28 << 16);
@@ -637,7 +637,7 @@ void UnkStruct_02160bd4::func_ov054_02160678(Vector *a, UnkStruct_0200314c *b, U
         v22.mX *= v4;
         v22.mY *= v4;
         {
-            PlaneVector v23 = b->mUnk_00.ComputeSum(&v22.mX);
+            PlaneVector v23 = ComputeSum(b->mUnk_00, &v22.mX);
             v28 = v23.mY >> 6;
             v29 = v23.mX >> 6;
             u32 v24 = (u16) v29 | ((u16) v28 << 16);

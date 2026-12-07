@@ -122,7 +122,7 @@ BOOL Sanbo::func_ov023_0213d53c(s32 a) {
                 Vector v1(mPos);
                 Vector v2(mVelocity);
                 mPos = ComputeVectorSum(&mPos, &mUnk_904[i]);
-                mVelocity.func_ov010_02105640_inline(mUnk_ffc[i].mX, mUnk_ffc[i].mY, 0);
+                func_ov010_02105640_inline(mVelocity, mUnk_ffc[i].mX, mUnk_ffc[i].mY, 0);
                 AdvancePosByVelocity();
                 AdvanceVelocityY();
                 if (!(mUnk_ff0 & (1 << i))) {
@@ -279,7 +279,7 @@ BOOL Sanbo::AdvanceDefeatedFlightState() {
         b.y = mVelocity.y;
         b.z = mVelocity.z;
         mPos = ComputeVectorSum(&mPos, &mUnk_904[i]);
-        mVelocity.func_ov010_02105640_inline(mUnk_ffc[i].mX, mUnk_ffc[i].mY, 0);
+        func_ov010_02105640_inline(mVelocity, mUnk_ffc[i].mX, mUnk_ffc[i].mY, 0);
         AdvancePosByVelocity();
         AdvanceVelocityY();
         mUnk_ffc[i].mX = mVelocity.x;
@@ -314,7 +314,7 @@ BOOL Sanbo::AdvanceSoundStartedFlightState() {
         b.y = mVelocity.y;
         b.z = mVelocity.z;
         mPos = ComputeVectorSum(&mPos, &mUnk_904[i]);
-        mVelocity.func_ov010_02105640_inline(mUnk_ffc[i].mX, mUnk_ffc[i].mY, 0);
+        func_ov010_02105640_inline(mVelocity, mUnk_ffc[i].mX, mUnk_ffc[i].mY, 0);
         AdvancePosByVelocity();
         AdvanceVelocityY();
         mUnk_ffc[i].mX = mVelocity.x;

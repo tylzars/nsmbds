@@ -186,7 +186,7 @@ void VPakkun::func_ov032_02143324() {
         v2 |= (u8) (mUnk_597 << 1);
     }
     Vector v3(0x1e99, 0x1e99, 0x1e99);
-    v1.AddDiagonalProjectile(v2, &v3);
+    AddDiagonalProjectile(v1, v2, &v3);
 }
 
 void VPakkun::RefreshNodeOffsetPositions() {

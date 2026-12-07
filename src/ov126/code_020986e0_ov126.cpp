@@ -64,7 +64,7 @@ s32 UnkStruct_0209a8c0::AdvanceOnExecute() {
                     mUnk_68[v1].func_ov126_02098904();
                 }
                 s32 v3 =
-                    (ComputePairDifference(&mUnk_68[3].mUnk_00, &mUnk_68[3].mUnk_0c.mX)).ComputeLengthSquared() == 0;
+                    ComputeLengthSquared((ComputePairDifference(&mUnk_68[3].mUnk_00, &mUnk_68[3].mUnk_0c.mX))) == 0;
                 if (v3 != 0) {
                     mUnk_64 = 1;
                     mUnk_370.mIsShown = 1;

@@ -100,7 +100,7 @@ u16 UnkStruct_02177634::func_ov070_02176bbc() {
 }
 
 void UnkStruct_02177634::func_ov070_02176af4() {
-    mPos.func_ov000_020a0aac_inline(*&mVelocity);
+    func_ov000_020a0aac_inline(mPos, *&mVelocity);
     u16 v5 = func_ov070_02176bbc();
     Vector *v4 = &mPrevPos;
     mPos.x = v4->x;

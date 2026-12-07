@@ -115,7 +115,7 @@ void UnkStruct_020bc97c::StartTokensFromAmountToTallyOrSound(s32 amountToMove) {
     }
     {
         PlaneVector amountPos = GetAmountPos();
-        amountPos.StartTokensToTallyWithSound(mPlayerIndex, amountToMove, mLayer);
+        StartTokensToTallyWithSound(amountPos, mPlayerIndex, amountToMove, mLayer);
     }
     mAmount = mAmount - amountToMove;
 }
@@ -126,7 +126,7 @@ void UnkStruct_020bc97c::StartTokensFromAmountToTally(s32 amountToMove) {
     }
     {
         PlaneVector amountPos = GetAmountPos();
-        amountPos.StartTokensToTallyWithSound(mPlayerIndex, amountToMove, mLayer);
+        StartTokensToTallyWithSound(amountPos, mPlayerIndex, amountToMove, mLayer);
     }
     mAmount = mAmount - amountToMove;
 }
@@ -215,10 +215,10 @@ void UnkStruct_020bbea0::StartFromFields(PlaneVector *startPos, s16 playerIndex,
         toTarget = amountToTarget;
     }
     {
-        PlaneVector direction = toTarget.ComputeDivided(0x20000);
+        PlaneVector direction = ComputeDivided(toTarget, 0x20000);
         mUnk_2c = direction;
     }
-    mSpeedPerCall = FX_Div(toTarget.ComputeLength(), 0x20000);
+    mSpeedPerCall = FX_Div(ComputeLength(toTarget), 0x20000);
 }
 
 void UnkStruct_020bbea0::UpdateLiveItem() {
@@ -273,28 +273,28 @@ void UnkStruct_020bba38::StartToken(PlaneVector *pos, s16 playerIndex, s16 remai
     StartFirstFreeSlot(&record);
 }
 
-void PlaneVector::StartTokensToTallyWithSound(s16 playerIndex, s16 count, s32 layer) {
+void StartTokensToTallyWithSound(PlaneVector &a, s16 playerIndex, s16 count, s32 layer) {
     if (layer == 1) {
-        mY = mY - ((GetScreenGap() + 192) << 12);
+        a.mY = a.mY - ((GetScreenGap() + 192) << 12);
     }
     {
         PlaneVector tokenPos;
-        tokenPos.mX = mX;
-        tokenPos.mY = mY;
+        tokenPos.mX = a.mX;
+        tokenPos.mY = a.mY;
         gLivePool->StartToken(&tokenPos, playerIndex, count);
     }
     gLivePool->mTimer = count + 32;
     func_ov130_021232a8(0x112);
 }
 
-void PlaneVector::StartTokenToAmount(s16 playerIndex, s32 count, s32 layer) {
+void StartTokenToAmount(PlaneVector &a, s16 playerIndex, s32 count, s32 layer) {
     if (layer == 1) {
-        mY = mY - ((GetScreenGap() + 192) << 12);
+        a.mY = a.mY - ((GetScreenGap() + 192) << 12);
     }
     {
         PlaneVector tokenPos;
-        tokenPos.mX = mX;
-        tokenPos.mY = mY;
+        tokenPos.mX = a.mX;
+        tokenPos.mY = a.mY;
         gLivePool->StartToken(&tokenPos, playerIndex, -count);
     }
     gLivePool->mTimer = 33;

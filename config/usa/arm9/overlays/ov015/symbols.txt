@@ -101,9 +101,9 @@ gBossPackunColliderParams kind:data(any) addr:0x02134534
 @3713 kind:data(any) addr:0x021346f0 local
 @3708 kind:data(any) addr:0x021346f8 local
 @3864 kind:data(any) addr:0x02134700 local
-@5113 kind:data(any) addr:0x02134708 local
+@5139 kind:data(any) addr:0x02134708 local
 @3934 kind:data(any) addr:0x02134710 local
-@5123 kind:data(any) addr:0x02134718 local
+@5149 kind:data(any) addr:0x02134718 local
 @5118 kind:data(any) addr:0x02134720 local
 gBossPackunRecord kind:data(any) addr:0x02134728
 _ZTV10BossPackun kind:data(word[69]) addr:0x02134734

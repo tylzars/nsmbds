@@ -1371,7 +1371,7 @@ alias func_ov027_0213cc28 _Z19func_ov027_0213cc28v 0
 
 alias func_ov028_0213bf00 _ZN7KoopaJrD1Ev 0
 alias func_ov028_0213bf44 _ZN7KoopaJrD0Ev 0
-alias CreateKoopaJrObject _ZN6Vector19CreateKoopaJrObjectEv 0
+alias CreateKoopaJrObject _Z19CreateKoopaJrObjectR6Vector 0
 alias func_ov028_0213bfbc _ZN7KoopaJr7ReleaseEv 0
 alias func_ov028_0213bfc4 _ZN7KoopaJr18NotifyEndRequestedEv 0
 alias func_ov028_0213bfc8 _ZN7KoopaJr29RefreshNodePositionsAfterDrawEv 0

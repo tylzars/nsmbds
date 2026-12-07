@@ -209,7 +209,7 @@ BOOL UnkStruct_0216e058::func_ov054_0215ccb4() {
 
 BOOL UnkStruct_0216e058::func_ov054_0215cbd0() {
     s32 v1 = MUL_FIXED12_ROUNDED(data_02080304[(mUnk_63c >> 4) * 2], 0x10000);
-    mUnk_620.func_ov000_020a0aac_inline(*&mVelocity);
+    func_ov000_020a0aac_inline(mUnk_620, *&mVelocity);
     mPos.x = mUnk_620.x;
     mPos.y = mUnk_620.y + v1;
     mPos.z = mUnk_620.z;
@@ -254,9 +254,9 @@ BOOL UnkStruct_0216e058::func_ov054_0215c934(s32 a) {
     }
     Vector v1;
     if (a == 0x80000) {
-        v1.func_ov010_02105640_inline(mPos.x, mPos.y + 0x3000, mPos.z);
+        func_ov010_02105640_inline(v1, mPos.x, mPos.y + 0x3000, mPos.z);
     } else {
-        v1.func_ov010_02105640_inline(mPos.x, mPos.y, mPos.z);
+        func_ov010_02105640_inline(v1, mPos.x, mPos.y, mPos.z);
     }
     s32 v4 = func_ov054_0215c824();
     mUnk_61c = mVelocity.x;
@@ -467,7 +467,7 @@ void func_ov054_0215c184(UnkStruct_0216e058 *a, SlotPlayer *b) {
             return;
         case 0x1f: {
             Vector *v4 = &b->mPos;
-            b->mPos.func_ov010_02105640_inline(v4->x, a->mPos.y + 0x8000, v4->z);
+            func_ov010_02105640_inline(b->mPos, v4->x, a->mPos.y + 0x8000, v4->z);
             return;
         }
         default:

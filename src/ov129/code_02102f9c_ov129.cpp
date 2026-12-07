@@ -551,14 +551,14 @@ void Unk02105e3cB::UpdateTouchDragAndMove() {
         mTouchPos.mX = data_0208b4c8[mPlayerIndex].mX;
         secondTouchRow = (u8) secondTouchRow;
         mTouchPos.mY = secondTouchRow;
-        if (touchVelocity.ComputeLength() >= 0x400) {
+        if (ComputeLength(touchVelocity) >= 0x400) {
             touchVelocity.mX = 0;
             touchVelocity.mY = 0;
         }
         s16 velocityAngle = func_02043b6c(mVelocity.mY, mVelocity.mX);
-        touchVelocity.Rotate((s16) -velocityAngle);
+        Rotate(touchVelocity, (s16) -velocityAngle);
         touchVelocity.mY = touchVelocity.mY * 4;
-        touchVelocity.Rotate(velocityAngle);
+        Rotate(touchVelocity, velocityAngle);
         if (mIsFinished == 0) {
             if (mVelocity.mY >= 0) {
                 if (touchVelocity.mY > 0) {
@@ -576,7 +576,7 @@ void Unk02105e3cB::UpdateTouchDragAndMove() {
         mVelocity.mY += touchVelocity.mY;
     }
     if (mVelocity.mX != 0 || mVelocity.mY != 0) {
-        s32 speed = mVelocity.ComputeLength();
+        s32 speed = ComputeLength(mVelocity);
         s32 maxSpeed = mMaxSpeed;
         if (speed >= maxSpeed) {
             if (mVelocity.TryNormalize() != 0) {
@@ -610,7 +610,7 @@ void Unk02105e3cB::UpdateTouchDragAndMove() {
         mRadius = 0x26000;
     }
     BOOL hasMovedFar;
-    { hasMovedFar = (ComputePairDifference(&mPos, &mLastSoundPos.mX)).ComputeLength() >= 0x30000; }
+    { hasMovedFar = ComputeLength((ComputePairDifference(&mPos, &mLastSoundPos.mX))) >= 0x30000; }
     if (hasMovedFar == 0) {
         return;
     }
@@ -636,12 +636,12 @@ void Unk02105e3cB::UpdateTouchDragAndMove() {
 }
 
 void Unk02105e3cB::UpdateRotationFromVelocity() {
-    if (mVelocity.ComputeLength() < 16) {
+    if (ComputeLength(mVelocity) < 16) {
         return;
     }
-    mRotation.mAngleX += (u16) (mVelocity.ComputeLength() * 10000 / mRadius);
+    mRotation.mAngleX += (u16) (ComputeLength(mVelocity) * 10000 / mRadius);
     u16 headingAngle = func_02043b6c(mVelocity.mX, mVelocity.mY);
-    func_020433f8(&mRotation.mAngleZ, headingAngle, mVelocity.ComputeLength() / 16);
+    func_020433f8(&mRotation.mAngleZ, headingAngle, ComputeLength(mVelocity) / 16);
 }
 
 void Unk02105e3cB::RefreshModelMatrix() {
@@ -677,14 +677,14 @@ void Unk02105e3cB::ResolveContacts() {
             probePos.mX = 0;
             probePos.mY = 0;
             probePos.mY += mRadius;
-            probePos.Rotate(probeAngle);
+            Rotate(probePos, probeAngle);
             probePos.mX += mPos.mX;
             probePos.mY += mPos.mY;
             if (IsPointSolid(&probePos)) {
                 mPointContactNow[i] = 1;
                 mPointContactAny[i] = 1;
                 anyContact = 1;
-                if (mVelocity.ComputeLength() >= 0x800) {
+                if (ComputeLength(mVelocity) >= 0x800) {
                     hasFastBlock = 1;
                 }
                 contactPos.mX = probePos.mX;
@@ -712,15 +712,15 @@ void Unk02105e3cB::ResolveContacts() {
             for (pointIndex = 0; pointIndex < 32; pointIndex++) {
                 if (mPointContactNow[pointIndex] == 1) {
                     PlaneVector m(0, 0x800);
-                    m.Rotate(pointAngle);
+                    Rotate(m, pointAngle);
                     pushVector.mX += m.mX;
                     pushVector.mY += m.mY;
                 }
                 pointAngle += 0x800;
             }
             pushVector.TryNormalize();
-            if (mVelocity.ComputeLength() < 0x800) {
-                pushVector.MultiplyInPlace(mVelocity.ComputeLength());
+            if (ComputeLength(mVelocity) < 0x800) {
+                pushVector.MultiplyInPlace(ComputeLength(mVelocity));
             } else {
                 pushVector.MultiplyInPlace(0x800);
             }
@@ -731,7 +731,7 @@ void Unk02105e3cB::ResolveContacts() {
             for (blockedIndex = 0; blockedIndex < 32; blockedIndex++) {
                 if (mPointBlocked[blockedIndex] == 1) {
                     PlaneVector m(0, 0x1000);
-                    m.Rotate(pointAngle);
+                    Rotate(m, pointAngle);
                     pushVector.mX += m.mX;
                     pushVector.mY += m.mY;
                 } else {
@@ -749,7 +749,7 @@ void Unk02105e3cB::ResolveContacts() {
         passCount++;
     } while (anyContact == 1 && passCount < 33);
     if (mPieceContact == 1) {
-        ShrinkRadiusWithBurst(mVelocity.ComputeLength(), &contactPos);
+        ShrinkRadiusWithBurst(ComputeLength(mVelocity), &contactPos);
     } else if (hasFastBlock == 1) {
         UnkStruct_02105e3c *scenePtr = mScene;
         if (scenePtr->mState == 1) {
@@ -769,7 +769,7 @@ void Unk02105e3cB::ResolveContacts() {
         if (mPointContactAny[i] == 1) {
             pointDirection.mX = 0;
             pointDirection.mY = 0x1000;
-            pointDirection.Rotate((s16) ((i << 16) / 32));
+            Rotate(pointDirection, (s16) ((i << 16) / 32));
             normal.mX -= pointDirection.mX;
             normal.mY -= pointDirection.mY;
         }
@@ -841,7 +841,7 @@ void Unk02105e3cB::BrakeVelocityAfterFinish() {
     if (mVelocity.mX == 0 && mVelocity.mY == 0) {
         return;
     }
-    s32 speed = mVelocity.ComputeLength();
+    s32 speed = ComputeLength(mVelocity);
     if (mPos.mY < 0xc0000) {
         speed -= 0x80;
     }
@@ -860,7 +860,7 @@ void Unk02105e3cB::AccelerateVelocity() {
     if (mVelocity.mX == 0 && mVelocity.mY == 0) {
         return;
     }
-    s32 speed = mVelocity.ComputeLength() + 0x100;
+    s32 speed = ComputeLength(mVelocity) + 0x100;
     if (speed >= 0x8000) {
         speed = 0x8000;
     }
@@ -1508,7 +1508,7 @@ s32 UnkStruct_02105e3c::DrawObject() {
     }
     DrawEntriesOnBoth(data_ov129_0211e988.mUnk_04, 240, 96, -1, 0);
     Vector lightVector(0, 0, -4088);
-    lightVector.RotateYZ(-8192);
+    RotateYZ(lightVector, -8192);
     NNS_G3dGlbLightVector(0, lightVector.x, lightVector.y, lightVector.z);
     NNS_G3dGlbLightColor(0, 0x7fff);
     for (s32 i = 0; i < 4; i++) {
@@ -2027,15 +2027,15 @@ void UnkStruct_02105e3c::ResolvePlayerContacts() {
                             PlaneVector offset;
                             Unk02105e3cB *pairSecondPtr = mPlayers[otherIndex];
                             Unk02105e3cB *firstBallPtr = mPlayers[i];
-                            offset.func_ov000_020a8de8_inline(firstBallPtr->mPos.mX - pairSecondPtr->mPos.mX,
+                            func_ov000_020a8de8_inline(offset, firstBallPtr->mPos.mX - pairSecondPtr->mPos.mX,
                                                               firstBallPtr->mPos.mY - pairSecondPtr->mPos.mY);
-                            if (offset.ComputeLengthSquared() < firstReachSquared + secondReachSquared) {
+                            if (ComputeLengthSquared(offset) < firstReachSquared + secondReachSquared) {
                                 PlaneVector firstVelocity;
                                 PlaneVector secondVelocity;
                                 firstVelocity = mPlayers[i]->mVelocity;
                                 secondVelocity = mPlayers[otherIndex]->mVelocity;
-                                s32 firstSpeed = firstVelocity.ComputeLength();
-                                s32 secondSpeed = secondVelocity.ComputeLength();
+                                s32 firstSpeed = ComputeLength(firstVelocity);
+                                s32 secondSpeed = ComputeLength(secondVelocity);
                                 if (firstVelocity.TryNormalize() == 0) {
                                     firstVelocity.mX = b;
                                     firstVelocity.mY = b;
@@ -2052,13 +2052,13 @@ void UnkStruct_02105e3c::ResolvePlayerContacts() {
                                 }
                                 s16 angle = func_02043b6c(offset.mY, offset.mX);
                                 s32 negatedAngle = -angle;
-                                firstVelocity.Rotate(negatedAngle);
-                                secondVelocity.Rotate(negatedAngle);
+                                Rotate(firstVelocity, negatedAngle);
+                                Rotate(secondVelocity, negatedAngle);
                                 s32 pairSecondPtr = firstVelocity.mX;
                                 firstVelocity.mX = secondVelocity.mX;
                                 secondVelocity.mX = pairSecondPtr;
-                                firstVelocity.Rotate(angle);
-                                secondVelocity.Rotate(angle);
+                                Rotate(firstVelocity, angle);
+                                Rotate(secondVelocity, angle);
                                 if (offset.TryNormalize() != 0) {
                                     offset.MultiplyInPlace(d);
                                     func_ov129_021030ec_inline(firstVelocity, offset);
@@ -2116,7 +2116,7 @@ void UnkStruct_02105e3c::RefreshCamerasAndModelMatrices() {
 void UnkStruct_02105e3c::StartSoundByVerticalDistance(s32 soundId, s32 *positionPtr) {
     PlaneVector offset = ComputePairDifference(&mPlayers[data_020887f0]->mPos, positionPtr + 1);
     offset.mX = 0;
-    s32 volume = 127 - offset.ComputeLength() / 16384;
+    s32 volume = 127 - ComputeLength(offset) / 16384;
     if (volume <= 0) {
         return;
     }

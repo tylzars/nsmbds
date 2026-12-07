@@ -81,7 +81,7 @@ void SurfaceDrawer::InitTextureParams() {
 void SurfaceDrawer::DrawSurface(Vector *position, PlaneVector *drawPoints, PlaneVector *drawPointsEnd,
                                 PlaneVector *curvePoints) {
     PlaneVector *curveEnd = WriteCurveFromControlPoints(drawPoints, drawPointsEnd, curvePoints, 4, 0x400);
-    position->SetTranslateScaleAndAttr(&gDrawScale);
+    SetTranslateScaleAndAttr(*position, &gDrawScale);
     DrawStripAlongCurve(curvePoints, curveEnd);
     s32 endHeight = curvePoints->mY >> 6;
     DrawLeftCap(curvePoints->mX, endHeight);

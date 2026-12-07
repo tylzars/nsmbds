@@ -1400,7 +1400,7 @@ BOOL KoopaNew::AdvanceFallToGround() {
         Vector ownPos;
         Vector groundPos;
         func_ov013_02136990_inline(&ownPos, mPos.x, mPos.y, mPos.z);
-        if (ownPos.TryFindTileTopBelow(&groundPos) != 0) {
+        if (TryFindTileTopBelow(ownPos, &groundPos) != 0) {
             if (mPos.y - groundPos.y <= 0x2000) {
                 if (mKind == 1) {
                     SetKoopaNewCurrentFunc(this, func_ov013_0213b9b0_inline(), 1);
@@ -1784,7 +1784,7 @@ BOOL KoopaNew::AdvanceJump() {
             Vector ownPos;
             Vector groundPos;
             func_ov013_021352cc_inline(&ownPos, mPos.x, mPos.y, mPos.z);
-            BOOL hasGround = ownPos.TryFindTileTopBelow(&groundPos);
+            BOOL hasGround = TryFindTileTopBelow(ownPos, &groundPos);
             if (mVelocity.y < 0 && hasGround != 0) {
                 if (mPos.y - groundPos.y <= 0x10000) {
                     SetKoopaNewCurrentFunc(this, func_ov013_0213b720_inline(), 1);
@@ -2661,7 +2661,7 @@ BOOL KoopaNew::AdvanceDefeatOnFlag() {
         } else if (mPos.x >= mMaxBoundPosX - 0x8000) {
             mTimer = 64;
             mCurrentFuncStep = mCurrentFuncStep + 1;
-        } else if (mPos.TryFindTileTopBelow(&groundPos) == 0) {
+        } else if (TryFindTileTopBelow(mPos, &groundPos) == 0) {
             mTimer = 38;
             mCurrentFuncStep = mCurrentFuncStep + 1;
         }
@@ -3713,7 +3713,7 @@ BOOL KoopaNew::AdvanceNormalState() {
     *(Unk021388a8FnD *) &listedFuncs = func_ov013_0213b760_inline();
     if (!func_021388a8_v20_inline(&mCurrentFunc, &listedFuncs) && mEndProgress != 2) {
         Vector focusPos;
-        focusPos.func_ov010_02105640_inline(mHeadPos.x, mHeadPos.y - 0x8000, mHeadPos.z);
+        func_ov010_02105640_inline(focusPos, mHeadPos.x, mHeadPos.y - 0x8000, mHeadPos.z);
         {
             Vector focusPosCopy = focusPos;
             func_0202004c(&focusPosCopy);

@@ -17,7 +17,7 @@ void UnkStruct_ov057_021726c0::func_ov057_0217278c() {
 }
 
 void UnkStruct_ov057_021726c0::func_ov057_021726c0(Vector *a, s32 b) {
-    a->SetTranslateScaleAndAttr(&gDrawScale);
+    SetTranslateScaleAndAttr(*a, &gDrawScale);
     SetTexImageParamAndPlttBase(&mUnk_08);
     s32 v3 = b << 10 >> 16;
     s32 v1 = (u16) v3 << 16;

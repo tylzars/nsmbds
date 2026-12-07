@@ -172,7 +172,7 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 b) {
     m = AdvanceRandomAndSetCaller();
     m = ((m & 0x7fff) * 90) >> 15;
     data_ov000_020cc0e8[b] = m;
-    data_ov000_020cc14c[b].func_ov000_020a8de8_inline(0x1000, 0x1000);
+    func_ov000_020a8de8_inline(data_ov000_020cc14c[b], 0x1000, 0x1000);
     data_ov000_020cc0d0[b] = 0;
     mHintTimer[b] = 0;
     data_ov000_020cc0d8[b] = 0;
@@ -422,7 +422,7 @@ void func_ov000_020bffdc(s32 a, u32 b) {
     func_02020250(a, b);
     data_ov000_020cc0e8[a] = 15;
     data_ov000_020cc0e0[a] = 8;
-    data_ov000_020cc14c[a].func_ov000_020a8de8_inline(0x1333 - data_ov000_020cc0e8[a] * 0x133,
+    func_ov000_020a8de8_inline(data_ov000_020cc14c[a], 0x1333 - data_ov000_020cc0e8[a] * 0x133,
                                                       0x1333 - data_ov000_020cc0e8[a] * 0x133);
     data_ov000_020cc0d0[a] = 0;
     data_ov000_020cc0d8[a] = 0;

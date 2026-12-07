@@ -192,7 +192,7 @@ BOOL func_ov000_020a4344(Collider *a, Collider *b) {
     d.mY = i->mOffsetY + g->mPos.y;
     e.mX = d.mX - c.mX;
     e.mY = d.mY - c.mY;
-    if (e.ComputeLength() <= (h->mHalfWidth + h->mHalfHeight + i->mHalfWidth + i->mHalfHeight) / 2) {
+    if (ComputeLength(e) <= (h->mHalfWidth + h->mHalfHeight + i->mHalfWidth + i->mHalfHeight) / 2) {
         return TRUE;
     }
     return FALSE;

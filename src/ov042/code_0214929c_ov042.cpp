@@ -112,7 +112,7 @@ void UnkStruct_0214929c::RequestEndOnEvent(ReactiveObject *touchingObject) {
             playerPtr->mUnk_7b7 = 8;
         }
         func_ov000_0209a938(playerPtr->mUnk_7b7, 0, 0x18000, playerPtr->mOwnerSlot);
-        burstPosition.func_ov000_020a0aac_inline(centerOffset);
+        func_ov000_020a0aac_inline(burstPosition, centerOffset);
         burstPosition.y = burstPosition.y + 0x4000;
         if (mIsSmall != 0) {
             func_02022220(burstPosition);

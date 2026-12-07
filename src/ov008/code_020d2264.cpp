@@ -905,9 +905,9 @@ s32 UnkStruct_020d2264::DrawObject() {
     mCursorPos.z = data_0208b6e8.mRows[3].z;
     if (data_ov008_020ee3ac != 0 || mState == 12 || mState == 13 || mState == 9 || mState == 16 || mState == 18 ||
         mState == 19 || mState == 11) {
-        data_ov008_020ee48c.func_ov010_02105640_inline(data_ov008_020ee3e8, 0, mCameraDepth);
+        func_ov010_02105640_inline(data_ov008_020ee48c, data_ov008_020ee3e8, 0, mCameraDepth);
     } else {
-        data_ov008_020ee48c.func_ov010_02105640_inline(mCursorPos.x, 0, 0);
+        func_ov010_02105640_inline(data_ov008_020ee48c, mCursorPos.x, 0, 0);
     }
     if ((mScrollIndicatorFlags & 1) != 0) {
         func_0200421c(8, data_ov054_0216e73c, 0, 0, 0, 0, 0, 0, 0, mScrollIndicatorOffset.mX, 0);

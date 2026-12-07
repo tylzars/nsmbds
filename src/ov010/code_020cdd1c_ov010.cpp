@@ -105,7 +105,7 @@ void UnkStruct_02123cc0::func_ov010_020ce304() {
     s32 g = (e + 0xfff) & -0x1000;
     d = -(c + d);
     Vector v = func_ov010_020cdeb0(g, d, 0);
-    mCamTarget.func_ov010_02105640_inline(v.x, v.y, v.z);
+    func_ov010_02105640_inline(mCamTarget, v.x, v.y, v.z);
     Vector w;
     w.x = 0;
     w.y = 0;
@@ -113,7 +113,7 @@ void UnkStruct_02123cc0::func_ov010_020ce304() {
     w.x = w.x + v.x;
     w.y = w.y + v.y;
     w.z = w.z + v.z;
-    mCamPos.func_ov010_02105640_inline(w.x, w.y, w.z);
+    func_ov010_02105640_inline(mCamPos, w.x, w.y, w.z);
     func_ov010_020cddf4(c, 0, 0, b, gZoom[k]);
 }
 
@@ -149,7 +149,7 @@ void UnkStruct_02123cc0::func_ov010_020ce018() {
         }
     }
     Vector x = func_ov010_020cdeb0(mUnk_110.x, mUnk_110.y, mUnk_110.z);
-    mCamTarget.func_ov010_02105640_inline(x.x, x.y, x.z);
+    func_ov010_02105640_inline(mCamTarget, x.x, x.y, x.z);
     Vector w;
     w.x = 0;
     w.y = 0;
@@ -163,7 +163,7 @@ void UnkStruct_02123cc0::func_ov010_020ce018() {
     w.x = w.x + x.x;
     w.y = w.y + x.y;
     w.z = w.z + x.z;
-    mCamPos.func_ov010_02105640_inline(w.x, w.y, w.z);
+    func_ov010_02105640_inline(mCamPos, w.x, w.y, w.z);
     s32 h = (mUnk_128 * 3) / 4;
     s32 q = mUnk_128;
     func_ov010_020cddf4(h, -h, -q, q, FX_Div(q, 0x80000));

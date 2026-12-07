@@ -340,8 +340,8 @@ BOOL UnkStruct_021446e4::func_ov033_02143ad0() {
             v3.x = 0;
             v3.y = 0;
             v3.z = 0xd000;
-            v3.RotateXZ(mRotation.mAngleY);
-            v2.func_ov000_020a0aac_inline(v3);
+            RotateXZ(v3, mRotation.mAngleY);
+            func_ov000_020a0aac_inline(v2, v3);
             mUnk_3f4 = func_02022890(mUnk_3f4, 0xb5, v2, 0, 0, 0, 0);
         }
         mUnk_f84[0].mUnk_90.func_0201feb8();

@@ -5,43 +5,45 @@
 
 class PlaneVector {
 public:
-    PlaneVector *WriteCurvePoints(PlaneVector *b, PlaneVector *c, PlaneVector *d, s32 e, s32 f);
     void DrawAtTileCenter();
-    void StartTokenToAmount(s16 b, s32 c, s32 d);
-    void StartTokensToTallyWithSound(s16 b, s16 c, s32 d);
-    void RemoveLifeAndStartMarkerAtPos(s16 b);
-    void StartFallOutCounterRemoveToken(s16 b);
-    void StartContactCounterRemoveToken(s16 b);
-    void StartContactCounterAddToken(s16 b);
-    void StartCounterAddToken(s16 b, s16 c);
-    void StartFallOutMarker(s16 b);
     s32 ApproachTarget(PlaneVector *b, s32 c, s32 d, s32 e);
-    void Rotate(s16 b);
     BOOL TryNormalize();
     PlaneVector Normalize();
     s32 ComputeCrossProduct(s32 *b);
-    s64 ComputeLengthSquared();
     s32 ComputeDistanceTo(s32 *b);
-    s32 ComputeLength();
     BOOL IsNotEqualTo(s32 *b);
     BOOL IsEqualTo(s32 *b);
-    PlaneVector ComputeDivided(s32 b);
     void MultiplyInPlace(s32 b);
     PlaneVector ComputeMultiplied(s32 b);
-    PlaneVector ComputeSum(s32 *b);
     PlaneVector() {}
     PlaneVector(s32 a, s32 b) {
         mX = a;
         mY = b;
     }
     virtual ~PlaneVector();
-    void func_ov000_020a8de8_inline(s32 a, s32 b) {
-        mX = a;
-        mY = b;
-    }
 
     /* 04 */ s32 mX;
     /* 08 */ s32 mY;
 };
+
+PlaneVector *WriteCurvePoints(PlaneVector &a, PlaneVector *b, PlaneVector *c, PlaneVector *d, s32 e, s32 f);
+void StartTokenToAmount(PlaneVector &a, s16 b, s32 c, s32 d);
+void StartTokensToTallyWithSound(PlaneVector &a, s16 b, s16 c, s32 d);
+void RemoveLifeAndStartMarkerAtPos(PlaneVector &a, s16 b);
+void StartFallOutCounterRemoveToken(PlaneVector &a, s16 b);
+void StartContactCounterRemoveToken(PlaneVector &a, s16 b);
+void StartContactCounterAddToken(PlaneVector &a, s16 b);
+void StartCounterAddToken(PlaneVector &a, s16 b, s16 c);
+void StartFallOutMarker(PlaneVector &startPos, s16 b);
+void Rotate(PlaneVector &a, s16 b);
+s64 ComputeLengthSquared(const PlaneVector &a);
+s32 ComputeLength(const PlaneVector &a);
+PlaneVector ComputeDivided(PlaneVector &a, s32 b);
+PlaneVector ComputeSum(PlaneVector &a, s32 *b);
+
+inline void func_ov000_020a8de8_inline(PlaneVector &a, s32 b, s32 c) {
+    a.mX = b;
+    a.mY = c;
+}
 
 typedef PlaneVector UnkStruct_020030d8;

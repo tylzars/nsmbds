@@ -16,8 +16,8 @@ s32 ComputeSquareRoot(u64 a) {
     return ((s32) reg_CP_SQRT_RESULT + 1) >> 1;
 }
 
-PlaneVector PlaneVector::ComputeSum(s32 *b) {
-    return PlaneVector(mX + b[0], mY + b[1]);
+PlaneVector ComputeSum(PlaneVector &a, s32 *b) {
+    return PlaneVector(a.mX + b[0], a.mY + b[1]);
 }
 
 PlaneVector ComputePairDifference(PlaneVector *a, s32 *b) {
@@ -33,28 +33,28 @@ void PlaneVector::MultiplyInPlace(s32 b) {
     mY = FX12_MUL(mY, b);
 }
 
-PlaneVector PlaneVector::ComputeDivided(s32 b) {
+PlaneVector ComputeDivided(PlaneVector &a, s32 b) {
     s32 d;
     s32 e;
 
     if (b == 0) {
-        if (mX > 0) {
+        if (a.mX > 0) {
             d = 0x7fffffff;
-        } else if (mX < 0) {
+        } else if (a.mX < 0) {
             d = 0x80000000;
         } else {
             d = 0;
         }
-        if (mY > 0) {
+        if (a.mY > 0) {
             e = 0x7fffffff;
-        } else if (mY < 0) {
+        } else if (a.mY < 0) {
             e = 0x80000000;
         } else {
             e = 0;
         }
     } else {
-        d = FX_Div(mX, b);
-        e = FX_Div(mY, b);
+        d = FX_Div(a.mX, b);
+        e = FX_Div(a.mY, b);
     }
     return PlaneVector(d, e);
 }
@@ -73,10 +73,10 @@ BOOL PlaneVector::IsNotEqualTo(s32 *b) {
     return 0;
 }
 
-s32 PlaneVector::ComputeLength() {
+s32 ComputeLength(const PlaneVector &a) {
     s32 b;
-    s32 c = mX;
-    b = mY;
+    s32 c = a.mX;
+    b = a.mY;
     return ComputeSquareRoot((s64) c * c + (s64) b * b);
 }
 
@@ -87,10 +87,10 @@ s32 PlaneVector::ComputeDistanceTo(s32 *b) {
     return ComputeSquareRoot(c);
 }
 
-s64 PlaneVector::ComputeLengthSquared() {
-    s64 b = (s64) mX * mX;
+s64 ComputeLengthSquared(const PlaneVector &a) {
+    s64 b = (s64) a.mX * a.mX;
 
-    b += (s64) mY * mY;
+    b += (s64) a.mY * a.mY;
     return b >> 12;
 }
 
@@ -99,7 +99,7 @@ s32 PlaneVector::ComputeCrossProduct(s32 *b) {
 }
 
 PlaneVector PlaneVector::Normalize() {
-    s32 c = ComputeLength();
+    s32 c = ComputeLength(*this);
 
     mX = FX_Div(mX, c);
     mY = FX_Div(mY, c);
@@ -114,15 +114,15 @@ BOOL PlaneVector::TryNormalize() {
     return 1;
 }
 
-void PlaneVector::Rotate(s16 b) {
+void Rotate(PlaneVector &a, s16 b) {
     s32 h = ((u16) b >> 4) * 2;
     s32 d = data_02080304[h];
     s32 e = data_02080304[h + 1];
-    s32 f = mY;
-    s32 g = mX;
+    s32 f = a.mY;
+    s32 g = a.mX;
 
-    mX = FX12_MUL(e, g) - FX12_MUL(d, f);
-    mY = FX12_MUL(d, g) + FX12_MUL(e, f);
+    a.mX = FX12_MUL(e, g) - FX12_MUL(d, f);
+    a.mY = FX12_MUL(d, g) + FX12_MUL(e, f);
 }
 
 Vector ComputeVectorSum(Vector *a, Vec3 *b) {
@@ -172,9 +172,9 @@ Vector Vector::ComputeCrossProduct(const Vec3 &b) {
     return Vector(d);
 }
 
-Vector Vector::SetToCrossProduct(Vec3 *b, Vec3 *c) {
-    VEC_CrossProduct(b, c, this);
-    return *this;
+Vector SetToCrossProduct(Vector &a, Vec3 *b, Vec3 *c) {
+    VEC_CrossProduct(b, c, &a);
+    return a;
 }
 
 Vector Vector::Normalize() {
@@ -190,7 +190,7 @@ BOOL Vector::TryNormalize() {
     return 1;
 }
 
-void Vector::RotateYZ(s32 b) {
+void RotateYZ(Vector &a, s32 b) {
     s32 i;
     s32 sn;
     s32 cs;
@@ -200,13 +200,13 @@ void Vector::RotateYZ(s32 b) {
     i = (u16) b >> 4;
     sn = data_02080304[i * 2];
     cs = data_02080304[i * 2 + 1];
-    y = this->y;
-    z = this->z;
-    this->y = FX12_MUL(cs, y) - FX12_MUL(sn, z);
-    this->z = FX12_MUL(sn, y) + FX12_MUL(cs, z);
+    y = a.y;
+    z = a.z;
+    a.y = FX12_MUL(cs, y) - FX12_MUL(sn, z);
+    a.z = FX12_MUL(sn, y) + FX12_MUL(cs, z);
 }
 
-void Vector::RotateXZ(s32 b) {
+void RotateXZ(Vector &a, s32 b) {
     s32 i;
     s32 sn;
     s32 cs;
@@ -216,10 +216,10 @@ void Vector::RotateXZ(s32 b) {
     i = (u16) b >> 4;
     sn = data_02080304[i * 2];
     cs = data_02080304[i * 2 + 1];
-    x = this->x;
-    z = this->z;
-    this->x = FX12_MUL(cs, x) + FX12_MUL(sn, z);
-    this->z = FX12_MUL(cs, z) - FX12_MUL(sn, x);
+    x = a.x;
+    z = a.z;
+    a.x = FX12_MUL(cs, x) + FX12_MUL(sn, z);
+    a.z = FX12_MUL(cs, z) - FX12_MUL(sn, x);
 }
 
 UnkStruct_020030d8 data_0208b764(0, 0);

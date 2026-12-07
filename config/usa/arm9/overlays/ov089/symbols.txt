@@ -58,7 +58,7 @@ __sinit_code_0217e894_ov089.cpp kind:function(arm,size=0xd0) addr:0x0217f958 loc
 @6249 kind:data(any) addr:0x0217fa48 local
 data_ov089_0217fa50 kind:data(any) addr:0x0217fa50 ambiguous
 @2633 kind:data(any) addr:0x0217fb70 local
-@2655 kind:data(any) addr:0x0217fb78 local
+@2681 kind:data(any) addr:0x0217fb78 local
 @2660 kind:data(any) addr:0x0217fb80 local
 @2594 kind:data(any) addr:0x0217fb88 local
 @2585 kind:data(any) addr:0x0217fb90 local

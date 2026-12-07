@@ -202,7 +202,7 @@ void Togepuku::func_ov058_02172908() {
     if ((mPrevPos.y <= v1 && v2 < mPos.y) || (mPos.y < v2 && v1 <= mPrevPos.y)) {
         func_ov054_021646e0(mPos.x, 2);
         Vector v3;
-        v3.func_ov010_02105640_inline(mPos.x, v2, mPos.z);
+        func_ov010_02105640_inline(v3, mPos.x, v2, mPos.z);
         CreateEmitterAt(0x10e, &v3);
         CreateEmitterAt(0x10f, &v3);
         CreateEmitterAt(0x113, &v3);

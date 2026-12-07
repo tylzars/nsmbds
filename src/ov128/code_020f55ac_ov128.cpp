@@ -127,7 +127,7 @@ void DraggedActor::AdvanceMoveToTouch() {
         if (*(volatile s32 *) &mVelocity.mX != 0 || mVelocity.mY != 0) {
             mPos.mX += mVelocity.mX;
             mPos.mY += mVelocity.mY;
-            s32 velocityLength = mVelocity.ComputeLength();
+            s32 velocityLength = ComputeLength(mVelocity);
             if (velocityLength - 512 < 0) {
                 mVelocity.mX = 0;
                 mVelocity.mY = 0;
@@ -144,7 +144,7 @@ void DraggedActor::AdvanceMoveToTouch() {
             s32 rowDelta = mPos.mY - mPrevPos.mY;
             dragDelta.mX = mPos.mX - mPrevPos.mX;
             dragDelta.mY = rowDelta;
-            s32 dragDistance = dragDelta.ComputeLength();
+            s32 dragDistance = ComputeLength(dragDelta);
             if (mIsDragging == 1 && dragDistance >= 65536) {
                 if (dragDelta.TryNormalize() != 0) {
                     mPos.mX = mPrevPos.mX;
@@ -634,7 +634,7 @@ void UnkStruct_020f55ac::AdvanceRound() {
                     if (shotSpeed >= 0x8000) {
                         shotSpeed = 0x8000;
                     }
-                    shotVelocity.func_ov000_020a8de8_inline(mActor.mPos.mX - startColumn, mActor.mPos.mY - startRow);
+                    func_ov000_020a8de8_inline(shotVelocity, mActor.mPos.mX - startColumn, mActor.mPos.mY - startRow);
                     if (shotVelocity.TryNormalize() != 0) {
                         shotVelocity.MultiplyInPlace(shotSpeed);
                     }

@@ -1097,7 +1097,7 @@ BOOL Kuribo::AdvanceHurtCarryPlayer() {
         mVelocity.z = 0;
         mFirstTimer = 0x20;
         Vector v = mPos;
-        v.func_ov010_02105640_inline(mPos.x, mPos.y + 0x4c000, mPos.z);
+        func_ov010_02105640_inline(v, mPos.x, mPos.y + 0x4c000, mPos.z);
         CreateSecondEmitterAt(11, v);
         CreateSecondEmitterAt(12, v);
         CreateSecondEmitterAt(13, v);

@@ -234,7 +234,7 @@ void SandWorm::ReactToStomp() {
         func_020200d4(mOwnerSlot, 10);
         StartSoundId(0x1af, &mPos);
         Vector w(mPos);
-        w.func_ov010_02105640_inline(mPos.x, mPos.y + 0x4c000, mPos.z);
+        func_ov010_02105640_inline(w, mPos.x, mPos.y + 0x4c000, mPos.z);
         CreateSecondEmitterAt(0x16, w);
         CreateSecondEmitterAt(0x17, w);
         CreateSecondEmitterAt(0x18, w);
@@ -1251,7 +1251,7 @@ BOOL SandWorm::AdvanceSquash() {
         Vector *q = &p->mPos;
         Vector v(*q);
         v.y = mAimNodePos.y + 0x6000;
-        p->mPos.func_ov010_02105640_inline(v.x, v.y, v.z);
+        func_ov010_02105640_inline(p->mPos, v.x, v.y, v.z);
         if (mPos.y <= mCarryStartPosY - 0x8000) {
             mPos.y = mCarryStartPosY - 0x8000;
         }

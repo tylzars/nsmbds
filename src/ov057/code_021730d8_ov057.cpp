@@ -163,7 +163,7 @@ void WanwanChain::func_ov057_02173790(Vector *a) {
         v6.y = v11->y;
         v6.z = v11->z;
         v7->mUnk_28.mY = 0;
-        v5.func_ov000_020a0aac_inline(v1);
+        func_ov000_020a0aac_inline(v5, v1);
     }
 }
 
@@ -292,7 +292,7 @@ void WanwanChain::func_ov057_02173248(Vector *a) {
             func_ov057_02173248_inline(&v7, *v5);
             v7.x = v7.x >> 1;
             v7.y = v7.y >> 1;
-            v7.func_ov000_020a0aac_inline(*v5);
+            func_ov000_020a0aac_inline(v7, *v5);
             v7.y = v7.y + mUnk_3c4;
             func_ov057_02173248_inline3(this, i, v7);
         }

@@ -248,7 +248,7 @@ void UnkStruct_02185244::func_ov090_021830a4() {
     v2->func_0201bbe4(v4, v3);
     s32 v6 = mUnk_704;
     v2[1].mUnk_58 = PlaneVector(func_ov090_021830a4_inline(v1), v6);
-    v2[2].mUnk_58.func_ov000_020a8de8_inline(v4, v6);
+    func_ov000_020a8de8_inline(v2[2].mUnk_58, v4, v6);
 }
 
 BOOL UnkStruct_02185244::func_ov090_0218306c(Unk0201b0e8B *a) {

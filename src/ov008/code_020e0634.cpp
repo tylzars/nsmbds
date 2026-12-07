@@ -580,7 +580,7 @@ BOOL UnkStruct_020e0590::func_ov008_020e09c8() {
 
 BOOL UnkStruct_020e0590::func_ov008_020e09ac() {
     func_ov008_020e0768();
-    mUnk_e4.func_ov008_020e0534();
+    func_ov008_020e0534(mUnk_e4);
     return 1;
 }
 
@@ -701,10 +701,10 @@ void UnkStruct_020e0590::func_ov008_020e0558() {
     func_ov008_020e0634();
 }
 
-void Vector::func_ov008_020e0534() {
-    data_ov008_020f14f0.x = x;
-    data_ov008_020f14f0.y = y;
-    data_ov008_020f14f0.z = z;
+void func_ov008_020e0534(Vector &a) {
+    data_ov008_020f14f0.x = a.x;
+    data_ov008_020f14f0.y = a.y;
+    data_ov008_020f14f0.z = a.z;
 }
 
 Vector *func_ov008_020e0528(void) {

@@ -430,16 +430,16 @@ void TileContact::CollectCoinTile(u16 column, u16 row, s32 tileValue, Vector *po
     if (tileValue != 0) {
         gTileMapView->WriteTileValueFromTable(column, row, 0, 0);
     }
-    position->func_ov000_020aad00(tileValue);
+    func_ov000_020aad00(*position, tileValue);
     StartSoundId(364, position);
 }
 
-void Vector::func_ov000_020aad00(u32 b) {
+void func_ov000_020aad00(Vector &a, u32 b) {
     if (b == 0x20004) {
-        CreateEmitterAt(149, this);
+        CreateEmitterAt(149, &a);
         return;
     }
-    func_020222ec(x, y, z);
+    func_020222ec(a.x, a.y, a.z);
 }
 
 u32 TileContact::GetSlopeSnapSkipBits(u32 tileValue, u32 requestFlags) {
@@ -2471,7 +2471,7 @@ void Unk020a70a0::func_ov000_020a70a0(u32 a, u8 b, s8 c, u8 d) {
                     TryAddCoin(e);
                     AddScore(q->mOwnerSlot, 100);
                     gTileMapView->WriteTileValueFromTable(x, y, 0, 0);
-                    o.func_ov000_020aad00(v);
+                    func_ov000_020aad00(o, v);
                     StartSoundId(0x16c, &o);
                 }
             } else if (v & 0x40000) {
@@ -2573,29 +2573,29 @@ BOOL IsInFlaggedTileOrBelowLimit(s32 a, s32 b, s32 *c, s32 d) {
     return 0;
 }
 
-BOOL Vector::TryFindTileTopBelow(Vector *b) {
+BOOL TryFindTileTopBelow(Vector &a, Vector *b) {
     u32 v;
     u16 x;
     u16 y;
     s32 i;
-    x = this->x >> 12;
-    y = -this->y >> 12;
+    x = a.x >> 12;
+    y = -a.y >> 12;
     i = 0;
     do {
         v = GetTileValueAt(x, y);
         if (v & 0x200000) {
-            u32 v1 = this->x;
+            u32 v1 = a.x;
             i = y << 12 & 0xffff0000;
             i += func_ov000_020a6d3c_inline(v, v1);
             b->x = v1;
             b->y = -i;
-            b->z = this->z;
+            b->z = a.z;
             return 1;
         }
         if (v & 0x88990000) {
-            b->x = this->x;
+            b->x = a.x;
             b->y = -((u16) (y & 0xfff0)) << 12;
-            b->z = this->z;
+            b->z = a.z;
             return 1;
         }
         y = (u16) (y + 16);

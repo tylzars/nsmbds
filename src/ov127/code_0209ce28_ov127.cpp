@@ -245,9 +245,9 @@ void UnkStruct_0209dcac::DrawModelsWithLights() {
     s32 boardMaterial;
     s32 slotMaterial;
     s32 e;
-    mainLight.RotateYZ(-0x1000);
-    mainLight.RotateXZ(0x1000);
-    secondLight.RotateXZ(mLightAngle);
+    RotateYZ(mainLight, -0x1000);
+    RotateXZ(mainLight, 0x1000);
+    RotateXZ(secondLight, mLightAngle);
     reg_G3_LIGHT_VECTOR = (((s16) mainLight.x >> 3) & 0x3ff) | ((((s16) mainLight.y >> 3) & 0x3ff) << 10) |
                           ((((s16) mainLight.z >> 3) & 0x3ff) << 20);
     reg_G3_LIGHT_VECTOR = (((s16) secondLight.x >> 3) & 0x3ff) | ((((s16) secondLight.y >> 3) & 0x3ff) << 10) |
@@ -754,9 +754,9 @@ void Camera::RefreshMatrices() {
     Vector sideVector;
     VEC_Subtract(&mCamTarget, &mCamPos, &forwardVector);
     if (forwardVector.TryNormalize()) {
-        sideVector.SetToCrossProduct(&forwardVector, &upDirection);
+        SetToCrossProduct(sideVector, &forwardVector, &upDirection);
         if (sideVector.TryNormalize() != 0) {
-            upDirection.SetToCrossProduct(&sideVector, &forwardVector);
+            SetToCrossProduct(upDirection, &sideVector, &forwardVector);
         } else {
             upDirection.x = 0;
             upDirection.y = 0;

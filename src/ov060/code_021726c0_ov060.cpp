@@ -36,7 +36,7 @@ void CloudSurfaceDrawer::InitTextureParams() {
 void CloudSurfaceDrawer::DrawSurface(Vector *drawPosition, PlaneVector *controlPoints, PlaneVector *controlPointsEnd,
                                      PlaneVector *curvePointPtr) {
     PlaneVector *curveEnd = WriteCurveFromControlPoints(controlPoints, controlPointsEnd, curvePointPtr, 4, 0x400);
-    drawPosition->SetTranslateScaleAndAttr(&gDrawScale);
+    SetTranslateScaleAndAttr(*drawPosition, &gDrawScale);
     reg_G3_TEXPLTT_BASE = mTexPlttBase;
     s32 pieceStart = curvePointPtr->mX;
     reg_G3_TEXIMAGE_PARAM = mLeftCapParams;

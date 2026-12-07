@@ -83,7 +83,7 @@ void SPulley::DrawModelThenFlushAndDrawQuads() {
     reg_G3_MTX_PUSH = 0;
     {
         Vector v7;
-        v7.func_ov010_02105640_inline(v1, v2 + 0x4000, v5 - 0x800);
+        func_ov010_02105640_inline(v7, v1, v2 + 0x4000, v5 - 0x800);
         v7.x &= -0x1000;
         v7.y &= -0x1000;
         mUnk_484.DrawQuadAtPosition(&v7, v4 & -0x1000, 0);
@@ -333,7 +333,7 @@ BOOL SPulley::func_ov106_02189fe4(s32 a) {
                                 mUnk_4ac.x = v9->x;
                                 mUnk_4ac.y = v9->y;
                                 mUnk_4ac.z = v9->z;
-                                mUnk_4ac.func_ov128_020c0abc_inline(mPos);
+                                func_ov128_020c0abc_inline(mUnk_4ac, mPos);
                             }
                             mUnk_4d8 = v8;
                             break;

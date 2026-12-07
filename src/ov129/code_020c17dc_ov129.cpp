@@ -90,13 +90,13 @@ void AdvanceEachObject() {
 
 void WriteLightsAndDrawEachObject() {
     Vector firstLightDirection(0, 0, -4088);
-    firstLightDirection.RotateYZ(-8192);
-    firstLightDirection.RotateXZ(-12288);
+    RotateYZ(firstLightDirection, -8192);
+    RotateXZ(firstLightDirection, -12288);
     reg_G3_LIGHT_VECTOR = ((s16) firstLightDirection.x >> 3 & 0x3ff) |
                           ((s16) firstLightDirection.y >> 3 & 0x3ff) << 10 |
                           ((s16) firstLightDirection.z >> 3 & 0x3ff) << 20;
     Vector secondLightDirection(0, 0, -4088);
-    secondLightDirection.RotateYZ(-8192);
+    RotateYZ(secondLightDirection, -8192);
     reg_G3_LIGHT_VECTOR = ((s16) secondLightDirection.x >> 3 & 0x3ff) |
                           ((s16) secondLightDirection.y >> 3 & 0x3ff) << 10 |
                           ((s16) secondLightDirection.z >> 3 & 0x3ff) << 20 | 0x40000000;
@@ -379,7 +379,7 @@ void UnkStruct_020c3294::AdvanceFallOut() {
         }
         {
             PlaneVector markerPos(screenPos.mX, screenPos.mY);
-            markerPos.StartFallOutMarker(markerIndex);
+            StartFallOutMarker(markerPos, markerIndex);
         }
         StartTimerBeforeLaunchAtRandomX();
     } else {
@@ -465,7 +465,7 @@ void UnkStruct_020c3294::StartImpulseMove() {
     {
         Vector impulse =
             contactVector.ComputeMultiplied((s32) (((s64) mLaunchSpeedY * FX_Div(v2, v2 + v1) + 0x800) >> 12));
-        mVelocity.func_ov000_020a0aac_inline(impulse);
+        func_ov000_020a0aac_inline(mVelocity, impulse);
     }
     s32 clampedVelocityX = mVelocity.x;
     if (clampedVelocityX < -10240) {
@@ -575,7 +575,7 @@ void UnkStruct_020c3294::StartImpulseMoveWithEmitters() {
     }
     {
         Vector v6 = v3.ComputeMultiplied((s32) (((s64) mMaxSpeedY * FX_Div(v2, v2 + v1) + 0x800) >> 12));
-        mVelocity.func_ov000_020a0aac_inline(v6);
+        func_ov000_020a0aac_inline(mVelocity, v6);
     }
     s32 v7 = mVelocity.x;
     if (v7 < -10240) {
@@ -727,7 +727,7 @@ void UnkStruct_020c3294::AdvanceVelocityAndPosition() {
     } else {
         mRotation.mAngleZ = -32768;
     }
-    mPos.func_ov000_020a0aac_inline(mVelocity);
+    func_ov000_020a0aac_inline(mPos, mVelocity);
 }
 
 void UnkStruct_020c3294::AdvanceHandlerAndMove() {

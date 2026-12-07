@@ -107,11 +107,11 @@ UnkStruct_020c2740 *TryAllocRibbonFromPoints(TouchPoint *firstPoint, TouchPoint 
     if (h < 1401) {
         return 0;
     }
-    if (e.ComputeLength() < 196608) {
+    if (ComputeLength(e) < 196608) {
         PlaneVector i(f.mX, f.mY);
         i.mY = (s64) i.mY * 3072 + 0x800 >> 12;
-        f.MultiplyInPlace(FX_Div(98304, i.ComputeLength()));
-        PlaneVector j = g.ComputeSum(&f.mX);
+        f.MultiplyInPlace(FX_Div(98304, ComputeLength(i)));
+        PlaneVector j = ComputeSum(g, &f.mX);
         PlaneVector k = ComputePairDifference(&g, &f.mX);
         firstPoint->mPosX = j.mX >> 12;
         firstPoint->mPosY = j.mY >> 12;
@@ -200,7 +200,7 @@ void DrawRibbons(void) {
     reg_G3_MTX_MODE = 2;
     G3_LoadMtx43(&data_02085b20);
     Vector a(0, 0, -4088);
-    a.RotateYZ(-8192);
+    RotateYZ(a, -8192);
     reg_G3_LIGHT_VECTOR = (((s16) a.x >> 3) & 0x3ff) | ((((s16) a.y >> 3) & 0x3ff) << 10) |
                           ((((s16) a.z >> 3) & 0x3ff) << 20) | 0x40000000;
     reg_G3_LIGHT_COLOR = 0x40007fff;

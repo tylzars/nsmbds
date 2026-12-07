@@ -354,7 +354,7 @@ void ValueGauge::CreateContentAtIcon(Vector *iconPosition, s32 iconIndex) {
 void ValueGauge::CreateContentWithVelocityAtIcon(Vector *iconPosition, s32 iconIndex) {
     Vector velocity(0, 0x6000, 0x100000);
     FillLaunchVelocity(&velocity, iconPosition, iconIndex);
-    iconPosition->CreateWithVelocityAtThis(&velocity);
+    CreateWithVelocityAtThis(*iconPosition, &velocity);
 }
 
 void ValueGauge::AdvanceLaunchIcons() {

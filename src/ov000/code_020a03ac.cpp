@@ -196,7 +196,7 @@ Vector UnkStruct_020a0edc::ComputeClampedMovement(Vector *velocityPtr) {
 }
 
 void UnkStruct_020a0edc::AddPosVector(Vector *step) {
-    mPos.func_ov000_020a0aac_inline(*step);
+    func_ov000_020a0aac_inline(mPos, *step);
 }
 
 void UnkStruct_020a0edc::AdvancePosByVelocity() {

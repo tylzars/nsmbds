@@ -1718,9 +1718,9 @@ void TileMapView::AdvanceBg3ImageSequence() {
         v.y += data_ov000_020caf38[r5].mUnk_08;
         v.y *= -1;
         v.z = 0;
-        v.func_ov054_02162f00(mRegionIndex[r5]);
+        func_ov054_02162f00(v, mRegionIndex[r5]);
         v.x = v.x + 0x100000;
-        v.func_ov054_02162f00(mRegionIndex[r5]);
+        func_ov054_02162f00(v, mRegionIndex[r5]);
         if (gZoom[r5] == 0x1000 && mShake.mUnk_04 == 0) {
             StartShake();
         }

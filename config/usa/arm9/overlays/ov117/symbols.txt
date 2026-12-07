@@ -34,8 +34,8 @@ data_ov117_0218dee0 kind:data(any) addr:0x0218dee0 ambiguous
 @3274 kind:data(any) addr:0x0218e000 local
 @3268 kind:data(any) addr:0x0218e008 local
 @3262 kind:data(any) addr:0x0218e010 local
-@3407 kind:data(any) addr:0x0218e018 local
-@3389 kind:data(any) addr:0x0218e020 local
+@3419 kind:data(any) addr:0x0218e018 local
+@3401 kind:data(any) addr:0x0218e020 local
 @3384 kind:data(any) addr:0x0218e028 local
 @3378 kind:data(any) addr:0x0218e030 local
 @3372 kind:data(any) addr:0x0218e038 local

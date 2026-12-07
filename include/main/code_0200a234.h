@@ -78,35 +78,16 @@ public:
 class Vector : public Unk02039208A {
 public:
     Vector();
-    s32 func_ov000_0209c590(Vector *b, s32 c, BOOL d);
-    BOOL TryFindTileTopBelow(Vector *b);
-    void func_ov000_020aad00(u32 b);
-    void func_ov008_020e0534();
-    void CreateWithVelocityAtThis(Vector *b);
-    BOOL AddKindThreeProjectile(u8 b);
-    BOOL AddDiagonalProjectile(u8 b, Vector *c);
-    void SetTranslateScaleAndAttr(Vector *b);
-    void SetTranslateScaleRotZAndAttr(Vector *b, u16 c);
-    void SetTranslateScaleRotZTwoSidedAttr(Vector *b, u16 c);
-    void UpdateSlotPositionsAndZoom(u32 b, u8 c);
-    void CreateEmittersAtThis();
-    s32 func_ov054_02162f00(u8 b);
     void DrawAtTileCenter();
-    void AddMissile(Vector *b, s32 c);
-    void StartBurstAtPos();
     s32 ApproachTarget(Vector *b, s32 c, s32 d, s32 e);
-    void RotateXZ(s32 b);
-    void RotateYZ(s32 b);
     BOOL TryNormalize();
     Vector Normalize();
-    Vector SetToCrossProduct(Vec3 *b, Vec3 *c);
     Vector ComputeCrossProduct(const Vec3 &b);
     s32 ComputeDistanceTo(Vec3 *b);
     BOOL IsNotEqualTo(Vec3 *b);
     BOOL IsEqualTo(Vec3 *b);
     void MultiplyInPlace(s32 b);
     Vector ComputeMultiplied(s32 b);
-    Process *CreateKoopaJrObject();
     Vector(s32 a, s32 b, s32 c) {
         x = a;
         y = b;
@@ -126,24 +107,48 @@ public:
     Vector(const Vec3 *a) : Unk02039208A(*a) {}
 #endif
     virtual ~Vector();
-    void func_ov010_02105640_inline(s32 a, s32 b, s32 c) {
-        x = a;
-        y = b;
-        z = c;
-    }
-    void func_ov000_020a0aac_inline(const Vec3 &b) {
-        VEC_Add(this, &b, this);
-    }
-    void func_ov128_020c0abc_inline(const Vec3 &b) {
-        VEC_Subtract(this, &b, this);
-    }
-    s32 func_02043e30_inline() {
-        return VEC_Mag(this);
-    }
 };
+
+s32 func_ov000_0209c590(Vector &a, Vector *b, s32 c, BOOL d);
+BOOL TryFindTileTopBelow(Vector &a, Vector *b);
+void func_ov000_020aad00(Vector &a, u32 b);
+void func_ov008_020e0534(Vector &a);
+void CreateWithVelocityAtThis(Vector &a, Vector *b);
+BOOL AddKindThreeProjectile(Vector &a, u8 b);
+BOOL AddDiagonalProjectile(Vector &a, u8 b, Vector *c);
+void SetTranslateScaleAndAttr(Vector &a, Vector *b);
+void SetTranslateScaleRotZAndAttr(Vector &a, Vector *b, u16 c);
+void SetTranslateScaleRotZTwoSidedAttr(Vector &a, Vector *b, u16 c);
+void UpdateSlotPositionsAndZoom(Vector &a, u32 b, u8 c);
+void CreateEmittersAtThis(Vector &a);
+s32 func_ov054_02162f00(Vector &a, u8 b);
+void AddMissile(Vector &a, Vector *b, s32 c);
+void StartBurstAtPos(Vector &a);
+void RotateXZ(Vector &a, s32 b);
+void RotateYZ(Vector &a, s32 b);
+Vector SetToCrossProduct(Vector &a, Vec3 *b, Vec3 *c);
+Process *CreateKoopaJrObject(Vector &a);
+
+inline void func_ov010_02105640_inline(Vector &a, s32 b, s32 c, s32 d) {
+    a.x = b;
+    a.y = c;
+    a.z = d;
+}
+
+inline void func_ov000_020a0aac_inline(Vector &a, const Vec3 &b) {
+    VEC_Add(&a, &b, &a);
+}
+
+inline void func_ov128_020c0abc_inline(Vector &a, const Vec3 &b) {
+    VEC_Subtract(&a, &b, &a);
+}
 
 inline s32 func_ov128_020c0abc_inline2(const Vector &a, const Vec3 &b) {
     return VEC_DotProduct(&a, &b);
+}
+
+inline s32 func_02043e30_inline(Vector &a) {
+    return VEC_Mag(&a);
 }
 
 class UnkStruct_0200abc4 {

@@ -895,7 +895,7 @@ void Chorotank::UpdateTires() {
             return;
         }
         mTireVelocity.y -= 0x300;
-        mTirePos.func_ov000_020a0aac_inline(mTireVelocity);
+        func_ov000_020a0aac_inline(mTirePos, mTireVelocity);
         mRotation.mAngleX -= 0x200;
         mRotation.mAngleZ += 0x400;
         s32 v = -0x40000 - (gViewTop[0] + gViewHeight[0]);
@@ -1273,7 +1273,7 @@ void Chorotank::AdvanceBodyFallAway(s32 a) {
     } else if (mBodyStateSteps[a] != -1) {
         if ((mDefeated & (1 << a)) == 0) {
             mBodyVelocities[a].y -= 0x300;
-            mBodyPos[a].func_ov000_020a0aac_inline(mBodyVelocities[a]);
+            func_ov000_020a0aac_inline(mBodyPos[a], mBodyVelocities[a]);
             mBodyRotations[a].mAngleX += data_ov019_02137114[a];
             mBodyRotations[a].mAngleZ += data_ov019_02137120[a];
             s32 v = -0x40000 - (gViewTop[0] + gViewHeight[0]);
@@ -1608,7 +1608,7 @@ void Chorotank::AdvanceChoropuBlownOff() {
         mChoropuCurrentFuncStep++;
     } else if (mChoropuCurrentFuncStep != -1 && (mDefeated & 8) == 0) {
         UpdateChoropuFallSpeed();
-        mChoropuPos.func_ov000_020a0aac_inline(mChoropuVelocity);
+        func_ov000_020a0aac_inline(mChoropuPos, mChoropuVelocity);
         s32 v = -0x40000 - (gViewTop[0] + gViewHeight[0]);
         if (mChoropuPos.y < v) {
             mChoropuPos.y = v;
@@ -1687,7 +1687,7 @@ void Chorotank::AdvanceChoropuDefeatFall() {
             if (mChoropuVelocity.y < 0) {
                 mChoropuPos.z = 0x1c0000;
             }
-            mChoropuPos.func_ov000_020a0aac_inline(mChoropuVelocity);
+            func_ov000_020a0aac_inline(mChoropuPos, mChoropuVelocity);
             s32 v = -0x40000 - (gViewTop[0] + gViewHeight[0]);
             if (mChoropuPos.y < v) {
                 mChoropuPos.y = v;
@@ -1757,7 +1757,7 @@ void Chorotank::RefreshNodeOffset(s32 a) {
     v.y = 0;
     v.z = 0;
     MTX_MultVec43(&v, &m, &mShotNodeOffsets[a]);
-    mShotNodeOffsets[a].func_ov128_020c0abc_inline(mPos);
+    func_ov128_020c0abc_inline(mShotNodeOffsets[a], mPos);
 }
 
 void Chorotank::RefreshNodeOffsetPosition() {
@@ -1848,7 +1848,7 @@ s32 Chorotank::DrawObject() {
         mTireModel.DrawWithScale(&mScale);
     }
     mTireModel.TryGetNodePosition(2, &mTirePos);
-    mTirePos.func_ov128_020c0abc_inline(mPos);
+    func_ov128_020c0abc_inline(mTirePos, mPos);
     mTireBounds.mLeft = mTirePos.x - mTireHalfSize.mX;
     mTireBounds.mTop = mTirePos.y + mTireHalfSize.mY;
     mTireBounds.mRight = mTirePos.x + mTireHalfSize.mX;
@@ -1875,7 +1875,7 @@ s32 Chorotank::DrawObject() {
                 mBodyModels[i].DrawWithScale(&mScale);
             }
             mBodyModels[i].TryGetNodePosition(0, mBodyPos + i);
-            mBodyPos[i].func_ov128_020c0abc_inline(mPos);
+            func_ov128_020c0abc_inline(mBodyPos[i], mPos);
             mBodyColliderBounds[i].mLeft = mBodyPos[i].x - mBodyColliderHalfSizes[i].mX;
             mBodyColliderBounds[i].mTop = mBodyPos[i].y + mBodyColliderHalfSizes[i].mY;
             mBodyColliderBounds[i].mRight = mBodyPos[i].x + mBodyColliderHalfSizes[i].mX;

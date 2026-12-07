@@ -78,7 +78,7 @@ void UnkStruct_02146ebc::func_ov049_02146ff8() {
 }
 
 void UnkStruct_02146ebc::func_ov049_02146ebc(Vector *a, s32 b, s32 c) {
-    a->SetTranslateScaleAndAttr(&gDrawScale);
+    SetTranslateScaleAndAttr(*a, &gDrawScale);
     u32 v1 = (u16) (b << 8 >> 16) << 16;
     s32 v2 = c << 10 >> 16;
     u32 v3 = (u16) v2 << 16;
@@ -131,7 +131,7 @@ void UnkStruct_ov049_02146c60::func_ov049_02146e04(s32 a, s32 b) {
 }
 
 void UnkStruct_ov049_02146c60::func_ov049_02146c60(Vector *a) {
-    a->SetTranslateScaleAndAttr(&gDrawScale);
+    SetTranslateScaleAndAttr(*a, &gDrawScale);
     SetTexImageParamAndPlttBase(&mUnk_08);
     reg_G3_BEGIN_VTXS = 1;
     s16 v4 = mUnk_14;

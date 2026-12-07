@@ -396,11 +396,11 @@ s32 UnkStruct_021087ac::DrawObject() {
     }
     Vector lightVector(0, 0, -4088);
     if (GetTeamOfPlayer(data_020887f0) != 0) {
-        lightVector.RotateYZ(0x2000);
-        lightVector.RotateXZ(0x1000);
+        RotateYZ(lightVector, 0x2000);
+        RotateXZ(lightVector, 0x1000);
     } else {
-        lightVector.RotateYZ(-0x2000);
-        lightVector.RotateXZ(-0x1000);
+        RotateYZ(lightVector, -0x2000);
+        RotateXZ(lightVector, -0x1000);
     }
     NNS_G3dGlbLightVector(0, lightVector.x, lightVector.y, lightVector.z);
     NNS_G3dGlbLightColor(0, 0x7fff);
@@ -523,15 +523,15 @@ void AddTeamScore(s32 playerIndex, s32 amount) {
     OFFSET_PTR(TeamScore, gLiveScene, 0x27e0)[GetTeamOfPlayer(playerIndex)].mScore += amount;
 }
 
-void Vector::StartBurstAtPos() {
+void StartBurstAtPos(Vector &a) {
     u32 firstBurstId;
     {
-        Vector v2(x, y, z);
+        Vector v2(a.x, a.y, a.z);
         firstBurstId = func_02022890(0, 4, v2, 0, 0, 0, 0);
     }
     u32 secondBurstId;
     {
-        Vector v4(x, y, z);
+        Vector v4(a.x, a.y, a.z);
         secondBurstId = func_02022890(0, 5, v4, 0, 0, 0, 0);
     }
     ParticleEmitter *firstBurstPtr = func_02022a04(firstBurstId);
@@ -833,7 +833,7 @@ void Thrower::AdvanceThrowThenEnterReadyOrRun() {
         ConvertWorldToTeamPoint(data_020887f0, &mPos, &screenPoint);
         func_ov130_021232a8(176);
         func_ov130_02123270(soundId, screenPoint.mPosX << 12);
-        mPos.AddMissile(&mAimPos, mPlayerIndex);
+        AddMissile(mPos, &mAimPos, mPlayerIndex);
         ApproachTargetValue(&mAmmoCount, 0, 1);
     }
     if (mBodyModel.mUnk_90.func_0201fe34() != 0) {
@@ -876,7 +876,7 @@ void Thrower::EnterStruckState() {
     mAimMarkerSequence.mUnk_32 = 0;
     mBodyModel.func_ov130_02124ca8(gStruckAnmFile.mData, 0, 4, 0x40000000, 0x800, 0);
     mBlinkRemaining = 90;
-    mPos.StartBurstAtPos();
+    StartBurstAtPos(mPos);
     func_ov130_02123270(0x158, screenPoint.mPosX << 12);
     func_ov130_021232a8(175);
     mHandlerFunc = &Thrower::AdvanceStruckThenEnterReadyOrRun;
@@ -951,7 +951,7 @@ BOOL Thrower::TryContactMissile(Missile *missilePtr) {
     }
     Vector offset = ComputeVectorDifference(&missilePtr->mPos, &mPos);
     offset.z = 0;
-    if (offset.func_02043e30_inline() >= 0x14000) {
+    if (func_02043e30_inline(offset) >= 0x14000) {
         return 0;
     }
     ScreenPoint screenPoint;
@@ -1139,12 +1139,12 @@ void UpdatePlayers() {
         for (s32 j = i + 1; j < 4; j++) {
             if (GetTeamOfPlayer(i) == GetTeamOfPlayer(j)) {
                 Vector offset = ComputeVectorDifference(&firstThrowerPtr->mPos, &otherThrowerPtr->mPos);
-                s32 distance = offset.func_02043e30_inline();
+                s32 distance = func_02043e30_inline(offset);
                 if (distance < 0x10000) {
                     s32 pushAmount = (0x10000 - distance) >> 1;
                     if (offset.TryNormalize() != 0) {
                         offset.MultiplyInPlace(pushAmount);
-                        firstThrowerPtr->mPos.func_ov000_020a0aac_inline(offset);
+                        func_ov000_020a0aac_inline(firstThrowerPtr->mPos, offset);
                         func_ov129_0210a924_inline(&otherThrowerPtr->mPos, offset);
                     }
                 }
@@ -1206,7 +1206,7 @@ void Missile::Start(Vector *startPosPtr, Vector *targetPosPtr, s32 playerIndex) 
     mFramesRemaining = 120;
     mPlayerIndex = playerIndex;
     mPos.z += 0x8000;
-    mPos.func_ov000_020a0aac_inline(mVelocity.ComputeMultiplied(0x4000));
+    func_ov000_020a0aac_inline(mPos, mVelocity.ComputeMultiplied(0x4000));
 }
 
 BOOL Missile::TryContactTargets() {
@@ -1224,7 +1224,7 @@ void Missile::UpdateFlightAndContacts() {
     if (ApproachTargetValue(&mFramesRemaining, 0, 1) != 0 || TryContactTargets() != 0) {
         mIsActive = 0;
     }
-    mPos.func_ov000_020a0aac_inline(mVelocity);
+    func_ov000_020a0aac_inline(mPos, mVelocity);
     ApproachTargetValue(&mTrailLength, 0xc000, 0xc00);
 }
 
@@ -1299,11 +1299,11 @@ void Missile::DrawModelAndTail() {
     NNS_G3dGeFlushBuffer();
 }
 
-void Vector::AddMissile(Vector *targetPosPtr, s32 playerIndex) {
+void AddMissile(Vector &a, Vector *targetPosPtr, s32 playerIndex) {
     Missile *missilePtr = gMissiles;
     for (s32 i = 0; i < gMissileCount; i++) {
         if (missilePtr->mIsActive == 0) {
-            missilePtr->Start(this, targetPosPtr, playerIndex);
+            missilePtr->Start(&a, targetPosPtr, playerIndex);
             return;
         }
         missilePtr++;
@@ -1374,7 +1374,7 @@ BOOL Supply::TryContactMissile(Missile *missilePtr) {
     }
     Vector offset = ComputeVectorDifference(&missilePtr->mPos, &mPos);
     offset.z = 0;
-    if (offset.func_02043e30_inline() >= 0x16000) {
+    if (func_02043e30_inline(offset) >= 0x16000) {
         return 0;
     }
     ScreenPoint screenPoint;
@@ -1417,7 +1417,7 @@ void Supply::AdvanceTouchNearThenEnterBurst() {
         touchPoint.mPosY = data_0208b4c8[i].mY;
         ConvertTeamPointToWorld(i, &touchPoint, &touchWorldPos);
         Vector offset = ComputeVectorDifference(&touchWorldPos, &mPos);
-        if (offset.func_02043e30_inline() < 0xa000) {
+        if (func_02043e30_inline(offset) < 0xa000) {
             EnterBurstState();
         } else {
             if (GetTeamOfPlayer(i) != 0) {
@@ -1425,7 +1425,7 @@ void Supply::AdvanceTouchNearThenEnterBurst() {
             } else {
                 offset.y -= 0x10000;
             }
-            if (offset.func_02043e30_inline() < 0x8000) {
+            if (func_02043e30_inline(offset) < 0x8000) {
                 EnterBurstState();
             }
         }
@@ -1444,7 +1444,7 @@ void Supply::EnterBurstState() {
         soundPan = 108;
     }
     mSequence.mUnk_31 = 1;
-    mPos.StartBurstAtPos();
+    StartBurstAtPos(mPos);
     func_ov130_02123314(1, 174, 4, 0, 0, soundPan);
     mIsHintShown = 0;
     mHandlerFunc = &Supply::func_ov129_02109bf4;
@@ -1484,7 +1484,7 @@ void Supply::EnterScaleDownState() {
     mScale.mY = 0x10000;
     mSequence.func_ov130_02125760(0);
     mSequence.mUnk_31 = 0;
-    mPos.StartBurstAtPos();
+    StartBurstAtPos(mPos);
     func_ov130_02123314(1, 178, 4, 0, 0, soundPan);
     mIsHintShown = 0;
     mCounter = 0;
@@ -1509,7 +1509,7 @@ void Supply::AdvanceScaleDownThenEnterReady() {
         EnterReadyState();
     } else {
         if (ApproachTargetValue(&mCounter, 16, 1) != 0) {
-            mPos.StartBurstAtPos();
+            StartBurstAtPos(mPos);
             mCounter = 0;
         }
     }
@@ -1684,7 +1684,7 @@ void Thrower::ResolveSupplyContacts() {
                 if (distance < 0x18000) {
                     if (v2Ref.TryNormalize() != 0) {
                         v2Ref.MultiplyInPlace(0x18000 - distance);
-                        m260Ref.func_ov000_020a0aac_inline(offset);
+                        func_ov000_020a0aac_inline(m260Ref, offset);
                     }
                 }
             } else if (supplyPtr->mHandlerFunc == &Supply::func_ov129_02109bf4) {

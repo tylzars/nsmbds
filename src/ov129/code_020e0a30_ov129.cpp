@@ -550,15 +550,15 @@ void UnkStruct_020e0b50::InitAtAlternatingSide(s32 chainIndex) {
     for (s32 i = 1; i < 5; i++) {
         s32 j = i - 1;
         PlaneVector linkVector(0, (16 + i * 2) << 12);
-        linkVector.Rotate((s16) (mSegmentAngle[j] + 8192));
+        Rotate(linkVector, (s16) (mSegmentAngle[j] + 8192));
         mSegmentAngle[i] = mSegmentAngle[j] + 8192;
-        func_ov129_020e2288_inline(&mSegmentPos[i], mSegmentPos[j].ComputeSum(&linkVector.mX));
+        func_ov129_020e2288_inline(&mSegmentPos[i], ComputeSum(mSegmentPos[j], &linkVector.mX));
     }
     RefreshSegmentsFromAnchor();
     PlaneVector headOffset(0, -65536);
     mSegmentAngle[0] = mTargetAngle - 8192;
-    headOffset.Rotate(mSegmentAngle[0]);
-    func_ov129_020e2288_inline(&mSegmentPos[0], mSegmentPos[1].ComputeSum(&headOffset.mX));
+    Rotate(headOffset, mSegmentAngle[0]);
+    func_ov129_020e2288_inline(&mSegmentPos[0], ComputeSum(mSegmentPos[1], &headOffset.mX));
     mHandlerFunc = data_ov129_02119dac_inline();
     mMoveHandlerFunc = mHandlerFunc;
 }
@@ -746,14 +746,14 @@ void UnkStruct_020e0b50::RefreshSegmentsFromAnchor() {
                 linkAngle = previousAngle + 8192;
             }
             mSegmentAngle[i] = linkAngle;
-            linkVector.Rotate(bendOverflow - (linkAngle - mSegmentAngle[i]));
+            Rotate(linkVector, bendOverflow - (linkAngle - mSegmentAngle[i]));
         }
-        func_ov129_020e2288_inline(&mSegmentPos[i], (&mSegmentPos[0] + j)->ComputeSum(&linkVector.mX));
+        func_ov129_020e2288_inline(&mSegmentPos[i], ComputeSum(*(&mSegmentPos[0] + j), &linkVector.mX));
     }
     PlaneVector headOffset(0, -65536);
     mSegmentAngle[0] = mSegmentAngle[1] + (((mSegmentAngle[1] - mSegmentAngle[2]) << 14) >> 16);
-    headOffset.Rotate(mSegmentAngle[0]);
-    func_ov129_020e2288_inline(&mSegmentPos[0], ((PlaneVector *) &mSegmentPos[0] + 1)->ComputeSum(&headOffset.mX));
+    Rotate(headOffset, mSegmentAngle[0]);
+    func_ov129_020e2288_inline(&mSegmentPos[0], ComputeSum(*((PlaneVector *) &mSegmentPos[0] + 1), &headOffset.mX));
 }
 
 void UnkStruct_020e0b50::RefreshSegmentsFromTail() {
@@ -773,13 +773,13 @@ void UnkStruct_020e0b50::RefreshSegmentsFromTail() {
                 bendOverflow = angleDifference + 8192;
                 linkAngle = previousAngle + 8192;
             }
-            linkVector.Rotate(bendOverflow - (linkAngle - mSegmentAngle[i]));
+            Rotate(linkVector, bendOverflow - (linkAngle - mSegmentAngle[i]));
         }
         func_ov129_020e2288_inline(&mSegmentPos[j], ComputePairDifference(&mSegmentPos[i], &linkVector.mX));
     }
     PlaneVector headOffset(0, -65536);
-    headOffset.Rotate(mSegmentAngle[0]);
-    func_ov129_020e2288_inline(&mSegmentPos[0], ((PlaneVector *) &mSegmentPos[0] + 1)->ComputeSum(&headOffset.mX));
+    Rotate(headOffset, mSegmentAngle[0]);
+    func_ov129_020e2288_inline(&mSegmentPos[0], ComputeSum(*((PlaneVector *) &mSegmentPos[0] + 1), &headOffset.mX));
 }
 
 void UnkStruct_020e0b50::UpdateSegmentAngles() {
@@ -807,16 +807,16 @@ void UnkStruct_020e0b50::UpdateSegmentAngles() {
             func_02043604(&mSegmentAngle[i], linkAngle, 2, 256);
             settledAngle = mSegmentAngle[i];
             settledAngle = (s16) settledAngle;
-            linkVector.Rotate(bendOverflow - (linkAngle - settledAngle));
+            Rotate(linkVector, bendOverflow - (linkAngle - settledAngle));
         }
-        func_ov129_020e2288_inline(&mSegmentPos[i], ((&mSegmentPos[j]))->ComputeSum(&linkVector.mX));
+        func_ov129_020e2288_inline(&mSegmentPos[i], ComputeSum(*((&mSegmentPos[j])), &linkVector.mX));
     }
 
     s16 targetDifference = mTargetAngle - mSegmentAngle[1];
     PlaneVector headOffset(0, -65536);
     func_02043604(&mSegmentAngle[0], (s16) (mSegmentAngle[1] + targetDifference), 8, 256);
-    headOffset.Rotate(mSegmentAngle[0]);
-    func_ov129_020e2288_inline(&mSegmentPos[0], ((PlaneVector *) (&mSegmentPos[0]) + 1)->ComputeSum(&headOffset.mX));
+    Rotate(headOffset, mSegmentAngle[0]);
+    func_ov129_020e2288_inline(&mSegmentPos[0], ComputeSum(*((PlaneVector *) (&mSegmentPos[0]) + 1), &headOffset.mX));
 }
 
 u16 data_ov129_02121edc;
@@ -1017,7 +1017,7 @@ void UnkStruct_020e0b50::UpdateSpeedAndHandlerFunc() {
         }
         ApproachTargetValue(&mSpeed, mTargetSpeed, speedPerCall);
         PlaneVector pushVector(0, -mSpeed);
-        pushVector.Rotate(mSegmentAngle[1]);
+        Rotate(pushVector, mSegmentAngle[1]);
         mSegmentPos[1].mX += pushVector.mX;
         mSegmentPos[1].mY += pushVector.mY;
         if (mIsReacting != 0) {
@@ -1090,9 +1090,9 @@ void UnkStruct_020e0b50::AdvanceHeadAngleAndBlink() {
     } else {
         PlaneVector headOffset(0, -65536);
         func_020433f8(mSegmentAngle, mTargetAngle - 4096, 1024);
-        headOffset.Rotate(mSegmentAngle[0]);
+        Rotate(headOffset, mSegmentAngle[0]);
         {
-            PlaneVector headPos = mSegmentPos[1].ComputeSum(&headOffset.mX);
+            PlaneVector headPos = ComputeSum(mSegmentPos[1], &headOffset.mX);
             mSegmentPos[0].mX = headPos.mX;
             mSegmentPos[0].mY = headPos.mY;
         }
@@ -1153,7 +1153,7 @@ void UnkStruct_020e0b50::DrawSegments() {
         PlaneVector segmentPos(mSegmentPos[i]);
         PlaneVector waveOffset(0, 4096);
         s16 waveAngle = mWaveAngle - i * 6144;
-        waveOffset.Rotate(segmentAngle);
+        Rotate(waveOffset, segmentAngle);
         if (mIsStiff == 0) {
             if (i == 0) {
                 segmentAngle += (s16) (data_02080304[((u16) waveAngle >> 4) * 2] >> 1);
@@ -1176,7 +1176,7 @@ void UnkStruct_020e0b50::DrawSegments() {
             if (mIsStiff != 0 && mUnk_5c > 0) {
                 puffImageIndex = (12288 - mUnk_5c) >> 12;
                 PlaneVector puffPos(8192, -98304);
-                puffPos.Rotate(segmentAngle);
+                Rotate(puffPos, segmentAngle);
                 puffPos.mX += segmentPos.mX;
                 puffPos.mY += segmentPos.mY;
                 s32 puffScale =
@@ -1191,7 +1191,7 @@ void UnkStruct_020e0b50::DrawSegments() {
                         puffPos.mY -= (48 - mReactionStartTimer) * 1536;
                         cloudImageIndex = 1;
                     }
-                    puffPos.Rotate(segmentAngle);
+                    Rotate(puffPos, segmentAngle);
                     puffPos.mX += segmentPos.mX;
                     puffPos.mY += segmentPos.mY;
                     AddOamEntryWithScaleAndAngle(1, data_ov127_020b3ee4[cloudImageIndex], puffPos.mX >> 12,
@@ -1219,7 +1219,7 @@ void UnkStruct_020e0b50::DrawSegmentsInRow() {
         PlaneVector segmentPos(rowPositions[i].mX, rowPositions[i].mY);
         PlaneVector waveOffset(0, 4096);
         s16 waveAngle = mWaveAngle - i * 6144;
-        waveOffset.Rotate(segmentAngle);
+        Rotate(waveOffset, segmentAngle);
         if (mIsStiff == 0) {
             if (i == 0) {
                 segmentAngle += (s16) (data_02080304[((u16) waveAngle >> 4) * 2] >> 1);
@@ -1237,7 +1237,7 @@ void UnkStruct_020e0b50::DrawSegmentsInRow() {
                                      4096, (u16) segmentAngle);
         if (i == 0 && mIsStiff != 0 && IsTouchable()) {
             PlaneVector puffPos(8192, -98304);
-            puffPos.Rotate(segmentAngle);
+            Rotate(puffPos, segmentAngle);
             puffPos.mX += segmentPos.mX;
             puffPos.mY += segmentPos.mY;
             s32 puffScale = FX_Inv((data_02080304[((u16) waveAngle >> 4) * 2] >> 2) + 3072);

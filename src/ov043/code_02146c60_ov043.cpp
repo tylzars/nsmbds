@@ -160,7 +160,7 @@ s32 UnkStruct_02148b1c::TryInitOnCreate() {
 
 BOOL UnkStruct_02148b1c::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
-    mPos.UpdateSlotPositionsAndZoom(1, mContainingRectId);
+    UpdateSlotPositionsAndZoom(mPos, 1, mContainingRectId);
     return 1;
 }
 
@@ -179,7 +179,7 @@ BOOL UnkStruct_02148b1c::func_ov043_02147598(s32 a) {
             u16 v2 = ((Unk0209bf10B *) FindNextObjectOfKind(0x109, 0))->mUnk_33c;
             Vector v3(mUnk_9b4);
             v3.z = 0x80000;
-            ((Unk0209bf10B *) v3.CreateKoopaJrObject())->mUnk_33c = v2;
+            ((Unk0209bf10B *) CreateKoopaJrObject(v3))->mUnk_33c = v2;
             RequestEnd();
             data_ov000_020ca8d0 = data_ov000_020ca8d0 & ~0x8000;
         }

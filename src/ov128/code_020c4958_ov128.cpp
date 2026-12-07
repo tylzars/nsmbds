@@ -281,7 +281,7 @@ s32 UnkStruct_020c8224::AdvanceOnExecute() {
                     if (mParticles[f].mIsActive != 0) {
                         mParticles[f].mPos.mX += mParticles[f].mVelocity.mX;
                         mParticles[f].mPos.mY += mParticles[f].mVelocity.mY;
-                        s32 g = (s64) (mParticles[f].mVelocity.ComputeLength() * 7 / 8);
+                        s32 g = (s64) (ComputeLength(mParticles[f].mVelocity) * 7 / 8);
                         if (mParticles[f].mVelocity.TryNormalize()) {
                             mParticles[f].mVelocity.MultiplyInPlace(g);
                         }
@@ -923,7 +923,7 @@ BOOL UnkStruct_020c8224::TryStepToken(s32 tokenIndex, s32 direction) {
 BOOL UnkStruct_020c8224::DoesLineTouchInk(PlaneVector *a, PlaneVector *b) {
     mProbeTouchedInk = 0;
     mIsProbingLine = 1;
-    mLastProbePoint.func_ov000_020a8de8_inline(a->mX, a->mY);
+    func_ov000_020a8de8_inline(mLastProbePoint, a->mX, a->mY);
     DrawLine(a->mX, a->mY, b->mX, b->mY, mUnk_36e8, 1);
     mIsProbingLine = 0;
     return mProbeTouchedInk;

@@ -100,7 +100,7 @@ s32 OrthographicCamera::AdvanceOnExecute() {
     w.x = w.x + v.x;
     w.y = w.y + v.y;
     w.z = w.z + v.z;
-    mCamPos.func_ov010_02105640_inline(w.x, w.y, w.z);
+    func_ov010_02105640_inline(mCamPos, w.x, w.y, w.z);
     return 1;
 }
 

@@ -386,7 +386,7 @@ BOOL Pukupuku::func_ov025_0213df5c() {
             v9.z = 0;
             v9 = func_ov000_02098814(v9);
             v9.MultiplyInPlace(0xc00);
-            mVelocity.func_ov010_02105640_inline(v9.x, v9.y, 0);
+            func_ov010_02105640_inline(mVelocity, v9.x, v9.y, 0);
             AdvancePosByVelocity();
             PlaneVector v12;
             s32 v14 = v8.x - mPos.x;

@@ -152,19 +152,19 @@ BOOL AddSlotProjectile(s8 kind, Vector *pos, u8 direction) {
     return AddProjectileToPool(kind, pos, direction, &unusedPos);
 }
 
-BOOL Vector::AddDiagonalProjectile(u8 direction, Vector *unusedPos) {
+BOOL AddDiagonalProjectile(Vector &a, u8 direction, Vector *unusedPos) {
     if (gProjectileCounts[2] >= 12) {
         return 0;
     }
-    return AddProjectileToPool(2, this, direction, unusedPos);
+    return AddProjectileToPool(2, &a, direction, unusedPos);
 }
 
-BOOL Vector::AddKindThreeProjectile(u8 direction) {
+BOOL AddKindThreeProjectile(Vector &a, u8 direction) {
     if (gProjectileCounts[2] >= 12) {
         return 0;
     }
     Vector unusedPos(0x1e99, 0x1e99, 0x1e99);
-    return AddProjectileToPool(3, this, direction, &unusedPos);
+    return AddProjectileToPool(3, &a, direction, &unusedPos);
 }
 
 Projectile::Projectile() {
@@ -282,7 +282,7 @@ BOOL Projectile::AdvanceSlotKind() {
         contact->SetupFromPointers(&mPos, &mVelocity, &mKind, &data_ov010_0212189c, &data_ov010_021218a8,
                                    &data_ov010_021218b4, placement, 0);
         UpdateTileDrawBits(&mPos);
-        if (mPos.func_ov000_0209c590(&mPrevPos, 1, 1) == 2) {
+        if (func_ov000_0209c590(mPos, &mPrevPos, 1, 1) == 2) {
             StartSoundId(0x125, &mPos);
             CreateEmittersAndRemove();
             return 1;
@@ -488,7 +488,7 @@ BOOL Projectile::AdvanceDiagonal() {
             return 1;
         }
         VEC_Add(func_ov010_020e2a3c_inline3(&mPos), &mVelocity, func_ov010_020e2a3c_inline3(&mPos));
-        if (mPos.func_ov000_0209c590(&mPrevPos, 1, 1) == 2) {
+        if (func_ov000_0209c590(mPos, &mPrevPos, 1, 1) == 2) {
             StartSoundId(0x125, &mPos);
             CreateEmittersAndRemove();
             return 1;
@@ -557,7 +557,7 @@ BOOL Projectile::AdvanceKindThree() {
         gProjectilePlacements[mPoolIndex].func_0201d954(0);
         contact->SetupFromPointers(&mPos, &mVelocity, &mKind, &data_ov010_0212189c, &data_ov010_021218a8,
                                    &data_ov010_021218b4, &gProjectilePlacements[mPoolIndex], 0);
-        if (mPos.func_ov000_0209c590(&mPrevPos, 1, 1) == 2) {
+        if (func_ov000_0209c590(mPos, &mPrevPos, 1, 1) == 2) {
             StartSoundId(0x125, &mPos);
             CreateEmittersAndRemove();
             return 1;

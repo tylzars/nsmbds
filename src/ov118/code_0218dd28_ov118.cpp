@@ -346,7 +346,7 @@ SlotPlayer *WTurntable::FindKind1Object(s32 *outValue) {
                 Vector v4 = *v5;
                 v3.mX = v4.x - mPos.x;
                 v3.mY = v4.y - mPos.y;
-                *outValue = v3.ComputeLength();
+                *outValue = ComputeLength(v3);
             }
             return object;
         }

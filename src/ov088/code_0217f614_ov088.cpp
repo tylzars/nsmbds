@@ -404,7 +404,7 @@ void ReactiveObject::func_ov088_0217f734() {
             TryUnlinkObject(v3, this);
         }
     }
-    v1.func_ov000_020a0aac_inline(v2);
+    func_ov000_020a0aac_inline(v1, v2);
     func_02022220(v1);
     StartSoundId(0x70, &v1);
     RequestEndAndAdjustEntry(1);

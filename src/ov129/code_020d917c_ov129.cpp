@@ -872,7 +872,7 @@ void UnkStruct_020d9314::DrawAtOffset(PlaneVector *offsetPos) {
     if (mIsBlinking != 0 && (data_0208b668 & 8) != 0) {
         return;
     }
-    PlaneVector drawPos = mPos.ComputeSum(&offsetPos->mX);
+    PlaneVector drawPos = ComputeSum(mPos, &offsetPos->mX);
     s32 drawLeft = drawPos.mX >> 12;
     s32 drawTop = (drawPos.mY >> 12) + 24;
     s32 imageSlot = 0;
@@ -956,7 +956,7 @@ void UnkStruct_020d977c::InitForPlayerWithAmount(s32 a, s32 playerIndex) {
 }
 
 PlaneVector UnkStruct_020d977c::GetAmountPos() {
-    return mAmountPos.ComputeSum(&mOffsetPos.mX);
+    return ComputeSum(mAmountPos, &mOffsetPos.mX);
 }
 
 PlaneVector UnkStruct_020d977c::GetTouchPos() {
@@ -968,11 +968,11 @@ PlaneVector UnkStruct_020d977c::GetTouchPos() {
 }
 
 PlaneVector UnkStruct_020d977c::GetTallyPos() {
-    return mTallyPos.ComputeSum(&mOffsetPos.mX);
+    return ComputeSum(mTallyPos, &mOffsetPos.mX);
 }
 
 PlaneVector UnkStruct_020d977c::GetMarkerPos() {
-    return mMarkerPos.ComputeSum(&mOffsetPos.mX);
+    return ComputeSum(mMarkerPos, &mOffsetPos.mX);
 }
 
 void UnkStruct_020d977c::GiveUpWithTally(s32 a) {
@@ -1008,7 +1008,7 @@ BOOL AdvanceTallyPayoutAndIsDone(UnkStruct_020d977c *counters, s16 *payoutTimer,
             if ((data_02088854[j] & 2) != 0 && data_ov129_021219b8[j] != 0) {
                 tallyCounter->RemoveFromTally(1);
                 PlaneVector tallyPos = tallyCounter->GetTallyPos();
-                tallyPos.StartTokenToAmount(j, 1, tallyCounter->mLayer);
+                StartTokenToAmount(tallyPos, j, 1, tallyCounter->mLayer);
                 hasMoved = 1;
             }
         }
@@ -1033,7 +1033,7 @@ void UnkStruct_020d977c::StartOffsetMoveToPos(PlaneVector *targetPos) {
         mLayer = -1;
     }
     mTargetOffsetPos = ComputePairDifference(targetPos, &mMarkerPos.mX);
-    mSpeedPerCall = (ComputePairDifference(&mOffsetPos, &mTargetOffsetPos.mX)).ComputeLength();
+    mSpeedPerCall = ComputeLength((ComputePairDifference(&mOffsetPos, &mTargetOffsetPos.mX)));
     mSpeedPerCall = mSpeedPerCall / 32;
 }
 

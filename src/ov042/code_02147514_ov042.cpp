@@ -347,8 +347,8 @@ BOOL UnkStruct_02151d88::AdvanceDefeatedFlightState() {
         if (mMiddlePartVelocity.y <= -0x4000) {
             mMiddlePartVelocity.y = -0x4000;
         }
-        mTopPartPos.func_ov000_020a0aac_inline(mTopPartVelocity);
-        mMiddlePartPos.func_ov000_020a0aac_inline(mMiddlePartVelocity);
+        func_ov000_020a0aac_inline(mTopPartPos, mTopPartVelocity);
+        func_ov000_020a0aac_inline(mMiddlePartPos, mMiddlePartVelocity);
         mPos.x = mTopPartPos.x;
         mPos.y = mTopPartPos.y;
         if (mSegmentCount != 0) {
@@ -368,7 +368,7 @@ BOOL UnkStruct_02151d88::AdvanceDefeatedFlightState() {
                 if (mSegmentVelocity[i].y <= -0x4000) {
                     mSegmentVelocity[i].y = -0x4000;
                 }
-                mSegmentPos[i].func_ov000_020a0aac_inline(mSegmentVelocity[i]);
+                func_ov000_020a0aac_inline(mSegmentPos[i], mSegmentVelocity[i]);
             }
         }
         if (mEndTimer != 0) {

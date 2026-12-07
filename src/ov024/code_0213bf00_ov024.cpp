@@ -141,7 +141,7 @@ void Karon::ReactToGroundPoundDive() {
         v1->mUnk_7b7 = 8;
     }
     AddScoreAtOffsetUnlessTwoSlots(v1->mUnk_7b7, 0, 0x18000, v1->mOwnerSlot);
-    a.func_ov000_020a0aac_inline(v2);
+    func_ov000_020a0aac_inline(a, v2);
     StartSoundId(0x70, &a);
     mSavedFuncEntry = mCurrentFuncEntry;
     if (mUnk_6ba == 0) {

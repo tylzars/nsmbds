@@ -561,14 +561,14 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
                 v5.mY = ((v7 - mTouchPos.mY) << 12) / 296;
                 mTouchPos.mX = v6;
                 mTouchPos.mY = v7;
-                if (v5.ComputeLength() >= 1024) {
+                if (ComputeLength(v5) >= 1024) {
                     v5.mX = 0;
                     v5.mY = 0;
                 }
                 s16 v8 = func_02043b6c(mVelocity.mY, mVelocity.mX);
-                v5.Rotate((s16) -v8);
+                Rotate(v5, (s16) -v8);
                 v5.mY *= 4;
-                v5.Rotate(v8);
+                Rotate(v5, v8);
                 if (mVelocity.mY >= 0) {
                     if (v5.mY > 0) {
                         v5.mY = 0;
@@ -584,7 +584,7 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
                 mVelocity.mY += v5.mY;
             }
             if (mVelocity.mX != 0 || mVelocity.mY != 0) {
-                if (mVelocity.ComputeLength() >= 0x8000) {
+                if (ComputeLength(mVelocity) >= 0x8000) {
                     if (mVelocity.TryNormalize() != 0) {
                         mVelocity.MultiplyInPlace(0x8000);
                     }
@@ -607,7 +607,7 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
             if (mRadius >= 0x37000) {
                 mRadius = 0x37000;
             }
-            if ((ComputePairDifference(&mPos, &mLastSoundPos.mX)).ComputeLength() >= 0x30000) {
+            if (ComputeLength((ComputePairDifference(&mPos, &mLastSoundPos.mX))) >= 0x30000) {
                 mLastSoundPos.mX = mPos.mX;
                 mLastSoundPos.mY = mPos.mY;
                 if (mRadius < 0x10000) {
@@ -628,10 +628,10 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
             if (mScrollPos.mY >= maxScrollY) {
                 mScrollPos.mY = maxScrollY;
             }
-            if (mVelocity.ComputeLength() >= 16) {
-                mRotation.mAngleX += (u16) (mVelocity.ComputeLength() * 10000 / mRadius);
+            if (ComputeLength(mVelocity) >= 16) {
+                mRotation.mAngleX += (u16) (ComputeLength(mVelocity) * 10000 / mRadius);
                 u16 v11 = func_02043b6c(mVelocity.mX, mVelocity.mY);
-                func_020433f8(&mRotation.mAngleZ, v11, mVelocity.ComputeLength() / 16);
+                func_020433f8(&mRotation.mAngleZ, v11, ComputeLength(mVelocity) / 16);
             }
             if (mAllPointsBlocked == 1 || mFramesRemaining <= 0) {
                 mIsFailed = 1;
@@ -680,7 +680,7 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
             }
             ResolveContacts();
             if (mVelocity.mX != 0 || mVelocity.mY != 0) {
-                s32 v13 = mVelocity.ComputeLength();
+                s32 v13 = ComputeLength(mVelocity);
                 if (mPos.mY < 0xc0000) {
                     v13 -= 128;
                 }
@@ -698,8 +698,8 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
             } else {
                 mMainOnBottom = 1;
             }
-            if (mVelocity.ComputeLength() >= 16) {
-                mRotation.mAngleX += (s16) (mVelocity.ComputeLength() * 10000 / mRadius);
+            if (ComputeLength(mVelocity) >= 16) {
+                mRotation.mAngleX += (s16) (ComputeLength(mVelocity) * 10000 / mRadius);
                 mRotation.mAngleZ = func_02043b6c(mVelocity.mX, mVelocity.mY);
             }
             mScrollPos.mY = mPos.mY - 0x190000;
@@ -717,7 +717,7 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
         case 4:
             if (mEndFrames < 60) {
                 if (mVelocity.mX != 0 || mVelocity.mY != 0) {
-                    s32 v14 = mVelocity.ComputeLength() + 256;
+                    s32 v14 = ComputeLength(mVelocity) + 256;
                     if (v14 >= 0x8000) {
                         v14 = 0x8000;
                     }
@@ -758,8 +758,8 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
                     mState = 5;
                 }
             }
-            if (mVelocity.ComputeLength() >= 16) {
-                mRotation.mAngleX += (s16) (mVelocity.ComputeLength() * 10000 / mRadius);
+            if (ComputeLength(mVelocity) >= 16) {
+                mRotation.mAngleX += (s16) (ComputeLength(mVelocity) * 10000 / mRadius);
                 mRotation.mAngleZ = func_02043b6c(mVelocity.mX, mVelocity.mY);
             }
             break;
@@ -784,7 +784,7 @@ s32 UnkStruct_020ee5b0::DrawObject() {
     DrawEntriesOnBoth(data_ov128_02104230[0], 240, v1 + 34, -1, 0);
     DrawEntriesOnBoth(data_ov128_02104230[1], 240, 96, -1, 0);
     Vector v2(0, 0, -4088);
-    v2.RotateYZ(-8192);
+    RotateYZ(v2, -8192);
     NNS_G3dGlbLightVector(0, v2.x, v2.y, v2.z);
     NNS_G3dGlbLightColor(0, 0x7fff);
     v5 = mRadius;
@@ -1313,14 +1313,14 @@ void UnkStruct_020ee5b0::ResolveContacts() {
             a.mX = 0;
             a.mY = 0;
             a.mY += mRadius;
-            a.Rotate(x);
+            Rotate(a, x);
             a.mX += mPos.mX;
             a.mY += mPos.mY;
             if (IsPointSolid(&PlaneVector(a.mX, a.mY))) {
                 mPointContactNow[i] = 1;
                 mPointContactAny[i] = 1;
                 v3 = 1;
-                if (mVelocity.ComputeLength() >= 0x800) {
+                if (ComputeLength(mVelocity) >= 0x800) {
                     v1 = 1;
                 }
                 b.mX = a.mX;
@@ -1348,15 +1348,15 @@ void UnkStruct_020ee5b0::ResolveContacts() {
             for (s32 i = 0; i < 32; i++) {
                 if (mPointContactNow[i] == 1) {
                     PlaneVector d(0, 0x800);
-                    d.Rotate(y);
+                    Rotate(d, y);
                     c.mX += d.mX;
                     c.mY += d.mY;
                 }
                 y += 0x800;
             }
             c.TryNormalize();
-            if (mVelocity.ComputeLength() < 0x800) {
-                c.MultiplyInPlace(mVelocity.ComputeLength());
+            if (ComputeLength(mVelocity) < 0x800) {
+                c.MultiplyInPlace(ComputeLength(mVelocity));
             } else {
                 c.MultiplyInPlace(0x800);
             }
@@ -1367,7 +1367,7 @@ void UnkStruct_020ee5b0::ResolveContacts() {
             for (s32 i = 0; i < 32; i++) {
                 if (mPointBlocked[i] == 1) {
                     PlaneVector e(0, 0x1000);
-                    e.Rotate(y);
+                    Rotate(e, y);
                     c.mX += e.mX;
                     c.mY += e.mY;
                 } else {
@@ -1385,7 +1385,7 @@ void UnkStruct_020ee5b0::ResolveContacts() {
         k++;
     } while (v3 == 1 && k < 33);
     if (mPieceContact == 1) {
-        s32 r4 = mVelocity.ComputeLength();
+        s32 r4 = ComputeLength(mVelocity);
         mRadius -= r4;
         if (mRadius < 0x4000) {
             mRadius = 0x4000;
@@ -1428,7 +1428,7 @@ void UnkStruct_020ee5b0::ResolveContacts() {
         if (mPointContactAny[i] == 1) {
             h.mX = 0;
             h.mY = 0x1000;
-            h.Rotate((s16) ((i << 16) / 32));
+            Rotate(h, (s16) ((i << 16) / 32));
             g.mX -= h.mX;
             g.mY -= h.mY;
         }
@@ -1700,7 +1700,7 @@ void UnkStruct_020ee5b0::AdvanceParticles() {
                 }
             }
             mParticles[i].mVelocity.z -= 512;
-            mParticles[i].mPos.func_ov000_020a0aac_inline(mParticles[i].mVelocity);
+            func_ov000_020a0aac_inline(mParticles[i].mPos, mParticles[i].mVelocity);
             if (mParticles[i].mVelocity.z < 0 && mParticles[i].mPos.z < 0) {
                 mParticles[i].mIsActive = 0;
                 return;

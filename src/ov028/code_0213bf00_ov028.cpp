@@ -1515,7 +1515,7 @@ BOOL KoopaJr::AdvanceHurtAfterStomp() {
                 }
                 v1->mMoveSpeed = v4;
                 v1->mVelocity.x = v4;
-                v1->mPos.func_ov010_02105640_inline(v3, mPos.y + v2, v5);
+                func_ov010_02105640_inline(v1->mPos, v3, mPos.y + v2, v5);
             }
         }
         if (mHurtTimer != 0) {
@@ -2101,8 +2101,8 @@ s32 KoopaJr::Release() {
     return TRUE;
 }
 
-Process *Vector::CreateKoopaJrObject() {
-    return CreateWithStartValues(0x71, 0x1000000, this, 0, 0, 0);
+Process *CreateKoopaJrObject(Vector &a) {
+    return CreateWithStartValues(0x71, 0x1000000, &a, 0, 0, 0);
 }
 
 Unk021413e4Fn data_ov028_02141590;

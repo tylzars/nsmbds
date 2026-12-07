@@ -1230,7 +1230,7 @@ void TallyRow::StartSlideInFromRight(u8 *orderTable) {
     mPosX = 384;
     mPosY = y;
     y = mPosY;
-    mSlideTarget.func_ov000_020a8de8_inline(0x80000, y << 12);
+    func_ov000_020a8de8_inline(mSlideTarget, 0x80000, y << 12);
     PlaneVector targetPos(mSlideTarget);
     StartEasedMove(&targetPos, 0x10000);
 }

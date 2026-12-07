@@ -67,7 +67,7 @@ void ThreePartQuad::SetupWithFlipBits(s32 flipBits) {
 }
 
 void ThreePartQuad::DrawQuadsOfLength(Vector *drawPos, Vector *origin, s32 length, u16 rotationAngle) {
-    drawPos->SetTranslateScaleRotZTwoSidedAttr(&mScale, rotationAngle);
+    SetTranslateScaleRotZTwoSidedAttr(*drawPos, &mScale, rotationAngle);
     s32 originY = origin->y;
     s32 currentX = origin->x;
     s16 topVertexY = originY >> 6;

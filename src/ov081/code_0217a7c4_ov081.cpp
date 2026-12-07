@@ -129,7 +129,7 @@ BOOL Pakkun::func_ov081_0217b24c(s32 a) {
             v6.x = 0x1e99;
             v6.y = 0x1e99;
             v6.z = 0x1e99;
-            mUnk_570.AddDiagonalProjectile(v7, &v6);
+            AddDiagonalProjectile(mUnk_570, v7, &v6);
         }
         if (mPakkunNsbmdAndNsbca.mUnk_90.func_0201fe34() != 0) {
             SetCurrentFunc(func_ov081_0217b11c_inline(), 0);

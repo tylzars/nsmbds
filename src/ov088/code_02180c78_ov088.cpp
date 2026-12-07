@@ -71,6 +71,6 @@ void Unk0218258cA::func_ov088_02180c9c(s32 a, s32 b) {
 }
 
 void Unk0218258cA::func_ov088_02180c78(Vector *a) {
-    a->SetTranslateScaleAndAttr(&gDrawScale);
+    SetTranslateScaleAndAttr(*a, &gDrawScale);
     func_ov088_02180d2c();
 }

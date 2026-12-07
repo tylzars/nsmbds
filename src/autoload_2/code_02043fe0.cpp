@@ -31,7 +31,7 @@ s32 Vector::ApproachTarget(Vector *target, s32 fraction, s32 maxLength, s32 minL
 
     if (IsNotEqualTo((Vec3 *) &target->x)) {
         offset = ComputeVectorDifference(this, (Vec3 *) &target->x);
-        s32 distance = offset.func_02043e30_inline();
+        s32 distance = func_02043e30_inline(offset);
         if (distance < minLength) {
             x = target->x;
             y = target->y;
@@ -61,7 +61,7 @@ s32 PlaneVector::ApproachTarget(PlaneVector *b, s32 c, s32 d, s32 e) {
 
     if (IsNotEqualTo(&b->mX)) {
         f = ComputePairDifference(this, &b->mX);
-        s32 h = f.ComputeLength();
+        s32 h = ComputeLength(f);
         if (h < e) {
             mX = b->mX;
             mY = b->mY;

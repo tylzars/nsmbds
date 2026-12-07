@@ -337,7 +337,7 @@ s32 UnkStruct_0211baac::DrawObject() {
     lightDirection.x = 0;
     lightDirection.y = 0;
     lightDirection.z = -4088;
-    lightDirection.RotateYZ(-0x4000);
+    RotateYZ(lightDirection, -0x4000);
     reg_G3_LIGHT_VECTOR = ((s16) lightDirection.x >> 3 & 0x3ff) | (((s16) lightDirection.y >> 3 & 0x3ff) << 10) |
                           (((s16) lightDirection.z >> 3 & 0x3ff) << 20);
     reg_G3_LIGHT_COLOR = 0x7fff;
@@ -608,10 +608,10 @@ void FallOutMarker::DrawLiveItem() {
     DrawEntriesOnBoth(data_ov127_020b387c[mImageIndex], (swayedColumn >> 12) + 23, mPos.mY >> 12, -1, -1);
 }
 
-void PlaneVector::StartFallOutMarker(s16 markerIndex) {
+void StartFallOutMarker(PlaneVector &startPos, s16 markerIndex) {
     PlaneVector posCopy;
-    posCopy.mX = mX;
-    posCopy.mY = mY;
+    posCopy.mX = startPos.mX;
+    posCopy.mY = startPos.mY;
     ((UnkStruct_020bba38 *) ((UnkStruct_0211baac *) gLiveScene)->mMarkerPool)
         ->StartFirstFreeSlotAtPos(&posCopy, markerIndex);
 }

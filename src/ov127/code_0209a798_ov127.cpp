@@ -553,10 +553,10 @@ void TouchButton::StartGrowThenPulseWithBurst() {
     UnkStruct_020030d8 center(mPos.mUnk_00 << 12, mPos.mUnk_02 << 12);
     static UnkStruct_020030d8 gravity(0, 0xc0);
     for (i = 0; i < 32; i++) {
-        UnkStruct_020030d8 position = center.ComputeSum(&c.mX);
-        a.Rotate(0x800);
-        c.Rotate(0x800);
-        UnkStruct_020030d8 velocity = b.ComputeSum(&a.mX);
+        UnkStruct_020030d8 position = ComputeSum(center, &c.mX);
+        Rotate(a, 0x800);
+        Rotate(c, 0x800);
+        UnkStruct_020030d8 velocity = ComputeSum(b, &a.mX);
         u32 randomBits = AdvanceRandomState(&data_0208b5e8.mUnk_00) & 0x7fffffff;
         AddToParticlePool(0, ((s32) ((randomBits >> 19) * 60) >> 12) + 90, &position, &velocity, &gravity, 0);
     }
@@ -920,10 +920,10 @@ void TouchButton::StartPulseWithBurst() {
     UnkStruct_020030d8 center(mPos.mUnk_00 << 12, mPos.mUnk_02 << 12);
     static UnkStruct_020030d8 gravity(0, 0xc0);
     for (i = 0; i < 32; i++) {
-        UnkStruct_020030d8 position = center.ComputeSum(&c.mX);
-        a.Rotate(0x800);
-        c.Rotate(0x800);
-        UnkStruct_020030d8 velocity = b.ComputeSum(&a.mX);
+        UnkStruct_020030d8 position = ComputeSum(center, &c.mX);
+        Rotate(a, 0x800);
+        Rotate(c, 0x800);
+        UnkStruct_020030d8 velocity = ComputeSum(b, &a.mX);
         u32 randomBits = AdvanceRandomState(&data_0208b5e8.mUnk_00) & 0x7fffffff;
         AddToParticlePool(0, ((s32) ((randomBits >> 19) * 60) >> 12) + 90, &position, &velocity, &gravity, 0);
     }

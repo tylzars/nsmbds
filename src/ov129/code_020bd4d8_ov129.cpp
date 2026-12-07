@@ -558,7 +558,7 @@ void MultiCharacter::AdvanceHandlerAndMove() {
         mHandlerFunc != &MultiCharacter::AdvanceFallOutThenRestart) {
         ApproachTargetValue(&mVelocity.y, gCharacterMaxFallVelocityY, gCharacterGravity);
     }
-    mPos.func_ov000_020a0aac_inline(mVelocity);
+    func_ov000_020a0aac_inline(mPos, mVelocity);
     (this->*mHandlerFunc)();
     gFirstCamera->ProjectToScreen(&mPos, &mScreenPosX);
     RefreshModelMatrix();
@@ -725,14 +725,14 @@ void AdvanceCharactersAndContacts(void) {
                 if (gCharacters[i].GetPlayerIndex() != gCharacters[j].GetPlayerIndex()) {
                     if (gCharacters[j].IsContactable() != 0) {
                         Vector separation = ComputeVectorDifference(&gCharacters[i].mPos, &gCharacters[j].mPos);
-                        s32 distance = separation.func_02043e30_inline();
+                        s32 distance = func_02043e30_inline(separation);
                         if (distance < 98304) {
                             Vector direction(separation);
                             if (direction.TryNormalize() != 0) {
                                 Vector push = direction.ComputeMultiplied(98304 - distance);
-                                gCharacters[i].mPos.func_ov000_020a0aac_inline(push);
+                                func_ov000_020a0aac_inline(gCharacters[i].mPos, push);
                                 SubtractVectorInPlace(&gCharacters[j].mPos, push);
-                                gCharacters[i].mVelocity.func_ov000_020a0aac_inline(direction);
+                                func_ov000_020a0aac_inline(gCharacters[i].mVelocity, direction);
                                 SubtractVectorInPlace(&gCharacters[j].mVelocity, direction);
                                 if (direction.y > 2048) {
                                     Vector *v9 = &gCharacters[j].mPos;

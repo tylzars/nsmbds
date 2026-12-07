@@ -547,15 +547,15 @@ void Floater::StartVShapeShuttle() {
     Vector bottomMiddle((mBoundsMinX + mBoundsMaxX) >> 1, mBoundsMinY, 0);
     {
         Vector toLeftCorner = ComputeVectorDifference(&leftCorner, &mPos);
-        distanceToLeft = toLeftCorner.func_02043e30_inline();
+        distanceToLeft = func_02043e30_inline(toLeftCorner);
     }
     {
         Vector toRightCorner = ComputeVectorDifference(&rightCorner, &mPos);
-        distanceToRight = toRightCorner.func_02043e30_inline();
+        distanceToRight = func_02043e30_inline(toRightCorner);
     }
     {
         Vector toBottomMiddle = ComputeVectorDifference(&bottomMiddle, &mPos);
-        distanceToMiddle = toBottomMiddle.func_02043e30_inline();
+        distanceToMiddle = func_02043e30_inline(toBottomMiddle);
     }
     if (distanceToMiddle < distanceToRight && distanceToMiddle < distanceToLeft) {
         mTargetPos.x = bottomMiddle.x;
@@ -687,11 +687,11 @@ void Floater::StartDiagonalShuttleFalling() {
     Vector secondCorner(mBoundsMaxX, mBoundsMinY, 0);
     {
         Vector toFirstCorner = ComputeVectorDifference(&firstCorner, &mPos);
-        distanceToFirstCorner = toFirstCorner.func_02043e30_inline();
+        distanceToFirstCorner = func_02043e30_inline(toFirstCorner);
     }
     {
         Vector toSecondCorner = ComputeVectorDifference(&secondCorner, &mPos);
-        distanceToSecondCorner = toSecondCorner.func_02043e30_inline();
+        distanceToSecondCorner = func_02043e30_inline(toSecondCorner);
     }
     if (distanceToSecondCorner < distanceToFirstCorner) {
         mTargetPos.x = firstCorner.x;
@@ -769,11 +769,11 @@ void Floater::StartDiagonalShuttleRising() {
     Vector minCorner(mBoundsMinX, mBoundsMinY, 0);
     {
         Vector toMaxCorner = ComputeVectorDifference(&maxCorner, &mPos);
-        distanceToMaxCorner = toMaxCorner.func_02043e30_inline();
+        distanceToMaxCorner = func_02043e30_inline(toMaxCorner);
     }
     {
         Vector toMinCorner = ComputeVectorDifference(&minCorner, &mPos);
-        distanceToMinCorner = toMinCorner.func_02043e30_inline();
+        distanceToMinCorner = func_02043e30_inline(toMinCorner);
     }
     if (distanceToMinCorner < distanceToMaxCorner) {
         mTargetPos.x = maxCorner.x;
@@ -1035,7 +1035,7 @@ void Floater::StartSquash() {
     if ((u16) (data_0208b61c->mKindNumber + 0xfe99) <= 1) {
         gFirstCamera->ProjectToScreenInts(&mPos, &screenColumn, &screenRow);
         PlaneVector screenPos(screenColumn << 12, screenRow << 12);
-        screenPos.StartCounterAddToken(mContactPlayerIndex, 1);
+        StartCounterAddToken(screenPos, mContactPlayerIndex, 1);
     }
     mHandlerFunc = &Floater::AdvanceSquash;
 }
@@ -1346,7 +1346,7 @@ void AdvanceFloatersAndPushApart() {
                 Vector offset = ComputeVectorDifference(firstPos, (Vec3 *) (&secondPos->x));
                 Vector velocityDifference =
                     ComputeVectorDifference(firstVelocity, (Vec3 *) (&secondFloater->mVelocity.x));
-                if (offset.func_02043e30_inline() < 0x12000 && velocityDifference.func_02043e30_inline() < 0x100 &&
+                if (func_02043e30_inline(offset) < 0x12000 && func_02043e30_inline(velocityDifference) < 0x100 &&
                     offset.TryNormalize()) {
                     func_ov127_020a0050_inline(firstPos, offset);
                     func_ov127_020a0050_inlineB(secondPos, offset);

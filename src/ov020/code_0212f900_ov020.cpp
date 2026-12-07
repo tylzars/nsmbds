@@ -169,11 +169,11 @@ void UnkStruct_021330a4::func_ov020_02130f1c() {
         v1.mX = mUnk_8a0;
         v1.mY = 0;
     } else {
-        v1.func_ov000_020a8de8_inline(0, mUnk_8a0);
+        func_ov000_020a8de8_inline(v1, 0, mUnk_8a0);
     }
     for (s32 i = 0; i < 3; i++) {
         PlaneVector v2;
-        v2 = v1.ComputeSum(&mUnk_84c[i].mX);
+        v2 = ComputeSum(v1, &mUnk_84c[i].mX);
         s32 x = v2.mX;
         s32 y = v2.mY;
         mUnk_538[i].mUnk_14.mOffsetX = x;
@@ -640,7 +640,7 @@ s32 UnkStruct_021330a4::TryInitOnCreate() {
         mUnk_834[1].mUnk_08 = (p + 1) << 4;
     }
     const Unk02132eb0 *q = &data_ov020_02132eb0[(a & 0x300) >> 8];
-    mTargetVelocity.func_ov010_02105640_inline(0, -q->mUnk_00, 0);
+    func_ov010_02105640_inline(mTargetVelocity, 0, -q->mUnk_00, 0);
     if (n < 0) {
         mUnk_834[0].mUnk_04 = -q->mUnk_00;
         mUnk_834[0].mUnk_06 = -q->mUnk_02;

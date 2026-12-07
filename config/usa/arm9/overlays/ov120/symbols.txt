@@ -76,5 +76,5 @@ _ZTV8ITestKui kind:data(word[69]) addr:0x0218df1c
 data_ov120_0218e040 kind:bss(size=0x1) addr:0x0218e040
 _ZGVv2$3485 kind:bss addr:0x0218e044 local
 _ZGVv1$3476 kind:bss addr:0x0218e048 local
-@3565 kind:bss addr:0x0218e04c local
+@3591 kind:bss addr:0x0218e04c local
 gGroups kind:bss(size=0xa8) addr:0x0218e058

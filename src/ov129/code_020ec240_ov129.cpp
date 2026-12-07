@@ -170,7 +170,7 @@ void MultiRisingTarget::Advance() {
         for (s32 i = 0; i < 3; i++) {
             mParticlePositions[i].mX += mParticleVelocities[i].mX;
             mParticlePositions[i].mY += mParticleVelocities[i].mY;
-            s32 reducedLength = mParticleVelocities[i].ComputeLength() * 6 / 8;
+            s32 reducedLength = ComputeLength(mParticleVelocities[i]) * 6 / 8;
             if (mParticleVelocities[i].TryNormalize() != 0) {
                 mParticleVelocities[i].MultiplyInPlace(reducedLength);
             }
@@ -582,7 +582,7 @@ void MultiParticlePool::Advance() {
         if (mActiveFlags[i] != 0) {
             mPositions[i].mX += mVelocities[i].mX;
             mPositions[i].mY += mVelocities[i].mY;
-            s32 reducedLength = (s64) (((&mVelocities[i]))->ComputeLength() * 6 / 8);
+            s32 reducedLength = (s64) (ComputeLength(*((&mVelocities[i]))) * 6 / 8);
             if (((&mVelocities[i]))->TryNormalize() != 0) {
                 ((&mVelocities[i]))->MultiplyInPlace(reducedLength);
             }

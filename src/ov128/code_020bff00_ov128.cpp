@@ -260,12 +260,12 @@ void AdvanceArray(void) {
 
 void func_ov128_020c22e4(void) {
     Vector a(0, 0, -4088);
-    a.RotateYZ(8192);
-    a.RotateXZ(0);
+    RotateYZ(a, 8192);
+    RotateXZ(a, 0);
     NNS_G3dGlbLightColor(0, 0x7fff);
     NNS_G3dGlbLightVector(0, a.x, a.y, a.z);
     Vector b(0, 0, -4088);
-    b.RotateYZ(-8192);
+    RotateYZ(b, -8192);
     NNS_G3dGlbLightColor(0, 0x7fff);
     NNS_G3dGlbLightVector(0, b.x, b.y, b.z);
     for (s32 c = 0; c < gArrayCount; c++) {
@@ -603,13 +603,13 @@ void UnkStruct_020c2008::func_ov128_020c0ff0() {
     Vector d(*p1);
     {
         Vector e = d.ComputeMultiplied((s32) (((s64) func_ov128_020c0abc_inline2(mVelocity, d) * 4608 + 0x800) >> 12));
-        mVelocity.func_ov128_020c0abc_inline(e);
+        func_ov128_020c0abc_inline(mVelocity, e);
     }
     s32 c = FX_Div(b, b + a);
     mGravity = gGravity;
     {
         Vector f = d.ComputeMultiplied((s32) (((s64) data_ov128_02104c74 * c + 0x800) >> 12));
-        mVelocity.func_ov000_020a0aac_inline(f);
+        func_ov000_020a0aac_inline(mVelocity, f);
     }
     s32 j = mVelocity.x;
     if (j < -4096) {
@@ -712,7 +712,7 @@ void UnkStruct_020c2008::func_ov128_020c0abc() {
     Vector d(*p1);
     {
         Vector e = d.ComputeMultiplied((s32) (((s64) func_ov128_020c0abc_inline2(mVelocity, d) * 5120 + 0x800) >> 12));
-        mVelocity.func_ov128_020c0abc_inline(e);
+        func_ov128_020c0abc_inline(mVelocity, e);
     }
     b = FX_Div(b, b + a);
     mGravity = gGravity;
@@ -724,7 +724,7 @@ void UnkStruct_020c2008::func_ov128_020c0abc() {
     mObjectId = func_ov128_020c0abc_inline3(mObjectId, mPos.x, mPos.y, mPos.z);
     {
         Vector i = d.ComputeMultiplied((s32) (((s64) data_ov128_02104c78 * b + 0x800) >> 12));
-        mVelocity.func_ov000_020a0aac_inline(i);
+        func_ov000_020a0aac_inline(mVelocity, i);
     }
     s32 j = mVelocity.x;
     if (j < -4096) {
@@ -967,7 +967,7 @@ void UnkStruct_020c2008::ResetIfBelowBottom() {
 
 void UnkStruct_020c2008::AdvanceVelocityAndPosition() {
     ApproachTargetValue(&mVelocity.y, gVelocityYLimit, mGravity);
-    mPos.func_ov000_020a0aac_inline(mVelocity);
+    func_ov000_020a0aac_inline(mPos, mVelocity);
 }
 
 void UnkStruct_020c2008::AdvanceHandlerAndMove() {
