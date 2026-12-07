@@ -324,7 +324,7 @@
 - A sum of two squares compared against a limit -> built in steps, `v = a * a; v += b * b; v -= limit;`
   (DoesMotionCrossCircle).
 - A sum started in both arms of an `if` and finished differently -> two statements in each arm (`v = a + b; v += c;`);
-  one statement per arm changes which locals take the low registers (BalloonTeresa::func_ov071_02176a20).
+  one statement per arm changes which locals take the low registers (BalloonTeresa::AdvanceTowardSlotObject).
 - Members loaded in another order than their uses, the sums after them -> each sum in the declaration of its own local,
   in the order of the loads, and a product's sum in two steps (`v = a * 5; v += b;`) (MultiPiece::func_v0).
 - Two shifted members joined with a constant, the two loads in each other's registers -> the last `orr` operand first:
@@ -456,7 +456,7 @@
   u32 local set, shifted in an `if` and multiplied (NNSi_SndCaptureStart).
 - A value's add of a constant done after a product has been started, the product's high half left in a high
   register -> the add on its own, before the product's statement, with a cast to the value's own type (`u = (s32) (u +
-  0x1000);`), not `u += 0x1000;` (func_ov013_021346c8).
+  0x1000);`), not `u += 0x1000;` (AdvanceCarryAndJumpSlotObject).
 - `mov r3, #0; sub r3, r3, ip` of a halfword, and an `asr`, a `lsl` by 16 and an `add ..., asr #16` apart from each
   other -> s16 locals changed in steps: `d = 0; d -= v; ... d >>= a; d += b;` (UnkStruct_020cd5c8::func_ov010_020cda1c,
   UnkStruct_020ccb50::func_ov010_020cccf8).
@@ -729,7 +729,7 @@
   constant address is moved out) -> the counter is `unsigned long`, not `u32` (UpdateInputAndRepeatBits).
 - A small unsigned index used for several tables, taking its register before the loads beside it -> a `long` local set
   from the cast value, `long i = (u8) (a + b * 2);`; a `u8`, `s32` or `u32` index changes the registers
-  (BalloonTeresa::func_ov071_02176a20).
+  (BalloonTeresa::AdvanceTowardSlotObject).
 - One element's address multiplied again at each use (`mla`) and one saved register more than needed, the index masked
   with `and #255` once -> the `u8` index goes into an `s32` local that all the member accesses use
   (UnkStruct_020d917c::AdvanceConfirmByPlayerOrder).

@@ -79,5 +79,5 @@ BOOL LoadKoopafire1NsbmdAndNsbta();
 
 extern const s32 gVerticalOffsetsAndVelocities[];
 extern const s32 gEmitterIdPairs[][2];
-extern s8 data_ov013_0213be60;
+extern s8 gIsAttackRaised;
 extern s8 gDefeatProgress;

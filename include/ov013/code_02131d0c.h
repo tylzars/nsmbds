@@ -14,6 +14,6 @@ struct Unk0213b5b4 {
     /* 04 */ u32 mUnk_04;
 };
 
-void func_ov013_02138898(s32 value);
+void SetAttackRaised(s32 value);
 
 extern const Unk0213b5b4 gHeadParticleIdsByKind[3];

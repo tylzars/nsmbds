@@ -22,8 +22,8 @@ typedef BOOL (KoopaNew::*Unk021388a8FnB)(s32);
 class SlotPlayer;
 
 void StartShakeOnMatchingSlots(s32 a, u8 b);
-BOOL func_ov013_0213886c();
-s32 func_ov013_02138888();
+BOOL IsAttackRaised();
+s32 GetAttackRaised();
 
 extern const s16 *gAttackTimersByKind[];
 extern const s16 *gJumpTimersByKind[];

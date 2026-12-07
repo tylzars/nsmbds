@@ -220,7 +220,7 @@ extern const s32 data_ov028_02140f58[];
 
 void RequestEdgeZoom(s32 a);
 void StartShakeOnMatchingSlots(s32 a, u8 b);
-void func_ov013_02138898(s32 a);
+void SetAttackRaised(s32 a);
 
 extern const u16 data_ov028_02140e84[];
 extern const Unk0216c014 data_ov028_02140ef0;

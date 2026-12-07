@@ -1615,7 +1615,7 @@ BOOL KoopaJr::AdvanceDefeatGroundContacts() {
                 }
                 if (mScripted != 0) {
                     mEndStep = 3;
-                    func_ov013_02138898(1);
+                    SetAttackRaised(1);
                     mHoldTimer = 0xb4;
                     mUnk_4a0.mUnk_08 = 0xe000;
                 }
