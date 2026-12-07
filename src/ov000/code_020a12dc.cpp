@@ -167,9 +167,9 @@ void UnkStruct_020a1d3c::func_ov000_020a3568() {
         }
     }
     if (mUnk_6418 < 100) {
-        WriteDecimalDigitTiles(data_ov054_0216eca0, (OamSourceEntry **) data_ov000_020c6db4, mUnk_6418, 2, 2);
+        WriteDecimalDigitTiles(data_ov054_0216eca0, data_ov000_020c6db4, mUnk_6418, 2, 2);
     } else {
-        WriteDecimalDigitTiles(data_ov054_0216ed38, (OamSourceEntry **) data_ov000_020c6db4, mUnk_6418, 3, 2);
+        WriteDecimalDigitTiles(data_ov054_0216ed38, data_ov000_020c6db4, mUnk_6418, 3, 2);
     }
 }
 
@@ -1091,16 +1091,16 @@ struct Unk020a3a0c {
     u16 mUnk_06;
 };
 
-extern u8 data_ov054_0216eb80[];
-extern u8 data_ov054_0216eb78[];
-extern u8 data_ov054_0216eb70[];
-extern u8 data_ov054_0216ec80[];
-extern u8 data_ov054_0216ebb0[];
-extern u8 data_ov054_0216eba0[];
-extern u8 data_ov054_0216eb90[];
-extern u8 data_ov054_0216eb88[];
-extern u8 data_ov054_0216eb50[];
-extern u8 data_ov054_0216eb60[];
+extern OamSourceEntry data_ov054_0216eb80;
+extern OamSourceEntry data_ov054_0216eb78;
+extern OamSourceEntry data_ov054_0216eb70;
+extern OamSourceEntry data_ov054_0216ec80;
+extern OamSourceEntry data_ov054_0216ebb0;
+extern OamSourceEntry data_ov054_0216eba0;
+extern OamSourceEntry data_ov054_0216eb90;
+extern OamSourceEntry data_ov054_0216eb88;
+extern OamSourceEntry data_ov054_0216eb50;
+extern OamSourceEntry data_ov054_0216eb60;
 
 struct Unk020ca8f4 {
     /* 00 */ s32 mUnk_00;
@@ -1135,10 +1135,9 @@ u32 data_ov000_020ca8e0[2];
 u32 data_ov000_020ca988[10];
 UnkStruct_02039208 data_ov000_020ca918;
 s32 data_ov000_020c6d94[4][2] = {{4, 0x14}, {5, 0x14}, {6, 0x14}, {7, 0x14}};
-Unk020c6d44 data_ov000_020c6db4[5] = {
-    {(s32) data_ov054_0216eb80, (s32) data_ov054_0216eb78}, {(s32) data_ov054_0216eb70, (s32) data_ov054_0216ec80},
-    {(s32) data_ov054_0216ebb0, (s32) data_ov054_0216eba0}, {(s32) data_ov054_0216eb90, (s32) data_ov054_0216eb88},
-    {(s32) data_ov054_0216eb50, (s32) data_ov054_0216eb60},
+OamSourceEntry *data_ov000_020c6db4[10] = {
+    &data_ov054_0216eb80, &data_ov054_0216eb78, &data_ov054_0216eb70, &data_ov054_0216ec80, &data_ov054_0216ebb0,
+    &data_ov054_0216eba0, &data_ov054_0216eb90, &data_ov054_0216eb88, &data_ov054_0216eb50, &data_ov054_0216eb60,
 };
 s32 data_ov000_020c6ce0[2] = {0xf, 0x10};
 u8 data_ov000_020ca8ac;

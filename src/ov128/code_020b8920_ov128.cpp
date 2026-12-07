@@ -893,7 +893,7 @@ s32 GetTableFirstOrDefaultIfLive(void) {
     if (gLiveObject != 0) {
         first = UnpackTableValue(gLiveObject->GetTableSlot(), 0);
         if (first == 0) {
-            first = data_ov130_02139604.mUnk_10;
+            first = data_ov130_02139604.mUnk_10[0];
         }
         return first;
     }
@@ -912,13 +912,13 @@ void SetTableFirstTwoIfLive(s32 firstValue, s32 secondValue) {
         return;
     }
     if (firstValue <= 0) {
-        firstValue = data_ov130_02139604.mUnk_10;
-        secondValue = data_ov130_02139604.mUnk_14;
+        firstValue = data_ov130_02139604.mUnk_10[0];
+        secondValue = data_ov130_02139604.mUnk_10[1];
     } else if (firstValue > 9999) {
         firstValue = 9999;
     }
     if (secondValue <= 0) {
-        secondValue = data_ov130_02139604.mUnk_14;
+        secondValue = data_ov130_02139604.mUnk_10[1];
     } else if (secondValue > 9999) {
         secondValue = 9999;
     }

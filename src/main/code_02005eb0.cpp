@@ -5,6 +5,7 @@
 #include "autoload_3/data_02085a04.h"
 #include "autoload_3/data_02094264.h"
 #include "main/code_02025a44.h"
+#include "main/code_02025f18.h"
 #include "main/code_02006b64.h"
 #include "main/code_0201f2e0.h"
 #include "autoload_2/code_02043fe0.h"
@@ -99,7 +100,7 @@ void func_0200696c(u32 param_1, s32 param_2, u8 param_3, u8 param_4, u8 param_5,
 u32 func_0200693c(void) {
     u32 r;
 
-    r = AdvanceRandomState((u32 *) &data_02085a70);
+    r = AdvanceRandomState(&data_02085a70.mUnk_00);
     data_02085a54 += 1;
     return r;
 }
@@ -364,7 +365,7 @@ void PrintHaltScreenInfo(void) {
 
     a.mUnk_00 = 0xd000;
     a.mUnk_02 = 0xd000;
-    func_020063ac(&a, b, (char *) gBuildtimeText);
+    func_020063ac(&a, b, gBuildtimeText);
     if (CARD_IsPulledOut() != 0) {
         func_020063ac(&a, b + 0x144, "GAME CARD is pulled out");
         return;

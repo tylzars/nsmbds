@@ -93,13 +93,13 @@ BOOL AddSubOamEntriesUnscaled(OamSourceEntry *a, s32 b, s32 c, u32 d, u8 e, u8 f
                     o.mM = n;
                     if (d & 8) {
                         o.mUnk_06 = gSubEntryLists[f].mUnk_02;
-                        *(OamSourceEntry *) &gSubEntryPool[gSubSecondNextIndex] = o;
+                        gSubEntryPool[gSubSecondNextIndex] = o;
                         gSubEntryLists[f].mUnk_02 = gSubSecondNextIndex;
                         gSubEntryLists[f].mUnk_06++;
                         gSubSecondNextIndex--;
                     } else {
                         o.mUnk_06 = gSubEntryLists[f].mUnk_00;
-                        *(OamSourceEntry *) &gSubEntryPool[gSubFirstNextIndex] = o;
+                        gSubEntryPool[gSubFirstNextIndex] = o;
                         gSubEntryLists[f].mUnk_00 = gSubFirstNextIndex;
                         gSubEntryLists[f].mUnk_04++;
                         gSubFirstNextIndex++;
@@ -188,13 +188,13 @@ BOOL AddSubOamEntriesWithMatrix(OamSourceEntry *a, s32 b, s32 c, u32 d, u8 e, u8
                     o.mP = k;
                     if (d & 8) {
                         o.mUnk_06 = gSubEntryLists[f].mUnk_02;
-                        *(OamSourceEntry *) &gSubEntryPool[gSubSecondNextIndex] = o;
+                        gSubEntryPool[gSubSecondNextIndex] = o;
                         gSubEntryLists[f].mUnk_02 = gSubSecondNextIndex;
                         gSubEntryLists[f].mUnk_06++;
                         gSubSecondNextIndex--;
                     } else {
                         o.mUnk_06 = gSubEntryLists[f].mUnk_00;
-                        *(OamSourceEntry *) &gSubEntryPool[gSubFirstNextIndex] = o;
+                        gSubEntryPool[gSubFirstNextIndex] = o;
                         gSubEntryLists[f].mUnk_00 = gSubFirstNextIndex;
                         gSubEntryLists[f].mUnk_04++;
                         gSubFirstNextIndex++;

@@ -213,7 +213,7 @@ void UnkStruct_020e561c::StartRun() {
 }
 
 void UnkStruct_020e561c::AdvanceRun() {
-    s32 countBefore = (s32) gScore;
+    s32 countBefore = gScore;
     mScrollY += mScrollYPerCall;
     s32 isLaunchDue = 0;
     switch (gActiveFloaterCount) {
@@ -233,7 +233,7 @@ void UnkStruct_020e561c::AdvanceRun() {
     }
     if (isLaunchDue != 0 && gActiveFloaterCount < gFloaterCount) {
         StartParkedFloaterFromLateRecords();
-        mTimer = 240 - (s32) gScore * 6;
+        mTimer = 240 - gScore * 6;
         s32 launchTimer = mTimer;
         if (launchTimer < 60) {
             launchTimer = 60;
@@ -247,8 +247,8 @@ void UnkStruct_020e561c::AdvanceRun() {
     }
     RefreshLaunchAndGravity(launchGravityScale);
     AdvanceCharactersAndContacts();
-    if (countBefore != (s32) gScore) {
-        switch ((s32) gScore) {
+    if (countBefore != gScore) {
+        switch (gScore) {
             case 3:
                 gFloaterCount = 4;
                 break;

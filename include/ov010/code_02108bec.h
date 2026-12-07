@@ -18,10 +18,10 @@ struct Unk02110b60A;
 struct Unk02119ed4;
 
 extern Unk0200ace4 data_ov011_0212e268;
-extern const s32 data_ov011_0212e2b8[];
-extern const s32 data_ov011_0212e2f8[];
-extern const s32 data_ov011_0212e338[];
-extern const s32 data_ov011_0212e378[];
+extern const Unk0209a6d4 data_ov011_0212e2b8;
+extern const Unk0209a6d4 data_ov011_0212e2f8;
+extern const Unk0209a6d4 data_ov011_0212e338;
+extern const Unk0209a6d4 data_ov011_0212e378;
 
 class SlotPlayer : public SlotPlayerState {
 public:

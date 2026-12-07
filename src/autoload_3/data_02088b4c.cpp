@@ -19,4 +19,4 @@ s32 data_02088b58;
 u32 data_02088b8c[2];
 s32 data_02088b94[4];
 s32 gSoundBounds[4];
-u8 gBuildtimeText[32];
+char gBuildtimeText[32];

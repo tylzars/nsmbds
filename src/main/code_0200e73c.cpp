@@ -25,10 +25,10 @@ extern u8 data_0203bf1c[];
 extern u8 data_0203bf5c[];
 
 u8 data_0203ab88[6] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff};
-u32 data_0203ab90[4][2] = {{(u32) data_0203bf1c, (u32) data_0203be1c},
-                           {(u32) data_0203bedc, (u32) data_0203bd9c},
-                           {(u32) data_0203be5c, (u32) data_0203bddc},
-                           {(u32) data_0203be9c, (u32) data_0203bf5c}};
+void *data_0203ab90[4][2] = {{data_0203bf1c, data_0203be1c},
+                             {data_0203bedc, data_0203bd9c},
+                             {data_0203be5c, data_0203bddc},
+                             {data_0203be9c, data_0203bf5c}};
 
 void func_0200f310(void) {
     OwnerInfo o;
@@ -425,8 +425,7 @@ void func_0200e874(u32 a, u32 b, u8 c) {
         return;
     }
     i = GetLinkLevel();
-    func_0200e9e4(c ? HW_DB_OBJ_VRAM : (void *) HW_OBJ_VRAM, (void *) data_0203ab90[i][0], (void *) data_0203ab90[i][1],
-                  a, c);
+    func_0200e9e4(c ? HW_DB_OBJ_VRAM : (void *) HW_OBJ_VRAM, data_0203ab90[i][0], data_0203ab90[i][1], a, c);
     data_02088868(a, b);
 }
 

@@ -105,13 +105,13 @@ BOOL AddSubOamEntriesWithScaleAndAngle(OamSourceEntry *entries, s32 anchorColumn
                 newEntry.mP = flagBitsShifted;
                 if (flags & 8) {
                     newEntry.mUnk_06 = gSubEntryLists[listRecordIndex].mUnk_02;
-                    *(OamSourceEntry *) &gSubEntryPool[gSubSecondNextIndex] = newEntry;
+                    gSubEntryPool[gSubSecondNextIndex] = newEntry;
                     gSubEntryLists[listRecordIndex].mUnk_02 = gSubSecondNextIndex;
                     gSubEntryLists[listRecordIndex].mUnk_06++;
                     gSubSecondNextIndex--;
                 } else {
                     newEntry.mUnk_06 = gSubEntryLists[listRecordIndex].mUnk_00;
-                    *(OamSourceEntry *) &gSubEntryPool[gSubFirstNextIndex] = newEntry;
+                    gSubEntryPool[gSubFirstNextIndex] = newEntry;
                     gSubEntryLists[listRecordIndex].mUnk_00 = gSubFirstNextIndex;
                     gSubEntryLists[listRecordIndex].mUnk_04++;
                     gSubFirstNextIndex++;

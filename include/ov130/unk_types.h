@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/unk_types.h"
 #include "ov127/code_0209ce28_ov127.h"
 #include "code_0205d4b0.h"
 #include "main/code_020249dc.h"
@@ -42,19 +43,7 @@ typedef struct Unk02139700 {
 } Unk02139700;
 extern Unk02139700 data_ov130_02139700;
 
-typedef struct Unk02137f60 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u32 mUnk_10[5];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s16 mUnk_28;
-    /* 2a */ s16 mUnk_2a;
-} Unk02137f60;
-extern Unk02137f60 data_ov130_02137f60[];
+extern Unk02139604 data_ov130_02137f60[];
 
 typedef struct Unk021385b0 {
     /* 00 */ s32 mPlayerNo;

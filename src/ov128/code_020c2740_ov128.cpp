@@ -396,7 +396,7 @@ void UnkStruct_020c2740::DrawVertexGrid() {
     reg_G3_MTX_SCALE = 0x100000;
     reg_G3_MTX_MODE = 3;
     reg_G3_MTX_IDENTITY = 0;
-    reg_G3_TEXIMAGE_PARAM = 0x8da70000 | ((u32) gRibbonTextureOffset >> 3);
+    reg_G3_TEXIMAGE_PARAM = 0x8da70000 | gRibbonTextureOffset >> 3;
     reg_G3_TEXPLTT_BASE = (u32) gRibbonTexPlttOffset >> 4;
     reg_G3_POLYGON_ATTR = (mAlpha << 16) | (((mPolygonId + 1) << 24) | 130);
     reg_G3_DIF_AMB = gRibbonDiffuseColors[mColorIndex] | (gRibbonAmbientColors[mColorIndex] << 16);

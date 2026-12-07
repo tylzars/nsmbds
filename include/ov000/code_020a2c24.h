@@ -5,6 +5,7 @@
 #include "main/code_0201fb30.h"
 
 class UnkStruct_020a1d3c;
+struct OamSourceEntry;
 
 struct Unk020c6d44 {
     /* 00 */ s32 mUnk_00;
@@ -15,7 +16,7 @@ typedef void (UnkStruct_020a1d3c::*Unk020a1d3cFn)();
 
 extern Unk020c6d44 data_ov000_020c6d44[];
 extern Unk020c6d44 data_ov000_020c6e0c[];
-extern Unk020c6d44 data_ov000_020c6db4[];
+extern OamSourceEntry *data_ov000_020c6db4[];
 extern Unk020a1d3cFn data_ov000_020ca948[];
 extern Unk020a1d3cFn data_ov000_020ca968[];
 extern UnkStruct_02039208 data_ov000_020ca918;

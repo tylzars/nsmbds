@@ -148,7 +148,7 @@ void UnkStruct_020d4a54::EnterScroll() {
 }
 
 void UnkStruct_020d4a54::AdvanceScrollAndLatestValue() {
-    s32 a = (s32) gScore;
+    s32 a = gScore;
     s32 b = 0;
     mScrollY += mScrollYPerCall;
     switch (gActiveFloaterCount) {
@@ -167,18 +167,18 @@ void UnkStruct_020d4a54::AdvanceScrollAndLatestValue() {
             break;
     }
     if (b != 0 && gActiveFloaterCount < gFloaterCount) {
-        if ((s32) gScore > 9) {
+        if (gScore > 9) {
             StartParkedFloaterFromLateRecords();
         } else {
             StartParkedFloaterFromEarlyRecords();
         }
-        mTimer = 240 - (s32) gScore * 6;
+        mTimer = 240 - gScore * 6;
         s32 e = mTimer;
         if (e < 60) {
             e = 60;
         }
         mTimer = e;
-        s32 c = ((s32) gScore << 4) + 5632;
+        s32 c = (gScore << 4) + 5632;
         if (c > 8704) {
             c = 8704;
         }
@@ -186,8 +186,8 @@ void UnkStruct_020d4a54::AdvanceScrollAndLatestValue() {
     }
     AdvanceFloatersAndPushApart();
     AdvanceCharactersAndFallMarkers();
-    if (a != (s32) gScore) {
-        switch ((s32) gScore) {
+    if (a != gScore) {
+        switch (gScore) {
             case 3:
                 gFloaterCount = 4;
                 mIsEntryEnabled = 0;
@@ -199,7 +199,7 @@ void UnkStruct_020d4a54::AdvanceScrollAndLatestValue() {
                 gFloaterCount = 6;
                 break;
         }
-        SetLatestValueAndBeatBestIfLive((u32) gScore);
+        SetLatestValueAndBeatBestIfLive(gScore);
     }
     if (gCharacterFallsRemaining != 0) {
         return;
@@ -226,7 +226,7 @@ void UnkStruct_020d4a54::AdvanceScrollThenEnterFinish() {
 
 void UnkStruct_020d4a54::AdvanceSetLatestValueWhenDone() {
     if (IsEveryCharacterHidden() != 0 && IsEveryFloaterParked() != 0) {
-        SetLatestValueAndBeatBestIfLive((u32) gScore);
+        SetLatestValueAndBeatBestIfLive(gScore);
         StartStateAndClearRevealIfLive(18);
         mIsEntryEnabled = 0;
         mHandlerFunc = &UnkStruct_020d4a54::NopHandler;
@@ -263,7 +263,7 @@ void SetupGlobalLights(void) {
 }
 
 s32 UnkStruct_020d4a54::DrawObject() {
-    DrawNumberAndEntry((s32) gScore, 4);
+    DrawNumberAndEntry(gScore, 4);
     DrawNumberPopups();
     SetupGlobalLights();
     DrawCharactersAndFallMarkers();

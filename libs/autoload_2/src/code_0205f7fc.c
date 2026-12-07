@@ -49,7 +49,7 @@ extern void NNS_SndPlayerSetSeqArcNo(NNSSndHandle *handle, s32 archive, s32 inde
 extern void NNS_SndPlayerSetSeqNo(NNSSndHandle *handle, s32 number);
 
 void ForceStopStrm_(Unk0205f7fcP *player) {
-    OS_LockMutex((OSMutex *)data_02093c5c);
+    OS_LockMutex(&data_02093c5c);
     if (data_02093784 != 0) {
         OS_LockMutex((OSMutex *)(data_02093784 + 0x4c8));
     }
@@ -60,7 +60,7 @@ void ForceStopStrm_(Unk0205f7fcP *player) {
         player->mUnk_16c(player);
     }
     func_02060410(player);
-    OS_UnlockMutex((OSMutex *)data_02093c5c);
+    OS_UnlockMutex(&data_02093c5c);
     if (data_02093784 != 0) {
         OS_UnlockMutex((OSMutex *)(data_02093784 + 0x4c8));
     }

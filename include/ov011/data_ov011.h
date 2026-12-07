@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02013c00.h"
 #include "ov011/unk_types.h"
 
 extern const s16 data_ov011_0212e214[];
@@ -17,10 +18,10 @@ extern const u32 data_ov011_0212e250[];
 extern const s32 data_ov011_0212e258[];
 extern const Unk0200ace4 data_ov011_0212e268;
 extern const s32 data_ov011_0212e278[];
-extern const s32 data_ov011_0212e2b8[];
-extern const s32 data_ov011_0212e2f8[];
-extern const s32 data_ov011_0212e338[];
-extern const s32 data_ov011_0212e378[];
+extern const Unk0209a6d4 data_ov011_0212e2b8;
+extern const Unk0209a6d4 data_ov011_0212e2f8;
+extern const Unk0209a6d4 data_ov011_0212e338;
+extern const Unk0209a6d4 data_ov011_0212e378;
 extern const s32 data_ov011_0212e3b8[];
 extern const Unk0212f714 data_ov011_0212e404[];
 extern const Unk0212f714 data_ov011_0212e494[];

@@ -154,7 +154,7 @@ s32 gIsScorePopupEnabled;
 s32 gActiveFloaterCount;
 s32 gStartLayoutIndex;
 void *data_ov127_020b8654;
-Unk020b865c *gScore;
+s32 gScore;
 s32 gFloaterCount;
 Floater *gFloaters;
 s32 gUsedStartRowIndices[3];
@@ -1082,7 +1082,7 @@ void Floater::AddScoreAndPark() {
         firstCreated->mUnk_70 = c;
     }
     ApproachTargetValue(&gActiveFloaterCount, 0, 1);
-    ApproachTargetValue((s32 *) &gScore, 0x270f, 1);
+    ApproachTargetValue(&gScore, 0x270f, 1);
     if (gIsScorePopupEnabled) {
         d = data_0208b61c->mKindNumber;
         if (mPos.y > 0) {

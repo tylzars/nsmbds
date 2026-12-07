@@ -101,13 +101,13 @@ BOOL func_0200c7d4(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s
                 o.mM = n;
                 if (d & 8) {
                     o.mUnk_06 = data_02087760[f].mUnk_02;
-                    *(OamSourceEntry *) &data_02087be0[data_020876e8] = o;
+                    data_02087be0[data_020876e8] = o;
                     data_02087760[f].mUnk_02 = data_020876e8;
                     data_02087760[f].mUnk_06++;
                     data_020876e8--;
                 } else {
                     o.mUnk_06 = data_02087760[f].mUnk_00;
-                    *(OamSourceEntry *) &data_02087be0[data_020876f4] = o;
+                    data_02087be0[data_020876f4] = o;
                     data_02087760[f].mUnk_00 = data_020876f4;
                     data_02087760[f].mUnk_04++;
                     data_020876f4++;

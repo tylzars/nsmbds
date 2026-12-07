@@ -39,8 +39,8 @@ extern s32 MBi_IsStarted(void);
 extern s32 MBi_IsTaskAvailable(void);
 extern void MBi_InitTaskInfo(void *a);
 
-extern u8 data_020848bc[];
-Unk02076718L *data_0208574c = (Unk02076718L *) data_020848bc;
+extern Unk02076718L data_020848bc[];
+Unk02076718L *data_0208574c = data_020848bc;
 u8 data_02085750[4] = {'r', 'o', 'm', 0};
 
 void MBi_CheckSeqNoFixed(s32 a) {
@@ -281,7 +281,7 @@ s32 MB_ReadSegment(FSFile *a, Unk02076170B *b, u32 c) {
             }
             opened = 1;
             FS_InitFile(&file);
-            FS_OpenFileDirect(&file, FS_FindArchive((const u8 *) &data_02085750, 3), 0, base + 136, -1);
+            FS_OpenFileDirect(&file, FS_FindArchive(data_02085750, 3), 0, base + 136, -1);
             a = &file;
             off = a->mPosition - a->mProp.w.mUnk_04;
             MI_CpuCopy8(rom, b, 352);

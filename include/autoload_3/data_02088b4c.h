@@ -21,4 +21,4 @@ extern s32 data_02088b58;
 extern u32 data_02088b8c[2];
 extern s32 data_02088b94[4];
 extern s32 gSoundBounds[4];
-extern u8 gBuildtimeText[32];
+extern char gBuildtimeText[32];

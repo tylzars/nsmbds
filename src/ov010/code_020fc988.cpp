@@ -586,13 +586,13 @@ static inline Unk02020608Fn1 func_ov010_02127ad8_inline() {
 }
 
 const Unk02122c94 gPowerTable[7] = {
-    {(const Unk0209a6d4 *) data_ov011_0212e2f8, &data_ov010_02123114, &data_ov010_021227cc, 1, 0},
-    {(const Unk0209a6d4 *) data_ov011_0212e338, &data_ov010_02123214, &data_ov010_0212272c, 0, 0},
-    {(const Unk0209a6d4 *) data_ov011_0212e338, &data_ov010_02123214, &data_ov010_0212272c, 0, 1},
-    {(const Unk0209a6d4 *) data_ov011_0212e378, &data_ov010_02123314, &data_ov010_0212273c, 0, 0},
-    {(const Unk0209a6d4 *) data_ov011_0212e2b8, &data_ov010_02123014, &data_ov010_0212271c, 1, 0},
-    {(const Unk0209a6d4 *) data_ov011_0212e338, &data_ov010_02123214, &data_ov010_0212272c, 0, 0},
-    {(const Unk0209a6d4 *) data_ov011_0212e338, &data_ov010_02123214, &data_ov010_0212272c, 0, 0},
+    {&data_ov011_0212e2f8, &data_ov010_02123114, &data_ov010_021227cc, 1, 0},
+    {&data_ov011_0212e338, &data_ov010_02123214, &data_ov010_0212272c, 0, 0},
+    {&data_ov011_0212e338, &data_ov010_02123214, &data_ov010_0212272c, 0, 1},
+    {&data_ov011_0212e378, &data_ov010_02123314, &data_ov010_0212273c, 0, 0},
+    {&data_ov011_0212e2b8, &data_ov010_02123014, &data_ov010_0212271c, 1, 0},
+    {&data_ov011_0212e338, &data_ov010_02123214, &data_ov010_0212272c, 0, 0},
+    {&data_ov011_0212e338, &data_ov010_02123214, &data_ov010_0212272c, 0, 0},
 };
 
 static inline Unk02020608Fn1 func_ov010_021279a0_inline() {
@@ -13224,9 +13224,9 @@ void SlotPlayer::RefreshFromPowerTable() {
     mSpeedPerCall = data_ov011_0212e3b8.mUnk_00;
     s32 sizeScale;
     if (func_ov010_02108dc8_inline(mPower, 3)) {
-        sizeScale = data_ov011_0212e378[0];
+        sizeScale = data_ov011_0212e378.mUnk_00;
     } else {
-        sizeScale = data_ov011_0212e338[0];
+        sizeScale = data_ov011_0212e338.mUnk_00;
     }
     mUnk_6c0.mUnk_00 = data_ov011_0212e268.mUnk_00;
     mUnk_6c0.mUnk_04 = data_ov011_0212e268.mUnk_04;
@@ -14636,7 +14636,7 @@ void SlotPlayer::UpdateGravityInAir() {
     }
     Unk02020608Fn1 v1 = func_ov010_02127c90_inline();
     if (func_ov010_02105558_inline2(&mUnk_980, &v1)) {
-        mVerticalAcceleration = *(s32 *) data_ov010_02122e04;
+        mVerticalAcceleration = data_ov010_02122e04[0][0];
         return;
     }
     Unk02020608Fn1 v2 = func_ov010_02127c88_inline();

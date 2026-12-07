@@ -156,8 +156,8 @@ Unk020877a0 gSubEntryLists[8];
 Unk020877a0 data_02087760[8];
 Unk02087fe0 data_020877e0[128];
 Unk02087fe0 gSubOamRecords[128];
-Unk020883e0 gSubEntryPool[128];
-Unk020883e0 data_02087be0[128];
+OamSourceEntry gSubEntryPool[128];
+OamSourceEntry data_02087be0[128];
 
 BOOL AddMainOamEntriesWithScale(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, UnkStruct_020391e8 *g, u16 h,
                                 RotationCenter *i, u8 j) {
@@ -314,13 +314,13 @@ BOOL func_0200d2a4(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, u8 j) {
                     o.mM = n;
                     if (d & 8) {
                         o.mUnk_06 = data_02087760[f].mUnk_02;
-                        *(OamSourceEntry *) &data_02087be0[data_020876e8] = o;
+                        data_02087be0[data_020876e8] = o;
                         data_02087760[f].mUnk_02 = data_020876e8;
                         data_02087760[f].mUnk_06++;
                         data_020876e8--;
                     } else {
                         o.mUnk_06 = data_02087760[f].mUnk_00;
-                        *(OamSourceEntry *) &data_02087be0[data_020876f4] = o;
+                        data_02087be0[data_020876f4] = o;
                         data_02087760[f].mUnk_00 = data_020876f4;
                         data_02087760[f].mUnk_04++;
                         data_020876f4++;
@@ -415,13 +415,13 @@ BOOL func_0200ce10(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s
                     o.mM = n;
                     if (d & 8) {
                         o.mUnk_06 = data_02087760[f].mUnk_02;
-                        *(OamSourceEntry *) &data_02087be0[data_020876e8] = o;
+                        data_02087be0[data_020876e8] = o;
                         data_02087760[f].mUnk_02 = data_020876e8;
                         data_02087760[f].mUnk_06++;
                         data_020876e8--;
                     } else {
                         o.mUnk_06 = data_02087760[f].mUnk_00;
-                        *(OamSourceEntry *) &data_02087be0[data_020876f4] = o;
+                        data_02087be0[data_020876f4] = o;
                         data_02087760[f].mUnk_00 = data_020876f4;
                         data_02087760[f].mUnk_04++;
                         data_020876f4++;

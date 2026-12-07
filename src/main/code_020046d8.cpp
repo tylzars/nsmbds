@@ -34,7 +34,7 @@
 #include "code_01ff9010.h"
 #include "code_01ffa438.h"
 
-const u32 data_02026248[4] = {0x1000, 0x0, 0x0, 0x1000};
+const s32 data_02026248[4] = {0x1000, 0x0, 0x0, 0x1000};
 
 u8 data_02039808[8] = {'M', 'a', 'r', 'i', 'o', '2', 'd', '\0'};
 
@@ -335,8 +335,8 @@ void ResetDisplayRegisters(void) {
     reg_G2_BG1OFS = 0;
     reg_G2_BG2OFS = 0;
     reg_G2_BG3OFS = 0;
-    G2x_SetBGyAffine_(&reg_G2_BG2PA, (const s32 *) data_02026248, 0, 0, 0, 0);
-    G2x_SetBGyAffine_(&reg_G2_BG3PA, (const s32 *) data_02026248, 0, 0, 0, 0);
+    G2x_SetBGyAffine_(&reg_G2_BG2PA, data_02026248, 0, 0, 0, 0);
+    G2x_SetBGyAffine_(&reg_G2_BG3PA, data_02026248, 0, 0, 0, 0);
     reg_G2_WININ &= ~0x3f;
     reg_G2_WININ &= ~0x3f00;
     reg_G2_WINOUT &= ~0x3f;
@@ -370,8 +370,8 @@ void ResetDisplayRegisters(void) {
     reg_G2S_DB_BG1OFS = 0;
     reg_G2S_DB_BG2OFS = 0;
     reg_G2S_DB_BG3OFS = 0;
-    G2x_SetBGyAffine_(&reg_G2S_DB_BG2PA, (const s32 *) data_02026248, 0, 0, 0, 0);
-    G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, (const s32 *) data_02026248, 0, 0, 0, 0);
+    G2x_SetBGyAffine_(&reg_G2S_DB_BG2PA, data_02026248, 0, 0, 0, 0);
+    G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, data_02026248, 0, 0, 0, 0);
     reg_G2S_DB_WININ &= ~0x3f;
     reg_G2S_DB_WININ &= ~0x3f00;
     reg_G2S_DB_WINOUT &= ~0x3f;

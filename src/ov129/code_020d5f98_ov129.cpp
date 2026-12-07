@@ -35,12 +35,12 @@ const Unk021155a4 data_ov129_02115594 = {1, 1, 1, 1};
 
 s32 gMultiReplacedValueCounts[6];
 
-extern u8 data_ov127_020b3a8c[];
-extern u8 data_ov127_020b3a50[];
-extern u8 data_ov127_020b3a14[];
-extern u8 data_ov127_020b39b4[];
-extern u8 data_ov127_020b3930[];
-extern u8 data_ov127_020b38f4[];
+extern void *data_ov127_020b3a8c[];
+extern void *data_ov127_020b3a50[];
+extern void *data_ov127_020b3a14[];
+extern void *data_ov127_020b39b4[];
+extern void *data_ov127_020b3930[];
+extern void *data_ov127_020b38f4[];
 const Unk0211554c gGroupStartPosYByPlayerCount = {0, -0x40000, -0x80000};
 void *gMultiDieImages[15] = {data_ov127_020b2d40.mUnk_00, data_ov127_020b2d40.mUnk_04, data_ov127_020b2d40.mUnk_08,
                              data_ov127_020b2d40.mUnk_14, data_ov127_020b2d40.mUnk_18, data_ov127_020b2d40.mUnk_34,
@@ -443,9 +443,8 @@ void UnkStruct_020d9000::StartDiceRerolls() {
 }
 
 const Unk02115534 gPayoutSpacingYByPlayerCount = {0, 0x40, 0x40};
-void **gMultiValueImageLists[6] = {(void **) data_ov127_020b3a8c, (void **) data_ov127_020b3a50,
-                                   (void **) data_ov127_020b3a14, (void **) data_ov127_020b39b4,
-                                   (void **) data_ov127_020b3930, (void **) data_ov127_020b38f4};
+void **gMultiValueImageLists[6] = {data_ov127_020b3a8c, data_ov127_020b3a50, data_ov127_020b3a14,
+                                   data_ov127_020b39b4, data_ov127_020b3930, data_ov127_020b38f4};
 const Unk021155a4 data_ov129_021155b4 = {1, 1, 1, 1};
 s32 gFinalCounterPosXByPlayer[4] = {0x16000, 0x56000, 0x96000, 0xd6000};
 const u32 gChangeIconFileIds[4] = {0xcd0a, 0xcd0b, 0xcd0c, 0xcd0d};

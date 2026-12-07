@@ -151,12 +151,10 @@ typedef struct Unk02139604 {
     /* 04 */ s32 mKind;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[0xc];
+    /* 10 */ u32 mUnk_10[5];
     /* 24 */ s32 mUnk_24;
-    /* 28 */ u16 mUnk_28;
-    /* 2a */ u16 mUnk_2a;
+    /* 28 */ s16 mUnk_28;
+    /* 2a */ s16 mUnk_2a;
 } Unk02139604;
 extern Unk02139604 data_ov130_02139604;
 
@@ -436,8 +434,7 @@ extern Unk020b3870 *data_ov127_020b3870;
 
 extern s32 gScreenGap;
 
-typedef struct Unk020b865c Unk020b865c;
-extern Unk020b865c *gScore;
+extern s32 gScore;
 
 extern s32 gFloaterCount;
 
