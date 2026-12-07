@@ -53,8 +53,8 @@ extern Unk021385b0 data_ov130_021385b0[];
 
 extern void *data_02042590[];
 
-class UnkStruct_02136170;
-extern UnkStruct_02136170 data_ov130_0213ad08;
+class WindowFade;
+extern WindowFade data_ov130_0213ad08;
 
 class Widget {
 public:
@@ -107,10 +107,10 @@ public:
     /* 7a */ s16 mUnk_7a;
 };
 
-class UnkStruct_02136170 : public UnkStruct_02023920 {
+class WindowFade : public UnkStruct_02023920 {
 public:
-    UnkStruct_02136170();
-    virtual ~UnkStruct_02136170();
+    WindowFade();
+    virtual ~WindowFade();
     virtual void UpdateFade();
     virtual s32 StartFadeIn(s32 a, s32 b);
     virtual s32 StartFadeOut(s32 a, s32 b);
@@ -120,22 +120,22 @@ public:
     virtual void SetFaded();
     virtual void SetFadeClear();
     void func_ov130_02135230(s32 a);
-    void func_ov130_021352a0();
-    void func_ov130_021353f8();
-    void func_ov130_021354f8();
-    void func_ov130_021357dc();
-    void func_ov130_02135b24();
-    void func_ov130_021360dc();
+    void ResetFade();
+    void RefreshCircleTable();
+    void RefreshCurveTable();
+    void RefreshWindowTable();
+    void ResetWindows();
+    void StopHBlankWindows();
 
     /* 0e */ u8 mUnk_0e;
-    /* 0f */ u8 mUnk_0f;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ u8 mUnk_28;
+    /* 0f */ u8 mIsHBlankActive;
+    /* 10 */ s32 mState;
+    /* 14 */ s32 mFadeKind;
+    /* 18 */ s32 mPendingFadeKind;
+    /* 1c */ s32 mFadeLevel;
+    /* 20 */ s32 mSpeedPerCall;
+    /* 24 */ s32 mAccelerationPerCall;
+    /* 28 */ u8 mHasPendingFadeKind;
 };
 
 typedef struct Unk02138bb0A {
@@ -1019,7 +1019,7 @@ extern u16 data_ov130_0213acc8;
 
 extern u8 data_ov130_0213accc[4];
 
-extern volatile u8 data_ov130_0213ace8;
+extern volatile u8 gWindowFirstRowWritten;
 
 extern s32 gRoundIndex;
 

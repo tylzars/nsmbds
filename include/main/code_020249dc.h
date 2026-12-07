@@ -19,7 +19,7 @@ extern u8 data_0203d2ac;
 void func_ov130_021229d4(void);
 void func_ov130_02122ba8(Unk02139700 *a);
 void func_ov130_02122db8(void);
-void func_ov130_021352d4(void);
+void StopAndResetWindowFade(void);
 
 void func_02024ee8(void);
 void func_02024ee0(void);

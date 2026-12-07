@@ -82,54 +82,54 @@ u8 data_ov130_021391cc[848] = {
     0x93, 0xff, 0xa5, 0xf0, 0xff, 0xb7, 0xff, 0xc9, 0xff, 0xdb, 0xff, 0xed,
 };
 
-UnkStruct_02136170::UnkStruct_02136170() {
-    func_ov130_021352a0();
+WindowFade::WindowFade() {
+    ResetFade();
 }
 
-UnkStruct_02136170::~UnkStruct_02136170() {
-    if (mUnk_0f == 1) {
-        func_ov130_021360dc();
+WindowFade::~WindowFade() {
+    if (mIsHBlankActive == 1) {
+        StopHBlankWindows();
     }
 }
 
-void UnkStruct_02136170::func_ov130_021360dc() {
-    u16 v1 = reg_OS_IME;
+void WindowFade::StopHBlankWindows() {
+    u16 previousMasterEnable = reg_OS_IME;
     reg_OS_IME = 0;
     OS_DisableIrqMask(2);
     GX_HBlankIntr(0);
     OS_SetIrqFunction(2, 0);
-    if (v1 != 0) {
+    if (previousMasterEnable != 0) {
         reg_OS_IME;
         reg_OS_IME = 1;
     }
     reg_GX_DISPCNT &= ~0xe000;
     reg_GXS_DB_DISPCNT &= ~0xe000;
-    if (mUnk_28 == 1) {
-        mUnk_14 = mUnk_18;
-        mUnk_28 = 0;
+    if (mHasPendingFadeKind == 1) {
+        mFadeKind = mPendingFadeKind;
+        mHasPendingFadeKind = 0;
     }
 }
 
-s32 UnkStruct_02136170::StartFadeIn(s32 a, s32 b) {
-    if (mUnk_14 == 1) {
+s32 WindowFade::StartFadeIn(s32 a, s32 b) {
+    if (mFadeKind == 1) {
         return UnkStruct_02023920::StartFadeIn(a, b);
     }
-    if (mUnk_10 == 0 || mUnk_10 == 4) {
+    if (mState == 0 || mState == 4) {
         if (a == 0) {
-            mUnk_20 = 0x200000;
-            mUnk_24 = 0;
+            mSpeedPerCall = 0x200000;
+            mAccelerationPerCall = 0;
         } else {
-            s32 v2;
-            if (mUnk_14 == 0) {
-                v2 = 45;
+            s32 frameCount;
+            if (mFadeKind == 0) {
+                frameCount = 45;
             } else {
-                v2 = 60;
+                frameCount = 60;
             }
-            mUnk_20 = 0x200000 / v2;
-            mUnk_24 = (mUnk_20 << 1) / v2;
-            mUnk_20 = 0;
+            mSpeedPerCall = 0x200000 / frameCount;
+            mAccelerationPerCall = (mSpeedPerCall << 1) / frameCount;
+            mSpeedPerCall = 0;
         }
-        if (mUnk_14 == 2) {
+        if (mFadeKind == 2) {
             FlushCacheRangeOrAll(&data_ov130_0213acec, 2);
             GX_LoadBGPltt(&data_ov130_0213acec, 0, 2);
             GXS_LoadBGPltt(&data_ov130_0213acec, 0, 2);
@@ -138,7 +138,7 @@ s32 UnkStruct_02136170::StartFadeIn(s32 a, s32 b) {
             GX_LoadBGPltt(&data_ov130_02139198, 0, 2);
             GXS_LoadBGPltt(&data_ov130_02139198, 0, 2);
         }
-        mUnk_1c = 0;
+        mFadeLevel = 0;
         reg_G2_WIN0H = 0x7f7f;
         reg_G2_WIN0V = 192;
         reg_G2S_DB_WIN0H = 0x7f7f;
@@ -147,50 +147,50 @@ s32 UnkStruct_02136170::StartFadeIn(s32 a, s32 b) {
         reg_G2_WIN1V = 192;
         reg_G2S_DB_WIN1H = 0x8080;
         reg_G2S_DB_WIN1V = 192;
-        mUnk_10 = 1;
-        func_ov130_02135b24();
-        u16 v1 = reg_OS_IME;
+        mState = 1;
+        ResetWindows();
+        u16 previousMasterEnable = reg_OS_IME;
         reg_OS_IME = 0;
-        OS_SetIrqFunction(2, (void (*)(u32)) func_ov130_02135808);
+        OS_SetIrqFunction(2, (void (*)(u32)) HBlankWindowHandler);
         OS_EnableIrqMask(2);
         GX_HBlankIntr(1);
-        if (v1 != 0) {
+        if (previousMasterEnable != 0) {
             reg_OS_IME;
             reg_OS_IME = 1;
         }
-        mUnk_0f = 1;
+        mIsHBlankActive = 1;
         data_02088828 = 1;
         return 0;
     }
-    if (mUnk_10 == 2) {
+    if (mState == 2) {
         return 1;
     }
-    mUnk_10 = 1;
+    mState = 1;
     data_02088828 = 1;
     return 0;
 }
 
-s32 UnkStruct_02136170::StartFadeOut(s32 a, s32 b) {
-    u16 v1;
-    if (mUnk_10 == 0 || mUnk_10 == 2) {
-        if (mUnk_14 == 1) {
+s32 WindowFade::StartFadeOut(s32 a, s32 b) {
+    u16 previousMasterEnable;
+    if (mState == 0 || mState == 2) {
+        if (mFadeKind == 1) {
             return UnkStruct_02023920::StartFadeOut(a, b);
         }
         if (a == 0) {
-            mUnk_20 = -0x200000;
-            mUnk_24 = 0;
+            mSpeedPerCall = -0x200000;
+            mAccelerationPerCall = 0;
         } else {
-            s32 v2;
-            if (mUnk_14 == 0) {
-                v2 = 45;
+            s32 frameCount;
+            if (mFadeKind == 0) {
+                frameCount = 45;
             } else {
-                v2 = 60;
+                frameCount = 60;
             }
-            mUnk_20 = -0x200000 / v2;
-            mUnk_24 = (-mUnk_20 << 1) / v2;
-            mUnk_20 = mUnk_20 << 1;
+            mSpeedPerCall = -0x200000 / frameCount;
+            mAccelerationPerCall = (-mSpeedPerCall << 1) / frameCount;
+            mSpeedPerCall = mSpeedPerCall << 1;
         }
-        if (mUnk_14 == 2) {
+        if (mFadeKind == 2) {
             FlushCacheRangeOrAll(&data_ov130_0213acf0, 2);
             GX_LoadBGPltt(&data_ov130_0213acf0, 0, 2);
             GXS_LoadBGPltt(&data_ov130_0213acf0, 0, 2);
@@ -199,7 +199,7 @@ s32 UnkStruct_02136170::StartFadeOut(s32 a, s32 b) {
             GX_LoadBGPltt(&data_ov130_02139194, 0, 2);
             GXS_LoadBGPltt(&data_ov130_02139194, 0, 2);
         }
-        mUnk_1c = 0x200000;
+        mFadeLevel = 0x200000;
         reg_G2_WIN0H = 127;
         reg_G2_WIN0V = 192;
         reg_G2S_DB_WIN0H = 127;
@@ -208,44 +208,44 @@ s32 UnkStruct_02136170::StartFadeOut(s32 a, s32 b) {
         reg_G2_WIN1V = 192;
         reg_G2S_DB_WIN1H = 0x80ff;
         reg_G2S_DB_WIN1V = 192;
-        mUnk_10 = 3;
-        func_ov130_02135b24();
-        v1 = reg_OS_IME;
+        mState = 3;
+        ResetWindows();
+        previousMasterEnable = reg_OS_IME;
         reg_OS_IME = 0;
-        OS_SetIrqFunction(2, (void (*)(u32)) func_ov130_02135808);
+        OS_SetIrqFunction(2, (void (*)(u32)) HBlankWindowHandler);
         OS_EnableIrqMask(2);
         GX_HBlankIntr(1);
-        if (v1 != 0) {
+        if (previousMasterEnable != 0) {
             reg_OS_IME;
             reg_OS_IME = 1;
         }
-        mUnk_0f = 1;
+        mIsHBlankActive = 1;
         data_02088828 = 1;
         return 0;
     }
-    if (mUnk_10 == 4) {
+    if (mState == 4) {
         return 1;
     }
-    mUnk_10 = 3;
+    mState = 3;
     data_02088828 = 1;
     return 0;
 }
 
-void UnkStruct_02136170::func_ov130_02135b24() {
-    u32 v1;
+void WindowFade::ResetWindows() {
+    u32 windowInsideMask;
     mUnk_0e = 1;
-    v1 = reg_G2_WININ & ~0x3f | 0x1f;
-    v1 |= 0x20;
-    reg_G2_WININ = v1;
-    v1 = reg_G2S_DB_WININ & ~0x3f | 0x1f;
-    v1 |= 0x20;
-    reg_G2S_DB_WININ = v1;
-    v1 = reg_G2_WININ & ~0x3f00 | 0x1f00;
-    v1 |= 0x2000;
-    reg_G2_WININ = v1;
-    v1 = reg_G2S_DB_WININ & ~0x3f00 | 0x1f00;
-    v1 |= 0x2000;
-    reg_G2S_DB_WININ = v1;
+    windowInsideMask = reg_G2_WININ & ~0x3f | 0x1f;
+    windowInsideMask |= 0x20;
+    reg_G2_WININ = windowInsideMask;
+    windowInsideMask = reg_G2S_DB_WININ & ~0x3f | 0x1f;
+    windowInsideMask |= 0x20;
+    reg_G2S_DB_WININ = windowInsideMask;
+    windowInsideMask = reg_G2_WININ & ~0x3f00 | 0x1f00;
+    windowInsideMask |= 0x2000;
+    reg_G2_WININ = windowInsideMask;
+    windowInsideMask = reg_G2S_DB_WININ & ~0x3f00 | 0x1f00;
+    windowInsideMask |= 0x2000;
+    reg_G2S_DB_WININ = windowInsideMask;
     reg_G2_WINOUT &= ~0x3f;
     reg_G2S_DB_WINOUT &= ~0x3f;
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0xe000 | 0x6000;
@@ -256,11 +256,11 @@ void UnkStruct_02136170::func_ov130_02135b24() {
     }
     data_ov130_0213acf4 = 0;
     data_ov130_0213acf8 = 0;
-    func_ov130_021357dc();
+    RefreshWindowTable();
     data_ov130_0213acf4 = 1;
     data_ov130_0213acf8 = 1;
-    data_ov130_0213ace8 = 0;
-    func_ov130_021357dc();
+    gWindowFirstRowWritten = 0;
+    RefreshWindowTable();
     if ((reg_G2_BLDCNT & 0x80) == 0x80) {
         reg_G2_BLDCNT = 0;
     }
@@ -269,24 +269,24 @@ void UnkStruct_02136170::func_ov130_02135b24() {
     }
 }
 
-void UnkStruct_02136170::UpdateFade() {
-    if (mUnk_14 == 1) {
+void WindowFade::UpdateFade() {
+    if (mFadeKind == 1) {
         UnkStruct_02023920::UpdateFade();
         return;
     }
-    switch (mUnk_10) {
+    switch (mState) {
         case 0:
             return;
         case 1: {
-            BOOL v1 = (data_020887fc != 8 || data_02088814 == 0);
-            if (v1 != 0) {
-                mUnk_1c += mUnk_20;
-                mUnk_20 += mUnk_24;
-                if (mUnk_1c >= 0x200000) {
-                    mUnk_1c = 0x200000;
-                    mUnk_0f = 0;
-                    func_ov130_021360dc();
-                    mUnk_10 = 2;
+            BOOL canAdvance = (data_020887fc != 8 || data_02088814 == 0);
+            if (canAdvance != 0) {
+                mFadeLevel += mSpeedPerCall;
+                mSpeedPerCall += mAccelerationPerCall;
+                if (mFadeLevel >= 0x200000) {
+                    mFadeLevel = 0x200000;
+                    mIsHBlankActive = 0;
+                    StopHBlankWindows();
+                    mState = 2;
                     data_02088828 = 0;
                 }
             }
@@ -295,23 +295,23 @@ void UnkStruct_02136170::UpdateFade() {
         case 2:
             return;
         case 3: {
-            BOOL v1 = (data_020887fc != 8 || data_02088814 == 0);
-            if (v1 != 0) {
-                mUnk_1c += mUnk_20;
-                mUnk_20 += mUnk_24;
-                if (mUnk_1c <= 0) {
-                    mUnk_1c = 0;
-                    mUnk_0f = 0;
-                    s32 v2;
-                    if (mUnk_14 == 0) {
-                        v2 = 16;
+            BOOL canAdvance = (data_020887fc != 8 || data_02088814 == 0);
+            if (canAdvance != 0) {
+                mFadeLevel += mSpeedPerCall;
+                mSpeedPerCall += mAccelerationPerCall;
+                if (mFadeLevel <= 0) {
+                    mFadeLevel = 0;
+                    mIsHBlankActive = 0;
+                    s32 brightnessFactor;
+                    if (mFadeKind == 0) {
+                        brightnessFactor = 16;
                     } else {
-                        v2 = -16;
+                        brightnessFactor = -16;
                     }
-                    G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 63, v2);
-                    G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 63, v2);
-                    func_ov130_021360dc();
-                    mUnk_10 = 4;
+                    G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 63, brightnessFactor);
+                    G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 63, brightnessFactor);
+                    StopHBlankWindows();
+                    mState = 4;
                     data_02088828 = 0;
                 }
             }
@@ -321,210 +321,210 @@ void UnkStruct_02136170::UpdateFade() {
         default:
             return;
     }
-    func_ov130_021357dc();
+    RefreshWindowTable();
 }
 
-void func_ov130_021358d4(void) {
+void WriteFirstWindowRow(void) {
     data_ov130_0213acf4 = data_ov130_0213acf8;
     MIi_CpuCopy32(data_ov130_0213ad34[data_ov130_0213acf4], (u32 *) &reg_G2_WIN0H, 4);
     MIi_CpuCopy32(data_ov130_0213ad34[data_ov130_0213acf4], (u32 *) &reg_G2S_DB_WIN0H, 4);
-    data_ov130_0213ace8 = 1;
+    gWindowFirstRowWritten = 1;
 }
 
-void func_ov130_02135808(void) {
-    u32 v1;
-    u32 a;
-    a = (u32) data_027e0000;
-    a = (s32) a;
-    ((u32 *) (a + 0x3000))[0x3fe] = ((u32 *) ((u32) data_027e0000 + 0x3000))[0x3fe] | 2;
-    v1 = reg_GX_VCOUNT + 1;
-    if ((s32) v1 >= 192) {
-        if (data_ov130_0213ace8 == 1) {
+void HBlankWindowHandler(void) {
+    u32 nextScanline;
+    u32 sharedMemory;
+    sharedMemory = (u32) data_027e0000;
+    sharedMemory = (s32) sharedMemory;
+    ((u32 *) (sharedMemory + 0x3000))[0x3fe] = ((u32 *) ((u32) data_027e0000 + 0x3000))[0x3fe] | 2;
+    nextScanline = reg_GX_VCOUNT + 1;
+    if ((s32) nextScanline >= 192) {
+        if (gWindowFirstRowWritten == 1) {
             return;
         }
-        func_ov130_021358d4();
+        WriteFirstWindowRow();
         return;
     }
     if ((reg_GX_DISPSTAT & 2) == 0) {
         return;
     }
-    MIi_CpuCopy32(data_ov130_0213ad34[data_ov130_0213acf4] + v1, (u32 *) &reg_G2_WIN0H, 4);
-    MIi_CpuCopy32(data_ov130_0213ad34[data_ov130_0213acf4] + v1, (u32 *) &reg_G2S_DB_WIN0H, 4);
-    data_ov130_0213ace8 = 0;
+    MIi_CpuCopy32(data_ov130_0213ad34[data_ov130_0213acf4] + nextScanline, (u32 *) &reg_G2_WIN0H, 4);
+    MIi_CpuCopy32(data_ov130_0213ad34[data_ov130_0213acf4] + nextScanline, (u32 *) &reg_G2S_DB_WIN0H, 4);
+    gWindowFirstRowWritten = 0;
 }
 
-void UnkStruct_02136170::func_ov130_021357dc() {
-    if (mUnk_14 == 2) {
-        func_ov130_021353f8();
+void WindowFade::RefreshWindowTable() {
+    if (mFadeKind == 2) {
+        RefreshCircleTable();
     } else {
-        func_ov130_021354f8();
+        RefreshCurveTable();
     }
 }
 
-void UnkStruct_02136170::func_ov130_021354f8() {
-    s32 v1;
-    s32 v3;
-    s32 v5;
-    s32 v6;
-    Unk0213ad34 *v2;
-    s32 v4;
-    v1 = data_ov130_0213acf4 == 0 ? 1 : 0;
-    v2 = data_ov130_0213ad34[v1];
-    v3 = 0;
-    MIi_CpuClear32(0x80807f7f, v2, 768);
-    v4 = mUnk_1c;
-    if (v4 > 0) {
-        v5 = (s32) (((s64) -96 << 32) / v4) + 0x100000;
-        s64 v11 = v4;
-        v6 = (s32) (((s64) 1 << 32) / v11);
-        while (v5 < 0) {
-            if (v3 >= 192) {
+void WindowFade::RefreshCurveTable() {
+    s32 tableIndex;
+    s32 scanline;
+    s32 position;
+    s32 positionPerScanline;
+    Unk0213ad34 *table;
+    s32 level;
+    tableIndex = data_ov130_0213acf4 == 0 ? 1 : 0;
+    table = data_ov130_0213ad34[tableIndex];
+    scanline = 0;
+    MIi_CpuClear32(0x80807f7f, table, 768);
+    level = mFadeLevel;
+    if (level > 0) {
+        position = (s32) (((s64) -96 << 32) / level) + 0x100000;
+        s64 wideLevel = level;
+        positionPerScanline = (s32) (((s64) 1 << 32) / wideLevel);
+        while (position < 0) {
+            if (scanline >= 192) {
                 break;
             }
-            v5 += v6;
-            v3++;
+            position += positionPerScanline;
+            scanline++;
         }
-        s32 v7 = (s32) ((v11 * ((s64) v5 * 0x532d)) / ((s64) 256 << 32));
-        while (v5 < 0xb0e00) {
-            if (v3 >= 192) {
+        s32 curveOffset = (s32) ((wideLevel * ((s64) position * 0x532d)) / ((s64) 256 << 32));
+        while (position < 0xb0e00) {
+            if (scanline >= 192) {
                 break;
             }
-            v7 += 83;
-            s32 v8 = (32768 - v7) / 256;
-            if (v8 < 0) {
-                v8 = 0;
+            curveOffset += 83;
+            s32 leftEdge = (32768 - curveOffset) / 256;
+            if (leftEdge < 0) {
+                leftEdge = 0;
             }
-            if (v8 > 127) {
-                v8 = 127;
+            if (leftEdge > 127) {
+                leftEdge = 127;
             }
-            v2[v3].mUnk_03 = v8;
-            v2[v3].mUnk_00 = 256 - v2[v3].mUnk_03;
-            v5 += v6;
-            v3++;
+            table[scanline].mUnk_03 = leftEdge;
+            table[scanline].mUnk_00 = 256 - table[scanline].mUnk_03;
+            position += positionPerScanline;
+            scanline++;
         }
-        v7 = (s32) (((s64) mUnk_1c * 0x0f37292c) / ((s64) 1 << 32));
-        while (v5 < 0x11e200) {
-            if (v3 >= 192) {
+        curveOffset = (s32) (((s64) mFadeLevel * 0x0f37292c) / ((s64) 1 << 32));
+        while (position < 0x11e200) {
+            if (scanline >= 192) {
                 break;
             }
-            v7 -= 352;
-            s32 v8 = (32768 - v7) / 256;
-            if (v8 < 0) {
-                v8 = 0;
+            curveOffset -= 352;
+            s32 leftEdge = (32768 - curveOffset) / 256;
+            if (leftEdge < 0) {
+                leftEdge = 0;
             }
-            if (v8 > 127) {
-                v8 = 127;
+            if (leftEdge > 127) {
+                leftEdge = 127;
             }
-            v2[v3].mUnk_03 = v8;
-            v2[v3].mUnk_00 = 256 - v2[v3].mUnk_03;
-            v5 += v6;
-            v3++;
+            table[scanline].mUnk_03 = leftEdge;
+            table[scanline].mUnk_00 = 256 - table[scanline].mUnk_03;
+            position += positionPerScanline;
+            scanline++;
         }
-        while (v5 < 0x161d00) {
-            if (v3 >= 192) {
+        while (position < 0x161d00) {
+            if (scanline >= 192) {
                 break;
             }
-            v7 += 83;
-            s32 v8 = (32768 - v7) / 256;
-            if (v8 < 0) {
-                v8 = 0;
+            curveOffset += 83;
+            s32 leftEdge = (32768 - curveOffset) / 256;
+            if (leftEdge < 0) {
+                leftEdge = 0;
             }
-            if (v8 > 127) {
-                v8 = 127;
+            if (leftEdge > 127) {
+                leftEdge = 127;
             }
-            v2[v3].mUnk_03 = v8;
-            v2[v3].mUnk_00 = 256 - v2[v3].mUnk_03;
-            v5 += v6;
-            v3++;
+            table[scanline].mUnk_03 = leftEdge;
+            table[scanline].mUnk_00 = 256 - table[scanline].mUnk_03;
+            position += positionPerScanline;
+            scanline++;
         }
-        s32 v9 = 0;
-        while (v5 < 0x1cf200) {
-            if (v3 >= 192) {
+        s32 innerOffset = 0;
+        while (position < 0x1cf200) {
+            if (scanline >= 192) {
                 break;
             }
-            v7 += 83;
-            s32 v8 = (32768 - v7) / 256;
-            v9 += 352;
-            s32 v10 = (32768 - v9) / 256;
-            if (v8 < 0) {
-                v8 = 0;
+            curveOffset += 83;
+            s32 leftEdge = (32768 - curveOffset) / 256;
+            innerOffset += 352;
+            s32 innerEdge = (32768 - innerOffset) / 256;
+            if (leftEdge < 0) {
+                leftEdge = 0;
             }
-            if (v8 > 127) {
-                v8 = 127;
+            if (leftEdge > 127) {
+                leftEdge = 127;
             }
-            if (v10 < v8) {
-                v10 = v8;
+            if (innerEdge < leftEdge) {
+                innerEdge = leftEdge;
             }
-            if (v10 > 127) {
-                v10 = 127;
+            if (innerEdge > 127) {
+                innerEdge = 127;
             }
-            v2[v3].mUnk_03 = v8;
-            v2[v3].mUnk_02 = v10;
-            v2[v3].mUnk_01 = 256 - v2[v3].mUnk_02;
-            v2[v3].mUnk_00 = 256 - v2[v3].mUnk_03;
-            v5 += v6;
-            v3++;
+            table[scanline].mUnk_03 = leftEdge;
+            table[scanline].mUnk_02 = innerEdge;
+            table[scanline].mUnk_01 = 256 - table[scanline].mUnk_02;
+            table[scanline].mUnk_00 = 256 - table[scanline].mUnk_03;
+            position += positionPerScanline;
+            scanline++;
         }
     }
     FlushCacheRangeOrAll(data_ov130_0213ad34, 1536);
-    data_ov130_0213acf8 = v1;
+    data_ov130_0213acf8 = tableIndex;
 }
 
-void UnkStruct_02136170::func_ov130_021353f8() {
-    s32 v3;
-    s32 v4;
-    s32 v1 = data_ov130_0213acf4 == 0 ? 1 : 0;
-    MIi_CpuClear32(0x80807f7f, data_ov130_0213ad34[v1], 768);
-    v3 = mUnk_1c >> 12;
-    Unk0213ad34 *v2 = data_ov130_0213ad34[v1];
-    for (v4 = 0; v4 < 96; v4++) {
-        if (96 - v3 <= v4) {
-            s32 v5 = v4 - 96 + v3;
-            s32 v6 = ComputeSquareRoot((s64) (v5 * (v3 * 2 - v5)));
-            s32 v7 = 128 - v6;
-            if (v7 < 0) {
-                v7 = 0;
+void WindowFade::RefreshCircleTable() {
+    s32 radius;
+    s32 scanline;
+    s32 tableIndex = data_ov130_0213acf4 == 0 ? 1 : 0;
+    MIi_CpuClear32(0x80807f7f, data_ov130_0213ad34[tableIndex], 768);
+    radius = mFadeLevel >> 12;
+    Unk0213ad34 *table = data_ov130_0213ad34[tableIndex];
+    for (scanline = 0; scanline < 96; scanline++) {
+        if (96 - radius <= scanline) {
+            s32 depth = scanline - 96 + radius;
+            s32 halfChord = ComputeSquareRoot((s64) (depth * (radius * 2 - depth)));
+            s32 leftEdge = 128 - halfChord;
+            if (leftEdge < 0) {
+                leftEdge = 0;
             }
-            s32 v8 = v6 + 128;
-            if (v8 > 255) {
-                v8 = 0;
+            s32 rightEdge = halfChord + 128;
+            if (rightEdge > 255) {
+                rightEdge = 0;
             }
-            v2[v4].mUnk_03 = v7;
-            v2[v4].mUnk_00 = v8;
+            table[scanline].mUnk_03 = leftEdge;
+            table[scanline].mUnk_00 = rightEdge;
         }
     }
-    s32 v9 = 95;
-    s32 v10;
-    for (v10 = 0; v10 < 96; v10++, v9--) {
-        v2[v10 + 96].mUnk_00 = v2[v9].mUnk_00;
-        v2[v10 + 96].mUnk_03 = v2[v9].mUnk_03;
+    s32 sourceScanline = 95;
+    s32 mirrorScanline;
+    for (mirrorScanline = 0; mirrorScanline < 96; mirrorScanline++, sourceScanline--) {
+        table[mirrorScanline + 96].mUnk_00 = table[sourceScanline].mUnk_00;
+        table[mirrorScanline + 96].mUnk_03 = table[sourceScanline].mUnk_03;
     }
     FlushCacheRangeOrAll(data_ov130_0213ad34, 1536);
-    data_ov130_0213acf8 = v1;
+    data_ov130_0213acf8 = tableIndex;
 }
 
-s32 UnkStruct_02136170::IsFadeClear() {
-    if (mUnk_14 == 1) {
+s32 WindowFade::IsFadeClear() {
+    if (mFadeKind == 1) {
         return UnkStruct_02023920::IsFadeClear();
     }
-    if (mUnk_10 == 0 || mUnk_1c >= 0x200000) {
+    if (mState == 0 || mFadeLevel >= 0x200000) {
         return 1;
     }
     return 0;
 }
 
-s32 UnkStruct_02136170::IsFaded() {
-    if (mUnk_14 == 1) {
+s32 WindowFade::IsFaded() {
+    if (mFadeKind == 1) {
         return UnkStruct_02023920::IsFaded();
     }
-    if (mUnk_10 == 0 || mUnk_1c <= 0) {
+    if (mState == 0 || mFadeLevel <= 0) {
         return 1;
     }
     return 0;
 }
 
-s32 UnkStruct_02136170::IsFading() {
-    if (mUnk_14 == 1) {
+s32 WindowFade::IsFading() {
+    if (mFadeKind == 1) {
         return UnkStruct_02023920::IsFading();
     }
     if (IsFadeClear() == 0 && IsFaded() == 0) {
@@ -533,44 +533,44 @@ s32 UnkStruct_02136170::IsFading() {
     return 0;
 }
 
-void func_ov130_021352d4(void) {
-    if (data_ov130_0213ad08.mUnk_0f == 1) {
-        data_ov130_0213ad08.func_ov130_021360dc();
+void StopAndResetWindowFade(void) {
+    if (data_ov130_0213ad08.mIsHBlankActive == 1) {
+        data_ov130_0213ad08.StopHBlankWindows();
     }
-    data_ov130_0213ad08.func_ov130_021352a0();
+    data_ov130_0213ad08.ResetFade();
 }
 
-void UnkStruct_02136170::func_ov130_021352a0() {
-    mUnk_0f = 0;
+void WindowFade::ResetFade() {
+    mIsHBlankActive = 0;
     mUnk_0e = 1;
-    mUnk_10 = 0;
-    mUnk_1c = 0;
-    mUnk_20 = 0;
-    mUnk_24 = 0;
-    mUnk_14 = 0;
-    mUnk_18 = mUnk_14;
-    mUnk_28 = 0;
+    mState = 0;
+    mFadeLevel = 0;
+    mSpeedPerCall = 0;
+    mAccelerationPerCall = 0;
+    mFadeKind = 0;
+    mPendingFadeKind = mFadeKind;
+    mHasPendingFadeKind = 0;
 }
 
-void UnkStruct_02136170::SetFaded() {
+void WindowFade::SetFaded() {
     UnkStruct_02023920::SetFaded();
 }
 
-void UnkStruct_02136170::SetFadeClear() {
+void WindowFade::SetFadeClear() {
     UnkStruct_02023920::SetFadeClear();
 }
 
-void UnkStruct_02136170::func_ov130_02135230(s32 a) {
-    if (a == mUnk_14) {
-        mUnk_28 = 0;
+void WindowFade::func_ov130_02135230(s32 a) {
+    if (a == mFadeKind) {
+        mHasPendingFadeKind = 0;
         return;
     }
     if (IsFading() != 0) {
-        mUnk_18 = a;
-        mUnk_28 = 1;
+        mPendingFadeKind = a;
+        mHasPendingFadeKind = 1;
     } else {
-        mUnk_14 = a;
-        mUnk_28 = 0;
+        mFadeKind = a;
+        mHasPendingFadeKind = 0;
     }
 }
 
@@ -580,7 +580,7 @@ u8 data_ov130_0213ace4;
 
 u16 data_ov130_0213acf0;
 
-volatile u8 data_ov130_0213ace8;
+volatile u8 gWindowFirstRowWritten;
 
 u16 data_ov130_0213acec;
 
@@ -590,4 +590,4 @@ volatile s32 data_ov130_0213acf8;
 
 Unk0213ad34 data_ov130_0213ad34[2][192];
 
-UnkStruct_02136170 data_ov130_0213ad08;
+WindowFade data_ov130_0213ad08;

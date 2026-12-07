@@ -6,8 +6,8 @@ alias HaltWithRegisters _Z17HaltWithRegistersv 0
 
 alias _ZN18UnkStruct_0200313cC2Ev _ZN18UnkStruct_0200313cC1Ev 0
 alias _ZN18UnkStruct_0201c0f4C2Ev _ZN18UnkStruct_0201c0f4C1Ev 0
-alias _ZN18UnkStruct_020dcb9cC2Ev _ZN18UnkStruct_020dcb9cC1Ev 0
-alias _ZN18UnkStruct_020dcb9cD2Ev _ZN18UnkStruct_020dcb9cD1Ev 0
+alias _ZN10NodeMarkerC2Ev _ZN10NodeMarkerC1Ev 0
+alias _ZN10NodeMarkerD2Ev _ZN10NodeMarkerD1Ev 0
 
 alias UpdateTransition _ZN18UnkStruct_020076ac16UpdateTransitionEv 0
 alias SetupTransition _ZN18UnkStruct_020076ac15SetupTransitionEhii 0
@@ -4511,7 +4511,7 @@ alias data_ov054_021702c8 _ZTV18UnkStruct_021702c8 8
 alias data_ov054_02171070 _ZTV5Block 8
 alias data_ov000_020c9fbc _ZTV18UnkStruct_020bdcc8 8
 alias data_ov000_020ca12c _ZTV18UnkStruct_020c0e18 8
-alias data_ov008_020e9b20 _ZTV18UnkStruct_020dd184 8
+alias data_ov008_020e9b20 _ZTV17NodeMarkerProcess 8
 alias data_ov127_020b1ca8 _ZTV9Character 8
 alias data_ov129_02118854 _ZTV14MultiCharacter 8
 alias data_ov010_02124370 _ZTV13ContentObject 8

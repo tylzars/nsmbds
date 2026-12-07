@@ -5,11 +5,11 @@
 
 class Process;
 
-class UnkStruct_020dc238;
-class UnkStruct_020dc430;
-class UnkStruct_020dc7d8;
-class UnkStruct_020dcb9c;
-class UnkStruct_020dcea0;
+class NodeTileWriter;
+class NodeCursor;
+class PlayerNodeMarker;
+class NodeMarker;
+class BlinkTimers;
 
 typedef struct Unk020dc284 {
     /* 00 */ u32 mUnk_00;
@@ -35,10 +35,10 @@ typedef struct Unk020e39e4 {
     /* 05 */ u8 pad_05[3];
 } Unk020e39e4;
 
-typedef BOOL (UnkStruct_020dcb9c::*Unk020dcd88A)(s32, s32);
-typedef BOOL (UnkStruct_020dcb9c::*Unk020dcd88B)(UnkStruct_020dcea0 *);
-typedef BOOL (UnkStruct_020dc430::*Unk020dc6a0A)(UnkStruct_020dc7d8 *, UnkStruct_020dcea0 *);
-typedef BOOL (UnkStruct_020dc7d8::*Unk020dc9d0A)(UnkStruct_020dcea0 *);
+typedef BOOL (NodeMarker::*Unk020dcd88A)(s32, s32);
+typedef BOOL (NodeMarker::*Unk020dcd88B)(BlinkTimers *);
+typedef BOOL (NodeCursor::*Unk020dc6a0A)(PlayerNodeMarker *, BlinkTimers *);
+typedef BOOL (PlayerNodeMarker::*Unk020dc9d0A)(BlinkTimers *);
 
 typedef struct Unk020ee848 {
     /* 00 */ Unk020dcd88A mUnk_00;
@@ -60,7 +60,7 @@ extern const Unk020dc408 data_ov008_020e2e60;
 extern const Unk020dc408 data_ov008_020e2e68;
 extern const Unk020dc408 data_ov008_020e2e70;
 extern const Unk020dc408 data_ov008_020e2e78;
-extern const u32 data_ov008_020e2e80[2];
+extern const u32 gCursorEntryIndices[2];
 extern const Unk020dc408 data_ov008_020e2e88;
 extern const Unk020dc408 data_ov008_020e2e90;
 extern const Unk020dc408 data_ov008_020e2e98;
@@ -114,7 +114,7 @@ extern const Unk020dc284 data_ov008_020e30c4;
 extern const Unk020dc284 data_ov008_020e30d0;
 extern const Unk020dc284 data_ov008_020e30dc;
 extern const Unk020dc284 data_ov008_020e30e8;
-extern const u16 data_ov008_020e30f4[3][2];
+extern const u16 gBlinkFrameCounts[3][2];
 extern const Unk020dc284 data_ov008_020e3100;
 extern const Unk020dc284 data_ov008_020e310c;
 extern const Unk020dc284 data_ov008_020e3118;
@@ -196,7 +196,7 @@ extern const u16 data_ov008_020e38c4[18][2];
 extern const Unk020dce00 data_ov008_020e390c[18];
 extern const Unk020dce00 data_ov008_020e3954[18];
 extern const Unk020dce00 data_ov008_020e399c[18];
-extern const Unk020e39e4 data_ov008_020e39e4[9];
+extern const Unk020e39e4 gNodePositionTables[9];
 extern const Unk020dce00 data_ov008_020e3a2c[19];
 extern const Unk020dce00 data_ov008_020e3a78[19];
 extern const Unk020dce00 data_ov008_020e3ac4[19];
@@ -219,122 +219,122 @@ extern const Unk020dc284 *data_ov008_020e9a00[5];
 extern const Unk020dc284 *data_ov008_020e9a14[7];
 extern const Unk020dc284 *data_ov008_020e9a30[7];
 extern const Unk020dc284 *data_ov008_020e9a4c[8];
-extern const Unk020dc408 *data_ov008_020e9a6c[9];
+extern const Unk020dc408 *gNodeEntrySets[9];
 extern const Unk020dc284 *data_ov008_020e9a90[10];
 extern const Unk020dc284 *data_ov008_020e9ab8[11];
 extern const Unk020dc284 *data_ov008_020e9ae4[13];
-extern Unk020ee818 data_ov008_020ee818[];
-extern Unk020ee7f8 data_ov008_020ee7f8[];
-extern Unk020ee848 data_ov008_020ee848[];
+extern Unk020ee818 gCursorStateEntries[];
+extern Unk020ee7f8 gPlayerStateEntries[];
+extern Unk020ee848 gBlinkStateEntries[];
 
-class UnkStruct_020dc238 {
+class NodeTileWriter {
 public:
-    UnkStruct_020dc238();
-    ~UnkStruct_020dc238();
-    void func_ov008_020dc238();
-    void func_ov008_020dc260();
+    NodeTileWriter();
+    ~NodeTileWriter();
+    void UpdateTiles();
+    void InitTiles();
     BOOL WriteSubBg0ScrTileIndicesForNewBits(u32 a);
     void WriteSubBg0ScrTileIndices(const u16 (*a)[2], s32 b);
 
-    /* 0 */ u32 mUnk_00;
+    /* 0 */ u32 mAppliedNodeMask;
 };
 
-class UnkStruct_020dcb9c {
+class NodeMarker {
 public:
-    UnkStruct_020dcb9c();
-    ~UnkStruct_020dcb9c();
-    void func_ov008_020dcb9c();
-    void func_ov008_020dcc30(UnkStruct_020dcea0 *a);
-    void func_ov008_020dcc70(u16 *a);
+    NodeMarker();
+    ~NodeMarker();
+    void DrawIfVisible();
+    void AdvanceBlinkHandler(BlinkTimers *a);
+    void AdvanceShownBlink(u16 *a);
     BOOL func_ov008_020dcca4(u32 a, s32 b);
-    void func_ov008_020dccd0(u16 *a);
+    void AdvanceHiddenBlink(u16 *a);
     BOOL func_ov008_020dcd04(u32 a, s32 b);
-    BOOL func_ov008_020dcd30(u32 a, s32 b);
-    BOOL func_ov008_020dcd5c(u32 a, s32 b);
-    void func_ov008_020dcd88(s32 a, s32 b, s32 c);
-    void func_ov008_020dce00(Unk020dce00 *a, u32 b);
-    void func_ov008_020dce70(s32 a, s32 b, s32 c, s32 d);
+    BOOL EnterShownState(u32 a, s32 b);
+    BOOL EnterHiddenState(u32 a, s32 b);
+    void EnterBlinkStateByIndex(s32 a, s32 b, s32 c);
+    void RefreshNodePos(Unk020dce00 *a, u32 b);
+    void InitMarker(s32 a, s32 b, s32 c, s32 d);
 
-    /* 00 */ Unk020dcd88B mUnk_00;
-    /* 08 */ Unk020dce00 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 mUnk_10;
+    /* 00 */ Unk020dcd88B mBlinkHandlerFunc;
+    /* 08 */ Unk020dce00 mPos;
+    /* 0c */ s32 mEntryIndex;
+    /* 10 */ u8 mIsVisible;
     /* 11 */ u8 pad_11[3];
-    /* 14 */ s32 mUnk_14;
+    /* 14 */ s32 mTimerIndex;
 };
 
-class UnkStruct_020dc430 : public UnkStruct_020dcb9c {
+class NodeCursor : public NodeMarker {
 public:
-    UnkStruct_020dc430();
-    ~UnkStruct_020dc430();
-    void func_ov008_020dc430(UnkStruct_020dc7d8 *a, UnkStruct_020dcea0 *b);
-    void func_ov008_020dc488(UnkStruct_020dc7d8 *a, UnkStruct_020dcea0 *b);
-    BOOL func_ov008_020dc500(UnkStruct_020dc7d8 *a, UnkStruct_020dcea0 *b);
-    void func_ov008_020dc56c(UnkStruct_020dc7d8 *a, UnkStruct_020dcea0 *b);
-    BOOL func_ov008_020dc5a4(UnkStruct_020dc7d8 *a, UnkStruct_020dcea0 *b);
-    void func_ov008_020dc60c(UnkStruct_020dc7d8 *a, UnkStruct_020dcea0 *b);
-    BOOL func_ov008_020dc668();
-    void func_ov008_020dc6a0(s32 a, UnkStruct_020dc7d8 *b, UnkStruct_020dcea0 *c);
-    UnkStruct_020dc7d8 *func_ov008_020dc718(UnkStruct_020dc7d8 *a);
-    void func_ov008_020dc74c(UnkStruct_020dcea0 *a);
+    NodeCursor();
+    ~NodeCursor();
+    void AdvanceState(PlayerNodeMarker *a, BlinkTimers *b);
+    void AdvanceOccupiedState(PlayerNodeMarker *a, BlinkTimers *b);
+    BOOL EnterOccupiedState(PlayerNodeMarker *a, BlinkTimers *b);
+    void AdvanceTravelState(PlayerNodeMarker *a, BlinkTimers *b);
+    BOOL EnterTravelState(PlayerNodeMarker *a, BlinkTimers *b);
+    void AdvanceNodeState(PlayerNodeMarker *a, BlinkTimers *b);
+    BOOL EnterNodeState();
+    void EnterCursorStateByIndex(s32 a, PlayerNodeMarker *b, BlinkTimers *c);
+    PlayerNodeMarker *FindMarkerOnNode(PlayerNodeMarker *a);
+    void InitCursor(BlinkTimers *a);
 
-    /* 18 */ Unk020dc6a0A mUnk_18;
-    /* 20 */ UnkStruct_020dc7d8 *mUnk_20;
-    /* 24 */ u8 mUnk_24;
+    /* 18 */ Unk020dc6a0A mStateHandlerFunc;
+    /* 20 */ PlayerNodeMarker *mMarkerOnNode;
+    /* 24 */ u8 mNodeIndex;
     /* 25 */ u8 pad_25[3];
 };
 
-class UnkStruct_020dc7d8 : public UnkStruct_020dcb9c {
+class PlayerNodeMarker : public NodeMarker {
 public:
-    UnkStruct_020dc7d8();
-    ~UnkStruct_020dc7d8();
-    void func_ov008_020dc7d8(UnkStruct_020dcea0 *a);
-    void func_ov008_020dc840(UnkStruct_020dcea0 *a);
-    BOOL func_ov008_020dc874(UnkStruct_020dcea0 *a);
-    void func_ov008_020dc8b8(UnkStruct_020dcea0 *a);
-    BOOL func_ov008_020dc950(UnkStruct_020dcea0 *a);
-    void func_ov008_020dc9d0(s32 a, UnkStruct_020dcea0 *b);
-    void func_ov008_020dca3c(UnkStruct_020dcea0 *a);
-    void func_ov008_020dca98();
-    void func_ov008_020dcac4(s32 a, UnkStruct_020dcea0 *b);
+    PlayerNodeMarker();
+    ~PlayerNodeMarker();
+    void AdvanceState(BlinkTimers *a);
+    void AdvanceFastState(BlinkTimers *a);
+    BOOL EnterFastState(BlinkTimers *a);
+    void AdvanceSlowState(BlinkTimers *a);
+    BOOL EnterSlowState(BlinkTimers *a);
+    void EnterPlayerStateByIndex(s32 a, BlinkTimers *b);
+    void RefreshBlink(BlinkTimers *a);
+    void ShowSteady();
+    void InitPlayerMarker(s32 a, BlinkTimers *b);
 
-    /* 18 */ Unk020dc9d0A mUnk_18;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ u8 mUnk_28;
+    /* 18 */ Unk020dc9d0A mStateHandlerFunc;
+    /* 20 */ s32 mPlayerIndex;
+    /* 24 */ s32 mStateNumber;
+    /* 28 */ u8 mNodeIndex;
     /* 29 */ u8 pad_29[3];
 };
 
-class UnkStruct_020dcea0 {
+class BlinkTimers {
 public:
-    UnkStruct_020dcea0();
-    ~UnkStruct_020dcea0();
-    void func_ov008_020dcea0();
-    void func_ov008_020dcf04();
+    BlinkTimers();
+    ~BlinkTimers();
+    void AdvanceTimers();
+    void InitTimers();
 
-    /* 0 */ u16 mUnk_00[3];
-    /* 6 */ u8 mUnk_06[3];
+    /* 0 */ u16 mTimers[3];
+    /* 6 */ u8 mFrameCountIndices[3];
     /* 9 */ u8 pad_09[3];
 };
 
-class UnkStruct_020dd184 : public EndOnFailedCreateProcess {
+class NodeMarkerProcess : public EndOnFailedCreateProcess {
 public:
-    UnkStruct_020dd184();
-    virtual ~UnkStruct_020dd184();
+    NodeMarkerProcess();
+    virtual ~NodeMarkerProcess();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
 
-    /* 5c */ UnkStruct_020dc7d8 mUnk_5c[2];
-    /* b4 */ UnkStruct_020dc430 mUnk_b4;
-    /* dc */ UnkStruct_020dc238 mUnk_dc;
-    /* e0 */ UnkStruct_020dcea0 mUnk_e0;
+    /* 5c */ PlayerNodeMarker mPlayerMarkers[2];
+    /* b4 */ NodeCursor mCursor;
+    /* dc */ NodeTileWriter mTileWriter;
+    /* e0 */ BlinkTimers mBlinkTimers;
 };
 
 u32 func_ov008_020dc1f8(s32 a);
 u32 func_ov008_020dc218(s32 a);
-u32 func_ov008_020dc3a8(void);
-const Unk020dc408 *func_ov008_020dc408(s32 a);
-s32 func_ov008_020dd038(s32 a);
-Process *func_ov008_020dd1f4(void);
+u32 ComputeFlaggedNodeMask(void);
+const Unk020dc408 *GetNodeEntrySet(s32 worldIndex);
+s32 RemapWorldIndex(s32 worldIndex);
+Process *CreateNodeMarkerProcess(void);

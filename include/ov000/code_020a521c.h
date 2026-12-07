@@ -2,28 +2,28 @@
 
 #include "types.h"
 
-class UnkStruct_020a521c {
+class TileRunWriter {
 public:
-    BOOL func_ov000_020a521c();
-    BOOL func_ov000_020a53b4();
-    void func_ov000_020a5610();
-    BOOL func_ov000_020a56f8();
-    BOOL func_ov000_020a57dc();
-    u16 func_ov000_020a5af8(u16 a);
-    void func_ov000_020a4aa4();
-    BOOL func_ov000_020a4b50();
-    BOOL func_ov000_020a4c54();
-    void func_ov000_020a4e3c();
-    BOOL func_ov000_020a4ee8();
-    BOOL func_ov000_020a4f7c();
-    void func_ov000_020a5130();
+    BOOL WriteRowPairBody();
+    BOOL WriteRowPairHead();
+    void WriteColumnPairTail();
+    BOOL WriteColumnPairBody();
+    BOOL WriteColumnPairHead();
+    u16 ComputeTileInSet(u16 a);
+    void WriteRowTail();
+    BOOL WriteRowBody();
+    BOOL WriteRowHead();
+    void WriteColumnTail();
+    BOOL WriteColumnBody();
+    BOOL WriteColumnHead();
+    void WriteRowPairTail();
 
-    /* 0x00 */ u16 mUnk_00;
-    /* 0x02 */ u16 mUnk_02;
-    /* 0x04 */ s16 mUnk_04;
+    /* 0x00 */ u16 mCoordColumn;
+    /* 0x02 */ u16 mCoordRow;
+    /* 0x04 */ s16 mTileCountRemaining;
     /* 0x06 */ u8 pad_06[2];
-    /* 0x08 */ s32 mUnk_08;
-    /* 0x0c */ s32 mUnk_0c;
+    /* 0x08 */ s32 mKind;
+    /* 0x0c */ s32 mSetIndex;
 };
 
 class TileMapView;

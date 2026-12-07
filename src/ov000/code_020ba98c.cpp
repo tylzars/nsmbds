@@ -390,7 +390,7 @@ void TileMapView::func_ov000_020bc870() {
     data_ov000_020cad0c = 31;
 }
 
-void TileMapView::func_ov000_020bc800(u32 b) {
+void TileMapView::LoadThemeFilesAndResetBg3Sequence(u32 b) {
     LoadFileTableToObjVramOnce(19);
     if (func_0201f220(b)->mUnk_02 == 15 || func_0201f220(b)->mUnk_02 == 16) {
         LoadWYouganNsbmdAndObjVramFiles();
@@ -1344,7 +1344,7 @@ static inline Unk020c4608Fn data_ov000_020c91f0_inline() {
     return &TileMapView::func_ov000_020bc870;
 }
 static inline Unk020c4608Fn data_ov000_020c92e0_inline() {
-    return (Unk020c4608Fn) &TileMapView::func_ov000_020bc800;
+    return (Unk020c4608Fn) &TileMapView::LoadThemeFilesAndResetBg3Sequence;
 }
 static inline Unk020c4608Fn data_ov000_020c92d8_inline() {
     return &TileMapView::func_ov000_020bc870;
@@ -1364,10 +1364,10 @@ static inline Unk020c4608Fn data_ov000_020c92a8_inline() {
     return &TileMapView::func_ov000_020bc870;
 }
 static inline Unk020c4608Fn data_ov000_020c92a0_inline() {
-    return (Unk020c4608Fn) &TileMapView::func_ov000_020bc800;
+    return (Unk020c4608Fn) &TileMapView::LoadThemeFilesAndResetBg3Sequence;
 }
 static inline Unk020c4608Fn data_ov000_020c9298_inline() {
-    return (Unk020c4608Fn) &TileMapView::func_ov000_020bc800;
+    return (Unk020c4608Fn) &TileMapView::LoadThemeFilesAndResetBg3Sequence;
 }
 static inline Unk020c4608Fn data_ov000_020c9290_inline() {
     return &TileMapView::func_ov000_020bc870;
@@ -1385,7 +1385,7 @@ static inline Unk020c4608Fn data_ov000_020c9270_inline() {
     return &TileMapView::func_ov000_020bc870;
 }
 static inline Unk020c4608Fn data_ov000_020c9268_inline() {
-    return (Unk020c4608Fn) &TileMapView::func_ov000_020bc800;
+    return (Unk020c4608Fn) &TileMapView::LoadThemeFilesAndResetBg3Sequence;
 }
 static inline Unk020c4608Fn data_ov000_020c9260_inline() {
     return &TileMapView::func_ov000_020bc870;
@@ -1406,7 +1406,7 @@ static inline Unk020c4608Fn data_ov000_020c9238_inline() {
     return &TileMapView::func_ov000_020bc870;
 }
 static inline Unk020c4608Fn data_ov000_020c9230_inline() {
-    return (Unk020c4608Fn) &TileMapView::func_ov000_020bc800;
+    return (Unk020c4608Fn) &TileMapView::LoadThemeFilesAndResetBg3Sequence;
 }
 static inline Unk020c4608Fn data_ov000_020c9228_inline() {
     return &TileMapView::func_ov000_020bc870;
@@ -1445,7 +1445,7 @@ static inline Unk020c4608Fn data_ov000_020c91d0_inline() {
     return &TileMapView::func_ov000_020bc870;
 }
 static inline Unk020c4608Fn data_ov000_020c92b0_inline() {
-    return (Unk020c4608Fn) &TileMapView::func_ov000_020bc800;
+    return (Unk020c4608Fn) &TileMapView::LoadThemeFilesAndResetBg3Sequence;
 }
 static inline Unk020c4608Fn data_ov000_020c91c0_inline() {
     return &TileMapView::func_ov000_020bc870;

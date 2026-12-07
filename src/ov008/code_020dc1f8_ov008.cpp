@@ -13,7 +13,7 @@
 
 const Unk020dc408 data_ov008_020e2ea0 = {data_ov008_020e9a30, 7};
 const Unk020dc408 data_ov008_020e2e58 = {data_ov008_020e9a4c, 8};
-const u32 data_ov008_020e2e80[2] = {0x19, 0x1a};
+const u32 gCursorEntryIndices[2] = {0x19, 0x1a};
 const Unk020dc408 data_ov008_020e2e88 = {data_ov008_020e99f4, 3};
 const Unk020dc408 data_ov008_020e2e70 = {data_ov008_020e9a00, 5};
 const Unk020dc408 data_ov008_020e2e90 = {data_ov008_020e9a90, 10};
@@ -42,7 +42,7 @@ const Unk020dc284 data_ov008_020e2f2c = {0x80000, data_ov008_020e341c, 8};
 const Unk020dc284 data_ov008_020e310c = {0x8000, data_ov008_020e37dc, 12};
 const Unk020dc284 data_ov008_020e2eb4 = {0x10000, data_ov008_020e367c, 8};
 const Unk020dc284 data_ov008_020e3100 = {0x800, data_ov008_020e34dc, 8};
-const u16 data_ov008_020e30f4[3][2] = {{0x3c, 0x14}, {0x3c, 0x3c}, {0xa, 0xa}};
+const u16 gBlinkFrameCounts[3][2] = {{0x3c, 0x14}, {0x3c, 0x3c}, {0xa, 0xa}};
 const Unk020dc284 data_ov008_020e3040 = {0x80000, data_ov008_020e347c, 8};
 const Unk020dc284 data_ov008_020e3178 = {0x100, data_ov008_020e3154, 3};
 const Unk020dc284 data_ov008_020e3118 = {0x1000, data_ov008_020e32dc, 6};
@@ -203,7 +203,7 @@ const Unk020dce00 data_ov008_020e399c[18] = {{0xb, 0x37},  {0x1b, 0x37}, {0x2b, 
                                              {0x5b, 0x37}, {0x6f, 0x37}, {0x83, 0x37}, {0x93, 0x37}, {0xa3, 0x37},
                                              {0xb3, 0x37}, {0xc7, 0x37}, {0xdf, 0x37}, {0x53, 0x4b}, {-9, -0xd},
                                              {-9, -0xd},   {0x33, 0x23}, {0x4b, 0x23}};
-const Unk020e39e4 data_ov008_020e39e4[9] = {
+const Unk020e39e4 gNodePositionTables[9] = {
     {data_ov008_020e3a2c, 19}, {data_ov008_020e3b10, 20}, {data_ov008_020e390c, 18},
     {data_ov008_020e3a78, 19}, {data_ov008_020e3c5c, 24}, {data_ov008_020e3bb0, 21},
     {data_ov008_020e3954, 18}, {data_ov008_020e3ac4, 19}, {data_ov008_020e399c, 18}};
@@ -284,9 +284,9 @@ const Unk020dc284 *data_ov008_020e9a14[7] = {&data_ov008_020e319c, &data_ov008_0
 const Unk020dc284 *data_ov008_020e9a4c[8] = {&data_ov008_020e2ed8, &data_ov008_020e307c, &data_ov008_020e31cc,
                                              &data_ov008_020e31d8, &data_ov008_020e2fa4, &data_ov008_020e2f20,
                                              &data_ov008_020e2ef0, &data_ov008_020e31e4};
-const Unk020dc408 *data_ov008_020e9a6c[9] = {&data_ov008_020e2ea0, &data_ov008_020e2e98, &data_ov008_020e2e58,
-                                             &data_ov008_020e2e78, &data_ov008_020e2e90, &data_ov008_020e2e70,
-                                             &data_ov008_020e2e60, &data_ov008_020e2e68, &data_ov008_020e2e88};
+const Unk020dc408 *gNodeEntrySets[9] = {&data_ov008_020e2ea0, &data_ov008_020e2e98, &data_ov008_020e2e58,
+                                        &data_ov008_020e2e78, &data_ov008_020e2e90, &data_ov008_020e2e70,
+                                        &data_ov008_020e2e60, &data_ov008_020e2e68, &data_ov008_020e2e88};
 const Unk020dc284 *data_ov008_020e9a90[10] = {
     &data_ov008_020e30dc, &data_ov008_020e3184, &data_ov008_020e3190, &data_ov008_020e30a0, &data_ov008_020e31a8,
     &data_ov008_020e3004, &data_ov008_020e2f80, &data_ov008_020e2fbc, &data_ov008_020e3028, &data_ov008_020e3010};
@@ -299,425 +299,425 @@ const Unk020dc284 *data_ov008_020e9ae4[13] = {
     &data_ov008_020e301c, &data_ov008_020e2fd4, &data_ov008_020e3064, &data_ov008_020e2f8c, &data_ov008_020e2f44,
     &data_ov008_020e3088, &data_ov008_020e3178, &data_ov008_020e2ff8};
 
-Process *func_ov008_020dd1f4(void) {
-    return new UnkStruct_020dd184();
+Process *CreateNodeMarkerProcess(void) {
+    return new NodeMarkerProcess();
 }
 
-UnkStruct_020dd184::UnkStruct_020dd184() {}
+NodeMarkerProcess::NodeMarkerProcess() {}
 
-UnkStruct_020dd184::~UnkStruct_020dd184() {}
+NodeMarkerProcess::~NodeMarkerProcess() {}
 
-s32 UnkStruct_020dd184::TryInitOnCreate() {
-    mUnk_e0.func_ov008_020dcf04();
-    mUnk_b4.func_ov008_020dc74c(&mUnk_e0);
-    for (s32 a = 0; a < 2; a++) {
-        mUnk_5c[a].func_ov008_020dcac4(a, &mUnk_e0);
+s32 NodeMarkerProcess::TryInitOnCreate() {
+    mBlinkTimers.InitTimers();
+    mCursor.InitCursor(&mBlinkTimers);
+    for (s32 playerIndex = 0; playerIndex < 2; playerIndex++) {
+        mPlayerMarkers[playerIndex].InitPlayerMarker(playerIndex, &mBlinkTimers);
     }
-    mUnk_dc.func_ov008_020dc260();
+    mTileWriter.InitTiles();
     return 1;
 }
 
-s32 func_ov008_020dd038(s32 a) {
-    if (a == 7) {
+s32 RemapWorldIndex(s32 worldIndex) {
+    if (worldIndex == 7) {
         if ((u8) (data_02088bdc.mUnk_70.mUnk_00[7][6] & 0x80) != 0) {
             return 8;
         }
     }
-    return a;
+    return worldIndex;
 }
 
-s32 UnkStruct_020dd184::AdvanceOnExecute() {
-    mUnk_e0.func_ov008_020dcea0();
-    for (s32 a = 0; a < 2; a++) {
-        mUnk_5c[a].func_ov008_020dc7d8(&mUnk_e0);
+s32 NodeMarkerProcess::AdvanceOnExecute() {
+    mBlinkTimers.AdvanceTimers();
+    for (s32 playerIndex = 0; playerIndex < 2; playerIndex++) {
+        mPlayerMarkers[playerIndex].AdvanceState(&mBlinkTimers);
     }
-    mUnk_b4.func_ov008_020dc430(mUnk_5c, &mUnk_e0);
-    mUnk_dc.func_ov008_020dc238();
+    mCursor.AdvanceState(mPlayerMarkers, &mBlinkTimers);
+    mTileWriter.UpdateTiles();
     return 1;
 }
 
-s32 UnkStruct_020dd184::DrawObject() {
-    mUnk_b4.func_ov008_020dcb9c();
-    for (s32 a = 0; a < 2; a++) {
-        mUnk_5c[a].func_ov008_020dcb9c();
+s32 NodeMarkerProcess::DrawObject() {
+    mCursor.DrawIfVisible();
+    for (s32 playerIndex = 0; playerIndex < 2; playerIndex++) {
+        mPlayerMarkers[playerIndex].DrawIfVisible();
     }
     return 1;
 }
 
-s32 UnkStruct_020dd184::Release() {
+s32 NodeMarkerProcess::Release() {
     return 1;
 }
 
-UnkStruct_020dcea0::UnkStruct_020dcea0() {
-    MI_CpuFill8(mUnk_00, 0, 6);
-    MI_CpuFill8(mUnk_06, 0, 3);
+BlinkTimers::BlinkTimers() {
+    MI_CpuFill8(mTimers, 0, 6);
+    MI_CpuFill8(mFrameCountIndices, 0, 3);
 }
 
-UnkStruct_020dcea0::~UnkStruct_020dcea0() {}
+BlinkTimers::~BlinkTimers() {}
 
-void UnkStruct_020dcea0::func_ov008_020dcf04() {
-    u16 *v1 = mUnk_00;
-    u8 *v2 = mUnk_06;
-    const u16 *v4 = data_ov008_020e30f4[0];
-    u8 *v3 = v2;
-    MI_CpuFill8(v2, 0, 3);
-    for (; v1 != (u16 *) v2; v1++, v4 += 2) {
-        *v1 = v4[*v3++];
+void BlinkTimers::InitTimers() {
+    u16 *timerPtr = mTimers;
+    u8 *indicesPtr = mFrameCountIndices;
+    const u16 *frameCountRowPtr = gBlinkFrameCounts[0];
+    u8 *indexPtr = indicesPtr;
+    MI_CpuFill8(indicesPtr, 0, 3);
+    for (; timerPtr != (u16 *) indicesPtr; timerPtr++, frameCountRowPtr += 2) {
+        *timerPtr = frameCountRowPtr[*indexPtr++];
     }
 }
 
-void UnkStruct_020dcea0::func_ov008_020dcea0() {
-    u16 *v1 = mUnk_00;
-    u16 *v4 = mUnk_00 + 3;
-    u8 *v2 = mUnk_06;
-    const u16 *v3 = data_ov008_020e30f4[0];
-    for (; v1 != v4; v1++, v2++, v3 += 2) {
-        if (*v1 != 0) {
-            *v1 = *v1 - 1;
+void BlinkTimers::AdvanceTimers() {
+    u16 *timerPtr = mTimers;
+    u16 *timersEnd = mTimers + 3;
+    u8 *indexPtr = mFrameCountIndices;
+    const u16 *frameCountRowPtr = gBlinkFrameCounts[0];
+    for (; timerPtr != timersEnd; timerPtr++, indexPtr++, frameCountRowPtr += 2) {
+        if (*timerPtr != 0) {
+            *timerPtr = *timerPtr - 1;
         } else {
-            *v2 = ~*v2 & 1;
-            *v1 = v3[*v2];
+            *indexPtr = ~*indexPtr & 1;
+            *timerPtr = frameCountRowPtr[*indexPtr];
         }
     }
 }
 
-UnkStruct_020dcb9c::UnkStruct_020dcb9c() {}
+NodeMarker::NodeMarker() {}
 
-UnkStruct_020dcb9c::~UnkStruct_020dcb9c() {}
+NodeMarker::~NodeMarker() {}
 
-void UnkStruct_020dcb9c::func_ov008_020dce70(s32 a, s32 b, s32 c, s32 d) {
-    mUnk_0c = c;
-    mUnk_08.mUnk_00 = 0;
-    mUnk_08.mUnk_02 = 0;
-    func_ov008_020dcd88(a, b, d);
+void NodeMarker::InitMarker(s32 state, s32 nodeIndex, s32 entryIndex, s32 timerIndex) {
+    mEntryIndex = entryIndex;
+    mPos.mUnk_00 = 0;
+    mPos.mUnk_02 = 0;
+    EnterBlinkStateByIndex(state, nodeIndex, timerIndex);
 }
 
-void UnkStruct_020dcb9c::func_ov008_020dce00(Unk020dce00 *a, u32 b) {
-    const Unk020e39e4 *v1 = &data_ov008_020e39e4[func_ov008_020dd038(data_02088bdc.mUnk_20)];
-    const Unk020dce00 *v2;
-    Unk020dce00 c;
-    v2 = v1->mUnk_00;
-    if (v2 != 0 && (u8) b < v1->mUnk_04) {
-        c = (v2 = v1->mUnk_00)[b];
-        *a = c;
+void NodeMarker::RefreshNodePos(Unk020dce00 *outPos, u32 nodeIndex) {
+    const Unk020e39e4 *positionTable = &gNodePositionTables[RemapWorldIndex(data_02088bdc.mUnk_20)];
+    const Unk020dce00 *positions;
+    Unk020dce00 nodePosition;
+    positions = positionTable->mUnk_00;
+    if (positions != 0 && (u8) nodeIndex < positionTable->mUnk_04) {
+        nodePosition = (positions = positionTable->mUnk_00)[nodeIndex];
+        *outPos = nodePosition;
     }
 }
 
-void UnkStruct_020dcb9c::func_ov008_020dcd88(s32 a, s32 b, s32 c) {
-    if (a >= 4) {
+void NodeMarker::EnterBlinkStateByIndex(s32 state, s32 nodeIndex, s32 timerIndex) {
+    if (state >= 4) {
         return;
     }
-    Unk020ee848 *v1 = &data_ov008_020ee848[a];
-    if (v1->mUnk_00 != 0) {
-        if ((this->*v1->mUnk_00)(b, c) == 0) {
+    Unk020ee848 *stateEntry = &gBlinkStateEntries[state];
+    if (stateEntry->mUnk_00 != 0) {
+        if ((this->*stateEntry->mUnk_00)(nodeIndex, timerIndex) == 0) {
             return;
         }
     }
-    mUnk_00 = v1->mUnk_08;
+    mBlinkHandlerFunc = stateEntry->mUnk_08;
 }
 
-BOOL UnkStruct_020dcb9c::func_ov008_020dcd5c(u32 a, s32 b) {
-    mUnk_14 = b;
-    mUnk_10 = 0;
-    func_ov008_020dce00(&mUnk_08, a);
+BOOL NodeMarker::EnterHiddenState(u32 nodeIndex, s32 timerIndex) {
+    mTimerIndex = timerIndex;
+    mIsVisible = 0;
+    RefreshNodePos(&mPos, nodeIndex);
     return 1;
 }
 
-BOOL UnkStruct_020dcb9c::func_ov008_020dcd30(u32 a, s32 b) {
-    mUnk_14 = b;
-    mUnk_10 = 1;
-    func_ov008_020dce00(&mUnk_08, a);
+BOOL NodeMarker::EnterShownState(u32 nodeIndex, s32 timerIndex) {
+    mTimerIndex = timerIndex;
+    mIsVisible = 1;
+    RefreshNodePos(&mPos, nodeIndex);
     return 1;
 }
 
-BOOL UnkStruct_020dcb9c::func_ov008_020dcd04(u32 a, s32 b) {
-    mUnk_14 = b;
-    mUnk_10 = 0;
-    func_ov008_020dce00(&mUnk_08, a);
+BOOL NodeMarker::func_ov008_020dcd04(u32 a, s32 b) {
+    mTimerIndex = b;
+    mIsVisible = 0;
+    RefreshNodePos(&mPos, a);
     return 1;
 }
 
-void UnkStruct_020dcb9c::func_ov008_020dccd0(u16 *a) {
-    if (a[mUnk_14] != 0) {
+void NodeMarker::AdvanceHiddenBlink(u16 *timers) {
+    if (timers[mTimerIndex] != 0) {
         return;
     }
-    func_ov008_020dcd88(3, -1, mUnk_14);
+    EnterBlinkStateByIndex(3, -1, mTimerIndex);
 }
 
-BOOL UnkStruct_020dcb9c::func_ov008_020dcca4(u32 a, s32 b) {
-    mUnk_14 = b;
-    mUnk_10 = 1;
-    func_ov008_020dce00(&mUnk_08, a);
+BOOL NodeMarker::func_ov008_020dcca4(u32 a, s32 b) {
+    mTimerIndex = b;
+    mIsVisible = 1;
+    RefreshNodePos(&mPos, a);
     return 1;
 }
 
-void UnkStruct_020dcb9c::func_ov008_020dcc70(u16 *a) {
-    if (a[mUnk_14] != 0) {
+void NodeMarker::AdvanceShownBlink(u16 *timers) {
+    if (timers[mTimerIndex] != 0) {
         return;
     }
-    func_ov008_020dcd88(2, -1, mUnk_14);
+    EnterBlinkStateByIndex(2, -1, mTimerIndex);
 }
 
-void UnkStruct_020dcb9c::func_ov008_020dcc30(UnkStruct_020dcea0 *a) {
-    if (mUnk_00 != 0) {
-        (this->*mUnk_00)(a);
+void NodeMarker::AdvanceBlinkHandler(BlinkTimers *timers) {
+    if (mBlinkHandlerFunc != 0) {
+        (this->*mBlinkHandlerFunc)(timers);
     }
 }
 
-void UnkStruct_020dcb9c::func_ov008_020dcb9c() {
-    s32 v1 = data_ov000_020cc2c0;
-    if (v1 >= 2 && v1 < 10) {
+void NodeMarker::DrawIfVisible() {
+    s32 screenState = data_ov000_020cc2c0;
+    if (screenState >= 2 && screenState < 10) {
         return;
     }
-    if (mUnk_10 == 0) {
+    if (mIsVisible == 0) {
         return;
     }
-    func_020042d8(&data_0208588c[1]->mEntries[mUnk_0c], NULL, 1, 0, 0, mUnk_08.mUnk_00 - data_ov000_020cc2c4,
-                  mUnk_08.mUnk_02, 0, 0);
+    func_020042d8(&data_0208588c[1]->mEntries[mEntryIndex], NULL, 1, 0, 0, mPos.mUnk_00 - data_ov000_020cc2c4,
+                  mPos.mUnk_02, 0, 0);
 }
 
-UnkStruct_020dc7d8::UnkStruct_020dc7d8() {}
+PlayerNodeMarker::PlayerNodeMarker() {}
 
-UnkStruct_020dc7d8::~UnkStruct_020dc7d8() {}
+PlayerNodeMarker::~PlayerNodeMarker() {}
 
-void UnkStruct_020dc7d8::func_ov008_020dcac4(s32 a, UnkStruct_020dcea0 *b) {
-    mUnk_20 = a;
-    mUnk_28 = data_02088bdc.mUnk_228.mUnk_00[data_02088bdc.mUnk_20][mUnk_20][0];
-    mUnk_24 = 2;
-    if (mUnk_28 != 0xff) {
-        if (b->mUnk_06[0] == 0) {
-            func_ov008_020dce70(3, mUnk_28, 0x1b, 0);
+void PlayerNodeMarker::InitPlayerMarker(s32 playerIndex, BlinkTimers *timers) {
+    mPlayerIndex = playerIndex;
+    mNodeIndex = data_02088bdc.mUnk_228.mUnk_00[data_02088bdc.mUnk_20][mPlayerIndex][0];
+    mStateNumber = 2;
+    if (mNodeIndex != 0xff) {
+        if (timers->mFrameCountIndices[0] == 0) {
+            InitMarker(3, mNodeIndex, 0x1b, 0);
         } else {
-            func_ov008_020dce70(2, mUnk_28, 0x1b, 0);
+            InitMarker(2, mNodeIndex, 0x1b, 0);
         }
     } else {
-        func_ov008_020dce70(0, -1, 0x1b, 0);
+        InitMarker(0, -1, 0x1b, 0);
     }
-    func_ov008_020dc9d0(0, b);
+    EnterPlayerStateByIndex(0, timers);
 }
 
-void UnkStruct_020dc7d8::func_ov008_020dca98() {
-    if (mUnk_28 == 0xff) {
+void PlayerNodeMarker::ShowSteady() {
+    if (mNodeIndex == 0xff) {
         return;
     }
-    func_ov008_020dcd88(1, mUnk_28, 0);
+    EnterBlinkStateByIndex(1, mNodeIndex, 0);
 }
 
-void UnkStruct_020dc7d8::func_ov008_020dca3c(UnkStruct_020dcea0 *a) {
-    if (mUnk_28 == 0xff) {
+void PlayerNodeMarker::RefreshBlink(BlinkTimers *timers) {
+    if (mNodeIndex == 0xff) {
         return;
     }
-    if (mUnk_24 != 0) {
+    if (mStateNumber != 0) {
         return;
     }
-    if (a->mUnk_06[0] == 0) {
-        func_ov008_020dcd88(3, mUnk_28, 0);
+    if (timers->mFrameCountIndices[0] == 0) {
+        EnterBlinkStateByIndex(3, mNodeIndex, 0);
     } else {
-        func_ov008_020dcd88(2, mUnk_28, 0);
+        EnterBlinkStateByIndex(2, mNodeIndex, 0);
     }
 }
 
-void UnkStruct_020dc7d8::func_ov008_020dc9d0(s32 a, UnkStruct_020dcea0 *b) {
-    if (a >= 2) {
+void PlayerNodeMarker::EnterPlayerStateByIndex(s32 state, BlinkTimers *timers) {
+    if (state >= 2) {
         return;
     }
-    Unk020ee7f8 *v1 = &data_ov008_020ee7f8[a];
-    if (v1->mUnk_00 != 0) {
-        if ((this->*v1->mUnk_00)(b) == 0) {
+    Unk020ee7f8 *stateEntry = &gPlayerStateEntries[state];
+    if (stateEntry->mUnk_00 != 0) {
+        if ((this->*stateEntry->mUnk_00)(timers) == 0) {
             return;
         }
     }
-    mUnk_24 = a;
-    mUnk_18 = v1->mUnk_08;
+    mStateNumber = state;
+    mStateHandlerFunc = stateEntry->mUnk_08;
 }
 
-BOOL UnkStruct_020dc7d8::func_ov008_020dc950(UnkStruct_020dcea0 *a) {
-    mUnk_28 = data_02088bdc.mUnk_228.mUnk_00[data_02088bdc.mUnk_20][mUnk_20][0];
-    if (mUnk_28 != 0xff) {
-        if (a->mUnk_06[0] == 0) {
-            func_ov008_020dcd88(3, mUnk_28, 0);
+BOOL PlayerNodeMarker::EnterSlowState(BlinkTimers *timers) {
+    mNodeIndex = data_02088bdc.mUnk_228.mUnk_00[data_02088bdc.mUnk_20][mPlayerIndex][0];
+    if (mNodeIndex != 0xff) {
+        if (timers->mFrameCountIndices[0] == 0) {
+            EnterBlinkStateByIndex(3, mNodeIndex, 0);
         } else {
-            func_ov008_020dcd88(2, mUnk_28, 0);
+            EnterBlinkStateByIndex(2, mNodeIndex, 0);
         }
     } else {
-        func_ov008_020dcd88(0, -1, 0);
+        EnterBlinkStateByIndex(0, -1, 0);
     }
     return 1;
 }
 
-void UnkStruct_020dc7d8::func_ov008_020dc8b8(UnkStruct_020dcea0 *a) {
-    u8 v1 = data_02088bdc.mUnk_228.mUnk_00[data_02088bdc.mUnk_20][mUnk_20][0];
-    if (v1 != 0xff) {
-        if (mUnk_28 != 0xff) {
+void PlayerNodeMarker::AdvanceSlowState(BlinkTimers *timers) {
+    u8 savedNode = data_02088bdc.mUnk_228.mUnk_00[data_02088bdc.mUnk_20][mPlayerIndex][0];
+    if (savedNode != 0xff) {
+        if (mNodeIndex != 0xff) {
             if ((data_ov008_020ee3d8 & 0x40) == 0) {
                 return;
             }
-            func_ov008_020dc9d0(1, a);
+            EnterPlayerStateByIndex(1, timers);
             return;
         }
-        func_ov008_020dc9d0(0, a);
+        EnterPlayerStateByIndex(0, timers);
         return;
     }
-    if (mUnk_28 == 0xff) {
+    if (mNodeIndex == 0xff) {
         return;
     }
-    func_ov008_020dc9d0(0, a);
+    EnterPlayerStateByIndex(0, timers);
 }
 
-BOOL UnkStruct_020dc7d8::func_ov008_020dc874(UnkStruct_020dcea0 *a) {
-    if (a->mUnk_06[2] == 0) {
-        func_ov008_020dcd88(3, mUnk_28, 2);
+BOOL PlayerNodeMarker::EnterFastState(BlinkTimers *timers) {
+    if (timers->mFrameCountIndices[2] == 0) {
+        EnterBlinkStateByIndex(3, mNodeIndex, 2);
     } else {
-        func_ov008_020dcd88(2, mUnk_28, 2);
+        EnterBlinkStateByIndex(2, mNodeIndex, 2);
     }
     return 1;
 }
 
-void UnkStruct_020dc7d8::func_ov008_020dc840(UnkStruct_020dcea0 *a) {
+void PlayerNodeMarker::AdvanceFastState(BlinkTimers *timers) {
     if ((data_ov008_020ee3d8 & 0x40) != 0) {
         return;
     }
-    func_ov008_020dc9d0(0, a);
+    EnterPlayerStateByIndex(0, timers);
 }
 
-void UnkStruct_020dc7d8::func_ov008_020dc7d8(UnkStruct_020dcea0 *a) {
-    if (mUnk_18 != 0) {
-        (this->*mUnk_18)(a);
+void PlayerNodeMarker::AdvanceState(BlinkTimers *timers) {
+    if (mStateHandlerFunc != 0) {
+        (this->*mStateHandlerFunc)(timers);
     }
-    if (mUnk_28 == 0xff) {
+    if (mNodeIndex == 0xff) {
         return;
     }
-    func_ov008_020dcc30(a);
+    AdvanceBlinkHandler(timers);
 }
 
-UnkStruct_020dc430::UnkStruct_020dc430() {}
+NodeCursor::NodeCursor() {}
 
-UnkStruct_020dc430::~UnkStruct_020dc430() {}
+NodeCursor::~NodeCursor() {}
 
-void UnkStruct_020dc430::func_ov008_020dc74c(UnkStruct_020dcea0 *a) {
-    u8 v1 = data_02085a50;
-    mUnk_24 = data_02088bdc.mUnk_28;
-    func_ov008_020dce70(1, mUnk_24, data_ov008_020e2e80[v1], 1);
-    func_ov008_020dc6a0(0, NULL, a);
+void NodeCursor::InitCursor(BlinkTimers *timers) {
+    u8 tableIndex = data_02085a50;
+    mNodeIndex = data_02088bdc.mUnk_28;
+    InitMarker(1, mNodeIndex, gCursorEntryIndices[tableIndex], 1);
+    EnterCursorStateByIndex(0, NULL, timers);
 }
 
-UnkStruct_020dc7d8 *UnkStruct_020dc430::func_ov008_020dc718(UnkStruct_020dc7d8 *a) {
-    UnkStruct_020dc7d8 *v1 = a + 2;
-    for (; a != v1; a++) {
-        if (mUnk_24 == a->mUnk_28) {
-            return a;
+PlayerNodeMarker *NodeCursor::FindMarkerOnNode(PlayerNodeMarker *markers) {
+    PlayerNodeMarker *markersEnd = markers + 2;
+    for (; markers != markersEnd; markers++) {
+        if (mNodeIndex == markers->mNodeIndex) {
+            return markers;
         }
     }
     return NULL;
 }
 
-void UnkStruct_020dc430::func_ov008_020dc6a0(s32 a, UnkStruct_020dc7d8 *b, UnkStruct_020dcea0 *c) {
-    if (a >= 3) {
+void NodeCursor::EnterCursorStateByIndex(s32 state, PlayerNodeMarker *markers, BlinkTimers *timers) {
+    if (state >= 3) {
         return;
     }
-    Unk020ee818 *v1 = &data_ov008_020ee818[a];
-    if (v1->mUnk_00 != 0) {
-        if ((this->*v1->mUnk_00)(b, c) == 0) {
+    Unk020ee818 *stateEntry = &gCursorStateEntries[state];
+    if (stateEntry->mUnk_00 != 0) {
+        if ((this->*stateEntry->mUnk_00)(markers, timers) == 0) {
             return;
         }
     }
-    mUnk_18 = v1->mUnk_08;
+    mStateHandlerFunc = stateEntry->mUnk_08;
 }
 
-BOOL UnkStruct_020dc430::func_ov008_020dc668() {
-    mUnk_24 = data_02088bdc.mUnk_28;
-    func_ov008_020dcd88(1, mUnk_24, 1);
-    mUnk_20 = NULL;
+BOOL NodeCursor::EnterNodeState() {
+    mNodeIndex = data_02088bdc.mUnk_28;
+    EnterBlinkStateByIndex(1, mNodeIndex, 1);
+    mMarkerOnNode = NULL;
     return 1;
 }
 
-void UnkStruct_020dc430::func_ov008_020dc60c(UnkStruct_020dc7d8 *a, UnkStruct_020dcea0 *b) {
+void NodeCursor::AdvanceNodeState(PlayerNodeMarker *markers, BlinkTimers *timers) {
     if ((data_ov008_020ee3d8 & 0x20) != 0) {
-        func_ov008_020dc6a0(1, a, b);
+        EnterCursorStateByIndex(1, markers, timers);
         return;
     }
-    if (func_ov008_020dc718(a) == NULL) {
+    if (FindMarkerOnNode(markers) == NULL) {
         return;
     }
-    func_ov008_020dc6a0(2, a, b);
+    EnterCursorStateByIndex(2, markers, timers);
 }
 
-BOOL UnkStruct_020dc430::func_ov008_020dc5a4(UnkStruct_020dc7d8 *a, UnkStruct_020dcea0 *b) {
-    if (mUnk_20 != NULL) {
-        mUnk_20->func_ov008_020dca3c(b);
+BOOL NodeCursor::EnterTravelState(PlayerNodeMarker *markers, BlinkTimers *timers) {
+    if (mMarkerOnNode != NULL) {
+        mMarkerOnNode->RefreshBlink(timers);
     }
-    if (b->mUnk_06[1] == 0) {
-        func_ov008_020dcd88(3, mUnk_24, 2);
+    if (timers->mFrameCountIndices[1] == 0) {
+        EnterBlinkStateByIndex(3, mNodeIndex, 2);
     } else {
-        func_ov008_020dcd88(2, mUnk_24, 2);
+        EnterBlinkStateByIndex(2, mNodeIndex, 2);
     }
     return 1;
 }
 
-void UnkStruct_020dc430::func_ov008_020dc56c(UnkStruct_020dc7d8 *a, UnkStruct_020dcea0 *b) {
+void NodeCursor::AdvanceTravelState(PlayerNodeMarker *markers, BlinkTimers *timers) {
     if ((data_ov008_020ee3d8 & 0x20) != 0) {
         return;
     }
-    func_ov008_020dc6a0(0, a, b);
+    EnterCursorStateByIndex(0, markers, timers);
 }
 
-BOOL UnkStruct_020dc430::func_ov008_020dc500(UnkStruct_020dc7d8 *a, UnkStruct_020dcea0 *b) {
-    mUnk_20 = func_ov008_020dc718(a);
-    if (mUnk_20 != NULL) {
-        mUnk_20->func_ov008_020dca98();
+BOOL NodeCursor::EnterOccupiedState(PlayerNodeMarker *markers, BlinkTimers *timers) {
+    mMarkerOnNode = FindMarkerOnNode(markers);
+    if (mMarkerOnNode != NULL) {
+        mMarkerOnNode->ShowSteady();
     }
-    if (b->mUnk_06[2] == 0) {
-        func_ov008_020dcd88(3, mUnk_24, 1);
+    if (timers->mFrameCountIndices[2] == 0) {
+        EnterBlinkStateByIndex(3, mNodeIndex, 1);
     } else {
-        func_ov008_020dcd88(2, mUnk_24, 1);
+        EnterBlinkStateByIndex(2, mNodeIndex, 1);
     }
     return 1;
 }
 
-void UnkStruct_020dc430::func_ov008_020dc488(UnkStruct_020dc7d8 *a, UnkStruct_020dcea0 *b) {
-    UnkStruct_020dc7d8 *v1 = func_ov008_020dc718(a);
-    if (v1 == NULL) {
-        func_ov008_020dc6a0(0, a, b);
+void NodeCursor::AdvanceOccupiedState(PlayerNodeMarker *markers, BlinkTimers *timers) {
+    PlayerNodeMarker *foundMarker = FindMarkerOnNode(markers);
+    if (foundMarker == NULL) {
+        EnterCursorStateByIndex(0, markers, timers);
         return;
     }
-    if (v1 != mUnk_20) {
-        mUnk_20 = v1;
-        mUnk_20->func_ov008_020dca98();
+    if (foundMarker != mMarkerOnNode) {
+        mMarkerOnNode = foundMarker;
+        mMarkerOnNode->ShowSteady();
     }
     if ((data_ov008_020ee3d8 & 0x20) != 0) {
-        func_ov008_020dc6a0(1, a, b);
+        EnterCursorStateByIndex(1, markers, timers);
     }
 }
 
-void UnkStruct_020dc430::func_ov008_020dc430(UnkStruct_020dc7d8 *a, UnkStruct_020dcea0 *b) {
-    if (mUnk_18 != 0) {
-        (this->*mUnk_18)(a, b);
+void NodeCursor::AdvanceState(PlayerNodeMarker *markers, BlinkTimers *timers) {
+    if (mStateHandlerFunc != 0) {
+        (this->*mStateHandlerFunc)(markers, timers);
     }
-    func_ov008_020dcc30(b);
+    AdvanceBlinkHandler(timers);
 }
 
-UnkStruct_020dc238::UnkStruct_020dc238() {}
+NodeTileWriter::NodeTileWriter() {}
 
-UnkStruct_020dc238::~UnkStruct_020dc238() {}
+NodeTileWriter::~NodeTileWriter() {}
 
-const Unk020dc408 *func_ov008_020dc408(s32 a) {
-    return data_ov008_020e9a6c[func_ov008_020dd038(a)];
+const Unk020dc408 *GetNodeEntrySet(s32 worldIndex) {
+    return gNodeEntrySets[RemapWorldIndex(worldIndex)];
 }
 
-u32 func_ov008_020dc3a8(void) {
-    u32 v1 = 0;
-    s32 v2 = data_ov008_020ee400;
-    s32 a;
-    u32 v3 = data_02088bdc.mUnk_20;
-    for (a = 0; a < v2; a++) {
-        if ((u8) (data_02088bdc.mUnk_138.mUnk_00[v3][(u8) a] & 0x40) != 0) {
-            v1 = v1 | (1 << a);
+u32 ComputeFlaggedNodeMask(void) {
+    u32 mask = 0;
+    s32 nodeCount = data_ov008_020ee400;
+    s32 node;
+    u32 worldIndex = data_02088bdc.mUnk_20;
+    for (node = 0; node < nodeCount; node++) {
+        if ((u8) (data_02088bdc.mUnk_138.mUnk_00[worldIndex][(u8) node] & 0x40) != 0) {
+            mask = mask | (1 << node);
         }
     }
-    return v1;
+    return mask;
 }
 
-void UnkStruct_020dc238::WriteSubBg0ScrTileIndices(const u16 (*pair)[2], s32 pairCount) {
+void NodeTileWriter::WriteSubBg0ScrTileIndices(const u16 (*pair)[2], s32 pairCount) {
     if (pair == NULL) {
         return;
     }
@@ -732,11 +732,11 @@ void UnkStruct_020dc238::WriteSubBg0ScrTileIndices(const u16 (*pair)[2], s32 pai
     }
 }
 
-BOOL UnkStruct_020dc238::WriteSubBg0ScrTileIndicesForNewBits(u32 wantedMask) {
-    const Unk020dc408 *entrySet = func_ov008_020dc408(data_02088bdc.mUnk_20);
+BOOL NodeTileWriter::WriteSubBg0ScrTileIndicesForNewBits(u32 wantedMask) {
+    const Unk020dc408 *entrySet = GetNodeEntrySet(data_02088bdc.mUnk_20);
     BOOL anyWritten = 0;
     if (entrySet != NULL) {
-        u32 appliedMask = mUnk_00;
+        u32 appliedMask = mAppliedNodeMask;
         const Unk020dc284 **entryCursor = entrySet->mUnk_00;
         const Unk020dc284 **entryEnd = entryCursor + entrySet->mUnk_04;
         for (; entryCursor != entryEnd; entryCursor++) {
@@ -748,49 +748,49 @@ BOOL UnkStruct_020dc238::WriteSubBg0ScrTileIndicesForNewBits(u32 wantedMask) {
                 anyWritten = 1;
             }
         }
-        mUnk_00 = wantedMask;
+        mAppliedNodeMask = wantedMask;
     }
     return anyWritten;
 }
 
-void UnkStruct_020dc238::func_ov008_020dc260() {
-    u32 v1 = func_ov008_020dc3a8();
-    mUnk_00 = 0;
+void NodeTileWriter::InitTiles() {
+    u32 v1 = ComputeFlaggedNodeMask();
+    mAppliedNodeMask = 0;
     WriteSubBg0ScrTileIndicesForNewBits(v1);
 }
 
-void UnkStruct_020dc238::func_ov008_020dc238() {
-    u32 v1 = func_ov008_020dc3a8();
-    if (v1 != mUnk_00) {
+void NodeTileWriter::UpdateTiles() {
+    u32 v1 = ComputeFlaggedNodeMask();
+    if (v1 != mAppliedNodeMask) {
         WriteSubBg0ScrTileIndicesForNewBits(v1);
     }
 }
 
 u32 func_ov008_020dc218(s32 a) {
-    return data_ov008_020e369c[func_ov008_020dd038(a)];
+    return data_ov008_020e369c[RemapWorldIndex(a)];
 }
 
 u32 func_ov008_020dc1f8(s32 a) {
-    return data_ov008_020e36c0[func_ov008_020dd038(a)];
+    return data_ov008_020e36c0[RemapWorldIndex(a)];
 }
 
-ProcessKind data_ov008_020e9990 = {func_ov008_020dd1f4, 0x141, 0x128};
+ProcessKind data_ov008_020e9990 = {CreateNodeMarkerProcess, 0x141, 0x128};
 
 u16 gTexPlttBase __attribute__((aligned(4)));
 s32 data_ov008_020ee7e0[2];
 s32 data_ov008_020ee7e8[2][2];
 
-Unk020ee848 data_ov008_020ee848[4] = {
-    {(Unk020dcd88A) &UnkStruct_020dcb9c::func_ov008_020dcd5c, 0},
-    {(Unk020dcd88A) &UnkStruct_020dcb9c::func_ov008_020dcd30, 0},
-    {(Unk020dcd88A) &UnkStruct_020dcb9c::func_ov008_020dcd04, (Unk020dcd88B) &UnkStruct_020dcb9c::func_ov008_020dccd0},
-    {(Unk020dcd88A) &UnkStruct_020dcb9c::func_ov008_020dcca4, (Unk020dcd88B) &UnkStruct_020dcb9c::func_ov008_020dcc70}};
+Unk020ee848 gBlinkStateEntries[4] = {
+    {(Unk020dcd88A) &NodeMarker::EnterHiddenState, 0},
+    {(Unk020dcd88A) &NodeMarker::EnterShownState, 0},
+    {(Unk020dcd88A) &NodeMarker::func_ov008_020dcd04, (Unk020dcd88B) &NodeMarker::AdvanceHiddenBlink},
+    {(Unk020dcd88A) &NodeMarker::func_ov008_020dcca4, (Unk020dcd88B) &NodeMarker::AdvanceShownBlink}};
 
-Unk020ee7f8 data_ov008_020ee7f8[2] = {
-    {&UnkStruct_020dc7d8::func_ov008_020dc950, (Unk020dc9d0A) &UnkStruct_020dc7d8::func_ov008_020dc8b8},
-    {&UnkStruct_020dc7d8::func_ov008_020dc874, (Unk020dc9d0A) &UnkStruct_020dc7d8::func_ov008_020dc840}};
+Unk020ee7f8 gPlayerStateEntries[2] = {
+    {&PlayerNodeMarker::EnterSlowState, (Unk020dc9d0A) &PlayerNodeMarker::AdvanceSlowState},
+    {&PlayerNodeMarker::EnterFastState, (Unk020dc9d0A) &PlayerNodeMarker::AdvanceFastState}};
 
-Unk020ee818 data_ov008_020ee818[3] = {
-    {(Unk020dc6a0A) &UnkStruct_020dc430::func_ov008_020dc668, (Unk020dc6a0A) &UnkStruct_020dc430::func_ov008_020dc60c},
-    {&UnkStruct_020dc430::func_ov008_020dc5a4, (Unk020dc6a0A) &UnkStruct_020dc430::func_ov008_020dc56c},
-    {&UnkStruct_020dc430::func_ov008_020dc500, (Unk020dc6a0A) &UnkStruct_020dc430::func_ov008_020dc488}};
+Unk020ee818 gCursorStateEntries[3] = {
+    {(Unk020dc6a0A) &NodeCursor::EnterNodeState, (Unk020dc6a0A) &NodeCursor::AdvanceNodeState},
+    {&NodeCursor::EnterTravelState, (Unk020dc6a0A) &NodeCursor::AdvanceTravelState},
+    {&NodeCursor::EnterOccupiedState, (Unk020dc6a0A) &NodeCursor::AdvanceOccupiedState}};

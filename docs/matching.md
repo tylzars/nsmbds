@@ -266,7 +266,7 @@
 - Constants for stores to a global's members, each stored before the next constant is made, the stores kept in source
   order -> two of the members are written through a `volatile` type (CARDi_InitCommon).
 - Stores of constants to several globals before a call, where the register move for the call's `this` comes before the
-  last store's constant -> that last global is `volatile` too (func_ov130_02135b24).
+  last store's constant -> that last global is `volatile` too (ResetWindows).
 - `lsl rX, rC, #1` of a constant in a register (not the folded product) -> the local is set to the constant at the start
   of the function and again in the block, then `d = d << 1` (Thrower::ResolveSupplyContacts).
 - A constant built in two instructions (`mov r, #0x4000; add r, r, #0x4000`, or `mov` then `sub`) and then stepped in a

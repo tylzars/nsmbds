@@ -99,7 +99,7 @@ BOOL UnkStruct_021270c8::AdvanceEndTimerAlternateOffset(s32 handlerArg) {
     } else {
         mEndTimer = mEndTimer - 1;
         if (mEndTimer == 0) {
-            func_ov000_020a4970(mInitialPos.x, mInitialPos.y, (u8) mLengthInTiles, mKind, mSetIndex);
+            WriteTileRun(mInitialPos.x, mInitialPos.y, (u8) mLengthInTiles, mKind, mSetIndex);
             mPos.x = mHomePos.x;
             RequestEndAndAdjustEntry(1);
         } else if ((mEndTimer & 2) != 0) {
@@ -139,28 +139,28 @@ BOOL UnkStruct_021270c8::AdvanceMoveAndShorten(s32 handlerArg) {
                 u8 remainingLength = mLengthInTiles - mOffsetTileCount;
                 switch (mDirection) {
                     case 0:
-                        func_ov000_020a4970(mInitialPos.x + (mOffsetTileCount << 16), mInitialPos.y, remainingLength,
-                                            mKind, mSetIndex);
+                        WriteTileRun(mInitialPos.x + (mOffsetTileCount << 16), mInitialPos.y, remainingLength, mKind,
+                                     mSetIndex);
                         break;
                     case 1:
-                        func_ov000_020a4970(mInitialPos.x - (mOffsetTileCount << 16), mInitialPos.y, remainingLength,
-                                            mKind, mSetIndex);
+                        WriteTileRun(mInitialPos.x - (mOffsetTileCount << 16), mInitialPos.y, remainingLength, mKind,
+                                     mSetIndex);
                         break;
                     case 2:
-                        func_ov000_020a4970(mInitialPos.x, mInitialPos.y - (mOffsetTileCount << 16), remainingLength,
-                                            mKind, mSetIndex);
+                        WriteTileRun(mInitialPos.x, mInitialPos.y - (mOffsetTileCount << 16), remainingLength, mKind,
+                                     mSetIndex);
                         break;
                     case 3:
-                        func_ov000_020a4970(mInitialPos.x, mInitialPos.y + (mOffsetTileCount << 16), remainingLength,
-                                            mKind, mSetIndex);
+                        WriteTileRun(mInitialPos.x, mInitialPos.y + (mOffsetTileCount << 16), remainingLength, mKind,
+                                     mSetIndex);
                         break;
                 }
                 RequestEndAndAdjustEntry(1);
             } else {
                 mOffsetTileCount = mOffsetTileCount + 1;
                 if (mSplitTileCount <= mOffsetTileCount) {
-                    func_ov000_020a4970(mInitialPos.x, mInitialPos.y - (mSplitTileCount << 16),
-                                        (u8) (mLengthInTiles - mSplitTileCount), mKind, mSetIndex);
+                    WriteTileRun(mInitialPos.x, mInitialPos.y - (mSplitTileCount << 16),
+                                 (u8) (mLengthInTiles - mSplitTileCount), mKind, mSetIndex);
                     RequestEndAndAdjustEntry(1);
                 }
             }

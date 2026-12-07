@@ -180,7 +180,7 @@ public:
     void AdvancePathScroll(Unk020bbbdcG *a, Vector *b, Vector *c, s32 d);
     void AdvanceToNextPathPointIfReached(Vector *a, s32 b);
     void StartPathScroll(u32 a, u16 b);
-    void func_ov000_020b617c(s32 a);
+    void StartScrollCatchUpAndClearOffsets(s32 a);
     s32 IsPathPointReachedVertically(s32 a);
     s32 IsPathPointReachedHorizontally(s32 a);
     void AdvancePathOffsetVertical(s32 a);
@@ -216,7 +216,7 @@ public:
     s32 func_ov000_020ba1b4(Unk020bbbdcG *b, s32 c, s32 d);
     void RefreshBg1HorizontalAutoScroll(s32 b);
     void RefreshBg1HorizontalParallax(s32 b);
-    void func_ov000_020bc800(u32 b);
+    void LoadThemeFilesAndResetBg3Sequence(u32 b);
     void FreeBuffersAndLoadBgPalettes();
     void func_ov000_020bce40(u16 b);
     void LoadBgCharFiles();
@@ -225,7 +225,7 @@ public:
     u8 InsertEmptyAttributeRect(AttributeRect *b, u32 c, u32 d);
     void func_ov000_020b29ac(Unk01fffe10B *b, s32 c, u32 d, s32 e);
     void func_ov000_020b2c58(Unk01fffe10B *b, s32 c, u32 d, s32 e);
-    void func_ov000_020b2f98(Unk01fffe10B *b);
+    void RefreshPointAttribute(Unk01fffe10B *b);
     s32 func_ov000_020b303c(s32 b, s32 c, s32 d);
     void func_ov000_020b3078(u32 b);
     u32 GetAttributePageIndex(u16 b, u16 c);

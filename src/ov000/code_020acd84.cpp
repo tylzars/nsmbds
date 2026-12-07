@@ -2064,11 +2064,11 @@ s32 TileMapView::IsPathPointReachedVertically(s32 a) {
     return 1;
 }
 
-void TileMapView::func_ov000_020b617c(s32 a) {
-    data_ov000_020cacc0[a] = 1;
-    StartScrollCatchUp(a);
-    mHorizontalLead[a] = 0;
-    mKeyScrollOffset[a] = 0;
+void TileMapView::StartScrollCatchUpAndClearOffsets(s32 slotIndex) {
+    data_ov000_020cacc0[slotIndex] = 1;
+    StartScrollCatchUp(slotIndex);
+    mHorizontalLead[slotIndex] = 0;
+    mKeyScrollOffset[slotIndex] = 0;
 }
 
 void TileMapView::AdvanceToNextPathPoint(Vector *a, s32 b) {
@@ -2101,7 +2101,7 @@ void TileMapView::AdvanceToNextPathPoint(Vector *a, s32 b) {
                 }
                 data_ov000_020cad6c[b] = 0;
                 data_ov000_020cadec[b] = 0;
-                func_ov000_020b617c(b);
+                StartScrollCatchUpAndClearOffsets(b);
                 return;
 
             case 2:
@@ -2112,13 +2112,13 @@ void TileMapView::AdvanceToNextPathPoint(Vector *a, s32 b) {
 
             case 3:
                 *p = 0;
-                func_ov000_020b617c(b);
+                StartScrollCatchUpAndClearOffsets(b);
                 InsertSortedScrollEdge(data_ov000_020caf18[b].mUnk_08, 1, mRegionIndex[b], b);
                 return;
 
             case 4:
                 *p = 0;
-                func_ov000_020b617c(b);
+                StartScrollCatchUpAndClearOffsets(b);
                 InsertSortedScrollEdge(data_ov000_020caf18[b].mUnk_08 + 0x100000, 0, mRegionIndex[b], b);
                 return;
 
@@ -2238,7 +2238,7 @@ void TileMapView::AdvancePathScroll(Unk020bbbdcG *a, Vector *b, Vector *c, s32 d
         data_ov000_020cadbc[d] = 0;
         data_ov000_020cadec[d] = 0;
         data_ov000_020cade4[d] = 0;
-        func_ov000_020b617c(d);
+        StartScrollCatchUpAndClearOffsets(d);
         return;
     }
     if ((u8) (data_ov000_020ca850 & 4) != 0) {
@@ -2276,7 +2276,7 @@ void TileMapView::AdvancePathScroll(Unk020bbbdcG *a, Vector *b, Vector *c, s32 d
     data_ov000_020cadbc[d] = 0;
     data_ov000_020cadec[d] = 0;
     data_ov000_020cade4[d] = 0;
-    func_ov000_020b617c(d);
+    StartScrollCatchUpAndClearOffsets(d);
 }
 
 s32 TileMapView::func_ov000_020b5ac8(s32 a) {
@@ -3571,17 +3571,19 @@ s32 TileMapView::func_ov000_020b303c(s32 b, s32 c, s32 d) {
     return b;
 }
 
-void TileMapView::func_ov000_020b2f98(Unk01fffe10B *b) {
-    u32 k;
+void TileMapView::RefreshPointAttribute(Unk01fffe10B *pointRecord) {
+    u32 pageIndex;
 
-    if (b->mUnk_14 < b->mUnk_10 || b->mUnk_14 >= b->mUnk_12 || b->mUnk_16 < b->mUnk_0c || b->mUnk_16 >= b->mUnk_0e) {
-        b->mUnk_1a = 0;
-        b->mUnk_1c = 1;
+    if (pointRecord->mUnk_14 < pointRecord->mUnk_10 || pointRecord->mUnk_14 >= pointRecord->mUnk_12 ||
+        pointRecord->mUnk_16 < pointRecord->mUnk_0c || pointRecord->mUnk_16 >= pointRecord->mUnk_0e) {
+        pointRecord->mUnk_1a = 0;
+        pointRecord->mUnk_1c = 1;
         return;
     }
-    k = GetAttributePageIndex(b->mUnk_14, b->mUnk_16);
-    b->mUnk_1c = k;
-    b->mUnk_1a = data_ov000_020cb1e0[k][(u16) (((b->mUnk_14 >> 4) & 15) + (b->mUnk_16 & 0xf0))];
+    pageIndex = GetAttributePageIndex(pointRecord->mUnk_14, pointRecord->mUnk_16);
+    pointRecord->mUnk_1c = pageIndex;
+    pointRecord->mUnk_1a =
+        data_ov000_020cb1e0[pageIndex][(u16) (((pointRecord->mUnk_14 >> 4) & 15) + (pointRecord->mUnk_16 & 0xf0))];
 }
 
 void TileMapView::func_ov000_020b2c58(Unk01fffe10B *b, s32 c, u32 d, s32 e) {
@@ -3753,11 +3755,11 @@ void TileMapView::UpdateScrollBounds(s32 a, s32 b, u32 c, s32 d) {
     l.mUnk_14 = a;
     l.mUnk_16 = f & 0xfff0;
     l.mUnk_18 = 0x8000;
-    func_ov000_020b2f98(&l);
+    RefreshPointAttribute(&l);
     func_ov000_020b2c58(&l, e, c, d);
     l.mUnk_16 = f | 15;
     l.mUnk_18 = 0x4000;
-    func_ov000_020b2f98(&l);
+    RefreshPointAttribute(&l);
     func_ov000_020b29ac(&l, e, c, d);
     f = 0x4000;
     s32 q2 = func_020b2408_inline(c)->x;

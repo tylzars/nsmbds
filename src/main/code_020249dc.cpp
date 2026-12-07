@@ -241,7 +241,7 @@ UnkStruct_02024a90::~UnkStruct_02024a90() {}
 
 void UnkStruct_02024a90::func_0200e510() {
     data_ov130_021395e0 = 0;
-    func_ov130_021352d4();
+    StopAndResetWindowFade();
     if (gIsSoundEngineReady != 0) {
         SetPlayableSeqCounts();
     }
