@@ -83,11 +83,11 @@ static inline s32 func_ov128_020c44c8_inline(Unk02044280 *p) {
     return a;
 }
 
-UnkStruct_020c2740::UnkStruct_020c2740() {
+inline UnkStruct_020c2740::UnkStruct_020c2740() {
     mStatus = 0;
 }
 
-UnkStruct_020c2740::~UnkStruct_020c2740() {}
+inline UnkStruct_020c2740::~UnkStruct_020c2740() {}
 
 UnkStruct_020c2740 *TryAllocRibbonFromPoints(Unk02044280 *firstPoint, Unk02044280 *secondPoint) {
     Unk02044280 c = firstPoint->ComputeDifference(secondPoint);

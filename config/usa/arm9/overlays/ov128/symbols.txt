@@ -191,9 +191,9 @@ _Z24DrawSlotsAndSignedNumberv kind:function(arm,size=0xf0) addr:0x020bfb64
 _Z16DrawSignedNumberi kind:function(arm,size=0x8c) addr:0x020bfc54
 _Z26AdvanceSlotsAndHandlerFuncv kind:function(arm,size=0xe8) addr:0x020bfce0
 _Z10ResetSlotsv kind:function(arm,size=0xe4) addr:0x020bfdc8
-__arraydtor$1611 kind:function(arm,size=0x24) addr:0x020bfeac
-_ZN18UnkStruct_020bfee8D1Ev kind:function(arm,size=0x18) addr:0x020bfed0
-_ZN18UnkStruct_020bfee8C1Ev kind:function(arm,size=0x18) addr:0x020bfee8
+__arraydtor$1611 kind:function(arm,size=0x24) addr:0x020bfeac local
+_ZN18UnkStruct_020bfee8D1Ev kind:function(arm,size=0x18) addr:0x020bfed0 weak
+_ZN18UnkStruct_020bfee8C1Ev kind:function(arm,size=0x18) addr:0x020bfee8 weak
 _ZN18UnkStruct_020c200811GetVelocityEv kind:function(arm,size=0x8) addr:0x020bff00
 _ZN18UnkStruct_020c200811IsCrossableEv kind:function(arm,size=0xa0) addr:0x020bff08
 _ZN18UnkStruct_020c200815GetPrevPositionEv kind:function(arm,size=0x8) addr:0x020bffa8
@@ -259,9 +259,9 @@ _Z29ClearRibbonStatusesExceptLasti kind:function(arm,size=0x28) addr:0x020c43cc
 _Z19UploadRibbonTexturev kind:function(arm,size=0x78) addr:0x020c43f4
 _Z16SetupFixedRibbonv kind:function(arm,size=0x5c) addr:0x020c446c
 _Z24TryAllocRibbonFromPointsP11Unk02044280S0_ kind:function(arm,size=0x41c) addr:0x020c44c8
-__arraydtor$1568 kind:function(arm,size=0x24) addr:0x020c48e4
-_ZN18UnkStruct_020c2740D1Ev kind:function(arm,size=0x24) addr:0x020c4908
-_ZN18UnkStruct_020c2740C1Ev kind:function(arm,size=0x2c) addr:0x020c492c
+__arraydtor$1568 kind:function(arm,size=0x24) addr:0x020c48e4 local
+_ZN18UnkStruct_020c2740D1Ev kind:function(arm,size=0x24) addr:0x020c4908 weak
+_ZN18UnkStruct_020c2740C1Ev kind:function(arm,size=0x2c) addr:0x020c492c weak
 _ZN18UnkStruct_020c8224D1Ev kind:function(arm,size=0xbc) addr:0x020c4958 weak
 _ZN18UnkStruct_020c8224D0Ev kind:function(arm,size=0xc4) addr:0x020c4a14 weak
 _ZN18UnkStruct_020c4ad8D1Ev kind:function(arm,size=0x14) addr:0x020c4ad8
@@ -1390,9 +1390,9 @@ gFollowerTargetYTriple kind:data(any) addr:0x020fbd74 local
 gObstacleOrbitStartOffsetX kind:data(any) addr:0x020fbd80
 gObstacleOrbitStartOffsetY kind:data(any) addr:0x020fbd90
 __sinit_code_020bb4d0_ov128.cpp kind:function(arm,size=0x4) addr:0x020fbda0 local
-__sinit_ov128_020fbda4 kind:function(arm,size=0x50) addr:0x020fbda4
+__sinit_code_020be344_ov128.cpp kind:function(arm,size=0x50) addr:0x020fbda4 local
 __sinit_ov128_020fbdf4 kind:function(arm,size=0x2dc) addr:0x020fbdf4
-__sinit_ov128_020fc0d0 kind:function(arm,size=0x50) addr:0x020fc0d0
+__sinit_code_020c4298_ov128.cpp kind:function(arm,size=0x50) addr:0x020fc0d0 local
 __sinit_code_020c832c_ov128.cpp kind:function(arm,size=0x364) addr:0x020fc120 local
 __sinit_code_020cbb68_ov128.cpp kind:function(arm,size=0x98) addr:0x020fc484 local
 __sinit_code_020ce2dc_ov128.cpp kind:function(arm,size=0x280) addr:0x020fc51c local
@@ -1407,9 +1407,9 @@ __sinit_code_020e90c0_ov128.cpp kind:function(arm,size=0x2c0) addr:0x020fd784 lo
 __sinit_ov128_020fda44 kind:function(arm,size=0x188) addr:0x020fda44
 __sinit_code_020f7968_ov128.cpp kind:function(arm,size=0x1cc) addr:0x020fdbcc local
 .p__sinit_code_020bb4d0_ov128.cpp kind:data(word) addr:0x020fdd98 local
-.p__sinit_ov128_020fbda4 kind:data(word) addr:0x020fdd9c
+.p__sinit_code_020be344_ov128.cpp kind:data(word) addr:0x020fdd9c local
 .p__sinit_ov128_020fbdf4 kind:data(word) addr:0x020fdda0
-.p__sinit_ov128_020fc0d0 kind:data(word) addr:0x020fdda4
+.p__sinit_code_020c4298_ov128.cpp kind:data(word) addr:0x020fdda4 local
 .p__sinit_code_020c832c_ov128.cpp kind:data(word) addr:0x020fdda8 local
 .p__sinit_code_020cbb68_ov128.cpp kind:data(word) addr:0x020fddac local
 .p__sinit_code_020ce2dc_ov128.cpp kind:data(word) addr:0x020fddb0 local

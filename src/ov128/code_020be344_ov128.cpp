@@ -27,9 +27,9 @@ s32 gLastRemoveOneMoreIndex;
 s32 gLastRemoveFrontIndex;
 UnkStruct_020bfee8 gSlots[20];
 
-UnkStruct_020bfee8::UnkStruct_020bfee8() {}
+inline UnkStruct_020bfee8::UnkStruct_020bfee8() {}
 
-UnkStruct_020bfee8::~UnkStruct_020bfee8() {}
+inline UnkStruct_020bfee8::~UnkStruct_020bfee8() {}
 
 void ResetSlots(void) {
     for (s32 a = 0; a < 20; a++) {
