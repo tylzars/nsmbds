@@ -3,8 +3,6 @@
 #include "code_0207f730.h"
 #include "code_0207fcd4.h"
 
-extern s32 _u32_div_f(s32 a, s32 b);
-
 static inline u8 *func_0207eeb4_inline(u8 *p, u32 *v) {
     *v = p[0] | p[1] << 8 | p[2] << 16 | p[3] << 24;
     return p + 4;
@@ -67,6 +65,8 @@ void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
     void (*f)(u32, s32);
     void (*g)(u32, u32);
     u8 hd;
+
+#pragma exception_terminate
 
     z = 0;
     for (;;) {
@@ -262,7 +262,7 @@ void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
                 }
                 n = y != 0 ? a->mUnk_1c.mUnk_00[x156] : *(u32 *) (a->mUnk_18 + x156);
                 m = m + n;
-                w = _u32_div_f(n, x160);
+                w = n / x160;
                 for (; w != 0; w--) {
                     m -= x160;
                     f(m, -1);

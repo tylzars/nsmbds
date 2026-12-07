@@ -89,6 +89,8 @@ s32 func_0207ece0(u32 a, u32 *b) {
 void func_0207ec78(Unk0207e614 *a, Unk0207e614F *b, u32 *c, u32 d) {
     Unk0207e74cP *t;
 
+#pragma exception_terminate
+
     func_0207eeb4(a, b, (u8 *) d);
     t = (Unk0207e74cP *) (a->mUnk_18 + c[2]);
     t->mUnk_00 = a->mUnk_04;

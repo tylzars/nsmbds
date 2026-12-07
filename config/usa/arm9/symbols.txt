@@ -1362,16 +1362,16 @@ _ZN18UnkStruct_0203d33015TryInitOnCreateEv kind:function(arm,size=0x3f8) addr:0x
 _Z27LoadOverlaysAndSetMenuLeveli kind:function(arm,size=0x28) addr:0x020257e0
 _Z24LoadTwoOverlaysIfFlagSeti kind:function(arm,size=0x44) addr:0x02025808
 _Z13func_0202584cv kind:function(arm,size=0x2c) addr:0x0202584c
-@ET@0207ea9c kind:data(any) addr:0x02025878
-@ET@0207ec78 kind:data(any) addr:0x02025880
-@ET@0207ed64 kind:data(any) addr:0x02025888
-@ET@0207eeb4 kind:data(any) addr:0x02025890
-@ET@0207f730 kind:data(any) addr:0x020258a0
-@ET@0207ff4c kind:data(any) addr:0x020258a8
-@ET@0207ffb4 kind:data(any) addr:0x020258bc
-@ET@02080050 kind:data(any) addr:0x020258e4
-@ET@02080104 kind:data(any) addr:0x020258f8
-@ET@020801c4 kind:data(any) addr:0x02025910
+@ET@func_0207ea9c kind:data(byte[5]) addr:0x02025878 local
+@ET@func_0207ec78 kind:data(byte[8]) addr:0x02025880 local
+@ET@func_0207ed64 kind:data(byte[5]) addr:0x02025888 local
+@ET@func_0207eeb4 kind:data(byte[14]) addr:0x02025890 local
+@ET@func_0207f730 kind:data(byte[5]) addr:0x020258a0 local
+@ET@__cxa_vec_cleanup kind:data(byte[20]) addr:0x020258a8 local
+@ET@func_0207ffb4 kind:data(byte[37]) addr:0x020258bc local
+@ET@__cxa_vec_ctor kind:data(byte[20]) addr:0x020258e4 local
+@ET@__cxa_vec_new kind:data(byte[21]) addr:0x020258f8 local
+@ET@func_020801c4 kind:data(byte[20]) addr:0x02025910 local
 @EX@0207e53c kind:data(word[3]) addr:0x02025924
 @EX@0207e5c4 kind:data(word[3]) addr:0x02025930
 @EX@0207e614 kind:data(word[3]) addr:0x0202593c

@@ -1504,6 +1504,7 @@ libs/autoload_2/src/code_0207e528.c:
 libs/autoload_2/src/code_0207e53c.c:
     complete
     .text       start:0x0207e53c end:0x0207e548
+    .exceptix   start:0x02025924 end:0x02025930
 
 // provisional: file name and boundaries
 libs/autoload_2/src/asm_0207e548.s:
@@ -1513,15 +1514,18 @@ libs/autoload_2/src/asm_0207e548.s:
 libs/autoload_2/src/code_0207e5c4.c:
     complete
     .text       start:0x0207e5c4 end:0x0207e5f4
+    .exceptix   start:0x02025930 end:0x0202593c
 
 // provisional: file name and boundaries
 libs/autoload_2/src/code_0207e5f4.c:
+    complete
     .text       start:0x0207e5f4 end:0x0207e614
 
 // provisional: file name and boundaries
 libs/autoload_2/src/code_0207e614.c:
     complete
     .text       start:0x0207e614 end:0x0207e714
+    .exceptix   start:0x0202593c end:0x02025948
 
 // provisional: file name and boundaries
 libs/autoload_2/src/asm_0207e714.s:
@@ -1531,16 +1535,22 @@ libs/autoload_2/src/asm_0207e714.s:
 libs/autoload_2/src/code_0207e74c.c:
     complete
     .text       start:0x0207e74c end:0x0207eeb4
+    .exception  start:0x02025878 end:0x02025890
+    .exceptix   start:0x02025948 end:0x020259a8
 
 // provisional: file name and boundaries
 libs/autoload_2/src/code_0207eeb4.c:
     complete
     .text       start:0x0207eeb4 end:0x0207f730
+    .exception  start:0x02025890 end:0x020258a0
+    .exceptix   start:0x020259a8 end:0x020259b4
 
 // provisional: file name and boundaries
 libs/autoload_2/src/code_0207f730.c:
     complete
     .text       start:0x0207f730 end:0x0207fcd4
+    .exception  start:0x020258a0 end:0x020258a8
+    .exceptix   start:0x020259b4 end:0x020259e4
 
 // provisional: file name and boundaries
 libs/autoload_2/src/code_0207fcd4.c:
@@ -1548,33 +1558,51 @@ libs/autoload_2/src/code_0207fcd4.c:
     .text       start:0x0207fcd4 end:0x0207ff00
     .data       start:0x02085864 end:0x02085868
     .autobss_3  start:0x020986cc end:0x020986d0
+    .exceptix   start:0x020259e4 end:0x020259f0
 
 // provisional: file name and boundaries
 libs/autoload_2/src/code_0207ff00.c:
     complete
     .text       start:0x0207ff00 end:0x0207ff0c
+    .exceptix   start:0x020259f0 end:0x020259fc
 
 // provisional: file name and boundaries
 libs/autoload_2/src/code_0207ff0c.c:
     complete
     .text       start:0x0207ff0c end:0x0207ff4c
+    .exceptix   start:0x020259fc end:0x02025a08
 
 // provisional: file name and boundaries
 libs/autoload_2/src/code_0207ff4c.cpp:
+    complete
     .text       start:0x0207ff4c end:0x0207ffb4
+    .exception  start:0x020258a8 end:0x020258bc
+    .exceptix   start:0x02025a08 end:0x02025a14
 
 // provisional: file name and boundaries
 libs/autoload_2/src/code_0207ffb4.cpp:
+    complete
     .text       start:0x0207ffb4 end:0x02080050
+    .exception  start:0x020258bc end:0x020258e4
+    .exceptix   start:0x02025a14 end:0x02025a20
 
 // provisional: file name and boundaries
 libs/autoload_2/src/code_02080050.cpp:
+    complete
     .text       start:0x02080050 end:0x02080104
+    .exception  start:0x020258e4 end:0x020258f8
+    .exceptix   start:0x02025a20 end:0x02025a2c
 
 // provisional: file name and boundaries
 libs/autoload_2/src/code_02080104.cpp:
+    complete
     .text       start:0x02080104 end:0x020801c4
+    .exception  start:0x020258f8 end:0x02025910
+    .exceptix   start:0x02025a2c end:0x02025a38
 
 // provisional: file name and boundaries
 libs/autoload_2/src/code_020801c4.cpp:
+    complete
     .text       start:0x020801c4 end:0x02080224
+    .exception  start:0x02025910 end:0x02025924
+    .exceptix   start:0x02025a38 end:0x02025a44
