@@ -338,7 +338,7 @@ void SaveBacklight(void) {
     if (gBacklightSaved != 0) {
         return;
     }
-    PM_GetBackLight(&data_02085984, &data_02085988);
+    PM_GetBackLight(&gSavedTopBacklight, &gSavedBottomBacklight);
     PM_SetBackLight(2, 0);
     gBacklightSaved = 1;
 }
@@ -349,16 +349,16 @@ void RestoreBacklightOrHalt(void) {
     if (gBacklightSaved == 0) {
         return;
     }
-    if (PM_SetBackLight(0, data_02085984) == 0) {
-        if (PM_SetBackLight(1, data_02085988) == 0) {
+    if (PM_SetBackLight(0, gSavedTopBacklight) == 0) {
+        if (PM_SetBackLight(1, gSavedBottomBacklight) == 0) {
             gBacklightSaved = 0;
             return;
         }
     }
     for (i = 0; i < 10; i++) {
         SuspendUntilNextIrq();
-        if (PM_SetBackLight(0, data_02085984) == 0) {
-            if (PM_SetBackLight(1, data_02085988) == 0) {
+        if (PM_SetBackLight(0, gSavedTopBacklight) == 0) {
+            if (PM_SetBackLight(1, gSavedBottomBacklight) == 0) {
                 gBacklightSaved = 0;
                 return;
             }

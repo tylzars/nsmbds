@@ -46,7 +46,7 @@ void func_02004e78(void);
 void MainLoop(void);
 void func_02004f3c(void);
 BOOL StopAllDma(void);
-void func_020050bc(void);
+void NopAfterOsInit(void);
 s32 func_020050c0(void);
 s32 func_020050d8(void);
 s32 func_020050ec(void);

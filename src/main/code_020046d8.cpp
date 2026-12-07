@@ -107,7 +107,7 @@ s32 func_020050c0(void) {
     return 0;
 }
 
-void func_020050bc(void) {}
+void NopAfterOsInit(void) {}
 
 BOOL StopAllDma(void) {
     u32 i;
@@ -213,7 +213,7 @@ void func_02004e5c(void) {
 
 void func_02004e20(void) {
     OS_Init();
-    func_020050bc();
+    NopAfterOsInit();
     CARD_SetPulledOutCallback((s32(*)(s32)) StopAllDma);
     gHeapOptionFlags = 1;
     CreateMainHeapAndHookThreadSwitch();

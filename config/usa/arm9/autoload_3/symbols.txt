@@ -13,8 +13,8 @@ data_02085974 kind:bss(size=0x1) addr:0x02085974
 data_02085978 kind:bss(size=0x1) addr:0x02085978
 data_0208597c kind:bss(size=0x2) addr:0x0208597c
 data_02085980 kind:bss(size=0x2) addr:0x02085980
-data_02085984 kind:bss addr:0x02085984
-data_02085988 kind:bss addr:0x02085988
+gSavedTopBacklight kind:bss addr:0x02085984
+gSavedBottomBacklight kind:bss addr:0x02085988
 data_0208598c kind:bss addr:0x0208598c
 gMainFunctionIndex kind:bss addr:0x02085990
 data_02085994 kind:bss addr:0x02085994
