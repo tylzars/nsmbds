@@ -10,6 +10,7 @@
 
 struct RingPiece {
     RingPiece();
+    ~RingPiece();
 
     /* 00 */ u8 mIsActive;
     /* 01 */ u8 mIsReleased;

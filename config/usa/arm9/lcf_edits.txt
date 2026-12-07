@@ -4630,3 +4630,4 @@ alias data_ov129_0211b704 _ZTV10ScoreToken 8
 alias data_ov129_0211b71c _ZTV18UnkStruct_0210921c 8
 alias data_ov129_0211b764 _ZTV18UnkStruct_021087ac 8
 alias data_ov129_0211b7ec _ZTV18UnkStruct_0211b7ec 8
+alias data_ov129_02119bbc _ZTV18UnkStruct_020dbc74 8

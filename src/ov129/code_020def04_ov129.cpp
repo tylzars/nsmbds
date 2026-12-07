@@ -18,9 +18,57 @@
 #include "ov127/code_02099c38_ov127.h"
 #include "ov129/code_020b8920_ov129.h"
 #include "registers.h"
+#include "ov129/code_020dbc74_ov129.h"
+#include "autoload_2/data_02080304.h"
+#include "code_02046644.h"
+#include "ov129/code_020bdbb0_ov129.h"
+#include "main/code_0202509c.h"
+#include "main/code_02021108.h"
+#include "ov127/code_0209c96c_ov127.h"
+#include "code_02066e64.h"
 
 s32 data_ov129_02119c8c[4] = {0x16, 0x25, 0xf, 0x2f};
 Unk02118e0c data_ov129_02119c9c = {func_ov129_020e093c, 0x16c016c, 2, 0xf, data_ov129_02119c8c};
+static inline const Unk020def04Fn &data_ov129_02119c84_inline() {
+    return &UnkStruct_020def04::EnterUntilCycleDone;
+}
+
+static inline const Unk020def04Fn &data_ov129_02119c7c_inline() {
+    return &UnkStruct_020def04::AdvanceUntilCycleDone;
+}
+
+static inline const Unk020def04Fn &data_ov129_02119c74_inline() {
+    return &UnkStruct_020def04::StartNextPlayer;
+}
+
+static inline const Unk020def04Fn &data_ov129_02119c6c_inline() {
+    return &UnkStruct_020def04::AdvanceDraggingAndTakePieces;
+}
+
+static inline const Unk020def04Fn &data_ov129_02119c64_inline() {
+    return &UnkStruct_020def04::StartRankMessage;
+}
+
+static inline const Unk020def04Fn &data_ov129_02119c44_inline() {
+    return &UnkStruct_020def04::StartResultTimerAndAdjustCounters;
+}
+
+static inline const Unk020def04Fn &data_ov129_02119c54_inline() {
+    return &UnkStruct_020def04::NopHandler;
+}
+
+static inline const Unk020def04Fn &data_ov129_02119c4c_inline() {
+    return &UnkStruct_020def04::AdvanceTimerThenNextRoundOrEnd;
+}
+
+static inline const Unk020def04Fn &data_ov129_02119c5c_inline() {
+    return &UnkStruct_020def04::StartNextPlayer;
+}
+
+static inline const Unk020def04Fn &data_ov129_02119c3c_inline() {
+    return &UnkStruct_020def04::StartNextPlayer;
+}
+
 
 RingPiece::RingPiece() {}
 
@@ -280,7 +328,7 @@ void UnkStruct_020def04::ResetForStartCode(s32 restartArg) {
     mCurrentPlayer = -1;
     mDraggedPieceIndex = -1;
     mUnk_23fc = 0;
-    mHandlerFunc = &UnkStruct_020def04::EnterUntilCycleDone;
+    mHandlerFunc = data_ov129_02119c84_inline();
     mCenterImageTimer = 0;
     mResultTimer = 0;
     mCenterImageIndex = 2;
@@ -379,13 +427,13 @@ BOOL UnkStruct_020def04::IsTouchPressedInNextPlayerBox() {
 
 void UnkStruct_020def04::EnterUntilCycleDone() {
     mUnk_242e += 1;
-    mHandlerFunc = &UnkStruct_020def04::AdvanceUntilCycleDone;
+    mHandlerFunc = data_ov129_02119c7c_inline();
 }
 
 void UnkStruct_020def04::AdvanceUntilCycleDone() {
     BOOL isCycleDone = mPlayerCycle.mTimer < 0;
     if (isCycleDone) {
-        mHandlerFunc = &UnkStruct_020def04::StartNextPlayer;
+        mHandlerFunc = data_ov129_02119c74_inline();
     }
 }
 
@@ -407,5 +455,260 @@ void UnkStruct_020def04::StartNextPlayer() {
     }
     OpenButton(mCurrentPlayer + 28, 128, 184, 0, -1, 4);
     mUnk_2400 = 1;
-    mHandlerFunc = &UnkStruct_020def04::AdvanceDraggingAndTakePieces;
+    mHandlerFunc = data_ov129_02119c6c_inline();
 }
+
+void UnkStruct_020def04::AdvanceDraggingAndTakePieces() {
+    u8 touchPixelTop;
+    if (mNextPlayerTimer > 0) {
+        mNextPlayerTimer -= 1;
+        if (mNextPlayerTimer <= 0) {
+            mHandlerFunc = data_ov129_02119c5c_inline();
+        }
+        AdvanceFallingPieces();
+        return;
+    }
+    mUnk_23ec.mUnk_04 = mUnk_23e0.mUnk_04;
+    mUnk_23ec.mUnk_08 = mUnk_23e0.mUnk_08;
+    s32 touchPlayer = mCurrentPlayer;
+    if (data_0208b4c8[touchPlayer].mDown != 0) {
+        touchPixelTop = data_0208b4c8[touchPlayer].mY;
+        touchPixelTop = (u16) touchPixelTop;
+        mUnk_23e0.mUnk_04 = data_0208b4c8[touchPlayer].mX << 12;
+        mUnk_23e0.mUnk_08 = touchPixelTop << 12;
+    }
+    s32 draggedIndex = mDraggedPieceIndex;
+    if (draggedIndex < 0) {
+        if (IsTouchPressedInNextPlayerBox()) {
+            func_ov130_021232a8(128);
+            mHandlerFunc = data_ov129_02119c3c_inline();
+        } else {
+            BOOL isPressed = 0;
+            if (data_0208b4c8[mCurrentPlayer].mDown != 0) {
+                if (data_0208b4c8[mCurrentPlayer].mUnk_01 != 0) {
+                    isPressed = 1;
+                }
+            }
+            if (isPressed) {
+                for (s32 i = 0; i < 21; i++) {
+                    if (mPieces[i].mIsActive != 0 && mPieces[i].mIsDragged != 1 && mPieces[i].mIsReleased != 1) {
+                        BOOL isNearPiece;
+                        {
+                            UnkStruct_020391e8 offsetToPiece =
+                                ComputePairDifference((&mPieces[i].mPos), &mUnk_23e0.mUnk_04);
+                            isNearPiece = offsetToPiece.ComputeLength() < 0x18000;
+                        }
+                        if (isNearPiece) {
+                            func_ov130_021232a8(239);
+                            mPieces[i].mIsDragged = 1;
+                            mPieces[i].mVelocity.mUnk_04 = 0;
+                            mPieces[i].mVelocity.mUnk_08 = 0;
+                            mDraggedPieceIndex = i;
+                            mPieces[i].mUnk_20.mUnk_04 = mUnk_23e0.mUnk_04;
+                            mPieces[i].mUnk_20.mUnk_08 = mUnk_23e0.mUnk_08;
+                            ReplaceShownKind(-1);
+                            mCenterImageIndex = 2;
+                            mUnk_0e68.func_ov130_02125750();
+                            mUnk_0ea0.func_ov130_02125750();
+                            break;
+                        }
+                    }
+                }
+
+                if (mDraggedPieceIndex < 0) {
+                    for (s32 i = 0; i < 21; i++) {
+                        if (mPieces[i].mIsActive != 0 && mPieces[i].mIsDragged != 1 &&
+                            mCurrentPlayer == mPieces[i].mUnk_04) {
+                            BOOL isNearOwnPiece;
+                            {
+                                UnkStruct_020391e8 offsetToOwnPiece =
+                                    ComputePairDifference((&mPieces[i].mPos), &mUnk_23e0.mUnk_04);
+                                isNearOwnPiece = offsetToOwnPiece.ComputeLength() < 0x18000;
+                            }
+                            if (isNearOwnPiece) {
+                                mPieces[i].mIsDragged = 1;
+                                mPieces[i].mVelocity.mUnk_04 = 0;
+                                mPieces[i].mVelocity.mUnk_08 = 0;
+                                mDraggedPieceIndex = i;
+                                mPieces[i].mUnk_20.mUnk_04 = mUnk_23e0.mUnk_04;
+                                mPieces[i].mUnk_20.mUnk_08 = mUnk_23e0.mUnk_08;
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        BOOL isNewlyTaken = 0;
+        if (data_0208b4c8[mCurrentPlayer].mDown != 0) {
+            UnkStruct_020391e8 dragDelta = ComputePairDifference((&mUnk_23e0), &mUnk_23ec.mUnk_04);
+            UnkStruct_020391e8 *draggedPos = &mPieces[mDraggedPieceIndex].mPos;
+            draggedPos->mUnk_04 += dragDelta.mUnk_04;
+            draggedPos->mUnk_08 += dragDelta.mUnk_08;
+        } else {
+            if (mPieces[draggedIndex].mIsReleased == 0) {
+                mPieces[draggedIndex].mIsReleased = 1;
+                if (mPieces[mDraggedPieceIndex].mIsTaken == 0) {
+                    isNewlyTaken = 1;
+                    mPieces[mDraggedPieceIndex].mIsTaken = 1;
+                    mUnk_0ed8.StartDropPart();
+                }
+            }
+            mPieces[mDraggedPieceIndex].mIsDragged = 0;
+            mDraggedPieceIndex = -1;
+        }
+        if (isNewlyTaken) {
+            mPiecesRemaining -= 1;
+            mPiecesTakenCount += 1;
+            if (mPiecesRemaining > 0) {
+                if (mPiecesTakenCount == 1) {
+                    if (mCurrentPlayer == data_020887f0) {
+                        mUnk_23fe = 1;
+                    }
+                } else if (mPiecesTakenCount >= 3) {
+                    mUnk_23fe = 0;
+                    mNextPlayerTimer = 30;
+                }
+            } else {
+                func_ov130_02122d50();
+                mUnk_23fe = 0;
+            }
+            if (mUnk_23fc == 1) {
+                mUnk_23fc = 0;
+                if (mPiecesRemaining >= 1) {
+                    ReplaceShownKind(19);
+                    mCenterImageIndex = 3;
+                    if (mUnk_241c >= 0) {
+                        mUnk_0ea0.func_ov130_02125750();
+                        mUnk_0ea0.mUnk_31 = 1;
+                    }
+                    mUnk_241c = 1;
+                    func_ov130_021232a8(234);
+                }
+            } else {
+                mUnk_23fc = 1;
+                if (mPiecesRemaining >= 1) {
+                    ReplaceShownKind(16);
+                    mCenterImageIndex = 1;
+                    func_ov130_021232a8(233);
+                    mUnk_0e68.func_ov130_02125750();
+                    mUnk_0e68.mUnk_31 = 1;
+                    mUnk_241c = 0;
+                }
+            }
+            mCenterImageTimer = 60;
+        }
+    }
+    if (mPiecesRemaining <= 0 && mAreAllPiecesGone == 1) {
+        if (mResultTimer > 0) {
+            mResultTimer -= 1;
+            if (mResultTimer <= 0) {
+                mHandlerFunc = data_ov129_02119c44_inline();
+            }
+        } else {
+            RemoveButtonsOfKind(47);
+            mShownKind = -1;
+            if (mUnk_23fc == 1) {
+                mCenterImageIndex = 0;
+                ReplaceShownKind(18);
+                func_ov130_021232a8(237);
+                mUnk_2430 = 2;
+            } else {
+                mCenterImageIndex = 4;
+                ReplaceShownKind(17);
+                func_ov130_021232a8(236);
+                mUnk_2430 = 3;
+            }
+            mResultTimer = 60;
+        }
+    }
+    AdvanceFallingPieces();
+}
+
+void UnkStruct_020def04::StartResultTimerAndAdjustCounters() {
+    mResultTimer = 120;
+    mUnk_2400 = 0;
+    mUnk_23ff = 1;
+    mHandlerFunc = data_ov129_02119c4c_inline();
+    for (s32 i = 0; i < 4; i++) {
+        if ((data_02088854[i] & 2) != 0) {
+            if (mUnk_23fc == 1) {
+                if (mCurrentPlayer != i) {
+                    mUnk_2434[i] = 0;
+                } else {
+                    mUnk_2434[i] = 1;
+                    AddToCounterIfLive(i, 1);
+                }
+            } else {
+                if (mCurrentPlayer != i) {
+                    mUnk_2434[i] = 1;
+                } else {
+                    mUnk_2434[i] = 0;
+                    AddToCounterIfLive(i, -1);
+                }
+            }
+        }
+    }
+}
+
+void UnkStruct_020def04::AdvanceTimerThenNextRoundOrEnd() {
+    u32 randomValue;
+    if (mResultTimer > 0) {
+        mResultTimer -= 1;
+        if (mResultTimer == 0) {
+            if (DoesAnotherRoundRemain()) {
+                u8 playerCount = data_02088804;
+                randomValue = AdvanceRandomAndSetCaller() >> 16;
+                mFirstPlayer = (randomValue & 0x7fff) * playerCount >> 15;
+                func_ov129_020b91cc(4);
+                return;
+            }
+            mIsRoundShown = 0;
+            mHandlerFunc = data_ov129_02119c64_inline();
+        }
+    }
+    AdvanceFallingPieces();
+}
+
+void UnkStruct_020def04::StartRankMessage() {
+    mUnk_23ff = 0;
+    mUnk_0d6c.StartOffsetMove(163840);
+    ReplaceShownKind(-1);
+    gFirstKindX = 128;
+    gFirstKindY = 128;
+    gSecondKindX = 128;
+    gSecondKindY = 128;
+    if (mUnk_0d6c.DoCounterValuesMatch() == 1) {
+        func_ov129_020b91cc(12);
+    } else {
+        func_ov129_020b91cc(ComputeCounterRankIfLive(func_02046c28()) + 13);
+        if (ComputeCounterRankIfLive(func_02046c28()) == 0) {
+            mUnk_0ed8.StartLikeFileAnm();
+            mCenterImageIndex = 0;
+        } else {
+            mUnk_0ed8.StartHateFileAnm();
+            mCenterImageIndex = 4;
+        }
+    }
+    mHandlerFunc = data_ov129_02119c54_inline();
+}
+
+void UnkStruct_020def04::NopHandler() {}
+
+BOOL UnkStruct_020def04::DoesAnotherRoundRemain() {
+    u32 roundLimit = 3;
+    switch (data_ov130_02139600) {
+        case 1:
+            roundLimit = 5;
+            break;
+        case 2:
+            roundLimit = 7;
+            break;
+    }
+    return mUnk_242e < roundLimit;
+}
+
+RingPiece::~RingPiece() {}
+
+inline UnkStruct_020def04::~UnkStruct_020def04() {}
