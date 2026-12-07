@@ -25,63 +25,63 @@
 #include "code_02059220.h"
 
 static inline Unk0213250cFn func_ov018_0212f900_inline12() {
-    return (Unk0213250cFn) &Bosspuku::AdvanceDefeatFog;
+    return &Bosspuku::AdvanceDefeatFog;
 }
 
 static inline Unk0213250cFn func_ov018_0212f900_inline8() {
-    return (Unk0213250cFn) &Bosspuku::AdvanceMoveBetweenLimits;
+    return &Bosspuku::AdvanceMoveBetweenLimits;
 }
 
 static inline Unk0213250cFn func_ov018_0212f900_inline13() {
-    return (Unk0213250cFn) &Bosspuku::AdvanceUntilBitSet;
+    return &Bosspuku::AdvanceUntilBitSet;
 }
 
 static inline Unk0213250cFn func_ov018_0212f900_inline11() {
-    return (Unk0213250cFn) &Bosspuku::AdvanceMoveBetweenLimits;
+    return &Bosspuku::AdvanceMoveBetweenLimits;
 }
 
 static inline Unk0213250cFn func_ov018_0212f900_inline1() {
-    return (Unk0213250cFn) &Bosspuku::AdvanceJumpArc;
+    return &Bosspuku::AdvanceJumpArc;
 }
 
 static inline Unk0213250cFn func_ov018_0212f900_inline9() {
-    return (Unk0213250cFn) &Bosspuku::AdvanceDiveThenRise;
+    return &Bosspuku::AdvanceDiveThenRise;
 }
 
 static inline Unk0213250cFn func_ov018_0212f900_inline15() {
-    return (Unk0213250cFn) &Bosspuku::AdvanceDefeatFog;
+    return &Bosspuku::AdvanceDefeatFog;
 }
 
 static inline Unk0213250cFn func_ov018_0212f900_inline14() {
-    return (Unk0213250cFn) &Bosspuku::AdvanceUntilBitSet;
+    return &Bosspuku::AdvanceUntilBitSet;
 }
 
 static inline Unk0213250cFn func_ov018_0212f900_inline10() {
-    return (Unk0213250cFn) &Bosspuku::AdvanceJumpArc;
+    return &Bosspuku::AdvanceJumpArc;
 }
 
 static inline Unk0213250cFn func_ov018_0212f900_inline2() {
-    return (Unk0213250cFn) &Bosspuku::AdvanceDefeatSquash;
+    return &Bosspuku::AdvanceDefeatSquash;
 }
 
 static inline Unk0213250cFn func_ov018_0212f900_inline3() {
-    return (Unk0213250cFn) &Bosspuku::AdvanceDefeatFog;
+    return &Bosspuku::AdvanceDefeatFog;
 }
 
 static inline Unk0213250cFn func_ov018_0212f900_inline4() {
-    return (Unk0213250cFn) &Bosspuku::AdvanceDefeatFog;
+    return &Bosspuku::AdvanceDefeatFog;
 }
 
 static inline Unk0213250cFn func_ov018_0212f900_inline5() {
-    return (Unk0213250cFn) &Bosspuku::AdvanceDefeatFog;
+    return &Bosspuku::AdvanceDefeatFog;
 }
 
 static inline Unk0213250cFn func_ov018_0212f900_inline6() {
-    return (Unk0213250cFn) &Bosspuku::AdvanceDefeatSquash;
+    return &Bosspuku::AdvanceDefeatSquash;
 }
 
 static inline Unk0213250cFn func_ov018_0212f900_inline7() {
-    return (Unk0213250cFn) &Bosspuku::AdvanceDefeatFog;
+    return &Bosspuku::AdvanceDefeatFog;
 }
 
 static inline BOOL func_ov018_021318d8_inline(s32 a, s32 b) {
