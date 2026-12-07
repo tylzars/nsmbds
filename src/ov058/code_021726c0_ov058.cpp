@@ -199,7 +199,7 @@ void Togepuku::func_ov058_02172908() {
     s32 v2 = data_ov000_020cae0c[gCurrentSlot];
     s32 v1 = data_ov000_020cadac[gCurrentSlot];
     if ((mPrevPos.y <= v1 && v2 < mPos.y) || (mPos.y < v2 && v1 <= mPrevPos.y)) {
-        func_ov054_021646e0(mPos.x, 2);
+        AddSurfaceRipple(mPos.x, 2);
         Vector v3;
         func_ov010_02105640_inline(v3, mPos.x, v2, mPos.z);
         CreateEmitterAt(0x10e, &v3);

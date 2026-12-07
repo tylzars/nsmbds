@@ -18,10 +18,10 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-ProcessKindRecord data_ov054_021702b4 = {{func_ov054_02165f14, 0x117, 0x136}, func_ov054_02165b88};
-ProcessKindRecord data_ov054_0217029c = {{func_ov054_02165ebc, 0x119, 0x137}, func_ov054_02165b20};
-ProcessKindRecord data_ov054_02170290 = {{func_ov054_02165ee8, 0x118, 0x134}, func_ov054_02165b54};
-ProcessKindRecord data_ov054_021702a8 = {{func_ov054_02165f40, 0x116, 0x135}, func_ov054_02165bbc};
+ProcessKindRecord gLavaSurfaceRecord = {{func_ov054_02165f14, 0x117, 0x136}, LoadLavaSurfaceFiles};
+ProcessKindRecord gPoisonSurfaceRecord = {{func_ov054_02165ebc, 0x119, 0x137}, LoadPoisonSurfaceFiles};
+ProcessKindRecord gQuadSurfaceRecord = {{func_ov054_02165ee8, 0x118, 0x134}, LoadQuadSurfaceFiles};
+ProcessKindRecord gWaterSurfaceRecord = {{CreateSurface, 0x116, 0x135}, LoadWaterSurfaceFiles};
 
 extern "C" const Unk0216c390 data_ov054_0216c390[6] = {{1, 1}, {-1, -1}, {1, -1}, {-1, 1}, {1, 1}, {-1, -1}};
 
@@ -31,40 +31,40 @@ static inline Unk021702c8Fn func_ov054_02170280_inline();
 static inline Unk021702c8Fn func_ov054_02170270_inline();
 
 static inline Unk021702c8Fn func_ov054_02170278_inline() {
-    return &UnkStruct_021702c8::DrawIfSetAndNotBelowBound;
+    return &Surface::DrawIfSetAndNotBelowBound;
 }
 
 static inline Unk021702c8Fn func_ov054_02170258_inline() {
-    return &UnkStruct_021702c8::func_ov054_0216511c;
+    return &Surface::AdvanceMoveClampedToView;
 }
 
 static inline Unk021702c8Fn func_ov054_02170288_inline() {
-    return &UnkStruct_021702c8::func_ov054_02164e24;
+    return &Surface::RefreshHoldFrameCounts;
 }
 
 static inline Unk021702c8Fn func_ov054_02170250_inline() {
-    return &UnkStruct_021702c8::DrawIfSetAndNotBelowBound;
+    return &Surface::DrawIfSetAndNotBelowBound;
 }
 
 Unk02171954 gStateEntries[3] = {{0, func_ov054_02170270_inline(), 0},
                                 {0, func_ov054_02170258_inline(), 0},
                                 {func_ov054_02170288_inline(), func_ov054_02170280_inline(), 0}};
-Unk0217199c data_ov054_0217199c;
+SurfaceWaves gSurfaceWaves;
 
 static inline Unk021702c8Fn func_ov054_02170268_inline() {
-    return &UnkStruct_021702c8::DrawIfSetAndNotBelowBound;
+    return &Surface::DrawIfSetAndNotBelowBound;
 }
 
 static inline Unk021702c8Fn func_ov054_02170280_inline() {
-    return &UnkStruct_021702c8::func_ov054_02164a84;
+    return &Surface::AdvanceWave;
 }
 
 static inline Unk021702c8Fn func_ov054_02170270_inline() {
-    return &UnkStruct_021702c8::func_ov054_02164e68;
+    return &Surface::AdvanceMoveByFlags;
 }
 
 static inline Unk021702c8Fn func_ov054_02170260_inline() {
-    return &UnkStruct_021702c8::DrawQuadIfInRange;
+    return &Surface::DrawQuadIfInRange;
 }
 
 static inline void func_ov054_02165cb8_inline2(s16 a, s16 c) {
@@ -77,53 +77,53 @@ static inline void func_ov054_02165cb8_inline(s32 x, s32 y, s32 z) {
     reg_G3_MTX_TRANS = z;
 }
 
-inline UnkStruct_021702c8::~UnkStruct_021702c8() {}
+inline Surface::~Surface() {}
 
-Process *func_ov054_02165f40(void) {
-    return new UnkStruct_021702c8;
+Process *CreateSurface(void) {
+    return new Surface;
 }
 
 Process *func_ov054_02165f14(void) {
-    return new UnkStruct_021702c8;
+    return new Surface;
 }
 
 Process *func_ov054_02165ee8(void) {
-    return new UnkStruct_021702c8;
+    return new Surface;
 }
 
 Process *func_ov054_02165ebc(void) {
-    return new UnkStruct_021702c8;
+    return new Surface;
 }
 
-BOOL UnkStruct_021702c8::SetDrawFunc(Unk021702c8Fn a) {
+BOOL Surface::SetDrawFunc(Unk021702c8Fn a) {
     mDrawFunc = a;
     return 1;
 }
 
-void UnkStruct_021702c8::DrawByDrawFunc() {
+void Surface::DrawByDrawFunc() {
     (this->*mDrawFunc)();
 }
 
-void UnkStruct_021702c8::DrawQuadIfInRange() {
+void Surface::DrawQuadIfInRange() {
     s32 v5;
     s32 v4;
     s16 v6;
     s16 v7;
-    s32 v1 = gCurrentSlot;
+    s32 slot = gCurrentSlot;
     const void *v8 = &data_02085b20;
-    if (mUnk_434 == 0) {
+    if (mAlpha == 0) {
         return;
     }
-    s32 v2 = -gViewTop[v1];
-    s32 v3 = v2 - gViewHeight[v1];
-    if (mOffsetPosition.y < v3) {
+    s32 viewTop = -gViewTop[slot];
+    s32 viewBottom = viewTop - gViewHeight[slot];
+    if (mOffsetPosition.y < viewBottom) {
         return;
     }
-    if (mOffsetPosition.y - 0x40000 > v2) {
+    if (mOffsetPosition.y - 0x40000 > viewTop) {
         return;
     }
-    v4 = mUnk_440 - 0x1000;
-    v5 = (v4 + mUnk_444) & 0x1ff000;
+    v4 = mViewLeft - 0x1000;
+    v5 = (v4 + mTextureScroll) & 0x1ff000;
     G3_LoadMtx43(v8);
     func_ov054_02165cb8_inline(v4, mOffsetPosition.y, mOffsetPosition.z);
     reg_G3_MTX_SCALE = 0x80000;
@@ -148,56 +148,56 @@ void UnkStruct_021702c8::DrawQuadIfInRange() {
     reg_G3_END_VTXS = 0;
 }
 
-void UnkStruct_021702c8::DrawIfSetAndNotBelowBound() {
+void Surface::DrawIfSetAndNotBelowBound() {
     Vector v1;
     const void *v6 = &data_02085b20;
-    s32 v2 = gCurrentSlot;
-    if (mUnk_434 == 0) {
+    s32 slot = gCurrentSlot;
+    if (mAlpha == 0) {
         return;
     }
     s32 v5 = mOffsetPosition.z;
-    s32 v3 = mUnk_440 - 0x1000;
+    s32 v3 = mViewLeft - 0x1000;
     s32 v4 = mOffsetPosition.y;
     v1.y = v4;
     v1.x = v3;
     v1.z = v5;
     v1.y += 0x2000;
-    if (mOffsetPosition.y < -0x50000 - (gViewTop[v2] + gViewHeight[v2])) {
+    if (mOffsetPosition.y < -0x50000 - (gViewTop[slot] + gViewHeight[slot])) {
         return;
     }
     G3_LoadMtx43(v6);
-    data_ov054_0217199c.func_ov054_02166264(&v1, mUnk_434);
+    gSurfaceWaves.Draw(&v1, mAlpha);
 }
 
-BOOL func_ov054_02165bbc(void) {
+BOOL LoadWaterSurfaceFiles(void) {
     func_02009c64(0x706, 0);
     func_02009c64(0x5d8, 0);
     return 1;
 }
 
-BOOL func_ov054_02165b88(void) {
+BOOL LoadLavaSurfaceFiles(void) {
     func_02009c64(0x724, 0);
     func_02009c64(0x617, 0);
     return 1;
 }
 
-BOOL func_ov054_02165b54(void) {
+BOOL LoadQuadSurfaceFiles(void) {
     func_02009c64(0x725, 0);
     func_02009c64(0x5d8, 0);
     return 1;
 }
 
-BOOL func_ov054_02165b20(void) {
+BOOL LoadPoisonSurfaceFiles(void) {
     func_02009c64(0x6fa, 0);
     func_02009c64(0x4ef, 0);
     return 1;
 }
 
-UnkStruct_021702c8::UnkStruct_021702c8() {
+Surface::Surface() {
     mStateNumber = -1;
 }
 
-s32 UnkStruct_021702c8::TryCreateModelsOrLocateTex() {
+s32 Surface::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1;
     switch (mKindNumber) {
         case 0x116:
@@ -229,17 +229,17 @@ s32 UnkStruct_021702c8::TryCreateModelsOrLocateTex() {
     mTexImageParam = mTexImageParam | 0x10000;
     switch (mKindNumber) {
         case 0x117:
-            if (mUnk_3f8.LocateTexture(FindSlotFileData(0x617)) == 0) {
+            if (mTextureAnimation.LocateTexture(FindSlotFileData(0x617)) == 0) {
                 return 0;
             }
             break;
         case 0x119:
-            if (mUnk_3f8.LocateTexture(FindSlotFileData(0x4ef)) == 0) {
+            if (mTextureAnimation.LocateTexture(FindSlotFileData(0x4ef)) == 0) {
                 return 0;
             }
             break;
         default:
-            if (mUnk_3f8.LocateTexture(FindSlotFileData(0x5d8)) == 0) {
+            if (mTextureAnimation.LocateTexture(FindSlotFileData(0x5d8)) == 0) {
                 return 0;
             }
             break;
@@ -247,7 +247,7 @@ s32 UnkStruct_021702c8::TryCreateModelsOrLocateTex() {
     return 1;
 }
 
-s32 UnkStruct_021702c8::TryInitOnCreate() {
+s32 Surface::TryInitOnCreate() {
     if (CountByRegisteredId(this, mKindNumber) >= 2) {
         return 0;
     }
@@ -255,93 +255,93 @@ s32 UnkStruct_021702c8::TryInitOnCreate() {
     mUnk_3e6 = 1;
     switch (mKindNumber) {
         case 0x116:
-            return func_ov054_0216561c();
+            return TryInitWater();
         case 0x117:
-            return func_ov054_02165458();
+            return TryInitLava();
         case 0x119:
-            return func_ov054_02165368();
+            return TryInitPoison();
         case 0x118:
-            return func_ov054_02165290();
+            return TryInitQuad();
     }
     return 1;
 }
 
-void UnkStruct_021702c8::func_ov054_02165768() {
-    u32 v1 = mUnk_08;
-    s8 v2 = gCurrentSlot;
-    mPos.x = data_ov000_020caf18[v2].mUnk_08;
+void Surface::InitSurface() {
+    u32 parameter = mUnk_08;
+    s8 slot = gCurrentSlot;
+    mPos.x = data_ov000_020caf18[slot].mUnk_08;
     mOffsetPosition.y = mPos.y;
     mOffsetPosition.z = 0x280000;
     data_ov000_020cae0c[gCurrentSlot] = mOffsetPosition.y;
     data_ov000_020cadac[gCurrentSlot] = mOffsetPosition.y;
-    mUnk_479 = 1;
-    mUnk_424 = 0;
-    mUnk_428 = 0;
-    mUnk_43c = 0;
-    mUnk_438 = 0;
-    mUnk_440 = gViewLeft[v2];
-    mUnk_444 = 0;
+    mHasSurfaceLevel = 1;
+    mFirstEmitterHandle = 0;
+    mSecondEmitterHandle = 0;
+    mSurfaceDrop = 0;
+    mPrevReferenceX = 0;
+    mViewLeft = gViewLeft[slot];
+    mTextureScroll = 0;
     mUnk_47a = 0;
     mHoldTimer = 0;
     mUnk_480 = 0;
-    mUnk_45c = gViewLeft[v2];
-    if ((v1 & 0xff000000) != 0) {
+    mPrevViewLeft = gViewLeft[slot];
+    if ((parameter & 0xff000000) != 0) {
         SetState(2);
     } else if (data_ov000_020ca2cc.mUnk_00 != 0) {
         SetState(0);
     } else {
         SetState(1);
     }
-    mUnk_42c = (v1 & 0xff) << 8;
-    if ((mUnk_42c & 0x8000) != 0) {
-        mUnk_42c = mUnk_42c ^ 0x8000;
-        mUnk_42c = -mUnk_42c;
+    mSpeedPerCall = (parameter & 0xff) << 8;
+    if ((mSpeedPerCall & 0x8000) != 0) {
+        mSpeedPerCall = mSpeedPerCall ^ 0x8000;
+        mSpeedPerCall = -mSpeedPerCall;
     }
     mOffsetY = 0;
     mPendingReactions = 1;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mOffsetLimit = (v1 & 0xff00) << 8;
-    mUnk_470 = 0;
-    mUnk_460 = data_ov000_020ca2cc.mUnk_00;
+    mOffsetLimit = (parameter & 0xff00) << 8;
+    mRaisedFlagBits = 0;
+    mFirstFlagBit = data_ov000_020ca2cc.mUnk_00;
 }
 
-BOOL UnkStruct_021702c8::func_ov054_0216561c() {
+BOOL Surface::TryInitWater() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;
     }
-    func_ov054_02165768();
-    data_ov054_0217199c.SetupRowOrHalt(&mUnk_3f8, 0);
+    InitSurface();
+    gSurfaceWaves.SetupRowOrHalt(&mTextureAnimation, 0);
     u32 v1 = mUnk_08;
     s8 v2 = gCurrentSlot;
     mStep = 0;
-    mUnk_44c = 0xbf;
-    mUnk_454 = (v1 & 0xff) << 8;
-    if ((mUnk_454 & 0x8000) != 0) {
-        mUnk_454 = mUnk_454 ^ 0x8000;
-        mUnk_454 = -mUnk_454;
+    mWaveCycleIndex = 0xbf;
+    mWaveSpeed = (v1 & 0xff) << 8;
+    if ((mWaveSpeed & 0x8000) != 0) {
+        mWaveSpeed = mWaveSpeed ^ 0x8000;
+        mWaveSpeed = -mWaveSpeed;
     }
     data_ov000_020cace0[v2] = 1;
     BOOL v3 = data_02085a84 != 0;
     if (v3 == 0) {
         gTileMapView->ResetBgWaves(v2);
     }
-    mUnk_434 = (u16) ((v1 >> 16) & 0xff);
-    data_ov000_020cacf0 = mUnk_434;
+    mAlpha = (u16) ((v1 >> 16) & 0xff);
+    data_ov000_020cacf0 = mAlpha;
     SetDrawFunc(func_ov054_02170250_inline());
     AdvanceNormalState();
-    func_ov054_02164744();
+    UpdateHorizontalPos();
     RequestEndIfOutOfBounds(2);
     return 1;
 }
 
-BOOL UnkStruct_021702c8::func_ov054_02165458() {
+BOOL Surface::TryInitLava() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;
     }
-    func_ov054_02165768();
-    data_ov054_0217199c.SetupRowOrHalt(&mUnk_3f8, 1);
+    InitSurface();
+    gSurfaceWaves.SetupRowOrHalt(&mTextureAnimation, 1);
     if (data_ov000_020ca2cc.mUnk_00 != 0) {
         SetState(0);
     } else {
@@ -350,16 +350,16 @@ BOOL UnkStruct_021702c8::func_ov054_02165458() {
     mUnk_480 = (mUnk_08 >> 28) & 0xf;
     mUnk_480 = mUnk_480 * 10;
     s32 v1 = gCurrentSlot;
-    mUnk_43c = 0x3000;
-    data_ov000_020cae0c[gCurrentSlot] = mPos.y - mUnk_43c;
-    data_ov000_020cadac[gCurrentSlot] = mPos.y - mUnk_43c;
+    mSurfaceDrop = 0x3000;
+    data_ov000_020cae0c[gCurrentSlot] = mPos.y - mSurfaceDrop;
+    data_ov000_020cadac[gCurrentSlot] = mPos.y - mSurfaceDrop;
     data_ov000_020cace0[(s8) v1] = 2;
-    mUnk_434 = 0x1f;
+    mAlpha = 0x1f;
     SetDrawFunc(func_ov054_02170268_inline());
     AdvanceNormalState();
-    func_ov054_02164744();
+    UpdateHorizontalPos();
     RequestEndIfOutOfBounds(2);
-    if (data_02085a1c != 0 && mUnk_42c != 0 && data_ov000_020ca2cc.mUnk_00 == 0) {
+    if (data_02085a1c != 0 && mSpeedPerCall != 0 && data_ov000_020ca2cc.mUnk_00 == 0) {
         s32 v2 = gCurrentSlot;
         mOffsetY = -(gViewTop[v2] + gViewHeight[v2]);
         mOffsetY = mOffsetY - mPos.y;
@@ -367,111 +367,111 @@ BOOL UnkStruct_021702c8::func_ov054_02165458() {
     return 1;
 }
 
-BOOL UnkStruct_021702c8::func_ov054_02165368() {
+BOOL Surface::TryInitPoison() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;
     }
-    func_ov054_02165768();
-    data_ov054_0217199c.SetupRowOrHalt(&mUnk_3f8, 2);
+    InitSurface();
+    gSurfaceWaves.SetupRowOrHalt(&mTextureAnimation, 2);
     s32 v1 = gCurrentSlot;
-    mUnk_43c = 0x8000;
-    data_ov000_020cae0c[gCurrentSlot] = mPos.y - mUnk_43c;
-    data_ov000_020cadac[gCurrentSlot] = mPos.y - mUnk_43c;
+    mSurfaceDrop = 0x8000;
+    data_ov000_020cae0c[gCurrentSlot] = mPos.y - mSurfaceDrop;
+    data_ov000_020cadac[gCurrentSlot] = mPos.y - mSurfaceDrop;
     data_ov000_020cace0[(s8) v1] = 4;
-    mUnk_434 = 0x18;
+    mAlpha = 0x18;
     SetDrawFunc(func_ov054_02170278_inline());
     AdvanceNormalState();
-    func_ov054_02164744();
+    UpdateHorizontalPos();
     RequestEndIfOutOfBounds(2);
     return 1;
 }
 
-BOOL UnkStruct_021702c8::func_ov054_02165290() {
+BOOL Surface::TryInitQuad() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;
     }
-    func_ov054_02165768();
-    data_ov054_0217199c.SetupRowOrHalt(&mUnk_3f8, 0);
+    InitSurface();
+    gSurfaceWaves.SetupRowOrHalt(&mTextureAnimation, 0);
     s32 v1 = gCurrentSlot;
     data_ov000_020cae0c[v1] = -0x1000000;
     data_ov000_020cadac[v1] = -0x1000000;
-    mUnk_479 = 0;
+    mHasSurfaceLevel = 0;
     data_ov000_020cace0[(s8) v1] = 3;
-    mUnk_434 = 0x1f;
+    mAlpha = 0x1f;
     SetDrawFunc(func_ov054_02170260_inline());
     AdvanceNormalState();
-    func_ov054_02164744();
+    UpdateHorizontalPos();
     RequestEndIfOutOfBounds(2);
     return 1;
 }
 
-void UnkStruct_021702c8::func_ov054_0216511c() {
+void Surface::AdvanceMoveClampedToView() {
     mOffsetPosition.y = mPos.y + mOffsetY;
     if (mUnk_480 != 0) {
         mUnk_480 -= 1;
         return;
     }
-    s32 v1 = gCurrentSlot;
-    if (data_ov000_020cace0[v1] == 2 && mUnk_42c != 0) {
-        BOOL v2 = data_02085a84 != 0;
-        s32 v3;
-        if (v2) {
+    s32 slot = gCurrentSlot;
+    if (data_ov000_020cace0[slot] == 2 && mSpeedPerCall != 0) {
+        BOOL isTwoScreen = data_02085a84 != 0;
+        s32 viewTop;
+        if (isTwoScreen) {
             s32 v4 = gViewTop[1];
             s32 v5 = gViewTop[0];
-            v3 = v5 < v4 ? -v4 : -v5;
+            viewTop = v5 < v4 ? -v4 : -v5;
         } else {
-            v3 = -gViewTop[v1];
+            viewTop = -gViewTop[slot];
         }
-        s32 v7 = v3 - gViewHeight[v1];
-        if (data_ov000_020cacd4[v1] >= 2) {
-            if (data_ov000_020cacd4[v1] != 0x7f) {
-                if (v7 + 0x10000 < mOffsetPosition.y) {
-                    mOffsetY = v7 + 0x10000 - mPos.y;
+        s32 viewBottom = viewTop - gViewHeight[slot];
+        if (data_ov000_020cacd4[slot] >= 2) {
+            if (data_ov000_020cacd4[slot] != 0x7f) {
+                if (viewBottom + 0x10000 < mOffsetPosition.y) {
+                    mOffsetY = viewBottom + 0x10000 - mPos.y;
                 }
             }
         } else {
             if ((u8) (data_ov000_020ca880 & 8) == 0) {
-                if (v7 - 0x50000 > mOffsetPosition.y) {
-                    mOffsetY = v7 - 0x50000 - mPos.y;
+                if (viewBottom - 0x50000 > mOffsetPosition.y) {
+                    mOffsetY = viewBottom - 0x50000 - mPos.y;
                 }
             }
         }
     }
-    if ((u8) (data_ov000_020ca880 & 8) == 0 && mUnk_479 != 0) {
-        data_ov000_020cadac[v1] = data_ov000_020cae0c[v1];
-        data_ov000_020cae0c[v1] = mOffsetPosition.y - mUnk_43c;
+    if ((u8) (data_ov000_020ca880 & 8) == 0 && mHasSurfaceLevel != 0) {
+        data_ov000_020cadac[slot] = data_ov000_020cae0c[slot];
+        data_ov000_020cae0c[slot] = mOffsetPosition.y - mSurfaceDrop;
     }
-    mOffsetY = mOffsetY + mUnk_42c;
+    mOffsetY = mOffsetY + mSpeedPerCall;
 }
 
-void UnkStruct_021702c8::func_ov054_02164e68() {
+void Surface::AdvanceMoveByFlags() {
     if (mUnk_47a == 0) {
-        mUnk_468 = mUnk_460;
+        mFlagBitCursor = mFirstFlagBit;
         do {
-            if ((mUnk_470 & mUnk_468) == 0) {
-                if ((mUnk_468 & gFlags) != 0) {
-                    mUnk_470 |= mUnk_468;
+            if ((mRaisedFlagBits & mFlagBitCursor) == 0) {
+                if ((mFlagBitCursor & gFlags) != 0) {
+                    mRaisedFlagBits |= mFlagBitCursor;
                     mFlagMask <<= 1;
                     mOffsetY = 0;
                     mUnk_47a = 1;
                     break;
                 }
             } else {
-                if ((mUnk_468 & gFlags) == 0) {
-                    mUnk_470 ^= mUnk_468;
+                if ((mFlagBitCursor & gFlags) == 0) {
+                    mRaisedFlagBits ^= mFlagBitCursor;
                     mFlagMask >>= 1;
                     mOffsetY = 0;
                     mUnk_47a = -1;
                     break;
                 }
             }
-            mUnk_468 <<= 1;
-            if (mUnk_468 == 0) {
+            mFlagBitCursor <<= 1;
+            if (mFlagBitCursor == 0) {
                 break;
             }
-        } while (mUnk_468 <= mFlagMask);
+        } while (mFlagBitCursor <= mFlagMask);
     } else if (mUnk_47a > 0) {
-        mOffsetY += mUnk_42c;
+        mOffsetY += mSpeedPerCall;
         StartSoundIdUnlessRunning(0x179, 0);
         s32 v1 = mOffsetY & -0x1000;
         if (v1 < 0) {
@@ -484,7 +484,7 @@ void UnkStruct_021702c8::func_ov054_02164e68() {
             mUnk_47a = 0;
         }
     } else {
-        mOffsetY -= mUnk_42c;
+        mOffsetY -= mSpeedPerCall;
         StartSoundIdUnlessRunning(0x17a, 0);
         s32 v1 = mOffsetY & -0x1000;
         if (v1 < 0) {
@@ -497,43 +497,43 @@ void UnkStruct_021702c8::func_ov054_02164e68() {
             mUnk_47a = 0;
         }
     }
-    if (mUnk_479 == 1) {
+    if (mHasSurfaceLevel == 1) {
         mOffsetPosition.y = mPos.y + mOffsetY;
         data_ov000_020cadac[gCurrentSlot] = data_ov000_020cae0c[gCurrentSlot];
         data_ov000_020cae0c[gCurrentSlot] = mOffsetPosition.y;
     }
 }
 
-void UnkStruct_021702c8::func_ov054_02164e24() {
+void Surface::RefreshHoldFrameCounts() {
     mUnk_480 = (mUnk_08 >> 28) & 0xf;
     mUnk_480 = mUnk_480 * 60;
     mUnk_482 = (mUnk_08 >> 24) & 0xf;
     mUnk_482 = mUnk_482 * 60;
 }
 
-void UnkStruct_021702c8::func_ov054_02164a84() {
+void Surface::AdvanceWave() {
     if (mStep == 0) {
-        s32 v1 = mUnk_44c >> 5;
-        s32 v2 = mUnk_42c >> 5;
-        mUnk_454 += v2 * data_ov054_0216c390[v1].mUnk_00;
-        s32 v3 = mUnk_454 * data_ov054_0216c390[v1].mUnk_01;
+        s32 segment = mWaveCycleIndex >> 5;
+        s32 speedPerCall = mSpeedPerCall >> 5;
+        mWaveSpeed += speedPerCall * data_ov054_0216c390[segment].mUnk_00;
+        s32 offsetDelta = mWaveSpeed * data_ov054_0216c390[segment].mUnk_01;
         if (mUnk_47a != 0) {
-            v3 = -v3;
+            offsetDelta = -offsetDelta;
         }
-        if (v1 != 0) {
-            v3 >>= 1;
+        if (segment != 0) {
+            offsetDelta >>= 1;
         }
-        mOffsetY += v3;
+        mOffsetY += offsetDelta;
         mOffsetPosition.y = mPos.y + mOffsetY;
         data_ov000_020cadac[gCurrentSlot] = data_ov000_020cae0c[gCurrentSlot];
         data_ov000_020cae0c[gCurrentSlot] = mOffsetPosition.y;
-        mUnk_44c -= 1;
-        if (mUnk_44c == 0) {
+        mWaveCycleIndex -= 1;
+        if (mWaveCycleIndex == 0) {
             mStep = 1;
         }
     } else if (mStep == 1) {
         if (mUnk_47a != 0) {
-            mOffsetY -= mUnk_42c;
+            mOffsetY -= mSpeedPerCall;
             if (mOffsetY < 0) {
                 mOffsetY = 0;
                 mUnk_47a = 0;
@@ -542,7 +542,7 @@ void UnkStruct_021702c8::func_ov054_02164a84() {
                 mStep = 2;
             }
         } else {
-            mOffsetY += mUnk_42c;
+            mOffsetY += mSpeedPerCall;
             if (mOffsetY >= mOffsetLimit) {
                 mOffsetY = mOffsetLimit;
                 mUnk_47a = mUnk_47a + 1;
@@ -555,17 +555,17 @@ void UnkStruct_021702c8::func_ov054_02164a84() {
         data_ov000_020cadac[gCurrentSlot] = data_ov000_020cae0c[gCurrentSlot];
         data_ov000_020cae0c[gCurrentSlot] = mOffsetPosition.y;
     } else if (mStep == 2) {
-        s32 v4 = ((u16) (mUnk_44c << 9)) >> 4;
-        s32 v5 = MUL_FIXED12_ROUNDED(mAmplitude, data_02080304[v4 * 2]);
-        mOffsetPosition.y = v5 + (mPos.y + mOffsetY);
+        s32 angleIndex = ((u16) (mWaveCycleIndex << 9)) >> 4;
+        s32 dampedOffset = MUL_FIXED12_ROUNDED(mAmplitude, data_02080304[angleIndex * 2]);
+        mOffsetPosition.y = dampedOffset + (mPos.y + mOffsetY);
         data_ov000_020cadac[gCurrentSlot] = data_ov000_020cae0c[gCurrentSlot];
         data_ov000_020cae0c[gCurrentSlot] = mOffsetPosition.y;
         if (mOffsetY == 0) {
-            mUnk_44c -= 1;
-            mUnk_44c &= 0x7f;
+            mWaveCycleIndex -= 1;
+            mWaveCycleIndex &= 0x7f;
         } else if (mOffsetY == mOffsetLimit) {
-            mUnk_44c += 1;
-            mUnk_44c &= 0x7f;
+            mWaveCycleIndex += 1;
+            mWaveCycleIndex &= 0x7f;
         }
         mAmplitude -= 0x80;
         if (mAmplitude <= 0x3000) {
@@ -574,28 +574,28 @@ void UnkStruct_021702c8::func_ov054_02164a84() {
     } else if (mStep == 3) {
         if (mHoldTimer != 0) {
             mHoldTimer -= 1;
-        } else if ((mUnk_44c & 0x7f) == 0) {
-            mUnk_454 = mUnk_42c;
-            mUnk_44c = 0x3f;
+        } else if ((mWaveCycleIndex & 0x7f) == 0) {
+            mWaveSpeed = mSpeedPerCall;
+            mWaveCycleIndex = 0x3f;
             mStep = 0;
             return;
         }
-        s32 v6 = ((u16) (mUnk_44c << 9)) >> 4;
-        s32 v7 = MUL_FIXED12_ROUNDED(data_02080304[v6 * 2], 0x3000);
-        mOffsetPosition.y = v7 + (mPos.y + mOffsetY);
+        s32 holdAngleIndex = ((u16) (mWaveCycleIndex << 9)) >> 4;
+        s32 holdOffset = MUL_FIXED12_ROUNDED(data_02080304[holdAngleIndex * 2], 0x3000);
+        mOffsetPosition.y = holdOffset + (mPos.y + mOffsetY);
         data_ov000_020cadac[gCurrentSlot] = data_ov000_020cae0c[gCurrentSlot];
         data_ov000_020cae0c[gCurrentSlot] = mOffsetPosition.y;
         if (mOffsetY == 0) {
-            mUnk_44c -= 1;
-            mUnk_44c &= 0x7f;
+            mWaveCycleIndex -= 1;
+            mWaveCycleIndex &= 0x7f;
         } else if (mOffsetY == mOffsetLimit) {
-            mUnk_44c += 1;
-            mUnk_44c &= 0x7f;
+            mWaveCycleIndex += 1;
+            mWaveCycleIndex &= 0x7f;
         }
     }
 }
 
-BOOL UnkStruct_021702c8::SetState(s32 a) {
+BOOL Surface::SetState(s32 a) {
     if (mStateNumber == a) {
         return 0;
     }
@@ -610,11 +610,11 @@ BOOL UnkStruct_021702c8::SetState(s32 a) {
     return 1;
 }
 
-void UnkStruct_021702c8::AdvanceState() {
+void Surface::AdvanceState() {
     (this->*mStateEntry->mHandlerFunc)();
 }
 
-BOOL UnkStruct_021702c8::AdvanceNormalState() {
+BOOL Surface::AdvanceNormalState() {
     s8 v1 = gCurrentSlot;
     AdvanceState();
     if (mKindNumber == 0x119) {
@@ -624,8 +624,8 @@ BOOL UnkStruct_021702c8::AdvanceNormalState() {
         v2.y = mOffsetPosition.y;
         v2.y -= 0x20000;
         v2.z = mOffsetPosition.z;
-        mUnk_424 = func_02022890(mUnk_424, 0x74, v2, 0, 0, 0, 0);
-        mUnk_428 = func_02022890(mUnk_428, 0x75, v2, 0, 0, 0, 0);
+        mFirstEmitterHandle = func_02022890(mFirstEmitterHandle, 0x74, v2, 0, 0, 0, 0);
+        mSecondEmitterHandle = func_02022890(mSecondEmitterHandle, 0x75, v2, 0, 0, 0, 0);
     }
     s32 v3 = data_ov000_020caf38[v1].mUnk_08;
     if (mOffsetPosition.y + v3 >= 0x70000) {
@@ -637,63 +637,63 @@ BOOL UnkStruct_021702c8::AdvanceNormalState() {
     mScale.z = v4;
     s32 v5 = gViewLeft[v1];
     if (gRegionMovePending[v1] == 0) {
-        mUnk_45c = v5;
+        mPrevViewLeft = v5;
     } else {
-        data_ov054_0217199c.mUnk_c74 += mUnk_45c - v5;
+        gSurfaceWaves.mHorizontalShift += mPrevViewLeft - v5;
     }
-    data_ov054_0217199c.func_ov054_021664a8();
+    gSurfaceWaves.Advance();
     return 1;
 }
 
-void UnkStruct_021702c8::func_ov054_02164744() {
-    s32 v6;
-    s32 v4;
-    s32 v2;
-    s8 v1;
-    s32 v3;
-    v1 = gCurrentSlot;
-    v2 = 0x10000;
-    if (mUnk_479 == 0) {
-        v2 = 0x100000;
+void Surface::UpdateHorizontalPos() {
+    s32 shift;
+    s32 objectHorizontal;
+    s32 maxMove;
+    s8 slot;
+    s32 reference;
+    slot = gCurrentSlot;
+    maxMove = 0x10000;
+    if (mHasSurfaceLevel == 0) {
+        maxMove = 0x100000;
     }
-    Vector v5(mPos);
-    v3 = data_ov000_020caf18[v1].mUnk_08;
-    v4 = mPos.x;
-    v5.x = v3 - v4;
+    Vector delta(mPos);
+    reference = data_ov000_020caf18[slot].mUnk_08;
+    objectHorizontal = mPos.x;
+    delta.x = reference - objectHorizontal;
     if (data_ov000_020ca8c0 & 0x2000) {
-        v6 = v3 - mUnk_438;
-        mPos.x -= v6;
-        mUnk_444 += v6;
-        v5.x = data_ov000_020caf18[v1].mUnk_08 - mPos.x;
+        shift = reference - mPrevReferenceX;
+        mPos.x -= shift;
+        mTextureScroll += shift;
+        delta.x = data_ov000_020caf18[slot].mUnk_08 - mPos.x;
     } else {
-        mUnk_440 = gViewLeft[v1];
-        mUnk_444 = 0;
+        mViewLeft = gViewLeft[slot];
+        mTextureScroll = 0;
     }
-    mUnk_438 = data_ov000_020caf18[v1].mUnk_08;
-    if (v5.x >= v2) {
-        mPos.x += v2;
-    } else if (v5.x <= -v2) {
-        mPos.x -= v2;
+    mPrevReferenceX = data_ov000_020caf18[slot].mUnk_08;
+    if (delta.x >= maxMove) {
+        mPos.x += maxMove;
+    } else if (delta.x <= -maxMove) {
+        mPos.x -= maxMove;
     }
-    if (mPos.x < data_ov000_020cae60[v1][0]) {
-        mPos.x = data_ov000_020cae60[v1][0];
+    if (mPos.x < data_ov000_020cae60[slot][0]) {
+        mPos.x = data_ov000_020cae60[slot][0];
     }
     mOffsetPosition.x = mPos.x;
 }
 
-s32 UnkStruct_021702c8::DrawObject() {
-    func_ov054_02164744();
+s32 Surface::DrawObject() {
+    UpdateHorizontalPos();
     DrawByDrawFunc();
     return 1;
 }
 
-s32 UnkStruct_021702c8::TryPassExecuteGate() {
+s32 Surface::TryPassExecuteGate() {
     if (RequestEndIfOutOfBounds(2) == 1) {
         return 0;
     }
     return ReactiveObject::TryPassExecuteGate();
 }
 
-void func_ov054_021646e0(s32 a, s32 b) {
-    data_ov054_0217199c.func_ov054_0216621c(a, b);
+void AddSurfaceRipple(s32 a, s32 b) {
+    gSurfaceWaves.AddRipple(a, b);
 }

@@ -210,7 +210,7 @@ public:
     PlaneVector ComputeInnerPointOffset(s32 a);
 
     /* 3f4 */ UnkStruct_0201afec mCurve;
-    /* 494 */ UnkStruct_0215fed0 mRopeNsbtx;
+    /* 494 */ Rope mRopeNsbtx;
     /* 5cc */ SmoothedValue mFirstSlotSag;
     /* 5ec */ SmoothedValue mSecondSlotSag;
     /* 60c */ UnkStruct_02019948 mRopeEndNsbmd;

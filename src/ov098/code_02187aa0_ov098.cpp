@@ -55,18 +55,18 @@ s32 UnkStruct_0218972c::TryInitOnCreate() {
     mEndBounds[1].SetupFromArgs(this, mCurvePoints[3].mX, mCurvePoints[3].mY, 0x3000, 0x8000, -0x8000, 0, 0, 0);
     mEndBounds[1].AddToList();
     PlaneVector pointOffset;
-    mRopeNsbtx.func_ov054_02160118();
-    mRopeNsbtx.mUnk_134 = 1;
-    mRopeNsbtx.mUnk_10[0].mX = mCurvePoints[0].mX;
-    mRopeNsbtx.mUnk_10[0].mY = mCurvePoints[0].mY;
+    mRopeNsbtx.InitTextureParams();
+    mRopeNsbtx.mCurveKind = 1;
+    mRopeNsbtx.mControlPoints[0].mX = mCurvePoints[0].mX;
+    mRopeNsbtx.mControlPoints[0].mY = mCurvePoints[0].mY;
     pointOffset = ComputeInnerPointOffset(0);
-    mRopeNsbtx.mUnk_10[1].mX = pointOffset.mX;
-    mRopeNsbtx.mUnk_10[1].mY = pointOffset.mY;
+    mRopeNsbtx.mControlPoints[1].mX = pointOffset.mX;
+    mRopeNsbtx.mControlPoints[1].mY = pointOffset.mY;
     pointOffset = ComputeInnerPointOffset(1);
-    mRopeNsbtx.mUnk_10[2].mX = pointOffset.mX;
-    mRopeNsbtx.mUnk_10[2].mY = pointOffset.mY;
-    mRopeNsbtx.mUnk_10[3].mX = mCurvePoints[3].mX;
-    mRopeNsbtx.mUnk_10[3].mY = mCurvePoints[3].mY;
+    mRopeNsbtx.mControlPoints[2].mX = pointOffset.mX;
+    mRopeNsbtx.mControlPoints[2].mY = pointOffset.mY;
+    mRopeNsbtx.mControlPoints[3].mX = mCurvePoints[3].mX;
+    mRopeNsbtx.mControlPoints[3].mY = mCurvePoints[3].mY;
     mFirstSlotSag.Reset(0x400, 0x140, mCurvePoints[1].mY, 0x7fffffff);
     mSecondSlotSag.Reset(0x400, 0x140, mCurvePoints[2].mY, 0x7fffffff);
     mPrevContactSlots = 0;
@@ -115,7 +115,7 @@ s32 UnkStruct_0218972c::DrawObject() {
     drawPos.y = mPos.y;
     drawPos.z = mPos.z;
     drawPos.y -= 0x2000;
-    mRopeNsbtx.func_ov054_0215fed0(&drawPos);
+    mRopeNsbtx.Draw(&drawPos);
     return TRUE;
 }
 
@@ -194,9 +194,9 @@ BOOL UnkStruct_0218972c::AdvanceNormalState() {
             } else {
                 mFirstSlotSag = mSecondSlotSag;
             }
-            mRopeNsbtx.mUnk_134 = 2;
+            mRopeNsbtx.mCurveKind = 2;
         } else {
-            mRopeNsbtx.mUnk_134 = 3;
+            mRopeNsbtx.mCurveKind = 3;
         }
         mPrevContactSlots = mPrevContactSlots & slotMask;
     } else {
@@ -207,7 +207,7 @@ BOOL UnkStruct_0218972c::AdvanceNormalState() {
         ApproachTargetValueByFraction(&mCurvePoints[2].mX, mHalfLength, 0x200, 0x1000, 16);
         mCurvePoints[1].mY = mFirstSlotSag.AdvanceSpringToTarget(-0x8000, 0);
         mCurvePoints[2].mY = mSecondSlotSag.AdvanceSpringToTarget(-0x8000, 0);
-        mRopeNsbtx.mUnk_134 = 1;
+        mRopeNsbtx.mCurveKind = 1;
     }
     mCurve.mUnk_88.mX = mCurvePoints[1].mX;
     mCurve.mUnk_88.mY = mCurvePoints[1].mY;
@@ -215,11 +215,11 @@ BOOL UnkStruct_0218972c::AdvanceNormalState() {
     mCurve.mUnk_94.mY = mCurvePoints[2].mY;
     mCurve.RefreshPointsFromOwner();
     PlaneVector pointOffset = ComputeInnerPointOffset(0);
-    mRopeNsbtx.mUnk_10[1].mX = pointOffset.mX;
-    mRopeNsbtx.mUnk_10[1].mY = pointOffset.mY;
+    mRopeNsbtx.mControlPoints[1].mX = pointOffset.mX;
+    mRopeNsbtx.mControlPoints[1].mY = pointOffset.mY;
     pointOffset = ComputeInnerPointOffset(1);
-    mRopeNsbtx.mUnk_10[2].mX = pointOffset.mX;
-    mRopeNsbtx.mUnk_10[2].mY = pointOffset.mY;
+    mRopeNsbtx.mControlPoints[2].mX = pointOffset.mX;
+    mRopeNsbtx.mControlPoints[2].mY = pointOffset.mY;
     mEndBounds[0].RefreshPointsFromOwner();
     mEndBounds[1].RefreshPointsFromOwner();
     RequestEndIfOutOfBounds(0);

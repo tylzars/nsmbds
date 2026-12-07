@@ -27,75 +27,75 @@ typedef struct Unk020ca8f4 {
 } Unk020ca8f4;
 extern Unk020ca8f4 data_ov000_020ca8f4;
 
-struct Unk0217199cA;
-typedef void (Unk0217199cA::*Unk0217199cFn)();
+struct Ripple;
+typedef void (Ripple::*Unk0217199cFn)();
 
-struct Unk0217199cA {
-    /* 000 */ s32 mUnk_000[64];
-    /* 100 */ Unk0217199cFn mUnk_100;
-    /* 108 */ s32 mUnk_108;
-    /* 10c */ s32 mUnk_10c;
-    /* 110 */ u16 mUnk_110;
-    /* 112 */ u16 mUnk_112;
-    /* 114 */ u8 mUnk_114;
-    /* 115 */ u8 mUnk_115;
+struct Ripple {
+    /* 000 */ s32 mHeights[64];
+    /* 100 */ Unk0217199cFn mHandlerFunc;
+    /* 108 */ s32 mPosX;
+    /* 10c */ s32 mAmplitude;
+    /* 110 */ u16 mAnglePerCall;
+    /* 112 */ u16 mAngle;
+    /* 114 */ u8 mTimer;
+    /* 115 */ u8 mHeadIndex;
     /* 116 */ u8 pad_116[2];
-    void func_ov054_021667fc();
-    void func_ov054_02166868();
-    void func_ov054_0216686c();
-    void func_ov054_021668d0();
-    void func_ov054_0216672c(s32 b, u32 c);
-    void func_ov054_02166794();
-    void func_ov054_021667c8(u8 b);
+    void AdvanceActive();
+    void NopHandler();
+    void PushSampleAndDecayHeights();
+    void DecayHeights();
+    void StartAtPosition(s32 b, u32 c);
+    void AdvanceHandlerFunc();
+    void ResetAnglePerCallAndStop(u8 b);
 };
 
-typedef struct Unk0217199cB {
-    void func_ov054_02165f6c(Vector *b, u32 c, s32 d);
-    void func_ov054_02166154();
-    void func_ov054_02166198(UnkStruct_02018b68 *b, u8 c);
-    void func_ov054_021661cc(UnkStruct_02018b68 *b);
-    /* 000 */ s32 mUnk_000[224];
-    /* 380 */ TextureParams mUnk_380;
-    /* 388 */ u32 mUnk_388[8];
-    /* 3a8 */ u32 *mUnk_3a8;
-    /* 3ac */ u8 mUnk_3ac;
-    /* 3ad */ u8 mUnk_3ad;
+typedef struct WaveStrip {
+    void Draw(Vector *b, u32 c, s32 d);
+    void AdvanceImage();
+    void ResetImages(UnkStruct_02018b68 *b, u8 c);
+    void CopyImageParams(UnkStruct_02018b68 *b);
+    /* 000 */ s32 mColumnHeights[224];
+    /* 380 */ TextureParams mTextureParams;
+    /* 388 */ u32 mImageParams[8];
+    /* 3a8 */ u32 *mCurrentImageParam;
+    /* 3ac */ u8 mImageTimer;
+    /* 3ad */ u8 mImageFrameCounts;
     /* 3ae */ u8 pad_3ae[2];
-} Unk0217199cB;
+} WaveStrip;
 
-typedef struct Unk0217199cC {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ s16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ s16 mUnk_14;
-    /* 16 */ u8 mUnk_16;
-    /* 17 */ u8 mUnk_17;
-} Unk0217199cC;
+typedef struct WaveParameters {
+    /* 00 */ s32 mFirstAngleScale;
+    /* 04 */ s32 mSecondAngleScale;
+    /* 08 */ s16 mFirstAmplitude;
+    /* 0a */ u16 mFirstAnglePerColumn;
+    /* 0c */ s16 mSecondAmplitude;
+    /* 0e */ u16 mSecondAnglePerColumn;
+    /* 10 */ u16 mFirstAnglePerCall;
+    /* 12 */ u16 mSecondAnglePerCall;
+    /* 14 */ s16 mTextureScale;
+    /* 16 */ u8 mImageFrameCounts;
+    /* 17 */ u8 mRippleAnglePerCallIndex;
+} WaveParameters;
 
-typedef struct Unk0217199c {
-    void func_ov054_0216621c(s32 b, u32 c);
-    void func_ov054_02166264(Vector *b, s32 c);
-    void func_ov054_02166328(Vector *b, Vector *c);
-    void func_ov054_021664a8();
+typedef struct SurfaceWaves {
+    void AddRipple(s32 b, u32 c);
+    void Draw(Vector *b, s32 c);
+    void UpdateColumnHeights(Vector *b, Vector *c);
+    void Advance();
     void SetupRowOrHalt(UnkStruct_02018b68 *b, u32 c);
-    void func_ov054_02166594();
-    void func_ov054_021665f0(s32 b);
-    /* 000 */ Unk0217199cA mUnk_000[8];
-    /* 8c0 */ Unk0217199cB mUnk_8c0;
-    /* c70 */ const Unk0217199cC *mUnk_c70;
-    /* c74 */ s32 mUnk_c74;
-    /* c78 */ u16 mUnk_c78;
-    /* c7a */ u16 mUnk_c7a;
-    /* c7c */ u8 mUnk_c7c;
+    void ClampColumnHeights();
+    void AddSineWaves(s32 b);
+    /* 000 */ Ripple mRipples[8];
+    /* 8c0 */ WaveStrip mStrip;
+    /* c70 */ const WaveParameters *mParameters;
+    /* c74 */ s32 mHorizontalShift;
+    /* c78 */ u16 mFirstAngle;
+    /* c7a */ u16 mSecondAngle;
+    /* c7c */ u8 mNextRipple;
     /* c7d */ u8 pad_c7d[3];
-} Unk0217199c;
-extern Unk0217199c data_ov054_0217199c;
-extern const Unk0217199cC data_ov054_0216c3b4[3];
+} SurfaceWaves;
+extern SurfaceWaves gSurfaceWaves;
+extern const WaveParameters gWaveParameters[3];
 extern s32 data_ov000_020cacf0;
 
 class HammerBros;
@@ -315,39 +315,39 @@ public:
     /* 5e6 */ u8 mUnk_5e6;
 };
 
-class UnkStruct_0217084c;
-typedef BOOL (UnkStruct_0217084c::*Unk0217084cFn)();
+class FlagGate;
+typedef BOOL (FlagGate::*Unk0217084cFn)();
 
-class UnkStruct_0217084c : public ReactiveObject {
+class FlagGate : public ReactiveObject {
 public:
-    UnkStruct_0217084c() {}
-    virtual ~UnkStruct_0217084c() {}
+    FlagGate() {}
+    virtual ~FlagGate() {}
     virtual s32 Release();
     virtual s32 TryInitOnCreate();
     virtual void NotifyEndRequested();
     virtual BOOL AdvanceNormalState();
-    void func_ov054_02167be4();
-    BOOL func_ov054_0216821c();
-    BOOL func_ov054_02168418();
-    BOOL func_ov054_02168bac();
-    BOOL func_ov054_02168c80();
-    BOOL func_ov054_02168e80();
-    BOOL func_ov054_02169014();
-    BOOL func_ov054_0216914c();
-    BOOL func_ov054_02169290();
+    void RequestEndIfNoPlayerInZone();
+    BOOL AdvanceWriteFlagSequence();
+    BOOL AdvanceWriteOnPlayerConditions();
+    BOOL IsEveryEntryInZoneFlagged();
+    BOOL AdvanceWriteTimedFlag();
+    BOOL AdvanceWriteRandomFlag();
+    BOOL AdvanceWriteOnAnyFlag();
+    BOOL AdvanceWriteOnAllFlags();
+    BOOL NopHandler();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0217084cFn *a);
 
     /* 3f4 */ Unk0217084cFn *mCurrentFuncEntry;
-    /* 3f8 */ u64 mUnk_3f8;
-    /* 400 */ u64 mUnk_400;
-    /* 408 */ u32 mUnk_408;
+    /* 3f8 */ u64 mFlagMask;
+    /* 400 */ u64 mPrevMaskedFlags;
+    /* 408 */ u32 mParameter;
     /* 40c */ u16 mUnk_40c;
-    /* 40e */ u16 mUnk_40e;
+    /* 40e */ u16 mPeriodFrameCounts;
     /* 410 */ u8 pad_410[2];
-    /* 412 */ u8 mUnk_412;
-    /* 413 */ u8 mUnk_413;
-    /* 414 */ u8 mUnk_414;
+    /* 412 */ u8 mState;
+    /* 413 */ u8 mNextFlagIndex;
+    /* 414 */ u8 mOutputFlagIndex;
     /* 415 */ u8 mUnk_415;
     /* 416 */ u8 mUnk_416;
     /* 417 */ u8 mUnk_417;
@@ -357,49 +357,49 @@ public:
     /* 41b */ u8 pad_41b;
 };
 
-class UnkStruct_02170ec4 : public UnkStruct_0217084c {
+class AllFlagsGate : public FlagGate {
 public:
-    UnkStruct_02170ec4() {}
-    virtual ~UnkStruct_02170ec4() {}
+    AllFlagsGate() {}
+    virtual ~AllFlagsGate() {}
 };
 
-class UnkStruct_02170db0 : public UnkStruct_0217084c {
+class AnyFlagGate : public FlagGate {
 public:
-    UnkStruct_02170db0() {}
-    virtual ~UnkStruct_02170db0() {}
+    AnyFlagGate() {}
+    virtual ~AnyFlagGate() {}
 };
 
-class UnkStruct_02170c9c : public UnkStruct_0217084c {
+class RandomFlagGate : public FlagGate {
 public:
-    UnkStruct_02170c9c() {}
-    virtual ~UnkStruct_02170c9c() {}
+    RandomFlagGate() {}
+    virtual ~RandomFlagGate() {}
 };
 
-class UnkStruct_02170b88 : public UnkStruct_0217084c {
+class TimedFlagGate : public FlagGate {
 public:
-    UnkStruct_02170b88() {}
-    virtual ~UnkStruct_02170b88() {}
+    TimedFlagGate() {}
+    virtual ~TimedFlagGate() {}
 };
 
-class UnkStruct_02170a74 : public UnkStruct_0217084c {
+class PlayerConditionGate : public FlagGate {
 public:
-    UnkStruct_02170a74() {}
-    virtual ~UnkStruct_02170a74() {}
+    PlayerConditionGate() {}
+    virtual ~PlayerConditionGate() {}
 };
 
-class UnkStruct_02170960 : public UnkStruct_0217084c {
+class FlagSequenceGate : public FlagGate {
 public:
-    UnkStruct_02170960() {}
-    virtual ~UnkStruct_02170960() {}
+    FlagSequenceGate() {}
+    virtual ~FlagSequenceGate() {}
 };
 
-extern Unk0217084cFn data_ov054_0217262c;
-extern Unk0217084cFn data_ov054_02172634;
-extern Unk0217084cFn data_ov054_0217263c;
-extern Unk0217084cFn data_ov054_02172644;
-extern Unk0217084cFn data_ov054_0217264c;
-extern Unk0217084cFn data_ov054_02172654;
-extern Unk0217084cFn data_ov054_0217265c;
+extern Unk0217084cFn gWriteRandomFlagFuncEntry;
+extern Unk0217084cFn gWriteOnAllFlagsFuncEntry;
+extern Unk0217084cFn gWriteOnAnyFlagFuncEntry;
+extern Unk0217084cFn gFlagGateDefaultFuncEntry;
+extern Unk0217084cFn gWriteFlagSequenceFuncEntry;
+extern Unk0217084cFn gWriteOnPlayerConditionsFuncEntry;
+extern Unk0217084cFn gWriteTimedFlagFuncEntry;
 extern Unk02169a28Fn gBlockEndOrHideFuncEntry;
 extern Unk02169a28Fn gBlockFallUntilContactFuncEntry;
 extern Unk02169a28Fn gBlockHoldThenResetFuncEntry;
@@ -801,42 +801,42 @@ struct Unk021700e8 {
     /* 04 */ s32 mUnk_04;
 };
 
-class UnkStruct_02162628 {
+class CheckpointFlagFlight {
 public:
-    UnkStruct_02162628();
-    void func_ov054_021623a0();
-    BOOL func_ov054_021624bc();
+    CheckpointFlagFlight();
+    void DrawModel();
+    BOOL AdvanceFlight();
 
-    /* 00 */ UnkStruct_020194e0 *mUnk_00;
-    /* 04 */ UnkStruct_0200abc4 mUnk_04;
-    /* 30 */ Vector mUnk_30;
-    /* 40 */ Vector mUnk_40;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ u16 mUnk_54;
-    /* 56 */ u8 mUnk_56;
+    /* 00 */ UnkStruct_020194e0 *mModel;
+    /* 04 */ UnkStruct_0200abc4 mPath;
+    /* 30 */ Vector mViewPos;
+    /* 40 */ Vector mScale;
+    /* 50 */ s32 mFollowTimer;
+    /* 54 */ u16 mAngleZ;
+    /* 56 */ u8 mIsVisible;
     /* 57 */ u8 pad_57;
-    /* 58 */ u8 mUnk_58;
+    /* 58 */ u8 mIsShrinking;
     /* 59 */ u8 pad_59[3];
 };
 
-class UnkStruct_0216ff78;
+class CheckpointFlag;
 
-class UnkStruct_0216ff78 : public ReactiveObject {
+class CheckpointFlag : public ReactiveObject {
 public:
-    virtual ~UnkStruct_0216ff78();
+    virtual ~CheckpointFlag();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    BOOL func_ov054_021622ac();
+    BOOL IsPlayerOnOtherSide();
 
     /* 3f4 */ UnkStruct_020194e0 mSFlagNsbmdAndNsbca;
-    /* 49c */ PathProgressTracker mUnk_49c;
-    /* 4bc */ UnkStruct_02162628 mUnk_4bc;
-    /* 518 */ u8 mUnk_518;
-    /* 519 */ u8 mUnk_519;
+    /* 49c */ PathProgressTracker mPathProgressTracker;
+    /* 4bc */ CheckpointFlagFlight mFlight;
+    /* 518 */ u8 mInitialSide;
+    /* 519 */ u8 mIsReached;
 };
 
 class EfWater : public UnkStruct_020a0edc {
@@ -881,7 +881,7 @@ public:
 
     /* 3f4 */ UnkStruct_02019948 mWYouganNsbmd;
     /* 484 */ Unk02170144Fn mCurrentFunc;
-    /* 48c */ Collider mUnk_48c[10];
+    /* 48c */ Collider mSlotColliders[10];
     /* b6c */ UnkStruct_020030d8 mSlotPositions[10];
     /* be4 */ UnkStruct_020030d8 mSlotVelocities[10];
     /* c5c */ UnkStruct_020030d8 mSlotScales[10];
@@ -890,21 +890,21 @@ public:
     /* d4e */ u16 mPresentMask;
     /* d50 */ u16 mHiddenMask;
     /* d52 */ u16 mContactMask;
-    /* d54 */ u16 mUnk_d54;
+    /* d54 */ u16 mBlockedMask;
     /* d56 */ u8 mTimer;
     /* d57 */ u8 mUnk_d57;
     /* d58 */ u8 mOffsetIndex;
     /* d59 */ u8 mKindIndex;
     /* d5a */ u8 mUnk_d5a;
-    /* d5b */ s8 mUnk_d5b;
+    /* d5b */ s8 mViewSlot;
     /* d5c */ u8 mUnk_d5c[10];
     /* d66 */ u8 mSlotTimers[10];
     /* d70 */ s8 mCurrentFuncStep;
     /* d71 */ u8 pad_d71[3];
 };
 
-class UnkStruct_021702c8;
-typedef void (UnkStruct_021702c8::*Unk021702c8Fn)();
+class Surface;
+typedef void (Surface::*Unk021702c8Fn)();
 
 typedef struct Unk02171954 {
     /* 00 */ Unk021702c8Fn mEnterFunc;
@@ -913,60 +913,61 @@ typedef struct Unk02171954 {
 } Unk02171954;
 extern Unk02171954 gStateEntries[];
 
-class UnkStruct_021702c8 : public ReactiveObject {
+// Surface: its kinds load mizu (water), yougan (lava), dokunuma (poison swamp) and junglekusa (jungle grass) files.
+class Surface : public ReactiveObject {
 public:
-    UnkStruct_021702c8();
-    virtual ~UnkStruct_021702c8();
+    Surface();
+    virtual ~Surface();
     virtual s32 TryInitOnCreate();
     virtual s32 TryPassExecuteGate();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    void func_ov054_0216511c();
-    BOOL func_ov054_02165290();
-    BOOL func_ov054_02165368();
-    BOOL func_ov054_02165458();
-    BOOL func_ov054_0216561c();
-    void func_ov054_02165768();
+    void AdvanceMoveClampedToView();
+    BOOL TryInitQuad();
+    BOOL TryInitPoison();
+    BOOL TryInitLava();
+    BOOL TryInitWater();
+    void InitSurface();
     void DrawIfSetAndNotBelowBound();
     void DrawQuadIfInRange();
     BOOL SetDrawFunc(Unk021702c8Fn a);
-    void func_ov054_02164744();
+    void UpdateHorizontalPos();
     void AdvanceState();
     BOOL SetState(s32 a);
-    void func_ov054_02164a84();
-    void func_ov054_02164e24();
-    void func_ov054_02164e68();
+    void AdvanceWave();
+    void RefreshHoldFrameCounts();
+    void AdvanceMoveByFlags();
     void DrawByDrawFunc();
 
     /* 3f4 */ u8 pad_3f4[4];
-    /* 3f8 */ UnkStruct_02018b68 mUnk_3f8;
+    /* 3f8 */ UnkStruct_02018b68 mTextureAnimation;
     /* 400 */ Unk021702c8Fn mDrawFunc;
     /* 408 */ Unk02171954 *mStateEntry;
     /* 40c */ Vector mOffsetPosition;
     /* 41c */ u32 mTexImageParam;
     /* 420 */ u32 mTexPlttBase;
-    /* 424 */ u32 mUnk_424;
-    /* 428 */ u32 mUnk_428;
-    /* 42c */ s32 mUnk_42c;
+    /* 424 */ u32 mFirstEmitterHandle;
+    /* 428 */ u32 mSecondEmitterHandle;
+    /* 42c */ s32 mSpeedPerCall;
     /* 430 */ s32 mOffsetY;
-    /* 434 */ s32 mUnk_434;
-    /* 438 */ s32 mUnk_438;
-    /* 43c */ s32 mUnk_43c;
-    /* 440 */ s32 mUnk_440;
-    /* 444 */ s32 mUnk_444;
+    /* 434 */ s32 mAlpha;
+    /* 438 */ s32 mPrevReferenceX;
+    /* 43c */ s32 mSurfaceDrop;
+    /* 440 */ s32 mViewLeft;
+    /* 444 */ s32 mTextureScroll;
     /* 448 */ s16 mStep;
     /* 44a */ u8 pad_44a[2];
-    /* 44c */ s32 mUnk_44c;
+    /* 44c */ s32 mWaveCycleIndex;
     /* 450 */ s32 mAmplitude;
-    /* 454 */ s32 mUnk_454;
+    /* 454 */ s32 mWaveSpeed;
     /* 458 */ s32 mOffsetLimit;
-    /* 45c */ s32 mUnk_45c;
-    /* 460 */ u64 mUnk_460;
-    /* 468 */ u64 mUnk_468;
-    /* 470 */ u64 mUnk_470;
+    /* 45c */ s32 mPrevViewLeft;
+    /* 460 */ u64 mFirstFlagBit;
+    /* 468 */ u64 mFlagBitCursor;
+    /* 470 */ u64 mRaisedFlagBits;
     /* 478 */ s8 mStateNumber;
-    /* 479 */ u8 mUnk_479;
+    /* 479 */ u8 mHasSurfaceLevel;
     /* 47a */ s8 mUnk_47a;
     /* 47b */ u8 pad_47b[3];
     /* 47e */ u16 mHoldTimer;
@@ -974,25 +975,26 @@ public:
     /* 482 */ u16 mUnk_482;
 };
 
-class UnkStruct_02170414 : public ReactiveObject {
+class RegionPartMarker : public ReactiveObject {
 public:
-    UnkStruct_02170414() {}
-    virtual ~UnkStruct_02170414();
+    RegionPartMarker() {}
+    virtual ~RegionPartMarker();
     virtual s32 TryInitOnCreate();
 };
 
-typedef struct Unk02170528A {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-} Unk02170528A;
+typedef struct TobiraAnimations {
+    /* 00 */ s32 mFirstAnimation;
+    /* 04 */ s32 mSecondAnimation;
+} TobiraAnimations;
 
-class UnkStruct_02170528 {
+// Tobira: tobira is Japanese for door.
+class Tobira {
 public:
-    UnkStruct_02170528();
-    virtual ~UnkStruct_02170528();
-    BOOL func_ov054_02166b2c();
-    BOOL func_ov054_02166bf0();
-    BOOL func_ov054_02166cb8();
+    Tobira();
+    virtual ~Tobira();
+    BOOL AdvanceSecondAnimation();
+    BOOL AdvanceFirstAnimation();
+    BOOL DrawModel();
     BOOL TryInitModelAndAnimationByKind(s32 a);
     static void *operator new(unsigned long a) {
         return func_0204c0d0(a);
@@ -1001,78 +1003,78 @@ public:
         ::operator delete(a);
     }
 
-    /* 04 */ UnkStruct_020194e0 mUnk_04;
-    /* ac */ const Unk02170528A *mUnk_ac;
-    /* b0 */ Vector mUnk_b0;
-    /* c0 */ Vector mUnk_c0;
-    /* d0 */ s32 mUnk_d0;
-    /* d4 */ s32 mUnk_d4;
-    /* d8 */ s32 mUnk_d8;
-    /* dc */ s32 mUnk_dc;
-    /* e0 */ s32 mUnk_e0;
-    /* e4 */ s32 mUnk_e4;
+    /* 04 */ UnkStruct_020194e0 mModelAndAnimation;
+    /* ac */ const TobiraAnimations *mAnimations;
+    /* b0 */ Vector mPos;
+    /* c0 */ Vector mScale;
+    /* d0 */ s32 mModelFileId;
+    /* d4 */ s32 mAnimationFileId;
+    /* d8 */ s32 mKind;
+    /* dc */ s32 mStyleIndex;
+    /* e0 */ s32 mIsSoundStarted;
+    /* e4 */ s32 mAnimationIndex;
 };
 
-class UnkStruct_02170568;
-typedef BOOL (UnkStruct_02170568::*Unk02170568Fn)();
+class FallingBlock;
+typedef BOOL (FallingBlock::*Unk02170568Fn)();
 
-class UnkStruct_02170568 : public ReactiveObject {
+class FallingBlock : public ReactiveObject {
 public:
-    UnkStruct_02170568() {}
-    virtual ~UnkStruct_02170568();
+    FallingBlock() {}
+    virtual ~FallingBlock();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual BOOL AdvanceNormalState();
     virtual void AdvanceVisualsAfterMove();
-    BOOL func_ov054_0216732c();
-    void func_ov054_02167414();
-    static void func_ov054_021674ec(UnkStruct_02170568 *self, ReactiveObject *a);
+    BOOL AdvanceJitterThenFall();
+    void UpdateContactTimerAndEnd();
+    static void RecordPlayerContactSlot(FallingBlock *self, ReactiveObject *a);
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk02170568Fn *a);
 
     /* 3f4 */ Unk02170568Fn *mCurrentFuncEntry;
-    /* 3f8 */ Bounds mUnk_3f8;
-    /* 464 */ Vector mUnk_464;
+    /* 3f8 */ Bounds mBounds;
+    /* 464 */ Vector mBoundsScale;
     /* 474 */ s32 mOffsetX;
-    /* 478 */ u16 mUnk_478;
-    /* 47a */ u16 mUnk_47a;
-    /* 47c */ s8 mUnk_47c[2];
+    /* 478 */ u16 mFallTimer;
+    /* 47a */ u16 mContactTimer;
+    /* 47c */ s8 mContactSlots[2];
     /* 47e */ u8 pad_47e[2];
     /* 480 */ s8 mCurrentFuncStep;
     /* 481 */ u8 pad_481[3];
 };
 
-class UnkStruct_021706ac;
-typedef BOOL (UnkStruct_021706ac::*Unk021706acFn)();
+class FallingPlatform;
+typedef BOOL (FallingPlatform::*Unk021706acFn)();
 
-class UnkStruct_021706ac : public ReactiveObject {
+class FallingPlatform : public ReactiveObject {
 public:
-    UnkStruct_021706ac() {}
-    virtual ~UnkStruct_021706ac();
+    FallingPlatform() {}
+    virtual ~FallingPlatform();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual BOOL AdvanceNormalState();
-    BOOL func_ov054_02167900();
+    BOOL AdvanceJitterThenFall();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk021706acFn *a);
 
     /* 3f4 */ Unk021706acFn *mCurrentFuncEntry;
-    /* 3f8 */ Bounds mUnk_3f8;
-    /* 464 */ Vector mUnk_464;
-    /* 474 */ s32 mUnk_474;
-    /* 478 */ u16 mUnk_478;
+    /* 3f8 */ Bounds mBounds;
+    /* 464 */ Vector mBoundsScale;
+    /* 474 */ s32 mOffsetX;
+    /* 478 */ u16 mFallTimer;
     /* 47a */ u16 mUnk_47a;
     /* 47c */ s8 mUnk_47c[2];
     /* 47e */ s8 mCurrentFuncStep;
     /* 47f */ u8 pad_47f;
 };
 
-extern Unk02170568Fn data_ov054_0217261c;
-extern Unk021706acFn data_ov054_02172624;
-extern BoundsRecord data_ov054_02170544;
-extern BoundsRecord data_ov054_02170688;
+extern Unk02170568Fn gFallingBlockDefaultFuncEntry;
+extern Unk021706acFn gFallingPlatformDefaultFuncEntry;
+extern BoundsRecord gFallingBlockBoundsRecord;
+extern BoundsRecord gFallingPlatformBoundsRecord;
 
 typedef struct Unk0216e294 {
     /* 00 */ u32 mUnk_00;
@@ -1151,24 +1153,24 @@ public:
     /* 9c */ Unk0215fe4cFnB mCreateFunc;
 };
 
-class UnkStruct_0215fed0 {
+class Rope {
 public:
-    void func_ov054_0215fed0(Vector *a);
-    void func_ov054_02160118();
-    void func_ov054_0216016c();
-    void func_ov054_02160450();
-    void func_ov054_02160548();
-    s32 func_ov054_021605d4(s32 a, s32 b);
+    void Draw(Vector *a);
+    void InitTextureParams();
+    void UpdateCurve();
+    void ClampThicknesses();
+    void UpdateThicknesses();
+    s32 ComputeThickness(s32 a, s32 b);
     BOOL TryLocateRopeTexture();
 
-    /* 00 */ UnkStruct_02018b68 mUnk_00;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ PlaneVector mUnk_10[4];
-    /* 40 */ PlaneVector mUnk_40[15];
-    /* f4 */ s32 mUnk_f4[15];
-    /* 130 */ PlaneVector *mUnk_130;
-    /* 134 */ u8 mUnk_134;
+    /* 00 */ UnkStruct_02018b68 mTexture;
+    /* 08 */ s32 mTexImageParam;
+    /* 0c */ s32 mTexPlttBase;
+    /* 10 */ PlaneVector mControlPoints[4];
+    /* 40 */ PlaneVector mCurvePoints[15];
+    /* f4 */ s32 mThicknesses[15];
+    /* 130 */ PlaneVector *mCurveEnd;
+    /* 134 */ u8 mCurveKind;
 };
 
 extern u16 gHammerBrosTexPlttBase;

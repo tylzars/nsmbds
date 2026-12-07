@@ -127,7 +127,7 @@ void UnkStruct_02148a5c::func_ov048_02148238() {
     s32 v1 = data_ov000_020cae0c[gCurrentSlot];
     s32 v2 = mPrevPos.y;
     if ((v2 <= v1 && v1 < mPos.y) || (mPos.y <= v1 && v1 < v2)) {
-        func_ov054_021646e0(mPos.x, 1);
+        AddSurfaceRipple(mPos.x, 1);
         Vector v3;
         s32 v4 = mPos.z;
         v3.x = mPos.x;

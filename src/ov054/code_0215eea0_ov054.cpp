@@ -16,7 +16,7 @@
 #include "ov000/code_020bd0cc.h"
 #include "ov054/code_02152840_ov054.h"
 
-void UnkStruct_0216ccd8::func_ov054_0215f0c4() {
+void CourseIntroScreen::LoadCourseFiles() {
     InitMainScreenVram();
     s32 v1;
     s32 v2;
@@ -49,7 +49,7 @@ void UnkStruct_0216ccd8::func_ov054_0215f0c4() {
     Load1PGameInTenPalette();
 }
 
-void func_ov054_0215eea0(u32 a) {
+void SetupCourseEntries(u32 a) {
     data_02085e0c = 1;
     s32 v1 = func_0201fbfc(((u16 *) &a)[1]);
     if (v1 != data_02085a94) {

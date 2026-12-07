@@ -9,8 +9,8 @@
 
 class Process;
 
-class UnkStruct_0216d030;
-typedef BOOL (UnkStruct_0216d030::*Unk0216d030Fn)();
+class StarCoin;
+typedef BOOL (StarCoin::*Unk0216d030Fn)();
 
 struct Unk0216d030A {
     /* 00 */ s32 mUnk_00;
@@ -19,40 +19,40 @@ struct Unk0216d030A {
     /* 0c */ s32 mUnk_0c;
 };
 
-class UnkStruct_0216d030 : public ModelObject {
+class StarCoin : public ModelObject {
 public:
-    UnkStruct_0216d030() {}
-    virtual ~UnkStruct_0216d030();
+    StarCoin() {}
+    virtual ~StarCoin();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
     virtual s32 ReactToHazard();
     virtual void ReactToEnemyContact();
-    BOOL func_ov054_02154918();
-    BOOL func_ov054_02154b44();
-    BOOL func_ov054_02154b8c(Vector *a, Unk0216d030A *b, s32 c);
-    BOOL func_ov054_02154c14();
-    void func_ov054_02154c4c();
+    BOOL AdvanceRiseHoldAndFall();
+    BOOL AdvanceSpinUntilCollected();
+    BOOL IsVerticallyOutsideView(Vector *a, Unk0216d030A *b, s32 c);
+    BOOL TryCollectOnContact();
+    void Collect();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0216d030Fn *a);
 
     /* 4a0 */ UnkStruct_0200abc4 mUnk_4a0;
     /* 4cc */ Unk0216d030Fn *mCurrentFuncEntry;
     /* 4d0 */ Vector mUnk_4d0;
-    /* 4e0 */ Vector mUnk_4e0;
-    /* 4f0 */ Vector mUnk_4f0;
+    /* 4e0 */ Vector mHomePos;
+    /* 4f0 */ Vector mPointValuePos;
     /* 500 */ u8 pad_500[4];
     /* 504 */ s32 mUnk_504;
-    /* 508 */ s32 mUnk_508;
-    /* 50c */ s32 mUnk_50c;
-    /* 510 */ s32 mUnk_510;
-    /* 514 */ u16 mUnk_514;
-    /* 516 */ u16 mUnk_516;
-    /* 518 */ u16 mUnk_518;
-    /* 51a */ u16 mUnk_51a;
-    /* 51c */ u8 mUnk_51c;
-    /* 51d */ u8 mUnk_51d;
+    /* 508 */ s32 mIsAlreadyCollected;
+    /* 50c */ s32 mCoinIndex;
+    /* 510 */ s32 mDepthKind;
+    /* 514 */ u16 mHoldTimer;
+    /* 516 */ u16 mFlagHandle;
+    /* 518 */ u16 mIsNewlyCollected;
+    /* 51a */ u16 mStep;
+    /* 51c */ u8 mFallsUpward;
+    /* 51d */ u8 mDurationTens;
     /* 51e */ s8 mCurrentFuncStep;
     /* 51f */ u8 pad_51f[1];
 };
@@ -79,45 +79,45 @@ public:
     virtual void func_v67();
     virtual void RefreshNodePositionsAfterDraw();
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
-    void func_ov054_0215545c(void *a);
-    BOOL func_ov054_02155520();
-    BOOL func_ov054_021556c4();
-    void func_ov054_02155938(s32 a);
-    BOOL func_ov054_02155b6c(SlotPlayer *a, s32 b);
-    BOOL func_ov054_02155be0();
+    void SetRenderObjectUser(void *a);
+    BOOL NopHandler();
+    BOOL AdvanceCompressAndLaunch();
+    void AdvancePlayerLaunch(s32 a);
+    BOOL IsLaunchInputGiven(SlotPlayer *a, s32 b);
+    BOOL UpdateCompressAndCarry();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0216d168Fn *a);
-    BOOL func_ov054_02155e10(Collider *a, SlotPlayer *b);
+    BOOL TryCatchPlayerOnTop(Collider *a, SlotPlayer *b);
     static BOOL LoadJumpStepNsbmd();
 
     /* 4a0 */ Unk0216d168Fn *mCurrentFuncEntry;
-    /* 4a4 */ s32 mUnk_4a4;
-    /* 4a8 */ s32 mUnk_4a8;
-    /* 4ac */ s32 mUnk_4ac;
-    /* 4b0 */ s32 mUnk_4b0;
-    /* 4b4 */ Vector mUnk_4b4;
-    /* 4c4 */ s32 mUnk_4c4[2];
-    /* 4cc */ s32 mUnk_4cc[2];
+    /* 4a4 */ s32 mColliderOffsetX;
+    /* 4a8 */ s32 mColliderOffsetY;
+    /* 4ac */ s32 mColliderHalfWidth;
+    /* 4b0 */ s32 mColliderHalfHeight;
+    /* 4b4 */ Vector mTopNodePos;
+    /* 4c4 */ s32 mLaunchSpeeds[2];
+    /* 4cc */ s32 mPlayerPosXs[2];
     /* 4d4 */ s32 mUnk_4d4;
     /* 4d8 */ s32 mUnk_4d8;
-    /* 4dc */ s32 mUnk_4dc;
-    /* 4e0 */ s32 mUnk_4e0;
-    /* 4e4 */ s32 mUnk_4e4;
-    /* 4e8 */ s32 mUnk_4e8;
-    /* 4ec */ u16 mUnk_4ec[2];
-    /* 4f0 */ u16 mUnk_4f0;
-    /* 4f2 */ u16 mUnk_4f2[2];
-    /* 4f6 */ u16 mUnk_4f6;
-    /* 4f8 */ u16 mUnk_4f8[2];
-    /* 4fc */ u16 mUnk_4fc[2];
-    /* 500 */ u16 mUnk_500;
-    /* 502 */ u16 mUnk_502;
+    /* 4dc */ s32 mSavedSurfaceVelocityX;
+    /* 4e0 */ s32 mSizeIndex;
+    /* 4e4 */ s32 mSquashScale;
+    /* 4e8 */ s32 mInverseSquashScale;
+    /* 4ec */ u16 mWasJumpHeld[2];
+    /* 4f0 */ u16 mHasSavedSurfaceVelocityX;
+    /* 4f2 */ u16 mReentryTimers[2];
+    /* 4f6 */ u16 mWasOnGround;
+    /* 4f8 */ u16 mIsPlayerOn[2];
+    /* 4fc */ u16 mLaunchKinds[2];
+    /* 500 */ u16 mIsCompressing;
+    /* 502 */ u16 mGroundedFrames;
     /* 504 */ s8 mCurrentFuncStep;
-    /* 505 */ u8 mUnk_505;
-    /* 506 */ u8 mUnk_506;
+    /* 505 */ u8 mCatchTimer;
+    /* 506 */ u8 mCompressTimer;
 };
 
-extern Unk0216d030Fn data_ov054_02171740;
-extern Unk0216d030Fn data_ov054_02171748;
+extern Unk0216d030Fn gStarCoinDefaultFuncEntry;
+extern Unk0216d030Fn gRiseHoldAndFallFuncEntry;
 
-Process *func_ov054_02154e94(void);
+Process *CreateStarCoin(void);

@@ -6,11 +6,11 @@
 
 class Process;
 
-extern const ColliderParams data_ov054_0216c06c;
-extern Unk0216d168Fn data_ov054_02171750;
-extern Unk0216d168Fn data_ov054_02171758;
+extern const ColliderParams gJumpStepColliderParams;
+extern Unk0216d168Fn gJumpStepDefaultFuncEntry;
+extern Unk0216d168Fn gJumpStepNopFuncEntry;
 extern Unk0216d298Fn gEntranceColliderFuncEntry;
 
 void WriteJumpStepNodeScale(NNSG3dRS *a);
-void func_ov054_02155d78(Collider *a, Collider *b);
-Process *func_ov054_02155ea4(void);
+void ResolveJumpStepPlayerContact(Collider *a, Collider *b);
+Process *CreateJumpStep(void);

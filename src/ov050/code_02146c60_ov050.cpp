@@ -376,7 +376,7 @@ BOOL UnkStruct_021483c4::func_ov050_02147618(s32 a) {
             Vector v5(mPos.x, v4, mPos.z);
             func_020221fc(v5);
             StartSoundId(0x173, &mPos);
-            func_ov054_021646e0(mPos.x, 1);
+            AddSurfaceRipple(mPos.x, 1);
             SetCurrentFunc(func_ov050_02146c60_inline11(), 0);
             return 1;
         }
@@ -460,7 +460,7 @@ BOOL UnkStruct_021483c4::func_ov050_0214729c(s32 a) {
                 Vector v8(mPos.x, v7, mPos.z);
                 func_020221fc(v8);
                 StartSoundId(0x173, &mPos);
-                func_ov054_021646e0(mPos.x, 1);
+                AddSurfaceRipple(mPos.x, 1);
                 mVelocity.x = data_ov050_021482f4[mUnk_4c0][mFacing];
                 mVelocity.y = -0x1800;
                 SetCurrentFunc(func_ov050_02146c60_inline12(), 0);
@@ -528,7 +528,7 @@ BOOL UnkStruct_021483c4::func_ov050_02147078(s32 a) {
             Vector v4(mPos.x, v3, mPos.z);
             func_020221fc(v4);
             StartSoundId(0x173, &mPos);
-            func_ov054_021646e0(mPos.x, 1);
+            AddSurfaceRipple(mPos.x, 1);
             mUnk_4c2 = 1;
         }
         if (mPos.y < data_ov000_020cae0c[gCurrentSlot] - 0x60000) {

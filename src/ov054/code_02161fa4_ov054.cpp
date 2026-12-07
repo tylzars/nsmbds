@@ -20,86 +20,86 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-ProcessKindRecord data_ov054_0216ff64 = {{func_ov054_021626cc, 0x9e, 0xba}, LoadSFlagNsbmdAndNsbca};
-ProcessKindRecord data_ov054_0216ff58 = {{func_ov054_02162684, 0x9f, 0xbb}, LoadSFlagNsbmdAndNsbca};
+ProcessKindRecord gCheckpointFlagOffsetXRecord = {{CreateCheckpointFlag, 0x9e, 0xba}, LoadSFlagNsbmdAndNsbca};
+ProcessKindRecord gCheckpointFlagOffsetYRecord = {{func_ov054_02162684, 0x9f, 0xbb}, LoadSFlagNsbmdAndNsbca};
 
 inline Vector::Vector() {}
 
-Process *func_ov054_021626cc(void) {
-    return new UnkStruct_0216ff78;
+Process *CreateCheckpointFlag(void) {
+    return new CheckpointFlag;
 }
 
 Process *func_ov054_02162684(void) {
-    return new UnkStruct_0216ff78;
+    return new CheckpointFlag;
 }
 
-UnkStruct_02162628::UnkStruct_02162628() {
-    mUnk_40.x = 0x600;
-    mUnk_40.y = 0x600;
-    mUnk_40.z = 0x600;
-    mUnk_54 = 0;
-    mUnk_56 = 0;
-    mUnk_50 = 0x30;
-    mUnk_58 = 0;
-    mUnk_30.z = 0x200000;
-    mUnk_00 = 0;
+CheckpointFlagFlight::CheckpointFlagFlight() {
+    mScale.x = 0x600;
+    mScale.y = 0x600;
+    mScale.z = 0x600;
+    mAngleZ = 0;
+    mIsVisible = 0;
+    mFollowTimer = 0x30;
+    mIsShrinking = 0;
+    mViewPos.z = 0x200000;
+    mModel = 0;
 }
 
-BOOL UnkStruct_02162628::func_ov054_021624bc() {
-    SlotPlayer *v1 = GetObjectBySlot(0);
-    Vector v2;
-    mUnk_00->mUnk_90.func_0201feb8();
-    if (mUnk_50 != 0) {
-        mUnk_50 -= 1;
-        s32 v3 = mUnk_40.x;
-        if (mUnk_58 != 0) {
-            v3 -= 0x80;
-            if (v3 < 0xc00) {
-                v3 = 0xc00;
+BOOL CheckpointFlagFlight::AdvanceFlight() {
+    SlotPlayer *player = GetObjectBySlot(0);
+    Vector target;
+    mModel->mUnk_90.func_0201feb8();
+    if (mFollowTimer != 0) {
+        mFollowTimer -= 1;
+        s32 scale = mScale.x;
+        if (mIsShrinking != 0) {
+            scale -= 0x80;
+            if (scale < 0xc00) {
+                scale = 0xc00;
             }
         } else {
-            v3 += 0xe0;
-            if (v3 > 0x1000) {
-                mUnk_58 += 1;
-                v3 = 0x1000;
+            scale += 0xe0;
+            if (scale > 0x1000) {
+                mIsShrinking += 1;
+                scale = 0x1000;
             }
         }
-        mUnk_40.x = v3;
-        mUnk_40.y = v3;
-        mUnk_40.z = v3;
-        mUnk_30.x = (v1->mPos.x & data_02085aa4) - 0x10000 - gViewLeft[0];
+        mScale.x = scale;
+        mScale.y = scale;
+        mScale.z = scale;
+        mViewPos.x = (player->mPos.x & data_02085aa4) - 0x10000 - gViewLeft[0];
         {
-            Vector v4 = func_ov011_0212bbdc(v1);
-            mUnk_30.y = v4.y + 0x8000 + gViewTop[0];
+            Vector v4 = func_ov011_0212bbdc(player);
+            mViewPos.y = v4.y + 0x8000 + gViewTop[0];
         }
-        v2.x = func_ov000_020be490() << 12;
-        v2.y = -(gViewHeight[0] + 0x20000);
-        v2.z = 0x200000;
-        mUnk_04.func_0200abc4(&v2, (s32) &mUnk_30, 0x60000, 0x40);
+        target.x = func_ov000_020be490() << 12;
+        target.y = -(gViewHeight[0] + 0x20000);
+        target.z = 0x200000;
+        mPath.func_0200abc4(&target, (s32) &mViewPos, 0x60000, 0x40);
         return 0;
     }
-    if (mUnk_04.func_0200ab24(&mUnk_30) != 0) {
+    if (mPath.func_0200ab24(&mViewPos) != 0) {
         return 1;
     }
     return 0;
 }
 
-void UnkStruct_02162628::func_ov054_021623a0() {
-    Vector v1(mUnk_30);
-    if (mUnk_56 != 0) {
-        v1.x += gViewLeft[0];
-        v1.y -= gViewTop[0];
-        if ((mUnk_50 & 0x8000) == 0) {
-            u16 v3 = mUnk_54;
-            Rotation v2;
-            v2.mAngleX = 0;
-            v2.mAngleY = 0;
-            v2.mAngleZ = v3;
-            func_ov000_020a04c0(&v1, &v2, 1);
-            func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-            ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
-            mUnk_00->mUnk_60 = data_0208b6e8;
-            mUnk_00->DrawWithScale(&mUnk_40);
+void CheckpointFlagFlight::DrawModel() {
+    Vector pos(mViewPos);
+    if (mIsVisible != 0) {
+        pos.x += gViewLeft[0];
+        pos.y -= gViewTop[0];
+        if ((mFollowTimer & 0x8000) == 0) {
+            u16 angle = mAngleZ;
+            Rotation rotation;
+            rotation.mAngleX = 0;
+            rotation.mAngleY = 0;
+            rotation.mAngleZ = angle;
+            func_ov000_020a04c0(&pos, &rotation, 1);
+            func_02044814(&data_0208b6e8, pos.x, pos.y, pos.z);
+            ConcatRotationsYXZ(&data_0208b6e8, rotation.mAngleX, rotation.mAngleY, rotation.mAngleZ);
+            mModel->mUnk_60 = data_0208b6e8;
+            mModel->DrawWithScale(&mScale);
         }
     }
 }
@@ -110,87 +110,87 @@ BOOL LoadSFlagNsbmdAndNsbca(void) {
     return 1;
 }
 
-s32 UnkStruct_0216ff78::TryCreateModelsOrLocateTex() {
+s32 CheckpointFlag::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x5c5);
     void *v2 = FindSlotFileData(0x5c4);
     return mSFlagNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
 }
 
-BOOL UnkStruct_0216ff78::func_ov054_021622ac() {
+BOOL CheckpointFlag::IsPlayerOnOtherSide() {
     BOOL v2 = GetObjectBySlot(0)->mUnk_7a9 == 5;
     if (v2 != 0) {
         return 0;
     }
-    u8 v1;
+    u8 side;
     if (mKindNumber == 0x9e) {
-        v1 = func_ov000_0209ac8c(this, &mPos);
+        side = func_ov000_0209ac8c(this, &mPos);
     } else {
-        v1 = func_ov000_0209acd4(this, &mPos);
+        side = func_ov000_0209acd4(this, &mPos);
     }
-    return v1 != mUnk_518;
+    return side != mInitialSide;
 }
 
-s32 UnkStruct_0216ff78::TryInitOnCreate() {
+s32 CheckpointFlag::TryInitOnCreate() {
     if (func_v13(0x80, data_0208b720) == 0) {
         return 0;
     }
-    mUnk_49c.InitForOwner(this);
+    mPathProgressTracker.InitForOwner(this);
     if (data_02085a1c != 0 || func_02006790() != 0) {
         if (data_ov000_020ca2ac != 0) {
             *data_ov000_020ca2ac |= 1;
         }
-        mUnk_49c.RefreshProgressFromPosition();
+        mPathProgressTracker.RefreshProgressFromPosition();
         return 0;
     }
     if (mKindNumber == 0x9e) {
-        mUnk_518 = func_ov000_0209ac8c(this, &mPos);
+        mInitialSide = func_ov000_0209ac8c(this, &mPos);
         if ((mUnk_08 & 1) != 0) {
             mPos.x += 0x8000;
         }
     } else {
-        mUnk_518 = func_ov000_0209acd4(this, &mPos);
+        mInitialSide = func_ov000_0209acd4(this, &mPos);
         if ((mUnk_08 & 1) != 0) {
             mPos.y += 0x8000;
         }
     }
-    mUnk_519 = 0;
-    mUnk_4bc.mUnk_00 = &mSFlagNsbmdAndNsbca;
+    mIsReached = 0;
+    mFlight.mModel = &mSFlagNsbmdAndNsbca;
     return 1;
 }
 
-BOOL UnkStruct_0216ff78::AdvanceNormalState() {
-    if (mUnk_519 == 0) {
-        if (func_ov054_021622ac() != 0) {
+BOOL CheckpointFlag::AdvanceNormalState() {
+    if (mIsReached == 0) {
+        if (IsPlayerOnOtherSide() != 0) {
             SlotPlayer *v1 = GetObjectBySlot(0);
             func_02006740();
-            mUnk_49c.RefreshProgressFromPosition();
-            mUnk_4bc.mUnk_56 = 1;
+            mPathProgressTracker.RefreshProgressFromPosition();
+            mFlight.mIsVisible = 1;
             StartSoundId(0x13a, &v1->mPos);
-            mUnk_519 = 1;
+            mIsReached = 1;
             mAlwaysInView = 1;
             mDefeated = 1;
         } else {
             RequestEndIfOutOfBounds(0);
         }
-    } else if (mUnk_4bc.func_ov054_021624bc() != 0) {
+    } else if (mFlight.AdvanceFlight() != 0) {
         RequestEndAndAdjustEntry(1);
         return 1;
     }
     return 1;
 }
 
-s32 UnkStruct_0216ff78::DrawObject() {
-    mUnk_4bc.func_ov054_021623a0();
+s32 CheckpointFlag::DrawObject() {
+    mFlight.DrawModel();
     return 1;
 }
 
-void UnkStruct_0216ff78::NotifyEndRequested() {}
+void CheckpointFlag::NotifyEndRequested() {}
 
-s32 UnkStruct_0216ff78::Release() {
+s32 CheckpointFlag::Release() {
     if (mDefeated != 0) {
         data_ov000_020cc0d4 = 1;
     }
     return 1;
 }
 
-inline UnkStruct_0216ff78::~UnkStruct_0216ff78() {}
+inline CheckpointFlag::~CheckpointFlag() {}

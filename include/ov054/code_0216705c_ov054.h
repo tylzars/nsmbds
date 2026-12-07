@@ -3,8 +3,8 @@
 class Process;
 
 struct ProcessKindRecord;
-class UnkStruct_02170568;
+class FallingBlock;
 
-Process *func_ov054_021675f8(void);
+Process *CreateFallingBlock(void);
 
-extern ProcessKindRecord data_ov054_02170538;
+extern ProcessKindRecord gFallingBlockRecord;

@@ -2045,7 +2045,7 @@ s32 func_ov000_0209c590(Vector &a, Vector *b, s32 c, BOOL d) {
     s32 f = data_ov000_020cae0c[gCurrentSlot];
     s32 g = b->y;
     if ((g <= e && f < a.y) || (a.y < f && e <= g)) {
-        func_ov054_021646e0(a.x, c);
+        AddSurfaceRipple(a.x, c);
         Vector v;
         s32 h = a.z;
         s32 i = a.x;

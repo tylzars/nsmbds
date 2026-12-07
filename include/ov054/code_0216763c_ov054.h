@@ -3,8 +3,8 @@
 class Process;
 
 struct ProcessKindRecord;
-class UnkStruct_021706ac;
+class FallingPlatform;
 
-Process *func_ov054_02167abc(void);
+Process *CreateFallingPlatform(void);
 
-extern ProcessKindRecord data_ov054_0217067c;
+extern ProcessKindRecord gFallingPlatformRecord;

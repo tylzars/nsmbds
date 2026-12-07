@@ -13,40 +13,40 @@ BOOL LoadRopeNsbtx(void) {
     return 1;
 }
 
-BOOL UnkStruct_0215fed0::TryLocateRopeTexture() {
-    return mUnk_00.LocateTexture(FindSlotFileData(0x5c2)) != 0;
+BOOL Rope::TryLocateRopeTexture() {
+    return mTexture.LocateTexture(FindSlotFileData(0x5c2)) != 0;
 }
 
-s32 UnkStruct_0215fed0::func_ov054_021605d4(s32 a, s32 b) {
-    s32 v1 = FX_Div(b, a);
-    s32 v2 = MUL_FIXED12_ROUNDED(v1, v1);
-    s32 v3 = func_01ffc8a8(v2 + 0x1000);
-    return MUL_FIXED12_ROUNDED(v3, v2 + 0x1000) << 2;
+s32 Rope::ComputeThickness(s32 a, s32 b) {
+    s32 slope = FX_Div(b, a);
+    s32 slopeSquared = MUL_FIXED12_ROUNDED(slope, slope);
+    s32 root = func_01ffc8a8(slopeSquared + 0x1000);
+    return MUL_FIXED12_ROUNDED(root, slopeSquared + 0x1000) << 2;
 }
 
-void UnkStruct_0215fed0::func_ov054_02160548() {
-    PlaneVector *v1 = mUnk_40;
-    PlaneVector *v2 = mUnk_130 - 1;
-    s32 *v3 = mUnk_f4;
-    s32 v4;
-    for (; v1 < v2; v1++, v3++) {
-        s32 v5 = v1[1].mX - v1[0].mX;
-        if (v5 >= 0 && v5 < 0x1000) {
-            v5 = 0x1000;
-        } else if (v5 < 0 && v5 > -0x1000) {
-            v5 = -0x1000;
+void Rope::UpdateThicknesses() {
+    PlaneVector *segment = mCurvePoints;
+    PlaneVector *lastSegment = mCurveEnd - 1;
+    s32 *thickness = mThicknesses;
+    s32 lastThickness;
+    for (; segment < lastSegment; segment++, thickness++) {
+        s32 horizontal = segment[1].mX - segment[0].mX;
+        if (horizontal >= 0 && horizontal < 0x1000) {
+            horizontal = 0x1000;
+        } else if (horizontal < 0 && horizontal > -0x1000) {
+            horizontal = -0x1000;
         }
-        v4 = func_ov054_021605d4(v5, v1[1].mY - v1[0].mY);
-        *v3 = v4;
+        lastThickness = ComputeThickness(horizontal, segment[1].mY - segment[0].mY);
+        *thickness = lastThickness;
     }
-    *v3 = v4;
+    *thickness = lastThickness;
 }
 
-void UnkStruct_0215fed0::func_ov054_02160450() {
-    PlaneVector *v1 = mUnk_40;
-    PlaneVector *v7 = mUnk_130 - 1;
+void Rope::ClampThicknesses() {
+    PlaneVector *v1 = mCurvePoints;
+    PlaneVector *v7 = mCurveEnd - 1;
     PlaneVector *v3 = v1;
-    s32 *v2 = mUnk_f4;
+    s32 *v2 = mThicknesses;
     s32 *v4 = v2;
     s32 v5 = v1[0].mY;
     s32 v6 = v1[1].mY;
@@ -90,90 +90,90 @@ void UnkStruct_0215fed0::func_ov054_02160450() {
     }
 }
 
-void UnkStruct_0215fed0::func_ov054_0216016c() {
+void Rope::UpdateCurve() {
     static UnkStruct_020030d8 v1[5];
     s32 v2;
     s32 v3;
     s32 v4;
     s32 v5;
     s32 v6;
-    switch (mUnk_134) {
+    switch (mCurveKind) {
         case 1:
-            v3 = mUnk_10[0].mX;
-            v3 -= mUnk_10[1].mX;
+            v3 = mControlPoints[0].mX;
+            v3 -= mControlPoints[1].mX;
             v3 <<= 1;
-            v1[0].mX = v3 + mUnk_10[1].mX;
-            v2 = mUnk_10[0].mY;
-            v2 -= mUnk_10[1].mY;
+            v1[0].mX = v3 + mControlPoints[1].mX;
+            v2 = mControlPoints[0].mY;
+            v2 -= mControlPoints[1].mY;
             v2 <<= 1;
-            v1[0].mY = v2 + mUnk_10[1].mY;
-            v1[1].mX = mUnk_10[1].mX;
-            v1[1].mY = mUnk_10[1].mY;
-            v5 = mUnk_10[3].mX;
-            v5 -= mUnk_10[1].mX;
-            v1[2].mX = (v5 << 1) + mUnk_10[1].mX;
-            v4 = mUnk_10[3].mY;
-            v4 -= mUnk_10[1].mY;
+            v1[0].mY = v2 + mControlPoints[1].mY;
+            v1[1].mX = mControlPoints[1].mX;
+            v1[1].mY = mControlPoints[1].mY;
+            v5 = mControlPoints[3].mX;
+            v5 -= mControlPoints[1].mX;
+            v1[2].mX = (v5 << 1) + mControlPoints[1].mX;
+            v4 = mControlPoints[3].mY;
+            v4 -= mControlPoints[1].mY;
             v4 <<= 1;
-            v1[2].mY = v4 + mUnk_10[1].mY;
-            mUnk_130 = WriteCurveFromControlPoints(&v1[0], &v1[3], &mUnk_40[0], 4, 0x400);
+            v1[2].mY = v4 + mControlPoints[1].mY;
+            mCurveEnd = WriteCurveFromControlPoints(&v1[0], &v1[3], &mCurvePoints[0], 4, 0x400);
             break;
         case 2: {
-            v1[0].mX = (mUnk_10[0].mX + mUnk_10[1].mX) >> 1;
-            v1[0].mY = (mUnk_10[0].mY + mUnk_10[1].mY) >> 1;
-            v1[1].mX = mUnk_10[1].mX;
-            v1[1].mY = mUnk_10[1].mY;
-            v1[2].mX = (mUnk_10[3].mX + mUnk_10[1].mX) >> 1;
-            v1[2].mY = (mUnk_10[3].mY + mUnk_10[1].mY) >> 1;
-            mUnk_40[0].mX = mUnk_10[0].mX;
-            mUnk_40[0].mY = mUnk_10[0].mY;
-            mUnk_130 = WriteCurveFromControlPoints(&v1[0], &v1[3], &mUnk_40[1], 4, 0x400);
-            PlaneVector *v2 = mUnk_130;
-            mUnk_130 = v2 + 1;
-            v2->mX = mUnk_10[3].mX;
-            v2->mY = mUnk_10[3].mY;
+            v1[0].mX = (mControlPoints[0].mX + mControlPoints[1].mX) >> 1;
+            v1[0].mY = (mControlPoints[0].mY + mControlPoints[1].mY) >> 1;
+            v1[1].mX = mControlPoints[1].mX;
+            v1[1].mY = mControlPoints[1].mY;
+            v1[2].mX = (mControlPoints[3].mX + mControlPoints[1].mX) >> 1;
+            v1[2].mY = (mControlPoints[3].mY + mControlPoints[1].mY) >> 1;
+            mCurvePoints[0].mX = mControlPoints[0].mX;
+            mCurvePoints[0].mY = mControlPoints[0].mY;
+            mCurveEnd = WriteCurveFromControlPoints(&v1[0], &v1[3], &mCurvePoints[1], 4, 0x400);
+            PlaneVector *v2 = mCurveEnd;
+            mCurveEnd = v2 + 1;
+            v2->mX = mControlPoints[3].mX;
+            v2->mY = mControlPoints[3].mY;
             break;
         }
         default: {
-            v1[0].mX = (mUnk_10[0].mX + mUnk_10[1].mX) >> 1;
-            v1[0].mY = (mUnk_10[0].mY + mUnk_10[1].mY) >> 1;
-            v1[1].mX = mUnk_10[1].mX;
-            v1[1].mY = mUnk_10[1].mY;
-            v1[2].mX = (mUnk_10[2].mX + mUnk_10[1].mX) >> 1;
-            v1[2].mY = (mUnk_10[2].mY + mUnk_10[1].mY) >> 1;
-            v1[3].mX = mUnk_10[2].mX;
-            v1[3].mY = mUnk_10[2].mY;
-            v1[4].mX = (mUnk_10[3].mX + mUnk_10[2].mX) >> 1;
-            v6 = mUnk_10[3].mY;
-            v6 += mUnk_10[2].mY;
+            v1[0].mX = (mControlPoints[0].mX + mControlPoints[1].mX) >> 1;
+            v1[0].mY = (mControlPoints[0].mY + mControlPoints[1].mY) >> 1;
+            v1[1].mX = mControlPoints[1].mX;
+            v1[1].mY = mControlPoints[1].mY;
+            v1[2].mX = (mControlPoints[2].mX + mControlPoints[1].mX) >> 1;
+            v1[2].mY = (mControlPoints[2].mY + mControlPoints[1].mY) >> 1;
+            v1[3].mX = mControlPoints[2].mX;
+            v1[3].mY = mControlPoints[2].mY;
+            v1[4].mX = (mControlPoints[3].mX + mControlPoints[2].mX) >> 1;
+            v6 = mControlPoints[3].mY;
+            v6 += mControlPoints[2].mY;
             v1[4].mY = v6 >> 1;
-            mUnk_40[0].mX = mUnk_10[0].mX;
-            mUnk_40[0].mY = mUnk_10[0].mY;
-            mUnk_130 = WriteCurveFromControlPoints(&v1[0], &v1[5], &mUnk_40[1], 4, 0x400);
-            PlaneVector *v2 = mUnk_130;
-            mUnk_130 = v2 + 1;
-            v2->mX = mUnk_10[3].mX;
-            v2->mY = mUnk_10[3].mY;
+            mCurvePoints[0].mX = mControlPoints[0].mX;
+            mCurvePoints[0].mY = mControlPoints[0].mY;
+            mCurveEnd = WriteCurveFromControlPoints(&v1[0], &v1[5], &mCurvePoints[1], 4, 0x400);
+            PlaneVector *v2 = mCurveEnd;
+            mCurveEnd = v2 + 1;
+            v2->mX = mControlPoints[3].mX;
+            v2->mY = mControlPoints[3].mY;
             break;
         }
     }
-    func_ov054_02160548();
-    func_ov054_02160450();
+    UpdateThicknesses();
+    ClampThicknesses();
 }
 
-void UnkStruct_0215fed0::func_ov054_02160118() {
+void Rope::InitTextureParams() {
     u32 v1;
     u32 v2;
-    mUnk_134 = 0;
-    mUnk_00.TryReadImageParam(&v1, 0);
+    mCurveKind = 0;
+    mTexture.TryReadImageParam(&v1, 0);
     v1 = v1 & ~0xf0000;
     v1 = v1 | 0x10000;
-    mUnk_08 = v1;
-    mUnk_00.TryReadPaletteBase(&v2, 0);
-    mUnk_0c = v2;
+    mTexImageParam = v1;
+    mTexture.TryReadPaletteBase(&v2, 0);
+    mTexPlttBase = v2;
 }
 
-void UnkStruct_0215fed0::func_ov054_0215fed0(Vector *a) {
+void Rope::Draw(Vector *a) {
     s32 v2;
     s32 v3;
     s32 v4;
@@ -182,12 +182,12 @@ void UnkStruct_0215fed0::func_ov054_0215fed0(Vector *a) {
     u32 v7;
     u32 v8;
     PlaneVector *v1;
-    if (mUnk_134 == 0) {
+    if (mCurveKind == 0) {
         return;
     }
-    func_ov054_0216016c();
-    v5 = mUnk_40;
-    v1 = mUnk_130;
+    UpdateCurve();
+    v5 = mCurvePoints;
+    v1 = mCurveEnd;
     v2 = a->z;
     v3 = a->y;
     v4 = a->x;
@@ -203,10 +203,10 @@ void UnkStruct_0215fed0::func_ov054_0215fed0(Vector *a) {
     reg_G3_MTX_MODE = 3;
     reg_G3_MTX_IDENTITY = 0;
     reg_G3_MTX_MODE = 2;
-    reg_G3_TEXIMAGE_PARAM = mUnk_08;
-    reg_G3_TEXPLTT_BASE = mUnk_0c;
+    reg_G3_TEXIMAGE_PARAM = mTexImageParam;
+    reg_G3_TEXPLTT_BASE = mTexPlttBase;
     reg_G3_BEGIN_VTXS = 3;
-    v6 = mUnk_f4;
+    v6 = mThicknesses;
     v7 = (u16) (s16) (v5->mX >> 7);
     reg_G3_TEXCOORD = v7;
     reg_G3_VTX_16 = (u16) (s16) (v5->mX >> 6) | (u16) (s16) (v5->mY >> 6) << 16;

@@ -132,7 +132,7 @@ BOOL Barrel::func_ov096_021879c8(s32 a) {
                 Vector v3(mPos.x, data_ov000_020cae0c[gCurrentSlot], 0x80000);
                 v3.y = v3.y - 0x8000;
                 StartSoundId(0x173, &mPos);
-                func_ov054_021646e0(mPos.x, 2);
+                AddSurfaceRipple(mPos.x, 2);
                 SetCurrentFunc(&Barrel::func_ov096_021876ec, 0);
             }
         }
@@ -266,7 +266,7 @@ BOOL Barrel::func_ov096_0218751c(s32 a) {
                 Vector v3(mPos.x, data_ov000_020cae0c[gCurrentSlot], 0x80000);
                 v3.y = v3.y - 0x8000;
                 StartSoundId(0x173, &mPos);
-                func_ov054_021646e0(mPos.x, 2);
+                AddSurfaceRipple(mPos.x, 2);
             }
         }
     }
@@ -293,7 +293,7 @@ BOOL Barrel::func_ov096_021873f4(s32 a) {
             Vector v3(mPos.x, data_ov000_020cae0c[gCurrentSlot], 0x80000);
             v3.y = v3.y - 0x8000;
             StartSoundId(0x173, &mPos);
-            func_ov054_021646e0(mPos.x, 2);
+            AddSurfaceRipple(mPos.x, 2);
         }
     }
     return TRUE;

@@ -76,7 +76,7 @@
 - A member value kept for several inline tests, in the wrong register with the locals around it -> a local for the
   value, passed to each test, its declaration among theirs (Collider::ResolveSlotObjectContact).
 - A pointer local and a shared zero in each other's registers -> the pointer set as the first statement after the calls,
-  one pointer stepped through the loop (UnkStruct_0215fed0::func_ov054_0215fed0).
+  one pointer stepped through the loop (Rope::Draw).
 - A zeroed counter in ip and the next one in fp, both stored to each other's homes -> the order of their zero
   assignments (RefreshLineScrollBuffers).
 - The same two values made twice from the members, only the scratch registers rotated -> the second pair goes into the
@@ -163,7 +163,7 @@
 - A byte loaded once and tested with `ands r1, r0, #n`, then used again as r0 in the next block -> one of the two reads
   is an 8-bit bit-field of a struct and the other a plain `*p`; two plain reads give `ands r0, r1` (func_0207f730).
 - A global table read again after a store to a member of `this` -> the table is declared as plain integers, not as a
-  struct with integer fields; the struct read is kept in a register (func_ov054_02164744).
+  struct with integer fields; the struct read is kept in a register (UpdateHorizontalPos).
 - A local read from memory and used only in the next statement comes out inside that statement, even past a call in it;
   a read that stays before the call -> the call in its own statement, its result in its own local (func_ov000_020a1470).
 - Members read more than once into registers that do not fit a local for each -> read the member directly in every
@@ -204,8 +204,8 @@
 - Many loads done before their stores, in groups that a struct copy separates -> every part is a member of the one
   object (`data.mUnk_44 = s.mUnk_44;`, the base part as `*(Base *) &data = s;`), not a symbol per part and no pointer
   local to the object (RefreshSlotSummaries).
-- A member's address in one register and a copy of it in another -> the copy comes from the local (`v2 = mUnk_f4; v4 =
-  v2;`), and an end pointer is one expression, `v7 = mUnk_130 - 1` (func_ov054_02160450).
+- A member's address in one register and a copy of it in another -> the copy comes from the local (`v2 = mThicknesses; v4 =
+  v2;`), and an end pointer is one expression, `v7 = mCurveEnd - 1` (ClampThicknesses).
 - A pointer kept in a register for the second store while the first store uses the base and the whole offset -> one
   pointer local, stored through, then `p += n`, then stored through again (UnkStruct_020e41d4::func_v24).
 - A store `strh r0, [r3, r1]` whose base and index were built first, the stored value loaded after the base -> step one
@@ -615,7 +615,7 @@
 
 ## Branches, Conditions And Switches
 - A predicated short arm in front, then one branch over the long arm that keeps its branches -> `if (long arm) else
-  (short arm)`, the long arm written first; with the halves the other way two branches come out (func_ov054_02164744,
+  (short arm)`, the long arm written first; with the halves the other way two branches come out (UpdateHorizontalPos,
   func_0201f624).
 - `if (p == 0 || p->next == 0) { p = def; } else { p = p->next; }` gives a branch over a `mov`; setting a default first
   gives a conditional `mov`.
@@ -705,7 +705,7 @@
   are an enum type (or u32), not s32 (SPLUtil_SetTexture).
 - `lsl #10; asr #16` of a member, its registers in each other's places -> `(s16) (x >> 6)`, and `(s16) (x >> 7)` for
   `lsl #9`; kept in a local, the local is the `s16` and the stores cast it to `(u16)`
-  (UnkStruct_0215fed0::func_ov054_0215fed0, UnkStruct_021702c8::DrawQuadIfInRange).
+  (Rope::Draw, Surface::DrawQuadIfInRange).
 - `lsl #24; asr #16` of a masked field, its sums in rotated registers -> an s16 local set from `(field) << 8`, not
   shifts written out (ApproachColor).
 - One more `lsl #16`, `asr #16` in a chain of 16-bit sums -> a sum in steps on an `s16` local (`l = x - k; l -= j;`):
@@ -742,7 +742,7 @@
   its setter, `data_ov000_020cc14c[a].func_ov000_020a8de8_inline(x, y)`, the whole expression written as both arguments
   (func_ov000_020bffdc, LoadSubScreenGraphics, func_0201df90).
 - Two byte tables one byte apart, indexed with `x * 2` -> an array of a two-byte struct indexed with `x`; the plain
-  element type differs in registers from the `x * 2` form (func_ov054_02164a84).
+  element type differs in registers from the `x * 2` form (AdvanceWave).
 - An index that needs `i + 1` in one place and `i` in another, or `[1].field` beside `.field` -> the array starts at
   another offset: move the array in the struct until every use is a plain `a[i].field`
   (TileMapView::AdvanceFlagFadeImagesAndBg3Cycle).
@@ -782,7 +782,7 @@
 - A value computed before the vector copy that precedes its call -> a local for the value (CreateAtPosition).
 - A frame that nothing is stored to -> objects of a class with a destructor, default constructed and filled field by
   field, keep their stack slots while their fields live in registers; the slot sizes say which classes
-  (func_ov054_02154b8c, func_ov054_02164744).
+  (IsVerticallyOutsideView, UpdateHorizontalPos).
 - `sub sp` larger than the spills by the size of a small class, nothing stored there -> the sums are members of local
   objects of that class (12 bytes for `PlaneVector`), one object per use. A position kept in its own register or
   stack slot and read with both offsets is a pointer local to the member.
@@ -833,7 +833,7 @@
   load behind the store before it (TileMapView::RefreshBgScrollPositions).
 - Members loaded ahead of three stores to one register, the stores in reverse of the loads (one load of the base
   pointer, then all loads, then the stores) -> an inline that takes the three values and stores them
-  (UnkStruct_021702c8::DrawQuadIfInRange, RotatedStrip::FlushAndDrawStrip,
+  (Surface::DrawQuadIfInRange, RotatedStrip::FlushAndDrawStrip,
   UnkStruct_021863d8::func_ov097_021863d8; SPLDraw_Child_Polygon, SPLDraw_Polygon, SPLDraw_Child_DirectionalPolygon, SPLDraw_DirectionalPolygon).
 - A register written with several fields packed by `orr`, a shift pair or a load between them earlier than a one-line
   expression puts it -> an inline that takes every field as its own argument, constants included (`inline(a->x, 0, 3,

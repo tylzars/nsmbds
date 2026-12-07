@@ -5,21 +5,22 @@
 #include "main/code_0200ce10.h"
 #include "ov000/code_020b2408.h"
 
-BoundsRecord data_ov054_02170544 = {-0x8000, 0x10000, 0x8000, 0x8000, UnkStruct_02170568::func_ov054_021674ec, 0, 0};
+BoundsRecord gFallingBlockBoundsRecord = {-0x8000, 0x10000, 0x8000, 0x8000, FallingBlock::RecordPlayerContactSlot,
+                                          0,       0};
 
-ProcessKindRecord data_ov054_02170538 = {{func_ov054_021675f8, 0x47, 0x53}, 0};
+ProcessKindRecord gFallingBlockRecord = {{CreateFallingBlock, 0x47, 0x53}, 0};
 
 inline Vector::Vector() {}
 
-Unk02170568Fn data_ov054_0217261c = &UnkStruct_02170568::func_ov054_0216732c;
+Unk02170568Fn gFallingBlockDefaultFuncEntry = &FallingBlock::AdvanceJitterThenFall;
 
-inline UnkStruct_02170568::~UnkStruct_02170568() {}
+inline FallingBlock::~FallingBlock() {}
 
-Process *func_ov054_021675f8(void) {
-    return new UnkStruct_02170568;
+Process *CreateFallingBlock(void) {
+    return new FallingBlock;
 }
 
-BOOL UnkStruct_02170568::SetCurrentFunc(Unk02170568Fn *a) {
+BOOL FallingBlock::SetCurrentFunc(Unk02170568Fn *a) {
     if (mCurrentFuncEntry != a) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -32,56 +33,56 @@ BOOL UnkStruct_02170568::SetCurrentFunc(Unk02170568Fn *a) {
     return 1;
 }
 
-void UnkStruct_02170568::AdvanceCurrentFuncOrDefault() {
+void FallingBlock::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == 0) {
-        SetCurrentFunc(&data_ov054_0217261c);
+        SetCurrentFunc(&gFallingBlockDefaultFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
-void UnkStruct_02170568::func_ov054_021674ec(UnkStruct_02170568 *self, ReactiveObject *a) {
-    BOOL v1 = a->mGroup == 1;
-    if (v1 == 0) {
+void FallingBlock::RecordPlayerContactSlot(FallingBlock *block, ReactiveObject *contactObject) {
+    BOOL isPlayerGroup = contactObject->mGroup == 1;
+    if (isPlayerGroup == 0) {
         return;
     }
-    s8 v2 = a->mOwnerSlot;
-    self->mUnk_47c[v2] = v2;
-    self->mUnk_47a = 4;
+    s8 slot = contactObject->mOwnerSlot;
+    block->mContactSlots[slot] = slot;
+    block->mContactTimer = 4;
 }
 
-void UnkStruct_02170568::func_ov054_02167414() {
-    if (mUnk_47c[0] >= 0 || mUnk_47c[1] >= 0) {
-        mUnk_47a = 4;
+void FallingBlock::UpdateContactTimerAndEnd() {
+    if (mContactSlots[0] >= 0 || mContactSlots[1] >= 0) {
+        mContactTimer = 4;
     }
-    if (mUnk_47c[0] != -1) {
+    if (mContactSlots[0] != -1) {
         return;
     }
-    if (mUnk_47c[1] != -1) {
+    if (mContactSlots[1] != -1) {
         return;
     }
     if (mVerticalAcceleration != 0) {
         return;
     }
-    if (mUnk_47a != 0) {
-        mUnk_47a -= 1;
+    if (mContactTimer != 0) {
+        mContactTimer -= 1;
         return;
     }
     gTileMapView->WriteTileValueFromTable(((mPos.x - 0x8000) >> 12), (-((mPos.y + 0x10000) >> 12)), 9, 0);
     this->RequestEnd();
 }
 
-BOOL UnkStruct_02170568::func_ov054_0216732c() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        mUnk_478 = 0x70;
+BOOL FallingBlock::AdvanceJitterThenFall() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mFallTimer = 0x70;
         mOffsetX = 0;
-    } else if (v1 != -1) {
-        func_ov054_02167414();
+    } else if (step != -1) {
+        UpdateContactTimerAndEnd();
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_478 < 0x50) {
-            if (mUnk_478 == 0x40) {
+        if (mFallTimer < 0x50) {
+            if (mFallTimer == 0x40) {
                 mVerticalAcceleration = -0x300;
                 mOffsetX = 0;
             }
@@ -100,7 +101,7 @@ BOOL UnkStruct_02170568::func_ov054_0216732c() {
     return 1;
 }
 
-s32 UnkStruct_02170568::TryInitOnCreate() {
+s32 FallingBlock::TryInitOnCreate() {
     mPos.x += 0x8000;
     mPos.y -= 0x10000;
     mPrevPos.x = mPos.x;
@@ -109,14 +110,14 @@ s32 UnkStruct_02170568::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mUnk_464.x = mScale.x;
-    mUnk_464.y = mScale.y;
-    mUnk_464.z = mScale.z;
-    mUnk_3f8.InitFromRecord(this, &data_ov054_02170544, 0, 0, &mUnk_464);
-    mUnk_3f8.mScanFlags = 0xd0;
-    mUnk_3f8.AddToList();
-    mUnk_47c[0] = -1;
-    mUnk_47c[1] = -1;
+    mBoundsScale.x = mScale.x;
+    mBoundsScale.y = mScale.y;
+    mBoundsScale.z = mScale.z;
+    mBounds.InitFromRecord(this, &gFallingBlockBoundsRecord, 0, 0, &mBoundsScale);
+    mBounds.mScanFlags = 0xd0;
+    mBounds.AddToList();
+    mContactSlots[0] = -1;
+    mContactSlots[1] = -1;
     mVelocity.x = 0;
     mVelocity.y = 0;
     mVelocity.z = 0;
@@ -124,38 +125,38 @@ s32 UnkStruct_02170568::TryInitOnCreate() {
     mTargetVelocity.y = -0x2000;
     mTargetVelocity.z = 0;
     mVerticalAcceleration = 0;
-    mUnk_47a = 4;
+    mContactTimer = 4;
     mEndBoundsSize.mX = 0x10;
     mEndBoundsSize.mY = 0x10;
     mBoundsOffset.mX = 0;
     mBoundsOffset.mY = 8;
     mViewBoundsSize.mX = 0x10;
     mViewBoundsSize.mY = 0x10;
-    SetCurrentFunc(&data_ov054_0217261c);
-    UnkStruct_02170568::DrawObject();
+    SetCurrentFunc(&gFallingBlockDefaultFuncEntry);
+    FallingBlock::DrawObject();
     return 1;
 }
 
-BOOL UnkStruct_02170568::AdvanceNormalState() {
-    if (mUnk_478 != 0) {
-        mUnk_478 -= 1;
+BOOL FallingBlock::AdvanceNormalState() {
+    if (mFallTimer != 0) {
+        mFallTimer -= 1;
     }
     AdvanceCurrentFuncOrDefault();
-    mUnk_3f8.RefreshBounds();
-    mUnk_47c[0] = -1;
-    mUnk_47c[1] = -1;
+    mBounds.RefreshBounds();
+    mContactSlots[0] = -1;
+    mContactSlots[1] = -1;
     RequestEndIfOutOfBounds(0);
     return 1;
 }
 
-s32 UnkStruct_02170568::DrawObject() {
+s32 FallingBlock::DrawObject() {
     AddMainOamEntriesScrolled(data_ov054_0216f71c, mPos.x + mOffsetX, mPos.y + 0x8000, 0x10, 0, 0, 0, 0, 0, 0);
     return 1;
 }
 
-void UnkStruct_02170568::AdvanceVisualsAfterMove() {}
+void FallingBlock::AdvanceVisualsAfterMove() {}
 
-s32 UnkStruct_02170568::Release() {
-    mUnk_3f8.RemoveFromList();
+s32 FallingBlock::Release() {
+    mBounds.RemoveFromList();
     return 1;
 }

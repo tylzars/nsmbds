@@ -137,7 +137,7 @@ void CourseScene::InitCourseSetup() {
     RestoreFramePaletteVramState();
     mEmitterManagers.InitEmitterManagers(0);
     func_ov000_020a16f0();
-    func_ov054_02166f68();
+    LoadTobiraFiles();
     LoadMainObjPalette(0xc0080787, 0, 0);
     LoadMainObjExtendedPalette(0xc002069d, 0xc00, 1);
     UploadExtendedPalettes(gSlotEntries[gCurrentSlot]->mUnk_12);

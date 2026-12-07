@@ -317,7 +317,7 @@ extern u32 data_02085aa4;
 extern const s16 data_02080304[];
 extern u8 data_ov000_020ca850;
 
-void func_ov054_021646e0(s32 a, s32 b);
+void AddSurfaceRipple(s32 a, s32 b);
 
 void func_ov000_0209da0c(void);
 void func_ov000_0209da00(void);

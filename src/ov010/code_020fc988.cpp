@@ -3943,21 +3943,21 @@ void SlotPlayer::StartEnterDoor(s32 kind) {
     Vector point(mTargetPos.x, mTargetPos.y, 0);
     if (mUnk_b68 != 1) {
         if (mUnk_b68 == 2) {
-            UnkStruct_02170528 *secondObject = mSecondTobira;
+            Tobira *secondObject = mSecondTobira;
             if (secondObject != 0) {
-                secondObject->mUnk_b0.x = point.x;
-                secondObject->mUnk_b0.y = point.y;
-                secondObject->mUnk_b0.z = point.z;
-                mSecondTobira->func_ov054_02166bf0();
+                secondObject->mPos.x = point.x;
+                secondObject->mPos.y = point.y;
+                secondObject->mPos.z = point.z;
+                mSecondTobira->AdvanceFirstAnimation();
                 mUnk_780 |= 0x4000000;
             }
         } else {
-            UnkStruct_02170528 *firstObject = mFirstTobira;
+            Tobira *firstObject = mFirstTobira;
             if (firstObject != 0) {
-                firstObject->mUnk_b0.x = point.x;
-                firstObject->mUnk_b0.y = point.y;
-                firstObject->mUnk_b0.z = point.z;
-                mFirstTobira->func_ov054_02166bf0();
+                firstObject->mPos.x = point.x;
+                firstObject->mPos.y = point.y;
+                firstObject->mPos.z = point.z;
+                mFirstTobira->AdvanceFirstAnimation();
                 mUnk_780 |= 0x2000000;
             }
         }
@@ -3972,7 +3972,7 @@ void SlotPlayer::AdvanceDoorFirstAnimationStep() {
             break;
         case 2:
             if (mSecondTobira != 0) {
-                if (mSecondTobira->func_ov054_02166bf0() != 0) {
+                if (mSecondTobira->AdvanceFirstAnimation() != 0) {
                     mActionFuncStep++;
                 }
             } else {
@@ -3981,7 +3981,7 @@ void SlotPlayer::AdvanceDoorFirstAnimationStep() {
             break;
         default:
             if (mFirstTobira != 0) {
-                if (mFirstTobira->func_ov054_02166bf0() != 0) {
+                if (mFirstTobira->AdvanceFirstAnimation() != 0) {
                     mActionFuncStep++;
                 }
             } else {
@@ -4042,7 +4042,7 @@ void SlotPlayer::AdvanceDoorSecondAnimationStep() {
             break;
         case 2:
             if (mSecondTobira != 0) {
-                if (mSecondTobira->func_ov054_02166b2c() == 0) {
+                if (mSecondTobira->AdvanceSecondAnimation() == 0) {
                     return;
                 }
                 mActionFuncStep++;
@@ -4053,7 +4053,7 @@ void SlotPlayer::AdvanceDoorSecondAnimationStep() {
             break;
         default:
             if (mFirstTobira != 0) {
-                if (mFirstTobira->func_ov054_02166b2c() == 0) {
+                if (mFirstTobira->AdvanceSecondAnimation() == 0) {
                     return;
                 }
                 mActionFuncStep++;
@@ -4101,11 +4101,11 @@ void SlotPlayer::SetupExitDoorBlackout() {
     mUnk_780 |= 1;
     if (mFirstTobira != 0) {
         Vector position(mPos.x, mPos.y, 0);
-        UnkStruct_02170528 *object = mFirstTobira;
-        object->mUnk_b0.x = position.x;
-        object->mUnk_b0.y = position.y;
-        object->mUnk_b0.z = position.z;
-        mFirstTobira->func_ov054_02166bf0();
+        Tobira *object = mFirstTobira;
+        object->mPos.x = position.x;
+        object->mPos.y = position.y;
+        object->mPos.z = position.z;
+        mFirstTobira->AdvanceFirstAnimation();
     }
     mRotation.mAngleY = 0;
     mUnk_ae4 = 0x1000;
@@ -4180,7 +4180,7 @@ BOOL SlotPlayer::AdvanceExitDoor(s32 kind) {
                         case 2:
                         default:
                             if (mFirstTobira != 0) {
-                                if (mFirstTobira->func_ov054_02166bf0() != 0) {
+                                if (mFirstTobira->AdvanceFirstAnimation() != 0) {
                                     mActionFuncStep++;
                                     mUnk_77c &= ~8;
                                 }
@@ -4209,7 +4209,7 @@ BOOL SlotPlayer::AdvanceExitDoor(s32 kind) {
                         case 2:
                         default:
                             if (mFirstTobira != 0) {
-                                if (mFirstTobira->func_ov054_02166b2c() != 0) {
+                                if (mFirstTobira->AdvanceSecondAnimation() != 0) {
                                     mActionFuncStep++;
                                     mUnk_780 &= ~0x2000000;
                                 }
@@ -10641,7 +10641,7 @@ void SlotPlayer::StartPaddleStroke(s32 b) {
     emitterPos.x = horizontalPosition;
     emitterPos.y = jointPosition->y;
     emitterPos.z = jointPosition->z;
-    func_ov054_021646e0(horizontalPosition, 3);
+    AddSurfaceRipple(horizontalPosition, 3);
 }
 
 void SlotPlayer::StartSwimAnimation(s32 b) {
@@ -16834,7 +16834,7 @@ BOOL SlotPlayer::TryCreateModelsOrLocateTex() {
     }
     if (!func_ov010_021002c4_inline()) {
         if (FindSlotFileData(0x601) != 0 || FindSlotFileData(0x607) != 0) {
-            UnkStruct_02170528 *v1 = new UnkStruct_02170528();
+            Tobira *v1 = new Tobira();
             mFirstTobira = v1;
             if (mFirstTobira == 0) {
                 return 0;
@@ -16842,13 +16842,13 @@ BOOL SlotPlayer::TryCreateModelsOrLocateTex() {
             if (!mFirstTobira->TryInitModelAndAnimationByKind(0)) {
                 return 0;
             }
-            UnkStruct_02170528 *v3 = mFirstTobira;
-            v3->mUnk_b0.x = mPos.x;
-            v3->mUnk_b0.y = mPos.y;
-            v3->mUnk_b0.z = mPos.z;
+            Tobira *v3 = mFirstTobira;
+            v3->mPos.x = mPos.x;
+            v3->mPos.y = mPos.y;
+            v3->mPos.z = mPos.z;
         }
         if (FindSlotFileData(0x603) != 0 || FindSlotFileData(0x605) != 0) {
-            UnkStruct_02170528 *v2 = new UnkStruct_02170528();
+            Tobira *v2 = new Tobira();
             mSecondTobira = v2;
             if (mSecondTobira == 0) {
                 return 0;
@@ -16856,10 +16856,10 @@ BOOL SlotPlayer::TryCreateModelsOrLocateTex() {
             if (!mSecondTobira->TryInitModelAndAnimationByKind(1)) {
                 return 0;
             }
-            UnkStruct_02170528 *v4 = mSecondTobira;
-            v4->mUnk_b0.x = mPos.x;
-            v4->mUnk_b0.y = mPos.y;
-            v4->mUnk_b0.z = mPos.z;
+            Tobira *v4 = mSecondTobira;
+            v4->mPos.x = mPos.x;
+            v4->mPos.y = mPos.y;
+            v4->mPos.z = mPos.z;
         }
     }
     return 1;
@@ -17582,7 +17582,7 @@ void SlotPlayer::CreateEmittersOnSurfaceBitFlip() {
             if (data_ov000_020cace0[mOwnerSlot] == 1) {
                 if (((mContactFlags & 0x400000) != 0 && (mPrevContactFlags & 0x400000) == 0) ||
                     ((mContactFlags & 0x400000) == 0 && (mPrevContactFlags & 0x400000) != 0)) {
-                    func_ov054_021646e0(mPos.x, data_ov010_02122904[mPower]);
+                    AddSurfaceRipple(mPos.x, data_ov010_02122904[mPower]);
                 }
             }
         }
@@ -17697,7 +17697,7 @@ void SlotPlayer::func_ov010_020fe118() {
                     CreateEmitterAt(0x113, &emitterPos);
                     CreateWithStartValues(0x12e, 0, &emitterPos, 0, &sizeArgument, 0);
                     if (data_ov000_020cace0[mOwnerSlot] == 1) {
-                        func_ov054_021646e0(mPos.x, 2);
+                        AddSurfaceRipple(mPos.x, 2);
                     }
                 }
             }
@@ -18319,10 +18319,10 @@ BOOL SlotPlayer::DrawObject() {
     }
     DrawModelWithViewFlag();
     if ((mUnk_780 & 0x2000000) != 0 && mFirstTobira != 0) {
-        mFirstTobira->func_ov054_02166cb8();
+        mFirstTobira->DrawModel();
     }
     if ((mUnk_780 & 0x4000000) != 0 && mSecondTobira != 0) {
-        mSecondTobira->func_ov054_02166cb8();
+        mSecondTobira->DrawModel();
     }
     return 1;
 }

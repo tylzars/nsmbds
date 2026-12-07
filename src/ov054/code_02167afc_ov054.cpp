@@ -15,21 +15,21 @@
 #include "main/code_0201f624.h"
 #include "main/code_020204d0.h"
 
-Unk0217084cFn data_ov054_02172644 = &UnkStruct_0217084c::func_ov054_02169290;
-Unk0217084cFn data_ov054_02172634 = &UnkStruct_0217084c::func_ov054_0216914c;
-Unk0217084cFn data_ov054_0217263c = &UnkStruct_0217084c::func_ov054_02169014;
-Unk0217084cFn data_ov054_0217262c = &UnkStruct_0217084c::func_ov054_02168e80;
-Unk0217084cFn data_ov054_0217265c = &UnkStruct_0217084c::func_ov054_02168c80;
-Unk0217084cFn data_ov054_02172654 = &UnkStruct_0217084c::func_ov054_02168418;
-Unk0217084cFn data_ov054_0217264c = &UnkStruct_0217084c::func_ov054_0216821c;
+Unk0217084cFn gFlagGateDefaultFuncEntry = &FlagGate::NopHandler;
+Unk0217084cFn gWriteOnAllFlagsFuncEntry = &FlagGate::AdvanceWriteOnAllFlags;
+Unk0217084cFn gWriteOnAnyFlagFuncEntry = &FlagGate::AdvanceWriteOnAnyFlag;
+Unk0217084cFn gWriteRandomFlagFuncEntry = &FlagGate::AdvanceWriteRandomFlag;
+Unk0217084cFn gWriteTimedFlagFuncEntry = &FlagGate::AdvanceWriteTimedFlag;
+Unk0217084cFn gWriteOnPlayerConditionsFuncEntry = &FlagGate::AdvanceWriteOnPlayerConditions;
+Unk0217084cFn gWriteFlagSequenceFuncEntry = &FlagGate::AdvanceWriteFlagSequence;
 
-ProcessKindRecord data_ov054_02170820 = {{func_ov054_021694e8, 0x14, 0x1b}, 0};
-ProcessKindRecord data_ov054_0217082c = {{func_ov054_021694ac, 0x89, 0x71}, 0};
-ProcessKindRecord data_ov054_021707f0 = {{func_ov054_02169470, 0x8a, 0x72}, 0};
-ProcessKindRecord data_ov054_021707fc = {{func_ov054_02169434, 0x8b, 0x73}, 0};
-ProcessKindRecord data_ov054_02170814 = {{func_ov054_021693f8, 0x8c, 0x74}, 0};
-ProcessKindRecord data_ov054_02170838 = {{func_ov054_021693bc, 0x8d, 0x75}, 0};
-ProcessKindRecord data_ov054_02170808 = {{func_ov054_02169380, 0x8e, 0x76}, 0};
+ProcessKindRecord gFlagGateRecord = {{CreateFlagGate, 0x14, 0x1b}, 0};
+ProcessKindRecord gAllFlagsGateRecord = {{CreateAllFlagsGate, 0x89, 0x71}, 0};
+ProcessKindRecord gAnyFlagGateRecord = {{CreateAnyFlagGate, 0x8a, 0x72}, 0};
+ProcessKindRecord gRandomFlagGateRecord = {{CreateRandomFlagGate, 0x8b, 0x73}, 0};
+ProcessKindRecord gTimedFlagGateRecord = {{CreateTimedFlagGate, 0x8c, 0x74}, 0};
+ProcessKindRecord gPlayerConditionGateRecord = {{CreatePlayerConditionGate, 0x8d, 0x75}, 0};
+ProcessKindRecord gFlagSequenceGateRecord = {{CreateFlagSequenceGate, 0x8e, 0x76}, 0};
 
 extern "C" const u16 data_ov054_0216c43c[6] = {0, 1, 2, 3, 4, 5};
 
@@ -39,35 +39,35 @@ static inline BOOL func_ov054_02168418_inline(s16 *a, s32 b) {
     return a[b] != 0;
 }
 
-Process *func_ov054_021694e8(void) {
-    return new UnkStruct_0217084c;
+Process *CreateFlagGate(void) {
+    return new FlagGate;
 }
 
-Process *func_ov054_021694ac(void) {
-    return new UnkStruct_02170ec4;
+Process *CreateAllFlagsGate(void) {
+    return new AllFlagsGate;
 }
 
-Process *func_ov054_02169470(void) {
-    return new UnkStruct_02170db0;
+Process *CreateAnyFlagGate(void) {
+    return new AnyFlagGate;
 }
 
-Process *func_ov054_02169434(void) {
-    return new UnkStruct_02170c9c;
+Process *CreateRandomFlagGate(void) {
+    return new RandomFlagGate;
 }
 
-Process *func_ov054_021693f8(void) {
-    return new UnkStruct_02170b88;
+Process *CreateTimedFlagGate(void) {
+    return new TimedFlagGate;
 }
 
-Process *func_ov054_021693bc(void) {
-    return new UnkStruct_02170a74;
+Process *CreatePlayerConditionGate(void) {
+    return new PlayerConditionGate;
 }
 
-Process *func_ov054_02169380(void) {
-    return new UnkStruct_02170960;
+Process *CreateFlagSequenceGate(void) {
+    return new FlagSequenceGate;
 }
 
-BOOL UnkStruct_0217084c::SetCurrentFunc(Unk0217084cFn *a) {
+BOOL FlagGate::SetCurrentFunc(Unk0217084cFn *a) {
     if (mCurrentFuncEntry != a) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -80,203 +80,203 @@ BOOL UnkStruct_0217084c::SetCurrentFunc(Unk0217084cFn *a) {
     return 1;
 }
 
-void UnkStruct_0217084c::AdvanceCurrentFuncOrDefault() {
+void FlagGate::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == 0) {
-        SetCurrentFunc(&data_ov054_02172644);
+        SetCurrentFunc(&gFlagGateDefaultFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
-BOOL UnkStruct_0217084c::func_ov054_02169290() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+BOOL FlagGate::NopHandler() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
     }
     return 1;
 }
 
-BOOL UnkStruct_0217084c::func_ov054_0216914c() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
-        u32 v3 = (mUnk_408 >> 4) & 0xf;
-        u64 v2 = mUnk_3f8 & gFlags;
-        if (v2 == mUnk_3f8) {
-            if (mUnk_400 != v2) {
-                mUnk_400 = v2;
-                if ((mUnk_408 & 1) != 0) {
-                    func_ov000_020995a4(mUnk_414, 0, 0, 0, 0);
+BOOL FlagGate::AdvanceWriteOnAllFlags() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+    } else if (step != -1) {
+        u32 repeatMode = (mParameter >> 4) & 0xf;
+        u64 maskedFlags = mFlagMask & gFlags;
+        if (maskedFlags == mFlagMask) {
+            if (mPrevMaskedFlags != maskedFlags) {
+                mPrevMaskedFlags = maskedFlags;
+                if ((mParameter & 1) != 0) {
+                    func_ov000_020995a4(mOutputFlagIndex, 0, 0, 0, 0);
                 } else {
-                    func_ov000_020995a4(mUnk_414, 0, 1, 0, 0);
+                    func_ov000_020995a4(mOutputFlagIndex, 0, 1, 0, 0);
                 }
-                if (v3 == 0) {
+                if (repeatMode == 0) {
                     this->RequestEnd();
                 }
             }
         } else {
-            if (v3 == 2) {
-                if (mUnk_400 != v2) {
-                    if ((mUnk_408 & 1) != 0) {
-                        func_ov000_020995a4(mUnk_414, 0, 1, 0, 0);
+            if (repeatMode == 2) {
+                if (mPrevMaskedFlags != maskedFlags) {
+                    if ((mParameter & 1) != 0) {
+                        func_ov000_020995a4(mOutputFlagIndex, 0, 1, 0, 0);
                     } else {
-                        func_ov000_020995a4(mUnk_414, 0, 0, 0, 0);
+                        func_ov000_020995a4(mOutputFlagIndex, 0, 0, 0, 0);
                     }
                 }
             }
-            mUnk_400 = v2;
+            mPrevMaskedFlags = maskedFlags;
         }
     }
     return 1;
 }
 
-BOOL UnkStruct_0217084c::func_ov054_02169014() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
-        u32 v3 = (mUnk_408 >> 4) & 0xf;
-        u64 v2 = mUnk_3f8 & gFlags;
-        if (v2 != 0) {
-            if (mUnk_400 != v2) {
-                mUnk_400 = v2;
-                if ((mUnk_408 & 1) != 0) {
-                    func_ov000_020995a4(mUnk_414, 0, 0, 0, 0);
+BOOL FlagGate::AdvanceWriteOnAnyFlag() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+    } else if (step != -1) {
+        u32 repeatMode = (mParameter >> 4) & 0xf;
+        u64 maskedFlags = mFlagMask & gFlags;
+        if (maskedFlags != 0) {
+            if (mPrevMaskedFlags != maskedFlags) {
+                mPrevMaskedFlags = maskedFlags;
+                if ((mParameter & 1) != 0) {
+                    func_ov000_020995a4(mOutputFlagIndex, 0, 0, 0, 0);
                 } else {
-                    func_ov000_020995a4(mUnk_414, 0, 1, 0, 0);
+                    func_ov000_020995a4(mOutputFlagIndex, 0, 1, 0, 0);
                 }
-                if (v3 == 0) {
+                if (repeatMode == 0) {
                     this->RequestEnd();
                 }
             }
         } else {
-            if (v3 == 2) {
-                if (mUnk_400 != v2) {
-                    if ((mUnk_408 & 1) != 0) {
-                        func_ov000_020995a4(mUnk_414, 0, 1, 0, 0);
+            if (repeatMode == 2) {
+                if (mPrevMaskedFlags != maskedFlags) {
+                    if ((mParameter & 1) != 0) {
+                        func_ov000_020995a4(mOutputFlagIndex, 0, 1, 0, 0);
                     } else {
-                        func_ov000_020995a4(mUnk_414, 0, 0, 0, 0);
+                        func_ov000_020995a4(mOutputFlagIndex, 0, 0, 0, 0);
                     }
                 }
             }
-            mUnk_400 = v2;
+            mPrevMaskedFlags = maskedFlags;
         }
     }
     return 1;
 }
 
-BOOL UnkStruct_0217084c::func_ov054_02168e80() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
-        u64 v2 = mUnk_3f8 & gFlags;
-        u32 v3 = (mUnk_408 >> 4) & 0xf;
-        if ((gFlags & ((u64) 1 << mUnk_414)) != 0) {
-            if (mUnk_400 != v2) {
-                mUnk_400 = v2;
-                u32 v4 = (func_ov000_0209a0e8() >> 16) & 3;
+BOOL FlagGate::AdvanceWriteRandomFlag() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+    } else if (step != -1) {
+        u64 maskedFlags = mFlagMask & gFlags;
+        u32 repeatMode = (mParameter >> 4) & 0xf;
+        if ((gFlags & ((u64) 1 << mOutputFlagIndex)) != 0) {
+            if (mPrevMaskedFlags != maskedFlags) {
+                mPrevMaskedFlags = maskedFlags;
+                u32 randomIndex = (func_ov000_0209a0e8() >> 16) & 3;
                 u8 i;
-                u8 v11;
-                u8 v6[4];
+                u8 chosenFlag;
+                u8 candidateFlags[4];
                 u8 v7 = mUnk_415;
-                v6[0] = v7;
+                candidateFlags[0] = v7;
                 u8 v8 = mUnk_416;
-                v6[1] = v8;
+                candidateFlags[1] = v8;
                 u8 v9 = mUnk_417;
-                v6[2] = v9;
+                candidateFlags[2] = v9;
                 u8 v10 = mUnk_418;
-                v6[3] = v10;
+                candidateFlags[3] = v10;
                 for (i = 0; i < 4; i++) {
-                    if (v6[i] != 0xff) {
-                        v11 = v6[i];
+                    if (candidateFlags[i] != 0xff) {
+                        chosenFlag = candidateFlags[i];
                     }
                 }
-                if (v4 == 1) {
+                if (randomIndex == 1) {
                     v7 = v8;
-                } else if (v4 == 2) {
+                } else if (randomIndex == 2) {
                     v7 = v9;
-                } else if (v4 == 3) {
+                } else if (randomIndex == 3) {
                     v7 = v10;
                 }
                 if (v7 != 0xff) {
-                    v11 = v7;
+                    chosenFlag = v7;
                 }
-                if ((mUnk_408 & 1) != 0) {
-                    func_ov000_020995a4(v11, 0, 0, 0, 0);
+                if ((mParameter & 1) != 0) {
+                    func_ov000_020995a4(chosenFlag, 0, 0, 0, 0);
                 } else {
-                    func_ov000_020995a4(v11, 0, 1, 0, 0);
+                    func_ov000_020995a4(chosenFlag, 0, 1, 0, 0);
                 }
-                if (v3 == 0) {
+                if (repeatMode == 0) {
                     this->RequestEnd();
                 }
             }
         } else {
-            mUnk_400 = v2;
+            mPrevMaskedFlags = maskedFlags;
         }
     }
     return 1;
 }
 
-BOOL UnkStruct_0217084c::func_ov054_02168c80() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
-        u64 v3 = mUnk_3f8 & gFlags;
-        u32 v4 = (mUnk_408 >> 4) & 0xf;
-        u8 v2 = mUnk_416 ^ 1;
-        u8 v5 = 0;
+BOOL FlagGate::AdvanceWriteTimedFlag() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+    } else if (step != -1) {
+        u64 maskedFlags = mFlagMask & gFlags;
+        u32 repeatMode = (mParameter >> 4) & 0xf;
+        u8 isTimedMode = mUnk_416 ^ 1;
+        u8 conditionCount = 0;
         if (mUnk_417 == 0) {
             if ((gFlags & ((u64) 1 << mUnk_415)) != 0) {
-                v5++;
+                conditionCount++;
             }
         } else {
             if ((gFlags & ((u64) 1 << mUnk_415)) == 0) {
-                v5++;
+                conditionCount++;
             }
         }
-        if (v5 != 0) {
-            if (mUnk_400 != v3) {
-                mUnk_400 = v3;
-                if ((mUnk_408 & 1) != 0) {
-                    func_ov000_020995a4(mUnk_414, (u8) mUnk_40c, 0, v2, 0);
+        if (conditionCount != 0) {
+            if (mPrevMaskedFlags != maskedFlags) {
+                mPrevMaskedFlags = maskedFlags;
+                if ((mParameter & 1) != 0) {
+                    func_ov000_020995a4(mOutputFlagIndex, (u8) mUnk_40c, 0, isTimedMode, 0);
                 } else {
-                    func_ov000_020995a4(mUnk_414, (u8) mUnk_40c, 1, v2, 0);
+                    func_ov000_020995a4(mOutputFlagIndex, (u8) mUnk_40c, 1, isTimedMode, 0);
                 }
-                if (v4 == 0) {
+                if (repeatMode == 0) {
                     this->RequestEnd();
                 }
             }
         } else {
-            if (v4 == 2) {
-                if (mUnk_400 != v3) {
-                    if ((mUnk_408 & 1) != 0) {
-                        func_ov000_020995a4(mUnk_414, (u8) mUnk_40c, 1, v2, 0);
+            if (repeatMode == 2) {
+                if (mPrevMaskedFlags != maskedFlags) {
+                    if ((mParameter & 1) != 0) {
+                        func_ov000_020995a4(mOutputFlagIndex, (u8) mUnk_40c, 1, isTimedMode, 0);
                     } else {
-                        func_ov000_020995a4(mUnk_414, (u8) mUnk_40c, 0, v2, 0);
+                        func_ov000_020995a4(mOutputFlagIndex, (u8) mUnk_40c, 0, isTimedMode, 0);
                     }
                 }
             }
-            mUnk_400 = v3;
+            mPrevMaskedFlags = maskedFlags;
         }
     }
     return 1;
 }
 
-BOOL UnkStruct_0217084c::func_ov054_02168bac() {
-    s32 v1[4];
-    Unk0209b040A *v2 = (Unk0209b040A *) data_0208b168[6];
-    u8 *v3 = gEntryFlagTable;
-    FindZoneRectById(mUnk_416, v1);
-    s32 v4 = v1[0] + v1[2];
-    s32 v5 = v1[1] - v1[3];
-    for (; v2->mUnk_00 != 0xffff; v2++, v3++) {
-        s32 v6 = v2->mUnk_02 << 16;
-        s32 v7 = -(v2->mUnk_04 << 16);
-        if ((data_ov000_020c529c[v2->mUnk_00].mUnk_10 & 0x2000) == 0 && v1[0] <= v6 && v6 <= v4 && v1[1] >= v7 &&
-            v7 >= v5) {
-            if ((*v3 & 8) == 0) {
+BOOL FlagGate::IsEveryEntryInZoneFlagged() {
+    s32 zoneRect[4];
+    Unk0209b040A *entry = (Unk0209b040A *) data_0208b168[6];
+    u8 *entryFlag = gEntryFlagTable;
+    FindZoneRectById(mUnk_416, zoneRect);
+    s32 rectRight = zoneRect[0] + zoneRect[2];
+    s32 rectBottom = zoneRect[1] - zoneRect[3];
+    for (; entry->mUnk_00 != 0xffff; entry++, entryFlag++) {
+        s32 entryColumn = entry->mUnk_02 << 16;
+        s32 entryRow = -(entry->mUnk_04 << 16);
+        if ((data_ov000_020c529c[entry->mUnk_00].mUnk_10 & 0x2000) == 0 && zoneRect[0] <= entryColumn &&
+            entryColumn <= rectRight && zoneRect[1] >= entryRow && entryRow >= rectBottom) {
+            if ((*entryFlag & 8) == 0) {
                 return 0;
             }
         }
@@ -284,7 +284,7 @@ BOOL UnkStruct_0217084c::func_ov054_02168bac() {
     return 1;
 }
 
-BOOL UnkStruct_0217084c::func_ov054_02168418() {
+BOOL FlagGate::AdvanceWriteOnPlayerConditions() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -348,7 +348,7 @@ BOOL UnkStruct_0217084c::func_ov054_02168418() {
         }
         if (mUnk_416 == 0xff) {
             v2 |= 2;
-        } else if (func_ov054_02168bac() != 0) {
+        } else if (IsEveryEntryInZoneFlagged() != 0) {
             v2 |= 2;
         }
         if (mUnk_417 == 0) {
@@ -502,18 +502,18 @@ BOOL UnkStruct_0217084c::func_ov054_02168418() {
                 }
             }
         }
-        u64 v10 = mUnk_3f8 & gFlags;
+        u64 v10 = mFlagMask & gFlags;
         u8 v12 = 0;
-        u32 v11 = (mUnk_408 >> 4) & 0xf;
+        u32 v11 = (mParameter >> 4) & 0xf;
         if (v2 == 0xf) {
-            if ((mUnk_408 & 1) != 0) {
+            if ((mParameter & 1) != 0) {
                 if (v10 != 0) {
-                    func_ov000_020995a4(mUnk_414, 0, 0, 0, 0);
+                    func_ov000_020995a4(mOutputFlagIndex, 0, 0, 0, 0);
                     v12++;
                 }
             } else {
                 if (v10 == 0) {
-                    func_ov000_020995a4(mUnk_414, 0, 1, 0, 0);
+                    func_ov000_020995a4(mOutputFlagIndex, 0, 1, 0, 0);
                     v12++;
                 }
             }
@@ -521,13 +521,13 @@ BOOL UnkStruct_0217084c::func_ov054_02168418() {
                 this->RequestEnd();
             }
         } else if (v11 == 2) {
-            if ((mUnk_408 & 1) != 0) {
+            if ((mParameter & 1) != 0) {
                 if (v10 == 0) {
-                    func_ov000_020995a4(mUnk_414, 0, 1, 0, 0);
+                    func_ov000_020995a4(mOutputFlagIndex, 0, 1, 0, 0);
                 }
             } else {
                 if (v10 != 0) {
-                    func_ov000_020995a4(mUnk_414, 0, 0, 0, 0);
+                    func_ov000_020995a4(mOutputFlagIndex, 0, 0, 0, 0);
                 }
             }
         }
@@ -535,47 +535,47 @@ BOOL UnkStruct_0217084c::func_ov054_02168418() {
     return 1;
 }
 
-BOOL UnkStruct_0217084c::func_ov054_0216821c() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        mUnk_412 = 0;
-    } else if (v1 != -1) {
+BOOL FlagGate::AdvanceWriteFlagSequence() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mState = 0;
+    } else if (step != -1) {
         if (mUnk_40c != 0) {
             mUnk_40c -= 1;
         }
-        if (mUnk_412 == 0) {
+        if (mState == 0) {
             if ((gFlags & ((u64) 1 << mUnk_419)) != 0) {
-                mUnk_412 = 1;
-                mUnk_40c = mUnk_40e;
-                mUnk_413 = mUnk_419 + 1;
+                mState = 1;
+                mUnk_40c = mPeriodFrameCounts;
+                mNextFlagIndex = mUnk_419 + 1;
             }
-        } else if (mUnk_412 == 1) {
+        } else if (mState == 1) {
             if (mUnk_40c == 0) {
-                mUnk_40c = mUnk_40e;
-                func_ov000_020995a4(mUnk_413, 0, 1, 0, 0);
-                mUnk_413 = mUnk_413 + 1;
-                if (mUnk_413 > mUnk_414) {
+                mUnk_40c = mPeriodFrameCounts;
+                func_ov000_020995a4(mNextFlagIndex, 0, 1, 0, 0);
+                mNextFlagIndex = mNextFlagIndex + 1;
+                if (mNextFlagIndex > mOutputFlagIndex) {
                     if (mUnk_416 != 0) {
-                        mUnk_412 = 2;
+                        mState = 2;
                     } else {
                         this->RequestEnd();
                     }
                 }
             }
-        } else if (mUnk_412 == 2) {
+        } else if (mState == 2) {
             if ((gFlags & ((u64) 1 << mUnk_419)) == 0) {
-                mUnk_412 = 3;
-                mUnk_40c = mUnk_40e;
-                mUnk_413 = mUnk_419 + 1;
+                mState = 3;
+                mUnk_40c = mPeriodFrameCounts;
+                mNextFlagIndex = mUnk_419 + 1;
             }
         } else {
             if (mUnk_40c == 0) {
-                mUnk_40c = mUnk_40e;
-                func_ov000_020995a4(mUnk_413, 0, 0, 0, 0);
-                mUnk_413 = mUnk_413 + 1;
-                if (mUnk_413 > mUnk_414) {
-                    mUnk_412 = 0;
+                mUnk_40c = mPeriodFrameCounts;
+                func_ov000_020995a4(mNextFlagIndex, 0, 0, 0, 0);
+                mNextFlagIndex = mNextFlagIndex + 1;
+                if (mNextFlagIndex > mOutputFlagIndex) {
+                    mState = 0;
                 }
             }
         }
@@ -583,90 +583,90 @@ BOOL UnkStruct_0217084c::func_ov054_0216821c() {
     return 1;
 }
 
-s32 UnkStruct_0217084c::TryInitOnCreate() {
+s32 FlagGate::TryInitOnCreate() {
     u16 v1 = mKindNumber;
-    mUnk_408 = mUnk_08;
-    mUnk_3f8 = 0;
-    mUnk_400 = 0;
-    mUnk_414 = data_ov000_020ca2a4.mUnk_00b[0] - 1;
+    mParameter = mUnk_08;
+    mFlagMask = 0;
+    mPrevMaskedFlags = 0;
+    mOutputFlagIndex = data_ov000_020ca2a4.mUnk_00b[0] - 1;
     mPendingReactions = 1;
     if (v1 == 0x89) {
         if (data_ov000_020ca2a4.mUnk_00b[1] != 0) {
-            mUnk_3f8 |= (u64) 1 << (data_ov000_020ca2a4.mUnk_00b[1] - 1);
+            mFlagMask |= (u64) 1 << (data_ov000_020ca2a4.mUnk_00b[1] - 1);
         }
-        u8 v2 = mUnk_408 >> 24;
+        u8 v2 = mParameter >> 24;
         if (v2 != 0) {
-            mUnk_3f8 |= (u64) 1 << (v2 - 1);
+            mFlagMask |= (u64) 1 << (v2 - 1);
         }
-        u8 v3 = mUnk_408 >> 16;
+        u8 v3 = mParameter >> 16;
         if (v3 != 0) {
-            mUnk_3f8 |= (u64) 1 << (v3 - 1);
+            mFlagMask |= (u64) 1 << (v3 - 1);
         }
-        u8 v4 = mUnk_408 >> 8;
+        u8 v4 = mParameter >> 8;
         if (v4 != 0) {
-            mUnk_3f8 |= (u64) 1 << (v4 - 1);
+            mFlagMask |= (u64) 1 << (v4 - 1);
         }
-        SetCurrentFunc(&data_ov054_02172634);
+        SetCurrentFunc(&gWriteOnAllFlagsFuncEntry);
     } else if (v1 == 0x8a) {
         if (data_ov000_020ca2a4.mUnk_00b[1] != 0) {
-            mUnk_3f8 |= (u64) 1 << (data_ov000_020ca2a4.mUnk_00b[1] - 1);
+            mFlagMask |= (u64) 1 << (data_ov000_020ca2a4.mUnk_00b[1] - 1);
         }
-        u8 v5 = mUnk_408 >> 24;
+        u8 v5 = mParameter >> 24;
         if (v5 != 0) {
-            mUnk_3f8 |= (u64) 1 << (v5 - 1);
+            mFlagMask |= (u64) 1 << (v5 - 1);
         }
-        u8 v6 = mUnk_408 >> 16;
+        u8 v6 = mParameter >> 16;
         if (v6 != 0) {
-            mUnk_3f8 |= (u64) 1 << (v6 - 1);
+            mFlagMask |= (u64) 1 << (v6 - 1);
         }
-        u8 v7 = mUnk_408 >> 8;
+        u8 v7 = mParameter >> 8;
         if (v7 != 0) {
-            mUnk_3f8 |= (u64) 1 << (v7 - 1);
+            mFlagMask |= (u64) 1 << (v7 - 1);
         }
-        SetCurrentFunc(&data_ov054_0217263c);
+        SetCurrentFunc(&gWriteOnAnyFlagFuncEntry);
     } else if (v1 == 0x8b) {
         mUnk_415 = mUnk_416 = mUnk_417 = mUnk_418 = 0xff;
         if (data_ov000_020ca2a4.mUnk_00b[1] != 0) {
             mUnk_415 = data_ov000_020ca2a4.mUnk_00b[1] - 1;
         }
-        u8 v8 = mUnk_408 >> 24;
+        u8 v8 = mParameter >> 24;
         if (v8 != 0) {
             mUnk_416 = v8 - 1;
         }
-        u8 v9 = mUnk_408 >> 16;
+        u8 v9 = mParameter >> 16;
         if (v9 != 0) {
             mUnk_417 = v9 - 1;
         }
-        u8 v10 = mUnk_408 >> 8;
+        u8 v10 = mParameter >> 8;
         if (v10 != 0) {
             mUnk_418 = v10 - 1;
         }
-        mUnk_3f8 |= (u64) 1 << mUnk_414;
-        SetCurrentFunc(&data_ov054_0217262c);
+        mFlagMask |= (u64) 1 << mOutputFlagIndex;
+        SetCurrentFunc(&gWriteRandomFlagFuncEntry);
     } else if (v1 == 0x8c) {
-        mUnk_40c = (u8) (mUnk_408 >> 24);
-        mUnk_417 = (mUnk_408 >> 16) & 0xf;
-        mUnk_416 = (mUnk_408 >> 20) & 0xf;
+        mUnk_40c = (u8) (mParameter >> 24);
+        mUnk_417 = (mParameter >> 16) & 0xf;
+        mUnk_416 = (mParameter >> 20) & 0xf;
         mUnk_415 = data_ov000_020ca2a4.mUnk_00b[1] - 1;
-        mUnk_3f8 |= (u64) 1 << mUnk_415;
-        SetCurrentFunc(&data_ov054_0217265c);
+        mFlagMask |= (u64) 1 << mUnk_415;
+        SetCurrentFunc(&gWriteTimedFlagFuncEntry);
     } else if (v1 == 0x8d) {
         mUnk_419 = data_ov000_020ca2a4.mUnk_00b[1];
-        mUnk_415 = mUnk_408 >> 24;
-        mUnk_416 = mUnk_408 >> 16;
-        mUnk_417 = (mUnk_408 >> 12) & 0xf;
-        mUnk_418 = (mUnk_408 >> 8) & 0xf;
-        mUnk_3f8 |= (u64) 1 << mUnk_414;
-        SetCurrentFunc(&data_ov054_02172654);
+        mUnk_415 = mParameter >> 24;
+        mUnk_416 = mParameter >> 16;
+        mUnk_417 = (mParameter >> 12) & 0xf;
+        mUnk_418 = (mParameter >> 8) & 0xf;
+        mFlagMask |= (u64) 1 << mOutputFlagIndex;
+        SetCurrentFunc(&gWriteOnPlayerConditionsFuncEntry);
     } else if (v1 == 0x8e) {
         mUnk_419 = data_ov000_020ca2a4.mUnk_00b[1] - 1;
-        mUnk_415 = mUnk_408 >> 24;
-        mUnk_413 = mUnk_419;
-        mUnk_416 = (mUnk_408 >> 4) & 0xf;
-        mUnk_40e = mUnk_415 * 10;
-        SetCurrentFunc(&data_ov054_0217264c);
+        mUnk_415 = mParameter >> 24;
+        mNextFlagIndex = mUnk_419;
+        mUnk_416 = (mParameter >> 4) & 0xf;
+        mPeriodFrameCounts = mUnk_415 * 10;
+        SetCurrentFunc(&gWriteFlagSequenceFuncEntry);
     } else {
-        u32 v11 = mUnk_408;
+        u32 v11 = mParameter;
         s32 v12 = 0;
         BOOL v13 = 0;
         if ((v11 & 1) == 0) {
@@ -686,34 +686,34 @@ s32 UnkStruct_0217084c::TryInitOnCreate() {
     return 1;
 }
 
-void UnkStruct_0217084c::func_ov054_02167be4() {
+void FlagGate::RequestEndIfNoPlayerInZone() {
     if (GetSlotCount() == 1) {
-        SlotPlayer *v1 = GetObjectBySlot(data_020887f0);
-        if (v1->mContainingRectId == mContainingRectId) {
+        SlotPlayer *slotPlayer = GetObjectBySlot(data_020887f0);
+        if (slotPlayer->mContainingRectId == mContainingRectId) {
             return;
         }
         RequestEndAndAdjustEntry(0);
     } else {
-        u8 v2 = GetObjectBySlot(0)->mContainingRectId;
-        u8 v3 = GetObjectBySlot(1)->mContainingRectId;
-        if (v2 == mContainingRectId) {
+        u8 firstRectId = GetObjectBySlot(0)->mContainingRectId;
+        u8 secondRectId = GetObjectBySlot(1)->mContainingRectId;
+        if (firstRectId == mContainingRectId) {
             return;
         }
-        if (v3 == mContainingRectId) {
+        if (secondRectId == mContainingRectId) {
             return;
         }
         RequestEndAndAdjustEntry(0);
     }
 }
 
-BOOL UnkStruct_0217084c::AdvanceNormalState() {
+BOOL FlagGate::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
-    func_ov054_02167be4();
+    RequestEndIfNoPlayerInZone();
     return 1;
 }
 
-void UnkStruct_0217084c::NotifyEndRequested() {}
+void FlagGate::NotifyEndRequested() {}
 
-s32 UnkStruct_0217084c::Release() {
+s32 FlagGate::Release() {
     return 1;
 }

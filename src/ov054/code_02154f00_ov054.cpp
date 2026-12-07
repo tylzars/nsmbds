@@ -10,27 +10,27 @@
 #include "code_02044cc8.h"
 #include "code_01ffc968.h"
 
-extern "C" const s32 data_ov054_0216c00c[2] = {0x4000, 0x8000};
-extern "C" const s32 data_ov054_0216c004[2] = {0x4400, 0x6800};
-const ColliderParams data_ov054_0216c06c = {0, 0xc000, 0x8000, 0xc000, 4, 0, 3, 0, 0, func_ov054_02155d78};
-extern "C" const TileBoundsRecord data_ov054_0216c02c = {1, -49152, 0xc000, {0x1f000}};
-extern "C" const TileBoundsRecord data_ov054_0216c03c = {1, 0x8000, 0x18000, {0xc000}};
-extern "C" const TileBoundsRecord data_ov054_0216c04c = {1, 0x3000, 0x13000, {0x8000}};
-extern "C" const TileBoundsRecord data_ov054_0216c05c = {1, -49152, 0xc000, {0}};
-extern "C" const TileBoundsRecord data_ov054_0216c020 = {0, 0, 0xf000};
-extern "C" const u8 data_ov054_0216c000[4] = {0x11, 0x21, 0, 0};
-extern "C" const TileBoundsRecord data_ov054_0216c014 = {0, 0, 0};
+extern "C" const s32 gJumpStepPlayerOffsets[2] = {0x4000, 0x8000};
+extern "C" const s32 gJumpStepLaunchSpeeds[2] = {0x4400, 0x6800};
+const ColliderParams gJumpStepColliderParams = {0, 0xc000, 0x8000, 0xc000, 4, 0, 3, 0, 0, ResolveJumpStepPlayerContact};
+extern "C" const TileBoundsRecord gJumpStepLargeUndersideBounds = {1, -49152, 0xc000, {0x1f000}};
+extern "C" const TileBoundsRecord gJumpStepLargeSideBounds = {1, 0x8000, 0x18000, {0xc000}};
+extern "C" const TileBoundsRecord gJumpStepSideBounds = {1, 0x3000, 0x13000, {0x8000}};
+extern "C" const TileBoundsRecord gJumpStepLargeTopBounds = {1, -49152, 0xc000, {0}};
+extern "C" const TileBoundsRecord gJumpStepUndersideBounds = {0, 0, 0xf000};
+extern "C" const u8 gJumpStepCompressFrameCounts[4] = {0x11, 0x21, 0, 0};
+extern "C" const TileBoundsRecord gJumpStepTopBounds = {0, 0, 0};
 
-ProcessKindRecord data_ov054_0216d154 = {{func_ov054_02155ea4, 0xed, 0x32}, JumpStep::LoadJumpStepNsbmd};
+ProcessKindRecord gJumpStepRecord = {{CreateJumpStep, 0xed, 0x32}, JumpStep::LoadJumpStepNsbmd};
 
 inline Vector::Vector() {}
 
-Unk0216d168Fn data_ov054_02171750 = &JumpStep::func_ov054_021556c4;
-Unk0216d168Fn data_ov054_02171758 = &JumpStep::func_ov054_02155520;
+Unk0216d168Fn gJumpStepDefaultFuncEntry = &JumpStep::AdvanceCompressAndLaunch;
+Unk0216d168Fn gJumpStepNopFuncEntry = &JumpStep::NopHandler;
 
 inline JumpStep::~JumpStep() {}
 
-Process *func_ov054_02155ea4(void) {
+Process *CreateJumpStep(void) {
     return new JumpStep;
 }
 
@@ -39,46 +39,46 @@ BOOL JumpStep::LoadJumpStepNsbmd() {
     return 1;
 }
 
-BOOL JumpStep::func_ov054_02155e10(Collider *a, SlotPlayer *b) {
+BOOL JumpStep::TryCatchPlayerOnTop(Collider *a, SlotPlayer *b) {
     Vector v8;
-    Vector *v1 = &b->mPos;
-    s32 v2 = v1->x;
-    s32 v3 = v1->y;
-    s32 v4 = v1->z;
-    BOOL v5 = 0;
+    Vector *playerPos = &b->mPos;
+    s32 horizontal = playerPos->x;
+    s32 vertical = playerPos->y;
+    s32 depth = playerPos->z;
+    BOOL isCaught = 0;
     if (b->mVelocity.y < 0) {
-        s32 v6 = a->mUnk_14.mHalfHeight << 1;
-        s32 v7 = mPos.y;
-        if (v6 - (v3 - v7) < 0xa000) {
+        s32 height = a->mUnk_14.mHalfHeight << 1;
+        s32 objectVertical = mPos.y;
+        if (height - (vertical - objectVertical) < 0xa000) {
             b->mUnk_778 = b->mUnk_778 | 0x40;
-            b->mPos.x = v2;
-            b->mPos.y = v7 + v6;
-            b->mPos.z = v4;
-            v5 = 1;
+            b->mPos.x = horizontal;
+            b->mPos.y = objectVertical + height;
+            b->mPos.z = depth;
+            isCaught = 1;
         }
     }
-    return v5;
+    return isCaught;
 }
 
-void func_ov054_02155d78(Collider *a, Collider *b) {
-    SlotPlayer *v1 = (SlotPlayer *) b->mOwner;
-    JumpStep *v2 = (JumpStep *) a->mOwner;
-    s8 v3 = v1->mOwnerSlot;
-    if (v2->mUnk_4f8[v3] != 0) {
+void ResolveJumpStepPlayerContact(Collider *a, Collider *b) {
+    SlotPlayer *player = (SlotPlayer *) b->mOwner;
+    JumpStep *jumpStep = (JumpStep *) a->mOwner;
+    s8 slot = player->mOwnerSlot;
+    if (jumpStep->mIsPlayerOn[slot] != 0) {
         return;
     }
-    if (v2->mUnk_4f2[v3] != 0) {
+    if (jumpStep->mReentryTimers[slot] != 0) {
         return;
     }
-    if (v2->func_ov054_02155e10(a, v1) == 0) {
+    if (jumpStep->TryCatchPlayerOnTop(a, player) == 0) {
         return;
     }
-    v2->mUnk_4f8[v3] = 1;
-    v2->mUnk_4cc[v3] = v1->mPos.x;
-    v2->mUnk_500 = 1;
-    v1->mMoveSpeed = 0;
-    if (v1->IsJumpMaskDown() != 0) {
-        v2->mUnk_4ec[v3] = 1;
+    jumpStep->mIsPlayerOn[slot] = 1;
+    jumpStep->mPlayerPosXs[slot] = player->mPos.x;
+    jumpStep->mIsCompressing = 1;
+    player->mMoveSpeed = 0;
+    if (player->IsJumpMaskDown() != 0) {
+        jumpStep->mWasJumpHeld[slot] = 1;
     }
 }
 
@@ -97,7 +97,7 @@ BOOL JumpStep::SetCurrentFunc(Unk0216d168Fn *a) {
 
 void JumpStep::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == 0) {
-        SetCurrentFunc(&data_ov054_02171750);
+        SetCurrentFunc(&gJumpStepDefaultFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
@@ -110,25 +110,25 @@ void JumpStep::NudgeUpLight() {}
 
 void JumpStep::NudgeUpHeavy() {}
 
-BOOL JumpStep::func_ov054_02155be0() {
-    if (mUnk_500 != 0) {
-        if (mUnk_506 == 0) {
-            mUnk_506 = data_ov054_0216c000[mUnk_4e0];
+BOOL JumpStep::UpdateCompressAndCarry() {
+    if (mIsCompressing != 0) {
+        if (mCompressTimer == 0) {
+            mCompressTimer = gJumpStepCompressFrameCounts[mSizeIndex];
         }
     }
-    if (mUnk_500 == 0 && mUnk_506 == 0 && mUnk_505 == 0 && (u16) (mCollider.mUnk_a0 & 1) != 0) {
+    if (mIsCompressing == 0 && mCompressTimer == 0 && mCatchTimer == 0 && (u16) (mCollider.mUnk_a0 & 1) != 0) {
         if (func_ov000_020a0048(func_ov000_020a3d68(&mCollider)) != 0) {
             mCollider.mUnk_14.mContactCallback = 0;
-            SetCurrentFunc(&data_ov054_02171758);
+            SetCurrentFunc(&gJumpStepNopFuncEntry);
         }
     }
     return 1;
 }
 
-BOOL JumpStep::func_ov054_02155b6c(SlotPlayer *a, s32 b) {
-    if (mUnk_4ec[b] != 0) {
+BOOL JumpStep::IsLaunchInputGiven(SlotPlayer *a, s32 b) {
+    if (mWasJumpHeld[b] != 0) {
         if (a->IsJumpKeyDown() == 0) {
-            mUnk_4ec[b] = 0;
+            mWasJumpHeld[b] = 0;
             return 1;
         }
     } else if (a->IsJumpKeyPressed() != 0) {
@@ -137,137 +137,137 @@ BOOL JumpStep::func_ov054_02155b6c(SlotPlayer *a, s32 b) {
     return 0;
 }
 
-void JumpStep::func_ov054_02155938(s32 a) {
-    SlotPlayer *v1 = GetObjectBySlot(a);
-    if ((v1->mUnk_1d0.mContactFlags & 0xe000) != 0) {
-        mUnk_4fc[a] = 0;
-        mUnk_4f8[a] = 0;
-        mUnk_4ec[a] = 0;
-        mUnk_4f2[a] = 8;
+void JumpStep::AdvancePlayerLaunch(s32 a) {
+    SlotPlayer *player = GetObjectBySlot(a);
+    if ((player->mUnk_1d0.mContactFlags & 0xe000) != 0) {
+        mLaunchKinds[a] = 0;
+        mIsPlayerOn[a] = 0;
+        mWasJumpHeld[a] = 0;
+        mReentryTimers[a] = 8;
         return;
     }
-    v1->mMoveSpeed = 0;
-    if (mUnk_4e0 == 0) {
-        if (func_ov054_02155b6c(v1, a) != 0) {
-            mUnk_4c4[a] = data_ov054_0216c004[mUnk_4e0];
-            mUnk_4fc[a] = 1;
-        } else if (mUnk_506 == 1) {
-            if (mUnk_4fc[a] == 0) {
-                mUnk_4c4[a] = 0x2d00;
-                mUnk_4fc[a] = 2;
+    player->mMoveSpeed = 0;
+    if (mSizeIndex == 0) {
+        if (IsLaunchInputGiven(player, a) != 0) {
+            mLaunchSpeeds[a] = gJumpStepLaunchSpeeds[mSizeIndex];
+            mLaunchKinds[a] = 1;
+        } else if (mCompressTimer == 1) {
+            if (mLaunchKinds[a] == 0) {
+                mLaunchSpeeds[a] = 0x2d00;
+                mLaunchKinds[a] = 2;
             }
         }
     } else {
-        if (func_ov054_02155b6c(v1, a) != 0) {
-            mUnk_4c4[a] = data_ov054_0216c004[mUnk_4e0];
-            mUnk_4fc[a] = 1;
-        } else if (mUnk_506 < 3) {
-            if (mUnk_4fc[a] == 0) {
-                mUnk_4c4[a] = 0x2d00;
-                mUnk_4fc[a] = 2;
+        if (IsLaunchInputGiven(player, a) != 0) {
+            mLaunchSpeeds[a] = gJumpStepLaunchSpeeds[mSizeIndex];
+            mLaunchKinds[a] = 1;
+        } else if (mCompressTimer < 3) {
+            if (mLaunchKinds[a] == 0) {
+                mLaunchSpeeds[a] = 0x2d00;
+                mLaunchKinds[a] = 2;
             }
         }
     }
-    v1->mPos.y = mUnk_4b4.y + data_ov054_0216c00c[mUnk_4e0];
-    v1->mPos.x = mUnk_4cc[a];
-    if (mUnk_506 == 1) {
+    player->mPos.y = mTopNodePos.y + gJumpStepPlayerOffsets[mSizeIndex];
+    player->mPos.x = mPlayerPosXs[a];
+    if (mCompressTimer == 1) {
         StartSoundId(0x172, &mPos);
-        if (mUnk_4fc[a] == 0) {
+        if (mLaunchKinds[a] == 0) {
             return;
         }
-        if (mUnk_4fc[a] == 2) {
-            v1->func_ov011_0212be70(mUnk_4c4[a], 0, 0, 1, 0);
+        if (mLaunchKinds[a] == 2) {
+            player->func_ov011_0212be70(mLaunchSpeeds[a], 0, 0, 1, 0);
         } else {
-            v1->func_ov011_0212be70(mUnk_4c4[a], 0, 1, 1, 0);
+            player->func_ov011_0212be70(mLaunchSpeeds[a], 0, 1, 1, 0);
         }
-        v1->mMoveSpeed = 0;
-        mUnk_4fc[a] = 0;
-        mUnk_4f8[a] = 0;
-        mUnk_4ec[a] = 0;
+        player->mMoveSpeed = 0;
+        mLaunchKinds[a] = 0;
+        mIsPlayerOn[a] = 0;
+        mWasJumpHeld[a] = 0;
     } else {
-        v1->mUnk_77c = v1->mUnk_77c | 0x80;
+        player->mUnk_77c = player->mUnk_77c | 0x80;
     }
 }
 
-BOOL JumpStep::func_ov054_021556c4() {
+BOOL JumpStep::AdvanceCompressAndLaunch() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
         mVerticalAcceleration = -0x200;
     } else if (v1 != -1) {
-        if (mUnk_506 != 0) {
-            mUnk_506 = mUnk_506 - 1;
+        if (mCompressTimer != 0) {
+            mCompressTimer = mCompressTimer - 1;
         }
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if ((func_ov000_020991f8() & 1) != 0) {
-            mUnk_4f6 = 1;
-            mUnk_4f0 = 0;
+            mWasOnGround = 1;
+            mHasSavedSurfaceVelocityX = 0;
             mVelocity.x = 0;
             if (mSurfaceVelocity.x != 0) {
-                mUnk_4f0 = 1;
-                mUnk_4dc = mSurfaceVelocity.x;
+                mHasSavedSurfaceVelocityX = 1;
+                mSavedSurfaceVelocityX = mSurfaceVelocity.x;
             }
-        } else if (mUnk_4f6 != 0) {
-            mUnk_4f6 = 0;
-            if (mUnk_4f0 != 0) {
-                mVelocity.x = mUnk_4dc;
+        } else if (mWasOnGround != 0) {
+            mWasOnGround = 0;
+            if (mHasSavedSurfaceVelocityX != 0) {
+                mVelocity.x = mSavedSurfaceVelocityX;
             } else {
                 mVelocity.x = 0;
             }
-            mUnk_4f0 = 0;
+            mHasSavedSurfaceVelocityX = 0;
         }
-        func_ov054_02155be0();
-        if (mUnk_506 != 0) {
-            if (mUnk_4f8[0] != 0) {
-                func_ov054_02155938(0);
+        UpdateCompressAndCarry();
+        if (mCompressTimer != 0) {
+            if (mIsPlayerOn[0] != 0) {
+                AdvancePlayerLaunch(0);
             }
-            if (mUnk_4f8[1] != 0) {
-                func_ov054_02155938(1);
+            if (mIsPlayerOn[1] != 0) {
+                AdvancePlayerLaunch(1);
             }
         }
-        if (mUnk_506 == 1) {
-            mUnk_500 = 0;
-            mUnk_505 = 4;
+        if (mCompressTimer == 1) {
+            mIsCompressing = 0;
+            mCatchTimer = 4;
         }
-        if (mUnk_4e0 == 0) {
-            u8 v2 = mUnk_506;
+        if (mSizeIndex == 0) {
+            u8 v2 = mCompressTimer;
             if (v2 >= 12) {
-                mUnk_4e4 = 0x1000 - (17 - v2) * 0x2cc;
+                mSquashScale = 0x1000 - (17 - v2) * 0x2cc;
             } else if (v2 >= 7) {
-                mUnk_4e4 = 0x200;
+                mSquashScale = 0x200;
             } else if (v2 < 3) {
-                mUnk_4e4 = 0x1000;
+                mSquashScale = 0x1000;
             } else {
-                mUnk_4e4 = (6 - v2) * 0x380 + 0x200;
+                mSquashScale = (6 - v2) * 0x380 + 0x200;
             }
         } else {
-            u8 v2 = mUnk_506;
+            u8 v2 = mCompressTimer;
             if (v2 >= 25) {
-                mUnk_4e4 = 0x1000 - (33 - v2) * 0x1c0;
+                mSquashScale = 0x1000 - (33 - v2) * 0x1c0;
             } else if (v2 >= 15) {
-                mUnk_4e4 = 0x200;
+                mSquashScale = 0x200;
             } else if (v2 >= 3) {
-                mUnk_4e4 = 0x200 + (14 - v2) * 0x12a;
+                mSquashScale = 0x200 + (14 - v2) * 0x12a;
             } else {
-                mUnk_4e4 = 0x1000;
+                mSquashScale = 0x1000;
             }
         }
-        mUnk_4e8 = FX_Div(0x1000, mUnk_4e4);
-        u8 v3 = mUnk_506;
+        mInverseSquashScale = FX_Div(0x1000, mSquashScale);
+        u8 v3 = mCompressTimer;
         if (v3 != 0) {
             if (v3 == 1) {
-                mUnk_4a8 = mUnk_4d4;
-                mUnk_4b0 = mUnk_4d8;
+                mColliderOffsetY = mUnk_4d4;
+                mColliderHalfHeight = mUnk_4d8;
             } else {
-                s32 v4 = FX_Div(mUnk_4d4, 0x2000 - mUnk_4e4);
-                mUnk_4a8 = v4;
-                mUnk_4b0 = v4;
+                s32 v4 = FX_Div(mUnk_4d4, 0x2000 - mSquashScale);
+                mColliderOffsetY = v4;
+                mColliderHalfHeight = v4;
             }
-            mCollider.mUnk_14.mOffsetX = mUnk_4a4;
-            mCollider.mUnk_14.mOffsetY = mUnk_4a8;
-            mCollider.mUnk_14.mHalfWidth = mUnk_4ac;
-            mCollider.mUnk_14.mHalfHeight = mUnk_4b0;
+            mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
+            mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
+            mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
+            mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
         }
     }
     return 1;
@@ -284,11 +284,11 @@ BOOL JumpStep::AdvanceThrownReverseKeepSpeedState() {
         func_v55();
     }
     if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
-        mUnk_502 = mUnk_502 + 1;
-        if (mUnk_502 <= 3) {
+        mGroundedFrames = mGroundedFrames + 1;
+        if (mGroundedFrames <= 3) {
             DecayVelocityOnGround(0x300, 0x800, 0x800);
         } else {
-            mUnk_502 = 3;
+            mGroundedFrames = 3;
             mVelocity.x = 0;
             mVelocity.y = 0;
         }
@@ -314,7 +314,7 @@ BOOL JumpStep::AdvanceThrownReverseKeepSpeedState() {
     return 1;
 }
 
-BOOL JumpStep::func_ov054_02155520() {
+BOOL JumpStep::NopHandler() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     }
@@ -332,7 +332,7 @@ void JumpStep::StopBeingCarried() {
     mUnk_288.SetLine(0);
     mUnk_1d0.mContactFlags = 0;
     mFlags = mFlags & 0xfffe;
-    mUnk_502 = 0;
+    mGroundedFrames = 0;
 }
 
 void JumpStep::StartBeingThrown() {
@@ -343,11 +343,11 @@ void JumpStep::StartBeingThrown() {
 
 void JumpStep::StopBeingThrown() {
     mPos.z = 0x80000;
-    SetCurrentFunc(&data_ov054_02171750);
-    mCollider.mUnk_14.mContactCallback = func_ov054_02155d78;
+    SetCurrentFunc(&gJumpStepDefaultFuncEntry);
+    mCollider.mUnk_14.mContactCallback = ResolveJumpStepPlayerContact;
 }
 
-void JumpStep::func_ov054_0215545c(void *a) {
+void JumpStep::SetRenderObjectUser(void *a) {
     mModel.mRenderObject.mPtrUser = a;
 }
 
@@ -356,7 +356,7 @@ void WriteJumpStepNodeScale(NNSG3dRS *a) {
         JumpStep *v1 = (JumpStep *) a->mRenderObj->mPtrUser;
         if (v1 != 0) {
             a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~1;
-            a->mJntAnmResult->mScale.x = v1->mUnk_4e4;
+            a->mJntAnmResult->mScale.x = v1->mSquashScale;
             a->mJntAnmResult->mScale.y = 0x1000;
             a->mJntAnmResult->mScale.z = 0x1000;
         }
@@ -365,7 +365,7 @@ void WriteJumpStepNodeScale(NNSG3dRS *a) {
         JumpStep *v1 = (JumpStep *) a->mRenderObj->mPtrUser;
         if (v1 != 0) {
             a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~1;
-            a->mJntAnmResult->mScale.x = v1->mUnk_4e8;
+            a->mJntAnmResult->mScale.x = v1->mInverseSquashScale;
             a->mJntAnmResult->mScale.y = 0x1000;
             a->mJntAnmResult->mScale.z = 0x1000;
         }
@@ -385,24 +385,25 @@ s32 JumpStep::TryInitOnCreate() {
         return 0;
     }
     SetRenderObjectCallback(WriteJumpStepNodeScale);
-    func_ov054_0215545c(this);
+    SetRenderObjectUser(this);
     mAlwaysInView = 1;
     u32 v1 = mUnk_08;
-    mUnk_4e0 = v1 & 0xf;
+    mSizeIndex = v1 & 0xf;
     if (((v1 >> 4) & 0xf) != 0) {
         mPos.x = mPos.x + 0x8000;
     }
-    mUnk_4e4 = 0x1000;
-    mUnk_4e8 = mUnk_4e4;
-    if (mUnk_4e0 == 0) {
-        mUnk_1d0.SetBoundsFromObject(this, &data_ov054_0216c014, &data_ov054_0216c020, &data_ov054_0216c04c, 0);
+    mSquashScale = 0x1000;
+    mInverseSquashScale = mSquashScale;
+    if (mSizeIndex == 0) {
+        mUnk_1d0.SetBoundsFromObject(this, &gJumpStepTopBounds, &gJumpStepUndersideBounds, &gJumpStepSideBounds, 0);
         mScale.x = 0x1000;
         mScale.y = 0x1000;
         mScale.z = 0x1000;
         mUnk_2bc = 1;
         mThrowKind = 1;
     } else {
-        mUnk_1d0.SetBoundsFromObject(this, &data_ov054_0216c05c, &data_ov054_0216c02c, &data_ov054_0216c03c, 0);
+        mUnk_1d0.SetBoundsFromObject(this, &gJumpStepLargeTopBounds, &gJumpStepLargeUndersideBounds,
+                                     &gJumpStepLargeSideBounds, 0);
         mScale.x = 0x2000;
         mScale.y = 0x2000;
         mScale.z = 0x2000;
@@ -410,25 +411,25 @@ s32 JumpStep::TryInitOnCreate() {
         mThrowKind = 2;
     }
     mUnk_1d0.mPrevPos.mX = mPos.x;
-    mCollider.SetupCollider(this, &data_ov054_0216c06c, 0);
+    mCollider.SetupCollider(this, &gJumpStepColliderParams, 0);
     mUnk_4d4 = MUL_FIXED12_ROUNDED(mScale.y, 0xc000);
     mUnk_4d8 = MUL_FIXED12_ROUNDED(mScale.y, 0xc000);
-    mUnk_4a4 = 0;
-    mUnk_4a8 = mUnk_4d4;
-    mUnk_4ac = MUL_FIXED12_ROUNDED(mScale.x, 0x8000);
-    mUnk_4b0 = mUnk_4d8;
-    mCollider.mUnk_14.mOffsetX = mUnk_4a4;
-    mCollider.mUnk_14.mOffsetY = mUnk_4a8;
-    mCollider.mUnk_14.mHalfWidth = mUnk_4ac;
-    mCollider.mUnk_14.mHalfHeight = mUnk_4b0;
+    mColliderOffsetX = 0;
+    mColliderOffsetY = mUnk_4d4;
+    mColliderHalfWidth = MUL_FIXED12_ROUNDED(mScale.x, 0x8000);
+    mColliderHalfHeight = mUnk_4d8;
+    mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
+    mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
+    mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
+    mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
     mCollider.AddToColliderList();
-    func_ov010_02105640_inline(mCenterOffset, mUnk_4a4, mUnk_4a8, 0);
-    mUnk_506 = 0;
-    mUnk_505 = 0;
-    mUnk_4ec[0] = 0;
-    mUnk_4ec[1] = 0;
-    mUnk_4f2[0] = 0;
-    mUnk_4f2[1] = 0;
+    func_ov010_02105640_inline(mCenterOffset, mColliderOffsetX, mColliderOffsetY, 0);
+    mCompressTimer = 0;
+    mCatchTimer = 0;
+    mWasJumpHeld[0] = 0;
+    mWasJumpHeld[1] = 0;
+    mReentryTimers[0] = 0;
+    mReentryTimers[1] = 0;
     mVerticalAcceleration = -0x200;
     mAlpha = 0xff;
     mUnk_49c = 0;
@@ -437,19 +438,19 @@ s32 JumpStep::TryInitOnCreate() {
     mDrawOffset.mX = 0;
     mDrawOffset.mY = 0;
     mPendingReactions = mPendingReactions & ~6;
-    SetCurrentFunc(&data_ov054_02171750);
+    SetCurrentFunc(&gJumpStepDefaultFuncEntry);
     return 1;
 }
 
 BOOL JumpStep::AdvanceNormalState() {
-    if (mUnk_505 != 0) {
-        mUnk_505 = mUnk_505 - 1;
+    if (mCatchTimer != 0) {
+        mCatchTimer = mCatchTimer - 1;
     }
-    if (mUnk_4f2[0] != 0) {
-        mUnk_4f2[0] = mUnk_4f2[0] - 1;
+    if (mReentryTimers[0] != 0) {
+        mReentryTimers[0] = mReentryTimers[0] - 1;
     }
-    if (mUnk_4f2[1] != 0) {
-        mUnk_4f2[1] = mUnk_4f2[1] - 1;
+    if (mReentryTimers[1] != 0) {
+        mReentryTimers[1] = mReentryTimers[1] - 1;
     }
     AdvanceCurrentFuncOrDefault();
     RequestEndIfOutOfBounds(0);
@@ -459,7 +460,7 @@ BOOL JumpStep::AdvanceNormalState() {
 void JumpStep::func_v67() {}
 
 void JumpStep::RefreshNodePositionsAfterDraw() {
-    mModel.TryGetNodePosition(2, &mUnk_4b4);
+    mModel.TryGetNodePosition(2, &mTopNodePos);
 }
 
 BOOL JumpStep::AdvanceBeingCarriedState() {

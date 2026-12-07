@@ -4,12 +4,12 @@
 
 class Process;
 
-class UnkStruct_0216ff78;
+class CheckpointFlag;
 class EfWater;
 
 BOOL LoadSFlagNsbmdAndNsbca(void);
 Process *func_ov054_02162684(void);
-Process *func_ov054_021626cc(void);
+Process *CreateCheckpointFlag(void);
 BOOL LoadEfWaterFiles(void);
 Process *func_ov054_021629ac(void);
 BOOL LoadWYouganNsbmdAndObjVramFiles(void);

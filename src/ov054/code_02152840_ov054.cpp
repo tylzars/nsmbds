@@ -30,8 +30,8 @@
 #include "code_02066e98.h"
 #include "code_01ffa9a0.h"
 
-ProcessKind data_ov054_0216cca0 = {func_ov054_02152e9c, 0xd, 0x14};
-OamSourceEntry *data_ov054_0216cca8[10] = {
+ProcessKind gCourseIntroScreenKind = {CreateCourseIntroScreen, 0xd, 0x14};
+OamSourceEntry *gDigitEntries[10] = {
     &data_ov054_0216ee9c, &data_ov054_0216ee5c, &data_ov054_0216ee7c, &data_ov054_0216ee6c, &data_ov054_0216ee74,
     &data_ov054_0216ee84, &data_ov054_0216ee64, &data_ov054_0216ee94, &data_ov054_0216ee8c, &data_ov054_0216ee54};
 
@@ -44,20 +44,20 @@ void *data_ov054_0216cd20[24] = {data_ov054_0216eea4, data_ov054_0216eee4, data_
 u16 data_ov054_02171720[2];
 u16 data_ov054_02171724[2];
 
-void func_ov054_02152ec4(UnkStruct_0216ccd8 *a) {
-    a->func_ov054_0215f0c4();
-    func_ov054_0215eea0(a->mUnk_08);
+void RunCourseLoadThread(CourseIntroScreen *a) {
+    a->LoadCourseFiles();
+    SetupCourseEntries(a->mUnk_08);
 }
 
-Process *func_ov054_02152e9c(void) {
-    return new UnkStruct_0216ccd8();
+Process *CreateCourseIntroScreen(void) {
+    return new CourseIntroScreen();
 }
 
-UnkStruct_0216ccd8::UnkStruct_0216ccd8() {}
+CourseIntroScreen::CourseIntroScreen() {}
 
-UnkStruct_0216ccd8::~UnkStruct_0216ccd8() {}
+CourseIntroScreen::~CourseIntroScreen() {}
 
-s32 UnkStruct_0216ccd8::TryInitOnCreate() {
+s32 CourseIntroScreen::TryInitOnCreate() {
     data_02085974 |= 0x20;
     data_02088b54 |= 1;
     reg_GX_POWCNT = (reg_GX_POWCNT & ~0x20e) | 0x20e;
@@ -97,10 +97,10 @@ s32 UnkStruct_0216ccd8::TryInitOnCreate() {
     GX_LoadBGPltt(data_ov054_02171724, 0, 2);
     void *v1 = LoadFileToHeapAndStoreCache(0x77a);
     u32 v2 = GetHeapBlockSize(gMainHeap, (s32) v1);
-    mUnk_6c = AllocFromHeapEx(gMainHeap, v2, -4);
-    MI_CpuCopy8(v1, mUnk_6c, v2);
+    mLayoutFileCopy = AllocFromHeapEx(gMainHeap, v2, -4);
+    MI_CpuCopy8(v1, mLayoutFileCopy, v2);
     FreeBlockIfNotNull(v1);
-    data_0208588c[0] = (Unk02003bf8E *) mUnk_6c;
+    data_0208588c[0] = (Unk02003bf8E *) mLayoutFileCopy;
     ClearFileTableLoadedFlags();
     data_02087700 = 0x1c000;
     LoadFileTableToObjVramOnce(2);
@@ -110,20 +110,20 @@ s32 UnkStruct_0216ccd8::TryInitOnCreate() {
     GX_LoadOBJPltt(v3, 0, 0x200);
     func_0204c0ac(v3);
     GXS_LoadBGPltt(data_ov054_02171720, 0, 2);
-    mUnk_64 = OS_GetTick();
+    mStartTick = OS_GetTick();
     data_02088f48.mUnk_00.func_02007bd8();
     data_02085c28 = 0x10;
-    StartThreadOrRunDirectly((void (*)(u32)) func_ov054_02152ec4, (u32) this, 0x11, 0, 0x2000);
+    StartThreadOrRunDirectly((void (*)(u32)) RunCourseLoadThread, (u32) this, 0x11, 0, 0x2000);
     return 1;
 }
 
-s32 UnkStruct_0216ccd8::Release() {
+s32 CourseIntroScreen::Release() {
     if (TryFreeThreadStackIfTerminated() == 0) {
         return 0;
     }
     data_02088b54 &= ~1;
     data_02085974 &= ~0x20;
-    FreeToHeapWrapper(gMainHeap, mUnk_6c);
+    FreeToHeapWrapper(gMainHeap, mLayoutFileCopy);
     if (data_0203bd30 != 3) {
         func_ov054_0215e444();
     }
@@ -131,9 +131,9 @@ s32 UnkStruct_0216ccd8::Release() {
     return 1;
 }
 
-void UnkStruct_0216ccd8::NotifyEndRequested() {}
+void CourseIntroScreen::NotifyEndRequested() {}
 
-s32 UnkStruct_0216ccd8::DrawObject() {
+s32 CourseIntroScreen::DrawObject() {
     Unk0216efe4 a;
     func_0200421c(30, data_ov054_0216cd24[data_02088bdc.mUnk_20], 0, 0, 0, 0, 0, 0, 0, 0, 0);
     func_0200421c(31, data_ov054_0216cd20[data_02085a9c], 0, 0, 0, 0, 0, 0, 0, 0, 0);
@@ -145,9 +145,9 @@ s32 UnkStruct_0216ccd8::DrawObject() {
     s32 v2 = func_02020570(0);
     s32 v3 = v2 / 10;
     MI_CpuCopy8(v1, &a, 0x38);
-    a.mUnk_04 = data_ov054_0216cca8[v2 % 10]->mT;
+    a.mUnk_04 = gDigitEntries[v2 % 10]->mT;
     if (v3 > 0) {
-        a.mUnk_0c = data_ov054_0216cca8[v3]->mT;
+        a.mUnk_0c = gDigitEntries[v3]->mT;
     } else {
         a.mUnk_0a = 0x100;
     }
@@ -155,8 +155,8 @@ s32 UnkStruct_0216ccd8::DrawObject() {
     return 1;
 }
 
-s32 UnkStruct_0216ccd8::AdvanceOnExecute() {
-    if (OS_GetTick() - mUnk_64 > 0xee8f6) {
+s32 CourseIntroScreen::AdvanceOnExecute() {
+    if (OS_GetTick() - mStartTick > 0xee8f6) {
         func_020131fc(3, mUnk_08);
     }
     return 1;

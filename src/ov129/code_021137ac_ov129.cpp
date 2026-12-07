@@ -445,8 +445,7 @@ s32 UnkStruct_0211baac::TryContinueFrameStart() {
     s32 v3 = 0;
     for (s32 i = 0; i < 4; i++) {
         if ((data_02088854[i] & 2) != 0 && mSwipeFinished[i] != 0) {
-            if (mSwipeStartPos[i].x < 24 && mTouchPos[i].x < 24 ||
-                mSwipeStartPos[i].x > 232 && mTouchPos[i].x > 232) {
+            if (mSwipeStartPos[i].x < 24 && mTouchPos[i].x < 24 || mSwipeStartPos[i].x > 232 && mTouchPos[i].x > 232) {
                 func_ov130_021232bc(9);
             } else {
                 TouchPoint startPoint;

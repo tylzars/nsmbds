@@ -491,7 +491,7 @@ BOOL Bosspuku::AdvanceDiveThenRise(s32 a) {
             x.y = x.y - 0x8000;
             CreateWithStartValues(0x12e, 0, &x, 0, &h, 0);
             StartSoundId(0x173, &mPos);
-            func_ov054_021646e0(mPos.x, 3);
+            AddSurfaceRipple(mPos.x, 3);
             SetCurrentFunc(func_ov018_0212f900_inline10(), 0);
             return 1;
         }
@@ -565,7 +565,7 @@ BOOL Bosspuku::AdvanceJumpArc(s32 a) {
                 x.y = x.y - 0x8000;
                 CreateWithStartValues(0x12e, 0, &x, 0, &h, 0);
                 StartSoundId(0x173, &mPos);
-                func_ov054_021646e0(mPos.x, 3);
+                AddSurfaceRipple(mPos.x, 3);
                 mVelocity.x = gBosspukuMoveVelocityByLevel[mDamage / 30][mFacing];
                 mVelocity.y = -0x1800;
                 mGiantContactHandled = 0;
@@ -728,7 +728,7 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
                     x.y = x.y - 0x8000;
                     CreateWithStartValues(0x12e, 0, &x, 0, &h, 0);
                     StartSoundId(0x173, &mPos);
-                    func_ov054_021646e0(mPos.x, 3);
+                    AddSurfaceRipple(mPos.x, 3);
                     Vector y(mPos);
                     CreateWithStartValues(0x5d, 0, &y, 0, 0, 0);
                     mDefeatStep = 3;

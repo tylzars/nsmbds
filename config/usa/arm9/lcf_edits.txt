@@ -4509,7 +4509,7 @@ alias data_020802e1 data_020802e0 1
 alias data_020802e2 data_020802e0 2
 alias data_020802e3 data_020802e0 3
 alias data_ov054_0216e310 _ZTV10ValueGauge 8
-alias data_ov054_021702c8 _ZTV18UnkStruct_021702c8 8
+alias data_ov054_021702c8 _ZTV7Surface 8
 alias data_ov054_02171070 _ZTV5Block 8
 alias data_ov000_020c9fbc _ZTV18UnkStruct_020bdcc8 8
 alias data_ov000_020ca12c _ZTV18UnkStruct_020c0e18 8

@@ -126,7 +126,7 @@ BOOL Bakudan::func_ov035_021434ac(s32 a) {
                 b.z = v2;
                 func_020221fc(b);
                 StartSoundId(0x173, &mPos);
-                func_ov054_021646e0(mPos.x, 1);
+                AddSurfaceRipple(mPos.x, 1);
                 mUnk_4cd = 1;
             } else if (mUnk_4cd == 1) {
                 s32 t = mPos.y;

@@ -256,9 +256,9 @@ void ITestKui::AdvanceMotion() {
     if (atOrBelowLimit != 0) {
         CreateEmitterAt(0x110, &v8);
         CreateEmitterAt(0x111, &v8);
-        func_ov054_021646e0(mPos.x, 3);
+        AddSurfaceRipple(mPos.x, 3);
     } else {
-        func_ov054_021646e0(mPos.x, 2);
+        AddSurfaceRipple(mPos.x, 2);
     }
     mAtOrBelowLimit = atOrBelowLimit;
 }

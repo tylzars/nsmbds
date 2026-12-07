@@ -120,7 +120,7 @@ void WYougan::AdvanceCurrentFuncOrDefault() {
 s32 WYougan::GetFreeSlotIndex() {
     s32 i;
     for (i = 0; i < 10; i++) {
-        if ((u16) (mPresentMask & (u16) (1 << i)) == 0 && (u16) (mUnk_d54 & (u16) (1 << i)) == 0) {
+        if ((u16) (mPresentMask & (u16) (1 << i)) == 0 && (u16) (mBlockedMask & (u16) (1 << i)) == 0) {
             return i;
         }
     }
@@ -191,7 +191,7 @@ BOOL WYougan::func_ov054_0216400c() {
                 }
                 mSlotScales[i].mY = mSlotScales[i].mX;
                 mHiddenMask &= (u16) ~(1 << i);
-                if (mSlotPositions[i].mY - 0x20000 > -gViewTop[mUnk_d5b]) {
+                if (mSlotPositions[i].mY - 0x20000 > -gViewTop[mViewSlot]) {
                     mHiddenMask |= (u16) (1 << i);
                 }
             }
@@ -219,7 +219,7 @@ BOOL WYougan::func_ov054_02163f5c() {
 }
 
 void WYougan::SetupSlotAtOffset(s32 a) {
-    SlotPlayer *v1 = GetObjectBySlot(mUnk_d5b);
+    SlotPlayer *v1 = GetObjectBySlot(mViewSlot);
     s32 v2;
     s32 b;
     if (gSlotKinds[mKindIndex * 10 + a] != 0) {
@@ -233,12 +233,12 @@ void WYougan::SetupSlotAtOffset(s32 a) {
         v2 = 0x8000;
     }
     u16 v8 = gSlotOffsetX[mOffsetIndex * 10 + a];
-    b = gViewLeft[mUnk_d5b];
+    b = gViewLeft[mViewSlot];
     mSlotPositions[a].mX = b + (v1->mVelocity.x << 5) + (v8 << 12);
-    mSlotPositions[a].mY = v2 - gViewTop[mUnk_d5b];
+    mSlotPositions[a].mY = v2 - gViewTop[mViewSlot];
     ReactiveObject *v3 = (ReactiveObject *) FindNextObjectOfKind(0x24, 0);
     if (v3 != 0 && mContainingRectId == v3->mContainingRectId && mSlotPositions[a].mX > v3->mPos.x - 0x20000) {
-        mUnk_d54 |= (u16) (1 << a);
+        mBlockedMask |= (u16) (1 << a);
         return;
     }
     mSlotVelocities[a].mX = 0;
@@ -261,18 +261,18 @@ void WYougan::SetupSlotAtOffset(s32 a) {
     mContactMask &= (u16) (~(1 << a));
     mPresentMask |= (u16) (1 << a);
     mHiddenMask &= (u16) (~(1 << a));
-    mUnk_48c[a].SetupCollider(this, &data_ov054_0216c278, 0);
-    mUnk_48c[a].AddToColliderList();
+    mSlotColliders[a].SetupCollider(this, &data_ov054_0216c278, 0);
+    mSlotColliders[a].AddToColliderList();
     s32 v6 = mSlotPositions[a].mX - mPos.x;
     s32 v7 = mSlotPositions[a].mY - mPos.y;
-    mUnk_48c[a].mUnk_14.mOffsetX = v6;
-    mUnk_48c[a].mUnk_14.mOffsetY = v7;
+    mSlotColliders[a].mUnk_14.mOffsetX = v6;
+    mSlotColliders[a].mUnk_14.mOffsetY = v7;
     if ((u16) (mKindMask & (u16) (1 << a)) != 0) {
-        mUnk_48c[a].mUnk_14.mHalfWidth = 0x8000;
-        mUnk_48c[a].mUnk_14.mHalfHeight = 0x8000;
+        mSlotColliders[a].mUnk_14.mHalfWidth = 0x8000;
+        mSlotColliders[a].mUnk_14.mHalfHeight = 0x8000;
     } else {
-        mUnk_48c[a].mUnk_14.mHalfWidth = 0x4000;
-        mUnk_48c[a].mUnk_14.mHalfHeight = 0x4000;
+        mSlotColliders[a].mUnk_14.mHalfWidth = 0x4000;
+        mSlotColliders[a].mUnk_14.mHalfHeight = 0x4000;
     }
 }
 
@@ -282,7 +282,7 @@ BOOL WYougan::func_ov054_021636f0() {
     u16 v4;
     if (mCurrentFuncStep == 0) {
         mTimer = 0;
-        mUnk_d54 = 0;
+        mBlockedMask = 0;
         mKindMask = 0;
         mUnk_d57 = (((AdvanceRandomAndSetCaller() & 0x7fff) << 2) >> 15) + 7;
         mOffsetIndex = ((AdvanceRandomAndSetCaller() & 0x7fff) * 6) >> 15;
@@ -311,7 +311,7 @@ BOOL WYougan::func_ov054_021636f0() {
             if ((u16) (mPresentMask & v4) != 0) {
                 if ((u16) (mContactMask & v4) != 0) {
                     func_ov054_02162c44(i);
-                    mUnk_48c[i].RemoveFromColliderList();
+                    mSlotColliders[i].RemoveFromColliderList();
                     mPresentMask &= (u16) ~(1 << i);
                     mHiddenMask |= (u16) (1 << i);
                     if (mHiddenMask == 0xffff) {
@@ -352,7 +352,7 @@ BOOL WYougan::func_ov054_021636f0() {
                             if ((v6 & 0x10000000) == 0) {
                                 StartSoundId(0x42, &v1);
                             }
-                            mUnk_48c[i].RemoveFromColliderList();
+                            mSlotColliders[i].RemoveFromColliderList();
                             mPresentMask &= (u16) ~(1 << i);
                             mHiddenMask |= (u16) (1 << i);
                             if (mHiddenMask == 0xffff) {
@@ -369,12 +369,12 @@ BOOL WYougan::func_ov054_021636f0() {
                     mSlotAngles[i].mAngleZ += 0x700;
                     s32 v7 = mSlotPositions[i].mY - mPos.y;
                     s32 v8 = mSlotPositions[i].mX - mPos.x;
-                    mUnk_48c[i].mUnk_14.mOffsetX = v8;
-                    mUnk_48c[i].mUnk_14.mOffsetY = v7;
+                    mSlotColliders[i].mUnk_14.mOffsetX = v8;
+                    mSlotColliders[i].mUnk_14.mOffsetY = v7;
                     if ((u16) (mHiddenMask & v4) == 0) {
-                        if (mSlotPositions[i].mY < -0x20000 - (gViewTop[mUnk_d5b] + gViewWidth[mUnk_d5b])) {
+                        if (mSlotPositions[i].mY < -0x20000 - (gViewTop[mViewSlot] + gViewWidth[mViewSlot])) {
                             mHiddenMask |= (u16) (1 << i);
-                            mUnk_48c[i].RemoveFromColliderList();
+                            mSlotColliders[i].RemoveFromColliderList();
                         }
                     }
                 }
@@ -445,7 +445,7 @@ s32 WYougan::TryInitOnCreate() {
     }
     func_0205a2d8(mWYouganNsbmd.mUnk_58, 1, 0x80);
     func_0205a2d8(mWYouganNsbmd.mUnk_58, 1, 0x400);
-    mUnk_d5b = FindNearestSlotObject(0, 0)->mOwnerSlot;
+    mViewSlot = FindNearestSlotObject(0, 0)->mOwnerSlot;
     v1.mX = data_ov000_020caf18[v3].mUnk_08;
     v1.mY = data_ov000_020caf38[v3].mUnk_08;
     v2.mX = data_ov000_020caf18[v3].mUnk_0c;
@@ -509,7 +509,7 @@ void WYougan::NotifyEndRequested() {}
 s32 WYougan::Release() {
     s32 i;
     for (i = 0; i < 10; i++) {
-        mUnk_48c[i].RemoveFromColliderList();
+        mSlotColliders[i].RemoveFromColliderList();
     }
     return 1;
 }
@@ -532,7 +532,7 @@ void WYougan::RequestEndOnEvent(ReactiveObject *a) {
     for (i = 0; i < 10; i++) {
         if ((u16) (mPresentMask & (u16) (1 << i)) != 0 && (u16) (mHiddenMask & (u16) (1 << i)) == 0) {
             func_ov054_02162c44(i);
-            mUnk_48c[i].RemoveFromColliderList();
+            mSlotColliders[i].RemoveFromColliderList();
             mHiddenMask |= (u16) (1 << i);
             mPresentMask &= (u16) ~(1 << i);
         }
@@ -566,7 +566,7 @@ void WYougan::func_ov054_02162c44(s32 a) {
 s32 WYougan::GetColliderSlotIndex(Collider *a) {
     s32 i;
     for (i = 0; i < 10; i++) {
-        if ((u16) (mPresentMask & (u16) (1 << i)) != 0 && a == &mUnk_48c[i]) {
+        if ((u16) (mPresentMask & (u16) (1 << i)) != 0 && a == &mSlotColliders[i]) {
             return i;
         }
     }

@@ -11,7 +11,7 @@ struct Unk0216c390 {
 
 extern const Unk0216c390 data_ov054_0216c390[6];
 
-extern ProcessKindRecord data_ov054_02170290;
-extern ProcessKindRecord data_ov054_0217029c;
-extern ProcessKindRecord data_ov054_021702a8;
-extern ProcessKindRecord data_ov054_021702b4;
+extern ProcessKindRecord gQuadSurfaceRecord;
+extern ProcessKindRecord gPoisonSurfaceRecord;
+extern ProcessKindRecord gWaterSurfaceRecord;
+extern ProcessKindRecord gLavaSurfaceRecord;

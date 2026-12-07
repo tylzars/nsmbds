@@ -11,7 +11,7 @@ struct PowerRecord;
 
 class Vector;
 class SlotPlayer;
-class UnkStruct_02170528;
+class Tobira;
 
 // Bit of SlotPlayer.mUnk_778, set from the dive after the ground pound flip until landing.
 #define PLAYER_FLAG_GROUND_POUND_DIVE 0x800000
@@ -204,8 +204,8 @@ public:
     /* 7c1 */ u8 mUnk_7c1;
     /* 7c2 */ u8 mUnk_7c2;
     /* 7c3 */ u8 pad_7c3;
-    /* 7c4 */ UnkStruct_02170528 *mFirstTobira;
-    /* 7c8 */ UnkStruct_02170528 *mSecondTobira;
+    /* 7c4 */ Tobira *mFirstTobira;
+    /* 7c8 */ Tobira *mSecondTobira;
     /* 7cc */ const s32 *mUnk_7cc;
     /* 7d0 */ const s32 *mUnk_7d0;
     /* 7d4 */ u32 mUnk_7d4;

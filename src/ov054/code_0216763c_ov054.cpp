@@ -4,21 +4,21 @@
 #include "autoload_2/code_0204c568.h"
 #include "main/code_0200ce10.h"
 
-BoundsRecord data_ov054_02170688 = {-0x10000, 0x10000, 0x10000, 0x8000, NULL, NULL, NULL};
+BoundsRecord gFallingPlatformBoundsRecord = {-0x10000, 0x10000, 0x10000, 0x8000, NULL, NULL, NULL};
 
-ProcessKindRecord data_ov054_0217067c = {{func_ov054_02167abc, 0x48, 0x54}, 0};
+ProcessKindRecord gFallingPlatformRecord = {{CreateFallingPlatform, 0x48, 0x54}, 0};
 
 inline Vector::Vector() {}
 
-Unk021706acFn data_ov054_02172624 = &UnkStruct_021706ac::func_ov054_02167900;
+Unk021706acFn gFallingPlatformDefaultFuncEntry = &FallingPlatform::AdvanceJitterThenFall;
 
-inline UnkStruct_021706ac::~UnkStruct_021706ac() {}
+inline FallingPlatform::~FallingPlatform() {}
 
-Process *func_ov054_02167abc(void) {
-    return new UnkStruct_021706ac;
+Process *CreateFallingPlatform(void) {
+    return new FallingPlatform;
 }
 
-BOOL UnkStruct_021706ac::SetCurrentFunc(Unk021706acFn *a) {
+BOOL FallingPlatform::SetCurrentFunc(Unk021706acFn *a) {
     if (mCurrentFuncEntry != a) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -31,30 +31,30 @@ BOOL UnkStruct_021706ac::SetCurrentFunc(Unk021706acFn *a) {
     return 1;
 }
 
-void UnkStruct_021706ac::AdvanceCurrentFuncOrDefault() {
+void FallingPlatform::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == 0) {
-        SetCurrentFunc(&data_ov054_02172624);
+        SetCurrentFunc(&gFallingPlatformDefaultFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
-BOOL UnkStruct_021706ac::func_ov054_02167900() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        mUnk_474 = 0;
-        mUnk_478 = 11;
-    } else if (v1 != -1) {
+BOOL FallingPlatform::AdvanceJitterThenFall() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mOffsetX = 0;
+        mFallTimer = 11;
+    } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        u16 v2 = mUnk_478;
-        if (v2 != 0) {
-            if (v2 == 1) {
+        u16 timer = mFallTimer;
+        if (timer != 0) {
+            if (timer == 1) {
                 mVerticalAcceleration = -0x300;
-                mUnk_474 = 0;
+                mOffsetX = 0;
             } else if (mVerticalAcceleration == 0) {
                 if ((data_02088bd8 & 2) != 0) {
-                    mUnk_474 ^= 0x1000;
+                    mOffsetX ^= 0x1000;
                 }
             }
         } else {
@@ -67,7 +67,7 @@ BOOL UnkStruct_021706ac::func_ov054_02167900() {
     return 1;
 }
 
-s32 UnkStruct_021706ac::TryInitOnCreate() {
+s32 FallingPlatform::TryInitOnCreate() {
     mPos.x += 0x10000;
     mPos.y -= 0x10000;
     mPrevPos.x = mPos.x;
@@ -76,12 +76,12 @@ s32 UnkStruct_021706ac::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mUnk_464.x = mScale.x;
-    mUnk_464.y = mScale.y;
-    mUnk_464.z = mScale.z;
-    mUnk_3f8.InitFromRecord(this, &data_ov054_02170688, 0, 0, &mUnk_464);
-    mUnk_3f8.mScanFlags = 0xc0;
-    mUnk_3f8.AddToList();
+    mBoundsScale.x = mScale.x;
+    mBoundsScale.y = mScale.y;
+    mBoundsScale.z = mScale.z;
+    mBounds.InitFromRecord(this, &gFallingPlatformBoundsRecord, 0, 0, &mBoundsScale);
+    mBounds.mScanFlags = 0xc0;
+    mBounds.AddToList();
     mEndBoundsSize.mX = 0x20;
     mEndBoundsSize.mY = 0x10;
     mBoundsOffset.mX = 0;
@@ -97,29 +97,29 @@ s32 UnkStruct_021706ac::TryInitOnCreate() {
     mVerticalAcceleration = 0;
     mUnk_47c[0] = -1;
     mUnk_47c[1] = -1;
-    SetCurrentFunc(&data_ov054_02172624);
-    UnkStruct_021706ac::DrawObject();
+    SetCurrentFunc(&gFallingPlatformDefaultFuncEntry);
+    FallingPlatform::DrawObject();
     return 1;
 }
 
-BOOL UnkStruct_021706ac::AdvanceNormalState() {
-    if (mUnk_478 != 0) {
-        mUnk_478 -= 1;
+BOOL FallingPlatform::AdvanceNormalState() {
+    if (mFallTimer != 0) {
+        mFallTimer -= 1;
     }
     AdvanceCurrentFuncOrDefault();
-    mUnk_3f8.RefreshBounds();
+    mBounds.RefreshBounds();
     mUnk_47c[0] = -1;
     mUnk_47c[1] = -1;
     RequestEndIfOutOfBounds(0);
     return 1;
 }
 
-s32 UnkStruct_021706ac::DrawObject() {
-    AddMainOamEntriesScrolled(data_ov054_0216f70c, mPos.x + mUnk_474, mPos.y + 0x10000, 0x10, 0, 0, 0, 0, 0, 0);
+s32 FallingPlatform::DrawObject() {
+    AddMainOamEntriesScrolled(data_ov054_0216f70c, mPos.x + mOffsetX, mPos.y + 0x10000, 0x10, 0, 0, 0, 0, 0, 0);
     return 1;
 }
 
-s32 UnkStruct_021706ac::Release() {
-    mUnk_3f8.RemoveFromList();
+s32 FallingPlatform::Release() {
+    mBounds.RemoveFromList();
     return 1;
 }

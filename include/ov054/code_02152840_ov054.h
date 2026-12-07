@@ -14,19 +14,19 @@ class Process;
 struct ProcessKind;
 struct ProcessKindRecord;
 
-class UnkStruct_0216ccd8 : public UnkStruct_020137b8 {
+class CourseIntroScreen : public UnkStruct_020137b8 {
 public:
-    UnkStruct_0216ccd8();
-    virtual ~UnkStruct_0216ccd8();
+    CourseIntroScreen();
+    virtual ~CourseIntroScreen();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
-    void func_ov054_0215f0c4();
+    void LoadCourseFiles();
 
-    /* 64 */ u64 mUnk_64;
-    /* 6c */ void *mUnk_6c;
+    /* 64 */ u64 mStartTick;
+    /* 6c */ void *mLayoutFileCopy;
 };
 
 class ObjE3Ring;
@@ -61,39 +61,39 @@ public:
     /* 4eb */ s8 mCurrentFuncStep;
 };
 
-class UnkStruct_0216cef8;
-typedef BOOL (UnkStruct_0216cef8::*Unk0216cef8Fn)();
+class SeriesCoin;
+typedef BOOL (SeriesCoin::*Unk0216cef8Fn)();
 
-class UnkStruct_0216cef8 : public ModelObject {
+class SeriesCoin : public ModelObject {
 public:
-    UnkStruct_0216cef8() {}
-    virtual ~UnkStruct_0216cef8();
+    SeriesCoin() {}
+    virtual ~SeriesCoin();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual BOOL AdvanceNormalState();
-    BOOL func_ov054_02153db4();
-    BOOL func_ov054_02153ff8();
-    BOOL func_ov054_02154090();
-    void func_ov054_0215410c();
-    BOOL func_ov054_02154208();
+    BOOL AdvanceJumpAndPulse();
+    BOOL AdvanceCollectUntilFlagClear();
+    BOOL AdvanceUntilFlagSet();
+    void CreateContentByPower();
+    BOOL TryCollectOnContact();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0216cef8Fn *b);
 
     /* 4a0 */ Unk0216cef8Fn *mCurrentFuncEntry;
-    /* 4a4 */ Bounds mUnk_4a4;
-    /* 510 */ PlaneVector mUnk_510;
-    /* 51c */ u32 mUnk_51c;
-    /* 520 */ u32 mUnk_520;
-    /* 524 */ u16 mUnk_524;
-    /* 526 */ u16 mUnk_526;
-    /* 528 */ u16 mUnk_528;
-    /* 52a */ u16 mUnk_52a;
-    /* 52c */ u16 mUnk_52c;
-    /* 52e */ u16 mUnk_52e;
-    /* 530 */ u16 mUnk_530;
-    /* 532 */ u8 mUnk_532;
-    /* 533 */ u8 mUnk_533;
+    /* 4a4 */ Bounds mBounds;
+    /* 510 */ PlaneVector mDrawScale;
+    /* 51c */ u32 mSeriesIndex;
+    /* 520 */ u32 mParameter;
+    /* 524 */ u16 mStep;
+    /* 526 */ u16 mTimer;
+    /* 528 */ u16 mIsEnabled;
+    /* 52a */ u16 mSeriesCount;
+    /* 52c */ u16 mSequenceTimer;
+    /* 52e */ u16 mSequenceIndex;
+    /* 530 */ u16 mImageIndex;
+    /* 532 */ u8 mIsShrinking;
+    /* 533 */ u8 mPulseCount;
     /* 534 */ s8 mCurrentFuncStep;
     /* 535 */ u8 pad_535[3];
 };
@@ -107,28 +107,28 @@ struct Unk0216efe4 {
     /* 0e */ u8 pad_0e[0x2a];
 };
 
-extern OamSourceEntry *data_ov054_0216cca8[];
+extern OamSourceEntry *gDigitEntries[];
 extern void *data_ov054_0216cd20[];
 extern void *data_ov054_0216cd24[];
-extern BoundsRecord data_ov054_0216ced4;
+extern BoundsRecord gSeriesCoinBoundsRecord;
 extern u16 data_ov054_02171720[];
 extern u16 data_ov054_02171724[];
-extern Unk0216cef8Fn data_ov054_02171728;
-extern Unk0216cef8Fn data_ov054_02171730;
-extern Unk0216cef8Fn data_ov054_02171738;
+extern Unk0216cef8Fn gSeriesCoinUntilFlagSetFuncEntry;
+extern Unk0216cef8Fn gSeriesCoinJumpAndPulseFuncEntry;
+extern Unk0216cef8Fn gSeriesCoinDefaultFuncEntry;
 
 BOOL LoadObjE3RingFiles(void);
 Process *func_ov054_02153954(void);
-void func_ov054_02152ec4(UnkStruct_0216ccd8 *a);
-Process *func_ov054_02152e9c(void);
+void RunCourseLoadThread(CourseIntroScreen *a);
+Process *CreateCourseIntroScreen(void);
 
 void func_ov054_0215e444(void);
-Process *func_ov054_021543ec(void);
-void func_ov054_0215eea0(u32 a);
+Process *CreateSeriesCoin(void);
+void SetupCourseEntries(u32 a);
 
-extern const u16 data_ov054_0216bfb0[4];
-extern const u32 data_ov054_0216bfb8[3];
+extern const u16 gSeriesCoinImageSequence[4];
+extern const u32 gSeriesCoinContentKinds[3];
 
-extern ProcessKind data_ov054_0216cca0;
+extern ProcessKind gCourseIntroScreenKind;
 extern ProcessKindRecord data_ov054_0216cd90;
-extern ProcessKindRecord data_ov054_0216cec8;
+extern ProcessKindRecord gSeriesCoinRecord;
