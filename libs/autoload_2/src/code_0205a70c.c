@@ -3,10 +3,10 @@
 #include "code_01ffaa50.h"
 #include "code_02055adc.h"
 
-void getScaleData_(s32 *out, s32 frame, Unk0205a744P *desc, u8 *jntAnm) {
+void getScaleData_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *jntAnm) {
     u32 i = frame >> 12;
-    u8 *p = jntAnm + desc->mUnk_04;
-    u32 fl = desc->mUnk_00;
+    u8 *p = (u8 *) jntAnm + desc[1];
+    u32 fl = desc[0];
     Unk0205aa80W *q = (Unk0205aa80W *)p;
     Unk0205aa80H *h = (Unk0205aa80H *)p;
     u32 lim;
@@ -85,13 +85,13 @@ L2:
     }
 }
 
-void getScaleDataEx_(s32 *out, s32 frame, Unk0205a744P *desc, NNSG3dResJntAnm *jntAnm) {
+void getScaleDataEx_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *jntAnm) {
     u32 n = jntAnm->mNumFrame - 1;
-    u8 *p = (u8 *) jntAnm + desc->mUnk_04;
-    Unk0205aa80W *q = (Unk0205aa80W *) p;
+    u8 *p = (u8 *) jntAnm + desc[1];
+    Unk0205aa80W *q = (Unk0205aa80W *)p;
     u32 i = frame >> 12;
-    Unk0205aa80H *h = (Unk0205aa80H *) p;
-    u32 fl = desc->mUnk_00;
+    Unk0205aa80H *h = (Unk0205aa80H *)p;
+    u32 fl = desc[0];
     u32 j;
     u32 lim;
     s32 f;
@@ -172,27 +172,27 @@ L3:
     out[1] = x1 * w + (f * (y1 - x1) >> 12) >> sh;
 }
 
-void getRotDataEx_(s32 *out, s32 frame, Unk0205a744P *desc, NNSG3dResJntAnm *jntAnm) {
+void getRotDataEx_(MtxFx33 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *jntAnm) {
     u32 i;
     u32 n;
-    u8 *p5;
-    u8 *p4;
+    const s16 *p5;
+    const s16 *p4;
     u32 fl;
     u32 j;
     u32 lim;
     s32 f;
     s32 w;
     u16 *p8;
-    s32 u[9];
-    s32 v[9];
+    MtxFx33 u;
+    MtxFx33 v;
     u32 t;
 
     i = frame >> 12;
     n = jntAnm->mNumFrame - 1;
-    p5 = (u8 *) jntAnm + jntAnm->mOfsRot3;
-    fl = desc->mUnk_00;
-    p4 = (u8 *) jntAnm + jntAnm->mOfsRot5;
-    p8 = OFFSET_PTR(u16, jntAnm, desc->mUnk_04);
+    p5 = OFFSET_PTR(const s16, jntAnm, jntAnm->mOfsRot3);
+    fl = desc[0];
+    p4 = OFFSET_PTR(const s16, jntAnm, jntAnm->mOfsRot5);
+    p8 = OFFSET_PTR(u16, jntAnm, desc[1]);
     if (i == n) {
         if (fl & 0xc0000000) {
             if (fl & 0x40000000) {
@@ -205,19 +205,19 @@ void getRotDataEx_(s32 *out, s32 frame, Unk0205a744P *desc, NNSG3dResJntAnm *jnt
             j = 0;
             goto L2;
         }
-        if (!getRotDataByIdx_((MtxFx33 *) out, (const s16 *) p5, (const s16 *) p4, p8[i])) {
+        if (!getRotDataByIdx_(out, p5, p4, p8[i])) {
             return;
         }
         {
-            s32 a5 = out[5];
-            s32 a0 = out[0];
-            s32 a2 = out[2];
-            s32 a3 = out[3];
-            s32 a1 = out[1];
-            s32 a4 = out[4];
-            out[6] = a1 * a5 - a2 * a4 >> 12;
-            out[7] = a2 * a3 - a0 * a5 >> 12;
-            out[8] = a0 * a4 - a1 * a3 >> 12;
+            s32 a5 = out->mElements[5];
+            s32 a0 = out->mElements[0];
+            s32 a2 = out->mElements[2];
+            s32 a3 = out->mElements[3];
+            s32 a1 = out->mElements[1];
+            s32 a4 = out->mElements[4];
+            out->mElements[6] = a1 * a5 - a2 * a4 >> 12;
+            out->mElements[7] = a2 * a3 - a0 * a5 >> 12;
+            out->mElements[8] = a0 * a4 - a1 * a3 >> 12;
         }
         return;
     }
@@ -254,43 +254,43 @@ L2:
     w = 1;
 L3:
     t = 0;
-    t |= getRotDataByIdx_((MtxFx33 *) u, (const s16 *) p5, (const s16 *) p4, p8[i]);
+    t |= getRotDataByIdx_(&u, p5, p4, p8[i]);
 
-    t |= getRotDataByIdx_((MtxFx33 *) v, (const s16 *) p5, (const s16 *) p4, p8[j]);
-    out[0] = u[0] * w + (f * (v[0] - u[0]) >> 12);
-    out[1] = u[1] * w + (f * (v[1] - u[1]) >> 12);
-    out[2] = u[2] * w + (f * (v[2] - u[2]) >> 12);
-    out[3] = u[3] * w + (f * (v[3] - u[3]) >> 12);
-    out[4] = u[4] * w + (f * (v[4] - u[4]) >> 12);
-    out[5] = u[5] * w + (f * (v[5] - u[5]) >> 12);
-    VEC_Normalize((const Vec3 *) out, (Vec3 *) out);
-    VEC_Normalize((const Vec3 *) (out + 3), (Vec3 *) (out + 3));
+    t |= getRotDataByIdx_(&v, p5, p4, p8[j]);
+    out->mElements[0] = u.mElements[0] * w + (f * (v.mElements[0] - u.mElements[0]) >> 12);
+    out->mElements[1] = u.mElements[1] * w + (f * (v.mElements[1] - u.mElements[1]) >> 12);
+    out->mElements[2] = u.mElements[2] * w + (f * (v.mElements[2] - u.mElements[2]) >> 12);
+    out->mElements[3] = u.mElements[3] * w + (f * (v.mElements[3] - u.mElements[3]) >> 12);
+    out->mElements[4] = u.mElements[4] * w + (f * (v.mElements[4] - u.mElements[4]) >> 12);
+    out->mElements[5] = u.mElements[5] * w + (f * (v.mElements[5] - u.mElements[5]) >> 12);
+    VEC_Normalize(&out->mRows[0], &out->mRows[0]);
+    VEC_Normalize(&out->mRows[1], &out->mRows[1]);
     switch (t) {
         case 0:
-            out[6] = u[6] * w + (f * (v[6] - u[6]) >> 12);
-            out[7] = u[7] * w + (f * (v[7] - u[7]) >> 12);
-            out[8] = u[8] * w + (f * (v[8] - u[8]) >> 12);
-            VEC_Normalize((const Vec3 *) (out + 6), (Vec3 *) (out + 6));
+            out->mElements[6] = u.mElements[6] * w + (f * (v.mElements[6] - u.mElements[6]) >> 12);
+            out->mElements[7] = u.mElements[7] * w + (f * (v.mElements[7] - u.mElements[7]) >> 12);
+            out->mElements[8] = u.mElements[8] * w + (f * (v.mElements[8] - u.mElements[8]) >> 12);
+            VEC_Normalize(&out->mRows[2], &out->mRows[2]);
             break;
 
         default: {
-            s32 a5 = out[5];
-            s32 a0 = out[0];
-            s32 a3 = out[3];
-            s32 a1 = out[1];
-            s32 a2 = out[2];
-            s32 a4 = out[4];
-            out[6] = a1 * a5 - a2 * a4 >> 12;
-            out[7] = a2 * a3 - a0 * a5 >> 12;
-            out[8] = a0 * a4 - a1 * a3 >> 12;
+            s32 a5 = out->mElements[5];
+            s32 a0 = out->mElements[0];
+            s32 a3 = out->mElements[3];
+            s32 a1 = out->mElements[1];
+            s32 a2 = out->mElements[2];
+            s32 a4 = out->mElements[4];
+            out->mElements[6] = a1 * a5 - a2 * a4 >> 12;
+            out->mElements[7] = a2 * a3 - a0 * a5 >> 12;
+            out->mElements[8] = a0 * a4 - a1 * a3 >> 12;
         } break;
     }
 }
 
 void *func_0205a70c(Unk0205a70c *a, u32 b) {
     Unk0205a70cB *p = OFFSET_PTR(Unk0205a70cB, a, *OFFSET_PTR(s32, a, a->mUnk_0c));
-    Unk0205a390E *d = OFFSET_PTR(Unk0205a390E, &p->mUnk_08, p->mUnk_08.mOfsEntry);
-    s32 *e = OFFSET_PTR(s32, (d + 1), d->mUnk_00 * b);
+    NNSG3dResDictEntryHeader *d = OFFSET_PTR(NNSG3dResDictEntryHeader, &p->mUnk_08, p->mUnk_08.mOfsEntry);
+    s32 *e = OFFSET_PTR(s32, d->mData, d->mSizeUnit * b);
 
     if (e != 0) {
         return (u8 *) p + *e;

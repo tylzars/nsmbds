@@ -34,7 +34,7 @@ typedef struct NNSG3dResMatData {
     /* 22 */ u16 mOrigHeight;
     /* 24 */ s32 mMagW;
     /* 28 */ s32 mMagH;
-    /* 2c */ u8 mTexMtxData[1]; // optional texture matrix words follow
+    /* 2c */ u32 mTexMtxData[1]; // optional texture matrix words follow
 } NNSG3dResMatData;
 
 void NNS_G3dMdlSetMdlFogEnableFlag(NNSG3dResMdl *mdl, u32 matId, s32 flag);

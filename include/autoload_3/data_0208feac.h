@@ -2,4 +2,4 @@
 
 #include "types.h"
 #include "code_01ff9010.h"
-extern Unk01ff91dc data_0208feb0[];
+extern NNSG3dMatAnmResult data_0208feb0[];

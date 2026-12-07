@@ -2,4 +2,4 @@
 #include "code_01ff8be0.h"
 
 NNSG3dRS *data_0208feac;
-Unk01ff91dc data_0208feb0[64];
+NNSG3dMatAnmResult data_0208feb0[64];

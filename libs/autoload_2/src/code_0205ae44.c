@@ -3,31 +3,33 @@
 #include "code_02055adc.h"
 #include "code_0205b2e4.h"
 #include "code_01ffaa50.h"
+#include "code_0205a050.h"
 
 extern NNSG3dRS *data_0208feac;
 
 void getMdlScale_(NNSG3dJntAnmResult *out) {
     NNSG3dRS *rs;
     NNSG3dResDict *nodeInfo;
-    u8 *table;
+    NNSG3dResDictEntryHeader *table;
     NNSG3dResNodeData *node;
-    u8 *p;
+    s16 *p;
     u8 *c;
 
     rs = data_0208feac;
     nodeInfo = rs->mResNodeInfo;
     c = rs->mC;
-    table = (u8 *) nodeInfo + nodeInfo->mOfsEntry;
-    node = OFFSET_PTR(NNSG3dResNodeData, nodeInfo, *(u32 *) (table + *(u16 *) table * c[1] + 4));
-    p = (u8 *) node->mTransRotData;
+    table = OFFSET_PTR(NNSG3dResDictEntryHeader, nodeInfo, nodeInfo->mOfsEntry);
+    node = OFFSET_PTR(NNSG3dResNodeData, nodeInfo,
+                      OFFSET_PTR(NNSG3dResDictEntryHeader, table, table->mSizeUnit * c[1])->mUnk_04);
+    p = node->mTransRotData;
     if (!(node->mFlag & 1)) {
-        p += 12;
+        p += 6;
     }
     if (!(node->mFlag & 2)) {
         if (node->mFlag & 8) {
-            p += 4;
+            p += 2;
         } else {
-            p += 16;
+            p += 8;
         }
     }
     rs->mFuncJntScale(out, p, c, node->mFlag);
@@ -37,7 +39,7 @@ void getMdlRot_(NNSG3dJntAnmResult *out) {
     NNSG3dRS *rs;
     u32 k;
     NNSG3dResDict *nodeInfo;
-    u8 *table;
+    NNSG3dResDictEntryHeader *table;
     NNSG3dResNodeData *node;
     s16 *p;
     s32 x;
@@ -45,8 +47,9 @@ void getMdlRot_(NNSG3dJntAnmResult *out) {
 
     rs = data_0208feac;
     nodeInfo = rs->mResNodeInfo;
-    table = (u8 *) nodeInfo + nodeInfo->mOfsEntry;
-    node = OFFSET_PTR(NNSG3dResNodeData, nodeInfo, *(u32 *) (table + *(u16 *) table * rs->mC[1] + 4));
+    table = OFFSET_PTR(NNSG3dResDictEntryHeader, nodeInfo, nodeInfo->mOfsEntry);
+    node = OFFSET_PTR(NNSG3dResNodeData, nodeInfo,
+                      OFFSET_PTR(NNSG3dResDictEntryHeader, table, table->mSizeUnit * rs->mC[1])->mUnk_04);
     p = node->mTransRotData;
     if (!(node->mFlag & 1)) {
         p += 6;
@@ -78,12 +81,12 @@ void getMdlRot_(NNSG3dJntAnmResult *out) {
     }
 }
 
-static inline s16 func_0205afb4_inline(const u8 *p, u32 k) {
-    return *((volatile s16 *) (&((s16 *) p)[k]));
+static inline s16 func_0205afb4_inline(const Unk0205afb4 *p, u32 k) {
+    return *((volatile s16 *) &p->mUnk_00_s16[k]);
 }
 
-void getTransData_(s32 *out, s32 frame, const u32 *desc, const Unk01ffad7c *jntAnm) {
-    const u8 *p;
+void getTransData_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *jntAnm) {
+    const Unk0205afb4 *p;
     u32 f;
     u32 n;
     u32 i;
@@ -91,7 +94,7 @@ void getTransData_(s32 *out, s32 frame, const u32 *desc, const Unk01ffad7c *jntA
     u32 k;
     s64 e;
     i = frame >> 12;
-    p = (const u8 *) jntAnm + desc[1];
+    p = OFFSET_PTR(const Unk0205afb4, jntAnm, desc[1]);
     f = desc[0];
     if (f & 0xc0000000) {
         n = (f & 0x1fff0000) >> 16;
@@ -121,10 +124,10 @@ void getTransData_(s32 *out, s32 frame, const u32 *desc, const Unk01ffad7c *jntA
                     j = k + 1;
                 }
                 if (f & 0x20000000) {
-                    *out = func_0205afb4_inline(p, k) * 3 + ((s16 *) p)[j] >> 2;
+                    *out = func_0205afb4_inline(p, k) * 3 + p->mUnk_00_s16[j] >> 2;
                 } else {
-                    e = ((s32 *) p)[k];
-                    *out = (e << 1) + ((s32 *) p)[k] + ((s32 *) p)[j] >> 2;
+                    e = p->mUnk_00[k];
+                    *out = (e << 1) + p->mUnk_00[k] + p->mUnk_00[j] >> 2;
                 }
                 return;
             }
@@ -136,22 +139,22 @@ void getTransData_(s32 *out, s32 frame, const u32 *desc, const Unk01ffad7c *jntA
     goto plain;
 avg:
     if (f & 0x20000000) {
-        *out = ((s16 *) p)[k] + (&((s16 *) p)[k])[1] >> 1;
+        *out = p->mUnk_00_s16[k] + (&p->mUnk_00_s16[k])[1] >> 1;
     } else {
-        *out = (((s32 *) p)[k] >> 1) + ((&((s32 *) p)[k])[1] >> 1);
+        *out = (p->mUnk_00[k] >> 1) + ((&p->mUnk_00[k])[1] >> 1);
     }
 
     return;
 plain:
     if (f & 0x20000000) {
-        *out = ((s16 *) p)[i];
+        *out = p->mUnk_00_s16[i];
     } else {
-        *out = ((s32 *) p)[i];
+        *out = p->mUnk_00[i];
     }
 }
 
-void getTransDataEx_(s32 *out, s32 frame, const u32 *desc, const Unk01ffad7c *jntAnm) {
-    const u8 *p;
+void getTransDataEx_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *jntAnm) {
+    const Unk0205afb4 *p;
     s32 w;
     u32 f;
     u32 n;
@@ -162,10 +165,10 @@ void getTransDataEx_(s32 *out, s32 frame, const u32 *desc, const Unk01ffad7c *jn
     s32 v;
     s32 e;
     s32 g;
-    p = (const u8 *) jntAnm + desc[1];
+    p = OFFSET_PTR(const Unk0205afb4, jntAnm, desc[1]);
     f = desc[0];
     i = frame >> 12;
-    if (i == jntAnm->mUnk_04 - 1) {
+    if (i == jntAnm->mNumFrame - 1) {
         if (f & 0xc0000000) {
             if (f & 0x40000000) {
                 i = (i & 1) + (i >> 1);
@@ -173,20 +176,20 @@ void getTransDataEx_(s32 *out, s32 frame, const u32 *desc, const Unk01ffad7c *jn
                 i = (i & 3) + (i >> 2);
             }
         }
-        if (jntAnm->mUnk_08 & 2) {
+        if (jntAnm->mFlag & 2) {
             x = frame & 0xfff;
             if (f & 0x20000000) {
-                g = ((s16 *) p)[i];
-                e = ((s16 *) p)[0];
+                g = p->mUnk_00_s16[i];
+                e = p->mUnk_00_s16[0];
             } else {
-                g = ((s32 *) p)[i];
-                e = ((s32 *) p)[0];
+                g = p->mUnk_00[i];
+                e = p->mUnk_00[0];
             }
             *out = g + (x * (e - g) >> 12);
         } else if (f & 0x20000000) {
-            *out = ((s16 *) p)[i];
+            *out = p->mUnk_00_s16[i];
         } else {
-            *out = ((s32 *) p)[i];
+            *out = p->mUnk_00[i];
         }
         return;
     }
@@ -220,11 +223,11 @@ plain:
     s = 0;
 calc:
     if (f & 0x20000000) {
-        v = ((s16 *) p)[i];
-        w = (&((s16 *) p)[i])[1];
+        v = p->mUnk_00_s16[i];
+        w = (&p->mUnk_00_s16[i])[1];
     } else {
-        v = ((s32 *) p)[i];
-        w = (&((s32 *) p)[i])[1];
+        v = p->mUnk_00[i];
+        w = (&p->mUnk_00[i])[1];
     }
 
     *out = v * m + (x * (w - v) >> 12) >> s;

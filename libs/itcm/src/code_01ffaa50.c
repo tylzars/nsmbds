@@ -10,8 +10,8 @@
 extern NNSG3dRS *data_0208feac;
 
 s32 FX_Div(s32 numer, s32 denom);
-void getTransDataEx_(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d);
-void getTransData_(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d);
+void getTransDataEx_(s32 *a, s32 b, const u32 *c, const NNSG3dResJntAnm *d);
+void getTransData_(s32 *a, s32 b, const u32 *c, const NNSG3dResJntAnm *d);
 void getMdlRot_(NNSG3dJntAnmResult *a);
 void getMdlScale_(NNSG3dJntAnmResult *out);
 
@@ -34,7 +34,7 @@ static inline void func_01ffb2f4_inline(MtxFx33 *a) {
     a->mElements[8] = (g * d - c * f) >> 12;
 }
 
-void getRotData_(MtxFx33 *out, s32 frame, const u32 *desc, const Unk01ffad7c *jntAnm) {
+void getRotData_(MtxFx33 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *jntAnm) {
     MtxFx33 x;
     MtxFx33 y;
     const s16 *k;
@@ -48,8 +48,8 @@ void getRotData_(MtxFx33 *out, s32 frame, const u32 *desc, const Unk01ffad7c *jn
     u32 j;
 
     f = frame >> 12;
-    k = OFFSET_PTR(const s16, jntAnm, jntAnm->mUnk_0c);
-    l = OFFSET_PTR(const s16, jntAnm, jntAnm->mUnk_10);
+    k = OFFSET_PTR(const s16, jntAnm, jntAnm->mOfsRot3);
+    l = OFFSET_PTR(const s16, jntAnm, jntAnm->mOfsRot5);
     e = desc[0];
     m = OFFSET_PTR(const u16, jntAnm, desc[1]);
     if (e & 0xc0000000) {
@@ -196,21 +196,21 @@ BOOL getRotDataByIdx_(MtxFx33 *out, const s16 *rot3, const s16 *rot5, u32 info) 
     return 1;
 }
 
-BOOL getJntSRTAnmResult_(const Unk01ffad7c *jntAnm, u32 node, s32 frame, NNSG3dJntAnmResult *out) {
-    u32 g[6];
+BOOL getJntSRTAnmResult_(const NNSG3dResJntAnm *jntAnm, u32 node, s32 frame, NNSG3dJntAnmResult *out) {
+    s32 g[6];
     u32 e[6];
     u32 t;
     u32 f;
     const u32 *p;
-    u8 *q;
+    const u32 *q;
     NNSG3dRS *r;
-    q = (u8 *) jntAnm + jntAnm->mUnk_14[node];
-    f = *((u32 *) q);
+    q = OFFSET_PTR(const u32, jntAnm, jntAnm->mUnk_14[node]);
+    f = q[0];
     if (f & 1) {
         out->mFlag = 7;
     } else {
-        p = (const u32 *) q + 1;
-        if (frame & 0xfff && jntAnm->mUnk_08 & 1) {
+        p = q + 1;
+        if (frame & 0xfff && jntAnm->mFlag & 1) {
             t = 1;
         } else {
             t = 0;
@@ -255,14 +255,14 @@ BOOL getJntSRTAnmResult_(const Unk01ffad7c *jntAnm, u32 node, s32 frame, NNSG3dJ
         if (!(f & 0xc0)) {
             if (!(f & 0x100)) {
                 if (t) {
-                    getRotDataEx_((s32 *) &out->mRot, frame, (Unk0205a744P *) p, (NNSG3dResJntAnm *) jntAnm);
+                    getRotDataEx_(&out->mRot, frame, p, jntAnm);
                 } else {
                     getRotData_(&out->mRot, frame, p, jntAnm);
                 }
                 p += 2;
             } else {
-                if (getRotDataByIdx_(&out->mRot, OFFSET_PTR(const s16, jntAnm, jntAnm->mUnk_0c),
-                                     OFFSET_PTR(const s16, jntAnm, jntAnm->mUnk_10), *p)) {
+                if (getRotDataByIdx_(&out->mRot, OFFSET_PTR(const s16, jntAnm, jntAnm->mOfsRot3),
+                                     OFFSET_PTR(const s16, jntAnm, jntAnm->mOfsRot5), *p)) {
                     s32 w5 = out->mRot.mElements[5];
                     s32 w0 = out->mRot.mElements[0];
                     s32 w3 = out->mRot.mElements[3];
@@ -283,9 +283,9 @@ BOOL getJntSRTAnmResult_(const Unk01ffad7c *jntAnm, u32 node, s32 frame, NNSG3dJ
         if (!(f & 0x600)) {
             if (!(f & 0x800)) {
                 if (t) {
-                    getScaleDataEx_((s32 *) &g[0], frame, (Unk0205a744P *) p, (NNSG3dResJntAnm *) jntAnm);
+                    getScaleDataEx_(&g[0], frame, p, jntAnm);
                 } else {
-                    getScaleData_((s32 *) &g[0], frame, (Unk0205a744P *) p, (u8 *) jntAnm);
+                    getScaleData_(&g[0], frame, p, jntAnm);
                 }
                 e[0] = g[0];
                 e[3] = g[1];
@@ -295,9 +295,9 @@ BOOL getJntSRTAnmResult_(const Unk01ffad7c *jntAnm, u32 node, s32 frame, NNSG3dJ
             }
             if (!(f & 0x1000)) {
                 if (t) {
-                    getScaleDataEx_((s32 *) &g[2], frame, (Unk0205a744P *) (p + 2), (NNSG3dResJntAnm *) jntAnm);
+                    getScaleDataEx_(&g[2], frame, p + 2, jntAnm);
                 } else {
-                    getScaleData_((s32 *) &g[2], frame, (Unk0205a744P *) (p + 2), (u8 *) jntAnm);
+                    getScaleData_(&g[2], frame, p + 2, jntAnm);
                 }
                 e[1] = g[2];
                 e[4] = g[3];
@@ -307,9 +307,9 @@ BOOL getJntSRTAnmResult_(const Unk01ffad7c *jntAnm, u32 node, s32 frame, NNSG3dJ
             }
             if (!(f & 0x2000)) {
                 if (t) {
-                    getScaleDataEx_((s32 *) &g[4], frame, (Unk0205a744P *) (p + 4), (NNSG3dResJntAnm *) jntAnm);
+                    getScaleDataEx_(&g[4], frame, p + 4, jntAnm);
                 } else {
-                    getScaleData_((s32 *) &g[4], frame, (Unk0205a744P *) (p + 4), (u8 *) jntAnm);
+                    getScaleData_(&g[4], frame, p + 4, jntAnm);
                 }
                 e[2] = g[4];
                 e[5] = g[5];
@@ -328,13 +328,13 @@ BOOL getJntSRTAnmResult_(const Unk01ffad7c *jntAnm, u32 node, s32 frame, NNSG3dJ
 }
 
 BOOL NNSi_G3dAnmCalcNsBca(NNSG3dJntAnmResult *pResult, NNSG3dAnmObj *pAnmObj, u32 dataIdx) {
-    const Unk01ffad7c *d;
+    const NNSG3dResJntAnm *d;
     s32 e;
     s32 f;
 
     d = pAnmObj->mResAnm;
     e = pAnmObj->mFrame;
-    f = d->mUnk_04 << 12;
+    f = d->mNumFrame << 12;
     if (e >= f) {
         e = f - 1;
     } else if (e < 0) {

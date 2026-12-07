@@ -488,20 +488,20 @@ gRequestLaunchVelocityY kind:data(any) addr:0x020b1c14
 gMaxFallVelocityY kind:data(any) addr:0x020b1c18
 gFallGravity kind:data(any) addr:0x020b1c1c
 gLaunchVelocityXPerPixel kind:data(any) addr:0x020b1c20
-@1755 kind:data(any) addr:0x020b1c24 local
-@1951 kind:data(any) addr:0x020b1c2c local
-@1954 kind:data(any) addr:0x020b1c34 local
-@1764 kind:data(any) addr:0x020b1c3c local
-@1773 kind:data(any) addr:0x020b1c44 local
-@2008 kind:data(any) addr:0x020b1c4c local
-@1789 kind:data(any) addr:0x020b1c54 local
-@1852 kind:data(any) addr:0x020b1c5c local
-@1673 kind:data(any) addr:0x020b1c64 local
-@1687 kind:data(any) addr:0x020b1c6c local
-@1698 kind:data(any) addr:0x020b1c74 local
-@1895 kind:data(any) addr:0x020b1c7c local
-@1710 kind:data(any) addr:0x020b1c84 local
-@1746 kind:data(any) addr:0x020b1c8c local
+@1760 kind:data(any) addr:0x020b1c24 local
+@1956 kind:data(any) addr:0x020b1c2c local
+@1959 kind:data(any) addr:0x020b1c34 local
+@1769 kind:data(any) addr:0x020b1c3c local
+@1778 kind:data(any) addr:0x020b1c44 local
+@2013 kind:data(any) addr:0x020b1c4c local
+@1794 kind:data(any) addr:0x020b1c54 local
+@1857 kind:data(any) addr:0x020b1c5c local
+@1678 kind:data(any) addr:0x020b1c64 local
+@1692 kind:data(any) addr:0x020b1c6c local
+@1703 kind:data(any) addr:0x020b1c74 local
+@1900 kind:data(any) addr:0x020b1c7c local
+@1715 kind:data(any) addr:0x020b1c84 local
+@1751 kind:data(any) addr:0x020b1c8c local
 gAnimationTable kind:data(any) addr:0x020b1c94
 _ZTV9Character kind:data(word[6]) addr:0x020b1ca0
 data_ov127_020b1ca8 kind:data(any) addr:0x020b1ca8
@@ -1306,13 +1306,13 @@ gStruggleAnimationFile kind:bss addr:0x020b87a4
 gModelFile kind:bss addr:0x020b87ac
 gJumpAnimationFile kind:bss addr:0x020b87b4
 gAlternateJumpAnimationFile kind:bss addr:0x020b87bc
-@1637 kind:bss addr:0x020b87c4 local
-@1638 kind:bss addr:0x020b87d0 local
-@1639 kind:bss addr:0x020b87dc local
-@1640 kind:bss addr:0x020b87e8 local
-@1641 kind:bss addr:0x020b87f4 local
-@1642 kind:bss addr:0x020b8800 local
-@1643 kind:bss addr:0x020b880c local
+@1642 kind:bss addr:0x020b87c4 local
+@1643 kind:bss addr:0x020b87d0 local
+@1644 kind:bss addr:0x020b87dc local
+@1645 kind:bss addr:0x020b87e8 local
+@1646 kind:bss addr:0x020b87f4 local
+@1647 kind:bss addr:0x020b8800 local
+@1648 kind:bss addr:0x020b880c local
 gFallOutCount kind:bss addr:0x020b8818
 gFallMarkerImages kind:bss addr:0x020b881c
 @3681 kind:bss addr:0x020b8820 local
