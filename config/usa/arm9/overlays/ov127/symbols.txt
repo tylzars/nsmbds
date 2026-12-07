@@ -331,12 +331,12 @@ gModelDrawScale kind:data(any) addr:0x020a854c
 gStartTable kind:data(any) addr:0x020a8558
 __sinit_code_020986e0_ov127.cpp kind:function(arm,size=0x14) addr:0x020a8774 local
 __sinit_code_0209a798_ov127.cpp kind:function(arm,size=0x7b8) addr:0x020a8788 local
-__sinit_ov127_020a8f40 kind:function(arm,size=0x64) addr:0x020a8f40
+__sinit_code_0209fd20_ov127.cpp kind:function(arm,size=0x64) addr:0x020a8f40 local
 __sinit_code_020a34c4_ov127.cpp kind:function(arm,size=0x12c) addr:0x020a8fa4 local
 __sinit_code_020a4bf4_ov127.cpp kind:function(arm,size=0x50) addr:0x020a90d0 local
 .p__sinit_code_020986e0_ov127.cpp kind:data(word) addr:0x020a9120 local
 .p__sinit_code_0209a798_ov127.cpp kind:data(word) addr:0x020a9124 local
-.p__sinit_ov127_020a8f40 kind:data(word) addr:0x020a9128
+.p__sinit_code_0209fd20_ov127.cpp kind:data(word) addr:0x020a9128 local
 .p__sinit_code_020a34c4_ov127.cpp kind:data(word) addr:0x020a912c local
 .p__sinit_code_020a4bf4_ov127.cpp kind:data(word) addr:0x020a9130 local
 data_ov127_020a9140 kind:data(any) addr:0x020a9140
@@ -1249,15 +1249,15 @@ _ZGVupDirection$1436 kind:bss addr:0x020b8610 local
 upDirection$1436 kind:bss(size=0x10) addr:0x020b8620 local
 gContactTargetCount kind:bss addr:0x020b8630
 gIsScorePopupEnabled kind:bss addr:0x020b8634
-_ZGVleftOffset\$1757 kind:bss addr:0x020b8638 local
-_ZGVrightOffset\$1659 kind:bss addr:0x020b863c local
+_ZGVleftOffset$1757 kind:bss addr:0x020b8638 local
+_ZGVrightOffset$1659 kind:bss addr:0x020b863c local
 gActiveFloaterCount kind:bss addr:0x020b8640
-_ZGVleftOffset\$1705 kind:bss addr:0x020b8644 local
-_ZGVrightOffset\$1761 kind:bss addr:0x020b8648 local
-_ZGVleftOffset\$1655 kind:bss addr:0x020b864c local
+_ZGVleftOffset$1705 kind:bss addr:0x020b8644 local
+_ZGVrightOffset$1761 kind:bss addr:0x020b8648 local
+_ZGVleftOffset$1655 kind:bss addr:0x020b864c local
 gStartLayoutIndex kind:bss addr:0x020b8650
 data_ov127_020b8654 kind:bss addr:0x020b8654
-_ZGVrightOffset\$1709 kind:bss addr:0x020b8658 local
+_ZGVrightOffset$1709 kind:bss addr:0x020b8658 local
 gScore kind:bss addr:0x020b865c
 gFloaterCount kind:bss addr:0x020b8660
 gFloaters kind:bss addr:0x020b8664
@@ -1272,13 +1272,13 @@ gFloaterModelFile kind:bss addr:0x020b8670
 @1760 kind:bss addr:0x020b86c0 local
 @1764 kind:bss addr:0x020b86cc local
 gUsedStartRowIndices kind:bss addr:0x020b86d8
-leftOffset\$1655 kind:bss addr:0x020b86e4 local
-rightOffset\$1659 kind:bss addr:0x020b86f4 local
-leftOffset\$1705 kind:bss addr:0x020b8704 local
+leftOffset$1655 kind:bss addr:0x020b86e4 local
+rightOffset$1659 kind:bss addr:0x020b86f4 local
+leftOffset$1705 kind:bss addr:0x020b8704 local
 gContactTargets kind:bss addr:0x020b8714
-rightOffset\$1709 kind:bss addr:0x020b8724 local
-leftOffset\$1757 kind:bss addr:0x020b8734 local
-rightOffset\$1761 kind:bss addr:0x020b8744 local
+rightOffset$1709 kind:bss addr:0x020b8724 local
+leftOffset$1757 kind:bss addr:0x020b8734 local
+rightOffset$1761 kind:bss addr:0x020b8744 local
 gIsIndicatorShown kind:bss(size=0x1) addr:0x020b8754
 gIndicatorAngle kind:bss(size=0x2) addr:0x020b8758
 gStartTableIndex kind:bss addr:0x020b875c
