@@ -2287,10 +2287,10 @@ gPartQuadBarLastPartKinds kind:data(any) addr:0x0212708c
 _ZTV18UnkStruct_021270c8 kind:data(word[69]) addr:0x021270c0
 @3377 kind:data(any) addr:0x021271d4 local
 data_ov010_021271dc kind:data(word[3]) addr:0x021271dc
-@3830 kind:data(any) addr:0x021272fc local
-@3820 kind:data(any) addr:0x02127304 local
-@3835 kind:data(any) addr:0x0212730c local
-@3825 kind:data(any) addr:0x02127314 local
+@3828 kind:data(any) addr:0x021272fc local
+@3818 kind:data(any) addr:0x02127304 local
+@3833 kind:data(any) addr:0x0212730c local
+@3823 kind:data(any) addr:0x02127314 local
 _ZTV12SegmentChain kind:data(word[69]) addr:0x0212731c
 @3226 kind:data(any) addr:0x02127430 local
 @3232 kind:data(any) addr:0x02127438 local

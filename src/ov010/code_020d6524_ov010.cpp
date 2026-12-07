@@ -37,13 +37,14 @@ s32 ScrollEdgeMarker::TryInitOnCreate() {
         }
         data_ov000_020cacac[slot] = edgeKind;
     } else if (initWord & 0xff0) {
-        s32 viewTopLimit;
+        s16 viewTopLimit;
         AttributeRect attributeRect;
         attributeRect.mBottom = -(mPos.y >> 12);
         s16 bottomRow = attributeRect.mBottom;
         bottomRow = (s32) bottomRow;
-        viewTopLimit = (s16) (-data_ov000_020cae70[slot][0] >> 12);
-        attributeRect.mTop = bottomRow - (s16) (mUnk_08 & 0xff0);
+        viewTopLimit = -data_ov000_020cae70[slot][0] >> 12;
+        s16 v1 = mUnk_08 & 0xff0;
+        attributeRect.mTop = bottomRow - v1;
         if (viewTopLimit > attributeRect.mTop) {
             attributeRect.mTop = viewTopLimit;
         }

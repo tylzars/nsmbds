@@ -35,7 +35,8 @@ s32 UnkStruct_021246e8::TryInitOnCreate() {
     record.mContainingRight = rect->mLeft + rect->mWidth;
     record.mLeft = mPos.x >> 12;
     record.mRight = record.mLeft;
-    record.mRight += (s16) ((initWord & 0xf00) << 3 >> 7);
+    s16 v2 = (initWord & 0xf00) >> 4;
+    record.mRight += v2;
     s16 v3 = initWord & 0xff;
     record.mFillBottom = -mPos.y >> 12;
     if (initWord & 0xf0000000) {
@@ -44,7 +45,8 @@ s32 UnkStruct_021246e8::TryInitOnCreate() {
     record.mFlags = 0x330;
     record.mBottom = record.mFillBottom + v3;
     record.mTop = record.mBottom - 0xc0;
-    record.mFillTop = record.mFillBottom - (s16) ((initWord & 0xf000) >> 8);
+    s16 v4 = (initWord & 0xf000) >> 8;
+    record.mFillTop = record.mFillBottom - v4;
     record.mFlags |= 0x800;
     if (mKindNumber == 0x10e) {
         record.mFlags |= 8;

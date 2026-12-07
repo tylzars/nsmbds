@@ -69,7 +69,7 @@ void CloudPlatform::UpdateSinkTargets() {
             if (player->mGroup == 1) {
                 s8 power = player->mPower;
                 u32 playerFlags = player->mUnk_778;
-                s32 isTiny = power == 4;
+                BOOL isTiny = power == 4;
                 u32 diveFlag = playerFlags & PLAYER_FLAG_GROUND_POUND_DIVE;
                 if (isTiny == 0 || diveFlag != 0) {
                     u32 slot = player->mOwnerSlot;
@@ -85,7 +85,7 @@ void CloudPlatform::UpdateSinkTargets() {
                         s8 powerAtTable = player->mPower;
                         s32 controlEnd;
                         const s32 *controlTable;
-                        s32 isGiant = powerAtTable == 3;
+                        BOOL isGiant = powerAtTable == 3;
                         if (isGiant != 0) {
                             collisionIndex--;
                             controlIndex--;
@@ -94,7 +94,7 @@ void CloudPlatform::UpdateSinkTargets() {
                             controlTable = gGiantControlTargets;
                             controlEnd = controlIndex + 5;
                         } else {
-                            s32 isTinyForTable = powerAtTable == 4;
+                            BOOL isTinyForTable = powerAtTable == 4;
                             if (isTinyForTable != 0) {
                                 collisionTable = gTinyCollisionTargets;
                                 controlTable = gTinyControlTargets;

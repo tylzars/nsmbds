@@ -539,11 +539,9 @@ void PartQuadBar::DrawTexturedQuad(PlaneVector *pos, TextureParams *textureParam
     s32 v4 = (s16) (v1 >> 6);
     s32 v3 = (s16) (v2 >> 6);
     reg_G3_BEGIN_VTXS = 1;
-    s32 v6 = (s16) (textureOffset->mY >> 8);
-    s32 v5 = (s16) (textureOffset->mX >> 8);
     s32 v7 = (s16) (v2 - centerHeight >> 6);
     s32 v8 = (s16) (v1 + centerWidth >> 6);
-    reg_G3_TEXCOORD = (u16) v5 | (u16) v6 << 16;
+    reg_G3_TEXCOORD = (u16) ((s16) (textureOffset->mX >> 8)) | (u16) ((s16) (textureOffset->mY >> 8)) << 16;
     reg_G3_VTX_16 = (u16) v4 | (u16) v3 << 16;
     reg_G3_VTX_16 = 0;
     reg_G3_TEXCOORD = (u16) ((s16) (textureOffset->mX >> 8)) | (u16) ((s16) (textureOffset->mY + centerHeight >> 8))
