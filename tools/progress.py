@@ -58,12 +58,26 @@ def image_code(kinds=("code",)) -> int:
         delinks = module_paths(module)[0] / "delinks.txt"
         if not delinks.is_file():
             continue
-        for line in delinks.read_text().splitlines():
+        lines = delinks.read_text().splitlines()
+        first_unit = len(lines)
+        for i, line in enumerate(lines):
             if line.strip() and not line[0].isspace():
+                first_unit = i
                 break  # the first unit: the section list is over
             f = dict(w.split(":", 1) for w in line.split()[1:] if ":" in w)
             if f.get("kind") in kinds:
-                total += int(f["end"], 16) - int(f["start"], 16)
+                sections.append((module, int(f["start"], 16), int(f["end"], 16), f["kind"]))
+        # unit ranges of the module, and .autobss_N units of any module (an autoload's .bss also holds those)
+        for name, a, b in re.findall(r"^\s+(\.\w+)\s+start:0x([0-9a-f]+) end:0x([0-9a-f]+)", "\n".join(lines[first_unit:]), re.M):
+            ends.append(("*" if name.startswith(".autobss") else module, int(a, 16), int(b, 16)))
+    for module, start, end, kind in sections:
+        total += end - start
+        # Fill under 32 bytes after the last unit of an overlay's or autoload's .data/.bss is linker padding, not data
+        # (the dsd patch ds-decomp-section-tail-padding treats it the same way; main keeps its tail)
+        if kind in ("data", "bss") and module != "main":
+            last = max((b for m, a, b in ends if m in (module, "*") and start <= a < end), default=0)
+            if last and 0 < end - last < 32:
+                total -= end - last
     return total
 
 
