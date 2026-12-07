@@ -222,7 +222,9 @@ BOOL UnkStruct_02184c9c::AdvanceNormalState() {
     u16 v1 = mUnk_6f6;
     if (mUnk_08 & 0x200000) {
         s32 v2 = mUnk_6e4;
-        s32 v5 = (u16) ((u16) (v1 * 2) + 0x8000) >> 4;
+        u16 v7 = v1 * 2;
+    v7 += 0x8000;
+    s32 v5 = v7 >> 4;
         s32 v3 = MUL_FIXED12_ROUNDED(v2, data_02080304[v5 * 2 + 1]);
         v3 += v2;
         v3 += mUnk_6e8;
@@ -265,7 +267,9 @@ s32 UnkStruct_02184c9c::Release() {
 
 void UnkStruct_02184c9c::func_ov090_0217f0cc() {
     u16 v1 = mUnk_6f6;
-    s32 v5 = (u16) ((u16) (v1 * 2) + 0x8000) >> 4;
+    u16 v7 = v1 * 2;
+    v7 += 0x8000;
+    s32 v5 = v7 >> 4;
     s32 v2 = mUnk_6e4;
     s32 v3 = MUL_FIXED12_ROUNDED(v2, data_02080304[v5 * 2 + 1]);
     v3 += v2;
