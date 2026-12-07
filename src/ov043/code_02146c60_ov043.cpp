@@ -38,7 +38,7 @@ BOOL UnkStruct_02147050::func_ov043_02146ec0(UnkStruct_02003080 *a, s32 b) {
 }
 
 void UnkStruct_02147050::func_ov043_02146f88(Vector *a, UnkStruct_02003080 *b, s32 c, s32 d, s32 e) {
-    Vector v1 = ComputeVectorDifference(a, (Vec3 *) &b->x);
+    Vector v1 = ComputeVectorDifference(*a, *b);
     mUnk_9c[c] = 0;
     mUnk_00.x = a->x;
     mUnk_00.y = a->y;

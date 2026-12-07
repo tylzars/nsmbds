@@ -778,7 +778,7 @@ void Thrower::AdvanceRunTowardTouchThenEnterReady() {
         mRunMarkerSequence.func_ov130_021259e8();
         mRunMarkerSequence.mUnk_32 = 1;
         if (mPos.IsNotEqualTo(&mTargetPos) != 0) {
-            Vector targetOffset = ComputeVectorDifference(&mTargetPos, &mPos);
+            Vector targetOffset = ComputeVectorDifference(mTargetPos, mPos);
             func_02043e30(&mPos, &mTargetPos, 0x2800);
             mAimAngle = func_02043b6c(targetOffset.x, -targetOffset.y);
             func_020433f8(&mRotation.mAngleY, mAimAngle, 0x800);
@@ -811,7 +811,7 @@ void Thrower::EnterThrowState() {
     mAimTouchPoint.mPosY = touchRow;
     ConvertTeamPointToWorld(mPlayerIndex, &mAimTouchPoint, &mAimPos);
     MirrorPointForOpponent(mPlayerIndex, &mAimTouchPoint);
-    Vector aimOffset = ComputeVectorDifference(&mAimPos, (Vec3 *) (&mPos.x));
+    Vector aimOffset = ComputeVectorDifference(mAimPos, mPos);
     mAimAngle = func_02043b6c(aimOffset.x, -aimOffset.y);
     mAimMarkerSequence.mUnk_32 = 1;
     mBodyModel.func_ov130_02124ca8(gThrowAnmFile.mData, 0, 2, 0x40000000, 0x800, 0);
@@ -949,7 +949,7 @@ BOOL Thrower::TryContactMissile(Missile *missilePtr) {
     if (GetTeamOfPlayer(missilePtr->mPlayerIndex) == GetTeamOfPlayer(mPlayerIndex) || mBlinkRemaining > 0) {
         return 0;
     }
-    Vector offset = ComputeVectorDifference(&missilePtr->mPos, &mPos);
+    Vector offset = ComputeVectorDifference(missilePtr->mPos, mPos);
     offset.z = 0;
     if (func_02043e30_inline(offset) >= 0x14000) {
         return 0;
@@ -1138,7 +1138,7 @@ void UpdatePlayers() {
         Thrower *otherThrowerPtr = firstThrowerPtr + 1;
         for (s32 j = i + 1; j < 4; j++) {
             if (GetTeamOfPlayer(i) == GetTeamOfPlayer(j)) {
-                Vector offset = ComputeVectorDifference(&firstThrowerPtr->mPos, &otherThrowerPtr->mPos);
+                Vector offset = ComputeVectorDifference(firstThrowerPtr->mPos, otherThrowerPtr->mPos);
                 s32 distance = func_02043e30_inline(offset);
                 if (distance < 0x10000) {
                     s32 pushAmount = (0x10000 - distance) >> 1;
@@ -1197,7 +1197,7 @@ const Unk0211610c gHalfScaleMatrix = {0x800, 0, 0, 0x800};
 void Missile::Start(Vector *startPosPtr, Vector *targetPosPtr, s32 playerIndex) {
     static Vector depthAxis(0, 0, 0x1000);
     mPos = *startPosPtr;
-    mVelocity = ComputeVectorDifference(targetPosPtr, (Vec3 *) &startPosPtr->x);
+    mVelocity = ComputeVectorDifference(*targetPosPtr, *startPosPtr);
     mVelocity.TryNormalize();
     mSideDirection = mVelocity.ComputeCrossProduct(depthAxis);
     mTrailLength = 0;
@@ -1372,7 +1372,7 @@ BOOL Supply::TryContactMissile(Missile *missilePtr) {
         (GetTeamOfPlayer(missilePtr->mPlayerIndex) == 0 && mScreenPoint.mPosY >= 0)) {
         return 0;
     }
-    Vector offset = ComputeVectorDifference(&missilePtr->mPos, &mPos);
+    Vector offset = ComputeVectorDifference(missilePtr->mPos, mPos);
     offset.z = 0;
     if (func_02043e30_inline(offset) >= 0x16000) {
         return 0;
@@ -1416,7 +1416,7 @@ void Supply::AdvanceTouchNearThenEnterBurst() {
         touchPoint.mPosX = data_0208b4c8[i].mX;
         touchPoint.mPosY = data_0208b4c8[i].mY;
         ConvertTeamPointToWorld(i, &touchPoint, &touchWorldPos);
-        Vector offset = ComputeVectorDifference(&touchWorldPos, &mPos);
+        Vector offset = ComputeVectorDifference(touchWorldPos, mPos);
         if (func_02043e30_inline(offset) < 0xa000) {
             EnterBurstState();
         } else {
@@ -1678,7 +1678,7 @@ void Thrower::ResolveSupplyContacts() {
             (GetTeamOfPlayer(mPlayerIndex) == 0 && supplyPtr->mScreenPoint.mPosY >= 0)) {
             if (supplyPtr->mHandlerFunc == &Supply::AdvanceTouchNearThenEnterBurst) {
                 Vector &m260Ref = mPos;
-                Vector offset = ComputeVectorDifference(&m260Ref, &supplyPtr->mPos);
+                Vector offset = ComputeVectorDifference(m260Ref, supplyPtr->mPos);
                 Vector &v2Ref = offset;
                 s32 distance = VEC_Mag(&v2Ref);
                 if (distance < 0x18000) {
@@ -1688,7 +1688,7 @@ void Thrower::ResolveSupplyContacts() {
                     }
                 }
             } else if (supplyPtr->mHandlerFunc == &Supply::func_ov129_02109bf4) {
-                Vector secondOffset = ComputeVectorDifference(&mPos, &supplyPtr->mPos);
+                Vector secondOffset = ComputeVectorDifference(mPos, supplyPtr->mPos);
                 Vector &v3Ref = secondOffset;
                 if (VEC_Mag(&v3Ref) < 0x18000) {
                     if (v3Ref.TryNormalize() != 0) {

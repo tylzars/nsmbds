@@ -196,7 +196,7 @@ void FallingPart::AdvanceFallAndTumble() {
     windStrength = data_02080304[(((u16) (mPos.y >> 1)) >> 4) * 2];
     Vector windVector(windStrength, 0, windStrength);
     windVector.MultiplyInPlace(0x400);
-    Vector velocityWithWind = ComputeVectorSum(&mVelocity, &windVector);
+    Vector velocityWithWind = ComputeVectorSum(mVelocity, windVector);
     facingDot = func_ov127_0209f240_inlineC(&mUpAxis, &velocityWithWind);
     Vector dragVector = mUpAxis.ComputeMultiplied(facingDot);
     dragVector.MultiplyInPlace(0x300);

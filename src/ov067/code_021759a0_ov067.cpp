@@ -224,7 +224,7 @@ BOOL BigPukupuku::func_ov067_02175cfc() {
                 v4 = func_02043b6c(v8, v9) - 0x4000;
             }
             func_020433f8(&mRotation.mAngleX, v4, 0x100);
-            Vector f = ComputeVectorDifference(&e, &mPos);
+            Vector f = ComputeVectorDifference(e, mPos);
             f.z = 0;
             f = func_ov000_02098814(f);
             f.MultiplyInPlace(0xc00);

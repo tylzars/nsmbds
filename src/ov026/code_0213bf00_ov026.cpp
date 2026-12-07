@@ -358,7 +358,7 @@ BOOL Hanabi::func_ov026_0213cb64() {
 BOOL Hanabi::func_ov026_0213ca74() {
     if (mCurrentFuncStep == 0) {
         {
-            Vector a = ComputeVectorSum(&mPos, &mCenterOffset);
+            Vector a = ComputeVectorSum(mPos, mCenterOffset);
             CreateEmitterAt(0xb2, &a);
             CreateEmitterAt(0xb3, &a);
             CreateEmitterAt(0xb4, &a);

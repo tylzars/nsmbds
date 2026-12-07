@@ -241,7 +241,7 @@ void TipCurveStrip::FlushAndDraw() {
 }
 
 Vector TipCurveStrip::GetOffsetPosition() {
-    return ComputeVectorSum(&mOffset, &mPosition);
+    return ComputeVectorSum(mOffset, mPosition);
 }
 
 void TipCurveStrip::StartZigzag() {

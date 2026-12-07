@@ -1002,7 +1002,7 @@ void Chorotank::AdvanceBodyFlipSide(s32 a) {
 void Chorotank::CreateBodyShotEmitters(s32 a) {
     Vector e;
     {
-        Vector v = ComputeVectorSum(&mPos, &mBodyPos[a]);
+        Vector v = ComputeVectorSum(mPos, mBodyPos[a]);
         e = v;
     }
     e.z += 0x5000;
@@ -1022,7 +1022,7 @@ void Chorotank::KeepBodyShotEmitters(s32 a) {
     if (mShotEmitterTimers[a] != 0) {
         mShotEmitterTimers[a]--;
         {
-            Vector v = ComputeVectorSum(&mPos, &mBodyPos[a]);
+            Vector v = ComputeVectorSum(mPos, mBodyPos[a]);
             e = v;
         }
         e.z += 0x5000;
@@ -1047,7 +1047,7 @@ void Chorotank::KeepBodyTrailEmitters(s32 a) {
     if (mTrailEmitterTimers[a] != 0) {
         mTrailEmitterTimers[a]--;
         {
-            Vector v = ComputeVectorSum(&mPos, &mBodyPos[a]);
+            Vector v = ComputeVectorSum(mPos, mBodyPos[a]);
             e = v;
         }
         e.z += 0x5000;

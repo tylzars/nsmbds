@@ -84,7 +84,7 @@ UnkStruct_0200abc4::UnkStruct_0200abc4() {}
 UnkStruct_0200abc4::~UnkStruct_0200abc4() {}
 
 void UnkStruct_0200abc4::func_0200abc4(Vector *a, s32 b, s32 c, s32 d) {
-    Vector t = ComputeVectorDifference(a, (Vec3 *) (b + 4));
+    Vector t = ComputeVectorDifference(*a, *(Vec3 *) (b + 4));
     s32 r;
     s32 v;
 

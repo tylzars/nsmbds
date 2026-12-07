@@ -53,8 +53,8 @@ void UnkStruct_020c2740::SetupFromPoints(s16 *firstPoint, s16 *secondPoint) {
     }
     Vector firstVec(firstPoint[0] << 12, firstPoint[1] << 12, 0);
     Vector secondVec(secondPoint[0] << 12, secondPoint[1] << 12, 0);
-    mCenter = (ComputeVectorSum(&firstVec, &secondVec)).ComputeMultiplied(2048);
-    mDirection = ComputeVectorDifference(&secondVec, &firstVec);
+    mCenter = (ComputeVectorSum(firstVec, secondVec)).ComputeMultiplied(2048);
+    mDirection = ComputeVectorDifference(secondVec, firstVec);
     mDirection.Normalize();
     mCrossDirection = mDirection.ComputeCrossProduct(Vector(0, 0, 4096));
     if (mCrossDirection.y < 0) {
@@ -190,7 +190,7 @@ BOOL UnkStruct_020c2740::ApplyCrossedTargets() {
         }
         Vector k(*gRibbonTargets[j]->GetPosition());
         Vector l(*gRibbonTargets[j]->GetPrevPosition());
-        Vector m = ComputeVectorDifference(&k, &l);
+        Vector m = ComputeVectorDifference(k, l);
         func_ov128_020c3350_inline(&k, mCenter);
         func_ov128_020c3350_inline(&l, mCenter);
         s32 u = func_ov128_020c3350_inlineB(&mDirection, k);
@@ -269,8 +269,8 @@ BOOL UnkStruct_020c2740::ApplyCrossedTargets() {
             mColorIndex++;
             continue;
         } else {
-            Vector b3 = ComputeVectorSum(&k, (Vec3 *) &mDirection.ComputeMultiplied(mHalfLength).x);
-            Vector c3 = ComputeVectorDifference(&k, (Vec3 *) &mDirection.ComputeMultiplied(mHalfLength).x);
+            Vector b3 = ComputeVectorSum(k, mDirection.ComputeMultiplied(mHalfLength));
+            Vector c3 = ComputeVectorDifference(k, mDirection.ComputeMultiplied(mHalfLength));
             if (b3.y < 0 && b3.y > -0x30000) {
                 if (b3.x > -0x8000 && b3.x < 0) {
                     if (m.x > 0) {

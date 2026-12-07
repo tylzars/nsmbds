@@ -284,8 +284,8 @@ void Karon::func_ov024_0213cd4c() {
         mUnk_660.y = -0x4000;
     }
     {
-        Vector a = ComputeVectorSum(&mUnk_650, &mUnk_660);
-        Vector b = ComputeVectorSum(&a, &mUnk_680);
+        Vector a = ComputeVectorSum(mUnk_650, mUnk_660);
+        Vector b = ComputeVectorSum(a, mUnk_680);
         mUnk_650.x = b.x;
         mUnk_650.y = b.y;
         mUnk_650.z = b.z;
@@ -414,7 +414,7 @@ BOOL Karon::func_ov024_0213c710() {
                 mUnk_650.y = mUnk_670.y;
                 mUnk_650.z = mUnk_670.z;
             } else {
-                Vector a = ComputeVectorDifference(&mUnk_670, &mUnk_650);
+                Vector a = ComputeVectorDifference(mUnk_670, mUnk_650);
                 a.z = 0;
                 {
                     Vector b = func_ov000_02098814(a);

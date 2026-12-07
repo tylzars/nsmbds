@@ -116,7 +116,7 @@ s32 UnkStruct_020a0edc::TryPassExecuteGate() {
         return 0;
     }
     {
-        Vector v = ComputeVectorDifference(&mPos, &mPrevPos);
+        Vector v = ComputeVectorDifference(mPos, mPrevPos);
         mMoveDelta.x = v.x;
         mMoveDelta.y = v.y;
         mMoveDelta.z = v.z;

@@ -107,7 +107,7 @@ s32 UnkStruct_0218e194::TryInitOnCreate() {
         mPrevSegmentPos[i].x = mSegmentPos[i].x;
         mPrevSegmentPos[i].y = mSegmentPos[i].y;
         mPrevSegmentPos[i].z = mSegmentPos[i].z;
-        Vector v2 = ComputeVectorDifference(&mSegmentPos[i], &mPos);
+        Vector v2 = ComputeVectorDifference(mSegmentPos[i], mPos);
         mSegmentOffset[i].x = v2.x;
         mSegmentOffset[i].y = v2.y;
         mSegmentOffset[i].z = v2.z;

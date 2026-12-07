@@ -872,7 +872,7 @@ BOOL UnkStruct_02126428::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault(0);
     BOOL v1 = data_02085a84 != 0;
     if (v1) {
-        Vector v2 = ComputeVectorSum(&mPos, &mCenterOffset);
+        Vector v2 = ComputeVectorSum(mPos, mCenterOffset);
         if (IsSolidAtWrappedPosition(v2.x, v2.y)) {
             func_v55();
             return 1;

@@ -732,7 +732,7 @@ BOOL ReactiveObject::func_v27() {
 BOOL ReactiveObject::AdvanceThrownReverseKeepSpeedState() {
     BOOL f = data_02085a84 != 0;
     if (f) {
-        Vector v = ComputeVectorSum(&mPos, &mCenterOffset);
+        Vector v = ComputeVectorSum(mPos, mCenterOffset);
         if (IsSolidAtWrappedPosition(v.x, v.y)) {
             func_v55();
             return TRUE;
@@ -922,7 +922,7 @@ BOOL ReactiveObject::AdvanceSlideState() {
     mUnk_288.mAttachFlags &= ~8;
     BOOL f = data_02085a84 != 0;
     if (f) {
-        Vector v = ComputeVectorSum(&mPos, &mCenterOffset);
+        Vector v = ComputeVectorSum(mPos, mCenterOffset);
         if (IsSolidAtWrappedPosition(v.x, v.y)) {
             func_v55();
             return TRUE;
@@ -1639,7 +1639,7 @@ BOOL ReactiveObject::func_ov000_0209d708(ReactiveObject *a) {
 }
 
 void ReactiveObject::func_ov000_0209d694() {
-    Vector v = ComputeVectorSum(&mPos, &mCenterOffset);
+    Vector v = ComputeVectorSum(mPos, mCenterOffset);
     v.x &= data_02085aa4;
     ReactiveObject *p = (ReactiveObject *) CreateWithStartValues(0x42, 5, &v, 0, 0, 0);
     if (p != NULL) {
@@ -1803,7 +1803,7 @@ void ReactiveObject::ReactToStomp() {}
 
 void ReactiveObject::ReactToGroundPoundDive() {
     SlotPlayer *p = GetObjectBySlot(mOwnerSlot);
-    Vector w = ComputeVectorSum(&mPos, &mCenterOffset);
+    Vector w = ComputeVectorSum(mPos, mCenterOffset);
     u32 a;
     mDefeated = 1;
     mCollider.RemoveFromColliderList();

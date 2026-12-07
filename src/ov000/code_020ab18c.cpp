@@ -702,7 +702,7 @@ void Bounds::RefreshBounds() {
 }
 
 void Bounds::OffsetMembersByOwnerDelta() {
-    Vector t = ComputeVectorDifference(&mOwner->mPos, &mOwner->mPrevPos);
+    Vector t = ComputeVectorDifference(mOwner->mPos, mOwner->mPrevPos);
     BOOL f;
     s32 d;
     TileContact *p;

@@ -455,7 +455,7 @@ BOOL ContentObject::TryGiveToPlayer() {
 }
 
 void ContentObject::EndIfCenterInTile() {
-    Vector vectorSum = ComputeVectorSum(&mPos, &mCenterOffset);
+    Vector vectorSum = ComputeVectorSum(mPos, mCenterOffset);
     if (GetSolidBitsAtPosition(vectorSum.x, vectorSum.y) != 0) {
         Vector centerPos;
         centerPos.x = mPos.x;

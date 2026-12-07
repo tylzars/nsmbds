@@ -260,7 +260,7 @@ const s32 data_ov038_021432d0[2] = {0x2000, -0x2000};
 void Crow::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
     Vector v;
     ReactiveObject::StartDefeatedFlight(a, b, c, d);
-    v = ComputeVectorSum(&mPos, &mCenterOffset);
+    v = ComputeVectorSum(mPos, mCenterOffset);
     CreateEmitterAt(0x9d, &v);
     CreateEmitterAt(0x9e, &v);
 }
@@ -279,7 +279,7 @@ const s32 data_ov038_021432d8[2] = {0x2000, -0x2000};
 void Crow::ReactToGroundPoundDive() {
     Vector a;
     ReactiveObject::ReactToGroundPoundDive();
-    a = ComputeVectorSum(&mPos, &mCenterOffset);
+    a = ComputeVectorSum(mPos, mCenterOffset);
     CreateEmitterAt(0x9d, &a);
     CreateEmitterAt(0x9e, &a);
 }

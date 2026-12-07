@@ -97,7 +97,7 @@ void func_02043f10(PlaneVector *a, PlaneVector *b, s32 c, s32 d) {
 
 BOOL func_02043e30(Vector *a, Vector *b, s32 c) {
     if (c != 0) {
-        Vector d = ComputeVectorDifference(a, (Vec3 *) &b->x);
+        Vector d = ComputeVectorDifference(*a, *b);
         s32 f = func_02043e30_inline(d);
         if (f == 0 || f <= c) {
             a->x = b->x;

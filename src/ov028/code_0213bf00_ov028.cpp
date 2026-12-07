@@ -203,8 +203,8 @@ void KoopaJr::CreateEmittersAtMidpoint() {
     SlotPlayer *v1 = GetObjectBySlot(mOwnerSlot);
     Vector v2;
     Vector v3;
-    Vector v4 = ComputeVectorSum(&mPos, &mCenterOffset);
-    v3 = ComputeVectorSum(&v1->mPos, &v1->mCenterOffset);
+    Vector v4 = ComputeVectorSum(mPos, mCenterOffset);
+    v3 = ComputeVectorSum(v1->mPos, v1->mCenterOffset);
     v2.x = (v3.x + v4.x) >> 1;
     v2.y = (v3.y + v4.y) >> 1;
     v2.z = 0x200000;
@@ -582,7 +582,7 @@ void KoopaJr::RefreshAimRotation() {
     Vector v2(*q2);
     Vector *q3 = &v1->mCenterOffset;
     Vector v3(*q3);
-    Vector v5 = ComputeVectorDifference(&mPos, (Vec3 *) &ComputeVectorSum(&v2, &v3).x);
+    Vector v5 = ComputeVectorDifference(mPos, ComputeVectorSum(v2, v3));
     v5.y = mPos.y - v2.y;
     v5.z = 0;
     if (mFacing == func_ov000_0209acd4(this, &mPos)) {

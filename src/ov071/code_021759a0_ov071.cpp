@@ -820,7 +820,7 @@ s32 BalloonTeresa::DrawObject() {
         AnimatedModelObject::DrawObject();
         Vector v1;
         mModel.TryGetNodePosition(0, &v1);
-        mNodeOffset = ComputeVectorDifference(&v1, &mPos);
+        mNodeOffset = ComputeVectorDifference(v1, mPos);
         mNodeOffset.y = mNodeOffset.y - 0x6000;
         mModel.TryGetNodePosition(4, &mShrinkEmitterPos);
         mModel.TryGetNodePosition(3, &mGrowEmitterPos);

@@ -125,12 +125,12 @@ void Rotate(PlaneVector &a, s16 b) {
     a.mY = FX12_MUL(d, g) + FX12_MUL(e, f);
 }
 
-Vector ComputeVectorSum(Vector *a, Vec3 *b) {
-    return Vector(a->x + b->x, a->y + b->y, a->z + b->z);
+Vector ComputeVectorSum(const Vector &a, const Vec3 &b) {
+    return Vector(a.x + b.x, a.y + b.y, a.z + b.z);
 }
 
-Vector ComputeVectorDifference(Vector *a, Vec3 *b) {
-    return Vector(a->x - b->x, a->y - b->y, a->z - b->z);
+Vector ComputeVectorDifference(const Vector &a, const Vec3 &b) {
+    return Vector(a.x - b.x, a.y - b.y, a.z - b.z);
 }
 
 Vector Vector::ComputeMultiplied(s32 b) {

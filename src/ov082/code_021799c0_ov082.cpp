@@ -242,7 +242,7 @@ s32 IYukidama::ReactToHazard() {
 
 void IYukidama::ReactToEnemyContact() {
     Vector v1;
-    v1 = ComputeVectorSum(&mPos, &mCenterOffset);
+    v1 = ComputeVectorSum(mPos, mCenterOffset);
     if (mScale.x < 0xc00) {
         func_02022220(v1);
     } else {

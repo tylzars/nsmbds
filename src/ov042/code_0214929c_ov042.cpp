@@ -198,7 +198,7 @@ void Killer::ReactToGroundPoundDive() {
         return;
     }
     SlotPlayer *slotObject = GetObjectBySlot(mOwnerSlot);
-    Vector centerPosition = ComputeVectorSum(&mPos, &mCenterOffset);
+    Vector centerPosition = ComputeVectorSum(mPos, mCenterOffset);
     mDefeated = 1;
     mCollider.RemoveFromColliderList();
     mSlopeLine.RemoveFromList();

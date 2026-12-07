@@ -375,7 +375,7 @@ BOOL Pukupuku::func_ov025_0213df5c() {
             v8.x = v13->x;
             v8.y = v13->y;
             v8.z = v13->z;
-            Vector v9 = ComputeVectorDifference(&v8, &mPos);
+            Vector v9 = ComputeVectorDifference(v8, mPos);
             s16 v10;
             if (mFacing != 0) {
                 v10 = func_02043b6c(v9.x, -v9.y) + 0x4000;

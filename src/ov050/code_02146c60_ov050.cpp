@@ -152,7 +152,7 @@ void UnkStruct_021483c4::ReactToBlueShellSlide() {
 
 void UnkStruct_021483c4::ReactToGroundPoundDive() {
     SlotPlayer *v1 = GetObjectBySlot(mOwnerSlot);
-    Vector v2 = ComputeVectorSum(&mPos, &mCenterOffset);
+    Vector v2 = ComputeVectorSum(mPos, mCenterOffset);
     mCollider.RemoveFromColliderList();
     if (v1->mUnk_7b7 < 10) {
         v1->mUnk_7b7 = v1->mUnk_7b7 + 1;

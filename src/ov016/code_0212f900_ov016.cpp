@@ -525,7 +525,7 @@ BOOL SandWorm::TryRefreshAimAngle() {
     b.x = t->x;
     b.y = t->y;
     b.z = t->z;
-    Vector c = ComputeVectorDifference(&ComputeVectorSum(&a, &b), &mShotNodePos);
+    Vector c = ComputeVectorDifference(ComputeVectorSum(a, b), mShotNodePos);
     c.z = 0;
     u8 r = func_ov000_0209acd4(this, &mPos);
     if (mFacing == r) {

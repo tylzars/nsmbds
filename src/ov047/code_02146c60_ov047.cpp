@@ -191,7 +191,7 @@ BOOL Dossy::AdvanceNormalState() {
     }
     (this->*data_ov047_02148400[mUnk_708])();
     {
-        Vector v1 = ComputeVectorSum(&mUnk_6e8, &mUnk_6f8);
+        Vector v1 = ComputeVectorSum(mUnk_6e8, mUnk_6f8);
         mPos.x = v1.x;
         mPos.y = v1.y;
         mPos.z = v1.z;
@@ -342,7 +342,7 @@ BOOL LoadDossyFiles(void) {
 
 void Dossy::func_ov047_021472f8() {
     Vector v1;
-    v1 = ComputeVectorDifference(&mUnk_6b8, &mPos);
+    v1 = ComputeVectorDifference(mUnk_6b8, mPos);
     s32 v2 = v1.y + MUL_FIXED12_ROUNDED(mScale.x, 0x8f3b);
     s32 v3;
     s32 v4;

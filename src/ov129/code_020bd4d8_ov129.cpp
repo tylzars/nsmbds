@@ -418,7 +418,7 @@ void MultiCharacter::AdvanceFallingMove() {
 }
 
 void MultiCharacter::StartHurtWithPush() {
-    Vector direction = ComputeVectorDifference(&mPos, &mContactPos);
+    Vector direction = ComputeVectorDifference(mPos, mContactPos);
     if (direction.TryNormalize() != 0) {
         mVelocity.x = direction.x;
         mVelocity.y = direction.y;
@@ -724,7 +724,7 @@ void AdvanceCharactersAndContacts(void) {
             for (s32 j = i + 1; j < gCharacterCount; j++) {
                 if (gCharacters[i].GetPlayerIndex() != gCharacters[j].GetPlayerIndex()) {
                     if (gCharacters[j].IsContactable() != 0) {
-                        Vector separation = ComputeVectorDifference(&gCharacters[i].mPos, &gCharacters[j].mPos);
+                        Vector separation = ComputeVectorDifference(gCharacters[i].mPos, gCharacters[j].mPos);
                         s32 distance = func_02043e30_inline(separation);
                         if (distance < 98304) {
                             Vector direction(separation);

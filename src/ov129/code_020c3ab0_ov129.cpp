@@ -256,8 +256,8 @@ void UnkStruct_020c3ab0::func_ov129_020c4ea8(s16 *a, s16 *b, s32 c) {
     }
     Vector v3(a[0] << 12, a[1] << 12, 0);
     Vector v4(b[0] << 12, b[1] << 12, 0);
-    mUnk_08 = (ComputeVectorSum(&v3, &v4)).ComputeMultiplied(0x800);
-    mUnk_28 = ComputeVectorDifference(&v4, &v3);
+    mUnk_08 = (ComputeVectorSum(v3, v4)).ComputeMultiplied(0x800);
+    mUnk_28 = ComputeVectorDifference(v4, v3);
     mUnk_28.Normalize();
     Vector v5(0, 0, 0x1000);
     mUnk_18 = mUnk_28.ComputeCrossProduct(v5);
@@ -387,7 +387,7 @@ BOOL UnkStruct_020c3ab0::func_ov129_020c4780() {
         if (data_ov129_02121bdc[i] != 0 && data_ov129_02121bdc[i]->IsCrossable()) {
             Vector v1 = *data_ov129_02121bdc[i]->GetPosition();
             Vector v2 = *data_ov129_02121bdc[i]->GetPrevPosition();
-            Vector v3 = ComputeVectorDifference(&v1, &v2);
+            Vector v3 = ComputeVectorDifference(v1, v2);
             func_ov129_020c4ea8_inline(&v1, mUnk_08);
             func_ov129_020c4ea8_inline(&v2, mUnk_08);
             s32 v15;
@@ -471,8 +471,8 @@ BOOL UnkStruct_020c3ab0::func_ov129_020c4780() {
                 mUnk_342++;
                 continue;
             } else if (mUnk_334 != 0) {
-                Vector v19 = ComputeVectorSum(&v1, (Vec3 *) &mUnk_28.ComputeMultiplied(mUnk_70).x);
-                Vector v20 = ComputeVectorDifference(&v1, (Vec3 *) &mUnk_28.ComputeMultiplied(mUnk_70).x);
+                Vector v19 = ComputeVectorSum(v1, mUnk_28.ComputeMultiplied(mUnk_70));
+                Vector v20 = ComputeVectorDifference(v1, mUnk_28.ComputeMultiplied(mUnk_70));
                 if (v19.y < 0x30000 && v19.y > 0) {
                     if (v19.x > -0x8000 && v19.x < 0) {
                         if (v3.x > 0) {
@@ -485,8 +485,8 @@ BOOL UnkStruct_020c3ab0::func_ov129_020c4780() {
                     }
                 }
             } else {
-                Vector v19 = ComputeVectorSum(&v1, (Vec3 *) &mUnk_28.ComputeMultiplied(mUnk_70).x);
-                Vector v20 = ComputeVectorDifference(&v1, (Vec3 *) &mUnk_28.ComputeMultiplied(mUnk_70).x);
+                Vector v19 = ComputeVectorSum(v1, mUnk_28.ComputeMultiplied(mUnk_70));
+                Vector v20 = ComputeVectorDifference(v1, mUnk_28.ComputeMultiplied(mUnk_70));
                 if (v19.y < 0 && v19.y > -0x30000) {
                     if (v19.x > -0x8000 && v19.x < 0) {
                         if (v3.x > 0) {

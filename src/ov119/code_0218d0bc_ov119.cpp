@@ -104,7 +104,7 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
             mSegmentColliders[i].AddToColliderList();
         }
         {
-            Vector v3 = ComputeVectorDifference(&mSegmentPos[i], &mPos);
+            Vector v3 = ComputeVectorDifference(mSegmentPos[i], mPos);
             mSegmentOffset[i].x = v3.x;
             mSegmentOffset[i].y = v3.y;
             mSegmentOffset[i].z = v3.z;

@@ -120,7 +120,7 @@ void Gamaguchi::ReactToGroundPoundDive() {
     mDefeated = 1;
     mCollider.RemoveFromColliderList();
     SlotPlayer *v3 = GetObjectBySlot(mOwnerSlot);
-    Vector v4 = ComputeVectorSum(&mPos, &mCenterOffset);
+    Vector v4 = ComputeVectorSum(mPos, mCenterOffset);
     if (v3->mUnk_7b7 < 10) {
         v3->mUnk_7b7 = v3->mUnk_7b7 + 1;
     }

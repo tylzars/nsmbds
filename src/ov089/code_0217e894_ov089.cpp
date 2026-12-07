@@ -218,7 +218,7 @@ BOOL WCannon::func_ov089_0217f14c() {
                 } else {
                     StartSoundId(0x140, &mPos);
                 }
-                Vector v2 = ComputeVectorDifference(&mUnk_544, &mUnk_534);
+                Vector v2 = ComputeVectorDifference(mUnk_544, mUnk_534);
                 v2.Normalize();
                 s16 v4[3];
                 v4[0] = v2.x;

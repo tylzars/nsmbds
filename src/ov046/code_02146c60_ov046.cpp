@@ -275,7 +275,7 @@ BOOL Bakubaku::func_ov046_02147a18() {
             b.x = u->x;
             b.y = u->y;
             b.z = u->z;
-            Vector d = ComputeVectorSum(&(Vector &) ComputeVectorDifference(&a, &mPos), &b);
+            Vector d = ComputeVectorSum(ComputeVectorDifference(a, mPos), b);
             s32 a1 = d.x < 0 ? -d.x : d.x;
             s32 a2 = d.x < 0 ? -d.x : d.x;
             s32 v4 = MUL_FIXED12_ROUNDED(a1, a2);
@@ -309,7 +309,7 @@ void Bakubaku::func_ov046_02147884(s32 a) {
     c.x = u->x;
     c.y = u->y;
     c.z = u->z;
-    Vector e = ComputeVectorSum(&(Vector &) ComputeVectorDifference(&b, &mPos), &c);
+    Vector e = ComputeVectorSum(ComputeVectorDifference(b, mPos), c);
     mUnk_57c.x = e.x;
     mUnk_57c.y = e.y;
     mUnk_57c.z = e.z;
@@ -460,7 +460,7 @@ BOOL Bakubaku::func_ov046_02147278() {
                     a.x = w->x;
                     a.y = w->y;
                     a.z = w->z;
-                    Vector b = ComputeVectorDifference(&mUnk_58c, &a);
+                    Vector b = ComputeVectorDifference(mUnk_58c, a);
                     s32 v5 = b.x;
                     b.z = 0;
                     if (v5 < 0) {

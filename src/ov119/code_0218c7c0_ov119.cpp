@@ -78,7 +78,7 @@ BOOL UnkStruct_0218e194::IsSegmentOutOfBounds(s32 segmentIndex) {
     BoundsRect v2;
     Vector v1;
     if (segmentIndex != 0) {
-        v1 = ComputeVectorSum(&mSegmentPos[segmentIndex], &mSegmentOffset[segmentIndex]);
+        v1 = ComputeVectorSum(mSegmentPos[segmentIndex], mSegmentOffset[segmentIndex]);
         v2.mUnk_08 = gSegmentExtent[mSegmentKind[segmentIndex]] + 0x6000;
         v2.mUnk_0c = gSegmentExtent[mSegmentKind[segmentIndex]] + 0x6000;
         v2.mUnk_00 = mSegmentOffset[segmentIndex].x;
@@ -88,7 +88,7 @@ BOOL UnkStruct_0218e194::IsSegmentOutOfBounds(s32 segmentIndex) {
             return TRUE;
         }
     } else {
-        v1 = ComputeVectorSum(&mSegmentPos[0], &mSegmentOffset[0]);
+        v1 = ComputeVectorSum(mSegmentPos[0], mSegmentOffset[0]);
         v2.mUnk_08 = gSegmentExtent[0] + 0x10000;
         v2.mUnk_0c = gSegmentExtent[0] + 0x18000;
         v2.mUnk_00 = mSegmentOffset[0].x + 0x10000;
@@ -106,7 +106,7 @@ BOOL UnkStruct_0218e194::IsOutsideView() {
     Vector v1;
     s32 i;
     mSegmentHidden[0] = 0;
-    v1 = ComputeVectorSum(&mSegmentPos[0], &mSegmentOffset[0]);
+    v1 = ComputeVectorSum(mSegmentPos[0], mSegmentOffset[0]);
     v2.mUnk_08 = gSegmentExtent[0] + 0x10000;
     v2.mUnk_0c = gSegmentExtent[0] + 0x18000;
     v2.mUnk_00 = mSegmentOffset[0].x + 0x10000;
@@ -116,7 +116,7 @@ BOOL UnkStruct_0218e194::IsOutsideView() {
     }
     for (i = 1; i < 29; i++) {
         mSegmentHidden[i] = 0;
-        v1 = ComputeVectorSum(&mSegmentPos[i], &mSegmentOffset[i]);
+        v1 = ComputeVectorSum(mSegmentPos[i], mSegmentOffset[i]);
         v2.mUnk_08 = gSegmentExtent[mSegmentKind[i]] + 0x6000;
         v2.mUnk_0c = gSegmentExtent[mSegmentKind[i]] + 0x6000;
         v2.mUnk_00 = mSegmentOffset[i].x;

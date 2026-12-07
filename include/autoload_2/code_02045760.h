@@ -6,5 +6,5 @@
 
 s32 ComputeSquareRoot(u64 a);
 PlaneVector ComputePairDifference(PlaneVector *a, s32 *b);
-Vector ComputeVectorSum(Vector *a, Vec3 *b);
-Vector ComputeVectorDifference(Vector *a, Vec3 *b);
+Vector ComputeVectorSum(const Vector &a, const Vec3 &b);
+Vector ComputeVectorDifference(const Vector &a, const Vec3 &b);

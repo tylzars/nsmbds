@@ -372,7 +372,7 @@ void Character::AdvanceFallingMove() {
 }
 
 void Character::StartHurtWithPush() {
-    Vector offsetFromContact = ComputeVectorDifference(&mPos, &mContactPos);
+    Vector offsetFromContact = ComputeVectorDifference(mPos, mContactPos);
     if (offsetFromContact.TryNormalize() != 0) {
         mVelocity.x = offsetFromContact.x;
         mVelocity.y = offsetFromContact.y;

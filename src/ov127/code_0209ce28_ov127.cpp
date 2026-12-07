@@ -656,7 +656,7 @@ void UnkStruct_0209dba8::StartNextPath() {
     mPos.z = firstPoint->z;
     mPointIndex = mPointIndex + 1;
     {
-        Vector t = ComputeVectorDifference(&mPos, &mPath->mUnk_04[mPointIndex]);
+        Vector t = ComputeVectorDifference(mPos, mPath->mUnk_04[mPointIndex]);
         mDirection.x = t.x;
         mDirection.y = t.y;
         mDirection.z = t.z;
@@ -699,7 +699,7 @@ void UnkStruct_0209dba8::AdvanceAlongPath() {
         if (mPointIndex < mPath->mUnk_00 - 1) {
             mPointIndex = mPointIndex + 1;
             {
-                Vector t = ComputeVectorDifference(&mPos, &mPath->mUnk_04[mPointIndex]);
+                Vector t = ComputeVectorDifference(mPos, mPath->mUnk_04[mPointIndex]);
                 mDirection.x = t.x;
                 mDirection.y = t.y;
                 mDirection.z = t.z;
