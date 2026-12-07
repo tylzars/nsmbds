@@ -971,9 +971,6 @@ void UnkStruct_020c2008::AdvanceVelocityAndPosition() {
 }
 
 void UnkStruct_020c2008::AdvanceHandlerAndMove() {
-    s32 c;
-    s32 d;
-    s32 e;
     mPrevPos.x = mPos.x;
     mPrevPos.y = mPos.y;
     mPrevPos.z = mPos.z;
@@ -982,13 +979,10 @@ void UnkStruct_020c2008::AdvanceHandlerAndMove() {
     }
     AdvanceVelocityAndPosition();
     if (mVelocity.y > (s32) ((s64) mLaunchVelocityY * 2891 + 0x800 >> 12)) {
-        c = mPos.z;
         if (mModelAndAnimation.mUnk_a0 == func_0205a70c(data_ov128_02104cf4.mData, 0)) {
-            c = mPos.z;
-            c = (u32) c;
-            d = mPos.y;
-            e = mPos.x;
-            c = mPos.z;
+            s32 c = mPos.z;
+            s32 d = mPos.y;
+            s32 e = mPos.x;
             u32 b = mObjectId;
             {
                 Vector a(e, d, c);
