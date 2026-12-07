@@ -204,12 +204,13 @@ src/main/code_0200c7d4.cpp:
 
 // provisional: file name and boundaries
 src/main/code_0200ce10.cpp:
+    complete
     .text       start:0x0200ce10 end:0x0200dee0
     .init       start:0x02025b0c end:0x02025b5c
-    .ctor       start:0x02039180 end:0x02039184
-    .autobss_3  start:0x020876e0 end:0x020887e0
     .rodata     start:0x0202630c end:0x0202632c
+    .ctor       start:0x02039180 end:0x02039184
     .data       start:0x0203ab68 end:0x0203ab6c
+    .autobss_3  start:0x020876e0 end:0x020887e0
 
 // provisional: file name and boundaries
 src/main/code_0200dee0.cpp:

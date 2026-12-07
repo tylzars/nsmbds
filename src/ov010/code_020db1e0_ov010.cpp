@@ -1,3 +1,4 @@
+#define UNK_021257D0_OUT_OF_LINE
 #include "ov010/code_020d8b40.h"
 #include "ov010/code_02108bec.h"
 #include "main/code_020119e8.h"
@@ -95,6 +96,8 @@ void UnkStruct_02132378::SetScaleFull() {
     mThreePartQuad.SetScale(0x1000);
     mScaleState = 2;
 }
+
+UnkStruct_021257d0::~UnkStruct_021257d0() {}
 
 Unk02022cb4 *LoadFileById(u32 fileId) {
     return func_02009c64(fileId, 0);

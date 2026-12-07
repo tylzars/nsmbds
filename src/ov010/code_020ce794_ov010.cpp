@@ -1,3 +1,4 @@
+#define UNK_020CE83C_OUT_OF_LINE
 #include "ov010/code_020cd7e0.h"
 #include "ov010/code_02108bec.h"
 #include "ov010/code_020cc2e0_ov010.h"
@@ -43,6 +44,8 @@ s32 UnkStruct_020ce83c::DrawObject() {
     RefreshNodePositionsAfterDraw();
     return 1;
 }
+
+UnkStruct_020ce83c::~UnkStruct_020ce83c() {}
 
 UnkStruct_020ce794 *func_ov010_020ce810(void) {
     return new UnkStruct_020ce794();

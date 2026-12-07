@@ -34,7 +34,11 @@ struct Unk02123d58 {
 class UnkStruct_020ce83c : public ReactiveObject {
 public:
     UnkStruct_020ce83c() {}
+#ifdef UNK_020CE83C_OUT_OF_LINE
+    virtual ~UnkStruct_020ce83c();
+#else
     virtual ~UnkStruct_020ce83c() {}
+#endif
     virtual s32 DrawObject();
     virtual void func_v67();
     virtual void RefreshNodePositionsAfterDraw();

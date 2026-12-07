@@ -37,6 +37,7 @@ src/ov010/code_020cdd1c_ov010.cpp:
 
 // provisional: file name and boundaries
 src/ov010/code_020ce794_ov010.cpp:
+    complete
     .text       start:0x020ce794 end:0x020ceac8
     .data       start:0x02123d58 end:0x02123ed8
 
@@ -152,12 +153,14 @@ src/ov010/code_020d9ebc_ov010.cpp:
 
 // provisional: file name and boundaries
 src/ov010/code_020dadd4_ov010.cpp:
+    complete
     .text       start:0x020dadd4 end:0x020db1e0
     .data       start:0x021256b4 end:0x021257c8
     .bss        start:0x02129434 end:0x02129438
 
 // provisional: file name and boundaries
 src/ov010/code_020db1e0_ov010.cpp:
+    complete
     .text       start:0x020db1e0 end:0x020db4e0
     .data       start:0x021257c8 end:0x021258dc
 

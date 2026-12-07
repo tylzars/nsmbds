@@ -59,8 +59,8 @@ _Z19func_ov010_020ce624j kind:function(arm,size=0x34) addr:0x020ce624
 _Z19func_ov010_020ce658v kind:function(arm,size=0x84) addr:0x020ce658
 _ZN18UnkStruct_02123d10D1Ev kind:function(arm,size=0x58) addr:0x020ce6dc weak
 _ZN18UnkStruct_02123d10D0Ev kind:function(arm,size=0x60) addr:0x020ce734 weak
-_ZN18UnkStruct_020ce794D1Ev kind:function(arm,size=0x20) addr:0x020ce794
-_ZN18UnkStruct_020ce794D0Ev kind:function(arm,size=0x28) addr:0x020ce7b4
+_ZN18UnkStruct_020ce794D1Ev kind:function(arm,size=0x20) addr:0x020ce794 weak
+_ZN18UnkStruct_020ce794D0Ev kind:function(arm,size=0x28) addr:0x020ce7b4 weak
 _ZN18UnkStruct_020ce79416AdvanceOnExecuteEv kind:function(arm,size=0x18) addr:0x020ce7dc
 _ZN18UnkStruct_020ce79410DrawObjectEv kind:function(arm,size=0x1c) addr:0x020ce7f4
 _Z19func_ov010_020ce810v kind:function(arm,size=0x2c) addr:0x020ce810
@@ -2015,7 +2015,7 @@ _ZTV16RotatingPlatform kind:data(any) addr:0x02125360
 _ZTV18UnkStruct_02125484 kind:data(any) addr:0x0212547c weak
 _ZTV18UnkStruct_021255a0 kind:data(word[71]) addr:0x02125598 weak
 _ZTV18UnkStruct_021256bc kind:data(word[69]) addr:0x021256b4
-_ZTV18UnkStruct_021257d0 kind:data(any) addr:0x021257c8
+_ZTV18UnkStruct_021257d0 kind:data(word[69]) addr:0x021257c8
 @5643 kind:data(any) addr:0x021258dc local
 @5647 kind:data(any) addr:0x021258e4 local
 @5639 kind:data(any) addr:0x021258ec local
@@ -2852,7 +2852,7 @@ startFuncs$8128 kind:bss addr:0x0212aff0 local
 setupFuncs$8193 kind:bss(size=0xb0) addr:0x0212b0a0 local
 _ZTV18UnkStruct_02123cc0 kind:data(any) addr:0x02123cb8
 _ZTV18UnkStruct_020ce794 kind:data(any) addr:0x02123d64
-_ZTV18UnkStruct_020ce83c kind:data(any) addr:0x02123dbc
+_ZTV18UnkStruct_020ce83c kind:data(word[71]) addr:0x02123dbc
 _ZTV18UnkStruct_021246e8 kind:data(word[69]) addr:0x021246e0
 _ZTV18UnkStruct_02124814 kind:data(any) addr:0x0212480c
 _ZTV18UnkStruct_02124958 kind:data(any) addr:0x02124950

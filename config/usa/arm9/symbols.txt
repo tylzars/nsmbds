@@ -387,7 +387,7 @@ _Z26AddMainOamEntriesWithScaleP14OamSourceEntryiiihhP11PlaneVectortP14RotationCe
 BuildAndUploadOam kind:function(arm,size=0x1e8) addr:0x0200da60
 _Z13func_0200dc48v kind:function(arm,size=0x14c) addr:0x0200dc48
 ResetOamBuffers kind:function(arm,size=0x128) addr:0x0200dd94
-__arraydtor$3326 kind:function(arm,size=0x24) addr:0x0200debc
+__arraydtor$1025 kind:function(arm,size=0x24) addr:0x0200debc local
 _Z13func_0200dee0Phi kind:function(arm,size=0x160) addr:0x0200dee0
 _Z13func_0200e040v kind:function(arm,size=0x6c) addr:0x0200e040
 _Z13func_0200e0aci kind:function(arm,size=0x4c) addr:0x0200e0ac
@@ -1400,7 +1400,7 @@ __sinit_code_02006b64.cpp kind:function(arm,size=0x38) addr:0x02025a44 local
 __sinit_code_02025a7c.cpp kind:function(arm,size=0x4) addr:0x02025a7c local
 __sinit_code_0200a234.cpp kind:function(arm,size=0x88) addr:0x02025a80 local
 __sinit_02025b08 kind:function(arm,size=0x4) addr:0x02025b08
-__sinit_02025b0c kind:function(arm,size=0x50) addr:0x02025b0c
+__sinit_code_0200ce10.cpp kind:function(arm,size=0x50) addr:0x02025b0c local
 __sinit_code_02010094.cpp kind:function(arm,size=0x40) addr:0x02025b5c local
 __sinit_code_02010c18.cpp kind:function(arm,size=0x5c) addr:0x02025b9c local
 __sinit_code_020132a0.cpp kind:function(arm,size=0x34) addr:0x02025bf8 local
@@ -1427,7 +1427,7 @@ data_020262d0 kind:data(any) addr:0x020262d0
 data_020262dc kind:data(word[4]) addr:0x020262dc
 data_020262ec kind:data(any) addr:0x020262ec
 data_0202630c kind:data(any) addr:0x0202630c
-gEntrySizes kind:data(any) addr:0x02026314
+gEntrySizes kind:data(word[6]) addr:0x02026314
 data_0202632c kind:data(any) addr:0x0202632c
 data_0202633c kind:data(any) addr:0x0202633c
 data_020263b4 kind:data(any) addr:0x020263b4
@@ -1459,7 +1459,7 @@ __sinit__ kind:data(word) addr:0x02039170
 .p__sinit_code_02025a7c.cpp kind:data(word) addr:0x02039174 local
 .p__sinit_code_0200a234.cpp kind:data(word) addr:0x02039178 local
 .p__sinit_02025b08 kind:data(word) addr:0x0203917c
-.p__sinit_02025b0c kind:data(word) addr:0x02039180
+.p__sinit_code_0200ce10.cpp kind:data(word) addr:0x02039180 local
 .p__sinit_code_02010094.cpp kind:data(word) addr:0x02039184 local
 .p__sinit_code_02010c18.cpp kind:data(word) addr:0x02039188 local
 .p__sinit_code_020132a0.cpp kind:data(word) addr:0x0203918c local
@@ -1646,7 +1646,7 @@ gArchiveSlots kind:data(any) addr:0x0203a6c0
 @3156 kind:data(byte[9]) addr:0x0203ab48 local
 @3193 kind:data(word) addr:0x0203ab54 local
 _ZTV8FileSlot kind:data(word[4]) addr:0x0203ab58
-data_0203ab68 kind:data(any) addr:0x0203ab68
+data_0203ab68 kind:data(word) addr:0x0203ab68
 data_0203ab6c kind:data(byte[1]) addr:0x0203ab6c
 data_0203ab70 kind:data(byte[1]) addr:0x0203ab70
 _ZTV18UnkStruct_0200e514 kind:data(word[5]) addr:0x0203ab74

@@ -639,7 +639,11 @@ public:
 
 class UnkStruct_021256bc : public ReactiveObject {
 public:
+#ifdef UNK_021256BC_OUT_OF_LINE
+    virtual ~UnkStruct_021256bc();
+#else
     virtual ~UnkStruct_021256bc() {}
+#endif
     virtual s32 TryInitOnCreate();
 };
 
@@ -783,7 +787,11 @@ public:
 
 class UnkStruct_021257d0 : public UnkStruct_021256bc {
 public:
+#ifdef UNK_021257D0_OUT_OF_LINE
+    virtual ~UnkStruct_021257d0();
+#else
     virtual ~UnkStruct_021257d0() {}
+#endif
     virtual s32 TryInitOnCreate();
     virtual s32 TryCreateModelsOrLocateTex();
 
