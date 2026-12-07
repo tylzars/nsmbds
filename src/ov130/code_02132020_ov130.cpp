@@ -445,7 +445,7 @@ void UnkStruct_02138f3c::func_ov130_0213311c() {
     switch (data_ov130_021395f4) {
         case 1: {
             for (s32 v1 = 0; v1 < 5; v1++) {
-                u32 v2 = func_02012824(data_ov130_02137de8, v1);
+                u32 v2 = UnpackTableValue(data_ov130_02137de8, v1);
                 s32 v4 = 0;
                 u32 v3 = 100000;
                 for (; v4 < 6; v4++) {
@@ -459,7 +459,7 @@ void UnkStruct_02138f3c::func_ov130_0213311c() {
         }
 
         case 2: {
-            u32 v1 = func_02012824(data_ov130_02137de8, 0);
+            u32 v1 = UnpackTableValue(data_ov130_02137de8, 0);
             u32 v2 = 100000;
             for (s32 v3 = 0; v3 < 6; v3++) {
                 mValues[0][v3] = v1 / v2;
@@ -472,7 +472,7 @@ void UnkStruct_02138f3c::func_ov130_0213311c() {
 
         case 3: {
             for (s32 v1 = 0; v1 < 5; v1++) {
-                u32 v2 = func_02012824(data_ov130_02137de8, v1);
+                u32 v2 = UnpackTableValue(data_ov130_02137de8, v1);
                 u32 v3 = 100000;
                 for (s32 v4 = 0; v4 < 6; v4++) {
                     mValues[v1][v4] = v2 / v3;
@@ -486,7 +486,7 @@ void UnkStruct_02138f3c::func_ov130_0213311c() {
 
         case 5: {
             for (s32 v1 = 0; v1 < 5; v1++) {
-                u32 v2 = func_02012824(data_ov130_02137de8, v1);
+                u32 v2 = UnpackTableValue(data_ov130_02137de8, v1);
                 u32 v3 = v2 / 60;
                 u32 v4 = 1000;
                 s32 v5;

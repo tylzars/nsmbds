@@ -134,7 +134,7 @@ void func_02004f3c(void) {
     ResetDisplayRegisters();
     PM_Init();
     InitBackupAndStoreString((void *) 0xd01, data_02039808);
-    func_02013100();
+    ClearSaveCache();
     InitFileSystem();
     func_020097d0();
     if (a != 0) {

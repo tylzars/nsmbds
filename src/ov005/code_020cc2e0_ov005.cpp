@@ -285,19 +285,19 @@ u32 UnkStruct_020cccc8::func_ov005_020cc404() {
     s32 i;
     u32 result = 1;
     if ((mCheckMask & 0x1000) != 0) {
-        result = result & func_02012ff0(&data_02088bdc.mUnk_33c);
+        result = result & TryResetAndWriteSlotIndexBlock(&data_02088bdc.mUnk_33c);
         if (mCheckMask == 0x1000) {
             return result;
         }
     }
     for (i = 0; i < 3; i++) {
         if ((mCheckMask & (0x100 << i)) != 0) {
-            result = result & func_02012ee0(i, &data_02088bdc);
+            result = result & TryResetAndWriteSlotSaveBlock(i, &data_02088bdc);
         }
     }
     if ((mCheckMask & 0x800) != 0) {
-        func_020128d8(&data_02088bdc.mUnk_248);
-        result = result & func_0201289c(&data_02088bdc.mUnk_248);
+        ResetValueTableBlock(&data_02088bdc.mValueTableBlock);
+        result = result & TryWriteValueTableBlock(&data_02088bdc.mValueTableBlock);
     }
     return result;
 }

@@ -246,7 +246,7 @@ void func_ov130_021226e0(void) {
         for (b = 0; b < 5; b++) {
             u32 v1 = func_ov130_02122740(a);
             if (v1 != 255) {
-                func_02012788(v1, b, data_ov130_02137f60[a].mUnk_10[b]);
+                PackTableValue(v1, b, data_ov130_02137f60[a].mUnk_10[b]);
             }
         }
     }

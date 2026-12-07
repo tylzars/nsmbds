@@ -24,7 +24,7 @@ s32 func_ov000_020aab74(void *a, s32 b);
 BOOL func_ov000_020aaf30(void *a, UnkStruct_02039208 *b);
 
 class TileMapView;
-u32 func_0202040c(s32 a);
+u32 GetCoinCount(s32 a);
 
 extern const u8 data_ov000_020c2598[20];
 extern const u8 data_ov000_020c25ac[20];

@@ -306,11 +306,11 @@ void UnkStruct_020cd0f0::RefreshResultMasks() {
         mResultMasks[i] = 0;
     }
     for (i = 0; i < 3; i++) {
-        s32 slotResult = func_02012f64(i, &data_02088bdc);
+        s32 slotResult = StoreIndexAndReadSlotSaveBlock(i, &data_02088bdc);
         if (slotResult == 0) {
             mResultMasks[0] |= 0x100 << i;
         } else if (slotResult == 3) {
-            if (func_02012ee0(data_02088bdc.mUnk_33c.mUnk_10, &data_02088bdc) == 0) {
+            if (TryResetAndWriteSlotSaveBlock(data_02088bdc.mUnk_33c.mUnk_10, &data_02088bdc) == 0) {
                 mResultMasks[3] |= 0x100 << i;
             } else {
                 mResultMasks[0] |= 0x100 << i;
@@ -321,7 +321,7 @@ void UnkStruct_020cd0f0::RefreshResultMasks() {
             mResultMasks[1] |= 0x100 << i;
         }
     }
-    s32 firstExtraResult = func_020128c4(&data_02088bdc.mUnk_248);
+    s32 firstExtraResult = ReadValueTableBlock(&data_02088bdc.mValueTableBlock);
     if (firstExtraResult == 0) {
         mResultMasks[0] |= 0x800;
     } else if (firstExtraResult == 3) {
@@ -335,11 +335,11 @@ void UnkStruct_020cd0f0::RefreshResultMasks() {
     } else {
         mResultMasks[1] |= 0x800;
     }
-    s32 secondExtraResult = func_02013050(&data_02088bdc.mUnk_33c);
+    s32 secondExtraResult = ReadSlotIndexBlock(&data_02088bdc.mUnk_33c);
     if (secondExtraResult == 0) {
         mResultMasks[0] |= 0x1000;
     } else if (secondExtraResult == 3) {
-        if (func_02013090() == 0) {
+        if (TryResetAndWriteMarkedSlotIndex() == 0) {
             mResultMasks[3] |= 0x1000;
         } else {
             mResultMasks[0] |= 0x1000;

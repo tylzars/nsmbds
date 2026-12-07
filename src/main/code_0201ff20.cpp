@@ -39,54 +39,54 @@ void func_0202042c(s32 a) {
     data_0208b374[a]++;
 }
 
-void func_0202041c(s32 a, u32 b) {
-    data_0208b37c[a] = b;
+void SetCoinCount(s32 slotIndex, u32 coins) {
+    gCoinCounts[slotIndex] = coins;
 }
 
-u32 func_0202040c(s32 a) {
-    return data_0208b37c[a];
+u32 GetCoinCount(s32 slotIndex) {
+    return gCoinCounts[slotIndex];
 }
 
 static inline BOOL func_02020354_inline(void) {
     return data_02085a84 != 0;
 }
 
-BOOL func_02020354(s32 a) {
-    if (a < 0 || a >= 2) {
+BOOL TryAddCoin(s32 slotIndex) {
+    if (slotIndex < 0 || slotIndex >= 2) {
         return 0;
     }
     if (func_02020354_inline()) {
-        if (data_0208b37c[a] != 7) {
-            data_0208b37c[a]++;
+        if (gCoinCounts[slotIndex] != 7) {
+            gCoinCounts[slotIndex]++;
         } else {
-            func_ov000_020bf150(a);
-            data_0208b37c[a] = 0;
+            func_ov000_020bf150(slotIndex);
+            gCoinCounts[slotIndex] = 0;
         }
     } else {
-        if (data_0208b37c[a] != 99) {
-            data_0208b37c[a]++;
+        if (gCoinCounts[slotIndex] != 99) {
+            gCoinCounts[slotIndex]++;
         } else {
-            func_ov000_0209ab04(8, a);
-            data_0208b37c[a] = 0;
+            func_ov000_0209ab04(8, slotIndex);
+            gCoinCounts[slotIndex] = 0;
         }
     }
     return 1;
 }
 
-void func_02020344(s32 a, u32 b) {
-    data_0208b384[a] = b;
+void SetScore(s32 slotIndex, u32 score) {
+    gScores[slotIndex] = score;
 }
 
-u32 func_02020334(s32 a) {
-    return data_0208b384[a];
+u32 GetScore(s32 slotIndex) {
+    return gScores[slotIndex];
 }
 
-void func_02020300(u32 a, s32 b) {
-    if (a & ~1) {
+void AddScore(u32 slotIndex, s32 amount) {
+    if (slotIndex & ~1) {
         return;
     }
-    data_0208b384[a] += b;
-    data_02088bdc.mUnk_34 += b;
+    gScores[slotIndex] += amount;
+    data_02088bdc.mRunningScore += amount;
 }
 
 void func_020202f0(s32 a, s32 b) {

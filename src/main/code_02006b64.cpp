@@ -741,7 +741,7 @@ void func_02006cf4(void) {
 }
 
 void func_02006ca4(void) {
-    func_02020628();
+    ResetAllSlots();
     func_02006c7c();
     func_020066f8();
     data_02085a2c = 0;

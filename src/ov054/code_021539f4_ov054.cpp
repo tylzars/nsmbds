@@ -56,7 +56,7 @@ void UnkStruct_0216cef8::AdvanceCurrentFuncOrDefault() {
 
 BOOL UnkStruct_0216cef8::func_ov054_02154208() {
     if ((mUnk_4a4.mUnk_64 & 0x400000) != 0) {
-        func_02020354(GetCurrentSlotObject()->mOwnerSlot);
+        TryAddCoin(GetCurrentSlotObject()->mOwnerSlot);
         data_ov000_020ca2d4[mUnk_51c] = data_ov000_020ca2d4[mUnk_51c] + 1;
         UnkStruct_02039208 v1(mPos.x, mPos.y + 0x8000, 0x200000);
         CreateEmitterAt(0xea, &v1);

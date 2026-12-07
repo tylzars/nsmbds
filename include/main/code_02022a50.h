@@ -17,7 +17,7 @@ struct Unk02022d98 {
     /* 04 */ s32 mUnk_04;
 };
 
-class UnkStruct_02021eb8 : public UnkStruct_02021ae8 {
+class UnkStruct_02021eb8 : public EmitterKeeper {
 public:
     UnkStruct_02021eb8();
     virtual void InitStartedRecord(Unk02021bf0 *b);
@@ -26,7 +26,7 @@ public:
     /* 04 */ s16 mUnk_04;
 };
 
-class UnkStruct_02021d20 : public UnkStruct_02021ae8 {
+class UnkStruct_02021d20 : public EmitterKeeper {
 public:
     virtual BOOL TryKeepRecord(Unk02021bf0 *b, s32 c);
 };
@@ -36,7 +36,7 @@ public:
     virtual BOOL TryKeepRecord(Unk02021bf0 *b, s32 c);
 };
 
-class UnkStruct_02021d78 : public UnkStruct_02021ae8 {
+class UnkStruct_02021d78 : public EmitterKeeper {
 public:
     virtual BOOL TryKeepRecord(Unk02021bf0 *b, s32 c);
 };
@@ -56,11 +56,11 @@ public:
     void InitSecondEmitterManager();
     void InitEmitterManagers(s32 a);
 
-    /* 04 */ Unk02022cb4 *mUnk_04;
-    /* 08 */ Unk02022cb4 *mUnk_08;
-    /* 0c */ Unk0204f4e0M *mUnk_0c;
-    /* 10 */ Unk0204f4e0M *mUnk_10;
-    /* 14 */ Unk02021bac mUnk_14;
+    /* 04 */ Unk02022cb4 *mFirstResourceFile;
+    /* 08 */ Unk02022cb4 *mSecondResourceFile;
+    /* 0c */ Unk0204f4e0M *mFirstEmitterManager;
+    /* 10 */ Unk0204f4e0M *mSecondEmitterManager;
+    /* 14 */ EmitterEntryTable mEntryTable;
     /* 75c */ s32 mUnk_75c;
     /* 760 */ Unk02021eb8 mUnk_760;
     /* 76c */ UnkStruct_02021e00 mUnk_76c;
@@ -79,7 +79,7 @@ public:
     /* 7ec */ UnkStruct_02021eb8 mUnk_7ec;
 };
 
-extern u8 data_0203cf80;
+extern u8 gEmitterAdvanceAllowed;
 extern const u32 data_02026c74[3];
 extern const Unk02022d98 data_02026c80[9];
 
@@ -96,7 +96,7 @@ Unk02021bf0 *CreateEmitterAt(u32 a, UnkStruct_02039208 *b);
 void func_02022be4(void);
 u32 func_02022d68(void);
 const Unk02022d98 *func_02022d98(s32 a);
-u32 func_0202308c(s32 a);
+u32 AllocEmitterPoolBytes(s32 a);
 void func_020232bc(ReactiveObject *a, UnkStruct_02039208 *b);
 s32 AllocTextureOffsetFromEndCallback(s32 a);
 Unk02022cb4 *func_020232e8(void);

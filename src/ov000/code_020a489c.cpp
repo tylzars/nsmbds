@@ -422,10 +422,10 @@ void TileContact::func_ov000_020aad48(u16 a, u16 b, s32 c, UnkStruct_02039208 *d
     BOOL f = data_02085a84 != 0;
     if (f) {
         s8 h = mUnk_8e;
-        func_ov000_0209aad0(d, func_0202040c(h), h);
+        func_ov000_0209aad0(d, GetCoinCount(h), h);
     }
-    func_02020354(mUnk_8e);
-    func_02020300(mUnk_8e, 100);
+    TryAddCoin(mUnk_8e);
+    AddScore(mUnk_8e, 100);
     if (c != 0) {
         data_ov000_020cad40->WriteTileValueFromTable(a, b, 0, 0);
     }
@@ -2466,10 +2466,10 @@ void Unk020a70a0::func_ov000_020a70a0(u32 a, u8 b, s8 c, u8 d) {
                 if (m5 != 0) {
                     e = q->mOwnerSlot;
                     if (data_02085a84 != 0 ? 1 : 0) {
-                        func_ov000_0209aad0(&o, func_0202040c(e), e);
+                        func_ov000_0209aad0(&o, GetCoinCount(e), e);
                     }
-                    func_02020354(e);
-                    func_02020300(q->mOwnerSlot, 100);
+                    TryAddCoin(e);
+                    AddScore(q->mOwnerSlot, 100);
                     data_ov000_020cad40->WriteTileValueFromTable(x, y, 0, 0);
                     o.func_ov000_020aad00(v);
                     StartSoundId(0x16c, &o);

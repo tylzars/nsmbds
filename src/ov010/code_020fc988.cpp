@@ -2248,7 +2248,7 @@ void SlotPlayer::func_ov010_021207d8() {
     if ((mUnk_780 & 0x40000000) != 0) {
         return;
     }
-    func_02021f0c();
+    SkipNextEmitterAdvance();
 }
 
 BOOL SlotPlayer::StartPowerChange() {
@@ -4448,7 +4448,7 @@ void SlotPlayer::func_ov010_0211be68() {
         row->mUnk_04 - data_ov000_020cad94[slot] + (s32) (((s64) sine * fixedRadius + 0x800) >> 12), 0);
     func_ov010_020fdbcc(&position);
     StartSoundStacked(0x128, &mPos);
-    func_02020300(slot, 4000);
+    AddScore(slot, 4000);
 }
 
 void SlotPlayer::func_ov010_0211be18() {

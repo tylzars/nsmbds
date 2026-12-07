@@ -168,7 +168,7 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 b) {
         mUnk_c8[i].mUnk_00 = 0x1000;
         mUnk_c8[i].mUnk_04 = 0x1000;
         mUnk_f4[i] = 0;
-        if ((u8) (data_02085a2c & (1 << i)) != 0 || func_02012a3c(i) != 0) {
+        if ((u8) (data_02085a2c & (1 << i)) != 0 || GetCurrentCourseLowBit(i) != 0) {
             mUnk_e8[i] = 0xff;
         } else {
             mUnk_e8[i] = k;
@@ -220,7 +220,7 @@ void SubScreenPanel::RefreshSlotPanel(s32 b) {
     BOOL v6;
 
     if (!func_020c03c8_inline1()) {
-        WriteDecimalDigitTiles(data_ov054_0216f4c4, data_ov054_0216f554, func_02020334(b), 8, 1);
+        WriteDecimalDigitTiles(data_ov054_0216f4c4, data_ov054_0216f554, GetScore(b), 8, 1);
         WriteDecimalDigitTiles((OamSourceEntry *) data_ov000_020ca00c[data_02085a50], data_ov054_0216f554,
                                func_02020570(b), 2, 3);
     } else {
@@ -659,11 +659,11 @@ void SubScreenPanel::func_ov000_020bf3cc(s32 b) {
     v1 = func_02020570(b);
     mUnk_44[b] = func_ov000_020bfc90(v1);
     mUnk_64[b] = func_ov000_020bfc60(v1);
-    v1 = func_02020334(b);
+    v1 = GetScore(b);
     mUnk_5c[b] = func_ov000_020bfc90(v1);
     mUnk_6a[b] = func_ov000_020bfc60(v1);
     for (i = 0; i < 3; i++) {
-        if ((u8) (data_02085a2c & (1 << i)) == 0 && func_02012a3c(i) == 0) {
+        if ((u8) (data_02085a2c & (1 << i)) == 0 && GetCurrentCourseLowBit(i) == 0) {
             continue;
         }
         if (mUnk_e8[i] == 0 || mUnk_e8[i] == 0xff) {
@@ -881,7 +881,7 @@ void SubScreenPanel::func_ov000_020beac4() {
     }
     p = (u8 *) this + 0xc4;
     for (i = 0; i < 3; i++, p += 12) {
-        if ((u8) (data_02085a2c & (1 << i)) == 0 && func_02012a3c(i) == 0) {
+        if ((u8) (data_02085a2c & (1 << i)) == 0 && GetCurrentCourseLowBit(i) == 0) {
             continue;
         }
         if (mUnk_e8[i] == 0) {

@@ -355,11 +355,11 @@ void UnkStruct_020cd2b8::func_ov002_020cc514() {
                 }
             }
             if (mUnk_218 != 0) {
-                func_02020580(0, mUnk_218);
-                func_02020580(1, mUnk_218);
+                SetLivesRemaining(0, mUnk_218);
+                SetLivesRemaining(1, mUnk_218);
             } else {
-                func_02020580(0, 3);
-                func_02020580(1, 3);
+                SetLivesRemaining(0, 3);
+                SetLivesRemaining(1, 3);
             }
             break;
         }

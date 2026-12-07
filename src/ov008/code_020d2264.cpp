@@ -415,14 +415,14 @@ s32 UnkStruct_020d2264::TryInitOnCreate() {
     mUnk_2204 = 16;
     mUnk_20c4 = 0xb00;
     s32 v10 = 0;
-    s32 v11 = data_02088bdc.mUnk_34;
+    s32 v11 = data_02088bdc.mRunningScore;
     for (v3 = 0; v3 < 2; v3++) {
         if (v11 >= 50000) {
             v11 -= 50000;
             v10++;
         }
     }
-    data_02088bdc.mUnk_34 = v11 % 50000;
+    data_02088bdc.mRunningScore = v11 % 50000;
     for (v3 = 0; v3 < 2; v3++) {
         v4 = data_02088bdc.mUnk_40;
         if (data_02088bdc.mUnk_228.mUnk_00[v4][v3][0] == 0xff && v10 != 0) {

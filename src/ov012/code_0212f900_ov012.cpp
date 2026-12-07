@@ -106,7 +106,7 @@ BOOL UnkStruct_021320d0::func_ov012_0213042c() {
                 mScale.y = 0x1000;
                 mScale.z = 0x1000;
                 mUnk_754 = 8;
-                func_02020300(mUnk_756, 8000);
+                AddScore(mUnk_756, 8000);
                 StartSoundId(0x178, &mUnk_550);
                 SetCurrentFunc(&data_ov012_02132510);
                 mUnk_570.func_ov000_020ab350();
@@ -139,9 +139,9 @@ BOOL UnkStruct_021320d0::func_ov012_0213042c() {
                 }
                 if (mUnk_754 == 9) {
                     StartSoundId(0x17b, &mUnk_550);
-                    func_02020544(mUnk_756);
+                    AddLifeToSlot(mUnk_756);
                 } else {
-                    func_02020300(mUnk_756, data_ov012_02131f0c[n]);
+                    AddScore(mUnk_756, data_ov012_02131f0c[n]);
                 }
             }
             func_020068f0(mUnk_08);

@@ -1133,11 +1133,11 @@ BOOL KoopaNew::LatchFlagAndAdvanceCurrentFunc(s32 argument) {
     if (isNewlyLatched != 0) {
         if (mEndProgress == 0) {
             mIsEdgeZoomRequested = 0;
-            func_02020300(gCurrentSlot, 4000);
+            AddScore(gCurrentSlot, 4000);
             SetKoopaNewCurrentFunc(this, func_ov013_0213b8f0_inline(), 1);
         } else if (mKind == 2) {
             if (func_ov013_0213886c() == 0) {
-                func_02020300(gCurrentSlot, 4000);
+                AddScore(gCurrentSlot, 4000);
             }
         }
     }

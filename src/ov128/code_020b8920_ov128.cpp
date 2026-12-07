@@ -73,7 +73,7 @@ UnkStruct_020bb3b4::UnkStruct_020bb3b4() {
     mBestValue = 0;
     mBestValueCopy = 0;
     mInsertIndex = -1;
-    SetTopValueIfLive(func_02012824(GetTableSlot(), 0));
+    SetTopValueIfLive(UnpackTableValue(GetTableSlot(), 0));
     TryLoadArchiveSlotList(data_0208fb98[mKindNumber]->mUnk_10, 0, 0);
 }
 
@@ -252,7 +252,7 @@ void UnkStruct_020bb3b4::DrawValueTable() {
     if (insertIndex >= 0) {
         for (row = 0; row < insertIndex; row++) {
             if (mRevealFrames >= (5 - row) * 20) {
-                DrawValueByKind(168, rowVertical, func_02012824(GetTableSlot(), row));
+                DrawValueByKind(168, rowVertical, UnpackTableValue(GetTableSlot(), row));
             }
             rowVertical += 24;
         }
@@ -267,7 +267,7 @@ void UnkStruct_020bb3b4::DrawValueTable() {
         rowVertical += 24;
         for (; row < 5; row++) {
             if (mRevealFrames >= (5 - row) * 20) {
-                DrawValueByKind(168, rowVertical, func_02012824(GetTableSlot(), row));
+                DrawValueByKind(168, rowVertical, UnpackTableValue(GetTableSlot(), row));
             }
             rowVertical += 24;
         }
@@ -275,7 +275,7 @@ void UnkStruct_020bb3b4::DrawValueTable() {
     }
     for (row = 0; row < 5; row++) {
         if (mRevealFrames >= (5 - row) * 20) {
-            DrawValueByKind(168, rowVertical, func_02012824(GetTableSlot(), row));
+            DrawValueByKind(168, rowVertical, UnpackTableValue(GetTableSlot(), row));
         }
         rowVertical += 24;
     }
@@ -872,9 +872,9 @@ void UnkStruct_020bb3b4::AddToTable() {
         return;
     }
     for (i = 4; i > mInsertIndex; i--) {
-        func_02012788(GetTableSlot(), i, func_02012824(GetTableSlot(), i - 1));
+        PackTableValue(GetTableSlot(), i, UnpackTableValue(GetTableSlot(), i - 1));
     }
-    func_02012788(GetTableSlot(), mInsertIndex, GetLatestValueIfLive());
+    PackTableValue(GetTableSlot(), mInsertIndex, GetLatestValueIfLive());
     data_ov130_021395e0 = 1;
     ClearTopValueBeatenIfLive();
     mBestValueCopy = GetBestValueIfLive();
@@ -891,7 +891,7 @@ void AddToTableIfLive(void) {
 s32 GetTableFirstOrDefaultIfLive(void) {
     u32 first;
     if (gLiveObject != 0) {
-        first = func_02012824(gLiveObject->GetTableSlot(), 0);
+        first = UnpackTableValue(gLiveObject->GetTableSlot(), 0);
         if (first == 0) {
             first = data_ov130_02139604.mUnk_10;
         }
@@ -904,7 +904,7 @@ s32 GetTableSecondIfLive(void) {
     if (gLiveObject == 0) {
         return 0;
     }
-    return func_02012824(gLiveObject->GetTableSlot(), 1);
+    return UnpackTableValue(gLiveObject->GetTableSlot(), 1);
 }
 
 void SetTableFirstTwoIfLive(s32 firstValue, s32 secondValue) {
@@ -925,8 +925,8 @@ void SetTableFirstTwoIfLive(s32 firstValue, s32 secondValue) {
     if (firstValue == GetTableFirstOrDefaultIfLive() && secondValue == GetTableSecondIfLive()) {
         return;
     }
-    func_02012788(gLiveObject->GetTableSlot(), 0, firstValue);
-    func_02012788(gLiveObject->GetTableSlot(), 1, secondValue);
+    PackTableValue(gLiveObject->GetTableSlot(), 0, firstValue);
+    PackTableValue(gLiveObject->GetTableSlot(), 1, secondValue);
     data_ov130_021395e0 = 1;
 }
 
@@ -937,13 +937,13 @@ s32 UnkStruct_020bb3b4::GetInsertIndexForValue(s32 value) {
             return -1;
         }
         for (i = 0; i < 5; i++) {
-            if (func_02012824(GetTableSlot(), i) > value) {
+            if (UnpackTableValue(GetTableSlot(), i) > value) {
                 return i;
             }
         }
     } else {
         for (i = 0; i < 5; i++) {
-            if (func_02012824(GetTableSlot(), i) < value) {
+            if (UnpackTableValue(GetTableSlot(), i) < value) {
                 return i;
             }
         }

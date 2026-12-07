@@ -1011,7 +1011,7 @@ void func_ov000_0209eefc(s32 a, s32 b, u8 c, u32 d, u8 e, s8 f, u16 g) {
     u32 h = (c << 4) | (d << 8) | (((u32) e << 24) & 0x3000000) | ((f & 3) << 16) | (g << 20);
     func_ov000_020a0b64(0xf1, h, &v, 0, 0, 0);
     if ((f & 3) != 3) {
-        func_02020300(f, 10);
+        AddScore(f, 10);
     }
     StartSoundId(0x177, &v);
 }
@@ -1025,7 +1025,7 @@ void func_ov000_0209ee64(s32 a, s32 b, u32 c, s32 d, u8 e, s8 f, u16 g) {
     v.y -= 0x10000;
     u32 h = c | (g << 8);
     if (f >= 0) {
-        func_02020300(f, 10);
+        AddScore(f, 10);
     }
     if (f < 0) {
         f = 0;
@@ -2913,10 +2913,10 @@ void func_ov000_0209ac0c(UnkStruct_02039208 *a, u32 b, s32 c) {
     }
     AddTransientForSlotToPool(data_ov000_020c1f84[b], a, c);
     if (b != 8) {
-        func_02020300(c, data_ov000_020c2078[b]);
+        AddScore(c, data_ov000_020c2078[b]);
     } else {
         StartSoundId(0x17b, a);
-        func_02020544(c);
+        AddLifeToSlot(c);
     }
 }
 
@@ -2958,10 +2958,10 @@ void func_ov000_0209aa5c(UnkStruct_02039208 *a, u32 b, s32 c) {
     }
     AddTransientForSlotToPool(data_ov000_020c1f90[b], a, c);
     if (b < 5) {
-        func_02020300(c, data_ov000_020c20c8[b]);
+        AddScore(c, data_ov000_020c20c8[b]);
     } else {
         StartSoundId(0x17b, a);
-        func_02020544(c);
+        AddLifeToSlot(c);
     }
 }
 
@@ -2981,10 +2981,10 @@ void func_ov000_0209a990(UnkStruct_02039208 *a, u32 b, s32 c) {
     }
     AddTransientForSlotToPool(data_ov000_020c1f78[b], a, c);
     if (b < 5) {
-        func_02020300(c, data_ov000_020c2050[b]);
+        AddScore(c, data_ov000_020c2050[b]);
     } else {
         StartSoundId(0x17b, a);
-        func_02020544(c);
+        AddLifeToSlot(c);
     }
 }
 

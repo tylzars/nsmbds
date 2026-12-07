@@ -219,7 +219,7 @@ s32 UnkStruct_0216d030::TryInitOnCreate() {
     u32 v1 = mUnk_08;
     mUnk_50c = (v1 >> 8) & 0xf;
     mUnk_508 = 0;
-    if (func_02012a3c(mUnk_50c) != 0) {
+    if (GetCurrentCourseLowBit(mUnk_50c) != 0) {
         mUnk_508 = 1;
     } else if ((u8) (data_02085a2c & (1 << mUnk_50c)) != 0) {
         return FALSE;

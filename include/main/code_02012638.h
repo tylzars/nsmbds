@@ -27,12 +27,12 @@ struct Unk02088e04 {
 };
 
 struct Unk02088bdcB {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
+    /* 00 */ u32 mVersionTag;
+    /* 04 */ u32 mWrittenBits;
     /* 08 */ u32 mUnk_08;
-    /* 0c */ u32 mUnk_0c;
-    /* 10 */ u32 mUnk_10;
-    /* 14 */ u32 mUnk_14;
+    /* 0c */ u32 mLivesRemaining;
+    /* 10 */ u32 mCoinCount;
+    /* 14 */ u32 mScore;
     /* 18 */ u32 mUnk_18;
     /* 1c */ u32 mUnk_1c;
     /* 20 */ u32 mUnk_20;
@@ -40,13 +40,13 @@ struct Unk02088bdcB {
     /* 28 */ u32 mUnk_28;
     /* 2c */ u32 mUnk_2c;
     /* 30 */ s32 mUnk_30;
-    /* 34 */ u32 mUnk_34;
+    /* 34 */ u32 mRunningScore;
     /* 38 */ u32 mUnk_38;
     /* 3c */ u32 mUnk_3c;
     /* 40 */ u32 mUnk_40;
 };
 
-struct Unk02088bdc : Unk02088bdcB {
+struct SlotSaveBlock : Unk02088bdcB {
     /* 44 */ Unk02088c20 mUnk_44;
     /* 54 */ u32 mUnk_54;
     /* 58 */ u32 mUnk_58;
@@ -60,36 +60,36 @@ struct Unk02088bdc : Unk02088bdcB {
     /* 228 */ Unk02088e04 mUnk_228;
 };
 
-struct Unk02088e24 {
-    /* 00 */ u32 mUnk_00;
+struct ValueTableBlock {
+    /* 00 */ u32 mVersionTag;
     /* 04 */ u32 mUnk_04;
-    /* 08 */ u8 mUnk_08[18][13];
+    /* 08 */ u8 mPackedValues[18][13];
     /* f2 */ u8 pad_f2[2];
 };
 
-struct Unk02088f18 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
+struct SlotIndexBlock {
+    /* 00 */ u32 mVersionTag;
+    /* 04 */ u32 mWrittenBits;
     /* 08 */ u32 mUnk_08;
     /* 0c */ u32 mUnk_0c;
     /* 10 */ u32 mUnk_10;
 };
 
-struct Unk02088bdcA : Unk02088bdc {
-    /* 248 */ Unk02088e24 mUnk_248;
-    /* 33c */ Unk02088f18 mUnk_33c;
+struct SaveCache : SlotSaveBlock {
+    /* 248 */ ValueTableBlock mValueTableBlock;
+    /* 33c */ SlotIndexBlock mUnk_33c;
 };
 
-struct Unk02012abc {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ u32 mUnk_0c;
+struct SlotSummary {
+    /* 00 */ u32 mStatusBits;
+    /* 04 */ u32 mLivesRemaining;
+    /* 08 */ u32 mCoinCount;
+    /* 0c */ u32 mScore;
     /* 10 */ u32 mUnk_10;
-    /* 14 */ u32 mUnk_14;
+    /* 14 */ u32 mWorldIndex;
 };
 
-extern Unk02088bdcA data_02088bdc;
+extern SaveCache data_02088bdc;
 extern s32 data_02088b78;
 extern s32 data_02088bd4;
 extern s32 data_02088bd8;
@@ -105,12 +105,12 @@ extern u32 data_02088f38;
 extern UnkStruct_02003090 data_02088f48;
 
 extern "C" {
-u32 func_0202040c(s32 a);
-u32 func_02020334(s32 a);
+u32 GetCoinCount(s32 a);
+u32 GetScore(s32 a);
 s32 func_020201b8(s32 a);
 u32 func_02020240(s32 a);
-void func_0202041c(s32 a, u32 b);
-void func_02020344(s32 a, u32 b);
+void SetCoinCount(s32 a, u32 b);
+void SetScore(s32 a, u32 b);
 void func_020201c8(s32 a, s8 b);
 void func_02020250(s32 a, u32 b);
 void func_020131fc(u32 a, u32 b);
@@ -123,37 +123,37 @@ void func_02012714(void);
 void func_02012744(void);
 void func_02012764(void);
 void func_02012768(void);
-void func_02012788(u32 a, s32 b, u32 c);
-u32 func_02012824(u32 a, s32 b);
-u32 func_0201289c(Unk02088e24 *a);
-s32 func_020128c4(void *a);
-void func_020128d8(Unk02088e24 *a);
+void PackTableValue(u32 a, s32 b, u32 c);
+u32 UnpackTableValue(u32 a, s32 b);
+u32 TryWriteValueTableBlock(ValueTableBlock *a);
+s32 ReadValueTableBlock(void *a);
+void ResetValueTableBlock(ValueTableBlock *a);
 u32 func_020128fc(void);
 s32 func_02012934(s32 a);
 void func_0201293c(u8 a);
 u32 func_020129b0(void);
 s32 func_02012a20(void);
-u8 func_02012a3c(u32 a);
-u8 func_02012a58(void);
+u8 GetCurrentCourseLowBit(u32 a);
+u8 GetCurrentCourseLowBits(void);
 u8 func_02012a78(u32 a, u8 b);
-void func_02012a98(u32 a, u32 b, u32 c);
-void func_02012abc(Unk02012abc *a);
-void func_02012d6c(u32 a, Unk02088bdc *b);
-u32 func_02012d70(u32 a, Unk02088bdc *b);
-u32 func_02012d98(u32 a, Unk02088bdc *b);
+void CombineCourseLowBits(u32 a, u32 b, u32 c);
+void RefreshSlotSummaries(SlotSummary *a);
+void func_02012d6c(u32 a, SlotSaveBlock *b);
+u32 func_02012d70(u32 a, SlotSaveBlock *b);
+u32 func_02012d98(u32 a, SlotSaveBlock *b);
 void func_02012da4(void);
-u32 func_02012e08(u32 a, u32 b, Unk02088bdc *c);
-u32 func_02012ee0(u32 a, Unk02088bdc *b);
-u32 func_02012f24(u32 a, Unk02088bdc *b);
-s32 func_02012f64(u32 a, Unk02088bdc *b);
-void func_02012f9c(Unk02088bdc *a);
-u32 func_02012ff0(Unk02088f18 *a);
-u32 func_0201301c(Unk02088f18 *a);
-s32 func_02013050(void *a);
-void func_02013064(Unk02088f18 *a);
-u32 func_02013090(void);
+u32 TryReadSlotSaveBlockIntoCounters(u32 a, u32 b, SlotSaveBlock *c);
+u32 TryResetAndWriteSlotSaveBlock(u32 a, SlotSaveBlock *b);
+u32 TryWriteMarkedSlotSaveBlock(u32 a, SlotSaveBlock *b);
+s32 StoreIndexAndReadSlotSaveBlock(u32 a, SlotSaveBlock *b);
+void ResetSlotSaveBlock(SlotSaveBlock *a);
+u32 TryResetAndWriteSlotIndexBlock(SlotIndexBlock *a);
+u32 TryWriteMarkedSlotIndexBlock(SlotIndexBlock *a);
+s32 ReadSlotIndexBlock(void *a);
+void ResetSlotIndexBlock(SlotIndexBlock *a);
+u32 TryResetAndWriteMarkedSlotIndex(void);
 u32 func_020130b4(void);
-void func_02013100(void);
+void ClearSaveCache(void);
 void func_02013164(void);
 Process *func_02013168(u32 a, u32 b, u32 c);
 Process *func_02013188(u16 a, void *b, u32 c, u32 d);

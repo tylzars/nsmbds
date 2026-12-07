@@ -61,7 +61,7 @@ struct Unk020217a0 {
 
 struct Unk02021bf0;
 
-class UnkStruct_02021ae8 {
+class EmitterKeeper {
 public:
     virtual void InitStartedRecord(Unk02021bf0 *a);
     virtual BOOL TryKeepRecord(Unk02021bf0 *a, s32 b);
@@ -95,37 +95,37 @@ struct Unk02021bf0 {
     /* 78 */ s32 mUnk_78;
 };
 
-struct Unk020218e0 {
+struct EmitterEntry {
     /* 00 */ u32 mHandle;
     /* 04 */ s32 mEmitterIndex;
     /* 08 */ u8 mIsKept;
     /* 09 */ u8 pad_09[3];
     /* 0c */ Unk02021bf0 *mEmitter;
-    /* 10 */ UnkStruct_02021ae8 *mKeeper;
-    /* 14 */ Unk020218e0 *mPrev;
-    /* 18 */ Unk020218e0 *mNext;
+    /* 10 */ EmitterKeeper *mKeeper;
+    /* 14 */ EmitterEntry *mPrev;
+    /* 18 */ EmitterEntry *mNext;
 };
 
-struct Unk02021bac;
-void func_02021bac(Unk02021bac *a);
+struct EmitterEntryTable;
+void ClearEmitterEntryTable(EmitterEntryTable *a);
 
-struct Unk02021bac {
-    Unk02021bac() {
-        func_02021bac(this);
+struct EmitterEntryTable {
+    EmitterEntryTable() {
+        ClearEmitterEntryTable(this);
     }
 
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ u8 mUnk_04;
+    /* 000 */ s32 mLastHandle;
+    /* 004 */ u8 mSearchStartIndex;
     /* 005 */ u8 pad_05[3];
-    /* 008 */ Unk020218e0 mUnk_08[64];
-    /* 708 */ Unk020218e0 *mUnk_708[16];
+    /* 008 */ EmitterEntry mEntries[64];
+    /* 708 */ EmitterEntry *mChainHeads[16];
 };
 
 struct Unk02021d78C {
     /* 000 */ u8 pad_000[0xc];
-    /* 00c */ Unk0204f4e0M *mUnk_0c;
-    /* 010 */ Unk0204f4e0M *mUnk_10;
-    /* 014 */ Unk02021bac mUnk_14;
+    /* 00c */ Unk0204f4e0M *mFirstEmitterManager;
+    /* 010 */ Unk0204f4e0M *mSecondEmitterManager;
+    /* 014 */ EmitterEntryTable mEntryTable;
     /* 75c */ u32 mUnk_75c;
     /* 760 */ s32 mUnk_760[2];
     /* 768 */ u32 mUnk_768;
@@ -175,13 +175,13 @@ void func_0202176c(void);
 s32 func_020217a0(Unk020217a0 *a, u32 b, u32 c);
 void RefreshTouchState(void);
 void ClearTouchState(void);
-void func_020218e0(Unk02021bac *a, Unk020218e0 *b);
-void func_02021920(Unk02021bac *a, Unk020218e0 *b);
-s32 AddEmitterEntry(Unk02021bac *a, u32 b, s32 *c, const s16 *d, const s32 *e, const s16 *f, UnkStruct_02021ae8 *g);
-Unk020218e0 *func_02021a48(Unk02021bac *a, u32 b);
-void func_02021a88(Unk02021bac *a);
-void func_02021ae8(Unk02021bac *a);
-void func_02021bf0(Unk020218e0 *a);
-s32 CreateEmitterEntry(Unk020218e0 *a, u32 b, u32 c, s32 *d, const s16 *e, const s32 *f, const s16 *g,
-                       UnkStruct_02021ae8 *h);
+void UnlinkAndFreeEmitterEntry(EmitterEntryTable *a, EmitterEntry *b);
+void LinkEmitterEntry(EmitterEntryTable *a, EmitterEntry *b);
+s32 AddEmitterEntry(EmitterEntryTable *a, u32 b, s32 *c, const s16 *d, const s32 *e, const s16 *f, EmitterKeeper *g);
+EmitterEntry *FindEmitterEntry(EmitterEntryTable *a, u32 b);
+void RemoveAllEmitterEntries(EmitterEntryTable *a);
+void RemoveDiscardedEmitterEntries(EmitterEntryTable *a);
+void FreeEmitterEntry(EmitterEntry *a);
+s32 CreateEmitterEntry(EmitterEntry *a, u32 b, u32 c, s32 *d, const s16 *e, const s32 *f, const s16 *g,
+                       EmitterKeeper *h);
 s32 *GetEmitterKeeper(void);

@@ -331,7 +331,7 @@ s32 UnkStruct_0215ae64::TryInitOnCreate() {
     reg_G2S_DB_BG1OFS = (x & 0x1ff) | (y << 16 & 0x1ff0000);
     reg_G2S_DB_BG2OFS = (x & 0x1ff) | (y << 16 & 0x1ff0000);
     reg_G2S_DB_BG3OFS = 0;
-    func_02020628();
+    ResetAllSlots();
     ClearFlagsAndTimers();
     func_ov052_02155c9c();
     mUnk_74.func_020180c0(4);
@@ -847,8 +847,8 @@ void UnkStruct_0215ae64::func_ov052_02154698() {
 }
 
 void UnkStruct_0215ae64::func_ov052_0215459c() {
-    func_02020580(0, data_ov052_0215af0c[data_ov052_0215c89c]);
-    func_02020580(1, data_ov052_0215af0c[data_ov052_0215c89c]);
+    SetLivesRemaining(0, data_ov052_0215af0c[data_ov052_0215c89c]);
+    SetLivesRemaining(1, data_ov052_0215af0c[data_ov052_0215c89c]);
     s32 a = data_02085a84;
     u8 b = func_ov052_02153a80();
     func_0200696c(0xf, (u8) a, 9, b, 0, data_020887f0, 3, data_0208ae54[0], data_0208ae54[1], 0, 0xff, 1, 1, 0xff, 0, 0,

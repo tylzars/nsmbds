@@ -128,7 +128,7 @@ void AdvanceSelectionInput(void) {
                 data_ov000_020cc2c0 = 5;
                 data_ov000_020cc2bc = 3;
                 StartSoundId(233, 0);
-                if (func_0201301c(&data_02088bdc.mUnk_33c) == 0) {
+                if (TryWriteMarkedSlotIndexBlock(&data_02088bdc.mUnk_33c) == 0) {
                     func_020131d8(15);
                 }
                 break;
@@ -143,7 +143,7 @@ void AdvanceSelectionInput(void) {
                 StartSoundId(234, 0);
             } else {
                 StartSoundId(233, 0);
-                if (func_0201301c(&data_02088bdc.mUnk_33c) == 0) {
+                if (TryWriteMarkedSlotIndexBlock(&data_02088bdc.mUnk_33c) == 0) {
                     func_020131d8(15);
                 }
             }
@@ -244,7 +244,7 @@ void func_ov000_020c1708(void) {
         data_ov000_020cc2d8 = (data_ov000_020cc2c8 + data_ov000_020cc2dc) >> 2;
     } else {
         data_ov000_020cc2c0++;
-        if (func_0201301c(&data_02088bdc.mUnk_33c) == 0) {
+        if (TryWriteMarkedSlotIndexBlock(&data_02088bdc.mUnk_33c) == 0) {
             func_020131d8(15);
         }
     }

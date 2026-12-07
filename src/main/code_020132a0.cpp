@@ -195,7 +195,7 @@ void func_020133a4(void) {
         InitTextRendering();
         data_02088f48.mUnk_00.mLevel[0] = 0x1000;
         data_02088f48.mUnk_00.mLevel[1] = 0x1000;
-        r = func_02013050(&data_02088bdc.mUnk_33c);
+        r = ReadSlotIndexBlock(&data_02088bdc.mUnk_33c);
         if (r == 0) {
             data_0203bd30 = 4;
             data_02085ad4[0] = data_02088bdc.mUnk_33c.mUnk_0c;

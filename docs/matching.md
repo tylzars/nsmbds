@@ -203,7 +203,7 @@
   the statements (`u8 c0 = t[b]; if (c0 == 0) { return; } ... j = c0 - 1;`) (TileMapView::func_ov000_020b1194).
 - Many loads done before their stores, in groups that a struct copy separates -> every part is a member of the one
   object (`data.mUnk_44 = s.mUnk_44;`, the base part as `*(Base *) &data = s;`), not a symbol per part and no pointer
-  local to the object (func_02012abc).
+  local to the object (RefreshSlotSummaries).
 - A member's address in one register and a copy of it in another -> the copy comes from the local (`v2 = mUnk_f4; v4 =
   v2;`), and an end pointer is one expression, `v7 = mUnk_130 - 1` (func_ov054_02160450).
 - A pointer kept in a register for the second store while the first store uses the base and the whole offset -> one

@@ -93,7 +93,8 @@ u8 UnkStruct_021371a0::func_ov130_02136ec4() {
                 case 2:
                     func_ov130_02136d68();
                     if (mUnk_0e0[3].func_ov130_02136424() != 0) {
-                        if (ConnectionMB_IsMultiBootChild() == 0 && func_0201301c(&data_02088bdc.mUnk_33c) == 0) {
+                        if (ConnectionMB_IsMultiBootChild() == 0 &&
+                            TryWriteMarkedSlotIndexBlock(&data_02088bdc.mUnk_33c) == 0) {
                             ShowTextScreenAndRestoreLcd(164, 4, 1);
                         }
                         func_ov130_02136a00(0, 20);

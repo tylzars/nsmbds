@@ -114,11 +114,11 @@ s32 UnkStruct_ov010_02125228::ReactToHazard() {
     if (v1 >= 2) {
         v1 = GetCurrentSlotObject()->mOwnerSlot;
     }
-    func_02020354(v1);
+    TryAddCoin(v1);
     if (GetSlotCount() == 1) {
-        func_02020300(v1, 100);
+        AddScore(v1, 100);
     } else {
-        s32 v2 = func_0202040c(v1) - 1;
+        s32 v2 = GetCoinCount(v1) - 1;
         if (v2 < 0) {
             v2 = 7;
         }
@@ -544,11 +544,11 @@ BOOL UnkStruct_ov010_02125228::func_ov010_020d8d9c() {
         if (mEndDelayTimer != 0) {
             mEndDelayTimer -= 1;
         } else {
-            func_02020354(mSlotIndex);
+            TryAddCoin(mSlotIndex);
             if (GetSlotCount() == 1) {
                 this->func_ov000_0209ab90(0, 0, 0, mSlotIndex);
             } else {
-                s32 v2 = func_0202040c(mSlotIndex) - 1;
+                s32 v2 = GetCoinCount(mSlotIndex) - 1;
                 if (v2 < 0) {
                     v2 = 7;
                 }
@@ -779,7 +779,7 @@ void UnkStruct_ov010_02125228::RequestEndOnEvent(ReactiveObject *a) {
     UnkStruct_02039208 *v2 = &mCenterOffset;
     UnkStruct_02039208 v1(mPos);
     func_ov000_0209ab90(0, 0, 0x18000, a->mOwnerSlot);
-    func_02020354(a->mOwnerSlot);
+    TryAddCoin(a->mOwnerSlot);
     UnkStruct_02039208 *v3 = &v1;
     VEC_Add(v3, (Vec3 *) ((u8 *) v2 + 4), (Vec3 *) ((u8 *) v3 + 4));
     StartSoundId(0x70, &v1);

@@ -169,7 +169,7 @@ public:
     /* f4 */ Unk020ce6c4A mSlotPanels[3];
     /* 124 */ Unk020ce6c4A mUnk_124[2];
     /* 144 */ Unk020ce6c4A mUnk_144[2];
-    /* 164 */ Unk02012abc mSlotInfos[3];
+    /* 164 */ SlotSummary mSlotInfos[3];
     /* 1ac */ Unk020dbbb0 mUnk_1ac;
     /* ab4 */ UnkStruct_02017768 mUnk_ab4;
 };

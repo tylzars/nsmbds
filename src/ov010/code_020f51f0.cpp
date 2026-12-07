@@ -51,7 +51,7 @@ BOOL UnkStruct_021270c8::AdvanceRotateAndAccelerate(s32 handlerArg) {
             mAcceleration.x = 0x100;
         }
         if (mSlotIndex <= 1) {
-            func_02020300(mSlotIndex, 100);
+            AddScore(mSlotIndex, 100);
         }
         UnkStruct_02039208 transientPos(mInitialPos);
         transientPos.x += 0x10000;

@@ -107,15 +107,15 @@ s32 UnkStruct_02138904::TryInitOnCreate() {
     func_02006674(1);
     mUnk_19c = 0;
     if (data_ov130_0213ac64 == 0) {
-        s32 v2 = func_020128c4(&data_02088bdc.mUnk_248);
-        s32 v3 = func_02013050(&data_02088bdc.mUnk_33c);
+        s32 v2 = ReadValueTableBlock(&data_02088bdc.mValueTableBlock);
+        s32 v3 = ReadSlotIndexBlock(&data_02088bdc.mUnk_33c);
         if (v2 != 0 || v3 != 0) {
             ShowTextScreenAndRestoreLcd(0xa3, 0, 1);
         } else {
             data_ov130_0213ac64 = 1;
-            if ((data_02088bdc.mUnk_248.mUnk_04 & 0x40000000) == 0) {
+            if ((data_02088bdc.mValueTableBlock.mUnk_04 & 0x40000000) == 0) {
                 func_ov130_021226e0();
-                data_02088bdc.mUnk_248.mUnk_04 = data_02088bdc.mUnk_248.mUnk_04 | 0x40000000;
+                data_02088bdc.mValueTableBlock.mUnk_04 = data_02088bdc.mValueTableBlock.mUnk_04 | 0x40000000;
             }
         }
     }

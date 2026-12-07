@@ -890,7 +890,7 @@ void func_ov011_0212b384(SlotPlayer *a, s32 b) {
 BOOL SlotPlayerState::func_ov011_0212b2bc() {
     if (mUnk_7b3 == 0) {
         s32 i = mOwnerSlot;
-        u32 r = func_020204e0(i);
+        u32 r = RemoveLifeFromSlot(i);
         mUnk_7b3 = 1;
         func_0202048c(i);
         if (data_02088f34 == 0) {

@@ -245,7 +245,7 @@ void UnkStruct_02024a90::func_0200e510() {
     if (gIsSoundEngineReady != 0) {
         SetPlayableSeqCounts();
     }
-    SetCaptureOutputFromLevel((u8) ((u32 *) &data_02088bdc.mUnk_248.mUnk_08[13][7])[17]);
+    SetCaptureOutputFromLevel((u8) ((u32 *) &data_02088bdc.mValueTableBlock.mPackedValues[13][7])[17]);
 }
 #pragma thumb off
 

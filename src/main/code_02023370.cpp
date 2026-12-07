@@ -171,7 +171,7 @@ void LoadOverlayAndSetHandlers(u32 b) {
     a = ConnectionMB_IsMultiBootChild();
     func_ov130_02123904();
     if (a != 0) {
-        SetCaptureOutputFromLevel((u8) ((u32 *) &data_02088bdc.mUnk_248.mUnk_08[13][7])[17]);
+        SetCaptureOutputFromLevel((u8) ((u32 *) &data_02088bdc.mValueTableBlock.mPackedValues[13][7])[17]);
     }
     func_02004dfc(a);
     if (a == 0) {

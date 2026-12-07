@@ -190,15 +190,15 @@ s32 func_02020700(void) {
     return 1;
 }
 
-void func_02020628(void) {
+void ResetAllSlots(void) {
     s32 i;
     s32 j;
     for (i = 0; i < 2; i++) {
         s32 t;
         gObjectBySlot[i] = NULL;
-        data_0208b364[i] = 5;
-        data_0208b37c[i] = 0;
-        data_0208b384[i] = 0;
+        gLivesRemaining[i] = 5;
+        gCoinCounts[i] = 0;
+        gScores[i] = 0;
         t = data_02085a84 != 0;
         if (!t) {
             data_0208b32c[i] = 1;
@@ -230,12 +230,12 @@ void CreateSlotObject(u32 a, u32 b, u32 c, UnkStruct_02039208 *d, UnkStruct_0203
         (SlotPlayer *) func_ov000_020a0b64(data_02026c70[b], (a & 15) + ((c & ~0xff) + ((b & 15) << 4)), d, e, 0, 0);
 }
 
-void func_02020580(s32 a, s32 b) {
-    data_0208b364[a] = b;
+void SetLivesRemaining(s32 slotIndex, s32 lives) {
+    gLivesRemaining[slotIndex] = lives;
 }
 
-s32 func_02020570(s32 a) {
-    return data_0208b364[a];
+s32 func_02020570(s32 slotIndex) {
+    return gLivesRemaining[slotIndex];
 }
 
 static inline u32 *func_020207f4_inline1(NNSG3dResDict *d, u32 i) {
@@ -255,25 +255,25 @@ static inline Unk020207f4B *func_020207f4_inline4(Unk020207f4A *t, u32 i) {
     return OFFSET_PTR(Unk020207f4B, t, *func_020207f4_inline1(&t->mUnk_04, i));
 }
 
-void func_02020544(u32 a) {
-    if (a & ~1) {
+void AddLifeToSlot(u32 slotIndex) {
+    if (slotIndex & ~1) {
         return;
     }
-    if (data_0208b364[a] < 99) {
-        data_0208b364[a] += 1;
+    if (gLivesRemaining[slotIndex] < 99) {
+        gLivesRemaining[slotIndex] += 1;
     }
 }
 
-s32 func_020204e0(u32 a) {
+s32 RemoveLifeFromSlot(u32 slotIndex) {
     s32 t = data_02085a84 != 0;
     if (t) {
         if (data_ov052_0215c89c == 2) {
-            return data_0208b364[a];
+            return gLivesRemaining[slotIndex];
         }
     }
-    if ((a & ~1) == 0) {
-        data_0208b364[a] -= 1;
-        return data_0208b364[a];
+    if ((slotIndex & ~1) == 0) {
+        gLivesRemaining[slotIndex] -= 1;
+        return gLivesRemaining[slotIndex];
     }
     return 0;
 }

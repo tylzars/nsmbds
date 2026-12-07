@@ -209,11 +209,11 @@ void func_0200658c(void) {
     u8 *p;
 
     data_02085af0.mUnk_00 = func_02020570(0);
-    data_02085af0.mUnk_04 = func_0202040c(0);
-    data_02085af0.mUnk_08 = func_02020334(0);
+    data_02085af0.mUnk_04 = GetCoinCount(0);
+    data_02085af0.mUnk_08 = GetScore(0);
     data_02085af0.mUnk_14 = func_020201b8(0);
     data_02085af0.mUnk_15 = func_02020240(0);
-    data_02085af0.mUnk_0c = data_02088bdc.mUnk_34;
+    data_02085af0.mUnk_0c = data_02088bdc.mRunningScore;
     for (i = 0; i < 2; i++) {
         data_02085af0.mUnk_19[i] = data_02088bdc.mUnk_228.mUnk_00[data_02088bdc.mUnk_20][i][0];
         data_02085af0.mUnk_1b[i] = data_02088bdc.mUnk_228.mUnk_00[data_02088bdc.mUnk_20][i][1];
@@ -228,12 +228,12 @@ void func_020064a0(void) {
     s32 i;
     s32 j;
 
-    func_02020580(0, data_02085af0.mUnk_00);
-    func_0202041c(0, data_02085af0.mUnk_04);
-    func_02020344(0, data_02085af0.mUnk_08);
+    SetLivesRemaining(0, data_02085af0.mUnk_00);
+    SetCoinCount(0, data_02085af0.mUnk_04);
+    SetScore(0, data_02085af0.mUnk_08);
     func_020201c8(0, data_02085af0.mUnk_14);
     func_02020250(0, data_02085af0.mUnk_15);
-    data_02088bdc.mUnk_34 = data_02085af0.mUnk_0c;
+    data_02088bdc.mRunningScore = data_02085af0.mUnk_0c;
     j = data_02088bdc.mUnk_20;
     for (i = 0; i < 2; i++) {
         data_02088bdc.mUnk_228.mUnk_00[j][i][0] = data_02085af0.mUnk_19[i];

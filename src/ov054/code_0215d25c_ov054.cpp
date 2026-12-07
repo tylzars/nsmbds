@@ -56,7 +56,7 @@ void func_ov054_0215e3a4(void) {
     if ((data_02085acc & 4) == 0) {
         return;
     }
-    func_02012a98(data_02088bdc.mUnk_20, (u8) data_02088bdc.mUnk_28, data_02085a2c);
+    CombineCourseLowBits(data_02088bdc.mUnk_20, (u8) data_02088bdc.mUnk_28, data_02085a2c);
 }
 
 UnkStruct_0215d25c *func_ov054_0215e34c(void) {

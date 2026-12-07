@@ -34,10 +34,10 @@ s32 UnkStruct_0209a8c0::TryInitOnCreate() {
     data_ov130_0213ace0 = 0;
     func_ov130_02122f84(2, 0);
     func_02023bd0();
-    if ((data_02088bdc.mUnk_248.mUnk_04 & 0x80000000) == 0) {
+    if ((data_02088bdc.mValueTableBlock.mUnk_04 & 0x80000000) == 0) {
         func_ov130_021226e0();
         data_ov130_021395e0 = 1;
-        data_02088bdc.mUnk_248.mUnk_04 |= 0x80000000;
+        data_02088bdc.mValueTableBlock.mUnk_04 |= 0x80000000;
     }
     data_0208b594 = 0;
     data_0208b590 = 0;

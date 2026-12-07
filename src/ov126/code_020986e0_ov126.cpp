@@ -429,7 +429,7 @@ BOOL UnkStruct_0209a8c0::func_ov126_02098da8() {
     if (data_ov130_021395e0 == 1 && data_0208b614->IsFadeClear() != 0) {
         data_02085974 |= 0x10;
         RenderTextToScreenMap(137, 0, 0, 1, 0);
-        BOOL v1 = func_0201289c(&data_02088bdc.mUnk_248);
+        BOOL v1 = TryWriteValueTableBlock(&data_02088bdc.mValueTableBlock);
         data_ov130_021395e0 = 0;
         if (v1 != 0) {
             mUnk_36c = 60;

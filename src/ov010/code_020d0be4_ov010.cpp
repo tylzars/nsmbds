@@ -1131,11 +1131,11 @@ BOOL UnkStruct_020d0be4::func_ov010_020d31ac() {
             }
         }
         if (v1 != 0) {
-            func_02020354((s8) mSlotIndex);
+            TryAddCoin((s8) mSlotIndex);
             if (GetSlotCount() == 1) {
                 this->func_ov000_0209ab90(0, 0, 0, mSlotIndex);
             } else {
-                s32 v2 = func_0202040c((s8) mSlotIndex) - 1;
+                s32 v2 = GetCoinCount((s8) mSlotIndex) - 1;
                 if (v2 < 0) {
                     v2 = 7;
                 }

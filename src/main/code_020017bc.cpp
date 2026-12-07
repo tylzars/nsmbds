@@ -18,7 +18,7 @@ s32 UnkStruct_020ceb64::AdvanceOnExecute() {
     if (mUnk_70.IsFadeClear() != 0) {
         switch (mUnk_6c) {
             case 0:
-                switch (func_020128c4(&data_02088bdc.mUnk_248)) {
+                switch (ReadValueTableBlock(&data_02088bdc.mValueTableBlock)) {
                     case 0:
                         break;
                     case 3:

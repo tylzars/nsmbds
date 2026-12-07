@@ -138,7 +138,7 @@ void UnkStruct_020a1d3c::func_ov000_020a3710() {
 }
 
 void UnkStruct_020a1d3c::func_ov000_020a3568() {
-    u32 a = func_0202040c(gCurrentSlot);
+    u32 a = GetCoinCount(gCurrentSlot);
     BOOL e = data_02085a84 != 0;
     if (e) {
         WriteDecimalDigitTiles(data_ov052_0215c178, data_ov052_0215c238, a, 1, 0);
@@ -859,7 +859,7 @@ void UnkStruct_020a1d3c::func_ov000_020a1a1c() {
                 }
                 e++;
             } while (e < 3);
-            func_02020300(0, d);
+            AddScore(0, d);
         } else {
             data_ov000_020ca8c0 &= ~0x20000;
         }
