@@ -287,7 +287,7 @@ void UnkStruct_020cd2b8::func_ov002_020cc514() {
                     mUnk_21c = 4;
                 }
             }
-            data_02085a0c = mUnk_21c;
+            gKeySetting = mUnk_21c;
             break;
         }
         case 9: {

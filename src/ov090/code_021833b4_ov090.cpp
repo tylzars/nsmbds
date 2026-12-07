@@ -69,7 +69,7 @@ void UnkStruct_02185364::func_ov090_021838b8() {
                     StartSoundId(0x15e, &mPos);
                 } else {
                     v6[0] = v2;
-                    if ((v4)->func_ov011_0212c4ec() != 0) {
+                    if ((v4)->IsJumpKeyPressedRecently() != 0) {
                         v6[1] = 1;
                     } else {
                         v6[1] = 0;

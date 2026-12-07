@@ -9,7 +9,7 @@
 
 class Process;
 
-class UnkStruct_020cf544;
+class ContentBlock;
 
 struct Unk020d0be4A {
     /* 000 */ u8 pad_000[0x4d0];
@@ -144,7 +144,7 @@ public:
 };
 
 Process *CreateWithStartValuesAtPosition(Vector *a);
-Process *func_ov010_020d0aac(void);
+Process *CreateContentBlock(void);
 
 void RecordSlotOrReverseVelocityX(Collider *self, Collider *other);
 

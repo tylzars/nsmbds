@@ -22,7 +22,7 @@ u8 data_02085a1c;
 u8 gCurrentGroup;
 u8 gCurrentSubgroup;
 u8 data_02085a10;
-u8 data_02085a0c;
+u8 gKeySetting;
 u8 data_02085a08;
 u16 data_02085a68[2];
 u8 data_02085a04;

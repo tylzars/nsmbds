@@ -37,7 +37,7 @@ gHaltScreenMessage kind:bss addr:0x020859fc
 gHaltScreenNumber kind:bss addr:0x02085a00
 data_02085a04 kind:bss(size=0x1) addr:0x02085a04
 data_02085a08 kind:bss(size=0x1) addr:0x02085a08
-data_02085a0c kind:bss(size=0x1) addr:0x02085a0c
+gKeySetting kind:bss(size=0x1) addr:0x02085a0c
 data_02085a10 kind:bss(size=0x1) addr:0x02085a10
 gCurrentSubgroup kind:bss(size=0x1) addr:0x02085a14
 gCurrentGroup kind:bss(size=0x1) addr:0x02085a18

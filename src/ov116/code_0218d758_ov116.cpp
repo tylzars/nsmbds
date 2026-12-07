@@ -466,7 +466,7 @@ BOOL UnkStruct_0218f17c::func_ov116_0218ddc4(s32 a) {
                 CreateEmitterAt(151, &v1);
                 SetCurrentFunc(func_ov116_0218f0f0_inline(), 0);
             } else if (mUnk_6b0 == 0) {
-                if ((mUnk_634)->func_ov011_0212c52c() != 0) {
+                if ((mUnk_634)->GetPressedDirectionJumpRunBits() != 0) {
                     mUnk_6b0 = 1;
                 }
             } else {

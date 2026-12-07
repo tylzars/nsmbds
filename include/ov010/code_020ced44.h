@@ -35,69 +35,69 @@ public:
     /* 41a */ u16 mUnk_41a;
 };
 
-class UnkStruct_020cf544;
-typedef BOOL (UnkStruct_020cf544::*Unk020cf544Fn)();
+class ContentBlock;
+typedef BOOL (ContentBlock::*Unk020cf544Fn)();
 
-class UnkStruct_020cf544 : public BumpingBlock {
+class ContentBlock : public BumpingBlock {
 public:
-    UnkStruct_020cf544() {}
-    virtual ~UnkStruct_020cf544() {}
+    ContentBlock() {}
+    virtual ~ContentBlock() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
-    BOOL func_ov010_020cfb84();
-    void func_ov010_020cfd10();
+    BOOL AdvanceOrbit();
+    void RefreshOrbitAngleAndPos();
     BOOL func_ov010_020cfdf0();
-    BOOL func_ov010_020cfe0c();
-    BOOL func_ov010_020cff44();
-    void func_ov010_020d0058();
+    BOOL AdvanceBumpDown();
+    BOOL AdvanceBumpUp();
+    void FinishBump();
 
-    void func_ov010_020d0288();
-    void func_ov010_020d030c();
-    void func_ov010_020d03a4();
-    void func_ov010_020d0490();
-    void func_ov010_020d052c();
-    void func_ov010_020d0530();
-    BOOL func_ov010_020d06a8();
-    BOOL func_ov010_020d07e8();
+    void CreateObjectToFacingSide();
+    void CreateContentToFacingSide();
+    void CreateTripleEmittersObjectAndSound();
+    void UpdateContentCreation();
+    void NopContentBlock();
+    void CreateTripleEmittersAndObject();
+    BOOL TryCreateContentObject();
+    BOOL CreateContentAndJumpOrKnockSlots();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk020cf544Fn *a);
-    BOOL func_ov010_020d060c(u16 b);
+    BOOL CreateContentForSlotOrDefer(u16 b);
 
-    /* 41c */ Bounds mUnk_41c;
-    /* 488 */ BoundsRecord mUnk_488;
+    /* 41c */ Bounds mBounds;
+    /* 488 */ BoundsRecord mBoundsRecord;
     /* 4a4 */ u8 pad_4a4[0x4b4 - 0x4a4];
-    /* 4b4 */ Vector mUnk_4b4;
-    /* 4c4 */ Vector mUnk_4c4;
-    /* 4d4 */ PlaneVector mUnk_4d4;
+    /* 4b4 */ Vector mBoundsScale;
+    /* 4c4 */ Vector mCreationPos;
+    /* 4d4 */ PlaneVector mOrbitCenter;
     /* 4e0 */ Unk020cf544Fn *mCurrentFuncEntry;
     /* 4e4 */ u8 pad_4e4[4];
-    /* 4e8 */ s32 mUnk_4e8;
-    /* 4ec */ s32 mUnk_4ec;
-    /* 4f0 */ s32 mUnk_4f0;
-    /* 4f4 */ s32 mUnk_4f4;
-    /* 4f8 */ u16 mUnk_4f8;
+    /* 4e8 */ s32 mIsFirstTileForced;
+    /* 4ec */ s32 mContentKind;
+    /* 4f0 */ s32 mBlockKind;
+    /* 4f4 */ s32 mMovementKind;
+    /* 4f8 */ u16 mContentRemaining;
     /* 4fa */ u8 pad_4fa[0x4fe - 0x4fa];
-    /* 4fe */ u16 mUnk_4fe;
-    /* 500 */ u16 mUnk_500;
-    /* 502 */ u16 mUnk_502;
-    /* 504 */ u16 mUnk_504;
-    /* 506 */ s16 mUnk_506;
-    /* 508 */ u8 mUnk_508;
+    /* 4fe */ u16 mIsContentDeferred;
+    /* 500 */ u16 mIsContentCreated;
+    /* 502 */ u16 mDrawRotation;
+    /* 504 */ u16 mOrbitAngle;
+    /* 506 */ s16 mOrbitSweep;
+    /* 508 */ u8 mHasTopContact;
     /* 509 */ u8 mUnk_509;
-    /* 50a */ u8 mUnk_50a;
+    /* 50a */ u8 mIsOrbitReturning;
     /* 50b */ u8 mUnk_50b;
     /* 50c */ u8 mUnk_50c;
     /* 50d */ u8 pad_50d;
-    /* 50e */ u8 mUnk_50e;
-    /* 50f */ u8 mUnk_50f;
+    /* 50e */ u8 mCreatorSlot;
+    /* 50f */ u8 mStrikeKind;
     /* 510 */ s8 mCurrentFuncStep;
     /* 511 */ u8 pad_511[3];
 };
 
-void func_ov010_020d0984(Collider *a, Collider *b);
+void StrikeObjectTouchingBlock(Collider *blockCollider, Collider *touchingCollider);
 void RecordStrikerSlot(BumpingBlock *block, ReactiveObject *touchingObject);
 void RecordSideContact(BumpingBlock *block, ReactiveObject *touchingObject);
 void RecordStrikerSlotAndStartBump(BumpingBlock *block, ReactiveObject *touchingObject);

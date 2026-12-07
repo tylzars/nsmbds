@@ -77,7 +77,7 @@ void func_ov054_02155d78(Collider *a, Collider *b) {
     v2->mUnk_4cc[v3] = v1->mPos.x;
     v2->mUnk_500 = 1;
     v1->mMoveSpeed = 0;
-    if (v1->func_ov011_0212c7fc() != 0) {
+    if (v1->IsJumpMaskDown() != 0) {
         v2->mUnk_4ec[v3] = 1;
     }
 }

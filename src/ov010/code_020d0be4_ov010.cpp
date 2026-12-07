@@ -434,7 +434,7 @@ BOOL ContentObject::TryGiveToPlayer() {
                     StorePowerIfStoredAllows(slotIndex, 4, storedPower);
                     giveResult = 3;
                 } else if (collisionObject->TryRequestAllowedPower(4) != 0) {
-                    collisionObject->func_ov011_0212bac8();
+                    collisionObject->StartPowerTimerByPower();
                     giveResult = 1;
                 }
             }

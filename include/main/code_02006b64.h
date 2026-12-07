@@ -18,7 +18,7 @@ extern s32 data_02085a84;
 extern u8 gCurrentGroup;
 extern u8 gCurrentSubgroup;
 extern u8 data_02085a3c;
-extern u8 data_02085a0c;
+extern u8 gKeySetting;
 extern u32 data_02085a74;
 extern u32 data_02085a78;
 extern u32 data_02085aa4;

@@ -24,7 +24,7 @@ extern u8 data_02085a1c;
 extern u8 gCurrentGroup;
 extern u8 gCurrentSubgroup;
 extern u8 data_02085a10;
-extern u8 data_02085a0c;
+extern u8 gKeySetting;
 extern u8 data_02085a08;
 extern u16 data_02085a68[2];
 extern u8 data_02085a04;

@@ -80,28 +80,28 @@ BOOL SlotPlayerState::IsDownKeyPressed() {
     return mPressedBits & 0x80;
 }
 
-BOOL SlotPlayerState::func_ov011_0212c880() {
-    return mPressedBits & data_020876b0[mOwnerSlot].mUnk_10;
+BOOL SlotPlayerState::IsProjectileMaskPressed() {
+    return mPressedBits & data_020876b0[mOwnerSlot].mProjectileMask;
 }
 
-BOOL SlotPlayerState::func_ov011_0212c854() {
-    return mDownBits & data_020876b0[mOwnerSlot].mUnk_10;
+BOOL SlotPlayerState::IsProjectileMaskDown() {
+    return mDownBits & data_020876b0[mOwnerSlot].mProjectileMask;
 }
 
-BOOL SlotPlayerState::func_ov011_0212c828() {
-    return mPressedBits & data_020876b0[mOwnerSlot].mUnk_02;
+BOOL SlotPlayerState::IsJumpMaskPressed() {
+    return mPressedBits & data_020876b0[mOwnerSlot].mJumpMask;
 }
 
-BOOL SlotPlayerState::func_ov011_0212c7fc() {
-    return mDownBits & data_020876b0[mOwnerSlot].mUnk_02;
+BOOL SlotPlayerState::IsJumpMaskDown() {
+    return mDownBits & data_020876b0[mOwnerSlot].mJumpMask;
 }
 
-BOOL SlotPlayerState::func_ov011_0212c7d0() {
-    return mPressedBits & data_020876b0[mOwnerSlot].mUnk_16;
+BOOL SlotPlayerState::IsRunMaskPressed() {
+    return mPressedBits & data_020876b0[mOwnerSlot].mRunMask;
 }
 
-BOOL SlotPlayerState::func_ov011_0212c7a4() {
-    return mDownBits & data_020876b0[mOwnerSlot].mUnk_16;
+BOOL SlotPlayerState::IsRunMaskDown() {
+    return mDownBits & data_020876b0[mOwnerSlot].mRunMask;
 }
 
 BOOL SlotPlayerState::IsOnlyUpKeyDown() {
@@ -119,61 +119,61 @@ BOOL SlotPlayerState::IsOnlyDownKeyDown() {
 }
 
 BOOL SlotPlayerState::IsRunKeyDown() {
-    return func_ov011_0212c7a4();
+    return IsRunMaskDown();
 }
 
 BOOL SlotPlayerState::IsRunKeyPressed() {
-    return func_ov011_0212c7d0();
+    return IsRunMaskPressed();
 }
 
-BOOL SlotPlayerState::func_ov011_0212c720() {
-    if ((u32) ((data_02085a0c + 0xff) & 0xff) <= 1) {
-        return func_ov011_0212c854();
+BOOL SlotPlayerState::IsCarryKeyDownSettingOneOrTwo() {
+    if ((u32) ((gKeySetting + 0xff) & 0xff) <= 1) {
+        return IsProjectileMaskDown();
     }
-    return func_ov011_0212c7a4();
+    return IsRunMaskDown();
 }
 
-BOOL SlotPlayerState::func_ov011_0212c6e4() {
-    if ((u32) ((data_02085a0c + 0xff) & 0xff) <= 1) {
-        return func_ov011_0212c880();
+BOOL SlotPlayerState::IsCarryKeyPressedSettingOneOrTwo() {
+    if ((u32) ((gKeySetting + 0xff) & 0xff) <= 1) {
+        return IsProjectileMaskPressed();
     }
-    return func_ov011_0212c7d0();
+    return IsRunMaskPressed();
 }
 
-BOOL SlotPlayerState::func_ov011_0212c6b0() {
-    if (data_02085a0c == 2) {
-        return func_ov011_0212c854();
+BOOL SlotPlayerState::IsCarryKeyDownSettingTwo() {
+    if (gKeySetting == 2) {
+        return IsProjectileMaskDown();
     }
-    return func_ov011_0212c7a4();
+    return IsRunMaskDown();
 }
 
 BOOL SlotPlayerState::func_ov011_0212c67c() {
-    if (data_02085a0c == 2) {
-        return func_ov011_0212c880();
+    if (gKeySetting == 2) {
+        return IsProjectileMaskPressed();
     }
-    return func_ov011_0212c7d0();
+    return IsRunMaskPressed();
 }
 
 BOOL SlotPlayerState::IsProjectileKeyPressed() {
-    if (data_02085a0c == 2) {
-        return func_ov011_0212c880();
+    if (gKeySetting == 2) {
+        return IsProjectileMaskPressed();
     }
-    return func_ov011_0212c7d0();
+    return IsRunMaskPressed();
 }
 
 BOOL SlotPlayerState::IsJumpKeyPressed() {
-    return func_ov011_0212c828();
+    return IsJumpMaskPressed();
 }
 
 BOOL SlotPlayerState::IsJumpKeyDown() {
-    return func_ov011_0212c7fc();
+    return IsJumpMaskDown();
 }
 
 s32 SlotPlayerState::GetHorizontalDownBits() {
     return (mDownBits & 0x30) >> 4;
 }
 
-BOOL SlotPlayerState::func_ov011_0212c610() {
+BOOL SlotPlayerState::IsDownKeyDownWrapper() {
     return IsDownKeyDown();
 }
 
@@ -184,7 +184,7 @@ BOOL SlotPlayerState::IsOnlyDownKeyPressed() {
     return IsDownKeyPressed();
 }
 
-BOOL SlotPlayerState::func_ov011_0212c5c8() {
+BOOL SlotPlayerState::IsOnlyDownKeyDownViaDirectionBits() {
     if (GetDirectionDownBits() & 0x70) {
         return 0;
     }
@@ -195,7 +195,7 @@ BOOL SlotPlayerState::func_ov011_0212c5bc() {
     return IsDownKeyDown();
 }
 
-BOOL SlotPlayerState::func_ov011_0212c5b0() {
+BOOL SlotPlayerState::IsUpKeyDownWrapper() {
     return IsUpKeyDown();
 }
 
@@ -214,16 +214,16 @@ BOOL SlotPlayerState::IsUpKeyDownWithoutHorizontal() {
     return IsUpKeyDown();
 }
 
-s32 SlotPlayerState::func_ov011_0212c52c() {
-    s32 i = mOwnerSlot;
-    return mPressedBits & (data_020876b0[i].mUnk_02 | 0xf0 | data_020876b0[i].mUnk_16);
+s32 SlotPlayerState::GetPressedDirectionJumpRunBits() {
+    s32 slot = mOwnerSlot;
+    return mPressedBits & (data_020876b0[slot].mJumpMask | 0xf0 | data_020876b0[slot].mRunMask);
 }
 
-BOOL SlotPlayerState::func_ov011_0212c4ec() {
-    s32 *p = data_0208b3d4[mOwnerSlot];
+BOOL SlotPlayerState::IsJumpKeyPressedRecently() {
+    s32 *entryPtr = data_0208b3d4[mOwnerSlot];
     s32 i;
-    for (i = 0; i < 4; i++, p++) {
-        if (*p != 0) {
+    for (i = 0; i < 4; i++, entryPtr++) {
+        if (*entryPtr != 0) {
             return 1;
         }
     }
@@ -258,24 +258,24 @@ s16 SlotPlayerState::ComputeFacingAngle(s32 facingIndex) {
     }
 }
 
-void SlotPlayerState::func_ov011_0212c200() {
-    s8 v = mPower;
-    s32 i = mOwnerSlot;
-    switch (v) {
+void SlotPlayerState::RecordPowerForSlot() {
+    s8 power = mPower;
+    s32 slot = mOwnerSlot;
+    switch (power) {
         case 0:
         case 1:
         case 2:
         case 4:
         case 5:
-            func_020201c8(i, v);
+            func_020201c8(slot, power);
             return;
         case 3:
             if ((u8) (data_02085a20 & 2) == 0) {
-                func_020201c8(i, v);
+                func_020201c8(slot, power);
                 return;
             }
         default:
-            func_020201c8(i, 1);
+            func_020201c8(slot, 1);
     }
 }
 
@@ -299,14 +299,14 @@ void SlotPlayerState::ResumeOtherSlotObjects() {
     }
 }
 
-void SlotPlayerState::func_ov011_0212c130() {
+void SlotPlayerState::RequestPauseOtherSlotObjects() {
     if (data_02085abc & 0x10) {
         data_ov000_020ca8d0 |= 1;
         PauseOtherSlotObjects();
     }
 }
 
-void SlotPlayerState::func_ov011_0212c110() {
+void SlotPlayerState::RequestResumeOtherSlotObjects() {
     data_ov000_020ca8d0 |= 4;
     ResumeOtherSlotObjects();
 }
@@ -633,7 +633,7 @@ BOOL func_ov011_0212bb90(SlotPlayer *a) {
     return a->mSpeedTableIndex == 1;
 }
 
-void SlotPlayerState::func_ov011_0212bac8() {
+void SlotPlayerState::StartPowerTimerByPower() {
     switch (mPower) {
         case 3:
             func_02020150(mOwnerSlot, 0x348);

@@ -726,7 +726,7 @@ void func_02006cf4(void) {
     data_02085abc = 16;
     data_02085a24 = 0;
     data_02085a28 = 0;
-    data_02085a0c = 0;
+    gKeySetting = 0;
     data_02085a90 = -1;
     data_02085aac = 0;
     data_02085a54 = 0;

@@ -154,7 +154,7 @@ void func_0200a9d0(void) {
         p->mUnk_0a = 32;
         p->mUnk_0c = 64;
         p->mUnk_0e = 128;
-        p->mUnk_10 = k[0];
+        p->mProjectileMask = k[0];
         p->mUnk_12 = k[1];
         p->mUnk_14 = k[2];
         func_0200a784(data_02085ad4[i], i);
@@ -212,14 +212,14 @@ BOOL func_0200a814(void) {
 void func_0200a784(u32 a, u32 b) {
     if (a != 0) {
         data_020876b0[b].mUnk_00 = 0;
-        data_020876b0[b].mUnk_02 = 3;
+        data_020876b0[b].mJumpMask = 3;
         data_020876b0[b].mUnk_14 = 0;
-        data_020876b0[b].mUnk_16 = 0xc00;
+        data_020876b0[b].mRunMask = 0xc00;
     } else {
         data_020876b0[b].mUnk_00 = 0;
-        data_020876b0[b].mUnk_02 = 0x401;
+        data_020876b0[b].mJumpMask = 0x401;
         data_020876b0[b].mUnk_14 = 0;
-        data_020876b0[b].mUnk_16 = 0x802;
+        data_020876b0[b].mRunMask = 0x802;
     }
 }
 
@@ -239,10 +239,10 @@ u32 func_0200a6e4(s32 a) {
     data_02087668++;
     r = (u16) (v & 0xf0);
     if (v & 1) {
-        r |= data_020876b0[0].mUnk_16;
+        r |= data_020876b0[0].mRunMask;
     }
     if (v & 2) {
-        r |= data_020876b0[0].mUnk_02;
+        r |= data_020876b0[0].mJumpMask;
     }
     return r;
 }
