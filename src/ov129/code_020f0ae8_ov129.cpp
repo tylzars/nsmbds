@@ -1165,7 +1165,7 @@ void UnkStruct_020f0ae8::AdvanceSweep(s32 flyerIndex) {
     (this->*gMultiFlyerSweepStepAdvanceFuncs[mFlyers[flyerIndex].mStep])(flyerIndex);
 }
 
-void UnkStruct_020f0ae8::StartSweep(u8 flyerIndex) {
+void UnkStruct_020f0ae8::StartSweep(s32 flyerIndex) {
     u32 sideFlag = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 2 >> 15;
     mFlyers[flyerIndex].mDirection = sideFlag;
     if (sideFlag) {
@@ -1287,7 +1287,7 @@ void UnkStruct_020f0ae8::AdvanceOrbit(s32 flyerIndex) {
     }
 }
 
-void UnkStruct_020f0ae8::StartOrbit(u8 flyerIndex) {
+void UnkStruct_020f0ae8::StartOrbit(s32 flyerIndex) {
     u32 sideFlag = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 2 >> 15;
     s32 angleStepMagnitude = 192;
     if (mSecondsRemaining >= 30) {
@@ -1387,7 +1387,7 @@ void UnkStruct_020f0ae8::AdvanceWave(s32 flyerIndex) {
     (this->*gMultiFlyerWaveStepAdvanceFuncs[mFlyers[flyerIndex].mStep])(flyerIndex);
 }
 
-void UnkStruct_020f0ae8::StartWave(u8 flyerIndex) {
+void UnkStruct_020f0ae8::StartWave(s32 flyerIndex) {
     u32 sideFlag = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 2 >> 15;
     mFlyers[flyerIndex].mDirection = sideFlag;
     if (sideFlag) {
@@ -1602,11 +1602,11 @@ Unk020f0ae8Fn gMultiFlyerSweepStepAdvanceFuncs[4] = {func_ov129_020f2c50_inline(
                                                      func_ov129_020f2994_inline(), func_ov129_020f288c_inline()};
 
 static inline Unk020f0ae8Fn func_ov129_020f2c50_inline() {
-    return (Unk020f0ae8Fn) &UnkStruct_020f0ae8::StartSweep;
+    return &UnkStruct_020f0ae8::StartSweep;
 }
 
 static inline Unk020f0ae8Fn func_ov129_020f2674_inline() {
-    return (Unk020f0ae8Fn) &UnkStruct_020f0ae8::StartOrbit;
+    return &UnkStruct_020f0ae8::StartOrbit;
 }
 
 static inline Unk020f0ae8Fn func_ov129_020f2d80_inline() {
@@ -1621,7 +1621,7 @@ static inline Unk020f0ae8Fn func_ov129_020f1700_inline() {
 }
 
 static inline Unk020f0ae8Fn func_ov129_020f225c_inline() {
-    return (Unk020f0ae8Fn) &UnkStruct_020f0ae8::StartWave;
+    return &UnkStruct_020f0ae8::StartWave;
 }
 
 static inline Unk020f0ae8Fn func_ov129_020f46a4_inline() {
@@ -1797,7 +1797,7 @@ void UnkStruct_020f0ae8::ClearFlyerMarkers() {
     }
 }
 
-u8 UnkStruct_020f0ae8::AddFlyerMarker(u8 flyerIndex) {
+u8 UnkStruct_020f0ae8::AddFlyerMarker(s32 flyerIndex) {
     u8 markerIndex = 255;
     s32 i;
     for (i = 0; i < 10; i++) {

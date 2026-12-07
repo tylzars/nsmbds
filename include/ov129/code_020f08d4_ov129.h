@@ -179,7 +179,7 @@ public:
     void FollowFlyerAndRefreshTilt(s32 a);
     void DrawFlyerMarkers();
     void AdvanceFlyerMarkers();
-    u8 AddFlyerMarker(u8 a);
+    u8 AddFlyerMarker(s32 a);
     void ClearFlyerMarkers();
     void AdvanceBackgroundScroll();
     void ResetBackgroundScroll();
@@ -199,16 +199,16 @@ public:
     void ResetCountdown();
     void RemoveFlyer(s32 a);
     void AdvanceWaveUntilOffScreen(s32 a);
-    void StartWave(u8 a);
+    void StartWave(s32 a);
     void AdvanceWave(s32 a);
     void AdvanceOrbitUntilOffScreen(s32 a);
     void AdvanceOrbitUntilRepeatsEnd(s32 a);
-    void StartOrbit(u8 a);
+    void StartOrbit(s32 a);
     void AdvanceOrbit(s32 a);
     void AdvanceSweepUntilOffScreen(s32 a);
     void AdvanceSweepPause(s32 a);
     void AdvanceSweepMove(s32 a);
-    void StartSweep(u8 a);
+    void StartSweep(s32 a);
     void AdvanceSweep(s32 a);
     void EnterRandomPatternState(s32 a);
     void RemoveFlyerAndAddBurstIfShotNear(s32 a);

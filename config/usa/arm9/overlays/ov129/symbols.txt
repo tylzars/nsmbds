@@ -1207,7 +1207,7 @@ _ZN18UnkStruct_020f0ae819func_ov129_020f1700Ei kind:function(arm,size=0x70) addr
 _ZN18UnkStruct_020f0ae825FollowFlyerAndRefreshTiltEi kind:function(arm,size=0x70) addr:0x020f1770
 _ZN18UnkStruct_020f0ae816DrawFlyerMarkersEv kind:function(arm,size=0xe0) addr:0x020f17e0
 _ZN18UnkStruct_020f0ae819AdvanceFlyerMarkersEv kind:function(arm,size=0x7c) addr:0x020f18c0
-_ZN18UnkStruct_020f0ae814AddFlyerMarkerEh kind:function(arm,size=0x78) addr:0x020f193c
+_ZN18UnkStruct_020f0ae814AddFlyerMarkerEi kind:function(arm,size=0x78) addr:0x020f193c
 _ZN18UnkStruct_020f0ae817ClearFlyerMarkersEv kind:function(arm,size=0x28) addr:0x020f19b4
 _ZN18UnkStruct_020f0ae823AdvanceBackgroundScrollEv kind:function(arm,size=0x40) addr:0x020f19dc
 _ZN18UnkStruct_020f0ae821ResetBackgroundScrollEv kind:function(arm,size=0x34) addr:0x020f1a1c
@@ -1226,16 +1226,16 @@ _ZN18UnkStruct_020f0ae814StartCountdownEv kind:function(arm,size=0x14) addr:0x02
 _ZN18UnkStruct_020f0ae814ResetCountdownEv kind:function(arm,size=0x20) addr:0x020f2110
 _ZN18UnkStruct_020f0ae811RemoveFlyerEi kind:function(arm,size=0x68) addr:0x020f2130
 _ZN18UnkStruct_020f0ae825AdvanceWaveUntilOffScreenEi kind:function(arm,size=0xc4) addr:0x020f2198
-_ZN18UnkStruct_020f0ae89StartWaveEh kind:function(arm,size=0x104) addr:0x020f225c
+_ZN18UnkStruct_020f0ae89StartWaveEi kind:function(arm,size=0x104) addr:0x020f225c
 _ZN18UnkStruct_020f0ae811AdvanceWaveEi kind:function(arm,size=0xa8) addr:0x020f2360
 _ZN18UnkStruct_020f0ae826AdvanceOrbitUntilOffScreenEi kind:function(arm,size=0x144) addr:0x020f2408
 _ZN18UnkStruct_020f0ae827AdvanceOrbitUntilRepeatsEndEi kind:function(arm,size=0x128) addr:0x020f254c
-_ZN18UnkStruct_020f0ae810StartOrbitEh kind:function(arm,size=0x150) addr:0x020f2674
+_ZN18UnkStruct_020f0ae810StartOrbitEi kind:function(arm,size=0x150) addr:0x020f2674
 _ZN18UnkStruct_020f0ae812AdvanceOrbitEi kind:function(arm,size=0xc8) addr:0x020f27c4
 _ZN18UnkStruct_020f0ae826AdvanceSweepUntilOffScreenEi kind:function(arm,size=0x108) addr:0x020f288c
 _ZN18UnkStruct_020f0ae817AdvanceSweepPauseEi kind:function(arm,size=0x68) addr:0x020f2994
 _ZN18UnkStruct_020f0ae816AdvanceSweepMoveEi kind:function(arm,size=0x254) addr:0x020f29fc
-_ZN18UnkStruct_020f0ae810StartSweepEh kind:function(arm,size=0xe8) addr:0x020f2c50
+_ZN18UnkStruct_020f0ae810StartSweepEi kind:function(arm,size=0xe8) addr:0x020f2c50
 _ZN18UnkStruct_020f0ae812AdvanceSweepEi kind:function(arm,size=0x48) addr:0x020f2d38
 _ZN18UnkStruct_020f0ae823EnterRandomPatternStateEi kind:function(arm,size=0x70) addr:0x020f2d80
 _ZN18UnkStruct_020f0ae832RemoveFlyerAndAddBurstIfShotNearEi kind:function(arm,size=0x1f0) addr:0x020f2df0
@@ -2683,24 +2683,24 @@ data_ov129_0211a78c kind:data(any) addr:0x0211a78c
 gMultiPieceImageIndices kind:data(any) addr:0x0211a7a0
 _ZTV18UnkStruct_020f07e4 kind:data(any) addr:0x0211a7fc
 @3312 kind:data(any) addr:0x0211a884 local
-@3405 kind:data(any) addr:0x0211a88c local
+@3408 kind:data(any) addr:0x0211a88c local
 @3324 kind:data(any) addr:0x0211a894 local
 @3294 kind:data(any) addr:0x0211a89c local
 @3300 kind:data(any) addr:0x0211a8a4 local
 @3306 kind:data(any) addr:0x0211a8ac local
-@3381 kind:data(any) addr:0x0211a8b4 local
-@3364 kind:data(any) addr:0x0211a8bc local
-@3399 kind:data(any) addr:0x0211a8c4 local
-@3393 kind:data(any) addr:0x0211a8cc local
-@3387 kind:data(any) addr:0x0211a8d4 local
-@3411 kind:data(any) addr:0x0211a8dc local
+@3384 kind:data(any) addr:0x0211a8b4 local
+@3366 kind:data(any) addr:0x0211a8bc local
+@3402 kind:data(any) addr:0x0211a8c4 local
+@3396 kind:data(any) addr:0x0211a8cc local
+@3390 kind:data(any) addr:0x0211a8d4 local
+@3414 kind:data(any) addr:0x0211a8dc local
 @3318 kind:data(any) addr:0x0211a8e4 local
-@3375 kind:data(any) addr:0x0211a8ec local
-@3370 kind:data(any) addr:0x0211a8f4 local
+@3378 kind:data(any) addr:0x0211a8ec local
+@3372 kind:data(any) addr:0x0211a8f4 local
 @3288 kind:data(any) addr:0x0211a8fc local
 @3282 kind:data(any) addr:0x0211a904 local
-@3358 kind:data(any) addr:0x0211a90c local
-@3353 kind:data(any) addr:0x0211a914 local
+@3360 kind:data(any) addr:0x0211a90c local
+@3354 kind:data(any) addr:0x0211a914 local
 @3348 kind:data(any) addr:0x0211a91c local
 @3342 kind:data(any) addr:0x0211a924 local
 @3336 kind:data(any) addr:0x0211a92c local
