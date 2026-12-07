@@ -4645,6 +4645,8 @@ alias data_ov129_0211b764 _ZTV18UnkStruct_021087ac 8
 alias data_ov129_0211b7ec _ZTV18UnkStruct_0211b7ec 8
 alias data_ov129_02119bbc _ZTV18UnkStruct_020dbc74 8
 
+alias _ZN19UnkStruct_021249ecDC1Ej _Z19func_ov130_021249ecPvj 0
+alias _ZN19UnkStruct_021249ecDD1Ev _Z19func_ov130_021249d8P11Unk0204430c 0
 alias _ZN19UnkStruct_02124a5cDC1Ej _Z19func_ov130_02124a5cPvj 0
 alias _ZN19UnkStruct_02124a5cDD1Ev _Z19func_ov130_02124a48P11Unk0204430c 0
 alias _ZN18UnkStruct_02026074D1Ev _ZN6VectorD1Ev 0

@@ -332,12 +332,12 @@ gStartTable kind:data(any) addr:0x020a8558
 __sinit_code_020986e0_ov127.cpp kind:function(arm,size=0x14) addr:0x020a8774 local
 __sinit_code_0209a798_ov127.cpp kind:function(arm,size=0x7b8) addr:0x020a8788 local
 __sinit_ov127_020a8f40 kind:function(arm,size=0x64) addr:0x020a8f40
-__sinit_ov127_020a8fa4 kind:function(arm,size=0x12c) addr:0x020a8fa4
+__sinit_code_020a34c4_ov127.cpp kind:function(arm,size=0x12c) addr:0x020a8fa4 local
 __sinit_code_020a4bf4_ov127.cpp kind:function(arm,size=0x50) addr:0x020a90d0 local
 .p__sinit_code_020986e0_ov127.cpp kind:data(word) addr:0x020a9120 local
 .p__sinit_code_0209a798_ov127.cpp kind:data(word) addr:0x020a9124 local
 .p__sinit_ov127_020a8f40 kind:data(word) addr:0x020a9128
-.p__sinit_ov127_020a8fa4 kind:data(word) addr:0x020a912c
+.p__sinit_code_020a34c4_ov127.cpp kind:data(word) addr:0x020a912c local
 .p__sinit_code_020a4bf4_ov127.cpp kind:data(word) addr:0x020a9130 local
 data_ov127_020a9140 kind:data(any) addr:0x020a9140
 data_ov127_020a92b8 kind:data(any) addr:0x020a92b8
@@ -504,7 +504,7 @@ gLaunchVelocityXPerPixel kind:data(any) addr:0x020b1c20
 @1776 kind:data(any) addr:0x020b1c8c local
 gAnimationTable kind:data(any) addr:0x020b1c94
 _ZTV9Character kind:data(word[6]) addr:0x020b1ca0
-data_ov127_020b1ca8 kind:data(any) addr:0x020b1ca8
+data_ov127_020b1ca8 kind:data(word[4]) addr:0x020b1ca8
 _ZTV12RibbonTarget kind:data(any) addr:0x020b1cb8
 data_ov127_020b1cd4 kind:data(any) addr:0x020b1cd4
 data_ov127_020b1cdc kind:data(any) addr:0x020b1cdc
@@ -1306,7 +1306,7 @@ gAlternateJumpAnimationFile kind:bss addr:0x020b87bc
 @1694 kind:bss addr:0x020b87e8 local
 @1695 kind:bss addr:0x020b87f4 local
 @1696 kind:bss addr:0x020b8800 local
-@1697 kind:bss addr:0x020b880c local
+@1697 kind:bss(size=0xc) addr:0x020b880c local
 gFallOutCount kind:bss addr:0x020b8818
 gFallMarkerImages kind:bss addr:0x020b881c
 @1016 kind:bss addr:0x020b8820 local
