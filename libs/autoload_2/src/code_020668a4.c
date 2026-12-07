@@ -13,14 +13,12 @@ void OSi_InitVramExclusive(void) {
     }
 }
 
-static inline u32 func_020668a4_inline(void) {
-    return OS_DisableInterrupts();
-}
-
 void OSi_UnlockVram(u16 bank, u16 lockId) {
-    u32 s = func_020668a4_inline();
-    u32 m = bank & OSi_vramExclusive & 0x1ff;
+    u32 m;
+    u32 s;
     s32 i;
+    s = OS_DisableInterrupts();
+    m = bank & OSi_vramExclusive & 0x1ff;
     for (;;) {
         u32 t;
         i = 31 - OsCountZeroBits(m);
