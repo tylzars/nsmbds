@@ -2197,30 +2197,30 @@ gCharacterGravity kind:data(any) addr:0x02118758
 data_ov129_0211875c kind:data(any) addr:0x0211875c
 gAppearPosY kind:data(any) addr:0x02118760
 gCharacterLaunchVelocityXPerPixel kind:data(any) addr:0x02118764
-@2203 kind:data(any) addr:0x02118768 local
-@2213 kind:data(any) addr:0x02118770 local
-@2474 kind:data(any) addr:0x02118778 local
-@2229 kind:data(any) addr:0x02118780 local
-@2299 kind:data(any) addr:0x02118788 local
-@2477 kind:data(any) addr:0x02118790 local
-@2345 kind:data(any) addr:0x02118798 local
-@2351 kind:data(any) addr:0x021187a0 local
-@2480 kind:data(any) addr:0x021187a8 local
-@2373 kind:data(any) addr:0x021187b0 local
-@2388 kind:data(any) addr:0x021187b8 local
-@2391 kind:data(any) addr:0x021187c0 local
-@2462 kind:data(any) addr:0x021187c8 local
-@2101 kind:data(any) addr:0x021187d0 local
-@2112 kind:data(any) addr:0x021187d8 local
-@2465 kind:data(any) addr:0x021187e0 local
-@2124 kind:data(any) addr:0x021187e8 local
-@2166 kind:data(word[2]) addr:0x021187f0 local
-@2468 kind:data(any) addr:0x021187f8 local
-@2175 kind:data(any) addr:0x02118800 local
-@2187 kind:data(any) addr:0x02118808 local
-@2471 kind:data(any) addr:0x02118810 local
-@2565 kind:data(any) addr:0x02118818 local
-@2083 kind:data(any) addr:0x02118820 local
+@2117 kind:data(any) addr:0x02118768 local
+@2122 kind:data(any) addr:0x02118770 local
+@2127 kind:data(any) addr:0x02118778 local
+@2137 kind:data(any) addr:0x02118780 local
+@2142 kind:data(any) addr:0x02118788 local
+@2147 kind:data(any) addr:0x02118790 local
+@2082 kind:data(any) addr:0x02118798 local
+@2077 kind:data(any) addr:0x021187a0 local
+@2087 kind:data(any) addr:0x021187a8 local
+@2032 kind:data(any) addr:0x021187b0 local
+@2072 kind:data(any) addr:0x021187b8 local
+@2092 kind:data(any) addr:0x021187c0 local
+@2042 kind:data(any) addr:0x021187c8 local
+@2047 kind:data(any) addr:0x021187d0 local
+@2057 kind:data(any) addr:0x021187d8 local
+@2067 kind:data(any) addr:0x021187e0 local
+@2062 kind:data(any) addr:0x021187e8 local
+@2037 kind:data(word[2]) addr:0x021187f0 local
+@2052 kind:data(any) addr:0x021187f8 local
+@2132 kind:data(any) addr:0x02118800 local
+@2097 kind:data(any) addr:0x02118808 local
+@2102 kind:data(any) addr:0x02118810 local
+@2107 kind:data(any) addr:0x02118818 local
+@2112 kind:data(any) addr:0x02118820 local
 gCharacterAnmTable kind:data(any) addr:0x02118828
 gStartPosXForSix kind:data(any) addr:0x02118834
 _ZTV14MultiCharacter kind:data(word[6]) addr:0x0211884c
@@ -3680,15 +3680,15 @@ gCharacterSdownAnmFile kind:bss addr:0x02121a4c
 gModelFileForOtherPlayers kind:bss addr:0x02121a54
 gCharacterStruggleAnmFile kind:bss addr:0x02121a5c
 gCharacterFirejmpAnmFile kind:bss addr:0x02121a64
-@2031 kind:bss addr:0x02121a6c local
-@2032 kind:bss addr:0x02121a78 local
-@2033 kind:bss addr:0x02121a84 local
-@2038 kind:bss addr:0x02121a90 local
-@2034 kind:bss addr:0x02121a9c local
-@2035 kind:bss addr:0x02121aa8 local
-@2039 kind:bss addr:0x02121ab4 local
-@2036 kind:bss addr:0x02121ac0 local
-@2037 kind:bss(size=0xc) addr:0x02121acc local
+@2202 kind:bss addr:0x02121a6c local
+@2263 kind:bss addr:0x02121a78 local
+@2264 kind:bss addr:0x02121a84 local
+@2437 kind:bss addr:0x02121a90 local
+@2280 kind:bss addr:0x02121a9c local
+@2281 kind:bss addr:0x02121aa8 local
+@2442 kind:bss addr:0x02121ab4 local
+@2282 kind:bss addr:0x02121ac0 local
+@2283 kind:bss(size=0xc) addr:0x02121acc local
 gLiveCounters kind:bss(size=0x4) addr:0x02121ad8
 data_ov129_02121adc kind:bss addr:0x02121adc
 data_ov129_02121ae0 kind:bss addr:0x02121ae0

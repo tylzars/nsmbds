@@ -32,51 +32,103 @@ static inline void SubtractVectorInPlace(Vector *a, const Vec3 &b) {
     VEC_Subtract(a, &b, a);
 }
 
-void (*gFallOutCallback)(MultiCharacter *a);
-const s32 gCharacterPlayerIndices[4] = {0, 1, 2, 3};
-s32 data_ov129_0211875c = 0x180;
-s32 gStartPosXByCount[3][4] = {-0x10000, 0x10000, 0, 0, -0x20000, 0, 0x20000, 0, -0x30000, -0x10000, 0x10000, 0x30000};
-u8 gIsEnding;
-NNSG3dResFileHeader *gCharacterFirejmpAnm;
-void (*gContactCallback)(MultiCharacter *a, MultiCharacter *b);
-s32 gCharacterLaunchVelocityY = 0x4c00;
-UnkStruct_021249ecD gCharacterJumpAnmFile(0xd305);
-s32 gCharacterGravity = 0xe0;
-NNSG3dResFileHeader *gCharacterStruggleAnm;
-s32 gCharacterRequestLaunchVelocityY = 0x5000;
-UnkStruct_021249ecD gCharacter2jmp1AnmFile(0xd300);
-UnkStruct_021249ecD gCharacterRollJumpAnmFile(0xd308);
+static inline const Unk020bf710Fn &func_ov129_020be3bc_inline() {
+    return &MultiCharacter::AdvanceFallOutThenRestart;
+}
+
+static inline const Unk020bf710Fn &func_ov129_020bf31c_inline2() {
+    return &MultiCharacter::AdvanceLaunchAfterTimer;
+}
+
+static inline const Unk020bf710Fn &func_ov129_020bf3a0_inline2() {
+    return &MultiCharacter::AdvanceHidden;
+}
+
+static inline const Unk020bf710Fn &func_ov129_020bf3a0_inline() {
+    return &MultiCharacter::AdvanceHidden;
+}
+
+static inline const Unk020bf710Fn &func_ov129_020bed78_inline2() {
+    return &MultiCharacter::AdvanceLowerOffscreen;
+}
+
+static inline const Unk020bf710Fn &func_ov129_020bf31c_inline() {
+    return &MultiCharacter::AdvanceLaunchAfterTimer;
+}
+
+static inline const Unk020bf710Fn &func_ov129_020bf08c_inline() {
+    return &MultiCharacter::AdvanceRisingMove;
+}
+
+static inline const Unk020bf710Fn &func_ov129_020bf31c_inline3() {
+    return &MultiCharacter::AdvanceLaunchAfterTimer;
+}
+
+static inline const Unk020bf710Fn &func_ov129_020bee8c_inline2() {
+    return &MultiCharacter::AdvanceRiseOffscreen;
+}
+
+static inline const Unk020bf710Fn &func_ov129_020be4b0_inline() {
+    return &MultiCharacter::AdvanceTimerThenRestart;
+}
+
+static inline const Unk020bf710Fn &func_ov129_020be684_inline2() {
+    return &MultiCharacter::AdvanceHurtTimer;
+}
+
+static inline const Unk020bf710Fn &func_ov129_020bf3d4_inline3() {
+    return &MultiCharacter::AdvanceHiddenTimerThenAppear;
+}
+
+static inline const Unk020bf710Fn &func_ov129_020be3bc_inline2() {
+    return &MultiCharacter::AdvanceFallOutThenRestart;
+}
+
+static inline const Unk020bf710Fn &func_ov129_020bee8c_inline() {
+    return &MultiCharacter::AdvanceRiseOffscreen;
+}
+
+static inline const Unk020bf710Fn &func_ov129_020be4b0_inline2() {
+    return &MultiCharacter::AdvanceTimerThenRestart;
+}
+
+static inline const Unk020bf710Fn &func_ov129_020bf3a0_inline3() {
+    return &MultiCharacter::AdvanceHidden;
+}
+
+static inline const Unk020bf710Fn &func_ov129_020bf3d4_inline() {
+    return &MultiCharacter::AdvanceHiddenTimerThenAppear;
+}
+
+static inline const Unk020bf710Fn &func_ov129_020bf3d4_inline2() {
+    return &MultiCharacter::AdvanceHiddenTimerThenAppear;
+}
+
+static inline const Unk020bf710Fn &func_ov129_020bed78_inline() {
+    return &MultiCharacter::AdvanceLowerOffscreen;
+}
+
+static inline const Unk020bf710Fn &func_ov129_020be3bc_inline3() {
+    return &MultiCharacter::AdvanceFallOutThenRestart;
+}
+
+static inline const Unk020bf710Fn &func_ov129_020bf08c_inline2() {
+    return &MultiCharacter::AdvanceRisingMove;
+}
+
+static inline const Unk020bf710Fn &func_ov129_020be8e0_inline() {
+    return &MultiCharacter::AdvanceFallingMove;
+}
+
+static inline const Unk020bf710Fn &func_ov129_020be684_inline() {
+    return &MultiCharacter::AdvanceHurtTimer;
+}
+
+static inline const Unk020bf710Fn &func_ov129_020bee8c_inline3() {
+    return &MultiCharacter::AdvanceRiseOffscreen;
+}
+
 s32 gBottomScreenY = 0xbc;
-const s32 *gCurrentCharacterPlayerIndices;
-UnkStruct_021249ecD gCharacterWjmpAnmFile(0xd30f);
-UnkStruct_021249ecD gCharacterSdownAnmFile(0xd30a);
-NNSG3dResFileHeader *gCharacterWjmpAnm;
-NNSG3dResFileHeader *gCharacterJumpAnm;
-UnkStruct_021249ecD gCharacterStruggleAnmFile(0xd30b);
-NNSG3dResFileHeader *gCharacterRollJumpAnm;
-UnkStruct_021249ecD gCharacterFirejmpAnmFile(0xd302);
-s32 gFallsRemaining;
-const s32 gCharacterPlayerIndicesForTwo[4] = {0, 0, 1, 1};
-u16 gAmbientColorSecondCamera = 0x56b5;
-Unk020b3870 *gIndicator = data_ov127_020b3870;
-NNSG3dResFileHeader *gCharacterSdownAnm;
-s32 gCharacterCount;
-s32 gStartPosXForSix[6] = {-0x48000, -0x2c000, -0x10000, 0x10000, 0x2c000, 0x48000};
-MultiCharacter *gCharacters;
-UnkStruct_02124a5cD gModelFileForFirstPlayer(0xd307);
-const Vec3 gCharacterDrawScale = {0x2000, 0x2000, 0x2000};
-u8 gIsCharacterIndicatorShown;
-NNSG3dResFileHeader **gCharacterAnmTable[3] = {&gCharacterJumpAnm, &gCharacter2jmp1Anm, &gCharacterWjmpAnm};
-s32 gCharacterMaxFallVelocityY = -0x2400;
-s32 gCharacterOffscreenCount;
-s32 gCharacterLaunchVelocityXPerPixel = 0x200;
-s32 gCharacterGravityPerScale = 0xe0;
-u16 gAmbientColorFirstCamera = 0x5ef7;
-NNSG3dResFileHeader *gCharacter2jmp1Anm;
-u8 gLaunchAtBottom;
-s32 gAppearPosY = 0x100000;
-u16 gCharacterIndicatorAngle;
-UnkStruct_02124a5cD gModelFileForOtherPlayers(0xd306);
 
 inline Vector::Vector() {}
 
@@ -144,7 +196,7 @@ void MultiCharacter::StartHiddenTimer() {
     mPos.y = gAppearPosY;
     mVelocity.y = 0;
     mModelAndAnimation.StartAnm(gCharacterWjmpAnm, 0, 0x40000000, 2048, 0);
-    mHandlerFunc = &MultiCharacter::AdvanceHiddenTimerThenAppear;
+    mHandlerFunc = func_ov129_020bf3d4_inline();
 }
 
 void MultiCharacter::AdvanceHiddenTimerThenAppear() {
@@ -169,10 +221,15 @@ void MultiCharacter::AdvanceHiddenTimerThenAppear() {
     }
 }
 
+s32 gCharacterGravityPerScale = 0xe0;
+UnkStruct_021249ecD gCharacterJumpAnmFile(0xd305);
+const s32 gCharacterPlayerIndicesForTwo[4] = {0, 0, 1, 1};
+u16 gAmbientColorSecondCamera = 0x56b5;
+
 void MultiCharacter::StartHidden() {
     mIsVisible = 0;
     mPos.y = 0;
-    mHandlerFunc = &MultiCharacter::AdvanceHidden;
+    mHandlerFunc = func_ov129_020bf3a0_inline();
 }
 
 void MultiCharacter::AdvanceHidden() {
@@ -181,7 +238,7 @@ void MultiCharacter::AdvanceHidden() {
 
 void MultiCharacter::StartLaunchAfterTimer(s32 timer) {
     mTimer = timer;
-    mHandlerFunc = &MultiCharacter::AdvanceLaunchAfterTimer;
+    mHandlerFunc = func_ov129_020bf31c_inline();
 }
 
 void MultiCharacter::AdvanceLaunchAfterTimer() {
@@ -197,8 +254,11 @@ void MultiCharacter::AdvanceLaunchAfterTimer() {
     StartRisingMoveWithSound();
 }
 
+u16 gAmbientColorFirstCamera = 0x5ef7;
+NNSG3dResFileHeader *gCharacter2jmp1Anm;
+
 void MultiCharacter::StartRisingMove() {
-    mHandlerFunc = &MultiCharacter::AdvanceRisingMove;
+    mHandlerFunc = func_ov129_020bf08c_inline();
 }
 
 void MultiCharacter::AdvanceRisingMove() {
@@ -249,17 +309,34 @@ void MultiCharacter::AdvanceRisingMove() {
     }
 }
 
+UnkStruct_021249ecD gCharacter2jmp1AnmFile(0xd300);
+UnkStruct_021249ecD gCharacterRollJumpAnmFile(0xd308);
+s32 gStartPosXForSix[6] = {-0x48000, -0x2c000, -0x10000, 0x10000, 0x2c000, 0x48000};
+
 void MultiCharacter::StartRisingMoveWithSound() {
     mModelAndAnimation.StartAnm(gCharacterRollJumpAnm, 0, 0x40000000, 2048, 0);
     mModelAndAnimation.mUnk_90.mUnk_04 = 0;
-    if (mHandlerFunc == &MultiCharacter::AdvanceLaunchAfterTimer) {
+    if (mHandlerFunc == func_ov129_020bf31c_inline2()) {
         func_ov130_02123270(mPlayerIndex + 152, mScreenPosX << 12);
     } else {
         func_ov130_02123270(mPlayerIndex + 156, mScreenPosX << 12);
     }
     func_ov130_02123270(324, mScreenPosX << 12);
-    mHandlerFunc = &MultiCharacter::AdvanceRisingMove;
+    mHandlerFunc = func_ov129_020bf08c_inline2();
 }
+
+UnkStruct_021249ecD gCharacterWjmpAnmFile(0xd30f);
+UnkStruct_021249ecD gCharacterSdownAnmFile(0xd30a);
+s32 gCharacterMaxFallVelocityY = -0x2400;
+MultiCharacter *gCharacters;
+u16 gCharacterIndicatorAngle;
+UnkStruct_021249ecD gCharacterStruggleAnmFile(0xd30b);
+UnkStruct_021249ecD gCharacterFirejmpAnmFile(0xd302);
+const s32 gCharacterPlayerIndices[4] = {0, 1, 2, 3};
+s32 gCharacterGravity = 0xe0;
+s32 gCharacterLaunchVelocityXPerPixel = 0x200;
+s32 gCharacterRequestLaunchVelocityY = 0x5000;
+NNSG3dResFileHeader *gCharacterFirejmpAnm;
 
 void MultiCharacter::StartRiseOffscreen() {
     if (IsContactable() == 0) {
@@ -271,7 +348,7 @@ void MultiCharacter::StartRiseOffscreen() {
     mModelAndAnimation.mUnk_90.mUnk_04 = 0;
     func_ov130_021232a8(mPlayerIndex + 168);
     func_ov130_02123270(324, mScreenPosX << 12);
-    mHandlerFunc = &MultiCharacter::AdvanceRiseOffscreen;
+    mHandlerFunc = func_ov129_020bee8c_inline();
 }
 
 void MultiCharacter::AdvanceRiseOffscreen() {
@@ -287,8 +364,12 @@ void MultiCharacter::AdvanceRiseOffscreen() {
     }
 }
 
+void (*gContactCallback)(MultiCharacter *a, MultiCharacter *b);
+s32 data_ov129_0211875c = 0x180;
+Unk020b3870 *gIndicator = data_ov127_020b3870;
+
 void MultiCharacter::StartLowerOffscreen() {
-    if (mHandlerFunc == &MultiCharacter::AdvanceHiddenTimerThenAppear) {
+    if (mHandlerFunc == func_ov129_020bf3d4_inline2()) {
         mVelocity.y = 0;
         StartHidden();
         return;
@@ -301,7 +382,7 @@ void MultiCharacter::StartLowerOffscreen() {
     func_ov130_021232a8(mPlayerIndex + 164);
     mModelAndAnimation.StartAnm(gCharacterStruggleAnm, 0, 0, 2048, 0);
     mModelAndAnimation.mUnk_90.mUnk_04 = 0;
-    mHandlerFunc = &MultiCharacter::AdvanceLowerOffscreen;
+    mHandlerFunc = func_ov129_020bed78_inline();
 }
 
 void MultiCharacter::AdvanceLowerOffscreen() {
@@ -312,7 +393,7 @@ void MultiCharacter::AdvanceLowerOffscreen() {
 }
 
 void MultiCharacter::StartFallingMove() {
-    mHandlerFunc = &MultiCharacter::AdvanceFallingMove;
+    mHandlerFunc = func_ov129_020be8e0_inline();
 }
 
 void MultiCharacter::AdvanceFallingMove() {
@@ -431,7 +512,7 @@ void MultiCharacter::StartHurtWithPush() {
     mModelAndAnimation.mUnk_90.mUnk_04 = 0;
     StartSoundWithPanFromX(mPlayerIndex + 160, mPos.x);
     mTimer = 32;
-    mHandlerFunc = &MultiCharacter::AdvanceHurtTimer;
+    mHandlerFunc = func_ov129_020be684_inline();
 }
 
 void MultiCharacter::AdvanceHurtTimer() {
@@ -492,20 +573,32 @@ void MultiCharacter::StartRequestedLaunch() {
     StartRisingMoveWithSound();
 }
 
+u8 gLaunchAtBottom;
+UnkStruct_02124a5cD gModelFileForFirstPlayer(0xd307);
+
 void MultiCharacter::StartHurtInPlace() {
     mRequestCode = 0;
     mModelAndAnimation.StartAnm(gCharacterSdownAnm, 0, 0x40000000, 2048, 0);
     mModelAndAnimation.mUnk_90.mUnk_04 = 0;
     StartSoundWithPanFromX(mPlayerIndex + 160, mPos.x);
     mTimer = 32;
-    mHandlerFunc = &MultiCharacter::AdvanceHurtTimer;
+    mHandlerFunc = func_ov129_020be684_inline2();
 }
+
+s32 gStartPosXByCount[3][4] = {-0x10000, 0x10000, 0, 0, -0x20000, 0, 0x20000, 0, -0x30000, -0x10000, 0x10000, 0x30000};
+UnkStruct_02124a5cD gModelFileForOtherPlayers(0xd306);
+NNSG3dResFileHeader **gCharacterAnmTable[3] = {&gCharacterJumpAnm, &gCharacter2jmp1Anm, &gCharacterWjmpAnm};
+NNSG3dResFileHeader *gCharacterWjmpAnm;
+void (*gFallOutCallback)(MultiCharacter *a);
+s32 gCharacterLaunchVelocityY = 0x4c00;
+u8 gIsCharacterIndicatorShown;
+u8 gIsEnding;
 
 void MultiCharacter::StartFallOutWithTimer() {
     func_ov130_021232a8(mPlayerIndex + 164);
     mModelAndAnimation.StartAnm(gCharacterStruggleAnm, 0, 0, 2048, 0);
     mTimer = 40;
-    mHandlerFunc = &MultiCharacter::AdvanceTimerThenRestart;
+    mHandlerFunc = func_ov129_020be4b0_inline();
 }
 
 void MultiCharacter::AdvanceTimerThenRestart() {
@@ -536,7 +629,7 @@ void MultiCharacter::StartFallOutLaunched() {
     mVelocity.x = 0;
     mVelocity.y = 12288;
     mRotation.mAngleY = 0;
-    mHandlerFunc = &MultiCharacter::AdvanceFallOutThenRestart;
+    mHandlerFunc = func_ov129_020be3bc_inline();
 }
 
 void MultiCharacter::AdvanceFallOutThenRestart() {
@@ -553,9 +646,12 @@ void MultiCharacter::AdvanceFallOutThenRestart() {
     ApproachTargetValue(&mVelocity.y, -16384, 512);
 }
 
+NNSG3dResFileHeader *gCharacterRollJumpAnm;
+NNSG3dResFileHeader *gCharacterJumpAnm;
+const s32 *gCurrentCharacterPlayerIndices;
+
 void MultiCharacter::AdvanceHandlerAndMove() {
-    if (mHandlerFunc != &MultiCharacter::AdvanceRiseOffscreen &&
-        mHandlerFunc != &MultiCharacter::AdvanceFallOutThenRestart) {
+    if (mHandlerFunc != func_ov129_020bee8c_inline2() && mHandlerFunc != func_ov129_020be3bc_inline2()) {
         ApproachTargetValue(&mVelocity.y, gCharacterMaxFallVelocityY, gCharacterGravity);
     }
     func_ov000_020a0aac_inline(mPos, mVelocity);
@@ -617,12 +713,10 @@ Vector *MultiCharacter::GetVelocity() {
 }
 
 BOOL MultiCharacter::IsContactable() {
-    return mHandlerFunc != &MultiCharacter::AdvanceHidden && mHandlerFunc != &MultiCharacter::AdvanceLaunchAfterTimer &&
-           mHandlerFunc != &MultiCharacter::AdvanceLowerOffscreen &&
-           mHandlerFunc != &MultiCharacter::AdvanceTimerThenRestart &&
-           mHandlerFunc != &MultiCharacter::AdvanceFallOutThenRestart &&
-           mHandlerFunc != &MultiCharacter::AdvanceRiseOffscreen &&
-           mHandlerFunc != &MultiCharacter::AdvanceHiddenTimerThenAppear;
+    return mHandlerFunc != func_ov129_020bf3a0_inline2() && mHandlerFunc != func_ov129_020bf31c_inline3() &&
+           mHandlerFunc != func_ov129_020bed78_inline2() && mHandlerFunc != func_ov129_020be4b0_inline2() &&
+           mHandlerFunc != func_ov129_020be3bc_inline3() && mHandlerFunc != func_ov129_020bee8c_inline3() &&
+           mHandlerFunc != func_ov129_020bf3d4_inline3();
 }
 
 BOOL MultiCharacter::TryInitCharacters(s32 playerCount) {
@@ -684,14 +778,23 @@ void StartRiseOrLowerCharactersOffscreen(u8 *riseFlags) {
     }
 }
 
+s32 gAppearPosY = 0x100000;
+s32 gFallsRemaining;
+
 BOOL DoAllCharactersHidden(void) {
     for (s32 characterIndex = 0; characterIndex < gCharacterCount; characterIndex++) {
-        if (gCharacters[characterIndex].mHandlerFunc != &MultiCharacter::AdvanceHidden) {
+        if (gCharacters[characterIndex].mHandlerFunc != func_ov129_020bf3a0_inline3()) {
             return 0;
         }
     }
     return 1;
 }
+
+s32 gCharacterCount;
+s32 gCharacterOffscreenCount;
+const Vec3 gCharacterDrawScale = {0x2000, 0x2000, 0x2000};
+NNSG3dResFileHeader *gCharacterSdownAnm;
+NNSG3dResFileHeader *gCharacterStruggleAnm;
 
 void ShowLocalCharacterIndicator(void) {
     gIsCharacterIndicatorShown = 1;
