@@ -42,8 +42,8 @@ _ZN15WorldSelectRing7ReleaseEv kind:function(arm,size=0x8) addr:0x020cd864
 _ZN15WorldSelectRing26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x64) addr:0x020cd86c
 _ZN15WorldSelectRing15TryInitOnCreateEv kind:function(arm,size=0x80) addr:0x020cd8d0
 _Z19func_ov008_020cd950v kind:function(arm,size=0x5c) addr:0x020cd950
-_ZN18UnkStruct_020e67ecD1Ev kind:function(arm,size=0x38) addr:0x020cd9ac
-_ZN18UnkStruct_020e67ecD0Ev kind:function(arm,size=0x40) addr:0x020cd9e4
+_ZN18UnkStruct_020e67ecD1Ev kind:function(arm,size=0x38) addr:0x020cd9ac weak
+_ZN18UnkStruct_020e67ecD0Ev kind:function(arm,size=0x40) addr:0x020cd9e4 weak
 _Z19func_ov008_020cda24iij kind:function(arm,size=0x28) addr:0x020cda24
 _Z19func_ov008_020cda4ciij kind:function(arm,size=0x30) addr:0x020cda4c
 _Z19func_ov008_020cda7ci kind:function(arm,size=0x18) addr:0x020cda7c
@@ -282,8 +282,8 @@ _ZN10NodeMarker16EnterHiddenStateEji kind:function(arm,size=0x2c) addr:0x020dcd5
 _ZN10NodeMarker22EnterBlinkStateByIndexEiii kind:function(arm,size=0x78) addr:0x020dcd88
 _ZN10NodeMarker14RefreshNodePosEP11Unk020dce00j kind:function(arm,size=0x70) addr:0x020dce00
 _ZN10NodeMarker10InitMarkerEiiii kind:function(arm,size=0x28) addr:0x020dce70
-_ZN10NodeMarkerD1Ev kind:function(arm,size=0x4) addr:0x020dce98
-_ZN10NodeMarkerC1Ev kind:function(arm,size=0x4) addr:0x020dce9c
+_ZN10NodeMarkerD2Ev kind:function(arm,size=0x4) addr:0x020dce98
+_ZN10NodeMarkerC2Ev kind:function(arm,size=0x4) addr:0x020dce9c
 _ZN11BlinkTimers13AdvanceTimersEv kind:function(arm,size=0x64) addr:0x020dcea0
 _ZN11BlinkTimers10InitTimersEv kind:function(arm,size=0x5c) addr:0x020dcf04
 _ZN11BlinkTimersD1Ev kind:function(arm,size=0x4) addr:0x020dcf60
@@ -652,11 +652,11 @@ data_ov008_020e418c kind:data(byte[11]) addr:0x020e418c
 data_ov008_020e4198 kind:data(word[735]) addr:0x020e4198
 __sinit_code_020ccc04.cpp kind:function(arm,size=0x50) addr:0x020e4d14 local
 __sinit_code_020cd340.cpp kind:function(arm,size=0x80) addr:0x020e4d64 local
-__sinit_ov008_020e4de4 kind:function(arm,size=0x128) addr:0x020e4de4
+__sinit_code_020cd9ac.cpp kind:function(arm,size=0x128) addr:0x020e4de4 local
 __sinit_code_020d1544.cpp kind:function(arm,size=0x80) addr:0x020e4f0c local
 __sinit_code_020d2264.cpp kind:function(arm,size=0x460) addr:0x020e4f8c local
 __sinit_code_020db204.cpp kind:function(arm,size=0xe0) addr:0x020e53ec local
-__sinit_ov008_020e54cc kind:function(arm,size=0x1d0) addr:0x020e54cc
+__sinit_code_020dc1f8_ov008.cpp kind:function(arm,size=0x1d0) addr:0x020e54cc local
 __sinit_code_020de104_ov008.cpp kind:function(arm,size=0x50) addr:0x020e569c local
 __sinit_code_020df110.cpp kind:function(arm,size=0x50) addr:0x020e56ec local
 __sinit_code_020e0634.cpp kind:function(arm,size=0x70) addr:0x020e573c local
@@ -664,11 +664,11 @@ __sinit_code_020e1cac.cpp kind:function(arm,size=0x34) addr:0x020e57ac local
 __sinit_code_020e2b48.cpp kind:function(arm,size=0x4) addr:0x020e57e0 local
 .p__sinit_code_020ccc04.cpp kind:data(word) addr:0x020e57e4 local
 .p__sinit_code_020cd340.cpp kind:data(word) addr:0x020e57e8 local
-.p__sinit_ov008_020e4de4 kind:data(word) addr:0x020e57ec
+.p__sinit_code_020cd9ac.cpp kind:data(word) addr:0x020e57ec local
 .p__sinit_code_020d1544.cpp kind:data(word) addr:0x020e57f0 local
 .p__sinit_code_020d2264.cpp kind:data(word) addr:0x020e57f4 local
 .p__sinit_code_020db204.cpp kind:data(word) addr:0x020e57f8 local
-.p__sinit_ov008_020e54cc kind:data(word) addr:0x020e57fc
+.p__sinit_code_020dc1f8_ov008.cpp kind:data(word) addr:0x020e57fc local
 .p__sinit_code_020de104_ov008.cpp kind:data(word) addr:0x020e5800 local
 .p__sinit_code_020df110.cpp kind:data(word) addr:0x020e5804 local
 .p__sinit_code_020e0634.cpp kind:data(word) addr:0x020e5808 local
