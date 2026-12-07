@@ -119,10 +119,6 @@ void UnkStruct_02184390::func_ov090_02184788() {
     mUnk_164[3].mY = 0xc800;
 }
 
-static inline u32 func_v0_inline(u32 c) {
-    return c - 0x32000;
-}
-
 void UnkStruct_02184390::func_ov090_02184628(UnkStruct_021854d4 *a) {
     if (a == 0) {
         return;
@@ -344,10 +340,6 @@ BOOL UnkStruct_021854d4::AdvanceCurrentFunc(s32 a) {
 }
 
 s32 UnkStruct_021854d4::TryInitOnCreate() {
-    s32 a;
-    s32 b;
-    u32 c;
-    s32 d;
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
@@ -357,11 +349,9 @@ s32 UnkStruct_021854d4::TryInitOnCreate() {
     mUnk_424 = 0;
     Unk02184c00 v1 = data_ov090_02184c00;
     mUnk_426 = v1.mUnk_00[mUnk_08 & 3];
-    a = mPos.z;
-    d = mPos.x;
-    b = d;
-    c = mPos.y;
-    c = func_v0_inline(c);
+    s32 a = mPos.z;
+    s32 b = mPos.x;
+    u32 c = mPos.y - 0x32000;
     mUnk_414.x = b;
     mUnk_414.y = c;
     mUnk_414.z = a;
