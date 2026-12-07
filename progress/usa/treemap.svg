@@ -585,7 +585,7 @@
 <rect class="todo gap" x="575.0" y="305.5" width="20.7" height="22.3" stroke-width="2"/>
 <rect class="linked" x="575.0" y="306.5" width="20.69" height="20.3"/>
 <rect class="todo gap" x="575.0" y="331.8" width="20.7" height="21.2" stroke-width="2"/>
-<rect class="matched" x="575.0" y="332.8" width="20.69" height="19.2"/>
+<rect class="linked" x="575.0" y="332.8" width="20.69" height="19.2"/>
 <rect class="todo gap" x="575.0" y="357.0" width="20.7" height="20.5" stroke-width="2"/>
 <rect class="linked" x="575.0" y="358.0" width="20.69" height="18.5"/>
 <rect class="todo gap" x="575.0" y="381.5" width="20.7" height="20.5" stroke-width="2"/>
