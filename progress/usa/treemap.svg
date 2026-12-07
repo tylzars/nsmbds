@@ -75,8 +75,8 @@
 <rect class="todo gap" x="142.8" y="197.5" width="20.6" height="39.1" stroke-width="2"/>
 <rect class="linked" x="142.8" y="198.5" width="20.59" height="37.1"/>
 <rect class="todo gap" x="163.4" y="197.5" width="26.3" height="39.1" stroke-width="2"/>
-<rect class="linked" x="163.4" y="198.5" width="12.40" height="37.1"/>
-<rect class="matched" x="175.8" y="198.5" width="13.91" height="37.1"/>
+<rect class="linked" x="163.4" y="198.5" width="23.36" height="37.1"/>
+<rect class="matched" x="186.8" y="198.5" width="2.95" height="37.1"/>
 <text class="lbl" x="20.0" y="71.0">ov129 100.0%</text>
 <rect class="todo gap" x="18.0" y="258.6" width="29.0" height="23.0" stroke-width="2"/>
 <rect class="linked" x="18.0" y="259.6" width="28.98" height="21.0"/>
