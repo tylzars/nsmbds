@@ -19,135 +19,135 @@
 #include "code_02044cc8.h"
 
 static inline Unk021330fcFn func_ov014_0212f900_inline28() {
-    return (Unk021330fcFn) &Kuribo::AdvanceDefeatWithoutPlayer;
+    return &Kuribo::AdvanceDefeatWithoutPlayer;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline24() {
-    return (Unk021330fcFn) &Kuribo::AdvanceRecoil;
+    return &Kuribo::AdvanceRecoil;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline9() {
-    return (Unk021330fcFn) &Kuribo::AdvanceHurtThrowPlayerAway;
+    return &Kuribo::AdvanceHurtThrowPlayerAway;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline32() {
-    return (Unk021330fcFn) &Kuribo::AdvanceDefeatFinish;
+    return &Kuribo::AdvanceDefeatFinish;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline7() {
-    return (Unk021330fcFn) &Kuribo::AdvanceHurtThrowPlayerAway;
+    return &Kuribo::AdvanceHurtThrowPlayerAway;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline29() {
-    return (Unk021330fcFn) &Kuribo::AdvanceDefeatFog;
+    return &Kuribo::AdvanceDefeatFog;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline31() {
-    return (Unk021330fcFn) &Kuribo::AdvanceDefeatFog;
+    return &Kuribo::AdvanceDefeatFog;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline33() {
-    return (Unk021330fcFn) &Kuribo::AdvanceUntilFlag;
+    return &Kuribo::AdvanceUntilFlag;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline16() {
-    return (Unk021330fcFn) &Kuribo::AdvanceMoveToHome;
+    return &Kuribo::AdvanceMoveToHome;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline17() {
-    return (Unk021330fcFn) &Kuribo::AdvanceGrow;
+    return &Kuribo::AdvanceGrow;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline1() {
-    return (Unk021330fcFn) &Kuribo::AdvanceMoveInFacing;
+    return &Kuribo::AdvanceMoveInFacing;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline18() {
-    return (Unk021330fcFn) &Kuribo::AdvanceMoveInFacing;
+    return &Kuribo::AdvanceMoveInFacing;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline2() {
-    return (Unk021330fcFn) &Kuribo::AdvanceRecoil;
+    return &Kuribo::AdvanceRecoil;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline3() {
-    return (Unk021330fcFn) &Kuribo::AdvanceDefeatCarryPlayer;
+    return &Kuribo::AdvanceDefeatCarryPlayer;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline27() {
-    return (Unk021330fcFn) &Kuribo::AdvanceFlipFacingAndRotate;
+    return &Kuribo::AdvanceFlipFacingAndRotate;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline5() {
-    return (Unk021330fcFn) &Kuribo::AdvanceDefeatWithoutPlayer;
+    return &Kuribo::AdvanceDefeatWithoutPlayer;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline6() {
-    return (Unk021330fcFn) &Kuribo::AdvanceDefeatCarryPlayer;
+    return &Kuribo::AdvanceDefeatCarryPlayer;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline26() {
-    return (Unk021330fcFn) &Kuribo::AdvanceFlipFacingAndRotate;
+    return &Kuribo::AdvanceFlipFacingAndRotate;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline8() {
-    return (Unk021330fcFn) &Kuribo::AdvanceHurtCarryPlayer;
+    return &Kuribo::AdvanceHurtCarryPlayer;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline21() {
-    return (Unk021330fcFn) &Kuribo::AdvanceFlipFacingAndRotate;
+    return &Kuribo::AdvanceFlipFacingAndRotate;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline10() {
-    return (Unk021330fcFn) &Kuribo::AdvanceHurtCarryPlayer;
+    return &Kuribo::AdvanceHurtCarryPlayer;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline20() {
-    return (Unk021330fcFn) &Kuribo::AdvanceFlipFacingAndRotate;
+    return &Kuribo::AdvanceFlipFacingAndRotate;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline12() {
-    return (Unk021330fcFn) &Kuribo::AdvanceHurtThrowPlayerAway;
+    return &Kuribo::AdvanceHurtThrowPlayerAway;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline11() {
-    return (Unk021330fcFn) &Kuribo::AdvanceFlipFacingAndRotate;
+    return &Kuribo::AdvanceFlipFacingAndRotate;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline23() {
-    return (Unk021330fcFn) &Kuribo::AdvanceMoveInFacing;
+    return &Kuribo::AdvanceMoveInFacing;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline13() {
-    return (Unk021330fcFn) &Kuribo::AdvanceSpinThenDefeat;
+    return &Kuribo::AdvanceSpinThenDefeat;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline14() {
-    return (Unk021330fcFn) &Kuribo::AdvanceRecoil;
+    return &Kuribo::AdvanceRecoil;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline15() {
-    return (Unk021330fcFn) &Kuribo::AdvanceRecoil;
+    return &Kuribo::AdvanceRecoil;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline30() {
-    return (Unk021330fcFn) &Kuribo::AdvanceDefeatReleasePlayer;
+    return &Kuribo::AdvanceDefeatReleasePlayer;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline25() {
-    return (Unk021330fcFn) &Kuribo::AdvanceHurtThrowPlayerAway;
+    return &Kuribo::AdvanceHurtThrowPlayerAway;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline4() {
-    return (Unk021330fcFn) &Kuribo::AdvanceHurtCarryPlayer;
+    return &Kuribo::AdvanceHurtCarryPlayer;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline19() {
-    return (Unk021330fcFn) &Kuribo::AdvanceFlipFacingAndRotate;
+    return &Kuribo::AdvanceFlipFacingAndRotate;
 }
 
 static inline Unk021330fcFn func_ov014_0212f900_inline22() {
-    return (Unk021330fcFn) &Kuribo::AdvanceMoveInFacing;
+    return &Kuribo::AdvanceMoveInFacing;
 }
 
 static inline BOOL func_ov014_02132264_inline(Unk021330fcFn *a, Unk021330fcFn *b) {
@@ -827,7 +827,7 @@ BOOL Kuribo::TryFlagPlayerInRect() {
     return 0;
 }
 
-BOOL Kuribo::AdvanceUntilFlag() {
+BOOL Kuribo::AdvanceUntilFlag(s32 a) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -850,7 +850,7 @@ BOOL Kuribo::AdvanceUntilFlag() {
     return 1;
 }
 
-BOOL Kuribo::AdvanceMoveToHome() {
+BOOL Kuribo::AdvanceMoveToHome(s32 a) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -886,7 +886,7 @@ BOOL Kuribo::AdvanceMoveToHome() {
     return 1;
 }
 
-BOOL Kuribo::AdvanceGrow() {
+BOOL Kuribo::AdvanceGrow(s32 a) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -947,7 +947,7 @@ void Kuribo::UpdateRandomTexturePattern() {
     }
 }
 
-BOOL Kuribo::AdvanceMoveInFacing() {
+BOOL Kuribo::AdvanceMoveInFacing(s32 a) {
     s32 step = mCurrentFuncStep;
     u8 t = mFacing;
     if (step == 0) {
@@ -1011,7 +1011,7 @@ BOOL Kuribo::AdvanceMoveInFacing() {
     return 1;
 }
 
-BOOL Kuribo::AdvanceFlipFacingAndRotate() {
+BOOL Kuribo::AdvanceFlipFacingAndRotate(s32 a) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -1062,7 +1062,7 @@ BOOL Kuribo::AdvanceFlipFacingAndRotate() {
     return 1;
 }
 
-BOOL Kuribo::AdvanceRecoil() {
+BOOL Kuribo::AdvanceRecoil(s32 a) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -1086,7 +1086,7 @@ BOOL Kuribo::AdvanceRecoil() {
     return 1;
 }
 
-BOOL Kuribo::AdvanceHurtCarryPlayer() {
+BOOL Kuribo::AdvanceHurtCarryPlayer(s32 a) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -1129,7 +1129,7 @@ BOOL Kuribo::AdvanceHurtCarryPlayer() {
     return 1;
 }
 
-BOOL Kuribo::AdvanceHurtThrowPlayerAway() {
+BOOL Kuribo::AdvanceHurtThrowPlayerAway(s32 a) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         SlotPlayer *p = GetObjectBySlot(mStomperSlot);
@@ -1179,7 +1179,7 @@ BOOL Kuribo::AdvanceHurtThrowPlayerAway() {
     return 1;
 }
 
-BOOL Kuribo::AdvanceSpinThenDefeat() {
+BOOL Kuribo::AdvanceSpinThenDefeat(s32 a) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -1218,7 +1218,7 @@ BOOL Kuribo::AdvanceSpinThenDefeat() {
     return 1;
 }
 
-BOOL Kuribo::AdvanceDefeatWithoutPlayer() {
+BOOL Kuribo::AdvanceDefeatWithoutPlayer(s32 a) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -1242,7 +1242,7 @@ BOOL Kuribo::AdvanceDefeatWithoutPlayer() {
     return 1;
 }
 
-BOOL Kuribo::AdvanceDefeatCarryPlayer() {
+BOOL Kuribo::AdvanceDefeatCarryPlayer(s32 a) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -1289,7 +1289,7 @@ BOOL Kuribo::AdvanceDefeatCarryPlayer() {
     return 1;
 }
 
-BOOL Kuribo::AdvanceDefeatReleasePlayer() {
+BOOL Kuribo::AdvanceDefeatReleasePlayer(s32 a) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mSecondTimer = 0x80;
@@ -1323,7 +1323,7 @@ BOOL Kuribo::AdvanceDefeatReleasePlayer() {
     return 1;
 }
 
-BOOL Kuribo::AdvanceDefeatFog() {
+BOOL Kuribo::AdvanceDefeatFog(s32 a) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mSecondTimer = 2;
@@ -1366,7 +1366,7 @@ BOOL Kuribo::AdvanceDefeatFog() {
     return 1;
 }
 
-BOOL Kuribo::AdvanceDefeatFinish() {
+BOOL Kuribo::AdvanceDefeatFinish(s32 a) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;

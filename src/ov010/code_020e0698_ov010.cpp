@@ -47,23 +47,23 @@ extern "C" const s32 gTargetOffsetYByDirection[4] = {0x10000, -0x10000, 0, 0};
 extern "C" const s32 gVelocityXByDirection[2] = {0x800, -0x800};
 
 static inline Unk02126428Fn func_ov010_021263cc_inline() {
-    return (Unk02126428Fn) &UnkStruct_02126428::AdvanceStopFlipSequence;
+    return &UnkStruct_02126428::AdvanceStopFlipSequence;
 }
 
 static inline Unk02126428Fn func_ov010_021263c4_inline() {
-    return (Unk02126428Fn) &UnkStruct_02126428::AdvanceSpinFall;
+    return &UnkStruct_02126428::AdvanceSpinFall;
 }
 
 static inline Unk02126428Fn func_ov010_021263bc_inline() {
-    return (Unk02126428Fn) &UnkStruct_02126428::AdvanceRemoveAfterTimer;
+    return &UnkStruct_02126428::AdvanceRemoveAfterTimer;
 }
 
 static inline Unk02126428Fn func_ov010_02126334_inline() {
-    return (Unk02126428Fn) &UnkStruct_02126428::AdvanceFacingMove;
+    return &UnkStruct_02126428::AdvanceFacingMove;
 }
 
 static inline Unk02126428Fn func_ov010_0212633c_inline() {
-    return (Unk02126428Fn) &UnkStruct_02126428::AdvanceDefaultMove;
+    return &UnkStruct_02126428::AdvanceDefaultMove;
 }
 
 static inline Unk02126428Fn func_ov010_021263a4_inline() {
@@ -71,51 +71,51 @@ static inline Unk02126428Fn func_ov010_021263a4_inline() {
 }
 
 static inline Unk02126428Fn func_ov010_0212639c_inline() {
-    return (Unk02126428Fn) &UnkStruct_02126428::AdvanceRemoveAfterTimer;
+    return &UnkStruct_02126428::AdvanceRemoveAfterTimer;
 }
 
 static inline Unk02126428Fn func_ov010_02126394_inline() {
-    return (Unk02126428Fn) &UnkStruct_02126428::AdvanceRemoveAfterTimer;
+    return &UnkStruct_02126428::AdvanceRemoveAfterTimer;
 }
 
 static inline Unk02126428Fn func_ov010_021262fc_inline() {
-    return (Unk02126428Fn) &UnkStruct_02126428::AdvanceReverseFlipSequence;
+    return &UnkStruct_02126428::AdvanceReverseFlipSequence;
 }
 
 static inline Unk02126428Fn func_ov010_0212635c_inline() {
-    return (Unk02126428Fn) &UnkStruct_02126428::AdvanceDefaultMove;
+    return &UnkStruct_02126428::AdvanceDefaultMove;
 }
 
 static inline Unk02126428Fn func_ov010_0212630c_inline() {
-    return (Unk02126428Fn) &UnkStruct_02126428::AdvanceSpinFall;
+    return &UnkStruct_02126428::AdvanceSpinFall;
 }
 
 static inline Unk02126428Fn func_ov010_02126314_inline() {
-    return (Unk02126428Fn) &UnkStruct_02126428::AdvanceFacingMove;
+    return &UnkStruct_02126428::AdvanceFacingMove;
 }
 
 static inline Unk02126428Fn func_ov010_021263ec_inline() {
-    return (Unk02126428Fn) &UnkStruct_02126428::AdvanceDefaultMove;
+    return &UnkStruct_02126428::AdvanceDefaultMove;
 }
 
 static inline Unk02126428Fn func_ov010_02126384_inline() {
-    return (Unk02126428Fn) &UnkStruct_02126428::AdvanceDefaultMove;
+    return &UnkStruct_02126428::AdvanceDefaultMove;
 }
 
 static inline Unk02126428Fn func_ov010_021262ec_inline() {
-    return (Unk02126428Fn) &UnkStruct_02126428::AdvanceDefaultMove;
+    return &UnkStruct_02126428::AdvanceDefaultMove;
 }
 
 static inline Unk02126428Fn func_ov010_021263f4_inline() {
-    return (Unk02126428Fn) &UnkStruct_02126428::AdvanceStopFlipSequence;
+    return &UnkStruct_02126428::AdvanceStopFlipSequence;
 }
 
 static inline Unk02126428Fn func_ov010_021263e4_inline() {
-    return (Unk02126428Fn) &UnkStruct_02126428::AdvanceDefaultMove;
+    return &UnkStruct_02126428::AdvanceDefaultMove;
 }
 
 static inline Unk02126428Fn func_ov010_021263d4_inline() {
-    return (Unk02126428Fn) &UnkStruct_02126428::AdvanceReverseFlipSequence;
+    return &UnkStruct_02126428::AdvanceReverseFlipSequence;
 }
 
 static inline Unk02126428Fn func_ov010_02126344_inline() {
@@ -123,67 +123,67 @@ static inline Unk02126428Fn func_ov010_02126344_inline() {
 }
 
 static inline Unk02126428Fn func_ov010_02126304_inline() {
-    return (Unk02126428Fn) &UnkStruct_02126428::AdvanceDefaultMove;
+    return &UnkStruct_02126428::AdvanceDefaultMove;
 }
 
 static inline Unk02126428Fn func_ov010_021263ac_inline() {
-    return (Unk02126428Fn) &UnkStruct_02126428::AdvanceRemoveAfterTimer;
+    return &UnkStruct_02126428::AdvanceRemoveAfterTimer;
 }
 
 static inline Unk02126428Fn func_ov010_0212632c_inline() {
-    return (Unk02126428Fn) &UnkStruct_02126428::AdvanceFallUntilGround;
+    return &UnkStruct_02126428::AdvanceFallUntilGround;
 }
 
 static inline Unk02126428Fn func_ov010_0212638c_inline() {
-    return (Unk02126428Fn) &UnkStruct_02126428::AdvanceStopFlipSequence;
+    return &UnkStruct_02126428::AdvanceStopFlipSequence;
 }
 
 static inline Unk02126428Fn func_ov010_0212637c_inline() {
-    return (Unk02126428Fn) &UnkStruct_02126428::AdvanceSpinFall;
+    return &UnkStruct_02126428::AdvanceSpinFall;
 }
 
 static inline Unk02126428Fn func_ov010_0212636c_inline() {
-    return (Unk02126428Fn) &UnkStruct_02126428::AdvanceReverseFlipSequence;
+    return &UnkStruct_02126428::AdvanceReverseFlipSequence;
 }
 
 static inline Unk02126428Fn func_ov010_0212631c_inline() {
-    return (Unk02126428Fn) &UnkStruct_02126428::AdvanceFacingMove;
+    return &UnkStruct_02126428::AdvanceFacingMove;
 }
 
 static inline Unk02126428Fn func_ov010_02126354_inline() {
-    return (Unk02126428Fn) &UnkStruct_02126428::AdvanceDefaultMove;
+    return &UnkStruct_02126428::AdvanceDefaultMove;
 }
 
 static inline Unk02126428Fn func_ov010_021263dc_inline() {
-    return (Unk02126428Fn) &UnkStruct_02126428::AdvanceReverseFlipSequence;
+    return &UnkStruct_02126428::AdvanceReverseFlipSequence;
 }
 
 static inline Unk02126428Fn func_ov010_021263b4_inline() {
-    return (Unk02126428Fn) &UnkStruct_02126428::AdvanceStopFlipSequence;
+    return &UnkStruct_02126428::AdvanceStopFlipSequence;
 }
 
 static inline Unk02126428Fn func_ov010_02126324_inline() {
-    return (Unk02126428Fn) &UnkStruct_02126428::AdvanceReverseFlipSequence;
+    return &UnkStruct_02126428::AdvanceReverseFlipSequence;
 }
 
 static inline Unk02126428Fn func_ov010_02126374_inline() {
-    return (Unk02126428Fn) &UnkStruct_02126428::AdvanceFacingMove;
+    return &UnkStruct_02126428::AdvanceFacingMove;
 }
 
 static inline Unk02126428Fn func_ov010_021262e4_inline() {
-    return (Unk02126428Fn) &UnkStruct_02126428::AdvanceFacingMove;
+    return &UnkStruct_02126428::AdvanceFacingMove;
 }
 
 static inline Unk02126428Fn func_ov010_0212634c_inline() {
-    return (Unk02126428Fn) &UnkStruct_02126428::AdvanceStopFlipSequence;
+    return &UnkStruct_02126428::AdvanceStopFlipSequence;
 }
 
 static inline Unk02126428Fn func_ov010_021262f4_inline() {
-    return (Unk02126428Fn) &UnkStruct_02126428::AdvanceStopFlipSequence;
+    return &UnkStruct_02126428::AdvanceStopFlipSequence;
 }
 
 static inline Unk02126428Fn func_ov010_02126364_inline() {
-    return (Unk02126428Fn) &UnkStruct_02126428::AdvanceDefaultMove;
+    return &UnkStruct_02126428::AdvanceDefaultMove;
 }
 
 UnkStruct_02126428 *func_ov010_020e25f4(void) {
@@ -528,7 +528,7 @@ BOOL UnkStruct_02126428::AdvanceDefeatedFlightState() {
     return 1;
 }
 
-BOOL UnkStruct_02126428::AdvanceDefaultMove() {
+BOOL UnkStruct_02126428::AdvanceDefaultMove(s32 a) {
     u8 direction = mFacing;
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -564,7 +564,7 @@ BOOL UnkStruct_02126428::AdvanceDefaultMove() {
     return 1;
 }
 
-BOOL UnkStruct_02126428::AdvanceStopFlipSequence() {
+BOOL UnkStruct_02126428::AdvanceStopFlipSequence(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVelocity.x = 0;
@@ -588,7 +588,7 @@ BOOL UnkStruct_02126428::AdvanceStopFlipSequence() {
     return 1;
 }
 
-BOOL UnkStruct_02126428::AdvanceRemoveAfterTimer() {
+BOOL UnkStruct_02126428::AdvanceRemoveAfterTimer(s32 a) {
     if (mCurrentFuncStep == 0) {
         mSequenceKind = 1;
         mSequenceIndex = 0;
@@ -611,7 +611,7 @@ BOOL UnkStruct_02126428::AdvanceRemoveAfterTimer() {
     return 1;
 }
 
-BOOL UnkStruct_02126428::AdvanceSpinFall() {
+BOOL UnkStruct_02126428::AdvanceSpinFall(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVerticalAcceleration = -0x300;
@@ -634,7 +634,7 @@ BOOL UnkStruct_02126428::AdvanceSpinFall() {
     return 1;
 }
 
-BOOL UnkStruct_02126428::AdvanceFallUntilGround() {
+BOOL UnkStruct_02126428::AdvanceFallUntilGround(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVerticalAcceleration = -0x300;
@@ -656,7 +656,7 @@ BOOL UnkStruct_02126428::AdvanceFallUntilGround() {
     return 1;
 }
 
-BOOL UnkStruct_02126428::AdvanceFacingMove() {
+BOOL UnkStruct_02126428::AdvanceFacingMove(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mSequenceKind = 3;
@@ -710,7 +710,7 @@ BOOL UnkStruct_02126428::AdvanceFacingMove() {
     return 1;
 }
 
-BOOL UnkStruct_02126428::AdvanceReverseFlipSequence() {
+BOOL UnkStruct_02126428::AdvanceReverseFlipSequence(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVelocity.x = -mVelocity.x;

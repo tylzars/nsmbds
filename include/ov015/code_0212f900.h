@@ -13,7 +13,7 @@
 
 class BossPackun;
 
-typedef void (BossPackun::*Unk0213473cFn)(s32);
+typedef BOOL (BossPackun::*Unk0213473cFn)(s32);
 
 class Collider;
 
@@ -41,20 +41,20 @@ public:
     void PlaceAndAddFirstBounds(s32 a, s32 b, s16 c);
     void UpdateBlink();
     void AdvanceCurrentFunc(s32 a);
-    BOOL AdvanceDefeatFog();
+    BOOL AdvanceDefeatFog(s32 a);
     BOOL SetCurrentFunc(Unk0213473cFn a, s32 b);
-    BOOL AdvanceDefeatScaleUpThenDown();
-    BOOL AdvanceFallThenSlam();
+    BOOL AdvanceDefeatScaleUpThenDown(s32 a);
+    BOOL AdvanceFallThenSlam(s32 a);
     BOOL AdvanceJumpAndLand(s32 a);
     BOOL AdvanceChaseThenLeap(s32 a);
-    BOOL AdvanceAnimationThenJumpOrChase();
-    BOOL AdvanceAnimationThenResume();
-    BOOL AdvanceDamageableWithEmitter();
-    BOOL AdvanceSlamAndCreateEmitters();
+    BOOL AdvanceAnimationThenJumpOrChase(s32 a);
+    BOOL AdvanceAnimationThenResume(s32 a);
+    BOOL AdvanceDamageableWithEmitter(s32 a);
+    BOOL AdvanceSlamAndCreateEmitters(s32 a);
     void ResetChaseParams();
-    BOOL AdvanceIntroWithPrelude();
-    BOOL AdvanceIntro();
-    BOOL AdvanceUntilBitSet();
+    BOOL AdvanceIntroWithPrelude(s32 a);
+    BOOL AdvanceIntro(s32 a);
+    BOOL AdvanceUntilBitSet(s32 a);
     s32 ApplyBoundsContactDamage();
     virtual void ReactToProjectile();
     virtual void ReactToGroundPoundDive();

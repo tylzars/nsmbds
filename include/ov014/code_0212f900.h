@@ -9,7 +9,7 @@
 #include "ov010/code_020cd7e0.h"
 
 class Kuribo;
-typedef void (Kuribo::*Unk021330fcFn)(s32);
+typedef BOOL (Kuribo::*Unk021330fcFn)(s32);
 
 // Kuribo: kuri is Japanese for a chestnut.
 class Kuribo : public AnimatedModelObject {
@@ -20,15 +20,15 @@ public:
     virtual s32 Release();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    BOOL AdvanceDefeatFinish();
-    BOOL AdvanceDefeatFog();
-    BOOL AdvanceDefeatReleasePlayer();
-    BOOL AdvanceDefeatCarryPlayer();
-    BOOL AdvanceDefeatWithoutPlayer();
-    BOOL AdvanceSpinThenDefeat();
-    BOOL AdvanceHurtThrowPlayerAway();
-    BOOL AdvanceHurtCarryPlayer();
-    BOOL AdvanceRecoil();
+    BOOL AdvanceDefeatFinish(s32 a);
+    BOOL AdvanceDefeatFog(s32 a);
+    BOOL AdvanceDefeatReleasePlayer(s32 a);
+    BOOL AdvanceDefeatCarryPlayer(s32 a);
+    BOOL AdvanceDefeatWithoutPlayer(s32 a);
+    BOOL AdvanceSpinThenDefeat(s32 a);
+    BOOL AdvanceHurtThrowPlayerAway(s32 a);
+    BOOL AdvanceHurtCarryPlayer(s32 a);
+    BOOL AdvanceRecoil(s32 a);
     void RefreshNodePositionsAfterDraw();
     void UpdateFlash();
     void RefreshColliderBounds();
@@ -47,12 +47,12 @@ public:
     virtual void func_v47();
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
-    BOOL AdvanceFlipFacingAndRotate();
-    BOOL AdvanceMoveInFacing();
+    BOOL AdvanceFlipFacingAndRotate(s32 a);
+    BOOL AdvanceMoveInFacing(s32 a);
     void UpdateRandomTexturePattern();
-    BOOL AdvanceGrow();
-    BOOL AdvanceMoveToHome();
-    BOOL AdvanceUntilFlag();
+    BOOL AdvanceGrow(s32 a);
+    BOOL AdvanceMoveToHome(s32 a);
+    BOOL AdvanceUntilFlag(s32 a);
     void StartFootstepImpactAtFrame();
     void StartFootstepSoundAtFrame();
     void UpdateSquash();

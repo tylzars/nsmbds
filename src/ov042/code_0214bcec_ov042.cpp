@@ -25,135 +25,135 @@
 #include "code_02059220.h"
 
 static inline Unk0214bcecFn GetSlideAndHalveAtWallsFunc() {
-    return (Unk0214bcecFn) &Bombhei::AdvanceSlideAndHalveAtWalls;
+    return &Bombhei::AdvanceSlideAndHalveAtWalls;
 }
 
 static inline Unk0214bcecFn func_ov042_0214bcec_inline5() {
-    return (Unk0214bcecFn) &Bombhei::AdvanceMoveAndCountFuse;
+    return &Bombhei::AdvanceMoveAndCountFuse;
 }
 
 static inline Unk0214bcecFn GetMoveFromParamVelocityFunc() {
-    return (Unk0214bcecFn) &Bombhei::AdvanceMoveFromParamVelocity;
+    return &Bombhei::AdvanceMoveFromParamVelocity;
 }
 
 static inline Unk0214bcecFn GetMoveAndReverseAtWallsFunc() {
-    return (Unk0214bcecFn) &Bombhei::AdvanceMoveAndReverseAtWalls;
+    return &Bombhei::AdvanceMoveAndReverseAtWalls;
 }
 
 static inline Unk0214bcecFn func_ov042_0214bcec_inline12() {
-    return (Unk0214bcecFn) &Bombhei::AdvanceMoveAndReverseAtWalls;
+    return &Bombhei::AdvanceMoveAndReverseAtWalls;
 }
 
 static inline Unk0214bcecFn func_ov042_0214bcec_inline28() {
-    return (Unk0214bcecFn) &Bombhei::AdvanceExplodeAndBreakTiles;
+    return &Bombhei::AdvanceExplodeAndBreakTiles;
 }
 
 static inline Unk0214bcecFn GetFlipFacingAndRotateFunc() {
-    return (Unk0214bcecFn) &Bombhei::AdvanceFlipFacingAndRotate;
+    return &Bombhei::AdvanceFlipFacingAndRotate;
 }
 
 static inline Unk0214bcecFn GetMoveAndCountFuseFunc() {
-    return (Unk0214bcecFn) &Bombhei::AdvanceMoveAndCountFuse;
+    return &Bombhei::AdvanceMoveAndCountFuse;
 }
 
 static inline Unk0214bcecFn func_ov042_0214bcec_inline33() {
-    return (Unk0214bcecFn) &Bombhei::AdvanceMoveAndCountFuse;
+    return &Bombhei::AdvanceMoveAndCountFuse;
 }
 
 static inline Unk0214bcecFn func_ov042_0214bcec_inline32() {
-    return (Unk0214bcecFn) &Bombhei::AdvanceFlipFacingAndRotate;
+    return &Bombhei::AdvanceFlipFacingAndRotate;
 }
 
 static inline Unk0214bcecFn func_ov042_0214bcec_inline31() {
-    return (Unk0214bcecFn) &Bombhei::AdvanceExplodeAndBreakTiles;
+    return &Bombhei::AdvanceExplodeAndBreakTiles;
 }
 
 static inline Unk0214bcecFn func_ov042_0214bcec_inline30() {
-    return (Unk0214bcecFn) &Bombhei::AdvanceExplodeAndBreakTiles;
+    return &Bombhei::AdvanceExplodeAndBreakTiles;
 }
 
 static inline Unk0214bcecFn func_ov042_0214bcec_inline29() {
-    return (Unk0214bcecFn) &Bombhei::AdvanceMoveAndCountFuse;
+    return &Bombhei::AdvanceMoveAndCountFuse;
 }
 
 static inline Unk0214bcecFn func_ov042_0214bcec_inline19() {
-    return (Unk0214bcecFn) &Bombhei::AdvanceMoveUntilWall;
+    return &Bombhei::AdvanceMoveUntilWall;
 }
 
 static inline Unk0214bcecFn func_ov042_0214bcec_inline21() {
-    return (Unk0214bcecFn) &Bombhei::AdvanceExplodeAndBreakTiles;
+    return &Bombhei::AdvanceExplodeAndBreakTiles;
 }
 
 static inline Unk0214bcecFn func_ov042_0214bcec_inline26() {
-    return (Unk0214bcecFn) &Bombhei::AdvanceMoveFromParamVelocity;
+    return &Bombhei::AdvanceMoveFromParamVelocity;
 }
 
 static inline Unk0214bcecFn func_ov042_0214bcec_inline25() {
-    return (Unk0214bcecFn) &Bombhei::AdvanceExplodeAndBreakTiles;
+    return &Bombhei::AdvanceExplodeAndBreakTiles;
 }
 
 static inline Unk0214bcecFn func_ov042_0214bcec_inline24() {
-    return (Unk0214bcecFn) &Bombhei::AdvanceMoveAndCountFuse;
+    return &Bombhei::AdvanceMoveAndCountFuse;
 }
 
 static inline Unk0214bcecFn func_ov042_0214bcec_inline23() {
-    return (Unk0214bcecFn) &Bombhei::AdvanceMoveAndCountFuse;
+    return &Bombhei::AdvanceMoveAndCountFuse;
 }
 
 static inline Unk0214bcecFn func_ov042_0214bcec_inline22() {
-    return (Unk0214bcecFn) &Bombhei::AdvanceMoveAndCountFuse;
+    return &Bombhei::AdvanceMoveAndCountFuse;
 }
 
 static inline Unk0214bcecFn func_ov042_0214bcec_inline8() {
-    return (Unk0214bcecFn) &Bombhei::AdvanceMoveUntilWall;
+    return &Bombhei::AdvanceMoveUntilWall;
 }
 
 static inline Unk0214bcecFn func_ov042_0214bcec_inline20() {
-    return (Unk0214bcecFn) &Bombhei::AdvanceFlipFacingAndRotate;
+    return &Bombhei::AdvanceFlipFacingAndRotate;
 }
 
 static inline Unk0214bcecFn func_ov042_0214bcec_inline7() {
-    return (Unk0214bcecFn) &Bombhei::AdvanceMoveUntilWall;
+    return &Bombhei::AdvanceMoveUntilWall;
 }
 
 static inline Unk0214bcecFn func_ov042_0214bcec_inline18() {
-    return (Unk0214bcecFn) &Bombhei::AdvanceExplodeAndBreakTiles;
+    return &Bombhei::AdvanceExplodeAndBreakTiles;
 }
 
 static inline Unk0214bcecFn GetWhileCarriedFunc() {
-    return (Unk0214bcecFn) &Bombhei::AdvanceWhileCarried;
+    return &Bombhei::AdvanceWhileCarried;
 }
 
 static inline Unk0214bcecFn func_ov042_0214bcec_inline16() {
-    return (Unk0214bcecFn) &Bombhei::AdvanceExplodeAndBreakTiles;
+    return &Bombhei::AdvanceExplodeAndBreakTiles;
 }
 
 static inline Unk0214bcecFn GetMoveUntilWallFunc() {
-    return (Unk0214bcecFn) &Bombhei::AdvanceMoveUntilWall;
+    return &Bombhei::AdvanceMoveUntilWall;
 }
 
 static inline Unk0214bcecFn func_ov042_0214bcec_inline14() {
-    return (Unk0214bcecFn) &Bombhei::AdvanceMoveAndReverseAtWalls;
+    return &Bombhei::AdvanceMoveAndReverseAtWalls;
 }
 
 static inline Unk0214bcecFn func_ov042_0214bcec_inline11() {
-    return (Unk0214bcecFn) &Bombhei::AdvanceSlideAndHalveAtWalls;
+    return &Bombhei::AdvanceSlideAndHalveAtWalls;
 }
 
 static inline Unk0214bcecFn func_ov042_0214bcec_inline13() {
-    return (Unk0214bcecFn) &Bombhei::AdvanceExplodeAndBreakTiles;
+    return &Bombhei::AdvanceExplodeAndBreakTiles;
 }
 
 static inline Unk0214bcecFn func_ov042_0214bcec_inline27() {
-    return (Unk0214bcecFn) &Bombhei::AdvanceWhileCarried;
+    return &Bombhei::AdvanceWhileCarried;
 }
 
 static inline Unk0214bcecFn func_ov042_0214bcec_inline10() {
-    return (Unk0214bcecFn) &Bombhei::AdvanceMoveAndCountFuse;
+    return &Bombhei::AdvanceMoveAndCountFuse;
 }
 
 static inline Unk0214bcecFn GetExplodeAndBreakTilesFunc() {
-    return (Unk0214bcecFn) &Bombhei::AdvanceExplodeAndBreakTiles;
+    return &Bombhei::AdvanceExplodeAndBreakTiles;
 }
 
 const s16 gMoveVelocityXByFacing[2] = {0x800, -0x800};
@@ -417,7 +417,7 @@ void Bombhei::SetFacingAndPushVelocity() {
     mVelocity.z = 0;
 }
 
-BOOL Bombhei::AdvanceMoveAndReverseAtWalls() {
+BOOL Bombhei::AdvanceMoveAndReverseAtWalls(s32 a) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         StartSoundId(0x70, &mPos);
@@ -454,7 +454,7 @@ BOOL Bombhei::AdvanceMoveAndReverseAtWalls() {
     return 1;
 }
 
-BOOL Bombhei::AdvanceExplodeAndBreakTiles() {
+BOOL Bombhei::AdvanceExplodeAndBreakTiles(s32 a) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         CreateEmitterAt(19, &mPos);
@@ -533,7 +533,7 @@ BOOL Bombhei::AdvanceExplodeAndBreakTiles() {
     return 1;
 }
 
-BOOL Bombhei::AdvanceWhileCarried() {
+BOOL Bombhei::AdvanceWhileCarried(s32 a) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mBombheiNsbmdAndNsbca.StartAnimation(2, 0, 0x800, 0);
@@ -553,7 +553,7 @@ BOOL Bombhei::AdvanceWhileCarried() {
     return 1;
 }
 
-BOOL Bombhei::AdvanceMoveFromParamVelocity() {
+BOOL Bombhei::AdvanceMoveFromParamVelocity(s32 a) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         u8 kindBits = mUnk_08 & 3;

@@ -105,10 +105,10 @@ _ZN7Bombhei19ResolveEnemyContactEP8ColliderP14ReactiveObject kind:function(arm,s
 _ZN7Bombhei24ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function(arm,size=0x3a4) addr:0x0214cbfc
 _ZN7Bombhei15TryInitOnCreateEv kind:function(arm,size=0x1fc) addr:0x0214cfa0
 _ZN7Bombhei19StartDefeatedFlightEiiih kind:function(arm,size=0x44) addr:0x0214d19c
-_ZN7Bombhei28AdvanceMoveFromParamVelocityEv kind:function(arm,size=0x164) addr:0x0214d1e0
-_ZN7Bombhei19AdvanceWhileCarriedEv kind:function(arm,size=0xdc) addr:0x0214d344
-_ZN7Bombhei27AdvanceExplodeAndBreakTilesEv kind:function(arm,size=0x324) addr:0x0214d420
-_ZN7Bombhei28AdvanceMoveAndReverseAtWallsEv kind:function(arm,size=0x184) addr:0x0214d744
+_ZN7Bombhei28AdvanceMoveFromParamVelocityEi kind:function(arm,size=0x164) addr:0x0214d1e0
+_ZN7Bombhei19AdvanceWhileCarriedEi kind:function(arm,size=0xdc) addr:0x0214d344
+_ZN7Bombhei27AdvanceExplodeAndBreakTilesEi kind:function(arm,size=0x324) addr:0x0214d420
+_ZN7Bombhei28AdvanceMoveAndReverseAtWallsEi kind:function(arm,size=0x184) addr:0x0214d744
 _ZN7Bombhei24SetFacingAndPushVelocityEv kind:function(arm,size=0x44) addr:0x0214d8c8
 _ZN7Bombhei34AdvanceThrownReverseKeepSpeedStateEv kind:function(arm,size=0x60) addr:0x0214d90c
 _ZN7Bombhei24AdvanceBeingCarriedStateEv kind:function(arm,size=0xf4) addr:0x0214d96c
@@ -260,30 +260,30 @@ gObjRotCannonRecord kind:data(any) addr:0x02152238
 @3739 kind:data(any) addr:0x02152358 local
 @3754 kind:data(any) addr:0x02152360 local
 @3774 kind:data(any) addr:0x02152368 local
-@3895 kind:data(any) addr:0x02152370 local
+@3911 kind:data(any) addr:0x02152370 local
 @3744 kind:data(any) addr:0x02152378 local
-@3885 kind:data(any) addr:0x02152380 local
-@3875 kind:data(any) addr:0x02152388 local
-@3865 kind:data(any) addr:0x02152390 local
-@3925 kind:data(any) addr:0x02152398 local
-@3920 kind:data(any) addr:0x021523a0 local
-@3905 kind:data(any) addr:0x021523a8 local
+@3899 kind:data(any) addr:0x02152380 local
+@3887 kind:data(any) addr:0x02152388 local
+@3875 kind:data(any) addr:0x02152390 local
+@3947 kind:data(any) addr:0x02152398 local
+@3941 kind:data(any) addr:0x021523a0 local
+@3923 kind:data(any) addr:0x021523a8 local
 @3759 kind:data(any) addr:0x021523b0 local
-@3910 kind:data(any) addr:0x021523b8 local
-@3900 kind:data(any) addr:0x021523c0 local
+@3929 kind:data(any) addr:0x021523b8 local
+@3917 kind:data(any) addr:0x021523c0 local
 @3769 kind:data(any) addr:0x021523c8 local
-@3890 kind:data(any) addr:0x021523d0 local
+@3905 kind:data(any) addr:0x021523d0 local
 @3749 kind:data(any) addr:0x021523d8 local
-@3880 kind:data(any) addr:0x021523e0 local
+@3893 kind:data(any) addr:0x021523e0 local
 @3804 kind:data(any) addr:0x021523e8 local
-@3870 kind:data(any) addr:0x021523f0 local
+@3881 kind:data(any) addr:0x021523f0 local
 @3809 kind:data(any) addr:0x021523f8 local
-@3860 kind:data(any) addr:0x02152400 local
-@3855 kind:data(any) addr:0x02152408 local
-@3850 kind:data(any) addr:0x02152410 local
-@3845 kind:data(any) addr:0x02152418 local
-@3840 kind:data(any) addr:0x02152420 local
-@3915 kind:data(any) addr:0x02152428 local
+@3869 kind:data(any) addr:0x02152400 local
+@3863 kind:data(any) addr:0x02152408 local
+@3857 kind:data(any) addr:0x02152410 local
+@3851 kind:data(any) addr:0x02152418 local
+@3845 kind:data(any) addr:0x02152420 local
+@3935 kind:data(any) addr:0x02152428 local
 @3764 kind:data(any) addr:0x02152430 local
 @3799 kind:data(any) addr:0x02152438 local
 @3794 kind:data(any) addr:0x02152440 local

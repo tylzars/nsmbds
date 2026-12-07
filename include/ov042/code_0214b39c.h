@@ -40,10 +40,10 @@ public:
     BOOL AdvanceMoveUntilWall(s32 a);
     BOOL ResetStateValueAndStartExplode();
     BOOL SetCurrentFunc(Unk0214bcecFn a, s32 b);
-    BOOL AdvanceMoveFromParamVelocity();
-    BOOL AdvanceWhileCarried();
-    BOOL AdvanceExplodeAndBreakTiles();
-    BOOL AdvanceMoveAndReverseAtWalls();
+    BOOL AdvanceMoveFromParamVelocity(s32 a);
+    BOOL AdvanceWhileCarried(s32 a);
+    BOOL AdvanceExplodeAndBreakTiles(s32 a);
+    BOOL AdvanceMoveAndReverseAtWalls(s32 a);
     void SetFacingAndPushVelocity();
     BOOL TryExpireFuse();
     void AdvanceCurrentFunc(s32 a);

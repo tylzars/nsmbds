@@ -464,13 +464,13 @@ _ZN18UnkStruct_0212642810DrawObjectEv kind:function(arm,size=0x288) addr:0x020e0
 _ZN18UnkStruct_0212642818AdvanceNormalStateEv kind:function(arm,size=0xc8) addr:0x020e09ec
 _ZN18UnkStruct_0212642815TryInitOnCreateEv kind:function(arm,size=0x2e4) addr:0x020e0ab4
 _ZN18UnkStruct_0212642815AdvanceToTargetEi kind:function(arm,size=0x1c8) addr:0x020e0d98
-_ZN18UnkStruct_0212642826AdvanceReverseFlipSequenceEv kind:function(arm,size=0x100) addr:0x020e0f60
-_ZN18UnkStruct_0212642817AdvanceFacingMoveEv kind:function(arm,size=0x21c) addr:0x020e1060
-_ZN18UnkStruct_0212642822AdvanceFallUntilGroundEv kind:function(arm,size=0xb4) addr:0x020e127c
-_ZN18UnkStruct_0212642815AdvanceSpinFallEv kind:function(arm,size=0xa0) addr:0x020e1330
-_ZN18UnkStruct_0212642823AdvanceRemoveAfterTimerEv kind:function(arm,size=0xa8) addr:0x020e13d0
-_ZN18UnkStruct_0212642823AdvanceStopFlipSequenceEv kind:function(arm,size=0xc0) addr:0x020e1478
-_ZN18UnkStruct_0212642818AdvanceDefaultMoveEv kind:function(arm,size=0x110) addr:0x020e1538
+_ZN18UnkStruct_0212642826AdvanceReverseFlipSequenceEi kind:function(arm,size=0x100) addr:0x020e0f60
+_ZN18UnkStruct_0212642817AdvanceFacingMoveEi kind:function(arm,size=0x21c) addr:0x020e1060
+_ZN18UnkStruct_0212642822AdvanceFallUntilGroundEi kind:function(arm,size=0xb4) addr:0x020e127c
+_ZN18UnkStruct_0212642815AdvanceSpinFallEi kind:function(arm,size=0xa0) addr:0x020e1330
+_ZN18UnkStruct_0212642823AdvanceRemoveAfterTimerEi kind:function(arm,size=0xa8) addr:0x020e13d0
+_ZN18UnkStruct_0212642823AdvanceStopFlipSequenceEi kind:function(arm,size=0xc0) addr:0x020e1478
+_ZN18UnkStruct_0212642818AdvanceDefaultMoveEi kind:function(arm,size=0x110) addr:0x020e1538
 _ZN18UnkStruct_0212642826AdvanceDefeatedFlightStateEv kind:function(arm,size=0x4c) addr:0x020e1648
 _ZN18UnkStruct_0212642816AdvanceDrawIndexEv kind:function(arm,size=0x318) addr:0x020e1694
 _ZN18UnkStruct_0212642821AdvanceStepsToLandingEv kind:function(arm,size=0x15c) addr:0x020e19ac
@@ -533,8 +533,8 @@ _ZN14ProjectilePool19func_ov010_020e4008Ev kind:function(arm,size=0x8) addr:0x02
 _ZN14ProjectilePoolD0Ev kind:function(arm,size=0x4c) addr:0x020e4010
 _ZN14ProjectilePoolD1Ev kind:function(arm,size=0x44) addr:0x020e405c
 _ZN14ProjectilePoolC1Ev kind:function(arm,size=0x74) addr:0x020e40a0
-__arraydtor$3321 kind:function(arm,size=0x24) addr:0x020e4114 local
-__arraydtor$3319 kind:function(arm,size=0x24) addr:0x020e4138 local
+__arraydtor$3328 kind:function(arm,size=0x24) addr:0x020e4114 local
+__arraydtor$3326 kind:function(arm,size=0x24) addr:0x020e4138 local
 _ZN9Transient21AdvanceScatteredPartsEv kind:function(arm,size=0x124) addr:0x020e415c
 _ZN9Transient18DrawScatteredPartsEv kind:function(arm,size=0xf8) addr:0x020e4280
 _ZN9Transient19SetupScatteredPartsEv kind:function(arm,size=0x198) addr:0x020e4378
@@ -2103,7 +2103,7 @@ data_ov010_021261c0 kind:data(any) addr:0x021261c0
 @3342 kind:data(any) addr:0x0212634c local
 @3312 kind:data(any) addr:0x02126354 local
 @3226 kind:data(any) addr:0x0212635c local
-@3377 kind:data(any) addr:0x02126364 local
+@3401 kind:data(any) addr:0x02126364 local
 @3302 kind:data(any) addr:0x0212636c local
 @3332 kind:data(any) addr:0x02126374 local
 @3297 kind:data(any) addr:0x0212637c local
