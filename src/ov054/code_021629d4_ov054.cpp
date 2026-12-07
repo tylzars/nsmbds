@@ -326,9 +326,9 @@ BOOL WYougan::func_ov054_021636f0() {
                     v1.y = y;
                     v1.z = 0x80000;
                     if ((u16) (mKindMask & v4) != 0) {
-                        func_020225fc(v1.x, v1.y, v1.z);
+                        func_020225fc(v1.x, y, v1.z);
                     } else {
-                        func_02022674(v1.x, v1.y, v1.z);
+                        func_02022674(v1.x, y, v1.z);
                     }
                     if ((u16) (mKindMask & v4) != 0) {
                         mMainTileContact.SetBoundsFromObject(this, &data_ov054_0216c254, 0, 0, 0);
