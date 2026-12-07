@@ -211,7 +211,7 @@ BOOL UnkStruct_0213ed58::func_ov023_0213e1ec(s32 a) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mVelocity.y < 0) {
-            if (mUnk_1d0.RefreshTopContactFlags(0) != 0) {
+            if (mMainTileContact.RefreshTopContactFlags(0) != 0) {
                 SetCurrentFunc(&UnkStruct_0213ed58::func_ov023_0213e180, 0);
             }
         }
@@ -261,7 +261,7 @@ s32 UnkStruct_0213ed58::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mUnk_1d0.SetBoundsFromObject(this, &data_ov023_0213eb8c, 0, 0, 0);
+    mMainTileContact.SetBoundsFromObject(this, &data_ov023_0213eb8c, 0, 0, 0);
     mCollider.SetupCollider(this, &data_ov023_0213ebb4, 0);
     mCollider.AddToColliderList();
     func_ov023_0213e2e0();

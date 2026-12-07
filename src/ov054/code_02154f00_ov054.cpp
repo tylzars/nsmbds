@@ -117,7 +117,7 @@ BOOL JumpStep::UpdateCompressAndCarry() {
         }
     }
     if (mIsCompressing == 0 && mCompressTimer == 0 && mCatchTimer == 0 && (u16) (mCollider.mUnk_a0 & 1) != 0) {
-        if (func_ov000_020a0048(func_ov000_020a3d68(&mCollider)) != 0) {
+        if (TryStartBeingCarriedBy(func_ov000_020a3d68(&mCollider)) != 0) {
             mCollider.mUnk_14.mContactCallback = 0;
             SetCurrentFunc(&gJumpStepNopFuncEntry);
         }
@@ -139,7 +139,7 @@ BOOL JumpStep::IsLaunchInputGiven(SlotPlayer *a, s32 b) {
 
 void JumpStep::AdvancePlayerLaunch(s32 a) {
     SlotPlayer *player = GetObjectBySlot(a);
-    if ((player->mUnk_1d0.mContactFlags & 0xe000) != 0) {
+    if ((player->mMainTileContact.mContactFlags & 0xe000) != 0) {
         mLaunchKinds[a] = 0;
         mIsPlayerOn[a] = 0;
         mWasJumpHeld[a] = 0;
@@ -277,13 +277,13 @@ BOOL JumpStep::AdvanceThrownReverseKeepSpeedState() {
     AdvanceVelocityY();
     AdvancePositionByAngle();
     RefreshSurfaceVelocity();
-    mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
+    mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
     func_ov000_02099040();
     if (IsPushedIntoSurface() != 0) {
         AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
         func_v55();
     }
-    if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+    if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
         mGroundedFrames = mGroundedFrames + 1;
         if (mGroundedFrames <= 3) {
             DecayVelocityOnGround(0x300, 0x800, 0x800);
@@ -299,17 +299,17 @@ BOOL JumpStep::AdvanceThrownReverseKeepSpeedState() {
             mOwnerSlot = -1;
             return 1;
         }
-    } else if ((mUnk_1d0.mContactFlags & 0xe000) != 0) {
+    } else if ((mMainTileContact.mContactFlags & 0xe000) != 0) {
         mVelocity.y = -0xd00;
     }
     u8 v1 = mFacing;
-    if ((mUnk_1d0.mContactFlags & (0x15 << v1)) != 0) {
+    if ((mMainTileContact.mContactFlags & (0x15 << v1)) != 0) {
         mFacing = v1 ^ 1;
         mVelocity.x = -mVelocity.x;
         mTargetVelocity.x = -mTargetVelocity.x;
         StartSoundId(0x16f, &mPos);
     }
-    func_ov000_0209c820(-0x300);
+    RefreshFallSlowdownAndAddRipple(-0x300);
     RequestEndIfOutOfBounds((u32) ((mFlags & 2) << 15) >> 16);
     return 1;
 }
@@ -329,15 +329,15 @@ void JumpStep::StopBeingCarried() {
     }
     TryUnlinkObject(GetObjectBySlot(mOwnerSlot), this);
     mOwnerSlot = -1;
-    mUnk_288.SetLine(0);
-    mUnk_1d0.mContactFlags = 0;
+    mMainLineAttachment.SetLine(0);
+    mMainTileContact.mContactFlags = 0;
     mFlags = mFlags & 0xfffe;
     mGroundedFrames = 0;
 }
 
 void JumpStep::StartBeingThrown() {
     RefreshSurfaceVelocity();
-    mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
+    mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
     func_ov000_02099040();
 }
 
@@ -395,22 +395,23 @@ s32 JumpStep::TryInitOnCreate() {
     mSquashScale = 0x1000;
     mInverseSquashScale = mSquashScale;
     if (mSizeIndex == 0) {
-        mUnk_1d0.SetBoundsFromObject(this, &gJumpStepTopBounds, &gJumpStepUndersideBounds, &gJumpStepSideBounds, 0);
+        mMainTileContact.SetBoundsFromObject(this, &gJumpStepTopBounds, &gJumpStepUndersideBounds, &gJumpStepSideBounds,
+                                             0);
         mScale.x = 0x1000;
         mScale.y = 0x1000;
         mScale.z = 0x1000;
-        mUnk_2bc = 1;
+        mCarryKind = 1;
         mThrowKind = 1;
     } else {
-        mUnk_1d0.SetBoundsFromObject(this, &gJumpStepLargeTopBounds, &gJumpStepLargeUndersideBounds,
-                                     &gJumpStepLargeSideBounds, 0);
+        mMainTileContact.SetBoundsFromObject(this, &gJumpStepLargeTopBounds, &gJumpStepLargeUndersideBounds,
+                                             &gJumpStepLargeSideBounds, 0);
         mScale.x = 0x2000;
         mScale.y = 0x2000;
         mScale.z = 0x2000;
-        mUnk_2bc = 2;
+        mCarryKind = 2;
         mThrowKind = 2;
     }
-    mUnk_1d0.mPrevPos.mX = mPos.x;
+    mMainTileContact.mPrevPos.mX = mPos.x;
     mCollider.SetupCollider(this, &gJumpStepColliderParams, 0);
     mUnk_4d4 = MUL_FIXED12_ROUNDED(mScale.y, 0xc000);
     mUnk_4d8 = MUL_FIXED12_ROUNDED(mScale.y, 0xc000);

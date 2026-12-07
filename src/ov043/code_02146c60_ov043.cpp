@@ -137,7 +137,7 @@ s32 UnkStruct_02148b1c::TryInitOnCreate() {
     mKoopaJrScale.z = 0x1000;
     mVisibilityFrame = 0;
     *mKoopaJrNsbva.mUnk_14 = mVisibilityFrame;
-    mUnk_1d0.SetBoundsFromObject(this, &gTopBounds, 0, 0, 0);
+    mMainTileContact.SetBoundsFromObject(this, &gTopBounds, 0, 0, 0);
     for (s32 i = 0; i < 7; i++) {
         mBonePositions[i].x = mKoopaJrPos.x;
         mBonePositions[i].y = mKoopaJrPos.y;
@@ -454,7 +454,7 @@ BOOL UnkStruct_02148b1c::AdvanceTiltBonesUntilPlayerNear(s32 a) {
             if (horizontalDistance <= 160) {
                 nearestPlayerPtr->mUnk_77c = nearestPlayerPtr->mUnk_77c | 0x80;
                 nearestPlayerPtr->mMoveSpeed = 0;
-                if ((nearestPlayerPtr->mUnk_1d0.mContactFlags & 8000) != 0) {
+                if ((nearestPlayerPtr->mMainTileContact.mContactFlags & 8000) != 0) {
                     nearestPlayerPtr->mUnk_784 = nearestPlayerPtr->mUnk_784 | 1;
                     nearestPlayerPtr->func_ov010_0211f34c(1);
                     data_ov000_020ca880 = data_ov000_020ca880 | 1;

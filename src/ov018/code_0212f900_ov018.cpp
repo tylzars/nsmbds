@@ -238,7 +238,7 @@ void Bosspuku::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
                     mVelocity.x = -mVelocity.x;
                 }
                 mGiantContactHandled = 1;
-                mUnk_1d0.mContactFlags = 0;
+                mMainTileContact.mContactFlags = 0;
                 Vector u(mPos);
                 if (mFacing == 0) {
                     if (mPos.x > v.x) {
@@ -536,9 +536,9 @@ BOOL Bosspuku::AdvanceJumpArc(s32 a) {
         u32 v = 0;
         if (mGiantContactHandled == 0 && mPos.x > mViewLeftX + 0x20000 && mPos.x < mViewRightX - 0x20000 &&
             mPos.y + 0x5000 >= data_ov000_020cae0c[gCurrentSlot]) {
-            v = mUnk_1d0.RefreshTopContactWithLine();
+            v = mMainTileContact.RefreshTopContactWithLine();
         } else {
-            mUnk_1d0.mContactFlags = 0;
+            mMainTileContact.mContactFlags = 0;
         }
         if (v != 0) {
             StartSoundId(0x1b1, &mPos);
@@ -966,7 +966,7 @@ s32 Bosspuku::TryInitOnCreate() {
     mColliderHalfHeight = 0xa000;
     mCollider.SetupCollider(this, &gBosspukuColliderParams, 0);
     mCollider.AddToColliderList();
-    mUnk_1d0.SetBoundsFromObject(this, &data_ov018_021323bc, 0, 0, 0);
+    mMainTileContact.SetBoundsFromObject(this, &data_ov018_021323bc, 0, 0, 0);
     mUnk_578 = 0;
     mUnk_579 = 0;
     mVelocity.x = gBosspukuMoveVelocityByLevel[mDamage / 30][mFacing];

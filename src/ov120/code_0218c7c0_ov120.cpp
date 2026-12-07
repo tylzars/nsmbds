@@ -439,7 +439,7 @@ void ITestKui::InitColliders() {
         case 0:
             mUnk_488.SetupCollider(this, &data_ov120_0218dbdc, 0);
             mUnk_538.SetupCollider(this, &data_ov120_0218db50, 0);
-            mUnk_538.mUnk_aa = 3;
+            mUnk_538.mShapeKind = 3;
             mUnk_538.mFirstEdgeStartOffset = -0x10000;
             mUnk_538.mSecondEdgeStartOffset = 0x10000;
             mUnk_538.mFirstEdgeEndOffset = -0x1000;
@@ -448,7 +448,7 @@ void ITestKui::InitColliders() {
         case 1:
             mUnk_488.SetupCollider(this, &data_ov120_0218db6c, 0);
             mUnk_538.SetupCollider(this, &data_ov120_0218db88, 0);
-            mUnk_538.mUnk_aa = 3;
+            mUnk_538.mShapeKind = 3;
             mUnk_538.mFirstEdgeStartOffset = -0x1000;
             mUnk_538.mSecondEdgeStartOffset = 0x1000;
             mUnk_538.mFirstEdgeEndOffset = -0x10000;
@@ -457,7 +457,7 @@ void ITestKui::InitColliders() {
         case 2:
             mUnk_488.SetupCollider(this, &data_ov120_0218dba4, 0);
             mUnk_538.SetupCollider(this, &data_ov120_0218dbc0, 0);
-            mUnk_538.mUnk_aa = 2;
+            mUnk_538.mShapeKind = 2;
             mUnk_538.mFirstEdgeStartOffset = 0x1000;
             mUnk_538.mSecondEdgeStartOffset = -0x1000;
             mUnk_538.mFirstEdgeEndOffset = 0x10000;
@@ -466,7 +466,7 @@ void ITestKui::InitColliders() {
         case 3:
             mUnk_488.SetupCollider(this, &data_ov120_0218dbf8, 0);
             mUnk_538.SetupCollider(this, &data_ov120_0218dc14, 0);
-            mUnk_538.mUnk_aa = 2;
+            mUnk_538.mShapeKind = 2;
             mUnk_538.mFirstEdgeStartOffset = 0x10000;
             mUnk_538.mSecondEdgeStartOffset = -0x10000;
             mUnk_538.mFirstEdgeEndOffset = 0x1000;

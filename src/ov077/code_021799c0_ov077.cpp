@@ -88,7 +88,7 @@ void Wakaba::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
         return;
     }
     mRightOfPlayer = IsRightOfOther(b);
-    mUnk_3d2 = 2;
+    mReflectTimer = 2;
     b->mMoveSpeed = 0;
 }
 
@@ -188,7 +188,7 @@ BOOL Wakaba::AdvanceEntryMove() {
 
 BOOL Wakaba::AdvanceLookAroundAfterEntry() {
     if (mCurrentFuncStep == 0) {
-        mUnk_1d0.SetBoundsFromObject(this, &gEmptyBounds, &gEmptyBounds, &gSideBounds, 0);
+        mMainTileContact.SetBoundsFromObject(this, &gEmptyBounds, &gEmptyBounds, &gSideBounds, 0);
         mTimer = 0x40;
         mTailPos.x = mPos.x;
         mTailPos.y = mPos.y;
@@ -250,7 +250,7 @@ BOOL Wakaba::AdvanceLookAroundAfterEntry() {
                 }
             } else if (mLookStep == 5) {
                 if (mTimer == 0) {
-                    if (mUnk_1d0.RefreshTopContactWithLine() == 0) {
+                    if (mMainTileContact.RefreshTopContactWithLine() == 0) {
                         SetCurrentFunc(&gFallFuncEntry);
                     } else {
                         SetCurrentFunc(&gCrawlFuncEntry);
@@ -305,7 +305,7 @@ BOOL Wakaba::AdvanceLookAroundAfterEntry() {
                     mTailPos.y = mPos.y;
                     mTailPos.z = mPos.z;
                     mSideModelShown = 0;
-                    if (mUnk_1d0.RefreshTopContactWithLine() == 0) {
+                    if (mMainTileContact.RefreshTopContactWithLine() == 0) {
                         SetCurrentFunc(&gFallFuncEntry);
                     } else {
                         SetCurrentFunc(&gCrawlFuncEntry);
@@ -362,7 +362,7 @@ BOOL Wakaba::AdvanceFall() {
                 isUpright = 1;
             }
         }
-        if (mUnk_1d0.RefreshTopContactWithLine() != 0 && isUpright == 1) {
+        if (mMainTileContact.RefreshTopContactWithLine() != 0 && isUpright == 1) {
             SetCurrentFunc(&gLandingFuncEntry);
         }
     }
@@ -381,7 +381,7 @@ BOOL Wakaba::AdvanceLanding() {
             if (mStep == 0) {
                 AdvanceVelocityY();
                 AdvancePositionByAngle();
-                if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+                if (mMainTileContact.RefreshTopContactWithLine() != 0) {
                     mVelocity.y = mVelocity.y >> 1;
                     if (mVelocity.y < 0x400) {
                         mVelocity.y = 0;
@@ -531,8 +531,8 @@ BOOL Wakaba::AdvanceLookAroundAfterLanding() {
 
 BOOL Wakaba::AdvanceCrawl() {
     if (mCurrentFuncStep == 0) {
-        mUnk_1d0.SetCrawlSideAndDirection(0, mFacing);
-        mRotation.mAngleZ = mUnk_1d0.mSlopeAngle;
+        mMainTileContact.SetCrawlSideAndDirection(0, mFacing);
+        mRotation.mAngleZ = mMainTileContact.mSlopeAngle;
         mCrawlContact.SetBoundsFromObject(this, &gEmptyBounds, &gEmptyBounds, &gEmptyBounds, 0);
         mCrawlContact.SetCrawlSideAndDirection(0, mFacing);
         mCrawlContact.mPosition = &mCrawlPos;
@@ -594,7 +594,7 @@ BOOL Wakaba::AdvanceCrawl() {
         mCrawlPos.y = mCrawlPath[mPathWriteIndex].mY;
         mPos.x = mCrawlPath[mPathPosIndex].mX;
         mPos.y = mCrawlPath[mPathPosIndex].mY;
-        mSurfaceAngle = mUnk_1d0.mSlopeAngle;
+        mSurfaceAngle = mMainTileContact.mSlopeAngle;
         mTailPathLag = 8;
         if (mFacing != 0) {
             mTailPathLag = -8;
@@ -885,8 +885,8 @@ BOOL Wakaba::AdvanceDefeatedFall() {
 BOOL Wakaba::AdvanceNormalState() {
     BoundsRect a;
 
-    if (mUnk_3d2 != 0) {
-        mUnk_3d2 = mUnk_3d2 - 1;
+    if (mReflectTimer != 0) {
+        mReflectTimer = mReflectTimer - 1;
     }
     AdvanceCurrentFuncOrDefault();
     UpdateSegmentPositions();
@@ -955,7 +955,7 @@ s32 Wakaba::TryInitOnCreate() {
     mStateCounter = 0;
     mSegmentDepthFollowsPos = 0;
     mUnk_17c4 = 0;
-    mUnk_3d2 = 0;
+    mReflectTimer = 0;
     mTailCatchingUp = 0;
     mAlignedFrames = 0;
     SetCurrentFunc(&gHoldBeforeEntryFuncEntry);
@@ -967,7 +967,7 @@ s32 Wakaba::DrawObject() {
     Rotation b = mRotation;
 
     RefreshDrawScale();
-    if (mUnk_3d2 != 0) {
+    if (mReflectTimer != 0) {
         if (mRightOfPlayer == 0) {
             b.mAngleY = 0x2000;
         } else {

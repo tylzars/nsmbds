@@ -222,12 +222,12 @@ BOOL Bombhei::AdvanceMoveUntilWall(s32 handlerArg) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
-        if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
             mVelocity.y = 0;
         }
-        mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
+        mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
         func_ov000_02099040();
-        if ((mUnk_1d0.mContactFlags & (0x15 << mFacing)) != 0) {
+        if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
             SetCurrentFunc(func_ov042_0214bcec_inline32(), 0);
             return 1;
         }
@@ -248,10 +248,10 @@ BOOL Bombhei::AdvanceFlipFacingAndRotate(s32 handlerArg) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
-        if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
             mVelocity.y = 0;
         }
-        mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
+        mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
         func_ov000_02099040();
         s16 yaw = mRotation.mAngleY;
         if (yaw == data_ov000_020c4ec8[mFacing]) {
@@ -285,14 +285,14 @@ BOOL Bombhei::AdvanceMoveAndCountFuse(s32 handlerArg) {
             mStartTimer = mStartTimer - 1;
         } else {
             RefreshSurfaceVelocity();
-            if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+            if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
                 mHasLanded = 1;
                 DecayVelocityOnGround(0x300, 0x800, 0x800);
                 if (mHasCreatorBit != 0 && mVelocity.y != 0) {
                     StartSoundId(0x1bd, &mPos);
                 }
             }
-            mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
+            mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
             func_ov000_02099040();
         }
         if (TryExpireFuse() != 0) {
@@ -329,16 +329,16 @@ BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         s32 contactBits = RefreshSurfaceVelocity();
-        if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
             if (mSpeedPerCall != 0) {
                 DecayVelocityOnGround(0x300, 0x1000, 0x800);
             } else {
                 DecayVelocityOnGround(0x300, 0x800, 0x800);
             }
         }
-        mUnk_1d0.RefreshContactFlags(contactBits);
+        mMainTileContact.RefreshContactFlags(contactBits);
         func_ov000_02099040();
-        if ((mUnk_1d0.mContactFlags & (0x15 << mFacing)) != 0) {
+        if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
             mFacing ^= 1;
             mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
             mVelocity.x = -mVelocity.x >> 1;
@@ -383,7 +383,7 @@ void Bombhei::StopBeingThrown() {
 BOOL Bombhei::AdvanceBeingCarriedState() {
     if (TryExpireFuse() != 0) {
         mFacing = GetObjectBySlot(mOwnerSlot)->mFacing;
-        if (func_ov000_0209ff98() != 0) {
+        if (RefreshSideContactAndIsCenterSolid() != 0) {
             mCollider.RemoveFromColliderList();
             StartSoundId(0x70, &mPos);
             AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
@@ -434,10 +434,10 @@ BOOL Bombhei::AdvanceMoveAndReverseAtWalls(s32 a) {
         AdvancePositionByAngle();
         s32 contactBits = RefreshSurfaceVelocity();
         DecayVelocityOnGround(0x300, 0x800, 0x800);
-        mUnk_1d0.RefreshContactFlags(contactBits);
+        mMainTileContact.RefreshContactFlags(contactBits);
         func_ov000_02099040();
         u8 facingBit = mFacing;
-        if ((mUnk_1d0.mContactFlags & (0x15 << facingBit)) != 0) {
+        if ((mMainTileContact.mContactFlags & (0x15 << facingBit)) != 0) {
             mFacing = facingBit ^ 1;
             mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
             mVelocity.x = -mVelocity.x;
@@ -600,7 +600,7 @@ s32 Bombhei::TryInitOnCreate() {
     mScale.z = 0x1000;
     mHasLanded = 0;
     mCarrierObjectId = 0;
-    mUnk_2bc = 1;
+    mCarryKind = 1;
     mThrowKind = 1;
     mFuseTimer = 0xf0;
     mTargetVelocity.x = 0;
@@ -616,8 +616,8 @@ s32 Bombhei::TryInitOnCreate() {
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x8000;
     mCenterOffset.z = 0;
-    mUnk_1d0.SetBoundsFromObject(this, &gBombheiTopBounds, &gBombheiUndersideBounds, &gBombheiSideBounds, 0);
-    mUnk_1d0.mPrevPos.mX = mPos.x;
+    mMainTileContact.SetBoundsFromObject(this, &gBombheiTopBounds, &gBombheiUndersideBounds, &gBombheiSideBounds, 0);
+    mMainTileContact.mPrevPos.mX = mPos.x;
     mStartTimer = 0;
     u32 parameter = mUnk_08;
     if ((parameter & 0x80000000) != 0) {
@@ -667,7 +667,7 @@ void Bombhei::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other
         }
     }
 hit: {
-    if (func_ov000_020a0048((SlotPlayer *) other) != 0) {
+    if (TryStartBeingCarriedBy((SlotPlayer *) other) != 0) {
         return;
     }
     mFacing = contactSide;
@@ -687,7 +687,7 @@ miss:
         BOOL isParamVelocity = mCurrentFunc == paramVelocityFunc;
         if (isParamVelocity) {
             sideValue = data_ov000_020c4ec4[mFacing ^ 1];
-            mUnk_1d0.RefreshSideContactFlags((u32 *) &sideValue, 0);
+            mMainTileContact.RefreshSideContactFlags((u32 *) &sideValue, 0);
         }
         mVelocity.x = 0;
         mVelocity.y = 0;
@@ -916,7 +916,7 @@ void ResolveMovingContact(Collider *ownCollider, Collider *otherCollider) {
             if (colliderBit == 0) {
                 return;
             }
-            u16 otherFlagBit = otherCollider->mUnk_14.mUnk_16 & 0x8000;
+            u16 otherFlagBit = otherCollider->mUnk_14.mFlags & 0x8000;
             if (otherFlagBit != 0) {
                 return;
             }
@@ -993,7 +993,7 @@ void ResolveSlidingContact(Collider *ownCollider, Collider *otherCollider) {
             if (colliderBit == 0) {
                 return;
             }
-            u16 otherFlagBit = otherCollider->mUnk_14.mUnk_16 & 0x8000;
+            u16 otherFlagBit = otherCollider->mUnk_14.mFlags & 0x8000;
             if (otherFlagBit != 0) {
                 return;
             }

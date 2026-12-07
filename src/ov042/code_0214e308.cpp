@@ -277,7 +277,7 @@ BOOL Togezo::AdvanceUntilNotCarried() {
         mColliderParams.mSecondCategory = gColliderParams.mSecondCategory;
         mColliderParams.mCategoryMask = gColliderParams.mCategoryMask;
         mColliderParams.mSecondCategoryMask = gColliderParams.mSecondCategoryMask;
-        mColliderParams.mUnk_16 = gColliderParams.mUnk_16;
+        mColliderParams.mFlags = gColliderParams.mFlags;
         mColliderParams.mContactCallback = gColliderParams.mContactCallback;
         mCollider.SetupCollider(this, &mColliderParams, 0);
         mCollider.AddToColliderList();
@@ -287,7 +287,7 @@ BOOL Togezo::AdvanceUntilNotCarried() {
         mUndersideBounds.mFlags |= 0xc0000000;
         mTopBounds.mFlags |= 0xc0000000;
         mSideBounds.mFlags |= 0xc0000000;
-        mUnk_1d0.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, 0);
+        mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, 0);
         mPos.z = 0x80000;
         SetCurrentFunc(func_ov042_0214e308_inline38());
         return 1;
@@ -315,16 +315,16 @@ BOOL Togezo::AdvanceRollAndReflect() {
         ApproachTargetVelocityY();
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
-        mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
+        mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
         func_ov000_02099040();
         if ((mUndersideBounds.mFlags & 0xc0000000) != 0) {
-            if (mUnk_1d0.mContactFlags != 0) {
-                mUnk_1d0.mContactFlags = 0;
+            if (mMainTileContact.mContactFlags != 0) {
+                mMainTileContact.mContactFlags = 0;
             } else {
                 mUndersideBounds.mFlags &= ~0xc0000000;
                 mTopBounds.mFlags &= ~0xc0000000;
                 mSideBounds.mFlags = mSideBounds.mFlags & ~0xc0000000;
-                mUnk_1d0.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, 0);
+                mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, 0);
             }
         }
         mIsInFlaggedTileOrBelowLimit = IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, 0, -1);
@@ -333,32 +333,32 @@ BOOL Togezo::AdvanceRollAndReflect() {
                 if (mFlaggedTileEntrancesRemaining != 0) {
                     mFlaggedTileEntrancesRemaining = mFlaggedTileEntrancesRemaining - 1;
                 }
-                if ((mUnk_1d0.mContactFlags & 0x1f40) == 0) {
+                if ((mMainTileContact.mContactFlags & 0x1f40) == 0) {
                     mPos.y = data_ov000_020cae0c[gCurrentSlot] - 0x6000;
                 }
             }
             mSpeedPerCall = 0x80;
             mVerticalTarget = 0x1800;
         } else {
-            if (mFlaggedTileEntrancesRemaining == 0 && (mUnk_1d0.mContactFlags & 0x1f40) == 0) {
+            if (mFlaggedTileEntrancesRemaining == 0 && (mMainTileContact.mContactFlags & 0x1f40) == 0) {
                 mPos.y = data_ov000_020cae0c[gCurrentSlot] - 0x6000;
             }
             mSpeedPerCall = 0;
             mVerticalTarget = -0x3000;
         }
-        if ((mUnk_1d0.mContactFlags & 0xe000) != 0) {
+        if ((mMainTileContact.mContactFlags & 0xe000) != 0) {
             mVelocity.y = 0;
         }
-        if ((mUnk_1d0.mContactFlags & (0x15 << mFacing)) != 0) {
+        if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
             mFacing ^= 1;
             mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
             mVelocity.x = -mVelocity.x;
-            if ((mUnk_1d0.mContactFlags & 0x1f40) == 0) {
+            if ((mMainTileContact.mContactFlags & 0x1f40) == 0) {
                 mVelocity.x = mVelocity.x >> 1;
             }
             mTargetVelocity.x = -mTargetVelocity.x;
         }
-        if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
             if (mHasUsedSavedFacing != 0) {
                 DecayVelocityOnGround(gMinReflectSpeedByParamBit[paramBit], 0x1000, gReflectFactorByParamBit[paramBit]);
             } else {
@@ -425,9 +425,9 @@ BOOL Togezo::AdvanceMoveUntilWallOrTile() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
-        mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
+        mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
         func_ov000_02099040();
-        if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
             mVelocity.y = 0;
             if (mTimer != 0) {
                 mTimer = mTimer - 1;
@@ -458,12 +458,12 @@ BOOL Togezo::AdvanceMoveUntilWallOrTile() {
             SetCurrentFunc(func_ov042_0214e308_inline32());
             return 1;
         }
-        if ((mUnk_1d0.mContactFlags & (0x15 << mFacing)) != 0) {
+        if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
             SetCurrentFunc(func_ov042_0214e308_inline31());
             return 1;
         }
         if (mTimer != 0) {
-            if ((mUnk_1d0.mContactFlags & 0x1f40) == 0) {
+            if ((mMainTileContact.mContactFlags & 0x1f40) == 0) {
                 mTogezoNsbmdAndNsbca.mUnk_90.func_0201feb8();
             }
         } else {
@@ -513,15 +513,15 @@ BOOL Togezo::AdvanceUpsideDownUntilRecovered() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
-        mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
+        mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
         func_ov000_02099040();
-        if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
             DecayVelocityOnGround(0x300, 0x800, 0x800);
         }
-        if ((mUnk_1d0.mContactFlags & 0xe000) != 0) {
+        if ((mMainTileContact.mContactFlags & 0xe000) != 0) {
             mVelocity.y = 0;
         }
-        if ((mUnk_1d0.mContactFlags & (0x15 << mFacing)) != 0) {
+        if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
             mFacing ^= 1;
             mVelocity.x = -mVelocity.x;
             mTargetVelocity.x = -mTargetVelocity.x;
@@ -555,7 +555,7 @@ BOOL Togezo::AdvanceMoveAlongCeiling() {
         if (mHasEnteredMoveAlongCeiling == 0) {
             PlaneVector firstNearestOffset;
             SlotPlayer *firstNearestObject = FindNearestSlotObject(&firstNearestOffset.mX, &firstNearestOffset.mY);
-            if (mUnk_1d0.RefreshContactFlags(0) == 0) {
+            if (mMainTileContact.RefreshContactFlags(0) == 0) {
                 StartSlideFromStriker((ReactiveObject *) firstNearestObject);
                 return 1;
             }
@@ -570,7 +570,7 @@ BOOL Togezo::AdvanceMoveAlongCeiling() {
         if (mIsFlippingFacing == 0) {
             mUndersideBounds.mFlags = mUndersideBounds.mFlags | 0x2400000;
             mSideBounds.mFlags = mSideBounds.mFlags | 0x2400000;
-            mUnk_1d0.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, 0);
+            mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, 0);
         }
     } else {
         u32 eventBits = data_ov000_020ca2c0;
@@ -581,7 +581,7 @@ BOOL Togezo::AdvanceMoveAlongCeiling() {
         }
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        u32 contactFlags = mUnk_1d0.RefreshContactFlags(0);
+        u32 contactFlags = mMainTileContact.RefreshContactFlags(0);
         if (contactFlags != 0) {
             mVelocity.y = 0;
         }
@@ -647,9 +647,9 @@ void Togezo::StartSlideFromStriker(ReactiveObject *striker) {
     Unk021526e0Fn kindFourFunc = GetMoveAlongCeilingFunc();
     BOOL isKindFourFunc = mCurrentFunc == kindFourFunc;
     if (isKindFourFunc != 0) {
-        mUnk_1d0.SetBoundsFromObject(this, &gCeilingSlideTopBounds, &mUndersideBounds, &mSideBounds, 0);
+        mMainTileContact.SetBoundsFromObject(this, &gCeilingSlideTopBounds, &mUndersideBounds, &mSideBounds, 0);
     }
-    mUnk_1d0.mOwnerSlot = mOwnerSlot;
+    mMainTileContact.mOwnerSlot = mOwnerSlot;
     mBehaviorState = 9;
 }
 
@@ -674,11 +674,11 @@ BOOL Togezo::AdvanceSlideState() {
         SetCurrentFunc(GetRotatePitchDownFunc());
         return 1;
     }
-    if (mTargetVelocity.x == 0 && (mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+    if (mTargetVelocity.x == 0 && (mMainTileContact.mContactFlags & 0x1f40) != 0) {
         mFlaggedTileEntrancesRemaining = 2;
         mVelocity.x = gSlideVelocityXByFacing[mFacing];
         mTargetVelocity.x = mVelocity.x;
-        mUnk_1d0.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, 0);
+        mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, 0);
     }
     return 1;
 }
@@ -688,8 +688,8 @@ void Togezo::StartSlide() {
     mUndersideBounds.mFlags = mUndersideBounds.mFlags | 0x2700000;
     mTopBounds.mFlags = mTopBounds.mFlags | 0x300000;
     mSideBounds.mFlags = mSideBounds.mFlags | 0x2700000;
-    mUnk_1d0.SetBoundsFromObject(this, &data_ov000_020c1fa8, &mUndersideBounds, &mSideBounds, 0);
-    mUnk_1d0.mOwnerSlot = mOwnerSlot;
+    mMainTileContact.SetBoundsFromObject(this, &data_ov000_020c1fa8, &mUndersideBounds, &mSideBounds, 0);
+    mMainTileContact.mOwnerSlot = mOwnerSlot;
     mFlags = mFlags | 1;
     if (mIsUpsideDown != 0) {
         mRotation.mAngleX = -0x8000;
@@ -703,8 +703,8 @@ void Togezo::StopSlide() {
     mUndersideBounds.mFlags = mUndersideBounds.mFlags & ~0x2700000;
     mTopBounds.mFlags = mTopBounds.mFlags & ~0x300000;
     mSideBounds.mFlags = mSideBounds.mFlags & ~0x2700000;
-    mUnk_1d0.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, 0);
-    mUnk_1d0.mOwnerSlot = -1;
+    mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, 0);
+    mMainTileContact.mOwnerSlot = -1;
     mUnk_3df = 0;
     mCurrentFuncStep = 0;
     SetCurrentFunc(func_ov042_0214e308_inline18());
@@ -730,7 +730,7 @@ BOOL Togezo::AdvanceBeingCarriedState() {
     if (AdvanceRecoveryCountdown() != 0) {
         SlotPlayer *slotObject = GetObjectBySlot(mOwnerSlot);
         mFacing = slotObject->mFacing;
-        if (func_ov000_0209ff98() != 0) {
+        if (RefreshSideContactAndIsCenterSolid() != 0) {
             mCollider.RemoveFromColliderList();
             StartSoundId(0x70, &mPos);
             AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
@@ -754,7 +754,7 @@ void Togezo::StartBeingThrown() {
     mUndersideBounds.mFlags = mUndersideBounds.mFlags | 0x2500000;
     mTopBounds.mFlags = mTopBounds.mFlags | 0x100000;
     mSideBounds.mFlags = mSideBounds.mFlags | 0x2500000;
-    mUnk_1d0.mOwnerSlot = mOwnerSlot;
+    mMainTileContact.mOwnerSlot = mOwnerSlot;
     mFlags = mFlags | 1;
     if (mIsUpsideDown != 0) {
         mRotation.mAngleX = -0x8000;
@@ -768,7 +768,7 @@ void Togezo::StopBeingThrown() {
     mUndersideBounds.mFlags = mUndersideBounds.mFlags & ~0x2500000;
     mTopBounds.mFlags = mTopBounds.mFlags & ~0x100000;
     mSideBounds.mFlags = mSideBounds.mFlags & ~0x2500000;
-    mUnk_1d0.mOwnerSlot = -1;
+    mMainTileContact.mOwnerSlot = -1;
 }
 
 BOOL Togezo::AdvanceFlipFacingAndRotateYaw() {
@@ -791,9 +791,9 @@ BOOL Togezo::AdvanceFlipFacingAndRotateYaw() {
             mVelocity.y = 0;
             AdvancePositionByAngle();
             RefreshSurfaceVelocity();
-            mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
+            mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
             func_ov000_02099040();
-            if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+            if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
                 mVelocity.y = 0;
             }
             if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, 0, -1) != 0) {
@@ -811,9 +811,9 @@ BOOL Togezo::AdvanceFlipFacingAndRotateYaw() {
             AdvanceVelocityY();
             AdvancePositionByAngle();
             RefreshSurfaceVelocity();
-            mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
+            mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
             func_ov000_02099040();
-            if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+            if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
                 mVelocity.y = 0;
                 if ((s32) data_02088b94[2] > 0) {
                     mTimer = 0x28;
@@ -865,7 +865,7 @@ BOOL Togezo::AdvanceRotatePitchDown() {
         ApproachTargetVelocityY();
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
-        mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
+        mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
         func_ov000_02099040();
         mIsInFlaggedTileOrBelowLimit = IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, 0, -1);
         if (mIsInFlaggedTileOrBelowLimit != 0) {
@@ -873,24 +873,24 @@ BOOL Togezo::AdvanceRotatePitchDown() {
                 if (mFlaggedTileEntrancesRemaining != 0) {
                     mFlaggedTileEntrancesRemaining = mFlaggedTileEntrancesRemaining - 1;
                 }
-                if ((mUnk_1d0.mContactFlags & 0x1f40) == 0) {
+                if ((mMainTileContact.mContactFlags & 0x1f40) == 0) {
                     mPos.y = data_ov000_020cae0c[gCurrentSlot] - 0x6000;
                 }
             }
             mSpeedPerCall = 0x60;
             mVerticalTarget = 0x1800;
         } else {
-            if (mFlaggedTileEntrancesRemaining == 0 && (mUnk_1d0.mContactFlags & 0x1f40) == 0) {
+            if (mFlaggedTileEntrancesRemaining == 0 && (mMainTileContact.mContactFlags & 0x1f40) == 0) {
                 mPos.y = data_ov000_020cae0c[gCurrentSlot] - 0x6000;
             }
             mSpeedPerCall = 0;
             mVerticalTarget = -0x4000;
         }
         DecayVelocityOnGround(0x300, 0x1000, 0x800);
-        if ((mUnk_1d0.mContactFlags & 0xe000) != 0) {
+        if ((mMainTileContact.mContactFlags & 0xe000) != 0) {
             mVelocity.y = 0;
         }
-        if ((mUnk_1d0.mContactFlags & 0x3f) != 0) {
+        if ((mMainTileContact.mContactFlags & 0x3f) != 0) {
             mFacing = mFacing ^ 1;
             mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
             mVelocity.x = -mVelocity.x;
@@ -923,17 +923,17 @@ BOOL Togezo::AdvanceRotatePitchUp() {
         ApproachTargetVelocityY();
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
-        mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
+        mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
         func_ov000_02099040();
         if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, 0, -1) != 0) {
             SetCurrentFunc(func_ov042_0214e308_inline26());
             return 1;
         }
         DecayVelocityOnGround(0x300, 0x1000, 0x800);
-        if ((mUnk_1d0.mContactFlags & 0xe000) != 0) {
+        if ((mMainTileContact.mContactFlags & 0xe000) != 0) {
             mVelocity.y = 0;
         }
-        if ((mUnk_1d0.mContactFlags & 0x3f) != 0) {
+        if ((mMainTileContact.mContactFlags & 0x3f) != 0) {
             mFacing = mFacing ^ 1;
             mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
             mVelocity.x = -mVelocity.x;
@@ -978,7 +978,7 @@ s32 Togezo::TryInitOnCreate() {
         mColliderParams.mSecondCategory = gColliderParams.mSecondCategory;
         mColliderParams.mCategoryMask = gColliderParams.mCategoryMask;
         mColliderParams.mSecondCategoryMask = gColliderParams.mSecondCategoryMask;
-        mColliderParams.mUnk_16 = gColliderParams.mUnk_16;
+        mColliderParams.mFlags = gColliderParams.mFlags;
         mColliderParams.mContactCallback = gColliderParams.mContactCallback;
         mCollider.SetupCollider(this, &mColliderParams, 0);
         mCollider.AddToColliderList();
@@ -1011,7 +1011,7 @@ s32 Togezo::TryInitOnCreate() {
         mColliderParams.mSecondCategory = gColliderParams.mSecondCategory;
         mColliderParams.mCategoryMask = gColliderParams.mCategoryMask;
         mColliderParams.mSecondCategoryMask = gColliderParams.mSecondCategoryMask;
-        mColliderParams.mUnk_16 = gColliderParams.mUnk_16;
+        mColliderParams.mFlags = gColliderParams.mFlags;
         mColliderParams.mContactCallback = gColliderParams.mContactCallback;
         mCollider.SetupCollider(this, &mColliderParams, 0);
         mCollider.AddToColliderList();
@@ -1026,9 +1026,9 @@ s32 Togezo::TryInitOnCreate() {
         mSideBounds.mFirst = gTogezoSideBounds.mUnk_04;
         mSideBounds.mSecond = gTogezoSideBounds.mUnk_08;
     }
-    mUnk_1d0.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, 0);
-    mUnk_1d0.mPrevPos.mX = mPos.x;
-    mUnk_2bc = 1;
+    mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, 0);
+    mMainTileContact.mPrevPos.mX = mPos.x;
+    mCarryKind = 1;
     mThrowKind = 1;
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x6000;
@@ -1083,9 +1083,9 @@ BOOL Togezo::AdvanceNormalState() {
         probePos.y = probePos.y + 0x6000;
         mFallSlowed = RefreshFallSlowdown(&probePos, -0x300);
     } else if (mModelKind == 4) {
-        func_ov000_0209c820(0x300);
+        RefreshFallSlowdownAndAddRipple(0x300);
     } else {
-        func_ov000_0209c820(-0x300);
+        RefreshFallSlowdownAndAddRipple(-0x300);
     }
     Unk021526e0Fn carriedFunc = GetUntilNotCarriedFunc();
     BOOL isCarriedFunc = mCurrentFunc == carriedFunc;
@@ -1156,7 +1156,7 @@ void Togezo::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject *oth
         Unk021526e0Fn upsideDownFunc = func_ov042_0214e308_inline9();
         BOOL isUpsideDownFunc = mCurrentFunc == upsideDownFunc;
         if (isUpsideDownFunc != 0) {
-            if (func_ov000_020a0048((SlotPlayer *) otherObject) != 0) {
+            if (TryStartBeingCarriedBy((SlotPlayer *) otherObject) != 0) {
                 return;
             }
             StartSlideFromStriker(otherObject);

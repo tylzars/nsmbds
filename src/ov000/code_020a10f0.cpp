@@ -18,10 +18,10 @@ static UnkStruct_020c2fd8 sUnk_020c2fd8;
 inline Vector::Vector() {}
 
 ColliderObject::ColliderObject() {
-    mUnk_1d0.mLineAttachment = &mUnk_288;
-    mUnk_288.InitOwner(this, 0);
-    mUnk_288.mTileContact = &mUnk_1d0;
-    mUnk_2bc = 0;
+    mMainTileContact.mLineAttachment = &mMainLineAttachment;
+    mMainLineAttachment.InitOwner(this, 0);
+    mMainLineAttachment.mTileContact = &mMainTileContact;
+    mCarryKind = 0;
     mPushedSideBits = 0;
 }
 
@@ -37,8 +37,8 @@ s32 ColliderObject::TryPassExecuteGate() {
     if (data_02088f48.mUnk_00.func_02007cb0() == 0) {
         return 0;
     }
-    ClearAttachCandidates(&mUnk_1d0);
-    mUnk_288.ClearFoundLine();
+    ClearAttachCandidates(&mMainTileContact);
+    mMainLineAttachment.ClearFoundLine();
     mUnk_2c0 = 1;
     return 1;
 }
@@ -47,8 +47,8 @@ void ColliderObject::ProcessExecuteResult(s32 b) {
     if ((u8) (data_ov000_020ca850 & mGroupMask) == 0) {
         mCollider.func_ov000_020a4714();
         if (mEndRequested == 0) {
-            TryAddToParentLists(&mUnk_1d0);
-            mUnk_288.TryAttachToFoundLine();
+            TryAddToParentLists(&mMainTileContact);
+            mMainLineAttachment.TryAttachToFoundLine();
         }
     }
     UnkStruct_020a0edc::ProcessExecuteResult(b);

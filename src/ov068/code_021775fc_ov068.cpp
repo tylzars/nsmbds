@@ -46,12 +46,12 @@ s32 TogeMetBody::TryInitOnCreate() {
     mBoundsOffset.mY = data_ov068_0217900c[v7];
     mViewBoundsSize.mX = 0x10;
     mViewBoundsSize.mY = 0x10;
-    mUnk_1d0.SetBoundsFromObject(this, &data_ov068_02178ff0, &data_ov068_02178ff0, &data_ov068_02178ff0, 0);
+    mMainTileContact.SetBoundsFromObject(this, &data_ov068_02178ff0, &data_ov068_02178ff0, &data_ov068_02178ff0, 0);
     u8 v1 = mUnk_7bd;
     func_ov010_02105640_inline(mUnk_4a4, mPos.x + data_ov068_0217904c[v1], mPos.y + data_ov068_0217905c[v1], mPos.z);
-    mUnk_1d0.mPosition = &mUnk_4a4;
-    mUnk_1d0.SetCrawlSideAndDirection(data_ov068_02178fdc[mUnk_7bd], mUnk_7bc);
-    mRotation.mAngleX = mUnk_1d0.mSlopeAngle;
+    mMainTileContact.mPosition = &mUnk_4a4;
+    mMainTileContact.SetCrawlSideAndDirection(data_ov068_02178fdc[mUnk_7bd], mUnk_7bc);
+    mRotation.mAngleX = mMainTileContact.mSlopeAngle;
     if (mUnk_7bc == 0) {
         mRotation.mAngleX = -mRotation.mAngleX;
     }
@@ -118,12 +118,12 @@ BOOL TogeMetBody::func_ov068_02177cb0(s32 a) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1 && mMoveSpeed != 0) {
         Vector v2;
-        s32 v3 = (u16) mUnk_1d0.mSlopeAngle >> 4;
+        s32 v3 = (u16) mMainTileContact.mSlopeAngle >> 4;
         mVelocity.x = (((s64) mMoveSpeed * data_02080304[v3 * 2 + 1] + 0x800) >> 12);
         mVelocity.y = (((s64) mMoveSpeed * data_02080304[v3 * 2] + 0x800) >> 12);
         mVelocity.z = 0;
         func_ov000_020a0aac_inline(mUnk_4a4, *&mVelocity);
-        if (mUnk_1d0.AdvanceCrawl() == 0) {
+        if (mMainTileContact.AdvanceCrawl() == 0) {
             mMoveSpeed = 0;
             mCollider.RemoveFromColliderList();
             mTargetVelocity.y = -0x4000;
@@ -165,9 +165,9 @@ BOOL TogeMetBody::func_ov068_02177cb0(s32 a) {
 BOOL TogeMetBody::func_ov068_02177ba4(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
-        mUnk_1d0.ReverseCrawlAt(&mUnk_4b4[mUnk_7bb]);
-        mUnk_7bd = mUnk_1d0.mCrawlSide;
-        mUnk_7bc = mUnk_1d0.mCrawlDirection;
+        mMainTileContact.ReverseCrawlAt(&mUnk_4b4[mUnk_7bb]);
+        mUnk_7bd = mMainTileContact.mCrawlSide;
+        mUnk_7bc = mMainTileContact.mCrawlDirection;
         mUnk_7b4 = data_ov000_020c4ec4[mUnk_7bc];
         u8 v2 = mUnk_7b9;
         mUnk_7b9 = mUnk_7bb;
@@ -265,7 +265,7 @@ BOOL TogeMetBody::AdvanceDefeatedFlightState() {
     }
     AdvanceVelocityY();
     AdvancePositionByAngle();
-    func_ov000_0209c820(-0x300);
+    RefreshFallSlowdownAndAddRipple(-0x300);
     RequestEndIfOutOfBounds((u32) ((mFlags & 2) << 15) >> 16);
     return TRUE;
 }

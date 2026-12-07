@@ -149,7 +149,7 @@ BOOL UnkStruct_02178b04::func_ov066_02178468(s32 a) {
         AdvancePosByVelocity();
         Vector *v7 = &data_ov000_020caed8[v4];
         mPos.x = mPos.x + v7->x;
-        mUnk_1d0.RefreshTopContactFlags(0);
+        mMainTileContact.RefreshTopContactFlags(0);
         func_02043604(&mRotation.mAngleY, func_02043b6c(v1[0], -v1[1]), 0x10, 0x200);
         mUnk_3f4[0].mUnk_90.func_0201feb8();
         mUnk_3f4[1].mUnk_90.func_0201feb8();
@@ -271,7 +271,7 @@ BOOL UnkStruct_02178b04::func_ov066_02177dc8(s32 a) {
     s8 v3 = mCurrentFuncStep;
     s8 v4 = v2->mOwnerSlot;
     if (v3 == 0) {
-        mUnk_1d0.SetBoundsFromObject(this, &data_ov066_021788a4, 0, 0, 0);
+        mMainTileContact.SetBoundsFromObject(this, &data_ov066_021788a4, 0, 0, 0);
         mUnk_3f4[1].StartAnimation(0, 0, 0x800, 0);
         func_ov066_02177fd8(v4);
         mSpeedPerCall = 0x60;
@@ -281,7 +281,7 @@ BOOL UnkStruct_02178b04::func_ov066_02177dc8(s32 a) {
         AdvancePosByVelocity();
         Vector *v7 = &data_ov000_020caed8[v4];
         mPos.x = mPos.x + v7->x;
-        mUnk_1d0.RefreshTopContactFlags(0);
+        mMainTileContact.RefreshTopContactFlags(0);
         if (mVelocity.x == mTargetVelocity.x) {
             func_ov066_02177fd8(v4);
         }
@@ -368,7 +368,7 @@ BOOL UnkStruct_02178b04::func_ov066_02177ac8(s32 a) {
         AdvancePosByVelocity();
         Vector *v7 = &data_ov000_020caed8[v5];
         mPos.x = mPos.x + v7->x;
-        mUnk_1d0.RefreshTopContactFlags(0);
+        mMainTileContact.RefreshTopContactFlags(0);
         if (mVelocity.x == mTargetVelocity.x) {
             func_ov066_02177fd8(v5);
         }
@@ -484,7 +484,7 @@ BOOL UnkStruct_02178b04::func_ov066_02177260(s32 a) {
     s32 v6;
     s32 v7;
     SlotPlayer *v1 = GetObjectBySlot(mUnk_5e2);
-    TileContact *v8 = &v1->mUnk_1d0;
+    TileContact *v8 = &v1->mMainTileContact;
     v1->mUnk_780 = v1->mUnk_780 | 0x200000;
     s8 v2 = mCurrentFuncStep;
     if (v2 == 0) {

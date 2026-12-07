@@ -46,7 +46,7 @@ void UnkStruct_020d5240::AdvanceCurrentFuncOrDefault(u8 slot) {
 s32 UnkStruct_020d5240::ReactToHazard() {}
 
 void UnkStruct_020d5240::func_ov010_020d56b0() {
-    if (mUnk_3d3 == 2) {
+    if (mBumpKind == 2) {
         JumpContactSlots();
     } else {
         KnockBackContactSlots();
@@ -60,7 +60,7 @@ BOOL UnkStruct_020d5240::func_ov010_020d561c(u8 slot) {
         *stepPointer = *stepPointer + 1;
         mBumpActive = 1;
     } else if (*stepPointer != -1) {
-        mUnk_1d0.RefreshContactFlags(0);
+        mMainTileContact.RefreshContactFlags(0);
         if (mEndTimer != 0) {
             mEndTimer--;
             func_ov010_020d56b0();
@@ -76,14 +76,14 @@ s32 UnkStruct_020d5240::TryInitOnCreate() {
     u32 initWord = mUnk_08;
     v2 = (initWord >> 4) & 3;
     mUnk_4eb = v2;
-    mUnk_3d3 = (initWord >> 24) & 3;
+    mBumpKind = (initWord >> 24) & 3;
     mPos.x += 0x8000;
     mPos.y -= 0x10000;
-    mUnk_1d0.SetBoundsFromObject(this, 0, &data_ov010_02121628, 0, 0);
+    mMainTileContact.SetBoundsFromObject(this, 0, &data_ov010_02121628, 0, 0);
     u8 v3 = (initWord >> 16) & 3;
     s8 v4 = v3;
     mOwnerSlot = v4;
-    mUnk_1d0.mOwnerSlot = v4;
+    mMainTileContact.mOwnerSlot = v4;
     BOOL v5 = 0;
     if (v3 != 3) {
         BOOL isGiant = GetObjectBySlot(v3)->mPower == 3;

@@ -179,7 +179,7 @@ void Bakubaku::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
     mVelocity.x = a;
     mVelocity.y = b;
     mVelocity.z = 0;
-    mUnk_1d0.mContactFlags = 0;
+    mMainTileContact.mContactFlags = 0;
     mBehaviorState = 2;
 }
 
@@ -584,7 +584,7 @@ BOOL Bakubaku::TryInitOnCreate() {
     mCollider.mUnk_14.mOffsetY = mUnk_570;
     mCollider.mUnk_14.mHalfWidth = mUnk_574;
     mCollider.mUnk_14.mHalfHeight = mUnk_578;
-    mCollider.mUnk_aa = 1;
+    mCollider.mShapeKind = 1;
     mCollider.AddToColliderList();
     mUnk_4bc.SetupCollider(this, &data_ov046_0214841c, 0);
     mUnk_4bc.AddToColliderList();

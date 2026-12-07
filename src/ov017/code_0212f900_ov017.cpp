@@ -154,7 +154,7 @@ void ThunderJugem::ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiv
         return;
     }
     s32 k = IsRightOfOther(reactiveObject);
-    mUnk_3d2 = 2;
+    mReflectTimer = 2;
     mDrawAngleY = data_ov017_02133898[k];
 }
 
@@ -1214,7 +1214,7 @@ BOOL ThunderJugem::AdvanceSquash() {
         mFlashToggle = 0;
         mFlashIntervalTimer = 0;
         mFlashRemaining = 0x20;
-        mUnk_1d0.SetBoundsFromObject(this, &data_ov017_02133928, 0, &data_ov017_02133938, 0);
+        mMainTileContact.SetBoundsFromObject(this, &data_ov017_02133928, 0, &data_ov017_02133938, 0);
         mCollider.RemoveFromColliderList();
         mVelocity.x = 0;
         mVelocity.y = -0x4000;
@@ -1234,7 +1234,7 @@ BOOL ThunderJugem::AdvanceSquash() {
         Vector w(*q);
         w.y = mCarryNodePos.y;
         func_ov010_02105640_inline(objectBySlot->mPos, w.x, w.y, w.z);
-        u32 r = mUnk_1d0.RefreshTopContactWithLine();
+        u32 r = mMainTileContact.RefreshTopContactWithLine();
         if (r != 0) {
             mVelocity.y = 0;
         }
@@ -1341,7 +1341,7 @@ BOOL ThunderJugem::AdvanceDefeat() {
         StopSeqAndClearRequest(0x3c);
         mUnk_3e6 = 1;
         GetObjectBySlot(data_ov000_020ca298)->mUnk_7b7 = 0;
-        mUnk_1d0.SetBoundsFromObject(this, &data_ov017_02133928, 0, &data_ov017_02133938, 0);
+        mMainTileContact.SetBoundsFromObject(this, &data_ov017_02133928, 0, &data_ov017_02133938, 0);
         mDefeatStep = 0;
         mDefeatStartHeight = mPos.y;
         mVerticalAcceleration = 0;
@@ -1383,7 +1383,7 @@ BOOL ThunderJugem::AdvanceDefeat() {
                 mGroundCheckTimer--;
             }
             if (mGroundCheckTimer == 0) {
-                if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+                if (mMainTileContact.RefreshTopContactWithLine() != 0) {
                     mGroundContactHeight = mPos.y;
                     mGroundContactCount++;
                     mVerticalAcceleration = -0x500;
@@ -1398,7 +1398,7 @@ BOOL ThunderJugem::AdvanceDefeat() {
                         mVelocity.y = MUL_FIXED12_ROUNDED(mVelocity.y, 0xe00);
                     }
                 }
-                if (mUnk_1d0.RefreshSideContactFlags(0, 0) != 0) {
+                if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
                     mVelocity.x = -mVelocity.x;
                 }
                 if (mGroundContactCount >= 3) {
@@ -1409,7 +1409,7 @@ BOOL ThunderJugem::AdvanceDefeat() {
                 }
             }
         } else {
-            mUnk_1d0.RefreshTopContactWithLine();
+            mMainTileContact.RefreshTopContactWithLine();
             s32 t = mDrawOffset.mY - 0x1000;
             if (t <= -0x8000) {
                 t = -0x8000;
@@ -1553,8 +1553,8 @@ BOOL ThunderJugem::AdvanceNormalState() {
         RequestEdgeZoom(mPos.x);
         mUnk_534 &= ~4;
     }
-    if (mUnk_3d2 != 0) {
-        mUnk_3d2--;
+    if (mReflectTimer != 0) {
+        mReflectTimer--;
     }
     return 1;
 }

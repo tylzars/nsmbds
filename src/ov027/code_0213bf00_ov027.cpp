@@ -234,8 +234,8 @@ s32 Basabasa::TryInitOnCreate() {
 BOOL Basabasa::AdvanceNormalState() {
     AdvanceCurrentFunc();
     RequestEndIfOutOfBounds(0);
-    if (mUnk_3d2 != 0) {
-        mUnk_3d2 = mUnk_3d2 - 1;
+    if (mReflectTimer != 0) {
+        mReflectTimer = mReflectTimer - 1;
     }
     return TRUE;
 }
@@ -245,7 +245,7 @@ s32 Basabasa::DrawObject() {
     Rotation b = mRotation;
     Vector c;
     u32 v4 = mUnk_08;
-    if (mUnk_3d2 != 0) {
+    if (mReflectTimer != 0) {
         b.mAngleY = mUnk_54c;
     }
     RefreshDrawScale();
@@ -269,7 +269,7 @@ s32 Basabasa::DrawObject() {
 BOOL Basabasa::func_ov027_0213bff8(ReactiveObject *a) {
     if (a->func_v25(this, 0, 0x4000, 0) != 0) {
         u8 v1 = IsRightOfOther(a);
-        mUnk_3d2 = 2;
+        mReflectTimer = 2;
         mUnk_54c = mRotation.mAngleY;
         if (func_ov027_0213bff8_inline(&mCurrentFunc, &Basabasa::func_ov027_0213c5a0) ||
             func_ov027_0213bff8_inline(&mCurrentFunc, &Basabasa::func_ov027_0213c4fc)) {

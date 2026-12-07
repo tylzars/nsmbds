@@ -35,7 +35,7 @@ void Collider::SetupCollider(UnkStruct_020a0edc *b, const ColliderParams *c, u8 
     mUnk_14.mSecondCategory = c->mSecondCategory;
     mUnk_14.mCategoryMask = c->mCategoryMask;
     mUnk_14.mSecondCategoryMask = c->mSecondCategoryMask;
-    mUnk_14.mUnk_16 = c->mUnk_16;
+    mUnk_14.mFlags = c->mFlags;
     mUnk_14.mContactCallback = c->mContactCallback;
     mUnk_a4 = d;
     mUnk_a5 = 0;
@@ -129,7 +129,7 @@ u16 Collider::func_ov000_020a44b0(s32 b) {
                                 if ((n & f) != 0) {
                                     a = &c->mUnk_14;
                                     if (mUnk_a4 == 0xff || c->mUnk_a4 == 0xff || mUnk_a4 == c->mUnk_a4) {
-                                        if (gOverlapFuncs[(u8) (mUnk_aa + c->mUnk_aa * 4)](this, c) != 0) {
+                                        if (gOverlapFuncs[(u8) (mShapeKind + c->mShapeKind * 4)](this, c) != 0) {
                                             mUnk_a0 |= i;
                                             c->mUnk_a0 |= f;
                                             if (e != 0) {

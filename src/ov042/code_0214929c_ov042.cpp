@@ -519,7 +519,7 @@ s32 Killer::TryInitOnCreate() {
     if (mIsSmall == 0) {
         InitSlopeLine();
         mSecondCollider.SetupCollider(this, &gBigShotColliderParams, 0);
-        mSecondCollider.mUnk_aa = 2;
+        mSecondCollider.mShapeKind = 2;
         mColliderOffsetY = 0;
         mColliderHalfWidth = 0x15000;
         mColliderHalfHeight = 0x1c000;

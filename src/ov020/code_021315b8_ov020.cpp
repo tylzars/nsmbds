@@ -318,7 +318,7 @@ BOOL UnkStruct_021331e8::func_ov020_02131c54() {
         mUnk_4b4.mFlags = 0xc0000000;
         mUnk_4b4.mFirst = 0x10000;
         mUnk_4b4.mSecond = 0x10000;
-        mUnk_1d0.SetBoundsFromObject(this, &mUnk_49c, &mUnk_4a8, &mUnk_4b4, 0);
+        mMainTileContact.SetBoundsFromObject(this, &mUnk_49c, &mUnk_4a8, &mUnk_4b4, 0);
     } else if (mCurrentFuncStep != -1) {
         mUnk_4ec = 0;
         if (mUnk_4ea != 0) {
@@ -341,13 +341,13 @@ BOOL UnkStruct_021331e8::func_ov020_02131c54() {
             if (mUnk_4d4 == 0) {
                 if (mVelocity.y < 0) {
                     s32 a = 0;
-                    if (mUnk_1d0.RefreshTopContactWithLine()) {
+                    if (mMainTileContact.RefreshTopContactWithLine()) {
                         a = 1;
                     }
-                    if (mUnk_1d0.RefreshContactFlags(0)) {
+                    if (mMainTileContact.RefreshContactFlags(0)) {
                         a = 1;
                     }
-                    if (mUnk_1d0.RefreshSideContactFlags(0, 0)) {
+                    if (mMainTileContact.RefreshSideContactFlags(0, 0)) {
                         a = 1;
                     }
                     if (a == 0) {
@@ -377,7 +377,7 @@ BOOL UnkStruct_021331e8::func_ov020_02131c54() {
                 }
             }
         }
-        func_ov000_0209c820(-0x300);
+        RefreshFallSlowdownAndAddRipple(-0x300);
         if (mUnk_4d6 != 0) {
             mUnk_4d6--;
         }

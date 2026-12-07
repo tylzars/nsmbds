@@ -142,7 +142,7 @@ void Pukupuku::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
             return;
         }
         u8 v2 = IsRightOfOther(b);
-        mUnk_3d2 = 2;
+        mReflectTimer = 2;
         mDrawAngleY = data_ov025_021413f4[v2];
     } else {
         if (func_02098a10_inline(b)) {
@@ -155,7 +155,7 @@ void Pukupuku::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
             return;
         }
         u8 v2 = IsRightOfOther(b);
-        mUnk_3d2 = 2;
+        mReflectTimer = 2;
         mDrawAngleY = data_ov025_021413f4[v2];
     }
 }
@@ -434,19 +434,19 @@ BOOL Pukupuku::func_ov025_0213ddf0() {
         mUnk_d3a = 0;
     } else if (mCurrentFuncStep != -1) {
         if (mUnk_d3a == 0) {
-            u16 v1 = mUnk_1d0.mSlopeAngle;
+            u16 v1 = mMainTileContact.mSlopeAngle;
             mVelocity.x = MUL_FIXED12_ROUNDED(mUnk_4e8, data_02080304[(v1 >> 4) * 2 + 1]);
             mVelocity.y = MUL_FIXED12_ROUNDED(mUnk_4e8, data_02080304[(v1 >> 4) * 2]);
             mVelocity.z = 0;
             AdvancePosByVelocity();
             mUnk_d42 = (((u16) mRotation.mAngleX + 0x2000) & 0xc000) >> 14;
-            if (mUnk_1d0.AdvanceCrawl() == 0) {
+            if (mMainTileContact.AdvanceCrawl() == 0) {
                 mUnk_d3a = 1;
             }
             ApproachTargetAngleByDivisor(&mRotation.mAngleX, (s16) v1, 8, 0x2000, 0x100);
             mCollider.func_ov000_020a4758(mRotation.mAngleX, 0, 0x8000);
         } else {
-            if (mUnk_1d0.AdvanceCrawl() != 0) {
+            if (mMainTileContact.AdvanceCrawl() != 0) {
                 mUnk_d3a = 0;
             }
         }
@@ -697,9 +697,9 @@ s32 Pukupuku::TryInitOnCreate() {
         mRotationOffset.mY = -0x8000;
         mDrawOffset.mX = 0;
         mDrawOffset.mY = 0;
-        mUnk_1d0.SetBoundsFromObject(this, &data_ov025_02141480, &data_ov025_02141480, &data_ov025_02141480, 0);
-        mUnk_1d0.SetCrawlSideAndDirection(data_ov025_021413f0[mUnk_d1c], mFacing);
-        mRotation.mAngleX = mUnk_1d0.mSlopeAngle;
+        mMainTileContact.SetBoundsFromObject(this, &data_ov025_02141480, &data_ov025_02141480, &data_ov025_02141480, 0);
+        mMainTileContact.SetCrawlSideAndDirection(data_ov025_021413f0[mUnk_d1c], mFacing);
+        mRotation.mAngleX = mMainTileContact.mSlopeAngle;
         SetCurrentFunc(&data_ov025_02141e4c);
     } else if (mUnk_d14 == 1) {
         mUnk_d3c = 1;
@@ -810,8 +810,8 @@ BOOL Pukupuku::AdvanceNormalState() {
         }
     }
     mUnk_d3e = 0;
-    if (mUnk_3d2 != 0) {
-        mUnk_3d2 = mUnk_3d2 - 1;
+    if (mReflectTimer != 0) {
+        mReflectTimer = mReflectTimer - 1;
     }
     return TRUE;
 }
@@ -822,7 +822,7 @@ s32 Pukupuku::DrawObject() {
     } else {
         Vector v1(mPos);
         Rotation v2(mRotation);
-        if (mUnk_3d2 != 0) {
+        if (mReflectTimer != 0) {
             v2.mAngleY = mDrawAngleY;
         }
         v1.y = v1.y + 0x8000;

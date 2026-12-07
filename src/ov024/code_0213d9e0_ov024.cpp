@@ -160,7 +160,7 @@ BOOL Dossun::func_ov024_0213de60() {
     } else if (v1 != -1) {
         AdvanceVelocityY();
         AdvancePosByVelocity();
-        u32 v2 = mUnk_1d0.RefreshTopContactWithLine();
+        u32 v2 = mMainTileContact.RefreshTopContactWithLine();
         if (v2 != 0) {
             if (mUnk_4e8 != 0) {
                 if (v2 & 0x400) {
@@ -172,7 +172,7 @@ BOOL Dossun::func_ov024_0213de60() {
                 mVelocity.y = 0;
                 StartShakeOnMatchingSlots(3, mContainingRectId);
                 CreateEmittersAtPosition();
-                mUnk_1d0.ResetResult();
+                mMainTileContact.ResetResult();
             } else {
                 SetCurrentFunc(&data_ov024_0213fab8);
                 mUnk_4f1 = 0x40;
@@ -210,11 +210,11 @@ BOOL Dossun::func_ov024_0213dd74() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mUnk_1d0.ResetResult();
+        mMainTileContact.ResetResult();
     } else if (v1 != -1) {
         mVelocity.y = 0xe00;
         AdvancePosByVelocity();
-        if (mUnk_1d0.RefreshContactFlags(0) != 0) {
+        if (mMainTileContact.RefreshContactFlags(0) != 0) {
             SetCurrentFunc(&data_ov024_0213faa0);
             mUnk_4f1 = 12;
         }
@@ -243,7 +243,7 @@ s32 Dossun::TryInitOnCreate() {
     mUnk_4e8 = mUnk_08 & 0xf;
     if (mKindNumber == 0x25) {
         mCollider.SetupCollider(this, &data_ov024_0213f1f8, 0);
-        mUnk_1d0.SetBoundsFromObject(this, &data_ov024_0213f1d8, &data_ov024_0213f1e8, 0, 0);
+        mMainTileContact.SetBoundsFromObject(this, &data_ov024_0213f1d8, &data_ov024_0213f1e8, 0, 0);
         mScale.x = 0xb33;
         mScale.y = 0xb33;
         mScale.z = 0xb33;
@@ -263,7 +263,7 @@ s32 Dossun::TryInitOnCreate() {
         mUnk_4d0.mSecond = 0x1f000;
         mUnk_4dc = 0x1000;
         mCollider.SetupCollider(this, &data_ov024_0213f214, 0);
-        mUnk_1d0.SetBoundsFromObject(this, &mUnk_4d0, &data_ov024_0213f1c8, 0, 0);
+        mMainTileContact.SetBoundsFromObject(this, &mUnk_4d0, &data_ov024_0213f1c8, 0, 0);
         mScale.x = 0x1666;
         mScale.y = 0x1666;
         mScale.z = 0x1666;

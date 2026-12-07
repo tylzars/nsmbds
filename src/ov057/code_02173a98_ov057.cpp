@@ -202,7 +202,7 @@ BOOL Wanwan::TryRequestEndIfAllOutOfBounds() {
     if ((data_02085abc & 2) != 0) {
         return FALSE;
     }
-    if (func_ov000_020a6c9c(&mUnk_1d0) != 0) {
+    if (func_ov000_020a6c9c(&mMainTileContact) != 0) {
         return FALSE;
     }
     BoundsRect bounds;
@@ -642,7 +642,7 @@ s32 Wanwan::TryInitOnCreate() {
     mColliderDistance = gWanwanColliderDistance;
     mPos.y = mPos.y + gWanwanStartOffsetY;
     mCollider.SetupCollider(this, &gWanwanColliderParams, 0);
-    mCollider.mUnk_aa = 1;
+    mCollider.mShapeKind = 1;
     mCollider.AddToColliderList();
     mFacing = func_ov000_0209acd4(this, &mPos);
     mChain.Init(&mAnchorPos);

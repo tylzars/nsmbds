@@ -143,7 +143,7 @@ BOOL Hanabi::func_ov026_0213d500() {
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+        if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mUnk_4f1 = 1;
             mVelocity.y = 0;
         } else if (mUnk_4f1 != 0) {
@@ -151,11 +151,11 @@ BOOL Hanabi::func_ov026_0213d500() {
             mPos.x = mPrevPos.x;
             mPos.y = mPrevPos.y;
             mPos.z = mPrevPos.z;
-            mUnk_1d0.RefreshTopContactWithLine();
+            mMainTileContact.RefreshTopContactWithLine();
             SetCurrentFunc(func_ov026_0213bf00_inline1());
             return TRUE;
         }
-        if (mUnk_1d0.RefreshSideContactFlags(0, 0) != 0) {
+        if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
             SetCurrentFunc(func_ov026_0213bf00_inline2());
             return TRUE;
         }
@@ -177,7 +177,7 @@ BOOL Hanabi::func_ov026_0213d2b4() {
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+        if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
         s32 v2 = data_ov000_020c4ed0[mFacing];
@@ -235,7 +235,7 @@ BOOL Hanabi::func_ov026_0213cfe0() {
         mUnk_4e4 = func_02022890(mUnk_4e4, 0xb1, mUnk_4cc, 0, 0, 0, 0);
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+        if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             u8 v1 = func_ov000_0209acd4(this, &mPos);
             mVelocity.y = 0;
             mUnk_4e8 = 0x18000;
@@ -262,14 +262,14 @@ BOOL Hanabi::func_ov026_0213cd88() {
         mUnk_4e4 = func_02022890(mUnk_4e4, 0xb1, mUnk_4cc, 0, 0, 0, 0);
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+        if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
         if (mUnk_4ec < 0x30) {
             SetCurrentFunc(func_ov026_0213bf00_inline12());
             return TRUE;
         }
-        if (mUnk_1d0.RefreshSideContactFlags(0, 0) != 0) {
+        if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
             mUnk_4f1 = 0x20;
             mUnk_4e8 = 0x30000;
             SetCurrentFunc(func_ov026_0213bf00_inline13());
@@ -323,7 +323,7 @@ BOOL Hanabi::func_ov026_0213cc44() {
         mUnk_4e4 = func_02022890(mUnk_4e4, 0xb1, mUnk_4cc, 0, 0, 0, 0);
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+        if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
         if (mUnk_4ec == 0) {
@@ -420,7 +420,7 @@ s32 Hanabi::TryInitOnCreate() {
     mStompSoundId = 0x6f;
     mCollider.SetupCollider(this, &data_ov026_0213d7a0, 0);
     mCollider.AddToColliderList();
-    mUnk_1d0.SetBoundsFromObject(this, &data_ov026_0213d788, 0, &data_ov026_0213d794, 0);
+    mMainTileContact.SetBoundsFromObject(this, &data_ov026_0213d788, 0, &data_ov026_0213d794, 0);
     mUnk_4dc = 0;
     mUnk_4e0 = 0;
     mUnk_4e4 = 0;
@@ -449,8 +449,8 @@ BOOL Hanabi::AdvanceNormalState() {
     }
     AdvanceCurrentFunc();
     RequestEndIfOutOfBounds(0);
-    if (mUnk_3d2 != 0) {
-        mUnk_3d2 = mUnk_3d2 - 1;
+    if (mReflectTimer != 0) {
+        mReflectTimer = mReflectTimer - 1;
     }
     return TRUE;
 }
@@ -485,7 +485,7 @@ void Hanabi::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
 BOOL Hanabi::func_ov026_0213c5e4(ReactiveObject *a) {
     if (a->func_v25(this, 0, 0x4000, 0) != 0) {
         u8 v1 = IsRightOfOther(a);
-        mUnk_3d2 = 2;
+        mReflectTimer = 2;
         mUnk_4ee = mRotation.mAngleY;
         if (mFacing != v1) {
             mUnk_4ee = data_ov000_020c4ec8[v1];
@@ -550,7 +550,7 @@ s32 Hanabi::DrawObject() {
     if (func_ov026_0213c1d4_inline(&mCurrentFunc, func_ov026_0213bf00_inline23())) {
         return TRUE;
     }
-    if (mUnk_3d2 != 0) {
+    if (mReflectTimer != 0) {
         b.mAngleY = mUnk_4ee;
     }
     func_ov000_020a04c0(&a, &b, 1);

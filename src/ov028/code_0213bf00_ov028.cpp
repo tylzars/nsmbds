@@ -670,7 +670,7 @@ BOOL KoopaJr::TryStartAttack() {
         if (v3 < 0) {
             v3 = -v3;
         }
-        if (v3 <= 0x20 && (v2->mUnk_1d0.mContactFlags & 0x1f40) == 0) {
+        if (v3 <= 0x20 && (v2->mMainTileContact.mContactFlags & 0x1f40) == 0) {
             u8 v4 = 0;
             s32 v5 = gCurrentSlot;
             if (data_ov000_020cace0[v5] == 1) {
@@ -759,7 +759,7 @@ BOOL KoopaJr::AdvanceIntro() {
         if (mIntroStep == 0) {
             v2->mUnk_77c = v2->mUnk_77c | 0x80;
             v2->mMoveSpeed = 0;
-            if ((v2->mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+            if ((v2->mMainTileContact.mContactFlags & 0x1f40) != 0) {
                 v2->func_ov010_0211f34c(0);
                 data_ov000_020ca880 = data_ov000_020ca880 | 1;
                 data_ov000_020ca898 = data_ov000_020ca898 | 0x10;
@@ -827,7 +827,7 @@ BOOL KoopaJr::AdvanceReady() {
         if ((func_ov000_020991f8() & 1) == 0) {
             mVelocity.y = 0;
             mPos.x = mPrevPos.x;
-            mUnk_1d0.RefreshTopContactWithLine();
+            mMainTileContact.RefreshTopContactWithLine();
             if (mRotating == 0) {
                 mFacing = mFacing ^ 1;
                 mRotating = 1;
@@ -888,7 +888,7 @@ BOOL KoopaJr::AdvanceRunAtFixedSpeed() {
         if ((v2 & 1) == 0) {
             mVelocity.y = 0;
             mPos.x = mPrevPos.x;
-            mUnk_1d0.RefreshTopContactWithLine();
+            mMainTileContact.RefreshTopContactWithLine();
             if (mRotating == 0) {
                 mFacing = mFacing ^ 1;
                 mRotating = 1;
@@ -990,7 +990,7 @@ BOOL KoopaJr::AdvanceRunTowardPlayer() {
         if ((v2 & 1) == 0) {
             mVelocity.y = 0;
             mPos.x = mPrevPos.x;
-            mUnk_1d0.RefreshTopContactWithLine();
+            mMainTileContact.RefreshTopContactWithLine();
             if (mRotating == 0) {
                 mFacing = mFacing ^ 1;
                 mRotating = 1;
@@ -1064,7 +1064,7 @@ BOOL KoopaJr::AdvanceSlowToStop() {
             mVelocity.x = 0;
             mVelocity.y = 0;
             mPos.x = mPrevPos.x;
-            mUnk_1d0.RefreshTopContactWithLine();
+            mMainTileContact.RefreshTopContactWithLine();
         }
         if ((v1 & 4) != 0) {
             mVelocity.x = 0;
@@ -1293,7 +1293,7 @@ BOOL KoopaJr::AdvanceGuard() {
             mVelocity.x = 0;
             mVelocity.y = 0;
             mPos.x = mPrevPos.x;
-            mUnk_1d0.RefreshTopContactWithLine();
+            mMainTileContact.RefreshTopContactWithLine();
             if (mRotating == 0) {
                 mFacing = mFacing ^ 1;
                 mRotating = 1;
@@ -1362,7 +1362,7 @@ BOOL KoopaJr::AdvanceGuardEnd() {
             mVelocity.x = 0;
             mVelocity.y = 0;
             mPos.x = mPrevPos.x;
-            mUnk_1d0.RefreshTopContactWithLine();
+            mMainTileContact.RefreshTopContactWithLine();
             if (mRotating == 0) {
                 mFacing = mFacing ^ 1;
                 mRotating = 1;
@@ -1389,7 +1389,7 @@ BOOL KoopaJr::AdvanceGuardEnd() {
             if (v6 < 0) {
                 v6 = -v6;
             }
-            if (v6 <= 0x18 && (v5->mUnk_1d0.mContactFlags & 0x1f40) == 0) {
+            if (v6 <= 0x18 && (v5->mMainTileContact.mContactFlags & 0x1f40) == 0) {
                 SetCurrentFunc(&data_ov028_02141598);
                 mModel.mUnk_90.mUnk_04 = mModel.mUnk_90.func_0201fe88() << 12;
             }
@@ -1928,7 +1928,7 @@ s32 KoopaJr::TryInitOnCreate() {
     mUnk_58c = data_ov028_02140e84[mKind];
     mDefaultVisibilityFrame = data_ov028_02140f38[mKind];
     *mKoopaJrNsbva.mUnk_14 = mDefaultVisibilityFrame;
-    mUnk_1d0.SetBoundsFromObject(this, &data_ov028_02140ef0, 0, &data_ov028_02140efc, 0);
+    mMainTileContact.SetBoundsFromObject(this, &data_ov028_02140ef0, 0, &data_ov028_02140efc, 0);
     mCollider.SetupCollider(this, &data_ov028_02140f68, 0);
     s32 v2 = MUL_FIXED12_ROUNDED(mRotation.mAngleY, 0x800);
     mColliderOffsetX = MUL_FIXED12_ROUNDED(v2, mScale.x);

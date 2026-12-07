@@ -241,7 +241,7 @@ void Gorem::RemoveHeadOnRequest() {
     }
     if (mPlayerContactTimer != 0) {
         SlotPlayer *v1 = GetObjectBySlot(gCurrentSlot);
-        if ((v1->mUnk_1d0.mContactFlags & 0xe000) != 0) {
+        if ((v1->mMainTileContact.mContactFlags & 0xe000) != 0) {
             if (mVelocity.y > 0) {
                 mVelocity.y = -0x2000;
             }
@@ -389,7 +389,7 @@ BOOL Gorem::IsPlayerContactRecent() {
 }
 
 BOOL Gorem::TryBoostOnContact(s32 applyBoost) {
-    if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+    if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
         if ((s32) data_02088b94[2] > 0) {
             if (applyBoost != 0) {
                 Unk02178464Fn *entry = mCurrentFuncEntry;
@@ -487,16 +487,16 @@ BOOL Gorem::AdvanceUntilPlayerNear() {
         ApproachTargetVelocityX();
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+        if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
             CreateLandingEmitterIfAirborne();
         }
-        if ((mUnk_1d0.mContactFlags & 0x1f40) != 0 && mNearSwitchTimer == 0) {
+        if ((mMainTileContact.mContactFlags & 0x1f40) != 0 && mNearSwitchTimer == 0) {
             if (IsPlayerNear(0x50000, 0x60000) != 0) {
                 SetCurrentFunc(&gWhilePlayerNearFuncEntry);
             }
         }
-        if (mUnk_1d0.RefreshSideContactFlags(0, 0) != 0) {
+        if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
             mVelocity.x = 0;
         }
         StartMoveAwayFromPlayerOnContact();
@@ -515,16 +515,16 @@ BOOL Gorem::AdvanceWhilePlayerNear() {
         ApproachTargetVelocityX();
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+        if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
             CreateLandingEmitterIfAirborne();
         }
-        if ((mUnk_1d0.mContactFlags & 0x1f40) != 0 && mPlayerContactTimer == 0) {
+        if ((mMainTileContact.mContactFlags & 0x1f40) != 0 && mPlayerContactTimer == 0) {
             if (TryBoostOnContact(0) != 0) {
                 SetCurrentFunc(&gCrouchThenLeapFuncEntry);
             }
         }
-        if (mUnk_1d0.RefreshSideContactFlags(0, 0) != 0) {
+        if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
             mVelocity.x = 0;
         }
         if (IsPlayerNear(0x50000, 0x60000) == 0) {
@@ -566,15 +566,15 @@ BOOL Gorem::AdvanceCrouchThenLeap() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         u8 airborneAtLanding = 0;
-        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+        if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
             airborneAtLanding = mAirborne;
             CreateLandingEmitterIfAirborne();
         }
-        if (mUnk_1d0.RefreshSideContactFlags(0, 0) != 0) {
+        if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
             mVelocity.x = 0;
         }
-        if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
             TryBoostOnContact(1);
             if (mModel.mUnk_90.func_0201fe34() != 0) {
                 mColliderBox.mFlags = 0;
@@ -619,7 +619,7 @@ BOOL Gorem::AdvanceLeap() {
     } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+        if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.x = 0;
             mVelocity.y = 0;
             SetCurrentFunc(&gLandAnimationFuncEntry);
@@ -628,7 +628,7 @@ BOOL Gorem::AdvanceLeap() {
                 mUnk_5a4.mUnk_4e &= ~0x2000;
             }
         }
-        if (mUnk_1d0.RefreshSideContactFlags(0, 0) != 0) {
+        if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
             mVelocity.x = 0;
         }
         AdvanceRotationIfRotating();
@@ -646,10 +646,10 @@ BOOL Gorem::AdvanceLandAnimation() {
     } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+        if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
             if (mModel.mUnk_90.func_0201fe34() != 0) {
                 if (mPlayerContactTimer != 0) {
                     SetCurrentFunc(&gHoldThenMatchFacingFuncEntry);
@@ -675,11 +675,11 @@ BOOL Gorem::AdvanceHoldThenMatchFacing() {
     } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+        if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
             CreateLandingEmitterIfAirborne();
         }
-        if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
             if (mHoldTimer != 0) {
                 mHoldTimer--;
             }
@@ -713,17 +713,17 @@ BOOL Gorem::AdvanceStride() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         BOOL blocked = FALSE;
-        if (mUnk_1d0.RefreshTopContactWithLine() == 0) {
+        if (mMainTileContact.RefreshTopContactWithLine() == 0) {
             blocked = TRUE;
             mPos.x = mPrevPos.x;
         } else {
             mVelocity.y = 0;
             CreateLandingEmitterIfAirborne();
         }
-        if (mUnk_1d0.RefreshSideContactFlags(0, 0) != 0) {
+        if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
             blocked = TRUE;
         }
-        if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
             if (mStrideTimer != 0) {
                 mStrideTimer--;
             }
@@ -767,11 +767,11 @@ BOOL Gorem::AdvanceFlipFacingAndRotate() {
     } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+        if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
             CreateLandingEmitterIfAirborne();
         }
-        if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
             if (AdvanceRotationToLimit(data_ov000_020c4ec8, data_ov000_020c4ed0) != 0) {
                 SetCurrentFunc(&gStrideFuncEntry);
                 mStrideTimer = ((func_ov000_0209a0e8() >> 16) & 0x1f) + 0x30;
@@ -791,11 +791,11 @@ BOOL Gorem::AdvanceRotateToZero() {
     } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+        if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
             CreateLandingEmitterIfAirborne();
         }
-        if (func_020433f8(&mRotation.mAngleY, 0, 0x400) != 0 && (mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+        if (func_020433f8(&mRotation.mAngleY, 0, 0x400) != 0 && (mMainTileContact.mContactFlags & 0x1f40) != 0) {
             SetCurrentFunc(&gReverseAnimationFuncEntry);
         }
         RefreshHeadBoundsFromNode();
@@ -826,11 +826,11 @@ BOOL Gorem::AdvanceReverseAnimation() {
         }
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+        if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
             CreateLandingEmitterIfAirborne();
         }
-        if (mModel.mUnk_90.func_0201fe34() != 0 && (mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+        if (mModel.mUnk_90.func_0201fe34() != 0 && (mMainTileContact.mContactFlags & 0x1f40) != 0) {
             Unk02178464Fn *entry = mCurrentFuncEntry;
             BOOL isReverseEntry = entry == &gReverseAnimationFuncEntry;
             if (isReverseEntry) {
@@ -860,7 +860,7 @@ BOOL Gorem::AdvanceHoldAfterHeadRemoved() {
     } else {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+        if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
         if (mHoldTimer != 0) {
@@ -949,8 +949,8 @@ s32 Gorem::TryInitOnCreate() {
     s32 v4 = mHeadsRemaining << 12;
     mUnk_6b4.mSecond = (s32) (((s64) v4 * 0x10000 + 0x800) >> 12) + 0xc000;
     mUnk_6b4.mThird = 0xc000;
-    mUnk_1d0.SetBoundsFromObject(this, (const TileBoundsRecord *) data_ov069_021781ec, 0,
-                                 (TileBoundsRecord *) &mUnk_6b4, 0);
+    mMainTileContact.SetBoundsFromObject(this, (const TileBoundsRecord *) data_ov069_021781ec, 0,
+                                         (TileBoundsRecord *) &mUnk_6b4, 0);
     mCollider.SetupCollider(this, &data_ov069_02178230, 0);
     mCollider.AddToColliderList();
     mColliderBox.mFlags = 0;

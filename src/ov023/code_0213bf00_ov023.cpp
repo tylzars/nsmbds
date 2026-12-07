@@ -153,7 +153,7 @@ BOOL Sanbo::func_ov023_0213d53c(s32 a) {
                 mPos.z = v1.z;
             }
         }
-        if (mUnk_1d0.RefreshTopContactWithLine()) {
+        if (mMainTileContact.RefreshTopContactWithLine()) {
             Vector v3;
             for (i = mUnk_ff9 - 1; i > 0; i--) {
                 if (!(mUnk_ff0 & (1 << i)) && !(mUnk_ff4 & (1 << i))) {
@@ -172,7 +172,7 @@ BOOL Sanbo::func_ov023_0213d53c(s32 a) {
             mFacing = mFacing ^ 1;
             mVelocity.x = -mVelocity.x;
         }
-        if (mUnk_1d0.RefreshSideContactFlags(0, 0) != 0) {
+        if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
             mFacing = mFacing ^ 1;
             mVelocity.x = -mVelocity.x;
         }
@@ -204,7 +204,7 @@ s32 Sanbo::TryInitOnCreate() {
     mTargetVelocity.z = 0;
     mFacing = func_ov000_0209acd4(this, &mPos);
     mVelocity.x = data_ov023_0213eb14[mUnk_ff9 - 1][mFacing];
-    mUnk_1d0.SetBoundsFromObject(this, &data_ov023_0213eae0, 0, &data_ov023_0213eaec, 0);
+    mMainTileContact.SetBoundsFromObject(this, &data_ov023_0213eae0, 0, &data_ov023_0213eaec, 0);
     for (s32 i = 0; i < mUnk_ff9; i++) {
         s32 a = mUnk_ff9 - 1 - i << 16;
         mUnk_904[i].x = 0;
@@ -261,7 +261,7 @@ void Sanbo::func_ov023_0213d0b8() {
             mUnk_ffc[i].mY = mVelocity.y + data_ov023_0213eb38[i][1];
         }
     }
-    mUnk_1d0.mContactFlags = 0;
+    mMainTileContact.mContactFlags = 0;
     mBehaviorState = 3;
     StartSoundId(0x178, &mPos);
     mPos.z = 0x180000;

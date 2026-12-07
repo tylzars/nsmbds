@@ -53,8 +53,8 @@ void UnkStruct_02188984::func_ov097_021872d0() {
                         s32 v5 = v1->mUnk_18->mFirst;
                         if (mUnk_49c[0].TryStart(v5 + 0x3000 - mPos.x, v4)) {
                             mUnk_3f4.mFirst = v5 + 0x3000 - mPos.x;
-                            mUnk_1d0.SetBoundsFromObject(this, 0, &mUnk_3f4, 0, 0);
-                            mUnk_1d0.mOwnerSlot = v4;
+                            mMainTileContact.SetBoundsFromObject(this, 0, &mUnk_3f4, 0, 0);
+                            mMainTileContact.mOwnerSlot = v4;
                             mOwnerSlot = v4;
                         }
                     }
@@ -149,7 +149,7 @@ BOOL UnkStruct_02188984::AdvanceNormalState() {
     for (; v1 < v2; v1++) {
         BOOL v3 = func_ov097_02186c40_inline(v1);
         if (!v3) {
-            mUnk_1d0.RefreshContactFlags(0);
+            mMainTileContact.RefreshContactFlags(0);
         }
         v1->AdvanceHandler();
     }

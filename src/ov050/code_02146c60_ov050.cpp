@@ -579,7 +579,7 @@ s32 UnkStruct_021483c4::TryInitOnCreate() {
     mCenterOffset.z = 0;
     mCollider.SetupCollider(this, &data_ov050_0214830c, 0);
     mCollider.AddToColliderList();
-    mUnk_1d0.SetBoundsFromObject(this, &data_ov050_021482bc, 0, 0, 0);
+    mMainTileContact.SetBoundsFromObject(this, &data_ov050_021482bc, 0, 0, 0);
     mUnk_4c5 = 0;
     mUnk_4c2 = 0;
     mUnk_4c0 = 0;

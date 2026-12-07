@@ -251,7 +251,7 @@ BOOL UnkStruct_02146884::func_ov040_02144170() {
                 mUnk_548 = KeepOrCreateSecondEmitterEntry(mUnk_548, 32, mPos, 0, 0, 0, 0);
                 mUnk_54c = KeepOrCreateSecondEmitterEntry(mUnk_54c, 33, mPos, 0, 0, 0, 0);
                 AdvancePositionByAngle();
-                if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+                if (mMainTileContact.RefreshTopContactWithLine() != 0) {
                     mUnk_3f4.StartAnimation(8, 0x40000000, 0x1000, 0);
                     mVelocity.y = 0;
                     mUnk_562 = 5;
@@ -425,7 +425,7 @@ s32 UnkStruct_02146884::TryInitOnCreate() {
     mUnk_568 = 0;
     mUnk_3e6 = 1;
     mPendingReactions = 1;
-    mUnk_1d0.SetBoundsFromObject(this, &data_ov040_021464a4, 0, 0, 0);
+    mMainTileContact.SetBoundsFromObject(this, &data_ov040_021464a4, 0, 0, 0);
     if (data_02088bdc.mUnk_20 == 1 || data_02088bdc.mUnk_20 == 4) {
         if (func_020129b0() == 0) {
             if ((mUnk_08 & 1) != 0) {

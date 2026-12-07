@@ -238,7 +238,7 @@ SlotPlayerState::SlotPlayerState() {
     s8 v = mUnk_08 & 0xf;
     SetOwnerSlot(v);
     mUnk_7b4 = v;
-    mUnk_1d0.mOwnerSlot = v;
+    mMainTileContact.mOwnerSlot = v;
     mPaused = 0;
 }
 
@@ -576,13 +576,13 @@ BOOL SlotPlayerState::TryAddPosX(s32 delta, ...) {
         if (delta < 0) {
             if (!(mContactFlags & 0x400)) {
                 mPos.x += delta;
-                mUnk_1d0.RefreshSideContactFlags((u32 *) &delta, 0);
+                mMainTileContact.RefreshSideContactFlags((u32 *) &delta, 0);
                 return 1;
             }
         } else if (delta > 0) {
             if (!(mContactFlags & 0x800)) {
                 mPos.x += delta;
-                mUnk_1d0.RefreshSideContactFlags((u32 *) &delta, 0);
+                mMainTileContact.RefreshSideContactFlags((u32 *) &delta, 0);
                 return 1;
             }
         }

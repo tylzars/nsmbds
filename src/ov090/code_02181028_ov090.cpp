@@ -248,7 +248,7 @@ s32 UnkStruct_0218509c::func_ov090_02181ad8() {
         while (v3 != 0) {
             ReactiveObject *v4 = v3->mOwner;
             if (v4->mGroup == 1) {
-                if ((v4)->mUnk_1d0.mContactFlags & 8000) {
+                if ((v4)->mMainTileContact.mContactFlags & 8000) {
                     return 1;
                 }
                 return 2;

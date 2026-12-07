@@ -163,7 +163,7 @@ u32 Karon::func_ov024_0213d1e8() {
         mVelocity.y = 0;
         v1 |= 1;
     }
-    if (mUnk_1d0.RefreshContactFlags(0) != 0) {
+    if (mMainTileContact.RefreshContactFlags(0) != 0) {
         v1 |= 2;
     }
     s32 a = 0;
@@ -173,10 +173,10 @@ u32 Karon::func_ov024_0213d1e8() {
     } else {
         b = -1;
     }
-    if (mUnk_1d0.RefreshSideContactFlags((u32 *) &a, 0) != 0) {
+    if (mMainTileContact.RefreshSideContactFlags((u32 *) &a, 0) != 0) {
         v1 |= 4;
     }
-    mUnk_1d0.RefreshSideContactFlags((u32 *) &b, 0);
+    mMainTileContact.RefreshSideContactFlags((u32 *) &b, 0);
     return v1;
 }
 
@@ -206,7 +206,7 @@ BOOL Karon::func_ov024_0213d070() {
                 mVelocity.x = mUnk_6a8;
             } else {
                 mPos.x = mPrevPos.x;
-                mUnk_1d0.RefreshTopContactWithLine();
+                mMainTileContact.RefreshTopContactWithLine();
                 SetCurrentFunc(&data_ov024_0213fa80);
             }
             mUnk_6b4 = 0;
@@ -351,7 +351,7 @@ BOOL Karon::func_ov024_0213cb80() {
         mAlwaysInView = 1;
         mUnk_6be = 1;
         mCollider.mUnk_14.mSecondCategoryMask = mCollider.mUnk_14.mSecondCategoryMask & ~0x400;
-        mCollider.mUnk_14.mUnk_16 = mCollider.mUnk_14.mUnk_16 | 0x8000;
+        mCollider.mUnk_14.mFlags = mCollider.mUnk_14.mFlags | 0x8000;
     } else if (v1 != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -402,7 +402,7 @@ BOOL Karon::func_ov024_0213c710() {
     } else if (v1 == -1) {
         mUnk_6ae = 0;
         mCollider.mUnk_14.mSecondCategoryMask = mCollider.mUnk_14.mSecondCategoryMask | 0x400;
-        mCollider.mUnk_14.mUnk_16 = mCollider.mUnk_14.mUnk_16 & ~0x8000;
+        mCollider.mUnk_14.mFlags = mCollider.mUnk_14.mFlags & ~0x8000;
     } else {
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -559,7 +559,7 @@ s32 Karon::TryInitOnCreate() {
         mScale.y = 0x1e00;
         mScale.z = 0x1e00;
         mCollider.SetupCollider(this, &data_ov024_0213f178, 0);
-        mUnk_1d0.SetBoundsFromObject(this, &data_ov024_0213f0fc, 0, &data_ov024_0213f108, 0);
+        mMainTileContact.SetBoundsFromObject(this, &data_ov024_0213f0fc, 0, &data_ov024_0213f108, 0);
         mUnk_6a4 = 0x8000;
         mUnk_6ba = 0;
         mCenterOffset.x = 0;
@@ -578,7 +578,7 @@ s32 Karon::TryInitOnCreate() {
         mScale.y = 0x3000;
         mScale.z = 0x3000;
         mCollider.SetupCollider(this, &data_ov024_0213f15c, 0);
-        mUnk_1d0.SetBoundsFromObject(this, &data_ov024_0213f0fc, 0, &data_ov024_0213f114, 0);
+        mMainTileContact.SetBoundsFromObject(this, &data_ov024_0213f0fc, 0, &data_ov024_0213f114, 0);
         mUnk_6a4 = 0xa000;
         mUnk_6ba = 1;
         mCenterOffset.x = 0;
@@ -591,7 +591,7 @@ s32 Karon::TryInitOnCreate() {
         mViewBoundsSize.mX = 0x30;
         mViewBoundsSize.mY = 0x40;
     }
-    mUnk_1d0.mPrevPos.mX = mPos.x;
+    mMainTileContact.mPrevPos.mX = mPos.x;
     mCollider.AddToColliderList();
     mUnk_564.SetBoundsFromPointers(&mUnk_650, &mUnk_660, &mOwnerSlot, &data_ov024_0213f120, &data_ov024_0213f12c,
                                    &data_ov024_0213f138, 0);

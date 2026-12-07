@@ -85,7 +85,7 @@ s32 UnkStruct_0217f770::TryInitOnCreate() {
     mUnk_45c.mSecondCategory = v3->mSecondCategory;
     mUnk_45c.mCategoryMask = v3->mCategoryMask;
     mUnk_45c.mSecondCategoryMask = v3->mSecondCategoryMask;
-    mUnk_45c.mUnk_16 = v3->mUnk_16;
+    mUnk_45c.mFlags = v3->mFlags;
     mUnk_45c.mContactCallback = v3->mContactCallback;
     mCollider.SetupCollider(this, &mUnk_45c, 0);
     mCollider.AddToColliderList();

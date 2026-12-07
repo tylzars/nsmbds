@@ -233,8 +233,8 @@ BOOL Kabochan::func_ov071_0217892c(s32 a) {
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        u32 v1 = mUnk_1d0.RefreshTopContactWithLine();
-        u32 v2 = mUnk_1d0.RefreshSideContactFlags((u32 *) &mVelocity.x, 0);
+        u32 v1 = mMainTileContact.RefreshTopContactWithLine();
+        u32 v2 = mMainTileContact.RefreshSideContactFlags((u32 *) &mVelocity.x, 0);
         if (v1 != 0) {
             mVelocity.y = 0;
         }
@@ -260,7 +260,7 @@ BOOL Kabochan::func_ov071_02178824(s32 a) {
         AdvanceVelocityY();
         Vector v1(0, mVelocity.y, 0);
         AddPosVector(&v1);
-        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+        if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
         mKabochanNsbmdAndNsbca.mUnk_90.func_0201feb8();
@@ -297,7 +297,7 @@ s32 Kabochan::TryInitOnCreate() {
     mUnk_4ca = 0;
     mUnk_4cc = 0x1000;
     mUnk_4d0 = 0x120;
-    mUnk_1d0.SetBoundsFromObject(this, &data_ov071_021792b0, &data_ov071_021792bc, &data_ov071_021792c8, 0);
+    mMainTileContact.SetBoundsFromObject(this, &data_ov071_021792b0, &data_ov071_021792bc, &data_ov071_021792c8, 0);
     mCollider.SetupCollider(this, &data_ov071_021792d4, 0);
     mCollider.AddToColliderList();
     mCenterOffset.x = 0;

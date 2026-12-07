@@ -101,7 +101,7 @@ BOOL UnkStruct_02184dcc::func_ov090_0217ff28() {
             ApproachTargetVelocityX();
             AdvancePositionByAngle();
             mUnk_6c8.x = mPos.x;
-            if (mUnk_1d0.RefreshSideContactFlags(0, 0) != 0) {
+            if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
                 mFacing = mFacing ^ 1;
                 mTargetVelocity.x = mUnk_778[mFacing];
                 mVelocity.x = -mVelocity.x;
@@ -181,7 +181,7 @@ s32 UnkStruct_02184dcc::TryInitOnCreate() {
             mTargetVelocity.y = 0;
             mTargetVelocity.z = 0;
         }
-        mUnk_1d0.SetBoundsFromObject(this, 0, 0, &data_ov090_02184bd0, 0);
+        mMainTileContact.SetBoundsFromObject(this, 0, 0, &data_ov090_02184bd0, 0);
         SetCurrentFunc(&gDefaultFuncEntryOv090);
         mPendingReactions = 1;
         return TRUE;

@@ -278,7 +278,7 @@ void ContentObject::AdvanceEndTimerAndToggle() {
 }
 
 void ContentObject::BoostVelocityOnContact() {
-    if ((mUnk_1d0.mContactFlags & 0x1f40) == 0) {
+    if ((mMainTileContact.mContactFlags & 0x1f40) == 0) {
         return;
     }
     if ((s32) data_02088b94[2] > 0) {
@@ -589,7 +589,7 @@ void ContentObject::AdvanceDropUntilContact() {
         return;
     }
     if (mDropStep == 1) {
-        u32 contactBits = mUnk_1d0.RefreshTopContactWithLine();
+        u32 contactBits = mMainTileContact.RefreshTopContactWithLine();
         if (this->RefreshFallSlowdown(&mPos, -0x280) == 0) {
             mTargetVelocity.y = -0x8000;
         }
@@ -612,7 +612,7 @@ void ContentObject::AdvanceDropUntilContact() {
         return;
     }
     if (mDropStep == 2) {
-        u32 contactBits = mUnk_1d0.RefreshTopContactWithLine();
+        u32 contactBits = mMainTileContact.RefreshTopContactWithLine();
         if (this->RefreshFallSlowdown(&mPos, -0x280) == 0) {
             mTargetVelocity.y = -0x8000;
         }
@@ -629,7 +629,7 @@ void ContentObject::AdvanceDropUntilContact() {
         }
         return;
     }
-    if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+    if (mMainTileContact.RefreshTopContactWithLine() != 0) {
         mVelocity.y = 0;
         mVerticalAcceleration = -0x300;
         StartEndTimerWhenTwoSlots();
@@ -671,8 +671,8 @@ BOOL ContentObject::AdvanceDropInFromAbove() {
         mUnk_530.mFlags = 0xc0000400;
         mUnk_530.mFirst = 0;
         mUnk_530.mSecond = 0;
-        mUnk_1d0.SetBoundsFromObject(this, &mUnk_530, &data_ov010_02121508, &data_ov010_0212152c, 0);
-        mUnk_1d0.mPrevPos.mX = mPos.x;
+        mMainTileContact.SetBoundsFromObject(this, &mUnk_530, &data_ov010_02121508, &data_ov010_0212152c, 0);
+        mMainTileContact.mPrevPos.mX = mPos.x;
     } else {
         if (mIntroStep == 0) {
             if (mViewRelative == 0) {
@@ -768,7 +768,7 @@ BOOL ContentObject::AdvanceFallAndStay() {
             if (contactBits & 2) {
                 mVelocity.y = -0x1000;
             }
-            func_ov000_0209c820(-0x300);
+            RefreshFallSlowdownAndAddRipple(-0x300);
             if (IsPushedIntoSurface() != 0) {
                 CreateEmittersSoundAndRequestEnd();
                 return 1;
@@ -830,7 +830,7 @@ BOOL ContentObject::AdvanceRun() {
             if (contactBits & 2) {
                 mVelocity.y = -0x1000;
             }
-            func_ov000_0209c820(-0x300);
+            RefreshFallSlowdownAndAddRipple(-0x300);
             if (IsPushedIntoSurface() != 0) {
                 CreateEmittersSoundAndRequestEnd();
                 return 1;
@@ -891,7 +891,7 @@ BOOL ContentObject::AdvanceRunAndJump() {
             mVelocity.x = gRunSpeedByFacing[mFacing];
             mVelocity.y = 0x4000;
         }
-        this->func_ov000_0209c820(-0x300);
+        this->RefreshFallSlowdownAndAddRipple(-0x300);
         mHandlerFuncStep++;
     } else {
         this->AdvanceVelocityY();
@@ -913,7 +913,7 @@ BOOL ContentObject::AdvanceRunAndJump() {
             mFacing ^= 1;
             mVelocity.x = -mVelocity.x;
         }
-        this->func_ov000_0209c820(-0x300);
+        this->RefreshFallSlowdownAndAddRipple(-0x300);
         if (this->IsPushedIntoSurface() != 0) {
             CreateEmittersSoundAndRequestEnd();
             return 1;
@@ -932,8 +932,8 @@ BOOL ContentObject::AdvanceRunAndJump() {
 
 BOOL ContentObject::AdvanceRunAfterAnimation() {
     if (mHandlerFuncStep == 0) {
-        mUnk_1d0.SetBoundsFromObject(this, &data_ov010_021214fc, &data_ov010_02121520, &data_ov010_0212153c, 0);
-        mUnk_1d0.mPrevPos.mX = mPos.x;
+        mMainTileContact.SetBoundsFromObject(this, &data_ov010_021214fc, &data_ov010_02121520, &data_ov010_0212153c, 0);
+        mMainTileContact.mPrevPos.mX = mPos.x;
         if (mLandingStep != 0) {
             mVelocity.x = 0;
             mVelocity.y = 0;
@@ -941,7 +941,7 @@ BOOL ContentObject::AdvanceRunAfterAnimation() {
             mVelocity.x = gRunSpeedByFacing[mFacing];
             mVelocity.y = 0x2000;
         }
-        this->func_ov000_0209c820(-0x300);
+        this->RefreshFallSlowdownAndAddRipple(-0x300);
         mIntroStep = 0;
         mHandlerFuncStep++;
         mModelAndAnimation.StartAnimation(0, 0x40000000, 0x1000, 0);
@@ -992,7 +992,7 @@ BOOL ContentObject::AdvanceRunAfterAnimation() {
                 mFacing ^= 1;
                 mVelocity.x = -mVelocity.x;
             }
-            this->func_ov000_0209c820(-0x300);
+            this->RefreshFallSlowdownAndAddRipple(-0x300);
             if (TryGiveToPlayer() == 0) {
                 EndIfCenterInTile();
             }
@@ -1009,7 +1009,7 @@ BOOL ContentObject::AdvanceLaunch() {
     } else {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        func_ov000_0209c820(-0x300);
+        RefreshFallSlowdownAndAddRipple(-0x300);
         AdvancePulseScale();
         if (mUnk_5ae != 0) {
             mUnk_5ae--;
@@ -1032,7 +1032,7 @@ BOOL ContentObject::func_ov010_020d34cc() {
     } else {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        func_ov000_0209c820(-0x300);
+        RefreshFallSlowdownAndAddRipple(-0x300);
         AdvancePulseScale();
         if (mUnk_5ae != 0) {
             mUnk_5ae--;
@@ -1061,8 +1061,8 @@ BOOL ContentObject::AdvanceFallFromCreation() {
         mUnk_530.mFlags = 0xc0000400;
         mUnk_530.mFirst = 0;
         mUnk_530.mSecond = 0;
-        mUnk_1d0.SetBoundsFromObject(this, &mUnk_530, &data_ov010_02121508, &data_ov010_0212152c, 0);
-        mUnk_1d0.mPrevPos.mX = mPos.x;
+        mMainTileContact.SetBoundsFromObject(this, &mUnk_530, &data_ov010_02121508, &data_ov010_0212152c, 0);
+        mMainTileContact.mPrevPos.mX = mPos.x;
     } else {
         if (mUnk_5ae == 0) {
             TryGiveToPlayer();
@@ -1100,7 +1100,7 @@ BOOL ContentObject::AdvanceRiseAndAddCoin() {
             mTargetVelocity.y = -0x8000;
             mTargetVelocity.z = 0;
         }
-        this->func_ov000_0209c820(-0x300);
+        this->RefreshFallSlowdownAndAddRipple(-0x300);
         mDrawFlags = ComputeDrawFlags();
         mFallSlowed = 0;
         if (mDirection == 3) {
@@ -1201,7 +1201,7 @@ BOOL ContentObject::AdvanceGrowTileTrail() {
                 mTargetPosY = rowBase - 0x10000;
                 mModelVisible = 0;
                 mDrawFlags = 0x10;
-                if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+                if (mMainTileContact.RefreshTopContactWithLine() != 0) {
                     CreateEmittersAtOffsetY(1);
                     this->RequestEnd();
                 }
@@ -1229,7 +1229,7 @@ BOOL ContentObject::AdvanceGrowTileTrail() {
                 mModelVisible = 0;
                 mDrawFlags = 0x10;
             }
-            if (mUnk_1d0.RefreshContactFlags(0) != 0) {
+            if (mMainTileContact.RefreshContactFlags(0) != 0) {
                 CreateEmittersAtOffsetY(0);
                 this->RequestEnd();
             }
@@ -1265,8 +1265,8 @@ void ContentObject::StartFlungKind() {
     CreateEmitterAt(0x76, &emitterPos);
     CreateEmitterAt(0x77, &emitterPos);
     CreateEmitterAt(0x78, &emitterPos);
-    mUnk_1d0.SetBoundsFromObject(this, &data_ov010_021214fc, &data_ov010_02121514, &data_ov010_0212152c, 0);
-    mUnk_1d0.mPrevPos.mX = mPos.x;
+    mMainTileContact.SetBoundsFromObject(this, &data_ov010_021214fc, &data_ov010_02121514, &data_ov010_0212152c, 0);
+    mMainTileContact.mPrevPos.mX = mPos.x;
     mKind = 6;
     mMode = 7;
     mScale.x = 0x1000;
@@ -1593,8 +1593,8 @@ void ContentObject::InitChildKind() {
     }
     mScaleStep = 0;
     mMode = 7;
-    mUnk_1d0.SetBoundsFromObject(this, &data_ov010_021214fc, &data_ov010_02121514, &data_ov010_0212152c, 0);
-    mUnk_1d0.mPrevPos.mX = mPos.x;
+    mMainTileContact.SetBoundsFromObject(this, &data_ov010_021214fc, &data_ov010_02121514, &data_ov010_0212152c, 0);
+    mMainTileContact.mPrevPos.mX = mPos.x;
     ResetMotionAndSetHandlerFuncByKind();
     mCollider.AddToColliderList();
     mStartKind = 4;
@@ -1696,11 +1696,11 @@ BOOL ContentObject::TryInitOnCreate() {
     mPendingReactions &= ~6;
     v6 = initWord & 0x80;
     if (mMode == 10 || mMode == 18) {
-        mUnk_1d0.SetBoundsFromObject(this, &data_ov010_021214fc, &data_ov010_02121508, &data_ov010_0212152c, 0);
+        mMainTileContact.SetBoundsFromObject(this, &data_ov010_021214fc, &data_ov010_02121508, &data_ov010_0212152c, 0);
     } else {
-        mUnk_1d0.SetBoundsFromObject(this, &data_ov010_021214fc, &data_ov010_02121514, &data_ov010_0212152c, 0);
+        mMainTileContact.SetBoundsFromObject(this, &data_ov010_021214fc, &data_ov010_02121514, &data_ov010_0212152c, 0);
     }
-    mUnk_1d0.mPrevPos.mX = mPos.x;
+    mMainTileContact.mPrevPos.mX = mPos.x;
     if (mMode == 0) {
         s8 v2 = GetObjectBySlot(mSlotIndex)->mPower;
         if (v2 == 1 || v2 == 5 || v2 == 2) {
@@ -1804,8 +1804,8 @@ BOOL ContentObject::TryInitOnCreate() {
         mBoundsOffset.mY = 0x20;
         mViewBoundsSize.mX = 0x40;
         mViewBoundsSize.mY = 0x40;
-        mUnk_1d0.SetBoundsFromObject(this, &data_ov010_021214fc, &data_ov010_02121520, &data_ov010_0212153c, 0);
-        mUnk_1d0.mPrevPos.mX = mPos.x;
+        mMainTileContact.SetBoundsFromObject(this, &data_ov010_021214fc, &data_ov010_02121520, &data_ov010_0212153c, 0);
+        mMainTileContact.mPrevPos.mX = mPos.x;
         if (v7 == 3) {
             mLandingStep = 1;
         }

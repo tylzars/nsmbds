@@ -817,7 +817,7 @@ BOOL KoopaNew::IsStompContact(Collider *collider, s32 c) {
     if ((u16) (collider->mUnk_a0 & 1) == 0) {
         return 0;
     }
-    return func_ov000_0209a4f0(collider, func_ov000_020a3d68(collider), c) != 0;
+    return IsWithinStompReach(collider, func_ov000_020a3d68(collider), c) != 0;
 }
 
 void KoopaNew::StartDefeatFromContact(SlotPlayer *slotObject) {

@@ -123,8 +123,8 @@ BOOL NetNokonoko::func_ov034_02142c54(s32 a) {
         if (v1 < 0x8000) {
             mUnk_4ac = mUnk_4ac + (mPos.x - mPrevPos.x);
         }
-        mUnk_1d0.RefreshSideContactFlags(0, 0);
-        if ((mUnk_1d0.mContactFlags & (0x15 << mFacing)) != 0) {
+        mMainTileContact.RefreshSideContactFlags(0, 0);
+        if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
             mUnk_4ac = 0;
             mFacing = mFacing ^ 1;
             mVelocity.x = -mVelocity.x;
@@ -161,7 +161,7 @@ BOOL NetNokonoko::func_ov034_02142aa0(s32 a) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         AdvancePosByVelocity();
-        if (mUnk_1d0.RefreshContactFlags(0) != 0) {
+        if (mMainTileContact.RefreshContactFlags(0) != 0) {
             mFacing = mFacing ^ 1;
             mPos.y = mPrevPos.y;
             mVelocity.y = -mVelocity.y;
@@ -287,10 +287,10 @@ s32 NetNokonoko::TryInitOnCreate() {
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x8000;
     mCenterOffset.z = 0;
-    mUnk_1d0.SetBoundsFromObject(this, &data_ov034_02144f74, &data_ov034_02144f68, &data_ov034_02144f5c, 0);
+    mMainTileContact.SetBoundsFromObject(this, &data_ov034_02144f74, &data_ov034_02144f68, &data_ov034_02144f5c, 0);
     mCollider.SetupCollider(this, &data_ov034_02144f80, 0);
     mCollider.AddToColliderList();
-    mUnk_3ec = 4;
+    mStompReachIndex = 4;
     mUnk_4ac = 0x10000;
     mUnk_4b4 = (mUnk_08 & 0x10) >> 4;
     mDepthIndex = (mUnk_08 & 0x100) >> 8;

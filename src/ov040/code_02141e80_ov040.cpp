@@ -125,7 +125,7 @@ BOOL UnkStruct_02146734::func_ov040_02143634() {
         }
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+        if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
         s32 b;
@@ -138,7 +138,7 @@ BOOL UnkStruct_02146734::func_ov040_02143634() {
         if (d < data_ov040_02146480[mUnk_524]) {
             r->mUnk_77c |= 0x80;
             r->mMoveSpeed = 0;
-            if ((r->mUnk_1d0.mContactFlags & 8000) != 0) {
+            if ((r->mMainTileContact.mContactFlags & 8000) != 0) {
                 r->func_ov010_0211f34c(1);
                 data_ov000_020ca880 |= 1;
                 StopSeqAndClearRequest(30);
@@ -175,7 +175,7 @@ BOOL UnkStruct_02146734::func_ov040_02143550() {
             mModel.mUnk_90.func_0201feb8();
             AdvanceVelocityY();
             AdvancePositionByAngle();
-            if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+            if (mMainTileContact.RefreshTopContactWithLine() != 0) {
                 if (mUnk_524 == 1) {
                     func_ov040_02142b2c();
                 }
@@ -259,7 +259,7 @@ BOOL UnkStruct_02146734::func_ov040_02143190() {
             case 2:
                 AdvanceVelocityY();
                 AdvancePositionByAngle();
-                if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+                if (mMainTileContact.RefreshTopContactWithLine() != 0) {
                     mVelocity.x = 0;
                     mVelocity.y = 0;
                     StartSoundId(55, &mPos);
@@ -709,7 +709,7 @@ s32 UnkStruct_02146734::TryInitOnCreate() {
     }
     mUnk_518 = 0;
     *mUnk_4bc.mUnk_14 = mUnk_518;
-    mUnk_1d0.SetBoundsFromObject(this, &data_ov040_02146474, 0, 0, 0);
+    mMainTileContact.SetBoundsFromObject(this, &data_ov040_02146474, 0, 0, 0);
     mEndBoundsSize.mX = 0x20;
     mEndBoundsSize.mY = 0x20;
     mBoundsOffset.mX = 0;

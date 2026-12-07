@@ -401,7 +401,7 @@ void Block::AdvanceFall() {
     }
     AdvanceVelocityY();
     AdvancePositionByAngle();
-    if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+    if (mMainTileContact.RefreshTopContactWithLine() != 0) {
         mVelocity.y = 0;
     }
 }
@@ -414,7 +414,7 @@ BOOL Block::AdvanceFallUntilContact() {
             mVerticalAcceleration = -0x300;
             mVelocity.x = 0;
             mVelocity.y = 0;
-            mUnk_1d0.SetBoundsFromObject(this, &gBlockZeroBoundsRecord, 0, 0, 0);
+            mMainTileContact.SetBoundsFromObject(this, &gBlockZeroBoundsRecord, 0, 0, 0);
         }
     } else if (step != -1) {
         u32 upsideDown = mIsUpsideDown;
@@ -423,7 +423,7 @@ BOOL Block::AdvanceFallUntilContact() {
             if (mHasGravity != 0) {
                 AdvanceVelocityY();
                 AdvancePositionByAngle();
-                if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+                if (mMainTileContact.RefreshTopContactWithLine() != 0) {
                     mVelocity.y = 0;
                 }
             }
@@ -550,7 +550,7 @@ BOOL Block::AdvanceUntilTimerEnds() {
     if (step == 0) {
         mCurrentFuncStep = step + 1;
         if (mHasGravity != 0) {
-            mUnk_1d0.SetBoundsFromObject(this, &gBlockZeroBoundsRecord, 0, 0, 0);
+            mMainTileContact.SetBoundsFromObject(this, &gBlockZeroBoundsRecord, 0, 0, 0);
         }
     } else if (step != -1) {
         AdvanceFall();
@@ -746,7 +746,7 @@ BOOL Block::AdvanceFallUntilGrounded() {
         mCurrentFuncStep = step + 1;
         mVelocity.x = 0;
         mVelocity.y = 0;
-        mUnk_1d0.SetBoundsFromObject(this, &gBlockZeroBoundsRecord, 0, 0, 0);
+        mMainTileContact.SetBoundsFromObject(this, &gBlockZeroBoundsRecord, 0, 0, 0);
     } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -755,7 +755,7 @@ BOOL Block::AdvanceFallUntilGrounded() {
         } else if (mIsUpsideDown == 1) {
             EnterActivateStateIfContact();
         }
-        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+        if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
             SetCurrentFunc(&gBlockFallUntilContactFuncEntry);
         }

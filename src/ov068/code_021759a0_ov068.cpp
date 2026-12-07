@@ -160,12 +160,12 @@ BOOL UnkStruct_02179194::func_ov068_0217731c(s32 a) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
-        mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
+        mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
         func_ov000_02099040();
-        if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
             mVelocity.y = 0;
         }
-        if ((mUnk_1d0.mContactFlags & (0x15 << mFacing)) != 0) {
+        if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
             SetCurrentFunc(func_ov068_021759a0_inline1(), 0);
             return TRUE;
         }
@@ -200,7 +200,7 @@ void UnkStruct_02179194::StartSlideFromStriker(ReactiveObject *a) {
 
 BOOL UnkStruct_02179194::AdvanceSlideState() {
     ReactiveObject::AdvanceSlideState();
-    if (mTargetVelocity.x == 0 && (mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+    if (mTargetVelocity.x == 0 && (mMainTileContact.mContactFlags & 0x1f40) != 0) {
         mVelocity.x = data_ov068_02178f78[mFacing];
         mTargetVelocity.x = mVelocity.x;
     }
@@ -228,9 +228,9 @@ BOOL UnkStruct_02179194::func_ov068_02176f04(s32 a) {
         ApproachTargetVelocityY();
         AdvancePositionByAngle();
         SlotPlayer *v4 = FindNearestSlotObject(&v2.mX, &v2.mY);
-        mUnk_1d0.RefreshContactFlags(0);
-        mUnk_1d0.RefreshSideContactFlags(0, 0);
-        if ((mUnk_1d0.mContactFlags & 0xe000) != 0) {
+        mMainTileContact.RefreshContactFlags(0);
+        mMainTileContact.RefreshSideContactFlags(0, 0);
+        if ((mMainTileContact.mContactFlags & 0xe000) != 0) {
             mUnk_57e = 1;
             mVelocity.y = 0;
         } else {
@@ -245,7 +245,7 @@ BOOL UnkStruct_02179194::func_ov068_02176f04(s32 a) {
             StartSlideFromStriker((ReactiveObject *) v4);
             return TRUE;
         }
-        if ((mUnk_1d0.mContactFlags & (0x15 << mFacing)) != 0) {
+        if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
             SetCurrentFunc(func_ov068_021759a0_inline4(), 0);
             return TRUE;
         }
@@ -265,13 +265,13 @@ void UnkStruct_02179194::StartSlide() {
     if (e != 0) {
         mUnk_558.mFlags = mUnk_558.mFlags | 0x2400000;
         mUnk_570.mFlags = mUnk_570.mFlags | 0x2400000;
-        mUnk_1d0.SetBoundsFromObject(this, &data_ov068_02178fa4, &mUnk_558, &mUnk_570, 0);
-        mUnk_1d0.mOwnerSlot = -1;
+        mMainTileContact.SetBoundsFromObject(this, &data_ov068_02178fa4, &mUnk_558, &mUnk_570, 0);
+        mMainTileContact.mOwnerSlot = -1;
     } else {
         mUnk_558.mFlags = mUnk_558.mFlags | 0x2700000;
         mUnk_570.mFlags = mUnk_570.mFlags | 0x2700000;
-        mUnk_1d0.SetBoundsFromObject(this, &data_ov000_020c1fa8, &mUnk_558, &mUnk_570, 0);
-        mUnk_1d0.mOwnerSlot = mOwnerSlot;
+        mMainTileContact.SetBoundsFromObject(this, &data_ov000_020c1fa8, &mUnk_558, &mUnk_570, 0);
+        mMainTileContact.mOwnerSlot = mOwnerSlot;
     }
     mFlags = mFlags | 1;
     if (mUnk_580 != 0) {
@@ -286,8 +286,8 @@ void UnkStruct_02179194::StopSlide() {
     mUnk_558.mFlags = mUnk_558.mFlags & ~0x2700000;
     mUnk_564.mFlags = mUnk_564.mFlags & ~0x300000;
     mUnk_570.mFlags = mUnk_570.mFlags & ~0x2700000;
-    mUnk_1d0.SetBoundsFromObject(this, &mUnk_564, &mUnk_558, &mUnk_570, 0);
-    mUnk_1d0.mOwnerSlot = -1;
+    mMainTileContact.SetBoundsFromObject(this, &mUnk_564, &mUnk_558, &mUnk_570, 0);
+    mMainTileContact.mOwnerSlot = -1;
     mUnk_3df = 0;
     SetCurrentFunc(func_ov068_021759a0_inline6(), 1);
 }
@@ -308,7 +308,7 @@ void UnkStruct_02179194::StopBeingCarried() {
 BOOL UnkStruct_02179194::AdvanceBeingCarriedState() {
     if (func_ov068_02176a84() != 0) {
         mFacing = (GetObjectBySlot(mOwnerSlot))->mFacing;
-        if (func_ov000_0209ff98() != 0) {
+        if (RefreshSideContactAndIsCenterSolid() != 0) {
             mCollider.RemoveFromColliderList();
             StartSoundId(0x70, &mPos);
             AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
@@ -331,7 +331,7 @@ void UnkStruct_02179194::StartBeingThrown() {
     mUnk_558.mFlags = mUnk_558.mFlags | 0x2700000;
     mUnk_564.mFlags = mUnk_564.mFlags | 0x300000;
     mUnk_570.mFlags = mUnk_570.mFlags | 0x2700000;
-    mUnk_1d0.mOwnerSlot = mOwnerSlot;
+    mMainTileContact.mOwnerSlot = mOwnerSlot;
     mFlags = mFlags | 1;
     if (mUnk_580 != 0) {
         mRotation.mAngleX = -0x8000;
@@ -345,7 +345,7 @@ void UnkStruct_02179194::StopBeingThrown() {
     mUnk_558.mFlags = mUnk_558.mFlags & ~0x2700000;
     mUnk_564.mFlags = mUnk_564.mFlags & ~0x300000;
     mUnk_570.mFlags = mUnk_570.mFlags & ~0x2700000;
-    mUnk_1d0.mOwnerSlot = -1;
+    mMainTileContact.mOwnerSlot = -1;
 }
 
 BOOL UnkStruct_02179194::func_ov068_02176a84() {
@@ -385,15 +385,15 @@ BOOL UnkStruct_02179194::func_ov068_02176914(s32 a) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
-        mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
+        mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
         func_ov000_02099040();
-        if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
             DecayVelocityOnGround(0x300, 0x800, 0x800);
         }
-        if ((mUnk_1d0.mContactFlags & 0xe000) != 0) {
+        if ((mMainTileContact.mContactFlags & 0xe000) != 0) {
             mVelocity.y = 0;
         }
-        if ((mUnk_1d0.mContactFlags & (0x15 << mFacing)) != 0) {
+        if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
             mFacing ^= 1;
             mVelocity.x = -mVelocity.x;
             mTargetVelocity.x = -mTargetVelocity.x;
@@ -421,15 +421,15 @@ BOOL UnkStruct_02179194::func_ov068_021767c0(s32 a) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
-        mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
+        mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
         func_ov000_02099040();
         if (mUnk_581 == 0) {
-            if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+            if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
                 mVelocity.y = 0;
             }
             v3 = data_ov000_020c4ec8[mFacing];
         } else {
-            if ((mUnk_1d0.mContactFlags & 0xe000) != 0) {
+            if ((mMainTileContact.mContactFlags & 0xe000) != 0) {
                 mVelocity.y = 0;
             }
             v3 = data_ov068_02178f74[mFacing];
@@ -462,7 +462,7 @@ s32 UnkStruct_02179194::TryInitOnCreate() {
     if (func_v13(0x80, data_0208b720) == 0) {
         return FALSE;
     }
-    mUnk_2bc = 1;
+    mCarryKind = 1;
     mThrowKind = 1;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
@@ -483,8 +483,8 @@ s32 UnkStruct_02179194::TryInitOnCreate() {
     mUnk_558 = data_ov068_02178f80;
     mUnk_564 = data_ov068_02178f8c;
     mUnk_570 = data_ov068_02178f98;
-    mUnk_1d0.SetBoundsFromObject(this, &mUnk_564, &mUnk_558, &mUnk_570, 0);
-    mUnk_1d0.mPrevPos.mX = mPos.x;
+    mMainTileContact.SetBoundsFromObject(this, &mUnk_564, &mUnk_558, &mUnk_570, 0);
+    mMainTileContact.mPrevPos.mX = mPos.x;
     mUnk_53c = data_ov068_02178fb4;
     mCollider.SetupCollider(this, &mUnk_53c, 0);
     mCollider.AddToColliderList();
@@ -503,7 +503,7 @@ s32 UnkStruct_02179194::TryInitOnCreate() {
 
 BOOL UnkStruct_02179194::AdvanceNormalState() {
     func_ov068_02177454(0);
-    func_ov000_0209c820(-0x300);
+    RefreshFallSlowdownAndAddRipple(-0x300);
     Unk02179194Fn f = func_ov068_021759a0_inline12();
     BOOL e = mCurrentFunc == f;
     if (e != 0) {
@@ -568,7 +568,7 @@ miss: {
     if (e5 == 0) {
         return;
     }
-    if (func_ov000_020a0048((SlotPlayer *) b) != 0) {
+    if (TryStartBeingCarriedBy((SlotPlayer *) b) != 0) {
         return;
     }
     ReactiveObject::StartSlideFromStriker(b);

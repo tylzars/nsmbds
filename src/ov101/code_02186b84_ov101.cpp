@@ -62,7 +62,7 @@ s32 ITekkyu::TryInitOnCreate() {
         mUnk_4ac[i].z = mPos.z;
     }
     mCollider.SetupCollider(this, &data_ov101_02187440, 0);
-    mCollider.mUnk_aa = 1;
+    mCollider.mShapeKind = 1;
     mCollider.AddToColliderList();
     func_ov101_02186b84();
     return TRUE;

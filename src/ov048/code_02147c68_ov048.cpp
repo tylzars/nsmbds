@@ -56,7 +56,7 @@ void UnkStruct_02148a5c::ResolveContactWithPlayer(Collider *a, ReactiveObject *b
         return;
     }
     if (GetSlotCount() == 1) {
-        mUnk_3d2 = 2;
+        mReflectTimer = 2;
     }
 }
 
@@ -236,15 +236,15 @@ BOOL UnkStruct_02148a5c::AdvanceNormalState() {
     }
     AdvanceCurrentFuncOrDefault();
     RequestEndIfOutOfBounds(0);
-    if (mUnk_3d2 != 0) {
-        mUnk_3d2 = mUnk_3d2 - 1;
+    if (mReflectTimer != 0) {
+        mReflectTimer = mReflectTimer - 1;
     }
     return 1;
 }
 
 s32 UnkStruct_02148a5c::DrawObject() {
     u16 v1 = mUnk_4d6;
-    if (mUnk_3d2 != 0 && v1 == 0) {
+    if (mReflectTimer != 0 && v1 == 0) {
         v1 = v1 + 16;
     }
     PlaneVector v2;

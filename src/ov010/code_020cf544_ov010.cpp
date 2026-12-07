@@ -127,7 +127,7 @@ BOOL ContentBlock::CreateContentAndJumpOrKnockSlots() {
             }
         }
     }
-    if (mUnk_3d3 == 2) {
+    if (mBumpKind == 2) {
         JumpContactSlots();
     } else {
         KnockBackContactSlots();
@@ -333,7 +333,7 @@ BOOL ContentBlock::AdvanceBumpUp() {
         mBumpScale.mY = mBumpScale.mX;
         this->AdvancePosByVelocity();
         CreateContentAndJumpOrKnockSlots();
-        mUnk_1d0.RefreshContactFlags(0);
+        mMainTileContact.RefreshContactFlags(0);
         mPos.x = mCreationPos.x + 0x8000;
         if (mHomePosY >= mPos.y) {
             mPos.y = mHomePosY;
@@ -383,7 +383,7 @@ BOOL ContentBlock::AdvanceBumpDown() {
             isHome = 1;
         }
         if (isHome == 0) {
-            if (mUnk_1d0.RefreshTopContactFlags(0) != 0) {
+            if (mMainTileContact.RefreshTopContactFlags(0) != 0) {
                 mHasTopContact = 1;
             }
         }
@@ -472,7 +472,7 @@ s32 ContentBlock::TryInitOnCreate() {
     mBoundsOffset.mY = 8;
     mViewBoundsSize.mX = 16;
     mViewBoundsSize.mY = 16;
-    mUnk_3d3 = (v1 >> 24) & 3;
+    mBumpKind = (v1 >> 24) & 3;
     mChainCount = 1;
     mUnk_50c = data_ov000_020cac8c;
     mCreatorSlot = (v1 >> 16) & 3;
@@ -486,8 +486,8 @@ s32 ContentBlock::TryInitOnCreate() {
     if (v3 >= 0x8000) {
         mUnk_509 = 0;
     }
-    mUnk_1d0.SetBoundsFromObject(this, 0, &data_ov010_0212144c, 0, 0);
-    mUnk_1d0.mOwnerSlot = mCreatorSlot;
+    mMainTileContact.SetBoundsFromObject(this, 0, &data_ov010_0212144c, 0, 0);
+    mMainTileContact.mOwnerSlot = mCreatorSlot;
     mPos.x = mPos.x + 0x8000;
     mPos.y = mPos.y - 0x10000;
     mHomePosY = mPos.y;
@@ -518,7 +518,7 @@ s32 ContentBlock::TryInitOnCreate() {
         }
     }
     if (v2 != 0) {
-        mUnk_1d0.SetBoundsFromObject(this, &data_ov010_02121440, 0, 0, 0);
+        mMainTileContact.SetBoundsFromObject(this, &data_ov010_02121440, 0, 0, 0);
         SetCurrentFunc(&data_ov010_02129348);
     } else if (mMovementKind == 1) {
         SetCurrentFunc(&data_ov010_02129360);

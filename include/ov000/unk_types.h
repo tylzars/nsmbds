@@ -38,7 +38,7 @@ typedef struct ColliderParams {
     /* 11 */ u8 mSecondCategory;
     /* 12 */ u16 mCategoryMask;
     /* 14 */ u16 mSecondCategoryMask;
-    /* 16 */ u16 mUnk_16;
+    /* 16 */ u16 mFlags;
     /* 18 */ Unk020a4820Fn mContactCallback;
 } ColliderParams;
 
@@ -91,7 +91,7 @@ public:
     /* a7 */ s8 mUnk_a7;
     /* a8 */ u8 mInList;
     /* a9 */ u8 mUnk_a9;
-    /* aa */ u8 mUnk_aa;
+    /* aa */ u8 mShapeKind;
     /* ab */ u8 pad_ab;
     /* ac */ u16 mUnk_ac;
     /* ae */ u8 pad_ae[2];

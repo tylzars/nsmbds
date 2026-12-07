@@ -333,7 +333,7 @@ BOOL HammerBros::AdvanceJumpAndThrowHammers() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mRiseTimer == 0) {
-            if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+            if (mMainTileContact.RefreshTopContactWithLine() != 0) {
                 mVelocity.y = 0;
                 if (mJumpTimer == 0) {
                     mJumpTimer = ((func_ov000_0209a0e8() >> 16) & 0x3e) + 0xc0;
@@ -353,7 +353,7 @@ BOOL HammerBros::AdvanceJumpAndThrowHammers() {
                     mRiseTimer = gHammerBrosRiseTimerByIndex[v2];
                 }
             }
-            mUnk_1d0.RefreshSideContactFlags(0, 0);
+            mMainTileContact.RefreshSideContactFlags(0, 0);
             if (TryCreateEmittersAtEndPos(&mPos) != 0) {
                 func_v55();
             }
@@ -458,7 +458,8 @@ s32 HammerBros::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mUnk_1d0.SetBoundsFromObject(this, &gHammerBrosTopBounds, &gHammerBrosUndersideBounds, &gHammerBrosSideBounds, 0);
+    mMainTileContact.SetBoundsFromObject(this, &gHammerBrosTopBounds, &gHammerBrosUndersideBounds,
+                                         &gHammerBrosSideBounds, 0);
     mCollider.SetupCollider(this, &gHammerBrosColliderParams, 0);
     mCollider.AddToColliderList();
     mEndBoundsSize.mX = 0x10;

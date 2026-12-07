@@ -54,8 +54,8 @@ const TileBoundsRecord data_ov121_0218df4c = {0x16002001, 0x4000, 0x2c000, {0x18
 const s32 data_ov121_0218df6c[5] = {0x10, 0x20, 0x40, 0x60, 0x80};
 
 void BigIronBall::func_ov121_0218daf4() {
-    s32 v1 = mUnk_1d0.GetSlopeClass();
-    u8 v2 = mUnk_1d0.GetSlopeSide();
+    s32 v1 = mMainTileContact.GetSlopeClass();
+    u8 v2 = mMainTileContact.GetSlopeSide();
     mSpeedPerCall = data_ov121_0218df6c[v1];
     s32 v3 = mUnk_08 & 3;
     if (v3 != 0) {
@@ -80,15 +80,15 @@ BOOL BigIronBall::func_ov121_0218d850() {
         } else {
             mFacing = 1;
         }
-        mPrevBits = mUnk_1d0.mContactFlags & 0x1f40;
-        mUnk_1d0.RefreshTopContactWithLine();
+        mPrevBits = mMainTileContact.mContactFlags & 0x1f40;
+        mMainTileContact.RefreshTopContactWithLine();
         if (mUnk_4a4 != 0) {
             DecayVelocityOnGround(0x300, 0x1000, 0x800);
             if (mVelocity.y == 0) {
                 mUnk_4a4 = 0;
             }
         }
-        if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
             if (mVelocity.x != 0) {
                 Vector v2(mPos);
                 v2.z = 0x200000;
@@ -105,12 +105,12 @@ BOOL BigIronBall::func_ov121_0218d850() {
         } else {
             mSpeedPerCall = 0;
         }
-        if (mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags) != 0) {
+        if (mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags) != 0) {
             mVelocity.y = 0;
         }
-        mUnk_1d0.RefreshSideContactFlags(0, 0);
-        if ((mUnk_1d0.mContactFlags & (0x15 << mFacing)) != 0) {
-            if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+        mMainTileContact.RefreshSideContactFlags(0, 0);
+        if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
+            if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
                 mUnk_4a4 = 1;
             }
             {
@@ -228,12 +228,12 @@ s32 BigIronBall::TryInitOnCreate() {
     mCollider.mUnk_14.mOffsetY = mColliderY;
     mCollider.mUnk_14.mHalfWidth = mColliderWidth;
     mCollider.mUnk_14.mHalfHeight = mColliderHeight;
-    mCollider.mUnk_aa = 1;
+    mCollider.mShapeKind = 1;
     mCollider.AddToColliderList();
-    mUnk_1d0.SetBoundsFromObject(this, &data_ov121_0218df3c, &data_ov121_0218df2c, &data_ov121_0218df4c, 0);
-    mUnk_1d0.RefreshTopContactWithLine();
-    mPrevBits = mUnk_1d0.mContactFlags & 0x1f40;
-    if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+    mMainTileContact.SetBoundsFromObject(this, &data_ov121_0218df3c, &data_ov121_0218df2c, &data_ov121_0218df4c, 0);
+    mMainTileContact.RefreshTopContactWithLine();
+    mPrevBits = mMainTileContact.mContactFlags & 0x1f40;
+    if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
         mUnk_4a4 = 0;
     } else {
         mUnk_4a4 = 1;

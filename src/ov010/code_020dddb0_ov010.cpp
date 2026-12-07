@@ -377,15 +377,15 @@ BOOL KoopaTroopa::AdvanceJumpOnLanding() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
-        mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
+        mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
         func_ov000_02099040();
-        if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
             mVelocity.y = 0x3900;
         }
-        if ((mUnk_1d0.mContactFlags & 0xe000) != 0) {
+        if ((mMainTileContact.mContactFlags & 0xe000) != 0) {
             mVelocity.y = 0;
         }
-        if ((mUnk_1d0.mContactFlags & (0x15 << mFacing)) != 0) {
+        if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
             SetCurrentFunc(func_ov010_021261a4_inline());
             return 1;
         }
@@ -410,15 +410,15 @@ BOOL KoopaTroopa::AdvanceReverseThenPrevFunc() {
         ApproachTargetVelocityX();
         AdvanceVelocityY();
         RefreshSurfaceVelocity();
-        mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
+        mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
         func_ov000_02099040();
-        if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
             mVelocity.y = 0x3900;
         }
-        if ((mUnk_1d0.mContactFlags & 0xe000) != 0) {
+        if ((mMainTileContact.mContactFlags & 0xe000) != 0) {
             mVelocity.y = 0;
         }
-        if ((mUnk_1d0.mContactFlags & (0x15 << mFacing)) != 0) {
+        if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
             mCurrentFuncStep = 0;
             return 1;
         }
@@ -448,9 +448,9 @@ BOOL KoopaTroopa::AdvanceGroundMove() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
-        mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
+        mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
         func_ov000_02099040();
-        if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
             mIsGrounded = 1;
             mVelocity.y = 0;
         } else if ((mUnk_08 & 1) != 0) {
@@ -458,18 +458,18 @@ BOOL KoopaTroopa::AdvanceGroundMove() {
                 mPos.x = mPrevPos.x;
                 mPos.y = mPrevPos.y;
                 mPos.z = mPrevPos.z;
-                mUnk_1d0.RefreshTopContactWithLine();
+                mMainTileContact.RefreshTopContactWithLine();
                 SetCurrentFunc(func_ov010_02126194_inline());
                 return 1;
             }
             mIsGrounded = 0;
         }
-        if ((mUnk_1d0.mContactFlags & (0x15 << mFacing)) != 0) {
+        if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
             SetCurrentFunc(func_ov010_0212618c_inline());
             return 1;
         }
-        if ((mUnk_08 & 1) != 0 && (mUnk_1d0.mContactFlags & 0x1f40) != 0 &&
-            mUnk_288.IsWithinDistanceOfLineEnd(0x1000, mFacing) != 0) {
+        if ((mUnk_08 & 1) != 0 && (mMainTileContact.mContactFlags & 0x1f40) != 0 &&
+            mMainLineAttachment.IsWithinDistanceOfLineEnd(0x1000, mFacing) != 0) {
             SetCurrentFunc(func_ov010_02126184_inline());
             return 1;
         }
@@ -520,15 +520,15 @@ BOOL KoopaTroopa::AdvanceUntilCounterEnds() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
-        mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
+        mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
         func_ov000_02099040();
-        if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
             DecayVelocityOnGround(0x300, 0x800, 0x800);
         }
-        if ((mUnk_1d0.mContactFlags & 0xe000) != 0) {
+        if ((mMainTileContact.mContactFlags & 0xe000) != 0) {
             mVelocity.y = 0;
         }
-        if ((mUnk_1d0.mContactFlags & 0x15 << mFacing) != 0) {
+        if ((mMainTileContact.mContactFlags & 0x15 << mFacing) != 0) {
             mFacing ^= 1;
             mVelocity.x = -mVelocity.x;
             mTargetVelocity.x = -mTargetVelocity.x;
@@ -560,9 +560,9 @@ BOOL KoopaTroopa::AdvanceFacingEntry() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
-        mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
+        mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
         func_ov000_02099040();
-        if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
             mVelocity.y = 0;
         }
         if (mEntryTable.AdvanceEntryTable() != 0) {
@@ -582,8 +582,9 @@ void KoopaTroopa::StartSlide() {
     mUndersideBounds.mFlags = mUndersideBounds.mFlags | 0x2700000;
     mTopBounds.mFlags = mTopBounds.mFlags | 0x300000;
     mSideBounds.mFlags = mSideBounds.mFlags | 0x2700000;
-    mUnk_1d0.SetBoundsFromObject(this, &data_ov000_020c1fa8, &mUndersideBounds, (TileBoundsRecord *) &mSideBounds, 0);
-    mUnk_1d0.mOwnerSlot = mOwnerSlot;
+    mMainTileContact.SetBoundsFromObject(this, &data_ov000_020c1fa8, &mUndersideBounds,
+                                         (TileBoundsRecord *) &mSideBounds, 0);
+    mMainTileContact.mOwnerSlot = mOwnerSlot;
     mEntryTable.SetupEntryTable(data_ov011_0212f018, 1, 1, 0x2000, 3);
     mFlags = mFlags | 1;
     if (mIsHalfRotated != 0) {
@@ -598,8 +599,8 @@ void KoopaTroopa::StopSlide() {
     mUndersideBounds.mFlags = mUndersideBounds.mFlags & ~0x2700000;
     mTopBounds.mFlags = mTopBounds.mFlags & ~0x300000;
     mSideBounds.mFlags = mSideBounds.mFlags & ~0x2700000;
-    mUnk_1d0.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, (TileBoundsRecord *) &mSideBounds, 0);
-    mUnk_1d0.mOwnerSlot = -1;
+    mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, (TileBoundsRecord *) &mSideBounds, 0);
+    mMainTileContact.mOwnerSlot = -1;
     mCurrentFuncStep = 0;
     SetCurrentFunc(func_ov010_0212615c_inline());
 }
@@ -617,9 +618,9 @@ BOOL KoopaTroopa::AdvanceFlipDirectionEntry() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
-        mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
+        mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
         func_ov000_02099040();
-        if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
             mIsGrounded = 1;
             mVelocity.y = 0;
         } else {
@@ -646,9 +647,9 @@ BOOL KoopaTroopa::AdvanceResetDirectionYEntry() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         RefreshSurfaceVelocity();
-        mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
+        mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
         func_ov000_02099040();
-        if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
             mIsGrounded = 1;
             mVelocity.y = 0;
         } else {
@@ -677,7 +678,7 @@ void KoopaTroopa::StopBeingCarried() {
 BOOL KoopaTroopa::AdvanceBeingCarriedState() {
     if (DecrementStateCounter() != 0) {
         mFacing = GetObjectBySlot(mOwnerSlot)->mFacing;
-        if (func_ov000_0209ff98() != 0) {
+        if (RefreshSideContactAndIsCenterSolid() != 0) {
             mCollider.RemoveFromColliderList();
             StartSoundId(0x70, &mPos);
             AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
@@ -697,7 +698,7 @@ void KoopaTroopa::StartBeingThrown() {
     mUndersideBounds.mFlags = mUndersideBounds.mFlags | 0x2700000;
     mTopBounds.mFlags = mTopBounds.mFlags | 0x300000;
     mSideBounds.mFlags = mSideBounds.mFlags | 0x2700000;
-    mUnk_1d0.mOwnerSlot = mOwnerSlot;
+    mMainTileContact.mOwnerSlot = mOwnerSlot;
     mFlags = mFlags | 1;
     if (mIsHalfRotated != 0) {
         mRotation.mAngleX = -0x8000;
@@ -711,7 +712,7 @@ void KoopaTroopa::StopBeingThrown() {
     mUndersideBounds.mFlags = mUndersideBounds.mFlags & ~0x2700000;
     mTopBounds.mFlags = mTopBounds.mFlags & ~0x300000;
     mSideBounds.mFlags = mSideBounds.mFlags & ~0x2700000;
-    mUnk_1d0.mOwnerSlot = -1;
+    mMainTileContact.mOwnerSlot = -1;
 }
 
 BOOL LoadKoopaTroopaObjVramFiles(void) {
@@ -729,8 +730,8 @@ s32 KoopaTroopa::TryInitOnCreate() {
     mUndersideBounds = gKoopaTroopaUndersideBounds;
     mTopBounds = gKoopaTroopaTopBounds;
     mSideBounds = gKoopaTroopaSideBounds;
-    mUnk_1d0.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, (TileBoundsRecord *) &mSideBounds, 0);
-    mUnk_1d0.mPrevPos.mX = mPos.x;
+    mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, (TileBoundsRecord *) &mSideBounds, 0);
+    mMainTileContact.mPrevPos.mX = mPos.x;
     mColliderParams = gKoopaTroopaColliderParams;
     mCollider.SetupCollider(this, &mColliderParams, 0);
     mCollider.AddToColliderList();
@@ -742,7 +743,7 @@ s32 KoopaTroopa::TryInitOnCreate() {
     mViewBoundsSize.mY = 0x20;
     mUseEndTimer = (mUnk_08 >> 28) & 1;
     mSpinByFacing = 1;
-    mUnk_2bc = 1;
+    mCarryKind = 1;
     mThrowKind = 1;
     mIsGrounded = 0;
     mChainCount = 0;
@@ -757,7 +758,7 @@ s32 KoopaTroopa::TryInitOnCreate() {
             SetCurrentFunc(func_ov010_02126134_inline());
         }
     } else if (mKindNumber == 0x5f) {
-        mUnk_3ec = 1;
+        mStompReachIndex = 1;
         mCollider.mUnk_14.mHalfWidth = 0x6000;
         u32 creationValue = mUnk_08;
         u8 flightKind = (creationValue & 0x30) >> 4;
@@ -795,18 +796,18 @@ BOOL KoopaTroopa::AdvanceNormalState() {
         return 1;
     }
     if (mStateNumber == 2) {
-        func_ov000_0209c820(-0x240);
+        RefreshFallSlowdownAndAddRipple(-0x240);
     } else if (mStateNumber == 3 || mStateNumber == 4) {
         if (TryCreateEmittersAtEndPos(&mPos) != 0) {
             func_v55();
             return 1;
         }
     } else {
-        func_ov000_0209c820(-0x300);
+        RefreshFallSlowdownAndAddRipple(-0x300);
     }
     RequestEndIfOutOfBounds(0);
-    if (mUnk_3d2 != 0) {
-        mUnk_3d2 = mUnk_3d2 - 1;
+    if (mReflectTimer != 0) {
+        mReflectTimer = mReflectTimer - 1;
     }
     return 1;
 }
@@ -869,7 +870,7 @@ void KoopaTroopa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *o
         return;
     }
     if (func_ov010_020de3a8_inline(&mCurrentFunc, func_ov010_0212611c_inline()) != 0) {
-        if (func_ov000_020a0048((SlotPlayer *) other) != 0) {
+        if (TryStartBeingCarriedBy((SlotPlayer *) other) != 0) {
             return;
         }
         StartSlideFromStriker(other);
@@ -914,7 +915,7 @@ BOOL KoopaTroopa::TryReflectOffObject(ReactiveObject *other) {
     if (mStateNumber == 1) {
         return 0;
     }
-    mUnk_3d2 = 2;
+    mReflectTimer = 2;
     mOtherSide = side;
     if (mStateNumber == 3 || mStateNumber == 4) {
         return 0;
@@ -945,7 +946,7 @@ s32 KoopaTroopa::DrawObject() {
     rotationCenter[0] = 0;
     rotationCenter[1] = -14;
     s32 direction;
-    if (mUnk_3d2 != 0) {
+    if (mReflectTimer != 0) {
         direction = mOtherSide;
     } else if (func_ov010_020de3a8_inline(&mCurrentFunc, func_ov010_02126104_inline()) != 0) {
         direction = mDrawDirection;

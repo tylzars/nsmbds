@@ -146,7 +146,7 @@ BOOL Bakudan::func_ov035_021434ac(s32 a) {
         } else {
             mPos.y = v;
         }
-        u32 r = mUnk_1d0.RefreshTopContactWithLine();
+        u32 r = mMainTileContact.RefreshTopContactWithLine();
         if (r != 0 && (r & 0x10000000) == 0) {
             ReactToStomp();
             return TRUE;
@@ -184,7 +184,7 @@ s32 Bakudan::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     StartSoundId(0x96, &mPos);
-    mUnk_1d0.SetBoundsFromObject(this, &data_ov035_02143a38, 0, 0, 0);
+    mMainTileContact.SetBoundsFromObject(this, &data_ov035_02143a38, 0, 0, 0);
     mUnk_4c4 = data_ov000_020cae0c[gCurrentSlot];
     mCollider.SetupCollider(this, &data_ov035_02143a48, 0);
     mCollider.AddToColliderList();

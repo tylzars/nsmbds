@@ -317,7 +317,7 @@ BOOL Coin::AdvanceScatter() {
                 mVelocity.z = 0;
             }
         }
-        mUnk_1d0.SetBoundsFromObject(this, &gCoinTopBounds, &gCoinUndersideBounds, &gCoinSideBounds, 0);
+        mMainTileContact.SetBoundsFromObject(this, &gCoinTopBounds, &gCoinUndersideBounds, &gCoinSideBounds, 0);
         mLandingCount = 0;
         mFlags |= 4;
     } else if (funcStep != -1) {
@@ -344,13 +344,13 @@ BOOL Coin::AdvanceScatter() {
                 mVelocity.x = 0;
             }
         }
-        if (mUnk_1d0.RefreshContactFlags(0)) {
+        if (mMainTileContact.RefreshContactFlags(0)) {
             mVelocity.y = -0x2000;
         }
-        if (mUnk_1d0.RefreshSideContactFlags(0, 0)) {
+        if (mMainTileContact.RefreshSideContactFlags(0, 0)) {
             mVelocity.x = -mVelocity.x;
         }
-        func_ov000_0209c820(-0x280);
+        RefreshFallSlowdownAndAddRipple(-0x280);
         AdvanceLifeTimerAndBlink();
     }
     return 1;
@@ -376,7 +376,7 @@ BOOL Coin::AdvanceScatterThenSlide() {
         mVelocity.y = 0;
         mVelocity.z = 0;
         mSpeedPerCall = 0;
-        mUnk_1d0.SetBoundsFromObject(this, &gCoinTopBounds, 0, &gCoinSideBounds, 0);
+        mMainTileContact.SetBoundsFromObject(this, &gCoinTopBounds, 0, &gCoinSideBounds, 0);
         mLandingCount = 0;
         mFlags |= 4;
     } else if (funcStep != -1) {
@@ -403,9 +403,9 @@ BOOL Coin::AdvanceScatterThenSlide() {
             } else {
                 s16 slopeAngle;
                 if (surfaceFlags & 0x400) {
-                    slopeAngle = mUnk_288.mAngle;
+                    slopeAngle = mMainLineAttachment.mAngle;
                 } else {
-                    slopeAngle = mUnk_1d0.mSlopeAngle;
+                    slopeAngle = mMainTileContact.mSlopeAngle;
                 }
                 u16 slopeClass = slopeAngle < 0 ? (s16) -slopeAngle : slopeAngle;
                 if (slopeClass >= 0x2d16) {
@@ -428,10 +428,10 @@ BOOL Coin::AdvanceScatterThenSlide() {
                 }
             }
         }
-        if (mUnk_1d0.RefreshSideContactFlags(0, 0)) {
+        if (mMainTileContact.RefreshSideContactFlags(0, 0)) {
             mVelocity.x = -mVelocity.x;
         }
-        func_ov000_0209c820(-0x280);
+        RefreshFallSlowdownAndAddRipple(-0x280);
         AdvanceLifeTimerAndBlink();
     }
     return 1;
@@ -445,7 +445,7 @@ BOOL Coin::AdvanceDropFall() {
         mTargetVelocity.y = -0x8000;
         mTargetVelocity.z = 0;
         mVerticalAcceleration = -0x280;
-        mUnk_1d0.SetBoundsFromObject(this, &gCoinTopBounds, 0, &gCoinSideBounds, 0);
+        mMainTileContact.SetBoundsFromObject(this, &gCoinTopBounds, 0, &gCoinSideBounds, 0);
         mFlags |= 4;
         mLandingCount = 0;
     } else if (funcStep != -1) {
@@ -467,10 +467,10 @@ BOOL Coin::AdvanceDropFall() {
                 mVelocity.x = 0;
             }
         }
-        if (mUnk_1d0.RefreshSideContactFlags(0, 0)) {
+        if (mMainTileContact.RefreshSideContactFlags(0, 0)) {
             mVelocity.x = -mVelocity.x;
         }
-        func_ov000_0209c820(-0x280);
+        RefreshFallSlowdownAndAddRipple(-0x280);
         AdvanceLifeTimerAndBlink();
     }
     return 1;
@@ -553,7 +553,7 @@ BOOL Coin::AdvanceMoveThenFall() {
             mMoveTimer -= 1;
         } else {
             mUnk_444.AddToList();
-            this->func_ov000_0209c820(-0x300);
+            this->RefreshFallSlowdownAndAddRipple(-0x300);
         }
         if (mMoveTimer == 1) {
             mFallSlowed = 1;
@@ -616,7 +616,7 @@ BOOL Coin::AdvanceFallToFacingSide() {
         mVelocity.x = gSideVelocityXByFacing[mFacing];
         mVelocity.y = 0x3400;
         mVelocity.z = 0;
-        mUnk_1d0.SetBoundsFromObject(this, &gCoinTopBounds, &gCoinUndersideBounds, &gCoinSideBounds, 0);
+        mMainTileContact.SetBoundsFromObject(this, &gCoinTopBounds, &gCoinUndersideBounds, &gCoinSideBounds, 0);
         mLandingCount = 0;
         mCollisionActive = 0;
         mCollisionTimer = 6;
@@ -648,13 +648,13 @@ BOOL Coin::AdvanceFallToFacingSide() {
                     mVelocity.x = 0;
                 }
             }
-            if (mUnk_1d0.RefreshContactFlags(0)) {
+            if (mMainTileContact.RefreshContactFlags(0)) {
                 mVelocity.y = -0x2000;
             }
-            if (mUnk_1d0.RefreshSideContactFlags(0, 0)) {
+            if (mMainTileContact.RefreshSideContactFlags(0, 0)) {
                 mVelocity.x = -mVelocity.x;
             }
-            this->func_ov000_0209c820(-0x280);
+            this->RefreshFallSlowdownAndAddRipple(-0x280);
         }
         AdvanceLifeTimerAndBlink();
     }
@@ -708,7 +708,7 @@ s32 Coin::TryInitOnCreate() {
     } else {
         mUnk_444.mDepthFilter = 0;
     }
-    func_ov000_0209c820(-0x280);
+    RefreshFallSlowdownAndAddRipple(-0x280);
     if (mKind == 0) {
         if ((initWord >> 20) & 0xf) {
             mPos.y = mPos.y - 0x8000;

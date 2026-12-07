@@ -718,9 +718,9 @@ void Bounds::OffsetMembersByOwnerDelta() {
         } else {
             o = p->mOwner;
             if (o != 0 && func_ov000_020ab18c_inline(o) && d != 0 && (d < 0 ? -d : d) <= 0x800) {
-                if (o->IsRightKeyDown() != 0 && (o->mUnk_1d0.mContactFlags & 0x15) && d < 0) {
+                if (o->IsRightKeyDown() != 0 && (o->mMainTileContact.mContactFlags & 0x15) && d < 0) {
                     f = FALSE;
-                } else if (o->IsLeftKeyDown() != 0 && (o->mUnk_1d0.mContactFlags & 0x2a) && d > 0) {
+                } else if (o->IsLeftKeyDown() != 0 && (o->mMainTileContact.mContactFlags & 0x2a) && d > 0) {
                     f = FALSE;
                 }
             }

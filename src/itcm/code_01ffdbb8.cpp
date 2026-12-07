@@ -53,7 +53,7 @@ void RecordAllPairContacts(void) {
                     if ((f & g) != 0 && (l & c) != 0) {
                         k = a->mUnk_a4;
                         if (k == 0xff || b->mUnk_a4 == 0xff || k == b->mUnk_a4) {
-                            if (gOverlapFuncs[(u8) (a->mUnk_aa + (b->mUnk_aa << 2))](a, b) != 0) {
+                            if (gOverlapFuncs[(u8) (a->mShapeKind + (b->mShapeKind << 2))](a, b) != 0) {
                                 a->mUnk_a0 |= g;
                                 b->mUnk_a0 |= c;
                                 if (h != 0) {
@@ -135,7 +135,7 @@ BOOL TrySetPairOverlap(Collider *first, Collider *second) {
     if (diffColumn - extentColumn < 0) {
         extentRow = firstBox->mHalfHeight + secondBox->mHalfHeight;
         if (diffRow - extentRow < 0) {
-            if ((firstBox->mUnk_16 & 1) == 0 && (secondBox->mUnk_16 & 1) == 0) {
+            if ((firstBox->mFlags & 1) == 0 && (secondBox->mFlags & 1) == 0) {
                 halfOverlapColumn = (extentColumn - diffColumn) / 2;
                 halfOverlapRow = (extentRow - diffRow) / 2;
                 if (negatedColumn != 0) {
@@ -217,7 +217,7 @@ BOOL Collider::TrySetPairOverlapAtX(Collider *otherCollider, s32 thisColumn, s32
     if (diffColumn - extentColumn < 0) {
         extentRow = box->mHalfHeight + otherBox->mHalfHeight;
         if (diffRow - extentRow < 0) {
-            if ((box->mUnk_16 & 1) == 0 && (otherBox->mUnk_16 & 1) == 0) {
+            if ((box->mFlags & 1) == 0 && (otherBox->mFlags & 1) == 0) {
                 halfOverlapColumn = (extentColumn - diffColumn) / 2;
                 halfOverlapRow = (extentRow - diffRow) / 2;
                 if (negatedColumn != 0) {

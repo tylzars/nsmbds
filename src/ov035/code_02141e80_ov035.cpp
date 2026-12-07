@@ -110,7 +110,7 @@ s32 BombMenbo::TryInitOnCreate() {
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x8000;
     mCenterOffset.z = 0;
-    mUnk_1d0.SetBoundsFromObject(this, 0, 0, &data_ov035_02143a10, 0);
+    mMainTileContact.SetBoundsFromObject(this, 0, 0, &data_ov035_02143a10, 0);
     mStompSoundId = 0x6f;
     mUnk_4b4 = 0;
     if ((mUnk_08 & 1) != 0) {
@@ -214,7 +214,7 @@ BOOL BombMenbo::func_ov035_02142944() {
         if (mPos.y == mPrevPos.y) {
             ApproachTargetVelocityX();
             mPos.x = mPos.x + mVelocity.x;
-            if (mUnk_1d0.RefreshSideContactFlags(0, 0) != 0) {
+            if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
                 mUnk_4b5 = 1;
                 mVelocity.x = 0;
             }

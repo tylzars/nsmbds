@@ -188,7 +188,7 @@ s32 UnkStruct_0217b728::TryInitOnCreate() {
     }
     mCollider.AddToColliderList();
     mUnk_534.AddToColliderList();
-    mUnk_1d0.SetBoundsFromObject(this, &data_ov081_0217b638, 0, 0, 0);
+    mMainTileContact.SetBoundsFromObject(this, &data_ov081_0217b638, 0, 0, 0);
     mNodeOffsetPosition.x = mPos.x;
     mNodeOffsetPosition.y = mPos.y;
     mNodeOffsetPosition.z = mPos.z;

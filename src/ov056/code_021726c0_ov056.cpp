@@ -203,7 +203,7 @@ BOOL ThrowingBros::AdvanceJumpAndThrowHammers() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mRiseTimer == 0) {
-            if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+            if (mMainTileContact.RefreshTopContactWithLine() != 0) {
                 mVelocity.y = 0;
                 if (mJumpTimer == 0) {
                     mJumpTimer = (func_ov000_0209a0e8() >> 16 & 0x3e) + 0xc0;
@@ -220,7 +220,7 @@ BOOL ThrowingBros::AdvanceJumpAndThrowHammers() {
                     mRiseTimer = gRiseTimerByIndex[jumpIndex];
                 }
             }
-            mUnk_1d0.RefreshSideContactFlags(0, 0);
+            mMainTileContact.RefreshSideContactFlags(0, 0);
         }
         if (mThrowStep == 0) {
             if (mThrowHoldTimer == 0) {
@@ -289,11 +289,11 @@ BOOL ThrowingBros::AdvanceJumpAndThrowKindThree() {
         }
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+        if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
             onGround++;
         }
-        mUnk_1d0.RefreshSideContactFlags(0, 0);
+        mMainTileContact.RefreshSideContactFlags(0, 0);
         mHandlerFrames = mHandlerFrames + 1;
         if (mHandlerFrames >= 0xa0) {
             mHandlerFrames = 0;
@@ -390,10 +390,10 @@ BOOL ThrowingBros::AdvanceMoveAndThrowBoomerangs() {
         }
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+        if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        mUnk_1d0.RefreshSideContactFlags(0, 0);
+        mMainTileContact.RefreshSideContactFlags(0, 0);
         if (mCycleIndex == 1) {
             UpdateMoveAndAddPendingThrow(0x800);
         } else if (mCycleIndex == 3) {
@@ -483,7 +483,7 @@ s32 ThrowingBros::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mUnk_1d0.SetBoundsFromObject(this, &gAllKindsTopBounds, 0, &gAllKindsSideBounds, 0);
+    mMainTileContact.SetBoundsFromObject(this, &gAllKindsTopBounds, 0, &gAllKindsSideBounds, 0);
     mCollider.SetupCollider(this, &gAllKindsColliderParams, 0);
     mCollider.AddToColliderList();
     mRotationOffset.mX = 0;

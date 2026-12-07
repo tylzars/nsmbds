@@ -300,7 +300,7 @@ s32 BigPukupuku::TryInitOnCreate() {
     mScale.x = 0x4330;
     mScale.y = 0x4330;
     mScale.z = 0x4330;
-    mCollider.mUnk_aa = 1;
+    mCollider.mShapeKind = 1;
     mCollider.SetupCollider(this, &data_ov067_021766d8, 0);
     mCollider.AddToColliderList();
     mRotationOffset.mX = 0;
@@ -345,8 +345,8 @@ s32 BigPukupuku::TryInitOnCreate() {
 BOOL BigPukupuku::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
     RequestEndIfOutOfBounds(0);
-    if (mUnk_3d2 != 0) {
-        mUnk_3d2--;
+    if (mReflectTimer != 0) {
+        mReflectTimer--;
     }
     return TRUE;
 }

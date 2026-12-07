@@ -126,7 +126,8 @@ void SledgeBros::AdvanceRotationToFacing() {
 
 void SledgeBros::CaptureSlot(s32 a) {
     SlotPlayer *slotObject = GetObjectBySlot(a);
-    if ((slotObject->mUnk_1d0.mContactFlags & 0x1f40) != 0 && slotObject->mContainingRectId == mContainingRectId) {
+    if ((slotObject->mMainTileContact.mContactFlags & 0x1f40) != 0 &&
+        slotObject->mContainingRectId == mContainingRectId) {
         mCapturedSlots[a] = a;
         slotObject->mMoveSpeed = 0;
         slotObject->TryEnterCapturedState();
@@ -316,7 +317,7 @@ BOOL SledgeBros::AdvanceBackAndForth() {
         mCycleIndex &= 3;
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+        if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
         AdvanceRotationToFacing();
@@ -336,7 +337,7 @@ BOOL SledgeBros::AdvanceThrowThenJump() {
         }
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+        if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
         if (mThrowStep >= 3) {
@@ -359,7 +360,7 @@ BOOL SledgeBros::AdvanceAnimationThenJump() {
         }
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+        if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
         if (mModel.mUnk_90.func_0201fe34() != 0) {
@@ -406,7 +407,7 @@ BOOL SledgeBros::AdvanceJump() {
                 mTileBoundsRecord.mFlags = 1;
             }
         }
-        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+        if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
             CreateEmitterAt(0xa0, &mPos);
             if (mJumpKind == 2) {
@@ -436,7 +437,7 @@ BOOL SledgeBros::AdvanceLandingAnimation() {
         if (mFirstTimer == 0) {
             mFirstTimer = 0x91;
         }
-        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+        if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
         if (mModel.mUnk_90.func_0201fe34() != 0) {
@@ -476,7 +477,7 @@ s32 SledgeBros::TryInitOnCreate() {
     mTileBoundsRecord.mFirst = -0x8000;
     mTileBoundsRecord.mSecond = 0x8000;
     mTileBoundsRecord.mThird = 0;
-    mUnk_1d0.SetBoundsFromObject(this, (TileBoundsRecord *) &mTileBoundsRecord, 0, 0, 0);
+    mMainTileContact.SetBoundsFromObject(this, (TileBoundsRecord *) &mTileBoundsRecord, 0, 0, 0);
     mCollider.SetupCollider(this, &gMainColliderParams, 0);
     mSecondCollider.SetupCollider(this, &gSecondColliderParams, 0);
     mCollider.AddToColliderList();

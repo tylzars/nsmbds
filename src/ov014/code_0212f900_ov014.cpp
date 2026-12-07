@@ -1405,7 +1405,7 @@ s32 Kuribo::TryInitOnCreate() {
     mHomePosX = mPos.x;
     mPos.x += 0x48000;
     mCollider.SetupCollider(this, &gKuriboColliderParams, 0);
-    mCollider.mUnk_aa = 3;
+    mCollider.mShapeKind = 3;
     mCollider.mFirstEdgeStartOffset = -0xc000;
     mCollider.mSecondEdgeStartOffset = 0xc000;
     mCollider.mFirstEdgeEndOffset = -0x30000;
@@ -1415,11 +1415,11 @@ s32 Kuribo::TryInitOnCreate() {
     RefreshColliderBounds();
     mUnk_4e8.SetupCollider(this, &gKuriboSecondColliderParams, 0);
     mUnk_4e8.mUnk_9c = 1;
-    mUnk_3ec = 2;
+    mStompReachIndex = 2;
     mScale.x = 0x1200;
     mScale.y = 0x1200;
     mScale.z = 0x1200;
-    mUnk_1d0.SetBoundsFromObject(this, &data_ov014_02132f84, 0, &data_ov014_02132f74, 0);
+    mMainTileContact.SetBoundsFromObject(this, &data_ov014_02132f84, 0, &data_ov014_02132f74, 0);
     mFacing = func_ov000_0209acd4(this, &mPos);
     mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
     mUnk_754 = 0;

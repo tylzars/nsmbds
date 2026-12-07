@@ -331,17 +331,17 @@ BOOL WYougan::func_ov054_021636f0() {
                         func_02022674(v1.x, v1.y, v1.z);
                     }
                     if ((u16) (mKindMask & v4) != 0) {
-                        mUnk_1d0.SetBoundsFromObject(this, &data_ov054_0216c254, 0, 0, 0);
+                        mMainTileContact.SetBoundsFromObject(this, &data_ov054_0216c254, 0, 0, 0);
                     } else {
-                        mUnk_1d0.SetBoundsFromObject(this, &data_ov054_0216c23c, 0, 0, 0);
+                        mMainTileContact.SetBoundsFromObject(this, &data_ov054_0216c23c, 0, 0, 0);
                     }
                     {
                         Vector v5 = mPos;
                         mPos.x = mSlotPositions[i].mX;
                         mPos.y = mSlotPositions[i].mY;
                         mVelocity.y = -0x800;
-                        mUnk_1d0.mOwnerSlot = -1;
-                        u32 v6 = mUnk_1d0.RefreshTopContactWithLine();
+                        mMainTileContact.mOwnerSlot = -1;
+                        u32 v6 = mMainTileContact.RefreshTopContactWithLine();
                         if (v6 != 0) {
                             func_ov054_02162c44(i);
                             if ((u16) (mKindMask & v4) != 0) {

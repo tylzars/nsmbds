@@ -33,7 +33,7 @@ void AnimatedModelObject::RefreshNodePositionsAfterDraw() {}
 s32 AnimatedModelObject::DrawObject() {
     Vector drawPos(mPos);
     Rotation drawAngles = mRotation;
-    if (mUnk_3d2 != 0) {
+    if (mReflectTimer != 0) {
         drawAngles.mAngleY = mDrawAngleY;
     }
     func_v67();

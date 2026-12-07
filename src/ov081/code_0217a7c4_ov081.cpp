@@ -225,7 +225,7 @@ s32 Pakkun::TryInitOnCreate() {
     mUnk_554.mSecondCategory = data_ov081_0217b698.mSecondCategory;
     mUnk_554.mCategoryMask = data_ov081_0217b698.mCategoryMask;
     mUnk_554.mSecondCategoryMask = data_ov081_0217b698.mSecondCategoryMask;
-    mUnk_554.mUnk_16 = data_ov081_0217b698.mUnk_16;
+    mUnk_554.mFlags = data_ov081_0217b698.mFlags;
     mUnk_554.mContactCallback = data_ov081_0217b698.mContactCallback;
     mCollider.SetupCollider(this, &mUnk_554, 0);
     mCollider.AddToColliderList();
@@ -248,7 +248,7 @@ s32 Pakkun::TryInitOnCreate() {
         mCollider.mUnk_14.mHalfWidth = 0x8000;
         mCollider.mUnk_14.mHalfHeight = 0x8000;
     }
-    mUnk_1d0.SetBoundsFromObject(this, &data_ov081_0217b68c, 0, 0, 0);
+    mMainTileContact.SetBoundsFromObject(this, &data_ov081_0217b68c, 0, 0, 0);
     SetCurrentFunc(func_ov081_0217b24c_inline(), 0);
     mPendingReactions = mPendingReactions & ~6;
     mUnk_592 = 0;

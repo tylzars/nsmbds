@@ -92,9 +92,9 @@ public:
     virtual void ProcessExecuteResult(s32 a);
 
     /* 120 */ Collider mCollider;
-    /* 1d0 */ TileContact mUnk_1d0;
-    /* 288 */ LineAttachment mUnk_288;
-    /* 2bc */ u8 mUnk_2bc;
+    /* 1d0 */ TileContact mMainTileContact;
+    /* 288 */ LineAttachment mMainLineAttachment;
+    /* 2bc */ u8 mCarryKind;
     /* 2bd */ u8 mFacing;
     /* 2be */ u8 mContainingRectId;
     /* 2bf */ u8 mPushedSideBits;
@@ -191,16 +191,16 @@ public:
     BOOL func_ov000_0209d0ec(ReactiveObject *a);
     BOOL func_ov000_0209d708(ReactiveObject *a);
     BOOL RefreshFallSlowdown(Vector *a, s32 b);
-    void func_ov000_0209c7a0(Vector *a, s32 b);
-    void func_ov000_0209c820(s32 a);
+    void RefreshFallSlowdownOrEnd(Vector *a, s32 b);
+    void RefreshFallSlowdownAndAddRipple(s32 a);
     void AdvancePositionByAngle();
     void RequestStomp(ReactiveObject *a);
     BOOL func_ov000_0209d240(ReactiveObject *a);
     void func_ov000_0209d694();
     u32 TryFollowCarrier(s32 a, s32 b, s32 c);
     BOOL RequestEndIfOutOfBounds(u32 a);
-    BOOL func_ov000_0209ff98();
-    BOOL func_ov000_020a0048(SlotPlayer *a);
+    BOOL RefreshSideContactAndIsCenterSolid();
+    BOOL TryStartBeingCarriedBy(SlotPlayer *a);
     void func_ov000_020a01b4();
     void func_ov000_020a020c();
     u8 IsRightOfOther(ReactiveObject *a);
@@ -219,7 +219,7 @@ public:
     void func_ov088_0217f734();
     void PlaceAtCarrier(s32 a, s32 b, s32 c);
     u32 func_ov000_0209a23c(s32 a, u32 b, s32 c);
-    BOOL func_ov000_0209a4f0(Collider *a, SlotPlayer *b, s32 c);
+    BOOL IsWithinStompReach(Collider *a, SlotPlayer *b, s32 c);
     void func_ov000_0209a5bc(SlotPlayer *a, s32 b, u8 c);
     s32 func_ov000_0209a80c(Collider *a, s32 b, s32 c, u8 d);
 
@@ -237,7 +237,7 @@ public:
     /* 30c */ Vector mUnk_30c;
     /* 31c */ Vector mSurfaceVelocity;
     /* 32c */ s32 mUnk_32c;
-    /* 330 */ s32 mUnk_330;
+    /* 330 */ s32 mThrowVelocityY;
     /* 334 */ u64 mFlagMask;
     /* 33c */ u8 mFirstFlagHandle;
     /* 33d */ u8 mSecondFlagHandle;
@@ -245,7 +245,7 @@ public:
     /* 340 */ s32 mBehaviorState;
     /* 344 */ u8 pad_344[0x34c - 0x344];
     /* 34c */ s32 mStompSoundId;
-    /* 350 */ s32 mUnk_350;
+    /* 350 */ s32 mRippleAmplitudeIndex;
     /* 354 */ u32 mThrowRequestBits;
     /* 358 */ s32 mUnk_358;
     /* 35c */ Vector mDrawScale;
@@ -267,8 +267,8 @@ public:
     /* 3cc */ u16 *mEntryTimerPointer;
     /* 3d0 */ u8 mHasFallSlowdownEnded;
     /* 3d1 */ u8 mWasFallSlowedAtDefeat;
-    /* 3d2 */ u8 mUnk_3d2;
-    /* 3d3 */ u8 mUnk_3d3;
+    /* 3d2 */ u8 mReflectTimer;
+    /* 3d3 */ u8 mBumpKind;
     /* 3d4 */ u8 mHazardTimer;
     /* 3d5 */ u8 pad_3d5[3];
     /* 3d8 */ u8 *mEntryFlagsPointer;
@@ -288,7 +288,7 @@ public:
     /* 3e9 */ u8 mAlwaysInView;
     /* 3ea */ u8 mUnk_3ea;
     /* 3eb */ u8 mUnk_3eb;
-    /* 3ec */ u8 mUnk_3ec;
+    /* 3ec */ u8 mStompReachIndex;
     /* 3ed */ u8 mUnk_3ed;
     /* 3ee */ u8 mContactSide;
     /* 3ef */ u8 mUnk_3ef;

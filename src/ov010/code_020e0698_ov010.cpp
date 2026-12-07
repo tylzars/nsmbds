@@ -224,9 +224,9 @@ BOOL Goomba::TrySetVelocityY(s32 velocityVertical) {
             mVelocity.y = velocityVertical;
             return 1;
         }
-        if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
             mVelocity.y = velocityVertical;
-            mUnk_3ec = 3;
+            mStompReachIndex = 3;
             return 1;
         }
     }
@@ -351,7 +351,7 @@ void Goomba::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other)
     }
     mFacing = IsRightOfOther(other);
     if (GetSlotCount() == 1) {
-        mUnk_3d2 = 2;
+        mReflectTimer = 2;
     }
     if (mHasWings == 1) {
         if (func_ov010_020e0764_inline(&mCurrentFunc, func_ov010_021262fc_inline()) != 0) {
@@ -375,7 +375,7 @@ void Goomba::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other)
 void Goomba::ReactToStomp() {
     mFlags = mFlags | 0xff0;
     mCollider.mUnk_14.mSecondCategoryMask = mCollider.mUnk_14.mSecondCategoryMask & 0xfffffbfd;
-    mCollider.mUnk_14.mUnk_16 = mCollider.mUnk_14.mUnk_16 | 0x8000;
+    mCollider.mUnk_14.mFlags = mCollider.mUnk_14.mFlags | 0x8000;
 }
 
 void Goomba::NudgeUpLight() {
@@ -390,7 +390,7 @@ void Goomba::AdvanceStepsToLanding() {
             mStep = 1;
         }
     } else if (mStep == 1) {
-        u32 contactBits = mUnk_1d0.RefreshTopContactWithLine();
+        u32 contactBits = mMainTileContact.RefreshTopContactWithLine();
         RefreshFallSlowdown(&mPos, -0x300);
         BOOL isClear;
         if ((contactBits & 0x1440) != 0) {
@@ -407,7 +407,7 @@ void Goomba::AdvanceStepsToLanding() {
             mStep = 2;
         }
     } else if (mStep == 2) {
-        u32 contactBits = mUnk_1d0.RefreshTopContactWithLine();
+        u32 contactBits = mMainTileContact.RefreshTopContactWithLine();
         RefreshFallSlowdown(&mPos, -0x300);
         BOOL isClear = 0;
         if (contactBits == 0) {
@@ -418,7 +418,7 @@ void Goomba::AdvanceStepsToLanding() {
             mFallingTopBounds.mFlags = 0;
         }
     } else {
-        if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+        if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
             mRotation.mAngleX = 0;
             SetCurrentFunc(func_ov010_02126354_inline(), 0);
@@ -522,7 +522,7 @@ BOOL Goomba::AdvanceDefeatedFlightState() {
     mRotation.mAngleX = mRotation.mAngleX + 0x800;
     AdvanceVelocityY();
     AdvancePosByVelocity();
-    func_ov000_0209c820(-0x300);
+    RefreshFallSlowdownAndAddRipple(-0x300);
     AdvanceDrawIndex();
     RequestEndIfOutOfBounds(0);
     return 1;
@@ -552,12 +552,12 @@ BOOL Goomba::AdvanceDefaultMove(s32 a) {
         mRotation.mAngleX = 0;
         u32 contactBits = func_ov000_020991f8();
         if ((contactBits & 1) != 0) {
-            mUnk_3ec = 0;
+            mStompReachIndex = 0;
         }
         if ((contactBits & 4) != 0) {
             SetCurrentFunc(func_ov010_0212634c_inline(), 0);
         }
-        func_ov000_0209c820(-0x300);
+        RefreshFallSlowdownAndAddRipple(-0x300);
         AdvanceDrawIndex();
         TrySetVelocityY(0x2000);
     }
@@ -577,9 +577,9 @@ BOOL Goomba::AdvanceStopFlipSequence(s32 a) {
             AdvancePositionByAngle();
         }
         if ((func_ov000_020991f8() & 1) != 0) {
-            mUnk_3ec = 0;
+            mStompReachIndex = 0;
         }
-        func_ov000_0209c820(-0x300);
+        RefreshFallSlowdownAndAddRipple(-0x300);
         if (AdvanceDrawIndex() != 0) {
             SetCurrentFunc(func_ov010_021263ec_inline(), 0);
         }
@@ -650,7 +650,7 @@ BOOL Goomba::AdvanceFallUntilGround(s32 a) {
         if ((func_ov000_020991f8() & 1) != 0) {
             SetCurrentFunc(func_ov010_0212633c_inline(), 0);
         }
-        func_ov000_0209c820(-0x300);
+        RefreshFallSlowdownAndAddRipple(-0x300);
         AdvanceDrawIndex();
     }
     return 1;
@@ -704,7 +704,7 @@ BOOL Goomba::AdvanceFacingMove(s32 a) {
             }
         }
         TrySetVelocityY(0x3000);
-        func_ov000_0209c820(-0x300);
+        RefreshFallSlowdownAndAddRipple(-0x300);
         AdvanceDrawIndex();
     }
     return 1;
@@ -726,7 +726,7 @@ BOOL Goomba::AdvanceReverseFlipSequence(s32 a) {
         AdvancePositionByAngle();
         func_ov000_020991f8();
         TrySetVelocityY(0x3000);
-        func_ov000_0209c820(-0x300);
+        RefreshFallSlowdownAndAddRipple(-0x300);
         if (mSequenceKind != 5) {
             SetCurrentFunc(func_ov010_0212631c_inline(), 0);
         } else if (AdvanceDrawIndex() != 0) {
@@ -803,7 +803,7 @@ s32 Goomba::TryInitOnCreate() {
             mPos.x = mPos.x + 0x8000;
         }
         mIsSmall = 1;
-        mUnk_3ec = 1;
+        mStompReachIndex = 1;
         mColliderX = 0;
         mColliderY = 0x4000;
         mColliderWidth = 0x5000;
@@ -833,16 +833,17 @@ s32 Goomba::TryInitOnCreate() {
     mSpinByFacing = 1;
     mIsSetup = 1;
     if (kind == 0x54) {
-        mUnk_1d0.SetBoundsFromObject(this, &gGoombaTopBounds, &gParagoombaUndersideBounds, &gGoombaSideBounds, 0);
+        mMainTileContact.SetBoundsFromObject(this, &gGoombaTopBounds, &gParagoombaUndersideBounds, &gGoombaSideBounds,
+                                             0);
         mFacingFrames = 0;
         mGroundContactCount = 0;
         SetCurrentFunc(func_ov010_021262e4_inline(), 0);
         mHasWings = 1;
     } else {
         if (mIsSmall != 0) {
-            mUnk_1d0.SetBoundsFromObject(this, &gSmallGoombaTopBounds, 0, &gSmallGoombaSideBounds, 0);
+            mMainTileContact.SetBoundsFromObject(this, &gSmallGoombaTopBounds, 0, &gSmallGoombaSideBounds, 0);
         } else {
-            mUnk_1d0.SetBoundsFromObject(this, &gGoombaTopBounds, 0, &gGoombaSideBounds, 0);
+            mMainTileContact.SetBoundsFromObject(this, &gGoombaTopBounds, 0, &gGoombaSideBounds, 0);
         }
         if (mIsSmall != 0) {
             SetCurrentFunc(func_ov010_02126304_inline(), 0);
@@ -851,7 +852,7 @@ s32 Goomba::TryInitOnCreate() {
                 mFallingTopBounds.mFlags = 0xc0000000;
                 mFallingTopBounds.mFirst = 0;
                 mFallingTopBounds.mSecond = 0;
-                mUnk_1d0.SetBoundsFromObject(this, &mFallingTopBounds, 0, &gGoombaSideBounds, 0);
+                mMainTileContact.SetBoundsFromObject(this, &mFallingTopBounds, 0, &gGoombaSideBounds, 0);
             }
             SetCurrentFunc(func_ov010_0212637c_inline(), 0);
         } else if ((initWord & 0xf) == 2) {
@@ -879,8 +880,8 @@ BOOL Goomba::AdvanceNormalState() {
         }
     }
     RequestEndIfOutOfBounds(0);
-    if (mUnk_3d2 != 0) {
-        mUnk_3d2 = mUnk_3d2 - 1;
+    if (mReflectTimer != 0) {
+        mReflectTimer = mReflectTimer - 1;
     }
     return 1;
 }

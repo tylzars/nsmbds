@@ -310,7 +310,7 @@ s32 WAwa::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     mCollider.SetupCollider(this, &data_ov110_0218a724, 0);
-    mCollider.mUnk_aa = 1;
+    mCollider.mShapeKind = 1;
     mCollider.AddToColliderList();
     mRotationOffset.mX = 0;
     mRotationOffset.mY = 0;

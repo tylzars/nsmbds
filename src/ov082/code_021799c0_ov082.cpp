@@ -65,8 +65,8 @@ BOOL IYukidama::func_ov082_0217a0ac(s32 a) {
         ApproachTargetVelocityX();
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        u32 v2 = mUnk_1d0.RefreshTopContactWithLine();
-        if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
+        u32 v2 = mMainTileContact.RefreshTopContactWithLine();
+        if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
             s32 v3 = mVelocity.x;
             if (v3 < 0) {
                 v3 = -v3;
@@ -93,8 +93,9 @@ BOOL IYukidama::func_ov082_0217a0ac(s32 a) {
                     mUnk_4ac.mFirst = MUL_FIXED12_ROUNDED(mUnk_4cc, 0x6000);
                     mUnk_4ac.mSecond = MUL_FIXED12_ROUNDED(mUnk_4cc, 0x7000);
                     mUnk_4ac.mThird = MUL_FIXED12_ROUNDED(mUnk_4cc, 0x7000);
-                    mUnk_1d0.SetBoundsFromObject(this, (TileBoundsRecord *) &mUnk_49c, (TileBoundsRecord *) &mUnk_48c,
-                                                 (TileBoundsRecord *) &mUnk_4ac, 0);
+                    mMainTileContact.SetBoundsFromObject(this, (TileBoundsRecord *) &mUnk_49c,
+                                                         (TileBoundsRecord *) &mUnk_48c, (TileBoundsRecord *) &mUnk_4ac,
+                                                         0);
                     s32 v4 = MUL_FIXED12_ROUNDED(mUnk_4cc, 0x7000);
                     mCollider.mUnk_14.mHalfWidth = v4;
                     mCollider.mUnk_14.mHalfHeight = v4;
@@ -107,12 +108,12 @@ BOOL IYukidama::func_ov082_0217a0ac(s32 a) {
             mUnk_4d4 = func_02022890(mUnk_4d4, 0xf2, mPos, 0, 0, 0, 0);
             StartSoundIdUnlessRunning(0xb7, &mPos);
         }
-        if (mUnk_1d0.RefreshContactFlags(v2) != 0) {
+        if (mMainTileContact.RefreshContactFlags(v2) != 0) {
             mPendingReactions = mPendingReactions | 0x40;
             return TRUE;
         }
-        mUnk_1d0.RefreshSideContactFlags(0, 0);
-        if ((mUnk_1d0.mContactFlags & (0x15 << mFacing)) != 0) {
+        mMainTileContact.RefreshSideContactFlags(0, 0);
+        if ((mMainTileContact.mContactFlags & (0x15 << mFacing)) != 0) {
             mPendingReactions = mPendingReactions | 0x40;
             return TRUE;
         }
@@ -188,7 +189,7 @@ s32 IYukidama::TryInitOnCreate() {
     mCollider.mUnk_14.mOffsetY = mUnk_4c0;
     mCollider.mUnk_14.mHalfWidth = mUnk_4c4;
     mCollider.mUnk_14.mHalfHeight = mUnk_4c8;
-    mCollider.mUnk_aa = 1;
+    mCollider.mShapeKind = 1;
     mCollider.AddToColliderList();
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x8000;
@@ -196,8 +197,8 @@ s32 IYukidama::TryInitOnCreate() {
     mUnk_48c = data_ov082_0217b858;
     mUnk_49c = data_ov082_0217b868;
     mUnk_4ac = data_ov082_0217b878;
-    mUnk_1d0.SetBoundsFromObject(this, (TileBoundsRecord *) &mUnk_49c, (TileBoundsRecord *) &mUnk_48c,
-                                 (TileBoundsRecord *) &mUnk_4ac, 0);
+    mMainTileContact.SetBoundsFromObject(this, (TileBoundsRecord *) &mUnk_49c, (TileBoundsRecord *) &mUnk_48c,
+                                         (TileBoundsRecord *) &mUnk_4ac, 0);
     mVerticalAcceleration = -0x300;
     mTargetVelocity.x = 0;
     mTargetVelocity.y = -0x4000;
@@ -255,7 +256,7 @@ void IYukidama::ReactToEnemyContact() {
 BOOL IYukidama::AdvanceDefeatedFlightState() {
     AdvanceVelocityY();
     AdvancePositionByAngle();
-    func_ov000_0209c820(-0x300);
+    RefreshFallSlowdownAndAddRipple(-0x300);
     RequestEndIfOutOfBounds((u32) ((mFlags & 2) << 15) >> 16);
     return TRUE;
 }

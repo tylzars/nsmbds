@@ -146,7 +146,7 @@ BOOL KoopaKey::func_ov040_02145dec() {
             func_ov040_02146118();
             AdvanceVelocityY();
             AdvancePositionByAngle();
-            if (mUnk_1d0.RefreshTopContactWithLine() != 0) {
+            if (mMainTileContact.RefreshTopContactWithLine() != 0) {
                 if (mVelocity.y < 0) {
                     mVelocity.y = -mVelocity.y;
                     if (mVelocity.y <= 0x300) {
@@ -428,7 +428,7 @@ s32 KoopaKey::TryInitOnCreate() {
     mScale.z = 0x4800;
     mCollider.SetupCollider(this, &data_ov040_021464c8, 0);
     mCollider.RemoveFromColliderList();
-    mUnk_1d0.SetBoundsFromObject(this, &data_ov040_021464bc, 0, &data_ov040_021464b0, 0);
+    mMainTileContact.SetBoundsFromObject(this, &data_ov040_021464bc, 0, &data_ov040_021464b0, 0);
     mFacing = func_ov000_0209acd4(this, &mPos);
     mAlpha = 0xff;
     if (mUnk_08 & 1) {

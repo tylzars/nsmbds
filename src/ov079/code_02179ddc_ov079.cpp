@@ -529,7 +529,7 @@ BOOL Moray::AdvanceChasePlayer() {
             }
             AdvancePosByVelocity();
         }
-        mUnk_1d0.RefreshSideContactFlags(0, 0);
+        mMainTileContact.RefreshSideContactFlags(0, 0);
         if (mBoundToRect != 0) {
             TryWrapToHomePos();
         }
@@ -680,7 +680,7 @@ s32 Moray::TryInitOnCreate() {
         mTileBoundsRecord.mFirst = -0x24000;
         mTileBoundsRecord.mSecond = 0x3c000;
         mTileBoundsRecord.mThird = data_ov079_0217c0dc[mFacing];
-        mUnk_1d0.SetBoundsFromObject(this, 0, 0, (TileBoundsRecord *) &mTileBoundsRecord, 0);
+        mMainTileContact.SetBoundsFromObject(this, 0, 0, (TileBoundsRecord *) &mTileBoundsRecord, 0);
     } else {
         if (mKind == 0) {
             mPos.x = mPos.x + data_ov079_0217c0d4[mFacing];
@@ -739,7 +739,7 @@ s32 Moray::TryInitOnCreate() {
             mFirstPartCollider.mUnk_14.mOffsetY = mFirstPartOffsetY;
             mFirstPartCollider.mUnk_14.mHalfWidth = mFirstPartHalfWidth;
             mFirstPartCollider.mUnk_14.mHalfHeight = mFirstPartHalfHeight;
-            mFirstPartCollider.mUnk_aa = 1;
+            mFirstPartCollider.mShapeKind = 1;
             mFirstPartCollider.mUnk_9c = 0;
             mFirstPartCollider.AddToColliderList();
             mSecondPartOffsetX = 0;
@@ -751,7 +751,7 @@ s32 Moray::TryInitOnCreate() {
             mSecondPartCollider.mUnk_14.mOffsetY = mSecondPartOffsetY;
             mSecondPartCollider.mUnk_14.mHalfWidth = mSecondPartHalfWidth;
             mSecondPartCollider.mUnk_14.mHalfHeight = mSecondPartHalfHeight;
-            mSecondPartCollider.mUnk_aa = 1;
+            mSecondPartCollider.mShapeKind = 1;
             mSecondPartCollider.mUnk_9c = 0;
             mSecondPartCollider.AddToColliderList();
             mThirdPartOffsetX = 0;
@@ -763,7 +763,7 @@ s32 Moray::TryInitOnCreate() {
             mThirdPartCollider.mUnk_14.mOffsetY = mThirdPartOffsetY;
             mThirdPartCollider.mUnk_14.mHalfWidth = mThirdPartHalfWidth;
             mThirdPartCollider.mUnk_14.mHalfHeight = mThirdPartHalfHeight;
-            mThirdPartCollider.mUnk_aa = 1;
+            mThirdPartCollider.mShapeKind = 1;
             mThirdPartCollider.mUnk_9c = 0;
             mThirdPartCollider.AddToColliderList();
             mFourthPartOffsetX = 0;
@@ -775,7 +775,7 @@ s32 Moray::TryInitOnCreate() {
             mFourthPartCollider.mUnk_14.mOffsetY = mFourthPartOffsetY;
             mFourthPartCollider.mUnk_14.mHalfWidth = mFourthPartHalfWidth;
             mFourthPartCollider.mUnk_14.mHalfHeight = mFourthPartHalfHeight;
-            mFourthPartCollider.mUnk_aa = 1;
+            mFourthPartCollider.mShapeKind = 1;
             mFourthPartCollider.mUnk_9c = 0;
             mFourthPartCollider.AddToColliderList();
             mFifthPartOffsetX = 0;
@@ -787,7 +787,7 @@ s32 Moray::TryInitOnCreate() {
             mFifthPartCollider.mUnk_14.mOffsetY = mFifthPartOffsetY;
             mFifthPartCollider.mUnk_14.mHalfWidth = mFifthPartHalfWidth;
             mFifthPartCollider.mUnk_14.mHalfHeight = mFifthPartHalfHeight;
-            mFifthPartCollider.mUnk_aa = 1;
+            mFifthPartCollider.mShapeKind = 1;
             mFifthPartCollider.mUnk_9c = 0;
             mFifthPartCollider.AddToColliderList();
             mSixthPartOffsetX = 0;
@@ -799,7 +799,7 @@ s32 Moray::TryInitOnCreate() {
             mSixthPartCollider.mUnk_14.mOffsetY = mSixthPartOffsetY;
             mSixthPartCollider.mUnk_14.mHalfWidth = mSixthPartHalfWidth;
             mSixthPartCollider.mUnk_14.mHalfHeight = mSixthPartHalfHeight;
-            mSixthPartCollider.mUnk_aa = 1;
+            mSixthPartCollider.mShapeKind = 1;
             mSixthPartCollider.mUnk_9c = 0;
             mSixthPartCollider.AddToColliderList();
             mUnk_d08 = 0;
@@ -807,7 +807,7 @@ s32 Moray::TryInitOnCreate() {
             mUnk_d10 = 0;
             mUnk_d14 = 0;
             mFirstSegmentCollider.SetupCollider(this, &gMorayPartColliderParams, 0);
-            mFirstSegmentCollider.mUnk_aa = 2;
+            mFirstSegmentCollider.mShapeKind = 2;
             s32 firstSegmentFourthLimit = mUnk_d14;
             s32 firstSegmentThirdLimit = mUnk_d10;
             s32 firstSegmentSecondLimit = mUnk_d0c;
@@ -819,7 +819,7 @@ s32 Moray::TryInitOnCreate() {
             mFirstSegmentCollider.mUnk_9c = 1;
             mFirstSegmentCollider.AddToColliderList();
             mSecondSegmentCollider.SetupCollider(this, &gMorayPartColliderParams, 0);
-            mSecondSegmentCollider.mUnk_aa = 2;
+            mSecondSegmentCollider.mShapeKind = 2;
             s32 secondSegmentFourthLimit = mUnk_d14;
             s32 secondSegmentThirdLimit = mUnk_d10;
             s32 secondSegmentSecondLimit = mUnk_d0c;
@@ -831,7 +831,7 @@ s32 Moray::TryInitOnCreate() {
             mSecondSegmentCollider.mUnk_9c = 1;
             mSecondSegmentCollider.AddToColliderList();
             mThirdSegmentCollider.SetupCollider(this, &gMorayPartColliderParams, 0);
-            mThirdSegmentCollider.mUnk_aa = 2;
+            mThirdSegmentCollider.mShapeKind = 2;
             s32 thirdSegmentFourthLimit = mUnk_d14;
             s32 thirdSegmentThirdLimit = mUnk_d10;
             s32 thirdSegmentSecondLimit = mUnk_d0c;
@@ -843,7 +843,7 @@ s32 Moray::TryInitOnCreate() {
             mThirdSegmentCollider.mUnk_9c = 1;
             mThirdSegmentCollider.AddToColliderList();
             mFourthSegmentCollider.SetupCollider(this, &gMorayPartColliderParams, 0);
-            mFourthSegmentCollider.mUnk_aa = 2;
+            mFourthSegmentCollider.mShapeKind = 2;
             s32 fourthSegmentFourthLimit = mUnk_d14;
             s32 fourthSegmentThirdLimit = mUnk_d10;
             s32 fourthSegmentSecondLimit = mUnk_d0c;
@@ -855,7 +855,7 @@ s32 Moray::TryInitOnCreate() {
             mFourthSegmentCollider.mUnk_9c = 1;
             mFourthSegmentCollider.AddToColliderList();
             mFifthSegmentCollider.SetupCollider(this, &gMorayPartColliderParams, 0);
-            mFifthSegmentCollider.mUnk_aa = 2;
+            mFifthSegmentCollider.mShapeKind = 2;
             s32 fifthSegmentFourthLimit = mUnk_d14;
             s32 fifthSegmentThirdLimit = mUnk_d10;
             s32 fifthSegmentSecondLimit = mUnk_d0c;

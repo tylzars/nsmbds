@@ -1572,7 +1572,7 @@ s32 SandWorm::TryInitOnCreate() {
     mFirstPartCollider.mUnk_14.mOffsetY = mColliderBounds[1].mUnk_04;
     mFirstPartCollider.mUnk_14.mHalfWidth = mColliderBounds[1].mUnk_08;
     mFirstPartCollider.mUnk_14.mHalfHeight = mColliderBounds[1].mUnk_0c;
-    mFirstPartCollider.mUnk_aa = 1;
+    mFirstPartCollider.mShapeKind = 1;
     mFirstPartCollider.AddToColliderList();
     mColliderBounds[2].mUnk_00 = 0;
     mColliderBounds[2].mUnk_04 = 0;
@@ -1583,7 +1583,7 @@ s32 SandWorm::TryInitOnCreate() {
     mSecondPartCollider.mUnk_14.mOffsetY = mColliderBounds[2].mUnk_04;
     mSecondPartCollider.mUnk_14.mHalfWidth = mColliderBounds[2].mUnk_08;
     mSecondPartCollider.mUnk_14.mHalfHeight = mColliderBounds[2].mUnk_0c;
-    mSecondPartCollider.mUnk_aa = 1;
+    mSecondPartCollider.mShapeKind = 1;
     mSecondPartCollider.AddToColliderList();
     mColliderBounds[3].mUnk_00 = 0;
     mColliderBounds[3].mUnk_04 = 0;
@@ -1594,7 +1594,7 @@ s32 SandWorm::TryInitOnCreate() {
     mThirdPartCollider.mUnk_14.mOffsetY = mColliderBounds[3].mUnk_04;
     mThirdPartCollider.mUnk_14.mHalfWidth = mColliderBounds[3].mUnk_08;
     mThirdPartCollider.mUnk_14.mHalfHeight = mColliderBounds[3].mUnk_0c;
-    mThirdPartCollider.mUnk_aa = 1;
+    mThirdPartCollider.mShapeKind = 1;
     mThirdPartCollider.AddToColliderList();
     mColliderBounds[4].mUnk_00 = 0;
     mColliderBounds[4].mUnk_04 = 0;
@@ -1605,7 +1605,7 @@ s32 SandWorm::TryInitOnCreate() {
     mFourthPartCollider.mUnk_14.mOffsetY = mColliderBounds[4].mUnk_04;
     mFourthPartCollider.mUnk_14.mHalfWidth = mColliderBounds[4].mUnk_08;
     mFourthPartCollider.mUnk_14.mHalfHeight = mColliderBounds[4].mUnk_0c;
-    mFourthPartCollider.mUnk_aa = 1;
+    mFourthPartCollider.mShapeKind = 1;
     mFourthPartCollider.AddToColliderList();
     mEndBoundsSize.mX = 0x200;
     mEndBoundsSize.mY = 0x100;

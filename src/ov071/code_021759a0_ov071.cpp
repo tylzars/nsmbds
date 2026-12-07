@@ -103,7 +103,7 @@ void BalloonTeresa::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
         return;
     }
     if (GetSlotCount() == 1) {
-        mUnk_3d2 = 2;
+        mReflectTimer = 2;
     }
 }
 
@@ -710,7 +710,7 @@ s32 BalloonTeresa::TryInitOnCreate() {
         mColliderOffsetVertical = 0;
         mColliderSizeHorizontal = MUL_FIXED12_ROUNDED(mScale.x, 0x12000);
         mColliderSizeVertical = MUL_FIXED12_ROUNDED(mScale.y, 0x12000);
-        mCollider.mUnk_aa = 1;
+        mCollider.mShapeKind = 1;
         mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
         if (mKind == 1) {
             mAlwaysInView = 1;
@@ -726,7 +726,7 @@ s32 BalloonTeresa::TryInitOnCreate() {
         mColliderOffsetVertical = 0;
         mColliderSizeHorizontal = MUL_FIXED12_ROUNDED(mScale.x, 0x9000);
         mColliderSizeVertical = MUL_FIXED12_ROUNDED(mScale.y, 0x9000);
-        mCollider.mUnk_aa = 1;
+        mCollider.mShapeKind = 1;
         mTargetOffsetIndex = data_ov000_020ca2a0;
         data_ov000_020ca2a0 = (mTargetOffsetIndex + 1) & 7;
     }
@@ -809,8 +809,8 @@ BOOL BalloonTeresa::AdvanceNormalState() {
             RequestEndIfOutOfBounds(0);
         }
     }
-    if (mUnk_3d2 != 0) {
-        mUnk_3d2--;
+    if (mReflectTimer != 0) {
+        mReflectTimer--;
     }
     return TRUE;
 }
