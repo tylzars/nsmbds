@@ -461,6 +461,7 @@ src/ov010/code_020f9a44.cpp:
 
 // provisional: file name and boundaries
 src/ov010/code_020f9fdc.cpp:
+    complete
     .text       start:0x020f9fdc end:0x020fa838
     .data       start:0x021276c8 end:0x021276d4
 

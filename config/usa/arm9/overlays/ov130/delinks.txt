@@ -7,6 +7,7 @@
 
 // provisional: file name and boundaries
 src/ov130/code_021226e0_ov130.cpp:
+    complete
     .text       start:0x021226e0 end:0x02122a3c
     .data       start:0x02137de0 end:0x02138590
     .bss        start:0x021395e0 end:0x02139630
@@ -32,15 +33,18 @@ src/ov130/code_02124a70_ov130.cpp:
 
 // provisional: file name and boundaries
 src/ov130/code_02125ae8_ov130.cpp:
+    complete
     .text       start:0x02125ae8 end:0x02125c28
     .data       start:0x021387b8 end:0x021387c8
 
 // provisional: file name and boundaries
 src/ov130/code_02125c28_ov130.cpp:
+    complete
     .text       start:0x02125c28 end:0x02126290
 
 // provisional: file name and boundaries
 src/ov130/code_02126290_ov130.cpp:
+    complete
     .text       start:0x02126290 end:0x02126a38
 
 // provisional: file name and boundaries
@@ -49,11 +53,13 @@ src/ov130/code_021387c8_ov130.cpp:
 
 // provisional: file name and boundaries
 src/ov130/code_02126a38_ov130.cpp:
+    complete
     .text       start:0x02126a38 end:0x02126c7c
     .data       start:0x02138868 end:0x021388c4
 
 // provisional: file name and boundaries
 src/ov130/code_02126c7c_ov130.cpp:
+    complete
     .text       start:0x02126c7c end:0x02127324
     .rodata     start:0x02137c0c end:0x02137c18
 
@@ -67,6 +73,7 @@ src/ov130/code_02127324_ov130.cpp:
 
 // provisional: file name and boundaries
 src/ov130/code_02127ea0_ov130.cpp:
+    complete
     .text       start:0x02127ea0 end:0x02128084
     .data       start:0x0213894c end:0x02138a24
 
@@ -102,6 +109,7 @@ src/ov130/code_0212d70c_ov130.cpp:
 
 // provisional: file name and boundaries
 src/ov130/code_0212eaec_ov130.cpp:
+    complete
     .text       start:0x0212eaec end:0x0212ff1c
     .rodata     start:0x02137c80 end:0x02137cb0
     .data       start:0x02138ce0 end:0x02138d90
@@ -154,6 +162,7 @@ src/ov130/code_02136234_ov130.cpp:
 
 // provisional: file name and boundaries
 src/ov130/code_02137420_ov130.cpp:
+    complete
     .text       start:0x02137420 end:0x02137bf0
     .rodata     start:0x02137d2c end:0x02137d3c
     .data       start:0x021395cc end:0x021395e0

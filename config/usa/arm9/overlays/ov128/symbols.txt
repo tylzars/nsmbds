@@ -676,8 +676,8 @@ _ZN18UnkStruct_020db35010DrawObjectEv kind:function(arm,size=0x60) addr:0x020db1
 _ZN18UnkStruct_020db35016AdvanceOnExecuteEv kind:function(arm,size=0x58) addr:0x020db1e4
 _ZN18UnkStruct_020db35015TryInitOnCreateEv kind:function(arm,size=0x114) addr:0x020db23c
 _Z19func_ov128_020db350v kind:function(arm,size=0x6c) addr:0x020db350
-_ZN18UnkStruct_020db3bcD1Ev kind:function(arm,size=0x70) addr:0x020db3bc
-_ZN18UnkStruct_020db3bcD0Ev kind:function(arm,size=0x78) addr:0x020db42c
+_ZN18UnkStruct_020db3bcD1Ev kind:function(arm,size=0x70) addr:0x020db3bc weak
+_ZN18UnkStruct_020db3bcD0Ev kind:function(arm,size=0x78) addr:0x020db42c weak
 _ZN5PieceD1Ev kind:function(arm,size=0x24) addr:0x020db4a4
 _Z19func_ov128_020db4c8v kind:function(arm,size=0x24c) addr:0x020db4c8
 _Z25StartAllPiecesMoveOffLeftv kind:function(arm,size=0x60) addr:0x020db714
@@ -1399,7 +1399,7 @@ __sinit_code_020ce2dc_ov128.cpp kind:function(arm,size=0x280) addr:0x020fc51c lo
 __sinit_ov128_020fc79c kind:function(arm,size=0xa0) addr:0x020fc79c
 __sinit_code_020d5a10_ov128.cpp kind:function(arm,size=0x260) addr:0x020fc83c local
 __sinit_code_020d93ac_ov128.cpp kind:function(arm,size=0x3b8) addr:0x020fca9c local
-__sinit_ov128_020fce54 kind:function(arm,size=0xb8) addr:0x020fce54
+__sinit_code_020db3bc_ov128.cpp kind:function(arm,size=0xb8) addr:0x020fce54 local
 __sinit_code_020dcbc4_ov128.cpp kind:function(arm,size=0x294) addr:0x020fcf0c local
 __sinit_code_020e1574_ov128.cpp kind:function(arm,size=0x2d0) addr:0x020fd1a0 local
 __sinit_code_020e6094_ov128.cpp kind:function(arm,size=0x314) addr:0x020fd470 local
@@ -1416,7 +1416,7 @@ __sinit_code_020f7968_ov128.cpp kind:function(arm,size=0x1cc) addr:0x020fdbcc lo
 .p__sinit_ov128_020fc79c kind:data(word) addr:0x020fddb4
 .p__sinit_code_020d5a10_ov128.cpp kind:data(word) addr:0x020fddb8 local
 .p__sinit_code_020d93ac_ov128.cpp kind:data(word) addr:0x020fddbc local
-.p__sinit_ov128_020fce54 kind:data(word) addr:0x020fddc0
+.p__sinit_code_020db3bc_ov128.cpp kind:data(word) addr:0x020fddc0 local
 .p__sinit_code_020dcbc4_ov128.cpp kind:data(word) addr:0x020fddc4 local
 .p__sinit_code_020e1574_ov128.cpp kind:data(word) addr:0x020fddc8 local
 .p__sinit_code_020e6094_ov128.cpp kind:data(word) addr:0x020fddcc local
@@ -1771,7 +1771,7 @@ data_ov128_020ff984 kind:data(any) addr:0x020ff984
 data_ov128_020ff9a0 kind:data(any) addr:0x020ff9a0
 gKindCountsRemaining kind:data(any) addr:0x020ff9b4
 gPieceImageIndices kind:data(any) addr:0x020ff9d4
-_ZTV18UnkStruct_020db3bc kind:data(any) addr:0x020ffa30
+_ZTV18UnkStruct_020db3bc kind:data(word[40]) addr:0x020ffa30
 @4723 kind:data(any) addr:0x020ffad0 local
 @4693 kind:data(any) addr:0x020ffad8 local
 @4705 kind:data(any) addr:0x020ffae0 local

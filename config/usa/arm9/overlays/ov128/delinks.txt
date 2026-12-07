@@ -149,6 +149,7 @@ src/ov128/code_020d93ac_ov128.cpp:
 
 // provisional: file name and boundaries
 src/ov128/code_020db3bc_ov128.cpp:
+    complete
     .text       start:0x020db3bc end:0x020dcbc4
     .init       start:0x020fce54 end:0x020fcf0c
     .ctor       start:0x020fddc0 end:0x020fddc4
