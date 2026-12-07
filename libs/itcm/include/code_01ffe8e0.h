@@ -6,23 +6,23 @@
 extern "C" {
 #endif
 
-typedef struct Unk020c29d8 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+typedef struct TopSlopeProfile {
+    /* 00 */ s32 mLeftDepth;
+    /* 04 */ s32 mDepthSlope;
     /* 08 */ s32 mUnk_08;
-} Unk020c29d8;
+} TopSlopeProfile;
 
-typedef struct Unk020c285c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-} Unk020c285c;
+typedef struct SlopeOrigin {
+    /* 00 */ s32 mOffsetX;
+    /* 04 */ s32 mOffsetY;
+} SlopeOrigin;
 
-typedef struct Unk020c2614 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-} Unk020c2614;
+typedef struct SlopeAngles {
+    /* 00 */ s16 mAngle;
+    /* 02 */ s16 mNegatedAngle;
+} SlopeAngles;
 
-extern const Unk020c285c data_ov000_020c285c[19];
+extern const SlopeOrigin gSlopeOrigins[19];
 extern u8 data_020391e8[];
 
 #ifdef __cplusplus

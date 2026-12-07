@@ -295,7 +295,7 @@ s32 ScrollingQuadGrid::TryInitOnCreate() {
                 v10 = 0;
             }
             if (v10 == 0) {
-                gTileMapView->func_ov000_020b163c(v2);
+                gTileMapView->ResetBgWaves(v2);
             }
             mKind = 0;
             SetTextureOffsetFine(v1);

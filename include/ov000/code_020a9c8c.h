@@ -7,15 +7,15 @@ class Vector;
 
 class TileMapView;
 
-struct Unk020c28f4 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+struct UndersideSlopeProfile {
+    /* 00 */ s32 mLeftDepth;
+    /* 04 */ s32 mDepthSlope;
     /* 08 */ s32 mUnk_08;
 };
 
 struct Unk020c2abc {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+    /* 00 */ s32 mLeftDepth;
+    /* 04 */ s32 mDepthSlope;
     /* 08 */ s32 mUnk_08;
 };
 
@@ -28,11 +28,11 @@ extern "C" {
 u32 GetCoinCount(s32 a);
 }
 
-extern const u8 data_ov000_020c2598[20];
-extern const u8 data_ov000_020c25ac[20];
-extern const u8 data_ov000_020c25c0[20];
-extern const Unk020c28f4 data_ov000_020c28f4[19];
-extern const Unk020c2abc data_ov000_020c2abc[19];
+extern const u8 gTileRankByKind[20];
+extern const u8 gSlopeClassByShape[20];
+extern const u8 gSlopeSideByShape[20];
+extern const UndersideSlopeProfile gForcedUndersideProfiles[19];
+extern const Unk020c2abc gUndersideProfiles[19];
 extern u8 data_020391e8[];
 extern s32 data_02085a84;
 extern s32 gCurrentSlot;

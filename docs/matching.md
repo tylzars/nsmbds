@@ -198,9 +198,9 @@
   local, and a vector's fields passed as `&e.x` (UpdateTransition).
 - `add rX, rY, #0x7800` for a store made before the stored value, or the strides of nested arrays multiplied in another
   order -> the real member arrays (`mUnk_7824[i].mUnk_000[j].mUnk_06`), not sums on a byte pointer
-  (TileMapView::func_ov000_020b1194).
+  (TileMapView::UpdateActiveRegionPart).
 - A byte tested and then used again, where its address otherwise gets a register of its own first -> a local set between
-  the statements (`u8 c0 = t[b]; if (c0 == 0) { return; } ... j = c0 - 1;`) (TileMapView::func_ov000_020b1194).
+  the statements (`u8 c0 = t[b]; if (c0 == 0) { return; } ... j = c0 - 1;`) (TileMapView::UpdateActiveRegionPart).
 - Many loads done before their stores, in groups that a struct copy separates -> every part is a member of the one
   object (`data.mUnk_44 = s.mUnk_44;`, the base part as `*(Base *) &data = s;`), not a symbol per part and no pointer
   local to the object (RefreshSlotSummaries).
@@ -573,7 +573,7 @@
   ...)`), and a segment length used only for the step in a local of its own (LineRider::TryAttachToSegmentedLine).
 - `for (j = 0, g = x; ...)` against `g = x;` before the loop: with the step start first, the address of x is kept off
   the register of j (func_0201f624).
-- A loop counter in another register -> declared in the `for` (TileMapView::func_ov000_020b1194).
+- A loop counter in another register -> declared in the `for` (TileMapView::UpdateActiveRegionPart).
 - A counter kept on the stack -> the pointer stepped before the counter in the loop header (`g++, i++`), the counter
   variable shared with an earlier loop (TileMapView::LoadBg1AndBg3ScreenData).
 - One stepped pointer's `add` between the counter's step and its compare, the other's after the compare -> the pointer

@@ -7,8 +7,8 @@ class TileMapView;
 #define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
 
 struct Unk020bbbdcB {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+    /* 00 */ s32 mMinVerticalTarget;
+    /* 04 */ s32 mSuspendedMinVerticalTarget;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
@@ -82,7 +82,7 @@ extern u8 data_ov000_020caccc[];
 extern s32 data_ov000_020cacf4;
 extern s32 data_ov000_020cacfc;
 extern u8 data_ov000_020cace8[];
-extern s32 data_ov000_020cad0c;
+extern s32 gDisplayLayerMask;
 extern s32 data_ov000_020cae0c[];
 extern s32 data_ov000_020c7b48[];
 extern s32 data_ov000_020ca8b4;

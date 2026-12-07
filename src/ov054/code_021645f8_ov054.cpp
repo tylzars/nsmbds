@@ -325,7 +325,7 @@ BOOL UnkStruct_021702c8::func_ov054_0216561c() {
     data_ov000_020cace0[v2] = 1;
     BOOL v3 = data_02085a84 != 0;
     if (v3 == 0) {
-        gTileMapView->func_ov000_020b163c(v2);
+        gTileMapView->ResetBgWaves(v2);
     }
     mUnk_434 = (u16) ((v1 >> 16) & 0xff);
     data_ov000_020cacf0 = mUnk_434;
@@ -636,7 +636,7 @@ BOOL UnkStruct_021702c8::AdvanceNormalState() {
     mScale.y = v4;
     mScale.z = v4;
     s32 v5 = gViewLeft[v1];
-    if (data_ov000_020cacdc[v1] == 0) {
+    if (gRegionMovePending[v1] == 0) {
         mUnk_45c = v5;
     } else {
         data_ov054_0217199c.mUnk_c74 += mUnk_45c - v5;

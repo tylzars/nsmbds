@@ -60,11 +60,11 @@ extern "C" {
 u32 GetCoinCount(s32 a);
 }
 
-extern const Unk020c29d8 data_ov000_020c29d8[19];
-extern const s32 data_ov000_020c25d4[5];
-extern const Unk020c2614 data_ov000_020c2614[19];
+extern const TopSlopeProfile gTopSlopeProfiles[19];
+extern const s32 gSlopeClassScales[5];
+extern const SlopeAngles gSlopeAnglesByShape[19];
 extern const s32 data_ov000_020c25fc[6];
-extern const s32 data_ov000_020c272c[19][2];
-extern const s32 data_ov000_020c27c4[19][2];
-extern const s32 data_ov000_020c2ba0[19][6];
+extern const s32 gSlopeAccelerationScales[19][2];
+extern const s32 gSlopeBrakeScales[19][2];
+extern const s32 gSlopeRunScales[19][6];
 extern s32 data_02085a84;

@@ -6,14 +6,14 @@
 extern "C" {
 #endif
 
-typedef struct Unk020c26ac {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 mUnk_05;
+typedef struct NeighborSlopeRule {
+    /* 00 */ s32 mSplitPosX;
+    /* 04 */ u8 mMatchShape;
+    /* 05 */ u8 mReplacementShape;
     /* 06 */ u8 pad_6[2];
-} Unk020c26ac;
+} NeighborSlopeRule;
 
-extern const Unk020c26ac data_ov000_020c26ac[8][2];
+extern const NeighborSlopeRule gNeighborSlopeRules[8][2];
 class TileMapView;
 extern TileMapView *gTileMapView;
 

@@ -162,7 +162,7 @@ s32 Firebar1::TryInitOnCreate() {
 }
 
 s32 Firebar1::AdvanceOnExecute() {
-    if (data_ov000_020cacd8[0] != 0 && mPos.x == 0x878000 && data_ov000_020cacc4[0] >= 2) {
+    if (gRegionPartNumber[0] != 0 && mPos.x == 0x878000 && gRegionEntryPassCount[0] >= 2) {
         RequestEndAndAdjustEntry(0);
         return TRUE;
     }

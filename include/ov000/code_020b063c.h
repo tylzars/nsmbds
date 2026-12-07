@@ -9,24 +9,24 @@ struct Unk020b063cB {
     /* 0c */ s32 mUnk_0c;
 };
 
-struct Unk020b063cS {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 mUnk_10;
+struct RegionPartEntry {
+    /* 00 */ s32 mNegatedVerticalMin;
+    /* 04 */ s32 mNegatedVerticalMax;
+    /* 08 */ s32 mHorizontalMin;
+    /* 0c */ s32 mHorizontalMax;
+    /* 10 */ u8 mIsPassed;
     /* 11 */ u8 pad_11[3];
 };
 
 struct RegionPart {
-    /* 00 */ s32 mUnk_00;
+    /* 00 */ s32 mDestinationPosX;
     /* 04 */ u16 mUnk_04;
     /* 06 */ u16 mUnk_06;
-    /* 08 */ Unk020b063cB mUnk_08;
+    /* 08 */ Unk020b063cB mBounds;
     /* 18 */ u8 pad_18[4];
-    /* 1c */ Unk020b063cS mUnk_1c[8];
-    /* bc */ u8 mUnk_bc;
-    /* bd */ u8 mUnk_bd;
+    /* 1c */ RegionPartEntry mEntries[8];
+    /* bc */ u8 mExtendsLeft;
+    /* bd */ u8 mEntryCount;
     /* be */ u8 pad_be[2];
 };
 
@@ -47,7 +47,7 @@ struct Unk020b063cA {
     /* 64 */ s32 mUnk_64;
 };
 
-extern u8 data_ov000_020cacc4[];
+extern u8 gRegionEntryPassCount[];
 extern u32 data_ov000_020ca8d0;
 extern s32 gCurrentSlot;
 extern s32 data_02085a84;

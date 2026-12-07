@@ -59,8 +59,8 @@ static inline Unk020a8d20Fn data_ov000_020c6f50_inline() {
 static inline Unk020a8d20Fn data_ov000_020c6f48_inline() {
     return &TileContact::AdvanceCornerTop;
 }
-extern "C" const u8 data_ov000_020c2598[20] = {0x3, 0x5, 0xd, 0x4, 0x0, 0x1, 0x2,  0x6, 0x7, 0x8,
-                                               0x9, 0xa, 0xb, 0xc, 0xe, 0xf, 0x10, 0x0, 0x0, 0x0};
+extern "C" const u8 gTileRankByKind[20] = {0x3, 0x5, 0xd, 0x4, 0x0, 0x1, 0x2,  0x6, 0x7, 0x8,
+                                           0x9, 0xa, 0xb, 0xc, 0xe, 0xf, 0x10, 0x0, 0x0, 0x0};
 static inline Unk020a6c28VFn data_ov000_020c6f60_inline() {
     return &TileContact::NopHandler;
 }
@@ -71,23 +71,23 @@ static inline Unk020a6c28VFn data_ov000_020c6f18_inline() {
     return &TileContact::ApplySinkDrift;
 }
 extern "C" const s32 data_ov000_020c25e8[5] = {0x0, 0x400, 0x800, 0x1000, 0x2000};
-extern "C" const u8 data_ov000_020c25ac[20] = {0x3, 0x3, 0x2, 0x2, 0x2, 0x2, 0x4, 0x4, 0x4, 0x4,
-                                               0x0, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x0};
+extern "C" const u8 gSlopeClassByShape[20] = {0x3, 0x3, 0x2, 0x2, 0x2, 0x2, 0x4, 0x4, 0x4, 0x4,
+                                              0x0, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x0};
 u32 data_ov000_020c6f78[2] = {0x88b90000, 0x48d90000};
 static inline Unk020a8d20Fn data_ov000_020c6fa0_inline() {
     return &TileContact::AdvanceCornerRight;
 }
-extern "C" const u8 data_ov000_020c25c0[20] = {0x1, 0x0, 0x1, 0x1, 0x0, 0x0, 0x1, 0x1, 0x0, 0x0,
-                                               0x0, 0x1, 0x1, 0x1, 0x1, 0x0, 0x0, 0x0, 0x0, 0x0};
+extern "C" const u8 gSlopeSideByShape[20] = {0x1, 0x0, 0x1, 0x1, 0x0, 0x0, 0x1, 0x1, 0x0, 0x0,
+                                             0x0, 0x1, 0x1, 0x1, 0x1, 0x0, 0x0, 0x0, 0x0, 0x0};
 static inline Unk020a8d20Fn data_ov000_020c6f90_inline() {
     return &TileContact::AdvanceCornerLeft;
 }
-extern "C" const s32 data_ov000_020c25d4[5] = {0x1000, 0x1a00, 0x2b00, 0x3000, 0x1a00};
+extern "C" const s32 gSlopeClassScales[5] = {0x1000, 0x1a00, 0x2b00, 0x3000, 0x1a00};
 extern "C" const s32 data_ov000_020c25fc[6] = {0x10000, 0x0, 0x8000, 0x18000, 0x8000, -0x8000};
 static inline Unk020a6c28VFn data_ov000_020c6f40_inline() {
     return &TileContact::NopHandler;
 }
-extern "C" const Unk020c2614 data_ov000_020c2614[19] = {
+extern "C" const SlopeAngles gSlopeAnglesByShape[19] = {
     {0x2000, -0x2000}, {-0x2000, 0x2000}, {0x12ea, -0x12ea}, {0x12ea, -0x12ea}, {-0x12ea, 0x12ea},
     {-0x12ea, 0x12ea}, {0x2d16, -0x2d16}, {0x2d16, -0x2d16}, {-0x2d16, 0x2d16}, {-0x2d16, 0x2d16},
     {0x0, 0x0},        {0x9fb, -0x9fb},   {0x9fb, -0x9fb},   {0x9fb, -0x9fb},   {0x9fb, -0x9fb},
@@ -98,14 +98,14 @@ static inline Unk020a6c28VFn data_ov000_020c6fe8_inline() {
 static inline Unk020a6c28VFn data_ov000_020c6f28_inline() {
     return &TileContact::NopHandler;
 }
-extern "C" const s16 data_ov000_020c2660[38] = {
+extern "C" const s16 gUndersideSlopeAngles[38] = {
     0x6000,  -0x2000, -0x6000, 0x2000,  0x6d16,  -0x12ea, 0x6d16,  -0x12ea, -0x6d16, 0x12ea, -0x6d16, 0x12ea, 0x52ea,
     -0x2d16, 0x52ea,  -0x2d16, -0x52ea, 0x2d16,  -0x52ea, 0x2d16,  -0x8000, 0x0,     0x7605, -0x9fb,  0x7605, -0x9fb,
     0x7605,  -0x9fb,  0x7605,  -0x9fb,  -0x7605, 0x9fb,   -0x7605, 0x9fb,   -0x7605, 0x9fb,  -0x7605, 0x9fb};
 static inline Unk020a6c28VFn data_ov000_020c6ff8_inline() {
     return &TileContact::NopHandler;
 }
-extern "C" const Unk020c26ac data_ov000_020c26ac[8][2] = {
+extern "C" const NeighborSlopeRule gNeighborSlopeRules[8][2] = {
     {{0x8000, 0x3, 0x2}, {0x8000, 0x4, 0x5}},   {{0x8000, 0xc, 0xb}, {0x8000, 0x11, 0x12}},
     {{0x8000, 0xd, 0xc}, {0x8000, 0x10, 0x11}}, {{0x8000, 0xe, 0xd}, {0x8000, 0xf, 0x10}},
     {{0xa57e, 0x0, 0x0}, {0x5a82, 0x1, 0x1}},   {{0x8000, 0x2, 0x3}, {0x8000, 0x5, 0x4}},
@@ -113,25 +113,25 @@ extern "C" const Unk020c26ac data_ov000_020c26ac[8][2] = {
 static inline Unk020a6c28VFn data_ov000_020c6f88_inline() {
     return &TileContact::NopHandler;
 }
-extern "C" const s32 data_ov000_020c272c[19][2] = {{0x500, 0x1100}, {0x1100, 0x500}, {0x800, 0x1100},  {0x800, 0x1100},
-                                                   {0x1100, 0x800}, {0x1100, 0x800}, {0x200, 0x1100},  {0x200, 0x1100},
-                                                   {0x1100, 0x200}, {0x1100, 0x200}, {0x1000, 0x1000}, {0x800, 0x1100},
-                                                   {0x800, 0x1100}, {0x800, 0x1100}, {0x800, 0x1100},  {0x1100, 0x800},
-                                                   {0x1100, 0x800}, {0x1100, 0x800}, {0x1100, 0x800}};
-extern "C" const s32 data_ov000_020c27c4[19][2] = {{0x800, 0x500},  {0x500, 0x800},  {0x1100, 0x800},  {0x1100, 0x800},
-                                                   {0x800, 0x1100}, {0x800, 0x1100}, {0x1100, 0x200},  {0x1100, 0x200},
-                                                   {0x200, 0x1100}, {0x200, 0x1100}, {0x1000, 0x1000}, {0x1100, 0x800},
-                                                   {0x1100, 0x800}, {0x1100, 0x800}, {0x1100, 0x800},  {0x800, 0x1100},
-                                                   {0x800, 0x1100}, {0x800, 0x1100}, {0x800, 0x1100}};
-extern "C" const Unk020c285c data_ov000_020c285c[19] = {
-    {0x0, -0x10000}, {0x0, 0x0},      {0x0, -0x10000},    {0x0, -0x8000}, {0x0, 0x0},
-    {0x0, -0x8000},  {0x0, -0x10000}, {0x8000, -0x10000}, {0x8000, 0x0},  {0x0, 0x0},
-    {0x0, 0x0},      {0x0, -0x10000}, {0x0, -0xc000},     {0x0, -0x8000}, {0x0, -0x4000},
-    {0x0, 0x0},      {0x0, -0x4000},  {0x0, -0x8000},     {0x0, -0xc000}};
+extern "C" const s32 gSlopeAccelerationScales[19][2] = {
+    {0x500, 0x1100},  {0x1100, 0x500}, {0x800, 0x1100}, {0x800, 0x1100}, {0x1100, 0x800},
+    {0x1100, 0x800},  {0x200, 0x1100}, {0x200, 0x1100}, {0x1100, 0x200}, {0x1100, 0x200},
+    {0x1000, 0x1000}, {0x800, 0x1100}, {0x800, 0x1100}, {0x800, 0x1100}, {0x800, 0x1100},
+    {0x1100, 0x800},  {0x1100, 0x800}, {0x1100, 0x800}, {0x1100, 0x800}};
+extern "C" const s32 gSlopeBrakeScales[19][2] = {{0x800, 0x500},  {0x500, 0x800},  {0x1100, 0x800},  {0x1100, 0x800},
+                                                 {0x800, 0x1100}, {0x800, 0x1100}, {0x1100, 0x200},  {0x1100, 0x200},
+                                                 {0x200, 0x1100}, {0x200, 0x1100}, {0x1000, 0x1000}, {0x1100, 0x800},
+                                                 {0x1100, 0x800}, {0x1100, 0x800}, {0x1100, 0x800},  {0x800, 0x1100},
+                                                 {0x800, 0x1100}, {0x800, 0x1100}, {0x800, 0x1100}};
+extern "C" const SlopeOrigin gSlopeOrigins[19] = {{0x0, -0x10000}, {0x0, 0x0},     {0x0, -0x10000}, {0x0, -0x8000},
+                                                  {0x0, 0x0},      {0x0, -0x8000}, {0x0, -0x10000}, {0x8000, -0x10000},
+                                                  {0x8000, 0x0},   {0x0, 0x0},     {0x0, 0x0},      {0x0, -0x10000},
+                                                  {0x0, -0xc000},  {0x0, -0x8000}, {0x0, -0x4000},  {0x0, 0x0},
+                                                  {0x0, -0x4000},  {0x0, -0x8000}, {0x0, -0xc000}};
 static inline Unk020a6c28VFn data_ov000_020c6fc8_inline() {
     return &TileContact::ApplyLeftDrift;
 }
-extern "C" const Unk020c28f4 data_ov000_020c28f4[19] = {
+extern "C" const UndersideSlopeProfile gForcedUndersideProfiles[19] = {
     {0x0, 0x1000, 0x1000},      {0x10000, -0x1000, 0x1000}, {0x0, 0x800, 0x1000},    {0x8000, 0x800, 0x1000},
     {0x10000, -0x800, 0x1000},  {0x8000, -0x800, 0x1000},   {0x0, 0x2000, 0x1000},   {-0x10000, 0x2000, 0x1000},
     {0x20000, -0x2000, 0x1000}, {0x10000, -0x2000, 0x1000}, {0x10000, 0x0, 0x0},     {0x0, 0x400, 0x1000},
@@ -140,32 +140,32 @@ extern "C" const Unk020c28f4 data_ov000_020c28f4[19] = {
 static inline Unk020a6c28VFn data_ov000_020c6fb8_inline() {
     return &TileContact::NopHandler;
 }
-extern "C" const Unk020c29d8 data_ov000_020c29d8[19] = {{0x10000, -0x1000, 0x1000},
-                                                        {0x0, 0x1000, 0x1000},
-                                                        {0x10000, -0x800, 0x1000},
-                                                        {0x8000, -0x800, 0x1000},
-                                                        {0x0, 0x800, 0x1000},
-                                                        {0x8000, 0x800, 0x1000},
-                                                        {0x10000, -0x2000, 0x1000},
-                                                        {0x20000, -0x2000, 0x1000},
-                                                        {-0x10000, 0x2000, 0x1000},
-                                                        {0x0, 0x2000, 0x1000},
-                                                        {0x0, 0x0, 0x0},
-                                                        {0x10000, -0x400, 0x1000},
-                                                        {0xc000, -0x400, 0x1000},
-                                                        {0x8000, -0x400, 0x1000},
-                                                        {0x4000, -0x400, 0x1000},
-                                                        {0x0, 0x400, 0x1000},
-                                                        {0x4000, 0x400, 0x1000},
-                                                        {0x8000, 0x400, 0x1000},
-                                                        {0xc000, 0x400, 0x1000}};
-extern "C" const Unk020c2abc data_ov000_020c2abc[19] = {
+extern "C" const TopSlopeProfile gTopSlopeProfiles[19] = {{0x10000, -0x1000, 0x1000},
+                                                          {0x0, 0x1000, 0x1000},
+                                                          {0x10000, -0x800, 0x1000},
+                                                          {0x8000, -0x800, 0x1000},
+                                                          {0x0, 0x800, 0x1000},
+                                                          {0x8000, 0x800, 0x1000},
+                                                          {0x10000, -0x2000, 0x1000},
+                                                          {0x20000, -0x2000, 0x1000},
+                                                          {-0x10000, 0x2000, 0x1000},
+                                                          {0x0, 0x2000, 0x1000},
+                                                          {0x0, 0x0, 0x0},
+                                                          {0x10000, -0x400, 0x1000},
+                                                          {0xc000, -0x400, 0x1000},
+                                                          {0x8000, -0x400, 0x1000},
+                                                          {0x4000, -0x400, 0x1000},
+                                                          {0x0, 0x400, 0x1000},
+                                                          {0x4000, 0x400, 0x1000},
+                                                          {0x8000, 0x400, 0x1000},
+                                                          {0xc000, 0x400, 0x1000}};
+extern "C" const Unk020c2abc gUndersideProfiles[19] = {
     {0x0, 0x1000, 0x1000},      {0x10000, -0x1000, 0x1000}, {0x0, 0x800, 0x1000},    {0x8000, 0x800, 0x1000},
     {0x10000, -0x800, 0x1000},  {0x8000, -0x800, 0x1000},   {0x0, 0x2000, 0x1000},   {-0x10000, 0x2000, 0x1000},
     {0x20000, -0x2000, 0x1000}, {0x10000, -0x2000, 0x1000}, {0x0, 0x0, 0x0},         {0x0, 0x400, 0x1000},
     {0x4000, 0x400, 0x1000},    {0x8000, 0x400, 0x1000},    {0xc000, 0x400, 0x1000}, {0x10000, -0x400, 0x1000},
     {0xc000, -0x400, 0x1000},   {0x8000, -0x400, 0x1000},   {0x4000, -0x400, 0x1000}};
-extern "C" const s32 data_ov000_020c2ba0[19][6] = {
+extern "C" const s32 gSlopeRunScales[19][6] = {
     {0x800, 0x1700, 0x800, 0x1700, 0x800, 0x1d00},    {0x1700, 0x800, 0x1700, 0x800, 0x1d00, 0x800},
     {0xb00, 0x1400, 0xb00, 0x1400, 0xb00, 0x1800},    {0xb00, 0x1400, 0xb00, 0x1400, 0xb00, 0x1800},
     {0x1400, 0xb00, 0x1400, 0xb00, 0x1800, 0xb00},    {0x1400, 0xb00, 0x1400, 0xb00, 0x1800, 0xb00},
@@ -274,8 +274,8 @@ static inline BOOL func_ov000_020a70a0_inline2(u32 a, u32 b, u32 c) {
 }
 
 static inline s32 func_ov000_020a6d3c_inline(u32 v, s32 v1) {
-    return data_ov000_020c29d8[v & 0xff].mUnk_00 +
-           (s32) ((s64) (v1 & 0xffff) * data_ov000_020c29d8[v & 0xff].mUnk_04 + 0x800 >> 12);
+    return gTopSlopeProfiles[v & 0xff].mLeftDepth +
+           (s32) ((s64) (v1 & 0xffff) * gTopSlopeProfiles[v & 0xff].mDepthSlope + 0x800 >> 12);
 }
 
 TileContact::TileContact() {
@@ -460,7 +460,7 @@ u32 TileContact::GetSlopeSnapSkipBits(u32 tileValue, u32 requestFlags) {
         }
         return 0;
     }
-    if (data_ov000_020c25ac[slopeShape] != 4) {
+    if (gSlopeClassByShape[slopeShape] != 4) {
         return 0;
     }
     if (horizontalSpeed < 0) {
@@ -470,11 +470,11 @@ u32 TileContact::GetSlopeSnapSkipBits(u32 tileValue, u32 requestFlags) {
         return 0;
     }
     if (movesLeft != 0) {
-        if (data_ov000_020c25c0[slopeShape] == 0) {
+        if (gSlopeSideByShape[slopeShape] == 0) {
             return 0;
         }
     } else {
-        if (data_ov000_020c25c0[slopeShape] == 1) {
+        if (gSlopeSideByShape[slopeShape] == 1) {
             return 0;
         }
     }
@@ -490,7 +490,7 @@ BOOL TileContact::TryStoreBestTileSevenAsZero(u32 a) {
 
 BOOL TileContact::TryStoreBestTile(u32 a) {
     u32 t = a & 0xf0ff;
-    u8 c = data_ov000_020c2598[t >> 12];
+    u8 c = gTileRankByKind[t >> 12];
     if (mBestTileRank > c) {
         mBestTileRank = c;
         mBestTileValue = t;
@@ -504,7 +504,7 @@ BOOL TileContact::TryStoreBestTile(u32 a) {
 s32 TrySetBestTileType(void *a, s32 b) {
     TileContact *t = (TileContact *) a;
     u32 c = (b << 12) & 0xf0ff;
-    t->mBestTileRank = data_ov000_020c2598[c >> 12];
+    t->mBestTileRank = gTileRankByKind[c >> 12];
     t->mBestTileValue = c;
     return t->mBestTileRank != 4;
 }
@@ -896,7 +896,7 @@ u32 TileContact::SnapToUndersideSlope(u32 a) {
         }
         i = v & 0xff;
         x &= 0xffff;
-        e = data_ov000_020c2abc[i].mUnk_00 + (t = (s32) ((s64) x * data_ov000_020c2abc[i].mUnk_04 + 0x800 >> 12));
+        e = gUndersideProfiles[i].mLeftDepth + (t = (s32) ((s64) x * gUndersideProfiles[i].mDepthSlope + 0x800 >> 12));
         if ((b & 0xffff) > e - 1) {
             goto done;
         }
@@ -955,8 +955,8 @@ u32 TileContact::ForceSnapToUndersideSlope(u32) {
             }
         }
         i = v & 0xff;
-        t = (s64) data_ov000_020c28f4[i].mUnk_04 * (x & 0xffff) + 0x800 >> 12;
-        e = data_ov000_020c28f4[i].mUnk_00 + (t = t);
+        t = (s64) gForcedUndersideProfiles[i].mDepthSlope * (x & 0xffff) + 0x800 >> 12;
+        e = gForcedUndersideProfiles[i].mLeftDepth + (t = t);
         mPosition->y = y + (b0 - ((b & -0x10000) + e + 1));
         mUndersideSlopeIndex = i;
         r = 0x4000;
@@ -970,7 +970,7 @@ u32 TileContact::ForceSnapToUndersideSlope(u32) {
 
 void TileContact::KeepBestUndersideTile(u32 a) {
     u32 t = a & 0xf0ff;
-    u8 c = data_ov000_020c2598[t >> 12];
+    u8 c = gTileRankByKind[t >> 12];
     if (mUndersideTileRank > c) {
         mUndersideTileRank = c;
         mUndersideTileValue = t;
@@ -1613,7 +1613,7 @@ u32 TileContact::AdvanceCrawlTop() {
     mContactFlags &= 0x6fffe0bf;
     mContactFlags |= result;
     if (result != 0) {
-        mSlopeAngle = data_ov000_020c2614[mSlopeIndex].mUnk_00;
+        mSlopeAngle = gSlopeAnglesByShape[mSlopeIndex].mAngle;
         SetCrawlTileFromPosition(this, mPosition->x, mPosition->y);
     }
     return result;
@@ -1700,7 +1700,7 @@ u32 TileContact::AdvanceCrawlUnderside() {
     mContactFlags &= 0x7fff1fff;
     mContactFlags |= result;
     if (result != 0) {
-        mSlopeAngle = data_ov000_020c2660[mUndersideSlopeIndex * 2];
+        mSlopeAngle = gUndersideSlopeAngles[mUndersideSlopeIndex * 2];
         SetCrawlTileFromPosition(this, mPosition->x, mPosition->y);
     }
     return result;
@@ -2021,7 +2021,7 @@ u8 TileContact::IsUphillToward(u32 b) {
 }
 
 u8 TileContact::LookupShapeUphill(u32 b, u32 c) {
-    s16 v = data_ov000_020c2614[c].mUnk_00;
+    s16 v = gSlopeAnglesByShape[c].mAngle;
     u8 r = 0;
     if (v == 0) {
         return 2;
@@ -2036,11 +2036,11 @@ u8 TileContact::LookupShapeUphill(u32 b, u32 c) {
 }
 
 s32 TileContact::LookupSlopeClassScale() {
-    return data_ov000_020c25d4[GetSlopeClass()];
+    return gSlopeClassScales[GetSlopeClass()];
 }
 
 s16 TileContact::GetSlopeAngle(u32 b) {
-    s16 v = (&data_ov000_020c2614[mSlopeIndex].mUnk_00)[b];
+    s16 v = (&gSlopeAnglesByShape[mSlopeIndex].mAngle)[b];
     if ((mContactFlags & 0x400) && mLineAttachment != 0) {
         if (mLineAttachment->func_0201d940() != 0 && (u16) (mLineAttachment->func_0201d940()->mUnk_4e & 0x4000)) {
             v = 0;
@@ -2063,19 +2063,19 @@ u32 TileContact::GetSlopeDirectionAngle(u8 b) {
 }
 
 s32 TileContact::LookupSlopeAccelerationScale(u32 b) {
-    return data_ov000_020c272c[GetSlopeShapeIndex()][b];
+    return gSlopeAccelerationScales[GetSlopeShapeIndex()][b];
 }
 
 s32 TileContact::LookupSlopeBrakeScale(u32 b) {
-    return data_ov000_020c27c4[GetSlopeShapeIndex()][b];
+    return gSlopeBrakeScales[GetSlopeShapeIndex()][b];
 }
 
 s32 TileContact::LookupSlopeNormalScale(u32 b) {
-    return ((const s32(*)[6]) & data_ov000_020c2ba0[0][2])[GetSlopeShapeIndex()][b];
+    return ((const s32(*)[6]) & gSlopeRunScales[0][2])[GetSlopeShapeIndex()][b];
 }
 
 s32 TileContact::LookupSlopeRunScale(u32 b) {
-    return data_ov000_020c2ba0[GetSlopeShapeIndex()][b];
+    return gSlopeRunScales[GetSlopeShapeIndex()][b];
 }
 
 u32 TileContact::func_ov000_020a7c34(Vector *a) {

@@ -62,7 +62,7 @@ u32 TileContact::SnapToTopSlope(u32 b, s32 c) {
         mUnk_b5 = mUnk_b4;
         mUnk_b4 = 0;
         if (q > mSlopeTileRow) {
-            if (data_ov000_020c25c0[p] != data_ov000_020c25c0[i & 0xff]) {
+            if (gSlopeSideByShape[p] != gSlopeSideByShape[i & 0xff]) {
                 j = 0;
             }
         }
@@ -99,7 +99,8 @@ again:
                 }
             }
             y = i & 0xff;
-            w = data_ov000_020c29d8[y].mUnk_00 + (s32)(((s64)(e & 0xffff) * data_ov000_020c29d8[y].mUnk_04 + 0x800) >> 12);
+            w = gTopSlopeProfiles[y].mLeftDepth +
+                (s32) (((s64) (e & 0xffff) * gTopSlopeProfiles[y].mDepthSlope + 0x800) >> 12);
             if ((f & 0xffff) >= w - 1) {
                 f1 = GetSlopeSnapSkipBits(i, b);
                 if (f1 != 0) {
@@ -114,10 +115,9 @@ again:
                 }
                 if (b & 0x20000000) {
                     if (mOwner != 0 && mVelocity->y > 0) {
-                        PlaneVector j1 =
-                            func_0200b2ac(mOwner->mPrevPos.x - (data_ov000_020c285c[y].mUnk_00 + (g << 12)),
-                                          mOwner->mPrevPos.y - (data_ov000_020c285c[y].mUnk_04 + (-h << 12)),
-                                          -data_ov000_020c2614[y].mUnk_00);
+                        PlaneVector j1 = func_0200b2ac(mOwner->mPrevPos.x - (gSlopeOrigins[y].mOffsetX + (g << 12)),
+                                                       mOwner->mPrevPos.y - (gSlopeOrigins[y].mOffsetY + (-h << 12)),
+                                                       -gSlopeAnglesByShape[y].mAngle);
                         if (j1.mY > -0x1000) {
                             mVelocity->y = -128;
                             b &= ~0x20000000;
@@ -177,14 +177,14 @@ again:
         }
         z2 = GetTileValueAt(h1, q);
         for (a1 = 0; a1 < 4; a1++) {
-            i = func_01ffef50(z2, j2, a1, i1);
+            i = ApplyNeighborSlopeRule(z2, j2, a1, i1);
             if (i != 0) {
                 goto again;
             }
         }
         i = GetTileValueAt(h1, q - 16);
         for (; a1 < 8; a1++) {
-            z = func_01ffef50(i, j2, a1, i1);
+            z = ApplyNeighborSlopeRule(i, j2, a1, i1);
             if (z != 0) {
                 i = z;
                 goto again;

@@ -12,7 +12,7 @@ void TileContact::KeepBestSideTile(u32 tileValue, u32 side) {
     u8 rank;
 
     tileKey = tileValue & 0xf0ff;
-    rank = data_ov000_020c2598[tileKey >> 12];
+    rank = gTileRankByKind[tileKey >> 12];
     if (mSideTileRanks[side] > rank) {
         mSideTileRanks[side] = rank;
         mSideTileValues[side] = tileKey;

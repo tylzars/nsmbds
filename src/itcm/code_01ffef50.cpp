@@ -274,22 +274,22 @@ u32 TileContact::ProbeTopBumpTile(s32 b, s32 c, u32 d, Unk01ffeff4D *e) {
     return k;
 }
 
-u32 func_01ffef50(u32 a, s32 b, u32 c, u32 d) {
-    u32 e;
+u32 ApplyNeighborSlopeRule(u32 tileValue, s32 positionInTile, u32 ruleIndex, u32 sideIndex) {
+    u32 isOnRuleSide;
 
-    e = 0;
-    if (d != 0) {
-        if (b < data_ov000_020c26ac[c][d].mUnk_00) {
-            e = 1;
+    isOnRuleSide = 0;
+    if (sideIndex != 0) {
+        if (positionInTile < gNeighborSlopeRules[ruleIndex][sideIndex].mSplitPosX) {
+            isOnRuleSide = 1;
         }
     } else {
-        if (b >= data_ov000_020c26ac[c][d].mUnk_00) {
-            e = 1;
+        if (positionInTile >= gNeighborSlopeRules[ruleIndex][sideIndex].mSplitPosX) {
+            isOnRuleSide = 1;
         }
     }
-    if (e != 0 && (a & 0x200000)) {
-        if ((a & 0xff) == data_ov000_020c26ac[c][d].mUnk_04) {
-            return (a & ~0xff) | data_ov000_020c26ac[c][d].mUnk_05;
+    if (isOnRuleSide != 0 && (tileValue & 0x200000)) {
+        if ((tileValue & 0xff) == gNeighborSlopeRules[ruleIndex][sideIndex].mMatchShape) {
+            return (tileValue & ~0xff) | gNeighborSlopeRules[ruleIndex][sideIndex].mReplacementShape;
         }
     }
     return 0;

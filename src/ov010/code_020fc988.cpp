@@ -15685,7 +15685,7 @@ void SlotPlayer::RefreshContactFlags(BOOL a) {
         v1->mContactFlags |= 0x2000;
     }
     if (data_ov000_020cacd4[v2] != 0) {
-        s32 v17 = gTileMapView->func_ov000_020b5ac8(v2);
+        s32 v17 = gTileMapView->GetPathOffsetHorizontal(v2);
         if (v17 < 0) {
             if ((v1->mContactFlags & 0x400) != 0) {
                 if (v1->mPos.x > data_ov000_020cadec[v2]) {

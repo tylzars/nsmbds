@@ -226,7 +226,7 @@ s32 UnkStruct_0216d030::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
-    if (data_ov000_020cacb8[0] != 0) {
+    if (gRegionTransitionRecordNumber[0] != 0) {
         return FALSE;
     }
     mUnk_504 = (v1 >> 20) & 0xf;
