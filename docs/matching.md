@@ -935,11 +935,11 @@
   the second value before the first store, set to itself as `v = (u8) v` after it (UnkStruct_020ee5b0::func_v6,
   Unk02105e3cB::UpdateTouchDragAndMove).
 - A copied vector's members read through `add rN, base, #off`, not from the base -> a pointer to the member, then the
-  copy from `*q` (UnkStruct_0212fae0::Draw, KoopaJr::func_ov028_0213faac).
+  copy from `*q` (UnkStruct_0212fae0::Draw, KoopaJr::RefreshAimRotation).
 - Four words more between a test and a store of one far member, its address made once -> the store written through the
   byte offset (`*(void **) ((u8 *) this + OFFSET) = 0;`) (TileMapView::func_ov000_020baa5c).
 - A vector from a call used as an argument once, its vtable stored again at once -> the call in the argument itself
-  (KoopaJr::func_ov028_0213faac).
+  (KoopaJr::RefreshAimRotation).
 - A copied vector's last store after the `adds`/`addne` of the next call's argument -> the absolute value of the other
   local before the copy, the copy through a pointer, the argument through a free inline that takes the pointer
   (UnkStruct_020c3294::StartImpulseMove, UnkStruct_020c3294::StartImpulseMoveWithEmitters,
