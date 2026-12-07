@@ -165,7 +165,7 @@ public:
     void AdvanceSpinnerTimerThenFall(s32 a);
     void AdvanceSpinnerRise(s32 a);
     void StartSpinnerRise();
-    void func_ov129_020dcb0c();
+    void func_ov129_020dcb0c(s32 a);
     void AdvanceSpinner();
     void InitSpinner();
     void ClearSpinnerActiveAndShown();

@@ -82,7 +82,7 @@ public:
     void AdvanceTouchPromptBlink();
     void ShowTouchPrompt();
     void HideTouchPrompt();
-    void func_ov128_020d955c();
+    void func_ov128_020d955c(s32 a);
     void AdvanceMistakeIconFly(s32 a);
     void AdvanceMistakeIconWait(s32 a);
     void StartMistakeIcons();

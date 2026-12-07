@@ -356,7 +356,7 @@ void PlatformRef::StartWave() {
 
 void PlatformRef::StartFallAndClearPlatform() {
     if (mPlatform != 0) {
-        mPlatform->SetSecondCurrentFunc((Unk02126d18FnA) &RiderPlatform::AdvanceFallAndEndIfOutOfBounds, 0);
+        mPlatform->SetSecondCurrentFunc(&RiderPlatform::AdvanceFallAndEndIfOutOfBounds, 0);
         mPlatform = 0;
     }
 }

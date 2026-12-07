@@ -45,7 +45,7 @@ public:
     void StartOffsetStepIfStopped();
     void AdvanceSmallOffsetStepThenFinish(s32 a);
     void AdvanceLargeOffsetStep(s32 a);
-    void NopOffsetStepHandler();
+    void NopOffsetStepHandler(s32 a);
     void AdvanceOffsetStep();
     void EnableOffsetSteps();
     void DisableOffsetSteps();

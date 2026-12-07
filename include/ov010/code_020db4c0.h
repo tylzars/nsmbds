@@ -83,7 +83,7 @@ public:
 };
 
 class UnkStruct_02125c9c;
-typedef BOOL (UnkStruct_02125c9c::*Unk02125c9cFn)();
+typedef void (UnkStruct_02125c9c::*Unk02125c9cFn)();
 
 class UnkStruct_02125c9c : public UnkStruct_02125b80 {
 public:

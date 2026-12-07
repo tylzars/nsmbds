@@ -22,7 +22,7 @@ Unk02125f28 data_ov010_02125f28 = {CreateHorizontalMover, 0xce00a7, LoadNinePart
 Unk02125f28 data_ov010_02125f34 = {func_ov010_020ddd38, 0xcd00a6, LoadNinePartQuadFilesWrapper};
 
 static inline Unk02125f48FnB func_ov010_02125f20_inline() {
-    return (Unk02125f48FnB) &HorizontalMover::NopDraw;
+    return &HorizontalMover::NopDraw;
 }
 
 extern "C" const s16 gHorizontalMoverMaxSpeeds[2] = {0x1000, 0x800};
@@ -40,7 +40,7 @@ static inline Unk02125f48Fn func_ov010_02125f18_inline() {
 }
 
 static inline Unk02125f48FnB func_ov010_02125ef8_inline() {
-    return (Unk02125f48FnB) &HorizontalMover::FlushAndDraw;
+    return &HorizontalMover::FlushAndDraw;
 }
 
 static inline Unk02125f48Fn func_ov010_02125f00_inline() {

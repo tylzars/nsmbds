@@ -1057,7 +1057,7 @@ void UnkStruct_020ce2dc::AdvanceSpinner() {
     (this->*gSpinnerStateAdvanceFuncs[mSpinners[0].mState])(0);
 }
 
-void UnkStruct_020ce2dc::func_ov128_020ce8e8() {}
+void UnkStruct_020ce2dc::func_ov128_020ce8e8(s32 a) {}
 
 void UnkStruct_020ce2dc::StartSpinnerRise() {
     mSpinners[0].mState = 1;
@@ -1295,7 +1295,7 @@ static inline Unk020ce2dcGFn func_ov128_020d078c_inline() {
 }
 
 static inline Unk020ce2dcFn func_ov128_020ce8e8_inline() {
-    return (Unk020ce2dcFn) &UnkStruct_020ce2dc::func_ov128_020ce8e8;
+    return &UnkStruct_020ce2dc::func_ov128_020ce8e8;
 }
 
 static inline Unk020ce2dcGFn func_ov128_020d0a74_inline() {

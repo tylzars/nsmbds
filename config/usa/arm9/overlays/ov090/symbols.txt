@@ -208,7 +208,7 @@ data_ov090_02184ed8 kind:data(any) addr:0x02184ed8 ambiguous
 @3580 kind:data(any) addr:0x02185000 local
 @3665 kind:data(any) addr:0x02185008 local
 @3660 kind:data(any) addr:0x02185010 local
-@3669 kind:data(any) addr:0x02185018 local
+@3675 kind:data(any) addr:0x02185018 local
 @3663 kind:data(any) addr:0x02185020 local
 @3658 kind:data(any) addr:0x02185028 local
 @3653 kind:data(any) addr:0x02185030 local
@@ -239,7 +239,7 @@ data_ov090_02185088 kind:data(any) addr:0x02185088 ambiguous
 @3606 kind:data(any) addr:0x02185210 local
 @3600 kind:data(any) addr:0x02185218 local
 @3594 kind:data(any) addr:0x02185220 local
-@3678 kind:data(any) addr:0x02185228 local
+@3684 kind:data(any) addr:0x02185228 local
 data_ov090_02185230 kind:data(any) addr:0x02185230 ambiguous
 data_ov090_02185350 kind:data(any) addr:0x02185350 ambiguous
 @6652 kind:data(any) addr:0x02185470 local

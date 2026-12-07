@@ -929,7 +929,7 @@ public:
     void AdvanceSpinnerTimerThenFall(s32 a);
     void AdvanceSpinnerRise(s32 a);
     void StartSpinnerRise();
-    void func_ov128_020ce8e8();
+    void func_ov128_020ce8e8(s32 a);
     void AdvanceSpinner();
     void InitSpinner();
     void ClearSpinnerActiveAndShown();

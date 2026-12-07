@@ -66,7 +66,7 @@ void RiderPlatform::UpdateRiders() {
     }
 }
 
-s32 RiderPlatform::AdvanceLineAndRiders() {
+s32 RiderPlatform::AdvanceLineAndRiders(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
         mDrawFunc = &RiderPlatform::FlushAndDraw;
@@ -113,7 +113,7 @@ s32 RiderPlatform::TryInitOnCreate() {
     mViewBoundsSize.mX = (scaledSize << 1) + 0x10;
     mViewBoundsSize.mY = (scaledSize << 1) + 0x10;
     mCurrentFunc = 0;
-    SetCurrentFunc((Unk02126d18FnA) &RiderPlatform::AdvanceLineAndRiders, 0);
+    SetCurrentFunc(&RiderPlatform::AdvanceLineAndRiders, 0);
     return 1;
 }
 

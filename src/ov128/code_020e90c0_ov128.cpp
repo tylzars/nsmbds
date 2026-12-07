@@ -1511,7 +1511,7 @@ void UnkStruct_020e90c0::AdvanceStopAndLoadImages(s32 dasherIndex) {
     FreeBlockIfNotNull(fileData);
 }
 
-void UnkStruct_020e90c0::func_ov128_020e9344() {}
+void UnkStruct_020e90c0::func_ov128_020e9344(s32 a) {}
 
 void UnkStruct_020e90c0::AdvanceEndPoseRiseThenImages(s32 dasherIndex) {
     if ((mDashers[dasherIndex].mPosY >> 12) == 192) {
@@ -1640,7 +1640,7 @@ static inline Unk020e90c0FnB func_ov128_020ec238_inline() {
 }
 
 static inline Unk020e90c0Fn func_ov128_020e9344_inline() {
-    return (Unk020e90c0Fn) &UnkStruct_020e90c0::func_ov128_020e9344;
+    return &UnkStruct_020e90c0::func_ov128_020e9344;
 }
 
 Unk020e90c0Fn gRoamerStateAdvanceFuncs[8] = {func_ov128_020eb82c_inline(), func_ov128_020eb7b0_inline(),

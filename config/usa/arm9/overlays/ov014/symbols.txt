@@ -73,10 +73,10 @@ gKuriboSecondColliderParams kind:data(any) addr:0x02132fb8
 @3663 kind:data(any) addr:0x02133008 local
 @3653 kind:data(any) addr:0x02133010 local
 @3723 kind:data(any) addr:0x02133018 local
-@3718 kind:data(any) addr:0x02133020 local
+@3721 kind:data(any) addr:0x02133020 local
 @3713 kind:data(any) addr:0x02133028 local
 @3708 kind:data(any) addr:0x02133030 local
-@3703 kind:data(any) addr:0x02133038 local
+@3709 kind:data(any) addr:0x02133038 local
 @3699 kind:data(any) addr:0x02133040 local
 @3693 kind:data(any) addr:0x02133048 local
 @3688 kind:data(any) addr:0x02133050 local

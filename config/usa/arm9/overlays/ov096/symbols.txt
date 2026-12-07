@@ -88,7 +88,7 @@ data_ov096_02188040 kind:data(any) addr:0x02188040 ambiguous
 @6321 kind:data(any) addr:0x021881e8 local
 @3728 kind:data(any) addr:0x021881f0 local
 @6297 kind:data(any) addr:0x021881f8 local
-@3839 kind:data(any) addr:0x02188200 local
+@3845 kind:data(any) addr:0x02188200 local
 data_ov096_02188208 kind:data(any) addr:0x02188208 ambiguous
 _ZGVv2$4549 kind:bss addr:0x02188340 local
 _ZGVv3$4441 kind:bss addr:0x02188344 local

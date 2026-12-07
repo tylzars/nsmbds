@@ -47,7 +47,7 @@ public:
 
 class HorizontalMover;
 typedef BOOL (HorizontalMover::*Unk02125f48Fn)(s32);
-typedef BOOL (HorizontalMover::*Unk02125f48FnB)();
+typedef void (HorizontalMover::*Unk02125f48FnB)();
 
 class HorizontalMover : public UnkStruct_02125b80 {
 public:

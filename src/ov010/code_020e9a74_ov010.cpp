@@ -48,14 +48,14 @@ void RiderPlatform::UpdateAngleFromWave() {
     mWaveAmplitude = amplitude;
 }
 
-s32 RiderPlatform::func_ov010_020e9d0c() {
+s32 RiderPlatform::func_ov010_020e9d0c(s32 a) {
     if (mSecondCurrentFuncStep == 0) {
         mSecondCurrentFuncStep++;
     }
     return 1;
 }
 
-s32 RiderPlatform::AdvanceFallAndEndIfOutOfBounds() {
+s32 RiderPlatform::AdvanceFallAndEndIfOutOfBounds(s32 a) {
     if (mSecondCurrentFuncStep == 0) {
         mSecondCurrentFuncStep++;
         mVelocity.x = 0;
@@ -81,7 +81,7 @@ s32 WavePlatform::TryInitOnCreate() {
     mWaveAmplitude = 0;
     UpdateAngleFromWave();
     mSecondCurrentFunc = 0;
-    SetSecondCurrentFunc((Unk02126d18FnA) &RiderPlatform::func_ov010_020e9d0c, 0);
+    SetSecondCurrentFunc(&RiderPlatform::func_ov010_020e9d0c, 0);
     return 1;
 }
 

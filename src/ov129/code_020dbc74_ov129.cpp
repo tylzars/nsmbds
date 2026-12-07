@@ -672,7 +672,7 @@ static inline const Unk020dbc74Fn &MultiActorStateFunc0() {
 }
 
 static inline const Unk020dbc74Fn &MultiSpinnerStateFunc0() {
-    return (Unk020dbc74Fn) &UnkStruct_020dbc74::func_ov129_020dcb0c;
+    return &UnkStruct_020dbc74::func_ov129_020dcb0c;
 }
 
 static inline const Unk020dbc74Fn &MultiActorStateFunc2() {
@@ -1186,7 +1186,7 @@ void UnkStruct_020dbc74::AdvanceSpinner() {
     (this->*gMultiSpinnerStateAdvanceFuncs[mSpinnerBlock.mSpinners[0].mState])(0);
 }
 
-void UnkStruct_020dbc74::func_ov129_020dcb0c() {}
+void UnkStruct_020dbc74::func_ov129_020dcb0c(s32 a) {}
 
 void UnkStruct_020dbc74::StartSpinnerRise() {
     mSpinnerBlock.mSpinners[0].mState = 1;

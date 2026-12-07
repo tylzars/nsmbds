@@ -73,7 +73,7 @@ static inline Unk020ead90FnB func_ov129_020ebe64_inline() {
 }
 
 static inline Unk020ead90FnB func_ov129_020eb6e4_inline() {
-    return (Unk020ead90FnB) &UnkStruct_020ead90::func_ov129_020eb6e4;
+    return &UnkStruct_020ead90::func_ov129_020eb6e4;
 }
 
 static inline Unk020ead90Fn func_ov129_020eb558_inline() {
@@ -472,7 +472,7 @@ void UnkStruct_020ead90::AdvanceResultTimerThenShowRank() {
     }
 }
 
-void UnkStruct_020ead90::func_ov129_020eb6e4(s32 a) {}
+void UnkStruct_020ead90::func_ov129_020eb6e4() {}
 
 void UnkStruct_020ead90::AdvanceCardToSlot(s32 cardIndex) {
     s32 slotOffset = cardIndex * 2;

@@ -31,7 +31,7 @@ s32 UnkStruct_02125c9c::TryInitOnCreate() {
     if (UnkStruct_02125b80::TryInitOnCreate() == 0) {
         return 0;
     }
-    mDrawFunc = (Unk02125c9cFn) &UnkStruct_02125c9c::FlushAndDraw;
+    mDrawFunc = &UnkStruct_02125c9c::FlushAndDraw;
     u32 params = mUnk_08;
     u32 lengthUnits = (params & 7) + 1;
     if (lengthUnits < 2) {

@@ -54,7 +54,7 @@ static inline Unk020d0b14Fn func_ov129_020d13d0_inline() {
 }
 
 static inline Unk020d0b14Fn func_ov129_020d0d88_inline() {
-    return (Unk020d0b14Fn) &UnkStruct_020d0b14::func_ov129_020d0d88;
+    return &UnkStruct_020d0b14::func_ov129_020d0d88;
 }
 
 static inline Unk020d0b14FnB func_ov129_020d2c70_inline() {
@@ -86,7 +86,7 @@ static inline Unk020d0b14Fn func_ov129_020d22e8_inline() {
 }
 
 static inline Unk020d0b14Fn func_ov129_020d22e4_inline() {
-    return (Unk020d0b14Fn) &UnkStruct_020d0b14::NopStateHandler;
+    return &UnkStruct_020d0b14::NopStateHandler;
 }
 
 static inline Unk020d0b14Fn func_ov129_020d204c_inline() {
@@ -110,7 +110,7 @@ static inline Unk020d0b14Fn func_ov129_020d1ebc_inline() {
 }
 
 static inline Unk020d0b14Fn func_ov129_020d12d4_inline() {
-    return (Unk020d0b14Fn) &UnkStruct_020d0b14::func_ov129_020d12d4;
+    return &UnkStruct_020d0b14::func_ov129_020d12d4;
 }
 
 static inline Unk020d0b14Fn func_ov129_020d1e00_inline() {
@@ -541,7 +541,7 @@ u8 gSideOneMovingImageIndices[4] = {6, 7, 6, 7};
 u8 gSideZeroRemovalImageIndices[6] = {0x10, 0x13, 0x14, 0x15, 0x16, 0x17};
 const u16 *gZoneTileBlockTiles[4] = {gSideZeroTopTiles, gSideZeroBottomTiles, gSideOneTopTiles, gSideOneBottomTiles};
 
-void UnkStruct_020d0b14::NopStateHandler() {}
+void UnkStruct_020d0b14::NopStateHandler(s32 a) {}
 
 void UnkStruct_020d0b14::AdvanceMoveInZone(s32 pieceIndex) {
     s16 lineFactor;
@@ -968,7 +968,7 @@ void UnkStruct_020d0b14::AdvanceEntranceFrameUp(s32 recordIndex) {
     }
 }
 
-void UnkStruct_020d0b14::func_ov129_020d12d4() {}
+void UnkStruct_020d0b14::func_ov129_020d12d4(s32 a) {}
 
 void UnkStruct_020d0b14::AdvanceEntranceFrameDown(s32 recordIndex) {
     if (mEntranceActors[recordIndex].mImageIndex != 0) {
@@ -1178,7 +1178,7 @@ u8 *gPieceImageFrameCountsByGroup[4] = {gPieceZoneImageFrameCounts, gPieceMoving
                                         gPieceExpiringImageFrameCounts, gPieceRemovalImageFrameCounts};
 Unk02118e0c data_ov129_021193ac = {func_ov129_020d2fe8, 0x16f016f, 1, 8, data_ov129_021192fc};
 
-void UnkStruct_020d0b14::func_ov129_020d0d88() {}
+void UnkStruct_020d0b14::func_ov129_020d0d88(s32 a) {}
 
 void UnkStruct_020d0b14::AdvanceZoneTileBlockImage(s32 slotIndex) {
     mZoneTileBlocks[slotIndex].mImageShownFrames++;

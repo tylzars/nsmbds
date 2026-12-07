@@ -264,7 +264,7 @@ BOOL Projectile::SetCurrentFunc(Unk020e3c0cFn func, s32 argument) {
     return 1;
 }
 
-BOOL Projectile::AdvanceSlotKind() {
+BOOL Projectile::AdvanceSlotKind(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
@@ -353,7 +353,7 @@ void Projectile::SetupSlotKind() {
     mVelocity.z = 0;
     mVelocityYPerCall = -0x700;
     mVelocityYLimit = -0x4000;
-    SetCurrentFunc((Unk020e3c0cFn) &Projectile::AdvanceSlotKind, 0);
+    SetCurrentFunc(&Projectile::AdvanceSlotKind, 0);
 }
 
 void Projectile::CreateEmittersAndRemove() {
@@ -475,10 +475,10 @@ void Projectile::SetupDiagonal() {
     mVelocity.z = 0;
     mVelocityYPerCall = 0;
     mVelocityYLimit = 0;
-    SetCurrentFunc((Unk020e3c0cFn) &Projectile::AdvanceDiagonal, 0);
+    SetCurrentFunc(&Projectile::AdvanceDiagonal, 0);
 }
 
-BOOL Projectile::AdvanceDiagonal() {
+BOOL Projectile::AdvanceDiagonal(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
@@ -528,7 +528,7 @@ void Projectile::SetupKindThree() {
     mVelocity.z = 0;
     mVelocityYPerCall = -0x700;
     mVelocityYLimit = -0x4000;
-    SetCurrentFunc((Unk020e3c0cFn) &Projectile::AdvanceKindThree, 0);
+    SetCurrentFunc(&Projectile::AdvanceKindThree, 0);
 }
 
 extern "C" const ColliderParams gOverlapColliderParams = {0, 0, 0x3000, 0x3000, 4, 0, 3, 0, 0, NULL};
@@ -541,7 +541,7 @@ extern "C" const s32 gKindThreeSlopeVelocityYs[5][2] = {
 extern "C" const s32 gSlopeVelocityYs[5][2] = {
     {0x4000, 0x4000}, {0x5c00, 0x3000}, {0x5c00, 0x3000}, {0x7800, 0x2000}, {0xa400, 0x1000}};
 
-BOOL Projectile::AdvanceKindThree() {
+BOOL Projectile::AdvanceKindThree(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {

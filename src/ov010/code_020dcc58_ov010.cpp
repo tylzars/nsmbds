@@ -9,11 +9,11 @@ inline UnkStruct_02125b80::~UnkStruct_02125b80() {}
 inline UnkStruct_02125c9c::~UnkStruct_02125c9c() {}
 
 static inline void func_ov010_020dd03c_inline(VerticalMover *mover) {
-    mover->mDrawFunc = (Unk02125c9cFn) &UnkStruct_02125c9c::NopDraw;
+    mover->mDrawFunc = &UnkStruct_02125c9c::NopDraw;
 }
 
 static inline void func_ov010_020dcee8_inline(VerticalMover *mover) {
-    mover->mDrawFunc = (Unk02125c9cFn) &UnkStruct_02125c9c::FlushAndDraw;
+    mover->mDrawFunc = &UnkStruct_02125c9c::FlushAndDraw;
 }
 
 Unk02125dd8 data_ov010_02125dd8 = {CreateVerticalMover, 0xcc00a5, LoadNinePartQuadFilesWrapper};

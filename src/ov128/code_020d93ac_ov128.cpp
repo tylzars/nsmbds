@@ -972,7 +972,7 @@ void UnkStruct_020db350::AdvanceMistakeIconFly(s32 iconIndex) {
     mMistakeIcons[iconIndex].mState = 2;
 }
 
-void UnkStruct_020db350::func_ov128_020d955c() {}
+void UnkStruct_020db350::func_ov128_020d955c(s32 a) {}
 
 void UnkStruct_020db350::HideTouchPrompt() {
     mIsPromptBlinking = 0;
@@ -1039,7 +1039,7 @@ static inline Unk020db350Fn0 func_ov128_020da0cc_inline();
 static inline Unk020db350Fn func_ov128_020d9cac_inline();
 
 static inline Unk020db350Fn func_ov128_020d955c_inline() {
-    return (Unk020db350Fn) &UnkStruct_020db350::func_ov128_020d955c;
+    return &UnkStruct_020db350::func_ov128_020d955c;
 }
 
 static inline Unk020db350Fn0 func_ov128_020da824_inline() {

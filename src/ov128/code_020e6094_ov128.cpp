@@ -1454,7 +1454,7 @@ void UnkStruct_020e6094::AdvanceOffsetStep() {
     (this->*gGridOffsetStepAdvanceFuncs[mOffsetSteps[0].mStep])(0);
 }
 
-void UnkStruct_020e6094::NopOffsetStepHandler() {}
+void UnkStruct_020e6094::NopOffsetStepHandler(s32 a) {}
 
 void UnkStruct_020e6094::AdvanceLargeOffsetStep(s32 offsetIndex) {
     mOffsetSteps[offsetIndex].mStepFrames++;
@@ -1772,7 +1772,7 @@ static inline Unk020e6094FnB func_ov128_020e68b8_inline() {
 }
 
 static inline Unk020e6094FnA func_ov128_020e67d8_inline() {
-    return (Unk020e6094FnA) &UnkStruct_020e6094::NopOffsetStepHandler;
+    return &UnkStruct_020e6094::NopOffsetStepHandler;
 }
 
 static inline Unk020e6094FnB func_ov128_020e68b4_inline() {
