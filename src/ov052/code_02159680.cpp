@@ -486,7 +486,7 @@ void CoinIcons::DrawIcons(PlayerPanel *panel) {
     }
     for (i = 0; i < goalCount; i++) {
         if ((mShownIconBits >> i) & 1) {
-            iconPosition = *(Unk02003bf8D *) &mIconPositions[mRowIndex][i];
+            iconPosition = mIconPositions[mRowIndex][i];
             iconPosition.x += mIconOffsetX[i];
             AddMainOamEntriesWithScale(gCoinIconsOamEntries[0], iconPosition.x, iconPosition.y, 0, 0, 0,
                                        &mIconScales[scaleOffset + i], 0, 0, 0);
