@@ -535,7 +535,7 @@ void UnkStruct_021570b0::AdvanceFourthPage() {
             return;
         }
         case 1:
-            if (func_02046c78() != 0 && data_02088804 < 2) {
+            if (IsMultiBootParentActive() != 0 && data_02088804 < 2) {
                 StartSoundId(0xe9, 0);
                 mUnk_16c = 4;
                 return;
@@ -770,7 +770,7 @@ void UnkStruct_021570b0::func_ov052_021577ec() {
                     data_0208883c |= 0x8000;
                     break;
                 }
-                if (func_02046c78() != 0) {
+                if (IsMultiBootParentActive() != 0) {
                     TryClearEntryFlag();
                 }
                 if (func_0200ec2c() == 0) {

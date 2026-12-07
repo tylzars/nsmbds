@@ -13,7 +13,7 @@ extern s32 data_02085344;
 
 extern s32 data_0208572c;
 
-extern s32 data_0208b728;
+extern s32 gPreviousSwitchCallback;
 
 extern s32 sSendVolatCallback;
 

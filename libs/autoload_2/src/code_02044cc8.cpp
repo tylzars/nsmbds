@@ -22,88 +22,87 @@ extern "C" {
 extern void HaltWithRegisters(void);
 
 extern const s16 data_02080304[];
-extern void (*data_0208b734)(Unk02044cc8 *a, void *b);
-extern void (*data_0208b738)(Unk02044cc8 *a, void *b, u32 c, s32 d);
+extern void (*gFreeHook)(Unk02044cc8 *a, void *b);
+extern void (*gAllocHook)(Unk02044cc8 *a, void *b, u32 c, s32 d);
 #include "autoload_3/data_0208b718.h"
 #include "autoload_3/data_02094264.h"
-extern void (*data_0208b728)(void *a, void *b);
-
+extern void (*gPreviousSwitchCallback)(void *a, void *b);
 }
 
-u16 data_020850e8 __attribute__((aligned(4))) = 3;
-void *data_020850ec[22] = {0,
-                           0,
-                           (void *) func_020454e8,
-                           (void *) func_020454c0,
-                           (void *) func_020451bc,
-                           (void *) func_020451ac,
-                           (void *) func_0204519c,
-                           (void *) func_0204510c,
-                           (void *) func_02044fe0,
-                           (void *) func_02044d70,
-                           (void *) func_02044d1c,
-                           (void *) func_02044fa4,
-                           (void *) func_02044f70,
-                           (void *) func_02044e10,
-                           (void *) func_02044cb8,
-                           (void *) func_02044f20,
-                           (void *) func_02044ef8,
-                           (void *) func_02044e94,
-                           (void *) func_02044e74,
-                           (void *) func_02044c60,
-                           (void *) func_02044c48,
-                           (void *) func_02044bec};
-void *data_02085144[22] = {0,
-                           0,
-                           (void *) func_020454a0,
-                           (void *) func_02045478,
-                           (void *) func_020451d8,
-                           (void *) func_020451d4,
-                           (void *) func_020451cc,
-                           (void *) func_020450f0,
-                           (void *) func_02044fac,
-                           (void *) func_02044d50,
-                           (void *) func_02044d08,
-                           (void *) func_02044f9c,
-                           (void *) func_02044f6c,
-                           (void *) func_02044e00,
-                           (void *) func_02044cb0,
-                           (void *) func_02044f0c,
-                           (void *) func_02044ee4,
-                           (void *) func_02044e84,
-                           (void *) func_02044e60,
-                           (void *) func_02044c58,
-                           (void *) func_02044c40,
-                           (void *) func_02044ba0};
-void *data_0208519c[22] = {0,
-                           0,
-                           (void *) func_02045538,
-                           (void *) func_02045518,
-                           (void *) func_020451d8,
-                           (void *) func_020451d4,
-                           (void *) func_020451cc,
-                           0,
-                           0,
-                           0,
-                           0,
-                           0,
-                           0,
-                           0,
-                           0,
-                           0,
-                           0,
-                           0,
-                           0,
-                           0,
-                           0,
-                           0};
+u16 gHeapOptionFlags __attribute__((aligned(4))) = 3;
+void *gExpHeapSlotTable[22] = {0,
+                               0,
+                               (void *) func_020454e8,
+                               (void *) func_020454c0,
+                               (void *) func_020451bc,
+                               (void *) func_020451ac,
+                               (void *) func_0204519c,
+                               (void *) func_0204510c,
+                               (void *) func_02044fe0,
+                               (void *) func_02044d70,
+                               (void *) func_02044d1c,
+                               (void *) func_02044fa4,
+                               (void *) func_02044f70,
+                               (void *) func_02044e10,
+                               (void *) func_02044cb8,
+                               (void *) func_02044f20,
+                               (void *) func_02044ef8,
+                               (void *) func_02044e94,
+                               (void *) func_02044e74,
+                               (void *) func_02044c60,
+                               (void *) func_02044c48,
+                               (void *) func_02044bec};
+void *gFrameHeapSlotTable[22] = {0,
+                                 0,
+                                 (void *) func_020454a0,
+                                 (void *) func_02045478,
+                                 (void *) func_020451d8,
+                                 (void *) func_020451d4,
+                                 (void *) func_020451cc,
+                                 (void *) func_020450f0,
+                                 (void *) func_02044fac,
+                                 (void *) func_02044d50,
+                                 (void *) func_02044d08,
+                                 (void *) func_02044f9c,
+                                 (void *) func_02044f6c,
+                                 (void *) func_02044e00,
+                                 (void *) func_02044cb0,
+                                 (void *) func_02044f0c,
+                                 (void *) func_02044ee4,
+                                 (void *) func_02044e84,
+                                 (void *) func_02044e60,
+                                 (void *) func_02044c58,
+                                 (void *) func_02044c40,
+                                 (void *) func_02044ba0};
+void *gDefaultHeapSlotTable[22] = {0,
+                                   0,
+                                   (void *) func_02045538,
+                                   (void *) func_02045518,
+                                   (void *) func_020451d8,
+                                   (void *) func_020451d4,
+                                   (void *) func_020451cc,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0};
 
-void func_020456f8(void *a, void *b) {
-    OS_SetThreadParameter((OSThread *) a, (u32) data_0208b72c);
-    data_0208b72c = (Unk02044cc8 *) OS_GetThreadParameter((OSThread *) b);
-    OS_SetThreadParameter((OSThread *) b, 0);
-    if (data_0208b728 != NULL) {
-        data_0208b728(a, b);
+void SwapCurrentHeapOnThreadSwitch(void *stoppingThread, void *startingThread) {
+    OS_SetThreadParameter((OSThread *) stoppingThread, (u32) data_0208b72c);
+    data_0208b72c = (Unk02044cc8 *) OS_GetThreadParameter((OSThread *) startingThread);
+    OS_SetThreadParameter((OSThread *) startingThread, 0);
+    if (gPreviousSwitchCallback != NULL) {
+        gPreviousSwitchCallback(stoppingThread, startingThread);
     }
 }
 
@@ -115,117 +114,119 @@ void SetThreadHeap(void *thread, void *heap) {
     }
 }
 
-void func_02045690(void) {
+void HookThreadSwitch(void) {
     u32 i;
 
     i = OS_DisableInterrupts();
-    data_0208b728 = (void (*)(void *, void *)) OS_SetSwitchThreadCallback((void *) func_020456f8);
+    gPreviousSwitchCallback =
+        (void (*)(void *, void *)) OS_SetSwitchThreadCallback((void *) SwapCurrentHeapOnThreadSwitch);
     OS_RestoreInterrupts(i);
 }
 
-void *func_02045650(void *a, s32 b) {
-    void *r;
+void *CreateMainHeapInBlock(void *block, s32 size) {
+    void *heap;
 
-    r = func_0204540c(a, b);
-    if (r != NULL) {
-        data_0208b730 = (Unk02044cc8 *) r;
-        data_0208b72c = (Unk02044cc8 *) r;
+    heap = CreateExpHeapInBlock(block, size);
+    if (heap != NULL) {
+        data_0208b730 = (Unk02044cc8 *) heap;
+        data_0208b72c = (Unk02044cc8 *) heap;
     }
     data_0208b718 = 1;
-    return r;
+    return heap;
 }
 
 void CreateMainHeapAndHookThreadSwitch(void) {
     s32 s;
     void *r;
-    data_0208b724 = (OSArenaId) 0;
-    s = *((volatile s32 *) (&data_0208b71c));
-    if (data_0208b71c == 0) {
+    gMainHeapArena = (OSArenaId) 0;
+    s = *((volatile s32 *) (&gMainHeapSizeOverride));
+    if (gMainHeapSizeOverride == 0) {
         r = OS_GetArenaLo((OSArenaId) 0);
-        s = (s32) OS_GetArenaHi(data_0208b724) - ((s32) r + 31 & ~31);
+        s = (s32) OS_GetArenaHi(gMainHeapArena) - ((s32) r + 31 & ~31);
     }
-    if (func_02045650(OS_AllocFromArenaLo(data_0208b724, s, 32), s) != 0) {
-        func_02045690();
+    if (CreateMainHeapInBlock(OS_AllocFromArenaLo(gMainHeapArena, s, 32), s) != 0) {
+        HookThreadSwitch();
     }
 }
 
-void func_020455a0(Unk02044cc8 *self, void *a, void *b, Unk02044cc8 *c) {
-    *(void **) self = &data_0208519c[2];
-    self->mUnk_04 = (u32) a;
-    self->mUnk_08 = (u32) b;
-    self->mUnk_0c = c;
+void InitHeapFields(Unk02044cc8 *self, void *start, void *extent, Unk02044cc8 *parent) {
+    *(void **) self = &gDefaultHeapSlotTable[2];
+    self->mStart = (u32) start;
+    self->mUnk_08 = (u32) extent;
+    self->mUnk_0c = parent;
     self->mUnk_10 = 0;
     self->mUnk_10 = 0x4000;
 }
 
 Unk02044cc8 *InitExpHeapWithMutex(Unk02044cc8 *self, void *a, s32 b, Unk02044cc8 *c, NNSFndHeapHandle d) {
-    func_020455a0(self, a, (void *) b, c);
-    *(void **) self = &data_020850ec[2];
-    self->mUnk_14 = d;
-    OS_InitMutex(&self->mUnk_18);
+    InitHeapFields(self, a, (void *) b, c);
+    *(void **) self = &gExpHeapSlotTable[2];
+    self->mHandle = d;
+    OS_InitMutex(&self->mMutex);
     return self;
 }
 
-Unk02044cc8 *func_02045548(Unk02044cc8 *self, void *a, s32 b, Unk02044cc8 *c, NNSFndHeapHandle d) {
-    func_020455a0(self, a, (void *) b, c);
-    *(void **) self = &data_02085144[2];
-    self->mUnk_14 = d;
+Unk02044cc8 *InitFrameHeapWithoutMutex(Unk02044cc8 *self, void *start, s32 extent, Unk02044cc8 *parent,
+                                       NNSFndHeapHandle handle) {
+    InitHeapFields(self, start, (void *) extent, parent);
+    *(void **) self = &gFrameHeapSlotTable[2];
+    self->mHandle = handle;
     return self;
 }
 
 void func_02045538(Unk02044cc8 *self) {
-    *(void **) self = &data_0208519c[2];
+    *(void **) self = &gDefaultHeapSlotTable[2];
 }
 
 Unk02044cc8 *func_02045518(Unk02044cc8 *self) {
-    *(void **) self = &data_0208519c[2];
+    *(void **) self = &gDefaultHeapSlotTable[2];
     operator delete(self);
     return self;
 }
 
 void func_02045508(Unk02044cc8 *self) {
-    *(void **) self = &data_0208519c[2];
+    *(void **) self = &gDefaultHeapSlotTable[2];
 }
 
 Unk02044cc8 *func_020454e8(Unk02044cc8 *self) {
-    *(void **) self = &data_020850ec[2];
+    *(void **) self = &gExpHeapSlotTable[2];
     func_02045508(self);
     return self;
 }
 
 Unk02044cc8 *func_020454c0(Unk02044cc8 *self) {
-    *(void **) self = &data_020850ec[2];
+    *(void **) self = &gExpHeapSlotTable[2];
     func_02045508(self);
     operator delete(self);
     return self;
 }
 
 Unk02044cc8 *func_020454a0(Unk02044cc8 *self) {
-    *(void **) self = &data_02085144[2];
+    *(void **) self = &gFrameHeapSlotTable[2];
     func_02045508(self);
     return self;
 }
 
 Unk02044cc8 *func_02045478(Unk02044cc8 *self) {
-    *(void **) self = &data_02085144[2];
+    *(void **) self = &gFrameHeapSlotTable[2];
     func_02045508(self);
     operator delete(self);
     return self;
 }
 
-void *func_0204540c(void *a, s32 b) {
-    s32 n;
-    void *q;
-    NNSFndHeapHandle e;
+void *CreateExpHeapInBlock(void *block, s32 size) {
+    s32 innerSize;
+    void *innerStart;
+    NNSFndHeapHandle handle;
 
-    n = b - 0x30;
-    q = (u8 *) a + 0x30;
-    e = NNS_FndCreateExpHeapEx(q, n, data_020850e8);
-    if (e != NULL) {
-        if (a != NULL) {
-            InitExpHeapWithMutex((Unk02044cc8 *) a, q, n, NULL, e);
+    innerSize = size - 0x30;
+    innerStart = (u8 *) block + 0x30;
+    handle = NNS_FndCreateExpHeapEx(innerStart, innerSize, gHeapOptionFlags);
+    if (handle != NULL) {
+        if (block != NULL) {
+            InitExpHeapWithMutex((Unk02044cc8 *) block, innerStart, innerSize, NULL, handle);
         }
-        return a;
+        return block;
     }
     return NULL;
 }
@@ -255,7 +256,7 @@ Unk02044cc8 *func_02045338(s32 a, Unk02044cc8 *b) {
     p = (Unk02044cc8 *) func_02045040(h, t, 4);
     if (p != NULL) {
         q = (u8 *) p + 0x30;
-        e = NNS_FndCreateExpHeapEx(q, n, data_020850e8);
+        e = NNS_FndCreateExpHeapEx(q, n, gHeapOptionFlags);
         if (e == NULL) {
             func_02044d94(h, p);
             p = NULL;
@@ -298,12 +299,12 @@ Unk02044cc8 *func_02045240(s32 a, Unk02044cc8 *b, s32 c) {
     p = (Unk02044cc8 *) func_02045040(h, t, c);
     if (p != 0) {
         q = (u8 *) p + n - 0x30;
-        e = NNS_FndCreateFrmHeapEx(q, d, data_020850e8);
+        e = NNS_FndCreateFrmHeapEx(q, d, gHeapOptionFlags);
         if (e == 0) {
             func_02044d94(h, p);
             p = 0;
         } else if (p != 0) {
-            func_02045548(p, q, d, h, e);
+            InitFrameHeapWithoutMutex(p, q, d, h, e);
         }
     }
     return p;
@@ -320,7 +321,7 @@ void LockHeap(Unk02044cc8 *self) {
     self->func_v2();
 }
 
-void func_020451dc(Unk02044cc8 *self) {
+void UnlockHeap(Unk02044cc8 *self) {
     self->func_v3();
 }
 
@@ -333,15 +334,15 @@ s32 func_020451cc(void) {
 }
 
 void func_020451bc(Unk02044cc8 *self) {
-    OS_LockMutex(&self->mUnk_18);
+    OS_LockMutex(&self->mMutex);
 }
 
 void func_020451ac(Unk02044cc8 *self) {
-    OS_UnlockMutex(&self->mUnk_18);
+    OS_UnlockMutex(&self->mMutex);
 }
 
 void func_0204519c(Unk02044cc8 *self) {
-    OS_TryLockMutex(&self->mUnk_18);
+    OS_TryLockMutex(&self->mMutex);
 }
 
 void DeleteHeap(Unk02044cc8 *self) {
@@ -349,9 +350,9 @@ void DeleteHeap(Unk02044cc8 *self) {
 
     LockHeap(self);
     self->func_v5();
-    self->mUnk_04 = NULL;
+    self->mStart = NULL;
     self->mUnk_08 = NULL;
-    func_020451dc(self);
+    UnlockHeap(self);
     p = self->mUnk_0c;
     self->func_v0();
     if (p != NULL) {
@@ -359,18 +360,18 @@ void DeleteHeap(Unk02044cc8 *self) {
     }
 }
 
-void func_02045128(Unk02044cc8 *self) {
+void DeleteHeapWrapper(Unk02044cc8 *self) {
     DeleteHeap(self);
 }
 
 void func_0204510c(Unk02044cc8 *self) {
-    NNS_FndDestroyExpHeap(self->mUnk_14);
-    self->mUnk_14 = NULL;
+    NNS_FndDestroyExpHeap(self->mHandle);
+    self->mHandle = NULL;
 }
 
 void func_020450f0(Unk02044cc8 *self) {
-    NNS_FndDestroyFrmHeap(self->mUnk_14);
-    self->mUnk_14 = NULL;
+    NNS_FndDestroyFrmHeap(self->mHandle);
+    self->mHandle = NULL;
 }
 
 void *func_02045040(Unk02044cc8 *self, u32 a, s32 b) {
@@ -381,38 +382,38 @@ void *func_02045040(Unk02044cc8 *self, u32 a, s32 b) {
         a = GetHeapAllocatableSize(self, b);
     }
     r = self->func_v6(a, b);
-    if (data_0208b738 != NULL && (self->mUnk_10 & 0x400)) {
-        data_0208b738(self, r, a, b);
+    if (gAllocHook != NULL && (self->mUnk_10 & 0x400)) {
+        gAllocHook(self, r, a, b);
     }
     if (r == NULL && (self->mUnk_10 & 0x4000)) {
         HaltWithRegisters();
     }
-    func_020451dc(self);
+    UnlockHeap(self);
     return r;
 }
 
-s32 func_02045014(s32 a, u32 b) {
-    s32 s;
-    u32 m;
+s32 ComputeRoundedAlignment(s32 alignment, u32 minimumAlignment) {
+    s32 sign;
+    u32 magnitude;
 
-    if (a >= 0) {
-        s = 1;
+    if (alignment >= 0) {
+        sign = 1;
     } else {
-        s = -1;
+        sign = -1;
     }
-    m = a * s;
-    while (b < m) {
-        b <<= 1;
+    magnitude = alignment * sign;
+    while (minimumAlignment < magnitude) {
+        minimumAlignment <<= 1;
     }
-    return b * s;
+    return minimumAlignment * sign;
 }
 
 void func_02044fe0(Unk02044cc8 *self, void *a, s32 b) {
-    NNS_FndAllocFromExpHeapEx(self->mUnk_14, (u32) a, func_02045014(b, 4));
+    NNS_FndAllocFromExpHeapEx(self->mHandle, (u32) a, ComputeRoundedAlignment(b, 4));
 }
 
 void func_02044fac(Unk02044cc8 *self, void *a, s32 b) {
-    NNS_FndAllocFromFrmHeapEx(self->mUnk_14, (u32) a, func_02045014(b, 4));
+    NNS_FndAllocFromFrmHeapEx(self->mHandle, (u32) a, ComputeRoundedAlignment(b, 4));
 }
 
 s32 func_02044fa4(void) {
@@ -426,36 +427,36 @@ s32 func_02044f9c(void) {
 void func_02044f74(Unk02044cc8 *self) {
     LockHeap(self);
     self->func_v10();
-    func_020451dc(self);
+    UnlockHeap(self);
 }
 
 void func_02044f70(void) {}
 
 void func_02044f6c(void) {}
 
-u32 func_02044f34(Unk02044cc8 *self) {
+u32 GetHeapAllocatableSizeWordAligned(Unk02044cc8 *self) {
     u32 r;
 
     LockHeap(self);
     r = self->func_v13();
-    func_020451dc(self);
+    UnlockHeap(self);
     return r;
 }
 
 u32 func_02044f20(Unk02044cc8 *self) {
-    return NNS_FndGetAllocatableSizeForExpHeapEx(self->mUnk_14, 4);
+    return NNS_FndGetAllocatableSizeForExpHeapEx(self->mHandle, 4);
 }
 
 u32 func_02044f0c(Unk02044cc8 *self) {
-    return NNS_FndGetAllocatableSizeForFrmHeapEx(self->mUnk_14, 4);
+    return NNS_FndGetAllocatableSizeForFrmHeapEx(self->mHandle, 4);
 }
 
 u32 func_02044ef8(Unk02044cc8 *self) {
-    return NNS_FndGetAllocatableSizeForExpHeapEx(self->mUnk_14, 4);
+    return NNS_FndGetAllocatableSizeForExpHeapEx(self->mHandle, 4);
 }
 
 u32 func_02044ee4(Unk02044cc8 *self) {
-    return NNS_FndGetAllocatableSizeForFrmHeapEx(self->mUnk_14, 4);
+    return NNS_FndGetAllocatableSizeForFrmHeapEx(self->mHandle, 4);
 }
 
 u32 GetHeapAllocatableSize(Unk02044cc8 *self, s32 alignment) {
@@ -463,41 +464,41 @@ u32 GetHeapAllocatableSize(Unk02044cc8 *self, s32 alignment) {
 
     LockHeap(self);
     size = self->func_v15(alignment);
-    func_020451dc(self);
+    UnlockHeap(self);
     return size;
 }
 
 u32 func_02044e94(Unk02044cc8 *self, s32 a) {
-    return NNS_FndGetAllocatableSizeForExpHeapEx(self->mUnk_14, a);
+    return NNS_FndGetAllocatableSizeForExpHeapEx(self->mHandle, a);
 }
 
 u32 func_02044e84(Unk02044cc8 *self, s32 a) {
-    return NNS_FndGetAllocatableSizeForFrmHeapEx(self->mUnk_14, a);
+    return NNS_FndGetAllocatableSizeForFrmHeapEx(self->mHandle, a);
 }
 
 u32 func_02044e74(Unk02044cc8 *self) {
-    return NNS_FndGetTotalFreeSizeForExpHeap(self->mUnk_14);
+    return NNS_FndGetTotalFreeSizeForExpHeap(self->mHandle);
 }
 
 u32 func_02044e60(Unk02044cc8 *self) {
-    return NNS_FndGetAllocatableSizeForFrmHeapEx(self->mUnk_14, 4);
+    return NNS_FndGetAllocatableSizeForFrmHeapEx(self->mHandle, 4);
 }
 
-u32 func_02044e20(Unk02044cc8 *self, s32 a, s32 b) {
+u32 ResizeHeapBlock(Unk02044cc8 *self, s32 block, s32 size) {
     u32 r;
 
     LockHeap(self);
-    r = self->func_v11(a, b);
-    func_020451dc(self);
+    r = self->func_v11(block, size);
+    UnlockHeap(self);
     return r;
 }
 
 u32 func_02044e10(Unk02044cc8 *self, void *a, u32 b) {
-    return NNS_FndResizeForMBlockExpHeap(self->mUnk_14, a, b);
+    return NNS_FndResizeForMBlockExpHeap(self->mHandle, a, b);
 }
 
 u32 func_02044e00(Unk02044cc8 *self, void *a, u32 b) {
-    return func_02056694(self->mUnk_14, a, b);
+    return func_02056694(self->mHandle, a, b);
 }
 
 void func_02044d94(Unk02044cc8 *self, void *a) {
@@ -505,16 +506,16 @@ void func_02044d94(Unk02044cc8 *self, void *a) {
         return;
     }
     LockHeap(self);
-    if (data_0208b734 != NULL && (self->mUnk_10 & 0x800)) {
-        data_0208b734(self, a);
+    if (gFreeHook != NULL && (self->mUnk_10 & 0x800)) {
+        gFreeHook(self, a);
     }
     self->func_v7(a);
-    func_020451dc(self);
+    UnlockHeap(self);
 }
 
 void func_02044d70(Unk02044cc8 *self, void *a) {
     if (a != NULL) {
-        NNS_FndFreeToExpHeap(self->mUnk_14, a);
+        NNS_FndFreeToExpHeap(self->mHandle, a);
     }
 }
 
@@ -524,16 +525,16 @@ void func_02044d50(Unk02044cc8 *self, void *a) {
     }
 }
 
-void func_02044d38(void *a, NNSFndHeapHandle b) {
-    NNS_FndFreeToExpHeap(b, a);
+void FreeVisitedBlock(void *block, NNSFndHeapHandle handle) {
+    NNS_FndFreeToExpHeap(handle, block);
 }
 
 void func_02044d1c(Unk02044cc8 *self) {
-    NNS_FndVisitAllocatedForExpHeap(self->mUnk_14, (void (*)(void *, NNSFndHeapHandle, u32)) func_02044d38, 0);
+    NNS_FndVisitAllocatedForExpHeap(self->mHandle, (void (*)(void *, NNSFndHeapHandle, u32)) FreeVisitedBlock, 0);
 }
 
 void func_02044d08(Unk02044cc8 *self) {
-    NNS_FndFreeToFrmHeap(self->mUnk_14, 3);
+    NNS_FndFreeToFrmHeap(self->mHandle, 3);
 }
 
 u32 GetHeapBlockSize(Unk02044cc8 *self, s32 block) {
@@ -541,19 +542,19 @@ u32 GetHeapBlockSize(Unk02044cc8 *self, s32 block) {
 
     LockHeap(self);
     size = self->func_v12(block);
-    func_020451dc(self);
+    UnlockHeap(self);
     return size;
 }
 
 u8 data_0208b718;
-void (*data_0208b734)(Unk02044cc8 *a, void *b);
+void (*gFreeHook)(Unk02044cc8 *a, void *b);
 Unk02044cc8 *data_0208b72c;
 Unk02044cc8 *data_0208b730;
-void (*data_0208b728)(void *a, void *b);
-OSArenaId data_0208b724;
+void (*gPreviousSwitchCallback)(void *a, void *b);
+OSArenaId gMainHeapArena;
 Unk02044cc8 *data_0208b720;
-void (*data_0208b738)(Unk02044cc8 *a, void *b, u32 c, s32 d);
-s32 data_0208b71c;
+void (*gAllocHook)(Unk02044cc8 *a, void *b, u32 c, s32 d);
+s32 gMainHeapSizeOverride;
 
 inline UnkStruct_02026074::UnkStruct_02026074() {
     mUnk_04 = 0;

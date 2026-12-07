@@ -137,7 +137,7 @@ void MBi_ChildStartMP(Unk0207b6e4 *a, void *b) {
         return;
     }
     p = wmWork;
-    r = func_02070f78((void (*)(void *)) ChildStateOutStartMP, b, p->mUnk_12, (u32) a, p->mUnk_10, 1, 0, 0, 0, 1, 1);
+    r = WM_StartMPEx((void (*)(void *)) ChildStateOutStartMP, b, p->mUnk_12, (u32) a, p->mUnk_10, 1, 0, 0, 0, 1, 1);
     if (r == 2) {
         return;
     }
@@ -367,7 +367,7 @@ s32 MBi_MPSendToParent(s32 a, u16 b, void *c) {
     if (IsSendEnabled() == 0) {
         return 1;
     }
-    r = WM_SetMPDataToPortEx((void (*)(void *)) func_0207b7b0, 0, c, (u16) a, b, 1, 3);
+    r = WM_SetMPDataToPortEx((void (*)(void *)) ProcessMpSendToParentMessage, 0, c, (u16) a, b, 1, 3);
     if (r == 2) {
         wmWork->mUnk_20 = 1;
         r = 2;
@@ -375,7 +375,7 @@ s32 MBi_MPSendToParent(s32 a, u16 b, void *c) {
     return r;
 }
 
-void func_0207b7b0(Unk0207b298 *a) {
+void ProcessMpSendToParentMessage(Unk0207b298 *a) {
     wmWork->mUnk_20 = 0;
     if (a->mUnk_02 == 0) {
         if (wmWork->mUnk_00 != 0) {
@@ -399,21 +399,21 @@ void MBi_WMClearCallback(void) {
     WM_SetPortCallback(1, (void (*)(void *)) 0, NULL);
 }
 
-void func_0207b6e4(Unk0207b6e4 *a, void *b) {
+void SetupFakeChild(Unk0207b6e4 *workBuffer, void *userRecord) {
     if (mbf_initialize != 0) {
         return;
     }
     mbf_initialize = 1;
-    MI_CpuFill8(a, 0, 0x5f20);
-    mbf_work = a;
-    a->mUnk_5f0e = 0;
-    MI_CpuCopy8(b, mbf_work->mUnk_05c4, 22);
+    MI_CpuFill8(workBuffer, 0, 0x5f20);
+    mbf_work = workBuffer;
+    workBuffer->mUnk_5f0e = 0;
+    MI_CpuCopy8(userRecord, mbf_work->mUnk_05c4, 22);
     MBi_SetBeaconRecvStatusBuffer(mbf_work->mUnk_05e8);
     MB_InitRecvGameInfoStatus();
-    func_02078358((u32) MBFi_ScanLock, (u32) MBFi_ScanUnlock);
+    SetScanLockFunctions((u32) MBFi_ScanLock, (u32) MBFi_ScanUnlock);
 }
 
-void func_0207b5c4(void) {
+void StartFakeChildEnd(void) {
     if (mbf_work->mUnk_5f04 != 0) {
         return;
     }
@@ -484,9 +484,9 @@ void MBFi_CommChangeChildState(s32 a, void *b) {
     }
 }
 
-void func_0207b474(void *a, u32 b) {
-    mbf_work->mUnk_05dc = a;
-    mbf_work->mUnk_05e4 = b;
+void StartFakeScan(void *stateHandler, u32 gameGroupId) {
+    mbf_work->mUnk_05dc = stateHandler;
+    mbf_work->mUnk_05e4 = gameGroupId;
     mbf_work->mUnk_0584 = 0;
     mbf_work->mUnk_0580 = &mbf_work->mUnk_04c0;
     mbf_work->mUnk_5ef8 = 1;

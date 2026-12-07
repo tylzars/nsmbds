@@ -13,10 +13,10 @@ typedef struct Unk0208ba40 {
 } Unk0208ba40;
 
 u32 TryStartFakeScan(u32 a);
-u32 func_020467e8(void);
-void func_020467f8(u32 a);
-u32 func_02046808(void);
-void func_02046818(u16 a);
+u32 GetFakeChildState(void);
+void SetFakeChildState(u32 state);
+u32 GetFakeScanState(void);
+void SetFakeScanState(u16 state);
 u8 *func_02046828(u32 a);
 void *func_02046860(void);
 u8 *func_0204688c(u32 a);
@@ -28,7 +28,7 @@ u32 GetLinkLevel(void);
 u32 func_02046c34(void);
 u32 func_02046c44(u32 a);
 u32 func_02046c5c(void);
-u32 func_02046c78(void);
+u32 IsMultiBootParentActive(void);
 u32 ConnectionMB_IsMultiBootChild(void);
 u32 TryShutDownWireless(void);
 Unk0208ba40 *func_02046e98(u32 a);

@@ -176,7 +176,7 @@ BOOL SetupResourceFile(NNSG3dResFileHeader *a, s32 b) {
         if (t != 0) {
             u32 z = (u8 *) t + t->mTexInfo.mOfsTex - (u8 *) a;
             if (b != 0) {
-                func_02044af8(data_0208b72c, a, z);
+                ResizeHeapBlockOrNull(data_0208b72c, a, z);
             }
         }
     }

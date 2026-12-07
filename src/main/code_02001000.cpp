@@ -204,10 +204,10 @@ u8 *func_02001050(u32 a) {
     u8 *c;
 
     if (b != NULL) {
-        if (func_02046210() == 0) {
+        if (IsFakeScanActive() == 0) {
             c = b + 0x50;
         } else {
-            c = (u8 *) func_020463ec() + a * 0x4c0 + 0x220;
+            c = (u8 *) GetFakeParentGameInfoTable() + a * 0x4c0 + 0x220;
         }
         if (c[1] != 0) {
             return c;
@@ -226,7 +226,7 @@ u8 *func_0200102c(u32 a) {
 }
 
 void func_02001000(void) {
-    if (func_02046c78() == 0) {
+    if (IsMultiBootParentActive() == 0) {
         return;
     }
     TryClearEntryFlag();

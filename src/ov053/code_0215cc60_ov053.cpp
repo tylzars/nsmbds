@@ -5,7 +5,7 @@
 u8 data_ov053_0215cce0[0x2a800];
 
 void func_ov053_0215cc9c(void) {
-    data_ov000_020caa28 = (Unk02044cc8 *) func_0204540c(data_ov053_0215cce0, 0x2a800);
+    data_ov000_020caa28 = (Unk02044cc8 *) CreateExpHeapInBlock(data_ov053_0215cce0, 0x2a800);
 }
 
 void func_ov053_0215cc70(void) {

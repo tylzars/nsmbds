@@ -49,7 +49,7 @@ s32 UnkStruct_02138fb8::TryInitOnCreate() {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x110;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x10;
     SetupTextTargetsAndClearMap((u8 *) G2_GetBG1CharPtr(), 0, 15, (u16 *) G2_GetBG1ScrPtr(), 612, 24, 4);
-    if (func_02046c78() != 0) {
+    if (IsMultiBootParentActive() != 0) {
         RenderTextToScreenMap(112, 0, 0, 1, 0);
         func_ov130_021347e4(112, 5);
     } else {
@@ -132,7 +132,7 @@ s32 UnkStruct_02138fb8::AdvanceOnExecute() {
             }
             break;
         case 2:
-            if (func_02046c78() != 0) {
+            if (IsMultiBootParentActive() != 0) {
                 func_ov130_021346fc();
             }
             UnkStruct_02134608 *v6 = mUnk_1a4;
@@ -226,7 +226,7 @@ void UnkStruct_02134608::func_ov130_021345b8(s32 a) {
 
 void UnkStruct_02134608::func_ov130_02134560(s32 a) {
     s32 v1;
-    if (func_02046c78() != 0) {
+    if (IsMultiBootParentActive() != 0) {
         v1 = 0;
     } else {
         v1 = 2;

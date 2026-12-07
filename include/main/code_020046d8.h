@@ -5,7 +5,7 @@
 #include "main/code_0200a234.h"
 struct OSThread;
 
-extern u16 data_020850e8;
+extern u16 gHeapOptionFlags;
 extern u8 data_02094384[];
 extern const u32 data_02026248[4];
 extern u8 data_02039808[8];

@@ -31,7 +31,7 @@ typedef struct Unk02044444A {
 
 s32 func_02044cb8(s32 a, s32 b);
 s32 func_02044cb0(void);
-s32 func_02044c70(Unk02044cc8 *a, s32 b);
+s32 ExchangeHeapGroupId(Unk02044cc8 *heap, s32 groupId);
 s32 func_02044c58(void);
 u16 func_02044c60(Unk02044cc8 *a, u16 b);
 s32 func_02044c48(Unk02044cc8 *a);
@@ -45,7 +45,7 @@ void *func_02044b3c(Unk02044cc8 *a, u32 b, s32 c);
 void *func_02044b2c(Unk02044cc8 *a, u32 b);
 void func_02044b20(Unk02044cc8 *a, void *b);
 void func_02044b14(Unk02044cc8 *a);
-void *func_02044af8(Unk02044cc8 *a, void *b, u32 c);
+void *ResizeHeapBlockOrNull(Unk02044cc8 *heap, void *block, u32 size);
 void func_02044ad8(u32 a, Unk02044cc8 *b);
 void func_02044ab0(void *a, Unk02044cc8 *b);
 void *func_02044a8c(s32 a, u32 b);

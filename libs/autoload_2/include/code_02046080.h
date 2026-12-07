@@ -43,11 +43,11 @@ void func_0204614c(void);
 BOOL TryInitAndEnableWireless(void);
 void func_020461ac(void);
 BOOL func_020461c0(void);
-s32 func_02046210(void);
+s32 IsFakeScanActive(void);
 BOOL func_02046220(void);
 BOOL TryEntryToFakeParent(void *a);
 BOOL TryEndFakeScanAndFreeBuffer(void);
-Unk0208e7e0 *func_020463ec(void);
+Unk0208e7e0 *GetFakeParentGameInfoTable(void);
 Unk0208c0c0 *RefreshFakeParentTables(void);
 
 extern Unk0208c0c0 data_0208c0c0[4];

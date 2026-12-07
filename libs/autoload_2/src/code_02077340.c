@@ -391,9 +391,9 @@ void MBi_SetBeaconRecvStatusBuffer(void *a) {
     mbrsp = a;
 }
 
-void func_02078358(u32 a, u32 b) {
-    sLockFunc = a;
-    sUnlockFunc = b;
+void SetScanLockFunctions(u32 lockFunction, u32 unlockFunction) {
+    sLockFunc = lockFunction;
+    sUnlockFunc = unlockFunction;
 }
 
 void MBi_MakeGameInfo(Unk02077340 *entry, MBGameRegistry *params, void *record) {

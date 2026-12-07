@@ -23,10 +23,10 @@ s32 IsScanGameInfoMatch(Unk0207ce20 *a) {
     return 0;
 }
 
-void func_0207cddc(void *a, const void *b, u32 c) {
-    DGTHash2Context d;
+void ComputeHashDigest(void *digest, const void *source, u32 size) {
+    DGTHash2Context context;
 
-    DGT_Hash2Reset(&d);
-    DGT_Hash2SetSource(&d, b, c);
-    DGT_Hash2GetDigest(&d, a);
+    DGT_Hash2Reset(&context);
+    DGT_Hash2SetSource(&context, source, size);
+    DGT_Hash2GetDigest(&context, digest);
 }

@@ -36,11 +36,15 @@ typedef struct Unk0207101c {
 } Unk0207101c;
 
 s32 WM_SetMPDataToPortEx(void (*a)(void *), void *b, void *c, s32 d, u16 e, u16 f, u16 g);
-s32 func_02070e48(void (*a)(void *), u16 b);
-s32 func_02070e90(void (*a)(void *), void *b);
-s32 func_02070f0c(void (*a)(void *), void *b, u16 c, u32 d, u16 e, u16 f);
-s32 func_02070f78(void (*a)(void *), void *b, s32 c, u32 d, u16 e, u16 f, u16 g, s32 h, s32 i, s32 j, s32 k);
-s32 func_0207101c(void (*a)(void *), void *b, s32 c, u32 d, u16 e, Unk02070e48 *f);
+s32 SetMpParameterWithFrequency(void (*messageHandler)(void *), u16 mpFreq);
+s32 SetMpParameterFromBlock(void (*messageHandler)(void *), void *parameterBlock);
+s32 StartMpWithDefaultOptions(void (*messageHandler)(void *), void *recvBuf, u16 recvBufSize, u32 sendBuf,
+                              u16 sendBufSize, u16 mpFreq);
+s32 WM_StartMPEx(void (*callback)(void *), void *recvBuf, s32 recvBufSize, u32 sendBuf, u16 sendBufSize, u16 mpFreq,
+                 u16 defaultRetryCount, s32 minPollBmpMode, s32 singlePacketMode, s32 fixFreqMode,
+                 s32 ignoreFatalError);
+s32 StartMpFromParameterBlock(void (*messageHandler)(void *), void *recvBuf, s32 recvBufSize, u32 sendBuf,
+                              u16 sendBufSize, Unk02070e48 *parameterBlock);
 
 #ifdef __cplusplus
 }

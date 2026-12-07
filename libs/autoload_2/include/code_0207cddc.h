@@ -15,7 +15,7 @@ typedef struct Unk0207ce20 {
     /* 50 */ u8 mUnk_50[8];
 } Unk0207ce20;
 
-void func_0207cddc(void *a, const void *b, u32 c);
+void ComputeHashDigest(void *digest, const void *source, u32 size);
 s32 IsScanGameInfoMatch(Unk0207ce20 *a);
 
 #ifdef __cplusplus

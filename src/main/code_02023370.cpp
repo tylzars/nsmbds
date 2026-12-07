@@ -158,9 +158,9 @@ void KeyHistoryMainLoop(void) {
 
 void InitAndRunMainLoop(void) {
     func_02004e78();
-    func_02044c70(data_0208b730, 2);
+    ExchangeHeapGroupId(data_0208b730, 2);
     InitSystemBeforeMainLoop();
-    func_02044c70(data_0208b730, 3);
+    ExchangeHeapGroupId(data_0208b730, 3);
     KeyHistoryMainLoop();
 }
 

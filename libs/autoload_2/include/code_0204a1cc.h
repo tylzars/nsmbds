@@ -42,7 +42,7 @@ BOOL TryEndWireless(void);
 BOOL TryStepDataSharing(u8 *a);
 s32 GetSharedDataAddress(s32 a);
 void func_0204a960(s32 a);
-BOOL func_0204a970(s32 a, void *b);
+BOOL TryConnectToParent(s32 kind, void *parentDescription);
 BOOL TrySetupParentParameter(s32 kind, u16 groupId, u16 channel);
 void ProcessInitializeMessage(Unk0204a1ccE *a);
 BOOL TryInitializeWireless(void);
@@ -51,7 +51,7 @@ BOOL func_0204abc0(void);
 s16 func_0204ac4c(u16 a);
 u16 func_0204ad28(void);
 s32 MeasureChannel(void (*messageHandler)(void *), s32 channel);
-void func_0204ad88(Unk0204a1ccE *a);
+void ProcessMeasureChannelMessage(Unk0204a1ccE *a);
 
 #ifdef __cplusplus
 }

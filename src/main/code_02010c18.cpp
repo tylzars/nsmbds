@@ -317,7 +317,7 @@ BOOL func_02011058(void) {
                 return 0;
             }
             if (func_0200eacc(0, 40) == 0) {
-                if (func_02046c78()) {
+                if (IsMultiBootParentActive()) {
                     gRandomAdvanceCount++;
                     a = AdvanceRandomState(&gByteExchangeRandomState.mUnk_00);
                     func_0200eb00(36, a & 0xff);

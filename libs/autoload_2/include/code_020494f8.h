@@ -72,7 +72,7 @@ typedef struct Unk02049db4 {
 } Unk02049db4;
 
 BOOL func_020494f8(u8 a, u16 b, u32 c, s32 d);
-void func_02049578(Unk02049578 *a);
+void ProcessSendBytesMessage(Unk02049578 *a);
 u32 ReloadRomArchiveFromBlock(u32 *a);
 void ReadHeaderRangesIntoBlock(FSFile *a, s32 b);
 s32 ProcessRomArchiveCommand(FSFile *a, u32 b);
@@ -80,11 +80,11 @@ s32 ReloadRomArchiveWriteCallback(FSArchive *a, const void *b, u32 c, u32 d);
 s32 FSi_ReadMemoryCore(FSArchive *a, void *b, u32 c, u32 d);
 u8 *func_02049b20(u32 a);
 u16 func_02049b5c(u8 *a);
-u8 *func_02049c84(u32 a);
-s32 func_02049cb8(u32 a);
+u8 *FindChildRecord(u32 childIndex);
+s32 GetChildStage(u32 childIndex);
 u16 func_02049d80(u32 a);
-u16 func_02049d94(void);
-void func_02049da4(u16 a);
+u16 GetMultiBootParentState(void);
+void SetMultiBootParentState(u16 state);
 void ProcessMultiBootParentState(u32 a, u32 b, Unk02049db4 *c);
 void func_0204a090(void);
 void EndMultiBootToIdle(void);

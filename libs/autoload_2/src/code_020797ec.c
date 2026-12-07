@@ -3,7 +3,7 @@
 
 extern Unk02098048 *p_mbi_param;
 
-void func_020797ec(Unk020797ec *a) {
+void ProcessMultiBootChildPortMessage(Unk020797ec *a) {
     if (a->mUnk_02 != 0) {
         return;
     }

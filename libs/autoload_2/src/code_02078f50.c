@@ -153,10 +153,11 @@ void MBi_ChildCallback(WirelessMessage *a) {
                     b->mUnk_5e2 = a->mBusyRatio;
                     b->mUnk_51c(6, a);
                     b->mUnk_52a = 1;
-                    if (WM_SetPortCallback(1, (void (*)(void *)) func_020797ec, 0) != 0) {
+                    if (WM_SetPortCallback(1, (void (*)(void *)) ProcessMultiBootChildPortMessage, 0) != 0) {
                         return;
                     }
-                    MBi_CheckWmErrcode(14, func_02070f78((void (*)(void *)) MBi_ChildCallback, b->mUnk_504, b->mUnk_51a,
+                    MBi_CheckWmErrcode(14,
+                                       WM_StartMPEx((void (*)(void *)) MBi_ChildCallback, b->mUnk_504, b->mUnk_51a,
                                                     (u32) b->mUnk_40, b->mUnk_518, b->mUnk_52c == 0, 0, 0, 0, 1, 1));
                     return;
                 case 9:

@@ -215,7 +215,7 @@ void func_02004e20(void) {
     OS_Init();
     func_020050bc();
     CARD_SetPulledOutCallback((s32(*)(s32)) StopAllDma);
-    data_020850e8 = 1;
+    gHeapOptionFlags = 1;
     CreateMainHeapAndHookThreadSwitch();
     func_02012764();
 }

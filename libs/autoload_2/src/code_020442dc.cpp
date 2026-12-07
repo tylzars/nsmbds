@@ -13,7 +13,7 @@ u32 ComputeLowEntropySeed(void) {
     u32 i;
 
     OS_GetLowEntropyData(&entropy);
-    func_0207cddc(hashWords, &entropy, 32);
+    ComputeHashDigest(hashWords, &entropy, 32);
     seed = 0;
     for (i = 0; i < 5; i++) {
         seed ^= hashWords[i];

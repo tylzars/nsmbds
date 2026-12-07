@@ -41,7 +41,7 @@ s32 WM_StartDataSharing(WMDataSharingInfo *dsInfo, u16 port, u32 aidBitmap, u32 
     }
     k = WM_GetAID();
     if (k == 0) {
-        x = func_0206f480();
+        x = GetMpAidBitmap();
     }
     MIi_CpuClearFast(0, dsInfo, 0x820);
     dsInfo->mWriteIndex = 0;
@@ -131,7 +131,7 @@ s32 WM_StepDataSharing(WMDataSharingInfo *dsInfo, void *sendData, void *receiveD
     }
     aid = WM_GetAID();
     if (aid == 0) {
-        m = func_0206f480();
+        m = GetMpAidBitmap();
     }
     if (dsInfo->mStatus == 5) {
         return 1;
@@ -388,7 +388,7 @@ void WmDataSharingSendDataSet(WMDataSharingInfo *dsInfo, s32 delayed) {
 
     o = OS_DisableInterrupts();
     if (dsInfo->mDs[dsInfo->mWriteIndex].mAidBitmap == 0) {
-        mask = func_0206f480();
+        mask = GetMpAidBitmap();
         w = dsInfo->mWriteIndex;
         n = (w + 1) & 3;
         if (dsInfo->mDoubleMode == 1) {

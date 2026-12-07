@@ -10,17 +10,18 @@ extern s32 WMi_SendCommand(u32 id, u16 paramNum, ...);
 extern s32 WM_GetMPReceiveBufferSize(void);
 extern s32 WM_GetMPSendBufferSize(void);
 
-s32 func_0207101c(void (*a)(void *), void *b, s32 c, u32 d, u16 e, Unk02070e48 *f) {
+s32 StartMpFromParameterBlock(void (*messageHandler)(void *), void *recvBuf, s32 recvBufSize, u32 sendBuf,
+                              u16 sendBufSize, Unk02070e48 *parameterBlock) {
     Unk0206f9e4 *w;
     Unk0206f9e4S *s;
-    Unk0207101c m;
-    s32 r;
+    Unk0207101c command;
+    s32 result;
 
     w = WMi_GetSystemWork();
     s = w->mUnk_04;
-    r = WMi_CheckStateEx(2, 7, 8);
-    if (r != 0) {
-        return r;
+    result = WMi_CheckStateEx(2, 7, 8);
+    if (result != 0) {
+        return result;
     }
     DC_InvalidateRange(&s->mUnk_188, 2);
     DC_InvalidateRange(&s->mUnk_c6, 2);
@@ -33,91 +34,94 @@ s32 func_0207101c(void (*a)(void *), void *b, s32 c, u32 d, u16 e, Unk02070e48 *
     if (s->mUnk_0c == 1) {
         return 3;
     }
-    if ((c & 0x3f) != 0) {
+    if ((recvBufSize & 0x3f) != 0) {
         return 6;
     }
-    if ((e & 0x1f) != 0) {
+    if ((sendBufSize & 0x1f) != 0) {
         return 6;
     }
     DC_InvalidateRange(&s->mUnk_9c, 2);
     if (s->mUnk_9c == 0) {
-        if (c < WM_GetMPReceiveBufferSize()) {
+        if (recvBufSize < WM_GetMPReceiveBufferSize()) {
             return 6;
         }
-        if (e < WM_GetMPSendBufferSize()) {
+        if (sendBufSize < WM_GetMPSendBufferSize()) {
             return 6;
         }
     }
-    WMi_SetCallbackTable(14, a);
-    MIi_CpuClear32(0, (u32 *)&m, 0x30);
-    m.mUnk_00 = 14;
-    m.mUnk_04 = b;
-    m.mUnk_08 = (u32) c >> 1;
-    m.mUnk_0c = d;
-    m.mUnk_10 = e;
-    MIi_CpuCopy32((const u32 *)f, (u32 *)m.mUnk_14, 28);
-    r = WMi_SendCommandDirect(&m, 0x30);
-    if (r == 0) {
-        r = 2;
+    WMi_SetCallbackTable(14, messageHandler);
+    MIi_CpuClear32(0, (u32 *) &command, 0x30);
+    command.mUnk_00 = 14;
+    command.mUnk_04 = recvBuf;
+    command.mUnk_08 = (u32) recvBufSize >> 1;
+    command.mUnk_0c = sendBuf;
+    command.mUnk_10 = sendBufSize;
+    MIi_CpuCopy32((const u32 *) parameterBlock, (u32 *) command.mUnk_14, 28);
+    result = WMi_SendCommandDirect(&command, 0x30);
+    if (result == 0) {
+        result = 2;
     }
-    return r;
+    return result;
 }
 
-s32 func_02070f78(void (*a)(void *), void *b, s32 c, u32 d, u16 e, u16 f, u16 g, s32 h, s32 i, s32 j, s32 k) {
-    Unk02070e48 m;
-    MIi_CpuClear32(0, (u32 *)&m, 28);
-    m.mUnk_00 = 0x1e03;
-    m.mUnk_04 = f;
-    m.mUnk_16 = g;
-    m.mUnk_18 = h;
-    m.mUnk_06 = f;
-    m.mUnk_19 = i;
-    m.mUnk_1a = k;
-    if (j != 0) {
-        m.mUnk_00 |= 4;
-        m.mUnk_08 = f;
+s32 WM_StartMPEx(void (*callback)(void *), void *recvBuf, s32 recvBufSize, u32 sendBuf, u16 sendBufSize, u16 mpFreq,
+                 u16 defaultRetryCount, s32 minPollBmpMode, s32 singlePacketMode, s32 fixFreqMode,
+                 s32 ignoreFatalError) {
+    Unk02070e48 parameterBlock;
+    MIi_CpuClear32(0, (u32 *) &parameterBlock, 28);
+    parameterBlock.mUnk_00 = 0x1e03;
+    parameterBlock.mUnk_04 = mpFreq;
+    parameterBlock.mUnk_16 = defaultRetryCount;
+    parameterBlock.mUnk_18 = minPollBmpMode;
+    parameterBlock.mUnk_06 = mpFreq;
+    parameterBlock.mUnk_19 = singlePacketMode;
+    parameterBlock.mUnk_1a = ignoreFatalError;
+    if (fixFreqMode != 0) {
+        parameterBlock.mUnk_00 |= 4;
+        parameterBlock.mUnk_08 = mpFreq;
     }
-    return func_0207101c(a, b, c, d, (u32) e, &m);
+    return StartMpFromParameterBlock(callback, recvBuf, recvBufSize, sendBuf, (u32) sendBufSize, &parameterBlock);
 }
 
-s32 func_02070f0c(void (*a)(void *), void *b, u16 c, u32 d, u16 e, u16 f) {
-    Unk02070e48 m;
+s32 StartMpWithDefaultOptions(void (*messageHandler)(void *), void *recvBuf, u16 recvBufSize, u32 sendBuf,
+                              u16 sendBufSize, u16 mpFreq) {
+    Unk02070e48 parameterBlock;
 
-    MIi_CpuClear32(0, (u32 *)&m, 28);
-    m.mUnk_00 = 3;
-    m.mUnk_04 = f;
-    m.mUnk_06 = f;
-    return func_0207101c(a, b, c, d, e, &m);
+    MIi_CpuClear32(0, (u32 *) &parameterBlock, 28);
+    parameterBlock.mUnk_00 = 3;
+    parameterBlock.mUnk_04 = mpFreq;
+    parameterBlock.mUnk_06 = mpFreq;
+    return StartMpFromParameterBlock(messageHandler, recvBuf, recvBufSize, sendBuf, sendBufSize, &parameterBlock);
 }
 
-s32 func_02070e90(void (*a)(void *), void *b) {
-    Unk02070e90 m;
-    s32 r;
+s32 SetMpParameterFromBlock(void (*messageHandler)(void *), void *parameterBlock) {
+    Unk02070e90 command;
+    s32 result;
 
     WMi_GetSystemWork();
-    r = WMi_CheckInitialized();
-    if (r != 0) {
-        return r;
+    result = WMi_CheckInitialized();
+    if (result != 0) {
+        return result;
     }
-    WMi_SetCallbackTable(0x23, a);
-    MIi_CpuClear32(0, (u32 *)&m, 0x20);
-    m.mUnk_00 = 0x23;
-    MIi_CpuCopy32((const u32 *)b, (u32 *)m.mUnk_04, 28);
-    r = WMi_SendCommandDirect(&m, 0x20);
-    if (r == 0) {
-        r = 2;
+    WMi_SetCallbackTable(0x23, messageHandler);
+    MIi_CpuClear32(0, (u32 *) &command, 0x20);
+    command.mUnk_00 = 0x23;
+    MIi_CpuCopy32((const u32 *) parameterBlock, (u32 *) command.mUnk_04, 28);
+    result = WMi_SendCommandDirect(&command, 0x20);
+    if (result == 0) {
+        result = 2;
     }
-    return r;
+    return result;
 }
 
-s32 func_02070e48(void (*a)(void *), u16 b) {
-    Unk02070e48 m;
+s32 SetMpParameterWithFrequency(void (*messageHandler)(void *), u16 mpFreq) {
+    Unk02070e48 parameterBlock;
 
-    MIi_CpuClear32(0, (u32 *)&m, 28);
-    m.mUnk_00 = 3;
-    m.mUnk_04 = b;
-    m.mUnk_06 = b;
-    return func_02070e90(a, &m);
+    MIi_CpuClear32(0, (u32 *) &parameterBlock, 28);
+    parameterBlock.mUnk_00 = 3;
+    parameterBlock.mUnk_04 = mpFreq;
+    parameterBlock.mUnk_06 = mpFreq;
+    return SetMpParameterFromBlock(messageHandler, &parameterBlock);
 }
 
 s32 WM_SetMPDataToPortEx(void (*a)(void *), void *b, void *c, s32 d, u16 e, u16 f, u16 g) {

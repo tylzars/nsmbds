@@ -314,55 +314,56 @@ Unk02072fc4N *WBT_UnregisterBlock(u32 a) {
     return 0;
 }
 
-s32 func_02074498(s32 a, u32 b) {
-    Unk02072498E ev;
+s32 TryRequestBlockCount(s32 targetBitmap, u32 messageHandler) {
+    Unk02072498E request;
 
-    ev.mUnk_08 = a;
-    ev.mUnk_00 = 2;
-    ev.mUnk_10.mUnk_w = b;
-    return TrySetNextRequest(&ev);
+    request.mUnk_08 = targetBitmap;
+    request.mUnk_00 = 2;
+    request.mUnk_10.mUnk_w = messageHandler;
+    return TrySetNextRequest(&request);
 }
 
-s32 func_02074450(s32 a, s32 b, void *c, u32 d) {
-    Unk02072498E ev;
+s32 TryRequestBlockNode(s32 targetBitmap, s32 blockId, void *bufferTable, u32 messageHandler) {
+    Unk02072498E request;
 
-    ev.mUnk_14.d.mUnk_14 = b;
-    ev.mUnk_08 = a;
-    ev.mUnk_00 = 6;
-    ev.mUnk_10.mUnk_w = d;
-    ev.mUnk_14.d.mUnk_18 = 40;
-    MIi_CpuCopy32((const u32 *)c, (u32 *)ev.mUnk_14.d.mUnk_1c, 64);
-    return TrySetNextRequest(&ev);
+    request.mUnk_14.d.mUnk_14 = blockId;
+    request.mUnk_08 = targetBitmap;
+    request.mUnk_00 = 6;
+    request.mUnk_10.mUnk_w = messageHandler;
+    request.mUnk_14.d.mUnk_18 = 40;
+    MIi_CpuCopy32((const u32 *) bufferTable, (u32 *) request.mUnk_14.d.mUnk_1c, 64);
+    return TrySetNextRequest(&request);
 }
 
-s32 func_020743f8(s32 a, s32 b, void *c, s32 d, void *e, u32 f) {
-    Unk02072498E ev;
+s32 TryRequestBlockData(s32 targetBitmap, s32 blockId, void *bufferTable, s32 blockSize, void *bitmapTable,
+                        u32 messageHandler) {
+    Unk02072498E request;
 
-    ev.mUnk_14.d.mUnk_14 = b;
-    ev.mUnk_08 = a;
-    ev.mUnk_00 = 4;
-    ev.mUnk_10.mUnk_w = f;
-    ev.mUnk_14.d.mUnk_18 = d;
-    MIi_CpuCopy32((const u32 *)c, (u32 *)ev.mUnk_14.d.mUnk_1c, 64);
-    MIi_CpuCopy32((const u32 *)e, (u32 *)ev.mUnk_14.d.mUnk_5c, 64);
-    return TrySetNextRequest(&ev);
+    request.mUnk_14.d.mUnk_14 = blockId;
+    request.mUnk_08 = targetBitmap;
+    request.mUnk_00 = 4;
+    request.mUnk_10.mUnk_w = messageHandler;
+    request.mUnk_14.d.mUnk_18 = blockSize;
+    MIi_CpuCopy32((const u32 *) bufferTable, (u32 *) request.mUnk_14.d.mUnk_1c, 64);
+    MIi_CpuCopy32((const u32 *) bitmapTable, (u32 *) request.mUnk_14.d.mUnk_5c, 64);
+    return TrySetNextRequest(&request);
 }
 
-s32 func_0207439c(u16 a, void *b, s32 c, u32 d) {
-    Unk02072498E ev;
+s32 TrySendBytes(u16 targetBitmap, void *bytes, s32 byteCount, u32 messageHandler) {
+    Unk02072498E request;
 
-    if (c < 0 || c > 9) {
+    if (byteCount < 0 || byteCount > 9) {
         return 0;
     }
-    ev.mUnk_08 = a;
-    ev.mUnk_00 = 10;
-    ev.mUnk_10.mUnk_w = d;
-    MI_CpuCopy8(b, ev.mUnk_14.c.mUnk_14, c);
-    ev.mUnk_14.c.mUnk_1d = c;
-    return TrySetNextRequest(&ev);
+    request.mUnk_08 = targetBitmap;
+    request.mUnk_00 = 10;
+    request.mUnk_10.mUnk_w = messageHandler;
+    MI_CpuCopy8(bytes, request.mUnk_14.c.mUnk_14, byteCount);
+    request.mUnk_14.c.mUnk_1d = byteCount;
+    return TrySetNextRequest(&request);
 }
 
-s32 func_020742d4(u16 a) {
+s32 CancelRequestForAids(u16 targetBitmap) {
     u32 s;
     s32 i;
     s32 r;
@@ -376,7 +377,7 @@ s32 func_020742d4(u16 a) {
         if (c->mUnk_00.mUnk_00 != 0) {
             for (i = 0; i < 16; i++) {
                 m = 1 << i;
-                if (a & (c->mUnk_00.mUnk_08 & m)) {
+                if (targetBitmap & (c->mUnk_00.mUnk_08 & m)) {
                     c->mUnk_00.mUnk_08 &= ~m;
                     r = 1;
                     c->mUnk_00.mUnk_04 = 16;
@@ -508,8 +509,8 @@ s32 BuildChildPacketUnchecked(u8 *a, s32 b) {
     return WriteEmptyPacket(a, 0xffff, 0);
 }
 
-void func_02073ea4(s32 a, s32 b, u32 c) {
-    Unk02072498E ev;
+void SetupBlockTransferParent(s32 sendPacketSize, s32 receivePacketSize, u32 messageHandler) {
+    Unk02072498E request;
     u32 s;
     Unk02072498 *p;
     s32 i;
@@ -530,20 +531,20 @@ void func_02073ea4(s32 a, s32 b, u32 c) {
     p->mUnk_138.mUnk_00 = 0;
     p->mUnk_138.mUnk_08 = 0;
     p->mUnk_138.mUnk_0a = 0;
-    p->mUnk_138.mUnk_10.mUnk_w = c;
+    p->mUnk_138.mUnk_10.mUnk_w = messageHandler;
     for (i = 0; i < 16; i++) {
         p->mUnk_1d4[i].mUnk_03 = 0;
     }
-    ev.mUnk_00 = 0;
-    TrySetNextRequest(&ev);
+    request.mUnk_00 = 0;
+    TrySetNextRequest(&request);
     ResetRequestId();
-    SetSendChunkSize(a - 14);
-    SetReceiveChunkSize(b - 14);
+    SetSendChunkSize(sendPacketSize - 14);
+    SetReceiveChunkSize(receivePacketSize - 14);
     OS_RestoreInterrupts(s);
 }
 
-void func_02073ddc(u32 a) {
-    Unk02072498E ev;
+void SetupBlockTransferChild(u32 messageHandler) {
+    Unk02072498E request;
     u32 s;
     Unk02072498 *p;
     s32 i;
@@ -565,7 +566,7 @@ void func_02073ddc(u32 a) {
     p->mUnk_138.mUnk_00 = 0;
     p->mUnk_138.mUnk_08 = 0;
     p->mUnk_138.mUnk_0a = 0;
-    p->mUnk_138.mUnk_10.mUnk_w = a;
+    p->mUnk_138.mUnk_10.mUnk_w = messageHandler;
     i = 0;
     b = i;
     i = b;
@@ -576,8 +577,8 @@ void func_02073ddc(u32 a) {
             i++;
         } while (i < 16);
     }
-    ev.mUnk_00 = j;
-    TrySetNextRequest(&ev);
+    request.mUnk_00 = j;
+    TrySetNextRequest(&request);
     ResetRequestId();
     SetSendChunkSize(0);
     SetReceiveChunkSize(0);

@@ -12,7 +12,7 @@
 #include "autoload_3/data_0208c7c0.h"
 #include "autoload_3/data_0208e7e0.h"
 #include "main/code_02026100.h"
-extern u16 data_020851fc;
+extern u16 gFakeScanState;
 
 static inline BOOL func_02046090_inline(u64 a) {
     BOOL b;
@@ -29,7 +29,7 @@ Unk0208c0c0 *RefreshFakeParentTables(void) {
     Unk0208c0c0 a;
     Unk0208e7e0 b;
     u16 i;
-    if (data_020851fc != 3) {
+    if (gFakeScanState != 3) {
         i = 0;
         if (i < 4) {
             do {
@@ -50,7 +50,7 @@ Unk0208c0c0 *RefreshFakeParentTables(void) {
     return data_0208c0c0;
 }
 
-Unk0208e7e0 *func_020463ec(void) {
+Unk0208e7e0 *GetFakeParentGameInfoTable(void) {
     return data_0208e7e0;
 }
 
@@ -59,14 +59,14 @@ BOOL TryEndFakeScanAndFreeBuffer(void) {
 
     MB_FakeEndScan();
     a = OS_GetTick();
-    while (func_02046808() != 3) {
+    while (GetFakeScanState() != 3) {
         if (func_02046090_inline(a)) {
             return 0;
         }
     }
-    func_0207b5c4();
+    StartFakeChildEnd();
     a = OS_GetTick();
-    while (func_020467e8() != 20) {
+    while (GetFakeChildState() != 20) {
         if (func_02046090_inline(a)) {
             return 0;
         }
@@ -84,7 +84,7 @@ BOOL TryEntryToFakeParent(void *a) {
 
     MB_FakeEndScan();
     b = OS_GetTick();
-    while (func_02046808() != 3) {
+    while (GetFakeScanState() != 3) {
         if (func_02046090_inline(b)) {
             TryEndFakeScanAndFreeBuffer();
             return 0;
@@ -98,15 +98,15 @@ BOOL TryEntryToFakeParent(void *a) {
 }
 
 BOOL func_02046220(void) {
-    return func_020467e8() == 11;
+    return GetFakeChildState() == 11;
 }
 
-s32 func_02046210(void) {
-    return data_0208b7c0;
+s32 IsFakeScanActive(void) {
+    return gFakeScanActive;
 }
 
 BOOL func_020461c0(void) {
-    if (func_020467e8() == 4 || func_020467e8() == 3 || func_020467e8() == 6 || func_020467e8() == 19) {
+    if (GetFakeChildState() == 4 || GetFakeChildState() == 3 || GetFakeChildState() == 6 || GetFakeChildState() == 19) {
         return 1;
     }
     return 0;

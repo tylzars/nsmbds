@@ -159,7 +159,7 @@ void SetThreePlayersPlayableSeqCount(s32 a) {
 static inline s32 func_0204ccec_inline(Process *v1, Unk02044cc8 *v2) {
     s32 r;
     Unk02044cc8 *f;
-    u32 t = v2->mUnk_04 & 0x10;
+    u32 t = v2->mStart & 0x10;
 
     if (t != 0) {
         func_02045040(v2, 16, 16);
@@ -521,7 +521,7 @@ void Process::ProcessDeleteResult(s32 a) {
     func_02043920(&data_0208fb58[mLinks.func_0204d6dc()], &mLinks.mUnk_34);
     func_02043920(&data_0208fb28, &mLinks.mUnk_14);
     if (mHeap != 0) {
-        func_02045128(mHeap);
+        DeleteHeapWrapper(mHeap);
     }
     if (mUnk_54 != 0) {
         mUnk_54->func_0204d908();
@@ -568,7 +568,7 @@ s32 Process::func_v13(u32 size, Unk02044cc8 *parentHeap) {
     if (size != 0) {
         trialHeap = func_02045240(size, parentHeap, 32);
         if (trialHeap != 0) {
-            t = trialHeap->mUnk_04 & 0x10;
+            t = trialHeap->mStart & 0x10;
             if (t != 0) {
                 func_02045040(trialHeap, 16, 16);
             }
@@ -585,7 +585,7 @@ s32 Process::func_v13(u32 size, Unk02044cc8 *parentHeap) {
                 trialHeap = 0;
             } else {
                 t = trialHeap->mUnk_08;
-                r6 = t - func_02044f34(trialHeap) + 31 & ~31;
+                r6 = t - GetHeapAllocatableSizeWordAligned(trialHeap) + 31 & ~31;
                 if (size == r6) {
                     AdjustHeap(trialHeap);
                     mHeap = trialHeap;
@@ -596,7 +596,7 @@ s32 Process::func_v13(u32 size, Unk02044cc8 *parentHeap) {
     }
     if (trialHeap == 0) {
         trialHeap = func_02045240(-1, parentHeap, 32);
-        size = trialHeap->mUnk_04;
+        size = trialHeap->mStart;
         size &= 0x10;
         if (size != 0) {
             func_02045040(trialHeap, 16, 16);
@@ -615,13 +615,13 @@ s32 Process::func_v13(u32 size, Unk02044cc8 *parentHeap) {
             return 0;
         }
         size = trialHeap->mUnk_08;
-        r6 = size - func_02044f34(trialHeap) + 31 & ~31;
+        r6 = size - GetHeapAllocatableSizeWordAligned(trialHeap) + 31 & ~31;
     }
     if (trialHeap != 0) {
         r4 = 0;
         c = trialHeap->mUnk_08;
-        r5 = c - func_02044f34(trialHeap);
-        if ((r5 + 15 & ~15) + 0x30 < func_02044f34(parentHeap)) {
+        r5 = c - GetHeapAllocatableSizeWordAligned(trialHeap);
+        if ((r5 + 15 & ~15) + 0x30 < GetHeapAllocatableSizeWordAligned(parentHeap)) {
             r4 = func_02045240(r6, parentHeap, 32);
         }
         if (r4 != 0) {
@@ -666,7 +666,7 @@ s32 Process::func_v14(u32 size, Unk02044cc8 *parentHeap) {
         newHeap = func_02045240(size, parentHeap, 32);
         if (newHeap != 0) {
             hookResult = func_0204ccec_inline(this, newHeap);
-            func_02044f34(newHeap);
+            GetHeapAllocatableSizeWordAligned(newHeap);
             if (hookResult == 0) {
                 DeleteHeap(newHeap);
             } else {

@@ -28,7 +28,7 @@ u32 TryInitWirelessWithTimeout(s32 a);
 u32 func_02047bdc(u8 *a);
 void func_02047c00(void);
 void *func_02047c0c(void *a, s32 b, void *c);
-void func_02047c90(u16 *a);
+void ProcessIndicationMessage(u16 *a);
 void WorkerBlockReadLoop(void *a);
 void func_02047ea8(u32 a);
 u32 func_02047ed4(void);

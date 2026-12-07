@@ -36,7 +36,7 @@ u16 WM_GetConnectedAIDs(void) {
     return a;
 }
 
-u16 func_0206f480(void) {
+u16 GetMpAidBitmap(void) {
     Unk0206f480B *a;
     u16 b;
     u32 c = OS_DisableInterrupts();

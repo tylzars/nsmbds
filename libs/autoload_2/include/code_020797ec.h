@@ -12,7 +12,7 @@ typedef struct Unk020797ec {
     /* 04 */ u16 mUnk_04;
 } Unk020797ec;
 
-void func_020797ec(Unk020797ec *a);
+void ProcessMultiBootChildPortMessage(Unk020797ec *a);
 
 #ifdef __cplusplus
 }

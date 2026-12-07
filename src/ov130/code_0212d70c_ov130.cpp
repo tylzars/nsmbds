@@ -88,7 +88,7 @@ s32 UnkStruct_02138c98::TryInitOnCreate() {
     FreeBlockIfNotNull(v4);
     SetupTextTargetsAndClearMap((u8 *) G2S_GetBG0CharPtr(), 0, 15, (u16 *) G2S_GetBG0ScrPtr(), 0, 32, 32);
     SetupTextTargetsAndClearMap((u8 *) G2_GetBG1CharPtr(), 0, 15, (u16 *) G2_GetBG1ScrPtr(), 612, 24, 4);
-    if (func_02046c78() != 0) {
+    if (IsMultiBootParentActive() != 0) {
         RenderTextToScreenMap(118, 0, 0, 1, 0);
         func_ov130_021347e4(118, 6);
     } else {
@@ -112,8 +112,8 @@ s32 UnkStruct_02138c98::TryInitOnCreate() {
     }
     mUnk_548.func_ov130_0212db58(1);
     mUnk_598.func_ov130_0212db58(0);
-    mUnk_5e8.func_ov130_021243c4(229, 167, (u8) func_02046c78(), 0);
-    mUnk_648.func_ov130_02124154(200, 8, func_02046c78(), 0);
+    mUnk_5e8.func_ov130_021243c4(229, 167, (u8) IsMultiBootParentActive(), 0);
+    mUnk_648.func_ov130_02124154(200, 8, IsMultiBootParentActive(), 0);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 1;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 1;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
@@ -195,7 +195,7 @@ s32 UnkStruct_02138c98::AdvanceOnExecute() {
             break;
         case 4: {
             s32 v2;
-            if (func_02046c78() != 0) {
+            if (IsMultiBootParentActive() != 0) {
                 if (mUnk_69c != 0) {
                     mUnk_69c = mUnk_69c - data_0203996c;
                     if (mUnk_69c == 0) {
@@ -213,7 +213,7 @@ s32 UnkStruct_02138c98::AdvanceOnExecute() {
             if (v2 < 5) {
                 if (data_02088804 != 2 && v2 == 3) {
                     func_ov130_021347e4(118, 5);
-                    if (func_02046c78() != 0) {
+                    if (IsMultiBootParentActive() != 0) {
                         RenderTextToScreenMap(123, 0, 0, 1, 0);
                         mUnk_69c = 240;
                         func_ov130_021232bc(9);
@@ -267,7 +267,7 @@ s32 UnkStruct_02138c98::DrawObject() {
         mUnk_278[v1].DrawItem();
     }
     func_ov130_02126290(data_02042590[mUnk_6a2 + 34], 448 - data_0208b5a4, 100);
-    if (func_02046c78() != 0) {
+    if (IsMultiBootParentActive() != 0) {
         if (mUnk_6a2 < 6) {
             mUnk_548.DrawItem();
         }
@@ -278,7 +278,7 @@ s32 UnkStruct_02138c98::DrawObject() {
     for (v1 = 0; v1 < 5; v1++) {
         mUnk_3b8[v1].DrawItem();
     }
-    if (func_02046c78() != 0) {
+    if (IsMultiBootParentActive() != 0) {
         mUnk_648.DrawItem();
     }
     mUnk_5e8.DrawItem();
@@ -324,7 +324,7 @@ void UnkStruct_0212de1c::DrawItem() {
         return;
     }
     s32 v1;
-    if (func_02046c78() != 0) {
+    if (IsMultiBootParentActive() != 0) {
         v1 = 0;
     } else {
         v1 = 5;

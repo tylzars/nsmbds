@@ -53,7 +53,7 @@ void *func_0200f2c8(u8 a) {
     if (a >= 4) {
         return NULL;
     }
-    if (func_02046210()) {
+    if (IsFakeScanActive()) {
         p = RefreshFakeParentTables();
     } else {
         p = func_02047194();
@@ -69,7 +69,7 @@ u32 func_0200f1b4(u32 a) {
     Unk0208c0c0 *p;
     u8 i;
 
-    if (func_02046210()) {
+    if (IsFakeScanActive()) {
         p = RefreshFakeParentTables();
     } else {
         p = func_02047194();
@@ -85,7 +85,7 @@ u32 func_0200f1b4(u32 a) {
             return 0;
         }
     }
-    if (func_02046210()) {
+    if (IsFakeScanActive()) {
         if (!TryEntryToFakeParent((void *) a)) {
             return 0;
         }
@@ -247,7 +247,7 @@ void func_0200ecb4(u32 a) {
     if (a == data_020887f8) {
         return;
     }
-    if (func_02046c78()) {
+    if (IsMultiBootParentActive()) {
         func_020476a4();
     }
     data_020887f8 = a;
@@ -259,7 +259,7 @@ void func_0200ecb4(u32 a) {
 }
 
 void func_0200ec78(void) {
-    if (func_02046c78()) {
+    if (IsMultiBootParentActive()) {
         func_02047708();
     }
     data_020887f8 = 0;

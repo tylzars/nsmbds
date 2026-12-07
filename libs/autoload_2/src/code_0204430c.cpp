@@ -35,17 +35,17 @@ s32 func_02044cb0(void) {
     return -1;
 }
 
-s32 func_02044c70(Unk02044cc8 *a, s32 b) {
+s32 ExchangeHeapGroupId(Unk02044cc8 *heap, s32 groupId) {
     s32 c;
 
-    LockHeap(a);
-    c = a->func_v17(b);
-    func_020451dc(a);
+    LockHeap(heap);
+    c = heap->func_v17(groupId);
+    UnlockHeap(heap);
     return c;
 }
 
 u16 func_02044c60(Unk02044cc8 *a, u16 b) {
-    return NNS_FndSetGroupIDForExpHeap(a->mUnk_14, b);
+    return NNS_FndSetGroupIDForExpHeap(a->mHandle, b);
 }
 
 s32 func_02044c58(void) {
@@ -53,7 +53,7 @@ s32 func_02044c58(void) {
 }
 
 s32 func_02044c48(Unk02044cc8 *a) {
-    return NNS_FndGetGroupIDForExpHeap(a->mUnk_14);
+    return NNS_FndGetGroupIDForExpHeap(a->mHandle);
 }
 
 s32 func_02044c40(void) {
@@ -68,7 +68,7 @@ s32 AdjustHeap(Unk02044cc8 *heap) {
     if (result == 0 && (heap->mUnk_10 & 0x4000)) {
         HaltWithRegisters();
     }
-    func_020451dc(heap);
+    UnlockHeap(heap);
     return result;
 }
 
@@ -80,12 +80,12 @@ u32 func_02044ba0(Unk02044cc8 *a) {
     u32 b;
     u32 c;
 
-    b = NNS_FndAdjustFrmHeap(a->mUnk_14);
+    b = NNS_FndAdjustFrmHeap(a->mHandle);
     if (b == 0) {
         return 0;
     }
-    c = b + (a->mUnk_04 - (u32) a);
-    if ((s32) func_02044e20(a->mUnk_0c, (s32) a, c) < 0) {
+    c = b + (a->mStart - (u32) a);
+    if ((s32) ResizeHeapBlock(a->mUnk_0c, (s32) a, c) < 0) {
         return 0;
     }
     a->mUnk_08 = b;
@@ -132,11 +132,11 @@ void func_02044b14(Unk02044cc8 *a) {
     ((void (*)(void)) GetHeapBlockSize)();
 }
 
-void *func_02044af8(Unk02044cc8 *a, void *b, u32 c) {
-    if (func_02044e20(a, (s32) b, c) == 0) {
-        b = 0;
+void *ResizeHeapBlockOrNull(Unk02044cc8 *heap, void *block, u32 size) {
+    if (ResizeHeapBlock(heap, (s32) block, size) == 0) {
+        block = 0;
     }
-    return b;
+    return block;
 }
 
 void func_02044ad8(u32 a, Unk02044cc8 *b) {

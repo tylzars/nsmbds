@@ -154,7 +154,7 @@ void UnkStruct_02023180::InitEmitterManagers(s32 a) {
         u32 h = (u32) data_0208b72c;
         s32 v = mUnk_04->mUnk_18;
         func_02044b14((Unk02044cc8 *) h);
-        func_02044e20((struct Unk02044cc8 *) h, (s32) mUnk_04, v);
+        ResizeHeapBlock((struct Unk02044cc8 *) h, (s32) mUnk_04, v);
     }
     if (GetMainFunctionIndex() == 0 && (data_02085abc & 0x40) != 0 && func_02022d98(data_02085a94) != NULL) {
         InitSecondEmitterManager();
@@ -198,7 +198,7 @@ void UnkStruct_02023180::InitSecondEmitterManager() {
     b = mUnk_08->mUnk_18;
     c = (u32) data_0208b72c;
     func_02044b14((Unk02044cc8 *) c);
-    func_02044e20((struct Unk02044cc8 *) c, (s32) mUnk_08, b);
+    ResizeHeapBlock((struct Unk02044cc8 *) c, (s32) mUnk_08, b);
 }
 
 void UnkStruct_02023180::AdvanceEmitterManagers() {

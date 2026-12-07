@@ -725,7 +725,8 @@ void UnkStruct_02132710::func_ov130_0213266c() {
 }
 
 void UnkStruct_02132710::DrawItem() {
-    if ((GetPressedEntry() == 2 && IsChoiceOwnIndex() != 0) || (GetPressedEntry() == 1 && func_02046c78() != 0)) {
+    if ((GetPressedEntry() == 2 && IsChoiceOwnIndex() != 0) ||
+        (GetPressedEntry() == 1 && IsMultiBootParentActive() != 0)) {
         func_ov130_02126290(data_02042590[data_ov130_02138e2c[mUnk_4c] + mUnk_10], mUnk_04, mUnk_06);
     }
 }
@@ -755,7 +756,7 @@ void UnkStruct_02132574::func_ov130_021324e8() {
 void UnkStruct_02132574::func_ov130_02132434(s32 a) {
     s32 v1;
     if (GetPressedEntry() == 1) {
-        if (func_02046c78() != 0) {
+        if (IsMultiBootParentActive() != 0) {
             v1 = (mUnk_4c * 3 + a) * 2 + 96;
         } else {
             v1 = (mUnk_4c * 3 + a) * 2 + 173;
@@ -809,7 +810,7 @@ BOOL UnkStruct_021323a8::func_ov130_021322e0(s32 a) {
 void UnkStruct_021323a8::DrawItem() {
     s32 v1;
     if (GetPressedEntry() == 1) {
-        v1 = func_02046c78() == 0;
+        v1 = IsMultiBootParentActive() == 0;
     } else {
         v1 = IsChoiceOwnIndex() == 0;
     }

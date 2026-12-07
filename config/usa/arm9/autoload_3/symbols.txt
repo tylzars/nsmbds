@@ -436,14 +436,14 @@ data_0208b698 kind:bss addr:0x0208b698
 data_0208b6a0 kind:bss addr:0x0208b6a0
 data_0208b6e8 kind:bss addr:0x0208b6e8
 data_0208b718 kind:bss(size=0x1) addr:0x0208b718
-data_0208b71c kind:bss addr:0x0208b71c
+gMainHeapSizeOverride kind:bss addr:0x0208b71c
 data_0208b720 kind:bss addr:0x0208b720
-data_0208b724 kind:bss addr:0x0208b724
-data_0208b728 kind:bss addr:0x0208b728
+gMainHeapArena kind:bss addr:0x0208b724
+gPreviousSwitchCallback kind:bss addr:0x0208b728
 data_0208b72c kind:bss addr:0x0208b72c
 data_0208b730 kind:bss addr:0x0208b730
-data_0208b734 kind:bss addr:0x0208b734
-data_0208b738 kind:bss addr:0x0208b738
+gFreeHook kind:bss addr:0x0208b734
+gAllocHook kind:bss addr:0x0208b738
 @871 kind:bss addr:0x0208b73c local
 data_0208b748 kind:bss addr:0x0208b748
 @1701 kind:bss addr:0x0208b758 local
@@ -464,11 +464,11 @@ data_0208b7b0 kind:bss addr:0x0208b7b0
 data_0208b7b4 kind:bss addr:0x0208b7b4
 data_0208b7b8 kind:bss addr:0x0208b7b8
 data_0208b7bc kind:bss addr:0x0208b7bc
-data_0208b7c0 kind:bss addr:0x0208b7c0
+gFakeScanActive kind:bss addr:0x0208b7c0
 data_0208b7c4 kind:bss addr:0x0208b7c4
 data_0208b7c8 kind:bss addr:0x0208b7c8
 data_0208b7cc kind:bss addr:0x0208b7cc
-data_0208b7d0 kind:bss addr:0x0208b7d0
+gMultiBootParentActive kind:bss addr:0x0208b7d0
 data_0208b7d4 kind:bss addr:0x0208b7d4
 data_0208b7d8 kind:bss addr:0x0208b7d8
 data_0208b7dc kind:bss addr:0x0208b7dc
@@ -482,11 +482,11 @@ data_0208b7f8 kind:bss addr:0x0208b7f8
 data_0208b7fc kind:bss addr:0x0208b7fc
 data_0208b800 kind:bss addr:0x0208b800
 data_0208b804 kind:bss addr:0x0208b804
-data_0208b808 kind:bss addr:0x0208b808
+gWirelessState kind:bss addr:0x0208b808
 data_0208b80c kind:bss addr:0x0208b80c
 data_0208b810 kind:bss addr:0x0208b810
 data_0208b814 kind:bss addr:0x0208b814
-data_0208b818 kind:bss addr:0x0208b818
+gWirelessResult kind:bss addr:0x0208b818
 data_0208b81c kind:bss addr:0x0208b81c
 data_0208b820 kind:bss addr:0x0208b820
 data_0208b824 kind:bss addr:0x0208b824

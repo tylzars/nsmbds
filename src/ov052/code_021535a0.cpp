@@ -288,7 +288,7 @@ s32 UnkStruct_0215ae64::TryInitOnCreate() {
     GXS_SetGraphicsMode(0);
     data_02085a88 = 0x1c;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1c00;
-    if (func_02046c78() != 0) {
+    if (IsMultiBootParentActive() != 0) {
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1e00;
     } else {
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1c00;
@@ -335,7 +335,7 @@ s32 UnkStruct_0215ae64::TryInitOnCreate() {
     ClearFlagsAndTimers();
     func_ov052_02155c9c();
     mUnk_74.func_020180c0(4);
-    s32 v2 = func_02046c78() != 0 ? 10 : 11;
+    s32 v2 = IsMultiBootParentActive() != 0 ? 10 : 11;
     mUnk_74.func_02017e14(&v2);
     if (data_0203bd2c == 6 || data_0203bd2c == 1 || data_0203bd2c == 10) {
         mSelectedRow = 0;
@@ -442,7 +442,7 @@ void UnkStruct_0215ae64::func_ov052_02155178() {
         return;
     }
     mState = 2;
-    if (func_02046c78() != 0) {
+    if (IsMultiBootParentActive() != 0) {
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1f00;
     } else {
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1d00;
@@ -705,7 +705,7 @@ void UnkStruct_0215ae64::ResetBgScreensAndState() {
     WriteSubBg2Tiles();
     mState = 14;
     mUnk_68 = 0;
-    s32 b = func_02046c78() != 0 ? 12 : 13;
+    s32 b = IsMultiBootParentActive() != 0 ? 12 : 13;
     mUnk_74.func_02017e14(&b);
     mUnk_138.mUnk_04 = mUnk_12c.mUnk_04;
     mUnk_138.mUnk_08 = mUnk_12c.mUnk_08;
@@ -825,7 +825,7 @@ void UnkStruct_0215ae64::func_ov052_021546d0() {
             mSelectedRow = 0;
             gSelectedEntry = 0;
             mState = 15;
-            s32 a = func_02046c78() != 0 ? 10 : 11;
+            s32 a = IsMultiBootParentActive() != 0 ? 10 : 11;
             mUnk_74.func_02017e14(&a);
         } else {
             func_ov052_02153a1c();
@@ -872,7 +872,7 @@ void UnkStruct_0215ae64::AdvanceEaseOffsetAndRestoreSubBg1() {
         func_ov052_02155b00();
         mUnk_12c.mUnk_04 = 0;
         MI_CpuCopy8(mSubBg1ScreenData, G2S_GetBG1ScrPtr(), mSubBg1ScreenSize);
-        if (func_02046c78() != 0) {
+        if (IsMultiBootParentActive() != 0) {
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1e00;
         } else {
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1c00;
@@ -959,7 +959,7 @@ void UnkStruct_0215ae64::DrawRowsAndButtons() {
     func_0200419c(0xf, &data_ov052_0215b914, 0, a, 0, 0, 0, 0, 0, 0, z);
     func_0200419c(data_ov052_0215b6a0[data_ov052_0215c888], data_ov052_0215b6b0[data_ov052_0215c888], 0, a, 0, 0, 0, 0,
                   0, 0, z);
-    if (func_02046c78() == 1) {
+    if (IsMultiBootParentActive() == 1) {
         s32 c = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
         u8 d0 = 0;
         u8 d1 = 0;
@@ -1066,7 +1066,7 @@ void UnkStruct_0215ae64::func_ov052_02153b44() {
         }
         func_0200419c(i + 6, data_ov052_0215b7d8[i], 0, a, 0, 0, 0, 0, 0, 0, v);
     }
-    if (func_02046c78() == 1 && data_ov052_0215c884 == 0) {
+    if (IsMultiBootParentActive() == 1 && data_ov052_0215c884 == 0) {
         u8 b;
         if (mUnk_68 == 1) {
             b = 1;
