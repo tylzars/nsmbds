@@ -774,8 +774,6 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
 }
 
 s32 UnkStruct_020ee5b0::DrawObject() {
-    s32 v3;
-    s32 v5;
     mPieceCycleFrames++;
     if (mPieceCycleFrames >= 32) {
         mPieceCycleFrames = 0;
@@ -787,8 +785,8 @@ s32 UnkStruct_020ee5b0::DrawObject() {
     RotateYZ(v2, -8192);
     NNS_G3dGlbLightVector(0, v2.x, v2.y, v2.z);
     NNS_G3dGlbLightColor(0, 0x7fff);
-    v5 = mRadius;
-    v3 = v5 / 2 + v5 * 4;
+    s32 v5 = mRadius;
+    s32 v3 = v5 / 2 + v5 * 4;
     Vec3 v4 = {v3, v3, v3};
     if (mRadius > 0) {
         mModel.DrawWithScale(&v4);
