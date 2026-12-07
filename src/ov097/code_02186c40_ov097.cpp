@@ -73,8 +73,7 @@ void UnkStruct_02188984::func_ov097_021872d0() {
             HeightBump *v8 = mUnk_49c;
             HeightBump *v9 = (HeightBump *) mUnk_4b4;
             do {
-                BOOL v16 = func_ov097_02186c40_inline(v8);
-                if (!v16) {
+                if (!func_ov097_02186c40_inline(v8)) {
                     s32 v10 = v8->mCenterX + mPos.x;
                     BOOL v11 = v7->mGroup == 1;
                     if (v11) {
