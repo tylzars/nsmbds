@@ -136,7 +136,7 @@ void Character::StartHiddenTimer() {
     mPos.y = 0x100000;
     mVelocity.y = 0;
     mModelAndAnimation.StartAnm(gWjmpAnimation, 0, 0x40000000, 0x800, 0);
-    mHandlerFunc = gAdvanceHiddenTimerThenAppearFunc;
+    mHandlerFunc = &Character::AdvanceHiddenTimerThenAppear;
 }
 
 void Character::AdvanceHiddenTimerThenAppear() {
@@ -161,7 +161,7 @@ void Character::AdvanceHiddenTimerThenAppear() {
 void Character::StartHidden() {
     mIsVisible = 0;
     mPos.y = 0;
-    mHandlerFunc = gAdvanceHiddenFunc;
+    mHandlerFunc = &Character::AdvanceHidden;
 }
 
 void Character::AdvanceHidden() {
@@ -170,7 +170,7 @@ void Character::AdvanceHidden() {
 
 void Character::StartLaunchAfterTimer(s16 a) {
     mTimer = a;
-    mHandlerFunc = gAdvanceLaunchAfterTimerFunc;
+    mHandlerFunc = &Character::AdvanceLaunchAfterTimer;
 }
 
 void Character::AdvanceLaunchAfterTimer() {
@@ -187,7 +187,7 @@ void Character::AdvanceLaunchAfterTimer() {
 }
 
 void Character::StartRisingMove() {
-    mHandlerFunc = gRisingMoveFuncForStart;
+    mHandlerFunc = &Character::AdvanceRisingMove;
 }
 
 void Character::AdvanceRisingMove() {
@@ -237,17 +237,17 @@ void Character::AdvanceRisingMove() {
 void Character::StartRisingMoveWithSound() {
     mModelAndAnimation.StartAnm(gRollJumpAnimation, 0, 0x40000000, 0x800, 0);
     mModelAndAnimation.mUnk_90.mUnk_04 = 0;
-    if (mHandlerFunc == gLaunchAfterTimerFuncForSound) {
+    if (mHandlerFunc == &Character::AdvanceLaunchAfterTimer) {
         func_ov130_02123270(243, mScreenPosX << 12);
     } else {
         func_ov128_020bb608(0, 4, mPos.x);
     }
     func_ov130_02123270(324, mScreenPosX << 12);
-    mHandlerFunc = gAdvanceRisingMoveFunc;
+    mHandlerFunc = &Character::AdvanceRisingMove;
 }
 
 void Character::StartLowerOffscreen() {
-    if (mHandlerFunc == gHiddenTimerThenAppearFuncForLower) {
+    if (mHandlerFunc == &Character::AdvanceHiddenTimerThenAppear) {
         mVelocity.y = 0;
         StartHidden();
     } else {
@@ -256,7 +256,7 @@ void Character::StartLowerOffscreen() {
         func_ov130_021232a8(0x155);
         mModelAndAnimation.StartAnm(gStruggleAnimation, 0, 0, 0x800, 0);
         mModelAndAnimation.mUnk_90.mUnk_04 = 0;
-        mHandlerFunc = gAdvanceLowerOffscreenFunc;
+        mHandlerFunc = &Character::AdvanceLowerOffscreen;
     }
 }
 
@@ -268,7 +268,7 @@ void Character::AdvanceLowerOffscreen() {
 }
 
 void Character::StartFallingMove() {
-    mHandlerFunc = gAdvanceFallingMoveFunc;
+    mHandlerFunc = &Character::AdvanceFallingMove;
 }
 
 void Character::AdvanceFallingMove() {
@@ -385,7 +385,7 @@ void Character::StartHurtWithPush() {
     mModelAndAnimation.mUnk_90.mUnk_04 = 0;
     func_ov128_020bb608(0, 6, mPos.x);
     mTimer = 32;
-    mHandlerFunc = gAdvanceHurtTimerFunc;
+    mHandlerFunc = &Character::AdvanceHurtTimer;
 }
 
 void Character::AdvanceHurtTimer() {
@@ -439,7 +439,7 @@ void Character::StartFallOut() {
     }
     mModelAndAnimation.StartAnm(gStruggleAnimation, 0, 0, 0x800, 0);
     mTimer = 40;
-    mHandlerFunc = gAdvanceFallOutFunc;
+    mHandlerFunc = &Character::AdvanceFallOut;
 }
 
 void Character::AdvanceFallOut() {
@@ -506,7 +506,7 @@ UnkStruct_02039208 *Character::GetVelocity() {
 }
 
 BOOL Character::IsContactable() {
-    return mHandlerFunc != gHiddenFuncForActive && mHandlerFunc != gLaunchAfterTimerFuncForActive;
+    return mHandlerFunc != &Character::AdvanceHidden && mHandlerFunc != &Character::AdvanceLaunchAfterTimer;
 }
 
 BOOL Character::TryInitCharacters(s32 count) {
@@ -555,7 +555,7 @@ void StartLowerCharactersOffscreen() {
 BOOL IsEveryCharacterHidden() {
     s32 i;
     for (i = 0; i < gCharacterTotal; i++) {
-        if (gCharacterArray[i].mHandlerFunc != gHiddenFuncForAllHidden) {
+        if (gCharacterArray[i].mHandlerFunc != &Character::AdvanceHidden) {
             return 0;
         }
     }

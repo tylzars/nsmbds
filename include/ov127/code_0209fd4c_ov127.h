@@ -85,13 +85,6 @@ public:
     /* 152 */ u8 pad_152[0x2];
 };
 
-extern Unk020a04a4Fn gNopHandlerFuncForLateAppear;
-extern Unk020a04a4Fn gNopHandlerFuncForEnterParked;
-extern Unk020a04a4Fn gNopHandlerFuncForEarlyAppear;
-extern Unk020a04a4Fn gNopHandlerFuncForDraw;
-extern Unk020a04a4Fn gAdvanceFlyAwayThenParkFuncForBump;
-extern Unk020a04a4Fn gAdvanceDodgeFuncForBump;
-extern Unk020a04a4Fn gNopHandlerFuncForAllParked;
 
 BOOL IsEveryFloaterParked();
 void StartAllFloatersFlyAway();

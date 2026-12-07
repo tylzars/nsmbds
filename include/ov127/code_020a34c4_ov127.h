@@ -72,20 +72,6 @@ extern s32 data_ov127_020b8784;
 extern u16 gCurrentCameraIndex;
 extern Unk0205a70c **gAnimationTable[];
 
-extern Unk020a4bb0Fn gAdvanceRisingMoveFunc;
-extern Unk020a4bb0Fn gHiddenFuncForActive;
-extern Unk020a4bb0Fn gLaunchAfterTimerFuncForActive;
-extern Unk020a4bb0Fn gHiddenTimerThenAppearFuncForLower;
-extern Unk020a4bb0Fn gAdvanceLowerOffscreenFunc;
-extern Unk020a4bb0Fn gHiddenFuncForAllHidden;
-extern Unk020a4bb0Fn gAdvanceFallingMoveFunc;
-extern Unk020a4bb0Fn gAdvanceHurtTimerFunc;
-extern Unk020a4bb0Fn gAdvanceHiddenTimerThenAppearFunc;
-extern Unk020a4bb0Fn gAdvanceHiddenFunc;
-extern Unk020a4bb0Fn gAdvanceLaunchAfterTimerFunc;
-extern Unk020a4bb0Fn gAdvanceFallOutFunc;
-extern Unk020a4bb0Fn gRisingMoveFuncForStart;
-extern Unk020a4bb0Fn gLaunchAfterTimerFuncForSound;
 
 void ResetCharactersAndSpeeds(s32 startCount, s32 startTableIndex);
 void HideIndicator();

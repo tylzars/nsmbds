@@ -457,30 +457,30 @@ _ZTV18UnkStruct_0209dc3c kind:data(word[4]) addr:0x020b1b04 weak
 @3823 kind:data(any) addr:0x020b1b1c local
 @3849 kind:data(any) addr:0x020b1b24 local
 @3839 kind:data(word[2]) addr:0x020b1b2c local
-gAdvanceReflectInBoundsFunc kind:data(any) addr:0x020b1b34
-gAdvanceDiagonalShuttleFallingFunc kind:data(any) addr:0x020b1b3c
-gNopHandlerFuncForLateAppear kind:data(any) addr:0x020b1b44
-gAdvanceApproachAtGameStartFunc kind:data(any) addr:0x020b1b4c
-gAdvanceDiagonalShuttleRisingFunc kind:data(any) addr:0x020b1b54
-gAdvanceSquashFunc kind:data(any) addr:0x020b1b5c
-gAdvanceApproachDuringPlayFunc kind:data(any) addr:0x020b1b64
-gNopHandlerFuncForEnterParked kind:data(any) addr:0x020b1b6c
-gNopHandlerFuncForEarlyAppear kind:data(any) addr:0x020b1b74
-gAdvanceDodgeFunc kind:data(any) addr:0x020b1b7c
-gAdvanceEdgesCounterclockwiseFunc kind:data(any) addr:0x020b1b84
-gAdvanceEdgesClockwiseFunc kind:data(any) addr:0x020b1b8c
-gNopHandlerFuncForStartFlyAway kind:data(any) addr:0x020b1b94
-gNopHandlerFuncForDraw kind:data(any) addr:0x020b1b9c
-gAdvanceFlyAwayThenParkFuncForBump kind:data(any) addr:0x020b1ba4
-gAdvanceDodgeFuncForBump kind:data(any) addr:0x020b1bac
-gAdvanceVShapeShuttleFunc kind:data(any) addr:0x020b1bb4
-gAdvanceFlyAwayThenParkFunc kind:data(any) addr:0x020b1bbc
-gNopHandlerFuncForAllParked kind:data(any) addr:0x020b1bc4
-gAdvanceWaveInPlaceFunc kind:data(any) addr:0x020b1bcc
-gAdvanceWaveAcrossFunc kind:data(any) addr:0x020b1bd4
-gAdvanceReflectVerticallyFunc kind:data(any) addr:0x020b1bdc
-gAdvanceReflectInFixedBoxFunc kind:data(any) addr:0x020b1be4
-gAdvanceSquashFuncForFlyAway kind:data(any) addr:0x020b1bec
+@1896 kind:data(any) addr:0x020b1b34 local
+@1943 kind:data(any) addr:0x020b1b3c local
+@2465 kind:data(any) addr:0x020b1b44 local
+@1622 kind:data(any) addr:0x020b1b4c local
+@1984 kind:data(any) addr:0x020b1b54 local
+@2157 kind:data(any) addr:0x020b1b5c local
+@1664 kind:data(any) addr:0x020b1b64 local
+@2197 kind:data(any) addr:0x020b1b6c local
+@2487 kind:data(any) addr:0x020b1b74 local
+@2070 kind:data(any) addr:0x020b1b7c local
+@2041 kind:data(any) addr:0x020b1b84 local
+@2012 kind:data(any) addr:0x020b1b8c local
+@1694 kind:data(any) addr:0x020b1b94 local
+@2216 kind:data(any) addr:0x020b1b9c local
+@2343 kind:data(any) addr:0x020b1ba4 local
+@2350 kind:data(any) addr:0x020b1bac local
+@1850 kind:data(any) addr:0x020b1bb4 local
+@1723 kind:data(any) addr:0x020b1bbc local
+@2516 kind:data(any) addr:0x020b1bc4 local
+@1756 kind:data(any) addr:0x020b1bcc local
+@1766 kind:data(any) addr:0x020b1bd4 local
+@1786 kind:data(any) addr:0x020b1bdc local
+@1803 kind:data(any) addr:0x020b1be4 local
+@1701 kind:data(any) addr:0x020b1bec local
 _ZTV13ContactTarget kind:data(any) addr:0x020b1bf4
 gLaunchVelocityY kind:data(any) addr:0x020b1c0c
 gStartVelocityXFactor kind:data(any) addr:0x020b1c10
@@ -488,21 +488,22 @@ gRequestLaunchVelocityY kind:data(any) addr:0x020b1c14
 gMaxFallVelocityY kind:data(any) addr:0x020b1c18
 gFallGravity kind:data(any) addr:0x020b1c1c
 gLaunchVelocityXPerPixel kind:data(any) addr:0x020b1c20
-gAdvanceRisingMoveFunc kind:data(any) addr:0x020b1c24
-gHiddenFuncForActive kind:data(any) addr:0x020b1c2c
-gLaunchAfterTimerFuncForActive kind:data(any) addr:0x020b1c34
-gHiddenTimerThenAppearFuncForLower kind:data(any) addr:0x020b1c3c
-gAdvanceLowerOffscreenFunc kind:data(any) addr:0x020b1c44
-gHiddenFuncForAllHidden kind:data(any) addr:0x020b1c4c
-gAdvanceFallingMoveFunc kind:data(any) addr:0x020b1c54
-gAdvanceHurtTimerFunc kind:data(any) addr:0x020b1c5c
-gAdvanceHiddenTimerThenAppearFunc kind:data(any) addr:0x020b1c64
-gAdvanceHiddenFunc kind:data(any) addr:0x020b1c6c
-gAdvanceLaunchAfterTimerFunc kind:data(any) addr:0x020b1c74
-gAdvanceFallOutFunc kind:data(any) addr:0x020b1c7c
-gRisingMoveFuncForStart kind:data(any) addr:0x020b1c84
-gLaunchAfterTimerFuncForSound kind:data(any) addr:0x020b1c8c
+@1749 kind:data(any) addr:0x020b1c24 local
+@1945 kind:data(any) addr:0x020b1c2c local
+@1948 kind:data(any) addr:0x020b1c34 local
+@1758 kind:data(any) addr:0x020b1c3c local
+@1767 kind:data(any) addr:0x020b1c44 local
+@2002 kind:data(any) addr:0x020b1c4c local
+@1783 kind:data(any) addr:0x020b1c54 local
+@1846 kind:data(any) addr:0x020b1c5c local
+@1667 kind:data(any) addr:0x020b1c64 local
+@1681 kind:data(any) addr:0x020b1c6c local
+@1692 kind:data(any) addr:0x020b1c74 local
+@1889 kind:data(any) addr:0x020b1c7c local
+@1704 kind:data(any) addr:0x020b1c84 local
+@1740 kind:data(any) addr:0x020b1c8c local
 gAnimationTable kind:data(any) addr:0x020b1c94
+_ZTV9Character kind:data(word[6]) addr:0x020b1ca0
 data_ov127_020b1ca8 kind:data(any) addr:0x020b1ca8
 _ZTV12RibbonTarget kind:data(any) addr:0x020b1cb8
 data_ov127_020b1cd4 kind:data(any) addr:0x020b1cd4
@@ -1284,8 +1285,8 @@ data_ov127_020b8734 kind:bss addr:0x020b8734
 data_ov127_020b8738 kind:bss addr:0x020b8738
 data_ov127_020b8744 kind:bss addr:0x020b8744
 data_ov127_020b8748 kind:bss addr:0x020b8748
-gIsIndicatorShown kind:bss addr:0x020b8754
-gIndicatorAngle kind:bss addr:0x020b8758
+gIsIndicatorShown kind:bss(size=0x1) addr:0x020b8754
+gIndicatorAngle kind:bss(size=0x2) addr:0x020b8758
 gStartTableIndex kind:bss addr:0x020b875c
 gAlternateJumpAnimation kind:bss addr:0x020b8760
 gWjmpAnimation kind:bss addr:0x020b8764
@@ -1305,13 +1306,13 @@ gStruggleAnimationFile kind:bss addr:0x020b87a4
 gModelFile kind:bss addr:0x020b87ac
 gJumpAnimationFile kind:bss addr:0x020b87b4
 gAlternateJumpAnimationFile kind:bss addr:0x020b87bc
-data_ov127_020b87c4 kind:bss addr:0x020b87c4
-data_ov127_020b87d0 kind:bss addr:0x020b87d0
-data_ov127_020b87dc kind:bss addr:0x020b87dc
-data_ov127_020b87e8 kind:bss addr:0x020b87e8
-data_ov127_020b87f4 kind:bss addr:0x020b87f4
-data_ov127_020b8800 kind:bss addr:0x020b8800
-data_ov127_020b880c kind:bss addr:0x020b880c
+@1631 kind:bss addr:0x020b87c4 local
+@1632 kind:bss addr:0x020b87d0 local
+@1633 kind:bss addr:0x020b87dc local
+@1634 kind:bss addr:0x020b87e8 local
+@1635 kind:bss addr:0x020b87f4 local
+@1636 kind:bss addr:0x020b8800 local
+@1637 kind:bss addr:0x020b880c local
 gFallOutCount kind:bss addr:0x020b8818
 gFallMarkerImages kind:bss addr:0x020b881c
 @3681 kind:bss addr:0x020b8820 local
