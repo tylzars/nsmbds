@@ -220,7 +220,7 @@ BOOL Donketu::func_ov036_02142e9c() {
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
-        mUnk_2cc = 0x40;
+        mFirstTimer = 0x40;
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -229,7 +229,7 @@ BOOL Donketu::func_ov036_02142e9c() {
             func_ov036_0214302c();
         }
         mUnk_1d0.func_01ffe778(0, 0);
-        if (mUnk_2cc == 0) {
+        if (mFirstTimer == 0) {
             SetCurrentFunc(&data_ov036_021438a8);
         }
         mUnk_3f4.mUnk_90.func_0201feb8();

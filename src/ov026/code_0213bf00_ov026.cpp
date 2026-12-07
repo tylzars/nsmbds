@@ -525,7 +525,7 @@ void Hanabi::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
 void Hanabi::ReactToStomp() {
     mCollider.func_ov000_020a4658();
     mFacing = mContactSide;
-    func_ov000_0209ab90(1, 0, 0x18000, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     mTargetVelocity.y = -0x4000;
     StartDefeatedFlight(0, 0xc00, -0x300, 0);
 }
@@ -598,18 +598,18 @@ void func_ov026_0213c030(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
         v2->SetOwnerSlot(v1->mUnk_4f2);
         v2->mPendingReactions = v2->mPendingReactions | 0x40;
         a->mUnk_a6 = a->mUnk_a6 | 2;
-        if (v2->mUnk_3de == 2) {
+        if (v2->mScoreKind == 2) {
             return;
         }
-        u8 v6 = v1->mUnk_3dd;
+        u8 v6 = v1->mChainCount;
         if (v6 < 8) {
             v6 = v6 + 1;
         }
-        v1->mUnk_3dd = v6;
-        if (v2->mUnk_3de == 0) {
-            v2->func_ov000_0209ab90(v6, 0, 0x18000, v1->mUnk_4f2);
-        } else if (v2->mUnk_3de == 1) {
-            v2->func_ov000_0209aa04(v6, 0, 0x18000, v1->mUnk_4f2);
+        v1->mChainCount = v6;
+        if (v2->mScoreKind == 0) {
+            v2->AddScoreAtOffsetUnlessTwoSlots(v6, 0, 0x18000, v1->mUnk_4f2);
+        } else if (v2->mScoreKind == 1) {
+            v2->AddScoreAtOffset(v6, 0, 0x18000, v1->mUnk_4f2);
         }
         if (v6 < 8) {
             StartSoundId(0x70 + v6, &v2->mPos);

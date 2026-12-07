@@ -61,8 +61,8 @@ BOOL UnkStruct_0216d4f0::func_ov054_02156f44() {
                 }
             }
         } else {
-            if (*(u16 *) &mUnk_33c != 0) {
-                if ((mUnk_334 & gFlags) != 0) {
+            if (*(u16 *) &mFirstFlagHandle != 0) {
+                if ((mFlagMask & gFlags) != 0) {
                     mUnk_408 = 1;
                 }
             }

@@ -86,11 +86,11 @@ void UnkStruct_0216dd70::func_ov054_02159bc4() {
     }
     mUnk_4a6 = mUnk_4a6 ^ 1;
     if (mUnk_4a6 == 0) {
-        if (mUnk_33c != 0) {
+        if (mFirstFlagHandle != 0) {
             func_ov000_020995a4(mFlagIndex, 0, 0, 0, 0);
         }
     } else {
-        if (mUnk_33c != 0) {
+        if (mFirstFlagHandle != 0) {
             func_ov000_020995a4(mFlagIndex, 0, 1, 0, 0);
         }
     }
@@ -180,7 +180,7 @@ s32 UnkStruct_0216dd70::TryInitOnCreate() {
     mUnk_494.z = mScale.z;
     mUnk_41c.func_ov000_020ab7b8(this, &data_ov054_0216dd4c, 0, 0, &mUnk_494);
     mUnk_41c.func_ov000_020ab3b4();
-    mUnk_3dd = 1;
+    mChainCount = 1;
     mHomeY = mPos.y;
     ((UnkStruct_020cee6c *) this)->func_ov010_020cee6c();
     SetCurrentFunc(&data_ov054_021717c8);

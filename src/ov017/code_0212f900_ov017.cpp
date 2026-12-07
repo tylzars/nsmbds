@@ -89,7 +89,7 @@ BOOL ThunderJugem::StartHurtOrDefeat() {
         mFlashRemaining = 0x40;
     } else {
         SetCurrentFunc(&data_ov017_02133e70);
-        func_ov000_0209ab90(6, 0, 0x18000, mOwnerSlot);
+        AddScoreAtOffsetUnlessTwoSlots(6, 0, 0x18000, mOwnerSlot);
         mFlashRemaining = 16;
         r = 1;
     }
@@ -168,7 +168,7 @@ void ThunderJugem::ReactToStomp() {
     SlotPlayer *objectBySlot = GetObjectBySlot(mStomperSlot);
     if (mGiantContactResult == 1) {
         mGiantContactResult = 0;
-        func_ov000_0209ab90(6, 0, 0x18000, mOwnerSlot);
+        AddScoreAtOffsetUnlessTwoSlots(6, 0, 0x18000, mOwnerSlot);
         func_020200d4(mOwnerSlot, 10);
         StartSoundId(0x1af, &mPos);
         SetCurrentFunc(&data_ov017_02133e80);
@@ -241,7 +241,7 @@ void ThunderJugem::ReactToStomp() {
     }
     mAttackTableIndex = 0;
     if (StartHurtOrDefeat() == 0) {
-        func_ov000_0209ab90(data_ov017_02133904[r], 0, 0x18000, mOwnerSlot);
+        AddScoreAtOffsetUnlessTwoSlots(data_ov017_02133904[r], 0, 0x18000, mOwnerSlot);
     }
     mHurtTimer = 0x20;
     mStompCount++;
@@ -269,7 +269,7 @@ void ThunderJugem::ReactToGroundPoundDive() {
         StartSoundId(0x14d, &v);
         StartSoundId(0x1af, &mPos);
         func_020200d4(mOwnerSlot, 10);
-        func_ov000_0209ab90(6, 0, 0x18000, mOwnerSlot);
+        AddScoreAtOffsetUnlessTwoSlots(6, 0, 0x18000, mOwnerSlot);
         SetCurrentFunc(&data_ov017_02133e80);
         return;
     }
@@ -300,7 +300,7 @@ void ThunderJugem::ReactToGroundPoundDive() {
     mAttackTableIndex = 0;
     if (mDamage >= 150) {
         SetCurrentFunc(&data_ov017_02133e70);
-        func_ov000_0209ab90(6, 0, 0x18000, mOwnerSlot);
+        AddScoreAtOffsetUnlessTwoSlots(6, 0, 0x18000, mOwnerSlot);
         mUnk_4b8 = 1;
         mFlashToggle = 0;
         mFlashIntervalTimer = 0;
@@ -314,7 +314,7 @@ void ThunderJugem::ReactToGroundPoundDive() {
         mFlashIntervalTimer = 0;
         mFlashRemaining = 0x40;
         mCollider.func_ov000_020a4658();
-        func_ov000_0209ab90(5, 0, 0x18000, mOwnerSlot);
+        AddScoreAtOffsetUnlessTwoSlots(5, 0, 0x18000, mOwnerSlot);
     }
     mGroundPoundCount++;
 }
@@ -354,7 +354,7 @@ void ThunderJugem::ReactToBlueShellSlide() {
     s32 damageLevel = GetDamageLevel();
     mDamage += 0x32;
     if (StartHurtOrDefeat() == 0) {
-        func_ov000_0209ab90(data_ov017_02133904[damageLevel], 0, 0x18000, mOwnerSlot);
+        AddScoreAtOffsetUnlessTwoSlots(data_ov017_02133904[damageLevel], 0, 0x18000, mOwnerSlot);
     } else {
         StartSoundId(0x70, &mPos);
     }
@@ -648,7 +648,7 @@ BOOL ThunderJugem::AdvanceUntilFlag() {
     if (s == 0) {
         mCurrentFuncStep = s + 1;
     } else if (s != -1) {
-        if ((gFlags & ((u64) 1 << (mUnk_33c - 1))) != 0) {
+        if ((gFlags & ((u64) 1 << (mFirstFlagHandle - 1))) != 0) {
             mCollider.func_ov000_020a46bc();
             mUnk_581 = 0;
             mVisible = 1;
@@ -749,8 +749,8 @@ BOOL ThunderJugem::AdvanceIntroLightning() {
                 StartSoundId(0x5d, &mPos);
                 func_0202000c(1);
             }
-            mUnk_2cc = 0x20;
-            mUnk_2cd = 0x40;
+            mFirstTimer = 0x20;
+            mSecondTimer = 0x40;
             mLightningCount++;
         }
         if (mUnk_3f4.mUnk_a4 == 5 && mUnk_3f4.mUnk_90.func_0201fe34() != 0) {
@@ -766,14 +766,14 @@ BOOL ThunderJugem::AdvanceIntroEnd() {
     s8 s = mCurrentFuncStep;
     if (s == 0) {
         mCurrentFuncStep = s + 1;
-        mUnk_2cc = 0x20;
+        mFirstTimer = 0x20;
         mFacing = 0;
         mVelocity.x = 0;
         mTargetVelocity.x = data_ov017_021338fc[mFacing];
         mSpeedPerCall = 0x80;
     } else if (s != -1) {
         AdvanceSidewaysFlight(1);
-        if (mUnk_2cc == 0) {
+        if (mFirstTimer == 0) {
             func_ov010_0211f2ec(GetObjectBySlot(mUnk_581));
             data_ov000_020ca880 &= ~1;
             data_ov000_020ca898 &= ~0x10;
@@ -880,14 +880,14 @@ BOOL ThunderJugem::AdvanceFlipFacing() {
     if (s == 0) {
         mCurrentFuncStep = s + 1;
         mVelocity.y = 0;
-        mUnk_2cc = 2;
+        mFirstTimer = 2;
         mFacing ^= 1;
         mTargetVelocity.x = data_ov017_021338fc[mFacing];
         mSpeedPerCall = 0x80;
         mUnk_3f4.StartAnimation(8, 0, 0x800, 0);
     } else if (s != -1) {
         AdvanceSidewaysFlight(1);
-        if (mUnk_2cc == 0) {
+        if (mFirstTimer == 0) {
             SetCurrentFunc(&data_ov017_02133e60);
         }
         mUnk_3f4.mUnk_90.func_0201feb8();
@@ -1029,7 +1029,7 @@ BOOL ThunderJugem::AdvanceFlyAndCreateLightning() {
         mTargetVelocity.x = data_ov017_021338dc[IsRightOfBoundsCenter(mPos.x, t)];
         mVelocity.y = 0;
         mSpeedPerCall = 0x80;
-        mUnk_2cc = 0x40;
+        mFirstTimer = 0x40;
         mChargeTimer = 0;
         RefreshEdgeAndClearContact();
         mUnk_3f4.StartAnimation(8, 0, 0x800, 0);
@@ -1048,7 +1048,7 @@ BOOL ThunderJugem::AdvanceFlyAndCreateLightning() {
             }
             if (mAtBoundsEdge != 0) {
                 AdvanceSidewaysFlight(0);
-                mUnk_2cc++;
+                mFirstTimer++;
             } else {
                 AdvanceSidewaysFlight(2);
             }
@@ -1059,7 +1059,7 @@ BOOL ThunderJugem::AdvanceFlyAndCreateLightning() {
             v4 = 3;
         }
         if (mLightningCount >= v4) {
-            if (mUnk_2cd == 0) {
+            if (mSecondTimer == 0) {
                 s32 d = mVelocity.x;
                 if (d < 0) {
                     d = -d;
@@ -1070,7 +1070,7 @@ BOOL ThunderJugem::AdvanceFlyAndCreateLightning() {
                     AdvanceSidewaysFlight(2);
                 }
             }
-        } else if (mUnk_2cc == 0) {
+        } else if (mFirstTimer == 0) {
             if (mChargeTimer == 0) {
                 mChargeTimer = 0x40;
                 mChargeEmitterTimer = 0x4f;
@@ -1111,8 +1111,8 @@ BOOL ThunderJugem::AdvanceFlyAndCreateLightning() {
                 StartSoundId(0x5d, &mPos);
             }
             CreateEmitterAtBoundsCenter();
-            mUnk_2cc = 0x20;
-            mUnk_2cd = 0x40;
+            mFirstTimer = 0x20;
+            mSecondTimer = 0x40;
             mLightningCount++;
         }
         if (mUnk_3f4.mUnk_a4 == 5) {

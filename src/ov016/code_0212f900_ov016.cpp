@@ -114,7 +114,7 @@ BOOL SandWorm::StartHurtOrDefeat(s32 a) {
         if (d < 0) {
             d = -d;
         }
-        func_ov000_0209ab90(6, 0, d + 0x18000, mOwnerSlot);
+        AddScoreAtOffsetUnlessTwoSlots(6, 0, d + 0x18000, mOwnerSlot);
         mUnk_4b8 = 1;
         mFlashToggle = 0;
         mFlashIntervalTimer = 0;
@@ -229,7 +229,7 @@ void SandWorm::ReactToStomp() {
         if (d < 0) {
             d = -d;
         }
-        func_ov000_0209ab90(6, 0, d + 0x18000, mOwnerSlot);
+        AddScoreAtOffsetUnlessTwoSlots(6, 0, d + 0x18000, mOwnerSlot);
         SetCurrentFunc(&data_ov016_02133bc0);
         func_020200d4(mOwnerSlot, 10);
         StartSoundId(0x1af, &mPos);
@@ -295,7 +295,7 @@ void SandWorm::ReactToStomp() {
             if (d < 0) {
                 d = -d;
             }
-            func_ov000_0209ab90(data_ov016_02133774[n], 0, d + 0x18000, mOwnerSlot);
+            AddScoreAtOffsetUnlessTwoSlots(data_ov016_02133774[n], 0, d + 0x18000, mOwnerSlot);
         }
         mStompCount++;
     }
@@ -339,7 +339,7 @@ void SandWorm::ReactToGroundPoundDive() {
         if (d < 0) {
             d = -d;
         }
-        func_ov000_0209ab90(6, 0, d + 0x18000, mOwnerSlot);
+        AddScoreAtOffsetUnlessTwoSlots(6, 0, d + 0x18000, mOwnerSlot);
         SetCurrentFunc(&data_ov016_02133bc0);
         return;
     }
@@ -373,7 +373,7 @@ void SandWorm::ReactToGroundPoundDive() {
         if (d < 0) {
             d = -d;
         }
-        func_ov000_0209ab90(6, 0, d + 0x18000, mOwnerSlot);
+        AddScoreAtOffsetUnlessTwoSlots(6, 0, d + 0x18000, mOwnerSlot);
         mUnk_4b8 = 1;
         mFlashToggle = 0;
         mFlashIntervalTimer = 0;
@@ -395,7 +395,7 @@ void SandWorm::ReactToGroundPoundDive() {
         if (d < 0) {
             d = -d;
         }
-        func_ov000_0209ab90(5, 0, d + 0x18000, mOwnerSlot);
+        AddScoreAtOffsetUnlessTwoSlots(5, 0, d + 0x18000, mOwnerSlot);
     }
     mGroundPoundCount++;
 }
@@ -437,7 +437,7 @@ void SandWorm::ReactToBlueShellSlide() {
         if (d < 0) {
             d = -d;
         }
-        func_ov000_0209ab90(data_ov016_02133774[n], 0, d + 0x18000, mOwnerSlot);
+        AddScoreAtOffsetUnlessTwoSlots(data_ov016_02133774[n], 0, d + 0x18000, mOwnerSlot);
     } else {
         StartSoundId(0x70, &mPos);
     }
@@ -597,7 +597,7 @@ BOOL SandWorm::AdvanceUntilFlag() {
         mVelocity.y = z;
         mVelocity.z = z;
     } else if (s != -1) {
-        if ((gFlags & ((u64) 1 << (mUnk_33c - 1))) != 0) {
+        if ((gFlags & ((u64) 1 << (mFirstFlagHandle - 1))) != 0) {
             SetCurrentFunc(&data_ov016_02133be8);
             StartShakeOnMatchingSlots(7, mContainingRectId);
             mUnk_94c = 1;
@@ -1103,7 +1103,7 @@ BOOL SandWorm::AdvanceCarryPlayerDown() {
         mCurrentFuncStep = s + 1;
         s32 z = 0;
         mUnk_3f4.StartAnimation(5, 0x40000000, 0x800, z);
-        mUnk_2cc = 0x20;
+        mFirstTimer = 0x20;
         mCarryStartPosY = mPos.y;
         mVelocity.x = 0;
         mVelocity.y = -0x3000;

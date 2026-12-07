@@ -99,7 +99,7 @@ BOOL Gesso::func_ov025_02140728(s32 a) {
         mUnk_1048 = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        if ((mUnk_334 & gFlags) != 0) {
+        if ((mFlagMask & gFlags) != 0) {
             if (mVisible == 0) {
                 mVisible = 1;
                 UnkStruct_02039208 v1(mPos.x + mCenterOffset.x, mPos.y + mCenterOffset.y, 0x200000);

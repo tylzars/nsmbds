@@ -290,7 +290,7 @@ s32 Pakkun::DrawObject() {
     } else {
         mPakkunNsbmdAndNsbca.mRenderObject.mFlag = mPakkunNsbmdAndNsbca.mRenderObject.mFlag & ~4;
     }
-    if (mUnk_2cc != 0) {
+    if (mFirstTimer != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mPakkunNsbmdAndNsbca.mUnk_58, 1);
         mPakkunNsbmdAndNsbca.DrawWithScale(&mDrawScale);
         NNS_G3dMdlSetMdlFogEnableFlagAll(mPakkunNsbmdAndNsbca.mUnk_58, 0);
@@ -311,14 +311,14 @@ s32 Pakkun::Release() {
 
 void Pakkun::ReactToProjectile() {
     mUnk_592 = 1;
-    func_ov000_0209ab90(1, 0, 0x18000, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     if (mKindNumber == 101) {
         StartSoundId(0x7b, &mPos);
         SetCurrentFunc(func_ov081_0217afcc_inline7(), 0);
         return;
     }
     mUnk_594 = mUnk_594 + 1;
-    mUnk_2cc = 0x10;
+    mFirstTimer = 0x10;
     if (mUnk_594 < 3) {
         StartSoundId(0x125, &mPos);
         StartSoundId(0x7a, &mPos);
@@ -329,7 +329,7 @@ void Pakkun::ReactToProjectile() {
 }
 
 void Pakkun::func_v48() {
-    func_ov000_0209ab90(1, 0, 0x18000, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     StartSoundId(0x7b, &mPos);
     SetCurrentFunc(func_ov081_0217afcc_inline3(), 0);
 }
@@ -347,7 +347,7 @@ void Pakkun::ReactToPlayerAttack() {
     if (v1->mUnk_7b9 > 8) {
         v1->mUnk_7b9 = 8;
     }
-    func_ov000_0209ab90(v1->mUnk_7b9, 0, 0x18000, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(v1->mUnk_7b9, 0, 0x18000, mOwnerSlot);
     StartSoundId(0x7b, &mPos);
     SetCurrentFunc(func_ov081_0217afcc_inline5(), 0);
 }
@@ -358,7 +358,7 @@ void Pakkun::func_v47() {
 
 void Pakkun::ReactToPowerThreeContact() {
     GetObjectBySlot(mOwnerSlot);
-    func_ov000_0209ab90(1, 0, 0x18000, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     func_020200d4(mOwnerSlot, 10);
     StartSoundId(0x178, &mPos);
     StartSoundId(0x7b, &mPos);
@@ -366,7 +366,7 @@ void Pakkun::ReactToPowerThreeContact() {
 }
 
 void Pakkun::ReactToBlueShellSlide() {
-    func_ov000_0209ab90(1, 0, 0x18000, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     StartSoundId(0x7b, &mPos);
     SetCurrentFunc(func_ov081_0217afcc_inline6(), 0);
 }

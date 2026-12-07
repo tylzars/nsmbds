@@ -65,12 +65,12 @@ BOOL ObjE3Ring::func_ov054_02153604(s32 a) {
             }
             SetPointValue(mPos.x, mPos.y, 1);
             StartSoundId(0x17f, &mPos);
-            func_ov000_0209ab90(4, 0, mCenterOffset.y + mUnk_4cc[i].mUnk_08 + 0x18000, i);
+            AddScoreAtOffsetUnlessTwoSlots(4, 0, mCenterOffset.y + mUnk_4cc[i].mUnk_08 + 0x18000, i);
             u8 v2 = (mUnk_08 & 0xf00000) >> 20;
-            if (mUnk_33c != 0) {
+            if (mFirstFlagHandle != 0) {
                 s32 v5;
                 u8 v3 = (mUnk_08 & 0xf000) >> 12;
-                v5 = mUnk_33c - 1;
+                v5 = mFirstFlagHandle - 1;
                 s32 v8 = v3 ^ 1;
                 u8 v6 = v2 != 0 ? UNK_020986e0_A_0 : UNK_020986e0_A_1;
                 u8 v9 = v5;

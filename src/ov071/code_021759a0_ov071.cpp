@@ -320,7 +320,7 @@ BOOL BalloonTeresa::AdvanceTowardSlotObject() {
                 }
             }
         }
-        if (mUnk_2cc == 0 && mIsRotating == 0) {
+        if (mFirstTimer == 0 && mIsRotating == 0) {
             v9 = v8 + mSpeedTableIndex * 2;
             v10 = 0;
             v11 = 0;
@@ -370,7 +370,7 @@ BOOL BalloonTeresa::AdvanceTowardSlotObject() {
         v13 = v12 < 0 ? -v12 : v12;
         if (v13 < 4) {
             mVelocity.y = 0;
-        } else if (mUnk_2cc == 0 && mIsRotating == 0) {
+        } else if (mFirstTimer == 0 && mIsRotating == 0) {
             u8 v14 = 0;
             if (v12 < 0) {
                 v14++;
@@ -511,7 +511,7 @@ void BalloonTeresa::UpdateApproachSlotObject() {
     if (v1 != 0) {
         mVelocity.x = 0;
         mVelocity.y = 0;
-        mUnk_2cc = 4;
+        mFirstTimer = 4;
         mSequenceKind = 2;
         v2 = 1;
     }
@@ -541,7 +541,7 @@ void BalloonTeresa::UpdateApproachInsideRect() {
     if (v1 != 0) {
         mVelocity.x = 0;
         mVelocity.y = 0;
-        mUnk_2cc = 4;
+        mFirstTimer = 4;
         v2 = v1;
     }
     mStopKind = v1;
@@ -579,7 +579,7 @@ BOOL BalloonTeresa::AdvanceApproachSlotObject() {
             UpdateApproachInsideRect();
         }
         if (mKind == 2) {
-            if ((mUnk_334 & gFlags) != 0) {
+            if ((mFlagMask & gFlags) != 0) {
                 SetCurrentFunc(&data_ov071_021799b0);
             }
         }
@@ -750,7 +750,7 @@ s32 BalloonTeresa::TryInitOnCreate() {
     mUnk_54c = mPos.y;
     mSineAngle = 0;
     mVelocity.y = 0;
-    mUnk_2cc = 0;
+    mFirstTimer = 0;
     mShrinkSoundTimer = 0;
     mGrowSoundTimer = 0;
     mFirstShrinkEmitterHandle = 0;

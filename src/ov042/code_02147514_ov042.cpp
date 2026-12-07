@@ -166,7 +166,7 @@ void UnkStruct_02151d88::AdvancePulseScale() {
 
 BOOL UnkStruct_02151d88::TryCreateWhenTimerEnds() {
     s32 isDue = 0;
-    if (mUnk_2cc != 0) {
+    if (mFirstTimer != 0) {
         return 0;
     }
     if (mTimer != 0) {
@@ -264,7 +264,7 @@ BOOL UnkStruct_02151d88::AdvanceCreateOrBreakApart() {
             SetCurrentFunc(&data_ov042_02152818);
         } else {
             if (TryCreateWhenTimerEnds() != 0) {
-                mUnk_2cc = 32;
+                mFirstTimer = 32;
             }
         }
         if (mKind == 0 && mIsAnimationRunning != 0) {

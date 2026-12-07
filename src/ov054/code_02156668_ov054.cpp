@@ -117,7 +117,7 @@ BOOL UnkStruct_0216d3c8::func_ov054_02156890() {
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
     } else if (v1 != -1) {
-        u64 v2 = mUnk_334 & gFlags;
+        u64 v2 = mFlagMask & gFlags;
         if (mUnk_408 == 0) {
             if (v2 != mUnk_3f8) {
                 if (v2 != 0) {

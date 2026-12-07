@@ -225,7 +225,7 @@ BOOL WAwa::func_ov110_02189f90() {
         } else {
             func_ov110_0218a148(0);
         }
-        if (((Unk0209bf10B *) this)->mUnk_33c != 0 && (mUnk_334 & gFlags) != 0) {
+        if (((Unk0209bf10B *) this)->mUnk_33c != 0 && (mFlagMask & gFlags) != 0) {
             SetCurrentFunc(&data_ov110_0218a958);
         }
     }
@@ -258,7 +258,7 @@ BOOL WAwa::func_ov110_02189e78() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1 && ((Unk0209bf10B *) this)->mUnk_33c != 0 && (mUnk_334 & gFlags) == 0) {
+    } else if (v1 != -1 && ((Unk0209bf10B *) this)->mUnk_33c != 0 && (mFlagMask & gFlags) == 0) {
         SetCurrentFunc(&data_ov110_0218a948);
     }
     return TRUE;

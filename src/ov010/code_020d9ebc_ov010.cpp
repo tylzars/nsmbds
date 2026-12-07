@@ -353,7 +353,7 @@ s32 RotatingPlatform::TryInitOnCreate() {
     mAnglePerCall = 0;
     mAngleToTargetPending = 0;
     mNodeOffsetY = 0;
-    mUnk_3dd = 1;
+    mChainCount = 1;
     mPendingReactions = 1;
     mAnglePerCallRamp = 0;
     mUnk_484.mUnk_04 = 0;
@@ -377,8 +377,8 @@ BOOL RotatingPlatform::AdvanceNormalState() {
         mSlotTimers[1] = timer - 1;
     }
     enabled = 1;
-    if (mUnk_33c != 0) {
-        if ((gFlags & ((u64) enabled << (mUnk_33c - 1))) == 0) {
+    if (mFirstFlagHandle != 0) {
+        if ((gFlags & ((u64) enabled << (mFirstFlagHandle - 1))) == 0) {
             mVisible = 0;
             enabled = 0;
             mBounds.func_ov000_020ab350();

@@ -108,7 +108,7 @@ BOOL UnkStruct_0217babc::func_ov082_0217b5fc() {
         if (mUnk_1d0.func_ov000_020a917c() != 0) {
             mVelocity.y = 0;
         }
-        if (mUnk_2cc != 0) {
+        if (mFirstTimer != 0) {
             u32 v2;
             FindNearestSlotObject(&v2, 0);
             if (((v2 & 0x80000000) >> 31) != mFacing) {
@@ -224,7 +224,7 @@ BOOL UnkStruct_0217babc::func_ov082_0217b100() {
         }
         mUnk_3f4.mUnk_90.func_0201feb8();
         if (mUnk_3f4.mUnk_90.func_0201fe34() != 0) {
-            mUnk_2cc = 0x80;
+            mFirstTimer = 0x80;
             SetCurrentFunc(func_ov082_0217b5fc_inline());
             return TRUE;
         }

@@ -1133,7 +1133,7 @@ BOOL UnkStruct_020d0be4::func_ov010_020d31ac() {
         if (v1 != 0) {
             TryAddCoin((s8) mSlotIndex);
             if (GetSlotCount() == 1) {
-                this->func_ov000_0209ab90(0, 0, 0, mSlotIndex);
+                this->AddScoreAtOffsetUnlessTwoSlots(0, 0, 0, mSlotIndex);
             } else {
                 s32 v2 = GetCoinCount((s8) mSlotIndex) - 1;
                 if (v2 < 0) {
@@ -1311,9 +1311,9 @@ BOOL UnkStruct_020d0be4::func_ov010_020d2898() {
     if (mHandlerFuncStep == 0) {
         mHandlerFuncStep++;
         if (mKind == 16) {
-            mUnk_2cc = 0x50;
+            mFirstTimer = 0x50;
         } else {
-            mUnk_2cc = 0x10;
+            mFirstTimer = 0x10;
         }
         mUnk_5be = 0;
     } else if (mUnk_5be == 0) {
@@ -1322,7 +1322,7 @@ BOOL UnkStruct_020d0be4::func_ov010_020d2898() {
                 this->RequestEnd();
             }
         } else if (mKind == 17) {
-            if (mUnk_2cc == 0) {
+            if (mFirstTimer == 0) {
                 mUnk_5be = 1;
                 mUnk_5a2 = 0x78;
                 mUnk_5b9 = 0;
@@ -1380,9 +1380,9 @@ BOOL UnkStruct_020d0be4::func_ov010_020d2898() {
 BOOL UnkStruct_020d0be4::func_ov010_020d280c() {
     if (mHandlerFuncStep == 0) {
         mHandlerFuncStep++;
-        mUnk_2cc = 8;
-    } else if (mUnk_2cc == 0) {
-        mUnk_2cc = 8;
+        mFirstTimer = 8;
+    } else if (mFirstTimer == 0) {
+        mFirstTimer = 8;
         mUnk_5ba++;
         mFacing ^= 0x10;
         if (mUnk_5ba >= 2) {

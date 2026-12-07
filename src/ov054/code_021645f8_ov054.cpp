@@ -451,7 +451,7 @@ void UnkStruct_021702c8::func_ov054_02164e68() {
             if ((mUnk_470 & mUnk_468) == 0) {
                 if ((mUnk_468 & gFlags) != 0) {
                     mUnk_470 |= mUnk_468;
-                    mUnk_334 <<= 1;
+                    mFlagMask <<= 1;
                     mOffsetY = 0;
                     mUnk_47a = 1;
                     break;
@@ -459,7 +459,7 @@ void UnkStruct_021702c8::func_ov054_02164e68() {
             } else {
                 if ((mUnk_468 & gFlags) == 0) {
                     mUnk_470 ^= mUnk_468;
-                    mUnk_334 >>= 1;
+                    mFlagMask >>= 1;
                     mOffsetY = 0;
                     mUnk_47a = -1;
                     break;
@@ -469,7 +469,7 @@ void UnkStruct_021702c8::func_ov054_02164e68() {
             if (mUnk_468 == 0) {
                 break;
             }
-        } while (mUnk_468 <= mUnk_334);
+        } while (mUnk_468 <= mFlagMask);
     } else if (mUnk_47a > 0) {
         mOffsetY += mUnk_42c;
         StartSoundIdUnlessRunning(0x179, 0);

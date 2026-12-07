@@ -129,10 +129,10 @@ void Gamaguchi::ReactToGroundPoundDive() {
     if (v3->mUnk_7b7 > 8) {
         v3->mUnk_7b7 = 8;
     }
-    if (mUnk_3de == 0) {
-        func_ov000_0209ab90(v3->mUnk_7b7, 0, 0x18000, mOwnerSlot);
-    } else if (mUnk_3de == 1) {
-        func_ov000_0209aa04(v3->mUnk_7b7, 0, 0x18000, mOwnerSlot);
+    if (mScoreKind == 0) {
+        AddScoreAtOffsetUnlessTwoSlots(v3->mUnk_7b7, 0, 0x18000, mOwnerSlot);
+    } else if (mScoreKind == 1) {
+        AddScoreAtOffset(v3->mUnk_7b7, 0, 0x18000, mOwnerSlot);
     }
     StartSoundId(0x70, &v4);
     func_ov080_0217d0dc();
@@ -214,7 +214,7 @@ BOOL Gamaguchi::func_ov080_0217c9e4() {
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
-        mUnk_2cc = 4;
+        mFirstTimer = 4;
         mFacing = func_ov000_0209acd4(this, &mPos) ^ 1;
         mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
     } else if (v1 != -1) {
@@ -225,7 +225,7 @@ BOOL Gamaguchi::func_ov080_0217c9e4() {
         }
         mUnk_1d0.RefreshContactFlags(0);
         mUnk_1d0.func_01ffe778(0, 0);
-        if (mUnk_2cc == 0) {
+        if (mFirstTimer == 0) {
             mUnk_4d4 = 0;
             SetCurrentFunc(&data_ov080_0217db48);
         }
@@ -326,7 +326,7 @@ BOOL Gamaguchi::func_ov080_0217c450() {
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
-        mUnk_2cc = 0x20;
+        mFirstTimer = 0x20;
         mUnk_4d2 = 4;
         mUnk_4ce = 0;
         mUnk_4d0 = 0;
@@ -361,7 +361,7 @@ BOOL Gamaguchi::func_ov080_0217c450() {
                 }
             }
         }
-        if (mUnk_2cc == 0) {
+        if (mFirstTimer == 0) {
             mUnk_4d4 = 0;
             mScale.y = 0x1800;
             SetCurrentFunc(&data_ov080_0217db48);

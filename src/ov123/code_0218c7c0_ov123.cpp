@@ -239,7 +239,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218cec8() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mUnk_2cc = 180;
+        mFirstTimer = 180;
         mTimeoutLatch = 0;
         if ((u8) (mKind + 254) <= 1) {
             GetObjectBySlot(gCurrentSlot)->mUnk_780 &= ~0x20000000;
@@ -248,7 +248,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218cec8() {
         if (mTimeoutLatch == 0) {
             if (func_ov000_020a0bf8(this, 32) != 0) {
                 SetCurrentFunc(&data_ov123_0218f7e0);
-            } else if (mUnk_2cc == 0) {
+            } else if (mFirstTimer == 0) {
                 StopSeqAndClearRequest(30);
                 func_ov000_020a189c(1);
                 mTimeoutLatch = 1;
@@ -347,9 +347,9 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218cb5c() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mUnk_2cc = 180;
+        mFirstTimer = 180;
     } else if (v1 != -1) {
-        if (mUnk_2cc == 0) {
+        if (mFirstTimer == 0) {
             RequestEnd();
             StopSeqAndClearRequest(30);
             func_ov000_020a189c(2);

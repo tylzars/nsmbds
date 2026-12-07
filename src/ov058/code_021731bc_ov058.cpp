@@ -55,7 +55,7 @@ s32 UnkStruct_021737bc::func_ov058_02173424(ReactiveObject *a) {
 BOOL UnkStruct_021737bc::func_ov058_021732d4() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
-        mUnk_2cc = 0;
+        mFirstTimer = 0;
         mUnk_3fc = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
@@ -72,7 +72,7 @@ BOOL UnkStruct_021737bc::func_ov058_021732d4() {
             if (mUnk_3fc == 0) {
                 if (mUnk_400 != 0) {
                     mUnk_400 = mUnk_400 - 1;
-                } else if (mUnk_2cc == 0) {
+                } else if (mFirstTimer == 0) {
                     mUnk_3fc = func_ov058_02173424(v2);
                 }
             } else if (func_0204d6a8(mUnk_3fc) == 0) {

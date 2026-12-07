@@ -441,13 +441,13 @@ void Sanbo::ReactToProjectile() {
             b->mPos.x = b->mPos.x - 0x8000;
         }
     }
-    func_ov000_0209ab90(1, 0, 0x18000, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     StartSoundId(0x70, &mPos);
     func_ov023_0213c8f8();
 }
 
 void Sanbo::func_v48() {
-    func_ov000_0209ab90(1, 0, 0x18000, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     StartSoundId(0x70, &mPos);
     func_ov023_0213c8f8();
 }
@@ -461,20 +461,20 @@ void Sanbo::ReactToPlayerAttack() {
     if (a->mUnk_7b9 > 8) {
         a->mUnk_7b9 = 8;
     }
-    func_ov000_0209ab90(a->mUnk_7b9, 0, 0x18000, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(a->mUnk_7b9, 0, 0x18000, mOwnerSlot);
     StartSoundId(0x70, &mPos);
     func_ov023_0213d1cc();
 }
 
 void Sanbo::ReactToPowerThreeContact() {
-    func_ov000_0209ab90(1, 0, 0x18000, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     func_020200d4(mOwnerSlot, 10);
     mFacing = mContactSide;
     func_ov023_0213d0b8();
 }
 
 void Sanbo::ReactToBlueShellSlide() {
-    func_ov000_0209ab90(1, 0, 0x18000, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     StartSoundId(0x70, &mPos);
     func_ov023_0213c8f8();
 }

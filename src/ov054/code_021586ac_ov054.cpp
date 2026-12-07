@@ -354,7 +354,7 @@ s32 UnkStruct_0216d9f4::TryInitOnCreate() {
     mUnk_4a8 = 0;
     mUnk_4b6 = 0;
     ((UnkStruct_020cee6c *) this)->func_ov010_020cee6c();
-    mUnk_3dd = 1;
+    mChainCount = 1;
     SetCurrentFunc(&data_ov054_021717a8);
     return 1;
 }

@@ -315,7 +315,7 @@ void UnkStruct_02178464::func_ov069_02177718() {
     if (mUnk_6f8 != 0) {
         return;
     }
-    func_ov000_0209ab90(1, 0, 0x18000, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     UnkStruct_02039208 v5(mPos);
     v5.y += 0x10000;
     func_02022244(v5);

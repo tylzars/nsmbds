@@ -61,7 +61,7 @@ void UnkStruct_0216d030::func_ov054_02154c4c() {
         mUnk_518 = 1;
     }
     func_02006868(mUnk_50c);
-    func_ov000_0209ab90(4, 0, 0x18000, 0);
+    AddScoreAtOffsetUnlessTwoSlots(4, 0, 0x18000, 0);
     SetPointValue(mUnk_4f0.x, mUnk_4f0.y, 1);
     StartSoundId(0x123, &mPos);
     if (mUnk_516 != 0) {
@@ -236,7 +236,7 @@ s32 UnkStruct_0216d030::TryInitOnCreate() {
     mUnk_510 = (v1 >> 12) & 0xf;
     mRotation.mUnk_06 = gSpinRotation.mUnk_06;
     mUnk_518 = 0;
-    mUnk_3de = 2;
+    mScoreKind = 2;
     if ((v1 & 0xf) != 0) {
         mPos.y -= 0x8000;
     }

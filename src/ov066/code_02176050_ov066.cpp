@@ -663,7 +663,7 @@ s32 UnkStruct_02178b04::TryInitOnCreate() {
     mVelocity.x = 0;
     mVelocity.y = 0;
     mVelocity.z = 0;
-    mUnk_3de = 1;
+    mScoreKind = 1;
     mUnk_5d4 = 0x1e000;
     mUnk_5da = 0;
     mUnk_580 = *&data_ov066_021788b0;
@@ -871,7 +871,7 @@ s32 UnkStruct_02178b04::Release() {
     if (mUnk_08 & 0x10) {
         ReactiveObject *v1 = (ReactiveObject *) func_0204d6a8(mUnk_5b0);
         if (v1 != 0) {
-            v1->mUnk_2cc = 0xff;
+            v1->mFirstTimer = 0xff;
         }
     }
     if (mUnk_5ac != 0) {
@@ -921,7 +921,7 @@ void UnkStruct_02178b04::ReactToEnemyContact() {
 
 void UnkStruct_02178b04::ReactToProjectile() {
     func_ov000_0209d694();
-    func_ov000_0209ab90(4, 0, 0x18000, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(4, 0, 0x18000, mOwnerSlot);
     StartSoundId(0x70, &mPos);
     func_ov066_02177a40();
     mUnk_580 = data_ov066_021788cc;
@@ -942,7 +942,7 @@ void UnkStruct_02178b04::ReactToPlayerAttack() {
         v1->mUnk_7b9 = 8;
     }
     s32 v2 = v1->mUnk_7b9;
-    func_ov000_0209aa04(v2, 0, 0x18000, mOwnerSlot);
+    AddScoreAtOffset(v2, 0, 0x18000, mOwnerSlot);
     if ((u32) v2 < 8) {
         StartSoundId(v2 + 0x70, &mPos);
     } else {
@@ -960,7 +960,7 @@ void UnkStruct_02178b04::ReactToPlayerAttack() {
 
 void UnkStruct_02178b04::ReactToBlueShellSlide() {
     GetObjectBySlot(mOwnerSlot);
-    func_ov000_0209ab90(4, 0, 0x18000, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(4, 0, 0x18000, mOwnerSlot);
     StartSoundId(0x70, &mPos);
     func_ov066_02177a40();
     mUnk_580 = data_ov066_021788cc;

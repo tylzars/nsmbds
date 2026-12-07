@@ -311,7 +311,7 @@ void WTurntable::AdvanceState() {
         mEnterPending = 0;
     }
     (this->*mStateFunc)();
-    s32 v1 = mUnk_33d - 1;
+    s32 v1 = mSecondFlagHandle - 1;
     u64 v2 = (u64) 1 << v1;
     if ((gFlags & v2) != 0) {
         gFlags = gFlags & ~v2;

@@ -89,7 +89,7 @@ void Battan::func_ov034_02144c08(s32 a) {
     v2.y = v4;
     v2.z = 0;
     func_ov000_020a0b64(0x42, 3, &v2, 0, 0, 0);
-    func_ov000_0209ab90(1, 0, 0x18000, a);
+    AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, a);
     StartSoundId(0x8b, &mPos);
     SetCurrentFunc(&data_ov034_021454d4);
     mVisible = 0;
@@ -97,7 +97,7 @@ void Battan::func_ov034_02144c08(s32 a) {
 }
 
 BOOL Battan::func_ov034_02144a6c(s32 a) {
-    SlotPlayer *v1 = (SlotPlayer *) mUnk_2d4[a].mUnk_00;
+    SlotPlayer *v1 = (SlotPlayer *) mPlayerContactRecords[a].mUnk_00;
     BOOL v3 = data_0208b350[v1->mOwnerSlot] != 0;
     if (v3 != 0) {
         func_ov034_02144c08(a);
@@ -159,7 +159,7 @@ void Battan::NudgeUpLight() {}
 
 BOOL Battan::func_ov034_02144800(s32 a) {
     u32 v1 = func_ov000_0209a23c(0, 4, a);
-    SlotPlayer *v2 = (SlotPlayer *) mUnk_2d4[a].mUnk_00;
+    SlotPlayer *v2 = (SlotPlayer *) mPlayerContactRecords[a].mUnk_00;
     BOOL v3 = data_0208b350[v2->mOwnerSlot] != 0;
     if (v3 != 0) {
         func_ov034_02144c08(a);
@@ -206,21 +206,21 @@ BOOL Battan::func_ov034_02144794() {
 
 void Battan::func_ov034_021446c4() {
     if (mCurrentFuncEntry == &data_ov034_02145524) {
-        if (mUnk_2cc != 0) {
+        if (mFirstTimer != 0) {
             return;
         }
         s32 v1 = ((u32) (mUnk_3f4.mUnk_90.mUnk_04 << 4) >> 16) + 1;
         if (v1 == 4 || v1 == 5 || (s32) v1 == 0x22 || v1 == 0x23) {
-            mUnk_2cc = 3;
+            mFirstTimer = 3;
             StartSoundId(0x89, &mPos);
         }
     } else {
-        if (mUnk_2cc != 0) {
+        if (mFirstTimer != 0) {
             return;
         }
         u32 v1 = ((u32) (mUnk_3f4.mUnk_90.mUnk_04 << 4) >> 16) + 1;
         if (v1 == 4 || v1 == 0x22) {
-            mUnk_2cc = 2;
+            mFirstTimer = 2;
             StartSoundId(0x89, &mPos);
         }
     }

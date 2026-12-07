@@ -67,7 +67,7 @@ s32 UnkStruct_0218e194::TryInitOnCreate() {
     mWaveKind = 3;
     mWaveCount = 0;
     mWaveAnglePerFrame = 0;
-    mUnk_2cd = 0;
+    mSecondTimer = 0;
     mHistoryIndex = 0;
     gTileMapView->StoreScrollLimit(((gViewLeft[0] + gViewWidth[0]) << 4) >> 16, 0);
     if ((u16) (mUnk_3f4.mPointBits & 0x100)) {

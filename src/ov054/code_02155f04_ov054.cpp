@@ -108,8 +108,8 @@ BOOL UnkStruct_0216d298::func_ov054_02156124() {
         mCurrentFuncStep = v1 + 1;
     } else if (v1 != -1) {
         u8 v2 = 0;
-        if (*(u16 *) &mUnk_33c != 0) {
-            if ((gFlags & mUnk_334) != 0) {
+        if (*(u16 *) &mFirstFlagHandle != 0) {
+            if ((gFlags & mFlagMask) != 0) {
                 v2++;
             }
         } else {

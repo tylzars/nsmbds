@@ -143,7 +143,7 @@ void Bosspuku::AddDamageAndStartHurt(s32 amount) {
         if (clampedDamage > 90) {
             clampedDamage = 90;
         }
-        func_ov000_0209ab90(gBosspukuScoreKindByDamageLevel[clampedDamage / 30 - 1], 0, 0x18000, 0);
+        AddScoreAtOffsetUnlessTwoSlots(gBosspukuScoreKindByDamageLevel[clampedDamage / 30 - 1], 0, 0x18000, 0);
     }
     mFlashToggle = 1;
     if (amount == 10) {
@@ -379,7 +379,7 @@ BOOL Bosspuku::AdvanceUntilBitSet(s32 a) {
         mChildCreatePos.z = mPos.z;
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
-        if ((mUnk_334 & gFlags) != 0) {
+        if ((mFlagMask & gFlags) != 0) {
             func_ov010_0211f2ec(GetObjectBySlot(0));
             mViewLeftX = gViewLeft[0];
             mViewRightX = mViewLeftX + 0x100000;

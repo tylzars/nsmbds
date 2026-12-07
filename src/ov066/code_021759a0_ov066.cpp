@@ -73,7 +73,7 @@ Unk0209bf10B *UnkStruct_0217895c::func_ov066_02175e28(SlotPlayer *a) {
 }
 
 void UnkStruct_0217895c::func_ov066_02175d8c(SlotPlayer *a, s32 b) {
-    if (mUnk_2cc != 0) {
+    if (mFirstTimer != 0) {
         return;
     }
     if (b == 0) {
@@ -110,7 +110,7 @@ BOOL UnkStruct_0217895c::func_ov066_02175b64() {
         mCurrentFuncStep++;
         mUnk_408 = 0;
         mUnk_40a = 0;
-        mUnk_2cc = 0;
+        mFirstTimer = 0;
         mUnk_400 = 0;
         mUnk_404 = 0;
     } else if (mCurrentFuncStep != -1) {

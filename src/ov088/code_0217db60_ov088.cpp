@@ -235,7 +235,7 @@ void UnkStruct_02181f44::func_ov088_0217dd7c() {
 
 BOOL UnkStruct_02181f44::func_ov088_0217dcd8(s32 a) {
     BOOL v1 = FALSE;
-    if (mUnk_334 == 0) {
+    if (mFlagMask == 0) {
         mTimer = mTimer - 1;
         if (mTimer == 0) {
             v1 = TRUE;
@@ -246,10 +246,10 @@ BOOL UnkStruct_02181f44::func_ov088_0217dcd8(s32 a) {
         return v1;
     }
     if (mUnk_568 != 0) {
-        if ((gFlags & mUnk_334) == 0) {
+        if ((gFlags & mFlagMask) == 0) {
             return TRUE;
         }
-    } else if ((gFlags & mUnk_334) != 0) {
+    } else if ((gFlags & mFlagMask) != 0) {
         return TRUE;
     }
     return FALSE;

@@ -48,7 +48,7 @@ BOOL VerticalMover::AdvanceHiddenState(s32 funcArgument) {
         mLimitIndex = mStartLimitIndex;
         mBounds.func_ov000_020ab350();
     } else if (step != -1) {
-        if ((gFlags & mUnk_334) != 0) {
+        if ((gFlags & mFlagMask) != 0) {
             SetCurrentFunc(&VerticalMover::AdvanceMovingState, 0);
         }
     }
@@ -109,7 +109,7 @@ BOOL VerticalMover::AdvanceMovingState(s32 funcArgument) {
         mVelocity.y = velocity;
         mPos.y = v1;
         if (mFlagGated != 0) {
-            if ((gFlags & mUnk_334) == 0) {
+            if ((gFlags & mFlagMask) == 0) {
                 SetCurrentFunc(&VerticalMover::AdvanceHiddenState, 0);
             }
         }

@@ -198,7 +198,7 @@ BOOL SPulley::func_ov106_0218a4e4(s32 a) {
         mCurrentFuncStep++;
         mUnk_494 = &SPulley::func_ov106_0218aad4;
     } else if (mCurrentFuncStep != -1) {
-        if ((gFlags & mUnk_334) != 0) {
+        if ((gFlags & mFlagMask) != 0) {
             mUnk_4c8 = mUnk_4bc;
             func_ov106_0218a6e8();
             func_ov106_0218a654();
@@ -214,7 +214,7 @@ BOOL SPulley::func_ov106_0218a3c0(s32 a) {
         mUnk_4cc = 0;
         mUnk_494 = &SPulley::DrawModelThenFlushAndDrawQuads;
     } else if (mCurrentFuncStep != -1) {
-        if (mUnk_4d0 != 0 && (gFlags & mUnk_334) == 0) {
+        if (mUnk_4d0 != 0 && (gFlags & mFlagMask) == 0) {
             func_ov106_0218a6a8();
             SetCurrentFunc(&SPulley::func_ov106_0218a4e4, 0);
         } else {
@@ -242,7 +242,7 @@ BOOL SPulley::func_ov106_0218a2c4(s32 a) {
         mCurrentFuncStep++;
         mTimer = 4;
     } else if (mCurrentFuncStep != -1) {
-        if (mUnk_4d0 != 0 && (gFlags & mUnk_334) == 0) {
+        if (mUnk_4d0 != 0 && (gFlags & mFlagMask) == 0) {
             func_ov106_0218a6a8();
             SetCurrentFunc(&SPulley::func_ov106_0218a4e4, 0);
         } else {
@@ -264,7 +264,7 @@ BOOL SPulley::func_ov106_02189fe4(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
-        if (mUnk_4d0 != 0 && (gFlags & mUnk_334) == 0) {
+        if (mUnk_4d0 != 0 && (gFlags & mFlagMask) == 0) {
             func_ov106_0218a6a8();
             SetCurrentFunc(&SPulley::func_ov106_0218a4e4, 0);
         } else {
@@ -361,10 +361,10 @@ BOOL SPulley::func_ov106_02189eec(s32 a) {
     } else if (mCurrentFuncStep == -1) {
         s32 v1 = mUnk_4d8;
         if (v1 >= 0) {
-            func_ov000_0209ab90(4, mUnk_4ac.x, mUnk_4ac.y, v1);
+            AddScoreAtOffsetUnlessTwoSlots(4, mUnk_4ac.x, mUnk_4ac.y, v1);
         }
     } else {
-        if (mUnk_4d0 != 0 && (gFlags & mUnk_334) == 0) {
+        if (mUnk_4d0 != 0 && (gFlags & mFlagMask) == 0) {
             func_ov106_0218a6a8();
             SetCurrentFunc(&SPulley::func_ov106_0218a4e4, 0);
         }
@@ -381,7 +381,7 @@ BOOL SPulley::func_ov106_02189e60(s32 a) {
         mCurrentFuncStep++;
         func_ov106_0218a5d4();
     } else if (mCurrentFuncStep != -1) {
-        if (mUnk_4d0 != 0 && (gFlags & mUnk_334) == 0) {
+        if (mUnk_4d0 != 0 && (gFlags & mFlagMask) == 0) {
             SetCurrentFunc(&SPulley::func_ov106_0218a4e4, 0);
         }
     }

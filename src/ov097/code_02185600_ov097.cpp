@@ -199,7 +199,7 @@ BOOL UnkStruct_02188844::AdvanceNormalState() {
 void UnkStruct_02188844::func_ov097_02185b74() {}
 
 void UnkStruct_02188844::func_ov097_02185b28() {
-    if ((gFlags & mUnk_334) != 0) {
+    if ((gFlags & mFlagMask) != 0) {
         SetState(1);
     }
 }
@@ -230,7 +230,7 @@ void UnkStruct_02188844::func_ov097_02185a0c() {
 void UnkStruct_02188844::func_ov097_02185a08() {}
 
 void UnkStruct_02188844::func_ov097_021859bc() {
-    if ((gFlags & mUnk_334) == 0) {
+    if ((gFlags & mFlagMask) == 0) {
         SetState(3);
     }
 }
@@ -238,7 +238,7 @@ void UnkStruct_02188844::func_ov097_021859bc() {
 void UnkStruct_02188844::func_ov097_021859b8() {}
 
 void UnkStruct_02188844::func_ov097_0218585c() {
-    if ((gFlags & mUnk_334) != 0) {
+    if ((gFlags & mFlagMask) != 0) {
         SetState(1);
         return;
     }

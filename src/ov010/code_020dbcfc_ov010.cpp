@@ -54,7 +54,7 @@ BOOL HorizontalQuadMover::AdvanceHiddenState(s32 funcArgument) {
         mVelocityX = 0;
         mFacing = mStartLimitIndex;
         ((UnkStruct_02132378 *) this)->StartScaleWave();
-    } else if ((gFlags & mUnk_334) != 0) {
+    } else if ((gFlags & mFlagMask) != 0) {
         SetCurrentFunc(&HorizontalQuadMover::AdvanceMovingState, 0);
     }
     return 1;
@@ -109,7 +109,7 @@ BOOL HorizontalQuadMover::AdvanceMovingState(s32 funcArgument) {
         mVelocityX = horizontalStep;
         mOffsetX = currentOffset;
         if (mFlagGated != 0) {
-            if ((gFlags & mUnk_334) == 0) {
+            if ((gFlags & mFlagMask) == 0) {
                 SetCurrentFunc(&HorizontalQuadMover::AdvanceHiddenState, 0);
             }
         }

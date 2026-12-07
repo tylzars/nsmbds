@@ -65,7 +65,7 @@ void Dossun::ReactToBlueShellSlide() {
 
 s32 Dossun::ReactToHazard() {
     ReactiveObject::ReactToHazard();
-    func_ov000_0209ab90(1, 0, 0x18000, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     mRotation.mUnk_06 = 0;
     return 0;
 }

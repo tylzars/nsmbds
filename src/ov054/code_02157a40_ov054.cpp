@@ -261,7 +261,7 @@ s32 UnkStruct_0216d774::TryInitOnCreate() {
     mUnk_4ac.mUnk_08 = 0x1000;
     mUnk_41c.func_ov000_020ab7b8(this, &data_ov054_0216d750, 0, 0, &mUnk_48c);
     mUnk_41c.func_ov000_020ab3b4();
-    mUnk_3dd = 1;
+    mChainCount = 1;
     mHomeY = mPos.y;
     mUnk_4ba = 0;
     mUnk_4be = 0;

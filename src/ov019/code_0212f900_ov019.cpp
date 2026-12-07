@@ -316,7 +316,7 @@ void Chorotank::AdvanceUntilFlag() {
     } else if (mCurrentFuncStep == -1) {
         mVisible = 1;
     } else {
-        if ((gFlags & ((u64) 1 << (mUnk_33c - 1))) == 0) {
+        if ((gFlags & ((u64) 1 << (mFirstFlagHandle - 1))) == 0) {
             return;
         }
         if (mIntroStartTimer != 0) {
@@ -423,8 +423,8 @@ void Chorotank::AdvanceAttack() {
     } else if (mCurrentFuncStep == -1) {
         mSpeedPerCall = 0;
     } else {
-        if (mUnk_2cc == 0 && mUnk_2cd == 0) {
-            mUnk_2cc = 0x60;
+        if (mFirstTimer == 0 && mSecondTimer == 0) {
+            mFirstTimer = 0x60;
             mScrollLimitTracker.SetTargetOffsetX(data_ov019_02137064[func_ov000_0209acd4(this, &mPos)]);
         }
         if (mPlayerOnTop != 0) {
@@ -450,7 +450,7 @@ void Chorotank::AdvanceAttack() {
         if (mLastBodyIndex != 0) {
             if (mReadyBodyBits == data_ov019_0213703c[mLastBodyIndex]) {
                 FindNearestSlotObject(&mPlayerOffsetX, 0);
-                if (mUnk_2cd != 0 || func_ov019_02135bf4_inline(mPlayerOffsetX) < 0x48) {
+                if (mSecondTimer != 0 || func_ov019_02135bf4_inline(mPlayerOffsetX) < 0x48) {
                     mPlayerFar = 0;
                 } else {
                     mPlayerFar = 1;
@@ -467,7 +467,8 @@ void Chorotank::AdvanceAttack() {
                     } else {
                         mFireNext = 1;
                         for (s32 i = 0; i <= mLastBodyIndex; i++) {
-                            if ((i == 1 && mUnk_2cd == 0) || ((AdvanceRandomAndSetCaller() & 0x7fff) * 2 >> 15) != 0) {
+                            if ((i == 1 && mSecondTimer == 0) ||
+                                ((AdvanceRandomAndSetCaller() & 0x7fff) * 2 >> 15) != 0) {
                                 SetBodyState(i, 2);
                             }
                         }
@@ -482,7 +483,7 @@ void Chorotank::AdvanceAttack() {
             }
             if (mReadyBodyBits == data_ov019_0213703c[mLastBodyIndex]) {
                 FindNearestSlotObject(&mPlayerOffsetX, 0);
-                if (mUnk_2cd != 0 || func_ov019_02135bf4_inline(mPlayerOffsetX) < 0x48) {
+                if (mSecondTimer != 0 || func_ov019_02135bf4_inline(mPlayerOffsetX) < 0x48) {
                     mPlayerFar = 0;
                 } else {
                     mPlayerFar = 1;
@@ -498,7 +499,7 @@ void Chorotank::AdvanceAttack() {
             }
         }
         if (func_ov019_02135bf4_inline(mPlayerOffsetX) > 0x30) {
-            mUnk_2cd = 0;
+            mSecondTimer = 0;
         }
         if (mPendingActivations != 0 || mPlayerOnTopTooLong != 0) {
             SetCurrentFunc(func_ov019_02135aa0_inline2());
@@ -879,7 +880,7 @@ s32 Chorotank::TryInitOnCreate() {
     mPlayerOnTopFrames = 0;
     mDefeatedByGiant = 0;
     mFogState = 0;
-    mUnk_3de = 2;
+    mScoreKind = 2;
     SetCurrentFunc(func_ov019_021363dc_inline());
     mPendingReactions = 1;
     return 1;
@@ -1326,7 +1327,7 @@ void Chorotank::AdvanceChoropuReady() {
             Unk0213746cFn a = func_ov019_021363dc_inline3();
             if (!func_ov019_02133008_inline(&mCurrentFunc, &a)) {
                 Unk0213746cFn b = func_ov019_02135ff4_inline3();
-                if (!func_ov019_02133008_inline(&mCurrentFunc, &b) && mUnk_2cd == 0 && mPendingActivations == 0 &&
+                if (!func_ov019_02133008_inline(&mCurrentFunc, &b) && mSecondTimer == 0 && mPendingActivations == 0 &&
                     mPlayerOnTopTooLong == 0) {
                     SetChoropuCurrentFunc(func_ov019_02132eec_inline());
                     return;
@@ -1398,7 +1399,7 @@ void Chorotank::AdvanceChoropuJumpLand() {
         mChoropuPos.z += mBodyPos[0].z;
         mChoropuModel.mUnk_90.func_0201feb8();
         if (mChoropuModel.mUnk_90.func_0201fe34() != 0) {
-            if (mUnk_2cd != 0) {
+            if (mSecondTimer != 0) {
                 SetChoropuCurrentFunc(func_ov019_02132660_inline2());
             } else {
                 mBombThrowTimer = 0;
@@ -1429,7 +1430,7 @@ void Chorotank::AdvanceChoropuAim() {
         mChoropuPos.x += mBodyPos[0].x;
         mChoropuPos.y += mBodyPos[0].y + data_ov019_021370b4[mLastBodyIndex];
         mChoropuPos.z += mBodyPos[0].z;
-        if (mUnk_2cd != 0) {
+        if (mSecondTimer != 0) {
             SetChoropuCurrentFunc(func_ov019_02132660_inline());
             return;
         }
@@ -1485,7 +1486,7 @@ void Chorotank::AdvanceChoropuThrowBomb() {
         mChoropuPos.z += mBodyPos[0].z;
         mChoropuModel.mUnk_90.func_0201feb8();
         if (mChoropuModel.mUnk_90.func_0201fe34() != 0) {
-            if (mUnk_2cd != 0) {
+            if (mSecondTimer != 0) {
                 SetChoropuCurrentFunc(func_ov019_02132660_inline3());
             } else {
                 mBombThrowTimer = 0x1a0;
@@ -1588,7 +1589,7 @@ void Chorotank::AdvanceChoropuHurtSameLevel() {
             mChoropuPos.y = v;
             mChoropuVelocity.y = 0;
             if (mChoropuModel.mUnk_90.func_0201fe34() != 0) {
-                if (mUnk_2cd != 0) {
+                if (mSecondTimer != 0) {
                     SetChoropuCurrentFunc(func_ov019_021320c8_inline2());
                 } else {
                     SetChoropuCurrentFunc(mChoropuPrevFunc);
@@ -1679,7 +1680,7 @@ void Chorotank::AdvanceChoropuDefeatFall() {
                 mChoropuModel.StartAnimation(8, 0x40000000, 0x800, 0);
                 mChoropuModel.mUnk_90.mUnk_04 = 0;
                 mChoropuRotation.mUnk_06 = 0;
-                mUnk_2cc = 0x18;
+                mFirstTimer = 0x18;
             }
         } else if (mDefeatFogRunning == 0 && (mDefeated & 8) == 0) {
             UpdateChoropuFallSpeed();
@@ -2013,7 +2014,7 @@ void Chorotank::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *
                 s32 f = mChoropuPos.x - mPos.x;
                 e.mUnk_04 = f;
                 e.mUnk_08 = d;
-                (this)->func_ov000_0209ab90(data_ov019_02137180[w - 1], e.mUnk_04, e.mUnk_08, b->mOwnerSlot);
+                (this)->AddScoreAtOffsetUnlessTwoSlots(data_ov019_02137180[w - 1], e.mUnk_04, e.mUnk_08, b->mOwnerSlot);
             }
         }
     } else {
@@ -2031,7 +2032,7 @@ void Chorotank::ReactToProjectile() {
         s32 d = mChoropuPos.x - mPos.x;
         e.mUnk_04 = d;
         e.mUnk_08 = c;
-        func_ov000_0209ab90(data_ov019_02137180[w - 1], e.mUnk_04, e.mUnk_08, mOwnerSlot);
+        AddScoreAtOffsetUnlessTwoSlots(data_ov019_02137180[w - 1], e.mUnk_04, e.mUnk_08, mOwnerSlot);
     }
     StartSoundId(0x1ae, &mPos);
 }
@@ -2049,7 +2050,7 @@ void Chorotank::ReactToPlayerAttack() {
         s32 d = mChoropuPos.x - mPos.x;
         e.mUnk_04 = d;
         e.mUnk_08 = c;
-        func_ov000_0209ab90(data_ov019_02137180[w - 1], e.mUnk_04, e.mUnk_08, mOwnerSlot);
+        AddScoreAtOffsetUnlessTwoSlots(data_ov019_02137180[w - 1], e.mUnk_04, e.mUnk_08, mOwnerSlot);
     }
 }
 
@@ -2069,7 +2070,7 @@ void Chorotank::ReactToGroundPoundDive() {
         s32 d = mChoropuPos.x - mPos.x;
         e.mUnk_04 = d;
         e.mUnk_08 = c;
-        func_ov000_0209ab90(data_ov019_02137180[w - 1], e.mUnk_04, e.mUnk_08, mOwnerSlot);
+        AddScoreAtOffsetUnlessTwoSlots(data_ov019_02137180[w - 1], e.mUnk_04, e.mUnk_08, mOwnerSlot);
     }
     s8 s = p->mPower;
     if (func_ov019_0212f99c_inline(s, 4) || func_ov019_0212f99c_inline(s, 0)) {
@@ -2096,9 +2097,9 @@ void Chorotank::StartDefeatByGiant() {
     StopSoundId(0x1be);
     mDefeatActive = 1;
     mDefeatedByGiant = 1;
-    mUnk_2cc = 0;
+    mFirstTimer = 0;
     mContactSide = (v & 0x80000000) >> 31;
-    func_ov000_0209ab90(6, mBodyPos[mLastBodyIndex].x, mBodyPos[mLastBodyIndex].y + 0x18000, 0);
+    AddScoreAtOffsetUnlessTwoSlots(6, mBodyPos[mLastBodyIndex].x, mBodyPos[mLastBodyIndex].y + 0x18000, 0);
     mTireCollider.func_ov000_020ab350();
     mTirePos.x = mPos.x;
     mTirePos.y = mPos.y;
@@ -2128,7 +2129,7 @@ void Chorotank::ReactToEnemyContact() {
         s32 d = mChoropuPos.x - mPos.x;
         e.mUnk_04 = d;
         e.mUnk_08 = c;
-        func_ov000_0209ab90(data_ov019_02137180[w - 1], e.mUnk_04, e.mUnk_08, mOwnerSlot);
+        AddScoreAtOffsetUnlessTwoSlots(data_ov019_02137180[w - 1], e.mUnk_04, e.mUnk_08, mOwnerSlot);
     }
     StartSoundId(0x70, &mPos);
 }
@@ -2147,7 +2148,7 @@ void Chorotank::ReactToBlueShellSlide() {
         s32 d = mChoropuPos.x - mPos.x;
         e.mUnk_04 = d;
         e.mUnk_08 = c;
-        func_ov000_0209ab90(data_ov019_02137180[w - 1], e.mUnk_04, e.mUnk_08, mOwnerSlot);
+        AddScoreAtOffsetUnlessTwoSlots(data_ov019_02137180[w - 1], e.mUnk_04, e.mUnk_08, mOwnerSlot);
     }
 }
 
@@ -2182,7 +2183,7 @@ void ResolveBodyTopContact(Chorotank *a, SlotPlayer *b) {
         a->StartDefeatByGiant();
     } else {
         a->mPlayerOnTop = 1;
-        a->mUnk_2cd = 0xc0;
+        a->mSecondTimer = 0xc0;
     }
 }
 

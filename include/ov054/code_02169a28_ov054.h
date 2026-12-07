@@ -5,10 +5,10 @@
 struct Unk0204c9a4W;
 struct Unk0216c014;
 
-extern const u16 data_ov054_0216c458[4];
-extern const Unk0216c014 data_ov054_0216c460;
+extern const u16 gBlockTileImageIndices[4];
+extern const Unk0216c014 gBlockZeroBoundsRecord;
 extern const u16 gHoldTimerStartValues[10];
-extern const u16 data_ov054_0216c480[12];
+extern const u16 gBlockSequenceImageIndices[12];
 
 extern Unk0204c9a4W data_ov054_02171020;
 extern Unk0204c9a4W data_ov054_0217102c;

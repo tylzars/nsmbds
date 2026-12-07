@@ -218,10 +218,10 @@ void UnkStruct_0214929c::ReactToGroundPoundDive() {
     if (slotObject->mUnk_7b7 > 8) {
         slotObject->mUnk_7b7 = 8;
     }
-    if (mUnk_3de == 0) {
-        func_ov000_0209ab90(slotObject->mUnk_7b7, 0, 0x18000, mOwnerSlot);
-    } else if (mUnk_3de == 1) {
-        func_ov000_0209aa04(slotObject->mUnk_7b7, 0, 0x18000, mOwnerSlot);
+    if (mScoreKind == 0) {
+        AddScoreAtOffsetUnlessTwoSlots(slotObject->mUnk_7b7, 0, 0x18000, mOwnerSlot);
+    } else if (mScoreKind == 1) {
+        AddScoreAtOffset(slotObject->mUnk_7b7, 0, 0x18000, mOwnerSlot);
     }
     UnkStruct_02039208 burstPosition;
     verticalPosition = mPos.y;

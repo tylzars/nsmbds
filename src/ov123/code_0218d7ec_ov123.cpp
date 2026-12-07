@@ -543,7 +543,7 @@ s32 UnkStruct_0218f564::TryInitOnCreate() {
     if ((v1 >> 28) & 1) {
         mKind = 3;
     }
-    mUnk_3dd = 1;
+    mChainCount = 1;
     mPos.x += 0x8000;
     mPos.y -= 0x10000;
     mHomeY = mPos.y;

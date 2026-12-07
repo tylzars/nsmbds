@@ -127,7 +127,7 @@ void BigPukupuku::ReactToEnemyContact() {
 void BigPukupuku::ReactToProjectile() {
     mCollider.func_ov000_020a4658();
     func_ov000_0209d694();
-    func_ov000_0209ab90(1, 0, 0x18000, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     StartSoundId(0x70, &mPos);
     mTargetVelocity.y = -0x1000;
     StartDefeatedFlight(data_ov067_021766c8[mFacing], 0x1800, -0x100, 0);

@@ -403,9 +403,9 @@ BOOL Gasagoso::AdvanceCountdownThenCurve() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mUnk_2cc = 0x30;
+        mFirstTimer = 0x30;
     } else if (v1 != -1) {
-        if (mUnk_2cc == 0) {
+        if (mFirstTimer == 0) {
             mCurve.mUnk_bc = data_ov080_0217d668_inline();
             mCurveLength = mCurve.mUnk_d0;
             if (mKind == 0) {

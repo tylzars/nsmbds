@@ -231,7 +231,7 @@ void UnkStruct_02173e1c::func_ov056_02174b24() {
 }
 
 void UnkStruct_02173e1c::func_ov056_02174aa4() {
-    if (mUnk_2cc == 0x7c || mUnk_2cc == 0x34) {
+    if (mFirstTimer == 0x7c || mFirstTimer == 0x34) {
         if (mUnk_68c == 0 && mUnk_68a == 0) {
             if (mUnk_3f4.mUnk_a4 != 0) {
                 mUnk_3f4.StartAnimation(0, 0, 0x1000, 0);
@@ -255,9 +255,9 @@ BOOL UnkStruct_02173e1c::func_ov056_02174804() {
             }
         }
         func_ov056_02174aa4();
-        if (mUnk_2cc == 0 || mUnk_694 != 0) {
-            if (mUnk_2cc == 0) {
-                mUnk_2cc = 0x91;
+        if (mFirstTimer == 0 || mUnk_694 != 0) {
+            if (mFirstTimer == 0) {
+                mFirstTimer = 0x91;
             }
             if (mUnk_68e == 0) {
                 s32 v1 = 0;
@@ -331,8 +331,8 @@ BOOL UnkStruct_02173e1c::func_ov056_02174758() {
         mVelocity.x = 0;
     } else if (mCurrentFuncStep != -1) {
         func_ov056_02174aa4();
-        if (mUnk_2cc == 0) {
-            mUnk_2cc = 0x91;
+        if (mFirstTimer == 0) {
+            mFirstTimer = 0x91;
         }
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -354,8 +354,8 @@ BOOL UnkStruct_02173e1c::func_ov056_02174684() {
         mUnk_3f4.StartAnimation(2, 0x40000000, 0x800, 0);
         mVelocity.x = 0;
     } else if (mCurrentFuncStep != -1) {
-        if (mUnk_2cc == 0) {
-            mUnk_2cc = 0x91;
+        if (mFirstTimer == 0) {
+            mFirstTimer = 0x91;
         }
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -383,8 +383,8 @@ BOOL UnkStruct_02173e1c::func_ov056_021744ec() {
         if (mUnk_692 != 2) {
             func_ov056_02174aa4();
         }
-        if (mUnk_2cc == 0) {
-            mUnk_2cc = 0x91;
+        if (mFirstTimer == 0) {
+            mFirstTimer = 0x91;
         }
         AdvancePositionByAngle();
         s32 v1 = mVelocity.y;
@@ -433,8 +433,8 @@ BOOL UnkStruct_02173e1c::func_ov056_021743f4() {
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_2cc == 0) {
-            mUnk_2cc = 0x91;
+        if (mFirstTimer == 0) {
+            mFirstTimer = 0x91;
         }
         if (mUnk_1d0.func_ov000_020a917c() != 0) {
             mVelocity.y = 0;
@@ -506,7 +506,7 @@ s32 UnkStruct_02173e1c::TryInitOnCreate() {
     mVerticalAcceleration = -0x300;
     mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
     mUnk_684 = 0;
-    mUnk_2cc = ((AdvanceRandomAndSetCaller() >> 16) & 0x3f) + 0x50;
+    mFirstTimer = ((AdvanceRandomAndSetCaller() >> 16) & 0x3f) + 0x50;
     mUnk_660.mUnk_04 = 0;
     mUnk_660.mUnk_06 = 0;
     mUnk_660.mUnk_08 = 0;
@@ -522,7 +522,7 @@ s32 UnkStruct_02173e1c::TryInitOnCreate() {
     mUnk_690 = 0;
     mUnk_692 = 0;
     mUnk_694 = 0;
-    mUnk_3de = 1;
+    mScoreKind = 1;
     mUnk_3f4.StartAnimation(0, 0, 0x1000, 0);
     SetCurrentFunc(&data_ov056_0217595c);
     return TRUE;

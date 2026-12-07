@@ -80,7 +80,7 @@ BOOL Basabasa::func_ov027_0213c814() {
         if (func_ov000_020a76d4(mPos.x, mPos.y + 0x11000) == 0) {
             mFacing = (((v1 & 0x80000000) >> 31)) ^ 1;
             s8 v4 = v3->mOwnerSlot;
-            func_ov000_0209ab90(1, 0, 0x18000, v4);
+            AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, v4);
             StartSoundId(0x70, &mPos);
             mTargetVelocity.y = -0x4000;
             StartDefeatedFlight(data_ov000_020c4ed4[mFacing], 0, -0x300, 0);

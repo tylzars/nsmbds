@@ -58,18 +58,18 @@ void UnkStruct_021894a8::RecordContactAndScoreChain(UnkStruct_021894a8 *self, Un
     if ((contactObject->mUnk_2c6 & 1) != 0) {
         contactObject->mUnk_2c6 = contactObject->mUnk_2c6 & ~1;
         u8 scoreKind = contactObject->mUnk_3de;
-        u8 chainCount = self->mUnk_3dd;
+        u8 chainCount = self->mChainCount;
         if (scoreKind != 2) {
             if (scoreKind == 0) {
-                self->func_ov000_0209ab90(chainCount, 0, 0x18000, 0);
+                self->AddScoreAtOffsetUnlessTwoSlots(chainCount, 0, 0x18000, 0);
             } else {
-                self->func_ov000_0209aa04(chainCount, 0, 0x18000, 0);
+                self->AddScoreAtOffset(chainCount, 0, 0x18000, 0);
             }
         }
         if (chainCount < 8) {
             chainCount = chainCount + 1;
         }
-        self->mUnk_3dd = chainCount;
+        self->mChainCount = chainCount;
     }
     contactObject->mUnk_3b4 |= 0x80;
     contactObject->mUnk_3e2 = ((contactObject->mUnk_60 - self->mPos.x) & 0x80000000) >> 31;
@@ -260,7 +260,7 @@ BOOL UnkStruct_021894a8::AdvanceStartCurveWhenFlagged() {
     if (step == 0) {
         mCurrentFuncStep = step + 1;
     } else if (step != -1) {
-        if ((mUnk_334 & gFlags) != 0) {
+        if ((mFlagMask & gFlags) != 0) {
             SetCurrentFunc(&gCurveDefaultFuncEntry);
             mCurve.func_ov010_020cd644(0, 0);
         }

@@ -128,11 +128,11 @@ void Moray::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b) {
             return;
         }
         if (b->func_v25(this, 0, 0x4000, 0) != 0) {
-            mUnk_2cc = 120;
+            mFirstTimer = 120;
         }
     } else {
         if (b->func_v25(this, 0, 0x4000, 0) != 0) {
-            mUnk_2cc = 120;
+            mFirstTimer = 120;
         }
     }
 }
@@ -152,7 +152,7 @@ void Moray::ReactToPowerThreeContact() {
         func_020200d4(mOwnerSlot, 10);
     } else if (mUnk_358 == 0) {
         KnockBackCurrentPlayer();
-        mUnk_2cc = 120;
+        mFirstTimer = 120;
     }
 }
 
@@ -177,60 +177,61 @@ void Moray::ReactToBlueShellSlide() {
 void Moray::RefreshColliderBounds() {
     mColliderOffsetX =
         gMorayColliderOffsetXByFacing[mFacing] + MUL_FIXED12_ROUNDED(mOffsetXPerRotation, mRotation.mUnk_06 << 12);
-    s16 v1 = mRotation.mUnk_06;
-    if (v1 < 0) {
-        v1 = -v1;
+    s16 rotationMagnitude = mRotation.mUnk_06;
+    if (rotationMagnitude < 0) {
+        rotationMagnitude = -rotationMagnitude;
     }
-    mColliderHalfWidth = mHalfWidthExtra + MUL_FIXED12_ROUNDED(mHalfWidthPerRotation, v1 << 12);
+    mColliderHalfWidth = mHalfWidthExtra + MUL_FIXED12_ROUNDED(mHalfWidthPerRotation, rotationMagnitude << 12);
     mCollider.mUnk_14.mUnk_00 = mColliderOffsetX;
     mCollider.mUnk_14.mUnk_04 = mColliderOffsetY;
     mCollider.mUnk_14.mUnk_08 = mColliderHalfWidth;
     mCollider.mUnk_14.mUnk_0c = mColliderHalfHeight;
 }
 
-void Moray::RefreshSegmentBounds(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s32 c, s32 d, s32 e, s32 f) {
-    s32 v1 = a->x - mPos.x;
-    s32 v2 = b->x - mPos.x;
-    s32 v3 = a->y - mPos.y;
-    s32 v4 = b->y - mPos.y;
-    s32 v6;
-    s32 v5;
-    s32 v7;
-    s32 v8;
-    s32 v9;
+void Moray::RefreshSegmentBounds(UnkStruct_02039208 *firstNode, UnkStruct_02039208 *secondNode, s32 c, s32 d, s32 e,
+                                 s32 f) {
+    s32 firstNodeOffsetHorizontal = firstNode->x - mPos.x;
+    s32 secondNodeOffsetHorizontal = secondNode->x - mPos.x;
+    s32 firstNodeOffsetVertical = firstNode->y - mPos.y;
+    s32 secondNodeOffsetVertical = secondNode->y - mPos.y;
+    s32 spanHorizontal;
+    s32 spanVertical;
+    s32 centerVertical;
+    s32 halfSpanVertical;
+    s32 halfSpanHorizontal;
     if (mFacing == 0) {
-        v6 = v1 - v2;
-        v5 = v3 - v4;
-        v9 = v6 >> 1;
-        v8 = v5 >> 1;
-        mUnk_d08 = e - v8;
-        mUnk_d0c = -(f + v8);
-        v7 = v4 + v8;
-        mUnk_d10 = (v3 + c) - v7;
-        mUnk_d14 = (v3 - d) - v7;
-        mSegmentOffsetX = v2 + v9;
-        mSegmentOffsetY = v7;
+        spanHorizontal = firstNodeOffsetHorizontal - secondNodeOffsetHorizontal;
+        spanVertical = firstNodeOffsetVertical - secondNodeOffsetVertical;
+        halfSpanHorizontal = spanHorizontal >> 1;
+        halfSpanVertical = spanVertical >> 1;
+        mUnk_d08 = e - halfSpanVertical;
+        mUnk_d0c = -(f + halfSpanVertical);
+        centerVertical = secondNodeOffsetVertical + halfSpanVertical;
+        mUnk_d10 = (firstNodeOffsetVertical + c) - centerVertical;
+        mUnk_d14 = (firstNodeOffsetVertical - d) - centerVertical;
+        mSegmentOffsetX = secondNodeOffsetHorizontal + halfSpanHorizontal;
+        mSegmentOffsetY = centerVertical;
     } else {
-        v6 = v2 - v1;
-        v5 = v4 - v3;
-        v9 = v6 >> 1;
-        v8 = v5 >> 1;
-        mUnk_d08 = c - v8;
-        mUnk_d0c = -(d + v8);
-        v7 = v3 + v8;
-        mUnk_d10 = (v4 + e) - v7;
-        mUnk_d14 = (v4 - f) - v7;
-        mSegmentOffsetX = v1 + v9;
-        mSegmentOffsetY = v7;
+        spanHorizontal = secondNodeOffsetHorizontal - firstNodeOffsetHorizontal;
+        spanVertical = secondNodeOffsetVertical - firstNodeOffsetVertical;
+        halfSpanHorizontal = spanHorizontal >> 1;
+        halfSpanVertical = spanVertical >> 1;
+        mUnk_d08 = c - halfSpanVertical;
+        mUnk_d0c = -(d + halfSpanVertical);
+        centerVertical = firstNodeOffsetVertical + halfSpanVertical;
+        mUnk_d10 = (secondNodeOffsetVertical + e) - centerVertical;
+        mUnk_d14 = (secondNodeOffsetVertical - f) - centerVertical;
+        mSegmentOffsetX = firstNodeOffsetHorizontal + halfSpanHorizontal;
+        mSegmentOffsetY = centerVertical;
     }
-    if (v9 < 0) {
-        v9 = -v9;
+    if (halfSpanHorizontal < 0) {
+        halfSpanHorizontal = -halfSpanHorizontal;
     }
-    mSegmentHalfWidth = v9;
-    if (v8 < 0) {
-        v8 = -v8;
+    mSegmentHalfWidth = halfSpanHorizontal;
+    if (halfSpanVertical < 0) {
+        halfSpanVertical = -halfSpanVertical;
     }
-    mSegmentHalfHeight = v8;
+    mSegmentHalfHeight = halfSpanVertical;
 }
 
 void Moray::RefreshBodyColliders() {
@@ -275,66 +276,66 @@ void Moray::RefreshBodyColliders() {
     mFirstSegmentCollider.mUnk_14.mUnk_04 = mSegmentOffsetY;
     mFirstSegmentCollider.mUnk_14.mUnk_08 = mSegmentHalfWidth;
     mFirstSegmentCollider.mUnk_14.mUnk_0c = mSegmentHalfHeight;
-    s32 v1 = mUnk_d14;
-    s32 v2 = mUnk_d10;
-    s32 v3 = mUnk_d0c;
-    s32 v4 = mUnk_d08;
-    mFirstSegmentCollider.mUnk_8c = v4;
-    mFirstSegmentCollider.mUnk_90 = v3;
-    mFirstSegmentCollider.mUnk_94 = v2;
-    mFirstSegmentCollider.mUnk_98 = v1;
+    s32 firstSegmentFourthLimit = mUnk_d14;
+    s32 firstSegmentThirdLimit = mUnk_d10;
+    s32 firstSegmentSecondLimit = mUnk_d0c;
+    s32 firstSegmentFirstLimit = mUnk_d08;
+    mFirstSegmentCollider.mUnk_8c = firstSegmentFirstLimit;
+    mFirstSegmentCollider.mUnk_90 = firstSegmentSecondLimit;
+    mFirstSegmentCollider.mUnk_94 = firstSegmentThirdLimit;
+    mFirstSegmentCollider.mUnk_98 = firstSegmentFourthLimit;
     RefreshSegmentBounds(&mSecondChainPos, &mThirdChainPos, 0x1e000, 0x1c000, 0x1a000, 0x1c000);
     mSecondSegmentCollider.mUnk_14.mUnk_00 = mSegmentOffsetX;
     mSecondSegmentCollider.mUnk_14.mUnk_04 = mSegmentOffsetY;
     mSecondSegmentCollider.mUnk_14.mUnk_08 = mSegmentHalfWidth;
     mSecondSegmentCollider.mUnk_14.mUnk_0c = mSegmentHalfHeight;
-    s32 v5 = mUnk_d14;
-    s32 v6 = mUnk_d10;
-    s32 v7 = mUnk_d0c;
-    s32 v8 = mUnk_d08;
-    mSecondSegmentCollider.mUnk_8c = v8;
-    mSecondSegmentCollider.mUnk_90 = v7;
-    mSecondSegmentCollider.mUnk_94 = v6;
-    mSecondSegmentCollider.mUnk_98 = v5;
+    s32 secondSegmentFourthLimit = mUnk_d14;
+    s32 secondSegmentThirdLimit = mUnk_d10;
+    s32 secondSegmentSecondLimit = mUnk_d0c;
+    s32 secondSegmentFirstLimit = mUnk_d08;
+    mSecondSegmentCollider.mUnk_8c = secondSegmentFirstLimit;
+    mSecondSegmentCollider.mUnk_90 = secondSegmentSecondLimit;
+    mSecondSegmentCollider.mUnk_94 = secondSegmentThirdLimit;
+    mSecondSegmentCollider.mUnk_98 = secondSegmentFourthLimit;
     RefreshSegmentBounds(&mThirdChainPos, &mFourthChainPos, 0x1a000, 0x1c000, 0x18000, 0x1c000);
     mThirdSegmentCollider.mUnk_14.mUnk_00 = mSegmentOffsetX;
     mThirdSegmentCollider.mUnk_14.mUnk_04 = mSegmentOffsetY;
     mThirdSegmentCollider.mUnk_14.mUnk_08 = mSegmentHalfWidth;
     mThirdSegmentCollider.mUnk_14.mUnk_0c = mSegmentHalfHeight;
-    s32 v9 = mUnk_d14;
-    s32 v10 = mUnk_d10;
-    s32 v11 = mUnk_d0c;
-    s32 v12 = mUnk_d08;
-    mThirdSegmentCollider.mUnk_8c = v12;
-    mThirdSegmentCollider.mUnk_90 = v11;
-    mThirdSegmentCollider.mUnk_94 = v10;
-    mThirdSegmentCollider.mUnk_98 = v9;
+    s32 thirdSegmentFourthLimit = mUnk_d14;
+    s32 thirdSegmentThirdLimit = mUnk_d10;
+    s32 thirdSegmentSecondLimit = mUnk_d0c;
+    s32 thirdSegmentFirstLimit = mUnk_d08;
+    mThirdSegmentCollider.mUnk_8c = thirdSegmentFirstLimit;
+    mThirdSegmentCollider.mUnk_90 = thirdSegmentSecondLimit;
+    mThirdSegmentCollider.mUnk_94 = thirdSegmentThirdLimit;
+    mThirdSegmentCollider.mUnk_98 = thirdSegmentFourthLimit;
     RefreshSegmentBounds(&mFourthChainPos, &mFifthChainPos, 0x18000, 0x1c000, 0x18000, 0x1c000);
     mFourthSegmentCollider.mUnk_14.mUnk_00 = mSegmentOffsetX;
     mFourthSegmentCollider.mUnk_14.mUnk_04 = mSegmentOffsetY;
     mFourthSegmentCollider.mUnk_14.mUnk_08 = mSegmentHalfWidth;
     mFourthSegmentCollider.mUnk_14.mUnk_0c = mSegmentHalfHeight;
-    s32 v13 = mUnk_d14;
-    s32 v14 = mUnk_d10;
-    s32 v15 = mUnk_d0c;
-    s32 v16 = mUnk_d08;
-    mFourthSegmentCollider.mUnk_8c = v16;
-    mFourthSegmentCollider.mUnk_90 = v15;
-    mFourthSegmentCollider.mUnk_94 = v14;
-    mFourthSegmentCollider.mUnk_98 = v13;
+    s32 fourthSegmentFourthLimit = mUnk_d14;
+    s32 fourthSegmentThirdLimit = mUnk_d10;
+    s32 fourthSegmentSecondLimit = mUnk_d0c;
+    s32 fourthSegmentFirstLimit = mUnk_d08;
+    mFourthSegmentCollider.mUnk_8c = fourthSegmentFirstLimit;
+    mFourthSegmentCollider.mUnk_90 = fourthSegmentSecondLimit;
+    mFourthSegmentCollider.mUnk_94 = fourthSegmentThirdLimit;
+    mFourthSegmentCollider.mUnk_98 = fourthSegmentFourthLimit;
     RefreshSegmentBounds(&mFifthChainPos, &mSixthChainPos, 0x18000, 0x1c000, 0x12000, 0x10000);
     mFifthSegmentCollider.mUnk_14.mUnk_00 = mSegmentOffsetX;
     mFifthSegmentCollider.mUnk_14.mUnk_04 = mSegmentOffsetY;
     mFifthSegmentCollider.mUnk_14.mUnk_08 = mSegmentHalfWidth;
     mFifthSegmentCollider.mUnk_14.mUnk_0c = mSegmentHalfHeight;
-    s32 v17 = mUnk_d14;
-    s32 v18 = mUnk_d10;
-    s32 v19 = mUnk_d0c;
-    s32 v20 = mUnk_d08;
-    mFifthSegmentCollider.mUnk_8c = v20;
-    mFifthSegmentCollider.mUnk_90 = v19;
-    mFifthSegmentCollider.mUnk_94 = v18;
-    mFifthSegmentCollider.mUnk_98 = v17;
+    s32 fifthSegmentFourthLimit = mUnk_d14;
+    s32 fifthSegmentThirdLimit = mUnk_d10;
+    s32 fifthSegmentSecondLimit = mUnk_d0c;
+    s32 fifthSegmentFirstLimit = mUnk_d08;
+    mFifthSegmentCollider.mUnk_8c = fifthSegmentFirstLimit;
+    mFifthSegmentCollider.mUnk_90 = fifthSegmentSecondLimit;
+    mFifthSegmentCollider.mUnk_94 = fifthSegmentThirdLimit;
+    mFifthSegmentCollider.mUnk_98 = fifthSegmentFourthLimit;
 }
 
 BOOL Moray::IsBeyondViewEdge(s32 a) {
@@ -487,7 +488,7 @@ BOOL Moray::AdvanceChasePlayer() {
         mVelocity.y = 0;
         mVelocity.z = 0;
     } else if (v1 != -1) {
-        if (mUnk_2cc == 0) {
+        if (mFirstTimer == 0) {
             UnkStruct_02039208 v2 = (GetCurrentSlotObject())->mPos;
             if (mFacing == 0) {
                 s32 v3 = v2.x - mFirstPartPos.x;
@@ -639,15 +640,15 @@ s32 Moray::TryCreateModelsOrLocateTex() {
 }
 
 s32 Moray::TryInitOnCreate() {
-    u32 v1 = mUnk_08;
-    mSpeedKind = (v1 >> 20) & 0xf;
-    mFacing = (v1 >> 4) & 1;
-    u32 v2 = (v1 >> 16) & 0xf;
-    mBoundToRect = v2;
+    u32 params = mUnk_08;
+    mSpeedKind = (params >> 20) & 0xf;
+    mFacing = (params >> 4) & 1;
+    u32 boundToRect = (params >> 16) & 0xf;
+    mBoundToRect = boundToRect;
     if (mKindNumber == 0x4c) {
         mKind = 2;
     } else {
-        mKind = v1 & 0xf;
+        mKind = params & 0xf;
     }
     if (mKind == 0 || mKind == 2) {
         if (mBoundToRect == 0) {
@@ -674,8 +675,8 @@ s32 Moray::TryInitOnCreate() {
         mViewBoundsSize.mUnk_04 = 0;
         mViewBoundsSize.mUnk_08 = 0;
         mPos.x = mPos.x + gMorayStartOffsetX[mFacing];
-        mRectId = v1 >> 8;
-        mBoundToRect = v2;
+        mRectId = params >> 8;
+        mBoundToRect = boundToRect;
         mTileBoundsRecord.mUnk_00 = 0x96002001;
         mTileBoundsRecord.mUnk_04 = -0x24000;
         mTileBoundsRecord.mUnk_08 = 0x3c000;
@@ -808,62 +809,62 @@ s32 Moray::TryInitOnCreate() {
             mUnk_d14 = 0;
             mFirstSegmentCollider.func_ov000_020a47a0(this, &gMorayPartColliderParams, 0);
             mFirstSegmentCollider.mUnk_aa = 2;
-            s32 v3 = mUnk_d14;
-            s32 v4 = mUnk_d10;
-            s32 v5 = mUnk_d0c;
-            s32 v6 = mUnk_d08;
-            mFirstSegmentCollider.mUnk_8c = v6;
-            mFirstSegmentCollider.mUnk_90 = v5;
-            mFirstSegmentCollider.mUnk_94 = v4;
-            mFirstSegmentCollider.mUnk_98 = v3;
+            s32 firstSegmentFourthLimit = mUnk_d14;
+            s32 firstSegmentThirdLimit = mUnk_d10;
+            s32 firstSegmentSecondLimit = mUnk_d0c;
+            s32 firstSegmentFirstLimit = mUnk_d08;
+            mFirstSegmentCollider.mUnk_8c = firstSegmentFirstLimit;
+            mFirstSegmentCollider.mUnk_90 = firstSegmentSecondLimit;
+            mFirstSegmentCollider.mUnk_94 = firstSegmentThirdLimit;
+            mFirstSegmentCollider.mUnk_98 = firstSegmentFourthLimit;
             mFirstSegmentCollider.mUnk_9c = 1;
             mFirstSegmentCollider.func_ov000_020a46bc();
             mSecondSegmentCollider.func_ov000_020a47a0(this, &gMorayPartColliderParams, 0);
             mSecondSegmentCollider.mUnk_aa = 2;
-            s32 v7 = mUnk_d14;
-            s32 v8 = mUnk_d10;
-            s32 v9 = mUnk_d0c;
-            s32 v10 = mUnk_d08;
-            mSecondSegmentCollider.mUnk_8c = v10;
-            mSecondSegmentCollider.mUnk_90 = v9;
-            mSecondSegmentCollider.mUnk_94 = v8;
-            mSecondSegmentCollider.mUnk_98 = v7;
+            s32 secondSegmentFourthLimit = mUnk_d14;
+            s32 secondSegmentThirdLimit = mUnk_d10;
+            s32 secondSegmentSecondLimit = mUnk_d0c;
+            s32 secondSegmentFirstLimit = mUnk_d08;
+            mSecondSegmentCollider.mUnk_8c = secondSegmentFirstLimit;
+            mSecondSegmentCollider.mUnk_90 = secondSegmentSecondLimit;
+            mSecondSegmentCollider.mUnk_94 = secondSegmentThirdLimit;
+            mSecondSegmentCollider.mUnk_98 = secondSegmentFourthLimit;
             mSecondSegmentCollider.mUnk_9c = 1;
             mSecondSegmentCollider.func_ov000_020a46bc();
             mThirdSegmentCollider.func_ov000_020a47a0(this, &gMorayPartColliderParams, 0);
             mThirdSegmentCollider.mUnk_aa = 2;
-            s32 v11 = mUnk_d14;
-            s32 v12 = mUnk_d10;
-            s32 v13 = mUnk_d0c;
-            s32 v14 = mUnk_d08;
-            mThirdSegmentCollider.mUnk_8c = v14;
-            mThirdSegmentCollider.mUnk_90 = v13;
-            mThirdSegmentCollider.mUnk_94 = v12;
-            mThirdSegmentCollider.mUnk_98 = v11;
+            s32 thirdSegmentFourthLimit = mUnk_d14;
+            s32 thirdSegmentThirdLimit = mUnk_d10;
+            s32 thirdSegmentSecondLimit = mUnk_d0c;
+            s32 thirdSegmentFirstLimit = mUnk_d08;
+            mThirdSegmentCollider.mUnk_8c = thirdSegmentFirstLimit;
+            mThirdSegmentCollider.mUnk_90 = thirdSegmentSecondLimit;
+            mThirdSegmentCollider.mUnk_94 = thirdSegmentThirdLimit;
+            mThirdSegmentCollider.mUnk_98 = thirdSegmentFourthLimit;
             mThirdSegmentCollider.mUnk_9c = 1;
             mThirdSegmentCollider.func_ov000_020a46bc();
             mFourthSegmentCollider.func_ov000_020a47a0(this, &gMorayPartColliderParams, 0);
             mFourthSegmentCollider.mUnk_aa = 2;
-            s32 v15 = mUnk_d14;
-            s32 v16 = mUnk_d10;
-            s32 v17 = mUnk_d0c;
-            s32 v18 = mUnk_d08;
-            mFourthSegmentCollider.mUnk_8c = v18;
-            mFourthSegmentCollider.mUnk_90 = v17;
-            mFourthSegmentCollider.mUnk_94 = v16;
-            mFourthSegmentCollider.mUnk_98 = v15;
+            s32 fourthSegmentFourthLimit = mUnk_d14;
+            s32 fourthSegmentThirdLimit = mUnk_d10;
+            s32 fourthSegmentSecondLimit = mUnk_d0c;
+            s32 fourthSegmentFirstLimit = mUnk_d08;
+            mFourthSegmentCollider.mUnk_8c = fourthSegmentFirstLimit;
+            mFourthSegmentCollider.mUnk_90 = fourthSegmentSecondLimit;
+            mFourthSegmentCollider.mUnk_94 = fourthSegmentThirdLimit;
+            mFourthSegmentCollider.mUnk_98 = fourthSegmentFourthLimit;
             mFourthSegmentCollider.mUnk_9c = 1;
             mFourthSegmentCollider.func_ov000_020a46bc();
             mFifthSegmentCollider.func_ov000_020a47a0(this, &gMorayPartColliderParams, 0);
             mFifthSegmentCollider.mUnk_aa = 2;
-            s32 v19 = mUnk_d14;
-            s32 v20 = mUnk_d10;
-            s32 v21 = mUnk_d0c;
-            s32 v22 = mUnk_d08;
-            mFifthSegmentCollider.mUnk_8c = v22;
-            mFifthSegmentCollider.mUnk_90 = v21;
-            mFifthSegmentCollider.mUnk_94 = v20;
-            mFifthSegmentCollider.mUnk_98 = v19;
+            s32 fifthSegmentFourthLimit = mUnk_d14;
+            s32 fifthSegmentThirdLimit = mUnk_d10;
+            s32 fifthSegmentSecondLimit = mUnk_d0c;
+            s32 fifthSegmentFirstLimit = mUnk_d08;
+            mFifthSegmentCollider.mUnk_8c = fifthSegmentFirstLimit;
+            mFifthSegmentCollider.mUnk_90 = fifthSegmentSecondLimit;
+            mFifthSegmentCollider.mUnk_94 = fifthSegmentThirdLimit;
+            mFifthSegmentCollider.mUnk_98 = fifthSegmentFourthLimit;
             mFifthSegmentCollider.mUnk_9c = 1;
             mFifthSegmentCollider.func_ov000_020a46bc();
             mHasPartColliders = 1;
@@ -881,11 +882,12 @@ s32 Moray::TryInitOnCreate() {
         mCollider.func_ov000_020a46bc();
     }
     mColliderOffsetX = ((s64) mOffsetXPerRotation * (mRotation.mUnk_06 << 12) + 0x800 >> 12);
-    s16 v23 = mRotation.mUnk_06;
-    if (v23 < 0) {
-        v23 = -v23;
+    s16 rotationMagnitude = mRotation.mUnk_06;
+    if (rotationMagnitude < 0) {
+        rotationMagnitude = -rotationMagnitude;
     }
-    mColliderHalfWidth = mHalfWidthExtra + (s32) ((s64) mHalfWidthPerRotation * (v23 << 12) + 0x800 >> 12);
+    mColliderHalfWidth =
+        mHalfWidthExtra + (s32) ((s64) mHalfWidthPerRotation * (rotationMagnitude << 12) + 0x800 >> 12);
     mCollider.mUnk_14.mUnk_00 = mColliderOffsetX;
     mCollider.mUnk_14.mUnk_04 = mColliderOffsetY;
     mCollider.mUnk_14.mUnk_08 = mColliderHalfWidth;

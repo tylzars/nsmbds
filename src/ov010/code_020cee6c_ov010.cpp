@@ -48,19 +48,19 @@ void func_ov010_020cf384(UnkStruct_020cee6c *a, ReactiveObject *b) {
     }
     if (b->mFlags & 1) {
         b->mFlags = b->mFlags & ~1;
-        u8 v3 = b->mUnk_3de;
-        u8 v4 = a->mUnk_3dd;
+        u8 v3 = b->mScoreKind;
+        u8 v4 = a->mChainCount;
         if (v3 != 2) {
             if (v3 == 0) {
-                a->func_ov000_0209ab90(v4, 0, 0x18000, 0);
+                a->AddScoreAtOffsetUnlessTwoSlots(v4, 0, 0x18000, 0);
             } else {
-                a->func_ov000_0209aa04(v4, 0, 0x18000, 0);
+                a->AddScoreAtOffset(v4, 0, 0x18000, 0);
             }
         }
         if (v4 < 8) {
             v4 = v4 + 1;
         }
-        a->mUnk_3dd = v4;
+        a->mChainCount = v4;
     }
     b->SetOwnerSlot(a->mOwnerSlot);
     b->mPendingReactions = b->mPendingReactions | 0x80;

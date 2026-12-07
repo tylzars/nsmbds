@@ -511,12 +511,12 @@ BOOL Bakubaku::func_ov046_021471dc() {
     s32 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mUnk_2cc = 0x5a;
+        mFirstTimer = 0x5a;
         mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
     } else if (v1 != -1) {
         func_ov046_0214779c(mUnk_5c4);
         func_ov046_02147d3c();
-        if (mUnk_2cc == 0) {
+        if (mFirstTimer == 0) {
             SetCurrentFunc(&data_ov046_02148688);
         }
         mUnk_3f4.mUnk_90.func_0201feb8();
@@ -601,7 +601,7 @@ BOOL Bakubaku::TryInitOnCreate() {
     mUnk_5ca[0] = 0;
     mUnk_5ca[1] = 0;
     mUnk_5d2 = 0;
-    mUnk_2cc = 0;
+    mFirstTimer = 0;
     mVelocity.x = data_ov046_0214840c[mFacing];
     mVelocity.y = 0;
     mVelocity.z = 0;

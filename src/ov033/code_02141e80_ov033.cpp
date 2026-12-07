@@ -834,7 +834,7 @@ void UnkStruct_021446e4::ReactToEnemyContact() {
 
 void UnkStruct_021446e4::ReactToProjectile() {
     mFacing = mContactSide;
-    func_ov000_0209ab90(1, 0, 0x18000, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     StartSoundId(0x70, &mPos);
     mTargetVelocity.y = -0x4000;
     StartDefeatedFlight(data_ov000_020c4ed4[mFacing], 0x3000, -0x300, 0);
@@ -852,14 +852,14 @@ void UnkStruct_021446e4::ReactToPlayerAttack() {
     if (v2->mUnk_7b9 > 8) {
         v2->mUnk_7b9 = 8;
     }
-    func_ov000_0209ab90(v2->mUnk_7b9, v3->x, v3->y, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(v2->mUnk_7b9, v3->x, v3->y, mOwnerSlot);
     StartSoundId(0x70, &v1);
     StartDefeatedFlight(0, 0x5000, -0x300, 0);
 }
 
 void UnkStruct_021446e4::ReactToPowerThreeContact() {
     SlotPlayer *v1 = GetObjectBySlot(mOwnerSlot);
-    func_ov000_0209ab90(1, 0, 0x18000, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     func_020200d4(mOwnerSlot, 10);
     mFacing = mContactSide;
     s32 v2 = (v1)->mVelocity.x - mVelocity.x + (data_ov000_020c4ec4[mFacing] << 12);

@@ -148,10 +148,10 @@ void UnkStruct_0215d25c::ReactToGroundPoundDive() {
 void UnkStruct_0215d25c::ReactToProjectile() {
     mFacing = mContactSide;
     mCollider.func_ov000_020a4658();
-    if (mUnk_3de == 0) {
-        func_ov000_0209ab90(1, 0, 0x18000, mOwnerSlot);
-    } else if (mUnk_3de == 1) {
-        func_ov000_0209ab90(4, 0, 0x18000, mOwnerSlot);
+    if (mScoreKind == 0) {
+        AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
+    } else if (mScoreKind == 1) {
+        AddScoreAtOffsetUnlessTwoSlots(4, 0, 0x18000, mOwnerSlot);
     }
     StartSoundId(0x70, &mPos);
     mTargetVelocity.y = -0x4000;
@@ -477,7 +477,7 @@ s32 UnkStruct_0215d25c::TryInitOnCreate() {
     mVelocity.x = 0;
     mVelocity.y = 0;
     mVelocity.z = 0;
-    mUnk_3de = 1;
+    mScoreKind = 1;
     mUnk_594 = 0x78;
     SetCurrentFunc(&data_ov054_0217189c);
     return TRUE;

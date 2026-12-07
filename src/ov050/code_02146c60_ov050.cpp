@@ -133,7 +133,7 @@ void UnkStruct_021483c4::ReactToStomp() {
     mCollider.func_ov000_020a4658();
     s16 v1 = mRotation.mUnk_06;
     mTargetVelocity.y = -0x4000;
-    func_ov000_0209ab90(1, 0, 0x18000, 0);
+    AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, 0);
     StartDefeatedFlight(data_ov000_020c4ed4[mFacing], 0x3000, -0x300, 0);
     mRotation.mUnk_06 = v1;
 }
@@ -162,7 +162,7 @@ void UnkStruct_021483c4::ReactToGroundPoundDive() {
     if (v1->mUnk_7b7 > 8) {
         v1->mUnk_7b7 = 8;
     }
-    func_ov000_0209ab90(v1->mUnk_7b7, 0, 0x18000, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(v1->mUnk_7b7, 0, 0x18000, mOwnerSlot);
     {
         UnkStruct_02039208 v3;
         s32 v4 = mOwnContactPoint.mUnk_08;

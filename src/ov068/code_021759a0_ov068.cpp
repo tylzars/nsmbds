@@ -311,7 +311,7 @@ BOOL UnkStruct_02179194::AdvanceBeingCarriedState() {
         if (func_ov000_0209ff98() != 0) {
             mCollider.func_ov000_020a4658();
             StartSoundId(0x70, &mPos);
-            func_ov000_0209ab90(1, 0, 0x18000, mOwnerSlot);
+            AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
             StartDefeatedFlight(0, 0x3000, -0x300, 0);
             return TRUE;
         }
@@ -377,7 +377,7 @@ BOOL UnkStruct_02179194::func_ov068_02176914(s32 a) {
         mUnk_57e = 0x1ff;
         mVerticalAcceleration = -0x300;
         mTargetVelocity.y = -0x4000;
-        mUnk_3dd = 0;
+        mChainCount = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 == -1) {
         mFlags = mFlags | 1;

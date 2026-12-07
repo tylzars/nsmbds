@@ -83,7 +83,7 @@ BOOL UnkStruct_02184dcc::func_ov090_0217ff28() {
         mVelocity.y = 0;
         mVelocity.z = 0;
         mSpeedPerCall = 0x200;
-        mUnk_2cc = 16;
+        mFirstTimer = 16;
         mUnk_78e = 0x300;
         mUnk_791 = 8;
         mUnk_6f8 = mUnk_78e;
@@ -124,9 +124,9 @@ BOOL UnkStruct_02184dcc::func_ov090_0217ff28() {
             v3 = mUnk_793 != 0 ? 0 : 0x8000;
             u16 v6;
             if (mUnk_790 == 0) {
-                if (mUnk_2cc == 0) {
+                if (mFirstTimer == 0) {
                     mUnk_790 = 1;
-                    mUnk_2cc = 16;
+                    mFirstTimer = 16;
                 }
                 mUnk_78e = mUnk_78e + 0x40;
                 mUnk_791 = mUnk_791 + 4;
@@ -136,7 +136,7 @@ BOOL UnkStruct_02184dcc::func_ov090_0217ff28() {
                 v6 = mUnk_78e;
                 mUnk_6e4 = mUnk_791 << 12;
             } else if (mUnk_790 == 1) {
-                if (mUnk_2cc == 0) {
+                if (mFirstTimer == 0) {
                     mUnk_790 = 2;
                 }
                 v6 = mUnk_788;

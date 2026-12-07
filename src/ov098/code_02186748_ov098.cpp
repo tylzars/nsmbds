@@ -60,18 +60,18 @@ void UnkStruct_02189604::RecordContactAndScoreChain(UnkStruct_02189604 *self, Un
     if ((contactObject->mUnk_2c6 & 1) != 0) {
         contactObject->mUnk_2c6 = contactObject->mUnk_2c6 & ~1;
         u8 scoreKind = contactObject->mUnk_3de;
-        u8 chainCount = self->mUnk_3dd;
+        u8 chainCount = self->mChainCount;
         if (scoreKind != 2) {
             if (scoreKind == 0) {
-                self->func_ov000_0209ab90(chainCount, 0, 0x18000, 0);
+                self->AddScoreAtOffsetUnlessTwoSlots(chainCount, 0, 0x18000, 0);
             } else {
-                self->func_ov000_0209aa04(chainCount, 0, 0x18000, 0);
+                self->AddScoreAtOffset(chainCount, 0, 0x18000, 0);
             }
         }
         if (chainCount < 8) {
             chainCount = chainCount + 1;
         }
-        self->mUnk_3dd = chainCount;
+        self->mChainCount = chainCount;
     }
     contactObject->mUnk_3b4 |= 0x80;
     contactObject->mUnk_3e2 = ((contactObject->mUnk_60 - self->mPos.x) & 0x80000000) >> 31;
@@ -213,7 +213,7 @@ BOOL UnkStruct_02189604::ResolveStrikeBreakAndSide() {
         }
         mUnk_a78 = 0x1000;
         mUnk_a88 = 1;
-        mUnk_2cc = 0;
+        mFirstTimer = 0;
         mIsHidden = 1;
         mBounds.func_ov000_020ab350();
         SetCurrentFunc(&gStripBrokenFuncEntry);
@@ -256,8 +256,8 @@ BOOL UnkStruct_02189604::ResolveStrikeBreakAndSide() {
             mSideKind = 3;
         }
         SetCurrentFunc(&gStripStruckFuncEntry);
-        if (mUnk_2cd == 0) {
-            mUnk_2cd = 0x10;
+        if (mSecondTimer == 0) {
+            mSecondTimer = 0x10;
             StartSoundId(0x70, &mPos);
         }
         return TRUE;
@@ -319,13 +319,13 @@ void UnkStruct_02189604::UpdateStripScaleState() {
             if (mUnk_a88 == 0) {
                 mUnk_a78 = 0x1000;
                 mUnk_a88 = 1;
-                mUnk_2cc = 0xf0;
+                mFirstTimer = 0xf0;
             }
-        } else if (*(u16 *) &mUnk_33c != 0) {
-            if ((mUnk_334 & gFlags) == 0) {
+        } else if (*(u16 *) &mFirstFlagHandle != 0) {
+            if ((mFlagMask & gFlags) == 0) {
                 mUnk_a78 = 0x1000;
                 mUnk_a88 = 1;
-                mUnk_2cc = gStripTimerValues[(func_ov000_0209a0e8() >> 16) & 3];
+                mFirstTimer = gStripTimerValues[(func_ov000_0209a0e8() >> 16) & 3];
             }
         }
     }
@@ -334,8 +334,8 @@ void UnkStruct_02189604::UpdateStripScaleState() {
     }
     s32 shouldStretch = 0;
     if (mUnk_a70 == 0) {
-        if (*(u16 *) &mUnk_33c != 0) {
-            if ((mUnk_334 & gFlags) != 0) {
+        if (*(u16 *) &mFirstFlagHandle != 0) {
+            if ((mFlagMask & gFlags) != 0) {
                 shouldStretch = 1;
             }
         }
@@ -347,7 +347,7 @@ void UnkStruct_02189604::UpdateStripScaleState() {
     mStripScale = 0x4800;
     mUnk_a78 = mStripScale;
     mUnk_a88 = 0;
-    mUnk_2cc = 0;
+    mFirstTimer = 0;
     mUnk_a8a = 1;
 }
 
@@ -355,7 +355,7 @@ void UnkStruct_02189604::UpdateStripScaleThenEnd() {
     if (mUnk_a88 == 0) {
         return;
     }
-    if (mUnk_2cc != 0) {
+    if (mFirstTimer != 0) {
         return;
     }
     mStripScale = mStripScale - 0x400;
@@ -451,7 +451,7 @@ s32 UnkStruct_02189604::TryInitOnCreate() {
     mContentDirection = 0;
     mUnk_a88 = 0;
     mStrikeKind = 0;
-    mUnk_3dd = 1;
+    mChainCount = 1;
     mEndBoundsSize.mUnk_04 = 0xc0;
     mEndBoundsSize.mUnk_08 = 0x100;
     mBoundsOffset.mUnk_04 = 0;

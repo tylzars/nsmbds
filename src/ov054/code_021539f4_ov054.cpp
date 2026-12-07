@@ -101,7 +101,7 @@ BOOL UnkStruct_0216cef8::func_ov054_02154090() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        if ((mUnk_334 & gFlags) != 0) {
+        if ((mFlagMask & gFlags) != 0) {
             mUnk_528 = 1;
             SetCurrentFunc(&data_ov054_02171738);
         }
@@ -114,7 +114,7 @@ BOOL UnkStruct_0216cef8::func_ov054_02153ff8() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         if (func_ov054_02154208() == 0) {
-            if ((mUnk_334 & gFlags) == 0) {
+            if ((mFlagMask & gFlags) == 0) {
                 data_ov000_020ca2d4[mUnk_51c] = 0;
                 mUnk_528 = 0;
                 SetCurrentFunc(&data_ov054_02171728);

@@ -375,7 +375,7 @@ BOOL UnkStruct_021526e0::func_ov042_02150f18() {
                     SetCurrentFunc(func_ov042_0214e308_inline15());
                     return 1;
                 }
-            } else if (mUnk_621 == 0 && mVelocity.y == 0 && mUnk_2cc == 0) {
+            } else if (mUnk_621 == 0 && mVelocity.y == 0 && mFirstTimer == 0) {
                 if ((mUnk_08 & 0x10) != 0) {
                     mFacing = mSavedFacing;
                     mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
@@ -389,7 +389,7 @@ BOOL UnkStruct_021526e0::func_ov042_02150f18() {
             }
             mUnk_620 = 2;
         } else {
-            mUnk_2cc = 12;
+            mFirstTimer = 12;
         }
         s32 absSpeed = mVelocity.x;
         if (absSpeed < 0) {
@@ -500,7 +500,7 @@ BOOL UnkStruct_021526e0::AdvanceUpsideDownUntilRecovered() {
         mScale.x = 0x1c59;
         mScale.y = 0x1c59;
         mScale.z = 0x1c59;
-        mUnk_3dd = 0;
+        mChainCount = 0;
         mCounter = 0x1ff;
         mFlags = mFlags & 0xfffe;
         mVerticalAcceleration = -0x300;
@@ -735,7 +735,7 @@ BOOL UnkStruct_021526e0::AdvanceBeingCarriedState() {
         if (func_ov000_0209ff98() != 0) {
             mCollider.func_ov000_020a4658();
             StartSoundId(0x70, &mPos);
-            func_ov000_0209ab90(1, 0, 0x18000, mOwnerSlot);
+            AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
             StartDefeatedFlight(0, 0x3000, -0x300, 0);
             return 1;
         }
@@ -1070,7 +1070,7 @@ BOOL UnkStruct_021526e0::AdvanceNormalState() {
     mWasInFlaggedTileOrBelowLimit = mIsInFlaggedTileOrBelowLimit;
     AdvanceUpsideDownPitchAndFunc();
     if (IsPushedIntoSurface() != 0) {
-        func_ov000_0209ab90(1, 0, 0x18000, 0);
+        AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, 0);
         func_v55();
         return 1;
     }

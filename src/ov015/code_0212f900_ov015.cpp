@@ -295,7 +295,7 @@ void BossPackun::AddDamageAndStartBlink(s32 amount) {
         if (clamped > 0x5a) {
             clamped = 0x5a;
         }
-        func_ov000_0209ab90(gTransientIndexByDamageStage[clamped / 0x1e - 1], 0, 0x18000, 0);
+        AddScoreAtOffsetUnlessTwoSlots(gTransientIndexByDamageStage[clamped / 0x1e - 1], 0, 0x18000, 0);
     }
     StartSoundId(0xc0, &mPos);
     mCollider.func_ov000_020a4658();
@@ -764,7 +764,7 @@ BOOL BossPackun::AdvanceUntilBitSet() {
                 StartSoundId(0xbc, &mPos);
                 mCounter = 0;
             }
-            if ((mUnk_334 & gFlags) != 0) {
+            if ((mFlagMask & gFlags) != 0) {
                 mCollider.func_ov000_020a46bc();
                 SetCurrentFunc(func_ov015_02134658_inline(), 0);
             }
@@ -777,7 +777,7 @@ BOOL BossPackun::AdvanceUntilBitSet() {
                 StartSoundId(0xbc, &mPos);
                 mCounter = 0;
             }
-            if ((mUnk_334 & gFlags) != 0) {
+            if ((mFlagMask & gFlags) != 0) {
                 AddDamageAndStartBlink(0);
                 mBlinkTimer = 0x5a;
                 mCollider.func_ov000_020a46bc();

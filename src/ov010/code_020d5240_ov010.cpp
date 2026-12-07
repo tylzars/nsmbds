@@ -101,7 +101,7 @@ s32 UnkStruct_020d5240::TryInitOnCreate() {
     mUnk_4e0 = v6;
     mCurrentFuncSlot = 4;
     mInList = 0;
-    mUnk_3dd = 1;
+    mChainCount = 1;
     if (((initWord >> 12) & 0xf) == 0) {
         mScale.x = 0x1000;
         mScale.y = 0x1000;

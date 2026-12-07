@@ -140,7 +140,7 @@ void Karon::ReactToGroundPoundDive() {
     if (v1->mUnk_7b7 > 8) {
         v1->mUnk_7b7 = 8;
     }
-    func_ov000_0209ab90(v1->mUnk_7b7, 0, 0x18000, v1->mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(v1->mUnk_7b7, 0, 0x18000, v1->mOwnerSlot);
     a.func_ov000_020a0aac_inline(v2);
     StartSoundId(0x70, &a);
     mSavedFuncEntry = mCurrentFuncEntry;
@@ -396,7 +396,7 @@ BOOL Karon::func_ov024_0213c710() {
         mUnk_6c3 = 0;
         mUnk_6bf = 0;
         mUnk_6c0 = 1;
-        mUnk_2cc = 0x20;
+        mFirstTimer = 0x20;
         mUnk_6c4 = 0;
         mUnk_6b8 = 0;
     } else if (v1 == -1) {
@@ -407,7 +407,7 @@ BOOL Karon::func_ov024_0213c710() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         func_ov024_0213d1e8();
-        if (mUnk_2cc == 0) {
+        if (mFirstTimer == 0) {
             mUnk_6c0 = 0;
             if (mUnk_6c3 != 0) {
                 mUnk_650.x = mUnk_670.x;
@@ -443,7 +443,7 @@ BOOL Karon::func_ov024_0213c710() {
                     mUnk_690.mUnk_04 = 0;
                 }
             }
-        } else if (mUnk_2cc != 0) {
+        } else if (mFirstTimer != 0) {
             mUnk_6c4 = mUnk_6c4 + 1;
             func_ov024_0213cd4c();
             mUnk_690.mUnk_04 = mUnk_690.mUnk_04 + data_ov024_0213f0e0[(mUnk_6c4 >> 2) & 1];

@@ -128,7 +128,7 @@ BOOL TogeMetBody::func_ov068_02177cb0(s32 a) {
             mTargetVelocity.y = -0x4000;
             StartSoundId(0x70, &mPos);
             mFacing = ((mPos.x & 0x8000) >> 15) ^ 1;
-            func_ov000_0209ab90(1, 0, 0x18000, 0);
+            AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, 0);
             StartDefeatedFlight(data_ov000_020c4ed4[mFacing], 0x3000, -0x300, 0);
             return TRUE;
         }
@@ -232,7 +232,7 @@ BOOL TogeMetBody::AdvanceNormalState() {
 void TogeMetBody::ResolveEnemyContact(UnkStruct_020a4820 *a, ReactiveObject *b) {
     if (b->mKindNumber == 0xf0) {
         mContactSide = (a->mUnk_3c[4] & 0x80000000) >> 31;
-        func_ov000_0209ab90(1, 0, 0x18000, 0);
+        AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, 0);
         StartSoundId(0x70, &mPos);
         mPendingReactions = mPendingReactions | 0x40;
         return;

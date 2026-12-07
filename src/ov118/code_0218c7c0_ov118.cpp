@@ -183,7 +183,7 @@ BOOL UnkStruct_0218fc44::AdvanceNormalState() {
 }
 
 BOOL UnkStruct_0218fc44::UpdateMaskBit() {
-    if ((mUnk_334 & gFlags) != 0) {
+    if ((mFlagMask & gFlags) != 0) {
         mBitSet = 1;
     } else {
         mBitSet = 0;

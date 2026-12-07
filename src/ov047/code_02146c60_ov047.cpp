@@ -211,7 +211,7 @@ BOOL Dossy::AdvanceNormalState() {
 }
 
 void Dossy::func_ov047_0214793c() {
-    if ((gFlags & mUnk_334) != 0) {
+    if ((gFlags & mFlagMask) != 0) {
         mUnk_708 = 1;
     }
 }

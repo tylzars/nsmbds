@@ -386,7 +386,7 @@ void BombMenbo::ReactToProjectile() {
     w.y = w.y + q->y;
     mCollider.func_ov000_020a4658();
     func_ov000_0209d694();
-    func_ov000_0209ab90(1, q->x, q->y, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(1, q->x, q->y, mOwnerSlot);
     StartSoundId(0x70, &w);
     func_02022220(w);
     RequestEnd();
@@ -415,7 +415,7 @@ void BombMenbo::ReactToPlayerAttack() {
     if (p->mUnk_7b9 > 8) {
         p->mUnk_7b9 = 8;
     }
-    func_ov000_0209ab90(p->mUnk_7b9, q->x, q->y, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(p->mUnk_7b9, q->x, q->y, mOwnerSlot);
     StartSoundId(0x70, &w);
     func_ov000_0209d694();
     func_02022220(w);
@@ -433,7 +433,7 @@ void BombMenbo::ReactToPowerThreeContact() {
     w.x = w.x + q->x;
     w.y = w.y + q->y;
     mCollider.func_ov000_020a4658();
-    func_ov000_0209ab90(1, q->x, q->y, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(1, q->x, q->y, mOwnerSlot);
     func_020200d4(mOwnerSlot, 10);
     StartSoundId(0x178, &w);
     func_02022220(w);
@@ -453,7 +453,7 @@ void BombMenbo::ReactToBlueShellSlide() {
     if (p->mUnk_7bb > 8) {
         p->mUnk_7bb = 8;
     }
-    func_ov000_0209ab90(p->mUnk_7bb, q->x, q->y, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(p->mUnk_7bb, q->x, q->y, mOwnerSlot);
     StartSoundId(0x70, &w);
     func_ov000_0209d694();
     func_02022220(w);

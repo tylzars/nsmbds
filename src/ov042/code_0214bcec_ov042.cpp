@@ -308,7 +308,7 @@ BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mBombheiNsbmdAndNsbca.StartAnimation(2, 0, 0x800, 0);
-        mUnk_3dd = 0;
+        mChainCount = 0;
         mSpeedPerCall = 0x100;
         mVelocity.x = data_ov000_020c1f3c[mFacing];
         mTargetVelocity.x = 0;
@@ -319,7 +319,7 @@ BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
         StartSoundId(0x70, &mPos);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step == -1) {
-        mUnk_3dd = 0;
+        mChainCount = 0;
         mSpeedPerCall = 0;
         mTargetVelocity.x = 0;
         mCollider.mUnk_14.mUnk_11 = 0;
@@ -386,7 +386,7 @@ BOOL Bombhei::AdvanceBeingCarriedState() {
         if (func_ov000_0209ff98() != 0) {
             mCollider.func_ov000_020a4658();
             StartSoundId(0x70, &mPos);
-            func_ov000_0209ab90(1, 0, 0x18000, mOwnerSlot);
+            AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
             StartDefeatedFlight(0, 0x3000, -0x300, 0);
             return 1;
         }
@@ -421,12 +421,12 @@ BOOL Bombhei::AdvanceMoveAndReverseAtWalls() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         StartSoundId(0x70, &mPos);
-        mUnk_3dd = 0;
+        mChainCount = 0;
         mCollider.mUnk_14.mUnk_18 = (Unk020a4820Fn) ResolveMovingContact;
         mVerticalAcceleration = -0x300;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step == -1) {
-        mUnk_3dd = 0;
+        mChainCount = 0;
         mCollider.mUnk_14.mUnk_12 = mCollider.mUnk_14.mUnk_12 & ~0x140;
         mCollider.mUnk_14.mUnk_18 = (Unk020a4820Fn) func_ov000_02098c78;
     } else {
@@ -569,14 +569,14 @@ BOOL Bombhei::AdvanceMoveFromParamVelocity() {
         mVelocity.x = gStartVelocityXByKind[kindBits];
         mVelocity.y = gStartVelocityYByKind[kindBits];
         mVelocity.z = 0;
-        mUnk_2cc = 0x20;
+        mFirstTimer = 0x20;
         mCollider.mUnk_14.mUnk_12 = mCollider.mUnk_14.mUnk_12 & ~0x10;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step == -1) {
         mCollider.mUnk_14.mUnk_12 = mCollider.mUnk_14.mUnk_12 | 0x10;
         mPos.z = 0x80000;
     } else {
-        if (mUnk_2cc == 0) {
+        if (mFirstTimer == 0) {
             SetCurrentFunc(func_ov042_0214bcec_inline19(), 0);
             return 1;
         }
@@ -863,27 +863,27 @@ void ResolveExplosionContact(UnkStruct_020a4820 *ownCollider, UnkStruct_020a4820
         if ((otherCollider->mUnk_14.mUnk_14 & 0x400) == 0) {
             return;
         }
-        if (bomb->mUnk_3dd < other->mUnk_3dd) {
+        if (bomb->mChainCount < other->mChainCount) {
             return;
         }
         other->mContactSide = side ^ 1;
         other->SetOwnerSlot(bomb->mLastPlayerSlot);
         other->mPendingReactions = other->mPendingReactions | 0x40;
         ownCollider->mUnk_a6 = ownCollider->mUnk_a6 | 2;
-        if (other->mUnk_3de == 2) {
+        if (other->mScoreKind == 2) {
             return;
         }
-        u8 chainCount = bomb->mUnk_3dd;
+        u8 chainCount = bomb->mChainCount;
         if (chainCount < 8) {
             chainCount = chainCount + 1;
         }
-        bomb->mUnk_3dd = chainCount;
+        bomb->mChainCount = chainCount;
         s8 scoreSlot = bomb->mLastPlayerSlot;
         if (scoreSlot != -1) {
-            if (other->mUnk_3de == 0) {
-                other->func_ov000_0209ab90(chainCount, 0, 0x18000, scoreSlot);
-            } else if (other->mUnk_3de == 1) {
-                other->func_ov000_0209aa04(chainCount, 0, 0x18000, scoreSlot);
+            if (other->mScoreKind == 0) {
+                other->AddScoreAtOffsetUnlessTwoSlots(chainCount, 0, 0x18000, scoreSlot);
+            } else if (other->mScoreKind == 1) {
+                other->AddScoreAtOffset(chainCount, 0, 0x18000, scoreSlot);
             }
         }
         if (chainCount < 8) {
@@ -940,11 +940,11 @@ void ResolveMovingContact(UnkStruct_020a4820 *ownCollider, UnkStruct_020a4820 *o
         other->mContactSide = side ^ 1;
         other->SetOwnerSlot(bomb->mLastPlayerSlot);
         other->mPendingReactions = other->mPendingReactions | 0x40;
-        if (other->mUnk_3de != 2) {
-            if (other->mUnk_3de == 0) {
-                other->func_ov000_0209ab90(1, 0, 0x18000, bomb->mLastPlayerSlot);
-            } else if (other->mUnk_3de == 1) {
-                other->func_ov000_0209aa04(4, 0, 0x18000, bomb->mLastPlayerSlot);
+        if (other->mScoreKind != 2) {
+            if (other->mScoreKind == 0) {
+                other->AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, bomb->mLastPlayerSlot);
+            } else if (other->mScoreKind == 1) {
+                other->AddScoreAtOffset(4, 0, 0x18000, bomb->mLastPlayerSlot);
             }
             StartSoundId(0x70, &bomb->mPos);
         }
@@ -1010,7 +1010,7 @@ void ResolveSlidingContact(UnkStruct_020a4820 *ownCollider, UnkStruct_020a4820 *
             StartSoundId(0x16f, &bomb->mPos);
             return;
         }
-        if (bomb->mUnk_3dd < other->mUnk_3dd) {
+        if (bomb->mChainCount < other->mChainCount) {
             return;
         }
         u16 colliderBits = ownCollider->mUnk_a2 & 0xfffe;
@@ -1022,18 +1022,18 @@ void ResolveSlidingContact(UnkStruct_020a4820 *ownCollider, UnkStruct_020a4820 *
         other->SetOwnerSlot(bomb->mOwnerSlot);
         other->mPendingReactions = other->mPendingReactions | 0x40;
         ownCollider->mUnk_a6 = ownCollider->mUnk_a6 | 2;
-        if (other->mUnk_3de == 2) {
+        if (other->mScoreKind == 2) {
             return;
         }
-        u8 n = bomb->mUnk_3dd;
+        u8 n = bomb->mChainCount;
         if (n < 8) {
             n = n + 1;
         }
-        bomb->mUnk_3dd = n;
-        if (other->mUnk_3de == 0) {
-            other->func_ov000_0209ab90(n, 0, 0x18000, bomb->mOwnerSlot);
-        } else if (other->mUnk_3de == 1) {
-            other->func_ov000_0209aa04(n, 0, 0x18000, bomb->mOwnerSlot);
+        bomb->mChainCount = n;
+        if (other->mScoreKind == 0) {
+            other->AddScoreAtOffsetUnlessTwoSlots(n, 0, 0x18000, bomb->mOwnerSlot);
+        } else if (other->mScoreKind == 1) {
+            other->AddScoreAtOffset(n, 0, 0x18000, bomb->mOwnerSlot);
         }
         if (n < 8) {
             StartSoundId(0x70 + n, &bomb->mPos);

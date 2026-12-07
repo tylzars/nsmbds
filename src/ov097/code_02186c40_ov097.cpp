@@ -95,11 +95,11 @@ void UnkStruct_02188984::func_ov097_021872d0() {
                         if (v17) {
                             s32 v14 = v7->mPos.x - v10;
                             if (v14 >= -0x10000 && v14 < 0x10000 && v7->mBehaviorState != 5 &&
-                                v7->mKindNumber != 0x42 && v7->mUnk_3d4 == 0) {
+                                v7->mKindNumber != 0x42 && v7->mHazardTimer == 0) {
                                 if ((v7->mFlags & 1) != 0) {
                                     v7->mFlags = v7->mFlags & ~1;
                                 }
-                                v7->mUnk_3d4 = 8;
+                                v7->mHazardTimer = 8;
                                 v7->SetOwnerSlot(v8->mUnk_14);
                                 v7->mPendingReactions = v7->mPendingReactions | 0x80;
                                 v7->mHazardSide = (v14 & 0x80000000) >> 31;

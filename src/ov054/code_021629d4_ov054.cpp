@@ -207,11 +207,11 @@ BOOL WYougan::func_ov054_02163f5c() {
             return 1;
         }
         data_ov000_020ca294++;
-        mUnk_2cc = 0x20;
+        mFirstTimer = 0x20;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep == -1) {
         data_ov000_020ca294--;
-    } else if (mUnk_2cc == 0) {
+    } else if (mFirstTimer == 0) {
         SetCurrentFunc(func_ov054_021629d4_inline5());
         return 1;
     }
@@ -408,7 +408,7 @@ BOOL func_ov054_021634f4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
                 StartSoundId(0x42, &v4);
                 v4.x -= v2->mPos.x;
                 v4.y -= v2->mPos.y;
-                v2->func_ov000_0209ab90(1, v4.x, v4.y, v1->mOwnerSlot);
+                v2->AddScoreAtOffsetUnlessTwoSlots(1, v4.x, v4.y, v1->mOwnerSlot);
             }
             a->mUnk_a6 |= 2;
             return 1;

@@ -280,7 +280,7 @@ BOOL JumpStep::AdvanceThrownReverseKeepSpeedState() {
     mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
     func_ov000_02099040();
     if (IsPushedIntoSurface() != 0) {
-        func_ov000_0209ab90(1, 0, 0x18000, mOwnerSlot);
+        AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
         func_v55();
     }
     if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {

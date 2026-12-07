@@ -275,7 +275,7 @@ BOOL UnkStruct_0218509c::func_ov090_0218199c(s32 a) {
         func_ov090_02181ce4();
         mUnk_578 = func_ov090_02181028_inline1();
     } else if (v1 != -1) {
-        if ((gFlags & mUnk_334) != 0) {
+        if ((gFlags & mFlagMask) != 0) {
             if (mUnk_59c != 0) {
                 mUnk_588 = mUnk_58c;
                 mUnk_598 = 0;
@@ -302,7 +302,7 @@ BOOL UnkStruct_0218509c::func_ov090_021818ac(s32 a) {
         }
         mUnk_578 = func_ov090_02181028_inline4();
     } else if (v1 != -1) {
-        if (mUnk_59b != 0 && (gFlags & mUnk_334) == 0) {
+        if (mUnk_59b != 0 && (gFlags & mFlagMask) == 0) {
             SetCurrentFunc(func_ov090_02181028_inline5(), 0);
         } else if (func_ov090_02181ad8() != 0) {
             SetCurrentFunc(func_ov090_02181028_inline6(), 0);
@@ -316,7 +316,7 @@ BOOL UnkStruct_0218509c::func_ov090_02181814(s32 a) {
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
     } else if (v1 != -1) {
-        if (mUnk_59b != 0 && (gFlags & mUnk_334) == 0) {
+        if (mUnk_59b != 0 && (gFlags & mFlagMask) == 0) {
             SetCurrentFunc(func_ov090_02181028_inline7(), 0);
         } else {
             func_ov090_02181bac(mUnk_590);
@@ -334,7 +334,7 @@ BOOL UnkStruct_0218509c::func_ov090_021816f8(s32 a) {
         func_ov090_02181d08();
         mUnk_578 = func_ov090_02181028_inline8();
     } else if (v1 != -1) {
-        if (mUnk_59b != 0 && (gFlags & mUnk_334) == 0) {
+        if (mUnk_59b != 0 && (gFlags & mFlagMask) == 0) {
             SetCurrentFunc(func_ov090_02181028_inline9(), 0);
         } else if (func_ov090_02181ad8() != 0) {
             func_ov090_02181bac(mUnk_590);
@@ -358,7 +358,7 @@ BOOL UnkStruct_0218509c::func_ov090_021815f4(s32 a) {
         func_ov090_02181d08();
         mUnk_578 = func_ov090_02181028_inline11();
     } else if (v1 != -1) {
-        if (mUnk_59b != 0 && (gFlags & mUnk_334) == 0) {
+        if (mUnk_59b != 0 && (gFlags & mFlagMask) == 0) {
             SetCurrentFunc(func_ov090_02181028_inline12(), 0);
         } else if (func_ov090_02181ad8() != 0) {
             SetCurrentFunc(func_ov090_02181028_inline13(), 0);

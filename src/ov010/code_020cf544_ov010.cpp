@@ -62,26 +62,26 @@ void func_ov010_020d0984(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     if (v5 < 0x4000) {
         return;
     }
-    if (v1->mUnk_3d4 != 0) {
+    if (v1->mHazardTimer != 0) {
         return;
     }
     u16 v7 = v1->mFlags;
     if (v7 & 1) {
         v1->mFlags = v7 & ~1;
-        u8 v6 = v2->mUnk_3dd;
-        if (v1->mUnk_3de != 2) {
-            if (v1->mUnk_3de == 0) {
-                v2->func_ov000_0209ab90(v6, 0, 0x18000, 0);
+        u8 v6 = v2->mChainCount;
+        if (v1->mScoreKind != 2) {
+            if (v1->mScoreKind == 0) {
+                v2->AddScoreAtOffsetUnlessTwoSlots(v6, 0, 0x18000, 0);
             } else {
-                v2->func_ov000_0209aa04(v6, 0, 0x18000, 0);
+                v2->AddScoreAtOffset(v6, 0, 0x18000, 0);
             }
         }
         if (v6 < 8) {
             v6++;
         }
-        v2->mUnk_3dd = v6;
+        v2->mChainCount = v6;
     }
-    v1->mUnk_3d4 = 8;
+    v1->mHazardTimer = 8;
     v1->SetOwnerSlot(v2->mOwnerSlot);
     v1->mPendingReactions |= 0x80;
     v1->mHazardSide = v2->IsRightOfOther(v1);
@@ -108,7 +108,7 @@ void UnkStruct_020cf544::AdvanceCurrentFuncOrDefault() {
 }
 
 BOOL UnkStruct_020cf544::func_ov010_020d07e8() {
-    if (mUnk_413 == 1 && mUnk_2cc == 0 && mUnk_4ec == 4 && mUnk_4fe == 0) {
+    if (mUnk_413 == 1 && mFirstTimer == 0 && mUnk_4ec == 4 && mUnk_4fe == 0) {
         s32 v1 = 0;
         s8 v2 = mUnk_407[0];
         if (v2 != -1) {
@@ -120,7 +120,7 @@ BOOL UnkStruct_020cf544::func_ov010_020d07e8() {
         }
         if (!func_ov010_020d060c(v1)) {
             StartSoundId(0x16c, &mPos);
-            mUnk_2cc = 8;
+            mFirstTimer = 8;
             if (mVelocity.y < 0) {
                 mVelocity.y = -mVelocity.y;
             }
@@ -472,7 +472,7 @@ s32 UnkStruct_020cf544::TryInitOnCreate() {
     mViewBoundsSize.mUnk_04 = 16;
     mViewBoundsSize.mUnk_08 = 16;
     mUnk_3d3 = (v1 >> 24) & 3;
-    mUnk_3dd = 1;
+    mChainCount = 1;
     mUnk_50c = data_ov000_020cac8c;
     mUnk_50e = (v1 >> 16) & 3;
     mOwnerSlot = mUnk_50e;
@@ -501,7 +501,7 @@ s32 UnkStruct_020cf544::TryInitOnCreate() {
         StartSoundId(0x16c, &mPos);
         func_ov010_020d06a8();
         if (mUnk_4ec != 2) {
-            mUnk_2cc = 8;
+            mFirstTimer = 8;
         }
     } else if (mUnk_4ec == 17) {
         func_ov010_020d052c();

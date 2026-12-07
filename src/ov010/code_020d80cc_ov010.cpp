@@ -592,7 +592,7 @@ BOOL UnkStruct_ov010_02125228::func_ov010_020d8d9c() {
         } else {
             TryAddCoin(mSlotIndex);
             if (GetSlotCount() == 1) {
-                this->func_ov000_0209ab90(0, 0, 0, mSlotIndex);
+                this->AddScoreAtOffsetUnlessTwoSlots(0, 0, 0, mSlotIndex);
             } else {
                 s32 v2 = GetCoinCount(mSlotIndex) - 1;
                 if (v2 < 0) {
@@ -824,7 +824,7 @@ s32 UnkStruct_ov010_02125228::Release() {
 void UnkStruct_ov010_02125228::RequestEndOnEvent(ReactiveObject *a) {
     UnkStruct_02039208 *v2 = &mCenterOffset;
     UnkStruct_02039208 v1(mPos);
-    func_ov000_0209ab90(0, 0, 0x18000, a->mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(0, 0, 0x18000, a->mOwnerSlot);
     TryAddCoin(a->mOwnerSlot);
     UnkStruct_02039208 *v3 = &v1;
     VEC_Add(v3, (Vec3 *) ((u8 *) v2 + 4), (Vec3 *) ((u8 *) v3 + 4));

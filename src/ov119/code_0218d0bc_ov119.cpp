@@ -20,7 +20,7 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
     } else {
         gTileMapView->StoreScrollLimit(0, 0);
     }
-    if ((u16) (mUnk_3f4.mFlags & 8) == 0 && mUnk_2cd == 0) {
+    if ((u16) (mUnk_3f4.mFlags & 8) == 0 && mSecondTimer == 0) {
         mWaveCount++;
         if (mWaveCount > 2) {
             mWaveCount = 0;
@@ -32,7 +32,7 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
         } else {
             mWaveKind = 0;
         }
-        mUnk_2cd = gWaveTimerStart[mWaveKind];
+        mSecondTimer = gWaveTimerStart[mWaveKind];
         mWaveAnglePerFrame = gWaveAnglePerFrame[mWaveKind];
     }
     if (mUnk_3f4.AdvanceAlongPath(0)) {

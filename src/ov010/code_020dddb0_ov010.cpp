@@ -511,7 +511,7 @@ BOOL UnkStruct_021261d4::AdvanceUntilCounterEnds() {
         mStateCounter = 0x1ff;
         mVerticalAcceleration = -0x300;
         mTargetVelocity.y = -0x4000;
-        mUnk_3dd = 0;
+        mChainCount = 0;
         StartEndTimer();
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep == -1) {
@@ -680,7 +680,7 @@ BOOL UnkStruct_021261d4::AdvanceBeingCarriedState() {
         if (func_ov000_0209ff98() != 0) {
             mCollider.func_ov000_020a4658();
             StartSoundId(0x70, &mPos);
-            func_ov000_0209ab90(1, 0, 0x18000, mOwnerSlot);
+            AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
             StartDefeatedFlight(0, 0x3000, -0x300, 0);
             return 1;
         }
@@ -745,7 +745,7 @@ s32 UnkStruct_021261d4::TryInitOnCreate() {
     mUnk_2bc = 1;
     mThrowKind = 1;
     mIsGrounded = 0;
-    mUnk_3dd = 0;
+    mChainCount = 0;
     mStompSoundId = 0x6f;
     if (mKindNumber == 0x5e) {
         mFacing = func_ov000_0209acd4(this, &mPos);
@@ -790,7 +790,7 @@ s32 UnkStruct_021261d4::TryInitOnCreate() {
 BOOL UnkStruct_021261d4::AdvanceNormalState() {
     AdvanceAngleThenCurrentFunc();
     if (IsPushedIntoSurface() != 0) {
-        func_ov000_0209ab90(1, 0, 0x18000, 0);
+        AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, 0);
         func_v55();
         return 1;
     }
@@ -1094,7 +1094,7 @@ void UnkStruct_021261d4::ReactToGroundPoundDive() {
     if ((mUnk_08 & 3) > 1) {
         mCollider.func_ov000_020a4658();
         s8 slotIndex = mOwnerSlot;
-        func_ov000_0209ab90(4, 0, 0x18000, slotIndex);
+        AddScoreAtOffsetUnlessTwoSlots(4, 0, 0x18000, slotIndex);
         if (func_ov010_020ddeec_inline(object->mPower, 5) != 0) {
             func_ov000_020bffdc(mOwnerSlot, 3);
         } else {

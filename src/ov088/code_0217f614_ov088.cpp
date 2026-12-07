@@ -408,5 +408,5 @@ void ReactiveObject::func_ov088_0217f734() {
     func_02022220(v1);
     StartSoundId(0x70, &v1);
     RequestEndAndAdjustEntry(1);
-    func_ov000_0209ab90(1, 0, 0x18000, gCurrentSlot);
+    AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, gCurrentSlot);
 }

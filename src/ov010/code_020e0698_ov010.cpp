@@ -325,7 +325,7 @@ void UnkStruct_02126428::ResolveContactWithPlayer(UnkStruct_020a4820 *collider, 
             if (p->mUnk_7b7 > 8) {
                 p->mUnk_7b7 = 8;
             }
-            func_ov000_0209ab90(p->mUnk_7b7, 0, 0x18000, p->mOwnerSlot);
+            AddScoreAtOffsetUnlessTwoSlots(p->mUnk_7b7, 0, 0x18000, p->mOwnerSlot);
             return;
         }
         if (v2 == 2) {
@@ -663,7 +663,7 @@ BOOL UnkStruct_02126428::AdvanceFacingMove() {
         mSequenceIndex = 0;
         mDrawIndex = 0;
         mSequenceFrames = 0;
-        mUnk_2cc = 0;
+        mFirstTimer = 0;
         mVerticalAcceleration = -0x200;
         mVelocity.x = gVelocityXByDirection[mFacing];
         mVelocity.y = 0;
@@ -682,12 +682,12 @@ BOOL UnkStruct_02126428::AdvanceFacingMove() {
                         SetCurrentFunc(func_ov010_02126324_inline(), 0);
                     }
                 }
-                if (mUnk_2cc == 0) {
+                if (mFirstTimer == 0) {
                     mGroundContactCount = mGroundContactCount + 1;
                     if (mGroundContactCount < 4) {
                         mVelocity.y = 0x1000;
                     } else {
-                        mUnk_2cc = 0x50;
+                        mFirstTimer = 0x50;
                         mGroundContactCount = 0;
                         mVelocity.y = 0x1000;
                     }

@@ -223,7 +223,7 @@ s32 UnkStruct_0217b728::DrawObject() {
     } else {
         mUnk_3f4.mRenderObject.mFlag = mUnk_3f4.mRenderObject.mFlag & ~4;
     }
-    if (mUnk_2cc != 0) {
+    if (mFirstTimer != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_3f4.mUnk_58, 1);
         mUnk_3f4.DrawWithScale(&mDrawScale);
         NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_3f4.mUnk_58, 0);
@@ -243,14 +243,14 @@ s32 UnkStruct_0217b728::Release() {
 
 void UnkStruct_0217b728::ReactToProjectile() {
     mUnk_5fb = 1;
-    func_ov000_0209ab90(1, 0, 0x18000, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     if (mKindNumber == 99) {
         StartSoundId(0x7b, &mPos);
         SetCurrentFunc(&UnkStruct_0217b728::func_ov081_0217a1f8, 0);
         return;
     }
     mUnk_5f8 = mUnk_5f8 + 1;
-    mUnk_2cc = 0x10;
+    mFirstTimer = 0x10;
     if (mUnk_5f8 < 3) {
         StartSoundId(0x125, &mPos);
         StartSoundId(0x7a, &mPos);
@@ -262,7 +262,7 @@ void UnkStruct_0217b728::ReactToProjectile() {
 
 void UnkStruct_0217b728::func_v48() {
     GetObjectBySlot(mOwnerSlot);
-    func_ov000_0209ab90(1, 0, 0x18000, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     StartSoundId(0x7b, &mPos);
     SetCurrentFunc(&UnkStruct_0217b728::func_ov081_0217a1f8, 0);
 }
@@ -280,7 +280,7 @@ void UnkStruct_0217b728::ReactToPlayerAttack() {
     if (v1->mUnk_7b9 > 8) {
         v1->mUnk_7b9 = 8;
     }
-    func_ov000_0209ab90(v1->mUnk_7b9, 0, 0x18000, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(v1->mUnk_7b9, 0, 0x18000, mOwnerSlot);
     StartSoundId(0x7b, &mPos);
     SetCurrentFunc(&UnkStruct_0217b728::func_ov081_0217a1f8, 0);
 }
@@ -291,7 +291,7 @@ void UnkStruct_0217b728::func_v47() {
 
 void UnkStruct_0217b728::ReactToPowerThreeContact() {
     GetObjectBySlot(mOwnerSlot);
-    func_ov000_0209ab90(1, 0, 0x18000, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     func_020200d4(mOwnerSlot, 10);
     StartSoundId(0x178, &mPos);
     StartSoundId(0x7b, &mPos);
@@ -299,7 +299,7 @@ void UnkStruct_0217b728::ReactToPowerThreeContact() {
 }
 
 void UnkStruct_0217b728::ReactToBlueShellSlide() {
-    func_ov000_0209ab90(1, 0, 0x18000, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     StartSoundId(0x7b, &mPos);
     SetCurrentFunc(&UnkStruct_0217b728::func_ov081_0217a1f8, 0);
 }

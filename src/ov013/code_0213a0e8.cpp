@@ -96,7 +96,7 @@ BOOL UnkStruct_0213b30c::AdvanceContactThenEnterClear(s32 handlerArg) {
         player->func_ov010_0211f2a4();
         mTimerEndCount = 1;
         mTimer = 2;
-        mFlagIndex = mUnk_33c - 1;
+        mFlagIndex = mFirstFlagHandle - 1;
         StartSoundId(8, &mPos);
         mBounds.func_ov000_020ab81c(this, -0x8000, 0x4000, 0x8000, 0, FlagContacted,
                                     (Unk020abcfcFn) func_ov013_0213b2d8, (Unk020abcfcFn) func_ov013_0213b2d4, 0, 0, 0);

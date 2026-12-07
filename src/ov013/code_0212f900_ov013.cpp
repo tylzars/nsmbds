@@ -821,7 +821,7 @@ BOOL KoopaNew::IsStompContact(UnkStruct_020a4820 *collider, s32 c) {
 }
 
 void KoopaNew::StartDefeatFromContact(SlotPlayer *slotObject) {
-    func_ov000_0209ab90(6, 0, 0x18000, gCurrentSlot);
+    AddScoreAtOffsetUnlessTwoSlots(6, 0, 0x18000, gCurrentSlot);
     if (slotObject->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
         StartSoundId(0x14e, &mPos);
     }
@@ -965,7 +965,7 @@ void KoopaNew::ReactToProjectile() {
     if (func_ov013_02137bec_inline_s8(mHealth) != 0) {
         mMainCollider.func_ov000_020a4658();
         mHeadCollider.func_ov000_020a4658();
-        func_ov000_0209ab90(6, 0, 0x18000, gCurrentSlot);
+        AddScoreAtOffsetUnlessTwoSlots(6, 0, 0x18000, gCurrentSlot);
         SetupDefeat();
         mIsEdgeZoomRequested = 0;
         SetDefeatProgress(1);
@@ -999,7 +999,7 @@ void KoopaNew::ReactToBlueShellSlide() {
     }
     s32 slotIndex = gCurrentSlot;
     mDamageLevelsRemaining = mDamageLevelsRemaining - 1;
-    func_ov000_0209ab90(gDamageLevelValues[mDamageLevelsRemaining], 0, 0x18000, slotIndex);
+    AddScoreAtOffsetUnlessTwoSlots(gDamageLevelValues[mDamageLevelsRemaining], 0, 0x18000, slotIndex);
     if (func_ov013_02137a14_inline_s8(mHealth)) {
         mMainCollider.func_ov000_020a4658();
         mHeadCollider.func_ov000_020a4658();
@@ -1124,7 +1124,7 @@ void KoopaNew::StartCarrySequence(s32 argument) {
 
 BOOL KoopaNew::LatchFlagAndAdvanceCurrentFunc(s32 argument) {
     BOOL isNewlyLatched;
-    if ((gFlags & (1ULL << (mUnk_33d - 1))) != 0 && mIsFlagLatched == 0) {
+    if ((gFlags & (1ULL << (mSecondFlagHandle - 1))) != 0 && mIsFlagLatched == 0) {
         mIsFlagLatched = 1;
         isNewlyLatched = 1;
     } else {
@@ -1376,7 +1376,7 @@ BOOL KoopaNew::AdvanceUntilFlag() {
         mIsHeadAngleEnabled = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep != -1) {
-        if ((gFlags & (1ULL << (mUnk_33c - 1))) != 0) {
+        if ((gFlags & (1ULL << (mFirstFlagHandle - 1))) != 0) {
             mHandlerParam = 0;
             SetKoopaNewCurrentFunc(this, func_ov013_0213b9b8_inline(), 1);
         }

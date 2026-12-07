@@ -296,25 +296,25 @@ BOOL UnkStruct_ov056_021726c0::func_ov056_021730c0() {
         if (mUnk_5aa >= 0xa0) {
             mUnk_5aa = 0;
             if ((func_ov000_0209a0e8() >> 16 & 0x80) != 0) {
-                mUnk_2cc = 0x50;
+                mFirstTimer = 0x50;
             } else {
-                mUnk_2cc = 0x30;
+                mFirstTimer = 0x30;
             }
             mVelocity.x = 0;
         }
-        if (mUnk_2cc != 0 && mUnk_2cc == 0x20) {
+        if (mFirstTimer != 0 && mFirstTimer == 0x20) {
             if ((func_ov000_0209a0e8() >> 16 & 0x80) == 0) {
                 if (v2 != 0) {
                     mVelocity.y = 0x3800;
                 }
             }
         }
-        if (mUnk_2cc < 0x40 && (mUnk_2cc & 0x3f) == 0x1f) {
+        if (mFirstTimer < 0x40 && (mFirstTimer & 0x3f) == 0x1f) {
             if (mUnk_5a0 == 0) {
                 func_ov056_02173880(8);
             }
         }
-        if (mUnk_2cc != 0 || mUnk_592 != 0) {
+        if (mFirstTimer != 0 || mUnk_592 != 0) {
             if (v2 != 0) {
                 mUnk_592 = 0;
             }
@@ -342,9 +342,9 @@ BOOL UnkStruct_ov056_021726c0::func_ov056_021730c0() {
 }
 
 void UnkStruct_ov056_021726c0::func_ov056_02173090() {
-    if (mUnk_2cd == 0) {
+    if (mSecondTimer == 0) {
         mUnk_590 = mUnk_590 + 1;
-        mUnk_2cd = 0x40;
+        mSecondTimer = 0x40;
     }
     mVelocity.x = 0;
 }
@@ -356,9 +356,9 @@ void UnkStruct_ov056_021726c0::func_ov056_02173000(s32 a) {
             mVelocity.y = 0x3000;
         }
     }
-    if (mUnk_2cd == 0) {
+    if (mSecondTimer == 0) {
         mUnk_590 = mUnk_590 + 1;
-        mUnk_2cd = 0x10;
+        mSecondTimer = 0x10;
     }
     u16 v1 = mUnk_588 & 0xbf;
     mUnk_588++;
@@ -501,7 +501,7 @@ s32 UnkStruct_ov056_021726c0::TryInitOnCreate() {
     mVelocity.x = 0;
     mVelocity.y = 0;
     mVelocity.z = 0;
-    mUnk_3de = 1;
+    mScoreKind = 1;
     if (mUnk_58e == 0) {
         SetCurrentFunc(&data_ov056_02175944);
     } else if (mUnk_58e == 1) {

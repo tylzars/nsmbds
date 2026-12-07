@@ -555,7 +555,7 @@ void VPakkun::ReactToProjectile() {
     v1.x = v1.x + v3->x;
     v1.y = v1.y + v3->y;
     func_ov032_02141fd4();
-    func_ov000_0209ab90(1, v3->x, v3->y, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(1, v3->x, v3->y, mOwnerSlot);
     StartSoundId(0x7b, &v1);
     SetCurrentFunc(func_ov032_02141e80_inline8(), 0);
 }
@@ -565,7 +565,7 @@ void VPakkun::func_v48() {
     UnkStruct_02039208 *v3 = &mCenterOffset;
     v1.x = v1.x + v3->x;
     v1.y = v1.y + v3->y;
-    func_ov000_0209ab90(1, v3->x, v3->y, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(1, v3->x, v3->y, mOwnerSlot);
     StartSoundId(0x7b, &v1);
     SetCurrentFunc(func_ov032_02141e80_inline9(), 0);
 }
@@ -587,7 +587,7 @@ void VPakkun::ReactToPlayerAttack() {
     if (v2->mUnk_7b9 > 8) {
         v2->mUnk_7b9 = 8;
     }
-    func_ov000_0209ab90(v2->mUnk_7b9, v3->x, v3->y, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(v2->mUnk_7b9, v3->x, v3->y, mOwnerSlot);
     StartSoundId(0x7b, &v1);
     SetCurrentFunc(func_ov032_02141e80_inline11(), 0);
 }
@@ -602,7 +602,7 @@ void VPakkun::ReactToPowerThreeContact() {
     UnkStruct_02039208 *v3 = &mCenterOffset;
     v1.x = v1.x + v3->x;
     v1.y = v1.y + v3->y;
-    func_ov000_0209ab90(1, v3->x, v3->y, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(1, v3->x, v3->y, mOwnerSlot);
     func_020200d4(mOwnerSlot, 10);
     StartSoundId(0x178, &v1);
     StartSoundId(0x7b, &v1);
@@ -615,7 +615,7 @@ void VPakkun::ReactToBlueShellSlide() {
     UnkStruct_02039208 *v3 = &mCenterOffset;
     v1.x = v1.x + v3->x;
     v1.y = v1.y + v3->y;
-    func_ov000_0209ab90(1, v3->x, v3->y, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(1, v3->x, v3->y, mOwnerSlot);
     StartSoundId(0x7b, &v1);
     SetCurrentFunc(func_ov032_02141e80_inline13(), 0);
 }

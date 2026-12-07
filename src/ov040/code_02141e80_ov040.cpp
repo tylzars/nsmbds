@@ -184,7 +184,7 @@ BOOL UnkStruct_02146734::func_ov040_02143550() {
         } else {
             if (mUnk_524 == 1) {
                 func_ov040_02142b2c();
-                func_ov000_020995a4((mUnk_33c - 1), 0, 1, 0, 0);
+                func_ov000_020995a4((mFirstFlagHandle - 1), 0, 1, 0, 0);
             }
             SetCurrentFunc(&data_ov040_02146c18);
         }
@@ -270,7 +270,7 @@ BOOL UnkStruct_02146734::func_ov040_02143190() {
                     case 1:
                         if (mVelocity.y < 0) {
                             if (mUnk_51c + 0x40000 > mPos.y) {
-                                func_ov000_020995a4((mUnk_33c - 1), 0, 1, 0, 0);
+                                func_ov000_020995a4((mFirstFlagHandle - 1), 0, 1, 0, 0);
                                 mVelocity.x = 0;
                                 mVelocity.y = 0;
                                 mUnk_3f4.StartAnimation(6, 0x40000000, 0x800, 0);
@@ -341,7 +341,7 @@ BOOL UnkStruct_02146734::func_ov040_02142f74() {
         if (func_0200ae9c(&mPos, &v1, gCurrentSlot) != 0) {
             SetCurrentFunc(&data_ov040_02146c18);
             if (mUnk_524 == 1) {
-                func_ov000_020995a4((mUnk_33c - 1), 0, 1, 0, 0);
+                func_ov000_020995a4((mFirstFlagHandle - 1), 0, 1, 0, 0);
             }
         }
         mUnk_3f4.mUnk_90.func_0201feb8();
@@ -512,7 +512,7 @@ BOOL UnkStruct_02146734::func_ov040_02142620() {
                 if (x != 5) {
                     func_ov040_02142f14();
                 }
-                func_ov000_020995a4((mUnk_33c - 1), 0, 1, 0, 0);
+                func_ov000_020995a4((mFirstFlagHandle - 1), 0, 1, 0, 0);
                 if (mUnk_538 == 0) {
                     StartSeqRememberingId(7);
                 }
@@ -528,7 +528,7 @@ BOOL UnkStruct_02146734::func_ov040_02142620() {
         } else if (v == 3) {
             func_ov040_02142f14();
             if (mUnk_524 != 1) {
-                func_ov000_020995a4((mUnk_33c - 1), 0, 1, 0, 0);
+                func_ov000_020995a4((mFirstFlagHandle - 1), 0, 1, 0, 0);
             }
             if (mUnk_524 == 4) {
                 StartSeqRememberingId(7);

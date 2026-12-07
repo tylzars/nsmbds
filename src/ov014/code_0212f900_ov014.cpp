@@ -282,7 +282,7 @@ BOOL Kuribo::StartHurtOrDefeat(s32 defeatOnly) {
             DisableContacts();
             mDefeatWithoutPlayer = 0;
             SetCurrentFunc(func_ov014_0212f900_inline3(), 0);
-            func_ov000_0209ab90(6, 0, 0x48000, mOwnerSlot);
+            AddScoreAtOffsetUnlessTwoSlots(6, 0, 0x48000, mOwnerSlot);
             defeated = 1;
         } else {
             SetCurrentFunc(func_ov014_0212f900_inline4(), 0);
@@ -292,7 +292,7 @@ BOOL Kuribo::StartHurtOrDefeat(s32 defeatOnly) {
         DisableContacts();
         mDefeatWithoutPlayer = 1;
         SetCurrentFunc(func_ov014_0212f900_inline5(), 0);
-        func_ov000_0209ab90(6, 0, 0x48000, mOwnerSlot);
+        AddScoreAtOffsetUnlessTwoSlots(6, 0, 0x48000, mOwnerSlot);
         defeated = 1;
     }
     if (mDamage < 0x5a) {
@@ -358,7 +358,7 @@ void Kuribo::ResolveBoundsContacts() {
                 func_020200d4((s8) mStomperSlot, 10);
                 StartSoundId(100, &mPos);
                 StartSoundId(0x14e, &mPos);
-                func_ov000_0209ab90(6, 0, 0x48000, mOwnerSlot);
+                AddScoreAtOffsetUnlessTwoSlots(6, 0, 0x48000, mOwnerSlot);
                 DisableContacts();
             } else {
                 UnkStruct_02039208 *s = &v3->mPos;
@@ -422,7 +422,8 @@ void Kuribo::ResolveBoundsContacts() {
                     mDamage += 0x5a;
                     u16 k = mDamageLevel;
                     if (!StartHurtOrDefeat(0)) {
-                        (this)->func_ov000_0209ab90(gKuriboScoreKindByDamageLevel[k], 0, 0x48000, mOwnerSlot);
+                        (this)->AddScoreAtOffsetUnlessTwoSlots(gKuriboScoreKindByDamageLevel[k], 0, 0x48000,
+                                                               mOwnerSlot);
                     }
                 }
             }
@@ -617,7 +618,7 @@ void Kuribo::ReactToBlueShellSlide() {
     StartSoundId(0x1ae, &mPos);
     u16 s = mDamageLevel;
     if (StartHurtOrDefeat(1) == 0) {
-        func_ov000_0209ab90(gKuriboScoreKindByDamageLevel[s], 0, 0x48000, mOwnerSlot);
+        AddScoreAtOffsetUnlessTwoSlots(gKuriboScoreKindByDamageLevel[s], 0, 0x48000, mOwnerSlot);
     } else {
         StartSoundId(0x70, &mPos);
     }
@@ -839,7 +840,7 @@ BOOL Kuribo::AdvanceUntilFlag() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         func_ov000_020991f8();
-        if ((gFlags & ((u64) 1 << (mUnk_33c - 1))) != 0) {
+        if ((gFlags & ((u64) 1 << (mFirstFlagHandle - 1))) != 0) {
             SetCurrentFunc(func_ov014_0212f900_inline16(), 0);
             mUnk_760 |= 0x80000001;
             data_ov000_020cac80 = 3;
@@ -1094,7 +1095,7 @@ BOOL Kuribo::AdvanceHurtCarryPlayer() {
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
-        mUnk_2cc = 0x20;
+        mFirstTimer = 0x20;
         UnkStruct_02039208 v = mPos;
         v.func_ov010_02105640_inline(mPos.x, mPos.y + 0x4c000, mPos.z);
         CreateSecondEmitterAt(11, v);
@@ -1119,7 +1120,7 @@ BOOL Kuribo::AdvanceHurtCarryPlayer() {
         p->mPos.x = x;
         p->mPos.y = t;
         p->mPos.z = z;
-        if (mUnk_3f4.mUnk_90.func_0201fe34() != 0 && mUnk_2cc == 0) {
+        if (mUnk_3f4.mUnk_90.func_0201fe34() != 0 && mFirstTimer == 0) {
             SetCurrentFunc(func_ov014_0212f900_inline25(), 0);
         }
         mUnk_3f4.mUnk_90.func_0201feb8();
@@ -1260,7 +1261,7 @@ BOOL Kuribo::AdvanceDefeatCarryPlayer() {
         mVelocity.y = 0;
         mVelocity.z = 0;
         mRotation.mUnk_06 = 0;
-        mUnk_2cc = 0x40;
+        mFirstTimer = 0x40;
         mUnk_796 = 1;
     } else if (step != -1) {
         if (mDefeatWithoutPlayer == 0) {
@@ -1291,7 +1292,7 @@ BOOL Kuribo::AdvanceDefeatCarryPlayer() {
 BOOL Kuribo::AdvanceDefeatReleasePlayer() {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
-        mUnk_2cd = 0x80;
+        mSecondTimer = 0x80;
         mCurrentFuncStep = mCurrentFuncStep + 1;
         if (mDefeatWithoutPlayer == 0) {
             GetObjectBySlot(mStomperSlot)->EnterDefaultAction();
@@ -1325,7 +1326,7 @@ BOOL Kuribo::AdvanceDefeatReleasePlayer() {
 BOOL Kuribo::AdvanceDefeatFog() {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
-        mUnk_2cd = 2;
+        mSecondTimer = 2;
         mCurrentFuncStep = mCurrentFuncStep + 1;
         data_ov000_020ca298 = 0;
         mEdgeZoomActive = 0;
@@ -1345,11 +1346,11 @@ BOOL Kuribo::AdvanceDefeatFog() {
         mSecondDefeatEmitterEntry =
             KeepOrCreateSecondEmitterEntry(mSecondDefeatEmitterEntry, 7, v, 0, 0, 0, GetEmitterKeeper());
         AdvanceFogTable();
-        if (mUnk_2cd == 1) {
+        if (mSecondTimer == 1) {
             StartSoundId(0x62, &mPos);
             StartSoundId(0x1b3, &mPos);
         }
-        if (mUnk_2cd == 0) {
+        if (mSecondTimer == 0) {
             mScale.x -= 0x200;
             if (mScale.x <= 0) {
                 mScale.x = 0;
