@@ -17,7 +17,7 @@ extern const BoundsRect gFourthKindBoundsRect;
 extern const ColliderParams gFourthKindColliderParams;
 extern const BoundsRect gFifthKindBoundsRect;
 extern const ColliderParams gFifthKindColliderParams;
-extern UnkStruct_0201d9b8 gModelProjectilePlacement;
+extern LineAttachment gModelProjectilePlacement;
 extern TileContact gModelProjectileContact;
 
 UnkStruct_02126b90 *func_ov010_020e9310(void);

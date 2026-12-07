@@ -12,7 +12,7 @@
 #include "code_01ffc968.h"
 #include "code_01ffcedc.h"
 
-typedef BOOL (UnkStruct_0201d9b8::*Unk0201c1e4Fn)(Unk0201c1e4B *, s32, s32, s32);
+typedef BOOL (LineAttachment::*Unk0201c1e4Fn)(Unk0201c1e4B *, s32, s32, s32);
 
 struct Unk0208aebc {
     Unk0201d49cFn mUnk_00[4][2];
@@ -21,107 +21,107 @@ struct Unk0208aebc {
 
 extern Unk0208aebc data_0208aebc;
 
-UnkStruct_0201d9b8::UnkStruct_0201d9b8() {
-    mUnk_10 = NULL;
-    mUnk_18 = NULL;
+LineAttachment::LineAttachment() {
+    mLine = NULL;
+    mTileContact = NULL;
 }
 
-UnkStruct_0201d9b8::~UnkStruct_0201d9b8() {}
+LineAttachment::~LineAttachment() {}
 
-void UnkStruct_0201d9b8::InitOwner(UnkStruct_020a0edc *a, u8 b) {
+void LineAttachment::InitOwner(UnkStruct_020a0edc *a, u8 b) {
     mOwner = a;
     mPosition = &a->mPos;
-    mUnk_30 = b;
-    mUnk_32 = 0;
+    mLayer = b;
+    mAttachFlags = 0;
     mPositionOnly = 0;
 }
 
-void UnkStruct_0201d9b8::SetupPosition(Vector *a, u8 b) {
+void LineAttachment::SetupPosition(Vector *a, u8 b) {
     mOwner = data_ov000_020ca8b8;
     mPosition = a;
-    mUnk_30 = b;
-    mUnk_32 = 0;
+    mLayer = b;
+    mAttachFlags = 0;
     mPositionOnly = 1;
 }
 
-void UnkStruct_0201d9b8::func_0201d954(Unk0201cd7c *a) {
-    mUnk_10 = a;
-    mUnk_14 = a;
+void LineAttachment::SetLine(Unk0201cd7c *line) {
+    mLine = line;
+    mFoundLine = line;
 }
 
-Unk0201cd7c *UnkStruct_0201d9b8::func_0201d940() {
-    Unk0201cd7c *r;
+Unk0201cd7c *LineAttachment::GetLineOrFoundLine() {
+    Unk0201cd7c *line;
 
-    r = mUnk_10;
-    if (r == NULL) {
-        r = mUnk_14;
+    line = mLine;
+    if (line == NULL) {
+        line = mFoundLine;
     }
-    return r;
+    return line;
 }
 
-s32 UnkStruct_0201d9b8::func_0201d834(s32 a, s32 b, s32 c) {
-    s32 t;
-    u8 f;
-    Unk0201cd7c *y;
-    f = data_ov000_020ca850 & 0x24;
+s32 LineAttachment::TryFindLine(s32 topResult, s32 lineFlags, s32 extendEnds) {
+    s32 isAccepted;
+    u8 groupBits;
+    Unk0201cd7c *line;
+    groupBits = data_ov000_020ca850 & 0x24;
     data_0208ae98 = 0x80000000;
-    data_0208ae8c = mUnk_10;
-    mUnk_10 = NULL;
-    y = (Unk0201cd7c *) gListTail;
-    mUnk_14 = NULL;
-    for (; y != NULL; y = y->mUnk_08) {
-        if ((this->*gHandler)(y, a, b, c) != 0) {
-            t = 0;
-            if (f == 0) {
-                t = 1;
-            } else if (y->mUnk_04 != NULL && (f & y->mUnk_04->mGroupMask) == 0) {
-                t = 1;
+    data_0208ae8c = mLine;
+    mLine = NULL;
+    line = (Unk0201cd7c *) gListTail;
+    mFoundLine = NULL;
+    for (; line != NULL; line = line->mUnk_08) {
+        if ((this->*gHandler)(line, topResult, lineFlags, extendEnds) != 0) {
+            isAccepted = 0;
+            if (groupBits == 0) {
+                isAccepted = 1;
+            } else if (line->mUnk_04 != NULL && (groupBits & line->mUnk_04->mGroupMask) == 0) {
+                isAccepted = 1;
             }
-            if (t != 0) {
-                mUnk_14 = y;
+            if (isAccepted != 0) {
+                mFoundLine = line;
             }
         }
     }
-    return mUnk_14 != NULL;
+    return mFoundLine != NULL;
 }
 
-s32 UnkStruct_0201d9b8::func_0201d7a0(s32 a, s32 b, s32 c) {
-    if (mUnk_14 != NULL) {
-        data_0208ae8c = mUnk_14;
-        if (mUnk_14->mUnk_52 != 0) {
-            if ((this->*gHandler)(mUnk_14, a, b, c) != 0) {
+s32 LineAttachment::TryKeepFoundLine(s32 topResult, s32 lineFlags, s32 extendEnds) {
+    if (mFoundLine != NULL) {
+        data_0208ae8c = mFoundLine;
+        if (mFoundLine->mUnk_52 != 0) {
+            if ((this->*gHandler)(mFoundLine, topResult, lineFlags, extendEnds) != 0) {
                 return 1;
             }
         }
-        mUnk_14 = NULL;
+        mFoundLine = NULL;
     }
     return 0;
 }
 
-void UnkStruct_0201d9b8::func_0201d794() {
-    mUnk_14 = NULL;
+void LineAttachment::ClearFoundLine() {
+    mFoundLine = NULL;
 }
 
-s32 UnkStruct_0201d9b8::func_0201d730() {
-    s32 k;
-    UnkStruct_0201d9b8 *q;
-    Unk0201cd7c *y;
+s32 LineAttachment::TryAttachToFoundLine() {
+    s32 canAttach;
+    LineAttachment *attachment;
+    Unk0201cd7c *foundLine;
 
-    y = mUnk_14;
-    if (y != NULL) {
-        k = 1;
-        q = y->mUnk_10;
-        while (q != NULL) {
-            if (q == this) {
-                k = 0;
+    foundLine = mFoundLine;
+    if (foundLine != NULL) {
+        canAttach = 1;
+        attachment = foundLine->mUnk_10;
+        while (attachment != NULL) {
+            if (attachment == this) {
+                canAttach = 0;
                 break;
             }
-            q = q->mNextObject;
+            attachment = attachment->mNextObject;
         }
-        if (k != 0) {
-            mUnk_10 = y;
-            mNextObject = mUnk_10->mUnk_10;
-            mUnk_10->mUnk_10 = this;
+        if (canAttach != 0) {
+            mLine = foundLine;
+            mNextObject = mLine->mUnk_10;
+            mLine->mUnk_10 = this;
             return 1;
         }
     }
@@ -132,287 +132,291 @@ void SetHandler(s32 a) {
     gHandler = gHandlers[a];
 }
 
-void UnkStruct_0201d9b8::func_0201d6f4(s16 a, u32 b) {
-    if (b & 0x10) {
+void LineAttachment::RefreshAngle(s16 angle, u32 lineBits) {
+    if (lineBits & 0x10) {
         mAngle = 0;
     } else {
-        mAngle = a;
+        mAngle = angle;
     }
 }
 
-s32 UnkStruct_0201d9b8::func_0201d624(Unk0201cd7c *a, s32 b, s32 c, s32 d) {
-    u8 f = data_ov000_020ca850 & 0x24;
-    s32 i = 0;
-    if (f != 0) {
-        i = 1;
+s32 LineAttachment::TrySnapToLineByKind(Unk0201cd7c *line, s32 topResult, s32 lineFlags, s32 extendEnds) {
+    u8 groupBits = data_ov000_020ca850 & 0x24;
+    s32 tableColumn = 0;
+    if (groupBits != 0) {
+        tableColumn = 1;
     }
-    u8 k = a->mUnk_50;
-    s32 r = (this->*data_0208aebc.mUnk_00[k][i])(a, b, c, 0, d);
-    if (r != 0) {
-        mUnk_31 = k;
-        if (mUnk_18 != 0) {
-            if (a->mUnk_55 != 0) {
-                TrySetBestTileType(mUnk_18, a->mUnk_55);
+    u8 lineKind = line->mUnk_50;
+    s32 snapped = (this->*data_0208aebc.mUnk_00[lineKind][tableColumn])(line, topResult, lineFlags, 0, extendEnds);
+    if (snapped != 0) {
+        mLineKind = lineKind;
+        if (mTileContact != 0) {
+            if (line->mUnk_55 != 0) {
+                TrySetBestTileType(mTileContact, line->mUnk_55);
             } else {
-                s16 v = mAngle;
-                if (v < 0) {
-                    v = -v;
+                s16 absAngle = mAngle;
+                if (absAngle < 0) {
+                    absAngle = -absAngle;
                 }
-                if (v >= 0x3000) {
-                    TrySetBestTileType(mUnk_18, 7);
+                if (absAngle >= 0x3000) {
+                    TrySetBestTileType(mTileContact, 7);
                 }
             }
         }
     }
-    return r;
+    return snapped;
 }
 
-s32 UnkStruct_0201d9b8::func_0201d49c(Unk0201cd7c *a, s32 b, s32 c, s32 d) {
-    s16 v;
-    s32 m;
-    s32 r;
-    s32 i;
-    u8 k;
-    u8 f;
-    Unk0201d49cFn *e;
+s32 LineAttachment::TrySnapToLineByKindWithWrap(Unk0201cd7c *line, s32 topResult, s32 lineFlags, s32 extendEnds) {
+    s16 absAngle;
+    s32 wrapMask;
+    s32 snapped;
+    s32 tableColumn;
+    u8 lineKind;
+    u8 groupBits;
+    Unk0201d49cFn *handlerEntry;
 
-    f = data_ov000_020ca850 & 0x24;
-    i = 0;
-    if (f != 0) {
-        i = 1;
+    groupBits = data_ov000_020ca850 & 0x24;
+    tableColumn = 0;
+    if (groupBits != 0) {
+        tableColumn = 1;
     }
-    k = a->mUnk_50;
-    e = &data_0208aebc.mUnk_00[k][i];
-    r = (this->*e[0])(a, b, c, 0, d);
-    if (r == 0) {
-        m = data_02085aa4;
-        r = (this->*e[0])(a, b, c, 1 + m, d);
+    lineKind = line->mUnk_50;
+    handlerEntry = &data_0208aebc.mUnk_00[lineKind][tableColumn];
+    snapped = (this->*handlerEntry[0])(line, topResult, lineFlags, 0, extendEnds);
+    if (snapped == 0) {
+        wrapMask = data_02085aa4;
+        snapped = (this->*handlerEntry[0])(line, topResult, lineFlags, 1 + wrapMask, extendEnds);
     }
-    if (r == 0) {
-        m = data_02085aa4;
-        r = (this->*e[0])(a, b, c, -(m + 1), d);
+    if (snapped == 0) {
+        wrapMask = data_02085aa4;
+        snapped = (this->*handlerEntry[0])(line, topResult, lineFlags, -(wrapMask + 1), extendEnds);
     }
-    if (r != 0) {
-        mUnk_31 = k;
-        if (mUnk_18 != NULL) {
-            if (a->mUnk_55 != 0) {
-                TrySetBestTileType(mUnk_18, a->mUnk_55);
+    if (snapped != 0) {
+        mLineKind = lineKind;
+        if (mTileContact != NULL) {
+            if (line->mUnk_55 != 0) {
+                TrySetBestTileType(mTileContact, line->mUnk_55);
             } else {
-                v = mAngle;
-                if (v < 0) {
-                    v = -v;
+                absAngle = mAngle;
+                if (absAngle < 0) {
+                    absAngle = -absAngle;
                 }
-                if (v >= 0x3000) {
-                    TrySetBestTileType(mUnk_18, 7);
+                if (absAngle >= 0x3000) {
+                    TrySetBestTileType(mTileContact, 7);
                 }
             }
         }
     }
-    return r;
+    return snapped;
 }
 
-s32 UnkStruct_0201d9b8::func_0201d174(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e) {
-    Vector *m;
-    u16 h;
-    s32 g;
-    s32 x1;
-    s32 x0;
-    s32 y1;
-    s32 v1;
-    s32 v2;
-    s32 i;
-    s32 k;
-    s32 w;
-    s32 p;
-    s32 t;
-    u32 f;
-    m = mPosition;
-    UnkStruct_020030d8 l;
-    h = a->mUnk_4e;
-    if (h & 0x200) {
-        t = mOwner->mGroup == 1;
-        if (t == 0) {
+s32 LineAttachment::TrySnapToSlopedLine(Unk0201cd7c *line, s32 topResult, u32 lineFlags, s32 wrapOffset,
+                                        s32 extendEnds) {
+    Vector *position;
+    u16 lineBits;
+    s32 depthLimit;
+    s32 leftEnd;
+    s32 rightEnd;
+    s32 lineHeight;
+    s32 endShiftVertical;
+    s32 endShiftHorizontal;
+    s32 sineIndex;
+    s32 rise;
+    s32 distanceFromLeft;
+    s32 accepted;
+    s32 isPlayerGroup;
+    u32 snappedHeight;
+    position = mPosition;
+    UnkStruct_020030d8 offsetFromLeft;
+    lineBits = line->mUnk_4e;
+    if (lineBits & 0x200) {
+        isPlayerGroup = mOwner->mGroup == 1;
+        if (isPlayerGroup == 0) {
             return 0;
         }
     }
-    Vector v = *m;
-    v.x &= data_02085aa4;
-    x1 = d + a->mUnk_24;
-    x0 = d + a->mUnk_18;
-    g = 0x8000;
-    if (h & 0x2000) {
-        g = 0x10000;
+    Vector wrappedPosition = *position;
+    wrappedPosition.x &= data_02085aa4;
+    leftEnd = wrapOffset + line->mUnk_24;
+    rightEnd = wrapOffset + line->mUnk_18;
+    depthLimit = 0x8000;
+    if (lineBits & 0x2000) {
+        depthLimit = 0x10000;
     }
-    y1 = a->mUnk_28;
-    if (e != 0) {
-        i = (u16) a->mUnk_4c >> 4;
-        v2 = data_02080304[i * 2 + 1];
-        v1 = data_02080304[i * 2];
-        v2 = (s32) ((s64) v2 * 0x8000 + 0x800 >> 12);
-        v1 = (s32) ((s64) v1 * 0x8000 + 0x800 >> 12);
-        if (!(h & 0x800)) {
-            x1 -= v2;
-            y1 -= v1;
+    lineHeight = line->mUnk_28;
+    if (extendEnds != 0) {
+        sineIndex = (u16) line->mUnk_4c >> 4;
+        endShiftHorizontal = data_02080304[sineIndex * 2 + 1];
+        endShiftVertical = data_02080304[sineIndex * 2];
+        endShiftHorizontal = (s32) ((s64) endShiftHorizontal * 0x8000 + 0x800 >> 12);
+        endShiftVertical = (s32) ((s64) endShiftVertical * 0x8000 + 0x800 >> 12);
+        if (!(lineBits & 0x800)) {
+            leftEnd -= endShiftHorizontal;
+            lineHeight -= endShiftVertical;
         } else {
-            e = 0;
+            extendEnds = 0;
         }
-        if (!(h & 0x400)) {
-            x0 += v2;
+        if (!(lineBits & 0x400)) {
+            rightEnd += endShiftHorizontal;
         }
     }
-    if ((mUnk_30 == a->mUnk_53 || mUnk_30 == 0xff || a->mUnk_53 == 0xff) && mOwner != a->mUnk_04 && v.x >= x1 &&
-        v.x < x0) {
-        w = v.x - x1;
-        l.mX = w;
-        k = FX_Div((s32) ((s64) w * a->mUnk_34 + 0x800 >> 12), a->mUnk_30);
-        l.mY = k;
-        f = k + y1;
-        y1 = f;
-        p = 0;
-        if (data_0208ae8c == a) {
-            h &= ~2;
+    if ((mLayer == line->mUnk_53 || mLayer == 0xff || line->mUnk_53 == 0xff) && mOwner != line->mUnk_04 &&
+        wrappedPosition.x >= leftEnd && wrappedPosition.x < rightEnd) {
+        distanceFromLeft = wrappedPosition.x - leftEnd;
+        offsetFromLeft.mX = distanceFromLeft;
+        rise = FX_Div((s32) ((s64) distanceFromLeft * line->mUnk_34 + 0x800 >> 12), line->mUnk_30);
+        offsetFromLeft.mY = rise;
+        snappedHeight = rise + lineHeight;
+        lineHeight = snappedHeight;
+        accepted = 0;
+        if (data_0208ae8c == line) {
+            lineBits &= ~2;
         }
-        if (h & 1) {
-            if (v.y <= y1 + 0x1000) {
-                if (b == 0 || v.y < y1) {
-                    p = 1;
+        if (lineBits & 1) {
+            if (wrappedPosition.y <= lineHeight + 0x1000) {
+                if (topResult == 0 || wrappedPosition.y < lineHeight) {
+                    accepted = 1;
                 }
             }
-        } else if (h & 2 && mPositionOnly == 0) {
-            if (v.y <= y1) {
-                if (mOwner->mPrevPos.y >= a->mUnk_40) {
-                    p = 1;
+        } else if (lineBits & 2 && mPositionOnly == 0) {
+            if (wrappedPosition.y <= lineHeight) {
+                if (mOwner->mPrevPos.y >= line->mUnk_40) {
+                    accepted = 1;
                 }
             }
         } else {
-            if (h & 8) {
-                c &= ~1;
-            } else if (h & 4) {
-                if (a->mUnk_48 > mOwner->mVelocity.y) {
-                    c &= ~1;
+            if (lineBits & 8) {
+                lineFlags &= ~1;
+            } else if (lineBits & 4) {
+                if (line->mUnk_48 > mOwner->mVelocity.y) {
+                    lineFlags &= ~1;
                 }
             }
-            if (!(c & 1)) {
-                if (v.y <= y1 + 0x1000 && v.y >= y1 - g) {
-                    if (b == 0 || v.y < y1) {
-                        p = 1;
+            if (!(lineFlags & 1)) {
+                if (wrappedPosition.y <= lineHeight + 0x1000 && wrappedPosition.y >= lineHeight - depthLimit) {
+                    if (topResult == 0 || wrappedPosition.y < lineHeight) {
+                        accepted = 1;
                     }
                 }
             }
         }
-        if (p != 0) {
-            mAngle = a->mUnk_4c;
-            mUnk_28 = ComputeLength(l);
-            if (e != 0) {
-                mUnk_28 -= 0x8000;
+        if (accepted != 0) {
+            mAngle = line->mUnk_4c;
+            mLineDistance = ComputeLength(offsetFromLeft);
+            if (extendEnds != 0) {
+                mLineDistance -= 0x8000;
             }
-            m->y = y1;
+            position->y = lineHeight;
             return 1;
         }
     }
     return 0;
 }
 
-s32 UnkStruct_0201d9b8::func_0201cd7c(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e) {
-    Vector *m;
-    u16 h;
-    s16 q;
-    s32 p;
-    s32 g;
-    s32 x1;
-    s32 x0;
-    s32 y1;
-    s32 v1;
-    s32 v2;
-    s32 i;
-    s32 n;
-    s32 t;
-    m = mPosition;
-    h = a->mUnk_4e;
-    if (h & 0x200) {
-        t = mOwner->mGroup == 1;
-        if (t == 0) {
+s32 LineAttachment::TrySnapToRotatedLine(Unk0201cd7c *line, s32 topResult, u32 lineFlags, s32 wrapOffset,
+                                         s32 extendEnds) {
+    Vector *position;
+    u16 lineBits;
+    s16 lineAngle;
+    s32 accepted;
+    s32 depthLimit;
+    s32 leftEnd;
+    s32 rightEnd;
+    s32 leftHeight;
+    s32 endShiftVertical;
+    s32 endShiftHorizontal;
+    s32 sineIndex;
+    s32 negatedAngle;
+    s32 isPlayerGroup;
+    position = mPosition;
+    lineBits = line->mUnk_4e;
+    if (lineBits & 0x200) {
+        isPlayerGroup = mOwner->mGroup == 1;
+        if (isPlayerGroup == 0) {
             return 0;
         }
     }
-    Vector v = *m;
-    v.x &= data_02085aa4;
-    x1 = d + a->mUnk_24;
-    x0 = d + a->mUnk_18;
-    g = 0x8000;
-    y1 = a->mUnk_28;
-    if (h & 0x2000) {
-        g = 0x10000;
+    Vector wrappedPosition = *position;
+    wrappedPosition.x &= data_02085aa4;
+    leftEnd = wrapOffset + line->mUnk_24;
+    rightEnd = wrapOffset + line->mUnk_18;
+    depthLimit = 0x8000;
+    leftHeight = line->mUnk_28;
+    if (lineBits & 0x2000) {
+        depthLimit = 0x10000;
     }
-    q = a->mUnk_4c;
-    if (e != 0) {
-        i = (u16) q >> 4;
-        v2 = data_02080304[i * 2 + 1];
-        v1 = data_02080304[i * 2];
-        v2 = (s32) ((s64) v2 * 0x8000 + 0x800 >> 12);
-        v1 = (s32) ((s64) v1 * 0x8000 + 0x800 >> 12);
-        if (!(h & 0x800)) {
-            x1 -= v2;
-            y1 -= v1;
+    lineAngle = line->mUnk_4c;
+    if (extendEnds != 0) {
+        sineIndex = (u16) lineAngle >> 4;
+        endShiftHorizontal = data_02080304[sineIndex * 2 + 1];
+        endShiftVertical = data_02080304[sineIndex * 2];
+        endShiftHorizontal = (s32) ((s64) endShiftHorizontal * 0x8000 + 0x800 >> 12);
+        endShiftVertical = (s32) ((s64) endShiftVertical * 0x8000 + 0x800 >> 12);
+        if (!(lineBits & 0x800)) {
+            leftEnd -= endShiftHorizontal;
+            leftHeight -= endShiftVertical;
         } else {
-            e = 0;
+            extendEnds = 0;
         }
-        if (!(h & 0x400)) {
-            x0 += v2;
+        if (!(lineBits & 0x400)) {
+            rightEnd += endShiftHorizontal;
         }
     }
-    n = -q;
-    PlaneVector l0 = func_0200b2ac(x0 - x1, a->mUnk_1c - y1, n);
-    PlaneVector l1 = func_0200b2ac(v.x - x1, v.y - y1, n);
-    if ((mUnk_30 == a->mUnk_53 || mUnk_30 == 0xff || a->mUnk_53 == 0xff) && mOwner != a->mUnk_04 && l1.mX >= 0 &&
-        l1.mX < l0.mX) {
-        p = 0;
-        if (data_0208ae8c == a) {
-            h &= ~2;
+    negatedAngle = -lineAngle;
+    PlaneVector rotatedSpan = func_0200b2ac(rightEnd - leftEnd, line->mUnk_1c - leftHeight, negatedAngle);
+    PlaneVector rotatedPosition =
+        func_0200b2ac(wrappedPosition.x - leftEnd, wrappedPosition.y - leftHeight, negatedAngle);
+    if ((mLayer == line->mUnk_53 || mLayer == 0xff || line->mUnk_53 == 0xff) && mOwner != line->mUnk_04 &&
+        rotatedPosition.mX >= 0 && rotatedPosition.mX < rotatedSpan.mX) {
+        accepted = 0;
+        if (data_0208ae8c == line) {
+            lineBits &= ~2;
         }
-        if (h & 1) {
-            if (l1.mY <= 0x1000) {
-                if (b == 0 || l1.mY < 0) {
-                    p = 1;
+        if (lineBits & 1) {
+            if (rotatedPosition.mY <= 0x1000) {
+                if (topResult == 0 || rotatedPosition.mY < 0) {
+                    accepted = 1;
                 }
             }
-        } else if (h & 2 && mPositionOnly == 0) {
-            if (l1.mY <= 0) {
-                if (mOwner->mPrevPos.y >= a->mUnk_40) {
-                    p = 1;
+        } else if (lineBits & 2 && mPositionOnly == 0) {
+            if (rotatedPosition.mY <= 0) {
+                if (mOwner->mPrevPos.y >= line->mUnk_40) {
+                    accepted = 1;
                 }
             }
         } else {
-            if (h & 8) {
-                c &= ~1;
-            } else if (h & 4) {
-                if (a->mUnk_48 > mOwner->mVelocity.y) {
-                    c &= ~1;
+            if (lineBits & 8) {
+                lineFlags &= ~1;
+            } else if (lineBits & 4) {
+                if (line->mUnk_48 > mOwner->mVelocity.y) {
+                    lineFlags &= ~1;
                 }
             }
-            if (c & 1) {
-                PlaneVector l2 = func_0200b2ac(mOwner->mPrevPos.x - x1, mOwner->mPrevPos.y - y1, n);
-                if (l2.mY > -0x1000) {
-                    c &= ~1;
+            if (lineFlags & 1) {
+                PlaneVector rotatedPrevPosition =
+                    func_0200b2ac(mOwner->mPrevPos.x - leftEnd, mOwner->mPrevPos.y - leftHeight, negatedAngle);
+                if (rotatedPrevPosition.mY > -0x1000) {
+                    lineFlags &= ~1;
                 }
             }
-            if (!(c & 1)) {
-                if (l1.mY <= 0x1000 && l1.mY >= -g) {
-                    if (b == 0 || l1.mY < 0) {
-                        p = 1;
+            if (!(lineFlags & 1)) {
+                if (rotatedPosition.mY <= 0x1000 && rotatedPosition.mY >= -depthLimit) {
+                    if (topResult == 0 || rotatedPosition.mY < 0) {
+                        accepted = 1;
                     }
                 }
             }
         }
-        if (p != 0) {
-            mAngle = a->mUnk_4c;
-            mUnk_28 = l1.mX;
-            if (e != 0) {
-                mUnk_28 -= 0x8000;
+        if (accepted != 0) {
+            mAngle = line->mUnk_4c;
+            mLineDistance = rotatedPosition.mX;
+            if (extendEnds != 0) {
+                mLineDistance -= 0x8000;
             }
-            i = (u16) q >> 4;
-            m->x = x1 + (s32) ((s64) mUnk_28 * data_02080304[i * 2 + 1] + 0x800 >> 12);
-            m->y = y1 + (s32) ((s64) mUnk_28 * data_02080304[i * 2] + 0x800 >> 12);
+            sineIndex = (u16) lineAngle >> 4;
+            position->x = leftEnd + (s32) ((s64) mLineDistance * data_02080304[sineIndex * 2 + 1] + 0x800 >> 12);
+            position->y = leftHeight + (s32) ((s64) mLineDistance * data_02080304[sineIndex * 2] + 0x800 >> 12);
             return 1;
         }
     }
@@ -425,67 +429,71 @@ Unk0201cd7c *data_0208ae8c;
 UnkStruct_0201c0f4 *gListHead;
 Unk0201d174Fn gHandler;
 
-Unk0201d174Fn gHandlers[3] = {(Unk0201d174Fn) &UnkStruct_0201d9b8::func_0201d624,
-                              (Unk0201d174Fn) &UnkStruct_0201d9b8::func_0201d49c,
-                              (Unk0201d174Fn) &UnkStruct_0201d9b8::func_0201d49c};
+Unk0201d174Fn gHandlers[3] = {(Unk0201d174Fn) &LineAttachment::TrySnapToLineByKind,
+                              (Unk0201d174Fn) &LineAttachment::TrySnapToLineByKindWithWrap,
+                              (Unk0201d174Fn) &LineAttachment::TrySnapToLineByKindWithWrap};
 
 Unk0208aebc data_0208aebc = {
     {
-        {(Unk0201d49cFn) &UnkStruct_0201d9b8::func_0201d174, (Unk0201d49cFn) &UnkStruct_0201d9b8::func_0201d174},
-        {(Unk0201d49cFn) &UnkStruct_0201d9b8::func_0201cd7c, (Unk0201d49cFn) &UnkStruct_0201d9b8::func_0201d174},
-        {(Unk0201d49cFn) &UnkStruct_0201d9b8::func_0201d174, (Unk0201d49cFn) &UnkStruct_0201d9b8::func_0201d174},
-        {(Unk0201d49cFn) &UnkStruct_0201d9b8::func_0201cd7c, (Unk0201d49cFn) &UnkStruct_0201d9b8::func_0201d174},
+        {(Unk0201d49cFn) &LineAttachment::TrySnapToSlopedLine, (Unk0201d49cFn) &LineAttachment::TrySnapToSlopedLine},
+        {(Unk0201d49cFn) &LineAttachment::TrySnapToRotatedLine, (Unk0201d49cFn) &LineAttachment::TrySnapToSlopedLine},
+        {(Unk0201d49cFn) &LineAttachment::TrySnapToSlopedLine, (Unk0201d49cFn) &LineAttachment::TrySnapToSlopedLine},
+        {(Unk0201d49cFn) &LineAttachment::TrySnapToRotatedLine, (Unk0201d49cFn) &LineAttachment::TrySnapToSlopedLine},
     },
-    {(Unk0201c1e4Fn) &UnkStruct_0201d9b8::func_0201cad8, (Unk0201c1e4Fn) &UnkStruct_0201d9b8::func_0201cad8,
-     (Unk0201c1e4Fn) &UnkStruct_0201d9b8::func_0201c73c, (Unk0201c1e4Fn) &UnkStruct_0201d9b8::func_0201c73c,
-     (Unk0201c1e4Fn) &UnkStruct_0201d9b8::func_0201c39c, (Unk0201c1e4Fn) &UnkStruct_0201d9b8::func_0201c39c,
-     (Unk0201c1e4Fn) &UnkStruct_0201d9b8::func_0201c254},
+    {(Unk0201c1e4Fn) &LineAttachment::TrySnapToThreePartLine, (Unk0201c1e4Fn) &LineAttachment::TrySnapToThreePartLine,
+     (Unk0201c1e4Fn) &LineAttachment::TrySnapToCircleUpperHalf,
+     (Unk0201c1e4Fn) &LineAttachment::TrySnapToCircleUpperHalf,
+     (Unk0201c1e4Fn) &LineAttachment::TrySnapToCircleLowerHalf,
+     (Unk0201c1e4Fn) &LineAttachment::TrySnapToCircleLowerHalf,
+     (Unk0201c1e4Fn) &LineAttachment::TrySnapToFlatLineWithBounds},
 };
 
 inline Vector::Vector() {}
 
-BOOL UnkStruct_0201d9b8::func_0201cad8(Unk0201c1e4B *a, s32 b, u32 c) {
-    if (c & 2) {
+BOOL LineAttachment::TrySnapToThreePartLine(Unk0201c1e4B *line, s32 topResult, u32 lineFlags) {
+    if (lineFlags & 2) {
         return 0;
     }
-    Vector *s = mPosition;
-    UnkStruct_020030d8 v1;
-    UnkStruct_020030d8 v2;
-    Vector v = *s;
-    s32 z;
+    Vector *position = mPosition;
+    UnkStruct_020030d8 offsetFromPart;
+    UnkStruct_020030d8 partSpan;
+    Vector wrappedPosition = *position;
+    s32 lineHeight;
 
-    v.x &= data_02085aa4;
-    if (mUnk_30 == a->mUnk_53 || mUnk_30 == 0xff || a->mUnk_53 == 0xff) {
-        if ((c & 1) == 0 && mOwner != a->mUnk_04 && v.x > a->mUnk_24 && v.x < a->mUnk_18) {
-            if (v.x < a->mUnk_74) {
-                v1.mX = v.x - a->mUnk_24;
-                v2.mX = a->mUnk_74 - a->mUnk_24;
-                v2.mY = a->mUnk_78 - a->mUnk_28;
-                v1.mY = FX_Div((s32) (((s64) v1.mX * v2.mY + 0x800) >> 12), v2.mX);
-                z = v1.mY + a->mUnk_28;
-            } else if (v.x < a->mUnk_80) {
-                v1.mX = v.x - a->mUnk_74;
-                v2.mX = a->mUnk_80 - a->mUnk_74;
-                v2.mY = a->mUnk_84 - a->mUnk_78;
-                v1.mY = FX_Div((s32) (((s64) v1.mX * v2.mY + 0x800) >> 12), v2.mX);
-                z = v1.mY + a->mUnk_78;
+    wrappedPosition.x &= data_02085aa4;
+    if (mLayer == line->mUnk_53 || mLayer == 0xff || line->mUnk_53 == 0xff) {
+        if ((lineFlags & 1) == 0 && mOwner != line->mUnk_04 && wrappedPosition.x > line->mUnk_24 &&
+            wrappedPosition.x < line->mUnk_18) {
+            if (wrappedPosition.x < line->mUnk_74) {
+                offsetFromPart.mX = wrappedPosition.x - line->mUnk_24;
+                partSpan.mX = line->mUnk_74 - line->mUnk_24;
+                partSpan.mY = line->mUnk_78 - line->mUnk_28;
+                offsetFromPart.mY = FX_Div((s32) (((s64) offsetFromPart.mX * partSpan.mY + 0x800) >> 12), partSpan.mX);
+                lineHeight = offsetFromPart.mY + line->mUnk_28;
+            } else if (wrappedPosition.x < line->mUnk_80) {
+                offsetFromPart.mX = wrappedPosition.x - line->mUnk_74;
+                partSpan.mX = line->mUnk_80 - line->mUnk_74;
+                partSpan.mY = line->mUnk_84 - line->mUnk_78;
+                offsetFromPart.mY = FX_Div((s32) (((s64) offsetFromPart.mX * partSpan.mY + 0x800) >> 12), partSpan.mX);
+                lineHeight = offsetFromPart.mY + line->mUnk_78;
             } else {
-                v1.mX = v.x - a->mUnk_80;
-                v2.mX = a->mUnk_18 - a->mUnk_80;
-                v2.mY = a->mUnk_1c - a->mUnk_84;
-                v1.mY = FX_Div((s32) (((s64) v1.mX * v2.mY + 0x800) >> 12), v2.mX);
-                z = v1.mY + a->mUnk_84;
+                offsetFromPart.mX = wrappedPosition.x - line->mUnk_80;
+                partSpan.mX = line->mUnk_18 - line->mUnk_80;
+                partSpan.mY = line->mUnk_1c - line->mUnk_84;
+                offsetFromPart.mY = FX_Div((s32) (((s64) offsetFromPart.mX * partSpan.mY + 0x800) >> 12), partSpan.mX);
+                lineHeight = offsetFromPart.mY + line->mUnk_84;
             }
-            if (v.y <= z + 0x1000 && v.y >= z - 0x8000 && (b == 0 || v.y < z)) {
-                s->y = z;
-                mAngle = a->mUnk_4c;
-                mUnk_28 = v.x - a->mUnk_24;
-                if (mUnk_28 < 0x8000) {
-                    mUnk_28 = 0x8000;
-                    s->x = a->mUnk_24 + 0x8000;
-                } else if (mUnk_28 > a->mUnk_18 - a->mUnk_24 - 0x8000) {
-                    mUnk_28 = a->mUnk_18 - a->mUnk_24 - 0x8000;
-                    s->x = a->mUnk_18 - 0x8000;
+            if (wrappedPosition.y <= lineHeight + 0x1000 && wrappedPosition.y >= lineHeight - 0x8000 &&
+                (topResult == 0 || wrappedPosition.y < lineHeight)) {
+                position->y = lineHeight;
+                mAngle = line->mUnk_4c;
+                mLineDistance = wrappedPosition.x - line->mUnk_24;
+                if (mLineDistance < 0x8000) {
+                    mLineDistance = 0x8000;
+                    position->x = line->mUnk_24 + 0x8000;
+                } else if (mLineDistance > line->mUnk_18 - line->mUnk_24 - 0x8000) {
+                    mLineDistance = line->mUnk_18 - line->mUnk_24 - 0x8000;
+                    position->x = line->mUnk_18 - 0x8000;
                 }
                 return 1;
             }
@@ -498,76 +506,77 @@ static inline BOOL func_0201c39c_inline(u8 a) {
     return a == 1;
 }
 
-BOOL UnkStruct_0201d9b8::func_0201c73c(Unk0201c1e4B *a) {
-    Vector *s = mPosition;
-    u16 f = a->mUnk_4e;
-    s32 d;
-    s32 r;
-    s32 t;
-    s32 v1;
-    s32 i;
-    s32 p;
-    s32 q;
+BOOL LineAttachment::TrySnapToCircleUpperHalf(Unk0201c1e4B *line) {
+    Vector *position = mPosition;
+    u16 lineBits = line->mUnk_4e;
+    s32 distanceFromCenter;
+    s32 radius;
+    s32 heightOffset;
+    s32 angleFromCenter;
+    s32 sineIndex;
+    s32 circleOffsetHorizontal;
+    s32 circleOffsetVertical;
 
-    if (f & 0x200) {
+    if (lineBits & 0x200) {
         if (!func_0201c39c_inline(mOwner->mGroup)) {
             return 0;
         }
     }
-    Vector v = *s;
-    v.x &= data_02085aa4;
-    if (mUnk_30 == a->mUnk_53 || mUnk_30 == 0xff || a->mUnk_53 == 0xff) {
-        if (mOwner != a->mUnk_04) {
-            UnkStruct_020030d8 w;
-            w.mX = s->x;
-            w.mY = s->y;
-            Unk0201c1e4A *k = &a->mUnk_68;
-            w.mX -= k->mUnk_00;
-            w.mY -= k->mUnk_04;
-            d = ComputeLength(w);
-            r = a->mUnk_7c;
-            if (f & 1) {
-                if (d <= r && w.mY >= 0) {
-                    s64 m = (s64) r * r;
-                    m -= (s64) w.mX * w.mX;
-                    t = ComputeSquareRoot(m);
-                    if (s->y <= t + a->mUnk_68.mUnk_04 && data_0208ae98 < t + a->mUnk_68.mUnk_04) {
-                        mUnk_1c.mX = w.mX;
-                        mUnk_1c.mY = t;
-                        s->y = t + a->mUnk_68.mUnk_04;
-                        data_0208ae98 = s->y;
-                        func_0201d6f4((s16) (func_02043b6c(t, w.mX) - 0x4000), f);
+    Vector wrappedPosition = *position;
+    wrappedPosition.x &= data_02085aa4;
+    if (mLayer == line->mUnk_53 || mLayer == 0xff || line->mUnk_53 == 0xff) {
+        if (mOwner != line->mUnk_04) {
+            UnkStruct_020030d8 offsetFromCenter;
+            offsetFromCenter.mX = position->x;
+            offsetFromCenter.mY = position->y;
+            Unk0201c1e4A *center = &line->mUnk_68;
+            offsetFromCenter.mX -= center->mUnk_00;
+            offsetFromCenter.mY -= center->mUnk_04;
+            distanceFromCenter = ComputeLength(offsetFromCenter);
+            radius = line->mUnk_7c;
+            if (lineBits & 1) {
+                if (distanceFromCenter <= radius && offsetFromCenter.mY >= 0) {
+                    s64 squaredHeight = (s64) radius * radius;
+                    squaredHeight -= (s64) offsetFromCenter.mX * offsetFromCenter.mX;
+                    heightOffset = ComputeSquareRoot(squaredHeight);
+                    if (position->y <= heightOffset + line->mUnk_68.mUnk_04 &&
+                        data_0208ae98 < heightOffset + line->mUnk_68.mUnk_04) {
+                        mCenterOffset.mX = offsetFromCenter.mX;
+                        mCenterOffset.mY = heightOffset;
+                        position->y = heightOffset + line->mUnk_68.mUnk_04;
+                        data_0208ae98 = position->y;
+                        RefreshAngle((s16) (func_02043b6c(heightOffset, offsetFromCenter.mX) - 0x4000), lineBits);
                         return 1;
                     }
                 }
-            } else if (d <= r + 0x1000 && d > r - 0x8000) {
-                v1 = func_02043b6c(w.mY, w.mX);
-                if (v1 >= 0 && (u16) (v1 - (a->mUnk_4c - a->mUnk_80)) < a->mUnk_84) {
-                    if (data_0208ae8c == a) {
-                        s64 m = (s64) r * r;
-                        m -= (s64) w.mX * w.mX;
-                        t = ComputeSquareRoot(m);
-                        if (data_0208ae98 >= t + a->mUnk_68.mUnk_04) {
+            } else if (distanceFromCenter <= radius + 0x1000 && distanceFromCenter > radius - 0x8000) {
+                angleFromCenter = func_02043b6c(offsetFromCenter.mY, offsetFromCenter.mX);
+                if (angleFromCenter >= 0 && (u16) (angleFromCenter - (line->mUnk_4c - line->mUnk_80)) < line->mUnk_84) {
+                    if (data_0208ae8c == line) {
+                        s64 squaredHeight = (s64) radius * radius;
+                        squaredHeight -= (s64) offsetFromCenter.mX * offsetFromCenter.mX;
+                        heightOffset = ComputeSquareRoot(squaredHeight);
+                        if (data_0208ae98 >= heightOffset + line->mUnk_68.mUnk_04) {
                             return 0;
                         }
-                        mUnk_1c.mX = w.mX;
-                        mUnk_1c.mY = t;
-                        s->y = t + a->mUnk_68.mUnk_04;
-                        data_0208ae98 = s->y;
-                        func_0201d6f4((s16) (func_02043b6c(t, w.mX) - 0x4000), f);
+                        mCenterOffset.mX = offsetFromCenter.mX;
+                        mCenterOffset.mY = heightOffset;
+                        position->y = heightOffset + line->mUnk_68.mUnk_04;
+                        data_0208ae98 = position->y;
+                        RefreshAngle((s16) (func_02043b6c(heightOffset, offsetFromCenter.mX) - 0x4000), lineBits);
                     } else {
-                        i = ((u16) v1 >> 4) << 1;
-                        p = (s32) (((s64) r * data_02080304[i + 1] + 0x800) >> 12);
-                        q = (s32) (((s64) r * data_02080304[i] + 0x800) >> 12);
-                        if (data_0208ae98 >= q + a->mUnk_68.mUnk_04) {
+                        sineIndex = ((u16) angleFromCenter >> 4) << 1;
+                        circleOffsetHorizontal = (s32) (((s64) radius * data_02080304[sineIndex + 1] + 0x800) >> 12);
+                        circleOffsetVertical = (s32) (((s64) radius * data_02080304[sineIndex] + 0x800) >> 12);
+                        if (data_0208ae98 >= circleOffsetVertical + line->mUnk_68.mUnk_04) {
                             return 0;
                         }
-                        mUnk_1c.mX = p;
-                        mUnk_1c.mY = q;
-                        s->x = p + a->mUnk_68.mUnk_00;
-                        s->y = q + a->mUnk_68.mUnk_04;
-                        data_0208ae98 = s->y;
-                        func_0201d6f4((s16) (v1 - 0x4000), f);
+                        mCenterOffset.mX = circleOffsetHorizontal;
+                        mCenterOffset.mY = circleOffsetVertical;
+                        position->x = circleOffsetHorizontal + line->mUnk_68.mUnk_00;
+                        position->y = circleOffsetVertical + line->mUnk_68.mUnk_04;
+                        data_0208ae98 = position->y;
+                        RefreshAngle((s16) (angleFromCenter - 0x4000), lineBits);
                     }
                     return 1;
                 }
@@ -577,75 +586,76 @@ BOOL UnkStruct_0201d9b8::func_0201c73c(Unk0201c1e4B *a) {
     return 0;
 }
 
-BOOL UnkStruct_0201d9b8::func_0201c39c(Unk0201c1e4B *a) {
-    Vector *s = mPosition;
-    u16 f = a->mUnk_4e;
-    s32 d;
-    s32 r;
-    s32 t;
-    s32 v1;
-    s32 i;
-    s32 p;
-    s32 q;
+BOOL LineAttachment::TrySnapToCircleLowerHalf(Unk0201c1e4B *line) {
+    Vector *position = mPosition;
+    u16 lineBits = line->mUnk_4e;
+    s32 distanceFromCenter;
+    s32 radius;
+    s32 heightOffset;
+    s32 angleFromCenter;
+    s32 sineIndex;
+    s32 circleOffsetHorizontal;
+    s32 circleOffsetVertical;
 
-    if (f & 0x200) {
+    if (lineBits & 0x200) {
         if (!func_0201c39c_inline(mOwner->mGroup)) {
             return 0;
         }
     }
-    Vector v = *s;
-    v.x &= data_02085aa4;
-    if (mUnk_30 == a->mUnk_53 || mUnk_30 == 0xff || a->mUnk_53 == 0xff) {
-        if (mOwner != a->mUnk_04) {
-            UnkStruct_020030d8 w;
-            w.mX = s->x;
-            w.mY = s->y;
-            Unk0201c1e4A *k = &a->mUnk_68;
-            w.mX -= k->mUnk_00;
-            w.mY -= k->mUnk_04;
-            d = ComputeLength(w);
-            r = a->mUnk_7c;
-            if (f & 1) {
-                if (d >= r) {
-                    s64 m = (s64) r * r;
-                    m -= (s64) w.mX * w.mX;
-                    t = -ComputeSquareRoot(m);
-                    if (s->y <= t + a->mUnk_68.mUnk_04 && data_0208ae98 < t + a->mUnk_68.mUnk_04) {
-                        mUnk_1c.mX = w.mX;
-                        mUnk_1c.mY = t;
-                        s->y = t + a->mUnk_68.mUnk_04;
-                        data_0208ae98 = s->y;
-                        func_0201d6f4((s16) (func_02043b6c(t, w.mX) + 0x4000), f);
+    Vector wrappedPosition = *position;
+    wrappedPosition.x &= data_02085aa4;
+    if (mLayer == line->mUnk_53 || mLayer == 0xff || line->mUnk_53 == 0xff) {
+        if (mOwner != line->mUnk_04) {
+            UnkStruct_020030d8 offsetFromCenter;
+            offsetFromCenter.mX = position->x;
+            offsetFromCenter.mY = position->y;
+            Unk0201c1e4A *center = &line->mUnk_68;
+            offsetFromCenter.mX -= center->mUnk_00;
+            offsetFromCenter.mY -= center->mUnk_04;
+            distanceFromCenter = ComputeLength(offsetFromCenter);
+            radius = line->mUnk_7c;
+            if (lineBits & 1) {
+                if (distanceFromCenter >= radius) {
+                    s64 squaredHeight = (s64) radius * radius;
+                    squaredHeight -= (s64) offsetFromCenter.mX * offsetFromCenter.mX;
+                    heightOffset = -ComputeSquareRoot(squaredHeight);
+                    if (position->y <= heightOffset + line->mUnk_68.mUnk_04 &&
+                        data_0208ae98 < heightOffset + line->mUnk_68.mUnk_04) {
+                        mCenterOffset.mX = offsetFromCenter.mX;
+                        mCenterOffset.mY = heightOffset;
+                        position->y = heightOffset + line->mUnk_68.mUnk_04;
+                        data_0208ae98 = position->y;
+                        RefreshAngle((s16) (func_02043b6c(heightOffset, offsetFromCenter.mX) + 0x4000), lineBits);
                     }
                 }
-            } else if (d >= r - 0x1000 && d < r + 0x8000) {
-                v1 = func_02043b6c(w.mY, w.mX);
-                if (v1 < 0 && (u16) (v1 - (a->mUnk_4c - a->mUnk_80)) < a->mUnk_84) {
-                    if (data_0208ae8c != a || v1 > -0x1000 || v1 < -0x7000) {
-                        i = ((u16) v1 >> 4) << 1;
-                        p = (s32) (((s64) r * data_02080304[i + 1] + 0x800) >> 12);
-                        q = (s32) (((s64) r * data_02080304[i] + 0x800) >> 12);
-                        if (data_0208ae98 >= q + a->mUnk_68.mUnk_04) {
+            } else if (distanceFromCenter >= radius - 0x1000 && distanceFromCenter < radius + 0x8000) {
+                angleFromCenter = func_02043b6c(offsetFromCenter.mY, offsetFromCenter.mX);
+                if (angleFromCenter < 0 && (u16) (angleFromCenter - (line->mUnk_4c - line->mUnk_80)) < line->mUnk_84) {
+                    if (data_0208ae8c != line || angleFromCenter > -0x1000 || angleFromCenter < -0x7000) {
+                        sineIndex = ((u16) angleFromCenter >> 4) << 1;
+                        circleOffsetHorizontal = (s32) (((s64) radius * data_02080304[sineIndex + 1] + 0x800) >> 12);
+                        circleOffsetVertical = (s32) (((s64) radius * data_02080304[sineIndex] + 0x800) >> 12);
+                        if (data_0208ae98 >= circleOffsetVertical + line->mUnk_68.mUnk_04) {
                             return 0;
                         }
-                        mUnk_1c.mX = p;
-                        mUnk_1c.mY = q;
-                        s->x = p + a->mUnk_68.mUnk_00;
-                        s->y = q + a->mUnk_68.mUnk_04;
-                        data_0208ae98 = s->y;
-                        func_0201d6f4((s16) (v1 + 0x4000), f);
+                        mCenterOffset.mX = circleOffsetHorizontal;
+                        mCenterOffset.mY = circleOffsetVertical;
+                        position->x = circleOffsetHorizontal + line->mUnk_68.mUnk_00;
+                        position->y = circleOffsetVertical + line->mUnk_68.mUnk_04;
+                        data_0208ae98 = position->y;
+                        RefreshAngle((s16) (angleFromCenter + 0x4000), lineBits);
                     } else {
-                        s64 m = (s64) r * r;
-                        m -= (s64) w.mX * w.mX;
-                        t = -ComputeSquareRoot(m);
-                        if (data_0208ae98 >= t + a->mUnk_68.mUnk_04) {
+                        s64 squaredHeight = (s64) radius * radius;
+                        squaredHeight -= (s64) offsetFromCenter.mX * offsetFromCenter.mX;
+                        heightOffset = -ComputeSquareRoot(squaredHeight);
+                        if (data_0208ae98 >= heightOffset + line->mUnk_68.mUnk_04) {
                             return 0;
                         }
-                        mUnk_1c.mX = w.mX;
-                        mUnk_1c.mY = t;
-                        s->y = t + a->mUnk_68.mUnk_04;
-                        data_0208ae98 = s->y;
-                        func_0201d6f4((s16) (func_02043b6c(t, w.mX) + 0x4000), f);
+                        mCenterOffset.mX = offsetFromCenter.mX;
+                        mCenterOffset.mY = heightOffset;
+                        position->y = heightOffset + line->mUnk_68.mUnk_04;
+                        data_0208ae98 = position->y;
+                        RefreshAngle((s16) (func_02043b6c(heightOffset, offsetFromCenter.mX) + 0x4000), lineBits);
                     }
                     return 1;
                 }
@@ -655,31 +665,33 @@ BOOL UnkStruct_0201d9b8::func_0201c39c(Unk0201c1e4B *a) {
     return 0;
 }
 
-BOOL UnkStruct_0201d9b8::func_0201c254(Unk0201c1e4B *a, s32 b, s32 c, s32 d) {
-    Vector v;
-    Vector *s;
-    s32 y;
-    s32 e;
-    s32 f;
+BOOL LineAttachment::TrySnapToFlatLineWithBounds(Unk0201c1e4B *line, s32 topResult, s32 c, s32 wrapOffset) {
+    Vector bounds;
+    Vector *position;
+    s32 lineHeight;
+    s32 leftEnd;
+    s32 rightEnd;
 
-    if (mUnk_18 == 0) {
+    if (mTileContact == 0) {
         return 0;
     }
-    if (TryGetTopBounds(mUnk_18, &v) == 0) {
+    if (TryGetTopBounds(mTileContact, &bounds) == 0) {
         return 0;
     }
-    s = mPosition;
-    Vector o(*s);
-    o.x &= data_02085aa4;
-    e = d + a->mUnk_24;
-    f = d + a->mUnk_18;
-    if (mUnk_30 == a->mUnk_53 || mUnk_30 == 0xff || a->mUnk_53 == 0xff) {
-        if (mOwner != a->mUnk_04 && o.x + v.y > e && o.x + v.x < f) {
-            y = a->mUnk_28 - v.z;
-            if (o.y <= y + 0x1000 && o.y >= y - 0x8000 && (b == 0 || o.y < y)) {
-                s->y = y;
+    position = mPosition;
+    Vector wrappedPosition(*position);
+    wrappedPosition.x &= data_02085aa4;
+    leftEnd = wrapOffset + line->mUnk_24;
+    rightEnd = wrapOffset + line->mUnk_18;
+    if (mLayer == line->mUnk_53 || mLayer == 0xff || line->mUnk_53 == 0xff) {
+        if (mOwner != line->mUnk_04 && wrappedPosition.x + bounds.y > leftEnd &&
+            wrappedPosition.x + bounds.x < rightEnd) {
+            lineHeight = line->mUnk_28 - bounds.z;
+            if (wrappedPosition.y <= lineHeight + 0x1000 && wrappedPosition.y >= lineHeight - 0x8000 &&
+                (topResult == 0 || wrappedPosition.y < lineHeight)) {
+                position->y = lineHeight;
                 mAngle = 0;
-                mUnk_28 = o.x - e;
+                mLineDistance = wrappedPosition.x - leftEnd;
                 return 1;
             }
         }
@@ -687,28 +699,28 @@ BOOL UnkStruct_0201d9b8::func_0201c254(Unk0201c1e4B *a, s32 b, s32 c, s32 d) {
     return 0;
 }
 
-BOOL UnkStruct_0201d9b8::func_0201c204(s32 a, s32 b) {
-    s32 v;
-    s32 m;
+BOOL LineAttachment::IsWithinDistanceOfLineEnd(s32 maxDistance, s32 fromStart) {
+    s32 distance;
+    s32 blockingBit;
 
-    if (mUnk_10 != 0) {
-        if (b != 0) {
-            v = mUnk_28;
-            m = 0x100;
+    if (mLine != 0) {
+        if (fromStart != 0) {
+            distance = mLineDistance;
+            blockingBit = 0x100;
         } else {
-            v = mUnk_10->mUnk_44 - mUnk_28;
-            m = 0x80;
+            distance = mLine->mUnk_44 - mLineDistance;
+            blockingBit = 0x80;
         }
-        if ((u16) (mUnk_10->mUnk_4e & m) == 0 && v <= a) {
+        if ((u16) (mLine->mUnk_4e & blockingBit) == 0 && distance <= maxDistance) {
             return 1;
         }
     }
     return 0;
 }
 
-u16 UnkStruct_0201d9b8::func_0201c1e4(u16 a) {
-    if (mUnk_10 != 0) {
-        return mUnk_10->mUnk_4e & a;
+u16 LineAttachment::GetLineBits(u16 mask) {
+    if (mLine != 0) {
+        return mLine->mUnk_4e & mask;
     }
     return 0;
 }
@@ -781,10 +793,10 @@ void UnkStruct_0201c0f4::CarryRidersAlongLine() {
         return;
     }
     do {
-        if (!(u8) (n->mUnk_32 & 4)) {
-            o = n->mUnk_08;
+        if (!(u8) (n->mAttachFlags & 4)) {
+            o = n->mPosition;
             if (mUnk_51 == 1) {
-                if (!(u8) (n->mUnk_32 & 8)) {
+                if (!(u8) (n->mAttachFlags & 8)) {
                     o->mUnk_04 += d.x;
                 }
                 if (!(mUnk_4e & 0x40)) {
@@ -794,9 +806,9 @@ void UnkStruct_0201c0f4::CarryRidersAlongLine() {
                 s32 x;
                 s32 y;
 
-                x = (s32) (((s64) n->mUnk_28 * c + 0x800) >> 12);
-                y = (s32) (((s64) n->mUnk_28 * s + 0x800) >> 12);
-                if (!(u8) (n->mUnk_32 & 8)) {
+                x = (s32) (((s64) n->mLineDistance * c + 0x800) >> 12);
+                y = (s32) (((s64) n->mLineDistance * s + 0x800) >> 12);
+                if (!(u8) (n->mAttachFlags & 8)) {
                     s32 t = mUnk_20.mX + x;
                     o->mUnk_04 = (o->mUnk_04 & ~data_02085aa4) + (t & data_02085aa4);
                 }
@@ -805,7 +817,7 @@ void UnkStruct_0201c0f4::CarryRidersAlongLine() {
                 }
             }
         }
-        n = n->mUnk_0c;
+        n = n->mNextObject;
     } while (n != 0);
 }
 
@@ -1100,14 +1112,14 @@ void UnkStruct_0201b074::CarryRidersAlongLine() {
         l.mY = mUnk_04->mPos.y - mUnk_04->mPrevPos.y;
         n = mUnk_10;
         while (n != 0) {
-            if ((u8) (n->mUnk_32 & 4) == 0) {
-                q = n->mUnk_08;
+            if ((u8) (n->mAttachFlags & 4) == 0) {
+                q = n->mPosition;
                 q->mUnk_04 = q->mUnk_04 + l.mX;
                 if ((mUnk_4e & 0x40) == 0) {
                     q->mUnk_08 = q->mUnk_08 + l.mY;
                 }
             }
-            n = n->mUnk_0c;
+            n = n->mNextObject;
         }
 
     } else {
@@ -1115,15 +1127,15 @@ void UnkStruct_0201b074::CarryRidersAlongLine() {
         n = mUnk_10;
         if (n != 0) {
             do {
-                if ((u8) (n->mUnk_32 & 4) == 0) {
-                    q = n->mUnk_08;
-                    l = func_0200b2ac(n->mUnk_20, n->mUnk_24, d);
+                if ((u8) (n->mAttachFlags & 4) == 0) {
+                    q = n->mPosition;
+                    l = func_0200b2ac(n->mCenterOffsetX, n->mCenterOffsetY, d);
                     q->mUnk_04 = l.mX + mUnk_64.mX;
                     if ((mUnk_4e & 0x40) == 0) {
                         q->mUnk_08 = l.mY + mUnk_64.mY;
                     }
                 }
-                n = n->mUnk_0c;
+                n = n->mNextObject;
             } while (n != 0);
         }
     }

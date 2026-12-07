@@ -93,7 +93,7 @@ public:
 
     /* 120 */ Collider mCollider;
     /* 1d0 */ TileContact mUnk_1d0;
-    /* 288 */ UnkStruct_0201d9b8 mUnk_288;
+    /* 288 */ LineAttachment mUnk_288;
     /* 2bc */ u8 mUnk_2bc;
     /* 2bd */ u8 mFacing;
     /* 2be */ u8 mContainingRectId;

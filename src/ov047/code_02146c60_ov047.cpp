@@ -238,10 +238,10 @@ void Dossy::func_ov047_02147840() {
     for (i = 0; i < 4; i++) {
         Unk0201b0e8B *v1 = mUnk_678[i]->mUnk_10;
         while (v1 != 0) {
-            if (func_ov047_02147840_inline(v1->mUnk_04)) {
+            if (func_ov047_02147840_inline(v1->mOwner)) {
                 mUnk_708 = 3;
             }
-            v1 = v1->mUnk_0c;
+            v1 = v1->mNextObject;
         }
     }
 }

@@ -222,11 +222,11 @@ void UnkStruct_02181f44::func_ov088_0217dd7c() {
     for (s32 i = 0; i < 2; i++) {
         Unk0201b0e8B *v1 = mUnk_3f4[i].mUnk_10;
         while (v1 != 0) {
-            SlotPlayer *v2 = (SlotPlayer *) v1->mUnk_04;
+            SlotPlayer *v2 = (SlotPlayer *) v1->mOwner;
             if (v2->mGroup == 1) {
                 v2->mMoverPushedSideBits = v2->mMoverPushedSideBits | 1;
             }
-            v1 = v1->mUnk_0c;
+            v1 = v1->mNextObject;
         }
     }
     mUnk_3f4[0].mAngle = mRotation.mAngleZ;

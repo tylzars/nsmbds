@@ -42,11 +42,11 @@ void UnkStruct_0217fa64::AdvanceCurrentFunc(s32 a) {
 BOOL UnkStruct_0217fa64::func_ov089_0217df40() {
     Unk0201b0e8B *v1 = mUnk_430.mUnk_10;
     while (v1 != 0) {
-        SlotPlayer *v2 = (SlotPlayer *) v1->mUnk_04;
+        SlotPlayer *v2 = (SlotPlayer *) v1->mOwner;
         if (v2->mGroup == 1) {
             return TRUE;
         }
-        v1 = v1->mUnk_0c;
+        v1 = v1->mNextObject;
     }
     return FALSE;
 }

@@ -195,7 +195,7 @@ s32 UnkStruct_02184390::func_ov090_02184430(s32 a) {
     for (v1 = 0; v1 < 3; v1++) {
         Unk0201b0e8B *v2 = mUnk_14[v1].mUnk_10;
         while (v2 != 0) {
-            ReactiveObject *v3 = v2->mUnk_04;
+            ReactiveObject *v3 = v2->mOwner;
             if (v3->mGroup == 1) {
                 s32 v4 = v3->mPos.x - a;
                 if (v4 > 0xc000) {
@@ -205,7 +205,7 @@ s32 UnkStruct_02184390::func_ov090_02184430(s32 a) {
                     return 1;
                 }
             }
-            v2 = v2->mUnk_0c;
+            v2 = v2->mNextObject;
         }
     }
     return 0;

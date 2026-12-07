@@ -38,7 +38,7 @@ extern "C" const s32 gFirstKindVelocityYPerCall[2] = {-0x100, 0x100};
 extern "C" const BoundsRect gFirstKindBoundsRect = {0, 0x8000, 0x40000, 0x8000};
 extern "C" const ColliderParams data_ov010_02121da0 = {0x4000, 0x7000, 0x4000, 0xd000, 4,
                                                        0,      0x11,   0,      0,      func_ov010_020e7ac4};
-UnkStruct_0201d9b8 gModelProjectilePlacement;
+LineAttachment gModelProjectilePlacement;
 extern "C" const ColliderParams data_ov010_02121d4c = {0, 0xd000, 0x8000, 0x3000, 4,
                                                        0, 0x11,   0,      0,      func_ov010_020e7ac4};
 ModelProjectilePool *gModelProjectilePool;

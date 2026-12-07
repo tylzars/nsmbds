@@ -242,7 +242,7 @@ BOOL Killer::TryResolveSlopeLineContacts() {
     s32 seen = 0;
     Unk0201b0e8B *node = mSlopeLine.mUnk_10;
     while (node != 0) {
-        SlotPlayer *touchingObject = (SlotPlayer *) node->mUnk_04;
+        SlotPlayer *touchingObject = (SlotPlayer *) node->mOwner;
         u8 kind = touchingObject->mGroup;
         if (kind == 1) {
             seen = 1;
@@ -253,7 +253,7 @@ BOOL Killer::TryResolveSlopeLineContacts() {
         } else if (kind == 0) {
             seen = 3;
         }
-        node = node->mUnk_0c;
+        node = node->mNextObject;
     }
     if ((u32) (seen - 1) <= 1) {
         if (seen == 1) {

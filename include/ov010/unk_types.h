@@ -549,9 +549,9 @@ public:
     virtual s32 TryInitOnCreate();
 };
 
-class UnkStruct_02124a78 : public ReactiveObject {
+class ScrollZoneMarker : public ReactiveObject {
 public:
-    virtual ~UnkStruct_02124a78() {}
+    virtual ~ScrollZoneMarker() {}
     virtual s32 TryInitOnCreate();
 };
 

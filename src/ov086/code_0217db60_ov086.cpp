@@ -116,7 +116,7 @@ void WheelLift::JumpRidersBelowLimit() {
     do {
         Unk0201b0e8B *riderNode = line->mUnk_10;
         while (riderNode != 0) {
-            SlotPlayer *player = (SlotPlayer *) riderNode->mUnk_04;
+            SlotPlayer *player = (SlotPlayer *) riderNode->mOwner;
             if (player->mGroup == 1) {
                 s32 limitOffset = 0x1c000;
                 if ((player)->mPower == 3) {
@@ -126,7 +126,7 @@ void WheelLift::JumpRidersBelowLimit() {
                     player->TryJumpWithSpeed(0x1000, 0, 0, 1, 0);
                 }
             }
-            riderNode = riderNode->mUnk_0c;
+            riderNode = riderNode->mNextObject;
         }
         line++;
     } while (line < linesEnd);

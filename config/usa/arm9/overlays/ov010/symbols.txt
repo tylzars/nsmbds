@@ -202,10 +202,10 @@ _Z19func_ov010_020d6114v kind:function(arm,size=0x2c) addr:0x020d6114
 _Z19func_ov010_020d6140v kind:function(arm,size=0x2c) addr:0x020d6140
 _Z19func_ov010_020d616cv kind:function(arm,size=0x2c) addr:0x020d616c
 _Z19func_ov010_020d6198v kind:function(arm,size=0x2c) addr:0x020d6198
-_ZN18UnkStruct_02124a78D1Ev kind:function(arm,size=0x5c) addr:0x020d61c4 weak
-_ZN18UnkStruct_02124a78D0Ev kind:function(arm,size=0x64) addr:0x020d6220 weak
-_ZN18UnkStruct_02124a7815TryInitOnCreateEv kind:function(arm,size=0xc8) addr:0x020d6284
-_Z19func_ov010_020d634cv kind:function(arm,size=0x2c) addr:0x020d634c
+_ZN16ScrollZoneMarkerD1Ev kind:function(arm,size=0x5c) addr:0x020d61c4 weak
+_ZN16ScrollZoneMarkerD0Ev kind:function(arm,size=0x64) addr:0x020d6220 weak
+_ZN16ScrollZoneMarker15TryInitOnCreateEv kind:function(arm,size=0xc8) addr:0x020d6284
+_Z22CreateScrollZoneMarkerv kind:function(arm,size=0x2c) addr:0x020d634c
 _ZN18UnkStruct_02124b98D1Ev kind:function(arm,size=0x5c) addr:0x020d6378 weak
 _ZN18UnkStruct_02124b98D0Ev kind:function(arm,size=0x64) addr:0x020d63d4 weak
 _ZN18UnkStruct_02124b9816AdvanceOnExecuteEv kind:function(arm,size=0x8) addr:0x020d6438
@@ -1951,7 +1951,7 @@ data_ov010_02124920 kind:data(any) addr:0x02124920
 data_ov010_0212492c kind:data(any) addr:0x0212492c
 data_ov010_02124938 kind:data(any) addr:0x02124938
 data_ov010_02124944 kind:data(any) addr:0x02124944
-data_ov010_02124a64 kind:data(any) addr:0x02124a64
+gScrollZoneMarkerRecord kind:data(any) addr:0x02124a64
 data_ov010_02124b84 kind:data(any) addr:0x02124b84
 data_ov010_02124ca4 kind:data(any) addr:0x02124ca4
 @6184 kind:data(any) addr:0x02124dc4 local
@@ -2851,7 +2851,7 @@ _ZTV11ModelObject kind:data(word[71]) addr:0x02123dbc
 _ZTV18UnkStruct_021246e8 kind:data(word[69]) addr:0x021246e0
 _ZTV18UnkStruct_02124814 kind:data(any) addr:0x0212480c
 _ZTV18UnkStruct_02124958 kind:data(any) addr:0x02124950
-_ZTV18UnkStruct_02124a78 kind:data(any) addr:0x02124a70
+_ZTV16ScrollZoneMarker kind:data(any) addr:0x02124a70
 _ZTV18UnkStruct_02124b98 kind:data(any) addr:0x02124b90
 _ZTV18UnkStruct_02124cb8 kind:data(word[69]) addr:0x02124cb0
 _ZTV17ScrollingQuadGrid kind:data(word[69]) addr:0x02124f74

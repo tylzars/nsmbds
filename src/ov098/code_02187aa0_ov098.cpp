@@ -127,13 +127,13 @@ BOOL UnkStruct_0218972c::AdvanceNormalState() {
     Unk0201b0e8B *contactNode = mCurve.mUnk_10;
     BOOL hasNoContact = TRUE;
     while (contactNode != 0) {
-        ReactiveObject *contactObject = contactNode->mUnk_04;
+        ReactiveObject *contactObject = contactNode->mOwner;
         BOOL isKindOne = contactObject->mGroup == 1;
         if (isKindOne) {
             contactObjects[contactCount] = contactObject;
             contactCount++;
         }
-        contactNode = contactNode->mUnk_0c;
+        contactNode = contactNode->mNextObject;
     }
     if (contactCount == 2) {
         if (contactObjects[0]->mPos.x > contactObjects[1]->mPos.x) {

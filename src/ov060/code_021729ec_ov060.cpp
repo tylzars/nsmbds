@@ -64,7 +64,7 @@ void CloudPlatform::UpdateSinkTargets() {
     do {
         Unk0201b0e8B *riderNode = mSegments[segmentIndex].mUnk_10;
         while (riderNode != 0) {
-            ReactiveObject *riderObject = riderNode->mUnk_04;
+            ReactiveObject *riderObject = riderNode->mOwner;
             SlotPlayerState *player = (SlotPlayerState *) riderObject;
             if (player->mGroup == 1) {
                 s8 power = player->mPower;
@@ -129,7 +129,7 @@ void CloudPlatform::UpdateSinkTargets() {
                     }
                 }
             }
-            riderNode = riderNode->mUnk_0c;
+            riderNode = riderNode->mNextObject;
         }
         segmentIndex++;
     } while (segmentIndex < mLastSegmentIndex + 1);

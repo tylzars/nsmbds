@@ -329,7 +329,7 @@ void JumpStep::StopBeingCarried() {
     }
     TryUnlinkObject(GetObjectBySlot(mOwnerSlot), this);
     mOwnerSlot = -1;
-    mUnk_288.func_0201d954(0);
+    mUnk_288.SetLine(0);
     mUnk_1d0.mContactFlags = 0;
     mFlags = mFlags & 0xfffe;
     mUnk_502 = 0;

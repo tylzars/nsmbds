@@ -50,7 +50,7 @@ public:
 
     /* 4bc */ UnkStruct_020194e0 mKaronHeadNsbmdAndNsbca;
     /* 564 */ TileContact mUnk_564;
-    /* 61c */ UnkStruct_0201d9b8 mUnk_61c;
+    /* 61c */ LineAttachment mUnk_61c;
     /* 650 */ Vector mUnk_650;
     /* 660 */ Vector mUnk_660;
     /* 670 */ Vector mUnk_670;

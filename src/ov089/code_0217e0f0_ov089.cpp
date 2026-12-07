@@ -53,7 +53,7 @@ BOOL Seesaw::func_ov089_0217e670() {
     s32 v3 = 0;
     Unk0201b0e8B *v1 = mUnk_484.mUnk_10;
     while (v1 != 0) {
-        ReactiveObject *v4 = v1->mUnk_04;
+        ReactiveObject *v4 = v1->mOwner;
         if (v4->mGroup == 1) {
             if (v4->mPos.x < mPos.x) {
                 v3 = v3 + 2;
@@ -62,7 +62,7 @@ BOOL Seesaw::func_ov089_0217e670() {
             }
             v2 = 1;
         }
-        v1 = v1->mUnk_0c;
+        v1 = v1->mNextObject;
     }
 
     if (v2 != 0) {

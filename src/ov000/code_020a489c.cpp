@@ -998,7 +998,7 @@ u32 TileContact::ClearDeltaRefreshTopContactWithLine() {
     mPosDelta.mY = 0;
     r |= RefreshTopContactFlags(0);
     if (mLineAttachment != 0) {
-        if (mLineAttachment->func_0201d834(r, 0, 0) != 0) {
+        if (mLineAttachment->TryFindLine(r, 0, 0) != 0) {
             mContactFlags |= 0x400;
             r |= 0x400;
         }
@@ -1034,15 +1034,15 @@ u32 TileContact::RefreshPlayerTopContacts(Unk020a94c8D *player) {
         }
     }
     if (mLineAttachment != 0) {
-        lineFlags = mLineAttachment->mUnk_32;
+        lineFlags = mLineAttachment->mAttachFlags;
         if (mVelocity->y > 0) {
             lineFlags |= 1;
         }
-        if (mLineAttachment->func_0201d834(topResult, lineFlags, useNeighbor)) {
+        if (mLineAttachment->TryFindLine(topResult, lineFlags, useNeighbor)) {
             if ((lineFlags & 1) == 0) {
                 mContactFlags |= 0x400;
                 result |= 0x400;
-                if (mLineAttachment->mUnk_31 == 4) {
+                if (mLineAttachment->mLineKind == 4) {
                     result |= 0x04000800;
                     mContactFlags |= 0x04000800;
                 }
@@ -1050,7 +1050,7 @@ u32 TileContact::RefreshPlayerTopContacts(Unk020a94c8D *player) {
                     result |= 0x200;
                     mContactFlags |= 0x200;
                 }
-                lineRecord = mLineAttachment->func_0201d940();
+                lineRecord = mLineAttachment->GetLineOrFoundLine();
                 if (lineRecord != 0) {
                     if (player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
                         lineRecord->mUnk_54 |= 1;
@@ -1324,7 +1324,7 @@ u32 TileContact::RefreshPlayerContacts(Unk020a94c8D *a) {
             if (mVelocity->y > 0) {
                 f |= 1;
             }
-            if (mLineAttachment->func_0201d7a0(r & 0x1f40, f, 0) == 0) {
+            if (mLineAttachment->TryKeepFoundLine(r & 0x1f40, f, 0) == 0) {
                 mContactFlags &= ~0x400;
             }
         }
@@ -1413,7 +1413,7 @@ u32 TileContact::RefreshTopContactWithLine() {
     p->mDamageKind = -1;
     r |= RefreshTopContactFlags(0);
     if (p->mLineAttachment != 0) {
-        if (p->mLineAttachment->func_0201d834(r, 0, 0)) {
+        if (p->mLineAttachment->TryFindLine(r, 0, 0)) {
             r |= 0x400;
             p->mContactFlags |= 0x400;
         }
@@ -1431,18 +1431,18 @@ u32 TileContact::RefreshSideContactFlagsAndStorePrev(s32 *a, u32 b) {
 }
 
 u32 TileContact::SetupFromPointers(Vector *a, Vector *b, s8 *c, const TileBoundsRecord *d, const TileBoundsRecord *e,
-                                   const TileBoundsRecord *f, UnkStruct_0201d9b8 *g, u8 h) {
+                                   const TileBoundsRecord *f, LineAttachment *g, u8 h) {
     u32 r;
 
     mLineAttachment = g;
     g->SetupPosition(a, h);
-    g->mUnk_18 = this;
+    g->mTileContact = this;
     SetBoundsFromPointers(a, b, c, d, e, f, 0);
     mDamageKind = -1;
     r = 0;
     r |= RefreshTopContactFlags(0);
     if (mLineAttachment != 0) {
-        if (mLineAttachment->func_0201d834(r, 0, 0)) {
+        if (mLineAttachment->TryFindLine(r, 0, 0)) {
             mContactFlags |= 0x400;
         }
     }
@@ -2042,7 +2042,8 @@ s32 TileContact::LookupSlopeClassScale() {
 s16 TileContact::GetSlopeAngle(u32 b) {
     s16 v = (&gSlopeAnglesByShape[mSlopeIndex].mAngle)[b];
     if ((mContactFlags & 0x400) && mLineAttachment != 0) {
-        if (mLineAttachment->func_0201d940() != 0 && (u16) (mLineAttachment->func_0201d940()->mUnk_4e & 0x4000)) {
+        if (mLineAttachment->GetLineOrFoundLine() != 0 &&
+            (u16) (mLineAttachment->GetLineOrFoundLine()->mUnk_4e & 0x4000)) {
             v = 0;
         } else {
             v = mLineAttachment->mAngle;

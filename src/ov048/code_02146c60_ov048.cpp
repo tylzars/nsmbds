@@ -59,13 +59,13 @@ void UnkStruct_021487fc::func_ov048_021472f8() {
     s32 v2 = 0;
     s32 v3 = 0;
     while (v1 != 0) {
-        ReactiveObject *v4 = v1->mUnk_04;
+        ReactiveObject *v4 = v1->mOwner;
         if (v4->mGroup == 1) {
             s32 v5 = mPos.x - v4->mPos.x >> 12;
             v3 = v3 + (192 * v5 >> 8);
             v2 = v2 - 0x155;
         }
-        v1 = v1->mUnk_0c;
+        v1 = v1->mNextObject;
     }
 
     s32 v6 = mUnk_5a1 + v3;

@@ -7,7 +7,7 @@ class UnkStruct_020d5240;
 class UnkStruct_021246e8;
 class UnkStruct_02124814;
 class UnkStruct_02124958;
-class UnkStruct_02124a78;
+class ScrollZoneMarker;
 class UnkStruct_02124b98;
 class UnkStruct_02124cb8;
 
@@ -20,7 +20,7 @@ UnkStruct_02124958 *func_ov010_020d6114(void);
 UnkStruct_02124958 *func_ov010_020d6140(void);
 UnkStruct_02124958 *func_ov010_020d616c(void);
 UnkStruct_02124958 *func_ov010_020d6198(void);
-UnkStruct_02124a78 *func_ov010_020d634c(void);
+ScrollZoneMarker *CreateScrollZoneMarker(void);
 UnkStruct_02124b98 *func_ov010_020d64f8(void);
 UnkStruct_02124cb8 *func_ov010_020d67a0(void);
 
@@ -97,12 +97,12 @@ struct Unk02124944 {
 extern Unk02124944 data_ov010_02124944;
 
 struct Unk02124a64 {
-    /* 00 */ UnkStruct_02124a78 *(*mUnk_00)(void);
+    /* 00 */ ScrollZoneMarker *(*mUnk_00)(void);
     /* 04 */ u32 mUnk_04;
     /* 08 */ u32 mUnk_08;
 };
 
-extern Unk02124a64 data_ov010_02124a64;
+extern Unk02124a64 gScrollZoneMarkerRecord;
 
 struct Unk02124b84 {
     /* 00 */ UnkStruct_02124b98 *(*mUnk_00)(void);

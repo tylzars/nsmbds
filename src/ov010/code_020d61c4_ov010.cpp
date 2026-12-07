@@ -15,26 +15,26 @@
 
 inline Vector::Vector() {}
 
-Unk02124a64 data_ov010_02124a64 = {func_ov010_020d634c, 0x11e011a, 0};
+Unk02124a64 gScrollZoneMarkerRecord = {CreateScrollZoneMarker, 0x11e011a, 0};
 
-UnkStruct_02124a78 *func_ov010_020d634c(void) {
-    return new UnkStruct_02124a78();
+ScrollZoneMarker *CreateScrollZoneMarker(void) {
+    return new ScrollZoneMarker();
 }
 
-s32 UnkStruct_02124a78::TryInitOnCreate() {
-    u32 v1 = mUnk_08;
-    Unk020b7f28B a;
-    s32 v2 = v1 & 0xff;
-    if (v1 & 0x80) {
-        v2 |= ~0xff;
+s32 ScrollZoneMarker::TryInitOnCreate() {
+    u32 packedBytes = mUnk_08;
+    Unk020b7f28B zone;
+    s32 signedOffset = packedBytes & 0xff;
+    if (packedBytes & 0x80) {
+        signedOffset |= ~0xff;
     }
-    a.mUnk_08 = v2 << 12;
-    a.mUnk_04 = mPos.x >> 12;
-    a.mUnk_06 = a.mUnk_04 + (s16) ((v1 >> 8) & 0xff);
-    a.mUnk_00 = -mPos.y >> 12;
-    a.mUnk_02 = a.mUnk_00 + (s16) ((v1 >> 16) & 0xff);
-    a.mUnk_0c = FX_Div(v2 << 12, (a.mUnk_06 - a.mUnk_04) << 12);
-    gTileMapView->AddScrollZone(&a, mContainingRectId);
+    zone.mUnk_08 = signedOffset << 12;
+    zone.mUnk_04 = mPos.x >> 12;
+    zone.mUnk_06 = zone.mUnk_04 + (s16) ((packedBytes >> 8) & 0xff);
+    zone.mUnk_00 = -mPos.y >> 12;
+    zone.mUnk_02 = zone.mUnk_00 + (s16) ((packedBytes >> 16) & 0xff);
+    zone.mUnk_0c = FX_Div(signedOffset << 12, (zone.mUnk_06 - zone.mUnk_04) << 12);
+    gTileMapView->AddScrollZone(&zone, mContainingRectId);
     if (data_ov000_020ca2ac != 0) {
         *data_ov000_020ca2ac |= 1;
     }

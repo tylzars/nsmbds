@@ -604,35 +604,35 @@ s32 BossPackun::ApplyBoundsContactDamage() {
     s32 result = 0;
     Unk0201b0e8B *contactNode = mMiddleBounds.mUnk_10;
     while (contactNode != 0) {
-        u8 kindMiddle = contactNode->mUnk_04->mGroup;
+        u8 kindMiddle = contactNode->mOwner->mGroup;
         if (kindMiddle == 1) {
             result = 2;
         } else if (kindMiddle == 0) {
             result = 3;
         }
-        contactNode = contactNode->mUnk_0c;
+        contactNode = contactNode->mNextObject;
     }
     if (result == 0) {
         contactNode = mFirstBounds.mUnk_10;
         while (contactNode != 0) {
-            u8 kindFirst = contactNode->mUnk_04->mGroup;
+            u8 kindFirst = contactNode->mOwner->mGroup;
             if (kindFirst == 1) {
                 result = 1;
             } else if (kindFirst == 0) {
                 result = 3;
             }
-            contactNode = contactNode->mUnk_0c;
+            contactNode = contactNode->mNextObject;
         }
         if (result == 0) {
             contactNode = mSecondBounds.mUnk_10;
             while (contactNode != 0) {
-                u8 kindSecond = contactNode->mUnk_04->mGroup;
+                u8 kindSecond = contactNode->mOwner->mGroup;
                 if (kindSecond == 1) {
                     result = 2;
                 } else if (kindSecond == 0) {
                     result = 3;
                 }
-                contactNode = contactNode->mUnk_0c;
+                contactNode = contactNode->mNextObject;
             }
         }
     }

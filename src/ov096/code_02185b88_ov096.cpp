@@ -131,11 +131,11 @@ BOOL Kuruma4::func_ov096_021867f0(s16 *a) {
     do {
         Unk0201b0e8B *v3 = v1->mUnk_00.mUnk_10;
         while (v3 != 0) {
-            if (v3->mUnk_04->mGroup == 1) {
+            if (v3->mOwner->mGroup == 1) {
                 *a = v1->mUnk_88;
                 return TRUE;
             }
-            v3 = v3->mUnk_0c;
+            v3 = v3->mNextObject;
         }
         v1++;
     } while (v1 < v2);

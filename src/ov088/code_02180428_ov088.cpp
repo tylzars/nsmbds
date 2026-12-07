@@ -60,12 +60,12 @@ void UnkStruct_02182454::AdvanceCurrentFunc(s32 a) {
 BOOL UnkStruct_02182454::func_ov088_02180ab4() {
     Unk0201b0e8B *v1 = mUnk_430.mUnk_10;
     while (v1 != 0) {
-        SlotPlayer *v2 = (SlotPlayer *) v1->mUnk_04;
+        SlotPlayer *v2 = (SlotPlayer *) v1->mOwner;
         if (v2->mGroup == 1) {
             v2->mMoverPushedSideBits = v2->mMoverPushedSideBits | 1;
             return TRUE;
         }
-        v1 = v1->mUnk_0c;
+        v1 = v1->mNextObject;
     }
     return FALSE;
 }

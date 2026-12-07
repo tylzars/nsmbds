@@ -598,7 +598,7 @@ s32 Karon::TryInitOnCreate() {
     mUnk_564.mOwner = this;
     mUnk_564.mLineAttachment = &mUnk_61c;
     mUnk_61c.SetupPosition(&mUnk_650, 0);
-    mUnk_61c.mUnk_18 = &mUnk_564;
+    mUnk_61c.mTileContact = &mUnk_564;
     mFacing = func_ov000_0209acd4(this, &mPos);
     mRotation.mAngleY = data_ov024_0213f0dc[mFacing];
     mRotationOffset.mX = 0;

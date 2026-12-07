@@ -469,7 +469,7 @@ BOOL UnkStruct_021261d4::AdvanceGroundMove() {
             return 1;
         }
         if ((mUnk_08 & 1) != 0 && (mUnk_1d0.mContactFlags & 0x1f40) != 0 &&
-            mUnk_288.func_0201c204(0x1000, mFacing) != 0) {
+            mUnk_288.IsWithinDistanceOfLineEnd(0x1000, mFacing) != 0) {
             SetCurrentFunc(func_ov010_02126184_inline());
             return 1;
         }

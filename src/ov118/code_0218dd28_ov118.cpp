@@ -334,11 +334,11 @@ s32 WTurntable::ComputeSineFactor(s32 amplitude, s32 angle) {
 SlotPlayer *WTurntable::FindKind1Object(s32 *outValue) {
     Unk0201b0e8B *listEntry = mUnk_484.mUnk_10;
     while (listEntry != 0) {
-        SlotPlayer *object = (SlotPlayer *) listEntry->mUnk_04;
+        SlotPlayer *object = (SlotPlayer *) listEntry->mOwner;
         if (func_ov118_0218e288_inline(object) == 0) {
             if (mUnk_5db == 0) {
                 if (outValue != 0) {
-                    *outValue = listEntry->mUnk_28;
+                    *outValue = listEntry->mLineDistance;
                 }
             } else if (outValue != 0) {
                 PlaneVector v3;
@@ -350,7 +350,7 @@ SlotPlayer *WTurntable::FindKind1Object(s32 *outValue) {
             }
             return object;
         }
-        listEntry = listEntry->mUnk_0c;
+        listEntry = listEntry->mNextObject;
     }
     return 0;
 }

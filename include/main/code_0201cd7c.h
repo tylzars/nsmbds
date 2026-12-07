@@ -5,7 +5,7 @@
 
 class Vector;
 
-class UnkStruct_0201d9b8;
+class LineAttachment;
 
 class UnkStruct_020a0edc;
 
@@ -16,7 +16,7 @@ struct Unk0201cd7c {
     /* 04 */ UnkStruct_020a0edc *mUnk_04;
     /* 08 */ Unk0201cd7c *mUnk_08;
     /* 0c */ u8 pad_0c[4];
-    /* 10 */ UnkStruct_0201d9b8 *mUnk_10;
+    /* 10 */ LineAttachment *mUnk_10;
     /* 14 */ u8 pad_14[4];
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
@@ -40,46 +40,46 @@ struct Unk0201cd7c {
     /* 55 */ u8 mUnk_55;
 };
 
-typedef s32 (UnkStruct_0201d9b8::*Unk0201d174Fn)(Unk0201cd7c *, s32, s32, s32);
-typedef s32 (UnkStruct_0201d9b8::*Unk0201d49cFn)(Unk0201cd7c *, s32, u32, s32, s32);
+typedef s32 (LineAttachment::*Unk0201d174Fn)(Unk0201cd7c *, s32, s32, s32);
+typedef s32 (LineAttachment::*Unk0201d49cFn)(Unk0201cd7c *, s32, u32, s32, s32);
 
-class UnkStruct_0201d9b8 {
+class LineAttachment {
 public:
-    UnkStruct_0201d9b8();
-    virtual ~UnkStruct_0201d9b8();
+    LineAttachment();
+    virtual ~LineAttachment();
     void InitOwner(UnkStruct_020a0edc *a, u8 b);
     void SetupPosition(Vector *a, u8 b);
-    void func_0201d954(Unk0201cd7c *a);
-    Unk0201cd7c *func_0201d940();
-    s32 func_0201d834(s32 a, s32 b, s32 c);
-    s32 func_0201d7a0(s32 a, s32 b, s32 c);
-    void func_0201d794();
-    s32 func_0201d730();
-    void func_0201d6f4(s16 a, u32 b);
-    u16 func_0201c1e4(u16 a);
-    BOOL func_0201c204(s32 a, s32 b);
-    BOOL func_0201c254(Unk0201c1e4B *a, s32 b, s32 c, s32 d);
-    BOOL func_0201c39c(Unk0201c1e4B *a);
-    BOOL func_0201c73c(Unk0201c1e4B *a);
-    BOOL func_0201cad8(Unk0201c1e4B *a, s32 b, u32 c);
-    s32 func_0201d624(Unk0201cd7c *a, s32 b, s32 c, s32 d);
-    s32 func_0201d49c(Unk0201cd7c *a, s32 b, s32 c, s32 d);
-    s32 func_0201d174(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e);
-    s32 func_0201cd7c(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e);
+    void SetLine(Unk0201cd7c *a);
+    Unk0201cd7c *GetLineOrFoundLine();
+    s32 TryFindLine(s32 a, s32 b, s32 c);
+    s32 TryKeepFoundLine(s32 a, s32 b, s32 c);
+    void ClearFoundLine();
+    s32 TryAttachToFoundLine();
+    void RefreshAngle(s16 a, u32 b);
+    u16 GetLineBits(u16 a);
+    BOOL IsWithinDistanceOfLineEnd(s32 a, s32 b);
+    BOOL TrySnapToFlatLineWithBounds(Unk0201c1e4B *a, s32 b, s32 c, s32 d);
+    BOOL TrySnapToCircleLowerHalf(Unk0201c1e4B *a);
+    BOOL TrySnapToCircleUpperHalf(Unk0201c1e4B *a);
+    BOOL TrySnapToThreePartLine(Unk0201c1e4B *a, s32 b, u32 c);
+    s32 TrySnapToLineByKind(Unk0201cd7c *a, s32 b, s32 c, s32 d);
+    s32 TrySnapToLineByKindWithWrap(Unk0201cd7c *a, s32 b, s32 c, s32 d);
+    s32 TrySnapToSlopedLine(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e);
+    s32 TrySnapToRotatedLine(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e);
 
     /* 04 */ UnkStruct_020a0edc *mOwner;
     /* 08 */ Vector *mPosition;
-    /* 0c */ UnkStruct_0201d9b8 *mNextObject;
-    /* 10 */ Unk0201cd7c *mUnk_10;
-    /* 14 */ Unk0201cd7c *mUnk_14;
-    /* 18 */ void *mUnk_18;
-    /* 1c */ PlaneVector mUnk_1c;
-    /* 28 */ s32 mUnk_28;
+    /* 0c */ LineAttachment *mNextObject;
+    /* 10 */ Unk0201cd7c *mLine;
+    /* 14 */ Unk0201cd7c *mFoundLine;
+    /* 18 */ void *mTileContact;
+    /* 1c */ PlaneVector mCenterOffset;
+    /* 28 */ s32 mLineDistance;
     /* 2c */ s16 mAngle;
     /* 2e */ u8 pad_2e[2];
-    /* 30 */ u8 mUnk_30;
-    /* 31 */ u8 mUnk_31;
-    /* 32 */ u8 mUnk_32;
+    /* 30 */ u8 mLayer;
+    /* 31 */ u8 mLineKind;
+    /* 32 */ u8 mAttachFlags;
     /* 33 */ u8 mPositionOnly;
 };
 

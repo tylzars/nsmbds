@@ -40,7 +40,7 @@ inline Vector::Vector() {}
 s8 gProjectileCounts[3];
 ProjectilePool *gProjectilePool;
 TileContact gProjectileContacts[16];
-UnkStruct_0201d9b8 gProjectilePlacements[16];
+LineAttachment gProjectilePlacements[16];
 Collider gProjectileCollider;
 extern "C" const s16 gProjectileDirectionAngles[2] = {0x4000, -16384};
 extern "C" const s32 gSlotKindVelocityXs[2] = {0x3a00, -14848};
@@ -274,11 +274,11 @@ BOOL Projectile::AdvanceSlotKind() {
             return 1;
         }
         TileContact *contact = &gProjectileContacts[mPoolIndex];
-        UnkStruct_0201d9b8 *placement = &gProjectilePlacements[mPoolIndex];
+        LineAttachment *placement = &gProjectilePlacements[mPoolIndex];
         VEC_Add(func_ov010_020e2a3c_inline3(&mPos), &mVelocity, func_ov010_020e2a3c_inline3(&mPos));
         UpdateVelocityY();
         contact->ResetResult();
-        gProjectilePlacements[mPoolIndex].func_0201d954(0);
+        gProjectilePlacements[mPoolIndex].SetLine(0);
         contact->SetupFromPointers(&mPos, &mVelocity, &mKind, &data_ov010_0212189c, &data_ov010_021218a8,
                                    &data_ov010_021218b4, placement, 0);
         UpdateTileDrawBits(&mPos);
@@ -295,7 +295,7 @@ BOOL Projectile::AdvanceSlotKind() {
                 return 1;
             }
             if ((contactBits & 0x1f40) != 0 &&
-                ((contactBits & 0x400) == 0 || gProjectilePlacements[mPoolIndex].func_0201c1e4(0x200) == 0)) {
+                ((contactBits & 0x400) == 0 || gProjectilePlacements[mPoolIndex].GetLineBits(0x200) == 0)) {
                 if (contact->GetBestTileType() != 0x3000) {
                     BOOL slopeClass = contact->GetSlopeClass();
                     u8 slopeSide = contact->GetSlopeSide();
@@ -313,7 +313,7 @@ BOOL Projectile::AdvanceSlotKind() {
             }
         }
         if (TryContactForSlot() != 0 ||
-            (placement->func_0201d940() != 0 && (u16) (placement->func_0201d940()->mUnk_4e & 0x1000) != 0)) {
+            (placement->GetLineOrFoundLine() != 0 && (u16) (placement->GetLineOrFoundLine()->mUnk_4e & 0x1000) != 0)) {
             if ((u16) (gProjectileCollider.mUnk_a0 & 1) != 0) {
                 Collider *collider = (Collider *) &gProjectileCollider;
                 SlotPlayer *hitObject = func_ov000_020a3d68(collider);
@@ -554,7 +554,7 @@ BOOL Projectile::AdvanceKindThree() {
         VEC_Add(func_ov010_020e2a3c_inline3(&mPos), &mVelocity, func_ov010_020e2a3c_inline3(&mPos));
         UpdateVelocityY();
         contact->ResetResult();
-        gProjectilePlacements[mPoolIndex].func_0201d954(0);
+        gProjectilePlacements[mPoolIndex].SetLine(0);
         contact->SetupFromPointers(&mPos, &mVelocity, &mKind, &data_ov010_0212189c, &data_ov010_021218a8,
                                    &data_ov010_021218b4, &gProjectilePlacements[mPoolIndex], 0);
         if (func_ov000_0209c590(mPos, &mPrevPos, 1, 1) == 2) {

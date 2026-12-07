@@ -56,11 +56,11 @@ void Barrel::SetCurrentFunc(Unk0218821cFn newFunc, s32 b) {
 BOOL Barrel::func_ov096_02187cb0() {
     Unk0201b0e8B *v1 = mUnk_4ac.mUnk_10;
     while (v1 != 0) {
-        if (v1->mUnk_04->mGroup == 1) {
+        if (v1->mOwner->mGroup == 1) {
             mUnk_4a7 = GetObjectBySlot(mCollider.mUnk_a7)->mPower;
             return TRUE;
         }
-        v1 = v1->mUnk_0c;
+        v1 = v1->mNextObject;
     }
     return FALSE;
 }

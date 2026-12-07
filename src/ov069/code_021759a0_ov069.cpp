@@ -292,7 +292,7 @@ void Gorem::EndIfPlayerCrushes() {
     u8 crusherCount = 0;
     Unk0201b0e8B *contact = mUnk_5a4.mUnk_10;
     while (contact != 0) {
-        SlotPlayer *player = (SlotPlayer *) contact->mUnk_04;
+        SlotPlayer *player = (SlotPlayer *) contact->mOwner;
         if (player->mGroup == 1) {
             mPlayerContactTimer = 8;
             s8 power = player->mPower;
@@ -308,7 +308,7 @@ void Gorem::EndIfPlayerCrushes() {
                 }
             }
         }
-        contact = contact->mUnk_0c;
+        contact = contact->mNextObject;
     }
     if (crusherCount == 0) {
         return;

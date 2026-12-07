@@ -151,7 +151,7 @@ s32 UnkStruct_02184eec::func_ov090_02180b0c() {
     do {
         Unk0201b0e8B *v4 = v2->mUnk_10;
         while (v4 != 0) {
-            SlotPlayer *v5 = (SlotPlayer *) v4->mUnk_04;
+            SlotPlayer *v5 = (SlotPlayer *) v4->mOwner;
             if (v5->mGroup == 1) {
                 if (v5->mContactFlags & 0xc00) {
                     mTimer = 4;
@@ -172,7 +172,7 @@ s32 UnkStruct_02184eec::func_ov090_02180b0c() {
                 }
                 v1 = v1 - (MUL_FIXED12_ROUNDED(v6, 0x1000) >> 12);
             }
-            v4 = v4->mUnk_0c;
+            v4 = v4->mNextObject;
         }
         v2++;
     } while (v2 < v3);

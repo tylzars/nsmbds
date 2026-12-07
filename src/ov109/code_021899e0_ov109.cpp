@@ -542,10 +542,10 @@ void UnkStruct_0218ba40::SetupBoundsBetweenEnds() {
 BOOL UnkStruct_0218ba40::func_ov109_0218afe8() {
     Unk0201b0e8B *v1 = mUnk_41c.mUnk_10;
     while (v1 != NULL) {
-        if (v1->mUnk_04->mGroup == 1) {
+        if (v1->mOwner->mGroup == 1) {
             return TRUE;
         }
-        v1 = v1->mUnk_0c;
+        v1 = v1->mNextObject;
     }
     return FALSE;
 }

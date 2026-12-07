@@ -10987,11 +10987,11 @@ void SlotPlayer::func_ov010_0210dab4(s32 b) {
     if (func_ov010_0210dab4_inline(mRotationAngle, 0x8000)) {
         mCollider.mUnk_a4 = 0;
         mUnk_1d0.mDepthFilter = 0;
-        mUnk_288.mUnk_30 = 0;
+        mUnk_288.mLayer = 0;
     } else if (func_ov010_0210dab4_inline(mRotationAngle, 0)) {
         mCollider.mUnk_a4 = 1;
         mUnk_1d0.mDepthFilter = 1;
-        mUnk_288.mUnk_30 = 1;
+        mUnk_288.mLayer = 1;
     }
     SetCurrentFunc(func_ov010_02128300_inline(), (s32) &v1);
 }
@@ -13608,14 +13608,14 @@ void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
         mCollider.mUnk_14.mUnk_14 |= 2;
     }
     if (mUnk_b8c != 0) {
-        mUnk_288.mUnk_32 |= 2;
+        mUnk_288.mAttachFlags |= 2;
     } else {
-        mUnk_288.mUnk_32 &= ~2;
+        mUnk_288.mAttachFlags &= ~2;
     }
     if ((mUnk_780 & 0x200000) != 0) {
-        mUnk_288.mUnk_32 |= 4;
+        mUnk_288.mAttachFlags |= 4;
     } else {
-        mUnk_288.mUnk_32 &= ~4;
+        mUnk_288.mAttachFlags &= ~4;
     }
 }
 
@@ -15532,10 +15532,10 @@ void SlotPlayer::RefreshContactFlags(BOOL a) {
                 func_ov010_02105640_inline(v1->mUnk_94c, v8->x, v8->y, v8->z);
                 v1->mSurfaceSpeed = v8->x;
             }
-            if (v1->mUnk_288.func_0201d940() != 0) {
-                UnkStruct_020a0edc *v19 = v1->mUnk_288.func_0201d940()->mUnk_04;
+            if (v1->mUnk_288.GetLineOrFoundLine() != 0) {
+                UnkStruct_020a0edc *v19 = v1->mUnk_288.GetLineOrFoundLine()->mUnk_04;
                 if (v19 != 0 && v19->mKindNumber == 0xae) {
-                    v1->mSurfaceSpeed = v1->mUnk_288.func_0201d940()->mUnk_04->mMoveDelta.x;
+                    v1->mSurfaceSpeed = v1->mUnk_288.GetLineOrFoundLine()->mUnk_04->mMoveDelta.x;
                 }
             }
             if ((v1->mPrevContactFlags & 0x8001) == 0 && (v1->mPrevSurfaceFlags & 0x18) == 0) {
@@ -17261,15 +17261,15 @@ void SlotPlayer::func_ov010_020ff6d0() {
     if ((mContactFlags & 0x3c0) == 0) {
         mCollider.mUnk_a4 = 0xff;
         mUnk_1d0.mDepthFilter = 0xff;
-        mUnk_288.mUnk_30 = 0xff;
+        mUnk_288.mLayer = 0xff;
     } else if (func_ov010_020ff6d0_inline1(this)) {
         mCollider.mUnk_a4 = 0;
         mUnk_1d0.mDepthFilter = 0;
-        mUnk_288.mUnk_30 = 0;
+        mUnk_288.mLayer = 0;
     } else if (func_ov010_020ff6d0_inline2(this)) {
         mCollider.mUnk_a4 = 1;
         mUnk_1d0.mDepthFilter = 1;
-        mUnk_288.mUnk_30 = 1;
+        mUnk_288.mLayer = 1;
     }
     mCollider.AddToColliderList();
 }

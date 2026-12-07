@@ -64,7 +64,7 @@ public:
     void SetCrawlSideAndDirection(u8 a, u8 b);
     void SetSlopeFollowAndDirection(u8 a, u8 b);
     u32 SetupFromPointers(Vector *a, Vector *b, s8 *c, const TileBoundsRecord *d, const TileBoundsRecord *e,
-                          const TileBoundsRecord *f, UnkStruct_0201d9b8 *g, u8 h);
+                          const TileBoundsRecord *f, LineAttachment *g, u8 h);
     u32 ProbeBodyCornerTiles(s32 a, s32 b, s32 c, s32 d);
     u32 RefreshPlayerContacts(Unk020a94c8D *a);
     u32 RefreshPlayerTopContacts(Unk020a94c8D *a);
@@ -135,7 +135,7 @@ public:
     /* 18 */ Vector *mPosition;
     /* 1c */ Vector *mVelocity;
     /* 20 */ s8 *mOwnerSlotPtr;
-    /* 24 */ UnkStruct_0201d9b8 *mLineAttachment;
+    /* 24 */ LineAttachment *mLineAttachment;
     /* 28 */ TileContact *mNextAttached[3];
     /* 34 */ Bounds *mAttachedTo[3];
     /* 40 */ Bounds *mAttachCandidates[3];

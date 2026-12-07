@@ -114,8 +114,8 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
             s32 v16 = mSegmentOffset[i].x;
             mUnk_bdc[i].mUnk_58.mX = v16;
             mUnk_bdc[i].mUnk_58.mY = v15;
-            for (v4 = mUnk_bdc[i].mUnk_10; v4 != 0; v4 = v4->mUnk_0c) {
-                ReactiveObject *v5 = v4->mUnk_04;
+            for (v4 = mUnk_bdc[i].mUnk_10; v4 != 0; v4 = v4->mNextObject) {
+                ReactiveObject *v5 = v4->mOwner;
                 if (v5 != 0) {
                     s32 v6 = v2 - 8;
                     s32 v7 = v6;
@@ -159,8 +159,8 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
                 s32 v18 = mSegmentOffset[i].x + 0x2e000;
                 mUnk_bdc[29].mUnk_58.mX = v18;
                 mUnk_bdc[29].mUnk_58.mY = v17;
-                for (v4 = mUnk_bdc[29].mUnk_10; v4 != 0; v4 = v4->mUnk_0c) {
-                    ReactiveObject *v5 = v4->mUnk_04;
+                for (v4 = mUnk_bdc[29].mUnk_10; v4 != 0; v4 = v4->mNextObject) {
+                    ReactiveObject *v5 = v4->mOwner;
                     if (v5 != 0) {
                         s32 v6 = v2 - 8;
                         s32 v7 = v6;

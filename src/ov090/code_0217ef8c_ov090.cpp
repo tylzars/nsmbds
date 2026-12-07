@@ -103,11 +103,11 @@ BOOL UnkStruct_02184c9c::func_ov090_0217f7e4() {
     do {
         Unk0201b0e8B *v1 = v3->mUnk_10;
         while (v1 != 0) {
-            ReactiveObject *v2 = v1->mUnk_04;
+            ReactiveObject *v2 = v1->mOwner;
             if (v2->mGroup == 1) {
                 return TRUE;
             }
-            v1 = v1->mUnk_0c;
+            v1 = v1->mNextObject;
         }
         v3++;
     } while (v3 < v4);

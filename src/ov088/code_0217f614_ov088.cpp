@@ -75,9 +75,9 @@ s32 UnkStruct_021822f4::func_ov088_02180168(s32 *a, s32 *b, s32 *c) {
     Unk0201b0e8B *v2 = mUnk_44c.mUnk_10;
     if (v2 != 0) {
         do {
-            ReactiveObject *v4 = v2->mUnk_04;
+            ReactiveObject *v4 = v2->mOwner;
             if (v4->mGroup == 1) {
-                *a = *a + (v2->mUnk_28 - 0x3c000);
+                *a = *a + (v2->mLineDistance - 0x3c000);
                 v1++;
                 if (mUnk_4d4 == 0) {
                     if ((((SlotPlayer *) v4)->mContactFlags & 2) != 0) {
@@ -96,11 +96,11 @@ s32 UnkStruct_021822f4::func_ov088_02180168(s32 *a, s32 *b, s32 *c) {
                 }
             } else if (v4->mGroup == 2) {
                 if (v4->mUnk_1d0.RefreshContactFlags(0) != 0) {
-                    v4->mContactSide = ((v2->mUnk_28 - 0x3c000) >> 31) & 1;
+                    v4->mContactSide = ((v2->mLineDistance - 0x3c000) >> 31) & 1;
                     v4->func_ov088_0217f734();
                 }
             }
-            v2 = v2->mUnk_0c;
+            v2 = v2->mNextObject;
         } while (v2 != 0);
     }
     if (v3 != 0) {

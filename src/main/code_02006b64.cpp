@@ -312,7 +312,7 @@ extern u8 data_ov054_021702a8[];
 extern u8 data_ov054_021702b4[];
 extern u8 data_ov054_02170290[];
 extern u8 data_ov054_0217029c[];
-extern u8 data_ov010_02124a64[];
+extern u8 gScrollZoneMarkerRecord[];
 extern u8 data_ov010_0212492c[];
 extern u8 data_ov010_02124920[];
 extern u8 data_ov054_02170400[];
@@ -702,7 +702,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov054_021702b4,
                             data_ov054_02170290,
                             data_ov054_0217029c,
-                            data_ov010_02124a64,
+                            gScrollZoneMarkerRecord,
                             data_ov010_0212492c,
                             data_ov010_02124920,
                             data_ov054_02170400,

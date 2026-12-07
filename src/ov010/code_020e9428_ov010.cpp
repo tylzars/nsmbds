@@ -56,12 +56,12 @@ void RiderPlatform::UpdateRiders() {
                 s32 index = carried->mOwnerSlot;
                 if ((u32) index < 2) {
                     mRiderFlags[index] = 1;
-                    offset = entry->mUnk_28 - mLineHalfLength;
+                    offset = entry->mLineDistance - mLineHalfLength;
                     offset = (u32) offset;
                     mRiderOffsetSum += offset;
                 }
             }
-            entry = entry->mUnk_0c;
+            entry = entry->mNextObject;
         } while (entry != 0);
     }
 }

@@ -51,12 +51,12 @@ void SavageLift::SetCurrentFunc(Unk0218fd9cFn newFunc, s32 argument) {
 BOOL SavageLift::func_ov118_0218da5c() {
     Unk0201b0e8B *v1 = mUnk_484.mUnk_10;
     while (v1 != 0) {
-        ReactiveObject *v2 = v1->mUnk_04;
+        ReactiveObject *v2 = v1->mOwner;
         if (v2->mGroup == 1) {
             GetObjectBySlot(mCollider.mUnk_a7);
             return TRUE;
         }
-        v1 = v1->mUnk_0c;
+        v1 = v1->mNextObject;
     }
     return FALSE;
 }

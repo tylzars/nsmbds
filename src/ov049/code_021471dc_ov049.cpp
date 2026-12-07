@@ -201,14 +201,14 @@ s32 UnkStruct_02148004::func_ov049_02147b54() {
     do {
         Unk0201b0e8B *v2 = v1->mUnk_10;
         while (v2 != 0) {
-            ReactiveObject *v3 = v2->mUnk_04;
+            ReactiveObject *v3 = v2->mOwner;
             if (v3->mGroup == 1) {
                 if ((v3->mUnk_1d0.mContactFlags & 0x1f40) != 0) {
                     return 1;
                 }
                 return 2;
             }
-            v2 = v2->mUnk_0c;
+            v2 = v2->mNextObject;
         }
         v1++;
     } while (v1 < v4);

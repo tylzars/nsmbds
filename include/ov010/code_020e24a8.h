@@ -58,4 +58,4 @@ extern const s32 gSlopeVelocityYs[5][2];
 extern const s32 gKindThreeSlopeVelocityXs[5][2];
 extern const s32 gKindThreeSlopeVelocityYs[5][2];
 extern TileContact gProjectileContacts[16];
-extern UnkStruct_0201d9b8 gProjectilePlacements[16];
+extern LineAttachment gProjectilePlacements[16];

@@ -47,8 +47,8 @@ void BalanceA::func_ov048_02147a34() {
     s32 v2 = 0;
     Unk0201b0e8B *v1 = mUnk_48c.mUnk_10;
     while (v1 != 0) {
-        ReactiveObject *v3 = v1->mUnk_04;
-        Unk0201b0e8B *v4 = v1->mUnk_0c;
+        ReactiveObject *v3 = v1->mOwner;
+        Unk0201b0e8B *v4 = v1->mNextObject;
         if (v3->mGroup == 1) {
             v2 = v2 + ((mPos.x - v3->mPos.x) >> 13);
         }

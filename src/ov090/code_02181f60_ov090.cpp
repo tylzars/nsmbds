@@ -83,70 +83,70 @@ static inline void func_ov090_02182cac_inline(UnkStruct_02185244 *p) {
         } else {
             v1 = FX_InvFx64c(v6, v5);
         }
-        for (v2 = p->mUnk_3f4[2].mUnk_10; v2 != 0; v2 = v2->mUnk_0c) {
+        for (v2 = p->mUnk_3f4[2].mUnk_10; v2 != 0; v2 = v2->mNextObject) {
             if (p->func_ov090_0218306c(v2) != 0) {
-                v2->mUnk_32 = v2->mUnk_32 | 8;
+                v2->mAttachFlags = v2->mAttachFlags | 8;
             } else {
-                s32 v3 = v2->mUnk_28 - p->mUnk_6fc / 2 - 0x19509;
+                s32 v3 = v2->mLineDistance - p->mUnk_6fc / 2 - 0x19509;
                 s32 v4 = (((s64) v1 * v3 + 0x80000000LL) >> 32);
                 v4 += p->mUnk_6f4 / 2;
                 v4 += 0x19509;
                 if (v4 < 0) {
                     v4 = 0;
                 }
-                v2->mUnk_28 = v4;
+                v2->mLineDistance = v4;
             }
         }
-        for (v2 = p->mUnk_3f4[0].mUnk_10; v2 != 0; v2 = v2->mUnk_0c) {
+        for (v2 = p->mUnk_3f4[0].mUnk_10; v2 != 0; v2 = v2->mNextObject) {
             if (p->func_ov090_0218306c(v2) != 0) {
-                v2->mUnk_32 = v2->mUnk_32 | 8;
+                v2->mAttachFlags = v2->mAttachFlags | 8;
             } else {
-                s32 v3 = v2->mUnk_28 - p->mUnk_6fc / 2 - 0xe000;
+                s32 v3 = v2->mLineDistance - p->mUnk_6fc / 2 - 0xe000;
                 s32 v4 = (((s64) v1 * v3 + 0x80000000LL) >> 32);
                 v4 += p->mUnk_6f4 / 2;
                 v4 += 0xe000;
-                v2->mUnk_28 = v4;
+                v2->mLineDistance = v4;
             }
         }
-        for (v2 = p->mUnk_3f4[1].mUnk_10; v2 != 0; v2 = v2->mUnk_0c) {
+        for (v2 = p->mUnk_3f4[1].mUnk_10; v2 != 0; v2 = v2->mNextObject) {
             if (p->func_ov090_0218306c(v2) != 0) {
-                v2->mUnk_32 = v2->mUnk_32 | 8;
+                v2->mAttachFlags = v2->mAttachFlags | 8;
             } else {
-                s32 v3 = v2->mUnk_28 + p->mUnk_6fc / 2 + 0xe000;
+                s32 v3 = v2->mLineDistance + p->mUnk_6fc / 2 + 0xe000;
                 s32 v4 = (s32) (((s64) v1 * v3 + 0x80000000LL) >> 32) - p->mUnk_6f4 / 2 - 0xe000;
                 if (v4 > 0xb509) {
                     v4 = 0xb509;
                 }
-                v2->mUnk_28 = v4;
+                v2->mLineDistance = v4;
             }
         }
     } else {
         v1 = FX_InvFx64c(p->mUnk_6f4 + 0x32a12, p->mUnk_6fc + 0x32a12);
-        for (v2 = p->mUnk_3f4[2].mUnk_10; v2 != 0; v2 = v2->mUnk_0c) {
+        for (v2 = p->mUnk_3f4[2].mUnk_10; v2 != 0; v2 = v2->mNextObject) {
             if (p->func_ov090_0218306c(v2) != 0) {
-                v2->mUnk_32 = v2->mUnk_32 | 8;
+                v2->mAttachFlags = v2->mAttachFlags | 8;
             } else {
-                s32 v3 = (((s64) v1 * v2->mUnk_28 + 0x80000000LL) >> 32);
+                s32 v3 = (((s64) v1 * v2->mLineDistance + 0x80000000LL) >> 32);
                 if (v3 < 0) {
                     v3 = 0;
                 }
-                v2->mUnk_28 = v3;
+                v2->mLineDistance = v3;
             }
         }
-        for (v2 = p->mUnk_3f4[0].mUnk_10; v2 != 0; v2 = v2->mUnk_0c) {
+        for (v2 = p->mUnk_3f4[0].mUnk_10; v2 != 0; v2 = v2->mNextObject) {
             if (p->func_ov090_0218306c(v2) != 0) {
-                v2->mUnk_32 = v2->mUnk_32 | 8;
+                v2->mAttachFlags = v2->mAttachFlags | 8;
             } else {
-                s32 v3 = v2->mUnk_28 + 0xb509;
-                v2->mUnk_28 = (s32) (((s64) v1 * v3 + 0x80000000LL) >> 32) - 0xb509;
+                s32 v3 = v2->mLineDistance + 0xb509;
+                v2->mLineDistance = (s32) (((s64) v1 * v3 + 0x80000000LL) >> 32) - 0xb509;
             }
         }
         s32 v7 = 0xb509;
-        for (v2 = p->mUnk_3f4[1].mUnk_10; v2 != 0; v2 = v2->mUnk_0c) {
+        for (v2 = p->mUnk_3f4[1].mUnk_10; v2 != 0; v2 = v2->mNextObject) {
             if (p->func_ov090_0218306c(v2) != 0) {
-                v2->mUnk_32 = v2->mUnk_32 | 8;
+                v2->mAttachFlags = v2->mAttachFlags | 8;
             } else {
-                s32 v3 = v2->mUnk_28 + v7;
+                s32 v3 = v2->mLineDistance + v7;
                 v3 += p->mUnk_6fc;
                 v3 += 0x1c000;
                 s32 v4 = (((s64) v1 * v3 + 0x80000000LL) >> 32);
@@ -156,7 +156,7 @@ static inline void func_ov090_02182cac_inline(UnkStruct_02185244 *p) {
                 if (v4 > v7) {
                     v4 = v7;
                 }
-                v2->mUnk_28 = v4;
+                v2->mLineDistance = v4;
             }
         }
     }
@@ -252,7 +252,7 @@ void UnkStruct_02185244::func_ov090_021830a4() {
 }
 
 BOOL UnkStruct_02185244::func_ov090_0218306c(Unk0201b0e8B *a) {
-    ReactiveObject *v1 = a->mUnk_04;
+    ReactiveObject *v1 = a->mOwner;
     if (func_ov090_0218306c_inline(v1->mGroup, 2)) {
         return func_ov090_0218306c_inline(v1->mBehaviorState, 9);
     }

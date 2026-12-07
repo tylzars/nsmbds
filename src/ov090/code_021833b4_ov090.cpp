@@ -59,7 +59,7 @@ void UnkStruct_02185364::func_ov090_021838b8() {
     s32 v2 = 5;
     s32 v3 = 16;
     do {
-        SlotPlayer *v4 = (SlotPlayer *) v1->mUnk_04;
+        SlotPlayer *v4 = (SlotPlayer *) v1->mOwner;
         if (v4->mGroup == 1) {
             s8 v5 = v4->mOwnerSlot;
             if ((u32) v5 < 2) {
@@ -81,7 +81,7 @@ void UnkStruct_02185364::func_ov090_021838b8() {
                 mUnk_5fc = 0;
             }
         }
-        v1 = v1->mUnk_0c;
+        v1 = v1->mNextObject;
     } while (v1 != 0);
 }
 

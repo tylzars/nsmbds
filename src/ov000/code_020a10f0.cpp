@@ -20,7 +20,7 @@ inline Vector::Vector() {}
 ColliderObject::ColliderObject() {
     mUnk_1d0.mLineAttachment = &mUnk_288;
     mUnk_288.InitOwner(this, 0);
-    mUnk_288.mUnk_18 = &mUnk_1d0;
+    mUnk_288.mTileContact = &mUnk_1d0;
     mUnk_2bc = 0;
     mPushedSideBits = 0;
 }
@@ -38,7 +38,7 @@ s32 ColliderObject::TryPassExecuteGate() {
         return 0;
     }
     ClearAttachCandidates(&mUnk_1d0);
-    mUnk_288.func_0201d794();
+    mUnk_288.ClearFoundLine();
     mUnk_2c0 = 1;
     return 1;
 }
@@ -48,7 +48,7 @@ void ColliderObject::ProcessExecuteResult(s32 b) {
         mCollider.func_ov000_020a4714();
         if (mEndRequested == 0) {
             TryAddToParentLists(&mUnk_1d0);
-            mUnk_288.func_0201d730();
+            mUnk_288.TryAttachToFoundLine();
         }
     }
     UnkStruct_020a0edc::ProcessExecuteResult(b);

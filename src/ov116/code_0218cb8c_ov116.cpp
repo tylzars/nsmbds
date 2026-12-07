@@ -81,8 +81,8 @@ void SinkingSurface::UpdateTargetsFromRiders() {
     s32 segmentIndex = 0;
     do {
         for (Unk0201b0e8B *riderLink = mSegments[segmentIndex].mUnk_10; riderLink != 0;
-             riderLink = riderLink->mUnk_0c) {
-            SlotPlayer *rider = (SlotPlayer *) riderLink->mUnk_04;
+             riderLink = riderLink->mNextObject) {
+            SlotPlayer *rider = (SlotPlayer *) riderLink->mOwner;
             if (rider->mGroup != 1) {
                 continue;
             }

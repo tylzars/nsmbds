@@ -575,7 +575,7 @@ void ReactiveObject::StopBeingCarried() {
     mCollider.mUnk_14.mUnk_11 = 0;
     mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) func_ov000_02098c78;
     mOwnerSlot = -1;
-    mUnk_288.func_0201d954(NULL);
+    mUnk_288.SetLine(NULL);
     mUnk_1d0.mContactFlags = 0;
     mFlags &= 0xfffe;
 }
@@ -919,7 +919,7 @@ void ReactiveObject::StopSlide() {
 
 BOOL ReactiveObject::AdvanceSlideState() {
     SlotPlayer *p = GetObjectBySlot(mOwnerSlot);
-    mUnk_288.mUnk_32 &= ~8;
+    mUnk_288.mAttachFlags &= ~8;
     BOOL f = data_02085a84 != 0;
     if (f) {
         Vector v = ComputeVectorSum(&mPos, &mCenterOffset);

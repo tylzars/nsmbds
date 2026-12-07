@@ -78,14 +78,14 @@ s32 MHole::ComputeContactKind() {
     Unk0201b0e8B *contactNode = mBounds.mUnk_10;
     s32 result = 0;
     while (contactNode != 0) {
-        Unk021894a8A *touching = (Unk021894a8A *) contactNode->mUnk_04;
+        Unk021894a8A *touching = (Unk021894a8A *) contactNode->mOwner;
         if (touching->mUnk_11c == 1) {
             if ((touching->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
                 return 2;
             }
             result = 1;
         }
-        contactNode = contactNode->mUnk_0c;
+        contactNode = contactNode->mNextObject;
     }
     return result;
 }
