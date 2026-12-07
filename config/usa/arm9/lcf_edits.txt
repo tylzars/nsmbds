@@ -4524,11 +4524,11 @@ alias data_ov047_021483b0 _ZTV5Dossy 196
 alias data_ov118_0218ff00 _ZTV10WTurntable 8
 alias data_ov077_0217c694 data_ov077_0217c690 4
 alias data_ov077_0217c6b8 _ZTV18UnkStruct_0217c6b8 8
-alias data_ov054_0217118c _ZTV18UnkStruct_0217118c 8
-alias data_ov054_021712a8 _ZTV18UnkStruct_021712a8 8
-alias data_ov054_021713c4 _ZTV18UnkStruct_021713c4 8
-alias data_ov054_021714e0 _ZTV18UnkStruct_021714e0 8
-alias data_ov054_021715fc _ZTV18UnkStruct_021715fc 8
+alias data_ov054_0217118c _ZTV13RedTileSwitch 8
+alias data_ov054_021712a8 _ZTV9RedSwitch 8
+alias data_ov054_021713c4 _ZTV14BlueTileSwitch 8
+alias data_ov054_021714e0 _ZTV10BlueSwitch 8
+alias data_ov054_021715fc _ZTV9TileBlock 8
 alias data_ov129_02118fec _ZTV18UnkStruct_020c984c 8
 alias data_ov129_0211b2b0 _ZTV18UnkStruct_020fc7e8 8
 alias data_ov129_0211a038 _ZTV18UnkStruct_020e5864 8

@@ -17,11 +17,11 @@
 #include "ov000/code_020b2408.h"
 #include "ov010/code_020e6320.h"
 
-ProcessKindRecord data_ov054_0217102c = {{func_ov054_0216bb2c, 0xf3, 0x61}, 0};
-ProcessKindRecord data_ov054_02171038 = {{func_ov054_0216bac4, 0xf4, 0x62}, 0};
-ProcessKindRecord data_ov054_02171044 = {{func_ov054_0216ba5c, 0xf5, 0x63}, 0};
-ProcessKindRecord data_ov054_0217105c = {{func_ov054_0216b98c, 0xf7, 0x65}, 0};
-ProcessKindRecord data_ov054_02171050 = {{func_ov054_0216b9f4, 0xf6, 0x64}, 0};
+ProcessKindRecord data_ov054_0217102c = {{CreateTileBlock, 0xf3, 0x61}, 0};
+ProcessKindRecord data_ov054_02171038 = {{CreateBlueSwitch, 0xf4, 0x62}, 0};
+ProcessKindRecord data_ov054_02171044 = {{CreateBlueTileSwitch, 0xf5, 0x63}, 0};
+ProcessKindRecord data_ov054_0217105c = {{CreateRedTileSwitch, 0xf7, 0x65}, 0};
+ProcessKindRecord data_ov054_02171050 = {{CreateRedSwitch, 0xf6, 0x64}, 0};
 ProcessKindRecord data_ov054_02171020 = {{CreateBlock, 0xf2, 0x60}, 0};
 
 extern "C" const u16 gHoldTimerStartValues[10] = {0, 0x165, 0x56, 0xab, 0x50, 0x64, 0x78, 0x8c, 0xb4, 0};
@@ -109,24 +109,24 @@ Process *CreateBlock(void) {
     return new Block;
 }
 
-Process *func_ov054_0216bb2c(void) {
-    return new UnkStruct_021715fc;
+Process *CreateTileBlock(void) {
+    return new TileBlock;
 }
 
-Process *func_ov054_0216bac4(void) {
-    return new UnkStruct_021714e0;
+Process *CreateBlueSwitch(void) {
+    return new BlueSwitch;
 }
 
-Process *func_ov054_0216ba5c(void) {
-    return new UnkStruct_021713c4;
+Process *CreateBlueTileSwitch(void) {
+    return new BlueTileSwitch;
 }
 
-Process *func_ov054_0216b9f4(void) {
-    return new UnkStruct_021712a8;
+Process *CreateRedSwitch(void) {
+    return new RedSwitch;
 }
 
-Process *func_ov054_0216b98c(void) {
-    return new UnkStruct_0217118c;
+Process *CreateRedTileSwitch(void) {
+    return new RedTileSwitch;
 }
 
 void ResolveBlockPlayerContact(Block *block, ReactiveObject *other) {
@@ -176,22 +176,22 @@ void ResolveBlockTopContact(Block *block, SlotPlayer *other) {
     if (block->mHasBottomContact == 0) {
         return;
     }
-    u16 v4 = ((ReactiveObject *) other)->mFlags;
-    if ((v4 & 1) != 0) {
-        ((ReactiveObject *) other)->mFlags = v4 & ~1;
-        u8 v5 = ((ReactiveObject *) other)->mScoreKind;
-        u8 v6 = block->mChainCount;
-        if (v5 != 2) {
-            if (v5 == 0) {
-                block->AddScoreAtOffsetUnlessTwoSlots(v6, 0, 0x18000, 0);
+    u16 otherFlags = ((ReactiveObject *) other)->mFlags;
+    if ((otherFlags & 1) != 0) {
+        ((ReactiveObject *) other)->mFlags = otherFlags & ~1;
+        u8 scoreKind = ((ReactiveObject *) other)->mScoreKind;
+        u8 chainCount = block->mChainCount;
+        if (scoreKind != 2) {
+            if (scoreKind == 0) {
+                block->AddScoreAtOffsetUnlessTwoSlots(chainCount, 0, 0x18000, 0);
             } else {
-                block->AddScoreAtOffset(v6, 0, 0x18000, 0);
+                block->AddScoreAtOffset(chainCount, 0, 0x18000, 0);
             }
         }
-        if (v6 < 8) {
-            v6 = v6 + 1;
+        if (chainCount < 8) {
+            chainCount = chainCount + 1;
         }
-        block->mChainCount = v6;
+        block->mChainCount = chainCount;
     }
     ((ReactiveObject *) other)->mPendingReactions |= 0x80;
     ((ReactiveObject *) other)->mHazardSide = ((other->mPos.x - block->mPos.x) & 0x80000000) >> 31;
@@ -258,7 +258,7 @@ void Block::StartTopPlayersJump() {
 void Block::StartBumpOrFlip() {
     s32 bumpKind = 0;
     s8 contactSlot = -1;
-    mUnk_5c2 = 0;
+    mStaysTileForm = 0;
     if (mBottomContactSlotPlayerOne != -1) {
         contactSlot = mBottomContactSlotPlayerOne;
         bumpKind = 1;
@@ -286,12 +286,12 @@ void Block::StartBumpOrFlip() {
     if ((mBounds.mContactFlags & 0x1000000) != 0) {
         if (bumpKind == 1) {
             if (mIsFlippable != 0) {
-                mUnk_5c2 = 1;
+                mStaysTileForm = 1;
             }
             SetCurrentFunc(&gBlockBumpUpFuncEntry);
         } else if (bumpKind == 2) {
             if (mIsFlippable != 0) {
-                mUnk_5c2 = 1;
+                mStaysTileForm = 1;
             }
             SetCurrentFunc(&gBlockBumpDownFuncEntry);
         }
@@ -486,9 +486,9 @@ BOOL Block::AdvanceActivate() {
             }
             if (mFirstFlagHandle != 0) {
                 if (mIsFlagInverted != 0) {
-                    func_ov000_020995a4(mFlagIndex, (u8) mDurationTens, 0, 0, mUnk_568);
+                    func_ov000_020995a4(mFlagIndex, (u8) mDurationTens, 0, 0, mHasTickSound);
                 } else {
-                    func_ov000_020995a4(mFlagIndex, (u8) mDurationTens, 1, 0, mUnk_568);
+                    func_ov000_020995a4(mFlagIndex, (u8) mDurationTens, 1, 0, mHasTickSound);
                 }
                 if (mDurationTens != 0) {
                     timerStarted = 1;
@@ -654,7 +654,7 @@ void Block::StartObjectForm(s32 heightOffset) {
 }
 
 BOOL Block::FinishBump() {
-    if (mUnk_5c2 != 0) {
+    if (mStaysTileForm != 0) {
         return SetCurrentFunc(&gBlockContactResponseFuncEntry);
     }
     gTileMapView->WriteTileValueFromTable((mPos.x - 0x8000) >> 12, -((mPos.y + 0x10000) >> 12), 1, 0);
@@ -947,12 +947,12 @@ s32 Block::TryInitOnCreate() {
     }
     if (mGlobalTimerId == 0) {
         if (mIsPermanent != 0) {
-            mUnk_568 = 0;
+            mHasTickSound = 0;
         } else {
-            mUnk_568 = 1;
+            mHasTickSound = 1;
         }
     } else {
-        mUnk_568 = 0;
+        mHasTickSound = 0;
     }
     if (mIsTileKind == 0) {
         if (mIsUpsideDown != 1) {
@@ -998,18 +998,18 @@ BOOL Block::AdvanceNormalState() {
         mSideContactSlotPlayerTwo = -1;
         mUnk_5e1 = 0;
     } else {
-        u8 v1 = 1;
+        u8 isActive = 1;
         if (mSecondFlagHandle != 0) {
             mBounds.RemoveFromList();
             if ((gFlags & ((u64) 1 << (mSecondFlagHandle - 1))) == 0) {
-                v1 = 0;
+                isActive = 0;
                 mVisible = 0;
             } else {
                 mVisible = 1;
                 mBounds.AddToList();
             }
         }
-        if (v1 != 0) {
+        if (isActive != 0) {
             AdvanceCurrentFuncOrDefault();
             mBounds.RefreshBounds();
         }
@@ -1029,13 +1029,13 @@ s32 Block::DrawObject() {
         AddMainOamEntriesScrolled(data_ov011_0212f180[gBlockTileImageIndices[gHoldFrameIndex]], mPos.x,
                                   mPos.y + mTileImageScale.mY * 8, 0x10, 0, 0, (&mTileImageScale), 0, 0, 0);
     } else {
-        RotationCenter v1;
-        Rotation v2 = mRotation;
-        PlaneVector v3(0x1000, 0x1000);
-        v1.mUnk_00 = 0;
-        v1.mCenterY = -8;
+        RotationCenter rotationCenter;
+        Rotation rotation = mRotation;
+        PlaneVector imageScale(0x1000, 0x1000);
+        rotationCenter.mUnk_00 = 0;
+        rotationCenter.mCenterY = -8;
         AddMainOamEntriesScrolled(data_ov054_0216fda4[gBlockSequenceImageIndices[(mSequenceRow << 2) + mSequenceIndex]],
-                                  mPos.x, mPos.y, 0x10, 0, 0, (&v3), v2.mAngleZ, &v1, 0);
+                                  mPos.x, mPos.y, 0x10, 0, 0, (&imageScale), rotation.mAngleZ, &rotationCenter, 0);
     }
     return 1;
 }

@@ -4,39 +4,39 @@
 
 class Process;
 
-class UnkStruct_021715fc : public Block {
+class TileBlock : public Block {
 public:
-    UnkStruct_021715fc() {}
-    virtual ~UnkStruct_021715fc() {}
+    TileBlock() {}
+    virtual ~TileBlock() {}
 };
 
-class UnkStruct_021714e0 : public Block {
+class BlueSwitch : public Block {
 public:
-    UnkStruct_021714e0() {}
-    virtual ~UnkStruct_021714e0() {}
+    BlueSwitch() {}
+    virtual ~BlueSwitch() {}
 };
 
-class UnkStruct_021713c4 : public Block {
+class BlueTileSwitch : public Block {
 public:
-    UnkStruct_021713c4() {}
-    virtual ~UnkStruct_021713c4() {}
+    BlueTileSwitch() {}
+    virtual ~BlueTileSwitch() {}
 };
 
-class UnkStruct_021712a8 : public Block {
+class RedSwitch : public Block {
 public:
-    UnkStruct_021712a8() {}
-    virtual ~UnkStruct_021712a8() {}
+    RedSwitch() {}
+    virtual ~RedSwitch() {}
 };
 
-class UnkStruct_0217118c : public Block {
+class RedTileSwitch : public Block {
 public:
-    UnkStruct_0217118c() {}
-    virtual ~UnkStruct_0217118c() {}
+    RedTileSwitch() {}
+    virtual ~RedTileSwitch() {}
 };
 
-Process *func_ov054_0216b98c(void);
-Process *func_ov054_0216b9f4(void);
-Process *func_ov054_0216ba5c(void);
-Process *func_ov054_0216bac4(void);
-Process *func_ov054_0216bb2c(void);
+Process *CreateRedTileSwitch(void);
+Process *CreateRedSwitch(void);
+Process *CreateBlueTileSwitch(void);
+Process *CreateBlueSwitch(void);
+Process *CreateTileBlock(void);
 Process *CreateBlock(void);

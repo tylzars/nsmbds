@@ -545,22 +545,22 @@ _Z25ResolveBlockBottomContactP5BlockP14ReactiveObject kind:function(arm,size=0x3
 _Z22ResolveBlockTopContactP5BlockP10SlotPlayer kind:function(arm,size=0x124) addr:0x0216b7b8
 _Z23ResolveBlockSideContactP5BlockP14ReactiveObject kind:function(arm,size=0x44) addr:0x0216b8dc
 _Z25ResolveBlockPlayerContactP5BlockP14ReactiveObject kind:function(arm,size=0x6c) addr:0x0216b920
-_Z19func_ov054_0216b98cv kind:function(arm,size=0x68) addr:0x0216b98c
-_Z19func_ov054_0216b9f4v kind:function(arm,size=0x68) addr:0x0216b9f4
-_Z19func_ov054_0216ba5cv kind:function(arm,size=0x68) addr:0x0216ba5c
-_Z19func_ov054_0216bac4v kind:function(arm,size=0x68) addr:0x0216bac4
-_Z19func_ov054_0216bb2cv kind:function(arm,size=0x68) addr:0x0216bb2c
+_Z19CreateRedTileSwitchv kind:function(arm,size=0x68) addr:0x0216b98c
+_Z15CreateRedSwitchv kind:function(arm,size=0x68) addr:0x0216b9f4
+_Z20CreateBlueTileSwitchv kind:function(arm,size=0x68) addr:0x0216ba5c
+_Z16CreateBlueSwitchv kind:function(arm,size=0x68) addr:0x0216bac4
+_Z15CreateTileBlockv kind:function(arm,size=0x68) addr:0x0216bb2c
 _Z11CreateBlockv kind:function(arm,size=0x5c) addr:0x0216bb94
-_ZN18UnkStruct_021715fcD1Ev kind:function(arm,size=0x5c) addr:0x0216bbf0 weak
-_ZN18UnkStruct_021715fcD0Ev kind:function(arm,size=0x64) addr:0x0216bc4c weak
-_ZN18UnkStruct_021714e0D1Ev kind:function(arm,size=0x5c) addr:0x0216bcb0 weak
-_ZN18UnkStruct_021714e0D0Ev kind:function(arm,size=0x64) addr:0x0216bd0c weak
-_ZN18UnkStruct_021713c4D1Ev kind:function(arm,size=0x5c) addr:0x0216bd70 weak
-_ZN18UnkStruct_021713c4D0Ev kind:function(arm,size=0x64) addr:0x0216bdcc weak
-_ZN18UnkStruct_021712a8D1Ev kind:function(arm,size=0x5c) addr:0x0216be30 weak
-_ZN18UnkStruct_021712a8D0Ev kind:function(arm,size=0x64) addr:0x0216be8c weak
-_ZN18UnkStruct_0217118cD1Ev kind:function(arm,size=0x5c) addr:0x0216bef0 weak
-_ZN18UnkStruct_0217118cD0Ev kind:function(arm,size=0x64) addr:0x0216bf4c weak
+_ZN9TileBlockD1Ev kind:function(arm,size=0x5c) addr:0x0216bbf0 weak
+_ZN9TileBlockD0Ev kind:function(arm,size=0x64) addr:0x0216bc4c weak
+_ZN10BlueSwitchD1Ev kind:function(arm,size=0x5c) addr:0x0216bcb0 weak
+_ZN10BlueSwitchD0Ev kind:function(arm,size=0x64) addr:0x0216bd0c weak
+_ZN14BlueTileSwitchD1Ev kind:function(arm,size=0x5c) addr:0x0216bd70 weak
+_ZN14BlueTileSwitchD0Ev kind:function(arm,size=0x64) addr:0x0216bdcc weak
+_ZN9RedSwitchD1Ev kind:function(arm,size=0x5c) addr:0x0216be30 weak
+_ZN9RedSwitchD0Ev kind:function(arm,size=0x64) addr:0x0216be8c weak
+_ZN13RedTileSwitchD1Ev kind:function(arm,size=0x5c) addr:0x0216bef0 weak
+_ZN13RedTileSwitchD0Ev kind:function(arm,size=0x64) addr:0x0216bf4c weak
 data_ov054_0216bfb0 kind:data(any) addr:0x0216bfb0
 data_ov054_0216bfb8 kind:data(word[3]) addr:0x0216bfb8
 data_ov054_0216bfc4 kind:data(any) addr:0x0216bfc4
@@ -1205,15 +1205,15 @@ data_ov054_02171050 kind:data(any) addr:0x02171050 ambiguous
 data_ov054_0217105c kind:data(any) addr:0x0217105c ambiguous
 _ZTV5Block kind:data(word[71]) addr:0x02171068
 data_ov054_02171070 kind:data(word[69]) addr:0x02171070
-_ZTV18UnkStruct_0217118c kind:data(word[71]) addr:0x02171184 weak
+_ZTV13RedTileSwitch kind:data(word[71]) addr:0x02171184 weak
 data_ov054_0217118c kind:data(word[69]) addr:0x0217118c
-_ZTV18UnkStruct_021712a8 kind:data(word[71]) addr:0x021712a0 weak
+_ZTV9RedSwitch kind:data(word[71]) addr:0x021712a0 weak
 data_ov054_021712a8 kind:data(word[69]) addr:0x021712a8
-_ZTV18UnkStruct_021713c4 kind:data(word[71]) addr:0x021713bc weak
+_ZTV14BlueTileSwitch kind:data(word[71]) addr:0x021713bc weak
 data_ov054_021713c4 kind:data(word[69]) addr:0x021713c4
-_ZTV18UnkStruct_021714e0 kind:data(word[71]) addr:0x021714d8 weak
+_ZTV10BlueSwitch kind:data(word[71]) addr:0x021714d8 weak
 data_ov054_021714e0 kind:data(word[69]) addr:0x021714e0
-_ZTV18UnkStruct_021715fc kind:data(word[71]) addr:0x021715f4 weak
+_ZTV9TileBlock kind:data(word[71]) addr:0x021715f4 weak
 data_ov054_021715fc kind:data(word[69]) addr:0x021715fc
 data_ov054_02171720 kind:bss addr:0x02171720
 data_ov054_02171724 kind:bss(size=0x4) addr:0x02171724

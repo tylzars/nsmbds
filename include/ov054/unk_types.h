@@ -269,7 +269,7 @@ public:
     /* 4e8 */ Bounds mBounds;
     /* 554 */ Vector mBoundsScale;
     /* 564 */ Unk02169a28Fn *mCurrentFuncEntry;
-    /* 568 */ s32 mUnk_568;
+    /* 568 */ s32 mHasTickSound;
     /* 56c */ PlaneVector mPointValuePos;
     /* 578 */ s32 mUnk_578;
     /* 57c */ s32 mIsTileKind;
@@ -295,7 +295,7 @@ public:
     /* 5bc */ u16 mSequenceTimer;
     /* 5be */ u16 mHoldTimer;
     /* 5c0 */ u16 mSequenceRow;
-    /* 5c2 */ u8 mUnk_5c2;
+    /* 5c2 */ u8 mStaysTileForm;
     /* 5c3 */ s8 mCurrentFuncStep;
     /* 5c4 */ PlaneVector mTileImageScale;
     /* 5d0 */ s32 mIsFlippable;
