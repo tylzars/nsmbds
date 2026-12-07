@@ -14,7 +14,7 @@ class TileMapView;
 
 class SandWorm;
 
-typedef void (SandWorm::*Unk02133a9cFn)();
+typedef BOOL (SandWorm::*Unk02133a9cFn)();
 
 struct Unk02133a9cA {
     /* 00 */ s32 mUnk_00;

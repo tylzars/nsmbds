@@ -165,7 +165,7 @@ _ZN13ContentObject24AdvanceEndTimerAndToggleEv kind:function(arm,size=0x98) addr
 _ZN13ContentObject25StartEndTimerWhenTwoSlotsEv kind:function(arm,size=0x34) addr:0x020d4db4
 _ZN13ContentObject13ReactToHazardEv kind:function(arm,size=0x7c) addr:0x020d4de8
 _ZN13ContentObject27AdvanceHandlerFuncOrDefaultEv kind:function(arm,size=0x54) addr:0x020d4e64
-_ZN13ContentObject14SetHandlerFuncEMS_FvvE kind:function(arm,size=0x98) addr:0x020d4eb8
+_ZN13ContentObject14SetHandlerFuncEMS_FivE kind:function(arm,size=0x98) addr:0x020d4eb8
 _Z28RecordSlotOrReverseVelocityXP8ColliderS0_ kind:function(arm,size=0x88) addr:0x020d4f50
 _Z19func_ov010_020d4fd8v kind:function(arm,size=0x94) addr:0x020d4fd8
 _Z19func_ov010_020d506cv kind:function(arm,size=0x60) addr:0x020d506c
@@ -1903,25 +1903,25 @@ data_ov010_02124014 kind:data(any) addr:0x02124014
 data_ov010_02124020 kind:data(any) addr:0x02124020
 _ZTV12ContentBlock kind:data(any) addr:0x02124040
 _ZTV12BumpingBlock kind:data(word[69]) addr:0x02124154 weak
-@3843 kind:data(any) addr:0x02124268 local
-@3823 kind:data(any) addr:0x02124270 local
+@3854 kind:data(any) addr:0x02124268 local
+@3830 kind:data(any) addr:0x02124270 local
 @3743 kind:data(any) addr:0x02124278 local
-@3813 kind:data(any) addr:0x02124280 local
-@3858 kind:data(any) addr:0x02124288 local
+@3818 kind:data(any) addr:0x02124280 local
+@3872 kind:data(any) addr:0x02124288 local
 @3773 kind:data(any) addr:0x02124290 local
 @3758 kind:data(any) addr:0x02124298 local
 @3738 kind:data(any) addr:0x021242a0 local
-@3863 kind:data(any) addr:0x021242a8 local
+@3878 kind:data(any) addr:0x021242a8 local
 @3728 kind:data(any) addr:0x021242b0 local
-@3808 kind:data(any) addr:0x021242b8 local
-@3803 kind:data(any) addr:0x021242c0 local
-@3838 kind:data(any) addr:0x021242c8 local
-@3833 kind:data(any) addr:0x021242d0 local
-@3853 kind:data(any) addr:0x021242d8 local
+@3812 kind:data(any) addr:0x021242b8 local
+@3806 kind:data(any) addr:0x021242c0 local
+@3848 kind:data(any) addr:0x021242c8 local
+@3842 kind:data(any) addr:0x021242d0 local
+@3866 kind:data(any) addr:0x021242d8 local
 @3753 kind:data(any) addr:0x021242e0 local
-@3828 kind:data(any) addr:0x021242e8 local
-@3848 kind:data(any) addr:0x021242f0 local
-@3818 kind:data(any) addr:0x021242f8 local
+@3836 kind:data(any) addr:0x021242e8 local
+@3860 kind:data(any) addr:0x021242f0 local
+@3824 kind:data(any) addr:0x021242f8 local
 @3733 kind:data(any) addr:0x02124300 local
 @3763 kind:data(any) addr:0x02124308 local
 @3723 kind:data(any) addr:0x02124310 local
@@ -1930,8 +1930,8 @@ _ZTV12BumpingBlock kind:data(word[69]) addr:0x02124154 weak
 @3708 kind:data(any) addr:0x02124328 local
 @3703 kind:data(any) addr:0x02124330 local
 @3698 kind:data(any) addr:0x02124338 local
-@3798 kind:data(any) addr:0x02124340 local
-@3793 kind:data(any) addr:0x02124348 local
+@3800 kind:data(any) addr:0x02124340 local
+@3794 kind:data(any) addr:0x02124348 local
 data_ov010_02124350 kind:data(any) addr:0x02124350
 data_ov010_0212435c kind:data(any) addr:0x0212435c
 _ZTV13ContentObject kind:data(word[69]) addr:0x02124368

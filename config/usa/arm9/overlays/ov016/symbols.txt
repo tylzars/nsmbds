@@ -53,7 +53,7 @@ _ZN8SandWorm19ResolveEnemyContactEP8ColliderP14ReactiveObject kind:function(arm,
 _ZN8SandWorm17StartHurtOrDefeatEi kind:function(arm,size=0xd4) addr:0x021333d4
 _ZN8SandWorm11UpdateFlashEv kind:function(arm,size=0x54) addr:0x021334a8
 _ZN8SandWorm27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x021334fc
-_ZN8SandWorm14SetCurrentFuncEPMS_FvvE kind:function(arm,size=0x8c) addr:0x02133544
+_ZN8SandWorm14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x02133544
 _Z17LoadSandWormFilesv kind:function(arm,size=0x60) addr:0x021335d0
 _Z14CreateSandWormv kind:function(arm,size=0xb8) addr:0x02133630
 data_ov016_021336e8 kind:data(any) addr:0x021336e8

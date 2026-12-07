@@ -1756,71 +1756,71 @@ Unk02133a9cFn data_ov016_02133bd0;
 Unk02133a9cFn data_ov016_02133bc8;
 
 static inline Unk02133a9cFn func_ov016_02130eb8_inline2() {
-    return (Unk02133a9cFn) &SandWorm::AdvanceCarryPlayerDown;
+    return &SandWorm::AdvanceCarryPlayerDown;
 }
 
 static inline Unk02133a9cFn func_ov016_02131258_inline2() {
-    return (Unk02133a9cFn) &SandWorm::AdvanceHoldBeforeSubmerge;
+    return &SandWorm::AdvanceHoldBeforeSubmerge;
 }
 
 static inline Unk02133a9cFn func_ov016_02131128_inline2() {
-    return (Unk02133a9cFn) &SandWorm::AdvanceSubmerge;
+    return &SandWorm::AdvanceSubmerge;
 }
 
 static inline Unk02133a9cFn func_ov016_02131560_inline2() {
-    return (Unk02133a9cFn) &SandWorm::AdvanceRiseFull;
+    return &SandWorm::AdvanceRiseFull;
 }
 
 static inline Unk02133a9cFn func_ov016_02130a1c_inline2() {
-    return (Unk02133a9cFn) &SandWorm::AdvanceSquash;
+    return &SandWorm::AdvanceSquash;
 }
 
 static inline Unk02133a9cFn func_ov016_021320d8_inline2() {
-    return (Unk02133a9cFn) &SandWorm::AdvanceUntilFlag;
+    return &SandWorm::AdvanceUntilFlag;
 }
 
 static inline Unk02133a9cFn func_ov016_02130840_inline2() {
-    return (Unk02133a9cFn) &SandWorm::AdvanceDefeat;
+    return &SandWorm::AdvanceDefeat;
 }
 
 static inline Unk02133a9cFn func_ov016_02130434_inline2() {
-    return (Unk02133a9cFn) &SandWorm::AdvanceDefeatFinish;
+    return &SandWorm::AdvanceDefeatFinish;
 }
 
 static inline Unk02133a9cFn func_ov016_02130d0c_inline2() {
-    return (Unk02133a9cFn) &SandWorm::AdvanceThrowPlayerAway;
+    return &SandWorm::AdvanceThrowPlayerAway;
 }
 
 static inline Unk02133a9cFn func_ov016_0213173c_inline2() {
-    return (Unk02133a9cFn) &SandWorm::AdvancePartialRiseHold;
+    return &SandWorm::AdvancePartialRiseHold;
 }
 
 static inline Unk02133a9cFn func_ov016_0213131c_inline2() {
-    return (Unk02133a9cFn) &SandWorm::AdvanceAimAndShoot;
+    return &SandWorm::AdvanceAimAndShoot;
 }
 
 static inline Unk02133a9cFn func_ov016_0213198c_inline2() {
-    return (Unk02133a9cFn) &SandWorm::AdvanceRisePartial;
+    return &SandWorm::AdvanceRisePartial;
 }
 
 static inline Unk02133a9cFn func_ov016_02131b38_inline3() {
-    return (Unk02133a9cFn) &SandWorm::AdvanceRelocateWhileHidden;
+    return &SandWorm::AdvanceRelocateWhileHidden;
 }
 
 static inline Unk02133a9cFn func_ov016_02131e70_inline2() {
-    return (Unk02133a9cFn) &SandWorm::AdvanceIntroEnd;
+    return &SandWorm::AdvanceIntroEnd;
 }
 
 static inline Unk02133a9cFn func_ov016_02130c44_inline2() {
-    return (Unk02133a9cFn) &SandWorm::AdvanceStopThenSubmerge;
+    return &SandWorm::AdvanceStopThenSubmerge;
 }
 
 static inline Unk02133a9cFn func_ov016_02130ff4_inline2() {
-    return (Unk02133a9cFn) &SandWorm::AdvanceFallToHidden;
+    return &SandWorm::AdvanceFallToHidden;
 }
 
 static inline Unk02133a9cFn func_ov016_02131f74_inline2() {
-    return (Unk02133a9cFn) &SandWorm::AdvanceIntroRise;
+    return &SandWorm::AdvanceIntroRise;
 }
 
 struct Init {

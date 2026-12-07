@@ -27,7 +27,7 @@ struct Unk020d0be4A {
 };
 
 class ContentObject;
-typedef void (ContentObject::*Unk020d0be4Fn)();
+typedef BOOL (ContentObject::*Unk020d0be4Fn)();
 
 class ContentObject : public ReactiveObject {
 public:
