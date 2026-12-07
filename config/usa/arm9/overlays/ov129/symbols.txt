@@ -2087,7 +2087,7 @@ gMultiTrapPointOffsets kind:data(any) addr:0x02116214
 gMultiRoamerCountByPattern kind:data(word[15]) addr:0x0211623c
 gMultiDrawingBgColors kind:data(any) addr:0x02116278
 __sinit_code_020b8920_ov129.cpp kind:function(arm,size=0x4) addr:0x02116298 local
-__sinit_ov129_0211629c kind:function(arm,size=0x194) addr:0x0211629c
+__sinit_code_020bd4d8_ov129.cpp kind:function(arm,size=0x194) addr:0x0211629c local
 __sinit_ov129_02116430 kind:function(arm,size=0x17c) addr:0x02116430
 __sinit_code_020ccd94_ov129.cpp kind:function(arm,size=0x1cc) addr:0x021165ac local
 __sinit_code_020d0b14_ov129.cpp kind:function(arm,size=0x238) addr:0x02116778 local
@@ -2105,7 +2105,7 @@ __sinit_code_02102f9c_ov129.cpp kind:function(arm,size=0x1b4) addr:0x02117d6c lo
 __sinit_ov129_02117f20 kind:function(arm,size=0x1f4) addr:0x02117f20
 __sinit_code_02110428_ov129.cpp kind:function(arm,size=0x228) addr:0x02118114 local
 .p__sinit_code_020b8920_ov129.cpp kind:data(word) addr:0x0211833c local
-.p__sinit_ov129_0211629c kind:data(word) addr:0x02118340
+.p__sinit_code_020bd4d8_ov129.cpp kind:data(word) addr:0x02118340 local
 .p__sinit_ov129_02116430 kind:data(word) addr:0x02118344
 .p__sinit_code_020ccd94_ov129.cpp kind:data(word) addr:0x02118348 local
 .p__sinit_code_020d0b14_ov129.cpp kind:data(word) addr:0x0211834c local

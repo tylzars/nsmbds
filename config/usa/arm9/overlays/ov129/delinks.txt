@@ -66,6 +66,7 @@ src/ov129/code_020bcfc4_ov129.cpp:
 
 // provisional: file name and boundaries
 src/ov129/code_020bd4d8_ov129.cpp:
+    complete
     .text       start:0x020bd4d8 end:0x020bf864
     .init       start:0x0211629c end:0x02116430
     .rodata     start:0x02114f40 end:0x02114f6c
