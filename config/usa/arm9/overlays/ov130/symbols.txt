@@ -599,7 +599,7 @@ data_ov130_021385a4 kind:data(any) addr:0x021385a4
 data_ov130_021385a8 kind:data(any) addr:0x021385a8
 data_ov130_021385ac kind:data(any) addr:0x021385ac
 data_ov130_021385b0 kind:data(any) addr:0x021385b0
-@4118 kind:data(byte[22]) addr:0x02138660 local
+@4116 kind:data(byte[22]) addr:0x02138660 local
 data_ov130_02138678 kind:data(any) addr:0x02138678
 data_ov130_0213867c kind:data(any) addr:0x0213867c
 data_ov130_02138680 kind:data(any) addr:0x02138680

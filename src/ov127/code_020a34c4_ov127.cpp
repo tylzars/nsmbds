@@ -58,13 +58,13 @@ NNSG3dResFileHeader *gSdownAnimation;
 s32 data_ov127_020b8784;
 NNSG3dResFileHeader *gRollJumpAnimation;
 
-UnkStruct_021249ecB gJumpAnimationFile(0xd305);
-UnkStruct_021249ecB gAlternateJumpAnimationFile(0xd300);
-UnkStruct_021249ecB gRollJumpAnimationFile(0xd308);
-UnkStruct_021249ecB gWjmpAnimationFile(0xd30f);
-UnkStruct_021249ecB gSdownAnimationFile(0xd30a);
-UnkStruct_021249ecB gStruggleAnimationFile(0xd30b);
-UnkStruct_02124a5cB gModelFile(0xd307);
+UnkStruct_021249ecD gJumpAnimationFile(0xd305);
+UnkStruct_021249ecD gAlternateJumpAnimationFile(0xd300);
+UnkStruct_021249ecD gRollJumpAnimationFile(0xd308);
+UnkStruct_021249ecD gWjmpAnimationFile(0xd30f);
+UnkStruct_021249ecD gSdownAnimationFile(0xd30a);
+UnkStruct_021249ecD gStruggleAnimationFile(0xd30b);
+UnkStruct_02124a5cD gModelFile(0xd307);
 
 Character::Character() {}
 

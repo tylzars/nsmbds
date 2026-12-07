@@ -160,8 +160,8 @@ Floater *gFloaters;
 s32 gUsedStartRowIndices[3];
 ContactTarget *gContactTargets[4];
 
-UnkStruct_02124a5cB gFloaterModelFile(0xdc00);
-UnkStruct_021249ecB gFloaterAnimationFile(0xdc01);
+UnkStruct_02124a5cD gFloaterModelFile(0xdc00);
+UnkStruct_021249ecD gFloaterAnimationFile(0xdc01);
 
 static inline BOOL func_ov127_020a3128_inline(u16 a, s32 b) {
     return a == b;

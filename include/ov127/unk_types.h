@@ -396,26 +396,16 @@ public:
     }
 };
 
-class UnkStruct_02124a5cB : public Unk0204430c {
-public:
-    UnkStruct_02124a5cB(u32 a);
-    ~UnkStruct_02124a5cB();
-};
+#include "ov130/code_02123944_ov130.h"
 
-class UnkStruct_021249ecB : public Unk0204430c {
-public:
-    UnkStruct_021249ecB(u32 a);
-    ~UnkStruct_021249ecB();
-};
-
-extern UnkStruct_02124a5cB gFloaterModelFile;
-extern UnkStruct_021249ecB gFloaterAnimationFile;
-extern UnkStruct_02124a5cB gModelFile;
-extern UnkStruct_021249ecB gJumpAnimationFile;
-extern UnkStruct_021249ecB gAlternateJumpAnimationFile;
-extern UnkStruct_021249ecB gRollJumpAnimationFile;
-extern UnkStruct_021249ecB gWjmpAnimationFile;
-extern UnkStruct_021249ecB gSdownAnimationFile;
-extern UnkStruct_021249ecB gStruggleAnimationFile;
+extern UnkStruct_02124a5cD gFloaterModelFile;
+extern UnkStruct_021249ecD gFloaterAnimationFile;
+extern UnkStruct_02124a5cD gModelFile;
+extern UnkStruct_021249ecD gJumpAnimationFile;
+extern UnkStruct_021249ecD gAlternateJumpAnimationFile;
+extern UnkStruct_021249ecD gRollJumpAnimationFile;
+extern UnkStruct_021249ecD gWjmpAnimationFile;
+extern UnkStruct_021249ecD gSdownAnimationFile;
+extern UnkStruct_021249ecD gStruggleAnimationFile;
 
 extern MtxFx44 data_027e00d0;
