@@ -2106,9 +2106,9 @@ void SlotPlayer::StartAnm(s32 animationIndex, s32 blendFlag, s32 startFrameKind,
             entryIndex = row->mUnk_04;
             break;
     }
-    void *file = FindSlotFileData(fileId);
+    NNSG3dResFileHeader *file = FindSlotFileData(fileId);
     if (file != NULL) {
-        void *entry = func_0205a70c((Unk0205a70c *) file, entryIndex);
+        void *entry = func_0205a70c(file, entryIndex);
         if (entry != NULL) {
             mUnk_2c4.func_ov011_0212ce50((Unk02018e74A *) entry, blendFrames, row->mUnk_08, mAnimationSpeed,
                                          startFrame);
@@ -2144,11 +2144,11 @@ void SlotPlayer::func_ov010_02120a98() {
 
 void SlotPlayer::StartSecondAnimation(s32 tableIndex) {
     const Unk02122844 *row = &gSecondAnimationTable[tableIndex];
-    void *file = FindSlotFileData(row->mUnk_00);
+    NNSG3dResFileHeader *file = FindSlotFileData(row->mUnk_00);
     if (file == NULL) {
         return;
     }
-    void *entry = func_0205a70c((Unk0205a70c *) file, row->mUnk_04);
+    void *entry = func_0205a70c(file, row->mUnk_04);
     if (entry == NULL) {
         return;
     }
@@ -2191,11 +2191,11 @@ void SlotPlayer::StartTexturePatternAnimation(s32 animationIndex) {
     }
     mTexturePatternAnimationIndex = animationIndex;
     const Unk0212f714 *row = data_ov011_0212f714[tableSetIndex] + mTexturePatternAnimationIndex;
-    void *file = FindSlotFileData(data_ov011_0212e228[tableSetIndex]);
+    NNSG3dResFileHeader *file = FindSlotFileData(data_ov011_0212e228[tableSetIndex]);
     if (file == NULL) {
         return;
     }
-    void *entry = func_0205a70c((Unk0205a70c *) file, row->mUnk_00);
+    void *entry = func_0205a70c(file, row->mUnk_00);
     if (entry == NULL) {
         return;
     }

@@ -4,15 +4,11 @@
 #include "code_02057a78.h"
 #include "code_0205a390.h"
 #include "code_0205339c.h"
+#include "code_0205a340.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-typedef struct Unk0205a70c {
-    /* 00 */ u8 mUnk_00[12];
-    /* 0c */ u16 mUnk_0c;
-} Unk0205a70c;
 
 typedef struct Unk0205a70cB {
     /* 00 */ u8 mUnk_00[8];
@@ -39,7 +35,7 @@ typedef struct Unk0205aa80H {
     /* 02 */ s16 mUnk_02;
 } Unk0205aa80H;
 
-void *func_0205a70c(Unk0205a70c *a, u32 b);
+void *func_0205a70c(NNSG3dResFileHeader *a, u32 b);
 void getRotDataEx_(MtxFx33 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *jntAnm);
 void getScaleDataEx_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *jntAnm);
 void getScaleData_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *jntAnm);

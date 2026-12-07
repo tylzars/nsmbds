@@ -57,7 +57,7 @@ void DrawAtSnappedPos(void *bar, UnkStruct_02039208 *pos, u16 angle) {
     (drawer->*drawer->mDrawFunc)(&snappedPos, angle);
 }
 
-void Unk0212a86c::SetTextureParams(u32 texImageParam, u32 paletteBase) {
+void TextureParams::SetTextureParams(u32 texImageParam, u32 paletteBase) {
     mTexImageParam = texImageParam;
     mTexPlttBase = paletteBase;
 }
@@ -66,7 +66,7 @@ void LoadIDokanNsbtx(void) {
     func_02009c64(0xc70406f9, 0);
 }
 
-BOOL TryFillIDokanTextureParams(Unk0212a86c *records) {
+BOOL TryFillIDokanTextureParams(TextureParams *records) {
     const u32 *textureIndexPtr = gIDokanTextureIndices;
     NNSG3dResTex *texture = NNS_G3dGetTex(FindSlotFileData(0xc70406f9));
     s32 recordIndex;

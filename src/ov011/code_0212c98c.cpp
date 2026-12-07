@@ -83,7 +83,7 @@ BOOL UnkStruct_0212db78::func_ov011_0212d8b0(u32 a) {
     u32 n;
     s32 j;
     NNSG3dAnmObj *o;
-    void *v;
+    NNSG3dResFileHeader *v;
 
     for (i = 0; i < 2; i++) {
         mUnk_40[i].mUnk_00 = new UnkStruct_02019948();
@@ -105,7 +105,7 @@ BOOL UnkStruct_0212db78::func_ov011_0212d8b0(u32 a) {
     if (v == 0) {
         return 0;
     }
-    h = (Unk02018e74A *) func_0205a70c((Unk0205a70c *) v, 0);
+    h = (Unk02018e74A *) func_0205a70c(v, 0);
     if (h == 0) {
         return 0;
     }
@@ -146,7 +146,7 @@ BOOL UnkStruct_0212db78::func_ov011_0212d710() {
     UnkStruct_02019948 *q;
     NNSG3dResMdl *m;
     Unk02018e74A *h;
-    void *v;
+    NNSG3dResFileHeader *v;
     u32 r;
 
     for (i = 0; i < 2; i++) {
@@ -173,7 +173,7 @@ BOOL UnkStruct_0212db78::func_ov011_0212d710() {
     if (v == 0) {
         return 0;
     }
-    h = (Unk02018e74A *) func_0205a70c((Unk0205a70c *) v, 0);
+    h = (Unk02018e74A *) func_0205a70c(v, 0);
     if (h == 0) {
         return 0;
     }

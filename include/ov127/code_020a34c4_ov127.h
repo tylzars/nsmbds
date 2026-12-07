@@ -6,7 +6,6 @@
 #include "main/code_020a0edc.h"
 #include "ov130/code_02124a70_ov130.h"
 
-struct Unk0205a70c;
 
 class Character;
 typedef void (Character::*Unk020a4bb0Fn)();
@@ -70,7 +69,7 @@ extern u32 gStartCount;
 extern s32 gCharacterFallsRemaining;
 extern s32 data_ov127_020b8784;
 extern u16 gCurrentCameraIndex;
-extern Unk0205a70c **gAnimationTable[];
+extern NNSG3dResFileHeader **gAnimationTable[];
 
 
 void ResetCharactersAndSpeeds(s32 startCount, s32 startTableIndex);

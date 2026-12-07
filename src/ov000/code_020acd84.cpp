@@ -3392,7 +3392,7 @@ void TileMapView::StoreAttributeColumn(u16 b, u16 c, u16 d, u16 e) {
     } while (d >= c);
 }
 
-void TileMapView::func_ov000_020b3454(Unk020b3124A *b) {
+void TileMapView::func_ov000_020b3454(Unk020b2074A *b) {
     s16 y;
     s16 x;
     u16 *t;
@@ -3445,7 +3445,7 @@ void TileMapView::func_ov000_020b3454(Unk020b3124A *b) {
     }
 }
 
-void TileMapView::func_ov000_020b32b8(Unk020b3124A *b) {
+void TileMapView::func_ov000_020b32b8(Unk020b2074A *b) {
     s16 y;
     s16 z;
     u16 f;
@@ -3491,7 +3491,7 @@ void TileMapView::func_ov000_020b32b8(Unk020b3124A *b) {
     }
 }
 
-void TileMapView::ApplyAttributeRect(Unk020b3124A *b) {
+void TileMapView::ApplyAttributeRect(Unk020b2074A *b) {
     u16 f;
     u16 x;
     u16 y;
@@ -3512,7 +3512,7 @@ void TileMapView::ApplyAttributeRect(Unk020b3124A *b) {
     }
     for (; x < (u16) b->mUnk_02; x += 16) {
         y = b->mUnk_08;
-        if (y < b->mUnk_0a) {
+        if (y < (u16) b->mUnk_0a) {
             g = (x >> 4) & 15;
             do {
                 k = GetOrCreateAttributePage(x, y);
@@ -3521,7 +3521,7 @@ void TileMapView::ApplyAttributeRect(Unk020b3124A *b) {
                     t[(u16) (g + (u16) (y & 0xf0))] |= f;
                 }
                 y += 16;
-            } while (y < b->mUnk_0a);
+            } while (y < (u16) b->mUnk_0a);
         }
     }
     if (b->mUnk_14 & 0x40) {
@@ -6189,7 +6189,7 @@ void TileMapView::ApplyRectsAndRefreshSlots() {
             for (k = 0; k < 16; k++) {
                 p = &mAttributeRects[i][j][k];
                 if ((p->mUnk_14 & 3) == 3) {
-                    ApplyAttributeRect((Unk020b3124A *) p);
+                    ApplyAttributeRect(p);
                     p->mUnk_00 = 0;
                     p->mUnk_02 = 0;
                     p->mUnk_04 = 0;

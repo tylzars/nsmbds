@@ -32,7 +32,7 @@ FallingPart::~FallingPart() {}
 
 BOOL PartDropper::InitModelAndFallingParts() {
     NNSG3dResFileHeader *modelResource = func_ov130_02124a00(&mModelFile);
-    Unk0205a70c *waitFileAnimation = func_ov130_021249cc(&mWaitAnimationFile);
+    NNSG3dResFileHeader *waitFileAnimation = func_ov130_021249cc(&mWaitAnimationFile);
     func_ov130_021249cc(&mPickAnimationFile);
     func_ov130_021249cc(&mLikeAnimationFile);
     func_ov130_021249cc(&mHateAnimationFile);

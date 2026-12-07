@@ -56,7 +56,7 @@ public:
     /* 410 */ ReactiveObject *mCarried;
     /* 414 */ s32 mSquashAmount;
     /* 418 */ Unk020abcfc mBounds;
-    /* 484 */ Unk0212a86c mTextureParams[6];
+    /* 484 */ TextureParams mTextureParams[6];
     /* 4b4 */ ChainSegment mSegments[5];
     /* 4dc */ u16 mTargetAngle;
     /* 4de */ s16 mTiltAngle;

@@ -7,7 +7,6 @@
 
 struct NNSG3dResFileHeader;
 
-struct Unk0205a70c;
 
 struct TextureParams;
 

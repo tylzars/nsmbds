@@ -8,7 +8,6 @@
 #include "main/code_020030d8.h"
 
 struct Unk0204430c;
-struct Unk0205a70c;
 
 class MultiCharacter;
 typedef void (MultiCharacter::*Unk020bf710Fn)();
@@ -68,7 +67,7 @@ public:
     /* 110 */ u8 pad_110[0x8];
 };
 
-extern Unk0205a70c **gCharacterAnmTable[];
+extern NNSG3dResFileHeader **gCharacterAnmTable[];
 
 extern s32 gStartPosXForSix[];
 extern s32 gStartPosXByCount[][4];

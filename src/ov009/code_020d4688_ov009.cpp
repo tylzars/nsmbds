@@ -66,9 +66,9 @@ void UnkStruct_020d4968::func_ov009_020d47a0(s32 a, s32 b) {
         v2 = mUnk_004.func_ov011_0212ccc4();
     }
     u32 v3 = data_ov009_020d96d0[a];
-    void *v4 = FindSlotFileData(v1->mUnk_00);
+    NNSG3dResFileHeader *v4 = FindSlotFileData(v1->mUnk_00);
     if (v4 != NULL) {
-        void *v5 = func_0205a70c((Unk0205a70c *) v4, v3);
+        void *v5 = func_0205a70c(v4, v3);
         if (v5 != NULL) {
             mUnk_004.func_ov011_0212ce50((Unk02018e74A *) v5, 0, v1->mUnk_0c, v1->mUnk_08, v2);
         }
@@ -83,11 +83,11 @@ void UnkStruct_020d4968::func_ov009_020d4718(s32 a) {
     mUnk_3d0 = a;
     u8 v1 = mUnk_3d4;
     const Unk0212f714 *v2 = data_ov011_0212f714[v1] + mUnk_3d0;
-    void *v3 = FindSlotFileData(data_ov011_0212e228[v1]);
+    NNSG3dResFileHeader *v3 = FindSlotFileData(data_ov011_0212e228[v1]);
     if (v3 == NULL) {
         return;
     }
-    void *v4 = func_0205a70c((Unk0205a70c *) v3, v2->mUnk_00);
+    void *v4 = func_0205a70c(v3, v2->mUnk_00);
     if (v4 == NULL) {
         return;
     }

@@ -46,17 +46,17 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 u8 gIsIndicatorShown;
 u16 gIndicatorAngle;
 s32 gStartTableIndex;
-Unk0205a70c *gAlternateJumpAnimation;
-Unk0205a70c *gWjmpAnimation;
+NNSG3dResFileHeader *gAlternateJumpAnimation;
+NNSG3dResFileHeader *gWjmpAnimation;
 u32 gStartCount;
 s32 gCharacterFallsRemaining;
 s32 gCharacterTotal;
-Unk0205a70c *gJumpAnimation;
+NNSG3dResFileHeader *gJumpAnimation;
 Character *gCharacterArray;
-Unk0205a70c *gStruggleAnimation;
-Unk0205a70c *gSdownAnimation;
+NNSG3dResFileHeader *gStruggleAnimation;
+NNSG3dResFileHeader *gSdownAnimation;
 s32 data_ov127_020b8784;
-Unk0205a70c *gRollJumpAnimation;
+NNSG3dResFileHeader *gRollJumpAnimation;
 
 UnkStruct_021249ecB gJumpAnimationFile(0xd305);
 UnkStruct_021249ecB gAlternateJumpAnimationFile(0xd300);
@@ -129,7 +129,7 @@ s32 gRequestLaunchVelocityY = 0x5000;
 s32 gMaxFallVelocityY = -0x2400;
 s32 gFallGravity = 0xe0;
 s32 gLaunchVelocityXPerPixel = 0x200;
-Unk0205a70c **gAnimationTable[3] = {&gJumpAnimation, &gAlternateJumpAnimation, &gWjmpAnimation};
+NNSG3dResFileHeader **gAnimationTable[3] = {&gJumpAnimation, &gAlternateJumpAnimation, &gWjmpAnimation};
 
 void Character::StartHiddenTimer() {
     mTimer = 60;

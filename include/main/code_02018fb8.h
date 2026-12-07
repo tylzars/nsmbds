@@ -8,7 +8,6 @@
 
 struct NNSG3dResFileHeader;
 struct NNSG3dResMatData;
-struct Unk0205a70c;
 
 struct Unk02018fb8B {
     /* 00 */ NNSG3dAnmObj *mUnk_00;
@@ -63,7 +62,7 @@ public:
     /* 04 */ NNSG3dRenderObj *mUnk_04;
     /* 08 */ NNSG3dResMdl *mUnk_08;
     /* 0c */ NNSG3dResTex *mUnk_0c;
-    /* 10 */ Unk0205a70c *mUnk_10;
+    /* 10 */ NNSG3dResFileHeader *mUnk_10;
     /* 14 */ u32 *mUnk_14;
 };
 
@@ -80,7 +79,7 @@ public:
     void func_ov071_02178678(u32 b, s32 c);
 
     /* 90 */ UnkStruct_0201fe74 mUnk_90;
-    /* 9c */ Unk0205a70c *mUnk_9c;
+    /* 9c */ NNSG3dResFileHeader *mUnk_9c;
     /* a0 */ NNSG3dAnmObj *mUnk_a0;
     /* a4 */ s32 mUnk_a4;
 };
@@ -99,7 +98,7 @@ public:
     void StartAnimationBlend(s32 a, s32 b, s32 c, s32 d, u16 e);
 
     /* 90 */ UnkStruct_0201fe74 mFrameIndexCounter;
-    /* 9c */ Unk0205a70c *mAnimationFile;
+    /* 9c */ NNSG3dResFileHeader *mAnimationFile;
     /* a0 */ Unk02018fb8B mAnimationEntries[2];
     /* b0 */ s32 mAnimationIndex;
     /* b4 */ s32 mUnk_b4;

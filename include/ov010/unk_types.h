@@ -378,6 +378,7 @@ public:
 };
 
 struct TextureParams {
+    void SetTextureParams(u32 b, u32 c);
     /* 00 */ u32 mTexImageParam;
     /* 04 */ u32 mTexPlttBase;
 };

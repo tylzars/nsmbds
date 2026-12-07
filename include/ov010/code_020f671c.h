@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk0212a86c;
+struct TextureParams;
 class UnkStruct_020391e8;
 class UnkStruct_02039208;
 
@@ -23,5 +23,5 @@ extern const u8 data_ov010_021225e0[3][2][2];
 extern const u8 data_ov010_021225ec[3][2][2];
 
 void LoadPartQuadBarFiles(void);
-void DrawSegmentChainAtPos(Unk0212a86c *textureParams, UnkStruct_02039208 *pos, ChainSegment *segments,
+void DrawSegmentChainAtPos(TextureParams *textureParams, UnkStruct_02039208 *pos, ChainSegment *segments,
                            ChainSegment *segmentsEnd, s32 squashAmount);

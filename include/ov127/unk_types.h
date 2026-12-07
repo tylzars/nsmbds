@@ -222,19 +222,19 @@ extern u16 gIndicatorAngle;
 
 extern s32 gStartTableIndex;
 
-extern Unk0205a70c *gAlternateJumpAnimation;
+extern NNSG3dResFileHeader *gAlternateJumpAnimation;
 
-extern Unk0205a70c *gWjmpAnimation;
+extern NNSG3dResFileHeader *gWjmpAnimation;
 
 extern s32 gCharacterTotal;
 
-extern Unk0205a70c *gJumpAnimation;
+extern NNSG3dResFileHeader *gJumpAnimation;
 
-extern Unk0205a70c *gStruggleAnimation;
+extern NNSG3dResFileHeader *gStruggleAnimation;
 
-extern Unk0205a70c *gSdownAnimation;
+extern NNSG3dResFileHeader *gSdownAnimation;
 
-extern Unk0205a70c *gRollJumpAnimation;
+extern NNSG3dResFileHeader *gRollJumpAnimation;
 
 extern u8 gMicLevel;
 
@@ -374,7 +374,7 @@ void *func_ov130_021249ec(void *a, u32 b);
 Unk0204430c *func_ov130_02124a48(Unk0204430c *a);
 Unk0204430c *func_ov130_021249d8(Unk0204430c *a);
 NNSG3dResFileHeader *func_ov130_02124a00(Unk0204430c *a);
-Unk0205a70c *func_ov130_021249cc(Unk0204430c *a);
+NNSG3dResFileHeader *func_ov130_021249cc(Unk0204430c *a);
 
 class UnkStruct_02124a5c : public Unk0204430c {
 public:

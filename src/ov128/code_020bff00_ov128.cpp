@@ -158,7 +158,7 @@ static inline Unk020c2008Fn func_ov128_020fe6b0_inline() {
     return &UnkStruct_020c2008::func_ov128_020c1730;
 }
 
-Unk0205a70c **data_ov128_020fe6c8[] = {&data_ov128_02104cac, &data_ov128_02104c84, &data_ov128_02104c68};
+NNSG3dResFileHeader **data_ov128_020fe6c8[] = {&data_ov128_02104cac, &data_ov128_02104c84, &data_ov128_02104c68};
 
 UnkStruct_02124a5cD data_ov128_02104d1c(0xd307);
 UnkStruct_021249ecD data_ov128_02104ce4(0xd305);
@@ -181,24 +181,24 @@ s32 gLaunchSpeedX = gInitialLaunchSpeedX;
 s32 data_ov128_02104c74 = data_ov128_020fb2d0;
 s32 data_ov128_02104c78 = data_ov128_020fb2dc;
 s16 data_ov128_02104c54;
-Unk0205a70c *data_ov128_02104c58;
-Unk0205a70c *data_ov128_02104c60;
-Unk0205a70c *data_ov128_02104c64;
-Unk0205a70c *data_ov128_02104c68;
-Unk0205a70c *data_ov128_02104c6c;
-Unk0205a70c *data_ov128_02104c7c;
-Unk0205a70c *data_ov128_02104c80;
-Unk0205a70c *data_ov128_02104c84;
-Unk0205a70c *data_ov128_02104c88;
-Unk0205a70c *data_ov128_02104c8c;
+NNSG3dResFileHeader *data_ov128_02104c58;
+NNSG3dResFileHeader *data_ov128_02104c60;
+NNSG3dResFileHeader *data_ov128_02104c64;
+NNSG3dResFileHeader *data_ov128_02104c68;
+NNSG3dResFileHeader *data_ov128_02104c6c;
+NNSG3dResFileHeader *data_ov128_02104c7c;
+NNSG3dResFileHeader *data_ov128_02104c80;
+NNSG3dResFileHeader *data_ov128_02104c84;
+NNSG3dResFileHeader *data_ov128_02104c88;
+NNSG3dResFileHeader *data_ov128_02104c8c;
 s32 data_ov128_02104c90;
 s32 gArrayCount;
 s32 data_ov128_02104c9c;
 s32 gOffscreenCount;
 s32 gStartPositionIndex;
 UnkStruct_020c2008 *gArray;
-Unk0205a70c *data_ov128_02104cac;
-Unk0205a70c *data_ov128_02104cb0;
+NNSG3dResFileHeader *data_ov128_02104cac;
+NNSG3dResFileHeader *data_ov128_02104cb0;
 
 BOOL UnkStruct_020c2008::TryInitArray(s32 b) {
     gArrayCount = b;

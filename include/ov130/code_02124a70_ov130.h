@@ -8,7 +8,6 @@
 
 struct NNSG3dResFileHeader;
 struct NNSG3dResMatData;
-struct Unk0205a70c;
 
 class UnkStruct_02124c48 {
 public:
@@ -100,13 +99,13 @@ public:
     virtual void DrawWithScale(const Vec3 *a);
     virtual void DrawWithoutTransformSetup();
     virtual void DrawWithScaleAddress(s32 a);
-    void StartAnm(Unk0205a70c *a, s32 b, u32 c, s32 d, u16 e);
-    BOOL TryInitModelAndAnm(NNSG3dResFileHeader *a, Unk0205a70c *b, u32 c, s32 d, s32 e);
+    void StartAnm(NNSG3dResFileHeader *a, s32 b, u32 c, s32 d, u16 e);
+    BOOL TryInitModelAndAnm(NNSG3dResFileHeader *a, NNSG3dResFileHeader *b, u32 c, s32 d, s32 e);
 
     /* 90 */ UnkStruct_0201fe74 mUnk_90;
     /* 9c */ NNSG3dAnmObj *mAnimationObject;
     /* a0 */ Unk02018e74A *mUnk_a0;
-    /* a4 */ Unk0205a70c *mUnk_a4;
+    /* a4 */ NNSG3dResFileHeader *mUnk_a4;
     /* a8 */ s32 mUnk_a8;
 };
 
@@ -117,7 +116,7 @@ public:
     virtual void DrawWithScale(const Vec3 *a);
     virtual void DrawWithoutTransformSetup();
     virtual void DrawWithScaleAddress(s32 a);
-    void func_ov130_02124ca8(Unk0205a70c *a, s32 b, s32 c, s32 d, s32 e, u16 f);
+    void func_ov130_02124ca8(NNSG3dResFileHeader *a, s32 b, s32 c, s32 d, s32 e, u16 f);
     void func_ov130_02124e34();
     void RemoveAnimationObjectEntry(Unk0212509cB *a);
     void AddAnimationObjectEntry(Unk0212509cB *a);

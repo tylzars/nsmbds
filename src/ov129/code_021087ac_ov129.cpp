@@ -923,7 +923,7 @@ void Thrower::EnterLoserState(s32 poseIndex) {
             poseFile = (s32) gLoserThirdAnmFile.mData;
             break;
     }
-    mBodyModel.func_ov130_02124ca8((Unk0205a70c *) poseFile, 0, 4, 0, 0x800, 0);
+    mBodyModel.func_ov130_02124ca8((NNSG3dResFileHeader *) poseFile, 0, 4, 0, 0x800, 0);
     mHandlerFunc = &Thrower::func_ov129_0210b1fc;
 }
 

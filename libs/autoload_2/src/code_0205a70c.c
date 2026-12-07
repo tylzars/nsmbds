@@ -287,8 +287,8 @@ L3:
     }
 }
 
-void *func_0205a70c(Unk0205a70c *a, u32 b) {
-    Unk0205a70cB *p = OFFSET_PTR(Unk0205a70cB, a, *OFFSET_PTR(s32, a, a->mUnk_0c));
+void *func_0205a70c(NNSG3dResFileHeader *a, u32 b) {
+    Unk0205a70cB *p = OFFSET_PTR(Unk0205a70cB, a, *OFFSET_PTR(s32, a, a->mHeaderSize));
     NNSG3dResDictEntryHeader *d = OFFSET_PTR(NNSG3dResDictEntryHeader, &p->mUnk_08, p->mUnk_08.mOfsEntry);
     s32 *e = OFFSET_PTR(s32, d->mData, d->mSizeUnit * b);
 

@@ -9,7 +9,7 @@
 class UnkStruct_0217472c;
 class ObjBellows;
 class ObjCork;
-struct Unk0212a86c;
+struct TextureParams;
 
 typedef BOOL (UnkStruct_0217472c::*Unk0217472cFn)(s32);
 typedef BOOL (ObjBellows::*Unk0217487cFn)(s32);
@@ -124,4 +124,4 @@ public:
     /* 4fd */ u8 pad_4fd[3];
 };
 
-BOOL TryFillIDokanTextureParams(Unk0212a86c *a);
+BOOL TryFillIDokanTextureParams(TextureParams *a);

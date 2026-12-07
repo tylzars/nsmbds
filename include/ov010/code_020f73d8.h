@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct ChainSegment;
-struct Unk0212a86c;
+struct TextureParams;
 
 struct Unk020f73d8A {
     s16 mUnk_00;
@@ -27,4 +27,4 @@ struct Unk020f73d8C {
     s32 mUnk_04;
 };
 
-void DrawSegmentChain(Unk0212a86c *textureParams, ChainSegment *segment, ChainSegment *segmentsEnd, s32 squashAmount);
+void DrawSegmentChain(TextureParams *textureParams, ChainSegment *segment, ChainSegment *segmentsEnd, s32 squashAmount);

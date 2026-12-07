@@ -4,8 +4,8 @@
 #include "ov000/code_020986e0.h"
 #include "main/code_0200a234.h"
 #include "types.h"
+#include "ov010/unk_types.h"
 
-struct TextureParams;
 class UnkStruct_020f46f4;
 
 struct Unk02121ec0 {
@@ -15,14 +15,8 @@ struct Unk02121ec0 {
     /* 0a */ u8 pad_0a[2];
 };
 
-struct Unk0212a86c {
-    void SetTextureParams(u32 b, u32 c);
-    /* 00 */ u32 mTexImageParam;
-    /* 04 */ u32 mTexPlttBase;
-};
-
 extern const Unk02121ec0 gTextureSourceTable[];
-extern Unk0212a86c gTextureParamTable[];
+extern TextureParams gTextureParamTable[];
 
 class PartQuadBar;
 typedef void (PartQuadBar::*Unk020f6528Fn)(UnkStruct_02039208 *, u16);
@@ -35,11 +29,11 @@ public:
     void DrawDoubleVertical(UnkStruct_02039208 *a, u16 b);
     void DrawSingleHorizontal(UnkStruct_02039208 *a, u16 b);
     void DrawSingleVertical(UnkStruct_02039208 *a, u16 b);
-    void DrawTexturedQuad(UnkStruct_020391e8 *a, Unk0212a86c *b, s32 c, s32 d, UnkStruct_020391e8 *e);
+    void DrawTexturedQuad(UnkStruct_020391e8 *a, TextureParams *b, s32 c, s32 d, UnkStruct_020391e8 *e);
 
-    /* 000 */ Unk0212a86c mTextureParams[0x38];
-    /* 1c0 */ Unk0212a86c *mPartTextureParams[6];
-    /* 1d8 */ Unk0212a86c **mPartTextureParamsEnd;
+    /* 000 */ TextureParams mTextureParams[0x38];
+    /* 1c0 */ TextureParams *mPartTextureParams[6];
+    /* 1d8 */ TextureParams **mPartTextureParamsEnd;
     /* 1dc */ Unk020f6528Fn mDrawFunc;
     /* 1e4 */ s32 mLength;
     /* 1e8 */ u8 mShapeBits;

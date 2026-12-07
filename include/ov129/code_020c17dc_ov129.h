@@ -7,7 +7,6 @@
 #include "main/code_020030d8.h"
 #include "main/code_0200a234.h"
 
-struct Unk0205a70c;
 
 class UnkStruct_020c3294;
 
@@ -91,5 +90,5 @@ extern Unk020c3294Fn data_ov129_02118954;
 extern Unk020c3294Fn data_ov129_0211895c;
 extern Unk020c3294Fn data_ov129_02118964;
 extern Unk020c3294Fn data_ov129_0211896c;
-extern Unk0205a70c **gObjectAnimationRefs[];
+extern NNSG3dResFileHeader **gObjectAnimationRefs[];
 extern Unk020c3294Fn data_ov129_02118974;

@@ -93,19 +93,6 @@ struct Unk020b4d94A {
 
 class TileMapView;
 
-struct Unk020b3124A {
-    /* 0x00 */ s16 mUnk_00;
-    /* 0x02 */ s16 mUnk_02;
-    /* 0x04 */ s16 mUnk_04;
-    /* 0x06 */ s16 mUnk_06;
-    /* 0x08 */ u16 mUnk_08;
-    /* 0x0a */ u16 mUnk_0a;
-    /* 0x0c */ s16 mUnk_0c;
-    /* 0x0e */ s16 mUnk_0e;
-    /* 0x10 */ u8 pad_10[4];
-    /* 0x14 */ u16 mUnk_14;
-};
-
 extern u8 data_ov000_020cacc8[2];
 
 class TileMapView;
@@ -244,9 +231,9 @@ public:
     void StopOrResetDmaChannels();
     void func_01fffd5c(Unk01fffe10B *b, s32 c, s32 d, s32 e, s32 f);
     u32 func_01fffe10(Unk01fffe10B *b);
-    void ApplyAttributeRect(Unk020b3124A *b);
-    void func_ov000_020b32b8(Unk020b3124A *b);
-    void func_ov000_020b3454(Unk020b3124A *b);
+    void ApplyAttributeRect(Unk020b2074A *b);
+    void func_ov000_020b32b8(Unk020b2074A *b);
+    void func_ov000_020b3454(Unk020b2074A *b);
     void StoreAttributeColumn(u16 b, u16 c, u16 d, u16 e);
     u32 GetOrCreateAttributePage(u16 b, u16 c);
     void InitAttributePageIndices();

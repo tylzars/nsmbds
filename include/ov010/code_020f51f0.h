@@ -7,7 +7,7 @@
 
 class Process;
 
-struct Unk0212a86c;
+struct TextureParams;
 class UnkStruct_021270c8;
 
 class UnkStruct_021271f0;
@@ -64,5 +64,5 @@ UnkStruct_021270c8 *func_ov010_020f584c(void);
 Process *func_ov010_020f5d1c(void);
 void ApplyRotZByAngle(s32 angle);
 void LoadIKaitenAmiNsbtx(void);
-BOOL TryFillIDokanTextureParams(Unk0212a86c *records);
-BOOL TryFillPartQuadBarTextureParams(Unk0212a86c *textureParams);
+BOOL TryFillIDokanTextureParams(TextureParams *records);
+BOOL TryFillPartQuadBarTextureParams(TextureParams *textureParams);

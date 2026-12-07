@@ -416,7 +416,7 @@ extern s32 gStartPositionIndex;
 class UnkStruct_020c2008;
 typedef void (UnkStruct_020c2008::*Unk020c2008Fn)();
 
-extern Unk0205a70c **data_ov128_020fe6c8[];
+extern NNSG3dResFileHeader **data_ov128_020fe6c8[];
 
 extern const Vec3 data_ov128_020fb2ec;
 
@@ -433,7 +433,7 @@ void func_ov130_02123270(s32 a, s32 b);
 
 void AddFallMarker(s32 a, s32 b);
 NNSG3dResFileHeader *func_ov130_02124a00(Unk0204430c *a);
-Unk0205a70c *func_ov130_021249cc(Unk0204430c *a);
+NNSG3dResFileHeader *func_ov130_021249cc(Unk0204430c *a);
 void *func_ov130_02124a5c(void *a, u32 b);
 Unk0204430c *func_ov130_02124a48(Unk0204430c *a);
 
@@ -685,29 +685,29 @@ extern s32 gSignedNumberVisible;
 
 extern s16 data_ov128_02104c54;
 
-extern Unk0205a70c *data_ov128_02104c58;
+extern NNSG3dResFileHeader *data_ov128_02104c58;
 
-extern Unk0205a70c *data_ov128_02104c60;
+extern NNSG3dResFileHeader *data_ov128_02104c60;
 
-extern Unk0205a70c *data_ov128_02104c64;
+extern NNSG3dResFileHeader *data_ov128_02104c64;
 
-extern Unk0205a70c *data_ov128_02104c68;
+extern NNSG3dResFileHeader *data_ov128_02104c68;
 
-extern Unk0205a70c *data_ov128_02104c6c;
+extern NNSG3dResFileHeader *data_ov128_02104c6c;
 
 extern s32 data_ov128_02104c74;
 
 extern s32 data_ov128_02104c78;
 
-extern Unk0205a70c *data_ov128_02104c7c;
+extern NNSG3dResFileHeader *data_ov128_02104c7c;
 
-extern Unk0205a70c *data_ov128_02104c80;
+extern NNSG3dResFileHeader *data_ov128_02104c80;
 
-extern Unk0205a70c *data_ov128_02104c84;
+extern NNSG3dResFileHeader *data_ov128_02104c84;
 
-extern Unk0205a70c *data_ov128_02104c88;
+extern NNSG3dResFileHeader *data_ov128_02104c88;
 
-extern Unk0205a70c *data_ov128_02104c8c;
+extern NNSG3dResFileHeader *data_ov128_02104c8c;
 
 extern s32 gArrayCount;
 
@@ -715,9 +715,9 @@ extern s32 gLaunchSpeedX;
 
 extern UnkStruct_020c2008 *gArray;
 
-extern Unk0205a70c *data_ov128_02104cac;
+extern NNSG3dResFileHeader *data_ov128_02104cac;
 
-extern Unk0205a70c *data_ov128_02104cb0;
+extern NNSG3dResFileHeader *data_ov128_02104cb0;
 
 extern s32 gConfirmEvent;
 

@@ -1329,45 +1329,45 @@ extern u16 gCharacterIndicatorAngle;
 
 extern MultiCharacter *gCharacters;
 
-extern Unk0205a70c *gCharacterStruggleAnm;
+extern NNSG3dResFileHeader *gCharacterStruggleAnm;
 
 typedef struct Unk020b3870 Unk020b3870;
 extern Unk020b3870 *gIndicator;
 
 extern void (*gFallOutCallback)(MultiCharacter *a);
 
-extern Unk0205a70c *gCharacterJumpAnm;
+extern NNSG3dResFileHeader *gCharacterJumpAnm;
 
-extern Unk0205a70c *gCharacterRollJumpAnm;
+extern NNSG3dResFileHeader *gCharacterRollJumpAnm;
 
-extern Unk0205a70c *gCharacter2jmp1Anm;
+extern NNSG3dResFileHeader *gCharacter2jmp1Anm;
 
-extern Unk0205a70c *gCharacterWjmpAnm;
+extern NNSG3dResFileHeader *gCharacterWjmpAnm;
 
-extern Unk0205a70c *gCharacterSdownAnm;
+extern NNSG3dResFileHeader *gCharacterSdownAnm;
 
-extern Unk0205a70c *gCharacterFirejmpAnm;
+extern NNSG3dResFileHeader *gCharacterFirejmpAnm;
 
 extern void (*gContactCallback)(MultiCharacter *a, MultiCharacter *b);
 
-extern Unk0205a70c *data_ov129_02121adc;
+extern NNSG3dResFileHeader *data_ov129_02121adc;
 
-extern Unk0205a70c *data_ov129_02121ae0;
+extern NNSG3dResFileHeader *data_ov129_02121ae0;
 
-extern Unk0205a70c *data_ov129_02121ae4;
+extern NNSG3dResFileHeader *data_ov129_02121ae4;
 
-extern Unk0205a70c *data_ov129_02121ae8;
+extern NNSG3dResFileHeader *data_ov129_02121ae8;
 
-extern Unk0205a70c *data_ov129_02121aec;
+extern NNSG3dResFileHeader *data_ov129_02121aec;
 
-extern Unk0205a70c *data_ov129_02121af0;
+extern NNSG3dResFileHeader *data_ov129_02121af0;
 
 class UnkStruct_020c3294;
 extern UnkStruct_020c3294 *gObjectArray;
 
-extern Unk0205a70c *data_ov129_02121af8;
+extern NNSG3dResFileHeader *data_ov129_02121af8;
 
-extern Unk0205a70c *data_ov129_02121afc;
+extern NNSG3dResFileHeader *data_ov129_02121afc;
 
 extern s32 data_ov129_02121b0c;
 

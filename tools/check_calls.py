@@ -29,15 +29,20 @@ ROOT = Path(__file__).resolve().parent.parent
 LINE = re.compile(r"^(\S+) kind:(\S+).* addr:(0x[0-9a-f]+)")
 
 
+ALL = {}  # {module: {name: [address, ...]}}: a file-local name can have a row in several units of one module
+
+
 def load_symbols() -> dict[str, dict[str, int]]:
     """{module: {name: address}} for every module (main, TCMs, autoloads, overlays)."""
     tables = {}
     for module in modules():
         path = module_paths(module)[0] / "symbols.txt"
         table = {}
+        every = ALL.setdefault(module, {})
         for line in path.read_text().splitlines() if path.is_file() else ():
             if m := LINE.match(line):
                 table.setdefault(m.group(1), int(m.group(3), 16))
+                every.setdefault(m.group(1), []).append(int(m.group(3), 16))
         tables[module] = table
     return tables
 
@@ -74,6 +79,18 @@ def unit_range(obj: Path, module: str):
     return None
 
 
+def unit_ranges(obj: Path, module: str) -> list[tuple[int, int]]:
+    """Every (start, end) range of the delinks entry that produces obj."""
+    rel = obj.relative_to(ROOT / f"build/{VERSION}").with_suffix("").as_posix()
+    cur, out = None, []
+    for line in _delinks(module).splitlines():
+        if line and not line[0].isspace() and line.rstrip().endswith(":"):
+            cur = line.rstrip()[:-1].rsplit(".", 1)[0]
+        elif cur == rel and (m := re.match(r"\s+\.\w+\s+start:(0x[0-9a-f]+) end:(0x[0-9a-f]+)", line)):
+            out.append((int(m.group(1), 16), int(m.group(2), 16)))
+    return out
+
+
 def matched_functions() -> set[str]:
     """Functions objdiff reports as fully matching (only these have code at the same offsets)."""
     report = ROOT / f"build/{VERSION}/report.json"
@@ -97,6 +114,11 @@ def check_pointer(obj, r, funcs, syms, code, local, tables, base, blob) -> int:
     want = local.get(target.name, tables["main"].get(target.name))
     if want is None:
         return 0
+    module = module_of(obj)
+    if target.bind == 0 and len(ALL.get(module, {}).get(target.name, ())) > 1:
+        # a file-local name another unit of the module also has: this unit's own row
+        rngs = unit_ranges(obj, module)
+        want = next((a for a in ALL[module][target.name] if any(lo <= a < hi for lo, hi in rngs)), want)
     site = local[fn.name] + off - fn.value
     if not base <= site <= base + len(blob) - 4:
         return 0

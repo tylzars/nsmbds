@@ -218,7 +218,7 @@ Floater::~Floater() {
 BOOL Floater::TryInitModelAndAnimation() {
     u16 c;
     NNSG3dResFileHeader *modelResource = func_ov130_02124a00(&gFloaterModelFile);
-    Unk0205a70c *animation = func_ov130_021249cc(&gFloaterAnimationFile);
+    NNSG3dResFileHeader *animation = func_ov130_021249cc(&gFloaterAnimationFile);
     if (!mModel.TryInitModelAndAnm(modelResource, animation, 0, 0, 0)) {
         return 0;
     }

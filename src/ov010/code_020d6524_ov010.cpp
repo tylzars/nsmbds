@@ -38,7 +38,7 @@ s32 UnkStruct_02124cb8::TryInitOnCreate() {
         data_ov000_020cacac[v2] = v3;
     } else if (v1 & 0xff0) {
         s32 v4;
-        Unk020b3124A a;
+        Unk020b2074A a;
         a.mUnk_06 = -(mPos.y >> 12);
         s16 b = a.mUnk_06;
         b = (s32) b;

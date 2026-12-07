@@ -92,8 +92,8 @@ Unk0204430c *func_ov130_021249d8(Unk0204430c *a) {
     return a;
 }
 
-Unk0205a70c *func_ov130_021249cc(Unk0204430c *a) {
-    return (Unk0205a70c *) func_02044358(a);
+NNSG3dResFileHeader *func_ov130_021249cc(Unk0204430c *a) {
+    return (NNSG3dResFileHeader *) func_02044358(a);
 }
 
 UnkStruct_0212497c::UnkStruct_0212497c() {}

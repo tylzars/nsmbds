@@ -219,7 +219,7 @@ BOOL UnkStruct_020194e0::TryInitModelAndAnm(NNSG3dResFileHeader *a, void *b, u32
     if (InitModelRenderObject(a, c, e) == 0) {
         return 0;
     }
-    mUnk_9c = (Unk0205a70c *) b;
+    mUnk_9c = (NNSG3dResFileHeader *) b;
     if (mUnk_9c == 0) {
         return 0;
     }
@@ -292,7 +292,7 @@ BOOL UnkStruct_02018fb8::TryInitModelAndAnmEntries(NNSG3dResFileHeader *a, void 
     if (InitModelRenderObject(a, c, e) == 0) {
         return 0;
     }
-    mAnimationFile = (Unk0205a70c *) b;
+    mAnimationFile = (NNSG3dResFileHeader *) b;
     if (mAnimationFile == 0) {
         return 0;
     }
@@ -411,7 +411,7 @@ UnkStruct_02018f28::~UnkStruct_02018f28() {}
 BOOL UnkStruct_02018c3c::InitAnimationObject(NNSG3dRenderObj *a, void *b, s32 c, NNSG3dResTex *d) {
     Unk02018e74A *p;
 
-    mUnk_10 = (Unk0205a70c *) b;
+    mUnk_10 = (NNSG3dResFileHeader *) b;
     if (mUnk_10 == 0) {
         return 0;
     }

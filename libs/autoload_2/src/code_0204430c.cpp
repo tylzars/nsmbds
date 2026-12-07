@@ -374,7 +374,7 @@ void *func_020443d4(Unk0204430c *a) {
     if (data_0208b690 == 0) {
         return 0;
     }
-    a->mData = (Unk0205a70c *) data_0208b690(a->mId);
+    a->mData = (NNSG3dResFileHeader *) data_0208b690(a->mId);
     return a->mData;
 }
 

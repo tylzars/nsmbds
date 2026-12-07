@@ -10,12 +10,12 @@
 #include "code_0205a340.h"
 #include "code_02059220.h"
 #include "code_0205a70c.h"
-Unk0205a70c *data_ov129_02121adc;
-Unk0205a70c *data_ov129_02121ae8;
-Unk0205a70c *data_ov129_02121aec;
+NNSG3dResFileHeader *data_ov129_02121adc;
+NNSG3dResFileHeader *data_ov129_02121ae8;
+NNSG3dResFileHeader *data_ov129_02121aec;
 UnkStruct_020c3294 *gObjectArray;
-Unk0205a70c *data_ov129_02121af8;
-Unk0205a70c *data_ov129_02121afc;
+NNSG3dResFileHeader *data_ov129_02121af8;
+NNSG3dResFileHeader *data_ov129_02121afc;
 s32 gObjectCountLimit;
 s32 data_ov129_02121b0c;
 

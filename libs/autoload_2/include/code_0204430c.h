@@ -9,13 +9,12 @@ class Heap;
 extern "C" {
 #endif
 
-struct Unk0205a70c;
 
 typedef struct Unk0204430c {
     /* 00 */ u16 mId;
     /* 02 */ u8 mReferenceCount;
     /* 03 */ u8 mUnk_03;
-    /* 04 */ struct Unk0205a70c *mData;
+    /* 04 */ struct NNSG3dResFileHeader *mData;
 } Unk0204430c;
 
 typedef struct Unk02044444 {

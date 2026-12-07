@@ -163,7 +163,7 @@ UnkStruct_020f46f4::UnkStruct_020f46f4() {}
 UnkStruct_020f46f4::~UnkStruct_020f46f4() {}
 
 void LoadTextureParamTable(void *a) {
-    Unk0212a86c *tableRecord = gTextureParamTable;
+    TextureParams *tableRecord = gTextureParamTable;
     const Unk02121ec0 *sourceRow = gTextureSourceTable;
     BOOL limited = data_02085a84 != 0;
     const Unk02121ec0 *rowsEnd = sourceRow + (limited ? 0x44 : 0x8e);
@@ -188,7 +188,7 @@ s32 func_ov010_020f4658(void *a) {
 void InitTextureParamTable(UnkStruct_020f46f4 *owner) {
     TextureParams *ownRecord = &owner->mUnk_9a4[1];
     TextureParams *ownRecordsEnd = &owner->mUnk_9a4[143];
-    Unk0212a86c *tableRecord = gTextureParamTable;
+    TextureParams *tableRecord = gTextureParamTable;
     const Unk02121ec0 *sourceRow = gTextureSourceTable;
     for (; ownRecord < ownRecordsEnd; ownRecord++) {
         ownRecord->mTexImageParam = tableRecord->mTexImageParam;
@@ -606,4 +606,4 @@ BOOL TileFollower::func_ov010_020f3860(UnkStruct_020391e8 *tilePos, UnkStruct_02
     return hit;
 }
 
-Unk0212a86c gTextureParamTable[142];
+TextureParams gTextureParamTable[142];
