@@ -398,7 +398,7 @@ void UnkStruct_020c3294::AdvanceRisingMoveWithFrameSounds() {
         StartFallingMove();
         return;
     }
-    if (mModelAndAnimation.mUnk_a0 == func_0205a70c(data_ov129_02121b4c.mUnk_04, 0)) {
+    if (mModelAndAnimation.mUnk_a0 == func_0205a70c(data_ov129_02121b4c.mData, 0)) {
         if (mModelAndAnimation.mUnk_90.func_0201fd1c(12) != 0 || mModelAndAnimation.mUnk_90.func_0201fd1c(24) != 0) {
             StartSoundForLocalPlayer(324, mPos.x);
         }

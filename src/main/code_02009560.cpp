@@ -43,8 +43,8 @@ void *func_0200a138(FileSlot *a, u32 b) {
     if (a->mData != 0) {
         a->mId = 0x7a5;
         a->mUnk_0a = 0;
-        a->mHeap = data_0208b72c;
-        a->mSize = GetHeapBlockSize(data_0208b72c, (s32) a->mData);
+        a->mHeap = gCurrentHeap;
+        a->mSize = GetHeapBlockSize(gCurrentHeap, (s32) a->mData);
     }
     return a->mData;
 }
@@ -53,7 +53,7 @@ void func_0200a10c(FileSlot *a) {
     if (a->mHeap == 0) {
         return;
     }
-    func_02044b20(a->mHeap, a->mData);
+    FreeToHeapWrapper(a->mHeap, a->mData);
 }
 
 void func_0200a0b4(void) {
@@ -176,7 +176,7 @@ BOOL SetupResourceFile(NNSG3dResFileHeader *a, s32 b) {
         if (t != 0) {
             u32 z = (u8 *) t + t->mTexInfo.mOfsTex - (u8 *) a;
             if (b != 0) {
-                ResizeHeapBlockOrNull(data_0208b72c, a, z);
+                ResizeHeapBlockOrNull(gCurrentHeap, a, z);
             }
         }
     }
@@ -314,7 +314,7 @@ void LoadMainObjPalette(u32 a, u32 b, s32 c) {
     if (p == 0) {
         return;
     }
-    GX_LoadOBJPltt(p, b, GetHeapBlockSize(data_0208b72c, (s32) p));
+    GX_LoadOBJPltt(p, b, GetHeapBlockSize(gCurrentHeap, (s32) p));
     FreeBlockIfNotNull(p);
 }
 
@@ -330,7 +330,7 @@ void LoadMainObjExtendedPalette(u32 a, u32 b, s32 c) {
     if (p == 0) {
         return;
     }
-    s = GetHeapBlockSize(data_0208b72c, (s32) p);
+    s = GetHeapBlockSize(gCurrentHeap, (s32) p);
     GX_BeginLoadOBJExtPltt();
     GX_LoadOBJExtPltt(p, b, s);
     GX_EndLoadOBJExtPltt();
@@ -345,7 +345,7 @@ void UploadMainObjExtendedPalette(u32 a, u32 b) {
     if (p == 0) {
         return;
     }
-    s = GetHeapBlockSize(data_0208b72c, (s32) p);
+    s = GetHeapBlockSize(gCurrentHeap, (s32) p);
     GX_BeginLoadOBJExtPltt();
     GX_LoadOBJExtPltt(p, b, s);
     GX_EndLoadOBJExtPltt();
@@ -362,7 +362,7 @@ void LoadMainBgPalette(u32 a, u32 b, s32 c) {
     if (p == 0) {
         return;
     }
-    GX_LoadBGPltt(p, b, GetHeapBlockSize(data_0208b72c, (s32) p));
+    GX_LoadBGPltt(p, b, GetHeapBlockSize(gCurrentHeap, (s32) p));
     FreeBlockIfNotNull(p);
 }
 
@@ -371,7 +371,7 @@ void UploadMainBgExtendedPalette(u32 a, u32 b) {
     u32 s;
 
     p = FindSlotFileData(a);
-    s = GetHeapBlockSize(data_0208b72c, (s32) p);
+    s = GetHeapBlockSize(gCurrentHeap, (s32) p);
     if (p == 0) {
         return;
     }
@@ -385,7 +385,7 @@ void LoadSubBgPalette(u32 a, u32 b) {
     u32 s;
 
     p = LoadFileToHeapAndStoreCache(a);
-    s = GetHeapBlockSize(data_0208b72c, (s32) p);
+    s = GetHeapBlockSize(gCurrentHeap, (s32) p);
     if (p == 0) {
         return;
     }

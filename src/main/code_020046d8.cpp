@@ -251,13 +251,13 @@ BOOL StartThreadOrRunDirectly(void (*threadFunction)(u32), u32 threadArgument, u
     s32 signedStackSize = stackSize;
     if (stackBlock == 0) {
         gThreadStackHeap = data_0208b720;
-        stackBlock = func_02044b3c(data_0208b720, signedStackSize, -4);
+        stackBlock = AllocFromHeapExWrapper(data_0208b720, signedStackSize, -4);
         gThreadStackBlock = stackBlock;
     }
     OS_CreateThread(&gThread, threadFunction, threadArgument, (u8 *) stackBlock + signedStackSize, signedStackSize,
                     priority);
     OS_SetThreadStackWarningOffset(&gThread, 0x400);
-    SetThreadHeap(&gThread, data_0208b72c);
+    SetThreadHeap(&gThread, gCurrentHeap);
     OS_WakeupThreadDirect(&gThread);
     return 0;
 }
@@ -270,7 +270,7 @@ BOOL TryFreeThreadStackIfTerminated(void) {
         return 0;
     }
     if (gThreadStackBlock != 0) {
-        func_02044b20(gThreadStackHeap, gThreadStackBlock);
+        FreeToHeapWrapper(gThreadStackHeap, gThreadStackBlock);
         gThreadStackBlock = 0;
     }
     gThreadCreated = 0;

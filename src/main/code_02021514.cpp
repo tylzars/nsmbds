@@ -18,7 +18,7 @@ s32 func_020217a0(Unk020217a0 *a, u32 b, u32 c) {
 
 void func_0202176c(void) {
     s32 i;
-    func_020445e0();
+    InitTouch();
     for (i = 0; i < 4; i++) {
         data_0208b4d8[i] = NULL;
     }

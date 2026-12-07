@@ -109,7 +109,7 @@ static inline BOOL func_ov127_0209e75c_inline(UnkStruct_0209dcac *p) {
     BOOL isReadyInPose = 0;
     BOOL hasHandler = p->mHandlerFunc != &UnkStruct_0209dcac::NopHandler;
     if (hasHandler == 0) {
-        if (p->mCharacterModel.mUnk_a0 == func_0205a70c(p->mLuigiDWaitFile.mUnk_04, 0)) {
+        if (p->mCharacterModel.mUnk_a0 == func_0205a70c(p->mLuigiDWaitFile.mData, 0)) {
             isReadyInPose = 1;
         }
     }
@@ -180,7 +180,7 @@ BOOL UnkStruct_0209dcac::LoadModelsAndStart() {
     mCharacterModel.TryInitModelAndAnmEntries(mCharacterModelHeader, waitFileData, 0, 0, 0);
     mCharacterModel.mRenderObject.mPtrUser = this;
     mCharacterModel.SetRenderObjectCallback(HideNodesNotInMaskCallback, 0, 2, 2);
-    mCharacterModel.func_ov130_02124ca8(mLuigiDWaitFile.mUnk_04, 0, 0, 0, 0x800, 0);
+    mCharacterModel.func_ov130_02124ca8(mLuigiDWaitFile.mData, 0, 0, 0, 0x800, 0);
     SetIdentityMatrices();
     mUnk_08.x = data_0208b748.mUnk_04;
     mUnk_08.y = (s32) data_0208b748.mUnk_08;
@@ -286,13 +286,13 @@ void UnkStruct_0209dcac::DrawModelsWithLights() {
 
 void UnkStruct_0209dcac::EnterReadyState() {
     if (mUnk_24 == 1) {
-        mCharacterModel.func_ov130_02124ca8(mLuigiDDealWaitFile.mUnk_04, 0, 0, 0, 0x800, 0);
+        mCharacterModel.func_ov130_02124ca8(mLuigiDDealWaitFile.mData, 0, 0, 0, 0x800, 0);
         if (mIsDealEndSoundStarted == 0) {
             func_ov130_021232a8(0xff);
             mIsDealEndSoundStarted = 1;
         }
     } else {
-        mCharacterModel.func_ov130_02124ca8(mLuigiDWaitFile.mUnk_04, 0, 0, 0, 0x800, 0);
+        mCharacterModel.func_ov130_02124ca8(mLuigiDWaitFile.mData, 0, 0, 0, 0x800, 0);
     }
     mHandlerFunc = func_ov127_020b1a14_inline();
 }
@@ -321,7 +321,7 @@ void UnkStruct_0209dcac::StartShuffleThenDeal(s32 a, s16 dealCycles, s16 *dealtC
     mIsDealEndSoundStarted = 0;
     mDealCyclesRemaining = dealCycles;
     mDealtCountPtr = dealtCountPtr;
-    mCharacterModel.func_ov130_02124ca8(mLuigiDShuffleStartFile.mUnk_04, 0, 0, 0x40000000, 0x800, 0);
+    mCharacterModel.func_ov130_02124ca8(mLuigiDShuffleStartFile.mData, 0, 0, 0x40000000, 0x800, 0);
     mHandlerFunc = func_ov127_020b19e4_inline();
 }
 
@@ -330,11 +330,11 @@ void UnkStruct_0209dcac::AdvanceShuffleThenDeal() {
         func_ov130_021232a8(0xfe);
         mIsShuffleSoundStarted = 1;
     }
-    if (mCharacterModel.mUnk_a0 == func_0205a70c(mLuigiDShuffleStartFile.mUnk_04, 0)) {
+    if (mCharacterModel.mUnk_a0 == func_0205a70c(mLuigiDShuffleStartFile.mData, 0)) {
         if (!mCharacterModel.mUnk_90.func_0201fe34()) {
             return;
         }
-        mCharacterModel.func_ov130_02124ca8(mLuigiDShuffleFile.mUnk_04, 0, 0, 0, 0x800, 0);
+        mCharacterModel.func_ov130_02124ca8(mLuigiDShuffleFile.mData, 0, 0, 0, 0x800, 0);
         return;
     }
     if (mCharacterModel.mUnk_90.func_0201fd1c(0) && !(mCyclesRemaining-- > 0)) {
@@ -357,21 +357,21 @@ void UnkStruct_0209dcac::AdvanceShuffleThenDeal() {
 void UnkStruct_0209dcac::StartDeal(s16 dealCycles, s16 *dealtCountPtr) {
     mDealCyclesRemaining = dealCycles;
     mDealtCountPtr = dealtCountPtr;
-    if (IsReady() && mCharacterModel.mUnk_a0 != func_0205a70c(mLuigiDDealWaitFile.mUnk_04, 0)) {
-        mCharacterModel.func_ov130_02124ca8(mLuigiDShuffleStartFile.mUnk_04, 0, 0, 0x40000000, 0x800, 0);
+    if (IsReady() && mCharacterModel.mUnk_a0 != func_0205a70c(mLuigiDDealWaitFile.mData, 0)) {
+        mCharacterModel.func_ov130_02124ca8(mLuigiDShuffleStartFile.mData, 0, 0, 0x40000000, 0x800, 0);
     } else {
-        mCharacterModel.func_ov130_02124ca8(mLuigiDDealStartFile.mUnk_04, 0, 0, 0x40000000, 0x800, 0);
+        mCharacterModel.func_ov130_02124ca8(mLuigiDDealStartFile.mData, 0, 0, 0x40000000, 0x800, 0);
     }
     mHandlerFunc = func_ov127_020b19cc_inline();
 }
 
 void UnkStruct_0209dcac::AdvanceDealSequence() {
-    if (mCharacterModel.mUnk_a0 == func_0205a70c(mLuigiDDealStartFile.mUnk_04, 0) &&
+    if (mCharacterModel.mUnk_a0 == func_0205a70c(mLuigiDDealStartFile.mData, 0) &&
         mCharacterModel.mUnk_90.func_0201fe34()) {
-        mCharacterModel.func_ov130_02124ca8(mLuigiDDealFile.mUnk_04, 0, 0, 0, 0x800, 0);
+        mCharacterModel.func_ov130_02124ca8(mLuigiDDealFile.mData, 0, 0, 0, 0x800, 0);
     }
-    if (mCharacterModel.mUnk_a0 == func_0205a70c(mLuigiDDealEndFile.mUnk_04, 0) ||
-        mCharacterModel.mUnk_a0 == func_0205a70c(mLuigiDDealEnd2File.mUnk_04, 0)) {
+    if (mCharacterModel.mUnk_a0 == func_0205a70c(mLuigiDDealEndFile.mData, 0) ||
+        mCharacterModel.mUnk_a0 == func_0205a70c(mLuigiDDealEnd2File.mData, 0)) {
         if (!mCharacterModel.mUnk_90.func_0201fe34()) {
             return;
         }
@@ -379,10 +379,10 @@ void UnkStruct_0209dcac::AdvanceDealSequence() {
         EnterReadyState();
         return;
     }
-    if (mCharacterModel.mUnk_a0 == func_0205a70c(mLuigiDDealFile.mUnk_04, 0)) {
+    if (mCharacterModel.mUnk_a0 == func_0205a70c(mLuigiDDealFile.mData, 0)) {
         if (mCharacterModel.mUnk_90.func_0201fd1c(0) && !(mDealCyclesRemaining-- > 0)) {
             if (mUnk_24 == 0) {
-                mCharacterModel.func_ov130_02124ca8(mLuigiDDealEndFile.mUnk_04, 0, 0, 0x40000000, 0x800, 0);
+                mCharacterModel.func_ov130_02124ca8(mLuigiDDealEndFile.mData, 0, 0, 0x40000000, 0x800, 0);
                 if (mIsDealEndSoundStarted != 0) {
                     return;
                 }
@@ -391,7 +391,7 @@ void UnkStruct_0209dcac::AdvanceDealSequence() {
                 return;
             }
             if (mUnk_24 == 2) {
-                mCharacterModel.func_ov130_02124ca8(mLuigiDDealEnd2File.mUnk_04, 0, 0, 0x40000000, 0x800, 0);
+                mCharacterModel.func_ov130_02124ca8(mLuigiDDealEnd2File.mData, 0, 0, 0x40000000, 0x800, 0);
                 if (mIsDealEndSoundStarted != 0) {
                     return;
                 }
@@ -412,28 +412,28 @@ void UnkStruct_0209dcac::AdvanceDealSequence() {
         (*mDealtCountPtr)++;
         return;
     }
-    if (mCharacterModel.mUnk_a0 != func_0205a70c(mLuigiDShuffleStartFile.mUnk_04, 0)) {
+    if (mCharacterModel.mUnk_a0 != func_0205a70c(mLuigiDShuffleStartFile.mData, 0)) {
         return;
     }
     if (!mCharacterModel.mUnk_90.func_0201fe34()) {
         return;
     }
-    mCharacterModel.func_ov130_02124ca8(mLuigiDDealStartFile.mUnk_04, 0, 0, 0x40000000, 0x800, 0);
+    mCharacterModel.func_ov130_02124ca8(mLuigiDDealStartFile.mData, 0, 0, 0x40000000, 0x800, 0);
 }
 
 void UnkStruct_0209dcac::StartDealCycles(s16 dealCycles, s16 *dealtCountPtr) {
     mDealCyclesRemaining = dealCycles;
     mDealtCountPtr = dealtCountPtr;
-    mCharacterModel.func_ov130_02124ca8(mLuigiDDealFile.mUnk_04, 0, 8, 0, 0x800, 0);
+    mCharacterModel.func_ov130_02124ca8(mLuigiDDealFile.mData, 0, 8, 0, 0x800, 0);
     mHandlerFunc = func_ov127_020b1a34_inline();
 }
 
 void UnkStruct_0209dcac::AdvanceDealCycles() {
-    if (mCharacterModel.mUnk_a0 == func_0205a70c(mLuigiDDealFile.mUnk_04, 0)) {
+    if (mCharacterModel.mUnk_a0 == func_0205a70c(mLuigiDDealFile.mData, 0)) {
         if (mCharacterModel.mUnk_90.func_0201fd1c(0) && !(mDealCyclesRemaining-- > 0)) {
             mDealtCountPtr = 0;
             if (mUnk_24 == 0) {
-                mCharacterModel.func_ov130_02124ca8(mLuigiDDealEndFile.mUnk_04, 0, 0, 0x40000000, 0x800, 0);
+                mCharacterModel.func_ov130_02124ca8(mLuigiDDealEndFile.mData, 0, 0, 0x40000000, 0x800, 0);
                 if (mIsDealEndSoundStarted != 0) {
                     return;
                 }
@@ -442,7 +442,7 @@ void UnkStruct_0209dcac::AdvanceDealCycles() {
                 return;
             }
             if (mUnk_24 == 2) {
-                mCharacterModel.func_ov130_02124ca8(mLuigiDDealEnd2File.mUnk_04, 0, 0, 0x40000000, 0x800, 0);
+                mCharacterModel.func_ov130_02124ca8(mLuigiDDealEnd2File.mData, 0, 0, 0x40000000, 0x800, 0);
                 if (mIsDealEndSoundStarted != 0) {
                     return;
                 }
@@ -463,8 +463,8 @@ void UnkStruct_0209dcac::AdvanceDealCycles() {
         (*mDealtCountPtr)++;
         return;
     }
-    if (mCharacterModel.mUnk_a0 != func_0205a70c(mLuigiDDealEndFile.mUnk_04, 0) &&
-        mCharacterModel.mUnk_a0 != func_0205a70c(mLuigiDDealEnd2File.mUnk_04, 0)) {
+    if (mCharacterModel.mUnk_a0 != func_0205a70c(mLuigiDDealEndFile.mData, 0) &&
+        mCharacterModel.mUnk_a0 != func_0205a70c(mLuigiDDealEnd2File.mData, 0)) {
         return;
     }
     if (mCharacterModel.mUnk_90.func_0201fe34()) {
@@ -478,10 +478,10 @@ BOOL UnkStruct_0209dcac::IsDealing() {
 
 void UnkStruct_0209dcac::StartFail() {
     if (mUnk_24 == 1) {
-        mCharacterModel.func_ov130_02124ca8(mLuigiDDealEndFile.mUnk_04, 0, 0, 0x40000000, 0x800, 0);
+        mCharacterModel.func_ov130_02124ca8(mLuigiDDealEndFile.mData, 0, 0, 0x40000000, 0x800, 0);
     } else {
         func_ov130_021232a8(0x101);
-        mCharacterModel.func_ov130_02124ca8(mLuigiDLoseFile.mUnk_04, 0, 0, 0x40000000, 0x800, 0);
+        mCharacterModel.func_ov130_02124ca8(mLuigiDLoseFile.mData, 0, 0, 0x40000000, 0x800, 0);
     }
     mHandlerFunc = func_ov127_020b1a04_inline();
 }
@@ -490,37 +490,36 @@ void UnkStruct_0209dcac::AdvanceFail() {
     if (!mCharacterModel.mUnk_90.func_0201fe34()) {
         return;
     }
-    if (mCharacterModel.mUnk_a0 == func_0205a70c(mLuigiDLoseFile.mUnk_04, 0)) {
+    if (mCharacterModel.mUnk_a0 == func_0205a70c(mLuigiDLoseFile.mData, 0)) {
         EnterReadyState();
         return;
     }
     func_ov130_021232a8(0x101);
     mUnk_24 = 0;
-    mCharacterModel.func_ov130_02124ca8(mLuigiDLoseFile.mUnk_04, 0, 0, 0x40000000, 0x800, 0);
+    mCharacterModel.func_ov130_02124ca8(mLuigiDLoseFile.mData, 0, 0, 0x40000000, 0x800, 0);
 }
 
 void UnkStruct_0209dcac::StartWin() {
     func_ov130_021232a8(0x100);
-    mCharacterModel.func_ov130_02124ca8(mLuigiDWinStartFile.mUnk_04, 0, 0, 0x40000000, 0x800, 0);
+    mCharacterModel.func_ov130_02124ca8(mLuigiDWinStartFile.mData, 0, 0, 0x40000000, 0x800, 0);
     mCyclesRemaining = 5;
     mHandlerFunc = func_ov127_020b19dc_inline();
 }
 
 void UnkStruct_0209dcac::AdvanceWin() {
-    if (mCharacterModel.mUnk_a0 == func_0205a70c(mLuigiDWinStartFile.mUnk_04, 0) &&
+    if (mCharacterModel.mUnk_a0 == func_0205a70c(mLuigiDWinStartFile.mData, 0) &&
         mCharacterModel.mUnk_90.func_0201fe34()) {
-        mCharacterModel.func_ov130_02124ca8(mLuigiDWinFile.mUnk_04, 0, 0, 0, 0x800, 0);
+        mCharacterModel.func_ov130_02124ca8(mLuigiDWinFile.mData, 0, 0, 0, 0x800, 0);
         return;
     }
-    if (mCharacterModel.mUnk_a0 == func_0205a70c(mLuigiDWinFile.mUnk_04, 0) &&
-        mCharacterModel.mUnk_90.func_0201fd1c(0)) {
+    if (mCharacterModel.mUnk_a0 == func_0205a70c(mLuigiDWinFile.mData, 0) && mCharacterModel.mUnk_90.func_0201fd1c(0)) {
         mCyclesRemaining = mCyclesRemaining - 1;
         if (mCyclesRemaining == 0) {
-            mCharacterModel.func_ov130_02124ca8(mLuigiDWinEndFile.mUnk_04, 0, 0, 0x40000000, 0x800, 0);
+            mCharacterModel.func_ov130_02124ca8(mLuigiDWinEndFile.mData, 0, 0, 0x40000000, 0x800, 0);
             return;
         }
     }
-    if (mCharacterModel.mUnk_a0 != func_0205a70c(mLuigiDWinEndFile.mUnk_04, 0)) {
+    if (mCharacterModel.mUnk_a0 != func_0205a70c(mLuigiDWinEndFile.mData, 0)) {
         return;
     }
     if (mCharacterModel.mUnk_90.func_0201fe34()) {
@@ -586,7 +585,7 @@ void UnkStruct_0209dba8::LoadModelsAndStart() {
     void *waitFileData = func_ov130_021249cc(&mKinoWaitFile);
     func_ov130_021249cc(&mKinoWalkFile);
     mModel.TryInitModelAndAnmEntries(modelHeader, waitFileData, 0, 0, 0);
-    mModel.func_ov130_02124ca8(mKinoWaitFile.mUnk_04, 0, 0, 0, 0x800, 0);
+    mModel.func_ov130_02124ca8(mKinoWaitFile.mData, 0, 0, 0, 0x800, 0);
     mModel.mRenderObject.mPtrUser = this;
     mModel.SetRenderObjectCallback(ApplyJointTiltCallback, 0, 6, 2);
     NNS_G3dMdlSetMdlPolygonIDAll(mModel.mUnk_58, 1);
@@ -643,7 +642,7 @@ void UnkStruct_0209dba8::RefreshModelMatrix() {
 }
 
 void UnkStruct_0209dba8::StartNextPath() {
-    mModel.func_ov130_02124ca8(mKinoWalkFile.mUnk_04, 0, 0, 0, 0x800, 0);
+    mModel.func_ov130_02124ca8(mKinoWalkFile.mData, 0, 0, 0, 0x800, 0);
     if (mPathIndex < 3) {
         mPathIndex = mPathIndex + 1;
     } else {
@@ -727,7 +726,7 @@ void UnkStruct_0209dba8::AdvanceAlongPath() {
 }
 
 void UnkStruct_0209dba8::StartPause() {
-    mModel.func_ov130_02124ca8(mKinoWaitFile.mUnk_04, 0, 8, 0, 0x800, 0);
+    mModel.func_ov130_02124ca8(mKinoWaitFile.mData, 0, 8, 0, 0x800, 0);
     mTimer = 120;
     mIsFacingPoint = 1;
     mHandlerFunc = func_ov127_020b19f4_inline();
@@ -737,7 +736,7 @@ void UnkStruct_0209dba8::AdvanceTimerThenStartPath() {
     if (!func_0204354c(&mTimer, 0, 1)) {
         return;
     }
-    mModel.func_ov130_02124ca8(mKinoWalkFile.mUnk_04, 0, 0, 0, 0x800, 0);
+    mModel.func_ov130_02124ca8(mKinoWalkFile.mData, 0, 0, 0, 0x800, 0);
     mTimer = (AdvanceRandomAndSetCallerShifted() * 600 >> 12) + 600;
     mIsFacingPoint = 0;
     mHandlerFunc = func_ov127_020b1a1c_inline();

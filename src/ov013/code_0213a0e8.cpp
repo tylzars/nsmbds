@@ -413,8 +413,8 @@ s32 UnkStruct_0213b30c::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mBounds.func_ov000_020ab81c(this, -0x8000, 0x10000, 0x10000, 0, FlagContacted,
-                                (Unk020abcfcFn) func_ov013_0213b2d8, (Unk020abcfcFn) func_ov013_0213b2d4, 0, 0, 0);
+    mBounds.func_ov000_020ab81c(this, -0x8000, 0x10000, 0x10000, 0, FlagContacted, (Unk020abcfcFn) func_ov013_0213b2d8,
+                                (Unk020abcfcFn) func_ov013_0213b2d4, 0, 0, 0);
     mBounds.func_ov000_020ab3b4();
     mIsContacted = 0;
     mTimerEndCount = 0;

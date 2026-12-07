@@ -432,16 +432,16 @@ data_0208b678 kind:bss addr:0x0208b678
 data_0208b684 kind:bss addr:0x0208b684
 data_0208b690 kind:bss addr:0x0208b690
 data_0208b694 kind:bss addr:0x0208b694
-data_0208b698 kind:bss addr:0x0208b698
-data_0208b6a0 kind:bss addr:0x0208b6a0
+gTouch kind:bss addr:0x0208b698
+gTouchHistory kind:bss addr:0x0208b6a0
 data_0208b6e8 kind:bss addr:0x0208b6e8
 data_0208b718 kind:bss(size=0x1) addr:0x0208b718
 gMainHeapSizeOverride kind:bss addr:0x0208b71c
 data_0208b720 kind:bss addr:0x0208b720
 gMainHeapArena kind:bss addr:0x0208b724
 gPreviousSwitchCallback kind:bss addr:0x0208b728
-data_0208b72c kind:bss addr:0x0208b72c
-data_0208b730 kind:bss addr:0x0208b730
+gCurrentHeap kind:bss addr:0x0208b72c
+gMainHeap kind:bss addr:0x0208b730
 gFreeHook kind:bss addr:0x0208b734
 gAllocHook kind:bss addr:0x0208b738
 @871 kind:bss addr:0x0208b73c local
@@ -494,14 +494,14 @@ data_0208b828 kind:bss addr:0x0208b828
 data_0208b82c kind:bss addr:0x0208b82c
 data_0208b830 kind:bss addr:0x0208b830
 gMultiBootParentState kind:bss(size=0xe) addr:0x0208b838
-data_0208b848 kind:bss(size=0x10) addr:0x0208b848
+gParticipantPresent kind:bss(size=0x10) addr:0x0208b848
 data_0208b860 kind:bss addr:0x0208b860
 data_0208b880 kind:bss(size=0x10) addr:0x0208b880
 data_0208b8a0 kind:bss(size=0x3e) addr:0x0208b8a0
 data_0208b8e0 kind:bss(size=0x38) addr:0x0208b8e0
 data_0208b920 kind:bss(size=0x5a) addr:0x0208b920
 data_0208b980 kind:bss addr:0x0208b980
-data_0208ba40 kind:bss(size=0xf8) addr:0x0208ba40
+gParticipantRecords kind:bss(size=0xf8) addr:0x0208ba40
 data_0208bb40 kind:bss addr:0x0208bb40
 data_0208bc40 kind:bss addr:0x0208bc40
 data_0208be40 kind:bss addr:0x0208be40

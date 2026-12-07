@@ -254,7 +254,7 @@ u16 GetFileIdByPath(u32 path) {
     return id.mFileId;
 }
 
-void *LoadArchiveFromFile(const char *a, const char *b, Unk02044cc8 *c, s32 d) {
+void *LoadArchiveFromFile(const char *a, const char *b, Heap *c, s32 d) {
     FSFile f;
     void *r;
     void *m;
@@ -267,40 +267,40 @@ void *LoadArchiveFromFile(const char *a, const char *b, Unk02044cc8 *c, s32 d) {
     OpenFileOrHalt(&f, (const u8 *) b);
     s = f.mProp.w.mUnk_08 - f.mProp.w.mUnk_04;
     n = (s + 15) & ~15;
-    m = func_02044b3c(c, n + 0x70, d);
+    m = AllocFromHeapExWrapper(c, n + 0x70, d);
     p = (u8 *) m + 0x70;
     FlushCacheRangeOrAll(p, n);
     if (s == ReadFileOrHalt(&f, p, s) && ArchiveLoadFromMemory((struct NNSFndArchive *) m, (const u8 *) a, p)) {
         r = m;
     } else {
-        func_02044b20(c, m);
+        FreeToHeapWrapper(c, m);
     }
     FS_CloseFile(&f);
     return r;
 }
 
-void UnloadArchiveAndFree(void *a, Unk02044cc8 *b) {
+void UnloadArchiveAndFree(void *a, Heap *b) {
     ArchiveUnload((struct NNSFndArchive *) a);
-    func_02044b20(b, a);
+    FreeToHeapWrapper(b, a);
 }
 
-BOOL TryLoadArchiveSlot(u32 slotIndex, s32 alignmentSelector, Unk02044cc8 *heap) {
+BOOL TryLoadArchiveSlot(u32 slotIndex, s32 alignmentSelector, Heap *heap) {
     ArchiveSlot *slot;
     void *archiveBlock;
     s32 alignment;
 
     slot = &gArchiveSlots[slotIndex];
     if (heap == 0) {
-        heap = data_0208b730;
+        heap = gMainHeap;
     }
     if (slot->mMemorySource != 0) {
         slot->mHeap = heap;
-        archiveBlock = func_02044b3c(slot->mHeap, 0x70, 16);
+        archiveBlock = AllocFromHeapExWrapper(slot->mHeap, 0x70, 16);
         if (ArchiveLoadFromMemory((struct NNSFndArchive *) archiveBlock, (const u8 *) slot->mArchiveName,
                                   slot->mMemorySource)) {
             slot->mArchive = archiveBlock;
         } else {
-            func_02044b20(slot->mHeap, archiveBlock);
+            FreeToHeapWrapper(slot->mHeap, archiveBlock);
             slot->mHeap = 0;
             return 0;
         }
@@ -319,15 +319,15 @@ BOOL TryLoadArchiveSlot(u32 slotIndex, s32 alignmentSelector, Unk02044cc8 *heap)
     return slot->mArchive != 0;
 }
 
-BOOL TryLoadArchiveSlotNegativeAlignment(u32 slotIndex, Unk02044cc8 *heap) {
+BOOL TryLoadArchiveSlotNegativeAlignment(u32 slotIndex, Heap *heap) {
     return TryLoadArchiveSlot(slotIndex, 0, heap);
 }
 
-BOOL TryLoadArchiveSlotPositiveAlignment(u32 slotIndex, Unk02044cc8 *heap) {
+BOOL TryLoadArchiveSlotPositiveAlignment(u32 slotIndex, Heap *heap) {
     return TryLoadArchiveSlot(slotIndex, 1, heap);
 }
 
-BOOL TryLoadArchiveSlotList(const s32 *slotList, s32 alignmentSelector, Unk02044cc8 *heap) {
+BOOL TryLoadArchiveSlotList(const s32 *slotList, s32 alignmentSelector, Heap *heap) {
     while (*slotList != '/') {
         if (!TryLoadArchiveSlot(*slotList, alignmentSelector, heap)) {
             return 0;
@@ -371,7 +371,7 @@ void UnloadArchiveSlotsLoadedFromFile(void) {
     }
 }
 
-BOOL func_0200902c(s32 *a, s32 *b, s32 c, Unk02044cc8 *d) {
+BOOL func_0200902c(s32 *a, s32 *b, s32 c, Heap *d) {
     while (*a != '/' && *b != '/' && *a == *b) {
         a++;
         b++;
@@ -501,9 +501,9 @@ s32 ReadFileByPathToBuffer(const u8 *path, void *buffer, u32 sizeLimit) {
 
 void *LoadOpenFileStreamed(FSFile *a, s32 b) {
     void *r;
-    Unk02044cc8 *h;
+    Heap *h;
     void *m;
-    Unk02044cc8 *g;
+    Heap *g;
     u32 n;
     u32 v1[2];
     s32 s;
@@ -514,24 +514,24 @@ void *LoadOpenFileStreamed(FSFile *a, s32 b) {
 
     r = 0;
     h = 0;
-    g = data_0208b730;
+    g = gMainHeap;
     if (r == 0) {
-        h = data_0208b72c;
+        h = gCurrentHeap;
     }
     n = a->mProp.w.mUnk_08 - a->mProp.w.mUnk_04;
     if (n < 8) {
-        r = func_02044b3c(h, n, 4);
+        r = AllocFromHeapExWrapper(h, n, 4);
         if (r != 0) {
             ReadFileOrHalt(a, r, n);
         }
     } else if (ReadFileOrHalt(a, v1, 8) != -1) {
         if (v1[0] == 0x37375a4c || v1[0] == 0x4c5a3737) {
             s = v1[1] >> 8;
-            r = func_02044b3c(h, s, 4);
+            r = AllocFromHeapExWrapper(h, s, 4);
             if (r != 0) {
-                t = func_02044b78(g, 0);
-                func_02044b78(g, t & ~0x4000);
-                m = func_02044b3c(g, n - 4, -4);
+                t = ExchangeHeapBits(g, 0);
+                ExchangeHeapBits(g, t & ~0x4000);
+                m = AllocFromHeapExWrapper(g, n - 4, -4);
                 if (m != 0) {
                     MI_CpuCopy8(&v1[1], m, 4);
                     DC_StoreAll();
@@ -541,7 +541,7 @@ void *LoadOpenFileStreamed(FSFile *a, s32 b) {
                     }
                 } else {
                     z = GetHeapAllocatableSize(g, -4);
-                    m = func_02044b3c(g, z, -4);
+                    m = AllocFromHeapExWrapper(g, z, -4);
                     if (m != 0) {
                         MI_InitUncompContextLZ(&ctx, (u8 *) r, (MICompressionHeader *) &v1[1]);
                         c = &ctx;
@@ -551,13 +551,13 @@ void *LoadOpenFileStreamed(FSFile *a, s32 b) {
                     }
                 }
                 if (m != 0) {
-                    func_02044b20(g, m);
+                    FreeToHeapWrapper(g, m);
                 }
-                func_02044b78(g, t);
+                ExchangeHeapBits(g, t);
                 n = s;
             }
         } else {
-            r = func_02044b3c(h, n, 4);
+            r = AllocFromHeapExWrapper(h, n, 4);
             if (r != 0) {
                 MI_CpuCopy8(v1, r, 8);
                 ReadFileOrHalt(a, (u8 *) r + 8, n - 8);
@@ -565,7 +565,7 @@ void *LoadOpenFileStreamed(FSFile *a, s32 b) {
         }
     }
     if (a->mError != 0 && r != 0) {
-        func_02044b20(h, r);
+        FreeToHeapWrapper(h, r);
         r = 0;
     }
     FS_CloseFile(a);

@@ -2882,7 +2882,7 @@ void Unk020dbbb0::LoadBgGraphics() {
     GX_BeginLoadBGExtPltt();
     GX_LoadBGExtPltt(backgroundTwoScreenPtr + 0x400, 0x6400, 0x1c00);
     GX_EndLoadBGExtPltt();
-    u16 *loadedBlock = (u16 *) func_02045040(data_0208b730, 0x2000, -4);
+    u16 *loadedBlock = (u16 *) AllocFromHeapEx(gMainHeap, 0x2000, -4);
     LoadCompressedFileInto(0x1bf, loadedBlock);
     u8 *backgroundOneScreenPtr = (u8 *) G2_GetBG1ScrPtr();
     for (s32 i = 0; i < 32; i++) {
@@ -2894,7 +2894,7 @@ void Unk020dbbb0::LoadBgGraphics() {
     }
     LoadCompressedFileInto(0x201, G2_GetBG2ScrPtr());
     LoadCompressedFileInto(0x1e2, G2_GetBG3ScrPtr());
-    func_02044b20(data_0208b730, loadedBlock);
+    FreeToHeapWrapper(gMainHeap, loadedBlock);
     data_02085bc0 = 0xa4;
     data_02085bf4[1] = 0;
     data_02085be4[1] = 0x120000;

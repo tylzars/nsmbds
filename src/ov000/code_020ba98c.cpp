@@ -323,7 +323,7 @@ void TileMapView::LoadBg1AndBg3ScreenData() {
     u8 *v2;
 
     w = gCurrentSlot;
-    v1 = (u8 *) func_02045040(data_0208b730, 0x2000, -4);
+    v1 = (u8 *) AllocFromHeapEx(gMainHeap, 0x2000, -4);
     d = (u8 *) G2_GetBG1ScrPtr();
     e = (Unk020bc67cA *) data_0208b168[2];
     for (i = 0; i < data_0208b130[2]; i++, e++) {
@@ -383,7 +383,7 @@ void TileMapView::LoadBg1AndBg3ScreenData() {
             }
         }
     }
-    func_02044b20(data_0208b730, v1);
+    FreeToHeapWrapper(gMainHeap, v1);
 }
 
 void TileMapView::func_ov000_020bc870() {
@@ -777,7 +777,7 @@ s32 UnkStruct_020ba98c::TryInitOnCreate() {
     LoadQuadGridResources();
     LoadBg1AndBg3ScreenData();
     ClearAttributeRectsAndLimits();
-    for (i = 0; i < func_02046c34(); i++) {
+    for (i = 0; i < GetParticipantCount(); i++) {
         UnkStruct_02039208 *e = &data_ov000_020ca928[i];
         UnkStruct_02039208 v;
         v.x = e->x;
@@ -1124,7 +1124,7 @@ s32 UnkStruct_020ba98c::AdvanceOnExecute() {
     }
     {
         UnkStruct_02039208 v;
-        for (i = 0; i < (s32) func_02046c34(); i++) {
+        for (i = 0; i < (s32) GetParticipantCount(); i++) {
             if (GetObjectBySlot(i) == 0) {
                 continue;
             }

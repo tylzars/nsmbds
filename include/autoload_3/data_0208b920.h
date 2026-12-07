@@ -12,7 +12,7 @@ typedef struct Unk0208b920 {
 } Unk0208b920;
 extern Unk0208b920 data_0208b920[3];
 extern u8 data_0208b980[];
-extern Unk0208ba40 data_0208ba40[4];
+extern ParticipantRecord gParticipantRecords[4];
 extern u8 data_0208bb40[];
 extern u8 data_0208bc40[];
 extern u8 data_0208be40[];

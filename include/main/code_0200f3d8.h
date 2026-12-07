@@ -5,7 +5,7 @@
 #include "code_02046644.h"
 #include "code_02064dd8.h"
 struct OSMutex;
-struct Unk0208ba40;
+struct ParticipantRecord;
 
 struct Unk02046e98 {
     /* 00 */ u8 pad_00[4];

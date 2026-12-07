@@ -6,7 +6,7 @@
 #include "main/code_020030d8.h"
 #include "code_01ffc9dc.h"
 
-class Unk02044cc8;
+class Heap;
 
 struct Unk0200ace4 {
     /* 00 */ s32 mUnk_00;
@@ -56,7 +56,7 @@ public:
     /* 08 */ u16 mId;
     /* 0a */ u8 mUnk_0a;
     /* 0c */ u32 mSize;
-    /* 10 */ Unk02044cc8 *mHeap;
+    /* 10 */ Heap *mHeap;
     /* 14 */ void *mData;
 };
 

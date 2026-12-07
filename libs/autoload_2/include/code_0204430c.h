@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct MtxFx43;
-class Unk02044cc8;
+class Heap;
 
 #ifdef __cplusplus
 extern "C" {
@@ -12,10 +12,10 @@ extern "C" {
 struct Unk0205a70c;
 
 typedef struct Unk0204430c {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 mUnk_02;
+    /* 00 */ u16 mId;
+    /* 02 */ u8 mReferenceCount;
     /* 03 */ u8 mUnk_03;
-    /* 04 */ struct Unk0205a70c *mUnk_04;
+    /* 04 */ struct Unk0205a70c *mData;
 } Unk0204430c;
 
 typedef struct Unk02044444 {
@@ -31,23 +31,23 @@ typedef struct Unk02044444A {
 
 s32 func_02044cb8(s32 a, s32 b);
 s32 func_02044cb0(void);
-s32 ExchangeHeapGroupId(Unk02044cc8 *heap, s32 groupId);
+s32 ExchangeHeapGroupId(Heap *heap, s32 groupId);
 s32 func_02044c58(void);
-u16 func_02044c60(Unk02044cc8 *a, u16 b);
-s32 func_02044c48(Unk02044cc8 *a);
+u16 func_02044c60(Heap *a, u16 b);
+s32 func_02044c48(Heap *a);
 s32 func_02044c40(void);
-s32 AdjustHeap(Unk02044cc8 *heap);
+s32 AdjustHeap(Heap *heap);
 s32 func_02044bec(void);
-u32 func_02044ba0(Unk02044cc8 *a);
-u32 func_02044b78(Unk02044cc8 *a, u32 b);
-Unk02044cc8 *func_02044b48(Unk02044cc8 *a);
-void *func_02044b3c(Unk02044cc8 *a, u32 b, s32 c);
-void *func_02044b2c(Unk02044cc8 *a, u32 b);
-void func_02044b20(Unk02044cc8 *a, void *b);
-void func_02044b14(Unk02044cc8 *a);
-void *ResizeHeapBlockOrNull(Unk02044cc8 *heap, void *block, u32 size);
-void func_02044ad8(u32 a, Unk02044cc8 *b);
-void func_02044ab0(void *a, Unk02044cc8 *b);
+u32 func_02044ba0(Heap *a);
+u32 ExchangeHeapBits(Heap *a, u32 b);
+Heap *SetCurrentHeap(Heap *a);
+void *AllocFromHeapExWrapper(Heap *a, u32 b, s32 c);
+void *AllocFromHeap(Heap *a, u32 b);
+void FreeToHeapWrapper(Heap *a, void *b);
+void func_02044b14(Heap *a);
+void *ResizeHeapBlockOrNull(Heap *heap, void *block, u32 size);
+void func_02044ad8(u32 a, Heap *b);
+void FreeToHeapOrCurrent(void *a, Heap *b);
 void *func_02044a8c(s32 a, u32 b);
 void *func_02044a6c(u32 a);
 void func_02044a50(void *a);
@@ -64,9 +64,9 @@ void WriteRotationMatrixX(MtxFx43 *matrix, s16 angle);
 void WriteRotationMatrixY(MtxFx43 *a, s16 b);
 void WriteRotationMatrixZ(MtxFx43 *a, s16 b);
 void NopInitDisplay(void);
-u16 func_02044644(void);
-void func_020445e0(void);
-void func_02044444(Unk02044444 *a);
+u16 GetInputDown(void);
+void InitTouch(void);
+void ComputeTouch(Unk02044444 *a);
 Unk0204430c *func_02044430(Unk0204430c *a);
 void func_02044418(Unk0204430c *a, u16 b);
 void *func_020443d4(Unk0204430c *a);

@@ -35,7 +35,7 @@ s32 func_02044cb0(void) {
     return -1;
 }
 
-s32 ExchangeHeapGroupId(Unk02044cc8 *heap, s32 groupId) {
+s32 ExchangeHeapGroupId(Heap *heap, s32 groupId) {
     s32 c;
 
     LockHeap(heap);
@@ -44,7 +44,7 @@ s32 ExchangeHeapGroupId(Unk02044cc8 *heap, s32 groupId) {
     return c;
 }
 
-u16 func_02044c60(Unk02044cc8 *a, u16 b) {
+u16 func_02044c60(Heap *a, u16 b) {
     return NNS_FndSetGroupIDForExpHeap(a->mHandle, b);
 }
 
@@ -52,7 +52,7 @@ s32 func_02044c58(void) {
     return 0;
 }
 
-s32 func_02044c48(Unk02044cc8 *a) {
+s32 func_02044c48(Heap *a) {
     return NNS_FndGetGroupIDForExpHeap(a->mHandle);
 }
 
@@ -60,12 +60,12 @@ s32 func_02044c40(void) {
     return 0;
 }
 
-s32 AdjustHeap(Unk02044cc8 *heap) {
+s32 AdjustHeap(Heap *heap) {
     s32 result;
 
     LockHeap(heap);
     result = heap->func_v19();
-    if (result == 0 && (heap->mUnk_10 & 0x4000)) {
+    if (result == 0 && (heap->mBits & 0x4000)) {
         HaltWithRegisters();
     }
     UnlockHeap(heap);
@@ -76,7 +76,7 @@ s32 func_02044bec(void) {
     return 0;
 }
 
-u32 func_02044ba0(Unk02044cc8 *a) {
+u32 func_02044ba0(Heap *a) {
     u32 b;
     u32 c;
 
@@ -85,81 +85,81 @@ u32 func_02044ba0(Unk02044cc8 *a) {
         return 0;
     }
     c = b + (a->mStart - (u32) a);
-    if ((s32) ResizeHeapBlock(a->mUnk_0c, (s32) a, c) < 0) {
+    if ((s32) ResizeHeapBlock(a->mParent, (s32) a, c) < 0) {
         return 0;
     }
-    a->mUnk_08 = b;
+    a->mExtent = b;
     return c;
 }
 
-u32 func_02044b78(Unk02044cc8 *a, u32 b) {
+u32 ExchangeHeapBits(Heap *a, u32 b) {
     u32 c;
     u32 d;
 
     c = OS_DisableInterrupts();
-    d = a->mUnk_10;
+    d = a->mBits;
     if (!(b & 0x8000)) {
-        a->mUnk_10 = b;
+        a->mBits = b;
     }
     OS_RestoreInterrupts(c);
     return d;
 }
 
-Unk02044cc8 *func_02044b48(Unk02044cc8 *a) {
+Heap *SetCurrentHeap(Heap *a) {
     u32 b;
-    Unk02044cc8 *c;
+    Heap *c;
 
     b = OS_DisableInterrupts();
-    c = data_0208b72c;
-    data_0208b72c = a;
+    c = gCurrentHeap;
+    gCurrentHeap = a;
     OS_RestoreInterrupts(b);
     return c;
 }
 
-void *func_02044b3c(Unk02044cc8 *a, u32 b, s32 c) {
-    return func_02045040(a, b, c);
+void *AllocFromHeapExWrapper(Heap *a, u32 b, s32 c) {
+    return AllocFromHeapEx(a, b, c);
 }
 
-void *func_02044b2c(Unk02044cc8 *a, u32 b) {
-    return func_02045040(a, b, 4);
+void *AllocFromHeap(Heap *a, u32 b) {
+    return AllocFromHeapEx(a, b, 4);
 }
 
-void func_02044b20(Unk02044cc8 *a, void *b) {
-    func_02044d94(a, b);
+void FreeToHeapWrapper(Heap *a, void *b) {
+    FreeToHeap(a, b);
 }
 
-void func_02044b14(Unk02044cc8 *a) {
+void func_02044b14(Heap *a) {
     ((void (*)(void)) GetHeapBlockSize)();
 }
 
-void *ResizeHeapBlockOrNull(Unk02044cc8 *heap, void *block, u32 size) {
+void *ResizeHeapBlockOrNull(Heap *heap, void *block, u32 size) {
     if (ResizeHeapBlock(heap, (s32) block, size) == 0) {
         block = 0;
     }
     return block;
 }
 
-void func_02044ad8(u32 a, Unk02044cc8 *b) {
-    data_0208b720 = func_02045338(a, b);
+void func_02044ad8(u32 a, Heap *b) {
+    data_0208b720 = CreateExpHeap(a, b);
 }
 
-void func_02044ab0(void *a, Unk02044cc8 *b) {
+void FreeToHeapOrCurrent(void *a, Heap *b) {
     if (b == 0) {
-        b = data_0208b72c;
+        b = gCurrentHeap;
     }
-    func_02044d94(b, a);
+    FreeToHeap(b, a);
 }
 
 void *func_02044a8c(s32 a, u32 b) {
-    return func_02045040(data_0208b72c, a, b);
+    return AllocFromHeapEx(gCurrentHeap, a, b);
 }
 
 void *func_02044a6c(u32 a) {
-    return func_02045040(data_0208b72c, a, 4);
+    return AllocFromHeapEx(gCurrentHeap, a, 4);
 }
 
 void func_02044a50(void *a) {
-    func_02044d94(data_0208b72c, a);
+    FreeToHeap(gCurrentHeap, a);
 }
 
 void ConcatTranslationMatrix(MtxFx43 *matrix, s32 horizontal, s32 vertical, s32 depth) {
@@ -284,7 +284,7 @@ void WriteRotationMatrixZ(MtxFx43 *a, s16 b) {
 
 void NopInitDisplay(void) {}
 
-u16 func_02044644(void) {
+u16 GetInputDown(void) {
     s32 a;
 
     if (((s32) (*HW_BUTTON_XY_BUF & PAD_DETECT_FOLD_MASK)) >> 15 != 0) {
@@ -300,21 +300,21 @@ u16 func_02044644(void) {
     return a;
 }
 
-void func_020445e0(void) {
+void InitTouch(void) {
     TPCalibrateParam a;
 
     TP_Init();
     if (TP_GetUserInfo(&a)) {
         TP_SetCalibrateParam(&a);
     }
-    TP_RequestAutoSamplingStartAsync(0, 4, (TPData *) data_0208b6a0, 9);
+    TP_RequestAutoSamplingStartAsync(0, 4, (TPData *) gTouchHistory, 9);
     TP_WaitBusy(2);
     if (TP_CheckError(2)) {
         HaltWithRegisters();
     }
 }
 
-void func_02044444(Unk02044444 *a) {
+void ComputeTouch(Unk02044444 *a) {
     Unk02044444 b[4];
     s32 d;
     s32 e;
@@ -332,79 +332,79 @@ void func_02044444(Unk02044444 *a) {
         if (f < 0) {
             f += 9;
         }
-        if (((Unk02044444A *) data_0208b6a0)[f].mUnk_00[2] != 0) {
+        if (((Unk02044444A *) gTouchHistory)[f].mUnk_00[2] != 0) {
             e = 1;
         }
-        if (((const Unk02044444 *) data_0208b6a0)[f].mUnk_06 != 0) {
+        if (((const Unk02044444 *) gTouchHistory)[f].mUnk_06 != 0) {
             b[d].mUnk_04 = 0;
         } else {
-            b[d].mUnk_00 = data_0208b6a0[f].mUnk_00;
-            b[d].mUnk_02 = data_0208b6a0[f].mUnk_02;
-            b[d].mUnk_04 = data_0208b6a0[f].mUnk_04;
-            b[d].mUnk_06 = data_0208b6a0[f].mUnk_06;
+            b[d].mUnk_00 = gTouchHistory[f].mUnk_00;
+            b[d].mUnk_02 = gTouchHistory[f].mUnk_02;
+            b[d].mUnk_04 = gTouchHistory[f].mUnk_04;
+            b[d].mUnk_06 = gTouchHistory[f].mUnk_06;
         }
     }
     if (b[3].mUnk_04 != 0 && b[2].mUnk_04 != 0 && b[1].mUnk_04 != 0) {
-        TP_GetCalibratedPoint((TPData *) &data_0208b698, (TPData *) &b[2]);
+        TP_GetCalibratedPoint((TPData *) &gTouch, (TPData *) &b[2]);
     } else if (b[0].mUnk_04 != 0 && b[1].mUnk_04 != 0 && b[2].mUnk_04 != 0) {
-        TP_GetCalibratedPoint((TPData *) &data_0208b698, (TPData *) &b[1]);
+        TP_GetCalibratedPoint((TPData *) &gTouch, (TPData *) &b[1]);
     } else if (e == 0) {
-        data_0208b698.mUnk_04 = 0;
-        data_0208b698.mUnk_00 = 255;
-        data_0208b698.mUnk_02 = 255;
-        data_0208b698.mUnk_06 = 0;
+        gTouch.mUnk_04 = 0;
+        gTouch.mUnk_00 = 255;
+        gTouch.mUnk_02 = 255;
+        gTouch.mUnk_06 = 0;
     }
-    *(Unk02044444A *) a = *(Unk02044444A *) &data_0208b698;
+    *(Unk02044444A *) a = *(Unk02044444A *) &gTouch;
 }
 
 Unk0204430c *func_02044430(Unk0204430c *a) {
-    data_0208b694 = a->mUnk_00;
+    data_0208b694 = a->mId;
     return a;
 }
 
 void func_02044418(Unk0204430c *a, u16 b) {
-    a->mUnk_04 = 0;
-    a->mUnk_02 = 0;
+    a->mData = 0;
+    a->mReferenceCount = 0;
     a->mUnk_03 = 0;
-    a->mUnk_00 = b;
+    a->mId = b;
 }
 
 void *func_020443d4(Unk0204430c *a) {
-    data_0208b694 = a->mUnk_00;
+    data_0208b694 = a->mId;
     if (data_0208b690 == 0) {
         return 0;
     }
-    a->mUnk_04 = (Unk0205a70c *) data_0208b690(a->mUnk_00);
-    return a->mUnk_04;
+    a->mData = (Unk0205a70c *) data_0208b690(a->mId);
+    return a->mData;
 }
 
 void func_020443a8(Unk0204430c *a) {
-    data_0208b694 = a->mUnk_00;
-    func_02044a50(a->mUnk_04);
-    a->mUnk_04 = 0;
+    data_0208b694 = a->mId;
+    func_02044a50(a->mData);
+    a->mData = 0;
 }
 
 void *func_02044358(Unk0204430c *a) {
-    data_0208b694 = a->mUnk_00;
-    if (a->mUnk_02 == 0) {
+    data_0208b694 = a->mId;
+    if (a->mReferenceCount == 0) {
         if (func_020443d4(a) == 0) {
             return 0;
         }
     }
-    if (a->mUnk_02 >= 255) {
+    if (a->mReferenceCount >= 255) {
         return 0;
     }
-    a->mUnk_02++;
-    return a->mUnk_04;
+    a->mReferenceCount++;
+    return a->mData;
 }
 
 void func_0204430c(Unk0204430c *a) {
-    data_0208b694 = a->mUnk_00;
-    if (a->mUnk_02 == 0) {
+    data_0208b694 = a->mId;
+    if (a->mReferenceCount == 0) {
         return;
     }
-    a->mUnk_02--;
-    if (a->mUnk_02 != 0) {
+    a->mReferenceCount--;
+    if (a->mReferenceCount != 0) {
         return;
     }
     func_020443a8(a);
@@ -412,5 +412,5 @@ void func_0204430c(Unk0204430c *a) {
 
 void *(*data_0208b690)(u32);
 u32 data_0208b694;
-Unk02044444 data_0208b698;
-Unk02044444 data_0208b6a0[9];
+Unk02044444 gTouch;
+Unk02044444 gTouchHistory[9];

@@ -156,19 +156,19 @@ void SetThreePlayersPlayableSeqCount(s32 a) {
     }
 }
 
-static inline s32 func_0204ccec_inline(Process *v1, Unk02044cc8 *v2) {
+static inline s32 func_0204ccec_inline(Process *v1, Heap *v2) {
     s32 r;
-    Unk02044cc8 *f;
+    Heap *f;
     u32 t = v2->mStart & 0x10;
 
     if (t != 0) {
-        func_02045040(v2, 16, 16);
+        AllocFromHeapEx(v2, 16, 16);
     }
-    f = func_02044b48(v2);
+    f = SetCurrentHeap(v2);
     r = v1->TryCreateModelsOrLocateTex();
-    func_02044b48(f);
+    SetCurrentHeap(f);
     if (t == 0) {
-        if (func_02045040(v2, 16, 16) == 0) {
+        if (AllocFromHeapEx(v2, 16, 16) == 0) {
             r = 0;
         }
     }
@@ -527,7 +527,7 @@ void Process::ProcessDeleteResult(s32 a) {
         mUnk_54->func_0204d908();
     }
     this->~Process();
-    func_02044ab0(this, data_0208b720);
+    FreeToHeapOrCurrent(this, data_0208b720);
 }
 
 void Process::NotifyEndRequested() {}
@@ -552,31 +552,31 @@ Process *Process::GetParent() {
     return 0;
 }
 
-s32 Process::func_v13(u32 size, Unk02044cc8 *parentHeap) {
-    Unk02044cc8 *f;
-    Unk02044cc8 *trialHeap;
+s32 Process::func_v13(u32 size, Heap *parentHeap) {
+    Heap *f;
+    Heap *trialHeap;
     u32 r6;
-    Unk02044cc8 *r4;
+    Heap *r4;
     s32 r5;
     u32 c;
     u32 t;
-    Unk02044cc8 *d;
+    Heap *d;
     trialHeap = 0;
     if (mHeap != 0) {
         return 1;
     }
     if (size != 0) {
-        trialHeap = func_02045240(size, parentHeap, 32);
+        trialHeap = CreateFrameHeapEx(size, parentHeap, 32);
         if (trialHeap != 0) {
             t = trialHeap->mStart & 0x10;
             if (t != 0) {
-                func_02045040(trialHeap, 16, 16);
+                AllocFromHeapEx(trialHeap, 16, 16);
             }
-            f = func_02044b48(trialHeap);
+            f = SetCurrentHeap(trialHeap);
             r5 = TryCreateModelsOrLocateTex();
-            func_02044b48(f);
+            SetCurrentHeap(f);
             if (t == 0) {
-                if (func_02045040(trialHeap, 16, 16) == 0) {
+                if (AllocFromHeapEx(trialHeap, 16, 16) == 0) {
                     r5 = 0;
                 }
             }
@@ -584,7 +584,7 @@ s32 Process::func_v13(u32 size, Unk02044cc8 *parentHeap) {
                 DeleteHeap(trialHeap);
                 trialHeap = 0;
             } else {
-                t = trialHeap->mUnk_08;
+                t = trialHeap->mExtent;
                 r6 = t - GetHeapAllocatableSizeWordAligned(trialHeap) + 31 & ~31;
                 if (size == r6) {
                     AdjustHeap(trialHeap);
@@ -595,17 +595,17 @@ s32 Process::func_v13(u32 size, Unk02044cc8 *parentHeap) {
         }
     }
     if (trialHeap == 0) {
-        trialHeap = func_02045240(-1, parentHeap, 32);
+        trialHeap = CreateFrameHeapEx(-1, parentHeap, 32);
         size = trialHeap->mStart;
         size &= 0x10;
         if (size != 0) {
-            func_02045040(trialHeap, 16, 16);
+            AllocFromHeapEx(trialHeap, 16, 16);
         }
-        d = func_02044b48(trialHeap);
+        d = SetCurrentHeap(trialHeap);
         r5 = TryCreateModelsOrLocateTex();
-        func_02044b48(d);
+        SetCurrentHeap(d);
         if (size == 0) {
-            if (func_02045040(trialHeap, 16, 16) == 0) {
+            if (AllocFromHeapEx(trialHeap, 16, 16) == 0) {
                 r5 = 0;
             }
         }
@@ -614,23 +614,23 @@ s32 Process::func_v13(u32 size, Unk02044cc8 *parentHeap) {
             RequestEnd();
             return 0;
         }
-        size = trialHeap->mUnk_08;
+        size = trialHeap->mExtent;
         r6 = size - GetHeapAllocatableSizeWordAligned(trialHeap) + 31 & ~31;
     }
     if (trialHeap != 0) {
         r4 = 0;
-        c = trialHeap->mUnk_08;
+        c = trialHeap->mExtent;
         r5 = c - GetHeapAllocatableSizeWordAligned(trialHeap);
         if ((r5 + 15 & ~15) + 0x30 < GetHeapAllocatableSizeWordAligned(parentHeap)) {
-            r4 = func_02045240(r6, parentHeap, 32);
+            r4 = CreateFrameHeapEx(r6, parentHeap, 32);
         }
         if (r4 != 0) {
             if (r4 < trialHeap) {
                 DeleteHeap(trialHeap);
                 trialHeap = 0;
-                f = func_02044b48(r4);
+                f = SetCurrentHeap(r4);
                 r5 = TryCreateModelsOrLocateTex();
-                func_02044b48(f);
+                SetCurrentHeap(f);
                 if (r5 == 0) {
                     DeleteHeap(r4);
                     r4 = trialHeap;
@@ -655,15 +655,15 @@ s32 Process::func_v13(u32 size, Unk02044cc8 *parentHeap) {
     return 0;
 }
 
-s32 Process::func_v14(u32 size, Unk02044cc8 *parentHeap) {
-    Unk02044cc8 *newHeap;
+s32 Process::func_v14(u32 size, Heap *parentHeap) {
+    Heap *newHeap;
     s32 hookResult;
 
     if (mHeap != 0) {
         return 1;
     }
     if (size != 0) {
-        newHeap = func_02045240(size, parentHeap, 32);
+        newHeap = CreateFrameHeapEx(size, parentHeap, 32);
         if (newHeap != 0) {
             hookResult = func_0204ccec_inline(this, newHeap);
             GetHeapAllocatableSizeWordAligned(newHeap);
@@ -684,7 +684,7 @@ s32 Process::TryCreateModelsOrLocateTex() {
 }
 
 void *Process::operator new(unsigned long size) {
-    void *p = func_02045040(data_0208b720, size, -4);
+    void *p = AllocFromHeapEx(data_0208b720, size, -4);
     if (p == 0) {
         return 0;
     }
@@ -693,7 +693,7 @@ void *Process::operator new(unsigned long size) {
 }
 
 void Process::operator delete(void *p) {
-    func_02044d94(data_0208b720, p);
+    FreeToHeap(data_0208b720, p);
 }
 
 void Process::RunCreateOrQueue() {

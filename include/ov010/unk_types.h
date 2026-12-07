@@ -14,7 +14,7 @@
 #include "main/code_0201da28.h"
 #include "code_0204baf0.h"
 
-class Unk02044cc8;
+class Heap;
 
 extern UnkStruct_020391f8 gSpinRotation;
 extern UnkStruct_020391f8 gQuarterRotation;
@@ -346,7 +346,7 @@ public:
 
     /* 0004 */ ModelProjectile mModelProjectiles[32];
     /* 1684 */ KindModel *mKindModels[5];
-    /* 1698 */ Unk02044cc8 *mHeap;
+    /* 1698 */ Heap *mHeap;
 };
 
 class UnkStruct_020e91dc {

@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class Unk02044cc8;
+class Heap;
 
-extern Unk02044cc8 *data_ov000_020caa28;
+extern Heap *data_ov000_020caa28;
 extern u8 data_ov053_0215cce0[];

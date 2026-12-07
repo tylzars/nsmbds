@@ -152,10 +152,10 @@ void UnkStruct_02023180::InitEmitterManagers(s32 a) {
         SPLManager_UploadPalettesEx(mFirstEmitterManager, (s32(*)(s32, s32)) func_020232bc);
     }
     if (GetMainFunctionIndex() == 0 && !func_02022c3c_inline()) {
-        u32 h = (u32) data_0208b72c;
+        u32 h = (u32) gCurrentHeap;
         s32 v = mFirstResourceFile->mUnk_18;
-        func_02044b14((Unk02044cc8 *) h);
-        ResizeHeapBlock((struct Unk02044cc8 *) h, (s32) mFirstResourceFile, v);
+        func_02044b14((Heap *) h);
+        ResizeHeapBlock((struct Heap *) h, (s32) mFirstResourceFile, v);
     }
     if (GetMainFunctionIndex() == 0 && (data_02085abc & 0x40) != 0 && func_02022d98(data_02085a94) != NULL) {
         InitSecondEmitterManager();
@@ -198,9 +198,9 @@ void UnkStruct_02023180::InitSecondEmitterManager() {
     SPLManager_UploadTextures(mSecondEmitterManager);
     SPLManager_UploadPalettes(mSecondEmitterManager);
     b = mSecondResourceFile->mUnk_18;
-    c = (u32) data_0208b72c;
-    func_02044b14((Unk02044cc8 *) c);
-    ResizeHeapBlock((struct Unk02044cc8 *) c, (s32) mSecondResourceFile, b);
+    c = (u32) gCurrentHeap;
+    func_02044b14((Heap *) c);
+    ResizeHeapBlock((struct Heap *) c, (s32) mSecondResourceFile, b);
 }
 
 void UnkStruct_02023180::AdvanceEmitterManagers() {

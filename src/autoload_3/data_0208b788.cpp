@@ -15,7 +15,7 @@ u16 data_0208b790;
 u16 data_0208b794;
 s32 gWirelessResult;
 u32 data_0208b81c;
-Unk02044cc8 *data_0208b7fc;
+Heap *data_0208b7fc;
 void (*data_0208b7f8)(void *a);
 u32 data_0208b7f4;
 void *(*data_0208b7f0)(void *a, void *b);

@@ -11,7 +11,7 @@ class UnkStruct_02006ee4;
 
 struct OSThread;
 struct OSMutex;
-struct Unk0208ba40;
+struct ParticipantRecord;
 struct Unk0208c0c0;
 
 struct Unk02010740;

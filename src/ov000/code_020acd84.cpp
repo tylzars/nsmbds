@@ -3226,15 +3226,15 @@ void TileMapView::LoadTileMapFiles(u32 b) {
     u16 w;
     s32 n;
 
-    p9 = (u16 *) func_02045040(data_0208b730, 0x4000, -4);
-    p8 = (u16 *) func_02045040(data_0208b730, 0x400, -4);
-    q0 = (u16 *) func_02045040(data_0208b730, 0x800, -4);
-    p7 = (u16 *) func_02045040(data_0208b730, 0x800, -4);
-    q1 = (u16 *) func_02045040(data_0208b730, 0x2000, -4);
+    p9 = (u16 *) AllocFromHeapEx(gMainHeap, 0x4000, -4);
+    p8 = (u16 *) AllocFromHeapEx(gMainHeap, 0x400, -4);
+    q0 = (u16 *) AllocFromHeapEx(gMainHeap, 0x800, -4);
+    p7 = (u16 *) AllocFromHeapEx(gMainHeap, 0x800, -4);
+    q1 = (u16 *) AllocFromHeapEx(gMainHeap, 0x2000, -4);
     n = data_02085a84 != 0;
     if (n == 0) {
-        p6 = (u16 *) func_02045040(data_0208b730, 0x800, -4);
-        q2 = (u16 *) func_02045040(data_0208b730, 0x2000, -4);
+        p6 = (u16 *) AllocFromHeapEx(gMainHeap, 0x800, -4);
+        q2 = (u16 *) AllocFromHeapEx(gMainHeap, 0x2000, -4);
     }
     TryLoadIndexedFile(b, p9);
     ReadFileToBuffer(0xc0010258, p8);
@@ -3284,14 +3284,14 @@ void TileMapView::LoadTileMapFiles(u32 b) {
     }
     n = data_02085a84 != 0;
     if (n == 0) {
-        func_02044b20(data_0208b730, q2);
-        func_02044b20(data_0208b730, p6);
+        FreeToHeapWrapper(gMainHeap, q2);
+        FreeToHeapWrapper(gMainHeap, p6);
     }
-    func_02044b20(data_0208b730, q1);
-    func_02044b20(data_0208b730, p7);
-    func_02044b20(data_0208b730, q0);
-    func_02044b20(data_0208b730, p8);
-    func_02044b20(data_0208b730, p9);
+    FreeToHeapWrapper(gMainHeap, q1);
+    FreeToHeapWrapper(gMainHeap, p7);
+    FreeToHeapWrapper(gMainHeap, q0);
+    FreeToHeapWrapper(gMainHeap, p8);
+    FreeToHeapWrapper(gMainHeap, p9);
 }
 
 void TileMapView::CopyTileRegion(u16 b, u16 c, u16 d, u16 e) {
@@ -6200,7 +6200,7 @@ void TileMapView::ApplyRectsAndRefreshSlots() {
             }
         }
     }
-    for (i = 0; i < (s32) func_02046c34(); i++) {
+    for (i = 0; i < (s32) GetParticipantCount(); i++) {
         if (GetObjectBySlot(i) != 0) {
             c = &data_ov000_020caeb8[i];
             v.x = c->x;

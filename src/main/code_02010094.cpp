@@ -66,7 +66,7 @@ u16 data_02088840;
 u16 data_02088844;
 u16 data_02088848;
 void (*data_02088864)(void);
-Unk02044cc8 *data_0208886c;
+Heap *data_0208886c;
 u8 *data_02088870;
 u8 data_0208884c[4];
 Unk02088850 *data_02088850;
@@ -101,7 +101,7 @@ static inline BOOL func_02010784_inline(Unk020106d4 *e) {
 
 static inline Unk02044444 func_02010094_inline(void) {
     Unk02044444 t;
-    func_02044444(&t);
+    ComputeTouch(&t);
     return t;
 }
 
@@ -338,7 +338,7 @@ void func_02010444(u32 a) {
     MI_CpuFill8(data_02088854, 0, data_0208882c);
     MI_CpuFill8(&data_020888e0, 0, 0x3e);
     data_020888e0.mUnk_04 = 0;
-    data_020888e0.mUnk_02 = func_02044644();
+    data_020888e0.mUnk_02 = GetInputDown();
     u = func_02010094_inline();
     data_020888e0.mUnk_05 = u.mUnk_04;
     data_02088818 |= 2;
@@ -385,7 +385,7 @@ void func_02010094(void) {
     u32 v;
     Unk02044444 u;
 
-    data_020888e0.mUnk_02 = func_02044644();
+    data_020888e0.mUnk_02 = GetInputDown();
     u = func_02010094_inline();
     data_020888e0.mUnk_05 = u.mUnk_04;
     data_020888e0.mUnk_06 = u.mUnk_00;

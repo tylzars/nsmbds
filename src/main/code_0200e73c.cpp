@@ -138,11 +138,11 @@ void RunMessageThread(u32 a) {
 
 void CreateMessageThread(void) {
     OS_InitMessageQueue(&data_020888b0, data_02088884, 5);
-    data_0208886c = data_0208b72c;
-    data_02088870 = (u8 *) func_02044b3c(data_0208b72c, 0x1000, -4);
+    data_0208886c = gCurrentHeap;
+    data_02088870 = (u8 *) AllocFromHeapExWrapper(gCurrentHeap, 0x1000, -4);
     OS_CreateThread(&data_02088988, (void (*)(u32)) RunMessageThread, 0, data_02088870 + 0x1000, 0x1000, 15);
     OS_SetThreadStackWarningOffset(&data_02088988, 1024);
-    SetThreadHeap(&data_02088988, data_0208b72c);
+    SetThreadHeap(&data_02088988, gCurrentHeap);
     OS_WakeupThreadDirect(&data_02088988);
     data_020887ec = 1;
 }
@@ -155,7 +155,7 @@ void DeleteMessageThread(void) {
     while (OS_IsThreadTerminated(&data_02088988) == 0) {
     }
     if (data_02088870 != NULL) {
-        func_02044b20(data_0208886c, data_02088870);
+        FreeToHeapWrapper(data_0208886c, data_02088870);
         data_02088870 = NULL;
     }
     data_02088808 = 0;
@@ -305,7 +305,7 @@ Unk020888e0 *func_0200eb50(u32 a) {
     }
 
     if (f) {
-        Unk020888e0 *p = (Unk020888e0 *) func_02046e98((u16) a);
+        Unk020888e0 *p = (Unk020888e0 *) FindParticipantRecord((u16) a);
         if (p) {
             return p;
         }

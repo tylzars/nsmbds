@@ -5,13 +5,13 @@
 #include "code_02056940.h"
 
 struct MIUncompContextLZ;
-class Unk02044cc8;
+class Heap;
 
 struct NNSFndArchive;
 
 struct ArchiveSlot {
     /* 00 */ void *mArchive;
-    /* 04 */ Unk02044cc8 *mHeap;
+    /* 04 */ Heap *mHeap;
     /* 08 */ u16 mFirstFileId;
     /* 0a */ u16 mEndFileId;
     /* 0c */ const char *mArchiveName;
@@ -56,16 +56,16 @@ FSFileID ComputeRomFileId(u32 a);
 BOOL OpenFileByIdOrHalt(FSFile *a, u32 b);
 void *FindOrLoadArchiveFile(u32 a);
 void UnloadLookupLoadedArchive(void);
-BOOL func_0200902c(s32 *a, s32 *b, s32 c, Unk02044cc8 *d);
+BOOL func_0200902c(s32 *a, s32 *b, s32 c, Heap *d);
 void UnloadArchiveSlotsLoadedFromFile(void);
 void func_020090d0(const s32 *a);
 void UnloadArchiveSlot(u32 a);
-BOOL TryLoadArchiveSlotList(const s32 *a, s32 b, Unk02044cc8 *c);
-BOOL TryLoadArchiveSlotPositiveAlignment(u32 a, Unk02044cc8 *b);
-BOOL TryLoadArchiveSlotNegativeAlignment(u32 a, Unk02044cc8 *b);
-BOOL TryLoadArchiveSlot(u32 a, s32 b, Unk02044cc8 *c);
-void UnloadArchiveAndFree(void *a, Unk02044cc8 *b);
-void *LoadArchiveFromFile(const char *a, const char *b, Unk02044cc8 *c, s32 d);
+BOOL TryLoadArchiveSlotList(const s32 *a, s32 b, Heap *c);
+BOOL TryLoadArchiveSlotPositiveAlignment(u32 a, Heap *b);
+BOOL TryLoadArchiveSlotNegativeAlignment(u32 a, Heap *b);
+BOOL TryLoadArchiveSlot(u32 a, s32 b, Heap *c);
+void UnloadArchiveAndFree(void *a, Heap *b);
+void *LoadArchiveFromFile(const char *a, const char *b, Heap *c, s32 d);
 u16 GetFileIdByPath(u32 a);
 u32 ComputeFileTableId(u32 a);
 void RefreshFileIdOffset(s32 a, s32 b);

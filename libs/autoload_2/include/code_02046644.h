@@ -8,9 +8,9 @@ struct Unk0208c0c0;
 extern "C" {
 #endif
 
-typedef struct Unk0208ba40 {
+typedef struct ParticipantRecord {
     /* 00 */ u8 mUnk_00[0x3e];
-} Unk0208ba40;
+} ParticipantRecord;
 
 u32 TryStartFakeScan(u32 a);
 u32 GetFakeChildState(void);
@@ -25,13 +25,13 @@ u32 TryStartMultiBootParentSession(u32 a, u32 b);
 u32 TryClearEntryFlag(void);
 u32 func_02046bb4(void);
 u32 GetLinkLevel(void);
-u32 func_02046c34(void);
-u32 func_02046c44(u32 a);
+u32 GetParticipantCount(void);
+u32 IsParticipantPresent(u32 a);
 u32 func_02046c5c(void);
 u32 IsMultiBootParentActive(void);
 u32 ConnectionMB_IsMultiBootChild(void);
 u32 TryShutDownWireless(void);
-Unk0208ba40 *func_02046e98(u32 a);
+ParticipantRecord *FindParticipantRecord(u32 a);
 u32 func_02046ecc(void *a);
 u32 func_02046f9c(void);
 u32 func_02046fdc(u32 a);

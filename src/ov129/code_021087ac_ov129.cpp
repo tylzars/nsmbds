@@ -698,14 +698,14 @@ void Thrower::AdvanceHandlerFuncAndTimers() {
 void Thrower::EnterStandState() {
     mRunMarkerSequence.mUnk_32 = 0;
     mAimMarkerSequence.mUnk_32 = 0;
-    mBodyModel.func_ov130_02124ca8(gStandAnmFile.mUnk_04, 0, 4, 0, 0x800, 0);
+    mBodyModel.func_ov130_02124ca8(gStandAnmFile.mData, 0, 4, 0, 0x800, 0);
     mHandlerFunc = gNopHandlerInStandFunc;
 }
 
 void Thrower::NopHandler() {}
 
 void Thrower::EnterRunToTargetState() {
-    mBodyModel.func_ov130_02124ca8(gRunAnmFile.mUnk_04, 0, 4, 0, 0x800, 0);
+    mBodyModel.func_ov130_02124ca8(gRunAnmFile.mData, 0, 4, 0, 0x800, 0);
     mHandlerFunc = gAdvanceRunToTargetFunc;
 }
 
@@ -719,7 +719,7 @@ void Thrower::EnterReadyState() {
     if (mAmmoCount == 0 && mPlayerIndex == data_020887f0) {
         ShowHintOnLocalSideSupplies();
     }
-    mBodyModel.func_ov130_02124ca8(gStandAnmFile.mUnk_04, 0, 4, 0, 0x800, 0);
+    mBodyModel.func_ov130_02124ca8(gStandAnmFile.mData, 0, 4, 0, 0x800, 0);
     mHandlerFunc = gAdvanceTouchFunc;
 }
 
@@ -754,7 +754,7 @@ void Thrower::AdvanceTouchThenEnterRunOrThrow() {
 }
 
 void Thrower::EnterRunTowardTouchState() {
-    mBodyModel.func_ov130_02124ca8(gRunAnmFile.mUnk_04, 0, 4, 0, 0x1000, 0);
+    mBodyModel.func_ov130_02124ca8(gRunAnmFile.mData, 0, 4, 0, 0x1000, 0);
     mPlayingSoundId = 0;
     mHandlerFunc = gAdvanceRunTowardTouchFunc;
 }
@@ -814,7 +814,7 @@ void Thrower::EnterThrowState() {
     UnkStruct_02039208 aimOffset = ComputeVectorDifference(&mAimPos, (Vec3 *) (&mPos.x));
     mAimAngle = func_02043b6c(aimOffset.x, -aimOffset.y);
     mAimMarkerSequence.mUnk_32 = 1;
-    mBodyModel.func_ov130_02124ca8(gThrowAnmFile.mUnk_04, 0, 2, 0x40000000, 0x800, 0);
+    mBodyModel.func_ov130_02124ca8(gThrowAnmFile.mData, 0, 2, 0x40000000, 0x800, 0);
     mBodyModel.mUnk_90.mUnk_04 = 0;
     mHandlerFunc = gAdvanceThrowFunc;
 }
@@ -874,7 +874,7 @@ void Thrower::EnterStruckState() {
     ConvertWorldToTeamPoint(data_020887f0, &mPos, &screenPoint);
     mRunMarkerSequence.mUnk_32 = 0;
     mAimMarkerSequence.mUnk_32 = 0;
-    mBodyModel.func_ov130_02124ca8(gStruckAnmFile.mUnk_04, 0, 4, 0x40000000, 0x800, 0);
+    mBodyModel.func_ov130_02124ca8(gStruckAnmFile.mData, 0, 4, 0x40000000, 0x800, 0);
     mBlinkRemaining = 90;
     mPos.StartBurstAtPos();
     func_ov130_02123270(0x158, screenPoint.mPosX << 12);
@@ -896,7 +896,7 @@ void Thrower::AdvanceStruckThenEnterReadyOrRun() {
 }
 
 void Thrower::EnterWinnerState() {
-    mBodyModel.func_ov130_02124ca8(gWinnerAnmFile.mUnk_04, 0, 4, 0, 0x800, 0);
+    mBodyModel.func_ov130_02124ca8(gWinnerAnmFile.mData, 0, 4, 0, 0x800, 0);
     func_ov130_021232a8(0x159);
     mHandlerFunc = gAdvanceRotationToFrontFunc;
 }
@@ -913,14 +913,14 @@ void Thrower::EnterLoserState(s32 poseIndex) {
     s32 poseFile;
     switch (poseIndex) {
         case 0:
-            poseFile = (s32) gLoserFirstAnmFile.mUnk_04;
+            poseFile = (s32) gLoserFirstAnmFile.mData;
             break;
         case 1:
-            poseFile = (s32) gLoserSecondAnmFile.mUnk_04;
+            poseFile = (s32) gLoserSecondAnmFile.mData;
             break;
         case 2:
         default:
-            poseFile = (s32) gLoserThirdAnmFile.mUnk_04;
+            poseFile = (s32) gLoserThirdAnmFile.mData;
             break;
     }
     mBodyModel.func_ov130_02124ca8((Unk0205a70c *) poseFile, 0, 4, 0, 0x800, 0);

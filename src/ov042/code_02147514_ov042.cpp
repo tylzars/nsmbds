@@ -385,8 +385,7 @@ s32 UnkStruct_02151d88::TryCreateModelsOrLocateTex() {
     if (mKind == 0) {
         NNSG3dResFileHeader *modelFile = FindSlotFileData(0x58d);
         void *nsbcaFile = FindSlotFileData(0x58c);
-        if (mMagnumBatteryNsbmdAndNsbca.TryInitModelAndAnm(modelFile, nsbcaFile, 0, 0, 0) ==
-            0) {
+        if (mMagnumBatteryNsbmdAndNsbca.TryInitModelAndAnm(modelFile, nsbcaFile, 0, 0, 0) == 0) {
             return 0;
         }
         if (mUnk_514.InitModelRenderObject(FindSlotFileData(0x58e), 0, 0) == 0) {

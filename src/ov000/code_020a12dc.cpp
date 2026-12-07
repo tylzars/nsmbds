@@ -939,7 +939,7 @@ void RunCallbacksAndSavePaletteState(void) {
     u16 *p;
     s32 i;
 
-    GetHeapAllocatableSizeWordAligned(data_0208b730);
+    GetHeapAllocatableSizeWordAligned(gMainHeap);
     data_02085e0c = 0;
     p = data_ov000_020c6d30;
     for (i = 0; i < 2; i++) {
@@ -961,7 +961,7 @@ void RunCallbacksAndSavePaletteState(void) {
     }
     func_ov010_020e3e84();
     func_02013bdc();
-    GetHeapAllocatableSizeWordAligned(data_0208b730);
+    GetHeapAllocatableSizeWordAligned(gMainHeap);
     func_02056ce8(data_ov000_020ca988);
     NNS_GfdGetFrmPlttVramState(data_ov000_020ca8d8);
 }
@@ -973,9 +973,9 @@ void RestoreFramePaletteVramState(void) {
 
 void func_ov000_020a16f0(void) {
     data_02085e0c = 1;
-    GetHeapAllocatableSizeWordAligned(data_0208b730);
+    GetHeapAllocatableSizeWordAligned(gMainHeap);
     func_0201f3a4();
-    GetHeapAllocatableSizeWordAligned(data_0208b730);
+    GetHeapAllocatableSizeWordAligned(gMainHeap);
 }
 
 void UploadExtendedPalettes(u8 a) {

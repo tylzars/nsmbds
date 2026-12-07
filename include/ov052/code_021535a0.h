@@ -4,7 +4,7 @@
 #include "main/code_020018ec.h"
 
 struct Unk02022cb4;
-class Unk02044cc8;
+class Heap;
 
 void InitMainScreenLoadOverlaysAndFiles(void);
 u8 func_ov052_02153a64(void);
@@ -12,7 +12,7 @@ u8 func_ov052_02153a80(void);
 u8 func_ov052_02153a9c(void);
 
 void func_ov053_0215cc9c(void);
-Unk02044cc8 *func_ov053_0215cc60(void);
+Heap *func_ov053_0215cc60(void);
 void InitMainScreenVram(void);
 
 extern Unk02022cb4 *data_ov000_020ca8d4;

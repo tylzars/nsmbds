@@ -196,7 +196,7 @@ void Character::AdvanceRisingMove() {
         AdvanceFallingMove();
         return;
     }
-    if (mModelAndAnimation.mUnk_a0 == func_0205a70c(gRollJumpAnimationFile.mUnk_04, 0)) {
+    if (mModelAndAnimation.mUnk_a0 == func_0205a70c(gRollJumpAnimationFile.mData, 0)) {
         if (mModelAndAnimation.mUnk_90.func_0201fd1c(12) || mModelAndAnimation.mUnk_90.func_0201fd1c(24)) {
             func_ov130_02123270(324, mPos.x + 0x80000);
         }

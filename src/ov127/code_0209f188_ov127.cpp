@@ -96,7 +96,7 @@ void Camera::ResetFallingPartsView() {
 }
 
 void PartDropper::EnterReadyState() {
-    mModel.StartAnm(mWaitAnimationFile.mUnk_04, 0, 0, 0x800, 0);
+    mModel.StartAnm(mWaitAnimationFile.mData, 0, 0, 0x800, 0);
     mHandlerFunc = &PartDropper::NopHandler;
 }
 
@@ -104,7 +104,7 @@ void PartDropper::NopHandler() {}
 
 void PartDropper::StartDropPart() {
     s32 i;
-    mModel.StartAnm(mPickAnimationFile.mUnk_04, 0, 0x40000000, 0x800, 0);
+    mModel.StartAnm(mPickAnimationFile.mData, 0, 0x40000000, 0x800, 0);
     mModel.mUnk_90.mUnk_04 = 0;
     for (i = 0; i < 22; i++) {
         if (mFallingParts[i].mIsActive != 0) {
@@ -130,14 +130,14 @@ void PartDropper::AdvanceDropThenEnterReady() {
 const MtxFx43 gFigureIdentityMatrix = {{{{0x1000, 0, 0}, {0, 0x1000, 0}, {0, 0, 0x1000}, {0, 0, 0}}}};
 
 void PartDropper::StartLikeFileAnm() {
-    mModel.StartAnm(mLikeAnimationFile.mUnk_04, 0, 0x40000000, 0x800, 0);
+    mModel.StartAnm(mLikeAnimationFile.mData, 0, 0x40000000, 0x800, 0);
     mHandlerFunc = &PartDropper::func_ov127_0209f598;
 }
 
 void PartDropper::func_ov127_0209f598() {}
 
 void PartDropper::StartHateFileAnm() {
-    mModel.StartAnm(mHateAnimationFile.mUnk_04, 0, 0x40000000, 0x800, 0);
+    mModel.StartAnm(mHateAnimationFile.mData, 0, 0x40000000, 0x800, 0);
     mHandlerFunc = &PartDropper::func_ov127_0209f53c;
 }
 

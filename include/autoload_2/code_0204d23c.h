@@ -3,7 +3,7 @@
 #include "types.h"
 #include "autoload_2/code_02043380.h"
 
-class Unk02044cc8;
+class Heap;
 
 class Process;
 class Unk0204d82c;
@@ -75,8 +75,8 @@ public:
     virtual s32 TryPassDrawGate();
     virtual void ProcessDrawResult(s32 a);
     virtual void NotifyEndRequested();
-    virtual s32 func_v13(u32 a, Unk02044cc8 *b);
-    virtual s32 func_v14(u32 a, Unk02044cc8 *b);
+    virtual s32 func_v13(u32 a, Heap *b);
+    virtual s32 func_v14(u32 a, Heap *b);
     virtual s32 TryCreateModelsOrLocateTex();
     virtual ~Process();
     Process *func_0201311c();
@@ -102,7 +102,7 @@ public:
     /* 13 */ u8 mGateBlockFlags;
     /* 14 */ Unk0204d2acN mLinks;
     /* 54 */ Unk0204d82c *mUnk_54;
-    /* 58 */ Unk02044cc8 *mHeap;
+    /* 58 */ Heap *mHeap;
 };
 
 typedef struct Unk0204d46cM {

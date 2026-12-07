@@ -39,8 +39,8 @@ void *FileSlot::func_0200a234(u32 a, u32 b) {
     if (mData != 0) {
         mId = a;
         mUnk_0a = b;
-        mHeap = data_0208b72c;
-        mSize = GetHeapBlockSize(data_0208b72c, (s32) mData);
+        mHeap = gCurrentHeap;
+        mSize = GetHeapBlockSize(gCurrentHeap, (s32) mData);
         DC_StoreRange(mData, mSize);
     }
     return mData;

@@ -3,6 +3,6 @@
 
 u8 gThreadCreated;
 u8 data_020858a0;
-Unk02044cc8 *gThreadStackHeap;
+Heap *gThreadStackHeap;
 void *gThreadStackBlock;
 OSThread gThread;

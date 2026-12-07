@@ -128,7 +128,7 @@ s32 UnkStruct_02138904::TryInitOnCreate() {
         func_ov130_021234fc(127, 0x3ccc);
     }
     data_0203ab6c = 0;
-    func_02044f74(data_0208b730);
+    func_02044f74(gMainHeap);
     return 1;
 }
 

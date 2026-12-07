@@ -58,7 +58,7 @@
 #include "code_0206ff3c.h"
 #include "code_0207012c.h"
 u8 data_020851f4 = 3;
-u16 data_02085200 = 1;
+u16 gParticipantCount = 1;
 u16 gFakeScanState = 2;
 u16 data_020851f8 = 0xffff;
 u32 gFakeChildState = 20;
@@ -194,11 +194,11 @@ u32 ReadBackupBlockWithFallback(u8 *buffer, u32 size, u32 blockNumber) {
 }
 
 void *func_0204c0f8(u32 a) {
-    return func_02044b2c(data_0208b72c, a);
+    return AllocFromHeap(gCurrentHeap, a);
 }
 
 void FreeToCurrentHeapViaWrapper(void *a) {
-    func_02044b20(data_0208b72c, a);
+    FreeToHeapWrapper(gCurrentHeap, a);
 }
 
 void *func_0204c0d0(u32 a) {
@@ -1256,7 +1256,7 @@ void SetupMultiBootParent(s32 a, s32 b) {
     gMultiBootParentState.mUnk_08 = x.mUnk_16[4];
     gMultiBootParentState.mUnk_0a = x.mUnk_16[5];
     gMultiBootParentState.mUnk_0c = x.mUnk_16[6];
-    data_0208b7b0 = func_02045040(data_0208b7fc, 0xc000, 32);
+    data_0208b7b0 = AllocFromHeapEx(data_0208b7fc, 0xc000, 32);
     if (MB_Init((u32) data_0208b7b0, (MBUserInfo *) &x, a, b, 1) != 0) {
         HaltWithRegisters();
     }
@@ -1298,7 +1298,7 @@ BOOL TryRegisterMultiBootFile(const u8 **a) {
     }
     n = MB_GetSegmentLength(h);
     if (n != 0) {
-        data_0208b82c = func_02045040(data_0208b7fc, n, 32);
+        data_0208b82c = AllocFromHeapEx(data_0208b7fc, n, 32);
         if (data_0208b82c != 0) {
             if (MB_ReadSegment(h, (Unk02076170B *) data_0208b82c, n) != 0) {
                 if (MB_RegisterFile((u8 *) a, (Unk02076170B *) data_0208b82c) != 0) {
@@ -1306,7 +1306,7 @@ BOOL TryRegisterMultiBootFile(const u8 **a) {
                 }
             }
             if (r == 0) {
-                func_02044d94(data_0208b7fc, data_0208b82c);
+                FreeToHeap(data_0208b7fc, data_0208b82c);
             }
         }
     }
@@ -2757,15 +2757,15 @@ void ProcessIndicationMessage(u16 *a) {
 void *func_02047c0c(void *a, s32 b, void *c) {
     u32 s;
 
-    s = func_02044b78(data_0208b7fc, 0x8000);
-    func_02044b78(data_0208b7fc, s | 0x2000);
+    s = ExchangeHeapBits(data_0208b7fc, 0x8000);
+    ExchangeHeapBits(data_0208b7fc, s | 0x2000);
     if (c == 0) {
-        c = func_02045040(data_0208b7fc, b, 0x20);
+        c = AllocFromHeapEx(data_0208b7fc, b, 0x20);
     } else {
-        func_02044d94(data_0208b7fc, c);
+        FreeToHeap(data_0208b7fc, c);
         c = 0;
     }
-    func_02044b78(data_0208b7fc, s);
+    ExchangeHeapBits(data_0208b7fc, s);
     return c;
 }
 
@@ -2780,12 +2780,12 @@ u32 func_02047bdc(u8 *a) {
 u32 TryInitWirelessWithTimeout(s32 a) {
     u64 t;
     data_0208b7dc = 1;
-    MI_CpuFill8(data_0208b848, 0, 16);
+    MI_CpuFill8(gParticipantPresent, 0, 16);
     MI_CpuFill8(data_0208c0c0, 0, 0x300);
     data_0208b7b8 = 0;
     data_0208b798 = 0;
     data_0208b7e8 = 0;
-    data_02085200 = 1;
+    gParticipantCount = 1;
     data_0208b7e4 = 0;
     data_0208b7a0 = 0;
     if (func_0204abc0() == 0) {
@@ -2862,7 +2862,7 @@ L_done:
 }
 
 void func_0204776c(u64 a) {
-    Unk02044cc8 *p = data_0208b72c;
+    Heap *p = gCurrentHeap;
 
     data_0208b7fc = p;
     data_0208b820 = 0;
@@ -3091,26 +3091,26 @@ u32 func_02046ecc(void *a) {
     void *r;
 
     MI_CpuCopy8(a, data_0208b8a0, 0x3e);
-    MI_CpuFill8(data_0208b848, 0, 16);
+    MI_CpuFill8(gParticipantPresent, 0, 16);
     if (GetWirelessState() == 5 && TryStepDataSharing(data_0208b8a0) != 0) {
-        data_02085200 = 0;
+        gParticipantCount = 0;
         for (i = 0; i < 4; i++) {
             r = (void *) GetSharedDataAddress(i);
             if (r != 0) {
-                MI_CpuCopy8(r, &data_0208ba40[i], 0x3e);
-                data_0208b848[i] = 1;
-                data_02085200++;
+                MI_CpuCopy8(r, &gParticipantRecords[i], 0x3e);
+                gParticipantPresent[i] = 1;
+                gParticipantCount++;
             }
         }
         return 1;
     }
-    data_02085200 = 1;
+    gParticipantCount = 1;
     return 0;
 }
 
-Unk0208ba40 *func_02046e98(u32 a) {
-    if (a < 4 && data_0208b848[a] == 1) {
-        return &data_0208ba40[a];
+ParticipantRecord *FindParticipantRecord(u32 a) {
+    if (a < 4 && gParticipantPresent[a] == 1) {
+        return &gParticipantRecords[a];
     }
     return 0;
 }
@@ -3157,7 +3157,7 @@ u32 TryShutDownWireless(void) {
         }
     }
     data_0208b820 = 0;
-    MI_CpuFill8(data_0208b848, 0, 16);
+    MI_CpuFill8(gParticipantPresent, 0, 16);
     data_0208b800 = 0;
     gFakeScanActive = 0;
     data_0208b7f4 = 0;
@@ -3181,15 +3181,15 @@ u32 func_02046c5c(void) {
     return gMultiBootParentActive == 0;
 }
 
-u32 func_02046c44(u32 a) {
+u32 IsParticipantPresent(u32 a) {
     if (a < 4) {
-        return data_0208b848[a];
+        return gParticipantPresent[a];
     }
     return 0;
 }
 
-u32 func_02046c34(void) {
-    return data_02085200;
+u32 GetParticipantCount(void) {
+    return gParticipantCount;
 }
 
 u16 func_02046c28(void) {
@@ -3279,11 +3279,11 @@ u32 AdvanceMultiBootParentSession(u32 a) {
     }
     if (data_0208b824 != 0) {
         if (data_0208b82c != 0) {
-            func_02044d94(data_0208b7fc, data_0208b82c);
+            FreeToHeap(data_0208b7fc, data_0208b82c);
             data_0208b82c = 0;
         }
         if (data_0208b7b0 != 0) {
-            func_02044d94(data_0208b7fc, data_0208b7b0);
+            FreeToHeap(data_0208b7fc, data_0208b7b0);
             data_0208b7b0 = 0;
         }
         data_0208b824 = 0;

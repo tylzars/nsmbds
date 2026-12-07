@@ -96,8 +96,8 @@ s32 UnkStruct_0216ccd8::TryInitOnCreate() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
     GX_LoadBGPltt(data_ov054_02171724, 0, 2);
     void *v1 = LoadFileToHeapAndStoreCache(0x77a);
-    u32 v2 = GetHeapBlockSize(data_0208b730, (s32) v1);
-    mUnk_6c = func_02045040(data_0208b730, v2, -4);
+    u32 v2 = GetHeapBlockSize(gMainHeap, (s32) v1);
+    mUnk_6c = AllocFromHeapEx(gMainHeap, v2, -4);
     MI_CpuCopy8(v1, mUnk_6c, v2);
     FreeBlockIfNotNull(v1);
     data_0208588c[0] = (Unk02003bf8E *) mUnk_6c;
@@ -123,7 +123,7 @@ s32 UnkStruct_0216ccd8::Release() {
     }
     data_02088b54 &= ~1;
     data_02085974 &= ~0x20;
-    func_02044b20(data_0208b730, mUnk_6c);
+    FreeToHeapWrapper(gMainHeap, mUnk_6c);
     if (data_0203bd30 != 3) {
         func_ov054_0215e444();
     }

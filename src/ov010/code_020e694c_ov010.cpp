@@ -323,7 +323,7 @@ ModelProjectilePool::~ModelProjectilePool() {
 }
 
 BOOL ModelProjectilePool::InitKindModels() {
-    mHeap = func_02045230(0x50, data_0208b720);
+    mHeap = CreateFrameHeap(0x50, data_0208b720);
     s32 i = 0;
     KindModel **modelSlot;
     for (; i < 5; i++) {
@@ -351,9 +351,9 @@ BOOL ModelProjectilePool::InitKindModels() {
             default:
                 continue;
         }
-        Unk02044cc8 *previousHeap = func_02044b48(mHeap);
+        Heap *previousHeap = SetCurrentHeap(mHeap);
         s32 isModelReady = (*modelSlot)->TryCreateModel();
-        func_02044b48(previousHeap);
+        SetCurrentHeap(previousHeap);
         if (isModelReady == 0) {
             delete *modelSlot;
             *modelSlot = 0;

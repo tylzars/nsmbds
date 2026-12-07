@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class Unk02044cc8;
+class Heap;
 struct Unk0204baf0;
 struct Unk0208b7c4;
 
@@ -18,7 +18,7 @@ extern u16 data_0208b790;
 extern u16 data_0208b794;
 extern s32 gWirelessResult;
 extern u32 data_0208b81c;
-extern Unk02044cc8 *data_0208b7fc;
+extern Heap *data_0208b7fc;
 extern void (*data_0208b7f8)(void *a);
 extern u32 data_0208b7f4;
 extern void *(*data_0208b7f0)(void *a, void *b);

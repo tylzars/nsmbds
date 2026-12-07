@@ -143,9 +143,9 @@ void UpdateHaltScreen(void) {
             c = e & 4;
             if (c && (b & 1) && c) {
                 if (OS_GetProcMode() == 31) {
-                    Unk02044cc8 *g = data_0208b730;
-                    Unk02044cc8 *h = data_0208b72c;
-                    Unk02044cc8 *i = data_0208b720;
+                    Heap *g = gMainHeap;
+                    Heap *h = gCurrentHeap;
+                    Heap *i = data_0208b720;
                     if (e & 0x20) {
                         func_02044f74(g);
                     } else if (e & 0x10) {

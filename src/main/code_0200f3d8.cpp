@@ -148,7 +148,7 @@ u32 func_0200fae0(u8 a) {
     }
     n = 0;
     for (j = 0; j < data_0208882c; j++) {
-        p = (Unk02046e98 *) func_02046e98(j);
+        p = (Unk02046e98 *) FindParticipantRecord(j);
         if (p != NULL) {
             switch (p->mUnk_04) {
                 case 2:
@@ -199,7 +199,7 @@ void func_0200f9f8(void) {
 
     n = 0;
     for (i = 0; i < data_0208882c; i++) {
-        if (func_02046c44(i) && data_02088850[i].mUnk_1d != 0) {
+        if (IsParticipantPresent(i) && data_02088850[i].mUnk_1d != 0) {
             data_02088854[i] |= 2;
             n++;
         } else {

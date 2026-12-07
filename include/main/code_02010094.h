@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct OamSourceEntry;
-class Unk02044cc8;
+class Heap;
 struct Unk02088850;
 
 struct Unk020106d4 {
@@ -112,5 +112,5 @@ extern void (*data_02088864)(void);
 extern Unk02088850 *data_02088850;
 extern u32 gRandomCallerAddress;
 extern void (*data_02088868)(u32 a, u32 b);
-extern Unk02044cc8 *data_0208886c;
+extern Heap *data_0208886c;
 extern u8 *data_02088870;
