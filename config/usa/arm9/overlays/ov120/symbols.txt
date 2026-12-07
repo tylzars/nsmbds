@@ -40,7 +40,7 @@ _Z19func_ov120_0218d9dcv kind:function(arm,size=0x54) addr:0x0218d9dc
 _Z19func_ov120_0218da30v kind:function(arm,size=0x54) addr:0x0218da30
 _Z19func_ov120_0218da84v kind:function(arm,size=0x54) addr:0x0218da84
 _Z19func_ov120_0218dad8v kind:function(arm,size=0x54) addr:0x0218dad8
-__arraydtor$3731 kind:function(arm,size=0x24) addr:0x0218db2c local
+__arraydtor$3738 kind:function(arm,size=0x24) addr:0x0218db2c local
 data_ov120_0218db50 kind:data(any) addr:0x0218db50
 data_ov120_0218db6c kind:data(any) addr:0x0218db6c
 data_ov120_0218db88 kind:data(any) addr:0x0218db88
@@ -76,5 +76,5 @@ _ZTV8ITestKui kind:data(word[69]) addr:0x0218df1c
 data_ov120_0218e040 kind:bss(size=0x1) addr:0x0218e040
 _ZGVv2$3485 kind:bss addr:0x0218e044 local
 _ZGVv1$3476 kind:bss addr:0x0218e048 local
-@3658 kind:bss addr:0x0218e04c local
+@3665 kind:bss addr:0x0218e04c local
 gGroups kind:bss(size=0xa8) addr:0x0218e058

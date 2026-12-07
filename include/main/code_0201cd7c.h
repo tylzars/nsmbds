@@ -61,9 +61,9 @@ public:
     u16 GetLineBits(u16 a);
     BOOL IsWithinDistanceOfLineEnd(s32 a, s32 b);
     BOOL TrySnapToFlatLineWithBounds(Unk0201c1e4B *a, s32 b, s32 c, s32 d);
-    BOOL TrySnapToCircleLowerHalf(Unk0201c1e4B *a);
-    BOOL TrySnapToCircleUpperHalf(Unk0201c1e4B *a);
-    BOOL TrySnapToThreePartLine(Unk0201c1e4B *a, s32 b, u32 c);
+    BOOL TrySnapToCircleLowerHalf(Unk0201c1e4B *a, s32 b, s32 c, s32 d);
+    BOOL TrySnapToCircleUpperHalf(Unk0201c1e4B *a, s32 b, s32 c, s32 d);
+    BOOL TrySnapToThreePartLine(Unk0201c1e4B *a, s32 b, s32 c, s32 d);
     s32 TrySnapToLineByKind(Unk0201cd7c *a, s32 b, s32 c, s32 d);
     s32 TrySnapToLineByKindWithWrap(Unk0201cd7c *a, s32 b, s32 c, s32 d);
     s32 TrySnapToSlopedLine(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e);

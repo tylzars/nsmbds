@@ -993,9 +993,9 @@ _ZN18UnkStruct_0201c0f4C2Ev kind:function(arm,size=0x40) addr:0x0201c1a4
 _ZN14LineAttachment11GetLineBitsEt kind:function(arm,size=0x20) addr:0x0201c1e4
 _ZN14LineAttachment25IsWithinDistanceOfLineEndEii kind:function(arm,size=0x50) addr:0x0201c204
 _ZN14LineAttachment27TrySnapToFlatLineWithBoundsEP12Unk0201c1e4Biii kind:function(arm,size=0x148) addr:0x0201c254
-_ZN14LineAttachment24TrySnapToCircleLowerHalfEP12Unk0201c1e4B kind:function(arm,size=0x3a0) addr:0x0201c39c
-_ZN14LineAttachment24TrySnapToCircleUpperHalfEP12Unk0201c1e4B kind:function(arm,size=0x39c) addr:0x0201c73c
-_ZN14LineAttachment22TrySnapToThreePartLineEP12Unk0201c1e4Bij kind:function(arm,size=0x2a4) addr:0x0201cad8
+_ZN14LineAttachment24TrySnapToCircleLowerHalfEP12Unk0201c1e4Biii kind:function(arm,size=0x3a0) addr:0x0201c39c
+_ZN14LineAttachment24TrySnapToCircleUpperHalfEP12Unk0201c1e4Biii kind:function(arm,size=0x39c) addr:0x0201c73c
+_ZN14LineAttachment22TrySnapToThreePartLineEP12Unk0201c1e4Biii kind:function(arm,size=0x2a4) addr:0x0201cad8
 _ZN14LineAttachment20TrySnapToRotatedLineEP11Unk0201cd7cijii kind:function(arm,size=0x3f8) addr:0x0201cd7c
 _ZN14LineAttachment19TrySnapToSlopedLineEP11Unk0201cd7cijii kind:function(arm,size=0x328) addr:0x0201d174
 _ZN14LineAttachment27TrySnapToLineByKindWithWrapEP11Unk0201cd7ciii kind:function(arm,size=0x188) addr:0x0201d49c
@@ -1739,24 +1739,24 @@ _ZTV18UnkStruct_02019948 kind:data(word[8]) addr:0x0203c514
 _ZTV18UnkStruct_02019c88 kind:data(any) addr:0x0203c554
 _ZTV18UnkStruct_02019c18 kind:data(any) addr:0x0203c568
 _ZTV18UnkStruct_0201a524 kind:data(word[5]) addr:0x0203c57c
-@1968 kind:data(any) addr:0x0203c590 local
-@1969 kind:data(any) addr:0x0203c598 local
-@1974 kind:data(any) addr:0x0203c5a0 local
-@1984 kind:data(any) addr:0x0203c5a8 local
-@1983 kind:data(any) addr:0x0203c5b0 local
-@1982 kind:data(any) addr:0x0203c5b8 local
-@1981 kind:data(any) addr:0x0203c5c0 local
-@1980 kind:data(any) addr:0x0203c5c8 local
-@1979 kind:data(any) addr:0x0203c5d0 local
-@1976 kind:data(any) addr:0x0203c5d8 local
-@1985 kind:data(any) addr:0x0203c5e0 local
-@1977 kind:data(any) addr:0x0203c5e8 local
-@1975 kind:data(any) addr:0x0203c5f0 local
-@1978 kind:data(any) addr:0x0203c5f8 local
-@1973 kind:data(any) addr:0x0203c600 local
-@1972 kind:data(any) addr:0x0203c608 local
-@1971 kind:data(any) addr:0x0203c610 local
-@1970 kind:data(any) addr:0x0203c618 local
+@1976 kind:data(any) addr:0x0203c590 local
+@1978 kind:data(any) addr:0x0203c598 local
+@1988 kind:data(any) addr:0x0203c5a0 local
+@2008 kind:data(any) addr:0x0203c5a8 local
+@2006 kind:data(any) addr:0x0203c5b0 local
+@2004 kind:data(any) addr:0x0203c5b8 local
+@2002 kind:data(any) addr:0x0203c5c0 local
+@2000 kind:data(any) addr:0x0203c5c8 local
+@1998 kind:data(any) addr:0x0203c5d0 local
+@1992 kind:data(any) addr:0x0203c5d8 local
+@2010 kind:data(any) addr:0x0203c5e0 local
+@1994 kind:data(any) addr:0x0203c5e8 local
+@1990 kind:data(any) addr:0x0203c5f0 local
+@1996 kind:data(any) addr:0x0203c5f8 local
+@1986 kind:data(any) addr:0x0203c600 local
+@1984 kind:data(any) addr:0x0203c608 local
+@1982 kind:data(any) addr:0x0203c610 local
+@1980 kind:data(any) addr:0x0203c618 local
 _ZTV14LineAttachment kind:data(any) addr:0x0203c620
 _ZTV18UnkStruct_0201b074 kind:data(any) addr:0x0203c630
 _ZTV18UnkStruct_020030e8 kind:data(any) addr:0x0203c64c

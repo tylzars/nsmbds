@@ -61,8 +61,8 @@ data_ov082_0217b928 kind:data(any) addr:0x0217b928 ambiguous
 @2141 kind:data(any) addr:0x0217ba60 local
 @2135 kind:data(any) addr:0x0217ba68 local
 @2123 kind:data(any) addr:0x0217ba70 local
-@2242 kind:data(any) addr:0x0217ba78 local
-@2236 kind:data(any) addr:0x0217ba80 local
+@2249 kind:data(any) addr:0x0217ba78 local
+@2243 kind:data(any) addr:0x0217ba80 local
 @2171 kind:data(any) addr:0x0217ba88 local
 @2165 kind:data(any) addr:0x0217ba90 local
 @2117 kind:data(any) addr:0x0217ba98 local

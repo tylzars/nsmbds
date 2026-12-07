@@ -428,30 +428,30 @@ Unk0201cd7c *data_0208ae8c;
 UnkStruct_0201c0f4 *gListTail;
 UnkStruct_0201c0f4 *gListHead;
 
-Unk0201d174Fn gHandlers[3] = {(Unk0201d174Fn) &LineAttachment::TrySnapToLineByKind,
-                              (Unk0201d174Fn) &LineAttachment::TrySnapToLineByKindWithWrap,
-                              (Unk0201d174Fn) &LineAttachment::TrySnapToLineByKindWithWrap};
+Unk0201d174Fn gHandlers[3] = {&LineAttachment::TrySnapToLineByKind,
+                              &LineAttachment::TrySnapToLineByKindWithWrap,
+                              &LineAttachment::TrySnapToLineByKindWithWrap};
 
 Unk0208aebc data_0208aebc = {
     {
-        {(Unk0201d49cFn) &LineAttachment::TrySnapToSlopedLine, (Unk0201d49cFn) &LineAttachment::TrySnapToSlopedLine},
-        {(Unk0201d49cFn) &LineAttachment::TrySnapToRotatedLine, (Unk0201d49cFn) &LineAttachment::TrySnapToSlopedLine},
-        {(Unk0201d49cFn) &LineAttachment::TrySnapToSlopedLine, (Unk0201d49cFn) &LineAttachment::TrySnapToSlopedLine},
-        {(Unk0201d49cFn) &LineAttachment::TrySnapToRotatedLine, (Unk0201d49cFn) &LineAttachment::TrySnapToSlopedLine},
+        {&LineAttachment::TrySnapToSlopedLine, &LineAttachment::TrySnapToSlopedLine},
+        {&LineAttachment::TrySnapToRotatedLine, &LineAttachment::TrySnapToSlopedLine},
+        {&LineAttachment::TrySnapToSlopedLine, &LineAttachment::TrySnapToSlopedLine},
+        {&LineAttachment::TrySnapToRotatedLine, &LineAttachment::TrySnapToSlopedLine},
     },
-    {(Unk0201c1e4Fn) &LineAttachment::TrySnapToThreePartLine, (Unk0201c1e4Fn) &LineAttachment::TrySnapToThreePartLine,
-     (Unk0201c1e4Fn) &LineAttachment::TrySnapToCircleUpperHalf,
-     (Unk0201c1e4Fn) &LineAttachment::TrySnapToCircleUpperHalf,
-     (Unk0201c1e4Fn) &LineAttachment::TrySnapToCircleLowerHalf,
-     (Unk0201c1e4Fn) &LineAttachment::TrySnapToCircleLowerHalf,
-     (Unk0201c1e4Fn) &LineAttachment::TrySnapToFlatLineWithBounds},
+    {&LineAttachment::TrySnapToThreePartLine, &LineAttachment::TrySnapToThreePartLine,
+     &LineAttachment::TrySnapToCircleUpperHalf,
+     &LineAttachment::TrySnapToCircleUpperHalf,
+     &LineAttachment::TrySnapToCircleLowerHalf,
+     &LineAttachment::TrySnapToCircleLowerHalf,
+     &LineAttachment::TrySnapToFlatLineWithBounds},
 };
 
 Unk0201d174Fn gHandler;
 
 inline Vector::Vector() {}
 
-BOOL LineAttachment::TrySnapToThreePartLine(Unk0201c1e4B *line, s32 topResult, u32 lineFlags) {
+BOOL LineAttachment::TrySnapToThreePartLine(Unk0201c1e4B *line, s32 topResult, s32 lineFlags, s32 d) {
     if (lineFlags & 2) {
         return 0;
     }
@@ -507,7 +507,7 @@ static inline BOOL func_0201c39c_inline(u8 a) {
     return a == 1;
 }
 
-BOOL LineAttachment::TrySnapToCircleUpperHalf(Unk0201c1e4B *line) {
+BOOL LineAttachment::TrySnapToCircleUpperHalf(Unk0201c1e4B *line, s32 b, s32 c, s32 d) {
     Vector *position = mPosition;
     u16 lineBits = line->mUnk_4e;
     s32 distanceFromCenter;
@@ -587,7 +587,7 @@ BOOL LineAttachment::TrySnapToCircleUpperHalf(Unk0201c1e4B *line) {
     return 0;
 }
 
-BOOL LineAttachment::TrySnapToCircleLowerHalf(Unk0201c1e4B *line) {
+BOOL LineAttachment::TrySnapToCircleLowerHalf(Unk0201c1e4B *line, s32 b, s32 c, s32 d) {
     Vector *position = mPosition;
     u16 lineBits = line->mUnk_4e;
     s32 distanceFromCenter;
