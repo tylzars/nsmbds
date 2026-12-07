@@ -885,7 +885,7 @@ public:
     /* b6c */ UnkStruct_020030d8 mSlotPositions[10];
     /* be4 */ UnkStruct_020030d8 mSlotVelocities[10];
     /* c5c */ UnkStruct_020030d8 mSlotScales[10];
-    /* cd4 */ UnkStruct_02003070 mSlotAngles[10];
+    /* cd4 */ Rotation mSlotAngles[10];
     /* d4c */ u16 mKindMask;
     /* d4e */ u16 mPresentMask;
     /* d50 */ u16 mHiddenMask;

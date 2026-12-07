@@ -65,7 +65,7 @@ public:
     /* 9d0 */ Vector mUnk_9d0;
     /* 9e0 */ s32 mUnk_9e0;
     /* 9e4 */ UnkStruct_02003080 mUnk_9e4[7];
-    /* a54 */ UnkStruct_02003070 mUnk_a54[7];
+    /* a54 */ Rotation mUnk_a54[7];
     /* aa8 */ Vector mUnk_aa8;
     /* ab8 */ Unk02148b1cFn mCurrentFunc;
     /* ac0 */ s16 mCurrentFuncStep;

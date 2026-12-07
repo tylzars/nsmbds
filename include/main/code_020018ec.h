@@ -29,15 +29,16 @@ void LoadOverlayAndSetHandlers(u32 a);
 void InitMainScreenLoadOverlaysAndFiles(void);
 }
 
-class UnkStruct_02003070 {
-public:
-    UnkStruct_02003070();
-    virtual ~UnkStruct_02003070();
+struct RotationAngles {
+    /* 04 */ s16 mAngleX;
+    /* 06 */ s16 mAngleY;
+    /* 08 */ s16 mAngleZ;
+};
 
-    /* 0x04 */ s16 mAngleX;
-    /* 0x06 */ s16 mAngleY;
-    /* 0x08 */ s16 mAngleZ;
-    /* 0x0a */ u8 pad_0a[2];
+class Rotation : public RotationAngles {
+public:
+    Rotation();
+    virtual ~Rotation();
 };
 
 typedef Vector UnkStruct_02003080;

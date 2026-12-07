@@ -4,17 +4,9 @@
 #include "main/code_0200a234.h"
 #include "main/code_020018ec.h"
 
-struct RotationAngles {
-    /* 04 */ s16 mAngleX;
-    /* 06 */ s16 mAngleY;
-    /* 08 */ s16 mAngleZ;
-};
+inline Rotation::Rotation() {}
 
-class Rotation : public RotationAngles {
-public:
-    Rotation() {}
-    virtual ~Rotation() {}
-};
+inline Rotation::~Rotation() {}
 
 class UnkStruct_020a0edc : public EndOnFailedCreateProcess {
 public:

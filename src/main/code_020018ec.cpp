@@ -26,7 +26,7 @@ u8 data_020019c0[0x1640] = {0};
 
 Vector::Vector() {}
 
-UnkStruct_02003070::UnkStruct_02003070() {}
+Rotation::Rotation() {}
 
 UnkStruct_0200314c::UnkStruct_0200314c() {}
 
@@ -45,7 +45,7 @@ UnkStruct_020030a4::~UnkStruct_020030a4() {}
 
 UnkStruct_02008558::~UnkStruct_02008558() {}
 
-UnkStruct_02003070::~UnkStruct_02003070() {}
+Rotation::~Rotation() {}
 
 int main(void) {
     u32 a;

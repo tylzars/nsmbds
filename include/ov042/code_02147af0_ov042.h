@@ -43,7 +43,7 @@ public:
     /* 824 */ Vector mSegmentVelocity[16];
     /* 924 */ Rotation mTopPartAngle;
     /* 930 */ Rotation mMiddlePartAngle;
-    /* 93c */ UnkStruct_02003070 mSegmentAngle[16];
+    /* 93c */ Rotation mSegmentAngle[16];
     /* 9fc */ Unk02151d88Fn *mCurrentFuncEntry;
     /* a00 */ Vector mPulseScale;
     /* a10 */ s32 mMinScale;

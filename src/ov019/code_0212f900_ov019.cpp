@@ -1920,7 +1920,7 @@ void SetJointTranslation(NNSG3dJntAnmResult *a, Unk0213746cC *b) {
     a->mTrans.z = b->mUnk_08;
 }
 
-void ConcatJointRotation(NNSG3dJntAnmResult *a, UnkStruct_02003070 *b) {
+void ConcatJointRotation(NNSG3dJntAnmResult *a, Rotation *b) {
     a->mFlag &= ~2;
     func_02044774(&data_0208b6e8, b->mAngleX, b->mAngleY, b->mAngleZ);
     MTX_Concat33(&a->mRot, (MtxFx33 *) &data_0208b6e8, &a->mRot);
@@ -1939,12 +1939,12 @@ void WriteTireNodeOffsetsAndRotations(NNSG3dRS *a) {
 
         case 2:
             SetJointTranslation(p, (Unk0213746cC *) ((u8 *) q + 0xccc) + 1);
-            ConcatJointRotation(p, (UnkStruct_02003070 *) ((u8 *) q + 0xcf0) + 1);
+            ConcatJointRotation(p, (Rotation *) ((u8 *) q + 0xcf0) + 1);
             break;
 
         case 3:
             SetJointTranslation(p, (Unk0213746cC *) ((u8 *) q + 0xccc) + 2);
-            ConcatJointRotation(p, (UnkStruct_02003070 *) ((u8 *) q + 0xcf0) + 2);
+            ConcatJointRotation(p, (Rotation *) ((u8 *) q + 0xcf0) + 2);
             break;
     }
 }

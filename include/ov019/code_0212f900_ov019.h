@@ -208,10 +208,10 @@ public:
     /* c24 */ BoundsRecord mBodyColliderBounds[3];
     /* c78 */ BoundsRecord mShotColliderBounds[3];
     /* ccc */ Unk0213746cC mTireOffsets[3];
-    /* cf0 */ UnkStruct_02003070 mTireRotations[3];
+    /* cf0 */ Rotation mTireRotations[3];
     /* d14 */ UnkStruct_02003080 mShotNodeOffsets[3];
     /* d44 */ UnkStruct_02003080 mBodyPos[3];
-    /* d74 */ UnkStruct_02003070 mBodyRotations[3];
+    /* d74 */ Rotation mBodyRotations[3];
     /* d98 */ UnkStruct_02003080 mBodyVelocities[3];
 };
 
@@ -273,7 +273,7 @@ void ResolveTireContact(Chorotank *a, SlotPlayer *b);
 void ExplodeBombheiOnContact(Chorotank *a, SlotPlayer *b);
 void ResolveBodyTopContact(Chorotank *a, SlotPlayer *b);
 void WriteTireNodeOffsetsAndRotations(NNSG3dRS *a);
-void ConcatJointRotation(NNSG3dJntAnmResult *a, UnkStruct_02003070 *b);
+void ConcatJointRotation(NNSG3dJntAnmResult *a, Rotation *b);
 void SetJointTranslation(NNSG3dJntAnmResult *a, Unk0213746cC *b);
 Process *CreateChorotank();
 void ResolveThirdShotColliderContact(Chorotank *a, SlotPlayer *b);
