@@ -19,40 +19,40 @@ struct Unk02159fd4A {
     ~Unk02159fd4A() {}
 };
 
-class UnkStruct_021570b0;
+class OpponentSearchScreen;
 
-class UnkStruct_02157190 {
+class SlidingButton {
 public:
-    UnkStruct_02157190() : mUnk_26(0) {}
-    ~UnkStruct_02157190() {}
+    SlidingButton() : mState(0) {}
+    ~SlidingButton() {}
     virtual void AdvancePosition();
     virtual void DrawAtPosition();
 
-    void func_ov052_0215727c();
-    void func_ov052_02157298(s32 a, s32 b);
-    void func_ov052_021572b4(s32 a, s32 b);
-    void func_ov052_021572c8(s32 a, s32 b, s32 c, s32 d);
+    void StartNudge();
+    void StartSlideTo(s32 a, s32 b);
+    void SetPos(s32 a, s32 b);
+    void SetPositionAndImage(s32 a, s32 b, s32 c, s32 d);
 
-    /* 04 */ PlaneVector mUnk_04;
-    /* 10 */ PlaneVector mUnk_10;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s8 mUnk_24;
-    /* 25 */ u8 mUnk_25;
-    /* 26 */ u8 mUnk_26;
+    /* 04 */ PlaneVector mPos;
+    /* 10 */ PlaneVector mTargetPos;
+    /* 1c */ s32 mAnchorIndex;
+    /* 20 */ s32 mImageIndex;
+    /* 24 */ s8 mNudgeFrames;
+    /* 25 */ u8 mPaletteOffset;
+    /* 26 */ u8 mState;
     /* 27 */ u8 pad_27[0x1];
 };
 
-class UnkStruct_02159464 : public UnkStruct_02157190 {
+class LabeledButton : public SlidingButton {
 public:
-    UnkStruct_02159464();
-    ~UnkStruct_02159464();
+    LabeledButton();
+    ~LabeledButton();
     virtual void AdvancePosition();
     virtual void DrawAtPosition();
 
-    void func_ov052_021571dc(s32 a, s32 b, UnkStruct_021570b0 *c);
+    void StartSlideAndSetScreen(s32 a, s32 b, OpponentSearchScreen *c);
 
-    /* 28 */ UnkStruct_021570b0 *mUnk_28;
+    /* 28 */ OpponentSearchScreen *mScreen;
 };
 
 class SettingsScreen : public UnkStruct_020137b8 {
@@ -133,58 +133,58 @@ public:
 
 typedef void (SettingsScreen::*Unk0215ae64Fn)();
 
-class UnkStruct_02155d64;
+class RoundResultScreen;
 
-typedef void (UnkStruct_02155d64::*Unk02155d64Fn)();
+typedef void (RoundResultScreen::*Unk02155d64Fn)();
 
-class UnkStruct_02155d64 : public UnkStruct_020137b8 {
+class RoundResultScreen : public UnkStruct_020137b8 {
 public:
-    UnkStruct_02155d64();
-    virtual ~UnkStruct_02155d64();
+    RoundResultScreen();
+    virtual ~RoundResultScreen();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
 
-    void func_ov052_02155d64();
-    void func_ov052_02155db4();
+    void AdvanceUntilParticipantsReady();
+    void AdvanceUntilSeqSlotEmpty();
     void CycleBg1BitsByTable();
     void CycleBg1BitsAndPalette();
-    void func_ov052_02155f54(s32 a);
+    void WriteSelectionPalette(s32 a);
     void func_ov052_02155f88();
     void func_ov052_02155f94();
     void func_ov052_02155fa0();
-    void func_ov052_02155fac();
-    void func_ov052_02156344();
-    void func_ov052_02156350();
-    void func_ov052_02156450();
-    void func_ov052_021564f8();
-    void func_ov052_02156540();
-    void func_ov052_0215658c();
-    void func_ov052_021566ec();
-    void func_ov052_02156768();
+    void DrawWinsAndButtons();
+    void DrawWinsAndButtonsWrapper();
+    void NopDraw();
+    void AdvanceHoldThenRequestScene();
+    void AdvanceButtonOffsetShrink();
+    void AdvanceButtonOffsetGrow();
+    void AdvanceButtonInput();
+    void AdvanceSlideInButtons();
+    void EnterSlideInState();
 
     /* 64 */ Unk02155d64Fn mUnk_64;
-    /* 6c */ s32 mUnk_6c;
-    /* 70 */ u8 mUnk_70;
-    /* 71 */ u8 mUnk_71;
-    /* 72 */ s8 mUnk_72;
-    /* 73 */ u8 mUnk_73;
-    /* 74 */ s16 mUnk_74;
-    /* 76 */ u8 mUnk_76;
+    /* 6c */ s32 mIsReady;
+    /* 70 */ u8 mState;
+    /* 71 */ u8 mSelectedButton;
+    /* 72 */ s8 mHoldTimer;
+    /* 73 */ u8 mBg1BitsIndex;
+    /* 74 */ s16 mBg1BitsTimer;
+    /* 76 */ u8 mPaletteFrame;
     /* 77 */ u8 pad_77[0x1];
-    /* 78 */ s16 mUnk_78;
+    /* 78 */ s16 mPaletteFrameTimer;
     /* 7a */ u8 pad_7a[0x2];
-    /* 7c */ u8 *mUnk_7c;
-    /* 80 */ UnkStruct_020030d8 mUnk_80[2];
-    /* 98 */ s16 mUnk_98;
-    /* 9a */ u8 mUnk_9a;
-    /* 9b */ u8 mUnk_9b;
-    /* 9c */ UnkStruct_02017768 mUnk_9c;
+    /* 7c */ u8 *mPaletteSeries;
+    /* 80 */ UnkStruct_020030d8 mButtonOffsets[2];
+    /* 98 */ s16 mTimer;
+    /* 9a */ u8 mSelectedPaletteOffset;
+    /* 9b */ u8 mOwnSlot;
+    /* 9c */ UnkStruct_02017768 mTextPanel;
 };
 
-typedef void (UnkStruct_021570b0::*Unk021570b0Fn)();
+typedef void (OpponentSearchScreen::*Unk021570b0Fn)();
 
 struct Page {
     Page() : mEnterFunc(0), mHandlerFunc(0), mDrawFunc(0), mUnk_18(0) {}
@@ -197,75 +197,75 @@ struct Page {
     /* 18 */ s32 mUnk_18;
 };
 
-class UnkStruct_021570b0 : public UnkStruct_020137b8 {
+class OpponentSearchScreen : public UnkStruct_020137b8 {
 public:
-    UnkStruct_021570b0() {}
-    virtual ~UnkStruct_021570b0();
+    OpponentSearchScreen() {}
+    virtual ~OpponentSearchScreen();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
 
-    void func_ov052_02157ae8();
+    void EnterConnectPage();
     void func_ov052_02157ba8();
-    void func_ov052_02157be8();
-    void func_ov052_02157c2c();
+    void AdvanceOpponentLeftPage();
+    void EnterOpponentLeftPage();
     void func_ov052_02157c98();
-    void func_ov052_02157cd8();
-    void func_ov052_02157e84();
+    void AdvanceEntryRequestPage();
+    void EnterEntryRequestPage();
     void func_ov052_02157ee4();
     void AdvanceFourthPage();
     void EnterFourthPage();
     void func_ov052_02158398();
     void AdvanceThirdPage();
     void EnterThirdPage();
-    void func_ov052_0215867c();
+    void DrawCenterImage();
     void AdvanceSecondPage();
     void EnterSecondPage();
-    void func_ov052_021589dc();
+    void NopDrawInitialPage();
     void AdvanceInitialPage();
     void EnterInitialPage();
     void SetPage(Page *a);
     void RequestPageAndStartTimer(Page *a, s32 b, s32 c);
 
     void func_ov052_02157698();
-    void func_ov052_02157454(s32 a);
-    u8 *func_ov052_021574a4();
-    BOOL func_ov052_021575a8();
-    void func_ov052_02157604();
-    void func_ov052_02157638();
-    void func_ov052_0215765c(s32 a);
-    void func_ov052_021576d8();
-    void func_ov052_02157748();
-    void func_ov052_02157790();
-    void func_ov052_021577ec();
+    void ReceiveSlotValue(s32 a);
+    u8 *FindEntry();
+    BOOL TryStartSearch();
+    void UpdateLabelPositions();
+    void RefreshLabels();
+    void RefreshButtonPaletteOffsets(s32 a);
+    void AdvanceStartFailedPage();
+    void EnterStartFailedPage();
+    void DrawConnectPage();
+    void AdvanceConnectPage();
 
-    /* 64 */ UnkStruct_02157190 mUnk_64[3];
-    /* dc */ UnkStruct_02159464 mUnk_dc[2];
-    /* 134 */ UnkStruct_02157190 *mUnk_134[3];
+    /* 64 */ SlidingButton mButtons[3];
+    /* dc */ LabeledButton mLabeledButtons[2];
+    /* 134 */ SlidingButton *mActiveButtons[3];
     /* 140 */ Page mPage;
     /* 15c */ Page *mNextPage;
     /* 160 */ s32 mNextPageTimer;
-    /* 164 */ s32 mUnk_164;
-    /* 168 */ s32 mUnk_168;
-    /* 16c */ s32 mUnk_16c;
-    /* 170 */ s32 mUnk_170;
-    /* 174 */ u8 mUnk_174[6];
-    /* 17a */ u8 mUnk_17a;
-    /* 17b */ u8 mUnk_17b;
-    /* 17c */ u8 mUnk_17c;
-    /* 17d */ u8 mUnk_17d;
-    /* 17e */ u8 mUnk_17e;
-    /* 17f */ u8 mUnk_17f;
-    /* 180 */ u8 mUnk_180;
+    /* 164 */ s32 mFoundIdTimer;
+    /* 168 */ s32 mSearchKind;
+    /* 16c */ s32 mStep;
+    /* 170 */ s32 mCounter;
+    /* 174 */ u8 mLastFoundId[6];
+    /* 17a */ u8 mFoundIndex;
+    /* 17b */ u8 mSelectedOpponentKind;
+    /* 17c */ u8 mSelectedCharacter;
+    /* 17d */ u8 mSelectedAnswer;
+    /* 17e */ u8 mReceivedBits;
+    /* 17f */ u8 mIsGoingBack;
+    /* 180 */ u8 mHasLastFoundId;
     /* 181 */ u8 pad_181[0x3];
     /* 184 */ UnkStruct_02003878 mUnk_184;
-    /* 204 */ UnkStruct_02010b34 mUnk_204;
-    /* 21c */ u8 mUnk_21c;
+    /* 204 */ UnkStruct_02010b34 mValueExchange;
+    /* 21c */ u8 mSentValue;
     /* 21d */ u8 mUnk_21d;
     /* 21e */ u8 pad_21e[0x2];
-    /* 220 */ UnkStruct_02017768 mUnk_220;
-    /* 2d0 */ UnkStruct_02017768 mUnk_2d0;
+    /* 220 */ UnkStruct_02017768 mTextPanel;
+    /* 2d0 */ UnkStruct_02017768 mSecondTextPanel;
 };
 
 class PlayerPanel;
@@ -469,15 +469,15 @@ extern const u8 data_ov052_0215aee8[4];
 extern const u8 data_ov052_0215aeec[8];
 extern const u8 data_ov052_0215af18[4];
 extern const u8 data_ov052_0215af1c[8];
-extern const s32 data_ov052_0215af24[3];
+extern const s32 gSearchMessageByKind[3];
 
 extern Page gSecondPage;
-extern Page data_ov052_0215ca88;
+extern Page gOpponentLeftPage;
 extern Page gThirdPage;
 extern Page gFourthPage;
-extern Page data_ov052_0215cadc;
-extern Page data_ov052_0215caf8;
-extern Page data_ov052_0215cb14;
+extern Page gStartFailedPage;
+extern Page gConnectPage;
+extern Page gEntryRequestPage;
 extern Page gInitialPage;
 extern const u16 gEntryOffsetX[6];
 extern const u16 gEntryOffsetY[6];

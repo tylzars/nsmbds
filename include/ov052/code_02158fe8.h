@@ -31,7 +31,7 @@ extern const CoinIconsLayout gCoinIconsLayoutByCharacter[2];
 extern OamSourceEntry *gCoinIconsOamEntries[2];
 
 BOOL IsPlayerDying(s32 slotIndex);
-void func_ov052_02159370(s32 a, UnkStruct_020031f0 *b);
-Process *func_ov052_02159388(void);
+void ReceiveSlotValueCallback(s32 slotIndex, UnkStruct_020031f0 *screen);
+Process *CreateOpponentSearchScreen(void);
 void HideAllWinMarks(void);
 void StartShowingAllWins(void);

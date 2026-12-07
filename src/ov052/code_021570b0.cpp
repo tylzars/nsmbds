@@ -42,7 +42,7 @@
 #include "code_0207d1b8.h"
 #include "main/code_020a0edc.h"
 
-ProcessKind data_ov052_0215bdec = {func_ov052_02159388, 6, 0xe};
+ProcessKind data_ov052_0215bdec = {CreateOpponentSearchScreen, 6, 0xe};
 
 void StartShowingAllWins(void) {
     s32 i;
@@ -64,22 +64,22 @@ void HideAllWinMarks(void) {
     }
 }
 
-UnkStruct_02159464::UnkStruct_02159464() : mUnk_28(0) {}
+LabeledButton::LabeledButton() : mScreen(0) {}
 
-Process *func_ov052_02159388(void) {
-    return new UnkStruct_021570b0();
+Process *CreateOpponentSearchScreen(void) {
+    return new OpponentSearchScreen();
 }
 
-void func_ov052_02159370(s32 a, UnkStruct_020031f0 *b) {
-    ((UnkStruct_021570b0 *) b)->func_ov052_02157454(a);
+void ReceiveSlotValueCallback(s32 slotIndex, UnkStruct_020031f0 *screen) {
+    ((OpponentSearchScreen *) screen)->ReceiveSlotValue(slotIndex);
 }
 
-void func_ov052_0215934c(u32 a) {
+void InitMainScreenThreadEntry(u32 a) {
     InitMainScreenLoadOverlaysAndFiles();
     data_0208ae58 = 1;
 }
 
-s32 UnkStruct_021570b0::TryInitOnCreate() {
+s32 OpponentSearchScreen::TryInitOnCreate() {
     s32 i;
     LoadOverlayOrHalt((s32) SDK_OVERLAY_OV010_ID);
     LoadOverlayOrHalt((s32) SDK_OVERLAY_OV011_ID);
@@ -121,29 +121,29 @@ s32 UnkStruct_021570b0::TryInitOnCreate() {
     mUnk_5c = 0x9c;
     mUnk_60 = 0xf;
     mNextPage = 0;
-    mUnk_168 = 3;
-    mUnk_16c = 0;
-    mUnk_170 = 0;
-    mUnk_17b = 0;
-    mUnk_17c = 0;
-    mUnk_17d = 0;
-    mUnk_17f = 0;
-    mUnk_180 = 0;
-    mUnk_164 = 0;
+    mSearchKind = 3;
+    mStep = 0;
+    mCounter = 0;
+    mSelectedOpponentKind = 0;
+    mSelectedCharacter = 0;
+    mSelectedAnswer = 0;
+    mIsGoingBack = 0;
+    mHasLastFoundId = 0;
+    mFoundIdTimer = 0;
     for (i = 0; i < 6; i++) {
-        mUnk_174[i] = 0;
+        mLastFoundId[i] = 0;
     }
-    mUnk_17a = 0;
-    mUnk_204.func_02010bb0(2, func_ov052_02159370, (UnkStruct_020031f0 *) this);
-    mUnk_21c = data_02085ad4[0];
+    mFoundIndex = 0;
+    mValueExchange.func_02010bb0(2, ReceiveSlotValueCallback, (UnkStruct_020031f0 *) this);
+    mSentValue = data_02085ad4[0];
     mUnk_21d = data_02088bdc.mUnk_33c.mUnk_08;
-    mUnk_17e = 0;
+    mReceivedBits = 0;
     for (i = 0; i < 3; i++) {
-        mUnk_134[i] = 0;
+        mActiveButtons[i] = 0;
     }
-    mUnk_64[2].func_ov052_021572c8(0, 0, 0, 0);
-    mUnk_220.func_020180c0(4);
-    mUnk_2d0.func_020180c0(2);
+    mButtons[2].SetPositionAndImage(0, 0, 0, 0);
+    mTextPanel.func_020180c0(4);
+    mSecondTextPanel.func_020180c0(2);
     SetPage(&gInitialPage);
     mNextPageTimer = 0;
     func_02006674(1);
@@ -154,12 +154,12 @@ s32 UnkStruct_021570b0::TryInitOnCreate() {
     return 1;
 }
 
-s32 UnkStruct_021570b0::AdvanceOnExecute() {
+s32 OpponentSearchScreen::AdvanceOnExecute() {
     s32 i;
     RefreshTouchState();
     for (i = 0; i < 3; i++) {
-        if (mUnk_134[i] != 0) {
-            mUnk_134[i]->AdvancePosition();
+        if (mActiveButtons[i] != 0) {
+            mActiveButtons[i]->AdvancePosition();
         }
     }
     if (mNextPageTimer > 0) {
@@ -173,24 +173,24 @@ s32 UnkStruct_021570b0::AdvanceOnExecute() {
     return 1;
 }
 
-s32 UnkStruct_021570b0::DrawObject() {
+s32 OpponentSearchScreen::DrawObject() {
     s32 i;
-    mUnk_220.func_02018060();
-    mUnk_2d0.func_02018060();
+    mTextPanel.func_02018060();
+    mSecondTextPanel.func_02018060();
     if (mPage.mDrawFunc) {
         (this->*mPage.mDrawFunc)();
     }
     for (i = 0; i < 3; i++) {
-        if (mUnk_134[i] != 0) {
-            mUnk_134[i]->DrawAtPosition();
+        if (mActiveButtons[i] != 0) {
+            mActiveButtons[i]->DrawAtPosition();
         }
     }
     return 1;
 }
 
-s32 UnkStruct_021570b0::Release() {
-    mUnk_220.func_020180a4();
-    mUnk_2d0.func_020180a4();
+s32 OpponentSearchScreen::Release() {
+    mTextPanel.func_020180a4();
+    mSecondTextPanel.func_020180a4();
     DecrementOverlayCountOrHalt((s32) SDK_OVERLAY_OV010_ID);
     DecrementOverlayCountOrHalt((s32) SDK_OVERLAY_OV011_ID);
     DecrementOverlayCountOrHalt((s32) SDK_OVERLAY_OV052_ID);
@@ -206,11 +206,11 @@ s32 UnkStruct_021570b0::Release() {
     return 1;
 }
 
-void UnkStruct_021570b0::RequestPageAndStartTimer(Page *a, s32 b, s32 c) {
-    mNextPage = a;
-    mNextPageTimer = b;
-    if (c) {
-        if (mUnk_17f != 0) {
+void OpponentSearchScreen::RequestPageAndStartTimer(Page *page, s32 timerFrameCount, s32 withSound) {
+    mNextPage = page;
+    mNextPageTimer = timerFrameCount;
+    if (withSound) {
+        if (mIsGoingBack != 0) {
             StartSoundId(0xea, 0);
         } else {
             StartSoundId(0xe9, 0);
@@ -218,399 +218,399 @@ void UnkStruct_021570b0::RequestPageAndStartTimer(Page *a, s32 b, s32 c) {
     }
 }
 
-void UnkStruct_021570b0::SetPage(Page *a) {
+void OpponentSearchScreen::SetPage(Page *page) {
     s32 i;
-    if (a == 0) {
+    if (page == 0) {
         func_020131fc(4, 0);
         StopSeqAndClearRequest(30);
         return;
     }
-    mPage = *a;
-    mUnk_17f = 0;
+    mPage = *page;
+    mIsGoingBack = 0;
     for (i = 0; i < 3; i++) {
-        mUnk_134[i] = 0;
+        mActiveButtons[i] = 0;
     }
     if (mPage.mEnterFunc) {
         (this->*mPage.mEnterFunc)();
     }
 }
 
-void UnkStruct_021570b0::EnterInitialPage() {
-    void *a = func_02009c64(0x790, 0);
-    func_02004564(0, (Unk02003bf8E *) func_02009c64(0x791, 0), a);
+void OpponentSearchScreen::EnterInitialPage() {
+    void *bnblFile = func_02009c64(0x790, 0);
+    func_02004564(0, (Unk02003bf8E *) func_02009c64(0x791, 0), bnblFile);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (data_02085a88 << 8);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
-    func_ov052_02157638();
+    RefreshLabels();
     func_0200f65c();
-    mUnk_dc[0].func_ov052_021572c8(1, -256, 0, 5);
-    mUnk_dc[0].func_ov052_021571dc(0, 0, this);
-    mUnk_134[0] = &mUnk_dc[0];
-    mUnk_dc[1].func_ov052_021572c8(2, 256, 0, 5);
-    mUnk_dc[1].func_ov052_021571dc(0, 0, this);
-    mUnk_134[1] = &mUnk_dc[1];
-    mUnk_220.mUnk_98 = -256;
-    mUnk_220.mUnk_9c = 0;
-    mUnk_220.mUnk_a0 = 256;
-    mUnk_220.mUnk_a4 = 0;
-    mUnk_64[2].mUnk_25 = 0;
-    mUnk_134[2] = &mUnk_64[2];
-    func_ov052_0215765c(mUnk_17b);
-    mUnk_16c = 0;
+    mLabeledButtons[0].SetPositionAndImage(1, -256, 0, 5);
+    mLabeledButtons[0].StartSlideAndSetScreen(0, 0, this);
+    mActiveButtons[0] = &mLabeledButtons[0];
+    mLabeledButtons[1].SetPositionAndImage(2, 256, 0, 5);
+    mLabeledButtons[1].StartSlideAndSetScreen(0, 0, this);
+    mActiveButtons[1] = &mLabeledButtons[1];
+    mTextPanel.mUnk_98 = -256;
+    mTextPanel.mUnk_9c = 0;
+    mTextPanel.mUnk_a0 = 256;
+    mTextPanel.mUnk_a4 = 0;
+    mButtons[2].mPaletteOffset = 0;
+    mActiveButtons[2] = &mButtons[2];
+    RefreshButtonPaletteOffsets(mSelectedOpponentKind);
+    mStep = 0;
 }
 
-void UnkStruct_021570b0::AdvanceInitialPage() {
-    s32 a;
-    s32 b;
-    u16 c;
-    if (mUnk_16c == 0) {
-        BOOL d = mUnk_dc[0].mUnk_26 == 0;
-        if (!d) {
+void OpponentSearchScreen::AdvanceInitialPage() {
+    s32 previousSelection;
+    s32 pressedIndex;
+    u16 pressedBits;
+    if (mStep == 0) {
+        BOOL hasFirstArrived = mLabeledButtons[0].mState == 0;
+        if (!hasFirstArrived) {
             return;
         }
-        BOOL e = mUnk_dc[1].mUnk_26 == 0;
-        if (e) {
-            mUnk_16c = 1;
+        BOOL hasSecondArrived = mLabeledButtons[1].mState == 0;
+        if (hasSecondArrived) {
+            mStep = 1;
         }
         return;
     }
-    a = mUnk_17b;
-    b = -1;
-    c = data_02087650[data_02087634].mPressedBits;
-    if (c & 1) {
-        b = a;
-    } else if (c & 2) {
-        b = 2;
+    previousSelection = mSelectedOpponentKind;
+    pressedIndex = -1;
+    pressedBits = data_02087650[data_02087634].mPressedBits;
+    if (pressedBits & 1) {
+        pressedIndex = previousSelection;
+    } else if (pressedBits & 2) {
+        pressedIndex = 2;
     } else {
-        BOOL d;
+        BOOL isNewTouch;
         if (gTouchDown[0] != 0 && gTouchChanged[0] != 0) {
-            d = 1;
+            isNewTouch = 1;
         } else {
-            d = 0;
+            isNewTouch = 0;
         }
-        if (d) {
-            b = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
+        if (isNewTouch) {
+            pressedIndex = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
         }
     }
-    switch (b) {
+    switch (pressedIndex) {
         case 0:
         case 1:
-            mUnk_17b = b;
-            mUnk_17c = 0;
-            mUnk_dc[mUnk_17b].func_ov052_0215727c();
+            mSelectedOpponentKind = pressedIndex;
+            mSelectedCharacter = 0;
+            mLabeledButtons[mSelectedOpponentKind].StartNudge();
             RequestPageAndStartTimer(&gSecondPage, 30, 1);
             break;
         case 2:
-            mUnk_17f = 1;
-            mUnk_64[2].func_ov052_0215727c();
+            mIsGoingBack = 1;
+            mButtons[2].StartNudge();
             RequestPageAndStartTimer(0, 30, 1);
             break;
         default:
-            if (mUnk_17b == 0) {
+            if (mSelectedOpponentKind == 0) {
                 if (data_02087650[data_02087634].mPressedBits & 0x80) {
-                    mUnk_17b = 1;
+                    mSelectedOpponentKind = 1;
                 }
             } else {
                 if (data_02087650[data_02087634].mPressedBits & 0x40) {
-                    mUnk_17b = 0;
+                    mSelectedOpponentKind = 0;
                 }
             }
-            if (mUnk_17b != a) {
+            if (mSelectedOpponentKind != previousSelection) {
                 StartSoundId(0xe5, 0);
             }
             break;
     }
-    if (mUnk_17b == a && mNextPageTimer == 0) {
+    if (mSelectedOpponentKind == previousSelection && mNextPageTimer == 0) {
         return;
     }
-    func_ov052_0215765c(mUnk_17b);
-    func_ov052_02157638();
+    RefreshButtonPaletteOffsets(mSelectedOpponentKind);
+    RefreshLabels();
 }
 
-void UnkStruct_021570b0::func_ov052_021589dc() {}
+void OpponentSearchScreen::NopDrawInitialPage() {}
 
-void UnkStruct_021570b0::EnterSecondPage() {
-    void *a = func_02009c64(0x792, 0);
-    s32 b;
-    func_02004564(0, (Unk02003bf8E *) func_02009c64(0x793, 0), a);
+void OpponentSearchScreen::EnterSecondPage() {
+    void *bnblFile = func_02009c64(0x792, 0);
+    s32 messageIndex;
+    func_02004564(0, (Unk02003bf8E *) func_02009c64(0x793, 0), bnblFile);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (data_02085a88 << 8);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
-    b = 2;
-    mUnk_220.func_02017ff8(&b);
+    messageIndex = 2;
+    mTextPanel.func_02017ff8(&messageIndex);
     func_0200f65c();
-    mUnk_64[0].func_ov052_021572c8(1, -256, 0, 1);
-    mUnk_64[0].func_ov052_02157298(0, 0);
-    mUnk_134[0] = &mUnk_64[0];
-    mUnk_64[1].func_ov052_021572c8(2, 256, 0, 2);
-    mUnk_64[1].func_ov052_02157298(0, 0);
-    mUnk_134[1] = &mUnk_64[1];
-    mUnk_64[2].mUnk_25 = 0;
-    mUnk_134[2] = &mUnk_64[2];
-    func_ov052_0215765c(mUnk_17c);
-    mUnk_16c = 0;
+    mButtons[0].SetPositionAndImage(1, -256, 0, 1);
+    mButtons[0].StartSlideTo(0, 0);
+    mActiveButtons[0] = &mButtons[0];
+    mButtons[1].SetPositionAndImage(2, 256, 0, 2);
+    mButtons[1].StartSlideTo(0, 0);
+    mActiveButtons[1] = &mButtons[1];
+    mButtons[2].mPaletteOffset = 0;
+    mActiveButtons[2] = &mButtons[2];
+    RefreshButtonPaletteOffsets(mSelectedCharacter);
+    mStep = 0;
 }
 
-void UnkStruct_021570b0::AdvanceSecondPage() {
-    s32 a;
-    s32 b;
-    u16 c;
-    if (mUnk_16c == 0) {
-        BOOL d = mUnk_64[0].mUnk_26 == 0;
-        if (!d) {
+void OpponentSearchScreen::AdvanceSecondPage() {
+    s32 previousSelection;
+    s32 pressedIndex;
+    u16 pressedBits;
+    if (mStep == 0) {
+        BOOL hasFirstArrived = mButtons[0].mState == 0;
+        if (!hasFirstArrived) {
             return;
         }
-        BOOL e = mUnk_64[1].mUnk_26 == 0;
-        if (e) {
-            mUnk_16c = 1;
+        BOOL hasSecondArrived = mButtons[1].mState == 0;
+        if (hasSecondArrived) {
+            mStep = 1;
         }
         return;
     }
-    a = mUnk_17c;
-    b = -1;
-    c = data_02087650[data_02087634].mPressedBits;
-    if (c & 1) {
-        b = a;
-    } else if (c & 2) {
-        b = 2;
+    previousSelection = mSelectedCharacter;
+    pressedIndex = -1;
+    pressedBits = data_02087650[data_02087634].mPressedBits;
+    if (pressedBits & 1) {
+        pressedIndex = previousSelection;
+    } else if (pressedBits & 2) {
+        pressedIndex = 2;
     } else {
-        BOOL d;
+        BOOL isNewTouch;
         if (gTouchDown[0] != 0 && gTouchChanged[0] != 0) {
-            d = 1;
+            isNewTouch = 1;
         } else {
-            d = 0;
+            isNewTouch = 0;
         }
-        if (d) {
-            b = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
+        if (isNewTouch) {
+            pressedIndex = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
         }
     }
-    switch (b) {
+    switch (pressedIndex) {
         case 0:
         case 1:
-            mUnk_17c = b;
-            mUnk_64[mUnk_17c].func_ov052_0215727c();
+            mSelectedCharacter = pressedIndex;
+            mButtons[mSelectedCharacter].StartNudge();
             RequestPageAndStartTimer(&gThirdPage, 30, 1);
             break;
         case 2:
-            mUnk_17f = 1;
-            mUnk_64[2].func_ov052_0215727c();
+            mIsGoingBack = 1;
+            mButtons[2].StartNudge();
             RequestPageAndStartTimer(&gInitialPage, 30, 1);
             break;
         default:
-            if (mUnk_17c == 0) {
+            if (mSelectedCharacter == 0) {
                 if (data_02087650[data_02087634].mPressedBits & 0x80) {
-                    mUnk_17c = 1;
+                    mSelectedCharacter = 1;
                 }
             } else {
                 if (data_02087650[data_02087634].mPressedBits & 0x40) {
-                    mUnk_17c = 0;
+                    mSelectedCharacter = 0;
                 }
             }
-            if (mUnk_17c != a) {
+            if (mSelectedCharacter != previousSelection) {
                 StartSoundId(0xe5, 0);
             }
             break;
     }
-    if (mUnk_17c == a && mNextPageTimer == 0) {
+    if (mSelectedCharacter == previousSelection && mNextPageTimer == 0) {
         return;
     }
-    func_ov052_0215765c(mUnk_17c);
+    RefreshButtonPaletteOffsets(mSelectedCharacter);
 }
 
-void UnkStruct_021570b0::func_ov052_0215867c() {
+void OpponentSearchScreen::DrawCenterImage() {
     AddMainOamEntriesWithScale(data_ov011_0212f54c, 0x80, 0x60, 0, 0, 0, 0, 0, 0, 0);
 }
 
-void UnkStruct_021570b0::EnterThirdPage() {
-    s32 a;
-    if (mUnk_168 == 3) {
-        if (mUnk_17b != 0) {
-            mUnk_168 = 0;
-        } else if (mUnk_17c != 0) {
-            mUnk_168 = 2;
+void OpponentSearchScreen::EnterThirdPage() {
+    s32 messageIndex;
+    if (mSearchKind == 3) {
+        if (mSelectedOpponentKind != 0) {
+            mSearchKind = 0;
+        } else if (mSelectedCharacter != 0) {
+            mSearchKind = 2;
         } else {
-            mUnk_168 = 1;
+            mSearchKind = 1;
         }
     }
-    a = data_ov052_0215af24[mUnk_168];
-    mUnk_220.func_02017ff8(&a);
+    messageIndex = gSearchMessageByKind[mSearchKind];
+    mTextPanel.func_02017ff8(&messageIndex);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
-    mUnk_64[2].mUnk_25 = 0;
-    mUnk_134[2] = &mUnk_64[2];
-    mUnk_16c = 0;
+    mButtons[2].mPaletteOffset = 0;
+    mActiveButtons[2] = &mButtons[2];
+    mStep = 0;
 }
 
-void UnkStruct_021570b0::AdvanceThirdPage() {
-    u8 *a;
-    mUnk_220.AdvanceCycle();
-    if (mUnk_164 > 0) {
-        mUnk_164--;
+void OpponentSearchScreen::AdvanceThirdPage() {
+    u8 *foundEntry;
+    mTextPanel.AdvanceCycle();
+    if (mFoundIdTimer > 0) {
+        mFoundIdTimer--;
     } else {
-        mUnk_180 = 0;
+        mHasLastFoundId = 0;
     }
     if ((data_02087650[data_02087634].mPressedBits & 2) != 0 ||
         ((gTouchDown[0] != 0 && gTouchChanged[0] != 0) ? (1) : (0)) &&
             RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]) == 2) {
-        mUnk_17f = 1;
-        mUnk_64[2].func_ov052_0215727c();
+        mIsGoingBack = 1;
+        mButtons[2].StartNudge();
         RequestPageAndStartTimer(&gSecondPage, 30, 1);
-        mUnk_168 = 3;
-        mUnk_180 = 0;
-        mUnk_164 = 0;
+        mSearchKind = 3;
+        mHasLastFoundId = 0;
+        mFoundIdTimer = 0;
         func_0200f3d8();
-        mUnk_220.StopCycle();
+        mTextPanel.StopCycle();
         return;
     }
-    if (mUnk_16c == 0) {
-        BOOL e = 0;
-        BOOL d = 0;
-        u8 c = data_020887fc;
-        if (c != 0 && c != 9) {
-            d = 1;
+    if (mStep == 0) {
+        BOOL isLinkStateNotZeroEightOrNine = 0;
+        BOOL isLinkStateNotZeroOrNine = 0;
+        u8 linkState = data_020887fc;
+        if (linkState != 0 && linkState != 9) {
+            isLinkStateNotZeroOrNine = 1;
         }
-        if (d && c != 8) {
-            e = 1;
+        if (isLinkStateNotZeroOrNine && linkState != 8) {
+            isLinkStateNotZeroEightOrNine = 1;
         }
-        if (e) {
+        if (isLinkStateNotZeroEightOrNine) {
             return;
         }
-        if (func_ov052_021575a8() != 0) {
+        if (TryStartSearch() != 0) {
             UploadObjPltt(mUnk_5c, mUnk_60, 0);
-            mUnk_16c = 1;
-            mUnk_220.StartCycle();
+            mStep = 1;
+            mTextPanel.StartCycle();
             return;
         }
-        RequestPageAndStartTimer(&data_ov052_0215cadc, 1, 1);
+        RequestPageAndStartTimer(&gStartFailedPage, 1, 1);
         return;
     }
-    if (mUnk_164 >= 540) {
+    if (mFoundIdTimer >= 540) {
         return;
     }
-    a = func_ov052_021574a4();
-    if (a == 0) {
+    foundEntry = FindEntry();
+    if (foundEntry == 0) {
         return;
     }
     RequestPageAndStartTimer(&gFourthPage, 1, 1);
-    WriteText(&data_0208adcc, a + 2, a[1]);
-    mUnk_220.StopCycle();
+    WriteText(&data_0208adcc, foundEntry + 2, foundEntry[1]);
+    mTextPanel.StopCycle();
 }
 
-void UnkStruct_021570b0::func_ov052_02158398() {
+void OpponentSearchScreen::func_ov052_02158398() {
     AddMainOamEntriesWithScale(data_ov011_0212f54c, 0x80, 0x60, 0, 0, 0, 0, 0, 0, 0);
 }
 
-void UnkStruct_021570b0::EnterFourthPage() {
-    s32 a;
-    s32 b;
-    mUnk_17d = 0;
-    if (mUnk_17c == 1) {
-        a = 6;
-        mUnk_220.func_02017ff8(&a);
+void OpponentSearchScreen::EnterFourthPage() {
+    s32 marioAppearedMessage;
+    s32 luigiAppearedMessage;
+    mSelectedAnswer = 0;
+    if (mSelectedCharacter == 1) {
+        marioAppearedMessage = 6;
+        mTextPanel.func_02017ff8(&marioAppearedMessage);
     } else {
-        b = 5;
-        mUnk_220.func_02017ff8(&b);
+        luigiAppearedMessage = 5;
+        mTextPanel.func_02017ff8(&luigiAppearedMessage);
     }
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
-    mUnk_64[0].func_ov052_021572c8(3, -256, 0, 3);
-    mUnk_64[0].func_ov052_02157298(0, 0);
-    mUnk_134[0] = &mUnk_64[0];
-    mUnk_64[1].func_ov052_021572c8(4, 256, 0, 4);
-    mUnk_64[1].func_ov052_02157298(0, 0);
-    mUnk_134[1] = &mUnk_64[1];
-    func_ov052_0215765c(mUnk_17d);
-    mUnk_16c = 0;
+    mButtons[0].SetPositionAndImage(3, -256, 0, 3);
+    mButtons[0].StartSlideTo(0, 0);
+    mActiveButtons[0] = &mButtons[0];
+    mButtons[1].SetPositionAndImage(4, 256, 0, 4);
+    mButtons[1].StartSlideTo(0, 0);
+    mActiveButtons[1] = &mButtons[1];
+    RefreshButtonPaletteOffsets(mSelectedAnswer);
+    mStep = 0;
 }
 
-void UnkStruct_021570b0::AdvanceFourthPage() {
-    s32 a;
-    s32 b;
-    u16 c;
-    switch (mUnk_16c) {
+void OpponentSearchScreen::AdvanceFourthPage() {
+    s32 previousSelection;
+    s32 pressedIndex;
+    u16 pressedBits;
+    switch (mStep) {
         case 0: {
-            BOOL d = mUnk_64[0].mUnk_26 == 0;
-            if (!d) {
+            BOOL hasFirstArrived = mButtons[0].mState == 0;
+            if (!hasFirstArrived) {
                 return;
             }
-            BOOL e = mUnk_64[1].mUnk_26 == 0;
-            if (e) {
-                mUnk_16c = 1;
+            BOOL hasSecondArrived = mButtons[1].mState == 0;
+            if (hasSecondArrived) {
+                mStep = 1;
             }
             return;
         }
         case 1:
             if (IsMultiBootParentActive() != 0 && data_02088804 < 2) {
                 StartSoundId(0xe9, 0);
-                mUnk_16c = 4;
+                mStep = 4;
                 return;
             }
-            a = mUnk_17d;
-            b = -1;
-            c = data_02087650[data_02087634].mPressedBits;
-            if (c & 1) {
-                b = a;
-            } else if (c & 2) {
-                b = 1;
+            previousSelection = mSelectedAnswer;
+            pressedIndex = -1;
+            pressedBits = data_02087650[data_02087634].mPressedBits;
+            if (pressedBits & 1) {
+                pressedIndex = previousSelection;
+            } else if (pressedBits & 2) {
+                pressedIndex = 1;
             } else {
-                BOOL d;
+                BOOL isNewTouch;
                 if (gTouchDown[0] != 0 && gTouchChanged[0] != 0) {
-                    d = 1;
+                    isNewTouch = 1;
                 } else {
-                    d = 0;
+                    isNewTouch = 0;
                 }
-                if (d) {
-                    b = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
+                if (isNewTouch) {
+                    pressedIndex = RectTableFindContaining(data_02085884[1], gTouchX[0], gTouchY[0]);
                 }
             }
-            switch (b) {
+            switch (pressedIndex) {
                 case 0:
-                    mUnk_17d = b;
-                    mUnk_64[mUnk_17d].func_ov052_0215727c();
-                    mUnk_64[mUnk_17d ^ 1].mUnk_25 = 2;
-                    if (mUnk_168 == 0) {
+                    mSelectedAnswer = pressedIndex;
+                    mButtons[mSelectedAnswer].StartNudge();
+                    mButtons[mSelectedAnswer ^ 1].mPaletteOffset = 2;
+                    if (mSearchKind == 0) {
                         func_020010a8();
-                        mUnk_170 = 30;
-                        mUnk_16c = 2;
+                        mCounter = 30;
+                        mStep = 2;
                         StartSoundId(0xe9, 0);
-                    } else if (mUnk_168 == 1) {
+                    } else if (mSearchKind == 1) {
                         func_02001000();
-                        RequestPageAndStartTimer(&data_ov052_0215caf8, 30, 1);
+                        RequestPageAndStartTimer(&gConnectPage, 30, 1);
                     } else {
-                        RequestPageAndStartTimer(&data_ov052_0215cb14, 30, 1);
+                        RequestPageAndStartTimer(&gEntryRequestPage, 30, 1);
                     }
                     data_02088f30 = 0;
                     return;
                 case 1:
-                    mUnk_17d = b;
-                    mUnk_64[mUnk_17d].func_ov052_0215727c();
-                    mUnk_64[mUnk_17d ^ 1].mUnk_25 = 2;
+                    mSelectedAnswer = pressedIndex;
+                    mButtons[mSelectedAnswer].StartNudge();
+                    mButtons[mSelectedAnswer ^ 1].mPaletteOffset = 2;
                     StartSoundId(0xe9, 0);
-                    mUnk_16c = 3;
+                    mStep = 3;
                     return;
                 default:
-                    if (mUnk_17d == 0) {
+                    if (mSelectedAnswer == 0) {
                         if (data_02087650[data_02087634].mPressedBits & 0x80) {
-                            mUnk_17d = 1;
+                            mSelectedAnswer = 1;
                         }
                     } else {
                         if (data_02087650[data_02087634].mPressedBits & 0x40) {
-                            mUnk_17d = 0;
+                            mSelectedAnswer = 0;
                         }
                     }
-                    if (mUnk_17d != a) {
-                        mUnk_134[mUnk_17d]->mUnk_25 = 0;
-                        mUnk_134[mUnk_17d ^ 1]->mUnk_25 = 2;
+                    if (mSelectedAnswer != previousSelection) {
+                        mActiveButtons[mSelectedAnswer]->mPaletteOffset = 0;
+                        mActiveButtons[mSelectedAnswer ^ 1]->mPaletteOffset = 2;
                         StartSoundId(0xe5, 0);
                     }
                     break;
             }
             break;
         case 2:
-            mUnk_170--;
-            if (mUnk_170 > 0) {
+            mCounter--;
+            if (mCounter > 0) {
                 return;
             }
             data_02088f48.mUnk_00.func_02007c20();
             data_02088f48.mUnk_00.func_02007b90();
             StopSeqAndClearRequest(30);
-            RequestPageAndStartTimer(&data_ov052_0215caf8, 33, 0);
+            RequestPageAndStartTimer(&gConnectPage, 33, 0);
             break;
         case 3:
             func_0200f3d8();
@@ -618,51 +618,51 @@ void UnkStruct_021570b0::AdvanceFourthPage() {
             break;
         case 4:
             func_0200f3d8();
-            RequestPageAndStartTimer(&data_ov052_0215ca88, 30, 0);
+            RequestPageAndStartTimer(&gOpponentLeftPage, 30, 0);
             break;
     }
 }
 
-void UnkStruct_021570b0::func_ov052_02157ee4() {
+void OpponentSearchScreen::func_ov052_02157ee4() {
     AddMainOamEntriesWithScale(data_ov011_0212f54c, 0x80, 0x60, 0, 0, 0, 0, 0, 0, 0);
 }
 
-void UnkStruct_021570b0::func_ov052_02157e84() {
-    s32 a;
-    mUnk_16c = 0;
-    a = 9;
-    mUnk_220.func_02017ff8(&a);
-    mUnk_220.StartCycle();
+void OpponentSearchScreen::EnterEntryRequestPage() {
+    s32 messageIndex;
+    mStep = 0;
+    messageIndex = 9;
+    mTextPanel.func_02017ff8(&messageIndex);
+    mTextPanel.StartCycle();
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
-    mUnk_64[2].mUnk_25 = 0;
-    mUnk_134[2] = &mUnk_64[2];
+    mButtons[2].mPaletteOffset = 0;
+    mActiveButtons[2] = &mButtons[2];
 }
 
-void UnkStruct_021570b0::func_ov052_02157cd8() {
-    BOOL b;
-    mUnk_220.AdvanceCycle();
+void OpponentSearchScreen::AdvanceEntryRequestPage() {
+    BOOL isLinkConnected;
+    mTextPanel.AdvanceCycle();
     if ((data_02087650[data_02087634].mPressedBits & 2) != 0 ||
         ((data_0208b4c8[data_0208b4c4].mDown != 0 && data_0208b4c8[data_0208b4c4].mUnk_01 != 0 ? 1 : 0) &&
          RectTableFindContaining(data_02085884[1], data_0208b4c8[data_0208b4c4].mX, data_0208b4c8[data_0208b4c4].mY) ==
              2)) {
-        mUnk_17f = 1;
-        mUnk_64[2].func_ov052_0215727c();
+        mIsGoingBack = 1;
+        mButtons[2].StartNudge();
         RequestPageAndStartTimer(&gThirdPage, 30, 1);
         func_0200f3d8();
         data_02088f30 = 1;
-        mUnk_220.StopCycle();
+        mTextPanel.StopCycle();
         return;
     }
-    if (mUnk_16c == 0) {
-        if (func_0200f1b4(mUnk_17a) != 0) {
-            mUnk_16c = 1;
+    if (mStep == 0) {
+        if (func_0200f1b4(mFoundIndex) != 0) {
+            mStep = 1;
             return;
         }
     } else {
-        b = data_02088800 == 2;
-        if (b) {
-            RequestPageAndStartTimer(&data_ov052_0215caf8, 30, 1);
-            mUnk_220.StopCycle();
+        isLinkConnected = data_02088800 == 2;
+        if (isLinkConnected) {
+            RequestPageAndStartTimer(&gConnectPage, 30, 1);
+            mTextPanel.StopCycle();
             return;
         }
         if ((u16) (data_0208883c & 4) == 0) {
@@ -670,103 +670,103 @@ void UnkStruct_021570b0::func_ov052_02157cd8() {
         }
     }
     func_0200f3d8();
-    RequestPageAndStartTimer(&data_ov052_0215ca88, 1, 1);
+    RequestPageAndStartTimer(&gOpponentLeftPage, 1, 1);
     data_02088f30 = 1;
-    mUnk_220.StopCycle();
+    mTextPanel.StopCycle();
 }
 
-void UnkStruct_021570b0::func_ov052_02157c98() {
+void OpponentSearchScreen::func_ov052_02157c98() {
     AddMainOamEntriesWithScale(data_ov011_0212f54c, 0x80, 0x60, 0, 0, 0, 0, 0, 0, 0);
 }
 
-void UnkStruct_021570b0::func_ov052_02157c2c() {
-    s32 a;
-    s32 b;
-    if (mUnk_17c == 1) {
-        a = 8;
-        mUnk_220.func_02017ff8(&a);
+void OpponentSearchScreen::EnterOpponentLeftPage() {
+    s32 marioLeftMessage;
+    s32 luigiLeftMessage;
+    if (mSelectedCharacter == 1) {
+        marioLeftMessage = 8;
+        mTextPanel.func_02017ff8(&marioLeftMessage);
     } else {
-        b = 7;
-        mUnk_220.func_02017ff8(&b);
+        luigiLeftMessage = 7;
+        mTextPanel.func_02017ff8(&luigiLeftMessage);
     }
-    mUnk_170 = 0x78;
+    mCounter = 0x78;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
 }
 
-void UnkStruct_021570b0::func_ov052_02157be8() {
-    mUnk_170--;
-    if (mUnk_170 > 0) {
+void OpponentSearchScreen::AdvanceOpponentLeftPage() {
+    mCounter--;
+    if (mCounter > 0) {
         return;
     }
-    mUnk_17f = 1;
+    mIsGoingBack = 1;
     RequestPageAndStartTimer(&gThirdPage, 30, 1);
 }
 
-void UnkStruct_021570b0::func_ov052_02157ba8() {
+void OpponentSearchScreen::func_ov052_02157ba8() {
     AddMainOamEntriesWithScale(data_ov011_0212f54c, 0x80, 0x60, 0, 0, 0, 0, 0, 0, 0);
 }
 
-void UnkStruct_021570b0::func_ov052_02157ae8() {
-    s32 a = 9;
-    mUnk_220.func_02017ff8(&a);
+void OpponentSearchScreen::EnterConnectPage() {
+    s32 messageIndex = 9;
+    mTextPanel.func_02017ff8(&messageIndex);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
-    if (mUnk_168 == 0 && mUnk_17c == 1) {
+    if (mSearchKind == 0 && mSelectedCharacter == 1) {
         data_0208ae54[0] = 1;
         data_0208ae54[1] = 0;
     } else {
         data_0208ae54[0] = 0;
         data_0208ae54[1] = 1;
     }
-    if (mUnk_168 != 0) {
-        mUnk_16c = 1;
+    if (mSearchKind != 0) {
+        mStep = 1;
     } else {
         mUnk_184.LoadSubScreen();
         data_02088f48.mUnk_00.func_02007bb4();
-        mUnk_16c = 0;
+        mStep = 0;
     }
-    mUnk_170 = 0;
+    mCounter = 0;
 }
 
-Page gInitialPage(&UnkStruct_021570b0::EnterInitialPage, &UnkStruct_021570b0::AdvanceInitialPage,
-                  &UnkStruct_021570b0::func_ov052_021589dc);
-Page gSecondPage(&UnkStruct_021570b0::EnterSecondPage, &UnkStruct_021570b0::AdvanceSecondPage,
-                 &UnkStruct_021570b0::func_ov052_0215867c);
-Page gThirdPage(&UnkStruct_021570b0::EnterThirdPage, &UnkStruct_021570b0::AdvanceThirdPage,
-                &UnkStruct_021570b0::func_ov052_02158398);
-Page gFourthPage(&UnkStruct_021570b0::EnterFourthPage, &UnkStruct_021570b0::AdvanceFourthPage,
-                 &UnkStruct_021570b0::func_ov052_02157ee4);
-Page data_ov052_0215cb14(&UnkStruct_021570b0::func_ov052_02157e84, &UnkStruct_021570b0::func_ov052_02157cd8,
-                         &UnkStruct_021570b0::func_ov052_02157c98);
-Page data_ov052_0215ca88(&UnkStruct_021570b0::func_ov052_02157c2c, &UnkStruct_021570b0::func_ov052_02157be8,
-                         &UnkStruct_021570b0::func_ov052_02157ba8);
-Page data_ov052_0215caf8(&UnkStruct_021570b0::func_ov052_02157ae8, &UnkStruct_021570b0::func_ov052_021577ec,
-                         &UnkStruct_021570b0::func_ov052_02157790);
-Page data_ov052_0215cadc(&UnkStruct_021570b0::func_ov052_02157748, &UnkStruct_021570b0::func_ov052_021576d8,
-                         &UnkStruct_021570b0::func_ov052_02157698);
+Page gInitialPage(&OpponentSearchScreen::EnterInitialPage, &OpponentSearchScreen::AdvanceInitialPage,
+                  &OpponentSearchScreen::NopDrawInitialPage);
+Page gSecondPage(&OpponentSearchScreen::EnterSecondPage, &OpponentSearchScreen::AdvanceSecondPage,
+                 &OpponentSearchScreen::DrawCenterImage);
+Page gThirdPage(&OpponentSearchScreen::EnterThirdPage, &OpponentSearchScreen::AdvanceThirdPage,
+                &OpponentSearchScreen::func_ov052_02158398);
+Page gFourthPage(&OpponentSearchScreen::EnterFourthPage, &OpponentSearchScreen::AdvanceFourthPage,
+                 &OpponentSearchScreen::func_ov052_02157ee4);
+Page gEntryRequestPage(&OpponentSearchScreen::EnterEntryRequestPage, &OpponentSearchScreen::AdvanceEntryRequestPage,
+                       &OpponentSearchScreen::func_ov052_02157c98);
+Page gOpponentLeftPage(&OpponentSearchScreen::EnterOpponentLeftPage, &OpponentSearchScreen::AdvanceOpponentLeftPage,
+                       &OpponentSearchScreen::func_ov052_02157ba8);
+Page gConnectPage(&OpponentSearchScreen::EnterConnectPage, &OpponentSearchScreen::AdvanceConnectPage,
+                  &OpponentSearchScreen::DrawConnectPage);
+Page gStartFailedPage(&OpponentSearchScreen::EnterStartFailedPage, &OpponentSearchScreen::AdvanceStartFailedPage,
+                      &OpponentSearchScreen::func_ov052_02157698);
 
-extern "C" const s32 data_ov052_0215af24[3] = {0xe, 0x3, 0x4};
+extern "C" const s32 gSearchMessageByKind[3] = {0xe, 0x3, 0x4};
 
-void UnkStruct_021570b0::func_ov052_021577ec() {
+void OpponentSearchScreen::AdvanceConnectPage() {
     if (data_02088f48.mUnk_00.func_02007cb0() != 0) {
         data_02088f48.mUnk_00.func_02007c44();
     }
-    switch (mUnk_16c) {
+    switch (mStep) {
         case 0: {
-            BOOL a = data_020887fc == 1;
-            if (a) {
-                mUnk_170++;
-                if (mUnk_170 >= 0x708) {
+            BOOL isLinkStateOne = data_020887fc == 1;
+            if (isLinkStateOne) {
+                mCounter++;
+                if (mCounter >= 0x708) {
                     data_0208883c |= 0x8000;
                 }
             } else {
-                mUnk_16c = 1;
-                mUnk_170 = 0;
+                mStep = 1;
+                mCounter = 0;
             }
             break;
         }
         case 1: {
-            BOOL a = data_02088800 == 2;
-            if (a) {
+            BOOL isLinkConnected = data_02088800 == 2;
+            if (isLinkConnected) {
                 if (data_02088804 != 2) {
                     data_0208883c |= 0x8000;
                     break;
@@ -779,11 +779,11 @@ void UnkStruct_021570b0::func_ov052_021577ec() {
                 } else {
                     data_02085a84 = 2;
                 }
-                mUnk_16c = 2;
-                mUnk_170 = 0;
+                mStep = 2;
+                mCounter = 0;
             } else {
-                mUnk_170++;
-                if (mUnk_170 >= 900) {
+                mCounter++;
+                if (mCounter >= 900) {
                     data_0208883c |= 0x8000;
                 }
             }
@@ -791,35 +791,35 @@ void UnkStruct_021570b0::func_ov052_021577ec() {
         }
         case 2:
             if (func_0200ec2c() == 0 || func_02047694() != 0) {
-                StartThreadOrRunDirectly(func_ov052_0215934c, 0, 20, 0, 0x1000);
-                mUnk_16c = 3;
+                StartThreadOrRunDirectly(InitMainScreenThreadEntry, 0, 20, 0, 0x1000);
+                mStep = 3;
             }
             break;
         case 3: {
-            BOOL a = data_02088800 == 2;
-            if (!a || TryFreeThreadStackIfTerminated() == 0) {
+            BOOL isStillLinkConnected = data_02088800 == 2;
+            if (!isStillLinkConnected || TryFreeThreadStackIfTerminated() == 0) {
                 break;
             }
-            mUnk_16c = 4;
+            mStep = 4;
         }
         case 4:
-            if (mUnk_204.func_02010b34((s32 *) &mUnk_21c) != 0) {
-                mUnk_16c = 5;
+            if (mValueExchange.func_02010b34((s32 *) &mSentValue) != 0) {
+                mStep = 5;
             }
             break;
         case 5: {
-            u8 a = mUnk_17e;
-            BOOL b = 1;
-            s32 i;
-            for (i = 0; i < 2; i++) {
-                if ((a & (1 << i)) == 0) {
-                    b = 0;
+            u8 receivedBits = mReceivedBits;
+            BOOL hasAllBits = 1;
+            s32 slotIndex;
+            for (slotIndex = 0; slotIndex < 2; slotIndex++) {
+                if ((receivedBits & (1 << slotIndex)) == 0) {
+                    hasAllBits = 0;
                     break;
                 }
             }
-            if (b) {
+            if (hasAllBits) {
                 func_0200e7c4(0);
-                mUnk_16c = 6;
+                mStep = 6;
             }
             break;
         }
@@ -834,209 +834,210 @@ void UnkStruct_021570b0::func_ov052_021577ec() {
                 } else {
                     func_020131fc(5, 0);
                 }
-                mUnk_16c = 7;
+                mStep = 7;
             }
             break;
     }
-    if (mUnk_16c >= 2 && mUnk_16c < 7) {
-        mUnk_170++;
-        if (mUnk_170 >= 0x1518) {
+    if (mStep >= 2 && mStep < 7) {
+        mCounter++;
+        if (mCounter >= 0x1518) {
             data_0208883c |= 0x8000;
         }
     }
-    if (mUnk_168 == 0) {
+    if (mSearchKind == 0) {
         mUnk_184.func_02003ed8();
     }
 }
 
-void UnkStruct_021570b0::func_ov052_02157790() {
+void OpponentSearchScreen::DrawConnectPage() {
     AddMainOamEntriesWithScale(data_ov011_0212f54c, 0x80, 0x60, 0, 0, 0, 0, 0, 0, 0);
-    if (mUnk_168 == 0) {
+    if (mSearchKind == 0) {
         mUnk_184.func_02003e20();
     }
 }
 
-void UnkStruct_021570b0::func_ov052_02157748() {
-    s32 a = 0x12;
-    mUnk_2d0.func_02017ff8(&a);
-    mUnk_170 = 0x78;
+void OpponentSearchScreen::EnterStartFailedPage() {
+    s32 messageIndex = 0x12;
+    mSecondTextPanel.func_02017ff8(&messageIndex);
+    mCounter = 0x78;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
 }
 
-void UnkStruct_021570b0::func_ov052_021576d8() {
-    if (mUnk_16c == 0) {
+void OpponentSearchScreen::AdvanceStartFailedPage() {
+    if (mStep == 0) {
         if ((data_02087650[data_02087634].mPressedBits & 1) == 0) {
             return;
         }
         data_02088f48.mUnk_00.func_02007b90();
-        mUnk_16c = 1;
+        mStep = 1;
     } else if (data_02088f48.mUnk_00.func_02007c68() != 0) {
         func_0200514c(0x10100);
     }
 }
 
-void UnkStruct_021570b0::func_ov052_02157698() {
+void OpponentSearchScreen::func_ov052_02157698() {
     AddMainOamEntriesWithScale(data_ov011_0212f54c, 0x80, 0x60, 0, 0, 0, 0, 0, 0, 0);
 }
 
-void UnkStruct_021570b0::func_ov052_0215765c(s32 a) {
-    if (mUnk_17f == 0) {
+void OpponentSearchScreen::RefreshButtonPaletteOffsets(s32 buttonIndex) {
+    if (mIsGoingBack == 0) {
         if (mNextPageTimer == 0) {
-            mUnk_134[a]->mUnk_25 = 0;
+            mActiveButtons[buttonIndex]->mPaletteOffset = 0;
         }
     }
-    mUnk_134[a ^ 1]->mUnk_25 = 2;
+    mActiveButtons[buttonIndex ^ 1]->mPaletteOffset = 2;
 }
 
-void UnkStruct_021570b0::func_ov052_02157638() {
-    mUnk_220.func_02017e2c(mUnk_17b == 0, 1);
+void OpponentSearchScreen::RefreshLabels() {
+    mTextPanel.func_02017e2c(mSelectedOpponentKind == 0, 1);
 }
 
-void UnkStruct_021570b0::func_ov052_02157604() {
-    s32 a = mUnk_dc[0].mUnk_04.mX;
-    s32 b = mUnk_dc[1].mUnk_04.mY;
-    s32 c = mUnk_dc[1].mUnk_04.mX;
-    s32 d = mUnk_dc[0].mUnk_04.mY;
-    mUnk_220.mUnk_98 = a >> 12;
-    mUnk_220.mUnk_9c = d >> 12;
-    mUnk_220.mUnk_a0 = c >> 12;
-    mUnk_220.mUnk_a4 = b >> 12;
+void OpponentSearchScreen::UpdateLabelPositions() {
+    s32 firstHorizontal = mLabeledButtons[0].mPos.mX;
+    s32 secondVertical = mLabeledButtons[1].mPos.mY;
+    s32 secondHorizontal = mLabeledButtons[1].mPos.mX;
+    s32 firstVertical = mLabeledButtons[0].mPos.mY;
+    mTextPanel.mUnk_98 = firstHorizontal >> 12;
+    mTextPanel.mUnk_9c = firstVertical >> 12;
+    mTextPanel.mUnk_a0 = secondHorizontal >> 12;
+    mTextPanel.mUnk_a4 = secondVertical >> 12;
 }
 
-BOOL UnkStruct_021570b0::func_ov052_021575a8() {
-    BOOL a = 0;
-    switch (mUnk_168) {
+BOOL OpponentSearchScreen::TryStartSearch() {
+    BOOL started = 0;
+    switch (mSearchKind) {
         case 1:
-            a = func_02010a60();
+            started = func_02010a60();
             break;
         case 2:
-            a = func_02010a3c();
+            started = func_02010a3c();
             break;
         case 0:
-            a = func_02010a14(mUnk_17c);
+            started = func_02010a14(mSelectedCharacter);
             break;
     }
-    return a;
+    return started;
 }
 
-u8 *UnkStruct_021570b0::func_ov052_021574a4() {
-    if (mUnk_168 == 2) {
+u8 *OpponentSearchScreen::FindEntry() {
+    if (mSearchKind == 2) {
         s32 i;
         for (i = 0; i < 4; i++) {
-            u8 *a = func_02001050(i);
-            if (a != 0) {
-                u8 *b = func_0200102c(i);
-                if (mUnk_180 == 0 || memcmp(b, mUnk_174, 6) != 0) {
-                    mUnk_17a = i;
-                    MI_CpuCopy8(b, mUnk_174, 6);
-                    mUnk_180 = 1;
-                    mUnk_164 = 600;
-                    return a;
+            u8 *candidateEntry = func_02001050(i);
+            if (candidateEntry != 0) {
+                u8 *candidateId = func_0200102c(i);
+                if (mHasLastFoundId == 0 || memcmp(candidateId, mLastFoundId, 6) != 0) {
+                    mFoundIndex = i;
+                    MI_CpuCopy8(candidateId, mLastFoundId, 6);
+                    mHasLastFoundId = 1;
+                    mFoundIdTimer = 600;
+                    return candidateEntry;
                 }
             }
         }
     } else if (data_02088804 == 2) {
         s32 i;
         for (i = 1; i < 4; i++) {
-            Unk02088850 *a = &data_02088850[i];
-            u8 *b;
-            if (a->mUnk_1d != 0) {
-                b = (u8 *) a;
+            Unk02088850 *tableEntry = &data_02088850[i];
+            u8 *flaggedEntry;
+            if (tableEntry->mUnk_1d != 0) {
+                flaggedEntry = (u8 *) tableEntry;
             } else {
-                b = 0;
+                flaggedEntry = 0;
             }
-            if (b != 0) {
-                return b;
+            if (flaggedEntry != 0) {
+                return flaggedEntry;
             }
         }
     }
     return 0;
 }
 
-void UnkStruct_021570b0::func_ov052_02157454(s32 a) {
-    u8 *b = mUnk_204.mUnk_04[a];
-    if (mUnk_168 == 0 && a != 0) {
-        data_02085ad4[a] = data_02085ad4[0];
+void OpponentSearchScreen::ReceiveSlotValue(s32 slotIndex) {
+    u8 *deliveredValue = mValueExchange.mUnk_04[slotIndex];
+    if (mSearchKind == 0 && slotIndex != 0) {
+        data_02085ad4[slotIndex] = data_02085ad4[0];
     } else {
-        data_02085ad4[a] = *b;
+        data_02085ad4[slotIndex] = *deliveredValue;
     }
-    mUnk_17e |= 1 << a;
+    mReceivedBits |= 1 << slotIndex;
 }
 
-void UnkStruct_02157190::AdvancePosition() {
+void SlidingButton::AdvancePosition() {
     if (data_02088f48.mUnk_00.func_02007cb0() == 0) {
         return;
     }
-    switch (mUnk_26) {
+    switch (mState) {
         case 1:
-            mUnk_04.ApproachTarget(&mUnk_10, 0x400, 0x30000, 0x800);
-            if ((mUnk_04.mX >> 12) == 0) {
-                mUnk_26 = 0;
+            mPos.ApproachTarget(&mTargetPos, 0x400, 0x30000, 0x800);
+            if ((mPos.mX >> 12) == 0) {
+                mState = 0;
             }
             break;
         case 2:
-            mUnk_24++;
-            switch (mUnk_24) {
+            mNudgeFrames++;
+            switch (mNudgeFrames) {
                 case 1:
                 case 3:
-                    func_ov052_021572b4((mUnk_04.mX >> 12) + 1, (mUnk_04.mY >> 12) + 1);
+                    SetPos((mPos.mX >> 12) + 1, (mPos.mY >> 12) + 1);
                     break;
                 case 7:
-                    mUnk_26 = 0;
+                    mState = 0;
                 case 5:
-                    func_ov052_021572b4((mUnk_04.mX >> 12) - 1, (mUnk_04.mY >> 12) - 1);
+                    SetPos((mPos.mX >> 12) - 1, (mPos.mY >> 12) - 1);
                     break;
             }
             break;
     }
 }
 
-void UnkStruct_02157190::DrawAtPosition() {
-    func_0200419c(mUnk_1c, data_ov052_0215befc[mUnk_20], 0, mUnk_25, 0, 0, 0, 0, 0, mUnk_04.mX >> 12, mUnk_04.mY >> 12);
+void SlidingButton::DrawAtPosition() {
+    func_0200419c(mAnchorIndex, data_ov052_0215befc[mImageIndex], 0, mPaletteOffset, 0, 0, 0, 0, 0, mPos.mX >> 12,
+                  mPos.mY >> 12);
 }
 
-void UnkStruct_02157190::func_ov052_021572c8(s32 a, s32 b, s32 c, s32 d) {
-    mUnk_04.mX = b << 12;
-    mUnk_04.mY = c << 12;
-    mUnk_1c = a;
-    mUnk_20 = d;
-    mUnk_25 = 0;
+void SlidingButton::SetPositionAndImage(s32 anchorIndex, s32 horizontal, s32 vertical, s32 imageIndex) {
+    mPos.mX = horizontal << 12;
+    mPos.mY = vertical << 12;
+    mAnchorIndex = anchorIndex;
+    mImageIndex = imageIndex;
+    mPaletteOffset = 0;
 }
 
-void UnkStruct_02157190::func_ov052_021572b4(s32 a, s32 b) {
-    mUnk_04.mX = a << 12;
-    mUnk_04.mY = b << 12;
+void SlidingButton::SetPos(s32 horizontal, s32 vertical) {
+    mPos.mX = horizontal << 12;
+    mPos.mY = vertical << 12;
 }
 
-void UnkStruct_02157190::func_ov052_02157298(s32 a, s32 b) {
-    mUnk_10.mX = a << 12;
-    mUnk_10.mY = b << 12;
-    mUnk_26 = 1;
+void SlidingButton::StartSlideTo(s32 horizontal, s32 vertical) {
+    mTargetPos.mX = horizontal << 12;
+    mTargetPos.mY = vertical << 12;
+    mState = 1;
 }
 
-void UnkStruct_02157190::func_ov052_0215727c() {
-    mUnk_25 = 1;
-    mUnk_24 = 0;
-    mUnk_26 = 2;
+void SlidingButton::StartNudge() {
+    mPaletteOffset = 1;
+    mNudgeFrames = 0;
+    mState = 2;
 }
 
-void UnkStruct_02159464::AdvancePosition() {
-    UnkStruct_02157190::AdvancePosition();
-    if (mUnk_28 != 0) {
-        mUnk_28->func_ov052_02157604();
+void LabeledButton::AdvancePosition() {
+    SlidingButton::AdvancePosition();
+    if (mScreen != 0) {
+        mScreen->UpdateLabelPositions();
     }
 }
 
-void UnkStruct_02159464::DrawAtPosition() {
-    func_0200419c(mUnk_1c, data_ov052_0215befc[mUnk_20], 0x30, mUnk_25, 0, 0, 0, 0, 0, mUnk_04.mX >> 12,
-                  mUnk_04.mY >> 12);
+void LabeledButton::DrawAtPosition() {
+    func_0200419c(mAnchorIndex, data_ov052_0215befc[mImageIndex], 0x30, mPaletteOffset, 0, 0, 0, 0, 0, mPos.mX >> 12,
+                  mPos.mY >> 12);
 }
 
-void UnkStruct_02159464::func_ov052_021571dc(s32 a, s32 b, UnkStruct_021570b0 *c) {
-    func_ov052_02157298(a, b);
-    mUnk_28 = c;
+void LabeledButton::StartSlideAndSetScreen(s32 horizontal, s32 vertical, OpponentSearchScreen *screen) {
+    StartSlideTo(horizontal, vertical);
+    mScreen = screen;
 }
 
-UnkStruct_02159464::~UnkStruct_02159464() {}
+LabeledButton::~LabeledButton() {}
 
-UnkStruct_021570b0::~UnkStruct_021570b0() {}
+OpponentSearchScreen::~OpponentSearchScreen() {}
