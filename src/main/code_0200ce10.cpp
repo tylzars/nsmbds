@@ -138,26 +138,26 @@ void BuildAndUploadOam(void) {
     GXS_LoadOAM(gSubOamRecords, 0, 0x400);
 }
 
-u16 data_020876e8;
-u16 data_020876e4;
-u16 gSubSecondNextIndex;
-u16 data_020876f4;
 u16 gSubRemainingEntryCount;
+u16 data_020876f4;
+u16 data_020876e4;
+u16 data_020876e8;
 u16 gSubFirstNextIndex;
-Unk02087710 *data_02087710;
+u16 gSubSecondNextIndex;
 s32 data_0208770c;
+u32 data_02087708;
+Unk02087710 *data_02087710;
 s32 gSubMatrixRecordCount;
 s32 data_020876fc;
 u32 data_02087700;
 s32 data_02087704;
-u32 data_02087708;
 UnkStruct_020030d8 data_02087720[4];
-Unk020877a0 data_02087760[8];
 Unk020877a0 gSubEntryLists[8];
-Unk020883e0 data_02087be0[128];
-Unk02087fe0 gSubOamRecords[128];
+Unk020877a0 data_02087760[8];
 Unk02087fe0 data_020877e0[128];
+Unk02087fe0 gSubOamRecords[128];
 Unk020883e0 gSubEntryPool[128];
+Unk020883e0 data_02087be0[128];
 
 BOOL AddMainOamEntriesWithScale(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, UnkStruct_020391e8 *g, u16 h,
                                 RotationCenter *i, u8 j) {
