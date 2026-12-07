@@ -206,12 +206,15 @@ void PendulumChain::RefreshAmplitudeFromRider() {
     if (angle < 0) {
         scaledImpulse >>= 1;
         if (scaledImpulse < 0) {
-            u32 negatedAngle = -angle;
-            mAmplitude = negatedAngle - scaledImpulse;
+            s32 amplitude = -angle;
+            amplitude -= scaledImpulse;
+            mAmplitude = amplitude;
             mPhase = ComputeAngleFromSineRatio(angle, mAmplitude);
             mPhase = 0x8000 - mPhase;
         } else {
-            mAmplitude = (s32) (-angle) + scaledImpulse;
+            s32 amplitude = -angle;
+            amplitude += scaledImpulse;
+            mAmplitude = amplitude;
             mPhase = ComputeAngleFromSineRatio(angle, mAmplitude);
         }
     } else {
