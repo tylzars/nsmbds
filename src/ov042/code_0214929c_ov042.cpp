@@ -555,10 +555,10 @@ s32 Killer::TryInitOnCreate() {
         mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
         mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
         mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
-        mSecondCollider.mUnk_8c = leftTopOffset;
-        mSecondCollider.mUnk_90 = leftBottomOffset;
-        mSecondCollider.mUnk_94 = rightTopOffset;
-        mSecondCollider.mUnk_98 = rightBottomOffset;
+        mSecondCollider.mFirstEdgeStartOffset = leftTopOffset;
+        mSecondCollider.mSecondEdgeStartOffset = leftBottomOffset;
+        mSecondCollider.mFirstEdgeEndOffset = rightTopOffset;
+        mSecondCollider.mSecondEdgeEndOffset = rightBottomOffset;
         mSecondCollider.AddToColliderList();
     } else {
         if (mFacing != 0) {

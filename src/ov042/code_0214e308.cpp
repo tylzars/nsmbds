@@ -274,9 +274,9 @@ BOOL Togezo::AdvanceUntilNotCarried() {
         mColliderParams.mHalfWidth = gColliderParams.mHalfWidth;
         mColliderParams.mHalfHeight = gColliderParams.mHalfHeight;
         mColliderParams.mCategory = gColliderParams.mCategory;
-        mColliderParams.mUnk_11 = gColliderParams.mUnk_11;
+        mColliderParams.mSecondCategory = gColliderParams.mSecondCategory;
         mColliderParams.mCategoryMask = gColliderParams.mCategoryMask;
-        mColliderParams.mUnk_14 = gColliderParams.mUnk_14;
+        mColliderParams.mSecondCategoryMask = gColliderParams.mSecondCategoryMask;
         mColliderParams.mUnk_16 = gColliderParams.mUnk_16;
         mColliderParams.mContactCallback = gColliderParams.mContactCallback;
         mCollider.SetupCollider(this, &mColliderParams, 0);
@@ -640,7 +640,7 @@ void Togezo::StartSlideFromStriker(ReactiveObject *striker) {
     mTargetVelocity.y = -0x4800;
     mTargetVelocity.z = 0;
     mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask | 0x140;
-    mCollider.mUnk_14.mUnk_11 = 10;
+    mCollider.mUnk_14.mSecondCategory = 10;
     mCollider.mUnk_14.mContactCallback = func_ov000_02099b6c;
     mUndersideBounds.mFlags = mUndersideBounds.mFlags | 0x2400000;
     mSideBounds.mFlags = mSideBounds.mFlags | 0x2400000;
@@ -975,9 +975,9 @@ s32 Togezo::TryInitOnCreate() {
         mColliderParams.mHalfWidth = gColliderParams.mHalfWidth;
         mColliderParams.mHalfHeight = gColliderParams.mHalfHeight;
         mColliderParams.mCategory = gColliderParams.mCategory;
-        mColliderParams.mUnk_11 = gColliderParams.mUnk_11;
+        mColliderParams.mSecondCategory = gColliderParams.mSecondCategory;
         mColliderParams.mCategoryMask = gColliderParams.mCategoryMask;
-        mColliderParams.mUnk_14 = gColliderParams.mUnk_14;
+        mColliderParams.mSecondCategoryMask = gColliderParams.mSecondCategoryMask;
         mColliderParams.mUnk_16 = gColliderParams.mUnk_16;
         mColliderParams.mContactCallback = gColliderParams.mContactCallback;
         mCollider.SetupCollider(this, &mColliderParams, 0);
@@ -1008,9 +1008,9 @@ s32 Togezo::TryInitOnCreate() {
         mColliderParams.mHalfWidth = gColliderParams.mHalfWidth;
         mColliderParams.mHalfHeight = gColliderParams.mHalfHeight;
         mColliderParams.mCategory = gColliderParams.mCategory;
-        mColliderParams.mUnk_11 = gColliderParams.mUnk_11;
+        mColliderParams.mSecondCategory = gColliderParams.mSecondCategory;
         mColliderParams.mCategoryMask = gColliderParams.mCategoryMask;
-        mColliderParams.mUnk_14 = gColliderParams.mUnk_14;
+        mColliderParams.mSecondCategoryMask = gColliderParams.mSecondCategoryMask;
         mColliderParams.mUnk_16 = gColliderParams.mUnk_16;
         mColliderParams.mContactCallback = gColliderParams.mContactCallback;
         mCollider.SetupCollider(this, &mColliderParams, 0);

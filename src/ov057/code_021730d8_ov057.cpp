@@ -5,57 +5,57 @@
 #include "main/code_0200da60.h"
 #include "code_01ffcedc.h"
 
-static inline Unk02173200Fn func_ov057_021730d8_inline3() {
-    return (Unk02173200Fn) &WanwanChain::func_ov057_021735a0;
+static inline Unk02173200Fn GetFollowTrailFunc() {
+    return (Unk02173200Fn) &WanwanChain::AdvanceFollowTrail;
 }
 
-static inline Unk02173200Fn func_ov057_021730d8_inline1() {
-    return (Unk02173200Fn) &WanwanChain::func_ov057_02173790;
+static inline Unk02173200Fn GetStretchToAnchorFunc() {
+    return (Unk02173200Fn) &WanwanChain::AdvanceStretchToAnchor;
 }
 
-static inline Unk02173200Fn func_ov057_021730d8_inline2() {
-    return (Unk02173200Fn) &WanwanChain::func_ov057_021736b8;
+static inline Unk02173200Fn GetWaveFunc() {
+    return (Unk02173200Fn) &WanwanChain::AdvanceWave;
 }
 
-static inline Unk021730d8Fn func_ov057_021730d8_inline6() {
-    return (Unk021730d8Fn) &UnkStruct_021730d8::func_ov057_021731c0;
+static inline Unk021730d8Fn GetFallFunc() {
+    return (Unk021730d8Fn) &ChainLink::AdvanceFall;
 }
 
-static inline Unk021730d8Fn func_ov057_021730d8_inline5() {
-    return (Unk021730d8Fn) &UnkStruct_021730d8::func_ov057_021731fc;
+static inline Unk021730d8Fn GetLinkNopHandlerFunc() {
+    return (Unk021730d8Fn) &ChainLink::NopHandler;
 }
 
-static inline Unk02173200Fn func_ov057_021730d8_inline4() {
-    return (Unk02173200Fn) &WanwanChain::func_ov057_0217359c;
+static inline Unk02173200Fn GetChainNopHandlerFunc() {
+    return (Unk02173200Fn) &WanwanChain::NopHandler;
 }
 
 inline Vector::Vector() {}
 
-static inline void func_ov057_02173248_inline(Vector *a, Vec3 &b) {
+static inline void SubtractVector(Vector *a, Vec3 &b) {
     VEC_Subtract(a, &b, a);
 }
 
-static inline void func_ov057_02173248_inline2(WanwanChain *p, s32 &i, const Vector &v) {
-    PlaneVector *v1 = p->mUnk_1a0;
+static inline void StoreTrailAndStepBack(WanwanChain *p, s32 &i, const Vector &v) {
+    PlaneVector *v1 = p->mTrailPositions;
     v1 += i;
     v1->mX = v.x;
     v1->mY = v.y;
     i--;
 }
 
-static inline void func_ov057_02173248_inline3(WanwanChain *p, s32 &i, const Vector &v) {
+static inline void StoreTrailWrappedAndStepBack(WanwanChain *p, s32 &i, const Vector &v) {
     i &= 0x1f;
-    PlaneVector *v1 = p->mUnk_1a0;
+    PlaneVector *v1 = p->mTrailPositions;
     v1 += i;
     v1->mX = v.x;
     v1->mY = v.y;
     i--;
 }
 
-static inline void func_ov057_02173248_inline4(WanwanChain *p, const Vector &v) {
+static inline void FillTrail(WanwanChain *p, const Vector &v) {
     s32 x = v.x;
     s32 y = v.y;
-    PlaneVector *v1 = p->mUnk_1a0;
+    PlaneVector *v1 = p->mTrailPositions;
     PlaneVector *v2 = v1 + 32;
     for (; v1 < v2; v1++) {
         v1->mX = x;
@@ -63,8 +63,8 @@ static inline void func_ov057_02173248_inline4(WanwanChain *p, const Vector &v) 
     }
 }
 
-static inline void func_ov057_021735a0_inline(WanwanChain *p, s32 i, const Vector &v) {
-    PlaneVector *q = p->mUnk_1a0;
+static inline void StoreTrail(WanwanChain *p, s32 i, const Vector &v) {
+    PlaneVector *q = p->mTrailPositions;
     q += i;
     q->mX = v.x;
     q->mY = v.y;
@@ -76,271 +76,271 @@ BOOL LoadWanwanChainNsbmd(void) {
 }
 
 BOOL WanwanChain::TryInitModelRenderObject() {
-    mUnk_3b0 = mWanwanChainNsbmd.InitModelRenderObject(FindSlotFileData(0x60f), 0, 0);
-    return mUnk_3b0 != 0;
+    mIsModelReady = mWanwanChainNsbmd.InitModelRenderObject(FindSlotFileData(0x60f), 0, 0);
+    return mIsModelReady != 0;
 }
 
-void WanwanChain::func_ov057_021739b0(Vector *a) {
-    s32 v1 = a->y - 0x4000;
-    UnkStruct_021730d8 *v2 = mUnk_18;
-    UnkStruct_021730d8 *v5 = v2 + 7;
-    for (; v2 < v5; v2++) {
-        s32 v3 = v2->mUnk_28.mY - 0x300;
-        Vector *v6 = &v2->mUnk_08;
-        if (v3 < -0x8000) {
-            v3 = -0x8000;
+void WanwanChain::UpdateLinksFall(Vector *headPos) {
+    s32 lowestHeight = headPos->y - 0x4000;
+    ChainLink *link = mLinks;
+    ChainLink *linksEnd = link + 7;
+    for (; link < linksEnd; link++) {
+        s32 verticalSpeed = link->mVelocity.mY - 0x300;
+        Vector *linkPos = &link->mPos;
+        if (verticalSpeed < -0x8000) {
+            verticalSpeed = -0x8000;
         }
-        s32 v4 = v6->y + v3;
-        if (v1 < mUnk_08.y) {
-            v1 = mUnk_08.y;
+        s32 newHeight = linkPos->y + verticalSpeed;
+        if (lowestHeight < mAnchorPos.y) {
+            lowestHeight = mAnchorPos.y;
         }
-        if (v4 < v1) {
-            v3 = 0;
-            v4 = v1;
+        if (newHeight < lowestHeight) {
+            verticalSpeed = 0;
+            newHeight = lowestHeight;
         }
-        v2->mUnk_28.mY = v3;
-        v6->y = v4;
-        v1 = v4 - 0x8000;
+        link->mVelocity.mY = verticalSpeed;
+        linkPos->y = newHeight;
+        lowestHeight = newHeight - 0x8000;
     }
 }
 
-void WanwanChain::func_ov057_02173954(Vector *a, s32 b) {
-    s32 v1 = a->x;
-    s32 v2 = v1 - (b >> 1);
-    s32 v3 = v1 + (b >> 1);
-    UnkStruct_021730d8 *v4 = mUnk_18;
-    UnkStruct_021730d8 *v6 = v4 + 7;
-    for (; v4 < v6; v4++) {
-        s32 *v7 = &v4->mUnk_08.x;
-        s32 v5 = *v7;
-        if (v5 < v2) {
-            v5 = v2;
-            *v7 = v2;
-        } else if (v5 > v3) {
-            v5 = v3;
-            *v7 = v3;
+void WanwanChain::ClampLinksHorizontal(Vector *headPos, s32 spacing) {
+    s32 headHorizontal = headPos->x;
+    s32 leftLimit = headHorizontal - (spacing >> 1);
+    s32 rightLimit = headHorizontal + (spacing >> 1);
+    ChainLink *link = mLinks;
+    ChainLink *linksEnd = link + 7;
+    for (; link < linksEnd; link++) {
+        s32 *horizontalPtr = &link->mPos.x;
+        s32 linkHorizontal = *horizontalPtr;
+        if (linkHorizontal < leftLimit) {
+            linkHorizontal = leftLimit;
+            *horizontalPtr = leftLimit;
+        } else if (linkHorizontal > rightLimit) {
+            linkHorizontal = rightLimit;
+            *horizontalPtr = rightLimit;
         }
-        v2 = v5 - b;
-        v3 = v5 + b;
+        leftLimit = linkHorizontal - spacing;
+        rightLimit = linkHorizontal + spacing;
     }
 }
 
-void WanwanChain::func_ov057_02173790(Vector *a) {
-    Vector v1;
-    s32 dx = mUnk_08.x;
-    dx -= a->x;
-    s32 dy = mUnk_08.y;
-    dy -= a->y;
-    s32 v2 = FX_Atan2Idx(dy, dx) >> 4;
-    s32 v3 = data_02080304[v2 * 2 + 1];
-    s32 v4 = data_02080304[v2 * 2];
-    v1.z = 0;
-    v1.x = MUL_FIXED12_ROUNDED(v3, 0x8000);
-    v1.y = MUL_FIXED12_ROUNDED(v4, 0x8000);
-    v1.z = 0;
-    Vector v5 = *a;
-    Vector v6 = v5;
-    v5.x = v5.x + (v1.x >> 1);
-    v5.y = v5.y + (v1.y >> 1);
-    UnkStruct_021730d8 *v7 = mUnk_18;
-    UnkStruct_021730d8 *v10 = v7 + 7;
-    for (; v7 < v10; v7++) {
-        Vector *v11 = &v7->mUnk_08;
-        if (v5.y >= mUnk_08.y) {
-            v11->x = v5.x;
-            v11->y = v5.y;
-            v11->z = v5.z;
+void WanwanChain::AdvanceStretchToAnchor(Vector *headPos) {
+    Vector stepVector;
+    s32 dx = mAnchorPos.x;
+    dx -= headPos->x;
+    s32 dy = mAnchorPos.y;
+    dy -= headPos->y;
+    s32 angleIndex = FX_Atan2Idx(dy, dx) >> 4;
+    s32 cosine = data_02080304[angleIndex * 2 + 1];
+    s32 sine = data_02080304[angleIndex * 2];
+    stepVector.z = 0;
+    stepVector.x = MUL_FIXED12_ROUNDED(cosine, 0x8000);
+    stepVector.y = MUL_FIXED12_ROUNDED(sine, 0x8000);
+    stepVector.z = 0;
+    Vector nextPos = *headPos;
+    Vector previousPos = nextPos;
+    nextPos.x = nextPos.x + (stepVector.x >> 1);
+    nextPos.y = nextPos.y + (stepVector.y >> 1);
+    ChainLink *link = mLinks;
+    ChainLink *linksEnd = link + 7;
+    for (; link < linksEnd; link++) {
+        Vector *linkPos = &link->mPos;
+        if (nextPos.y >= mAnchorPos.y) {
+            linkPos->x = nextPos.x;
+            linkPos->y = nextPos.y;
+            linkPos->z = nextPos.z;
         } else {
-            v11->y = mUnk_08.y;
-            s32 v12 = v6.x - v11->x;
-            if (v12 < -0x8000) {
-                v11->x = v6.x + 0x8000;
-            } else if (v12 > 0x8000) {
-                v11->x = v6.x - 0x8000;
+            linkPos->y = mAnchorPos.y;
+            s32 gap = previousPos.x - linkPos->x;
+            if (gap < -0x8000) {
+                linkPos->x = previousPos.x + 0x8000;
+            } else if (gap > 0x8000) {
+                linkPos->x = previousPos.x - 0x8000;
             }
         }
-        v6.x = v11->x;
-        v6.y = v11->y;
-        v6.z = v11->z;
-        v7->mUnk_28.mY = 0;
-        func_ov000_020a0aac_inline(v5, v1);
+        previousPos.x = linkPos->x;
+        previousPos.y = linkPos->y;
+        previousPos.z = linkPos->z;
+        link->mVelocity.mY = 0;
+        func_ov000_020a0aac_inline(nextPos, stepVector);
     }
 }
 
-void WanwanChain::func_ov057_021736b8() {
-    s16 v4 = data_02080304[(mUnk_3cc >> 4) * 2];
-    s32 v2 = 0x924;
-    UnkStruct_021730d8 *v3 = mUnk_18;
-    UnkStruct_021730d8 *v5 = v3 + 7;
-    s32 v1 = v4 * mUnk_3c8;
-    for (; v3 < v5; v3++) {
-        v3->mUnk_34 = MUL_FIXED12_ROUNDED(v1 >> 12, data_02080304[(v2 >> 4) * 2]);
-        v2 += 0x1249;
+void WanwanChain::AdvanceWave() {
+    s16 waveSine = data_02080304[(mWaveAngle >> 4) * 2];
+    s32 linkAngle = 0x924;
+    ChainLink *link = mLinks;
+    ChainLink *linksEnd = link + 7;
+    s32 waveScale = waveSine * mWaveAmplitude;
+    for (; link < linksEnd; link++) {
+        link->mDrawOffsetY = MUL_FIXED12_ROUNDED(waveScale >> 12, data_02080304[(linkAngle >> 4) * 2]);
+        linkAngle += 0x1249;
     }
-    mUnk_3cc = mUnk_3cc + 0x2000;
-    mUnk_3c8 = mUnk_3c8 - ((mUnk_3c8 >> 4) + 0x200);
-    if (mUnk_3c8 < 0) {
-        mUnk_3c8 = 0;
+    mWaveAngle = mWaveAngle + 0x2000;
+    mWaveAmplitude = mWaveAmplitude - ((mWaveAmplitude >> 4) + 0x200);
+    if (mWaveAmplitude < 0) {
+        mWaveAmplitude = 0;
     }
 }
 
-void WanwanChain::func_ov057_0217368c(Vector *a) {
-    func_ov057_021739b0(a);
-    func_ov057_02173954(a, 0x8000);
+void WanwanChain::AdvanceHang(Vector *headPos) {
+    UpdateLinksFall(headPos);
+    ClampLinksHorizontal(headPos, 0x8000);
 }
 
-Vector WanwanChain::func_ov057_02173654(s32 a) {
-    UnkStruct_020030d8 *v1 = mUnk_1a0;
-    return Vector(v1[a].mX, v1[a].mY, -0x40000);
+Vector WanwanChain::GetTrailPosition(s32 index) {
+    UnkStruct_020030d8 *trail = mTrailPositions;
+    return Vector(trail[index].mX, trail[index].mY, -0x40000);
 }
 
-void WanwanChain::func_ov057_021735a0(Vector *a) {
-    UnkStruct_021730d8 *v5;
-    UnkStruct_021730d8 *v6;
-    s32 v4;
-    func_ov057_02173954(a, 0x4000);
-    s32 v2;
+void WanwanChain::AdvanceFollowTrail(Vector *headPos) {
+    ChainLink *link;
+    ChainLink *linksEnd;
+    s32 readIndex;
+    ClampLinksHorizontal(headPos, 0x4000);
+    s32 trailIndex;
     {
-        Vector v1(*a);
-        v1.y += mUnk_3c4;
-        v2 = (mUnk_3ce + 1) & 0x1f;
-        mUnk_3ce = v2;
-        func_ov057_021735a0_inline(this, v2, v1);
+        Vector trailPos(*headPos);
+        trailPos.y += mTrailOffsetY;
+        trailIndex = (mTrailIndex + 1) & 0x1f;
+        mTrailIndex = trailIndex;
+        StoreTrail(this, trailIndex, trailPos);
     }
-    v5 = mUnk_18;
-    v6 = v5 + 7;
-    v4 = (v2 - 1) & 0x1f;
-    for (; v5 < v6; v5++) {
-        v5->mUnk_08.y = func_ov057_02173654(v4).y;
-        v5->mUnk_08.z = mUnk_08.z;
-        v4 = (v4 - 2) & 0x1f;
-    }
-}
-
-void WanwanChain::func_ov057_0217359c() {}
-
-void WanwanChain::func_ov057_021734ec(Vector *a) {
-    mUnk_00 = func_ov057_021730d8_inline1();
-    mUnk_08.x = a->x;
-    mUnk_08.y = a->y;
-    mUnk_08.z = a->z;
-    UnkStruct_021730d8 *v1 = mUnk_18;
-    UnkStruct_021730d8 *v4 = v1 + 7;
-    for (; v1 < v4; v1++) {
-        v1->func_ov057_02173194();
-        Vector *v5 = &v1->mUnk_08;
-        v5->x = a->x;
-        v5->y = a->y;
-        v5->z = a->z;
-    }
-    s32 v2 = data_ov057_021754cc;
-    mUnk_3b4.x = v2;
-    mUnk_3b4.y = v2;
-    mUnk_3b4.z = v2;
-    mUnk_3c4 = data_ov057_021754d0;
-}
-
-void WanwanChain::func_ov057_02173490(Vector *a) {
-    (this->*mUnk_00)(a);
-    UnkStruct_021730d8 *v1 = mUnk_18;
-    UnkStruct_021730d8 *v2 = v1 + 7;
-    for (; v1 < v2; v1++) {
-        v1->func_ov057_02173140();
+    link = mLinks;
+    linksEnd = link + 7;
+    readIndex = (trailIndex - 1) & 0x1f;
+    for (; link < linksEnd; link++) {
+        link->mPos.y = GetTrailPosition(readIndex).y;
+        link->mPos.z = mAnchorPos.z;
+        readIndex = (readIndex - 2) & 0x1f;
     }
 }
 
-void WanwanChain::func_ov057_021733f0() {
-    if (mUnk_3b0 == 0) {
+void WanwanChain::NopHandler() {}
+
+void WanwanChain::Init(Vector *anchorPos) {
+    mHandlerFunc = GetStretchToAnchorFunc();
+    mAnchorPos.x = anchorPos->x;
+    mAnchorPos.y = anchorPos->y;
+    mAnchorPos.z = anchorPos->z;
+    ChainLink *link = mLinks;
+    ChainLink *linksEnd = link + 7;
+    for (; link < linksEnd; link++) {
+        link->ResetToIdle();
+        Vector *linkPos = &link->mPos;
+        linkPos->x = anchorPos->x;
+        linkPos->y = anchorPos->y;
+        linkPos->z = anchorPos->z;
+    }
+    s32 scale = gChainLinkScale;
+    mLinkScale.x = scale;
+    mLinkScale.y = scale;
+    mLinkScale.z = scale;
+    mTrailOffsetY = gChainTrailOffsetY;
+}
+
+void WanwanChain::Update(Vector *headPos) {
+    (this->*mHandlerFunc)(headPos);
+    ChainLink *link = mLinks;
+    ChainLink *linksEnd = link + 7;
+    for (; link < linksEnd; link++) {
+        link->Update();
+    }
+}
+
+void WanwanChain::DrawLinks() {
+    if (mIsModelReady == 0) {
         return;
     }
-    UnkStruct_021730d8 *v1 = mUnk_18;
-    UnkStruct_021730d8 *v2 = v1 + 7;
-    for (; v1 < v2; v1++) {
-        Vec3 *v3 = &v1->mUnk_18;
-        func_02044814(&data_0208b6e8, v3->x, v3->y, v3->z);
+    ChainLink *link = mLinks;
+    ChainLink *linksEnd = link + 7;
+    for (; link < linksEnd; link++) {
+        Vec3 *drawPos = &link->mDrawPos;
+        func_02044814(&data_0208b6e8, drawPos->x, drawPos->y, drawPos->z);
         mWanwanChainNsbmd.mUnk_60 = data_0208b6e8;
-        mWanwanChainNsbmd.DrawWithScale(&mUnk_3b4);
+        mWanwanChainNsbmd.DrawWithScale(&mLinkScale);
     }
 }
 
-void WanwanChain::func_ov057_021733c0() {
-    mUnk_3c8 = 0x8000;
-    mUnk_3cc = 0;
-    mUnk_00 = func_ov057_021730d8_inline2();
+void WanwanChain::StartWave() {
+    mWaveAmplitude = 0x8000;
+    mWaveAngle = 0;
+    mHandlerFunc = GetWaveFunc();
 }
 
-void WanwanChain::func_ov057_02173248(Vector *a) {
+void WanwanChain::StartFollowTrail(Vector *headPos) {
     {
-        Vector v1(a->x, a->y + mUnk_3c4, a->z);
-        func_ov057_02173248_inline4(this, v1);
+        Vector fillPos(headPos->x, headPos->y + mTrailOffsetY, headPos->z);
+        FillTrail(this, fillPos);
     }
     s32 i = 0;
-    mUnk_3ce = 0;
+    mTrailIndex = 0;
     {
         i &= 0x1f;
-        Vector v2(a->x, a->y + mUnk_3c4, a->z);
-        func_ov057_02173248_inline2(this, i, v2);
+        Vector firstPos(headPos->x, headPos->y + mTrailOffsetY, headPos->z);
+        StoreTrailAndStepBack(this, i, firstPos);
     }
-    Vector *v5 = a;
-    UnkStruct_021730d8 *v6 = mUnk_18;
-    UnkStruct_021730d8 *v11 = v6 + 7;
+    Vector *previousPos = headPos;
+    ChainLink *link = mLinks;
+    ChainLink *linksEnd = link + 7;
     do {
-        v6->mUnk_34 = 0;
-        Vector *v12 = &v6->mUnk_08;
+        link->mDrawOffsetY = 0;
+        Vector *linkPos = &link->mPos;
         {
-            Vector v7 = *v12;
-            func_ov057_02173248_inline(&v7, *v5);
-            v7.x = v7.x >> 1;
-            v7.y = v7.y >> 1;
-            func_ov000_020a0aac_inline(v7, *v5);
-            v7.y = v7.y + mUnk_3c4;
-            func_ov057_02173248_inline3(this, i, v7);
+            Vector midPos = *linkPos;
+            SubtractVector(&midPos, *previousPos);
+            midPos.x = midPos.x >> 1;
+            midPos.y = midPos.y >> 1;
+            func_ov000_020a0aac_inline(midPos, *previousPos);
+            midPos.y = midPos.y + mTrailOffsetY;
+            StoreTrailWrappedAndStepBack(this, i, midPos);
         }
-        func_ov057_02173248_inline3(this, i, Vector(v12->x, v12->y + mUnk_3c4, v12->z));
-        v5 = v12;
-    } while (++v6 < v11);
-    mUnk_00 = func_ov057_021730d8_inline3();
+        StoreTrailWrappedAndStepBack(this, i, Vector(linkPos->x, linkPos->y + mTrailOffsetY, linkPos->z));
+        previousPos = linkPos;
+    } while (++link < linksEnd);
+    mHandlerFunc = GetFollowTrailFunc();
 }
 
-void WanwanChain::func_ov057_02173200() {
-    UnkStruct_021730d8 *v1 = mUnk_18;
-    UnkStruct_021730d8 *v2 = v1 + 7;
+void WanwanChain::StartFlyingApart() {
+    ChainLink *v1 = mLinks;
+    ChainLink *v2 = v1 + 7;
     for (; v1 < v2; v1++) {
-        v1->func_ov057_021730d8();
+        v1->StartFlyingApart();
     }
-    mUnk_00 = func_ov057_021730d8_inline4();
+    mHandlerFunc = GetChainNopHandlerFunc();
 }
 
-void UnkStruct_021730d8::func_ov057_021731fc() {}
+void ChainLink::NopHandler() {}
 
-void UnkStruct_021730d8::func_ov057_021731c0() {
-    s32 v1 = mUnk_28.mY - 0x300;
-    if (v1 < -0x8000) {
-        v1 = -0x8000;
+void ChainLink::AdvanceFall() {
+    s32 verticalSpeed = mVelocity.mY - 0x300;
+    if (verticalSpeed < -0x8000) {
+        verticalSpeed = -0x8000;
     }
-    mUnk_28.mY = v1;
-    mUnk_08.x = mUnk_08.x + mUnk_28.mX;
-    mUnk_08.y = mUnk_08.y + v1;
+    mVelocity.mY = verticalSpeed;
+    mPos.x = mPos.x + mVelocity.mX;
+    mPos.y = mPos.y + verticalSpeed;
 }
 
-void UnkStruct_021730d8::func_ov057_02173194() {
-    mUnk_34 = 0;
-    mUnk_28.mX = 0;
-    mUnk_28.mY = 0;
-    mUnk_00 = func_ov057_021730d8_inline5();
+void ChainLink::ResetToIdle() {
+    mDrawOffsetY = 0;
+    mVelocity.mX = 0;
+    mVelocity.mY = 0;
+    mHandlerFunc = GetLinkNopHandlerFunc();
 }
 
-void UnkStruct_021730d8::func_ov057_02173140() {
-    (this->*mUnk_00)();
-    mUnk_18.x = mUnk_08.x;
-    mUnk_18.y = mUnk_08.y;
-    mUnk_18.z = mUnk_08.z;
-    mUnk_18.y = mUnk_18.y + mUnk_34;
+void ChainLink::Update() {
+    (this->*mHandlerFunc)();
+    mDrawPos.x = mPos.x;
+    mDrawPos.y = mPos.y;
+    mDrawPos.z = mPos.z;
+    mDrawPos.y = mDrawPos.y + mDrawOffsetY;
 }
 
-void UnkStruct_021730d8::func_ov057_021730d8() {
-    mUnk_28.mY = ((AdvanceRandomAndSetCaller() & 0x7fff) << 14 >> 15) + 0x4000;
-    mUnk_28.mX = ((AdvanceRandomAndSetCaller() & 0x7fff) << 14 >> 15) - 0x2000;
-    mUnk_34 = 0;
-    mUnk_00 = func_ov057_021730d8_inline6();
+void ChainLink::StartFlyingApart() {
+    mVelocity.mY = ((AdvanceRandomAndSetCaller() & 0x7fff) << 14 >> 15) + 0x4000;
+    mVelocity.mX = ((AdvanceRandomAndSetCaller() & 0x7fff) << 14 >> 15) - 0x2000;
+    mDrawOffsetY = 0;
+    mHandlerFunc = GetFallFunc();
 }

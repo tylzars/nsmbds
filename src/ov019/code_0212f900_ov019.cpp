@@ -1573,11 +1573,11 @@ void Chorotank::AdvanceChoropuHurtSameLevel() {
         mChoropuModel.StartAnimation(7, 0x40000000, 0x800, 0);
         mChoropuModel.mUnk_90.mUnk_04 = 0;
         mHurtTimer = 0x28;
-        mCollider.mUnk_14.mUnk_14 = 0;
+        mCollider.mUnk_14.mSecondCategoryMask = 0;
         mChoropuVelocity.y = 0x2000;
         mChoropuCurrentFuncStep++;
     } else if (mChoropuCurrentFuncStep == -1) {
-        mCollider.mUnk_14.mUnk_14 = 0xffde;
+        mCollider.mUnk_14.mSecondCategoryMask = 0xffde;
     } else {
         mChoropuPos.x = mPos.x + mBodyPos[0].x;
         mChoropuPos.z = mPos.z + mBodyPos[0].z;

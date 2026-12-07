@@ -38,12 +38,12 @@ void RecordAllPairContacts(void) {
     }
     do {
         i = a->mUnk_14.mCategory;
-        h = a->mUnk_14.mUnk_11;
+        h = a->mUnk_14.mSecondCategory;
         b = a->mNext;
         c = 1 << i;
         d = 1 << h;
         f = a->mUnk_14.mCategoryMask;
-        e = a->mUnk_14.mUnk_14;
+        e = a->mUnk_14.mSecondCategoryMask;
         if (b != 0) {
             do {
                 if ((u8) (a->mUnk_a6 & 3) == 0 && (u8) (b->mUnk_a6 & 3) == 0) {
@@ -57,15 +57,15 @@ void RecordAllPairContacts(void) {
                                 a->mUnk_a0 |= g;
                                 b->mUnk_a0 |= c;
                                 if (h != 0) {
-                                    if ((b->mUnk_14.mUnk_14 & d) != 0) {
+                                    if ((b->mUnk_14.mSecondCategoryMask & d) != 0) {
                                         b->mUnk_a2 = (u16) (b->mUnk_a2 | d);
                                     } else {
                                         a->mUnk_a5 |= 1;
                                         b->mUnk_a5 |= 2;
                                     }
                                 }
-                                if (b->mUnk_14.mUnk_11 != 0) {
-                                    k = 1 << b->mUnk_14.mUnk_11;
+                                if (b->mUnk_14.mSecondCategory != 0) {
+                                    k = 1 << b->mUnk_14.mSecondCategory;
                                     if ((e & (u16) k) != 0) {
                                         a->mUnk_a2 |= (u16) k;
                                     } else {

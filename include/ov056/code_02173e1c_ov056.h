@@ -6,5 +6,5 @@ class Process;
 
 #pragma once
 
-BOOL func_ov056_021751d8(void);
-Process *func_ov056_0217521c(void);
+BOOL LoadSledgeBrosFiles(void);
+Process *CreateSledgeBros(void);

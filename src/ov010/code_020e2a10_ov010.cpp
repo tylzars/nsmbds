@@ -383,7 +383,7 @@ void Projectile::SetKindThreeVelocityFromSlope(s32 slopeClass, u8 slopeSide) {
 }
 
 void SlotColliderCallback(Collider *self, Collider *other) {
-    if ((u16) (other->mUnk_14.mUnk_14 & 2) == 0) {
+    if ((u16) (other->mUnk_14.mSecondCategoryMask & 2) == 0) {
         return;
     }
     ReactiveObject *selfOwner = (ReactiveObject *) self->mOwner;

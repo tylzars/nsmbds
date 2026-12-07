@@ -438,9 +438,9 @@ s32 UnkStruct_021446e4::TryInitOnCreate() {
     s32 v8 = data_ov033_02144580.mHalfWidth;
     s32 v9 = data_ov033_02144580.mHalfHeight;
     u8 v10 = data_ov033_02144580.mCategory;
-    u8 v11 = data_ov033_02144580.mUnk_11;
+    u8 v11 = data_ov033_02144580.mSecondCategory;
     u16 v12 = data_ov033_02144580.mCategoryMask;
-    u16 v13 = data_ov033_02144580.mUnk_14;
+    u16 v13 = data_ov033_02144580.mSecondCategoryMask;
     u16 v14 = data_ov033_02144580.mUnk_16;
     void (*v15)(Collider *, Collider *) = data_ov033_02144580.mContactCallback;
     for (s32 i = 0; i < 5; p++, i++) {
@@ -463,9 +463,9 @@ s32 UnkStruct_021446e4::TryInitOnCreate() {
         mUnk_410.mHalfWidth = v8;
         mUnk_410.mHalfHeight = v9;
         mUnk_410.mCategory = v10;
-        mUnk_410.mUnk_11 = v11;
+        mUnk_410.mSecondCategory = v11;
         mUnk_410.mCategoryMask = v12;
-        mUnk_410.mUnk_14 = v13;
+        mUnk_410.mSecondCategoryMask = v13;
         mUnk_410.mUnk_16 = v14;
         mUnk_410.mContactCallback = v15;
         s32 v5 = data_ov000_020c4ec4[mFacing];

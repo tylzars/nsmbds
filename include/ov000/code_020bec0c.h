@@ -23,7 +23,7 @@ extern const s32 data_ov000_020c2f40[18];
 extern const u32 data_ov000_020c2f88[20];
 extern s32 data_ov000_020cc0f0[2];
 
-u8 func_ov052_02153a9c(void);
+u8 GetGoalCount(void);
 
 extern "C" {
 void func_ov000_020bf150(s32 a);

@@ -720,7 +720,7 @@ void OpponentSearchScreen::EnterConnectPage() {
     if (mSearchKind != 0) {
         mStep = 1;
     } else {
-        mUnk_184.LoadSubScreen();
+        mSubScreen.LoadSubScreen();
         data_02088f48.mUnk_00.func_02007bb4();
         mStep = 0;
     }
@@ -845,14 +845,14 @@ void OpponentSearchScreen::AdvanceConnectPage() {
         }
     }
     if (mSearchKind == 0) {
-        mUnk_184.func_02003ed8();
+        mSubScreen.func_02003ed8();
     }
 }
 
 void OpponentSearchScreen::DrawConnectPage() {
     AddMainOamEntriesWithScale(data_ov011_0212f54c, 0x80, 0x60, 0, 0, 0, 0, 0, 0, 0);
     if (mSearchKind == 0) {
-        mUnk_184.func_02003e20();
+        mSubScreen.func_02003e20();
     }
 }
 

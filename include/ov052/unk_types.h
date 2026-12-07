@@ -86,20 +86,20 @@ public:
     void AdvanceSlideInUntilReady();
     void AdvanceSlideTowardZero();
     void LoadBgScreenFiles();
-    void func_ov052_02155c9c();
+    void LoadPalettes();
     void LoadBgAndObjCharFiles();
 
     void RefreshDrawOffsetFromEntry();
     void ConfirmSelectedEntry();
-    void func_ov052_02153ab8();
+    void DrawEntriesAndBackButtonWrapper();
     void func_ov052_02153ac4();
-    void func_ov052_02153ad0();
+    void DrawByManualSelection();
     void func_ov052_02153b04();
     void func_ov052_02153b38();
     void DrawEntriesAndBackButton();
     void func_ov052_02153cfc();
     void func_ov052_02153d08();
-    void func_ov052_02153d14();
+    void DrawRowsAndButtonsWrapper();
     void func_ov052_02153d20();
     void func_ov052_02153d2c();
     void func_ov052_02153d38();
@@ -112,7 +112,7 @@ public:
     void func_ov052_02154244();
     void AdvanceEaseOffsetAndRestoreSubBg1();
     void AdvanceSlideOutToRows();
-    void func_ov052_02155b00();
+    void LoadSettingFilesByState();
 
     /* 064 */ u8 mState;
     /* 065 */ u8 mSelectedRow;
@@ -122,7 +122,7 @@ public:
     /* 069 */ u8 pad_069[0x3];
     /* 06c */ s32 mUnk_6c;
     /* 070 */ Unk02003bf8B *mUnk_70;
-    /* 074 */ UnkStruct_02017768 mUnk_74;
+    /* 074 */ UnkStruct_02017768 mTextPanel;
     /* 124 */ void *mSubBg1ScreenData;
     /* 128 */ s32 mSubBg1ScreenSize;
     /* 12c */ PlaneVector mSlideOffset;
@@ -165,7 +165,7 @@ public:
     void AdvanceSlideInButtons();
     void EnterSlideInState();
 
-    /* 64 */ Unk02155d64Fn mUnk_64;
+    /* 64 */ Unk02155d64Fn mStartupFunc;
     /* 6c */ s32 mIsReady;
     /* 70 */ u8 mState;
     /* 71 */ u8 mSelectedButton;
@@ -259,7 +259,7 @@ public:
     /* 17f */ u8 mIsGoingBack;
     /* 180 */ u8 mHasLastFoundId;
     /* 181 */ u8 pad_181[0x3];
-    /* 184 */ UnkStruct_02003878 mUnk_184;
+    /* 184 */ UnkStruct_02003878 mSubScreen;
     /* 204 */ UnkStruct_02010b34 mValueExchange;
     /* 21c */ u8 mSentValue;
     /* 21d */ u8 mUnk_21d;
@@ -290,9 +290,9 @@ class WinMarks;
 typedef BOOL (WinMarks::*Unk02159680Fn)(PlayerPanel *);
 typedef void (WinMarks::*Unk02159680FnB)(PlayerPanel *);
 
-struct Unk0215cc00 {
-    /* 00 */ Unk02159680Fn mUnk_00;
-    /* 08 */ Unk02159680FnB mUnk_08;
+struct WinMarksStateEntry {
+    /* 00 */ Unk02159680Fn mEnterFunc;
+    /* 08 */ Unk02159680FnB mStateFunc;
 };
 
 class WinMarks {
@@ -332,9 +332,9 @@ class LifeIcons;
 typedef BOOL (LifeIcons::*Unk02159b68Fn)();
 typedef void (LifeIcons::*Unk02159b68FnB)(PlayerPanel *);
 
-struct Unk0215cba0 {
-    /* 00 */ Unk02159b68Fn mUnk_00;
-    /* 08 */ Unk02159b68FnB mUnk_08;
+struct LifeIconsStateEntry {
+    /* 00 */ Unk02159b68Fn mEnterFunc;
+    /* 08 */ Unk02159b68FnB mStateFunc;
 };
 
 class LifeIcons {
@@ -487,5 +487,5 @@ extern s32 gLastWinnerSlot;
 
 extern RoundScoreboard *gRoundScoreboard;
 extern CoinIconsStateEntry gCoinIconsStateFuncs[];
-extern Unk0215cc00 gWinMarksStateFuncs[];
-extern Unk0215cba0 gLifeIconsStateFuncs[];
+extern WinMarksStateEntry gWinMarksStateFuncs[];
+extern LifeIconsStateEntry gLifeIconsStateFuncs[];

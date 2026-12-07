@@ -145,7 +145,7 @@ BOOL func_ov082_02179f7c(Collider *a, Collider *b) {
             v1->func_v25(v2, 0, 0x4000, 0);
         }
     } else if (v1->mGroup == 2) {
-        if ((b->mUnk_14.mUnk_14 & 0x400) != 0 || v1->mKindNumber == 0x9c) {
+        if ((b->mUnk_14.mSecondCategoryMask & 0x400) != 0 || v1->mKindNumber == 0x9c) {
             v1->mContactSide = v3;
             v1->mPendingReactions = v1->mPendingReactions | 0x40;
             StartSoundId(0x70, &v2->mPos);

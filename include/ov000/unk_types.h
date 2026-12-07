@@ -35,9 +35,9 @@ typedef struct ColliderParams {
     /* 08 */ s32 mHalfWidth;
     /* 0c */ s32 mHalfHeight;
     /* 10 */ u8 mCategory;
-    /* 11 */ u8 mUnk_11;
+    /* 11 */ u8 mSecondCategory;
     /* 12 */ u16 mCategoryMask;
-    /* 14 */ u16 mUnk_14;
+    /* 14 */ u16 mSecondCategoryMask;
     /* 16 */ u16 mUnk_16;
     /* 18 */ Unk020a4820Fn mContactCallback;
 } ColliderParams;
@@ -78,10 +78,10 @@ public:
     /* 30 */ PlaneVector mUnk_30;
     /* 3c */ s32 mUnk_3c[10];
     /* 64 */ s32 mUnk_64[10];
-    /* 8c */ s32 mUnk_8c;
-    /* 90 */ s32 mUnk_90;
-    /* 94 */ s32 mUnk_94;
-    /* 98 */ s32 mUnk_98;
+    /* 8c */ s32 mFirstEdgeStartOffset;
+    /* 90 */ s32 mSecondEdgeStartOffset;
+    /* 94 */ s32 mFirstEdgeEndOffset;
+    /* 98 */ s32 mSecondEdgeEndOffset;
     /* 9c */ s32 mUnk_9c;
     /* a0 */ u16 mUnk_a0;
     /* a2 */ u16 mUnk_a2;

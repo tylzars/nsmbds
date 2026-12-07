@@ -24,16 +24,16 @@ static inline BOOL func_ov000_02098a10_inline(SlotPlayer *p) {
 
 inline Vector::Vector() {}
 
-static inline Unk02175764Fn func_ov057_02175710_inline();
+static inline Unk02175764Fn GetPatrolFunc();
 static inline Unk02175764Fn func_ov057_021756b8_inline();
 static inline Unk02175764Fn func_ov057_02175700_inline();
 static inline Unk02175764Fn func_ov057_021756f8_inline();
-static inline Unk02175764Fn func_ov057_021756f0_inline();
+static inline Unk02175764Fn GetPatrolAfterLungeFunc();
 static inline Unk02175764Fn func_ov057_021756b0_inline();
 static inline void func_ov057_0217501c_inline1(Wanwan *v1);
 static inline Unk02175764Fn func_ov057_021756e8_inline();
 static inline Unk02175764Fn func_ov057_02175728_inline();
-static inline Unk02175764Fn func_ov057_021756e0_inline();
+static inline Unk02175764Fn GetLungeFunc();
 static inline Unk02173200Fn func_ov057_02175738_inline();
 
 static inline void func_ov057_0217501c_inline2(Wanwan *v1) {
@@ -44,32 +44,32 @@ static inline void func_ov057_0217501c_inline2(Wanwan *v1) {
 }
 
 static inline Unk02175764Fn func_ov057_02175748_inline() {
-    return &Wanwan::func_ov057_021749fc;
+    return &Wanwan::AdvancePatrol;
 }
 
-static inline Unk02175764Fn func_ov057_02175718_inline() {
-    return &Wanwan::func_ov057_021748b4;
+static inline Unk02175764Fn GetFaceTargetFunc() {
+    return &Wanwan::AdvanceFaceTarget;
 }
 
 static inline Unk02175764Fn func_ov057_02175740_inline() {
-    return &Wanwan::func_ov057_021748b4;
+    return &Wanwan::AdvanceFaceTarget;
 }
 
 static inline Unk02175764Fn func_ov057_021756d8_inline() {
-    return &Wanwan::func_ov057_021748b4;
+    return &Wanwan::AdvanceFaceTarget;
 }
 
 static inline Unk02175764Fn func_ov057_02175730_inline() {
     return &Wanwan::func_ov057_0217416c;
 }
 
-static inline Unk02173200Fn func_ov057_021756d0_inline() {
-    return &WanwanChain::func_ov057_0217368c;
+static inline Unk02173200Fn GetHangFunc() {
+    return &WanwanChain::AdvanceHang;
 }
 
-UnkStruct_021730d8::UnkStruct_021730d8() {}
+ChainLink::ChainLink() {}
 
-Process *func_ov057_021753f0(void) {
+Process *CreateWanwan(void) {
     return new Wanwan;
 }
 
@@ -86,7 +86,7 @@ s32 Wanwan::TryCreateModelsOrLocateTex() {
     if (mWanwanNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
-    return mUnk_3f4.TryInitModelRenderObject();
+    return mChain.TryInitModelRenderObject();
 }
 
 BOOL Wanwan::SetCurrentFunc(Unk02175764Fn newFunc, s32 b) {
@@ -106,46 +106,46 @@ void Wanwan::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-BOOL Wanwan::func_ov057_02175158() {
-    s32 v1 = 0;
-    mRotation.mAngleY = mRotation.mAngleY + data_ov057_021754d4[mFacing];
-    s32 v2 = mRotation.mAngleY;
-    if (data_ov057_021754e4[0] <= v2 || v2 <= data_ov057_021754e4[1]) {
-        v1 = 1;
-        mRotation.mAngleY = data_ov057_021754e4[mFacing];
+BOOL Wanwan::AdvanceRotationToFacing() {
+    s32 isYawAtEnd = 0;
+    mRotation.mAngleY = mRotation.mAngleY + gWanwanYawPerCallByFacing[mFacing];
+    s32 yaw = mRotation.mAngleY;
+    if (gWanwanEndYawByFacing[0] <= yaw || yaw <= gWanwanEndYawByFacing[1]) {
+        isYawAtEnd = 1;
+        mRotation.mAngleY = gWanwanEndYawByFacing[mFacing];
     }
-    s16 v3 = mUnk_89c;
-    s16 v4 = mRotation.mAngleX;
-    s16 v5;
-    if ((s16) (v3 - v4) < 0) {
-        v5 = v4 - 0x200;
-        if ((s16) (v3 - v5) > 0) {
-            v5 = v3;
+    s16 targetPitch = mTargetPitch;
+    s16 pitch = mRotation.mAngleX;
+    s16 nextPitch;
+    if ((s16) (targetPitch - pitch) < 0) {
+        nextPitch = pitch - 0x200;
+        if ((s16) (targetPitch - nextPitch) > 0) {
+            nextPitch = targetPitch;
         }
     } else {
-        v5 = v4 + 0x200;
-        if ((s16) (v3 - v5) < 0) {
-            v5 = v3;
+        nextPitch = pitch + 0x200;
+        if ((s16) (targetPitch - nextPitch) < 0) {
+            nextPitch = targetPitch;
         }
     }
-    mRotation.mAngleX = v5;
-    return v1;
+    mRotation.mAngleX = nextPitch;
+    return isYawAtEnd;
 }
 
-void Wanwan::func_ov057_02175128() {
-    u32 v1 = GetPointValue(mUnk_874.x, mUnk_874.y) | 0x10;
-    SetPointValue(mUnk_874.x, mUnk_874.y, v1);
+void Wanwan::MarkHomePoint() {
+    u32 pointValue = GetPointValue(mHomePos.x, mHomePos.y) | 0x10;
+    SetPointValue(mHomePos.x, mHomePos.y, pointValue);
 }
 
 void Process::StartMovingAwayFromAnchor() {
     Wanwan *v1 = (Wanwan *) this;
-    s32 v2 = v1->mPos.x - v1->mUnk_884.x;
+    s32 v2 = v1->mPos.x - v1->mAnchorPos.x;
     if (v2 < 0) {
         v1->mFacing = 1;
     } else {
         v1->mFacing = 0;
     }
-    s32 v3 = data_ov057_021754f4[v1->mFacing];
+    s32 v3 = gWanwanAwayVelocityXByFacing[v1->mFacing];
     v1->mVelocity.x = v3;
     v1->mVelocity.y = 0x4000;
     v1->mVelocity.z = 0;
@@ -155,204 +155,204 @@ void Process::StartMovingAwayFromAnchor() {
     v1->SetCurrentFunc(func_ov057_021756b8_inline(), 0);
 }
 
-void Process::func_ov057_0217501c() {
-    Wanwan *v1 = (Wanwan *) this;
-    func_ov057_0217501c_inline1(v1);
+void Process::RequestEndUnlessFlying() {
+    Wanwan *wanwan = (Wanwan *) this;
+    func_ov057_0217501c_inline1(wanwan);
 }
 
-u16 Wanwan::func_ov057_02174f5c() {
-    s32 v1;
-    s32 v2;
-    u16 v3;
-    if (FindNearestSlotObject(&v1, &v2) == 0) {
-        v3 = 0;
+u16 Wanwan::ComputeAngleToNearestSlotObject() {
+    s32 horizontalDistance;
+    s32 verticalDistance;
+    u16 angle;
+    if (FindNearestSlotObject(&horizontalDistance, &verticalDistance) == 0) {
+        angle = 0;
     } else {
-        v3 = FX_Atan2Idx(v2 << 12, v1 << 12);
-        if (v3 > 0xc000) {
-            v3 = 0;
-        } else if (v3 > 0x8000) {
-            v3 = 0x8000;
+        angle = FX_Atan2Idx(verticalDistance << 12, horizontalDistance << 12);
+        if (angle > 0xc000) {
+            angle = 0;
+        } else if (angle > 0x8000) {
+            angle = 0x8000;
         }
-        if (v3 <= 0xe38) {
-            v3 = (v3 + (((AdvanceRandomAndSetCaller() & 0x7fff) << 1 >> 15) << 12));
-        } else if (v3 >= 0x71c8) {
-            v3 = (v3 - (((AdvanceRandomAndSetCaller() & 0x7fff) << 1 >> 15) << 12));
+        if (angle <= 0xe38) {
+            angle = (angle + (((AdvanceRandomAndSetCaller() & 0x7fff) << 1 >> 15) << 12));
+        } else if (angle >= 0x71c8) {
+            angle = (angle - (((AdvanceRandomAndSetCaller() & 0x7fff) << 1 >> 15) << 12));
         }
     }
-    return v3;
+    return angle;
 }
 
-void Wanwan::func_ov057_02174ebc() {
-    s32 v1 = (u16) -mRotation.mAngleX >> 4;
-    s32 v2 = (u16) mRotation.mAngleY >> 4;
-    s32 v3 = mUnk_898;
-    s32 v4 = MUL_FIXED12_ROUNDED(v3, data_02080304[v1 * 2 + 1]);
-    mCollider.mUnk_14.mOffsetX = MUL_FIXED12_ROUNDED(v4, data_02080304[v2 * 2]);
-    mCollider.mUnk_14.mOffsetY = MUL_FIXED12_ROUNDED(v3, data_02080304[v1 * 2]);
+void Wanwan::RefreshColliderOffset() {
+    s32 pitchIndex = (u16) -mRotation.mAngleX >> 4;
+    s32 yawIndex = (u16) mRotation.mAngleY >> 4;
+    s32 distance = mColliderDistance;
+    s32 horizontalReach = MUL_FIXED12_ROUNDED(distance, data_02080304[pitchIndex * 2 + 1]);
+    mCollider.mUnk_14.mOffsetX = MUL_FIXED12_ROUNDED(horizontalReach, data_02080304[yawIndex * 2]);
+    mCollider.mUnk_14.mOffsetY = MUL_FIXED12_ROUNDED(distance, data_02080304[pitchIndex * 2]);
 }
 
-BOOL Wanwan::func_ov057_02174e6c(Vector *a, BoundsRect *b) {
-    if (func_0200aed8(a, b, mContainingRectId) || func_ov000_0209ae88(a, b, mContainingRectId)) {
+BOOL Wanwan::IsOutOfBounds(Vector *point, BoundsRect *bounds) {
+    if (func_0200aed8(point, bounds, mContainingRectId) || func_ov000_0209ae88(point, bounds, mContainingRectId)) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL Wanwan::func_ov057_02174d58() {
+BOOL Wanwan::TryRequestEndIfAllOutOfBounds() {
     if ((data_02085abc & 2) != 0) {
         return FALSE;
     }
     if (func_ov000_020a6c9c(&mUnk_1d0) != 0) {
         return FALSE;
     }
-    BoundsRect v1;
-    v1.mUnk_00 = 0;
-    v1.mUnk_04 = 0;
-    v1.mUnk_08 = 0x20000;
-    v1.mUnk_0c = 0x20000;
-    if (func_ov057_02174e6c(&mPos, &v1) == 0) {
+    BoundsRect bounds;
+    bounds.mUnk_00 = 0;
+    bounds.mUnk_04 = 0;
+    bounds.mUnk_08 = 0x20000;
+    bounds.mUnk_0c = 0x20000;
+    if (IsOutOfBounds(&mPos, &bounds) == 0) {
         return FALSE;
     }
-    v1.mUnk_08 = 0x8000;
-    v1.mUnk_0c = 0x8000;
+    bounds.mUnk_08 = 0x8000;
+    bounds.mUnk_0c = 0x8000;
     s32 i = 0;
-    UnkStruct_021730d8 *v2 = mUnk_3f4.mUnk_18;
+    ChainLink *link = mChain.mLinks;
     for (; i < 7; i++) {
-        Vector v3;
-        Vector *v4 = &v2->mUnk_08;
-        v3.x = v4->x;
-        v3.y = v4->y;
-        v3.z = v4->z;
-        if (func_ov057_02174e6c(&v3, &v1) == 0) {
+        Vector linkCopy;
+        Vector *linkPos = &link->mPos;
+        linkCopy.x = linkPos->x;
+        linkCopy.y = linkPos->y;
+        linkCopy.z = linkPos->z;
+        if (IsOutOfBounds(&linkCopy, &bounds) == 0) {
             return FALSE;
         }
-        v2++;
+        link++;
     }
     RequestEnd();
     return TRUE;
 }
 
-BOOL Wanwan::func_ov057_021749fc(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        mUnk_3f4.mUnk_00 = func_ov057_021756d0_inline();
+BOOL Wanwan::AdvancePatrol(s32 argument) {
+    s8 currentStep = mCurrentFuncStep;
+    if (currentStep == 0) {
+        mCurrentFuncStep = currentStep + 1;
+        mChain.mHandlerFunc = GetHangFunc();
         mWanwanNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
-        mUnk_89c = 0;
-        mVelocity.x = data_ov057_02175504[mFacing];
+        mTargetPitch = 0;
+        mVelocity.x = gWanwanMaxVelocityXByFacing[mFacing];
         mVelocity.y = 0xa00;
         mVelocity.z = 0;
-        mTargetVelocity.x = data_ov057_02175504[mFacing];
+        mTargetVelocity.x = gWanwanMaxVelocityXByFacing[mFacing];
         mTargetVelocity.y = -0x8000;
         mTargetVelocity.z = 0;
         mVerticalAcceleration = -0x80;
-    } else if (v1 != -1) {
-        s32 v3 = mVelocity.x;
-        s32 v2 = mFacing;
-        v3 = v3 + data_ov057_021754fc[v2];
-        s32 v4 = data_ov057_02175504[v2];
-        if (v2 != 0) {
-            if (v3 < v4) {
-                v3 = v4;
+    } else if (currentStep != -1) {
+        s32 velocityHorizontal = mVelocity.x;
+        s32 facing = mFacing;
+        velocityHorizontal = velocityHorizontal + gWanwanAccelerationXByFacing[facing];
+        s32 maxVelocityHorizontal = gWanwanMaxVelocityXByFacing[facing];
+        if (facing != 0) {
+            if (velocityHorizontal < maxVelocityHorizontal) {
+                velocityHorizontal = maxVelocityHorizontal;
             }
         } else {
-            if (v3 > v4) {
-                v3 = v4;
+            if (velocityHorizontal > maxVelocityHorizontal) {
+                velocityHorizontal = maxVelocityHorizontal;
             }
         }
-        mVelocity.x = v3;
+        mVelocity.x = velocityHorizontal;
         AdvanceVelocityY();
         AdvancePosByVelocity();
-        s32 v5 = mPos.x - mUnk_884.x;
+        s32 distanceFromAnchor = mPos.x - mAnchorPos.x;
         if (mFacing != 0) {
-            if (v5 < -0x3c000) {
+            if (distanceFromAnchor < -0x3c000) {
                 mFacing = 0;
                 mPos.x = mPrevPos.x;
                 if (mVelocity.x < 0) {
                     mVelocity.x = -mVelocity.x;
                 }
-                mTargetVelocity.x = data_ov057_02175504[mFacing];
+                mTargetVelocity.x = gWanwanMaxVelocityXByFacing[mFacing];
                 mTargetVelocity.y = -0x8000;
                 mTargetVelocity.z = 0;
             }
-        } else if (v5 > 0x3c000) {
+        } else if (distanceFromAnchor > 0x3c000) {
             mFacing = 1;
             mPos.x = mPrevPos.x;
             if (mVelocity.x > 0) {
                 mVelocity.x = -mVelocity.x;
             }
-            mTargetVelocity.x = data_ov057_02175504[mFacing];
+            mTargetVelocity.x = gWanwanMaxVelocityXByFacing[mFacing];
             mTargetVelocity.y = -0x8000;
             mTargetVelocity.z = 0;
         }
-        s32 v6 = mUnk_894;
-        if (mPos.y < v6) {
-            mPos.y = v6;
+        s32 groundHeight = mGroundY;
+        if (mPos.y < groundHeight) {
+            mPos.y = groundHeight;
             StartSoundId(5, &mPos);
             if (mFacing != 0) {
-                if (mPos.x <= mUnk_874.x) {
-                    s32 v7 = func_ov057_02174f5c();
-                    if (mUnk_8a4 != 0 || v7 > 0x4000) {
-                        if (v7 < 0x5800) {
-                            v7 = 0x5800;
+                if (mPos.x <= mHomePos.x) {
+                    s32 angleWhenMovingLeft = ComputeAngleToNearestSlotObject();
+                    if (mHasChosenDirection != 0 || angleWhenMovingLeft > 0x4000) {
+                        if (angleWhenMovingLeft < 0x5800) {
+                            angleWhenMovingLeft = 0x5800;
                         }
-                        mUnk_89e = v7;
+                        mAngleToSlotObject = angleWhenMovingLeft;
                         SetCurrentFunc(func_ov057_021756d8_inline(), 0);
                     } else {
                         mFacing = 0;
                         if (mVelocity.x < 0) {
                             mVelocity.x = -mVelocity.x;
                         }
-                        mTargetVelocity.x = data_ov057_02175504[mFacing];
+                        mTargetVelocity.x = gWanwanMaxVelocityXByFacing[mFacing];
                         mTargetVelocity.y = -0x8000;
                         mTargetVelocity.z = 0;
                     }
-                    mUnk_8a4 = 1;
+                    mHasChosenDirection = 1;
                 } else {
                     mVelocity.y = 0xa00;
                 }
             } else {
-                if (mPos.x >= mUnk_874.x) {
-                    s32 v7 = func_ov057_02174f5c();
-                    if (mUnk_8a4 != 0 || v7 < 0x4000) {
-                        if (v7 > 0x2800) {
-                            v7 = 0x2800;
+                if (mPos.x >= mHomePos.x) {
+                    s32 angleWhenMovingRight = ComputeAngleToNearestSlotObject();
+                    if (mHasChosenDirection != 0 || angleWhenMovingRight < 0x4000) {
+                        if (angleWhenMovingRight > 0x2800) {
+                            angleWhenMovingRight = 0x2800;
                         }
-                        mUnk_89e = v7;
+                        mAngleToSlotObject = angleWhenMovingRight;
                         SetCurrentFunc(func_ov057_021756f8_inline(), 0);
                     } else {
                         mFacing = 1;
                         if (mVelocity.x > 0) {
                             mVelocity.x = -mVelocity.x;
                         }
-                        mTargetVelocity.x = data_ov057_02175504[mFacing];
+                        mTargetVelocity.x = gWanwanMaxVelocityXByFacing[mFacing];
                         mTargetVelocity.y = -0x8000;
                         mTargetVelocity.z = 0;
                     }
-                    mUnk_8a4 = 1;
+                    mHasChosenDirection = 1;
                 } else {
                     mVelocity.y = 0xa00;
                 }
             }
         }
-        func_ov057_02175158();
+        AdvanceRotationToFacing();
     }
     return TRUE;
 }
 
-BOOL Wanwan::func_ov057_021748b4(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+BOOL Wanwan::AdvanceFaceTarget(s32 argument) {
+    s8 currentStep = mCurrentFuncStep;
+    if (currentStep == 0) {
+        mCurrentFuncStep = currentStep + 1;
         mWanwanNsbmdAndNsbca.StartAnimation(0, 0, 0x1000, 0);
-        mUnk_8a5 = 2;
-        s32 v2 = mUnk_89e;
-        if (v2 < 0x4000) {
+        mLandingsRemaining = 2;
+        s32 angleToSlotObject = mAngleToSlotObject;
+        if (angleToSlotObject < 0x4000) {
             mFacing = 0;
-            mUnk_89c = -v2;
+            mTargetPitch = -angleToSlotObject;
         } else {
             mFacing = 1;
-            mUnk_89c = v2 + 0x8000;
+            mTargetPitch = angleToSlotObject + 0x8000;
         }
         mVelocity.x = 0;
         mVelocity.y = 0xa00;
@@ -361,20 +361,20 @@ BOOL Wanwan::func_ov057_021748b4(s32 a) {
         mTargetVelocity.y = -0x8000;
         mTargetVelocity.z = 0;
         mVerticalAcceleration = -0x80;
-    } else if (v1 != -1) {
-        BOOL v3 = func_ov057_02175158();
+    } else if (currentStep != -1) {
+        BOOL isYawAtEnd = AdvanceRotationToFacing();
         AdvanceVelocityY();
         AdvancePosByVelocity();
-        s32 v4 = mUnk_894;
-        if (mPos.y < v4) {
-            mPos.y = v4;
+        s32 groundHeight = mGroundY;
+        if (mPos.y < groundHeight) {
+            mPos.y = groundHeight;
             StartSoundId(5, &mPos);
-            if (v3 != 0) {
-                mUnk_8a5 = mUnk_8a5 - 1;
-                if (mUnk_8a5 != 0) {
+            if (isYawAtEnd != 0) {
+                mLandingsRemaining = mLandingsRemaining - 1;
+                if (mLandingsRemaining != 0) {
                     mVelocity.y = 0xa00;
                 } else {
-                    SetCurrentFunc(func_ov057_021756e0_inline(), 0);
+                    SetCurrentFunc(GetLungeFunc(), 0);
                 }
             } else {
                 mVelocity.y = 0xa00;
@@ -384,36 +384,36 @@ BOOL Wanwan::func_ov057_021748b4(s32 a) {
     return TRUE;
 }
 
-BOOL Wanwan::func_ov057_02174698(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    s32 b;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        mUnk_3f4.mUnk_00 = func_ov057_02175738_inline();
+BOOL Wanwan::AdvanceLunge(s32 argument) {
+    s8 currentStep = mCurrentFuncStep;
+    s32 distanceSquared;
+    if (currentStep == 0) {
+        mCurrentFuncStep = currentStep + 1;
+        mChain.mHandlerFunc = func_ov057_02175738_inline();
         mWanwanNsbmdAndNsbca.StartAnimation(1, 0, 0x800, 0);
-        s32 v2 = mUnk_89e >> 4;
-        s32 v3 = data_02080304[v2 * 2 + 1] << 3;
-        s32 v4 = data_02080304[v2 * 2] << 3;
-        mVelocity.x = v3;
-        mVelocity.y = v4;
+        s32 angleIndex = mAngleToSlotObject >> 4;
+        s32 lungeStepHorizontal = data_02080304[angleIndex * 2 + 1] << 3;
+        s32 lungeStepVertical = data_02080304[angleIndex * 2] << 3;
+        mVelocity.x = lungeStepHorizontal;
+        mVelocity.y = lungeStepVertical;
         mVelocity.z = 0;
-        mTargetVelocity.x = v3;
-        mTargetVelocity.y = v4;
+        mTargetVelocity.x = lungeStepHorizontal;
+        mTargetVelocity.y = lungeStepVertical;
         mTargetVelocity.z = 0;
-        mUnk_8a1 = 0;
-        mUnk_8a2 = 0;
-    } else if (v1 != -1) {
+        mLungeFrames = 0;
+        mHasReachedChainEnd = 0;
+    } else if (currentStep != -1) {
         AdvanceVelocityY();
         AdvancePosByVelocity();
-        if (mUnk_8a2 == 0) {
-            s32 v5 = mPos.x - mUnk_884.x;
-            s32 v6 = mPos.y - mUnk_884.y;
-            b = ((s64) v5 * v5 + 0x800 >> 12);
-            b += (s32) ((s64) v6 * (s64) v6 + 0x800 >> 12);
-            if (b > 0xe10000) {
+        if (mHasReachedChainEnd == 0) {
+            s32 horizontalGap = mPos.x - mAnchorPos.x;
+            s32 verticalGap = mPos.y - mAnchorPos.y;
+            distanceSquared = ((s64) horizontalGap * horizontalGap + 0x800 >> 12);
+            distanceSquared += (s32) ((s64) verticalGap * (s64) verticalGap + 0x800 >> 12);
+            if (distanceSquared > 0xe10000) {
                 StartSoundId(6, &mPos);
                 StartSoundId(5, &mPos);
-                mUnk_8a2 = 1;
+                mHasReachedChainEnd = 1;
                 mVelocity.x = 0;
                 mVelocity.y = 0;
                 mVelocity.z = 0;
@@ -421,114 +421,114 @@ BOOL Wanwan::func_ov057_02174698(s32 a) {
                 mTargetVelocity.y = 0;
                 mTargetVelocity.z = 0;
                 mVerticalAcceleration = 0;
-                Vector *v7 = &mPrevPos;
-                mPos.x = v7->x;
-                mPos.y = v7->y;
-                mPos.z = v7->z;
-                mUnk_3f4.func_ov057_021733c0();
+                Vector *prevPosPtr = &mPrevPos;
+                mPos.x = prevPosPtr->x;
+                mPos.y = prevPosPtr->y;
+                mPos.z = prevPosPtr->z;
+                mChain.StartWave();
             }
         }
-        func_ov057_02175158();
+        AdvanceRotationToFacing();
         if (mWanwanNsbmdAndNsbca.mUnk_90.func_0201fd1c(3) != 0 || mWanwanNsbmdAndNsbca.mUnk_90.func_0201fd1c(9) != 0) {
             StartSoundId(4, &mPos);
         }
-        mUnk_8a1 = mUnk_8a1 + 1;
-        if (mUnk_8a1 >= 0x80) {
-            mUnk_8a5 = 4;
-            SetCurrentFunc(func_ov057_021756f0_inline(), 0);
+        mLungeFrames = mLungeFrames + 1;
+        if (mLungeFrames >= 0x80) {
+            mLandingsRemaining = 4;
+            SetCurrentFunc(GetPatrolAfterLungeFunc(), 0);
         }
     }
     return 1;
 }
 
-BOOL Wanwan::func_ov057_0217430c(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        mUnk_3f4.mUnk_00 = func_ov057_021756d0_inline();
+BOOL Wanwan::AdvancePatrolAfterLunge(s32 argument) {
+    s8 currentStep = mCurrentFuncStep;
+    if (currentStep == 0) {
+        mCurrentFuncStep = currentStep + 1;
+        mChain.mHandlerFunc = GetHangFunc();
         mWanwanNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
-        mUnk_89c = 0;
-        mUnk_8a3 = 0;
+        mTargetPitch = 0;
+        mHasLandedOnce = 0;
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
-        mTargetVelocity.x = data_ov057_02175504[mFacing];
+        mTargetVelocity.x = gWanwanMaxVelocityXByFacing[mFacing];
         mTargetVelocity.y = -0x8000;
         mTargetVelocity.z = 0;
         mVerticalAcceleration = -0x300;
-    } else if (v1 != -1) {
-        s32 v3 = mVelocity.x;
-        s32 v2 = mFacing;
-        v3 = v3 + data_ov057_021754fc[v2];
-        s32 v4 = data_ov057_02175504[v2];
-        if (v2 != 0) {
-            if (v3 < v4) {
-                v3 = v4;
+    } else if (currentStep != -1) {
+        s32 velocityHorizontal = mVelocity.x;
+        s32 facing = mFacing;
+        velocityHorizontal = velocityHorizontal + gWanwanAccelerationXByFacing[facing];
+        s32 maxVelocityHorizontal = gWanwanMaxVelocityXByFacing[facing];
+        if (facing != 0) {
+            if (velocityHorizontal < maxVelocityHorizontal) {
+                velocityHorizontal = maxVelocityHorizontal;
             }
         } else {
-            if (v3 > v4) {
-                v3 = v4;
+            if (velocityHorizontal > maxVelocityHorizontal) {
+                velocityHorizontal = maxVelocityHorizontal;
             }
         }
-        mVelocity.x = v3;
+        mVelocity.x = velocityHorizontal;
         AdvanceVelocityY();
         AdvancePosByVelocity();
-        s32 v5 = mPos.x - mUnk_884.x;
+        s32 distanceFromAnchor = mPos.x - mAnchorPos.x;
         if (mFacing != 0) {
-            if (v5 < -0x3c000) {
+            if (distanceFromAnchor < -0x3c000) {
                 mFacing = 0;
                 mPos.x = mPrevPos.x;
                 if (mVelocity.x < 0) {
                     mVelocity.x = -mVelocity.x;
                 }
-                mTargetVelocity.x = data_ov057_02175504[mFacing];
+                mTargetVelocity.x = gWanwanMaxVelocityXByFacing[mFacing];
                 mTargetVelocity.y = -0x8000;
                 mTargetVelocity.z = 0;
             }
-        } else if (v5 > 0x3c000) {
+        } else if (distanceFromAnchor > 0x3c000) {
             mFacing = 1;
             mPos.x = mPrevPos.x;
             if (mVelocity.x > 0) {
                 mVelocity.x = -mVelocity.x;
             }
-            mTargetVelocity.x = data_ov057_02175504[mFacing];
+            mTargetVelocity.x = gWanwanMaxVelocityXByFacing[mFacing];
             mTargetVelocity.y = -0x8000;
             mTargetVelocity.z = 0;
         }
-        s32 v6 = mUnk_894;
-        if (mPos.y < v6) {
-            mPos.y = v6;
+        s32 groundHeight = mGroundY;
+        if (mPos.y < groundHeight) {
+            mPos.y = groundHeight;
             StartSoundId(5, &mPos);
-            if (mUnk_8a3 != 0) {
+            if (mHasLandedOnce != 0) {
                 if (mFacing != 0) {
-                    if (mPos.x <= mUnk_874.x - 0x8000) {
-                        s32 v7 = func_ov057_02174f5c();
-                        if (v7 <= 0x4000) {
+                    if (mPos.x <= mHomePos.x - 0x8000) {
+                        s32 angleWhenMovingLeft = ComputeAngleToNearestSlotObject();
+                        if (angleWhenMovingLeft <= 0x4000) {
                             mFacing = 0;
-                            mUnk_8a4 = 1;
+                            mHasChosenDirection = 1;
                             SetCurrentFunc(func_ov057_02175700_inline(), 0);
                         } else {
-                            if (v7 < 0x5800) {
-                                v7 = 0x5800;
+                            if (angleWhenMovingLeft < 0x5800) {
+                                angleWhenMovingLeft = 0x5800;
                             }
-                            mUnk_89e = v7;
-                            SetCurrentFunc(func_ov057_02175718_inline(), 0);
+                            mAngleToSlotObject = angleWhenMovingLeft;
+                            SetCurrentFunc(GetFaceTargetFunc(), 0);
                         }
                     } else {
                         mVelocity.y = 0x2000;
                     }
                 } else {
-                    if (mPos.x >= mUnk_874.x + 0x8000) {
-                        s32 v7 = func_ov057_02174f5c();
-                        if (v7 >= 0x4000) {
+                    if (mPos.x >= mHomePos.x + 0x8000) {
+                        s32 angleWhenMovingRight = ComputeAngleToNearestSlotObject();
+                        if (angleWhenMovingRight >= 0x4000) {
                             mFacing = 1;
-                            mUnk_8a4 = 1;
+                            mHasChosenDirection = 1;
                             SetCurrentFunc(func_ov057_02175748_inline(), 0);
                         } else {
-                            if (v7 > 0x2800) {
-                                v7 = 0x2800;
+                            if (angleWhenMovingRight > 0x2800) {
+                                angleWhenMovingRight = 0x2800;
                             }
-                            mUnk_89e = v7;
+                            mAngleToSlotObject = angleWhenMovingRight;
                             SetCurrentFunc(func_ov057_02175740_inline(), 0);
                         }
                     } else {
@@ -536,8 +536,8 @@ BOOL Wanwan::func_ov057_0217430c(s32 a) {
                     }
                 }
             } else {
-                mUnk_8a3 = 1;
-                if (mPos.x < mUnk_874.x) {
+                mHasLandedOnce = 1;
+                if (mPos.x < mHomePos.x) {
                     mFacing = 0;
                     if (mVelocity.x < 0) {
                         mVelocity.x = -mVelocity.x;
@@ -549,12 +549,12 @@ BOOL Wanwan::func_ov057_0217430c(s32 a) {
                     }
                 }
                 mVelocity.y = 0x2000;
-                mTargetVelocity.x = data_ov057_02175504[mFacing];
+                mTargetVelocity.x = gWanwanMaxVelocityXByFacing[mFacing];
                 mTargetVelocity.y = -0x8000;
                 mTargetVelocity.z = 0;
             }
         }
-        func_ov057_02175158();
+        AdvanceRotationToFacing();
     }
     return TRUE;
 }
@@ -563,22 +563,22 @@ BOOL Wanwan::func_ov057_02174224(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        func_ov057_02175128();
-        mUnk_3f4.func_ov057_02173248(&mPos);
+        MarkHomePoint();
+        mChain.StartFollowTrail(&mPos);
         mWanwanNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
-        mUnk_89c = 0;
+        mTargetPitch = 0;
         mVerticalAcceleration = -0x300;
     } else if (v1 != -1) {
         AdvanceVelocityY();
         AdvancePosByVelocity();
-        if (mVelocity.y < 0 && mPos.y < mUnk_894) {
-            mPos.y = mUnk_894;
+        if (mVelocity.y < 0 && mPos.y < mGroundY) {
+            mPos.y = mGroundY;
             mVelocity.y = 0x4000;
-            mUnk_894 = mUnk_894 + 0x20000;
+            mGroundY = mGroundY + 0x20000;
             StartSoundId(6, &mPos);
             StartSoundId(5, &mPos);
         }
-        func_ov057_02175158();
+        AdvanceRotationToFacing();
     }
     return TRUE;
 }
@@ -587,9 +587,9 @@ BOOL Wanwan::func_ov057_0217416c(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        func_ov057_02175128();
-        mPos.z = mUnk_874.z;
-        mUnk_3f4.func_ov057_02173200();
+        MarkHomePoint();
+        mPos.z = mHomePos.z;
+        mChain.StartFlyingApart();
         mAlwaysInView = 1;
         mCollider.RemoveFromColliderList();
         s32 v2 = (((mFacing ^ 1) * 2) - 1) << 12;
@@ -603,16 +603,16 @@ BOOL Wanwan::func_ov057_0217416c(s32 a) {
     } else if (v1 != -1) {
         AdvanceVelocityY();
         AdvancePosByVelocity();
-        func_ov057_02175158();
+        AdvanceRotationToFacing();
     }
     return TRUE;
 }
 
 s32 Wanwan::TryInitOnCreate() {
-    mUnk_874.x = mPos.x;
-    mUnk_874.y = mPos.y;
-    mUnk_874.z = mPos.z;
-    if ((GetPointValue(mUnk_874.x, mUnk_874.y) & 0x10) != 0) {
+    mHomePos.x = mPos.x;
+    mHomePos.y = mPos.y;
+    mHomePos.z = mPos.z;
+    if ((GetPointValue(mHomePos.x, mHomePos.y) & 0x10) != 0) {
         return FALSE;
     }
     if (func_v13(0x80, data_0208b720) == 0) {
@@ -629,29 +629,29 @@ s32 Wanwan::TryInitOnCreate() {
     mUnk_2c8 = 0;
     mRotation.mAngleX = 0;
     mRotation.mAngleY = 0;
-    mUnk_89c = 0;
-    s32 v1 = data_ov057_021754ec;
+    mTargetPitch = 0;
+    s32 v1 = gWanwanScale;
     mScale.x = v1;
     mScale.y = v1;
     mScale.z = v1;
-    mUnk_894 = mUnk_874.y + data_ov057_021754e0;
-    mUnk_884.x = mUnk_874.x;
-    mUnk_884.y = mUnk_874.y;
-    mUnk_884.z = mUnk_874.z;
-    mUnk_884.y = mUnk_884.y + data_ov057_021754f0;
-    mUnk_898 = data_ov057_021754dc;
-    mPos.y = mPos.y + data_ov057_021754d8;
-    mCollider.SetupCollider(this, &data_ov057_0217550c, 0);
+    mGroundY = mHomePos.y + gWanwanGroundOffsetY;
+    mAnchorPos.x = mHomePos.x;
+    mAnchorPos.y = mHomePos.y;
+    mAnchorPos.z = mHomePos.z;
+    mAnchorPos.y = mAnchorPos.y + gWanwanAnchorOffsetY;
+    mColliderDistance = gWanwanColliderDistance;
+    mPos.y = mPos.y + gWanwanStartOffsetY;
+    mCollider.SetupCollider(this, &gWanwanColliderParams, 0);
     mCollider.mUnk_aa = 1;
     mCollider.AddToColliderList();
     mFacing = func_ov000_0209acd4(this, &mPos);
-    mUnk_3f4.func_ov057_021734ec(&mUnk_884);
-    mUnk_8a6 = 0;
+    mChain.Init(&mAnchorPos);
+    mContactTimer = 0;
     mCurrentFunc = 0;
-    mUnk_8a5 = 0;
-    mUnk_8a3 = 0;
-    mUnk_8a4 = 0;
-    SetCurrentFunc(func_ov057_02175710_inline(), 0);
+    mLandingsRemaining = 0;
+    mHasLandedOnce = 0;
+    mHasChosenDirection = 0;
+    SetCurrentFunc(GetPatrolFunc(), 0);
     return TRUE;
 }
 
@@ -661,22 +661,22 @@ BOOL Wanwan::AdvanceNormalState() {
             return TRUE;
         }
     } else if (mCurrentFunc == &Wanwan::func_ov057_0217416c) {
-        if (func_ov057_02174d58() != 0) {
+        if (TryRequestEndIfAllOutOfBounds() != 0) {
             return TRUE;
         }
     }
     AdvanceCurrentFunc(0);
-    mUnk_3f4.func_ov057_02173490(&mPos);
-    func_ov057_02174ebc();
+    mChain.Update(&mPos);
+    RefreshColliderOffset();
     mWanwanNsbmdAndNsbca.mUnk_90.func_0201feb8();
-    if (mUnk_8a6 != 0) {
-        mUnk_8a6 = mUnk_8a6 - 1;
+    if (mContactTimer != 0) {
+        mContactTimer = mContactTimer - 1;
     }
     return TRUE;
 }
 
-static inline Unk02175764Fn func_ov057_02175710_inline() {
-    return &Wanwan::func_ov057_021749fc;
+static inline Unk02175764Fn GetPatrolFunc() {
+    return &Wanwan::AdvancePatrol;
 }
 
 static inline Unk02175764Fn func_ov057_021756b8_inline() {
@@ -684,15 +684,15 @@ static inline Unk02175764Fn func_ov057_021756b8_inline() {
 }
 
 static inline Unk02175764Fn func_ov057_02175700_inline() {
-    return &Wanwan::func_ov057_021749fc;
+    return &Wanwan::AdvancePatrol;
 }
 
 static inline Unk02175764Fn func_ov057_021756f8_inline() {
-    return &Wanwan::func_ov057_021748b4;
+    return &Wanwan::AdvanceFaceTarget;
 }
 
-static inline Unk02175764Fn func_ov057_021756f0_inline() {
-    return &Wanwan::func_ov057_0217430c;
+static inline Unk02175764Fn GetPatrolAfterLungeFunc() {
+    return &Wanwan::AdvancePatrolAfterLunge;
 }
 
 s32 Wanwan::DrawObject() {
@@ -702,12 +702,12 @@ s32 Wanwan::DrawObject() {
     func_020448b4(&data_0208b6e8, mRotation.mAngleX);
     mWanwanNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
     mWanwanNsbmdAndNsbca.DrawWithScale(&mDrawScale);
-    mUnk_3f4.func_ov057_021733f0();
+    mChain.DrawLinks();
     return TRUE;
 }
 
 void Wanwan::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    if (mUnk_8a6 != 0) {
+    if (mContactTimer != 0) {
         return;
     }
     SlotPlayer *v2 = (SlotPlayer *) b;
@@ -715,9 +715,9 @@ void Wanwan::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
         return;
     }
     if (GetBlueShellSlideKind(b) == 1) {
-        PlaneVector v3(data_ov057_021754e8[func_ov000_02098a10_inline2(&mPos, this)], 0x4000);
+        PlaneVector v3(gWanwanKnockBackXBySide[func_ov000_02098a10_inline2(&mPos, this)], 0x4000);
         v2->KnockBackOrNudgeLight(&v3);
-        mUnk_8a6 = 0x40;
+        mContactTimer = 0x40;
     } else {
         v2->TryTakeDamage(this, 0, 0x4000, 0);
     }
@@ -747,21 +747,21 @@ void Wanwan::ReactToPowerThreeContact() {
     SetCurrentFunc(func_ov057_02175730_inline(), 0);
 }
 
-UnkStruct_021730d8::~UnkStruct_021730d8() {}
+ChainLink::~ChainLink() {}
 
-ProcessKindRecord data_ov057_02175750 = {{func_ov057_021753f0, 0x2d, 0x3b}, LoadWanwanFiles};
-const s16 data_ov057_021754e8[2] = {0x4000, -0x4000};
-const s32 data_ov057_021754e0 = 0x8000;
-const s32 data_ov057_021754d8 = 0x8000;
-const s16 data_ov057_021754e4[2] = {0x4000, -0x4000};
-const s16 data_ov057_021754d4[2] = {0x200, -0x200};
-const s32 data_ov057_021754ec = 0x1000;
-const s32 data_ov057_021754f0 = 0x2000;
-const s32 data_ov057_021754dc = 0x10000;
-const s32 data_ov057_021754f4[2] = {0x4000, -0x4000};
-const s32 data_ov057_021754fc[2] = {0x20, -0x20};
-const s32 data_ov057_02175504[2] = {0x999, -0x999};
-const ColliderParams data_ov057_0217550c = {0, 0, 0xc000, 0xc000, 5, 0, 0x91, 0x400, 0, func_ov000_02098c78};
+ProcessKindRecord gWanwanRecord = {{CreateWanwan, 0x2d, 0x3b}, LoadWanwanFiles};
+const s16 gWanwanKnockBackXBySide[2] = {0x4000, -0x4000};
+const s32 gWanwanGroundOffsetY = 0x8000;
+const s32 gWanwanStartOffsetY = 0x8000;
+const s16 gWanwanEndYawByFacing[2] = {0x4000, -0x4000};
+const s16 gWanwanYawPerCallByFacing[2] = {0x200, -0x200};
+const s32 gWanwanScale = 0x1000;
+const s32 gWanwanAnchorOffsetY = 0x2000;
+const s32 gWanwanColliderDistance = 0x10000;
+const s32 gWanwanAwayVelocityXByFacing[2] = {0x4000, -0x4000};
+const s32 gWanwanAccelerationXByFacing[2] = {0x20, -0x20};
+const s32 gWanwanMaxVelocityXByFacing[2] = {0x999, -0x999};
+const ColliderParams gWanwanColliderParams = {0, 0, 0xc000, 0xc000, 5, 0, 0x91, 0x400, 0, func_ov000_02098c78};
 
 static inline Unk02175764Fn func_ov057_021756b0_inline() {
     return &Wanwan::func_ov057_0217416c;
@@ -782,10 +782,10 @@ static inline Unk02175764Fn func_ov057_02175728_inline() {
     return &Wanwan::func_ov057_0217416c;
 }
 
-static inline Unk02175764Fn func_ov057_021756e0_inline() {
-    return &Wanwan::func_ov057_02174698;
+static inline Unk02175764Fn GetLungeFunc() {
+    return &Wanwan::AdvanceLunge;
 }
 
 static inline Unk02173200Fn func_ov057_02175738_inline() {
-    return &WanwanChain::func_ov057_02173790;
+    return &WanwanChain::AdvanceStretchToAnchor;
 }

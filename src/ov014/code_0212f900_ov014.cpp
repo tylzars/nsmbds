@@ -1406,10 +1406,10 @@ s32 Kuribo::TryInitOnCreate() {
     mPos.x += 0x48000;
     mCollider.SetupCollider(this, &gKuriboColliderParams, 0);
     mCollider.mUnk_aa = 3;
-    mCollider.mUnk_8c = -0xc000;
-    mCollider.mUnk_90 = 0xc000;
-    mCollider.mUnk_94 = -0x30000;
-    mCollider.mUnk_98 = 0x30000;
+    mCollider.mFirstEdgeStartOffset = -0xc000;
+    mCollider.mSecondEdgeStartOffset = 0xc000;
+    mCollider.mFirstEdgeEndOffset = -0x30000;
+    mCollider.mSecondEdgeEndOffset = 0x30000;
     mCollider.mUnk_9c = 0;
     mPlayerIsGiant = 0xff;
     RefreshColliderBounds();

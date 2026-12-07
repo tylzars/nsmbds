@@ -63,7 +63,7 @@ void UnkStruct_021331e8::func_ov020_02132510(SlotPlayer *a, s32 b) {
     }
     func_02020454(b);
     s32 c = func_0202046c(b);
-    if (c >= func_ov052_02153a9c()) {
+    if (c >= GetGoalCount()) {
         RequestEnd();
     } else {
         if (mUnk_4c0 != 2 && mUnk_4c0 != 3) {

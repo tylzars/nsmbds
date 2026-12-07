@@ -222,9 +222,9 @@ s32 Pakkun::TryInitOnCreate() {
     mUnk_554.mHalfWidth = data_ov081_0217b698.mHalfWidth;
     mUnk_554.mHalfHeight = data_ov081_0217b698.mHalfHeight;
     mUnk_554.mCategory = data_ov081_0217b698.mCategory;
-    mUnk_554.mUnk_11 = data_ov081_0217b698.mUnk_11;
+    mUnk_554.mSecondCategory = data_ov081_0217b698.mSecondCategory;
     mUnk_554.mCategoryMask = data_ov081_0217b698.mCategoryMask;
-    mUnk_554.mUnk_14 = data_ov081_0217b698.mUnk_14;
+    mUnk_554.mSecondCategoryMask = data_ov081_0217b698.mSecondCategoryMask;
     mUnk_554.mUnk_16 = data_ov081_0217b698.mUnk_16;
     mUnk_554.mContactCallback = data_ov081_0217b698.mContactCallback;
     mCollider.SetupCollider(this, &mUnk_554, 0);

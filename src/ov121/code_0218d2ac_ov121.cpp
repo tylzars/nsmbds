@@ -159,7 +159,7 @@ BOOL func_ov121_0218d700(Collider *a, Collider *b) {
     }
     if (v1->mGroup == 2) {
         u8 v3 = v2->IsRightOfOther(v1);
-        if ((b->mUnk_14.mUnk_14 & 0x400) != 0 || v1->mKindNumber == 0xb9 || v1->mKindNumber == 0x67) {
+        if ((b->mUnk_14.mSecondCategoryMask & 0x400) != 0 || v1->mKindNumber == 0xb9 || v1->mKindNumber == 0x67) {
             if (v1->mKindNumber == 0xb9) {
                 v2->mFacing = v3 ^ 1;
                 s32 v4 = v2->mVelocity.x;

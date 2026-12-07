@@ -84,7 +84,7 @@ void WanwanAnchor::RequestEndWanwans() {
             if (wanwanProcess == 0) {
                 *idPtr = 0;
             } else {
-                wanwanProcess->func_ov057_0217501c();
+                wanwanProcess->RequestEndUnlessFlying();
                 *idPtr = 0;
             }
         }
@@ -268,5 +268,5 @@ s32 WanwanAnchor::Release() {
 }
 
 ProcessKindRecord gWanwanAnchorRecord = {{CreateWanwanAnchor, 0x2c, 0x3a}, LoadWPileNsbtxAndWanwanFiles};
-const s32 data_ov057_021754cc = 0x1000;
-const s32 data_ov057_021754d0 = 0;
+const s32 gChainLinkScale = 0x1000;
+const s32 gChainTrailOffsetY = 0;

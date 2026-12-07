@@ -314,7 +314,7 @@ BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
         mTargetVelocity.x = 0;
         mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
         mSlotContactBlockRemaining[mOwnerSlot] = 10;
-        mCollider.mUnk_14.mUnk_11 = 10;
+        mCollider.mUnk_14.mSecondCategory = 10;
         mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) ResolveSlidingContact;
         StartSoundId(0x70, &mPos);
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -322,7 +322,7 @@ BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
         mChainCount = 0;
         mSpeedPerCall = 0;
         mTargetVelocity.x = 0;
-        mCollider.mUnk_14.mUnk_11 = 0;
+        mCollider.mUnk_14.mSecondCategory = 0;
         mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) func_ov000_02098c78;
     } else {
         ApproachTargetVelocityX();
@@ -359,7 +359,7 @@ BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
 void Bombhei::StartBeingCarried() {
     mBombheiNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
     mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask | 0x100;
-    mCollider.mUnk_14.mUnk_11 = 10;
+    mCollider.mUnk_14.mSecondCategory = 10;
     mCollider.mUnk_14.mContactCallback = func_ov000_0209997c;
 }
 
@@ -371,7 +371,7 @@ void Bombhei::StopBeingCarried() {
 
 void Bombhei::StartBeingThrown() {
     ReactiveObject::StartBeingThrown();
-    mCollider.mUnk_14.mUnk_11 = 0;
+    mCollider.mUnk_14.mSecondCategory = 0;
     mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) ResolveMovingContact;
 }
 
@@ -481,9 +481,9 @@ BOOL Bombhei::AdvanceExplodeAndBreakTiles() {
             if (mColliderStartTimer != 0) {
                 return 1;
             }
-            mCollider.mUnk_14.mUnk_11 = 10;
+            mCollider.mUnk_14.mSecondCategory = 10;
             mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask | 0x1b3;
-            mCollider.mUnk_14.mUnk_14 = 0;
+            mCollider.mUnk_14.mSecondCategoryMask = 0;
             mCollider.mUnk_14.mOffsetX = 0;
             mCollider.mUnk_14.mOffsetY = 0;
             mCollider.mUnk_14.mHalfWidth = 0x12000;
@@ -860,7 +860,7 @@ void ResolveExplosionContact(Collider *ownCollider, Collider *otherCollider) {
     bomb->mOtherContactPoint.mX = otherPointPtr->mX;
     bomb->mOtherContactPoint.mY = otherPointPtr->mY;
     if (other->mGroup == 2) {
-        if ((otherCollider->mUnk_14.mUnk_14 & 0x400) == 0) {
+        if ((otherCollider->mUnk_14.mSecondCategoryMask & 0x400) == 0) {
             return;
         }
         if (bomb->mChainCount < other->mChainCount) {
@@ -911,7 +911,7 @@ void ResolveMovingContact(Collider *ownCollider, Collider *otherCollider) {
     bomb->mOtherContactPoint.mX = otherPointPtr->mX;
     bomb->mOtherContactPoint.mY = otherPointPtr->mY;
     if (other->mGroup == 2) {
-        if ((otherCollider->mUnk_14.mUnk_14 & 0x400) == 0) {
+        if ((otherCollider->mUnk_14.mSecondCategoryMask & 0x400) == 0) {
             u8 colliderBit = ownCollider->mUnk_a5 & 1;
             if (colliderBit == 0) {
                 return;
@@ -920,7 +920,7 @@ void ResolveMovingContact(Collider *ownCollider, Collider *otherCollider) {
             if (otherFlagBit != 0) {
                 return;
             }
-            if (otherCollider->mUnk_14.mUnk_11 != 0) {
+            if (otherCollider->mUnk_14.mSecondCategory != 0) {
                 return;
             }
             bomb->mFacing = side;
@@ -988,7 +988,7 @@ void ResolveSlidingContact(Collider *ownCollider, Collider *otherCollider) {
     bomb->mOtherContactPoint.mX = otherPointPtr->mX;
     bomb->mOtherContactPoint.mY = otherPointPtr->mY;
     if (other->mGroup == 2) {
-        if ((otherCollider->mUnk_14.mUnk_14 & 0x400) == 0) {
+        if ((otherCollider->mUnk_14.mSecondCategoryMask & 0x400) == 0) {
             u8 colliderBit = ownCollider->mUnk_a5 & 1;
             if (colliderBit == 0) {
                 return;
@@ -997,7 +997,7 @@ void ResolveSlidingContact(Collider *ownCollider, Collider *otherCollider) {
             if (otherFlagBit != 0) {
                 return;
             }
-            if (otherCollider->mUnk_14.mUnk_11 != 0) {
+            if (otherCollider->mUnk_14.mSecondCategory != 0) {
                 return;
             }
             bomb->mFacing = side;

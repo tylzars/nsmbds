@@ -770,7 +770,7 @@ BOOL KoopaJr::AdvanceIntro() {
             if (mModel.mUnk_90.func_0201fe34() != 0) {
                 mModel.StartAnimation(0, 0, 0x800, 0);
                 mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask | 0x80;
-                mCollider.mUnk_14.mUnk_14 = mCollider.mUnk_14.mUnk_14 | 2;
+                mCollider.mUnk_14.mSecondCategoryMask = mCollider.mUnk_14.mSecondCategoryMask | 2;
                 SetCurrentFunc(&data_ov028_021415b0);
                 func_ov010_0211f2ec(v2);
                 StartSeqRememberingId(0xf);
@@ -1410,7 +1410,7 @@ BOOL KoopaJr::AdvanceGuardEnd() {
 BOOL KoopaJr::AdvanceKnockedUp() {
     if (mCurrentFuncStep == 0) {
         mModel.StartAnimation(0xa, 0x40000000, 0x800, 0);
-        mCollider.mUnk_14.mUnk_14 = mCollider.mUnk_14.mUnk_14 & ~0x400;
+        mCollider.mUnk_14.mSecondCategoryMask = mCollider.mUnk_14.mSecondCategoryMask & ~0x400;
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mThrowEntryActive = 0;
         mVelocity.x = 0;
@@ -1456,7 +1456,7 @@ BOOL KoopaJr::AdvanceStunned() {
         }
         StartSoundIdUnlessRunning(0x38, &mPos);
         if (mStunTimer == 0) {
-            mCollider.mUnk_14.mUnk_14 = mCollider.mUnk_14.mUnk_14 | 0x400;
+            mCollider.mUnk_14.mSecondCategoryMask = mCollider.mUnk_14.mSecondCategoryMask | 0x400;
             s32 v1 = MUL_FIXED12_ROUNDED(mRotation.mAngleY, 0x800);
             mColliderOffsetX = MUL_FIXED12_ROUNDED(v1, mScale.y);
             mColliderOffsetY = MUL_FIXED12_ROUNDED(mScale.y, 0xd000);
@@ -1535,7 +1535,7 @@ BOOL KoopaJr::AdvanceHurtAfterStomp() {
                 SetCurrentFunc(&data_ov028_02141580);
             } else {
                 mRotation.mAngleX = 0;
-                mCollider.mUnk_14.mUnk_14 = mCollider.mUnk_14.mUnk_14 | 0x400;
+                mCollider.mUnk_14.mSecondCategoryMask = mCollider.mUnk_14.mSecondCategoryMask | 0x400;
                 mCollider.AddToColliderList();
                 SetCurrentFunc(&data_ov028_02141598);
             }
@@ -1556,7 +1556,7 @@ BOOL KoopaJr::AdvanceAnimationThenReady() {
         mModel.StartAnimation(0xb, 0x40000000, 0x800, 0);
         mVelocity.x = 0;
         mVelocity.y = 0;
-        mCollider.mUnk_14.mUnk_14 = mCollider.mUnk_14.mUnk_14 | 0x400;
+        mCollider.mUnk_14.mSecondCategoryMask = mCollider.mUnk_14.mSecondCategoryMask | 0x400;
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -1984,7 +1984,7 @@ s32 KoopaJr::TryInitOnCreate() {
     mSecondBoundsObjectId = 0;
     if (mScripted == 0) {
         mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask & ~0x80;
-        mCollider.mUnk_14.mUnk_14 = mCollider.mUnk_14.mUnk_14 & ~2;
+        mCollider.mUnk_14.mSecondCategoryMask = mCollider.mUnk_14.mSecondCategoryMask & ~2;
         SetCurrentFunc(&data_ov028_02141518);
     } else {
         mFlags = 0x80;

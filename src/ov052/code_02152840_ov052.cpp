@@ -22,23 +22,23 @@
 #include "code_02060d78.h"
 #include "code_02060f04.h"
 
-ProcessKind data_ov052_0215b5c0 = {func_ov052_02152bc8, 0xf, 0x16};
-u16 data_ov052_0215c880[2];
+ProcessKind gTwoPlayerCourseIntroScreenKind = {CreateTwoPlayerCourseIntroScreen, 0xf, 0x16};
+u16 gBackgroundPalette[2];
 
-void func_ov052_02152c7c(void) {
+void ReleaseAlternateFilesAndResetTempo(void) {
     func_ov000_020a2eec();
     func_0200dee0((u8 *) data_0208b168[13], 0);
     ReleaseAllSlotFiles(gAlternateFileSlots, 0x80);
     TrySetTempoRatio(0x100);
 }
 
-void func_ov052_02152bf0(void) {
+void ReleaseMainScreenOverlaysAndFiles(void) {
     ReleaseAllSlotFiles(data_02086a30, 0x80);
     UnloadArchiveSlot(0);
     UnloadArchiveSlot(7);
-    Unk02022cb4 *a = func_020232e8();
-    if (a != 0) {
-        FreeBlockIfNotNull(a);
+    Unk02022cb4 *block = func_020232e8();
+    if (block != 0) {
+        FreeBlockIfNotNull(block);
     }
     UnloadArchiveSlot(9);
     func_ov053_0215cc70();
@@ -50,15 +50,15 @@ void func_ov052_02152bf0(void) {
     SetFileLoadLevelToStreamed();
 }
 
-Process *func_ov052_02152bc8(void) {
-    return new UnkStruct_0215b5d0();
+Process *CreateTwoPlayerCourseIntroScreen(void) {
+    return new TwoPlayerCourseIntroScreen();
 }
 
-UnkStruct_0215b5d0::UnkStruct_0215b5d0() {}
+TwoPlayerCourseIntroScreen::TwoPlayerCourseIntroScreen() {}
 
-UnkStruct_0215b5d0::~UnkStruct_0215b5d0() {}
+TwoPlayerCourseIntroScreen::~TwoPlayerCourseIntroScreen() {}
 
-s32 UnkStruct_0215b5d0::TryInitOnCreate() {
+s32 TwoPlayerCourseIntroScreen::TryInitOnCreate() {
     GX_SetGraphicsMode(1, 5, 1);
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1000;
@@ -67,8 +67,8 @@ s32 UnkStruct_0215b5d0::TryInitOnCreate() {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 1;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
-    GX_LoadBGPltt(data_ov052_0215c880, 0, 2);
-    GXS_LoadBGPltt(data_ov052_0215c880, 0, 2);
+    GX_LoadBGPltt(gBackgroundPalette, 0, 2);
+    GXS_LoadBGPltt(gBackgroundPalette, 0, 2);
     data_02085e0c = 1;
     data_0208588c[0] = (Unk02003bf8E *) func_02009c64(0xc00a078e, 0);
     LoadCompressedFileInto(0xc009078d, OBJ_VRAM_PTR);
@@ -79,13 +79,13 @@ s32 UnkStruct_0215b5d0::TryInitOnCreate() {
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1000;
     data_02085a8c = 0x10;
     data_02088f48.mUnk_00.func_02007bfc();
-    mUnk_64 = 0;
+    mShownFrames = 0;
     data_02085c28 = 0x10;
     func_0200ee9c((void (*)(s32)) func_02018b40, 0, 10, 2);
     return 1;
 }
 
-s32 UnkStruct_0215b5d0::Release() {
+s32 TwoPlayerCourseIntroScreen::Release() {
     ReleaseAllSlotFiles(gAlternateFileSlots, 0x80);
     data_02088f48.mUnk_00.func_02007bfc();
     func_0200e7b8(0);
@@ -93,9 +93,9 @@ s32 UnkStruct_0215b5d0::Release() {
     return 1;
 }
 
-void UnkStruct_0215b5d0::NotifyEndRequested() {}
+void TwoPlayerCourseIntroScreen::NotifyEndRequested() {}
 
-s32 UnkStruct_0215b5d0::DrawObject() {
+s32 TwoPlayerCourseIntroScreen::DrawObject() {
     if (data_0208ae54[data_020887f0] == 0) {
         func_0200421c(0, &data_ov052_0215c3f8, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     } else {
@@ -105,11 +105,11 @@ s32 UnkStruct_0215b5d0::DrawObject() {
     return 1;
 }
 
-s32 UnkStruct_0215b5d0::AdvanceOnExecute() {
-    if (mUnk_64 < 0x70) {
-        mUnk_64++;
+s32 TwoPlayerCourseIntroScreen::AdvanceOnExecute() {
+    if (mShownFrames < 0x70) {
+        mShownFrames++;
     }
-    if (func_0200ee40(-1) != 0 && mUnk_64 >= 0x70) {
+    if (func_0200ee40(-1) != 0 && mShownFrames >= 0x70) {
         func_0200e7c4(0);
     }
     if (func_0200e7ac(0) != 0) {

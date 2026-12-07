@@ -189,7 +189,7 @@ BOOL UnkStruct_02177634::func_ov070_02176808(s32 a) {
         CreateEmitterAt(0x18, &mPos);
         CreateEmitterAt(0x19, &mPos);
         StartSoundId(0x69, &mPos);
-        mCollider.mUnk_14.mUnk_14 = 0;
+        mCollider.mUnk_14.mSecondCategoryMask = 0;
         mCollider.mUnk_14.mHalfWidth = 0x12000;
         mCollider.mUnk_14.mHalfHeight = 0x12000;
         mFlags = 0x67f0;

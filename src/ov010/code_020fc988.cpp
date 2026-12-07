@@ -9742,7 +9742,7 @@ BOOL SlotPlayer::func_ov010_021103b8(Unk02020608B *b) {
 
         case -1:
             mUnk_bc2 = 0x3c;
-            mCollider.mUnk_14.mUnk_14 &= ~2;
+            mCollider.mUnk_14.mSecondCategoryMask &= ~2;
             mUnk_77c &= ~2;
             mUnk_77c &= ~0x4000000;
             mUnk_780 &= ~0x400;
@@ -10350,7 +10350,7 @@ BOOL SlotPlayer::AdvanceSlip() {
                 s32 v15 = MUL_FIXED12_ROUNDED(v9->mUnk_0c, mPowerScale);
                 mUnk_814.mUnk_14.mHalfWidth = MUL_FIXED12_ROUNDED(v9->mUnk_08, mPowerScale);
                 mUnk_814.mUnk_14.mHalfHeight = v15;
-                mUnk_814.mUnk_14.mUnk_11 = 5;
+                mUnk_814.mUnk_14.mSecondCategory = 5;
                 func_ov010_020ff684();
                 if (func_ov010_0210efdc_inline1(mPower, 3)) {
                     ((Unk020a70a0 *) &mUnk_814)->func_ov000_020a70a0(0x6500000, mFacing, mOwnerSlot, 0);
@@ -11254,7 +11254,7 @@ BOOL SlotPlayer::func_ov010_0210d044() {
                 s32 v8 = mPowerScale;
                 mUnk_814.mUnk_14.mHalfWidth = MUL_FIXED12_ROUNDED(data_ov010_021227ac[2], v8);
                 mUnk_814.mUnk_14.mHalfHeight = MUL_FIXED12_ROUNDED(data_ov010_021227ac[3], v8);
-                mUnk_814.mUnk_14.mUnk_11 = 9;
+                mUnk_814.mUnk_14.mSecondCategory = 9;
                 mUnk_7bc = 0;
                 func_ov010_020ff638();
             }
@@ -13605,7 +13605,7 @@ void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
     ApproachTargetValueByFraction(&mUnk_744.y, v2.y, 0x100, 0x4000, 0x1000);
     ApproachTargetValueByFraction(&mUnk_744.z, v2.z, 0x100, 0x4000, 0x1000);
     if (mUnk_bc2 == 0) {
-        mCollider.mUnk_14.mUnk_14 |= 2;
+        mCollider.mUnk_14.mSecondCategoryMask |= 2;
     }
     if (mUnk_b8c != 0) {
         mUnk_288.mAttachFlags |= 2;
@@ -17375,10 +17375,10 @@ BOOL SlotPlayer::AdvanceSlotTimersAndBlink() {
     }
     func_ov011_0212b984();
     if (data_0208b350[mOwnerSlot] != 0) {
-        mCollider.mUnk_14.mUnk_11 = 2;
+        mCollider.mUnk_14.mSecondCategory = 2;
     }
     mUnk_7b9 = 0;
-    mCollider.mUnk_14.mUnk_11 = 0;
+    mCollider.mUnk_14.mSecondCategory = 0;
     if ((mUnk_77c & 8) != 0) {
         mUnk_7b5 = 0;
     } else if (func_ov010_020ff2d4_inline1(this)) {

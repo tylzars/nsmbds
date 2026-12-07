@@ -85,7 +85,7 @@ public:
     Process *GetParent();
     void RequestEnd();
     void func_ov010_020d823c(void *b);
-    void func_ov057_0217501c();
+    void RequestEndUnlessFlying();
     void StartMovingAwayFromAnchor();
     s32 AdvanceListMembership();
 

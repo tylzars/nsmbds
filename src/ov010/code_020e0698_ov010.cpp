@@ -374,7 +374,7 @@ void UnkStruct_02126428::ResolveContactWithPlayer(Collider *collider, ReactiveOb
 
 void UnkStruct_02126428::ReactToStomp() {
     mFlags = mFlags | 0xff0;
-    mCollider.mUnk_14.mUnk_14 = mCollider.mUnk_14.mUnk_14 & 0xfffffbfd;
+    mCollider.mUnk_14.mSecondCategoryMask = mCollider.mUnk_14.mSecondCategoryMask & 0xfffffbfd;
     mCollider.mUnk_14.mUnk_16 = mCollider.mUnk_14.mUnk_16 | 0x8000;
 }
 
@@ -598,7 +598,7 @@ BOOL UnkStruct_02126428::AdvanceRemoveAfterTimer() {
         mRotation.mAngleY = 0;
         mEndTimer = 30;
         mDefeated = 1;
-        mCollider.mUnk_14.mUnk_14 = 0;
+        mCollider.mUnk_14.mSecondCategoryMask = 0;
     } else if (mCurrentFuncStep != -1) {
         if (mEndTimer != 0) {
             mEndTimer = mEndTimer - 1;

@@ -60,7 +60,7 @@ UnkStruct_020137b8::~UnkStruct_020137b8() {
         }
         func_02009b64();
         if (func_020137b8_inline3(data_02085a84) && data_0208ae58 != 0) {
-            func_ov052_02152bf0();
+            ReleaseMainScreenOverlaysAndFiles();
             data_0208ae58 = 0;
         }
         data_02088f48.mUnk_00.mUnk_5bc[0] |= 2;

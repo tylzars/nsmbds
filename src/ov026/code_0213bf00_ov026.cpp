@@ -365,9 +365,9 @@ BOOL Hanabi::func_ov026_0213ca74() {
         }
         StartSoundId(0x41, &mPos);
         mUnk_4f1 = 0;
-        mCollider.mUnk_14.mUnk_11 = 10;
+        mCollider.mUnk_14.mSecondCategory = 10;
         mCollider.mUnk_14.mCategoryMask = 0x13;
-        mCollider.mUnk_14.mUnk_14 = 0;
+        mCollider.mUnk_14.mSecondCategoryMask = 0;
         mCollider.mUnk_14.mHalfWidth = 0x12000;
         mCollider.mUnk_14.mHalfHeight = 0x12000;
         mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) func_ov026_0213c030;
@@ -591,7 +591,7 @@ void func_ov026_0213c030(Collider *a, Collider *b) {
     v1->mOtherContactPoint.mX = v5->mX;
     v1->mOtherContactPoint.mY = v5->mY;
     if (v2->mGroup == 2) {
-        if ((b->mUnk_14.mUnk_14 & 0x400) == 0) {
+        if ((b->mUnk_14.mSecondCategoryMask & 0x400) == 0) {
             return;
         }
         v2->mContactSide = v3 ^ 1;

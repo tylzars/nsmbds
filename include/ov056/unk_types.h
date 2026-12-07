@@ -84,16 +84,16 @@ public:
     virtual ~BoomerangBros() {}
 };
 
-class UnkStruct_02173e1c;
+class SledgeBros;
 
-typedef BOOL (UnkStruct_02173e1c::*Unk02173e1cFn)();
+typedef BOOL (SledgeBros::*Unk02173e1cFn)();
 
 class Collider;
 
-class UnkStruct_02173e1c : public AnimatedModelObject {
+class SledgeBros : public AnimatedModelObject {
 public:
-    UnkStruct_02173e1c() {}
-    virtual ~UnkStruct_02173e1c() {}
+    SledgeBros() {}
+    virtual ~SledgeBros() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 TryCreateModelsOrLocateTex();
@@ -167,10 +167,10 @@ extern const ColliderParams gAllKindsColliderParams;
 extern Unk021726c0Fn gJumpAndThrowHammersFuncEntry;
 extern Unk021726c0Fn gMoveAndThrowBoomerangsFuncEntry;
 extern Unk021726c0Fn gJumpAndThrowKindThreeFuncEntry;
-extern Unk02173e1cFn data_ov056_0217595c;
-extern Unk02173e1cFn data_ov056_02175964;
-extern Unk02173e1cFn data_ov056_0217596c;
-extern Unk02173e1cFn data_ov056_02175974;
-extern Unk02173e1cFn data_ov056_0217597c;
-extern const ColliderParams data_ov056_021752f4;
-extern const ColliderParams data_ov056_02175310;
+extern Unk02173e1cFn gBackAndForthFuncEntry;
+extern Unk02173e1cFn gThrowThenJumpFuncEntry;
+extern Unk02173e1cFn gLandingAnimationFuncEntry;
+extern Unk02173e1cFn gSledgeBrosJumpFuncEntry;
+extern Unk02173e1cFn gAnimationThenJumpFuncEntry;
+extern const ColliderParams gMainColliderParams;
+extern const ColliderParams gSecondColliderParams;

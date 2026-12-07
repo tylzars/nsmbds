@@ -16,18 +16,18 @@
 
 inline Vector::Vector() {}
 
-Process *func_ov056_0217521c(void) {
-    return new UnkStruct_02173e1c;
+Process *CreateSledgeBros(void) {
+    return new SledgeBros;
 }
 
-BOOL func_ov056_021751d8(void) {
+BOOL LoadSledgeBrosFiles(void) {
     func_02009c64(0x522, 0);
     func_02009c64(0x521, 0);
     func_02009c64(0x589, 0);
     return TRUE;
 }
 
-BOOL UnkStruct_02173e1c::SetCurrentFunc(Unk02173e1cFn *newFuncEntry) {
+BOOL SledgeBros::SetCurrentFunc(Unk02173e1cFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -40,14 +40,14 @@ BOOL UnkStruct_02173e1c::SetCurrentFunc(Unk02173e1cFn *newFuncEntry) {
     return TRUE;
 }
 
-void UnkStruct_02173e1c::AdvanceCurrentFuncOrDefault() {
+void SledgeBros::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == 0) {
-        SetCurrentFunc(&data_ov056_0217595c);
+        SetCurrentFunc(&gBackAndForthFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
-void UnkStruct_02173e1c::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
+void SledgeBros::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     if (mBehaviorState == 2) {
         return;
     }
@@ -70,42 +70,42 @@ void UnkStruct_02173e1c::ResolveContactWithPlayer(Collider *a, ReactiveObject *b
     mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
 }
 
-void UnkStruct_02173e1c::ReactToStomp() {
+void SledgeBros::ReactToStomp() {
     mCollider.RemoveFromColliderList();
     mSecondCollider.RemoveFromColliderList();
 }
 
-void UnkStruct_02173e1c::ReactToEnemyContact() {
+void SledgeBros::ReactToEnemyContact() {
     mSecondCollider.RemoveFromColliderList();
     ReactiveObject::ReactToEnemyContact();
 }
 
-void UnkStruct_02173e1c::ReactToProjectile() {
+void SledgeBros::ReactToProjectile() {
     mSecondCollider.RemoveFromColliderList();
     ReactiveObject::ReactToProjectile();
 }
 
-void UnkStruct_02173e1c::ReactToPowerThreeContact() {
+void SledgeBros::ReactToPowerThreeContact() {
     mSecondCollider.RemoveFromColliderList();
     ReactiveObject::ReactToPowerThreeContact();
 }
 
-void UnkStruct_02173e1c::func_v48() {
+void SledgeBros::func_v48() {
     mSecondCollider.RemoveFromColliderList();
     ReactiveObject::func_v48();
 }
 
-void UnkStruct_02173e1c::ReactToGroundPoundDive() {
+void SledgeBros::ReactToGroundPoundDive() {
     mSecondCollider.RemoveFromColliderList();
     ReactiveObject::ReactToGroundPoundDive();
 }
 
-void UnkStruct_02173e1c::ReactToBlueShellSlide() {
+void SledgeBros::ReactToBlueShellSlide() {
     mSecondCollider.RemoveFromColliderList();
     ReactiveObject::ReactToBlueShellSlide();
 }
 
-void UnkStruct_02173e1c::CreateProjectile() {
+void SledgeBros::CreateProjectile() {
     Vector projectilePos(mProjectilePos);
     Vector projectileScale;
     projectileScale.x = 0x1000;
@@ -115,7 +115,7 @@ void UnkStruct_02173e1c::CreateProjectile() {
     StartSoundId(0x135, &mPos);
 }
 
-void UnkStruct_02173e1c::AdvanceRotationToFacing() {
+void SledgeBros::AdvanceRotationToFacing() {
     if (mIsRotatingToFacing == 0) {
         return;
     }
@@ -124,7 +124,7 @@ void UnkStruct_02173e1c::AdvanceRotationToFacing() {
     }
 }
 
-void UnkStruct_02173e1c::CaptureSlot(s32 a) {
+void SledgeBros::CaptureSlot(s32 a) {
     SlotPlayer *slotObject = GetObjectBySlot(a);
     if ((slotObject->mUnk_1d0.mContactFlags & 0x1f40) != 0 && slotObject->mContainingRectId == mContainingRectId) {
         mCapturedSlots[a] = a;
@@ -135,7 +135,7 @@ void UnkStruct_02173e1c::CaptureSlot(s32 a) {
     mCapturedSlots[a] = -1;
 }
 
-void UnkStruct_02173e1c::ClearCapturedSlots() {
+void SledgeBros::ClearCapturedSlots() {
     if (mCapturedSlots[0] >= 0) {
         (GetObjectBySlot(mCapturedSlots[0]))->func_ov011_0212bbcc();
         mCapturedSlots[0] = -1;
@@ -147,7 +147,7 @@ void UnkStruct_02173e1c::ClearCapturedSlots() {
     mCapturedSlots[1] = -1;
 }
 
-void UnkStruct_02173e1c::AdvanceThrow() {
+void SledgeBros::AdvanceThrow() {
     if (mIsThrowing == 0) {
         return;
     }
@@ -230,7 +230,7 @@ void UnkStruct_02173e1c::AdvanceThrow() {
     mModel.StartAnimation(0, 0, 0x1000, 0);
 }
 
-void UnkStruct_02173e1c::UpdateThrow() {
+void SledgeBros::UpdateThrow() {
     if (mFirstTimer == 0x7c || mFirstTimer == 0x34) {
         if (mIsRotatingToFacing == 0 && mIsThrowing == 0) {
             if (mModel.mUnk_a4 != 0) {
@@ -243,7 +243,7 @@ void UnkStruct_02173e1c::UpdateThrow() {
     AdvanceThrow();
 }
 
-BOOL UnkStruct_02173e1c::AdvanceBackAndForth() {
+BOOL SledgeBros::AdvanceBackAndForth() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
         mIsActionPending = 0;
@@ -271,10 +271,10 @@ BOOL UnkStruct_02173e1c::AdvanceBackAndForth() {
                     u8 randomBits = (AdvanceRandomAndSetCaller() & 0x7fff) * 4 >> 15;
                     if ((randomBits & 3) != 0) {
                         if (randomBits == 1) {
-                            SetCurrentFunc(&data_ov056_0217597c);
+                            SetCurrentFunc(&gAnimationThenJumpFuncEntry);
                             mJumpKind = 2;
                         } else {
-                            SetCurrentFunc(&data_ov056_02175964);
+                            SetCurrentFunc(&gThrowThenJumpFuncEntry);
                             mIsThrowing = 1;
                             mThrowStep = 1;
                             mJumpKind = 1;
@@ -325,7 +325,7 @@ BOOL UnkStruct_02173e1c::AdvanceBackAndForth() {
     return TRUE;
 }
 
-BOOL UnkStruct_02173e1c::AdvanceThrowThenJump() {
+BOOL SledgeBros::AdvanceThrowThenJump() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
         mVelocity.x = 0;
@@ -340,7 +340,7 @@ BOOL UnkStruct_02173e1c::AdvanceThrowThenJump() {
             mVelocity.y = 0;
         }
         if (mThrowStep >= 3) {
-            SetCurrentFunc(&data_ov056_02175974);
+            SetCurrentFunc(&gSledgeBrosJumpFuncEntry);
         }
         AdvanceRotationToFacing();
         mModel.mUnk_90.func_0201feb8();
@@ -348,7 +348,7 @@ BOOL UnkStruct_02173e1c::AdvanceThrowThenJump() {
     return TRUE;
 }
 
-BOOL UnkStruct_02173e1c::AdvanceAnimationThenJump() {
+BOOL SledgeBros::AdvanceAnimationThenJump() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
         mModel.StartAnimation(2, 0x40000000, 0x800, 0);
@@ -363,7 +363,7 @@ BOOL UnkStruct_02173e1c::AdvanceAnimationThenJump() {
             mVelocity.y = 0;
         }
         if (mModel.mUnk_90.func_0201fe34() != 0) {
-            SetCurrentFunc(&data_ov056_02175974);
+            SetCurrentFunc(&gSledgeBrosJumpFuncEntry);
         }
         AdvanceRotationToFacing();
         mModel.mUnk_90.func_0201feb8();
@@ -371,7 +371,7 @@ BOOL UnkStruct_02173e1c::AdvanceAnimationThenJump() {
     return TRUE;
 }
 
-BOOL UnkStruct_02173e1c::AdvanceJump() {
+BOOL SledgeBros::AdvanceJump() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
         mVelocity.x = 0;
@@ -411,13 +411,13 @@ BOOL UnkStruct_02173e1c::AdvanceJump() {
             CreateEmitterAt(0xa0, &mPos);
             if (mJumpKind == 2) {
                 mCaptureTimer = 0x2d;
-                SetCurrentFunc(&data_ov056_0217596c);
+                SetCurrentFunc(&gLandingAnimationFuncEntry);
                 StartShakeOnMatchingSlots(3, mContainingRectId);
                 StartSoundId(0x8a, &mPos);
                 CaptureSlot(GetCurrentSlotObject()->mOwnerSlot);
             } else {
                 mJumpKind = 0;
-                SetCurrentFunc(&data_ov056_0217595c);
+                SetCurrentFunc(&gBackAndForthFuncEntry);
             }
         }
         AdvanceRotationToFacing();
@@ -426,7 +426,7 @@ BOOL UnkStruct_02173e1c::AdvanceJump() {
     return TRUE;
 }
 
-BOOL UnkStruct_02173e1c::AdvanceLandingAnimation() {
+BOOL SledgeBros::AdvanceLandingAnimation() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
         mModel.StartAnimation(3, 0x40000000, 0x800, 0);
@@ -440,7 +440,7 @@ BOOL UnkStruct_02173e1c::AdvanceLandingAnimation() {
             mVelocity.y = 0;
         }
         if (mModel.mUnk_90.func_0201fe34() != 0) {
-            SetCurrentFunc(&data_ov056_0217595c);
+            SetCurrentFunc(&gBackAndForthFuncEntry);
             if (mModel.mUnk_a4 != 0) {
                 mModel.StartAnimation(0, 0, 0x1000, 0);
             }
@@ -452,7 +452,7 @@ BOOL UnkStruct_02173e1c::AdvanceLandingAnimation() {
     return TRUE;
 }
 
-s32 UnkStruct_02173e1c::TryCreateModelsOrLocateTex() {
+s32 SledgeBros::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x522);
     void *v2 = FindSlotFileData(0x521);
     if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
@@ -462,7 +462,7 @@ s32 UnkStruct_02173e1c::TryCreateModelsOrLocateTex() {
     return mProjectileModel.InitModelRenderObject(v3, 0, 0) != 0;
 }
 
-s32 UnkStruct_02173e1c::TryInitOnCreate() {
+s32 SledgeBros::TryInitOnCreate() {
     if (func_v13(0x80, data_0208b720) == 0) {
         return FALSE;
     }
@@ -477,8 +477,8 @@ s32 UnkStruct_02173e1c::TryInitOnCreate() {
     mTileBoundsRecord.mSecond = 0x8000;
     mTileBoundsRecord.mThird = 0;
     mUnk_1d0.SetBoundsFromObject(this, (TileBoundsRecord *) &mTileBoundsRecord, 0, 0, 0);
-    mCollider.SetupCollider(this, &data_ov056_021752f4, 0);
-    mSecondCollider.SetupCollider(this, &data_ov056_02175310, 0);
+    mCollider.SetupCollider(this, &gMainColliderParams, 0);
+    mSecondCollider.SetupCollider(this, &gSecondColliderParams, 0);
     mCollider.AddToColliderList();
     mSecondCollider.AddToColliderList();
     mColliderOffsetX = 0;
@@ -524,48 +524,48 @@ s32 UnkStruct_02173e1c::TryInitOnCreate() {
     mIsActionPending = 0;
     mScoreKind = 1;
     mModel.StartAnimation(0, 0, 0x1000, 0);
-    SetCurrentFunc(&data_ov056_0217595c);
+    SetCurrentFunc(&gBackAndForthFuncEntry);
     return TRUE;
 }
 
-Unk02173e1cFn data_ov056_02175964;
-Unk02173e1cFn data_ov056_0217595c;
-Unk02173e1cFn data_ov056_0217596c;
-Unk02173e1cFn data_ov056_0217597c;
-Unk02173e1cFn data_ov056_02175974;
+Unk02173e1cFn gThrowThenJumpFuncEntry;
+Unk02173e1cFn gBackAndForthFuncEntry;
+Unk02173e1cFn gLandingAnimationFuncEntry;
+Unk02173e1cFn gAnimationThenJumpFuncEntry;
+Unk02173e1cFn gSledgeBrosJumpFuncEntry;
 
-static inline Unk02173e1cFn func_ov056_021743f4_inline() {
-    return &UnkStruct_02173e1c::AdvanceLandingAnimation;
+static inline Unk02173e1cFn GetLandingAnimationFunc() {
+    return &SledgeBros::AdvanceLandingAnimation;
 }
 
-static inline Unk02173e1cFn func_ov056_02174804_inline() {
-    return &UnkStruct_02173e1c::AdvanceBackAndForth;
+static inline Unk02173e1cFn GetBackAndForthFunc() {
+    return &SledgeBros::AdvanceBackAndForth;
 }
 
-static inline Unk02173e1cFn func_ov056_02174758_inline() {
-    return &UnkStruct_02173e1c::AdvanceThrowThenJump;
+static inline Unk02173e1cFn GetThrowThenJumpFunc() {
+    return &SledgeBros::AdvanceThrowThenJump;
 }
 
-static inline Unk02173e1cFn func_ov056_02174684_inline() {
-    return &UnkStruct_02173e1c::AdvanceAnimationThenJump;
+static inline Unk02173e1cFn GetAnimationThenJumpFunc() {
+    return &SledgeBros::AdvanceAnimationThenJump;
 }
 
-static inline Unk02173e1cFn func_ov056_021744ec_inline() {
-    return &UnkStruct_02173e1c::AdvanceJump;
+static inline Unk02173e1cFn GetJumpFunc() {
+    return &SledgeBros::AdvanceJump;
 }
 
 struct Init {
     Init() {
-        data_ov056_0217595c = func_ov056_02174804_inline();
-        data_ov056_02175964 = func_ov056_02174758_inline();
-        data_ov056_0217597c = func_ov056_02174684_inline();
-        data_ov056_02175974 = func_ov056_021744ec_inline();
-        data_ov056_0217596c = func_ov056_021743f4_inline();
+        gBackAndForthFuncEntry = GetBackAndForthFunc();
+        gThrowThenJumpFuncEntry = GetThrowThenJumpFunc();
+        gAnimationThenJumpFuncEntry = GetAnimationThenJumpFunc();
+        gSledgeBrosJumpFuncEntry = GetJumpFunc();
+        gLandingAnimationFuncEntry = GetLandingAnimationFunc();
     }
 };
 static Init sInit;
 
-BOOL UnkStruct_02173e1c::AdvanceNormalState() {
+BOOL SledgeBros::AdvanceNormalState() {
     mColliderOffsetX = mColliderNodePos.x - mPos.x;
     mColliderOffsetY = mColliderNodePos.y - mPos.y;
     mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
@@ -586,7 +586,7 @@ BOOL UnkStruct_02173e1c::AdvanceNormalState() {
     return TRUE;
 }
 
-void UnkStruct_02173e1c::RefreshNodePositionsAfterDraw() {
+void SledgeBros::RefreshNodePositionsAfterDraw() {
     mModel.TryGetNodePosition(5, &mColliderNodePos);
     if (mFacing != 0) {
         mModel.TryGetNodePosition(4, &mThrowNodePos);
@@ -608,7 +608,7 @@ void UnkStruct_02173e1c::RefreshNodePositionsAfterDraw() {
     mProjectileModel.DrawWithScale(&mProjectileScale);
 }
 
-s32 UnkStruct_02173e1c::Release() {
+s32 SledgeBros::Release() {
     if (mCaptureTimer != 0) {
         ClearCapturedSlots();
     }
@@ -616,6 +616,6 @@ s32 UnkStruct_02173e1c::Release() {
     return TRUE;
 }
 
-const ColliderParams data_ov056_02175310 = {0, 0x8000, 0xc000, 0x8000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
-const ColliderParams data_ov056_021752f4 = {0, 0x14000, 0x8000, 0x4000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
-ProcessKindRecord data_ov056_02175818 = {{func_ov056_0217521c, 0x46, 0x52}, func_ov056_021751d8};
+const ColliderParams gSecondColliderParams = {0, 0x8000, 0xc000, 0x8000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
+const ColliderParams gMainColliderParams = {0, 0x14000, 0x8000, 0x4000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
+ProcessKindRecord gSledgeBrosRecord = {{CreateSledgeBros, 0x46, 0x52}, LoadSledgeBrosFiles};

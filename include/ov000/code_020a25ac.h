@@ -13,7 +13,7 @@ void UpdateTransientPool(void);
 BOOL UpdateFrameCycles(void);
 void UpdateZoom(void);
 void UpdateShakes(void);
-u8 func_ov052_02153a9c(void);
+u8 GetGoalCount(void);
 class TileMapView;
 struct Unk02015258;
 Unk02015258 *func_ov000_020a163c(s32 a, s32 b, void *c);

@@ -214,11 +214,11 @@ BOOL VPakkun::func_ov032_021430d8(s32 a) {
         mTargetVelocity.x = 0;
         mTargetVelocity.y = 0;
         mTargetVelocity.z = 0;
-        mCollider.mUnk_14.mUnk_14 = mCollider.mUnk_14.mUnk_14 & ~2;
+        mCollider.mUnk_14.mSecondCategoryMask = mCollider.mUnk_14.mSecondCategoryMask & ~2;
         mCollider.mUnk_14.mContactCallback = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep == -1) {
-        mCollider.mUnk_14.mUnk_14 = mCollider.mUnk_14.mUnk_14 | 2;
+        mCollider.mUnk_14.mSecondCategoryMask = mCollider.mUnk_14.mSecondCategoryMask | 2;
         mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) func_ov000_02098c78;
     } else {
         PlaneVector v1;

@@ -32,9 +32,9 @@ void Collider::SetupCollider(UnkStruct_020a0edc *b, const ColliderParams *c, u8 
     mUnk_14.mHalfWidth = c->mHalfWidth;
     mUnk_14.mHalfHeight = c->mHalfHeight;
     mUnk_14.mCategory = c->mCategory;
-    mUnk_14.mUnk_11 = c->mUnk_11;
+    mUnk_14.mSecondCategory = c->mSecondCategory;
     mUnk_14.mCategoryMask = c->mCategoryMask;
-    mUnk_14.mUnk_14 = c->mUnk_14;
+    mUnk_14.mSecondCategoryMask = c->mSecondCategoryMask;
     mUnk_14.mUnk_16 = c->mUnk_16;
     mUnk_14.mContactCallback = c->mContactCallback;
     mUnk_a4 = d;
@@ -108,7 +108,7 @@ u16 Collider::func_ov000_020a44b0(s32 b) {
         u16 f;
         d = mUnk_14.mCategory;
         f = 1 << d;
-        e = mUnk_14.mUnk_11;
+        e = mUnk_14.mSecondCategory;
         g = mUnk_14.mCategoryMask;
         h = 1 << e;
         if (c != 0) {
@@ -122,7 +122,7 @@ u16 Collider::func_ov000_020a44b0(s32 b) {
                             d = k->mCategory;
                             i = 1 << d;
                             n = k->mCategoryMask;
-                            m = *(volatile u16 *) &k->mUnk_14;
+                            m = *(volatile u16 *) &k->mSecondCategoryMask;
                             m = (u16) m;
                             j = m;
                             if ((g & i) != 0) {
@@ -249,10 +249,10 @@ BOOL func_ov000_020a40a4(Collider *a, Collider *b) {
     s32 k = f->mOffsetY + d->mPos.y;
     s32 l = h - e->mHalfWidth;
     s32 m = h + e->mHalfWidth;
-    s32 o = j + a->mUnk_8c;
-    s32 q = j + a->mUnk_90;
-    s32 n = j + a->mUnk_94;
-    s32 r = j + a->mUnk_98;
+    s32 o = j + a->mFirstEdgeStartOffset;
+    s32 q = j + a->mSecondEdgeStartOffset;
+    s32 n = j + a->mFirstEdgeEndOffset;
+    s32 r = j + a->mSecondEdgeEndOffset;
     s32 s = g - f->mHalfWidth;
     s32 t = g + f->mHalfWidth;
     s32 u = k + f->mHalfHeight;
@@ -331,10 +331,10 @@ BOOL func_ov000_020a3e04(Collider *a, Collider *b) {
     }
     s32 j = e->mOffsetX + c->mPos.x;
     s32 k = f->mOffsetX + d->mPos.x;
-    s32 o = j + a->mUnk_8c;
-    s32 q = j + a->mUnk_90;
-    s32 n = j + a->mUnk_94;
-    s32 r = j + a->mUnk_98;
+    s32 o = j + a->mFirstEdgeStartOffset;
+    s32 q = j + a->mSecondEdgeStartOffset;
+    s32 n = j + a->mFirstEdgeEndOffset;
+    s32 r = j + a->mSecondEdgeEndOffset;
     s32 m = g + e->mHalfHeight;
     s32 p = g - e->mHalfHeight;
     s32 t = k - f->mHalfWidth;

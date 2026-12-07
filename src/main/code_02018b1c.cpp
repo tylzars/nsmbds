@@ -522,9 +522,9 @@ BOOL UnkStruct_02018b68::TryReadPaletteBase(u32 *a, u32 b) {
 const u32 data_02026ae4[5] = {2, 1, 4, 6, 3};
 
 void func_02018b40(void) {
-    TryLoadArchiveSlotNegativeAlignment(data_02026ae4[func_ov052_02153a80()], 0);
+    TryLoadArchiveSlotNegativeAlignment(data_02026ae4[GetEntryArchiveIndex()], 0);
 }
 
 void func_02018b1c(void) {
-    UnloadArchiveSlot(data_02026ae4[func_ov052_02153a80()]);
+    UnloadArchiveSlot(data_02026ae4[GetEntryArchiveIndex()]);
 }

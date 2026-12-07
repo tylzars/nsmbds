@@ -961,7 +961,7 @@
   copied into the member, in a branch without calls; 16 bytes too many per set -> an inline setter instead of `v =
   T(...)` (AdvanceFourthKind).
 - Several 16-byte frame slots that nothing writes -> each pair of sums is a vector built in its own inner scope and
-  passed by const reference to an inline, which reads both values (func_ov057_02173248, func_ov057_021735a0).
+  passed by const reference to an inline, which reads both values (StartFollowTrail, AdvanceFollowTrail).
 - A vector member set from three values with no frame slot -> an inline setter (x, y, z), not `m = T(a, b, c)`, which
   leaves a slot, and not three locals, which change the order of the loads (SlotPlayer::func_v42,
   func_ov010_020fcacc, func_ov010_020fe118, Sanbo::func_v23).

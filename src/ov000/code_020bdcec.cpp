@@ -243,7 +243,7 @@ void SubScreenPanel::RefreshSlotPanel(s32 b) {
         v1 = gWinsBySlot[b];
         v2 = gWinsBySlot[b ^ 1];
         if (v1 != mUnk_ae[b] || v2 != mUnk_ae[b ^ 1]) {
-            v4 = func_ov052_02153a64();
+            v4 = GetGoalWinCount();
             if (v1 == v4 || v2 == v4) {
                 mButtonState[b] = 7;
                 mButtonOffset[1].mUnk_08H[b] = 300;
@@ -733,7 +733,7 @@ void func_ov000_020bf150(s32 a) {
     if ((s32) func_0202046c(a) == (s32) func_0202046c(i)) {
         v4 = data_ov000_020c2dd4;
     } else if ((s32) func_0202046c(a) > (s32) func_0202046c(i)) {
-        switch (func_ov052_02153a9c()) {
+        switch (GetGoalCount()) {
             case 3:
                 v4 = data_ov000_020c2e08;
                 if (v2 >= 2) {
@@ -765,7 +765,7 @@ void func_ov000_020bf150(s32 a) {
         }
 
     } else {
-        switch (func_ov052_02153a9c()) {
+        switch (GetGoalCount()) {
             case 3:
                 v4 = data_ov000_020c2e38;
                 if (v2 >= 2) {
@@ -804,7 +804,7 @@ void func_ov000_020bf150(s32 a) {
     }
 
     if (i == 5) {
-        if (data_02085a08 != 0 || func_ov052_02153a80() == 4) {
+        if (data_02085a08 != 0 || GetEntryArchiveIndex() == 4) {
             i = 4;
         }
     }

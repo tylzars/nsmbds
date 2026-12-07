@@ -45,7 +45,7 @@ extern u8 data_ov005_020ccd40[];
 extern u8 data_ov008_020e9b88[];
 extern u8 gCourseIntroScreenKind[];
 extern u8 data_ov004_020cccc0[];
-extern u8 data_ov052_0215b5c0[];
+extern u8 gTwoPlayerCourseIntroScreenKind[];
 extern u8 data_ov006_020cc5e0[];
 extern u8 data_ov007_020cc620[];
 extern u8 gRoundBannerRecord[];
@@ -75,7 +75,7 @@ extern u8 data_ov071_02179378[];
 extern u8 data_ov071_02179384[];
 extern u8 data_ov019_02137458[];
 extern u8 gWanwanAnchorRecord[];
-extern u8 data_ov057_02175750[];
+extern u8 gWanwanRecord[];
 extern u8 data_ov023_0213ed38[];
 extern u8 data_ov100_0218978c[];
 extern u8 data_ov100_02189780[];
@@ -100,7 +100,7 @@ extern u8 gCoinRecord[];
 extern u8 gStarCoinRecord[];
 extern u8 gThrowingBrosRecord[];
 extern u8 gHammerBrosRecord[];
-extern u8 data_ov056_02175818[];
+extern u8 gSledgeBrosRecord[];
 extern u8 gFallingBlockRecord[];
 extern u8 gFallingPlatformRecord[];
 extern u8 data_ov034_02145388[];
@@ -435,7 +435,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov008_020e9b88,
                             gCourseIntroScreenKind,
                             data_ov004_020cccc0,
-                            data_ov052_0215b5c0,
+                            gTwoPlayerCourseIntroScreenKind,
                             data_ov006_020cc5e0,
                             data_ov007_020cc620,
                             gRoundBannerRecord,
@@ -465,7 +465,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov071_02179384,
                             data_ov019_02137458,
                             gWanwanAnchorRecord,
-                            data_ov057_02175750,
+                            gWanwanRecord,
                             data_ov023_0213ed38,
                             data_ov100_0218978c,
                             data_ov100_02189780,
@@ -490,7 +490,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             gStarCoinRecord,
                             gThrowingBrosRecord,
                             gHammerBrosRecord,
-                            data_ov056_02175818,
+                            gSledgeBrosRecord,
                             gFallingBlockRecord,
                             gFallingPlatformRecord,
                             data_ov034_02145388,

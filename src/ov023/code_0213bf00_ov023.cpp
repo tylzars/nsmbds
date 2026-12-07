@@ -529,7 +529,7 @@ void func_ov023_0213c1bc(Collider *a, Collider *b) {
     SlotPlayer *d = (SlotPlayer *) b->mOwner;
     a->mUnk_a6 |= 2;
     if (d->mGroup == 0) {
-        if (b->mUnk_14.mUnk_11 != 1) {
+        if (b->mUnk_14.mSecondCategory != 1) {
             return;
         }
         c->func_ov023_0213c188(a);
@@ -580,7 +580,7 @@ void func_ov023_0213c1bc(Collider *a, Collider *b) {
         }
         ((ReactiveObject *) d)->func_v25(c, 0, 0x4000, 0);
     } else if (d->mGroup == 2) {
-        if (b->mUnk_14.mUnk_11 == 10) {
+        if (b->mUnk_14.mSecondCategory == 10) {
             c->func_ov023_0213c188(a);
             return;
         }

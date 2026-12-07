@@ -562,7 +562,7 @@ void ReactiveObject::StartBeingCarried() {
     mCollider.mUnk_a4 = data_ov000_020c4ec0[mDepthIndex];
     mUnk_1d0.mDepthFilter = data_ov000_020c4ec0[mDepthIndex];
     mCollider.mUnk_14.mCategoryMask |= 0x100;
-    mCollider.mUnk_14.mUnk_11 = 10;
+    mCollider.mUnk_14.mSecondCategory = 10;
     mCollider.mUnk_14.mContactCallback = func_ov000_0209997c;
 }
 
@@ -572,7 +572,7 @@ void ReactiveObject::StopBeingCarried() {
     }
     TryUnlinkObject(GetObjectBySlot(mOwnerSlot), this);
     mCollider.mUnk_14.mCategoryMask &= ~0x100;
-    mCollider.mUnk_14.mUnk_11 = 0;
+    mCollider.mUnk_14.mSecondCategory = 0;
     mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) func_ov000_02098c78;
     mOwnerSlot = -1;
     mUnk_288.SetLine(NULL);
@@ -710,14 +710,14 @@ void ReactiveObject::StartBeingThrown() {
     mSlotContactBlockRemaining[mOwnerSlot] = 12;
     mCollider.mUnk_14.mCategoryMask |= 0x140;
     if (mUnk_3c2 != 0) {
-        mCollider.mUnk_14.mUnk_11 = 10;
+        mCollider.mUnk_14.mSecondCategory = 10;
         mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) func_ov000_02099b6c;
     }
 }
 
 void ReactiveObject::StopBeingThrown() {
     mCollider.mUnk_14.mCategoryMask &= ~0x140;
-    mCollider.mUnk_14.mUnk_11 = 0;
+    mCollider.mUnk_14.mSecondCategory = 0;
     mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) func_ov000_02098c78;
     mSpeedPerCall = 0;
     mTargetVelocity.x = 0;
@@ -890,7 +890,7 @@ void ReactiveObject::StartSlide() {
         mSlotContactBlockRemaining[mOwnerSlot] = 16;
     }
     mCollider.mUnk_14.mCategoryMask |= 0x140;
-    mCollider.mUnk_14.mUnk_11 = 10;
+    mCollider.mUnk_14.mSecondCategory = 10;
     mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) func_ov000_02099b6c;
     mSpeedPerCall = 0x100;
     mVerticalAcceleration = -0x300;
@@ -906,7 +906,7 @@ void ReactiveObject::StopSlide() {
         mChainCount = 0;
     }
     mCollider.mUnk_14.mCategoryMask &= ~0x140;
-    mCollider.mUnk_14.mUnk_11 = 0;
+    mCollider.mUnk_14.mSecondCategory = 0;
     mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) func_ov000_02098c78;
     mIsLimitedSlide = 0;
     mSpeedPerCall = 0;
@@ -1954,7 +1954,7 @@ void ReactiveObject::StartDefeatedFlightWithSound(s32 a, s32 b, s32 c) {
 }
 
 BOOL ReactiveObject::func_v34() {
-    mCollider.mUnk_14.mUnk_11 = 10;
+    mCollider.mUnk_14.mSecondCategory = 10;
     mCollider.mUnk_14.mCategoryMask = 0x113;
     return FALSE;
 }
@@ -3310,7 +3310,7 @@ void func_ov000_02099b6c(Collider *a, Collider *b) {
     r->mOtherContactPoint.mX = p1->mX;
     r->mOtherContactPoint.mY = p1->mY;
     if (s->mGroup == 2) {
-        if ((b->mUnk_14.mUnk_14 & 0x400) == 0) {
+        if ((b->mUnk_14.mSecondCategoryMask & 0x400) == 0) {
             if ((u16) (a->mUnk_a2 & 0xfffe) != 0) {
                 return;
             }
@@ -3320,7 +3320,7 @@ void func_ov000_02099b6c(Collider *a, Collider *b) {
             if ((u16) (b->mUnk_14.mUnk_16 & 0x8000) != 0) {
                 return;
             }
-            if (b->mUnk_14.mUnk_11 != 0) {
+            if (b->mUnk_14.mSecondCategory != 0) {
                 return;
             }
             i = r->mOwnerSlot;
@@ -3444,7 +3444,7 @@ void func_ov000_0209997c(Collider *a, Collider *b) {
     r = p->IsLeftOfOther(q);
     r = r;
     r = r;
-    if (!(b->mUnk_14.mUnk_14 & 0x400)) {
+    if (!(b->mUnk_14.mSecondCategoryMask & 0x400)) {
         return;
     }
     PlaneVector *v = &a->mUnk_30;
@@ -3952,7 +3952,7 @@ BOOL ReactiveObject::TryClaimContactFromPlayer(Collider *a, Collider *b) {
             return TRUE;
         }
     }
-    if ((pView->mUnk_77c & 0x10) && (u16) (a->mUnk_14.mUnk_14 & 0x20)) {
+    if ((pView->mUnk_77c & 0x10) && (u16) (a->mUnk_14.mSecondCategoryMask & 0x20)) {
         if (TryRequestMovingPlayer(p)) {
             return TRUE;
         }
@@ -3963,11 +3963,11 @@ BOOL ReactiveObject::TryClaimContactFromPlayer(Collider *a, Collider *b) {
         }
     }
     if (b->mUnk_14.mCategory == 1) {
-        if (b->mUnk_14.mUnk_11 == 9) {
+        if (b->mUnk_14.mSecondCategory == 9) {
             if (func_ov000_0209d708(p)) {
                 return TRUE;
             }
-        } else if (b->mUnk_14.mUnk_11 != 5) {
+        } else if (b->mUnk_14.mSecondCategory != 5) {
             if (TryRequestPlayerAttack(p)) {
                 return TRUE;
             }

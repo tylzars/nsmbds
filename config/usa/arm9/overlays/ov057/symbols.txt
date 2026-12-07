@@ -20,30 +20,30 @@ _ZN12WanwanAnchor14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x0
 _ZN12WanwanAnchor26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x10) addr:0x0217306c
 _Z28LoadWPileNsbtxAndWanwanFilesv kind:function(arm,size=0x1c) addr:0x0217307c
 _Z18CreateWanwanAnchorv kind:function(arm,size=0x40) addr:0x02173098
-_ZN18UnkStruct_021730d819func_ov057_021730d8Ev kind:function(arm,size=0x68) addr:0x021730d8
-_ZN18UnkStruct_021730d819func_ov057_02173140Ev kind:function(arm,size=0x54) addr:0x02173140
-_ZN18UnkStruct_021730d819func_ov057_02173194Ev kind:function(arm,size=0x2c) addr:0x02173194
-_ZN18UnkStruct_021730d819func_ov057_021731c0Ev kind:function(arm,size=0x3c) addr:0x021731c0
-_ZN18UnkStruct_021730d819func_ov057_021731fcEv kind:function(arm,size=0x4) addr:0x021731fc
-_ZN11WanwanChain19func_ov057_02173200Ev kind:function(arm,size=0x48) addr:0x02173200
-_ZN11WanwanChain19func_ov057_02173248EP6Vector kind:function(arm,size=0x178) addr:0x02173248
-_ZN11WanwanChain19func_ov057_021733c0Ev kind:function(arm,size=0x30) addr:0x021733c0
-_ZN11WanwanChain19func_ov057_021733f0Ev kind:function(arm,size=0xa0) addr:0x021733f0
-_ZN11WanwanChain19func_ov057_02173490EP6Vector kind:function(arm,size=0x5c) addr:0x02173490
-_ZN11WanwanChain19func_ov057_021734ecEP6Vector kind:function(arm,size=0xb0) addr:0x021734ec
-_ZN11WanwanChain19func_ov057_0217359cEv kind:function(arm,size=0x4) addr:0x0217359c
-_ZN11WanwanChain19func_ov057_021735a0EP6Vector kind:function(arm,size=0xb4) addr:0x021735a0
-_ZN11WanwanChain19func_ov057_02173654Ei kind:function(arm,size=0x38) addr:0x02173654
-_ZN11WanwanChain19func_ov057_0217368cEP6Vector kind:function(arm,size=0x2c) addr:0x0217368c
-_ZN11WanwanChain19func_ov057_021736b8Ev kind:function(arm,size=0xd8) addr:0x021736b8
-_ZN11WanwanChain19func_ov057_02173790EP6Vector kind:function(arm,size=0x1c4) addr:0x02173790
-_ZN11WanwanChain19func_ov057_02173954EP6Vectori kind:function(arm,size=0x5c) addr:0x02173954
-_ZN11WanwanChain19func_ov057_021739b0EP6Vector kind:function(arm,size=0x84) addr:0x021739b0
+_ZN9ChainLink16StartFlyingApartEv kind:function(arm,size=0x68) addr:0x021730d8
+_ZN9ChainLink6UpdateEv kind:function(arm,size=0x54) addr:0x02173140
+_ZN9ChainLink11ResetToIdleEv kind:function(arm,size=0x2c) addr:0x02173194
+_ZN9ChainLink11AdvanceFallEv kind:function(arm,size=0x3c) addr:0x021731c0
+_ZN9ChainLink10NopHandlerEv kind:function(arm,size=0x4) addr:0x021731fc
+_ZN11WanwanChain16StartFlyingApartEv kind:function(arm,size=0x48) addr:0x02173200
+_ZN11WanwanChain16StartFollowTrailEP6Vector kind:function(arm,size=0x178) addr:0x02173248
+_ZN11WanwanChain9StartWaveEv kind:function(arm,size=0x30) addr:0x021733c0
+_ZN11WanwanChain9DrawLinksEv kind:function(arm,size=0xa0) addr:0x021733f0
+_ZN11WanwanChain6UpdateEP6Vector kind:function(arm,size=0x5c) addr:0x02173490
+_ZN11WanwanChain4InitEP6Vector kind:function(arm,size=0xb0) addr:0x021734ec
+_ZN11WanwanChain10NopHandlerEv kind:function(arm,size=0x4) addr:0x0217359c
+_ZN11WanwanChain18AdvanceFollowTrailEP6Vector kind:function(arm,size=0xb4) addr:0x021735a0
+_ZN11WanwanChain16GetTrailPositionEi kind:function(arm,size=0x38) addr:0x02173654
+_ZN11WanwanChain11AdvanceHangEP6Vector kind:function(arm,size=0x2c) addr:0x0217368c
+_ZN11WanwanChain11AdvanceWaveEv kind:function(arm,size=0xd8) addr:0x021736b8
+_ZN11WanwanChain22AdvanceStretchToAnchorEP6Vector kind:function(arm,size=0x1c4) addr:0x02173790
+_ZN11WanwanChain20ClampLinksHorizontalEP6Vectori kind:function(arm,size=0x5c) addr:0x02173954
+_ZN11WanwanChain15UpdateLinksFallEP6Vector kind:function(arm,size=0x84) addr:0x021739b0
 _ZN11WanwanChain24TryInitModelRenderObjectEv kind:function(arm,size=0x40) addr:0x02173a34
 _Z20LoadWanwanChainNsbmdv kind:function(arm,size=0x24) addr:0x02173a74
 _ZN6WanwanD1Ev kind:function(arm,size=0xd8) addr:0x02173a98 weak
 _ZN6WanwanD0Ev kind:function(arm,size=0xe0) addr:0x02173b70 weak
-_ZN18UnkStruct_021730d8D1Ev kind:function(arm,size=0x20) addr:0x02173c50
+_ZN9ChainLinkD1Ev kind:function(arm,size=0x20) addr:0x02173c50
 _ZN6Wanwan24ReactToPowerThreeContactEv kind:function(arm,size=0x2c) addr:0x02173c70
 _ZN6Wanwan21ReactToBlueShellSlideEv kind:function(arm,size=0x2c) addr:0x02173c9c
 _ZN6Wanwan19ReactToPlayerAttackEv kind:function(arm,size=0x2c) addr:0x02173cc8
@@ -54,38 +54,38 @@ _ZN6Wanwan18AdvanceNormalStateEv kind:function(arm,size=0xf4) addr:0x02173ea4
 _ZN6Wanwan15TryInitOnCreateEv kind:function(arm,size=0x1d4) addr:0x02173f98
 _ZN6Wanwan19func_ov057_0217416cEi kind:function(arm,size=0xb8) addr:0x0217416c
 _ZN6Wanwan19func_ov057_02174224Ei kind:function(arm,size=0xe8) addr:0x02174224
-_ZN6Wanwan19func_ov057_0217430cEi kind:function(arm,size=0x38c) addr:0x0217430c
-_ZN6Wanwan19func_ov057_02174698Ei kind:function(arm,size=0x21c) addr:0x02174698
-_ZN6Wanwan19func_ov057_021748b4Ei kind:function(arm,size=0x148) addr:0x021748b4
-_ZN6Wanwan19func_ov057_021749fcEi kind:function(arm,size=0x35c) addr:0x021749fc
-_ZN6Wanwan19func_ov057_02174d58Ev kind:function(arm,size=0x114) addr:0x02174d58
-_ZN6Wanwan19func_ov057_02174e6cEP6VectorP10BoundsRect kind:function(arm,size=0x50) addr:0x02174e6c
-_ZN6Wanwan19func_ov057_02174ebcEv kind:function(arm,size=0xa0) addr:0x02174ebc
-_ZN6Wanwan19func_ov057_02174f5cEv kind:function(arm,size=0xc0) addr:0x02174f5c
-_ZN7Process19func_ov057_0217501cEv kind:function(arm,size=0x98) addr:0x0217501c
+_ZN6Wanwan23AdvancePatrolAfterLungeEi kind:function(arm,size=0x38c) addr:0x0217430c
+_ZN6Wanwan12AdvanceLungeEi kind:function(arm,size=0x21c) addr:0x02174698
+_ZN6Wanwan17AdvanceFaceTargetEi kind:function(arm,size=0x148) addr:0x021748b4
+_ZN6Wanwan13AdvancePatrolEi kind:function(arm,size=0x35c) addr:0x021749fc
+_ZN6Wanwan29TryRequestEndIfAllOutOfBoundsEv kind:function(arm,size=0x114) addr:0x02174d58
+_ZN6Wanwan13IsOutOfBoundsEP6VectorP10BoundsRect kind:function(arm,size=0x50) addr:0x02174e6c
+_ZN6Wanwan21RefreshColliderOffsetEv kind:function(arm,size=0xa0) addr:0x02174ebc
+_ZN6Wanwan31ComputeAngleToNearestSlotObjectEv kind:function(arm,size=0xc0) addr:0x02174f5c
+_ZN7Process22RequestEndUnlessFlyingEv kind:function(arm,size=0x98) addr:0x0217501c
 _ZN7Process25StartMovingAwayFromAnchorEv kind:function(arm,size=0x74) addr:0x021750b4
-_ZN6Wanwan19func_ov057_02175128Ev kind:function(arm,size=0x30) addr:0x02175128
-_ZN6Wanwan19func_ov057_02175158Ev kind:function(arm,size=0xd4) addr:0x02175158
+_ZN6Wanwan13MarkHomePointEv kind:function(arm,size=0x30) addr:0x02175128
+_ZN6Wanwan23AdvanceRotationToFacingEv kind:function(arm,size=0xd4) addr:0x02175158
 _ZN6Wanwan18AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x0217522c
 _ZN6Wanwan14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x02175268
 _ZN6Wanwan26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x6c) addr:0x0217534c
 _Z15LoadWanwanFilesv kind:function(arm,size=0x38) addr:0x021753b8
-_Z19func_ov057_021753f0v kind:function(arm,size=0xbc) addr:0x021753f0
-_ZN18UnkStruct_021730d8C1Ev kind:function(arm,size=0x20) addr:0x021754ac
-data_ov057_021754cc kind:data(any) addr:0x021754cc
-data_ov057_021754d0 kind:data(word) addr:0x021754d0
-data_ov057_021754d4 kind:data(any) addr:0x021754d4
-data_ov057_021754d8 kind:data(any) addr:0x021754d8
-data_ov057_021754dc kind:data(any) addr:0x021754dc
-data_ov057_021754e0 kind:data(any) addr:0x021754e0
-data_ov057_021754e4 kind:data(any) addr:0x021754e4
-data_ov057_021754e8 kind:data(any) addr:0x021754e8
-data_ov057_021754ec kind:data(any) addr:0x021754ec
-data_ov057_021754f0 kind:data(any) addr:0x021754f0
-data_ov057_021754f4 kind:data(any) addr:0x021754f4
-data_ov057_021754fc kind:data(any) addr:0x021754fc
-data_ov057_02175504 kind:data(any) addr:0x02175504
-data_ov057_0217550c kind:data(any) addr:0x0217550c
+_Z12CreateWanwanv kind:function(arm,size=0xbc) addr:0x021753f0
+_ZN9ChainLinkC1Ev kind:function(arm,size=0x20) addr:0x021754ac
+gChainLinkScale kind:data(any) addr:0x021754cc
+gChainTrailOffsetY kind:data(word) addr:0x021754d0
+gWanwanYawPerCallByFacing kind:data(any) addr:0x021754d4
+gWanwanStartOffsetY kind:data(any) addr:0x021754d8
+gWanwanColliderDistance kind:data(any) addr:0x021754dc
+gWanwanGroundOffsetY kind:data(any) addr:0x021754e0
+gWanwanEndYawByFacing kind:data(any) addr:0x021754e4
+gWanwanKnockBackXBySide kind:data(any) addr:0x021754e8
+gWanwanScale kind:data(any) addr:0x021754ec
+gWanwanAnchorOffsetY kind:data(any) addr:0x021754f0
+gWanwanAwayVelocityXByFacing kind:data(any) addr:0x021754f4
+gWanwanAccelerationXByFacing kind:data(any) addr:0x021754fc
+gWanwanMaxVelocityXByFacing kind:data(any) addr:0x02175504
+gWanwanColliderParams kind:data(any) addr:0x0217550c
 @2709 kind:data(any) addr:0x02175540 local
 @2714 kind:data(any) addr:0x02175548 local
 @2699 kind:data(any) addr:0x02175550 local
@@ -117,6 +117,6 @@ gWanwanAnchorRecord kind:data(any) addr:0x02175560 ambiguous
 @3683 kind:data(any) addr:0x02175738 local
 @3100 kind:data(any) addr:0x02175740 local
 @3088 kind:data(any) addr:0x02175748 local
-data_ov057_02175750 kind:data(any) addr:0x02175750 ambiguous
+gWanwanRecord kind:data(any) addr:0x02175750 ambiguous
 _ZTV12WanwanAnchor kind:data(word[69]) addr:0x0217556c
 _ZTV6Wanwan kind:data(word[69]) addr:0x0217575c

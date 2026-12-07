@@ -527,11 +527,11 @@ void func_ov025_0213f5fc(Collider *a, Collider *b) {
         }
         v2->func_v25(v1, 0, 0x4000, 0);
     } else if (v2->mGroup == 2) {
-        if (b->mUnk_14.mUnk_11 == 10) {
+        if (b->mUnk_14.mSecondCategory == 10) {
             v1->mUnk_1058 = v3;
         }
     } else {
-        if (b->mUnk_14.mUnk_11 == 1) {
+        if (b->mUnk_14.mSecondCategory == 1) {
             v1->mUnk_1058 = v3;
         }
     }

@@ -432,7 +432,7 @@ void func_ov034_02141f58(Collider *a, Collider *b) {
         return;
     }
     p->mSlotContactBlockRemaining[q->mOwnerSlot] = 5;
-    if (b->mUnk_14.mUnk_11 != 9) {
+    if (b->mUnk_14.mSecondCategory != 9) {
         u8 v1 = a->mUnk_a4;
         if (v1 == 0) {
             BOOL v2 = (s32) ((SlotPlayer *) q)->mRotationAngle == 0x8000;

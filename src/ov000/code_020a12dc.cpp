@@ -304,10 +304,10 @@ s32 CourseScene::Release() {
     }
     BOOL e = data_02085a84 != 0;
     if (e) {
-        func_ov052_02152c7c();
+        ReleaseAlternateFilesAndResetTempo();
         if (mExitRequested != 0) {
             func_02009b64();
-            func_ov052_02152bf0();
+            ReleaseMainScreenOverlaysAndFiles();
             data_0208ae58 = 0;
         }
     } else {
@@ -446,7 +446,7 @@ void CourseScene::AdvanceActiveState() {
             BOOL speedUpMusic = FALSE;
             s32 slotIndex = 0;
             do {
-                s32 goalCount = func_ov052_02153a9c();
+                s32 goalCount = GetGoalCount();
                 if (goalCount - (s32) func_0202046c(slotIndex) < 2 || func_02020570(slotIndex) == 1) {
                     speedUpMusic = TRUE;
                     break;

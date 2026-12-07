@@ -9,9 +9,9 @@ class Heap;
 extern "C" {
 void InitMainScreenLoadOverlaysAndFiles(void);
 }
-u8 func_ov052_02153a64(void);
-u8 func_ov052_02153a80(void);
-u8 func_ov052_02153a9c(void);
+u8 GetGoalWinCount(void);
+u8 GetEntryArchiveIndex(void);
+u8 GetGoalCount(void);
 
 void func_ov053_0215cc9c(void);
 Heap *func_ov053_0215cc60(void);

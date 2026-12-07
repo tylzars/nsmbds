@@ -350,7 +350,7 @@ BOOL Karon::func_ov024_0213cb80() {
         mModel.StartAnimation(0, 0x40000000, 0x800, 0);
         mAlwaysInView = 1;
         mUnk_6be = 1;
-        mCollider.mUnk_14.mUnk_14 = mCollider.mUnk_14.mUnk_14 & ~0x400;
+        mCollider.mUnk_14.mSecondCategoryMask = mCollider.mUnk_14.mSecondCategoryMask & ~0x400;
         mCollider.mUnk_14.mUnk_16 = mCollider.mUnk_14.mUnk_16 | 0x8000;
     } else if (v1 != -1) {
         AdvanceVelocityY();
@@ -401,7 +401,7 @@ BOOL Karon::func_ov024_0213c710() {
         mUnk_6b8 = 0;
     } else if (v1 == -1) {
         mUnk_6ae = 0;
-        mCollider.mUnk_14.mUnk_14 = mCollider.mUnk_14.mUnk_14 | 0x400;
+        mCollider.mUnk_14.mSecondCategoryMask = mCollider.mUnk_14.mSecondCategoryMask | 0x400;
         mCollider.mUnk_14.mUnk_16 = mCollider.mUnk_14.mUnk_16 & ~0x8000;
     } else {
         AdvanceVelocityY();

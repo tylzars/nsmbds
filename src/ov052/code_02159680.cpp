@@ -15,20 +15,20 @@
 #include "code_02066e98.h"
 #include "autoload_2/code_0204c568.h"
 
-Unk0215c7b4 gWinMarksLayoutByCharacter[2] = {{0x21,
-                                              data_ov052_0215c1f8,
-                                              0x22,
-                                              data_ov052_0215c198,
-                                              {{0x24, 0x24, 0x24}, {0x26, 0x27, 0x27}, {0x23, 0x24, 0x25}},
-                                              data_ov052_0215c0d8},
-                                             {0x28,
-                                              data_ov052_0215c1b8,
-                                              0x29,
-                                              data_ov052_0215c158,
-                                              {{0x2b, 0x2b, 0x2b}, {0x2d, 0x2e, 0x2e}, {0x2a, 0x2b, 0x2c}},
-                                              data_ov052_0215c0d0}};
-Unk0215c734 gLifeIconLayoutByCharacter[2] = {{data_ov052_0215c110, {0x2f, 0x30, 0x31, 0x32, 0x33}},
-                                             {data_ov052_0215c108, {0x34, 0x35, 0x36, 0x37, 0x38}}};
+WinMarksLayout gWinMarksLayoutByCharacter[2] = {{0x21,
+                                                 data_ov052_0215c1f8,
+                                                 0x22,
+                                                 data_ov052_0215c198,
+                                                 {{0x24, 0x24, 0x24}, {0x26, 0x27, 0x27}, {0x23, 0x24, 0x25}},
+                                                 data_ov052_0215c0d8},
+                                                {0x28,
+                                                 data_ov052_0215c1b8,
+                                                 0x29,
+                                                 data_ov052_0215c158,
+                                                 {{0x2b, 0x2b, 0x2b}, {0x2d, 0x2e, 0x2e}, {0x2a, 0x2b, 0x2c}},
+                                                 data_ov052_0215c0d0}};
+LifeIconsLayout gLifeIconLayoutByCharacter[2] = {{data_ov052_0215c110, {0x2f, 0x30, 0x31, 0x32, 0x33}},
+                                                 {data_ov052_0215c108, {0x34, 0x35, 0x36, 0x37, 0x38}}};
 
 static inline BOOL func_ov052_0215acf4_inline(SlotPlayer *slotPlayer) {
     return slotPlayer->mUnk_7a9 == 5;
@@ -88,7 +88,7 @@ void RoundScoreboard::UpdateRoundWinner() {
     if (mWinnerSlot == -1) {
         firstCoinCount = func_0202046c(0);
         secondCoinCount = func_0202046c(1);
-        goalCount = func_ov052_02153a9c();
+        goalCount = GetGoalCount();
         winnerIndex = -1;
         if (firstCoinCount >= goalCount) {
             if (secondCoinCount < goalCount) {
@@ -251,7 +251,7 @@ void CoinIcons::EnterStateByIndex(s32 stateIndex) {
 BOOL CoinIcons::EnterFollowCoinCountState() {
     mTimer = 0;
     ResetPulse();
-    if (mShownCoinCount == func_ov052_02153a9c() - 1) {
+    if (mShownCoinCount == GetGoalCount() - 1) {
         StaggerPulseAngles();
     }
     return 1;
@@ -270,14 +270,14 @@ void CoinIcons::AdvanceFollowCoinCount(PlayerPanel *panel, s32 winnerSlot) {
         scaleEndPtr = scalePtr + 6;
         anglePtr = &mPulseAngles[0];
         i = 0;
-        if (func_ov052_02153a9c() == 10) {
+        if (GetGoalCount() == 10) {
             strongPulseIcon = 4;
-        } else if (func_ov052_02153a9c() == 5) {
+        } else if (GetGoalCount() == 5) {
             strongPulseIcon = 3;
         } else {
             strongPulseIcon = 1;
         }
-        if (mShownCoinCount == func_ov052_02153a9c() - 1 && scalePtr != scaleEndPtr) {
+        if (mShownCoinCount == GetGoalCount() - 1 && scalePtr != scaleEndPtr) {
             do {
                 if ((mPulseBits >> i) & 1) {
                     s32 sineValue = data_02080304[((u16) (s16) *anglePtr >> 4) * 2];
@@ -305,7 +305,7 @@ void CoinIcons::AdvanceFollowCoinCount(PlayerPanel *panel, s32 winnerSlot) {
     if (coinCount == mShownCoinCount) {
         return;
     }
-    isTenGoal = func_ov052_02153a9c() == 10;
+    isTenGoal = GetGoalCount() == 10;
     s32 coinDifference = coinCount - mShownCoinCount;
     if (coinDifference > 0) {
         if (isTenGoal && coinCount >= 5 && mShownCoinCount < 5) {
@@ -471,7 +471,7 @@ void CoinIcons::Update(PlayerPanel *panel, s32 winnerSlot) {
 }
 
 void CoinIcons::DrawIcons(PlayerPanel *panel) {
-    s32 goalCount = func_ov052_02153a9c();
+    s32 goalCount = GetGoalCount();
     s32 scaleOffset = 0;
     s32 i;
     Unk02159fd4A iconPosition;
@@ -517,11 +517,11 @@ void LifeIcons::Init(PlayerPanel *a) {
 
 void LifeIcons::EnterStateByIndex(s32 stateIndex) {
     if (stateIndex < 6) {
-        Unk0215cba0 *stateEntry = &gLifeIconsStateFuncs[stateIndex];
-        if (stateEntry->mUnk_00 && !(this->*stateEntry->mUnk_00)()) {
+        LifeIconsStateEntry *stateEntry = &gLifeIconsStateFuncs[stateIndex];
+        if (stateEntry->mEnterFunc && !(this->*stateEntry->mEnterFunc)()) {
             return;
         }
-        mStateFunc = stateEntry->mUnk_08;
+        mStateFunc = stateEntry->mStateFunc;
     } else {
         mStateFunc = 0;
     }
@@ -630,8 +630,8 @@ void LifeIcons::Update(PlayerPanel *a) {
 }
 
 void LifeIcons::DrawIcons(PlayerPanel *panel) {
-    Unk0215c734 *layout = &gLifeIconLayoutByCharacter[panel->mCharacter];
-    s32 *positionIndexPtr = layout->mUnk_04;
+    LifeIconsLayout *layout = &gLifeIconLayoutByCharacter[panel->mCharacter];
+    s32 *positionIndexPtr = layout->mIconIndices;
     s32 i;
     for (i = 0; i < mLivesRemaining; i++, positionIndexPtr++) {
         if ((mShownIconBits >> i) & 1) {
@@ -640,7 +640,8 @@ void LifeIcons::DrawIcons(PlayerPanel *panel) {
             func_0200429c(&decodedPosition, *positionIndexPtr);
             drawPosition.x = decodedPosition.x;
             drawPosition.y = decodedPosition.y;
-            AddMainOamEntriesWithScale(layout->mUnk_00, drawPosition.x, drawPosition.y, 0, 0, 0, NULL, 0, NULL, 0);
+            AddMainOamEntriesWithScale(layout->mIconOamEntry, drawPosition.x, drawPosition.y, 0, 0, 0, NULL, 0, NULL,
+                                       0);
         }
     }
 }
@@ -662,11 +663,11 @@ void WinMarks::Init(PlayerPanel *a) {
 
 void WinMarks::EnterStateByIndex(s32 stateIndex, PlayerPanel *panel) {
     if (stateIndex < 6) {
-        Unk0215cc00 *stateEntry = &gWinMarksStateFuncs[stateIndex];
-        if (stateEntry->mUnk_00 && !(this->*stateEntry->mUnk_00)(panel)) {
+        WinMarksStateEntry *stateEntry = &gWinMarksStateFuncs[stateIndex];
+        if (stateEntry->mEnterFunc && !(this->*stateEntry->mEnterFunc)(panel)) {
             return;
         }
-        mStateFunc = stateEntry->mUnk_08;
+        mStateFunc = stateEntry->mStateFunc;
     } else {
         mStateFunc = 0;
     }
@@ -762,7 +763,7 @@ void WinMarks::Update(PlayerPanel *a) {
 }
 
 void WinMarks::DrawMarks(PlayerPanel *panel) {
-    Unk0215c7b4 *layout;
+    WinMarksLayout *layout;
     s32 *markImageIndexPtr;
     u8 paletteIndex;
     s32 i;
@@ -770,7 +771,7 @@ void WinMarks::DrawMarks(PlayerPanel *panel) {
         return;
     }
     layout = &gWinMarksLayoutByCharacter[panel->mCharacter];
-    markImageIndexPtr = layout->mUnk_10[func_ov052_02153a64() - 1];
+    markImageIndexPtr = layout->mMarkImageIndices[GetGoalWinCount() - 1];
     paletteIndex = 0;
     for (i = 0; i < 3; i++, markImageIndexPtr++) {
         if (mShownMarkBits >> i & 1) {
@@ -779,15 +780,15 @@ void WinMarks::DrawMarks(PlayerPanel *panel) {
                 markScale.mX = mMarkScale.mX;
                 markScale.mY = mMarkScale.mY;
             }
-            func_0200421c(*markImageIndexPtr, layout->mUnk_34, 0, 0, 0, (s64) (&markScale), 0, 0, 0, 0, 0);
+            func_0200421c(*markImageIndexPtr, layout->mMarkRecord, 0, 0, 0, (s64) (&markScale), 0, 0, 0, 0, 0);
         }
     }
 
     if (panel->mSlotIndex == gCurrentSlot) {
         paletteIndex = 6;
     }
-    func_0200421c(layout->mUnk_08, layout->mUnk_0c, 0, paletteIndex, 0, 0, 0, 0, 0, 0, 0);
-    func_0200421c(layout->mUnk_00, layout->mUnk_04, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    func_0200421c(layout->mPaletteImageIndex, layout->mPaletteImageRecord, 0, paletteIndex, 0, 0, 0, 0, 0, 0, 0);
+    func_0200421c(layout->mPlainImageIndex, layout->mPlainImageRecord, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
 void WinMarks::StartShowingWins(PlayerPanel *a) {
@@ -800,131 +801,131 @@ void WinMarks::HideMarks(PlayerPanel *a) {
 
 OamSourceEntry *gCoinIconsOamEntries[2] = {data_ov052_0215c120, data_ov052_0215c128};
 
-static inline Unk02159fd4FnB func_ov052_0215a73c_inline();
-static inline Unk02159b68Fn func_ov052_02159cb8_inline();
-static inline Unk02159b68FnB func_ov052_02159c6c_inline();
+static inline Unk02159fd4FnB GetEnterFollowCoinCountStateFunc();
+static inline Unk02159b68Fn GetEnterLastLifeShownStateFunc();
+static inline Unk02159b68FnB GetLastLifeShownFunc();
 static inline Unk02159b68Fn func_ov052_02159e54_inline();
-static inline Unk02159b68FnB func_ov052_02159e80_inline();
-static inline Unk02159b68FnB func_ov052_02159d58_inline();
-static inline Unk02159b68Fn func_ov052_02159d9c_inline();
-static inline Unk02159fd4Fn func_ov052_0215a4d8_inline();
+static inline Unk02159b68FnB GetUntilPlayerDyingFunc();
+static inline Unk02159b68FnB GetWhilePlayerDyingFunc();
+static inline Unk02159b68Fn GetEnterRemoveLifeStateFunc();
+static inline Unk02159fd4Fn GetFollowCoinCountFunc();
 
-static inline Unk02159b68FnB func_ov052_02159db4_inline() {
+static inline Unk02159b68FnB GetBlinkShownFunc() {
     return &LifeIcons::AdvanceBlinkShown;
 }
 
-static inline Unk02159b68FnB func_ov052_02159e10_inline() {
+static inline Unk02159b68FnB GetBlinkHiddenFunc() {
     return &LifeIcons::AdvanceBlinkHidden;
 }
 
-static inline Unk02159680FnB func_ov052_0215986c_inline() {
+static inline Unk02159680FnB GetNewMarkHiddenFunc() {
     return &WinMarks::AdvanceNewMarkHidden;
 }
 
-static inline Unk02159fd4FnB func_ov052_0215a47c_inline() {
+static inline Unk02159fd4FnB GetEnterBlinkHiddenStateFunc() {
     return &CoinIcons::EnterBlinkHiddenState;
 }
 
-static inline Unk02159fd4Fn func_ov052_0215a438_inline() {
+static inline Unk02159fd4Fn GetCoinIconsBlinkHiddenFunc() {
     return &CoinIcons::AdvanceBlinkHidden;
 }
 
-static inline Unk02159fd4FnB func_ov052_0215a3d4_inline() {
+static inline Unk02159fd4FnB GetEnterBlinkShownStateFunc() {
     return &CoinIcons::EnterBlinkShownState;
 }
 
-static inline Unk02159fd4Fn func_ov052_0215a3ac_inline() {
+static inline Unk02159fd4Fn GetCoinIconsBlinkShownFunc() {
     return &CoinIcons::AdvanceBlinkShown;
 }
 
-static inline Unk02159fd4FnB func_ov052_0215a34c_inline() {
+static inline Unk02159fd4FnB GetEnterSlideIconsTogetherStateFunc() {
     return &CoinIcons::EnterSlideIconsTogetherState;
 }
 
-static inline Unk02159fd4Fn func_ov052_0215a2bc_inline() {
+static inline Unk02159fd4Fn GetSlideIconsTogetherFunc() {
     return &CoinIcons::AdvanceSlideIconsTogether;
 }
 
-static inline Unk02159fd4FnB func_ov052_0215a1d8_inline() {
+static inline Unk02159fd4FnB GetEnterSlideIconsApartStateFunc() {
     return &CoinIcons::EnterSlideIconsApartState;
 }
 
-static inline Unk02159fd4Fn func_ov052_0215a170_inline() {
+static inline Unk02159fd4Fn GetSlideIconsApartFunc() {
     return &CoinIcons::AdvanceSlideIconsApart;
 }
 
 CoinIconsStateEntry gCoinIconsStateFuncs[5] = {
-    {func_ov052_0215a73c_inline(), func_ov052_0215a4d8_inline()},
-    {func_ov052_0215a47c_inline(), func_ov052_0215a438_inline()},
-    {func_ov052_0215a3d4_inline(), func_ov052_0215a3ac_inline()},
-    {func_ov052_0215a34c_inline(), func_ov052_0215a2bc_inline()},
-    {func_ov052_0215a1d8_inline(), func_ov052_0215a170_inline()},
+    {GetEnterFollowCoinCountStateFunc(), GetFollowCoinCountFunc()},
+    {GetEnterBlinkHiddenStateFunc(), GetCoinIconsBlinkHiddenFunc()},
+    {GetEnterBlinkShownStateFunc(), GetCoinIconsBlinkShownFunc()},
+    {GetEnterSlideIconsTogetherStateFunc(), GetSlideIconsTogetherFunc()},
+    {GetEnterSlideIconsApartStateFunc(), GetSlideIconsApartFunc()},
 };
 
-static inline Unk02159b68Fn func_ov052_02159ddc_inline() {
+static inline Unk02159b68Fn GetLifeIconsEnterBlinkShownFunc() {
     return &LifeIcons::EnterBlinkShownState;
 }
 
 ProcessKind data_ov052_0215c67c = {CreateRoundScoreboard, 0x130, 5};
 
-static inline Unk02159680FnB func_ov052_02159938_inline() {
+static inline Unk02159680FnB GetShrinkNewMarkFunc() {
     return &WinMarks::AdvanceShrinkNewMark;
 }
 
-static inline Unk02159b68FnB func_ov052_02159ce0_inline() {
+static inline Unk02159b68FnB GetLastLifeHiddenFunc() {
     return &LifeIcons::AdvanceLastLifeHidden;
 }
 
-static inline Unk02159680FnB func_ov052_021598cc_inline() {
+static inline Unk02159680FnB GetNewMarkShownFunc() {
     return &WinMarks::AdvanceNewMarkShown;
 }
 
-static inline Unk02159b68Fn func_ov052_02159d2c_inline() {
+static inline Unk02159b68Fn GetEnterLastLifeHiddenStateFunc() {
     return &LifeIcons::EnterLastLifeHiddenState;
 }
 
-static inline Unk02159680Fn func_ov052_02159898_inline() {
+static inline Unk02159680Fn GetEnterNewMarkHiddenStateFunc() {
     return &WinMarks::EnterNewMarkHiddenState;
 }
 
-static inline Unk02159680Fn func_ov052_02159858_inline() {
+static inline Unk02159680Fn GetEnterHiddenStateFunc() {
     return &WinMarks::EnterHiddenState;
 }
 
-static inline Unk02159680FnB func_ov052_021599bc_inline() {
+static inline Unk02159680FnB GetShowWinsFunc() {
     return &WinMarks::AdvanceShowWins;
 }
 
-static inline Unk02159fd4FnB func_ov052_0215a73c_inline() {
+static inline Unk02159fd4FnB GetEnterFollowCoinCountStateFunc() {
     return &CoinIcons::EnterFollowCoinCountState;
 }
 
-static inline Unk02159680Fn func_ov052_0215998c_inline() {
+static inline Unk02159680Fn GetEnterShrinkNewMarkStateFunc() {
     return &WinMarks::EnterShrinkNewMarkState;
 }
 
-Unk0215cba0 gLifeIconsStateFuncs[6] = {
-    {0, func_ov052_02159e80_inline()},
-    {func_ov052_02159e54_inline(), func_ov052_02159e10_inline()},
-    {func_ov052_02159ddc_inline(), func_ov052_02159db4_inline()},
-    {func_ov052_02159d9c_inline(), func_ov052_02159d58_inline()},
-    {func_ov052_02159d2c_inline(), func_ov052_02159ce0_inline()},
-    {func_ov052_02159cb8_inline(), func_ov052_02159c6c_inline()},
+LifeIconsStateEntry gLifeIconsStateFuncs[6] = {
+    {0, GetUntilPlayerDyingFunc()},
+    {func_ov052_02159e54_inline(), GetBlinkHiddenFunc()},
+    {GetLifeIconsEnterBlinkShownFunc(), GetBlinkShownFunc()},
+    {GetEnterRemoveLifeStateFunc(), GetWhilePlayerDyingFunc()},
+    {GetEnterLastLifeHiddenStateFunc(), GetLastLifeHiddenFunc()},
+    {GetEnterLastLifeShownStateFunc(), GetLastLifeShownFunc()},
 };
 
-static inline Unk02159b68Fn func_ov052_02159cb8_inline() {
+static inline Unk02159b68Fn GetEnterLastLifeShownStateFunc() {
     return &LifeIcons::EnterLastLifeShownState;
 }
 
-static inline Unk02159680Fn func_ov052_02159a24_inline() {
+static inline Unk02159680Fn GetEnterShowWinsStateFunc() {
     return &WinMarks::EnterShowWinsState;
 }
 
-static inline Unk02159680Fn func_ov052_02159914_inline() {
+static inline Unk02159680Fn GetEnterNewMarkShownStateFunc() {
     return &WinMarks::EnterNewMarkShownState;
 }
 
-static inline Unk02159b68FnB func_ov052_02159c6c_inline() {
+static inline Unk02159b68FnB GetLastLifeShownFunc() {
     return &LifeIcons::AdvanceLastLifeShown;
 }
 
@@ -932,29 +933,29 @@ static inline Unk02159b68Fn func_ov052_02159e54_inline() {
     return &LifeIcons::func_ov052_02159e54;
 }
 
-static inline Unk02159b68FnB func_ov052_02159e80_inline() {
+static inline Unk02159b68FnB GetUntilPlayerDyingFunc() {
     return &LifeIcons::AdvanceUntilPlayerDying;
 }
 
-static inline Unk02159b68FnB func_ov052_02159d58_inline() {
+static inline Unk02159b68FnB GetWhilePlayerDyingFunc() {
     return &LifeIcons::AdvanceWhilePlayerDying;
 }
 
-static inline Unk02159b68Fn func_ov052_02159d9c_inline() {
+static inline Unk02159b68Fn GetEnterRemoveLifeStateFunc() {
     return &LifeIcons::EnterRemoveLifeState;
 }
 
-static inline Unk02159fd4Fn func_ov052_0215a4d8_inline() {
+static inline Unk02159fd4Fn GetFollowCoinCountFunc() {
     return &CoinIcons::AdvanceFollowCoinCount;
 }
 
-Unk0215cc00 gWinMarksStateFuncs[6] = {
+WinMarksStateEntry gWinMarksStateFuncs[6] = {
     {0, 0},
-    {func_ov052_02159a24_inline(), func_ov052_021599bc_inline()},
-    {func_ov052_0215998c_inline(), func_ov052_02159938_inline()},
-    {func_ov052_02159914_inline(), func_ov052_021598cc_inline()},
-    {func_ov052_02159898_inline(), func_ov052_0215986c_inline()},
-    {func_ov052_02159858_inline(), 0},
+    {GetEnterShowWinsStateFunc(), GetShowWinsFunc()},
+    {GetEnterShrinkNewMarkStateFunc(), GetShrinkNewMarkFunc()},
+    {GetEnterNewMarkShownStateFunc(), GetNewMarkShownFunc()},
+    {GetEnterNewMarkHiddenStateFunc(), GetNewMarkHiddenFunc()},
+    {GetEnterHiddenStateFunc(), 0},
 };
 
 extern "C" const CoinIconsLayout gCoinIconsLayoutByCharacter[2] = {

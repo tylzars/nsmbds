@@ -33,23 +33,23 @@
 #include "code_02061ac4.h"
 #include "code_02066e98.h"
 
-static inline Unk02155d64Fn func_ov052_0215bb8c_inline() {
+static inline Unk02155d64Fn GetUntilSeqSlotEmptyFunc() {
     return &RoundResultScreen::AdvanceUntilSeqSlotEmpty;
 }
 
-static inline Unk02155d64Fn func_ov052_0215bb2c_inline() {
+static inline Unk02155d64Fn GetButtonInputFunc() {
     return &RoundResultScreen::AdvanceButtonInput;
 }
 
-static inline Unk02155d64Fn func_ov052_0215bb64_inline() {
+static inline Unk02155d64Fn GetHoldThenRequestSceneFunc() {
     return &RoundResultScreen::AdvanceHoldThenRequestScene;
 }
 
-static inline Unk02155d64Fn func_ov052_0215bb54_inline() {
+static inline Unk02155d64Fn GetButtonOffsetGrowFunc() {
     return &RoundResultScreen::AdvanceButtonOffsetGrow;
 }
 
-static inline Unk02155d64Fn func_ov052_0215bb34_inline() {
+static inline Unk02155d64Fn GetEnterSlideInStateFunc() {
     return &RoundResultScreen::EnterSlideInState;
 }
 
@@ -63,11 +63,11 @@ static inline Unk02155d64Fn func_ov052_0215bb7c_inline() {
 }
 
 OamSourceEntry data_ov052_0215bb74[1] = {{0x41f800f8, 0xffff1340}};
-static inline Unk02155d64Fn func_ov052_0215bb5c_inline() {
+static inline Unk02155d64Fn GetRoundResultScreenUntilParticipantsReadyFunc() {
     return &RoundResultScreen::AdvanceUntilParticipantsReady;
 }
 
-static inline Unk02155d64Fn func_ov052_0215bb84_inline() {
+static inline Unk02155d64Fn GetSlideInButtonsFunc() {
     return &RoundResultScreen::AdvanceSlideInButtons;
 }
 
@@ -76,16 +76,16 @@ static inline Unk02155d64Fn func_ov052_0215bb3c_inline() {
     return &RoundResultScreen::func_ov052_02155f88;
 }
 
-static inline Unk02155d64Fn func_ov052_0215bb6c_inline() {
+static inline Unk02155d64Fn GetButtonOffsetShrinkFunc() {
     return &RoundResultScreen::AdvanceButtonOffsetShrink;
 }
 
 ProcessKind data_ov052_0215bb9c = {CreateRoundResultScreen, 0xa, 0x11};
-static inline Unk02155d64Fn func_ov052_0215bb14_inline() {
+static inline Unk02155d64Fn GetDrawWinsAndButtonsFunc() {
     return &RoundResultScreen::DrawWinsAndButtons;
 }
 
-static inline Unk02155d64Fn func_ov052_0215bb1c_inline() {
+static inline Unk02155d64Fn GetDrawWinsAndButtonsWrapperFunc() {
     return &RoundResultScreen::DrawWinsAndButtonsWrapper;
 }
 
@@ -96,7 +96,7 @@ static inline Unk02155d64Fn func_ov052_0215bbb4_inline() {
 
 OamSourceEntry data_ov052_0215bbac[1] = {{0x81f000f0, 0xffff1347}};
 OamSourceEntry data_ov052_0215bba4[1] = {{0x81f000f0, 0xffff1342}};
-static inline Unk02155d64Fn func_ov052_0215bb44_inline() {
+static inline Unk02155d64Fn GetNopDrawFunc() {
     return &RoundResultScreen::NopDraw;
 }
 
@@ -252,7 +252,7 @@ s32 RoundResultScreen::TryInitOnCreate() {
         mTextPanel.func_02017c90(0x5a, 0x54, 0x5a, 0x14);
         StartSeqUnlessCurrent(0x22, 0);
     }
-    mUnk_64 = func_ov052_0215bb8c_inline();
+    mStartupFunc = GetUntilSeqSlotEmptyFunc();
     mIsReady = 0;
     return 1;
 }
@@ -263,7 +263,7 @@ s32 RoundResultScreen::Release() {
     if (mSelectedButton != 0) {
         func_02009b64();
         if (data_0208ae58 != 0) {
-            func_ov052_02152bf0();
+            ReleaseMainScreenOverlaysAndFiles();
             data_0208ae58 = 0;
         }
     }
@@ -275,8 +275,8 @@ void RoundResultScreen::NotifyEndRequested() {}
 
 s32 RoundResultScreen::AdvanceOnExecute() {
     static Unk02155d64Fn data_ov052_0215ca3c[6] = {
-        func_ov052_0215bb34_inline(), func_ov052_0215bb84_inline(), func_ov052_0215bb2c_inline(),
-        func_ov052_0215bb54_inline(), func_ov052_0215bb6c_inline(), func_ov052_0215bb64_inline(),
+        GetEnterSlideInStateFunc(), GetSlideInButtonsFunc(),     GetButtonInputFunc(),
+        GetButtonOffsetGrowFunc(),  GetButtonOffsetShrinkFunc(), GetHoldThenRequestSceneFunc(),
     };
     RefreshTouchState();
     if (gLastWinnerSlot == mOwnSlot) {
@@ -285,8 +285,8 @@ s32 RoundResultScreen::AdvanceOnExecute() {
         CycleBg1BitsByTable();
     }
     (this->*data_ov052_0215ca3c[mState])();
-    if (mUnk_64) {
-        (this->*mUnk_64)();
+    if (mStartupFunc) {
+        (this->*mStartupFunc)();
     }
     return 1;
 }
@@ -403,8 +403,12 @@ void RoundResultScreen::AdvanceHoldThenRequestScene() {
 
 s32 RoundResultScreen::DrawObject() {
     static Unk02155d64Fn data_ov052_0215ca0c[6] = {
-        func_ov052_0215bb44_inline(), func_ov052_0215bb1c_inline(), func_ov052_0215bb14_inline(),
-        func_ov052_0215bbb4_inline(), func_ov052_0215bb7c_inline(), func_ov052_0215bb3c_inline(),
+        GetNopDrawFunc(),
+        GetDrawWinsAndButtonsWrapperFunc(),
+        GetDrawWinsAndButtonsFunc(),
+        func_ov052_0215bbb4_inline(),
+        func_ov052_0215bb7c_inline(),
+        func_ov052_0215bb3c_inline(),
     };
     RefreshTouchState();
     (this->*data_ov052_0215ca0c[mState])();
@@ -544,7 +548,7 @@ void RoundResultScreen::AdvanceUntilSeqSlotEmpty() {
         return;
     }
     func_0200e7c4(0);
-    mUnk_64 = func_ov052_0215bb5c_inline();
+    mStartupFunc = GetRoundResultScreenUntilParticipantsReadyFunc();
 }
 
 void RoundResultScreen::AdvanceUntilParticipantsReady() {
@@ -554,5 +558,5 @@ void RoundResultScreen::AdvanceUntilParticipantsReady() {
     func_0200e7b8(0);
     mIsReady = 1;
     StartSeqUnlessCurrent(0x20, 0);
-    mUnk_64 = 0;
+    mStartupFunc = 0;
 }

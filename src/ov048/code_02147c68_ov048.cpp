@@ -167,7 +167,7 @@ BOOL UnkStruct_02148a5c::func_ov048_02147fd0() {
                 }
                 mUnk_4ca = ((func_ov000_0209a0e8() >> 16) & 0x3f) | 0x40;
                 mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask & ~0x83;
-                mCollider.mUnk_14.mUnk_14 = mCollider.mUnk_14.mUnk_14 & ~4;
+                mCollider.mUnk_14.mSecondCategoryMask = mCollider.mUnk_14.mSecondCategoryMask & ~4;
                 mUnk_4c8 = 1;
                 StartSoundId(0x8d, &mPos);
             }
@@ -193,7 +193,7 @@ BOOL UnkStruct_02148a5c::func_ov048_02147fd0() {
                 StartSoundId(0x8c, &mPos);
                 mUnk_4c8 = 0;
                 mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask | 0x83;
-                mCollider.mUnk_14.mUnk_14 = mCollider.mUnk_14.mUnk_14 | 4;
+                mCollider.mUnk_14.mSecondCategoryMask = mCollider.mUnk_14.mSecondCategoryMask | 4;
             }
         }
         s32 v3 = 0;

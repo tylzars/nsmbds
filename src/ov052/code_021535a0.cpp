@@ -40,10 +40,10 @@
 #include "code_02061ac4.h"
 #include "code_02066e98.h"
 
-static inline Unk0215ae64Fn func_ov052_0215b648_inline() {
+static inline Unk0215ae64Fn GetUntilParticipantsReadyFunc() {
     return &SettingsScreen::AdvanceUntilParticipantsReady;
 }
-static inline Unk0215ae64Fn func_ov052_0215b768_inline() {
+static inline Unk0215ae64Fn GetResetBgScreensAndStateFunc() {
     return &SettingsScreen::ResetBgScreensAndState;
 }
 
@@ -53,11 +53,11 @@ static inline Unk0215ae64Fn func_ov052_0215b6a8_inline() {
     return &SettingsScreen::func_ov052_02153d38;
 }
 
-static inline Unk0215ae64Fn func_ov052_0215b750_inline() {
+static inline Unk0215ae64Fn GetUntilTransitionDoneFunc() {
     return &SettingsScreen::AdvanceUntilTransitionDone;
 }
 
-static inline Unk0215ae64Fn func_ov052_0215b770_inline() {
+static inline Unk0215ae64Fn GetHoldThenManualOrRandomEntryFunc() {
     return &SettingsScreen::AdvanceHoldThenManualOrRandomEntry;
 }
 
@@ -69,15 +69,15 @@ static inline Unk0215ae64Fn func_ov052_0215b6b8_inline() {
     return &SettingsScreen::func_ov052_02154244;
 }
 
-static inline Unk0215ae64Fn func_ov052_0215b718_inline() {
+static inline Unk0215ae64Fn GetEaseOffsetAndRestoreSubBg1Func() {
     return &SettingsScreen::AdvanceEaseOffsetAndRestoreSubBg1;
 }
 
-static inline Unk0215ae64Fn func_ov052_0215b778_inline() {
+static inline Unk0215ae64Fn GetRowLevelsAndSelectedRowFunc() {
     return &SettingsScreen::AdvanceRowLevelsAndSelectedRow;
 }
 
-static inline Unk0215ae64Fn func_ov052_0215b780_inline() {
+static inline Unk0215ae64Fn GetEnterRowsStateFunc() {
     return &SettingsScreen::EnterRowsState;
 }
 
@@ -93,7 +93,7 @@ u8 data_ov052_0215c884;
 u8 gLivesLevel;
 u8 gManualSelection;
 u8 gWinsBySlot[2];
-static inline Unk0215ae64Fn func_ov052_0215b748_inline() {
+static inline Unk0215ae64Fn GetStartGameWithLivesFunc() {
     return &SettingsScreen::StartGameWithLives;
 }
 static inline Unk0215ae64Fn func_ov052_0215b740_inline() {
@@ -104,7 +104,7 @@ static inline Unk0215ae64Fn func_ov052_0215b678_inline() {
     return &SettingsScreen::func_ov052_02153d20;
 }
 
-static inline Unk0215ae64Fn func_ov052_0215b730_inline() {
+static inline Unk0215ae64Fn GetEaseOffsetThenResetFunc() {
     return &SettingsScreen::AdvanceEaseOffsetThenReset;
 }
 
@@ -114,19 +114,19 @@ static inline Unk0215ae64Fn func_ov052_0215b668_inline() {
     return &SettingsScreen::func_ov052_02153ac4;
 }
 
-static inline Unk0215ae64Fn func_ov052_0215b638_inline() {
+static inline Unk0215ae64Fn GetSlideOutToRowsFunc() {
     return &SettingsScreen::AdvanceSlideOutToRows;
 }
 
-static inline Unk0215ae64Fn func_ov052_0215b710_inline() {
+static inline Unk0215ae64Fn GetConfirmShiftAwayFunc() {
     return &SettingsScreen::AdvanceConfirmShiftAway;
 }
 
-static inline Unk0215ae64Fn func_ov052_0215b708_inline() {
+static inline Unk0215ae64Fn GetConfirmShiftBackFunc() {
     return &SettingsScreen::AdvanceConfirmShiftBack;
 }
 
-static inline Unk0215ae64Fn func_ov052_0215b700_inline() {
+static inline Unk0215ae64Fn GetEnterEntryInputStateFunc() {
     return &SettingsScreen::EnterEntryInputState;
 }
 
@@ -134,18 +134,18 @@ static inline Unk0215ae64Fn func_ov052_0215b658_inline() {
     return &SettingsScreen::func_ov052_02153d44;
 }
 
-static inline Unk0215ae64Fn func_ov052_0215b6f0_inline() {
+static inline Unk0215ae64Fn GetDrawEntriesAndBackButtonFunc() {
     return &SettingsScreen::DrawEntriesAndBackButton;
 }
 
 static inline Unk0215ae64Fn func_ov052_0215b6e8_inline() {
     return &SettingsScreen::func_ov052_02153d08;
 }
-static inline Unk0215ae64Fn func_ov052_0215b6e0_inline() {
-    return &SettingsScreen::func_ov052_02153d14;
+static inline Unk0215ae64Fn GetDrawRowsAndButtonsWrapperFunc() {
+    return &SettingsScreen::DrawRowsAndButtonsWrapper;
 }
 
-static inline Unk0215ae64Fn func_ov052_0215b6d8_inline() {
+static inline Unk0215ae64Fn GetDrawRowsAndButtonsFunc() {
     return &SettingsScreen::DrawRowsAndButtons;
 }
 
@@ -165,20 +165,20 @@ static inline Unk0215ae64Fn func_ov052_0215b720_inline() {
     return &SettingsScreen::func_ov052_02153b04;
 }
 
-static inline Unk0215ae64Fn func_ov052_0215b738_inline() {
+static inline Unk0215ae64Fn GetSlideOutToEntriesFunc() {
     return &SettingsScreen::AdvanceSlideOutToEntries;
 }
 
-static inline Unk0215ae64Fn func_ov052_0215b758_inline() {
+static inline Unk0215ae64Fn GetSlideInUntilReadyFunc() {
     return &SettingsScreen::AdvanceSlideInUntilReady;
 }
 
-static inline Unk0215ae64Fn func_ov052_0215b760_inline() {
+static inline Unk0215ae64Fn GetSelectedEntryByInputFunc() {
     return &SettingsScreen::AdvanceSelectedEntryByInput;
 }
 
-static inline Unk0215ae64Fn func_ov052_0215b698_inline() {
-    return &SettingsScreen::func_ov052_02153ad0;
+static inline Unk0215ae64Fn GetDrawByManualSelectionFunc() {
+    return &SettingsScreen::DrawByManualSelection;
 }
 
 static inline Unk0215ae64Fn func_ov052_0215b690_inline() {
@@ -192,25 +192,25 @@ static inline Unk0215ae64Fn func_ov052_0215b620_inline() {
     return &SettingsScreen::func_ov052_02153d2c;
 }
 
-static inline Unk0215ae64Fn func_ov052_0215b680_inline() {
+static inline Unk0215ae64Fn GetHoldThenConfirmOrBackFunc() {
     return &SettingsScreen::AdvanceHoldThenConfirmOrBack;
 }
 static inline Unk0215ae64Fn func_ov052_0215b630_inline() {
     return &SettingsScreen::func_ov052_02153cfc;
 }
 
-static inline Unk0215ae64Fn func_ov052_0215b670_inline() {
+static inline Unk0215ae64Fn GetSlideInToRowsFunc() {
     return &SettingsScreen::AdvanceSlideInToRows;
 }
-static inline Unk0215ae64Fn func_ov052_0215b640_inline() {
-    return &SettingsScreen::func_ov052_02153ab8;
+static inline Unk0215ae64Fn GetDrawEntriesAndBackButtonWrapperFunc() {
+    return &SettingsScreen::DrawEntriesAndBackButtonWrapper;
 }
 
 static inline Unk0215ae64Fn func_ov052_0215b650_inline() {
     return &SettingsScreen::func_ov052_02153d50;
 }
 
-static inline Unk0215ae64Fn func_ov052_0215b660_inline() {
+static inline Unk0215ae64Fn GetSlideInToEntriesFunc() {
     return &SettingsScreen::AdvanceSlideInToEntries;
 }
 
@@ -234,7 +234,7 @@ void SettingsScreen::LoadBgAndObjCharFiles() {
     LoadCompressedFileInto(0xc920, SUB_OBJ_VRAM_PTR);
 }
 
-void SettingsScreen::func_ov052_02155c9c() {
+void SettingsScreen::LoadPalettes() {
     LoadCompressedFileInto(0xc90e, BG_PLTT_PTR);
     LoadCompressedFileInto(0xc910, OBJ_PLTT_PTR);
     MIi_CpuCopyFast(BG_PLTT_PTR, SUB_BG_PLTT_PTR, 0xe0);
@@ -256,13 +256,13 @@ void SettingsScreen::LoadBgScreenFiles() {
     LoadCompressedFileInto(0xc90f, G2S_GetBG3ScrPtr());
 }
 
-void SettingsScreen::func_ov052_02155b00() {
+void SettingsScreen::LoadSettingFilesByState() {
     if (mState == 0 || mState == 16) {
-        void *a = func_02009c64(0xc91c, 0);
-        func_02004564(0, (Unk02003bf8E *) func_02009c64(0xc91d, 0), a);
+        void *firstFileData = func_02009c64(0xc91c, 0);
+        func_02004564(0, (Unk02003bf8E *) func_02009c64(0xc91d, 0), firstFileData);
     } else {
-        void *a = func_02009c64(0xc91e, 0);
-        func_02004564(0, (Unk02003bf8E *) func_02009c64(0xc91f, 0), a);
+        void *secondFileData = func_02009c64(0xc91e, 0);
+        func_02004564(0, (Unk02003bf8E *) func_02009c64(0xc91f, 0), secondFileData);
     }
     mUnk_70 = data_0208588c[1]->mEntries;
 }
@@ -325,7 +325,7 @@ s32 SettingsScreen::TryInitOnCreate() {
     reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~0x40;
     LoadBgAndObjCharFiles();
     LoadBgScreenFiles();
-    func_ov052_02155b00();
+    LoadSettingFilesByState();
     mTimer = 30;
     mSlideOffset.mX = 0;
     mSlideOffset.mY = 0x100000;
@@ -341,10 +341,10 @@ s32 SettingsScreen::TryInitOnCreate() {
     reg_G2S_DB_BG3OFS = 0;
     ResetAllSlots();
     ClearFlagsAndTimers();
-    func_ov052_02155c9c();
-    mUnk_74.func_020180c0(4);
+    LoadPalettes();
+    mTextPanel.func_020180c0(4);
     s32 v2 = IsMultiBootParentActive() != 0 ? 10 : 11;
-    mUnk_74.func_02017e14(&v2);
+    mTextPanel.func_02017e14(&v2);
     if (data_0203bd2c == 6 || data_0203bd2c == 1 || data_0203bd2c == 10) {
         mSelectedRow = 0;
         gSelectedEntry = 0;
@@ -379,7 +379,7 @@ s32 SettingsScreen::TryInitOnCreate() {
             return 1;
         }
         mState = 5;
-        func_ov052_02155b00();
+        LoadSettingFilesByState();
     }
     func_02005734();
     StartSeqUnlessCurrent(0x1f, 0);
@@ -388,7 +388,7 @@ s32 SettingsScreen::TryInitOnCreate() {
 }
 
 s32 SettingsScreen::Release() {
-    mUnk_74.func_020180a4();
+    mTextPanel.func_020180a4();
     func_02005700();
     return 1;
 }
@@ -404,13 +404,13 @@ void SettingsScreen::AdvanceSlideTowardZero() {
 
 s32 SettingsScreen::AdvanceOnExecute() {
     static Unk0215ae64Fn data_ov052_0215c8c0[20] = {
-        func_ov052_0215b758_inline(), func_ov052_0215b648_inline(), func_ov052_0215b780_inline(),
-        func_ov052_0215b778_inline(), func_ov052_0215b770_inline(), func_ov052_0215b768_inline(),
-        func_ov052_0215b760_inline(), func_ov052_0215b680_inline(), func_ov052_0215b750_inline(),
-        func_ov052_0215b748_inline(), func_ov052_0215b740_inline(), func_ov052_0215b670_inline(),
-        func_ov052_0215b738_inline(), func_ov052_0215b730_inline(), func_ov052_0215b660_inline(),
-        func_ov052_0215b638_inline(), func_ov052_0215b718_inline(), func_ov052_0215b710_inline(),
-        func_ov052_0215b708_inline(), func_ov052_0215b700_inline(),
+        GetSlideInUntilReadyFunc(),       GetUntilParticipantsReadyFunc(),      GetEnterRowsStateFunc(),
+        GetRowLevelsAndSelectedRowFunc(), GetHoldThenManualOrRandomEntryFunc(), GetResetBgScreensAndStateFunc(),
+        GetSelectedEntryByInputFunc(),    GetHoldThenConfirmOrBackFunc(),       GetUntilTransitionDoneFunc(),
+        GetStartGameWithLivesFunc(),      func_ov052_0215b740_inline(),         GetSlideInToRowsFunc(),
+        GetSlideOutToEntriesFunc(),       GetEaseOffsetThenResetFunc(),         GetSlideInToEntriesFunc(),
+        GetSlideOutToRowsFunc(),          GetEaseOffsetAndRestoreSubBg1Func(),  GetConfirmShiftAwayFunc(),
+        GetConfirmShiftBackFunc(),        GetEnterEntryInputStateFunc(),
     };
     RefreshTouchState();
     if (mTimer > 0) {
@@ -697,7 +697,7 @@ void SettingsScreen::AdvanceEaseOffsetThenReset() {
     if (ApproachTargetValueByFraction(&mSlideOffset.mY, 0x100000, 0x300, 0x28000, 0x3000) == 0) {
         MI_CpuCopy8(SUB_BG_PLTT_U8 + 0xba, SUB_BG_PLTT_U8 + 0xb4, 6);
         mState = 5;
-        func_ov052_02155b00();
+        LoadSettingFilesByState();
     }
     mDrawOffset.mX = mSlideOffset.mX;
     mDrawOffset.mY = mSlideOffset.mY;
@@ -714,7 +714,7 @@ void SettingsScreen::ResetBgScreensAndState() {
     mState = 14;
     mBackSelected = 0;
     s32 b = IsMultiBootParentActive() != 0 ? 12 : 13;
-    mUnk_74.func_02017e14(&b);
+    mTextPanel.func_02017e14(&b);
     mDrawOffset.mX = mSlideOffset.mX;
     mDrawOffset.mY = mSlideOffset.mY;
 }
@@ -834,7 +834,7 @@ void SettingsScreen::AdvanceHoldThenConfirmOrBack() {
             gSelectedEntry = 0;
             mState = 15;
             s32 a = IsMultiBootParentActive() != 0 ? 10 : 11;
-            mUnk_74.func_02017e14(&a);
+            mTextPanel.func_02017e14(&a);
         } else {
             ConfirmSelectedEntry();
         }
@@ -858,7 +858,7 @@ void SettingsScreen::StartGameWithLives() {
     SetLivesRemaining(0, gLivesByLevel[gLivesLevel]);
     SetLivesRemaining(1, gLivesByLevel[gLivesLevel]);
     s32 a = data_02085a84;
-    u8 selectedEntryValue = func_ov052_02153a80();
+    u8 selectedEntryValue = GetEntryArchiveIndex();
     func_0200696c(0xf, (u8) a, 9, selectedEntryValue, 0, data_020887f0, 3, data_0208ae54[0], data_0208ae54[1], 0, 0xff,
                   1, 1, 0xff, 0, 0, -1);
     data_02088f48.mUnk_00.func_02007c44();
@@ -877,7 +877,7 @@ void SettingsScreen::AdvanceSlideOutToRows() {
 
 void SettingsScreen::AdvanceEaseOffsetAndRestoreSubBg1() {
     if (ApproachTargetValueByFraction(&mSlideOffset.mY, 0x100000, 0x300, 0x28000, 0x3000) == 0) {
-        func_ov052_02155b00();
+        LoadSettingFilesByState();
         mSlideOffset.mX = 0;
         MI_CpuCopy8(mSubBg1ScreenData, G2S_GetBG1ScrPtr(), mSubBg1ScreenSize);
         if (IsMultiBootParentActive() != 0) {
@@ -901,13 +901,26 @@ ReservedByte data_ov052_0215c8ac;
 
 s32 SettingsScreen::DrawObject() {
     static Unk0215ae64Fn data_ov052_0215c960[20] = {
-        func_ov052_0215b6b8_inline(), func_ov052_0215b6c8_inline(), func_ov052_0215b6d0_inline(),
-        func_ov052_0215b6d8_inline(), func_ov052_0215b6e0_inline(), func_ov052_0215b6e8_inline(),
-        func_ov052_0215b6f0_inline(), func_ov052_0215b6f8_inline(), func_ov052_0215b720_inline(),
-        func_ov052_0215b698_inline(), func_ov052_0215b690_inline(), func_ov052_0215b688_inline(),
-        func_ov052_0215b620_inline(), func_ov052_0215b678_inline(), func_ov052_0215b630_inline(),
-        func_ov052_0215b668_inline(), func_ov052_0215b640_inline(), func_ov052_0215b650_inline(),
-        func_ov052_0215b658_inline(), func_ov052_0215b6a8_inline(),
+        func_ov052_0215b6b8_inline(),
+        func_ov052_0215b6c8_inline(),
+        func_ov052_0215b6d0_inline(),
+        GetDrawRowsAndButtonsFunc(),
+        GetDrawRowsAndButtonsWrapperFunc(),
+        func_ov052_0215b6e8_inline(),
+        GetDrawEntriesAndBackButtonFunc(),
+        func_ov052_0215b6f8_inline(),
+        func_ov052_0215b720_inline(),
+        GetDrawByManualSelectionFunc(),
+        func_ov052_0215b690_inline(),
+        func_ov052_0215b688_inline(),
+        func_ov052_0215b620_inline(),
+        func_ov052_0215b678_inline(),
+        func_ov052_0215b630_inline(),
+        func_ov052_0215b668_inline(),
+        GetDrawEntriesAndBackButtonWrapperFunc(),
+        func_ov052_0215b650_inline(),
+        func_ov052_0215b658_inline(),
+        func_ov052_0215b6a8_inline(),
     };
     (this->*data_ov052_0215c960[mState])();
     return 1;
@@ -933,7 +946,7 @@ void SettingsScreen::DrawRowsAndButtons() {
     s32 z = -(mSlideOffset.mY >> 12);
     s32 x = -(mDrawOffset.mX >> 12);
     s32 y = -(mDrawOffset.mY >> 12);
-    mUnk_74.func_02018060();
+    mTextPanel.func_02018060();
     u8 a;
     if (mSelectedRow == 0) {
         a = 0;
@@ -1046,7 +1059,7 @@ void SettingsScreen::func_ov052_02153d20() {
     DrawRowsAndButtons();
 }
 
-void SettingsScreen::func_ov052_02153d14() {
+void SettingsScreen::DrawRowsAndButtonsWrapper() {
     DrawRowsAndButtons();
 }
 
@@ -1060,7 +1073,7 @@ void SettingsScreen::func_ov052_02153cfc() {
 
 void SettingsScreen::DrawEntriesAndBackButton() {
     s32 verticalOffset = -(mSlideOffset.mY >> 12);
-    mUnk_74.func_02018060();
+    mTextPanel.func_02018060();
     func_0200419c(1, data_ov052_0215b7c4[data_ov052_0215c884], 0, 0, 0, 0, 0, 0, 0, 0, verticalOffset);
     func_0200419c(0, &data_ov052_0215ba84, 0, 0, 0, 0, 0, 0, 0, 0, verticalOffset);
     s32 i;
@@ -1098,7 +1111,7 @@ void SettingsScreen::func_ov052_02153b04() {
     }
 }
 
-void SettingsScreen::func_ov052_02153ad0() {
+void SettingsScreen::DrawByManualSelection() {
     if (gManualSelection == 0) {
         DrawRowsAndButtons();
     } else {
@@ -1110,19 +1123,19 @@ void SettingsScreen::func_ov052_02153ac4() {
     DrawEntriesAndBackButton();
 }
 
-void SettingsScreen::func_ov052_02153ab8() {
+void SettingsScreen::DrawEntriesAndBackButtonWrapper() {
     DrawEntriesAndBackButton();
 }
 
-u8 func_ov052_02153a9c(void) {
+u8 GetGoalCount(void) {
     return data_ov052_0215aee4[gSecondRowLevel];
 }
 
-u8 func_ov052_02153a80(void) {
+u8 GetEntryArchiveIndex(void) {
     return data_ov052_0215aeec[gSelectedEntry];
 }
 
-u8 func_ov052_02153a64(void) {
+u8 GetGoalWinCount(void) {
     return data_ov052_0215aee8[gFirstRowLevel];
 }
 

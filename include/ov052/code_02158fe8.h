@@ -6,18 +6,18 @@ struct OamSourceEntry;
 class UnkStruct_020031f0;
 class Process;
 
-struct Unk0215c7b4 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ void *mUnk_0c;
-    /* 10 */ s32 mUnk_10[3][3];
-    /* 34 */ void *mUnk_34;
+struct WinMarksLayout {
+    /* 00 */ s32 mPlainImageIndex;
+    /* 04 */ void *mPlainImageRecord;
+    /* 08 */ s32 mPaletteImageIndex;
+    /* 0c */ void *mPaletteImageRecord;
+    /* 10 */ s32 mMarkImageIndices[3][3];
+    /* 34 */ void *mMarkRecord;
 };
 
-struct Unk0215c734 {
-    /* 00 */ OamSourceEntry *mUnk_00;
-    /* 04 */ s32 mUnk_04[5];
+struct LifeIconsLayout {
+    /* 00 */ OamSourceEntry *mIconOamEntry;
+    /* 04 */ s32 mIconIndices[5];
 };
 
 struct CoinIconsLayout {
@@ -25,8 +25,8 @@ struct CoinIconsLayout {
     /* 04 */ s32 mIconIndices[10];
 };
 
-extern Unk0215c7b4 gWinMarksLayoutByCharacter[];
-extern Unk0215c734 gLifeIconLayoutByCharacter[];
+extern WinMarksLayout gWinMarksLayoutByCharacter[];
+extern LifeIconsLayout gLifeIconLayoutByCharacter[];
 extern const CoinIconsLayout gCoinIconsLayoutByCharacter[2];
 extern OamSourceEntry *gCoinIconsOamEntries[2];
 
