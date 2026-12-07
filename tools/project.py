@@ -223,6 +223,7 @@ PATH_ADD_FLAGS = {
 # compiler makes while the header is precompiled (an `&C::f` constant in an inline body) are written at the end of
 # each user's data, after its vtables.
 PATH_PREFIX_HEADERS = {
+    "src/ov010/code_020fc988.cpp": "include/ov010/code_020fc988_pch.h",
     "src/ov010/code_020d0be4_ov010.cpp": "include/ov010/code_020d0be4_ov010_pch.h",
     "src/ov054/code_02155f04_ov054.cpp": "include/ov054/code_02155f04_ov054_pch.h",
 }

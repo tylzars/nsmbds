@@ -1,3 +1,4 @@
+#include "ov010/code_020fc988_pch.h"
 #include "main/code_020204d0.h"
 
 #include "ov010/code_0211e670.h"
@@ -2817,14 +2818,6 @@ void SlotPlayer::StartPeaPlantEntrance() {
     SetActionFunc(func_ov010_02127bf8_inline(), 0);
 }
 
-static inline const Unk02020608Fn1 &data_ov010_02129194_inline() {
-    return &SlotPlayer::AdvanceDefaultAction;
-}
-
-static inline BOOL func_ov010_0211f1d0_inline(SlotPlayer *a) {
-    return a->mActionFunc == data_ov010_02129194_inline();
-}
-
 void SlotPlayer::func_ov010_0211f34c(s32 selector) {
     s32 funcArgument = 1;
     SetCurrentFunc(func_ov010_02127bf0_inline(), (s32) &funcArgument);
@@ -2853,7 +2846,7 @@ void SlotPlayer::StartBlockedWithAnimation(s32 actionArgument) {
 }
 
 void SlotPlayer::EnterDefaultActionUnlessAlready() {
-    if (func_ov010_0211f1d0_inline(this)) {
+    if (func_ov010_0211f1d0_inline2(this)) {
         return;
     }
     mUnk_77c &= ~0x80;
