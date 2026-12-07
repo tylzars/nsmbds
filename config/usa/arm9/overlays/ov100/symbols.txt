@@ -113,16 +113,16 @@ __sinit_code_02187b30_ov100.cpp kind:function(arm,size=0x50) addr:0x02188f80 loc
 .p__sinit_code_02187b30_ov100.cpp kind:data(word) addr:0x02188fd0 local
 _ZTV18UnkStruct_02188fe8 kind:data(word[69]) addr:0x02188fe0
 @2251 kind:data(any) addr:0x021890f4 local
-@2342 kind:data(any) addr:0x021890fc local
-@2336 kind:data(any) addr:0x02189104 local
-@2330 kind:data(any) addr:0x0218910c local
-@2324 kind:data(any) addr:0x02189114 local
-@2318 kind:data(any) addr:0x0218911c local
-@2312 kind:data(any) addr:0x02189124 local
-@2306 kind:data(any) addr:0x0218912c local
-@2300 kind:data(any) addr:0x02189134 local
-@2294 kind:data(any) addr:0x0218913c local
-@2288 kind:data(any) addr:0x02189144 local
+@2346 kind:data(any) addr:0x021890fc local
+@2340 kind:data(any) addr:0x02189104 local
+@2334 kind:data(any) addr:0x0218910c local
+@2328 kind:data(any) addr:0x02189114 local
+@2322 kind:data(any) addr:0x0218911c local
+@2316 kind:data(any) addr:0x02189124 local
+@2310 kind:data(any) addr:0x0218912c local
+@2304 kind:data(any) addr:0x02189134 local
+@2298 kind:data(any) addr:0x0218913c local
+@2292 kind:data(any) addr:0x02189144 local
 @2256 kind:data(any) addr:0x0218914c local
 @2246 kind:data(any) addr:0x02189154 local
 @2241 kind:data(any) addr:0x0218915c local

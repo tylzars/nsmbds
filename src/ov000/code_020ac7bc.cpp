@@ -17,7 +17,7 @@ void func_ov000_020acce4(s32 a) {
     data_ov000_020cabf4 = data_ov000_020cac54[a];
 }
 
-u32 TileContact::FindTopContactsWithWrap(u32 a) {
+u32 TileContact::FindTopContactsWithWrap(u32 a, s32 b) {
     u32 r;
 
     r = FindTopContacts(a, 0);

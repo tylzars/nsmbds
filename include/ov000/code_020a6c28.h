@@ -75,7 +75,7 @@ public:
     BOOL TryStoreBestTile(u32 a);
     u32 FindSideContacts(u32 a, u32 b, s32 c);
     u32 FindTopContacts(u32 a, s32 b);
-    u32 FindTopContactsWithWrap(u32 a);
+    u32 FindTopContactsWithWrap(u32 a, s32 b);
     BOOL TryGetSideBounds(Vector *a, u32 b);
     BOOL TryGetUndersideBounds(Vector *a);
     void CollectCoinTile(u16 a, u16 b, s32 c, Vector *d);
@@ -100,10 +100,10 @@ public:
     void ResetResult();
     void ResetBounds();
     u32 func_ov000_020aba68(Bounds *a, u32 b, s32 c);
-    u32 func_ov000_020abc90(Bounds *a, u32 b);
-    u32 FindSideContactsWithWrap(u32 a, u32 b);
+    u32 func_ov000_020abc90(Bounds *a, u32 b, s32 c);
+    u32 FindSideContactsWithWrap(u32 a, u32 b, s32 c);
     u32 FindUndersideContacts(u32 a, s32 b);
-    u32 FindUndersideContactsWithWrap(u32 a);
+    u32 FindUndersideContactsWithWrap(u32 a, s32 b);
     u32 func_ov000_020a76ec(Vector *a);
     u32 func_ov000_020a7818(Vector *a, s32 b);
     u32 func_ov000_020a7a4c(Vector *a);

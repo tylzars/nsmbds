@@ -60,11 +60,11 @@ public:
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    BOOL func_ov049_02147718();
-    BOOL func_ov049_021477d0();
-    BOOL func_ov049_021478a0();
-    BOOL func_ov049_021478ec();
-    BOOL func_ov049_02147998();
+    BOOL func_ov049_02147718(s32 a);
+    BOOL func_ov049_021477d0(s32 a);
+    BOOL func_ov049_021478a0(s32 a);
+    BOOL func_ov049_021478ec(s32 a);
+    BOOL func_ov049_02147998(s32 a);
     BOOL func_ov049_02147a7c();
     void func_ov049_02147aec();
     s32 func_ov049_02147b54();

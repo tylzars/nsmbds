@@ -14,59 +14,59 @@
 #include "code_01ff9010.h"
 
 static inline Unk02148004Fn func_ov049_021471dc_inline14() {
-    return (Unk02148004Fn) &UnkStruct_02148004::func_ov049_021478ec;
+    return &UnkStruct_02148004::func_ov049_021478ec;
 }
 
 static inline Unk02148004FnB func_ov049_021471dc_inline9() {
-    return (Unk02148004FnB) &UnkStruct_02148004::FlushBufferAndDrawAtPosition;
+    return &UnkStruct_02148004::FlushBufferAndDrawAtPosition;
 }
 
 static inline Unk02148004Fn func_ov049_021471dc_inline1() {
-    return (Unk02148004Fn) &UnkStruct_02148004::func_ov049_02147998;
+    return &UnkStruct_02148004::func_ov049_02147998;
 }
 
 static inline Unk02148004FnB func_ov049_021471dc_inline2() {
-    return (Unk02148004FnB) &UnkStruct_02148004::func_ov049_02147ea8;
+    return &UnkStruct_02148004::func_ov049_02147ea8;
 }
 
 static inline Unk02148004Fn func_ov049_021471dc_inline3() {
-    return (Unk02148004Fn) &UnkStruct_02148004::func_ov049_02147718;
+    return &UnkStruct_02148004::func_ov049_02147718;
 }
 
 static inline Unk02148004Fn func_ov049_021471dc_inline4() {
-    return (Unk02148004Fn) &UnkStruct_02148004::func_ov049_021478ec;
+    return &UnkStruct_02148004::func_ov049_021478ec;
 }
 
 static inline Unk02148004FnB func_ov049_021471dc_inline5() {
-    return (Unk02148004FnB) &UnkStruct_02148004::FlushBufferAndDrawAtPosition;
+    return &UnkStruct_02148004::FlushBufferAndDrawAtPosition;
 }
 
 static inline Unk02148004Fn func_ov049_021471dc_inline6() {
-    return (Unk02148004Fn) &UnkStruct_02148004::func_ov049_021478a0;
+    return &UnkStruct_02148004::func_ov049_021478a0;
 }
 
 static inline Unk02148004FnB func_ov049_021471dc_inline7() {
-    return (Unk02148004FnB) &UnkStruct_02148004::FlushBufferAndDrawAtPosition;
+    return &UnkStruct_02148004::FlushBufferAndDrawAtPosition;
 }
 
 static inline Unk02148004Fn func_ov049_021471dc_inline8() {
-    return (Unk02148004Fn) &UnkStruct_02148004::func_ov049_02147718;
+    return &UnkStruct_02148004::func_ov049_02147718;
 }
 
 static inline Unk02148004Fn func_ov049_021471dc_inline12() {
-    return (Unk02148004Fn) &UnkStruct_02148004::func_ov049_02147998;
+    return &UnkStruct_02148004::func_ov049_02147998;
 }
 
 static inline Unk02148004Fn func_ov049_021471dc_inline10() {
-    return (Unk02148004Fn) &UnkStruct_02148004::func_ov049_021477d0;
+    return &UnkStruct_02148004::func_ov049_021477d0;
 }
 
 static inline Unk02148004Fn func_ov049_021471dc_inline13() {
-    return (Unk02148004Fn) &UnkStruct_02148004::func_ov049_02147718;
+    return &UnkStruct_02148004::func_ov049_02147718;
 }
 
 static inline Unk02148004FnB func_ov049_021471dc_inline11() {
-    return (Unk02148004FnB) &UnkStruct_02148004::FlushBufferAndDrawAtPosition;
+    return &UnkStruct_02148004::FlushBufferAndDrawAtPosition;
 }
 
 inline Vector::Vector() {}
@@ -234,7 +234,7 @@ BOOL UnkStruct_02148004::func_ov049_02147a7c() {
     return 0;
 }
 
-BOOL UnkStruct_02148004::func_ov049_02147998() {
+BOOL UnkStruct_02148004::func_ov049_02147998(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -257,7 +257,7 @@ BOOL UnkStruct_02148004::func_ov049_02147998() {
     return 1;
 }
 
-BOOL UnkStruct_02148004::func_ov049_021478ec() {
+BOOL UnkStruct_02148004::func_ov049_021478ec(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -278,7 +278,7 @@ BOOL UnkStruct_02148004::func_ov049_021478ec() {
     return 1;
 }
 
-BOOL UnkStruct_02148004::func_ov049_021478a0() {
+BOOL UnkStruct_02148004::func_ov049_021478a0(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -290,7 +290,7 @@ BOOL UnkStruct_02148004::func_ov049_021478a0() {
     return 1;
 }
 
-BOOL UnkStruct_02148004::func_ov049_021477d0() {
+BOOL UnkStruct_02148004::func_ov049_021477d0(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -313,7 +313,7 @@ BOOL UnkStruct_02148004::func_ov049_021477d0() {
     return 1;
 }
 
-BOOL UnkStruct_02148004::func_ov049_02147718() {
+BOOL UnkStruct_02148004::func_ov049_02147718(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;

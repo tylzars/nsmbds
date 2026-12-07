@@ -4,8 +4,10 @@
 #include "main/code_020030d8.h"
 
 class TileContact;
+struct Bounds;
 
-typedef u32 (TileContact::*Unk020a94c8Fn)(u32, s32, u32);
+typedef u32 (TileContact::*Unk020a94c8Fn)(u32, u32, s32);
+typedef u32 (TileContact::*Unk020a94c8FnB)(Bounds *, u32, s32);
 typedef u32 (TileContact::*Unk020cac04Fn)(u32, s32);
 
 struct Unk020a94c8D {

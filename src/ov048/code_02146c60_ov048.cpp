@@ -155,7 +155,7 @@ void UnkStruct_021487fc::func_ov048_02147174() {
     mUnk_598 = v3;
 }
 
-BOOL UnkStruct_021487fc::func_ov048_021470b4() {
+BOOL UnkStruct_021487fc::func_ov048_021470b4(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
@@ -200,7 +200,7 @@ s32 UnkStruct_021487fc::TryInitOnCreate() {
     mUnk_59c = 0;
     mUnk_5a1 = func_ov048_021473b0();
     mCurrentFunc = 0;
-    SetCurrentFunc((Unk021487fcFn) &UnkStruct_021487fc::func_ov048_021470b4, 0);
+    SetCurrentFunc(&UnkStruct_021487fc::func_ov048_021470b4, 0);
     mUnk_51c.SetupFromArgs(this, 0, 0, 0, 0x64000, -0x64000, 0, 0, 0);
     mUnk_51c.AddToList();
     return 1;

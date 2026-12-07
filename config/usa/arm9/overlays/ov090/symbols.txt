@@ -239,7 +239,7 @@ data_ov090_02185088 kind:data(any) addr:0x02185088 ambiguous
 @3606 kind:data(any) addr:0x02185210 local
 @3600 kind:data(any) addr:0x02185218 local
 @3594 kind:data(any) addr:0x02185220 local
-@3674 kind:data(any) addr:0x02185228 local
+@3678 kind:data(any) addr:0x02185228 local
 data_ov090_02185230 kind:data(any) addr:0x02185230 ambiguous
 data_ov090_02185350 kind:data(any) addr:0x02185350 ambiguous
 @6652 kind:data(any) addr:0x02185470 local

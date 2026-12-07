@@ -85,11 +85,11 @@ public:
     void DrawLinks();
     void Update(Vector *a);
     void Init(Vector *a);
-    void NopHandler();
+    void NopHandler(Vector *a);
     void AdvanceFollowTrail(Vector *a);
     Vector GetTrailPosition(s32 a);
     void AdvanceHang(Vector *a);
-    void AdvanceWave();
+    void AdvanceWave(Vector *a);
     void AdvanceStretchToAnchor(Vector *a);
     void ClampLinksHorizontal(Vector *a, s32 b);
     void UpdateLinksFall(Vector *a);

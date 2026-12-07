@@ -19,23 +19,23 @@
 #include "code_02044cc8.h"
 
 static inline Unk02146884Fn func_ov040_02143b94_inline3() {
-    return (Unk02146884Fn) &UnkStruct_02146884::func_ov040_02144060;
+    return &UnkStruct_02146884::func_ov040_02144060;
 }
 
 static inline Unk02146884Fn func_ov040_02143b94_inline5() {
-    return (Unk02146884Fn) &UnkStruct_02146884::func_ov040_02144170;
+    return &UnkStruct_02146884::func_ov040_02144170;
 }
 
 static inline Unk02146884Fn func_ov040_02143b94_inline4() {
-    return (Unk02146884Fn) &UnkStruct_02146884::func_ov040_02144954;
+    return &UnkStruct_02146884::func_ov040_02144954;
 }
 
 static inline Unk02146884Fn func_ov040_02143b94_inline1() {
-    return (Unk02146884Fn) &UnkStruct_02146884::func_ov040_02144954;
+    return &UnkStruct_02146884::func_ov040_02144954;
 }
 
 static inline Unk02146884Fn func_ov040_02143b94_inline2() {
-    return (Unk02146884Fn) &UnkStruct_02146884::func_ov040_02144170;
+    return &UnkStruct_02146884::func_ov040_02144170;
 }
 
 inline Vector::Vector() {}
@@ -92,7 +92,7 @@ BOOL UnkStruct_02146884::SetCurrentFunc(Unk02146884Fn newFunc, s32 b) {
     return TRUE;
 }
 
-BOOL UnkStruct_02146884::func_ov040_02144954() {
+BOOL UnkStruct_02146884::func_ov040_02144954(s32 a) {
     s32 s = mCurrentFuncStep;
     if (s == 0) {
         mUnk_3f4.StartAnimation(2, 0, 0x1000, 0);
@@ -156,7 +156,7 @@ BOOL UnkStruct_02146884::func_ov040_02144954() {
     return 1;
 }
 
-BOOL UnkStruct_02146884::func_ov040_02144170() {
+BOOL UnkStruct_02146884::func_ov040_02144170(s32 a) {
     s32 s = mCurrentFuncStep;
     if (s == 0) {
         mUnk_3f4.StartAnimation(2, 0, 0x1000, 0);
@@ -357,7 +357,7 @@ BOOL UnkStruct_02146884::func_ov040_02144170() {
     return 1;
 }
 
-BOOL UnkStruct_02146884::func_ov040_02144060() {
+BOOL UnkStruct_02146884::func_ov040_02144060(s32 a) {
     s32 s = mCurrentFuncStep;
     if (s == 0) {
         mUnk_562 = 0;

@@ -6,27 +6,27 @@
 #include "code_01ffcedc.h"
 
 static inline Unk02173200Fn GetFollowTrailFunc() {
-    return (Unk02173200Fn) &WanwanChain::AdvanceFollowTrail;
+    return &WanwanChain::AdvanceFollowTrail;
 }
 
 static inline Unk02173200Fn GetStretchToAnchorFunc() {
-    return (Unk02173200Fn) &WanwanChain::AdvanceStretchToAnchor;
+    return &WanwanChain::AdvanceStretchToAnchor;
 }
 
 static inline Unk02173200Fn GetWaveFunc() {
-    return (Unk02173200Fn) &WanwanChain::AdvanceWave;
+    return &WanwanChain::AdvanceWave;
 }
 
 static inline Unk021730d8Fn GetFallFunc() {
-    return (Unk021730d8Fn) &ChainLink::AdvanceFall;
+    return &ChainLink::AdvanceFall;
 }
 
 static inline Unk021730d8Fn GetLinkNopHandlerFunc() {
-    return (Unk021730d8Fn) &ChainLink::NopHandler;
+    return &ChainLink::NopHandler;
 }
 
 static inline Unk02173200Fn GetChainNopHandlerFunc() {
-    return (Unk02173200Fn) &WanwanChain::NopHandler;
+    return &WanwanChain::NopHandler;
 }
 
 inline Vector::Vector() {}
@@ -167,7 +167,7 @@ void WanwanChain::AdvanceStretchToAnchor(Vector *headPos) {
     }
 }
 
-void WanwanChain::AdvanceWave() {
+void WanwanChain::AdvanceWave(Vector *a) {
     s16 waveSine = data_02080304[(mWaveAngle >> 4) * 2];
     s32 linkAngle = 0x924;
     ChainLink *link = mLinks;
@@ -217,7 +217,7 @@ void WanwanChain::AdvanceFollowTrail(Vector *headPos) {
     }
 }
 
-void WanwanChain::NopHandler() {}
+void WanwanChain::NopHandler(Vector *a) {}
 
 void WanwanChain::Init(Vector *anchorPos) {
     mHandlerFunc = GetStretchToAnchorFunc();

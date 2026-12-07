@@ -21,39 +21,39 @@
 #include "code_0205a094.h"
 
 static inline Unk02170144Fn func_ov054_021629d4_inline9() {
-    return (Unk02170144Fn) &WYougan::func_ov054_02163f5c;
+    return &WYougan::func_ov054_02163f5c;
 }
 
 static inline Unk02170144Fn func_ov054_021629d4_inline7() {
-    return (Unk02170144Fn) &WYougan::func_ov054_0216400c;
+    return &WYougan::func_ov054_0216400c;
 }
 
 static inline Unk02170144Fn func_ov054_021629d4_inline5() {
-    return (Unk02170144Fn) &WYougan::func_ov054_021636f0;
+    return &WYougan::func_ov054_021636f0;
 }
 
 static inline Unk02170144Fn func_ov054_021629d4_inline8() {
-    return (Unk02170144Fn) &WYougan::func_ov054_0216400c;
+    return &WYougan::func_ov054_0216400c;
 }
 
 static inline Unk02170144Fn func_ov054_021629d4_inline6() {
-    return (Unk02170144Fn) &WYougan::func_ov054_0216400c;
+    return &WYougan::func_ov054_0216400c;
 }
 
 static inline Unk02170144Fn func_ov054_021629d4_inline2() {
-    return (Unk02170144Fn) &WYougan::func_ov054_0216400c;
+    return &WYougan::func_ov054_0216400c;
 }
 
 static inline Unk02170144Fn func_ov054_021629d4_inline3() {
-    return (Unk02170144Fn) &WYougan::func_ov054_02163f5c;
+    return &WYougan::func_ov054_02163f5c;
 }
 
 static inline Unk02170144Fn func_ov054_021629d4_inline4() {
-    return (Unk02170144Fn) &WYougan::func_ov054_0216400c;
+    return &WYougan::func_ov054_0216400c;
 }
 
 static inline Unk02170144Fn func_ov054_021629d4_inline1() {
-    return (Unk02170144Fn) &WYougan::func_ov054_0216400c;
+    return &WYougan::func_ov054_0216400c;
 }
 
 ProcessKindRecord data_ov054_02170130 = {{func_ov054_021644ec, 0x79, 0x8c}, LoadWYouganNsbmdAndObjVramFiles};

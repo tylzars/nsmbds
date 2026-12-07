@@ -466,7 +466,7 @@ s32 KoopaKey::TryInitOnCreate() {
             if (v6 == 0) {
                 break;
             }
-            BOOL v7 = v6->mCurrentFunc == (Unk02148004Fn) &UnkStruct_02148004::func_ov049_02147998;
+            BOOL v7 = v6->mCurrentFunc == &UnkStruct_02148004::func_ov049_02147998;
             if (v7 == 0) {
                 Vector *w = &v6->mPos;
                 b.x = w->x;

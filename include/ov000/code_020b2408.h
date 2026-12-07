@@ -174,7 +174,7 @@ public:
     void func_ov000_020bb390();
     void ResetSlot(Vector *b, s32 c, BOOL d);
     void func_ov000_020bc67c(s32 b);
-    void SetAllDisplayLayers();
+    void SetAllDisplayLayers(u32 b);
     void LoadBg1AndBg3ScreenData();
     s32 GetPathOffsetHorizontal(s32 a);
     void AdvancePathScroll(Unk020bbbdcG *a, Vector *b, Vector *c, s32 d);

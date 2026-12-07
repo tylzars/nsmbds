@@ -10,8 +10,8 @@
 class UnkStruct_021320d0;
 class Yajirusi;
 
-typedef void (UnkStruct_021320d0::*Unk021320d0Fn)();
-typedef void (Yajirusi::*Unk02132200Fn)();
+typedef BOOL (UnkStruct_021320d0::*Unk021320d0Fn)();
+typedef BOOL (Yajirusi::*Unk02132200Fn)();
 
 class UnkStruct_021320d0 : public AnimatedModelObject {
 public:

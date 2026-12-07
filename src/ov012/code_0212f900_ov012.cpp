@@ -391,19 +391,19 @@ const s32 data_ov012_02131ea0[2] = {-0x4000, 0x4000};
 Unk021320d0Fn data_ov012_02132508;
 
 static inline Unk021320d0Fn func_ov012_021301e0_inline() {
-    return (Unk021320d0Fn) &UnkStruct_021320d0::func_ov012_021301e0;
+    return &UnkStruct_021320d0::func_ov012_021301e0;
 }
 
 static inline Unk021320d0Fn func_ov012_02130104_inline() {
-    return (Unk021320d0Fn) &UnkStruct_021320d0::func_ov012_02130104;
+    return &UnkStruct_021320d0::func_ov012_02130104;
 }
 
 static inline Unk021320d0Fn func_ov012_021300bc_inline() {
-    return (Unk021320d0Fn) &UnkStruct_021320d0::func_ov012_021300bc;
+    return &UnkStruct_021320d0::func_ov012_021300bc;
 }
 
 static inline Unk021320d0Fn func_ov012_0213029c_inline() {
-    return (Unk021320d0Fn) &UnkStruct_021320d0::func_ov012_0213029c;
+    return &UnkStruct_021320d0::func_ov012_0213029c;
 }
 
 struct Init {

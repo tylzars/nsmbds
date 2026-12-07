@@ -8,7 +8,7 @@
 
 class UnkStruct_02146884;
 
-typedef void (UnkStruct_02146884::*Unk02146884Fn)(s32);
+typedef BOOL (UnkStruct_02146884::*Unk02146884Fn)(s32);
 
 class UnkStruct_02146884 : public ReactiveObject {
 public:
@@ -19,9 +19,9 @@ public:
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
     void AdvanceCurrentFunc(s32 a);
-    BOOL func_ov040_02144060();
-    BOOL func_ov040_02144170();
-    BOOL func_ov040_02144954();
+    BOOL func_ov040_02144060(s32 a);
+    BOOL func_ov040_02144170(s32 a);
+    BOOL func_ov040_02144954(s32 a);
     BOOL SetCurrentFunc(Unk02146884Fn a, s32 b);
 
     /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;

@@ -31,11 +31,11 @@ _ZN11WanwanChain9StartWaveEv kind:function(arm,size=0x30) addr:0x021733c0
 _ZN11WanwanChain9DrawLinksEv kind:function(arm,size=0xa0) addr:0x021733f0
 _ZN11WanwanChain6UpdateEP6Vector kind:function(arm,size=0x5c) addr:0x02173490
 _ZN11WanwanChain4InitEP6Vector kind:function(arm,size=0xb0) addr:0x021734ec
-_ZN11WanwanChain10NopHandlerEv kind:function(arm,size=0x4) addr:0x0217359c
+_ZN11WanwanChain10NopHandlerEP6Vector kind:function(arm,size=0x4) addr:0x0217359c
 _ZN11WanwanChain18AdvanceFollowTrailEP6Vector kind:function(arm,size=0xb4) addr:0x021735a0
 _ZN11WanwanChain16GetTrailPositionEi kind:function(arm,size=0x38) addr:0x02173654
 _ZN11WanwanChain11AdvanceHangEP6Vector kind:function(arm,size=0x2c) addr:0x0217368c
-_ZN11WanwanChain11AdvanceWaveEv kind:function(arm,size=0xd8) addr:0x021736b8
+_ZN11WanwanChain11AdvanceWaveEP6Vector kind:function(arm,size=0xd8) addr:0x021736b8
 _ZN11WanwanChain22AdvanceStretchToAnchorEP6Vector kind:function(arm,size=0x1c4) addr:0x02173790
 _ZN11WanwanChain20ClampLinksHorizontalEP6Vectori kind:function(arm,size=0x5c) addr:0x02173954
 _ZN11WanwanChain15UpdateLinksFallEP6Vector kind:function(arm,size=0x84) addr:0x021739b0
@@ -99,7 +99,7 @@ gWanwanAnchorRecord kind:data(any) addr:0x02175560 ambiguous
 @2837 kind:data(any) addr:0x021756a8 local
 @3644 kind:data(any) addr:0x021756b0 local
 @3569 kind:data(any) addr:0x021756b8 local
-@3674 kind:data(any) addr:0x021756c0 local
+@3680 kind:data(any) addr:0x021756c0 local
 @3539 kind:data(any) addr:0x021756c8 local
 @3118 kind:data(any) addr:0x021756d0 local
 @3106 kind:data(any) addr:0x021756d8 local

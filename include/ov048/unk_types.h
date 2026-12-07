@@ -30,7 +30,7 @@ public:
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
     void func_ov048_02146da0(s32 *a, s32 *b);
-    BOOL func_ov048_021470b4();
+    BOOL func_ov048_021470b4(s32 a);
     void func_ov048_02147174();
     void func_ov048_0214721c();
     void func_ov048_02147288();

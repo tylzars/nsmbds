@@ -1070,23 +1070,23 @@ _ZTV14ScriptedCursor kind:data(word[22]) addr:0x020e98e8
 gRoamingFileIdsByKind kind:data(any) addr:0x020e9940
 _ZTV12RoamingModel kind:data(word[4]) addr:0x020e9950
 data_ov008_020e9958 kind:data(any) addr:0x020e9958
-@3346 kind:data(any) addr:0x020e9960 local
-@3339 kind:data(any) addr:0x020e9968 local
-@3342 kind:data(any) addr:0x020e9970 local
-@3350 kind:data(any) addr:0x020e9978 local
-@3335 kind:data(any) addr:0x020e9980 local
-@3340 kind:data(any) addr:0x020e9988 local
+@3351 kind:data(any) addr:0x020e9960 local
+@3344 kind:data(any) addr:0x020e9968 local
+@3347 kind:data(any) addr:0x020e9970 local
+@3355 kind:data(any) addr:0x020e9978 local
+@3340 kind:data(any) addr:0x020e9980 local
+@3345 kind:data(any) addr:0x020e9988 local
 data_ov008_020e9990 kind:data(any) addr:0x020e9990
-@3348 kind:data(any) addr:0x020e9998 local
-@3337 kind:data(any) addr:0x020e99a0 local
-@3336 kind:data(any) addr:0x020e99a8 local
-@3354 kind:data(any) addr:0x020e99b0 local
-@3351 kind:data(any) addr:0x020e99b8 local
-@3338 kind:data(any) addr:0x020e99c0 local
-@3353 kind:data(any) addr:0x020e99c8 local
-@3347 kind:data(any) addr:0x020e99d0 local
-@3343 kind:data(any) addr:0x020e99d8 local
-@3345 kind:data(any) addr:0x020e99e0 local
+@3353 kind:data(any) addr:0x020e9998 local
+@3342 kind:data(any) addr:0x020e99a0 local
+@3341 kind:data(any) addr:0x020e99a8 local
+@3359 kind:data(any) addr:0x020e99b0 local
+@3356 kind:data(any) addr:0x020e99b8 local
+@3343 kind:data(any) addr:0x020e99c0 local
+@3358 kind:data(any) addr:0x020e99c8 local
+@3352 kind:data(any) addr:0x020e99d0 local
+@3348 kind:data(any) addr:0x020e99d8 local
+@3350 kind:data(any) addr:0x020e99e0 local
 data_ov008_020e99e8 kind:data(any) addr:0x020e99e8
 data_ov008_020e99f4 kind:data(any) addr:0x020e99f4
 data_ov008_020e9a00 kind:data(any) addr:0x020e9a00
@@ -1310,7 +1310,7 @@ data_ov008_020ee428 kind:bss addr:0x020ee428
 v2$3861 kind:bss addr:0x020ee438 local
 @3819 kind:bss addr:0x020ee444 local
 @3817 kind:bss addr:0x020ee450 local
-@3820 kind:bss addr:0x020ee45c local
+@3824 kind:bss addr:0x020ee45c local
 @3818 kind:bss addr:0x020ee468 local
 @3859 kind:bss addr:0x020ee474 local
 v1$3856 kind:bss addr:0x020ee480 local

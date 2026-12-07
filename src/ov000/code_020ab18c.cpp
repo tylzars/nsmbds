@@ -23,7 +23,7 @@ static inline BOOL func_ov000_020ab18c_inline(ReactiveObject *a) {
     return a->mGroup == 1;
 }
 
-u32 TileContact::FindUndersideContactsWithWrap(u32 a) {
+u32 TileContact::FindUndersideContactsWithWrap(u32 a, s32 b) {
     u32 r;
 
     r = FindUndersideContacts(a, 0);
@@ -177,7 +177,7 @@ u32 TileContact::FindUndersideContacts(u32 a, s32 b) {
     return r;
 }
 
-u32 TileContact::FindSideContactsWithWrap(u32 a, u32 b) {
+u32 TileContact::FindSideContactsWithWrap(u32 a, u32 b, s32 c) {
     u32 r;
 
     r = FindSideContacts(a, b, 0);
@@ -355,7 +355,7 @@ u32 TileContact::FindSideContacts(u32 a, u32 b, s32 c) {
     return r;
 }
 
-u32 TileContact::func_ov000_020abc90(Bounds *a, u32 b) {
+u32 TileContact::func_ov000_020abc90(Bounds *a, u32 b, s32 c) {
     u32 r;
 
     r = func_ov000_020aba68(a, b, 0);
@@ -742,24 +742,24 @@ Bounds *data_ov000_020cabe8;
 Unk020cac04Fn data_ov000_020cabec;
 Unk020cac04Fn data_ov000_020cac04;
 Unk020a94c8Fn data_ov000_020cabfc;
-Unk020a94c8Fn data_ov000_020cabf4;
+Unk020a94c8FnB data_ov000_020cabf4;
 Unk020cac04Fn data_ov000_020cac0c[3] = {
     &TileContact::FindTopContacts,
-    (Unk020cac04Fn) &TileContact::FindTopContactsWithWrap,
-    (Unk020cac04Fn) &TileContact::FindTopContactsWithWrap,
+    &TileContact::FindTopContactsWithWrap,
+    &TileContact::FindTopContactsWithWrap,
 };
 Unk020cac04Fn data_ov000_020cac3c[3] = {
     &TileContact::FindUndersideContacts,
-    (Unk020cac04Fn) &TileContact::FindUndersideContactsWithWrap,
-    (Unk020cac04Fn) &TileContact::FindUndersideContactsWithWrap,
+    &TileContact::FindUndersideContactsWithWrap,
+    &TileContact::FindUndersideContactsWithWrap,
 };
 Unk020a94c8Fn data_ov000_020cac24[3] = {
-    (Unk020a94c8Fn) &TileContact::FindSideContacts,
-    (Unk020a94c8Fn) &TileContact::FindSideContactsWithWrap,
-    (Unk020a94c8Fn) &TileContact::FindSideContactsWithWrap,
+    &TileContact::FindSideContacts,
+    &TileContact::FindSideContactsWithWrap,
+    &TileContact::FindSideContactsWithWrap,
 };
-Unk020a94c8Fn data_ov000_020cac54[3] = {
-    (Unk020a94c8Fn) &TileContact::func_ov000_020aba68,
-    (Unk020a94c8Fn) &TileContact::func_ov000_020abc90,
-    (Unk020a94c8Fn) &TileContact::func_ov000_020abc90,
+Unk020a94c8FnB data_ov000_020cac54[3] = {
+    &TileContact::func_ov000_020aba68,
+    &TileContact::func_ov000_020abc90,
+    &TileContact::func_ov000_020abc90,
 };

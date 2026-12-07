@@ -853,7 +853,7 @@ public:
 };
 
 class WYougan;
-typedef void (WYougan::*Unk02170144Fn)();
+typedef BOOL (WYougan::*Unk02170144Fn)();
 
 // WYougan: yougan is Japanese for lava.
 class WYougan : public ReactiveObject {

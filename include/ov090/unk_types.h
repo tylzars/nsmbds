@@ -272,7 +272,7 @@ public:
 };
 
 class UnkStruct_0218509c;
-typedef BOOL (UnkStruct_0218509c::*Unk0218509cFn)();
+typedef void (UnkStruct_0218509c::*Unk0218509cFn)();
 typedef BOOL (UnkStruct_0218509c::*Unk0218509cFnB)(s32);
 
 extern const ColliderParams data_ov090_02184bdc;

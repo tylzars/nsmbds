@@ -53,7 +53,7 @@ s32 SFlag::TryInitOnCreate() {
     }
     data_ov012_02132548 = 0;
     mUnk_1d8 = -0x30000;
-    SetCurrentFunc((Unk02131d04Fn) &SFlag::func_ov012_02131944, 0);
+    SetCurrentFunc(&SFlag::func_ov012_02131944, 0);
     return 1;
 }
 
@@ -94,7 +94,7 @@ BOOL SFlag::SetCurrentFunc(Unk02131d04Fn a, s32 b) {
 
 void SFlag::AdvanceCurrentFuncOrDefault(s32 a) {
     if (mCurrentFunc == 0) {
-        SetCurrentFunc((Unk02131d04Fn) &SFlag::func_ov012_02131944, 0);
+        SetCurrentFunc(&SFlag::func_ov012_02131944, 0);
     }
     (this->*mCurrentFunc)(a);
 }

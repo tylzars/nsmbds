@@ -35,11 +35,11 @@ static inline Unk0218509cFnB func_ov090_02181028_inline16() {
 }
 
 static inline Unk0218509cFn func_ov090_02181028_inline11() {
-    return (Unk0218509cFn) &UnkStruct_0218509c::FlushBufferAndDrawAtPosition;
+    return &UnkStruct_0218509c::FlushBufferAndDrawAtPosition;
 }
 
 static inline Unk0218509cFn func_ov090_02181028_inline1() {
-    return (Unk0218509cFn) &UnkStruct_0218509c::func_ov090_02181ea8;
+    return &UnkStruct_0218509c::func_ov090_02181ea8;
 }
 
 static inline Unk0218509cFnB func_ov090_02181028_inline2() {
@@ -51,7 +51,7 @@ static inline Unk0218509cFnB func_ov090_02181028_inline3() {
 }
 
 static inline Unk0218509cFn func_ov090_02181028_inline4() {
-    return (Unk0218509cFn) &UnkStruct_0218509c::FlushBufferAndDrawAtPosition;
+    return &UnkStruct_0218509c::FlushBufferAndDrawAtPosition;
 }
 
 static inline Unk0218509cFnB func_ov090_02181028_inline5() {
@@ -67,7 +67,7 @@ static inline Unk0218509cFnB func_ov090_02181028_inline7() {
 }
 
 static inline Unk0218509cFn func_ov090_02181028_inline8() {
-    return (Unk0218509cFn) &UnkStruct_0218509c::FlushBufferAndDrawAtPosition;
+    return &UnkStruct_0218509c::FlushBufferAndDrawAtPosition;
 }
 
 static inline Unk0218509cFnB func_ov090_02181028_inline9() {
@@ -79,7 +79,7 @@ static inline Unk0218509cFnB func_ov090_02181028_inline10() {
 }
 
 static inline Unk0218509cFn func_ov090_02181028_inline15() {
-    return (Unk0218509cFn) &UnkStruct_0218509c::FlushBufferAndDrawAtPosition;
+    return &UnkStruct_0218509c::FlushBufferAndDrawAtPosition;
 }
 
 static inline Unk0218509cFnB func_ov090_02181028_inline12() {
