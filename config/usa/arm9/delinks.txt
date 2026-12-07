@@ -339,13 +339,13 @@ src/main/code_02018b1c.cpp:
 // provisional: file name and boundaries
 src/main/code_02019c18.cpp:
     complete
-    .text       start:0x02019c18 end:0x0201aeb4
+    .text       start:0x02019c18 end:0x0201af80
     .data       start:0x0203c534 end:0x0203c590
     .autobss_3  start:0x0208ae54 end:0x0208ae8c
 
 // provisional: file name and boundaries
-src/main/code_0201aeb4.cpp:
-    .text       start:0x0201aeb4 end:0x0201da28
+src/main/code_0201af80.cpp:
+    .text       start:0x0201af80 end:0x0201da28
     .init       start:0x02025ca4 end:0x02025e7c
     .ctor       start:0x02039198 end:0x0203919c
     .autobss_3  start:0x0208ae8c end:0x0208af3c

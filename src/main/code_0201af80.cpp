@@ -1150,38 +1150,3 @@ UnkStruct_0201afec::~UnkStruct_0201afec() {}
 UnkStruct_020030a4::~UnkStruct_020030a4() {}
 
 UnkStruct_020030e8::~UnkStruct_020030e8() {}
-
-void LineRider::ClearLine() {
-    mLine = NULL;
-}
-
-void LineRider::SetObjectAndLayer(UnkStruct_020a0edc *object, u8 layer) {
-    mObject = object;
-    mLayer = layer;
-}
-
-BOOL LineRider::TryAttachToListedLine() {
-    UnkStruct_0201a524 *line;
-
-    if (mLine == NULL) {
-        for (line = data_0208ae64; line != NULL; line = line->mPrev) {
-            if (mLastLine != line && TryAttachToLine((UnkStruct_02019c88 *) line) != 0) {
-                mLastLine = line;
-                mLine = mLastLine;
-                mLastLineTimer = 30;
-                line->mUnk_18 = mObject->mMoveSpeed;
-                return TRUE;
-            }
-        }
-    }
-    return FALSE;
-}
-
-void LineRider::AdvanceLastLineTimer() {
-    if (mLastLineTimer != 0) {
-        mLastLineTimer--;
-    }
-    if (mLastLineTimer == 0) {
-        mLastLine = NULL;
-    }
-}
