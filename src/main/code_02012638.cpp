@@ -317,6 +317,6 @@ void func_02012638(void) {
     data_02088b78 = 1;
 }
 
-s32 data_02088bd4;
 s32 data_02088bd8;
+s32 data_02088bd4;
 SaveCache data_02088bdc;
