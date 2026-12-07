@@ -12,41 +12,11 @@ typedef struct Unk02151aa4 {
     /* 08 */ s32 mUnk_08;
 } Unk02151aa4;
 extern const Unk02151aa4 gTogezoUndersideBounds;
-
-typedef struct Unk02151ab0 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-} Unk02151ab0;
-extern const Unk02151ab0 gTogezoTopBounds;
-
-typedef struct Unk02151abc {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-} Unk02151abc;
-extern const Unk02151abc gTogezoSideBounds;
-
-typedef struct Unk02151ac8 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-} Unk02151ac8;
-extern const Unk02151ac8 gPaipoUndersideBounds;
-
-typedef struct Unk02151ad4 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-} Unk02151ad4;
-extern const Unk02151ad4 gPaipoTopBounds;
-
-typedef struct Unk02151ae0 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-} Unk02151ae0;
-extern const Unk02151ae0 gPaipoSideBounds;
+extern const Unk02151aa4 gTogezoTopBounds;
+extern const Unk02151aa4 gTogezoSideBounds;
+extern const Unk02151aa4 gPaipoUndersideBounds;
+extern const Unk02151aa4 gPaipoTopBounds;
+extern const Unk02151aa4 gPaipoSideBounds;
 
 extern const ColliderParams gColliderParams;
 extern const s16 gSlideVelocityXByFacing[2];
