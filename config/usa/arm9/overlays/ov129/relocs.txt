@@ -7890,7 +7890,7 @@ from:0x0210a7a4 kind:load to:0x02039208 module:main
 from:0x0210a7a8 kind:load to:0x02122618 module:overlay(129)
 from:0x0210a7ac kind:load to:0x02003080 module:main
 from:0x0210a7b0 kind:load to:0x021225a0 module:overlay(129)
-from:0x0210a7b4 kind:load to:0x0212261c module:overlay(129)
+from:0x0210a7b4 kind:load to:0x02122618 add:0x4 module:overlay(129)
 from:0x0210a7c4 kind:arm_call to:0x02124a00 module:overlay(130)
 from:0x0210a7d8 kind:arm_call to:0x02124bf8 module:overlay(130)
 from:0x0210a7e4 kind:arm_call to:0x0205a010 module:autoload(2)

@@ -314,6 +314,7 @@ src/ov129/code_021087ac_ov129.cpp:
     .ctor       start:0x0211837c end:0x02118380
     .rodata     start:0x021160c8 end:0x021161ac
     .data       start:0x0211b5ac end:0x0211b7f0
+    .bss        start:0x021224f0 end:0x02122628
 
 // provisional: file name and boundaries
 src/ov129/code_0210d5cc_ov129.cpp:

@@ -56,6 +56,7 @@ src/ov127/code_0209fd20_ov127.cpp:
     .rodata     start:0x020a6e0c end:0x020a854c
     .ctor       start:0x020a9128 end:0x020a912c
     .data       start:0x020b1b34 end:0x020b1c0c
+    .bss        start:0x020b8630 end:0x020b8754
 
 // provisional: file name and boundaries
 src/ov127/code_020a34c4_ov127.cpp:

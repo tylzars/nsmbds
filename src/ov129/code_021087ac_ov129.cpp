@@ -1186,7 +1186,7 @@ s32 gModelTexPltt;
 Thrower *gPlayers;
 Supply *gTargetListHead;
 Supply *gSupplies;
-s32 data_ov129_0212261c[3];
+const s32 *gTeamRow;
 
 const Vec3 gMissileScale = {0x4b00, 0x4b00, 0x4b00};
 Unk0211b72c gTeamStartPositions[4] = {0x40000,  -0xa0000, 0, -0x40000, 0xa0000, 0,

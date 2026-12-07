@@ -3814,7 +3814,7 @@ gMultiDrifterFastStepAdvanceFuncs kind:bss(size=0x20) addr:0x021224d0
 gPlayers kind:bss addr:0x021224f0
 gMissileCount kind:bss addr:0x021224f4
 gSupplies kind:bss addr:0x021224f8
-data_ov129_021224fc kind:bss addr:0x021224fc
+_ZGVdepthAxis\$3247 kind:bss addr:0x021224fc local
 gModelTexPltt kind:bss(size=0x4) addr:0x02122500
 gMissiles kind:bss addr:0x02122504
 gPlayerCount kind:bss addr:0x02122508
@@ -3834,21 +3834,20 @@ gHeadAnmFile kind:bss addr:0x0212255c
 gStandAnmFile kind:bss addr:0x02122564
 gHeadModelFile kind:bss addr:0x0212256c
 gThrowAnmFile kind:bss addr:0x02122574
-data_ov129_0212257c kind:bss addr:0x0212257c
-data_ov129_02122588 kind:bss addr:0x02122588
-data_ov129_02122594 kind:bss addr:0x02122594
-data_ov129_021225a0 kind:bss addr:0x021225a0
-data_ov129_021225ac kind:bss addr:0x021225ac
-data_ov129_021225b8 kind:bss addr:0x021225b8
-data_ov129_021225c4 kind:bss addr:0x021225c4
-data_ov129_021225d0 kind:bss addr:0x021225d0
-data_ov129_021225dc kind:bss addr:0x021225dc
-data_ov129_021225e8 kind:bss addr:0x021225e8
-data_ov129_021225f4 kind:bss addr:0x021225f4
-data_ov129_02122600 kind:bss addr:0x02122600
-data_ov129_0212260c kind:bss addr:0x0212260c
-data_ov129_02122618 kind:bss addr:0x02122618
-data_ov129_0212261c kind:bss addr:0x0212261c
+@2794 kind:bss addr:0x0212257c local
+@2795 kind:bss addr:0x02122588 local
+@2796 kind:bss addr:0x02122594 local
+@3250 kind:bss addr:0x021225a0 local
+@2797 kind:bss addr:0x021225ac local
+@2798 kind:bss addr:0x021225b8 local
+@2799 kind:bss addr:0x021225c4 local
+@2789 kind:bss addr:0x021225d0 local
+@2790 kind:bss addr:0x021225dc local
+@2791 kind:bss addr:0x021225e8 local
+@2792 kind:bss addr:0x021225f4 local
+@2793 kind:bss addr:0x02122600 local
+@2800 kind:bss addr:0x0212260c local
+depthAxis\$3247 kind:bss addr:0x02122618 local
 gReflectingImageStateAdvanceFuncs kind:bss addr:0x02122628
 gMultiRoundStateAdvanceFuncs kind:bss addr:0x02122640
 gMultiIntroActorStateAdvanceFuncs kind:bss addr:0x02122668
