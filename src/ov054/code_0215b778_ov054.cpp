@@ -18,7 +18,7 @@
 #include "code_0205a094.h"
 
 static inline Unk0216e058Fn func_ov054_0215b778_inline7() {
-    return (Unk0216e058Fn) &FlyingRandomBlock::AdvanceUsedBlock;
+    return &FlyingRandomBlock::AdvanceUsedBlock;
 }
 
 static inline Unk0216e058FnB func_ov054_0215b778_inline6() {
@@ -34,11 +34,11 @@ static inline Unk0216e058Fn func_ov054_0215b778_inline8() {
 }
 
 static inline Unk0216e058Fn func_ov054_0215b778_inline3() {
-    return (Unk0216e058Fn) &FlyingRandomBlock::AdvanceUsedBlock;
+    return &FlyingRandomBlock::AdvanceUsedBlock;
 }
 
 static inline Unk0216e058Fn func_ov054_0215b778_inline9() {
-    return (Unk0216e058Fn) &FlyingRandomBlock::AdvanceUsedBlock;
+    return &FlyingRandomBlock::AdvanceUsedBlock;
 }
 
 static inline Unk0216e058Fn func_ov054_0215b778_inline4() {
@@ -54,7 +54,7 @@ static inline Unk0216e058FnB func_ov054_0215b778_inline2() {
 }
 
 static inline Unk0216e058Fn func_ov054_0215b778_inline12() {
-    return (Unk0216e058Fn) &FlyingRandomBlock::AdvanceUsedBlock;
+    return &FlyingRandomBlock::AdvanceUsedBlock;
 }
 
 static inline Unk0216e058Fn func_ov054_0215b778_inline11() {
@@ -196,7 +196,7 @@ BOOL FlyingRandomBlock::AdvanceBumpUp(s32 a) {
     return 1;
 }
 
-BOOL FlyingRandomBlock::AdvanceUsedBlock() {
+BOOL FlyingRandomBlock::AdvanceUsedBlock(s32 a) {
     if (mCurrentFuncStep == 0) {
         mBounds.mOptionFlags = 0;
         mBounds.mOptionFlags = 16;

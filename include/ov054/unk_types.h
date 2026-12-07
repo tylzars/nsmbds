@@ -757,7 +757,7 @@ public:
     BOOL TryCreateContent(s32 a);
     s32 FindWallSide();
     BOOL AdvanceWavePosition();
-    BOOL AdvanceUsedBlock();
+    BOOL AdvanceUsedBlock(s32 a);
     void SetupBounds();
     void RefreshContentIndex();
     BOOL AdvanceBumpUp(s32 a);
