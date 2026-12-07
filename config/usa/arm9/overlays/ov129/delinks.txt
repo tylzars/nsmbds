@@ -7,12 +7,17 @@
 
 // provisional: file name and boundaries
 src/ov129/code_020b8920_ov129.cpp:
-    .text       start:0x020b8920 end:0x020b9cb8
+    .text       start:0x020b8920 end:0x020b979c
     .init       start:0x02116298 end:0x0211629c
-    .rodata     start:0x02114f28 end:0x02114f30
     .ctor       start:0x0211833c end:0x02118340
-    .data       start:0x021183a0 end:0x021184c0
+    .data       start:0x021183a0 end:0x02118438
     .bss        start:0x021214c0 end:0x021218d8
+
+// provisional: file name and boundaries
+src/ov129/code_020b979c_ov129.cpp:
+    .text       start:0x020b979c end:0x020b9cb8
+    .rodata     start:0x02114f28 end:0x02114f30
+    .data       start:0x02118438 end:0x021184c0
 
 // provisional: file name and boundaries
 src/ov129/code_020b9cb8_ov129.cpp:

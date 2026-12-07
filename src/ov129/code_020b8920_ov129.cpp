@@ -38,142 +38,14 @@ static inline s32 func_ov129_020b9018_inline(s32 k) {
 }
 
 Camera *gCurrentCamera;
-void *gObjCharsFile;
-Camera *gFirstCamera;
 UnkStruct_020b9698 *gLiveScene;
 Camera *gSecondCamera;
-Unk021214d8 gSubOamCopy[128];
+void *gObjCharsFile;
 void *gObjPlttFile;
+Unk021214d8 gSubOamCopy[128];
+Camera *gFirstCamera;
 
-const u8 gEightSoundIdOffsets[8] = {0, 0x40, 0x80, 0xc0, 0xc0, 0, 0, 0};
 s32 gPlayerOrder[4] = {0, 1, 2, 3};
-
-void StartSoundWithPanFromX(s32 soundId, s32 centerOffset) {
-    func_ov130_02123270(soundId, centerOffset + 0x80000);
-}
-
-void StartSoundWithIdOffsetAndPanFromX(s32 offsetIndex, s32 soundId, s32 centerOffset) {
-    soundId += gEightSoundIdOffsets[offsetIndex];
-    func_ov130_02123314(0, soundId, 4, 0, 0, ComputeSoundPanFromCenterX(centerOffset));
-}
-
-void StartSoundWithPitchAndPanFromX(s32 soundId, s32 centerOffset, s32 pitch) {
-    func_ov130_021231c8(soundId, 6, 0, pitch, func_ov130_02123200(centerOffset + 0x80000));
-}
-
-s32 ComputeSoundPanFromCenterX(s32 centerOffset) {
-    return func_ov130_02123200(centerOffset + 0x80000);
-}
-
-void UnkStruct_020b979c::func_v30() {
-    reg_GXS_DB_DISPCNT |= 0x10000;
-    gScreenGap = 0;
-    ClearBgScrolls();
-    DisableAllVramBanks();
-    data_0208b594 = 16;
-    data_0208b590 = 16;
-    reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x7000000;
-    reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x38000000;
-    GX_SetBankForBG(2);
-    GX_SetBankForOBJ(16);
-    GX_SetBankForTex(1);
-    GX_SetBankForTexPltt(32);
-    GX_SetGraphicsMode(1, 0, 1);
-    reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffcfffef;
-    GX_SetBankForSubBG(4);
-    GX_SetBankForSubOBJ(8);
-    void *p = LoadFileToHeapAndStoreCache(0xdb01);
-    u8 *q = OBJ_VRAM_U8;
-    q += 0x4000;
-    func_02067258(p, q);
-    q = SUB_OBJ_VRAM_U8;
-    q += 0x4000;
-    func_02067258(p, q);
-    FreeBlockIfNotNull(p);
-    p = LoadFileToHeapAndStoreCache(0xdb00);
-    FlushCacheRangeOrAll(p, 0x100);
-    GX_LoadOBJPltt(p, 0x100, 0x100);
-    GXS_LoadOBJPltt(p, 0x100, 0x100);
-    FreeBlockIfNotNull(p);
-    ResetButtonsParticlesAndTileSlots();
-    func_02006674(1);
-    G3X_SetFog(0, 0, 2, 0x1000);
-    ResetVramAllocators();
-    RemoveButtonsOfKind(47);
-    reg_G3_LIGHT_COLOR = 0x7fff;
-    reg_G3_LIGHT_COLOR = 0x40007fff;
-}
-
-void UnkStruct_020b979c::ProcessCreateResult(s32 a) {
-    if (a == 2) {
-        mEmitterManagers.InitEmitterManagers(0);
-    }
-    UnkStruct_020b9698::ProcessCreateResult(a);
-}
-
-s32 UnkStruct_020b979c::TryPassExecuteGate() {
-    if (!UnkStruct_020b9698::TryPassExecuteGate()) {
-        return 0;
-    }
-    if (data_0208b668 & 1) {
-        mEmitterManagers.AdvanceEmitterManagers();
-    }
-    return 1;
-}
-
-s32 UnkStruct_020b979c::TryPassDrawGate() {
-    if (!UnkStruct_020b9698::TryPassDrawGate()) {
-        return 0;
-    }
-    func_02022be4();
-    return 1;
-}
-
-void UnkStruct_020b979c::ProcessDeleteResult(s32 a) {
-    if (a == 2) {
-        NNS_G3dGlbLightVector(0, 0, -0xb50, -0xb50);
-        NNS_G3dGlbLightColor(0, 0x7fff);
-    }
-    UnkStruct_020b9698::ProcessDeleteResult(a);
-}
-
-s32 UnkStruct_020b979c::func_v27() {
-    return 1;
-}
-
-void UnkStruct_020b9698::LoadMainBg3() {
-    void *p = LoadFileToHeapAndStoreCache(0xcd00);
-    data_0208b594 = data_0208b594 | 8;
-    reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x214;
-    func_02067258(p, G2_GetBG3CharPtr());
-    FreeBlockIfNotNull(p);
-    p = LoadFileToHeapAndStoreCache(0xcd01);
-    GX_LoadBGPltt(p, 0x60, 0x1a0);
-    FreeBlockIfNotNull(p);
-    p = LoadFileToHeapAndStoreCache(0xcd03);
-    GX_LoadBG3Scr(p, 0, 0x800);
-    FreeBlockIfNotNull(p);
-    reg_G2_BG3CNT = reg_G2_BG3CNT & ~0x40;
-    reg_G2_BG3OFS = 0;
-    reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
-}
-
-void UnkStruct_020b9698::LoadSubBg3() {
-    void *p = LoadFileToHeapAndStoreCache(0xcd00);
-    data_0208b590 = data_0208b590 | 8;
-    reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x214;
-    func_02067258(p, G2S_GetBG3CharPtr());
-    FreeBlockIfNotNull(p);
-    p = LoadFileToHeapAndStoreCache(0xcd01);
-    GXS_LoadBGPltt(p, 0x60, 0x1a0);
-    FreeBlockIfNotNull(p);
-    p = LoadFileToHeapAndStoreCache(0xcd02);
-    GXS_LoadBG3Scr(p, 0, 0x800);
-    FreeBlockIfNotNull(p);
-    reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~0x40;
-    reg_G2S_DB_BG3OFS = 0;
-    reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
-}
 
 UnkStruct_020b9698::UnkStruct_020b9698() {
     mUnk_b4 = 0;
