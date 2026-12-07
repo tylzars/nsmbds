@@ -31,10 +31,10 @@ static inline Unk020d5d8cFn data_ov009_020dae88_inline() {
     return &TitleCharacter::func_ov009_020d71b8;
 }
 static inline Unk020d5d8cFn data_ov009_020dae80_inline() {
-    return &TitleCharacter::func_ov009_020d70e8;
+    return &TitleCharacter::AdvanceShrinkAndIncreaseAngle;
 }
 static inline Unk020d5d8cFn data_ov009_020dae78_inline() {
-    return &TitleCharacter::func_ov009_020d702c;
+    return &TitleCharacter::AdvanceShrinkAndDecreaseAngle;
 }
 static inline Unk020d5d8cFn data_ov009_020dae70_inline() {
     return &TitleCharacter::func_ov009_020d6fd0;
@@ -46,10 +46,10 @@ static inline Unk020d5d8cFn data_ov009_020dae60_inline() {
     return &TitleCharacter::func_ov009_020d6f00;
 }
 static inline Unk020d5d8cFn data_ov009_020dae58_inline() {
-    return &TitleCharacter::func_ov009_020d6e70;
+    return &TitleCharacter::AdvanceGrowAndIncreaseAngle;
 }
 static inline Unk020d5d8cFn data_ov009_020dae50_inline() {
-    return &TitleCharacter::func_ov009_020d6d88;
+    return &TitleCharacter::AdvanceGrowAndDecreaseAngle;
 }
 static inline Unk020d5d8cFn data_ov009_020dae48_inline() {
     return &TitleCharacter::func_ov009_020d6cec;
@@ -64,7 +64,7 @@ static inline Unk020d5d8cFn data_ov009_020dae30_inline() {
     return &TitleCharacter::func_ov009_020d6b58;
 }
 static inline Unk020d5d8cFn data_ov009_020dad48_inline() {
-    return &TitleCharacter::func_ov009_020d5e1c;
+    return &TitleCharacter::AdvanceAroundCircle;
 }
 static inline Unk020d5d8cFn data_ov009_020dae20_inline() {
     return &TitleCharacter::func_ov009_020d6a80;
@@ -118,7 +118,7 @@ static inline Unk020d5d8cFn data_ov009_020dada0_inline() {
     return &TitleCharacter::func_ov009_020d62d0;
 }
 static inline Unk020d5d8cFn data_ov009_020dad98_inline() {
-    return &TitleCharacter::func_ov009_020d6218;
+    return &TitleCharacter::AdvanceAroundCircleAndNotifyCreator;
 }
 static inline Unk020d5d8cFn data_ov009_020dad90_inline() {
     return &TitleCharacter::func_ov009_020d61e4;
@@ -330,7 +330,7 @@ void TitleCharacter::func_ov009_020d71b8() {
     SetState(4);
 }
 
-void TitleCharacter::func_ov009_020d70e8() {
+void TitleCharacter::AdvanceShrinkAndIncreaseAngle() {
     mObjectId = func_02022890(mObjectId, 7, mPos, NULL, NULL, NULL, NULL);
     s32 v1 = mScale.x - 0x29;
     mScale.x = v1;
@@ -348,7 +348,7 @@ void TitleCharacter::func_ov009_020d70e8() {
     SetState(5);
 }
 
-void TitleCharacter::func_ov009_020d702c() {
+void TitleCharacter::AdvanceShrinkAndDecreaseAngle() {
     s32 v1 = mScale.x - 8;
     mScale.x = v1;
     mScale.y = v1;
@@ -409,7 +409,7 @@ void TitleCharacter::func_ov009_020d6f00() {
     SetState(9);
 }
 
-void TitleCharacter::func_ov009_020d6e70() {
+void TitleCharacter::AdvanceGrowAndIncreaseAngle() {
     s32 v1 = mScale.x + 8;
     if (v1 > 0x2000) {
         v1 = 0x2000;
@@ -425,7 +425,7 @@ void TitleCharacter::func_ov009_020d6e70() {
     SetState(10);
 }
 
-void TitleCharacter::func_ov009_020d6d88() {
+void TitleCharacter::AdvanceGrowAndDecreaseAngle() {
     mObjectId = func_02022890(mObjectId, 7, mPos, NULL, NULL, NULL, NULL);
     s32 v1 = mScale.x + 0x42;
     if (v1 > 0x2000) {
@@ -773,7 +773,7 @@ void TitleCharacter::func_ov009_020d62d0() {
     SetState(0x21);
 }
 
-void TitleCharacter::func_ov009_020d6218() {
+void TitleCharacter::AdvanceAroundCircleAndNotifyCreator() {
     mAngle += 0x20;
     if (mAngle >= 0xc000) {
         mAngle = 0xc000;
@@ -902,7 +902,7 @@ void TitleCharacter::func_ov009_020d5eb0() {
     SetState(0x2b);
 }
 
-void TitleCharacter::func_ov009_020d5e1c() {
+void TitleCharacter::AdvanceAroundCircle() {
     mAngle += 0x20;
     if (mAngle >= 0xc000) {
         mAngle = 0xc000;

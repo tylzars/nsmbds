@@ -24,7 +24,7 @@ struct Unk020207f4B {
 };
 
 extern const u16 gSlotPlayerObjectIds[2];
-extern u8 data_ov052_0215c89c;
+extern u8 gLivesLevel;
 
 void func_020204d0(s32 a, s32 b);
 s32 RemoveLifeFromSlot(u32 a);

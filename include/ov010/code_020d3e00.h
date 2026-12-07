@@ -6,7 +6,7 @@
 #include "ov010/code_020d0288.h"
 #include "types.h"
 
-class UnkStruct_020d5120 : public UnkStruct_020d0be4 {
+class UnkStruct_020d5120 : public ContentObject {
 public:
     virtual ~UnkStruct_020d5120() {}
 };
@@ -44,10 +44,10 @@ public:
 u16 func_ov010_020d4530(s32 a);
 BOOL func_ov010_020d4fd8(void);
 UnkStruct_020d5120 *func_ov010_020d506c(void);
-UnkStruct_020d0be4 *func_ov010_020d50cc(void);
+ContentObject *CreateContentObject(void);
 
 struct Unk02124350 {
-    /* 00 */ UnkStruct_020d0be4 *(*mUnk_00)(void);
+    /* 00 */ ContentObject *(*mUnk_00)(void);
     /* 04 */ u32 mUnk_04;
     /* 08 */ BOOL (*mUnk_08)(void);
 };

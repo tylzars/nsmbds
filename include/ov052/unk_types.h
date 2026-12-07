@@ -55,10 +55,10 @@ public:
     /* 28 */ UnkStruct_021570b0 *mUnk_28;
 };
 
-class UnkStruct_0215ae64 : public UnkStruct_020137b8 {
+class SettingsScreen : public UnkStruct_020137b8 {
 public:
-    UnkStruct_0215ae64();
-    virtual ~UnkStruct_0215ae64();
+    SettingsScreen();
+    virtual ~SettingsScreen();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
@@ -67,36 +67,36 @@ public:
 
     void func_ov052_02153760();
     void WriteSubBg2Tiles();
-    void func_ov052_0215459c();
-    void func_ov052_02154698();
-    void func_ov052_021546d0();
+    void StartGameWithLives();
+    void AdvanceUntilTransitionDone();
+    void AdvanceHoldThenConfirmOrBack();
     void AdvanceSelectedEntryByInput();
-    void func_ov052_021549f8();
-    void func_ov052_02154a24();
+    void EnterEntryInputState();
+    void AdvanceSlideInToEntries();
     void ResetBgScreensAndState();
-    void func_ov052_02154af4();
-    void func_ov052_02154b64();
-    void func_ov052_02154bb4();
-    void func_ov052_02154c34();
-    void func_ov052_02154c68();
+    void AdvanceEaseOffsetThenReset();
+    void AdvanceSlideOutToEntries();
+    void AdvanceHoldThenManualOrRandomEntry();
+    void AdvanceConfirmShiftBack();
+    void AdvanceConfirmShiftAway();
     void AdvanceRowLevelsAndSelectedRow();
-    void func_ov052_0215515c();
-    void func_ov052_02155178();
-    void func_ov052_021551e4();
-    void func_ov052_02155210();
-    void func_ov052_021554dc();
+    void EnterRowsState();
+    void AdvanceSlideInToRows();
+    void AdvanceUntilParticipantsReady();
+    void AdvanceSlideInUntilReady();
+    void AdvanceSlideTowardZero();
     void LoadBgScreenFiles();
     void func_ov052_02155c9c();
     void LoadBgAndObjCharFiles();
 
-    void func_ov052_021539c8();
-    void func_ov052_02153a1c();
+    void RefreshDrawOffsetFromEntry();
+    void ConfirmSelectedEntry();
     void func_ov052_02153ab8();
     void func_ov052_02153ac4();
     void func_ov052_02153ad0();
     void func_ov052_02153b04();
     void func_ov052_02153b38();
-    void func_ov052_02153b44();
+    void DrawEntriesAndBackButton();
     void func_ov052_02153cfc();
     void func_ov052_02153d08();
     void func_ov052_02153d14();
@@ -111,27 +111,27 @@ public:
     void func_ov052_02154238();
     void func_ov052_02154244();
     void AdvanceEaseOffsetAndRestoreSubBg1();
-    void func_ov052_0215454c();
+    void AdvanceSlideOutToRows();
     void func_ov052_02155b00();
 
     /* 064 */ u8 mState;
     /* 065 */ u8 mSelectedRow;
-    /* 066 */ s8 mUnk_66;
+    /* 066 */ s8 mHoldTimer;
     /* 067 */ u8 pad_067[0x1];
-    /* 068 */ u8 mUnk_68;
+    /* 068 */ u8 mBackSelected;
     /* 069 */ u8 pad_069[0x3];
     /* 06c */ s32 mUnk_6c;
     /* 070 */ Unk02003bf8B *mUnk_70;
     /* 074 */ UnkStruct_02017768 mUnk_74;
     /* 124 */ void *mSubBg1ScreenData;
     /* 128 */ s32 mSubBg1ScreenSize;
-    /* 12c */ UnkStruct_020391e8 mUnk_12c;
-    /* 138 */ UnkStruct_020391e8 mUnk_138;
-    /* 144 */ s16 mUnk_144;
+    /* 12c */ UnkStruct_020391e8 mSlideOffset;
+    /* 138 */ UnkStruct_020391e8 mDrawOffset;
+    /* 144 */ s16 mTimer;
     /* 146 */ u8 pad_146[0x2];
 };
 
-typedef void (UnkStruct_0215ae64::*Unk0215ae64Fn)();
+typedef void (SettingsScreen::*Unk0215ae64Fn)();
 
 class UnkStruct_02155d64;
 
@@ -454,13 +454,13 @@ public:
 
 extern u8 data_ov052_0215c884;
 
-extern u8 data_ov052_0215c888;
+extern u8 gManualSelection;
 
-extern u8 data_ov052_0215c88c;
+extern u8 gSecondRowLevel;
 
 extern u8 gSelectedEntry;
 
-extern u8 data_ov052_0215c894;
+extern u8 gFirstRowLevel;
 
 extern u8 gUsedEntryMask;
 
@@ -479,9 +479,9 @@ extern Page data_ov052_0215cadc;
 extern Page data_ov052_0215caf8;
 extern Page data_ov052_0215cb14;
 extern Page gInitialPage;
-extern const u16 data_ov052_0215aef4[6];
-extern const u16 data_ov052_0215af00[6];
-extern const u32 data_ov052_0215af0c[3];
+extern const u16 gEntryOffsetX[6];
+extern const u16 gEntryOffsetY[6];
+extern const u32 gLivesByLevel[3];
 
 extern s32 data_ov052_0215ca08;
 

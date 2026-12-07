@@ -4,4 +4,4 @@
 
 class Process;
 
-Process *func_ov052_02155d3c(void);
+Process *CreateSettingsScreen(void);

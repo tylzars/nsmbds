@@ -68,7 +68,7 @@ void func_ov010_020cf384(UnkStruct_020cee6c *a, ReactiveObject *b) {
     if (b->mKindNumber != 0x1f) {
         return;
     }
-    u16 v5 = ((UnkStruct_020d0be4 *) b)->mKind;
+    u16 v5 = ((ContentObject *) b)->mKind;
     if (v5 == 8 || v5 == 1) {
         a->mUnk_404 = 1;
     }
@@ -108,7 +108,7 @@ void func_ov010_020cf290(UnkStruct_020cee6c *a, ReactiveObject *b) {
     if (b->mKindNumber != 0x1f) {
         return;
     }
-    u16 v3 = ((UnkStruct_020d0be4 *) b)->mKind;
+    u16 v3 = ((ContentObject *) b)->mKind;
     if (v3 == 8 || v3 == 1) {
         a->mUnk_404 = 1;
     }

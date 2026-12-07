@@ -267,7 +267,7 @@ void AddLifeToSlot(u32 slotIndex) {
 s32 RemoveLifeFromSlot(u32 slotIndex) {
     s32 t = data_02085a84 != 0;
     if (t) {
-        if (data_ov052_0215c89c == 2) {
+        if (gLivesLevel == 2) {
             return gLivesRemaining[slotIndex];
         }
     }

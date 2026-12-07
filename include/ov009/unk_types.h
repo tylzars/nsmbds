@@ -363,7 +363,7 @@ public:
     virtual s32 TryCreateModelsOrLocateTex();
     void StartSoundOnAnimationFrames(u32 a);
     void SetState(s32 a);
-    void func_ov009_020d5e1c();
+    void AdvanceAroundCircle();
     void func_ov009_020d5eb0();
     void func_ov009_020d5f14();
     void func_ov009_020d5fa8();
@@ -373,7 +373,7 @@ public:
     void func_ov009_020d6168();
     void func_ov009_020d61b0();
     void func_ov009_020d61e4();
-    void func_ov009_020d6218();
+    void AdvanceAroundCircleAndNotifyCreator();
     void func_ov009_020d62d0();
     void func_ov009_020d632c();
     void func_ov009_020d6388();
@@ -396,13 +396,13 @@ public:
     void func_ov009_020d6bb8();
     void func_ov009_020d6c74();
     void func_ov009_020d6cec();
-    void func_ov009_020d6d88();
-    void func_ov009_020d6e70();
+    void AdvanceGrowAndDecreaseAngle();
+    void AdvanceGrowAndIncreaseAngle();
     void func_ov009_020d6f00();
     void func_ov009_020d6f5c();
     void func_ov009_020d6fd0();
-    void func_ov009_020d702c();
-    void func_ov009_020d70e8();
+    void AdvanceShrinkAndDecreaseAngle();
+    void AdvanceShrinkAndIncreaseAngle();
     void func_ov009_020d71b8();
     void func_ov009_020d7238();
     void func_ov009_020d7298();

@@ -4,4 +4,4 @@
 #include "types.h"
 
 extern const Unk020a47a0 data_ov010_02121564;
-extern const s32 data_ov010_021214cc[2];
+extern const s32 gFastRunSpeedByFacing[2];

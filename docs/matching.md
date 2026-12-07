@@ -44,7 +44,7 @@
   after the others (UpdateZoom).
 - `this` in a later saved register than the locals, constants in r0 to r3 one register off -> a local taken from a flag
   word is set before the members made from that word, not next to the member it is stored to; then the declarations
-  (UnkStruct_020d0be4::func_v0).
+  (ContentObject::func_v0).
 - `this` and the loop's bases in the lowest saved registers, the counter and a kept result after them, a clamped value
   last -> the clamped value and its second set in an inner block are two locals declared before the counter, and the
   kept result comes from an inline call (UnkStruct_020c2740::ApplyCrossedTargets,
@@ -864,7 +864,7 @@
   = (u16) x | ((u16) y << 16);`); locals in an inner block, or an inline, fold back into the expression
   (UnkStruct_02160bd4::func_ov054_02160678).
 - A scroll register written from a position -> x and y as whole numbers into locals first, combined in each register
-  write, `(x & 0x1ff) | (y << 16 & 0x1ff0000)`; the repeated expression is shared (UnkStruct_0215ae64::func_v0).
+  write, `(x & 0x1ff) | (y << 16 & 0x1ff0000)`; the repeated expression is shared (SettingsScreen::func_v0).
 - Two bytes stored through the address of a byte array member -> a small clearing inline with a stepped pointer
   (WNegi::func_v0).
 - `cmp` with the local on the left and the freshly loaded global on the right can come from a helper inline that returns
@@ -877,7 +877,7 @@
   WYougan::func_v9, Bombhei::func_v9).
 - A member function pointer compared with a copied constant, registers rotated -> the compare in an inline that takes
   the constant by value, the member first, and the later flag declared before the `s8` value
-  (UnkStruct_020d0be4::func_ov010_020d475c).
+  (ContentObject::TryGiveToPlayer).
 - A parameter read as `ldr r1, [sp, #32]` for its second word but `add r1, sp, #28; ldrne r2, [r1]` for its first, with
   `asr #1`, `ands #1` and a table load -> a pointer to member function called with `(a->*c)()`, not a struct of two
   words; constants such as `{0x20, 1}` beside it are `&Class::func_v8` (offset of the virtual function, low bit set)
@@ -1024,7 +1024,7 @@
 - A shift result spilled only after the next value is ready, the shift in r2 instead of r1 -> the conditional value
   worked out in a local before the statements that round and shift (NNSi_SndCaptureStart).
 - Both coordinates loaded before the first difference and its absolute value, the second `sub` after the compare -> the
-  two loads in locals, then the abs inline on the first difference (UnkStruct_02178464::func_ov069_0217743c).
+  two loads in locals, then the abs inline on the first difference (Gorem::IsPlayerNear).
 - A difference's two loads before another value's compare and its `sub` after it -> the difference in a local first,
   then the other value, then the abs inline in the test (AdvanceIntroDrive).
 - Two shifts and their two masks interleaved -> each shift with its mask (`s = y >> 12; t = s & 15;`) before the next
