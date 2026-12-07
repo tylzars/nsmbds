@@ -33,26 +33,28 @@ static inline s32 func_ov128_020c39d8_inline3(s32 a, s32 b) {
     return ((s64) a * b + 0x800) >> 12;
 }
 
-void UnkStruct_020c2740::SetupFromPoints(s16 *firstPoint, s16 *secondPoint) {
-    mFirstPoint.mPosX = firstPoint[0];
-    mFirstPoint.mPosY = firstPoint[1];
-    mSecondPoint.mPosX = secondPoint[0];
-    mSecondPoint.mPosY = secondPoint[1];
-    firstPoint[0] = firstPoint[0] - 128;
-    firstPoint[1] = -firstPoint[1];
-    secondPoint[0] = secondPoint[0] - 128;
-    secondPoint[1] = -secondPoint[1];
-    if (((const s16 *) firstPoint)[0] > ((const s16 *) secondPoint)[0]) {
+void UnkStruct_020c2740::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint) {
+    mFirstPoint.mPosX = firstPoint->mPosX;
+    mFirstPoint.mPosY = firstPoint->mPosY;
+    mSecondPoint.mPosX = secondPoint->mPosX;
+    mSecondPoint.mPosY = secondPoint->mPosY;
+    firstPoint->mPosX = firstPoint->mPosX - 128;
+    firstPoint->mPosY = -firstPoint->mPosY;
+    secondPoint->mPosX = secondPoint->mPosX - 128;
+    secondPoint->mPosY = -secondPoint->mPosY;
+    const TouchPoint &firstView = *firstPoint;
+    const TouchPoint &secondView = *secondPoint;
+    if (firstView.mPosX > secondView.mPosX) {
         TouchPoint a;
-        a.mPosX = firstPoint[0];
-        a.mPosY = firstPoint[1];
-        firstPoint[0] = secondPoint[0];
-        firstPoint[1] = secondPoint[1];
-        secondPoint[0] = a.mPosX;
-        secondPoint[1] = a.mPosY;
+        a.mPosX = firstPoint->mPosX;
+        a.mPosY = firstPoint->mPosY;
+        firstPoint->mPosX = secondPoint->mPosX;
+        firstPoint->mPosY = secondPoint->mPosY;
+        secondPoint->mPosX = a.mPosX;
+        secondPoint->mPosY = a.mPosY;
     }
-    Vector firstVec(firstPoint[0] << 12, firstPoint[1] << 12, 0);
-    Vector secondVec(secondPoint[0] << 12, secondPoint[1] << 12, 0);
+    Vector firstVec(firstPoint->mPosX << 12, firstPoint->mPosY << 12, 0);
+    Vector secondVec(secondPoint->mPosX << 12, secondPoint->mPosY << 12, 0);
     mCenter = (ComputeVectorSum(firstVec, secondVec)).ComputeMultiplied(2048);
     mDirection = ComputeVectorDifference(secondVec, firstVec);
     mDirection.Normalize();

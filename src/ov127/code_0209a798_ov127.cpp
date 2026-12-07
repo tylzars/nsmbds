@@ -144,7 +144,7 @@ static inline Unk020b7260Fn AdvanceSlideThenEnable_inline() {
 u8 gTileSlotInUse[2][3];
 
 static inline Unk020b7260Fn AdvanceSlideHorizontal_inline() {
-    return (Unk020b7260Fn) &TouchButton::AdvanceSlideHorizontal;
+    return &TouchButton::AdvanceSlideHorizontal;
 }
 
 Unk020b7a10Fn gParticleAdvanceFuncs[2] = {
@@ -153,7 +153,7 @@ Unk020b7a10Fn gParticleAdvanceFuncs[2] = {
 };
 
 static inline BOOL AdvancePressedProgress_inline(TouchButton *param_0) {
-    if (param_0->mHandlerFunc == (Unk020b7260Fn) &TouchButton::AdvancePressedProgress) {
+    if (param_0->mHandlerFunc == &TouchButton::AdvancePressedProgress) {
         if (param_0->mProgress == param_0->mProgressEnd) {
             return TRUE;
         }
@@ -162,7 +162,7 @@ static inline BOOL AdvancePressedProgress_inline(TouchButton *param_0) {
 }
 
 static inline Unk020b7260Fn AdvancePressedProgress_inline2() {
-    return (Unk020b7260Fn) &TouchButton::AdvancePressedProgress;
+    return &TouchButton::AdvancePressedProgress;
 }
 
 static inline Unk020b7260Fn StartSlideFromTop_inline() {
@@ -294,11 +294,11 @@ static inline Unk020b7260Fn AdvanceSlideDownThenBob_inline() {
 }
 
 static inline Unk020b7260Fn func_ov127_0209c93c_inline() {
-    return (Unk020b7260Fn) &TouchButton::func_ov127_0209c93c;
+    return &TouchButton::func_ov127_0209c93c;
 }
 
 static inline Unk020b7260Fn AdvanceSlideVertical_inline() {
-    return (Unk020b7260Fn) &TouchButton::AdvanceSlideVertical;
+    return &TouchButton::AdvanceSlideVertical;
 }
 
 static inline Unk020b7260Fn func_ov127_0209c8dc_inline() {
@@ -502,16 +502,16 @@ void TouchButton::StartSlideFromTop() {
     mPos.mUnk_02 = -8;
 }
 
-BOOL TouchButton::func_ov127_0209c93c() {
-    return func_0204354c(&mPos.mUnk_02, mFinalPosY, 4);
+void TouchButton::func_ov127_0209c93c() {
+    func_0204354c(&mPos.mUnk_02, mFinalPosY, 4);
 }
 
 void TouchButton::StartSlideFromBottom() {
     mPos.mUnk_02 = 200;
 }
 
-BOOL TouchButton::AdvanceSlideVertical() {
-    return func_0204354c(&mPos.mUnk_02, mFinalPosY, 4);
+void TouchButton::AdvanceSlideVertical() {
+    func_0204354c(&mPos.mUnk_02, mFinalPosY, 4);
 }
 
 void TouchButton::StartSlideFromLeft() {
@@ -752,8 +752,8 @@ void TouchButton::StartPressed() {
     mDrawFunc = DrawPressedEntry_inline();
 }
 
-BOOL TouchButton::AdvancePressedProgress() {
-    return ApproachTargetValue(&mProgress, mProgressEnd, 0x1000);
+void TouchButton::AdvancePressedProgress() {
+    ApproachTargetValue(&mProgress, mProgressEnd, 0x1000);
 }
 
 void TouchButton::DrawUnpressedEntry() {
@@ -1065,8 +1065,8 @@ void TouchButton::StartSlideFromRightAndProgress() {
     mProgressEnd = 30;
 }
 
-BOOL TouchButton::AdvanceSlideHorizontal() {
-    return func_0204354c(&mPos.mUnk_00, mFinalPosX, gSlideSpeedPerCall);
+void TouchButton::AdvanceSlideHorizontal() {
+    func_0204354c(&mPos.mUnk_00, mFinalPosX, gSlideSpeedPerCall);
 }
 
 void TouchButton::DrawEntriesAndPlayerMarker() {

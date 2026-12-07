@@ -110,13 +110,13 @@ UnkStruct_020c3ab0 *func_ov129_020c5a38(TouchPoint *a, TouchPoint *b, s32 c) {
                     }
                 }
             }
-            s16 t[2];
-            s16 u[2];
-            t[0] = a->mPosX;
-            t[1] = a->mPosY;
-            u[0] = b->mPosX;
-            u[1] = b->mPosY;
-            data_ov129_02121bf0[l]->func_ov129_020c4ea8(t, u, c);
+            TouchPoint t;
+            TouchPoint u;
+            t.mPosX = a->mPosX;
+            t.mPosY = a->mPosY;
+            u.mPosX = b->mPosX;
+            u.mPosY = b->mPosY;
+            data_ov129_02121bf0[l]->func_ov129_020c4ea8(&t, &u, c);
             data_ov129_02121bf0[l]->mUnk_340 = 1;
             data_ov129_02121bf0[l]->mUnk_342 = 0;
             data_ov129_02121bf0[l]->mUnk_33a = l;
@@ -236,26 +236,28 @@ u16 data_ov129_021189fc[512] = {
     0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff,
     0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff};
 
-void UnkStruct_020c3ab0::func_ov129_020c4ea8(s16 *a, s16 *b, s32 c) {
-    mUnk_68.mPosX = a[0];
-    mUnk_68.mPosY = a[1];
-    mUnk_6c.mPosX = b[0];
-    mUnk_6c.mPosY = b[1];
-    a[0] = a[0] - 128;
-    a[1] = -a[1];
-    b[0] = b[0] - 128;
-    b[1] = -b[1];
-    if (((const s16 *) a)[0] > ((const s16 *) b)[0]) {
+void UnkStruct_020c3ab0::func_ov129_020c4ea8(TouchPoint *a, TouchPoint *b, s32 c) {
+    mUnk_68.mPosX = a->mPosX;
+    mUnk_68.mPosY = a->mPosY;
+    mUnk_6c.mPosX = b->mPosX;
+    mUnk_6c.mPosY = b->mPosY;
+    a->mPosX = a->mPosX - 128;
+    a->mPosY = -a->mPosY;
+    b->mPosX = b->mPosX - 128;
+    b->mPosY = -b->mPosY;
+    const TouchPoint &aView = *a;
+    const TouchPoint &bView = *b;
+    if (aView.mPosX > bView.mPosX) {
         TouchPoint v1;
-        v1.mPosX = a[0];
-        v1.mPosY = a[1];
-        a[0] = b[0];
-        a[1] = b[1];
-        b[0] = v1.mPosX;
-        b[1] = v1.mPosY;
+        v1.mPosX = a->mPosX;
+        v1.mPosY = a->mPosY;
+        a->mPosX = b->mPosX;
+        a->mPosY = b->mPosY;
+        b->mPosX = v1.mPosX;
+        b->mPosY = v1.mPosY;
     }
-    Vector v3(a[0] << 12, a[1] << 12, 0);
-    Vector v4(b[0] << 12, b[1] << 12, 0);
+    Vector v3(a->mPosX << 12, a->mPosY << 12, 0);
+    Vector v4(b->mPosX << 12, b->mPosY << 12, 0);
     mUnk_08 = (ComputeVectorSum(v3, v4)).ComputeMultiplied(0x800);
     mUnk_28 = ComputeVectorDifference(v4, v3);
     mUnk_28.Normalize();

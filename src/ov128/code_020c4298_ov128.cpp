@@ -140,13 +140,13 @@ UnkStruct_020c2740 *TryAllocRibbonFromPoints(TouchPoint *firstPoint, TouchPoint 
                 }
             }
 
-            s16 firstPointArray[2];
-            s16 secondPointArray[2];
-            firstPointArray[0] = firstPoint->mPosX;
-            firstPointArray[1] = firstPoint->mPosY;
-            secondPointArray[0] = secondPoint->mPosX;
-            secondPointArray[1] = secondPoint->mPosY;
-            gRibbons[slot].SetupFromPoints(firstPointArray, secondPointArray);
+            TouchPoint firstPointCopy;
+            TouchPoint secondPointCopy;
+            firstPointCopy.mPosX = firstPoint->mPosX;
+            firstPointCopy.mPosY = firstPoint->mPosY;
+            secondPointCopy.mPosX = secondPoint->mPosX;
+            secondPointCopy.mPosY = secondPoint->mPosY;
+            gRibbons[slot].SetupFromPoints(&firstPointCopy, &secondPointCopy);
             gRibbons[slot].mCrossesLeft = 1;
             gRibbons[slot].mColorIndex = 0;
             gRibbons[slot].mPolygonId = slot;
@@ -158,13 +158,13 @@ UnkStruct_020c2740 *TryAllocRibbonFromPoints(TouchPoint *firstPoint, TouchPoint 
 }
 
 void SetupFixedRibbon(void) {
-    s16 a[2];
-    s16 b[2];
-    a[0] = 24;
-    a[1] = 176;
-    b[0] = 232;
-    b[1] = 176;
-    gRibbons[3].SetupFromPoints(a, b);
+    TouchPoint a;
+    TouchPoint b;
+    a.mPosX = 24;
+    a.mPosY = 176;
+    b.mPosX = 232;
+    b.mPosY = 176;
+    gRibbons[3].SetupFromPoints(&a, &b);
     gRibbons[3].mCrossesLeft = 3;
     gRibbons[3].mColorIndex = 0;
     gRibbons[3].mPolygonId = 3;

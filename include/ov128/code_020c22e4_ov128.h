@@ -24,7 +24,7 @@ public:
     void AdvanceApplyTargetsAndMoveGrid();
     void SetApplyTargetsAndMoveHandlerFunc();
     BOOL ApplyCrossedTargets();
-    void SetupFromPoints(s16 *b, s16 *c);
+    void SetupFromPoints(TouchPoint *b, TouchPoint *c);
 
     /* 00 */ Unk020c2740Fn mHandlerFunc;
     /* 08 */ Vector mCenter;

@@ -102,7 +102,7 @@ public:
     void StartShrinkInThenRock();
     void DrawPressedEntry();
     void DrawUnpressedEntry();
-    BOOL AdvancePressedProgress();
+    void AdvancePressedProgress();
     void StartPressed();
     BOOL IsPressFinished();
     void DrawEntries();
@@ -116,9 +116,9 @@ public:
     void StartSlideFromRight();
     void func_ov127_0209c8dc();
     void StartSlideFromLeft();
-    BOOL AdvanceSlideVertical();
+    void AdvanceSlideVertical();
     void StartSlideFromBottom();
-    BOOL func_ov127_0209c93c();
+    void func_ov127_0209c93c();
     void StartSlideFromTop();
     TouchButton();
     ~TouchButton();
@@ -127,7 +127,7 @@ public:
     void StartSlideDownAndBob();
     void DrawEntriesAndPlayerEntries();
     void DrawEntriesAndPlayerMarker();
-    BOOL AdvanceSlideHorizontal();
+    void AdvanceSlideHorizontal();
     void StartSlideFromRightAndProgress();
     void DrawEntriesAndNumber();
     void NopHandler();

@@ -23,7 +23,7 @@ public:
     void func_ov129_020c4764();
     void func_ov129_020c453c();
     BOOL func_ov129_020c4780();
-    void func_ov129_020c4ea8(s16 *a, s16 *b, s32 c);
+    void func_ov129_020c4ea8(TouchPoint *a, TouchPoint *b, s32 c);
 
     /* 00 */ Unk020c3ab0Fn mUnk_00;
     /* 08 */ Vector mUnk_08;
