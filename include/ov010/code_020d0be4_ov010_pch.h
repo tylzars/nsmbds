@@ -36,5 +36,5 @@ static inline BOOL func_ov010_020d475c_inline1(SlotPlayer *v1, Unk02020608Fn1 a)
 }
 
 static inline BOOL func_ov010_020d475c_inline2(SlotPlayer *v1) {
-    return func_ov010_020d475c_inline1(v1, (Unk02020608Fn1) &SlotPlayer::func_ov010_0210d3bc);
+    return func_ov010_020d475c_inline1(v1, &SlotPlayer::func_ov010_0210d3bc);
 }

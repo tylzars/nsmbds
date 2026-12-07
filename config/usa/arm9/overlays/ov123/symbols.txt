@@ -67,11 +67,11 @@ __sinit_code_0218d7ec_ov123.cpp kind:function(arm,size=0x110) addr:0x0218f274 lo
 @6582 kind:data(any) addr:0x0218f3d8 local
 @6580 kind:data(any) addr:0x0218f3e0 local
 data_ov123_0218f3e8 kind:data(any) addr:0x0218f3e8
-@3791 kind:data(any) addr:0x0218f510 local
-@3785 kind:data(any) addr:0x0218f518 local
+@3848 kind:data(any) addr:0x0218f510 local
+@3842 kind:data(any) addr:0x0218f518 local
 @3720 kind:data(any) addr:0x0218f520 local
-@3779 kind:data(any) addr:0x0218f528 local
-@3773 kind:data(any) addr:0x0218f530 local
+@3836 kind:data(any) addr:0x0218f528 local
+@3830 kind:data(any) addr:0x0218f530 local
 @3732 kind:data(any) addr:0x0218f538 local
 @3726 kind:data(any) addr:0x0218f540 local
 @3714 kind:data(any) addr:0x0218f548 local

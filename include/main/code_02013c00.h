@@ -44,7 +44,7 @@ struct Unk02020608D {
 };
 
 typedef void (SlotPlayer::*Unk02020608Fn0)();
-typedef void (SlotPlayer::*Unk02020608Fn1)(s32);
+typedef BOOL (SlotPlayer::*Unk02020608Fn1)(s32);
 
 class UnkStruct_020141b8 {
 public:
