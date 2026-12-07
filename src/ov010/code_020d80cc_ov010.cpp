@@ -271,10 +271,8 @@ BOOL UnkStruct_ov010_02125228::func_ov010_020d9890() {
             if (data_ov000_020cace0[v2] == 2) {
                 if (data_ov000_020cae0c[v2] >= mPos.y) {
                     UnkStruct_02039208 v3(mPos);
-                    UnkStruct_02039208 *v5 = (UnkStruct_02039208 *) this;
-                    v5 = (UnkStruct_02039208 *) ((u8 *) v5 + 0x8c);
-                    UnkStruct_02039208 *v4 = &v3;
-                    VEC_Add((Vec3 *) ((u8 *) v4 + 4), (Vec3 *) ((u8 *) v5 + 4), (Vec3 *) ((u8 *) v4 + 4));
+                    UnkStruct_02039208 *v5 = &mCenterOffset;
+                    v3.func_ov000_020a0aac_inline(*v5);
                     v3.y += 0x8000;
                     mDefeated = 1;
                     func_02022220(v3);
@@ -826,8 +824,7 @@ void UnkStruct_ov010_02125228::RequestEndOnEvent(ReactiveObject *a) {
     UnkStruct_02039208 v1(mPos);
     AddScoreAtOffsetUnlessTwoSlots(0, 0, 0x18000, a->mOwnerSlot);
     TryAddCoin(a->mOwnerSlot);
-    UnkStruct_02039208 *v3 = &v1;
-    VEC_Add(v3, (Vec3 *) ((u8 *) v2 + 4), (Vec3 *) ((u8 *) v3 + 4));
+    v1.func_ov000_020a0aac_inline(*v2);
     StartSoundId(0x70, &v1);
     RequestEndAndAdjustEntry(1);
 }

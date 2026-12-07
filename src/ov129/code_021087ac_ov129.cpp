@@ -951,7 +951,7 @@ BOOL Thrower::TryContactMissile(Missile *missilePtr) {
     }
     UnkStruct_02039208 offset = ComputeVectorDifference(&missilePtr->mPos, &mPos);
     offset.z = 0;
-    if (VEC_Mag((Vec3 *) ((u8 *) &offset + 4)) >= 0x14000) {
+    if (offset.func_02043e30_inline() >= 0x14000) {
         return 0;
     }
     ScreenPoint screenPoint;
@@ -1139,7 +1139,7 @@ void UpdatePlayers() {
         for (s32 j = i + 1; j < 4; j++) {
             if (GetTeamOfPlayer(i) == GetTeamOfPlayer(j)) {
                 UnkStruct_02039208 offset = ComputeVectorDifference(&firstThrowerPtr->mPos, &otherThrowerPtr->mPos);
-                s32 distance = VEC_Mag((Vec3 *) ((u8 *) &offset + 4));
+                s32 distance = offset.func_02043e30_inline();
                 if (distance < 0x10000) {
                     s32 pushAmount = (0x10000 - distance) >> 1;
                     if (offset.TryNormalize() != 0) {
@@ -1374,7 +1374,7 @@ BOOL Supply::TryContactMissile(Missile *missilePtr) {
     }
     UnkStruct_02039208 offset = ComputeVectorDifference(&missilePtr->mPos, &mPos);
     offset.z = 0;
-    if (VEC_Mag((Vec3 *) ((u8 *) &offset + 4)) >= 0x16000) {
+    if (offset.func_02043e30_inline() >= 0x16000) {
         return 0;
     }
     ScreenPoint screenPoint;
@@ -1417,7 +1417,7 @@ void Supply::AdvanceTouchNearThenEnterBurst() {
         touchPoint.mPosY = data_0208b4c8[i].mY;
         ConvertTeamPointToWorld(i, &touchPoint, &touchWorldPos);
         UnkStruct_02039208 offset = ComputeVectorDifference(&touchWorldPos, &mPos);
-        if (VEC_Mag((Vec3 *) ((u8 *) &offset + 4)) < 0xa000) {
+        if (offset.func_02043e30_inline() < 0xa000) {
             EnterBurstState();
         } else {
             if (GetTeamOfPlayer(i) != 0) {
@@ -1425,7 +1425,7 @@ void Supply::AdvanceTouchNearThenEnterBurst() {
             } else {
                 offset.y -= 0x10000;
             }
-            if (VEC_Mag((Vec3 *) ((u8 *) &offset + 4)) < 0x8000) {
+            if (offset.func_02043e30_inline() < 0x8000) {
                 EnterBurstState();
             }
         }

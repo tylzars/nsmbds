@@ -1858,8 +1858,7 @@ void ReactiveObject::func_v55() {
             TryUnlinkObject(q, this);
         }
     }
-    Vec3 *p = OFFSET_PTR(Vec3, &v, 4);
-    VEC_Add(p, (Vec3 *) &w.x, p);
+    v.func_ov000_020a0aac_inline(w);
     func_02022220(v);
     StartSoundId(0x70, &v);
     RequestEndAndAdjustEntry(1);
@@ -3837,8 +3836,7 @@ void ReactiveObject::StartKnockedUpward() {
 }
 
 static inline void func_02098e7c_inline(UnkStruct_02039208 *a, UnkStruct_02039208 &b) {
-    Vec3 *v = OFFSET_PTR(Vec3, a, 4);
-    VEC_Add(v, (Vec3 *) &b.x, v);
+    a->func_ov000_020a0aac_inline(b);
 }
 
 void ReactiveObject::RequestEndOnEvent(ReactiveObject *a) {

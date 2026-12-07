@@ -726,7 +726,7 @@ void AdvanceCharactersAndContacts(void) {
                     if (gCharacters[j].IsContactable() != 0) {
                         UnkStruct_02039208 separation =
                             ComputeVectorDifference(&gCharacters[i].mPos, &gCharacters[j].mPos);
-                        s32 distance = VEC_Mag((Vec3 *) ((u8 *) &separation + 4));
+                        s32 distance = separation.func_02043e30_inline();
                         if (distance < 98304) {
                             UnkStruct_02039208 direction(separation);
                             if (direction.TryNormalize() != 0) {

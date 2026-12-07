@@ -30,7 +30,7 @@ s32 UnkStruct_02039208::ApproachTarget(UnkStruct_02039208 *target, s32 fraction,
 
     if (IsNotEqualTo((Vec3 *) &target->x)) {
         offset = ComputeVectorDifference(this, (Vec3 *) &target->x);
-        s32 distance = VEC_Mag((Vec3 *) ((u8 *) &offset + 4));
+        s32 distance = offset.func_02043e30_inline();
         if (distance < minLength) {
             x = target->x;
             y = target->y;

@@ -243,7 +243,7 @@ s32 UnkStruct_020e8c44::AdvanceOnExecute() {
     func_020448b4(&data_0208b6e8, mUnk_fc.mUnk_04);
     MTX_MultVec43(&b, &data_0208b6e8, &b);
     data_ov000_020caa54 = data_0208b6e8;
-    VEC_Add(OFFSET_PTR(Vec3, &b, 4), &a, OFFSET_PTR(Vec3, &b, 4));
+    b.func_ov000_020a0aac_inline(a);
     UnkStruct_02039208 c;
     s32 h = data_ov008_020ee3ec;
     if (h != 0) {
@@ -253,8 +253,8 @@ s32 UnkStruct_020e8c44::AdvanceOnExecute() {
         c.y = h * data_ov008_020e8bfc[i][1];
         c.z = 0;
         MTX_MultVec43(&c, &data_0208b6e8, &c);
-        VEC_Add(OFFSET_PTR(Vec3, &a, 4), &c, OFFSET_PTR(Vec3, &a, 4));
-        VEC_Add(OFFSET_PTR(Vec3, &b, 4), &c, OFFSET_PTR(Vec3, &b, 4));
+        a.func_ov000_020a0aac_inline(c);
+        b.func_ov000_020a0aac_inline(c);
     }
     func_ov008_020d1884_inline(&mUnk_cc, a.x, a.y, a.z);
     func_ov008_020d1884_inline(&mUnk_dc, b.x, b.y, b.z);

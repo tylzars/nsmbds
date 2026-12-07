@@ -127,7 +127,7 @@ s32 UnkStruct_020e58f0::AdvanceOnExecute() {
     mUnk_fc.mUnk_08 = 0;
     func_02044774(&data_0208b6e8, mUnk_fc.mUnk_04, mUnk_fc.mUnk_06, mUnk_fc.mUnk_08);
     MTX_MultVec43(&b, &data_0208b6e8, &b);
-    VEC_Add(OFFSET_PTR(Vec3, &b, 4), &a, OFFSET_PTR(Vec3, &b, 4));
+    b.func_ov000_020a0aac_inline(a);
     func_ov008_020ccd7c_inline(&mUnk_dc, b.x, b.y, b.z);
     func_02062f5c(0x2c7, 0xfc2, 0x1555, 0x1000, 0x800000, 0x1000, 1, 0);
     func_02062f5c(0x2c7, 0xfc2, 0x1555, 0x1000, 0x800000, 0x1000, 0, &data_027e00d0);

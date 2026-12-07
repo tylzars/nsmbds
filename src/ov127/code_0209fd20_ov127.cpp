@@ -547,15 +547,15 @@ void Floater::StartVShapeShuttle() {
     UnkStruct_02039208 bottomMiddle((mBoundsMinX + mBoundsMaxX) >> 1, mBoundsMinY, 0);
     {
         UnkStruct_02039208 toLeftCorner = ComputeVectorDifference(&leftCorner, &mPos);
-        distanceToLeft = VEC_Mag((Vec3 *) ((u8 *) &toLeftCorner + 4));
+        distanceToLeft = toLeftCorner.func_02043e30_inline();
     }
     {
         UnkStruct_02039208 toRightCorner = ComputeVectorDifference(&rightCorner, &mPos);
-        distanceToRight = VEC_Mag((Vec3 *) ((u8 *) &toRightCorner + 4));
+        distanceToRight = toRightCorner.func_02043e30_inline();
     }
     {
         UnkStruct_02039208 toBottomMiddle = ComputeVectorDifference(&bottomMiddle, &mPos);
-        distanceToMiddle = VEC_Mag((Vec3 *) ((u8 *) &toBottomMiddle + 4));
+        distanceToMiddle = toBottomMiddle.func_02043e30_inline();
     }
     if (distanceToMiddle < distanceToRight && distanceToMiddle < distanceToLeft) {
         mTargetPos.x = bottomMiddle.x;
@@ -687,11 +687,11 @@ void Floater::StartDiagonalShuttleFalling() {
     UnkStruct_02039208 secondCorner(mBoundsMaxX, mBoundsMinY, 0);
     {
         UnkStruct_02039208 toFirstCorner = ComputeVectorDifference(&firstCorner, &mPos);
-        distanceToFirstCorner = VEC_Mag((Vec3 *) ((u8 *) &toFirstCorner + 4));
+        distanceToFirstCorner = toFirstCorner.func_02043e30_inline();
     }
     {
         UnkStruct_02039208 toSecondCorner = ComputeVectorDifference(&secondCorner, &mPos);
-        distanceToSecondCorner = VEC_Mag((Vec3 *) ((u8 *) &toSecondCorner + 4));
+        distanceToSecondCorner = toSecondCorner.func_02043e30_inline();
     }
     if (distanceToSecondCorner < distanceToFirstCorner) {
         mTargetPos.x = firstCorner.x;
@@ -769,11 +769,11 @@ void Floater::StartDiagonalShuttleRising() {
     UnkStruct_02039208 minCorner(mBoundsMinX, mBoundsMinY, 0);
     {
         UnkStruct_02039208 toMaxCorner = ComputeVectorDifference(&maxCorner, &mPos);
-        distanceToMaxCorner = VEC_Mag((Vec3 *) ((u8 *) &toMaxCorner + 4));
+        distanceToMaxCorner = toMaxCorner.func_02043e30_inline();
     }
     {
         UnkStruct_02039208 toMinCorner = ComputeVectorDifference(&minCorner, &mPos);
-        distanceToMinCorner = VEC_Mag((Vec3 *) ((u8 *) &toMinCorner + 4));
+        distanceToMinCorner = toMinCorner.func_02043e30_inline();
     }
     if (distanceToMinCorner < distanceToMaxCorner) {
         mTargetPos.x = maxCorner.x;
@@ -965,7 +965,7 @@ void Floater::AdvanceDodge() {
                 targetVelocity.z = vectorPtr->z;
                 if (targetVelocity.TryNormalize()) {
                     UnkStruct_02039208 closestPoint;
-                    c = VEC_DotProduct((Vec3 *) ((u8 *) &targetVelocity + 4), &offsetFromTarget);
+                    c = targetVelocity.func_ov128_020c0abc_inline2(offsetFromTarget);
                     if (c > 0) {
                         func_ov127_020a0f94_inline(
                             &closestPoint,
@@ -1181,7 +1181,7 @@ void Floater::StartSquashOrPushOnContact() {
                 return;
             }
             UnkStruct_02039208 upDirection(0, 0x1000, 0);
-            if (VEC_DotProduct((Vec3 *) ((u8 *) &upDirection + 4), &offset) > 0) {
+            if (upDirection.func_ov128_020c0abc_inline2(offset) > 0) {
                 gContactTargets[targetIndex]->mRequestCode = 1;
                 contactTarget = gContactTargets[targetIndex];
                 contactTarget->mContactPos.x = mPos.x;
@@ -1238,7 +1238,7 @@ void Floater::StartSquashOnLandingFromAbove() {
                 StartSquash();
             }
             UnkStruct_02039208 upDirection(0, 0x1000, 0);
-            if (VEC_DotProduct((Vec3 *) ((u8 *) &upDirection + 4), &offset) > 0 && relativeVelocity.y < 0) {
+            if (upDirection.func_ov128_020c0abc_inline2(offset) > 0 && relativeVelocity.y < 0) {
                 gContactTargets[i]->mRequestCode = 1;
                 contactTarget = gContactTargets[i];
                 contactTarget->mContactPos.x = mPos.x;
@@ -1347,8 +1347,8 @@ void AdvanceFloatersAndPushApart() {
                 UnkStruct_02039208 offset = ComputeVectorDifference(firstPos, (Vec3 *) (&secondPos->x));
                 UnkStruct_02039208 velocityDifference =
                     ComputeVectorDifference(firstVelocity, (Vec3 *) (&secondFloater->mVelocity.x));
-                if (VEC_Mag((Vec3 *) ((u8 *) (&offset) + 4)) < 0x12000 &&
-                    VEC_Mag((Vec3 *) ((u8 *) (&velocityDifference) + 4)) < 0x100 && ((&offset))->TryNormalize()) {
+                if (offset.func_02043e30_inline() < 0x12000 &&
+                    velocityDifference.func_02043e30_inline() < 0x100 && offset.TryNormalize()) {
                     func_ov127_020a0050_inline(firstPos, (Vec3 *) (&offset.x));
                     func_ov127_020a0050_inlineB(secondPos, (Vec3 *) (&offset.x));
                     gFloaters[k].mIsBumped = 1;

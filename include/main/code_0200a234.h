@@ -140,6 +140,9 @@ public:
     s32 func_ov128_020c0abc_inline2(const Vec3 &b) {
         return VEC_DotProduct(this, &b);
     }
+    s32 func_02043e30_inline() {
+        return VEC_Mag(this);
+    }
 };
 
 class UnkStruct_0200abc4 {

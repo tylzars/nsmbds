@@ -97,7 +97,7 @@ void func_02043f10(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b, s32 c, s32 d) {
 BOOL func_02043e30(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s32 c) {
     if (c != 0) {
         UnkStruct_02039208 d = ComputeVectorDifference(a, (Vec3 *) &b->x);
-        s32 f = VEC_Mag((Vec3 *) ((u8 *) &d + 4));
+        s32 f = d.func_02043e30_inline();
         if (f == 0 || f <= c) {
             a->x = b->x;
             a->y = b->y;

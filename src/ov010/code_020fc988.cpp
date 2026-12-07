@@ -15408,7 +15408,7 @@ void SlotPlayer::RefreshContactFlags(BOOL a) {
                 v12.mRows[3].x = 0;
                 MTX_MultVec43(&v11, &v12, &v11);
                 v11.MultiplyInPlace(0x249);
-                VEC_Add((Vec3 *) ((u8 *) &v10 + 4), &v11, (Vec3 *) ((u8 *) &v10 + 4));
+                v10.func_ov000_020a0aac_inline(v11);
                 v1->mUnk_a88 = func_020227bc(v1->mUnk_a88, 0x85, v10.x, v10.y, v10.z, 0);
             } else {
                 v10.z += 0x40000;

@@ -472,7 +472,7 @@ void ContentObject::EndIfCenterInTile() {
             }
             slotIndex++;
         }
-        VEC_Add((Vec3 *) ((u8 *) &centerPos + 4), (Vec3 *) &centerOffset.x, (Vec3 *) ((u8 *) &centerPos + 4));
+        centerPos.func_ov000_020a0aac_inline(centerOffset);
         func_02022220(centerPos);
         StartSoundId(0x7c, &mPos);
         RequestEndAndAdjustEntry(1);
