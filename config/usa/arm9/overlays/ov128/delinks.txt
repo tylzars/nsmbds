@@ -88,7 +88,7 @@ src/ov128/code_020c832c_ov128.cpp:
     .init       start:0x020fc120 end:0x020fc484
     .rodata     start:0x020fb5b8 end:0x020fb600
     .ctor       start:0x020fdda8 end:0x020fddac
-    .data       start:0x020fec44 end:0x020fee98
+    .data       start:0x020fec04 end:0x020fee98
     .bss        start:0x02105b0c end:0x02105c14
 
 // provisional: file name and boundaries

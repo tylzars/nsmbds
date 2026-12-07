@@ -2814,8 +2814,12 @@ void SlotPlayer::func_ov010_0211f3c0() {
     SetActionFunc(func_ov010_02127bf8_inline(), 0);
 }
 
+static inline const Unk02020608Fn1 &data_ov010_02129194_inline() {
+    return (Unk02020608Fn1) &SlotPlayer::AdvanceDefaultAction;
+}
+
 static inline BOOL func_ov010_0211f1d0_inline(SlotPlayer *a) {
-    return a->mActionFunc == data_ov010_02129194;
+    return a->mActionFunc == data_ov010_02129194_inline();
 }
 
 void SlotPlayer::func_ov010_0211f34c(s32 selector) {

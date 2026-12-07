@@ -32,7 +32,7 @@ src/ov090/code_0217fbc8_ov090.cpp:
     .init       start:0x02184c08 end:0x02184c58
     .rodata     start:0x02184bd0 end:0x02184bdc
     .ctor       start:0x02184c58 end:0x02184c5c
-    .data       start:0x02184db8 end:0x02184ed8
+    .data       start:0x02184da8 end:0x02184ed8
     .bss        start:0x021855e0 end:0x021855f0
 
 // provisional: file name and boundaries

@@ -199,8 +199,8 @@ _ZTV18UnkStruct_0217e0a8 kind:data(word[4]) addr:0x02184c60
 @6816 kind:data(any) addr:0x02184c78 local
 @6775 kind:data(any) addr:0x02184c80 local
 data_ov090_02184c88 kind:data(any) addr:0x02184c88 ambiguous
-data_ov090_02184da8 kind:data(any) addr:0x02184da8
-data_ov090_02184db0 kind:data(any) addr:0x02184db0
+@3646 kind:data(any) addr:0x02184da8 local
+@3648 kind:data(any) addr:0x02184db0 local
 data_ov090_02184db8 kind:data(any) addr:0x02184db8 ambiguous
 _ZTV18UnkStruct_02184dcc kind:data(word[69]) addr:0x02184dc4
 data_ov090_02184ed8 kind:data(any) addr:0x02184ed8 ambiguous

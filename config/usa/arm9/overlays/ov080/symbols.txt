@@ -102,22 +102,22 @@ __sinit_code_0217bff0_ov080.cpp kind:function(arm,size=0xf0) addr:0x0217d55c loc
 .p__sinit_code_021799c0_ov080.cpp kind:data(word) addr:0x0217d64c local
 .p__sinit_code_0217b918_ov080.cpp kind:data(word) addr:0x0217d650 local
 .p__sinit_code_0217bff0_ov080.cpp kind:data(word) addr:0x0217d654 local
-data_ov080_0217d660 kind:data(any) addr:0x0217d660
-data_ov080_0217d668 kind:data(any) addr:0x0217d668
-data_ov080_0217d670 kind:data(any) addr:0x0217d670
-data_ov080_0217d678 kind:data(any) addr:0x0217d678
-data_ov080_0217d680 kind:data(any) addr:0x0217d680
-data_ov080_0217d688 kind:data(any) addr:0x0217d688
-data_ov080_0217d690 kind:data(any) addr:0x0217d690
-data_ov080_0217d698 kind:data(any) addr:0x0217d698
-data_ov080_0217d6a0 kind:data(any) addr:0x0217d6a0
-data_ov080_0217d6a8 kind:data(any) addr:0x0217d6a8
-data_ov080_0217d6b0 kind:data(any) addr:0x0217d6b0
-data_ov080_0217d6b8 kind:data(any) addr:0x0217d6b8
-data_ov080_0217d6c0 kind:data(any) addr:0x0217d6c0
-data_ov080_0217d6c8 kind:data(any) addr:0x0217d6c8
-data_ov080_0217d6d0 kind:data(any) addr:0x0217d6d0
-data_ov080_0217d6d8 kind:data(any) addr:0x0217d6d8
+@3471 kind:data(any) addr:0x0217d660 local
+@3481 kind:data(any) addr:0x0217d668 local
+@3476 kind:data(any) addr:0x0217d670 local
+@3486 kind:data(any) addr:0x0217d678 local
+@3546 kind:data(any) addr:0x0217d680 local
+@3541 kind:data(any) addr:0x0217d688 local
+@3536 kind:data(any) addr:0x0217d690 local
+@3531 kind:data(any) addr:0x0217d698 local
+@3526 kind:data(any) addr:0x0217d6a0 local
+@3521 kind:data(any) addr:0x0217d6a8 local
+@3516 kind:data(any) addr:0x0217d6b0 local
+@3511 kind:data(any) addr:0x0217d6b8 local
+@3506 kind:data(any) addr:0x0217d6c0 local
+@3501 kind:data(any) addr:0x0217d6c8 local
+@3496 kind:data(any) addr:0x0217d6d0 local
+@3491 kind:data(any) addr:0x0217d6d8 local
 data_ov080_0217d6e0 kind:data(any) addr:0x0217d6e0 ambiguous
 _ZTV8Gasagoso kind:data(word[71]) addr:0x0217d6ec
 @6375 kind:data(any) addr:0x0217d808 local

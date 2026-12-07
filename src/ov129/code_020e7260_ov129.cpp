@@ -70,9 +70,12 @@ static inline Unk020e7260Fn func_ov129_020e8f4c_inline();
 static inline Unk020e7260FnB func_ov129_020ea49c_inline();
 static inline Unk020e7260Fn func_ov129_020e87e4_inline();
 static inline Unk020e7260Fn func_ov129_020e91e4_inline();
+static inline Unk020e7260Fn func_ov129_020e91d0_inline();
+static inline Unk020e7260Fn func_ov129_020e80fc_inline();
+static inline Unk020e7260Fn func_ov129_020e7a98_inline();
 
-static inline Unk020e7260Fn func_ov129_020e7a98_inline() {
-    return &UnkStruct_020e7260::GrowCircleWindow;
+static inline Unk020e7260Fn func_ov129_020e7eb4_inline() {
+    return &UnkStruct_020e7260::AdvanceCurtainToCenterTimed;
 }
 
 u8 gMultiTargetKindTable[32] = {0, 3, 1, 2, 0, 3, 1, 2, 3, 0, 2, 0, 3, 1, 2, 0,
@@ -82,54 +85,52 @@ static inline Unk020e7260FnB func_ov129_020ea6f0_inline() {
     return &UnkStruct_020e7260::AdvanceSecondsPiecesTouchAndPopups;
 }
 
-static inline Unk020e7260Fn func_ov129_020e7eb4_inline() {
-    return &UnkStruct_020e7260::AdvanceCurtainToCenterTimed;
+static inline Unk020e7260Fn func_ov129_020e7f9c_inline() {
+    return &UnkStruct_020e7260::AdvanceCurtainBackToCenter;
 }
 
 static inline Unk020e7260Fn func_ov129_020e8bd0_inline() {
     return &UnkStruct_020e7260::AdvanceMoveAtRandomAngle;
 }
 
-u8 gMultiPatternPieceStatesLevelZero[8] = {0, 0, 0, 0, 3, 0, 4, 0};
+static inline Unk020e7260Fn func_ov129_020e89a0_inline() {
+    return &UnkStruct_020e7260::AdvanceMoveSideToSide;
+}
 Unk020e7260FnB gMultiFindStateAdvanceFuncs[4] = {func_ov129_020ea76c_inline(), func_ov129_020ea730_inline(),
                                                  func_ov129_020ea6f0_inline(), func_ov129_020ea49c_inline()};
 
-static inline Unk020e7260Fn func_ov129_020e91d0_inline() {
-    return &UnkStruct_020e7260::ClearPieceVelocity;
-}
-
-static inline Unk020e7260Fn func_ov129_020e7afc_inline() {
-    return &UnkStruct_020e7260::func_ov129_020e7afc;
+static inline Unk020e7260Fn func_ov129_020e87e4_inline() {
+    return &UnkStruct_020e7260::AdvanceMoveAndReflect;
 }
 
 static inline Unk020e7260Fn func_ov129_020e8734_inline() {
     return &UnkStruct_020e7260::AdvancePieceBlink;
 }
 
-static inline Unk020e7260Fn func_ov129_020e80fc_inline() {
-    return &UnkStruct_020e7260::AdvanceCurtainToEdge;
-}
-
-static inline Unk020e7260Fn func_ov129_020e8cf0_inline() {
-    return &UnkStruct_020e7260::AdvanceMoveHorizontal;
-}
-
-u8 gMultiLayoutStylesLevelZero[8] = {1, 2, 4, 3, 3, 0, 3, 0};
-static inline Unk020e7260Fn func_ov129_020e89a0_inline() {
-    return &UnkStruct_020e7260::AdvanceMoveSideToSide;
+static inline Unk020e7260Fn func_ov129_020e7afc_inline() {
+    return &UnkStruct_020e7260::func_ov129_020e7afc;
 }
 
 static inline Unk020e7260Fn func_ov129_020e7a08_inline() {
     return &UnkStruct_020e7260::DisableCircleWindow;
 }
 
-static inline Unk020e7260Fn func_ov129_020e8e2c_inline() {
-    return &UnkStruct_020e7260::AdvanceMoveVertical;
+static inline Unk020e7260Fn func_ov129_020e8cf0_inline() {
+    return &UnkStruct_020e7260::AdvanceMoveHorizontal;
 }
 
 static inline Unk020e7260FnB func_ov129_020ea730_inline() {
     return &UnkStruct_020e7260::PlacePiecesAndAdvanceCurtains;
 }
+u8 gMultiPatternPieceStatesLevelZero[8] = {0, 0, 0, 0, 3, 0, 4, 0};
+
+s32 data_ov129_0211a1d0[2] = {0x17, 0x2f};
+
+static inline Unk020e7260Fn func_ov129_020e8e2c_inline() {
+    return &UnkStruct_020e7260::AdvanceMoveVertical;
+}
+
+u16 gMultiTargetKindTileIndices[4] = {0x308, 0x300, 0x318, 0x310};
 
 Unk020e7260Fn gMultiFindPieceStateAdvanceFuncs[10] = {func_ov129_020e91e4_inline(), func_ov129_020e91d0_inline(),
                                                       func_ov129_020e9060_inline(), func_ov129_020e8f4c_inline(),
@@ -137,36 +138,36 @@ Unk020e7260Fn gMultiFindPieceStateAdvanceFuncs[10] = {func_ov129_020e91e4_inline
                                                       func_ov129_020e8bd0_inline(), func_ov129_020e89a0_inline(),
                                                       func_ov129_020e87e4_inline(), func_ov129_020e8734_inline()};
 
-s32 data_ov129_0211a1d0[2] = {0x17, 0x2f};
+static inline Unk020e7260Fn func_ov129_020e8214_inline() {
+    return &UnkStruct_020e7260::AdvanceCurtainMoveStep;
+}
 static inline Unk020e7260FnB func_ov129_020ea76c_inline() {
     return &UnkStruct_020e7260::AdvanceStartTimerThenStartCurtains;
 }
 
-u16 gMultiTargetKindTileIndices[4] = {0x308, 0x300, 0x318, 0x310};
+static inline Unk020e7260Fn func_ov129_020e9060_inline() {
+    return &UnkStruct_020e7260::AdvanceMoveAtFixedAngle;
+}
 Unk020e7260Fn gMultiFindCurtainStateAdvanceFuncs[3] = {func_ov129_020e825c_inline(), func_ov129_020e8214_inline(),
                                                        func_ov129_020e7eb4_inline()};
 
-static inline Unk020e7260Fn func_ov129_020e8214_inline() {
-    return &UnkStruct_020e7260::AdvanceCurtainMoveStep;
-}
+u8 gMultiTargetFirstFlagsLevelZero[8] = {0, 0, 0, 0, 0, 1, 0, 0};
 
-static inline Unk020e7260Fn func_ov129_020e7f9c_inline() {
-    return &UnkStruct_020e7260::AdvanceCurtainBackToCenter;
+static inline Unk020e7260Fn func_ov129_020e91e4_inline() {
+    return &UnkStruct_020e7260::EnterMovementByPattern;
 }
 
 Unk020e7260Fn gMultiCurtainMoveStepAdvanceFuncs[2] = {func_ov129_020e80fc_inline(), func_ov129_020e7f9c_inline()};
 
-static inline Unk020e7260Fn func_ov129_020e9060_inline() {
-    return &UnkStruct_020e7260::AdvanceMoveAtFixedAngle;
+static inline Unk020e7260Fn func_ov129_020e8f4c_inline() {
+    return &UnkStruct_020e7260::AdvanceMoveAtKindAngle;
 }
 
 static inline Unk020e7260Fn func_ov129_020e825c_inline() {
     return &UnkStruct_020e7260::StartCurtainSlide;
 }
 
-static inline Unk020e7260Fn func_ov129_020e8f4c_inline() {
-    return &UnkStruct_020e7260::AdvanceMoveAtKindAngle;
-}
+u8 gMultiLayoutStylesLevelZero[8] = {1, 2, 4, 3, 3, 0, 3, 0};
 
 Unk020e7260Fn gMultiFindWindowStateAdvanceFuncs[3] = {func_ov129_020e7afc_inline(), func_ov129_020e7a98_inline(),
                                                       func_ov129_020e7a08_inline()};
@@ -485,12 +486,13 @@ void UnkStruct_020e7260::RefreshTargetKindAndTiles() {
     }
 }
 
-u8 gMultiTargetFirstFlagsLevelZero[8] = {0, 0, 0, 0, 0, 1, 0, 0};
+static inline Unk020e7260Fn func_ov129_020e91d0_inline() {
+    return &UnkStruct_020e7260::ClearPieceVelocity;
+}
 u8 gMultiTargetFirstFlagsLevelOne[12] = {0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0};
-u8 gMultiPatternPieceStatesLevelTwo[12] = {0, 0, 0, 2, 0, 6, 0, 7, 0, 7, 0, 0};
+u8 gMultiLayoutStylesLevelOne[12] = {4, 3, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0};
 u8 gMultiPatternPieceStatesLevelOne[12] = {0, 0, 0, 3, 0, 2, 0, 2, 0, 0, 0, 0};
-u16 *gMultiPatternPieceCountsByLevel[3] = {gMultiPatternPieceCountsLevelZero, gMultiPatternPieceCountsLevelOne,
-                                           gMultiPatternPieceCountsLevelTwo};
+u8 gMultiPatternPieceStatesLevelTwo[12] = {0, 0, 0, 2, 0, 6, 0, 7, 0, 7, 0, 0};
 u16 gMultiPatternPieceCountsLevelZero[8] = {4, 0x10, 0x19, 0x30, 0x30, 0x3c, 0x30, 0};
 u16 gMultiPatternPieceCountsLevelOne[10] = {0x19, 0x30, 0x50, 0x30, 0x64, 0x3c, 0x50, 0x50, 0x64, 0x64};
 u16 gMultiPatternPieceCountsLevelTwo[10] = {0x50, 0x64, 0x50, 0x50, 0x64, 0x50, 0x6e, 0x50, 0x6e, 0x5a};
@@ -692,30 +694,31 @@ void UnkStruct_020e7260::PlacePiecesInFixedLayout() {
     mIsLayoutReady++;
 }
 
-extern u8 gMultiLayoutStylesLevelTwo[];
 const s32 gMultiCurtainStartXs[2] = {-0x40, 0x140};
 const s32 gMultiVerticalSpeeds[4] = {0xe00, 0xe00, 0xe00, 0xe00};
 const s32 gMultiHorizontalSpeeds[4] = {0xe00, 0xe00, 0xe00, 0xe00};
 const s32 gMultiSideVelocityLimits[4] = {0x1000, 0xc00, 0x800, 0xe00};
 const s32 gMultiSideStartVelocitiesY[4] = {-0xe00, 0xa00, 0x800, 0xc00};
+static inline Unk020e7260Fn func_ov129_020e80fc_inline() {
+    return &UnkStruct_020e7260::AdvanceCurtainToEdge;
+}
+
 static inline Unk020e7260FnB func_ov129_020ea49c_inline() {
     return &UnkStruct_020e7260::AdvanceResultState;
 }
 
-static inline Unk020e7260Fn func_ov129_020e87e4_inline() {
-    return &UnkStruct_020e7260::AdvanceMoveAndReflect;
+static inline Unk020e7260Fn func_ov129_020e7a98_inline() {
+    return &UnkStruct_020e7260::GrowCircleWindow;
 }
 
-static inline Unk020e7260Fn func_ov129_020e91e4_inline() {
-    return &UnkStruct_020e7260::EnterMovementByPattern;
-}
-
+u8 gMultiLayoutStylesLevelTwo[12];
 u8 gMultiTargetFirstFlagsLevelTwo[12] = {1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-u8 gMultiLayoutStylesLevelOne[12] = {4, 3, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0};
 u8 *gMultiLayoutStylesByLevel[3] = {gMultiLayoutStylesLevelZero, gMultiLayoutStylesLevelOne,
                                     gMultiLayoutStylesLevelTwo};
 u8 *gMultiPatternPieceStatesByLevel[3] = {gMultiPatternPieceStatesLevelZero, gMultiPatternPieceStatesLevelOne,
                                           gMultiPatternPieceStatesLevelTwo};
+u16 *gMultiPatternPieceCountsByLevel[3] = {gMultiPatternPieceCountsLevelZero, gMultiPatternPieceCountsLevelOne,
+                                           gMultiPatternPieceCountsLevelTwo};
 u8 *gMultiTargetFirstFlagsByLevel[3] = {gMultiTargetFirstFlagsLevelZero, gMultiTargetFirstFlagsLevelOne,
                                         gMultiTargetFirstFlagsLevelTwo};
 Unk02118e0c data_ov129_0211a2ac = {func_ov129_020eac90, 0x1800180, 1, 0xa, data_ov129_0211a1d0};
