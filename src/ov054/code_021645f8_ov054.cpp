@@ -223,8 +223,8 @@ s32 UnkStruct_021702c8::TryCreateModelsOrLocateTex() {
     if (v2 == 0) {
         return 0;
     }
-    func_02019afc(v2, 0, &mTexImageParam);
-    func_02019a88(v2, 0, &mTexPlttBase);
+    TryReadTextureImageParam(v2, 0, &mTexImageParam);
+    TryReadTexturePaletteBase(v2, 0, &mTexPlttBase);
     mTexImageParam = mTexImageParam & ~0xf0000;
     mTexImageParam = mTexImageParam | 0x10000;
     switch (mKindNumber) {

@@ -167,7 +167,7 @@ void UnkStruct_0215aa04::func_ov052_0215aa28(u8 a) {
     mUnk_00 = 0;
     mUnk_01 = 0;
     mUnk_02 = a;
-    mUnk_03 = func_02020260(mUnk_02);
+    mUnk_03 = GetSlotCharacter(mUnk_02);
 }
 
 void UnkStruct_0215aa04::func_ov052_0215aa10() {

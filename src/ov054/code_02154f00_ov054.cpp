@@ -348,7 +348,7 @@ void JumpStep::StopBeingThrown() {
 }
 
 void JumpStep::func_ov054_0215545c(void *a) {
-    mUnk_3f4.mUnk_04.mPtrUser = a;
+    mUnk_3f4.mRenderObject.mPtrUser = a;
 }
 
 void WriteJumpStepNodeScale(NNSG3dRS *a) {

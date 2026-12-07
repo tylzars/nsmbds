@@ -165,11 +165,11 @@ void UnkStruct_0215fed0::func_ov054_02160118() {
     u32 v1;
     u32 v2;
     mUnk_134 = 0;
-    mUnk_00.func_02018b98(&v1, 0);
+    mUnk_00.TryReadImageParam(&v1, 0);
     v1 = v1 & ~0xf0000;
     v1 = v1 | 0x10000;
     mUnk_08 = v1;
-    mUnk_00.func_02018b68(&v2, 0);
+    mUnk_00.TryReadPaletteBase(&v2, 0);
     mUnk_0c = v2;
 }
 

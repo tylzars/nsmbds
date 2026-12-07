@@ -218,8 +218,10 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 b) {
 
 void SubScreenPanel::AdvanceButtonState(s32 b) {
     static Unk020bf958Fn v1[8] = {
-        &SubScreenPanel::RefreshSlotPanel, &SubScreenPanel::MoveButtonAfterTimer, &SubScreenPanel::func_ov000_020c02d0, &SubScreenPanel::StartIfTouchedOrPressed,
-        &SubScreenPanel::GrowButtonScale, &SubScreenPanel::ShrinkButtonScale, &SubScreenPanel::func_ov000_020c00f0, &SubScreenPanel::func_ov000_020c0088,
+        &SubScreenPanel::RefreshSlotPanel,    &SubScreenPanel::MoveButtonAfterTimer,
+        &SubScreenPanel::func_ov000_020c02d0, &SubScreenPanel::StartIfTouchedOrPressed,
+        &SubScreenPanel::GrowButtonScale,     &SubScreenPanel::ShrinkButtonScale,
+        &SubScreenPanel::func_ov000_020c00f0, &SubScreenPanel::func_ov000_020c0088,
     };
 
     (this->*v1[mButtonState[b]])(b);
@@ -430,8 +432,10 @@ void func_ov000_020bffdc(s32 a, u32 b) {
 }
 
 void SubScreenPanel::func_ov000_020bfe9c(s32 b) {
-    static Unk020bf958Fn v1[8] = {&SubScreenPanel::func_ov000_020bfe5c, &SubScreenPanel::func_ov000_020bfe00, &SubScreenPanel::func_ov000_020bfdd8, &SubScreenPanel::func_ov000_020bfdb0,
-                                  &SubScreenPanel::func_ov000_020bfd88, &SubScreenPanel::func_ov000_020bfd60, &SubScreenPanel::func_ov000_020bfd38, &SubScreenPanel::func_ov000_020bfd2c};
+    static Unk020bf958Fn v1[8] = {&SubScreenPanel::func_ov000_020bfe5c, &SubScreenPanel::func_ov000_020bfe00,
+                                  &SubScreenPanel::func_ov000_020bfdd8, &SubScreenPanel::func_ov000_020bfdb0,
+                                  &SubScreenPanel::func_ov000_020bfd88, &SubScreenPanel::func_ov000_020bfd60,
+                                  &SubScreenPanel::func_ov000_020bfd38, &SubScreenPanel::func_ov000_020bfd2c};
 
     if (b != gCurrentSlot) {
         return;
@@ -523,11 +527,15 @@ u8 SubScreenPanel::func_ov000_020bfc60(u32 b) {
 }
 
 void SubScreenPanel::func_ov000_020bf958(s32 b) {
-    static Unk020bf958Fn v1[10] = {&SubScreenPanel::func_ov000_020bf8d8, &SubScreenPanel::func_ov000_020bf8d8, &SubScreenPanel::func_ov000_020bf8d8, &SubScreenPanel::func_ov000_020bf8d8,
-                                   &SubScreenPanel::func_ov000_020bf88c, &SubScreenPanel::func_ov000_020bf850, &SubScreenPanel::func_ov000_020bf828, &SubScreenPanel::func_ov000_020bf7b8,
+    static Unk020bf958Fn v1[10] = {&SubScreenPanel::func_ov000_020bf8d8, &SubScreenPanel::func_ov000_020bf8d8,
+                                   &SubScreenPanel::func_ov000_020bf8d8, &SubScreenPanel::func_ov000_020bf8d8,
+                                   &SubScreenPanel::func_ov000_020bf88c, &SubScreenPanel::func_ov000_020bf850,
+                                   &SubScreenPanel::func_ov000_020bf828, &SubScreenPanel::func_ov000_020bf7b8,
                                    &SubScreenPanel::func_ov000_020bf770, &SubScreenPanel::func_ov000_020bf734};
-    static Unk020bf958Fn v2[10] = {&SubScreenPanel::func_ov000_020bf70c, &SubScreenPanel::func_ov000_020bf6e4, &SubScreenPanel::func_ov000_020bf70c, &SubScreenPanel::func_ov000_020bf668,
-                                   &SubScreenPanel::func_ov000_020bf648, &SubScreenPanel::func_ov000_020bf624, &SubScreenPanel::func_ov000_020bf5f4, &SubScreenPanel::func_ov000_020bf530,
+    static Unk020bf958Fn v2[10] = {&SubScreenPanel::func_ov000_020bf70c, &SubScreenPanel::func_ov000_020bf6e4,
+                                   &SubScreenPanel::func_ov000_020bf70c, &SubScreenPanel::func_ov000_020bf668,
+                                   &SubScreenPanel::func_ov000_020bf648, &SubScreenPanel::func_ov000_020bf624,
+                                   &SubScreenPanel::func_ov000_020bf5f4, &SubScreenPanel::func_ov000_020bf530,
                                    &SubScreenPanel::func_ov000_020bf50c, &SubScreenPanel::func_ov000_020bf668};
 
     (this->*v1[data_ov000_020cc0e0[b]])(b);
@@ -1014,15 +1022,15 @@ void SubScreenPanel::func_ov000_020be5ac(s32 b, s32 c, s32 d) {
         return;
     }
     v2 = v1 * 209 / 4096;
-    if (func_02020260(b) == 0) {
+    if (GetSlotCharacter(b) == 0) {
         v3 = 3;
     } else {
         v3 = -3;
     }
     v2 += c;
     v3 += d;
-    v4 = func_02020260(b);
-    func_0200419c(v4, data_ov000_020ca05c[func_02020260(b)], 0, 0, 0, 0, 0, 0, 0, v2, v3);
+    v4 = GetSlotCharacter(b);
+    func_0200419c(v4, data_ov000_020ca05c[GetSlotCharacter(b)], 0, 0, 0, 0, 0, 0, 0, v2, v3);
 }
 
 void SubScreenPanel::func_ov000_020be52c(s32 b, s32 c) {
@@ -1042,7 +1050,8 @@ s32 func_ov000_020be490(void) {
 }
 
 void SubScreenPanel::func_ov000_020be378() {
-    static Unk020be378Fn v1[3] = {&SubScreenPanel::func_ov000_020be31c, &SubScreenPanel::func_ov000_020be2d4, &SubScreenPanel::func_ov000_020be268};
+    static Unk020be378Fn v1[3] = {&SubScreenPanel::func_ov000_020be31c, &SubScreenPanel::func_ov000_020be2d4,
+                                  &SubScreenPanel::func_ov000_020be268};
 
     if (data_ov000_020cc0b4 & 0x80) {
         data_ov000_020cc0b4 &= 0x7f;

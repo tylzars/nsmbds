@@ -26,7 +26,7 @@ Unk0201e1d4C *func_0201f280(u32 a) {
     s32 b;
     Unk0201e1d4C *p = (Unk0201e1d4C *) data_0208b168[3];
     q = p;
-    n = data_0208b130[3];
+    n = gTableRecordCounts[3];
     for (i = 0; i < n; i++, q++) {
         b = q->mUnk_00;
         if (b == a) {
@@ -44,7 +44,7 @@ Unk0201e1d4C *func_0201f220(u32 a) {
     u32 n;
     Unk0201e1d4C *p = (Unk0201e1d4C *) data_0208b168[4];
     q = p;
-    n = data_0208b130[4];
+    n = gTableRecordCounts[4];
     for (i = 0; i < (b = n); i++, q++) {
         if (q->mUnk_00 == a) {
             return q;
@@ -57,7 +57,7 @@ Unk0201e1d4C *func_0201f220(u32 a) {
 Unk0201f184 *FindRectById(u32 rectId, s32 *out) {
     Unk0201f184 *rect = (Unk0201f184 *) data_0208b168[7];
     u32 i = 0;
-    u32 count = data_0208b130[7];
+    u32 count = gTableRecordCounts[7];
     for (; i < count; i++, rect++) {
         if (rect->mUnk_08 == rectId) {
             if (out != 0) {
@@ -97,25 +97,25 @@ u8 func_0201f0d8(u32 a) {
     return FindRectById(a, 0)->mUnk_0e;
 }
 
-u32 func_0201f0b4(u32 a) {
+u32 GetRectPathId(u32 a) {
     Unk0201f184 *p = FindRectById(a, 0);
     return p ? p->mUnk_0f : 0;
 }
 
-u32 func_0201f090(u32 a) {
+u32 GetRectWidth(u32 a) {
     Unk0201f184 *p = FindRectById(a, 0);
     return p ? p->mUnk_04 : 0;
 }
 
-u32 func_0201f06c(u32 a) {
+u32 GetRectHeight(u32 a) {
     Unk0201f184 *p = FindRectById(a, 0);
     return p ? p->mUnk_06 : 0;
 }
 
-u8 func_0201f000(UnkStruct_02039208 *a) {
+u8 GetContainingRectId(UnkStruct_02039208 *a) {
     Unk0201f184 *p = (Unk0201f184 *) data_0208b168[7];
     u32 i;
-    for (i = 0; i < data_0208b130[7]; i++, p++) {
+    for (i = 0; i < gTableRecordCounts[7]; i++, p++) {
         if (func_0201ee60(a, p)) {
             return p->mUnk_08;
         }
@@ -127,7 +127,7 @@ u8 func_0201f000(UnkStruct_02039208 *a) {
 u8 func_0201ef94(Unk0201ed98A *a) {
     Unk0201f184 *p = (Unk0201f184 *) data_0208b168[7];
     u32 i;
-    for (i = 0; i < data_0208b130[7]; i++, p++) {
+    for (i = 0; i < gTableRecordCounts[7]; i++, p++) {
         if (func_0201ed98(a, p)) {
             return p->mUnk_08;
         }
@@ -136,10 +136,10 @@ u8 func_0201ef94(Unk0201ed98A *a) {
     return 0;
 }
 
-Unk0201eef8A *func_0201eef8(u32 a, s32 *b) {
+Unk0201eef8A *FindZoneRectById(u32 a, s32 *b) {
     Unk0201eef8A *p = (Unk0201eef8A *) data_0208b168[8];
     u32 i;
-    for (i = 0; i < data_0208b130[8]; i++, p++) {
+    for (i = 0; i < gTableRecordCounts[8]; i++, p++) {
         if (p->mUnk_08 == a) {
             if (b != 0) {
                 b[0] = p->mUnk_00 << 12;
@@ -200,7 +200,7 @@ BOOL func_0201ed98(Unk0201ed98A *a, Unk0201ed98A *b) {
 
 u32 TryLoadIndexedFile(u32 index, void *destination) {
     if (index < 0xb9) {
-        s32 fileId = data_0203c960[index];
+        s32 fileId = gIndexedFileIds[index];
 
         if (fileId != 0x7a5) {
             ReadFileToBuffer(fileId, destination);

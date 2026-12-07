@@ -31,12 +31,12 @@ s32 UnkStruct_0218e194::TryCreateModelsOrLocateTex() {
                                                             0) == 0) {
         return FALSE;
     }
-    mTHeadNsbmdAndTHanachanHeadNsbca.func_02019440(0, 0, 0x800, 0);
-    if (mTHanachanNsbtp.func_02018cf4(&mTHeadNsbmdAndTHanachanHeadNsbca.mUnk_04, FindSlotFileData(0x5e0), 0,
+    mTHeadNsbmdAndTHanachanHeadNsbca.StartAnimation(0, 0, 0x800, 0);
+    if (mTHanachanNsbtp.func_02018cf4(&mTHeadNsbmdAndTHanachanHeadNsbca.mRenderObject, FindSlotFileData(0x5e0), 0,
                                       mTHeadNsbmdAndTHanachanHeadNsbca.mUnk_5c) == 0) {
         return FALSE;
     }
-    mTHanachanNsbtp.func_02018c74(0, 0x40000000, 0x800, 0);
+    mTHanachanNsbtp.StartAnimation(0, 0x40000000, 0x800, 0);
     mWaitTimer = 0;
     for (i = 0; i < 4; i++) {
         if (mUnk_4e8[i].InitModelRenderObject(FindSlotFileData(gSegmentModelFileIds[i + 1]), 0, 0) == 0) {

@@ -103,7 +103,7 @@ s32 WaterlandUzu::TryCreateModelsOrLocateTex() {
     if (mWaterlandUzuNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
-    return mWaterlandUzuNsbta.func_02018cf4(&mWaterlandUzuNsbmdAndNsbca.mUnk_04, FindSlotFileData(0x612), 0,
+    return mWaterlandUzuNsbta.func_02018cf4(&mWaterlandUzuNsbmdAndNsbca.mRenderObject, FindSlotFileData(0x612), 0,
                                             mWaterlandUzuNsbmdAndNsbca.mUnk_5c) != 0;
 }
 
@@ -117,8 +117,8 @@ s32 WaterlandUzu::TryInitOnCreate() {
     mPos.z = 0x100000;
     NNS_G3dMdlSetMdlPolygonID(mWaterlandUzuNsbmdAndNsbca.mUnk_58, 0, 5);
     NNS_G3dMdlSetMdlPolygonID(mWaterlandUzuNsbmdAndNsbca.mUnk_58, 1, 6);
-    mWaterlandUzuNsbmdAndNsbca.func_02019440(0, 0, 0x800, 0);
-    mWaterlandUzuNsbta.func_02018c74(0, 0, 0x800, 0);
+    mWaterlandUzuNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
+    mWaterlandUzuNsbta.StartAnimation(0, 0, 0x800, 0);
     mUnk_4e5 = mUnk_08 & 1;
     mCollider.func_ov000_020a47a0(this, &data_ov087_0217f5e0, 0);
     mCollider.func_ov000_020a46bc();
@@ -138,7 +138,7 @@ s32 WaterlandUzu::DrawObject() {
 BOOL WaterlandUzu::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault(0);
     mWaterlandUzuNsbmdAndNsbca.mUnk_90.func_0201feb8();
-    mWaterlandUzuNsbta.func_02018c54();
+    mWaterlandUzuNsbta.AdvanceAnimationFrame();
     RequestEndIfOutOfBounds(0);
     return TRUE;
 }

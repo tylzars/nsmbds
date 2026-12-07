@@ -800,7 +800,7 @@ s32 Chorotank::TryInitOnCreate() {
     mTireOffsets[1] = data_ov019_021371c0[1];
     mTireOffsets[2] = data_ov019_021371c0[2];
     mTireModel.SetRenderObjectCallback(WriteTireNodeOffsetsAndRotations, 0, 6, 2);
-    mTireModel.mUnk_04.mPtrUser = this;
+    mTireModel.mRenderObject.mPtrUser = this;
     mBodySides[0] = 0;
     mBodyRotations[0].mAngleX = 0;
     mBodyRotations[0].mAngleY = data_ov019_02137044[0];
@@ -950,7 +950,7 @@ void Chorotank::UpdateTires() {
 
 void Chorotank::AdvanceBodyReady(s32 a) {
     if (mBodyStateSteps[a] == 0) {
-        mBodyModels[a].func_02019440(data_ov019_02137084[a], 0x40000000, 0x800, 0);
+        mBodyModels[a].StartAnimation(data_ov019_02137084[a], 0x40000000, 0x800, 0);
         mBodyModels[a].mUnk_90.mUnk_04 = 0;
         mReadyBodyBits |= (u8) (1 << a);
         mBodyStateSteps[a]++;
@@ -966,7 +966,7 @@ void Chorotank::AdvanceBodyReady(s32 a) {
 
 void Chorotank::AdvanceBodyUntilActivated(s32 a) {
     if (mBodyStateSteps[a] == 0) {
-        mBodyModels[a].func_02019440(data_ov019_02137090[a], 0x40000000, 0x800, 0);
+        mBodyModels[a].StartAnimation(data_ov019_02137090[a], 0x40000000, 0x800, 0);
         mBodyModels[a].mUnk_90.mUnk_04 = 0;
         mBodyStateSteps[a]++;
     } else if (mBodyStateSteps[a] != -1) {
@@ -982,7 +982,7 @@ void Chorotank::AdvanceBodyUntilActivated(s32 a) {
 
 void Chorotank::AdvanceBodyFlipSide(s32 a) {
     if (mBodyStateSteps[a] == 0) {
-        mBodyModels[a].func_02019440(data_ov019_02137084[a], 0x40000000, 0x800, 0);
+        mBodyModels[a].StartAnimation(data_ov019_02137084[a], 0x40000000, 0x800, 0);
         mBodyModels[a].mUnk_90.mUnk_04 = 0;
         mBodySides[a] ^= 1;
         StartSoundId(0x1bb, &mPos);
@@ -1065,7 +1065,7 @@ void Chorotank::KeepBodyTrailEmitters(s32 a) {
 void Chorotank::AdvanceBodyFire(s32 a) {
     UnkStruct_02039208 e;
     if (mBodyStateSteps[a] == 0) {
-        mBodyModels[a].func_02019440(data_ov019_021370a8[a], 0x40000000, 0x800, 0);
+        mBodyModels[a].StartAnimation(data_ov019_021370a8[a], 0x40000000, 0x800, 0);
         mBodyModels[a].mUnk_90.mUnk_04 = 0;
         mShotEmitterTimers[a] = 0;
         mTrailEmitterTimers[a] = 0;
@@ -1082,7 +1082,7 @@ void Chorotank::AdvanceBodyFire(s32 a) {
             mBodyModels[a].mUnk_90.func_0201feb8();
             if (data_ov019_021370a8[a] == mBodyModels[a].mUnk_a4) {
                 if (mBodyModels[a].mUnk_90.func_0201fe34() != 0) {
-                    mBodyModels[a].func_02019440(data_ov019_02137084[a], 0x40000000, 0x800, 0);
+                    mBodyModels[a].StartAnimation(data_ov019_02137084[a], 0x40000000, 0x800, 0);
                     mBodyModels[a].mUnk_90.mUnk_04 = 0;
                     e.x = mPos.x + mShotNodeOffsets[a].x + data_ov000_020c4ec4[mBodySides[a]] * 0xd000;
                     e.y = mPos.y + mShotNodeOffsets[a].y;
@@ -1116,7 +1116,7 @@ void Chorotank::AdvanceBodyFire(s32 a) {
 void Chorotank::AdvanceBodySweepFire(s32 a) {
     UnkStruct_02039208 e;
     if (mBodyStateSteps[a] == 0) {
-        mBodyModels[a].func_02019440(data_ov019_02137084[a], 0x40000000, 0x800, 0);
+        mBodyModels[a].StartAnimation(data_ov019_02137084[a], 0x40000000, 0x800, 0);
         mBodyModels[a].mUnk_90.mUnk_04 = 0;
         mShotEmitterTimers[a] = 0;
         mBodyAngleSpeeds[a] = data_ov019_021370cc[a][mBodySides[a]];
@@ -1187,7 +1187,7 @@ void Chorotank::AdvanceBodySweepFire(s32 a) {
 void Chorotank::AdvanceBodyRequestNext(s32 a) {
     s8 *p = &mBodyStateSteps[a];
     if (*p == 0) {
-        mBodyModels[a].func_02019440(data_ov019_02137084[a], 0x40000000, 0x800, 0);
+        mBodyModels[a].StartAnimation(data_ov019_02137084[a], 0x40000000, 0x800, 0);
         mBodyModels[a].mUnk_90.mUnk_04 = 0;
         if (mLastBodyIndex < 2) {
             mActivateNextBody = 1;
@@ -1204,7 +1204,7 @@ void Chorotank::AdvanceBodyActivate(s32 a) {
     s8 *p = &mBodyStateSteps[a];
     s16 b;
     if (*p == 0) {
-        mBodyModels[a].func_02019440(data_ov019_02137090[a], 0x40000000, 0x800, 0);
+        mBodyModels[a].StartAnimation(data_ov019_02137090[a], 0x40000000, 0x800, 0);
         mBodyModels[a].mUnk_90.mUnk_04 = 0;
         mBodySides[a] = mBodySides[a - 1] ^ 1;
         b = data_ov019_02137044[mBodySides[a]];
@@ -1301,7 +1301,7 @@ void Chorotank::UpdateChoropuFallSpeed() {
 
 void Chorotank::AdvanceChoropuReady() {
     if (mChoropuCurrentFuncStep == 0) {
-        mChoropuModel.func_02019440(5, 0x40000000, 0x800, 0);
+        mChoropuModel.StartAnimation(5, 0x40000000, 0x800, 0);
         mChoropuModel.mUnk_90.mUnk_04 = 0;
         if (mCarriedBombheiId != 0) {
             Bombhei *p = (Bombhei *) func_0204d6a8(mCarriedBombheiId);
@@ -1339,7 +1339,7 @@ void Chorotank::AdvanceChoropuReady() {
 
 void Chorotank::AdvanceChoropuJumpStart() {
     if (mChoropuCurrentFuncStep == 0) {
-        mChoropuModel.func_02019440(0, 0x40000000, 0x800, 0);
+        mChoropuModel.StartAnimation(0, 0x40000000, 0x800, 0);
         mChoropuModel.mUnk_90.mUnk_04 = 0;
         mChoropuCurrentFuncStep++;
     } else if (mChoropuCurrentFuncStep != -1) {
@@ -1385,7 +1385,7 @@ void Chorotank::AdvanceChoropuJumpRise() {
 
 void Chorotank::AdvanceChoropuJumpLand() {
     if (mChoropuCurrentFuncStep == 0) {
-        mChoropuModel.func_02019440(1, 0x40000000, 0x800, 0);
+        mChoropuModel.StartAnimation(1, 0x40000000, 0x800, 0);
         mChoropuModel.mUnk_90.mUnk_04 = 0;
         mChoropuCurrentFuncStep++;
     } else if (mChoropuCurrentFuncStep != -1) {
@@ -1410,7 +1410,7 @@ void Chorotank::AdvanceChoropuJumpLand() {
 
 void Chorotank::AdvanceChoropuAim() {
     if (mChoropuCurrentFuncStep == 0) {
-        mChoropuModel.func_02019440(4, 0, 0x800, 0);
+        mChoropuModel.StartAnimation(4, 0, 0x800, 0);
         mChoropuFacingTimer = 0;
         mChoropuCurrentFuncStep++;
     } else if (mChoropuCurrentFuncStep != -1) {
@@ -1462,7 +1462,7 @@ void Chorotank::ThrowBombhei(Bombhei *a) {
 
 void Chorotank::AdvanceChoropuThrowBomb() {
     if (mChoropuCurrentFuncStep == 0) {
-        mChoropuModel.func_02019440(6, 0x40000000, 0x800, 0);
+        mChoropuModel.StartAnimation(6, 0x40000000, 0x800, 0);
         mChoropuModel.mUnk_90.mUnk_04 = 0;
         if (mCarriedBombheiId == 0) {
             Bombhei *p = (Bombhei *) CreateBombheiByKind(&mPos, 0);
@@ -1505,7 +1505,7 @@ void Chorotank::AdvanceChoropuThrowBomb() {
 
 void Chorotank::AdvanceChoropuDuckAfterContact() {
     if (mChoropuCurrentFuncStep == 0) {
-        mChoropuModel.func_02019440(2, 0x40000000, 0x800, 0);
+        mChoropuModel.StartAnimation(2, 0x40000000, 0x800, 0);
         mChoropuModel.mUnk_90.mUnk_04 = 0;
         mChoropuVelocity.y = 0;
         mChoropuCurrentFuncStep++;
@@ -1530,7 +1530,7 @@ void Chorotank::AdvanceChoropuDuckAfterContact() {
 
 void Chorotank::AdvanceChoropuHideAfterContact() {
     if (mChoropuCurrentFuncStep == 0) {
-        mChoropuModel.func_02019440(3, 0x40000000, 0x800, 0);
+        mChoropuModel.StartAnimation(3, 0x40000000, 0x800, 0);
         mChoropuModel.mUnk_90.mUnk_04 = 0;
         mCollider.func_ov000_020a4658();
         mChoropuCurrentFuncStep++;
@@ -1551,7 +1551,7 @@ void Chorotank::AdvanceChoropuHideAfterContact() {
 
 void Chorotank::AdvanceChoropuHurtNewLevel() {
     if (mChoropuCurrentFuncStep == 0) {
-        mChoropuModel.func_02019440(7, 0x40000000, 0x800, 0);
+        mChoropuModel.StartAnimation(7, 0x40000000, 0x800, 0);
         mChoropuModel.mUnk_90.mUnk_04 = 0;
         mHurtTimer = 0x28;
         mPendingActivations = (mDamage >> 12) - mLastBodyIndex;
@@ -1569,7 +1569,7 @@ void Chorotank::AdvanceChoropuHurtNewLevel() {
 
 void Chorotank::AdvanceChoropuHurtSameLevel() {
     if (mChoropuCurrentFuncStep == 0) {
-        mChoropuModel.func_02019440(7, 0x40000000, 0x800, 0);
+        mChoropuModel.StartAnimation(7, 0x40000000, 0x800, 0);
         mChoropuModel.mUnk_90.mUnk_04 = 0;
         mHurtTimer = 0x28;
         mCollider.mUnk_14.mUnk_14 = 0;
@@ -1619,7 +1619,7 @@ void Chorotank::AdvanceChoropuBlownOff() {
 
 void Chorotank::AdvanceChoropuDuckAfterHurt() {
     if (mChoropuCurrentFuncStep == 0) {
-        mChoropuModel.func_02019440(2, 0x40000000, 0x800, 0);
+        mChoropuModel.StartAnimation(2, 0x40000000, 0x800, 0);
         mChoropuModel.mUnk_90.mUnk_04 = 0;
         mChoropuVelocity.y = 0;
         mChoropuCurrentFuncStep++;
@@ -1642,7 +1642,7 @@ void Chorotank::AdvanceChoropuDuckAfterHurt() {
 
 void Chorotank::AdvanceChoropuHideAfterHurt() {
     if (mChoropuCurrentFuncStep == 0) {
-        mChoropuModel.func_02019440(3, 0x40000000, 0x800, 0);
+        mChoropuModel.StartAnimation(3, 0x40000000, 0x800, 0);
         mChoropuModel.mUnk_90.mUnk_04 = 0;
         mChoropuCurrentFuncStep++;
     } else if (mChoropuCurrentFuncStep != -1) {
@@ -1661,7 +1661,7 @@ void Chorotank::AdvanceChoropuHideAfterHurt() {
 
 void Chorotank::AdvanceChoropuDefeatFall() {
     if (mChoropuCurrentFuncStep == 0) {
-        mChoropuModel.func_02019440(7, 0x40000000, 0x400, 0);
+        mChoropuModel.StartAnimation(7, 0x40000000, 0x400, 0);
         mChoropuModel.mUnk_90.mUnk_04 = 0;
         mCollider.func_ov000_020a4658();
         mChoropuVelocity.x = 0;
@@ -1676,7 +1676,7 @@ void Chorotank::AdvanceChoropuDefeatFall() {
             mChoropuModel.mUnk_90.func_0201feb8();
             func_020433f8(&mChoropuRotation.mUnk_06, 0, 0x100);
             if (mChoropuModel.mUnk_90.func_0201fe34() != 0) {
-                mChoropuModel.func_02019440(8, 0x40000000, 0x800, 0);
+                mChoropuModel.StartAnimation(8, 0x40000000, 0x800, 0);
                 mChoropuModel.mUnk_90.mUnk_04 = 0;
                 mChoropuRotation.mUnk_06 = 0;
                 mUnk_2cc = 0x18;

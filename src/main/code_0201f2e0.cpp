@@ -11,26 +11,26 @@
 #include "main/code_0201fb30.h"
 
 u16 data_0203c83c[2] = {0x45, 0x105};
-char data_0203c868[8] = "E W5-";
-char data_0203c850[8] = "H W8-";
-char data_0203c858[8] = "B W2-";
-char data_0203c860[8] = "F W6-";
-char data_0203c840[8] = "J VS";
-char data_0203c880[8] = "A W1-";
-char data_0203c878[8] = "D W4-";
-char data_0203c870[8] = "C W3-";
-char data_0203c848[8] = "G W7-";
-char data_0203c888[12] = "I KINOKO-";
-u8 data_0203c894[12] = {9, 10, 10, 11, 11, 12, 11, 12, 4, 5, 0, 0};
-char *data_0203c8a0[10] = {data_0203c880, data_0203c858, data_0203c870, data_0203c878, data_0203c868,
-                           data_0203c860, data_0203c848, data_0203c850, data_0203c888, data_0203c840};
+char gWorldFiveTag[8] = "E W5-";
+char gWorldEightTag[8] = "H W8-";
+char gWorldTwoTag[8] = "B W2-";
+char gWorldSixTag[8] = "F W6-";
+char gVersusTag[8] = "J VS";
+char gWorldOneTag[8] = "A W1-";
+char gWorldFourTag[8] = "D W4-";
+char gWorldThreeTag[8] = "C W3-";
+char gWorldSevenTag[8] = "G W7-";
+char gMushroomTag[12] = "I KINOKO-";
+u8 gSubgroupCounts[12] = {9, 10, 10, 11, 11, 12, 11, 12, 4, 5, 0, 0};
+char *data_0203c8a0[10] = {gWorldOneTag, gWorldTwoTag,   gWorldThreeTag, gWorldFourTag, gWorldFiveTag,
+                           gWorldSixTag, gWorldSevenTag, gWorldEightTag, gMushroomTag,  gVersusTag};
 u32 data_0203c8c8[14] = {32, 24, 20, 20, 20, 20, 12, 16, 12, 8, 8, 16, 16, 16};
-u8 data_0203c900[96] = {
+u8 gItemCounts[96] = {
     3, 3, 1, 3, 2, 2, 3, 3, 1, 3, 2, 2, 2, 2, 2, 3, 3, 3, 1, 2, 2, 3, 3, 2, 2, 3, 2, 2, 1, 1, 2, 2,
     2, 3, 2, 2, 3, 2, 2, 1, 1, 2, 2, 1, 2, 1, 2, 3, 2, 2, 1, 2, 2, 2, 1, 2, 3, 2, 1, 2, 2, 2, 1, 1,
     2, 2, 1, 3, 3, 1, 2, 3, 2, 2, 2, 3, 2, 2, 2, 2, 1, 2, 2, 2, 2, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0,
 };
-u32 data_0203c960[185] = {
+u32 gIndexedFileIds[185] = {
     0x2b4,      0x2b6,      0x2b8,      0x2ba, 0x2bc, 0x2be, 0x2c0, 0x2c2, 0x2c4, 0x2c6, 0x2c8, 0x2ca,      0x2cc,
     0x2ce,      0x2d1,      0x2d3,      0x2d5, 0x2d7, 0x2d9, 0x2db, 0x2dd, 0x2df, 0x2e1, 0x2e3, 0x2e5,      0x2e7,
     0x2e9,      0x2eb,      0x2ed,      0x2ef, 0x2f1, 0x2f3, 0x2f5, 0x2f7, 0x2f9, 0x2fb, 0x2fd, 0x2ff,      0x301,
@@ -129,7 +129,7 @@ void func_0201f624(s32 a, s32 b) {
         data_0208b220[i] = 0;
         data_0208b2a0[i] = 0;
     }
-    n = data_0208b130[6];
+    n = gTableRecordCounts[6];
     p = (Unk0209b040A *) data_0208b168[6];
     UnkStruct_02039208 v;
     v.z = 0;
@@ -198,7 +198,7 @@ void func_0201f624(s32 a, s32 b) {
             } else {
                 v.x = p->mUnk_02 << 16;
                 v.y = -p->mUnk_04 << 16;
-                *q = func_0201f000(&v);
+                *q = GetContainingRectId(&v);
             }
             if (*q < 32) {
                 data_0208b220[*q]++;
@@ -243,16 +243,16 @@ void func_0201f624(s32 a, s32 b) {
             data_0208b2a0[bucket] = s;
             s += size;
         }
-        data_0208b130[6] = 0;
+        gTableRecordCounts[6] = 0;
         for (slot = 0, total = 0; slot < 32; slot++) {
             total += data_0208b220[slot];
         }
-        data_0208b130[6] = total;
+        gTableRecordCounts[6] = total;
         operator delete(r);
     }
     h = (Unk0201f624B *) data_0208b168[10];
-    cnt = data_0208b130[10];
-    add = data_0208b130[11];
+    cnt = gTableRecordCounts[10];
+    add = gTableRecordCounts[11];
     for (entry = 0; entry < cnt; entry++) {
         h->mUnk_02 += add;
         h++;
@@ -264,7 +264,7 @@ BOOL func_0201f60c(s32 a) {
 }
 
 s32 GetSubgroupCount(s32 group) {
-    return data_0203c894[group];
+    return gSubgroupCounts[group];
 }
 
 s32 func_0201f5e8(s32 a) {
@@ -283,7 +283,7 @@ s32 GetFirstSubgroupFlatIndex(s32 group) {
 }
 
 s32 GetItemCount(s32 group, s32 subgroup) {
-    return data_0203c900[subgroup + GetFirstSubgroupFlatIndex(group)];
+    return gItemCounts[subgroup + GetFirstSubgroupFlatIndex(group)];
 }
 
 u32 ComputeFlatItemIndex(u32 group, u32 subgroup, u32 item) {
@@ -296,7 +296,7 @@ u32 ComputeFlatItemIndex(u32 group, u32 subgroup, u32 item) {
     endIndex = (s32) endIndex;
     total = 0;
     for (i = 0; i < endIndex; i++) {
-        total += data_0203c900[i];
+        total += gItemCounts[i];
     }
 
     return total + item;
@@ -352,7 +352,7 @@ void func_0201f3a4(void) {
         f[i] = 0;
     }
 
-    n = data_0208b130[6];
+    n = gTableRecordCounts[6];
     p = (Unk0201f3a4 *) data_0208b168[6];
     b = n;
     for (i = 0; i < b; i++) {
@@ -376,7 +376,7 @@ Unk0201f340 *func_0201f340(u32 a) {
     u32 n;
     Unk0201f340 *b;
     b = (Unk0201f340 *) data_0208b168[1];
-    n = data_0208b130[1];
+    n = gTableRecordCounts[1];
     e = b;
     for (i = 0; i < n; i++, e++) {
         if ((e->mUnk_10 & 0xff) == a) {
@@ -393,7 +393,7 @@ Unk0201f2e0 *func_0201f2e0(u32 a) {
     u32 n;
     Unk0201f2e0 *b;
     b = (Unk0201f2e0 *) data_0208b168[2];
-    n = data_0208b130[2];
+    n = gTableRecordCounts[2];
     e = b;
     for (i = 0; i < n; i++, e++) {
         if (e->mUnk_00 == a) {

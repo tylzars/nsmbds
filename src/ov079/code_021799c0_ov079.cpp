@@ -46,9 +46,9 @@ void Moray::func_v67() {
         return;
     }
     if ((mOutsideEndBounds & 1) != 0) {
-        mUnk_3f4.mUnk_04.mFlag |= 4;
+        mUnk_3f4.mRenderObject.mFlag |= 4;
     } else {
-        mUnk_3f4.mUnk_04.mFlag &= ~4;
+        mUnk_3f4.mRenderObject.mFlag &= ~4;
     }
 }
 

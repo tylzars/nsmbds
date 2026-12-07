@@ -773,10 +773,10 @@ BOOL TryFillPartQuadBarTextureParams(Unk0212a86c *textureParams) {
         if (*indexCursor < rowLimit) {
             row = &gTextureSourceTable[*indexCursor];
             texture = NNS_G3dGetTex(FindSlotFileData(row->mFileId));
-            if (func_02019afc(texture, row->mTextureIndex, &textureParams->mTexImageParam) == 0) {
+            if (TryReadTextureImageParam(texture, row->mTextureIndex, &textureParams->mTexImageParam) == 0) {
                 return 0;
             }
-            if (func_02019a88(texture, 0, &textureParams->mTexPlttBase) == 0) {
+            if (TryReadTexturePaletteBase(texture, 0, &textureParams->mTexPlttBase) == 0) {
                 return 0;
             }
             textureParams->mTexPlttBase = textureParams->mTexPlttBase + row->mPlttBaseOffset;

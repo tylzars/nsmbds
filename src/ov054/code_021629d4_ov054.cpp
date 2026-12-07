@@ -56,8 +56,7 @@ static inline Unk02170144Fn func_ov054_021629d4_inline1() {
     return (Unk02170144Fn) &WYougan::func_ov054_0216400c;
 }
 
-Unk0204c9a4W data_ov054_02170130 = {{func_ov054_021644ec, 0x79, 0x8c},
-                                    LoadWYouganNsbmdAndObjVramFiles};
+Unk0204c9a4W data_ov054_02170130 = {{func_ov054_021644ec, 0x79, 0x8c}, LoadWYouganNsbmdAndObjVramFiles};
 
 extern "C" const Unk0216c014 data_ov054_0216c23c = {0x86002000, 0, -32768};
 extern "C" const s32 gSlotVelocityY[3] = {-3328, -4864, -6400};

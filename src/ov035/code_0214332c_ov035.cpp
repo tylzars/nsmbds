@@ -37,7 +37,7 @@ s32 Bakudan::TryCreateModelsOrLocateTex() {
     }
     void *v3 = FindSlotFileData(0x4b1);
     if (((UnkStruct_02018c3c *) &mBakudanNsbtp)
-            ->InitAnimationObject(&mBakudanNsbmdAndNsbca.mUnk_04, v3, 0, mBakudanNsbmdAndNsbca.mUnk_5c) == 0) {
+            ->InitAnimationObject(&mBakudanNsbmdAndNsbca.mRenderObject, v3, 0, mBakudanNsbmdAndNsbca.mUnk_5c) == 0) {
         return FALSE;
     }
     *mBakudanNsbtp.mUnk_14 = 0;
@@ -104,7 +104,7 @@ void Bakudan::AdvanceCurrentFunc(s32 a) {
 
 BOOL Bakudan::func_ov035_021434ac(s32 a) {
     if (mCurrentFuncStep == 0) {
-        mBakudanNsbmdAndNsbca.func_02019440(0, 0, 0x1000, 0);
+        mBakudanNsbmdAndNsbca.StartAnimation(0, 0, 0x1000, 0);
         mVelocity.x = 0;
         mVelocity.y = -0x3400;
         mVelocity.z = 0;

@@ -39,7 +39,7 @@ s32 EfWater::TryCreateModelsOrLocateTex() {
         return 0;
     }
     return ((UnkStruct_02018c3c *) &mEfWaterNsbma)
-               ->InitAnimationObject(&mEfWaterNsbmdAndNsbca.mUnk_04, FindSlotFileData(0x4f7), 0, 0) != 0;
+               ->InitAnimationObject(&mEfWaterNsbmdAndNsbca.mRenderObject, FindSlotFileData(0x4f7), 0, 0) != 0;
 }
 
 s32 EfWater::TryInitOnCreate() {

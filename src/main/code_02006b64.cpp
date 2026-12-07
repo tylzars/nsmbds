@@ -712,8 +712,8 @@ void func_02006cf4(void) {
     data_02085a80 = 0;
     data_02085a84 = 0;
     data_02085a94 = 0;
-    data_02085a18 = 0;
-    data_02085a14 = 0;
+    gCurrentGroup = 0;
+    gCurrentSubgroup = 0;
     data_02085a3c = 0;
     data_02085a4c = 0;
     data_02085a40 = 0;

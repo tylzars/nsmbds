@@ -45,7 +45,7 @@ void UnkStruct_0217895c::AdvanceCurrentFuncOrDefault() {
 
 BOOL UnkStruct_0217895c::func_ov066_02175ec4(SlotPlayer *a) {
     s32 v1[4];
-    func_0201eef8(mUnk_40d, v1);
+    FindZoneRectById(mUnk_40d, v1);
     s32 v4 = v1[0] + v1[2];
     s32 v5 = v1[1] - v1[3];
     UnkStruct_02039208 *v2 = &a->mPos;

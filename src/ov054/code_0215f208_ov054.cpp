@@ -26,13 +26,11 @@ static inline Unk0215fe4cFn func_ov054_0216e300_inline() {
 }
 
 OamSourceEntry *data_ov054_0216e358[21] = {
-    &data_ov054_0216ec38, &data_ov054_0216ec30, &data_ov054_0216ec28,
-    &data_ov054_0216ec20, &data_ov054_0216ec18, &data_ov054_0216ec10,
-    &data_ov054_0216ec08, &data_ov054_0216ec00, &data_ov054_0216ebf8,
-    &data_ov054_0216ebf0, &data_ov054_0216ebe8, &data_ov054_0216ebe0,
-    &data_ov054_0216ebd8, &data_ov054_0216ebd0, &data_ov054_0216ebc8,
-    &data_ov054_0216ec78, &data_ov054_0216ebb8, &data_ov054_0216ec58,
-    &data_ov054_0216eba8, &data_ov054_0216ec40, &data_ov054_0216eb98};
+    &data_ov054_0216ec38, &data_ov054_0216ec30, &data_ov054_0216ec28, &data_ov054_0216ec20, &data_ov054_0216ec18,
+    &data_ov054_0216ec10, &data_ov054_0216ec08, &data_ov054_0216ec00, &data_ov054_0216ebf8, &data_ov054_0216ebf0,
+    &data_ov054_0216ebe8, &data_ov054_0216ebe0, &data_ov054_0216ebd8, &data_ov054_0216ebd0, &data_ov054_0216ebc8,
+    &data_ov054_0216ec78, &data_ov054_0216ebb8, &data_ov054_0216ec58, &data_ov054_0216eba8, &data_ov054_0216ec40,
+    &data_ov054_0216eb98};
 
 static inline Unk0215fe4cFn func_ov054_0216e2f8_inline() {
     return (Unk0215fe4cFn) &UnkStruct_0215fe4c::func_ov054_0215f92c;

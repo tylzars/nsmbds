@@ -63,7 +63,7 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
     s32 v7;
     s32 v6 = gCurrentSlot;
     if (v4[0] == 0xff) {
-        if (func_02020260(0) == 0) {
+        if (GetSlotCharacter(0) == 0) {
             v4[0] = data_0208b168[0]->mUnk_00;
             v4[1] = data_0208b168[0]->mUnk_01;
         } else {
@@ -112,7 +112,7 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
     if ((data_02085abc & 2) != 0) {
         data_ov000_020ca878 = 1;
     }
-    if ((data_0208b0a0[v6]->mUnk_0f & 1) != 0) {
+    if ((gSlotEntries[v6]->mUnk_0f & 1) != 0) {
         reg_GX_POWCNT &= ~0x8000;
         data_0208b098[v6] |= 1;
     } else {
@@ -134,7 +134,7 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
     func_ov000_020a16f0();
     LoadCompressedFileInto(0xc01b, (void *) 0x05000200);
     LoadMainObjExtendedPalette(0xc002069d, 0xc00, 1);
-    UploadExtendedPalettes(data_0208b0a0[v6]->mUnk_12);
+    UploadExtendedPalettes(gSlotEntries[v6]->mUnk_12);
     InitKindModelsInPool();
     mUnk_160.InitEmitterManagers(0);
     func_ov010_020e3e6c();
@@ -184,7 +184,7 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
     func_ov000_020a3d78(v15);
     SetHandler(v15);
     func_ov000_020acce4(v15);
-    func_ov010_020ce60c(data_0208b0a0[gCurrentSlot]->mUnk_12);
+    func_ov010_020ce60c(gSlotEntries[gCurrentSlot]->mUnk_12);
     u32 v17 = func_02020280();
     BOOL v18 = 0;
     if ((u8) (data_0208b168[0]->mUnk_02 & 2) != 0) {
@@ -196,16 +196,16 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
         v21->SetSlotObject(v22);
         if ((v17 & (1 << v22)) != 0) {
             s32 v25 = func_0201e4a8(v4[v22]);
-            CreateSlotObject(v22, func_02020260(v22), ((v18 & 0xf) << 16) | ((u8) v25 << 24), &data_ov000_020ca928[v22],
-                             v20);
+            CreateSlotObject(v22, GetSlotCharacter(v22), ((v18 & 0xf) << 16) | ((u8) v25 << 24),
+                             &data_ov000_020ca928[v22], v20);
         }
     }
     data_ov000_020caa38 = (UnkStruct_020a0edc *) func_02013188(0x13c, this, 0, 0);
     InitFogAndClearTables();
     func_ov000_020a76e8();
     data_02088f48.mUnk_00.SetupTransition(2, 0, 0);
-    data_02088f48.mUnk_00.mUnk_5c0[0] = func_02013b98(func_02020260(0));
-    data_02088f48.mUnk_00.mUnk_5c0[1] = func_02013b98(func_02020260(1));
+    data_02088f48.mUnk_00.mUnk_5c0[0] = func_02013b98(GetSlotCharacter(0));
+    data_02088f48.mUnk_00.mUnk_5c0[1] = func_02013b98(GetSlotCharacter(1));
     ResetZoom(v7);
     if (v7 != v8) {
         u8 v26 = 0;
@@ -224,7 +224,7 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
             v28->func_ov010_020ff838();
         }
     }
-    u32 v29 = ComputeCreateArgument(0, func_02020260(v6), data_02085a5c);
+    u32 v29 = ComputeCreateArgument(0, GetSlotCharacter(v6), data_02085a5c);
     func_ov000_020a0b64(0x12, v29, 0, 0, 0, 0);
     if (((data_ov000_020ca8b4 + 0xfff) >> 12) <= 100) {
         TrySetTempoRatio(0x166);

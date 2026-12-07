@@ -196,7 +196,7 @@ BOOL Gamaguchi::func_ov080_0217cad0() {
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
-        mUnk_3f4.func_02019440(2, 0, 0x800, 0);
+        mUnk_3f4.StartAnimation(2, 0, 0x800, 0);
     } else if (v1 != -1) {
         if (func_ov000_02099250(0x50000, 0x40000) != 0) {
             SetCurrentFunc(&data_ov080_0217db20);
@@ -238,7 +238,7 @@ BOOL Gamaguchi::func_ov080_0217c5f8() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mUnk_3f4.func_02019440(0, 0x40000000, 0x1000, 0);
+        mUnk_3f4.StartAnimation(0, 0x40000000, 0x1000, 0);
         mFacing = func_ov000_0209acd4(this, &mPos) ^ 1;
         mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
         mVelocity.x = data_ov080_0217d308[mFacing];

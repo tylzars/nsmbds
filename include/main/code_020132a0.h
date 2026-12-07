@@ -17,7 +17,7 @@ void InitTextRendering(void);
 void func_0200f3d8(void);
 void func_0200514c(u32 a);
 
-u32 func_020132a0(void);
+u32 CreateMainLoopRequestedObject(void);
 void func_020133a4(void);
 u8 func_02013b98(s32 a);
 s32 func_02013ba8(UnkStruct_020076ac *a, u8 b, s32 *c, s32 d, s32 e, s32 f);

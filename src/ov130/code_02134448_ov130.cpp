@@ -53,7 +53,7 @@ s32 UnkStruct_02138fb8::TryInitOnCreate() {
         RenderTextToScreenMap(112, 0, 0, 1, 0);
         func_ov130_021347e4(112, 5);
     } else {
-        data_0208ae0c = 0;
+        gCommandRecordIndex = 0;
         RenderTextToScreenMap(117, 0, 0, 1, 0);
     }
     LoadCompressedFileInto(0xc80d, G2_GetBG2CharPtr());

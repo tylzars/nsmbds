@@ -13,7 +13,7 @@ public:
     BOOL func_0201fe34();
     void func_0201fe74(u32 a);
     u16 func_0201fe88();
-    void func_0201fe9c(u32 a, u32 b, s32 c, u16 d);
+    void ResetFrameCounter(u32 a, u32 b, s32 c, u16 d);
     void func_0201feb8();
 
     /* 00 */ u32 mUnk_00;

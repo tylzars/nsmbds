@@ -104,7 +104,7 @@ s32 Kinoji::AdvanceOnExecute() {
 }
 
 void func_ov009_020d8514(Kinoji *a) {
-    a->mKinojiNsbmdAndNsbca.func_02019440(0, 0, 0x800, 0);
+    a->mKinojiNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
     for (s32 v2 = 0; v2 < 5; v2++) {
         a->mEntries[v2].InitFromTable(v2);
     }

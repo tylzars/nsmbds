@@ -424,14 +424,15 @@ s32 UnkStruct_0201d9b8::func_0201cd7c(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e
     return 0;
 }
 
-
 UnkStruct_0201c0f4 *gListTail;
 s32 data_0208ae98;
 Unk0201cd7c *data_0208ae8c;
 UnkStruct_0201c0f4 *gListHead;
 Unk0201d174Fn gHandler;
 
-Unk0201d174Fn gHandlers[3] = {(Unk0201d174Fn) &UnkStruct_0201d9b8::func_0201d624, (Unk0201d174Fn) &UnkStruct_0201d9b8::func_0201d49c, (Unk0201d174Fn) &UnkStruct_0201d9b8::func_0201d49c};
+Unk0201d174Fn gHandlers[3] = {(Unk0201d174Fn) &UnkStruct_0201d9b8::func_0201d624,
+                              (Unk0201d174Fn) &UnkStruct_0201d9b8::func_0201d49c,
+                              (Unk0201d174Fn) &UnkStruct_0201d9b8::func_0201d49c};
 
 Unk0208aebc data_0208aebc = {
     {
@@ -440,7 +441,10 @@ Unk0208aebc data_0208aebc = {
         {(Unk0201d49cFn) &UnkStruct_0201d9b8::func_0201d174, (Unk0201d49cFn) &UnkStruct_0201d9b8::func_0201d174},
         {(Unk0201d49cFn) &UnkStruct_0201d9b8::func_0201cd7c, (Unk0201d49cFn) &UnkStruct_0201d9b8::func_0201d174},
     },
-    {(Unk0201c1e4Fn) &UnkStruct_0201d9b8::func_0201cad8, (Unk0201c1e4Fn) &UnkStruct_0201d9b8::func_0201cad8, (Unk0201c1e4Fn) &UnkStruct_0201d9b8::func_0201c73c, (Unk0201c1e4Fn) &UnkStruct_0201d9b8::func_0201c73c, (Unk0201c1e4Fn) &UnkStruct_0201d9b8::func_0201c39c, (Unk0201c1e4Fn) &UnkStruct_0201d9b8::func_0201c39c, (Unk0201c1e4Fn) &UnkStruct_0201d9b8::func_0201c254},
+    {(Unk0201c1e4Fn) &UnkStruct_0201d9b8::func_0201cad8, (Unk0201c1e4Fn) &UnkStruct_0201d9b8::func_0201cad8,
+     (Unk0201c1e4Fn) &UnkStruct_0201d9b8::func_0201c73c, (Unk0201c1e4Fn) &UnkStruct_0201d9b8::func_0201c73c,
+     (Unk0201c1e4Fn) &UnkStruct_0201d9b8::func_0201c39c, (Unk0201c1e4Fn) &UnkStruct_0201d9b8::func_0201c39c,
+     (Unk0201c1e4Fn) &UnkStruct_0201d9b8::func_0201c254},
 };
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}

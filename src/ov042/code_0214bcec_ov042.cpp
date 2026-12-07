@@ -215,7 +215,7 @@ void Bombhei::AdvanceCurrentFunc(s32 handlerArg) {
 BOOL Bombhei::AdvanceMoveUntilWall(s32 handlerArg) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
-        mBombheiNsbmdAndNsbca.func_02019440(1, 0, 0x800, 0);
+        mBombheiNsbmdAndNsbca.StartAnimation(1, 0, 0x800, 0);
         mVelocity.x = gMoveVelocityXByFacing[mFacing];
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
@@ -239,7 +239,7 @@ BOOL Bombhei::AdvanceMoveUntilWall(s32 handlerArg) {
 BOOL Bombhei::AdvanceFlipFacingAndRotate(s32 handlerArg) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
-        mBombheiNsbmdAndNsbca.func_02019440(1, 0, 0x800, 0);
+        mBombheiNsbmdAndNsbca.StartAnimation(1, 0, 0x800, 0);
         mVelocity.x = 0;
         mVelocity.z = 0;
         mFacing = mFacing ^ 1;
@@ -273,7 +273,7 @@ BOOL Bombhei::AdvanceMoveAndCountFuse(s32 handlerArg) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
-        mBombheiNsbmdAndNsbca.func_02019440(2, 0, 0x800, 0);
+        mBombheiNsbmdAndNsbca.StartAnimation(2, 0, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
         AdvanceVelocityY();
@@ -307,7 +307,7 @@ BOOL Bombhei::AdvanceMoveAndCountFuse(s32 handlerArg) {
 BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
-        mBombheiNsbmdAndNsbca.func_02019440(2, 0, 0x800, 0);
+        mBombheiNsbmdAndNsbca.StartAnimation(2, 0, 0x800, 0);
         mUnk_3dd = 0;
         mSpeedPerCall = 0x100;
         mVelocity.x = data_ov000_020c1f3c[mFacing];
@@ -357,7 +357,7 @@ BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
 }
 
 void Bombhei::StartBeingCarried() {
-    mBombheiNsbmdAndNsbca.func_02019440(0, 0, 0x800, 0);
+    mBombheiNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
     mCollider.mUnk_14.mUnk_12 = mCollider.mUnk_14.mUnk_12 | 0x100;
     mCollider.mUnk_14.mUnk_11 = 10;
     mCollider.mUnk_14.mUnk_18 = func_ov000_0209997c;
@@ -366,7 +366,7 @@ void Bombhei::StartBeingCarried() {
 void Bombhei::StopBeingCarried() {
     ReactiveObject::StopBeingCarried();
     mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
-    mBombheiNsbmdAndNsbca.func_02019440(2, 0, 0x800, 0);
+    mBombheiNsbmdAndNsbca.StartAnimation(2, 0, 0x800, 0);
 }
 
 void Bombhei::StartBeingThrown() {
@@ -536,7 +536,7 @@ BOOL Bombhei::AdvanceExplodeAndBreakTiles() {
 BOOL Bombhei::AdvanceWhileCarried() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
-        mBombheiNsbmdAndNsbca.func_02019440(2, 0, 0x800, 0);
+        mBombheiNsbmdAndNsbca.StartAnimation(2, 0, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step == -1) {
         mCollider.func_ov000_020a47a0(this, &gBombheiColliderParams, 0);
@@ -557,7 +557,7 @@ BOOL Bombhei::AdvanceMoveFromParamVelocity() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         u8 kindBits = mUnk_08 & 3;
-        mBombheiNsbmdAndNsbca.func_02019440(1, 0, 0x800, 0);
+        mBombheiNsbmdAndNsbca.StartAnimation(1, 0, 0x800, 0);
         mCollider.func_ov000_020a47a0(this, &gBombheiColliderParams, 0);
         mCollider.func_ov000_020a46bc();
         if ((kindBits & 2) != 0) {

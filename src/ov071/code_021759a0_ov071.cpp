@@ -182,7 +182,7 @@ BOOL BalloonTeresa::IsObjectInConfineRect(ReactiveObject *a) {
 BOOL BalloonTeresa::TryClampPosIntoConfineRect() {
     s32 v1[4];
     if (IsObjectInRect(this, mConfineRectId) == 0) {
-        func_0201eef8(mConfineRectId, v1);
+        FindZoneRectById(mConfineRectId, v1);
         s32 v3 = v1[0] + v1[2];
         s32 v2 = v1[1] - v1[3];
         if (v1[1] <= mPos.y) {
@@ -434,22 +434,22 @@ void BalloonTeresa::UpdateScaleAndCollider(s32 a) {
             if (v1 == 1) {
                 StartSoundIdUnlessRunning(0xa6, &mPos);
                 if (mUnk_3f4.mUnk_a4 != 1) {
-                    mUnk_3f4.func_02019440(1, 0, 0x800, 0);
-                    mBalloonTeresaNsbtp.func_02018c74(0, 0, 0x800, 0);
+                    mUnk_3f4.StartAnimation(1, 0, 0x800, 0);
+                    mBalloonTeresaNsbtp.StartAnimation(0, 0, 0x800, 0);
                 }
                 UpdateShrinkSound();
                 UpdateShrinkEmitters();
             } else if (v1 == 2) {
                 UpdateGrowSound();
                 if (mUnk_3f4.mUnk_a4 != 2) {
-                    mUnk_3f4.func_02019440(2, 0, 0x800, 0);
-                    mBalloonTeresaNsbtp.func_02018c74(1, 0, 0x800, 0);
+                    mUnk_3f4.StartAnimation(2, 0, 0x800, 0);
+                    mBalloonTeresaNsbtp.StartAnimation(1, 0, 0x800, 0);
                 }
                 UpdateGrowEmitters();
             } else {
                 if (mUnk_3f4.mUnk_a4 != 0) {
-                    mUnk_3f4.func_02019440(0, 0, 0x800, 0);
-                    mBalloonTeresaNsbtp.func_02018c74(0, 0, 0x800, 0);
+                    mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
+                    mBalloonTeresaNsbtp.StartAnimation(0, 0, 0x800, 0);
                 }
                 if (mStopKind != 2) {
                     if (mUniformScale == 0xc00) {
@@ -556,8 +556,8 @@ BOOL BalloonTeresa::AdvanceApproachSlotObject() {
             mSequenceKind = 0;
             mIsRotating = 0;
         } else {
-            mUnk_3f4.func_02019440(0, 0, 0x800, 0);
-            mBalloonTeresaNsbtp.func_02018c74(0, 0, 0x800, 0);
+            mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
+            mBalloonTeresaNsbtp.StartAnimation(0, 0, 0x800, 0);
         }
     } else if (v1 != -1) {
         if (mKind == 1) {
@@ -584,7 +584,7 @@ BOOL BalloonTeresa::AdvanceApproachSlotObject() {
             }
         }
         if (mUsesModel != 0) {
-            mBalloonTeresaNsbtp.func_02018c54();
+            mBalloonTeresaNsbtp.AdvanceAnimationFrame();
             mUnk_3f4.mUnk_90.func_0201feb8();
         } else {
             AdvanceImageSequence();
@@ -654,7 +654,7 @@ s32 BalloonTeresa::TryCreateModelsOrLocateTex() {
         return 0;
     }
     void *v3 = FindSlotFileData(0x4b5);
-    if (mBalloonTeresaNsbtp.func_02018cf4(&mUnk_3f4.mUnk_04, v3, 0, mUnk_3f4.mUnk_5c)) {
+    if (mBalloonTeresaNsbtp.func_02018cf4(&mUnk_3f4.mRenderObject, v3, 0, mUnk_3f4.mUnk_5c)) {
         return 1;
     }
     return 0;

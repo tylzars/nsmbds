@@ -36,7 +36,7 @@ public:
     virtual void DrawWithMatrixAndScale(MtxFx43 *a, Vec3 *b);
     virtual void DrawWithoutTransformSetup();
     BOOL InitModelRenderObject(NNSG3dResFileHeader *a, u32 b, s32 c);
-    void func_02019934();
+    void DrawRenderObject();
     void FlushGlobalState();
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a, u8 *b, u8 c, u32 d);
     NNSG3dResMatData *func_0201980c(u32 a);
@@ -46,9 +46,9 @@ public:
     s32 GetNodeIndexByName(u8 *a);
     BOOL TryGetNodeMatrix(s32 a, MtxFx43 *b);
     BOOL TryGetNodePosition(s32 a, UnkStruct_02039208 *b);
-    BOOL func_0201967c(s32 a);
+    BOOL TryRestoreNodeMatrix(s32 a);
 
-    /* 04 */ NNSG3dRenderObj mUnk_04;
+    /* 04 */ NNSG3dRenderObj mRenderObject;
     /* 58 */ NNSG3dResMdl *mUnk_58;
     /* 5c */ NNSG3dResTex *mUnk_5c;
     /* 60 */ MtxFx43 mUnk_60;
@@ -74,7 +74,7 @@ public:
     virtual void DrawWithMatrixAndScale(MtxFx43 *a, Vec3 *b);
     virtual void DrawWithoutTransformSetup();
     BOOL TryInitModelAndAnm(NNSG3dResFileHeader *a, void *b, u32 c, s32 d, s32 e);
-    void func_02019440(s32 a, s32 b, s32 c, u16 d);
+    void StartAnimation(s32 a, s32 b, s32 c, u16 d);
     void func_ov034_02142104(u32 b, u32 c);
     void func_ov071_02178678(u32 b, s32 c);
 
@@ -94,20 +94,20 @@ public:
     BOOL TryInitModelAndAnmEntries(NNSG3dResFileHeader *a, void *b, u32 c, s32 d, s32 e);
     void AddAnimationObjectEntry(Unk02018fb8B *a);
     void RemoveAnimationObjectEntry(Unk02018fb8B *a);
-    void func_02019138();
-    void func_02018fb8(s32 a, s32 b, s32 c, s32 d, u16 e);
+    void AdvanceAnimationBlend();
+    void StartAnimationBlend(s32 a, s32 b, s32 c, s32 d, u16 e);
 
-    /* 90 */ UnkStruct_0201fe74 mUnk_90;
-    /* 9c */ Unk0205a70c *mUnk_9c;
-    /* a0 */ Unk02018fb8B mUnk_a0[2];
-    /* b0 */ s32 mUnk_b0;
+    /* 90 */ UnkStruct_0201fe74 mFrameIndexCounter;
+    /* 9c */ Unk0205a70c *mAnimationFile;
+    /* a0 */ Unk02018fb8B mAnimationEntries[2];
+    /* b0 */ s32 mAnimationIndex;
     /* b4 */ s32 mUnk_b4;
     /* b8 */ s32 mUnk_b8;
     /* bc */ s32 mUnk_bc;
-    /* c0 */ s8 mUnk_c0;
+    /* c0 */ s8 mCurrentEntryIndex;
     /* c1 */ s8 mUnk_c1;
 };
 
-void func_02019b78(void);
+void NopReleaseG3d(void);
 NNSG3dResMdl *FindModelAndTexture(NNSG3dResFileHeader *a, u32 b, NNSG3dResTex **c);
 BOOL TryGetNodeMatrixFromDict(NNSG3dResDict *a, s32 b, MtxFx43 *c);

@@ -1418,7 +1418,7 @@ static inline Unk02020608Fn1 func_ov010_02127ef0_inline() {
     return (Unk02020608Fn1) &SlotPlayer::func_ov010_02119b24;
 }
 
-Unk02128458 data_ov010_02128458 = {func_ov010_02120e14, 0x1c0015, func_02020700};
+Unk02128458 data_ov010_02128458 = {func_ov010_02120e14, 0x1c0015, LoadSlotPlayerFiles};
 
 s32 data_ov010_02128494[5] = {0xa, 0xa, 0xa, 0xa, 0xa};
 
@@ -4720,7 +4720,7 @@ BOOL SlotPlayer::func_ov010_0211b4fc() {
                 BOOL isClear = (*flagsPtr & 8) == 0;
                 if (isClear) {
                     mActionFuncStep++;
-                    data_02088f48.mUnk_00.mUnk_5c0[slot] = func_02013b98(func_02020260(slot));
+                    data_02088f48.mUnk_00.mUnk_5c0[slot] = func_02013b98(GetSlotCharacter(slot));
                     *flagsPtr |= 5;
                 }
             }
@@ -5670,7 +5670,7 @@ BOOL SlotPlayer::func_ov010_021196b0() {
 }
 
 void SlotPlayer::func_ov010_021195e8(s32 b) {
-    s32 v1 = data_0208b0a0[mOwnerSlot]->mUnk_13;
+    s32 v1 = gSlotEntries[mOwnerSlot]->mUnk_13;
     if (v1 != 0) {
         if (v1 != 0xff) {
             data_02088bdc.mUnk_28 = v1 - 1;
@@ -5858,7 +5858,7 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                 } else if ((u8) (slotFlags & 4) != 0) {
                     data_02088f48.mUnk_00.mUnk_5c0[slot] = 9;
                 } else {
-                    data_02088f48.mUnk_00.mUnk_5c0[slot] = func_02013b98(func_02020260(slot));
+                    data_02088f48.mUnk_00.mUnk_5c0[slot] = func_02013b98(GetSlotCharacter(slot));
                 }
             }
             data_0208b098[slot] &= ~6;
@@ -5907,25 +5907,25 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                         SetPosXY(&position);
                         mUnk_77c |= 8;
                     } else {
-                        position = func_0201e64c(data_0208b094[slot], slot);
+                        position = func_0201e64c(gSlotEntryIds[slot], slot);
                         mPos.x = position.x;
                         mPos.y = position.y;
-                        entranceType = data_0208b0a0[slot]->mUnk_0e;
+                        entranceType = gSlotEntries[slot]->mUnk_0e;
                         if (entranceType != 2 && entranceType != 14 && entranceType != 15) {
                             mUnk_77c &= ~8;
                             mUnk_7b5 = 1;
                         }
                     }
-                    mContainingRectId = data_0208b0a0[slot]->mUnk_12;
+                    mContainingRectId = gSlotEntries[slot]->mUnk_12;
                     if (isCurrentSlot != 0) {
                         UploadExtendedPalettes(mContainingRectId);
                         func_ov010_020ce624(slot);
                     }
-                    ResetSlotZoom(func_0201e460(data_0208b094[slot]), (u8) slot);
+                    ResetSlotZoom(func_0201e460(gSlotEntryIds[slot]), (u8) slot);
                     data_02088b8c[slot] = 0;
                     func_ov010_02118e6c();
-                    StartAnimationByEntranceType(data_0208b0a0[slot]->mUnk_0e);
-                    SetupByEntranceType(data_0208b0a0[slot]->mUnk_0e);
+                    StartAnimationByEntranceType(gSlotEntries[slot]->mUnk_0e);
+                    SetupByEntranceType(gSlotEntries[slot]->mUnk_0e);
                     mUnk_7b2 = 0;
                     position.x = mPos.x;
                     position.y = mPos.y;
@@ -5957,10 +5957,10 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                         } else if (value == 9) {
                             *valuePtr = 8;
                         } else {
-                            *valuePtr = func_02013b98(func_02020260(slot));
+                            *valuePtr = func_02013b98(GetSlotCharacter(slot));
                         }
                     }
-                    if ((data_0208b0a0[slot]->mUnk_0f & 1) != 0) {
+                    if ((gSlotEntries[slot]->mUnk_0f & 1) != 0) {
                         *flagsPtr |= 1;
                     } else {
                         *flagsPtr &= ~1;
@@ -5984,7 +5984,7 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                                 }
                             }
                         }
-                        if ((data_0208b0a0[slot]->mUnk_0f & 1) != 0) {
+                        if ((gSlotEntries[slot]->mUnk_0f & 1) != 0) {
                             reg_GX_POWCNT &= ~0x8000;
                         } else {
                             reg_GX_POWCNT |= 0x8000;
@@ -5994,26 +5994,26 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                 }
                 case 4:
                     if (mUnk_7b6 == 1) {
-                        StartActionByEntranceType(data_0208b0a0[slot]->mUnk_0e);
+                        StartActionByEntranceType(gSlotEntries[slot]->mUnk_0e);
                         break;
                     }
                     if (func_ov010_0211870c_inline2(data_02085a84)) {
                         if ((mUnk_784 & 4) == 0) {
                             if (func_ov010_0211870c_inline1(data_02088f48.mUnk_00.mUnk_5be[slot] & 1, 0)) {
-                                data_02088f48.mUnk_00.mUnk_5c0[slot] = func_02013b98(func_02020260(slot));
+                                data_02088f48.mUnk_00.mUnk_5c0[slot] = func_02013b98(GetSlotCharacter(slot));
                                 if (mUnk_b68 != 0) {
                                     func_ov010_0211f3f8();
                                 } else {
-                                    StartActionByEntranceType(data_0208b0a0[slot]->mUnk_0e);
+                                    StartActionByEntranceType(gSlotEntries[slot]->mUnk_0e);
                                 }
                             }
                         }
                     } else if (func_ov010_0211870c_inline1(data_02088f48.mUnk_00.mUnk_5be[slot] & 1, 0)) {
-                        data_02088f48.mUnk_00.mUnk_5c0[slot] = func_02013b98(func_02020260(slot));
+                        data_02088f48.mUnk_00.mUnk_5c0[slot] = func_02013b98(GetSlotCharacter(slot));
                         if (mUnk_b68 != 0) {
                             func_ov010_0211f3f8();
                         } else {
-                            StartActionByEntranceType(data_0208b0a0[slot]->mUnk_0e);
+                            StartActionByEntranceType(gSlotEntries[slot]->mUnk_0e);
                         }
                     }
                     break;
@@ -6049,7 +6049,7 @@ BOOL SlotPlayer::func_ov010_02118554() {
                     break;
                 case 2:
                     data_ov000_020cbfc0[slot] = 1;
-                    SetupByEntranceType(data_0208b0a0[slot]->mUnk_0e);
+                    SetupByEntranceType(gSlotEntries[slot]->mUnk_0e);
                     mActionFuncStep++;
                     break;
                 case 3:
@@ -6062,7 +6062,7 @@ BOOL SlotPlayer::func_ov010_02118554() {
                     if (func_ov010_02118554_inline2(data_02088f48.mUnk_00.mUnk_5be[slot]) != 0) {
                         data_02088f48.mUnk_00.mUnk_5bc[slot] |= 1;
                         data_02088f48.mUnk_00.mUnk_5bc[slot] &= ~2;
-                        StartActionByEntranceType(data_0208b0a0[slot]->mUnk_0e);
+                        StartActionByEntranceType(gSlotEntries[slot]->mUnk_0e);
                     }
                     break;
             }
@@ -17065,7 +17065,7 @@ s32 SlotPlayer::TryInitOnCreate() {
     v1->mUnk_2c4.func_ov011_0212d6a0(v1);
     v1->mTexturePatternAnimationIndex = -1;
     v1->StartTexturePatternAnimation(0);
-    v1->mContainingRectId = data_0208b0a0[v1->mOwnerSlot]->mUnk_12;
+    v1->mContainingRectId = gSlotEntries[v1->mOwnerSlot]->mUnk_12;
     s32 v5 = gMaterialDiffuse;
     v1->mUnk_6f4.mChannels[0] = (v5 & 0x1f) << 8;
     v1->mUnk_6f4.mChannels[1] = ((v5 & 0x3e0) >> 5) << 8;

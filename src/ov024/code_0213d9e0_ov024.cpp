@@ -110,12 +110,12 @@ BOOL Dossun::func_ov024_0213e04c() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mDossunNsbtp.func_02018c74(0, 0x40000000, 0x800, 0);
+        mDossunNsbtp.StartAnimation(0, 0x40000000, 0x800, 0);
     } else if (v1 != -1) {
         if (mDossunNsbtp.mUnk_20.func_0201fe34() != 0) {
             SetCurrentFunc(&data_ov024_0213fa98);
         }
-        mDossunNsbtp.func_02018c54();
+        mDossunNsbtp.AdvanceAnimationFrame();
     }
     return TRUE;
 }
@@ -201,7 +201,7 @@ BOOL Dossun::func_ov024_0213ddec() {
         } else {
             SetCurrentFunc(&data_ov024_0213fab0);
         }
-        mDossunNsbtp.func_02018c54();
+        mDossunNsbtp.AdvanceAnimationFrame();
     }
     return TRUE;
 }
@@ -228,7 +228,7 @@ s32 Dossun::TryCreateModelsOrLocateTex() {
         return FALSE;
     }
     void *v2 = FindSlotFileData(0x4f3);
-    if (mDossunNsbtp.func_02018cf4(&mUnk_3f4.mUnk_04, v2, 0, mUnk_3f4.mUnk_5c) != 0) {
+    if (mDossunNsbtp.func_02018cf4(&mUnk_3f4.mRenderObject, v2, 0, mUnk_3f4.mUnk_5c) != 0) {
         return TRUE;
     }
     return FALSE;

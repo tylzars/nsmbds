@@ -554,7 +554,8 @@ void MultiCharacter::AdvanceFallOutThenRestart() {
 }
 
 void MultiCharacter::AdvanceHandlerAndMove() {
-    if (mHandlerFunc != &MultiCharacter::AdvanceRiseOffscreen && mHandlerFunc != &MultiCharacter::AdvanceFallOutThenRestart) {
+    if (mHandlerFunc != &MultiCharacter::AdvanceRiseOffscreen &&
+        mHandlerFunc != &MultiCharacter::AdvanceFallOutThenRestart) {
         ApproachTargetValue(&mVelocity.y, gCharacterMaxFallVelocityY, gCharacterGravity);
     }
     mPos.func_ov000_020a0aac_inline(mVelocity);
@@ -617,8 +618,10 @@ UnkStruct_02039208 *MultiCharacter::GetVelocity() {
 
 BOOL MultiCharacter::IsContactable() {
     return mHandlerFunc != &MultiCharacter::AdvanceHidden && mHandlerFunc != &MultiCharacter::AdvanceLaunchAfterTimer &&
-           mHandlerFunc != &MultiCharacter::AdvanceLowerOffscreen && mHandlerFunc != &MultiCharacter::AdvanceTimerThenRestart &&
-           mHandlerFunc != &MultiCharacter::AdvanceFallOutThenRestart && mHandlerFunc != &MultiCharacter::AdvanceRiseOffscreen &&
+           mHandlerFunc != &MultiCharacter::AdvanceLowerOffscreen &&
+           mHandlerFunc != &MultiCharacter::AdvanceTimerThenRestart &&
+           mHandlerFunc != &MultiCharacter::AdvanceFallOutThenRestart &&
+           mHandlerFunc != &MultiCharacter::AdvanceRiseOffscreen &&
            mHandlerFunc != &MultiCharacter::AdvanceHiddenTimerThenAppear;
 }
 

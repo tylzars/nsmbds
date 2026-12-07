@@ -66,13 +66,13 @@ void UnkStruct_02179434::func_ov068_02178d24() {
 BOOL UnkStruct_02179434::func_ov068_02178c78(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
-        mUnk_3f4.func_02019440(0, 0, 0x800, 0);
-        mUnk_52c.func_02018c74(0, 0, 0x800, 0);
+        mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
+        mUnk_52c.StartAnimation(0, 0, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
         func_ov068_02178d24();
         mUnk_3f4.mUnk_90.func_0201feb8();
-        mUnk_52c.func_02018c54();
+        mUnk_52c.AdvanceAnimationFrame();
         *mUnk_558.mUnk_14 = mUnk_52c.mUnk_20.mUnk_04;
     }
     return TRUE;
@@ -81,7 +81,7 @@ BOOL UnkStruct_02179434::func_ov068_02178c78(s32 a) {
 BOOL UnkStruct_02179434::func_ov068_02178b9c(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
-        mUnk_3f4.func_02019440(1, 0x40000000, 0x800, 0);
+        mUnk_3f4.StartAnimation(1, 0x40000000, 0x800, 0);
         mUnk_59f = 0x78;
         StartSoundId(0x82, &mPos);
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -106,11 +106,11 @@ s32 UnkStruct_02179434::TryCreateModelsOrLocateTex() {
     if (mUnk_49c.InitModelRenderObject(FindSlotFileData(0x4f9), 0, 0) == 0) {
         return FALSE;
     }
-    if (mUnk_52c.func_02018cf4(&mUnk_49c.mUnk_04, FindSlotFileData(0x4fb), 0, mUnk_49c.mUnk_5c) == 0) {
+    if (mUnk_52c.func_02018cf4(&mUnk_49c.mRenderObject, FindSlotFileData(0x4fb), 0, mUnk_49c.mUnk_5c) == 0) {
         return FALSE;
     }
-    return ((UnkStruct_02018c3c *) &mUnk_558)->InitAnimationObject(&mUnk_49c.mUnk_04, FindSlotFileData(0x4fa), 0, 0) !=
-           0;
+    return ((UnkStruct_02018c3c *) &mUnk_558)
+               ->InitAnimationObject(&mUnk_49c.mRenderObject, FindSlotFileData(0x4fa), 0, 0) != 0;
 }
 
 s32 UnkStruct_02179434::TryInitOnCreate() {

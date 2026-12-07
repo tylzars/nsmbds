@@ -48,9 +48,9 @@ BOOL UnkStruct_0212e130::func_ov011_0212e020(BOOL a, u32 b, u32 c, u32 d, BOOL e
     NNSG3dResMatData *m;
 
     if (a != 0) {
-        mUnk_04.mUnk_04.mFlag |= 4;
+        mUnk_04.mRenderObject.mFlag |= 4;
     } else {
-        mUnk_04.mUnk_04.mFlag &= ~4;
+        mUnk_04.mRenderObject.mFlag &= ~4;
     }
     m = mUnk_04.func_0201980c(0);
     func_0205a2d8(mUnk_04.mUnk_58, 1, 0x40);
@@ -103,7 +103,7 @@ BOOL UnkStruct_0212dec0::TryInitModelAndAnm(u8 a) {
         return 0;
     }
     return ((UnkStruct_02018c3c *) &mUnk_94)
-               ->InitAnimationObject(&mUnk_04.mUnk_04, FindSlotFileData(0xc51b06ce), 0, 0) != 0;
+               ->InitAnimationObject(&mUnk_04.mRenderObject, FindSlotFileData(0xc51b06ce), 0, 0) != 0;
 }
 
 BOOL UnkStruct_0212dec0::func_ov011_0212dce4(BOOL a, u32 b, u32 c, u32 d, u32 e, BOOL f) {
@@ -123,9 +123,9 @@ BOOL UnkStruct_0212dec0::func_ov011_0212dce4(BOOL a, u32 b, u32 c, u32 d, u32 e,
             break;
     }
     if (a != 0) {
-        mUnk_04.mUnk_04.mFlag |= 4;
+        mUnk_04.mRenderObject.mFlag |= 4;
     } else {
-        mUnk_04.mUnk_04.mFlag &= ~4;
+        mUnk_04.mRenderObject.mFlag &= ~4;
     }
     m = mUnk_04.func_0201980c(0);
     m->mTexPlttBase = data_ov011_0212e5ac[c] + gMatTexPlttBases[mTableIndex];
@@ -151,5 +151,5 @@ void UnkStruct_0212dec0::func_ov011_0212dc68(s32 a, BOOL b, s32 c) {
     mKind = a;
     ((UnkStruct_02018c3c *) &mUnk_94)->func_02018e28(data_ov011_0212e5b4[mKind].mUnk_00[mTableIndex][b == 1], 0);
     r = &data_ov011_0212e5b4[mKind];
-    mUnk_b4.func_0201fe9c(mUnk_b0, r->mUnk_10, r->mUnk_14, r->mUnk_18);
+    mUnk_b4.ResetFrameCounter(mUnk_b0, r->mUnk_10, r->mUnk_14, r->mUnk_18);
 }

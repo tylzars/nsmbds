@@ -43,7 +43,7 @@ BOOL Togepuku::func_ov058_02172dd8() {
         } else {
             mSpeedPerCall = 0x100;
         }
-        mTogepukuNsbmdAndNsbca.func_02019440(0, 0, 0x800, 0);
+        mTogepukuNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
         s8 v2 = FindNearestSlotObject(0, 0)->mOwnerSlot;

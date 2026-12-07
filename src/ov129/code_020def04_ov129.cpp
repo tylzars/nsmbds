@@ -69,7 +69,6 @@ static inline const Unk020def04Fn &data_ov129_02119c3c_inline() {
     return &UnkStruct_020def04::StartNextPlayer;
 }
 
-
 RingPiece::RingPiece() {}
 
 UnkStruct_020def04 *func_ov129_020e093c(void) {

@@ -415,7 +415,7 @@ BOOL UnkStruct_021526e0::AdvanceMoveUntilWallOrTile() {
         mScale.x = 0x1b00;
         mScale.y = 0x1b00;
         mScale.z = 0x1b00;
-        mTogezoNsbmdAndNsbca.func_02019440(0, 0, 0x1800, 0);
+        mTogezoNsbmdAndNsbca.StartAnimation(0, 0, 0x1800, 0);
         mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
         mVelocity.z = 0;
         mTargetVelocity.y = -0x4000;
@@ -548,7 +548,7 @@ BOOL UnkStruct_021526e0::func_ov042_0215061c() {
         mScale.x = 0x1b00;
         mScale.y = 0x1b00;
         mScale.z = 0x1b00;
-        mTogezoNsbmdAndNsbca.func_02019440(0, 0, 0x1800, 0);
+        mTogezoNsbmdAndNsbca.StartAnimation(0, 0, 0x1800, 0);
         Unk02151a74 startYaws = gStartYawByFacing;
         mRotation.mUnk_06 = startYaws.mUnk_00[mFacing];
         mRotation.mUnk_04 = -0x8000;
@@ -776,7 +776,7 @@ void UnkStruct_021526e0::StopBeingThrown() {
 BOOL UnkStruct_021526e0::AdvanceFlipFacingAndRotateYaw() {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
-        mTogezoNsbmdAndNsbca.func_02019440(0, 0, 0x1800, 0);
+        mTogezoNsbmdAndNsbca.StartAnimation(0, 0, 0x1800, 0);
         mVelocity.x = 0;
         mVelocity.z = 0;
         mFacing = mFacing ^ 1;

@@ -3,7 +3,7 @@
 #include "main/code_0201f624.h"
 
 u8 data_0208b0f4[4];
-u32 data_0208b130[14];
+u32 gTableRecordCounts[14];
 Unk0208b168 *data_0208b168[14];
 Unk0209b040A *data_0208b1a0[32];
 u32 data_0208b0f8[14];

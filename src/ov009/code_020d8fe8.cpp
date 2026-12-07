@@ -88,7 +88,7 @@ s32 TtlBird::AdvanceOnExecute() {
 }
 
 void func_ov009_020d92d0(TtlBird *a) {
-    a->mTtlBirdNsbmdAndNsbca.func_02019440(0, 0, 0x400, 0);
+    a->mTtlBirdNsbmdAndNsbca.StartAnimation(0, 0, 0x400, 0);
     for (s32 v2 = 0; v2 < 2; v2++) {
         a->mEntries[v2].InitFromTable(v2);
     }

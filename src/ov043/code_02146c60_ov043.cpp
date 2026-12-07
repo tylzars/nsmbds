@@ -190,10 +190,10 @@ BOOL UnkStruct_02148b1c::func_ov043_02147598(s32 a) {
 BOOL UnkStruct_02148b1c::func_ov043_02147684(s32 a) {
     s16 v1 = mCurrentFuncStep;
     if (v1 == 0) {
-        mUnk_49c.func_02019440(4, 0x40000000, 0x800, 0);
+        mUnk_49c.StartAnimation(4, 0x40000000, 0x800, 0);
         StartSoundId(0x193, &mPos);
         s32 v2[3];
-        func_0201eef8(0, v2);
+        FindZoneRectById(0, v2);
         s32 v3 = v2[0] + v2[2];
         data_ov000_020cad40->StoreScrollLimit((v2[0] << 4) >> 16, 1);
         data_ov000_020cad40->StoreScrollLimit((v3 << 4) >> 16, 0);
@@ -222,7 +222,7 @@ const s16 data_ov043_021489c0[4] = {0, 0, 0x4000, 0};
 BOOL UnkStruct_02148b1c::func_ov043_021477a8(s32 a) {
     s16 v1 = mCurrentFuncStep;
     if (v1 == 0) {
-        mUnk_49c.func_02019440(3, 0, 0x800, 0);
+        mUnk_49c.StartAnimation(3, 0, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
         mUnk_9c4.mUnk_06 = mUnk_9c4.mUnk_06 + data_ov000_020c4ed0[1];
@@ -237,7 +237,7 @@ BOOL UnkStruct_02148b1c::func_ov043_021477a8(s32 a) {
 BOOL UnkStruct_02148b1c::func_ov043_02147864(s32 a) {
     s16 v1 = mCurrentFuncStep;
     if (v1 == 0) {
-        mUnk_49c.func_02019440(2, 0x40000000, 0x800, 0);
+        mUnk_49c.StartAnimation(2, 0x40000000, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
         if (mUnk_49c.mUnk_90.func_0201fe34() != 0) {
@@ -253,8 +253,8 @@ Unk0204c9a4W data_ov043_02148b08 = {{func_ov043_02148888, 0x74, 0x86}, func_ov04
 BOOL UnkStruct_02148b1c::func_ov043_0214790c(s32 a) {
     s16 v1 = mCurrentFuncStep;
     if (v1 == 0) {
-        mUnk_3f4.func_02019440(0, 0x40000000, 0x800, 0);
-        mUnk_49c.func_02019440(6, 0, 0x800, 0);
+        mUnk_3f4.StartAnimation(0, 0x40000000, 0x800, 0);
+        mUnk_49c.StartAnimation(6, 0, 0x800, 0);
         StartSoundId(0x172, &mPos);
         mUnk_ac4 = 0;
         mUnk_ac2 = 0;
@@ -266,7 +266,7 @@ BOOL UnkStruct_02148b1c::func_ov043_0214790c(s32 a) {
                 if (v2 == 10) {
                     StartSoundId(0x1a8, &mPos);
                 } else if (v2 == 27) {
-                    mUnk_3f4.func_02019440(1, 0, 0x800, 0);
+                    mUnk_3f4.StartAnimation(1, 0, 0x800, 0);
                     mUnk_ac4 = 0;
                     mUnk_ac2 = 1;
                 }
@@ -276,7 +276,7 @@ BOOL UnkStruct_02148b1c::func_ov043_0214790c(s32 a) {
                 if ((u16) (mUnk_3f4.mUnk_90.mUnk_04 >> 12) == 0) {
                     mUnk_ac4 = mUnk_ac4 + 1;
                     if (mUnk_ac4 == 10) {
-                        mUnk_3f4.func_02019440(0, 0x40000000, 0x800, 0);
+                        mUnk_3f4.StartAnimation(0, 0x40000000, 0x800, 0);
                         mUnk_3f4.mUnk_90.mUnk_04 = 0x1b000;
                         mUnk_ac2 = 2;
                         StartShakeOnMatchingSlots(7, (GetCurrentSlotObject())->mContainingRectId);
@@ -285,7 +285,7 @@ BOOL UnkStruct_02148b1c::func_ov043_0214790c(s32 a) {
                 break;
             case 2:
                 if (mUnk_3f4.mUnk_90.func_0201fe34() != 0) {
-                    mUnk_3f4.func_02019440(2, 0x40000000, 0x800, 0);
+                    mUnk_3f4.StartAnimation(2, 0x40000000, 0x800, 0);
                     mUnk_ac4 = 0;
                     mUnk_9a4 = 0;
                     mUnk_ac2 = 3;
@@ -352,7 +352,7 @@ const s16 data_ov043_021489b8[4] = {0x400, 0x400, 0x200, 0};
 BOOL UnkStruct_02148b1c::func_ov043_02147ddc(s32 a) {
     s16 v1 = mCurrentFuncStep;
     if (v1 == 0) {
-        mUnk_49c.func_02019440(1, 0x40000000, 0x800, 0);
+        mUnk_49c.StartAnimation(1, 0x40000000, 0x800, 0);
         mUnk_aa8.x = mPos.x;
         mUnk_aa8.y = mPos.y;
         mUnk_aa8.z = mPos.z;
@@ -407,7 +407,7 @@ const s32 data_ov043_021489f0[7] = {0x60000, 0x4c000, 0x50000, 0x38000, 0x40000,
 BOOL UnkStruct_02148b1c::func_ov043_021480a0(s32 a) {
     s16 v1 = mCurrentFuncStep;
     if (v1 == 0) {
-        mUnk_49c.func_02019440(0, 0x40000000, 0x800, 0);
+        mUnk_49c.StartAnimation(0, 0x40000000, 0x800, 0);
         mUnk_ac6 = 20;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
@@ -431,8 +431,8 @@ const s32 data_ov043_02148a0c[8] = {0x3c, 0x32, 0x28, 0x34, 0x26, 0x2d, 0x2a, 0x
 BOOL UnkStruct_02148b1c::func_ov043_021481bc(s32 a) {
     s16 v1 = mCurrentFuncStep;
     if (v1 == 0) {
-        mUnk_3f4.func_02019440(1, 0x40000000, 0x800, 0);
-        mUnk_49c.func_02019440(5, 0, 0x800, 0);
+        mUnk_3f4.StartAnimation(1, 0x40000000, 0x800, 0);
+        mUnk_49c.StartAnimation(5, 0, 0x800, 0);
         mUnk_acb = 0;
         mUnk_aca = 1;
         mUnk_ac8 = 0;
@@ -459,7 +459,7 @@ BOOL UnkStruct_02148b1c::func_ov043_021481bc(s32 a) {
                     data_ov000_020ca898 = data_ov000_020ca898 | 0x10;
                     data_ov000_020ca8d0 = data_ov000_020ca8d0 | 0x8000;
                     s32 v6[4];
-                    func_0201eef8(0, v6);
+                    FindZoneRectById(0, v6);
                     s32 v7 = v6[0] + v6[2];
                     data_ov000_020cad40->StoreScrollLimit((v6[0] << 4) >> 16, 1);
                     data_ov000_020cad40->StoreScrollLimit((v7 << 4) >> 16, 0);
@@ -538,7 +538,7 @@ s32 UnkStruct_02148b1c::TryCreateModelsOrLocateTex() {
         return 0;
     }
     void *e = FindSlotFileData(0x574);
-    if (((UnkStruct_02018c3c *) &mUnk_8bc)->InitAnimationObject(&mUnk_49c.mUnk_04, e, 0, 0) == 0) {
+    if (((UnkStruct_02018c3c *) &mUnk_8bc)->InitAnimationObject(&mUnk_49c.mRenderObject, e, 0, 0) == 0) {
         return 0;
     }
     u32 v1[5] = {0x4d3, 0x4d4, 0x4d5, 0x4d6, 0x4d7};

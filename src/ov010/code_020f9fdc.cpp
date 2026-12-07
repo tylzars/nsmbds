@@ -11,7 +11,7 @@ PathFollower::~PathFollower() {}
 
 Path *FindPathById(u8 pathId) {
     Path *path = (Path *) data_0208b168[10];
-    u32 count = data_0208b130[10];
+    u32 count = gTableRecordCounts[10];
     u32 i;
     for (i = 0; i < count; i++, path++) {
         if (path->mId == pathId) {
@@ -23,7 +23,7 @@ Path *FindPathById(u8 pathId) {
 
 Path *FindProgressPathById(u32 pathId) {
     Path *path = (Path *) data_0208b168[9];
-    u32 count = data_0208b130[9];
+    u32 count = gTableRecordCounts[9];
     u32 i;
     for (i = 0; i < count; i++, path++) {
         if (path->mId == pathId) {

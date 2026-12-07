@@ -73,10 +73,10 @@ BOOL TryFillIDokanTextureParams(Unk0212a86c *records) {
     u32 texImageParam;
     u32 paletteBase;
     for (recordIndex = 0; recordIndex < 6; recordIndex++) {
-        if (func_02019afc(texture, *textureIndexPtr, &texImageParam) == 0) {
+        if (TryReadTextureImageParam(texture, *textureIndexPtr, &texImageParam) == 0) {
             return 0;
         }
-        if (func_02019a88(texture, 0, &paletteBase) == 0) {
+        if (TryReadTexturePaletteBase(texture, 0, &paletteBase) == 0) {
             return 0;
         }
         records->SetTextureParams(texImageParam, paletteBase);
@@ -137,10 +137,10 @@ void RotatedStrip::InitWithAngle(u16 angle) {
     u32 paletteBase;
     mAngle = angle;
     UpdateStripVertices();
-    mTextureHolder.func_02018b98(&imageParam, 0);
+    mTextureHolder.TryReadImageParam(&imageParam, 0);
     imageParam &= ~0xf0000;
     mTextureParams.mTexImageParam = imageParam;
-    mTextureHolder.func_02018b68(&paletteBase, 0);
+    mTextureHolder.TryReadPaletteBase(&paletteBase, 0);
     mTextureParams.mTexPlttBase = paletteBase;
 }
 
@@ -195,7 +195,7 @@ void RotatedStrip::ProjectRotatedPoint(UnkStruct_02039208 *point, UnkStruct_0203
 
 u32 UnkStruct_02018b68::GetTexImageParam(u32 index) {
     u32 value;
-    func_02018b98(&value, index);
+    TryReadImageParam(&value, index);
     return value & 0x3ff0ffff;
 }
 
@@ -203,7 +203,7 @@ Unk021271f0Fn gDefaultCurrentFunc = &UnkStruct_021271f0::AdvanceCreateOnUpwardCo
 
 u32 UnkStruct_02018b68::GetPlttBase(u32 index) {
     u32 value;
-    func_02018b68(&value, index);
+    TryReadPaletteBase(&value, index);
     return value & 0x1fff;
 }
 

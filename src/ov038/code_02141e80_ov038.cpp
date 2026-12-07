@@ -36,7 +36,7 @@ void Crow::AdvanceCurrentFunc() {
 
 BOOL Crow::func_ov038_02142c00() {
     if (mCurrentFuncStep == 0) {
-        mCrowNsbmdAndNsbca.func_02019440(0, 0, 0x1800, 0);
+        mCrowNsbmdAndNsbca.StartAnimation(0, 0, 0x1800, 0);
         mVelocity.x = data_ov038_021432d8[mFacing];
         mVelocity.y = 0;
         mVelocity.z = 0;
@@ -59,7 +59,7 @@ BOOL Crow::func_ov038_02142c00() {
 
 BOOL Crow::func_ov038_021429cc() {
     if (mCurrentFuncStep == 0) {
-        mCrowNsbmdAndNsbca.func_02019440(2, 0, 0x800, 0);
+        mCrowNsbmdAndNsbca.StartAnimation(2, 0, 0x800, 0);
         mMoveSpeed = data_ov038_021432d8[mFacing];
         mUnk_4d8 = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -96,7 +96,7 @@ BOOL Crow::func_ov038_021429cc() {
 
 BOOL Crow::func_ov038_0214270c() {
     if (mCurrentFuncStep == 0) {
-        mCrowNsbmdAndNsbca.func_02019440(3, 0x40000000, 0x800, 0);
+        mCrowNsbmdAndNsbca.StartAnimation(3, 0x40000000, 0x800, 0);
         mUnk_4e4 = (mPos.y - mUnk_4c8.y - 0x30000) >> 16;
         if ((s16) mUnk_4e4 < 0) {
             mUnk_4e4 = 0;
@@ -142,7 +142,7 @@ BOOL Crow::func_ov038_0214270c() {
 
 BOOL Crow::func_ov038_021425b4() {
     if (mCurrentFuncStep == 0) {
-        mCrowNsbmdAndNsbca.func_02019440(0, 0, 0x2000, 0);
+        mCrowNsbmdAndNsbca.StartAnimation(0, 0, 0x2000, 0);
         mTargetVelocity.x = data_ov038_021432d0[mFacing];
         mVerticalTarget = 0x4000;
         mVerticalAcceleration = -0x300;
@@ -168,7 +168,7 @@ BOOL Crow::func_ov038_021425b4() {
 
 BOOL Crow::func_ov038_02142414() {
     if (mCurrentFuncStep == 0) {
-        mCrowNsbmdAndNsbca.func_02019440(0, 0, 0x1800, 0);
+        mCrowNsbmdAndNsbca.StartAnimation(0, 0, 0x1800, 0);
         mMoveSpeed = data_ov038_021432e0[mFacing];
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {

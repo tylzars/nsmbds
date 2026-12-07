@@ -26,7 +26,7 @@ void func_0200e040(void);
 void func_0200e508(void);
 void UpdateTouchRecords(void);
 void func_02006fac(void);
-u32 func_020132a0(void);
+u32 CreateMainLoopRequestedObject(void);
 void func_02010094(void);
 void func_02006f6c(void);
 void func_0202176c(void);

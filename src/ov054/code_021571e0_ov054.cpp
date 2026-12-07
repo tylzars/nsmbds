@@ -55,7 +55,7 @@ void UnkStruct_0216d620::AdvanceCurrentFuncOrDefault() {
 
 BOOL UnkStruct_0216d620::IsInsideRect(SlotPlayer *a) {
     s32 v1[4];
-    func_0201eef8(mRectId, v1);
+    FindZoneRectById(mRectId, v1);
     s32 v3 = v1[0];
     s32 v4 = v3 + v1[2];
     s32 v5 = v1[1];

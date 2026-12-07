@@ -828,7 +828,7 @@ void KoopaNew::StartDefeatFromContact(SlotPlayer *slotObject) {
     StartSoundId(222, &mPos);
     UnkStruct_02039208 particlePos;
     if (mKind == 1) {
-        u32 framePos = mBodyModel.mUnk_90.mUnk_04;
+        u32 framePos = mBodyModel.mFrameIndexCounter.mUnk_04;
         Unk021388a8Fn firstFunc = func_ov013_0213b950_inline();
         if (func_ov013_02138154_inline_fn((Unk021388a8Fn *) &mCurrentFunc, &firstFunc)) {
             if (framePos >= 0x12000) {
@@ -1199,7 +1199,7 @@ void KoopaNew::StartThrowTimer() {
 }
 
 BOOL KoopaNew::TryStartActionFirstKind(s32 index) {
-    u32 framePos = mBodyModel.mUnk_90.mUnk_04;
+    u32 framePos = mBodyModel.mFrameIndexCounter.mUnk_04;
     if (mAttackTimer <= 0 && framePos == gAttackFramePosFirstKind[index]) {
         StartRandomAttack(1);
         StartAttackTimer();
@@ -1216,7 +1216,7 @@ BOOL KoopaNew::TryStartActionFirstKind(s32 index) {
 }
 
 BOOL KoopaNew::TryStartActionSecondKind(s32 index) {
-    u32 framePos = mBodyModel.mUnk_90.mUnk_04;
+    u32 framePos = mBodyModel.mFrameIndexCounter.mUnk_04;
     u32 tablePos;
     u32 shiftedFramePos;
     if (index == 1 && mVelocity.x > 0) {
@@ -1253,7 +1253,7 @@ BOOL KoopaNew::TryStartActionSecondKind(s32 index) {
 }
 
 BOOL KoopaNew::TryStartActionThirdKind(s32 index) {
-    u32 framePos = mBodyModel.mUnk_90.mUnk_04;
+    u32 framePos = mBodyModel.mFrameIndexCounter.mUnk_04;
     if (mAttackTimer <= 0 && framePos == gAttackFramePosThirdKind[index]) {
         StartRandomAttack(1);
         StartAttackTimer();
@@ -1444,17 +1444,17 @@ BOOL KoopaNew::AdvanceIntroLandingFirstKind() {
                     mIsImpactDone = 1;
                 }
             }
-            if (mBodyModel.mUnk_90.mUnk_04 == 0x1c000) {
+            if (mBodyModel.mFrameIndexCounter.mUnk_04 == 0x1c000) {
                 StartIntroShake();
                 StartSoundId(219, &mPos);
                 StartSeqRememberingId(7);
-            } else if (mBodyModel.mUnk_90.mUnk_04 == 0x5f000) {
+            } else if (mBodyModel.mFrameIndexCounter.mUnk_04 == 0x5f000) {
                 func_ov013_0213694c();
                 data_ov000_020cac80 = 1;
                 mIsEdgeZoomRequested = 1;
                 ClearShakesWrapper();
             }
-            if (mBodyModel.mUnk_90.func_0201fe34() != 0) {
+            if (mBodyModel.mFrameIndexCounter.func_0201fe34() != 0) {
                 StartMoveToEdge();
             }
         }
@@ -1489,12 +1489,12 @@ BOOL KoopaNew::AdvanceIntroLandingSecondKind() {
                     mIsImpactDone = 1;
                 }
             }
-            if (mBodyModel.mUnk_90.mUnk_04 == 0x32000) {
+            if (mBodyModel.mFrameIndexCounter.mUnk_04 == 0x32000) {
                 StartSeqRememberingId(7);
-            } else if (mBodyModel.mUnk_90.mUnk_04 == 0x36000) {
+            } else if (mBodyModel.mFrameIndexCounter.mUnk_04 == 0x36000) {
                 StartSoundId(218, &mPos);
             }
-            if (mBodyModel.mUnk_90.func_0201fe34() != 0) {
+            if (mBodyModel.mFrameIndexCounter.func_0201fe34() != 0) {
                 SetKoopaNewCurrentFunc(this, func_ov013_0213b9a0_inline(), 1);
             }
         }
@@ -1506,7 +1506,7 @@ BOOL KoopaNew::AdvanceIntroMoveInSecondKind() {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mIsHeadAngleEnabled = 1;
-        mBodyModel.func_02018fb8(1, 10, 0x40000000, 0xc00, 0);
+        mBodyModel.StartAnimationBlend(1, 10, 0x40000000, 0xc00, 0);
         mVelocity.x = -0x840;
         mVelocity.y = 0;
         mVelocity.z = 0;
@@ -1527,7 +1527,7 @@ BOOL KoopaNew::AdvanceIntroMoveInSecondKind() {
             }
             (this->*mMoveEventsFunc)();
             UpdateHeadAngleTowardSlotObject();
-            if (mBodyModel.mUnk_90.func_0201fe34() != 0) {
+            if (mBodyModel.mFrameIndexCounter.func_0201fe34() != 0) {
                 SetKoopaNewCurrentFunc(this, func_ov013_0213b998_inline(), 1);
             }
         }
@@ -1556,7 +1556,7 @@ BOOL KoopaNew::AdvanceIntroThirdKind() {
                 mVelocity.y = 0;
                 mVelocity.z = 0;
             }
-            s32 framePos = mBodyModel.mUnk_90.mUnk_04;
+            s32 framePos = mBodyModel.mFrameIndexCounter.mUnk_04;
             if (framePos == 0x17000) {
                 StartIntroShake();
                 StartSoundId(0xdb, &mPos);
@@ -1567,7 +1567,7 @@ BOOL KoopaNew::AdvanceIntroThirdKind() {
                 mIsEdgeZoomRequested = 1;
                 ((UnkStruct_02148b1c *) FindNextObjectOfKind(0x74, 0))->mUnk_acd = 1;
             }
-            if (mBodyModel.mUnk_90.func_0201fe34() != 0) {
+            if (mBodyModel.mFrameIndexCounter.func_0201fe34() != 0) {
                 StartMoveToEdge();
             }
         }
@@ -1593,7 +1593,7 @@ BOOL KoopaNew::AdvanceBarrage() {
         mVelocity.y = 0;
         mVelocity.z = 0;
         mIsImpactDone = 0;
-        mBodyModel.func_02018fb8(0x11, 8, 0x40000000, 0x800, 0);
+        mBodyModel.StartAnimationBlend(0x11, 8, 0x40000000, 0x800, 0);
         mBarrageIndex = 0;
         mFirstEmitterHandle = 0;
         mSecondEmitterHandle = 0;
@@ -1610,7 +1610,7 @@ BOOL KoopaNew::AdvanceBarrage() {
         AdvanceVisualsAfterMove();
         s16 barrageIndex = mBarrageIndex;
         s32 endFramePos;
-        u32 framePos = mBodyModel.mUnk_90.mUnk_04;
+        u32 framePos = mBodyModel.mFrameIndexCounter.mUnk_04;
         endFramePos = barrageIndex * 0xd800 + 0x1c000;
         if (framePos >= 0x1a000 && framePos <= 0x4e000) {
             s32 angleIndex = (u16) gBarrageAngles[barrageIndex] >> 4;
@@ -1635,7 +1635,7 @@ BOOL KoopaNew::AdvanceBarrage() {
             CreateObjectNearHead();
             mBarrageIndex++;
         }
-        if (mBodyModel.mUnk_90.func_0201fe34() != 0) {
+        if (mBodyModel.mFrameIndexCounter.func_0201fe34() != 0) {
             mAttackTimer = 12;
             mTimerFunc = func_ov013_0213b978_inline();
             StartMoveToEdge();
@@ -1717,14 +1717,14 @@ BOOL KoopaNew::GetEdgeReachedFirstKind() {
     if (horizontalSpeed < 0) {
         s32 minBound = mMinBoundPosX;
         if (GetMinBoundEdgePosX() <= minBound) {
-            if (mBodyModel.mUnk_90.mUnk_04 == 0x29800) {
+            if (mBodyModel.mFrameIndexCounter.mUnk_04 == 0x29800) {
                 return 1;
             }
         }
     } else if (horizontalSpeed > 0) {
         s32 maxBound = mMaxBoundPosX;
         if (GetMaxBoundEdgePosX() >= maxBound - 0x8000) {
-            if (mBodyModel.mUnk_90.mUnk_04 == 0x2000) {
+            if (mBodyModel.mFrameIndexCounter.mUnk_04 == 0x2000) {
                 return 1;
             }
         }
@@ -1753,14 +1753,14 @@ BOOL KoopaNew::GetEdgeReachedThirdKind() {
     if (horizontalSpeed < 0) {
         s32 minBound = mMinBoundPosX;
         if (GetMinBoundEdgePosX() <= minBound) {
-            if (mBodyModel.mUnk_90.mUnk_04 == 0x29800) {
+            if (mBodyModel.mFrameIndexCounter.mUnk_04 == 0x29800) {
                 return 1;
             }
         }
     } else if (horizontalSpeed > 0) {
         s32 maxBound = mMaxBoundPosX;
         if (GetMaxBoundEdgePosX() >= maxBound - 0x10000) {
-            if (mBodyModel.mUnk_90.mUnk_04 == 0x2000) {
+            if (mBodyModel.mFrameIndexCounter.mUnk_04 == 0x2000) {
                 return 1;
             }
         }
@@ -1774,11 +1774,11 @@ BOOL KoopaNew::AdvanceJump() {
         StartJump();
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep != -1) {
-        if ((u32) mBodyModel.mUnk_90.mUnk_04 < gJumpEndFramePosByKind[mKind]) {
+        if ((u32) mBodyModel.mFrameIndexCounter.mUnk_04 < gJumpEndFramePosByKind[mKind]) {
             AdvanceVisualsAfterMove();
         }
         UpdateHeadAngleTowardSlotObject();
-        if ((u32) mBodyModel.mUnk_90.mUnk_04 >= gJumpAirFramePosByKind[mKind]) {
+        if ((u32) mBodyModel.mFrameIndexCounter.mUnk_04 >= gJumpAirFramePosByKind[mKind]) {
             AdvanceVelocityY();
             AdvancePositionByAngle();
             UnkStruct_02039208 ownPos;
@@ -1841,7 +1841,7 @@ BOOL KoopaNew::AdvanceLanding() {
                     mFaceTimer = 10;
                 }
             }
-            if (mBodyModel.mUnk_90.mUnk_04 >= 0x13800) {
+            if (mBodyModel.mFrameIndexCounter.mUnk_04 >= 0x13800) {
                 StartMoveToEdge();
             }
         } else {
@@ -1888,7 +1888,7 @@ BOOL KoopaNew::AdvanceCreateObjectNearHead() {
             if (mTileContact.func_ov000_020a917c() != 0) {
                 mVelocity.y = 0;
             }
-            u32 framePos = mBodyModel.mUnk_90.mUnk_04;
+            u32 framePos = mBodyModel.mFrameIndexCounter.mUnk_04;
             if (framePos == 0x18000) {
                 StartHeadParticles();
             } else if (framePos == 0x1a000) {
@@ -1904,7 +1904,7 @@ BOOL KoopaNew::AdvanceCreateObjectNearHead() {
                     mFaceTimer = 10;
                 }
             }
-            if (mBodyModel.mUnk_90.func_0201fe34() != 0) {
+            if (mBodyModel.mFrameIndexCounter.func_0201fe34() != 0) {
                 (this->*mSetBodyBoxFunc)();
                 mMainCollider.func_ov000_020a46bc();
                 StartMoveToEdge();
@@ -1936,7 +1936,7 @@ BOOL KoopaNew::AdvanceObjectThenImpact() {
             }
             (this->*mSetFourthBodyBoxFunc)();
             mMainCollider.func_ov000_020a46bc();
-            u32 framePos = mBodyModel.mUnk_90.mUnk_04;
+            u32 framePos = mBodyModel.mFrameIndexCounter.mUnk_04;
             if (framePos == 0x22000) {
                 StartHeadParticles();
             } else if (framePos == 0x24000) {
@@ -1955,7 +1955,7 @@ BOOL KoopaNew::AdvanceObjectThenImpact() {
                     }
                 }
             }
-            if (mBodyModel.mUnk_90.func_0201fe34() != 0) {
+            if (mBodyModel.mFrameIndexCounter.func_0201fe34() != 0) {
                 (this->*mSetBodyBoxFunc)();
                 mMainCollider.func_ov000_020a46bc();
                 mTimer = 2;
@@ -1993,7 +1993,7 @@ BOOL KoopaNew::AdvanceThrows() {
             if (mTileContact.func_ov000_020a917c() != 0) {
                 mVelocity.y = 0;
             }
-            u32 framePos = mBodyModel.mUnk_90.mUnk_04;
+            u32 framePos = mBodyModel.mFrameIndexCounter.mUnk_04;
             if (framePos == 0x16800) {
                 mEventFlags = mEventFlags | 1;
             } else if (framePos == 0x18000) {
@@ -2010,10 +2010,10 @@ BOOL KoopaNew::AdvanceThrows() {
                     mFaceTimer = 10;
                 }
             }
-            if (mBodyModel.mUnk_90.func_0201fe34() != 0) {
+            if (mBodyModel.mFrameIndexCounter.func_0201fe34() != 0) {
                 mThrowsRemaining = mThrowsRemaining - 1;
                 if (mThrowsRemaining != 0) {
-                    mBodyModel.mUnk_90.mUnk_04 = 0;
+                    mBodyModel.mFrameIndexCounter.mUnk_04 = 0;
                 } else {
                     StartMoveToEdge();
                 }
@@ -2114,7 +2114,7 @@ BOOL KoopaNew::AdvanceRotateThenMoveToEdge() {
         mFacing = 1;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep != -1) {
-        mBodyModel.func_02019138();
+        mBodyModel.AdvanceAnimationBlend();
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mTileContact.func_ov000_020a917c() != 0) {
@@ -2157,7 +2157,7 @@ BOOL KoopaNew::AdvanceRotateAndAccelerate() {
         mFacing = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep != -1) {
-        mBodyModel.func_02019138();
+        mBodyModel.AdvanceAnimationBlend();
         mVelocity.x += 66;
         if (mVelocity.x > 0x1080) {
             mVelocity.x = 0x1080;
@@ -2182,7 +2182,7 @@ BOOL KoopaNew::AdvanceRotateAndAccelerate() {
             mMainCollider.func_ov000_020a46bc();
             (this->*mSetHeadBoxFunc)();
             mHeadCollider.func_ov000_020a46bc();
-            if (mBodyModel.mUnk_90.func_0201fe34() != 0) {
+            if (mBodyModel.mFrameIndexCounter.func_0201fe34() != 0) {
                 SetKoopaNewCurrentFunc(this, func_ov013_0213b780_inline(), 1);
             }
         }
@@ -2238,7 +2238,7 @@ BOOL KoopaNew::AdvanceReduceSpeedToStop() {
         StartReduceSpeedAnimation();
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep != -1) {
-        mBodyModel.func_02019138();
+        mBodyModel.AdvanceAnimationBlend();
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mTileContact.func_ov000_020a917c() != 0) {
@@ -2255,7 +2255,7 @@ BOOL KoopaNew::AdvanceReduceSpeedToStop() {
             mVelocity.x -= 69;
         } else {
             mVelocity.x = 0;
-            if (mBodyModel.mUnk_90.func_0201fe34() != 0) {
+            if (mBodyModel.mFrameIndexCounter.func_0201fe34() != 0) {
                 SetKoopaNewCurrentFunc(this, func_ov013_0213b8e0_inline(), 1);
             }
         }
@@ -2457,7 +2457,7 @@ BOOL KoopaNew::AdvanceFinishAnimationThenDefeat() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep != -1) {
         AdvanceVisualsAfterMove();
-        if (mBodyModel.mUnk_90.func_0201fe34() != 0) {
+        if (mBodyModel.mFrameIndexCounter.func_0201fe34() != 0) {
             StartDefeatSequence(1);
         }
     }
@@ -2467,7 +2467,7 @@ BOOL KoopaNew::AdvanceFinishAnimationThenDefeat() {
 BOOL KoopaNew::AdvanceFinishAnimationThenBreak() {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
-        mBodyModel.func_02018fb8(13, 2, 0x40000000, 0x800, 0);
+        mBodyModel.StartAnimationBlend(13, 2, 0x40000000, 0x800, 0);
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
@@ -2476,7 +2476,7 @@ BOOL KoopaNew::AdvanceFinishAnimationThenBreak() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep != -1) {
         AdvanceVisualsAfterMove();
-        if (mBodyModel.mUnk_90.func_0201fe34() != 0) {
+        if (mBodyModel.mFrameIndexCounter.func_0201fe34() != 0) {
             SetKoopaNewCurrentFunc(this, func_ov013_0213b8b8_inline(), 1);
         }
     }
@@ -2543,7 +2543,7 @@ BOOL KoopaNew::AdvanceRecoilAfterDamage() {
         if (mTileContact.func_01ffe778(0, 0) != 0) {
             mVelocity.x = 0;
         }
-        if (mBodyModel.mUnk_90.func_0201fe34() != 0) {
+        if (mBodyModel.mFrameIndexCounter.func_0201fe34() != 0) {
             if (func_ov000_0209acd4(this, &mPos) != 0) {
                 SetKoopaNewCurrentFunc(this, func_ov013_0213b948_inline(), 1);
             } else {
@@ -2616,7 +2616,7 @@ BOOL KoopaNew::AdvanceRecoilAfterContact() {
         if (mTileContact.func_01ffe778(0, 0) != 0) {
             mVelocity.x = 0;
         }
-        if (mBodyModel.mUnk_90.func_0201fe34() != 0) {
+        if (mBodyModel.mFrameIndexCounter.func_0201fe34() != 0) {
             if (func_ov000_0209acd4(this, &mPos) != 0) {
                 SetKoopaNewCurrentFunc(this, func_ov013_0213b7f0_inline(), 1);
             } else {
@@ -2858,7 +2858,7 @@ BOOL KoopaNew::AdvanceSecondModelRiseAndFall() {
         mVelocity.z = 0;
         UpdateEmittersAtSlotHeight();
         StartSoundIdUnlessRunning(220, &mPos);
-        mSecondModel.func_02019440(0, 0, 0x800, 0);
+        mSecondModel.StartAnimation(0, 0, 0x800, 0);
         mDrawFunc = func_ov013_0213b808_inline();
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep == -1) {
@@ -2945,7 +2945,7 @@ void KoopaNew::AdvanceMoveEventsWithShake() {
         return;
     } else {
         s32 horizontalSpeed = mVelocity.x;
-        u32 framePos = mBodyModel.mUnk_90.mUnk_04;
+        u32 framePos = mBodyModel.mFrameIndexCounter.mUnk_04;
         if (horizontalSpeed < 0) {
             u32 prevFramePos = framePos - gEventFramePosWindowByKind[mKind];
             if (framePos >= 0x14000 && prevFramePos < 0x14000) {
@@ -2966,7 +2966,7 @@ void KoopaNew::AdvanceMoveEventsWithShake() {
 
 void KoopaNew::AdvanceMoveSoundEvents() {
     s32 horizontalSpeed = mVelocity.x;
-    u32 framePos = mBodyModel.mUnk_90.mUnk_04;
+    u32 framePos = mBodyModel.mFrameIndexCounter.mUnk_04;
     if (horizontalSpeed < 0) {
         u32 prevFramePos = framePos - gEventFramePosWindowByKind[mKind];
         if (framePos >= 0x14000 && prevFramePos < 0x14000) {
@@ -3001,7 +3001,7 @@ void KoopaNew::AdvanceStartEventsWithShake() {
         mEventFlags &= 0xfb;
         return;
     } else {
-        u32 framePos = mBodyModel.mUnk_90.mUnk_04;
+        u32 framePos = mBodyModel.mFrameIndexCounter.mUnk_04;
         u32 prevFramePos = framePos - gEventFramePosWindowByKind[mKind];
         if (framePos >= 0x7000 && prevFramePos < 0x7000) {
             mEventFlags |= 4;
@@ -3028,7 +3028,7 @@ void KoopaNew::AdvanceStartEventsWithSound() {
         mEventFlags &= 0xfb;
         return;
     } else {
-        u32 framePos = mBodyModel.mUnk_90.mUnk_04;
+        u32 framePos = mBodyModel.mFrameIndexCounter.mUnk_04;
         u32 prevFramePos = framePos - gEventFramePosWindowByKind[mKind];
         if (framePos >= 0x1800 && prevFramePos < 0x1800) {
             mEventFlags |= 4;
@@ -3319,7 +3319,7 @@ s32 KoopaNew::TryInitOnCreate() {
     SetAttackRaised(0);
     SetDefeatProgress(0);
     mBodyModel.SetRenderObjectCallback((NNSG3dSbcCallBackFunc) RotateJointByHeadAngle, 0, 6, 2);
-    mBodyModel.mUnk_04.mPtrUser = this;
+    mBodyModel.mRenderObject.mPtrUser = this;
     mPendingReactions = 1;
     mUnk_3e6 = 1;
     return 1;
@@ -3875,13 +3875,13 @@ void RotateJointByHeadAngle(Unk02021108A *callbackInfo) {
 
 void KoopaNew::StartPauseAnimation() {
     u16 indicesByKind[3] = {0, 0, 0};
-    mBodyModel.func_02018fb8(indicesByKind[mKind], 10, 0, 0x800, 0);
+    mBodyModel.StartAnimationBlend(indicesByKind[mKind], 10, 0, 0x800, 0);
 }
 
 void KoopaNew::StartRotateThenMoveToEdgeAnimation() {
     u16 indicesByKind[3] = {gRotateBackAnimationByKind[0], gRotateBackAnimationByKind[1],
                             gRotateBackAnimationByKind[2]};
-    mBodyModel.func_02018fb8(*(u16 *) ((s32) (indicesByKind + mKind)), 4, 0, 0x800, 0);
+    mBodyModel.StartAnimationBlend(*(u16 *) ((s32) (indicesByKind + mKind)), 4, 0, 0x800, 0);
 }
 
 void KoopaNew::StartMoveAnimation() {
@@ -3891,7 +3891,7 @@ void KoopaNew::StartMoveAnimation() {
     Unk021304bc indicesByKind = *(Unk021304bc *) gMoveAnimationByKind;
     Unk021304bc paramsByKind = *(Unk021304bc *) gMoveAnimationSpeedByKind;
     s32 kind = mKind;
-    mBodyModel.func_02018fb8(indicesByKind.mUnk_00[kind], 10, 0, paramsByKind.mUnk_00[kind], 0);
+    mBodyModel.StartAnimationBlend(indicesByKind.mUnk_00[kind], 10, 0, paramsByKind.mUnk_00[kind], 0);
 }
 
 void KoopaNew::StartMoveAnimationReversed() {
@@ -3900,98 +3900,98 @@ void KoopaNew::StartMoveAnimationReversed() {
     u16 paramsByKind[3] = {gMoveAnimationReversedSpeedByKind[0], gMoveAnimationReversedSpeedByKind[1],
                            gMoveAnimationReversedSpeedByKind[2]};
     s32 kind = mKind;
-    u32 frameCount = mBodyModel.mUnk_90.func_0201fe88();
-    mBodyModel.func_02018fb8(indicesByKind[kind], 10, 0, -paramsByKind[kind], (u16) (frameCount - 1));
+    u32 frameCount = mBodyModel.mFrameIndexCounter.func_0201fe88();
+    mBodyModel.StartAnimationBlend(indicesByKind[kind], 10, 0, -paramsByKind[kind], (u16) (frameCount - 1));
 }
 
 void KoopaNew::StartCreateObjectNearHeadAnimation() {
     u16 indicesByKind[3] = {gObjectNearHeadAnimationByKind[0], gObjectNearHeadAnimationByKind[1],
                             gObjectNearHeadAnimationByKind[2]};
-    mBodyModel.func_02018fb8(*(u16 *) ((s32) (indicesByKind + mKind)), 10, 0x40000000, 0x800, 0);
+    mBodyModel.StartAnimationBlend(*(u16 *) ((s32) (indicesByKind + mKind)), 10, 0x40000000, 0x800, 0);
 }
 
 void KoopaNew::StartThrowsAnimation() {
     if (mKind != 1) {
         return;
     }
-    mBodyModel.func_02018fb8(0x10, 10, 0x40000000, 0xc00, 0);
+    mBodyModel.StartAnimationBlend(0x10, 10, 0x40000000, 0xc00, 0);
 }
 
 void KoopaNew::StartObjectThenImpactAnimation() {
     u16 indicesByKind[3] = {gObjectThenImpactAnimationByKind[0], gObjectThenImpactAnimationByKind[1],
                             gObjectThenImpactAnimationByKind[2]};
-    mBodyModel.func_02018fb8(*(u16 *) ((s32) (indicesByKind + mKind)), 10, 0x40000000, 0x800, 0);
+    mBodyModel.StartAnimationBlend(*(u16 *) ((s32) (indicesByKind + mKind)), 10, 0x40000000, 0x800, 0);
 }
 
 void KoopaNew::StartRotateAndAccelerateAnimation() {
     u16 indicesByKind[3] = {gRotateAndAccelerateAnimationByKind[0], gRotateAndAccelerateAnimationByKind[1],
                             gRotateAndAccelerateAnimationByKind[2]};
-    mBodyModel.func_02018fb8(*(u16 *) ((s32) (indicesByKind + mKind)), 4, 0x40000000, 0x800, 0);
+    mBodyModel.StartAnimationBlend(*(u16 *) ((s32) (indicesByKind + mKind)), 4, 0x40000000, 0x800, 0);
 }
 
 void KoopaNew::StartAccelerateToBoundAnimation() {
     u16 indicesByKind[3] = {gAccelerateToBoundAnimationByKind[0], gAccelerateToBoundAnimationByKind[1],
                             gAccelerateToBoundAnimationByKind[2]};
-    mBodyModel.func_02018fb8(*(u16 *) ((s32) (indicesByKind + mKind)), 4, 0, 0x800, 0);
+    mBodyModel.StartAnimationBlend(*(u16 *) ((s32) (indicesByKind + mKind)), 4, 0, 0x800, 0);
 }
 
 void KoopaNew::StartReduceSpeedAnimation() {
     u16 indicesByKind[3] = {gReduceSpeedAnimationByKind[0], gReduceSpeedAnimationByKind[1],
                             gReduceSpeedAnimationByKind[2]};
-    mBodyModel.func_02018fb8(*(u16 *) ((s32) (indicesByKind + mKind)), 4, 0x40000000, 0x800, 0);
+    mBodyModel.StartAnimationBlend(*(u16 *) ((s32) (indicesByKind + mKind)), 4, 0x40000000, 0x800, 0);
 }
 
 void KoopaNew::StartJumpAnimation() {
     u16 indicesByKind[3] = {gJumpAnimationByKind[0], gJumpAnimationByKind[1], gJumpAnimationByKind[2]};
-    mBodyModel.func_02018fb8(*(u16 *) ((s32) (indicesByKind + mKind)), 10, 0x40000000, 0x800, 0);
+    mBodyModel.StartAnimationBlend(*(u16 *) ((s32) (indicesByKind + mKind)), 10, 0x40000000, 0x800, 0);
 }
 
 void KoopaNew::StartLandingAnimation() {
     u16 indicesByKind[3] = {gLandingAnimationByKind[0], gLandingAnimationByKind[1], gLandingAnimationByKind[2]};
-    mBodyModel.func_02018fb8(*(u16 *) ((s32) (indicesByKind + mKind)), 4, 0x40000000, 0x800, 0);
+    mBodyModel.StartAnimationBlend(*(u16 *) ((s32) (indicesByKind + mKind)), 4, 0x40000000, 0x800, 0);
 }
 
 void KoopaNew::StartDefeatOnFlagAnimation() {
     u16 indicesByKind[3] = {gDefeatOnFlagAnimationByKind[0], gDefeatOnFlagAnimationByKind[1],
                             gDefeatOnFlagAnimationByKind[2]};
-    mBodyModel.func_02018fb8(*(u16 *) ((s32) (indicesByKind + mKind)), 10, 0, 0x800, 0);
+    mBodyModel.StartAnimationBlend(*(u16 *) ((s32) (indicesByKind + mKind)), 10, 0, 0x800, 0);
 }
 
 void KoopaNew::StartDefeatAnimation() {
     u16 indicesByKind[3] = {gDefeatAnimationByKind[0], gDefeatAnimationByKind[1], gDefeatAnimationByKind[2]};
-    mBodyModel.func_02018fb8(*(u16 *) ((s32) (indicesByKind + mKind)), 4, 0, 0x800, 0);
+    mBodyModel.StartAnimationBlend(*(u16 *) ((s32) (indicesByKind + mKind)), 4, 0, 0x800, 0);
 }
 
 void KoopaNew::StartJumpCyclesAnimation() {
     if (mKind != 0) {
         return;
     }
-    mBodyModel.func_02018fb8(12, 4, 0, 0x800, 0);
+    mBodyModel.StartAnimationBlend(12, 4, 0, 0x800, 0);
 }
 
 void KoopaNew::StartFinishAnimation() {
     u16 indicesByKind[3] = {gFinishAnimationByKind[0], gFinishAnimationByKind[1], gFinishAnimationByKind[2]};
-    mBodyModel.func_02018fb8(*(u16 *) ((s32) (indicesByKind + mKind)), 10, 0x40000000, 0x800, 0);
+    mBodyModel.StartAnimationBlend(*(u16 *) ((s32) (indicesByKind + mKind)), 10, 0x40000000, 0x800, 0);
 }
 
 void KoopaNew::StartIntroAnimation() {
     u16 indicesByKind[3] = {gIntroAnimationByKind[0], gIntroAnimationByKind[1], gIntroAnimationByKind[2]};
-    mBodyModel.func_02018fb8(*(u16 *) ((s32) (indicesByKind + mKind)), 0, 0x40000000, 0x800, 0);
+    mBodyModel.StartAnimationBlend(*(u16 *) ((s32) (indicesByKind + mKind)), 0, 0x40000000, 0x800, 0);
 }
 
 void KoopaNew::StartRecoilAnimation() {
     u16 indicesByKind[3] = {gRecoilAnimationByKind[0], gRecoilAnimationByKind[1], gRecoilAnimationByKind[2]};
-    mBodyModel.func_02018fb8(*(u16 *) ((s32) (indicesByKind + mKind)), 10, 0x40000000, 0x800, 0);
+    mBodyModel.StartAnimationBlend(*(u16 *) ((s32) (indicesByKind + mKind)), 10, 0x40000000, 0x800, 0);
 }
 
 void KoopaNew::StartFallAnimation() {
     u16 indicesByKind[3] = {gFallAnimationByKind[0], gFallAnimationByKind[1], gFallAnimationByKind[2]};
-    mBodyModel.func_02018fb8(*(u16 *) ((s32) (indicesByKind + mKind)), 0, 0x40000000, 0x800, 0x22);
+    mBodyModel.StartAnimationBlend(*(u16 *) ((s32) (indicesByKind + mKind)), 0, 0x40000000, 0x800, 0x22);
 }
 
 void KoopaNew::StartCarryAnimation() {
     u16 indicesByKind[3] = {gCarryAnimationByKind[0], gCarryAnimationByKind[1], gCarryAnimationByKind[2]};
-    mBodyModel.func_02018fb8(*(u16 *) ((s32) (indicesByKind + mKind)), 10, 0x40000000, 0x1000, 0);
+    mBodyModel.StartAnimationBlend(*(u16 *) ((s32) (indicesByKind + mKind)), 10, 0x40000000, 0x1000, 0);
 }
 
 s32 KoopaNew::GetMinBoundEdgePosX() {
@@ -4084,7 +4084,7 @@ void UnkStruct_0212fae0::Draw(UnkStruct_02019948 *modelList) {
 }
 
 void KoopaNew::AdvanceVisualsAfterMove() {
-    mBodyModel.func_02019138();
+    mBodyModel.AdvanceAnimationBlend();
 }
 
 BOOL KoopaNew::IsOutsideView() {

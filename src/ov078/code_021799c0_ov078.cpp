@@ -441,7 +441,7 @@ s32 Hojiro::TryInitOnCreate() {
         mFacing = func_ov000_0209acd4(this, &mPos);
     }
     mRotation.mUnk_06 = data_ov078_0217b1fc[mFacing];
-    mUnk_3f4.func_02019440(0, 0, 0x1000, 0);
+    mUnk_3f4.StartAnimation(0, 0, 0x1000, 0);
     mVelocity.x = data_ov078_0217b238[mFacing];
     mVelocity.y = 0;
     mVelocity.z = 0;

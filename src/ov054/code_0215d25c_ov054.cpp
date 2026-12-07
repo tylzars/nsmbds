@@ -312,7 +312,7 @@ void UnkStruct_0215d25c::func_ov054_0215db54() {
 BOOL UnkStruct_0215d25c::func_ov054_0215d7f0() {
     s8 v6 = mCurrentFuncStep;
     if (v6 == 0) {
-        mUnk_3f4.func_02019440(0, 0, 0x1000, 0);
+        mUnk_3f4.StartAnimation(0, 0, 0x1000, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mUnk_5bc = 0;
         mUnk_5b6 = 0;
@@ -401,7 +401,7 @@ BOOL UnkStruct_0215d25c::func_ov054_0215d7f0() {
 }
 
 void UnkStruct_0215d25c::func_ov054_0215d7e8(void *a) {
-    mUnk_3f4.mUnk_04.mPtrUser = a;
+    mUnk_3f4.mRenderObject.mPtrUser = a;
 }
 
 void func_ov054_0215d77c(NNSG3dRS *a) {

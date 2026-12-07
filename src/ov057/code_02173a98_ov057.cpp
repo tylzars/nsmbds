@@ -237,7 +237,7 @@ BOOL Wanwan::func_ov057_021749fc(s32 a) {
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
         mUnk_3f4.mUnk_00 = func_ov057_021756d0_inline();
-        mWanwanNsbmdAndNsbca.func_02019440(0, 0, 0x800, 0);
+        mWanwanNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
         mUnk_89c = 0;
         mVelocity.x = data_ov057_02175504[mFacing];
         mVelocity.y = 0xa00;
@@ -344,7 +344,7 @@ BOOL Wanwan::func_ov057_021748b4(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mWanwanNsbmdAndNsbca.func_02019440(0, 0, 0x1000, 0);
+        mWanwanNsbmdAndNsbca.StartAnimation(0, 0, 0x1000, 0);
         mUnk_8a5 = 2;
         s32 v2 = mUnk_89e;
         if (v2 < 0x4000) {
@@ -390,7 +390,7 @@ BOOL Wanwan::func_ov057_02174698(s32 a) {
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
         mUnk_3f4.mUnk_00 = func_ov057_02175738_inline();
-        mWanwanNsbmdAndNsbca.func_02019440(1, 0, 0x800, 0);
+        mWanwanNsbmdAndNsbca.StartAnimation(1, 0, 0x800, 0);
         s32 v2 = mUnk_89e >> 4;
         s32 v3 = data_02080304[v2 * 2 + 1] << 3;
         s32 v4 = data_02080304[v2 * 2] << 3;
@@ -446,7 +446,7 @@ BOOL Wanwan::func_ov057_0217430c(s32 a) {
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
         mUnk_3f4.mUnk_00 = func_ov057_021756d0_inline();
-        mWanwanNsbmdAndNsbca.func_02019440(0, 0, 0x800, 0);
+        mWanwanNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
         mUnk_89c = 0;
         mUnk_8a3 = 0;
         mVelocity.x = 0;
@@ -565,7 +565,7 @@ BOOL Wanwan::func_ov057_02174224(s32 a) {
         mCurrentFuncStep = v1 + 1;
         func_ov057_02175128();
         mUnk_3f4.func_ov057_02173248(&mPos);
-        mWanwanNsbmdAndNsbca.func_02019440(0, 0, 0x800, 0);
+        mWanwanNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
         mUnk_89c = 0;
         mVerticalAcceleration = -0x300;
     } else if (v1 != -1) {

@@ -208,7 +208,7 @@ BOOL BigPukupuku::func_ov067_02175cfc() {
             }
             if (c.x >= v5->x && d.x <= v5->x && c.y <= v5->y && d.y >= v5->y && mUnk_4d0 == 0) {
                 mUnk_4ce = 1;
-                mUnk_3f4.func_02019440(0, 0, 0x2000, 0);
+                mUnk_3f4.StartAnimation(0, 0, 0x2000, 0);
             }
             func_ov067_02176150();
             func_ov067_021764e8();
@@ -270,7 +270,7 @@ BOOL BigPukupuku::func_ov067_02175cfc() {
                 mVelocity.y = 0;
                 mVelocity.z = 0;
                 mUnk_4cf = 0;
-                mUnk_3f4.func_02019440(0, 0, 0x800, 0);
+                mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
             }
             mUnk_3f4.mUnk_90.func_0201feb8();
         }
@@ -312,7 +312,7 @@ s32 BigPukupuku::TryInitOnCreate() {
     mUnk_49c = -1;
     mUnk_4c8 = (-((mPos.y + 0x10000) >> 12)) >> 4;
     func_ov000_020988d0(mUnk_4c8);
-    mUnk_3f4.func_02019440(0, 0, 0x800, 0);
+    mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
     mFacing = func_ov000_0209acd4(this, &mPos);
     mRotation.mUnk_06 = data_ov067_0217669c[mFacing];
     if (mUnk_4c4 != 0) {

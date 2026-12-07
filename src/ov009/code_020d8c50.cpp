@@ -30,7 +30,7 @@ void func_ov009_020d8f1c(UnkStruct_020d8c50 *a) {
     a->mScale.x = 0x1000;
     a->mScale.y = 0x1000;
     a->mScale.z = 0x1000;
-    a->mUnk_120.func_02019440(0, 0, 0x1000, 0);
+    a->mUnk_120.StartAnimation(0, 0, 0x1000, 0);
     a->mUnk_1cc = NULL;
 }
 
@@ -78,7 +78,7 @@ s32 UnkStruct_020d8c50::AdvanceOnExecute() {
         case 1:
         case 2:
             if (mUnk_120.mUnk_90.func_0201fe34()) {
-                mUnk_120.func_02019440(0, 0, 0x1000, 0);
+                mUnk_120.StartAnimation(0, 0, 0x1000, 0);
                 mUnk_1cc = NULL;
             }
             break;
@@ -91,7 +91,7 @@ void func_ov009_020d8cf4(UnkStruct_020d8c50 *a, UnkStruct_020a0edc *b, s32 c) {
         return;
     }
     a->mUnk_1cc = b;
-    a->mUnk_120.func_02019440(c, 0x40000000, 0x1000, 0);
+    a->mUnk_120.StartAnimation(c, 0x40000000, 0x1000, 0);
 }
 
 BOOL func_ov009_020d8cb0(void) {

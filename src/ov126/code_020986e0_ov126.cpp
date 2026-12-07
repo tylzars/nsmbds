@@ -463,7 +463,7 @@ void UnkStruct_0209a868::SaveScreenState() {
     func_02023b80(256, 0);
     func_02023b44(0, 0);
     func_02023b30(256, 0);
-    mUnk_238 = data_0203c30c;
+    mUnk_238 = gRenderedTextIndex;
 }
 
 s32 UnkStruct_0209a868::TryRestoreScreenState(s32 a) {

@@ -39,8 +39,8 @@ data_02085a04 kind:bss(size=0x1) addr:0x02085a04
 data_02085a08 kind:bss(size=0x1) addr:0x02085a08
 data_02085a0c kind:bss(size=0x1) addr:0x02085a0c
 data_02085a10 kind:bss(size=0x1) addr:0x02085a10
-data_02085a14 kind:bss(size=0x1) addr:0x02085a14
-data_02085a18 kind:bss(size=0x1) addr:0x02085a18
+gCurrentSubgroup kind:bss(size=0x1) addr:0x02085a14
+gCurrentGroup kind:bss(size=0x1) addr:0x02085a18
 data_02085a1c kind:bss(size=0x1) addr:0x02085a1c
 data_02085a20 kind:bss(size=0x1) addr:0x02085a20
 data_02085a24 kind:bss(size=0x1) addr:0x02085a24
@@ -263,8 +263,8 @@ data_02089524 kind:bss(size=0x1898) addr:0x02089524
 data_0208adbc kind:bss addr:0x0208adbc
 @1986 kind:bss addr:0x0208adc0 local
 data_0208adcc kind:bss addr:0x0208adcc
-data_0208ae08 kind:bss(size=0x1) addr:0x0208ae08
-data_0208ae0c kind:bss(size=0x1) addr:0x0208ae0c
+gGlyphMaskSelect kind:bss(size=0x1) addr:0x0208ae08
+gCommandRecordIndex kind:bss(size=0x1) addr:0x0208ae0c
 gLineWidthTiles kind:bss(size=0x1) addr:0x0208ae10
 gLineCount kind:bss(size=0x1) addr:0x0208ae14
 gPixelOffset kind:bss(size=0x1) addr:0x0208ae18
@@ -304,16 +304,16 @@ gEntryId kind:bss(size=0x1) addr:0x0208b084
 data_0208b088 kind:bss addr:0x0208b088
 data_0208b08c kind:bss addr:0x0208b08c
 data_0208b090 kind:bss addr:0x0208b090
-data_0208b094 kind:bss addr:0x0208b094
+gSlotEntryIds kind:bss addr:0x0208b094
 data_0208b098 kind:bss addr:0x0208b098
 gFlatItemIndex kind:bss addr:0x0208b09c
-data_0208b0a0 kind:bss addr:0x0208b0a0
+gSlotEntries kind:bss addr:0x0208b0a0
 @3358 kind:bss addr:0x0208b0a8 local
 data_0208b0b4 kind:bss addr:0x0208b0b4
 data_0208b0cc kind:bss(size=0x28) addr:0x0208b0cc
 data_0208b0f4 kind:bss addr:0x0208b0f4
 data_0208b0f8 kind:bss addr:0x0208b0f8
-data_0208b130 kind:bss addr:0x0208b130
+gTableRecordCounts kind:bss addr:0x0208b130
 data_0208b168 kind:bss addr:0x0208b168
 data_0208b1a0 kind:bss addr:0x0208b1a0
 data_0208b220 kind:bss addr:0x0208b220
@@ -347,13 +347,13 @@ data_0208b3bc kind:bss addr:0x0208b3bc
 data_0208b3d4 kind:bss addr:0x0208b3d4
 data_0208b3f4 kind:bss addr:0x0208b3f4
 data_0208b414 kind:bss addr:0x0208b414
-data_0208b494 kind:bss addr:0x0208b494
-data_0208b498 kind:bss addr:0x0208b498
-data_0208b49c kind:bss addr:0x0208b49c
-data_0208b4a0 kind:bss addr:0x0208b4a0
-data_0208b4a4 kind:bss addr:0x0208b4a4
+gStripPoints kind:bss addr:0x0208b494
+gStripTextureCoords kind:bss addr:0x0208b498
+gStripTextureImageParam kind:bss addr:0x0208b49c
+gStripPointCount kind:bss addr:0x0208b4a0
+gStripTexturePaletteBase kind:bss addr:0x0208b4a4
 @3234 kind:bss addr:0x0208b4a8 local
-data_0208b4b4 kind:bss(size=0x10) addr:0x0208b4b4
+gStripScale kind:bss(size=0x10) addr:0x0208b4b4
 data_0208b4c4 kind:bss(size=0x1) addr:0x0208b4c4
 data_0208b4c8 kind:bss addr:0x0208b4c8
 data_0208b4d8 kind:bss(size=0x10) addr:0x0208b4d8

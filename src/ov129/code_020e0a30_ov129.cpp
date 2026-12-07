@@ -138,7 +138,6 @@ static inline const Unk020e0b50Fn &data_ov129_02119d4c_inline() {
     return &UnkStruct_020e0b50::AdvanceTargetAngleToRandomPoint;
 }
 
-
 static inline BOOL func_ov129_020e37f8_inline(s32 a) {
     if (data_0208b4c8[a].mDown != 0 && data_0208b4c8[a].mUnk_01 != 0) {
         return 1;

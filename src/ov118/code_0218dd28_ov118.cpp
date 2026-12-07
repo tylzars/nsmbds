@@ -361,7 +361,7 @@ BOOL LoadWTurntableNsbmd(void) {
 }
 
 void WTurntable::SetCallbackUser(void *a) {
-    mWTurntableNsbmd.mUnk_04.mPtrUser = a;
+    mWTurntableNsbmd.mRenderObject.mPtrUser = a;
 }
 
 void ApplyNodeAngles(NNSG3dRS *a) {

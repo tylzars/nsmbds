@@ -136,7 +136,7 @@ void Hanabi::AdvanceCurrentFunc() {
 
 BOOL Hanabi::func_ov026_0213d500() {
     if (mCurrentFuncStep == 0) {
-        mHanabiNsbmdAndNsbca.func_02019440(0, 0, 0x1200, 0);
+        mHanabiNsbmdAndNsbca.StartAnimation(0, 0, 0x1200, 0);
         mVelocity.x = data_ov026_0213d784[mFacing];
         mUnk_4f1 = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -167,9 +167,9 @@ BOOL Hanabi::func_ov026_0213d500() {
 BOOL Hanabi::func_ov026_0213d2b4() {
     if (mCurrentFuncStep == 0) {
         if (func_ov026_0213c1d4_inline(&mPrevFunc, func_ov026_0213bf00_inline3())) {
-            mHanabiNsbmdAndNsbca.func_02019440(0, 0, 0x800, 0);
+            mHanabiNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
         } else {
-            mHanabiNsbmdAndNsbca.func_02019440(1, 0, 0x800, 0);
+            mHanabiNsbmdAndNsbca.StartAnimation(1, 0, 0x800, 0);
         }
         mFacing = mFacing ^ 1;
         mVelocity.x = 0;
@@ -220,7 +220,7 @@ BOOL Hanabi::func_ov026_0213d1a0() {
 
 BOOL Hanabi::func_ov026_0213cfe0() {
     if (mCurrentFuncStep == 0) {
-        mHanabiNsbmdAndNsbca.func_02019440(2, 0, 0x800, 0);
+        mHanabiNsbmdAndNsbca.StartAnimation(2, 0, 0x800, 0);
         mVelocity.x = 0;
         mVelocity.y = 0x2000;
         mVelocity.z = 0;
@@ -254,7 +254,7 @@ BOOL Hanabi::func_ov026_0213cfe0() {
 
 BOOL Hanabi::func_ov026_0213cd88() {
     if (mCurrentFuncStep == 0) {
-        mHanabiNsbmdAndNsbca.func_02019440(1, 0, 0xc00, 0);
+        mHanabiNsbmdAndNsbca.StartAnimation(1, 0, 0xc00, 0);
         mVelocity.x = data_ov026_0213d780[mFacing];
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
@@ -312,7 +312,7 @@ BOOL Hanabi::func_ov026_0213cd88() {
 
 BOOL Hanabi::func_ov026_0213cc44() {
     if (mCurrentFuncStep == 0) {
-        mHanabiNsbmdAndNsbca.func_02019440(2, 0, 0x800, 0);
+        mHanabiNsbmdAndNsbca.StartAnimation(2, 0, 0x800, 0);
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
@@ -397,7 +397,7 @@ s32 Hanabi::TryCreateModelsOrLocateTex() {
     }
     void *v3 = FindSlotFileData(0x517);
     if (((UnkStruct_02018c3c *) &mHanabiNsbtp)
-            ->InitAnimationObject(&mHanabiNsbmdAndNsbca.mUnk_04, v3, 0, mHanabiNsbmdAndNsbca.mUnk_5c) == 0) {
+            ->InitAnimationObject(&mHanabiNsbmdAndNsbca.mRenderObject, v3, 0, mHanabiNsbmdAndNsbca.mUnk_5c) == 0) {
         return FALSE;
     }
     *mHanabiNsbtp.mUnk_14 = 0;
@@ -563,9 +563,9 @@ s32 Hanabi::DrawObject() {
     RefreshDrawScale();
     mHanabiNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
     if (mUnk_4f4 != 0) {
-        mHanabiNsbmdAndNsbca.mUnk_04.mFlag |= 4;
+        mHanabiNsbmdAndNsbca.mRenderObject.mFlag |= 4;
     } else {
-        mHanabiNsbmdAndNsbca.mUnk_04.mFlag &= ~4;
+        mHanabiNsbmdAndNsbca.mRenderObject.mFlag &= ~4;
     }
     mHanabiNsbmdAndNsbca.DrawWithScale(&mDrawScale);
     if (mUnk_4f0 != 0) {

@@ -32,11 +32,11 @@ s32 UnkStruct_02186384::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;
     }
-    if (mUnk_480.func_02018b98(&mUnk_488, 0) == 0) {
+    if (mUnk_480.TryReadImageParam(&mUnk_488, 0) == 0) {
         return 0;
     }
     mUnk_488 = mUnk_488 | 0x30000;
-    if (mUnk_480.func_02018b68(&mUnk_48c, 0) == 0) {
+    if (mUnk_480.TryReadPaletteBase(&mUnk_48c, 0) == 0) {
         return 0;
     }
     Unk02186384A a = *(Unk02186384A *) &mUnk_08;

@@ -25,7 +25,7 @@ void UnkStruct_0216ccd8::func_ov054_0215f0c4() {
             func_02009c64(data_ov000_020c6d54[v1][v2], 1);
         }
     }
-    if (func_02020260(gCurrentSlot) == 0) {
+    if (GetSlotCharacter(gCurrentSlot) == 0) {
         LoadFileTableByIndex(12);
     } else {
         LoadFileTableByIndex(13);
@@ -60,7 +60,7 @@ void func_ov054_0215eea0(u32 a) {
         func_ov000_020a3114();
     }
     func_0201ec88(v1);
-    func_0204dad8(func_02020260(gCurrentSlot));
+    func_0204dad8(GetSlotCharacter(gCurrentSlot));
     if ((data_02085acc & 0x20) == 0) {
         CreatePlayerHeapOrLoadSequences();
     } else {

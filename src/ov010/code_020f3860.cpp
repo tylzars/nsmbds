@@ -172,8 +172,8 @@ void LoadTextureParamTable(void *a) {
         if (file != 0) {
             NNSG3dResTex *texture = NNS_G3dGetTex((NNSG3dResFileHeader *) file);
             if (texture != 0) {
-                func_02019afc(texture, sourceRow->mTextureIndex, &tableRecord->mTexImageParam);
-                func_02019a88(texture, 0, &tableRecord->mTexPlttBase);
+                TryReadTextureImageParam(texture, sourceRow->mTextureIndex, &tableRecord->mTexImageParam);
+                TryReadTexturePaletteBase(texture, 0, &tableRecord->mTexPlttBase);
             }
         }
         sourceRow++;

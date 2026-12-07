@@ -41,8 +41,8 @@ s32 KeronpaBody::TryCreateModelsOrLocateTex() {
         return FALSE;
     }
     if (((UnkStruct_02018c3c *) &mKeronpaBodyNsbtp)
-            ->InitAnimationObject(&mKeronpaBodyNsbmd.mUnk_04, FindSlotFileData(0x56e), 0, mKeronpaBodyNsbmd.mUnk_5c) ==
-        0) {
+            ->InitAnimationObject(&mKeronpaBodyNsbmd.mRenderObject, FindSlotFileData(0x56e), 0,
+                                  mKeronpaBodyNsbmd.mUnk_5c) == 0) {
         return FALSE;
     }
     *mKeronpaBodyNsbtp.mUnk_14 = 0;

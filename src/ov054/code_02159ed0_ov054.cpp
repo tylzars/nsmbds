@@ -79,7 +79,7 @@ void UnkStruct_0216ded8::AdvanceCurrentFunc(s32 a) {
 
 BOOL UnkStruct_0216ded8::func_ov054_0215b43c(s32 a) {
     if (mCurrentFuncStep == 0) {
-        mUnk_3f4.func_02019440(0, 0, 0x800, 0);
+        mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         u32 v1 = (mUnk_08 >> 20) & 0xf;

@@ -101,7 +101,8 @@ s32 UnkStruct_0216e058::TryCreateModelsOrLocateTex() {
         return 0;
     }
     void *v3 = FindSlotFileData(0x5b5);
-    if (((UnkStruct_02018c3c *) &mUnk_5bc)->InitAnimationObject(&mUnk_3f4.mUnk_04, v3, 0, mUnk_3f4.mUnk_5c) == 0) {
+    if (((UnkStruct_02018c3c *) &mUnk_5bc)->InitAnimationObject(&mUnk_3f4.mRenderObject, v3, 0, mUnk_3f4.mUnk_5c) ==
+        0) {
         return 0;
     }
     if (mUnk_49c.InitModelRenderObject(FindSlotFileData(0x52b), 0, 0) == 0) {
@@ -127,7 +128,7 @@ void UnkStruct_0216e058::AdvanceCurrentFunc(s32 a) {
 BOOL UnkStruct_0216e058::func_ov054_0215cdd8(s32 a) {
     if (mCurrentFuncStep == 0) {
         mUnk_640 = 0x200;
-        mUnk_3f4.func_02019440(0, 0, 0x800, 0);
+        mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
         mUnk_649 = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
@@ -140,7 +141,7 @@ BOOL UnkStruct_0216e058::func_ov054_0215cdd8(s32 a) {
                 } else if (mVelocity.x < 0) {
                     mVelocity.x = -0x500;
                 }
-                mUnk_3f4.func_02019440(1, 0, 0x800, 0);
+                mUnk_3f4.StartAnimation(1, 0, 0x800, 0);
             } else {
                 mUnk_640 = 0x200;
                 if (mVelocity.x > 0) {
@@ -148,7 +149,7 @@ BOOL UnkStruct_0216e058::func_ov054_0215cdd8(s32 a) {
                 } else if (mVelocity.x < 0) {
                     mVelocity.x = -0xa00;
                 }
-                mUnk_3f4.func_02019440(0, 0, 0x800, 0);
+                mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
             }
             mUnk_649 = v1;
         }

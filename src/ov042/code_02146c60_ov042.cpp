@@ -66,7 +66,7 @@ BOOL UnkStruct_02151c4c::TryFindPlayerInXRange() {
 
 BOOL UnkStruct_02151c4c::IsPlayerInsideRect(SlotPlayer *player) {
     s32 rectValues[4];
-    func_0201eef8(mRectId, rectValues);
+    FindZoneRectById(mRectId, rectValues);
     s32 rectLeft = rectValues[0];
     s32 rectRight = rectLeft + rectValues[2];
     s32 rectTop = rectValues[1];

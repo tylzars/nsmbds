@@ -239,7 +239,7 @@ void UpdateZoom(void) {
             if (j < 4) {
                 factorTarget = gZoomFactorLimits[j];
                 rectId = GetObjectBySlot(i)->mContainingRectId;
-                if (func_0201f090(rectId) <= 0x100 || func_0201f06c(rectId) <= 0xc0) {
+                if (GetRectWidth(rectId) <= 0x100 || GetRectHeight(rectId) <= 0xc0) {
                     factorTarget = 0x1000;
                 }
                 if (factorTarget > data_ov000_020cae24[i]) {

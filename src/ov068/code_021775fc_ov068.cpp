@@ -83,7 +83,7 @@ s32 TogeMetBody::TryCreateModelsOrLocateTex() {
         0) {
         return FALSE;
     }
-    mTogeMetBodyNsbmdAndMetNsbca.func_02019440(0, 0, 0x1000, 0);
+    mTogeMetBodyNsbmdAndMetNsbca.StartAnimation(0, 0, 0x1000, 0);
     return TRUE;
 }
 

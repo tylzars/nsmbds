@@ -76,7 +76,7 @@ s32 Koopafire::TryCreateModelsOrLocateTex() {
         return 0;
     }
     void *nsbtaFile = FindSlotFileData(gNsbtaFileIdByKind[kind]);
-    return mNsbtaAnimationObject.func_02018cf4(&mModel.mUnk_04, nsbtaFile, 0, mModel.mUnk_5c) != 0;
+    return mNsbtaAnimationObject.func_02018cf4(&mModel.mRenderObject, nsbtaFile, 0, mModel.mUnk_5c) != 0;
 }
 
 BOOL Koopafire::SetCurrentFunc(Unk02138b6cFn newFunc, s32 handlerArg) {
@@ -144,11 +144,11 @@ BOOL Koopafire::AdvanceConstantLeftVelocity(s32 handlerArg) {
         mTimer = 0xf3;
         SetEmitterIdsFromTable();
         func_ov013_02139010();
-        mNsbtaAnimationObject.func_02018c74(0, 0, 0x800, 0);
+        mNsbtaAnimationObject.StartAnimation(0, 0, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
         AdvancePosByVelocity();
-        mNsbtaAnimationObject.func_02018c54();
+        mNsbtaAnimationObject.AdvanceAnimationFrame();
         mTimer = mTimer - 1;
         if (func_ov013_02139290_inline(mTimer) != 0) {
             UnkStruct_02039208 burstPos;
@@ -173,7 +173,7 @@ BOOL Koopafire::AdvanceReduceSpeedThenCoast(s32 handlerArg) {
         mVelocity.y = (s32) (((s64) startSpeed * data_02080304[startAngleIndex * 2] + 0x800) >> 12);
         mVelocity.z = 0;
         mTimer = 0x17c;
-        mNsbtaAnimationObject.func_02018c74(0, 0, 0x800, 0);
+        mNsbtaAnimationObject.StartAnimation(0, 0, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
         if (mTimer >= 0x170) {
@@ -185,7 +185,7 @@ BOOL Koopafire::AdvanceReduceSpeedThenCoast(s32 handlerArg) {
             mSpeed -= 0x32a;
         }
         AdvancePosByVelocity();
-        mNsbtaAnimationObject.func_02018c54();
+        mNsbtaAnimationObject.AdvanceAnimationFrame();
         mTimer = mTimer - 1;
         if (func_ov013_02139290_inline(mTimer) != 0) {
             UnkStruct_02039208 burstPos;
@@ -206,7 +206,7 @@ BOOL Koopafire::AdvanceMoveLeftThenAimAtPlayer(s32 handlerArg) {
         if (((mUnk_08 >> 12) & 15) != 0) {
             mTimer = 200;
         }
-        mNsbtaAnimationObject.func_02018c74(0, 0, 0x800, 0);
+        mNsbtaAnimationObject.StartAnimation(0, 0, 0x800, 0);
         mSpeed = 0x3000;
         func_ov013_02139044();
         ClearModelAngle();
@@ -215,7 +215,7 @@ BOOL Koopafire::AdvanceMoveLeftThenAimAtPlayer(s32 handlerArg) {
     } else if (step != -1) {
         if (step == 1) {
             mPos.x = mPos.x - mSpeed;
-            mNsbtaAnimationObject.func_02018c54();
+            mNsbtaAnimationObject.AdvanceAnimationFrame();
             mTimer = mTimer - 1;
             if (((mUnk_08 >> 12) & 15) != 0) {
                 if (mTimer > 0xbc) {
@@ -251,7 +251,7 @@ BOOL Koopafire::AdvanceMoveLeftThenAimAtPlayer(s32 handlerArg) {
                 mApproachCallsRemaining = mApproachCallsRemaining - 1;
             }
             AdvancePositionByAngle();
-            mNsbtaAnimationObject.func_02018c54();
+            mNsbtaAnimationObject.AdvanceAnimationFrame();
             mTimer = mTimer - 1;
             if (func_ov013_02139290_inline(mTimer) != 0) {
                 UnkStruct_02039208 burstPos;
@@ -270,7 +270,7 @@ BOOL Koopafire::AdvanceAimAtPointsThenAtPlayer(s32 handlerArg) {
     if (step == 0) {
         mAimFrames = -1;
         mTimer = 0x10e;
-        mNsbtaAnimationObject.func_02018c74(0, 0, 0x800, 0);
+        mNsbtaAnimationObject.StartAnimation(0, 0, 0x800, 0);
         mSpeed = 0x1800;
         SetAimedEmitterIds();
         InitAimPosFromPlayerOffset();
@@ -299,7 +299,7 @@ BOOL Koopafire::AdvanceAimAtPointsThenAtPlayer(s32 handlerArg) {
                 mApproachCallsRemaining = mApproachCallsRemaining - 1;
             }
             AdvancePositionByAngle();
-            mNsbtaAnimationObject.func_02018c54();
+            mNsbtaAnimationObject.AdvanceAnimationFrame();
             mTimer = mTimer - 1;
             if (mTimer < 0xf0) {
                 mCurrentFuncStep = 2;
@@ -325,7 +325,7 @@ BOOL Koopafire::AdvanceAimAtPointsThenAtPlayer(s32 handlerArg) {
                 mApproachCallsRemaining = mApproachCallsRemaining - 1;
             }
             AdvancePositionByAngle();
-            mNsbtaAnimationObject.func_02018c54();
+            mNsbtaAnimationObject.AdvanceAnimationFrame();
             mTimer = mTimer - 1;
             if (func_ov013_02139290_inline(mTimer) != 0) {
                 UnkStruct_02039208 burstPos;

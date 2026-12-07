@@ -223,7 +223,7 @@ s32 ObjBellows::Release() {
 }
 
 void ObjBellows::func_ov059_021739a4(void *a) {
-    mObjBellowsNsbmd.mUnk_04.mPtrUser = a;
+    mObjBellowsNsbmd.mRenderObject.mPtrUser = a;
 }
 
 void func_ov059_02173900(NNSG3dRS *a) {

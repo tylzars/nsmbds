@@ -579,7 +579,7 @@ void UnkStruct_02127840::DrawSlotValues() {
         return;
     }
     s32 firstSlot = 0;
-    if (func_02020260(0) == 1) {
+    if (GetSlotCharacter(0) == 1) {
         firstSlot = 1;
     }
     s32 firstValue = func_020204c0(firstSlot);

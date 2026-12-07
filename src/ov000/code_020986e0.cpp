@@ -1425,7 +1425,7 @@ ReactiveObject::ReactiveObject() {
     mUnk_3ec = 0;
     mUnk_2c4 = 0;
     mStompSoundId = 110;
-    mContainingRectId = func_0201f000(&mPos);
+    mContainingRectId = GetContainingRectId(&mPos);
     mUnk_3ed = 0;
     mUnk_3ef = 0;
     mOwnerSlot = -1;
@@ -4008,7 +4008,7 @@ s32 ReactiveObject::func_ov000_02098998(UnkStruct_020a4820 *a, ReactiveObject *b
 
 BOOL ReactiveObject::IsObjectInRect(ReactiveObject *other, u32 rectId) {
     s32 rectangle[4];
-    func_0201eef8(rectId, rectangle);
+    FindZoneRectById(rectId, rectangle);
     s32 rectRight = rectangle[0] + rectangle[2];
     s32 rectBottom = rectangle[1] - rectangle[3];
     UnkStruct_02039208 *otherPos = &other->mPos;
@@ -4021,7 +4021,7 @@ BOOL ReactiveObject::IsObjectInRect(ReactiveObject *other, u32 rectId) {
 }
 
 void ReactiveObject::RefreshRectIdAt(UnkStruct_02039208 *position) {
-    mContainingRectId = func_0201f000(position);
+    mContainingRectId = GetContainingRectId(position);
 }
 
 void ReactiveObject::func_ov000_020988d0(u32 a) {

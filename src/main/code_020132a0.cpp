@@ -214,7 +214,7 @@ void func_020133a4(void) {
     data_0203bd28 = 0;
 }
 
-u32 func_020132a0(void) {
+u32 CreateMainLoopRequestedObject(void) {
     u16 a;
     u32 r;
 

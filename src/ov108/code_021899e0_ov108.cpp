@@ -73,7 +73,7 @@ void Crasher::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b)
 }
 
 void Crasher::func_ov108_0218ab00() {
-    mUnk_3f4.func_02019440(2, 0, 0x800, 0);
+    mUnk_3f4.StartAnimation(2, 0, 0x800, 0);
     mRotation.mUnk_06 = 0;
 }
 
@@ -196,7 +196,7 @@ BOOL Crasher::func_ov108_0218a5ec() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mUnk_3f4.func_02019440(0, 0, 0x1000, 0);
+        mUnk_3f4.StartAnimation(0, 0, 0x1000, 0);
         mVelocity.x = data_ov108_0218adac[mFacing];
         mUnk_510 = (func_ov000_0209a0e8() & 0x3f) + 0x60;
         mUnk_51e = 0;
@@ -270,7 +270,7 @@ BOOL Crasher::func_ov108_0218a278() {
         mUnk_51e = 0;
         mVelocity.x = 0;
         mVelocity.y = 0;
-        mUnk_3f4.func_02019440(1, 0, 0x800, 0);
+        mUnk_3f4.StartAnimation(1, 0, 0x800, 0);
         mUnk_514 = 0;
         mUnk_512 = 0;
     } else if (v1 != -1) {
@@ -348,7 +348,7 @@ BOOL Crasher::func_ov108_0218a150() {
         mUnk_51e = 1;
         mVelocity.x = 0;
         mVelocity.y = 0x2000;
-        mUnk_3f4.func_02019440(3, 0, 0x1000, 0);
+        mUnk_3f4.StartAnimation(3, 0, 0x1000, 0);
         mUnk_4e0.mUnk_00 = 0x200;
         mUnk_4ec.mUnk_00 = 0x201;
     } else if (v1 != -1) {
@@ -386,7 +386,7 @@ BOOL Crasher::func_ov108_02189ec0() {
         mUnk_518 = 0;
         mUnk_522 = 0x60;
         mSpeedPerCall = 0x80;
-        mUnk_3f4.func_02019440(3, 0, 0, 0);
+        mUnk_3f4.StartAnimation(3, 0, 0, 0);
     } else if (v1 == -1) {
         mUnk_4ec.mUnk_00 = 1;
         mUnk_4e0.mUnk_00 = 0;
@@ -454,7 +454,7 @@ BOOL Crasher::func_ov108_02189de0() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mUnk_3f4.func_02019440(2, 0x40000000, 0x800, 0);
+        mUnk_3f4.StartAnimation(2, 0x40000000, 0x800, 0);
         mUnk_526 = 0x40;
         mVelocity.x = 0;
         mVelocity.y = 0;

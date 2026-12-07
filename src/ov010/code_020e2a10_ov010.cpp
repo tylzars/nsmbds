@@ -213,7 +213,7 @@ BOOL Projectile::SetupAtPosition(s8 kind, UnkStruct_02039208 *pos, u8 direction,
     mPrevPos.y = pos->y;
     mPrevPos.z = pos->z;
     mDirection = direction;
-    mPosRectId = func_0201f000(&mPos);
+    mPosRectId = GetContainingRectId(&mPos);
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;

@@ -22,9 +22,9 @@ public:
     void func_020175c0(const Unk020148b4C *a, s32 b, Unk020148b4B *c, u16 d, u16 e, u16 f);
     void func_02017768();
     void func_020177c0();
-    void func_0201780c();
+    void AddCanvasSubOamEntrySet();
     void func_0201784c();
-    void func_020178c8();
+    void AddTwoCanvasSubOamEntrySets();
     void func_0201795c();
     void func_020179a0(s32 *a, u32 b, u32 c);
     void StopCycle();

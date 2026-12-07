@@ -148,9 +148,9 @@ s32 BombMenbo::DrawObject() {
     ConcatRotationsYXZ(&data_0208b6e8, b.mUnk_04, b.mUnk_06, b.mUnk_08);
     mBombMenboNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
     if (mUnk_4b8 != 0) {
-        mBombMenboNsbmdAndNsbca.mUnk_04.mFlag = mBombMenboNsbmdAndNsbca.mUnk_04.mFlag | 4;
+        mBombMenboNsbmdAndNsbca.mRenderObject.mFlag = mBombMenboNsbmdAndNsbca.mRenderObject.mFlag | 4;
     } else {
-        mBombMenboNsbmdAndNsbca.mUnk_04.mFlag = mBombMenboNsbmdAndNsbca.mUnk_04.mFlag & ~4;
+        mBombMenboNsbmdAndNsbca.mRenderObject.mFlag = mBombMenboNsbmdAndNsbca.mRenderObject.mFlag & ~4;
     }
     mBombMenboNsbmdAndNsbca.DrawWithScale(&mScale);
     mBombMenboNsbmdAndNsbca.TryGetNodePosition(1, &mUnk_4a4);
@@ -185,7 +185,7 @@ BOOL BombMenbo::func_ov035_02142944() {
     }
     s8 v3 = mCurrentFuncStep;
     if (v3 == 0) {
-        mBombMenboNsbmdAndNsbca.func_02019440(0, 0x40000000, 0x1000, 0);
+        mBombMenboNsbmdAndNsbca.StartAnimation(0, 0x40000000, 0x1000, 0);
         mBombMenboNsbmdAndNsbca.mUnk_90.mUnk_04 = 0;
         if (b > 0) {
             mVelocity.x = data_ov000_020c4ec4[mFacing] << 13;
@@ -245,7 +245,7 @@ BOOL BombMenbo::func_ov035_021427b8() {
     func_ov035_021424fc(&a, &b);
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
-        mBombMenboNsbmdAndNsbca.func_02019440(2, 0, 0x800, 0);
+        mBombMenboNsbmdAndNsbca.StartAnimation(2, 0, 0x800, 0);
         mFacing = mFacing ^ 1;
         mVelocity.x = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -278,7 +278,7 @@ BOOL BombMenbo::func_ov035_02142568() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         data_ov000_020ca294 = 1;
-        mBombMenboNsbmdAndNsbca.func_02019440(4, 0x40000000, 0x1000, 0);
+        mBombMenboNsbmdAndNsbca.StartAnimation(4, 0x40000000, 0x1000, 0);
         mBombMenboNsbmdAndNsbca.mUnk_90.mUnk_04 = 0;
         mUnk_4b6 = 0x30;
         mCurrentFuncStep = mCurrentFuncStep + 1;

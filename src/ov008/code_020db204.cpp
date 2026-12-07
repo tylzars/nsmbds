@@ -94,15 +94,15 @@ void UnkStruct_020dc13c::func_ov008_020dbdd0() {
     if (mUnk_194 != 1) {
         return;
     }
-    mUnk_168.func_02018c54();
+    mUnk_168.AdvanceAnimationFrame();
 }
 
 void UnkStruct_020dc13c::func_ov008_020dbd60(s32 b) {
-    mUnk_004.func_02019440(data_ov008_020ee7e8[mUnk_194][b], 0, 0x800, 0);
+    mUnk_004.StartAnimation(data_ov008_020ee7e8[mUnk_194][b], 0, 0x800, 0);
     if (mUnk_194 != 1) {
         return;
     }
-    mUnk_168.func_02018c74(data_ov008_020ee7e0[b], 0, 0x800, 0);
+    mUnk_168.StartAnimation(data_ov008_020ee7e0[b], 0, 0x800, 0);
 }
 
 BOOL LoadFilesAndTexPlttBase(void) {
@@ -140,7 +140,7 @@ s32 UnkStruct_020db204::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     mIsModelShown = 1;
-    mCursorModel.func_02019440(0, 0, 0x1000, 0);
+    mCursorModel.StartAnimation(0, 0, 0x1000, 0);
     Unk020daaacB v1 = *(Unk020daaacB *) &mUnk_08;
     mUnk_2a0 = v1.mUnk_00;
     mUnk_270 = data_ov008_020ee3c8[mUnk_2a0];
@@ -150,8 +150,8 @@ s32 UnkStruct_020db204::TryInitOnCreate() {
         mIsAnimationReversed = 1;
         v3 = -v3;
     }
-    mUnk_1c8.func_02019440(data_ov008_020ee3b4[mUnk_270[0]].mUnk_00, 0x40000000, v3, 0);
-    mUnk_1c8.mUnk_04.mFlag = mUnk_1c8.mUnk_04.mFlag | 4;
+    mUnk_1c8.StartAnimation(data_ov008_020ee3b4[mUnk_270[0]].mUnk_00, 0x40000000, v3, 0);
+    mUnk_1c8.mRenderObject.mFlag = mUnk_1c8.mRenderObject.mFlag | 4;
     if (mIsAnimationReversed != 0) {
         mUnk_1c8.mUnk_90.mUnk_04 = mUnk_1c8.mUnk_90.func_0201fe88() << 12;
     }
@@ -338,7 +338,7 @@ void UnkStruct_020db204::func_ov008_020db498() {
         mIsAnimationReversed = 1;
         v6 = -v6;
     }
-    mUnk_1c8.func_02019440(data_ov008_020ee3b4[mUnk_270[0]].mUnk_00, 0x40000000, v6, 0);
+    mUnk_1c8.StartAnimation(data_ov008_020ee3b4[mUnk_270[0]].mUnk_00, 0x40000000, v6, 0);
     if (mIsAnimationReversed != 0) {
         mUnk_1c8.mUnk_90.mUnk_04 = mUnk_1c8.mUnk_90.func_0201fe88() << 12;
     }

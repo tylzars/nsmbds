@@ -26,14 +26,14 @@ BOOL UnkStruct_020dc13c::TryInitModelsAndAnimations(s32 a) {
             return 0;
         }
     } else if (a == 1) {
-        if (mUnk_0ac.func_02018cf4(&mUnk_004.mUnk_04, FindSlotFileData(0x5b5), 0, mUnk_004.mUnk_5c) == 0) {
+        if (mUnk_0ac.func_02018cf4(&mUnk_004.mRenderObject, FindSlotFileData(0x5b5), 0, mUnk_004.mUnk_5c) == 0) {
             return 0;
         }
         mUnk_0ac.func_02018c3c(1);
         if (mUnk_0d8.InitModelRenderObject(FindSlotFileData(0x627), 0, 0) == 0) {
             return 0;
         }
-        if (mUnk_168.func_02018cf4(&mUnk_0d8.mUnk_04, FindSlotFileData(0x626), 0, 0) == 0) {
+        if (mUnk_168.func_02018cf4(&mUnk_0d8.mRenderObject, FindSlotFileData(0x626), 0, 0) == 0) {
             return 0;
         }
     }

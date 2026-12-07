@@ -728,7 +728,7 @@ BOOL KoopaJr::TryStartAttack() {
 BOOL KoopaJr::AdvanceIntro() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_3f4.func_02019440(0xe, 0x40000000, 0x800, 0);
+        mUnk_3f4.StartAnimation(0xe, 0x40000000, 0x800, 0);
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
@@ -768,7 +768,7 @@ BOOL KoopaJr::AdvanceIntro() {
             }
         } else if (mIntroStep == 1) {
             if (mUnk_3f4.mUnk_90.func_0201fe34() != 0) {
-                mUnk_3f4.func_02019440(0, 0, 0x800, 0);
+                mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
                 mCollider.mUnk_14.mUnk_12 = mCollider.mUnk_14.mUnk_12 | 0x80;
                 mCollider.mUnk_14.mUnk_14 = mCollider.mUnk_14.mUnk_14 | 2;
                 SetCurrentFunc(&data_ov028_021415b0);
@@ -800,7 +800,7 @@ BOOL KoopaJr::AdvanceIntro() {
 BOOL KoopaJr::AdvanceReady() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_3f4.func_02019440(0, 0, 0x800, 0);
+        mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
@@ -847,7 +847,7 @@ BOOL KoopaJr::AdvanceReady() {
 BOOL KoopaJr::AdvanceJumpThenRun() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_3f4.func_02019440(7, 0, 0x1000, 0);
+        mUnk_3f4.StartAnimation(7, 0, 0x1000, 0);
         mUnk_3f4.mUnk_90.mUnk_08 = data_ov028_02140f20[mDamageLevel];
         mVelocity.x = 0;
         mVelocity.y = 0x3000;
@@ -870,7 +870,7 @@ BOOL KoopaJr::AdvanceJumpThenRun() {
 BOOL KoopaJr::AdvanceRunAtFixedSpeed() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_3f4.func_02019440(7, 0, 0, 0);
+        mUnk_3f4.StartAnimation(7, 0, 0, 0);
         mRunTimer = ((func_ov000_0209a0e8() >> 16) & 0x7f) + 0xc0;
         mSpeedPerCall = 0x180;
     } else if (mCurrentFuncStep != -1) {
@@ -920,7 +920,7 @@ BOOL KoopaJr::AdvanceRunAtFixedSpeed() {
 BOOL KoopaJr::AdvanceRunTowardPlayer() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_3f4.func_02019440(7, 0, 0, 0);
+        mUnk_3f4.StartAnimation(7, 0, 0, 0);
         if (mKind == 0 || mKind == 3) {
             if (mScripted != 0) {
                 mSpeedPerCall = data_ov028_02140eb4[0];
@@ -1085,7 +1085,7 @@ BOOL KoopaJr::AdvanceSlowToStop() {
 BOOL KoopaJr::AdvanceJumpStart() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_3f4.func_02019440(0xf, 0x40000000, 0x800, 0);
+        mUnk_3f4.StartAnimation(0xf, 0x40000000, 0x800, 0);
         mHoldTimer = 1;
         mVelocity.y = 0;
         mVelocity.x = 0;
@@ -1108,7 +1108,7 @@ BOOL KoopaJr::AdvanceJumpStart() {
 BOOL KoopaJr::AdvanceJumpAirborne() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_3f4.func_02019440(0x10, 0x40000000, 0x800, 0);
+        mUnk_3f4.StartAnimation(0x10, 0x40000000, 0x800, 0);
         mVelocity.y = data_ov028_02140f48[mKind];
         if (mKind == 0 || mKind == 3) {
             mVelocity.x = data_ov028_02140e5c[mFacing];
@@ -1123,7 +1123,7 @@ BOOL KoopaJr::AdvanceJumpAirborne() {
         AdvanceVelocityY();
         if (mVelocity.y <= -0x2000 && mFallAnimationStarted == 0) {
             mFallAnimationStarted = 1;
-            mUnk_3f4.func_02019440(0x11, 0x40000000, 0x800, 0);
+            mUnk_3f4.StartAnimation(0x11, 0x40000000, 0x800, 0);
         }
         AdvancePositionByAngle();
         if ((func_ov000_020991f8() & 1) != 0) {
@@ -1139,7 +1139,7 @@ BOOL KoopaJr::AdvanceJumpAirborne() {
 BOOL KoopaJr::AdvanceJumpLanding() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_3f4.func_02019440(0x12, 0x40000000, 0x800, 0);
+        mUnk_3f4.StartAnimation(0x12, 0x40000000, 0x800, 0);
         mVelocity.x = 0;
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
@@ -1157,9 +1157,9 @@ BOOL KoopaJr::AdvanceProjectileBegin() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         if (mFacing != 0) {
-            mUnk_3f4.func_02019440(5, 0x40000000, 0x800, 0);
+            mUnk_3f4.StartAnimation(5, 0x40000000, 0x800, 0);
         } else {
-            mUnk_3f4.func_02019440(2, 0x40000000, 0x800, 0);
+            mUnk_3f4.StartAnimation(2, 0x40000000, 0x800, 0);
         }
         mThrowEntryActive = 0;
         mVelocity.x = 0;
@@ -1198,9 +1198,9 @@ BOOL KoopaJr::AdvanceProjectileHold() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         if (mFacing != 0) {
-            mUnk_3f4.func_02019440(6, 0, 0x800, 0);
+            mUnk_3f4.StartAnimation(6, 0, 0x800, 0);
         } else {
-            mUnk_3f4.func_02019440(3, 0, 0x800, 0);
+            mUnk_3f4.StartAnimation(3, 0, 0x800, 0);
         }
         mThrowEntryTable.SetupEntryTable(data_ov011_0212f018, 1, 1, 0x1000, 3);
         mProjectileHoldTimer = 0x40;
@@ -1230,9 +1230,9 @@ BOOL KoopaJr::AdvanceProjectileThrow() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         if (mFacing != 0) {
-            mUnk_3f4.func_02019440(4, 0x40000000, 0x800, 0);
+            mUnk_3f4.StartAnimation(4, 0x40000000, 0x800, 0);
         } else {
-            mUnk_3f4.func_02019440(1, 0x40000000, 0x800, 0);
+            mUnk_3f4.StartAnimation(1, 0x40000000, 0x800, 0);
         }
         mUnk_3f4.mUnk_90.mUnk_08 = data_ov028_02140f2c[mDamageLevel];
         mProjectileId = 0;
@@ -1262,7 +1262,7 @@ BOOL KoopaJr::AdvanceProjectileThrow() {
 BOOL KoopaJr::AdvanceGuard() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_3f4.func_02019440(0x13, 0x40000000, data_ov028_02140ee4[mDamageLevel], 0);
+        mUnk_3f4.StartAnimation(0x13, 0x40000000, data_ov028_02140ee4[mDamageLevel], 0);
         mGuardTimer = data_ov028_02140e04[mDamageLevel];
         if (mKind == 0 || mKind == 3) {
             mSpeedPerCall = data_ov028_02140f08[mDamageLevel];
@@ -1409,7 +1409,7 @@ BOOL KoopaJr::AdvanceGuardEnd() {
 
 BOOL KoopaJr::AdvanceKnockedUp() {
     if (mCurrentFuncStep == 0) {
-        mUnk_3f4.func_02019440(0xa, 0x40000000, 0x800, 0);
+        mUnk_3f4.StartAnimation(0xa, 0x40000000, 0x800, 0);
         mCollider.mUnk_14.mUnk_14 = mCollider.mUnk_14.mUnk_14 & ~0x400;
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mThrowEntryActive = 0;
@@ -1439,7 +1439,7 @@ BOOL KoopaJr::AdvanceStunned() {
         mCollider.mUnk_14.mUnk_08 = mColliderHalfWidth;
         mCollider.mUnk_14.mUnk_0c = mColliderHalfHeight;
         mStunTimer = 0x100;
-        mUnk_3f4.func_02019440(9, 0, 0x800, 0);
+        mUnk_3f4.StartAnimation(9, 0, 0x800, 0);
         mOscillationFrames = 0;
     } else if (mCurrentFuncStep == -1) {
         mRotation.mUnk_04 = 0;
@@ -1477,7 +1477,7 @@ BOOL KoopaJr::AdvanceStunned() {
 BOOL KoopaJr::AdvanceHurtAfterStomp() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_3f4.func_02019440(8, 0, 0x800, 0);
+        mUnk_3f4.StartAnimation(8, 0, 0x800, 0);
         mAnimationSpeed = 0x800;
         mPlayerReleaseTimer = 4;
         if (mKind == 0 || mKind == 3) {
@@ -1553,7 +1553,7 @@ BOOL KoopaJr::AdvanceHurtAfterStomp() {
 BOOL KoopaJr::AdvanceAnimationThenReady() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_3f4.func_02019440(0xb, 0x40000000, 0x800, 0);
+        mUnk_3f4.StartAnimation(0xb, 0x40000000, 0x800, 0);
         mVelocity.x = 0;
         mVelocity.y = 0;
         mCollider.mUnk_14.mUnk_14 = mCollider.mUnk_14.mUnk_14 | 0x400;
@@ -1600,7 +1600,7 @@ BOOL KoopaJr::AdvanceDefeatGroundContacts() {
         if (mEndStep == 0) {
             if (mSpinAngle >= 0x10000) {
                 mEndStep = 1;
-                mUnk_3f4.func_02019440(0xc, 0x40000000, 0x800, 0);
+                mUnk_3f4.StartAnimation(0xc, 0x40000000, 0x800, 0);
             }
         } else if (mEndStep == 1) {
             if ((func_ov000_020991f8() & 1) != 0) {
@@ -1695,7 +1695,7 @@ BOOL KoopaJr::AdvanceAnimationAfterSignal() {
         }
         if (mEndStep == 0) {
             if (mAttackTimer == 0) {
-                mUnk_3f4.func_02019440(0xd, 0x40000000, 0x1000, 0);
+                mUnk_3f4.StartAnimation(0xd, 0x40000000, 0x1000, 0);
                 mEndStep = 1;
                 StartSoundId(0x36, &mPos);
             }
@@ -1727,7 +1727,7 @@ BOOL KoopaJr::AdvanceRotateToFaceRight() {
     }
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_3f4.func_02019440(0, 0, 0x800, 0);
+        mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
         mVelocity.x = 0;
         mVelocity.y = 0;
         mFacing = 0;
@@ -1751,7 +1751,7 @@ BOOL KoopaJr::AdvanceExitJumpStart() {
     }
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_3f4.func_02019440(0xf, 0x40000000, 0x800, 0);
+        mUnk_3f4.StartAnimation(0xf, 0x40000000, 0x800, 0);
         mVelocity.x = 0;
         mVelocity.y = 0;
         mEdgeZoomOff = 1;
@@ -1778,7 +1778,7 @@ BOOL KoopaJr::AdvanceJumpOutOfView() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVelocity.x = 0x4000;
         mVelocity.y = 0x7000;
-        mUnk_3f4.func_02019440(0x10, 0x40000000, 0x800, 0);
+        mUnk_3f4.StartAnimation(0x10, 0x40000000, 0x800, 0);
         mFallAnimationStarted = 0;
         StartSoundId(0x195, &mPos);
         StartSoundId(0x191, &mPos);
@@ -1786,7 +1786,7 @@ BOOL KoopaJr::AdvanceJumpOutOfView() {
         AdvanceVelocityY();
         if (mVelocity.y <= -0x2000 && mFallAnimationStarted == 0) {
             mFallAnimationStarted = 1;
-            mUnk_3f4.func_02019440(0x11, 0x40000000, 0x800, 0);
+            mUnk_3f4.StartAnimation(0x11, 0x40000000, 0x800, 0);
         }
         AdvancePositionByAngle();
         v2.mUnk_00 = 0;
@@ -1824,7 +1824,7 @@ BOOL KoopaJr::AdvanceRunOffAndEnd() {
         mVelocity.x = 0;
         mVelocity.y = 0;
         mEndStep = 0;
-        mUnk_3f4.func_02019440(7, 0, 0x2000, 0);
+        mUnk_3f4.StartAnimation(7, 0, 0x2000, 0);
         mAttackTimer = 0x20;
         *mKoopaJrNsbva.mUnk_14 = 0x1000;
     } else if (mCurrentFuncStep != -1) {
@@ -1875,7 +1875,7 @@ BOOL KoopaJr::AdvanceDefeatedFlightState() {
 }
 
 void KoopaJr::SetRenderObjectUser(void *a) {
-    mUnk_3f4.mUnk_04.mPtrUser = a;
+    mUnk_3f4.mRenderObject.mPtrUser = a;
 }
 
 void WriteKoopaJrNodeRotationY(NNSG3dRS *a) {
@@ -1905,7 +1905,7 @@ s32 KoopaJr::TryCreateModelsOrLocateTex() {
         return FALSE;
     }
     void *v3 = FindSlotFileData(0x574);
-    return ((UnkStruct_02018c3c *) &mKoopaJrNsbva)->InitAnimationObject(&mUnk_3f4.mUnk_04, v3, 0, 0) != 0;
+    return ((UnkStruct_02018c3c *) &mKoopaJrNsbva)->InitAnimationObject(&mUnk_3f4.mRenderObject, v3, 0, 0) != 0;
 }
 
 s32 KoopaJr::TryInitOnCreate() {

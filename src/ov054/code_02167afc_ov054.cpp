@@ -268,7 +268,7 @@ BOOL UnkStruct_0217084c::func_ov054_02168bac() {
     s32 v1[4];
     Unk0209b040A *v2 = (Unk0209b040A *) data_0208b168[6];
     u8 *v3 = gEntryFlagTable;
-    func_0201eef8(mUnk_416, v1);
+    FindZoneRectById(mUnk_416, v1);
     s32 v4 = v1[0] + v1[2];
     s32 v5 = v1[1] - v1[3];
     for (; v2->mUnk_00 != 0xffff; v2++, v3++) {
@@ -299,7 +299,7 @@ BOOL UnkStruct_0217084c::func_ov054_02168418() {
             SlotPlayer *v8;
             UnkStruct_02039208 *v9;
             UnkStruct_02039208 *v10;
-            func_0201eef8(mUnk_415, v3);
+            FindZoneRectById(mUnk_415, v3);
             s32 v4 = v3[0] + v3[2];
             s32 v5 = v3[1] - v3[3];
             if (mUnk_419 != 0) {

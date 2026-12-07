@@ -149,7 +149,7 @@ BOOL UnkStruct_02179194::func_ov068_0217731c(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mUnk_581 = 0;
-        mMetBodyNsbmdAndMetNsbca.func_02019440(0, 0, 0x1c00, 0);
+        mMetBodyNsbmdAndMetNsbca.StartAnimation(0, 0, 0x1c00, 0);
         mVelocity.x = data_ov068_02178f7c[mFacing];
         mRotation.mUnk_06 = data_ov000_020c4ec8[mFacing];
         mVerticalAcceleration = -0x300;
@@ -211,7 +211,7 @@ BOOL UnkStruct_02179194::func_ov068_02176f04(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mUnk_581 = 1;
-        mMetBodyNsbmdAndMetNsbca.func_02019440(0, 0, 0x1c00, 0);
+        mMetBodyNsbmdAndMetNsbca.StartAnimation(0, 0, 0x1c00, 0);
         mVelocity.x = data_ov068_02178f7c[mFacing];
         mRotation.mUnk_06 = data_ov068_02178f74[mFacing];
         mVerticalTarget = 0x4000;
@@ -412,7 +412,7 @@ BOOL UnkStruct_02179194::func_ov068_02176914(s32 a) {
 BOOL UnkStruct_02179194::func_ov068_021767c0(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
-        mMetBodyNsbmdAndMetNsbca.func_02019440(0, 0, 0x1c00, 0);
+        mMetBodyNsbmdAndMetNsbca.StartAnimation(0, 0, 0x1c00, 0);
         mFacing = mFacing ^ 1;
         mVelocity.x = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;

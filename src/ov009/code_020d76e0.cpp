@@ -40,7 +40,7 @@ void func_ov009_020d7c3c(Peach *a) {
     a->mScale.y = 0x1200;
     a->mScale.z = 0x1200;
     a->mMoveSpeed = 0x800;
-    a->mPeachNsbmdAndPeachTtlNsbca.func_02019440(0, 0, 0x1000, 0);
+    a->mPeachNsbmdAndPeachTtlNsbca.StartAnimation(0, 0, 0x1000, 0);
     a->SetState(0);
 }
 
@@ -92,7 +92,7 @@ void Peach::func_ov009_020d7a68() {
     }
     mMoveSpeed = 0;
     mTargetSpeed = 0;
-    mPeachNsbmdAndPeachTtlNsbca.func_02019440(1, 0x40000000, 0x1000, 0);
+    mPeachNsbmdAndPeachTtlNsbca.StartAnimation(1, 0x40000000, 0x1000, 0);
     SetState(2);
 }
 
@@ -100,7 +100,7 @@ void Peach::func_ov009_020d7a1c() {
     if (!mPeachNsbmdAndPeachTtlNsbca.mUnk_90.func_0201fe34()) {
         return;
     }
-    mPeachNsbmdAndPeachTtlNsbca.func_02019440(2, 0, 0x1000, 0);
+    mPeachNsbmdAndPeachTtlNsbca.StartAnimation(2, 0, 0x1000, 0);
     SetState(3);
 }
 
@@ -111,7 +111,7 @@ void Peach::func_ov009_020d79b0() {
     mRotation.mUnk_04 = 0;
     mRotation.mUnk_06 = 0x4000;
     mRotation.mUnk_08 = 0;
-    mPeachNsbmdAndPeachTtlNsbca.func_02019440(4, 0x40000000, 0x1000, 0);
+    mPeachNsbmdAndPeachTtlNsbca.StartAnimation(4, 0x40000000, 0x1000, 0);
     StartSoundId(0x10c, &mPos);
     SetState(4);
 }
@@ -120,7 +120,7 @@ void Peach::func_ov009_020d7964() {
     if (!mPeachNsbmdAndPeachTtlNsbca.mUnk_90.func_0201fe34()) {
         return;
     }
-    mPeachNsbmdAndPeachTtlNsbca.func_02019440(3, 0, 0x1000, 0);
+    mPeachNsbmdAndPeachTtlNsbca.StartAnimation(3, 0, 0x1000, 0);
     SetState(5);
 }
 
@@ -131,7 +131,7 @@ void Peach::func_ov009_020d78f0() {
     mRotation.mUnk_04 = 0;
     mRotation.mUnk_06 = -0x8000;
     mRotation.mUnk_08 = 0;
-    mPeachNsbmdAndPeachTtlNsbca.func_02019440(5, 0x40000000, 0x1000, 0);
+    mPeachNsbmdAndPeachTtlNsbca.StartAnimation(5, 0x40000000, 0x1000, 0);
     StartSoundId(0x10a, &mPos);
     SetState(6);
 }
@@ -149,7 +149,7 @@ void Peach::func_ov009_020d7858() {
     mRotation.mUnk_04 = 0;
     mRotation.mUnk_06 = 0x4000;
     mRotation.mUnk_08 = 0;
-    mPeachNsbmdAndPeachTtlNsbca.func_02019440(6, 0, 0x1000, 0);
+    mPeachNsbmdAndPeachTtlNsbca.StartAnimation(6, 0, 0x1000, 0);
     mMoveSpeed = 0;
     mSpeedPerCall = 0;
     SetState(7);

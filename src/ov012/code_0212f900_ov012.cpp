@@ -299,7 +299,7 @@ s32 UnkStruct_021320d0::TryInitOnCreate() {
     mRotation.mUnk_06 = -0x4000;
     data_ov000_020ca2b4 = mPos.x + 0x2000;
     SetCurrentFunc(&data_ov012_02132508);
-    mUnk_3f4.func_02019440(0, 0, 0x800, 0);
+    mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
     mPendingReactions = 0;
     return 1;
 }

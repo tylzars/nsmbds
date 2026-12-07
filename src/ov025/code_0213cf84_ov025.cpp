@@ -365,7 +365,7 @@ BOOL Pukupuku::func_ov025_0213df5c() {
             }
             if (v5.x >= v7->x && v6.x <= v7->x && v5.y <= v7->y && v6.y >= v7->y && mUnk_d4d == 0) {
                 mUnk_d4b = 1;
-                mUnk_3f4.func_02019440(0, 0, 0x2000, 0);
+                mUnk_3f4.StartAnimation(0, 0, 0x2000, 0);
             }
             func_ov025_0213e398();
             func_ov025_0213ec24();
@@ -418,7 +418,7 @@ BOOL Pukupuku::func_ov025_0213df5c() {
                 mVelocity.y = 0;
                 mVelocity.z = 0;
                 mUnk_d4c = 0;
-                mUnk_3f4.func_02019440(0, 0, 0x800, 0);
+                mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
             }
             func_ov025_0213e670();
             mUnk_3f4.mUnk_90.func_0201feb8();
@@ -660,7 +660,7 @@ s32 Pukupuku::TryInitOnCreate() {
     mBoundsOffset.mUnk_08 = 0x10;
     mViewBoundsSize.mUnk_04 = 0x20;
     mViewBoundsSize.mUnk_08 = 0x20;
-    mUnk_3f4.func_02019440(0, 0, 0x800, 0);
+    mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
     if (mUnk_d14 == 6 || mUnk_d14 == 7 || mUnk_d14 - 3 <= 1) {
         mFacing = mUnk_08 >> 31;
     } else {

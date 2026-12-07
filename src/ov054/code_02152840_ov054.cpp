@@ -139,7 +139,7 @@ s32 UnkStruct_0216ccd8::DrawObject() {
     func_0200421c(31, data_ov054_0216cd20[data_02085a9c], 0, 0, 0, 0, 0, 0, 0, 0, 0);
     func_0200421c(29, &data_ov054_0216f054, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     OamSourceEntry *v1 = data_ov054_0216efe4;
-    if (func_02020260(0) == 1) {
+    if (GetSlotCharacter(0) == 1) {
         v1 = data_ov054_0216f01c;
     }
     s32 v2 = func_02020570(0);

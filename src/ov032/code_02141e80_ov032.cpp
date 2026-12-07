@@ -202,7 +202,7 @@ void VPakkun::RefreshNodeOffsetPositions() {
 
 BOOL VPakkun::func_ov032_021430d8(s32 a) {
     if (mCurrentFuncStep == 0) {
-        mVPakkunNsbmdAndNsbca.func_02019440(data_ov032_02143860[mUnk_596], 0x40000000, 0x1000, 0);
+        mVPakkunNsbmdAndNsbca.StartAnimation(data_ov032_02143860[mUnk_596], 0x40000000, 0x1000, 0);
         if ((mUnk_598 & 2) != 0) {
             mUnk_58c = mPos.x;
         } else {
@@ -248,7 +248,7 @@ BOOL VPakkun::func_ov032_021430d8(s32 a) {
 BOOL VPakkun::func_ov032_02142ebc(s32 a) {
     UnkStruct_020391e8 v1;
     if (mCurrentFuncStep == 0) {
-        mVPakkunNsbmdAndNsbca.func_02019440(data_ov032_02143860[mUnk_596], 0x40000000, 0x1000, 0);
+        mVPakkunNsbmdAndNsbca.StartAnimation(data_ov032_02143860[mUnk_596], 0x40000000, 0x1000, 0);
         u8 v2 = mUnk_598;
         if ((v2 & 2) != 0) {
             mVelocity.x = data_ov032_02143868[v2 & 1];
@@ -326,7 +326,7 @@ void VPakkun::func_ov032_02142dec() {
 BOOL VPakkun::func_ov032_02142bb8(s32 a) {
     if (mCurrentFuncStep == 0) {
         if (mUnk_596 == 0) {
-            mVPakkunNsbmdAndNsbca.func_02019440(0, 0, 0x1000, 0);
+            mVPakkunNsbmdAndNsbca.StartAnimation(0, 0, 0x1000, 0);
         }
         mVelocity.x = 0;
         mVelocity.y = 0;
@@ -378,7 +378,7 @@ BOOL VPakkun::func_ov032_02142bb8(s32 a) {
 BOOL VPakkun::func_ov032_02142938(s32 a) {
     UnkStruct_020391e8 v1;
     if (mCurrentFuncStep == 0) {
-        mVPakkunNsbmdAndNsbca.func_02019440(data_ov032_02143860[mUnk_596], 0x40000000, -0x1000, 0);
+        mVPakkunNsbmdAndNsbca.StartAnimation(data_ov032_02143860[mUnk_596], 0x40000000, -0x1000, 0);
         mVPakkunNsbmdAndNsbca.mUnk_90.mUnk_04 = (u16) (mVPakkunNsbmdAndNsbca.mUnk_90.func_0201fe88() - 1) << 12;
         u8 v2 = mUnk_598;
         if ((v2 & 2) != 0) {
@@ -470,7 +470,7 @@ s32 VPakkun::TryInitOnCreate() {
     mUnk_596 = mUnk_08 & 1;
     mUnk_594 = 0;
     mVPakkunNsbmdAndNsbca.SetRenderObjectCallback(WriteVPakkunNodeRotationX, 0, 6, 2);
-    mVPakkunNsbmdAndNsbca.mUnk_04.mPtrUser = this;
+    mVPakkunNsbmdAndNsbca.mRenderObject.mPtrUser = this;
     mPos.z = -0x100000;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
@@ -533,9 +533,9 @@ s32 VPakkun::DrawObject() {
     func_02044888(&data_0208b6e8, v2.mUnk_06);
     mVPakkunNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
     if (mUnk_599 != 0) {
-        mVPakkunNsbmdAndNsbca.mUnk_04.mFlag = mVPakkunNsbmdAndNsbca.mUnk_04.mFlag | 4;
+        mVPakkunNsbmdAndNsbca.mRenderObject.mFlag = mVPakkunNsbmdAndNsbca.mRenderObject.mFlag | 4;
     } else {
-        mVPakkunNsbmdAndNsbca.mUnk_04.mFlag = mVPakkunNsbmdAndNsbca.mUnk_04.mFlag & ~4;
+        mVPakkunNsbmdAndNsbca.mRenderObject.mFlag = mVPakkunNsbmdAndNsbca.mRenderObject.mFlag & ~4;
     }
     mVPakkunNsbmdAndNsbca.DrawWithScale(&mScale);
     RefreshNodeOffsetPositions();

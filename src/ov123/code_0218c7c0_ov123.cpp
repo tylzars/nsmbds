@@ -94,7 +94,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218d180() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mUnk_3f4.func_02019440(0, 0, 0x1000, 0);
+        mUnk_3f4.StartAnimation(0, 0, 0x1000, 0);
         mStep = 0;
         mUnk_50c = 0;
         mUnk_51d = 0;
@@ -109,7 +109,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218d180() {
         }
         if (mStep == 0) {
             if (mWaitTimer == 0) {
-                mUnk_3f4.func_02019440(1, 0x40000000, 0x1000, 0);
+                mUnk_3f4.StartAnimation(1, 0x40000000, 0x1000, 0);
                 mStep = 1;
             }
         } else if (mStep == 1) {
@@ -133,7 +133,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218d180() {
                 }
             }
             if (mUnk_3f4.mUnk_90.func_0201fe34() != 0 && mCreateStep == 2) {
-                mUnk_3f4.func_02019440(0, 0, 0x1000, 0);
+                mUnk_3f4.StartAnimation(0, 0, 0x1000, 0);
                 mStep = 2;
                 mUnk_50c = 0;
                 mWaitTimer = 60;
@@ -263,7 +263,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218cd00() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mUnk_3f4.func_02019440(0, 0, 0x1000, 0);
+        mUnk_3f4.StartAnimation(0, 0, 0x1000, 0);
         mStep = 0;
         mWaitTimer = 32;
         mCreateStep = 0;
@@ -275,7 +275,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218cd00() {
         }
         if (mStep == 0) {
             if (mWaitTimer == 0) {
-                mUnk_3f4.func_02019440(1, 0x40000000, 0x1000, 0);
+                mUnk_3f4.StartAnimation(1, 0x40000000, 0x1000, 0);
                 mStep = 1;
             }
         } else if (mStep == 1) {
@@ -288,7 +288,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218cd00() {
                 }
             }
             if (mUnk_3f4.mUnk_90.func_0201fe34() != 0 && mCreateStep == 1) {
-                mUnk_3f4.func_02019440(0, 0, 0x1000, 0);
+                mUnk_3f4.StartAnimation(0, 0, 0x1000, 0);
                 mStep = 2;
                 mUnk_50c = 0;
             }

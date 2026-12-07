@@ -524,8 +524,8 @@ void UnkStruct_020cd2b8::func_ov002_020cc328() {
     if ((pressedBits & 1) == 0 && (pressedBits & 8) == 0) {
         return;
     }
-    data_02085a18 = mGroupIndex;
-    data_02085a14 = mSubgroupIndex;
+    gCurrentGroup = mGroupIndex;
+    gCurrentSubgroup = mSubgroupIndex;
     data_02085a4c = mItemIndex;
     u32 i;
     if ((pressedBits & 1) != 0) {

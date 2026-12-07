@@ -322,7 +322,7 @@ public:
     virtual u8 *GetTextBuffer();
 };
 
-extern s16 data_0203c30c;
+extern s16 gRenderedTextIndex;
 
 extern u16 gRequestedObjectId;
 

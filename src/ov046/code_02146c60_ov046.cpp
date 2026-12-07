@@ -108,7 +108,7 @@ void Bakubaku::ReactToProjectile() {
     if (mUnk_5d2 != 0) {
         return;
     }
-    mUnk_3f4.func_02019440(0, 0, 0x800, 0);
+    mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
     mUnk_4bc.func_ov000_020a4658();
     ReactiveObject::ReactToProjectile();
     mScalePulseRemaining = 0x18;
@@ -255,7 +255,7 @@ BOOL Bakubaku::func_ov046_02147a18() {
         mVelocity.z = 0;
         mVelocity.x = 0;
         mVelocity.y = 0;
-        mUnk_3f4.func_02019440(0, 0, 0x800, 0);
+        mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
         mSpeedPerCall = 16;
         mUnk_5dc = 0;
     } else if (v1 != -1) {
@@ -359,7 +359,7 @@ BOOL Bakubaku::func_ov046_021476a8() {
     s32 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mUnk_3f4.func_02019440(0, 0, 0x800, 0);
+        mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
     } else if (v1 != -1) {
         func_ov046_02147884(0x1400);
         func_ov046_02147d3c();
@@ -389,7 +389,7 @@ BOOL Bakubaku::func_ov046_02147278() {
     if (v3 == 0) {
         mCurrentFuncStep = v3 + 1;
         s32 v4 = 0;
-        mUnk_3f4.func_02019440(1, 0x40000000, 0x800, v4);
+        mUnk_3f4.StartAnimation(1, 0x40000000, 0x800, v4);
         mPos.z = 0x100000;
         mUnk_5c4 = 0xc00;
         mUnk_5db = v4;
@@ -512,7 +512,7 @@ BOOL Bakubaku::func_ov046_021471dc() {
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
         mUnk_2cc = 0x5a;
-        mUnk_3f4.func_02019440(0, 0, 0x800, 0);
+        mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
     } else if (v1 != -1) {
         func_ov046_0214779c(mUnk_5c4);
         func_ov046_02147d3c();
@@ -636,9 +636,9 @@ BOOL Bakubaku::AdvanceNormalState() {
 
 void Bakubaku::func_v67() {
     if (mUnk_5b8 & 1) {
-        mUnk_3f4.mUnk_04.mFlag |= 4;
+        mUnk_3f4.mRenderObject.mFlag |= 4;
     } else {
-        mUnk_3f4.mUnk_04.mFlag &= ~4;
+        mUnk_3f4.mRenderObject.mFlag &= ~4;
     }
 }
 

@@ -381,7 +381,7 @@ BOOL SegmentChain::AdvanceSquashGrowth(s32 a) {
         if (mTimer == 0) {
             carried->TryLaunchFromCarriedState(this, mParams->mUnk_00, mTiltAngle, mParams->mUnk_04, 0, 1,
                                                mParams->mUnk_06);
-            StartSoundIdStacked(((u32 *) data_ov010_02122630)[func_02020260(mCarriedSlot)], &mPos);
+            StartSoundIdStacked(((u32 *) data_ov010_02122630)[GetSlotCharacter(mCarriedSlot)], &mPos);
             {
                 UnkStruct_02039208 tipPos(mPos.x + mTipOffset.mUnk_04, mPos.y + mTipOffset.mUnk_08, mPos.z + 0x1000);
                 s16 angleSineCosine[3];

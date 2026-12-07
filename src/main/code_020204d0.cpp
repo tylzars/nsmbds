@@ -10,7 +10,7 @@
 #include "code_0205a050.h"
 #include "code_0205a340.h"
 
-const u16 data_02026c70[2] = {0x15, 0x15};
+const u16 gSlotPlayerObjectIds[2] = {0x15, 0x15};
 
 static inline Unk020207f4A *func_020207f4_inline3(NNSG3dResMdl *m);
 
@@ -24,7 +24,7 @@ void func_020210dc(s32 a) {
     func_0204e52c(0x100);
 }
 
-s32 func_02020c64(void) {
+s32 LoadMarioMatTextureParams(void) {
     Unk020207f4A *t = 0;
     NNSG3dResMdlSet *s;
     NNSG3dResMdl *m;
@@ -110,7 +110,7 @@ s32 func_02020c64(void) {
     return 1;
 }
 
-s32 func_020207f4(void) {
+s32 LoadLuigiMatTextureParams(void) {
     NNSG3dResMdlSet *s;
     Unk020207f4A *t;
     u32 i;
@@ -161,7 +161,7 @@ s32 func_020207f4(void) {
     return 1;
 }
 
-s32 func_02020700(void) {
+s32 LoadSlotPlayerFiles(void) {
     s32 t;
     func_02009c64(0x6e2, 1);
     func_02009c64(0x6e0, 1);
@@ -172,18 +172,18 @@ s32 func_02020700(void) {
     func_02009c64(0xc52706db, 1);
     func_02009c64(0xc52006d5, 1);
     if (GetSlotCount() == 1) {
-        if (func_02020260(0) == 1) {
+        if (GetSlotCharacter(0) == 1) {
             func_02009c64(0x6e1, 1);
-            func_020207f4();
+            LoadLuigiMatTextureParams();
         } else {
             func_02009c64(0x6e4, 1);
-            func_02020c64();
+            LoadMarioMatTextureParams();
         }
     } else {
         func_02009c64(0x6e1, 1);
         func_02009c64(0x6e4, 1);
-        func_02020c64();
-        func_020207f4();
+        LoadMarioMatTextureParams();
+        LoadLuigiMatTextureParams();
     }
     LoadTwoMatTextureParams();
     LoadOneMatTextureParams();
@@ -226,8 +226,8 @@ SlotPlayer *GetCurrentSlotObject(void) {
 }
 
 void CreateSlotObject(u32 a, u32 b, u32 c, UnkStruct_02039208 *d, UnkStruct_020391f8 *e) {
-    gObjectBySlot[a] =
-        (SlotPlayer *) func_ov000_020a0b64(data_02026c70[b], (a & 15) + ((c & ~0xff) + ((b & 15) << 4)), d, e, 0, 0);
+    gObjectBySlot[a] = (SlotPlayer *) func_ov000_020a0b64(gSlotPlayerObjectIds[b],
+                                                          (a & 15) + ((c & ~0xff) + ((b & 15) << 4)), d, e, 0, 0);
 }
 
 void SetLivesRemaining(s32 slotIndex, s32 lives) {

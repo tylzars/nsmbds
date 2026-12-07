@@ -21,7 +21,7 @@ void UnkStruct_0201fe74::func_0201feb8() {
     }
 }
 
-void UnkStruct_0201fe74::func_0201fe9c(u32 a, u32 b, s32 c, u16 d) {
+void UnkStruct_0201fe74::ResetFrameCounter(u32 a, u32 b, s32 c, u16 d) {
     mUnk_00 = (a << 12) | b;
     mUnk_04 = d << 12;
     mUnk_08 = c;
@@ -149,7 +149,7 @@ BOOL func_0201fb30(s32 a) {
         for (i = 0; i < 14; i++) {
             data_0208b168[i] = (Unk0208b168 *) ((u8 *) p + p[i].mUnk_00);
             data_0208b0f8[i] = p[i].mUnk_04;
-            data_0208b130[i] = _u32_div_f(data_0208b0f8[i], data_0203c8c8[i]);
+            gTableRecordCounts[i] = _u32_div_f(data_0208b0f8[i], data_0203c8c8[i]);
         }
         return 1;
     }

@@ -216,7 +216,7 @@ BOOL Donketu::func_ov036_02142f74() {
 BOOL Donketu::func_ov036_02142e9c() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_3f4.func_02019440(0, 0, 0x800, 0);
+        mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
@@ -241,7 +241,7 @@ BOOL Donketu::func_ov036_02142c74() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mUnk_4dc = 0x90000;
-        mUnk_3f4.func_02019440(0, 0, 0x800, 0);
+        mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
         if (mUnk_3eb != 0) {
             mUnk_3f4.mUnk_90.mUnk_08 = 0x1000;
             mVelocity.x = 0;
@@ -491,7 +491,7 @@ BOOL Donketu::func_ov036_02142420() {
         mTargetVelocity.x = 0;
         mTargetVelocity.y = -0x4000;
         mTargetVelocity.z = 0;
-        mUnk_3f4.func_02019440(2, 0, 0x800, 0);
+        mUnk_3f4.StartAnimation(2, 0, 0x800, 0);
     } else if (mCurrentFuncStep != -1) {
         if (mUnk_4ec == 0 && mUnk_3eb != 0) {
             mUnk_4e8 = mUnk_4e8 - 0x80;
@@ -548,9 +548,9 @@ BOOL Donketu::func_ov036_021422c0() {
             } else {
                 if (mFacing != func_ov000_0209acd4(this, &mPos) || mSavedFuncEntry == &data_ov036_021438c8) {
                     SetCurrentFunc(&data_ov036_021438c8);
-                    mUnk_3f4.func_02019440(1, 0x40000000, 0x800, 0);
+                    mUnk_3f4.StartAnimation(1, 0x40000000, 0x800, 0);
                 } else if (func_ov000_02099250(mUnk_4dc, 0x50000) != 0) {
-                    mUnk_3f4.func_02019440(0, 0, 0x800, 0);
+                    mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
                     SetCurrentFunc(&data_ov036_021438e0);
                 } else {
                     SetCurrentFunc(&data_ov036_021438a8);

@@ -42,7 +42,7 @@ s32 ObjWakame::TryInitOnCreate() {
     mUnk_4b9 = 0xff;
     mUnk_4b8 = 0;
     mPos.z = -0x180000;
-    mUnk_3f4.func_02019440(0, 0, 0x1000, 0);
+    mUnk_3f4.StartAnimation(0, 0, 0x1000, 0);
     return TRUE;
 }
 

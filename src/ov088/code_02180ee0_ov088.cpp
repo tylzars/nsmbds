@@ -349,7 +349,7 @@ s32 WNegi::Release() {
 }
 
 void WNegi::func_ov088_02181140(void *a) {
-    mWNegiNsbmd.mUnk_04.mPtrUser = a;
+    mWNegiNsbmd.mRenderObject.mPtrUser = a;
 }
 
 void WriteWNegiNodeRotationZ(NNSG3dRS *a) {

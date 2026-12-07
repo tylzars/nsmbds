@@ -216,7 +216,7 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
     if (mWaitTimer != 0) {
         mWaitTimer--;
     } else {
-        mTHanachanNsbtp.func_02018c54();
+        mTHanachanNsbtp.AdvanceAnimationFrame();
         if (mTHanachanNsbtp.mUnk_20.func_0201fe34()) {
             mTHanachanNsbtp.func_02018c3c(0);
             mWaitTimer = 0x60;

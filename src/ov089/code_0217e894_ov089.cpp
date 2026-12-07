@@ -212,8 +212,8 @@ BOOL WCannon::func_ov089_0217f14c() {
             SlotPlayer *v1 = GetObjectBySlot(mUnk_6f3);
             if (v1->TryLaunchFromCarriedState(this, 0x4000, (s16) -mUnk_6e4, 0x6000, 1, 1, 0x3c) != 0) {
                 SetCurrentFunc(&data_ov089_0217fe60);
-                func_0201ec30(1);
-                if (func_02020260(mUnk_6f3) == 0) {
+                SetFlatItemIndexAndEntryIdFromId(1);
+                if (GetSlotCharacter(mUnk_6f3) == 0) {
                     StartSoundId(0x44, &mPos);
                 } else {
                     StartSoundId(0x140, &mPos);
@@ -245,7 +245,7 @@ BOOL WCannon::func_ov089_0217f0fc() {
 }
 
 void WCannon::func_ov089_0217f0f4(WCannon *b) {
-    mWCannonNsbmdAndNsbca.mUnk_04.mPtrUser = b;
+    mWCannonNsbmdAndNsbca.mRenderObject.mPtrUser = b;
 }
 
 void WriteNodeTransform(NNSG3dRS *a) {
@@ -285,7 +285,7 @@ s32 WCannon::TryCreateModelsOrLocateTex() {
         return FALSE;
     }
     void *v3 = FindSlotFileData(0x5fa);
-    return mWCannonNsbtp.func_02018cf4(&mWCannonNsbmdAndNsbca.mUnk_04, v3, 0, mWCannonNsbmdAndNsbca.mUnk_5c) != 0;
+    return mWCannonNsbtp.func_02018cf4(&mWCannonNsbmdAndNsbca.mRenderObject, v3, 0, mWCannonNsbmdAndNsbca.mUnk_5c) != 0;
 }
 
 void WCannon::func_ov089_0217eea0() {
@@ -343,7 +343,7 @@ s32 WCannon::TryInitOnCreate() {
     mBoundsOffset.mUnk_08 = 0x20;
     mViewBoundsSize.mUnk_04 = 0x100;
     mViewBoundsSize.mUnk_08 = 0x100;
-    mWCannonNsbmdAndNsbca.func_02019440(0, 0x40000000, 0x1000, 0);
+    mWCannonNsbmdAndNsbca.StartAnimation(0, 0x40000000, 0x1000, 0);
     SetCurrentFunc(&gWCannonDefaultFuncEntry);
     mCollider.func_ov000_020a46bc();
     return TRUE;

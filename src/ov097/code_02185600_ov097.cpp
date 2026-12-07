@@ -42,13 +42,13 @@ s32 UnkStruct_02188844::TryInitOnCreate() {
         return FALSE;
     }
     for (i = 0; i < 2; i++) {
-        if (!mUnk_a04.func_02018b98(&mUnk_a0c[i], i)) {
+        if (!mUnk_a04.TryReadImageParam(&mUnk_a0c[i], i)) {
             return FALSE;
         }
         mUnk_a0c[i] |= 0x30000;
     }
     mUnk_a0c[1] &= ~0x20000;
-    if (!mUnk_a04.func_02018b68(&mUnk_a14, 0)) {
+    if (!mUnk_a04.TryReadPaletteBase(&mUnk_a14, 0)) {
         return FALSE;
     }
     mPos.z = 0;
@@ -127,14 +127,14 @@ s32 UnkStruct_02188844::DrawObject() {
     *v4++ = v6 >> 8;
     *v4++ = v5;
     *v4++ = (v6 - 0x10000) >> 8;
-    data_0208b494 = (u16 *) data_ov097_02188c70;
-    data_0208b498 = data_ov097_02188c00;
-    data_0208b4b4.x = mScale.x;
-    data_0208b4b4.y = mScale.y;
-    data_0208b4b4.z = mScale.z;
-    data_0208b4a0 = 0x1c;
-    data_0208b49c = mUnk_a0c[1];
-    data_0208b4a4 = mUnk_a14;
+    gStripPoints = (u16 *) data_ov097_02188c70;
+    gStripTextureCoords = data_ov097_02188c00;
+    gStripScale.x = mScale.x;
+    gStripScale.y = mScale.y;
+    gStripScale.z = mScale.z;
+    gStripPointCount = 0x1c;
+    gStripTextureImageParam = mUnk_a0c[1];
+    gStripTexturePaletteBase = mUnk_a14;
     DrawTexturedStrip((Unk02021338 *) &v1);
     u32 *w3 = data_ov097_02188c00;
     s16 *w4 = data_ov097_02188c70;
@@ -182,7 +182,7 @@ s32 UnkStruct_02188844::DrawObject() {
     w4[1] = v10;
     w4[3] = v11;
     w4 += 4;
-    data_0208b49c = mUnk_a0c[0];
+    gStripTextureImageParam = mUnk_a0c[0];
     func_020211f0();
     return TRUE;
 }

@@ -292,7 +292,7 @@ s32 UnkStruct_020a1d3c::Release() {
     if ((u8) (data_02085a20 & 2)) {
         StopSeqAndClearRequest(0);
     }
-    func_02019b78();
+    NopReleaseG3d();
     ReleaseKindModelsInPool();
     u16 a = data_0203bd30;
     data_02085c24 = 1;
@@ -399,8 +399,8 @@ s32 UnkStruct_020a1d3c::AdvanceOnExecute() {
 
 void UnkStruct_020a1d3c::func_ov000_020a2c24() {
     if (data_02088f48.mUnk_00.func_02007cb0() != 0) {
-        data_02088f48.mUnk_00.mUnk_5c0[0] = func_02013b98(func_02020260(0));
-        data_02088f48.mUnk_00.mUnk_5c0[1] = func_02013b98(func_02020260(1));
+        data_02088f48.mUnk_00.mUnk_5c0[0] = func_02013b98(GetSlotCharacter(0));
+        data_02088f48.mUnk_00.mUnk_5c0[1] = func_02013b98(GetSlotCharacter(1));
         mUnk_63fc = 1;
     }
     func_ov000_020a25ac();
@@ -868,14 +868,14 @@ void UnkStruct_020a1d3c::func_ov000_020a1a1c() {
         data_ov000_020ca8c0 &= ~0x400;
         UnkStruct_02039208 v2(0x80, data_ov000_020c6ddc[GetCurrentSlotObject()->ComputeScaleLevel()].mUnk_08, 0);
         if (data_ov000_020ca8c0 & (1 << gCurrentSlot)) {
-            func_ov000_020a0b64(0x12, ComputeCreateArgument(1, func_02020260(gCurrentSlot), 0), &v2, 0, 0, 0);
+            func_ov000_020a0b64(0x12, ComputeCreateArgument(1, GetSlotCharacter(gCurrentSlot), 0), &v2, 0, 0, 0);
         }
     }
     if (data_ov000_020ca8c0 & 0x10000) {
         data_ov000_020ca8c0 &= ~0x10000;
         UnkStruct_02039208 v3(0x80, data_ov000_020c6ddc[GetCurrentSlotObject()->ComputeScaleLevel()].mUnk_09, 0);
         if (!(data_ov000_020ca8c0 & (1 << gCurrentSlot))) {
-            func_ov000_020a0b64(0x12, ComputeCreateArgument(2, func_02020260(gCurrentSlot), 0), &v3, 0, 0, 0);
+            func_ov000_020a0b64(0x12, ComputeCreateArgument(2, GetSlotCharacter(gCurrentSlot), 0), &v3, 0, 0, 0);
         }
     }
     if (data_ov000_020ca8c0 & 0x10) {

@@ -100,8 +100,10 @@ void UnkStruct_020bdc78::LoadSubScreenGraphics(s32 b) {
 
 void UnkStruct_020bdc78::func_ov000_020bd8b0() {
     static Unk020bd6b4Fn v1[1] = {&UnkStruct_020bdc78::func_ov000_020bd870};
-    static Unk020bd6b4Fn v2[10] = {&UnkStruct_020bdc78::func_ov000_020bd1c0, &UnkStruct_020bdc78::func_ov000_020bd158, &UnkStruct_020bdc78::func_ov000_020bd180, &UnkStruct_020bdc78::func_ov000_020bd130,
-                                   &UnkStruct_020bdc78::func_ov000_020bd1c0, &UnkStruct_020bdc78::func_ov000_020bd1c0, &UnkStruct_020bdc78::func_ov000_020bd1c0, &UnkStruct_020bdc78::func_ov000_020bd1c0,
+    static Unk020bd6b4Fn v2[10] = {&UnkStruct_020bdc78::func_ov000_020bd1c0, &UnkStruct_020bdc78::func_ov000_020bd158,
+                                   &UnkStruct_020bdc78::func_ov000_020bd180, &UnkStruct_020bdc78::func_ov000_020bd130,
+                                   &UnkStruct_020bdc78::func_ov000_020bd1c0, &UnkStruct_020bdc78::func_ov000_020bd1c0,
+                                   &UnkStruct_020bdc78::func_ov000_020bd1c0, &UnkStruct_020bdc78::func_ov000_020bd1c0,
                                    &UnkStruct_020bdc78::func_ov000_020bd108, &UnkStruct_020bdc78::func_ov000_020bd180};
     s32 i;
 
@@ -123,9 +125,12 @@ void UnkStruct_020bdc78::func_ov000_020bd870(s32 b) {
 }
 
 void UnkStruct_020bdc78::func_ov000_020bd6b4() {
-    static Unk020bd6b4Fn v1[11] = {&UnkStruct_020bdc78::func_ov000_020bd6a4, &UnkStruct_020bdc78::func_ov000_020bd6a4, &UnkStruct_020bdc78::func_ov000_020bd0fc, &UnkStruct_020bdc78::func_ov000_020bd0fc,
-                                   &UnkStruct_020bdc78::func_ov000_020bd0fc, &UnkStruct_020bdc78::func_ov000_020bd0fc, &UnkStruct_020bdc78::func_ov000_020bd0fc, &UnkStruct_020bdc78::func_ov000_020bd0fc,
-                                   &UnkStruct_020bdc78::func_ov000_020bd0fc, &UnkStruct_020bdc78::func_ov000_020bd6a4, &UnkStruct_020bdc78::func_ov000_020bd6a4};
+    static Unk020bd6b4Fn v1[11] = {&UnkStruct_020bdc78::func_ov000_020bd6a4, &UnkStruct_020bdc78::func_ov000_020bd6a4,
+                                   &UnkStruct_020bdc78::func_ov000_020bd0fc, &UnkStruct_020bdc78::func_ov000_020bd0fc,
+                                   &UnkStruct_020bdc78::func_ov000_020bd0fc, &UnkStruct_020bdc78::func_ov000_020bd0fc,
+                                   &UnkStruct_020bdc78::func_ov000_020bd0fc, &UnkStruct_020bdc78::func_ov000_020bd0fc,
+                                   &UnkStruct_020bdc78::func_ov000_020bd0fc, &UnkStruct_020bdc78::func_ov000_020bd6a4,
+                                   &UnkStruct_020bdc78::func_ov000_020bd6a4};
     s32 i;
 
     for (i = 0; i < func_020bd6b4_inline2(); i++) {

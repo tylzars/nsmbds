@@ -88,7 +88,7 @@ void UnkStruct_0217b728::RefreshNodeOffsetPosition() {
 BOOL UnkStruct_0217b728::func_ov081_0217a34c(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
-        mUnk_3f4.func_02019440(0, 0x40000000, 0x800, 0);
+        mUnk_3f4.StartAnimation(0, 0x40000000, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
         UnkStruct_020391e8 v2;
@@ -124,7 +124,7 @@ BOOL UnkStruct_0217b728::func_ov081_0217a1f8(s32 a) {
     if (v1 == 0) {
         mCollider.func_ov000_020a4658();
         mUnk_534.func_ov000_020a4658();
-        mUnk_3f4.func_02019440(1, 0x40000000, 0x800, 0);
+        mUnk_3f4.StartAnimation(1, 0x40000000, 0x800, 0);
         if (mUnk_5fb != 0) {
             if (mKindNumber == 99) {
                 mUnk_5fa = 1;
@@ -219,9 +219,9 @@ s32 UnkStruct_0217b728::DrawObject() {
     ConcatRotationsYXZ(&data_0208b6e8, v2.mUnk_04, v2.mUnk_06, v2.mUnk_08);
     mUnk_3f4.mUnk_60 = data_0208b6e8;
     if (mUnk_5fc != 0) {
-        mUnk_3f4.mUnk_04.mFlag = mUnk_3f4.mUnk_04.mFlag | 4;
+        mUnk_3f4.mRenderObject.mFlag = mUnk_3f4.mRenderObject.mFlag | 4;
     } else {
-        mUnk_3f4.mUnk_04.mFlag = mUnk_3f4.mUnk_04.mFlag & ~4;
+        mUnk_3f4.mRenderObject.mFlag = mUnk_3f4.mRenderObject.mFlag & ~4;
     }
     if (mUnk_2cc != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_3f4.mUnk_58, 1);

@@ -326,7 +326,7 @@ void TileMapView::LoadBg1AndBg3ScreenData() {
     v1 = (u8 *) AllocFromHeapEx(gMainHeap, 0x2000, -4);
     d = (u8 *) G2_GetBG1ScrPtr();
     e = (Unk020bc67cA *) data_0208b168[2];
-    for (i = 0; i < data_0208b130[2]; i++, e++) {
+    for (i = 0; i < gTableRecordCounts[2]; i++, e++) {
         if (e->mUnk_02 != 0xffff && e->mUnk_0c != 0xffff) {
             h = data_ov000_020c9914[(u8) e->mUnk_02];
             if (h != 0x7a5) {
@@ -342,10 +342,10 @@ void TileMapView::LoadBg1AndBg3ScreenData() {
             }
         }
     }
-    mBg3Layers[(u32) w].mUnk_04 = ((Unk0201f2e0 *) func_0201f220(func_0201f0f4(data_0208b0a0[w]->mUnk_12)))->mUnk_0c;
+    mBg3Layers[(u32) w].mUnk_04 = ((Unk0201f2e0 *) func_0201f220(func_0201f0f4(gSlotEntries[w]->mUnk_12)))->mUnk_0c;
     v2 = (u8 *) G2_GetBG3ScrPtr();
     g = (Unk020bc67cA *) data_0208b168[4];
-    for (i = 0; i < data_0208b130[4]; g++, i++) {
+    for (i = 0; i < gTableRecordCounts[4]; g++, i++) {
         z = g->mUnk_02;
         if (z != 0xffff) {
             if (g->mUnk_0c != 0xffff) {
@@ -401,7 +401,7 @@ void TileMapView::func_ov000_020bc800(u32 b) {
 }
 
 void TileMapView::func_ov000_020bc67c(s32 b) {
-    Unk0201f184 *p = (Unk0201f184 *) data_0208b0a0[b];
+    Unk0201f184 *p = (Unk0201f184 *) gSlotEntries[b];
     s32 x;
     s32 y;
 
@@ -420,7 +420,7 @@ void TileMapView::func_ov000_020bc67c(s32 b) {
             RefreshBg3ParallaxAndSwapHalves(b);
         }
     }
-    y = ((Unk0201f184 *) data_0208b0a0[b])->mUnk_06 << 12;
+    y = ((Unk0201f184 *) gSlotEntries[b])->mUnk_06 << 12;
     if (y == 0) {
         return;
     }
@@ -590,7 +590,7 @@ void TileMapView::ResetSlot(UnkStruct_02039208 *b, s32 c, BOOL d) {
         data_02085c30 = 11;
         data_02085c2c = 5;
     }
-    e = data_0208b0a0[c]->mUnk_12;
+    e = gSlotEntries[c]->mUnk_12;
     mUnk_478[c] = e;
     p = func_0201f340(FindRectById(e, 0)->mUnk_09);
     if (p->mUnk_12 != 15) {

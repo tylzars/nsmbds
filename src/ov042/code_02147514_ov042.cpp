@@ -426,7 +426,7 @@ s32 UnkStruct_02151d88::TryInitOnCreate() {
     } else {
         func_0205a2d8(mMagnumBatteryNsbmdAndNsbca.mUnk_58, 1, 128);
         func_0205a2d8(mMagnumBatteryNsbmdAndNsbca.mUnk_58, 1, 1024);
-        mMagnumBatteryNsbmdAndNsbca.func_02019440(0, 0x40000000, 0x1000, 0);
+        mMagnumBatteryNsbmdAndNsbca.StartAnimation(0, 0x40000000, 0x1000, 0);
     }
     u32 param = mUnk_08;
     u8 i = 0;

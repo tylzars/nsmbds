@@ -9,7 +9,7 @@
 #include "main/unk_types.h"
 #include "code_02055adc.h"
 
-s16 data_0203c30c = -1;
+s16 gRenderedTextIndex = -1;
 u8 gGlyphWidthTable[388] = {
     0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9,
     0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9,
@@ -28,7 +28,7 @@ u8 gGlyphWidthTable[388] = {
     0x5, 0x5, 0x5, 0x5, 0x2, 0x9, 0x9, 0x8, 0x8, 0x9, 0x8, 0x9, 0x9, 0x6, 0x6, 0x9, 0x9, 0x9, 0x9, 0x7, 0x8, 0x9, 0x9,
     0x9, 0x8, 0x8, 0x9, 0x9, 0x8, 0x8, 0x8, 0x8, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x9, 0x8,
     0x9, 0x9, 0x8, 0x9, 0x8, 0x9, 0x8, 0x8, 0x9, 0x9, 0x8, 0x8, 0x4, 0x8, 0x8, 0x9, 0x9, 0x9, 0x9, 0x9};
-const u8 data_020267c4[8] = {0xf2, 0xf4, 0xf6, 0xf8, 0xfa, 0xfc, 0xfe, 0x0};
+const u8 gCommandGlyphIndices[8] = {0xf2, 0xf4, 0xf6, 0xf8, 0xfa, 0xfc, 0xfe, 0x0};
 const u32 gGlyphMasks[2] = {0xffffffff, 0xdddddddd};
 const u16 data_020267d4[4] = {0x0, 0x14, 0x25, 0x36};
 const u16 gGlyphCodes[388] = {
@@ -97,9 +97,9 @@ void SetupTextTargetsAndClearMap(u8 *tileData, u16 blankIndex, u32 entryNibble, 
                                  u8 widthTiles, u8 lineCount) {
     SetTextTargets(tileData, blankIndex, entryNibble, screenMap, offset, widthTiles, lineCount);
     MIi_CpuClear16(gBlankTileIndex, screenMap, 0x800);
-    data_0203c30c = -1;
-    data_0208ae08 = 0;
-    data_0208ae0c = 0;
+    gRenderedTextIndex = -1;
+    gGlyphMaskSelect = 0;
+    gCommandRecordIndex = 0;
 }
 
 void SetTextTargets(u8 *tileData, u16 blankIndex, u32 entryNibble, u16 *screenMap, u16 offset, u8 widthTiles,
@@ -142,8 +142,8 @@ void ConvertTextToGlyphs(Unk02088850 *text, Unk020188d0 *out) {
     u8 width;
     s32 i;
     if (text == 0) {
-        out->mUnk_14 = 0;
-        out->mUnk_15 = 0;
+        out->mGlyphCount = 0;
+        out->mPixelWidth = 0;
         return;
     }
     count = text->mUnk_01;
@@ -161,14 +161,14 @@ void ConvertTextToGlyphs(Unk02088850 *text, Unk020188d0 *out) {
             j++;
         }
         if (j >= 0x184) {
-            out->mUnk_00[i] = GetFallbackGlyphIndex();
+            out->mGlyphIndices[i] = GetFallbackGlyphIndex();
         } else {
-            out->mUnk_00[i] = j;
+            out->mGlyphIndices[i] = j;
         }
-        width += gGlyphWidths[out->mUnk_00[i]];
+        width += gGlyphWidths[out->mGlyphIndices[i]];
     }
-    out->mUnk_14 = count;
-    out->mUnk_15 = width;
+    out->mGlyphCount = count;
+    out->mPixelWidth = width;
 }
 
 void ResetGlyphBuffers(u8 pixelOffset) {
@@ -211,19 +211,19 @@ u32 GetCommandWidth(u16 *a) {
         case 1:
             if (c == 1) {
                 Unk020188d0 d;
-                s32 k = data_0208ae0c * 30;
+                s32 k = gCommandRecordIndex * 30;
                 Unk02088850 *e = OFFSET_PTR(Unk02088850, data_02088850, k);
                 k = *((volatile u8 *) (&e->mUnk_1d));
                 if (k == 0) {
                     e = 0;
                 }
                 ConvertTextToGlyphs(e, &d);
-                return d.mUnk_15;
+                return d.mPixelWidth;
             }
             return 0;
 
         case 2: {
-            u8 f = data_020267c4[c];
+            u8 f = gCommandGlyphIndices[c];
             u8 *s = gGlyphWidths;
             return s[f] + (s + f)[1];
         }
@@ -248,7 +248,7 @@ u32 AppendLineGlyphs(u8 pixelOffset) {
                 gTextPos = position + 1;
                 return 0;
             default:
-                AppendGlyph(code, data_0208ae08);
+                AppendGlyph(code, gGlyphMaskSelect);
                 gTextPos++;
                 break;
         }
@@ -262,22 +262,22 @@ void AppendCommandGlyphs(u16 *a) {
             if (c == 1) {
                 Unk020188d0 d;
                 s32 i;
-                s32 k = data_0208ae0c * 30;
+                s32 k = gCommandRecordIndex * 30;
                 Unk02088850 *e = OFFSET_PTR(Unk02088850, data_02088850, k);
                 if ((k = *((volatile u8 *) (&e->mUnk_1d))) == 0) {
                     e = 0;
                 }
                 ConvertTextToGlyphs(e, &d);
-                for (i = 0; i < d.mUnk_14; i++) {
-                    AppendGlyph(d.mUnk_00[i], data_0208ae08);
+                for (i = 0; i < d.mGlyphCount; i++) {
+                    AppendGlyph(d.mGlyphIndices[i], gGlyphMaskSelect);
                 }
             }
             break;
 
         case 2: {
-            u8 f = data_020267c4[c];
-            AppendGlyph(f, data_0208ae08);
-            AppendGlyph((u8) (f + 1), data_0208ae08);
+            u8 f = gCommandGlyphIndices[c];
+            AppendGlyph(f, gGlyphMaskSelect);
+            AppendGlyph((u8) (f + 1), gGlyphMaskSelect);
             break;
         }
     }
@@ -327,8 +327,8 @@ void RenderTextToScreenMap(u32 textIndex, u16 tileOffset, u16 mapOffset, u32 ali
     s32 m;
     u16 n2;
     gTextPos = (u16 *) (*((u32 *) (f + textIndex * 8 + 16)) + (u32) (f + *((u32 *) (f + 4)) + 8));
-    data_0203c30c = textIndex;
-    data_0208ae08 = maskSelect;
+    gRenderedTextIndex = textIndex;
+    gGlyphMaskSelect = maskSelect;
     ClearScreenMapRows(gScreenMapAtOffset, gLineWidthTiles, gLineCount);
     do {
         u32 h;
@@ -375,18 +375,18 @@ void Unk02088850::RenderTextToTiles(u8 *tiles, s32 widthTiles, u32 alignment, u3
     u32 j;
     MIi_CpuClear32(0, tiles, widthTiles << 6);
     ConvertTextToGlyphs(this, &f);
-    if (f.mUnk_14 != 0) {
+    if (f.mGlyphCount != 0) {
         if (alignment == 1) {
-            g = (widthTiles * 8 - f.mUnk_15) >> 1;
+            g = (widthTiles * 8 - f.mPixelWidth) >> 1;
         } else {
             g = 0;
         }
         ResetGlyphBuffers(g & 7);
-        for (i = 0; i < f.mUnk_14; i++) {
-            AppendGlyph(f.mUnk_00[i], maskSelect);
+        for (i = 0; i < f.mGlyphCount; i++) {
+            AppendGlyph(f.mGlyphIndices[i], maskSelect);
         }
         h = tiles + ((g >> 3) << 5);
-        j = ((f.mUnk_15 + (g & 7) + 7) >> 3) << 5;
+        j = ((f.mPixelWidth + (g & 7) + 7) >> 3) << 5;
         MIi_CpuCopy32(gTopLineBuffer, h, j);
         h += widthTiles * 32;
         MIi_CpuCopy32(gBottomLineBuffer, h, j);
@@ -417,21 +417,21 @@ void RenderEntryTextToScreenMap(u32 entryIndex, u16 mapOffset, s32 widthTiles, u
 void Unk02088850::RenderTextToObjVram(s32 destination, s32 slot, s32 alignment, u8 maskSelect) {
     Unk020188d0 f;
     ConvertTextToGlyphs(this, &f);
-    if (f.mUnk_14 != 0) {
+    if (f.mGlyphCount != 0) {
         s32 g;
         s32 i;
         s32 j;
         u8 *p;
         if (alignment == 1) {
-            g = (0x60 - f.mUnk_15) >> 1;
+            g = (0x60 - f.mPixelWidth) >> 1;
         } else {
             g = 3;
         }
         ResetGlyphBuffers(g & 7);
         i = g >> 3;
         gBufferIndex += (u32) i << 3;
-        for (i = 0; i < f.mUnk_14; i++) {
-            AppendGlyph(f.mUnk_00[i], *(volatile u8 *) &maskSelect);
+        for (i = 0; i < f.mGlyphCount; i++) {
+            AppendGlyph(f.mGlyphIndices[i], *(volatile u8 *) &maskSelect);
         }
         if (destination != 1) {
             p = (u8 *) HW_OBJ_VRAM + (data_020267d4[slot] << 7);
@@ -455,7 +455,7 @@ void Unk02088850::RenderTextToObjVram(s32 destination, s32 slot, s32 alignment, 
 
 void *gTextData;
 u8 gLineCount;
-u8 data_0208ae08;
+u8 gGlyphMaskSelect;
 u16 gTileCursor;
 u16 *gScreenMap;
 u16 gFirstTextTileIndex;
@@ -468,7 +468,7 @@ u32 *gTopLineBuffer;
 u32 gBufferIndex;
 u32 *gBottomLineBuffer;
 u16 gMapEntryBits;
-u8 data_0208ae0c;
+u8 gCommandRecordIndex;
 u16 *gScreenMapAtOffset;
 u8 gPixelOffset;
 u16 gBlankTileIndex;

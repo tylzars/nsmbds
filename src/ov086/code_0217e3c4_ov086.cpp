@@ -97,7 +97,7 @@ s32 SandTornado::TryCreateModelsOrLocateTex() {
         return FALSE;
     }
     void *v3 = FindSlotFileData(0x5cf);
-    return mSandTornadoNsbta.func_02018cf4(&mSandTornadoNsbmdAndNsbca.mUnk_04, v3, 0,
+    return mSandTornadoNsbta.func_02018cf4(&mSandTornadoNsbmdAndNsbca.mRenderObject, v3, 0,
                                            mSandTornadoNsbmdAndNsbca.mUnk_5c) != 0;
 }
 
@@ -113,8 +113,8 @@ s32 SandTornado::TryInitOnCreate() {
     mUnk_4dc = 0;
     NNS_G3dMdlSetMdlPolygonID(mSandTornadoNsbmdAndNsbca.mUnk_58, 0, 5);
     NNS_G3dMdlSetMdlPolygonID(mSandTornadoNsbmdAndNsbca.mUnk_58, 1, 6);
-    mSandTornadoNsbmdAndNsbca.func_02019440(0, 0, 0x800, 0);
-    mSandTornadoNsbta.func_02018c74(0, 0, 0x800, 0);
+    mSandTornadoNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
+    mSandTornadoNsbta.StartAnimation(0, 0, 0x800, 0);
     mCollider.func_ov000_020a47a0(this, &data_ov086_0217eb40, 0);
     mCollider.func_ov000_020a46bc();
     return TRUE;
@@ -133,7 +133,7 @@ s32 SandTornado::DrawObject() {
 BOOL SandTornado::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault(0);
     mSandTornadoNsbmdAndNsbca.mUnk_90.func_0201feb8();
-    mSandTornadoNsbta.func_02018c54();
+    mSandTornadoNsbta.AdvanceAnimationFrame();
     RequestEndIfOutOfBounds(0);
     UnkStruct_02039208 v1;
     s32 v3 = mPos.z;

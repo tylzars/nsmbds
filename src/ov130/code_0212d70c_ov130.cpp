@@ -92,7 +92,7 @@ s32 UnkStruct_02138c98::TryInitOnCreate() {
         RenderTextToScreenMap(118, 0, 0, 1, 0);
         func_ov130_021347e4(118, 6);
     } else {
-        data_0208ae0c = GetChoiceIndex();
+        gCommandRecordIndex = GetChoiceIndex();
         RenderTextToScreenMap(125, 0, 0, 1, 0);
     }
     mUnk_6a0 = 0;
@@ -379,7 +379,7 @@ void UnkStruct_0212da50::SaveScreenState() {
     data_0208b590 = 24;
     func_02023b80(256, 0);
     func_02023b30(256, 0);
-    mUnk_210 = data_0203c30c;
+    mUnk_210 = gRenderedTextIndex;
 }
 
 s32 UnkStruct_0212da50::TryRestoreScreenState(s32 a) {

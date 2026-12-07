@@ -43,7 +43,7 @@ void UnkStruct_0217b4d4::AdvanceCurrentFuncOrDefault() {
 
 BOOL UnkStruct_0217b4d4::func_ov078_0217b060(ReactiveObject *a) {
     s32 v1[4];
-    func_0201eef8(mUnk_423, v1);
+    FindZoneRectById(mUnk_423, v1);
     s32 v2 = v1[0] + v1[2];
     s32 v3 = v1[1] - v1[3];
     UnkStruct_02039208 *v4 = &a->mPos;

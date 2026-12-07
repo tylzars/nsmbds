@@ -88,8 +88,8 @@ extern s32 gFlagTimers[64];
 extern s32 data_02085a84;
 extern s32 data_02085a94;
 extern u8 data_0208b08c[4];
-extern u8 data_0208b094[];
-extern Unk0201e1d4C *data_0208b0a0[];
+extern u8 gSlotEntryIds[];
+extern Unk0201e1d4C *gSlotEntries[];
 extern UnkStruct_020391e8 data_0208b0b4[];
 extern Unk0201e1d4C data_0208b0cc[];
 
@@ -98,7 +98,7 @@ s32 func_ov000_020b05ac(s32 a);
 }
 
 Unk0201f184 *FindRectById(u32 a, s32 *b);
-u8 func_0201f000(UnkStruct_02039208 *a);
+u8 GetContainingRectId(UnkStruct_02039208 *a);
 UnkStruct_02039208 func_0201e64c(u32 a, s32 b);
 
 void func_0201dc04(void);
@@ -117,7 +117,7 @@ void func_0201e1d4(s32 a, s32 b, s32 c, u8 d, s32 e, u8 f);
 void SetSlotEntryById(s32 a, s32 b);
 s32 GetEntryIndexById(s32 a);
 s32 GetEntryCount(void);
-Unk0201e1d4C *func_0201e400(s32 a);
+Unk0201e1d4C *GetEntryById(s32 a);
 Unk0201e1d4C *GetEntries(void);
 s32 func_0201e460(s32 a);
 u8 func_0201e4a8(s32 a);

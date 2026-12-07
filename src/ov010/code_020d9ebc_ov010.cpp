@@ -274,7 +274,7 @@ BOOL RotatingPlatform::AdvanceMotion() {
 }
 
 void RotatingPlatform::SetCallbackUser(void *user) {
-    mUnk_3f4.mUnk_04.mPtrUser = user;
+    mUnk_3f4.mRenderObject.mPtrUser = user;
 }
 
 void WriteNodeTranslation(NNSG3dRS *renderState) {

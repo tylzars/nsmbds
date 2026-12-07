@@ -4113,8 +4113,8 @@ void TileMapView::RefreshLineScrollBuffers(s32 b) {
         }
     }
     c = 0;
-    if (data_02085a18 == 7) {
-        if (data_02085a14 == 0 || data_02085a14 == 5) {
+    if (gCurrentGroup == 7) {
+        if (gCurrentSubgroup == 0 || gCurrentSubgroup == 5) {
             if (data_02085a3c == 1) {
                 c++;
             }
@@ -5425,7 +5425,7 @@ void TileMapView::ResetBg1Layer(s32 b) {
     s32 f;
     u16 e;
     u32 d;
-    d = func_0201f13c(data_0208b0a0[b]->mUnk_12);
+    d = func_0201f13c(gSlotEntries[b]->mUnk_12);
     e = func_0201f2e0(d)->mUnk_02;
     f = func_0201f2e0(d)->mUnk_0e;
     if (f & 0x8000) {
@@ -5480,7 +5480,7 @@ void TileMapView::ResetSlotScreen(s32 b) {
     u16 i;
     u16 j;
     s32 z = 0;
-    d = func_0201f280(func_0201f118(data_0208b0a0[b]->mUnk_12))->mUnk_02;
+    d = func_0201f280(func_0201f118(gSlotEntries[b]->mUnk_12))->mUnk_02;
     mUnk_494[b].mUnk_00 = d;
     f = (data_ov000_020caf18[b].mUnk_08 >> 12) - 0x80;
     if (d == 0xff00) {
@@ -5527,7 +5527,7 @@ void TileMapView::ResetBg3Layer(s32 b) {
     s32 f;
     u16 e;
     u32 d;
-    d = func_0201f0f4(data_0208b0a0[b]->mUnk_12);
+    d = func_0201f0f4(gSlotEntries[b]->mUnk_12);
     e = func_0201f220(d)->mUnk_02;
     f = ((Unk020adc74C *) func_0201f220(d))->mUnk_0e;
     if (f & 0x8000) {

@@ -23,7 +23,7 @@ struct Unk020207f4B {
     /* 1c */ u16 mUnk_1c;
 };
 
-extern const u16 data_02026c70[2];
+extern const u16 gSlotPlayerObjectIds[2];
 extern u8 data_ov052_0215c89c;
 
 void func_020204d0(s32 a, s32 b);
@@ -34,8 +34,8 @@ void SetLivesRemaining(s32 a, s32 b);
 void CreateSlotObject(u32 a, u32 b, u32 c, UnkStruct_02039208 *d, UnkStruct_020391f8 *e);
 SlotPlayer *GetCurrentSlotObject(void);
 void ResetAllSlots(void);
-s32 func_02020700(void);
-s32 func_020207f4(void);
-s32 func_02020c64(void);
+s32 LoadSlotPlayerFiles(void);
+s32 LoadLuigiMatTextureParams(void);
+s32 LoadMarioMatTextureParams(void);
 void func_020210dc(s32 a);
 SlotPlayer *GetObjectBySlot(u32 a);

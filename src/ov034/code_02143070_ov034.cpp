@@ -234,7 +234,7 @@ BOOL Battan::func_ov034_0214467c(const Unk0216c014 *a) {
 BOOL Battan::func_ov034_021444b0() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_3f4.func_02019440(3, 0, 0x800, 0);
+        mUnk_3f4.StartAnimation(3, 0, 0x800, 0);
         mVelocity.x = data_ov034_02144fa8[mFacing];
         mVelocity.y = 0;
         mVelocity.z = 0;
@@ -344,7 +344,7 @@ BOOL Battan::func_ov034_021441b0() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVelocity.x = 0;
         mVelocity.y = 0x3000;
-        mUnk_3f4.func_02019440(1, 0x40000000, 0x800, 0);
+        mUnk_3f4.StartAnimation(1, 0x40000000, 0x800, 0);
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -446,7 +446,7 @@ BOOL Battan::func_ov034_02143f0c() {
 BOOL Battan::func_ov034_02143db0() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_3f4.func_02019440(2, 0x40000000, 0x800, 0);
+        mUnk_3f4.StartAnimation(2, 0x40000000, 0x800, 0);
         mUnk_506 = 0;
     } else if (mCurrentFuncStep != -1) {
         if (mUnk_506 != 0) {
@@ -483,7 +483,7 @@ BOOL Battan::func_ov034_02143db0() {
 BOOL Battan::func_ov034_02143d08() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_3f4.func_02019440(0, 0x40000000, 0x800, 0);
+        mUnk_3f4.StartAnimation(0, 0x40000000, 0x800, 0);
         *OFFSET_PTR(u8, this, 0x1c6) |= 1;
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
@@ -503,7 +503,7 @@ BOOL Battan::func_ov034_02143c40() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVelocity.x = 0;
         mVelocity.y = 0x3000;
-        mUnk_3f4.func_02019440(1, 0x40000000, 0x800, 0);
+        mUnk_3f4.StartAnimation(1, 0x40000000, 0x800, 0);
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -600,7 +600,7 @@ BOOL Battan::func_ov034_021438b4() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mRotation.mUnk_06 = 0;
-        mUnk_3f4.func_02019440(2, 0x40000000, 0x800, 0);
+        mUnk_3f4.StartAnimation(2, 0x40000000, 0x800, 0);
         *OFFSET_PTR(u8, this, 0x1c6) |= 1;
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();

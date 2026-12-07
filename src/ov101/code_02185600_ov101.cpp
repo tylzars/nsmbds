@@ -61,7 +61,7 @@ s32 UnkStruct_02185cd8::TryCreateModelsOrLocateTex() {
     if (mUnk_3f4.InitModelRenderObject(FindSlotFileData(0x4e2), 0, 0) == 0) {
         return FALSE;
     }
-    if (mUnk_514.func_02018cf4(&mUnk_3f4.mUnk_04, FindSlotFileData(0x4e4), 0, 0) == 0) {
+    if (mUnk_514.func_02018cf4(&mUnk_3f4.mRenderObject, FindSlotFileData(0x4e4), 0, 0) == 0) {
         return FALSE;
     }
     return mUnk_484.InitModelRenderObject(FindSlotFileData(0x502), 0, 0) != 0;
@@ -154,7 +154,7 @@ BOOL UnkStruct_02185cd8::func_ov101_02185600(s32 a) {
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
     } else if (v1 != -1) {
-        mUnk_514.func_02018c54();
+        mUnk_514.AdvanceAnimationFrame();
         StartSoundIdUnlessRunning(0x87, &mPos);
     }
     return TRUE;

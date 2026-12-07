@@ -57,7 +57,7 @@ s32 UnkStruct_020d52d0::TryInitOnCreate() {
 }
 
 void func_ov009_020d58ac(UnkStruct_020d52d0 *a) {
-    a->mKoopajrDemoNsbmdAndKoopajrTtlNsbca.func_02019440(2, 0, 0x800, 0);
+    a->mKoopajrDemoNsbmdAndKoopajrTtlNsbca.StartAnimation(2, 0, 0x800, 0);
     a->mPos.x = -0x40000;
     a->mPos.y = -0xa0000;
     a->mPos.z = 0;
@@ -113,7 +113,7 @@ void UnkStruct_020d52d0::func_ov009_020d570c() {
         return;
     }
     mPos.x = 0x40000;
-    mKoopajrDemoNsbmdAndKoopajrTtlNsbca.func_02019440(0, 0x40000000, 0x1000, 0);
+    mKoopajrDemoNsbmdAndKoopajrTtlNsbca.StartAnimation(0, 0x40000000, 0x1000, 0);
     SetState(1);
     mFrameTableIndex = 0;
 }
@@ -131,7 +131,7 @@ void UnkStruct_020d52d0::func_ov009_020d5634() {
         return;
     }
     func_ov009_020d8cf4(mCreator->mUnk_030, this, 2);
-    mKoopajrDemoNsbmdAndKoopajrTtlNsbca.func_02019440(1, 0x40000000, 0x1000, 0);
+    mKoopajrDemoNsbmdAndKoopajrTtlNsbca.StartAnimation(1, 0x40000000, 0x1000, 0);
     SetState(2);
     mCreator->SetState(7);
     mFrameTableIndex = 0;
@@ -173,7 +173,7 @@ void UnkStruct_020d52d0::func_ov009_020d5504() {
     mRotation.mUnk_04 = 0;
     mRotation.mUnk_06 = 0x4000;
     mRotation.mUnk_08 = 0;
-    mKoopajrDemoNsbmdAndKoopajrTtlNsbca.func_02019440(2, 0, 0x1000, 0);
+    mKoopajrDemoNsbmdAndKoopajrTtlNsbca.StartAnimation(2, 0, 0x1000, 0);
     SetState(5);
 }
 

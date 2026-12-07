@@ -89,7 +89,7 @@ BOOL UnkStruct_02170528::TryInitModelAndAnimationByKind(s32 a) {
     if (mUnk_04.TryInitModelAndAnm(v2, v3, 0, 0, 0) == 0) {
         return 0;
     }
-    mUnk_04.func_02019440(mUnk_e4, 0x40000000, 0x1000, 0);
+    mUnk_04.StartAnimation(mUnk_e4, 0x40000000, 0x1000, 0);
     mUnk_e0 = 0;
     return 1;
 }
@@ -106,7 +106,7 @@ BOOL UnkStruct_02170528::func_ov054_02166bf0() {
     s32 v1 = mUnk_ac->mUnk_00;
     if (mUnk_e4 != v1) {
         mUnk_e4 = v1;
-        mUnk_04.func_02019440(mUnk_e4, 0x40000000, 0x1000, 0);
+        mUnk_04.StartAnimation(mUnk_e4, 0x40000000, 0x1000, 0);
         return 0;
     }
     if (mUnk_04.mUnk_90.func_0201fd1c(0) != 0 && mUnk_dc != 3) {
@@ -123,7 +123,7 @@ BOOL UnkStruct_02170528::func_ov054_02166b2c() {
     s32 v1 = mUnk_ac->mUnk_04;
     if (mUnk_e4 != v1) {
         mUnk_e4 = v1;
-        mUnk_04.func_02019440(mUnk_e4, 0x40000000, 0x1000, 0);
+        mUnk_04.StartAnimation(mUnk_e4, 0x40000000, 0x1000, 0);
         mUnk_e0 = 0;
         return 0;
     }

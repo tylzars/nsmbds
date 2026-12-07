@@ -181,7 +181,7 @@ void UnkStruct_ov056_021726c0::func_ov056_021736b4() {
 BOOL UnkStruct_ov056_021726c0::func_ov056_0217336c() {
     s8 v6 = mCurrentFuncStep;
     if (v6 == 0) {
-        mUnk_3f4.func_02019440(0, 0, 0x1000, 0);
+        mUnk_3f4.StartAnimation(0, 0, 0x1000, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mUnk_5aa = 0;
         mUnk_5a6 = 0;
@@ -266,7 +266,7 @@ BOOL UnkStruct_ov056_021726c0::func_ov056_0217336c() {
 BOOL UnkStruct_ov056_021726c0::func_ov056_021730c0() {
     s8 v6 = mCurrentFuncStep;
     if (v6 == 0) {
-        mUnk_3f4.func_02019440(0, 0, 0x1000, 0);
+        mUnk_3f4.StartAnimation(0, 0, 0x1000, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mUnk_590 = 0;
         mUnk_592 = 0;
@@ -372,7 +372,7 @@ void UnkStruct_ov056_021726c0::func_ov056_02173000(s32 a) {
 BOOL UnkStruct_ov056_021726c0::func_ov056_02172e18() {
     s8 v4 = mCurrentFuncStep;
     if (v4 == 0) {
-        mUnk_3f4.func_02019440(0, 0, 0x1000, 0);
+        mUnk_3f4.StartAnimation(0, 0, 0x1000, 0);
         mUnk_590 = (func_ov000_0209a0e8() >> 16) & 3;
         mUnk_588 = 0;
         mUnk_5aa = 0;
@@ -413,7 +413,7 @@ BOOL UnkStruct_ov056_021726c0::func_ov056_02172e18() {
 }
 
 void UnkStruct_ov056_021726c0::func_ov056_02172e10(void *a) {
-    mUnk_3f4.mUnk_04.mPtrUser = a;
+    mUnk_3f4.mRenderObject.mPtrUser = a;
 }
 
 void AllKindsWriteNodeRotationY(NNSG3dRS *a) {

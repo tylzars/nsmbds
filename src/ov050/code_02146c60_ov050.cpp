@@ -593,7 +593,7 @@ s32 UnkStruct_021483c4::TryInitOnCreate() {
     mUnk_49c = 0;
     mUnk_4a8 = data_ov000_020cae1c[0];
     mUnk_4ac = mUnk_4a8 + 0x100000;
-    mPukupukuNsbmdAndNsbca.func_02019440(0, 0, 0x800, 0);
+    mPukupukuNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
     SetCurrentFunc(func_ov050_02146c60_inline14(), 0);
     return 1;
 }

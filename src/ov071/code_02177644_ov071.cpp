@@ -92,7 +92,7 @@ s32 Finger::DrawObject() {
 
 BOOL Finger::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault(0);
-    mFingerNsbmdAndNsbca.func_02019138();
+    mFingerNsbmdAndNsbca.AdvanceAnimationBlend();
     RequestEndIfOutOfBounds(2);
     return 1;
 }
@@ -133,12 +133,12 @@ BOOL Finger::func_ov071_02177644(s32 a) {
                 s16 r = func_02043b6c(-v2.mUnk_08, -v2.mUnk_04) - 0x4000;
                 ApproachTargetAngleByDivisor(&mRotation.mUnk_06, r, 16, 0x2000, 0x100);
                 if (data_ov000_020ca874 != 0 && (v2.mUnk_04 < 0 ? -v2.mUnk_04 : v2.mUnk_04) < 0x20000) {
-                    if (mFingerNsbmdAndNsbca.mUnk_b0 != 0) {
-                        mFingerNsbmdAndNsbca.func_02018fb8(0, 10, 0, 0x1000, 0);
+                    if (mFingerNsbmdAndNsbca.mAnimationIndex != 0) {
+                        mFingerNsbmdAndNsbca.StartAnimationBlend(0, 10, 0, 0x1000, 0);
                     }
                 } else {
-                    if (mFingerNsbmdAndNsbca.mUnk_b0 != 1) {
-                        mFingerNsbmdAndNsbca.func_02018fb8(1, 10, 0, 0x1000, 0);
+                    if (mFingerNsbmdAndNsbca.mAnimationIndex != 1) {
+                        mFingerNsbmdAndNsbca.StartAnimationBlend(1, 10, 0, 0x1000, 0);
                     }
                 }
                 break;

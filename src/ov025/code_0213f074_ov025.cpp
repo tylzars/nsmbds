@@ -92,7 +92,7 @@ void Gesso::AdvanceCurrentFunc(s32 a) {
 
 BOOL Gesso::func_ov025_02140728(s32 a) {
     if (mCurrentFuncStep == 0) {
-        mUnk_3f4[0].func_02019440(1, 0x40000000, 0x800, 0);
+        mUnk_3f4[0].StartAnimation(1, 0x40000000, 0x800, 0);
         mScale.x = 0;
         mScale.y = 0;
         mScale.z = 0;
@@ -129,7 +129,7 @@ BOOL Gesso::func_ov025_02140728(s32 a) {
 BOOL Gesso::func_ov025_021404c0(s32 a) {
     UnkStruct_02039208 v1;
     if (mCurrentFuncStep == 0) {
-        mUnk_3f4[0].func_02019440(1, 0x40000000, 0x800, 0);
+        mUnk_3f4[0].StartAnimation(1, 0x40000000, 0x800, 0);
         mTargetVelocity.x = 0;
         mTargetVelocity.y = -0x800;
         mTargetVelocity.z = 0;
@@ -147,7 +147,7 @@ BOOL Gesso::func_ov025_021404c0(s32 a) {
         AdvancePosByVelocity();
         if (mUnk_1d0.func_01fff93c(0) != 0) {
             if (mUnk_1050 == 0) {
-                mUnk_3f4[0].func_02019440(2, 0x40000000, 0x800, 0);
+                mUnk_3f4[0].StartAnimation(2, 0x40000000, 0x800, 0);
             }
         }
         mUnk_1050 = mUnk_1d0.mContactFlags & 0x1f40;
@@ -193,7 +193,7 @@ static inline BOOL func_0213f5fc_inline(s32 a, s32 b) {
 BOOL Gesso::func_ov025_021402fc(s32 a) {
     if (mCurrentFuncStep == 0) {
         mUnk_1055 = mUnk_1055 + 1;
-        mUnk_3f4[0].func_02019440(0, 0x40000000, 0x800, 0);
+        mUnk_3f4[0].StartAnimation(0, 0x40000000, 0x800, 0);
         u32 v1;
         SlotPlayer *v2 = FindNearestSlotObject(&v1, 0);
         if ((mUnk_08 & 1) != 0) {
@@ -371,7 +371,7 @@ void Gesso::func_ov025_0213fcd0() {
         a = mUnk_fc0[i].y - mUnk_fc0[0].y;
         mUnk_760[i].mUnk_14.mUnk_00 = mUnk_fc0[i].x - mUnk_fc0[0].x;
         mUnk_760[i].mUnk_14.mUnk_04 = a;
-        mUnk_3f4[i].func_02019440(mUnk_1024[i], 0x40000000, 0x800, 0);
+        mUnk_3f4[i].StartAnimation(mUnk_1024[i], 0x40000000, 0x800, 0);
         mUnk_3f4[i].mUnk_90.mUnk_04 = mUnk_1010[i];
     }
 }

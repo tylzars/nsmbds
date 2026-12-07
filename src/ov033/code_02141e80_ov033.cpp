@@ -140,10 +140,11 @@ s32 UnkStruct_021446e4::TryCreateModelsOrLocateTex() {
             return FALSE;
         }
         void *v6 = FindSlotFileData(data_ov033_02144554[i]);
-        if (((UnkStruct_02018c3c *) &mUnk_12cc[i])->InitAnimationObject(&q->mUnk_04, v6, 0, mUnk_f84[i].mUnk_5c) == 0) {
+        if (((UnkStruct_02018c3c *) &mUnk_12cc[i])
+                ->InitAnimationObject(&q->mRenderObject, v6, 0, mUnk_f84[i].mUnk_5c) == 0) {
             return FALSE;
         }
-        mUnk_f84[i].func_02019440(0, 0, 0x800, 0);
+        mUnk_f84[i].StartAnimation(0, 0, 0x800, 0);
         *mUnk_12cc[i].mUnk_14 = 0;
     }
     return TRUE;
@@ -176,7 +177,7 @@ void UnkStruct_021446e4::AdvanceCurrentFunc() {
 BOOL UnkStruct_021446e4::func_ov033_02143f4c() {
     if (mCurrentFuncStep == 0) {
         if (mUnk_402 != 0) {
-            mUnk_f84[0].func_02019440(2, 0, 0x800, 0);
+            mUnk_f84[0].StartAnimation(2, 0, 0x800, 0);
         }
         mRotation.mUnk_06 = data_ov033_021444fc[mFacing];
         mVelocity.x = data_ov033_02144500[mUnk_402][mFacing];
@@ -230,7 +231,7 @@ BOOL UnkStruct_021446e4::func_ov033_02143f4c() {
 
 BOOL UnkStruct_021446e4::func_ov033_02143db0() {
     if (mCurrentFuncStep == 0) {
-        mUnk_f84[0].func_02019440(1, 0, 0x800, 0);
+        mUnk_f84[0].StartAnimation(1, 0, 0x800, 0);
         CreateEmitterAt(0xae, &mPos);
         u32 v1 = mUnk_08 & 1;
         mUnk_3fe = mUnk_17c0[0];
@@ -307,7 +308,7 @@ BOOL UnkStruct_021446e4::func_ov033_02143ca4() {
 
 BOOL UnkStruct_021446e4::func_ov033_02143ad0() {
     if (mCurrentFuncStep == 0) {
-        mUnk_f84[0].func_02019440(1, 0, 0x800, 0);
+        mUnk_f84[0].StartAnimation(1, 0, 0x800, 0);
         CreateEmitterAt(0xae, &mPos);
         mUnk_3ff = 0;
         mVelocity.x = 0;
@@ -509,7 +510,7 @@ void UnkStruct_021446e4::func_ov033_021433c4() {
     for (s32 i = 1, v2 = 3; i < 5; v2 += 3, i++) {
         u32 v3 = mUnk_3fc - v2 & 15;
         if (mUnk_1780[v3] != mUnk_f84[i].mUnk_a4) {
-            mUnk_f84[i].func_02019440(mUnk_1780[v3], 0, 0x1000, 0);
+            mUnk_f84[i].StartAnimation(mUnk_1780[v3], 0, 0x1000, 0);
         }
         mUnk_f84[i].mUnk_90.mUnk_04 = mUnk_1740[v3];
     }

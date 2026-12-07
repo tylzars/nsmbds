@@ -71,7 +71,7 @@ void Basabasa::ReactToStomp() {
 
 BOOL Basabasa::func_ov027_0213c814() {
     if (mCurrentFuncStep == 0) {
-        mUnk_3f4[mUnk_54e].func_02019440(0, 0, 0x800, 0);
+        mUnk_3f4[mUnk_54e].StartAnimation(0, 0, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         s32 v1;
@@ -135,7 +135,7 @@ BOOL Basabasa::func_ov027_0213c5a0() {
     SlotPlayer *v1 = GetObjectBySlot(mUnk_54f);
     if (mCurrentFuncStep == 0) {
         mUnk_54e = 1;
-        mUnk_3f4[mUnk_54e].func_02019440(0, 0, 0xc00, 0);
+        mUnk_3f4[mUnk_54e].StartAnimation(0, 0, 0xc00, 0);
         mTargetVelocity.x = data_ov027_0213cc84[mFacing];
         mVelocity.y = -0x2000;
         mVerticalTarget = 0;
@@ -169,7 +169,7 @@ BOOL Basabasa::func_ov027_0213c5a0() {
 
 BOOL Basabasa::func_ov027_0213c4fc() {
     if (mCurrentFuncStep == 0) {
-        mUnk_3f4[mUnk_54e].func_02019440(0, 0, 0x1000, 0);
+        mUnk_3f4[mUnk_54e].StartAnimation(0, 0, 0x1000, 0);
         mVerticalTarget = 0x1000;
         mVerticalAcceleration = -0x40;
         mCurrentFuncStep = mCurrentFuncStep + 1;

@@ -541,7 +541,7 @@ void UnkStruct_020d0be4::ResetMotionAndSetHandlerFuncByKind() {
     } else if (v1 == 4) {
         SetHandlerFunc(func_ov010_02124320_inline());
         mUnk_59e = 2;
-        mModelAndAnimation.func_02019440(1, 0, 0x1000, 0);
+        mModelAndAnimation.StartAnimation(1, 0, 0x1000, 0);
     } else {
         SetHandlerFunc(func_ov010_02124318_inline());
     }
@@ -639,7 +639,7 @@ void UnkStruct_020d0be4::func_ov010_020d410c() {
         } else if (v3 == 4) {
             SetHandlerFunc(func_ov010_021242f0_inline());
             mUnk_59e = 2;
-            mModelAndAnimation.func_02019440(1, 0, 0x1000, 0);
+            mModelAndAnimation.StartAnimation(1, 0, 0x1000, 0);
             mCollider.func_ov000_020a46bc();
         } else {
             SetHandlerFunc(func_ov010_021242f8_inline());
@@ -942,7 +942,7 @@ BOOL UnkStruct_020d0be4::func_ov010_020d361c() {
         this->func_ov000_0209c820(-0x300);
         mUnk_59e = 0;
         mHandlerFuncStep++;
-        mModelAndAnimation.func_02019440(0, 0x40000000, 0x1000, 0);
+        mModelAndAnimation.StartAnimation(0, 0x40000000, 0x1000, 0);
     } else {
         if (mUnk_59e == 0) {
             if (((mModelAndAnimation.mUnk_90.mUnk_04 + 0x1000) & -0x1000) == 0x46000) {
@@ -953,7 +953,7 @@ BOOL UnkStruct_020d0be4::func_ov010_020d361c() {
                 mModelVisible = 0;
                 mUnk_59e = 1;
                 mTimer = 20;
-                mModelAndAnimation.func_02019440(1, 0, 0x1000, 0);
+                mModelAndAnimation.StartAnimation(1, 0, 0x1000, 0);
                 mCollider.func_ov000_020a46bc();
             }
         } else if (mUnk_59e == 1) {
@@ -1807,7 +1807,7 @@ BOOL UnkStruct_020d0be4::TryInitOnCreate() {
             mUnk_5c2 = 1;
         }
         if (v6 != 0) {
-            mModelAndAnimation.func_02019440(1, 0, 0x1000, 0);
+            mModelAndAnimation.StartAnimation(1, 0, 0x1000, 0);
             mPos.y = -0x20000 - data_ov000_020cad94[mSlotIndex];
             SetHandlerFunc(func_ov010_021242a0_inline());
             mModelVisible = 0;

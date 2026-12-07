@@ -97,7 +97,7 @@ void UnkStruct_0217babc::AdvanceCurrentFunc() {
 BOOL UnkStruct_0217babc::func_ov082_0217b5fc() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
-        mUnk_3f4.func_02019440(0, 0, 0x800, 0);
+        mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
         mUnk_57c.x = 0x400;
         mUnk_57c.y = 0x400;
         mUnk_57c.z = 0x400;
@@ -126,7 +126,7 @@ BOOL UnkStruct_0217babc::func_ov082_0217b5fc() {
 BOOL UnkStruct_0217babc::func_ov082_0217b500() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
-        mUnk_3f4.func_02019440(0, 0, 0x800, 0);
+        mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
         mFacing = mFacing ^ 1;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
@@ -148,7 +148,7 @@ BOOL UnkStruct_0217babc::func_ov082_0217b500() {
 BOOL UnkStruct_0217babc::func_ov082_0217b38c() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
-        mUnk_3f4.func_02019440(1, 0x40000000, 0x800, 0);
+        mUnk_3f4.StartAnimation(1, 0x40000000, 0x800, 0);
         StartSoundId(0xb3, &mPos);
         mUnk_59b = 1;
         mUnk_55c.x = mUnk_53c.x;
@@ -185,7 +185,7 @@ BOOL UnkStruct_0217babc::func_ov082_0217b38c() {
 BOOL UnkStruct_0217babc::func_ov082_0217b294() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
-        mUnk_3f4.func_02019440(2, 0x40000000, 0x800, 0);
+        mUnk_3f4.StartAnimation(2, 0x40000000, 0x800, 0);
         mUnk_55c.x = mUnk_54c.x;
         mUnk_55c.y = mUnk_54c.y;
         mUnk_55c.z = mUnk_54c.z;
@@ -211,7 +211,7 @@ BOOL UnkStruct_0217babc::func_ov082_0217b294() {
 BOOL UnkStruct_0217babc::func_ov082_0217b100() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
-        mUnk_3f4.func_02019440(3, 0x40000000, 0x800, 0);
+        mUnk_3f4.StartAnimation(3, 0x40000000, 0x800, 0);
         mUnk_55c.x = mUnk_54c.x;
         mUnk_55c.y = mUnk_54c.y;
         mUnk_55c.z = mUnk_54c.z;
@@ -350,9 +350,9 @@ s32 UnkStruct_0217babc::DrawObject() {
     RefreshDrawScale();
     mUnk_3f4.mUnk_60 = data_0208b6e8;
     if (mUnk_59a != 0) {
-        mUnk_3f4.mUnk_04.mFlag |= 4;
+        mUnk_3f4.mRenderObject.mFlag |= 4;
     } else {
-        mUnk_3f4.mUnk_04.mFlag &= ~4;
+        mUnk_3f4.mRenderObject.mFlag &= ~4;
     }
     mUnk_3f4.DrawWithScale(&mDrawScale);
     mUnk_3f4.TryGetNodePosition(7, &mUnk_53c);

@@ -827,7 +827,7 @@
   one `return 0` at its end (NNS_GfdAllocFrmPlttVram).
 - Model file code (model set, model, material set, entry of a dictionary) -> small inlines for each step, the dictionary
   entry by index among them (a constant index folds to the fixed offset), one set of locals for all blocks
-  (func_020207f4).
+  (LoadLuigiMatTextureParams).
 - Two fields loaded last-first (`ldrsh [g, #6]` then `ldrsh [g, #4]`), both before the stores to two global arrays -> an
   inline that takes the values, `f(2, g->x, g->y)` with `a[i] = x; b[i] = y;` in it; direct `a[2] = g->x;` keeps each
   load behind the store before it (TileMapView::RefreshBgScrollPositions).

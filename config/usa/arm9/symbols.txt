@@ -593,7 +593,7 @@ _ZN24EndOnFailedCreateProcess19ProcessCreateResultEi kind:function(arm,size=0x30
 _Z13func_020131d8j kind:function(arm,size=0x24) addr:0x020131d8
 func_020131fc kind:function(arm,size=0x60) addr:0x020131fc
 _Z15DisableEachBankv kind:function(arm,size=0x44) addr:0x0201325c
-_Z13func_020132a0v kind:function(arm,size=0x104) addr:0x020132a0
+_Z29CreateMainLoopRequestedObjectv kind:function(arm,size=0x104) addr:0x020132a0
 _Z13func_020133a4v kind:function(arm,size=0x114) addr:0x020133a4
 _ZN18UnkStruct_020137b817ProcessDrawResultEi kind:function(arm,size=0xc) addr:0x020134b8
 _ZN18UnkStruct_020137b815TryPassDrawGateEv kind:function(arm,size=0x30) addr:0x020134c4
@@ -791,9 +791,9 @@ _ZN18UnkStruct_0201776813func_020175c0EPK12Unk020148b4CiP12Unk020148b4Bttt kind:
 _Z13func_02017740iii kind:function(arm,size=0x28) addr:0x02017740
 _ZN18UnkStruct_0201776813func_02017768Ev kind:function(arm,size=0x58) addr:0x02017768
 _ZN18UnkStruct_0201776813func_020177c0Ev kind:function(arm,size=0x4c) addr:0x020177c0
-_ZN18UnkStruct_0201776813func_0201780cEv kind:function(arm,size=0x40) addr:0x0201780c
+_ZN18UnkStruct_0201776823AddCanvasSubOamEntrySetEv kind:function(arm,size=0x40) addr:0x0201780c
 _ZN18UnkStruct_0201776813func_0201784cEv kind:function(arm,size=0x7c) addr:0x0201784c
-_ZN18UnkStruct_0201776813func_020178c8Ev kind:function(arm,size=0x94) addr:0x020178c8
+_ZN18UnkStruct_0201776827AddTwoCanvasSubOamEntrySetsEv kind:function(arm,size=0x94) addr:0x020178c8
 _ZN18UnkStruct_0201776813func_0201795cEv kind:function(arm,size=0x44) addr:0x0201795c
 _ZN18UnkStruct_0201776813func_020179a0EPijj kind:function(arm,size=0xe0) addr:0x020179a0
 _ZN18UnkStruct_020177689StopCycleEv kind:function(arm,size=0x10) addr:0x02017a80
@@ -840,15 +840,15 @@ _Z18FreeAndSetTextDataPv kind:function(thumb,size=0x1c) addr:0x02018aa4
 _Z17InitTextRenderingv kind:function(thumb,size=0x5c) addr:0x02018ac0
 _Z13func_02018b1cv kind:function(arm,size=0x24) addr:0x02018b1c
 _Z13func_02018b40v kind:function(arm,size=0x28) addr:0x02018b40
-_ZN18UnkStruct_02018b6813func_02018b68EPjj kind:function(arm,size=0x30) addr:0x02018b68
-_ZN18UnkStruct_02018b6813func_02018b98EPjj kind:function(arm,size=0x30) addr:0x02018b98
+_ZN18UnkStruct_02018b6818TryReadPaletteBaseEPjj kind:function(arm,size=0x30) addr:0x02018b68
+_ZN18UnkStruct_02018b6817TryReadImageParamEPjj kind:function(arm,size=0x30) addr:0x02018b98
 _ZN18UnkStruct_02018b6813LocateTextureEP19NNSG3dResFileHeader kind:function(arm,size=0x34) addr:0x02018bc8
 _ZN18UnkStruct_02018b68D0Ev kind:function(arm,size=0x20) addr:0x02018bfc
 _ZN18UnkStruct_02018b68D1Ev kind:function(arm,size=0x10) addr:0x02018c1c
 _ZN18UnkStruct_02018b68C1Ev kind:function(arm,size=0x10) addr:0x02018c2c
 _ZN18UnkStruct_02018c3c13func_02018c3cEi kind:function(arm,size=0x18) addr:0x02018c3c
-_ZN18UnkStruct_02018c3c13func_02018c54Ev kind:function(arm,size=0x20) addr:0x02018c54
-_ZN18UnkStruct_02018c3c13func_02018c74Eijit kind:function(arm,size=0x80) addr:0x02018c74
+_ZN18UnkStruct_02018c3c21AdvanceAnimationFrameEv kind:function(arm,size=0x20) addr:0x02018c54
+_ZN18UnkStruct_02018c3c14StartAnimationEijit kind:function(arm,size=0x80) addr:0x02018c74
 _ZN18UnkStruct_02018c3c13func_02018cf4EP15NNSG3dRenderObjPviP12NNSG3dResTex kind:function(arm,size=0x4c) addr:0x02018cf4
 _ZN18UnkStruct_02018c3cD0Ev kind:function(arm,size=0x28) addr:0x02018d40
 _ZN18UnkStruct_02018c3cD1Ev kind:function(arm,size=0x20) addr:0x02018d68
@@ -863,8 +863,8 @@ _ZN18UnkStruct_02018f28D0Ev kind:function(arm,size=0x20) addr:0x02018f38
 _ZN18UnkStruct_02018f28D1Ev kind:function(arm,size=0x10) addr:0x02018f58
 _ZN18UnkStruct_02018f28C1Ev kind:function(arm,size=0x28) addr:0x02018f68
 _ZN18UnkStruct_02018f28C2Ev kind:function(arm,size=0x28) addr:0x02018f90
-_ZN18UnkStruct_02018fb813func_02018fb8Eiiiit kind:function(arm,size=0x180) addr:0x02018fb8
-_ZN18UnkStruct_02018fb813func_02019138Ev kind:function(arm,size=0x54) addr:0x02019138
+_ZN18UnkStruct_02018fb819StartAnimationBlendEiiiit kind:function(arm,size=0x180) addr:0x02018fb8
+_ZN18UnkStruct_02018fb821AdvanceAnimationBlendEv kind:function(arm,size=0x54) addr:0x02019138
 _ZN18UnkStruct_02018fb825DrawWithoutTransformSetupEv kind:function(arm,size=0x40) addr:0x0201918c
 _ZN18UnkStruct_02018fb822DrawWithMatrixAndScaleEP7MtxFx43P4Vec3 kind:function(arm,size=0x48) addr:0x020191cc
 _ZN18UnkStruct_02018fb813DrawWithScaleEP4Vec3 kind:function(arm,size=0x48) addr:0x02019214
@@ -874,7 +874,7 @@ _ZN18UnkStruct_02018fb825TryInitModelAndAnmEntriesEP19NNSG3dResFileHeaderPvjii k
 _ZN18UnkStruct_02018fb8D0Ev kind:function(arm,size=0x28) addr:0x02019398
 _ZN18UnkStruct_02018fb8D1Ev kind:function(arm,size=0x20) addr:0x020193c0
 _ZN18UnkStruct_02018fb8C1Ev kind:function(arm,size=0x60) addr:0x020193e0
-_ZN18UnkStruct_020194e013func_02019440Eiiit kind:function(arm,size=0xa0) addr:0x02019440
+_ZN18UnkStruct_020194e014StartAnimationEiiit kind:function(arm,size=0xa0) addr:0x02019440
 _ZN18UnkStruct_020194e025DrawWithoutTransformSetupEv kind:function(arm,size=0x18) addr:0x020194e0
 _ZN18UnkStruct_020194e022DrawWithMatrixAndScaleEP7MtxFx43P4Vec3 kind:function(arm,size=0x20) addr:0x020194f8
 _ZN18UnkStruct_020194e013DrawWithScaleEP4Vec3 kind:function(arm,size=0x18) addr:0x02019518
@@ -882,7 +882,7 @@ _ZN18UnkStruct_020194e018TryInitModelAndAnmEP19NNSG3dResFileHeaderPvjii kind:fun
 _ZN18UnkStruct_020194e0D0Ev kind:function(arm,size=0x28) addr:0x020195fc
 _ZN18UnkStruct_020194e0D1Ev kind:function(arm,size=0x20) addr:0x02019624
 _ZN18UnkStruct_020194e0C1Ev kind:function(arm,size=0x38) addr:0x02019644
-_ZN18UnkStruct_0201994813func_0201967cEi kind:function(arm,size=0x60) addr:0x0201967c
+_ZN18UnkStruct_0201994820TryRestoreNodeMatrixEi kind:function(arm,size=0x60) addr:0x0201967c
 _ZN18UnkStruct_0201994818TryGetNodePositionEiP18UnkStruct_02039208 kind:function(arm,size=0x50) addr:0x020196dc
 _ZN18UnkStruct_0201994816TryGetNodeMatrixEiP7MtxFx43 kind:function(arm,size=0x14) addr:0x0201972c
 _Z24TryGetNodeMatrixFromDictP13NNSG3dResDictiP7MtxFx43 kind:function(arm,size=0x7c) addr:0x02019740
@@ -896,7 +896,7 @@ _ZN18UnkStruct_0201994825DrawWithoutTransformSetupEv kind:function(arm,size=0xc)
 _ZN18UnkStruct_0201994822DrawWithMatrixAndScaleEP7MtxFx43P4Vec3 kind:function(arm,size=0x60) addr:0x02019864
 _ZN18UnkStruct_0201994813DrawWithScaleEP4Vec3 kind:function(arm,size=0x64) addr:0x020198c4
 _ZN18UnkStruct_0201994816FlushGlobalStateEv kind:function(arm,size=0xc) addr:0x02019928
-_ZN18UnkStruct_0201994813func_02019934Ev kind:function(arm,size=0x10) addr:0x02019934
+_ZN18UnkStruct_0201994816DrawRenderObjectEv kind:function(arm,size=0x10) addr:0x02019934
 _ZN18UnkStruct_020199487func_v2Ev kind:function(arm,size=0x4) addr:0x02019944
 _ZN18UnkStruct_0201994821InitModelRenderObjectEP19NNSG3dResFileHeaderji kind:function(arm,size=0x80) addr:0x02019948
 _ZN18UnkStruct_02019948D2Ev kind:function(arm,size=0x20) addr:0x020199c8
@@ -904,10 +904,10 @@ _ZN18UnkStruct_02019948D0Ev kind:function(arm,size=0x28) addr:0x020199e8
 _ZN18UnkStruct_02019948D1Ev kind:function(arm,size=0x20) addr:0x02019a10
 _ZN18UnkStruct_02019948C1Ev kind:function(arm,size=0x2c) addr:0x02019a30
 _ZN18UnkStruct_02019948C2Ev kind:function(arm,size=0x2c) addr:0x02019a5c
-_Z13func_02019a88P12NNSG3dResTexjPj kind:function(arm,size=0x74) addr:0x02019a88
-_Z13func_02019afcP12NNSG3dResTexjPj kind:function(arm,size=0x70) addr:0x02019afc
+_Z25TryReadTexturePaletteBaseP12NNSG3dResTexjPj kind:function(arm,size=0x74) addr:0x02019a88
+_Z24TryReadTextureImageParamP12NNSG3dResTexjPj kind:function(arm,size=0x70) addr:0x02019afc
 _Z7InitG3dv kind:function(arm,size=0xc) addr:0x02019b6c
-_Z13func_02019b78v kind:function(arm,size=0x4) addr:0x02019b78
+_Z13NopReleaseG3dv kind:function(arm,size=0x4) addr:0x02019b78
 _Z19FindModelAndTextureP19NNSG3dResFileHeaderjPP12NNSG3dResTex kind:function(arm,size=0x4c) addr:0x02019b7c
 _ZN18UnkStruct_02019bc8D2Ev kind:function(arm,size=0x10) addr:0x02019bc8
 _ZN18UnkStruct_02019bc8D0Ev kind:function(arm,size=0x20) addr:0x02019bd8
@@ -1032,7 +1032,7 @@ _Z13func_0201e1d4iiihih kind:function(arm,size=0x188) addr:0x0201e1d4
 _Z16SetSlotEntryByIdii kind:function(arm,size=0x40) addr:0x0201e35c
 _Z17GetEntryIndexByIdi kind:function(arm,size=0x54) addr:0x0201e39c
 _Z13GetEntryCountv kind:function(arm,size=0x10) addr:0x0201e3f0
-_Z13func_0201e400i kind:function(arm,size=0x50) addr:0x0201e400
+_Z12GetEntryByIdi kind:function(arm,size=0x50) addr:0x0201e400
 _Z10GetEntriesv kind:function(arm,size=0x10) addr:0x0201e450
 _Z13func_0201e460i kind:function(arm,size=0x48) addr:0x0201e460
 _Z13func_0201e4a8i kind:function(arm,size=0x28) addr:0x0201e4a8
@@ -1041,9 +1041,9 @@ _Z13func_0201e64cji kind:function(arm,size=0xf8) addr:0x0201e64c
 _Z13func_0201e744v kind:function(arm,size=0xc4) addr:0x0201e744
 _Z13func_0201e808h kind:function(arm,size=0x5c) addr:0x0201e808
 _Z26SetFlatItemIndexAndEntryIdhi kind:function(arm,size=0x60) addr:0x0201e864
-_Z13func_0201e8c4P12Unk0201e1d4C kind:function(arm,size=0x80) addr:0x0201e8c4
+_Z35SetFlatItemIndexAndEntryIdFromEntryP12Unk0201e1d4C kind:function(arm,size=0x80) addr:0x0201e8c4
 _Z13func_0201e944iii kind:function(arm,size=0x2ec) addr:0x0201e944
-_Z13func_0201ec30j kind:function(arm,size=0x34) addr:0x0201ec30
+_Z32SetFlatItemIndexAndEntryIdFromIdj kind:function(arm,size=0x34) addr:0x0201ec30
 __arraydtor$1323 kind:function(arm,size=0x24) addr:0x0201ec64 local
 _Z13func_0201ec88j kind:function(arm,size=0x84) addr:0x0201ec88
 _Z13func_0201ed0cj kind:function(arm,size=0x2c) addr:0x0201ed0c
@@ -1051,12 +1051,12 @@ _Z13func_0201ed38j kind:function(arm,size=0x18) addr:0x0201ed38
 _Z18TryLoadIndexedFilejPv kind:function(arm,size=0x48) addr:0x0201ed50
 _Z13func_0201ed98P12Unk0201ed98AS0_ kind:function(arm,size=0xc8) addr:0x0201ed98
 _Z13func_0201ee60P18UnkStruct_02039208P11Unk0201f184 kind:function(arm,size=0x98) addr:0x0201ee60
-_Z13func_0201eef8jPi kind:function(arm,size=0x9c) addr:0x0201eef8
+_Z16FindZoneRectByIdjPi kind:function(arm,size=0x9c) addr:0x0201eef8
 _Z13func_0201ef94P12Unk0201ed98A kind:function(arm,size=0x6c) addr:0x0201ef94
-_Z13func_0201f000P18UnkStruct_02039208 kind:function(arm,size=0x6c) addr:0x0201f000
-_Z13func_0201f06cj kind:function(arm,size=0x24) addr:0x0201f06c
-_Z13func_0201f090j kind:function(arm,size=0x24) addr:0x0201f090
-_Z13func_0201f0b4j kind:function(arm,size=0x24) addr:0x0201f0b4
+_Z19GetContainingRectIdP18UnkStruct_02039208 kind:function(arm,size=0x6c) addr:0x0201f000
+_Z13GetRectHeightj kind:function(arm,size=0x24) addr:0x0201f06c
+_Z12GetRectWidthj kind:function(arm,size=0x24) addr:0x0201f090
+_Z13GetRectPathIdj kind:function(arm,size=0x24) addr:0x0201f0b4
 _Z13func_0201f0d8j kind:function(arm,size=0x1c) addr:0x0201f0d8
 _Z13func_0201f0f4j kind:function(arm,size=0x24) addr:0x0201f0f4
 _Z13func_0201f118j kind:function(arm,size=0x24) addr:0x0201f118
@@ -1083,7 +1083,7 @@ _ZN18UnkStruct_0201fe7413func_0201fd1cEi kind:function(arm,size=0x118) addr:0x02
 _ZN18UnkStruct_0201fe7413func_0201fe34Ev kind:function(arm,size=0x40) addr:0x0201fe34
 _ZN18UnkStruct_0201fe7413func_0201fe74Ej kind:function(arm,size=0x14) addr:0x0201fe74
 _ZN18UnkStruct_0201fe7413func_0201fe88Ev kind:function(arm,size=0x14) addr:0x0201fe88
-_ZN18UnkStruct_0201fe7413func_0201fe9cEjjit kind:function(arm,size=0x1c) addr:0x0201fe9c
+_ZN18UnkStruct_0201fe7417ResetFrameCounterEjjit kind:function(arm,size=0x1c) addr:0x0201fe9c
 _ZN18UnkStruct_0201fe7413func_0201feb8Ev kind:function(arm,size=0x68) addr:0x0201feb8
 _ZN18UnkStruct_0201ff20D1Ev kind:function(arm,size=0x20) addr:0x0201ff20 weak
 _ZN18UnkStruct_0201ff20D0Ev kind:function(arm,size=0x28) addr:0x0201ff40 weak
@@ -1120,8 +1120,8 @@ _Z13func_02020220i kind:function(arm,size=0x10) addr:0x02020220
 _Z13func_02020230ij kind:function(arm,size=0x10) addr:0x02020230
 func_02020240 kind:function(arm,size=0x10) addr:0x02020240
 func_02020250 kind:function(arm,size=0x10) addr:0x02020250
-_Z13func_02020260i kind:function(arm,size=0x10) addr:0x02020260
-_Z13func_02020270ij kind:function(arm,size=0x10) addr:0x02020270
+_Z16GetSlotCharacteri kind:function(arm,size=0x10) addr:0x02020260
+_Z16SetSlotCharacterij kind:function(arm,size=0x10) addr:0x02020270
 _Z13func_02020280v kind:function(arm,size=0x10) addr:0x02020280
 _Z13func_02020290j kind:function(arm,size=0x10) addr:0x02020290
 _Z12GetSlotCountv kind:function(arm,size=0x10) addr:0x020202a0
@@ -1153,9 +1153,9 @@ _Z20GetCurrentSlotObjectv kind:function(arm,size=0x1c) addr:0x020205ec
 _Z15GetObjectBySlotj kind:function(arm,size=0x10) addr:0x02020608
 _ZN10SlotPlayer13SetSlotObjectEi kind:function(arm,size=0x10) addr:0x02020618
 _Z13ResetAllSlotsv kind:function(arm,size=0xd8) addr:0x02020628
-_Z13func_02020700v kind:function(arm,size=0xf4) addr:0x02020700
-_Z13func_020207f4v kind:function(arm,size=0x470) addr:0x020207f4
-_Z13func_02020c64v kind:function(arm,size=0x478) addr:0x02020c64
+_Z19LoadSlotPlayerFilesv kind:function(arm,size=0xf4) addr:0x02020700
+_Z25LoadLuigiMatTextureParamsv kind:function(arm,size=0x470) addr:0x020207f4
+_Z25LoadMarioMatTextureParamsv kind:function(arm,size=0x478) addr:0x02020c64
 _Z13func_020210dci kind:function(arm,size=0x2c) addr:0x020210dc
 _Z13func_02021108P12Unk02021108A kind:function(arm,size=0xe8) addr:0x02021108
 _Z13func_020211f0v kind:function(arm,size=0x148) addr:0x020211f0
@@ -1440,14 +1440,14 @@ data_02026698 kind:data(any) addr:0x02026698
 data_020266c8 kind:data(any) addr:0x020266c8
 data_020266f8 kind:data(any) addr:0x020266f8
 data_02026734 kind:data(word[36]) addr:0x02026734
-data_020267c4 kind:data(any) addr:0x020267c4
+gCommandGlyphIndices kind:data(any) addr:0x020267c4
 gGlyphMasks kind:data(any) addr:0x020267cc
 data_020267d4 kind:data(any) addr:0x020267d4
 gGlyphCodes kind:data(word[194]) addr:0x020267dc
 data_02026ae4 kind:data(any) addr:0x02026ae4
 data_02026af8 kind:data(word[47]) addr:0x02026af8
 data_02026bb4 kind:data(word[47]) addr:0x02026bb4
-data_02026c70 kind:data(word) addr:0x02026c70
+gSlotPlayerObjectIds kind:data(word) addr:0x02026c70
 data_02026c74 kind:data(any) addr:0x02026c74
 data_02026c80 kind:data(word[18]) addr:0x02026c80
 data_02026cc8 kind:data(any) addr:0x02026cc8
@@ -1723,7 +1723,7 @@ data_0203c2b4 kind:data(any) addr:0x0203c2b4
 @2696 kind:data(any) addr:0x0203c2c4 local
 @2654 kind:data(any) addr:0x0203c2cc local
 _ZTV18UnkStruct_02017768 kind:data(any) addr:0x0203c2d4
-data_0203c30c kind:data(byte[2]) addr:0x0203c30c
+gRenderedTextIndex kind:data(byte[2]) addr:0x0203c30c
 gGlyphWidthTable kind:data(word[97]) addr:0x0203c310
 _ZTV18UnkStruct_02018b68 kind:data(any) addr:0x0203c494
 _ZTV18UnkStruct_02018f28 kind:data(any) addr:0x0203c4a4
@@ -1768,21 +1768,21 @@ data_0203c6c0 kind:data(any) addr:0x0203c6c0
 data_0203c6c4 kind:data(any) addr:0x0203c6c4
 data_0203c6dc kind:data(word[88]) addr:0x0203c6dc
 data_0203c83c kind:data(any) addr:0x0203c83c
-data_0203c840 kind:data(any) addr:0x0203c840
-data_0203c848 kind:data(any) addr:0x0203c848
-data_0203c850 kind:data(any) addr:0x0203c850
-data_0203c858 kind:data(any) addr:0x0203c858
-data_0203c860 kind:data(any) addr:0x0203c860
-data_0203c868 kind:data(any) addr:0x0203c868
-data_0203c870 kind:data(any) addr:0x0203c870
-data_0203c878 kind:data(any) addr:0x0203c878
-data_0203c880 kind:data(any) addr:0x0203c880
-data_0203c888 kind:data(any) addr:0x0203c888
-data_0203c894 kind:data(any) addr:0x0203c894
+gVersusTag kind:data(any) addr:0x0203c840
+gWorldSevenTag kind:data(any) addr:0x0203c848
+gWorldEightTag kind:data(any) addr:0x0203c850
+gWorldTwoTag kind:data(any) addr:0x0203c858
+gWorldSixTag kind:data(any) addr:0x0203c860
+gWorldFiveTag kind:data(any) addr:0x0203c868
+gWorldThreeTag kind:data(any) addr:0x0203c870
+gWorldFourTag kind:data(any) addr:0x0203c878
+gWorldOneTag kind:data(any) addr:0x0203c880
+gMushroomTag kind:data(any) addr:0x0203c888
+gSubgroupCounts kind:data(any) addr:0x0203c894
 data_0203c8a0 kind:data(any) addr:0x0203c8a0
 data_0203c8c8 kind:data(any) addr:0x0203c8c8
-data_0203c900 kind:data(any) addr:0x0203c900
-data_0203c960 kind:data(any) addr:0x0203c960
+gItemCounts kind:data(any) addr:0x0203c900
+gIndexedFileIds kind:data(any) addr:0x0203c960
 data_0203cc44 kind:data(word[185]) addr:0x0203cc44
 _ZTV18UnkStruct_0201ff20 kind:data(word[22]) addr:0x0203cf28
 gEmitterAdvanceAllowed kind:data(byte) addr:0x0203cf80

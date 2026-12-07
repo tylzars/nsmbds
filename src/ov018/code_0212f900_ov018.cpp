@@ -132,7 +132,8 @@ s32 Bosspuku::TryCreateModelsOrLocateTex() {
         return 0;
     }
     void *c = FindSlotFileData(0x4e0);
-    return mBosspukuNsbtp.func_02018cf4(&mBosspukuNsbmdAndNsbca.mUnk_04, c, 0, mBosspukuNsbmdAndNsbca.mUnk_5c) != 0;
+    return mBosspukuNsbtp.func_02018cf4(&mBosspukuNsbmdAndNsbca.mRenderObject, c, 0, mBosspukuNsbmdAndNsbca.mUnk_5c) !=
+           0;
 }
 
 void Bosspuku::AddDamageAndStartHurt(s32 amount) {
@@ -153,8 +154,8 @@ void Bosspuku::AddDamageAndStartHurt(s32 amount) {
     if (amount < 30) {
         return;
     }
-    mBosspukuNsbmdAndNsbca.func_02019440(0, 0x40000000, 0x800, 0);
-    mBosspukuNsbtp.func_02018c74(0, 0x40000000, 0x800, 0);
+    mBosspukuNsbmdAndNsbca.StartAnimation(0, 0x40000000, 0x800, 0);
+    mBosspukuNsbtp.StartAnimation(0, 0x40000000, 0x800, 0);
     mPreviousAnimationKind = mAnimationKind;
     mAnimationKind = 2;
 }
@@ -272,8 +273,8 @@ void Bosspuku::ReactToProjectile() {
     if (mDamage < 90) {
         return;
     }
-    mBosspukuNsbmdAndNsbca.func_02019440(0, 0x40000000, 0x800, 0);
-    mBosspukuNsbtp.func_02018c74(0, 0x40000000, 0x800, 0);
+    mBosspukuNsbmdAndNsbca.StartAnimation(0, 0x40000000, 0x800, 0);
+    mBosspukuNsbtp.StartAnimation(0, 0x40000000, 0x800, 0);
     mPreviousAnimationKind = mAnimationKind;
     mAnimationKind = 2;
     StartSoundId(0x70, &mPos);
@@ -298,8 +299,8 @@ void Bosspuku::ReactToBlueShellSlide() {
     p->mMoveSpeed = -p->mMoveSpeed;
     p->TryJumpWithSpeed(0x4480, 0, 1, 1, 0);
     if (mDamage >= 90) {
-        mBosspukuNsbmdAndNsbca.func_02019440(0, 0x40000000, 0x800, 0);
-        mBosspukuNsbtp.func_02018c74(0, 0x40000000, 0x800, 0);
+        mBosspukuNsbmdAndNsbca.StartAnimation(0, 0x40000000, 0x800, 0);
+        mBosspukuNsbtp.StartAnimation(0, 0x40000000, 0x800, 0);
         mPreviousAnimationKind = mAnimationKind;
         mAnimationKind = 2;
         StartSoundId(0x70, &mPos);
@@ -340,8 +341,8 @@ void Bosspuku::ReactToGroundPoundDive() {
         CreateEmitterAt(0xe1, &v);
     }
     if (mDamage >= 90) {
-        mBosspukuNsbmdAndNsbca.func_02019440(0, 0x40000000, 0x800, 0);
-        mBosspukuNsbtp.func_02018c74(0, 0x40000000, 0x800, 0);
+        mBosspukuNsbmdAndNsbca.StartAnimation(0, 0x40000000, 0x800, 0);
+        mBosspukuNsbtp.StartAnimation(0, 0x40000000, 0x800, 0);
         mPreviousAnimationKind = mAnimationKind;
         mAnimationKind = 2;
         if (func_ov018_021318d8_inline(p->mPower, 3)) {
@@ -370,7 +371,7 @@ BOOL Bosspuku::SetCurrentFunc(Unk0213250cFn newFunc, s32 b) {
 BOOL Bosspuku::AdvanceUntilBitSet(s32 a) {
     if (mCurrentFuncStep == 0) {
         mSpeedPerCall = 0x100;
-        mBosspukuNsbmdAndNsbca.func_02019440(3, 0, 0x800, 0);
+        mBosspukuNsbmdAndNsbca.StartAnimation(3, 0, 0x800, 0);
         mAnimationKind = 0;
         mPos.x += 0x30000;
         mChildCreatePos.x = mPos.x;
@@ -398,7 +399,7 @@ BOOL Bosspuku::AdvanceUntilBitSet(s32 a) {
 
 BOOL Bosspuku::AdvanceMoveBetweenLimits(s32 a) {
     if (mCurrentFuncStep == 0) {
-        mBosspukuNsbmdAndNsbca.func_02019440(3, 0, 0x800, 0);
+        mBosspukuNsbmdAndNsbca.StartAnimation(3, 0, 0x800, 0);
         mAnimationKind = 0;
         mUnk_579 = 0;
         mCurrentFuncStep++;
@@ -469,7 +470,7 @@ BOOL Bosspuku::AdvanceMoveBetweenLimits(s32 a) {
 BOOL Bosspuku::AdvanceDiveThenRise(s32 a) {
     SlotPlayer *p = FindNearestSlotObject(0, 0);
     if (mCurrentFuncStep == 0) {
-        mBosspukuNsbmdAndNsbca.func_02019440(4, 0, 0x800, 0);
+        mBosspukuNsbmdAndNsbca.StartAnimation(4, 0, 0x800, 0);
         mAnimationKind = 1;
         mVerticalAcceleration = -0x600;
         mVerticalTarget = -0x3000;
@@ -574,9 +575,9 @@ BOOL Bosspuku::AdvanceJumpArc(s32 a) {
         }
         mBosspukuNsbmdAndNsbca.mUnk_90.func_0201feb8();
         if (mAnimationKind == 2) {
-            mBosspukuNsbtp.func_02018c54();
+            mBosspukuNsbtp.AdvanceAnimationFrame();
             if (mBosspukuNsbmdAndNsbca.mUnk_90.func_0201fe34() != 0 && mPreviousAnimationKind == 1) {
-                mBosspukuNsbmdAndNsbca.func_02019440(4, 0, 0x800, 0);
+                mBosspukuNsbmdAndNsbca.StartAnimation(4, 0, 0x800, 0);
                 mPreviousAnimationKind = mAnimationKind;
                 mAnimationKind = 1;
             }
@@ -657,12 +658,12 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
         mBosspukuNsbmdAndNsbca.mUnk_90.func_0201feb8();
-        mBosspukuNsbtp.func_02018c54();
+        mBosspukuNsbtp.AdvanceAnimationFrame();
         switch (mDefeatStep) {
             case 0:
                 if (mBosspukuNsbmdAndNsbca.mUnk_90.func_0201fe34() != 0 && mFlashToggle == 0) {
-                    mBosspukuNsbmdAndNsbca.func_02019440(1, 0x40000000, 0x800, 0);
-                    mBosspukuNsbtp.func_02018c74(1, 0x40000000, 0x800, 0);
+                    mBosspukuNsbmdAndNsbca.StartAnimation(1, 0x40000000, 0x800, 0);
+                    mBosspukuNsbtp.StartAnimation(1, 0x40000000, 0x800, 0);
                     mFogState = 1;
                     mFogPulseTimer = 6;
                     mUnk_543 = 0;
@@ -682,8 +683,8 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
                 break;
             case 1:
                 if (mBosspukuNsbmdAndNsbca.mUnk_90.func_0201fe34() != 0) {
-                    mBosspukuNsbmdAndNsbca.func_02019440(2, 0, 0x800, 0);
-                    mBosspukuNsbtp.func_02018c74(2, 0, 0x800, 0);
+                    mBosspukuNsbmdAndNsbca.StartAnimation(2, 0, 0x800, 0);
+                    mBosspukuNsbtp.StartAnimation(2, 0, 0x800, 0);
                     mSpeedPerCall = 0;
                     mVelocity.x = 0;
                     mVelocity.y = 0;

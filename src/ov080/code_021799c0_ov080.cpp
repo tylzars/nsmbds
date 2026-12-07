@@ -547,7 +547,7 @@ BOOL Gasagoso::AdvanceDropToGround() {
         mHoldTimer = 8;
         mUnk_5fc = 0;
         mHasDropped = 1;
-        mUnk_3f4.func_02019440(0, 0, 0x800, 0);
+        mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
     } else if (v1 != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -860,7 +860,7 @@ s32 Gasagoso::TryCreateModelsOrLocateTex() {
 }
 
 void Gasagoso::SetRenderObjectUser(void *a) {
-    mUnk_3f4.mUnk_04.mPtrUser = a;
+    mUnk_3f4.mRenderObject.mPtrUser = a;
 }
 
 void WriteGasagosoNodeRotationX(NNSG3dRS *a) {
@@ -967,7 +967,7 @@ s32 Gasagoso::TryInitOnCreate() {
     mPos.y = v3.y;
     mRotation.mUnk_04 = 0x3c00;
     mNodeRotationX = -0x3000;
-    mUnk_3f4.func_02019440(1, 0, 0x800, 0);
+    mUnk_3f4.StartAnimation(1, 0, 0x800, 0);
     if (mIsInactive != 0) {
         SetCurrentFunc(&gUntilSlotObjectCloseFuncEntry);
     } else {

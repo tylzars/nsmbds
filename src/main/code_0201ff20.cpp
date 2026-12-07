@@ -121,11 +121,11 @@ s32 func_02020280(void) {
     return data_0208b340;
 }
 
-void func_02020270(s32 a, u32 b) {
+void SetSlotCharacter(s32 a, u32 b) {
     data_0208b330[a] = b;
 }
 
-u32 func_02020260(s32 a) {
+u32 GetSlotCharacter(s32 a) {
     return data_0208b330[a];
 }
 

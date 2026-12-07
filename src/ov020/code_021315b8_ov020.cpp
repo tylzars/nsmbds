@@ -493,7 +493,7 @@ s32 UnkStruct_021331e8::TryInitOnCreate() {
             UnkStruct_02039208 v1(mPos);
             v1.y = v1.y + 0x80000;
             v1.x = v1.x & data_02085aa4;
-            mContainingRectId = func_0201f000(&v1);
+            mContainingRectId = GetContainingRectId(&v1);
             mPos.y = mPos.y + 0x20000;
             mVelocity.y = 0x8000;
         }

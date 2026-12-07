@@ -368,7 +368,7 @@ void Moray::FlipAtViewEdge(s32 a) {
 
 BOOL Moray::TryWrapToHomePos() {
     s32 v1[4];
-    func_0201eef8(mRectId, v1);
+    FindZoneRectById(mRectId, v1);
     s32 v3 = v1[0];
     s32 v4 = v1[2];
     s32 v7 = v3 + v4;
@@ -396,7 +396,7 @@ BOOL Moray::IsObjectInRectBounds(ReactiveObject *a, u8 b) {
     if (IsObjectInRect(a, b) != 0) {
         return TRUE;
     }
-    func_0201eef8(b, v1);
+    FindZoneRectById(b, v1);
     s32 c = v1[0] + v1[2];
     s32 d = v1[1] - v1[3];
     UnkStruct_02039208 *v = &a->mPos;
@@ -430,7 +430,7 @@ BOOL Moray::AdvanceMoveAcross() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mUnk_3f4.func_02019440(1, 0, 0x1000, 0);
+        mUnk_3f4.StartAnimation(1, 0, 0x1000, 0);
         mVelocity.x = gMorayMoveVelocity[mFacing];
     } else if (v1 != -1) {
         AdvancePosByVelocity();
@@ -447,7 +447,7 @@ BOOL Moray::AdvanceUntilPlayerInRect() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mUnk_3f4.func_02019440(0, 0, 0x800, 0);
+        mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
@@ -478,7 +478,7 @@ BOOL Moray::AdvanceChasePlayer() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mUnk_3f4.func_02019440(0, 0, 0x800, 0);
+        mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
         if (mSpeedKind == 0) {
             mVelocity.x = gMorayChaseVelocitySpeedKindZero[mFacing];
         } else {
@@ -544,7 +544,7 @@ BOOL Moray::AdvanceUntilPlayerNear() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mUnk_3f4.func_02019440(5, 0, 0x800, 0);
+        mUnk_3f4.StartAnimation(5, 0, 0x800, 0);
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
@@ -586,9 +586,9 @@ BOOL Moray::AdvanceStrike() {
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
         if (func_ov000_0209acd4(this, &mPos) != 0) {
-            mUnk_3f4.func_02019440(4, 0x40000000, 0x800, 0);
+            mUnk_3f4.StartAnimation(4, 0x40000000, 0x800, 0);
         } else {
-            mUnk_3f4.func_02019440(3, 0x40000000, 0x800, 0);
+            mUnk_3f4.StartAnimation(3, 0x40000000, 0x800, 0);
         }
         StartSoundId(0x95, &mPos);
     } else if (v1 != -1) {

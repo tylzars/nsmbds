@@ -107,7 +107,7 @@ void Pakkun::AdvanceCurrentFunc(s32 a) {
 BOOL Pakkun::func_ov081_0217b24c(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
-        mPakkunNsbmdAndNsbca.func_02019440(2, 0x40000000, 0x800, 0);
+        mPakkunNsbmdAndNsbca.StartAnimation(2, 0x40000000, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
         AdvanceVelocityY();
@@ -143,7 +143,7 @@ BOOL Pakkun::func_ov081_0217b24c(s32 a) {
 BOOL Pakkun::func_ov081_0217b11c(s32 a) {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
-        mPakkunNsbmdAndNsbca.func_02019440(3, 0x40000000, 0x800, 0);
+        mPakkunNsbmdAndNsbca.StartAnimation(3, 0x40000000, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
         AdvanceVelocityY();
@@ -174,7 +174,7 @@ BOOL Pakkun::func_ov081_0217afcc(s32 a) {
     if (v1 == 0) {
         mCollider.func_ov000_020a4658();
         mUnk_4a4.func_ov000_020a4658();
-        mPakkunNsbmdAndNsbca.func_02019440(1, 0x40000000, 0x800, 0);
+        mPakkunNsbmdAndNsbca.StartAnimation(1, 0x40000000, 0x800, 0);
         mDefeated = 1;
         if (mUnk_592 != 0) {
             if (mKindNumber == 102) {
@@ -286,9 +286,9 @@ s32 Pakkun::DrawObject() {
     ConcatRotationsYXZ(&data_0208b6e8, mRotation.mUnk_04, mRotation.mUnk_06, mRotation.mUnk_08);
     mPakkunNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
     if (mUnk_593 != 0) {
-        mPakkunNsbmdAndNsbca.mUnk_04.mFlag = mPakkunNsbmdAndNsbca.mUnk_04.mFlag | 4;
+        mPakkunNsbmdAndNsbca.mRenderObject.mFlag = mPakkunNsbmdAndNsbca.mRenderObject.mFlag | 4;
     } else {
-        mPakkunNsbmdAndNsbca.mUnk_04.mFlag = mPakkunNsbmdAndNsbca.mUnk_04.mFlag & ~4;
+        mPakkunNsbmdAndNsbca.mRenderObject.mFlag = mPakkunNsbmdAndNsbca.mRenderObject.mFlag & ~4;
     }
     if (mUnk_2cc != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mPakkunNsbmdAndNsbca.mUnk_58, 1);

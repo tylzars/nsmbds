@@ -98,7 +98,7 @@ s32 Kabochan::TryCreateModelsOrLocateTex() {
     }
     void *v3 = FindSlotFileData(0x566);
     return ((UnkStruct_02018c3c *) &mKabochanNsbtp)
-               ->InitAnimationObject(&mKabochanNsbmdAndNsbca.mUnk_04, v3, 0, mKabochanNsbmdAndNsbca.mUnk_5c) != 0;
+               ->InitAnimationObject(&mKabochanNsbmdAndNsbca.mRenderObject, v3, 0, mKabochanNsbmdAndNsbca.mUnk_5c) != 0;
 }
 
 BOOL Kabochan::SetCurrentFunc(Unk02179894Fn newFunc, s32 b) {
@@ -161,7 +161,7 @@ void Kabochan::ResolveContactWithPlayer(UnkStruct_020a4820 *a, ReactiveObject *b
         mUnk_4cc = 0x1000;
         mVelocity.x = mVelocity.x << 1;
         mUnk_4d4 = mUnk_4d4 << 1;
-        mKabochanNsbmdAndNsbca.func_02019440(0, 0, mUnk_4d4, 0);
+        mKabochanNsbmdAndNsbca.StartAnimation(0, 0, mUnk_4d4, 0);
         UnkStruct_02039208 v2;
         s32 v9 = mPos.y + 0x8000;
         v2.x = mPos.x;
@@ -228,7 +228,7 @@ void Kabochan::ReactToStomp() {
 
 BOOL Kabochan::func_ov071_0217892c(s32 a) {
     if (mCurrentFuncStep == 0) {
-        mKabochanNsbmdAndNsbca.func_02019440(0, 0, mUnk_4d4, 0);
+        mKabochanNsbmdAndNsbca.StartAnimation(0, 0, mUnk_4d4, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();

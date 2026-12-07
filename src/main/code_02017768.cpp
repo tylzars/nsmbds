@@ -94,7 +94,7 @@ void UnkStruct_02017768::func_02017e2c(u32 b, u32 c) {
     s32 w;
     Unk02015258 *p;
 
-    mUnk_08 = &UnkStruct_02017768::func_020178c8;
+    mUnk_08 = &UnkStruct_02017768::AddTwoCanvasSubOamEntrySets;
     func_02017768();
     v = 0;
     p = CreateCanvasFromEntry(GetTextRenderer(), (u32) func_02017a90_inline4(0x2000), 0x1c, 4, mUnk_04, &v);
@@ -185,7 +185,7 @@ const Unk020148b4C data_02026734[12] = {
 void UnkStruct_02017768::func_02017bc4(s32 *a, s32 b, s32 c) {
     Unk02015258 *p;
 
-    mUnk_08 = &UnkStruct_02017768::func_0201780c;
+    mUnk_08 = &UnkStruct_02017768::AddCanvasSubOamEntrySet;
     func_02017768();
     p = CreateCanvasFromEntry(GetTextRenderer(), (u32) func_02017a90_inline4(0x3000), 0x20, 4, mUnk_04, a);
     if (p != NULL) {
@@ -266,7 +266,7 @@ void UnkStruct_02017768::func_0201795c() {
     AddMainOamEntriesWithScale(&mUnk_10[0], 0x14, 0x30, 0, 0, 0, NULL, 0, NULL, 0);
 }
 
-void UnkStruct_02017768::func_020178c8() {
+void UnkStruct_02017768::AddTwoCanvasSubOamEntrySets() {
     OamSourceEntry *p = &mUnk_10[4];
     if (!AddSubOamEntriesWithScale(&mUnk_10[0], mUnk_98 + 0x10, mUnk_9c + 0x34, 0x10, 0, 0, NULL, 0, NULL, 0)) {
         return;
@@ -282,7 +282,7 @@ void UnkStruct_02017768::func_0201784c() {
     AddMainOamEntriesWithScale(p, mUnk_a0, mUnk_a4, 0, 0, 0, NULL, 0, NULL, 0);
 }
 
-void UnkStruct_02017768::func_0201780c() {
+void UnkStruct_02017768::AddCanvasSubOamEntrySet() {
     AddSubOamEntriesWithScale(&mUnk_10[0], mUnk_98, mUnk_9c, 0x10, 0, 0, NULL, 0, NULL, 0);
 }
 

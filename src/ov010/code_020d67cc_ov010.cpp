@@ -243,8 +243,8 @@ s32 ScrollingQuadGrid::TryCreateModelsOrLocateTex() {
     if (v2 == 0) {
         return 0;
     }
-    func_02019afc(v2, 0, (u32 *) &mTexImageParam);
-    func_02019a88(v2, 0, (u32 *) &mTexPlttBase);
+    TryReadTextureImageParam(v2, 0, (u32 *) &mTexImageParam);
+    TryReadTexturePaletteBase(v2, 0, (u32 *) &mTexPlttBase);
     mTexImageParam &= ~0xf0000;
     mTexImageParam |= 0x20000;
     mTexImageParam |= 0x10000;
@@ -269,7 +269,7 @@ void ScrollingQuadGrid::SetTextureOffsetCoarse(u32 a) {
 s32 ScrollingQuadGrid::TryInitOnCreate() {
     u32 v1 = mUnk_08;
     s32 v2 = gCurrentSlot;
-    mContainingRectId = func_0201f000(&mPos);
+    mContainingRectId = GetContainingRectId(&mPos);
     if (IsAnySlotObjectInSameRect() == 0) {
         return 0;
     }

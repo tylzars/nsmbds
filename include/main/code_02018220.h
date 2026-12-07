@@ -5,18 +5,18 @@
 struct Unk02088850;
 
 struct Unk020188d0 {
-    /* 00 */ u16 mUnk_00[10];
-    /* 14 */ u8 mUnk_14;
-    /* 15 */ u8 mUnk_15;
+    /* 00 */ u16 mGlyphIndices[10];
+    /* 14 */ u8 mGlyphCount;
+    /* 15 */ u8 mPixelWidth;
 };
 
 extern u8 gGlyphWidthTable[];
-extern const u8 data_020267c4[8];
+extern const u8 gCommandGlyphIndices[8];
 extern const u32 gGlyphMasks[2];
 extern const u16 data_020267d4[4];
 extern const u16 gGlyphCodes[388];
-extern u8 data_0208ae08;
-extern u8 data_0208ae0c;
+extern u8 gGlyphMaskSelect;
+extern u8 gCommandRecordIndex;
 extern u8 gLineWidthTiles;
 extern u8 gLineCount;
 extern u8 gPixelOffset;

@@ -182,7 +182,7 @@ void MainLoop(void) {
         UpdateInputAndRepeatBits();
         func_02006fac();
         if (func_02006fb8() != 0) {
-            func_020132a0();
+            CreateMainLoopRequestedObject();
             UpdateObjectLists();
             RenderTextCanvases();
         }

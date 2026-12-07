@@ -31,7 +31,7 @@ void RefreshPathLengths(void) {
     u8 pathId;
     Path *path = (Path *) data_0208b168[9];
     u32 i;
-    for (i = 0; i < data_0208b130[9]; i++, path++) {
+    for (i = 0; i < gTableRecordCounts[9]; i++, path++) {
         pathId = path->mId;
         if (pathId != 0 && pathId <= 16) {
             gPathEntries[(u8) (pathId - 1)].mLength = path->ComputeLength();
@@ -66,7 +66,7 @@ void PathProgressTracker::RefreshSlotProgress() {
 
 void PathProgressTracker::AddProgressMarker(s32 recompute) {
     if (recompute != 0) {
-        mProgress = ComputeProgress(func_0201f000(&mOwner->mPos));
+        mProgress = ComputeProgress(GetContainingRectId(&mOwner->mPos));
     }
     s32 count = gProgressMarkerCount;
     if (count < 19) {
@@ -77,7 +77,7 @@ void PathProgressTracker::AddProgressMarker(s32 recompute) {
 
 void PathProgressTracker::RefreshProgressMarker(s32 recompute) {
     if (recompute != 0) {
-        mProgress = ComputeProgress(func_0201f000(&mOwner->mPos));
+        mProgress = ComputeProgress(GetContainingRectId(&mOwner->mPos));
     }
     gProgressMarkerValue = mProgress;
     gProgressMarkerPresent = 1;
@@ -89,7 +89,7 @@ void PathProgressTracker::ClearProgressMarker() {
 }
 
 void PathProgressTracker::RefreshProgressFromPosition() {
-    mProgress = ComputeProgress(func_0201f000(&mOwner->mPos));
+    mProgress = ComputeProgress(GetContainingRectId(&mOwner->mPos));
     data_02085ab8 = mProgress;
 }
 
@@ -109,7 +109,7 @@ s32 PathProgressTracker::ComputeProgress(u8 rectId) {
     PathPoint *point;
     if (mRectId != rectId && rectId != 255) {
         mRectId = rectId;
-        u32 pathId = func_0201f0b4(rectId);
+        u32 pathId = GetRectPathId(rectId);
         if (pathId == 0) {
             mPath = 0;
         } else {

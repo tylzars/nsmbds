@@ -49,8 +49,8 @@ void func_0200696c(u32 param_1, s32 param_2, u8 param_3, u8 param_4, u8 param_5,
     u8 n;
     u32 c;
     data_02087670 = 0;
-    data_02085a18 = param_3;
-    data_02085a14 = param_4;
+    gCurrentGroup = param_3;
+    gCurrentSubgroup = param_4;
     data_02085a4c = param_5;
     b = ComputeFlatItemIndex(param_3, param_4, param_5);
     n = 0;
@@ -62,8 +62,8 @@ void func_0200696c(u32 param_1, s32 param_2, u8 param_3, u8 param_4, u8 param_5,
     }
     SetSlotCount(n);
     func_02020290(param_7);
-    func_02020270(0, param_8);
-    func_02020270(1, param_9);
+    SetSlotCharacter(0, param_8);
+    SetSlotCharacter(1, param_9);
     func_020201c8(0, param_10);
     func_020201c8(1, param_10);
     *((u32 *) (&a)) = 0;

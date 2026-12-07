@@ -66,7 +66,7 @@ s32 UnkStruct_02186a00::TryCreateModelsOrLocateTex() {
     if (mUnk_3f4.InitModelRenderObject(FindSlotFileData(0x4e3), 0, 0) == 0) {
         return FALSE;
     }
-    if (mUnk_514.func_02018cf4(&mUnk_3f4.mUnk_04, FindSlotFileData(0x4e4), 0, 0) == 0) {
+    if (mUnk_514.func_02018cf4(&mUnk_3f4.mRenderObject, FindSlotFileData(0x4e4), 0, 0) == 0) {
         return FALSE;
     }
     return mUnk_484.InitModelRenderObject(FindSlotFileData(0x502), 0, 0) != 0;
@@ -144,7 +144,7 @@ s32 UnkStruct_02186a00::DrawObject() {
 BOOL UnkStruct_02186a00::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault(0);
     RequestEndIfOutOfBounds(0);
-    mUnk_514.func_02018c54();
+    mUnk_514.AdvanceAnimationFrame();
     mUnk_564.func_ov000_020ab2cc();
     return TRUE;
 }

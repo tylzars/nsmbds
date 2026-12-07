@@ -166,7 +166,7 @@ BOOL ModelProjectile::SetupWithDirection(s32 kind, UnkStruct_02039208 *startPos,
     mPos.z = startPos->z;
     mTimer = startValue;
     mDirection = direction;
-    mPosRectId = func_0201f000(&mPos);
+    mPosRectId = GetContainingRectId(&mPos);
     if (scale == 0) {
         mScale.x = 0x1000;
         mScale.y = 0x1000;
@@ -196,7 +196,7 @@ BOOL ModelProjectile::SetupWithRotation(s32 kind, UnkStruct_02039208 *startPos, 
     mPos.z = startPos->z;
     mTimer = startValue;
     mInitValue = initValue;
-    mPosRectId = func_0201f000(&mPos);
+    mPosRectId = GetContainingRectId(&mPos);
     if (scale == 0) {
         mScale.x = 0x1000;
         mScale.y = 0x1000;

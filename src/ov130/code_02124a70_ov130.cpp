@@ -258,7 +258,7 @@ BOOL UnkStruct_02125378::TryInitModelAndAnm(NNSG3dResFileHeader *a, Unk0205a70c 
     }
     mUnk_a8 = d;
     NNS_G3dAnmObjInit(mAnimationObject, mUnk_a0, mUnk_58, 0);
-    mUnk_90.func_0201fe9c(mUnk_a0->mUnk_04, 0, 0x1000, 0);
+    mUnk_90.ResetFrameCounter(mUnk_a0->mUnk_04, 0, 0x1000, 0);
     NNS_G3dRenderObjAddAnmObj(&mRenderObject, mAnimationObject);
     return 1;
 }
@@ -290,7 +290,7 @@ void UnkStruct_02125378::StartAnm(Unk0205a70c *a, s32 b, u32 c, s32 d, u16 e) {
     mUnk_a8 = b;
     NNS_G3dRenderObjRemoveAnmObj(&mRenderObject, mAnimationObject);
     NNS_G3dAnmObjInit(mAnimationObject, v1, mUnk_58, 0);
-    mUnk_90.func_0201fe9c(v1->mUnk_04, c, d, e);
+    mUnk_90.ResetFrameCounter(v1->mUnk_04, c, d, e);
     NNS_G3dRenderObjAddAnmObj(&mRenderObject, mAnimationObject);
 }
 
@@ -342,7 +342,7 @@ BOOL UnkStruct_0212509cB::TryInitModelAndAnmEntries(NNSG3dResFileHeader *a, void
     }
     mUnk_a0 = r;
     mUnk_b8 = d;
-    mUnk_90.func_0201fe9c(r->mUnk_04, 0, 0x1000, 0);
+    mUnk_90.ResetFrameCounter(r->mUnk_04, 0, 0x1000, 0);
     AddAnimationObjectEntry(&mUnk_a8[mUnk_c8]);
     return 1;
 }
@@ -415,7 +415,7 @@ void UnkStruct_0212509cB::func_ov130_02124ca8(Unk0205a70c *a, s32 b, s32 c, s32 
     RemoveAnimationObjectEntry(&mUnk_a8[mUnk_c8]);
     NNS_G3dAnmObjInit(mUnk_a8[mUnk_c8].mAnimationObject, r, mUnk_58, 0);
     AddAnimationObjectEntry(&mUnk_a8[mUnk_c8]);
-    mUnk_90.func_0201fe9c(mUnk_a0->mUnk_04, d, e, f);
+    mUnk_90.ResetFrameCounter(mUnk_a0->mUnk_04, d, e, f);
     if (c <= 0) {
         mUnk_c0 = 0x1000;
         RemoveAnimationObjectEntry(&mUnk_a8[mUnk_c9]);

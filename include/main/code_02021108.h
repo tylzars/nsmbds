@@ -152,12 +152,12 @@ struct Unk02021d78C {
     /* 7ec */ s32 mUnk_7ec;
 };
 
-extern u16 *data_0208b494;
-extern u32 *data_0208b498;
-extern u32 data_0208b49c;
-extern s32 data_0208b4a0;
-extern u32 data_0208b4a4;
-extern UnkStruct_02003080 data_0208b4b4;
+extern u16 *gStripPoints;
+extern u32 *gStripTextureCoords;
+extern u32 gStripTextureImageParam;
+extern s32 gStripPointCount;
+extern u32 gStripTexturePaletteBase;
+extern UnkStruct_02003080 gStripScale;
 extern Unk02021514 data_0208b4c8[];
 extern Unk02021654 *data_0208b4d8[];
 

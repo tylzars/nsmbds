@@ -168,7 +168,7 @@ s32 UnkStruct_02138de4::TryInitOnCreate() {
     if (IsChoiceOwnIndex() != 0) {
         RenderTextToScreenMap(133, 0, 0, 1, 0);
     } else {
-        data_0208ae0c = GetChoiceIndex();
+        gCommandRecordIndex = GetChoiceIndex();
         RenderTextToScreenMap(134, 0, 0, 1, 0);
     }
     mTimer = 480;
@@ -673,7 +673,7 @@ void UnkStruct_021305c4::SaveScreenState() {
     mSavedScrollX = data_0208b5a4;
     mSavedScrollY = data_0208b5ac;
     func_02023b44(0, 0);
-    mUnk_21c = data_0203c30c;
+    mUnk_21c = gRenderedTextIndex;
 }
 
 s32 UnkStruct_021305c4::TryRestoreScreenState(s32 a) {

@@ -56,7 +56,7 @@ BOOL Firebar1::func_ov024_0213ecc0() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mFirebar1Nsbtp.func_02018c74(0, 0, 0x1000, 0);
+        mFirebar1Nsbtp.StartAnimation(0, 0, 0x1000, 0);
     } else if (v1 != -1) {
         s32 v2;
         if (mUnk_1cbe == 0) {
@@ -95,7 +95,7 @@ BOOL Firebar1::func_ov024_0213ecc0() {
             }
             v3 += 12;
         }
-        mFirebar1Nsbtp.func_02018c54();
+        mFirebar1Nsbtp.AdvanceAnimationFrame();
         mRotation.mUnk_08 = mRotation.mUnk_08 + 0xa3d;
     }
     return TRUE;
@@ -107,7 +107,7 @@ s32 Firebar1::TryCreateModelsOrLocateTex() {
         return FALSE;
     }
     void *v2 = FindSlotFileData(0x504);
-    if (mFirebar1Nsbtp.func_02018cf4(&mFirebar1Nsbmd.mUnk_04, v2, 0, mFirebar1Nsbmd.mUnk_5c) != 0) {
+    if (mFirebar1Nsbtp.func_02018cf4(&mFirebar1Nsbmd.mRenderObject, v2, 0, mFirebar1Nsbmd.mUnk_5c) != 0) {
         return TRUE;
     }
     return FALSE;

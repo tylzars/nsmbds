@@ -184,8 +184,8 @@ BOOL Karon::func_ov024_0213d070() {
     s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        mUnk_3f4.func_02019440(2, 0, 0x800, 0);
-        mKaronHeadNsbmdAndNsbca.func_02019440(0, 0, 0x800, 0);
+        mUnk_3f4.StartAnimation(2, 0, 0x800, 0);
+        mKaronHeadNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
         mVelocity.x = data_ov024_0213f0ec[mFacing];
         mUnk_6a8 = 0;
     } else if (v1 != -1) {
@@ -347,7 +347,7 @@ BOOL Karon::func_ov024_0213cb80() {
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
-        mUnk_3f4.func_02019440(0, 0x40000000, 0x800, 0);
+        mUnk_3f4.StartAnimation(0, 0x40000000, 0x800, 0);
         mAlwaysInView = 1;
         mUnk_6be = 1;
         mCollider.mUnk_14.mUnk_14 = mCollider.mUnk_14.mUnk_14 & ~0x400;
@@ -462,7 +462,7 @@ BOOL Karon::func_ov024_0213c710() {
         if (v2 == 0 && mUnk_6b8 == 0) {
             mUnk_6b8 = 1;
             StartSoundId(0x8e, &mPos);
-            mUnk_3f4.func_02019440(1, 0x40000000, 0x800, 0);
+            mUnk_3f4.StartAnimation(1, 0x40000000, 0x800, 0);
         }
         if (((u32) (mUnk_3f4.mUnk_90.mUnk_04 << 4) >> 16) >= 0x38) {
             mUnk_6c1 = 0;
@@ -527,7 +527,7 @@ s32 Karon::TryCreateModelsOrLocateTex() {
 }
 
 void Karon::func_ov024_0213c5b4(void *a) {
-    mUnk_3f4.mUnk_04.mPtrUser = a;
+    mUnk_3f4.mRenderObject.mPtrUser = a;
 }
 
 void WriteKaronNodeRotationZ(NNSG3dRS *a) {

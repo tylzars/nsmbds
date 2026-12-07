@@ -15,8 +15,8 @@ class UnkStruct_02018b68 {
 public:
     UnkStruct_02018b68();
     virtual ~UnkStruct_02018b68();
-    BOOL func_02018b68(u32 *a, u32 b);
-    BOOL func_02018b98(u32 *a, u32 b);
+    BOOL TryReadPaletteBase(u32 *a, u32 b);
+    BOOL TryReadImageParam(u32 *a, u32 b);
     BOOL LocateTexture(NNSG3dResFileHeader *a);
     TextureParams *WriteTextureParamsForRange(TextureParams *b, u32 c, u32 d, u32 e);
     u32 GetPlttBase(u32 b);
@@ -35,8 +35,8 @@ public:
     UnkStruct_02018c3c();
     virtual ~UnkStruct_02018c3c();
     void func_02018c3c(s32 a);
-    void func_02018c54();
-    void func_02018c74(s32 a, u32 b, s32 c, u16 d);
+    void AdvanceAnimationFrame();
+    void StartAnimation(s32 a, u32 b, s32 c, u16 d);
     BOOL func_02018cf4(NNSG3dRenderObj *a, void *b, s32 c, NNSG3dResTex *d);
     void RemoveAnimationObject();
     void AddAnimationObject();
@@ -51,8 +51,8 @@ public:
 
 extern const u32 data_02026ae4[];
 
-BOOL func_02019a88(NNSG3dResTex *a, u32 b, u32 *c);
-BOOL func_02019afc(NNSG3dResTex *a, u32 b, u32 *c);
+BOOL TryReadTexturePaletteBase(NNSG3dResTex *a, u32 b, u32 *c);
+BOOL TryReadTextureImageParam(NNSG3dResTex *a, u32 b, u32 *c);
 void InitG3d(void);
 
 extern "C" {}

@@ -45,11 +45,11 @@ Process *func_ov090_02184b00(void) {
 
 void UnkStruct_021847cc::func_ov090_02184ab8(s32 a) {
     u32 v1;
-    mUnk_00.func_02018b98(&v1, 0);
+    mUnk_00.TryReadImageParam(&v1, 0);
     v1 = v1 & ~0xf0000;
     mTexImageParam = v1;
     u32 v2;
-    mUnk_00.func_02018b68(&v2, 0);
+    mUnk_00.TryReadPaletteBase(&v2, 0);
     mTexPlttBase = v2;
 }
 
@@ -96,13 +96,13 @@ void UnkStruct_021847cc::func_ov090_02184890(UnkStruct_02039208 *a, s32 b) {
 
 void UnkStruct_021847cc::SetStripAndDrawTexturedStrip(UnkStruct_02039208 *a, u16 b) {
     UnkStruct_02039208 v1(0x100000, 0x100000, 0x100000);
-    data_0208b494 = (u16 *) mStripPoints;
-    data_0208b4a0 = 0x12;
-    data_0208b498 = data_ov090_02185484;
-    data_0208b4b4.y = (data_0208b4b4.x = 0x100000);
-    data_0208b4b4.z = 0x100000;
-    data_0208b49c = mTexImageParam;
-    data_0208b4a4 = mTexPlttBase;
+    gStripPoints = (u16 *) mStripPoints;
+    gStripPointCount = 0x12;
+    gStripTextureCoords = data_ov090_02185484;
+    gStripScale.y = (gStripScale.x = 0x100000);
+    gStripScale.z = 0x100000;
+    gStripTextureImageParam = mTexImageParam;
+    gStripTexturePaletteBase = mTexPlttBase;
     UnkStruct_02039208 v2 = *a;
     DrawTexturedStrip((Unk02021338 *) (&v2));
 }

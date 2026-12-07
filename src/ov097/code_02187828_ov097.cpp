@@ -43,7 +43,7 @@ s32 UnkStruct_02188aac::TryCreateModelsOrLocateTex() {
 }
 
 void UnkStruct_02188aac::func_ov097_02188460(void *a) {
-    mWNegiNsbmd.mUnk_04.mPtrUser = a;
+    mWNegiNsbmd.mRenderObject.mPtrUser = a;
 }
 
 void WriteWNegiNodeRotation(NNSG3dRS *a) {

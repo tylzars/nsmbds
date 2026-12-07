@@ -10,9 +10,9 @@
 #include "code_01ffb720.h"
 
 void DrawTexturedStrip(Unk02021338 *a) {
-    u16 *p = data_0208b494;
-    u32 *q = data_0208b498;
-    s32 n = data_0208b4a0;
+    u16 *p = gStripPoints;
+    u32 *q = gStripTextureCoords;
+    s32 n = gStripPointCount;
     s32 h = n >> 1;
     s32 i;
     MtxFx43 *m = &data_02085b20;
@@ -27,17 +27,17 @@ void DrawTexturedStrip(Unk02021338 *a) {
     reg_G3_MTX_TRANS = x;
     reg_G3_MTX_TRANS = y;
     reg_G3_MTX_TRANS = z;
-    s32 z2 = data_0208b4b4.z;
-    s32 y2 = data_0208b4b4.y;
-    s32 x2 = data_0208b4b4.x;
+    s32 z2 = gStripScale.z;
+    s32 y2 = gStripScale.y;
+    s32 x2 = gStripScale.x;
     reg_G3_MTX_SCALE = x2;
     reg_G3_MTX_SCALE = y2;
     reg_G3_MTX_SCALE = z2;
     reg_G3_DIF_AMB = 0xffff;
     reg_G3_SPE_EMI = 0;
     reg_G3_POLYGON_ATTR = 0x031f00c0;
-    reg_G3_TEXIMAGE_PARAM = data_0208b49c;
-    reg_G3_TEXPLTT_BASE = data_0208b4a4;
+    reg_G3_TEXIMAGE_PARAM = gStripTextureImageParam;
+    reg_G3_TEXPLTT_BASE = gStripTexturePaletteBase;
     reg_G3_BEGIN_VTXS = 3;
     reg_G3_TEXCOORD = q[0];
     reg_G3_VTX_16 = p[0] | (p[1] << 16);
@@ -58,16 +58,16 @@ void DrawTexturedStrip(Unk02021338 *a) {
 }
 
 void func_020211f0(void) {
-    u16 *p = data_0208b494;
-    s32 n = data_0208b4a0;
-    u32 *q = data_0208b498;
+    u16 *p = gStripPoints;
+    s32 n = gStripPointCount;
+    u32 *q = gStripTextureCoords;
     s32 h = n >> 1;
     s32 i;
     if (p == NULL || q == NULL || n < 4 || (n & 1) != 0) {
         return;
     }
-    reg_G3_TEXIMAGE_PARAM = data_0208b49c;
-    reg_G3_TEXPLTT_BASE = data_0208b4a4;
+    reg_G3_TEXIMAGE_PARAM = gStripTextureImageParam;
+    reg_G3_TEXPLTT_BASE = gStripTexturePaletteBase;
     reg_G3_BEGIN_VTXS = 3;
     reg_G3_TEXCOORD = q[0];
     reg_G3_VTX_16 = p[0] | (p[1] << 16);
@@ -128,9 +128,9 @@ void func_02021108(Unk02021108A *a) {
     CopyMatrix(data_0208b6e8.mAxes.mElements, r4->mUnk_28.mAxes.mElements);
 }
 
-u16 *data_0208b494;
-u32 data_0208b4a4;
-s32 data_0208b4a0;
-u32 data_0208b49c;
-u32 *data_0208b498;
-UnkStruct_02039208 data_0208b4b4(0, 0, 0);
+u16 *gStripPoints;
+u32 gStripTexturePaletteBase;
+s32 gStripPointCount;
+u32 gStripTextureImageParam;
+u32 *gStripTextureCoords;
+UnkStruct_02039208 gStripScale(0, 0, 0);

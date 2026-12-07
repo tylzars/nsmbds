@@ -1495,7 +1495,6 @@ extern void *data_ov129_0211ea68[];
 extern const Vec3 gPlayerModelScale;
 extern const u16 gShadowVertices[];
 
-
 extern s32 gPlayerOrder[4];
 extern void *data_ov129_0211d2d8[];
 extern void *data_ov129_0211d12c[];
