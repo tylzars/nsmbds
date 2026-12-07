@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+class UnkStruct_02039208;
+
 struct Unk0209b040A {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;
@@ -10,10 +12,16 @@ struct Unk0209b040A {
     /* 08 */ u32 mUnk_08;
 };
 
-struct Unk0201f624B {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 pad_04[4];
+struct Path {
+    s32 GetNearestPointIndex(UnkStruct_02039208 *b);
+    s32 ComputeSegmentLength(s32 b);
+    s32 ComputeLengthToPoint(s32 b);
+    s32 ComputeLength();
+    /* 00 */ u8 mId;
+    /* 01 */ u8 pad_01;
+    /* 02 */ u16 mFirstPointIndex;
+    /* 04 */ u16 mPointCount;
+    /* 06 */ u16 mBits;
 };
 
 struct Unk0209da0c {

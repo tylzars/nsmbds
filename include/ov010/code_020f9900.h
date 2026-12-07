@@ -1,22 +1,11 @@
 #pragma once
 
+#include "main/code_0201f624.h"
 #include "main/unk_types.h"
 #include "types.h"
 
 class UnkStruct_02039208;
 class ReactiveObject;
-
-struct Path {
-    s32 GetNearestPointIndex(UnkStruct_02039208 *b);
-    s32 ComputeSegmentLength(s32 b);
-    s32 ComputeLengthToPoint(s32 b);
-    s32 ComputeLength();
-    /* 00 */ u8 mId;
-    /* 01 */ u8 pad_01;
-    /* 02 */ u16 mFirstPointIndex;
-    /* 04 */ u16 mPointCount;
-    /* 06 */ u16 mBits;
-};
 
 class PathProgressTracker {
 public:

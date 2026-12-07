@@ -1965,7 +1965,7 @@ void TileMapView::AdvancePathOffsetVertical(s32 a) {
 }
 
 s32 TileMapView::IsPathPointReachedHorizontally(s32 a) {
-    Unk020b5e8cA *p;
+    PathPoint *p;
     s32 x;
     s32 t;
     s32 s;
@@ -1984,10 +1984,10 @@ s32 TileMapView::IsPathPointReachedHorizontally(s32 a) {
     e = &mPathScroll[a];
     p = mPathScroll[a].mUnk_04;
     t = data_ov000_020caf18[a].mUnk_08 + 0x80000;
-    y = p->mUnk_00;
+    y = p->mX;
     x = y << 12;
     if (p == e->mUnk_00) {
-        if (y <= p[1].mUnk_00) {
+        if (y <= p[1].mX) {
             if (t < x) {
                 return 0;
             }
@@ -2015,7 +2015,7 @@ s32 TileMapView::IsPathPointReachedHorizontally(s32 a) {
 }
 
 s32 TileMapView::IsPathPointReachedVertically(s32 a) {
-    Unk020b5e8cA *p;
+    PathPoint *p;
     s32 x;
     s32 t;
     s32 s;
@@ -2034,10 +2034,10 @@ s32 TileMapView::IsPathPointReachedVertically(s32 a) {
     e = &mPathScroll[a];
     p = mPathScroll[a].mUnk_04;
     t = data_ov000_020caf38[a].mUnk_08 + 0x60000;
-    y = p->mUnk_02;
+    y = p->mY;
     x = y << 12;
     if (p == e->mUnk_00) {
-        if (y <= p[1].mUnk_02) {
+        if (y <= p[1].mY) {
             if (t < x) {
                 return 0;
             }
@@ -2073,8 +2073,8 @@ void TileMapView::func_ov000_020b617c(s32 a) {
 
 void TileMapView::AdvanceToNextPathPoint(UnkStruct_02039208 *a, s32 b) {
     u8 *p;
-    Unk020b5e8cA *r7;
-    Unk020b5e8cA *r6;
+    PathPoint *r7;
+    PathPoint *r6;
     s32 t;
     s32 s;
     s32 v1;
@@ -2082,7 +2082,7 @@ void TileMapView::AdvanceToNextPathPoint(UnkStruct_02039208 *a, s32 b) {
     s32 q;
     s32 t0;
     s32 t1;
-    Unk020b5e8cA **v2;
+    PathPoint **v2;
     UnkStruct_02039208 *z;
     p = &data_ov000_020cacd4[b];
     n = *p;
@@ -2143,20 +2143,20 @@ void TileMapView::AdvanceToNextPathPoint(UnkStruct_02039208 *a, s32 b) {
         z = &data_ov000_020caed8[b];
         mPathScroll[b].mUnk_30 = z->x;
     }
-    mPathScroll[b].mUnk_08 = r7->mUnk_00 << 12;
-    mPathScroll[b].mUnk_0c = r7->mUnk_02 << 12;
-    q = FX_Atan2Idx(r7->mUnk_02 - r6->mUnk_02 << 12, r7->mUnk_00 - r6->mUnk_00 << 12) >> 4;
+    mPathScroll[b].mUnk_08 = r7->mX << 12;
+    mPathScroll[b].mUnk_0c = r7->mY << 12;
+    q = FX_Atan2Idx(r7->mY - r6->mY << 12, r7->mX - r6->mX << 12) >> 4;
     t = data_02080304[q * 2 + 1];
-    t0 = (s32) ((s64) t * r6->mUnk_04 + 0x800 >> 12);
+    t0 = (s32) ((s64) t * r6->mTargetSpeed + 0x800 >> 12);
     mPathScroll[b].mUnk_18 = t0;
     if (t0 != 0) {
-        mPathScroll[b].mUnk_20 = (s32) ((s64) t * r6->mUnk_08 + 0x800 >> 12);
+        mPathScroll[b].mUnk_20 = (s32) ((s64) t * r6->mSpeedPerCall + 0x800 >> 12);
     }
     v1 = data_02080304[q * 2];
-    t1 = (s32) ((s64) v1 * r6->mUnk_04 + 0x800 >> 12);
+    t1 = (s32) ((s64) v1 * r6->mTargetSpeed + 0x800 >> 12);
     mPathScroll[b].mUnk_1c = t1;
     if (t1 != 0) {
-        mPathScroll[b].mUnk_24 = (s32) ((s64) v1 * r6->mUnk_08 + 0x800 >> 12);
+        mPathScroll[b].mUnk_24 = (s32) ((s64) v1 * r6->mSpeedPerCall + 0x800 >> 12);
     }
     *v2 = r7;
     data_ov000_020cacd4[b]++;
@@ -2164,14 +2164,14 @@ void TileMapView::AdvanceToNextPathPoint(UnkStruct_02039208 *a, s32 b) {
 
 void TileMapView::StartPathScroll(u32 a, u16 b) {
     Path *entry;
-    Unk020b5e8cA *element;
+    PathPoint *element;
     u32 shifted;
     u32 nibble;
 
     entry = FindPathById(a);
     mPathScroll[0].mUnk_34 = entry->mPointCount;
     mPathScroll[1].mUnk_34 = entry->mPointCount;
-    element = (Unk020b5e8cA *) data_0208b168[11] + entry->mFirstPointIndex;
+    element = (PathPoint *) data_0208b168[11] + entry->mFirstPointIndex;
     mPathScroll[0].mUnk_00 = element;
     mPathScroll[0].mUnk_04 = element;
     mPathScroll[1].mUnk_04 = element;
@@ -5428,12 +5428,12 @@ void TileMapView::ResetBg1Layer(s32 b) {
     u32 d;
     d = func_0201f13c(gSlotEntries[b]->mUnk_12);
     e = func_0201f2e0(d)->mUnk_02;
-    f = func_0201f2e0(d)->mUnk_0e;
+    f = func_0201f2e0(d)->mUnk_0e_u16;
     if (f & 0x8000) {
         f |= -0x10000;
     }
     f <<= 15;
-    if (func_0201f2e0(d)->mUnk_0c & 0x10) {
+    if (func_0201f2e0(d)->mUnk_0c_u16 & 0x10) {
         f += 0x20000;
     } else {
         f -= 0x20000;

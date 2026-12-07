@@ -103,7 +103,7 @@ void func_0201f624(s32 a, s32 b) {
     u32 size;
     u32 total;
     s32 slot;
-    Unk0201f624B *h;
+    Path *h;
     s32 cnt;
     u32 add;
     s32 entry;
@@ -250,11 +250,11 @@ void func_0201f624(s32 a, s32 b) {
         gTableRecordCounts[6] = total;
         operator delete(r);
     }
-    h = (Unk0201f624B *) data_0208b168[10];
+    h = (Path *) data_0208b168[10];
     cnt = gTableRecordCounts[10];
     add = gTableRecordCounts[11];
     for (entry = 0; entry < cnt; entry++) {
-        h->mUnk_02 += add;
+        h->mFirstPointIndex += add;
         h++;
     }
 }
@@ -342,7 +342,7 @@ BOOL SplitFlatItemIndex(s32 flatIndex, s32 *group, s32 *subgroup, s32 *item) {
 
 void func_0201f3a4(void) {
     u8 f[0x146];
-    Unk0201f3a4 *p;
+    Unk0209b040A *p;
     s32 n;
     s32 k;
     s32 i;
@@ -353,7 +353,7 @@ void func_0201f3a4(void) {
     }
 
     n = gTableRecordCounts[6];
-    p = (Unk0201f3a4 *) data_0208b168[6];
+    p = (Unk0209b040A *) data_0208b168[6];
     b = n;
     for (i = 0; i < b; i++) {
         f[p->mUnk_00] = 1;
@@ -387,12 +387,12 @@ Unk0201f340 *func_0201f340(u32 a) {
     return b;
 }
 
-Unk0201f2e0 *func_0201f2e0(u32 a) {
-    Unk0201f2e0 *e;
+Unk0201e1d4C *func_0201f2e0(u32 a) {
+    Unk0201e1d4C *e;
     u32 i;
     u32 n;
-    Unk0201f2e0 *b;
-    b = (Unk0201f2e0 *) data_0208b168[2];
+    Unk0201e1d4C *b;
+    b = (Unk0201e1d4C *) data_0208b168[2];
     n = gTableRecordCounts[2];
     e = b;
     for (i = 0; i < n; i++, e++) {

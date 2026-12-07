@@ -1,22 +1,11 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0201da28.h"
 
 class TileMapView;
 
 typedef void (TileMapView::*Unk020bc67cFn)(s32);
-
-struct Unk020bc67cA {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 pad_08[4];
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u8 pad_10[2];
-    /* 12 */ u16 mUnk_12;
-};
 
 extern u32 data_ov000_020c9914[];
 extern u32 data_ov000_020c97e4[];

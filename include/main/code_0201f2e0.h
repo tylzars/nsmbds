@@ -1,17 +1,8 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0201da28.h"
 #include "autoload_2/code_0204c568.h"
-
-struct Unk0201f2e0 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 pad_04[6];
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u8 pad_10[4];
-};
 
 struct Unk0201f340 {
     /* 00 */ s32 mUnk_00;
@@ -21,11 +12,6 @@ struct Unk0201f340 {
     /* 10 */ u16 mUnk_10;
     /* 12 */ u16 mUnk_12;
     /* 14 */ u8 pad_14[4];
-};
-
-struct Unk0201f3a4 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[10];
 };
 
 struct Unk0201f518 {
@@ -50,4 +36,4 @@ u8 func_0201f518(s32 a);
 BOOL SplitFlatItemIndex(s32 a, s32 *b, s32 *c, s32 *d);
 void func_0201f3a4(void);
 Unk0201f340 *func_0201f340(u32 a);
-Unk0201f2e0 *func_0201f2e0(u32 a);
+Unk0201e1d4C *func_0201f2e0(u32 a);
