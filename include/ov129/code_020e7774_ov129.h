@@ -1,22 +1,12 @@
 #pragma once
 
 #include "types.h"
+#include "ov127/code_02099c38_ov127.h"
 
 struct Unk020247c8;
 class UnkStruct_020e7260;
 
-struct Unk02099f14A {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
-};
-
-struct Unk02099f14B {
-    /* 00 */ u8 pad_00[0x6];
-    /* 06 */ u16 mUnk_06;
-};
-
 s32 func_ov130_02123178(s32 a, s32 b, s32 c, s16 d);
-Unk020247c8 *DrawScaledEntryOnUpper(void *a, s32 b, s32 c, s32 d, s32 e, s32 f, u16 g);
 extern void *data_ov127_020b4974[];
 
 extern const s32 gMultiCurtainStartXs[];

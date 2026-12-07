@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov127/code_02099c38_ov127.h"
 #include "ov127/unk_types.h"
 #include "ov127/code_0209ce28_ov127.h"
 #include "ov127/code_0209dcac_ov127.h"
@@ -219,16 +220,6 @@ struct Unk020247c8;
 void func_ov130_021232bc(s32 a);
 void func_ov130_021232a8(s32 a);
 s32 func_ov130_02123178(s32 a, s32 b, s32 c, s16 d);
-struct Unk02099f14A {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
-};
-struct Unk02099f14B {
-    /* 00 */ u8 pad_00[0x6];
-    /* 06 */ u16 mUnk_06;
-};
-Unk020247c8 *DrawScaledEntryByRow(void *a, s32 b, s32 c, s32 d, s32 e, s32 f, u16 g);
-Unk020247c8 *DrawScaledEntryOnUpper(void *a, s32 b, s32 c, s32 d, s32 e, s32 f, u16 g);
 extern const s32 gCurtainStartXs[];
 extern const s32 gReflectSpeeds[];
 extern const u16 gCorrectSoundIdsByTier[];

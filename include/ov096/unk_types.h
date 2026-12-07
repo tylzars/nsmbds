@@ -9,6 +9,7 @@
 #include "main/code_02019c88.h"
 #include "main/code_020030d8.h"
 #include "main/code_0200a234.h"
+#include "ov107/unk_types.h"
 
 class Kuruma4;
 
@@ -16,21 +17,6 @@ typedef void (Kuruma4::*Unk02188054Fn)();
 typedef BOOL (Kuruma4::*Unk02188054FnA)(s32);
 
 void LoadWTutaNsbtx(void);
-
-class PendulumChain : public ReactiveObject {
-public:
-    virtual ~PendulumChain() {}
-    virtual s32 TryInitOnCreate();
-    virtual s32 Release();
-    virtual s32 DrawObject();
-    virtual void NotifyEndRequested();
-    virtual BOOL AdvanceNormalState();
-
-    /* 3f4 */ UnkStruct_02160bd4 mRopeDrawer;
-    /* 6b4 */ UnkStruct_02019c88 mSegmentChain;
-    /* 720 */ s32 mTotalLength;
-    /* 724 */ u8 pad_724[0x60];
-};
 
 class UnkStruct_020391e8;
 class UnkStruct_02039208;
