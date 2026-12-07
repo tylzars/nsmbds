@@ -188,6 +188,7 @@ src/ov129/code_020dbc74_ov129.cpp:
     .rodata     start:0x02115628 end:0x02115794
     .ctor       start:0x02118358 end:0x0211835c
     .text       start:0x020dbc74 end:0x020df994
+    .bss        start:0x02121e0c end:0x02121edc
 
 // provisional: file name and boundaries
 src/ov129/code_020df994_ov129.cpp:
@@ -360,6 +361,7 @@ src/ov129/code_021087ac_ov129.cpp:
     .text       start:0x021087ac end:0x0210d5cc
     .init       start:0x02117f20 end:0x02118114
     .ctor       start:0x0211837c end:0x02118380
+    .rodata     start:0x021160c8 end:0x021161ac
 
 // provisional: file name and boundaries
 src/ov129/code_0210d5cc_ov129.cpp:
