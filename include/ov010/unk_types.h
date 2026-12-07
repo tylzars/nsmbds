@@ -430,17 +430,6 @@ public:
     /* 2f */ u8 mAngleTimer;
 };
 
-class SpinJumpStartParams {
-public:
-    SpinJumpStartParams();
-    SpinJumpStartParams(s32 a, s16 b, u8 c);
-    virtual ~SpinJumpStartParams();
-
-    /* 04 */ s32 mJumpSpeed;
-    /* 08 */ s16 mSpinAnglePerCall;
-    /* 0a */ u8 mWithSound;
-};
-
 class JumpStartParams {
 public:
     JumpStartParams();
@@ -452,6 +441,17 @@ public:
     /* 09 */ u8 mRefreshChain;
     /* 0a */ u8 mForceSpeed;
     /* 0b */ s8 mJumpKind;
+};
+
+class SpinJumpStartParams {
+public:
+    SpinJumpStartParams();
+    SpinJumpStartParams(s32 a, s16 b, u8 c);
+    virtual ~SpinJumpStartParams();
+
+    /* 04 */ s32 mJumpSpeed;
+    /* 08 */ s16 mSpinAnglePerCall;
+    /* 0a */ u8 mWithSound;
 };
 
 class UnkStruct_021212c8 {
