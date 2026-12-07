@@ -33,29 +33,27 @@
 #include "main/code_02023f80.h"
 #include "ov127/code_02099c38_ov127.h"
 
-static inline Unk020f07e4Fn func_ov129_0211a744_inline() {
-    return &UnkStruct_020f07e4::NopHandler;
+static inline Unk020f07e4Fn func_ov129_0211a764_inline() {
+    return &UnkStruct_020f07e4::AdvanceDealThenCountdown;
+}
+
+Unk02118e0c data_ov129_0211a78c = {func_ov129_020f09f4, 0x17f017f, 2, 6, data_ov129_0211a77c};
+
+static inline Unk020f07e4Fn func_ov129_0211a74c_inline() {
+    return &UnkStruct_020f07e4::AdvanceTimerThenShowResult;
 }
 
 static inline Unk020f07e4Fn func_ov129_0211a75c_inline() {
     return &UnkStruct_020f07e4::AdvanceSecondsAndPieces;
 }
 
-static inline Unk020f07e4Fn func_ov129_0211a74c_inline() {
-    return &UnkStruct_020f07e4::AdvanceTimerThenShowResult;
-}
-
-static inline Unk020f07e4Fn func_ov129_0211a73c_inline() {
-    return &UnkStruct_020f07e4::EnterClearingWhenNoneFlyingOrBusy;
-}
-
 static inline Unk020f07e4Fn func_ov129_0211a754_inline() {
     return &UnkStruct_020f07e4::AdvanceClearingPieces;
 }
 
-static inline Unk020f07e4Fn func_ov129_0211a764_inline() {
-    return &UnkStruct_020f07e4::AdvanceDealThenCountdown;
-}
+s32 gMultiKindCount;
+
+static inline Unk020f07e4Fn func_ov129_0211a73c_inline();
 
 MultiPiece::MultiPiece() : mPrevPiece(NULL), mNextPiece(NULL) {}
 
@@ -124,8 +122,6 @@ void UnkStruct_020f07e4::ResetTimersAndEnterDealState() {
     mHandlerFunc = func_ov129_0211a764_inline();
 }
 
-s32 gMultiPiecesPerKind;
-s32 data_ov129_0211a77c[4] = {0x12, 0xe, 0xd, 0x2f};
 
 void UnkStruct_020f07e4::AdvanceDealThenCountdown() {
     static PlaneVector countPanelTarget(0xe8000, 0x60000);
@@ -171,8 +167,11 @@ void UnkStruct_020f07e4::AdvanceDealThenCountdown() {
 u16 gMultiPieceImageIndices[46] = {0, 0,   0,   0, 0, 0, 1,    2,   4, 3, 0, 1,    2,    6,   5, 0,
                                    1, 2,   8,   7, 0, 1, 2,    0xa, 9, 0, 1, 2,    0xc,  0xb, 0, 1,
                                    2, 0xe, 0xd, 0, 1, 2, 0x10, 0xf, 0, 1, 2, 0x12, 0x11, 0};
-s32 gMultiKindCount;
-Unk02118e0c data_ov129_0211a78c = {func_ov129_020f09f4, 0x17f017f, 2, 6, data_ov129_0211a77c};
+
+static inline Unk020f07e4Fn func_ov129_0211a744_inline() {
+    return &UnkStruct_020f07e4::NopHandler;
+}
+
 void *gMultiPieceImages[38] = {
     data_ov127_020b2d40.mUnk_00, data_ov127_020b2d40.mUnk_04, data_ov127_020b2d40.mUnk_08, data_ov127_020b2d40.mUnk_2c,
     data_ov127_020b2d40.mUnk_30, data_ov127_020b2d40.mUnk_34, data_ov127_020b2d40.mUnk_38, data_ov127_020b2d40.mUnk_0c,
@@ -184,6 +183,7 @@ void *gMultiPieceImages[38] = {
     data_ov127_020b2d40.mUnk_70, data_ov127_020b2d40.mUnk_74, data_ov127_020b2d40.mUnk_80, data_ov127_020b2d40.mUnk_84,
     data_ov127_020b2d40.mUnk_78, data_ov127_020b2d40.mUnk_7c, data_ov127_020b2d40.mUnk_98, data_ov127_020b2d40.mUnk_9c,
     data_ov127_020b2d40.mUnk_a0, data_ov127_020b2d40.mUnk_a4};
+s32 data_ov129_0211a77c[4] = {0x12, 0xe, 0xd, 0x2f};
 
 void UnkStruct_020f07e4::EnterRoundState() {
     mDealProgress = 0;
@@ -352,6 +352,12 @@ void UnkStruct_020f07e4::AdvanceTimerThenShowResult() {
         func_ov129_020b91cc(11);
     }
     EnterNopState();
+}
+
+s32 gMultiPiecesPerKind;
+
+static inline Unk020f07e4Fn func_ov129_0211a73c_inline() {
+    return &UnkStruct_020f07e4::EnterClearingWhenNoneFlyingOrBusy;
 }
 
 void UnkStruct_020f07e4::EnterNopState() {

@@ -2671,12 +2671,12 @@ _ZTV18UnkStruct_020ead90 kind:data(word[34]) addr:0x0211a5bc
 data_ov129_0211a694 kind:data(any) addr:0x0211a694
 data_ov129_0211a6a0 kind:data(any) addr:0x0211a6a0
 _ZTV18UnkStruct_020ec240 kind:data(word[34]) addr:0x0211a6b4
-@2260 kind:data(any) addr:0x0211a73c local
-@2227 kind:data(any) addr:0x0211a744 local
-@2254 kind:data(any) addr:0x0211a74c local
-@2266 kind:data(any) addr:0x0211a754 local
-@2233 kind:data(any) addr:0x0211a75c local
-@2272 kind:data(any) addr:0x0211a764 local
+@2495 kind:data(any) addr:0x0211a73c local
+@2336 kind:data(any) addr:0x0211a744 local
+@2258 kind:data(any) addr:0x0211a74c local
+@2270 kind:data(any) addr:0x0211a754 local
+@2264 kind:data(any) addr:0x0211a75c local
+@2252 kind:data(any) addr:0x0211a764 local
 _ZTV10MultiPiece kind:data(any) addr:0x0211a76c
 data_ov129_0211a77c kind:data(any) addr:0x0211a77c
 data_ov129_0211a78c kind:data(any) addr:0x0211a78c
@@ -3774,14 +3774,14 @@ gMultiPairDealStepAdvanceFuncs kind:bss addr:0x02122034
 gMultiPairCardStateAdvanceFuncs kind:bss addr:0x02122064
 gMultiCardImages kind:bss(size=0x5c) addr:0x0212209c
 gMultiPenaltyTouchCount kind:bss(size=0x4) addr:0x021220f8
-data_ov129_021220fc kind:bss addr:0x021220fc
-data_ov129_02122100 kind:bss addr:0x02122100
+_ZGVcountPanelTarget$2470 kind:bss addr:0x021220fc local
+_ZGVcountPanelTarget$2308 kind:bss addr:0x02122100 local
 gMultiPiecesPerKind kind:bss addr:0x02122104
 gMultiKindCount kind:bss addr:0x02122108
-data_ov129_0212210c kind:bss addr:0x0212210c
-data_ov129_02122118 kind:bss addr:0x02122118
-data_ov129_02122124 kind:bss addr:0x02122124
-data_ov129_02122130 kind:bss addr:0x02122130
+@2311 kind:bss addr:0x0212210c local
+countPanelTarget$2308 kind:bss addr:0x02122118 local
+@2473 kind:bss addr:0x02122124 local
+countPanelTarget$2470 kind:bss addr:0x02122130 local
 gMultiPieceImages kind:bss addr:0x0212213c
 gMultiFlyerMarkerStateAdvanceFuncs kind:bss addr:0x021221d4
 gMultiFlyerWaveStepAdvanceFuncs kind:bss addr:0x021221e4
