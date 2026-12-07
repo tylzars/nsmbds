@@ -177,12 +177,8 @@ public:
     BOOL func_ov130_021245d0(s32 a);
     void func_ov130_0212469c(s32 a, s32 b, s32 c, s16 d, s16 e);
 
-    /* 20 */ void *mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ void *mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
+    /* 20 */ UnkStruct_020391e8 mUnk_20;
+    /* 2c */ UnkStruct_020391e8 mUnk_2c;
     /* 38 */ s32 mUnk_38;
     /* 3c */ s32 mUnk_3c;
 };

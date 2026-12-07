@@ -175,15 +175,9 @@ void UnkStruct_0212497c::func_ov130_02124794() {
     mUnk_0c = mUnk_18;
 }
 
-UnkStruct_021246cc::UnkStruct_021246cc() {
-    mUnk_20 = data_020391e8;
-    mUnk_2c = data_020391e8;
-}
+UnkStruct_021246cc::UnkStruct_021246cc() {}
 
-UnkStruct_021246cc::~UnkStruct_021246cc() {
-    mUnk_2c = data_020391e8;
-    mUnk_20 = data_020391e8;
-}
+UnkStruct_021246cc::~UnkStruct_021246cc() {}
 
 void UnkStruct_021246cc::func_ov130_0212469c(s32 a, s32 b, s32 c, s16 d, s16 e) {
     func_ov130_02124934(a, b, c, d, e);
@@ -193,13 +187,13 @@ void UnkStruct_021246cc::func_ov130_0212469c(s32 a, s32 b, s32 c, s16 d, s16 e) 
 void UnkStruct_021246cc::UpdateItem() {
     if (mUnk_3c != 0) {
         if (mUnk_3c == 2) {
-            ((UnkStruct_020391e8 *) &mUnk_20)->ApproachTarget((UnkStruct_020391e8 *) &mUnk_2c, 0x400, mUnk_38, 0x800);
+            mUnk_20.ApproachTarget(&mUnk_2c, 0x400, mUnk_38, 0x800);
         } else {
-            func_02043d5c((UnkStruct_020391e8 *) &mUnk_20, (UnkStruct_020391e8 *) &mUnk_2c, mUnk_38);
+            func_02043d5c(&mUnk_20, &mUnk_2c, mUnk_38);
         }
-        mUnk_04 = mUnk_24 >> 12;
-        mUnk_06 = mUnk_28 >> 12;
-        if (mUnk_04 == (s16) (mUnk_30 >> 12) && mUnk_06 == (s16) (mUnk_34 >> 12)) {
+        mUnk_04 = mUnk_20.mUnk_04 >> 12;
+        mUnk_06 = mUnk_20.mUnk_08 >> 12;
+        if (mUnk_04 == (s16) (mUnk_2c.mUnk_04 >> 12) && mUnk_06 == (s16) (mUnk_2c.mUnk_08 >> 12)) {
             mUnk_3c = 0;
         }
     }
@@ -217,25 +211,25 @@ void UnkStruct_021246cc::func_ov130_0212456c(UnkStruct_020391e8 *a, s32 b) {
     if (mUnk_04 == a->mUnk_04 >> 12 && mUnk_06 == a->mUnk_08 >> 12) {
         return;
     }
-    mUnk_24 = mUnk_04 << 12;
-    mUnk_28 = mUnk_06 << 12;
-    mUnk_30 = a->mUnk_04;
-    mUnk_34 = a->mUnk_08;
+    mUnk_20.mUnk_04 = mUnk_04 << 12;
+    mUnk_20.mUnk_08 = mUnk_06 << 12;
+    mUnk_2c.mUnk_04 = a->mUnk_04;
+    mUnk_2c.mUnk_08 = a->mUnk_08;
     mUnk_38 = b;
     mUnk_3c = 1;
 }
 
 void UnkStruct_021246cc::func_ov130_021244e8(UnkStruct_020391e8 *a, s32 b) {
-    if (mUnk_3c == 2 && a->IsEqualTo(&mUnk_30) != 0) {
+    if (mUnk_3c == 2 && a->IsEqualTo(&mUnk_2c.mUnk_04) != 0) {
         return;
     }
     if (mUnk_04 == a->mUnk_04 >> 12 && mUnk_06 == a->mUnk_08 >> 12) {
         return;
     }
-    mUnk_24 = mUnk_04 << 12;
-    mUnk_28 = mUnk_06 << 12;
-    mUnk_30 = a->mUnk_04;
-    mUnk_34 = a->mUnk_08;
+    mUnk_20.mUnk_04 = mUnk_04 << 12;
+    mUnk_20.mUnk_08 = mUnk_06 << 12;
+    mUnk_2c.mUnk_04 = a->mUnk_04;
+    mUnk_2c.mUnk_08 = a->mUnk_08;
     mUnk_38 = b;
     mUnk_3c = 2;
 }
