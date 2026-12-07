@@ -1444,7 +1444,7 @@ gCommandGlyphIndices kind:data(any) addr:0x020267c4
 gGlyphMasks kind:data(any) addr:0x020267cc
 data_020267d4 kind:data(any) addr:0x020267d4
 gGlyphCodes kind:data(word[194]) addr:0x020267dc
-data_02026ae4 kind:data(any) addr:0x02026ae4
+data_02026ae4 kind:data(word[5]) addr:0x02026ae4
 data_02026af8 kind:data(word[47]) addr:0x02026af8
 data_02026bb4 kind:data(word[47]) addr:0x02026bb4
 gSlotPlayerObjectIds kind:data(word) addr:0x02026c70
@@ -1731,7 +1731,7 @@ _ZTV18UnkStruct_02019bc8 kind:data(any) addr:0x0203c4b4
 _ZTV18UnkStruct_02018c3c kind:data(any) addr:0x0203c4c4
 _ZTV18UnkStruct_02018fb8 kind:data(any) addr:0x0203c4d4
 _ZTV18UnkStruct_020194e0 kind:data(any) addr:0x0203c4f4
-_ZTV18UnkStruct_02019948 kind:data(any) addr:0x0203c514
+_ZTV18UnkStruct_02019948 kind:data(word[8]) addr:0x0203c514
 @2661 kind:data(any) addr:0x0203c534 local
 @2820 kind:data(any) addr:0x0203c53c local
 @2669 kind:data(any) addr:0x0203c544 local
