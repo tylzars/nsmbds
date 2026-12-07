@@ -1103,7 +1103,7 @@ BOOL KoopaNew::StartMoveToEdge() {
 
 void KoopaNew::StartRandomAttack(s32 argument) {
     static Unk021388a8FnB attackFuncs[4] = {func_ov013_0213b768_inline(), func_ov013_0213b878_inline(),
-                                           func_ov013_0213b730_inline(), func_ov013_0213b870_inline()};
+                                            func_ov013_0213b730_inline(), func_ov013_0213b870_inline()};
     Unk0213b484 masks = gAttackChoiceMasks;
     u32 randomValue = (AdvanceRandomAndSetCaller() & 0x7fff) * 0x7fff;
     s32 mask = masks.mUnk_00[GetAttackRaised()];
@@ -1112,13 +1112,13 @@ void KoopaNew::StartRandomAttack(s32 argument) {
 
 void KoopaNew::StartDefeatSequence(s32 argument) {
     static Unk021388a8FnB kindFuncs[3] = {func_ov013_0213ba70_inline(), func_ov013_0213b848_inline(),
-                                         func_ov013_0213b850_inline()};
+                                          func_ov013_0213b850_inline()};
     SetKoopaNewCurrentFunc(this, kindFuncs[mKind], 1);
 }
 
 void KoopaNew::StartCarrySequence(s32 argument) {
     static Unk021388a8FnB kindFuncs[3] = {func_ov013_0213b860_inline(), func_ov013_0213b868_inline(),
-                                         func_ov013_0213ba38_inline()};
+                                          func_ov013_0213ba38_inline()};
     SetKoopaNewCurrentFunc(this, kindFuncs[mKind], 1);
 }
 

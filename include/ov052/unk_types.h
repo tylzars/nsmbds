@@ -258,7 +258,7 @@ public:
     /* 17f */ u8 mIsGoingBack;
     /* 180 */ u8 mHasLastFoundId;
     /* 181 */ u8 pad_181[0x3];
-    /* 184 */ UnkStruct_02003878 mSubScreen;
+    /* 184 */ SubScreenAnimation mSubScreen;
     /* 204 */ UnkStruct_02010b34 mValueExchange;
     /* 21c */ u8 mSentValue;
     /* 21d */ u8 mUnk_21d;

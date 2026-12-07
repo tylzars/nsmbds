@@ -4,5 +4,5 @@
 
 class Process;
 
-BOOL func_ov090_02184364(void);
-Process *func_ov090_02184b00(void);
+BOOL LoadTiltingMushroomFiles(void);
+Process *CreateTiltingMushroom(void);

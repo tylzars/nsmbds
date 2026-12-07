@@ -248,11 +248,11 @@ _ZN11LobbyScreen10DrawObjectEv kind:function(arm,size=0x8c) addr:0x02128f2c
 _ZN11LobbyScreen16AdvanceOnExecuteEv kind:function(arm,size=0x984) addr:0x02128fb8
 _ZN11LobbyScreen15TryInitOnCreateEv kind:function(arm,size=0x55c) addr:0x0212993c
 _Z17CreateLobbyScreenv kind:function(arm,size=0x8c) addr:0x02129e98
-_ZN18UnkStruct_02138bc8D1Ev kind:function(arm,size=0x74) addr:0x02129f24 weak
-_ZN18UnkStruct_02138bc8D0Ev kind:function(arm,size=0x7c) addr:0x02129f98 weak
-_ZN18UnkStruct_02138bb019func_ov130_0212a014Ev kind:function(arm,size=0xec) addr:0x0212a014
-_ZN18UnkStruct_02138bb019func_ov130_0212a100EP12Unk02138bb0Aiiiii kind:function(arm,size=0x68) addr:0x0212a100
-_ZN18UnkStruct_02138bb022TryContinueVBlankWriteEv kind:function(arm,size=0x78) addr:0x0212a168
+_ZN11TallyScreenD1Ev kind:function(arm,size=0x74) addr:0x02129f24 weak
+_ZN11TallyScreenD0Ev kind:function(arm,size=0x7c) addr:0x02129f98 weak
+_ZN22BackgroundAffineWriter16UpdateScalePulseEv kind:function(arm,size=0xec) addr:0x0212a014
+_ZN22BackgroundAffineWriter21ResetBackgroundAffineEP12Unk02138bb0Aiiiii kind:function(arm,size=0x68) addr:0x0212a100
+_ZN22BackgroundAffineWriter22TryContinueVBlankWriteEv kind:function(arm,size=0x78) addr:0x0212a168
 _ZN10ExitButton8DrawItemEv kind:function(arm,size=0x4c) addr:0x0212a1e0
 _ZN10ExitButton16TryTakeExitPressEi kind:function(arm,size=0x34) addr:0x0212a22c
 _ZN10ExitButton15ResetExitButtonEv kind:function(arm,size=0x40) addr:0x0212a260
@@ -278,24 +278,24 @@ _ZN8TallyRow12InitTallyRowEiiiiPhh kind:function(arm,size=0x124) addr:0x0212ada0
 _ZN8TallyRowD0Ev kind:function(arm,size=0x34) addr:0x0212aec4
 _ZN8TallyRowD1Ev kind:function(arm,size=0x2c) addr:0x0212aef8
 _ZN8TallyRowC1Ev kind:function(arm,size=0x2c) addr:0x0212af24
-_ZN18UnkStruct_02138bc819func_ov130_0212af50Ev kind:function(arm,size=0xfc) addr:0x0212af50
-_ZN18UnkStruct_02138bc819func_ov130_0212b04cEv kind:function(arm,size=0x25c) addr:0x0212b04c
-_ZN18UnkStruct_02138bc818RefreshChoiceIndexEv kind:function(arm,size=0xcc) addr:0x0212b2a8
-_ZN18UnkStruct_02138bc819func_ov130_0212b374Ev kind:function(arm,size=0x2e0) addr:0x0212b374
-_ZN18UnkStruct_02138bc819func_ov130_0212b654Ev kind:function(arm,size=0x1c4) addr:0x0212b654
-_ZN18UnkStruct_02138bc811SortIndicesEv kind:function(arm,size=0x198) addr:0x0212b818
+_ZN11TallyScreen16UpdateBackgroundEv kind:function(arm,size=0xfc) addr:0x0212af50
+_ZN11TallyScreen14LoadBackgroundEv kind:function(arm,size=0x25c) addr:0x0212b04c
+_ZN11TallyScreen18RefreshChoiceIndexEv kind:function(arm,size=0xcc) addr:0x0212b2a8
+_ZN11TallyScreen14AdvanceReorderEv kind:function(arm,size=0x2e0) addr:0x0212b374
+_ZN11TallyScreen11RankByScoreEv kind:function(arm,size=0x1c4) addr:0x0212b654
+_ZN11TallyScreen11SortIndicesEv kind:function(arm,size=0x198) addr:0x0212b818
 ClearFourWordTable kind:function(arm,size=0x24) addr:0x0212b9b0
-_ZN18UnkStruct_02138bc819func_ov130_0212b9d4Ev kind:function(arm,size=0x78) addr:0x0212b9d4
-_ZN18UnkStruct_02138bc819func_ov130_0212ba4cEv kind:function(arm,size=0x88) addr:0x0212ba4c
-_ZN18UnkStruct_02138bc819func_ov130_0212bad4Ev kind:function(arm,size=0x60) addr:0x0212bad4
-_ZN18UnkStruct_02138bc819func_ov130_0212bb34Ev kind:function(arm,size=0x88) addr:0x0212bb34
-_ZN18UnkStruct_02138bc819func_ov130_0212bbbcEv kind:function(arm,size=0x6c) addr:0x0212bbbc
-_ZN18UnkStruct_02138bc819func_ov130_0212bc28Ev kind:function(arm,size=0x154) addr:0x0212bc28
-_ZN18UnkStruct_02138bc87ReleaseEv kind:function(arm,size=0x28) addr:0x0212bd7c
-_ZN18UnkStruct_02138bc810DrawObjectEv kind:function(arm,size=0x1c8) addr:0x0212bda4
-_ZN18UnkStruct_02138bc816AdvanceOnExecuteEv kind:function(arm,size=0x1010) addr:0x0212bf6c
-_ZN18UnkStruct_02138bc815TryInitOnCreateEv kind:function(arm,size=0x70c) addr:0x0212cf7c
-_Z19func_ov130_0212d688v kind:function(arm,size=0x84) addr:0x0212d688
+_ZN11TallyScreen16DrawChoiceNoticeEv kind:function(arm,size=0x78) addr:0x0212b9d4
+_ZN11TallyScreen11DrawOwnRankEv kind:function(arm,size=0x88) addr:0x0212ba4c
+_ZN11TallyScreen10DrawBannerEv kind:function(arm,size=0x60) addr:0x0212bad4
+_ZN11TallyScreen14DrawCornerIconEv kind:function(arm,size=0x88) addr:0x0212bb34
+_ZN11TallyScreen10DrawPromptEv kind:function(arm,size=0x6c) addr:0x0212bbbc
+_ZN11TallyScreen19DrawRemainingToGoalEv kind:function(arm,size=0x154) addr:0x0212bc28
+_ZN11TallyScreen7ReleaseEv kind:function(arm,size=0x28) addr:0x0212bd7c
+_ZN11TallyScreen10DrawObjectEv kind:function(arm,size=0x1c8) addr:0x0212bda4
+_ZN11TallyScreen16AdvanceOnExecuteEv kind:function(arm,size=0x1010) addr:0x0212bf6c
+_ZN11TallyScreen15TryInitOnCreateEv kind:function(arm,size=0x70c) addr:0x0212cf7c
+_Z17CreateTallyScreenv kind:function(arm,size=0x84) addr:0x0212d688
 _ZN11EntryScreenD1Ev kind:function(arm,size=0xb4) addr:0x0212d70c weak
 _ZN11EntryScreenD0Ev kind:function(arm,size=0xbc) addr:0x0212d7c0 weak
 _ZN18UnkStruct_0212da5020HideSubScreenMessageEv kind:function(arm,size=0x18) addr:0x0212d87c
@@ -565,9 +565,9 @@ data_ov130_02137c1c kind:data(any) addr:0x02137c1c
 data_ov130_02137c20 kind:data(word[2]) addr:0x02137c20
 data_ov130_02137c28 kind:data(word) addr:0x02137c28
 @5218 kind:data(word) addr:0x02137c2c local
-data_ov130_02137c30 kind:data(any) addr:0x02137c30
-data_ov130_02137c40 kind:data(any) addr:0x02137c40
-data_ov130_02137c60 kind:data(word[8]) addr:0x02137c60
+gRankSoundIds kind:data(any) addr:0x02137c30
+gTiedRowPositions kind:data(any) addr:0x02137c40
+gLowerRowPositions kind:data(word[8]) addr:0x02137c60
 gSubBgScrollYByEntry kind:data(any) addr:0x02137c80
 gPaletteFileIdByEntry kind:data(any) addr:0x02137c90
 gSubBgScrollXByEntry kind:data(word[4]) addr:0x02137ca0
@@ -630,7 +630,7 @@ data_ov130_02138b44 kind:data(byte[2]) addr:0x02138b44
 gOffsetY kind:data(any) addr:0x02138b48
 gSpacingY kind:data(any) addr:0x02138b4c
 gAmplitudeByDirection kind:data(any) addr:0x02138b50
-data_ov130_02138b58 kind:data(any) addr:0x02138b58
+gTallyScreenKind kind:data(any) addr:0x02138b58
 data_ov130_02138c10 kind:data(byte[2]) addr:0x02138c10
 data_ov130_02138c14 kind:data(byte[2]) addr:0x02138c14
 data_ov130_02138c18 kind:data(byte[5]) addr:0x02138c18
@@ -776,8 +776,8 @@ _ZTV11LobbyScreen kind:data(word[20]) addr:0x02138af0
 _ZTV14ContinueButton kind:data(any) addr:0x02138b60
 _ZTV8TallyRow kind:data(any) addr:0x02138b78
 _ZTV10ExitButton kind:data(any) addr:0x02138b90
-_ZTV18UnkStruct_02138bb0 kind:data(any) addr:0x02138ba8
-_ZTV18UnkStruct_02138bc8 kind:data(word[20]) addr:0x02138bc0
+_ZTV22BackgroundAffineWriter kind:data(any) addr:0x02138ba8
+_ZTV11TallyScreen kind:data(word[20]) addr:0x02138bc0
 _ZTV16RoundCountButton kind:data(any) addr:0x02138c34
 _ZTV11EntryButton kind:data(any) addr:0x02138c4c
 _ZTV18UnkStruct_0212da50 kind:data(any) addr:0x02138c64

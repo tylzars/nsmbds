@@ -9,7 +9,7 @@ struct OamSourceEntry;
 class UnkStruct_02008558;
 
 class UnkStruct_020031f0;
-class UnkStruct_02003878;
+class SubScreenAnimation;
 
 extern u8 gSecondStartupThreadDone;
 extern s32 data_02039678;
@@ -219,51 +219,51 @@ public:
     /* 0x17 */ u8 pad_17;
 };
 
-class UnkStruct_02003878 {
+class SubScreenAnimation {
 public:
-    void func_0200387c();
-    void func_02003904();
-    void func_02003940();
-    void func_020039c8();
-    void func_020039ec();
-    void func_02003a80();
-    void func_02003b14();
-    void func_02003b54();
-    void func_02003ba0();
-    void func_02003bf8();
-    void func_02003cc8();
-    void func_02003d3c();
-    void func_02003d74();
-    void func_02003e20();
-    void func_02003ed8();
+    void DrawTarget();
+    void DrawSecondMarker();
+    void AdvanceLeave();
+    void EnterLeaveState();
+    void AdvanceSecondPulse();
+    void EnterSecondPulseState();
+    void AdvanceSecondApproach();
+    void EnterSecondApproachState();
+    void DrawFirstMarker();
+    void AdvanceFirstPulse();
+    void EnterFirstPulseState();
+    void AdvanceFirstApproach();
+    void ResetAnimation();
+    void DrawSubScreen();
+    void UpdateSubScreen();
     void LoadSubScreen();
 
-    /* 0x00 */ void (UnkStruct_02003878::*mUnk_00)();
-    /* 0x08 */ void (UnkStruct_02003878::*mUnk_08)();
-    /* 0x10 */ UnkStruct_0200b39c mUnk_10;
-    /* 0x28 */ UnkStruct_0200b39c mUnk_28;
-    /* 0x40 */ s16 mUnk_40;
-    /* 0x42 */ s16 mUnk_42;
-    /* 0x44 */ s16 mUnk_44;
-    /* 0x46 */ s16 mUnk_46;
-    /* 0x48 */ s16 mUnk_48;
-    /* 0x4a */ s16 mUnk_4a;
-    /* 0x4c */ s16 mUnk_4c;
-    /* 0x4e */ s16 mUnk_4e;
-    /* 0x50 */ s16 mUnk_50;
-    /* 0x52 */ s16 mUnk_52;
-    /* 0x54 */ s16 mUnk_54;
-    /* 0x56 */ s16 mUnk_56;
-    /* 0x58 */ s32 mUnk_58;
-    /* 0x5c */ s32 mUnk_5c;
-    /* 0x60 */ s32 mUnk_60;
-    /* 0x64 */ s32 mUnk_64;
+    /* 0x00 */ void (SubScreenAnimation::*mHandlerFunc)();
+    /* 0x08 */ void (SubScreenAnimation::*mDrawFunc)();
+    /* 0x10 */ UnkStruct_0200b39c mTargetAnimation;
+    /* 0x28 */ UnkStruct_0200b39c mSecondMarkerAnimation;
+    /* 0x40 */ s16 mTargetPosX;
+    /* 0x42 */ s16 mTargetPosY;
+    /* 0x44 */ s16 mMarkerStartPosX;
+    /* 0x46 */ s16 mMarkerStartPosY;
+    /* 0x48 */ s16 mSecondMarkerPosX;
+    /* 0x4a */ s16 mSecondMarkerPosY;
+    /* 0x4c */ s16 mFirstMarkerPosX;
+    /* 0x4e */ s16 mFirstMarkerPosY;
+    /* 0x50 */ s16 mSecondPartPosX;
+    /* 0x52 */ s16 mSecondPartPosY;
+    /* 0x54 */ s16 mFirstPartPosX;
+    /* 0x56 */ s16 mFirstPartPosY;
+    /* 0x58 */ s32 mIsFirstMarkerShown;
+    /* 0x5c */ s32 mPulseCount;
+    /* 0x60 */ s32 mPulseFrames;
+    /* 0x64 */ s32 mTargetScale;
     /* 0x68 */ s32 mUnk_68;
-    /* 0x6c */ s32 mUnk_6c;
-    /* 0x70 */ s32 mUnk_70;
-    /* 0x74 */ s32 mUnk_74;
-    /* 0x78 */ s32 mUnk_78;
-    /* 0x7c */ u8 mUnk_7c;
+    /* 0x6c */ s32 mLevel;
+    /* 0x70 */ s32 mRoundCount;
+    /* 0x74 */ s32 mTimer;
+    /* 0x78 */ s32 mBlinkTimer;
+    /* 0x7c */ u8 mPaletteOffset;
     /* 0x7d */ u8 pad_7d[3];
 };
 
@@ -302,7 +302,7 @@ public:
     void func_02003250(s32 a);
     void SetupMainAndSubScreens();
 
-    /* 0x64 */ UnkStruct_02003878 mUnk_64;
+    /* 0x64 */ SubScreenAnimation mUnk_64;
     /* 0xe4 */ UnkStruct_02010b34 mUnk_e4;
     /* 0xfc */ s32 mState;
     /* 0x100 */ s32 mUnk_100;

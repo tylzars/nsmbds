@@ -7,15 +7,15 @@
 #include "main/code_020018ec.h"
 #include "ov000/code_020a6c28.h"
 
-class UnkStruct_021446e4;
+class Wiggler;
 
-typedef BOOL (UnkStruct_021446e4::*Unk021446e4Fn)();
+typedef BOOL (Wiggler::*Unk021446e4Fn)();
 
-struct Unk021445c4 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+struct SegmentColliderRow {
+    /* 00 */ s32 mOffsetX;
+    /* 04 */ s32 mOffsetY;
+    /* 08 */ s32 mHalfWidth;
+    /* 0c */ s32 mHalfHeight;
 };
 
 class UnkStruct_02018f28D : public UnkStruct_02018f28 {
@@ -27,10 +27,11 @@ public:
 
 class Collider;
 
-class UnkStruct_021446e4 : public ReactiveObject {
+// Wiggler: five of its loaded files carry the stem hanachan (hana is Japanese for flower, chan an affectionate suffix).
+class Wiggler : public ReactiveObject {
 public:
-    UnkStruct_021446e4() {}
-    virtual ~UnkStruct_021446e4() {}
+    Wiggler() {}
+    virtual ~Wiggler() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -52,64 +53,64 @@ public:
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
     virtual void StartDefeatedFlightWithSound(s32 a, s32 b, s32 c);
-    void func_ov033_02142e20();
-    void func_ov033_02142fd8();
-    void func_ov033_0214309c();
-    void func_ov033_02143208();
-    void func_ov033_021433c4();
-    void func_ov033_021434c8();
-    BOOL func_ov033_02143964();
-    BOOL func_ov033_02143ad0();
-    BOOL func_ov033_02143ca4();
-    BOOL func_ov033_02143db0();
-    BOOL func_ov033_02143f4c();
+    void UpdateSegments();
+    void AdvanceSegmentIndices();
+    void UpdateSegmentHeights();
+    void UpdateSegmentPositions();
+    void UpdateSegmentAnimations();
+    void UpdateSegmentAnglesZ();
+    BOOL AdvanceReverse();
+    BOOL AdvanceAfterStomp();
+    BOOL AdvanceFlipBack();
+    BOOL AdvanceFlipOver();
+    BOOL AdvanceMoveAlongGround();
     void AdvanceCurrentFunc();
     BOOL SetCurrentFunc(Unk021446e4Fn a);
 
-    /* 3f4 */ u32 mUnk_3f4;
-    /* 3f8 */ s32 mUnk_3f8;
-    /* 3fc */ u8 mUnk_3fc;
-    /* 3fd */ u8 mUnk_3fd;
-    /* 3fe */ u8 mUnk_3fe;
-    /* 3ff */ u8 mUnk_3ff;
-    /* 400 */ u8 mUnk_400;
-    /* 401 */ u8 mUnk_401;
-    /* 402 */ u8 mUnk_402;
-    /* 403 */ u8 mUnk_403;
-    /* 404 */ u8 mUnk_404;
+    /* 3f4 */ u32 mEmitterHandle;
+    /* 3f8 */ s32 mAnimationSpeed;
+    /* 3fc */ u8 mAnimationRingIndex;
+    /* 3fd */ u8 mAngleRingIndex;
+    /* 3fe */ u8 mHeightRingIndex;
+    /* 3ff */ u8 mStateCounter;
+    /* 400 */ u8 mReverseTimer;
+    /* 401 */ u8 mIsOnGround;
+    /* 402 */ u8 mSpeedLevel;
+    /* 403 */ u8 mHiddenSegmentMask;
+    /* 404 */ u8 mIsPulsing;
     /* 405 */ s8 mCurrentFuncStep;
     /* 406 */ u8 pad_406[2];
     /* 408 */ Unk021446e4Fn mCurrentFunc;
-    /* 410 */ ColliderParams mUnk_410;
-    /* 42c */ TileContact mUnk_42c;
-    /* 4e4 */ FixedTileBoundsRecord mUnk_4e4;
-    /* 4f4 */ UnkStruct_02003080 mUnk_4f4[120];
-    /* c74 */ s32 mUnk_c74[120];
-    /* e54 */ s16 mUnk_e54[120];
-    /* f44 */ s16 mUnk_f44[31];
+    /* 410 */ ColliderParams mColliderParams;
+    /* 42c */ TileContact mSegmentContact;
+    /* 4e4 */ FixedTileBoundsRecord mSegmentSpanBounds;
+    /* 4f4 */ UnkStruct_02003080 mPositionRing[120];
+    /* c74 */ s32 mHeightRing[120];
+    /* e54 */ s16 mAngleYRing[120];
+    /* f44 */ s16 mAngleZRing[31];
     /* f82 */ u8 pad_f82[2];
-    /* f84 */ UnkStruct_020194e0 mUnk_f84[5];
-    /* 12cc */ UnkStruct_02018f28D mUnk_12cc[5];
-    /* 136c */ UnkStruct_02003080 mUnk_136c[5];
-    /* 13bc */ s16 mUnk_13bc[5];
-    /* 13c6 */ s16 mUnk_13c6[5];
-    /* 13d0 */ Collider mUnk_13d0[5];
-    /* 1740 */ s32 mUnk_1740[16];
-    /* 1780 */ s32 mUnk_1780[16];
-    /* 17c0 */ u8 mUnk_17c0[5];
+    /* f84 */ UnkStruct_020194e0 mSegmentModels[5];
+    /* 12cc */ UnkStruct_02018f28D mTexturePatternAnimations[5];
+    /* 136c */ UnkStruct_02003080 mSegmentPositions[5];
+    /* 13bc */ s16 mSegmentAnglesY[5];
+    /* 13c6 */ s16 mSegmentAnglesZ[5];
+    /* 13d0 */ Collider mSegmentColliders[5];
+    /* 1740 */ s32 mAnimationFrameRing[16];
+    /* 1780 */ s32 mAnimationIndexRing[16];
+    /* 17c0 */ u8 mSegmentRingIndices[5];
     /* 17c5 */ u8 pad_17c5[3];
 };
 
-extern const s16 data_ov033_021444f8[2];
-extern const s16 data_ov033_021444fc[2];
-extern const s16 data_ov033_02144500[2][2];
-extern const s32 data_ov033_02144508[2];
-extern const TileBoundsRecord data_ov033_02144510;
-extern const FixedTileBoundsRecord data_ov033_0214451c;
-extern const u32 data_ov033_0214452c[5];
-extern const u32 data_ov033_02144540[5];
-extern const u32 data_ov033_02144554[5];
-extern const s32 data_ov033_02144568[2][3];
-extern const ColliderParams data_ov033_02144580;
-extern const s32 data_ov033_0214459c[2][5];
-extern const Unk021445c4 data_ov033_021445c4[5];
+extern const s16 gReverseAngleSteps[2];
+extern const s16 gFacingAnglesY[2];
+extern const s16 gMoveSpeeds[2][2];
+extern const s32 gDrawCenterOffsets[2];
+extern const TileBoundsRecord gZeroTileBounds;
+extern const FixedTileBoundsRecord gSegmentSpanBounds;
+extern const u32 gWigglerModelFileIds[5];
+extern const u32 gAnimationFileIds[5];
+extern const u32 gTexturePatternAnimationFileIds[5];
+extern const s32 gTileBoundsBySize[2][3];
+extern const ColliderParams gWigglerColliderParams;
+extern const s32 gSegmentSpacings[2][5];
+extern const SegmentColliderRow gSegmentColliderRows[5];

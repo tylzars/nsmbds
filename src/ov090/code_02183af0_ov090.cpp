@@ -32,69 +32,69 @@
 
 inline Vector::Vector() {}
 
-const Unk02184c00 data_ov090_02184c00 = {{3, 6, 0xc, 0x180}};
+const Unk02184c00 gAngleAccelerations = {{3, 6, 0xc, 0x180}};
 
-ProcessKindRecord data_ov090_02185478 = {{func_ov090_02184b00, 0x69, 0xa5}, func_ov090_02184364};
+ProcessKindRecord gTiltingMushroomRecord = {{CreateTiltingMushroom, 0x69, 0xa5}, LoadTiltingMushroomFiles};
 u32 data_ov090_02185484[] = {0x6400000, 0x6400180, 0x5780000, 0x5780180, 0x4b00000, 0x4b00180,
                              0x3e80000, 0x3e80180, 0x3200000, 0x3200180, 0x2580000, 0x2580180,
                              0x1900000, 0x1900180, 0xc80000,  0xc80180,  0,         0x180};
 
-Process *func_ov090_02184b00(void) {
-    return new UnkStruct_021854d4;
+Process *CreateTiltingMushroom(void) {
+    return new TiltingMushroom;
 }
 
-void UnkStruct_021847cc::func_ov090_02184ab8(s32 a) {
-    u32 v1;
-    mUnk_00.TryReadImageParam(&v1, 0);
-    v1 = v1 & ~0xf0000;
-    mTexImageParam = v1;
-    u32 v2;
-    mUnk_00.TryReadPaletteBase(&v2, 0);
-    mTexPlttBase = v2;
+void StalkStrip::ReadTextureParams(s32 a) {
+    u32 imageParam;
+    mTextureHolder.TryReadImageParam(&imageParam, 0);
+    imageParam = imageParam & ~0xf0000;
+    mTexImageParam = imageParam;
+    u32 paletteBase;
+    mTextureHolder.TryReadPaletteBase(&paletteBase, 0);
+    mTexPlttBase = paletteBase;
 }
 
-void UnkStruct_021847cc::func_ov090_02184890(Vector *a, s32 b) {
-    s32 v2;
-    s32 v3;
-    s16 v8;
-    s32 v7;
-    s32 v5;
-    s32 v6;
-    s32 v4;
-    v2 = (s16) (b / 7);
-    v3 = 2;
-    v4 = 0x1000;
+void StalkStrip::RefreshStripPoints(Vector *a, s32 b) {
+    s32 bendStep;
+    s32 pointIndex;
+    s16 bendAngle;
+    s32 segmentNumber;
+    s32 pathHorizontal;
+    s32 pathVertical;
+    s32 tipDepth;
+    bendStep = (s16) (b / 7);
+    pointIndex = 2;
+    tipDepth = 0x1000;
     mStripPoints[0][0] = -192;
     mStripPoints[0][1] = -800;
     mStripPoints[1][0] = 192;
     mStripPoints[1][1] = -800;
-    v8 = 0;
-    v5 = 0;
-    v6 = -0x32000;
-    v7 = 1;
+    bendAngle = 0;
+    pathHorizontal = 0;
+    pathVertical = -0x32000;
+    segmentNumber = 1;
     do {
-        s32 v9 = data_02080304[((u16) (v8 + 0x4000) >> 4) * 2];
-        s32 v10 = data_02080304[((u16) (v8 + 0x4000) >> 4) * 2 + 1];
-        PlaneVector v13(MUL_FIXED12_ROUNDED(v10, 0xc800), MUL_FIXED12_ROUNDED(v9, 0xc800));
-        v5 += v13.mX;
-        v6 += v13.mY;
-        if (v7 == 7) {
-            *a = Vector(v5, v6, v4);
+        s32 sineBend = data_02080304[((u16) (bendAngle + 0x4000) >> 4) * 2];
+        s32 cosineBend = data_02080304[((u16) (bendAngle + 0x4000) >> 4) * 2 + 1];
+        PlaneVector forwardStep(MUL_FIXED12_ROUNDED(cosineBend, 0xc800), MUL_FIXED12_ROUNDED(sineBend, 0xc800));
+        pathHorizontal += forwardStep.mX;
+        pathVertical += forwardStep.mY;
+        if (segmentNumber == 7) {
+            *a = Vector(pathHorizontal, pathVertical, tipDepth);
         }
-        s32 v11 = data_02080304[((u16) v8 >> 4) * 2];
-        s32 v12 = data_02080304[((u16) v8 >> 4) * 2 + 1];
-        PlaneVector v14(MUL_FIXED12_ROUNDED(v12, 0xc000), MUL_FIXED12_ROUNDED(v11, 0xc000));
-        mStripPoints[v3][0] = (v5 - v14.mX) >> 8;
-        mStripPoints[v3][1] = (v6 - v14.mY) >> 8;
-        mStripPoints[v3 + 1][0] = (v5 + v14.mX) >> 8;
-        mStripPoints[v3 + 1][1] = (v6 + v14.mY) >> 8;
-        v7++;
-        v8 = v8 + v2;
-        v3 += 2;
-    } while (v7 < 9);
+        s32 sineSide = data_02080304[((u16) bendAngle >> 4) * 2];
+        s32 cosineSide = data_02080304[((u16) bendAngle >> 4) * 2 + 1];
+        PlaneVector sideStep(MUL_FIXED12_ROUNDED(cosineSide, 0xc000), MUL_FIXED12_ROUNDED(sineSide, 0xc000));
+        mStripPoints[pointIndex][0] = (pathHorizontal - sideStep.mX) >> 8;
+        mStripPoints[pointIndex][1] = (pathVertical - sideStep.mY) >> 8;
+        mStripPoints[pointIndex + 1][0] = (pathHorizontal + sideStep.mX) >> 8;
+        mStripPoints[pointIndex + 1][1] = (pathVertical + sideStep.mY) >> 8;
+        segmentNumber++;
+        bendAngle = bendAngle + bendStep;
+        pointIndex += 2;
+    } while (segmentNumber < 9);
 }
 
-void UnkStruct_021847cc::SetStripAndDrawTexturedStrip(Vector *a, u16 b) {
+void StalkStrip::SetStripAndDrawTexturedStrip(Vector *a, u16 b) {
     Vector v1(0x100000, 0x100000, 0x100000);
     gStripPoints = (u16 *) mStripPoints;
     gStripPointCount = 0x12;
@@ -107,134 +107,136 @@ void UnkStruct_021847cc::SetStripAndDrawTexturedStrip(Vector *a, u16 b) {
     DrawTexturedStrip((Unk02021338 *) (&v2));
 }
 
-void UnkStruct_02184390::func_ov090_02184788() {
-    s32 v1 = (mUnk_10 + 2) << 16;
-    mUnk_164[0].mX = -v1;
-    mUnk_164[0].mY = 0xc800;
-    mUnk_164[1].mX = 0x8000 - v1;
-    mUnk_164[1].mY = 0x18800;
-    mUnk_164[2].mX = v1 - 0x8000;
-    mUnk_164[2].mY = 0x18800;
-    mUnk_164[3].mX = v1;
-    mUnk_164[3].mY = 0xc800;
+void MushroomCap::RefreshOutline() {
+    s32 halfWidth = (mSizeIndex + 2) << 16;
+    mOutlinePoints[0].mX = -halfWidth;
+    mOutlinePoints[0].mY = 0xc800;
+    mOutlinePoints[1].mX = 0x8000 - halfWidth;
+    mOutlinePoints[1].mY = 0x18800;
+    mOutlinePoints[2].mX = halfWidth - 0x8000;
+    mOutlinePoints[2].mY = 0x18800;
+    mOutlinePoints[3].mX = halfWidth;
+    mOutlinePoints[3].mY = 0xc800;
 }
 
-void UnkStruct_02184390::func_ov090_02184628(UnkStruct_021854d4 *a) {
+void MushroomCap::AddLinesAtOwner(TiltingMushroom *a) {
     if (a == 0) {
         return;
     }
-    Vector *v4 = &a->mPos;
-    Vector v1 = *v4;
-    PlaneVector v2[4];
-    func_ov090_021844a0(v2, a->mUnk_3fe);
-    Vector *v5 = &a->mUnk_414;
-    s32 v3;
-    for (v3 = 0; v3 < 3; v3++) {
-        s32 v9 = v5->x + mUnk_00.x;
-        s32 v10 = v5->z + mUnk_00.z;
-        s32 v11 = v5->y + mUnk_00.y;
-        a->mPos.x = v9;
-        a->mPos.y = v11;
-        a->mPos.z = v10;
+    Vector *ownerPosPtr = &a->mPos;
+    Vector savedPos = *ownerPosPtr;
+    PlaneVector outline[4];
+    RotateOutlinePoints(outline, a->mTiltAngle);
+    Vector *drawPosPtr = &a->mDrawPos;
+    s32 lineIndex;
+    for (lineIndex = 0; lineIndex < 3; lineIndex++) {
+        s32 shiftedHorizontal = drawPosPtr->x + mTipOffset.x;
+        s32 shiftedDepth = drawPosPtr->z + mTipOffset.z;
+        s32 shiftedVertical = drawPosPtr->y + mTipOffset.y;
+        a->mPos.x = shiftedHorizontal;
+        a->mPos.y = shiftedVertical;
+        a->mPos.z = shiftedDepth;
         {
-            PlaneVector v6;
-            v6.mX = v2[v3].mX;
-            v6.mY = v2[v3].mY;
-            PlaneVector v7;
-            v7.mX = v2[v3 + 1].mX;
-            v7.mY = v2[v3 + 1].mY;
-            mUnk_14[v3].func_0201b964(a, &v6, &v7);
+            PlaneVector lineStart;
+            lineStart.mX = outline[lineIndex].mX;
+            lineStart.mY = outline[lineIndex].mY;
+            PlaneVector lineEnd;
+            lineEnd.mX = outline[lineIndex + 1].mX;
+            lineEnd.mY = outline[lineIndex + 1].mY;
+            mLines[lineIndex].func_0201b964(a, &lineStart, &lineEnd);
         }
-        mUnk_14[v3].AddToList();
+        mLines[lineIndex].AddToList();
     }
-    a->mPos.x = v1.x;
-    a->mPos.y = v1.y;
-    a->mPos.z = v1.z;
+    a->mPos.x = savedPos.x;
+    a->mPos.y = savedPos.y;
+    a->mPos.z = savedPos.z;
 }
 
-void UnkStruct_02184390::func_ov090_02184520(UnkStruct_021854d4 *a) {
+void MushroomCap::RefreshLinePoints(TiltingMushroom *a) {
     if (a == 0) {
         return;
     }
-    Vector *v4 = &a->mPos;
-    Vector v1 = *v4;
-    PlaneVector v2[4];
-    func_ov090_021844a0(v2, a->mUnk_3fe);
-    Vector *v5 = &a->mUnk_414;
-    s32 v3;
-    for (v3 = 0; v3 < 3; v3++) {
-        s32 v6 = v5->x + mUnk_00.x;
-        s32 v7 = v5->z + mUnk_00.z;
-        s32 v8 = v5->y + mUnk_00.y;
-        a->mPos.x = v6;
-        a->mPos.y = v8;
-        a->mPos.z = v7;
-        mUnk_14[v3].RefreshPointsFromOwner();
+    Vector *ownerPosPtr = &a->mPos;
+    Vector savedPos = *ownerPosPtr;
+    PlaneVector outline[4];
+    RotateOutlinePoints(outline, a->mTiltAngle);
+    Vector *drawPosPtr = &a->mDrawPos;
+    s32 lineIndex;
+    for (lineIndex = 0; lineIndex < 3; lineIndex++) {
+        s32 shiftedHorizontal = drawPosPtr->x + mTipOffset.x;
+        s32 shiftedDepth = drawPosPtr->z + mTipOffset.z;
+        s32 shiftedVertical = drawPosPtr->y + mTipOffset.y;
+        a->mPos.x = shiftedHorizontal;
+        a->mPos.y = shiftedVertical;
+        a->mPos.z = shiftedDepth;
+        mLines[lineIndex].RefreshPointsFromOwner();
     }
-    a->mPos.x = v1.x;
-    a->mPos.y = v1.y;
-    a->mPos.z = v1.z;
+    a->mPos.x = savedPos.x;
+    a->mPos.y = savedPos.y;
+    a->mPos.z = savedPos.z;
 }
 
-void UnkStruct_02184390::func_ov090_021844a0(PlaneVector *a, s32 b) {
-    u32 v3;
-    s32 v1 = data_02080304[((u16) b >> 4) * 2];
-    s32 v2 = data_02080304[((u16) b >> 4) * 2 + 1];
-    for (v3 = 0; v3 < 4; v3++) {
-        a[v3].mX = (v2 * mUnk_164[v3].mX - v1 * mUnk_164[v3].mY) >> 12;
-        a[v3].mY = (v1 * mUnk_164[v3].mX + v2 * mUnk_164[v3].mY) >> 12;
+void MushroomCap::RotateOutlinePoints(PlaneVector *a, s32 b) {
+    u32 pointIndex;
+    s32 sineValue = data_02080304[((u16) b >> 4) * 2];
+    s32 cosineValue = data_02080304[((u16) b >> 4) * 2 + 1];
+    for (pointIndex = 0; pointIndex < 4; pointIndex++) {
+        a[pointIndex].mX =
+            (cosineValue * mOutlinePoints[pointIndex].mX - sineValue * mOutlinePoints[pointIndex].mY) >> 12;
+        a[pointIndex].mY =
+            (sineValue * mOutlinePoints[pointIndex].mX + cosineValue * mOutlinePoints[pointIndex].mY) >> 12;
     }
 }
 
-s32 UnkStruct_02184390::func_ov090_02184430(s32 a) {
-    s32 v1;
-    for (v1 = 0; v1 < 3; v1++) {
-        LineAttachment *v2 = mUnk_14[v1].mUnk_10;
-        while (v2 != 0) {
-            ReactiveObject *v3 = v2->mOwner;
-            if (v3->mGroup == 1) {
-                s32 v4 = v3->mPos.x - a;
-                if (v4 > 0xc000) {
+s32 MushroomCap::GetPlayerSideOnCap(s32 a) {
+    s32 lineIndex;
+    for (lineIndex = 0; lineIndex < 3; lineIndex++) {
+        LineAttachment *lineAttachment = mLines[lineIndex].mUnk_10;
+        while (lineAttachment != 0) {
+            ReactiveObject *attachedObject = lineAttachment->mOwner;
+            if (attachedObject->mGroup == 1) {
+                s32 distance = attachedObject->mPos.x - a;
+                if (distance > 0xc000) {
                     return 2;
                 }
-                if (v4 < -0xc000) {
+                if (distance < -0xc000) {
                     return 1;
                 }
             }
-            v2 = v2->mNextObject;
+            lineAttachment = lineAttachment->mNextObject;
         }
     }
     return 0;
 }
 
-void UnkStruct_02184390::FlushBufferAndDrawAtOffsetPosition(Vector *a, u16 b) {
+void MushroomCap::FlushBufferAndDrawAtOffsetPosition(Vector *a, u16 b) {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     reg_G3_MTX_PUSH = 0;
-    Vector v1;
-    v1.x = a->x + mUnk_00.x;
-    v1.y = a->y + mUnk_00.y;
-    v1.z = a->z + mUnk_00.z;
-    mUnk_194.func_ov090_0217db60(&v1, b);
+    Vector drawPos;
+    drawPos.x = a->x + mTipOffset.x;
+    drawPos.y = a->y + mTipOffset.y;
+    drawPos.z = a->z + mTipOffset.z;
+    mCapDrawer.func_ov090_0217db60(&drawPos, b);
     reg_G3_MTX_POP = 1;
 }
 
-BOOL func_ov090_02184364(void) {
+BOOL LoadTiltingMushroomFiles(void) {
     func_02009c64(0x53c, 0);
     func_ov090_0217ddf4(2);
     return TRUE;
 }
 
-s32 UnkStruct_021854d4::TryCreateModelsOrLocateTex() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x53c);
-    BOOL v2 = mUnk_428.mUnk_00.LocateTexture(v1) != 0;
-    if (v2 == 0) {
+s32 TiltingMushroom::TryCreateModelsOrLocateTex() {
+    NNSG3dResFileHeader *fileData = FindSlotFileData(0x53c);
+    BOOL isLocated = mStalk.mTextureHolder.LocateTexture(fileData) != 0;
+    if (isLocated == 0) {
         return FALSE;
     }
-    return mUnk_480.mUnk_194.TryLocateTextureByTableIndex(2);
+    return mCap.mCapDrawer.TryLocateTextureByTableIndex(2);
 }
 
-BOOL UnkStruct_021854d4::SetCurrentFunc(Unk021854d4Fn newFunc, s32 b) {
+BOOL TiltingMushroom::SetCurrentFunc(Unk021854d4Fn newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -247,137 +249,137 @@ BOOL UnkStruct_021854d4::SetCurrentFunc(Unk021854d4Fn newFunc, s32 b) {
     return TRUE;
 }
 
-BOOL UnkStruct_021854d4::func_ov090_0218412c(s32 a) {
+BOOL TiltingMushroom::AdvanceTilt(s32 a) {
     if (mCurrentFuncStep == 0) {
-        mUnk_480.func_ov090_02184628(this);
+        mCap.AddLinesAtOwner(this);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        func_ov090_02183ed4(mUnk_480.func_ov090_02184430(mPos.x));
-        BOOL v2 = mUnk_3fe != mUnk_400;
-        if (v2 != 0) {
-            Vector v1;
-            mUnk_428.func_ov090_02184890(&v1, mUnk_3fe);
-            mUnk_480.mUnk_00.x = v1.x;
-            mUnk_480.mUnk_00.y = v1.y;
-            mUnk_480.mUnk_00.z = v1.z;
-            mUnk_480.func_ov090_02184628(this);
-            mUnk_400 = mUnk_3fe;
+        AdvanceTiltAngle(mCap.GetPlayerSideOnCap(mPos.x));
+        BOOL hasChanged = mTiltAngle != mAppliedTiltAngle;
+        if (hasChanged != 0) {
+            Vector tipPos;
+            mStalk.RefreshStripPoints(&tipPos, mTiltAngle);
+            mCap.mTipOffset.x = tipPos.x;
+            mCap.mTipOffset.y = tipPos.y;
+            mCap.mTipOffset.z = tipPos.z;
+            mCap.AddLinesAtOwner(this);
+            mAppliedTiltAngle = mTiltAngle;
         } else {
-            mUnk_480.func_ov090_02184520(this);
+            mCap.RefreshLinePoints(this);
         }
     }
     return TRUE;
 }
 
-void UnkStruct_021854d4::func_ov090_02183ed4(s32 a) {
+void TiltingMushroom::AdvanceTiltAngle(s32 a) {
     switch (a) {
         case 0:
-            if (mUnk_402 != 0) {
-                mUnk_426 = mUnk_424 >> 3;
-                if (mUnk_426 < 0) {
-                    mUnk_426 = -mUnk_426;
+            if (mSide != 0) {
+                mAngleAcceleration = mAngleSpeed >> 3;
+                if (mAngleAcceleration < 0) {
+                    mAngleAcceleration = -mAngleAcceleration;
                 }
-                mUnk_424 = 0;
+                mAngleSpeed = 0;
             }
-            mUnk_424 = mUnk_424 + mUnk_426;
-            if (mUnk_424 > 0x180) {
-                mUnk_424 = 0x180;
+            mAngleSpeed = mAngleSpeed + mAngleAcceleration;
+            if (mAngleSpeed > 0x180) {
+                mAngleSpeed = 0x180;
             }
-            s16 v1 = mUnk_3fe;
-            if (v1 > 0) {
-                mUnk_3fe = v1 - mUnk_424;
-                if (mUnk_3fe < 0) {
-                    mUnk_3fe = 0;
+            s16 angle = mTiltAngle;
+            if (angle > 0) {
+                mTiltAngle = angle - mAngleSpeed;
+                if (mTiltAngle < 0) {
+                    mTiltAngle = 0;
                 }
-            } else if (v1 < 0) {
-                mUnk_3fe = v1 + mUnk_424;
-                if (mUnk_3fe > 0) {
-                    mUnk_3fe = 0;
+            } else if (angle < 0) {
+                mTiltAngle = angle + mAngleSpeed;
+                if (mTiltAngle > 0) {
+                    mTiltAngle = 0;
                 }
             } else {
-                mUnk_424 = 0;
+                mAngleSpeed = 0;
             }
-            mUnk_402 = 0;
+            mSide = 0;
             break;
         case 1:
-            if (mUnk_402 == 0) {
-                Unk02184c00 v2 = data_ov090_02184c00;
-                mUnk_426 = v2.mUnk_00[mUnk_08 & 3];
+            if (mSide == 0) {
+                Unk02184c00 accelerationTable = gAngleAccelerations;
+                mAngleAcceleration = accelerationTable.mUnk_00[mUnk_08 & 3];
             }
-            mUnk_424 = mUnk_424 + mUnk_426;
-            if (mUnk_424 > 0x180) {
-                mUnk_424 = 0x180;
+            mAngleSpeed = mAngleSpeed + mAngleAcceleration;
+            if (mAngleSpeed > 0x180) {
+                mAngleSpeed = 0x180;
             }
-            mUnk_3fe = mUnk_3fe + mUnk_424;
-            if (mUnk_3fe > 0x3000) {
-                mUnk_3fe = 0x3000;
+            mTiltAngle = mTiltAngle + mAngleSpeed;
+            if (mTiltAngle > 0x3000) {
+                mTiltAngle = 0x3000;
             }
-            mUnk_402 = 1;
+            mSide = 1;
             break;
         case 2:
-            if (mUnk_402 == 0) {
-                Unk02184c00 v3 = data_ov090_02184c00;
-                mUnk_426 = v3.mUnk_00[mUnk_08 & 3];
+            if (mSide == 0) {
+                Unk02184c00 accelerationTable = gAngleAccelerations;
+                mAngleAcceleration = accelerationTable.mUnk_00[mUnk_08 & 3];
             }
-            mUnk_424 = mUnk_424 + mUnk_426;
-            if (mUnk_424 > 0x180) {
-                mUnk_424 = 0x180;
+            mAngleSpeed = mAngleSpeed + mAngleAcceleration;
+            if (mAngleSpeed > 0x180) {
+                mAngleSpeed = 0x180;
             }
-            mUnk_3fe = mUnk_3fe - mUnk_424;
-            if (mUnk_3fe < -0x3000) {
-                mUnk_3fe = -0x3000;
+            mTiltAngle = mTiltAngle - mAngleSpeed;
+            if (mTiltAngle < -0x3000) {
+                mTiltAngle = -0x3000;
             }
-            mUnk_402 = 2;
+            mSide = 2;
             break;
     }
 }
 
-BOOL UnkStruct_021854d4::AdvanceCurrentFunc(s32 a) {
+BOOL TiltingMushroom::AdvanceCurrentFunc(s32 a) {
     if (mCurrentFunc == 0) {
         return FALSE;
     }
     (this->*mCurrentFunc)(a);
 }
 
-s32 UnkStruct_021854d4::TryInitOnCreate() {
+s32 TiltingMushroom::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
-    mUnk_3fe = 0;
-    mUnk_400 = 0x8001;
-    mUnk_402 = 0;
-    mUnk_424 = 0;
-    Unk02184c00 v1 = data_ov090_02184c00;
-    mUnk_426 = v1.mUnk_00[mUnk_08 & 3];
-    s32 a = mPos.z;
-    s32 b = mPos.x;
-    u32 c = mPos.y - 0x32000;
-    mUnk_414.x = b;
-    mUnk_414.y = c;
-    mUnk_414.z = a;
-    mUnk_428.func_ov090_02184ab8(mUnk_3fe);
-    s32 v2 = mUnk_08 >> 4 & 3;
-    mUnk_480.mUnk_10 = v2;
-    mUnk_480.func_ov090_02184788();
-    mUnk_480.mUnk_194.func_ov090_0217dd50(0xc800, v2);
-    SetCurrentFunc(&UnkStruct_021854d4::func_ov090_0218412c, 0);
+    mTiltAngle = 0;
+    mAppliedTiltAngle = 0x8001;
+    mSide = 0;
+    mAngleSpeed = 0;
+    Unk02184c00 accelerationTable = gAngleAccelerations;
+    mAngleAcceleration = accelerationTable.mUnk_00[mUnk_08 & 3];
+    s32 drawDepth = mPos.z;
+    s32 drawHorizontal = mPos.x;
+    u32 drawVertical = mPos.y - 0x32000;
+    mDrawPos.x = drawHorizontal;
+    mDrawPos.y = drawVertical;
+    mDrawPos.z = drawDepth;
+    mStalk.ReadTextureParams(mTiltAngle);
+    s32 sizeIndex = mUnk_08 >> 4 & 3;
+    mCap.mSizeIndex = sizeIndex;
+    mCap.RefreshOutline();
+    mCap.mCapDrawer.func_ov090_0217dd50(0xc800, sizeIndex);
+    SetCurrentFunc(&TiltingMushroom::AdvanceTilt, 0);
     return TRUE;
 }
 
-BOOL UnkStruct_021854d4::AdvanceNormalState() {
+BOOL TiltingMushroom::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 
-s32 UnkStruct_021854d4::DrawObject() {
-    mUnk_480.FlushBufferAndDrawAtOffsetPosition(&mUnk_414, mUnk_3fe);
-    mUnk_428.SetStripAndDrawTexturedStrip(&mUnk_414, mUnk_3fe);
+s32 TiltingMushroom::DrawObject() {
+    mCap.FlushBufferAndDrawAtOffsetPosition(&mDrawPos, mTiltAngle);
+    mStalk.SetStripAndDrawTexturedStrip(&mDrawPos, mTiltAngle);
     return TRUE;
 }
 
-void UnkStruct_021854d4::NotifyEndRequested() {}
+void TiltingMushroom::NotifyEndRequested() {}
 
-s32 UnkStruct_021854d4::Release() {
+s32 TiltingMushroom::Release() {
     return TRUE;
 }

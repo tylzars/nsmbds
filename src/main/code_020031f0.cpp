@@ -119,7 +119,7 @@ s32 UnkStruct_020031f0::AdvanceOnExecute() {
     Unk02088850 *p;
 
     if (data_02039678 != 0) {
-        mUnk_64.func_02003ed8();
+        mUnk_64.UpdateSubScreen();
     }
     switch (mState) {
         case 0:
@@ -184,7 +184,7 @@ s32 UnkStruct_020031f0::AdvanceOnExecute() {
 }
 
 s32 UnkStruct_020031f0::DrawObject() {
-    mUnk_64.func_02003e20();
+    mUnk_64.DrawSubScreen();
     return TRUE;
 }
 

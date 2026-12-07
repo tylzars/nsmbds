@@ -42,7 +42,7 @@ public:
     /* 56a */ u8 pad_56a[2];
 };
 
-extern const s32 data_ov040_02146480[];
+extern const s32 gTriggerDistances[];
 extern const TileBoundsRecord data_ov040_021464a4;
 
 Process *func_ov040_02144e20(void);

@@ -1,54 +1,54 @@
-_ZN18UnkStruct_021446e4D1Ev kind:function(arm,size=0x10c) addr:0x02141e80 weak
-_ZN18UnkStruct_021446e4D0Ev kind:function(arm,size=0x114) addr:0x02141f8c weak
-_ZN18UnkStruct_021446e413ReactToHazardEv kind:function(arm,size=0x44) addr:0x021420a0
-_ZN18UnkStruct_021446e413IsOutsideViewEv kind:function(arm,size=0x38) addr:0x021420e4
-_ZN18UnkStruct_021446e422ReactToGroundPoundDiveEv kind:function(arm,size=0xc8) addr:0x0214211c
-_ZN18UnkStruct_021446e424ReactToPowerThreeContactEv kind:function(arm,size=0xb4) addr:0x021421e4
-_ZN18UnkStruct_021446e419ReactToPlayerAttackEv kind:function(arm,size=0xe4) addr:0x02142298
-_ZN18UnkStruct_021446e417ReactToProjectileEv kind:function(arm,size=0x88) addr:0x0214237c
-_ZN18UnkStruct_021446e419ReactToEnemyContactEv kind:function(arm,size=0x44) addr:0x02142404
-_ZN18UnkStruct_021446e47ReleaseEv kind:function(arm,size=0x3c) addr:0x02142448
-_ZN18UnkStruct_021446e418NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x02142484
-_ZN18UnkStruct_021446e410DrawObjectEv kind:function(arm,size=0x1d4) addr:0x02142488
-_ZN18UnkStruct_021446e416UpdateScalePulseEv kind:function(arm,size=0x94) addr:0x0214265c
-_ZN18UnkStruct_021446e423AdvanceVisualsAfterMoveEv kind:function(arm,size=0x24) addr:0x021426f0
-_ZN18UnkStruct_021446e419ResolveEnemyContactEP8ColliderP14ReactiveObject kind:function(arm,size=0x120) addr:0x02142714
-_ZN18UnkStruct_021446e424ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function(arm,size=0x3e8) addr:0x02142834
-_ZN18UnkStruct_021446e430AdvanceSoundStartedFlightStateEv kind:function(arm,size=0x38) addr:0x02142c1c
-_ZN18UnkStruct_021446e426AdvanceDefeatedFlightStateEv kind:function(arm,size=0x44) addr:0x02142c54
-_ZN18UnkStruct_021446e419StartDefeatedFlightEiiih kind:function(arm,size=0x64) addr:0x02142c98
-_ZN18UnkStruct_021446e428StartDefeatedFlightWithSoundEiii kind:function(arm,size=0x5c) addr:0x02142cfc
-_ZN18UnkStruct_021446e418AdvanceNormalStateEv kind:function(arm,size=0xc8) addr:0x02142d58
-_ZN18UnkStruct_021446e419func_ov033_02142e20Ev kind:function(arm,size=0x1b8) addr:0x02142e20
-_ZN18UnkStruct_021446e419func_ov033_02142fd8Ev kind:function(arm,size=0xc4) addr:0x02142fd8
-_ZN18UnkStruct_021446e419func_ov033_0214309cEv kind:function(arm,size=0x16c) addr:0x0214309c
-_ZN18UnkStruct_021446e419func_ov033_02143208Ev kind:function(arm,size=0x1bc) addr:0x02143208
-_ZN18UnkStruct_021446e419func_ov033_021433c4Ev kind:function(arm,size=0x104) addr:0x021433c4
-_ZN18UnkStruct_021446e419func_ov033_021434c8Ev kind:function(arm,size=0x7c) addr:0x021434c8
-_ZN18UnkStruct_021446e415TryInitOnCreateEv kind:function(arm,size=0x420) addr:0x02143544
-_ZN18UnkStruct_021446e419func_ov033_02143964Ev kind:function(arm,size=0x16c) addr:0x02143964
-_ZN18UnkStruct_021446e419func_ov033_02143ad0Ev kind:function(arm,size=0x1d4) addr:0x02143ad0
-_ZN18UnkStruct_021446e419func_ov033_02143ca4Ev kind:function(arm,size=0x10c) addr:0x02143ca4
-_ZN18UnkStruct_021446e419func_ov033_02143db0Ev kind:function(arm,size=0x19c) addr:0x02143db0
-_ZN18UnkStruct_021446e419func_ov033_02143f4cEv kind:function(arm,size=0x238) addr:0x02143f4c
-_ZN18UnkStruct_021446e418AdvanceCurrentFuncEv kind:function(arm,size=0x3c) addr:0x02144184
-_ZN18UnkStruct_021446e414SetCurrentFuncEMS_FivE kind:function(arm,size=0x9c) addr:0x021441c0
-_Z19func_ov033_0214425cv kind:function(arm,size=0x64) addr:0x0214425c
-_ZN18UnkStruct_021446e426TryCreateModelsOrLocateTexEv kind:function(arm,size=0x11c) addr:0x021442c0
-_Z19func_ov033_021443dcv kind:function(arm,size=0x11c) addr:0x021443dc
-data_ov033_021444f8 kind:data(any) addr:0x021444f8
-data_ov033_021444fc kind:data(any) addr:0x021444fc
-data_ov033_02144500 kind:data(any) addr:0x02144500
-data_ov033_02144508 kind:data(any) addr:0x02144508
-data_ov033_02144510 kind:data(any) addr:0x02144510
-data_ov033_0214451c kind:data(any) addr:0x0214451c
-data_ov033_0214452c kind:data(any) addr:0x0214452c
-data_ov033_02144540 kind:data(any) addr:0x02144540
-data_ov033_02144554 kind:data(any) addr:0x02144554
-data_ov033_02144568 kind:data(any) addr:0x02144568
-data_ov033_02144580 kind:data(any) addr:0x02144580
-data_ov033_0214459c kind:data(any) addr:0x0214459c
-data_ov033_021445c4 kind:data(any) addr:0x021445c4
+_ZN7WigglerD1Ev kind:function(arm,size=0x10c) addr:0x02141e80 weak
+_ZN7WigglerD0Ev kind:function(arm,size=0x114) addr:0x02141f8c weak
+_ZN7Wiggler13ReactToHazardEv kind:function(arm,size=0x44) addr:0x021420a0
+_ZN7Wiggler13IsOutsideViewEv kind:function(arm,size=0x38) addr:0x021420e4
+_ZN7Wiggler22ReactToGroundPoundDiveEv kind:function(arm,size=0xc8) addr:0x0214211c
+_ZN7Wiggler24ReactToPowerThreeContactEv kind:function(arm,size=0xb4) addr:0x021421e4
+_ZN7Wiggler19ReactToPlayerAttackEv kind:function(arm,size=0xe4) addr:0x02142298
+_ZN7Wiggler17ReactToProjectileEv kind:function(arm,size=0x88) addr:0x0214237c
+_ZN7Wiggler19ReactToEnemyContactEv kind:function(arm,size=0x44) addr:0x02142404
+_ZN7Wiggler7ReleaseEv kind:function(arm,size=0x3c) addr:0x02142448
+_ZN7Wiggler18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x02142484
+_ZN7Wiggler10DrawObjectEv kind:function(arm,size=0x1d4) addr:0x02142488
+_ZN7Wiggler16UpdateScalePulseEv kind:function(arm,size=0x94) addr:0x0214265c
+_ZN7Wiggler23AdvanceVisualsAfterMoveEv kind:function(arm,size=0x24) addr:0x021426f0
+_ZN7Wiggler19ResolveEnemyContactEP8ColliderP14ReactiveObject kind:function(arm,size=0x120) addr:0x02142714
+_ZN7Wiggler24ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function(arm,size=0x3e8) addr:0x02142834
+_ZN7Wiggler30AdvanceSoundStartedFlightStateEv kind:function(arm,size=0x38) addr:0x02142c1c
+_ZN7Wiggler26AdvanceDefeatedFlightStateEv kind:function(arm,size=0x44) addr:0x02142c54
+_ZN7Wiggler19StartDefeatedFlightEiiih kind:function(arm,size=0x64) addr:0x02142c98
+_ZN7Wiggler28StartDefeatedFlightWithSoundEiii kind:function(arm,size=0x5c) addr:0x02142cfc
+_ZN7Wiggler18AdvanceNormalStateEv kind:function(arm,size=0xc8) addr:0x02142d58
+_ZN7Wiggler14UpdateSegmentsEv kind:function(arm,size=0x1b8) addr:0x02142e20
+_ZN7Wiggler21AdvanceSegmentIndicesEv kind:function(arm,size=0xc4) addr:0x02142fd8
+_ZN7Wiggler20UpdateSegmentHeightsEv kind:function(arm,size=0x16c) addr:0x0214309c
+_ZN7Wiggler22UpdateSegmentPositionsEv kind:function(arm,size=0x1bc) addr:0x02143208
+_ZN7Wiggler23UpdateSegmentAnimationsEv kind:function(arm,size=0x104) addr:0x021433c4
+_ZN7Wiggler20UpdateSegmentAnglesZEv kind:function(arm,size=0x7c) addr:0x021434c8
+_ZN7Wiggler15TryInitOnCreateEv kind:function(arm,size=0x420) addr:0x02143544
+_ZN7Wiggler14AdvanceReverseEv kind:function(arm,size=0x16c) addr:0x02143964
+_ZN7Wiggler17AdvanceAfterStompEv kind:function(arm,size=0x1d4) addr:0x02143ad0
+_ZN7Wiggler15AdvanceFlipBackEv kind:function(arm,size=0x10c) addr:0x02143ca4
+_ZN7Wiggler15AdvanceFlipOverEv kind:function(arm,size=0x19c) addr:0x02143db0
+_ZN7Wiggler22AdvanceMoveAlongGroundEv kind:function(arm,size=0x238) addr:0x02143f4c
+_ZN7Wiggler18AdvanceCurrentFuncEv kind:function(arm,size=0x3c) addr:0x02144184
+_ZN7Wiggler14SetCurrentFuncEMS_FivE kind:function(arm,size=0x9c) addr:0x021441c0
+_Z16LoadWigglerFilesv kind:function(arm,size=0x64) addr:0x0214425c
+_ZN7Wiggler26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x11c) addr:0x021442c0
+_Z13CreateWigglerv kind:function(arm,size=0x11c) addr:0x021443dc
+gReverseAngleSteps kind:data(any) addr:0x021444f8
+gFacingAnglesY kind:data(any) addr:0x021444fc
+gMoveSpeeds kind:data(any) addr:0x02144500
+gDrawCenterOffsets kind:data(any) addr:0x02144508
+gZeroTileBounds kind:data(any) addr:0x02144510
+gSegmentSpanBounds kind:data(any) addr:0x0214451c
+gWigglerModelFileIds kind:data(any) addr:0x0214452c
+gAnimationFileIds kind:data(any) addr:0x02144540
+gTexturePatternAnimationFileIds kind:data(any) addr:0x02144554
+gTileBoundsBySize kind:data(any) addr:0x02144568
+gWigglerColliderParams kind:data(any) addr:0x02144580
+gSegmentSpacings kind:data(any) addr:0x0214459c
+gSegmentColliderRows kind:data(any) addr:0x021445c4
 @3307 kind:data(any) addr:0x02144620 local
 @3317 kind:data(any) addr:0x02144628 local
 @3277 kind:data(any) addr:0x02144630 local
@@ -71,5 +71,5 @@ data_ov033_021445c4 kind:data(any) addr:0x021445c4
 @3337 kind:data(any) addr:0x021446b8 local
 @3332 kind:data(any) addr:0x021446c0 local
 @3327 kind:data(any) addr:0x021446c8 local
-data_ov033_021446d0 kind:data(any) addr:0x021446d0
-_ZTV18UnkStruct_021446e4 kind:data(word[69]) addr:0x021446dc
+gWigglerRecord kind:data(any) addr:0x021446d0
+_ZTV7Wiggler kind:data(word[69]) addr:0x021446dc

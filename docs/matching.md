@@ -50,9 +50,9 @@
   kept result comes from an inline call (UnkStruct_020c2740::ApplyCrossedTargets,
   UnkStruct_020c3ab0::func_ov129_020c4780).
 - A loop's counter, a sum and a count in r1, r2 and r8, its inner counter after them -> the three are locals of the
-  block that holds the loop, declared sum, counter, count (UnkStruct_02138bc8::func_v0).
+  block that holds the loop, declared sum, counter, count (TallyScreen::func_v0).
 - A byte set from a constant and counted down in r4 ahead of the temporaries around it -> the first declaration of the
-  function (UnkStruct_02138bc8::func_v0).
+  function (TallyScreen::func_v0).
 - Counters and flags that keep one register across several loops -> one function-level variable for all of them
   (UnkStruct_020d2264::func_v0, UnkStruct_020d2264::func_v9, func_ov023_0213d53c).
 - A second loop's pointer in a lower register than the first loop's counters, other saved registers rotated -> one
@@ -102,7 +102,7 @@
 - A loop index in a register after the locals used inside the loop -> declared after them at the top
   (UnkStruct_020ee494::func_v18).
 - A counter's spill slot after a 16-bit step's -> `s32 v = (s16) (b / 7);` declared first
-  (UnkStruct_021847cc::func_ov090_02184890).
+  (StalkStrip::RefreshStripPoints).
 
 ## Reads, Reloads And Locals
 - A member loaded again although its value is at hand, or two loads of one value in a compare and the statement after it
@@ -554,7 +554,7 @@
   array set before the result variable and declared before the counter (MBi_CommParentSendBlock).
 - A field array in `this` stepped by its element size, its address made among the values loaded before the loop -> a
   declared pointer, `T *p = mUnk_NN;`, before those locals, `for (...; p++, i++)`; the increment order follows the two
-  in the for (UnkStruct_021446e4::func_v0).
+  in the for (Wiggler::func_v0).
 - A loop over an array inside a struct whose start, limit and zero come in the order zero, start, limit -> index the
   array itself: `l - j->arr` and `l->next >= &j->arr[6]`, no locals for the start and no address of the member after the
   array (StartParentBlockSession).
@@ -666,7 +666,7 @@
 - Zeros loaded on each failed part of a test, then `cmp r0, #0` (`ldreq r0, [sp]`, `movne r0, r4`) -> the test is an
   inline function with `return 0` for each part and `return 1` at the end (Unk020a70a0::func_ov000_020a70a0).
 - `x == 4 ? 1 : 0` tested `!= 0` keeps a zero in each stack slot (SinkingSurface::UpdateTargetsFromRiders).
-- A 0/1 value in the other order -> `switch` with the default first, stored from an s32 (UnkStruct_02138bc8::func_v6,
+- A 0/1 value in the other order -> `switch` with the default first, stored from an s32 (TallyScreen::func_v6,
   AdvancePowerModelChange).
 - A 0/1 value of a compare whose 0 arm is predicated first (`movle #0; movgt #1`), or a flag tested in several places
   with both arms stored (`movne/strne/moveq/streq`, 1 and 0 swapped) -> a `?:` between two enum values, the 0 value
@@ -814,12 +814,12 @@
   (TileMapView::UpdateScrollBounds).
 - A member's address at a small offset in each turn of a loop stepped in a pointer of its own -> the address from a
   static inline that takes the element (`&p->m`), `add r1, r8, #4` at each use (UnkStruct_020d2264::func_v15), or an
-  element pointer used for that argument only (UnkStruct_021446e4::func_v15).
+  element pointer used for that argument only (Wiggler::func_v15).
 - A call's last address sum made without a copy (`add r0, r0, r7; add r1, r0, #2`, not `mov r1, r0` first) and the value
   moved to r0 after it -> a static inline that takes the address first and the value second and swaps them in its call
   (UnkStruct_020ee5b0::WriteTileRow, MIi_CpuClear16).
 - A call that builds a vector and takes the handle and scalars -> an inline helper that builds the vector and calls
-  (func_02022890 from UnkStruct_02138bc8::func_v6).
+  (func_02022890 from TallyScreen::func_v6).
 - Constants loaded into registers and then used in arithmetic that could have been folded (`mov r2, #31`, `sub r2, r2,
   #31`) -> an inline that changes its own parameter step by step (`a -= 31; a *= b; a >>= 16;`), called with constants.
 - Two paths of one function that each set a result and share their last `mov r, #0`, the other early failures keeping
@@ -907,7 +907,7 @@
 - A frame larger by 12 to 16 bytes per pair that nothing reads, two products made and stored together in a loop, the two
   table values loaded before both -> the two values are a pair object (`T w(x, y); *p = w;`), its members added
   afterwards; a scaled sine and cosine kept through a loop too; loop ends and the table values in locals of their own
-  (TipCurveStrip::AdvanceZigzag, UnkStruct_021847cc::func_ov090_02184890).
+  (TipCurveStrip::AdvanceZigzag, StalkStrip::RefreshStripPoints).
 - A 2x2 matrix from an angle and a scale: both products, then four stores -> `data_02080304_inline4` of
   `autoload_2/data_02080304.h`: the sine and cosine read in `s32` inlines of a `u16` angle and **all four** members
   written as products (`o[2]` a negated product, not `-o[1]`); the repeated products are merged. Set the values that the
@@ -979,7 +979,7 @@
 - A temporary's vtable stored first, then each member loaded and stored in turn -> copy construction `T(m)`, not `T(m.x,
   m.y)`, which loads both first (UnkStruct_020ee5b0::ResolveContacts).
 - A vector copied through three loads and stores -> one whole-object assignment, also between array elements; a new
-  object built from the three members adds stack space (func_ov033_02143208).
+  object built from the three members adds stack space (UpdateSegmentPositions).
 - A whole struct copied into a table element (`table[i] = o;`) keeps the two word stores together, before the next store
   to another table; storing the two words through the members lets that other store move in between (func_0200d2a4,
   AddSubOamEntriesUnscaled, AddSubOamEntriesWithMatrix).

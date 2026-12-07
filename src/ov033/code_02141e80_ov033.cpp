@@ -14,91 +14,91 @@
 #include "code_02044cc8.h"
 
 static inline Unk021446e4Fn func_ov033_02141e80_inline19() {
-    return &UnkStruct_021446e4::func_ov033_02143f4c;
+    return &Wiggler::AdvanceMoveAlongGround;
 }
 
 static inline Unk021446e4Fn func_ov033_02141e80_inline15() {
-    return &UnkStruct_021446e4::func_ov033_02143f4c;
+    return &Wiggler::AdvanceMoveAlongGround;
 }
 
 static inline Unk021446e4Fn func_ov033_02141e80_inline22() {
-    return &UnkStruct_021446e4::func_ov033_02143db0;
+    return &Wiggler::AdvanceFlipOver;
 }
 
 static inline Unk021446e4Fn func_ov033_02141e80_inline9() {
-    return &UnkStruct_021446e4::func_ov033_02143db0;
+    return &Wiggler::AdvanceFlipOver;
 }
 
 static inline Unk021446e4Fn func_ov033_02141e80_inline10() {
-    return &UnkStruct_021446e4::func_ov033_02143ca4;
+    return &Wiggler::AdvanceFlipBack;
 }
 
 static inline Unk021446e4Fn func_ov033_02141e80_inline14() {
-    return &UnkStruct_021446e4::func_ov033_02143ad0;
+    return &Wiggler::AdvanceAfterStomp;
 }
 
 static inline Unk021446e4Fn func_ov033_02141e80_inline17() {
-    return &UnkStruct_021446e4::func_ov033_02143964;
+    return &Wiggler::AdvanceReverse;
 }
 
 static inline Unk021446e4Fn func_ov033_02141e80_inline16() {
-    return &UnkStruct_021446e4::func_ov033_02143964;
+    return &Wiggler::AdvanceReverse;
 }
 
 static inline Unk021446e4Fn func_ov033_02141e80_inline20() {
-    return &UnkStruct_021446e4::func_ov033_02143964;
+    return &Wiggler::AdvanceReverse;
 }
 
 static inline Unk021446e4Fn func_ov033_02141e80_inline1() {
-    return &UnkStruct_021446e4::func_ov033_02143964;
+    return &Wiggler::AdvanceReverse;
 }
 
 static inline Unk021446e4Fn func_ov033_02141e80_inline12() {
-    return &UnkStruct_021446e4::func_ov033_02143f4c;
+    return &Wiggler::AdvanceMoveAlongGround;
 }
 
 static inline Unk021446e4Fn func_ov033_02141e80_inline13() {
-    return &UnkStruct_021446e4::func_ov033_02143964;
+    return &Wiggler::AdvanceReverse;
 }
 
 static inline Unk021446e4Fn func_ov033_02141e80_inline11() {
-    return &UnkStruct_021446e4::func_ov033_02143ad0;
+    return &Wiggler::AdvanceAfterStomp;
 }
 
 static inline Unk021446e4Fn func_ov033_02141e80_inline2() {
-    return &UnkStruct_021446e4::func_ov033_02143964;
+    return &Wiggler::AdvanceReverse;
 }
 
 static inline Unk021446e4Fn func_ov033_02141e80_inline3() {
-    return &UnkStruct_021446e4::func_ov033_02143964;
+    return &Wiggler::AdvanceReverse;
 }
 
 static inline Unk021446e4Fn func_ov033_02141e80_inline4() {
-    return &UnkStruct_021446e4::func_ov033_02143ca4;
+    return &Wiggler::AdvanceFlipBack;
 }
 
 static inline Unk021446e4Fn func_ov033_02141e80_inline5() {
-    return &UnkStruct_021446e4::func_ov033_02143f4c;
+    return &Wiggler::AdvanceMoveAlongGround;
 }
 
 static inline Unk021446e4Fn func_ov033_02141e80_inline8() {
-    return &UnkStruct_021446e4::func_ov033_02143f4c;
+    return &Wiggler::AdvanceMoveAlongGround;
 }
 
 static inline Unk021446e4Fn func_ov033_02141e80_inline7() {
-    return &UnkStruct_021446e4::func_ov033_02143f4c;
+    return &Wiggler::AdvanceMoveAlongGround;
 }
 
 static inline Unk021446e4Fn func_ov033_02141e80_inline21() {
-    return &UnkStruct_021446e4::func_ov033_02143964;
+    return &Wiggler::AdvanceReverse;
 }
 
 static inline Unk021446e4Fn func_ov033_02141e80_inline6() {
-    return &UnkStruct_021446e4::func_ov033_02143f4c;
+    return &Wiggler::AdvanceMoveAlongGround;
 }
 
 static inline Unk021446e4Fn func_ov033_02141e80_inline18() {
-    return &UnkStruct_021446e4::func_ov033_02143db0;
+    return &Wiggler::AdvanceFlipOver;
 }
 
 static inline BOOL func_ov033_02142714_inline(Unk021446e4Fn *a, Unk021446e4Fn b) {
@@ -107,59 +107,59 @@ static inline BOOL func_ov033_02142714_inline(Unk021446e4Fn *a, Unk021446e4Fn b)
 
 inline Vector::Vector() {}
 
-const s16 data_ov033_021444fc[2] = {0x1000, -0x1000};
-const s16 data_ov033_021444f8[2] = {0x400, -0x400};
-const s32 data_ov033_02144508[2] = {0xa000, 0x14000};
-const s16 data_ov033_02144500[2][2] = {{0x800, -0x800}, {0x1000, -0x1000}};
-const TileBoundsRecord data_ov033_02144510 = {0, 0, 0};
-const FixedTileBoundsRecord data_ov033_0214451c = {0x80000001, -0x8000, 0x7000, 0};
-const u32 data_ov033_02144540[5] = {0x518, 0x519, 0x51a, 0x51b, 0x51c};
-const u32 data_ov033_02144554[5] = {0x520, 0x4c4, 0x4c6, 0x4c8, 0x4ca};
-const u32 data_ov033_0214452c[5] = {0x51f, 0x4c3, 0x4c5, 0x4c7, 0x4c9};
-const s32 data_ov033_02144568[2][3] = {{0, 0x8000, 0x8000}, {0, 0x10000, 0x10000}};
-const ColliderParams data_ov033_02144580 = {0, 0xe000, 0xe000, 0xe000, 4, 0, 0x93, -4, 2, func_ov000_02098c78};
-const s32 data_ov033_0214459c[2][5] = {{0, 0xd, 0x22, 0x34, 0x48}, {0, 6, 0x11, 0x1a, 0x24}};
-const Unk021445c4 data_ov033_021445c4[5] = {{0x4000, 0x8000, 0x6000, 0x8000},
-                                            {0, 0x8000, 0x6000, 0x8000},
-                                            {0, 0x8000, 0x6000, 0x8000},
-                                            {0, 0x8000, 0x6000, 0x8000},
-                                            {0, 0x8000, 0x6000, 0x8000}};
+const s16 gFacingAnglesY[2] = {0x1000, -0x1000};
+const s16 gReverseAngleSteps[2] = {0x400, -0x400};
+const s32 gDrawCenterOffsets[2] = {0xa000, 0x14000};
+const s16 gMoveSpeeds[2][2] = {{0x800, -0x800}, {0x1000, -0x1000}};
+const TileBoundsRecord gZeroTileBounds = {0, 0, 0};
+const FixedTileBoundsRecord gSegmentSpanBounds = {0x80000001, -0x8000, 0x7000, 0};
+const u32 gAnimationFileIds[5] = {0x518, 0x519, 0x51a, 0x51b, 0x51c};
+const u32 gTexturePatternAnimationFileIds[5] = {0x520, 0x4c4, 0x4c6, 0x4c8, 0x4ca};
+const u32 gWigglerModelFileIds[5] = {0x51f, 0x4c3, 0x4c5, 0x4c7, 0x4c9};
+const s32 gTileBoundsBySize[2][3] = {{0, 0x8000, 0x8000}, {0, 0x10000, 0x10000}};
+const ColliderParams gWigglerColliderParams = {0, 0xe000, 0xe000, 0xe000, 4, 0, 0x93, -4, 2, func_ov000_02098c78};
+const s32 gSegmentSpacings[2][5] = {{0, 0xd, 0x22, 0x34, 0x48}, {0, 6, 0x11, 0x1a, 0x24}};
+const SegmentColliderRow gSegmentColliderRows[5] = {{0x4000, 0x8000, 0x6000, 0x8000},
+                                                    {0, 0x8000, 0x6000, 0x8000},
+                                                    {0, 0x8000, 0x6000, 0x8000},
+                                                    {0, 0x8000, 0x6000, 0x8000},
+                                                    {0, 0x8000, 0x6000, 0x8000}};
 
-ProcessKindRecord data_ov033_021446d0 = {{func_ov033_021443dc, 0x6f, 0x81}, func_ov033_0214425c};
+ProcessKindRecord gWigglerRecord = {{CreateWiggler, 0x6f, 0x81}, LoadWigglerFiles};
 
-Process *func_ov033_021443dc(void) {
-    return new UnkStruct_021446e4;
+Process *CreateWiggler(void) {
+    return new Wiggler;
 }
 
-s32 UnkStruct_021446e4::TryCreateModelsOrLocateTex() {
+s32 Wiggler::TryCreateModelsOrLocateTex() {
     for (s32 i = 0; i < 5; i++) {
-        UnkStruct_020194e0 *q = &mUnk_f84[i];
-        NNSG3dResFileHeader *v4 = FindSlotFileData(data_ov033_0214452c[i]);
-        void *v5 = FindSlotFileData(data_ov033_02144540[i]);
-        if (mUnk_f84[i].TryInitModelAndAnm(v4, v5, 0, 0, 0) == 0) {
+        UnkStruct_020194e0 *segment = &mSegmentModels[i];
+        NNSG3dResFileHeader *modelFile = FindSlotFileData(gWigglerModelFileIds[i]);
+        void *animationFile = FindSlotFileData(gAnimationFileIds[i]);
+        if (mSegmentModels[i].TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) == 0) {
             return FALSE;
         }
-        void *v6 = FindSlotFileData(data_ov033_02144554[i]);
-        if (((UnkStruct_02018c3c *) &mUnk_12cc[i])
-                ->InitAnimationObject(&q->mRenderObject, v6, 0, mUnk_f84[i].mUnk_5c) == 0) {
+        void *texturePatternFile = FindSlotFileData(gTexturePatternAnimationFileIds[i]);
+        if (((UnkStruct_02018c3c *) &mTexturePatternAnimations[i])
+                ->InitAnimationObject(&segment->mRenderObject, texturePatternFile, 0, mSegmentModels[i].mUnk_5c) == 0) {
             return FALSE;
         }
-        mUnk_f84[i].StartAnimation(0, 0, 0x800, 0);
-        *mUnk_12cc[i].mUnk_14 = 0;
+        mSegmentModels[i].StartAnimation(0, 0, 0x800, 0);
+        *mTexturePatternAnimations[i].mUnk_14 = 0;
     }
     return TRUE;
 }
 
-BOOL func_ov033_0214425c(void) {
+BOOL LoadWigglerFiles(void) {
     for (s32 i = 0; i < 5; i++) {
-        func_02009c64(data_ov033_0214452c[i], 0);
-        func_02009c64(data_ov033_02144540[i], 0);
-        func_02009c64(data_ov033_02144554[i], 0);
+        func_02009c64(gWigglerModelFileIds[i], 0);
+        func_02009c64(gAnimationFileIds[i], 0);
+        func_02009c64(gTexturePatternAnimationFileIds[i], 0);
     }
     return TRUE;
 }
 
-BOOL UnkStruct_021446e4::SetCurrentFunc(Unk021446e4Fn newFunc) {
+BOOL Wiggler::SetCurrentFunc(Unk021446e4Fn newFunc) {
     if (mCurrentFunc != 0) {
         mCurrentFuncStep = -1;
         (this->*mCurrentFunc)();
@@ -170,30 +170,30 @@ BOOL UnkStruct_021446e4::SetCurrentFunc(Unk021446e4Fn newFunc) {
     return TRUE;
 }
 
-void UnkStruct_021446e4::AdvanceCurrentFunc() {
+void Wiggler::AdvanceCurrentFunc() {
     (this->*mCurrentFunc)();
 }
 
-BOOL UnkStruct_021446e4::func_ov033_02143f4c() {
+BOOL Wiggler::AdvanceMoveAlongGround() {
     if (mCurrentFuncStep == 0) {
-        if (mUnk_402 != 0) {
-            mUnk_f84[0].StartAnimation(2, 0, 0x800, 0);
+        if (mSpeedLevel != 0) {
+            mSegmentModels[0].StartAnimation(2, 0, 0x800, 0);
         }
-        mRotation.mAngleY = data_ov033_021444fc[mFacing];
-        mVelocity.x = data_ov033_02144500[mUnk_402][mFacing];
+        mRotation.mAngleY = gFacingAnglesY[mFacing];
+        mVelocity.x = gMoveSpeeds[mSpeedLevel][mFacing];
         mTargetVelocity.x = 0;
         mTargetVelocity.y = -0x4000;
         mTargetVelocity.z = 0;
-        mUnk_400 = 0x28;
+        mReverseTimer = 0x28;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
-            mUnk_42c.RefreshTopContactFlags(0);
-            mUnk_401 = 1;
+            mSegmentContact.RefreshTopContactFlags(0);
+            mIsOnGround = 1;
             mVelocity.y = 0;
-        } else if (mUnk_401 != 0) {
+        } else if (mIsOnGround != 0) {
             mPos.x = mPrevPos.x;
             mPos.y = mPrevPos.y;
             mPos.z = mPrevPos.z;
@@ -201,155 +201,155 @@ BOOL UnkStruct_021446e4::func_ov033_02143f4c() {
             SetCurrentFunc(func_ov033_02141e80_inline1());
             return TRUE;
         } else {
-            mUnk_401 = 0;
+            mIsOnGround = 0;
         }
         if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
             SetCurrentFunc(func_ov033_02141e80_inline2());
             return TRUE;
         }
-        if (mUnk_402 != 0) {
-            u8 v1 = func_ov000_0209acd4(this, &mPos);
-            if (v1 == mFacing) {
-                mUnk_400 = 0x28;
+        if (mSpeedLevel != 0) {
+            u8 playerSide = func_ov000_0209acd4(this, &mPos);
+            if (playerSide == mFacing) {
+                mReverseTimer = 0x28;
             } else {
-                mUnk_400 = mUnk_400 - 1;
-                if (mUnk_400 == 0) {
+                mReverseTimer = mReverseTimer - 1;
+                if (mReverseTimer == 0) {
                     SetCurrentFunc(func_ov033_02141e80_inline3());
                     return TRUE;
                 }
             }
-            mUnk_3f8 = mUnk_3f8 + 0x40;
-            if (mUnk_3f8 > 0x2000) {
-                mUnk_3f8 = 0x2000;
+            mAnimationSpeed = mAnimationSpeed + 0x40;
+            if (mAnimationSpeed > 0x2000) {
+                mAnimationSpeed = 0x2000;
             }
-            mUnk_f84[0].mUnk_90.mUnk_08 = mUnk_3f8;
+            mSegmentModels[0].mUnk_90.mUnk_08 = mAnimationSpeed;
         }
-        mUnk_f84[0].mUnk_90.func_0201feb8();
+        mSegmentModels[0].mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
 
-BOOL UnkStruct_021446e4::func_ov033_02143db0() {
+BOOL Wiggler::AdvanceFlipOver() {
     if (mCurrentFuncStep == 0) {
-        mUnk_f84[0].StartAnimation(1, 0, 0x800, 0);
+        mSegmentModels[0].StartAnimation(1, 0, 0x800, 0);
         CreateEmitterAt(0xae, &mPos);
-        u32 v1 = mUnk_08 & 1;
-        mUnk_3fe = mUnk_17c0[0];
+        u32 sizeFlag = mUnk_08 & 1;
+        mHeightRingIndex = mSegmentRingIndices[0];
         for (s32 i = 0; i < 120; i++) {
-            mUnk_c74[i] = mUnk_4f4[i].y;
+            mHeightRing[i] = mPositionRing[i].y;
         }
-        mUnk_3ff = 0x20;
-        mRotation.mAngleY = data_ov033_021444fc[mFacing];
+        mStateCounter = 0x20;
+        mRotation.mAngleY = gFacingAnglesY[mFacing];
         mVelocity.x = 0;
-        mVelocity.y = 0x3000 << v1;
+        mVelocity.y = 0x3000 << sizeFlag;
         mVelocity.z = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() == 0) {
-            mUnk_401 = 0;
+            mIsOnGround = 0;
         } else {
-            mUnk_42c.RefreshTopContactFlags(0);
+            mSegmentContact.RefreshTopContactFlags(0);
             mVelocity.y = 0;
-            mUnk_401 = 1;
+            mIsOnGround = 1;
         }
-        u16 v2 = (u16) mRotation.mAngleZ + 0x800;
-        if (v2 >= 0x8000) {
-            v2 = 0x8000;
+        u16 flipAngle = (u16) mRotation.mAngleZ + 0x800;
+        if (flipAngle >= 0x8000) {
+            flipAngle = 0x8000;
         }
-        mRotation.mAngleZ = v2;
+        mRotation.mAngleZ = flipAngle;
         if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
-            if (mUnk_3ff != 0) {
-                mUnk_3ff = mUnk_3ff - 1;
-            } else if (v2 == 0x8000) {
+            if (mStateCounter != 0) {
+                mStateCounter = mStateCounter - 1;
+            } else if (flipAngle == 0x8000) {
                 SetCurrentFunc(func_ov033_02141e80_inline4());
                 return TRUE;
             }
         }
-        mUnk_f84[0].mUnk_90.func_0201feb8();
+        mSegmentModels[0].mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
 
-BOOL UnkStruct_021446e4::func_ov033_02143ca4() {
+BOOL Wiggler::AdvanceFlipBack() {
     if (mCurrentFuncStep == 0) {
-        mUnk_3ff = 0x30;
+        mStateCounter = 0x30;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() == 0) {
-            mUnk_401 = 0;
+            mIsOnGround = 0;
         } else {
-            mUnk_42c.RefreshTopContactFlags(0);
+            mSegmentContact.RefreshTopContactFlags(0);
             mVelocity.y = 0;
-            mUnk_401 = 1;
+            mIsOnGround = 1;
         }
-        if (mUnk_3ff != 0) {
-            mUnk_3ff = mUnk_3ff - 1;
+        if (mStateCounter != 0) {
+            mStateCounter = mStateCounter - 1;
         } else {
-            u16 v1 = (u16) mRotation.mAngleZ + 0x800;
-            mRotation.mAngleZ = v1;
-            if (v1 == 0) {
+            u16 flipAngle = (u16) mRotation.mAngleZ + 0x800;
+            mRotation.mAngleZ = flipAngle;
+            if (flipAngle == 0) {
                 SetCurrentFunc(func_ov033_02141e80_inline5());
                 return TRUE;
             }
         }
-        mUnk_3f8 = mUnk_3f8 + 0x40;
-        if (mUnk_3f8 > 0x2000) {
-            mUnk_3f8 = 0x2000;
+        mAnimationSpeed = mAnimationSpeed + 0x40;
+        if (mAnimationSpeed > 0x2000) {
+            mAnimationSpeed = 0x2000;
         }
-        mUnk_f84[0].mUnk_90.mUnk_08 = mUnk_3f8;
-        mUnk_f84[0].mUnk_90.func_0201feb8();
+        mSegmentModels[0].mUnk_90.mUnk_08 = mAnimationSpeed;
+        mSegmentModels[0].mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
 
-BOOL UnkStruct_021446e4::func_ov033_02143ad0() {
+BOOL Wiggler::AdvanceAfterStomp() {
     if (mCurrentFuncStep == 0) {
-        mUnk_f84[0].StartAnimation(1, 0, 0x800, 0);
+        mSegmentModels[0].StartAnimation(1, 0, 0x800, 0);
         CreateEmitterAt(0xae, &mPos);
-        mUnk_3ff = 0;
+        mStateCounter = 0;
         mVelocity.x = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep == -1) {
-        mUnk_3f8 = 0x2000;
+        mAnimationSpeed = 0x2000;
     } else {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() == 0) {
-            mUnk_401 = 0;
+            mIsOnGround = 0;
         } else {
-            mUnk_42c.RefreshTopContactFlags(0);
+            mSegmentContact.RefreshTopContactFlags(0);
             mVelocity.y = 0;
-            mUnk_401 = 1;
+            mIsOnGround = 1;
         }
-        mUnk_3ff = mUnk_3ff + 1;
-        s32 v1 = mUnk_3ff >> 1;
-        if (v1 < 5) {
-            *mUnk_12cc[v1].mUnk_14 = 0x2000;
+        mStateCounter = mStateCounter + 1;
+        s32 segmentIndex = mStateCounter >> 1;
+        if (segmentIndex < 5) {
+            *mTexturePatternAnimations[segmentIndex].mUnk_14 = 0x2000;
         }
-        if (mUnk_3ff > 0x60) {
+        if (mStateCounter > 0x60) {
             SetCurrentFunc(func_ov033_02141e80_inline6());
             return TRUE;
         }
-        if (mUnk_3ff >= 0x4c && mUnk_3ff <= 0x5d) {
-            Vector v2(mPos);
-            Vector v3;
-            v3.x = 0;
-            v3.y = 0;
-            v3.z = 0xd000;
-            RotateXZ(v3, mRotation.mAngleY);
-            func_ov000_020a0aac_inline(v2, v3);
-            mUnk_3f4 = func_02022890(mUnk_3f4, 0xb5, v2, 0, 0, 0, 0);
+        if (mStateCounter >= 0x4c && mStateCounter <= 0x5d) {
+            Vector emitterPos(mPos);
+            Vector emitterOffset;
+            emitterOffset.x = 0;
+            emitterOffset.y = 0;
+            emitterOffset.z = 0xd000;
+            RotateXZ(emitterOffset, mRotation.mAngleY);
+            func_ov000_020a0aac_inline(emitterPos, emitterOffset);
+            mEmitterHandle = func_02022890(mEmitterHandle, 0xb5, emitterPos, 0, 0, 0, 0);
         }
-        mUnk_f84[0].mUnk_90.func_0201feb8();
+        mSegmentModels[0].mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
 
-BOOL UnkStruct_021446e4::func_ov033_02143964() {
+BOOL Wiggler::AdvanceReverse() {
     if (mCurrentFuncStep == 0) {
         mVelocity.x = 0;
         mFacing = mFacing ^ 1;
@@ -358,46 +358,46 @@ BOOL UnkStruct_021446e4::func_ov033_02143964() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() == 0) {
-            mUnk_401 = 0;
+            mIsOnGround = 0;
         } else {
-            mUnk_42c.RefreshTopContactFlags(0);
+            mSegmentContact.RefreshTopContactFlags(0);
             mVelocity.y = 0;
-            mUnk_401 = 1;
+            mIsOnGround = 1;
         }
-        mRotation.mAngleY = mRotation.mAngleY + data_ov033_021444f8[mFacing];
-        if (data_ov033_021444fc[0] <= mRotation.mAngleY || mRotation.mAngleY <= data_ov033_021444fc[1]) {
-            mRotation.mAngleY = data_ov033_021444fc[mFacing];
+        mRotation.mAngleY = mRotation.mAngleY + gReverseAngleSteps[mFacing];
+        if (gFacingAnglesY[0] <= mRotation.mAngleY || mRotation.mAngleY <= gFacingAnglesY[1]) {
+            mRotation.mAngleY = gFacingAnglesY[mFacing];
         }
-        if (mRotation.mAngleY == data_ov033_021444fc[mFacing]) {
+        if (mRotation.mAngleY == gFacingAnglesY[mFacing]) {
             SetCurrentFunc(func_ov033_02141e80_inline7());
             return TRUE;
         }
-        if (mUnk_402 != 0) {
-            mUnk_3f8 = mUnk_3f8 + 0x40;
-            if (mUnk_3f8 > 0x2000) {
-                mUnk_3f8 = 0x2000;
+        if (mSpeedLevel != 0) {
+            mAnimationSpeed = mAnimationSpeed + 0x40;
+            if (mAnimationSpeed > 0x2000) {
+                mAnimationSpeed = 0x2000;
             }
-            mUnk_f84[0].mUnk_90.mUnk_08 = mUnk_3f8;
+            mSegmentModels[0].mUnk_90.mUnk_08 = mAnimationSpeed;
         }
-        mUnk_f84[0].mUnk_90.func_0201feb8();
+        mSegmentModels[0].mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
 
-s32 UnkStruct_021446e4::TryInitOnCreate() {
-    u32 v1 = mUnk_08 & 1;
+s32 Wiggler::TryInitOnCreate() {
+    u32 sizeFlag = mUnk_08 & 1;
     if (func_v13(0x1c0, data_0208b720) == 0) {
         return FALSE;
     }
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x8000;
     mCenterOffset.z = 0;
-    mScale.x = 0x1000 << v1;
-    mScale.y = 0x1000 << v1;
-    mScale.z = 0x1000 << v1;
+    mScale.x = 0x1000 << sizeFlag;
+    mScale.y = 0x1000 << sizeFlag;
+    mScale.z = 0x1000 << sizeFlag;
     mFacing = func_ov000_0209acd4(this, &mPos);
-    mRotation.mAngleY = data_ov033_021444fc[mFacing];
-    mUnk_401 = 0;
+    mRotation.mAngleY = gFacingAnglesY[mFacing];
+    mIsOnGround = 0;
     if ((mUnk_08 & 0x10000000) != 0) {
         mEndBoundsSize.mX = 0x1e0;
         mEndBoundsSize.mY = 0xc0;
@@ -416,259 +416,266 @@ s32 UnkStruct_021446e4::TryInitOnCreate() {
     mTargetVelocity.x = 0;
     mTargetVelocity.y = -0x4000;
     mTargetVelocity.z = 0;
-    mMainTileContact.SetBoundsFromObject(this, &data_ov033_02144510, 0,
-                                         (const TileBoundsRecord *) data_ov033_02144568[v1], 0);
-    mUnk_4e4 = data_ov033_0214451c;
-    mUnk_42c.SetBoundsFromObject(this, (TileBoundsRecord *) &mUnk_4e4, 0, 0, 0);
+    mMainTileContact.SetBoundsFromObject(this, &gZeroTileBounds, 0,
+                                         (const TileBoundsRecord *) gTileBoundsBySize[sizeFlag], 0);
+    mSegmentSpanBounds = gSegmentSpanBounds;
+    mSegmentContact.SetBoundsFromObject(this, (TileBoundsRecord *) &mSegmentSpanBounds, 0, 0, 0);
     for (s32 i = 0; i < 120; i++) {
-        mUnk_4f4[i].x = mPos.x;
-        mUnk_4f4[i].y = mPos.y;
-        mUnk_4f4[i].z = mPos.z;
-        mUnk_e54[i] = mRotation.mAngleY;
+        mPositionRing[i].x = mPos.x;
+        mPositionRing[i].y = mPos.y;
+        mPositionRing[i].z = mPos.z;
+        mAngleYRing[i] = mRotation.mAngleY;
     }
     for (s32 i = 0; i < 31; i++) {
-        mUnk_f44[i] = mRotation.mAngleZ;
+        mAngleZRing[i] = mRotation.mAngleZ;
     }
     for (s32 i = 0; i < 16; i++) {
-        mUnk_1740[i] = 0;
-        mUnk_1780[i] = 0;
+        mAnimationFrameRing[i] = 0;
+        mAnimationIndexRing[i] = 0;
     }
-    Collider *p = mUnk_13d0;
-    s32 v6 = data_ov033_02144580.mOffsetX;
-    s32 v7 = data_ov033_02144580.mOffsetY;
-    s32 v8 = data_ov033_02144580.mHalfWidth;
-    s32 v9 = data_ov033_02144580.mHalfHeight;
-    u8 v10 = data_ov033_02144580.mCategory;
-    u8 v11 = data_ov033_02144580.mSecondCategory;
-    u16 v12 = data_ov033_02144580.mCategoryMask;
-    u16 v13 = data_ov033_02144580.mSecondCategoryMask;
-    u16 v14 = data_ov033_02144580.mFlags;
-    void (*v15)(Collider *, Collider *) = data_ov033_02144580.mContactCallback;
+    Collider *p = mSegmentColliders;
+    s32 paramOffsetHorizontal = gWigglerColliderParams.mOffsetX;
+    s32 paramOffsetVertical = gWigglerColliderParams.mOffsetY;
+    s32 paramHalfWidth = gWigglerColliderParams.mHalfWidth;
+    s32 paramHalfHeight = gWigglerColliderParams.mHalfHeight;
+    u8 paramCategory = gWigglerColliderParams.mCategory;
+    u8 paramSecondCategory = gWigglerColliderParams.mSecondCategory;
+    u16 paramCategoryMask = gWigglerColliderParams.mCategoryMask;
+    u16 paramSecondCategoryMask = gWigglerColliderParams.mSecondCategoryMask;
+    u16 paramExtraField = gWigglerColliderParams.mFlags;
+    void (*paramContactCallback)(Collider *, Collider *) = gWigglerColliderParams.mContactCallback;
     for (s32 i = 0; i < 5; p++, i++) {
-        s32 v3 = data_ov033_0214459c[mUnk_402][i];
-        if (v1 != 0) {
-            v3 = v3 << 1;
+        s32 spacing = gSegmentSpacings[mSpeedLevel][i];
+        if (sizeFlag != 0) {
+            spacing = spacing << 1;
         }
-        u8 v4 = mUnk_17c0[0] - v3;
-        if (v4 >= 0x78) {
-            v4 = v4 + 0x78;
+        u8 ringIndex = mSegmentRingIndices[0] - spacing;
+        if (ringIndex >= 0x78) {
+            ringIndex = ringIndex + 0x78;
         }
-        mUnk_17c0[i] = v4;
-        mUnk_136c[i].x = mPos.x;
-        mUnk_136c[i].y = mPos.y;
-        mUnk_136c[i].z = mPos.z;
-        mUnk_13bc[i] = mRotation.mAngleY;
-        mUnk_13c6[i] = mRotation.mAngleZ;
-        mUnk_410.mOffsetX = v6;
-        mUnk_410.mOffsetY = v7;
-        mUnk_410.mHalfWidth = v8;
-        mUnk_410.mHalfHeight = v9;
-        mUnk_410.mCategory = v10;
-        mUnk_410.mSecondCategory = v11;
-        mUnk_410.mCategoryMask = v12;
-        mUnk_410.mSecondCategoryMask = v13;
-        mUnk_410.mFlags = v14;
-        mUnk_410.mContactCallback = v15;
-        s32 v5 = data_ov000_020c4ec4[mFacing];
-        mUnk_410.mOffsetX = mUnk_136c[i].x + ((v5 * data_ov033_021445c4[i].mUnk_00) << v1) - mUnk_136c[0].x;
-        mUnk_410.mOffsetY = (data_ov033_021445c4[i].mUnk_04 << v1) + mUnk_136c[i].y - mUnk_136c[0].y;
-        mUnk_410.mHalfWidth = data_ov033_021445c4[i].mUnk_08 << v1;
-        mUnk_410.mHalfHeight = data_ov033_021445c4[i].mUnk_0c << v1;
-        p->SetupCollider(this, &mUnk_410, 0);
+        mSegmentRingIndices[i] = ringIndex;
+        mSegmentPositions[i].x = mPos.x;
+        mSegmentPositions[i].y = mPos.y;
+        mSegmentPositions[i].z = mPos.z;
+        mSegmentAnglesY[i] = mRotation.mAngleY;
+        mSegmentAnglesZ[i] = mRotation.mAngleZ;
+        mColliderParams.mOffsetX = paramOffsetHorizontal;
+        mColliderParams.mOffsetY = paramOffsetVertical;
+        mColliderParams.mHalfWidth = paramHalfWidth;
+        mColliderParams.mHalfHeight = paramHalfHeight;
+        mColliderParams.mCategory = paramCategory;
+        mColliderParams.mSecondCategory = paramSecondCategory;
+        mColliderParams.mCategoryMask = paramCategoryMask;
+        mColliderParams.mSecondCategoryMask = paramSecondCategoryMask;
+        mColliderParams.mFlags = paramExtraField;
+        mColliderParams.mContactCallback = paramContactCallback;
+        s32 facingSign = data_ov000_020c4ec4[mFacing];
+        mColliderParams.mOffsetX = mSegmentPositions[i].x +
+                                   ((facingSign * gSegmentColliderRows[i].mOffsetX) << sizeFlag) -
+                                   mSegmentPositions[0].x;
+        mColliderParams.mOffsetY =
+            (gSegmentColliderRows[i].mOffsetY << sizeFlag) + mSegmentPositions[i].y - mSegmentPositions[0].y;
+        mColliderParams.mHalfWidth = gSegmentColliderRows[i].mHalfWidth << sizeFlag;
+        mColliderParams.mHalfHeight = gSegmentColliderRows[i].mHalfHeight << sizeFlag;
+        p->SetupCollider(this, &mColliderParams, 0);
         p->AddToColliderList();
     }
-    mUnk_3f8 = 0x800;
+    mAnimationSpeed = 0x800;
     SetCurrentFunc(func_ov033_02141e80_inline8());
     return TRUE;
 }
 
-void UnkStruct_021446e4::func_ov033_021434c8() {
-    mUnk_f44[mUnk_3fd] = mRotation.mAngleZ;
+void Wiggler::UpdateSegmentAnglesZ() {
+    mAngleZRing[mAngleRingIndex] = mRotation.mAngleZ;
     s32 i = 0;
-    s32 v1 = 0;
+    s32 delayEntries = 0;
     for (; i < 5; i++) {
-        u8 v2 = mUnk_3fd - v1;
-        if (v2 >= 0x1f) {
-            v2 = v2 + 0x1f;
+        u8 ringIndex = mAngleRingIndex - delayEntries;
+        if (ringIndex >= 0x1f) {
+            ringIndex = ringIndex + 0x1f;
         }
-        mUnk_13c6[i] = mUnk_f44[v2];
-        v1 += 6;
+        mSegmentAnglesZ[i] = mAngleZRing[ringIndex];
+        delayEntries += 6;
     }
-    mUnk_3fd = mUnk_3fd + 1;
-    if (mUnk_3fd >= 0x1f) {
-        mUnk_3fd = 0;
+    mAngleRingIndex = mAngleRingIndex + 1;
+    if (mAngleRingIndex >= 0x1f) {
+        mAngleRingIndex = 0;
     }
 }
 
-void UnkStruct_021446e4::func_ov033_021433c4() {
-    s32 v1 = mUnk_f84[0].mUnk_a4;
-    if (v1 == 2) {
-        mUnk_1780[mUnk_3fc] = 0;
+void Wiggler::UpdateSegmentAnimations() {
+    s32 animationIndex = mSegmentModels[0].mUnk_a4;
+    if (animationIndex == 2) {
+        mAnimationIndexRing[mAnimationRingIndex] = 0;
     } else {
-        mUnk_1780[mUnk_3fc] = v1;
+        mAnimationIndexRing[mAnimationRingIndex] = animationIndex;
     }
-    mUnk_1740[mUnk_3fc] = mUnk_f84[0].mUnk_90.mUnk_04;
-    for (s32 i = 1, v2 = 3; i < 5; v2 += 3, i++) {
-        u32 v3 = mUnk_3fc - v2 & 15;
-        if (mUnk_1780[v3] != mUnk_f84[i].mUnk_a4) {
-            mUnk_f84[i].StartAnimation(mUnk_1780[v3], 0, 0x1000, 0);
+    mAnimationFrameRing[mAnimationRingIndex] = mSegmentModels[0].mUnk_90.mUnk_04;
+    for (s32 i = 1, delayEntries = 3; i < 5; delayEntries += 3, i++) {
+        u32 ringIndex = mAnimationRingIndex - delayEntries & 15;
+        if (mAnimationIndexRing[ringIndex] != mSegmentModels[i].mUnk_a4) {
+            mSegmentModels[i].StartAnimation(mAnimationIndexRing[ringIndex], 0, 0x1000, 0);
         }
-        mUnk_f84[i].mUnk_90.mUnk_04 = mUnk_1740[v3];
+        mSegmentModels[i].mUnk_90.mUnk_04 = mAnimationFrameRing[ringIndex];
     }
 
-    mUnk_3fc = mUnk_3fc + 1;
-    mUnk_3fc = mUnk_3fc & 15;
+    mAnimationRingIndex = mAnimationRingIndex + 1;
+    mAnimationRingIndex = mAnimationRingIndex & 15;
 }
 
-void UnkStruct_021446e4::func_ov033_02143208() {
-    u32 v1 = mUnk_08 & 1;
-    mUnk_4f4[mUnk_17c0[0]] = mPos;
-    mUnk_e54[mUnk_17c0[0]] = mRotation.mAngleY;
+void Wiggler::UpdateSegmentPositions() {
+    u32 sizeFlag = mUnk_08 & 1;
+    mPositionRing[mSegmentRingIndices[0]] = mPos;
+    mAngleYRing[mSegmentRingIndices[0]] = mRotation.mAngleY;
     for (s32 i = 0; i < 5; i++) {
-        mUnk_136c[i] = mUnk_4f4[mUnk_17c0[i]];
-        mUnk_13bc[i] = mUnk_e54[mUnk_17c0[i]];
+        mSegmentPositions[i] = mPositionRing[mSegmentRingIndices[i]];
+        mSegmentAnglesY[i] = mAngleYRing[mSegmentRingIndices[i]];
         if (mBehaviorState == 0) {
             if (i == 0) {
-                s32 v5 = MUL_FIXED12_ROUNDED(data_ov033_021445c4[i].mUnk_00,
-                                             data_02080304[(((u16) (mUnk_13bc[0] - 0x4000)) >> 4) * 2 + 1]);
-                mUnk_13d0[i].mUnk_14.mOffsetX = v5 << v1;
-                mUnk_13d0[i].mUnk_14.mOffsetY = data_ov033_021445c4[i].mUnk_04 << v1;
+                s32 headColliderOffset =
+                    MUL_FIXED12_ROUNDED(gSegmentColliderRows[i].mOffsetX,
+                                        data_02080304[(((u16) (mSegmentAnglesY[0] - 0x4000)) >> 4) * 2 + 1]);
+                mSegmentColliders[i].mUnk_14.mOffsetX = headColliderOffset << sizeFlag;
+                mSegmentColliders[i].mUnk_14.mOffsetY = gSegmentColliderRows[i].mOffsetY << sizeFlag;
             } else {
-                s32 t0 = data_ov033_021445c4[i].mUnk_00;
-                s32 x = mUnk_136c[i].x + ((data_ov000_020c4ec4[mFacing] * t0) << v1) - mUnk_136c[0].x;
-                s32 y = (data_ov033_021445c4[i].mUnk_04 << v1) + mUnk_136c[i].y - mUnk_136c[0].y;
-                mUnk_13d0[i].mUnk_14.mOffsetX = x;
-                mUnk_13d0[i].mUnk_14.mOffsetY = y;
+                s32 rowOffset = gSegmentColliderRows[i].mOffsetX;
+                s32 x = mSegmentPositions[i].x + ((data_ov000_020c4ec4[mFacing] * rowOffset) << sizeFlag) -
+                        mSegmentPositions[0].x;
+                s32 y =
+                    (gSegmentColliderRows[i].mOffsetY << sizeFlag) + mSegmentPositions[i].y - mSegmentPositions[0].y;
+                mSegmentColliders[i].mUnk_14.mOffsetX = x;
+                mSegmentColliders[i].mUnk_14.mOffsetY = y;
             }
         }
     }
 }
 
-void UnkStruct_021446e4::func_ov033_0214309c() {
-    u32 v1 = mUnk_08 & 1;
+void Wiggler::UpdateSegmentHeights() {
+    u32 sizeFlag = mUnk_08 & 1;
     s32 i = 0;
-    mUnk_c74[mUnk_3fe] = mPos.y;
-    u32 b;
-    s32 v2 = 0;
-    const Unk021445c4 *a;
+    mHeightRing[mHeightRingIndex] = mPos.y;
+    u32 bodyOffsetVertical;
+    s32 delayEntries = 0;
+    const SegmentColliderRow *row;
     while (i < 5) {
-        u8 v3 = mUnk_3fe - v2;
-        if (v3 >= 0x78) {
-            v3 = v3 + 0x78;
+        u8 ringIndex = mHeightRingIndex - delayEntries;
+        if (ringIndex >= 0x78) {
+            ringIndex = ringIndex + 0x78;
         }
-        mUnk_136c[i].y = mUnk_c74[v3];
+        mSegmentPositions[i].y = mHeightRing[ringIndex];
         if (i == 0) {
-            s32 v4 = data_02080304[((u16) (mUnk_13bc[0] - 0x4000) >> 4) * 2 + 1];
-            a = &data_ov033_021445c4[i];
-            s32 v5 = ((s64) a->mUnk_00 * v4 + 0x800 >> 12);
-            mUnk_13d0[i].mUnk_14.mOffsetX = v5 << v1;
-            mUnk_13d0[i].mUnk_14.mOffsetY = data_ov033_021445c4[i].mUnk_04 << v1;
+            s32 sineValue = data_02080304[((u16) (mSegmentAnglesY[0] - 0x4000) >> 4) * 2 + 1];
+            row = &gSegmentColliderRows[i];
+            s32 headColliderOffset = ((s64) row->mOffsetX * sineValue + 0x800 >> 12);
+            mSegmentColliders[i].mUnk_14.mOffsetX = headColliderOffset << sizeFlag;
+            mSegmentColliders[i].mUnk_14.mOffsetY = gSegmentColliderRows[i].mOffsetY << sizeFlag;
         } else {
-            s32 v6 = data_ov000_020c4ec4[mFacing];
-            b = (s64) ((data_ov033_021445c4[i].mUnk_04 << v1) + mUnk_136c[i].y);
-            b -= mUnk_136c[0].y;
-            mUnk_13d0[i].mUnk_14.mOffsetX =
-                mUnk_136c[i].x + (v6 * data_ov033_021445c4[i].mUnk_00 << v1) - mUnk_136c[0].x;
-            mUnk_13d0[i].mUnk_14.mOffsetY = b;
+            s32 facingSign = data_ov000_020c4ec4[mFacing];
+            bodyOffsetVertical = (s64) ((gSegmentColliderRows[i].mOffsetY << sizeFlag) + mSegmentPositions[i].y);
+            bodyOffsetVertical -= mSegmentPositions[0].y;
+            mSegmentColliders[i].mUnk_14.mOffsetX = mSegmentPositions[i].x +
+                                                    (facingSign * gSegmentColliderRows[i].mOffsetX << sizeFlag) -
+                                                    mSegmentPositions[0].x;
+            mSegmentColliders[i].mUnk_14.mOffsetY = bodyOffsetVertical;
         }
-        v2 += 6;
+        delayEntries += 6;
         i++;
     }
 
-    mUnk_3fe = mUnk_3fe + 1;
-    if (mUnk_3fe >= 0x78) {
-        mUnk_3fe = 0;
+    mHeightRingIndex = mHeightRingIndex + 1;
+    if (mHeightRingIndex >= 0x78) {
+        mHeightRingIndex = 0;
     }
 }
 
-void UnkStruct_021446e4::func_ov033_02142fd8() {
-    u32 v1 = mUnk_08 & 1;
+void Wiggler::AdvanceSegmentIndices() {
+    u32 sizeFlag = mUnk_08 & 1;
     for (s32 i = 0; i < 5; i++) {
-        s32 v2 = data_ov033_0214459c[mUnk_402][i];
+        s32 spacing = gSegmentSpacings[mSpeedLevel][i];
         if (mBehaviorState != 0) {
-            v2 = data_ov033_0214459c[1][i];
+            spacing = gSegmentSpacings[1][i];
         }
-        if (v1 != 0) {
-            v2 = v2 << 1;
+        if (sizeFlag != 0) {
+            spacing = spacing << 1;
         }
-        u8 v3 = mUnk_17c0[0] - v2;
-        if (v3 >= 0x78) {
-            v3 = v3 + 0x78;
+        u8 targetIndex = mSegmentRingIndices[0] - spacing;
+        if (targetIndex >= 0x78) {
+            targetIndex = targetIndex + 0x78;
         }
-        u8 v4 = mUnk_17c0[i];
-        if (v3 != v4) {
-            mUnk_17c0[i] = v4 + 1;
-            if (mUnk_17c0[i] >= 0x78) {
-                mUnk_17c0[i] = mUnk_17c0[i] - 0x78;
+        u8 currentIndex = mSegmentRingIndices[i];
+        if (targetIndex != currentIndex) {
+            mSegmentRingIndices[i] = currentIndex + 1;
+            if (mSegmentRingIndices[i] >= 0x78) {
+                mSegmentRingIndices[i] = mSegmentRingIndices[i] - 0x78;
             }
         }
-        mUnk_17c0[i] = mUnk_17c0[i] + 1;
-        if (mUnk_17c0[i] >= 0x78) {
-            mUnk_17c0[i] = 0;
+        mSegmentRingIndices[i] = mSegmentRingIndices[i] + 1;
+        if (mSegmentRingIndices[i] >= 0x78) {
+            mSegmentRingIndices[i] = 0;
         }
     }
 }
 
-void UnkStruct_021446e4::func_ov033_02142e20() {
+void Wiggler::UpdateSegments() {
     if (mBehaviorState != 0) {
-        func_ov033_02143208();
-        func_ov033_02142fd8();
-        func_ov033_021433c4();
+        UpdateSegmentPositions();
+        AdvanceSegmentIndices();
+        UpdateSegmentAnimations();
         return;
     }
     if (func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline9()) ||
         func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline10())) {
-        func_ov033_0214309c();
+        UpdateSegmentHeights();
     } else if (func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline11())) {
         if ((mMainTileContact.mContactFlags & 0x1f40) == 0) {
-            func_ov033_02143208();
-            func_ov033_02142fd8();
+            UpdateSegmentPositions();
+            AdvanceSegmentIndices();
         }
     } else {
-        func_ov033_02143208();
-        func_ov033_02142fd8();
+        UpdateSegmentPositions();
+        AdvanceSegmentIndices();
     }
-    func_ov033_021434c8();
-    func_ov033_021433c4();
+    UpdateSegmentAnglesZ();
+    UpdateSegmentAnimations();
 }
 
-BOOL UnkStruct_021446e4::AdvanceNormalState() {
-    mUnk_4e4.mFirst = 0;
-    mUnk_4e4.mSecond = mUnk_136c[4].x - mUnk_136c[0].x;
+BOOL Wiggler::AdvanceNormalState() {
+    mSegmentSpanBounds.mFirst = 0;
+    mSegmentSpanBounds.mSecond = mSegmentPositions[4].x - mSegmentPositions[0].x;
     for (s32 i = 0; i < 5; i++) {
-        s32 v1 = mUnk_136c[i].x - mUnk_136c[0].x;
-        if (v1 < mUnk_4e4.mFirst) {
-            mUnk_4e4.mFirst = v1;
+        s32 leftDistance = mSegmentPositions[i].x - mSegmentPositions[0].x;
+        if (leftDistance < mSegmentSpanBounds.mFirst) {
+            mSegmentSpanBounds.mFirst = leftDistance;
         }
-        s32 v2 = mUnk_136c[i].x - mUnk_136c[0].x;
-        if (v2 > mUnk_4e4.mSecond) {
-            mUnk_4e4.mSecond = v2;
+        s32 rightDistance = mSegmentPositions[i].x - mSegmentPositions[0].x;
+        if (rightDistance > mSegmentSpanBounds.mSecond) {
+            mSegmentSpanBounds.mSecond = rightDistance;
         }
     }
     AdvanceCurrentFunc();
-    func_ov033_02142e20();
+    UpdateSegments();
     RequestEndIfOutOfBounds(0);
     for (s32 i = 0; i < 5; i++) {
-        mUnk_13d0[i].func_ov000_020a4714();
+        mSegmentColliders[i].func_ov000_020a4714();
     }
     return TRUE;
 }
 
-void UnkStruct_021446e4::StartDefeatedFlightWithSound(s32 a, s32 b, s32 c) {
+void Wiggler::StartDefeatedFlightWithSound(s32 a, s32 b, s32 c) {
     for (s32 i = 0; i < 5; i++) {
-        mUnk_13d0[i].RemoveFromColliderList();
+        mSegmentColliders[i].RemoveFromColliderList();
     }
     ReactiveObject::StartDefeatedFlightWithSound(a, b, c);
 }
 
-void UnkStruct_021446e4::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
+void Wiggler::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
     for (s32 i = 0; i < 5; i++) {
-        mUnk_13d0[i].RemoveFromColliderList();
+        mSegmentColliders[i].RemoveFromColliderList();
     }
     ReactiveObject::StartDefeatedFlight(a, b, c, d);
 }
 
-BOOL UnkStruct_021446e4::AdvanceDefeatedFlightState() {
+BOOL Wiggler::AdvanceDefeatedFlightState() {
     mRotation.mAngleY = mRotation.mAngleY + 0x600;
     AdvanceVelocityY();
     AdvancePosByVelocity();
@@ -677,7 +684,7 @@ BOOL UnkStruct_021446e4::AdvanceDefeatedFlightState() {
     return TRUE;
 }
 
-BOOL UnkStruct_021446e4::AdvanceSoundStartedFlightState() {
+BOOL Wiggler::AdvanceSoundStartedFlightState() {
     AdvanceVelocityY();
     AdvancePosByVelocity();
     AdvanceVisualsAfterMove();
@@ -685,32 +692,32 @@ BOOL UnkStruct_021446e4::AdvanceSoundStartedFlightState() {
     return TRUE;
 }
 
-void UnkStruct_021446e4::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    SlotPlayer *v1 = (SlotPlayer *) b;
-    s32 v2 = v1->mPowerRecord->mUnk_20 + 0x480;
+void Wiggler::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
+    SlotPlayer *player = (SlotPlayer *) b;
+    s32 jumpSpeed = player->mPowerRecord->mUnk_20 + 0x480;
     if (func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline12()) ||
         func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline13())) {
-        s32 v3 = func_ov000_0209a80c(a, 0x480, 1, 1);
-        if (v3 != 0) {
-            if (v3 == 1) {
+        s32 stompResult = func_ov000_0209a80c(a, 0x480, 1, 1);
+        if (stompResult != 0) {
+            if (stompResult == 1) {
                 mScalePulseRemaining = 0x30;
                 mScalePulse = 0x1000;
-                mUnk_404 = 1;
-                if (mUnk_402 < 1) {
-                    mUnk_402 = mUnk_402 + 1;
+                mIsPulsing = 1;
+                if (mSpeedLevel < 1) {
+                    mSpeedLevel = mSpeedLevel + 1;
                     SetCurrentFunc(func_ov033_02141e80_inline14());
                 }
             }
         } else if (GetBlueShellSlideKind(b) == 1) {
-            u8 v4 = (a->mUnk_3c[0] & 0x80000000) >> 31;
+            u8 contactSide = (a->mUnk_3c[0] & 0x80000000) >> 31;
             if (!func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline15()) &&
                 !func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline16())) {
                 return;
             }
-            if ((v4 == 0 && b->mMoveSpeed > 0) || (v4 != 0 && b->mMoveSpeed < 0)) {
+            if ((contactSide == 0 && b->mMoveSpeed > 0) || (contactSide != 0 && b->mMoveSpeed < 0)) {
                 b->mMoveSpeed = 0;
             }
-            if (mFacing == v4) {
+            if (mFacing == contactSide) {
                 return;
             }
             SetCurrentFunc(func_ov033_02141e80_inline17());
@@ -718,7 +725,7 @@ void UnkStruct_021446e4::ResolveContactWithPlayer(Collider *a, ReactiveObject *b
             b->func_v25(this, 0, 0x4000, 0);
         }
     } else if (func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline18())) {
-        v1->TryJumpWithSpeed(v2, 0, 1, 1, 0);
+        player->TryJumpWithSpeed(jumpSpeed, 0, 1, 1, 0);
         StartSoundId(mStompSoundId, &mPos);
     } else {
         if (func_ov000_0209a80c(a, 0x480, 1, 1) != 0) {
@@ -733,40 +740,40 @@ void UnkStruct_021446e4::ResolveContactWithPlayer(Collider *a, ReactiveObject *b
     }
 }
 
-void UnkStruct_021446e4::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
-    s32 v1 = a->mUnk_3c[4];
+void Wiggler::ResolveEnemyContact(Collider *a, ReactiveObject *b) {
+    s32 otherSpeed = a->mUnk_3c[4];
     if (!func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline19()) &&
         !func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline20())) {
         return;
     }
-    u8 v2 = mFacing;
-    if (!(v2 == 1 && v1 > 0)) {
-        if (v2 != 0) {
+    u8 facing = mFacing;
+    if (!(facing == 1 && otherSpeed > 0)) {
+        if (facing != 0) {
             return;
         }
-        if (v1 >= 0) {
+        if (otherSpeed >= 0) {
             return;
         }
     }
     SetCurrentFunc(func_ov033_02141e80_inline21());
 }
 
-void UnkStruct_021446e4::AdvanceVisualsAfterMove() {
-    mUnk_f84[0].mUnk_90.func_0201feb8();
-    func_ov033_02142e20();
+void Wiggler::AdvanceVisualsAfterMove() {
+    mSegmentModels[0].mUnk_90.func_0201feb8();
+    UpdateSegments();
 }
 
-void UnkStruct_021446e4::UpdateScalePulse() {
+void Wiggler::UpdateScalePulse() {
     s32 i;
     for (i = 0; i < 5; i++) {
-        if ((u16) (mUnk_13d0[i].mUnk_a0 & 0x80) != 0) {
+        if ((u16) (mSegmentColliders[i].mUnk_a0 & 0x80) != 0) {
             mScalePulseRemaining = 0x18;
             mScalePulse = 0x1000;
             break;
         }
     }
     if (mScalePulseRemaining == 0) {
-        mUnk_404 = 0;
+        mIsPulsing = 0;
         mScalePulse = 0x1000;
         return;
     }
@@ -778,62 +785,62 @@ void UnkStruct_021446e4::UpdateScalePulse() {
     }
 }
 
-s32 UnkStruct_021446e4::DrawObject() {
-    Vector v1;
-    Rotation v2;
-    u32 v3 = mUnk_08 & 1;
+s32 Wiggler::DrawObject() {
+    Vector segmentPos;
+    Rotation segmentRotation;
+    u32 sizeFlag = mUnk_08 & 1;
     RefreshDrawScale();
-    s32 v4 = 0x1000 << v3;
+    s32 fullScale = 0x1000 << sizeFlag;
     s32 i = 0;
-    s32 v7 = 0;
+    s32 depthOffset = 0;
     s32 v5 = 0;
     s32 v6 = 0;
     for (; i < 5; i++) {
-        if ((mUnk_403 & (1 << i)) == 0) {
-            v1.x = mUnk_136c[i].x;
-            v1.y = mUnk_136c[i].y;
-            v1.z = mUnk_136c[i].z;
-            v2.mAngleX = mRotation.mAngleX;
-            v2.mAngleY = mUnk_13bc[i];
-            v2.mAngleZ = mUnk_13c6[i];
-            v1.y = v1.y - 0x1000;
-            v1.z = v1.z - v7;
-            func_ov000_020a04c0(&v1, &v2, 1);
-            func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-            func_02044888(&data_0208b6e8, v2.mAngleY);
-            func_020448b4(&data_0208b6e8, v2.mAngleX);
-            s32 v8 = data_ov033_02144508[v3];
-            ConcatTranslationMatrix(&data_0208b6e8, v5, v8, v5);
-            func_0204485c(&data_0208b6e8, v2.mAngleZ);
-            ConcatTranslationMatrix(&data_0208b6e8, v6, -v8, v6);
-            mUnk_f84[i].mUnk_60 = data_0208b6e8;
-            if (mUnk_404 != 0) {
-                mDrawScale.x = v4;
-                mDrawScale.z = v4;
+        if ((mHiddenSegmentMask & (1 << i)) == 0) {
+            segmentPos.x = mSegmentPositions[i].x;
+            segmentPos.y = mSegmentPositions[i].y;
+            segmentPos.z = mSegmentPositions[i].z;
+            segmentRotation.mAngleX = mRotation.mAngleX;
+            segmentRotation.mAngleY = mSegmentAnglesY[i];
+            segmentRotation.mAngleZ = mSegmentAnglesZ[i];
+            segmentPos.y = segmentPos.y - 0x1000;
+            segmentPos.z = segmentPos.z - depthOffset;
+            func_ov000_020a04c0(&segmentPos, &segmentRotation, 1);
+            func_02044814(&data_0208b6e8, segmentPos.x, segmentPos.y, segmentPos.z);
+            func_02044888(&data_0208b6e8, segmentRotation.mAngleY);
+            func_020448b4(&data_0208b6e8, segmentRotation.mAngleX);
+            s32 centerOffset = gDrawCenterOffsets[sizeFlag];
+            ConcatTranslationMatrix(&data_0208b6e8, v5, centerOffset, v5);
+            func_0204485c(&data_0208b6e8, segmentRotation.mAngleZ);
+            ConcatTranslationMatrix(&data_0208b6e8, v6, -centerOffset, v6);
+            mSegmentModels[i].mUnk_60 = data_0208b6e8;
+            if (mIsPulsing != 0) {
+                mDrawScale.x = fullScale;
+                mDrawScale.z = fullScale;
             }
-            mUnk_f84[i].DrawWithScale(&mDrawScale);
+            mSegmentModels[i].DrawWithScale(&mDrawScale);
         }
-        v7 += 0x20000;
+        depthOffset += 0x20000;
     }
     return TRUE;
 }
 
-void UnkStruct_021446e4::NotifyEndRequested() {}
+void Wiggler::NotifyEndRequested() {}
 
-s32 UnkStruct_021446e4::Release() {
+s32 Wiggler::Release() {
     for (s32 i = 0; i < 5; i++) {
-        mUnk_13d0[i].RemoveFromColliderList();
+        mSegmentColliders[i].RemoveFromColliderList();
     }
     return TRUE;
 }
 
-void UnkStruct_021446e4::ReactToEnemyContact() {
+void Wiggler::ReactToEnemyContact() {
     mFacing = mContactSide;
     mTargetVelocity.y = -0x4000;
     StartDefeatedFlight(0, 0x5000, -0x300, 0);
 }
 
-void UnkStruct_021446e4::ReactToProjectile() {
+void Wiggler::ReactToProjectile() {
     mFacing = mContactSide;
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     StartSoundId(0x70, &mPos);
@@ -841,67 +848,67 @@ void UnkStruct_021446e4::ReactToProjectile() {
     StartDefeatedFlight(data_ov000_020c4ed4[mFacing], 0x3000, -0x300, 0);
 }
 
-void UnkStruct_021446e4::ReactToPlayerAttack() {
-    SlotPlayer *v2 = GetObjectBySlot(mOwnerSlot);
-    Vector *v3 = &mCenterOffset;
-    Vector v1(mPos);
-    v1.x = v1.x + v3->x;
-    v1.y = v1.y + v3->y;
-    if (v2->mUnk_7b9 < 10) {
-        v2->mUnk_7b9 = v2->mUnk_7b9 + 1;
+void Wiggler::ReactToPlayerAttack() {
+    SlotPlayer *player = GetObjectBySlot(mOwnerSlot);
+    Vector *centerOffset = &mCenterOffset;
+    Vector scorePos(mPos);
+    scorePos.x = scorePos.x + centerOffset->x;
+    scorePos.y = scorePos.y + centerOffset->y;
+    if (player->mUnk_7b9 < 10) {
+        player->mUnk_7b9 = player->mUnk_7b9 + 1;
     }
-    if (v2->mUnk_7b9 > 8) {
-        v2->mUnk_7b9 = 8;
+    if (player->mUnk_7b9 > 8) {
+        player->mUnk_7b9 = 8;
     }
-    AddScoreAtOffsetUnlessTwoSlots(v2->mUnk_7b9, v3->x, v3->y, mOwnerSlot);
-    StartSoundId(0x70, &v1);
+    AddScoreAtOffsetUnlessTwoSlots(player->mUnk_7b9, centerOffset->x, centerOffset->y, mOwnerSlot);
+    StartSoundId(0x70, &scorePos);
     StartDefeatedFlight(0, 0x5000, -0x300, 0);
 }
 
-void UnkStruct_021446e4::ReactToPowerThreeContact() {
-    SlotPlayer *v1 = GetObjectBySlot(mOwnerSlot);
+void Wiggler::ReactToPowerThreeContact() {
+    SlotPlayer *player = GetObjectBySlot(mOwnerSlot);
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
     func_020200d4(mOwnerSlot, 10);
     mFacing = mContactSide;
-    s32 v2 = (v1)->mVelocity.x - mVelocity.x + (data_ov000_020c4ec4[mFacing] << 12);
-    if (v2 > 0x6000) {
-        v2 = 0x6000;
-    } else if (v2 < -0x6000) {
-        v2 = -0x6000;
+    s32 launchSpeed = (player)->mVelocity.x - mVelocity.x + (data_ov000_020c4ec4[mFacing] << 12);
+    if (launchSpeed > 0x6000) {
+        launchSpeed = 0x6000;
+    } else if (launchSpeed < -0x6000) {
+        launchSpeed = -0x6000;
     }
-    StartDefeatedFlightWithSound(v2, 0x3000, -0x300);
+    StartDefeatedFlightWithSound(launchSpeed, 0x3000, -0x300);
 }
 
-void UnkStruct_021446e4::ReactToGroundPoundDive() {
-    SlotPlayer *v1 = GetObjectBySlot(mOwnerSlot);
-    s32 v2 = v1->mPowerRecord->mUnk_20 + 0x480;
-    if (mUnk_402 < 1) {
-        mUnk_402 = mUnk_402 + 1;
+void Wiggler::ReactToGroundPoundDive() {
+    SlotPlayer *player = GetObjectBySlot(mOwnerSlot);
+    s32 jumpSpeed = player->mPowerRecord->mUnk_20 + 0x480;
+    if (mSpeedLevel < 1) {
+        mSpeedLevel = mSpeedLevel + 1;
         for (s32 i = 0; i < 5; i++) {
-            *mUnk_12cc[i].mUnk_14 = 0x2000;
+            *mTexturePatternAnimations[i].mUnk_14 = 0x2000;
         }
         SetCurrentFunc(func_ov033_02141e80_inline22());
     }
-    v1->TryJumpWithSpeed(v2, 0, 1, 1, 0);
+    player->TryJumpWithSpeed(jumpSpeed, 0, 1, 1, 0);
     StartSoundId(mStompSoundId, &mPos);
     mScalePulseRemaining = 0x30;
     mScalePulse = 0x1000;
-    mUnk_404 = 1;
+    mIsPulsing = 1;
 }
 
-BOOL UnkStruct_021446e4::IsOutsideView() {
+BOOL Wiggler::IsOutsideView() {
     if (mBehaviorState == 0) {
         return ReactiveObject::IsOutsideView();
     }
-    return mUnk_403 == 0x1f;
+    return mHiddenSegmentMask == 0x1f;
 }
 
-s32 UnkStruct_021446e4::ReactToHazard() {
-    if (mUnk_402 < 1) {
-        mUnk_402 = mUnk_402 + 1;
+s32 Wiggler::ReactToHazard() {
+    if (mSpeedLevel < 1) {
+        mSpeedLevel = mSpeedLevel + 1;
         for (s32 i = 0; i < 5; i++) {
-            *mUnk_12cc[i].mUnk_14 = 0x2000;
+            *mTexturePatternAnimations[i].mUnk_14 = 0x2000;
         }
     }
-    mUnk_3f8 = 0x2000;
+    mAnimationSpeed = 0x2000;
 }

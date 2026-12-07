@@ -77,8 +77,8 @@ extern u8 data_ov019_02137458[];
 extern u8 gWanwanAnchorRecord[];
 extern u8 gWanwanRecord[];
 extern u8 data_ov023_0213ed38[];
-extern u8 data_ov100_0218978c[];
-extern u8 data_ov100_02189780[];
+extern u8 gKaitenWakuRecord[];
+extern u8 gKaitenAmiRecord[];
 extern u8 data_ov010_02125088[];
 extern u8 data_ov087_0217f75c[];
 extern u8 data_ov087_0217f738[];
@@ -135,13 +135,13 @@ extern u8 data_ov081_0217b884[];
 extern u8 data_ov081_0217b890[];
 extern u8 data_ov121_0218dfa8[];
 extern u8 data_ov121_0218e1f0[];
-extern u8 data_ov090_02185478[];
+extern u8 gTiltingMushroomRecord[];
 extern u8 data_ov023_0213ed44[];
 extern u8 data_ov070_02177488[];
 extern u8 data_ov070_02177620[];
 extern u8 data_ov070_02177740[];
 extern u8 data_ov068_02179420[];
-extern u8 data_ov033_021446d0[];
+extern u8 gWigglerRecord[];
 extern u8 data_ov046_02148548[];
 extern u8 data_ov028_021413d0[];
 extern u8 data_ov040_02146720[];
@@ -364,7 +364,7 @@ extern u8 data_ov130_02138c20[];
 extern u8 data_ov130_02138ce4[];
 extern u8 data_ov130_02138a28[];
 extern u8 data_ov130_02138aa4[];
-extern u8 data_ov130_02138b58[];
+extern u8 gTallyScreenKind[];
 extern u8 data_ov130_02138d90[];
 extern u8 data_ov130_02138e44[];
 extern u8 data_ov130_02139098[];
@@ -467,8 +467,8 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             gWanwanAnchorRecord,
                             gWanwanRecord,
                             data_ov023_0213ed38,
-                            data_ov100_0218978c,
-                            data_ov100_02189780,
+                            gKaitenWakuRecord,
+                            gKaitenAmiRecord,
                             data_ov010_02125088,
                             data_ov087_0217f75c,
                             data_ov087_0217f738,
@@ -525,13 +525,13 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov081_0217b890,
                             data_ov121_0218dfa8,
                             data_ov121_0218e1f0,
-                            data_ov090_02185478,
+                            gTiltingMushroomRecord,
                             data_ov023_0213ed44,
                             data_ov070_02177488,
                             data_ov070_02177620,
                             data_ov070_02177740,
                             data_ov068_02179420,
-                            data_ov033_021446d0,
+                            gWigglerRecord,
                             data_ov046_02148548,
                             data_ov028_021413d0,
                             data_ov040_02146720,
@@ -755,7 +755,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov130_02138ce4,
                             data_ov130_02138a28,
                             data_ov130_02138aa4,
-                            data_ov130_02138b58,
+                            gTallyScreenKind,
                             data_ov130_02138d90,
                             data_ov130_02138e44,
                             data_ov130_02139098,

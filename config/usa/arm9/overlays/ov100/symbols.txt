@@ -66,33 +66,33 @@ _ZN18UnkStruct_0218966414SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) ad
 _ZN18UnkStruct_0218966426TryCreateModelsOrLocateTexEv kind:function(arm,size=0x44) addr:0x02187a44
 _Z19func_ov100_02187a88v kind:function(arm,size=0x34) addr:0x02187a88
 _Z19func_ov100_02187abcv kind:function(arm,size=0x74) addr:0x02187abc
-_ZN18UnkStruct_021897a0D1Ev kind:function(arm,size=0x94) addr:0x02187b30 weak
-_ZN18UnkStruct_021897a0D0Ev kind:function(arm,size=0x9c) addr:0x02187bc4 weak
-_ZN18UnkStruct_021897a07ReleaseEv kind:function(arm,size=0x8) addr:0x02187c60
-_ZN18UnkStruct_021897a018NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x02187c68
-_ZN18UnkStruct_021897a010DrawObjectEv kind:function(arm,size=0x1a0) addr:0x02187c6c
-_ZN18UnkStruct_021897a016AdvanceOnExecuteEv kind:function(arm,size=0x64) addr:0x02187e0c
-_ZN18UnkStruct_021897a015TryInitOnCreateEv kind:function(arm,size=0x114) addr:0x02187e70
-_ZN18UnkStruct_021897a026TryCreateModelsOrLocateTexEv kind:function(arm,size=0xcc) addr:0x02187f84
-_ZN18UnkStruct_021897a019func_ov100_02188050Ev kind:function(arm,size=0x234) addr:0x02188050
-_ZN18UnkStruct_021897a019func_ov100_02188284Ev kind:function(arm,size=0x4c) addr:0x02188284
-_ZN18UnkStruct_021897a019func_ov100_021882d0Ev kind:function(arm,size=0x1f0) addr:0x021882d0
-_ZN18UnkStruct_021897a019func_ov100_021884c0Ei kind:function(arm,size=0x64) addr:0x021884c0
-_ZN18UnkStruct_021897a019func_ov100_02188524Ei kind:function(arm,size=0x40) addr:0x02188524
-_ZN18UnkStruct_021897a019func_ov100_02188564Eii kind:function(arm,size=0x1b8) addr:0x02188564
-_ZN18UnkStruct_021897a019func_ov100_0218871cEv kind:function(arm,size=0x54) addr:0x0218871c
-_ZN18UnkStruct_021897a019func_ov100_02188770Eis kind:function(arm,size=0x58) addr:0x02188770
-_ZN18UnkStruct_021897a019func_ov100_021887c8Ev kind:function(arm,size=0x168) addr:0x021887c8
-_ZN18UnkStruct_021897a019func_ov100_02188930Ei kind:function(arm,size=0x64) addr:0x02188930
-_ZN18UnkStruct_021897a027AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x02188994
-_ZN18UnkStruct_021897a014SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x021889dc
-_Z19func_ov100_02188a68v kind:function(arm,size=0x48) addr:0x02188a68
-_Z19func_ov100_02188ab0P8ColliderS0_ kind:function(arm,size=0x128) addr:0x02188ab0
-_ZN18UnkStruct_021897a018TryPassExecuteGateEv kind:function(arm,size=0x50) addr:0x02188bd8
-_Z19func_ov100_02188c28v kind:function(arm,size=0x74) addr:0x02188c28
-_Z19func_ov100_02188c9cv kind:function(arm,size=0x68) addr:0x02188c9c
-_ZN18UnkStruct_021898b4D1Ev kind:function(arm,size=0xa0) addr:0x02188d04 weak
-_ZN18UnkStruct_021898b4D0Ev kind:function(arm,size=0xa8) addr:0x02188da4 weak
+_ZN10KaitenWakuD1Ev kind:function(arm,size=0x94) addr:0x02187b30 weak
+_ZN10KaitenWakuD0Ev kind:function(arm,size=0x9c) addr:0x02187bc4 weak
+_ZN10KaitenWaku7ReleaseEv kind:function(arm,size=0x8) addr:0x02187c60
+_ZN10KaitenWaku18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x02187c68
+_ZN10KaitenWaku10DrawObjectEv kind:function(arm,size=0x1a0) addr:0x02187c6c
+_ZN10KaitenWaku16AdvanceOnExecuteEv kind:function(arm,size=0x64) addr:0x02187e0c
+_ZN10KaitenWaku15TryInitOnCreateEv kind:function(arm,size=0x114) addr:0x02187e70
+_ZN10KaitenWaku26TryCreateModelsOrLocateTexEv kind:function(arm,size=0xcc) addr:0x02187f84
+_ZN10KaitenWaku11AdvanceFlipEv kind:function(arm,size=0x234) addr:0x02188050
+_ZN10KaitenWaku18EndPlayerRotationsEv kind:function(arm,size=0x4c) addr:0x02188284
+_ZN10KaitenWaku21UpdatePlayerPositionsEv kind:function(arm,size=0x1f0) addr:0x021882d0
+_ZN10KaitenWaku8EndCarryEi kind:function(arm,size=0x64) addr:0x021884c0
+_ZN10KaitenWaku20UpdateCarriedObjectsEi kind:function(arm,size=0x40) addr:0x02188524
+_ZN10KaitenWaku19UpdateCarriedObjectEii kind:function(arm,size=0x1b8) addr:0x02188564
+_ZN10KaitenWaku21AdvanceUntilTriggeredEv kind:function(arm,size=0x54) addr:0x0218871c
+_ZN10KaitenWaku19GetPerspectiveScaleEis kind:function(arm,size=0x58) addr:0x02188770
+_ZN10KaitenWaku9StartFlipEv kind:function(arm,size=0x168) addr:0x021887c8
+_ZN10KaitenWaku12AttachPlayerEi kind:function(arm,size=0x64) addr:0x02188930
+_ZN10KaitenWaku27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x02188994
+_ZN10KaitenWaku14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x021889dc
+_Z19LoadKaitenWakuFilesv kind:function(arm,size=0x48) addr:0x02188a68
+_Z21FlagKaitenWakuContactP8ColliderS0_ kind:function(arm,size=0x128) addr:0x02188ab0
+_ZN10KaitenWaku18TryPassExecuteGateEv kind:function(arm,size=0x50) addr:0x02188bd8
+_Z15CreateKaitenAmiv kind:function(arm,size=0x74) addr:0x02188c28
+_Z16CreateKaitenWakuv kind:function(arm,size=0x68) addr:0x02188c9c
+_ZN9KaitenAmiD1Ev kind:function(arm,size=0xa0) addr:0x02188d04 weak
+_ZN9KaitenAmiD0Ev kind:function(arm,size=0xa8) addr:0x02188da4 weak
 data_ov100_02188e4c kind:data(word[2]) addr:0x02188e4c
 data_ov100_02188e54 kind:data(any) addr:0x02188e54
 data_ov100_02188e58 kind:data(any) addr:0x02188e58
@@ -104,11 +104,11 @@ data_ov100_02188eb8 kind:data(word[12]) addr:0x02188eb8
 data_ov100_02188ee8 kind:data(any) addr:0x02188ee8
 data_ov100_02188ef0 kind:data(word[16]) addr:0x02188ef0
 gFileIdsOv100 kind:data(word[2]) addr:0x02188f30
-data_ov100_02188f38 kind:data(any) addr:0x02188f38
-data_ov100_02188f3c kind:data(any) addr:0x02188f3c
-data_ov100_02188f40 kind:data(any) addr:0x02188f40
-data_ov100_02188f48 kind:data(any) addr:0x02188f48
-data_ov100_02188f64 kind:data(any) addr:0x02188f64
+gKaitenAmiRotationSteps kind:data(any) addr:0x02188f38
+gKaitenWakuRotationSteps kind:data(any) addr:0x02188f3c
+gCarriedDepths kind:data(any) addr:0x02188f40
+gKaitenWakuColliderParams kind:data(any) addr:0x02188f48
+gKaitenAmiColliderParams kind:data(any) addr:0x02188f64
 __sinit_code_02187b30_ov100.cpp kind:function(arm,size=0x50) addr:0x02188f80 local
 .p__sinit_code_02187b30_ov100.cpp kind:data(word) addr:0x02188fd0 local
 _ZTV18UnkStruct_02188fe8 kind:data(word[69]) addr:0x02188fe0
@@ -148,13 +148,13 @@ data_ov100_02189518 kind:data(any) addr:0x02189518 ambiguous
 data_ov100_02189650 kind:data(any) addr:0x02189650 ambiguous
 @6292 kind:data(any) addr:0x02189770 local
 @6294 kind:data(any) addr:0x02189778 local
-data_ov100_02189780 kind:data(any) addr:0x02189780 ambiguous
-data_ov100_0218978c kind:data(any) addr:0x0218978c ambiguous
-_ZTV18UnkStruct_021898b4 kind:data(any) addr:0x021898ac weak
-data_ov100_021899c0 kind:bss addr:0x021899c0
+gKaitenAmiRecord kind:data(any) addr:0x02189780 ambiguous
+gKaitenWakuRecord kind:data(any) addr:0x0218978c ambiguous
+_ZTV9KaitenAmi kind:data(any) addr:0x021898ac weak
+gFlipFuncEntry kind:bss addr:0x021899c0
 gDefaultFuncEntryOv100 kind:bss(size=0x8) addr:0x021899c8
 _ZTV8RectLift kind:data(word[69]) addr:0x021892e4
 _ZTV7TriLift kind:data(word[69]) addr:0x02189404
 _ZTV10SquareLift kind:data(word[69]) addr:0x02189524
 _ZTV18UnkStruct_02189664 kind:data(word[69]) addr:0x0218965c
-_ZTV18UnkStruct_021897a0 kind:data(word[69]) addr:0x02189798
+_ZTV10KaitenWaku kind:data(word[69]) addr:0x02189798

@@ -17,7 +17,6 @@ struct Unk0213b484 {
     /* 00 */ s32 mUnk_00[2];
 };
 
-
 class SlotPlayer;
 
 void StartShakeOnMatchingSlots(s32 a, u8 b);

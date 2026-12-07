@@ -47,8 +47,8 @@ struct Unk0203974c {
     /* 0c */ s32 mUnk_0c;
 };
 
-extern Unk0203974c data_0203974c;
-extern OamSourceEntry *data_0203978c[7];
+extern Unk0203974c gAnimationTables;
+extern OamSourceEntry *gSubScreenEntryLists[7];
 
 void func_02004564(Unk02055978 *a, Unk02003bf8E *b, void *c);
 void func_0200429c(Unk02003bf8D *out, s32 idx);

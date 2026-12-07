@@ -18,43 +18,44 @@
 #include "code_0205582c.h"
 #include "main/code_020a0edc.h"
 
-extern OamSourceEntry data_0203970c;
-extern OamSourceEntry data_02039714;
-extern OamSourceEntry data_0203971c;
-extern OamSourceEntry data_02039724;
-extern OamSourceEntry data_0203972c[2];
-extern Unk02039774 data_02039774[2];
-extern Unk02039774 data_020397a8[8];
+extern OamSourceEntry gFirstMarkerEntry;
+extern OamSourceEntry gSecondMarkerFirstEntry;
+extern OamSourceEntry gTargetEntry;
+extern OamSourceEntry gSecondMarkerSecondEntry;
+extern OamSourceEntry gTargetAlternateEntries[2];
+extern Unk02039774 gSecondMarkerFrames[2];
+extern Unk02039774 gTargetFrames[8];
 
-static inline void (UnkStruct_02003878::*func_02003bf8_inline())();
-static inline void (UnkStruct_02003878::*func_02003b14_inline())();
+static inline void (SubScreenAnimation::*func_02003bf8_inline())();
+static inline void (SubScreenAnimation::*func_02003b14_inline())();
 
-static inline void (UnkStruct_02003878::*func_02003ba0_inline())() {
-    return &UnkStruct_02003878::func_02003ba0;
+static inline void (SubScreenAnimation::*func_02003ba0_inline())() {
+    return &SubScreenAnimation::DrawFirstMarker;
 }
 
-static inline void (UnkStruct_02003878::*func_020039ec_inline())() {
-    return &UnkStruct_02003878::func_020039ec;
+static inline void (SubScreenAnimation::*func_020039ec_inline())() {
+    return &SubScreenAnimation::AdvanceSecondPulse;
 }
 
-static inline void (UnkStruct_02003878::*func_02003904_inline())() {
-    return &UnkStruct_02003878::func_02003904;
+static inline void (SubScreenAnimation::*func_02003904_inline())() {
+    return &SubScreenAnimation::DrawSecondMarker;
 }
 
-static inline void (UnkStruct_02003878::*func_02003d3c_inline())() {
-    return &UnkStruct_02003878::func_02003d3c;
+static inline void (SubScreenAnimation::*func_02003d3c_inline())() {
+    return &SubScreenAnimation::AdvanceFirstApproach;
 }
 
-OamSourceEntry data_0203973c[2] = {{{0x1f840f8}, {0x24}}, {{0x41f800e8}, {0xffff0026}}};
-Unk0203974c data_0203974c = {data_020397a8, 8, data_02039774, 2};
-Unk02039774 data_02039774[2] = {{&data_02039714, 0xc, 0}, {&data_02039724, 0xc, 0}};
-OamSourceEntry data_0203975c[3] = {{{0x81d040f8}, {0x0}}, {{0x81f040f8}, {0x8}}, {{0x801040f8}, {0xffff0010}}};
-Unk02039774 data_020397a8[8] = {{&data_0203971c, 6, 0}, {data_0203972c, 6, 0},  {&data_0203971c, 6, 0},
-                                {data_0203972c, 6, 0},  {&data_0203971c, 6, 0}, {data_0203972c, 6, 0},
-                                {&data_0203971c, 6, 0}, {data_0203972c, 6, 0}};
-OamSourceEntry data_0203972c[2] = {{{0x41f800f0}, {0x1c}}, {{0x41f800e0}, {0xffff0020}}};
-OamSourceEntry *data_0203978c[7] = {data_0203975c,  &data_0203971c, data_0203972c, data_0203973c,
-                                    &data_0203970c, &data_02039714, &data_02039724};
+OamSourceEntry gFirstPartEntries[2] = {{{0x1f840f8}, {0x24}}, {{0x41f800e8}, {0xffff0026}}};
+Unk0203974c gAnimationTables = {gTargetFrames, 8, gSecondMarkerFrames, 2};
+Unk02039774 gSecondMarkerFrames[2] = {{&gSecondMarkerFirstEntry, 0xc, 0}, {&gSecondMarkerSecondEntry, 0xc, 0}};
+OamSourceEntry gSecondPartEntries[3] = {{{0x81d040f8}, {0x0}}, {{0x81f040f8}, {0x8}}, {{0x801040f8}, {0xffff0010}}};
+Unk02039774 gTargetFrames[8] = {
+    {&gTargetEntry, 6, 0}, {gTargetAlternateEntries, 6, 0}, {&gTargetEntry, 6, 0}, {gTargetAlternateEntries, 6, 0},
+    {&gTargetEntry, 6, 0}, {gTargetAlternateEntries, 6, 0}, {&gTargetEntry, 6, 0}, {gTargetAlternateEntries, 6, 0}};
+OamSourceEntry gTargetAlternateEntries[2] = {{{0x41f800f0}, {0x1c}}, {{0x41f800e0}, {0xffff0020}}};
+OamSourceEntry *gSubScreenEntryLists[7] = {gSecondPartEntries,       &gTargetEntry,      gTargetAlternateEntries,
+                                           gFirstPartEntries,        &gFirstMarkerEntry, &gSecondMarkerFirstEntry,
+                                           &gSecondMarkerSecondEntry};
 
 void func_02004564(Unk02055978 *a, Unk02003bf8E *b, void *c) {
     data_02085894[1] = a;
@@ -177,62 +178,62 @@ void func_0200419c(s32 v1, void *a, s32 b, u8 c, u8 d, s32 e, u16 f, void *g, u8
     AddSubOamEntriesWithScale((OamSourceEntry *) a, x + v2, y + v3, b, c, d, (s32 *) e, f, (RotationCenter *) g, h);
 }
 
-void UnkStruct_02003878::LoadSubScreen() {
-    Unk02003bf8D p0;
-    Unk02003bf8D p1;
-    Unk02003bf8D p2;
-    Unk02003bf8E *r;
-    void *s;
-    void *t;
-    s32 i;
+void SubScreenAnimation::LoadSubScreen() {
+    Unk02003bf8D secondPartEntry;
+    Unk02003bf8D targetEntry;
+    Unk02003bf8D firstPartEntry;
+    Unk02003bf8E *positionFile;
+    void *backgroundPalette;
+    void *objectPalette;
+    s32 playerIndex;
 
     GXS_SetGraphicsMode(0);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x100;
-    r = (Unk02003bf8E *) LoadFileToHeapAndStoreCache(0xc80b);
-    data_0208588c[0] = r;
-    func_0200429c(&p0, 0);
-    mUnk_50 = p0.x;
-    mUnk_52 = p0.y;
-    func_0200429c(&p1, 1);
-    mUnk_40 = p1.x;
-    mUnk_42 = p1.y;
-    func_0200429c(&p2, 3);
-    mUnk_54 = p2.x;
-    mUnk_56 = p2.y;
+    positionFile = (Unk02003bf8E *) LoadFileToHeapAndStoreCache(0xc80b);
+    data_0208588c[0] = positionFile;
+    func_0200429c(&secondPartEntry, 0);
+    mSecondPartPosX = secondPartEntry.x;
+    mSecondPartPosY = secondPartEntry.y;
+    func_0200429c(&targetEntry, 1);
+    mTargetPosX = targetEntry.x;
+    mTargetPosY = targetEntry.y;
+    func_0200429c(&firstPartEntry, 3);
+    mFirstPartPosX = firstPartEntry.x;
+    mFirstPartPosY = firstPartEntry.y;
     data_0208588c[0] = 0;
-    FreeBlockIfNotNull(r);
-    mUnk_42 += 8;
-    mUnk_56 += 12;
-    mUnk_44 = mUnk_54;
-    mUnk_46 = mUnk_56;
-    mUnk_44 -= 16;
-    mUnk_78 = 0;
-    mUnk_64 = 0x1000;
+    FreeBlockIfNotNull(positionFile);
+    mTargetPosY += 8;
+    mFirstPartPosY += 12;
+    mMarkerStartPosX = mFirstPartPosX;
+    mMarkerStartPosY = mFirstPartPosY;
+    mMarkerStartPosX -= 16;
+    mBlinkTimer = 0;
+    mTargetScale = 0x1000;
     mUnk_68 = 0x1000;
-    mUnk_6c = 0;
+    mLevel = 0;
     if (ConnectionMB_IsMultiBootChild() != 0) {
-        i = 1;
+        playerIndex = 1;
     } else {
-        i = data_020887f0;
+        playerIndex = data_020887f0;
     }
-    if (data_0208ae54[i] == 1) {
-        mUnk_7c = 1;
+    if (data_0208ae54[playerIndex] == 1) {
+        mPaletteOffset = 1;
     } else {
-        mUnk_7c = 0;
+        mPaletteOffset = 0;
     }
-    mUnk_70 = 0;
-    func_02003d74();
+    mRoundCount = 0;
+    ResetAnimation();
     LoadCompressedFileInto(0xc80c, SUB_OBJ_VRAM_PTR);
     LoadCompressedFileInto(0xc800, G2S_GetBG3CharPtr());
     LoadCompressedFileInto(0xc802, G2S_GetBG3ScrPtr());
-    s = LoadCompressedFileToHeap(0xc801);
-    t = LoadCompressedFileToHeap(0xc803);
-    GXS_LoadBGPltt(s, 0, 0x200);
+    backgroundPalette = LoadCompressedFileToHeap(0xc801);
+    objectPalette = LoadCompressedFileToHeap(0xc803);
+    GXS_LoadBGPltt(backgroundPalette, 0, 0x200);
     GXS_LoadBGPltt(data_02085880, 0, 2);
-    GXS_LoadOBJPltt(t, 0, 0x40);
-    FreeBlockIfNotNull(s);
-    FreeBlockIfNotNull(t);
+    GXS_LoadOBJPltt(objectPalette, 0, 0x40);
+    FreeBlockIfNotNull(backgroundPalette);
+    FreeBlockIfNotNull(objectPalette);
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
     reg_G2S_DB_BG0OFS = 0;
     reg_G2S_DB_BG1OFS = 0;
@@ -241,8 +242,8 @@ void UnkStruct_02003878::LoadSubScreen() {
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
 }
 
-void UnkStruct_02003878::func_02003ed8() {
-    (this->*mUnk_00)();
+void SubScreenAnimation::UpdateSubScreen() {
+    (this->*mHandlerFunc)();
     if (ConnectionMB_IsMultiBootChild() != 0) {
         StartSoundIdUnlessRunning(0x1c2, 0);
     } else {
@@ -250,184 +251,184 @@ void UnkStruct_02003878::func_02003ed8() {
     }
 }
 
-void UnkStruct_02003878::func_02003e20() {
-    if (mUnk_08) {
-        (this->*mUnk_08)();
+void SubScreenAnimation::DrawSubScreen() {
+    if (mDrawFunc) {
+        (this->*mDrawFunc)();
     }
-    func_0200387c();
-    AddSubOamEntriesWithScale(data_0203978c[3], mUnk_54, mUnk_56, 16, 0, 0, 0, 0, 0, 0);
-    AddSubOamEntriesWithScale(data_0203978c[0], mUnk_50, mUnk_52, 16, 0, 0, 0, 0, 0, 0);
+    DrawTarget();
+    AddSubOamEntriesWithScale(gSubScreenEntryLists[3], mFirstPartPosX, mFirstPartPosY, 16, 0, 0, 0, 0, 0, 0);
+    AddSubOamEntriesWithScale(gSubScreenEntryLists[0], mSecondPartPosX, mSecondPartPosY, 16, 0, 0, 0, 0, 0, 0);
 }
 
-OamSourceEntry data_0203970c = {{0x41f800f0}, {0xffff002a}};
+OamSourceEntry gFirstMarkerEntry = {{0x41f800f0}, {0xffff002a}};
 
-static inline void (UnkStruct_02003878::*func_02003940_inline())() {
-    return &UnkStruct_02003878::func_02003940;
+static inline void (SubScreenAnimation::*func_02003940_inline())() {
+    return &SubScreenAnimation::AdvanceLeave;
 }
 
-void UnkStruct_02003878::func_02003d74() {
-    mUnk_58 = 1;
-    mUnk_4c = mUnk_44;
-    mUnk_4e = mUnk_46;
-    mUnk_28.SetupEntryTable(&data_0203974c, 1, 1, 0x1000, 0);
-    if (mUnk_6c == 0) {
-        mUnk_10.SetupEntryTable(&data_0203974c, 0, 2, 0x1000, 0);
+void SubScreenAnimation::ResetAnimation() {
+    mIsFirstMarkerShown = 1;
+    mFirstMarkerPosX = mMarkerStartPosX;
+    mFirstMarkerPosY = mMarkerStartPosY;
+    mSecondMarkerAnimation.SetupEntryTable(&gAnimationTables, 1, 1, 0x1000, 0);
+    if (mLevel == 0) {
+        mTargetAnimation.SetupEntryTable(&gAnimationTables, 0, 2, 0x1000, 0);
     }
-    mUnk_00 = func_02003d3c_inline();
-    mUnk_08 = func_02003ba0_inline();
+    mHandlerFunc = func_02003d3c_inline();
+    mDrawFunc = func_02003ba0_inline();
 }
 
-void UnkStruct_02003878::func_02003d3c() {
-    if (func_0204354c(&mUnk_4c, (s16) (mUnk_40 + 13), 1)) {
-        func_02003cc8();
+void SubScreenAnimation::AdvanceFirstApproach() {
+    if (func_0204354c(&mFirstMarkerPosX, (s16) (mTargetPosX + 13), 1)) {
+        EnterFirstPulseState();
     }
 }
 
-OamSourceEntry data_02039714 = {{0x41f800f0}, {0xffff002e}};
+OamSourceEntry gSecondMarkerFirstEntry = {{0x41f800f0}, {0xffff002e}};
 
-void UnkStruct_02003878::func_02003cc8() {
-    mUnk_58 = 0;
-    mUnk_74 = 0x2c;
-    mUnk_5c = 0;
-    mUnk_60 = 0;
-    func_020434d8(&mUnk_6c, 2, 1);
-    if (mUnk_6c == 2) {
+void SubScreenAnimation::EnterFirstPulseState() {
+    mIsFirstMarkerShown = 0;
+    mTimer = 0x2c;
+    mPulseCount = 0;
+    mPulseFrames = 0;
+    func_020434d8(&mLevel, 2, 1);
+    if (mLevel == 2) {
         mUnk_68 = 0x2000;
     }
-    mUnk_00 = func_02003bf8_inline();
-    mUnk_08 = 0;
+    mHandlerFunc = func_02003bf8_inline();
+    mDrawFunc = 0;
 }
 
-void UnkStruct_02003878::func_02003bf8() {
-    u32 r;
+void SubScreenAnimation::AdvanceFirstPulse() {
+    u32 randomValue;
 
-    if (mUnk_6c == 1) {
-        mUnk_10.AdvanceEntryTable();
-    } else if (func_020434d8(&mUnk_60, 5, 1)) {
-        mUnk_60 = 0;
-        if (!func_020434d8(&mUnk_5c, 8, 1)) {
-            if (mUnk_5c & 1) {
-                mUnk_64 = 0x2000;
+    if (mLevel == 1) {
+        mTargetAnimation.AdvanceEntryTable();
+    } else if (func_020434d8(&mPulseFrames, 5, 1)) {
+        mPulseFrames = 0;
+        if (!func_020434d8(&mPulseCount, 8, 1)) {
+            if (mPulseCount & 1) {
+                mTargetScale = 0x2000;
             } else {
-                mUnk_64 = 0x1000;
+                mTargetScale = 0x1000;
             }
         }
     }
-    if (func_020434d8(&mUnk_74, 0, 1)) {
-        r = func_0200693c() >> 20;
-        if (mUnk_6c == 1 && mUnk_70 != 0 && (mUnk_70 == 1 || (s32) r > 0x800)) {
-            func_02003d74();
+    if (func_020434d8(&mTimer, 0, 1)) {
+        randomValue = func_0200693c() >> 20;
+        if (mLevel == 1 && mRoundCount != 0 && (mRoundCount == 1 || (s32) randomValue > 0x800)) {
+            ResetAnimation();
             return;
         }
-        func_02003b54();
+        EnterSecondApproachState();
     }
 }
 
-void UnkStruct_02003878::func_02003ba0() {
-    if (mUnk_58 == 0) {
+void SubScreenAnimation::DrawFirstMarker() {
+    if (mIsFirstMarkerShown == 0) {
         return;
     }
-    AddSubOamEntriesWithScale(data_0203978c[4], mUnk_4c, mUnk_4e, 16, 0, 0, 0, 0, NULL, 0);
+    AddSubOamEntriesWithScale(gSubScreenEntryLists[4], mFirstMarkerPosX, mFirstMarkerPosY, 16, 0, 0, 0, 0, NULL, 0);
 }
 
-OamSourceEntry data_02039724 = {{0x51f800f0}, {0xffff002e}};
+OamSourceEntry gSecondMarkerSecondEntry = {{0x51f800f0}, {0xffff002e}};
 
-OamSourceEntry data_0203971c = {{0x41f800f0}, {0xffff0018}};
+OamSourceEntry gTargetEntry = {{0x41f800f0}, {0xffff0018}};
 
-void UnkStruct_02003878::func_02003b54() {
-    mUnk_58 = 1;
-    mUnk_48 = mUnk_44;
-    mUnk_4a = mUnk_46;
-    mUnk_00 = func_02003b14_inline();
-    mUnk_08 = func_02003904_inline();
+void SubScreenAnimation::EnterSecondApproachState() {
+    mIsFirstMarkerShown = 1;
+    mSecondMarkerPosX = mMarkerStartPosX;
+    mSecondMarkerPosY = mMarkerStartPosY;
+    mHandlerFunc = func_02003b14_inline();
+    mDrawFunc = func_02003904_inline();
 }
 
-void UnkStruct_02003878::func_02003b14() {
-    if (func_0204354c(&mUnk_48, (s16) (mUnk_40 + 15), 1) != 0) {
-        func_02003a80();
+void SubScreenAnimation::AdvanceSecondApproach() {
+    if (func_0204354c(&mSecondMarkerPosX, (s16) (mTargetPosX + 15), 1) != 0) {
+        EnterSecondPulseState();
     }
-    mUnk_28.AdvanceEntryTable();
+    mSecondMarkerAnimation.AdvanceEntryTable();
 }
 
-static inline void (UnkStruct_02003878::*func_02003bf8_inline())() {
-    return &UnkStruct_02003878::func_02003bf8;
+static inline void (SubScreenAnimation::*func_02003bf8_inline())() {
+    return &SubScreenAnimation::AdvanceFirstPulse;
 }
 
-void UnkStruct_02003878::func_02003a80() {
-    mUnk_58 = 1;
-    if (func_020434d8(&mUnk_6c, 0, 1) != 0) {
-        mUnk_10.SetupEntryTable(&data_0203974c, 0, 4, 0x1000, 0);
+void SubScreenAnimation::EnterSecondPulseState() {
+    mIsFirstMarkerShown = 1;
+    if (func_020434d8(&mLevel, 0, 1) != 0) {
+        mTargetAnimation.SetupEntryTable(&gAnimationTables, 0, 4, 0x1000, 0);
     } else {
         mUnk_68 = 0x1000;
     }
-    mUnk_00 = func_020039ec_inline();
-    mUnk_74 = 0x28;
-    mUnk_78 = mUnk_74 + 0x20;
-    mUnk_5c = 0;
-    mUnk_60 = 0;
+    mHandlerFunc = func_020039ec_inline();
+    mTimer = 0x28;
+    mBlinkTimer = mTimer + 0x20;
+    mPulseCount = 0;
+    mPulseFrames = 0;
 }
 
-void UnkStruct_02003878::func_020039ec() {
-    if (mUnk_6c == 0) {
-        mUnk_10.AdvanceEntryTable();
-    } else if (func_020434d8(&mUnk_60, 5, 1) != 0) {
-        mUnk_60 = 0;
-        if (func_020434d8(&mUnk_5c, 8, 1) == 0) {
-            if (mUnk_5c & 1) {
-                mUnk_64 = 0x1000;
+void SubScreenAnimation::AdvanceSecondPulse() {
+    if (mLevel == 0) {
+        mTargetAnimation.AdvanceEntryTable();
+    } else if (func_020434d8(&mPulseFrames, 5, 1) != 0) {
+        mPulseFrames = 0;
+        if (func_020434d8(&mPulseCount, 8, 1) == 0) {
+            if (mPulseCount & 1) {
+                mTargetScale = 0x1000;
             } else {
-                mUnk_64 = 0x2000;
+                mTargetScale = 0x2000;
             }
         }
     }
-    if (func_020434d8(&mUnk_74, 0, 1) != 0) {
-        func_020039c8();
+    if (func_020434d8(&mTimer, 0, 1) != 0) {
+        EnterLeaveState();
     }
 }
 
-static inline void (UnkStruct_02003878::*func_02003b14_inline())() {
-    return &UnkStruct_02003878::func_02003b14;
+static inline void (SubScreenAnimation::*func_02003b14_inline())() {
+    return &SubScreenAnimation::AdvanceSecondApproach;
 }
 
-void UnkStruct_02003878::func_020039c8() {
-    mUnk_58 = 1;
-    mUnk_00 = func_02003940_inline();
+void SubScreenAnimation::EnterLeaveState() {
+    mIsFirstMarkerShown = 1;
+    mHandlerFunc = func_02003940_inline();
 }
 
-void UnkStruct_02003878::func_02003940() {
-    s32 v;
+void SubScreenAnimation::AdvanceLeave() {
+    s32 randomValue;
 
-    if (func_0204354c(&mUnk_48, -8, 1) == 0) {
+    if (func_0204354c(&mSecondMarkerPosX, -8, 1) == 0) {
         return;
     }
-    if (mUnk_6c == 0) {
-        func_020434d8(&mUnk_70, 2, 1);
-        func_02003d74();
+    if (mLevel == 0) {
+        func_020434d8(&mRoundCount, 2, 1);
+        ResetAnimation();
         return;
     }
-    if (mUnk_70 == 2) {
-        v = (u32) func_0200693c() >> 20;
-        if (v > 0x800) {
-            func_02003d74();
+    if (mRoundCount == 2) {
+        randomValue = (u32) func_0200693c() >> 20;
+        if (randomValue > 0x800) {
+            ResetAnimation();
             return;
         }
-        func_02003b54();
+        EnterSecondApproachState();
         return;
     }
-    func_02003b54();
+    EnterSecondApproachState();
 }
 
-void UnkStruct_02003878::func_02003904() {
-    mUnk_28.func_0200b39c(mUnk_48, mUnk_4a, 0, 0, 0, NULL, 0, 0, 0);
+void SubScreenAnimation::DrawSecondMarker() {
+    mSecondMarkerAnimation.func_0200b39c(mSecondMarkerPosX, mSecondMarkerPosY, 0, 0, 0, NULL, 0, 0, 0);
 }
 
-void UnkStruct_02003878::func_0200387c() {
-    func_020434d8(&mUnk_78, 0, 1);
-    if (mUnk_78 & 1) {
+void SubScreenAnimation::DrawTarget() {
+    func_020434d8(&mBlinkTimer, 0, 1);
+    if (mBlinkTimer & 1) {
         return;
     }
-    PlaneVector l(mUnk_64, mUnk_64);
-    mUnk_10.func_0200b39c(mUnk_40, mUnk_42, 0, mUnk_7c, 0, &l, 0, 0, 0);
+    PlaneVector l(mTargetScale, mTargetScale);
+    mTargetAnimation.func_0200b39c(mTargetPosX, mTargetPosY, 0, mPaletteOffset, 0, &l, 0, 0, 0);
 }
 
 UnkStruct_02026014::~UnkStruct_02026014() {}

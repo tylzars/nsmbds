@@ -4,6 +4,6 @@
 
 class Process;
 
-class UnkStruct_02138bc8;
+class TallyScreen;
 
-Process *func_ov130_0212d688(void);
+Process *CreateTallyScreen(void);

@@ -14,7 +14,7 @@
 typedef struct Unk02184c00 {
     /* 00 */ s16 mUnk_00[4];
 } Unk02184c00;
-extern const Unk02184c00 data_ov090_02184c00;
+extern const Unk02184c00 gAngleAccelerations;
 
 extern const u32 data_ov090_02184bb4[];
 extern const u32 gFileIdsOv090[];
@@ -394,48 +394,49 @@ public:
     /* 5fe */ u8 pad_5fe[2];
 };
 
-class UnkStruct_021854d4;
-class UnkStruct_02184390;
-typedef BOOL (UnkStruct_021854d4::*Unk021854d4Fn)(s32);
+class TiltingMushroom;
+class MushroomCap;
+typedef BOOL (TiltingMushroom::*Unk021854d4Fn)(s32);
 
 extern u32 data_ov090_02185484[];
 
-class UnkStruct_021847cc {
+class StalkStrip {
 public:
     void SetStripAndDrawTexturedStrip(Vector *a, u16 b);
-    void func_ov090_02184890(Vector *a, s32 b);
-    void func_ov090_02184ab8(s32 a);
+    void RefreshStripPoints(Vector *a, s32 b);
+    void ReadTextureParams(s32 a);
 
-    /* 00 */ UnkStruct_02018b68 mUnk_00;
+    /* 00 */ UnkStruct_02018b68 mTextureHolder;
     /* 08 */ s16 mStripPoints[18][2];
     /* 50 */ u32 mTexImageParam;
     /* 54 */ u32 mTexPlttBase;
 };
 
-class UnkStruct_02184390 {
+class MushroomCap {
 public:
     void FlushBufferAndDrawAtOffsetPosition(Vector *a, u16 b);
-    s32 func_ov090_02184430(s32 a);
-    void func_ov090_021844a0(PlaneVector *a, s32 b);
-    void func_ov090_02184520(UnkStruct_021854d4 *a);
-    void func_ov090_02184628(UnkStruct_021854d4 *a);
-    void func_ov090_02184788();
+    s32 GetPlayerSideOnCap(s32 a);
+    void RotateOutlinePoints(PlaneVector *a, s32 b);
+    void RefreshLinePoints(TiltingMushroom *a);
+    void AddLinesAtOwner(TiltingMushroom *a);
+    void RefreshOutline();
 
-    /* 00 */ Vector mUnk_00;
-    /* 10 */ u8 mUnk_10;
+    /* 00 */ Vector mTipOffset;
+    /* 10 */ u8 mSizeIndex;
     /* 11 */ u8 pad_11[3];
-    /* 14 */ UnkStruct_020030a4 mUnk_14[3];
-    /* 164 */ PlaneVector mUnk_164[4];
-    /* 194 */ UnkStruct_0217db60 mUnk_194;
+    /* 14 */ UnkStruct_020030a4 mLines[3];
+    /* 164 */ PlaneVector mOutlinePoints[4];
+    /* 194 */ UnkStruct_0217db60 mCapDrawer;
 };
 
-class UnkStruct_021854d4 : public ReactiveObject {
+// TiltingMushroom: kinoko kuki is Japanese for mushroom stalk.
+class TiltingMushroom : public ReactiveObject {
 public:
-    UnkStruct_021854d4() {}
-    virtual ~UnkStruct_021854d4() {
-        mUnk_480.mUnk_14[0].RemoveFromList();
-        mUnk_480.mUnk_14[1].RemoveFromList();
-        mUnk_480.mUnk_14[2].RemoveFromList();
+    TiltingMushroom() {}
+    virtual ~TiltingMushroom() {
+        mCap.mLines[0].RemoveFromList();
+        mCap.mLines[1].RemoveFromList();
+        mCap.mLines[2].RemoveFromList();
     }
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
@@ -444,20 +445,20 @@ public:
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
     BOOL AdvanceCurrentFunc(s32 a);
-    void func_ov090_02183ed4(s32 a);
-    BOOL func_ov090_0218412c(s32 a);
+    void AdvanceTiltAngle(s32 a);
+    BOOL AdvanceTilt(s32 a);
     BOOL SetCurrentFunc(Unk021854d4Fn a, s32 b);
 
     /* 3f4 */ Unk021854d4Fn mCurrentFunc;
     /* 3fc */ s16 mCurrentFuncStep;
-    /* 3fe */ s16 mUnk_3fe;
-    /* 400 */ s16 mUnk_400;
-    /* 402 */ s8 mUnk_402;
+    /* 3fe */ s16 mTiltAngle;
+    /* 400 */ s16 mAppliedTiltAngle;
+    /* 402 */ s8 mSide;
     /* 403 */ u8 pad_403;
     /* 404 */ Vector mUnk_404;
-    /* 414 */ Vector mUnk_414;
-    /* 424 */ s16 mUnk_424;
-    /* 426 */ s16 mUnk_426;
-    /* 428 */ UnkStruct_021847cc mUnk_428;
-    /* 480 */ UnkStruct_02184390 mUnk_480;
+    /* 414 */ Vector mDrawPos;
+    /* 424 */ s16 mAngleSpeed;
+    /* 426 */ s16 mAngleAcceleration;
+    /* 428 */ StalkStrip mStalk;
+    /* 480 */ MushroomCap mCap;
 };

@@ -845,14 +845,14 @@ void OpponentSearchScreen::AdvanceConnectPage() {
         }
     }
     if (mSearchKind == 0) {
-        mSubScreen.func_02003ed8();
+        mSubScreen.UpdateSubScreen();
     }
 }
 
 void OpponentSearchScreen::DrawConnectPage() {
     AddMainOamEntriesWithScale(data_ov011_0212f54c, 0x80, 0x60, 0, 0, 0, 0, 0, 0, 0);
     if (mSearchKind == 0) {
-        mSubScreen.func_02003e20();
+        mSubScreen.DrawSubScreen();
     }
 }
 

@@ -143,24 +143,24 @@ typedef struct Unk02138bb0A {
     /* 00 */ s32 mUnk_00[4];
 } Unk02138bb0A;
 
-class UnkStruct_02138bb0 : public UnkStruct_02023e00 {
+class BackgroundAffineWriter : public UnkStruct_02023e00 {
 public:
     virtual s32 TryContinueVBlankWrite();
-    void func_ov130_0212a014();
-    void func_ov130_0212a100(Unk02138bb0A *a, s32 b, s32 c, s32 d, s32 e, s32 f);
+    void UpdateScalePulse();
+    void ResetBackgroundAffine(Unk02138bb0A *a, s32 b, s32 c, s32 d, s32 e, s32 f);
 
     /* 04 */ Unk02138bb0A mMatrix;
     /* 14 */ s32 mCenterX;
     /* 18 */ s32 mCenterY;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
+    /* 1c */ s32 mScrollX;
+    /* 20 */ s32 mScrollY;
+    /* 24 */ s32 mIsSubScreen;
     /* 28 */ s32 mAmplitude;
-    /* 2c */ s32 mUnk_2c;
+    /* 2c */ s32 mAmplitudePerCall;
     /* 30 */ u8 mDirection;
     /* 31 */ u8 pad_31[0x3];
 };
-extern UnkStruct_02138bb0 data_ov130_0213ac78;
+extern BackgroundAffineWriter data_ov130_0213ac78;
 
 class UnkStruct_02138da0 : public UnkStruct_02023e00 {
 public:
@@ -709,66 +709,66 @@ public:
 
 void ResetVramAllocators(void);
 
-class UnkStruct_02138bc8 : public UnkStruct_0203d2d0 {
+class TallyScreen : public UnkStruct_0203d2d0 {
 public:
-    UnkStruct_02138bc8() {}
-    virtual ~UnkStruct_02138bc8();
+    TallyScreen() {}
+    virtual ~TallyScreen();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    void func_ov130_0212af50();
-    void func_ov130_0212b04c();
+    void UpdateBackground();
+    void LoadBackground();
     void RefreshChoiceIndex();
-    BOOL func_ov130_0212b374();
-    void func_ov130_0212b654();
+    BOOL AdvanceReorder();
+    void RankByScore();
     void SortIndices();
-    void func_ov130_0212b9d4();
-    void func_ov130_0212ba4c();
-    void func_ov130_0212bad4();
-    void func_ov130_0212bb34();
-    void func_ov130_0212bbbc();
-    void func_ov130_0212bc28();
+    void DrawChoiceNotice();
+    void DrawOwnRank();
+    void DrawBanner();
+    void DrawCornerIcon();
+    void DrawPrompt();
+    void DrawRemainingToGoal();
 
     /* 64 */ u8 pad_64[0x78];
-    /* dc */ Camera mUnk_dc;
-    /* 1a4 */ TallyRow mUnk_1a4[4];
-    /* 394 */ ContinueButton mUnk_394;
-    /* 3dc */ ExitButton mUnk_3dc;
-    /* 424 */ UnkStruct_02023180 mUnk_424;
-    /* c18 */ Unk02138bb0A mUnk_c18;
+    /* dc */ Camera mCamera;
+    /* 1a4 */ TallyRow mTallyRows[4];
+    /* 394 */ ContinueButton mContinueButton;
+    /* 3dc */ ExitButton mExitButton;
+    /* 424 */ UnkStruct_02023180 mEmitterManagers;
+    /* c18 */ Unk02138bb0A mBackgroundMatrix;
     /* c28 */ u8 mUnk_c28[4];
     /* c2c */ u8 pad_c2c[0x8];
     /* c34 */ s32 mUnk_c34;
     /* c38 */ s32 mFixedY;
     /* c3c */ s32 mUnk_c3c;
-    /* c40 */ s32 mUnk_c40;
+    /* c40 */ s32 mTargetFixedY;
     /* c44 */ s32 mFixedYPerCall;
-    /* c48 */ s32 mUnk_c48;
-    /* c4c */ s32 mUnk_c4c;
+    /* c48 */ s32 mMaxSpeed;
+    /* c4c */ s32 mIsSubScreen;
     /* c50 */ s32 mCycle;
-    /* c54 */ s32 mUnk_c54;
-    /* c58 */ s32 mUnk_c58;
-    /* c5c */ s32 mUnk_c5c;
-    /* c60 */ u32 mUnk_c60;
-    /* c64 */ u32 mUnk_c64;
+    /* c54 */ s32 mBackgroundPosY;
+    /* c58 */ s32 mPromptCycle;
+    /* c5c */ s32 mPromptPosY;
+    /* c60 */ u32 mFirstEmitterHandle;
+    /* c64 */ u32 mSecondEmitterHandle;
     /* c68 */ u16 mTimer;
-    /* c6a */ s16 mUnk_c6a;
+    /* c6a */ s16 mBannerPosY;
     /* c6c */ u16 mStepTimer;
     /* c6e */ u8 mCount;
     /* c6f */ u8 mState;
-    /* c70 */ u8 mUnk_c70;
-    /* c71 */ u8 mUnk_c71;
-    /* c72 */ u8 mUnk_c72;
+    /* c70 */ u8 mIsLeaveStarted;
+    /* c71 */ u8 mIsNextRequested;
+    /* c72 */ u8 mCornerIconCycle;
     /* c73 */ u8 mIndex;
-    /* c74 */ u8 mUnk_c74;
-    /* c75 */ u8 mUnk_c75;
+    /* c74 */ u8 mTopTieCount;
+    /* c75 */ u8 mLowerTableRow;
     /* c76 */ u8 mUnk_c76;
     /* c77 */ u8 mStep;
-    /* c78 */ u8 mUnk_c78;
+    /* c78 */ u8 mBannerKind;
     /* c79 */ u8 pad_c79[0x1];
-    /* c7a */ u8 mUnk_c7a;
-    /* c7b */ s8 mUnk_c7b;
+    /* c7a */ u8 mIsGoalReached;
+    /* c7b */ s8 mSoundStage;
     /* c7c */ u8 mChoiceIndex;
     /* c7d */ u8 pad_c7d[0xc];
     /* c89 */ u8 mIndices[4];
@@ -1086,11 +1086,11 @@ extern u8 data_ov130_0213acd0[4];
 
 extern u16 data_ov130_0213acd8[4];
 
-extern const s32 data_ov130_02137c30[4];
+extern const s32 gRankSoundIds[4];
 
-extern const s16 data_ov130_02137c40[16];
+extern const s16 gTiedRowPositions[16];
 
-extern const s16 data_ov130_02137c60[16];
+extern const s16 gLowerRowPositions[16];
 
 extern const s16 data_ov130_02137c0c[];
 

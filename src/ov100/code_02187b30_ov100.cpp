@@ -24,32 +24,32 @@ static inline BOOL func_ov100_02188ab0_inline(s32 a, s32 b) {
 
 inline Vector::Vector() {}
 
-Process *func_ov100_02188c9c(void) {
-    return new UnkStruct_021897a0();
+Process *CreateKaitenWaku(void) {
+    return new KaitenWaku();
 }
 
-Process *func_ov100_02188c28(void) {
-    return new UnkStruct_021898b4();
+Process *CreateKaitenAmi(void) {
+    return new KaitenAmi();
 }
 
-s32 UnkStruct_021897a0::TryPassExecuteGate() {
+s32 KaitenWaku::TryPassExecuteGate() {
     if (ColliderObject::TryPassExecuteGate() == 0 || ((data_ov000_020ca28c | mUnk_3ef) != 0 && mUnk_3e6 == 0)) {
-        mUnk_6f6 = 0;
+        mContactObjectCount = 0;
     }
     return ReactiveObject::TryPassExecuteGate();
 }
 
-void func_ov100_02188ab0(Collider *a, Collider *b) {
-    UnkStruct_021897a0 *v2;
+void FlagKaitenWakuContact(Collider *a, Collider *b) {
+    KaitenWaku *v2;
     SlotPlayer *v1 = (SlotPlayer *) b->mOwner;
-    v2 = (UnkStruct_021897a0 *) a->mOwner;
+    v2 = (KaitenWaku *) a->mOwner;
     if (v1->mGroup == 1) {
         if (a->func_ov000_020a3cc0(&v1->mCollider) == 0) {
             return;
         }
         s8 v3 = v1->mOwnerSlot;
-        v2->mUnk_6fe[v3] = v3;
-        if (v2->mUnk_6fa != 0) {
+        v2->mContactSlots[v3] = v3;
+        if (v2->mIsTriggered != 0) {
             return;
         }
         if (v1->func_ov010_0210dd18() == 0) {
@@ -58,18 +58,18 @@ void func_ov100_02188ab0(Collider *a, Collider *b) {
         s32 v4 = v1->mPos.x - v2->mPos.x;
         if (func_ov100_02188ab0_inline(v1->mRotationAngle, 0x8000) == 0) {
             if (v4 >= 0) {
-                v2->mUnk_6f8 = 1;
+                v2->mDirection = 1;
             } else {
-                v2->mUnk_6f8 = 0;
+                v2->mDirection = 0;
             }
         } else {
             if (v4 >= 0) {
-                v2->mUnk_6f8 = 0;
+                v2->mDirection = 0;
             } else {
-                v2->mUnk_6f8 = 1;
+                v2->mDirection = 1;
             }
         }
-        v2->mUnk_6fa = 1;
+        v2->mIsTriggered = 1;
         data_ov000_020ca29c = 1;
     } else if (v1->mGroup == 2) {
         if (a->func_ov000_020a3cc0(b) == 0) {
@@ -77,13 +77,13 @@ void func_ov100_02188ab0(Collider *a, Collider *b) {
         }
         ReactiveObject *v5 = (ReactiveObject *) b->mOwner;
         if (v5->mKindNumber == 0x60 || v5->mKindNumber == 0x6e) {
-            v2->mUnk_550[v2->mUnk_6f6] = v5->mId;
-            v2->mUnk_6f6++;
+            v2->mContactObjectIds[v2->mContactObjectCount] = v5->mId;
+            v2->mContactObjectCount++;
         }
     }
 }
 
-BOOL func_ov100_02188a68(void) {
+BOOL LoadKaitenWakuFiles(void) {
     func_02009c64(0x55a, 0);
     func_02009c64(0x545, 0);
     func_02009c64(0x52e, 0);
@@ -91,7 +91,7 @@ BOOL func_ov100_02188a68(void) {
     return TRUE;
 }
 
-BOOL UnkStruct_021897a0::SetCurrentFunc(Unk021897a0Fn *newFuncEntry) {
+BOOL KaitenWaku::SetCurrentFunc(Unk021897a0Fn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -104,230 +104,233 @@ BOOL UnkStruct_021897a0::SetCurrentFunc(Unk021897a0Fn *newFuncEntry) {
     return TRUE;
 }
 
-Unk021897a0Fn gDefaultFuncEntryOv100 = &UnkStruct_021897a0::func_ov100_0218871c;
-Unk021897a0Fn data_ov100_021899c0 = &UnkStruct_021897a0::func_ov100_02188050;
+Unk021897a0Fn gDefaultFuncEntryOv100 = &KaitenWaku::AdvanceUntilTriggered;
+Unk021897a0Fn gFlipFuncEntry = &KaitenWaku::AdvanceFlip;
 
-void UnkStruct_021897a0::AdvanceCurrentFuncOrDefault() {
+void KaitenWaku::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == 0) {
         SetCurrentFunc(&gDefaultFuncEntryOv100);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
-void UnkStruct_021897a0::func_ov100_02188930(s32 a) {
-    SlotPlayer *v1 = GetObjectBySlot(a);
-    v1->StartRotationAroundPoint(&mPos);
-    mUnk_5f0[a] = v1->mPos.x - mPos.x;
-    mUnk_5f8[a] = v1->mPos.y - mPos.y;
-    mUnk_600[a] = v1->mPos.z - mPos.z;
-    mUnk_6fc[a] = 1;
+void KaitenWaku::AttachPlayer(s32 slot) {
+    SlotPlayer *player = GetObjectBySlot(slot);
+    player->StartRotationAroundPoint(&mPos);
+    mPlayerOffsetX[slot] = player->mPos.x - mPos.x;
+    mPlayerOffsetY[slot] = player->mPos.y - mPos.y;
+    mPlayerOffsetZ[slot] = player->mPos.z - mPos.z;
+    mIsPlayerAttached[slot] = 1;
 }
 
-void UnkStruct_021897a0::func_ov100_021887c8() {
-    if (mUnk_6fa == 0) {
+void KaitenWaku::StartFlip() {
+    if (mIsTriggered == 0) {
         return;
     }
-    if (mUnk_6fe[0] != -1) {
-        func_ov100_02188930(0);
+    if (mContactSlots[0] != -1) {
+        AttachPlayer(0);
     }
-    if (mUnk_6fe[1] != -1) {
-        func_ov100_02188930(1);
+    if (mContactSlots[1] != -1) {
+        AttachPlayer(1);
     }
-    s32 v1 = 0;
-    for (s32 v2 = 0; v2 < 16; v2++) {
-        mUnk_590[v2] = v1;
+    s32 carriedCount = 0;
+    for (s32 clearIndex = 0; clearIndex < 16; clearIndex++) {
+        mCarriedObjectIds[clearIndex] = carriedCount;
     }
-    for (s32 v3 = 0; v3 < 16; v3++) {
-        if (mUnk_550[v3] != 0) {
-            ReactiveObject *v4 = (ReactiveObject *) func_0204d6a8(mUnk_550[v3]);
-            if (v4 != 0) {
-                mUnk_590[v1] = mUnk_550[v3];
-                s32 v5 = 0;
-                if (v4->mKindNumber == 0x6e) {
-                    v5 = 1;
+    for (s32 contactIndex = 0; contactIndex < 16; contactIndex++) {
+        if (mContactObjectIds[contactIndex] != 0) {
+            ReactiveObject *carriedObject = (ReactiveObject *) func_0204d6a8(mContactObjectIds[contactIndex]);
+            if (carriedObject != 0) {
+                mCarriedObjectIds[carriedCount] = mContactObjectIds[contactIndex];
+                s32 depthIndex = 0;
+                if (carriedObject->mKindNumber == 0x6e) {
+                    depthIndex = 1;
                 }
-                if (v4->mDepthIndex != 0) {
-                    v4->mPos.z = -data_ov100_02188f40[v5];
+                if (carriedObject->mDepthIndex != 0) {
+                    carriedObject->mPos.z = -gCarriedDepths[depthIndex];
                 } else {
-                    v4->mPos.z = data_ov100_02188f40[v5];
+                    carriedObject->mPos.z = gCarriedDepths[depthIndex];
                 }
-                mUnk_608[v1] = v4->mPos.x - mPos.x;
-                mUnk_648[v1] = v4->mPos.y - mPos.y;
-                mUnk_688[v1] = v4->mPos.z - mPos.z;
-                mUnk_6c8[v1] = v4->mRotation.mAngleY;
-                v4->func_ov000_020a020c();
-                v1++;
+                mCarriedOffsetX[carriedCount] = carriedObject->mPos.x - mPos.x;
+                mCarriedOffsetY[carriedCount] = carriedObject->mPos.y - mPos.y;
+                mCarriedOffsetZ[carriedCount] = carriedObject->mPos.z - mPos.z;
+                mCarriedAngleY[carriedCount] = carriedObject->mRotation.mAngleY;
+                carriedObject->func_ov000_020a020c();
+                carriedCount++;
             }
         }
     }
-    mUnk_5e0.x = mPos.x;
-    mUnk_5e0.y = mPos.y;
-    mUnk_5e0.z = mPos.z;
-    SetCurrentFunc(&data_ov100_021899c0);
+    mRotationCenter.x = mPos.x;
+    mRotationCenter.y = mPos.y;
+    mRotationCenter.z = mPos.z;
+    SetCurrentFunc(&gFlipFuncEntry);
 }
 
-s32 UnkStruct_021897a0::func_ov100_02188770(s32 a, s16 b) {
-    s32 v1 = (s32) (((s64) a * data_02080304[((u16) (s16) -b >> 4) * 2] + 0x800) >> 12);
-    s32 v2 = (v1 >> 8) + 0x1000;
-    if (v2 > 0x1000) {
-        v2 = (v1 >> 7) + 0x1000;
+s32 KaitenWaku::GetPerspectiveScale(s32 offset, s16 angle) {
+    s32 sineProduct = (s32) (((s64) offset * data_02080304[((u16) (s16) -angle >> 4) * 2] + 0x800) >> 12);
+    s32 scale = (sineProduct >> 8) + 0x1000;
+    if (scale > 0x1000) {
+        scale = (sineProduct >> 7) + 0x1000;
     }
-    return v2;
+    return scale;
 }
 
-BOOL UnkStruct_021897a0::func_ov100_0218871c() {
+BOOL KaitenWaku::AdvanceUntilTriggered() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
-        mUnk_6fa = 0;
-        mUnk_6fc[0] = 0;
-        mUnk_6fc[1] = 0;
+        mIsTriggered = 0;
+        mIsPlayerAttached[0] = 0;
+        mIsPlayerAttached[1] = 0;
     } else if (mCurrentFuncStep != -1) {
-        func_ov100_021887c8();
+        StartFlip();
     }
     return TRUE;
 }
 
-void UnkStruct_021897a0::func_ov100_02188564(s32 a, s32 b) {
-    ReactiveObject *v1 = (ReactiveObject *) func_0204d6a8(mUnk_590[b]);
-    if (v1 == 0) {
+void KaitenWaku::UpdateCarriedObject(s32 angle, s32 carriedIndex) {
+    ReactiveObject *carriedObject = (ReactiveObject *) func_0204d6a8(mCarriedObjectIds[carriedIndex]);
+    if (carriedObject == 0) {
         return;
     }
-    v1->mRotation.mAngleY = a + mUnk_6c8[b];
-    if (mUnk_6ec != 0) {
-        Vector v2(mUnk_608[b], mUnk_648[b], mUnk_688[b]);
-        Vector v3;
-        mUnk_3f4.ProjectRotatedPoint(&v2, &v3);
-        v1->mPos.x = mUnk_5e0.x + v3.x;
-        v1->mPos.y = mUnk_5e0.y + v3.y;
-        v1->mPos.z = mUnk_5e0.z + v3.z;
-        s32 v4 = func_ov100_02188770(mUnk_608[b], mRotation.mAngleY);
-        v1->mScale.x = v4;
-        v1->mScale.y = v4;
-        v1->mScale.z = v4;
+    carriedObject->mRotation.mAngleY = angle + mCarriedAngleY[carriedIndex];
+    if (mIsStripKind != 0) {
+        Vector carriedOffset(mCarriedOffsetX[carriedIndex], mCarriedOffsetY[carriedIndex],
+                             mCarriedOffsetZ[carriedIndex]);
+        Vector rotatedOffset;
+        mStrip.ProjectRotatedPoint(&carriedOffset, &rotatedOffset);
+        carriedObject->mPos.x = mRotationCenter.x + rotatedOffset.x;
+        carriedObject->mPos.y = mRotationCenter.y + rotatedOffset.y;
+        carriedObject->mPos.z = mRotationCenter.z + rotatedOffset.z;
+        s32 scale = GetPerspectiveScale(mCarriedOffsetX[carriedIndex], mRotation.mAngleY);
+        carriedObject->mScale.x = scale;
+        carriedObject->mScale.y = scale;
+        carriedObject->mScale.z = scale;
     } else {
-        s32 v5 = (u16) a >> 4;
-        s32 v6 = data_02080304[v5 * 2];
-        s32 v7 = data_02080304[v5 * 2 + 1];
-        s32 v12 = mUnk_608[b];
-        s32 v13 = mUnk_688[b];
-        s32 v8 = ((s64) v6 * v12 + 0x800) >> 12;
-        s32 v9 = ((s64) v7 * v12 + 0x800) >> 12;
-        s32 v10 = ((s64) v6 * v13 + 0x800) >> 12;
-        s32 v11 = ((s64) v7 * v13 + 0x800) >> 12;
-        v1->mPos.x = mUnk_5e0.x + (v9 + v10);
-        v1->mPos.z = mUnk_5e0.z + (v11 - v8);
-        s32 v4 = func_ov100_02188770(v12, mRotation.mAngleY);
-        v1->mScale.x = v4;
-        v1->mScale.y = v4;
-        v1->mScale.z = v4;
+        s32 tableIndex = (u16) angle >> 4;
+        s32 sineValue = data_02080304[tableIndex * 2];
+        s32 cosineValue = data_02080304[tableIndex * 2 + 1];
+        s32 offsetHorizontal = mCarriedOffsetX[carriedIndex];
+        s32 offsetDepth = mCarriedOffsetZ[carriedIndex];
+        s32 sineHorizontal = ((s64) sineValue * offsetHorizontal + 0x800) >> 12;
+        s32 cosineHorizontal = ((s64) cosineValue * offsetHorizontal + 0x800) >> 12;
+        s32 sineDepth = ((s64) sineValue * offsetDepth + 0x800) >> 12;
+        s32 cosineDepth = ((s64) cosineValue * offsetDepth + 0x800) >> 12;
+        carriedObject->mPos.x = mRotationCenter.x + (cosineHorizontal + sineDepth);
+        carriedObject->mPos.z = mRotationCenter.z + (cosineDepth - sineHorizontal);
+        s32 scale = GetPerspectiveScale(offsetHorizontal, mRotation.mAngleY);
+        carriedObject->mScale.x = scale;
+        carriedObject->mScale.y = scale;
+        carriedObject->mScale.z = scale;
     }
 }
 
-void UnkStruct_021897a0::func_ov100_02188524(s32 a) {
+void KaitenWaku::UpdateCarriedObjects(s32 angle) {
     for (s32 v1 = 0; v1 < 16; v1++) {
-        if (mUnk_590[v1] == 0) {
+        if (mCarriedObjectIds[v1] == 0) {
             return;
         }
-        func_ov100_02188564(a, v1);
+        UpdateCarriedObject(angle, v1);
     }
 }
 
-void UnkStruct_021897a0::func_ov100_021884c0(s32 a) {
-    for (s32 v1 = 0; v1 < 16; v1++) {
-        if (mUnk_590[v1] != 0) {
-            ReactiveObject *v2 = (ReactiveObject *) func_0204d6a8(mUnk_590[v1]);
-            if (v2 != 0) {
-                v2->mRotation.mAngleY = a + mUnk_6c8[v1];
-                v2->func_ov000_020a01b4();
+void KaitenWaku::EndCarry(s32 angle) {
+    for (s32 carriedIndex = 0; carriedIndex < 16; carriedIndex++) {
+        if (mCarriedObjectIds[carriedIndex] != 0) {
+            ReactiveObject *carriedObject = (ReactiveObject *) func_0204d6a8(mCarriedObjectIds[carriedIndex]);
+            if (carriedObject != 0) {
+                carriedObject->mRotation.mAngleY = angle + mCarriedAngleY[carriedIndex];
+                carriedObject->func_ov000_020a01b4();
             }
         }
     }
     data_ov000_020ca29c = 0;
 }
 
-void UnkStruct_021897a0::func_ov100_021882d0() {
-    Vector v1;
-    Vector v2;
-    if (mUnk_6ec != 0) {
-        if (mUnk_6fc[0] != 0) {
-            v2.x = mUnk_5f0[0];
-            v2.y = mUnk_5f8[0];
-            v2.z = mUnk_600[0];
-            mUnk_3f4.ProjectRotatedPoint(&v2, &v1);
-            v1.x += mUnk_5e0.x;
-            v1.y += mUnk_5e0.y;
-            v1.z += mUnk_5e0.z;
+void KaitenWaku::UpdatePlayerPositions() {
+    Vector projected;
+    Vector offset;
+    if (mIsStripKind != 0) {
+        if (mIsPlayerAttached[0] != 0) {
+            offset.x = mPlayerOffsetX[0];
+            offset.y = mPlayerOffsetY[0];
+            offset.z = mPlayerOffsetZ[0];
+            mStrip.ProjectRotatedPoint(&offset, &projected);
+            projected.x += mRotationCenter.x;
+            projected.y += mRotationCenter.y;
+            projected.z += mRotationCenter.z;
             (GetObjectBySlot(0))
-                ->PlaceAtPositionWithAngle(mUnk_6f4, func_ov100_02188770(mUnk_5f0[0], mRotation.mAngleY), &v1);
+                ->PlaceAtPositionWithAngle(mFlipAngle, GetPerspectiveScale(mPlayerOffsetX[0], mRotation.mAngleY),
+                                           &projected);
         }
-        if (mUnk_6fc[1] != 0) {
-            v2.x = mUnk_5f0[1];
-            v2.y = mUnk_5f8[1];
-            v2.z = mUnk_600[1];
-            mUnk_3f4.ProjectRotatedPoint(&v2, &v1);
-            v1.x += mUnk_5e0.x;
-            v1.y += mUnk_5e0.y;
-            v1.z += mUnk_5e0.z;
+        if (mIsPlayerAttached[1] != 0) {
+            offset.x = mPlayerOffsetX[1];
+            offset.y = mPlayerOffsetY[1];
+            offset.z = mPlayerOffsetZ[1];
+            mStrip.ProjectRotatedPoint(&offset, &projected);
+            projected.x += mRotationCenter.x;
+            projected.y += mRotationCenter.y;
+            projected.z += mRotationCenter.z;
             (GetObjectBySlot(1))
-                ->PlaceAtPositionWithAngle(mUnk_6f4, func_ov100_02188770(mUnk_5f0[1], mRotation.mAngleY), &v1);
+                ->PlaceAtPositionWithAngle(mFlipAngle, GetPerspectiveScale(mPlayerOffsetX[1], mRotation.mAngleY),
+                                           &projected);
         }
     } else {
-        if (mUnk_6fc[0] != 0) {
+        if (mIsPlayerAttached[0] != 0) {
             (GetObjectBySlot(0))
-                ->PlaceRotatedAroundCenter(mUnk_6f4, func_ov100_02188770(mUnk_5f0[0], mRotation.mAngleY), 0);
+                ->PlaceRotatedAroundCenter(mFlipAngle, GetPerspectiveScale(mPlayerOffsetX[0], mRotation.mAngleY), 0);
         }
-        if (mUnk_6fc[1] != 0) {
+        if (mIsPlayerAttached[1] != 0) {
             (GetObjectBySlot(1))
-                ->PlaceRotatedAroundCenter(mUnk_6f4, func_ov100_02188770(mUnk_5f0[1], mRotation.mAngleY), 0);
+                ->PlaceRotatedAroundCenter(mFlipAngle, GetPerspectiveScale(mPlayerOffsetX[1], mRotation.mAngleY), 0);
         }
     }
 }
 
-void UnkStruct_021897a0::func_ov100_02188284() {
-    if (mUnk_6fc[0] != 0) {
-        (GetObjectBySlot(0))->func_ov010_0210dab4(mUnk_6f4);
+void KaitenWaku::EndPlayerRotations() {
+    if (mIsPlayerAttached[0] != 0) {
+        (GetObjectBySlot(0))->func_ov010_0210dab4(mFlipAngle);
     }
-    if (mUnk_6fc[1] != 0) {
-        (GetObjectBySlot(1))->func_ov010_0210dab4(mUnk_6f4);
+    if (mIsPlayerAttached[1] != 0) {
+        (GetObjectBySlot(1))->func_ov010_0210dab4(mFlipAngle);
     }
 }
 
-BOOL UnkStruct_021897a0::func_ov100_02188050() {
+BOOL KaitenWaku::AdvanceFlip() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
-        mUnk_6f4 = 0;
-        mUnk_6f0 = 0;
-        if (mUnk_6ec != 0) {
+        mFlipAngle = 0;
+        mAngleTraveled = 0;
+        if (mIsStripKind != 0) {
             StartSoundId(0xf4, &mPos);
         } else {
             StartSoundId(0xf3, &mPos);
         }
     } else if (mCurrentFuncStep != -1) {
-        if (mUnk_6ec != 0) {
-            mUnk_6f4 += data_ov100_02188f38[mUnk_6f8];
-            mRotation.mAngleY += data_ov100_02188f38[mUnk_6f8];
-            s16 v1 = data_ov100_02188f38[mUnk_6f8];
+        if (mIsStripKind != 0) {
+            mFlipAngle += gKaitenAmiRotationSteps[mDirection];
+            mRotation.mAngleY += gKaitenAmiRotationSteps[mDirection];
+            s16 v1 = gKaitenAmiRotationSteps[mDirection];
             if (v1 < 0) {
                 v1 = -v1;
             }
-            mUnk_6f0 += v1;
+            mAngleTraveled += v1;
         } else {
-            mUnk_6f4 += data_ov100_02188f3c[mUnk_6f8];
-            mRotation.mAngleY += data_ov100_02188f3c[mUnk_6f8];
-            s16 v1 = data_ov100_02188f3c[mUnk_6f8];
+            mFlipAngle += gKaitenWakuRotationSteps[mDirection];
+            mRotation.mAngleY += gKaitenWakuRotationSteps[mDirection];
+            s16 v1 = gKaitenWakuRotationSteps[mDirection];
             if (v1 < 0) {
                 v1 = -v1;
             }
-            mUnk_6f0 += v1;
+            mAngleTraveled += v1;
         }
-        if (mUnk_6ec != 0) {
-            mUnk_3f4.mAngle = mUnk_6f4;
+        if (mIsStripKind != 0) {
+            mStrip.mAngle = mFlipAngle;
         }
-        func_ov100_021882d0();
-        func_ov100_02188524(mUnk_6f4);
+        UpdatePlayerPositions();
+        UpdateCarriedObjects(mFlipAngle);
         s32 v2 = 0;
-        if (mUnk_6ec != 0) {
-            s16 v3 = mUnk_6f4;
+        if (mIsStripKind != 0) {
+            s16 v3 = mFlipAngle;
             if (v3 < 0) {
                 v3 = -v3;
             }
@@ -335,15 +338,15 @@ BOOL UnkStruct_021897a0::func_ov100_02188050() {
                 v2 = 1;
             }
         } else {
-            if ((u32) mUnk_6f0 >= 0x8000) {
+            if ((u32) mAngleTraveled >= 0x8000) {
                 v2 = 1;
             }
         }
         if (v2 != 0) {
-            mUnk_6f4 = -0x8000;
-            mUnk_6f0 = 0;
-            func_ov100_02188284();
-            func_ov100_021884c0(mUnk_6f4);
+            mFlipAngle = -0x8000;
+            mAngleTraveled = 0;
+            EndPlayerRotations();
+            EndCarry(mFlipAngle);
             s16 v4 = mRotation.mAngleY;
             if (v4 < 0) {
                 v4 = -v4;
@@ -359,116 +362,117 @@ BOOL UnkStruct_021897a0::func_ov100_02188050() {
     return TRUE;
 }
 
-s32 UnkStruct_021897a0::TryCreateModelsOrLocateTex() {
-    if (mUnk_6ec == 0) {
-        if (mUnk_42c.InitModelRenderObject(FindSlotFileData(0x55a), 0, 0) == 0) {
+s32 KaitenWaku::TryCreateModelsOrLocateTex() {
+    if (mIsStripKind == 0) {
+        if (mIWakuSNsbmd.InitModelRenderObject(FindSlotFileData(0x55a), 0, 0) == 0) {
             return FALSE;
         }
-        if (mUnk_4bc.InitModelRenderObject(FindSlotFileData(0x545), 0, 0) == 0) {
+        if (mBackModel.InitModelRenderObject(FindSlotFileData(0x545), 0, 0) == 0) {
             return FALSE;
         }
     } else {
-        if (mUnk_4bc.InitModelRenderObject(FindSlotFileData(0x52e), 0, 0) == 0) {
+        if (mBackModel.InitModelRenderObject(FindSlotFileData(0x52e), 0, 0) == 0) {
             return FALSE;
         }
-        if (mUnk_3f4.mTextureHolder.TryLocateIKaitenAmiTexture() == 0) {
+        if (mStrip.mTextureHolder.TryLocateIKaitenAmiTexture() == 0) {
             return FALSE;
         }
     }
     return TRUE;
 }
 
-s32 UnkStruct_021897a0::TryInitOnCreate() {
+s32 KaitenWaku::TryInitOnCreate() {
     if (mKindNumber == 0x30) {
-        mUnk_6ec = 1;
+        mIsStripKind = 1;
     } else {
-        mUnk_6ec = 0;
+        mIsStripKind = 0;
     }
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
-    if (mUnk_6ec == 0) {
-        mCollider.SetupCollider(this, &data_ov100_02188f48, 0xff);
+    if (mIsStripKind == 0) {
+        mCollider.SetupCollider(this, &gKaitenWakuColliderParams, 0xff);
     } else {
-        mUnk_3f4.InitWithAngle(0);
-        mCollider.SetupCollider(this, &data_ov100_02188f64, 0xff);
+        mStrip.InitWithAngle(0);
+        mCollider.SetupCollider(this, &gKaitenAmiColliderParams, 0xff);
     }
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     mPos.z = 0;
-    mUnk_5d0.x = mPos.x;
-    mUnk_5d0.y = mPos.y;
-    mUnk_5d0.z = mPos.z;
-    mUnk_5d0.z -= 0x4000;
-    mUnk_6fe[0] = -1;
-    mUnk_6fe[1] = -1;
-    mUnk_6fc[0] = 0;
-    mUnk_6fc[1] = 0;
-    mUnk_6fa = 0;
-    mUnk_6f6 = 0;
+    mBackPos.x = mPos.x;
+    mBackPos.y = mPos.y;
+    mBackPos.z = mPos.z;
+    mBackPos.z -= 0x4000;
+    mContactSlots[0] = -1;
+    mContactSlots[1] = -1;
+    mIsPlayerAttached[0] = 0;
+    mIsPlayerAttached[1] = 0;
+    mIsTriggered = 0;
+    mContactObjectCount = 0;
     mCollider.AddToColliderList();
     SetCurrentFunc(&gDefaultFuncEntryOv100);
     return TRUE;
 }
 
-s32 UnkStruct_021897a0::AdvanceOnExecute() {
+s32 KaitenWaku::AdvanceOnExecute() {
     AdvanceCurrentFuncOrDefault();
-    if (mUnk_6ec != 0) {
-        mUnk_3f4.UpdateStripVertices();
+    if (mIsStripKind != 0) {
+        mStrip.UpdateStripVertices();
     }
     RequestEndIfOutOfBounds(0);
-    mUnk_6fe[0] = -1;
-    mUnk_6fe[1] = -1;
+    mContactSlots[0] = -1;
+    mContactSlots[1] = -1;
     for (s32 v1 = 0; v1 < 16; v1++) {
-        mUnk_550[v1] = 0;
+        mContactObjectIds[v1] = 0;
     }
-    mUnk_6f6 = 0;
+    mContactObjectCount = 0;
     return TRUE;
 }
 
-s32 UnkStruct_021897a0::DrawObject() {
-    Vector v1;
-    s8 v2 = (GetCurrentSlotObject())->mOwnerSlot;
-    if (mUnk_6ec != 0) {
-        mUnk_3f4.FlushAndDrawStrip(&mPos);
+s32 KaitenWaku::DrawObject() {
+    Vector drawPos;
+    s8 slot = (GetCurrentSlotObject())->mOwnerSlot;
+    if (mIsStripKind != 0) {
+        mStrip.FlushAndDrawStrip(&mPos);
     } else {
-        v1.x = mPos.x;
-        v1.y = mPos.y;
-        v1.z = mPos.z;
-        if (gZoom[v2] != gPrevZoom[v2]) {
-            v1.x += 0x1000;
-            v1.y -= 0x1000;
+        drawPos.x = mPos.x;
+        drawPos.y = mPos.y;
+        drawPos.z = mPos.z;
+        if (gZoom[slot] != gPrevZoom[slot]) {
+            drawPos.x += 0x1000;
+            drawPos.y -= 0x1000;
         }
-        func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
+        func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
         func_02044888(&data_0208b6e8, mRotation.mAngleY);
         func_0204485c(&data_0208b6e8, mRotation.mAngleZ);
-        mUnk_42c.mUnk_60 = data_0208b6e8;
-        mUnk_42c.DrawWithScale(&mScale);
+        mIWakuSNsbmd.mUnk_60 = data_0208b6e8;
+        mIWakuSNsbmd.DrawWithScale(&mScale);
     }
-    v1.x = mUnk_5d0.x;
-    v1.y = mUnk_5d0.y;
-    v1.z = mUnk_5d0.z;
-    if (gZoom[v2] != gPrevZoom[v2]) {
-        v1.x += 0x1000;
-        v1.y -= 0x1000;
+    drawPos.x = mBackPos.x;
+    drawPos.y = mBackPos.y;
+    drawPos.z = mBackPos.z;
+    if (gZoom[slot] != gPrevZoom[slot]) {
+        drawPos.x += 0x1000;
+        drawPos.y -= 0x1000;
     }
-    func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    mUnk_4bc.mUnk_60 = data_0208b6e8;
-    mUnk_4bc.DrawWithScale(&mScale);
+    func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
+    mBackModel.mUnk_60 = data_0208b6e8;
+    mBackModel.DrawWithScale(&mScale);
     return TRUE;
 }
 
-void UnkStruct_021897a0::NotifyEndRequested() {}
+void KaitenWaku::NotifyEndRequested() {}
 
-s32 UnkStruct_021897a0::Release() {
+s32 KaitenWaku::Release() {
     return TRUE;
 }
 
-const s16 data_ov100_02188f3c[2] = {0x600, -0x600};
-const s16 data_ov100_02188f38[2] = {0x200, -0x200};
-const s32 data_ov100_02188f40[2] = {0x7000, 0x14000};
-const ColliderParams data_ov100_02188f48 = {0, -0x4000, 0x12000, 0x12000, 4, 0, 0x13, 0, 0, func_ov100_02188ab0};
-const ColliderParams data_ov100_02188f64 = {0, 0, 0x60000, 0x20000, 4, 0, 0x13, 0, 0, func_ov100_02188ab0};
-ProcessKindRecord data_ov100_02189780 = {{func_ov100_02188c28, 0x30, 0x3e}, func_ov100_02188a68};
-ProcessKindRecord data_ov100_0218978c = {{func_ov100_02188c9c, 0x2f, 0x3d}, func_ov100_02188a68};
+const s16 gKaitenWakuRotationSteps[2] = {0x600, -0x600};
+const s16 gKaitenAmiRotationSteps[2] = {0x200, -0x200};
+const s32 gCarriedDepths[2] = {0x7000, 0x14000};
+const ColliderParams gKaitenWakuColliderParams = {0, -0x4000, 0x12000, 0x12000, 4,
+                                                  0, 0x13,    0,       0,       FlagKaitenWakuContact};
+const ColliderParams gKaitenAmiColliderParams = {0, 0, 0x60000, 0x20000, 4, 0, 0x13, 0, 0, FlagKaitenWakuContact};
+ProcessKindRecord gKaitenAmiRecord = {{CreateKaitenAmi, 0x30, 0x3e}, LoadKaitenWakuFiles};
+ProcessKindRecord gKaitenWakuRecord = {{CreateKaitenWaku, 0x2f, 0x3d}, LoadKaitenWakuFiles};
