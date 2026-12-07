@@ -73,21 +73,4 @@ public:
     /* 9c */ UnkStruct_02125378 mModelAndAnimation;
 };
 
-extern Unk020c3294Fn data_ov129_021188ec;
-extern Unk020c3294Fn data_ov129_021188f4;
-extern Unk020c3294Fn data_ov129_021188fc;
-extern Unk020c3294Fn data_ov129_02118904;
-extern Unk020c3294Fn data_ov129_0211890c;
-extern Unk020c3294Fn data_ov129_02118914;
-extern Unk020c3294Fn data_ov129_0211893c;
-extern Unk020c3294Fn data_ov129_0211894c;
-extern Unk020c3294Fn data_ov129_02118924;
-extern Unk020c3294Fn data_ov129_0211892c;
-extern Unk020c3294Fn data_ov129_02118934;
-extern Unk020c3294Fn data_ov129_02118944;
-extern Unk020c3294Fn data_ov129_02118954;
-extern Unk020c3294Fn data_ov129_0211895c;
-extern Unk020c3294Fn data_ov129_02118964;
-extern Unk020c3294Fn data_ov129_0211896c;
 extern NNSG3dResFileHeader **gObjectAnimationRefs[];
-extern Unk020c3294Fn data_ov129_02118974;
