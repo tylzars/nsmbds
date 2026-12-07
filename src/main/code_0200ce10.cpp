@@ -138,12 +138,12 @@ void BuildAndUploadOam(void) {
     GXS_LoadOAM(gSubOamRecords, 0, 0x400);
 }
 
-u16 gSubRemainingEntryCount;
-u16 data_020876f4;
-u16 data_020876e4;
-u16 data_020876e8;
-u16 gSubFirstNextIndex;
-u16 gSubSecondNextIndex;
+u16 gSubRemainingEntryCount __attribute__((aligned(4)));
+u16 data_020876f4 __attribute__((aligned(4)));
+u16 data_020876e4 __attribute__((aligned(4)));
+u16 data_020876e8 __attribute__((aligned(4)));
+u16 gSubFirstNextIndex __attribute__((aligned(4)));
+u16 gSubSecondNextIndex __attribute__((aligned(4)));
 s32 data_0208770c;
 u32 data_02087708;
 Unk02087710 *data_02087710;
@@ -153,7 +153,7 @@ u32 data_02087700;
 s32 data_02087704;
 UnkStruct_020030d8 data_02087720[4];
 Unk020877a0 gSubEntryLists[8];
-Unk020877a0 data_02087760[8];
+Unk020877a0 data_02087760[8] __attribute__((aligned(32)));
 Unk02087fe0 data_020877e0[128];
 Unk02087fe0 gSubOamRecords[128];
 OamSourceEntry gSubEntryPool[128];
