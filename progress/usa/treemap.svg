@@ -10,8 +10,7 @@
 <rect class="todo" x="258.9" y="36" width="10" height="10" rx="2"/>
 <text class="muted" x="273.9" y="45">Not matched</text>
 <rect class="todo gap" x="18.0" y="76.0" width="32.5" height="15.7" stroke-width="2"/>
-<rect class="linked" x="18.0" y="77.0" width="9.66" height="13.7"/>
-<rect class="matched" x="27.7" y="77.0" width="22.85" height="13.7"/>
+<rect class="linked" x="18.0" y="77.0" width="32.51" height="13.7"/>
 <rect class="todo gap" x="18.0" y="91.7" width="32.5" height="18.7" stroke-width="2"/>
 <rect class="linked" x="18.0" y="92.7" width="32.51" height="16.7"/>
 <rect class="todo gap" x="18.0" y="110.3" width="32.5" height="22.6" stroke-width="2"/>
@@ -77,7 +76,7 @@
 <rect class="linked" x="142.8" y="198.5" width="20.59" height="37.1"/>
 <rect class="todo gap" x="163.4" y="197.5" width="26.3" height="39.1" stroke-width="2"/>
 <rect class="linked" x="163.4" y="198.5" width="12.40" height="37.1"/>
-<rect class="matched" x="175.8" y="198.5" width="13.92" height="37.1"/>
+<rect class="matched" x="175.8" y="198.5" width="13.91" height="37.1"/>
 <text class="lbl" x="20.0" y="71.0">ov129 100.0%</text>
 <rect class="todo gap" x="18.0" y="258.6" width="29.0" height="23.0" stroke-width="2"/>
 <rect class="linked" x="18.0" y="259.6" width="28.98" height="21.0"/>
@@ -303,11 +302,9 @@
 <rect class="todo gap" x="360.6" y="244.8" width="17.1" height="15.6" stroke-width="2"/>
 <rect class="linked" x="360.6" y="245.8" width="17.12" height="13.6"/>
 <rect class="todo gap" x="377.8" y="244.8" width="25.1" height="15.6" stroke-width="2"/>
-<rect class="linked" x="377.8" y="245.8" width="22.70" height="13.6"/>
-<rect class="matched" x="400.5" y="245.8" width="2.44" height="13.6"/>
+<rect class="linked" x="377.8" y="245.8" width="25.15" height="13.6"/>
 <rect class="todo gap" x="402.9" y="244.8" width="16.1" height="15.6" stroke-width="2"/>
-<rect class="linked" x="402.9" y="245.8" width="0.47" height="13.6"/>
-<rect class="matched" x="403.4" y="245.8" width="15.61" height="13.6"/>
+<rect class="linked" x="402.9" y="245.8" width="16.08" height="13.6"/>
 <rect class="todo gap" x="360.6" y="260.4" width="23.7" height="23.7" stroke-width="2"/>
 <rect class="linked" x="360.6" y="261.4" width="12.73" height="21.7"/>
 <rect class="matched" x="373.4" y="261.4" width="10.99" height="21.7"/>
