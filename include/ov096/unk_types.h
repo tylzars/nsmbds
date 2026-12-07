@@ -17,25 +17,25 @@ typedef BOOL (Kuruma4::*Unk02188054FnA)(s32);
 
 void LoadWTutaNsbtx(void);
 
-class UnkStruct_0218a710 : public ReactiveObject {
+class PendulumChain : public ReactiveObject {
 public:
-    virtual ~UnkStruct_0218a710() {}
+    virtual ~PendulumChain() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
     virtual BOOL AdvanceNormalState();
 
-    /* 3f4 */ UnkStruct_02160bd4 mUnk_3f4;
-    /* 6b4 */ UnkStruct_02019c88 mUnk_6b4;
-    /* 720 */ s32 mUnk_720;
+    /* 3f4 */ UnkStruct_02160bd4 mRopeDrawer;
+    /* 6b4 */ UnkStruct_02019c88 mSegmentChain;
+    /* 720 */ s32 mTotalLength;
     /* 724 */ u8 pad_724[0x60];
 };
 
 class UnkStruct_020391e8;
 class UnkStruct_02039208;
 
-class UnkStruct_02187ef4 : public UnkStruct_0218a710 {
+class UnkStruct_02187ef4 : public PendulumChain {
 public:
     virtual ~UnkStruct_02187ef4() {}
     virtual s32 TryCreateModelsOrLocateTex();

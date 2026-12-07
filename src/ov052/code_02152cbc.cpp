@@ -36,47 +36,47 @@ static inline BOOL func_ov052_02152cbc_inline(s32 a) {
     return a != 0;
 }
 
-void UnkStruct_020a1d3c::func_ov052_02152cbc() {
+void CourseScene::InitUpperFileIdSetup() {
     data_02085e0c = 1;
-    u32 v1 = mUnk_08;
-    s32 v2 = ((u16 *) &v1)[1];
+    u32 params = mUnk_08;
+    s32 flatIndex = ((u16 *) &params)[1];
     func_ov000_0209da00();
     gTileMapView->SetGraphicsModeAndBgControl();
     if (data_02085a5c != 0) {
-        v2 = func_0201fbfc(v2);
+        flatIndex = func_0201fbfc(flatIndex);
     }
-    if (v2 != data_02085a94) {
+    if (flatIndex != data_02085a94) {
         s32 v3;
-        SplitFlatItemIndex(v2, 0, 0, &v3);
-        data_02085a94 = v2;
+        SplitFlatItemIndex(flatIndex, 0, 0, &v3);
+        data_02085a94 = flatIndex;
         data_02085a3c = v3;
         func_ov000_020a3114();
     }
     func_0200dee0((u8 *) data_0208b168[13], 1);
-    u8 v4[2];
-    v4[1] = ((u8 *) &v1)[1];
-    v4[0] = v4[1];
+    u8 slotEntryIds[2];
+    slotEntryIds[1] = ((u8 *) &params)[1];
+    slotEntryIds[0] = slotEntryIds[1];
     UnkStruct_02039208 v5;
     data_02085a80 = 0;
     s32 v8;
     s32 v22;
     s32 v7;
-    s32 v6 = gCurrentSlot;
-    if (v4[0] == 0xff) {
+    s32 currentSlot = gCurrentSlot;
+    if (slotEntryIds[0] == 0xff) {
         if (GetSlotCharacter(0) == 0) {
-            v4[0] = data_0208b168[0]->mUnk_00;
-            v4[1] = data_0208b168[0]->mUnk_01;
+            slotEntryIds[0] = data_0208b168[0]->mUnk_00;
+            slotEntryIds[1] = data_0208b168[0]->mUnk_01;
         } else {
-            v4[0] = data_0208b168[0]->mUnk_01;
-            v4[1] = data_0208b168[0]->mUnk_00;
+            slotEntryIds[0] = data_0208b168[0]->mUnk_01;
+            slotEntryIds[1] = data_0208b168[0]->mUnk_00;
         }
         v7 = 0x800;
-        v8 = func_0201e460(v4[v6]);
+        v8 = func_0201e460(slotEntryIds[currentSlot]);
     } else {
-        v8 = v7 = func_0201e460(v4[v6]);
+        v8 = v7 = func_0201e460(slotEntryIds[currentSlot]);
     }
-    SetSlotEntryById(v4[0], 0);
-    SetSlotEntryById(v4[1], 1);
+    SetSlotEntryById(slotEntryIds[0], 0);
+    SetSlotEntryById(slotEntryIds[1], 1);
     func_0201df90(0, 0, 0);
     func_0201df90(1, 0, 0);
     data_ov000_020cadfc[0] = 0;
@@ -106,20 +106,20 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
     data_ov000_020ca87c = 0;
     data_ov000_020ca878 = 0;
     data_ov000_020ca8a0 = 0;
-    mUnk_642a[0] = 0;
-    mUnk_642a[1] = 0;
-    mUnk_6420 = 0;
+    mInputClearPending[0] = 0;
+    mInputClearPending[1] = 0;
+    mMenuScale = 0;
     if ((data_02085abc & 2) != 0) {
         data_ov000_020ca878 = 1;
     }
-    if ((gSlotEntries[v6]->mUnk_0f & 1) != 0) {
+    if ((gSlotEntries[currentSlot]->mUnk_0f & 1) != 0) {
         reg_GX_POWCNT &= ~0x8000;
-        data_0208b098[v6] |= 1;
+        data_0208b098[currentSlot] |= 1;
     } else {
         reg_GX_POWCNT |= 0x8000;
-        data_0208b098[v6] &= ~1;
+        data_0208b098[currentSlot] &= ~1;
     }
-    ((UnkStruct_020bdc78 *) &mUnk_64)->InitSubScreen();
+    ((UnkStruct_020bdc78 *) &mSubScreen)->InitSubScreen();
     s16 v10 = 0;
     GXS_LoadBGPltt(&v10, 0, 2);
     data_ov000_020ca8b8 = (UnkStruct_020a0edc *) func_ov000_020a0b64(0x145, 0, 0, 0, 0, 0);
@@ -134,20 +134,20 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
     func_ov000_020a16f0();
     LoadCompressedFileInto(0xc01b, OBJ_PLTT_PTR);
     LoadMainObjExtendedPalette(0xc002069d, 0xc00, 1);
-    UploadExtendedPalettes(gSlotEntries[v6]->mUnk_12);
+    UploadExtendedPalettes(gSlotEntries[currentSlot]->mUnk_12);
     InitKindModelsInPool();
-    mUnk_160.InitEmitterManagers(0);
+    mEmitterManagers.InitEmitterManagers(0);
     func_ov010_020e3e6c();
     if ((u8) (data_0208b168[0]->mUnk_02 & 1) != 0) {
         func_020201c8(0, 4);
         func_020201c8(1, 4);
     }
-    *&data_ov000_020ca928[0] = func_0201e64c(v4[0], 0);
-    if (v4[0] == v4[1]) {
+    *&data_ov000_020ca928[0] = func_0201e64c(slotEntryIds[0], 0);
+    if (slotEntryIds[0] == slotEntryIds[1]) {
         *&data_ov000_020ca928[1] = *&data_ov000_020ca928[0];
         data_ov000_020ca928[1].x -= 0x10000;
     } else {
-        *&data_ov000_020ca928[1] = func_0201e64c(v4[1], 1);
+        *&data_ov000_020ca928[1] = func_0201e64c(slotEntryIds[1], 1);
     }
     s32 v13;
     for (v13 = 0; v13 < 2; v13++) {
@@ -169,7 +169,7 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
     data_ov000_020ca8d0 &= ~0x1000;
     s32 v15 = 0;
     if ((u8) (data_0208b168[0]->mUnk_02 & 0x20) != 0) {
-        s32 v16 = data_ov000_020cae60[v6][1] - 1;
+        s32 v16 = data_ov000_020cae60[currentSlot][1] - 1;
         data_02085aa4 = v16;
         v15 = 2;
         if (v16 == 0xfffff) {
@@ -195,7 +195,7 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
     for (v22 = 0; v22 < 2; v22++) {
         v21->SetSlotObject(v22);
         if ((v17 & (1 << v22)) != 0) {
-            s32 v25 = func_0201e4a8(v4[v22]);
+            s32 v25 = func_0201e4a8(slotEntryIds[v22]);
             CreateSlotObject(v22, GetSlotCharacter(v22), ((v18 & 0xf) << 16) | ((u8) v25 << 24),
                              &data_ov000_020ca928[v22], v20);
         }
@@ -224,7 +224,7 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
             v28->func_ov010_020ff838();
         }
     }
-    u32 v29 = ComputeCreateArgument(0, GetSlotCharacter(v6), data_02085a5c);
+    u32 v29 = ComputeCreateArgument(0, GetSlotCharacter(currentSlot), data_02085a5c);
     func_ov000_020a0b64(0x12, v29, 0, 0, 0, 0);
     if (((data_ov000_020ca8b4 + 0xfff) >> 12) <= 100) {
         TrySetTempoRatio(0x166);
@@ -235,7 +235,7 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
     data_ov000_020ca9b0.func_020143d0();
     data_ov000_020ca9b0.func_02014268();
     data_ov000_020ca8c8 = -1;
-    mUnk_642c = 0;
+    mExitRequested = 0;
     func_02013188(0x130, this, 0, 0);
     data_02085a5c = 0;
 }

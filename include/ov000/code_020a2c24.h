@@ -4,7 +4,7 @@
 #include "main/code_020132a0.h"
 #include "main/code_0201fb30.h"
 
-class UnkStruct_020a1d3c;
+class CourseScene;
 struct OamSourceEntry;
 
 struct Unk020c6d44 {
@@ -12,7 +12,7 @@ struct Unk020c6d44 {
     /* 04 */ s32 mUnk_04;
 };
 
-typedef void (UnkStruct_020a1d3c::*Unk020a1d3cFn)();
+typedef void (CourseScene::*Unk020a1d3cFn)();
 
 extern Unk020c6d44 data_ov000_020c6d44[];
 extern Unk020c6d44 data_ov000_020c6e0c[];
@@ -41,4 +41,4 @@ void func_02018b1c(void);
 void func_ov000_020a2eec(void);
 void func_ov000_020a3114(void);
 void InitMainScreenVram(void);
-UnkStruct_020a1d3c *func_ov000_020a3a0c(void);
+CourseScene *CreateCourseScene(void);

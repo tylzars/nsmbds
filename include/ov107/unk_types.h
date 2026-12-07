@@ -7,16 +7,16 @@
 #include "main/code_0200a234.h"
 #include "ov000/code_020986e0.h"
 
-class UnkStruct_0218a710;
+class PendulumChain;
 
-typedef s32 (UnkStruct_0218a710::*Unk021899e0Fn)();
+typedef s32 (PendulumChain::*Unk021899e0Fn)();
 
 struct Unk0218a3b0A {
-    /* 00 */ u32 mUnk_00 : 4;
-    /* 04 */ u32 mUnk_04 : 4;
-    /* 08 */ u32 mUnk_08 : 4;
+    /* 00 */ u32 mExtraLengthCount : 4;
+    /* 04 */ u32 mStartAmplitude : 4;
+    /* 08 */ u32 mPhaseOffset : 4;
     /* 0c */ u32 pad_0c : 12;
-    /* 18 */ u32 mUnk_18 : 4;
+    /* 18 */ u32 mRiderDriven : 4;
     /* 1c */ u32 pad_1c : 4;
 };
 
@@ -28,9 +28,9 @@ extern Unk021899e0Fn data_ov107_0218a9a0[2];
 class UnkStruct_02039208;
 class SlotPlayer;
 
-class UnkStruct_0218a710 : public ReactiveObject {
+class PendulumChain : public ReactiveObject {
 public:
-    virtual ~UnkStruct_0218a710() {}
+    virtual ~PendulumChain() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -41,29 +41,29 @@ public:
     virtual void SetPointOffset(UnkStruct_020030d8 *a, s32 b);
     virtual void SetSegmentLength(s32 a, s32 b);
     virtual void DrawThroughPoints(UnkStruct_02039208 *a, s32 b);
-    void func_ov107_02189c28(s32 a);
-    void func_ov107_02189cc8(s32 a);
-    void func_ov107_02189d54();
-    s32 func_ov107_02189d84();
-    void func_ov107_02189ea0();
-    s32 func_ov107_02189fe4();
+    void UpdateSegmentLengths(s32 a);
+    void UpdateAmplitude(s32 a);
+    void RefreshAngle();
+    s32 AdvanceRiderDriven();
+    void RefreshAmplitudeFromRider();
+    s32 AdvanceFixedAmplitude();
 
-    /* 3f4 */ UnkStruct_02160bd4 mUnk_3f4;
-    /* 6b4 */ UnkStruct_02019c88 mUnk_6b4;
-    /* 720 */ s32 mUnk_720;
-    /* 724 */ s32 mUnk_724;
-    /* 728 */ s32 mUnk_728;
-    /* 72c */ s32 mUnk_72c;
+    /* 3f4 */ UnkStruct_02160bd4 mRopeDrawer;
+    /* 6b4 */ UnkStruct_02019c88 mSegmentChain;
+    /* 720 */ s32 mTotalLength;
+    /* 724 */ s32 mFirstLength;
+    /* 728 */ s32 mSecondLength;
+    /* 72c */ s32 mThirdLength;
     /* 730 */ s32 mUnk_730;
-    /* 734 */ s16 mUnk_734;
-    /* 736 */ s16 mUnk_736;
-    /* 738 */ s16 mUnk_738;
-    /* 73a */ s16 mUnk_73a;
-    /* 73c */ s16 mUnk_73c;
-    /* 73e */ s16 mUnk_73e;
-    /* 740 */ s16 mUnk_740[32];
-    /* 780 */ u8 mUnk_780;
-    /* 781 */ u8 mUnk_781;
-    /* 782 */ u8 mUnk_782;
-    /* 783 */ u8 mUnk_783;
+    /* 734 */ s16 mPhasePerCall;
+    /* 736 */ s16 mAmplitude;
+    /* 738 */ s16 mPushGain;
+    /* 73a */ s16 mOpposedPushGain;
+    /* 73c */ s16 mDecayGain;
+    /* 73e */ s16 mPhase;
+    /* 740 */ s16 mAngleHistory[32];
+    /* 780 */ u8 mRiderCount;
+    /* 781 */ u8 mHistoryIndex;
+    /* 782 */ u8 mPastPositivePeak;
+    /* 783 */ u8 mRiderDriven;
 };

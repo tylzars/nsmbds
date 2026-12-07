@@ -26,304 +26,305 @@
 #include "main/code_0201a834.h"
 #include "code_02044cc8.h"
 
-Process *func_ov116_0218d678(void) {
-    return new UnkStruct_0218efd4;
+Process *CreateSinkingSurface(void) {
+    return new SinkingSurface;
 }
 
-BOOL func_ov116_0218d660(void) {
+BOOL LoadIYukiYukaNsbtxWrapper(void) {
     LoadIYukiYukaNsbtx();
     return TRUE;
 }
 
-s32 UnkStruct_0218efd4::TryCreateModelsOrLocateTex() {
-    return ((UnkStruct_ov116_0218c7c0 *) &mUnk_3f4)->TryLocateIYukiYukaTexture();
+s32 SinkingSurface::TryCreateModelsOrLocateTex() {
+    return ((SurfaceDrawer *) &mDrawer)->TryLocateIYukiYukaTexture();
 }
 
-void UnkStruct_0218efd4::func_ov116_0218d5dc() {
-    MIi_CpuClear32(0, mUnk_1284, 0x198);
-    s32 v1 = -0x84000;
-    UnkStruct_020030d8 *v2 = mUnk_1284;
-    UnkStruct_020030d8 *v3 = mUnk_1cd8;
+void SinkingSurface::InitPoints() {
+    MIi_CpuClear32(0, mSurfacePoints, 0x198);
+    s32 columnPosition = -0x84000;
+    UnkStruct_020030d8 *pointPtr = mSurfacePoints;
+    UnkStruct_020030d8 *pointsEndPtr = mSurfacePointsEnd;
     do {
-        v2->mUnk_04 = v1;
-        v2->mUnk_08 = 0x10000;
-        v2++;
-        v1 += 0x8000;
-    } while (v2 < v3);
-    MIi_CpuCopy32(mUnk_1284, mUnk_141c, 0x198);
+        pointPtr->mUnk_04 = columnPosition;
+        pointPtr->mUnk_08 = 0x10000;
+        pointPtr++;
+        columnPosition += 0x8000;
+    } while (pointPtr < pointsEndPtr);
+    MIi_CpuCopy32(mSurfacePoints, mDrawPoints, 0x198);
 }
 
-void UnkStruct_0218efd4::func_ov116_0218d558() {
-    UnkStruct_020030a4 *v1 = mUnk_414;
-    UnkStruct_020030a4 *v3 = mUnk_1ce0;
-    UnkStruct_020030d8 *v2 = mUnk_1284;
+void SinkingSurface::InitSegments() {
+    UnkStruct_020030a4 *segmentPtr = mSegments;
+    UnkStruct_020030a4 *segmentsEndPtr = mSegmentsEnd;
+    UnkStruct_020030d8 *pointPtr = mSurfacePoints;
     do {
-        v1->func_0201b918(this, v2->mUnk_04, v2->mUnk_08, v2[1].mUnk_04, v2[1].mUnk_08);
-        v1->mUnk_4e |= 1;
-        v1->mUnk_55 = 12;
-        v1->AddToList();
-        v1++;
-        v2++;
-    } while (v1 < v3);
+        segmentPtr->func_0201b918(this, pointPtr->mUnk_04, pointPtr->mUnk_08, pointPtr[1].mUnk_04, pointPtr[1].mUnk_08);
+        segmentPtr->mUnk_4e |= 1;
+        segmentPtr->mUnk_55 = 12;
+        segmentPtr->AddToList();
+        segmentPtr++;
+        pointPtr++;
+    } while (segmentPtr < segmentsEndPtr);
 }
 
-void UnkStruct_0218efd4::func_ov116_0218d528() {
-    UnkStruct_020030a4 *v1 = mUnk_414;
-    UnkStruct_020030a4 *v2 = mUnk_1ce0;
+void SinkingSurface::ClearSlopedFlags() {
+    UnkStruct_020030a4 *segmentPtr = mSegments;
+    UnkStruct_020030a4 *segmentsEndPtr = mSegmentsEnd;
     do {
-        v1->mUnk_4e &= ~0x1000;
-        v1++;
-    } while (v1 < v2);
+        segmentPtr->mUnk_4e &= ~0x1000;
+        segmentPtr++;
+    } while (segmentPtr < segmentsEndPtr);
 }
 
-void UnkStruct_0218efd4::func_ov116_0218d298() {
-    u8 v1[2] = {0, 0};
-    s32 v3 = 0;
+void SinkingSurface::UpdateTargetsFromRiders() {
+    u8 slotPresence[2] = {0, 0};
+    s32 segmentIndex = 0;
     do {
-        for (Unk0201b0e8B *v4 = mUnk_414[v3].mUnk_10; v4 != 0; v4 = v4->mUnk_0c) {
-            SlotPlayer *v5 = (SlotPlayer *) v4->mUnk_04;
-            if (v5->mGroup != 1) {
+        for (Unk0201b0e8B *riderLink = mSegments[segmentIndex].mUnk_10; riderLink != 0;
+             riderLink = riderLink->mUnk_0c) {
+            SlotPlayer *rider = (SlotPlayer *) riderLink->mUnk_04;
+            if (rider->mGroup != 1) {
                 continue;
             }
-            s32 v6 = v5->mPower;
-            u32 v7 = v5->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE;
-            if ((v6 == 4 ? 1 : 0) != 0 && v7 == 0) {
-                v5->mUnk_784 |= 0x10;
+            s32 powerBefore = rider->mPower;
+            u32 groundPoundDive = rider->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE;
+            if ((powerBefore == 4 ? 1 : 0) != 0 && groundPoundDive == 0) {
+                rider->mUnk_784 |= 0x10;
                 continue;
             }
-            s32 v15 = v5->mOwnerSlot;
+            s32 v15 = rider->mOwnerSlot;
             if ((u32) v15 >= 2) {
                 continue;
             }
-            v1[v15] = 1;
-            if (mUnk_1cd0[v15] == 0) {
-                v5->CreateEmitterPair();
+            slotPresence[v15] = 1;
+            if (mSlotOnSurface[v15] == 0) {
+                rider->CreateEmitterPair();
             }
-            s32 v8 = v5->mPower;
-            s32 v9 = v3;
-            s32 v11;
-            const s32 *v13;
-            s32 v10 = v3;
-            s32 v12;
-            const s32 *v14;
-            if ((v8 == 3 ? 1 : 0) != 0) {
-                v9 -= 2;
-                v10 -= 1;
-                v13 = data_ov116_0218ef54;
-                v11 = v9 + 7;
-                v14 = data_ov116_0218ef70;
-                v12 = v10 + 7;
-            } else if ((v8 == 4 ? 1 : 0) != 0) {
-                v11 = v3 + 2;
-                v13 = data_ov116_0218ef2c;
-                v14 = data_ov116_0218ef14;
-                v12 = v11;
-            } else if ((v8 == 0 ? 1 : 0) != 0) {
-                v9 -= 1;
-                v13 = data_ov116_0218ef34;
-                v14 = data_ov116_0218ef1c;
-                v11 = v9 + 3;
-                v12 = v3 + 2;
+            s32 power = rider->mPower;
+            s32 surfaceColumn = segmentIndex;
+            s32 surfaceEndColumn;
+            const s32 *surfaceProfilePtr;
+            s32 drawColumn = segmentIndex;
+            s32 drawEndColumn;
+            const s32 *drawProfilePtr;
+            if ((power == 3 ? 1 : 0) != 0) {
+                surfaceColumn -= 2;
+                drawColumn -= 1;
+                surfaceProfilePtr = data_ov116_0218ef54;
+                surfaceEndColumn = surfaceColumn + 7;
+                drawProfilePtr = data_ov116_0218ef70;
+                drawEndColumn = drawColumn + 7;
+            } else if ((power == 4 ? 1 : 0) != 0) {
+                surfaceEndColumn = segmentIndex + 2;
+                surfaceProfilePtr = data_ov116_0218ef2c;
+                drawProfilePtr = data_ov116_0218ef14;
+                drawEndColumn = surfaceEndColumn;
+            } else if ((power == 0 ? 1 : 0) != 0) {
+                surfaceColumn -= 1;
+                surfaceProfilePtr = data_ov116_0218ef34;
+                drawProfilePtr = data_ov116_0218ef1c;
+                surfaceEndColumn = surfaceColumn + 3;
+                drawEndColumn = segmentIndex + 2;
             } else {
-                v9 -= 2;
-                v13 = data_ov116_0218ef40;
-                v11 = v9 + 5;
-                v14 = data_ov116_0218ef24;
-                v12 = v3 + 2;
+                surfaceColumn -= 2;
+                surfaceProfilePtr = data_ov116_0218ef40;
+                surfaceEndColumn = surfaceColumn + 5;
+                drawProfilePtr = data_ov116_0218ef24;
+                drawEndColumn = segmentIndex + 2;
             }
-            for (; v9 < v11; v13++, v9++) {
-                if (v9 > 2 && v9 < mUnk_1ce4 - 1) {
-                    s32 v15 = *v13;
-                    mUnk_1bc0[v9] = v15;
-                    if (v7 != 0) {
-                        mUnk_1284[v9].mUnk_08 = v15;
+            for (; surfaceColumn < surfaceEndColumn; surfaceProfilePtr++, surfaceColumn++) {
+                if (surfaceColumn > 2 && surfaceColumn < mLastSegmentIndex - 1) {
+                    s32 v15 = *surfaceProfilePtr;
+                    mSurfaceTargets[surfaceColumn] = v15;
+                    if (groundPoundDive != 0) {
+                        mSurfacePoints[surfaceColumn].mUnk_08 = v15;
                     }
                 }
             }
-            for (; v10 < v12; v14++, v10++) {
-                if (v10 > 2 && v10 < mUnk_1ce4 - 1) {
-                    s32 v15 = *v14;
-                    mUnk_1c48[v10] = v15;
-                    if (v7 != 0) {
-                        mUnk_141c[v10].mUnk_08 = v15;
+            for (; drawColumn < drawEndColumn; drawProfilePtr++, drawColumn++) {
+                if (drawColumn > 2 && drawColumn < mLastSegmentIndex - 1) {
+                    s32 v15 = *drawProfilePtr;
+                    mDrawTargets[drawColumn] = v15;
+                    if (groundPoundDive != 0) {
+                        mDrawPoints[drawColumn].mUnk_08 = v15;
                     }
                 }
             }
         }
-        v3++;
-    } while (v3 < mUnk_1ce4 + 1);
-    __memcpy(mUnk_1cd0, v1, sizeof(mUnk_1cd0));
+        segmentIndex++;
+    } while (segmentIndex < mLastSegmentIndex + 1);
+    __memcpy(mSlotOnSurface, slotPresence, sizeof(mSlotOnSurface));
 }
 
-void UnkStruct_0218efd4::func_ov116_0218d200() {
-    s32 v3 = 0x10000;
-    u32 v2 = 3;
-    u32 v1 = mUnk_1ce4 - 3;
-    if (v1 > 3) {
+void SinkingSurface::ClampTargetsToSlope() {
+    s32 leftBound = 0x10000;
+    u32 leftIndex = 3;
+    u32 leftEnd = mLastSegmentIndex - 3;
+    if (leftEnd > 3) {
         do {
-            v3 -= 0xa000;
-            if (mUnk_1bc0[v2] < v3) {
-                mUnk_1bc0[v2] = v3;
+            leftBound -= 0xa000;
+            if (mSurfaceTargets[leftIndex] < leftBound) {
+                mSurfaceTargets[leftIndex] = leftBound;
             }
-            v2++;
-        } while (v2 < v1);
+            leftIndex++;
+        } while (leftIndex < leftEnd);
     }
-    s32 v5 = 0x10000;
-    u32 v4 = mUnk_1ce4 - 2;
-    if (v4 > 3) {
+    s32 rightBound = 0x10000;
+    u32 rightIndex = mLastSegmentIndex - 2;
+    if (rightIndex > 3) {
         do {
-            v5 -= 0xa000;
-            if (mUnk_1bc0[v4] < v5) {
-                mUnk_1bc0[v4] = v5;
+            rightBound -= 0xa000;
+            if (mSurfaceTargets[rightIndex] < rightBound) {
+                mSurfaceTargets[rightIndex] = rightBound;
             }
-            v4--;
-        } while (v4 > 3);
+            rightIndex--;
+        } while (rightIndex > 3);
     }
 }
 
-void UnkStruct_0218efd4::func_ov116_0218d134() {
-    s32 *v2 = mUnk_1bc0;
-    UnkStruct_020030d8 *v3 = mUnk_1284;
-    UnkStruct_020030d8 *v1 = mUnk_1cd8;
+void SinkingSurface::UpdateSurfaceHeights() {
+    s32 *targetPtr = mSurfaceTargets;
+    UnkStruct_020030d8 *pointPtr = mSurfacePoints;
+    UnkStruct_020030d8 *pointsEndPtr = mSurfacePointsEnd;
     do {
-        s32 v4 = *v2++;
-        s32 v5 = v3->mUnk_08;
-        s32 v6 = v4 - v5;
-        if (v6 < 0) {
-            s32 v7 = MUL_FIXED12_ROUNDED(v6, 0xc00);
-            if (v7 > -0x200) {
-                v7 = -0x200;
-            } else if (v7 < -0x4000) {
-                v7 = -0x4000;
+        s32 target = *targetPtr++;
+        s32 height = pointPtr->mUnk_08;
+        s32 gap = target - height;
+        if (gap < 0) {
+            s32 movement = MUL_FIXED12_ROUNDED(gap, 0xc00);
+            if (movement > -0x200) {
+                movement = -0x200;
+            } else if (movement < -0x4000) {
+                movement = -0x4000;
             }
-            v5 += v7;
-            if (v4 - v5 > 0) {
-                v5 = v4;
+            height += movement;
+            if (target - height > 0) {
+                height = target;
             }
         } else {
-            s32 v7 = v6 >> 5;
-            if (v7 < 0x200) {
-                v7 = 0x200;
+            s32 movement = gap >> 5;
+            if (movement < 0x200) {
+                movement = 0x200;
             }
-            v5 += v7;
-            if (v4 - v5 < 0) {
-                v5 = v4;
+            height += movement;
+            if (target - height < 0) {
+                height = target;
             }
         }
-        v3->mUnk_08 = v5;
-        v3++;
-    } while (v3 < v1);
+        pointPtr->mUnk_08 = height;
+        pointPtr++;
+    } while (pointPtr < pointsEndPtr);
 }
 
-void UnkStruct_0218efd4::func_ov116_0218d06c() {
-    s32 *v1 = mUnk_1c48;
-    UnkStruct_020030d8 *v2 = mUnk_141c;
-    UnkStruct_020030d8 *v3 = mUnk_1cdc;
+void SinkingSurface::UpdateDrawHeights() {
+    s32 *targetPtr = mDrawTargets;
+    UnkStruct_020030d8 *pointPtr = mDrawPoints;
+    UnkStruct_020030d8 *pointsEndPtr = mDrawPointsEnd;
     do {
-        s32 v4 = *v1++;
-        s32 v5 = v2->mUnk_08;
-        s32 v6 = v4 - v5;
-        if (v6 < 0) {
-            s32 v7 = MUL_FIXED12_ROUNDED(v6, 0x300) - 0x80;
-            if (v7 < -0x1000) {
-                v7 = -0x1000;
+        s32 target = *targetPtr++;
+        s32 height = pointPtr->mUnk_08;
+        s32 gap = target - height;
+        if (gap < 0) {
+            s32 movement = MUL_FIXED12_ROUNDED(gap, 0x300) - 0x80;
+            if (movement < -0x1000) {
+                movement = -0x1000;
             }
-            v5 += v7;
-            if (v4 - v5 > 0) {
-                v5 = v4;
+            height += movement;
+            if (target - height > 0) {
+                height = target;
             }
         } else {
-            s32 v7 = (v6 >> 5) + 0x80;
-            if (v7 > 0x1000) {
-                v7 = 0x1000;
+            s32 movement = (gap >> 5) + 0x80;
+            if (movement > 0x1000) {
+                movement = 0x1000;
             }
-            v5 += v7;
-            if (v4 - v5 < 0) {
-                v5 = v4;
+            height += movement;
+            if (target - height < 0) {
+                height = target;
             }
         }
-        v2->mUnk_08 = v5;
-        v2++;
-    } while (v2 < v3);
+        pointPtr->mUnk_08 = height;
+        pointPtr++;
+    } while (pointPtr < pointsEndPtr);
 }
 
-void UnkStruct_0218efd4::func_ov116_0218cfb0() {
-    UnkStruct_020030a4 *v1 = mUnk_414;
-    UnkStruct_020030a4 *v2 = mUnk_1ce0 - 1;
-    UnkStruct_020030d8 *v3 = mUnk_1284;
+void SinkingSurface::UpdateSegments() {
+    UnkStruct_020030a4 *segmentPtr = mSegments;
+    UnkStruct_020030a4 *lastSegmentPtr = mSegmentsEnd - 1;
+    UnkStruct_020030d8 *pointPtr = mSurfacePoints;
     do {
-        v1->func_0201b88c(v3->mUnk_04, v3->mUnk_08, v3[1].mUnk_04, v3[1].mUnk_08);
-        if (v3->mUnk_08 != v3[1].mUnk_08) {
-            v1->mUnk_4e |= 0x1000;
-            v1[1].mUnk_4e |= 0x1000;
+        segmentPtr->func_0201b88c(pointPtr->mUnk_04, pointPtr->mUnk_08, pointPtr[1].mUnk_04, pointPtr[1].mUnk_08);
+        if (pointPtr->mUnk_08 != pointPtr[1].mUnk_08) {
+            segmentPtr->mUnk_4e |= 0x1000;
+            segmentPtr[1].mUnk_4e |= 0x1000;
         }
-        v1++;
-        v3++;
-    } while (v1 < v2);
-    v1->func_0201b88c(v3->mUnk_04, v3->mUnk_08, v3[1].mUnk_04, v3[1].mUnk_08);
-    if (v3->mUnk_08 != v3[1].mUnk_08) {
-        v1->mUnk_4e |= 0x1000;
+        segmentPtr++;
+        pointPtr++;
+    } while (segmentPtr < lastSegmentPtr);
+    segmentPtr->func_0201b88c(pointPtr->mUnk_04, pointPtr->mUnk_08, pointPtr[1].mUnk_04, pointPtr[1].mUnk_08);
+    if (pointPtr->mUnk_08 != pointPtr[1].mUnk_08) {
+        segmentPtr->mUnk_4e |= 0x1000;
     }
 }
 
-void UnkStruct_0218efd4::func_ov116_0218cf70() {
-    UnkStruct_020030a4 *v1 = mUnk_414;
-    UnkStruct_020030a4 *v2 = mUnk_1ce0;
+void SinkingSurface::UpdateSegmentPointsFromOwner() {
+    UnkStruct_020030a4 *segmentPtr = mSegments;
+    UnkStruct_020030a4 *segmentsEndPtr = mSegmentsEnd;
     do {
-        v1->RefreshPointsFromOwner();
-        v1++;
-    } while (v1 < v2);
+        segmentPtr->RefreshPointsFromOwner();
+        segmentPtr++;
+    } while (segmentPtr < segmentsEndPtr);
 }
 
-s32 UnkStruct_0218efd4::TryInitOnCreate() {
+s32 SinkingSurface::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     mPendingReactions = 1;
     mPos.z = 0x180000;
-    u8 *p = mUnk_1cd0;
-    p[0] = 0;
-    p[1] = 0;
-    s32 v1 = mUnk_08 & 0xf;
-    ((UnkStruct_ov116_0218c7c0 *) &mUnk_3f4)->func_ov116_0218c844();
-    s32 v2 = (v1 + 1) * 2;
-    mUnk_1ce4 = v2;
-    mUnk_1cd4 = (v2 + 2) << 2;
-    mUnk_1cd8 = &mUnk_1284[2] + v2;
-    mUnk_1cdc = &mUnk_141c[2] + v2;
-    mUnk_1ce0 = &mUnk_414[1] + v2;
-    func_ov116_0218d5dc();
-    func_ov116_0218d558();
+    u8 *slotFlagPtr = mSlotOnSurface;
+    slotFlagPtr[0] = 0;
+    slotFlagPtr[1] = 0;
+    s32 widthParam = mUnk_08 & 0xf;
+    ((SurfaceDrawer *) &mDrawer)->InitTextureParams();
+    s32 lastSegmentIndex = (widthParam + 1) * 2;
+    mLastSegmentIndex = lastSegmentIndex;
+    mTargetByteCount = (lastSegmentIndex + 2) << 2;
+    mSurfacePointsEnd = &mSurfacePoints[2] + lastSegmentIndex;
+    mDrawPointsEnd = &mDrawPoints[2] + lastSegmentIndex;
+    mSegmentsEnd = &mSegments[1] + lastSegmentIndex;
+    InitPoints();
+    InitSegments();
     return TRUE;
 }
 
-BOOL UnkStruct_0218efd4::AdvanceNormalState() {
+BOOL SinkingSurface::AdvanceNormalState() {
     if (RequestEndIfOutOfBounds(0) != 0) {
         return TRUE;
     }
-    MIi_CpuClear32(0x10000, mUnk_1bc0, mUnk_1cd4);
-    MIi_CpuClear32(0x10000, mUnk_1c48, mUnk_1cd4);
-    func_ov116_0218d528();
-    func_ov116_0218d298();
-    func_ov116_0218d200();
-    func_ov116_0218d134();
-    func_ov116_0218d06c();
-    func_ov116_0218cfb0();
-    func_ov116_0218cf70();
+    MIi_CpuClear32(0x10000, mSurfaceTargets, mTargetByteCount);
+    MIi_CpuClear32(0x10000, mDrawTargets, mTargetByteCount);
+    ClearSlopedFlags();
+    UpdateTargetsFromRiders();
+    ClampTargetsToSlope();
+    UpdateSurfaceHeights();
+    UpdateDrawHeights();
+    UpdateSegments();
+    UpdateSegmentPointsFromOwner();
     return TRUE;
 }
 
-s32 UnkStruct_0218efd4::DrawObject() {
+s32 SinkingSurface::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    UnkStruct_02039208 v1(mPos);
-    v1.x &= -0x1000;
-    v1.y &= -0x1000;
-    ((UnkStruct_ov116_0218c7c0 *) &mUnk_3f4)->func_ov116_0218c7c0(&v1, mUnk_141c, mUnk_1cdc, mUnk_15b4);
+    UnkStruct_02039208 drawPos(mPos);
+    drawPos.x &= -0x1000;
+    drawPos.y &= -0x1000;
+    ((SurfaceDrawer *) &mDrawer)->DrawSurface(&drawPos, mDrawPoints, mDrawPointsEnd, mCurvePoints);
     return TRUE;
 }
 
-Unk0204c9a4W data_ov116_0218efc0 = {{func_ov116_0218d678, 0xc8, 0xf7}, func_ov116_0218d660};
+Unk0204c9a4W data_ov116_0218efc0 = {{CreateSinkingSurface, 0xc8, 0xf7}, LoadIYukiYukaNsbtxWrapper};
 const s32 data_ov116_0218ef1c[2] = {0xd800, 0xd800};
 const s32 data_ov116_0218ef24[2] = {0xb000, 0xb000};
 const s32 data_ov116_0218ef2c[2] = {0xb000, 0xb000};

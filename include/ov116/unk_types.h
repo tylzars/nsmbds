@@ -28,56 +28,55 @@ extern const s32 data_ov116_0218ef70[7];
 extern const Unk0216c014 data_ov116_0218ef8c;
 extern const Unk020a47a0 data_ov116_0218ef98;
 
-class UnkStruct_ov116_0218c7c0 : public UnkStruct_02018b68 {
+class SurfaceDrawer : public UnkStruct_02018b68 {
 public:
-    void func_ov116_0218c7c0(UnkStruct_02039208 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c,
-                             UnkStruct_020391e8 *d);
-    void func_ov116_0218c844();
-    void func_ov116_0218c89c(s32 a, s32 b);
-    void func_ov116_0218c960(s32 a, s32 b);
-    void func_ov116_0218ca24(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b);
+    void DrawSurface(UnkStruct_02039208 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
+    void InitTextureParams();
+    void DrawRightCap(s32 a, s32 b);
+    void DrawLeftCap(s32 a, s32 b);
+    void DrawStripAlongCurve(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b);
     BOOL TryLocateIYukiYukaTexture();
 
-    /* 08 */ TextureParams mUnk_08;
-    /* 10 */ TextureParams mUnk_10;
-    /* 18 */ TextureParams mUnk_18;
+    /* 08 */ TextureParams mStripParams;
+    /* 10 */ TextureParams mLeftCapParams;
+    /* 18 */ TextureParams mRightCapParams;
 };
 
-class UnkStruct_0218efd4 : public ReactiveObject {
+class SinkingSurface : public ReactiveObject {
 public:
-    UnkStruct_0218efd4() {}
-    virtual ~UnkStruct_0218efd4() {}
+    SinkingSurface() {}
+    virtual ~SinkingSurface() {}
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    void func_ov116_0218cf70();
-    void func_ov116_0218cfb0();
-    void func_ov116_0218d06c();
-    void func_ov116_0218d134();
-    void func_ov116_0218d200();
-    void func_ov116_0218d298();
-    void func_ov116_0218d528();
-    void func_ov116_0218d558();
-    void func_ov116_0218d5dc();
+    void UpdateSegmentPointsFromOwner();
+    void UpdateSegments();
+    void UpdateDrawHeights();
+    void UpdateSurfaceHeights();
+    void ClampTargetsToSlope();
+    void UpdateTargetsFromRiders();
+    void ClearSlopedFlags();
+    void InitSegments();
+    void InitPoints();
 
-    /* 3f4 */ UnkStruct_02018b68 mUnk_3f4;
+    /* 3f4 */ UnkStruct_02018b68 mDrawer;
     /* 3fc */ TextureParams mUnk_3fc;
     /* 404 */ TextureParams mUnk_404;
     /* 40c */ TextureParams mUnk_40c;
-    /* 414 */ UnkStruct_020030a4 mUnk_414[33];
-    /* 1284 */ UnkStruct_020030d8 mUnk_1284[34];
-    /* 141c */ UnkStruct_020030d8 mUnk_141c[34];
-    /* 15b4 */ UnkStruct_020030d8 mUnk_15b4[129];
-    /* 1bc0 */ s32 mUnk_1bc0[34];
-    /* 1c48 */ s32 mUnk_1c48[34];
-    /* 1cd0 */ u8 mUnk_1cd0[2];
+    /* 414 */ UnkStruct_020030a4 mSegments[33];
+    /* 1284 */ UnkStruct_020030d8 mSurfacePoints[34];
+    /* 141c */ UnkStruct_020030d8 mDrawPoints[34];
+    /* 15b4 */ UnkStruct_020030d8 mCurvePoints[129];
+    /* 1bc0 */ s32 mSurfaceTargets[34];
+    /* 1c48 */ s32 mDrawTargets[34];
+    /* 1cd0 */ u8 mSlotOnSurface[2];
     /* 1cd2 */ u8 pad_1cd2[2];
-    /* 1cd4 */ s32 mUnk_1cd4;
-    /* 1cd8 */ UnkStruct_020030d8 *mUnk_1cd8;
-    /* 1cdc */ UnkStruct_020030d8 *mUnk_1cdc;
-    /* 1ce0 */ UnkStruct_020030a4 *mUnk_1ce0;
-    /* 1ce4 */ u8 mUnk_1ce4;
+    /* 1cd4 */ s32 mTargetByteCount;
+    /* 1cd8 */ UnkStruct_020030d8 *mSurfacePointsEnd;
+    /* 1cdc */ UnkStruct_020030d8 *mDrawPointsEnd;
+    /* 1ce0 */ UnkStruct_020030a4 *mSegmentsEnd;
+    /* 1ce4 */ u8 mLastSegmentIndex;
     /* 1ce5 */ u8 pad_1ce5[3];
 };
 

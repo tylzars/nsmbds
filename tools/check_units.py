@@ -48,6 +48,18 @@ def linked_names():
         return names
 
 
+_MAIN_FUNCS = None
+
+
+def main_inits(lo, hi):
+    """Names of main's functions in [lo, hi): the static initializers an autoload unit places in main."""
+    global _MAIN_FUNCS
+    if _MAIN_FUNCS is None:
+        cfg, _, _ = module_paths("main")
+        _MAIN_FUNCS = [(int(m.group(3), 16), m.group(1)) for m in SYM.finditer((cfg / "symbols.txt").read_text())]
+    return {n for a, n in _MAIN_FUNCS if lo <= a < hi}
+
+
 def load_module(module, linked):
     """What check_unit reads for one module, or None for a module without a delinks.txt."""
     cfg, extracted, _ = module_paths(module)
@@ -71,6 +83,9 @@ def load_module(module, linked):
         t = re.search(r"\.text\s+start:(0x[0-9a-f]+) end:(0x[0-9a-f]+)", m.group(2))
         # the unit's static initializer (`__sinit_<file>`) sits in the module's .init section, in its own range
         i = re.search(r"\.init\s+start:(0x[0-9a-f]+) end:(0x[0-9a-f]+)", m.group(2))
+        # an autoload unit's static initializer sits in main's .init section, given as `.maininit`; its rows are in
+        # main's symbols.txt
+        mi = re.search(r"\.maininit\s+start:(0x[0-9a-f]+) end:(0x[0-9a-f]+)", m.group(2))
         if t:
             units.append((int(t.group(1), 16), int(t.group(2), 16), m.group(1), "complete" in m.group(2),
                           (int(i.group(1), 16), int(i.group(2), 16)) if i else None,

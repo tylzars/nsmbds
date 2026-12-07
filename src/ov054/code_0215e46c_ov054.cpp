@@ -37,22 +37,22 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-void UnkStruct_020a1d3c::func_ov054_0215e46c() {
+void CourseScene::InitCourseSetup() {
     data_02085e0c = 1;
-    u32 v1 = mUnk_08;
-    s32 v2 = ((u16 *) &v1)[1];
+    u32 params = mUnk_08;
+    s32 flatIndex = ((u16 *) &params)[1];
     if (data_02085a5c == 0) {
-        if (v2 != data_02085a94) {
+        if (flatIndex != data_02085a94) {
             s32 v3;
-            SplitFlatItemIndex(v2, 0, 0, &v3);
-            data_02085a94 = v2;
+            SplitFlatItemIndex(flatIndex, 0, 0, &v3);
+            data_02085a94 = flatIndex;
             data_02085a3c = v3;
             func_ov000_020a3114();
-            func_0201ec88(v2);
+            func_0201ec88(flatIndex);
         }
         func_0200dee0((u8 *) data_0208b168[13], 1);
         data_02085a80 = 0;
-        data_ov000_020ca8f4.mUnk_08[1] = ((u8 *) &v1)[1];
+        data_ov000_020ca8f4.mUnk_08[1] = ((u8 *) &params)[1];
         data_ov000_020ca8f4.mUnk_08[0] = data_ov000_020ca8f4.mUnk_08[1];
         if (data_ov000_020ca8f4.mUnk_08[0] == 0xff) {
             if (func_02006790() != 0) {
@@ -89,13 +89,13 @@ void UnkStruct_020a1d3c::func_ov054_0215e46c() {
     gTileMapViewVisible = 1;
     data_ov000_020ca2c0 = 0;
     if (data_02085a5c != 0) {
-        u16 v6 = data_0208b168[0]->mUnk_04;
-        if (v6 != 0) {
-            data_ov000_020ca8b4 = v6 << 12;
+        u16 timeLimitSeconds = data_0208b168[0]->mUnk_04;
+        if (timeLimitSeconds != 0) {
+            data_ov000_020ca8b4 = timeLimitSeconds << 12;
         }
     }
     data_ov000_020ca898 = 1;
-    if ((u32) (v2 - 0xb0) <= 3) {
+    if ((u32) (flatIndex - 0xb0) <= 3) {
         data_ov000_020ca898 |= 0x20;
     }
     data_ov000_020ca870 = 0;
@@ -105,13 +105,13 @@ void UnkStruct_020a1d3c::func_ov054_0215e46c() {
     data_ov000_020ca87c = 0;
     data_ov000_020ca878 = 0;
     data_ov000_020ca8a0 = 0;
-    mUnk_642a[0] = 0;
-    mUnk_642a[1] = 0;
-    mUnk_6420 = 0;
-    mUnk_6414 = 0;
-    mUnk_63f0.mUnk_04 = 0x1000;
-    mUnk_63f0.mUnk_08 = 0x1000;
-    mUnk_6424 = 0xe434;
+    mInputClearPending[0] = 0;
+    mInputClearPending[1] = 0;
+    mMenuScale = 0;
+    mCounterOffset = 0;
+    mPulseScale.mUnk_04 = 0x1000;
+    mPulseScale.mUnk_08 = 0x1000;
+    mPulseAngle = 0xe434;
     data_ov000_020ca890 = 0;
     if ((data_02085abc & 2) != 0) {
         data_ov000_020ca878 = 1;
@@ -123,7 +123,7 @@ void UnkStruct_020a1d3c::func_ov054_0215e46c() {
         reg_GX_POWCNT |= 0x8000;
         data_0208b098[gCurrentSlot] &= ~1;
     }
-    ((UnkStruct_020bdc78 *) &mUnk_64)->InitSubScreen();
+    ((UnkStruct_020bdc78 *) &mSubScreen)->InitSubScreen();
     u16 v7 = 0;
     GXS_LoadBGPltt(&v7, 0, 2);
     data_ov000_020ca8b8 = (UnkStruct_020a0edc *) func_ov000_020a0b64(0x145, 0, 0, 0, 0, 0);
@@ -135,7 +135,7 @@ void UnkStruct_020a1d3c::func_ov054_0215e46c() {
     ClearFileTableLoadedFlags();
     data_02087700 = (u32) data_02087710;
     RestoreFramePaletteVramState();
-    mUnk_160.InitEmitterManagers(0);
+    mEmitterManagers.InitEmitterManagers(0);
     func_ov000_020a16f0();
     func_ov054_02166f68();
     LoadMainObjPalette(0xc0080787, 0, 0);
@@ -191,20 +191,20 @@ void UnkStruct_020a1d3c::func_ov054_0215e46c() {
     SetHandler(v13);
     func_ov000_020acce4(v13);
     func_ov010_020ce60c(gSlotEntries[gCurrentSlot]->mUnk_12);
-    u32 v15 = func_02020280();
+    u32 slotMask = func_02020280();
     BOOL v16 = 0;
     if ((u8) (data_0208b168[0]->mUnk_02 & 2) != 0) {
         v16 = 1;
     }
-    s32 v20;
+    s32 slotIndex;
     UnkStruct_020391f8 *v18 = NULL;
     SlotPlayer *v19 = NULL;
-    for (v20 = 0; v20 < 2; v20++) {
-        v19->SetSlotObject(v20);
-        if ((v15 & (1 << v20)) != 0) {
-            s32 v23 = func_0201e4a8(data_ov000_020ca8f4.mUnk_08[v20]);
-            CreateSlotObject(v20, GetSlotCharacter(v20), ((v16 & 0xf) << 16) | ((u8) v23 << 24),
-                             &data_ov000_020ca928[v20], v18);
+    for (slotIndex = 0; slotIndex < 2; slotIndex++) {
+        v19->SetSlotObject(slotIndex);
+        if ((slotMask & (1 << slotIndex)) != 0) {
+            s32 v23 = func_0201e4a8(data_ov000_020ca8f4.mUnk_08[slotIndex]);
+            CreateSlotObject(slotIndex, GetSlotCharacter(slotIndex), ((v16 & 0xf) << 16) | ((u8) v23 << 24),
+                             &data_ov000_020ca928[slotIndex], v18);
         }
     }
     data_ov000_020caa38 = (UnkStruct_020a0edc *) func_02013188(0x13c, this, 0, 0);
@@ -261,8 +261,8 @@ void UnkStruct_020a1d3c::func_ov054_0215e46c() {
     data_ov000_020ca8c8 = -1;
     func_02013188(0xa0, this, 0, 0);
     mUnk_6410 = data_02088bdc.mUnk_38;
-    mUnk_6418 = func_02012a20();
-    mUnk_641c = 0;
+    mDisplayedValue = func_02012a20();
+    mDecrementTimer = 0;
     data_02085a5c = 0;
     func_02005a60();
 }

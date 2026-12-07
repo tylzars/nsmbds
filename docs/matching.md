@@ -29,7 +29,7 @@
   (UnkStruct_0218ba40::InitDirectionCodes).
 - A flag tested twice and a shift used twice, the saved registers of the locals rotated -> a local for each, then the
   declarations: the one in the lowest saved register is declared last (UnkStruct_02188aac::func_v0).
-- Locals declared in the order of their registers (UnkStruct_0218efd4::func_ov116_0218d298).
+- Locals declared in the order of their registers (SinkingSurface::UpdateTargetsFromRiders).
 - Two values that swap r0 / r1 in the last part of a function where both locals are used a second time -> the local with
   the earlier first statement (`s32 e = 0;` at the top) takes the lower register (func_ov000_0209bddc).
 - A halved size whose register lies between those of two locals -> a local for it declared between them; the same size
@@ -148,7 +148,7 @@
   (func_0207eeb4).
 - An address of a local kept in a register for two byte reads (`add r2, sp, #20; ldrb [r2]; ldrb [r2, #1]`) -> read
   through a volatile pointer made with a cast (`volatile u8 *p = (u8 *) (void *) a;`)
-  (UnkStruct_0218efd4::func_ov116_0218d298).
+  (SinkingSurface::UpdateTargetsFromRiders).
 - A fixed memory address loaded into a saved register before a call and dereferenced only after it -> a variable placed
   at the address (`extern T data_x : ADDRESS;`) and a local `T *v = (T *) (u32) &data_x;`; a plain constant pointer
   is loaded again after the call (FSi_InitRom).
@@ -367,7 +367,7 @@
 - `adds r, acc, v` / `adc r, hi, v, asr #31` with the accumulated s64 first -> the sum so far in its own s64 local and
   the last term added in the next statement, or the last term read through `cond ? x : x` (getScaleData_).
 - A rounded product that replaces its factor -> assign it back to the factor, `b = MUL_FIXED12_ROUNDED(b, k);`, and
-  update the table element through a local, `s32 z = t[i]; z -= b; t[i] = z;` (func_ov000_020a1a1c).
+  update the table element through a local, `s32 z = t[i]; z -= b; t[i] = z;` (AdvanceCourseEndState).
 - Rounded products made in declaration order, before the sums that use them, not inside the sums -> assign each product
   to the variable that held its first factor (`s32 v8 = table[i]; v8 = MUL(v8, v7);`); a product in its own new variable
   moves to its first use. The same for the angle and the length when two objects are handled one after the other: one
@@ -469,7 +469,7 @@
 - A masked halfword index made apart from the unmasked one -> the mask written at each use, no local for it
   (LoadTileMapFiles).
 - `lsl #28; add asr #16` of a four-bit field, the product added to it in the wrong register -> `(s16) (field << 12)`
-  added to the product, the member its first factor (UnkStruct_0218a710::func_v0).
+  added to the product, the member its first factor (PendulumChain::func_v0).
 - `and #7; lsl #16; add .., lsr #4` -> a `u16` local scaled by 12, `u16 v = f() >> 16 & 7; x + (v << 12)`
   (UnkStruct_02148a5c::func_ov048_02148450).
 - `lsl #4; lsr #16` of a difference, the address sum of its store before the `sub` -> `(u16) ((a - b) >> 12)` in the
@@ -547,7 +547,7 @@
   (ApplyMaterialTextureIds).
 - Two addresses stepped by a loop in higher registers than a masked and shifted value made before it -> index both
   arrays with the counter and write the mask and the shift inside the loop, no pointer locals
-  (UnkStruct_020a1d3c::func_ov052_02152cbc).
+  (CourseScene::InitUpperFileIdSetup).
 - A loop reading an element and the next one through full offsets from `this`, no base pointer made before it -> one
   counter declared first and shared by the loops, the next element as `(array + 1)[i]` (UnkStruct_02188844::func_v0).
 - A loop over an array member with both `add r, p, #off` outside it and `[base, index]` inside -> a local pointer to the
@@ -640,8 +640,8 @@
   second compare -> `if (m == 0 && b) ... else if (m != 0) m--`, not a nested `if`
   (BossPackun::AdvanceChaseThenLeap).
 - One compare whose predicated stores and moves stand on both sides of a store of the compared value -> a single `if`
-  after that store, the value and the result changed inside it (UnkStruct_020a1d3c::func_ov054_0215e46c,
-  UnkStruct_020a1d3c::func_ov052_02152cbc).
+  after that store, the value and the result changed inside it (CourseScene::InitCourseSetup,
+  CourseScene::InitUpperFileIdSetup).
 - Late `return`s that branch to the end -> a nested `if (a && b) { ... }` (TileMapView::RefreshScaledScroll).
 - Failed tests that branch to one shared `return 0` at the end, where early returns give a conditional return at each
   test -> nest the tests (`if (a < 0) { ... return 1; }`) and put the single `return 0` last (TrySetPairOverlapAtX,
@@ -651,7 +651,7 @@
 - The end of the function written out in both arms -> a `return` at the end of the first arm
   (UnkStruct_020c2740::SetupFromPoints, UnkStruct_020c3ab0::func_ov129_020c4ea8).
 - The last block of a function, inside an `if`: an address sum stands before a store that comes out in front of it ->
-  the block ends with a `return` of its own (UnkStruct_020a1d3c::func_ov000_020a1d3c).
+  the block ends with a `return` of its own (CourseScene::AdvancePauseMenuState).
 - A last constant in r0 and the base of its store in r1 (`mov r0, #1; strb r0, [r1]`) -> the function returns that
   constant; check whether callers test the result, and a table of member functions that casts the entry names the return
   type (LoadModelsAndStart, UnkStruct_020e0590::func_ov008_020e05ec).
@@ -665,7 +665,7 @@
   FindTopContacts).
 - Zeros loaded on each failed part of a test, then `cmp r0, #0` (`ldreq r0, [sp]`, `movne r0, r4`) -> the test is an
   inline function with `return 0` for each part and `return 1` at the end (Unk020a70a0::func_ov000_020a70a0).
-- `x == 4 ? 1 : 0` tested `!= 0` keeps a zero in each stack slot (UnkStruct_0218efd4::func_ov116_0218d298).
+- `x == 4 ? 1 : 0` tested `!= 0` keeps a zero in each stack slot (SinkingSurface::UpdateTargetsFromRiders).
 - A 0/1 value in the other order -> `switch` with the default first, stored from an s32 (UnkStruct_02138bc8::func_v6,
   AdvancePowerModelChange).
 - A 0/1 value of a compare whose 0 arm is predicated first (`movle #0; movgt #1`), or a flag tested in several places

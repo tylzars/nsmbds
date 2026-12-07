@@ -194,8 +194,8 @@ _ZN14ColliderObjectD2Ev kind:function(arm,size=0x44) addr:0x020a11a8
 _ZN14ColliderObjectD0Ev kind:function(arm,size=0x4c) addr:0x020a11ec
 _ZN14ColliderObjectD1Ev kind:function(arm,size=0x44) addr:0x020a1238
 _ZN14ColliderObjectC2Ev kind:function(arm,size=0x60) addr:0x020a127c
-_ZN18UnkStruct_020a1d3cD1Ev kind:function(arm,size=0x94) addr:0x020a12dc weak
-_ZN18UnkStruct_020a1d3cD0Ev kind:function(arm,size=0x9c) addr:0x020a1370 weak
+_ZN11CourseSceneD1Ev kind:function(arm,size=0x94) addr:0x020a12dc weak
+_ZN11CourseSceneD0Ev kind:function(arm,size=0x9c) addr:0x020a1370 weak
 _Z19func_ov000_020a140cv kind:function(arm,size=0x64) addr:0x020a140c
 _Z19func_ov000_020a1470jj kind:function(arm,size=0xac) addr:0x020a1470
 _Z19func_ov000_020a151cPvii kind:function(arm,size=0x64) addr:0x020a151c
@@ -207,25 +207,25 @@ _Z28RestoreFramePaletteVramStatev kind:function(arm,size=0x28) addr:0x020a1730
 _Z31RunCallbacksAndSavePaletteStatev kind:function(arm,size=0xe4) addr:0x020a1758
 _Z19func_ov000_020a183cij kind:function(arm,size=0x60) addr:0x020a183c
 _Z19func_ov000_020a189cj kind:function(arm,size=0x180) addr:0x020a189c
-_ZN18UnkStruct_020a1d3c19func_ov000_020a1a1cEv kind:function(arm,size=0x320) addr:0x020a1a1c
-_ZN18UnkStruct_020a1d3c19func_ov000_020a1d3cEv kind:function(arm,size=0x870) addr:0x020a1d3c
-_ZN18UnkStruct_020a1d3c19func_ov000_020a25acEv kind:function(arm,size=0x678) addr:0x020a25ac
-_ZN18UnkStruct_020a1d3c19func_ov000_020a2c24Ev kind:function(arm,size=0x5c) addr:0x020a2c24
-_ZN18UnkStruct_020a1d3c16AdvanceOnExecuteEv kind:function(arm,size=0x68) addr:0x020a2c80
-_ZN18UnkStruct_020a1d3c19func_ov000_020a2ce8Ev kind:function(arm,size=0x160) addr:0x020a2ce8
-_ZN18UnkStruct_020a1d3c19func_ov000_020a2e48Ev kind:function(arm,size=0x4) addr:0x020a2e48
-_ZN18UnkStruct_020a1d3c10DrawObjectEv kind:function(arm,size=0x9c) addr:0x020a2e4c
-_ZN18UnkStruct_020a1d3c18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x020a2ee8
+_ZN11CourseScene21AdvanceCourseEndStateEv kind:function(arm,size=0x320) addr:0x020a1a1c
+_ZN11CourseScene21AdvancePauseMenuStateEv kind:function(arm,size=0x870) addr:0x020a1d3c
+_ZN11CourseScene18AdvanceActiveStateEv kind:function(arm,size=0x678) addr:0x020a25ac
+_ZN11CourseScene17AdvanceStartStateEv kind:function(arm,size=0x5c) addr:0x020a2c24
+_ZN11CourseScene16AdvanceOnExecuteEv kind:function(arm,size=0x68) addr:0x020a2c80
+_ZN11CourseScene13DrawPauseMenuEv kind:function(arm,size=0x160) addr:0x020a2ce8
+_ZN11CourseScene15NopStateHandlerEv kind:function(arm,size=0x4) addr:0x020a2e48
+_ZN11CourseScene10DrawObjectEv kind:function(arm,size=0x9c) addr:0x020a2e4c
+_ZN11CourseScene18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x020a2ee8
 _Z19func_ov000_020a2eecv kind:function(arm,size=0x4) addr:0x020a2eec
-_ZN18UnkStruct_020a1d3c7ReleaseEv kind:function(arm,size=0x204) addr:0x020a2ef0
-_ZN18UnkStruct_020a1d3c26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x20) addr:0x020a30f4
+_ZN11CourseScene7ReleaseEv kind:function(arm,size=0x204) addr:0x020a2ef0
+_ZN11CourseScene26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x20) addr:0x020a30f4
 _Z19func_ov000_020a3114v kind:function(arm,size=0x54) addr:0x020a3114
 _Z18InitMainScreenVramv kind:function(arm,size=0x1a8) addr:0x020a3168
-_ZN18UnkStruct_020a1d3c15TryInitOnCreateEv kind:function(arm,size=0x194) addr:0x020a3310
-_ZN18UnkStruct_020a1d3cC1Ev kind:function(arm,size=0xc4) addr:0x020a34a4
-_ZN18UnkStruct_020a1d3c19func_ov000_020a3568Ev kind:function(arm,size=0x1a8) addr:0x020a3568
-_ZN18UnkStruct_020a1d3c19func_ov000_020a3710Ev kind:function(arm,size=0x2fc) addr:0x020a3710
-_Z19func_ov000_020a3a0cv kind:function(arm,size=0x2c) addr:0x020a3a0c
+_ZN11CourseScene15TryInitOnCreateEv kind:function(arm,size=0x194) addr:0x020a3310
+_ZN11CourseSceneC1Ev kind:function(arm,size=0xc4) addr:0x020a34a4
+_ZN11CourseScene20RefreshCounterDigitsEv kind:function(arm,size=0x1a8) addr:0x020a3568
+_ZN11CourseScene12DrawCountersEv kind:function(arm,size=0x2fc) addr:0x020a3710
+_Z17CreateCourseScenev kind:function(arm,size=0x2c) addr:0x020a3a0c
 __arraydtor$4600 kind:function(arm,size=0x24) addr:0x020a3a38 local
 _ZN18UnkStruct_020a3a5cD1Ev kind:function(arm,size=0x2c) addr:0x020a3a5c weak
 _ZN18UnkStruct_020a3a5cD0Ev kind:function(arm,size=0x34) addr:0x020a3a88 weak
@@ -819,7 +819,7 @@ data_ov000_020c6d94 kind:data(any) addr:0x020c6d94
 data_ov000_020c6db4 kind:data(any) addr:0x020c6db4
 data_ov000_020c6ddc kind:data(any) addr:0x020c6ddc
 data_ov000_020c6e0c kind:data(any) addr:0x020c6e0c
-_ZTV18UnkStruct_020a1d3c kind:data(word[20]) addr:0x020c6e5c
+_ZTV11CourseScene kind:data(word[20]) addr:0x020c6e5c
 _ZTV18UnkStruct_020a3a5c kind:data(word[20]) addr:0x020c6eac
 data_ov000_020c6efc kind:data(any) addr:0x020c6efc
 @3395 kind:data(any) addr:0x020c6f18 local

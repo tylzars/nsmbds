@@ -139,8 +139,12 @@ def main():
                 if addr is None:
                     addr = next((t[target] for t in tables.values() if target in t), None)
                 ours[fn.name].append((r_offset, target if addr is None else addr | 1))
+        rng = unit_text_range(module, obj)
         for f in funcs:
             if f.name.startswith("_ZThn"):  # this-adjusting thunks: the original tail-branches
+                continue
+            # an inline copy whose kept ROM copy lies in another unit: the link drops this one
+            if rng and not rng[0] <= local[f.name] < rng[1]:
                 continue
             # scan the original over the ORIGINAL function's size, not ours
             size, thumb = sizes.get(f.name, (f.size, False))

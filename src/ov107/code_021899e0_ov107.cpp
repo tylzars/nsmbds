@@ -10,314 +10,315 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-Process *func_ov107_0218a710() {
-    return new UnkStruct_0218a710();
+Process *CreatePendulumChain() {
+    return new PendulumChain();
 }
 
-void UnkStruct_0218a710::ResetPointsAndLengths() {
-    mUnk_3f4.func_ov054_0216160c(4, 0x8000);
+void PendulumChain::ResetPointsAndLengths() {
+    mRopeDrawer.func_ov054_0216160c(4, 0x8000);
 }
 
-void UnkStruct_0218a710::SetPointOffset(UnkStruct_020030d8 *a, s32 b) {
-    mUnk_3f4.mUnk_238[b].mUnk_04 = a->mUnk_04;
-    mUnk_3f4.mUnk_238[b].mUnk_08 = a->mUnk_08;
+void PendulumChain::SetPointOffset(UnkStruct_020030d8 *a, s32 b) {
+    mRopeDrawer.mUnk_238[b].mUnk_04 = a->mUnk_04;
+    mRopeDrawer.mUnk_238[b].mUnk_08 = a->mUnk_08;
 }
 
-void UnkStruct_0218a710::SetSegmentLength(s32 a, s32 b) {
-    mUnk_3f4.mUnk_2a4[b] = a;
+void PendulumChain::SetSegmentLength(s32 a, s32 b) {
+    mRopeDrawer.mUnk_2a4[b] = a;
 }
 
-void UnkStruct_0218a710::DrawThroughPoints(UnkStruct_02039208 *a, s32 b) {
-    mUnk_3f4.FlushAndDraw(a, b);
+void PendulumChain::DrawThroughPoints(UnkStruct_02039208 *a, s32 b) {
+    mRopeDrawer.FlushAndDraw(a, b);
 }
 
-s32 UnkStruct_0218a710::TryInitOnCreate() {
+s32 PendulumChain::TryInitOnCreate() {
     if (!func_v13(0x40, data_0208b720)) {
         return FALSE;
     }
-    Unk0218a3b0A v1 = *(Unk0218a3b0A *) &mUnk_08;
+    Unk0218a3b0A spawnParams = *(Unk0218a3b0A *) &mUnk_08;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     mRotation.mUnk_08 = 0;
-    mUnk_780 = 0;
-    s32 v2 = (u8) v1.mUnk_00;
-    if (v2 > 4) {
-        v2 = 4;
+    mRiderCount = 0;
+    s32 lengthSteps = (u8) spawnParams.mExtraLengthCount;
+    if (lengthSteps > 4) {
+        lengthSteps = 4;
     }
-    s32 v3 = v2 + 4;
-    mUnk_720 = v3 << 16;
-    mUnk_724 = 0x20000;
-    mUnk_72c = (mUnk_720 - 0x20000) / 2;
-    mUnk_728 = mUnk_72c;
-    s32 v4 = v3 << 12;
-    mUnk_734 = v2 * 0xffe0 + 0x200;
-    mUnk_738 = FX_Div(0x400000, v4) >> 12;
-    mUnk_73a = FX_Div(-0x400000, v4) >> 12;
-    mUnk_73c = FX_Div(-0x200000, v4) >> 12;
-    s32 v5;
-    for (v5 = 0; v5 < 32; v5++) {
-        mUnk_740[v5] = 0;
+    s32 lengthUnits = lengthSteps + 4;
+    mTotalLength = lengthUnits << 16;
+    mFirstLength = 0x20000;
+    mThirdLength = (mTotalLength - 0x20000) / 2;
+    mSecondLength = mThirdLength;
+    s32 lengthFixed = lengthUnits << 12;
+    mPhasePerCall = lengthSteps * 0xffe0 + 0x200;
+    mPushGain = FX_Div(0x400000, lengthFixed) >> 12;
+    mOpposedPushGain = FX_Div(-0x400000, lengthFixed) >> 12;
+    mDecayGain = FX_Div(-0x200000, lengthFixed) >> 12;
+    s32 historyIndex;
+    for (historyIndex = 0; historyIndex < 32; historyIndex++) {
+        mAngleHistory[historyIndex] = 0;
     }
-    mUnk_781 = 0;
-    mUnk_782 = 0;
-    mUnk_783 = 0;
-    if ((u8) v1.mUnk_18 != 0) {
-        mUnk_783 = 1;
+    mHistoryIndex = 0;
+    mPastPositivePeak = 0;
+    mRiderDriven = 0;
+    if ((u8) spawnParams.mRiderDriven != 0) {
+        mRiderDriven = 1;
     }
-    if (mUnk_783 == 0) {
-        mUnk_736 = v1.mUnk_04 << 10;
-        mUnk_73e = mUnk_734 * data_02088bd8 + (s16) (v1.mUnk_08 << 12);
-        func_ov107_02189d54();
-        for (v5 = 0; v5 < 32; v5++) {
-            mUnk_740[v5] = mRotation.mUnk_08;
+    if (mRiderDriven == 0) {
+        mAmplitude = spawnParams.mStartAmplitude << 10;
+        mPhase = mPhasePerCall * data_02088bd8 + (s16) (spawnParams.mPhaseOffset << 12);
+        RefreshAngle();
+        for (historyIndex = 0; historyIndex < 32; historyIndex++) {
+            mAngleHistory[historyIndex] = mRotation.mUnk_08;
         }
     }
     u8 v6 = 1;
-    if (mUnk_783 == 0) {
-        if ((((s32) (v1.mUnk_04 << 26)) >> 16) == 0) {
+    if (mRiderDriven == 0) {
+        if ((((s32) (spawnParams.mStartAmplitude << 26)) >> 16) == 0) {
             v6 = 0;
         }
     }
-    mUnk_6b4.func_02019fb0(this, mUnk_724, mUnk_728, mUnk_72c, 0, 0, 0, 0, NULL, 1, v6);
-    mUnk_6b4.AddToList();
+    mSegmentChain.func_02019fb0(this, mFirstLength, mSecondLength, mThirdLength, 0, 0, 0, 0, NULL, 1, v6);
+    mSegmentChain.AddToList();
     mUnk_730 = 0;
-    UnkStruct_020030d8 v7;
+    UnkStruct_020030d8 pointOffset;
     ResetPointsAndLengths();
-    s32 v8;
-    for (v8 = 0; v8 < 3; v8++) {
-        v7 = ComputePairDifference(&mUnk_6b4.mUnk_28[v8 + 1], &mUnk_6b4.mUnk_28[0].mUnk_04);
-        SetPointOffset(&v7, v8 + 1);
-        SetSegmentLength(mUnk_6b4.mLengths[v8], v8);
+    s32 segmentIndex;
+    for (segmentIndex = 0; segmentIndex < 3; segmentIndex++) {
+        pointOffset =
+            ComputePairDifference(&mSegmentChain.mUnk_28[segmentIndex + 1], &mSegmentChain.mUnk_28[0].mUnk_04);
+        SetPointOffset(&pointOffset, segmentIndex + 1);
+        SetSegmentLength(mSegmentChain.mLengths[segmentIndex], segmentIndex);
     }
     mPendingReactions = 1;
     return TRUE;
 }
 
-s32 UnkStruct_0218a710::TryCreateModelsOrLocateTex() {
-    return mUnk_3f4.TryLocateTextureById(0x5c2);
+s32 PendulumChain::TryCreateModelsOrLocateTex() {
+    return mRopeDrawer.TryLocateTextureById(0x5c2);
 }
 
-s32 UnkStruct_0218a710::Release() {
-    mUnk_6b4.RemoveFromList();
+s32 PendulumChain::Release() {
+    mSegmentChain.RemoveFromList();
     return TRUE;
 }
 
-void UnkStruct_0218a710::NotifyEndRequested() {}
+void PendulumChain::NotifyEndRequested() {}
 
-s32 UnkStruct_0218a710::DrawObject() {
-    UnkStruct_02039208 v1(mPos);
-    UnkStruct_020391f8 v2 = mRotation;
-    func_ov000_020a04c0(&v1, &v2, 1);
-    DrawThroughPoints(&v1, 4);
+s32 PendulumChain::DrawObject() {
+    UnkStruct_02039208 drawPos(mPos);
+    UnkStruct_020391f8 drawRotation = mRotation;
+    func_ov000_020a04c0(&drawPos, &drawRotation, 1);
+    DrawThroughPoints(&drawPos, 4);
     return TRUE;
 }
 
-BOOL UnkStruct_0218a710::AdvanceNormalState() {
-    if (mUnk_6b4.mUnk_10 == NULL) {
+BOOL PendulumChain::AdvanceNormalState() {
+    if (mSegmentChain.mUnk_10 == NULL) {
         if (RequestEndIfOutOfBounds(0)) {
             return TRUE;
         }
     }
-    mUnk_780 = (this->*data_ov107_0218a9a0[mUnk_783])();
-    mUnk_740[mUnk_781] = mRotation.mUnk_08;
-    mUnk_781++;
-    mUnk_781 &= 0x1f;
-    mUnk_6b4.mUnk_1e = mUnk_73e;
-    mUnk_6b4.SetAngles(mRotation.mUnk_08, mUnk_740[(mUnk_781 - 12) & 0x1f], mUnk_740[(mUnk_781 - 24) & 0x1f]);
-    mUnk_6b4.func_02019e18();
-    BOOL v1 = FALSE;
-    s32 v2 = mUnk_73e;
-    if (v2 > 0) {
-        if (mUnk_782 == 0) {
-            if (v2 >= 0x4000) {
-                v1 = TRUE;
-                mUnk_782 = v1;
+    mRiderCount = (this->*data_ov107_0218a9a0[mRiderDriven])();
+    mAngleHistory[mHistoryIndex] = mRotation.mUnk_08;
+    mHistoryIndex++;
+    mHistoryIndex &= 0x1f;
+    mSegmentChain.mUnk_1e = mPhase;
+    mSegmentChain.SetAngles(mRotation.mUnk_08, mAngleHistory[(mHistoryIndex - 12) & 0x1f],
+                            mAngleHistory[(mHistoryIndex - 24) & 0x1f]);
+    mSegmentChain.func_02019e18();
+    BOOL peakReached = FALSE;
+    s32 phase = mPhase;
+    if (phase > 0) {
+        if (mPastPositivePeak == 0) {
+            if (phase >= 0x4000) {
+                peakReached = TRUE;
+                mPastPositivePeak = peakReached;
             }
         }
-    } else if (mUnk_782 != 0) {
-        if (v2 >= -0x4000) {
-            mUnk_782 = v1;
-            v1 = TRUE;
+    } else if (mPastPositivePeak != 0) {
+        if (phase >= -0x4000) {
+            mPastPositivePeak = peakReached;
+            peakReached = TRUE;
         }
     }
-    UnkStruct_020030d8 v3;
-    s32 v4;
-    for (v4 = 0; v4 < 3; v4++) {
-        v3 = ComputePairDifference(&mUnk_6b4.mUnk_28[v4 + 1], &mUnk_6b4.mUnk_28[0].mUnk_04);
-        SetPointOffset(&v3, v4 + 1);
-        SetSegmentLength(mUnk_6b4.mLengths[v4], v4);
+    UnkStruct_020030d8 pointOffset;
+    s32 segmentIndex;
+    for (segmentIndex = 0; segmentIndex < 3; segmentIndex++) {
+        pointOffset =
+            ComputePairDifference(&mSegmentChain.mUnk_28[segmentIndex + 1], &mSegmentChain.mUnk_28[0].mUnk_04);
+        SetPointOffset(&pointOffset, segmentIndex + 1);
+        SetSegmentLength(mSegmentChain.mLengths[segmentIndex], segmentIndex);
     }
-    if (v1) {
-        s32 v6 = mUnk_736;
-        if (v6 < 0x800) {
-            v6 = 0x800;
+    if (peakReached) {
+        s32 soundAmplitude = mAmplitude;
+        if (soundAmplitude < 0x800) {
+            soundAmplitude = 0x800;
         }
-        if (v6 > 0x2800) {
-            v6 = 0x2800;
+        if (soundAmplitude > 0x2800) {
+            soundAmplitude = 0x2800;
         }
-        s16 v7 = v6 - 0x800;
-        s16 v8 = (v7 << 7) / 0x2000;
-        if (v8 > 127) {
-            v8 = 127;
+        s16 excessAmplitude = soundAmplitude - 0x800;
+        s16 volume = (excessAmplitude << 7) / 0x2000;
+        if (volume > 127) {
+            volume = 127;
         }
-        if (v8 > 0) {
-            UnkStruct_02039208 v9;
-            v9.x = mUnk_6b4.mUnk_28[1].mUnk_04;
-            v9.y = mUnk_6b4.mUnk_28[1].mUnk_08;
-            v9.z = 0;
-            StartSoundIdWithVolume(3, &v9, (u8) v8);
+        if (volume > 0) {
+            UnkStruct_02039208 soundPos;
+            soundPos.x = mSegmentChain.mUnk_28[1].mUnk_04;
+            soundPos.y = mSegmentChain.mUnk_28[1].mUnk_08;
+            soundPos.z = 0;
+            StartSoundIdWithVolume(3, &soundPos, (u8) volume);
         }
     }
     return TRUE;
 }
 
-s32 UnkStruct_0218a710::func_ov107_02189fe4() {
-    UnkStruct_0201a544 *v1 = mUnk_6b4.mUnk_10;
-    s32 v2 = 0;
-    s32 v3 = 0;
-    if (v1 != NULL) {
-        for (; v1 != NULL; v1 = v1->mUnk_04) {
-            if ((u32) v1->mUnk_00->mOwnerSlot < 2) {
-                v3++;
-                if (v1->mUnk_10 > v2) {
-                    v2 = v1->mUnk_10;
+s32 PendulumChain::AdvanceFixedAmplitude() {
+    UnkStruct_0201a544 *riderPtr = mSegmentChain.mUnk_10;
+    s32 deepestRider = 0;
+    s32 riderCount = 0;
+    if (riderPtr != NULL) {
+        for (; riderPtr != NULL; riderPtr = riderPtr->mUnk_04) {
+            if ((u32) riderPtr->mUnk_00->mOwnerSlot < 2) {
+                riderCount++;
+                if (riderPtr->mUnk_10 > deepestRider) {
+                    deepestRider = riderPtr->mUnk_10;
                 }
             }
         }
     }
-    func_ov107_02189c28(v2);
-    mUnk_73e += mUnk_734;
-    func_ov107_02189d54();
-    return v3;
+    UpdateSegmentLengths(deepestRider);
+    mPhase += mPhasePerCall;
+    RefreshAngle();
+    return riderCount;
 }
 
-void UnkStruct_0218a710::func_ov107_02189ea0() {
-    s32 v1 = mRotation.mUnk_08;
-    s32 v2 = MUL_FIXED12_ROUNDED(MUL_FIXED12_ROUNDED(mUnk_6b4.mUnk_18, data_02080304[((u16) v1 >> 4) * 2 + 1]), 0x500);
-    s32 v3;
-    u32 a;
-    v3 = 0x2000;
-    v3 -= mUnk_736;
-    if (v3 < 0) {
+void PendulumChain::RefreshAmplitudeFromRider() {
+    s32 angle = mRotation.mUnk_08;
+    s32 impulse = MUL_FIXED12_ROUNDED(
+        MUL_FIXED12_ROUNDED(mSegmentChain.mUnk_18, data_02080304[((u16) angle >> 4) * 2 + 1]), 0x500);
+    s32 remainingRange = 0x2000;
+    remainingRange -= mAmplitude;
+    if (remainingRange < 0) {
         return;
     }
-    s32 v4 = MUL_FIXED12_ROUNDED(v2, v3);
-    if (v1 < 0) {
-        v4 >>= 1;
-        if (v4 < 0) {
-            a = -v1;
-            mUnk_736 = a - v4;
-            mUnk_73e = ComputeAngleFromSineRatio(v1, mUnk_736);
-            mUnk_73e = 0x8000 - mUnk_73e;
+    s32 scaledImpulse = MUL_FIXED12_ROUNDED(impulse, remainingRange);
+    if (angle < 0) {
+        scaledImpulse >>= 1;
+        if (scaledImpulse < 0) {
+            u32 negatedAngle = -angle;
+            mAmplitude = negatedAngle - scaledImpulse;
+            mPhase = ComputeAngleFromSineRatio(angle, mAmplitude);
+            mPhase = 0x8000 - mPhase;
         } else {
-            mUnk_736 = (s32) (-v1) + v4;
-            mUnk_73e = ComputeAngleFromSineRatio(v1, mUnk_736);
+            mAmplitude = (s32) (-angle) + scaledImpulse;
+            mPhase = ComputeAngleFromSineRatio(angle, mAmplitude);
         }
     } else {
-        s32 v5 = v4 >> 1;
-        if (v5 < 0) {
-            mUnk_736 = v1 - v5;
-            mUnk_73e = ComputeAngleFromSineRatio(v1, mUnk_736);
-            mUnk_73e = 0x8000 - mUnk_73e;
+        s32 halfImpulse = scaledImpulse >> 1;
+        if (halfImpulse < 0) {
+            mAmplitude = angle - halfImpulse;
+            mPhase = ComputeAngleFromSineRatio(angle, mAmplitude);
+            mPhase = 0x8000 - mPhase;
         } else {
-            mUnk_736 = v1 + v5;
-            mUnk_73e = ComputeAngleFromSineRatio(v1, mUnk_736);
+            mAmplitude = angle + halfImpulse;
+            mPhase = ComputeAngleFromSineRatio(angle, mAmplitude);
         }
     }
 }
 
-s32 UnkStruct_0218a710::func_ov107_02189d84() {
-    s32 v3;
-    s32 v4;
-    u16 v6;
-    s32 v2;
-    s16 v7;
-    s16 v8;
-    s8 v5;
-    v2 = 0;
-    v3 = 0;
-    v4 = 0;
-    UnkStruct_0201a544 *v1 = mUnk_6b4.mUnk_10;
-    if (v1 != NULL) {
-        for (; v1 != NULL; v1 = v1->mUnk_04) {
-            v5 = v1->mUnk_00->mOwnerSlot;
-            if ((u32) v5 < 2) {
-                if (v1->mUnk_10 > v2) {
-                    v2 = v1->mUnk_10;
+s32 PendulumChain::AdvanceRiderDriven() {
+    s32 direction;
+    s32 riderCount;
+    u16 buttonBits;
+    s32 deepestRider;
+    s16 phaseStep;
+    s16 extraStep;
+    s8 ownerSlot;
+    deepestRider = 0;
+    direction = 0;
+    riderCount = 0;
+    UnkStruct_0201a544 *riderPtr = mSegmentChain.mUnk_10;
+    if (riderPtr != NULL) {
+        for (; riderPtr != NULL; riderPtr = riderPtr->mUnk_04) {
+            ownerSlot = riderPtr->mUnk_00->mOwnerSlot;
+            if ((u32) ownerSlot < 2) {
+                if (riderPtr->mUnk_10 > deepestRider) {
+                    deepestRider = riderPtr->mUnk_10;
                 }
-                v6 = data_02087660[v5];
-                if (v6 & 0x20) {
-                    v3--;
-                } else if (v6 & 0x10) {
-                    v3++;
+                buttonBits = data_02087660[ownerSlot];
+                if (buttonBits & 0x20) {
+                    direction--;
+                } else if (buttonBits & 0x10) {
+                    direction++;
                 }
-                v4++;
+                riderCount++;
             }
         }
     }
-    func_ov107_02189c28(v2);
-    if (v4 != 0 && mUnk_780 == 0) {
-        func_ov107_02189ea0();
+    UpdateSegmentLengths(deepestRider);
+    if (riderCount != 0 && mRiderCount == 0) {
+        RefreshAmplitudeFromRider();
     }
-    v7 = mUnk_734;
-    mUnk_73e += v7;
-    func_ov107_02189cc8(v3);
-    if (mUnk_736 < 0x400) {
-        mUnk_736 = 0x400;
-        if (v3 != 0) {
-            v8 = v7 + (v7 >> 1);
-            mUnk_73e += v8;
+    phaseStep = mPhasePerCall;
+    mPhase += phaseStep;
+    UpdateAmplitude(direction);
+    if (mAmplitude < 0x400) {
+        mAmplitude = 0x400;
+        if (direction != 0) {
+            extraStep = phaseStep + (phaseStep >> 1);
+            mPhase += extraStep;
         }
-    } else if (mUnk_736 > 0x3c00) {
-        mUnk_736 = 0x3c00;
+    } else if (mAmplitude > 0x3c00) {
+        mAmplitude = 0x3c00;
     }
-    func_ov107_02189d54();
-    return v4;
+    RefreshAngle();
+    return riderCount;
 }
 
-void UnkStruct_0218a710::func_ov107_02189d54() {
-    u32 v1 = data_02080304[((u16) mUnk_73e >> 4) * 2];
-    s32 v2 = v1 * mUnk_736;
-    mRotation.mUnk_08 = v2 >> 12;
+void PendulumChain::RefreshAngle() {
+    u32 sineValue = data_02080304[((u16) mPhase >> 4) * 2];
+    s32 scaledValue = sineValue * mAmplitude;
+    mRotation.mUnk_08 = scaledValue >> 12;
 }
 
-void UnkStruct_0218a710::func_ov107_02189cc8(s32 a) {
-    s32 v1 = mUnk_73e;
-    s32 v2 = 0x1000 - data_02080304[((v1 & 0x7fff) >> 4) * 2];
-    s32 v3;
-    if (a != 0) {
-        if ((((s16) (v1 + 0x4000)) ^ a) < 0) {
-            v3 = (v2 * mUnk_73a) >> 12;
+void PendulumChain::UpdateAmplitude(s32 direction) {
+    s32 phase = mPhase;
+    s32 sineGap = 0x1000 - data_02080304[((phase & 0x7fff) >> 4) * 2];
+    s32 change;
+    if (direction != 0) {
+        if ((((s16) (phase + 0x4000)) ^ direction) < 0) {
+            change = (sineGap * mOpposedPushGain) >> 12;
         } else {
-            v3 = (v2 * mUnk_738) >> 12;
+            change = (sineGap * mPushGain) >> 12;
         }
     } else {
-        v3 = (v2 * mUnk_73c) >> 12;
+        change = (sineGap * mDecayGain) >> 12;
     }
-    mUnk_736 += v3;
+    mAmplitude += change;
 }
 
-void UnkStruct_0218a710::func_ov107_02189c28(s32 a) {
-    s32 v1 = a + 0x4000;
-    if (v1 > mUnk_720) {
-        v1 = mUnk_720;
+void PendulumChain::UpdateSegmentLengths(s32 deepestRider) {
+    s32 targetLength = deepestRider + 0x4000;
+    if (targetLength > mTotalLength) {
+        targetLength = mTotalLength;
     }
-    if (v1 < 0x20000) {
-        v1 = 0x20000;
+    if (targetLength < 0x20000) {
+        targetLength = 0x20000;
     }
-    ApproachTargetValueByFraction(&mUnk_724, v1, 0x100, 0x8000, 16);
-    mUnk_728 = (mUnk_720 - mUnk_724) / 2;
-    mUnk_72c = mUnk_720 - mUnk_724 - mUnk_728;
-    mUnk_6b4.WriteLengths(mUnk_724, mUnk_728, mUnk_72c, NULL);
+    ApproachTargetValueByFraction(&mFirstLength, targetLength, 0x100, 0x8000, 16);
+    mSecondLength = (mTotalLength - mFirstLength) / 2;
+    mThirdLength = mTotalLength - mFirstLength - mSecondLength;
+    mSegmentChain.WriteLengths(mFirstLength, mSecondLength, mThirdLength, NULL);
 }
 
-BOOL func_ov107_02189c08() {
+BOOL LoadPendulumChainRopeNsbtx() {
     func_ov054_02160ca8(0x5c2);
     return TRUE;
 }
 
-Unk0204c9a4W data_ov107_0218a870 = {{func_ov107_0218a710, 0xc4, 0xf2}, func_ov107_02189c08};
+Unk0204c9a4W data_ov107_0218a870 = {{CreatePendulumChain, 0xc4, 0xf2}, LoadPendulumChainRopeNsbtx};
 
-Unk021899e0Fn data_ov107_0218a9a0[2] = {&UnkStruct_0218a710::func_ov107_02189fe4,
-                                        &UnkStruct_0218a710::func_ov107_02189d84};
+Unk021899e0Fn data_ov107_0218a9a0[2] = {&PendulumChain::AdvanceFixedAmplitude, &PendulumChain::AdvanceRiderDriven};

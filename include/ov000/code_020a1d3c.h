@@ -11,52 +11,52 @@
 
 class UnkStruct_02039208;
 
-class UnkStruct_020a1d3c : public UnkStruct_020137b8 {
+class CourseScene : public UnkStruct_020137b8 {
 public:
-    UnkStruct_020a1d3c();
-    virtual ~UnkStruct_020a1d3c();
+    CourseScene();
+    virtual ~CourseScene();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
     virtual s32 TryCreateModelsOrLocateTex();
-    void func_ov000_020a1a1c();
-    void func_ov000_020a1d3c();
-    void func_ov000_020a25ac();
-    void func_ov000_020a2c24();
-    void func_ov000_020a2ce8();
-    void func_ov000_020a2e48();
-    void func_ov000_020a3568();
-    void func_ov000_020a3710();
-    void func_ov052_02152cbc();
-    void func_ov054_0215e46c();
+    void AdvanceCourseEndState();
+    void AdvancePauseMenuState();
+    void AdvanceActiveState();
+    void AdvanceStartState();
+    void DrawPauseMenu();
+    void NopStateHandler();
+    void RefreshCounterDigits();
+    void DrawCounters();
+    void InitUpperFileIdSetup();
+    void InitCourseSetup();
 
-    /* 0x0064 */ UnkStruct_020bdcc8 mUnk_64;
-    /* 0x0160 */ UnkStruct_02023180 mUnk_160;
+    /* 0x0064 */ UnkStruct_020bdcc8 mSubScreen;
+    /* 0x0160 */ UnkStruct_02023180 mEmitterManagers;
     /* 0x0954 */ FrameCycles mUnk_954;
     /* 0x0958 */ ProjectilePool mUnk_958;
     /* 0x121c */ TransientPool mUnk_121c;
     /* 0x4cc4 */ ModelProjectilePool mUnk_4cc4;
     /* 0x6360 */ UnkStruct_02019948 mUnk_6360;
-    /* 0x63f0 */ UnkStruct_020391e8 mUnk_63f0;
-    /* 0x63fc */ s32 mUnk_63fc;
-    /* 0x6400 */ s32 mUnk_6400;
+    /* 0x63f0 */ UnkStruct_020391e8 mPulseScale;
+    /* 0x63fc */ s32 mState;
+    /* 0x6400 */ s32 mStep;
     /* 0x6404 */ u8 pad_6404[0x640c - 0x6404];
-    /* 0x640c */ s32 mUnk_640c;
+    /* 0x640c */ s32 mWorkAreaReady;
     /* 0x6410 */ s32 mUnk_6410;
-    /* 0x6414 */ s32 mUnk_6414;
-    /* 0x6418 */ s32 mUnk_6418;
-    /* 0x641c */ s32 mUnk_641c;
-    /* 0x6420 */ s32 mUnk_6420;
-    /* 0x6424 */ u16 mUnk_6424;
+    /* 0x6414 */ s32 mCounterOffset;
+    /* 0x6418 */ s32 mDisplayedValue;
+    /* 0x641c */ s32 mDecrementTimer;
+    /* 0x6420 */ s32 mMenuScale;
+    /* 0x6424 */ u16 mPulseAngle;
     /* 0x6426 */ u8 pad_6426;
-    /* 0x6427 */ u8 mUnk_6427;
-    /* 0x6428 */ u8 mUnk_6428;
-    /* 0x6429 */ u8 mUnk_6429;
-    /* 0x642a */ u8 mUnk_642a[2];
-    /* 0x642c */ u8 mUnk_642c;
-    /* 0x642d */ u8 mUnk_642d;
+    /* 0x6427 */ u8 mMenuInputEnabled;
+    /* 0x6428 */ u8 mMenuSlot;
+    /* 0x6429 */ u8 mMenuRequested;
+    /* 0x642a */ u8 mInputClearPending[2];
+    /* 0x642c */ u8 mExitRequested;
+    /* 0x642d */ u8 mCloseRequested;
     /* 0x642e */ u8 pad_642e[2];
 };
 
