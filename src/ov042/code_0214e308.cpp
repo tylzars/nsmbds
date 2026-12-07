@@ -25,164 +25,164 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline5() {
-    return &UnkStruct_021526e0::AdvanceUpsideDownUntilRecovered;
+static inline Unk021526e0Fn GetUpsideDownUntilRecoveredFunc() {
+    return &Togezo::AdvanceUpsideDownUntilRecovered;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline26() {
-    return &UnkStruct_021526e0::AdvanceRotatePitchDown;
+    return &Togezo::AdvanceRotatePitchDown;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline9() {
-    return &UnkStruct_021526e0::AdvanceUpsideDownUntilRecovered;
+    return &Togezo::AdvanceUpsideDownUntilRecovered;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline28() {
-    return &UnkStruct_021526e0::AdvanceFlipFacingAndRotateYaw;
+    return &Togezo::AdvanceFlipFacingAndRotateYaw;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline4() {
-    return &UnkStruct_021526e0::AdvanceUntilNotCarried;
+static inline Unk021526e0Fn GetUntilNotCarriedFunc() {
+    return &Togezo::AdvanceUntilNotCarried;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline6() {
-    return &UnkStruct_021526e0::AdvanceUntilNotCarried;
+    return &Togezo::AdvanceUntilNotCarried;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline30() {
-    return &UnkStruct_021526e0::AdvanceMoveUntilWallOrTile;
+    return &Togezo::AdvanceMoveUntilWallOrTile;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline2() {
-    return &UnkStruct_021526e0::func_ov042_0215061c;
+static inline Unk021526e0Fn GetMoveAlongCeilingFunc() {
+    return &Togezo::AdvanceMoveAlongCeiling;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline1() {
-    return &UnkStruct_021526e0::AdvanceRotatePitchDown;
+static inline Unk021526e0Fn GetRotatePitchDownFunc() {
+    return &Togezo::AdvanceRotatePitchDown;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline3() {
-    return &UnkStruct_021526e0::AdvanceMoveUntilWallOrTile;
+static inline Unk021526e0Fn GetMoveUntilWallOrTileFunc() {
+    return &Togezo::AdvanceMoveUntilWallOrTile;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline40() {
-    return &UnkStruct_021526e0::AdvanceUpsideDownUntilRecovered;
+    return &Togezo::AdvanceUpsideDownUntilRecovered;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline39() {
-    return &UnkStruct_021526e0::AdvanceUpsideDownUntilRecovered;
+    return &Togezo::AdvanceUpsideDownUntilRecovered;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline38() {
-    return &UnkStruct_021526e0::func_ov042_02150f18;
+    return &Togezo::AdvanceRollAndReflect;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline37() {
-    return &UnkStruct_021526e0::AdvanceFlipFacingAndRotateYaw;
+    return &Togezo::AdvanceFlipFacingAndRotateYaw;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline36() {
-    return &UnkStruct_021526e0::AdvanceRotatePitchUp;
+    return &Togezo::AdvanceRotatePitchUp;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline35() {
-    return &UnkStruct_021526e0::AdvanceFlipFacingAndRotateYaw;
+    return &Togezo::AdvanceFlipFacingAndRotateYaw;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline34() {
-    return &UnkStruct_021526e0::AdvanceRotatePitchUp;
+    return &Togezo::AdvanceRotatePitchUp;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline33() {
-    return &UnkStruct_021526e0::AdvanceFlipFacingAndRotateYaw;
+    return &Togezo::AdvanceFlipFacingAndRotateYaw;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline32() {
-    return &UnkStruct_021526e0::AdvanceRotatePitchDown;
+    return &Togezo::AdvanceRotatePitchDown;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline31() {
-    return &UnkStruct_021526e0::AdvanceFlipFacingAndRotateYaw;
+    return &Togezo::AdvanceFlipFacingAndRotateYaw;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline10() {
-    return &UnkStruct_021526e0::AdvanceMoveUntilWallOrTile;
+    return &Togezo::AdvanceMoveUntilWallOrTile;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline29() {
-    return &UnkStruct_021526e0::AdvanceRotatePitchDown;
+    return &Togezo::AdvanceRotatePitchDown;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline7() {
-    return &UnkStruct_021526e0::AdvanceRotatePitchDown;
+    return &Togezo::AdvanceRotatePitchDown;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline27() {
-    return &UnkStruct_021526e0::AdvanceRotatePitchDown;
+    return &Togezo::AdvanceRotatePitchDown;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline8() {
-    return &UnkStruct_021526e0::AdvanceUpsideDownUntilRecovered;
+    return &Togezo::AdvanceUpsideDownUntilRecovered;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline22() {
-    return &UnkStruct_021526e0::AdvanceUpsideDownUntilRecovered;
+    return &Togezo::AdvanceUpsideDownUntilRecovered;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline23() {
-    return &UnkStruct_021526e0::AdvanceMoveUntilWallOrTile;
+    return &Togezo::AdvanceMoveUntilWallOrTile;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline24() {
-    return &UnkStruct_021526e0::AdvanceFlipFacingAndRotateYaw;
+    return &Togezo::AdvanceFlipFacingAndRotateYaw;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline25() {
-    return &UnkStruct_021526e0::AdvanceMoveUntilWallOrTile;
+    return &Togezo::AdvanceMoveUntilWallOrTile;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline21() {
-    return &UnkStruct_021526e0::func_ov042_0215061c;
+    return &Togezo::AdvanceMoveAlongCeiling;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline20() {
-    return &UnkStruct_021526e0::AdvanceUpsideDownUntilRecovered;
+    return &Togezo::AdvanceUpsideDownUntilRecovered;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline19() {
-    return &UnkStruct_021526e0::AdvanceFlipFacingAndRotateYaw;
+static inline Unk021526e0Fn GetFlipFacingAndRotateYawFunc() {
+    return &Togezo::AdvanceFlipFacingAndRotateYaw;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline18() {
-    return &UnkStruct_021526e0::AdvanceUpsideDownUntilRecovered;
+    return &Togezo::AdvanceUpsideDownUntilRecovered;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline17() {
-    return &UnkStruct_021526e0::AdvanceMoveUntilWallOrTile;
+    return &Togezo::AdvanceMoveUntilWallOrTile;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline16() {
-    return &UnkStruct_021526e0::AdvanceRotatePitchDown;
+    return &Togezo::AdvanceRotatePitchDown;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline15() {
-    return &UnkStruct_021526e0::AdvanceRotatePitchUp;
+static inline Unk021526e0Fn GetRotatePitchUpFunc() {
+    return &Togezo::AdvanceRotatePitchUp;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline14() {
-    return &UnkStruct_021526e0::func_ov042_0215061c;
+    return &Togezo::AdvanceMoveAlongCeiling;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline13() {
-    return &UnkStruct_021526e0::AdvanceRotatePitchDown;
+    return &Togezo::AdvanceRotatePitchDown;
 }
 
 static inline Unk021526e0Fn func_ov042_0214e308_inline12() {
-    return &UnkStruct_021526e0::AdvanceMoveUntilWallOrTile;
+    return &Togezo::AdvanceMoveUntilWallOrTile;
 }
 
-static inline Unk021526e0Fn func_ov042_0214e308_inline11() {
-    return &UnkStruct_021526e0::func_ov042_02150f18;
+static inline Unk021526e0Fn GetRollAndReflectFunc() {
+    return &Togezo::AdvanceRollAndReflect;
 }
 
 const s16 gSlideVelocityXByFacing[2] = {0x1800, -0x1800};
@@ -194,24 +194,24 @@ const s16 gVelocityXByParamBitAndFacing[2][2] = {{0x800, -0x800}, {0x1110, -0x11
 const s32 gReflectFactorByParamBit[2] = {0x800, 0xc00};
 const s32 gMinReflectSpeedByParamBit[2] = {0x300, 0x1c00};
 const s16 gYawPerCallByParamBitAndFacing[2][2] = {{0x400, -0x400}, {0x800, -0x800}};
-const Unk02151abc data_ov042_02151abc = {0, 0x6000, 0x6000};
-const Unk02151ac8 data_ov042_02151ac8 = {0, 0, 0xc000};
-const Unk02151ad4 data_ov042_02151ad4 = {0, 0, 0};
-const Unk02151ae0 data_ov042_02151ae0 = {0, 0x6000, 0x6000};
-const Unk02151aa4 data_ov042_02151aa4 = {0, 0, 0xc000};
-const Unk02151ab0 data_ov042_02151ab0 = {0, 0, 0};
-const TileBoundsRecord data_ov042_02151aec = {1, -0x3000, 0x2000, {0}};
+const Unk02151abc gTogezoSideBounds = {0, 0x6000, 0x6000};
+const Unk02151ac8 gPaipoUndersideBounds = {0, 0, 0xc000};
+const Unk02151ad4 gPaipoTopBounds = {0, 0, 0};
+const Unk02151ae0 gPaipoSideBounds = {0, 0x6000, 0x6000};
+const Unk02151aa4 gTogezoUndersideBounds = {0, 0, 0xc000};
+const Unk02151ab0 gTogezoTopBounds = {0, 0, 0};
+const TileBoundsRecord gCeilingSlideTopBounds = {1, -0x3000, 0x2000, {0}};
 const ColliderParams gColliderParams = {0, 0x6000, 0x8000, 0x6000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
 
-ProcessKindRecord data_ov042_021526c0 = {{func_ov042_02151798, 0x28, 0x36}, LoadTogezoPaipoAndShellFiles};
-ProcessKindRecord data_ov042_021526cc = {{func_ov042_02151744, 0x7b, 0x8e}, LoadTogezoPaipoAndShellFiles};
+ProcessKindRecord gTogezoRecord = {{CreateTogezo, 0x28, 0x36}, LoadTogezoPaipoAndShellFiles};
+ProcessKindRecord gCeilingTogezoRecord = {{func_ov042_02151744, 0x7b, 0x8e}, LoadTogezoPaipoAndShellFiles};
 
-Process *func_ov042_02151798(void) {
-    return new UnkStruct_021526e0();
+Process *CreateTogezo(void) {
+    return new Togezo();
 }
 
 Process *func_ov042_02151744(void) {
-    return new UnkStruct_021526e0();
+    return new Togezo();
 }
 
 BOOL LoadTogezoPaipoAndShellFiles(void) {
@@ -222,7 +222,7 @@ BOOL LoadTogezoPaipoAndShellFiles(void) {
     return 1;
 }
 
-s32 UnkStruct_021526e0::TryCreateModelsOrLocateTex() {
+s32 Togezo::TryCreateModelsOrLocateTex() {
     if (mPaipoNsbmd.InitModelRenderObject(FindSlotFileData(0xc70c05b0), 0, 0) == 0) {
         return 0;
     }
@@ -234,7 +234,7 @@ s32 UnkStruct_021526e0::TryCreateModelsOrLocateTex() {
     return mTogezoShellNsbmd.InitModelRenderObject(FindSlotFileData(0xc71005ec), 0, 0) != 0;
 }
 
-BOOL UnkStruct_021526e0::SetCurrentFunc(Unk021526e0Fn newFunc) {
+BOOL Togezo::SetCurrentFunc(Unk021526e0Fn newFunc) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -248,7 +248,7 @@ BOOL UnkStruct_021526e0::SetCurrentFunc(Unk021526e0Fn newFunc) {
     return TRUE;
 }
 
-BOOL UnkStruct_021526e0::AdvanceUpsideDownPitchAndFunc() {
+BOOL Togezo::AdvanceUpsideDownPitchAndFunc() {
     if (mIsUpsideDown != 0) {
         u16 pitch = mRotation.mAngleX;
         pitch = pitch + 0x800;
@@ -260,7 +260,7 @@ BOOL UnkStruct_021526e0::AdvanceUpsideDownPitchAndFunc() {
     return (this->*mCurrentFunc)();
 }
 
-BOOL UnkStruct_021526e0::AdvanceUntilNotCarried() {
+BOOL Togezo::AdvanceUntilNotCarried() {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mScale.x = 0x2100;
@@ -284,10 +284,10 @@ BOOL UnkStruct_021526e0::AdvanceUntilNotCarried() {
         mCollider.mUnk_14.mHalfWidth = 0x6000;
         mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
     } else if (mIsCarried == 0) {
-        mUnk_5f0.mFlags |= 0xc0000000;
-        mUnk_5fc.mFlags |= 0xc0000000;
-        mUnk_608.mFlags |= 0xc0000000;
-        mUnk_1d0.SetBoundsFromObject(this, &mUnk_5fc, &mUnk_5f0, &mUnk_608, 0);
+        mUndersideBounds.mFlags |= 0xc0000000;
+        mTopBounds.mFlags |= 0xc0000000;
+        mSideBounds.mFlags |= 0xc0000000;
+        mUnk_1d0.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, 0);
         mPos.z = 0x80000;
         SetCurrentFunc(func_ov042_0214e308_inline38());
         return 1;
@@ -295,7 +295,7 @@ BOOL UnkStruct_021526e0::AdvanceUntilNotCarried() {
     return 1;
 }
 
-BOOL UnkStruct_021526e0::func_ov042_02150f18() {
+BOOL Togezo::AdvanceRollAndReflect() {
     u32 paramBit = (mUnk_08 & 0x1000) >> 12;
     s32 step = mCurrentFuncStep;
     if (step == 0) {
@@ -305,7 +305,7 @@ BOOL UnkStruct_021526e0::func_ov042_02150f18() {
         mCounter = 0;
         StartSoundId(0x7e, &mPos);
         mTargetVelocity.x = 0;
-        mUnk_621 = 0;
+        mHasUsedSavedFacing = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step == -1) {
         mSpeedPerCall = 0;
@@ -317,21 +317,21 @@ BOOL UnkStruct_021526e0::func_ov042_02150f18() {
         RefreshSurfaceVelocity();
         mUnk_1d0.RefreshContactFlags(mUnk_1d0.mContactFlags);
         func_ov000_02099040();
-        if ((mUnk_5f0.mFlags & 0xc0000000) != 0) {
+        if ((mUndersideBounds.mFlags & 0xc0000000) != 0) {
             if (mUnk_1d0.mContactFlags != 0) {
                 mUnk_1d0.mContactFlags = 0;
             } else {
-                mUnk_5f0.mFlags &= ~0xc0000000;
-                mUnk_5fc.mFlags &= ~0xc0000000;
-                mUnk_608.mFlags = mUnk_608.mFlags & ~0xc0000000;
-                mUnk_1d0.SetBoundsFromObject(this, &mUnk_5fc, &mUnk_5f0, &mUnk_608, 0);
+                mUndersideBounds.mFlags &= ~0xc0000000;
+                mTopBounds.mFlags &= ~0xc0000000;
+                mSideBounds.mFlags = mSideBounds.mFlags & ~0xc0000000;
+                mUnk_1d0.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, 0);
             }
         }
         mIsInFlaggedTileOrBelowLimit = IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, 0, -1);
         if (mIsInFlaggedTileOrBelowLimit != 0) {
             if (mWasInFlaggedTileOrBelowLimit == 0) {
-                if (mUnk_620 != 0) {
-                    mUnk_620 = mUnk_620 - 1;
+                if (mFlaggedTileEntrancesRemaining != 0) {
+                    mFlaggedTileEntrancesRemaining = mFlaggedTileEntrancesRemaining - 1;
                 }
                 if ((mUnk_1d0.mContactFlags & 0x1f40) == 0) {
                     mPos.y = data_ov000_020cae0c[gCurrentSlot] - 0x6000;
@@ -340,7 +340,7 @@ BOOL UnkStruct_021526e0::func_ov042_02150f18() {
             mSpeedPerCall = 0x80;
             mVerticalTarget = 0x1800;
         } else {
-            if (mUnk_620 == 0 && (mUnk_1d0.mContactFlags & 0x1f40) == 0) {
+            if (mFlaggedTileEntrancesRemaining == 0 && (mUnk_1d0.mContactFlags & 0x1f40) == 0) {
                 mPos.y = data_ov000_020cae0c[gCurrentSlot] - 0x6000;
             }
             mSpeedPerCall = 0;
@@ -359,7 +359,7 @@ BOOL UnkStruct_021526e0::func_ov042_02150f18() {
             mTargetVelocity.x = -mTargetVelocity.x;
         }
         if ((mUnk_1d0.mContactFlags & 0x1f40) != 0) {
-            if (mUnk_621 != 0) {
+            if (mHasUsedSavedFacing != 0) {
                 DecayVelocityOnGround(gMinReflectSpeedByParamBit[paramBit], 0x1000, gReflectFactorByParamBit[paramBit]);
             } else {
                 DecayVelocityOnGround(gMinReflectSpeedByParamBit[paramBit], 0xe00, gReflectFactorByParamBit[paramBit]);
@@ -370,12 +370,12 @@ BOOL UnkStruct_021526e0::func_ov042_02150f18() {
                     mVelocity.y = 0x4000;
                 }
                 mSavedFacing = func_ov000_0209acd4(this, &mPos);
-                if (mIsInFlaggedTileOrBelowLimit == 0 && mUnk_620 == 0 && (mUnk_08 & 0x10) == 0) {
+                if (mIsInFlaggedTileOrBelowLimit == 0 && mFlaggedTileEntrancesRemaining == 0 && (mUnk_08 & 0x10) == 0) {
                     mVelocity.y = 0x2000;
-                    SetCurrentFunc(func_ov042_0214e308_inline15());
+                    SetCurrentFunc(GetRotatePitchUpFunc());
                     return 1;
                 }
-            } else if (mUnk_621 == 0 && mVelocity.y == 0 && mFirstTimer == 0) {
+            } else if (mHasUsedSavedFacing == 0 && mVelocity.y == 0 && mFirstTimer == 0) {
                 if ((mUnk_08 & 0x10) != 0) {
                     mFacing = mSavedFacing;
                     mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
@@ -385,9 +385,9 @@ BOOL UnkStruct_021526e0::func_ov042_02150f18() {
                     SetCurrentFunc(func_ov042_0214e308_inline36());
                     return 1;
                 }
-                mUnk_621 = mUnk_621 + 1;
+                mHasUsedSavedFacing = mHasUsedSavedFacing + 1;
             }
-            mUnk_620 = 2;
+            mFlaggedTileEntrancesRemaining = 2;
         } else {
             mFirstTimer = 12;
         }
@@ -408,7 +408,7 @@ BOOL UnkStruct_021526e0::func_ov042_02150f18() {
     return 1;
 }
 
-BOOL UnkStruct_021526e0::AdvanceMoveUntilWallOrTile() {
+BOOL Togezo::AdvanceMoveUntilWallOrTile() {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mModelKind = 0;
@@ -419,7 +419,7 @@ BOOL UnkStruct_021526e0::AdvanceMoveUntilWallOrTile() {
         mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
         mVelocity.z = 0;
         mTargetVelocity.y = -0x4000;
-        mUnk_620 = 2;
+        mFlaggedTileEntrancesRemaining = 2;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
         AdvanceVelocityY();
@@ -473,7 +473,7 @@ BOOL UnkStruct_021526e0::AdvanceMoveUntilWallOrTile() {
     return 1;
 }
 
-BOOL UnkStruct_021526e0::AdvanceRecoveryCountdown() {
+BOOL Togezo::AdvanceRecoveryCountdown() {
     if (mRecoveryHoldRemaining != 0) {
         mRecoveryHoldRemaining = mRecoveryHoldRemaining - 1;
         return 0;
@@ -493,7 +493,7 @@ BOOL UnkStruct_021526e0::AdvanceRecoveryCountdown() {
     return 0;
 }
 
-BOOL UnkStruct_021526e0::AdvanceUpsideDownUntilRecovered() {
+BOOL Togezo::AdvanceUpsideDownUntilRecovered() {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mModelKind = 2;
@@ -542,7 +542,7 @@ BOOL UnkStruct_021526e0::AdvanceUpsideDownUntilRecovered() {
     return 1;
 }
 
-BOOL UnkStruct_021526e0::func_ov042_0215061c() {
+BOOL Togezo::AdvanceMoveAlongCeiling() {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mScale.x = 0x1b00;
@@ -552,7 +552,7 @@ BOOL UnkStruct_021526e0::func_ov042_0215061c() {
         Unk02151a74 startYaws = gStartYawByFacing;
         mRotation.mAngleY = startYaws.mUnk_00[mFacing];
         mRotation.mAngleX = -0x8000;
-        if (mUnk_62b == 0) {
+        if (mHasEnteredMoveAlongCeiling == 0) {
             PlaneVector firstNearestOffset;
             SlotPlayer *firstNearestObject = FindNearestSlotObject(&firstNearestOffset.mX, &firstNearestOffset.mY);
             if (mUnk_1d0.RefreshContactFlags(0) == 0) {
@@ -564,13 +564,13 @@ BOOL UnkStruct_021526e0::func_ov042_0215061c() {
         mVelocity.y = 0;
         mVelocity.z = 0;
         mVerticalAcceleration = 0x300;
-        mUnk_62b = 1;
+        mHasEnteredMoveAlongCeiling = 1;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step == -1) {
-        if (mUnk_622 == 0) {
-            mUnk_5f0.mFlags = mUnk_5f0.mFlags | 0x2400000;
-            mUnk_608.mFlags = mUnk_608.mFlags | 0x2400000;
-            mUnk_1d0.SetBoundsFromObject(this, &mUnk_5fc, &mUnk_5f0, &mUnk_608, 0);
+        if (mIsFlippingFacing == 0) {
+            mUndersideBounds.mFlags = mUndersideBounds.mFlags | 0x2400000;
+            mSideBounds.mFlags = mSideBounds.mFlags | 0x2400000;
+            mUnk_1d0.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, 0);
         }
     } else {
         u32 eventBits = data_ov000_020ca2c0;
@@ -589,17 +589,17 @@ BOOL UnkStruct_021526e0::func_ov042_0215061c() {
             SetCurrentFunc(func_ov042_0214e308_inline27());
             return 1;
         }
-        mUnk_622 = 0;
+        mIsFlippingFacing = 0;
         if (func_ov000_02099040() != 0) {
             mVerticalAcceleration = 0;
-            mUnk_622 = 1;
+            mIsFlippingFacing = 1;
             SetCurrentFunc(func_ov042_0214e308_inline28());
             return 1;
         }
         if (contactFlags == 0) {
             mVelocity.y = 0;
             mVerticalAcceleration = 0;
-            mUnk_622 = 1;
+            mIsFlippingFacing = 1;
             SetCurrentFunc(func_ov042_0214e308_inline24());
             return 1;
         }
@@ -614,7 +614,7 @@ BOOL UnkStruct_021526e0::func_ov042_0215061c() {
     return 1;
 }
 
-void UnkStruct_021526e0::StartSlideFromStriker(ReactiveObject *striker) {
+void Togezo::StartSlideFromStriker(ReactiveObject *striker) {
     Unk021526e0Fn upsideDownFunc = func_ov042_0214e308_inline20();
     BOOL isUpsideDownFunc = mCurrentFunc == upsideDownFunc;
     if (isUpsideDownFunc != 0) {
@@ -642,12 +642,12 @@ void UnkStruct_021526e0::StartSlideFromStriker(ReactiveObject *striker) {
     mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask | 0x140;
     mCollider.mUnk_14.mUnk_11 = 10;
     mCollider.mUnk_14.mContactCallback = func_ov000_02099b6c;
-    mUnk_5f0.mFlags = mUnk_5f0.mFlags | 0x2400000;
-    mUnk_608.mFlags = mUnk_608.mFlags | 0x2400000;
-    Unk021526e0Fn kindFourFunc = func_ov042_0214e308_inline2();
+    mUndersideBounds.mFlags = mUndersideBounds.mFlags | 0x2400000;
+    mSideBounds.mFlags = mSideBounds.mFlags | 0x2400000;
+    Unk021526e0Fn kindFourFunc = GetMoveAlongCeilingFunc();
     BOOL isKindFourFunc = mCurrentFunc == kindFourFunc;
     if (isKindFourFunc != 0) {
-        mUnk_1d0.SetBoundsFromObject(this, &data_ov042_02151aec, &mUnk_5f0, &mUnk_608, 0);
+        mUnk_1d0.SetBoundsFromObject(this, &gCeilingSlideTopBounds, &mUndersideBounds, &mSideBounds, 0);
     }
     mUnk_1d0.mOwnerSlot = mOwnerSlot;
     mBehaviorState = 9;
@@ -655,7 +655,7 @@ void UnkStruct_021526e0::StartSlideFromStriker(ReactiveObject *striker) {
 
 inline Vector::Vector() {}
 
-BOOL UnkStruct_021526e0::AdvanceThrownReverseKeepSpeedState() {
+BOOL Togezo::AdvanceThrownReverseKeepSpeedState() {
     ReactiveObject::AdvanceThrownReverseKeepSpeedState();
     if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, 0, -1) != 0) {
         StopBeingThrown();
@@ -666,29 +666,29 @@ BOOL UnkStruct_021526e0::AdvanceThrownReverseKeepSpeedState() {
     return 1;
 }
 
-BOOL UnkStruct_021526e0::AdvanceSlideState() {
+BOOL Togezo::AdvanceSlideState() {
     ReactiveObject::AdvanceSlideState();
     if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, 0, -1) != 0) {
         StopSlide();
         mBehaviorState = 0;
-        SetCurrentFunc(func_ov042_0214e308_inline1());
+        SetCurrentFunc(GetRotatePitchDownFunc());
         return 1;
     }
     if (mTargetVelocity.x == 0 && (mUnk_1d0.mContactFlags & 0x1f40) != 0) {
-        mUnk_620 = 2;
+        mFlaggedTileEntrancesRemaining = 2;
         mVelocity.x = gSlideVelocityXByFacing[mFacing];
         mTargetVelocity.x = mVelocity.x;
-        mUnk_1d0.SetBoundsFromObject(this, &mUnk_5fc, &mUnk_5f0, &mUnk_608, 0);
+        mUnk_1d0.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, 0);
     }
     return 1;
 }
 
-void UnkStruct_021526e0::StartSlide() {
+void Togezo::StartSlide() {
     ReactiveObject::StartSlide();
-    mUnk_5f0.mFlags = mUnk_5f0.mFlags | 0x2700000;
-    mUnk_5fc.mFlags = mUnk_5fc.mFlags | 0x300000;
-    mUnk_608.mFlags = mUnk_608.mFlags | 0x2700000;
-    mUnk_1d0.SetBoundsFromObject(this, &data_ov000_020c1fa8, &mUnk_5f0, &mUnk_608, 0);
+    mUndersideBounds.mFlags = mUndersideBounds.mFlags | 0x2700000;
+    mTopBounds.mFlags = mTopBounds.mFlags | 0x300000;
+    mSideBounds.mFlags = mSideBounds.mFlags | 0x2700000;
+    mUnk_1d0.SetBoundsFromObject(this, &data_ov000_020c1fa8, &mUndersideBounds, &mSideBounds, 0);
     mUnk_1d0.mOwnerSlot = mOwnerSlot;
     mFlags = mFlags | 1;
     if (mIsUpsideDown != 0) {
@@ -698,19 +698,19 @@ void UnkStruct_021526e0::StartSlide() {
     }
 }
 
-void UnkStruct_021526e0::StopSlide() {
+void Togezo::StopSlide() {
     ReactiveObject::StopSlide();
-    mUnk_5f0.mFlags = mUnk_5f0.mFlags & ~0x2700000;
-    mUnk_5fc.mFlags = mUnk_5fc.mFlags & ~0x300000;
-    mUnk_608.mFlags = mUnk_608.mFlags & ~0x2700000;
-    mUnk_1d0.SetBoundsFromObject(this, &mUnk_5fc, &mUnk_5f0, &mUnk_608, 0);
+    mUndersideBounds.mFlags = mUndersideBounds.mFlags & ~0x2700000;
+    mTopBounds.mFlags = mTopBounds.mFlags & ~0x300000;
+    mSideBounds.mFlags = mSideBounds.mFlags & ~0x2700000;
+    mUnk_1d0.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, 0);
     mUnk_1d0.mOwnerSlot = -1;
     mUnk_3df = 0;
     mCurrentFuncStep = 0;
     SetCurrentFunc(func_ov042_0214e308_inline18());
 }
 
-void UnkStruct_021526e0::StartBeingCarried() {
+void Togezo::StartBeingCarried() {
     ReactiveObject::StartBeingCarried();
     if ((u32) mCounter > 0x60) {
         mRecoveryHoldRemaining = mCounter;
@@ -721,12 +721,12 @@ void UnkStruct_021526e0::StartBeingCarried() {
     mModelKind = 2;
 }
 
-void UnkStruct_021526e0::StopBeingCarried() {
+void Togezo::StopBeingCarried() {
     ReactiveObject::StopBeingCarried();
     mRecoveryHoldRemaining = 0;
 }
 
-BOOL UnkStruct_021526e0::AdvanceBeingCarriedState() {
+BOOL Togezo::AdvanceBeingCarriedState() {
     if (AdvanceRecoveryCountdown() != 0) {
         SlotPlayer *slotObject = GetObjectBySlot(mOwnerSlot);
         mFacing = slotObject->mFacing;
@@ -749,11 +749,11 @@ BOOL UnkStruct_021526e0::AdvanceBeingCarriedState() {
     return ReactiveObject::AdvanceBeingCarriedState();
 }
 
-void UnkStruct_021526e0::StartBeingThrown() {
+void Togezo::StartBeingThrown() {
     ReactiveObject::StartBeingThrown();
-    mUnk_5f0.mFlags = mUnk_5f0.mFlags | 0x2500000;
-    mUnk_5fc.mFlags = mUnk_5fc.mFlags | 0x100000;
-    mUnk_608.mFlags = mUnk_608.mFlags | 0x2500000;
+    mUndersideBounds.mFlags = mUndersideBounds.mFlags | 0x2500000;
+    mTopBounds.mFlags = mTopBounds.mFlags | 0x100000;
+    mSideBounds.mFlags = mSideBounds.mFlags | 0x2500000;
     mUnk_1d0.mOwnerSlot = mOwnerSlot;
     mFlags = mFlags | 1;
     if (mIsUpsideDown != 0) {
@@ -763,15 +763,15 @@ void UnkStruct_021526e0::StartBeingThrown() {
     }
 }
 
-void UnkStruct_021526e0::StopBeingThrown() {
+void Togezo::StopBeingThrown() {
     ReactiveObject::StopBeingThrown();
-    mUnk_5f0.mFlags = mUnk_5f0.mFlags & ~0x2500000;
-    mUnk_5fc.mFlags = mUnk_5fc.mFlags & ~0x100000;
-    mUnk_608.mFlags = mUnk_608.mFlags & ~0x2500000;
+    mUndersideBounds.mFlags = mUndersideBounds.mFlags & ~0x2500000;
+    mTopBounds.mFlags = mTopBounds.mFlags & ~0x100000;
+    mSideBounds.mFlags = mSideBounds.mFlags & ~0x2500000;
     mUnk_1d0.mOwnerSlot = -1;
 }
 
-BOOL UnkStruct_021526e0::AdvanceFlipFacingAndRotateYaw() {
+BOOL Togezo::AdvanceFlipFacingAndRotateYaw() {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mTogezoNsbmdAndNsbca.StartAnimation(0, 0, 0x1800, 0);
@@ -835,7 +835,7 @@ BOOL UnkStruct_021526e0::AdvanceFlipFacingAndRotateYaw() {
     return 1;
 }
 
-BOOL UnkStruct_021526e0::AdvanceRotatePitchDown() {
+BOOL Togezo::AdvanceRotatePitchDown() {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mCounter = 0x8000;
@@ -848,15 +848,15 @@ BOOL UnkStruct_021526e0::AdvanceRotatePitchDown() {
             mScale.y = 0x1b00;
             mScale.z = 0x1b00;
             mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
-            mUnk_5f0.mFlags = data_ov042_02151ac8.mUnk_00;
-            mUnk_5f0.mFirst = data_ov042_02151ac8.mUnk_04;
-            mUnk_5f0.mSecond = data_ov042_02151ac8.mUnk_08;
-            mUnk_5fc.mFlags = data_ov042_02151ad4.mUnk_00;
-            mUnk_5fc.mFirst = data_ov042_02151ad4.mUnk_04;
-            mUnk_5fc.mSecond = data_ov042_02151ad4.mUnk_08;
-            mUnk_608.mFlags = data_ov042_02151ae0.mUnk_00;
-            mUnk_608.mFirst = data_ov042_02151ae0.mUnk_04;
-            mUnk_608.mSecond = data_ov042_02151ae0.mUnk_08;
+            mUndersideBounds.mFlags = gPaipoUndersideBounds.mUnk_00;
+            mUndersideBounds.mFirst = gPaipoUndersideBounds.mUnk_04;
+            mUndersideBounds.mSecond = gPaipoUndersideBounds.mUnk_08;
+            mTopBounds.mFlags = gPaipoTopBounds.mUnk_00;
+            mTopBounds.mFirst = gPaipoTopBounds.mUnk_04;
+            mTopBounds.mSecond = gPaipoTopBounds.mUnk_08;
+            mSideBounds.mFlags = gPaipoSideBounds.mUnk_00;
+            mSideBounds.mFirst = gPaipoSideBounds.mUnk_04;
+            mSideBounds.mSecond = gPaipoSideBounds.mUnk_08;
             mCollider.mUnk_14.mHalfWidth = 0x6000;
         }
         mSpeedPerCall = 0;
@@ -870,8 +870,8 @@ BOOL UnkStruct_021526e0::AdvanceRotatePitchDown() {
         mIsInFlaggedTileOrBelowLimit = IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, 0, -1);
         if (mIsInFlaggedTileOrBelowLimit != 0) {
             if (mWasInFlaggedTileOrBelowLimit == 0) {
-                if (mUnk_620 != 0) {
-                    mUnk_620 = mUnk_620 - 1;
+                if (mFlaggedTileEntrancesRemaining != 0) {
+                    mFlaggedTileEntrancesRemaining = mFlaggedTileEntrancesRemaining - 1;
                 }
                 if ((mUnk_1d0.mContactFlags & 0x1f40) == 0) {
                     mPos.y = data_ov000_020cae0c[gCurrentSlot] - 0x6000;
@@ -880,7 +880,7 @@ BOOL UnkStruct_021526e0::AdvanceRotatePitchDown() {
             mSpeedPerCall = 0x60;
             mVerticalTarget = 0x1800;
         } else {
-            if (mUnk_620 == 0 && (mUnk_1d0.mContactFlags & 0x1f40) == 0) {
+            if (mFlaggedTileEntrancesRemaining == 0 && (mUnk_1d0.mContactFlags & 0x1f40) == 0) {
                 mPos.y = data_ov000_020cae0c[gCurrentSlot] - 0x6000;
             }
             mSpeedPerCall = 0;
@@ -900,14 +900,14 @@ BOOL UnkStruct_021526e0::AdvanceRotatePitchDown() {
         mCounter = mCounter - 0x800;
         mRotation.mAngleX = pitch - 0x800;
         if (mCounter == 0) {
-            SetCurrentFunc(func_ov042_0214e308_inline11());
+            SetCurrentFunc(GetRollAndReflectFunc());
             return 1;
         }
     }
     return 1;
 }
 
-BOOL UnkStruct_021526e0::AdvanceRotatePitchUp() {
+BOOL Togezo::AdvanceRotatePitchUp() {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         ResetToKindZero();
@@ -950,7 +950,7 @@ BOOL UnkStruct_021526e0::AdvanceRotatePitchUp() {
     return 1;
 }
 
-s32 UnkStruct_021526e0::TryInitOnCreate() {
+s32 Togezo::TryInitOnCreate() {
     if (mKindNumber == 0x7b) {
         mModelKind = 4;
     } else {
@@ -983,25 +983,25 @@ s32 UnkStruct_021526e0::TryInitOnCreate() {
         mCollider.SetupCollider(this, &mColliderParams, 0);
         mCollider.AddToColliderList();
         mFacing = func_ov000_0209acd4(this, &mPos);
-        mUnk_5f0.mFlags = data_ov042_02151aa4.mUnk_00;
-        mUnk_5f0.mFirst = data_ov042_02151aa4.mUnk_04;
-        mUnk_5f0.mSecond = data_ov042_02151aa4.mUnk_08;
-        mUnk_5fc.mFlags = data_ov042_02151ab0.mUnk_00;
-        mUnk_5fc.mFirst = data_ov042_02151ab0.mUnk_04;
-        mUnk_5fc.mSecond = data_ov042_02151ab0.mUnk_08;
-        mUnk_608.mFlags = data_ov042_02151abc.mUnk_00;
-        mUnk_608.mFirst = data_ov042_02151abc.mUnk_04;
-        mUnk_608.mSecond = data_ov042_02151abc.mUnk_08;
+        mUndersideBounds.mFlags = gTogezoUndersideBounds.mUnk_00;
+        mUndersideBounds.mFirst = gTogezoUndersideBounds.mUnk_04;
+        mUndersideBounds.mSecond = gTogezoUndersideBounds.mUnk_08;
+        mTopBounds.mFlags = gTogezoTopBounds.mUnk_00;
+        mTopBounds.mFirst = gTogezoTopBounds.mUnk_04;
+        mTopBounds.mSecond = gTogezoTopBounds.mUnk_08;
+        mSideBounds.mFlags = gTogezoSideBounds.mUnk_00;
+        mSideBounds.mFirst = gTogezoSideBounds.mUnk_04;
+        mSideBounds.mSecond = gTogezoSideBounds.mUnk_08;
     } else if (mModelKind == 1) {
-        mUnk_5f0.mFlags = data_ov042_02151ac8.mUnk_00;
-        mUnk_5f0.mFirst = data_ov042_02151ac8.mUnk_04;
-        mUnk_5f0.mSecond = data_ov042_02151ac8.mUnk_08;
-        mUnk_5fc.mFlags = data_ov042_02151ad4.mUnk_00;
-        mUnk_5fc.mFirst = data_ov042_02151ad4.mUnk_04;
-        mUnk_5fc.mSecond = data_ov042_02151ad4.mUnk_08;
-        mUnk_608.mFlags = data_ov042_02151ae0.mUnk_00;
-        mUnk_608.mFirst = data_ov042_02151ae0.mUnk_04;
-        mUnk_608.mSecond = data_ov042_02151ae0.mUnk_08;
+        mUndersideBounds.mFlags = gPaipoUndersideBounds.mUnk_00;
+        mUndersideBounds.mFirst = gPaipoUndersideBounds.mUnk_04;
+        mUndersideBounds.mSecond = gPaipoUndersideBounds.mUnk_08;
+        mTopBounds.mFlags = gPaipoTopBounds.mUnk_00;
+        mTopBounds.mFirst = gPaipoTopBounds.mUnk_04;
+        mTopBounds.mSecond = gPaipoTopBounds.mUnk_08;
+        mSideBounds.mFlags = gPaipoSideBounds.mUnk_00;
+        mSideBounds.mFirst = gPaipoSideBounds.mUnk_04;
+        mSideBounds.mSecond = gPaipoSideBounds.mUnk_08;
     } else {
         mColliderParams.mOffsetX = gColliderParams.mOffsetX;
         mColliderParams.mOffsetY = gColliderParams.mOffsetY;
@@ -1016,17 +1016,17 @@ s32 UnkStruct_021526e0::TryInitOnCreate() {
         mCollider.SetupCollider(this, &mColliderParams, 0);
         mCollider.AddToColliderList();
         mFacing = func_ov000_0209acd4(this, &mPos);
-        mUnk_5f0.mFlags = data_ov042_02151aa4.mUnk_00;
-        mUnk_5f0.mFirst = data_ov042_02151aa4.mUnk_04;
-        mUnk_5f0.mSecond = data_ov042_02151aa4.mUnk_08;
-        mUnk_5fc.mFlags = data_ov042_02151ab0.mUnk_00;
-        mUnk_5fc.mFirst = data_ov042_02151ab0.mUnk_04;
-        mUnk_5fc.mSecond = data_ov042_02151ab0.mUnk_08;
-        mUnk_608.mFlags = data_ov042_02151abc.mUnk_00;
-        mUnk_608.mFirst = data_ov042_02151abc.mUnk_04;
-        mUnk_608.mSecond = data_ov042_02151abc.mUnk_08;
+        mUndersideBounds.mFlags = gTogezoUndersideBounds.mUnk_00;
+        mUndersideBounds.mFirst = gTogezoUndersideBounds.mUnk_04;
+        mUndersideBounds.mSecond = gTogezoUndersideBounds.mUnk_08;
+        mTopBounds.mFlags = gTogezoTopBounds.mUnk_00;
+        mTopBounds.mFirst = gTogezoTopBounds.mUnk_04;
+        mTopBounds.mSecond = gTogezoTopBounds.mUnk_08;
+        mSideBounds.mFlags = gTogezoSideBounds.mUnk_00;
+        mSideBounds.mFirst = gTogezoSideBounds.mUnk_04;
+        mSideBounds.mSecond = gTogezoSideBounds.mUnk_08;
     }
-    mUnk_1d0.SetBoundsFromObject(this, &mUnk_5fc, &mUnk_5f0, &mUnk_608, 0);
+    mUnk_1d0.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, 0);
     mUnk_1d0.mPrevPos.mX = mPos.x;
     mUnk_2bc = 1;
     mThrowKind = 1;
@@ -1038,12 +1038,12 @@ s32 UnkStruct_021526e0::TryInitOnCreate() {
     mTargetVelocity.x = 0;
     mTargetVelocity.y = -0x4000;
     mTargetVelocity.z = 0;
-    mUnk_620 = 2;
+    mFlaggedTileEntrancesRemaining = 2;
     mTimer = 0;
     s32 modelKind = mModelKind;
     if (modelKind == 4) {
         mPos.y = mPos.y + 0x6000;
-        mUnk_62b = 0;
+        mHasEnteredMoveAlongCeiling = 0;
         SetCurrentFunc(func_ov042_0214e308_inline21());
     } else if (modelKind == 1) {
         SetCurrentFunc(func_ov042_0214e308_inline6());
@@ -1055,15 +1055,15 @@ s32 UnkStruct_021526e0::TryInitOnCreate() {
         mIsUpsideDown = 1;
         mRotation.mAngleX = -0x8000;
         mVelocity.y = 0;
-        SetCurrentFunc(func_ov042_0214e308_inline5());
+        SetCurrentFunc(GetUpsideDownUntilRecoveredFunc());
     } else {
         mVelocity.x = gVelocityXByParamBitAndFacing[(mUnk_08 & 0x100) >> 8][mFacing];
-        SetCurrentFunc(func_ov042_0214e308_inline3());
+        SetCurrentFunc(GetMoveUntilWallOrTileFunc());
     }
     return 1;
 }
 
-BOOL UnkStruct_021526e0::AdvanceNormalState() {
+BOOL Togezo::AdvanceNormalState() {
     Vector probePos;
     mWasInFlaggedTileOrBelowLimit = mIsInFlaggedTileOrBelowLimit;
     AdvanceUpsideDownPitchAndFunc();
@@ -1087,7 +1087,7 @@ BOOL UnkStruct_021526e0::AdvanceNormalState() {
     } else {
         func_ov000_0209c820(-0x300);
     }
-    Unk021526e0Fn carriedFunc = func_ov042_0214e308_inline4();
+    Unk021526e0Fn carriedFunc = GetUntilNotCarriedFunc();
     BOOL isCarriedFunc = mCurrentFunc == carriedFunc;
     if (isCarriedFunc == 0) {
         RequestEndIfOutOfBounds(0);
@@ -1096,25 +1096,25 @@ BOOL UnkStruct_021526e0::AdvanceNormalState() {
     return 1;
 }
 
-void UnkStruct_021526e0::ResetToKindZero() {
+void Togezo::ResetToKindZero() {
     mModelKind = 0;
     mRotation.mAngleX = 0;
-    mUnk_5f0.mFlags = data_ov042_02151aa4.mUnk_00;
-    mUnk_5f0.mFirst = data_ov042_02151aa4.mUnk_04;
-    mUnk_5f0.mSecond = data_ov042_02151aa4.mUnk_08;
-    mUnk_5fc.mFlags = data_ov042_02151ab0.mUnk_00;
-    mUnk_5fc.mFirst = data_ov042_02151ab0.mUnk_04;
-    mUnk_5fc.mSecond = data_ov042_02151ab0.mUnk_08;
-    mUnk_608.mFlags = data_ov042_02151abc.mUnk_00;
-    mUnk_608.mFirst = data_ov042_02151abc.mUnk_04;
-    mUnk_608.mSecond = data_ov042_02151abc.mUnk_08;
+    mUndersideBounds.mFlags = gTogezoUndersideBounds.mUnk_00;
+    mUndersideBounds.mFirst = gTogezoUndersideBounds.mUnk_04;
+    mUndersideBounds.mSecond = gTogezoUndersideBounds.mUnk_08;
+    mTopBounds.mFlags = gTogezoTopBounds.mUnk_00;
+    mTopBounds.mFirst = gTogezoTopBounds.mUnk_04;
+    mTopBounds.mSecond = gTogezoTopBounds.mUnk_08;
+    mSideBounds.mFlags = gTogezoSideBounds.mUnk_00;
+    mSideBounds.mFirst = gTogezoSideBounds.mUnk_04;
+    mSideBounds.mSecond = gTogezoSideBounds.mUnk_08;
     mCollider.mUnk_14.mHalfWidth = 0x8000;
     mScale.x = 0x1b00;
     mScale.y = 0x1b00;
     mScale.z = 0x1b00;
 }
 
-void UnkStruct_021526e0::ResolveEnemyContact(Collider *ownCollider, ReactiveObject *otherObject) {
+void Togezo::ResolveEnemyContact(Collider *ownCollider, ReactiveObject *otherObject) {
     s32 contactValue = mCollider.mUnk_3c[4];
     Unk021526e0Fn moveFunc = func_ov042_0214e308_inline12();
     BOOL isMoveFunc = mCurrentFunc == moveFunc;
@@ -1127,7 +1127,7 @@ void UnkStruct_021526e0::ResolveEnemyContact(Collider *ownCollider, ReactiveObje
     }
 }
 
-void UnkStruct_021526e0::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject *otherObject) {
+void Togezo::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject *otherObject) {
     if (mIsCarried != 0) {
         return;
     }
@@ -1151,7 +1151,7 @@ void UnkStruct_021526e0::ResolveContactWithPlayer(Collider *ownCollider, Reactiv
         if (isMoveFunc == 0) {
             return;
         }
-        SetCurrentFunc(func_ov042_0214e308_inline19());
+        SetCurrentFunc(GetFlipFacingAndRotateYawFunc());
     } else {
         Unk021526e0Fn upsideDownFunc = func_ov042_0214e308_inline9();
         BOOL isUpsideDownFunc = mCurrentFunc == upsideDownFunc;
@@ -1170,7 +1170,7 @@ void UnkStruct_021526e0::ResolveContactWithPlayer(Collider *ownCollider, Reactiv
     }
 }
 
-s32 UnkStruct_021526e0::DrawObject() {
+s32 Togezo::DrawObject() {
     if (mIsCarried != 0) {
         Unk0214e308B *carrier = (Unk0214e308B *) func_0204d6a8(mFirstCarrierObjectId);
         if (carrier != 0) {
@@ -1248,9 +1248,9 @@ s32 UnkStruct_021526e0::DrawObject() {
     return 1;
 }
 
-void UnkStruct_021526e0::NotifyEndRequested() {}
+void Togezo::NotifyEndRequested() {}
 
-s32 UnkStruct_021526e0::Release() {
+s32 Togezo::Release() {
     s32 i;
     for (i = 0; i < GetSlotCount(); i++) {
         SlotPlayer *slotObject = GetObjectBySlot(i);
@@ -1261,14 +1261,14 @@ s32 UnkStruct_021526e0::Release() {
     return 1;
 }
 
-void UnkStruct_021526e0::AdvanceVisualsAfterMove() {
-    s32 s = mBehaviorState;
-    if (s == 7 || s == 9) {
+void Togezo::AdvanceVisualsAfterMove() {
+    s32 behaviorState = mBehaviorState;
+    if (behaviorState == 7 || behaviorState == 9) {
         mRotation.mAngleY = mRotation.mAngleY + data_ov000_020c4ecc[mFacing];
     }
 }
 
-s32 UnkStruct_021526e0::ReactToHazard() {
+s32 Togezo::ReactToHazard() {
     StartSoundId(0x70, &mPos);
     s32 state = mBehaviorState;
     if (state != 0) {
@@ -1294,7 +1294,7 @@ s32 UnkStruct_021526e0::ReactToHazard() {
     SetCurrentFunc(func_ov042_0214e308_inline39());
 }
 
-void UnkStruct_021526e0::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 c, u8 d) {
+void Togezo::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d) {
     mCollider.RemoveFromColliderList();
     if (mModelKind != 1 || (mUnk_08 & 0x10) == 0) {
         mModelKind = 2;
@@ -1303,35 +1303,35 @@ void UnkStruct_021526e0::StartDefeatedFlight(s32 horizontalVelocity, s32 vertica
         mScale.z = 0x1c59;
     }
     mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
-    ReactiveObject::StartDefeatedFlight(horizontalVelocity, verticalVelocity, c, d);
+    ReactiveObject::StartDefeatedFlight(horizontalVelocity, verticalVelocity, verticalAcceleration, d);
 }
 
-void UnkStruct_021526e0::ReactToEnemyContact() {
+void Togezo::ReactToEnemyContact() {
     mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
     ReactiveObject::ReactToEnemyContact();
 }
 
-void UnkStruct_021526e0::ReactToPlayerAttack() {
+void Togezo::ReactToPlayerAttack() {
     mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
     ReactiveObject::ReactToPlayerAttack();
 }
 
-void UnkStruct_021526e0::ReactToProjectile() {
+void Togezo::ReactToProjectile() {
     mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
     ReactiveObject::ReactToProjectile();
 }
 
-void UnkStruct_021526e0::ReactToPowerThreeContact() {
+void Togezo::ReactToPowerThreeContact() {
     mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
     ReactiveObject::ReactToPowerThreeContact();
 }
 
-void UnkStruct_021526e0::func_v47() {
+void Togezo::func_v47() {
     mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
     ReactiveObject::func_v47();
 }
 
-void UnkStruct_021526e0::ReactToGroundPoundDive() {
+void Togezo::ReactToGroundPoundDive() {
     SlotPlayer *slotObject = GetObjectBySlot(mOwnerSlot);
     Vector emitterPos;
     u8 side = IsLeftOfOther((ReactiveObject *) slotObject);
@@ -1364,7 +1364,7 @@ void UnkStruct_021526e0::ReactToGroundPoundDive() {
     }
 }
 
-BOOL UnkStruct_021526e0::TryResolveContactAndSetFacing(ReactiveObject *otherObject) {
+BOOL Togezo::TryResolveContactAndSetFacing(ReactiveObject *otherObject) {
     if (otherObject->func_v25(this, 0, 0x4000, 0) != 0) {
         u8 facing = IsRightOfOther(otherObject);
         if (mFacing != facing) {
@@ -1378,7 +1378,7 @@ BOOL UnkStruct_021526e0::TryResolveContactAndSetFacing(ReactiveObject *otherObje
     return 0;
 }
 
-BOOL UnkStruct_021526e0::IsOutsideView() {
+BOOL Togezo::IsOutsideView() {
     BoundsRect viewRect;
     viewRect.mUnk_00 = mBoundsOffset.mX << 12;
     viewRect.mUnk_04 = mBoundsOffset.mY << 12;
@@ -1396,4 +1396,4 @@ Process *CreateWithMaskedParam(Vector *pos, u32 param) {
     return CreateWithStartValues(0x28, (param & 0x1113) | 0x8000, pos, 0, 0, 0);
 }
 
-inline UnkStruct_021526e0::~UnkStruct_021526e0() {}
+inline Togezo::~Togezo() {}

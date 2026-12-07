@@ -24,27 +24,27 @@ inline UnkStruct_020030a4::~UnkStruct_020030a4() {}
 
 const s32 gHeapSizeByKind[2] = {0x60, 0x40};
 const s32 gCreateVerticalOffsetByKind[2] = {0x30000, 0x18000};
-ProcessKindRecord data_ov042_02151d68 = {{func_ov042_021491f8, 0xf9, 0x25}, func_ov042_02148a20};
+ProcessKindRecord gMagnumBatteryRecord = {{CreateMagnumBattery, 0xf9, 0x25}, LoadMagnumBatteryFiles};
 const s32 gPartVelocityXPairs[8] = {-0x7000, 0x7000, -0x6000, 0x6000, -0x6800, 0x6800, -0x7800, 0x7800};
 const s32 gVelocityXPerCallBySide[2] = {0x100, -0x100};
-Unk02151d88Fn gAdvanceCreateOrBreakApartFunc = &UnkStruct_02151d88::AdvanceCreateOrBreakApart;
-ProcessKindRecord data_ov042_02151d74 = {{func_ov042_02149228, 0xf8, 0x24}, func_ov042_02148a68};
-Unk02151d88Fn data_ov042_02152818 = &UnkStruct_02151d88::AdvanceDefeatedFlightState;
+Unk02151d88Fn gAdvanceCreateOrBreakApartFunc = &KillerCannon::AdvanceCreateOrBreakApart;
+ProcessKindRecord gKillerCannonRecord = {{CreateKillerCannon, 0xf8, 0x24}, LoadKillerCannonFiles};
+Unk02151d88Fn gDefeatedFlightFuncEntry = &KillerCannon::AdvanceDefeatedFlightState;
 const s32 gPartVelocityYTable[4] = {0x4000, 0x3800, 0x3000, 0x4800};
 
-Process *func_ov042_02149228() {
-    return new UnkStruct_02151d88();
+Process *CreateKillerCannon() {
+    return new KillerCannon();
 }
 
-Process *func_ov042_021491f8() {
-    return new UnkStruct_02149254();
+Process *CreateMagnumBattery() {
+    return new MagnumBattery();
 }
 
-UnkStruct_02151d88::UnkStruct_02151d88() {}
+KillerCannon::KillerCannon() {}
 
-UnkStruct_02151d88::~UnkStruct_02151d88() {}
+KillerCannon::~KillerCannon() {}
 
-void FlagStrikeOrResetTimerUnlessBlocked(UnkStruct_02151d88 *cannon, SlotPlayer *other) {
+void FlagStrikeOrResetTimerUnlessBlocked(KillerCannon *cannon, SlotPlayer *other) {
     BOOL isTypeOne = other->mGroup == 1;
     if (isTypeOne == 0) {
         return;
@@ -66,7 +66,7 @@ void FlagStrikeOrResetTimerUnlessBlocked(UnkStruct_02151d88 *cannon, SlotPlayer 
     }
 }
 
-void FlagStrikeUnlessBlockedOrResetTimer(UnkStruct_02151d88 *cannon, SlotPlayer *other) {
+void FlagStrikeUnlessBlockedOrResetTimer(KillerCannon *cannon, SlotPlayer *other) {
     BOOL isTypeOne = other->mGroup == 1;
     if (isTypeOne == 0) {
         return;
@@ -88,7 +88,7 @@ void FlagStrikeUnlessBlockedOrResetTimer(UnkStruct_02151d88 *cannon, SlotPlayer 
     }
 }
 
-BOOL func_ov042_02148a68(void) {
+BOOL LoadKillerCannonFiles(void) {
     func_02009c64(0xc705052f, 0);
     func_02009c64(0xc7060530, 0);
     func_02009c64(0xc7070531, 0);
@@ -96,7 +96,7 @@ BOOL func_ov042_02148a68(void) {
     return 1;
 }
 
-BOOL func_ov042_02148a20(void) {
+BOOL LoadMagnumBatteryFiles(void) {
     func_02009c64(0x58d, 0);
     func_02009c64(0x58e, 0);
     func_02009c64(0x58c, 0);
@@ -104,7 +104,7 @@ BOOL func_ov042_02148a20(void) {
     return 1;
 }
 
-BOOL UnkStruct_02151d88::SetCurrentFunc(Unk02151d88Fn *newFuncEntry) {
+BOOL KillerCannon::SetCurrentFunc(Unk02151d88Fn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -117,14 +117,14 @@ BOOL UnkStruct_02151d88::SetCurrentFunc(Unk02151d88Fn *newFuncEntry) {
     return TRUE;
 }
 
-void UnkStruct_02151d88::AdvanceCurrentFuncOrDefault() {
+void KillerCannon::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == 0) {
         SetCurrentFunc(&gAdvanceCreateOrBreakApartFunc);
     }
     (this->**mCurrentFuncEntry)();
 }
 
-void UnkStruct_02151d88::AdvancePulseScale() {
+void KillerCannon::AdvancePulseScale() {
     u8 pulseState = mPulseState;
     if (pulseState == 0) {
         return;
@@ -164,7 +164,7 @@ void UnkStruct_02151d88::AdvancePulseScale() {
     }
 }
 
-BOOL UnkStruct_02151d88::TryCreateWhenTimerEnds() {
+BOOL KillerCannon::TryCreateWhenTimerEnds() {
     s32 isDue = 0;
     if (mFirstTimer != 0) {
         return 0;
@@ -245,7 +245,7 @@ BOOL UnkStruct_02151d88::TryCreateWhenTimerEnds() {
     return 0;
 }
 
-BOOL UnkStruct_02151d88::AdvanceCreateOrBreakApart() {
+BOOL KillerCannon::AdvanceCreateOrBreakApart() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -261,7 +261,7 @@ BOOL UnkStruct_02151d88::AdvanceCreateOrBreakApart() {
                 struckSlot = mStruckSlots[1];
             }
             func_020200d4(struckSlot, 100);
-            SetCurrentFunc(&data_ov042_02152818);
+            SetCurrentFunc(&gDefeatedFlightFuncEntry);
         } else {
             if (TryCreateWhenTimerEnds() != 0) {
                 mFirstTimer = 32;
@@ -277,7 +277,7 @@ BOOL UnkStruct_02151d88::AdvanceCreateOrBreakApart() {
     return 1;
 }
 
-BOOL UnkStruct_02151d88::AdvanceDefeatedFlightState() {
+BOOL KillerCannon::AdvanceDefeatedFlightState() {
     s32 tileRow;
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -381,14 +381,14 @@ BOOL UnkStruct_02151d88::AdvanceDefeatedFlightState() {
     return 1;
 }
 
-s32 UnkStruct_02151d88::TryCreateModelsOrLocateTex() {
+s32 KillerCannon::TryCreateModelsOrLocateTex() {
     if (mKind == 0) {
         NNSG3dResFileHeader *modelFile = FindSlotFileData(0x58d);
         void *nsbcaFile = FindSlotFileData(0x58c);
         if (mMagnumBatteryNsbmdAndNsbca.TryInitModelAndAnm(modelFile, nsbcaFile, 0, 0, 0) == 0) {
             return 0;
         }
-        if (mUnk_514.InitModelRenderObject(FindSlotFileData(0x58e), 0, 0) == 0) {
+        if (mBodyNsbmd.InitModelRenderObject(FindSlotFileData(0x58e), 0, 0) == 0) {
             return 0;
         }
     } else {
@@ -398,14 +398,14 @@ s32 UnkStruct_02151d88::TryCreateModelsOrLocateTex() {
         if (mIKillerAshibaNsbmd.InitModelRenderObject(FindSlotFileData(0xc705052f), 0, 0) == 0) {
             return 0;
         }
-        if (mUnk_514.InitModelRenderObject(FindSlotFileData(0xc7060530), 0, 0) == 0) {
+        if (mBodyNsbmd.InitModelRenderObject(FindSlotFileData(0xc7060530), 0, 0) == 0) {
             return 0;
         }
     }
     return 1;
 }
 
-s32 UnkStruct_02151d88::TryInitOnCreate() {
+s32 KillerCannon::TryInitOnCreate() {
     if (mKindNumber == 248) {
         mKind = 1;
     } else {
@@ -416,8 +416,8 @@ s32 UnkStruct_02151d88::TryInitOnCreate() {
     }
     mPendingReactions = mPendingReactions & ~6;
     mPos.y = mPos.y - 0x1000;
-    func_0205a2d8(mUnk_514.mUnk_58, 1, 128);
-    func_0205a2d8(mUnk_514.mUnk_58, 1, 1024);
+    func_0205a2d8(mBodyNsbmd.mUnk_58, 1, 128);
+    func_0205a2d8(mBodyNsbmd.mUnk_58, 1, 1024);
     if (mKind != 0) {
         func_0205a2d8(mIKillerHoudaiNsbmd.mUnk_58, 1, 128);
         func_0205a2d8(mIKillerHoudaiNsbmd.mUnk_58, 1, 1024);
@@ -502,7 +502,7 @@ s32 UnkStruct_02151d88::TryInitOnCreate() {
     return 1;
 }
 
-s32 UnkStruct_02151d88::AdvanceOnExecute() {
+s32 KillerCannon::AdvanceOnExecute() {
     AdvanceCurrentFuncOrDefault();
     AdvancePulseScale();
     mBounds.RefreshBounds();
@@ -515,7 +515,7 @@ s32 UnkStruct_02151d88::AdvanceOnExecute() {
     return 1;
 }
 
-s32 UnkStruct_02151d88::DrawObject() {
+s32 KillerCannon::DrawObject() {
     Rotation angles = mRotation;
     Vector drawPos(mPos);
     Vector drawScale(mScale);
@@ -524,8 +524,8 @@ s32 UnkStruct_02151d88::DrawObject() {
         drawPos.z = drawPos.z - 0x1000;
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
         ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
-        mUnk_514.mUnk_60 = data_0208b6e8;
-        mUnk_514.DrawWithScale(&drawScale);
+        mBodyNsbmd.mUnk_60 = data_0208b6e8;
+        mBodyNsbmd.DrawWithScale(&drawScale);
         drawScale.x = mPulseScale.x;
         drawScale.y = mPulseScale.y;
         drawScale.z = mPulseScale.z;
@@ -545,8 +545,8 @@ s32 UnkStruct_02151d88::DrawObject() {
                 func_ov000_020a04c0(&drawPos, &angles, 1);
                 func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
                 ConcatRotationsYXZ(&data_0208b6e8, angles.mAngleX, angles.mAngleY, angles.mAngleZ);
-                mUnk_514.mUnk_60 = data_0208b6e8;
-                mUnk_514.DrawWithScale(&drawScale);
+                mBodyNsbmd.mUnk_60 = data_0208b6e8;
+                mBodyNsbmd.DrawWithScale(&drawScale);
             }
         }
         drawPos.x = mMiddlePartPos.x;
@@ -575,8 +575,8 @@ s32 UnkStruct_02151d88::DrawObject() {
             for (u8 i = 0; i < mSegmentCount; i++) {
                 func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
                 ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
-                mUnk_514.mUnk_60 = data_0208b6e8;
-                mUnk_514.DrawWithScale(&drawScale);
+                mBodyNsbmd.mUnk_60 = data_0208b6e8;
+                mBodyNsbmd.DrawWithScale(&drawScale);
                 drawPos.y = drawPos.y + (drawScale.y << 4);
             }
         }
@@ -597,9 +597,9 @@ s32 UnkStruct_02151d88::DrawObject() {
     return 1;
 }
 
-void UnkStruct_02151d88::NotifyEndRequested() {}
+void KillerCannon::NotifyEndRequested() {}
 
-s32 UnkStruct_02151d88::Release() {
+s32 KillerCannon::Release() {
     mBounds.RemoveFromList();
     return 1;
 }

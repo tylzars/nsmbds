@@ -8,13 +8,14 @@
 #include "main/code_020a0edc.h"
 #include "main/code_020018ec.h"
 
-class UnkStruct_02151d88;
-typedef BOOL (UnkStruct_02151d88::*Unk02151d88Fn)();
+class KillerCannon;
+typedef BOOL (KillerCannon::*Unk02151d88Fn)();
 
-class UnkStruct_02151d88 : public ReactiveObject {
+// KillerCannon: houdai is Japanese for a gun battery or gun emplacement.
+class KillerCannon : public ReactiveObject {
 public:
-    UnkStruct_02151d88();
-    virtual ~UnkStruct_02151d88();
+    KillerCannon();
+    virtual ~KillerCannon();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
@@ -30,7 +31,7 @@ public:
 
     /* 3f4 */ UnkStruct_02019948 mIKillerHoudaiNsbmd;
     /* 484 */ UnkStruct_02019948 mIKillerAshibaNsbmd;
-    /* 514 */ UnkStruct_02019948 mUnk_514;
+    /* 514 */ UnkStruct_02019948 mBodyNsbmd;
     /* 5a4 */ UnkStruct_020194e0 mMagnumBatteryNsbmdAndNsbca;
     /* 64c */ BoundsRecord mBoundsRecord;
     /* 668 */ Bounds mBounds;

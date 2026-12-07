@@ -353,7 +353,7 @@ BOOL UnkStruct_02178b04::func_ov066_02177ac8(s32 a) {
     }
     s8 v2 = mCurrentFuncStep;
     if (v2 == 0) {
-        UnkStruct_021526e0 *v3 = (UnkStruct_021526e0 *) CreateWithMaskedParam(&mPos, ((mUnk_08 & 1) << 4) | 1);
+        Togezo *v3 = (Togezo *) CreateWithMaskedParam(&mPos, ((mUnk_08 & 1) << 4) | 1);
         if (v3 != 0) {
             v3->mFirstCarrierObjectId = mId;
             v3->mIsCarried = 1;
@@ -378,7 +378,7 @@ BOOL UnkStruct_02178b04::func_ov066_02177ac8(s32 a) {
             return TRUE;
         }
         if ((((u32) mUnk_3f4[1].mUnk_90.mUnk_04 << 4) >> 16) == 0x3b && mUnk_5ac != 0) {
-            UnkStruct_021526e0 *v6 = (UnkStruct_021526e0 *) func_0204d6a8(mUnk_5ac);
+            Togezo *v6 = (Togezo *) func_0204d6a8(mUnk_5ac);
             if (v6 != 0) {
                 v6->mIsCarried = 0;
                 func_ov066_02177cfc(v6);

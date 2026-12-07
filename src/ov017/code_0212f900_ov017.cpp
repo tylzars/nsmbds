@@ -930,7 +930,7 @@ BOOL ThunderJugem::AdvanceFlyThenThrow() {
     return 1;
 }
 
-void ThunderJugem::SetThrownVelocity(UnkStruct_021526e0 *a) {
+void ThunderJugem::SetThrownVelocity(Togezo *a) {
     s32 r = FindNearestSlotObject(0, 0)->mVelocity.x;
     if (func_ov000_0209acd4(this, &mPos) != 0) {
         r -= 0x1000;
@@ -951,7 +951,7 @@ BOOL ThunderJugem::AdvanceCreateAndThrow() {
     s8 s = mCurrentFuncStep;
     if (s == 0) {
         mCurrentFuncStep = s + 1;
-        UnkStruct_021526e0 *q = (UnkStruct_021526e0 *) CreateWithMaskedParam(&mPos, 0x1001);
+        Togezo *q = (Togezo *) CreateWithMaskedParam(&mPos, 0x1001);
         if (q != 0) {
             q->mSecondCarrierObjectId = mId;
             q->mIsCarried = 1;
@@ -963,7 +963,7 @@ BOOL ThunderJugem::AdvanceCreateAndThrow() {
     } else {
         AdvanceSidewaysFlight(0);
         if ((((u32) mModel.mUnk_90.mUnk_04 << 4) >> 16) == 0x37 && mCarriedObjectId != 0) {
-            UnkStruct_021526e0 *r = (UnkStruct_021526e0 *) func_0204d6a8(mCarriedObjectId);
+            Togezo *r = (Togezo *) func_0204d6a8(mCarriedObjectId);
             if (r != 0) {
                 r->mIsCarried = 0;
                 SetThrownVelocity(r);

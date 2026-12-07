@@ -18,10 +18,10 @@ struct Unk02149f0cA {
     /* 0c */ Unk02149f0cA *mUnk_0c;
 };
 
-class UnkStruct_0214a9b4 : public UnkStruct_0214929c {
+class MagKiller : public Killer {
 public:
-    UnkStruct_0214a9b4() {}
-    virtual ~UnkStruct_0214a9b4() {}
+    MagKiller() {}
+    virtual ~MagKiller() {}
 };
 
 class ObjRotCannon : public ReactiveObject {
@@ -62,8 +62,8 @@ public:
     /* 714 */ s8 mCurrentFuncSteps[8];
 };
 
-Process *func_ov042_0214a8f8();
-Process *func_ov042_0214a95c();
+Process *CreateMagKiller();
+Process *CreateKiller();
 void func_ov042_0214b024(ObjRotCannon *column, SlotPlayer *touchingObject);
 void FlagContactAndFallOnGiant(ObjRotCannon *column, SlotPlayer *touchingObject);
 

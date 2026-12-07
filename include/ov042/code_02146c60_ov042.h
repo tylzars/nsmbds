@@ -3,13 +3,13 @@
 #include "types.h"
 #include "ov000/code_020986e0.h"
 
-class UnkStruct_02151c4c;
-typedef BOOL (UnkStruct_02151c4c::*Unk02151c4cFn)();
+class KillerCreator;
+typedef BOOL (KillerCreator::*Unk02151c4cFn)();
 
-class UnkStruct_02151c4c : public ReactiveObject {
+class KillerCreator : public ReactiveObject {
 public:
-    UnkStruct_02151c4c() {}
-    virtual ~UnkStruct_02151c4c() {}
+    KillerCreator() {}
+    virtual ~KillerCreator() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     void RequestEndUnlessMatchesSlotObject();
@@ -40,8 +40,8 @@ public:
 extern Unk02151c4cFn gAdvanceCreateAtHeadOffsetsFunc;
 extern Unk02151c4cFn gAdvanceCreateWhilePlayerInRectFunc;
 extern Unk02151c4cFn gAdvanceCreateAtTailOffsetsFunc;
-extern const s32 data_ov042_021517ec[8];
-extern const s32 data_ov042_0215180c[8];
+extern const s32 gViewOffsetXByIndex[8];
+extern const s32 gViewOffsetYByIndex[8];
 
-BOOL func_ov042_021474d0(void);
-Process *func_ov042_021474e8(void);
+BOOL LoadKillerNsbmdWrapper(void);
+Process *CreateKillerCreator(void);

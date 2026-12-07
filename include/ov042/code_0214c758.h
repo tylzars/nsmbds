@@ -25,9 +25,9 @@ struct Unk0214c758A {
 
 extern const u8 gTransientInitByteByTileValue[4];
 extern const s16 gPushVelocityXByFacing[2];
-extern const TileBoundsRecord data_ov042_021519ec;
-extern const TileBoundsRecord data_ov042_021519f8;
-extern const TileBoundsRecord data_ov042_02151a04;
+extern const TileBoundsRecord gBombheiUndersideBounds;
+extern const TileBoundsRecord gBombheiTopBounds;
+extern const TileBoundsRecord gBombheiSideBounds;
 extern const s32 gStartVelocityXByKind[4];
 extern const s32 gStartVelocityYByKind[4];
 extern const ColliderParams gBombheiColliderParams;

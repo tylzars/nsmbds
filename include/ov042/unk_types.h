@@ -11,42 +11,42 @@ typedef struct Unk02151aa4 {
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
 } Unk02151aa4;
-extern const Unk02151aa4 data_ov042_02151aa4;
+extern const Unk02151aa4 gTogezoUndersideBounds;
 
 typedef struct Unk02151ab0 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
 } Unk02151ab0;
-extern const Unk02151ab0 data_ov042_02151ab0;
+extern const Unk02151ab0 gTogezoTopBounds;
 
 typedef struct Unk02151abc {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
 } Unk02151abc;
-extern const Unk02151abc data_ov042_02151abc;
+extern const Unk02151abc gTogezoSideBounds;
 
 typedef struct Unk02151ac8 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
 } Unk02151ac8;
-extern const Unk02151ac8 data_ov042_02151ac8;
+extern const Unk02151ac8 gPaipoUndersideBounds;
 
 typedef struct Unk02151ad4 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
 } Unk02151ad4;
-extern const Unk02151ad4 data_ov042_02151ad4;
+extern const Unk02151ad4 gPaipoTopBounds;
 
 typedef struct Unk02151ae0 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
 } Unk02151ae0;
-extern const Unk02151ae0 data_ov042_02151ae0;
+extern const Unk02151ae0 gPaipoSideBounds;
 
 extern const ColliderParams gColliderParams;
 extern const s16 gSlideVelocityXByFacing[2];
@@ -96,15 +96,16 @@ public:
     /* 464 */ u8 mUnk_464;
 };
 
-class UnkStruct_021526e0;
-typedef BOOL (UnkStruct_021526e0::*Unk021526e0Fn)();
+class Togezo;
+typedef BOOL (Togezo::*Unk021526e0Fn)();
 
 class Collider;
 
-class UnkStruct_021526e0 : public ReactiveObject {
+// Togezo is the Japanese name of the Spiny; toge is Japanese for a spike.
+class Togezo : public ReactiveObject {
 public:
-    UnkStruct_021526e0() {}
-    virtual ~UnkStruct_021526e0();
+    Togezo() {}
+    virtual ~Togezo();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -141,10 +142,10 @@ public:
     BOOL AdvanceFlipFacingAndRotateYaw();
     BOOL AdvanceUpsideDownPitchAndFunc();
     BOOL AdvanceRecoveryCountdown();
-    BOOL func_ov042_0215061c();
+    BOOL AdvanceMoveAlongCeiling();
     BOOL AdvanceUpsideDownUntilRecovered();
     BOOL AdvanceMoveUntilWallOrTile();
-    BOOL func_ov042_02150f18();
+    BOOL AdvanceRollAndReflect();
     BOOL AdvanceUntilNotCarried();
 
     /* 3f4 */ UnkStruct_020194e0 mTogezoNsbmdAndNsbca;
@@ -155,16 +156,16 @@ public:
     /* 5cc */ ColliderParams mColliderParams;
     /* 5e8 */ s32 mFirstCarrierObjectId;
     /* 5ec */ s32 mSecondCarrierObjectId;
-    /* 5f0 */ TileBoundsRecord mUnk_5f0;
-    /* 5fc */ TileBoundsRecord mUnk_5fc;
-    /* 608 */ TileBoundsRecord mUnk_608;
+    /* 5f0 */ TileBoundsRecord mUndersideBounds;
+    /* 5fc */ TileBoundsRecord mTopBounds;
+    /* 608 */ TileBoundsRecord mSideBounds;
     /* 614 */ s32 mUnk_614;
     /* 618 */ u16 mRecoveryHoldRemaining;
     /* 61a */ u8 pad_61a[0x2];
     /* 61c */ s32 mCounter;
-    /* 620 */ u8 mUnk_620;
-    /* 621 */ u8 mUnk_621;
-    /* 622 */ u8 mUnk_622;
+    /* 620 */ u8 mFlaggedTileEntrancesRemaining;
+    /* 621 */ u8 mHasUsedSavedFacing;
+    /* 622 */ u8 mIsFlippingFacing;
     /* 623 */ u8 mIsInFlaggedTileOrBelowLimit;
     /* 624 */ u8 mWasInFlaggedTileOrBelowLimit;
     /* 625 */ u8 mSavedFacing;
@@ -173,7 +174,7 @@ public:
     /* 628 */ u8 mModelKind;
     /* 629 */ s8 mCurrentFuncStep;
     /* 62a */ u8 mIsHidden;
-    /* 62b */ u8 mUnk_62b;
+    /* 62b */ u8 mHasEnteredMoveAlongCeiling;
     /* 62c */ u8 mTimer;
     /* 62d */ u8 pad_62d[0x3];
 };

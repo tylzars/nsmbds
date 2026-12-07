@@ -513,7 +513,7 @@
   counter itself, `gEntryId = i;` (func_0201e944).
 - The zero stored in a loop and a local that starts at zero share one register, a copy of the index's zero made after
   the last store before the loop -> literal zeros in and after the loop, and `s32 v = 0;` after the loop
-  (UnkStruct_02151d88::func_v0).
+  (KillerCannon::func_v0).
 - A spilled flag loaded inside the first loop as the zero it stores, its store next to the counter's `mov rX, #0` -> the
   flag is first set after that loop, in a chain (`m = v = 0;`), and the loop stores 0
   (UnkStruct_020ee5b0::ResolveContacts, ResolveContacts).

@@ -13,15 +13,15 @@
 #include "ov042/code_02148544.h"
 #include "code_02044cc8.h"
 
-Unk0214929cFn gAdvanceFlyAndCreateEmitterFunc = &UnkStruct_0214929c::AdvanceFlyAndCreateEmitter;
+Unk0214929cFn gAdvanceFlyAndCreateEmitterFunc = &Killer::AdvanceFlyAndCreateEmitter;
 
 const u16 gTiltSpeedPerCallByKind[2] = {0x100, 0x200};
-const s16 data_ov042_02151874[2] = {0x4000, -0x4000};
+const s16 gShotYawByFacing[2] = {0x4000, -0x4000};
 const u16 gTiltLimitByKind[2] = {0x1400, 0x1400};
 const s32 gSmallRearOffsetXByFacing[2] = {-0x8000, 0x8000};
 const s32 gBigRearOffsetXByFacing[2] = {-0x21000, 0x21000};
 const s32 gVelocityXByFacing[2] = {0x1000, -0x1000};
-const s32 data_ov042_02151880[2] = {0x1000, -0x1000};
+const s32 gShotTargetVelocityXByFacing[2] = {0x1000, -0x1000};
 const u8 gTiltSpeedKindPattern[12] = {0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1};
 const s16 gPitchByFixedHeading[10] = {1, 0, -0x8000, 0, 0x4000, -0x4000, 0x2000, 0x6000, -0x6000, -0x2000};
 const ColliderParams gSmallShotColliderParams = {0, 0, 0x8000, 0x7000, 8, 0, 0x93, 0xfffc, 0, func_ov000_02098c78};
@@ -30,18 +30,18 @@ const s32 gVelocityYByFixedHeading[8] = {0, 0, -0x1000, 0x1000, -0xaaa, -0xaaa, 
 const s32 gSlopeLineByFacing[8] = {0x20000, 0xc000, 0xc000, 0x1c000, -0xc000, 0x1c000, -0x20000, 0xc000};
 const s32 gVelocityXByFixedHeading[8] = {0x1000, -0x1000, 0, 0, -0xaaa, 0xaaa, 0xaaa, -0xaaa};
 
-ProcessKindRecord data_ov042_02151fb0 = {{func_ov042_0214a95c, 0x1b, 0x26}, LoadKillerNsbmd};
-ProcessKindRecord data_ov042_02151fbc = {{func_ov042_0214a8f8, 0xee, 0x27}, LoadMagKillerNsbmd};
+ProcessKindRecord gKillerRecord = {{CreateKiller, 0x1b, 0x26}, LoadKillerNsbmd};
+ProcessKindRecord gMagKillerRecord = {{CreateMagKiller, 0xee, 0x27}, LoadMagKillerNsbmd};
 
 inline Vector::Vector() {}
 inline UnkStruct_020030a4::~UnkStruct_020030a4() {}
 
-Process *func_ov042_0214a95c() {
-    return new UnkStruct_0214929c();
+Process *CreateKiller() {
+    return new Killer();
 }
 
-Process *func_ov042_0214a8f8() {
-    return new UnkStruct_0214a9b4();
+Process *CreateMagKiller() {
+    return new MagKiller();
 }
 
 BOOL LoadKillerNsbmd() {
@@ -54,7 +54,7 @@ BOOL LoadMagKillerNsbmd(void) {
     return 1;
 }
 
-BOOL UnkStruct_0214929c::SetCurrentFunc(Unk0214929cFn *newFuncEntry) {
+BOOL Killer::SetCurrentFunc(Unk0214929cFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -67,14 +67,14 @@ BOOL UnkStruct_0214929c::SetCurrentFunc(Unk0214929cFn *newFuncEntry) {
     return TRUE;
 }
 
-void UnkStruct_0214929c::AdvanceCurrentFuncOrDefault() {
+void Killer::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == 0) {
         SetCurrentFunc(&gAdvanceFlyAndCreateEmitterFunc);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
-void UnkStruct_0214929c::StartPlayerStompJump(SlotPlayer *player, s32 inputAmount) {
+void Killer::StartPlayerStompJump(SlotPlayer *player, s32 inputAmount) {
     s32 scaledAmount = inputAmount + player->mPowerRecord->mUnk_20;
     if (player->mPower == 4) {
         scaledAmount = (s32) (((s64) scaledAmount * 0xd00 + 0x800) >> 12);
@@ -87,7 +87,7 @@ void UnkStruct_0214929c::StartPlayerStompJump(SlotPlayer *player, s32 inputAmoun
         CreateEmitterAt(0xf6, &burstPosition);
         CreateEmitterAt(0xf7, &burstPosition);
     }
-    if (mUnk_5d0 != 0) {
+    if (mHighParamNibble != 0) {
         player->func_ov011_0212be70(scaledAmount, 0, 0, 1, player->mUnk_7b8);
     } else {
         player->TryJumpWithSpeed(scaledAmount, 0, 0, 1, player->mUnk_7b8);
@@ -95,7 +95,7 @@ void UnkStruct_0214929c::StartPlayerStompJump(SlotPlayer *player, s32 inputAmoun
     data_ov000_020ca290 = 4;
 }
 
-void UnkStruct_0214929c::RequestEndOnEvent(ReactiveObject *touchingObject) {
+void Killer::RequestEndOnEvent(ReactiveObject *touchingObject) {
     Vector burstPosition;
     burstPosition.x = mPos.x;
     burstPosition.y = mPos.y;
@@ -124,7 +124,7 @@ void UnkStruct_0214929c::RequestEndOnEvent(ReactiveObject *touchingObject) {
     }
 }
 
-void UnkStruct_0214929c::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other) {
+void Killer::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other) {
     BOOL isDefaultFunc = mCurrentFuncEntry == &gAdvanceFlyAndCreateEmitterFunc;
     if (isDefaultFunc == 0) {
         return;
@@ -158,7 +158,7 @@ void UnkStruct_0214929c::ResolveContactWithPlayer(Collider *collider, ReactiveOb
     mSlopeLine.RemoveFromList();
 }
 
-void UnkStruct_0214929c::ReactToStomp() {
+void Killer::ReactToStomp() {
     mTargetVelocity.y = -0x4000;
     StartDefeatedFlight(0, 0, -0x300, 0);
     mCollider.RemoveFromColliderList();
@@ -173,7 +173,7 @@ void UnkStruct_0214929c::ReactToStomp() {
     }
 }
 
-void UnkStruct_0214929c::ReactToPowerThreeContact() {
+void Killer::ReactToPowerThreeContact() {
     ReactiveObject::ReactToPowerThreeContact();
     if (mHasSlopeLineAndCollider != 0) {
         mSlopeLine.RemoveFromList();
@@ -186,11 +186,11 @@ void UnkStruct_0214929c::ReactToPowerThreeContact() {
     }
 }
 
-void UnkStruct_0214929c::ReactToEnemyContact() {
-    UnkStruct_0214929c::ReactToStomp();
+void Killer::ReactToEnemyContact() {
+    Killer::ReactToStomp();
 }
 
-void UnkStruct_0214929c::ReactToGroundPoundDive() {
+void Killer::ReactToGroundPoundDive() {
     u32 verticalPosition;
     if (mIsSmall != 0) {
         ReactiveObject::ReactToGroundPoundDive();
@@ -235,7 +235,7 @@ void UnkStruct_0214929c::ReactToGroundPoundDive() {
     RequestEndAndAdjustEntry(1);
 }
 
-BOOL UnkStruct_0214929c::TryResolveSlopeLineContacts() {
+BOOL Killer::TryResolveSlopeLineContacts() {
     SlotPlayer *kindOneObject;
     SlotPlayer *kindTwoObject;
     s32 seen = 0;
@@ -259,10 +259,10 @@ BOOL UnkStruct_0214929c::TryResolveSlopeLineContacts() {
             if (kindOneObject->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
                 if (kindOneObject->mPower == 4) {
                     func_ov000_0209a5bc(kindOneObject, 0x480, 0);
-                    UnkStruct_0214929c::ReactToStomp();
+                    Killer::ReactToStomp();
                 } else {
                     mOwnerSlot = kindOneObject->mOwnerSlot;
-                    UnkStruct_0214929c::ReactToGroundPoundDive();
+                    Killer::ReactToGroundPoundDive();
                 }
                 return 1;
             }
@@ -289,7 +289,7 @@ BOOL UnkStruct_0214929c::TryResolveSlopeLineContacts() {
         if (kindTwoObject->mKindNumber == 0x1f) {
             return 0;
         }
-        UnkStruct_0214929c::ReactToStomp();
+        Killer::ReactToStomp();
         return 1;
     }
     if (seen == 3) {
@@ -299,7 +299,7 @@ BOOL UnkStruct_0214929c::TryResolveSlopeLineContacts() {
     return 0;
 }
 
-void UnkStruct_0214929c::InitSlopeLine() {
+void Killer::InitSlopeLine() {
     u32 tableIndex = mFacing * 4;
     mSlopeLine.func_0201b918(this, gSlopeLineByFacing[tableIndex], gSlopeLineByFacing[tableIndex + 1],
                              gSlopeLineByFacing[tableIndex + 2], gSlopeLineByFacing[tableIndex + 3]);
@@ -308,7 +308,7 @@ void UnkStruct_0214929c::InitSlopeLine() {
     mHasSlopeLineAndCollider = 1;
 }
 
-void UnkStruct_0214929c::GrowScaleDepthToHeight() {
+void Killer::GrowScaleDepthToHeight() {
     mScale.z = mScale.z + 32;
     s32 heightScale = mScale.y;
     if (mScale.z >= heightScale) {
@@ -316,7 +316,7 @@ void UnkStruct_0214929c::GrowScaleDepthToHeight() {
     }
 }
 
-void UnkStruct_0214929c::AdvanceTiltBetweenLimits() {
+void Killer::AdvanceTiltBetweenLimits() {
     if (mIsSmall == 0) {
         return;
     }
@@ -344,7 +344,7 @@ void UnkStruct_0214929c::AdvanceTiltBetweenLimits() {
     }
 }
 
-BOOL UnkStruct_0214929c::AdvanceFlyAndCreateEmitter() {
+BOOL Killer::AdvanceFlyAndCreateEmitter() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -352,7 +352,7 @@ BOOL UnkStruct_0214929c::AdvanceFlyAndCreateEmitter() {
         mSpeedPatternIndex = 0;
     } else if (step != -1) {
         AdvancePosByVelocity();
-        if (mUnk_5d0 != 0) {
+        if (mHighParamNibble != 0) {
             mPos.x = mPos.x + data_ov000_020caed8[0].x;
         }
         if (mEmitterStartTimer != 0) {
@@ -416,7 +416,7 @@ BOOL UnkStruct_0214929c::AdvanceFlyAndCreateEmitter() {
     return 1;
 }
 
-s32 UnkStruct_0214929c::TryCreateModelsOrLocateTex() {
+s32 Killer::TryCreateModelsOrLocateTex() {
     if (mIsSmall != 0) {
         if (!mModel.InitModelRenderObject(FindSlotFileData(0xc70a056f), 0, 0)) {
             return 0;
@@ -429,7 +429,7 @@ s32 UnkStruct_0214929c::TryCreateModelsOrLocateTex() {
     return 1;
 }
 
-s32 UnkStruct_0214929c::TryInitOnCreate() {
+s32 Killer::TryInitOnCreate() {
     u32 heading;
     u32 direction;
     if (mKindNumber == 27) {
@@ -442,7 +442,7 @@ s32 UnkStruct_0214929c::TryInitOnCreate() {
         return 0;
     }
     u32 parameter = mUnk_08;
-    mUnk_5d0 = parameter >> 28 & 15;
+    mHighParamNibble = parameter >> 28 & 15;
     mIsTiltDecreasing = 0;
     mHasSlopeLineAndCollider = 0;
     mEmitterHandle = 0;
@@ -485,10 +485,10 @@ s32 UnkStruct_0214929c::TryInitOnCreate() {
         mVelocity.x = gVelocityXByFacing[mFacing];
         mVelocity.y = 0;
         mVelocity.z = 0;
-        mTargetVelocity.x = data_ov042_02151880[mFacing];
+        mTargetVelocity.x = gShotTargetVelocityXByFacing[mFacing];
         mTargetVelocity.y = -0x8000;
         mTargetVelocity.z = 0;
-        mRotation.mAngleY = data_ov042_02151874[mFacing];
+        mRotation.mAngleY = gShotYawByFacing[mFacing];
         if (mIsSmall == 0) {
             mStartTimer = 0x40;
             mEmitterStartTimer = 0x40;
@@ -523,41 +523,41 @@ s32 UnkStruct_0214929c::TryInitOnCreate() {
         mColliderHalfWidth = 0x15000;
         mColliderHalfHeight = 0x1c000;
         mHasSlopeLineAndCollider = 1;
-        s32 t5;
-        s32 t4;
-        s32 t2;
-        s32 t3;
+        s32 leftTopOffset;
+        s32 leftBottomOffset;
+        s32 rightTopOffset;
+        s32 rightBottomOffset;
         s32 colliderOffset = 0xa000;
-        s32 w = 0x18000;
+        s32 deepBottomOffset = 0x18000;
         if (mFacing != 0) {
             mColliderOffsetX = colliderOffset;
             mSecondCollider.mUnk_14.mOffsetX = -0x16000;
             mSecondCollider.mUnk_14.mOffsetY = 0;
             mSecondCollider.mUnk_14.mHalfWidth = 0xb000;
             mSecondCollider.mUnk_14.mHalfHeight = 0;
-            t4 = -colliderOffset;
-            t3 = -w;
-            t5 = 0x3000;
-            t2 = 0x14000;
+            leftBottomOffset = -colliderOffset;
+            rightBottomOffset = -deepBottomOffset;
+            leftTopOffset = 0x3000;
+            rightTopOffset = 0x14000;
         } else {
             mColliderOffsetX = -colliderOffset;
             mSecondCollider.mUnk_14.mOffsetX = 0x16000;
             mSecondCollider.mUnk_14.mOffsetY = 0;
             mSecondCollider.mUnk_14.mHalfWidth = 0xb000;
             mSecondCollider.mUnk_14.mHalfHeight = 0;
-            t4 = -w;
-            t5 = 0x14000;
-            t2 = 0x3000;
-            t3 = -colliderOffset;
+            leftBottomOffset = -deepBottomOffset;
+            leftTopOffset = 0x14000;
+            rightTopOffset = 0x3000;
+            rightBottomOffset = -colliderOffset;
         }
         mCollider.mUnk_14.mOffsetX = mColliderOffsetX;
         mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
         mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
         mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
-        mSecondCollider.mUnk_8c = t5;
-        mSecondCollider.mUnk_90 = t4;
-        mSecondCollider.mUnk_94 = t2;
-        mSecondCollider.mUnk_98 = t3;
+        mSecondCollider.mUnk_8c = leftTopOffset;
+        mSecondCollider.mUnk_90 = leftBottomOffset;
+        mSecondCollider.mUnk_94 = rightTopOffset;
+        mSecondCollider.mUnk_98 = rightBottomOffset;
         mSecondCollider.AddToColliderList();
     } else {
         if (mFacing != 0) {
@@ -570,7 +570,7 @@ s32 UnkStruct_0214929c::TryInitOnCreate() {
     return 1;
 }
 
-BOOL UnkStruct_0214929c::AdvanceNormalState() {
+BOOL Killer::AdvanceNormalState() {
     if (mIsSmall == 0) {
         if (mSlopeLineOffTimer != 0) {
             mSlopeLineOffTimer = mSlopeLineOffTimer - 1;
@@ -589,7 +589,7 @@ BOOL UnkStruct_0214929c::AdvanceNormalState() {
     return 1;
 }
 
-s32 UnkStruct_0214929c::DrawObject() {
+s32 Killer::DrawObject() {
     Vector drawPosition(mPos);
     Rotation drawAngles = mRotation;
     RefreshDrawScale();
@@ -602,9 +602,9 @@ s32 UnkStruct_0214929c::DrawObject() {
     return 1;
 }
 
-void UnkStruct_0214929c::NotifyEndRequested() {}
+void Killer::NotifyEndRequested() {}
 
-s32 UnkStruct_0214929c::Release() {
+s32 Killer::Release() {
     if (mIsSmall != 0) {
         data_ov000_020ca280 = data_ov000_020ca280 - 1;
     }

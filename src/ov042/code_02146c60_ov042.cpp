@@ -11,16 +11,16 @@
 
 inline Vector::Vector() {}
 
-Process *func_ov042_021474e8(void) {
-    return new UnkStruct_02151c4c();
+Process *CreateKillerCreator(void) {
+    return new KillerCreator();
 }
 
-BOOL func_ov042_021474d0(void) {
+BOOL LoadKillerNsbmdWrapper(void) {
     LoadKillerNsbmd();
     return 1;
 }
 
-BOOL UnkStruct_02151c4c::SetCurrentFunc(Unk02151c4cFn *newFuncEntry) {
+BOOL KillerCreator::SetCurrentFunc(Unk02151c4cFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -33,14 +33,14 @@ BOOL UnkStruct_02151c4c::SetCurrentFunc(Unk02151c4cFn *newFuncEntry) {
     return TRUE;
 }
 
-void UnkStruct_02151c4c::AdvanceCurrentFuncOrDefault() {
+void KillerCreator::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == 0) {
         SetCurrentFunc(&gAdvanceCreateWhilePlayerInRectFunc);
     }
     (this->**mCurrentFuncEntry)();
 }
 
-BOOL UnkStruct_02151c4c::TryFindPlayerInXRange() {
+BOOL KillerCreator::TryFindPlayerInXRange() {
     if (GetSlotCount() == 1) {
         SlotPlayer *currentPlayer = GetCurrentSlotObject();
         s32 currentHorizontal = currentPlayer->mPos.x;
@@ -64,7 +64,7 @@ BOOL UnkStruct_02151c4c::TryFindPlayerInXRange() {
     return 0;
 }
 
-BOOL UnkStruct_02151c4c::IsPlayerInsideRect(SlotPlayer *player) {
+BOOL KillerCreator::IsPlayerInsideRect(SlotPlayer *player) {
     s32 rectValues[4];
     FindZoneRectById(mRectId, rectValues);
     s32 rectLeft = rectValues[0];
@@ -79,7 +79,7 @@ BOOL UnkStruct_02151c4c::IsPlayerInsideRect(SlotPlayer *player) {
     return 0;
 }
 
-void UnkStruct_02151c4c::CreateObjectAtHeightKind(SlotPlayer *player) {
+void KillerCreator::CreateObjectAtHeightKind(SlotPlayer *player) {
     Vector createPos;
     createPos.x = 0;
     createPos.y = 0;
@@ -97,7 +97,7 @@ void UnkStruct_02151c4c::CreateObjectAtHeightKind(SlotPlayer *player) {
     CreateWithStartValues(27, 3, &createPos, 0, 0, 0);
 }
 
-BOOL UnkStruct_02151c4c::AdvanceCreateWhilePlayerInRect() {
+BOOL KillerCreator::AdvanceCreateWhilePlayerInRect() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -125,7 +125,7 @@ BOOL UnkStruct_02151c4c::AdvanceCreateWhilePlayerInRect() {
     return 1;
 }
 
-BOOL UnkStruct_02151c4c::AdvanceCreateAtHeadOffsets() {
+BOOL KillerCreator::AdvanceCreateAtHeadOffsets() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -141,8 +141,8 @@ BOOL UnkStruct_02151c4c::AdvanceCreateAtHeadOffsets() {
                 createPos.y = 0;
                 createPos.z = 0;
                 for (u8 i = 0; i < 4; i++) {
-                    createPos.x = data_ov042_021517ec[i] + gViewLeft[mSlotIndex];
-                    createPos.y = -(gViewTop[mSlotIndex] + data_ov042_0215180c[i]);
+                    createPos.x = gViewOffsetXByIndex[i] + gViewLeft[mSlotIndex];
+                    createPos.y = -(gViewTop[mSlotIndex] + gViewOffsetYByIndex[i]);
                     createPos.z = 0x80000;
                     CreateWithStartValues(27, i + 2, &createPos, 0, 0, 0);
                     StartSoundId(104, &createPos);
@@ -153,7 +153,7 @@ BOOL UnkStruct_02151c4c::AdvanceCreateAtHeadOffsets() {
     return 1;
 }
 
-BOOL UnkStruct_02151c4c::AdvanceCreateAtTailOffsets() {
+BOOL KillerCreator::AdvanceCreateAtTailOffsets() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -169,8 +169,8 @@ BOOL UnkStruct_02151c4c::AdvanceCreateAtTailOffsets() {
                 createPos.y = 0;
                 createPos.z = 0;
                 for (u8 i = 4; i < 8; i++) {
-                    createPos.x = data_ov042_021517ec[i] + gViewLeft[mSlotIndex];
-                    createPos.y = -(gViewTop[mSlotIndex] + data_ov042_0215180c[i]);
+                    createPos.x = gViewOffsetXByIndex[i] + gViewLeft[mSlotIndex];
+                    createPos.y = -(gViewTop[mSlotIndex] + gViewOffsetYByIndex[i]);
                     createPos.z = 0x80000;
                     CreateWithStartValues(27, i + 2, &createPos, 0, 0, 0);
                     StartSoundId(104, &createPos);
@@ -181,7 +181,7 @@ BOOL UnkStruct_02151c4c::AdvanceCreateAtTailOffsets() {
     return 1;
 }
 
-s32 UnkStruct_02151c4c::TryInitOnCreate() {
+s32 KillerCreator::TryInitOnCreate() {
     mHomeY = mPos.y;
     u32 param = mUnk_08;
     mHeightKind = param & 0xf;
@@ -197,7 +197,7 @@ s32 UnkStruct_02151c4c::TryInitOnCreate() {
     return 1;
 }
 
-void UnkStruct_02151c4c::RequestEndUnlessMatchesSlotObject() {
+void KillerCreator::RequestEndUnlessMatchesSlotObject() {
     if (GetSlotCount() == 1) {
         u8 inputSlotValue = GetObjectBySlot(data_020887f0)->mContainingRectId;
         if (inputSlotValue != mContainingRectId) {
@@ -216,24 +216,24 @@ void UnkStruct_02151c4c::RequestEndUnlessMatchesSlotObject() {
     RequestEndAndAdjustEntry(1);
 }
 
-s32 UnkStruct_02151c4c::AdvanceOnExecute() {
+s32 KillerCreator::AdvanceOnExecute() {
     AdvanceCurrentFuncOrDefault();
     RequestEndUnlessMatchesSlotObject();
     return 1;
 }
 
-ProcessKindRecord data_ov042_02151c38 = {{func_ov042_021474e8, 0x3a, 0x48}, func_ov042_021474d0};
+ProcessKindRecord gKillerCreatorRecord = {{CreateKillerCreator, 0x3a, 0x48}, LoadKillerNsbmdWrapper};
 static inline Unk02151c4cFn data_ov042_02151c28_inline() {
-    return &UnkStruct_02151c4c::AdvanceCreateWhilePlayerInRect;
+    return &KillerCreator::AdvanceCreateWhilePlayerInRect;
 }
 static inline Unk02151c4cFn data_ov042_02151c20_inline() {
-    return &UnkStruct_02151c4c::AdvanceCreateAtHeadOffsets;
+    return &KillerCreator::AdvanceCreateAtHeadOffsets;
 }
 static inline Unk02151c4cFn data_ov042_02151c30_inline() {
-    return &UnkStruct_02151c4c::AdvanceCreateAtTailOffsets;
+    return &KillerCreator::AdvanceCreateAtTailOffsets;
 }
-const s32 data_ov042_021517ec[8] = {-65536, 1048576, 262144, 786432, 1048576, -65536, -65536, 1048576};
+const s32 gViewOffsetXByIndex[8] = {-65536, 1048576, 262144, 786432, 1048576, -65536, -65536, 1048576};
 Unk02151c4cFn gAdvanceCreateWhilePlayerInRectFunc = data_ov042_02151c28_inline();
 Unk02151c4cFn gAdvanceCreateAtHeadOffsetsFunc = data_ov042_02151c20_inline();
 Unk02151c4cFn gAdvanceCreateAtTailOffsetsFunc = data_ov042_02151c30_inline();
-const s32 data_ov042_0215180c[8] = {131072, 524288, -65536, 884736, 327680, -65536, 622592, 622592};
+const s32 gViewOffsetYByIndex[8] = {131072, 524288, -65536, 884736, 327680, -65536, 622592, 622592};

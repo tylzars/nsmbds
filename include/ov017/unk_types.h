@@ -6,7 +6,7 @@
 #include "ov000/unk_types.h"
 #include "ov010/code_020cd7e0.h"
 
-class UnkStruct_021526e0;
+class Togezo;
 class ThunderJugem;
 class ThunderJugemLightning;
 
@@ -74,7 +74,7 @@ public:
     void RefreshEdgeAndClearContact();
     void CreateEmitterAtBoundsCenter();
     BOOL AdvanceCreateAndThrow();
-    void SetThrownVelocity(UnkStruct_021526e0 *a);
+    void SetThrownVelocity(Togezo *a);
     BOOL AdvanceFlyThenThrow();
     BOOL AdvanceFlipFacing();
     BOOL AdvanceCircleAndSwoop();

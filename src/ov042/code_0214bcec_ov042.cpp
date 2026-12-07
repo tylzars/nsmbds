@@ -24,7 +24,7 @@
 #include "code_02044cc8.h"
 #include "code_02059220.h"
 
-static inline Unk0214bcecFn func_ov042_0214bcec_inline1() {
+static inline Unk0214bcecFn GetSlideAndHalveAtWallsFunc() {
     return (Unk0214bcecFn) &Bombhei::AdvanceSlideAndHalveAtWalls;
 }
 
@@ -32,11 +32,11 @@ static inline Unk0214bcecFn func_ov042_0214bcec_inline5() {
     return (Unk0214bcecFn) &Bombhei::AdvanceMoveAndCountFuse;
 }
 
-static inline Unk0214bcecFn func_ov042_0214bcec_inline17() {
+static inline Unk0214bcecFn GetMoveFromParamVelocityFunc() {
     return (Unk0214bcecFn) &Bombhei::AdvanceMoveFromParamVelocity;
 }
 
-static inline Unk0214bcecFn func_ov042_0214bcec_inline2() {
+static inline Unk0214bcecFn GetMoveAndReverseAtWallsFunc() {
     return (Unk0214bcecFn) &Bombhei::AdvanceMoveAndReverseAtWalls;
 }
 
@@ -48,11 +48,11 @@ static inline Unk0214bcecFn func_ov042_0214bcec_inline28() {
     return (Unk0214bcecFn) &Bombhei::AdvanceExplodeAndBreakTiles;
 }
 
-static inline Unk0214bcecFn func_ov042_0214bcec_inline15() {
+static inline Unk0214bcecFn GetFlipFacingAndRotateFunc() {
     return (Unk0214bcecFn) &Bombhei::AdvanceFlipFacingAndRotate;
 }
 
-static inline Unk0214bcecFn func_ov042_0214bcec_inline3() {
+static inline Unk0214bcecFn GetMoveAndCountFuseFunc() {
     return (Unk0214bcecFn) &Bombhei::AdvanceMoveAndCountFuse;
 }
 
@@ -120,7 +120,7 @@ static inline Unk0214bcecFn func_ov042_0214bcec_inline18() {
     return (Unk0214bcecFn) &Bombhei::AdvanceExplodeAndBreakTiles;
 }
 
-static inline Unk0214bcecFn func_ov042_0214bcec_inline6() {
+static inline Unk0214bcecFn GetWhileCarriedFunc() {
     return (Unk0214bcecFn) &Bombhei::AdvanceWhileCarried;
 }
 
@@ -128,7 +128,7 @@ static inline Unk0214bcecFn func_ov042_0214bcec_inline16() {
     return (Unk0214bcecFn) &Bombhei::AdvanceExplodeAndBreakTiles;
 }
 
-static inline Unk0214bcecFn func_ov042_0214bcec_inline4() {
+static inline Unk0214bcecFn GetMoveUntilWallFunc() {
     return (Unk0214bcecFn) &Bombhei::AdvanceMoveUntilWall;
 }
 
@@ -152,7 +152,7 @@ static inline Unk0214bcecFn func_ov042_0214bcec_inline10() {
     return (Unk0214bcecFn) &Bombhei::AdvanceMoveAndCountFuse;
 }
 
-static inline Unk0214bcecFn func_ov042_0214bcec_inline9() {
+static inline Unk0214bcecFn GetExplodeAndBreakTilesFunc() {
     return (Unk0214bcecFn) &Bombhei::AdvanceExplodeAndBreakTiles;
 }
 
@@ -160,9 +160,9 @@ const s16 gMoveVelocityXByFacing[2] = {0x800, -0x800};
 const u8 gTransientInitByteByTileValue[4] = {5, 2, 1, 6};
 const s16 gPushVelocityXByFacing[2] = {0x2800, -0x2800};
 const s16 gYawPerCallByFacing[2] = {0x400, -0x400};
-const TileBoundsRecord data_ov042_021519f8 = {0, 0, 0};
-const TileBoundsRecord data_ov042_02151a04 = {0, 0x6000, 0x6000};
-const TileBoundsRecord data_ov042_021519ec = {0, 0, 0x10000};
+const TileBoundsRecord gBombheiTopBounds = {0, 0, 0};
+const TileBoundsRecord gBombheiSideBounds = {0, 0x6000, 0x6000};
+const TileBoundsRecord gBombheiUndersideBounds = {0, 0, 0x10000};
 const s32 gStartVelocityXByKind[4] = {0, 0, -0x800, 0x800};
 const s32 gStartVelocityYByKind[4] = {0x800, -0x800, 0, 0};
 const ColliderParams gBombheiColliderParams = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
@@ -171,8 +171,8 @@ const u16 gExplosionTileOffsets[18] = {0xfff0, 0,      0x10,   0xfff0, 0, 0x10, 
 
 ProcessKindRecord gBombheiRecord = {{CreateBombhei, 0x23, 0x30}, LoadBombheiFiles};
 
-static inline BOOL func_ov042_0214c758_inline(Unk0214bcecFn *a, Unk0214bcecFn b) {
-    return *a == b;
+static inline BOOL IsCurrentFuncEqual(Unk0214bcecFn *currentFuncEntry, Unk0214bcecFn expectedFunc) {
+    return *currentFuncEntry == expectedFunc;
 }
 
 Process *CreateBombhei() {
@@ -586,9 +586,9 @@ BOOL Bombhei::AdvanceMoveFromParamVelocity() {
     return 1;
 }
 
-void Bombhei::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
+void Bombhei::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d) {
     mCollider.RemoveFromColliderList();
-    ReactiveObject::StartDefeatedFlight(a, b, c, d);
+    ReactiveObject::StartDefeatedFlight(horizontalVelocity, verticalVelocity, verticalAcceleration, d);
 }
 
 s32 Bombhei::TryInitOnCreate() {
@@ -616,27 +616,27 @@ s32 Bombhei::TryInitOnCreate() {
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x8000;
     mCenterOffset.z = 0;
-    mUnk_1d0.SetBoundsFromObject(this, &data_ov042_021519f8, &data_ov042_021519ec, &data_ov042_02151a04, 0);
+    mUnk_1d0.SetBoundsFromObject(this, &gBombheiTopBounds, &gBombheiUndersideBounds, &gBombheiSideBounds, 0);
     mUnk_1d0.mPrevPos.mX = mPos.x;
     mStartTimer = 0;
-    u32 t = mUnk_08;
-    if ((t & 0x80000000) != 0) {
+    u32 parameter = mUnk_08;
+    if ((parameter & 0x80000000) != 0) {
         mHasCreatorBit = 1;
-        SetCurrentFunc(func_ov042_0214bcec_inline6(), 0);
-    } else if ((t & 0x40000000) != 0) {
-        SetCurrentFunc(func_ov042_0214bcec_inline17(), 0);
-    } else if ((t & 0x20000000) != 0) {
+        SetCurrentFunc(GetWhileCarriedFunc(), 0);
+    } else if ((parameter & 0x40000000) != 0) {
+        SetCurrentFunc(GetMoveFromParamVelocityFunc(), 0);
+    } else if ((parameter & 0x20000000) != 0) {
         mHasCreatorBit = 1;
         mStartTimer = 5;
         mCollider.SetupCollider(this, &gBombheiColliderParams, 0);
         mCollider.AddToColliderList();
-        SetCurrentFunc(func_ov042_0214bcec_inline3(), 0);
+        SetCurrentFunc(GetMoveAndCountFuseFunc(), 0);
     } else {
         mFacing = func_ov000_0209acd4(this, &mPos);
         mRotation.mAngleY = data_ov000_020c4ec8[mFacing];
         mCollider.SetupCollider(this, &gBombheiColliderParams, 0);
         mCollider.AddToColliderList();
-        SetCurrentFunc(func_ov042_0214bcec_inline4(), 0);
+        SetCurrentFunc(GetMoveUntilWallFunc(), 0);
     }
     return 1;
 }
@@ -717,7 +717,7 @@ miss:
 void Bombhei::ResolveEnemyContact(Collider *collider, ReactiveObject *other) {
     if (mHasCreatorBit != 0 && other->mKindNumber == 0x2b) {
         if (mBehaviorState == 0) {
-            Unk0214bcecFn reverseFunc = func_ov042_0214bcec_inline2();
+            Unk0214bcecFn reverseFunc = GetMoveAndReverseAtWallsFunc();
             BOOL isReverse = mCurrentFunc == reverseFunc;
             if (isReverse == 0) {
                 goto skip;
@@ -735,7 +735,7 @@ skip:
     u8 facingBit = mFacing;
     s32 contactEntry = collider->mUnk_3c[4];
     if ((facingBit == 1 && contactEntry > 0) || (facingBit == 0 && contactEntry < 0)) {
-        SetCurrentFunc(func_ov042_0214bcec_inline15(), 0);
+        SetCurrentFunc(GetFlipFacingAndRotateFunc(), 0);
     }
 }
 
@@ -744,9 +744,9 @@ BOOL Bombhei::AdvanceNormalState() {
     if (IsPushedIntoSurface() != 0) {
         SetCurrentFunc(func_ov042_0214bcec_inline13(), 0);
     }
-    Unk0214bcecFn f = func_ov042_0214bcec_inline27();
-    BOOL e = mCurrentFunc == f;
-    if (e == 0) {
+    Unk0214bcecFn carriedFunc = func_ov042_0214bcec_inline27();
+    BOOL isCarriedFunc = mCurrentFunc == carriedFunc;
+    if (isCarriedFunc == 0) {
         RequestEndIfOutOfBounds(0);
     }
     return 1;
@@ -768,7 +768,7 @@ s32 Bombhei::DrawObject() {
     }
     Vector drawPosition = mPos;
     Rotation drawAngles = mRotation;
-    if (func_ov042_0214c758_inline(&mCurrentFunc, func_ov042_0214bcec_inline9())) {
+    if (IsCurrentFuncEqual(&mCurrentFunc, GetExplodeAndBreakTilesFunc())) {
         return 1;
     }
     func_ov000_020a04c0(&drawPosition, &drawAngles, 1);
@@ -846,7 +846,7 @@ void Bombhei::ReactToGroundPoundDive() {
     mFacing = mContactSide;
     mLastPlayerSlot = mOwnerSlot;
     mCurrentFuncStep = 0;
-    SetCurrentFunc(func_ov042_0214bcec_inline1(), 0);
+    SetCurrentFunc(GetSlideAndHalveAtWallsFunc(), 0);
 }
 
 void ResolveExplosionContact(Collider *ownCollider, Collider *otherCollider) {

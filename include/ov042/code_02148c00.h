@@ -7,22 +7,22 @@
 #include "main/code_02018fb8.h"
 #include "ov042/code_02147af0_ov042.h"
 
-class UnkStruct_02149254 : public UnkStruct_02151d88 {
+class MagnumBattery : public KillerCannon {
 public:
-    UnkStruct_02149254() {}
-    virtual ~UnkStruct_02149254() {}
+    MagnumBattery() {}
+    virtual ~MagnumBattery() {}
 };
 
-class UnkStruct_0214929c;
-typedef BOOL (UnkStruct_0214929c::*Unk0214929cFn)();
+class Killer;
+typedef BOOL (Killer::*Unk0214929cFn)();
 
 class Collider;
 class SlotPlayer;
 
-class UnkStruct_0214929c : public ReactiveObject {
+class Killer : public ReactiveObject {
 public:
-    UnkStruct_0214929c() {}
-    virtual ~UnkStruct_0214929c() {}
+    Killer() {}
+    virtual ~Killer() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -55,7 +55,7 @@ public:
     /* 5c4 */ Unk0214929cFn *mCurrentFuncEntry;
     /* 5c8 */ s32 mIsSmall;
     /* 5cc */ u32 mEmitterHandle;
-    /* 5d0 */ s32 mUnk_5d0;
+    /* 5d0 */ s32 mHighParamNibble;
     /* 5d4 */ u16 mEmitterStartTimer;
     /* 5d6 */ u16 mEmitterDepthTimer;
     /* 5d8 */ u16 mIsTiltDecreasing;
@@ -67,15 +67,15 @@ public:
     /* 5e3 */ s8 mCurrentFuncStep;
 };
 
-Process *func_ov042_021491f8();
-Process *func_ov042_02149228();
+Process *CreateMagnumBattery();
+Process *CreateKillerCannon();
 Process *CreateBigShot(Vector *position, u32 parameter);
 Process *TryCreateSmallShotBelowCount(Vector *position, u32 parameter, u32 maxCount);
 
-extern const s16 data_ov042_02151874[2];
+extern const s16 gShotYawByFacing[2];
 extern const u16 gTiltSpeedPerCallByKind[2];
 extern const u16 gTiltLimitByKind[2];
-extern const s32 data_ov042_02151880[2];
+extern const s32 gShotTargetVelocityXByFacing[2];
 extern const s32 gVelocityXByFacing[2];
 extern const s32 gSmallRearOffsetXByFacing[2];
 extern const s32 gBigRearOffsetXByFacing[2];
