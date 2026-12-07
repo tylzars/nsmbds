@@ -26,7 +26,6 @@ void func_0204c948(u16 a);
 s32 func_0204c974(u16 a);
 Process *func_0204c9a4(u16 a, Unk0204d2acN *b, u32 c, u32 d);
 void func_0204ca80(u16 a, Unk0204d2acN *b, u32 c, u32 d);
-s32 RunCreatePass(Process *process);
 extern u8 gCreatingObjectStep;
 extern u8 data_0208faec;
 extern u16 gCreatingObjectId;

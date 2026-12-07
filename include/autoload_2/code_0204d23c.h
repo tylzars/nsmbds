@@ -81,6 +81,9 @@ public:
     virtual ~Process() = 0;
     s32 IsAnyChildCreating();
     s32 RunDeletePass();
+    s32 RunExecutePass();
+    s32 RunDrawPass();
+    s32 RunCreatePass();
     void RunCreateOrQueue();
     Process *GetParent();
     void RequestEnd();
@@ -103,20 +106,17 @@ public:
     /* 58 */ Heap *mHeap;
 };
 
-typedef struct Unk0204d46cM {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-} Unk0204d46cM;
+typedef s32 (Process::*Unk0204d46cM)();
 
 typedef struct Unk0204d46c : public Unk0204d428 {
-    Unk0204d46c(Unk0204d46cM &a);
+    Unk0204d46c(const Unk0204d46cM &a);
     BOOL func_0204d46c();
     BOOL func_0204d4e4(Unk0204d2acB *b);
     /* 08 */ Unk0204d46cM mUnk_08;
 } Unk0204d46c;
 
 typedef struct Unk0204d7b4 {
-    Unk0204d7b4(Unk0204d46cM &a);
+    Unk0204d7b4(const Unk0204d46cM &a);
     Unk0204d2acA *func_0204d6fc(s32 b, Unk0204d2acA *c);
     Unk0204d2acA *func_0204d758(s32 b, Unk0204d2acA *c);
     BOOL func_0204d7b4();

@@ -63,7 +63,7 @@ gBossPackunColliderParams kind:data(any) addr:0x02134534
 @3915 kind:data(any) addr:0x021345c0 local
 @3909 kind:data(any) addr:0x021345c8 local
 @3964 kind:data(any) addr:0x021345d0 local
-@3899 kind:data(any) addr:0x021345d8 local
+@3898 kind:data(any) addr:0x021345d8 local
 @3894 kind:data(any) addr:0x021345e0 local
 @3758 kind:data(any) addr:0x021345e8 local
 @3885 kind:data(any) addr:0x021345f0 local
@@ -89,7 +89,7 @@ gBossPackunColliderParams kind:data(any) addr:0x02134534
 @3773 kind:data(any) addr:0x02134690 local
 @3768 kind:data(any) addr:0x02134698 local
 @3763 kind:data(any) addr:0x021346a0 local
-@3929 kind:data(any) addr:0x021346a8 local
+@3928 kind:data(any) addr:0x021346a8 local
 @3753 kind:data(any) addr:0x021346b0 local
 @3748 kind:data(any) addr:0x021346b8 local
 @3743 kind:data(any) addr:0x021346c0 local

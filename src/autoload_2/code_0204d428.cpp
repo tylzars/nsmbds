@@ -232,27 +232,15 @@ BOOL Unk0204d82c::func_0204d82c() {
 
 BOOL Unk0204d7b4::func_0204d7b4() {
     Unk0204d2acA *p;
-    Unk0204d46cM *m;
-    void (*f)(void *);
-    u8 *t;
 
-    if (mUnk_04.mUnk_00 == 0) {
+    if (mUnk_04 == 0) {
         return 1;
     }
     p = mUnk_00;
-    if (p != 0) {
-        m = &mUnk_04;
-        while (p != 0) {
-            Unk0204d2acA *v1 = func_02043a2c(p);
-            t = (u8 *) p->mUnk_10 + (m->mUnk_04 >> 1);
-            if (m->mUnk_04 & 1) {
-                f = *(void (**)(void *))(*(u8 **) t + m->mUnk_00);
-            } else {
-                f = (void (*)(void *)) m->mUnk_00;
-            }
-            f(t);
-            p = v1;
-        }
+    while (p != 0) {
+        Unk0204d2acA *v1 = func_02043a2c(p);
+        (p->mUnk_10->*mUnk_04)();
+        p = v1;
     }
     return 1;
 }
@@ -372,29 +360,17 @@ BOOL Unk0204d46c::func_0204d4e4(Unk0204d2acB *b) {
 
 BOOL Unk0204d46c::func_0204d46c() {
     Unk0204d2acD *p;
-    Unk0204d46cM *m;
-    void (*f)(void *);
-    u8 *t;
 
-    if (mUnk_08.mUnk_00 == 0) {
+    if (mUnk_08 == 0) {
         return 1;
     }
     p = mUnk_00;
-    if (p != 0) {
-        m = &mUnk_08;
-        while (p != 0) {
-            Unk0204d2acD *v1;
-            gCurrentObject = p;
-            t = (u8 *) p->mUnk_08 + (m->mUnk_04 >> 1);
-            v1 = p->mUnk_04;
-            if (m->mUnk_04 & 1) {
-                f = *(void (**)(void *))(*(u8 **) t + m->mUnk_00);
-            } else {
-                f = (void (*)(void *)) m->mUnk_00;
-            }
-            f(t);
-            p = v1;
-        }
+    while (p != 0) {
+        Unk0204d2acD *v1;
+        gCurrentObject = p;
+        v1 = p->mUnk_04;
+        (p->mUnk_08->*mUnk_08)();
+        p = v1;
     }
     gCurrentObject = p;
     return 1;
@@ -415,19 +391,16 @@ Unk0204d2acD *Unk0204d428::func_0204d428(s32 b) {
     return 0;
 }
 
-inline Unk0204d7b4::Unk0204d7b4(Unk0204d46cM &a) {
+inline Unk0204d7b4::Unk0204d7b4(const Unk0204d46cM &a) {
     mUnk_00 = 0;
     mUnk_04 = a;
 }
 
-inline Unk0204d46c::Unk0204d46c(Unk0204d46cM &a) {
+inline Unk0204d46c::Unk0204d46c(const Unk0204d46cM &a) {
     mUnk_00 = 0;
     mUnk_04 = 0;
     mUnk_08 = a;
 }
-
-extern "C" s32 _ZN7Process21AdvanceListMembershipEv(void);
-extern "C" s32 _ZN7Process13RunDeletePassEv(void);
 
 extern char data_020852ac[];
 extern char data_020852bc[];
@@ -435,24 +408,19 @@ extern char data_020852c4[];
 extern char data_020852f4[];
 extern char data_020852ec[];
 extern char data_020852b4[];
+Unk0204d7b4 data_0208fb0c(&Process::AdvanceListMembership);
+char data_020852ec[] = "CONNECT";
+char data_020852f4[] = "EXECUTE";
+s32 gLoopProcNumber = 1;
+char data_020852bc[] = "DELETE";
+Unk0204d2acD *gCurrentObject;
+char data_020852c4[] = "CREATE";
 extern const char *const data_0208027c[6] = {data_020852b4, data_020852ec, data_020852c4,
                                              data_020852f4, data_020852bc, data_020852ac};
-char data_020852ac[] = "DRAW";
-char data_020852bc[] = "DELETE";
-char data_020852c4[] = "CREATE";
-char data_020852f4[] = "EXECUTE";
-Unk0204d46cM data_020852fc = {(s32) RunExecutePass, 0};
-Unk0204d46cM data_020852cc = {(s32) RunDrawPass, 0};
-Unk0204d46cM data_020852d4 = {(s32) _ZN7Process21AdvanceListMembershipEv, 0};
-Unk0204d46cM data_020852dc = {(s32) RunCreatePass, 0};
-Unk0204d46cM data_020852e4 = {(s32) _ZN7Process13RunDeletePassEv, 0};
-char data_020852ec[] = "CONNECT";
-Unk0204d7b4 data_0208fb0c(data_020852d4);
-Unk0204d46c data_0208fb48(data_020852dc);
-Unk0204d2acD *gCurrentObject;
-Unk0204d46c data_0208fb18(data_020852fc);
-Unk0204d46c data_0208fb38(data_020852cc);
-s32 gLoopProcNumber = 1;
-Unk0204d46c data_0208fb28(data_020852e4);
 char data_020852b4[] = "NULL";
+Unk0204d46c data_0208fb48(&Process::RunCreatePass);
+Unk0204d46c data_0208fb18(&Process::RunExecutePass);
+Unk0204d46c data_0208fb38(&Process::RunDrawPass);
+Unk0204d46c data_0208fb28(&Process::RunDeletePass);
+char data_020852ac[] = "DRAW";
 UnkStruct_02003128 data_0208fb58[8];

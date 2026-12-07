@@ -326,7 +326,7 @@ void Process::operator delete(void *p) {
 
 void Process::RunCreateOrQueue() {
     u32 isCreateListActive;
-    RunCreatePass(this);
+    RunCreatePass();
     if (mEndRequested != 0) {
         return;
     }
@@ -340,8 +340,8 @@ void Process::RunCreateOrQueue() {
     }
 }
 
-s32 RunCreatePass(Process *process) {
-    return func_01ffd524(process, data_02085240_inline(), data_02085238_inline(), data_02085228_inline());
+s32 Process::RunCreatePass() {
+    return func_01ffd524(this, data_02085240_inline(), data_02085238_inline(), data_02085228_inline());
 }
 
 s32 Process::RunDeletePass() {

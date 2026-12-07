@@ -3,11 +3,6 @@
 #include "types.h"
 #include "main/code_020018ec.h"
 
-extern Unk0204d46cM data_020852cc;
-extern Unk0204d46cM data_020852d4;
-extern Unk0204d46cM data_020852dc;
-extern Unk0204d46cM data_020852e4;
-extern Unk0204d46cM data_020852fc;
 
 extern Unk0204d7b4 data_0208fb0c;
 extern Unk0204d46c data_0208fb18;

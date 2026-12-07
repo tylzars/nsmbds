@@ -356,7 +356,7 @@ _Z13func_0204c9a4tP12Unk0204d2acNjj kind:function(arm,size=0xdc) addr:0x0204c9a4
 _Z13func_0204ca80tP12Unk0204d2acNjj kind:function(arm,size=0x40) addr:0x0204ca80
 _ZN7Process18IsAnyChildCreatingEv kind:function(arm,size=0x60) addr:0x0204cac0
 _ZN7Process13RunDeletePassEv kind:function(arm,size=0x80) addr:0x0204cb20
-_Z13RunCreatePassP7Process kind:function(arm,size=0x64) addr:0x0204cba0
+_ZN7Process13RunCreatePassEv kind:function(arm,size=0x64) addr:0x0204cba0
 _ZN7Process16RunCreateOrQueueEv kind:function(arm,size=0x78) addr:0x0204cc04
 _ZN7ProcessdlEPv kind:function(arm,size=0x1c) addr:0x0204cc7c
 _ZN7ProcessnwEm kind:function(arm,size=0x4c) addr:0x0204cc98
@@ -1792,13 +1792,13 @@ data_020852ac kind:data(byte[5]) addr:0x020852ac
 data_020852b4 kind:data(byte[5]) addr:0x020852b4
 data_020852bc kind:data(byte[7]) addr:0x020852bc
 data_020852c4 kind:data(byte[7]) addr:0x020852c4
-data_020852cc kind:data(any) addr:0x020852cc
-data_020852d4 kind:data(any) addr:0x020852d4
-data_020852dc kind:data(any) addr:0x020852dc
-data_020852e4 kind:data(any) addr:0x020852e4
+@1598 kind:data(any) addr:0x020852cc local
+@1586 kind:data(any) addr:0x020852d4 local
+@1590 kind:data(any) addr:0x020852dc local
+@1602 kind:data(any) addr:0x020852e4 local
 data_020852ec kind:data(byte[8]) addr:0x020852ec
 data_020852f4 kind:data(byte[8]) addr:0x020852f4
-data_020852fc kind:data(any) addr:0x020852fc
+@1594 kind:data(any) addr:0x020852fc local
 data_02085304 kind:data(any) addr:0x02085304
 data_02085308 kind:data(any) addr:0x02085308
 data_0208530c kind:data(any) addr:0x0208530c

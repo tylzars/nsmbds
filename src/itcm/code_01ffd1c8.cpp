@@ -159,13 +159,13 @@ s32 Process::AdvanceListMembership() {
     return 1;
 }
 
-void RunExecutePass(void *process) {
-    func_01ffd524((Process *) process, *(Unk01ffd524FnA *) data_01ffd1b0, *(Unk01ffd524FnA *) data_01ffd1b8,
+s32 Process::RunExecutePass() {
+    return func_01ffd524(this, *(Unk01ffd524FnA *) data_01ffd1b0, *(Unk01ffd524FnA *) data_01ffd1b8,
                   *(Unk01ffd524FnB *) data_01ffd198);
 }
 
-void RunDrawPass(void *process) {
-    func_01ffd524((Process *) process, *(Unk01ffd524FnA *) data_01ffd1a0, *(Unk01ffd524FnA *) data_01ffd1a8,
+s32 Process::RunDrawPass() {
+    return func_01ffd524(this, *(Unk01ffd524FnA *) data_01ffd1a0, *(Unk01ffd524FnA *) data_01ffd1a8,
                   *(Unk01ffd524FnB *) data_01ffd1c0);
 }
 

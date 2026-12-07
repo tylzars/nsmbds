@@ -140,8 +140,8 @@ data_01ffd1a8 kind:data(any) addr:0x01ffd1a8
 data_01ffd1b0 kind:data(any) addr:0x01ffd1b0
 data_01ffd1b8 kind:data(any) addr:0x01ffd1b8
 data_01ffd1c0 kind:data(any) addr:0x01ffd1c0
-_Z11RunDrawPassPv kind:function(arm,size=0x64) addr:0x01ffd1c8
-_Z14RunExecutePassPv kind:function(arm,size=0x64) addr:0x01ffd22c
+_ZN7Process11RunDrawPassEv kind:function(arm,size=0x64) addr:0x01ffd1c8
+_ZN7Process14RunExecutePassEv kind:function(arm,size=0x64) addr:0x01ffd22c
 _ZN7Process21AdvanceListMembershipEv kind:function(arm,size=0x22c) addr:0x01ffd290
 _ZN7Process17ProcessDrawResultEi kind:function(arm,size=0x4) addr:0x01ffd4bc
 _ZN7Process15TryPassDrawGateEv kind:function(arm,size=0x28) addr:0x01ffd4c0

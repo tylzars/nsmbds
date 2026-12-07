@@ -2311,7 +2311,7 @@ gZoomFactorLimits kind:data(word[2]) addr:0x021276d4
 data_ov010_021276e4 kind:data(any) addr:0x021276e4
 @3296 kind:data(any) addr:0x021276ec local
 @3302 kind:data(any) addr:0x021276f4 local
-@3488 kind:data(any) addr:0x021276fc local
+@3486 kind:data(any) addr:0x021276fc local
 data_ov010_02127704 kind:data(any) addr:0x02127704
 data_ov010_0212770c kind:data(any) addr:0x0212770c
 @3368 kind:data(any) addr:0x02127714 local
