@@ -180,7 +180,7 @@ void Peach::FollowKoopajrAndStartSound() {
 }
 
 void Peach::FollowKoopajr() {
-    UnkStruct_020d52d0 *koopajr = mCreator->mKoopajr;
+    TitleKoopajr *koopajr = mCreator->mKoopajr;
     mPos.x = koopajr->mPos.x;
     mPos.y = koopajr->mPos.y;
 }

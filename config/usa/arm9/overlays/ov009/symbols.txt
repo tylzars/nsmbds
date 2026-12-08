@@ -227,26 +227,26 @@ _ZN12TitleFlasherD0Ev kind:function(arm,size=0x28) addr:0x020d5238
 _ZN12TitleFlasherD1Ev kind:function(arm,size=0x20) addr:0x020d5260
 _ZN12TitleFlasherC1Ev kind:function(arm,size=0x28) addr:0x020d5280
 _Z18CreateTitleFlasherv kind:function(arm,size=0x28) addr:0x020d52a8
-_ZN18UnkStruct_020d52d0D1Ev kind:function(arm,size=0x2c) addr:0x020d52d0 weak
-_ZN18UnkStruct_020d52d0D0Ev kind:function(arm,size=0x34) addr:0x020d52fc weak
-_Z19func_ov009_020d5330v kind:function(arm,size=0x34) addr:0x020d5330
-_ZN18UnkStruct_020d52d08SetStateEi kind:function(arm,size=0x2c) addr:0x020d5364
-_ZN18UnkStruct_020d52d019func_ov009_020d5390Ev kind:function(arm,size=0x94) addr:0x020d5390
-_ZN18UnkStruct_020d52d019func_ov009_020d5424Ev kind:function(arm,size=0x5c) addr:0x020d5424
-_ZN18UnkStruct_020d52d019func_ov009_020d5480Ev kind:function(arm,size=0x84) addr:0x020d5480
-_ZN18UnkStruct_020d52d019func_ov009_020d5504Ev kind:function(arm,size=0x74) addr:0x020d5504
-_ZN18UnkStruct_020d52d019func_ov009_020d5578Ev kind:function(arm,size=0x38) addr:0x020d5578
-_ZN18UnkStruct_020d52d019func_ov009_020d55b0Ev kind:function(arm,size=0x84) addr:0x020d55b0
-_ZN18UnkStruct_020d52d019func_ov009_020d5634Ev kind:function(arm,size=0xd8) addr:0x020d5634
-_ZN18UnkStruct_020d52d019func_ov009_020d570cEv kind:function(arm,size=0x5c) addr:0x020d570c
-_ZN18UnkStruct_020d52d016AdvanceOnExecuteEv kind:function(arm,size=0x78) addr:0x020d5768
-_ZN18UnkStruct_020d52d010DrawObjectEv kind:function(arm,size=0x68) addr:0x020d57e0
-_ZN18UnkStruct_020d52d018NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x020d5848
-_ZN18UnkStruct_020d52d07ReleaseEv kind:function(arm,size=0x8) addr:0x020d584c
-_ZN18UnkStruct_020d52d030TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x58) addr:0x020d5854
-_Z19func_ov009_020d58acP18UnkStruct_020d52d0 kind:function(arm,size=0x80) addr:0x020d58ac
-_ZN18UnkStruct_020d52d015TryInitOnCreateEv kind:function(arm,size=0x2c) addr:0x020d592c
-_Z19func_ov009_020d5958v kind:function(arm,size=0x34) addr:0x020d5958
+_ZN12TitleKoopajrD1Ev kind:function(arm,size=0x2c) addr:0x020d52d0 weak
+_ZN12TitleKoopajrD0Ev kind:function(arm,size=0x34) addr:0x020d52fc weak
+_Z21LoadTitleKoopajrFilesv kind:function(arm,size=0x34) addr:0x020d5330
+_ZN12TitleKoopajr8SetStateEi kind:function(arm,size=0x2c) addr:0x020d5364
+_ZN12TitleKoopajr12AdvanceOrbitEv kind:function(arm,size=0x94) addr:0x020d5390
+_ZN12TitleKoopajr25AdvanceHoldThenStartOrbitEv kind:function(arm,size=0x5c) addr:0x020d5424
+_ZN12TitleKoopajr22AdvanceUntilRightLimitEv kind:function(arm,size=0x84) addr:0x020d5480
+_ZN12TitleKoopajr24AdvanceHoldThenMoveRightEv kind:function(arm,size=0x74) addr:0x020d5504
+_ZN12TitleKoopajr15StopAtLeftLimitEv kind:function(arm,size=0x38) addr:0x020d5578
+_ZN12TitleKoopajr22AdvanceSecondAnimationEv kind:function(arm,size=0x84) addr:0x020d55b0
+_ZN12TitleKoopajr21AdvanceFirstAnimationEv kind:function(arm,size=0xd8) addr:0x020d5634
+_ZN12TitleKoopajr34AdvanceHoldThenStartFirstAnimationEv kind:function(arm,size=0x5c) addr:0x020d570c
+_ZN12TitleKoopajr16AdvanceOnExecuteEv kind:function(arm,size=0x78) addr:0x020d5768
+_ZN12TitleKoopajr10DrawObjectEv kind:function(arm,size=0x68) addr:0x020d57e0
+_ZN12TitleKoopajr18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x020d5848
+_ZN12TitleKoopajr7ReleaseEv kind:function(arm,size=0x8) addr:0x020d584c
+_ZN12TitleKoopajr30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x58) addr:0x020d5854
+_Z17ResetTitleKoopajrP12TitleKoopajr kind:function(arm,size=0x80) addr:0x020d58ac
+_ZN12TitleKoopajr15TryInitOnCreateEv kind:function(arm,size=0x2c) addr:0x020d592c
+_Z18CreateTitleKoopajrv kind:function(arm,size=0x34) addr:0x020d5958
 _ZN11ShellGreenBD1Ev kind:function(arm,size=0x2c) addr:0x020d598c weak
 _ZN11ShellGreenBD0Ev kind:function(arm,size=0x34) addr:0x020d59b8 weak
 _Z20LoadShellGreenBNsbmdv kind:function(arm,size=0x24) addr:0x020d59ec
@@ -426,8 +426,8 @@ data_ov009_020d96cc kind:data(any) addr:0x020d96cc
 gFileAnimationIndexByAnimation kind:data(any) addr:0x020d96d0
 gTitleAnimationRecords kind:data(word[108]) addr:0x020d9718
 gFlashPositionsX kind:data(word[3]) addr:0x020d98c8
-data_ov009_020d98d4 kind:data(any) addr:0x020d98d4
-data_ov009_020d98e0 kind:data(word[4]) addr:0x020d98e0
+gTitleKoopajrSecondSoundFrames kind:data(any) addr:0x020d98d4
+gTitleKoopajrFirstSoundFrames kind:data(word[4]) addr:0x020d98e0
 data_ov009_020d98f0 kind:data(word) addr:0x020d98f0
 data_ov009_020d98f4 kind:data(byte[50]) addr:0x020d98f4
 data_ov009_020d9928 kind:data(word[2]) addr:0x020d9928
@@ -602,8 +602,8 @@ _ZTV12TitleFlasher kind:data(word[22]) addr:0x020dabc0
 @1755 kind:data(any) addr:0x020dac40 local
 @1749 kind:data(any) addr:0x020dac48 local
 @1743 kind:data(any) addr:0x020dac50 local
-data_ov009_020dac58 kind:data(any) addr:0x020dac58
-_ZTV18UnkStruct_020d52d0 kind:data(word[22]) addr:0x020dac64
+gTitleKoopajrRecord kind:data(any) addr:0x020dac58
+_ZTV12TitleKoopajr kind:data(word[22]) addr:0x020dac64
 @1719 kind:data(any) addr:0x020dacbc local
 @1713 kind:data(any) addr:0x020dacc4 local
 @1717 kind:data(any) addr:0x020daccc local
@@ -754,7 +754,7 @@ gRecordStateHandlers kind:bss addr:0x020dbd24
 v1$3655 kind:bss addr:0x020dbda4 local
 gStateHandlers kind:bss(size=0xf0) addr:0x020dbe4c
 gTitleFlasherStateHandlers kind:bss(size=0x20) addr:0x020dbf3c
-data_ov009_020dbf5c kind:bss(size=0x40) addr:0x020dbf5c
+gTitleKoopajrStateHandlers kind:bss(size=0x40) addr:0x020dbf5c
 data_ov009_020dbf9c kind:bss(size=0x20) addr:0x020dbf9c
 data_ov009_020dbfbc kind:bss(size=0x160) addr:0x020dbfbc
 data_ov009_020dc11c kind:bss(size=0x48) addr:0x020dc11c

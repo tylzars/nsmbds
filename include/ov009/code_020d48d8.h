@@ -6,17 +6,17 @@
 #define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
 
 extern Unk020d5238Fn gTitleFlasherStateHandlers[];
-extern Unk020d52d0Fn data_ov009_020dbf5c[];
+extern Unk020d52d0Fn gTitleKoopajrStateHandlers[];
 extern Unk020d598cFn data_ov009_020dbf9c[];
 extern Unk020d5d8cFn data_ov009_020dbfbc[];
-extern const u16 data_ov009_020d98d4[];
-extern const u16 data_ov009_020d98e0[];
+extern const u16 gTitleKoopajrSecondSoundFrames[];
+extern const u16 gTitleKoopajrFirstSoundFrames[];
 
 BOOL NopLoadTitleFlasherFiles(void);
 Process *CreateTitleFlasher(void);
-BOOL func_ov009_020d5330(void);
-Process *func_ov009_020d5958(void);
-void func_ov009_020d58ac(UnkStruct_020d52d0 *a);
+BOOL LoadTitleKoopajrFiles(void);
+Process *CreateTitleKoopajr(void);
+void ResetTitleKoopajr(TitleKoopajr *koopajr);
 BOOL LoadShellGreenBNsbmd(void);
 void func_ov009_020d5cd8(ShellGreenB *a);
 Process *func_ov009_020d5d58(void);

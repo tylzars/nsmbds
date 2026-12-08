@@ -12,25 +12,25 @@ _ZN18UnkStruct_021863847ReleaseEv kind:function(arm,size=0x1c) addr:0x02185c50
 _ZN18UnkStruct_0218638430TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x30) addr:0x02185c6c
 _ZN18UnkStruct_0218638415TryInitOnCreateEv kind:function(arm,size=0x118) addr:0x02185c9c
 _Z19func_ov099_02185db4v kind:function(arm,size=0x40) addr:0x02185db4
-_ZN18UnkStruct_021864e4D1Ev kind:function(arm,size=0x5c) addr:0x02185df4 weak
-_ZN18UnkStruct_021864e4D0Ev kind:function(arm,size=0x64) addr:0x02185e50 weak
-_Z19func_ov099_02185eb4v kind:function(arm,size=0x8) addr:0x02185eb4
-_ZN18UnkStruct_021864e412AdvanceStateEv kind:function(arm,size=0x74) addr:0x02185ebc
-_ZN18UnkStruct_021864e48SetStateEi kind:function(arm,size=0x2c) addr:0x02185f30
-_ZN18UnkStruct_021864e419func_ov099_02185f5cEv kind:function(arm,size=0x58) addr:0x02185f5c
-_ZN18UnkStruct_021864e419func_ov099_02185fb4Ev kind:function(arm,size=0x28) addr:0x02185fb4
-_ZN18UnkStruct_021864e419func_ov099_02185fdcEv kind:function(arm,size=0x4c) addr:0x02185fdc
-_ZN18UnkStruct_021864e419func_ov099_02186028Ev kind:function(arm,size=0x4) addr:0x02186028
-_ZN18UnkStruct_021864e419func_ov099_0218602cEv kind:function(arm,size=0x54) addr:0x0218602c
-_ZN18UnkStruct_021864e419func_ov099_02186080Ev kind:function(arm,size=0x24) addr:0x02186080
-_ZN18UnkStruct_021864e419func_ov099_021860a4Ev kind:function(arm,size=0x4c) addr:0x021860a4
-_ZN18UnkStruct_021864e419func_ov099_021860f0Ev kind:function(arm,size=0x4) addr:0x021860f0
-_ZN18UnkStruct_021864e418AdvanceNormalStateEv kind:function(arm,size=0x20) addr:0x021860f4
-_ZN18UnkStruct_021864e410DrawObjectEv kind:function(arm,size=0x8) addr:0x02186114
-_ZN18UnkStruct_021864e418NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x0218611c
-_ZN18UnkStruct_021864e47ReleaseEv kind:function(arm,size=0x8) addr:0x02186120
-_ZN18UnkStruct_021864e415TryInitOnCreateEv kind:function(arm,size=0x124) addr:0x02186128
-_Z19func_ov099_0218624cv kind:function(arm,size=0x2c) addr:0x0218624c
+_ZN8FlagRampD1Ev kind:function(arm,size=0x5c) addr:0x02185df4 weak
+_ZN8FlagRampD0Ev kind:function(arm,size=0x64) addr:0x02185e50 weak
+_Z20NopLoadFlagRampFilesv kind:function(arm,size=0x8) addr:0x02185eb4
+_ZN8FlagRamp12AdvanceStateEv kind:function(arm,size=0x74) addr:0x02185ebc
+_ZN8FlagRamp8SetStateEi kind:function(arm,size=0x2c) addr:0x02185f30
+_ZN8FlagRamp20AdvanceRampDownStateEv kind:function(arm,size=0x58) addr:0x02185f5c
+_ZN8FlagRamp18EnterRampDownStateEv kind:function(arm,size=0x28) addr:0x02185fb4
+_ZN8FlagRamp21AdvanceUntilFlagClearEv kind:function(arm,size=0x4c) addr:0x02185fdc
+_ZN8FlagRamp19func_ov099_02186028Ev kind:function(arm,size=0x4) addr:0x02186028
+_ZN8FlagRamp18AdvanceRampUpStateEv kind:function(arm,size=0x54) addr:0x0218602c
+_ZN8FlagRamp16EnterRampUpStateEv kind:function(arm,size=0x24) addr:0x02186080
+_ZN8FlagRamp19AdvanceUntilFlagSetEv kind:function(arm,size=0x4c) addr:0x021860a4
+_ZN8FlagRamp19func_ov099_021860f0Ev kind:function(arm,size=0x4) addr:0x021860f0
+_ZN8FlagRamp18AdvanceNormalStateEv kind:function(arm,size=0x20) addr:0x021860f4
+_ZN8FlagRamp10DrawObjectEv kind:function(arm,size=0x8) addr:0x02186114
+_ZN8FlagRamp18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x0218611c
+_ZN8FlagRamp7ReleaseEv kind:function(arm,size=0x8) addr:0x02186120
+_ZN8FlagRamp15TryInitOnCreateEv kind:function(arm,size=0x124) addr:0x02186128
+_Z14CreateFlagRampv kind:function(arm,size=0x2c) addr:0x0218624c
 __sinit_code_02185df4_ov099.cpp kind:function(arm,size=0xe0) addr:0x02186278 local
 .p__sinit_code_02185df4_ov099.cpp kind:data(word) addr:0x02186358 local
 @3291 kind:data(any) addr:0x02186360 local
@@ -44,10 +44,10 @@ data_ov099_02186370 kind:data(any) addr:0x02186370 ambiguous
 @2526 kind:data(any) addr:0x021864b8 local
 @2518 kind:data(any) addr:0x021864c0 local
 @2516 kind:data(any) addr:0x021864c8 local
-data_ov099_021864d0 kind:data(any) addr:0x021864d0 ambiguous
+gFlagRampRecord kind:data(any) addr:0x021864d0 ambiguous
 _ZGVv$3289 kind:bss addr:0x02186600 local
 v$3289 kind:bss(size=0x10) addr:0x02186604 local
 gStateEnterFuncsOv099 kind:bss addr:0x02186614
 gStateAdvanceFuncsOv099 kind:bss(size=0x20) addr:0x02186634
 _ZTV18UnkStruct_02186384 kind:data(word[69]) addr:0x0218637c
-_ZTV18UnkStruct_021864e4 kind:data(word[69]) addr:0x021864dc
+_ZTV8FlagRamp kind:data(word[69]) addr:0x021864dc

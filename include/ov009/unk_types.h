@@ -137,7 +137,7 @@ public:
 
 class TitleMenu;
 class TitleCharacter;
-class UnkStruct_020d52d0;
+class TitleKoopajr;
 class Peach;
 class ShellGreenB;
 class TitleFlasher;
@@ -188,7 +188,7 @@ typedef struct TitleSequence {
     /* 008 */ Unk020dbbb0Fn mStateHandler;
     /* 010 */ TitleCharacter *mFirstCharacter;
     /* 014 */ TitleCharacter *mSecondLuigiCharacter;
-    /* 018 */ UnkStruct_020d52d0 *mKoopajr;
+    /* 018 */ TitleKoopajr *mKoopajr;
     /* 01c */ Peach *mPeach;
     /* 020 */ ShellGreenB *mShellGreenB;
     /* 024 */ TitleFlasher *mUnk_024;
@@ -289,13 +289,14 @@ public:
     /* 158 */ u32 mUnk_158;
 };
 
-class UnkStruct_020d52d0;
-typedef void (UnkStruct_020d52d0::*Unk020d52d0Fn)();
+class TitleKoopajr;
+typedef void (TitleKoopajr::*Unk020d52d0Fn)();
 
-class UnkStruct_020d52d0 : public UnkStruct_020a0edc {
+// TitleKoopajr: the object of kind 0x132 that TitleSequence creates and keeps in mKoopajr.
+class TitleKoopajr : public UnkStruct_020a0edc {
 public:
-    UnkStruct_020d52d0() {}
-    virtual ~UnkStruct_020d52d0() {}
+    TitleKoopajr() {}
+    virtual ~TitleKoopajr() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
@@ -303,14 +304,14 @@ public:
     virtual void NotifyEndRequested();
     virtual s32 TryCreateModelsOrLocateTexture();
     void SetState(s32 a);
-    void func_ov009_020d5390();
-    void func_ov009_020d5424();
-    void func_ov009_020d5480();
-    void func_ov009_020d5504();
-    void func_ov009_020d5578();
-    void func_ov009_020d55b0();
-    void func_ov009_020d5634();
-    void func_ov009_020d570c();
+    void AdvanceOrbit();
+    void AdvanceHoldThenStartOrbit();
+    void AdvanceUntilRightLimit();
+    void AdvanceHoldThenMoveRight();
+    void StopAtLeftLimit();
+    void AdvanceSecondAnimation();
+    void AdvanceFirstAnimation();
+    void AdvanceHoldThenStartFirstAnimation();
 
     /* 120 */ UnkStruct_020194e0 mKoopajrDemoNsbmdAndKoopajrTtlNsbca;
     /* 1c8 */ Unk020d52d0Fn mStateHandler;
@@ -318,6 +319,7 @@ public:
     /* 1d4 */ TitleSequence *mCreator;
     /* 1d8 */ s32 mAngle;
     /* 1dc */ u32 mKind7Id;
+// TitleKoopajr: index into the sound frame list of the current animation state.
     /* 1e0 */ s32 mFrameTableIndex;
 };
 

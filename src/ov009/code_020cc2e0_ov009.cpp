@@ -2922,7 +2922,7 @@ void TitleSequence::LoadObjFileTablesAndPalette() {
 
 void TitleSequence::LoadFilesAndInitEmitterManagers() {
     mTransitionRequest.Init();
-    func_ov009_020d5330();
+    LoadTitleKoopajrFiles();
     LoadShellGreenBNsbmd();
     LoadSLogoNsbmd();
     LoadPeachFiles();
@@ -2947,8 +2947,7 @@ void TitleSequence::CreateChildren() {
         secondCharacter->mCreator = this;
         mSecondLuigiCharacter = secondCharacter;
     }
-    UnkStruct_020d52d0 *koopajrDemo =
-        (UnkStruct_020d52d0 *) CreateWithStartValues(0x132, data_ov009_020dbba8->mUnk_08, 0, 0, 0, 0);
+    TitleKoopajr *koopajrDemo = (TitleKoopajr *) CreateWithStartValues(0x132, data_ov009_020dbba8->mUnk_08, 0, 0, 0, 0);
     koopajrDemo->mCreator = this;
     mKoopajr = koopajrDemo;
     TitleFlasher *v4 = (TitleFlasher *) CreateWithStartValues(0x131, 0, 0, 0, 0, 0);
@@ -2997,7 +2996,7 @@ void TitleSequence::ResetAndEnterHiddenState() {
     if (mSecondLuigiCharacter != 0) {
         func_ov009_020d75ac(mSecondLuigiCharacter);
     }
-    func_ov009_020d58ac(mKoopajr);
+    ResetTitleKoopajr(mKoopajr);
     func_ov009_020d7c3c(mPeach);
     func_ov009_020d5cd8(mShellGreenB);
     ResetTitleFlasher(mUnk_024);

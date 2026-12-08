@@ -5,131 +5,129 @@
 #include "autoload_3/data_0208af3c.h"
 #include "ov000/code_020ac7bc.h"
 
-ProcessKindRecord data_ov099_021864d0 = {{func_ov099_0218624c, 0xe5, 0xc0}, func_ov099_02185eb4};
+ProcessKindRecord gFlagRampRecord = {{CreateFlagRamp, 0xe5, 0xc0}, NopLoadFlagRampFiles};
 
-Unk021864e4Fn gStateEnterFuncsOv099[4] = {
-    &UnkStruct_021864e4::func_ov099_021860f0, &UnkStruct_021864e4::func_ov099_02186080,
-    &UnkStruct_021864e4::func_ov099_02186028, &UnkStruct_021864e4::func_ov099_02185fb4};
+Unk021864e4Fn gStateEnterFuncsOv099[4] = {&FlagRamp::func_ov099_021860f0, &FlagRamp::EnterRampUpState,
+                                          &FlagRamp::func_ov099_02186028, &FlagRamp::EnterRampDownState};
 
-Unk021864e4Fn gStateAdvanceFuncsOv099[4] = {
-    &UnkStruct_021864e4::func_ov099_021860a4, &UnkStruct_021864e4::func_ov099_0218602c,
-    &UnkStruct_021864e4::func_ov099_02185fdc, &UnkStruct_021864e4::func_ov099_02185f5c};
+Unk021864e4Fn gStateAdvanceFuncsOv099[4] = {&FlagRamp::AdvanceUntilFlagSet, &FlagRamp::AdvanceRampUpState,
+                                            &FlagRamp::AdvanceUntilFlagClear, &FlagRamp::AdvanceRampDownState};
 
-Process *func_ov099_0218624c() {
-    return new UnkStruct_021864e4();
+Process *CreateFlagRamp() {
+    return new FlagRamp();
 }
 
-s32 UnkStruct_021864e4::TryInitOnCreate() {
-    Unk021864e4A a = *(Unk021864e4A *) &mUnk_08;
-    mFacing = a.mUnk_00 >> 28 & 1;
+s32 FlagRamp::TryInitOnCreate() {
+    Unk021864e4A creationValue = *(Unk021864e4A *) &mUnk_08;
+    mFacing = creationValue.mUnk_00 >> 28 & 1;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mUnk_40c = a.mUnk_00 << 4 >> 28;
+    mUnk_40c = creationValue.mUnk_00 << 4 >> 28;
     if (mUnk_40c < 1) {
         mUnk_40c = 1;
     }
     if (mUnk_40c > 4) {
         mUnk_40c = 4;
     }
-    s32 b = (u8) (a.mUnk_00 << 8 >> 28);
-    if (b < 1) {
-        b = 1;
+    s32 bitNumber = (u8) (creationValue.mUnk_00 << 8 >> 28);
+    if (bitNumber < 1) {
+        bitNumber = 1;
     }
-    if (b > 3) {
-        b = 3;
+    if (bitNumber > 3) {
+        bitNumber = 3;
     }
-    mUnk_40d = 1 << b - 1;
+    mBitMask = 1 << bitNumber - 1;
     if ((gFlags & mFlagMask) != 0) {
-        mUnk_404 = 3;
+        mRampLevel = 3;
         SetState(2);
-        data_ov000_020cac9c = data_ov000_020cac9c | mUnk_40d;
+        data_ov000_020cac9c = data_ov000_020cac9c | mBitMask;
     } else {
-        mUnk_404 = 0;
+        mRampLevel = 0;
         SetState(0);
-        data_ov000_020cac9c = data_ov000_020cac9c & ~mUnk_40d;
+        data_ov000_020cac9c = data_ov000_020cac9c & ~mBitMask;
     }
     mPendingReactions = 1;
-    return 1;
+    return TRUE;
 }
 
-s32 UnkStruct_021864e4::Release() {
-    return 1;
+s32 FlagRamp::Release() {
+    return TRUE;
 }
 
-void UnkStruct_021864e4::NotifyEndRequested() {}
+void FlagRamp::NotifyEndRequested() {}
 
-s32 UnkStruct_021864e4::DrawObject() {
-    return 1;
+s32 FlagRamp::DrawObject() {
+    return TRUE;
 }
 
-BOOL UnkStruct_021864e4::AdvanceNormalState() {
+BOOL FlagRamp::AdvanceNormalState() {
     AdvanceState();
     RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 
-void UnkStruct_021864e4::func_ov099_021860f0() {}
+void FlagRamp::func_ov099_021860f0() {}
 
-void UnkStruct_021864e4::func_ov099_021860a4() {
+void FlagRamp::AdvanceUntilFlagSet() {
     if ((gFlags & mFlagMask) == 0) {
         return;
     }
     SetState(1);
 }
 
-void UnkStruct_021864e4::func_ov099_02186080() {
-    data_ov000_020cac9c = data_ov000_020cac9c | mUnk_40d;
-    mUnk_408 = 1;
+void FlagRamp::EnterRampUpState() {
+    data_ov000_020cac9c = data_ov000_020cac9c | mBitMask;
+    mRampTimer = 1;
 }
 
-void UnkStruct_021864e4::func_ov099_0218602c() {
-    mUnk_408 = mUnk_408 - 1;
-    if (mUnk_408 != 0) {
+void FlagRamp::AdvanceRampUpState() {
+    mRampTimer = mRampTimer - 1;
+    if (mRampTimer != 0) {
         return;
     }
-    mUnk_408 = 2;
-    mUnk_404 = mUnk_404 + 1;
-    if (mUnk_404 < 3) {
+    mRampTimer = 2;
+    mRampLevel = mRampLevel + 1;
+    if (mRampLevel < 3) {
         return;
     }
     SetState(2);
 }
 
-void UnkStruct_021864e4::func_ov099_02186028() {}
+void FlagRamp::func_ov099_02186028() {}
 
-void UnkStruct_021864e4::func_ov099_02185fdc() {
+void FlagRamp::AdvanceUntilFlagClear() {
     if ((gFlags & mFlagMask) != 0) {
         return;
     }
     SetState(3);
 }
 
-void UnkStruct_021864e4::func_ov099_02185fb4() {
-    data_ov000_020cac9c = data_ov000_020cac9c & ~mUnk_40d;
-    mUnk_408 = 1;
+void FlagRamp::EnterRampDownState() {
+    data_ov000_020cac9c = data_ov000_020cac9c & ~mBitMask;
+    mRampTimer = 1;
 }
 
-void UnkStruct_021864e4::func_ov099_02185f5c() {
-    mUnk_408 = mUnk_408 - 1;
-    if (mUnk_408 != 0) {
+void FlagRamp::AdvanceRampDownState() {
+    mRampTimer = mRampTimer - 1;
+    if (mRampTimer != 0) {
         return;
     }
-    mUnk_408 = 2;
-    mUnk_404 = mUnk_404 - 1;
-    if (mUnk_404 != 0) {
+    mRampTimer = 2;
+    mRampLevel = mRampLevel - 1;
+    if (mRampLevel != 0) {
         return;
     }
     SetState(0);
 }
 
-void UnkStruct_021864e4::SetState(s32 a) {
-    mState = a;
-    mStateFunc = gStateAdvanceFuncsOv099[a];
+void FlagRamp::SetState(s32 state) {
+    mState = state;
+    mStateFunc = gStateAdvanceFuncsOv099[state];
     mEnterPending = 1;
 }
 
-void UnkStruct_021864e4::AdvanceState() {
+void FlagRamp::AdvanceState() {
     if (mEnterPending != 0) {
         (this->*gStateEnterFuncsOv099[mState])();
         mEnterPending = 0;
@@ -137,6 +135,6 @@ void UnkStruct_021864e4::AdvanceState() {
     (this->*mStateFunc)();
 }
 
-BOOL func_ov099_02185eb4() {
+BOOL NopLoadFlagRampFiles() {
     return TRUE;
 }

@@ -259,7 +259,7 @@ extern u8 data_ov086_0217ec88[];
 extern u8 data_ov087_0217f89c[];
 extern u8 data_ov087_0217f600[];
 extern u8 data_ov088_02182050[];
-extern u8 data_ov099_021864d0[];
+extern u8 gFlagRampRecord[];
 extern u8 gMirroredLinePairRecord[];
 extern u8 gSunaSurfaceRecord[];
 extern u8 data_ov098_02189718[];
@@ -336,7 +336,7 @@ extern u8 data_ov054_02170084[];
 extern u8 data_ov000_020c9388[];
 extern u8 data_ov052_0215c67c[];
 extern u8 gTitleFlasherRecord[];
-extern u8 data_ov009_020dac58[];
+extern u8 gTitleKoopajrRecord[];
 extern u8 data_ov009_020dacdc[];
 extern u8 data_ov009_020daea0[];
 extern u8 data_ov009_020daf4c[];
@@ -649,7 +649,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov087_0217f89c,
                             data_ov087_0217f600,
                             data_ov088_02182050,
-                            data_ov099_021864d0,
+                            gFlagRampRecord,
                             gMirroredLinePairRecord,
                             gSunaSurfaceRecord,
                             data_ov098_02189718,
@@ -726,7 +726,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov000_020c9388,
                             data_ov052_0215c67c,
                             gTitleFlasherRecord,
-                            data_ov009_020dac58,
+                            gTitleKoopajrRecord,
                             data_ov009_020dacdc,
                             data_ov009_020daea0,
                             data_ov009_020daf4c,

@@ -6,7 +6,7 @@
 #include "main/code_02018b1c.h"
 
 class UnkStruct_02186384;
-class UnkStruct_021864e4;
+class FlagRamp;
 
 struct Unk02186384A {
     u32 mUnk_00;
@@ -17,7 +17,7 @@ struct Unk021864e4A {
 };
 
 typedef void (UnkStruct_02186384::*Unk02186384Fn)();
-typedef void (UnkStruct_021864e4::*Unk021864e4Fn)();
+typedef void (FlagRamp::*Unk021864e4Fn)();
 
 class UnkStruct_02186384 : public ReactiveObject {
 public:
@@ -46,10 +46,11 @@ public:
     /* 4a2 */ s16 mUnk_4a2;
 };
 
-class UnkStruct_021864e4 : public ReactiveObject {
+// FlagRamp: the object of kind 0xe5; tests gFlags against mFlagMask and steps mRampLevel in its ramp states.
+class FlagRamp : public ReactiveObject {
 public:
-    UnkStruct_021864e4() {}
-    virtual ~UnkStruct_021864e4() {}
+    FlagRamp() {}
+    virtual ~FlagRamp() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -57,22 +58,24 @@ public:
     virtual BOOL AdvanceNormalState();
     void AdvanceState();
     void SetState(s32 a);
-    void func_ov099_02185f5c();
-    void func_ov099_02185fb4();
-    void func_ov099_02185fdc();
+    void AdvanceRampDownState();
+    void EnterRampDownState();
+    void AdvanceUntilFlagClear();
     void func_ov099_02186028();
-    void func_ov099_0218602c();
-    void func_ov099_02186080();
-    void func_ov099_021860a4();
+    void AdvanceRampUpState();
+    void EnterRampUpState();
+    void AdvanceUntilFlagSet();
     void func_ov099_021860f0();
 
     /* 3f4 */ Unk021864e4Fn mStateFunc;
     /* 3fc */ s32 mState;
     /* 400 */ s32 mEnterPending;
-    /* 404 */ s32 mUnk_404;
-    /* 408 */ s32 mUnk_408;
+    /* 404 */ s32 mRampLevel;
+// FlagRamp: counts calls down from 1 or 2; the level changes when it reaches 0.
+    /* 408 */ s32 mRampTimer;
     /* 40c */ u8 mUnk_40c;
-    /* 40d */ u8 mUnk_40d;
+// FlagRamp: one bit (1, 2 or 4) of data_ov000_020cac9c; set on entering ramp up, cleared on entering ramp down.
+    /* 40d */ u8 mBitMask;
     /* 40e */ u8 pad_40e[2];
 };
 
