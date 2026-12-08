@@ -227,9 +227,9 @@ _ZN11CourseScene20RefreshCounterDigitsEv kind:function(arm,size=0x1a8) addr:0x02
 _ZN11CourseScene12DrawCountersEv kind:function(arm,size=0x2fc) addr:0x020a3710
 _Z17CreateCourseScenev kind:function(arm,size=0x2c) addr:0x020a3a0c
 __arraydtor$4764 kind:function(arm,size=0x24) addr:0x020a3a38 local
-_ZN18UnkStruct_020a3a5cD1Ev kind:function(arm,size=0x2c) addr:0x020a3a5c weak
-_ZN18UnkStruct_020a3a5cD0Ev kind:function(arm,size=0x34) addr:0x020a3a88 weak
-_ZN18UnkStruct_020a3a5c10DrawObjectEv kind:function(arm,size=0x1c) addr:0x020a3abc
+_ZN13CameraProcessD1Ev kind:function(arm,size=0x2c) addr:0x020a3a5c weak
+_ZN13CameraProcessD0Ev kind:function(arm,size=0x34) addr:0x020a3a88 weak
+_ZN13CameraProcess10DrawObjectEv kind:function(arm,size=0x1c) addr:0x020a3abc
 _Z17SetMaterialColorsv kind:function(arm,size=0x4c) addr:0x020a3ad8
 _Z28SetLightAndMaterialFromTablej kind:function(arm,size=0x11c) addr:0x020a3b24
 _Z19func_ov000_020a3c40iP6Vector kind:function(arm,size=0x5c) addr:0x020a3c40
@@ -820,7 +820,7 @@ data_ov000_020c6db4 kind:data(any) addr:0x020c6db4
 data_ov000_020c6ddc kind:data(any) addr:0x020c6ddc
 data_ov000_020c6e0c kind:data(any) addr:0x020c6e0c
 _ZTV11CourseScene kind:data(word[20]) addr:0x020c6e5c
-_ZTV18UnkStruct_020a3a5c kind:data(word[20]) addr:0x020c6eac
+_ZTV13CameraProcess kind:data(word[20]) addr:0x020c6eac
 data_ov000_020c6efc kind:data(any) addr:0x020c6efc
 @3609 kind:data(any) addr:0x020c6f18 local
 @3603 kind:data(any) addr:0x020c6f20 local

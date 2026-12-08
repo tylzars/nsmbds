@@ -70,16 +70,16 @@ void UnkStruct_02105e3c::ResetDrifters() {
         mDrifters[i].mSecondImage = 1;
     }
     for (s32 i = 0; i < 50; i++) {
-        mDrifters[i].mPosX = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 32 >> 15 << 15;
+        mDrifters[i].mPosX = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 32 >> 15 << 15;
         mDrifters[i].mPosY = mScrollPosByPlayer[data_020887f0].mY - 0x8000 +
-                             ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 24 >> 15 << 15);
+                             ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 24 >> 15 << 15);
         mDrifters[i].mIsActive = 1;
         mDrifters[i].mIsVisible = 1;
         mDrifters[i].mState = 0;
         mDrifters[i].mHorizontalStep = 0;
-        mDrifters[i].mFirstImage = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 5 >> 15;
-        u8 secondImage =
-            mDrifters[i].mFirstImage + ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15) + 1;
+        mDrifters[i].mFirstImage = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 5 >> 15;
+        u8 secondImage = mDrifters[i].mFirstImage +
+                         ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 4 >> 15) + 1;
         if (secondImage >= 5) {
             secondImage -= 5;
         }
@@ -108,7 +108,8 @@ void UnkStruct_02105e3c::AdvanceDrifters() {
         if (mDrifters[i].mIsActive != 0) {
             (this->*gMultiDrifterStateAdvanceFuncs[mDrifters[i].mState])(i);
             if (mDrifters[i].mPosY - mScrollPosByPlayer[data_020887f0].mY >> 12 >= 200) {
-                mDrifters[i].mPosX = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 32 >> 15 << 15;
+                mDrifters[i].mPosX =
+                    (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 32 >> 15 << 15;
                 mDrifters[i].mPosY = mScrollPosByPlayer[data_020887f0].mY - 0x8000;
                 mDrifters[i].mHorizontalStep = 0;
                 mDrifters[i].mState = 0;
@@ -121,7 +122,7 @@ void UnkStruct_02105e3c::AdvanceDrifters() {
 const s32 gMultiDrifterNextState[2] = {1, 2};
 
 void UnkStruct_02105e3c::AdvanceToRandomState(s32 drifterIndex) {
-    s32 randomValue = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 8 >> 15;
+    s32 randomValue = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 8 >> 15;
     s32 tableIndex = 0;
     if (randomValue == 5) {
         tableIndex = 1;
@@ -165,13 +166,13 @@ void UnkStruct_02105e3c::AdvanceFastPauseThenRandomStep(s32 drifterIndex) {
     }
     mDrifters[drifterIndex].mVelocityX = 0;
     mDrifters[drifterIndex].mVelocityY =
-        ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 32 >> 15 << 4) + 0x600;
+        ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 32 >> 15 << 4) + 0x600;
     mDrifters[drifterIndex].mHorizontalStep =
-        gMultiDrifterFastNextStep[(AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15];
+        gMultiDrifterFastNextStep[(AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 2 >> 15];
     mDrifters[drifterIndex].mPauseRemaining =
-        (u8) ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 16 >> 15);
+        (u8) ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 16 >> 15);
     mDrifters[drifterIndex].mRunRemaining =
-        (u8) (((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 48 >> 15) + 48);
+        (u8) (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 48 >> 15) + 48);
 }
 
 void UnkStruct_02105e3c::AdvanceFastRightThenBrake(s32 drifterIndex) {
@@ -298,11 +299,11 @@ void UnkStruct_02105e3c::AdvanceSlowPauseThenRandomStep(s32 drifterIndex) {
     }
     mDrifters[drifterIndex].mVelocityX = 0;
     mDrifters[drifterIndex].mHorizontalStep =
-        gMultiDrifterSlowNextStep[(AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15];
+        gMultiDrifterSlowNextStep[(AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 2 >> 15];
     mDrifters[drifterIndex].mPauseRemaining =
-        (u8) ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 16 >> 15);
+        (u8) ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 16 >> 15);
     mDrifters[drifterIndex].mRunRemaining =
-        (u8) (((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 64 >> 15) + 96);
+        (u8) (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 64 >> 15) + 96);
 }
 
 void UnkStruct_02105e3c::AdvanceSlowRightThenBrake(s32 drifterIndex) {
@@ -330,7 +331,7 @@ void UnkStruct_02105e3c::AdvanceSlowRightThenBrake(s32 drifterIndex) {
     }
     mDrifters[drifterIndex].mHorizontalStep = 3;
     mDrifters[drifterIndex].mRunRemaining =
-        (u8) (((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 32 >> 15) + 32);
+        (u8) (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 32 >> 15) + 32);
 }
 
 void UnkStruct_02105e3c::AdvanceSlowLeftThenBrake(s32 drifterIndex) {
@@ -359,7 +360,7 @@ void UnkStruct_02105e3c::AdvanceSlowLeftThenBrake(s32 drifterIndex) {
     }
     mDrifters[drifterIndex].mHorizontalStep = 3;
     mDrifters[drifterIndex].mRunRemaining =
-        (u8) (((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 32 >> 15) + 32);
+        (u8) (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 32 >> 15) + 32);
 }
 
 void UnkStruct_02105e3c::AdvanceSlowBrake(s32 drifterIndex) {
@@ -392,10 +393,10 @@ void UnkStruct_02105e3c::AdvanceSlowBrake(s32 drifterIndex) {
 void UnkStruct_02105e3c::AdvanceVerticalToRandomTarget(s32 drifterIndex) {
     mDrifters[drifterIndex].mVelocityY = 0;
     mDrifters[drifterIndex].mTargetVelocityY =
-        ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 16 >> 15 << 4) + 0x300;
+        ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 16 >> 15 << 4) + 0x300;
     mDrifters[drifterIndex].mVerticalStep = 1;
     mDrifters[drifterIndex].mVerticalRemaining =
-        (u8) (((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 32 >> 15) + 32);
+        (u8) (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 32 >> 15) + 32);
 }
 
 void UnkStruct_02105e3c::AdvanceVerticalToTarget(s32 drifterIndex) {
@@ -414,7 +415,7 @@ void UnkStruct_02105e3c::AdvanceVerticalToTarget(s32 drifterIndex) {
     }
     mDrifters[drifterIndex].mVerticalStep = 2;
     mDrifters[drifterIndex].mVerticalRemaining =
-        (u8) (((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 32 >> 15) + 32);
+        (u8) (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 32 >> 15) + 32);
 }
 
 void UnkStruct_02105e3c::AdvanceVerticalRemainingThenLower(s32 drifterIndex) {

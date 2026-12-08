@@ -14,18 +14,18 @@
 
 inline Vector::Vector() {}
 
-Unk02124800 data_ov010_02124800 = {func_ov010_020d5db8, 0x1180110, 0};
-Unk021247f4 data_ov010_021247f4 = {func_ov010_020d5d8c, 0x1190111, 0};
+Unk02124800 gAttributeEdgeMarkerLeftRecord = {func_ov010_020d5db8, 0x1180110, 0};
+Unk021247f4 gAttributeEdgeMarkerRightRecord = {CreateAttributeEdgeMarker, 0x1190111, 0};
 
-UnkStruct_02124814 *func_ov010_020d5db8(void) {
-    return new UnkStruct_02124814();
+AttributeEdgeMarker *func_ov010_020d5db8(void) {
+    return new AttributeEdgeMarker();
 }
 
-UnkStruct_02124814 *func_ov010_020d5d8c(void) {
-    return new UnkStruct_02124814();
+AttributeEdgeMarker *CreateAttributeEdgeMarker(void) {
+    return new AttributeEdgeMarker();
 }
 
-s32 UnkStruct_02124814::TryInitOnCreate() {
+s32 AttributeEdgeMarker::TryInitOnCreate() {
     u32 initWord = mUnk_08;
     RectRecord *rect = FindRectById(mContainingRectId, 0);
     AttributeRect record;
@@ -66,7 +66,7 @@ s32 UnkStruct_02124814::TryInitOnCreate() {
         record.mRight += (s16) ((initWord & 0xf00) >> 4);
         gTileMapView->AddAttributeRect(&record, mContainingRectId, 2, v3);
     }
-    if (data_ov000_020ca2ac != 0) {
+    if (data_ov000_020ca2ac != NULL) {
         *data_ov000_020ca2ac |= 1;
     }
     return 0;

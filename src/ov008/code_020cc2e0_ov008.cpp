@@ -19,7 +19,7 @@
 u32 data_ov008_020ee340;
 
 inline Vector::Vector() {}
-inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
+inline CameraProcess::~CameraProcess() {}
 
 Process *func_ov008_020cc604(void) {
     return new SaveSlotScene();

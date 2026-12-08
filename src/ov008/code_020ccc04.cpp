@@ -16,7 +16,7 @@
 #include "code_01ff9010.h"
 
 inline Vector::Vector() {}
-inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
+inline CameraProcess::~CameraProcess() {}
 inline UnkStruct_020e5940::~UnkStruct_020e5940() {}
 
 Process *func_ov008_020cd2c0(void) {
@@ -73,7 +73,7 @@ static inline Vec3 *func_ov008_020ccf6c_inline(Vector *p) {
 s32 WorldSelectCamera::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3i_LookAt_(func_ov008_020ccf6c_inline(&mCamPos), func_ov008_020ccf6c_inline(&mCamUp),
-                func_ov008_020ccf6c_inline(&mCamTarget), 1, &mUnk_9c);
+                func_ov008_020ccf6c_inline(&mCamTarget), 1, &mViewMatrix);
     Vec3 *c = func_ov008_020ccf6c_inline(&mCamTarget);
     Vec3 *b = func_ov008_020ccf6c_inline(&mCamUp);
     Vec3 *a = func_ov008_020ccf6c_inline(&mCamPos);
@@ -82,7 +82,7 @@ s32 WorldSelectCamera::DrawObject() {
     NNS_G3dGlb.mCamTarget = *c;
     G3i_LookAt_(a, b, c, 0, &data_027e0114);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0xe8;
-    return UnkStruct_020a3a5c::DrawObject();
+    return CameraProcess::DrawObject();
 }
 
 static inline void func_ov008_020ccd7c_inline(Vector *v, s32 a, s32 b, s32 c) {

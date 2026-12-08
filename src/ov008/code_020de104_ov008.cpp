@@ -27,7 +27,7 @@ const s32 gGlyphSecondSoundIds[22] = {0x36,  0x37,  0x3b,  0x3c,  0x3d,  0x77,  
 
 inline Vector::Vector() {}
 
-inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
+inline CameraProcess::~CameraProcess() {}
 
 inline UnkStruct_020e5940::~UnkStruct_020e5940() {}
 
@@ -398,7 +398,7 @@ s32 FixedOrthographicCamera::TryInitOnCreate() {
 s32 FixedOrthographicCamera::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3i_LookAt_(func_ov008_020de424_inline(&mCamPos), func_ov008_020de424_inline(&mCamUp),
-                func_ov008_020de424_inline(&mCamTarget), 1, &mUnk_9c);
+                func_ov008_020de424_inline(&mCamTarget), 1, &mViewMatrix);
     Vec3 *c = func_ov008_020de424_inline(&mCamTarget);
     Vec3 *b = func_ov008_020de424_inline(&mCamUp);
     Vec3 *a = func_ov008_020de424_inline(&mCamPos);
@@ -407,7 +407,7 @@ s32 FixedOrthographicCamera::DrawObject() {
     NNS_G3dGlb.mCamTarget = *c;
     G3i_LookAt_(a, b, c, 0, &data_027e0114);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0xe8;
-    return UnkStruct_020a3a5c::DrawObject();
+    return CameraProcess::DrawObject();
 }
 
 s32 FixedOrthographicCamera::AdvanceOnExecute() {

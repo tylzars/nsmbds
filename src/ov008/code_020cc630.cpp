@@ -22,7 +22,7 @@
 #include "code_02066e98.h"
 
 inline Vector::Vector() {}
-inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
+inline CameraProcess::~CameraProcess() {}
 
 Process *func_ov008_020ccbd8(void) {
     return new WorldSelectScene();

@@ -290,8 +290,8 @@ s32 LaneBridgeScene::AdvanceOnExecute() {
                         s32 k;
                         for (k = 0; k < 128; k++) {
                             if (mParticles[k].mIsActive != 1) {
-                                u32 l = AdvanceRandomState(&data_0208b5e8.mUnk_00);
-                                u32 m = AdvanceRandomState(&data_0208b5e8.mUnk_00);
+                                u32 l = AdvanceRandomState(&gTickSeededRandomState.mStateWord);
+                                u32 m = AdvanceRandomState(&gTickSeededRandomState.mStateWord);
                                 s32 n = data_02080304[((s32) ((m >> 16 & 0x7fff) << 15 >> 16) >> 4) * 2 + 1];
                                 s32 o = ((u16) ((l >> 16 & 0x7fff) * 2) >> 4) * 2;
                                 s32 p = data_02080304[o + 1];
@@ -420,7 +420,7 @@ void LaneBridgeScene::SetupLayout() {
     s32 b = mRoundIndex;
     if (b >= 10) {
         a = 1;
-        b = ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 5 >> 15) + 4;
+        b = ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 5 >> 15) + 4;
         if (b == mLayoutIndex) {
             b = 9;
         }
@@ -486,13 +486,13 @@ void LaneBridgeScene::SetupLayout() {
             case 0:
                 break;
             case 1:
-                h[(AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 5 >> 15] = 1;
+                h[(AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 5 >> 15] = 1;
                 break;
             case 2: {
-                s32 j = ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 3 >> 15) + 1;
+                s32 j = ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 3 >> 15) + 1;
                 s32 k;
                 for (k = 0; k < j; k++) {
-                    h[(AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 11 >> 15] = 1;
+                    h[(AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 11 >> 15] = 1;
                 }
                 break;
             }
@@ -580,12 +580,12 @@ void LaneBridgeScene::ShuffleLanesAndResetTokens() {
     mUnk_36e1 = 0;
     if (mTokenCount == 1) {
         if (mSolvedCount == 0) {
-            s32 a = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15;
+            s32 a = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 4 >> 15;
             s32 b = mTokenLanes[0];
             mTokenLanes[0] = mTokenLanes[a];
             mTokenLanes[a] = b;
         } else {
-            s32 a = ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 3 >> 15) + 1;
+            s32 a = ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 3 >> 15) + 1;
             s32 b = mTokenLanes[0];
             mTokenLanes[0] = mTokenLanes[a];
             mTokenLanes[a] = b;
@@ -609,7 +609,7 @@ void LaneBridgeScene::ShuffleLanesAndResetTokens() {
                 mTokenLanes[h] = h;
             }
             for (s32 j = 0; j < 4; j++) {
-                s32 k = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15;
+                s32 k = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 4 >> 15;
                 s32 l = mTokenLanes[j];
                 mTokenLanes[j] = mTokenLanes[k];
                 mTokenLanes[k] = l;
@@ -1314,7 +1314,7 @@ void LaneBridgeScene::SetupCorrectLanes(s32 correctCount) {
         mCorrectLanes[correctCount] = 0;
     }
     for (s32 i = 0; i < 4; i++) {
-        s32 swapIndex = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15;
+        s32 swapIndex = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 4 >> 15;
         s32 temp = mCorrectLanes[i];
         mCorrectLanes[i] = mCorrectLanes[swapIndex];
         mCorrectLanes[swapIndex] = temp;

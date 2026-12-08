@@ -50,7 +50,7 @@ s32 gSineByDegree[450] = {
 s32 gWorldMapCameraShakeDirections[8][2] = {{0, 1}, {1, 1}, {1, 0}, {1, -1}, {0, -1}, {-1, -1}, {-1, 0}, {-1, 1}};
 
 inline Vector::Vector() {}
-inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
+inline CameraProcess::~CameraProcess() {}
 inline UnkStruct_020e5940::~UnkStruct_020e5940() {}
 
 void func_ov008_020d21d0(s32 a, s32 b) {
@@ -178,7 +178,7 @@ static inline Vec3 *func_ov008_020d1bf8_inline(Vector *p) {
 s32 WorldMapCamera::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3i_LookAt_(func_ov008_020d1bf8_inline(&mCamPos), func_ov008_020d1bf8_inline(&mCamUp),
-                func_ov008_020d1bf8_inline(&mCamTarget), 1, &mUnk_9c);
+                func_ov008_020d1bf8_inline(&mCamTarget), 1, &mViewMatrix);
     Vec3 *c = func_ov008_020d1bf8_inline(&mCamTarget);
     Vec3 *b = func_ov008_020d1bf8_inline(&mCamUp);
     Vec3 *a = func_ov008_020d1bf8_inline(&mCamPos);
@@ -187,7 +187,7 @@ s32 WorldMapCamera::DrawObject() {
     NNS_G3dGlb.mCamTarget = *c;
     G3i_LookAt_(a, b, c, 0, &data_027e0114);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0xe8;
-    return UnkStruct_020a3a5c::DrawObject();
+    return CameraProcess::DrawObject();
 }
 
 static inline void func_ov008_020d1884_inline(Vector *v, s32 a, s32 b, s32 c) {

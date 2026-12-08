@@ -92,16 +92,16 @@ void func_0200696c(u32 param_1, s32 param_2, u8 param_3, u8 param_4, u8 param_5,
     data_02085a84 = param_2;
     func_020131fc(param_1, c);
     gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
-    data_02085ac0 = param_17;
+    gRandomSeed = param_17;
     func_02006b64();
     GX_LoadBGPltt(data_02085a68, 0, 2);
 }
 
-u32 func_0200693c(void) {
+u32 AdvanceRandomAndCount(void) {
     u32 r;
 
-    r = AdvanceRandomState(&data_02085a70.mUnk_00);
-    data_02085a54 += 1;
+    r = AdvanceRandomState(&gCountedRandomState.mStateWord);
+    gCountedRandomAdvanceCount += 1;
     return r;
 }
 

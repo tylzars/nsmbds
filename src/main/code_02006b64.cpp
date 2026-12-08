@@ -302,10 +302,10 @@ extern u8 data_ov010_021271dc[];
 extern u8 data_ov089_0217fcf0[];
 extern u8 data_ov010_021246c8[];
 extern u8 data_ov010_021246d4[];
-extern u8 data_ov010_02124800[];
-extern u8 data_ov010_021247f4[];
-extern u8 data_ov010_02124944[];
-extern u8 data_ov010_02124938[];
+extern u8 gAttributeEdgeMarkerLeftRecord[];
+extern u8 gAttributeEdgeMarkerRightRecord[];
+extern u8 gAttributeEdgeRowMarkerLeftRecord[];
+extern u8 gAttributeEdgeRowMarkerRightRecord[];
 extern u8 gPathScrollMarkerRecord[];
 extern u8 gScrollEdgeMarkerRecord[];
 extern u8 gWaterSurfaceRecord[];
@@ -692,10 +692,10 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov089_0217fcf0,
                             data_ov010_021246c8,
                             data_ov010_021246d4,
-                            data_ov010_02124800,
-                            data_ov010_021247f4,
-                            data_ov010_02124944,
-                            data_ov010_02124938,
+                            gAttributeEdgeMarkerLeftRecord,
+                            gAttributeEdgeMarkerRightRecord,
+                            gAttributeEdgeRowMarkerLeftRecord,
+                            gAttributeEdgeRowMarkerRightRecord,
                             gPathScrollMarkerRecord,
                             gScrollEdgeMarkerRecord,
                             gWaterSurfaceRecord,
@@ -1003,10 +1003,10 @@ void func_02006ee8(void) {
     }
 }
 
-UnkStruct_02006ee4::~UnkStruct_02006ee4() {}
+RandomState::~RandomState() {}
 
 void func_02006cf4(void) {
-    SetRandomSeed(&data_02085a70, 1);
+    SetRandomSeed(&gCountedRandomState, 1);
     data_0203996c = 1;
     data_02085ad4[0] = 1;
     data_02085ad4[1] = 1;
@@ -1036,7 +1036,7 @@ void func_02006cf4(void) {
     gKeySetting = 0;
     data_02085a90 = -1;
     data_02085aac = 0;
-    data_02085a54 = 0;
+    gCountedRandomAdvanceCount = 0;
     data_02085a74 = 0;
     data_02085a78 = 0;
     func_0200e50c();
@@ -1087,8 +1087,8 @@ void func_02006b64(void) {
         data_0208b08c[i] = g;
     }
     data_02085a94 = -1;
-    SetRandomSeed(&data_02085a70, 1);
-    data_02085a54 = 0;
+    SetRandomSeed(&gCountedRandomState, 1);
+    gCountedRandomAdvanceCount = 0;
     data_02085a08 = 0;
 }
 
@@ -1097,7 +1097,7 @@ u32 data_02085ad0;
 u32 data_02085acc;
 u8 data_02085ac8[4];
 s32 data_02085ac4;
-u32 data_02085ac0;
+u32 gRandomSeed;
 u32 data_02085abc;
 u32 data_02085ab8;
 s32 data_02085ab4;
@@ -1113,7 +1113,7 @@ s32 data_02085a94;
 s32 data_02085a90;
 s32 data_02085a8c;
 u32 data_02085a88;
-UnkStruct_02006ee4 data_02085a70;
+RandomState gCountedRandomState;
 s32 data_02085a80;
 s32 gCurrentSlot;
 s32 data_02085aa0;
@@ -1121,6 +1121,6 @@ u32 data_02085ad4[2];
 u8 data_02085adc[8];
 UnkStruct_02085af0 data_02085af0;
 
-inline UnkStruct_02006ee4::UnkStruct_02006ee4() {
+inline RandomState::RandomState() {
     SetRandomSeed(this, 1);
 }

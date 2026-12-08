@@ -689,8 +689,8 @@ void ShotScene::AdvanceFallerTimerAndAddFaller() {
     for (v1 = 0; v1 < 30; v1++) {
         if (mFallers[v1].mIsActive == 0) {
             mFallers[v1].mIsActive = 1;
-            offsetRandom = AdvanceRandomState(&data_0208b5e8.mUnk_00);
-            columnRandom = AdvanceRandomState(&data_0208b5e8.mUnk_00);
+            offsetRandom = AdvanceRandomState(&gTickSeededRandomState.mStateWord);
+            columnRandom = AdvanceRandomState(&gTickSeededRandomState.mStateWord);
             mFallers[v1].mPosX =
                 gFallerColumnX[(columnRandom >> 16 & 0x7fff) * 5 >> 15] + ((offsetRandom >> 16 & 0x7fff) * 4 >> 15) * 8
                 << 12;
@@ -699,29 +699,31 @@ void ShotScene::AdvanceFallerTimerAndAddFaller() {
             mFallers[v1].mVelocityY = 0;
             mFallers[v1].mState = 0;
             mFallers[v1].mHasStarted = 0;
-            timerRandom = AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16;
+            timerRandom = AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16;
             mFallers[v1].mTimer = ((timerRandom & 0x7fff) * 8 >> 15) * 16;
             mFallers[v1].mAngle = 0;
             mFallers[v1].mPlayingSoundId = 0;
             mFallers[v1].mLevel = mLevel;
             mAddedFallerCount++;
             if (mLevel != 0) {
-                v4 = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 16 >> 15;
+                v4 = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 16 >> 15;
                 levelGroup = mLevel >> 1;
                 if (levelGroup >= 4) {
                     levelGroup = 4;
                 }
                 if (gSideEntryFlagsByLevel[v4 + levelGroup * 4] != 0) {
-                    if ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15 != 0) {
+                    if ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 2 >> 15 != 0) {
                         mFallers[v1].mPosX = 0x100000;
                         mFallers[v1].mMoveAngle =
                             0xc000 -
-                            (((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 12 >> 15) + 1 << 9);
+                            (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 12 >> 15) + 1
+                             << 9);
                     } else {
                         mFallers[v1].mPosX = 0;
                         mFallers[v1].mMoveAngle =
                             0xc000 +
-                            (((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 12 >> 15) + 1 << 9);
+                            (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 12 >> 15) + 1
+                             << 9);
                     }
                     mFallers[v1].mDrawOffsetLength = 0;
                     mFallers[v1].mDrawOffsetX = 0;
@@ -819,7 +821,8 @@ void ShotScene::AdvanceFallerTimerThenStartFall(s32 fallerIndex) {
         mFallers[fallerIndex].mTimer--;
         return;
     }
-    mFallers[fallerIndex].mState = ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15) + 1;
+    mFallers[fallerIndex].mState =
+        ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 2 >> 15) + 1;
     mFallers[fallerIndex].mHasStarted = 0;
     mFallers[fallerIndex].mIsShown = 1;
     mFallers[fallerIndex].mImageIndex = 0;
@@ -836,11 +839,12 @@ void ShotScene::AdvanceFallerStraightFall(s32 fallerIndex) {
         mFallers[fallerIndex].mHasStarted++;
         if (mLevel > 12) {
             mFallers[fallerIndex].mVelocityY =
-                ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 8 >> 15) * 128 + 0xb80 +
+                ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 8 >> 15) * 128 + 0xb80 +
                 (mLevel - 12) * 128;
         } else {
             mFallers[fallerIndex].mVelocityY =
-                ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 8 >> 15) * 128 + 0x400 + mLevel * 160;
+                ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 8 >> 15) * 128 + 0x400 +
+                mLevel * 160;
         }
     } else {
         mFallers[fallerIndex].mPosY += mFallers[fallerIndex].mVelocityY;
@@ -858,13 +862,14 @@ void ShotScene::AdvanceFallerSidewaysFall(s32 fallerIndex) {
         mFallers[fallerIndex].mHasStarted++;
         if (mLevel > 12) {
             mFallers[fallerIndex].mVelocityY =
-                ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 8 >> 15) * 128 + 0xb80 +
+                ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 8 >> 15) * 128 + 0xb80 +
                 (mLevel - 12) * 128;
         } else {
             mFallers[fallerIndex].mVelocityY =
-                ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 8 >> 15) * 128 + 0x400 + mLevel * 160;
+                ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 8 >> 15) * 128 + 0x400 +
+                mLevel * 160;
         }
-        if ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15) {
+        if ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 2 >> 15) {
             mFallers[fallerIndex].mVelocityX = mLevel * 128 + 0x600;
             mFallers[fallerIndex].mUnk_31 = 0;
         } else {
@@ -872,7 +877,7 @@ void ShotScene::AdvanceFallerSidewaysFall(s32 fallerIndex) {
             mFallers[fallerIndex].mUnk_31 = 0;
         }
         mFallers[fallerIndex].mTimer =
-            ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 32 >> 15) * 8 + 32;
+            ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 32 >> 15) * 8 + 32;
     } else {
         mFallers[fallerIndex].mPosY += mFallers[fallerIndex].mVelocityY;
         mFallers[fallerIndex].mPosX += mFallers[fallerIndex].mVelocityX;
@@ -929,9 +934,9 @@ void ShotScene::AdvanceFallerSidewaysFall(s32 fallerIndex) {
                 }
                 if (mFallers[fallerIndex].mVelocityX <= 0) {
                     mFallers[fallerIndex].mUnk_31 =
-                        ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15) + 1;
+                        ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 2 >> 15) + 1;
                     mFallers[fallerIndex].mTimer =
-                        ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 16 >> 15) * 4;
+                        ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 16 >> 15) * 4;
                     mFallers[fallerIndex].mAngle = 0;
                 }
             } else if (mFallers[fallerIndex].mVelocityX < 0) {
@@ -942,9 +947,9 @@ void ShotScene::AdvanceFallerSidewaysFall(s32 fallerIndex) {
                 }
                 if (mFallers[fallerIndex].mVelocityX >= 0) {
                     mFallers[fallerIndex].mUnk_31 =
-                        ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15) + 1;
+                        ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 2 >> 15) + 1;
                     mFallers[fallerIndex].mTimer =
-                        ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 16 >> 15) * 4;
+                        ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 16 >> 15) * 4;
                     mFallers[fallerIndex].mAngle = 0;
                 }
             }
@@ -958,7 +963,7 @@ void ShotScene::AdvanceFallerSidewaysFall(s32 fallerIndex) {
                 mFallers[fallerIndex].mUnk_31 = 0;
                 mFallers[fallerIndex].mVelocityX = mLevel * 128 + 0x600;
                 mFallers[fallerIndex].mTimer =
-                    ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 32 >> 15) * 8 + 16;
+                    ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 32 >> 15) * 8 + 16;
             }
         } else {
             mFallers[fallerIndex].mVelocityX -= 32;
@@ -970,7 +975,7 @@ void ShotScene::AdvanceFallerSidewaysFall(s32 fallerIndex) {
                 mFallers[fallerIndex].mUnk_31 = 0;
                 mFallers[fallerIndex].mVelocityX = -(mLevel * 128 + 0x600);
                 mFallers[fallerIndex].mTimer =
-                    ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 32 >> 15) * 8 + 16;
+                    ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 32 >> 15) * 8 + 16;
             }
         }
     }
@@ -1112,12 +1117,12 @@ void ShotScene::AimFallerAtRandomTarget(s32 fallerIndex) {
     s32 *velocityYPtr = &mFallers[fallerIndex].mVelocityY;
     reducedSpeed = ComputeSquareRoot((s64) *velocityXPtr * *velocityXPtr + (s64) *velocityYPtr * *velocityYPtr);
     reducedSpeed = reducedSpeed * 9 / 10;
-    targetIndex = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15;
+    targetIndex = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 4 >> 15;
     for (;;) {
         if (mTargets[targetIndex].mIsAlive != 0) {
             break;
         }
-        targetIndex = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15;
+        targetIndex = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 4 >> 15;
     }
     mFallers[fallerIndex].mMoveAngle = func_02043b6c(mTargets[targetIndex].mPosY - mFallers[fallerIndex].mPosY >> 12,
                                                      mTargets[targetIndex].mPosX - mFallers[fallerIndex].mPosX >> 12);
@@ -1215,7 +1220,8 @@ void ShotScene::AdvanceMovers() {
 void ShotScene::StartMoverInRandomDirection(s32 moverIndex) {
     s32 directionIndex;
     mMovers[moverIndex].mState =
-        gMoverDirectionStates[directionIndex = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15];
+        gMoverDirectionStates[directionIndex =
+                                  (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 2 >> 15];
     mMovers[moverIndex].mUnk_14 = 0;
     if (mMovers[moverIndex].mState == 2) {
         mMovers[moverIndex].mUnk_19 = 1;
@@ -1685,7 +1691,7 @@ void ShotScene::StartFlyerIfNoneStarted() {
     mFlyers[0].mIsActive = 1;
     mFlyers[0].mState = 0;
     mFlyers[0].mPlayingSoundId = 0;
-    mFlyers[0].mTimer = ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 32 >> 15) * 8 + 512;
+    mFlyers[0].mTimer = ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 32 >> 15) * 8 + 512;
     aliveTargetCount = 0;
     for (targetIndex = 0; targetIndex < 4; targetIndex++) {
         if (mTargets[targetIndex].mIsAlive != 0) {
@@ -1693,7 +1699,8 @@ void ShotScene::StartFlyerIfNoneStarted() {
         }
     }
     if (aliveTargetCount == 1) {
-        mFlyers[0].mTimer = ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 32 >> 15) * 4 + 512;
+        mFlyers[0].mTimer =
+            ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 32 >> 15) * 4 + 512;
     }
     mIsFlyerStarted++;
 }
@@ -1717,7 +1724,7 @@ void ShotScene::AdvanceFlyerTimerThenEnter(s32 flyerIndex) {
     }
     func_ov130_021232a8(0x12f);
     mFlyers[flyerIndex].mState = 1;
-    direction = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15;
+    direction = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 2 >> 15;
     mFlyers[flyerIndex].mDirection = direction;
     if (direction != 0) {
         mFlyers[flyerIndex].mIsShown = 1;
@@ -1729,7 +1736,8 @@ void ShotScene::AdvanceFlyerTimerThenEnter(s32 flyerIndex) {
         mFlyers[flyerIndex].mVelocityX = -0x400;
     }
     mFlyers[flyerIndex].mPosY = -0xf8000;
-    mFlyers[flyerIndex].mSweepsRemaining = ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 3 >> 15) + 2;
+    mFlyers[flyerIndex].mSweepsRemaining =
+        ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 3 >> 15) + 2;
     mFlyers[flyerIndex].mVelocityY = 0x2000;
 }
 
@@ -1766,7 +1774,8 @@ void ShotScene::AdvanceFlyerSweep(s32 flyerIndex) {
         mFlyers[flyerIndex].mPosX = 0xf0000;
         mFlyers[flyerIndex].mVelocityX = 0;
         mFlyers[flyerIndex].mDirection ^= 1;
-        mFlyers[flyerIndex].mTimer = ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 8 >> 15) * 2 + 16;
+        mFlyers[flyerIndex].mTimer =
+            ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 8 >> 15) * 2 + 16;
         mFlyers[flyerIndex].mState = 3;
     } else {
         if (column <= 64) {
@@ -1782,7 +1791,7 @@ void ShotScene::AdvanceFlyerSweep(s32 flyerIndex) {
             mFlyers[flyerIndex].mVelocityX = 0;
             mFlyers[flyerIndex].mDirection ^= 1;
             mFlyers[flyerIndex].mTimer =
-                ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 8 >> 15) * 2 + 16;
+                ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 8 >> 15) * 2 + 16;
             mFlyers[flyerIndex].mState = 3;
         } else {
             mFlyers[flyerIndex].mState = 4;

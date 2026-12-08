@@ -2,13 +2,13 @@
 
 #include "types.h"
 
-class UnkStruct_02006ee4;
+class RandomState;
 struct UnkStruct_02085af0;
 
-extern UnkStruct_02006ee4 data_02085a70;
+extern RandomState gCountedRandomState;
 extern u32 data_02085ad0;
 extern u8 data_02085ac8[4];
-extern u32 data_02085ac0;
+extern u32 gRandomSeed;
 extern u32 data_02085ab8;
 extern u32 data_02085aac;
 extern s32 data_02085aa0;

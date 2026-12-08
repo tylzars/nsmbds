@@ -557,7 +557,7 @@ void TouchButton::StartGrowThenPulseWithBurst() {
         Rotate(a, 0x800);
         Rotate(c, 0x800);
         UnkStruct_020030d8 velocity = ComputeSum(b, &a.mX);
-        u32 randomBits = AdvanceRandomState(&data_0208b5e8.mUnk_00) & 0x7fffffff;
+        u32 randomBits = AdvanceRandomState(&gTickSeededRandomState.mStateWord) & 0x7fffffff;
         AddToParticlePool(0, ((s32) ((randomBits >> 19) * 60) >> 12) + 90, &position, &velocity, &gravity, 0);
     }
 }
@@ -924,7 +924,7 @@ void TouchButton::StartPulseWithBurst() {
         Rotate(a, 0x800);
         Rotate(c, 0x800);
         UnkStruct_020030d8 velocity = ComputeSum(b, &a.mX);
-        u32 randomBits = AdvanceRandomState(&data_0208b5e8.mUnk_00) & 0x7fffffff;
+        u32 randomBits = AdvanceRandomState(&gTickSeededRandomState.mStateWord) & 0x7fffffff;
         AddToParticlePool(0, ((s32) ((randomBits >> 19) * 60) >> 12) + 90, &position, &velocity, &gravity, 0);
     }
 }

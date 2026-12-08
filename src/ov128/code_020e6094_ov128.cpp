@@ -627,9 +627,9 @@ void GridScene::RefreshLevelAndPattern() {
     u8 *sideEntry;
     level = mRoundIndex;
     while (level >= 30) {
-        level = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 30 >> 15;
+        level = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 30 >> 15;
         if (level == mLevelIndex) {
-            level += ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 29 >> 15) + 1;
+            level += ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 29 >> 15) + 1;
             if (level >= 30) {
                 level -= 30;
             }
@@ -640,25 +640,28 @@ void GridScene::RefreshLevelAndPattern() {
         if (mHasPattern == 0) {
             mHasPattern = mHasPattern + 1;
         }
-        patternIndex = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15;
+        patternIndex = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 4 >> 15;
         sideEntry = &gGridSideByLevel[level];
         if (gGridSideByLevel[level] == 5) {
-            patternIndex = ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 5 >> 15) + 4;
+            patternIndex = ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 5 >> 15) + 4;
         }
         if (*sideEntry == 6) {
-            patternIndex = ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) << 3 >> 15) + 9;
+            patternIndex = ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) << 3 >> 15) + 9;
         }
         if (patternIndex == mPatternIndex) {
             if (*sideEntry == 4) {
                 patternIndex =
-                    patternIndex + (((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 3 >> 15) + 1) & 3;
+                    patternIndex +
+                        (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 3 >> 15) + 1) &
+                    3;
             } else if (*sideEntry == 6) {
-                patternIndex += ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 7 >> 15) + 1;
+                patternIndex += ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 7 >> 15) + 1;
                 if (patternIndex >= 17) {
                     patternIndex -= 8;
                 }
             } else {
-                patternIndex += ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) << 2 >> 15) + 1;
+                patternIndex +=
+                    ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) << 2 >> 15) + 1;
                 if (patternIndex >= 9) {
                     patternIndex -= 5;
                 }
@@ -696,7 +699,7 @@ void GridScene::RefreshCellsAndScramble() {
             mTargetValues[cell] = gPatternCells[patternIndex][cell];
         }
         for (touch = 0, touchCount = mScrambleTouchCount; touch < touchCount; touch++) {
-            scrambleCell = cellCount * (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) >> 15;
+            scrambleCell = cellCount * (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) >> 15;
             ToggleCellAndNeighbourValues(scrambleCell);
             mScrambleCells[mScrambleCellCount] = scrambleCell;
             mScrambleCellCount++;
@@ -1522,11 +1525,11 @@ void GridScene::AdvanceAlternatingOffsetThenScroll() {
         if (mParticleTimer != 0) {
             mParticleTimer--;
         } else {
-            v3 = ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 7 >> 15) * 5;
-            v4 = ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) << 4 >> 15) + 176;
+            v3 = ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 7 >> 15) * 5;
+            v4 = ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) << 4 >> 15) + 176;
             AddParticle(v3 << 12, v4 << 12, 0);
-            firstRandom = AdvanceRandomState(&data_0208b5e8.mUnk_00);
-            secondRandom = AdvanceRandomState(&data_0208b5e8.mUnk_00);
+            firstRandom = AdvanceRandomState(&gTickSeededRandomState.mStateWord);
+            secondRandom = AdvanceRandomState(&gTickSeededRandomState.mStateWord);
             AddParticle(256 - ((firstRandom >> 16 & 0x7fff) * 7 >> 15) * 5 << 12,
                         ((secondRandom >> 16 & 0x7fff) << 4 >> 15) + 176 << 12, 0);
             mParticleTimer = 3;
@@ -1553,9 +1556,9 @@ void GridScene::AdvanceAlternatingOffsetThenScroll() {
             } else if (v4 >= 256) {
                 v4 = -32 - (v4 - 256) << 12;
             }
-            v3 = ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 7 >> 15) * 5;
+            v3 = ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 7 >> 15) * 5;
             AddParticle(v3 << 12, v4, 1);
-            v3 = 256 - ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 7 >> 15) * 5;
+            v3 = 256 - ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 7 >> 15) * 5;
             AddParticle(v3 << 12, v4, 1);
             mParticleTimer = 2;
         }
@@ -1596,7 +1599,7 @@ void GridScene::AddParticle(s32 startHorizontal, s32 startVertical, s32 isFixed)
                 mParticles[particleIndex].mUnk_16 = 0;
             } else {
                 mParticles[particleIndex].mUnk_16 =
-                    (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15;
+                    (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 2 >> 15;
             }
             if (startHorizontal >= 0x80000) {
                 mParticles[particleIndex].mVelocityX = -256;

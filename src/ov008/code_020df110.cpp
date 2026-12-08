@@ -1230,8 +1230,8 @@ void AddLineGlyphs(s32 a, u8 *b, s32 c) {
                 gGlyphOffsetX[data_ov008_020ee8c4] = ((v2 + (124 - gGlyphHomeX[v3])) * 2 + 80) << 4;
             }
             data_ov008_020efa64[data_ov008_020ee8c4] = gGlyphOffsetX[data_ov008_020ee8c4];
-            data_ov008_020eee64[data_ov008_020ee8c4] = (func_0200693c() & 0x7c) >> 2;
-            data_ov008_020ef064[data_ov008_020ee8c4] = ((func_0200693c() & 0x7c) >> 2) + 10;
+            data_ov008_020eee64[data_ov008_020ee8c4] = (AdvanceRandomAndCount() & 0x7c) >> 2;
+            data_ov008_020ef064[data_ov008_020ee8c4] = ((AdvanceRandomAndCount() & 0x7c) >> 2) + 10;
             gGlyphOffsetY[data_ov008_020ee8c4] = 0;
             gGlyphRippleOffsetX[data_ov008_020ee8c4] = 0;
             gGlyphRippleOffsetY[data_ov008_020ee8c4] = 0;

@@ -474,7 +474,7 @@ void func_0200e798(void) {
 void func_0200e748(void) {
     SetRandomSeed(&gByteExchangeRandomState, data_02088840);
     gRandomAdvanceCount++;
-    AdvanceRandomState(&gByteExchangeRandomState.mUnk_00);
+    AdvanceRandomState(&gByteExchangeRandomState.mStateWord);
     gRandomAdvanceCount = 0;
 }
 

@@ -4,22 +4,22 @@
 
 struct TileBoundsRecord;
 class TimedBump;
-class UnkStruct_021246e8;
-class UnkStruct_02124814;
-class UnkStruct_02124958;
+class AttributeRectMarker;
+class AttributeEdgeMarker;
+class AttributeEdgeRowMarker;
 class ScrollZoneMarker;
 class PathScrollMarker;
 class ScrollEdgeMarker;
 
 TimedBump *CreateTimedBump(void);
-UnkStruct_021246e8 *func_ov010_020d5a98(void);
-UnkStruct_021246e8 *func_ov010_020d5ac4(void);
-UnkStruct_02124814 *func_ov010_020d5d8c(void);
-UnkStruct_02124814 *func_ov010_020d5db8(void);
-UnkStruct_02124958 *func_ov010_020d6114(void);
-UnkStruct_02124958 *func_ov010_020d6140(void);
-UnkStruct_02124958 *func_ov010_020d616c(void);
-UnkStruct_02124958 *func_ov010_020d6198(void);
+AttributeRectMarker *CreateAttributeRectMarker(void);
+AttributeRectMarker *func_ov010_020d5ac4(void);
+AttributeEdgeMarker *CreateAttributeEdgeMarker(void);
+AttributeEdgeMarker *func_ov010_020d5db8(void);
+AttributeEdgeRowMarker *CreateAttributeEdgeRowMarker(void);
+AttributeEdgeRowMarker *func_ov010_020d6140(void);
+AttributeEdgeRowMarker *func_ov010_020d616c(void);
+AttributeEdgeRowMarker *func_ov010_020d6198(void);
 ScrollZoneMarker *CreateScrollZoneMarker(void);
 PathScrollMarker *CreatePathScrollMarker(void);
 ScrollEdgeMarker *CreateScrollEdgeMarker(void);
@@ -33,7 +33,7 @@ struct Unk021245a8 {
 extern Unk021245a8 gTimedBumpRecord;
 
 struct Unk021246c8 {
-    /* 00 */ UnkStruct_021246e8 *(*mUnk_00)(void);
+    /* 00 */ AttributeRectMarker *(*mUnk_00)(void);
     /* 04 */ u32 mUnk_04;
     /* 08 */ u32 mUnk_08;
 };
@@ -41,7 +41,7 @@ struct Unk021246c8 {
 extern Unk021246c8 data_ov010_021246c8;
 
 struct Unk021246d4 {
-    /* 00 */ UnkStruct_021246e8 *(*mUnk_00)(void);
+    /* 00 */ AttributeRectMarker *(*mUnk_00)(void);
     /* 04 */ u32 mUnk_04;
     /* 08 */ u32 mUnk_08;
 };
@@ -49,23 +49,23 @@ struct Unk021246d4 {
 extern Unk021246d4 data_ov010_021246d4;
 
 struct Unk021247f4 {
-    /* 00 */ UnkStruct_02124814 *(*mUnk_00)(void);
+    /* 00 */ AttributeEdgeMarker *(*mUnk_00)(void);
     /* 04 */ u32 mUnk_04;
     /* 08 */ u32 mUnk_08;
 };
 
-extern Unk021247f4 data_ov010_021247f4;
+extern Unk021247f4 gAttributeEdgeMarkerRightRecord;
 
 struct Unk02124800 {
-    /* 00 */ UnkStruct_02124814 *(*mUnk_00)(void);
+    /* 00 */ AttributeEdgeMarker *(*mUnk_00)(void);
     /* 04 */ u32 mUnk_04;
     /* 08 */ u32 mUnk_08;
 };
 
-extern Unk02124800 data_ov010_02124800;
+extern Unk02124800 gAttributeEdgeMarkerLeftRecord;
 
 struct Unk02124920 {
-    /* 00 */ UnkStruct_02124958 *(*mUnk_00)(void);
+    /* 00 */ AttributeEdgeRowMarker *(*mUnk_00)(void);
     /* 04 */ u32 mUnk_04;
     /* 08 */ u32 mUnk_08;
 };
@@ -73,7 +73,7 @@ struct Unk02124920 {
 extern Unk02124920 data_ov010_02124920;
 
 struct Unk0212492c {
-    /* 00 */ UnkStruct_02124958 *(*mUnk_00)(void);
+    /* 00 */ AttributeEdgeRowMarker *(*mUnk_00)(void);
     /* 04 */ u32 mUnk_04;
     /* 08 */ u32 mUnk_08;
 };
@@ -81,20 +81,20 @@ struct Unk0212492c {
 extern Unk0212492c data_ov010_0212492c;
 
 struct Unk02124938 {
-    /* 00 */ UnkStruct_02124958 *(*mUnk_00)(void);
+    /* 00 */ AttributeEdgeRowMarker *(*mUnk_00)(void);
     /* 04 */ u32 mUnk_04;
     /* 08 */ u32 mUnk_08;
 };
 
-extern Unk02124938 data_ov010_02124938;
+extern Unk02124938 gAttributeEdgeRowMarkerRightRecord;
 
 struct Unk02124944 {
-    /* 00 */ UnkStruct_02124958 *(*mUnk_00)(void);
+    /* 00 */ AttributeEdgeRowMarker *(*mUnk_00)(void);
     /* 04 */ u32 mUnk_04;
     /* 08 */ u32 mUnk_08;
 };
 
-extern Unk02124944 data_ov010_02124944;
+extern Unk02124944 gAttributeEdgeRowMarkerLeftRecord;
 
 struct Unk02124a64 {
     /* 00 */ ScrollZoneMarker *(*mUnk_00)(void);

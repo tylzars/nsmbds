@@ -185,20 +185,20 @@ _ZN9TimedBump13ReactToHazardEv kind:function(arm,size=0x4) addr:0x020d56dc
 _ZN9TimedBump27AdvanceCurrentFuncOrDefaultEh kind:function(arm,size=0x70) addr:0x020d56e0
 _ZN9TimedBump14SetCurrentFuncEMS_FihEh kind:function(arm,size=0xe0) addr:0x020d5750
 _Z15CreateTimedBumpv kind:function(arm,size=0x64) addr:0x020d5830
-_ZN18UnkStruct_021246e8D1Ev kind:function(arm,size=0x5c) addr:0x020d5894 weak
-_ZN18UnkStruct_021246e8D0Ev kind:function(arm,size=0x64) addr:0x020d58f0 weak
-_ZN18UnkStruct_021246e815TryInitOnCreateEv kind:function(arm,size=0x144) addr:0x020d5954
-_Z19func_ov010_020d5a98v kind:function(arm,size=0x2c) addr:0x020d5a98
+_ZN19AttributeRectMarkerD1Ev kind:function(arm,size=0x5c) addr:0x020d5894 weak
+_ZN19AttributeRectMarkerD0Ev kind:function(arm,size=0x64) addr:0x020d58f0 weak
+_ZN19AttributeRectMarker15TryInitOnCreateEv kind:function(arm,size=0x144) addr:0x020d5954
+_Z25CreateAttributeRectMarkerv kind:function(arm,size=0x2c) addr:0x020d5a98
 _Z19func_ov010_020d5ac4v kind:function(arm,size=0x2c) addr:0x020d5ac4
-_ZN18UnkStruct_02124814D1Ev kind:function(arm,size=0x5c) addr:0x020d5af0 weak
-_ZN18UnkStruct_02124814D0Ev kind:function(arm,size=0x64) addr:0x020d5b4c weak
-_ZN18UnkStruct_0212481415TryInitOnCreateEv kind:function(arm,size=0x1dc) addr:0x020d5bb0
-_Z19func_ov010_020d5d8cv kind:function(arm,size=0x2c) addr:0x020d5d8c
+_ZN19AttributeEdgeMarkerD1Ev kind:function(arm,size=0x5c) addr:0x020d5af0 weak
+_ZN19AttributeEdgeMarkerD0Ev kind:function(arm,size=0x64) addr:0x020d5b4c weak
+_ZN19AttributeEdgeMarker15TryInitOnCreateEv kind:function(arm,size=0x1dc) addr:0x020d5bb0
+_Z25CreateAttributeEdgeMarkerv kind:function(arm,size=0x2c) addr:0x020d5d8c
 _Z19func_ov010_020d5db8v kind:function(arm,size=0x2c) addr:0x020d5db8
-_ZN18UnkStruct_02124958D1Ev kind:function(arm,size=0x5c) addr:0x020d5de4 weak
-_ZN18UnkStruct_02124958D0Ev kind:function(arm,size=0x64) addr:0x020d5e40 weak
-_ZN18UnkStruct_0212495815TryInitOnCreateEv kind:function(arm,size=0x270) addr:0x020d5ea4
-_Z19func_ov010_020d6114v kind:function(arm,size=0x2c) addr:0x020d6114
+_ZN22AttributeEdgeRowMarkerD1Ev kind:function(arm,size=0x5c) addr:0x020d5de4 weak
+_ZN22AttributeEdgeRowMarkerD0Ev kind:function(arm,size=0x64) addr:0x020d5e40 weak
+_ZN22AttributeEdgeRowMarker15TryInitOnCreateEv kind:function(arm,size=0x270) addr:0x020d5ea4
+_Z28CreateAttributeEdgeRowMarkerv kind:function(arm,size=0x2c) addr:0x020d6114
 _Z19func_ov010_020d6140v kind:function(arm,size=0x2c) addr:0x020d6140
 _Z19func_ov010_020d616cv kind:function(arm,size=0x2c) addr:0x020d616c
 _Z19func_ov010_020d6198v kind:function(arm,size=0x2c) addr:0x020d6198
@@ -1945,12 +1945,12 @@ gTimedBumpRecord kind:data(any) addr:0x021245a8
 _ZTV9TimedBump kind:data(word[69]) addr:0x021245b4
 data_ov010_021246c8 kind:data(any) addr:0x021246c8
 data_ov010_021246d4 kind:data(any) addr:0x021246d4
-data_ov010_021247f4 kind:data(any) addr:0x021247f4
-data_ov010_02124800 kind:data(any) addr:0x02124800
+gAttributeEdgeMarkerRightRecord kind:data(any) addr:0x021247f4
+gAttributeEdgeMarkerLeftRecord kind:data(any) addr:0x02124800
 data_ov010_02124920 kind:data(any) addr:0x02124920
 data_ov010_0212492c kind:data(any) addr:0x0212492c
-data_ov010_02124938 kind:data(any) addr:0x02124938
-data_ov010_02124944 kind:data(any) addr:0x02124944
+gAttributeEdgeRowMarkerRightRecord kind:data(any) addr:0x02124938
+gAttributeEdgeRowMarkerLeftRecord kind:data(any) addr:0x02124944
 gScrollZoneMarkerRecord kind:data(any) addr:0x02124a64
 gPathScrollMarkerRecord kind:data(any) addr:0x02124b84
 gScrollEdgeMarkerRecord kind:data(any) addr:0x02124ca4
@@ -2848,9 +2848,9 @@ setupFuncs$9037 kind:bss(size=0xb0) addr:0x0212b0a0 local
 _ZTV12CourseCamera kind:data(any) addr:0x02123cb8
 _ZTV11SceneDriver kind:data(any) addr:0x02123d64
 _ZTV11ModelObject kind:data(word[71]) addr:0x02123dbc
-_ZTV18UnkStruct_021246e8 kind:data(word[69]) addr:0x021246e0
-_ZTV18UnkStruct_02124814 kind:data(any) addr:0x0212480c
-_ZTV18UnkStruct_02124958 kind:data(any) addr:0x02124950
+_ZTV19AttributeRectMarker kind:data(word[69]) addr:0x021246e0
+_ZTV19AttributeEdgeMarker kind:data(any) addr:0x0212480c
+_ZTV22AttributeEdgeRowMarker kind:data(any) addr:0x02124950
 _ZTV16ScrollZoneMarker kind:data(any) addr:0x02124a70
 _ZTV16PathScrollMarker kind:data(any) addr:0x02124b90
 _ZTV16ScrollEdgeMarker kind:data(word[69]) addr:0x02124cb0

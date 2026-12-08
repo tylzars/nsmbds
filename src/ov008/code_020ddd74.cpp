@@ -21,7 +21,7 @@ static inline Vec3 *func_ov008_020de424_inline(Vector *p) {
 }
 
 inline Vector::Vector() {}
-inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
+inline CameraProcess::~CameraProcess() {}
 inline UnkStruct_020e5940::~UnkStruct_020e5940() {}
 
 Process *func_ov008_020de0d8(void) {

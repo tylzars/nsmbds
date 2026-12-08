@@ -18,7 +18,7 @@ inline UnkStruct_02123414::UnkStruct_02123414() {}
 
 static UnkStruct_02123414 sUnk02123414;
 
-inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
+inline CameraProcess::~CameraProcess() {}
 
 void ResetPointValues(void) {
     for (s32 i = 0; i < 32; i++) {

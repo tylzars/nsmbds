@@ -15,17 +15,17 @@
 inline Vector::Vector() {}
 
 Unk021246d4 data_ov010_021246d4 = {func_ov010_020d5ac4, 0x117010f, 0};
-Unk021246c8 data_ov010_021246c8 = {func_ov010_020d5a98, 0x116010e, 0};
+Unk021246c8 data_ov010_021246c8 = {CreateAttributeRectMarker, 0x116010e, 0};
 
-UnkStruct_021246e8 *func_ov010_020d5ac4(void) {
-    return new UnkStruct_021246e8();
+AttributeRectMarker *func_ov010_020d5ac4(void) {
+    return new AttributeRectMarker();
 }
 
-UnkStruct_021246e8 *func_ov010_020d5a98(void) {
-    return new UnkStruct_021246e8();
+AttributeRectMarker *CreateAttributeRectMarker(void) {
+    return new AttributeRectMarker();
 }
 
-s32 UnkStruct_021246e8::TryInitOnCreate() {
+s32 AttributeRectMarker::TryInitOnCreate() {
     u32 initWord = mUnk_08;
     RectRecord *rect = FindRectById(mContainingRectId, 0);
     AttributeRect record;
@@ -52,7 +52,7 @@ s32 UnkStruct_021246e8::TryInitOnCreate() {
         record.mFlags |= 8;
     }
     gTileMapView->AddAttributeRect(&record, mContainingRectId, 0, 0);
-    if (data_ov000_020ca2ac != 0) {
+    if (data_ov000_020ca2ac != NULL) {
         *data_ov000_020ca2ac |= 1;
     }
     return 0;

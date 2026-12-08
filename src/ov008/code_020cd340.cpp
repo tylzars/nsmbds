@@ -39,7 +39,7 @@
 u32 gWorldNsbmdFileIds[8] = {0x682, 0x683, 0x684, 0x685, 0x686, 0x687, 0x688, 0x689};
 
 inline Vector::Vector() {}
-inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
+inline CameraProcess::~CameraProcess() {}
 
 Process *func_ov008_020cd950(void) {
     return new WorldSelectRing();

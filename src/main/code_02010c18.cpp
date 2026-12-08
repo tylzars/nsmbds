@@ -319,7 +319,7 @@ BOOL func_02011058(void) {
             if (func_0200eacc(0, 40) == 0) {
                 if (IsMultiBootParentActive()) {
                     gRandomAdvanceCount++;
-                    a = AdvanceRandomState(&gByteExchangeRandomState.mUnk_00);
+                    a = AdvanceRandomState(&gByteExchangeRandomState.mStateWord);
                     func_0200eb00(36, a & 0xff);
                     func_0200eb00(37, (a >> 8) & 0xff);
                     func_0200eb00(38, (a >> 16) & 0xff);
@@ -461,12 +461,12 @@ ValueExchange::~ValueExchange() {
     }
 }
 
-inline UnkStruct_02006ee4::UnkStruct_02006ee4() {
+inline RandomState::RandomState() {
     SetRandomSeed(this, 1);
 }
 
 u32 gParticipantMasks[4];
-UnkStruct_02006ee4 gByteExchangeRandomState;
+RandomState gByteExchangeRandomState;
 MessageQueue gSendQueue;
 u8 data_02088a58[4];
 Unk02088adc data_02088adc[4];

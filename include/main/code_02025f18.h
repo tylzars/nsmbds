@@ -2,10 +2,10 @@
 
 #include "types.h"
 
-class UnkStruct_02006ee4 {
+class RandomState {
 public:
-    UnkStruct_02006ee4();
-    ~UnkStruct_02006ee4();
+    RandomState();
+    ~RandomState();
 
-    u32 mUnk_00;
+    u32 mStateWord;
 };

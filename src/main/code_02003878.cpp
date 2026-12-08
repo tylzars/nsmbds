@@ -315,7 +315,7 @@ void SubScreenAnimation::AdvanceFirstPulse() {
         }
     }
     if (func_020434d8(&mTimer, 0, 1)) {
-        randomValue = func_0200693c() >> 20;
+        randomValue = AdvanceRandomAndCount() >> 20;
         if (mLevel == 1 && mRoundCount != 0 && (mRoundCount == 1 || (s32) randomValue > 0x800)) {
             ResetAnimation();
             return;
@@ -407,7 +407,7 @@ void SubScreenAnimation::AdvanceLeave() {
         return;
     }
     if (mRoundCount == 2) {
-        randomValue = (u32) func_0200693c() >> 20;
+        randomValue = (u32) AdvanceRandomAndCount() >> 20;
         if (randomValue > 0x800) {
             ResetAnimation();
             return;

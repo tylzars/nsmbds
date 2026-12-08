@@ -6,7 +6,7 @@ extern u8 data_02085a64;
 extern u8 data_02085a60;
 extern u8 data_02085a5c;
 extern u8 data_02085a58;
-extern u8 data_02085a54;
+extern u8 gCountedRandomAdvanceCount;
 extern u8 data_02085a50;
 extern u8 data_02085a4c;
 extern u8 data_02085a48;

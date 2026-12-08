@@ -58,7 +58,7 @@ u32 AdvanceRandomAndSetCaller(void) {
     asm { mov a, lr }
     gRandomCallerAddress = a;
     gRandomAdvanceCount++;
-    AdvanceRandomState(&gByteExchangeRandomState.mUnk_00);
+    AdvanceRandomState(&gByteExchangeRandomState.mStateWord);
 }
 
 s32 AdvanceRandomAndSetCallerShifted(void) {
@@ -67,7 +67,7 @@ s32 AdvanceRandomAndSetCallerShifted(void) {
     asm { mov a, lr }
     gRandomCallerAddress = a;
     gRandomAdvanceCount++;
-    return (AdvanceRandomState(&gByteExchangeRandomState.mUnk_00) & 0x7fffffff) >> 19;
+    return (AdvanceRandomState(&gByteExchangeRandomState.mStateWord) & 0x7fffffff) >> 19;
 }
 
 BOOL func_0200e660(s32 a) {

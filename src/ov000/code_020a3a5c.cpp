@@ -44,12 +44,12 @@ void SetMaterialColors(void) {
     NNS_G3dGlbMaterialColorSpecEmi(0x20a, gMaterialEmission, 0);
 }
 
-s32 UnkStruct_020a3a5c::DrawObject() {
-    WriteMatrixAndInverse(&mUnk_9c);
+s32 CameraProcess::DrawObject() {
+    WriteMatrixAndInverse(&mViewMatrix);
     return TRUE;
 }
 
-inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
+inline CameraProcess::~CameraProcess() {}
 
 UnkStruct_02003080 data_ov000_020caa84[4];
 u16 gMaterialDiffuse;

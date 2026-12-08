@@ -31,7 +31,7 @@ Unk02123c88 gCameraLevelParams[4] = {{0x25555, 0x15000, -0xf00, 0x38},
 void (CourseCamera::*gCamStateEnterFuncs[2])() = {&CourseCamera::NopHandler, &CourseCamera::EnterFollowState};
 void (CourseCamera::*gCamStateUpdateFuncs[2])() = {&CourseCamera::AdvanceViewState, &CourseCamera::AdvanceFollowState};
 
-inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
+inline CameraProcess::~CameraProcess() {}
 
 inline UnkStruct_020e5940::~UnkStruct_020e5940() {}
 
@@ -72,7 +72,7 @@ s32 CourseCamera::TryInitOnCreate() {
 s32 CourseCamera::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3i_LookAt_(func_ov010_020ce46c_inline(&mCamPos), func_ov010_020ce46c_inline(&mCamUp),
-                func_ov010_020ce46c_inline(&mCamTarget), 1, &mUnk_9c);
+                func_ov010_020ce46c_inline(&mCamTarget), 1, &mViewMatrix);
     Vec3 *c = func_ov010_020ce46c_inline(&mCamTarget);
     Vec3 *b = func_ov010_020ce46c_inline(&mCamUp);
     Vec3 *a = func_ov010_020ce46c_inline(&mCamPos);
@@ -81,7 +81,7 @@ s32 CourseCamera::DrawObject() {
     NNS_G3dGlb.mCamTarget = *c;
     G3i_LookAt_(a, b, c, 0, &data_027e0114);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0xe8;
-    return UnkStruct_020a3a5c::DrawObject();
+    return CameraProcess::DrawObject();
 }
 
 s32 CourseCamera::AdvanceOnExecute() {

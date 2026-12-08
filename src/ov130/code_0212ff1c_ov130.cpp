@@ -363,7 +363,7 @@ s32 EntryPickScreen::AdvanceOnExecute() {
                 }
             }
         }
-        AdvanceRandomState(&data_0208b5e8.mUnk_00);
+        AdvanceRandomState(&gTickSeededRandomState.mStateWord);
         AdvanceRandomAndSetCaller();
         func_ov130_02130ef4();
         UpdateEntrySelection();

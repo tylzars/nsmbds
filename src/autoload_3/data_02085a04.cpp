@@ -4,7 +4,7 @@ u8 data_02085a64;
 u8 data_02085a60;
 u8 data_02085a5c;
 u8 data_02085a58;
-u8 data_02085a54;
+u8 gCountedRandomAdvanceCount;
 u8 data_02085a50;
 u8 data_02085a4c;
 u8 data_02085a48;

@@ -3,9 +3,9 @@
 #include "types.h"
 #include "main/code_0200e73c.h"
 
-class UnkStruct_02006ee4;
+class RandomState;
 
-extern UnkStruct_02006ee4 data_0208b5e8;
+extern RandomState gTickSeededRandomState;
 
 void SetCaptureOutputEffect(u32 a);
 

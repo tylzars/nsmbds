@@ -24,7 +24,7 @@
 
 inline Vector::Vector() {}
 
-inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
+inline CameraProcess::~CameraProcess() {}
 inline UnkStruct_020dab3c::~UnkStruct_020dab3c() {}
 
 static inline Vec3 *func_ov009_020d3a94_inline(Vector *p) {
@@ -78,7 +78,7 @@ s32 OrthographicCamera::TryInitOnCreate() {
 s32 OrthographicCamera::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3i_LookAt_(func_ov009_020d3a94_inline(&mCamPos), func_ov009_020d3a94_inline(&mCamUp),
-                func_ov009_020d3a94_inline(&mCamTarget), 1, &mUnk_9c);
+                func_ov009_020d3a94_inline(&mCamTarget), 1, &mViewMatrix);
     Vec3 *c = func_ov009_020d3a94_inline(&mCamTarget);
     Vec3 *b = func_ov009_020d3a94_inline(&mCamUp);
     Vec3 *a = func_ov009_020d3a94_inline(&mCamPos);
@@ -87,7 +87,7 @@ s32 OrthographicCamera::DrawObject() {
     NNS_G3dGlb.mCamTarget = *c;
     G3i_LookAt_(a, b, c, 0, &data_027e0114);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0xe8;
-    return UnkStruct_020a3a5c::DrawObject();
+    return CameraProcess::DrawObject();
 }
 
 s32 OrthographicCamera::AdvanceOnExecute() {

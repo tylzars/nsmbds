@@ -521,21 +521,21 @@ public:
     /* 134 */ u8 pad_134[0x4];
 };
 
-class UnkStruct_021246e8 : public ReactiveObject {
+class AttributeRectMarker : public ReactiveObject {
 public:
-    virtual ~UnkStruct_021246e8() {}
+    virtual ~AttributeRectMarker() {}
     virtual s32 TryInitOnCreate();
 };
 
-class UnkStruct_02124814 : public ReactiveObject {
+class AttributeEdgeMarker : public ReactiveObject {
 public:
-    virtual ~UnkStruct_02124814() {}
+    virtual ~AttributeEdgeMarker() {}
     virtual s32 TryInitOnCreate();
 };
 
-class UnkStruct_02124958 : public ReactiveObject {
+class AttributeEdgeRowMarker : public ReactiveObject {
 public:
-    virtual ~UnkStruct_02124958() {}
+    virtual ~AttributeEdgeRowMarker() {}
     virtual s32 TryInitOnCreate();
 };
 

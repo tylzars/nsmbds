@@ -6,7 +6,7 @@
 void InitRandomFromTicks(void) {
     u32 a = OS_GetTick() << 16;
     a |= OS_GetTick();
-    SetRandomSeed(&data_0208b5e8, a);
+    SetRandomSeed(&gTickSeededRandomState, a);
 }
 
 void SetCaptureOutputFromLevel(u32 level) {
@@ -24,8 +24,8 @@ void SetCaptureOutputFromLevel(u32 level) {
     }
 }
 
-inline UnkStruct_02006ee4::UnkStruct_02006ee4() {
+inline RandomState::RandomState() {
     SetRandomSeed(this, 1);
 }
 
-UnkStruct_02006ee4 data_0208b5e8;
+RandomState gTickSeededRandomState;

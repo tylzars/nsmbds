@@ -210,20 +210,20 @@ extern Unk020b16a0B data_ov000_020caf38[2];
 extern Vector data_ov000_020caeb8[2];
 extern Vector data_ov000_020caed8[2];
 
-class UnkStruct_020a3a5c : public EndOnFailedCreateProcess {
+class CameraProcess : public EndOnFailedCreateProcess {
 public:
-    UnkStruct_020a3a5c() {
+    CameraProcess() {
         MTX_Identity44_(&mUnk_5c);
-        MTX_Identity43_(&mUnk_9c);
+        MTX_Identity43_(&mViewMatrix);
     }
-    virtual ~UnkStruct_020a3a5c();
+    virtual ~CameraProcess();
     virtual s32 DrawObject();
 
     /* 5c */ MtxFx44 mUnk_5c;
-    /* 9c */ MtxFx43 mUnk_9c;
+    /* 9c */ MtxFx43 mViewMatrix;
 };
 
-class UnkStruct_020e5940 : public UnkStruct_020a3a5c {
+class UnkStruct_020e5940 : public CameraProcess {
 public:
     virtual ~UnkStruct_020e5940();
 

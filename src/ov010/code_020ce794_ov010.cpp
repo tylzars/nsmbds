@@ -12,7 +12,7 @@ inline Vector::Vector() {}
 
 Unk02123d58 gSceneDriverRecord = {CreateSceneDriver, 0x1330145, 0};
 
-inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
+inline CameraProcess::~CameraProcess() {}
 
 void ModelObject::func_v67() {}
 

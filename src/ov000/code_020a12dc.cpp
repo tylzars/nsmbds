@@ -222,7 +222,7 @@ void InitMainScreenVram(void) {
     reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;
     ClearFlagsAndTimers();
     func_02012768();
-    SetRandomSeed(&data_02085a70, data_02085ac0);
+    SetRandomSeed(&gCountedRandomState, gRandomSeed);
     BOOL e = data_02085a84 != 0;
     if (!e) {
         GX_ResetBankForBG();

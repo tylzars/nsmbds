@@ -366,11 +366,13 @@ void DropBinScene::ResetAllRecords() {
 void DropBinScene::InitDrops() {
     u8 a = 0;
     for (s32 i = 0; i < 40; i++) {
-        mDrops[i].mPosX = (((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 8 >> 15) * 32 + 16) << 12;
+        mDrops[i].mPosX =
+            (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 8 >> 15) * 32 + 16) << 12;
         mDrops[i].mPosY = -0xf0000;
         mDrops[i].mIsActive = 1;
         mDrops[i].mIsShown = 1;
-        mDrops[i].mTimer = (i & 15) * 8 + ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 16 >> 15) * 16;
+        mDrops[i].mTimer =
+            (i & 15) * 8 + ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 16 >> 15) * 16;
         mDrops[i].mTargetRow = a + 3;
         a++;
         if (a >= 3) {
@@ -452,7 +454,7 @@ void DropBinScene::AdvanceDropFallThroughRows(s32 dropIndex) {
             return;
         }
         mDrops[dropIndex].mVelocityX =
-            gFallVelocityChoicesX[(AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 3 >> 15];
+            gFallVelocityChoicesX[(AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 3 >> 15];
         mDrops[dropIndex].mVelocityY = -11776;
         mDrops[dropIndex].mPosY = j - f << 12;
         mDrops[dropIndex].mLandingsRemaining--;
@@ -472,7 +474,7 @@ void DropBinScene::AdvanceDropFallThroughRows(s32 dropIndex) {
         }
     } else {
         mDrops[dropIndex].mLandingsRemaining = 1;
-        s32 e = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 8 >> 15;
+        s32 e = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 8 >> 15;
         if (e == 2 || e == 5) {
             mDrops[dropIndex].mLandingsRemaining++;
         }
@@ -489,7 +491,7 @@ void DropBinScene::AdvanceDropSeekBin(s32 dropIndex) {
         mDrops[dropIndex].mPosY = (gSeekRowY[b] - gSeekRowExtent[b]) << 12;
         mDrops[dropIndex].mVelocityY = 0;
         if (mDrops[dropIndex].mVelocityX == 0) {
-            s32 d = ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15) & 1;
+            s32 d = ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 2 >> 15) & 1;
             if (d != 0) {
                 mDrops[dropIndex].mVelocityX = 3072;
             } else {
@@ -608,10 +610,10 @@ void DropBinScene::InitBins() {
     s32 b[3];
     s32 i;
     for (i = 0; i < 3; i++) {
-        a[i] = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 8 >> 15;
+        a[i] = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 8 >> 15;
     }
     for (i = 0; i < 3; i++) {
-        b[i] = (a[i] + ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 6 >> 15) + 1) & 7;
+        b[i] = (a[i] + ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 6 >> 15) + 1) & 7;
     }
     s32 c;
     s32 d;
@@ -1104,7 +1106,7 @@ void DropBinScene::AdvanceSpinnerFall(s32 spinnerIndex) {
         if (b < gSpinnerRowY[d] - gSpinnerRowExtent[d]) {
             return;
         }
-        s32 c = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15;
+        s32 c = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 2 >> 15;
         mSpinners[spinnerIndex].mVelocityX = gSpinnerVelocityChoicesX[c];
         mSpinners[spinnerIndex].mVelocityY = -12288;
         mSpinners[spinnerIndex].mLandingsRemaining--;

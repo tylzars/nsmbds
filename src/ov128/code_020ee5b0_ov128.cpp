@@ -99,15 +99,17 @@ void UnkStruct_020ee5b0::ResetDrifters() {
         mDrifters[i].mSecondImage = 1;
     }
     for (s32 i = 0; i < 50; i++) {
-        mDrifters[i].mPosX = ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 32 >> 15) << 15;
+        mDrifters[i].mPosX = ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 32 >> 15) << 15;
         mDrifters[i].mPosY =
-            mScrollPos.mY - 0x8000 + (((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 24 >> 15) << 15);
+            mScrollPos.mY - 0x8000 +
+            (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 24 >> 15) << 15);
         mDrifters[i].mIsActive = 1;
         mDrifters[i].mIsVisible = 1;
         mDrifters[i].mState = 0;
         mDrifters[i].mHorizontalStep = 0;
-        mDrifters[i].mFirstImage = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 5 >> 15;
-        u8 v1 = mDrifters[i].mFirstImage + ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15) + 1;
+        mDrifters[i].mFirstImage = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 5 >> 15;
+        u8 v1 = mDrifters[i].mFirstImage +
+                ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 4 >> 15) + 1;
         if (v1 >= 5) {
             v1 -= 5;
         }
@@ -121,7 +123,8 @@ void UnkStruct_020ee5b0::AdvanceDrifters() {
         if (mDrifters[i].mIsActive != 0) {
             (this->*gDrifterStateAdvanceFuncs[mDrifters[i].mState])(i);
             if (mDrifters[i].mPosY - mScrollPos.mY >> 12 >= 200) {
-                mDrifters[i].mPosX = ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 32 >> 15) << 15;
+                mDrifters[i].mPosX =
+                    ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 32 >> 15) << 15;
                 mDrifters[i].mPosY = mScrollPos.mY - 0x8000;
                 mDrifters[i].mHorizontalStep = 0;
                 mDrifters[i].mState = 0;
@@ -132,7 +135,7 @@ void UnkStruct_020ee5b0::AdvanceDrifters() {
 }
 
 void UnkStruct_020ee5b0::AdvanceToRandomState(s32 drifterIndex) {
-    u32 randomValue = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 8 >> 15;
+    u32 randomValue = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 8 >> 15;
     s32 tableIndex = 0;
     if (randomValue == 5) {
         tableIndex = 1;
@@ -154,13 +157,13 @@ void UnkStruct_020ee5b0::AdvanceFastPauseThenRandomStep(s32 drifterIndex) {
     } else {
         mDrifters[drifterIndex].mVelocityX = 0;
         mDrifters[drifterIndex].mVelocityY =
-            (((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 32 >> 15) << 4) + 1536;
+            (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 32 >> 15) << 4) + 1536;
         mDrifters[drifterIndex].mHorizontalStep =
-            gDrifterFastNextStep[(AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15];
+            gDrifterFastNextStep[(AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 2 >> 15];
         mDrifters[drifterIndex].mPauseRemaining =
-            (u8) ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 16 >> 15);
+            (u8) ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 16 >> 15);
         mDrifters[drifterIndex].mRunRemaining =
-            (u8) (((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 48 >> 15) + 48);
+            (u8) (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 48 >> 15) + 48);
     }
 }
 
@@ -250,11 +253,11 @@ void UnkStruct_020ee5b0::AdvanceSlowPauseThenRandomStep(s32 drifterIndex) {
     } else {
         mDrifters[drifterIndex].mVelocityX = 0;
         mDrifters[drifterIndex].mHorizontalStep =
-            gDrifterSlowNextStep[(AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15];
+            gDrifterSlowNextStep[(AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 2 >> 15];
         mDrifters[drifterIndex].mPauseRemaining =
-            (u8) ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 16 >> 15);
+            (u8) ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 16 >> 15);
         mDrifters[drifterIndex].mRunRemaining =
-            (u8) (((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 64 >> 15) + 96);
+            (u8) (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 64 >> 15) + 96);
     }
 }
 
@@ -282,7 +285,7 @@ void UnkStruct_020ee5b0::AdvanceSlowRightThenBrake(s32 drifterIndex) {
     } else {
         mDrifters[drifterIndex].mHorizontalStep = 3;
         mDrifters[drifterIndex].mRunRemaining =
-            (u8) (((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 32 >> 15) + 32);
+            (u8) (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 32 >> 15) + 32);
     }
 }
 
@@ -310,7 +313,7 @@ void UnkStruct_020ee5b0::AdvanceSlowLeftThenBrake(s32 drifterIndex) {
     } else {
         mDrifters[drifterIndex].mHorizontalStep = 3;
         mDrifters[drifterIndex].mRunRemaining =
-            (u8) (((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 32 >> 15) + 32);
+            (u8) (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 32 >> 15) + 32);
     }
 }
 
@@ -340,10 +343,10 @@ void UnkStruct_020ee5b0::AdvanceSlowBrake(s32 drifterIndex) {
 void UnkStruct_020ee5b0::AdvanceVerticalToRandomTarget(s32 drifterIndex) {
     mDrifters[drifterIndex].mVelocityY = 0;
     mDrifters[drifterIndex].mTargetVelocityY =
-        (((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 16 >> 15) << 4) + 768;
+        (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 16 >> 15) << 4) + 768;
     mDrifters[drifterIndex].mVerticalStep = 1;
     mDrifters[drifterIndex].mVerticalRemaining =
-        (u8) (((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 32 >> 15) + 32);
+        (u8) (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 32 >> 15) + 32);
 }
 
 void UnkStruct_020ee5b0::AdvanceVerticalToTarget(s32 drifterIndex) {
@@ -361,7 +364,7 @@ void UnkStruct_020ee5b0::AdvanceVerticalToTarget(s32 drifterIndex) {
     } else {
         mDrifters[drifterIndex].mVerticalStep = 2;
         mDrifters[drifterIndex].mVerticalRemaining =
-            (u8) (((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 32 >> 15) + 32);
+            (u8) (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 32 >> 15) + 32);
     }
 }
 
@@ -966,8 +969,8 @@ void UnkStruct_020ee5b0::ResetMapPiecesAndDecor() {
     for (i = mRowCount - 1; i >= 0; i--) {
         prevLeftSlope = leftSlope;
         prevRightSlope = rightSlope;
-        leftSlope = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 3 >> 15;
-        rightSlope = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 3 >> 15;
+        leftSlope = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 3 >> 15;
+        rightSlope = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 3 >> 15;
         if (i >= mRowCount - 8) {
             leftSlope = 0;
             rightSlope = 0;
@@ -1113,12 +1116,12 @@ void UnkStruct_020ee5b0::ResetMapPiecesAndDecor() {
                 pieceCooldown--;
             } else {
                 if (rightWall - leftWall >= 13) {
-                    if ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 16 >> 15 == 0) {
-                        s32 v11 =
-                            leftWall +
-                            ((rightWall - leftWall - 3) * (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) >>
-                             15) +
-                            2;
+                    if ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 16 >> 15 == 0) {
+                        s32 v11 = leftWall +
+                                  ((rightWall - leftWall - 3) *
+                                       (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) >>
+                                   15) +
+                                  2;
                         mTileKinds[v11][i] = 12;
                         pieceCooldown = 16;
                         for (s32 j = 0; j < 128; j++) {
@@ -1134,9 +1137,9 @@ void UnkStruct_020ee5b0::ResetMapPiecesAndDecor() {
                         }
                     }
                 } else if (rightWall - leftWall >= 10) {
-                    if ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 16 >> 15 == 0) {
+                    if ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 16 >> 15 == 0) {
                         s32 v11;
-                        if ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15 == 0) {
+                        if ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 2 >> 15 == 0) {
                             v11 = leftWall + 2;
                         } else {
                             v11 = rightWall - 2;
@@ -1174,14 +1177,14 @@ void UnkStruct_020ee5b0::ResetMapPiecesAndDecor() {
     for (v14 = mRowCount - 1; v14 >= 0; v14--) {
         for (s32 j = 0; j < 16; j++) {
             if (mTileKinds[j][v14] == 1) {
-                s32 v17 = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 16 >> 15;
+                s32 v17 = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 16 >> 15;
                 if (v17 < 4) {
                     mTileKinds[j][v14] = v17 + 29;
                 } else if (v17 == 4 && v13 < 128) {
                     mDecorPos[v13].mX = (j * 16 + 8) << 12;
                     mDecorPos[v13].mY = (v14 * 16 + 8) << 12;
                     mDecorActive[v13] = 1;
-                    mDecorKind[v13] = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15;
+                    mDecorKind[v13] = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 4 >> 15;
                     v13++;
                 }
             }

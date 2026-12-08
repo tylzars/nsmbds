@@ -59,7 +59,7 @@ u32 OS_GetProcMode(void);
 u32 OS_GetDTCMAddress(void);
 void func_02006444(u32 a);
 void func_02006674(s32 a);
-u32 func_0200693c(void);
+u32 AdvanceRandomAndCount(void);
 void SetCoinCount(s32 a, u32 b);
 void SetScore(s32 a, u32 b);
 void func_020201c8(s32 a, s8 b);

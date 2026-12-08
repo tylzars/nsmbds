@@ -337,7 +337,7 @@ extern Unk020ee408 data_ov008_020e859c[21];
 extern Unk020ee408 data_ov008_020e8994[24];
 
 inline Vector::Vector() {}
-inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
+inline CameraProcess::~CameraProcess() {}
 inline UnkStruct_020e5940::~UnkStruct_020e5940() {}
 
 ScaleWave::~ScaleWave() {}

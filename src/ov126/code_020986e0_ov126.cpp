@@ -369,7 +369,7 @@ s32 PlainEntryPickScreen::AdvanceOnExecute() {
             if (data_02087650[data_02087634].mPressedBits != 0) {
                 func_ov130_021232bc(9);
             }
-            AdvanceRandomState(&data_0208b5e8.mUnk_00);
+            AdvanceRandomState(&gTickSeededRandomState.mStateWord);
             AdvanceRandomAndSetCaller();
             func_ov126_02099484();
             UpdateEntrySelection();

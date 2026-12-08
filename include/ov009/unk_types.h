@@ -611,7 +611,7 @@ public:
     /* 1cc */ TtlBirdEntry mEntries[2];
 };
 
-class UnkStruct_020dab3c : public UnkStruct_020a3a5c {
+class UnkStruct_020dab3c : public CameraProcess {
 public:
     virtual ~UnkStruct_020dab3c();
 
