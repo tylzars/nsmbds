@@ -25,12 +25,11 @@
 #include "code_0206320c.h"
 #include "code_02067258.h"
 
-
 static inline void *func_v32_inline() {
     return OBJ_VRAM_PTR;
 }
 
-static inline void *func_v33_inline(UnkStruct_020bb3b4 *a) {
+static inline void *func_v33_inline(ValueTableScene *a) {
     return a->mObjPlttCopy;
 }
 
@@ -41,7 +40,7 @@ static inline s16 func_ov128_020b9850_inline(s16 a) {
     return a;
 }
 
-void UnkStruct_020bbd50::func_v36() {
+void CameraScene::func_v36() {
     reg_GXS_DB_DISPCNT |= 0x10000;
     gScreenGap = 0;
     ClearBgScrolls();
@@ -78,44 +77,44 @@ void UnkStruct_020bbd50::func_v36() {
     reg_G3_LIGHT_COLOR = 0x40007fff;
 }
 
-void UnkStruct_020bbd50::ProcessCreateResult(s32 a) {
+void CameraScene::ProcessCreateResult(s32 a) {
     if (a == 2) {
-        mUnk_25e8.InitEmitterManagers(0);
+        mEmitterManagers.InitEmitterManagers(0);
     }
-    UnkStruct_020bb3b4::ProcessCreateResult(a);
+    ValueTableScene::ProcessCreateResult(a);
 }
 
-s32 UnkStruct_020bbd50::TryPassExecuteGate() {
-    if (UnkStruct_020bb3b4::TryPassExecuteGate() == 0) {
+s32 CameraScene::TryPassExecuteGate() {
+    if (ValueTableScene::TryPassExecuteGate() == 0) {
         return 0;
     }
     if ((data_0208b668 & 1) != 0) {
-        mUnk_25e8.AdvanceEmitterManagers();
+        mEmitterManagers.AdvanceEmitterManagers();
     }
     return 1;
 }
 
-s32 UnkStruct_020bbd50::TryPassDrawGate() {
-    if (UnkStruct_020bb3b4::TryPassDrawGate() == 0) {
+s32 CameraScene::TryPassDrawGate() {
+    if (ValueTableScene::TryPassDrawGate() == 0) {
         return 0;
     }
     func_02022be4();
     return 1;
 }
 
-void UnkStruct_020bbd50::ProcessDeleteResult(s32 a) {
+void CameraScene::ProcessDeleteResult(s32 a) {
     if (a == 2) {
         NNS_G3dGlbLightVector(0, 0, -2896, -2896);
         NNS_G3dGlbLightColor(0, 0x7fff);
     }
-    UnkStruct_020bb3b4::ProcessDeleteResult(a);
+    ValueTableScene::ProcessDeleteResult(a);
 }
 
-BOOL UnkStruct_020bbd50::func_v27() {
+BOOL CameraScene::func_v27() {
     return 1;
 }
 
-void UnkStruct_020bbd50::LoadSubBg3() {
+void CameraScene::LoadSubBg3() {
     void *v1 = LoadFileToHeapAndStoreCache(52480);
     data_0208b590 |= 8;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x214;

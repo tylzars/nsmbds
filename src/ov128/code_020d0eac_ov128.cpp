@@ -209,14 +209,14 @@ s32 UnkStruct_020d0eac::TryInitOnCreate() {
 
 void UnkStruct_020d0eac::ResetForStartCode(s32 a) {
     if (a == 1) {
-        mUnk_64++;
-        if ((u32) mUnk_64 > 9998) {
-            mUnk_64 = 9998;
+        mRoundIndex++;
+        if ((u32) mRoundIndex > 9998) {
+            mRoundIndex = 9998;
         }
     } else if (a == 18) {
-        mUnk_64 = 0;
-        if ((u32) mUnk_64 > 9998) {
-            mUnk_64 = 9998;
+        mRoundIndex = 0;
+        if ((u32) mRoundIndex > 9998) {
+            mRoundIndex = 9998;
         }
         if (gLiveObject != NULL) {
             gLiveObject->mTallyCount = 0;
@@ -224,7 +224,7 @@ void UnkStruct_020d0eac::ResetForStartCode(s32 a) {
         SetLatestValueAndBeatBestIfLive(mTallyCount);
         mSecondsRemaining = 20;
     } else {
-        s32 b = mUnk_64;
+        s32 b = mRoundIndex;
         if (gLiveObject != NULL) {
             gLiveObject->mTallyCount = b;
         }
@@ -236,7 +236,7 @@ void UnkStruct_020d0eac::ResetForStartCode(s32 a) {
 }
 
 void UnkStruct_020d0eac::InitChainsAndTarget() {
-    s32 a = mUnk_64;
+    s32 a = mRoundIndex;
     s32 b;
     if (a < 10) {
         gMoveKind = gMoveKindByLatestValue[a];
@@ -250,7 +250,7 @@ void UnkStruct_020d0eac::InitChainsAndTarget() {
             gChainCount = (AdvanceRandomAndSetCallerShifted() * 3 >> 12) + 3;
         }
     }
-    if ((u32) mUnk_64 < 10) {
+    if ((u32) mRoundIndex < 10) {
         RefreshSharedAppearanceIndices(2);
     } else {
         RefreshSharedAppearanceIndices(3);
@@ -262,7 +262,7 @@ void UnkStruct_020d0eac::InitChainsAndTarget() {
     if (i < (a = gChainCount)) {
         p = mChains;
         do {
-            p->InitForMoveKind(i, mUnk_64);
+            p->InitForMoveKind(i, mRoundIndex);
             i++, p++;
         } while (i < (a = gChainCount));
     }
@@ -1431,7 +1431,7 @@ void UpdateRiseMarker(s32 *a) {
                 }
                 gRiseMarker[i].mIsShown = 0;
                 gRiseMarker[i].mStep++;
-                UnkStruct_020bb3b4 *p = gLiveObject;
+                ValueTableScene *p = gLiveObject;
                 if (p != NULL) {
                     if (p->mTallyCount < 9999) {
                         p->mTallyCount++;

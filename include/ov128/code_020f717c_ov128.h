@@ -96,7 +96,7 @@ extern Unk020f7968Fn gPlayerStateAdvanceFuncs[];
 extern Unk020f7968FnB gClimbStateAdvanceFuncs[];
 extern const s32 gDecorPosX[];
 
-class UnkStruct_020f7968 : public UnkStruct_020bb3b4 {
+class UnkStruct_020f7968 : public ValueTableScene {
 public:
     UnkStruct_020f7968();
     virtual ~UnkStruct_020f7968();

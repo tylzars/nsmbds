@@ -166,16 +166,16 @@ s32 UnkStruct_020d5a10::DrawObject() {
 void UnkStruct_020d5a10::ResetForStartCode(s32 a) {
     if (mUnk_26ac_e.mIsCorrect != 0) {
         mUnk_26ac_e.mUnk_c64++;
-        mUnk_64++;
-        if ((u32) mUnk_64 > 0x270e) {
-            mUnk_64 = 0x270e;
+        mRoundIndex++;
+        if ((u32) mRoundIndex > 0x270e) {
+            mRoundIndex = 0x270e;
         }
     }
     if (a == 18) {
         mUnk_26ac_e.mSecondsRemaining = 10;
-        mUnk_64 = 0;
-        if ((u32) mUnk_64 > 0x270e) {
-            mUnk_64 = 0x270e;
+        mRoundIndex = 0;
+        if ((u32) mRoundIndex > 0x270e) {
+            mRoundIndex = 0x270e;
         }
         if (gLiveObject != NULL) {
             gLiveObject->mTallyCount = 0;
@@ -254,7 +254,7 @@ void UnkStruct_020d5a10::AdvanceResultState() {
     mUnk_26ac_e.mResultTimer = 0;
     mUnk_26ac_e.mIsTargetKindShown = 0;
     if (mUnk_26ac_e.mIsCorrect != 0) {
-        s32 v4 = mUnk_64;
+        s32 v4 = mRoundIndex;
         while (v4 >= 5) {
             v4 -= 5;
         }
@@ -327,7 +327,7 @@ void UnkStruct_020d5a10::ResetRoundState() {
 
 void UnkStruct_020d5a10::RefreshPatternIndex() {
     mUnk_26ac_e.mPrevPatternIndex = mUnk_26ac_e.mPatternIndex;
-    s32 v1 = mUnk_64;
+    s32 v1 = mRoundIndex;
     if (v1 >= 20) {
         s32 v2 = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 10 >> 15;
         if (v2 + 10 == mUnk_26ac_e.mPrevPatternIndex) {
@@ -591,9 +591,9 @@ void UnkStruct_020d5a10::AdvancePieceTouch() {
         StartResult(1);
         StartCorrectPopup(mUnk_26ac_e.mTargetNumberOrPlacedCount - 1);
         s32 v5 = 0;
-        if (mUnk_64 >= 10) {
+        if (mRoundIndex >= 10) {
             v5 = 2;
-        } else if (mUnk_64 >= 5) {
+        } else if (mRoundIndex >= 5) {
             v5 = 1;
         }
         func_ov130_021232bc(18);
@@ -633,7 +633,7 @@ void UnkStruct_020d5a10::StartResult(s32 isCorrect) {
     mUnk_26ac_e.mIsTargetKindShown = 96;
     mUnk_26ac_e.mState = 3;
     mUnk_26ac_e.mResultTimer = 200;
-    s32 v1 = mUnk_64;
+    s32 v1 = mRoundIndex;
     while (v1 >= 5) {
         v1 -= 5;
     }
@@ -1032,7 +1032,7 @@ void UnkStruct_020d5a10::StartCurtainSlide(s32 curtainIndex) {
     } else {
         mUnk_2660[curtainIndex].mVelocityX = 0x8000;
     }
-    s32 v1 = mUnk_64;
+    s32 v1 = mRoundIndex;
     while (v1 >= 5) {
         v1 -= 5;
     }
@@ -1249,7 +1249,7 @@ void UnkStruct_020d5a10::AdvanceCorrectPopup() {
         } else {
             mUnk_2690.mIsVisible = 0;
             mUnk_2690.mStep++;
-            UnkStruct_020bb3b4 *v1 = gLiveObject;
+            ValueTableScene *v1 = gLiveObject;
             if (v1 != 0) {
                 if (v1->mTallyCount < 9999) {
                     v1->mTallyCount++;
@@ -1456,7 +1456,7 @@ void UnkStruct_020d5a10::ProcessDeleteResult(s32 a) {
         reg_OS_IME;
         reg_OS_IME = 1;
     }
-    UnkStruct_020bb3b4::ProcessDeleteResult(a);
+    ValueTableScene::ProcessDeleteResult(a);
     data_02088828 = 0;
 }
 

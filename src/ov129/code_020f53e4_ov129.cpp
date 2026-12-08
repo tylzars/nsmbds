@@ -105,7 +105,7 @@ s32 UnkStruct_020f53e4::TryInitOnCreate() {
     ResetRunners();
     StartIntro();
     SetScreenGap(32);
-    mUnk_68 = 1;
+    mIsFadeClearSkipped = 1;
     mNextShotTimerByPlayer[3] = 16;
     mNextShotTimerByPlayer[2] = mNextShotTimerByPlayer[3];
     mNextShotTimerByPlayer[1] = mNextShotTimerByPlayer[2];
@@ -193,9 +193,9 @@ s32 UnkStruct_020f53e4::DrawObject() {
 
 void UnkStruct_020f53e4::ResetForStartCode(s32 a) {
     mState = 0;
-    mUnk_64 = 0;
-    if ((u32) mUnk_64 > 0x270e) {
-        mUnk_64 = 0x270e;
+    mRoundIndex = 0;
+    if ((u32) mRoundIndex > 0x270e) {
+        mRoundIndex = 0x270e;
     }
     RemoveButtonsOfKind(0x2f);
     ResetShotsBurstsAndCaughtKinds();

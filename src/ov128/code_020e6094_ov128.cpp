@@ -267,14 +267,14 @@ s32 UnkStruct_020e6094::DrawObject() {
 
 void UnkStruct_020e6094::ResetForStartCode(s32 isReset) {
     if (isReset == 0) {
-        mUnk_64 = mUnk_64 + 1;
-        if ((u32) mUnk_64 > 9998) {
-            mUnk_64 = 9998;
+        mRoundIndex = mRoundIndex + 1;
+        if ((u32) mRoundIndex > 9998) {
+            mRoundIndex = 9998;
         }
     } else {
-        mUnk_64 = 0;
-        if ((u32) mUnk_64 > 9998) {
-            mUnk_64 = 9998;
+        mRoundIndex = 0;
+        if ((u32) mRoundIndex > 9998) {
+            mRoundIndex = 9998;
         }
         if (gLiveObject != 0) {
             gLiveObject->mTallyCount = 0;
@@ -373,7 +373,7 @@ void UnkStruct_020e6094::AdvanceResultState() {
     s32 activeCount;
     s32 cell;
     s32 isTouchStarted;
-    UnkStruct_020bb3b4 *tallyOwner;
+    ValueTableScene *tallyOwner;
     AdvanceTouchCounter();
     activeCount = 0;
     for (cell = 0; cell < mCellCount; cell++) {
@@ -625,7 +625,7 @@ void UnkStruct_020e6094::RefreshLevelAndPattern() {
     s32 level;
     s32 patternIndex;
     u8 *sideEntry;
-    level = mUnk_64;
+    level = mRoundIndex;
     while (level >= 30) {
         level = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 30 >> 15;
         if (level == mLevelIndex) {

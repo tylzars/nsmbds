@@ -176,13 +176,13 @@ void MultiFallOutScene::ResetForStartCode(s32 startCode) {
         mIsSwiping[i] = 0;
         mSwipeFinished[i] = 0;
     }
-    mUnk_64 = 0;
-    if ((u32) mUnk_64 > 9998) {
-        mUnk_64 = 9998;
+    mRoundIndex = 0;
+    if ((u32) mRoundIndex > 9998) {
+        mRoundIndex = 9998;
     }
-    ResetEachObjectAndCounters(mUnk_64);
+    ResetEachObjectAndCounters(mRoundIndex);
     gObjectCount = 1;
-    ClearMultiRibbonStatusesAndCounts(mUnk_64);
+    ClearMultiRibbonStatusesAndCounts(mRoundIndex);
     OFFSET_PTR(UnkStruct_020bba38, this, 0x28d4)->ClearSlots();
     mTouchEnabled = 0;
     mIsObjectDrawHidden = 0;

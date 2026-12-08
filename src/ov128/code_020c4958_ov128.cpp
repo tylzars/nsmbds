@@ -85,7 +85,7 @@ void UnkStruct_020c8224::ProcessDeleteResult(s32 a) {
     if (a == 2) {
         func_02044a50(mStrokeMap);
         func_02044a50(mInkMap);
-        UnkStruct_020bb3b4::ProcessDeleteResult(a);
+        ValueTableScene::ProcessDeleteResult(a);
     }
 }
 
@@ -136,24 +136,24 @@ s32 UnkStruct_020c8224::TryInitOnCreate() {
     GXS_LoadOBJPltt(a, 0, 256);
     FreeBlockIfNotNull(a);
     mLayoutIndex = 0;
-    mCurrentValue = mUnk_64 * 5;
+    mCurrentValue = mRoundIndex * 5;
     SetupLayout();
     return 1;
 }
 
 void UnkStruct_020c8224::ResetForStartCode(s32 a) {
     if (a == 0) {
-        if ((u32) mUnk_64 < 0x7cf) {
-            mUnk_64++;
-            if ((u32) mUnk_64 > 0x270e) {
-                mUnk_64 = 0x270e;
+        if ((u32) mRoundIndex < 0x7cf) {
+            mRoundIndex++;
+            if ((u32) mRoundIndex > 0x270e) {
+                mRoundIndex = 0x270e;
             }
         }
     } else {
         mCurrentValue = 0;
-        mUnk_64 = 0;
-        if ((u32) mUnk_64 > 0x270e) {
-            mUnk_64 = 0x270e;
+        mRoundIndex = 0;
+        if ((u32) mRoundIndex > 0x270e) {
+            mRoundIndex = 0x270e;
         }
         SetLatestValueAndBeatBestIfLive(mCurrentValue);
         mTallyCount = mCurrentValue;
@@ -417,7 +417,7 @@ void UnkStruct_020c8224::SetupLayout() {
         mCurrentValue = 9999;
     }
     s32 a = 0;
-    s32 b = mUnk_64;
+    s32 b = mRoundIndex;
     if (b >= 10) {
         a = 1;
         b = ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 5 >> 15) + 4;
@@ -428,7 +428,7 @@ void UnkStruct_020c8224::SetupLayout() {
     mLayoutIndex = b;
     mTokenCount = gLayouts[mLayoutIndex].mUnk_00;
     mSpeedPerFrame = (gLayouts[mLayoutIndex].mUnk_08 - 1) * 5 + 11;
-    u32 c = mUnk_64;
+    u32 c = mRoundIndex;
     if (c >= 19) {
         mSpeedPerFrame = mSpeedPerFrame + (c / 10 - 1) * 5;
         if (mSpeedPerFrame > 100) {

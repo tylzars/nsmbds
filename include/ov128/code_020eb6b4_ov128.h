@@ -35,7 +35,7 @@ public:
 class UnkStruct_020ee494;
 typedef void (UnkStruct_020ee494::*Unk020ee494Fn)();
 
-class UnkStruct_020ee494 : public UnkStruct_020bb4d0 {
+class UnkStruct_020ee494 : public TwoCameraScene {
 public:
     UnkStruct_020ee494();
     virtual s32 TryInitOnCreate();

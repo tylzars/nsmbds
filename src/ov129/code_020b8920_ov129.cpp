@@ -51,7 +51,7 @@ UnkStruct_020b9698::UnkStruct_020b9698() {
     mUnk_b4 = 0;
     mUnk_b8 = 0;
     gLiveScene = this;
-    mUnk_64 = 0;
+    mRoundIndex = 0;
     mUnk_7c = 0;
 }
 
@@ -145,7 +145,7 @@ s32 UnkStruct_020b9698::TryPassExecuteGate() {
         mUnk_80.AdvanceTimerAndHandlerFunc();
     }
     AdvanceParticlePool();
-    if (mUnk_68 == 0) {
+    if (mIsFadeClearSkipped == 0) {
         if (data_0208b614->IsFadeClear() == 0) {
             return 0;
         }

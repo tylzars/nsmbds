@@ -89,7 +89,7 @@ s32 UnkStruct_020cbb68::TryInitOnCreate() {
         a++;
     } while (b != 0xffff);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
-    mUnk_2520.ResetView();
+    mCamera.ResetView();
     if (mUnk_2ddc.LoadModelsAndStart() == 0) {
         return 0;
     }
@@ -509,7 +509,7 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
                     StartStateAndClearRevealIfLive(5);
                 } else if (a == 1) {
                     mUnk_2ddc.StartWin();
-                    UnkStruct_020bb3b4 *b = gLiveObject;
+                    ValueTableScene *b = gLiveObject;
                     if (b != 0) {
                         if (b->mTallyCount < 9999) {
                             b->mTallyCount++;
@@ -549,7 +549,7 @@ s32 UnkStruct_020cbb68::AdvanceOnExecute() {
 }
 
 s32 UnkStruct_020cbb68::DrawObject() {
-    mUnk_2520.ResetView();
+    mCamera.ResetView();
     if (mState > 3 && mState < 17) {
         s32 a = -1;
         if (mState > 14 && (mAlternatingFrames & 8) != 0) {

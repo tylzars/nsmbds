@@ -51,7 +51,7 @@ extern Unk020db350Fn0 gPairResultStepAdvanceFuncs[];
 extern Unk020db350Fn0 gPairStateAdvanceFuncs[];
 extern Unk020db350Fn0 gPairDealStepAdvanceFuncs[];
 
-class UnkStruct_020db350 : public UnkStruct_020bbd50 {
+class UnkStruct_020db350 : public CameraScene {
 public:
     UnkStruct_020db350() {}
     virtual ~UnkStruct_020db350() {}

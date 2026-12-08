@@ -99,7 +99,7 @@ s32 UnkStruct_020dbc74::TryInitOnCreate() {
     InitActor();
     InitSpinner();
     SetScreenGap(32);
-    mUnk_68 = 1;
+    mIsFadeClearSkipped = 1;
     mCounterGroup.ResetAll();
     mCounterGroup.mIsSigned = 1;
     gSlideSpeedPerCall = 8;

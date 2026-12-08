@@ -302,9 +302,9 @@ void UnkStruct_020f9824::AdvanceSyncThenMessageOrScroll() {
         }
         mStateCounter++;
         func_ov129_020b91cc(4);
-        mUnk_64++;
-        if ((u32) mUnk_64 > 0x270e) {
-            mUnk_64 = 0x270e;
+        mRoundIndex++;
+        if ((u32) mRoundIndex > 0x270e) {
+            mRoundIndex = 0x270e;
         }
     } else {
         mState = 9;
@@ -616,7 +616,7 @@ BOOL UnkStruct_020f9824::TryAddScrambleToHistory() {
 }
 
 void UnkStruct_020f9824::RefreshLevelAndPattern() {
-    s32 level = mUnk_64;
+    s32 level = mRoundIndex;
     if (level >= 4) {
         level = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 2 >> 15;
     }

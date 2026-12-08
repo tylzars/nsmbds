@@ -1125,11 +1125,11 @@ void Floater::AddScoreAndPark() {
     if (gIsScorePopupEnabled) {
         d = data_0208b61c->mKindNumber;
         if (mPos.y > 0) {
-            camera = (u16) (d + 0xfe99) <= 1 ? gSecondCamera : data_ov128_0210439c;
+            camera = (u16) (d + 0xfe99) <= 1 ? gSecondCamera : gSceneSecondCamera;
             camera->ProjectToScreenInts(&mPos, &screenColumn, &screenRow);
             screenRow = screenRow - (GetScreenGap() + 192);
         } else {
-            camera = (u16) (d + 0xfe99) <= 1 ? gFirstCamera : data_ov128_0210438c;
+            camera = (u16) (d + 0xfe99) <= 1 ? gFirstCamera : gSceneFirstCamera;
             camera->ProjectToScreenInts(&mPos, &screenColumn, &screenRow);
         }
         screenRow = screenRow - 32;

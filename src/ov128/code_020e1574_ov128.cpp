@@ -207,7 +207,7 @@ s32 CatcherScene::TryInitOnCreate() {
     storage->ResetCatchersByLayout();
     storage->ResetRunners();
     SetScreenGap(32);
-    mUnk_68 = 1;
+    mIsFadeClearSkipped = 1;
     storage->mNextShotTimer = 16;
     storage->mStep = 1;
     return 1;
@@ -280,14 +280,14 @@ void CatcherScene::ResetForStartCode(s32 startCode) {
     ShotScene *storage = (ShotScene *) this;
     storage->mStep = 0;
     if (startCode == 16) {
-        mUnk_64++;
-        if ((u32) mUnk_64 > 0x270e) {
-            mUnk_64 = 0x270e;
+        mRoundIndex++;
+        if ((u32) mRoundIndex > 0x270e) {
+            mRoundIndex = 0x270e;
         }
     } else {
-        mUnk_64 = 0;
-        if ((u32) mUnk_64 > 0x270e) {
-            mUnk_64 = 0x270e;
+        mRoundIndex = 0;
+        if ((u32) mRoundIndex > 0x270e) {
+            mRoundIndex = 0x270e;
         }
     }
     RemoveButtonsOfKind(47);
@@ -1862,7 +1862,7 @@ void ShotScene::DrawValuePopups() {
 
 void ShotScene::RefreshLayoutIndex() {
     s32 randomLayout;
-    if (mUnk_64 != 0) {
+    if (mRoundIndex != 0) {
         randomLayout = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 6 >> 15;
         if (mLayoutIndex == randomLayout) {
             randomLayout += ((AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 5 >> 15) + 1;

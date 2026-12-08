@@ -52,7 +52,7 @@ public:
 class UnkStruct_020d4a54;
 typedef void (UnkStruct_020d4a54::*Unk020d4a54Fn)();
 
-class UnkStruct_020d4a54 : public UnkStruct_020bb4d0 {
+class UnkStruct_020d4a54 : public TwoCameraScene {
 public:
     UnkStruct_020d4a54() {}
     virtual ~UnkStruct_020d4a54() {}
@@ -175,7 +175,7 @@ typedef void (UnkStruct_020d5a10::*Unk020d5a10FnB)();
 extern Unk020d5a10FnB gFindStateAdvanceFuncs[];
 extern Unk020d5a10Fn gFindPieceStateAdvanceFuncs[];
 
-class UnkStruct_020d5a10 : public UnkStruct_020bb3b4 {
+class UnkStruct_020d5a10 : public ValueTableScene {
 public:
     UnkStruct_020d5a10() {}
     virtual ~UnkStruct_020d5a10();

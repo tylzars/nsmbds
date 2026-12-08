@@ -118,7 +118,7 @@ s32 UnkStruct_020db3bc::TryInitOnCreate() {
     data_0208b590 = 24;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     reg_G2S_DB_BG1CNT = reg_G2S_DB_BG1CNT & ~3;
-    mUnk_2520.ResetView();
+    mCamera.ResetView();
     if (mUnk_2ddc.LoadModelsAndStart() == 0) {
         return 0;
     }
@@ -214,7 +214,7 @@ BOOL UnkStruct_020db3bc::TryAllowSceneFinish(s32 a) {
 s32 UnkStruct_020db3bc::AdvanceOnExecute() {
     s32 v1;
     s32 v2;
-    UnkStruct_020bb3b4 *v3;
+    ValueTableScene *v3;
     s32 v5;
     s32 v6;
     s32 v7;
@@ -324,7 +324,7 @@ s32 UnkStruct_020db3bc::DrawObject() {
     s32 v3;
     s32 v4;
     Piece *v2;
-    mUnk_2520.ResetView();
+    mCamera.ResetView();
     DrawShownAmount(12, 12, 0);
     DrawSlotsAndSignedNumber();
     DrawTally(224, 20, 1);

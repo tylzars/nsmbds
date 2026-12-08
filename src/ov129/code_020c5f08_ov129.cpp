@@ -137,7 +137,7 @@ s32 UnkStruct_020c5f08::TryInitOnCreate() {
     GX_LoadOBJPltt(loadedFile, 0, 0x100);
     GXS_LoadOBJPltt(loadedFile, 0, 0x100);
     FreeBlockIfNotNull(loadedFile);
-    mUnk_358 = mUnk_64 * 5;
+    mUnk_358 = mRoundIndex * 5;
     mPenMarkers.ResetMarkers();
     for (s32 i = 0; i < data_02088804; i++) {
         if (i % 2 == data_020887f0 % 2) {
@@ -152,9 +152,9 @@ s32 UnkStruct_020c5f08::TryInitOnCreate() {
 
 void UnkStruct_020c5f08::ResetForStartCode(s32 a) {
     mUnk_358 = 0;
-    mUnk_64 = 0;
-    if ((u32) mUnk_64 > 9998) {
-        mUnk_64 = 9998;
+    mRoundIndex = 0;
+    if ((u32) mRoundIndex > 9998) {
+        mRoundIndex = 9998;
     }
     mPenMarkers.ClearPositionsAndFlagsWrapper();
     SetupLayout();

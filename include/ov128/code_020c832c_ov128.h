@@ -48,7 +48,7 @@ typedef struct Unk020cbb38B {
     /* 3f */ u8 pad_3f[0x1];
 } Unk020cbb38B;
 
-class UnkStruct_020cbb38 : public UnkStruct_020bb3b4 {
+class UnkStruct_020cbb38 : public ValueTableScene {
 public:
     virtual ~UnkStruct_020cbb38() {}
     virtual s32 TryInitOnCreate();

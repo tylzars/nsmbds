@@ -31,8 +31,8 @@ extern void *data_ov128_02100dec[];
 
 extern OamSourceEntry *data_ov128_02103088[];
 
-class UnkStruct_020bb3b4;
-extern UnkStruct_020bb3b4 *gLiveObject;
+class ValueTableScene;
+extern ValueTableScene *gLiveObject;
 
 extern s16 data_ov128_02104380;
 
@@ -249,10 +249,10 @@ extern void *data_ov127_020b4aa4[];
 void func_ov130_02123588(s32 a);
 void func_ov130_021235d0(void);
 
-class UnkStruct_020bb3b4 : public UnkStruct_02099be0 {
+class ValueTableScene : public UnkStruct_02099be0 {
 public:
-    UnkStruct_020bb3b4();
-    virtual ~UnkStruct_020bb3b4();
+    ValueTableScene();
+    virtual ~ValueTableScene();
     virtual s32 TryPassCreateGate();
     virtual void ProcessCreateResult(s32 a);
     virtual void ProcessDeleteResult(s32 a);
@@ -298,7 +298,7 @@ public:
     /* 88 */ s32 mTallyRiseFrameCount;
     /* 8c */ s32 mRevealFrames;
     /* 90 */ s32 mInsertIndex;
-    /* 94 */ s32 mUnk_94;
+    /* 94 */ s32 mSavedSubBgBank;
     /* 98 */ s32 mSavedSubObjBank;
     /* 9c */ s32 mTargetAmount;
     /* a0 */ s32 mShownAmount;
@@ -334,10 +334,10 @@ public:
     /* 251e */ s16 mUnk_251e;
 };
 
-class UnkStruct_020bbd50 : public UnkStruct_020bb3b4 {
+class CameraScene : public ValueTableScene {
 public:
-    UnkStruct_020bbd50() {}
-    virtual ~UnkStruct_020bbd50() {}
+    CameraScene() {}
+    virtual ~CameraScene() {}
     virtual void ProcessCreateResult(s32 a);
     virtual void ProcessDeleteResult(s32 a);
     virtual s32 TryPassExecuteGate();
@@ -346,13 +346,13 @@ public:
     virtual void func_v36();
     void LoadSubBg3();
 
-    /* 2520 */ Camera mUnk_2520;
-    /* 25e8 */ UnkStruct_02023180 mUnk_25e8;
+    /* 2520 */ Camera mCamera;
+    /* 25e8 */ UnkStruct_02023180 mEmitterManagers;
 };
 
-class UnkStruct_020bb4d0 : public UnkStruct_020bb3b4 {
+class TwoCameraScene : public ValueTableScene {
 public:
-    virtual ~UnkStruct_020bb4d0() {}
+    virtual ~TwoCameraScene() {}
     virtual s32 TryPassCreateGate();
     virtual void ProcessCreateResult(s32 a);
     virtual void ProcessDeleteResult(s32 a);
@@ -371,8 +371,8 @@ public:
     void func_ov128_020bb91c();
 
     /* 2520 */ u8 pad_2520[0x4];
-    /* 2524 */ Camera mUnk_2524[2];
-    /* 26b4 */ UnkStruct_02023180 mUnk_26b4;
+    /* 2524 */ Camera mCameras[2];
+    /* 26b4 */ UnkStruct_02023180 mEmitterManagers;
     /* 2ea8 */ s32 mUnk_2ea8;
 };
 
@@ -383,7 +383,7 @@ typedef struct Unk021043a0 {
         u16 mUnk_04H[2];
     };
 } Unk021043a0;
-extern Unk021043a0 data_ov128_021043a0[128];
+extern Unk021043a0 gSceneSubOamCopy[128];
 
 #include "ov130/code_02123944_ov130.h"
 
@@ -557,7 +557,7 @@ public:
     void StartMoveToColumn(s32 a);
 };
 
-class UnkStruct_020cbb68 : public UnkStruct_020bbd50 {
+class UnkStruct_020cbb68 : public CameraScene {
 public:
     UnkStruct_020cbb68() {}
     virtual s32 TryInitOnCreate();
@@ -786,9 +786,9 @@ extern const s32 gRockerX[];
 
 extern s32 gPiecesRemaining;
 
-extern void *data_ov128_02104394;
+extern void *gSceneObjPlttFile;
 
-extern void *data_ov128_02104398;
+extern void *gSceneObjCharsFile;
 
 extern s32 gAmountRemaining;
 
@@ -927,7 +927,7 @@ typedef struct Spinner {
 class UnkStruct_020ce2dc;
 typedef void (UnkStruct_020ce2dc::*Unk020ce2dcFn)(s32);
 
-class UnkStruct_020ce2dc : public UnkStruct_020bb3b4 {
+class UnkStruct_020ce2dc : public ValueTableScene {
 public:
     UnkStruct_020ce2dc() {}
     virtual ~UnkStruct_020ce2dc();
@@ -1114,7 +1114,7 @@ public:
 class UnkStruct_020d0eac;
 typedef void (UnkStruct_020d0eac::*Unk020d0eacFn)();
 
-class UnkStruct_020d0eac : public UnkStruct_020bb3b4 {
+class UnkStruct_020d0eac : public ValueTableScene {
 public:
     UnkStruct_020d0eac() {}
     virtual s32 TryInitOnCreate();

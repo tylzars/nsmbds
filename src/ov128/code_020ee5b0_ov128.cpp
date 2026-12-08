@@ -467,11 +467,11 @@ s32 UnkStruct_020ee5b0::Release() {
 }
 
 s32 UnkStruct_020ee5b0::TryContinueFrameStart() {
-    return UnkStruct_020bb3b4::TryContinueFrameStart() != 0;
+    return ValueTableScene::TryContinueFrameStart() != 0;
 }
 
 s32 UnkStruct_020ee5b0::UpdateOnVBlank() {
-    return UnkStruct_020bb3b4::UpdateOnVBlank() != 0;
+    return ValueTableScene::UpdateOnVBlank() != 0;
 }
 
 s32 UnkStruct_020ee5b0::TryContinueVBlankWrite() {
@@ -498,7 +498,7 @@ s32 UnkStruct_020ee5b0::TryContinueVBlankWrite() {
             reg_G2S_DB_BG3OFS = (mScrollPos.mY >> 12) << 16 & 0x1ff0000;
         }
     }
-    return UnkStruct_020bb3b4::TryContinueVBlankWrite() != 0;
+    return ValueTableScene::TryContinueVBlankWrite() != 0;
 }
 
 s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
@@ -1254,23 +1254,23 @@ void UnkStruct_020ee5b0::WriteVisibleTileRows() {
 void UnkStruct_020ee5b0::RefreshCameraAndModelMatrix() {
     s32 v1 = FX_Div(0xc0000, data_02080304[0x80]);
     if (mMainOnBottom == 0) {
-        mUnk_2520.mCamTarget.x = 0;
-        mUnk_2520.mCamTarget.y = 0xd0000;
-        mUnk_2520.mCamTarget.z = 0;
-        mUnk_2520.mCamPos.x = 0;
-        mUnk_2520.mCamPos.y = 0;
-        mUnk_2520.mCamPos.z = v1;
-        mUnk_2520.mFovAngle = 512;
-        mUnk_2520.RefreshMatrices();
+        mCamera.mCamTarget.x = 0;
+        mCamera.mCamTarget.y = 0xd0000;
+        mCamera.mCamTarget.z = 0;
+        mCamera.mCamPos.x = 0;
+        mCamera.mCamPos.y = 0;
+        mCamera.mCamPos.z = v1;
+        mCamera.mFovAngle = 512;
+        mCamera.RefreshMatrices();
     } else {
-        mUnk_2520.mCamTarget.x = 0;
-        mUnk_2520.mCamTarget.y = -0x60000;
-        mUnk_2520.mCamTarget.z = 0;
-        mUnk_2520.mCamPos.x = 0;
-        mUnk_2520.mCamPos.y = 0;
-        mUnk_2520.mCamPos.z = v1;
-        mUnk_2520.mFovAngle = 512;
-        mUnk_2520.RefreshMatrices();
+        mCamera.mCamTarget.x = 0;
+        mCamera.mCamTarget.y = -0x60000;
+        mCamera.mCamTarget.z = 0;
+        mCamera.mCamPos.x = 0;
+        mCamera.mCamPos.y = 0;
+        mCamera.mCamPos.z = v1;
+        mCamera.mFovAngle = 512;
+        mCamera.RefreshMatrices();
     }
     {
         Vector v2(mPos.mX - 0x80000, mScrollPos.mY - mPos.mY + 0x110000, 0);

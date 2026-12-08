@@ -72,7 +72,7 @@ public:
 class UnkStruct_020f31d8;
 typedef void (UnkStruct_020f31d8::*Unk020f31d8Fn)();
 
-class UnkStruct_020f31d8 : public UnkStruct_020bb3b4 {
+class UnkStruct_020f31d8 : public ValueTableScene {
 public:
     virtual ~UnkStruct_020f31d8() {}
     virtual s32 TryInitOnCreate();

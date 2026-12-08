@@ -74,7 +74,7 @@ public:
     /* 29 */ u8 pad_29[0x3];
 };
 
-class UnkStruct_020ee5b0 : public UnkStruct_020bbd50 {
+class UnkStruct_020ee5b0 : public CameraScene {
 public:
     UnkStruct_020ee5b0();
     virtual ~UnkStruct_020ee5b0();

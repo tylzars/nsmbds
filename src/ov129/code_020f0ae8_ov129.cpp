@@ -138,11 +138,11 @@ s32 MultiFlyerShotScene::TryInitOnCreate() {
     mEntriesAndCounters.SetSixDigitDrawAndGlyphBases();
     mEntriesAndCounters.mUnk_ee = 1;
     SetCounterLayout();
-    mUnk_68 = 1;
+    mIsFadeClearSkipped = 1;
     mNextShotTimers[1] = 16;
     mNextShotTimers[0] = mNextShotTimers[1];
     StartCountdown();
-    mUnk_68 = 1;
+    mIsFadeClearSkipped = 1;
     return 1;
 }
 
@@ -214,9 +214,9 @@ s32 MultiFlyerShotScene::DrawObject() {
 
 void MultiFlyerShotScene::ResetForStartCode(s32 startCode) {
     mState = 0;
-    mUnk_64 = 0;
-    if ((u32) mUnk_64 > 0x270e) {
-        mUnk_64 = 0x270e;
+    mRoundIndex = 0;
+    if ((u32) mRoundIndex > 0x270e) {
+        mRoundIndex = 0x270e;
     }
 }
 

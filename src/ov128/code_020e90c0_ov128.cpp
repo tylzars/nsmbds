@@ -148,15 +148,15 @@ s32 UnkStruct_020e90c0::DrawObject() {
 
 void UnkStruct_020e90c0::ResetForStartCode(s32 isReset) {
     if (isReset == 0) {
-        mUnk_64++;
-        if ((u32) mUnk_64 > 0x270e) {
-            mUnk_64 = 0x270e;
+        mRoundIndex++;
+        if ((u32) mRoundIndex > 0x270e) {
+            mRoundIndex = 0x270e;
         }
     } else {
         mTallyCount = 0;
-        mUnk_64 = 0;
-        if ((u32) mUnk_64 > 0x270e) {
-            mUnk_64 = 0x270e;
+        mRoundIndex = 0;
+        if ((u32) mRoundIndex > 0x270e) {
+            mRoundIndex = 0x270e;
         }
     }
     ResetRoundState();
@@ -293,7 +293,7 @@ void UnkStruct_020e90c0::AdvanceResultTimerThenChangeTally() {
     mTimer = 0;
     if (mIsSuccess != 0) {
         StartStateAndClearRevealIfLive(0);
-        UnkStruct_020bb3b4 *liveObject = gLiveObject;
+        ValueTableScene *liveObject = gLiveObject;
         if (liveObject != NULL) {
             if (liveObject->mTallyCount < 9999) {
                 liveObject->mTallyCount++;
@@ -415,7 +415,7 @@ void UnkStruct_020e90c0::AdvanceStrokeDrawing() {
 }
 
 void UnkStruct_020e90c0::SetupRoamersForRound() {
-    s32 patternIndex = mUnk_64;
+    s32 patternIndex = mRoundIndex;
     if (patternIndex >= 15) {
         s32 randomPick = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15;
         if (randomPick + 10 == mPatternIndex) {
@@ -946,7 +946,7 @@ void UnkStruct_020e90c0::StartCountdownIfDrawingEnabled() {
     if (mIsCountdownStarted != 0) {
         return;
     }
-    if ((u32) mUnk_64 >= 15) {
+    if ((u32) mRoundIndex >= 15) {
         mSecondsRemaining = 2;
     } else {
         mSecondsRemaining = 3;

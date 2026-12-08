@@ -83,22 +83,22 @@ s32 UnkStruct_020d4a54::TryInitOnCreate() {
     G3X_SetFog(0, 0, 2, 4096);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     s32 a = FX_Div(786432, data_02080304[0x200]);
-    mUnk_2524[0].mCamTarget.x = 0;
-    mUnk_2524[0].mCamTarget.y = -409600;
-    mUnk_2524[0].mCamTarget.z = 0;
-    mUnk_2524[0].mCamPos.x = 0;
-    mUnk_2524[0].mCamPos.y = 0;
-    mUnk_2524[0].mCamPos.z = a;
-    mUnk_2524[0].mFovAngle = 2048;
-    mUnk_2524[0].RefreshMatrices();
-    mUnk_2524[1].mCamTarget.x = 0;
-    mUnk_2524[1].mCamTarget.y = 532480;
-    mUnk_2524[1].mCamTarget.z = 0;
-    mUnk_2524[1].mCamPos.x = 0;
-    mUnk_2524[1].mCamPos.y = 0;
-    mUnk_2524[1].mCamPos.z = a;
-    mUnk_2524[1].mFovAngle = 2048;
-    mUnk_2524[1].RefreshMatrices();
+    mCameras[0].mCamTarget.x = 0;
+    mCameras[0].mCamTarget.y = -409600;
+    mCameras[0].mCamTarget.z = 0;
+    mCameras[0].mCamPos.x = 0;
+    mCameras[0].mCamPos.y = 0;
+    mCameras[0].mCamPos.z = a;
+    mCameras[0].mFovAngle = 2048;
+    mCameras[0].RefreshMatrices();
+    mCameras[1].mCamTarget.x = 0;
+    mCameras[1].mCamTarget.y = 532480;
+    mCameras[1].mCamTarget.z = 0;
+    mCameras[1].mCamPos.x = 0;
+    mCameras[1].mCamPos.y = 0;
+    mCameras[1].mCamPos.z = a;
+    mCameras[1].mFovAngle = 2048;
+    mCameras[1].RefreshMatrices();
     if (mUnk_31e4->TryInitFloaters(6) == 0) {
         return 0;
     }
@@ -276,7 +276,7 @@ s32 UnkStruct_020d4a54::DrawObject() {
 }
 
 s32 UnkStruct_020d4a54::TryContinueVBlankWrite() {
-    if (UnkStruct_020bb4d0::TryContinueVBlankWrite() == 0) {
+    if (TwoCameraScene::TryContinueVBlankWrite() == 0) {
         return 0;
     }
     if (gCurrentCameraIndex == 0) {

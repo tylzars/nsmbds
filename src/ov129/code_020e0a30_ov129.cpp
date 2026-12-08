@@ -228,9 +228,9 @@ s32 UnkStruct_020e0a30::TryInitOnCreate() {
 
 void UnkStruct_020e0a30::ResetForStartCode(s32 resultCode) {
     if (resultCode == 4) {
-        mUnk_64++;
-        if ((u32) mUnk_64 > 9998) {
-            mUnk_64 = 9998;
+        mRoundIndex++;
+        if ((u32) mRoundIndex > 9998) {
+            mRoundIndex = 9998;
         }
     } else {
         mSecondsRemaining = 30;
@@ -240,7 +240,7 @@ void UnkStruct_020e0a30::ResetForStartCode(s32 resultCode) {
 }
 
 void UnkStruct_020e0a30::InitChainsAndTarget() {
-    s32 latestValue = mUnk_64;
+    s32 latestValue = mRoundIndex;
     s32 targetIndex;
     s32 randomValue;
     if (latestValue < 8) {
@@ -279,7 +279,7 @@ void UnkStruct_020e0a30::InitChainsAndTarget() {
             gMultiChainCount = randomChainCount;
         }
     }
-    if ((u32) mUnk_64 < 10) {
+    if ((u32) mRoundIndex < 10) {
         RefreshMultiSharedAppearanceIndices(2);
     } else {
         RefreshMultiSharedAppearanceIndices(3);
@@ -292,7 +292,7 @@ void UnkStruct_020e0a30::InitChainsAndTarget() {
     if (i < (chainCount = gMultiChainCount)) {
         chain = mChains;
         do {
-            chain->InitForMoveKind(i, mUnk_64);
+            chain->InitForMoveKind(i, mRoundIndex);
             i++, chain++;
         } while (i < (chainCount = gMultiChainCount));
     }

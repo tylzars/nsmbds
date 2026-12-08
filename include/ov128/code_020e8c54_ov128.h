@@ -109,7 +109,7 @@ struct OrderNumber {
     /* 13 */ u8 mStep;
 };
 
-class UnkStruct_020e90c0 : public UnkStruct_020bb3b4 {
+class UnkStruct_020e90c0 : public ValueTableScene {
 public:
     virtual ~UnkStruct_020e90c0() {}
     virtual s32 TryInitOnCreate();

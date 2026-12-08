@@ -63,7 +63,7 @@ s32 UnkStruct_020db350::TryInitOnCreate() {
     FreeBlockIfNotNull(v2);
     data_0208b590 = 24;
     ResetCardsAndCounters();
-    mUnk_2520.ResetView();
+    mCamera.ResetView();
     if (mUnk_2ddc.LoadModelsAndStart() == 0) {
         return 0;
     }
@@ -86,7 +86,7 @@ s32 UnkStruct_020db350::AdvanceOnExecute() {
 }
 
 s32 UnkStruct_020db350::DrawObject() {
-    mUnk_2520.ResetView();
+    mCamera.ResetView();
     DrawShownAmount(12, 12, 0);
     DrawSlotsAndSignedNumber();
     DrawTallyIfShown();
@@ -602,7 +602,7 @@ void UnkStruct_020db350::AdvanceResultTimerThenChangeTally() {
                 func_ov128_020bc130();
             }
             StartStateAndClearRevealIfLive(4);
-            UnkStruct_020bb3b4 *v1 = gLiveObject;
+            ValueTableScene *v1 = gLiveObject;
             if (v1 != NULL) {
                 if (v1->mTallyCount < 9999) {
                     v1->mTallyCount = v1->mTallyCount + 1;
@@ -615,7 +615,7 @@ void UnkStruct_020db350::AdvanceResultTimerThenChangeTally() {
             mUnk_2ddc.StartWin();
         } else {
             StartStateAndClearRevealIfLive(5);
-            UnkStruct_020bb3b4 *v2 = gLiveObject;
+            ValueTableScene *v2 = gLiveObject;
             if (v2 != NULL) {
                 if (v2->mTallyCount > 0) {
                     v2->mTallyCount = v2->mTallyCount - 1;
@@ -907,7 +907,7 @@ void UnkStruct_020db350::EnterResultIfDone() {
 
 void UnkStruct_020db350::StartMistakeIcons() {
     s32 v2;
-    UnkStruct_020bb3b4 *v3 = gLiveObject;
+    ValueTableScene *v3 = gLiveObject;
     s32 v1 = (v3 != 0) ? (v3->mTargetAmount) : (0);
     if (v1 >= 5) {
         v1 = 5;

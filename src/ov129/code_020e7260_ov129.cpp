@@ -265,9 +265,9 @@ s32 UnkStruct_020e7260::DrawObject() {
 
 void UnkStruct_020e7260::ResetForStartCode(s32 a) {
     if (mIsCorrect != 0) {
-        mUnk_64++;
-        if ((u32) mUnk_64 > 9998) {
-            mUnk_64 = 9998;
+        mRoundIndex++;
+        if ((u32) mRoundIndex > 9998) {
+            mRoundIndex = 9998;
         }
     }
     RemoveButtonsOfKind(47);
@@ -348,7 +348,7 @@ void UnkStruct_020e7260::AdvanceResultState() {
         return;
     }
     if (mIsCorrect != 0) {
-        s32 roundRemainder = mUnk_64;
+        s32 roundRemainder = mRoundIndex;
         while (roundRemainder >= 5) {
             roundRemainder -= 5;
         }
@@ -429,7 +429,7 @@ void UnkStruct_020e7260::ResetRoundState() {
 
 void UnkStruct_020e7260::RefreshPatternIndex() {
     mPrevPatternIndex = mPatternIndex;
-    s32 patternIndex = mUnk_64;
+    s32 patternIndex = mRoundIndex;
     if (data_ov130_02139600 == 0) {
         if (patternIndex >= 7) {
             patternIndex = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 7) >> 15;
@@ -738,9 +738,9 @@ void UnkStruct_020e7260::AdvancePieceTouch() {
             targetOffsetVertical >= -16) {
             StartResult(1);
             s32 soundTier = 0;
-            if (mUnk_64 >= 10) {
+            if (mRoundIndex >= 10) {
                 soundTier = 2;
-            } else if (mUnk_64 >= 5) {
+            } else if (mRoundIndex >= 5) {
                 soundTier = 1;
             }
             if (playerIndex == data_020887f0) {
@@ -791,7 +791,7 @@ void UnkStruct_020e7260::StartResult(s32 isCorrect) {
     mIsTargetKindShown = 1;
     mState = 3;
     mResultTimer = 128;
-    s32 roundRemainder = mUnk_64;
+    s32 roundRemainder = mRoundIndex;
     while (roundRemainder >= 5) {
         roundRemainder -= 5;
     }
@@ -1172,7 +1172,7 @@ void UnkStruct_020e7260::StartCurtainSlide(s32 curtainIndex) {
     } else {
         mCurtains[curtainIndex].mVelocityX = 0x8000;
     }
-    s32 roundRemainder = mUnk_64;
+    s32 roundRemainder = mRoundIndex;
     while (roundRemainder >= 5) {
         roundRemainder -= 5;
     }

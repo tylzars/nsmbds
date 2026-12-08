@@ -98,7 +98,7 @@ s32 UnkStruct_020ce2dc::TryInitOnCreate() {
     mUnk_315d = 2;
     SetScreenGap(32);
     mTopValueAtStart = GetTopValueIfLive();
-    mUnk_68 = 1;
+    mIsFadeClearSkipped = 1;
     return 1;
 }
 

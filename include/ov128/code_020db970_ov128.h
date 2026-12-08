@@ -283,7 +283,7 @@ extern const u16 gRunnerStandImageShownFrames[];
 extern const u16 *gRunnerStandImages[];
 extern const s32 gRunnerStartX[];
 
-class ShotScene : public UnkStruct_020bb3b4 {
+class ShotScene : public ValueTableScene {
 public:
     virtual ~ShotScene() {}
     virtual s32 TryInitOnCreate();

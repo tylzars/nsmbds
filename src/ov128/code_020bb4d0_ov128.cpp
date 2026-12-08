@@ -25,19 +25,19 @@
 #include "code_0206320c.h"
 #include "code_02067258.h"
 
-Camera *data_ov128_0210438c;
+Camera *gSceneFirstCamera;
 const u8 data_ov128_020fb2c4[5] = {0, 0x40, 0x80, 0xc0, 0xc0};
-Camera *data_ov128_0210439c;
-void *data_ov128_02104398;
-Unk021043a0 data_ov128_021043a0[128];
-Camera *data_ov128_02104390;
-void *data_ov128_02104394;
+Camera *gSceneSecondCamera;
+void *gSceneObjCharsFile;
+Unk021043a0 gSceneSubOamCopy[128];
+Camera *gSceneCurrentCamera;
+void *gSceneObjPlttFile;
 
 static inline void *func_v32_inline() {
     return OBJ_VRAM_PTR;
 }
 
-static inline void *func_v33_inline(UnkStruct_020bb3b4 *a) {
+static inline void *func_v33_inline(ValueTableScene *a) {
     return a->mObjPlttCopy;
 }
 
@@ -76,38 +76,38 @@ void SetupSubObjBanksAndCapture(void) {
 
 void InitSubOamEntries(void) {
     s32 clearIndex;
-    s32 d;
-    s32 b;
+    s32 colLeft;
+    s32 rowTop;
     s32 entryIndex;
-    u32 c;
-    s32 e;
+    u32 tileRow;
+    s32 tileColumn;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x60) | 0x20;
     entryIndex = 0;
     for (clearIndex = 0; clearIndex < 128; clearIndex++) {
-        data_ov128_021043a0[clearIndex].mUnk_00 = 0;
-        data_ov128_021043a0[clearIndex].mUnk_04 = 0;
+        gSceneSubOamCopy[clearIndex].mUnk_00 = 0;
+        gSceneSubOamCopy[clearIndex].mUnk_04 = 0;
     }
 
-    for (b = 0, c = 0; b < 192; b += 64, c = (s32) (c + 8)) {
-        d = 0;
-        e = 0;
-        if (d < 256) {
+    for (rowTop = 0, tileRow = 0; rowTop < 192; rowTop += 64, tileRow = (s32) (tileRow + 8)) {
+        colLeft = 0;
+        tileColumn = 0;
+        if (colLeft < 256) {
             do {
-                data_ov128_021043a0[entryIndex].mUnk_00 = b & 0xff | 0xc0000c00 | (d & 0x1ff) << 16;
-                data_ov128_021043a0[entryIndex].mUnk_04H[0] = e + (c << 5) | 0xf000;
-                d += 64;
-                e += 8;
+                gSceneSubOamCopy[entryIndex].mUnk_00 = rowTop & 0xff | 0xc0000c00 | (colLeft & 0x1ff) << 16;
+                gSceneSubOamCopy[entryIndex].mUnk_04H[0] = tileColumn + (tileRow << 5) | 0xf000;
+                colLeft += 64;
+                tileColumn += 8;
                 entryIndex = entryIndex + 1u;
-            } while (d < 256);
+            } while (colLeft < 256);
         }
     }
 
-    FlushCacheRangeOrAll(data_ov128_021043a0, 1024);
-    GXS_LoadOAM(data_ov128_021043a0, 0, 1024);
+    FlushCacheRangeOrAll(gSceneSubOamCopy, 1024);
+    GXS_LoadOAM(gSceneSubOamCopy, 0, 1024);
 }
 
 void UploadSubOamEntries(void) {
-    GXS_LoadOAM(data_ov128_021043a0, 0, 1024);
+    GXS_LoadOAM(gSceneSubOamCopy, 0, 1024);
 }
 
 void SetupSubObjAndBgBanks(void) {
@@ -118,13 +118,13 @@ void SetupSubObjAndBgBanks(void) {
     reg_GXS_DB_DISPCNT &= 0xffcfffef;
 }
 
-void UnkStruct_020bb4d0::func_v34() {
-    mUnk_94 = GX_GetBankForSubBG();
+void TwoCameraScene::func_v34() {
+    mSavedSubBgBank = GX_GetBankForSubBG();
     GX_SetBankForSubBG(128);
-    GX_SetBankForSubBG(mUnk_94);
+    GX_SetBankForSubBG(mSavedSubBgBank);
 }
 
-void UnkStruct_020bb4d0::func_v36() {
+void TwoCameraScene::func_v36() {
     reg_GXS_DB_DISPCNT |= 0x10000;
     data_0208b594 = 16;
     data_0208b590 = 16;
@@ -139,12 +139,12 @@ void UnkStruct_020bb4d0::func_v36() {
     GX_SetBankForBGExtPltt(0);
     GX_SetBankForOBJ(16);
     GX_SetBankForBG(2);
-    data_ov128_02104398 = LoadFileToHeapAndStoreCache(0xd404);
-    u16 *a = OBJ_VRAM_U16;
-    func_02067258(data_ov128_02104398, a + 0x2000);
-    data_ov128_02104394 = LoadFileToHeapAndStoreCache(0xd403);
-    GX_LoadOBJPltt(data_ov128_02104394, 256, 256);
-    GXS_LoadOBJPltt(data_ov128_02104394, 256, 256);
+    gSceneObjCharsFile = LoadFileToHeapAndStoreCache(0xd404);
+    u16 *mainObjVram = OBJ_VRAM_U16;
+    func_02067258(gSceneObjCharsFile, mainObjVram + 0x2000);
+    gSceneObjPlttFile = LoadFileToHeapAndStoreCache(0xd403);
+    GX_LoadOBJPltt(gSceneObjPlttFile, 256, 256);
+    GXS_LoadOBJPltt(gSceneObjPlttFile, 256, 256);
     ResetVramAllocators();
     ResetButtonsParticlesAndTileSlots();
     InitSubOamEntries();
@@ -152,74 +152,74 @@ void UnkStruct_020bb4d0::func_v36() {
     GX_SetGraphicsMode(1, 0, 1);
     GXS_SetGraphicsMode(5);
     reg_GX_DISPCNT &= 0xffcfffef;
-    data_ov128_02104390 = mUnk_2524;
-    data_ov128_0210438c = mUnk_2524;
-    data_ov128_0210439c = &mUnk_2524[1];
+    gSceneCurrentCamera = mCameras;
+    gSceneFirstCamera = mCameras;
+    gSceneSecondCamera = &mCameras[1];
 }
 
-void UnkStruct_020bb4d0::func_ov128_020bb91c() {
+void TwoCameraScene::func_ov128_020bb91c() {
     data_0208b5f8 = 0;
 }
 
-s32 UnkStruct_020bb4d0::TryPassCreateGate() {
-    if (UnkStruct_020bb3b4::TryPassCreateGate() == 0) {
+s32 TwoCameraScene::TryPassCreateGate() {
+    if (ValueTableScene::TryPassCreateGate() == 0) {
         return 0;
     }
     mUnk_2ea8 = 0;
     return 1;
 }
 
-void UnkStruct_020bb4d0::ProcessCreateResult(s32 a) {
-    if (a == 2) {
-        mUnk_26b4.InitEmitterManagers(0);
+void TwoCameraScene::ProcessCreateResult(s32 result) {
+    if (result == 2) {
+        mEmitterManagers.InitEmitterManagers(0);
     }
-    UnkStruct_020bb3b4::ProcessCreateResult(a);
+    ValueTableScene::ProcessCreateResult(result);
 }
 
-s32 UnkStruct_020bb4d0::TryPassExecuteGate() {
-    if (UnkStruct_020bb3b4::TryPassExecuteGate() == 0) {
+s32 TwoCameraScene::TryPassExecuteGate() {
+    if (ValueTableScene::TryPassExecuteGate() == 0) {
         return 0;
     }
     if (data_0208b668 & 1) {
-        mUnk_26b4.AdvanceEmitterManagers();
+        mEmitterManagers.AdvanceEmitterManagers();
     }
     return 1;
 }
 
-s32 UnkStruct_020bb4d0::TryPassDrawGate() {
-    if (UnkStruct_020bb3b4::TryPassDrawGate() == 0) {
+s32 TwoCameraScene::TryPassDrawGate() {
+    if (ValueTableScene::TryPassDrawGate() == 0) {
         return 0;
     }
     func_02022be4();
     return 1;
 }
 
-void UnkStruct_020bb4d0::ProcessDrawResult(s32 a) {
-    s32 b = reg_GX_VCOUNT;
-    if (b > 185 && b <= 192) {
+void TwoCameraScene::ProcessDrawResult(s32 result) {
+    s32 vCount = reg_GX_VCOUNT;
+    if (vCount > 185 && vCount <= 192) {
         do {
-            b = reg_GX_VCOUNT;
-        } while (b < 192);
+            vCount = reg_GX_VCOUNT;
+        } while (vCount < 192);
     }
-    UnkStruct_0203d2d0::ProcessDrawResult(a);
+    UnkStruct_0203d2d0::ProcessDrawResult(result);
 }
 
-void UnkStruct_020bb4d0::ProcessDeleteResult(s32 a) {
-    if (a == 2) {
+void TwoCameraScene::ProcessDeleteResult(s32 result) {
+    if (result == 2) {
         NNS_G3dGlbLightVector(0, 0, -2896, -2896);
         NNS_G3dGlbLightColor(0, 0x7fff);
         NNS_G3dGlbLightVector(1, 0, -2896, -2896);
         NNS_G3dGlbLightColor(1, 0x7fff);
         func_ov128_020bb91c();
-        FreeBlockIfNotNull(data_ov128_02104398);
-        FreeBlockIfNotNull(data_ov128_02104394);
+        FreeBlockIfNotNull(gSceneObjCharsFile);
+        FreeBlockIfNotNull(gSceneObjPlttFile);
     }
     data_ov130_0213ace0 = 0;
-    UnkStruct_020bb3b4::ProcessDeleteResult(a);
+    ValueTableScene::ProcessDeleteResult(result);
 }
 
-s32 UnkStruct_020bb4d0::TryContinueVBlankWrite() {
-    if (UnkStruct_020bb3b4::TryContinueVBlankWrite() == 0) {
+s32 TwoCameraScene::TryContinueVBlankWrite() {
+    if (ValueTableScene::TryContinueVBlankWrite() == 0) {
         return 0;
     }
     if (func_v28() == 0) {
@@ -231,8 +231,8 @@ s32 UnkStruct_020bb4d0::TryContinueVBlankWrite() {
         } else {
             gCurrentCameraIndex = 0;
         }
-        data_ov128_02104390 = &mUnk_2524[gCurrentCameraIndex];
-        data_ov128_02104390->RefreshMatrices();
+        gSceneCurrentCamera = &mCameras[gCurrentCameraIndex];
+        gSceneCurrentCamera->RefreshMatrices();
         if (gCurrentCameraIndex == 1) {
             SetupSubObjBanksAndCapture();
         } else {
@@ -246,11 +246,11 @@ s32 UnkStruct_020bb4d0::TryContinueVBlankWrite() {
     return 1;
 }
 
-s32 UnkStruct_020bb4d0::UpdateOnVBlank() {
-    return UnkStruct_020bb3b4::UpdateOnVBlank() != 0;
+s32 TwoCameraScene::UpdateOnVBlank() {
+    return ValueTableScene::UpdateOnVBlank() != 0;
 }
 
-BOOL UnkStruct_020bb4d0::func_v27() {
+BOOL TwoCameraScene::func_v27() {
     return 2;
 }
 
@@ -263,26 +263,26 @@ s32 func_ov128_020bb5f8(s32 a) {
     return func_ov130_02123200(a + 0x80000);
 }
 
-void UnkStruct_020bb4d0::func_v30() {
-    UnkStruct_020bb3b4::func_v30();
+void TwoCameraScene::func_v30() {
+    ValueTableScene::func_v30();
 }
 
-void UnkStruct_020bb4d0::func_v31() {
-    UnkStruct_020bb3b4::func_v31();
+void TwoCameraScene::func_v31() {
+    ValueTableScene::func_v31();
 }
 
-void UnkStruct_020bb4d0::func_v32() {
+void TwoCameraScene::func_v32() {
     SetupSubObjAndBgBanks();
     data_0208b5f8 = 0;
-    mUnk_94 = GX_GetBankForSubBG();
+    mSavedSubBgBank = GX_GetBankForSubBG();
     GX_SetBankForSubBG(128);
-    UnkStruct_020bb3b4::func_v32();
+    ValueTableScene::func_v32();
 }
 
-void UnkStruct_020bb4d0::func_v33() {
-    GX_SetBankForSubBG(mUnk_94);
+void TwoCameraScene::func_v33() {
+    GX_SetBankForSubBG(mSavedSubBgBank);
     data_0208b5f8 = 1;
-    UnkStruct_020bb3b4::func_v33();
+    ValueTableScene::func_v33();
     UploadSubOamEntries();
     if (gCurrentCameraIndex == 1) {
         SetupSubObjBanksAndCapture();

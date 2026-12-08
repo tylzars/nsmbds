@@ -31,7 +31,7 @@
 #include "code_02066e98.h"
 #include "code_02067258.h"
 
-UnkStruct_020bb3b4 *gLiveObject;
+ValueTableScene *gLiveObject;
 s32 gScaleCycleRemaining;
 s16 data_ov128_02104380;
 
@@ -39,7 +39,7 @@ static inline void *func_v32_inline() {
     return OBJ_VRAM_PTR;
 }
 
-static inline void *func_v33_inline(UnkStruct_020bb3b4 *a) {
+static inline void *func_v33_inline(ValueTableScene *a) {
     return a->mObjPlttCopy;
 }
 
@@ -52,13 +52,13 @@ static inline s16 func_ov128_020b9850_inline(s16 a) {
 
 const s32 gMaxByDigitCount[7] = {0, 9, 99, 999, 9999, 99999, 999999};
 
-UnkStruct_020bb3b4::UnkStruct_020bb3b4() {
+ValueTableScene::ValueTableScene() {
     mOpenCount = 0;
     mPrevOpenCount = 0;
     mUnk_24f0 = 0;
     mSecondButtonLatch = 0;
     gLiveObject = this;
-    mUnk_64 = data_ov130_02139604.mUnk_24;
+    mRoundIndex = data_ov130_02139604.mUnk_24;
     mUnk_251e = data_ov128_02104380;
     mUnk_08 &= 0xffff;
     mPrevTallyCount = 0;
@@ -77,15 +77,15 @@ UnkStruct_020bb3b4::UnkStruct_020bb3b4() {
     TryLoadArchiveSlotList(data_0208fb98[mKindNumber]->mUnk_10, 0, 0);
 }
 
-UnkStruct_020bb3b4::~UnkStruct_020bb3b4() {
-    gLiveObject = 0;
+ValueTableScene::~ValueTableScene() {
+    gLiveObject = NULL;
 }
 
-void UnkStruct_020bb3b4::func_v29() {}
+void ValueTableScene::func_v29() {}
 
-void UnkStruct_020bb3b4::func_v34() {}
+void ValueTableScene::func_v34() {}
 
-void UnkStruct_020bb3b4::func_v35(s32 unusedArgument) {
+void ValueTableScene::func_v35(s32 unusedArgument) {
     reg_G2_BG1CNT = reg_G2_BG1CNT & ~3;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x4f00;
     reg_G2_BG1CNT = reg_G2_BG1CNT & ~0x40;
@@ -105,7 +105,7 @@ void UnkStruct_020bb3b4::func_v35(s32 unusedArgument) {
     GX_SetBankForSubOBJ(mSavedSubObjBank);
 }
 
-void UnkStruct_020bb3b4::func_v36() {
+void ValueTableScene::func_v36() {
     gScreenGap = 0;
     reg_GXS_DB_DISPCNT |= 0x10000;
     GX_SetGraphicsMode(1, 0, 0);
@@ -138,11 +138,11 @@ void UnkStruct_020bb3b4::func_v36() {
     func_02006674(1);
 }
 
-void UnkStruct_020bb3b4::DrawTally(s32 unusedA, s32 unusedB, s32 unusedC) {
+void ValueTableScene::DrawTally(s32 unusedA, s32 unusedB, s32 unusedC) {
     DrawTallyForCount(mTallyCount);
 }
 
-void UnkStruct_020bb3b4::DrawShownAmount(s32 drawX, s32 drawY, s32 drawMode) {
+void ValueTableScene::DrawShownAmount(s32 drawX, s32 drawY, s32 drawMode) {
     DrawFixedEntryOnScreen(drawX, drawY, drawMode, -1);
     if (mShownAmount < 100) {
         DrawNumberUncapped(drawX + 18, drawY, mShownAmount, drawMode, -1, 2, 0);
@@ -151,7 +151,7 @@ void UnkStruct_020bb3b4::DrawShownAmount(s32 drawX, s32 drawY, s32 drawMode) {
     }
 }
 
-void UnkStruct_020bb3b4::AddToTargetAmount(s32 amount) {
+void ValueTableScene::AddToTargetAmount(s32 amount) {
     s32 newAmount = mTargetAmount + amount;
     if (newAmount < 0) {
         newAmount = 0;
@@ -161,7 +161,7 @@ void UnkStruct_020bb3b4::AddToTargetAmount(s32 amount) {
     mTargetAmount = newAmount;
 }
 
-void UnkStruct_020bb3b4::RemoveFromTargetAmount(s32 amount) {
+void ValueTableScene::RemoveFromTargetAmount(s32 amount) {
     s32 newAmount = mTargetAmount - amount;
     if (newAmount < 0) {
         newAmount = 0;
@@ -172,14 +172,14 @@ void UnkStruct_020bb3b4::RemoveFromTargetAmount(s32 amount) {
 }
 
 void AddToTargetAmountIfLive(s32 amount) {
-    if (gLiveObject == 0) {
+    if (gLiveObject == NULL) {
         return;
     }
     gLiveObject->AddToTargetAmount(amount);
 }
 
 void RemoveFromTargetAmountIfLive(s32 amount) {
-    if (gLiveObject == 0) {
+    if (gLiveObject == NULL) {
         return;
     }
     gLiveObject->RemoveFromTargetAmount(amount);
@@ -199,7 +199,7 @@ void DrawEntryAndNumber(s32 value) {
     DrawNumber(72, 12, value, 1, -1, 2, 10);
 }
 
-void UnkStruct_020bb3b4::DrawValueByKind(s32 drawX, s32 drawY, s32 value) {
+void ValueTableScene::DrawValueByKind(s32 drawX, s32 drawY, s32 value) {
     s32 cappedNumber = 0;
     if (data_ov130_02139604.mKind == 5) {
         if (value < 0) {
@@ -240,7 +240,7 @@ void UnkStruct_020bb3b4::DrawValueByKind(s32 drawX, s32 drawY, s32 value) {
     }
 }
 
-void UnkStruct_020bb3b4::DrawValueTable() {
+void ValueTableScene::DrawValueTable() {
     s32 rowVertical = 40;
     s32 insertIndex;
     s32 row;
@@ -289,7 +289,7 @@ void UnkStruct_020bb3b4::DrawValueTable() {
     }
 }
 
-void UnkStruct_020bb3b4::DrawTallyForCount(s32 count) {
+void ValueTableScene::DrawTallyForCount(s32 count) {
     s32 drawY;
     if (mPrevTallyCount < count) {
         mTallyRiseFrames = 1;
@@ -407,7 +407,7 @@ void UnkStruct_020bb3b4::DrawTallyForCount(s32 count) {
     }
 }
 
-void UnkStruct_020bb3b4::DrawBlinkingEntries() {
+void ValueTableScene::DrawBlinkingEntries() {
     if (mIsEntryEnabled == 0) {
         return;
     }
@@ -425,14 +425,14 @@ void UnkStruct_020bb3b4::DrawBlinkingEntries() {
 }
 
 void StartStateAndClearRevealIfLive(s32 state) {
-    if (gLiveObject == 0) {
+    if (gLiveObject == NULL) {
         return;
     }
     gLiveObject->mStateMachine.StartState(state);
     gLiveObject->mRevealFrames = 0;
 }
 
-s32 UnkStruct_020bb3b4::TryPassCreateGate() {
+s32 ValueTableScene::TryPassCreateGate() {
     if (UnkStruct_0203d2d0::TryPassCreateGate() == 0) {
         return 0;
     }
@@ -441,7 +441,7 @@ s32 UnkStruct_020bb3b4::TryPassCreateGate() {
     } else {
         func_02023bfc();
     }
-    if (gLiveObject != 0) {
+    if (gLiveObject != NULL) {
         gLiveObject->mUnk_a4 = 0;
     }
     mTallyCount = 0;
@@ -459,14 +459,14 @@ s32 UnkStruct_020bb3b4::TryPassCreateGate() {
     return 1;
 }
 
-void UnkStruct_020bb3b4::ProcessCreateResult(s32 a) {
-    func_v35(a);
+void ValueTableScene::ProcessCreateResult(s32 result) {
+    func_v35(result);
     StopMusicIfKindZeroElseStart();
-    UnkStruct_02099be0::ProcessCreateResult(a);
+    UnkStruct_02099be0::ProcessCreateResult(result);
 }
 
-void UnkStruct_020bb3b4::ProcessDeleteResult(s32 a) {
-    if (a == 2) {
+void ValueTableScene::ProcessDeleteResult(s32 result) {
+    if (result == 2) {
         AddToTableIfLive();
         RemoveButtonsOfKind(47);
         if (mOpenCount != 0) {
@@ -475,10 +475,10 @@ void UnkStruct_020bb3b4::ProcessDeleteResult(s32 a) {
         }
         func_020090d0(data_0208fb98[mKindNumber]->mUnk_10);
     }
-    UnkStruct_02099be0::ProcessDeleteResult(a);
+    UnkStruct_02099be0::ProcessDeleteResult(result);
 }
 
-s32 UnkStruct_020bb3b4::TryPassExecuteGate() {
+s32 ValueTableScene::TryPassExecuteGate() {
     if (UnkStruct_0203d2d0::TryPassExecuteGate() == 0) {
         return 0;
     }
@@ -506,7 +506,7 @@ s32 UnkStruct_020bb3b4::TryPassExecuteGate() {
         AdvanceTouchButtons();
     }
     AdvanceParticlePool();
-    if (mUnk_68 == 0) {
+    if (mIsFadeClearSkipped == 0) {
         if (data_0208b614->IsFadeClear() == 0) {
             return 0;
         }
@@ -519,11 +519,11 @@ s32 UnkStruct_020bb3b4::TryPassExecuteGate() {
     return 1;
 }
 
-s32 UnkStruct_020bb3b4::AdvanceOnExecute() {
+s32 ValueTableScene::AdvanceOnExecute() {
     return 1;
 }
 
-s32 UnkStruct_020bb3b4::TryPassDrawGate() {
+s32 ValueTableScene::TryPassDrawGate() {
     if (UnkStruct_0203d2d0::TryPassDrawGate() == 0) {
         return 0;
     }
@@ -540,21 +540,22 @@ s32 UnkStruct_020bb3b4::TryPassDrawGate() {
     return 1;
 }
 
-s32 UnkStruct_020bb3b4::DrawObject() {
+s32 ValueTableScene::DrawObject() {
     return 1;
 }
 
-void UnkStruct_020bb3b4::NotifyEndRequested() {}
+void ValueTableScene::NotifyEndRequested() {}
 
-BOOL UnkStruct_020bb3b4::func_v27() {
+// Screen mode: 0 leaves 3D rendering off, 1 turns it on, 2 also keeps one tile slot table (see TwoCameraScene).
+BOOL ValueTableScene::func_v27() {
     return 0;
 }
 
-s32 UnkStruct_020bb3b4::func_v28() {
+s32 ValueTableScene::func_v28() {
     return mOpenCount;
 }
 
-void UnkStruct_020bb3b4::func_v30() {
+void ValueTableScene::func_v30() {
     mOpenCount++;
     if (mOpenCount != 1) {
         return;
@@ -571,7 +572,7 @@ void UnkStruct_020bb3b4::func_v30() {
     mButtonChoiceProgress = 0;
 }
 
-void UnkStruct_020bb3b4::func_v32() {
+void ValueTableScene::func_v32() {
     if (func_v27()) {
         func_02023bd0();
     }
@@ -602,7 +603,7 @@ void UnkStruct_020bb3b4::func_v32() {
     data_0208b590 = 16;
 }
 
-void UnkStruct_020bb3b4::func_v31() {
+void ValueTableScene::func_v31() {
     mOpenCount--;
     if (mOpenCount == 0) {
         func_ov130_021235d0();
@@ -612,7 +613,7 @@ void UnkStruct_020bb3b4::func_v31() {
     }
 }
 
-void UnkStruct_020bb3b4::func_v33() {
+void ValueTableScene::func_v33() {
     data_0208b594 = 0;
     data_0208b590 = 0;
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x1f00;
@@ -630,7 +631,7 @@ void UnkStruct_020bb3b4::func_v33() {
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (data_0208b590 << 8);
 }
 
-void UnkStruct_020bb3b4::AdvanceButtons() {
+void ValueTableScene::AdvanceButtons() {
     u32 touchIndex;
     TouchPoint touchPos;
     u16 pressedBits = data_02087650[data_02087634].mPressedBits;
@@ -686,7 +687,7 @@ void UnkStruct_020bb3b4::AdvanceButtons() {
     }
 }
 
-void UnkStruct_020bb3b4::DrawButtonsAndScaledEntries() {
+void ValueTableScene::DrawButtonsAndScaledEntries() {
     TouchPoint *buttonPos[3];
     s32 i;
     OamSourceEntry *entry;
@@ -726,21 +727,21 @@ void UnkStruct_020bb3b4::DrawButtonsAndScaledEntries() {
 }
 
 s32 GetKindIfLive(void) {
-    if (gLiveObject != 0) {
+    if (gLiveObject != NULL) {
         return data_ov130_02139604.mKind;
     }
     return -1;
 }
 
-s32 UnkStruct_020bb3b4::TryContinueFrameStart() {
+s32 ValueTableScene::TryContinueFrameStart() {
     return 1;
 }
 
-BOOL UnkStruct_020bb3b4::UpdateBeforeGeometryFlush() {
-    return 1;
+BOOL ValueTableScene::UpdateBeforeGeometryFlush() {
+    return TRUE;
 }
 
-s32 UnkStruct_020bb3b4::TryContinueVBlankWrite() {
+s32 ValueTableScene::TryContinueVBlankWrite() {
     if (mPrevOpenCount != func_v28()) {
         if (func_v28() == 0) {
             func_v33();
@@ -752,40 +753,40 @@ s32 UnkStruct_020bb3b4::TryContinueVBlankWrite() {
     return 1;
 }
 
-s32 UnkStruct_020bb3b4::UpdateOnVBlank() {
+s32 ValueTableScene::UpdateOnVBlank() {
     return func_v28() == 0;
 }
 
-void UnkStruct_020bb3b4::StartNextSceneRequest() {
+void ValueTableScene::StartNextSceneRequest() {
     RequestObjectIfChangedWithValue(0x153, 0, 0);
 }
 
-u32 UnkStruct_020bb3b4::GetTableSlot() {
+u32 ValueTableScene::GetTableSlot() {
     return (mUnk_08 & 0xff00) >> 8;
 }
 
 u32 GetTopValueIfLive(void) {
-    if (gLiveObject != 0) {
+    if (gLiveObject != NULL) {
         return gLiveObject->mTopValue;
     }
     return 0;
 }
 
 void SetTopValueIfLive(s32 value) {
-    if (gLiveObject != 0) {
+    if (gLiveObject != NULL) {
         gLiveObject->mTopValue = value;
     }
 }
 
 u8 IsTopValueBeatenIfLive(void) {
-    if (gLiveObject != 0) {
+    if (gLiveObject != NULL) {
         return gLiveObject->mTopValueBeaten;
     }
     return 0;
 }
 
 s32 GetLatestValueIfLive(void) {
-    if (gLiveObject != 0) {
+    if (gLiveObject != NULL) {
         return gLiveObject->mLatestValue;
     }
     return 0;
@@ -793,7 +794,7 @@ s32 GetLatestValueIfLive(void) {
 
 void SetLatestValueAndBeatBestIfLive(u32 value) {
     u32 cap;
-    if (gLiveObject == 0) {
+    if (gLiveObject == NULL) {
         return;
     }
     if (data_ov130_02139604.mKind == 5) {
@@ -820,14 +821,14 @@ void SetLatestValueAndBeatBestIfLive(u32 value) {
 }
 
 s32 GetBestValueIfLive(void) {
-    if (gLiveObject != 0) {
+    if (gLiveObject != NULL) {
         return gLiveObject->mBestValue;
     }
     return 0;
 }
 
 void SetBestValueAndBeatTopIfLive(u32 value) {
-    if (gLiveObject == 0) {
+    if (gLiveObject == NULL) {
         return;
     }
     gLiveObject->mBestValue = value;
@@ -852,12 +853,12 @@ void SetBestValueAndBeatTopIfLive(u32 value) {
 }
 
 void ClearTopValueBeatenIfLive(void) {
-    if (gLiveObject != 0) {
+    if (gLiveObject != NULL) {
         gLiveObject->mTopValueBeaten = 0;
     }
 }
 
-void UnkStruct_020bb3b4::AddToTable() {
+void ValueTableScene::AddToTable() {
     s32 i;
     if (data_ov130_02139604.mUnk_0c != 0) {
         return;
@@ -880,7 +881,7 @@ void UnkStruct_020bb3b4::AddToTable() {
 }
 
 void AddToTableIfLive(void) {
-    if (gLiveObject == 0) {
+    if (gLiveObject == NULL) {
         return;
     }
     gLiveObject->AddToTable();
@@ -888,7 +889,7 @@ void AddToTableIfLive(void) {
 
 s32 GetTableFirstOrDefaultIfLive(void) {
     u32 first;
-    if (gLiveObject != 0) {
+    if (gLiveObject != NULL) {
         first = UnpackTableValue(gLiveObject->GetTableSlot(), 0);
         if (first == 0) {
             first = data_ov130_02139604.mUnk_10[0];
@@ -899,14 +900,14 @@ s32 GetTableFirstOrDefaultIfLive(void) {
 }
 
 s32 GetTableSecondIfLive(void) {
-    if (gLiveObject == 0) {
+    if (gLiveObject == NULL) {
         return 0;
     }
     return UnpackTableValue(gLiveObject->GetTableSlot(), 1);
 }
 
 void SetTableFirstTwoIfLive(s32 firstValue, s32 secondValue) {
-    if (gLiveObject == 0) {
+    if (gLiveObject == NULL) {
         return;
     }
     if (firstValue <= 0) {
@@ -928,7 +929,7 @@ void SetTableFirstTwoIfLive(s32 firstValue, s32 secondValue) {
     data_ov130_021395e0 = 1;
 }
 
-s32 UnkStruct_020bb3b4::GetInsertIndexForValue(s32 value) {
+s32 ValueTableScene::GetInsertIndexForValue(s32 value) {
     s32 i;
     if (data_ov130_02139604.mKind == 5) {
         if (value <= 0) {
@@ -949,7 +950,7 @@ s32 UnkStruct_020bb3b4::GetInsertIndexForValue(s32 value) {
     return -1;
 }
 
-s32 UnkStruct_020bb3b4::GetInsertIndex(s32 unused) {
+s32 ValueTableScene::GetInsertIndex(s32 unused) {
     return mInsertIndex;
 }
 
@@ -962,7 +963,7 @@ void DrawCenteredNumberAndEntry(s32 value) {
     DrawMatrixEntryOnUpperAsIs(data_ov128_02100dec[3], 96, 12, 0);
 }
 
-void UnkStruct_020bb3b4::DrawAlternatingEntry(s32 drawX, s32 drawY) {
+void ValueTableScene::DrawAlternatingEntry(s32 drawX, s32 drawY) {
     s32 i;
     if (mUnk_7c < 20) {
         i = 14;
@@ -1142,6 +1143,6 @@ void DrawNumber(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 drawArg, s32 
     DrawEntryOnScreenWithNullMatrix(data_ov128_02103088[digits[0] + glyphBase], drawX, drawY, drawMode, drawArg);
 }
 
-BOOL UnkStruct_020bb3b4::func_v37() {
+BOOL ValueTableScene::func_v37() {
     return (mUnk_08 & 0xff) != 0;
 }

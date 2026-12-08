@@ -115,9 +115,9 @@ s32 MultiRoamerTrapScene::TryInitOnCreate() {
     mPenMarkers.SetFollowPen(-1);
     mRankRows.ResetAll();
     ResetRoundState();
-    mUnk_64 = 0;
-    if ((u32) mUnk_64 > 0x270e) {
-        mUnk_64 = 0x270e;
+    mRoundIndex = 0;
+    if ((u32) mRoundIndex > 0x270e) {
+        mRoundIndex = 0x270e;
     }
     mPatternIndex = 0xff;
     ShowIntroImage();
@@ -277,9 +277,9 @@ void MultiRoamerTrapScene::AdvanceResultThenMessageOrRank() {
         }
         mTimer = 0;
         if (mSecondsRemaining != 0) {
-            mUnk_64++;
-            if ((u32) mUnk_64 > 0x270e) {
-                mUnk_64 = 0x270e;
+            mRoundIndex++;
+            if ((u32) mRoundIndex > 0x270e) {
+                mRoundIndex = 0x270e;
             }
             func_ov129_020b91cc(4);
             return;
@@ -414,7 +414,7 @@ void MultiRoamerTrapScene::AdvanceStrokeDrawing() {
 }
 
 void MultiRoamerTrapScene::SetupRoamersForRound() {
-    s32 patternIndex = mUnk_64;
+    s32 patternIndex = mRoundIndex;
     if (patternIndex >= 5) {
         patternIndex = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 5 >> 15;
         if (patternIndex == mPatternIndex) {

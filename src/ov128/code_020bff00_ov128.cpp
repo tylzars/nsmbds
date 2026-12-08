@@ -353,8 +353,8 @@ BOOL RibbonCharacter::TryInitModelAndAnimation() {
     gRibbonStruggleAnimation = func_ov130_021249cc(&gRibbonStruggleAnimationFile);
     BOOL result = mModelAndAnimation.TryInitModelAndAnm(modelHeader, gRibbonWalkAnimation, 0, 0, 0);
     mAnimationIndex = 0;
-    if (data_ov128_0210438c != NULL) {
-        data_ov128_0210438c->ProjectToScreen(&mPos, &mScreenPosX);
+    if (gSceneFirstCamera != NULL) {
+        gSceneFirstCamera->ProjectToScreen(&mPos, &mScreenPosX);
     }
     mGravity = 0;
     NNS_G3dMdlSetMdlDiffAll(mModelAndAnimation.mUnk_58, 0x6bff);
@@ -521,7 +521,7 @@ void RibbonCharacter::AdvanceFallingMove() {
         StartImpulseMoveWithEmitters();
         return;
     }
-    data_ov128_0210438c->ProjectToScreen(&mPos, &mScreenPosX);
+    gSceneFirstCamera->ProjectToScreen(&mPos, &mScreenPosX);
     s32 currentX = mPos.x;
     if ((currentX < -376832 && mVelocity.x < 0) || (currentX > 376832 && mVelocity.x > 0)) {
         s32 currentY = mPos.y;
@@ -660,7 +660,7 @@ void RibbonCharacter::AdvanceRisingMove() {
         StartFallingMove();
         return;
     }
-    data_ov128_0210438c->ProjectToScreen(&mPos, &mScreenPosX);
+    gSceneFirstCamera->ProjectToScreen(&mPos, &mScreenPosX);
     s32 currentX = mPos.x;
     if ((currentX < -376832 && mVelocity.x < 0) || (currentX > 376832 && mVelocity.x > 0)) {
         s32 currentY = mPos.y;
@@ -785,7 +785,7 @@ void RibbonCharacter::AdvanceRisingMoveWithFrameSounds() {
             func_ov130_02123270(324, mPos.x + 524288);
         }
     }
-    data_ov128_0210438c->ProjectToScreen(&mPos, &mScreenPosX);
+    gSceneFirstCamera->ProjectToScreen(&mPos, &mScreenPosX);
     s32 currentX = mPos.x;
     if ((currentX < -376832 && mVelocity.x < 0) || (currentX > 376832 && mVelocity.x > 0)) {
         s32 currentY = mPos.y;
@@ -953,10 +953,10 @@ void RibbonCharacter::AdvanceMoveOffscreenThenReset() {
     gActiveCount = gActiveCount - 1;
     gSideSwapBlockCount = gSideSwapBlockCount - 1;
     if (mPos.y > 0) {
-        data_ov128_0210439c->ProjectToScreenInts(&mPos, &screenColumn, &screenRow);
+        gSceneSecondCamera->ProjectToScreenInts(&mPos, &screenColumn, &screenRow);
         screenRow = screenRow - (GetScreenGap() + 192);
     } else {
-        data_ov128_0210438c->ProjectToScreenInts(&mPos, &screenColumn, &screenRow);
+        gSceneFirstCamera->ProjectToScreenInts(&mPos, &screenColumn, &screenRow);
     }
     screenRow = screenRow - 32;
     AddStackedPopup(screenRow << 12, (s16) gOffscreenCount);

@@ -1265,9 +1265,9 @@ void UnkStruct_020cbb38::FinishIfZoneFull() {
         mStep = 0;
         mEndKind = 0;
         mFullSide = 0;
-        mUnk_64++;
-        if ((u32) mUnk_64 > 0x270e) {
-            mUnk_64 = 0x270e;
+        mRoundIndex++;
+        if ((u32) mRoundIndex > 0x270e) {
+            mRoundIndex = 0x270e;
         }
         mIsPiecesFrozen = 1;
         func_ov130_021232a8(0x169);
@@ -1276,9 +1276,9 @@ void UnkStruct_020cbb38::FinishIfZoneFull() {
         mStep = 0;
         mEndKind = 0;
         mFullSide = 1;
-        mUnk_64++;
-        if ((u32) mUnk_64 > 0x270e) {
-            mUnk_64 = 0x270e;
+        mRoundIndex++;
+        if ((u32) mRoundIndex > 0x270e) {
+            mRoundIndex = 0x270e;
         }
         mIsPiecesFrozen = 1;
         func_ov130_021232a8(0x169);

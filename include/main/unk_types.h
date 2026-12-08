@@ -439,8 +439,8 @@ extern s32 gScore;
 extern s32 gFloaterCount;
 
 class Camera;
-extern Camera *data_ov128_0210438c;
-extern Camera *data_ov128_02104390;
+extern Camera *gSceneFirstCamera;
+extern Camera *gSceneCurrentCamera;
 
 extern s32 data_ov130_021395f4;
 

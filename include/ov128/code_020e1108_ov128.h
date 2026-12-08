@@ -5,7 +5,7 @@
 
 class ShotScene;
 
-class CatcherScene : public UnkStruct_020bb3b4 {
+class CatcherScene : public ValueTableScene {
 public:
     virtual ~CatcherScene() {}
     virtual s32 TryInitOnCreate();

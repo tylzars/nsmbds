@@ -74,8 +74,8 @@ BOOL Character::TryInitModelAndAnimation() {
         return 0;
     }
     mAnimationIndex = 0;
-    if (data_ov128_0210438c != 0) {
-        data_ov128_0210438c->ProjectToScreen(&mPos, &mScreenPosX);
+    if (gSceneFirstCamera != 0) {
+        gSceneFirstCamera->ProjectToScreen(&mPos, &mScreenPosX);
     }
     if (IsEqual(data_0208b61c->mKindNumber, 0x15a)) {
         NNS_G3dMdlSetMdlDiffAll(mModelAndAnimation.mUnk_58, 0x7fff);
@@ -461,7 +461,7 @@ void Character::AdvanceHandlerAndMove() {
     ApproachTargetValue(&mVelocity.y, gMaxFallVelocityY, gFallGravity);
     AddVector(&mPos, &mVelocity);
     (this->*mHandlerFunc)();
-    data_ov128_0210438c->ProjectToScreen(&mPos, &mScreenPosX);
+    gSceneFirstCamera->ProjectToScreen(&mPos, &mScreenPosX);
     RefreshModelMatrix();
     mModelAndAnimation.mUnk_90.func_0201feb8();
 }
@@ -474,7 +474,7 @@ void Character::DrawModelAndIndicator() {
         return;
     }
     if (gIsIndicatorShown != 0) {
-        data_ov128_02104390->ProjectToScreen(&mPos, screenPos);
+        gSceneCurrentCamera->ProjectToScreen(&mPos, screenPos);
         screenPos[1] = screenPos[1] - ((data_02080304[(gIndicatorAngle >> 4) * 2] * 4 + 0x30000) >> 12);
         horizontalScale = FX_Inv((data_02080304[(gIndicatorAngle >> 4) * 2] >> 2) + 0x1000);
         verticalScale = -FX_Inv((data_02080304[(gIndicatorAngle >> 4) * 2 + 1] >> 2) + 0x1000);

@@ -16,7 +16,7 @@ public:
     /* 1d */ u8 pad_1d[0x3];
 };
 
-class UnkStruct_020c8224 : public UnkStruct_020bb3b4 {
+class UnkStruct_020c8224 : public ValueTableScene {
 public:
     UnkStruct_020c8224() {}
     virtual ~UnkStruct_020c8224();

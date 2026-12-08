@@ -31,7 +31,7 @@ struct Unk020e6094D {
     /* 08 */ s32 mOffsetX;
 };
 
-class UnkStruct_020e6094 : public UnkStruct_020bb3b4 {
+class UnkStruct_020e6094 : public ValueTableScene {
 public:
     virtual ~UnkStruct_020e6094();
     virtual s32 TryInitOnCreate();

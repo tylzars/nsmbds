@@ -111,7 +111,7 @@ void StartAddSlotsLimitedByAmount(s32 count) {
     if (gAddDisabled != 0) {
         return;
     }
-    UnkStruct_020bb3b4 *liveObject = gLiveObject;
+    ValueTableScene *liveObject = gLiveObject;
     s32 addedCount = liveObject != NULL ? liveObject->mTargetAmount : 0;
     if (count <= addedCount) {
         addedCount = count;
@@ -133,7 +133,7 @@ void StartAddSlotsPaced(s32 addCount) {
 }
 
 void AddSlotOnTouch(void) {
-    UnkStruct_020bb3b4 *a = gLiveObject;
+    ValueTableScene *a = gLiveObject;
     if ((a != NULL ? a->mTargetAmount : 0) == 0) {
         func_ov130_021232bc(9);
         return;

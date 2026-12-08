@@ -75,22 +75,22 @@ s32 UnkStruct_020ee494::TryInitOnCreate() {
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     s32 v1 = FX_Div(0xc0000, data_02080304[0x100]);
-    mUnk_2524[0].mCamTarget.x = 0;
-    mUnk_2524[0].mCamTarget.y = -0x64000;
-    mUnk_2524[0].mCamTarget.z = 0;
-    mUnk_2524[0].mCamPos.x = 0;
-    mUnk_2524[0].mCamPos.y = 0;
-    mUnk_2524[0].mCamPos.z = v1;
-    mUnk_2524[0].mFovAngle = 1024;
-    mUnk_2524[0].RefreshMatrices();
-    mUnk_2524[1].mCamTarget.x = 0;
-    mUnk_2524[1].mCamTarget.y = 0x82000;
-    mUnk_2524[1].mCamTarget.z = 0;
-    mUnk_2524[1].mCamPos.x = 0;
-    mUnk_2524[1].mCamPos.y = 0;
-    mUnk_2524[1].mCamPos.z = v1;
-    mUnk_2524[1].mFovAngle = 1024;
-    mUnk_2524[1].RefreshMatrices();
+    mCameras[0].mCamTarget.x = 0;
+    mCameras[0].mCamTarget.y = -0x64000;
+    mCameras[0].mCamTarget.z = 0;
+    mCameras[0].mCamPos.x = 0;
+    mCameras[0].mCamPos.y = 0;
+    mCameras[0].mCamPos.z = v1;
+    mCameras[0].mFovAngle = 1024;
+    mCameras[0].RefreshMatrices();
+    mCameras[1].mCamTarget.x = 0;
+    mCameras[1].mCamTarget.y = 0x82000;
+    mCameras[1].mCamTarget.z = 0;
+    mCameras[1].mCamPos.x = 0;
+    mCameras[1].mCamPos.y = 0;
+    mCameras[1].mCamPos.z = v1;
+    mCameras[1].mFovAngle = 1024;
+    mCameras[1].RefreshMatrices();
     if (mSlots->TryInitArray(4) == 0) {
         return 0;
     }
@@ -112,17 +112,17 @@ void UnkStruct_020ee494::ResetForStartCode(s32 a) {
     mTouchPos.mPosX = data_0208b674.mUnk_00;
     mTouchPos.mPosY = data_0208b674.mUnk_02;
     UnblockSideSwap();
-    mUnk_64 = 0;
-    if ((u32) mUnk_64 > 9998) {
-        mUnk_64 = 9998;
+    mRoundIndex = 0;
+    if ((u32) mRoundIndex > 9998) {
+        mRoundIndex = 9998;
     }
-    s32 v1 = mUnk_64 % 5;
+    s32 v1 = mRoundIndex % 5;
     s32 v2 = (v1 << 12) / 4;
     mScrollY = (s32) (((s64) (4096 - v2) * 32 + 0x800) >> 12) + (s32) (((s64) v2 * 80 + 0x800) >> 12);
     mTargetScrollY = mScrollY;
     mJitterRemaining = 0;
-    ResetArrayAndSpeeds(mUnk_64, mScrollY);
-    ClearRibbonStatusesExceptLast(mUnk_64);
+    ResetArrayAndSpeeds(mRoundIndex, mScrollY);
+    ClearRibbonStatusesExceptLast(mRoundIndex);
     ClearStackedPopups();
     ResetFallMarkers(0, &data_ov127_020b387c);
     mSideBlink.ClearActiveAndShown();
@@ -189,13 +189,13 @@ void UnkStruct_020ee494::EnterSlotsSideSwapAndEnd() {
 
 void UnkStruct_020ee494::AdvanceScrollTargetAndJitter() {
     s32 valueTens = gOffscreenCount / 10;
-    s32 prevTens = mUnk_64;
+    s32 prevTens = mRoundIndex;
     RefreshHeightByRow(mScrollY);
     RefreshSpeedsFromSquared((valueTens << 8) + 4096);
     if (prevTens != valueTens) {
-        mUnk_64 = valueTens;
-        if ((u32) mUnk_64 > 9998) {
-            mUnk_64 = 9998;
+        mRoundIndex = valueTens;
+        if ((u32) mRoundIndex > 9998) {
+            mRoundIndex = 9998;
         }
         if (mTargetScrollY < 80) {
             mJitterRemaining = 120;
@@ -433,7 +433,7 @@ s32 UnkStruct_020ee494::Release() {
 }
 
 s32 UnkStruct_020ee494::TryContinueVBlankWrite() {
-    if (UnkStruct_020bb4d0::TryContinueVBlankWrite() == 0) {
+    if (TwoCameraScene::TryContinueVBlankWrite() == 0) {
         return 0;
     }
     if (func_v28() == 0) {
@@ -451,11 +451,11 @@ s32 UnkStruct_020ee494::TryContinueVBlankWrite() {
 }
 
 s32 UnkStruct_020ee494::UpdateOnVBlank() {
-    return UnkStruct_020bb4d0::UpdateOnVBlank() != 0;
+    return TwoCameraScene::UpdateOnVBlank() != 0;
 }
 
 s32 UnkStruct_020ee494::TryContinueFrameStart() {
-    if (UnkStruct_020bb3b4::TryContinueFrameStart() == 0) {
+    if (ValueTableScene::TryContinueFrameStart() == 0) {
         return 0;
     }
     if (data_0208b614->IsFadeClear() != 0) {

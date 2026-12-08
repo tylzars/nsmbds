@@ -6,7 +6,7 @@
 
 extern s32 gKindCountsRemaining[];
 
-class UnkStruct_020db3bc : public UnkStruct_020bbd50 {
+class UnkStruct_020db3bc : public CameraScene {
 public:
     UnkStruct_020db3bc() {}
     virtual ~UnkStruct_020db3bc();

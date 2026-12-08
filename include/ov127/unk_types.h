@@ -69,8 +69,12 @@ public:
     void DrawLine(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
     void ResetDrawingBg(u8 a, s32 b, s32 c);
 
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ s32 mUnk_68;
+// UnkStruct_02099be0.mRoundIndex: zero-based number that the touch button shows plus one; several scenes raise it
+// by one in ResetForStartCode for one start code and set it to 0 for the others; UnkStruct_020ee494 sets it from
+// gOffscreenCount / 10.
+    /* 64 */ s32 mRoundIndex;
+// UnkStruct_02099be0.mIsFadeClearSkipped: 1 lets the execute gate run before the fade is clear.
+    /* 68 */ s32 mIsFadeClearSkipped;
     /* 6c */ u8 mIsMainDrawn;
     /* 6d */ u8 pad_6d[0x3];
     /* 70 */ s32 mDrawingBgIndex;
@@ -354,7 +358,7 @@ class Camera;
 class PlaneVector;
 extern Camera *gFirstCamera;
 extern Camera *gSecondCamera;
-extern Camera *data_ov128_0210439c;
+extern Camera *gSceneSecondCamera;
 void AddNumberPopup(s32 a, s32 b, s32 c);
 void func_ov130_02123270(s32 a, s32 b);
 BOOL func_ov130_021233e0(s32 a, s32 b, s32 c, s32 d, s32 e);

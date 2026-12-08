@@ -160,7 +160,7 @@ void UnkStruct_020be0d4::EnterOverridableKindThenFadeOut() {
 }
 
 void UnkStruct_020be0d4::AdvanceFadeOutThenFinish() {
-    UnkStruct_020bb3b4 *liveObject = gLiveObject;
+    ValueTableScene *liveObject = gLiveObject;
     if (data_0208b614->IsFaded() != 0) {
         data_0208b614->StartFadeIn(30, 0);
         RemoveButtonsOfKind(47);
@@ -194,7 +194,7 @@ void UnkStruct_020be0d4::EnterTimerThenFadeOut() {
 }
 
 void UnkStruct_020be0d4::func_ov128_020bdad4() {
-    UnkStruct_020bb3b4 *a;
+    ValueTableScene *a;
     if (data_0208b614->IsFaded() != 0) {
         a = gLiveObject;
         if (a == NULL) {
@@ -229,7 +229,7 @@ void UnkStruct_020be0d4::EnterKindThenFadeOut() {
 }
 
 void UnkStruct_020be0d4::func_ov128_020bd958() {
-    UnkStruct_020bb3b4 *a;
+    ValueTableScene *a;
     if (data_0208b614->IsFaded() != 0) {
         a = gLiveObject;
         if (a == NULL) {
@@ -300,7 +300,7 @@ void UnkStruct_020be0d4::AdvanceShowButtons() {
 }
 
 void UnkStruct_020be0d4::AdvanceFinishWhenFadedOut() {
-    UnkStruct_020bb3b4 *a;
+    ValueTableScene *a;
     if (data_0208b614->IsFaded() == 0) {
         return;
     }
@@ -340,7 +340,7 @@ void UnkStruct_020be0d4::func_ov128_020bd5b8() {
     if (mTimer != 0) {
         return;
     }
-    UnkStruct_020bb3b4 *a = gLiveObject;
+    ValueTableScene *a = gLiveObject;
     if (a == NULL) {
         return;
     }
@@ -365,8 +365,8 @@ void UnkStruct_020be0d4::EnterKindWithSoundByAmount() {
 }
 
 void UnkStruct_020be0d4::AdvanceByTargetAmount() {
-    UnkStruct_020bb3b4 *liveObjectAtZero;
-    UnkStruct_020bb3b4 *liveObjectAtNonZero;
+    ValueTableScene *liveObjectAtZero;
+    ValueTableScene *liveObjectAtNonZero;
     if (mTimer > 100) {
         return;
     }
@@ -449,8 +449,8 @@ void UnkStruct_020be0d4::AdvanceStopAfterTimer() {
 }
 
 void UnkStruct_020be0d4::AdvanceByTargetAmountWithoutTimer() {
-    UnkStruct_020bb3b4 *liveObjectAtZero;
-    UnkStruct_020bb3b4 *liveObjectAtNonZero;
+    ValueTableScene *liveObjectAtZero;
+    ValueTableScene *liveObjectAtNonZero;
     if ((gLiveObject != NULL ? gLiveObject->mTargetAmount : 0) == 0) {
         liveObjectAtZero = gLiveObject;
         if (liveObjectAtZero == NULL) {
@@ -495,7 +495,7 @@ void UnkStruct_020be0d4::AdvanceFinishAfterTimer() {
     if (mTimer != 0) {
         return;
     }
-    UnkStruct_020bb3b4 *liveObject = gLiveObject;
+    ValueTableScene *liveObject = gLiveObject;
     if (liveObject == NULL) {
         return;
     }
@@ -529,7 +529,7 @@ void UnkStruct_020be0d4::func_ov128_020bcf5c() {
     if (mTimer != 0) {
         return;
     }
-    UnkStruct_020bb3b4 *a = gLiveObject;
+    ValueTableScene *a = gLiveObject;
     if (a == NULL) {
         return;
     }
@@ -588,7 +588,7 @@ void UnkStruct_020be0d4::EnterLatestValueCentered() {
 }
 
 void UnkStruct_020be0d4::func_ov128_020bcc40() {
-    UnkStruct_020bb3b4 *a;
+    ValueTableScene *a;
     if (data_0208b614->IsFaded() != 0) {
         a = gLiveObject;
         if (a == NULL) {
@@ -659,7 +659,7 @@ void UnkStruct_020be0d4::EnterKindThenLatestValueDigits() {
 }
 
 void UnkStruct_020be0d4::func_ov128_020bc934() {
-    UnkStruct_020bb3b4 *a;
+    ValueTableScene *a;
     if (data_0208b614->IsFaded() != 0) {
         a = gLiveObject;
         if (a == NULL) {
@@ -767,7 +767,7 @@ void UnkStruct_020be0d4::EnterKindThenTouch() {
 }
 
 void UnkStruct_020be0d4::func_ov128_020bc55c() {
-    UnkStruct_020bb3b4 *liveObject = gLiveObject;
+    ValueTableScene *liveObject = gLiveObject;
     if (mTimer >= 120) {
         return;
     }
@@ -803,7 +803,7 @@ void UnkStruct_020be0d4::EnterOverridableKindThenTouch() {
 }
 
 void UnkStruct_020be0d4::AdvanceTouchThenValueTable() {
-    UnkStruct_020bb3b4 *liveObject = gLiveObject;
+    ValueTableScene *liveObject = gLiveObject;
     if (mTimer >= 120) {
         return;
     }
@@ -845,7 +845,7 @@ void UnkStruct_020be0d4::DrawLatestValueDigitsAndEntries() {
 }
 
 void UnkStruct_020be0d4::DrawValueTableAndEntry() {
-    UnkStruct_020bb3b4 *liveObject = gLiveObject;
+    ValueTableScene *liveObject = gLiveObject;
     if (liveObject == NULL) {
         return;
     }
