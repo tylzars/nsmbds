@@ -9,7 +9,7 @@
 #include "main/code_020030d8.h"
 #include "main/code_02026014.h"
 
-class UnkStruct_02110428;
+class MultiRoamerTrapScene;
 
 class FallOutMarker : public UnkStruct_020bf8a4 {
 public:
@@ -28,13 +28,15 @@ public:
     /* 46 */ s16 mImageIndex;
 };
 
-class UnkStruct_0211baac;
-typedef void (UnkStruct_0211baac::*Unk0211baacFn)();
+class MultiFallOutScene;
+typedef void (MultiFallOutScene::*Unk0211baacFn)();
 
-class UnkStruct_0211baac : public UnkStruct_020b9ce0 {
+// MultiFallOutScene: pen swipes of up to four players, mirrored for odd-numbered players and allocated as ribbons; the
+// round ends when a side counter of gFallOutsRemainingBySide reaches 0.
+class MultiFallOutScene : public UnkStruct_020b9ce0 {
 public:
-    UnkStruct_0211baac() {}
-    virtual ~UnkStruct_0211baac();
+    MultiFallOutScene() {}
+    virtual ~MultiFallOutScene();
     virtual s32 TryInitOnCreate();
     void InitDrawingBgs();
     BOOL TryAllocRibbonForPlayer(TouchPoint *a, TouchPoint *b, s32 c);
@@ -70,7 +72,8 @@ public:
     /* 2a08 */ UnkStruct_02026014 mSwipeStartPos[4];
     /* 2a18 */ u8 pad_2a18[0x200];
     /* 2c18 */ s16 mTouchEnabled;
-    /* 2c1a */ s16 mUnk_2c1a;
+// Only ever stored 0 in this tree; non-zero would skip drawing the objects.
+    /* 2c1a */ s16 mIsObjectDrawHidden;
     /* 2c1c */ u8 mIsSwiping[4];
     /* 2c20 */ u8 mSwipeFinished[4];
 };
@@ -78,4 +81,4 @@ public:
 extern s32 gMultiStampMask[];
 extern void *data_ov127_020b387c[];
 
-UnkStruct_02110428 *func_ov129_02113768();
+MultiRoamerTrapScene *CreateMultiRoamerTrapScene();

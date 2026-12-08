@@ -80,12 +80,14 @@ public:
     /* 25 */ u8 pad_25[0x3];
 };
 
-class UnkStruct_0210d5cc;
-typedef void (UnkStruct_0210d5cc::*Unk0210d5ccFn)();
+class MultiDraggedActorScene;
+typedef void (MultiDraggedActorScene::*Unk0210d5ccFn)();
 
-class UnkStruct_0210d5cc : public UnkStruct_020b9698 {
+// MultiDraggedActorScene: up to four touch-dragged actors with a life count, hurt by edge shots and fallers; the round
+// ends when all but one actor have no life left.
+class MultiDraggedActorScene : public UnkStruct_020b9698 {
 public:
-    virtual ~UnkStruct_0210d5cc();
+    virtual ~MultiDraggedActorScene();
     virtual s32 TryInitOnCreate();
     void AdvanceTrailState();
     void AdvanceDropperSequence();

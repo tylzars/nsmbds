@@ -58,9 +58,9 @@ static inline void func_ov129_0210a1ac_inline1(s32 a, s32 b, s32 c) {
     NNS_G3dGeBufferOP_N(0x1b, q, 3);
 }
 
-inline UnkStruct_02110428::UnkStruct_02110428() {}
+inline MultiRoamerTrapScene::MultiRoamerTrapScene() {}
 s32 data_ov129_0211b7f0[2] = {0x24, 0x2f};
-Unk02118e0c data_ov129_0211b838 = {func_ov129_02110304, 0x17a017a, 1, 0x1e, data_ov129_0211b7f0};
+Unk02118e0c gMultiDraggedActorSceneRecord = {CreateMultiDraggedActorScene, 0x17a017a, 1, 0x1e, data_ov129_0211b7f0};
 
 MultiDraggedActor::MultiDraggedActor() {}
 
@@ -68,8 +68,8 @@ MultiEdgeShot::MultiEdgeShot() {}
 
 MultiFaller::MultiFaller() {}
 
-UnkStruct_0210d5cc *func_ov129_02110304() {
-    return new UnkStruct_0210d5cc();
+MultiDraggedActorScene *CreateMultiDraggedActorScene() {
+    return new MultiDraggedActorScene();
 }
 
 void MultiEdgeShot::Clear() {
@@ -252,10 +252,10 @@ void MultiDraggedActor::RefreshTouchPos() {
     mPrevTouchPos.mX = mTouchPos.mX;
     mPrevTouchPos.mY = mTouchPos.mY;
     if (mIsDragging == 0) {
-        BOOL isNewPress = 0;
+        BOOL isNewPress = FALSE;
         if (data_0208b4c8[mTouchIndex].mDown != 0) {
             if (data_0208b4c8[mTouchIndex].mUnk_01 != 0) {
-                isNewPress = 1;
+                isNewPress = TRUE;
             }
         }
         if (isNewPress == 0) {
@@ -529,7 +529,7 @@ BOOL MultiFaller::IsWithinRadius(PlaneVector *targetPos) {
     return horizontalSquare + verticalSquare <= 0x310000;
 }
 
-s32 UnkStruct_0210d5cc::TryInitOnCreate() {
+s32 MultiDraggedActorScene::TryInitOnCreate() {
     u8 *bg3Scr;
     u8 *bg2Scr;
     SetScreenGap(64);
@@ -589,7 +589,7 @@ s32 UnkStruct_0210d5cc::TryInitOnCreate() {
     return 1;
 }
 
-s32 UnkStruct_0210d5cc::AdvanceOnExecute() {
+s32 MultiDraggedActorScene::AdvanceOnExecute() {
     mDropperEntry.func_ov130_021259e8();
     mTrailEntry.func_ov130_021259e8();
     AdvanceDropper();
@@ -610,7 +610,7 @@ s32 UnkStruct_0210d5cc::AdvanceOnExecute() {
     return 1;
 }
 
-s32 UnkStruct_0210d5cc::DrawObject() {
+s32 MultiDraggedActorScene::DrawObject() {
     mEntriesAndCounters.DrawEntriesAndCounters();
     for (s32 i = 0; i < data_02088804; i++) {
         for (s32 j = 0; j < 3; j++) {
@@ -651,7 +651,7 @@ s32 UnkStruct_0210d5cc::DrawObject() {
     return 1;
 }
 
-void UnkStruct_0210d5cc::DrawCountdown() {
+void MultiDraggedActorScene::DrawCountdown() {
     if (mCountdownRemaining > 240) {
         return;
     }
@@ -665,7 +665,7 @@ void UnkStruct_0210d5cc::DrawCountdown() {
     DrawFourDigitNumberWithMatrix(128, 96, seconds, -1, -1, 0x800, 0, 0);
 }
 
-void UnkStruct_0210d5cc::ResetForStartCode(s32 a) {
+void MultiDraggedActorScene::ResetForStartCode(s32 startCode) {
     mEntriesAndCounters.ClearBlinkValuesAndOffset();
     mEntriesAndCounters.SetSixDigitDrawAndGlyphBases();
     HideCounterIfLive(-1);
@@ -681,7 +681,7 @@ void UnkStruct_0210d5cc::ResetForStartCode(s32 a) {
     }
     mCountdownRemaining = 0;
     mEndTimer = 0;
-    mHandlerFunc = &UnkStruct_0210d5cc::StartCountdown;
+    mHandlerFunc = &MultiDraggedActorScene::StartCountdown;
     mRoundFrames = 0;
     mShotProgressPerCall = 10;
     mShotProgress = 0;
@@ -709,12 +709,12 @@ void UnkStruct_0210d5cc::ResetForStartCode(s32 a) {
     mPlayingDropperSoundId = 0;
 }
 
-void UnkStruct_0210d5cc::StartCountdown() {
-    mHandlerFunc = &UnkStruct_0210d5cc::AdvanceCountdown;
+void MultiDraggedActorScene::StartCountdown() {
+    mHandlerFunc = &MultiDraggedActorScene::AdvanceCountdown;
     mCountdownRemaining = 241;
 }
 
-void UnkStruct_0210d5cc::AdvanceCountdown() {
+void MultiDraggedActorScene::AdvanceCountdown() {
     mCountdownRemaining--;
     if (mCountdownRemaining == 60) {
         OpenButton(13, 128, 96, 0, -1, 16);
@@ -723,18 +723,18 @@ void UnkStruct_0210d5cc::AdvanceCountdown() {
         func_ov130_021232bc(22);
     } else if (mCountdownRemaining <= 0) {
         RemoveButtonsOfKind(13);
-        mHandlerFunc = &UnkStruct_0210d5cc::EnterRound;
+        mHandlerFunc = &MultiDraggedActorScene::EnterRound;
     }
     for (s32 i = 0; i < data_02088804; i++) {
         mActors[i].RefreshTouchAndAdvanceState();
     }
 }
 
-void UnkStruct_0210d5cc::EnterRound() {
-    mHandlerFunc = &UnkStruct_0210d5cc::AdvanceRound;
+void MultiDraggedActorScene::EnterRound() {
+    mHandlerFunc = &MultiDraggedActorScene::AdvanceRound;
 }
 
-void UnkStruct_0210d5cc::AdvanceRound() {
+void MultiDraggedActorScene::AdvanceRound() {
     mRoundFrames++;
     if (mRoundFrames >= 0xf423f) {
         mRoundFrames = 0xf423f;
@@ -836,7 +836,7 @@ void UnkStruct_0210d5cc::AdvanceRound() {
             outOfLivesCount++;
         }
         if (outOfLivesCount >= data_02088804 - 1) {
-            mHandlerFunc = &UnkStruct_0210d5cc::StartEndTimer;
+            mHandlerFunc = &MultiDraggedActorScene::StartEndTimer;
         }
     }
     s32 isAnyPairTouching = 0;
@@ -870,26 +870,26 @@ void UnkStruct_0210d5cc::AdvanceRound() {
     }
 }
 
-void UnkStruct_0210d5cc::StartEndTimer() {
+void MultiDraggedActorScene::StartEndTimer() {
     func_ov130_02122d50();
-    mHandlerFunc = &UnkStruct_0210d5cc::AdvanceEndTimer;
+    mHandlerFunc = &MultiDraggedActorScene::AdvanceEndTimer;
     mEntriesAndCounters.StartOffsetMove(0x28000);
     mEndTimer = 60;
     mIsOwnEntryShown = 0;
 }
 
-void UnkStruct_0210d5cc::AdvanceEndTimer() {
+void MultiDraggedActorScene::AdvanceEndTimer() {
     mEndTimer--;
     if (mEndTimer <= 0) {
-        mHandlerFunc = &UnkStruct_0210d5cc::StartRankMessage;
+        mHandlerFunc = &MultiDraggedActorScene::StartRankMessage;
     }
     for (s32 i = 0; i < data_02088804; i++) {
         mActors[i].AdvanceBlinkAndState();
     }
 }
 
-void UnkStruct_0210d5cc::StartRankMessage() {
-    mHandlerFunc = &UnkStruct_0210d5cc::AdvanceActorState;
+void MultiDraggedActorScene::StartRankMessage() {
+    mHandlerFunc = &MultiDraggedActorScene::AdvanceActorState;
     s16 highestValue = GetCounterValueIfLive(0);
     s32 isAllEqual = 1;
     s32 v3 = 0;
@@ -909,13 +909,13 @@ void UnkStruct_0210d5cc::StartRankMessage() {
     }
 }
 
-void UnkStruct_0210d5cc::AdvanceActorState() {
+void MultiDraggedActorScene::AdvanceActorState() {
     for (s32 i = 0; i < data_02088804; i++) {
         mActors[i].AdvanceBlinkAndState();
     }
 }
 
-void UnkStruct_0210d5cc::AdvanceDropper() {
+void MultiDraggedActorScene::AdvanceDropper() {
     if (data_ov130_02139600 == 0) {
         return;
     }
@@ -1000,7 +1000,7 @@ void UnkStruct_0210d5cc::AdvanceDropper() {
     func_02023b80(128 - mDropperPosX / 4096, 0);
 }
 
-void UnkStruct_0210d5cc::AdvanceDropperSequence() {
+void MultiDraggedActorScene::AdvanceDropperSequence() {
     if (mAtTargetFrames == 60) {
         mDropperSequenceIndex = 1;
         mDropperEntry.func_ov130_02125a7c(&data_ov127_020b4ca0[mDropperSequenceIndex], 0, 1, 1, 1);
@@ -1026,7 +1026,7 @@ void UnkStruct_0210d5cc::AdvanceDropperSequence() {
     }
 }
 
-void UnkStruct_0210d5cc::AdvanceTrailState() {
+void MultiDraggedActorScene::AdvanceTrailState() {
     switch (mTrailState) {
         case -1:
             if (mDropperVelocityX == 0) {
@@ -1073,6 +1073,6 @@ MultiEdgeShot::~MultiEdgeShot() {}
 
 MultiDraggedActor::~MultiDraggedActor() {}
 
-inline UnkStruct_0210d5cc::~UnkStruct_0210d5cc() {}
+inline MultiDraggedActorScene::~MultiDraggedActorScene() {}
 
 inline Vector::Vector() {}

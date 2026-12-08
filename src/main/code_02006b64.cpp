@@ -400,14 +400,14 @@ extern u8 data_ov129_021193ac[];
 extern u8 data_ov129_02119598[];
 extern u8 data_ov129_0211a948[];
 extern u8 data_ov129_0211ab44[];
-extern u8 data_ov129_0211b988[];
+extern u8 gMultiRoamerTrapSceneRecord[];
 extern u8 data_ov129_0211981c[];
 extern u8 data_ov129_0211b3cc[];
 extern u8 data_ov129_02118fd0[];
 extern u8 data_ov129_0211ad68[];
-extern u8 data_ov129_0211ba78[];
+extern u8 gMultiFallOutSceneRecord[];
 extern u8 data_ov129_0211a6a0[];
-extern u8 data_ov129_0211b838[];
+extern u8 gMultiDraggedActorSceneRecord[];
 extern u8 data_ov129_021199f8[];
 extern u8 data_ov129_0211b294[];
 extern u8 data_ov129_021191a0[];
@@ -791,14 +791,14 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov129_02119598,
                             data_ov129_0211a948,
                             data_ov129_0211ab44,
-                            data_ov129_0211b988,
+                            gMultiRoamerTrapSceneRecord,
                             data_ov129_0211981c,
                             data_ov129_0211b3cc,
                             data_ov129_02118fd0,
                             data_ov129_0211ad68,
-                            data_ov129_0211ba78,
+                            gMultiFallOutSceneRecord,
                             data_ov129_0211a6a0,
-                            data_ov129_0211b838,
+                            gMultiDraggedActorSceneRecord,
                             data_ov129_021199f8,
                             data_ov129_0211b294,
                             data_ov129_021191a0,

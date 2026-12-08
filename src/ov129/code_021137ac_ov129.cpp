@@ -52,11 +52,11 @@ UnkStruct_020c3ab0::UnkStruct_020c3ab0() {
 
 FallOutMarker::FallOutMarker() {}
 
-UnkStruct_0211baac *func_ov129_02114db0() {
-    return new UnkStruct_0211baac();
+MultiFallOutScene *CreateMultiFallOutScene() {
+    return new MultiFallOutScene();
 }
 
-void UnkStruct_0211baac::LoadBgAndObjGraphics() {
+void MultiFallOutScene::LoadBgAndObjGraphics() {
     void *objCharData = LoadFileToHeapAndStoreCache(0xda05);
     void *objPaletteData = LoadFileToHeapAndStoreCache(0xda04);
     void *backgroundCharData = LoadFileToHeapAndStoreCache(0xda01);
@@ -84,7 +84,7 @@ void UnkStruct_0211baac::LoadBgAndObjGraphics() {
     InitDrawingBgs();
 }
 
-s32 UnkStruct_0211baac::TryInitOnCreate() {
+s32 MultiFallOutScene::TryInitOnCreate() {
     LoadBgAndObjGraphics();
     data_0208b594 = 29;
     G3X_SetFog(0, 0, 2, 0x1000);
@@ -95,10 +95,10 @@ s32 UnkStruct_0211baac::TryInitOnCreate() {
     s32 v6 = 0;
     s32 v7 = 0;
     s32 v8 = 0x1000;
-    s32 v9 = -v8;
-    s32 v10 = 0x400;
+    s32 flippedUpValue = -v8;
+    s32 fovAngle = 0x400;
     s32 v11 = 0;
-    s32 v14 = 0x86000;
+    s32 targetHeight = 0x86000;
     for (s32 i = 0; i < 4; i++) {
         if ((data_02088854[i] & 2) != 0) {
             Camera *firstCamera;
@@ -115,42 +115,42 @@ s32 UnkStruct_0211baac::TryInitOnCreate() {
             }
             if (GetPlayerSide(i) == 0) {
                 firstCamera->mCamTarget.x = v7;
-                firstCamera->mCamTarget.y = -v14;
+                firstCamera->mCamTarget.y = -targetHeight;
                 firstCamera->mCamTarget.z = v7;
                 firstCamera->mCamPos.x = v7;
                 firstCamera->mCamPos.y = v7;
                 firstCamera->mCamPos.z = cameraDepth;
-                firstCamera->mFovAngle = v10;
+                firstCamera->mFovAngle = fovAngle;
                 firstCamera->RefreshMatrices();
                 secondCamera->mCamTarget.x = v11;
-                secondCamera->mCamTarget.y = v14;
+                secondCamera->mCamTarget.y = targetHeight;
                 secondCamera->mCamTarget.z = v11;
                 secondCamera->mCamPos.x = v11;
                 secondCamera->mCamPos.y = v11;
                 secondCamera->mCamPos.z = cameraDepth;
-                secondCamera->mFovAngle = v10;
+                secondCamera->mFovAngle = fovAngle;
                 secondCamera->RefreshMatrices();
             } else {
                 firstCamera->mCamTarget.x = v5;
-                firstCamera->mCamTarget.y = v14;
+                firstCamera->mCamTarget.y = targetHeight;
                 firstCamera->mCamTarget.z = v5;
                 firstCamera->mCamPos.x = v5;
                 firstCamera->mCamPos.y = v5;
                 firstCamera->mCamPos.z = cameraDepth;
-                firstCamera->mFovAngle = v10;
+                firstCamera->mFovAngle = fovAngle;
                 firstCamera->mCamUp.x = v5;
-                firstCamera->mCamUp.y = v9;
+                firstCamera->mCamUp.y = flippedUpValue;
                 firstCamera->mCamUp.z = v5;
                 firstCamera->RefreshMatrices();
                 secondCamera->mCamTarget.x = v6;
-                secondCamera->mCamTarget.y = -v14;
+                secondCamera->mCamTarget.y = -targetHeight;
                 secondCamera->mCamTarget.z = v6;
                 secondCamera->mCamPos.x = v6;
                 secondCamera->mCamPos.y = v6;
                 secondCamera->mCamPos.z = cameraDepth;
-                secondCamera->mFovAngle = v10;
+                secondCamera->mFovAngle = fovAngle;
                 secondCamera->mCamUp.x = v6;
-                secondCamera->mCamUp.y = v9;
+                secondCamera->mCamUp.y = flippedUpValue;
                 secondCamera->mCamUp.z = v6;
                 secondCamera->RefreshMatrices();
             }
@@ -166,7 +166,7 @@ s32 UnkStruct_0211baac::TryInitOnCreate() {
     return 1;
 }
 
-void UnkStruct_0211baac::ResetForStartCode(s32 a) {
+void MultiFallOutScene::ResetForStartCode(s32 startCode) {
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 46, 16, 16);
     for (s32 i = 0; i < 4; i++) {
         mSwipeStartPos[i].x = 0;
@@ -185,22 +185,22 @@ void UnkStruct_0211baac::ResetForStartCode(s32 a) {
     func_ov129_020c5930(mUnk_64);
     OFFSET_PTR(UnkStruct_020bba38, this, 0x28d4)->ClearSlots();
     mTouchEnabled = 0;
-    mUnk_2c1a = 0;
+    mIsObjectDrawHidden = 0;
     MIi_CpuClear16(0, G2_GetBG3CharPtr(), 0xc000);
     EnterIntroTimer();
 }
 
-s32 UnkStruct_0211baac::TryAllowSceneFinish(s32 a) {
+s32 MultiFallOutScene::TryAllowSceneFinish(s32 a) {
     return 1;
 }
 
-void UnkStruct_0211baac::EnterIntroTimer() {
+void MultiFallOutScene::EnterIntroTimer() {
     mTimer = 90;
     mUnk_29f4 = 0x1000;
-    mHandlerFunc = &UnkStruct_0211baac::AdvanceIntroTimer;
+    mHandlerFunc = &MultiFallOutScene::AdvanceIntroTimer;
 }
 
-void UnkStruct_0211baac::AdvanceIntroTimer() {
+void MultiFallOutScene::AdvanceIntroTimer() {
     mTimer -= 1;
     if (mTimer != 0) {
         return;
@@ -208,14 +208,14 @@ void UnkStruct_0211baac::AdvanceIntroTimer() {
     EnterLaunchObjects();
 }
 
-void UnkStruct_0211baac::EnterLaunchObjects() {
+void MultiFallOutScene::EnterLaunchObjects() {
     mTimer = 600;
     mTouchEnabled = 1;
     StartSpreadLaunchTimers();
-    mHandlerFunc = &UnkStruct_0211baac::AdvanceObjectsUntilFallOutsUsedUp;
+    mHandlerFunc = &MultiFallOutScene::AdvanceObjectsUntilFallOutsUsedUp;
 }
 
-void UnkStruct_0211baac::AdvanceObjectsUntilFallOutsUsedUp() {
+void MultiFallOutScene::AdvanceObjectsUntilFallOutsUsedUp() {
     func_ov129_020c58e4();
     AdvanceEachObject();
     if (ApproachTargetValue(&mTimer, 0, 1) != 0 && gObjectCount < 3) {
@@ -229,14 +229,14 @@ void UnkStruct_0211baac::AdvanceObjectsUntilFallOutsUsedUp() {
     EnterEndLaunchUp();
 }
 
-void UnkStruct_0211baac::EnterEndLaunchUp() {
+void MultiFallOutScene::EnterEndLaunchUp() {
     StartEachObjectLaunchUp();
     func_ov130_02122d50();
     mTimer = 90;
-    mHandlerFunc = &UnkStruct_0211baac::AdvanceEndTimerThenShowResult;
+    mHandlerFunc = &MultiFallOutScene::AdvanceEndTimerThenShowResult;
 }
 
-void UnkStruct_0211baac::AdvanceEndTimerThenShowResult() {
+void MultiFallOutScene::AdvanceEndTimerThenShowResult() {
     AdvanceEachObject();
     if (ApproachTargetValue(&mTimer, 0, 1) == 0) {
         return;
@@ -257,12 +257,12 @@ void UnkStruct_0211baac::AdvanceEndTimerThenShowResult() {
             func_ov129_020b91cc(11);
         }
     }
-    mHandlerFunc = &UnkStruct_0211baac::NopHandler;
+    mHandlerFunc = &MultiFallOutScene::NopHandler;
 }
 
-void UnkStruct_0211baac::NopHandler() {}
+void MultiFallOutScene::NopHandler() {}
 
-void UnkStruct_0211baac::AdvanceSwipe() {
+void MultiFallOutScene::AdvanceSwipe() {
     if (mTouchEnabled == 0) {
         return;
     }
@@ -273,8 +273,8 @@ void UnkStruct_0211baac::AdvanceSwipe() {
                 mIsSwiping[i] = 0;
                 continue;
             }
-            BOOL v10 = func_ov129_02114414_inline(i);
-            if (v10 != 0) {
+            BOOL isNewPress = func_ov129_02114414_inline(i);
+            if (isNewPress != 0) {
                 mTouchPos[i].x = data_0208b4c8[i].mX;
                 mSwipeStartPos[i].x = mTouchPos[i].x;
                 mTouchPos[i].y = data_0208b4c8[i].mY;
@@ -307,8 +307,8 @@ void UnkStruct_0211baac::AdvanceSwipe() {
                     mSwipeSoundHandle = func_ov130_02123120(mSwipeSoundHandle, 1, 319, 2, 0,
                                                             func_ov130_02123200(mTouchPos[i].x << 12), 0, 0);
                 } else {
-                    BOOL v14 = data_0208b4c8[i].mDown == 0 && data_0208b4c8[i].mUnk_01 != 0;
-                    if (v14 != 0) {
+                    BOOL isReleased = data_0208b4c8[i].mDown == 0 && data_0208b4c8[i].mUnk_01 != 0;
+                    if (isReleased != 0) {
                         mSwipeFinished[i] = 1;
                     }
                 }
@@ -317,7 +317,7 @@ void UnkStruct_0211baac::AdvanceSwipe() {
     }
 }
 
-s32 UnkStruct_0211baac::AdvanceOnExecute() {
+s32 MultiFallOutScene::AdvanceOnExecute() {
     OFFSET_PTR(UnkStruct_020bba38, this, 0x28d4)->func_ov129_020bf920();
     (this->*mHandlerFunc)();
     AdvanceSwipe();
@@ -325,9 +325,9 @@ s32 UnkStruct_0211baac::AdvanceOnExecute() {
 }
 
 s32 data_ov129_0211ba6c[3] = {0x13, 0x1a, 0x2f};
-s32 data_ov129_0211ba48 = 1;
+s32 gIsFrameStartBlockedByFade = 1;
 
-s32 UnkStruct_0211baac::DrawObject() {
+s32 MultiFallOutScene::DrawObject() {
     OFFSET_PTR(UnkStruct_020bba38, this, 0x28d4)->func_ov129_020bf8f0();
     Vector lightDirection;
     lightDirection.x = 0;
@@ -371,27 +371,27 @@ s32 UnkStruct_0211baac::DrawObject() {
             lowerMarkerColumn += 18;
         }
     }
-    if (mUnk_2c1a == 0) {
+    if (mIsObjectDrawHidden == 0) {
         WriteLightsAndDrawEachObject();
         func_ov129_020c5748();
     }
     return 1;
 }
 
-s32 UnkStruct_0211baac::Release() {
+s32 MultiFallOutScene::Release() {
     return 1;
 }
 
-Unk02118e0c data_ov129_0211ba78 = {func_ov129_02114db0, 0x1780178, 1, 0xd, data_ov129_0211ba6c};
+Unk02118e0c gMultiFallOutSceneRecord = {CreateMultiFallOutScene, 0x1780178, 1, 0xd, data_ov129_0211ba6c};
 
 u32 gMultiPixelRowScratch;
 
-BOOL UnkStruct_0211baac::TryAllocRibbonForPlayer(TouchPoint *startPoint, TouchPoint *endPoint, s32 player) {
+BOOL MultiFallOutScene::TryAllocRibbonForPlayer(TouchPoint *startPoint, TouchPoint *endPoint, s32 player) {
     startPoint->mPosY += 36;
     endPoint->mPosY += 36;
-    s32 isMirrored = 0;
+    BOOL isMirrored = FALSE;
     if (GetPlayerSide(player) != 0) {
-        isMirrored = 1;
+        isMirrored = TRUE;
         startPoint->mPosX = 256 - startPoint->mPosX;
         startPoint->mPosY = -startPoint->mPosY;
         endPoint->mPosX = 256 - endPoint->mPosX;
@@ -406,7 +406,7 @@ BOOL UnkStruct_0211baac::TryAllocRibbonForPlayer(TouchPoint *startPoint, TouchPo
     return func_ov129_020c5a38(&mirroredStart, &mirroredEnd, isMirrored) != 0;
 }
 
-s32 UnkStruct_0211baac::TryContinueVBlankWrite() {
+s32 MultiFallOutScene::TryContinueVBlankWrite() {
     if (UnkStruct_020b9ce0::TryContinueVBlankWrite() == 0) {
         return 0;
     }
@@ -424,20 +424,20 @@ s32 UnkStruct_0211baac::TryContinueVBlankWrite() {
     return 1;
 }
 
-s32 UnkStruct_0211baac::UpdateOnVBlank() {
+s32 MultiFallOutScene::UpdateOnVBlank() {
     return UnkStruct_020b9ce0::UpdateOnVBlank() != 0;
 }
 
-s32 UnkStruct_0211baac::TryContinueFrameStart() {
+s32 MultiFallOutScene::TryContinueFrameStart() {
     if (UnkStruct_020b9698::TryContinueFrameStart() == 0) {
         return 0;
     }
     if (data_0208b614->IsFadeClear() != 0) {
-        data_ov129_0211ba48 = 0;
+        gIsFrameStartBlockedByFade = 0;
     } else if (data_0208b614->IsFading() != 0) {
-        data_ov129_0211ba48 = 1;
+        gIsFrameStartBlockedByFade = 1;
     }
-    if (data_ov129_0211ba48 != 0) {
+    if (gIsFrameStartBlockedByFade != 0) {
         return 0;
     }
     s32 v1 = 0;
@@ -475,7 +475,7 @@ s32 UnkStruct_0211baac::TryContinueFrameStart() {
     return 1;
 }
 
-void UnkStruct_0211baac::InitDrawingBgs() {
+void MultiFallOutScene::InitDrawingBgs() {
     mIsMainDrawn = 1;
     mDrawingBgIndex = 1;
     u16 screenEntry = 0x1000;
@@ -498,7 +498,7 @@ void UnkStruct_0211baac::InitDrawingBgs() {
     GX_LoadBGPltt(gMultiDrawingBgColors, 32, 32);
 }
 
-void UnkStruct_0211baac::StampLinePoint(s32 centerColumn, s32 centerRow, s32 color, s32 size) {
+void MultiFallOutScene::StampLinePoint(s32 centerColumn, s32 centerRow, s32 color, s32 size) {
     u8 *charBase;
     s32 halfSize = size / 2;
     u8 *rowPtr;
@@ -546,7 +546,7 @@ s32 GetPlayerSide(s32 player) {
     return player & 1;
 }
 
-s32 IsPlayerOnOtherSide(s32 player) {
+BOOL IsPlayerOnOtherSide(s32 player) {
     if ((data_020887f0 & 1) != 0) {
         return (player & 1) == 0;
     }
@@ -609,7 +609,7 @@ void StartFallOutMarker(PlaneVector &startPos, s16 markerIndex) {
     PlaneVector posCopy;
     posCopy.mX = startPos.mX;
     posCopy.mY = startPos.mY;
-    ((UnkStruct_020bba38 *) ((UnkStruct_0211baac *) gLiveScene)->mMarkerPool)
+    ((UnkStruct_020bba38 *) ((MultiFallOutScene *) gLiveScene)->mMarkerPool)
         ->StartFirstFreeSlotAtPos(&posCopy, markerIndex);
 }
 
@@ -617,6 +617,6 @@ FallOutMarker::~FallOutMarker() {}
 
 UnkStruct_020c3ab0::~UnkStruct_020c3ab0() {}
 
-inline UnkStruct_0211baac::~UnkStruct_0211baac() {}
+inline MultiFallOutScene::~MultiFallOutScene() {}
 
-inline UnkStruct_02110428::UnkStruct_02110428() {}
+inline MultiRoamerTrapScene::MultiRoamerTrapScene() {}

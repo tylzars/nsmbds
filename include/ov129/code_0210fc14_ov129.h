@@ -7,14 +7,14 @@
 #include "main/unk_types.h"
 #include "main/code_02010c18.h"
 
-class UnkStruct_0210d5cc;
+class MultiDraggedActorScene;
 
 struct MultiIntroActor {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ s32 mVelocityX;
     /* 0c */ s32 mVelocityY;
-    /* 10 */ u16 mUnk_10;
+    /* 10 */ u16 mAngle;
     /* 12 */ u16 mImageShownFrames;
     /* 14 */ u16 mCounter;
     /* 16 */ u8 pad_16[0x2];
@@ -42,7 +42,7 @@ struct MultiRoamer {
     /* 18 */ u8 mState;
     /* 19 */ u8 mUnk_19;
     /* 1a */ u8 mIsVisible;
-    /* 1b */ u8 mUnk_1b;
+    /* 1b */ u8 mPriority;
     /* 1c */ u8 mIsTrapped;
     /* 1d */ u8 mImageIndex;
     /* 1e */ u8 mIsMovingRight;
@@ -53,7 +53,7 @@ struct MultiRoamer {
     /* 23 */ u8 pad_23[0x1];
 };
 
-struct Unk02110428D {
+struct MultiTrapMarker {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ u8 mTimer;
@@ -98,13 +98,16 @@ struct ReflectingImage {
     /* 13 */ u8 pad_13[0x1];
 };
 
-class UnkStruct_02110428;
-typedef void (UnkStruct_02110428::*Unk02110428Fn)(s32);
-typedef void (UnkStruct_02110428::*Unk02110428FnB)();
+class MultiRoamerTrapScene;
+typedef void (MultiRoamerTrapScene::*Unk02110428Fn)(s32);
+typedef void (MultiRoamerTrapScene::*Unk02110428FnB)();
 
-class UnkStruct_02110428 : public UnkStruct_020b9698 {
+// MultiRoamerTrapScene: up to 24 roamers; the own touch strokes are drawn into the sub-screen BG0 chars, and a roamer
+// with two of five sample points on stroke pixels (centre included) or already in the trapped mask of a player is
+// trapped.
+class MultiRoamerTrapScene : public UnkStruct_020b9698 {
 public:
-    UnkStruct_02110428();
+    MultiRoamerTrapScene();
     s32 func_vd0();
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
@@ -112,7 +115,7 @@ public:
     virtual void StampLinePoint(s32 a, s32 b, s32 c, s32 d);
     virtual void ResetForStartCode(s32 a);
     virtual void func_v32();
-    virtual ~UnkStruct_02110428();
+    virtual ~MultiRoamerTrapScene();
     void AdvanceMoveUntilIntroEnds(s32 a);
     void AdvanceSetupThenEnterMove(s32 a);
     void AdvanceRoamerImage(s32 a);
@@ -192,7 +195,7 @@ public:
     /* 290 */ ReservedByte mUnk_290;
     /* 298 */ ReservedFourBytes mTrappedMasks;
     /* 2a0 */ MultiRoamer mRoamers[24];
-    /* 600 */ Unk02110428D mMarkers[24];
+    /* 600 */ MultiTrapMarker mMarkers[24];
     /* 720 */ MultiBurst mBursts[16];
     /* 820 */ MultiOrderNumber mOrderNumbers[24];
     /* a60 */ MultiIntroActor mIntroActors[1];
@@ -250,4 +253,4 @@ extern const s32 gMultiRoamerSpeedKindByPattern[];
 extern const s32 gMultiRoamerStartKindByPattern[];
 extern const s32 gMultiRoamerCountByPattern[];
 
-UnkStruct_0210d5cc *func_ov129_02110304();
+MultiDraggedActorScene *CreateMultiDraggedActorScene();

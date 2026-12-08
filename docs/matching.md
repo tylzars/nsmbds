@@ -39,7 +39,7 @@
   (Sanbo::func_ov023_0213c8f8).
 - The arguments of a call loaded at the start of a loop's body, mixed, in other registers -> every argument in a local
   declared first in the block and set in the order of the loads (UnkStruct_020e90c0::DrawRoamers,
-  UnkStruct_02110428::DrawRoamers, where the byte offset `n * 4` is also a local, used for the second table).
+  MultiRoamerTrapScene::DrawRoamers, where the byte offset `n * 4` is also a local, used for the second table).
 - Two spilled values with each other's stack slots, one loaded from a byte -> the byte's local is a `u32`, declared
   after the others (UpdateZoom).
 - `this` in a later saved register than the locals, constants in r0 to r3 one register off -> a local taken from a flag
@@ -140,7 +140,7 @@
   plain (func_ov129_020c5a38).
 - A member tested earlier loaded again through a pointer kept in a register (`ldrsh r1, [r8]`), nothing stored in
   between, the pointer made inside the loop -> the later reads through an inline taking a `volatile` pointer
-  (UnkStruct_0211baac::func_v23).
+  (MultiFallOutScene::func_v23).
 - A member read again right after it was compared -> a `volatile` read (CARDi_ReadCard).
 - Three members read, then three sums, then three stores, not `add, str` pairs -> the stores go to the global itself
   (`data_x.a = v;`), not through a pointer to it (CARDi_ReadCard).
@@ -188,7 +188,7 @@
 - A value stored to a table and used again without a load -> a local; so is a product operand whose register is still
   used after the multiply (`k = (x - y) << 12`) (TileMapView::RefreshScaledScroll).
 - Two values loaded before a `+=` that follows in the source -> both in locals declared before it
-  (UnkStruct_0211baac::func_v23).
+  (MultiFallOutScene::func_v23).
 - A parameter's array address made at entry before the other constants -> a local for it declared before them.
 - A table pointer kept in a register -> the table indexed directly, not a local copy of its address
   (SegmentChain::UpdateSegmentsAndOffsets).
@@ -395,7 +395,7 @@
 - Two table halfwords used in several products, the second one's register taken by the first product -> `s16` locals for
   both (AddOamEntriesWithScaleAndAngle).
 - The masked result of a call stays in r0 and its product with a kept value is made in r1 (`mul r1, r0, r8`) -> a local
-  for the call's result, the shift and mask in the product (UnkStruct_0210d5cc::AdvanceRound).
+  for the call's result, the shift and mask in the product (MultiDraggedActorScene::AdvanceRound).
 - A rotation (`x * c + z * s`, `x * s - z * c`) whose two products are combined before the later uses -> `s16` sine and
   cosine locals and each result built in steps, `s32 a = x * c; a += z * s;` (RotatedStrip::ProjectRotatedPoint).
 - Two rotations that share two products -> step statements for each sum, `s32 x = MUL(a, c); s32 p = MUL(b, s); x -=
@@ -433,7 +433,7 @@
 - A subtraction `x - (n * k + c)` made first and into the argument register, before the call's table address -> `x -= n
   * k + c;` on the local itself, then the call (UnkStruct_020bfab8::DrawEntriesAndCounters).
 - `orr r1, r0, r1` where the call's result is the first operand -> `k = f(); k = v | k;` before the next call
-  (UnkStruct_02110428::TrapIfSharedOrStrokeAtPoints).
+  (MultiRoamerTrapScene::TrapIfSharedOrStrokeAtPoints).
 - Two loads, then the second value's `asr` after the sum it is compared with -> the local of the sum's input is
   multiplied in place first (`b *= 16; e = b + 56;`), and the locals are declared `f, b, c, g, e, h`
   (UnkStruct_020cbb38::AdvanceMoveToGridSlot).
@@ -588,7 +588,7 @@
   (UnkStruct_020c2740::DrawVertexGrid, UnkStruct_020c3ab0::func_ov129_020c3d84).
 - Two coordinates of a nested loop, the parts made from the outer counter not taken out of the inner loop -> both made
   in the inner loop from the parameters (`s32 y = b - 1 + i;`, `s32 y = b - k + i;`), no counter beside `i`
-  (UnkStruct_020f53e4::PlotBandPixel, UnkStruct_02110428::func_v18, UnkStruct_020e90c0::func_v18).
+  (UnkStruct_020f53e4::PlotBandPixel, MultiRoamerTrapScene::func_v18, UnkStruct_020e90c0::func_v18).
 - `d += 16` folded into the calls of the loop after it, where it should stay before the loop -> a second local `e = d;`
   for the loop (UnkStruct_020e41d4::DrawLifeIcons).
 - The shifts of a 16-bit loop value and of its limit mixed in another order -> the limit in an s32 local (`h = (s16) g;`
@@ -797,7 +797,7 @@
   function's own; put the call, its array or its vector in one (OrthographicCamera::func_v0, DrawModelAndTail).
 - A pair passed by address sits in the frame above pairs declared later, below the pairs of later calls -> it is a
   temporary in the call (`f(&T(d, e), &h)`), and so are the copies passed to the later calls (`&T(t)`); temporaries come
-  after all declared objects (UnkStruct_0210d5cc::AdvanceRound).
+  after all declared objects (MultiDraggedActorScene::AdvanceRound).
 - Temporaries passed by address are copy built from the member objects: `f(&C(m[0]), &C(m[3]))`
   (UnkStruct_0218972c::func_v0).
 
@@ -1040,7 +1040,7 @@
   place -> step the variable in place between the stores; the old value's parts are reused
   (UnkStruct_021863d8::func_ov097_021863d8).
 - A member read for a sum and again for the next call's copy, both loads in front of the sum -> the flag set after it in
-  the code is set before the sum in the source (UnkStruct_0210d5cc::AdvanceRound).
+  the code is set before the sum in the source (MultiDraggedActorScene::AdvanceRound).
 - A load that comes after a pointer is set up for a loop -> set the loop pointer before the last zero store
   (FindUndersideContacts).
 - Two halvings at the end of both arms in the wrong order, each half also used as a shifted operand before -> a local
