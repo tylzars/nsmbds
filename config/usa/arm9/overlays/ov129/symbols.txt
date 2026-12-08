@@ -2880,35 +2880,35 @@ data_ov129_0211b508 kind:data(word[2]) addr:0x0211b508
 data_ov129_0211b510 kind:data(any) addr:0x0211b510
 _ZTV18UnkStruct_02105e3c kind:data(word[34]) addr:0x0211b524
 data_ov129_0211b5ac kind:data(any) addr:0x0211b5ac
-@2530 kind:data(any) addr:0x0211b5b0 local
-@3425 kind:data(any) addr:0x0211b5b8 local
-@3454 kind:data(any) addr:0x0211b5c0 local
-@3898 kind:data(any) addr:0x0211b5c8 local
-@3510 kind:data(any) addr:0x0211b5d0 local
-@3743 kind:data(any) addr:0x0211b5d8 local
-@3726 kind:data(any) addr:0x0211b5e0 local
-@2627 kind:data(any) addr:0x0211b5e8 local
-@2999 kind:data(any) addr:0x0211b5f0 local
-@2557 kind:data(any) addr:0x0211b5f8 local
-@2579 kind:data(any) addr:0x0211b600 local
-@3922 kind:data(any) addr:0x0211b608 local
-@3189 kind:data(any) addr:0x0211b610 local
-@3186 kind:data(any) addr:0x0211b618 local
-@3582 kind:data(any) addr:0x0211b620 local
-@3019 kind:data(any) addr:0x0211b628 local
-@3520 kind:data(any) addr:0x0211b630 local
-@3038 kind:data(any) addr:0x0211b638 local
-@3910 kind:data(any) addr:0x0211b640 local
-@2944 kind:data(any) addr:0x0211b648 local
-@3464 kind:data(any) addr:0x0211b650 local
-@2982 kind:data(any) addr:0x0211b658 local
-@2915 kind:data(any) addr:0x0211b660 local
-@2889 kind:data(any) addr:0x0211b668 local
-@2874 kind:data(any) addr:0x0211b670 local
-@2864 kind:data(any) addr:0x0211b678 local
-@2542 kind:data(any) addr:0x0211b680 local
-@3947 kind:data(any) addr:0x0211b688 local
-@3542 kind:data(any) addr:0x0211b690 local
+data_ov129_0211b5b0 kind:data(any) addr:0x0211b5b0
+data_ov129_0211b5b8 kind:data(any) addr:0x0211b5b8
+data_ov129_0211b5c0 kind:data(any) addr:0x0211b5c0
+data_ov129_0211b5c8 kind:data(any) addr:0x0211b5c8
+data_ov129_0211b5d0 kind:data(any) addr:0x0211b5d0
+data_ov129_0211b5d8 kind:data(any) addr:0x0211b5d8
+data_ov129_0211b5e0 kind:data(any) addr:0x0211b5e0
+data_ov129_0211b5e8 kind:data(any) addr:0x0211b5e8
+data_ov129_0211b5f0 kind:data(any) addr:0x0211b5f0
+data_ov129_0211b5f8 kind:data(any) addr:0x0211b5f8
+data_ov129_0211b600 kind:data(any) addr:0x0211b600
+data_ov129_0211b608 kind:data(any) addr:0x0211b608
+data_ov129_0211b610 kind:data(any) addr:0x0211b610
+data_ov129_0211b618 kind:data(any) addr:0x0211b618
+data_ov129_0211b620 kind:data(any) addr:0x0211b620
+data_ov129_0211b628 kind:data(any) addr:0x0211b628
+data_ov129_0211b630 kind:data(any) addr:0x0211b630
+data_ov129_0211b638 kind:data(any) addr:0x0211b638
+data_ov129_0211b640 kind:data(any) addr:0x0211b640
+data_ov129_0211b648 kind:data(any) addr:0x0211b648
+data_ov129_0211b650 kind:data(any) addr:0x0211b650
+data_ov129_0211b658 kind:data(any) addr:0x0211b658
+data_ov129_0211b660 kind:data(any) addr:0x0211b660
+data_ov129_0211b668 kind:data(any) addr:0x0211b668
+data_ov129_0211b670 kind:data(any) addr:0x0211b670
+data_ov129_0211b678 kind:data(any) addr:0x0211b678
+data_ov129_0211b680 kind:data(any) addr:0x0211b680
+data_ov129_0211b688 kind:data(any) addr:0x0211b688
+data_ov129_0211b690 kind:data(any) addr:0x0211b690
 _ZTV6Supply kind:data(word[3]) addr:0x0211b698
 data_ov129_0211b6a0 kind:data(any) addr:0x0211b6a0
 _ZTV9TeamScore kind:data(word[4]) addr:0x0211b6a4
