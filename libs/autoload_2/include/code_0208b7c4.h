@@ -45,12 +45,15 @@ typedef struct Unk02048890N {
     /* c0 */ u8 mUnk_c0[2][0x400];
 } Unk02048890N;
 
+typedef struct Unk02048890B2 {
+    /* 00 */ u8 mUnk_00[2];
+} Unk02048890B2;
+
 typedef struct Unk02048890E {
     /* 00 */ Unk02048890B mUnk_00;
     /* 04 */ u32 mUnk_04;
     /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
-    /* 0a */ u8 mUnk_0a;
+    /* 09 */ Unk02048890B2 mUnk_09;
     /* 0b */ u8 mUnk_0b;
 } Unk02048890E;
 

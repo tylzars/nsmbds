@@ -7,16 +7,17 @@
 extern "C" {
 #endif
 
-typedef struct Unk02048890B2 {
-    /* 00 */ u8 mUnk_00[2];
-} Unk02048890B2;
-
 typedef struct Unk02048890D {
     /* 00 */ Unk02048890B mUnk_00;
     /* 04 */ s32 mUnk_04;
     union {
         /* 08 */ u32 w;
         /* 08 */ u8 b[4];
+        struct {
+            /* 08 */ u8 mFirst;
+            /* 09 */ Unk02048890B2 mMiddle;
+            /* 0b */ u8 mLast;
+        } parts;
         /* 08 */ u8 *p;
     } mUnk_08;
     /* 0c */ s16 mUnk_0c;

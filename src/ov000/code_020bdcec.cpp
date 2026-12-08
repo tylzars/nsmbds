@@ -336,8 +336,8 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 b) {
     mFallRate[b] = 0;
     k = 0;
     for (i = 0; i < 3; i++) {
-        mCollectibleScales[i].mUnk_00 = 0x1000;
         mCollectibleScales[i].mUnk_04 = 0x1000;
+        mCollectibleScales[i].mUnk_08 = 0x1000;
         mCollectiblePulseCount[i] = 0;
         if ((u8) (data_02085a2c & (1 << i)) != 0 || GetCurrentCourseLowBit(i) != 0) {
             mCollectiblePulseIndex[i] = 0xff;
@@ -855,16 +855,16 @@ void SubScreenPanel::RefreshDigitsAndCollectibleScales(s32 b) {
             continue;
         }
         v2 = data_ov000_020c2f88[mCollectiblePulseIndex[i]];
-        mCollectibleScales[i].mUnk_00 = v2;
         mCollectibleScales[i].mUnk_04 = v2;
+        mCollectibleScales[i].mUnk_08 = v2;
         mCollectiblePulseIndex[i]++;
         if (mCollectiblePulseIndex[i] == 20) {
             mCollectiblePulseCount[i]++;
             if (mCollectiblePulseCount[i] == 4) {
                 mCollectiblePulseCount[i] = 0;
                 mCollectiblePulseIndex[i] = 0xff;
-                mCollectibleScales[i].mUnk_00 = 0x1000;
                 mCollectibleScales[i].mUnk_04 = 0x1000;
+                mCollectibleScales[i].mUnk_08 = 0x1000;
             } else {
                 mCollectiblePulseIndex[i] = 1;
             }
@@ -1058,14 +1058,14 @@ void SubScreenPanel::DrawScoreDigits() {
 void SubScreenPanel::DrawCollectiblesAndStartPulses() {
     s32 i;
     s32 j;
-    u8 *p;
+    Unk020c090cB *p;
     u8 v1;
 
     if ((data_02085acc & 0x20) != 0) {
         return;
     }
-    p = (u8 *) this + 0xc4;
-    for (i = 0; i < 3; i++, p += 12) {
+    p = mCollectibleScales;
+    for (i = 0; i < 3; i++, p++) {
         if ((u8) (data_02085a2c & (1 << i)) == 0 && GetCurrentCourseLowBit(i) == 0) {
             continue;
         }

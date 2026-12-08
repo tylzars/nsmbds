@@ -114,9 +114,7 @@ struct SubScreenPanel {
     /* b0 */ u8 mIsContentShown[2];
     /* b2 */ u8 mUnk_b2[2];
     /* b4 */ Unk020c090cC mMarkerPulse;
-    /* c4 */ u8 pad_c4[0xc8 - 0xc4];
-    /* c8 */ Unk020c090cB mCollectibleScales[2];
-    /* e0 */ u8 pad_e0[8];
+    /* c4 */ Unk020c090cB mCollectibleScales[3];
     /* e8 */ s32 mCollectiblePulseIndex[3];
     /* f4 */ u8 mCollectiblePulseCount[3];
 };

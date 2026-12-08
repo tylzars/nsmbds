@@ -2242,7 +2242,7 @@ void ProcessBlockRequestMessage(Unk02048890M *p) {
         slot->mUnk_00 = argsA->mUnk_00;
         slot->mUnk_04 = argsA->mUnk_04;
         slot->mUnk_08 = argsA->mUnk_08.b[0];
-        *(Unk02048890B2 *) &slot->mUnk_09 = *(Unk02048890B2 *) &argsA->mUnk_08.b[1];
+        slot->mUnk_09 = argsA->mUnk_08.parts.mMiddle;
         slot->mUnk_0b = argsA->mUnk_08.b[3];
         switch (argsA->mUnk_00.f.mUnk_0a) {
         case 0:
