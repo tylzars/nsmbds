@@ -11,21 +11,6 @@
 
 class UnkStruct_020d2264;
 
-typedef struct Unk020d23b4A {
-    /* 00 */ u8 pad_00[0x2c];
-    /* 2c */ UnkStruct_020d2264 *mUnk_2c;
-} Unk020d23b4A;
-
-typedef struct Unk020d23b4 {
-    /* 00 */ u8 pad_00[4];
-    /* 04 */ Unk020d23b4A *mUnk_04;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ u8 pad_0c[0xa0];
-    /* ac */ u8 mUnk_ac;
-    /* ad */ u8 mUnk_ad;
-    /* ae */ u8 pad_ae[2];
-} Unk020d23b4;
-
 typedef struct Unk020d2264C {
     /* 00 */ u32 mObjectId;
     /* 04 */ u32 mUnk_04;
@@ -64,7 +49,7 @@ public:
     virtual void NotifyEndRequested();
     virtual s32 TryCreateModelsOrLocateTex();
     void func_ov008_020d2264(s32 a);
-    void ApplyPathAlphaAndPolygonId(Unk020d23b4 *a);
+    void ApplyPathAlphaAndPolygonId(NNSG3dRS *a);
     void UpdateRevealObjects();
     void RefreshNodePointIndices(s32 a);
     BOOL TryEnterNodeState();
@@ -268,6 +253,6 @@ typedef void (UnkStruct_020d2264::*Unk020d2264Fn)();
 extern Unk020d2264Fn data_ov008_020ee65c[];
 extern Unk020d2264Fn data_ov008_020ee6fc[];
 
-void func_ov008_020d24b0(Unk020d23b4 *a);
+void func_ov008_020d24b0(NNSG3dRS *a);
 extern u32 gOnGroundObjectKinds[2];
 extern u32 gInAirEmitterKinds[2];

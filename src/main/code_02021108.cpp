@@ -87,34 +87,35 @@ void func_020211f0(void) {
     reg_G3_END_VTXS = 0;
 }
 
-void func_02021108(Unk02021108A *a) {
+void func_02021108(NNSG3dRS *a) {
     s32 r1;
     u16 *r2;
-    Unk02021108C *r4;
+    NNSG3dJntAnmResult *r4;
     u8 *r5;
     MtxFx43 m;
+    u8 *dict = (u8 *) a->mResNodeInfo;
 
-    if ((a->mUnk_08 & 0x10) != 0) {
-        r1 = a->mUnk_ae;
+    if ((a->mFlag & 0x10) != 0) {
+        r1 = a->mCurrentNodeDesc;
     } else {
         r1 = -1;
     }
-    u16 v1 = *(u16 *) (a->mUnk_d4 + 6);
-    u16 v2 = *(u16 *) (a->mUnk_d4 + v1);
-    r2 = (u16 *) (a->mUnk_d4 + *(s32 *) (a->mUnk_d4 + v1 + v2 * r1 + 4));
-    r4 = a->mUnk_b4;
+    u16 v1 = *(u16 *) (dict + 6);
+    u16 v2 = *(u16 *) (dict + v1);
+    r2 = (u16 *) (dict + *(s32 *) (dict + v1 + v2 * r1 + 4));
+    r4 = a->mJntAnmResult;
     if (r1 != 1) {
         if ((*r2 & 1) == 0) {
             s32 *s = (s32 *) (r2 + 2);
-            r4->mUnk_28.mRows[3].x = s[0];
-            r4->mUnk_28.mRows[3].y = s[1];
-            r4->mUnk_28.mRows[3].z = s[2];
+            r4->mTrans.x = s[0];
+            r4->mTrans.y = s[1];
+            r4->mTrans.z = s[2];
         }
     }
     if (r1 != 15) {
         return;
     }
-    r5 = a->mUnk_04->mUnk_2c;
+    r5 = (u8 *) a->mRenderObj->mPtrUser;
     if (r5 == NULL) {
         return;
     }
@@ -122,10 +123,10 @@ void func_02021108(Unk02021108A *a) {
         return;
     }
     *r2 &= ~2;
-    MTX_Copy33To43_(&r4->mUnk_28.mAxes, &m);
+    MTX_Copy33To43_(&r4->mRot, &m);
     WriteRotationMatrixZ(&data_0208b6e8, *(s16 *) (r5 + 0xb98));
     MTX_Concat43(&m, &data_0208b6e8, &data_0208b6e8);
-    CopyMatrix(data_0208b6e8.mAxes.mElements, r4->mUnk_28.mAxes.mElements);
+    CopyMatrix(data_0208b6e8.mAxes.mElements, r4->mRot.mElements);
 }
 
 u16 *gStripPoints;

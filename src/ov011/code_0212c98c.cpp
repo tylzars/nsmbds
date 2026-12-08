@@ -71,7 +71,7 @@ BOOL CharacterModel::TryInitModels(u8 characterIndex, u32 animationFileId) {
     if (mShellModel.TryInitModelRenderObject() == 0) {
         return 0;
     }
-    SetRenderCallback((NNSG3dSbcCallBackFunc) func_02021108);
+    SetRenderCallback(func_02021108);
     return 1;
 }
 

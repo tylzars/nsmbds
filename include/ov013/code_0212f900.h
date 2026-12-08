@@ -280,6 +280,6 @@ public:
 };
 
 void SetDefeatProgress(s32 progress);
-void RotateJointByHeadAngle(Unk02021108A *callbackInfo);
+void RotateJointByHeadAngle(NNSG3dRS *callbackInfo);
 void RequestEdgeZoom(s32 a);
 void ClearShakesWrapper();

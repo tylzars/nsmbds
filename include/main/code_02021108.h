@@ -5,30 +5,9 @@
 #include "main/code_020018ec.h"
 #include "main/code_0200e73c.h"
 #include "code_0205339c.h"
+#include "code_02057b94.h"
 struct Unk0204f4e0M;
 struct Unk0204f4e0P;
-
-struct Unk02021108C {
-    /* 00 */ u8 pad_00[0x28];
-    /* 28 */ MtxFx43 mUnk_28;
-};
-
-struct Unk02021108D {
-    /* 00 */ u8 pad_00[0x2c];
-    /* 2c */ u8 *mUnk_2c;
-};
-
-struct Unk02021108A {
-    /* 00 */ u8 pad_00[4];
-    /* 04 */ Unk02021108D *mUnk_04;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ u8 pad_0c[0xa2];
-    /* ae */ u8 mUnk_ae;
-    /* af */ u8 pad_af[5];
-    /* b4 */ Unk02021108C *mUnk_b4;
-    /* b8 */ u8 pad_b8[0x1c];
-    /* d4 */ u8 *mUnk_d4;
-};
 
 struct Unk02021338 {
     /* 00 */ u8 pad_00[4];
@@ -133,7 +112,7 @@ extern Unk02021654 *data_0208b4d8[];
 
 extern "C" {}
 
-void func_02021108(Unk02021108A *a);
+void func_02021108(NNSG3dRS *a);
 void func_020211f0(void);
 void DrawTexturedStrip(Unk02021338 *a);
 s32 func_02021514(u32 *a);

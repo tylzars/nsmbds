@@ -390,7 +390,7 @@ s32 UnkStruct_020d2264::TryInitOnCreate() {
     mPathPolygonIds[2] = 3;
     mPathPolygonIds[3] = 3;
     mMapNsbmd.mRenderObject.mPtrUser = this;
-    mMapNsbmd.SetRenderObjectCallback((NNSG3dSbcCallBackFunc) func_ov008_020d24b0, 0, 4, 1);
+    mMapNsbmd.SetRenderObjectCallback(func_ov008_020d24b0, 0, 4, 1);
     mCharacterIndex = data_02085a50;
     mCharacterModels[mCharacterIndex].StartAnimation(0, 0);
     s32 v9 = gCharacterScaleByPower[func_020201b8(0)];
@@ -3097,21 +3097,21 @@ void UnkStruct_020d2264::UpdateRevealObjects() {
     }
 }
 
-void func_ov008_020d24b0(Unk020d23b4 *a) {
-    a->mUnk_04->mUnk_2c->ApplyPathAlphaAndPolygonId(a);
+void func_ov008_020d24b0(NNSG3dRS *a) {
+    ((UnkStruct_020d2264 *) a->mRenderObj->mPtrUser)->ApplyPathAlphaAndPolygonId(a);
 }
 
-void UnkStruct_020d2264::ApplyPathAlphaAndPolygonId(Unk020d23b4 *a) {
+void UnkStruct_020d2264::ApplyPathAlphaAndPolygonId(NNSG3dRS *a) {
     s32 v1;
     s32 v2;
     s32 i;
-    if ((a->mUnk_08 & 4) != 0) {
-        v1 = a->mUnk_ac;
+    if ((a->mFlag & 4) != 0) {
+        v1 = a->mCurrentNode;
     } else {
         v1 = -1;
     }
-    if ((a->mUnk_08 & 8) != 0) {
-        v2 = a->mUnk_ad;
+    if ((a->mFlag & 8) != 0) {
+        v2 = a->mCurrentMat;
     } else {
         v2 = -1;
     }

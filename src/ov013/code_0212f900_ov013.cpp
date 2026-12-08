@@ -3322,7 +3322,7 @@ s32 KoopaNew::TryInitOnCreate() {
     InitTimersAndStartFirstFunc();
     SetAttackRaised(0);
     SetDefeatProgress(0);
-    mBodyModel.SetRenderObjectCallback((NNSG3dSbcCallBackFunc) RotateJointByHeadAngle, 0, 6, 2);
+    mBodyModel.SetRenderObjectCallback(RotateJointByHeadAngle, 0, 6, 2);
     mBodyModel.mRenderObject.mPtrUser = this;
     mPendingReactions = 1;
     mUnk_3e6 = 1;
@@ -3843,19 +3843,19 @@ void KoopaNew::DrawPieces() {
     }
 }
 
-void RotateJointByHeadAngle(Unk02021108A *callbackInfo) {
+void RotateJointByHeadAngle(NNSG3dRS *callbackInfo) {
     s32 jointIndex;
     s32 headAngle;
-    Unk02021108C *renderData = callbackInfo->mUnk_b4;
-    Unk02021108D *userData = callbackInfo->mUnk_04;
+    NNSG3dJntAnmResult *renderData = callbackInfo->mJntAnmResult;
+    NNSG3dRenderObj *userData = callbackInfo->mRenderObj;
     MtxFx43 jointMatrix;
     MtxFx43 rotationMatrix;
-    if ((callbackInfo->mUnk_08 & 0x10) != 0) {
-        jointIndex = callbackInfo->mUnk_ae;
+    if ((callbackInfo->mFlag & 0x10) != 0) {
+        jointIndex = callbackInfo->mCurrentNodeDesc;
     } else {
         jointIndex = -1;
     }
-    KoopaNew *boss = (KoopaNew *) userData->mUnk_2c;
+    KoopaNew *boss = (KoopaNew *) userData->mPtrUser;
     if (boss->mIsHeadAngleEnabled == 0) {
         return;
     }
@@ -3863,8 +3863,8 @@ void RotateJointByHeadAngle(Unk02021108A *callbackInfo) {
         return;
     }
     headAngle = (u16) boss->mHeadAngle;
-    *(u32 *) renderData &= ~2;
-    MTX_Copy33To43_((const MtxFx33 *) &renderData->mUnk_28, &jointMatrix);
+    renderData->mFlag &= ~2;
+    MTX_Copy33To43_(&renderData->mRot, &jointMatrix);
     s16 sine = data_02080304[1];
     s16 cosine = data_02080304[0];
     MTX_RotX43_(&rotationMatrix, cosine, sine);
@@ -3874,7 +3874,7 @@ void RotateJointByHeadAngle(Unk02021108A *callbackInfo) {
     s32 tableIndex = (headAngle >> 4) * 2;
     MTX_RotZ43_(&rotationMatrix, data_02080304[tableIndex], data_02080304[tableIndex + 1]);
     MTX_Concat43(&jointMatrix, &rotationMatrix, &jointMatrix);
-    CopyMatrix(jointMatrix.mAxes.mElements, renderData->mUnk_28.mAxes.mElements);
+    CopyMatrix(jointMatrix.mAxes.mElements, renderData->mRot.mElements);
 }
 
 void KoopaNew::StartPauseAnimation() {
