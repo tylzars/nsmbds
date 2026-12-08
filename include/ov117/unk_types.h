@@ -12,28 +12,28 @@ struct Unk0218e0c4A {
     u32 mUnk_28 : 4;
 };
 
-class UnkStruct_0218def4;
+class IDokanYajirushi;
 class WBen;
 
-typedef BOOL (UnkStruct_0218def4::*Unk0218def4Fn)(s32);
+typedef BOOL (IDokanYajirushi::*Unk0218def4Fn)(s32);
 typedef BOOL (WBen::*Unk0218e0c4Fn)(s32);
 
-class UnkStruct_0218def4 : public ReactiveObject {
+class IDokanYajirushi : public ReactiveObject {
 public:
-    UnkStruct_0218def4() {}
-    virtual ~UnkStruct_0218def4() {}
+    IDokanYajirushi() {}
+    virtual ~IDokanYajirushi() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
     virtual BOOL AdvanceNormalState();
-    BOOL func_ov117_0218c9b0(s32 a);
+    BOOL AdvanceHandlerFuncIfNotNull(s32 a);
 
-    /* 3f4 */ Unk0218def4Fn mUnk_3f4;
+    /* 3f4 */ Unk0218def4Fn mHandlerFunc;
     /* 3fc */ u8 pad_3fc[8];
-    /* 404 */ u8 mUnk_404;
+    /* 404 */ u8 mDrawBits;
     /* 405 */ u8 pad_405;
-    /* 406 */ u16 mUnk_406;
+    /* 406 */ u16 mAngle;
     /* 408 */ u8 pad_408[4];
 };
 
@@ -65,7 +65,7 @@ public:
     /* 59e */ u8 pad_59e[2];
 };
 
-extern const u8 data_ov117_0218de90[4];
+extern const u8 gDrawBitsByIndex[4];
 extern const u8 gListIndexByKind[8];
 extern const ColliderParams data_ov117_0218de9c;
 extern const ColliderParams data_ov117_0218deb8;

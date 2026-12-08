@@ -128,7 +128,7 @@ public:
     void AdvanceAngleThenCurrentFunc();
     BOOL SetCurrentFunc(Unk021261d4Fn a);
 
-    /* 3f4 */ UnkStruct_0200b39c mEntryTable;
+    /* 3f4 */ EntryTableAnimation mEntryTable;
     /* 40c */ Unk021261d4Fn mCurrentFunc;
     /* 414 */ Unk021261d4Fn mPrevFunc;
     /* 41c */ ColliderParams mColliderParams;

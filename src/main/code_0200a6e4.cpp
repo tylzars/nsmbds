@@ -75,49 +75,49 @@ s32 func_0200aca0(s32 a) {
 
 inline Vector::Vector() {}
 
-UnkStruct_0200abc4::UnkStruct_0200abc4() {}
+TargetPath::TargetPath() {}
 
-UnkStruct_0200abc4::~UnkStruct_0200abc4() {}
+TargetPath::~TargetPath() {}
 
-void UnkStruct_0200abc4::func_0200abc4(Vector *a, s32 b, s32 c, s32 d) {
-    Vector t = ComputeVectorDifference(*a, *(Vec3 *) (b + 4));
+void TargetPath::StartPath(Vector *target, s32 b, s32 c, s32 d) {
+    Vector t = ComputeVectorDifference(*target, *(Vec3 *) (b + 4));
     s32 r;
     s32 v;
 
-    mUnk_28 = 0;
-    mUnk_00.x = a->x;
-    mUnk_00.y = a->y;
-    mUnk_00.z = a->z;
-    mUnk_14 = c;
-    mUnk_18 = 0;
-    mUnk_24 = d;
-    mUnk_10 = FX_Div(mUnk_14 << 3, (mUnk_24 * mUnk_24) << 12) >> 1;
-    r = mUnk_24 << 12;
+    mCallCount = 0;
+    mTargetPos.x = target->x;
+    mTargetPos.y = target->y;
+    mTargetPos.z = target->z;
+    mPeakOffset = c;
+    mLastOffset = 0;
+    mCallLimit = d;
+    mOffsetScale = FX_Div(mPeakOffset << 3, (mCallLimit * mCallLimit) << 12) >> 1;
+    r = mCallLimit << 12;
     v = FX_Div(t.y, r);
     if (v < 0) {
         v = -v;
     }
-    mUnk_20 = v;
+    mSpeedPerCallY = v;
     v = FX_Div(t.x, r);
     if (v < 0) {
         v = -v;
     }
-    mUnk_1c = v;
+    mSpeedPerCallX = v;
 }
 
-BOOL UnkStruct_0200abc4::func_0200ab24(Vector *a) {
-    s32 r;
-    if (mUnk_28 < mUnk_24) {
-        mUnk_28++;
-        r = (s32) (((s64) (mUnk_28 * (mUnk_24 - mUnk_28) << 1 << 11) * mUnk_10 + 0x800) >> 12);
-        func_020434d8(&a->x, mUnk_00.x, mUnk_1c);
-        a->y -= mUnk_18;
-        func_020434d8(&a->y, mUnk_00.y, mUnk_20);
-        a->y += r;
-        mUnk_18 = r;
-        return 0;
+BOOL TargetPath::AdvancePath(Vector *pos) {
+    s32 offset;
+    if (mCallCount < mCallLimit) {
+        mCallCount++;
+        offset = (s32) (((s64) (mCallCount * (mCallLimit - mCallCount) << 1 << 11) * mOffsetScale + 0x800) >> 12);
+        func_020434d8(&pos->x, mTargetPos.x, mSpeedPerCallX);
+        pos->y -= mLastOffset;
+        func_020434d8(&pos->y, mTargetPos.y, mSpeedPerCallY);
+        pos->y += offset;
+        mLastOffset = offset;
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
 void func_0200a9d0(void) {

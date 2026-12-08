@@ -104,13 +104,14 @@ public:
     /* 24 */ s32 mStopped;
 };
 
-class UnkStruct_020bfee8;
-typedef void (UnkStruct_020bfee8::*Unk020bfee8Fn)();
+class AmountSlot;
+typedef void (AmountSlot::*Unk020bfee8Fn)();
 
-class UnkStruct_020bfee8 {
+// AmountSlot: one of gSlots; it moves toward a target point and adds one to or removes one from the amount.
+class AmountSlot {
 public:
-    UnkStruct_020bfee8();
-    ~UnkStruct_020bfee8();
+    AmountSlot();
+    ~AmountSlot();
     void AdvanceAfterTimerToTargetAddAmount();
     void ResetSlot();
     void StartMoveToCorner(PlaneVector *a);
@@ -754,7 +755,7 @@ extern void *data_ov127_020b38d0;
 
 extern void *data_ov127_020b387c;
 
-extern const s32 data_ov128_020fb2cc;
+extern const s32 gRemovalTimerLength;
 
 extern s32 gLatestValueCenteredX;
 
@@ -808,7 +809,7 @@ extern s32 gLastRemoveOneMoreIndex;
 
 extern s16 gStatus;
 
-extern UnkStruct_020bfee8 gSlots[20];
+extern AmountSlot gSlots[20];
 
 extern s32 gGravity;
 

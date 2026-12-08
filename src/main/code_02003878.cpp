@@ -419,7 +419,7 @@ void SubScreenAnimation::AdvanceLeave() {
 }
 
 void SubScreenAnimation::DrawSecondMarker() {
-    mSecondMarkerAnimation.func_0200b39c(mSecondMarkerPosX, mSecondMarkerPosY, 0, 0, 0, NULL, 0, 0, 0);
+    mSecondMarkerAnimation.AddCurrentRowSubOamEntries(mSecondMarkerPosX, mSecondMarkerPosY, 0, 0, 0, NULL, 0, 0, 0);
 }
 
 void SubScreenAnimation::DrawTarget() {
@@ -428,7 +428,7 @@ void SubScreenAnimation::DrawTarget() {
         return;
     }
     PlaneVector l(mTargetScale, mTargetScale);
-    mTargetAnimation.func_0200b39c(mTargetPosX, mTargetPosY, 0, mPaletteOffset, 0, &l, 0, 0, 0);
+    mTargetAnimation.AddCurrentRowSubOamEntries(mTargetPosX, mTargetPosY, 0, mPaletteOffset, 0, &l, 0, 0, 0);
 }
 
 UnkStruct_02026014::~UnkStruct_02026014() {}

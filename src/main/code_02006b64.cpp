@@ -155,7 +155,7 @@ extern u8 data_ov054_02170130[];
 extern u8 data_ov035_02143c18[];
 extern u8 gCeilingTogezoRecord[];
 extern u8 data_ov110_0218a800[];
-extern u8 data_ov117_0218dee0[];
+extern u8 gIDokanYajirushiRecord[];
 extern u8 gWakabaRecord[];
 extern u8 data_ov071_02179880[];
 extern u8 data_ov016_02133a88[];
@@ -545,7 +545,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov035_02143c18,
                             gCeilingTogezoRecord,
                             data_ov110_0218a800,
-                            data_ov117_0218dee0,
+                            gIDokanYajirushiRecord,
                             gWakabaRecord,
                             data_ov071_02179880,
                             data_ov016_02133a88,

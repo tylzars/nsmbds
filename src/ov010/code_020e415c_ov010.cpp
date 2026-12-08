@@ -866,7 +866,7 @@ void Transient::DrawEntryTable() {
     zeroRecord[1] = 0;
     scale.mX = 0x1000;
     scale.mY = 0x1000;
-    mEntryTable.func_0200b3f4(mPos.x, mPos.y + 0x4000, mInitValue, 0, 3, &scale, 0, zeroRecord, 0);
+    mEntryTable.AddCurrentRowMainOamEntries(mPos.x, mPos.y + 0x4000, mInitValue, 0, 3, &scale, 0, zeroRecord, 0);
 }
 
 void Transient::AdvanceEntryTableThenRemove() {

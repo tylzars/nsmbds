@@ -150,21 +150,22 @@ inline s32 func_02043e30_inline(Vector &a) {
     return VEC_Mag(&a);
 }
 
-class UnkStruct_0200abc4 {
+// TargetPath: steps a position to a target in mCallLimit calls and adds a y offset that peaks at the middle call.
+class TargetPath {
 public:
-    UnkStruct_0200abc4();
-    ~UnkStruct_0200abc4();
-    BOOL func_0200ab24(Vector *a);
-    void func_0200abc4(Vector *a, s32 b, s32 c, s32 d);
+    TargetPath();
+    ~TargetPath();
+    BOOL AdvancePath(Vector *a);
+    void StartPath(Vector *a, s32 b, s32 c, s32 d);
 
-    /* 00 */ Vector mUnk_00;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
+    /* 00 */ Vector mTargetPos;
+    /* 10 */ s32 mOffsetScale;
+    /* 14 */ s32 mPeakOffset;
+    /* 18 */ s32 mLastOffset;
+    /* 1c */ s32 mSpeedPerCallX;
+    /* 20 */ s32 mSpeedPerCallY;
+    /* 24 */ s32 mCallLimit;
+    /* 28 */ s32 mCallCount;
 };
 
 void func_0200a3d0(s32 *a, s32 b);

@@ -8,10 +8,10 @@
 class ITestKui;
 typedef s32 (ITestKui::*Unk0218df24Fn)(s32);
 
-class UnkStruct_0218e058 {
+class ITestKuiGroup {
 public:
-    UnkStruct_0218e058();
-    ~UnkStruct_0218e058();
+    ITestKuiGroup();
+    ~ITestKuiGroup();
     BOOL RemoveMember(ITestKui *a);
     BOOL AddMember(ITestKui *a);
     void func_ov120_0218d780();
@@ -75,7 +75,7 @@ struct Unk0218ded4 {
     /* 04 */ Unk0218df24Fn mCurveFunc;
 };
 
-extern UnkStruct_0218e058 gGroups[3];
+extern ITestKuiGroup gGroups[3];
 extern u8 data_ov120_0218e040;
 extern s32 gLastUpdateStamp;
 extern const ColliderParams data_ov120_0218db50;

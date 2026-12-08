@@ -151,23 +151,23 @@ _ZN18UnkStruct_020be0d426AdvanceTimerAndHandlerFuncEv kind:function(arm,size=0x5
 _ZN18UnkStruct_020be0d410StartStateEi kind:function(arm,size=0x288) addr:0x020bde4c
 _ZN18UnkStruct_020be0d4C1Ev kind:function(arm,size=0x1c) addr:0x020be0d4
 _Z26ResetCoordsAndOverrideKindv kind:function(arm,size=0x188) addr:0x020be0f0
-_ZN18UnkStruct_020bfee834AdvanceAfterTimerToTargetAddAmountEv kind:function(arm,size=0xcc) addr:0x020be278
-_ZN18UnkStruct_020bfee817StartMoveToCornerEP11PlaneVector kind:function(arm,size=0xb8) addr:0x020be344
-_ZN18UnkStruct_020bfee833AdvanceToTargetAddAmountAndRemoveEv kind:function(arm,size=0x8c) addr:0x020be3fc
-_ZN18UnkStruct_020bfee816StartAddToAmountEv kind:function(arm,size=0x98) addr:0x020be488
-_ZN18UnkStruct_020bfee819func_ov128_020be520Ev kind:function(arm,size=0x94) addr:0x020be520
-_ZN18UnkStruct_020bfee819func_ov128_020be5b4Ev kind:function(arm,size=0x7c) addr:0x020be5b4
-_ZN18UnkStruct_020bfee822StartRemovalFromCornerEv kind:function(arm,size=0xd8) addr:0x020be630
-_ZN18UnkStruct_020bfee829AdvanceVerticalMoveThenRemoveEv kind:function(arm,size=0x94) addr:0x020be708
-_ZN18UnkStruct_020bfee831AdvanceToTargetThenVerticalMoveEv kind:function(arm,size=0x7c) addr:0x020be79c
-_ZN18UnkStruct_020bfee812StartRemovalEv kind:function(arm,size=0xa8) addr:0x020be818
-_ZN18UnkStruct_020bfee831StartMoveFromCornerRemoveAmountEP11PlaneVector kind:function(arm,size=0xe8) addr:0x020be8c0
-_ZN18UnkStruct_020bfee812ClearPresentEv kind:function(arm,size=0xc) addr:0x020be9a8
-_ZN18UnkStruct_020bfee824AdvanceToTargetAddAmountEv kind:function(arm,size=0x90) addr:0x020be9b4
-_ZN18UnkStruct_020bfee823AdvancePositionToTargetEv kind:function(arm,size=0x2c) addr:0x020bea44
-_ZN18UnkStruct_020bfee813DrawIfPresentEv kind:function(arm,size=0x3c) addr:0x020bea70
-_ZN18UnkStruct_020bfee818AdvanceHandlerFuncEv kind:function(arm,size=0x34) addr:0x020beaac
-_ZN18UnkStruct_020bfee89ResetSlotEv kind:function(arm,size=0x30) addr:0x020beae0
+_ZN10AmountSlot34AdvanceAfterTimerToTargetAddAmountEv kind:function(arm,size=0xcc) addr:0x020be278
+_ZN10AmountSlot17StartMoveToCornerEP11PlaneVector kind:function(arm,size=0xb8) addr:0x020be344
+_ZN10AmountSlot33AdvanceToTargetAddAmountAndRemoveEv kind:function(arm,size=0x8c) addr:0x020be3fc
+_ZN10AmountSlot16StartAddToAmountEv kind:function(arm,size=0x98) addr:0x020be488
+_ZN10AmountSlot19func_ov128_020be520Ev kind:function(arm,size=0x94) addr:0x020be520
+_ZN10AmountSlot19func_ov128_020be5b4Ev kind:function(arm,size=0x7c) addr:0x020be5b4
+_ZN10AmountSlot22StartRemovalFromCornerEv kind:function(arm,size=0xd8) addr:0x020be630
+_ZN10AmountSlot29AdvanceVerticalMoveThenRemoveEv kind:function(arm,size=0x94) addr:0x020be708
+_ZN10AmountSlot31AdvanceToTargetThenVerticalMoveEv kind:function(arm,size=0x7c) addr:0x020be79c
+_ZN10AmountSlot12StartRemovalEv kind:function(arm,size=0xa8) addr:0x020be818
+_ZN10AmountSlot31StartMoveFromCornerRemoveAmountEP11PlaneVector kind:function(arm,size=0xe8) addr:0x020be8c0
+_ZN10AmountSlot12ClearPresentEv kind:function(arm,size=0xc) addr:0x020be9a8
+_ZN10AmountSlot24AdvanceToTargetAddAmountEv kind:function(arm,size=0x90) addr:0x020be9b4
+_ZN10AmountSlot23AdvancePositionToTargetEv kind:function(arm,size=0x2c) addr:0x020bea44
+_ZN10AmountSlot13DrawIfPresentEv kind:function(arm,size=0x3c) addr:0x020bea70
+_ZN10AmountSlot18AdvanceHandlerFuncEv kind:function(arm,size=0x34) addr:0x020beaac
+_ZN10AmountSlot9ResetSlotEv kind:function(arm,size=0x30) addr:0x020beae0
 _Z30AdvanceSetLatestValueAndFinishv kind:function(arm,size=0x80) addr:0x020beb10
 _Z27AdvanceMoveNextGridToCornerv kind:function(arm,size=0x184) addr:0x020beb90
 _Z23AdvanceMoveGridToCornerv kind:function(arm,size=0x164) addr:0x020bed14
@@ -192,8 +192,8 @@ _Z16DrawSignedNumberi kind:function(arm,size=0x8c) addr:0x020bfc54
 _Z26AdvanceSlotsAndHandlerFuncv kind:function(arm,size=0xe8) addr:0x020bfce0
 _Z10ResetSlotsv kind:function(arm,size=0xe4) addr:0x020bfdc8
 __arraydtor$1664 kind:function(arm,size=0x24) addr:0x020bfeac local
-_ZN18UnkStruct_020bfee8D1Ev kind:function(arm,size=0x18) addr:0x020bfed0 weak
-_ZN18UnkStruct_020bfee8C1Ev kind:function(arm,size=0x18) addr:0x020bfee8 weak
+_ZN10AmountSlotD1Ev kind:function(arm,size=0x18) addr:0x020bfed0 weak
+_ZN10AmountSlotC1Ev kind:function(arm,size=0x18) addr:0x020bfee8 weak
 _ZN15RibbonCharacter11GetVelocityEv kind:function(arm,size=0x8) addr:0x020bff00
 _ZN15RibbonCharacter11IsCrossableEv kind:function(arm,size=0xa0) addr:0x020bff08
 _ZN15RibbonCharacter15GetPrevPositionEv kind:function(arm,size=0x8) addr:0x020bffa8
@@ -1243,7 +1243,7 @@ _ZN18UnkStruct_020f796815TryInitOnCreateEv kind:function(arm,size=0x68c) addr:0x
 _Z19func_ov128_020fb27cv kind:function(arm,size=0x2c) addr:0x020fb27c
 gMaxByDigitCount kind:data(word[7]) addr:0x020fb2a8
 data_ov128_020fb2c4 kind:data(byte[5]) addr:0x020fb2c4
-data_ov128_020fb2cc kind:data(any) addr:0x020fb2cc
+gRemovalTimerLength kind:data(any) addr:0x020fb2cc
 gInitialLaunchSpeedY kind:data(any) addr:0x020fb2d0
 gInitialGravity kind:data(any) addr:0x020fb2d4
 gInitialVelocityYLimit kind:data(any) addr:0x020fb2d8

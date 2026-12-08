@@ -106,7 +106,7 @@ public:
     /* 2c */ Vector mVelocity;
     /* 3c */ Vector mScale;
     /* 4c */ Rotation mRotation;
-    /* 58 */ UnkStruct_0200b39c mEntryTable;
+    /* 58 */ EntryTableAnimation mEntryTable;
     /* 70 */ s32 mVelocityYPerCall;
     /* 74 */ s32 mVelocityYLimit;
     /* 78 */ u8 pad_78[8];
@@ -204,7 +204,7 @@ public:
 
     /* 04 */ Unk020e6334Fn mDrawFunc;
     /* 0c */ Unk020e6334Fn mCurrentFunc;
-    /* 14 */ UnkStruct_0200b39c mEntryTable;
+    /* 14 */ EntryTableAnimation mEntryTable;
     /* 2c */ Vector mPos;
     /* 3c */ Vector mVelocity;
     /* 4c */ Vector mVelocityLimit;

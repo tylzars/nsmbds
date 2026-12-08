@@ -134,7 +134,7 @@ s32 OpponentSearchScreen::TryInitOnCreate() {
         mLastFoundId[i] = 0;
     }
     mFoundIndex = 0;
-    mValueExchange.func_02010bb0(2, ReceiveSlotValueCallback, (UnkStruct_020031f0 *) this);
+    mValueExchange.SetupBuffersAndHandler(2, ReceiveSlotValueCallback, (UnkStruct_020031f0 *) this);
     mSentValue = data_02085ad4[0];
     mUnk_21d = data_02088bdc.mUnk_33c.mUnk_08;
     mReceivedBits = 0;
@@ -803,7 +803,7 @@ void OpponentSearchScreen::AdvanceConnectPage() {
             mStep = 4;
         }
         case 4:
-            if (mValueExchange.func_02010b34((s32 *) &mSentValue) != 0) {
+            if (mValueExchange.TrySendValue((s32 *) &mSentValue) != 0) {
                 mStep = 5;
             }
             break;
@@ -954,7 +954,7 @@ u8 *OpponentSearchScreen::FindEntry() {
 }
 
 void OpponentSearchScreen::ReceiveSlotValue(s32 slotIndex) {
-    u8 *deliveredValue = mValueExchange.mUnk_04[slotIndex];
+    u8 *deliveredValue = mValueExchange.mParticipantBuffers[slotIndex];
     if (mSearchKind == 0 && slotIndex != 0) {
         data_02085ad4[slotIndex] = data_02085ad4[0];
     } else {

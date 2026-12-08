@@ -808,7 +808,7 @@ public:
     BOOL AdvanceFlight();
 
     /* 00 */ UnkStruct_020194e0 *mModel;
-    /* 04 */ UnkStruct_0200abc4 mPath;
+    /* 04 */ TargetPath mPath;
     /* 30 */ Vector mViewPos;
     /* 40 */ Vector mScale;
     /* 50 */ s32 mFollowTimer;

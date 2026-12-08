@@ -37,7 +37,7 @@ public:
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0216d030Fn *a);
 
-    /* 4a0 */ UnkStruct_0200abc4 mUnk_4a0;
+    /* 4a0 */ TargetPath mUnk_4a0;
     /* 4cc */ Unk0216d030Fn *mCurrentFuncEntry;
     /* 4d0 */ Vector mUnk_4d0;
     /* 4e0 */ Vector mHomePos;

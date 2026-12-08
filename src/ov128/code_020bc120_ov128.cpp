@@ -37,14 +37,14 @@ s32 gLatestDigitsX = 128;
 s32 gLatestDigitsY = 128;
 s32 gOverrideKind = 47;
 
-void UnkStruct_020bfee8::AdvanceAfterTimerToTargetAddAmount() {
+void AmountSlot::AdvanceAfterTimerToTargetAddAmount() {
     if (func_0204354c(&mTimer, 0, 1) == 0) {
         return;
     }
     ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX);
     ApproachTargetValue(&mPos.mY, mTargetPos.mY, mSpeedPerCall.mY);
-    PlaneVector a = ComputePairDifference(&mTargetPos, &mPos.mX);
-    if (a.mX == 0 && a.mY == 0) {
+    PlaneVector distance = ComputePairDifference(&mTargetPos, &mPos.mX);
+    if (distance.mX == 0 && distance.mY == 0) {
         if (func_0204354c(&mTimer, 0, 1) != 0) {
             func_ov130_021232a8(0x10d);
             AddToTargetAmountIfLive(1);

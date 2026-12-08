@@ -14,20 +14,20 @@
 
 inline Vector::Vector() {}
 
-Process *func_ov117_0218c9f8(void) {
-    return new UnkStruct_0218def4;
+Process *CreateIDokanYajirushi(void) {
+    return new IDokanYajirushi;
 }
 
-BOOL UnkStruct_0218def4::func_ov117_0218c9b0(s32 a) {
-    if (mUnk_3f4 == 0) {
+BOOL IDokanYajirushi::AdvanceHandlerFuncIfNotNull(s32 a) {
+    if (mHandlerFunc == 0) {
         return TRUE;
     }
-    return (this->*mUnk_3f4)(a);
+    return (this->*mHandlerFunc)(a);
 }
 
-s32 UnkStruct_0218def4::TryInitOnCreate() {
-    u8 v1 = (mUnk_08 >> 28) & 3;
-    mUnk_404 = data_ov117_0218de90[v1];
+s32 IDokanYajirushi::TryInitOnCreate() {
+    u8 index = (mUnk_08 >> 28) & 3;
+    mDrawBits = gDrawBitsByIndex[index];
     mEndBoundsSize.mX = 0x100;
     mEndBoundsSize.mY = 0x60;
     mBoundsOffset.mX = 0;
@@ -37,30 +37,30 @@ s32 UnkStruct_0218def4::TryInitOnCreate() {
     return TRUE;
 }
 
-BOOL UnkStruct_0218def4::AdvanceNormalState() {
-    func_ov117_0218c9b0(0);
+BOOL IDokanYajirushi::AdvanceNormalState() {
+    AdvanceHandlerFuncIfNotNull(0);
     RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 
-s32 UnkStruct_0218def4::DrawObject() {
-    PlaneVector v1(0x1000, 0x1000);
-    AddMainOamEntriesScrolled(data_ov054_0216fc30[gListIndexByKind[(mUnk_08 >> 24) & 7]], mPos.x, mPos.y, mUnk_404, 0,
-                              3, &v1, mUnk_406, 0, 0);
+s32 IDokanYajirushi::DrawObject() {
+    PlaneVector scale(0x1000, 0x1000);
+    AddMainOamEntriesScrolled(data_ov054_0216fc30[gListIndexByKind[(mUnk_08 >> 24) & 7]], mPos.x, mPos.y, mDrawBits, 0,
+                              3, &scale, mAngle, 0, 0);
     return TRUE;
 }
 
-BOOL func_ov117_0218c88c(void) {
+BOOL LoadIDokanYajirushiFiles(void) {
     LoadFileTableToObjVramOnce(0x18);
     return TRUE;
 }
 
-void UnkStruct_0218def4::NotifyEndRequested() {}
+void IDokanYajirushi::NotifyEndRequested() {}
 
-s32 UnkStruct_0218def4::Release() {
+s32 IDokanYajirushi::Release() {
     return TRUE;
 }
 
-ProcessKindRecord data_ov117_0218dee0 = {{func_ov117_0218c9f8, 0x7d, 0xb6}, func_ov117_0218c88c};
-const u8 data_ov117_0218de90[4] = {0, 0x10, 0x20, 0x30};
+ProcessKindRecord gIDokanYajirushiRecord = {{CreateIDokanYajirushi, 0x7d, 0xb6}, LoadIDokanYajirushiFiles};
+const u8 gDrawBitsByIndex[4] = {0, 0x10, 0x20, 0x30};
 const u8 gListIndexByKind[8] = {0, 4, 2, 6, 1, 7, 3, 5};

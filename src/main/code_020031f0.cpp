@@ -106,7 +106,7 @@ s32 UnkStruct_020031f0::TryInitOnCreate() {
     gScreenTransitionHolder.mScreenTransition.mLevel[0] = 0x1000;
     gScreenTransitionHolder.mScreenTransition.mLevel[1] = 0x1000;
     data_02085a84 = 2;
-    mUnk_e4.func_02010bb0(2, func_0200379c, this);
+    mUnk_e4.SetupBuffersAndHandler(2, func_0200379c, this);
     mUnk_104 = 0;
     SetFileLoadLevelToTemporaryBuffer();
     return TRUE;
@@ -140,7 +140,7 @@ s32 UnkStruct_020031f0::AdvanceOnExecute() {
             }
             mState = 2;
         case 2:
-            if (mUnk_e4.func_02010b34(&s) != 0) {
+            if (mUnk_e4.TrySendValue(&s) != 0) {
                 mState = 3;
             }
             break;
@@ -196,7 +196,7 @@ void UnkStruct_020031f0::func_02003250(s32 a) {
     u8 *p;
 
     if (a == 0) {
-        p = mUnk_e4.mUnk_04[a];
+        p = mUnk_e4.mParticipantBuffers[a];
         data_02085ad4[0] = p[0];
         data_02085ad4[1] = p[0];
         func_02006444(p[1]);

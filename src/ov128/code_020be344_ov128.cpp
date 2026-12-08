@@ -25,11 +25,11 @@ s32 gPacedCount;
 void (*gHandlerFunc)(void);
 s32 gLastRemoveOneMoreIndex;
 s32 gLastRemoveFrontIndex;
-UnkStruct_020bfee8 gSlots[20];
+AmountSlot gSlots[20];
 
-inline UnkStruct_020bfee8::UnkStruct_020bfee8() {}
+inline AmountSlot::AmountSlot() {}
 
-inline UnkStruct_020bfee8::~UnkStruct_020bfee8() {}
+inline AmountSlot::~AmountSlot() {}
 
 void ResetSlots(void) {
     for (s32 a = 0; a < 20; a++) {
@@ -467,87 +467,87 @@ void AdvanceSetLatestValueAndFinish(void) {
     gHandlerFunc = NULL;
 }
 
-void UnkStruct_020bfee8::ResetSlot() {
+void AmountSlot::ResetSlot() {
     ClearPresent();
     mTimer = 0;
-    mHandlerFunc = &UnkStruct_020bfee8::AdvancePositionToTarget;
+    mHandlerFunc = &AmountSlot::AdvancePositionToTarget;
 }
 
-void UnkStruct_020bfee8::AdvanceHandlerFunc() {
+void AmountSlot::AdvanceHandlerFunc() {
     (this->*mHandlerFunc)();
 }
 
-void UnkStruct_020bfee8::DrawIfPresent() {
+void AmountSlot::DrawIfPresent() {
     if (mPresent == 0) {
         return;
     }
     DrawFixedEntryOnScreen(mPos.mX >> 12, mPos.mY >> 12, -1, -1);
 }
 
-void UnkStruct_020bfee8::AdvancePositionToTarget() {
+void AmountSlot::AdvancePositionToTarget() {
     ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX);
     ApproachTargetValue(&mPos.mY, mTargetPos.mY, mSpeedPerCall.mY);
 }
 
-void UnkStruct_020bfee8::AdvanceToTargetAddAmount() {
+void AmountSlot::AdvanceToTargetAddAmount() {
     ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX);
     ApproachTargetValue(&mPos.mY, mTargetPos.mY, mSpeedPerCall.mY);
-    PlaneVector a = ComputePairDifference(&mTargetPos, &mPos.mX);
-    if (a.mX == 0 && a.mY == 0) {
+    PlaneVector distance = ComputePairDifference(&mTargetPos, &mPos.mX);
+    if (distance.mX == 0 && distance.mY == 0) {
         AddToTargetAmountIfLive(1);
         ClearPresent();
-        mHandlerFunc = &UnkStruct_020bfee8::AdvancePositionToTarget;
+        mHandlerFunc = &AmountSlot::AdvancePositionToTarget;
     }
 }
 
-void UnkStruct_020bfee8::ClearPresent() {
+void AmountSlot::ClearPresent() {
     mPresent = 0;
 }
 
-void UnkStruct_020bfee8::StartMoveFromCornerRemoveAmount(PlaneVector *a) {
+void AmountSlot::StartMoveFromCornerRemoveAmount(PlaneVector *targetPos) {
     mPresent = 1;
     mPos.mX = 49152;
     mPos.mY = 49152;
-    mTargetPos.mX = a->mX;
-    mTargetPos.mY = a->mY;
+    mTargetPos.mX = targetPos->mX;
+    mTargetPos.mY = targetPos->mY;
     {
-        PlaneVector b = ComputePairDifference(&mTargetPos, &mPos.mX);
-        mSpeedPerCall = b.ComputeMultiplied(256);
+        PlaneVector distance = ComputePairDifference(&mTargetPos, &mPos.mX);
+        mSpeedPerCall = distance.ComputeMultiplied(256);
     }
     mSpeedPerCall.mX = mSpeedPerCall.mX < 0 ? -mSpeedPerCall.mX : mSpeedPerCall.mX;
     mSpeedPerCall.mY = mSpeedPerCall.mY < 0 ? -mSpeedPerCall.mY : mSpeedPerCall.mY;
-    if (mHandlerFunc != &UnkStruct_020bfee8::AdvanceToTargetAddAmount) {
+    if (mHandlerFunc != &AmountSlot::AdvanceToTargetAddAmount) {
         RemoveFromTargetAmountIfLive(1);
     }
-    mHandlerFunc = &UnkStruct_020bfee8::AdvancePositionToTarget;
+    mHandlerFunc = &AmountSlot::AdvancePositionToTarget;
 }
 
 s32 gAddInProgress;
 
-void UnkStruct_020bfee8::StartRemoval() {
+void AmountSlot::StartRemoval() {
     mTargetPos.mX = 524288;
     {
-        PlaneVector a = ComputePairDifference(&mTargetPos, &mPos.mX);
-        mSpeedPerCall = a.ComputeMultiplied(192);
+        PlaneVector distance = ComputePairDifference(&mTargetPos, &mPos.mX);
+        mSpeedPerCall = distance.ComputeMultiplied(192);
     }
     mSpeedPerCall.mX = mSpeedPerCall.mX < 0 ? -mSpeedPerCall.mX : mSpeedPerCall.mX;
     mSpeedPerCall.mY = mSpeedPerCall.mY < 0 ? -mSpeedPerCall.mY : mSpeedPerCall.mY;
     mTimer = 20;
     func_ov130_021232a8(270);
-    mHandlerFunc = &UnkStruct_020bfee8::AdvanceToTargetThenVerticalMove;
+    mHandlerFunc = &AmountSlot::AdvanceToTargetThenVerticalMove;
 }
 
-void UnkStruct_020bfee8::AdvanceToTargetThenVerticalMove() {
+void AmountSlot::AdvanceToTargetThenVerticalMove() {
     ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX);
     ApproachTargetValue(&mPos.mY, mTargetPos.mY, mSpeedPerCall.mY);
-    PlaneVector a = ComputePairDifference(&mTargetPos, &mPos.mX);
-    if (a.mX == 0 && a.mY == 0) {
-        mHandlerFunc = &UnkStruct_020bfee8::AdvanceVerticalMoveThenRemove;
+    PlaneVector distance = ComputePairDifference(&mTargetPos, &mPos.mX);
+    if (distance.mX == 0 && distance.mY == 0) {
+        mHandlerFunc = &AmountSlot::AdvanceVerticalMoveThenRemove;
     }
 }
 
-void UnkStruct_020bfee8::AdvanceVerticalMoveThenRemove() {
-    s32 a = data_ov128_020fb2cc;
+void AmountSlot::AdvanceVerticalMoveThenRemove() {
+    s32 a = gRemovalTimerLength;
     s32 b = (-((mTimer - (a >> 1)) << 12)) / a - 1536;
     mPos.mY += (s32) (((s64) b * 0x4000 + 0x800) >> 12);
     if (func_0204354c(&mTimer, 0, 1) != 0) {
@@ -556,7 +556,7 @@ void UnkStruct_020bfee8::AdvanceVerticalMoveThenRemove() {
     }
 }
 
-void UnkStruct_020bfee8::StartRemovalFromCorner() {
+void AmountSlot::StartRemovalFromCorner() {
     RemoveFromTargetAmountIfLive(1);
     mPresent = 1;
     mPos.mX = 49152;
@@ -564,27 +564,27 @@ void UnkStruct_020bfee8::StartRemovalFromCorner() {
     mTargetPos.mX = 524288;
     mTargetPos.mY = (-GetScreenGap() - 16) << 12;
     {
-        PlaneVector a = ComputePairDifference(&mTargetPos, &mPos.mX);
-        mSpeedPerCall = a.ComputeMultiplied(192);
+        PlaneVector distance = ComputePairDifference(&mTargetPos, &mPos.mX);
+        mSpeedPerCall = distance.ComputeMultiplied(192);
     }
     mSpeedPerCall.mX = mSpeedPerCall.mX < 0 ? -mSpeedPerCall.mX : mSpeedPerCall.mX;
     mSpeedPerCall.mY = mSpeedPerCall.mY < 0 ? -mSpeedPerCall.mY : mSpeedPerCall.mY;
     mTimer = 20;
     func_ov130_021232a8(270);
-    mHandlerFunc = &UnkStruct_020bfee8::func_ov128_020be5b4;
+    mHandlerFunc = &AmountSlot::func_ov128_020be5b4;
 }
 
-void UnkStruct_020bfee8::func_ov128_020be5b4() {
+void AmountSlot::func_ov128_020be5b4() {
     ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX);
     ApproachTargetValue(&mPos.mY, mTargetPos.mY, mSpeedPerCall.mY);
     PlaneVector a = ComputePairDifference(&mTargetPos, &mPos.mX);
     if (a.mX == 0 && a.mY == 0) {
-        mHandlerFunc = &UnkStruct_020bfee8::func_ov128_020be520;
+        mHandlerFunc = &AmountSlot::func_ov128_020be520;
     }
 }
 
-void UnkStruct_020bfee8::func_ov128_020be520() {
-    s32 a = data_ov128_020fb2cc;
+void AmountSlot::func_ov128_020be520() {
+    s32 a = gRemovalTimerLength;
     s32 b = (-((mTimer - (a >> 1)) << 12)) / a - 1536;
     mPos.mY += (s32) (((s64) b * 0x4000 + 0x800) >> 12);
     if (func_0204354c(&mTimer, 0, 1) != 0) {
@@ -593,41 +593,41 @@ void UnkStruct_020bfee8::func_ov128_020be520() {
     }
 }
 
-void UnkStruct_020bfee8::StartAddToAmount() {
+void AmountSlot::StartAddToAmount() {
     mTargetPos.mX = 49152;
     mTargetPos.mY = 49152;
     {
-        PlaneVector a = ComputePairDifference(&mTargetPos, &mPos.mX);
-        mSpeedPerCall = a.ComputeMultiplied(192);
+        PlaneVector distance = ComputePairDifference(&mTargetPos, &mPos.mX);
+        mSpeedPerCall = distance.ComputeMultiplied(192);
     }
     mSpeedPerCall.mX = mSpeedPerCall.mX < 0 ? -mSpeedPerCall.mX : mSpeedPerCall.mX;
     mSpeedPerCall.mY = mSpeedPerCall.mY < 0 ? -mSpeedPerCall.mY : mSpeedPerCall.mY;
-    mHandlerFunc = &UnkStruct_020bfee8::AdvanceToTargetAddAmountAndRemove;
+    mHandlerFunc = &AmountSlot::AdvanceToTargetAddAmountAndRemove;
 }
 
-void UnkStruct_020bfee8::AdvanceToTargetAddAmountAndRemove() {
+void AmountSlot::AdvanceToTargetAddAmountAndRemove() {
     ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX);
     ApproachTargetValue(&mPos.mY, mTargetPos.mY, mSpeedPerCall.mY);
-    PlaneVector a = ComputePairDifference(&mTargetPos, &mPos.mX);
-    if (a.mX == 0 && a.mY == 0) {
+    PlaneVector distance = ComputePairDifference(&mTargetPos, &mPos.mX);
+    if (distance.mX == 0 && distance.mY == 0) {
         ApproachTargetValue(&gUsedSlotCount, 0, 1);
         AddToTargetAmountIfLive(1);
         ResetSlot();
     }
 }
 
-void UnkStruct_020bfee8::StartMoveToCorner(PlaneVector *a) {
-    mPos.mX = a->mX;
-    mPos.mY = a->mY;
+void AmountSlot::StartMoveToCorner(PlaneVector *startPos) {
+    mPos.mX = startPos->mX;
+    mPos.mY = startPos->mY;
     mTimer = 0;
     mPresent = 1;
     mTargetPos.mX = 49152;
     mTargetPos.mY = 49152;
     {
-        PlaneVector b = ComputePairDifference(&mTargetPos, &mPos.mX);
-        mSpeedPerCall = b.ComputeMultiplied(256);
+        PlaneVector distance = ComputePairDifference(&mTargetPos, &mPos.mX);
+        mSpeedPerCall = distance.ComputeMultiplied(256);
     }
     mSpeedPerCall.mX = mSpeedPerCall.mX < 0 ? -mSpeedPerCall.mX : mSpeedPerCall.mX;
     mSpeedPerCall.mY = mSpeedPerCall.mY < 0 ? -mSpeedPerCall.mY : mSpeedPerCall.mY;
-    mHandlerFunc = &UnkStruct_020bfee8::AdvanceAfterTimerToTargetAddAmount;
+    mHandlerFunc = &AmountSlot::AdvanceAfterTimerToTargetAddAmount;
 }

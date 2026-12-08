@@ -191,10 +191,11 @@ struct EntryTable {
     /* 04 */ s32 mTableCount;
 };
 
-class UnkStruct_0200b39c {
+// EntryTableAnimation: steps the rows of an EntryTable by frame count and adds the current row's entries to OAM.
+class EntryTableAnimation {
 public:
-    void func_0200b39c(s32 a, s32 b, s32 c, u8 d, u8 e, PlaneVector *f, u16 g, void *h, u8 i);
-    void func_0200b3f4(s32 a, s32 b, u8 c, u8 d, u8 e, PlaneVector *f, u16 g, void *h, u8 i);
+    void AddCurrentRowSubOamEntries(s32 a, s32 b, s32 c, u8 d, u8 e, PlaneVector *f, u16 g, void *h, u8 i);
+    void AddCurrentRowMainOamEntries(s32 a, s32 b, u8 c, u8 d, u8 e, PlaneVector *f, u16 g, void *h, u8 i);
     s32 AdvanceEntryTable();
     void SetupEntryTable(void *a, s32 b, u8 c, s32 d, u16 e);
 
@@ -207,17 +208,18 @@ public:
     /* 0x14 */ u8 mFlags;
 };
 
-class UnkStruct_02010b34 {
+// ValueExchange: registers four buffers with a callback in the receive table and pushes a value on the send queue.
+class ValueExchange {
 public:
-    UnkStruct_02010b34();
-    virtual ~UnkStruct_02010b34();
-    BOOL func_02010b34(s32 *a);
-    void func_02010bb0(u8 a, void (*b)(s32, UnkStruct_020031f0 *), UnkStruct_020031f0 *c);
+    ValueExchange();
+    virtual ~ValueExchange();
+    BOOL TrySendValue(s32 *a);
+    void SetupBuffersAndHandler(u8 a, void (*b)(s32, UnkStruct_020031f0 *), UnkStruct_020031f0 *c);
 
-    /* 0x04 */ u8 *mUnk_04[4];
-    /* 0x14 */ u8 mUnk_14;
-    /* 0x15 */ u8 mUnk_15;
-    /* 0x16 */ u8 mUnk_16;
+    /* 0x04 */ u8 *mParticipantBuffers[4];
+    /* 0x14 */ u8 mHandlerIndex;
+    /* 0x15 */ u8 mMessageSize;
+    /* 0x16 */ u8 mIsRegistered;
     /* 0x17 */ u8 pad_17;
 };
 
@@ -242,8 +244,8 @@ public:
 
     /* 0x00 */ void (SubScreenAnimation::*mHandlerFunc)();
     /* 0x08 */ void (SubScreenAnimation::*mDrawFunc)();
-    /* 0x10 */ UnkStruct_0200b39c mTargetAnimation;
-    /* 0x28 */ UnkStruct_0200b39c mSecondMarkerAnimation;
+    /* 0x10 */ EntryTableAnimation mTargetAnimation;
+    /* 0x28 */ EntryTableAnimation mSecondMarkerAnimation;
     /* 0x40 */ s16 mTargetPosX;
     /* 0x42 */ s16 mTargetPosY;
     /* 0x44 */ s16 mMarkerStartPosX;
@@ -305,7 +307,7 @@ public:
     void SetupMainAndSubScreens();
 
     /* 0x64 */ SubScreenAnimation mUnk_64;
-    /* 0xe4 */ UnkStruct_02010b34 mUnk_e4;
+    /* 0xe4 */ ValueExchange mUnk_e4;
     /* 0xfc */ s32 mState;
     /* 0x100 */ s32 mUnk_100;
     /* 0x104 */ u8 mUnk_104;

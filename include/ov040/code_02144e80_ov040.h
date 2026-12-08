@@ -36,7 +36,7 @@ public:
     /* 4a8 */ Vector mUnk_4a8;
     /* 4b8 */ Vector mUnk_4b8;
     /* 4c8 */ Vector mUnk_4c8;
-    /* 4d8 */ UnkStruct_0200abc4 mUnk_4d8;
+    /* 4d8 */ TargetPath mUnk_4d8;
     /* 504 */ s32 mUnk_504;
     /* 508 */ u8 pad_508[4];
     /* 50c */ s32 mUnk_50c;

@@ -202,7 +202,7 @@ NNSG3dResFileHeader *gRibbonTrnedAnimation;
 static inline Unk020c2008Fn func_ov128_020fe698_inline() {
     return &RibbonCharacter::AdvanceApproachRowHeight;
 }
-const s32 data_ov128_020fb2cc = 0x14;
+const s32 gRemovalTimerLength = 0x14;
 static inline void func_ov128_020c18f4_inline(RibbonCharacter *p) {
     p->mGravity = 0;
     p->mPos.y = gHeightByRow[p->mRow];

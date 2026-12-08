@@ -446,17 +446,17 @@ ReservedFourBytes::~ReservedFourBytes() {
     ClearReservedBytes((u32) mUnk_04, 15);
 }
 
-UnkStruct_02010b34::UnkStruct_02010b34() {
-    mUnk_16 = 0;
+ValueExchange::ValueExchange() {
+    mIsRegistered = 0;
 }
 
-UnkStruct_02010b34::~UnkStruct_02010b34() {
+ValueExchange::~ValueExchange() {
     s32 i;
 
-    if (mUnk_16 != 0) {
+    if (mIsRegistered != 0) {
         for (i = 0; i < 4; i++) {
-            func_02010e40(mUnk_14);
-            func_0204c0ac(mUnk_04[i]);
+            func_02010e40(mHandlerIndex);
+            func_0204c0ac(mParticipantBuffers[i]);
         }
     }
 }

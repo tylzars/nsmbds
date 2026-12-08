@@ -2088,7 +2088,8 @@ void KoopaJr::RefreshNodePositionsAfterDraw() {
         PlaneVector v3;
         v3.mX = 0x1000;
         v3.mY = 0x1000;
-        mThrowEntryTable.func_0200b3f4(mThrowNodePos.x, mThrowNodePos.y, mFacing, 0, 3, &v3, mRotation.mAngleX, v4, 0);
+        mThrowEntryTable.AddCurrentRowMainOamEntries(mThrowNodePos.x, mThrowNodePos.y, mFacing, 0, 3, &v3,
+                                                     mRotation.mAngleX, v4, 0);
     }
     mThrowNodePos.x = v1.x;
     mThrowNodePos.y = v1.y;

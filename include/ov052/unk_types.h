@@ -247,7 +247,7 @@ public:
     /* 180 */ u8 mHasLastFoundId;
     /* 181 */ u8 pad_181[0x3];
     /* 184 */ SubScreenAnimation mSubScreen;
-    /* 204 */ UnkStruct_02010b34 mValueExchange;
+    /* 204 */ ValueExchange mValueExchange;
     /* 21c */ u8 mSentValue;
     /* 21d */ u8 mUnk_21d;
     /* 21e */ u8 pad_21e[0x2];

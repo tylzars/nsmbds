@@ -89,7 +89,7 @@ public:
     void RefreshAimRotation();
     BOOL TryFinishRotation(s32 a);
 
-    /* 4bc */ UnkStruct_0200b39c mThrowEntryTable;
+    /* 4bc */ EntryTableAnimation mThrowEntryTable;
     /* 4d4 */ s32 mColliderOffsetX;
     /* 4d8 */ s32 mColliderOffsetY;
     /* 4dc */ s32 mColliderHalfWidth;

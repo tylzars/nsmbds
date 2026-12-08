@@ -118,7 +118,7 @@ BOOL KoopaKey::func_ov040_02145dec() {
             mUnk_4c8.y = mUnk_4c8.y - 0x10000;
             mUnk_4c8.x = mUnk_4c8.x - 0x8000;
         }
-        mUnk_4d8.func_0200abc4(&mUnk_4c8, (s32) &mPos, 0x50000, 0x28);
+        mUnk_4d8.StartPath(&mUnk_4c8, (s32) &mPos, 0x50000, 0x28);
         mUnk_4c8.x = mUnk_4c8.x + 0x10000;
         mUnk_520 = 0;
         mUnk_524 = 0;
@@ -128,7 +128,7 @@ BOOL KoopaKey::func_ov040_02145dec() {
         StartSoundId(0x1b5, &mPos);
     } else if (v1 != -1) {
         if (v1 == 1) {
-            if (mUnk_4d8.func_0200ab24(&mPos) != 0) {
+            if (mUnk_4d8.AdvancePath(&mPos) != 0) {
                 mVelocity.x = 0;
                 mMoveSpeed = 0;
                 mCollider.AddToColliderList();

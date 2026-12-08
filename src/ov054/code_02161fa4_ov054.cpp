@@ -75,10 +75,10 @@ BOOL CheckpointFlagFlight::AdvanceFlight() {
         target.x = func_ov000_020be490() << 12;
         target.y = -(gViewHeight[0] + 0x20000);
         target.z = 0x200000;
-        mPath.func_0200abc4(&target, (s32) &mViewPos, 0x60000, 0x40);
+        mPath.StartPath(&target, (s32) &mViewPos, 0x60000, 0x40);
         return 0;
     }
-    if (mPath.func_0200ab24(&mViewPos) != 0) {
+    if (mPath.AdvancePath(&mViewPos) != 0) {
         return 1;
     }
     return 0;

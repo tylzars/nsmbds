@@ -137,7 +137,7 @@ void WriteDecimalDigitTiles(OamSourceEntry *entries, OamSourceEntry **digitEntri
     } while (i >= 0);
 }
 
-void UnkStruct_0200b39c::SetupEntryTable(void *tables, s32 choice, u8 flags, s32 rate, u16 startIndex) {
+void EntryTableAnimation::SetupEntryTable(void *tables, s32 choice, u8 flags, s32 rate, u16 startIndex) {
     EntryTable *p;
 
     p = (EntryTable *) tables + choice;
@@ -157,7 +157,7 @@ void UnkStruct_0200b39c::SetupEntryTable(void *tables, s32 choice, u8 flags, s32
     mEntryRemaining = mTable->mFrameCount << 12;
 }
 
-s32 UnkStruct_0200b39c::AdvanceEntryTable() {
+s32 EntryTableAnimation::AdvanceEntryTable() {
     s32 r;
 
     r = 0;
@@ -189,10 +189,14 @@ s32 UnkStruct_0200b39c::AdvanceEntryTable() {
     return r;
 }
 
-void UnkStruct_0200b39c::func_0200b3f4(s32 a, s32 b, u8 c, u8 d, u8 e, PlaneVector *f, u16 g, void *h, u8 i) {
-    AddMainOamEntriesScrolled(mTable[mTableIndex].mEntries, a, b, c, d, e, f, g, (RotationCenter *) h, i);
+void EntryTableAnimation::AddCurrentRowMainOamEntries(s32 a, s32 b, u8 c, u8 d, u8 e, PlaneVector *scale, u16 angle,
+                                                      void *rotationCenter, u8 i) {
+    AddMainOamEntriesScrolled(mTable[mTableIndex].mEntries, a, b, c, d, e, scale, angle,
+                              (RotationCenter *) rotationCenter, i);
 }
 
-void UnkStruct_0200b39c::func_0200b39c(s32 a, s32 b, s32 c, u8 d, u8 e, PlaneVector *f, u16 g, void *h, u8 i) {
-    AddSubOamEntriesWithScale(mTable[mTableIndex].mEntries, a, b, c, d, e, (s32 *) f, g, (RotationCenter *) h, i);
+void EntryTableAnimation::AddCurrentRowSubOamEntries(s32 a, s32 b, s32 c, u8 d, u8 e, PlaneVector *scale, u16 angle,
+                                                     void *rotationCenter, u8 i) {
+    AddSubOamEntriesWithScale(mTable[mTableIndex].mEntries, a, b, c, d, e, (s32 *) scale, angle,
+                              (RotationCenter *) rotationCenter, i);
 }

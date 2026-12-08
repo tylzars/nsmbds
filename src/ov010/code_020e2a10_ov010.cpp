@@ -79,9 +79,9 @@ void ProjectilePool::DrawProjectiles() {
         if (projectile->mPresent != 0) {
             scale.mX = projectile->mScale.x;
             scale.mY = projectile->mScale.y;
-            projectile->mEntryTable.func_0200b3f4(projectile->mPos.x, projectile->mPos.y + 0x4000,
-                                                  (u8) (projectile->mTileDrawBits | (projectile->mDirection ^ 1)), 0, 3,
-                                                  &scale, 0, zeroRecord, 0);
+            projectile->mEntryTable.AddCurrentRowMainOamEntries(
+                projectile->mPos.x, projectile->mPos.y + 0x4000,
+                (u8) (projectile->mTileDrawBits | (projectile->mDirection ^ 1)), 0, 3, &scale, 0, zeroRecord, 0);
         }
         projectile++;
     }

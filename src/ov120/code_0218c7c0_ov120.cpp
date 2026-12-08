@@ -79,16 +79,16 @@ Process *func_ov120_0218d88c(void) {
     return new ITestKui;
 }
 
-UnkStruct_0218e058::UnkStruct_0218e058() {
+ITestKuiGroup::ITestKuiGroup() {
     mMemberCount = 0;
     mStartStamp = 0;
     mUnk_00 = 0;
     for (s32 v1 = 0; v1 < 12; v1++) {
-        mMembers[v1] = 0;
+        mMembers[v1] = NULL;
     }
 }
 
-UnkStruct_0218e058::~UnkStruct_0218e058() {}
+ITestKuiGroup::~ITestKuiGroup() {}
 
 void func_ov120_0218d848(void) {
     data_ov120_0218e040 = 0;
@@ -102,17 +102,17 @@ BOOL func_ov120_0218d818(void) {
     return data_ov120_0218e040 == 0;
 }
 
-void UnkStruct_0218e058::AdvanceMembers() {
+void ITestKuiGroup::AdvanceMembers() {
     for (s32 v1 = 0; v1 < 12; v1++) {
-        if (mMembers[v1] != 0) {
+        if (mMembers[v1] != NULL) {
             mMembers[v1]->AdvanceMotion();
         }
     }
 }
 
-void UnkStruct_0218e058::func_ov120_0218d780() {
+void ITestKuiGroup::func_ov120_0218d780() {
     for (s32 v1 = 0; v1 < 12; v1++) {
-        if (mMembers[v1] != 0) {
+        if (mMembers[v1] != NULL) {
             if (mMembers[v1]->func_ov120_0218d5e0() != 0) {
                 mStartStamp = data_02088bd8;
                 mUnk_00 = 1;
@@ -122,7 +122,7 @@ void UnkStruct_0218e058::func_ov120_0218d780() {
     }
 }
 
-BOOL UnkStruct_0218e058::AddMember(ITestKui *member) {
+BOOL ITestKuiGroup::AddMember(ITestKui *member) {
     if (mMemberCount >= 12) {
         return FALSE;
     }
@@ -130,7 +130,7 @@ BOOL UnkStruct_0218e058::AddMember(ITestKui *member) {
         mStartStamp = data_02088bd8;
     }
     for (s32 slot = 0; slot < 12; slot++) {
-        if (mMembers[slot] == 0) {
+        if (mMembers[slot] == NULL) {
             mMembers[slot] = member;
             mMemberCount = mMemberCount + 1;
             return TRUE;
@@ -139,10 +139,10 @@ BOOL UnkStruct_0218e058::AddMember(ITestKui *member) {
     return FALSE;
 }
 
-BOOL UnkStruct_0218e058::RemoveMember(ITestKui *member) {
+BOOL ITestKuiGroup::RemoveMember(ITestKui *member) {
     for (s32 slot = 0; slot < 12; slot++) {
         if (mMembers[slot] == member) {
-            mMembers[slot] = 0;
+            mMembers[slot] = NULL;
             mMemberCount = mMemberCount - 1;
             if (mMemberCount == 0) {
                 mUnk_00 = 0;
@@ -156,7 +156,7 @@ BOOL UnkStruct_0218e058::RemoveMember(ITestKui *member) {
 BOOL AdvanceGroups(s32 a) {
     func_ov120_0218d848();
     for (s32 groupIndex = 0; groupIndex < 3; groupIndex++) {
-        UnkStruct_0218e058 *group = &gGroups[groupIndex];
+        ITestKuiGroup *group = &gGroups[groupIndex];
         if (group->mMemberCount != 0) {
             BOOL v3 = group->mUnk_00 == 0;
             if (v3) {
@@ -183,7 +183,7 @@ BOOL ITestKui::func_ov120_0218d5e0() {
 void ITestKui::AdvanceMotion() {
     u32 cycleFrame;
     if (((mUnk_08 >> 24) & 3) == 0) {
-        UnkStruct_0218e058 *v2 = &gGroups[mGroupIndex];
+        ITestKuiGroup *v2 = &gGroups[mGroupIndex];
         cycleFrame = (mCycleOffset + data_02088bd8 - v2->mStartStamp) %
                      (mUnk_610 + mDelayFrameCount + mUnk_618 + mHoldFrameCount);
     } else {
@@ -541,5 +541,5 @@ BOOL ITestKui::TryClaimContactFromPlayer(Collider *a, Collider *b) {
 }
 
 ProcessKindRecord data_ov120_0218dea4 = {{func_ov120_0218da84, 0xd9, 0x109}, LoadITestKuiNsbmd};
-UnkStruct_0218e058 gGroups[3];
+ITestKuiGroup gGroups[3];
 ProcessKindRecord data_ov120_0218dec8 = {{func_ov120_0218dad8, 0xd8, 0x108}, LoadITestKuiNsbmd};

@@ -109,31 +109,32 @@ static inline BOOL func_02010a14_inline(s32 v) {
     return v == 2;
 }
 
-void UnkStruct_02010b34::func_02010bb0(u8 a, void (*b)(s32, UnkStruct_020031f0 *), UnkStruct_020031f0 *c) {
+void ValueExchange::SetupBuffersAndHandler(u8 bufferSize, void (*receiveFunc)(s32, UnkStruct_020031f0 *),
+                                           UnkStruct_020031f0 *userData) {
     s32 i;
 
-    if (mUnk_16 != 0) {
+    if (mIsRegistered != 0) {
         return;
     }
     for (i = 0; i < 4; i++) {
-        mUnk_04[i] = (u8 *) func_0204c0c4(a);
+        mParticipantBuffers[i] = (u8 *) func_0204c0c4(bufferSize);
     }
-    mUnk_14 = func_02010e60(mUnk_04, a, (void (*)(u32, u32)) b, (u32) c);
-    mUnk_15 = a;
-    mUnk_16 = 1;
+    mHandlerIndex = func_02010e60(mParticipantBuffers, bufferSize, (void (*)(u32, u32)) receiveFunc, (u32) userData);
+    mMessageSize = bufferSize;
+    mIsRegistered = 1;
 }
 
-BOOL UnkStruct_02010b34::func_02010b34(s32 *a) {
+BOOL ValueExchange::TrySendValue(s32 *valuePtr) {
     u8 g;
     BOOL y;
-    if (mUnk_16 == 0) {
-        return 0;
+    if (mIsRegistered == 0) {
+        return FALSE;
     }
     y = (g = data_020887fc) != 0 && g != 9 && g != 8;
     if (y) {
-        return func_02010df8(mUnk_14, mUnk_15, (u8 *) a);
+        return func_02010df8(mHandlerIndex, mMessageSize, (u8 *) valuePtr);
     }
-    return 0;
+    return FALSE;
 }
 
 u32 func_02010af0(void) {
