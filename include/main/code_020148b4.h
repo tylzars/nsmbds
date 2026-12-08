@@ -153,24 +153,24 @@ public:
     void ClearArgumentTexts(s32 a);
 };
 
-class UnkStruct_02017254 {
+class TextSystem {
 public:
-    UnkStruct_02017254() {}
-    ~UnkStruct_02017254();
+    TextSystem() {}
+    ~TextSystem();
 
-    /* 00 */ Unk02057268 mUnk_00[2];
-    /* 18 */ EntryParser mUnk_18;
-    /* 70 */ TextRenderer mUnk_70;
+    /* 00 */ Unk02057268 mFonts[2];
+    /* 18 */ EntryParser mEntryParser;
+    /* 70 */ TextRenderer mTextRenderer;
 };
 
-extern UnkStruct_02017254 data_02089524;
+extern TextSystem gTextSystem;
 extern Unk020148b4C gOptionTileRecords[2];
 extern Unk020148b4C gLineTileRecords[8];
 
 void WriteMainOamSourceEntries(const Unk020148b4C *a, s32 b, OamSourceEntry *c, u32 d, u16 e, u16 f);
 void FlushTextCanvases(void);
 void RenderTextCanvases(void);
-void func_02014a58(void);
+void LoadFontsAndResetTextSources(void);
 TextRenderer *GetTextRenderer(void);
 EntryParser *GetEntryParser(void);
 Unk02057268 *GetSecondFont(void);

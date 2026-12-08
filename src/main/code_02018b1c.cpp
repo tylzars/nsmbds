@@ -28,8 +28,8 @@ NNSG3dResMdl *FindModelAndTexture(NNSG3dResFileHeader *a, u32 b, NNSG3dResTex **
     NNSG3dResMdlSet *s;
     NNSG3dResDictEntryHeader *e;
     NNSG3dResMdl *m;
-    if (a == 0) {
-        return 0;
+    if (a == NULL) {
+        return NULL;
     }
     s = NNS_G3dGetMdlSet(a);
     e = OFFSET_PTR(NNSG3dResDictEntryHeader, &s->mDict, s->mDict.mOfsEntry);
@@ -48,13 +48,13 @@ BOOL TryReadTextureImageParam(NNSG3dResTex *a, u32 b, u32 *c) {
     NNSG3dResDictEntryHeader *e = OFFSET_PTR(NNSG3dResDictEntryHeader, &a->mDict, a->mDict.mOfsEntry);
     u32 *p = (u32 *) (e->mData + e->mSizeUnit * b);
     u32 v;
-    if (p != 0) {
+    if (p != NULL) {
         v = *p;
         *c = v +
              (((v & 0x1c000000) != 0x14000000) ? (a->mTexInfo.mVramKey & 0xffff) : (a->mTex4x4Info.mVramKey & 0xffff));
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL TryReadTexturePaletteBase(NNSG3dResTex *a, u32 b, u32 *c) {
@@ -63,7 +63,7 @@ BOOL TryReadTexturePaletteBase(NNSG3dResTex *a, u32 b, u32 *c) {
     u16 *p = (u16 *) (e->mData + e->mSizeUnit * b);
     u32 x;
     u32 k;
-    if (p != 0) {
+    if (p != NULL) {
         x = p[0];
         k = a->mPlttInfo.mVramKey & 0xffff;
         if ((p[1] & 1) == 0) {
@@ -71,9 +71,9 @@ BOOL TryReadTexturePaletteBase(NNSG3dResTex *a, u32 b, u32 *c) {
             x = (x << 15) >> 16;
         }
         *c = x + k;
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 ModelRender::ModelRender() {
@@ -110,7 +110,7 @@ void ModelRender::DrawWithScale(Vec3 *a) {
     MI_Copy36B(&mDrawMatrix, &data_027e0184);
     NNS_G3dGlb.mFlag &= ~0xa4;
     NNS_G3dGlbSetBaseTrans(&mDrawMatrix.mRows[3]);
-    if (a != 0) {
+    if (a != NULL) {
         NNS_G3dGlbSetBaseScale(a);
     }
     FlushGlobalState();
@@ -121,7 +121,7 @@ void ModelRender::DrawWithMatrixAndScale(MtxFx43 *a, Vec3 *b) {
     MI_Copy36B(a, &data_027e0184);
     NNS_G3dGlb.mFlag &= ~0xa4;
     NNS_G3dGlbSetBaseTrans(&a->mRows[3]);
-    if (b != 0) {
+    if (b != NULL) {
         NNS_G3dGlbSetBaseScale(b);
     }
     FlushGlobalState();
@@ -164,13 +164,13 @@ BOOL TryGetNodeMatrixFromDict(NNSG3dResDict *a, s32 b, MtxFx43 *c) {
         (*(u16 *) OFFSET_PTR(u8, a, OFFSET_PTR(NNSG3dResDictEntryHeader, e, e->mSizeUnit * b)->mUnk_04) & 0xf800) >> 11;
     s32 w;
     if (v == 31) {
-        return 0;
+        return FALSE;
     }
     w = v;
     NNS_G3dGeBufferOP_N(0x14, &w, 1);
     NNS_G3dGetCurrentMtx(c, 0);
     MTX_Concat43(c, NNS_G3dGlbGetInvV(), c);
-    return 1;
+    return TRUE;
 }
 
 BOOL ModelRender::TryGetNodeMatrix(s32 a, MtxFx43 *b) {
@@ -508,11 +508,11 @@ UnkStruct_02018b68::UnkStruct_02018b68() {}
 UnkStruct_02018b68::~UnkStruct_02018b68() {}
 
 BOOL UnkStruct_02018b68::LocateTexture(NNSG3dResFileHeader *a) {
-    if (a == 0) {
-        return 0;
+    if (a == NULL) {
+        return FALSE;
     }
     mUnk_04 = NNS_G3dGetTex(a);
-    return mUnk_04 != 0;
+    return mUnk_04 != NULL;
 }
 
 BOOL UnkStruct_02018b68::TryReadImageParam(u32 *a, u32 b) {

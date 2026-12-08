@@ -151,7 +151,7 @@ s32 UpdateMessageScreen(void) {
     return 1;
 }
 
-UnkStruct_02017254::~UnkStruct_02017254() {}
+TextSystem::~TextSystem() {}
 
 void ReadPtrStack::PopAll() {
     while (!IsEmpty()) {
@@ -197,11 +197,11 @@ u32 GetMessageFileId(u32 a) {
     return gMessageFileIds[a];
 }
 
-void func_02017184(Unk02057268 *a, u32 b) {
-    func_02017164(a, b);
+void LoadFontWrapper(Unk02057268 *a, u32 b) {
+    LoadFont(a, b);
 }
 
-void func_02017164(Unk02057268 *a, u32 b) {
+void LoadFont(Unk02057268 *a, u32 b) {
     NNS_G2dFontInitUTF16(a, LoadFileToHeapAndStoreCache(b));
 }
 
@@ -1299,33 +1299,33 @@ void TextRenderer::SetColorIndex(Unk02016b34 *a) {
 }
 
 Unk02057268 *GetFirstFont(void) {
-    return &data_02089524.mUnk_00[0];
+    return &gTextSystem.mFonts[0];
 }
 
 Unk02057268 *GetSecondFont(void) {
-    return &data_02089524.mUnk_00[1];
+    return &gTextSystem.mFonts[1];
 }
 
 EntryParser *GetEntryParser(void) {
-    return &data_02089524.mUnk_18;
+    return &gTextSystem.mEntryParser;
 }
 
 TextRenderer *GetTextRenderer(void) {
-    return &data_02089524.mUnk_70;
+    return &gTextSystem.mTextRenderer;
 }
 
-void func_02014a58(void) {
-    func_02017184(&data_02089524.mUnk_00[0], 0xca03);
-    func_02017184(&data_02089524.mUnk_00[1], 0xca04);
-    data_02089524.mUnk_70.ResetTextSources();
+void LoadFontsAndResetTextSources(void) {
+    LoadFontWrapper(&gTextSystem.mFonts[0], 0xca03);
+    LoadFontWrapper(&gTextSystem.mFonts[1], 0xca04);
+    gTextSystem.mTextRenderer.ResetTextSources();
 }
 
 void RenderTextCanvases(void) {
-    data_02089524.mUnk_70.RenderBusyCanvases();
+    gTextSystem.mTextRenderer.RenderBusyCanvases();
 }
 
 void FlushTextCanvases(void) {
-    data_02089524.mUnk_70.FlushCanvasesToDestination();
+    gTextSystem.mTextRenderer.FlushCanvasesToDestination();
 }
 
 void WriteMainOamSourceEntries(const Unk020148b4C *a, s32 b, OamSourceEntry *c, u32 d, u16 e, u16 f) {
@@ -1596,6 +1596,6 @@ Unk020148b4C gOptionTileRecords[2] = {
 
 const u32 gMessageFileIds[5] = {0x737, 0x738, 0xca02, 0x739, 0xc92b};
 
-UnkStruct_02017254 data_02089524;
+TextSystem gTextSystem;
 
 const u16 gAsciiDigits[10] = {0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39};

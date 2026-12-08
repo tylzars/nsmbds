@@ -168,7 +168,7 @@ void func_02004f3c(void) {
     reg_G3_SPE_EMI = 0;
     func_0200e040();
     reg_GX_POWCNT |= 0x8000;
-    func_02014a58();
+    LoadFontsAndResetTextSources();
     func_02013164();
     func_02005620();
 }

@@ -202,7 +202,7 @@ void ModelRenderDefaultScale::DrawWithScaleAddress(const Vec3 *a) {
     MI_Copy36B(&mDrawMatrix, &data_027e0184);
     NNS_G3dGlb.mFlag &= ~0xa4;
     NNS_G3dGlbSetBaseTrans(&mDrawMatrix.mRows[3]);
-    if (a != 0) {
+    if (a != NULL) {
         NNS_G3dGlbSetBaseScale(a);
     } else {
         NNS_G3dGlbSetBaseScale(&data_ov130_02137bf4);

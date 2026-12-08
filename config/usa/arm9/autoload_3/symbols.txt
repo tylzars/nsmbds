@@ -259,7 +259,7 @@ gScreenTransitionHolder kind:bss(size=0x5c8) addr:0x02088f48
 @2641 kind:bss addr:0x02089518 local
 _ZGVv2$2105 kind:bss addr:0x02089510 local
 _ZGVv2$1889 kind:bss addr:0x02089514 local
-data_02089524 kind:bss(size=0x1898) addr:0x02089524
+gTextSystem kind:bss(size=0x1898) addr:0x02089524
 gMessageScreenPanel kind:bss addr:0x0208adbc
 @975 kind:bss addr:0x0208adc0 local
 gArgumentSourceText kind:bss(size=0x3c) addr:0x0208adcc
