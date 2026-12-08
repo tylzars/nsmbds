@@ -17,7 +17,7 @@ typedef struct Unk02184c00 {
 extern const Unk02184c00 gAngleAccelerations;
 
 extern const u32 gCapTextureFileIds[];
-extern const u32 gFileIdsOv090[];
+extern const u32 gRideHeightCapFileIds[];
 
 class RockingMushroom;
 class TravelingRockingMushroom;
@@ -107,18 +107,18 @@ public:
     /* 14 */ StalkBand mStalkBand;
 };
 
-class UnkStruct_0217e4f0 {
+class PulsingCapDrawer {
 public:
-    void func_ov090_0217e4f0(Vector *a, s32 b);
-    void func_ov090_0217e66c(s32 a, s32 b);
-    void func_ov090_0217e6ac(s32 a);
-    void func_ov090_0217e6b8(s32 a);
+    void DrawWithExtraWidth(Vector *a, s32 b);
+    void SetupWithTopAndBottom(s32 a, s32 b);
+    void RefreshBottomVertexY(s32 a);
+    void RefreshTopVertexY(s32 a);
     BOOL TryLocateIKinokoAshibYTexture();
 
-    /* 00 */ UnkStruct_02018b68 mUnk_00;
-    /* 08 */ TextureParams mUnk_08;
-    /* 10 */ s16 mUnk_10;
-    /* 12 */ s16 mUnk_12;
+    /* 00 */ UnkStruct_02018b68 mTextureHolder;
+    /* 08 */ TextureParams mTextureParams;
+    /* 10 */ s16 mTopVertexY;
+    /* 12 */ s16 mBottomVertexY;
 };
 
 class PulsingMushroomDrawer {
@@ -128,7 +128,7 @@ public:
     void InitSizes(Vector *a, s32 b, s32 c);
     BOOL TryLocateTextures();
 
-    /* 000 */ UnkStruct_0217e4f0 mCapDrawer;
+    /* 000 */ PulsingCapDrawer mCapDrawer;
     /* 014 */ StalkBand mStalkBand;
     /* 17c */ Vector mDrawPos;
     /* 18c */ s32 mHeight;
@@ -145,19 +145,19 @@ public:
     /* 18 */ StalkBand mStalkBand;
 };
 
-class UnkStruct_0217e9fc {
+class RideHeightCapDrawer {
 public:
-    void func_ov090_0217e9fc(Vector *a);
-    void func_ov090_0217eba0(s32 a, s32 b);
-    void func_ov090_0217ebf4(s32 a);
-    BOOL func_ov090_0217ec10(u32 a);
+    void DrawAtPosition(Vector *a);
+    void SetupWithOffsetAndWidthIndex(s32 a, s32 b);
+    void RefreshVertexYs(s32 a);
+    BOOL TryLocateTextureByTableIndex(u32 a);
 
-    /* 00 */ UnkStruct_02018b68 mUnk_00;
-    /* 08 */ TextureParams mUnk_08;
-    /* 10 */ s16 mUnk_10;
-    /* 12 */ s16 mUnk_12;
-    /* 14 */ s16 mUnk_14;
-    /* 16 */ s16 mUnk_16;
+    /* 00 */ UnkStruct_02018b68 mTextureHolder;
+    /* 08 */ TextureParams mTextureParams;
+    /* 10 */ s16 mTopVertexY;
+    /* 12 */ s16 mBottomVertexY;
+    /* 14 */ s16 mLeftVertexX;
+    /* 16 */ s16 mMiddleEndVertexX;
 };
 
 class UnkStruct_0217ec74 {
@@ -179,7 +179,7 @@ public:
     void InitSizes(s32 a, s32 b, s32 c);
     BOOL TryLocateTextures(u32 a);
 
-    /* 00 */ UnkStruct_0217e9fc mCapDrawer;
+    /* 00 */ RideHeightCapDrawer mCapDrawer;
     /* 18 */ UnkStruct_0217ec74 mStalkBody;
     /* 2c */ s32 mMaxHeight;
     /* 30 */ s32 mHeight;

@@ -540,7 +540,7 @@
 - `asr #4; add lsr #27; lsl #11` of a value stepped by 0x10000 -> `(s16) ((i << 16) / 32)`, no second variable stepped
   in the loop (ResolveContacts).
 - A register stepped by 64 beside one stepped by 0x4000, the second used only after the loop -> one variable stepped by
-  0x4000, `v >> 8` passed to the inlines in the loop (UnkStruct_021863d8::func_ov097_021863d8).
+  0x4000, `v >> 8` passed to the inlines in the loop (ThreePartHeightBand::DrawWithHeights).
 - A counter that is kept up but not read in the loop -> the source indexes with it (`n = &table[j];` ... `j += 4;`) and
   a pointer is stepped beside it in the output (func_0200dc48).
 - A pointer stepped once per turn, right but for its register -> index it with the loop counter, `p[i]`, not `p++`
@@ -834,7 +834,7 @@
 - Members loaded ahead of three stores to one register, the stores in reverse of the loads (one load of the base
   pointer, then all loads, then the stores) -> an inline that takes the three values and stores them
   (Surface::DrawQuadIfInRange, RotatedStrip::FlushAndDrawStrip,
-  UnkStruct_021863d8::func_ov097_021863d8; SPLDraw_Child_Polygon, SPLDraw_Polygon, SPLDraw_Child_DirectionalPolygon, SPLDraw_DirectionalPolygon).
+  ThreePartHeightBand::DrawWithHeights; SPLDraw_Child_Polygon, SPLDraw_Polygon, SPLDraw_Child_DirectionalPolygon, SPLDraw_DirectionalPolygon).
 - A register written with several fields packed by `orr`, a shift pair or a load between them earlier than a one-line
   expression puts it -> an inline that takes every field as its own argument, constants included (`inline(a->x, 0, 3,
   a->y, n >> 5, 0)`) (SPLDraw_Child_Polygon, SPLDraw_Polygon, SPLDraw_Child_DirectionalPolygon, SPLDraw_DirectionalPolygon).
@@ -852,7 +852,7 @@
   inlines with `s16` parameters that cast to `(u16)` and store (a pair, a pair and a third value, a pair), the texcoord
   constants split into their two halves, the values in `s16` locals from signed members, no packed `u16` or `u32`
   locals, the last position in a local of its own (UnkStruct_0217db60::func_ov090_0217db60,
-  UnkStruct_0217e9fc::func_ov090_0217e9fc, UnkStruct_ov049_02146c60::func_ov049_02146c60,
+  RideHeightCapDrawer::DrawAtPosition, UnkStruct_ov049_02146c60::func_ov049_02146c60,
   UnkStruct_0217e190::func_ov090_0217e190, LiftDrawer::DrawSegments,
   CloudSurfaceDrawer::DrawSurface, ThreePartQuad::DrawQuadsOfLength,
   NinePartQuad::DrawTexturedQuad). Where the first use must not go through an inline, its store is written out and the
@@ -1038,7 +1038,7 @@
   load; check that a register difference is not a wrong operand (getRotDataByIdx_).
 - Sums and masked halfwords made before a call for stores after it, while the variable they use is already stepped in
   place -> step the variable in place between the stores; the old value's parts are reused
-  (UnkStruct_021863d8::func_ov097_021863d8).
+  (ThreePartHeightBand::DrawWithHeights).
 - A member read for a sum and again for the next call's copy, both loads in front of the sum -> the flag set after it in
   the code is set before the sum in the source (MultiDraggedActorScene::AdvanceRound).
 - A load that comes after a pointer is set up for a loop -> set the loop pointer before the last zero store

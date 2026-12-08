@@ -25,10 +25,10 @@ _ZN10HeightBump9StartRiseEv kind:function(arm,size=0x24) addr:0x02186354
 _ZN10HeightBump5ResetEv kind:function(arm,size=0x24) addr:0x02186378
 _ZN10HeightBump18AdvanceRiseAndFallEv kind:function(arm,size=0x38) addr:0x0218639c
 _ZN10HeightBump10NopHandlerEv kind:function(arm,size=0x4) addr:0x021863d4
-_ZN18UnkStruct_021863d819func_ov097_021863d8EP6VectorPsiii kind:function(arm,size=0x798) addr:0x021863d8
-_ZN18UnkStruct_021863d819func_ov097_02186b70Ev kind:function(arm,size=0x4c) addr:0x02186b70
-_ZN18UnkStruct_021863d819TryLocateAllTextureEv kind:function(arm,size=0x50) addr:0x02186bbc
-_ZN18UnkStruct_021863d819func_ov097_02186c0cEv kind:function(arm,size=0x34) addr:0x02186c0c
+_ZN19ThreePartHeightBand15DrawWithHeightsEP6VectorPsiii kind:function(arm,size=0x798) addr:0x021863d8
+_ZN19ThreePartHeightBand18SetupTextureParamsEv kind:function(arm,size=0x4c) addr:0x02186b70
+_ZN19ThreePartHeightBand19TryLocateAllTextureEv kind:function(arm,size=0x50) addr:0x02186bbc
+_ZN19ThreePartHeightBand28LoadThreePartHeightBandFilesEv kind:function(arm,size=0x34) addr:0x02186c0c
 _ZN17HeightBumpSurfaceD1Ev kind:function(arm,size=0x80) addr:0x02186c40 weak
 _ZN17HeightBumpSurfaceD0Ev kind:function(arm,size=0x88) addr:0x02186cc0 weak
 _ZN17HeightBumpSurface7ReleaseEv kind:function(arm,size=0x1c) addr:0x02186d48
@@ -38,13 +38,13 @@ _ZN17HeightBumpSurface18AdvanceNormalStateEv kind:function(arm,size=0xcc) addr:0
 _ZN17HeightBumpSurface15TryInitOnCreateEv kind:function(arm,size=0x128) addr:0x021871a8
 _ZN17HeightBumpSurface26UpdateContactsAndStartBumpEv kind:function(arm,size=0x2c8) addr:0x021872d0
 _ZN17HeightBumpSurface30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x10) addr:0x02187598
-_ZN18UnkStruct_021863d819func_ov097_021875a8Ev kind:function(arm,size=0x18) addr:0x021875a8
+_ZN19ThreePartHeightBand35LoadThreePartHeightBandFilesWrapperEv kind:function(arm,size=0x18) addr:0x021875a8
 _Z23CreateHeightBumpSurfacev kind:function(arm,size=0x60) addr:0x021875c0
-_ZN18UnkStruct_0218762019func_ov097_02187620EP6Vectort kind:function(arm,size=0x13c) addr:0x02187620
-_ZN18UnkStruct_0218762019func_ov097_0218775cEi kind:function(arm,size=0x18) addr:0x0218775c
-_ZN18UnkStruct_0218762019func_ov097_02187774Ev kind:function(arm,size=0x40) addr:0x02187774
-_ZN18UnkStruct_0218762019func_ov097_021877b4Ei kind:function(arm,size=0x2c) addr:0x021877b4
-_ZN18UnkStruct_0218762020TryLocateWBouTextureEv kind:function(arm,size=0x30) addr:0x021877e0
+_ZN10WBouDrawer11DrawAtAngleEP6Vectort kind:function(arm,size=0x13c) addr:0x02187620
+_ZN10WBouDrawer15SetupWithLengthEi kind:function(arm,size=0x18) addr:0x0218775c
+_ZN10WBouDrawer18SetupTextureParamsEv kind:function(arm,size=0x40) addr:0x02187774
+_ZN10WBouDrawer17RefreshFromLengthEi kind:function(arm,size=0x2c) addr:0x021877b4
+_ZN10WBouDrawer20TryLocateWBouTextureEv kind:function(arm,size=0x30) addr:0x021877e0
 _Z13LoadWBouNsbtxv kind:function(arm,size=0x18) addr:0x02187810
 _ZN16PendulumPlatformD1Ev kind:function(arm,size=0xe8) addr:0x02187828 weak
 _ZN16PendulumPlatformD0Ev kind:function(arm,size=0xf0) addr:0x02187910 weak
@@ -66,7 +66,7 @@ _Z26LoadWNegiNsbmdAndWBouNsbtxv kind:function(arm,size=0x28) addr:0x021884b0
 _Z19func_ov097_021884d8v kind:function(arm,size=0xd8) addr:0x021884d8
 gPointsPositiveY kind:data(any) addr:0x021885b0
 gPointsNegativeY kind:data(word[36]) addr:0x02188640
-gFileIdsOv097 kind:data(byte[6]) addr:0x021886d0
+gThreePartHeightBandFileIds kind:data(byte[6]) addr:0x021886d0
 data_ov097_021886d8 kind:data(word[3]) addr:0x021886d8
 gPendulumPlatformNodeAnglePerCall kind:data(any) addr:0x021886e4
 gPendulumPlatformFollowerSpeed kind:data(any) addr:0x021886e8

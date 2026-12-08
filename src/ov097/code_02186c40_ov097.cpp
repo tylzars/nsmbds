@@ -39,8 +39,8 @@ Process *CreateHeightBumpSurface(void) {
     return new HeightBumpSurface();
 }
 
-BOOL UnkStruct_021863d8::func_ov097_021875a8() {
-    func_ov097_02186c0c();
+BOOL ThreePartHeightBand::LoadThreePartHeightBandFilesWrapper() {
+    LoadThreePartHeightBandFiles();
     return TRUE;
 }
 
@@ -124,7 +124,7 @@ s32 HeightBumpSurface::TryInitOnCreate() {
         return FALSE;
     }
     mPendingReactions = 1;
-    mHeightBand.func_ov097_02186b70();
+    mHeightBand.SetupTextureParams();
     s32 v1 = (mUnk_08 & 15) + 1;
     s32 v4 = -v1 << 15;
     mLeftX = v4;
@@ -225,7 +225,7 @@ s32 HeightBumpSurface::DrawObject() {
     Vector drawPos(mPos);
     func_ov000_020a04c0(&drawPos, NULL, 1);
     G3_LoadMtx43(&data_02085b20);
-    mHeightBand.func_ov097_021863d8(&drawPos, mColumnHeights, mColumnCount, mLeftX, !isBumpActive);
+    mHeightBand.DrawWithHeights(&drawPos, mColumnHeights, mColumnCount, mLeftX, !isBumpActive);
     if (data_02085a98 == 1) {
         if ((drawPos.x >> 19) != 0) {
             drawPos.x -= 0x100000;
@@ -233,7 +233,7 @@ s32 HeightBumpSurface::DrawObject() {
             drawPos.x += 0x100000;
         }
         G3_LoadMtx43(&data_02085b20);
-        mHeightBand.func_ov097_021863d8(&drawPos, mColumnHeights, mColumnCount, mLeftX, !isBumpActive);
+        mHeightBand.DrawWithHeights(&drawPos, mColumnHeights, mColumnCount, mLeftX, !isBumpActive);
     }
     return TRUE;
 }
@@ -245,4 +245,4 @@ s32 HeightBumpSurface::Release() {
 
 const s32 data_ov097_021886d8[3] = {(s32) 0x90080000, 0, 0xc000};
 ProcessKindRecord gHeightBumpSurfaceRecord = {{CreateHeightBumpSurface, 0xbc, 0xea},
-                                              UnkStruct_021863d8::func_ov097_021875a8};
+                                              ThreePartHeightBand::LoadThreePartHeightBandFilesWrapper};

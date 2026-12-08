@@ -264,7 +264,7 @@ s32 PendulumPlatform::TryInitOnCreate() {
     mNodeRotation.mAngleX = 0;
     mNodeRotation.mAngleY = 0;
     mNodeRotation.mAngleZ = 0;
-    mWBouDrawer.func_ov097_0218775c(totalLength - 0x8000);
+    mWBouDrawer.SetupWithLength(totalLength - 0x8000);
     if (useTileFollower == 0) {
         mNodeAnglePerCall = 0x400;
     } else {
@@ -326,7 +326,7 @@ s32 PendulumPlatform::DrawObject() {
     v2.y = v2.y & -0x1000;
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    mWBouDrawer.func_ov097_02187620(&v2, mRotation.mAngleZ);
+    mWBouDrawer.DrawAtAngle(&v2, mRotation.mAngleZ);
     return TRUE;
 }
 

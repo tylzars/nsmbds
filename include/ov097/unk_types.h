@@ -104,16 +104,17 @@ public:
     /* 15 */ u8 pad_15[3];
 };
 
-class UnkStruct_021863d8 {
+// ThreePartHeightBand: mTextureParams[1] is drawn first, then [0] and then [2].
+class ThreePartHeightBand {
 public:
-    void func_ov097_021863d8(Vector *a, s16 *b, s32 c, s32 d, s32 e);
-    void func_ov097_02186b70();
+    void DrawWithHeights(Vector *a, s16 *b, s32 c, s32 d, s32 e);
+    void SetupTextureParams();
     BOOL TryLocateAllTexture();
-    static void func_ov097_02186c0c();
-    static BOOL func_ov097_021875a8();
+    static void LoadThreePartHeightBandFiles();
+    static BOOL LoadThreePartHeightBandFilesWrapper();
 
-    /* 00 */ UnkStruct_02018b68 mUnk_00[3];
-    /* 18 */ TextureParams mUnk_18[3];
+    /* 00 */ UnkStruct_02018b68 mTextureHolders[3];
+    /* 18 */ TextureParams mTextureParams[3];
 };
 
 class HeightBumpSurface : public ReactiveObject {
@@ -128,7 +129,7 @@ public:
     void UpdateContactsAndStartBump();
 
     /* 3f4 */ TileBoundsRecord mTileBoundsRecord;
-    /* 400 */ UnkStruct_021863d8 mHeightBand;
+    /* 400 */ ThreePartHeightBand mHeightBand;
     /* 430 */ Bounds mBounds;
     /* 49c */ HeightBump mBumps[1];
     /* 4b4 */ s16 mColumnHeights[0x42];
@@ -143,26 +144,27 @@ extern s32 gFillBottomYs[2];
 extern const PointRecord gPointsPositiveY[12];
 extern const PointRecord gPointsNegativeY[12];
 extern const PointRecord *gPointTables[2];
-extern const u16 gFileIdsOv097[3];
+extern const u16 gThreePartHeightBandFileIds[3];
 extern const s32 data_ov097_021886d8[3];
 extern u32 gSunaStripTextureCoords[28];
 extern s16 gSunaStripPoints[56];
 extern const s16 gPendulumPlatformNodeAnglePerCall[2];
 extern const s32 gPendulumPlatformFollowerSpeed[2];
 
-class UnkStruct_02187620 {
+// WBouDrawer: draws two quads one below the other with the texture file W_bou.nsbtx, which LoadWBouNsbtx requests.
+class WBouDrawer {
 public:
-    void func_ov097_02187620(Vector *a, u16 b);
-    void func_ov097_0218775c(s32 a);
-    void func_ov097_02187774();
-    void func_ov097_021877b4(s32 a);
+    void DrawAtAngle(Vector *a, u16 b);
+    void SetupWithLength(s32 a);
+    void SetupTextureParams();
+    void RefreshFromLength(s32 a);
     BOOL TryLocateWBouTexture();
 
-    /* 00 */ UnkStruct_02018b68 mUnk_00;
-    /* 08 */ TextureParams mUnk_08[2];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s16 mUnk_20;
+    /* 00 */ UnkStruct_02018b68 mTextureHolder;
+    /* 08 */ TextureParams mTextureParams[2];
+    /* 18 */ s32 mBottomLeftTextureCoord;
+    /* 1c */ s32 mBottomRightTextureCoord;
+    /* 20 */ s16 mFirstQuadLength;
     /* 22 */ u8 pad_22[2];
 };
 
@@ -185,7 +187,7 @@ public:
 
     /* 3f4 */ ModelRender mWNegiNsbmd;
 // mWBouDrawer: locates the texture file W_bou.nsbtx, which LoadWBouNsbtx requests.
-    /* 484 */ UnkStruct_02187620 mWBouDrawer;
+    /* 484 */ WBouDrawer mWBouDrawer;
     /* 4a8 */ StraightLine mLine;
     /* 504 */ TileFollower mTileFollower;
     /* 578 */ Rotation mNodeRotation;
