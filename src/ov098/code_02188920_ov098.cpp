@@ -302,7 +302,7 @@ BOOL MHole::AdvanceNormalState() {
 s32 MHole::DrawObject() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     func_020448b4(&data_0208b6e8, mRotation.mAngleX);
-    mModel.mUnk_60 = data_0208b6e8;
+    mModel.mDrawMatrix = data_0208b6e8;
     mModel.DrawWithScale(&mScale);
     return TRUE;
 }

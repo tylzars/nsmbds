@@ -35,7 +35,7 @@ public:
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0213f6f0Fn *a);
 
-    /* 4a0 */ UnkStruct_02018c3c mDossunNsbtp;
+    /* 4a0 */ AnimationHolder mDossunNsbtp;
     /* 4cc */ Unk0213f6f0Fn *mCurrentFuncEntry;
     /* 4d0 */ TileBoundsRecord mUnk_4d0;
     /* 4dc */ s32 mUnk_4dc;

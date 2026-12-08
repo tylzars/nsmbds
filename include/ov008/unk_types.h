@@ -84,9 +84,9 @@ public:
     void StartAnimations(s32 b);
 
     /* 004 */ UnkStruct_020194e0 mBodyNsbmdAndNsbca;
-    /* 0ac */ UnkStruct_02018c3c mBodyNsbtp;
-    /* 0d8 */ UnkStruct_02019948 mSecondNsbmd;
-    /* 168 */ UnkStruct_02018c3c mSecondNsbca;
+    /* 0ac */ AnimationHolder mBodyNsbtp;
+    /* 0d8 */ ModelRender mSecondNsbmd;
+    /* 168 */ AnimationHolder mSecondNsbca;
     /* 194 */ s32 mKind;
 };
 
@@ -205,7 +205,7 @@ public:
     void AdvanceSelection();
     void func_ov008_020cd664();
 
-    /* 120 */ UnkStruct_02019948 mWorldNsbmd[8];
+    /* 120 */ ModelRender mWorldNsbmd[8];
     /* 5a0 */ void (WorldSelectRing::*mStateFunc)();
     /* 5a8 */ s32 mStateNumber;
     /* 5ac */ s32 mEnterPending;

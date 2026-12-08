@@ -68,7 +68,7 @@ s32 Peach::DrawObject() {
     }
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     ConcatRotationsZYX(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
-    mPeachNsbmdAndPeachTtlNsbca.mUnk_60 = data_0208b6e8;
+    mPeachNsbmdAndPeachTtlNsbca.mDrawMatrix = data_0208b6e8;
     mPeachNsbmdAndPeachTtlNsbca.DrawWithScale(&mScale);
     return TRUE;
 }

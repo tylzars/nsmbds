@@ -838,14 +838,14 @@ s32 Pukupuku::DrawObject() {
         }
         ConcatTranslationMatrix(&data_0208b6e8, 0, -mRotationOffset.mY, 0);
         func_0204485c(&data_0208b6e8, v2.mAngleZ);
-        mModel.mUnk_60 = data_0208b6e8;
+        mModel.mDrawMatrix = data_0208b6e8;
         mModel.DrawWithScale(&mDrawScale);
     }
     return TRUE;
 }
 
 void Pukupuku::func_v67() {
-    NNSG3dResMatData *v1 = mModel.func_0201980c(0);
+    NNSG3dResMatData *v1 = mModel.GetMatData(0);
     u16 v2 = data_ov025_021413f8[mUnk_d3c];
     v1->mTexPlttBase = v2 + gPukupukuTexPlttBase;
 }

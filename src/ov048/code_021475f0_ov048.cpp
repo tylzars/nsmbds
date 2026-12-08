@@ -138,7 +138,7 @@ BOOL BalanceA::AdvanceNormalState() {
 s32 BalanceA::DrawObject() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     func_0204485c(&data_0208b6e8, mRotation.mAngleZ);
-    mBalanceANsbmd.mUnk_60 = data_0208b6e8;
+    mBalanceANsbmd.mDrawMatrix = data_0208b6e8;
     mBalanceANsbmd.DrawWithScale(&mScale);
     return 1;
 }

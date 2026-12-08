@@ -284,16 +284,16 @@ void Pakkun::func_ov081_0217ad34() {
 s32 Pakkun::DrawObject() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
-    mPakkunNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
+    mPakkunNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
     if (mUnk_593 != 0) {
         mPakkunNsbmdAndNsbca.mRenderObject.mFlag = mPakkunNsbmdAndNsbca.mRenderObject.mFlag | 4;
     } else {
         mPakkunNsbmdAndNsbca.mRenderObject.mFlag = mPakkunNsbmdAndNsbca.mRenderObject.mFlag & ~4;
     }
     if (mFirstTimer != 0) {
-        NNS_G3dMdlSetMdlFogEnableFlagAll(mPakkunNsbmdAndNsbca.mUnk_58, 1);
+        NNS_G3dMdlSetMdlFogEnableFlagAll(mPakkunNsbmdAndNsbca.mModelResource, 1);
         mPakkunNsbmdAndNsbca.DrawWithScale(&mDrawScale);
-        NNS_G3dMdlSetMdlFogEnableFlagAll(mPakkunNsbmdAndNsbca.mUnk_58, 0);
+        NNS_G3dMdlSetMdlFogEnableFlagAll(mPakkunNsbmdAndNsbca.mModelResource, 0);
     } else {
         mPakkunNsbmdAndNsbca.DrawWithScale(&mDrawScale);
     }

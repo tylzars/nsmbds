@@ -50,7 +50,7 @@ public:
     BOOL func_ov106_0218a3c0(s32 a);
     BOOL func_ov106_0218a4e4(s32 a);
 
-    /* 3f4 */ UnkStruct_02019948 mSPulleyNsbmd;
+    /* 3f4 */ ModelRender mSPulleyNsbmd;
     /* 484 */ UnkStruct_ov106_021899e0 mUnk_484;
     /* 494 */ Unk0218ad74FnA mUnk_494;
     /* 49c */ Unk0218ad74Fn mCurrentFunc;

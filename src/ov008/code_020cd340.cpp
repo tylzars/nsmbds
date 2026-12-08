@@ -101,7 +101,7 @@ s32 WorldSelectRing::DrawObject() {
         a.z = MUL_FIXED12_ROUNDED(mRadius, data_02080304[(e >> 4) * 2 + 1]);
         func_02044814(&data_0208b6e8, a.x, a.y, a.z);
         func_020448b4(&data_0208b6e8, d);
-        mWorldNsbmd[i].mUnk_60 = data_0208b6e8;
+        mWorldNsbmd[i].mDrawMatrix = data_0208b6e8;
         mWorldNsbmd[i].DrawWithScale(&b);
     }
     return 1;

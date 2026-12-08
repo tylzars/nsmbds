@@ -1957,15 +1957,15 @@ s32 BossPackun::DrawObject() {
     Vector drawPos(mPos);
     func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
     ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
-    mModelAndAnimation.mUnk_60 = data_0208b6e8;
+    mModelAndAnimation.mDrawMatrix = data_0208b6e8;
     if (mIsDefeated == 0) {
         RefreshDrawScale();
     }
     if (mIsFogEnabled != 0) {
-        NNS_G3dMdlSetMdlFogEnableFlagAll(mModelAndAnimation.mUnk_58, 1);
+        NNS_G3dMdlSetMdlFogEnableFlagAll(mModelAndAnimation.mModelResource, 1);
         UnkStruct_02018fb8 *modelPtr = &mModelAndAnimation;
         modelPtr->DrawWithScale(&mDrawScale);
-        NNS_G3dMdlSetMdlFogEnableFlagAll(mModelAndAnimation.mUnk_58, 0);
+        NNS_G3dMdlSetMdlFogEnableFlagAll(mModelAndAnimation.mModelResource, 0);
     } else {
         UnkStruct_02018fb8 *modelPtrAgain = &mModelAndAnimation;
         modelPtrAgain->DrawWithScale(&mDrawScale);

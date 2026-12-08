@@ -902,7 +902,7 @@ public:
     virtual s32 TryCreateModel();
     virtual void DrawProjectileModel(s32 a);
 
-    /* 04 */ UnkStruct_02019948 mModelRender;
+    /* 04 */ ModelRender mModelRender;
 };
 
 class IHanmmerKindModel : public KindModel {
@@ -912,7 +912,7 @@ public:
     virtual s32 TryCreateModel();
     virtual void DrawProjectileModel(s32 a);
 
-    /* 04 */ UnkStruct_02019948 mModelRender;
+    /* 04 */ ModelRender mModelRender;
 };
 
 class ThirdKindModel : public KindModel {
@@ -922,7 +922,7 @@ public:
     virtual s32 TryCreateModel();
     virtual void DrawProjectileModel(s32 a);
 
-    /* 04 */ UnkStruct_02019948 mModelRender;
+    /* 04 */ ModelRender mModelRender;
 };
 
 class FourthKindModel : public KindModel {
@@ -932,7 +932,7 @@ public:
     virtual s32 TryCreateModel();
     virtual void DrawProjectileModel(s32 a);
 
-    /* 04 */ UnkStruct_02019948 mModelRender;
+    /* 04 */ ModelRender mModelRender;
 };
 
 class Bone0KindModel : public KindModel {
@@ -942,7 +942,7 @@ public:
     virtual s32 TryCreateModel();
     virtual void DrawProjectileModel(s32 a);
 
-    /* 04 */ UnkStruct_02019948 mModelRender;
+    /* 04 */ ModelRender mModelRender;
 };
 
 extern u16 gMatTexPlttBaseAddend;

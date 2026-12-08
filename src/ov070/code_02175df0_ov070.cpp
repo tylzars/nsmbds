@@ -44,12 +44,12 @@ s32 Keronpa::TryCreateModelsOrLocateTexture() {
     if (mKeronpaBodyNsbmd.InitModelRenderObject(FindSlotFileData(0x56d), 0, 0) == 0) {
         return FALSE;
     }
-    if (((UnkStruct_02018c3c *) &mKeronpaBodyNsbtp)
+    if (((AnimationHolder *) &mKeronpaBodyNsbtp)
             ->InitAnimationObject(&mKeronpaBodyNsbmd.mRenderObject, FindSlotFileData(0x56e), 0,
-                                  mKeronpaBodyNsbmd.mUnk_5c) == 0) {
+                                  mKeronpaBodyNsbmd.mTextureResource) == 0) {
         return FALSE;
     }
-    *mKeronpaBodyNsbtp.mUnk_14 = 0;
+    *mKeronpaBodyNsbtp.mAnimationObject = 0;
     return TRUE;
 }
 
@@ -303,7 +303,7 @@ BOOL Keronpa::AdvanceNormalState() {
     }
     mKeronpaNsbmdAndNsbca.mUnk_90.func_0201feb8();
     mBodyPatternFrames = mBodyPatternFrames + 1;
-    *mKeronpaBodyNsbtp.mUnk_14 = (mBodyPatternFrames & 7) << 12;
+    *mKeronpaBodyNsbtp.mAnimationObject = (mBodyPatternFrames & 7) << 12;
     u8 trailIndex = mTrailIndex;
     mTrailIndex = mTrailIndex + 1;
     UnkStruct_020030d8 *trailEntry = &mTrail[trailIndex & 0x3f];
@@ -325,7 +325,7 @@ s32 Keronpa::DrawObject() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     func_020448b4(&data_0208b6e8, -data_02080304[(mAimAngle >> 4) * 2]);
     func_02044888(&data_0208b6e8, data_02080304[(mAimAngle >> 4) * 2 + 1]);
-    mKeronpaNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
+    mKeronpaNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
     mKeronpaNsbmdAndNsbca.DrawWithScale(&mDrawScale);
     s32 segmentCount = mSegmentsRemaining;
     s32 trailIndex = mTrailIndex - 1 - (mSegmentSpacing >> 1);
@@ -335,7 +335,7 @@ s32 Keronpa::DrawObject() {
         UnkStruct_020030d8 *trailEntry = &mTrail[trailIndex & 0x3f];
         Vector segmentPos(trailEntry->mX, trailEntry->mY, depth);
         func_02044814(&data_0208b6e8, segmentPos.x, segmentPos.y, segmentPos.z);
-        mKeronpaBodyNsbmd.mUnk_60 = data_0208b6e8;
+        mKeronpaBodyNsbmd.mDrawMatrix = data_0208b6e8;
         static Vector segmentScale(0xb33, 0xb33, 0xb33);
         mKeronpaBodyNsbmd.DrawWithScale(&segmentScale);
         depth = depth - 0x1000;
@@ -349,7 +349,7 @@ s32 Keronpa::DrawObject() {
                        mPos.z + 0x1f000);
         Vector growScaleVector(growScale, growScale, growScale);
         func_02044814(&data_0208b6e8, shotPos.x, shotPos.y, shotPos.z);
-        mKeronpaBodyNsbmd.mUnk_60 = data_0208b6e8;
+        mKeronpaBodyNsbmd.mDrawMatrix = data_0208b6e8;
         mKeronpaBodyNsbmd.DrawWithScale(&growScaleVector);
     }
     return TRUE;

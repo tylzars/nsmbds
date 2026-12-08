@@ -1201,7 +1201,7 @@ s32 Togezo::DrawObject() {
         func_02044888(&data_0208b6e8, drawAngles.mAngleY);
         func_0204485c(&data_0208b6e8, drawAngles.mAngleZ);
         func_020448b4(&data_0208b6e8, drawAngles.mAngleX);
-        mPaipoNsbmd.mUnk_60 = data_0208b6e8;
+        mPaipoNsbmd.mDrawMatrix = data_0208b6e8;
         mPaipoNsbmd.DrawWithScale(&mDrawScale);
     } else {
         drawPos.y = drawPos.y - 0x1000;
@@ -1212,10 +1212,10 @@ s32 Togezo::DrawObject() {
         func_020448b4(&data_0208b6e8, drawAngles.mAngleX);
         ConcatTranslationMatrix(&data_0208b6e8, 0, -0x6000, 0);
         if (mModelKind == 0 || mModelKind == 4) {
-            mTogezoNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
+            mTogezoNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
             mTogezoNsbmdAndNsbca.DrawWithScale(&mDrawScale);
         } else {
-            mTogezoShellNsbmd.mUnk_60 = data_0208b6e8;
+            mTogezoShellNsbmd.mDrawMatrix = data_0208b6e8;
             mTogezoShellNsbmd.DrawWithScale(&mDrawScale);
         }
         if (data_02085a98 == 1) {
@@ -1236,10 +1236,10 @@ s32 Togezo::DrawObject() {
                 func_020448b4(&data_0208b6e8, drawAngles.mAngleX);
                 ConcatTranslationMatrix(&data_0208b6e8, 0, -0x6000, 0);
                 if (mModelKind == 0 || mModelKind == 4) {
-                    mTogezoNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
+                    mTogezoNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
                     mTogezoNsbmdAndNsbca.DrawWithScale(&mDrawScale);
                 } else {
-                    mTogezoShellNsbmd.mUnk_60 = data_0208b6e8;
+                    mTogezoShellNsbmd.mDrawMatrix = data_0208b6e8;
                     mTogezoShellNsbmd.DrawWithScale(&mDrawScale);
                 }
             }

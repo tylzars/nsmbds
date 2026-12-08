@@ -498,7 +498,7 @@ s32 Sanbo::DrawObject() {
             func_ov000_020a04c0(&a, &b, 1);
             func_02044814(&data_0208b6e8, a.x, a.y, a.z);
             ConcatRotationsYXZ(&data_0208b6e8, b.mAngleX, b.mAngleY, b.mAngleZ);
-            mUnk_3f4[i].mUnk_60 = data_0208b6e8;
+            mUnk_3f4[i].mDrawMatrix = data_0208b6e8;
             mUnk_3f4[i].DrawWithScale(&mDrawScale);
         }
     }

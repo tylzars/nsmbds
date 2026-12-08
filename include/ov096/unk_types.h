@@ -74,7 +74,7 @@ public:
     void func_ov096_02186ab8();
     BOOL func_ov096_02186b50(PlaneVector *a);
 
-    /* 3f4 */ UnkStruct_02019948 mKuruma4Nsbmd;
+    /* 3f4 */ ModelRender mKuruma4Nsbmd;
     /* 484 */ ThreePartQuad mKurumaLiftNsbtx;
     /* 4b8 */ UnkStruct_02185d68 mUnk_4b8[4];
     /* 6e8 */ Unk02188054Fn mUnk_6e8;
@@ -112,7 +112,7 @@ public:
     BOOL func_ov096_02187cb0();
     void SetCurrentFunc(Unk0218821cFn a, s32 b);
 
-    /* 3f4 */ UnkStruct_02019948 mBarrelNsbmd;
+    /* 3f4 */ ModelRender mBarrelNsbmd;
     /* 484 */ Unk0218821cFn mCurrentFunc;
     /* 48c */ s16 mCurrentFuncStep;
     /* 48e */ u8 pad_48e[2];

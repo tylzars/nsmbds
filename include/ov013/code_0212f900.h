@@ -32,7 +32,7 @@ class UnkStruct_0212fae0 {
 public:
     UnkStruct_0212fae0();
     ~UnkStruct_0212fae0();
-    void Draw(UnkStruct_02019948 *a);
+    void Draw(ModelRender *a);
     void AdvanceAtPos(Vector *a);
     void ResetAtPos(Vector *a, s32 b);
 
@@ -170,7 +170,7 @@ public:
 
     /* 3f4 */ UnkStruct_02018fb8 mBodyModel;
     /* 4b8 */ UnkStruct_020194e0 mSecondModel;
-    /* 560 */ UnkStruct_02019948 mPieceModels[6];
+    /* 560 */ ModelRender mPieceModels[6];
     /* 8c0 */ UnkStruct_0212fae0 mPieces[8];
     /* 9e0 */ Unk021388a8FnB mCurrentFunc;
     /* 9e8 */ void (KoopaNew::*mDrawFunc)();

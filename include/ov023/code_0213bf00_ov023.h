@@ -43,7 +43,7 @@ public:
     void AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk0213ec04Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_02019948 mUnk_3f4[9];
+    /* 3f4 */ ModelRender mUnk_3f4[9];
     /* 904 */ UnkStruct_02003080 mUnk_904[9];
     /* 994 */ Collider mUnk_994[9];
     /* fc4 */ Unk0213ec04Fn mCurrentFunc;

@@ -49,18 +49,18 @@ s32 SPulley::TryCreateModelsOrLocateTexture() {
 
 void SPulley::DrawModelAtTwoPositions() {
     Vector v1(mPos);
-    UnkStruct_02019948 *v2 = &mSPulleyNsbmd;
+    ModelRender *v2 = &mSPulleyNsbmd;
     v1.y = v1.y + 0x4000;
     v1.z = v1.z - 0x400;
     v1.x = mPos.x + 0x4000;
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     func_0204485c(&data_0208b6e8, mUnk_4d4);
-    v2->mUnk_60 = data_0208b6e8;
+    v2->mDrawMatrix = data_0208b6e8;
     v2->DrawWithScale(&mScale);
     v1.x = mPos.x + mUnk_4c0 - 0x4000;
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     func_0204485c(&data_0208b6e8, mUnk_4d4);
-    v2->mUnk_60 = data_0208b6e8;
+    v2->mDrawMatrix = data_0208b6e8;
     v2->DrawWithScale(&mScale);
 }
 

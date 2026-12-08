@@ -101,7 +101,7 @@ public:
     BOOL AdvanceUntilPlayerNear(s32 a);
     BOOL SetCurrentFunc(Unk0218f17cFn a, s32 b);
 
-    /* 3f4 */ UnkStruct_02019948 mModels[4];
+    /* 3f4 */ ModelRender mModels[4];
     /* 634 */ SlotPlayer *mContactPlayer;
     /* 638 */ Vector mHomePos;
     /* 648 */ Vector mYukiPos;

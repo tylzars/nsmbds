@@ -61,7 +61,7 @@ void AJiku::FlushBufferAndDrawWithModel() {
         func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     }
     func_0204485c(&data_0208b6e8, mRotation.mAngleZ);
-    mAJikuNsbmd.mUnk_60 = data_0208b6e8;
+    mAJikuNsbmd.mDrawMatrix = data_0208b6e8;
     mAJikuNsbmd.DrawWithScale(&mScale);
 }
 

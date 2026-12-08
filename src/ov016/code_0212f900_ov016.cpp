@@ -1443,7 +1443,7 @@ BOOL SandWorm::AdvanceDefeatFinish() {
         mCurrentFuncStep = s + 1;
     } else if (s != -1) {
         UpdateDefeatParts();
-        *mSandWormNsbva.mUnk_14 = mVisibilityFrame;
+        *mSandWormNsbva.mAnimationObject = mVisibilityFrame;
         StartSoundAtFrame();
         if (mHandlerTimer == 0 && mDefeatPartCount >= 5) {
             Vector v(mAimNodePos);
@@ -1463,7 +1463,7 @@ s32 SandWorm::TryCreateModelsOrLocateTexture() {
         return 0;
     }
     void *c = FindSlotFileData(0x5d2);
-    if (!((UnkStruct_02018c3c *) &mSandWormNsbva)->InitAnimationObject(&mModel.mRenderObject, c, 0, 0)) {
+    if (!((AnimationHolder *) &mSandWormNsbva)->InitAnimationObject(&mModel.mRenderObject, c, 0, 0)) {
         return 0;
     }
     NNSG3dResFileHeader *d = FindSlotFileData(0x550);
@@ -1505,13 +1505,13 @@ s32 SandWorm::TryInitOnCreate() {
     }
     SetRenderObjectCallback(WriteNodeRotationYOrX);
     SetRenderObjectUser(this);
-    func_0205a2d8(mGroundModel.mUnk_58, 1, 0x80);
-    func_0205a2d8(mGroundModel.mUnk_58, 1, 0x400);
+    func_0205a2d8(mGroundModel.mModelResource, 1, 0x80);
+    func_0205a2d8(mGroundModel.mModelResource, 1, 0x400);
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;
     mVisibilityFrame = 0;
-    *mSandWormNsbva.mUnk_14 = mVisibilityFrame;
+    *mSandWormNsbva.mAnimationObject = mVisibilityFrame;
     mPos.x += 0xa0000;
     mGroundModelPos.x = mPos.x - 0x80000;
     mGroundModelPos.y = mPos.y - 0x28000;
@@ -1694,7 +1694,7 @@ void SandWorm::RefreshNodePositionsAfterDraw() {
     func_02044888(&data_0208b6e8, b.mAngleY);
     func_020448b4(&data_0208b6e8, b.mAngleX);
     func_0204485c(&data_0208b6e8, b.mAngleZ);
-    mGroundModel.mUnk_60 = data_0208b6e8;
+    mGroundModel.mDrawMatrix = data_0208b6e8;
     mGroundModel.DrawWithScale(&c);
     mModel.TryGetNodeMatrix(1, &m);
     {

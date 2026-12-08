@@ -45,7 +45,7 @@ public:
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk021726c0Fn *a);
 
-    /* 4bc */ UnkStruct_02019948 mProjectileModel;
+    /* 4bc */ ModelRender mProjectileModel;
     /* 54c */ Unk021726c0Fn *mCurrentFuncEntry;
     /* 550 */ Vector mThrowNodePos;
     /* 560 */ Vector mProjectilePos;
@@ -127,7 +127,7 @@ public:
     /* 570 */ s32 mColliderOffsetY;
     /* 574 */ s32 mColliderHalfWidth;
     /* 578 */ s32 mColliderHalfHeight;
-    /* 57c */ UnkStruct_02019948 mProjectileModel;
+    /* 57c */ ModelRender mProjectileModel;
     /* 60c */ Unk02173e1cFn *mCurrentFuncEntry;
     /* 610 */ FixedTileBoundsRecord mTileBoundsRecord;
     /* 620 */ Vector mThrowNodePos;

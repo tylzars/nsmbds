@@ -102,7 +102,7 @@ s32 BombMenbo::DrawObject() {
     func_ov000_020a04c0(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
     ConcatRotationsYXZ(&data_0208b6e8, b.mAngleX, b.mAngleY, b.mAngleZ);
-    mBombMenboNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
+    mBombMenboNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
     if (mUnk_4b8 != 0) {
         mBombMenboNsbmdAndNsbca.mRenderObject.mFlag = mBombMenboNsbmdAndNsbca.mRenderObject.mFlag | 4;
     } else {

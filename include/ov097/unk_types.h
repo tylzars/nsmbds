@@ -116,24 +116,24 @@ public:
     /* 18 */ TextureParams mUnk_18[3];
 };
 
-class UnkStruct_02188984 : public ReactiveObject {
+class HeightBumpSurface : public ReactiveObject {
 public:
-    virtual ~UnkStruct_02188984() {}
+    virtual ~HeightBumpSurface() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    void func_ov097_02186ecc();
-    void func_ov097_021872d0();
+    void UpdateColumnHeights();
+    void UpdateContactsAndStartBump();
 
-    /* 3f4 */ TileBoundsRecord mUnk_3f4;
-    /* 400 */ UnkStruct_021863d8 mUnk_400;
-    /* 430 */ Bounds mUnk_430;
-    /* 49c */ HeightBump mUnk_49c[1];
-    /* 4b4 */ s16 mUnk_4b4[0x42];
-    /* 538 */ s32 mUnk_538;
-    /* 53c */ u8 mUnk_53c;
+    /* 3f4 */ TileBoundsRecord mTileBoundsRecord;
+    /* 400 */ UnkStruct_021863d8 mHeightBand;
+    /* 430 */ Bounds mBounds;
+    /* 49c */ HeightBump mBumps[1];
+    /* 4b4 */ s16 mColumnHeights[0x42];
+    /* 538 */ s32 mLeftX;
+    /* 53c */ u8 mColumnCount;
     /* 53d */ u8 pad_53d[3];
 };
 
@@ -183,7 +183,7 @@ public:
     void SetRenderObjectUser(void *a);
     BOOL AdvanceRiderDriven(s32 a);
 
-    /* 3f4 */ UnkStruct_02019948 mWNegiNsbmd;
+    /* 3f4 */ ModelRender mWNegiNsbmd;
 // mWBouDrawer: locates the texture file W_bou.nsbtx, which LoadWBouNsbtx requests.
     /* 484 */ UnkStruct_02187620 mWBouDrawer;
     /* 4a8 */ StraightLine mLine;

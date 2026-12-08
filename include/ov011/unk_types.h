@@ -26,8 +26,8 @@ public:
 };
 
 struct Unk0212db78A {
-    /* 00 */ UnkStruct_02019948 *mUnk_00;
-    /* 04 */ UnkStruct_02019948 *mUnk_04[4];
+    /* 00 */ ModelRender *mUnk_00;
+    /* 04 */ ModelRender *mUnk_04[4];
 };
 
 class CapModel {
@@ -38,7 +38,7 @@ public:
     void StartKindAnimation(s32 a, BOOL b, s32 c);
     BOOL Draw(BOOL a, u32 b, u32 c, u32 d, u32 e, BOOL f);
 
-    /* 04 */ UnkStruct_02019948 mModel;
+    /* 04 */ ModelRender mModel;
     /* 94 */ UnkStruct_02018f28 mAnimation;
     /* ac */ s32 mUnk_ac;
     /* b0 */ u16 mUnk_b0;
@@ -54,7 +54,7 @@ public:
     BOOL TryInitModelRenderObject();
     BOOL Draw(BOOL a, u32 b, u32 c, u32 d, BOOL e);
 
-    /* 04 */ UnkStruct_02019948 mModel;
+    /* 04 */ ModelRender mModel;
 };
 
 class CharacterModel {
@@ -67,10 +67,10 @@ public:
     void SetRenderCallback(NNSG3dSbcCallBackFunc a);
     void SetRenderUserData(void *a);
     void Draw(MtxFx43 *a, Vector *b, u32 c, BOOL d, u32 e, u32 f, BOOL g);
-    void func_ov011_0212d140(UnkStruct_02019948 *a);
-    void func_ov011_0212d12c(UnkStruct_02019948 *a);
-    void func_ov011_0212d118(UnkStruct_02019948 *a);
-    void func_ov011_0212d104(UnkStruct_02019948 *a);
+    void func_ov011_0212d140(ModelRender *a);
+    void func_ov011_0212d12c(ModelRender *a);
+    void func_ov011_0212d118(ModelRender *a);
+    void func_ov011_0212d104(ModelRender *a);
     void ApplyMaterialTextureIds();
     void StartBodyAnimation(Unk02018e74A *a, s32 b, u32 c, s32 d, u16 e);
     void MoveAnimationObjects(s32 a, s32 b);

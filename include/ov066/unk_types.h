@@ -94,7 +94,7 @@ public:
     BOOL SetCurrentFunc(Unk02178b04Fn a, s32 b);
 
     /* 3f4 */ UnkStruct_020194e0 mJugemCloudAndBodyNsbmdAndNsbca[2];
-    /* 544 */ UnkStruct_02018c3c mJugemWaitNsbtp;
+    /* 544 */ AnimationHolder mJugemWaitNsbtp;
     /* 570 */ Unk02178b04Fn mCurrentFunc;
     /* 578 */ Unk02178b04Fn mPrevFunc;
     /* 580 */ ColliderParams mColliderParams;

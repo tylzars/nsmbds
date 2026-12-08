@@ -606,7 +606,7 @@ s32 SurfaceJumper::DrawObject() {
     func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
     ConcatRotationsYXZ(&data_0208b6e8, rotation.mAngleX, rotation.mAngleY, rotation.mAngleZ);
     RefreshDrawScale();
-    mPukupukuNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
+    mPukupukuNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
     mPukupukuNsbmdAndNsbca.DrawWithScale(&mDrawScale);
     return 1;
 }

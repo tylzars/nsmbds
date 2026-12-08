@@ -150,12 +150,12 @@ s32 ObjE3Ring::TryCreateModelsOrLocateTexture() {
     if (mObjE3RingNsbmd.InitModelRenderObject(FindSlotFileData(0x5a5), 0, 0) == 0) {
         return FALSE;
     }
-    if (((UnkStruct_02018c3c *) &mTexturePatternAnimation.mUnk_00)
+    if (((AnimationHolder *) &mTexturePatternAnimation.mUnk_00)
             ->InitAnimationObject(&mObjE3RingNsbmd.mRenderObject, FindSlotFileData(0x5a6), 0,
-                                  mObjE3RingNsbmd.mUnk_5c) == 0) {
+                                  mObjE3RingNsbmd.mTextureResource) == 0) {
         return FALSE;
     }
-    ((UnkStruct_02018c3c *) &mTexturePatternAnimation.mUnk_00)->func_02018e28(0, 0);
+    ((AnimationHolder *) &mTexturePatternAnimation.mUnk_00)->SetupAnimationAndFrame(0, 0);
     return TRUE;
 }
 
@@ -223,7 +223,7 @@ s32 ObjE3Ring::TryInitOnCreate() {
         mPrevPlayerOffsets[i].mX = mPlayerOffsets[i].mX;
         mPrevPlayerOffsets[i].mY = mPlayerOffsets[i].mY;
     }
-    *mTexturePatternAnimation.mUnk_00.mUnk_14 = 0x1000;
+    *mTexturePatternAnimation.mUnk_00.mAnimationObject = 0x1000;
     SetCurrentFunc(&ObjE3Ring::AdvanceUntilPlayerInside, 0);
     return TRUE;
 }
@@ -248,7 +248,7 @@ s32 ObjE3Ring::DrawObject() {
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
     func_02044888(&data_0208b6e8, b.mAngleY);
     func_0204485c(&data_0208b6e8, b.mAngleZ);
-    mObjE3RingNsbmd.mUnk_60 = data_0208b6e8;
+    mObjE3RingNsbmd.mDrawMatrix = data_0208b6e8;
     mObjE3RingNsbmd.DrawWithScale(&mScale);
     return TRUE;
 }

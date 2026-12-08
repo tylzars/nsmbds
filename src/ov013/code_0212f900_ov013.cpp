@@ -3745,12 +3745,12 @@ void KoopaNew::DrawFirstKind() {
     Rotation ownRotation = mRotation;
     func_02044814(&data_0208b6e8, ownPos.x, ownPos.y, ownPos.z);
     ConcatRotationsYXZ(&data_0208b6e8, ownRotation.mAngleX, ownRotation.mAngleY, ownRotation.mAngleZ);
-    mBodyModel.mUnk_60 = data_0208b6e8;
+    mBodyModel.mDrawMatrix = data_0208b6e8;
     if (mIsFlashing != 0) {
-        NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModel.mUnk_58, 1);
+        NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModel.mModelResource, 1);
         UnkStruct_02018fb8 *modelPtr = &mBodyModel;
         modelPtr->DrawWithScale(&mScale);
-        NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModel.mUnk_58, 0);
+        NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModel.mModelResource, 0);
     } else {
         UnkStruct_02018fb8 *modelPtr = &mBodyModel;
         modelPtr->DrawWithScale(&mScale);
@@ -3769,7 +3769,7 @@ void KoopaNew::DrawSecondModel() {
     Rotation ownRotation = mRotation;
     func_02044814(&data_0208b6e8, ownPos.x, ownPos.y, ownPos.z);
     ConcatRotationsYXZ(&data_0208b6e8, ownRotation.mAngleX, ownRotation.mAngleY, ownRotation.mAngleZ);
-    mSecondModel.mUnk_60 = data_0208b6e8;
+    mSecondModel.mDrawMatrix = data_0208b6e8;
     UnkStruct_020194e0 *secondModelPtr = &mSecondModel;
     secondModelPtr->DrawWithScale(&mScale);
 }
@@ -3779,12 +3779,12 @@ void KoopaNew::DrawSecondKind() {
     Rotation ownRotation = mRotation;
     func_02044814(&data_0208b6e8, ownPos.x, ownPos.y, ownPos.z);
     ConcatRotationsYXZ(&data_0208b6e8, ownRotation.mAngleX, ownRotation.mAngleY, ownRotation.mAngleZ);
-    mBodyModel.mUnk_60 = data_0208b6e8;
+    mBodyModel.mDrawMatrix = data_0208b6e8;
     if (mIsFlashing != 0) {
-        NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModel.mUnk_58, 1);
+        NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModel.mModelResource, 1);
         UnkStruct_02018fb8 *modelPtr = &mBodyModel;
         modelPtr->DrawWithScale(&mScale);
-        NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModel.mUnk_58, 0);
+        NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModel.mModelResource, 0);
     } else {
         UnkStruct_02018fb8 *modelPtr = &mBodyModel;
         modelPtr->DrawWithScale(&mScale);
@@ -3806,12 +3806,12 @@ void KoopaNew::DrawThirdKind() {
     Rotation ownRotation = mRotation;
     func_02044814(&data_0208b6e8, ownPos.x, ownPos.y, ownPos.z);
     ConcatRotationsYXZ(&data_0208b6e8, ownRotation.mAngleX, ownRotation.mAngleY, ownRotation.mAngleZ);
-    mBodyModel.mUnk_60 = data_0208b6e8;
+    mBodyModel.mDrawMatrix = data_0208b6e8;
     if (mIsFlashing != 0) {
-        NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModel.mUnk_58, 1);
+        NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModel.mModelResource, 1);
         UnkStruct_02018fb8 *modelPtr = &mBodyModel;
         modelPtr->DrawWithScale(&mScale);
-        NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModel.mUnk_58, 0);
+        NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModel.mModelResource, 0);
     } else {
         UnkStruct_02018fb8 *modelPtr = &mBodyModel;
         modelPtr->DrawWithScale(&mScale);
@@ -4069,7 +4069,7 @@ void UnkStruct_0212fae0::AdvanceAtPos(Vector *pos) {
     mRotation.mAngleZ += mRotationPerCall;
 }
 
-void UnkStruct_0212fae0::Draw(UnkStruct_02019948 *modelList) {
+void UnkStruct_0212fae0::Draw(ModelRender *modelList) {
     s32 pieceIndex = mPieceIndex;
     if (pieceIndex < 0 || pieceIndex >= 6) {
         return;
@@ -4083,7 +4083,7 @@ void UnkStruct_0212fae0::Draw(UnkStruct_02019948 *modelList) {
     unitScale.z = 0x1000;
     func_02044814(&data_0208b6e8, ownPos.x, ownPos.y, ownPos.z);
     ConcatRotationsYXZ(&data_0208b6e8, ownRotation.mAngleX, ownRotation.mAngleY, ownRotation.mAngleZ);
-    modelList[pieceIndex].mUnk_60 = data_0208b6e8;
+    modelList[pieceIndex].mDrawMatrix = data_0208b6e8;
     modelList[pieceIndex].DrawWithScale(&unitScale);
 }
 

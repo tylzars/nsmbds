@@ -342,7 +342,7 @@ public:
     void StopAtLeftLimit();
     void MoveLeftOnCreatorState();
 
-    /* 120 */ UnkStruct_02019948 mShellGreenBNsbmd;
+    /* 120 */ ModelRender mShellGreenBNsbmd;
     /* 1b0 */ Unk020d598cFn mStateHandler;
     /* 1b8 */ s32 mStateNumber;
     /* 1bc */ TitleSequence *mCreator;
@@ -534,7 +534,7 @@ public:
     virtual void NotifyEndRequested();
     virtual s32 TryCreateModelsOrLocateTexture();
 
-    /* 120 */ UnkStruct_02019948 mSLogoNsbmd;
+    /* 120 */ ModelRender mSLogoNsbmd;
     /* 1b0 */ Unk020d8918Fn mStateHandler;
     /* 1b8 */ s32 mStateNumber;
     /* 1bc */ TitleSequence *mCreator;

@@ -38,7 +38,7 @@ s32 AnimatedModelObject::DrawObject() {
     }
     func_v67();
     if (mAlpha != 0xff) {
-        NNS_G3dMdlSetMdlAlphaAll(mModel.mUnk_58, mAlpha);
+        NNS_G3dMdlSetMdlAlphaAll(mModel.mModelResource, mAlpha);
     }
     drawPos.x = drawPos.x + mDrawOffset.mX;
     drawPos.y = drawPos.y + mDrawOffset.mY;
@@ -54,11 +54,11 @@ s32 AnimatedModelObject::DrawObject() {
         ConcatTranslationMatrix(&data_0208b6e8, 0, -mRotationOffset.mY, 0);
     }
     func_0204485c(&data_0208b6e8, drawAngles.mAngleZ);
-    mModel.mUnk_60 = data_0208b6e8;
+    mModel.mDrawMatrix = data_0208b6e8;
     if (mIsFogEnabled != 0) {
-        NNS_G3dMdlSetMdlFogEnableFlagAll(mModel.mUnk_58, 1);
+        NNS_G3dMdlSetMdlFogEnableFlagAll(mModel.mModelResource, 1);
         mModel.DrawWithScale(&mDrawScale);
-        NNS_G3dMdlSetMdlFogEnableFlagAll(mModel.mUnk_58, 0);
+        NNS_G3dMdlSetMdlFogEnableFlagAll(mModel.mModelResource, 0);
     } else {
         mModel.DrawWithScale(&mDrawScale);
     }

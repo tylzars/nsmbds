@@ -479,7 +479,7 @@ s32 VPakkun::DrawObject() {
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     func_0204485c(&data_0208b6e8, v2.mAngleZ);
     func_02044888(&data_0208b6e8, v2.mAngleY);
-    mVPakkunNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
+    mVPakkunNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
     if (mUnk_599 != 0) {
         mVPakkunNsbmdAndNsbca.mRenderObject.mFlag = mVPakkunNsbmdAndNsbca.mRenderObject.mFlag | 4;
     } else {

@@ -578,7 +578,7 @@ s32 FlyingBlock::DrawObject() {
         v1.y = mPos.y;
         v1.z = mPos.z;
         Unk0216ded8Fn v2 = func_v9_inline(this);
-        UnkStruct_02019948 *v3;
+        ModelRender *v3;
         BOOL v5 = mCurrentFunc == v2;
         if (v5) {
             v3 = &mPataBlockNsbmdAndNsbca;
@@ -595,12 +595,12 @@ s32 FlyingBlock::DrawObject() {
         }
         func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
         ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
-        func_0205a2d8(v3->mUnk_58, 1, 0x80);
-        func_0205a2d8(v3->mUnk_58, 1, 0x400);
-        v3->mUnk_60 = data_0208b6e8;
+        func_0205a2d8(v3->mModelResource, 1, 0x80);
+        func_0205a2d8(v3->mModelResource, 1, 0x400);
+        v3->mDrawMatrix = data_0208b6e8;
         if (mIsFading != 0) {
-            func_0205a270(v3->mUnk_58, 1, 0x1f0000);
-            NNS_G3dMdlSetMdlAlphaAll(v3->mUnk_58, mFadeAlpha);
+            func_0205a270(v3->mModelResource, 1, 0x1f0000);
+            NNS_G3dMdlSetMdlAlphaAll(v3->mModelResource, mFadeAlpha);
         }
         v3->DrawWithScale(&mScale);
     }

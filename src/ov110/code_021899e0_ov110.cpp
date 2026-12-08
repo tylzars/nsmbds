@@ -348,8 +348,8 @@ s32 WAwa::DrawObject() {
     func_02044888(&data_0208b6e8, v2.mAngleY);
     func_020448b4(&data_0208b6e8, v2.mAngleX);
     func_0204485c(&data_0208b6e8, v2.mAngleZ);
-    mModel.mUnk_60 = data_0208b6e8;
-    UnkStruct_02019948 *p = &mModel;
+    mModel.mDrawMatrix = data_0208b6e8;
+    ModelRender *p = &mModel;
     p->DrawWithScale(&mDrawScale);
     return 1;
 }

@@ -48,7 +48,7 @@ public:
     BOOL SetCurrentFunc(Unk02179194Fn a, s32 b);
 
     /* 3f4 */ UnkStruct_020194e0 mMetBodyNsbmdAndMetNsbca;
-    /* 49c */ UnkStruct_02019948 mMetShellNsbmd;
+    /* 49c */ ModelRender mMetShellNsbmd;
     /* 52c */ Unk02179194Fn mCurrentFunc;
     /* 534 */ Unk02179194Fn mPrevFunc;
     /* 53c */ ColliderParams mColliderParams;
@@ -154,8 +154,8 @@ public:
     BOOL SetCurrentFunc(Unk02179434Fn a, s32 b);
 
     /* 3f4 */ UnkStruct_020194e0 mBilikyuNsbmdAndNsbca;
-    /* 49c */ UnkStruct_02019948 mElecNsbmd;
-    /* 52c */ UnkStruct_02018c3c mElecNsbtp;
+    /* 49c */ ModelRender mElecNsbmd;
+    /* 52c */ AnimationHolder mElecNsbtp;
     /* 558 */ UnkStruct_02018f28 mElecNsbta;
     /* 570 */ u8 pad_570[8];
     /* 578 */ Unk02179434Fn mCurrentFunc;

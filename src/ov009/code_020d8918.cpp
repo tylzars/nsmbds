@@ -58,7 +58,7 @@ s32 SLogo::DrawObject() {
         return TRUE;
     }
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    mSLogoNsbmd.mUnk_60 = data_0208b6e8;
+    mSLogoNsbmd.mDrawMatrix = data_0208b6e8;
     mSLogoNsbmd.DrawWithScale(&mScale);
     return TRUE;
 }
@@ -77,7 +77,7 @@ void SLogo::StartBlendAlphaOnCreatorState() {
     }
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 0xe, 0, 0x1f);
     mUnk_1c0 = 0;
-    NNS_G3dMdlSetMdlAlphaAll(mSLogoNsbmd.mUnk_58, 0);
+    NNS_G3dMdlSetMdlAlphaAll(mSLogoNsbmd.mModelResource, 0);
     SetState(1);
 }
 
@@ -93,7 +93,7 @@ void SLogo::func_ov009_020d89c4() {
         mCreator->mLogo.mExtraLayersShown = 1;
         SetState(2);
     }
-    NNS_G3dMdlSetMdlAlphaAll(mSLogoNsbmd.mUnk_58, mUnk_1c0 >> 8);
+    NNS_G3dMdlSetMdlAlphaAll(mSLogoNsbmd.mModelResource, mUnk_1c0 >> 8);
 }
 
 void SLogo::NopStateHandler() {}

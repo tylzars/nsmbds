@@ -49,8 +49,8 @@ public:
     BOOL AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0217c6b8Fn *a);
 
-    /* 4a0 */ UnkStruct_02019948 mSideModel;
-    /* 530 */ UnkStruct_02019948 mSegmentModel;
+    /* 4a0 */ ModelRender mSideModel;
+    /* 530 */ ModelRender mSegmentModel;
     /* 5c0 */ TileContact mCrawlContact;
     /* 678 */ Vector mCrawlPos;
     /* 688 */ UnkStruct_020030d8 mCrawlPath[128];

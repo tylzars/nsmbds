@@ -61,9 +61,9 @@ public:
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk02178464Fn *a);
 
-    /* 4bc */ UnkStruct_02019948 mGoremHead1Nsbmd;
-    /* 54c */ UnkStruct_02018c3c mGoremNsbtp;
-    /* 578 */ UnkStruct_02018c3c mGoremHeadNsbtp;
+    /* 4bc */ ModelRender mGoremHead1Nsbmd;
+    /* 54c */ AnimationHolder mGoremNsbtp;
+    /* 578 */ AnimationHolder mGoremHeadNsbtp;
     /* 5a4 */ UnkStruct_020030e8 mUnk_5a4;
     /* 614 */ u8 pad_614[8];
     /* 61c */ Bounds mHeadBounds;

@@ -54,16 +54,16 @@ BOOL ShellModel::Draw(BOOL drawFlag, u32 b, u32 diffuseColor, u32 ambientColor, 
     } else {
         mModel.mRenderObject.mFlag &= ~4;
     }
-    material = mModel.func_0201980c(0);
-    func_0205a2d8(mModel.mUnk_58, 1, 0x40);
-    func_0205a2d8(mModel.mUnk_58, 1, 0x80);
-    NNS_G3dMdlSetMdlDiffAll(mModel.mUnk_58, diffuseColor);
-    NNS_G3dMdlSetMdlAmbAll(mModel.mUnk_58, *(u16 *) &ambientColor);
+    material = mModel.GetMatData(0);
+    func_0205a2d8(mModel.mModelResource, 1, 0x40);
+    func_0205a2d8(mModel.mModelResource, 1, 0x80);
+    NNS_G3dMdlSetMdlDiffAll(mModel.mModelResource, diffuseColor);
+    NNS_G3dMdlSetMdlAmbAll(mModel.mModelResource, *(u16 *) &ambientColor);
     if (drawUntexturedPass != 0) {
-        NNS_G3dMdlSetMdlPolygonModeAll(mModel.mUnk_58, 2);
+        NNS_G3dMdlSetMdlPolygonModeAll(mModel.mModelResource, 2);
         material->mTexImageParam = 0;
         mModel.DrawWithoutTransformSetup();
-        NNS_G3dMdlSetMdlPolygonModeAll(mModel.mUnk_58, 0);
+        NNS_G3dMdlSetMdlPolygonModeAll(mModel.mModelResource, 0);
         material->mTexImageParam = gMatTexImageParam;
     } else {
         mModel.DrawWithoutTransformSetup();
@@ -108,7 +108,7 @@ BOOL CapModel::TryInitModelAndAnm(u8 a) {
     if (mModel.InitModelRenderObject(FindSlotFileData(gCapModelFileIdByCharacter[a]), 0, 1) == 0) {
         return 0;
     }
-    return ((UnkStruct_02018c3c *) &mAnimation)
+    return ((AnimationHolder *) &mAnimation)
                ->InitAnimationObject(&mModel.mRenderObject, FindSlotFileData(0xc51b06ce), 0, 0) != 0;
 }
 
@@ -122,10 +122,10 @@ BOOL CapModel::Draw(BOOL drawFlag, u32 frameIndexFixed, u32 paletteRow, u32 diff
         case 6:
         case 7:
         case 8:
-            *mAnimation.mUnk_14 = frameIndexFixed;
+            *mAnimation.mAnimationObject = frameIndexFixed;
             break;
         default:
-            *mAnimation.mUnk_14 = mFrameCounter.mUnk_04;
+            *mAnimation.mAnimationObject = mFrameCounter.mUnk_04;
             mFrameCounter.func_0201feb8();
             break;
     }
@@ -134,17 +134,17 @@ BOOL CapModel::Draw(BOOL drawFlag, u32 frameIndexFixed, u32 paletteRow, u32 diff
     } else {
         mModel.mRenderObject.mFlag &= ~4;
     }
-    material = mModel.func_0201980c(0);
+    material = mModel.GetMatData(0);
     material->mTexPlttBase = gCapPaletteOffsetByRow[paletteRow] + gMatTexPlttBases[mTableIndex];
-    func_0205a2d8(mModel.mUnk_58, 1, 0x40);
-    func_0205a2d8(mModel.mUnk_58, 1, 0x80);
-    NNS_G3dMdlSetMdlDiffAll(mModel.mUnk_58, *(u16 *) &diffuseColor);
-    NNS_G3dMdlSetMdlAmbAll(mModel.mUnk_58, *(u16 *) &ambientColor);
+    func_0205a2d8(mModel.mModelResource, 1, 0x40);
+    func_0205a2d8(mModel.mModelResource, 1, 0x80);
+    NNS_G3dMdlSetMdlDiffAll(mModel.mModelResource, *(u16 *) &diffuseColor);
+    NNS_G3dMdlSetMdlAmbAll(mModel.mModelResource, *(u16 *) &ambientColor);
     if (drawUntexturedPass != 0) {
-        NNS_G3dMdlSetMdlPolygonModeAll(mModel.mUnk_58, 2);
+        NNS_G3dMdlSetMdlPolygonModeAll(mModel.mModelResource, 2);
         material->mTexImageParam = 0;
         mModel.DrawWithoutTransformSetup();
-        NNS_G3dMdlSetMdlPolygonModeAll(mModel.mUnk_58, 0);
+        NNS_G3dMdlSetMdlPolygonModeAll(mModel.mModelResource, 0);
         material->mTexImageParam = gMatTexImageParams[mTableIndex];
     } else {
         mModel.DrawWithoutTransformSetup();
@@ -156,8 +156,8 @@ void CapModel::StartKindAnimation(s32 kind, BOOL modelIndex, s32 c) {
     const CapKindRow *row;
 
     mKind = kind;
-    ((UnkStruct_02018c3c *) &mAnimation)
-        ->func_02018e28(gCapKindRows[mKind].mAnimationIndices[mTableIndex][modelIndex == 1], 0);
+    ((AnimationHolder *) &mAnimation)
+        ->SetupAnimationAndFrame(gCapKindRows[mKind].mAnimationIndices[mTableIndex][modelIndex == 1], 0);
     row = &gCapKindRows[mKind];
     mFrameCounter.ResetFrameCounter(mUnk_b0, row->mCounterFlags, row->mSpeedPerCall, row->mStartFrame);
 }

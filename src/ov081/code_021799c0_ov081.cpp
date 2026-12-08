@@ -217,16 +217,16 @@ s32 UnkStruct_0217b728::DrawObject() {
     RefreshDrawScale();
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
-    mUnk_3f4.mUnk_60 = data_0208b6e8;
+    mUnk_3f4.mDrawMatrix = data_0208b6e8;
     if (mUnk_5fc != 0) {
         mUnk_3f4.mRenderObject.mFlag = mUnk_3f4.mRenderObject.mFlag | 4;
     } else {
         mUnk_3f4.mRenderObject.mFlag = mUnk_3f4.mRenderObject.mFlag & ~4;
     }
     if (mFirstTimer != 0) {
-        NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_3f4.mUnk_58, 1);
+        NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_3f4.mModelResource, 1);
         mUnk_3f4.DrawWithScale(&mDrawScale);
-        NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_3f4.mUnk_58, 0);
+        NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_3f4.mModelResource, 0);
     } else {
         mUnk_3f4.DrawWithScale(&mDrawScale);
     }

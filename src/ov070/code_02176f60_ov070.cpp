@@ -40,12 +40,12 @@ s32 KeronpaBody::TryCreateModelsOrLocateTexture() {
     if (mKeronpaBodyNsbmd.InitModelRenderObject(FindSlotFileData(0x56d), 0, 0) == 0) {
         return FALSE;
     }
-    if (((UnkStruct_02018c3c *) &mKeronpaBodyNsbtp)
+    if (((AnimationHolder *) &mKeronpaBodyNsbtp)
             ->InitAnimationObject(&mKeronpaBodyNsbmd.mRenderObject, FindSlotFileData(0x56e), 0,
-                                  mKeronpaBodyNsbmd.mUnk_5c) == 0) {
+                                  mKeronpaBodyNsbmd.mTextureResource) == 0) {
         return FALSE;
     }
-    *mKeronpaBodyNsbtp.mUnk_14 = 0;
+    *mKeronpaBodyNsbtp.mAnimationObject = 0;
     return TRUE;
 }
 
@@ -102,13 +102,13 @@ BOOL KeronpaBody::AdvanceNormalState() {
     mTargetVelocity.y = v3;
     AdvancePosByVelocity();
     mUnk_4ac = mUnk_4ac + 1;
-    *mKeronpaBodyNsbtp.mUnk_14 = (mUnk_4ac & 7) << 12;
+    *mKeronpaBodyNsbtp.mAnimationObject = (mUnk_4ac & 7) << 12;
     return TRUE;
 }
 
 s32 KeronpaBody::DrawObject() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    mKeronpaBodyNsbmd.mUnk_60 = data_0208b6e8;
+    mKeronpaBodyNsbmd.mDrawMatrix = data_0208b6e8;
     mKeronpaBodyNsbmd.DrawWithScale(&mScale);
     return TRUE;
 }

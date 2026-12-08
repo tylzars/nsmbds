@@ -73,7 +73,7 @@ BOOL Bilikyu::AdvanceElecShown(s32 a) {
         UpdateBobOffset();
         mBilikyuNsbmdAndNsbca.mUnk_90.func_0201feb8();
         mElecNsbtp.AdvanceAnimationFrame();
-        *mElecNsbta.mUnk_14 = mElecNsbtp.mUnk_20.mUnk_04;
+        *mElecNsbta.mAnimationObject = mElecNsbtp.mFrameCounter.mUnk_04;
     }
     return TRUE;
 }
@@ -106,10 +106,11 @@ s32 Bilikyu::TryCreateModelsOrLocateTexture() {
     if (mElecNsbmd.InitModelRenderObject(FindSlotFileData(0x4f9), 0, 0) == 0) {
         return FALSE;
     }
-    if (mElecNsbtp.func_02018cf4(&mElecNsbmd.mRenderObject, FindSlotFileData(0x4fb), 0, mElecNsbmd.mUnk_5c) == 0) {
+    if (mElecNsbtp.InitAnimationObjectAndCounter(&mElecNsbmd.mRenderObject, FindSlotFileData(0x4fb), 0,
+                                                 mElecNsbmd.mTextureResource) == 0) {
         return FALSE;
     }
-    return ((UnkStruct_02018c3c *) &mElecNsbta)
+    return ((AnimationHolder *) &mElecNsbta)
                ->InitAnimationObject(&mElecNsbmd.mRenderObject, FindSlotFileData(0x4fa), 0, 0) != 0;
 }
 
@@ -172,12 +173,12 @@ s32 Bilikyu::DrawObject() {
     func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
     ConcatRotationsYXZ(&data_0208b6e8, drawRotation.mAngleX, drawRotation.mAngleY, drawRotation.mAngleZ);
     RefreshDrawScale();
-    mBilikyuNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
+    mBilikyuNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
     mBilikyuNsbmdAndNsbca.DrawWithScale(&mDrawScale);
     Unk02179434Fn elecShownFunc = &Bilikyu::AdvanceElecShown;
     BOOL isElecShown = mCurrentFunc == elecShownFunc;
     if (isElecShown != 0) {
-        mElecNsbmd.mUnk_60 = data_0208b6e8;
+        mElecNsbmd.mDrawMatrix = data_0208b6e8;
         mElecNsbmd.DrawWithScale(&mDrawScale);
     }
     return TRUE;

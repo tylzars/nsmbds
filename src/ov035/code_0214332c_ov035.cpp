@@ -36,11 +36,12 @@ s32 Bakudan::TryCreateModelsOrLocateTexture() {
         return FALSE;
     }
     void *v3 = FindSlotFileData(0x4b1);
-    if (((UnkStruct_02018c3c *) &mBakudanNsbtp)
-            ->InitAnimationObject(&mBakudanNsbmdAndNsbca.mRenderObject, v3, 0, mBakudanNsbmdAndNsbca.mUnk_5c) == 0) {
+    if (((AnimationHolder *) &mBakudanNsbtp)
+            ->InitAnimationObject(&mBakudanNsbmdAndNsbca.mRenderObject, v3, 0,
+                                  mBakudanNsbmdAndNsbca.mTextureResource) == 0) {
         return FALSE;
     }
-    *mBakudanNsbtp.mUnk_14 = 0;
+    *mBakudanNsbtp.mAnimationObject = 0;
     return TRUE;
 }
 
@@ -216,7 +217,7 @@ s32 Bakudan::DrawObject() {
     func_ov000_020a04c0(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
     ConcatRotationsYXZ(&data_0208b6e8, b.mAngleX, b.mAngleY, b.mAngleZ);
-    mBakudanNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
+    mBakudanNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
     mBakudanNsbmdAndNsbca.DrawWithScale(&mScale);
     return TRUE;
 }

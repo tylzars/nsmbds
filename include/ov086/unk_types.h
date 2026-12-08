@@ -29,7 +29,7 @@ public:
     void RemoveLinesFromList();
     void InitLines(s32 a);
 
-    /* 3f4 */ UnkStruct_02019948 mModel;
+    /* 3f4 */ ModelRender mModel;
     /* 484 */ ThreePartQuad mThreePartQuad;
     /* 4b8 */ UnkStruct_020030e8 mLines[3];
     /* 608 */ Vector mQuadOffset;
@@ -54,7 +54,7 @@ public:
     BOOL SetCurrentFunc(Unk0217ec9cFn a, s32 b);
 
     /* 3f4 */ UnkStruct_020194e0 mSandTornadoNsbmdAndNsbca;
-    /* 49c */ UnkStruct_02018c3c mSandTornadoNsbta;
+    /* 49c */ AnimationHolder mSandTornadoNsbta;
     /* 4c8 */ Unk0217ec9cFn mCurrentFunc;
     /* 4d0 */ Unk0217ec9cFn mPrevFunc;
     /* 4d8 */ s32 mUnk_4d8;

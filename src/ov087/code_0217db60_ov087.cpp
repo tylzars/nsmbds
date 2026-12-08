@@ -59,7 +59,7 @@ s32 WMaruta::DrawObject() {
     func_0204485c(&data_0208b6e8, v2.mAngleZ);
     func_020448b4(&data_0208b6e8, v2.mAngleX);
     func_02044888(&data_0208b6e8, v2.mAngleY);
-    mWMarutaNsbmd.mUnk_60 = data_0208b6e8;
+    mWMarutaNsbmd.mDrawMatrix = data_0208b6e8;
     mWMarutaNsbmd.DrawWithScale(&mScale);
     return TRUE;
 }

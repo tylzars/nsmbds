@@ -103,8 +103,9 @@ s32 WaterlandUzu::TryCreateModelsOrLocateTexture() {
     if (mWaterlandUzuNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
-    return mWaterlandUzuNsbta.func_02018cf4(&mWaterlandUzuNsbmdAndNsbca.mRenderObject, FindSlotFileData(0x612), 0,
-                                            mWaterlandUzuNsbmdAndNsbca.mUnk_5c) != 0;
+    return mWaterlandUzuNsbta.InitAnimationObjectAndCounter(&mWaterlandUzuNsbmdAndNsbca.mRenderObject,
+                                                            FindSlotFileData(0x612), 0,
+                                                            mWaterlandUzuNsbmdAndNsbca.mTextureResource) != 0;
 }
 
 s32 WaterlandUzu::TryInitOnCreate() {
@@ -115,8 +116,8 @@ s32 WaterlandUzu::TryInitOnCreate() {
     mScale.y = 0x1200;
     mScale.z = 0x1200;
     mPos.z = 0x100000;
-    NNS_G3dMdlSetMdlPolygonID(mWaterlandUzuNsbmdAndNsbca.mUnk_58, 0, 5);
-    NNS_G3dMdlSetMdlPolygonID(mWaterlandUzuNsbmdAndNsbca.mUnk_58, 1, 6);
+    NNS_G3dMdlSetMdlPolygonID(mWaterlandUzuNsbmdAndNsbca.mModelResource, 0, 5);
+    NNS_G3dMdlSetMdlPolygonID(mWaterlandUzuNsbmdAndNsbca.mModelResource, 1, 6);
     mWaterlandUzuNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
     mWaterlandUzuNsbta.StartAnimation(0, 0, 0x800, 0);
     mUnk_4e5 = mUnk_08 & 1;
@@ -130,7 +131,7 @@ s32 WaterlandUzu::DrawObject() {
     func_02044888(&data_0208b6e8, mRotation.mAngleY);
     func_020448b4(&data_0208b6e8, mRotation.mAngleX + 0x800);
     func_0204485c(&data_0208b6e8, mRotation.mAngleZ);
-    mWaterlandUzuNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
+    mWaterlandUzuNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
     mWaterlandUzuNsbmdAndNsbca.DrawWithScale(&mScale);
     return TRUE;
 }

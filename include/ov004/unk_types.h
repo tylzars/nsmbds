@@ -5,15 +5,15 @@
 #include "main/code_020a0edc.h"
 #include "main/code_02013c00.h"
 
-class UnkStruct_020ccaf4 {
+class DropSlot {
 public:
-    UnkStruct_020ccaf4();
-    ~UnkStruct_020ccaf4();
+    DropSlot();
+    ~DropSlot();
     void func_ov004_020cc5e8();
-    void func_ov004_020cc5e4();
+    void NopStateHandler();
     void func_ov004_020cc6a8();
     void AdvanceState();
-    void func_ov004_020cc90c();
+    void DrawByState();
 
     /* 00 */ u8 mState;
     /* 01 */ u8 mUnk_01;
@@ -50,7 +50,7 @@ public:
     void AdvanceState1();
     void AdvanceState0();
 
-    /* 120 */ UnkStruct_020ccaf4 mSlots[8];
+    /* 120 */ DropSlot mSlots[8];
     /* 220 */ ChoicePanel mUnk_220;
     /* 298 */ s32 mState;
     /* 29c */ s32 mStateTimer;

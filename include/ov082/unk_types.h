@@ -33,7 +33,7 @@ public:
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk0217b93cFn a, s32 b);
 
-    /* 3f4 */ UnkStruct_02019948 mIYukidamaNsbmd;
+    /* 3f4 */ ModelRender mIYukidamaNsbmd;
     /* 484 */ Unk0217b93cFn mCurrentFunc;
     /* 48c */ FixedTileBoundsRecord mUnk_48c;
     /* 49c */ FixedTileBoundsRecord mUnk_49c;
@@ -78,7 +78,7 @@ public:
     BOOL SetCurrentFunc(Unk0217babcFn a);
 
     /* 3f4 */ UnkStruct_020194e0 mModel;
-    /* 49c */ UnkStruct_02019948 mProjectileModel;
+    /* 49c */ ModelRender mProjectileModel;
     /* 52c */ Unk0217babcFn mCurrentFunc;
     /* 534 */ Unk0217babcFn mPrevFunc;
     /* 53c */ Vector mThrowNodePos;

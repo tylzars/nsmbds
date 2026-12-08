@@ -700,7 +700,7 @@ s32 Wanwan::DrawObject() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     func_02044888(&data_0208b6e8, mRotation.mAngleY);
     func_020448b4(&data_0208b6e8, mRotation.mAngleX);
-    mWanwanNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
+    mWanwanNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
     mWanwanNsbmdAndNsbca.DrawWithScale(&mDrawScale);
     mChain.DrawLinks();
     return TRUE;

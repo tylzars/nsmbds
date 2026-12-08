@@ -61,7 +61,7 @@ s32 UnkStruct_02185cd8::TryCreateModelsOrLocateTexture() {
     if (mUnk_3f4.InitModelRenderObject(FindSlotFileData(0x4e2), 0, 0) == 0) {
         return FALSE;
     }
-    if (mUnk_514.func_02018cf4(&mUnk_3f4.mRenderObject, FindSlotFileData(0x4e4), 0, 0) == 0) {
+    if (mUnk_514.InitAnimationObjectAndCounter(&mUnk_3f4.mRenderObject, FindSlotFileData(0x4e4), 0, 0) == 0) {
         return FALSE;
     }
     return mUnk_484.InitModelRenderObject(FindSlotFileData(0x502), 0, 0) != 0;
@@ -105,7 +105,7 @@ s32 UnkStruct_02185cd8::DrawObject() {
     func_ov000_020a04c0(&v1, &v2, 0);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     func_0204485c(&data_0208b6e8, v2.mAngleZ);
-    mUnk_3f4.mUnk_60 = data_0208b6e8;
+    mUnk_3f4.mDrawMatrix = data_0208b6e8;
     mUnk_3f4.DrawWithScale(&mScale);
     v1.x = mPos.x;
     v1.y = mPos.y;
@@ -116,7 +116,7 @@ s32 UnkStruct_02185cd8::DrawObject() {
     func_ov000_020a04c0(&v1, &v2, 0);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     func_0204485c(&data_0208b6e8, v2.mAngleZ);
-    mUnk_484.mUnk_60 = data_0208b6e8;
+    mUnk_484.mDrawMatrix = data_0208b6e8;
     mUnk_484.DrawWithScale(&mUnk_540);
     return TRUE;
 }

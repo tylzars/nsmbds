@@ -396,10 +396,10 @@ s32 UnkStruct_02189604::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
-    func_0205a2d8(mModel.mUnk_58, 1, 0x80);
-    func_0205a2d8(mModel.mUnk_58, 1, 0x400);
-    func_0205a2d8(mIHatenaBlockNsbmd.mUnk_58, 1, 0x80);
-    func_0205a2d8(mIHatenaBlockNsbmd.mUnk_58, 1, 0x400);
+    func_0205a2d8(mModel.mModelResource, 1, 0x80);
+    func_0205a2d8(mModel.mModelResource, 1, 0x400);
+    func_0205a2d8(mIHatenaBlockNsbmd.mModelResource, 1, 0x80);
+    func_0205a2d8(mIHatenaBlockNsbmd.mModelResource, 1, 0x400);
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
@@ -509,12 +509,12 @@ s32 UnkStruct_02189604::DrawObject() {
             drawPos.y += 0x8000 - (data_02080304[(((u16) mRotation.mAngleX >> 4) << 1) + 1] << 3);
             func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
             ConcatRotationsYXZ(&data_0208b6e8, drawAngles.mAngleX, drawAngles.mAngleY, drawAngles.mAngleZ);
-            mModel.mUnk_60 = data_0208b6e8;
+            mModel.mDrawMatrix = data_0208b6e8;
             mModel.DrawWithScale(&mScale);
         } else {
             func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
             ConcatRotationsYXZ(&data_0208b6e8, drawAngles.mAngleX, drawAngles.mAngleY, drawAngles.mAngleZ);
-            mIHatenaBlockNsbmd.mUnk_60 = data_0208b6e8;
+            mIHatenaBlockNsbmd.mDrawMatrix = data_0208b6e8;
             mIHatenaBlockNsbmd.DrawWithScale(&mScale);
         }
     }

@@ -61,7 +61,7 @@ s32 SHana::DrawObject() {
     Vector v1(mPos);
     v1.x = v1.x - mCreator->mScrollOffset;
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    mSHanaNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
+    mSHanaNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
     mSHanaNsbmdAndNsbca.DrawWithScale(&mScale);
     return TRUE;
 }

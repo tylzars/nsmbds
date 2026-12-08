@@ -1782,11 +1782,11 @@ s32 Chorotank::DrawObject() {
         func_ov000_020a04c0(&a, &b, 1);
         func_02044814(&data_0208b6e8, a.x, a.y, a.z);
         ConcatRotationsYXZ(&data_0208b6e8, b.mAngleX, b.mAngleY, b.mAngleZ);
-        mTireModel.mUnk_60 = data_0208b6e8;
+        mTireModel.mDrawMatrix = data_0208b6e8;
         if (mFogState != 0) {
-            NNS_G3dMdlSetMdlFogEnableFlagAll(mTireModel.mUnk_58, 1);
+            NNS_G3dMdlSetMdlFogEnableFlagAll(mTireModel.mModelResource, 1);
             mTireModel.DrawWithScale(&mScale);
-            NNS_G3dMdlSetMdlFogEnableFlagAll(mTireModel.mUnk_58, 0);
+            NNS_G3dMdlSetMdlFogEnableFlagAll(mTireModel.mModelResource, 0);
         } else {
             mTireModel.DrawWithScale(&mScale);
         }
@@ -1801,11 +1801,11 @@ s32 Chorotank::DrawObject() {
             func_ov000_020a04c0(&a, &b, 1);
             func_02044814(&data_0208b6e8, a.x, a.y, a.z);
             ConcatRotationsYXZ(&data_0208b6e8, b.mAngleX, b.mAngleY, b.mAngleZ);
-            mBodyModels[i].mUnk_60 = data_0208b6e8;
+            mBodyModels[i].mDrawMatrix = data_0208b6e8;
             if (mFogState != 0) {
-                NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModels[i].mUnk_58, 1);
+                NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModels[i].mModelResource, 1);
                 mBodyModels[i].DrawWithScale(&mScale);
-                NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModels[i].mUnk_58, 0);
+                NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModels[i].mModelResource, 0);
             } else {
                 mBodyModels[i].DrawWithScale(&mScale);
             }
@@ -1819,11 +1819,11 @@ s32 Chorotank::DrawObject() {
         func_ov000_020a04c0(&a, &b, 1);
         func_02044814(&data_0208b6e8, a.x, a.y, a.z);
         ConcatRotationsYXZ(&data_0208b6e8, b.mAngleX, b.mAngleY, b.mAngleZ);
-        mChoropuModel.mUnk_60 = data_0208b6e8;
+        mChoropuModel.mDrawMatrix = data_0208b6e8;
         if (mFogState != 0) {
-            NNS_G3dMdlSetMdlFogEnableFlagAll(mChoropuModel.mUnk_58, 1);
+            NNS_G3dMdlSetMdlFogEnableFlagAll(mChoropuModel.mModelResource, 1);
             mChoropuModel.DrawWithScale(&mDrawScale);
-            NNS_G3dMdlSetMdlFogEnableFlagAll(mChoropuModel.mUnk_58, 0);
+            NNS_G3dMdlSetMdlFogEnableFlagAll(mChoropuModel.mModelResource, 0);
         } else {
             mChoropuModel.DrawWithScale(&mDrawScale);
         }
@@ -1839,11 +1839,11 @@ s32 Chorotank::DrawObject() {
     func_ov000_020a04c0(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
     ConcatRotationsYXZ(&data_0208b6e8, b.mAngleX, b.mAngleY, b.mAngleZ);
-    mTireModel.mUnk_60 = data_0208b6e8;
+    mTireModel.mDrawMatrix = data_0208b6e8;
     if (mFogState != 0) {
-        NNS_G3dMdlSetMdlFogEnableFlagAll(mTireModel.mUnk_58, 1);
+        NNS_G3dMdlSetMdlFogEnableFlagAll(mTireModel.mModelResource, 1);
         mTireModel.DrawWithScale(&mScale);
-        NNS_G3dMdlSetMdlFogEnableFlagAll(mTireModel.mUnk_58, 0);
+        NNS_G3dMdlSetMdlFogEnableFlagAll(mTireModel.mModelResource, 0);
     } else {
         mTireModel.DrawWithScale(&mScale);
     }
@@ -1866,11 +1866,11 @@ s32 Chorotank::DrawObject() {
             func_ov000_020a04c0(&a, &b, 1);
             func_02044814(&data_0208b6e8, a.x, a.y, a.z);
             ConcatRotationsYXZ(&data_0208b6e8, b.mAngleX, b.mAngleY, b.mAngleZ);
-            mBodyModels[i].mUnk_60 = data_0208b6e8;
+            mBodyModels[i].mDrawMatrix = data_0208b6e8;
             if (mFogState != 0) {
-                NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModels[i].mUnk_58, 1);
+                NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModels[i].mModelResource, 1);
                 mBodyModels[i].DrawWithScale(&mScale);
-                NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModels[i].mUnk_58, 0);
+                NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModels[i].mModelResource, 0);
             } else {
                 mBodyModels[i].DrawWithScale(&mScale);
             }
@@ -1902,11 +1902,11 @@ s32 Chorotank::DrawObject() {
     func_ov000_020a04c0(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
     ConcatRotationsYXZ(&data_0208b6e8, b.mAngleX, b.mAngleY, b.mAngleZ);
-    mChoropuModel.mUnk_60 = data_0208b6e8;
+    mChoropuModel.mDrawMatrix = data_0208b6e8;
     if (mFogState != 0 || (mHurtTimer & 4) != 0) {
-        NNS_G3dMdlSetMdlFogEnableFlagAll(mChoropuModel.mUnk_58, 1);
+        NNS_G3dMdlSetMdlFogEnableFlagAll(mChoropuModel.mModelResource, 1);
         mChoropuModel.DrawWithScale(&mDrawScale);
-        NNS_G3dMdlSetMdlFogEnableFlagAll(mChoropuModel.mUnk_58, 0);
+        NNS_G3dMdlSetMdlFogEnableFlagAll(mChoropuModel.mModelResource, 0);
     } else {
         mChoropuModel.DrawWithScale(&mDrawScale);
     }

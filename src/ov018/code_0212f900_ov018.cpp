@@ -67,8 +67,8 @@ s32 Bosspuku::TryCreateModelsOrLocateTexture() {
         return 0;
     }
     void *c = FindSlotFileData(0x4e0);
-    return mBosspukuNsbtp.func_02018cf4(&mBosspukuNsbmdAndNsbca.mRenderObject, c, 0, mBosspukuNsbmdAndNsbca.mUnk_5c) !=
-           0;
+    return mBosspukuNsbtp.InitAnimationObjectAndCounter(&mBosspukuNsbmdAndNsbca.mRenderObject, c, 0,
+                                                        mBosspukuNsbmdAndNsbca.mTextureResource) != 0;
 }
 
 void Bosspuku::AddDamageAndStartHurt(s32 amount) {
@@ -974,12 +974,12 @@ s32 Bosspuku::DrawObject() {
     if (mDrawScaleOverride == 0) {
         RefreshDrawScale();
     }
-    mBosspukuNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
+    mBosspukuNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
     if (mFlashToggle != 0) {
-        NNS_G3dMdlSetMdlFogEnableFlagAll(mBosspukuNsbmdAndNsbca.mUnk_58, 1);
+        NNS_G3dMdlSetMdlFogEnableFlagAll(mBosspukuNsbmdAndNsbca.mModelResource, 1);
         UnkStruct_020194e0 *p = &mBosspukuNsbmdAndNsbca;
         p->DrawWithScale(&mDrawScale);
-        NNS_G3dMdlSetMdlFogEnableFlagAll(mBosspukuNsbmdAndNsbca.mUnk_58, 0);
+        NNS_G3dMdlSetMdlFogEnableFlagAll(mBosspukuNsbmdAndNsbca.mModelResource, 0);
     } else {
         UnkStruct_020194e0 *p = &mBosspukuNsbmdAndNsbca;
         p->DrawWithScale(&mDrawScale);

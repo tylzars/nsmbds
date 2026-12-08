@@ -7,19 +7,19 @@ _ZN18UnkStruct_020cc59cD0Ev kind:function(arm,size=0x28) addr:0x020cc554
 _ZN18UnkStruct_020cc59cD1Ev kind:function(arm,size=0x20) addr:0x020cc57c
 _ZN18UnkStruct_020cc59cC1Ev kind:function(arm,size=0x20) addr:0x020cc59c
 _Z19func_ov004_020cc5bcv kind:function(arm,size=0x28) addr:0x020cc5bc
-_ZN18UnkStruct_020ccaf419func_ov004_020cc5e4Ev kind:function(arm,size=0x4) addr:0x020cc5e4
-_ZN18UnkStruct_020ccaf419func_ov004_020cc5e8Ev kind:function(arm,size=0xc0) addr:0x020cc5e8
-_ZN18UnkStruct_020ccaf419func_ov004_020cc6a8Ev kind:function(arm,size=0x78) addr:0x020cc6a8
-_ZN18UnkStruct_020ccaf412AdvanceStateEv kind:function(arm,size=0x54) addr:0x020cc720
+_ZN8DropSlot15NopStateHandlerEv kind:function(arm,size=0x4) addr:0x020cc5e4
+_ZN8DropSlot19func_ov004_020cc5e8Ev kind:function(arm,size=0xc0) addr:0x020cc5e8
+_ZN8DropSlot19func_ov004_020cc6a8Ev kind:function(arm,size=0x78) addr:0x020cc6a8
+_ZN8DropSlot12AdvanceStateEv kind:function(arm,size=0x54) addr:0x020cc720
 _ZN18UnkStruct_020ccb0c16AdvanceOnExecuteEv kind:function(arm,size=0x38) addr:0x020cc774
 _ZN18UnkStruct_020ccb0c13AdvanceState1Ev kind:function(arm,size=0xf0) addr:0x020cc7ac
 _ZN18UnkStruct_020ccb0c13AdvanceState0Ev kind:function(arm,size=0x70) addr:0x020cc89c
-_ZN18UnkStruct_020ccaf419func_ov004_020cc90cEv kind:function(arm,size=0xa0) addr:0x020cc90c
+_ZN8DropSlot11DrawByStateEv kind:function(arm,size=0xa0) addr:0x020cc90c
 _ZN18UnkStruct_020ccb0c10DrawObjectEv kind:function(arm,size=0x90) addr:0x020cc9ac
 _ZN18UnkStruct_020ccb0c7ReleaseEv kind:function(arm,size=0x8) addr:0x020cca3c
 _ZN18UnkStruct_020ccb0c15TryInitOnCreateEv kind:function(arm,size=0xb0) addr:0x020cca44
-_ZN18UnkStruct_020ccaf4D1Ev kind:function(arm,size=0x4) addr:0x020ccaf4
-_ZN18UnkStruct_020ccaf4C1Ev kind:function(arm,size=0x14) addr:0x020ccaf8
+_ZN8DropSlotD1Ev kind:function(arm,size=0x4) addr:0x020ccaf4
+_ZN8DropSlotC1Ev kind:function(arm,size=0x14) addr:0x020ccaf8
 _ZN18UnkStruct_020ccb0cD0Ev kind:function(arm,size=0x4c) addr:0x020ccb0c
 _ZN18UnkStruct_020ccb0cD1Ev kind:function(arm,size=0x44) addr:0x020ccb58
 _ZN18UnkStruct_020ccb0cC1Ev kind:function(arm,size=0x54) addr:0x020ccb9c
@@ -35,6 +35,6 @@ _ZTV18UnkStruct_020cc59c kind:data(word[20]) addr:0x020cccc8
 @1276 kind:data(any) addr:0x020ccd20 local
 @1272 kind:data(any) addr:0x020ccd28 local
 data_ov004_020ccd30 kind:data(any) addr:0x020ccd30 ambiguous
-data_ov004_020ccd3c kind:data(any) addr:0x020ccd3c
+gDropSlotOamSources kind:data(any) addr:0x020ccd3c
 _ZTV18UnkStruct_020ccb0c kind:data(word[22]) addr:0x020ccd5c
-data_ov004_020ccdc0 kind:bss(size=0x18) addr:0x020ccdc0
+gDropSlotHandlers kind:bss(size=0x18) addr:0x020ccdc0

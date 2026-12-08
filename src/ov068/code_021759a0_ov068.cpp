@@ -623,10 +623,10 @@ s32 Met::DrawObject() {
     func_0204485c(&data_0208b6e8, drawRotation.mAngleZ);
     RefreshDrawScale();
     if (mModelKind == 2) {
-        mMetShellNsbmd.mUnk_60 = data_0208b6e8;
+        mMetShellNsbmd.mDrawMatrix = data_0208b6e8;
         mMetShellNsbmd.DrawWithScale(&mDrawScale);
     } else {
-        mMetBodyNsbmdAndMetNsbca.mUnk_60 = data_0208b6e8;
+        mMetBodyNsbmdAndMetNsbca.mDrawMatrix = data_0208b6e8;
         mMetBodyNsbmdAndMetNsbca.DrawWithScale(&mDrawScale);
     }
     return TRUE;

@@ -138,7 +138,7 @@ public:
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0215d25cFn *a);
 
-    /* 4bc */ UnkStruct_02019948 mProjectileModel;
+    /* 4bc */ ModelRender mProjectileModel;
     /* 54c */ Unk0215d25cFn *mCurrentFuncEntry;
     /* 550 */ Vector mThrowNodePos;
     /* 560 */ Vector mProjectilePos;
@@ -702,8 +702,8 @@ public:
     void SetCurrentFunc(Unk0216ded8Fn b, s32 c);
 
     /* 3f4 */ UnkStruct_020194e0 mPataBlockNsbmdAndNsbca;
-    /* 49c */ UnkStruct_02019948 mIHatenaNormalNsbmd;
-    /* 52c */ UnkStruct_02019948 mIHatenaBlockNsbmd;
+    /* 49c */ ModelRender mIHatenaNormalNsbmd;
+    /* 52c */ ModelRender mIHatenaBlockNsbmd;
     /* 5bc */ s8 mIsVisible;
     /* 5bd */ u8 pad_5bd[3];
     /* 5c0 */ Unk0216ded8Fn mCurrentFunc;
@@ -766,8 +766,8 @@ public:
     void SetCurrentFunc(Unk0216e058Fn a, s32 b);
 
     /* 3f4 */ UnkStruct_020194e0 mPataBlockNsbmdAndNsbca;
-    /* 49c */ UnkStruct_02019948 mIHatenaPataNsbmd;
-    /* 52c */ UnkStruct_02019948 mIHatenaBlockNsbmd;
+    /* 49c */ ModelRender mIHatenaPataNsbmd;
+    /* 52c */ ModelRender mIHatenaBlockNsbmd;
     /* 5bc */ Unk02018f28E mPataBlockNsbtp;
     /* 5dc */ Unk02018f28E mUnk_5dc;
     /* 5fc */ Unk0216e058FnB mEndTestFunc;
@@ -879,7 +879,7 @@ public:
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk02170144Fn a);
 
-    /* 3f4 */ UnkStruct_02019948 mWYouganNsbmd;
+    /* 3f4 */ ModelRender mWYouganNsbmd;
     /* 484 */ Unk02170144Fn mCurrentFunc;
     /* 48c */ Collider mSlotColliders[10];
     /* b6c */ UnkStruct_020030d8 mSlotPositions[10];

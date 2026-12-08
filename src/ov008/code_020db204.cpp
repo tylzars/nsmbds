@@ -62,11 +62,11 @@ inline Vector::Vector() {}
 void RoamingModel::DrawModelsWithTexPlttBase(MtxFx43 *a, Vector *b, Vector *c) {
     u16 tableValue = gTexturePaletteOffsetByKind[mKind];
     if (tableValue != 0xffff) {
-        NNSG3dResMatData *material = mBodyNsbmdAndNsbca.func_0201980c(0);
+        NNSG3dResMatData *material = mBodyNsbmdAndNsbca.GetMatData(0);
         u16 v6 = gTexturePaletteOffsetByKind[mKind];
         material->mTexPlttBase = v6 + gTexPlttBase;
     }
-    mBodyNsbmdAndNsbca.mUnk_60 = *a;
+    mBodyNsbmdAndNsbca.mDrawMatrix = *a;
     mBodyNsbmdAndNsbca.DrawWithScale(b);
     if (mKind == 0) {
         MtxFx43 nodeMatrix;
@@ -77,14 +77,14 @@ void RoamingModel::DrawModelsWithTexPlttBase(MtxFx43 *a, Vector *b, Vector *c) {
         func_020448b4(&data_0208b6e8, -0x4000);
         func_02044888(&data_0208b6e8, -0x8000);
         ConcatTranslationMatrix(&data_0208b6e8, 0, 0x5000, 0);
-        mSecondNsbmd.mUnk_60 = data_0208b6e8;
+        mSecondNsbmd.mDrawMatrix = data_0208b6e8;
         mSecondNsbmd.DrawWithScale(b);
     } else if (mKind == 1) {
         MtxFx43 translation;
         MtxFx43 combinedMatrix;
         func_02044814(&translation, 0, -c->y, 0);
         MTX_Concat43(&translation, a, &combinedMatrix);
-        mSecondNsbmd.mUnk_60 = combinedMatrix;
+        mSecondNsbmd.mDrawMatrix = combinedMatrix;
         mSecondNsbmd.DrawWithScale(b);
     }
 }

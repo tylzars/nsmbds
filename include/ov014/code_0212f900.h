@@ -67,7 +67,7 @@ public:
     void UpdateScalePulse();
     static BOOL LoadKuriboFiles();
 
-    /* 4bc */ UnkStruct_02018c3c mKuriboNsbtp;
+    /* 4bc */ AnimationHolder mKuriboNsbtp;
     /* 4e8 */ Collider mUnk_4e8;
     /* 598 */ s32 mColliderOffsetX;
     /* 59c */ s32 mColliderOffsetY;

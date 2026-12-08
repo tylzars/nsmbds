@@ -138,7 +138,7 @@ void Seesaw::func_ov089_0217e42c() {}
 void Seesaw::func_ov089_0217e3c0() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     func_0204485c(&data_0208b6e8, mRotation.mAngleZ);
-    mSeesawNsbmd.mUnk_60 = data_0208b6e8;
+    mSeesawNsbmd.mDrawMatrix = data_0208b6e8;
     mSeesawNsbmd.DrawWithScale(&mScale);
 }
 

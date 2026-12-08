@@ -903,21 +903,22 @@ s32 Gorem::TryCreateModelsOrLocateTexture() {
     if (mGoremHead1Nsbmd.InitModelRenderObject(FindSlotFileData(0x512), 0, 0) == 0) {
         return FALSE;
     }
-    if (mGoremNsbtp.func_02018cf4(&mModel.mRenderObject, FindSlotFileData(0x50e), 0, mModel.mUnk_5c) == 0) {
+    if (mGoremNsbtp.InitAnimationObjectAndCounter(&mModel.mRenderObject, FindSlotFileData(0x50e), 0,
+                                                  mModel.mTextureResource) == 0) {
         return FALSE;
     }
-    return mGoremHeadNsbtp.func_02018cf4(&mGoremHead1Nsbmd.mRenderObject, FindSlotFileData(0x511), 0,
-                                         mGoremHead1Nsbmd.mUnk_5c) != 0;
+    return mGoremHeadNsbtp.InitAnimationObjectAndCounter(&mGoremHead1Nsbmd.mRenderObject, FindSlotFileData(0x511), 0,
+                                                         mGoremHead1Nsbmd.mTextureResource) != 0;
 }
 
 s32 Gorem::TryInitOnCreate() {
     if (TryCreateFittedHeap(0xc0, data_0208b720) == 0) {
         return FALSE;
     }
-    func_0205a2d8(mModel.mUnk_58, 1, 0x80);
-    func_0205a2d8(mModel.mUnk_58, 1, 0x400);
-    func_0205a2d8(mGoremHead1Nsbmd.mUnk_58, 1, 0x80);
-    func_0205a2d8(mGoremHead1Nsbmd.mUnk_58, 1, 0x400);
+    func_0205a2d8(mModel.mModelResource, 1, 0x80);
+    func_0205a2d8(mModel.mModelResource, 1, 0x400);
+    func_0205a2d8(mGoremHead1Nsbmd.mModelResource, 1, 0x80);
+    func_0205a2d8(mGoremHead1Nsbmd.mModelResource, 1, 0x400);
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
@@ -927,8 +928,8 @@ s32 Gorem::TryInitOnCreate() {
     if (v2 >= 2) {
         v2 = 1;
     }
-    mGoremNsbtp.func_02018c3c(v2);
-    mGoremHeadNsbtp.func_02018c3c(1);
+    mGoremNsbtp.SetFrameIndex(v2);
+    mGoremHeadNsbtp.SetFrameIndex(1);
     mHeadsRemaining = v1 & 0xf;
     if (mHeadsRemaining == 0) {
         mHeadsRemaining = 1;
@@ -1062,7 +1063,7 @@ void Gorem::RefreshNodePositionsAfterDraw() {
             func_02044888(&data_0208b6e8, mRotation.mAngleY);
             func_020448b4(&data_0208b6e8, mRotation.mAngleX);
             func_0204485c(&data_0208b6e8, mRotation.mAngleZ);
-            mGoremHead1Nsbmd.mUnk_60 = data_0208b6e8;
+            mGoremHead1Nsbmd.mDrawMatrix = data_0208b6e8;
             mGoremHead1Nsbmd.DrawWithScale(&mScale);
             v1.y += 0x10000;
             v2++;

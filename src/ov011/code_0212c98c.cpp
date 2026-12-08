@@ -16,7 +16,7 @@
 #include "code_01ffbbe0.h"
 #include "code_01ffc968.h"
 
-inline void *UnkStruct_02019948::operator new(unsigned long a) {
+inline void *ModelRender::operator new(unsigned long a) {
     return func_0204c0d0(a);
 }
 
@@ -78,7 +78,7 @@ BOOL CharacterModel::TryInitModels(u8 characterIndex, u32 animationFileId) {
 BOOL CharacterModel::TryInitBodyModelsAndAnimation(u32 animationFileId) {
     s32 i;
     Unk02018e74A *animation;
-    UnkStruct_02019948 *bodyModel;
+    ModelRender *bodyModel;
     NNSG3dResMdl *modelRes;
     u32 animationSize;
     s32 j;
@@ -86,7 +86,7 @@ BOOL CharacterModel::TryInitBodyModelsAndAnimation(u32 animationFileId) {
     NNSG3dResFileHeader *fileData;
 
     for (i = 0; i < 2; i++) {
-        mModelSets[i].mUnk_00 = new UnkStruct_02019948();
+        mModelSets[i].mUnk_00 = new ModelRender();
         if (mModelSets[i].mUnk_00 == 0) {
             return 0;
         }
@@ -94,13 +94,13 @@ BOOL CharacterModel::TryInitBodyModelsAndAnimation(u32 animationFileId) {
                                                          data_ov011_0212e524[i], 1) == 0) {
             return 0;
         }
-        if (mModelSets[i].mUnk_00->mUnk_58->mInfo.mFirstUnusedMtxStackID > 30) {
+        if (mModelSets[i].mUnk_00->mModelResource->mInfo.mFirstUnusedMtxStackID > 30) {
             return 0;
         }
-        func_0205a270(mModelSets[i].mUnk_00->mUnk_58, 1, 0x30);
+        func_0205a270(mModelSets[i].mUnk_00->mModelResource, 1, 0x30);
     }
     bodyModel = mModelSets[mBodyIndex].mUnk_00;
-    modelRes = bodyModel->mUnk_58;
+    modelRes = bodyModel->mModelResource;
     fileData = FindSlotFileData(animationFileId);
     if (fileData == 0) {
         return 0;
@@ -142,8 +142,8 @@ BOOL CharacterModel::TryInitBodyModelsAndAnimation(u32 animationFileId) {
 BOOL CharacterModel::TryInitPartModels() {
     u32 i;
     u32 j;
-    UnkStruct_02019948 *p;
-    UnkStruct_02019948 *q;
+    ModelRender *p;
+    ModelRender *q;
     NNSG3dResMdl *modelRes;
     Unk02018e74A *animation;
     NNSG3dResFileHeader *fileData;
@@ -151,7 +151,7 @@ BOOL CharacterModel::TryInitPartModels() {
 
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 4; j++) {
-            mModelSets[i].mUnk_04[j] = new UnkStruct_02019948();
+            mModelSets[i].mUnk_04[j] = new ModelRender();
             if (mModelSets[i].mUnk_04[j] == 0) {
                 return 0;
             }
@@ -164,11 +164,11 @@ BOOL CharacterModel::TryInitPartModels() {
                     FindSlotFileData(gPartModelFileIdByCharacter[mCharacterIndex][j]), modelIndex, 1) == 0) {
                 return 0;
             }
-            NNS_G3dMdlSetMdlPolygonIDAll(mModelSets[i].mUnk_04[j]->mUnk_58, 1);
-            func_0205a270(mModelSets[i].mUnk_04[j]->mUnk_58, 1, 0x30);
+            NNS_G3dMdlSetMdlPolygonIDAll(mModelSets[i].mUnk_04[j]->mModelResource, 1);
+            func_0205a270(mModelSets[i].mUnk_04[j]->mModelResource, 1, 0x30);
         }
     }
-    modelRes = mModelSets[0].mUnk_04[0]->mUnk_58;
+    modelRes = mModelSets[0].mUnk_04[0]->mModelResource;
     fileData = FindSlotFileData(gTexturePatternFileIdByCharacter[mCharacterIndex]);
     if (fileData == 0) {
         return 0;
@@ -208,8 +208,8 @@ void CharacterModel::Draw(MtxFx43 *matrix, Vector *scale, u32 paletteRow, BOOL d
     NNSG3dResMatData *m0;
     NNSG3dResMatData *m2;
     Unk0212db78A *h;
-    UnkStruct_02019948 *p;
-    UnkStruct_02019948 *t;
+    ModelRender *p;
+    ModelRender *t;
     NNSG3dAnmObj *o;
     NNSG3dAnmObj *q;
     u32 v0;
@@ -226,7 +226,7 @@ void CharacterModel::Draw(MtxFx43 *matrix, Vector *scale, u32 paletteRow, BOOL d
     if (g != 0) {
         paletteRow = 3;
     }
-    m = mModelSets[mBodyIndex].mUnk_00->func_0201980c(0);
+    m = mModelSets[mBodyIndex].mUnk_00->GetMatData(0);
     m->mTexPlttBase = data_ov011_0212e52c[paletteRow] + func_020201f8(data_ov011_0212e554[mCharacterIndex][mBodyIndex]);
     h = &mModelSets[mBodyIndex];
     o = mBodyAnimationObjects[mCurrentAnimationIndex];
@@ -248,17 +248,17 @@ void CharacterModel::Draw(MtxFx43 *matrix, Vector *scale, u32 paletteRow, BOOL d
     t = h->mUnk_04[mPartIndex];
     switch (mPartIndex) {
         case 0:
-            m0 = mModelSets[mBodyIndex].mUnk_04[mPartIndex]->func_0201980c(1);
+            m0 = mModelSets[mBodyIndex].mUnk_04[mPartIndex]->GetMatData(1);
             m0->mTexPlttBase =
                 data_ov011_0212e534[paletteRow] + func_020201f8(data_ov011_0212e544[mCharacterIndex][mBodyIndex]);
             break;
         case 2:
-            m2 = mModelSets[mBodyIndex].mUnk_04[mPartIndex]->func_0201980c(1);
+            m2 = mModelSets[mBodyIndex].mUnk_04[mPartIndex]->GetMatData(1);
             m2->mTexPlttBase =
                 data_ov011_0212e534[paletteRow] + func_020201f8(data_ov011_0212e564[mCharacterIndex][mBodyIndex]);
             break;
     }
-    p->mUnk_60 = *matrix;
+    p->mDrawMatrix = *matrix;
     if (d != 0) {
         p->mRenderObject.mFlag |= 4;
         t->mRenderObject.mFlag |= 4;
@@ -266,14 +266,14 @@ void CharacterModel::Draw(MtxFx43 *matrix, Vector *scale, u32 paletteRow, BOOL d
         p->mRenderObject.mFlag &= ~4;
         t->mRenderObject.mFlag &= ~4;
     }
-    func_0205a2d8(p->mUnk_58, 1, 0x40);
-    func_0205a2d8(p->mUnk_58, 1, 0x80);
-    NNS_G3dMdlSetMdlDiffAll(p->mUnk_58, diffuseColor);
-    NNS_G3dMdlSetMdlAmbAll(p->mUnk_58, ambientColor);
-    func_0205a2d8(t->mUnk_58, 1, 0x40);
-    func_0205a2d8(t->mUnk_58, 1, 0x80);
-    NNS_G3dMdlSetMdlDiffAll(t->mUnk_58, diffuseColor);
-    NNS_G3dMdlSetMdlAmbAll(t->mUnk_58, ambientColor);
+    func_0205a2d8(p->mModelResource, 1, 0x40);
+    func_0205a2d8(p->mModelResource, 1, 0x80);
+    NNS_G3dMdlSetMdlDiffAll(p->mModelResource, diffuseColor);
+    NNS_G3dMdlSetMdlAmbAll(p->mModelResource, ambientColor);
+    func_0205a2d8(t->mModelResource, 1, 0x40);
+    func_0205a2d8(t->mModelResource, 1, 0x80);
+    NNS_G3dMdlSetMdlDiffAll(t->mModelResource, diffuseColor);
+    NNS_G3dMdlSetMdlAmbAll(t->mModelResource, ambientColor);
     o->mFrame = mBodyFrameCounter.mUnk_04;
     o->mRatio = mBlendRatio;
     q->mRatio = 0x1000 - mBlendRatio;
@@ -327,20 +327,20 @@ void CharacterModel::Draw(MtxFx43 *matrix, Vector *scale, u32 paletteRow, BOOL d
     }
 }
 
-void CharacterModel::func_ov011_0212d140(UnkStruct_02019948 *a) {
-    NNS_G3dMdlSetMdlPolygonModeAll(a->mUnk_58, 2);
+void CharacterModel::func_ov011_0212d140(ModelRender *a) {
+    NNS_G3dMdlSetMdlPolygonModeAll(a->mModelResource, 2);
 }
 
-void CharacterModel::func_ov011_0212d12c(UnkStruct_02019948 *a) {
-    NNS_G3dMdlSetMdlPolygonModeAll(a->mUnk_58, 2);
+void CharacterModel::func_ov011_0212d12c(ModelRender *a) {
+    NNS_G3dMdlSetMdlPolygonModeAll(a->mModelResource, 2);
 }
 
-void CharacterModel::func_ov011_0212d118(UnkStruct_02019948 *a) {
-    NNS_G3dMdlSetMdlPolygonModeAll(a->mUnk_58, 0);
+void CharacterModel::func_ov011_0212d118(ModelRender *a) {
+    NNS_G3dMdlSetMdlPolygonModeAll(a->mModelResource, 0);
 }
 
-void CharacterModel::func_ov011_0212d104(UnkStruct_02019948 *a) {
-    NNS_G3dMdlSetMdlPolygonModeAll(a->mUnk_58, 0);
+void CharacterModel::func_ov011_0212d104(ModelRender *a) {
+    NNS_G3dMdlSetMdlPolygonModeAll(a->mModelResource, 0);
 }
 
 static inline void func_ov011_0212cfe4_inline(NNSG3dResMat *m, u32 k, u32 v) {
@@ -362,13 +362,13 @@ void CharacterModel::ApplyMaterialTextureIds() {
     q = data_ov011_0212f850[mCharacterIndex];
     p = mModelSets;
     for (i = 0; i < 2; i++) {
-        m = p[i].mUnk_00->func_020197fc();
+        m = p[i].mUnk_00->GetMatBlock();
         e = OFFSET_PTR(NNSG3dResDictEntryHeader, &m->mDict, m->mDict.mOfsEntry);
         x = OFFSET_PTR(Unk020207f4B, m, e->mUnk_04);
         x->mUnk_14 = func_020201d8(q[i]);
         t = data_ov011_0212f870[mCharacterIndex][i];
         for (j = 0; j < 4; j++) {
-            m = p[i].mUnk_04[j]->func_020197fc();
+            m = p[i].mUnk_04[j]->GetMatBlock();
             d = t[j];
             for (k = 0; k < m->mDict.mNumEntry; k++) {
                 func_ov011_0212cfe4_inline(m, k, d + k);
@@ -380,7 +380,7 @@ void CharacterModel::ApplyMaterialTextureIds() {
 void CharacterModel::StartBodyAnimation(Unk02018e74A *animation, s32 blendFrames, u32 counterFlags, s32 speed,
                                         u16 startFrame) {
     s32 previousIndex;
-    UnkStruct_02019948 *bodyModel;
+    ModelRender *bodyModel;
     NNSG3dResMdl *modelRes;
     s32 i;
     NNSG3dAnmObj *animationObject;
@@ -390,7 +390,7 @@ void CharacterModel::StartBodyAnimation(Unk02018e74A *animation, s32 blendFrames
         mBodyFrameCounter.mUnk_08 = speed;
     } else {
         bodyModel = mModelSets[mBodyIndex].mUnk_00;
-        modelRes = bodyModel->mUnk_58;
+        modelRes = bodyModel->mModelResource;
         if (mBodyAnimation == mPrevBodyAnimation && mBlendRatio != 0x1000) {
             mBlendRatio = mBodyAnimationObjects[mCurrentAnimationIndex]->mRatio;
         } else {
@@ -437,7 +437,7 @@ void CharacterModel::MoveAnimationObjects(s32 sourceIndex, s32 targetIndex) {
 }
 
 void CharacterModel::StartPartAnimation(Unk02018e74A *animation, u32 counterFlags, s32 speed, u16 startFrame) {
-    UnkStruct_02019948 *partModel;
+    ModelRender *partModel;
     NNSG3dResMdl *modelRes;
     NNSG3dResTex *textureRes;
 
@@ -446,8 +446,8 @@ void CharacterModel::StartPartAnimation(Unk02018e74A *animation, u32 counterFlag
             return;
         }
         partModel = mModelSets[mBodyIndex].mUnk_04[mPartIndex];
-        modelRes = partModel->mUnk_58;
-        textureRes = partModel->mUnk_5c;
+        modelRes = partModel->mModelResource;
+        textureRes = partModel->mTextureResource;
         mPartAnimation = animation;
         NNS_G3dAnmObjInit(mPartAnimationObject, mPartAnimation, modelRes, textureRes);
         mPartFrameCounter.ResetFrameCounter(mPartAnimation->mUnk_04, counterFlags, speed, startFrame);
@@ -511,7 +511,7 @@ void CharacterModel::StartOverlayAnimation(Unk02018e74A *animation, u32 counterF
         mOverlayFrameCounter.mUnk_08 = speed;
         return;
     }
-    modelRes = mModelSets[mBodyIndex].mUnk_00->mUnk_58;
+    modelRes = mModelSets[mBodyIndex].mUnk_00->mModelResource;
     NNS_G3dRenderObjRemoveAnmObj(&mModelSets[mBodyIndex].mUnk_00->mRenderObject, mOverlayAnimationObject);
     mIsOverlayOn = 0;
     mOverlayAnimation = animation;
@@ -566,7 +566,7 @@ void CharacterModel::UpdateOverlayFrame() {
 }
 
 void CharacterModel::RefreshNodeMatrices() {
-    UnkStruct_02019948 *bodyModel;
+    ModelRender *bodyModel;
 
     bodyModel = mModelSets[mBodyIndex].mUnk_00;
     bodyModel->TryGetNodeMatrix(11, (MtxFx43 *) ((u8 *) mNodeMatrices + 0x30));

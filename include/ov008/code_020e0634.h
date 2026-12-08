@@ -76,7 +76,7 @@ public:
 
     /* 00 */ UnkStruct_020194e0 mStaffrollNsbmdAndNsbca;
     /* a8 */ UnkStruct_020194e0 mStaffrollBackNsbmd;
-    /* 150 */ UnkStruct_02018c3c mStaffrollNsbtp;
+    /* 150 */ AnimationHolder mStaffrollNsbtp;
     /* 17c */ u16 mTextureTimer;
     /* 17e */ s16 mTextureEntryIndex;
     /* 180 */ u16 mUploadFrames;

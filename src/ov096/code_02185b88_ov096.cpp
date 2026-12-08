@@ -203,7 +203,7 @@ void Kuruma4::FlushBufferAndDrawWithModel() {
         func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     }
     func_0204485c(&data_0208b6e8, mUnk_780);
-    mKuruma4Nsbmd.mUnk_60 = data_0208b6e8;
+    mKuruma4Nsbmd.mDrawMatrix = data_0208b6e8;
     static Vector v2(0x1000, 0x1000, 0x1000);
     mKuruma4Nsbmd.DrawWithScale(&v2);
 }

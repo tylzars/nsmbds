@@ -112,7 +112,7 @@ BOOL Dossun::func_ov024_0213e04c() {
         mCurrentFuncStep = v1 + 1;
         mDossunNsbtp.StartAnimation(0, 0x40000000, 0x800, 0);
     } else if (v1 != -1) {
-        if (mDossunNsbtp.mUnk_20.func_0201fe34() != 0) {
+        if (mDossunNsbtp.mFrameCounter.func_0201fe34() != 0) {
             SetCurrentFunc(&data_ov024_0213fa98);
         }
         mDossunNsbtp.AdvanceAnimationFrame();
@@ -196,7 +196,7 @@ BOOL Dossun::func_ov024_0213ddec() {
         if (v2 != 0) {
             mUnk_4f1 = v2 - 1;
             if (mUnk_4f1 == 0x20) {
-                mDossunNsbtp.mUnk_20.mUnk_08 = -0x800;
+                mDossunNsbtp.mFrameCounter.mUnk_08 = -0x800;
             }
         } else {
             SetCurrentFunc(&data_ov024_0213fab0);
@@ -228,7 +228,7 @@ s32 Dossun::TryCreateModelsOrLocateTexture() {
         return FALSE;
     }
     void *v2 = FindSlotFileData(0x4f3);
-    if (mDossunNsbtp.func_02018cf4(&mModel.mRenderObject, v2, 0, mModel.mUnk_5c) != 0) {
+    if (mDossunNsbtp.InitAnimationObjectAndCounter(&mModel.mRenderObject, v2, 0, mModel.mTextureResource) != 0) {
         return TRUE;
     }
     return FALSE;

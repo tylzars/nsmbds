@@ -404,8 +404,8 @@ s32 WYougan::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return 0;
     }
-    func_0205a2d8(mWYouganNsbmd.mUnk_58, 1, 0x80);
-    func_0205a2d8(mWYouganNsbmd.mUnk_58, 1, 0x400);
+    func_0205a2d8(mWYouganNsbmd.mModelResource, 1, 0x80);
+    func_0205a2d8(mWYouganNsbmd.mModelResource, 1, 0x400);
     mViewSlot = FindNearestSlotObject(0, 0)->mOwnerSlot;
     v1.mX = data_ov000_020caf18[v3].mUnk_08;
     v1.mY = data_ov000_020caf38[v3].mUnk_08;
@@ -457,7 +457,7 @@ s32 WYougan::DrawObject() {
                 func_ov000_020a04c0(&v2, &v3, 1);
                 func_02044814(&data_0208b6e8, v2.x, v2.y, v2.z);
                 ConcatRotationsYXZ(&data_0208b6e8, v3.mAngleX, v3.mAngleY, v3.mAngleZ);
-                mWYouganNsbmd.mUnk_60 = data_0208b6e8;
+                mWYouganNsbmd.mDrawMatrix = data_0208b6e8;
                 mWYouganNsbmd.DrawWithScale(&mScale);
             }
         }

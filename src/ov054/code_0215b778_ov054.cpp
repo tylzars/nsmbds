@@ -102,9 +102,9 @@ s32 FlyingRandomBlock::TryCreateModelsOrLocateTexture() {
         return 0;
     }
     void *v3 = FindSlotFileData(0x5b5);
-    if (((UnkStruct_02018c3c *) &mPataBlockNsbtp)
-            ->InitAnimationObject(&mPataBlockNsbmdAndNsbca.mRenderObject, v3, 0, mPataBlockNsbmdAndNsbca.mUnk_5c) ==
-        0) {
+    if (((AnimationHolder *) &mPataBlockNsbtp)
+            ->InitAnimationObject(&mPataBlockNsbmdAndNsbca.mRenderObject, v3, 0,
+                                  mPataBlockNsbmdAndNsbca.mTextureResource) == 0) {
         return 0;
     }
     if (mIHatenaPataNsbmd.InitModelRenderObject(FindSlotFileData(0x52b), 0, 0) == 0) {
@@ -311,7 +311,7 @@ s32 FlyingRandomBlock::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return 0;
     }
-    *mPataBlockNsbtp.mUnk_00.mUnk_14 = 0x1000;
+    *mPataBlockNsbtp.mUnk_00.mAnimationObject = 0x1000;
     if (((mUnk_08 >> 12) & 0xf) == 2) {
         mSavedVelocityX = 0;
         mVelocity.x = 0;
@@ -674,7 +674,7 @@ s32 FlyingRandomBlock::DrawObject() {
     v2.mAngleX = mRotation.mAngleX;
     v2.mAngleY = mRotation.mAngleY;
     v2.mAngleZ = mRotation.mAngleZ;
-    UnkStruct_02019948 *v3;
+    ModelRender *v3;
     Unk0216e058Fn v4 = func_ov054_0215b778_inline11();
     BOOL v5 = mCurrentFunc == v4;
     if (v5) {
@@ -696,9 +696,9 @@ s32 FlyingRandomBlock::DrawObject() {
     }
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
-    func_0205a2d8(v3->mUnk_58, 1, 0x80);
-    func_0205a2d8(v3->mUnk_58, 1, 0x400);
-    v3->mUnk_60 = data_0208b6e8;
+    func_0205a2d8(v3->mModelResource, 1, 0x80);
+    func_0205a2d8(v3->mModelResource, 1, 0x400);
+    v3->mDrawMatrix = data_0208b6e8;
     v3->DrawWithScale(&mScale);
     return 1;
 }

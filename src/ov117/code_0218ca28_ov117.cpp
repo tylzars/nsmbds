@@ -574,7 +574,7 @@ s32 WBen::DrawObject() {
     Vector v1 = mPos;
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
-    mModels[mModelIndex].mUnk_60 = data_0208b6e8;
+    mModels[mModelIndex].mDrawMatrix = data_0208b6e8;
     mModels[mModelIndex].DrawWithScale(&mScale);
     return TRUE;
 }

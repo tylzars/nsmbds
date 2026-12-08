@@ -55,7 +55,7 @@ public:
     static BOOL LoadBosspukuFiles();
 
     /* 3f4 */ UnkStruct_020194e0 mBosspukuNsbmdAndNsbca;
-    /* 49c */ UnkStruct_02018c3c mBosspukuNsbtp;
+    /* 49c */ AnimationHolder mBosspukuNsbtp;
     /* 4c8 */ Vector mChildCreatePos;
     /* 4d8 */ Vector mNodeOffsetPosition;
     /* 4e8 */ s32 mViewLeftX;

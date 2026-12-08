@@ -532,7 +532,7 @@ BOOL ThrowingBros::AdvanceNormalState() {
 }
 
 void ThrowingBros::func_v67() {
-    NNSG3dResMatData *v1 = mModel.func_0201980c(0);
+    NNSG3dResMatData *v1 = mModel.GetMatData(0);
     u16 v2 = gPaletteOffsetByIndex[mPaletteIndex];
     v1->mTexPlttBase = v2 + gAllKindsPaletteBase;
 }
@@ -554,7 +554,7 @@ void ThrowingBros::RefreshNodePositionsAfterDraw() {
         func_02044888(&data_0208b6e8, hammerRotation.mAngleY);
         func_020448b4(&data_0208b6e8, hammerRotation.mAngleX);
         func_0204485c(&data_0208b6e8, hammerRotation.mAngleZ);
-        mProjectileModel.mUnk_60 = data_0208b6e8;
+        mProjectileModel.mDrawMatrix = data_0208b6e8;
         mProjectileModel.DrawWithScale(&mScale);
     } else if (mBroKind == 2) {
         if (FindPendingThrow() == -1) {
@@ -567,7 +567,7 @@ void ThrowingBros::RefreshNodePositionsAfterDraw() {
         ConcatTranslationMatrix(&data_0208b6e8, 0, 0x8000, 0);
         func_0204485c(&data_0208b6e8, boomerangRotation.mAngleZ);
         ConcatTranslationMatrix(&data_0208b6e8, 0, -0x8000, 0);
-        mProjectileModel.mUnk_60 = data_0208b6e8;
+        mProjectileModel.mDrawMatrix = data_0208b6e8;
         mProjectileModel.DrawWithScale(&mScale);
     }
 }

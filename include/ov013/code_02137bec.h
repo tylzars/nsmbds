@@ -45,8 +45,8 @@ public:
     virtual BOOL IsOutsideView();
     BOOL SetCurrentFunc(Unk02138b6cFn b, s32 c);
 
-    /* 3f4 */ UnkStruct_02019948 mModel;
-    /* 484 */ UnkStruct_02018c3c mNsbtaAnimationObject;
+    /* 3f4 */ ModelRender mModel;
+    /* 484 */ AnimationHolder mNsbtaAnimationObject;
     /* 4b0 */ Unk02138b6cFn mCurrentFunc;
     /* 4b8 */ s8 mCurrentFuncStep;
     /* 4b9 */ u8 pad_4b9[3];

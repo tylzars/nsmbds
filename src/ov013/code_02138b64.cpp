@@ -76,7 +76,8 @@ s32 Koopafire::TryCreateModelsOrLocateTexture() {
         return 0;
     }
     void *nsbtaFile = FindSlotFileData(gNsbtaFileIdByKind[kind]);
-    return mNsbtaAnimationObject.func_02018cf4(&mModel.mRenderObject, nsbtaFile, 0, mModel.mUnk_5c) != 0;
+    return mNsbtaAnimationObject.InitAnimationObjectAndCounter(&mModel.mRenderObject, nsbtaFile, 0,
+                                                               mModel.mTextureResource) != 0;
 }
 
 BOOL Koopafire::SetCurrentFunc(Unk02138b6cFn newFunc, s32 handlerArg) {
@@ -477,8 +478,8 @@ s32 Koopafire::DrawObject() {
     func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
     func_02044888(&data_0208b6e8, drawAngles.mAngleY);
     func_0204485c(&data_0208b6e8, drawAngles.mAngleZ);
-    mModel.mUnk_60 = data_0208b6e8;
-    NNS_G3dMdlSetMdlPolygonIDAll(mModel.mUnk_58, mPolygonIdOffset + 5);
+    mModel.mDrawMatrix = data_0208b6e8;
+    NNS_G3dMdlSetMdlPolygonIDAll(mModel.mModelResource, mPolygonIdOffset + 5);
     mModel.DrawWithScale(&mScale);
     return 1;
 }

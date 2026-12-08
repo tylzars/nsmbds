@@ -119,8 +119,8 @@ public:
     BOOL AdvanceUntilNotCarried();
 
     /* 3f4 */ UnkStruct_020194e0 mTogezoNsbmdAndNsbca;
-    /* 49c */ UnkStruct_02019948 mPaipoNsbmd;
-    /* 52c */ UnkStruct_02019948 mTogezoShellNsbmd;
+    /* 49c */ ModelRender mPaipoNsbmd;
+    /* 52c */ ModelRender mTogezoShellNsbmd;
     /* 5bc */ Unk021526e0Fn mCurrentFunc;
     /* 5c4 */ Unk021526e0Fn mPrevFunc;
     /* 5cc */ ColliderParams mColliderParams;

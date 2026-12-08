@@ -379,12 +379,12 @@ s32 WorldMap::TryInitOnCreate() {
     if ((data_02085acc & 0x10) != 0) {
         mHasPendingMessage = 4;
     }
-    NNS_G3dMdlSetMdlPolygonIDAll(mWindowNsbmd.mUnk_58, 14);
+    NNS_G3dMdlSetMdlPolygonIDAll(mWindowNsbmd.mModelResource, 14);
     if (mMapNsbtpFileId != 0) {
         mMapNsbtp.StartAnimation(0, 0, 0x1000, 0);
     }
     mMapNsbmdPtr = &mMapNsbmd;
-    NNS_G3dMdlSetMdlPolygonIDAll(mMapNsbmd.mUnk_58, 3);
+    NNS_G3dMdlSetMdlPolygonIDAll(mMapNsbmd.mModelResource, 3);
     mPathPolygonIds[0] = 3;
     mPathPolygonIds[1] = 4;
     mPathPolygonIds[2] = 3;
@@ -708,7 +708,7 @@ s32 WorldMap::TryInitOnCreate() {
             mDragonRotation[v3].mAngleZ = 0;
             mMapDragonNsbca[v3].StartAnimation(0, 0x40000000, 0x1000, 0);
             mMapDragonNsbtp[v3].StartAnimation(0, 0x40000000, 0x1000, 0);
-            mMapDragonNsbtp[v3].func_02018c3c(0);
+            mMapDragonNsbtp[v3].SetFrameIndex(0);
         }
     }
     if (func_ov008_020d2be4() == 0 && TryEnterScriptedCursorOrTravelTimer() == 0 && TryEnterRemoveKinokoState() == 0 &&
@@ -736,7 +736,7 @@ s32 WorldMap::TryInitOnCreate() {
     return 1;
 }
 
-static inline NNSG3dRenderObj *func_02019948_inline(UnkStruct_02019948 *a) {
+static inline NNSG3dRenderObj *func_02019948_inline(ModelRender *a) {
     return &a->mRenderObject;
 }
 
@@ -758,18 +758,19 @@ s32 WorldMap::TryCreateModelsOrLocateTexture() {
         return 0;
     }
     if (mUnk_2270 != 0) {
-        if (mUnk_c94.func_02018cf4(&mMapNsbmd.mRenderObject, FindSlotFileData(mUnk_2270), 0, 0) == 0) {
+        if (mUnk_c94.InitAnimationObjectAndCounter(&mMapNsbmd.mRenderObject, FindSlotFileData(mUnk_2270), 0, 0) == 0) {
             return 0;
         }
     }
     if (mMapNsbtaFileId != 0) {
-        if (mMapNsbta.func_02018cf4(&mMapNsbmd.mRenderObject, FindSlotFileData(mMapNsbtaFileId), 0, 0) == 0) {
+        if (mMapNsbta.InitAnimationObjectAndCounter(&mMapNsbmd.mRenderObject, FindSlotFileData(mMapNsbtaFileId), 0,
+                                                    0) == 0) {
             return 0;
         }
     }
     if (mMapNsbtpFileId != 0) {
-        if (mMapNsbtp.func_02018cf4(&mMapNsbmd.mRenderObject, FindSlotFileData(mMapNsbtpFileId), 0,
-                                    mMapNsbmd.mUnk_5c) == 0) {
+        if (mMapNsbtp.InitAnimationObjectAndCounter(&mMapNsbmd.mRenderObject, FindSlotFileData(mMapNsbtpFileId), 0,
+                                                    mMapNsbmd.mTextureResource) == 0) {
             return 0;
         }
     }
@@ -798,13 +799,14 @@ s32 WorldMap::TryCreateModelsOrLocateTexture() {
             return 0;
         }
         if (mTreeNsbcaFileId != 0) {
-            if (mTreeNsbca.func_02018cf4(&mTreeNsbmd.mRenderObject, FindSlotFileData(mTreeNsbcaFileId), 0, 0) == 0) {
+            if (mTreeNsbca.InitAnimationObjectAndCounter(&mTreeNsbmd.mRenderObject, FindSlotFileData(mTreeNsbcaFileId),
+                                                         0, 0) == 0) {
                 return 0;
             }
         }
         if (mTreeNsbtpFileId != 0) {
-            if (mTreeNsbtp.func_02018cf4(&mTreeNsbmd.mRenderObject, FindSlotFileData(mTreeNsbtpFileId), 0,
-                                         mTreeNsbmd.mUnk_5c) == 0) {
+            if (mTreeNsbtp.InitAnimationObjectAndCounter(&mTreeNsbmd.mRenderObject, FindSlotFileData(mTreeNsbtpFileId),
+                                                         0, mTreeNsbmd.mTextureResource) == 0) {
                 return 0;
             }
         }
@@ -835,8 +837,9 @@ s32 WorldMap::TryCreateModelsOrLocateTexture() {
         if (mMapPointNsbmd[e].InitModelRenderObject(FindSlotFileData(0x624), 0, 0) == 0) {
             return 0;
         }
-        if (mMapPointNsbtp[e].func_02018cf4(func_02019948_inline(&mMapPointNsbmd[e]), FindSlotFileData(0x625), e,
-                                            mMapPointNsbmd[e].mUnk_5c) == 0) {
+        if (mMapPointNsbtp[e].InitAnimationObjectAndCounter(func_02019948_inline(&mMapPointNsbmd[e]),
+                                                            FindSlotFileData(0x625), e,
+                                                            mMapPointNsbmd[e].mTextureResource) == 0) {
             return 0;
         }
     }
@@ -844,12 +847,13 @@ s32 WorldMap::TryCreateModelsOrLocateTexture() {
         if (mMapDragonNsbmd[e].InitModelRenderObject(FindSlotFileData(0x621), 0, 0) == 0) {
             return 0;
         }
-        if (mMapDragonNsbca[e].func_02018cf4(func_02019948_inline(&mMapDragonNsbmd[e]), FindSlotFileData(0x620), 0,
-                                             0) == 0) {
+        if (mMapDragonNsbca[e].InitAnimationObjectAndCounter(func_02019948_inline(&mMapDragonNsbmd[e]),
+                                                             FindSlotFileData(0x620), 0, 0) == 0) {
             return 0;
         }
-        if (mMapDragonNsbtp[e].func_02018cf4(func_02019948_inline(&mMapDragonNsbmd[e]), FindSlotFileData(0x622), 0,
-                                             mMapDragonNsbmd[e].mUnk_5c) == 0) {
+        if (mMapDragonNsbtp[e].InitAnimationObjectAndCounter(func_02019948_inline(&mMapDragonNsbmd[e]),
+                                                             FindSlotFileData(0x622), 0,
+                                                             mMapDragonNsbmd[e].mTextureResource) == 0) {
             return 0;
         }
     }
@@ -896,7 +900,7 @@ s32 WorldMap::DrawObject() {
     s32 v3 = data_02088bdc.mUnk_20;
     s32 a;
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    mPlayerCursorNsbmdAndMoveNsbca.mUnk_60 = data_0208b6e8;
+    mPlayerCursorNsbmdAndMoveNsbca.mDrawMatrix = data_0208b6e8;
     mPlayerCursorNsbmdAndMoveNsbca.DrawWithScale(&mScale);
     mPlayerCursorNsbmdAndMoveNsbca.TryGetNodeMatrix(0, &data_0208b6e8);
     v4 = data_0208b6e8;
@@ -916,7 +920,7 @@ s32 WorldMap::DrawObject() {
         func_0200421c(9, data_ov054_0216e75c, 0, 0, 0, 0, 0, 0, 0, -mScrollIndicatorOffset.mX, 0);
     }
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    mMapNsbmd.mUnk_60 = data_0208b6e8;
+    mMapNsbmd.mDrawMatrix = data_0208b6e8;
     mMapNsbmd.DrawWithScale(&mScale);
     v5 = data_0208b6e8;
     if (data_ov008_020ee388 != 0) {
@@ -935,7 +939,7 @@ s32 WorldMap::DrawObject() {
     for (a = 0; a < 2; a++) {
         if (mRoamingReversedOrAbsent[a] >= 0) {
             func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-            mRoamingCursorNsbmdAndMoveNsbca[a].mUnk_60 = data_0208b6e8;
+            mRoamingCursorNsbmdAndMoveNsbca[a].mDrawMatrix = data_0208b6e8;
             mRoamingCursorNsbmdAndMoveNsbca[a].DrawWithScale(&mScale);
             mRoamingCursorNsbmdAndMoveNsbca[a].TryGetNodeMatrix(0, &data_0208b6e8);
             v1.x = data_0208b6e8.mRows[3].x;
@@ -1080,24 +1084,24 @@ s32 WorldMap::AdvanceOnExecute() {
             if (data_02088b94[2] == 1) {
                 if (mTreeNsbcaFileId != 0) {
                     mTreeNsbca.StartAnimation(0, 0x40000000, 0x1000, 0);
-                    mTreeNsbca.func_02018c3c(0);
+                    mTreeNsbca.SetFrameIndex(0);
                 }
                 if (mTreeNsbtpFileId != 0) {
                     mTreeNsbtp.StartAnimation(0, 0x40000000, 0x1000, 0);
-                    mTreeNsbtp.func_02018c3c(0);
+                    mTreeNsbtp.SetFrameIndex(0);
                 }
             }
         } else {
             if (data_02088b94[2] == 1) {
                 mUnk_22f5 = 1;
             } else {
-                if (mTreeNsbcaFileId != 0 && mTreeNsbca.mUnk_20.func_0201fe34() != 0) {
+                if (mTreeNsbcaFileId != 0 && mTreeNsbca.mFrameCounter.func_0201fe34() != 0) {
                     mTreeNsbca.StartAnimation(0, 0x40000000, 0x1000, 0);
-                    mTreeNsbca.func_02018c3c(0);
+                    mTreeNsbca.SetFrameIndex(0);
                 }
-                if (mTreeNsbtpFileId != 0 && mTreeNsbtp.mUnk_20.func_0201fe34() != 0) {
+                if (mTreeNsbtpFileId != 0 && mTreeNsbtp.mFrameCounter.func_0201fe34() != 0) {
                     mTreeNsbtp.StartAnimation(0, 0x40000000, 0x1000, 0);
-                    mTreeNsbtp.func_02018c3c(0);
+                    mTreeNsbtp.SetFrameIndex(0);
                 }
             }
         }
@@ -2390,7 +2394,7 @@ void WorldMap::AdvanceRemoveDragon() {
         }
         case 3:
             mMapDragonNsbca[mDragonIndex].AdvanceAnimationFrame();
-            if (mMapDragonNsbca[mDragonIndex].mUnk_20.func_0201fe34() != 0) {
+            if (mMapDragonNsbca[mDragonIndex].mFrameCounter.func_0201fe34() != 0) {
                 CreateEmitterAt(0, &mDragonPos[mDragonIndex]);
                 CreateEmitterAt(1, &mDragonPos[mDragonIndex]);
                 func_ov008_020cdcf8();
@@ -3117,20 +3121,20 @@ void WorldMap::ApplyPathAlphaAndPolygonId(NNSG3dRS *renderState) {
     }
     for (i = 0; i < data_ov008_020ee400; i++) {
         if (nodeIndex == mPathNodeIndices[i]) {
-            NNS_G3dMdlSetMdlAlpha(mMapNsbmdPtr->mUnk_58, materialIndex, mPathAlphas[i]);
+            NNS_G3dMdlSetMdlAlpha(mMapNsbmdPtr->mModelResource, materialIndex, mPathAlphas[i]);
             if (mPathAlphas[i] == 30) {
-                NNS_G3dMdlSetMdlPolygonIDAll(mMapNsbmdPtr->mUnk_58, mPathPolygonIds[0]);
+                NNS_G3dMdlSetMdlPolygonIDAll(mMapNsbmdPtr->mModelResource, mPathPolygonIds[0]);
                 return;
             }
             if (mPathAlphas[i] == 8) {
-                NNS_G3dMdlSetMdlPolygonIDAll(mMapNsbmdPtr->mUnk_58, mPathPolygonIds[1]);
+                NNS_G3dMdlSetMdlPolygonIDAll(mMapNsbmdPtr->mModelResource, mPathPolygonIds[1]);
                 return;
             }
-            NNS_G3dMdlSetMdlPolygonIDAll(mMapNsbmdPtr->mUnk_58, mPathPolygonIds[2]);
+            NNS_G3dMdlSetMdlPolygonIDAll(mMapNsbmdPtr->mModelResource, mPathPolygonIds[2]);
             return;
         }
     }
-    NNS_G3dMdlSetMdlPolygonIDAll(mMapNsbmdPtr->mUnk_58, mPathPolygonIds[3]);
+    NNS_G3dMdlSetMdlPolygonIDAll(mMapNsbmdPtr->mModelResource, mPathPolygonIds[3]);
 }
 
 static inline void func_ov008_020d2264_inline(Vector *a, UnkStruct_020a0edc *b) {
@@ -3161,7 +3165,7 @@ void WorldMap::DrawWindow(s32 a) {
     Rotation *v5 = OFFSET_PTR(Rotation, v4, 0xfc);
     d = v5->mAngleZ;
     ConcatRotationsYXZ(matrix, v5->mAngleX, v5->mAngleY, d);
-    NNS_G3dMdlSetMdlAlphaAll(mWindowNsbmd.mUnk_58, mWindowScaleAndAlpha.z >> 4);
+    NNS_G3dMdlSetMdlAlphaAll(mWindowNsbmd.mModelResource, mWindowScaleAndAlpha.z >> 4);
     mWindowNsbmd.DrawWithMatrixAndScale(matrix, &v2);
 }
 

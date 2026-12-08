@@ -222,7 +222,7 @@
 - `ldr [r, #100]!` and then `[r, #4]` -> `u32 *p = &g[25];` with `p[0]`, `p[1]` (PrintHaltScreenInfo).
 - The address of a member object passed to a method in a loop, kept in `fp` and made before the loop (`add fp, sl,
   #464`, then the constants) -> a pointer in two steps beside the call, `T *v = (T *) this; v = (T *) ((u8 *) v +
-  0x1d0);` (UnkStruct_02188984::func_ov097_021872d0).
+  0x1d0);` (HeightBumpSurface::UpdateContactsAndStartBump).
 - `add r1, r4, #140` before `add r0, r0, #4` for a call that takes the address of a member object and a copy -> the
   member's address in two steps after the copy (`T *v = (T *) this; v = (T *) ((u8 *) v + 0x8c);`)
   (Coin::AdvanceStationary).

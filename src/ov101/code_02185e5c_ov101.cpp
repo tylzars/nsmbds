@@ -66,7 +66,8 @@ s32 Burner1x6::TryCreateModelsOrLocateTexture() {
     if (mBurner1x6RightNsbmd.InitModelRenderObject(FindSlotFileData(0x4e3), 0, 0) == 0) {
         return FALSE;
     }
-    if (mBurnerAllNsbta.func_02018cf4(&mBurner1x6RightNsbmd.mRenderObject, FindSlotFileData(0x4e4), 0, 0) == 0) {
+    if (mBurnerAllNsbta.InitAnimationObjectAndCounter(&mBurner1x6RightNsbmd.mRenderObject, FindSlotFileData(0x4e4), 0,
+                                                      0) == 0) {
         return FALSE;
     }
     return mFireCannonNsbmd.InitModelRenderObject(FindSlotFileData(0x502), 0, 0) != 0;
@@ -117,7 +118,7 @@ s32 Burner1x6::DrawObject() {
     func_ov000_020a04c0(&drawPos, &drawRotation, 0);
     func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
     func_0204485c(&data_0208b6e8, drawRotation.mAngleZ);
-    mFireCannonNsbmd.mUnk_60 = data_0208b6e8;
+    mFireCannonNsbmd.mDrawMatrix = data_0208b6e8;
     mFireCannonNsbmd.DrawWithScale(&mFireCannonScale);
     Unk02186a00Fn v4 = &Burner1x6::AdvanceBurnerShown;
     BOOL v5 = mCurrentFunc == v4;
@@ -135,7 +136,7 @@ s32 Burner1x6::DrawObject() {
         func_ov000_020a04c0(&drawPos, &drawRotation, 0);
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
         func_0204485c(&data_0208b6e8, drawRotation.mAngleZ);
-        mBurner1x6RightNsbmd.mUnk_60 = data_0208b6e8;
+        mBurner1x6RightNsbmd.mDrawMatrix = data_0208b6e8;
         mBurner1x6RightNsbmd.DrawWithScale(&mScale);
     }
     return TRUE;

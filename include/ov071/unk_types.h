@@ -144,7 +144,7 @@ public:
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk02179398Fn *a);
 
-    /* 4bc */ UnkStruct_02018c3c mBalloonTeresaNsbtp;
+    /* 4bc */ AnimationHolder mBalloonTeresaNsbtp;
     /* 4e8 */ s32 mColliderOffsetHorizontal;
     /* 4ec */ s32 mColliderOffsetVertical;
     /* 4f0 */ s32 mColliderSizeHorizontal;

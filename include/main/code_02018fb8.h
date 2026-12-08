@@ -26,10 +26,10 @@ public:
 
 class Vector;
 
-class UnkStruct_02019948 : public UnkStruct_02019bc8 {
+class ModelRender : public UnkStruct_02019bc8 {
 public:
-    UnkStruct_02019948();
-    virtual ~UnkStruct_02019948();
+    ModelRender();
+    virtual ~ModelRender();
     virtual void func_v2();
     virtual void DrawWithScale(Vec3 *a);
     virtual void DrawWithMatrixAndScale(MtxFx43 *a, Vec3 *b);
@@ -38,10 +38,10 @@ public:
     void DrawRenderObject();
     void FlushGlobalState();
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a, u8 *b, u8 c, u32 d);
-    NNSG3dResMatData *func_0201980c(u32 a);
-    NNSG3dResMat *func_020197fc();
+    NNSG3dResMatData *GetMatData(u32 a);
+    NNSG3dResMat *GetMatBlock();
     s32 GetMatIndexByName(u8 *a);
-    NNSG3dResDict *func_020197d4();
+    NNSG3dResDict *GetNodeDict();
     s32 GetNodeIndexByName(u8 *a);
     BOOL TryGetNodeMatrix(s32 a, MtxFx43 *b);
     BOOL TryGetNodePosition(s32 a, Vector *b);
@@ -49,9 +49,9 @@ public:
     static void *operator new(unsigned long a);
 
     /* 04 */ NNSG3dRenderObj mRenderObject;
-    /* 58 */ NNSG3dResMdl *mUnk_58;
-    /* 5c */ NNSG3dResTex *mUnk_5c;
-    /* 60 */ MtxFx43 mUnk_60;
+    /* 58 */ NNSG3dResMdl *mModelResource;
+    /* 5c */ NNSG3dResTex *mTextureResource;
+    /* 60 */ MtxFx43 mDrawMatrix;
 };
 
 class UnkStruct_02018f28 {
@@ -59,14 +59,14 @@ public:
     UnkStruct_02018f28();
     virtual ~UnkStruct_02018f28();
 
-    /* 04 */ NNSG3dRenderObj *mUnk_04;
-    /* 08 */ NNSG3dResMdl *mUnk_08;
-    /* 0c */ NNSG3dResTex *mUnk_0c;
-    /* 10 */ NNSG3dResFileHeader *mUnk_10;
-    /* 14 */ u32 *mUnk_14;
+    /* 04 */ NNSG3dRenderObj *mRenderObject;
+    /* 08 */ NNSG3dResMdl *mModelResource;
+    /* 0c */ NNSG3dResTex *mTextureResource;
+    /* 10 */ NNSG3dResFileHeader *mAnimationFile;
+    /* 14 */ u32 *mAnimationObject;
 };
 
-class UnkStruct_020194e0 : public UnkStruct_02019948 {
+class UnkStruct_020194e0 : public ModelRender {
 public:
     UnkStruct_020194e0();
     virtual ~UnkStruct_020194e0();
@@ -86,23 +86,24 @@ public:
 
 struct TextureParams;
 
-class UnkStruct_02018c3c : public UnkStruct_02018f28 {
+// Several owners declare the base UnkStruct_02018f28 and cast to this class to call its methods.
+class AnimationHolder : public UnkStruct_02018f28 {
 public:
-    UnkStruct_02018c3c();
-    virtual ~UnkStruct_02018c3c();
-    void func_02018c3c(s32 a);
+    AnimationHolder();
+    virtual ~AnimationHolder();
+    void SetFrameIndex(s32 a);
     void AdvanceAnimationFrame();
     void StartAnimation(s32 a, u32 b, s32 c, u16 d);
-    BOOL func_02018cf4(NNSG3dRenderObj *a, void *b, s32 c, NNSG3dResTex *d);
+    BOOL InitAnimationObjectAndCounter(NNSG3dRenderObj *a, void *b, s32 c, NNSG3dResTex *d);
     void RemoveAnimationObject();
     void AddAnimationObject();
-    BOOL func_02018dd8(s32 a);
-    void func_02018e28(s32 a, s32 b);
+    BOOL TryInitAnimationByIndex(s32 a);
+    void SetupAnimationAndFrame(s32 a, s32 b);
     BOOL InitAnimationObject(NNSG3dRenderObj *a, void *b, s32 c, NNSG3dResTex *d);
 
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u16 mUnk_1c;
-    /* 20 */ FrameCounter mUnk_20;
+    /* 18 */ s32 mAnimationIndex;
+    /* 1c */ u16 mFrameCount;
+    /* 20 */ FrameCounter mFrameCounter;
 };
 
 class UnkStruct_02018b68 {
@@ -124,7 +125,7 @@ public:
     /* 04 */ NNSG3dResTex *mUnk_04;
 };
 
-class UnkStruct_02018fb8 : public UnkStruct_02019948 {
+class UnkStruct_02018fb8 : public ModelRender {
 public:
     UnkStruct_02018fb8();
     virtual ~UnkStruct_02018fb8();

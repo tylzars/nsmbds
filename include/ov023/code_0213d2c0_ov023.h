@@ -48,8 +48,8 @@ public:
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk0213ed58Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_02019948 mFSnakeNsbmd;
-    /* 484 */ UnkStruct_02019948 mFBodyNsbmd;
+    /* 3f4 */ ModelRender mFSnakeNsbmd;
+    /* 484 */ ModelRender mFBodyNsbmd;
     /* 514 */ UnkStruct_02018f28 mFSnakeNsbtp;
     /* 52c */ u8 pad_52c[0x534 - 0x52c];
     /* 534 */ UnkStruct_02018f28 mFBodyNsbtp;

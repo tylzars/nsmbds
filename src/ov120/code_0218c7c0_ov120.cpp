@@ -521,8 +521,8 @@ s32 ITestKui::DrawObject() {
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     func_02044888(&data_0208b6e8, v2.mAngleY);
     func_0204485c(&data_0208b6e8, v2.mAngleZ);
-    mITestKuiNsbmd.mUnk_60 = data_0208b6e8;
-    UnkStruct_02019948 *p = &mITestKuiNsbmd;
+    mITestKuiNsbmd.mDrawMatrix = data_0208b6e8;
+    ModelRender *p = &mITestKuiNsbmd;
     p->DrawWithScale(&mScale);
     return TRUE;
 }

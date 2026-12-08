@@ -211,7 +211,7 @@ s32 TogeMetBody::DrawObject() {
     func_020448b4(&data_0208b6e8, v2.mAngleX);
     func_02044888(&data_0208b6e8, v2.mAngleY - data_ov068_02178fe4[mUnk_7bc]);
     func_0204485c(&data_0208b6e8, v2.mAngleZ);
-    mTogeMetBodyNsbmdAndMetNsbca.mUnk_60 = data_0208b6e8;
+    mTogeMetBodyNsbmdAndMetNsbca.mDrawMatrix = data_0208b6e8;
     mTogeMetBodyNsbmdAndMetNsbca.DrawWithScale(&mDrawScale);
     return TRUE;
 }

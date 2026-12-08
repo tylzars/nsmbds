@@ -121,8 +121,8 @@ void ScreenTransition::DrawShapeModel(s32 shapeIndex, s32 *scaleAndLevel, s32 di
     func_02044814(&data_0208b6e8, position.x, position.y, position.z);
     MTX_Concat43(&data_ov000_020caa54, &data_0208b6e8, &data_0208b6e8);
     func_0204485c(&data_0208b6e8, h);
-    mShapeModels[shapeIndex].mUnk_60 = data_0208b6e8;
-    NNS_G3dMdlSetMdlDiffAll(mShapeModels[shapeIndex].mUnk_58, diffuse);
-    NNS_G3dMdlSetMdlAlphaAll(mShapeModels[shapeIndex].mUnk_58, alpha);
+    mShapeModels[shapeIndex].mDrawMatrix = data_0208b6e8;
+    NNS_G3dMdlSetMdlDiffAll(mShapeModels[shapeIndex].mModelResource, diffuse);
+    NNS_G3dMdlSetMdlAlphaAll(mShapeModels[shapeIndex].mModelResource, alpha);
     mShapeModels[shapeIndex].DrawWithScale(&scale);
 }

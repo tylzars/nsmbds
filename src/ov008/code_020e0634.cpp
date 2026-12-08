@@ -99,8 +99,9 @@ BOOL Staffroll::TryInitModelsAndAnimations() {
     if (mStaffrollBackNsbmd.TryInitModelAndAnm(backModelFile, backAnimationFile, 0, 0, 0) == 0) {
         return FALSE;
     }
-    return mStaffrollNsbtp.func_02018cf4(&mStaffrollNsbmdAndNsbca.mRenderObject, FindSlotFileData(0x435), 0,
-                                         mStaffrollNsbmdAndNsbca.mUnk_5c) != 0;
+    return mStaffrollNsbtp.InitAnimationObjectAndCounter(&mStaffrollNsbmdAndNsbca.mRenderObject,
+                                                         FindSlotFileData(0x435), 0,
+                                                         mStaffrollNsbmdAndNsbca.mTextureResource) != 0;
 }
 
 BOOL Staffroll::InitBuffersAndEnterState() {
@@ -168,23 +169,23 @@ static inline Unk020e1120BoolFn h_13() {
 BOOL Staffroll::DrawQuadsOrModels() {
     if (mIsModelHidden == 0) {
         if (mUploadPending != 0) {
-            DrawQuadWithModelTexture(0, mStaffrollNsbmdAndNsbca.mUnk_58, gTextureOffsets[mTextureSlotIndex],
+            DrawQuadWithModelTexture(0, mStaffrollNsbmdAndNsbca.mModelResource, gTextureOffsets[mTextureSlotIndex],
                                      gPaletteOffsets[mTextureSlotIndex]);
         } else {
             static Vector v1(0x80000, -0x60000, 0);
             static Vector backModelPos(0x80000, -0x60000, 0x4000);
             Vector scale(0x1000, 0x1000, 0x1000);
             func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-            mStaffrollNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
+            mStaffrollNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
             mStaffrollNsbmdAndNsbca.DrawWithScale(&scale);
             func_02044814(&data_0208b6e8, backModelPos.x, backModelPos.y, backModelPos.z);
-            mStaffrollBackNsbmd.mUnk_60 = data_0208b6e8;
+            mStaffrollBackNsbmd.mDrawMatrix = data_0208b6e8;
             mStaffrollBackNsbmd.DrawWithScale(&scale);
         }
     }
     if (mPastLastEntry == 0) {
         u8 otherSlotIndex = (mTextureSlotIndex + 1) & 1;
-        DrawQuadWithModelTexture(-0x1000, mStaffrollNsbmdAndNsbca.mUnk_58, gTextureOffsets[otherSlotIndex],
+        DrawQuadWithModelTexture(-0x1000, mStaffrollNsbmdAndNsbca.mModelResource, gTextureOffsets[otherSlotIndex],
                                  gPaletteOffsets[otherSlotIndex]);
     }
     return TRUE;
@@ -290,8 +291,8 @@ BOOL Staffroll::InitModelTexture() {
     mStartedEntryCount = 0;
     mExtraFrameEntryCount = 0x3f48 - (gTextureFrameCount + 0x41) * gTextureCount;
     LoadFileBufferIfNull(0x4a0);
-    UploadModelTextureAndPalette(mStaffrollNsbmdAndNsbca.mUnk_58, gStaffrollMaterialName, GetFileBuffer(), 0x10000,
-                                 GetFileBuffer() + 0x10000, 0x200);
+    UploadModelTextureAndPalette(mStaffrollNsbmdAndNsbca.mModelResource, gStaffrollMaterialName, GetFileBuffer(),
+                                 0x10000, GetFileBuffer() + 0x10000, 0x200);
     FreeFileBufferAndClearPointer();
     mTextureEntryIndex = func_ov008_020e20f4();
     return TRUE;
@@ -315,7 +316,7 @@ BOOL Staffroll::EnterTextureState() {
     mStaffrollNsbmdAndNsbca.mUnk_90.mUnk_04 = 0;
     mStaffrollBackNsbmd.mUnk_90.mUnk_04 = 0;
     mStaffrollNsbtp.StartAnimation(0, 0x40000000, 0, 1);
-    mStaffrollNsbtp.func_02018c3c(mTextureSlotIndex);
+    mStaffrollNsbtp.SetFrameIndex(mTextureSlotIndex);
     if (mStartedEntryCount < mExtraFrameEntryCount) {
         mTextureTimer = gTextureFrameCount + 1;
     } else {
@@ -344,7 +345,7 @@ void Staffroll::AdvanceTextureState() {
                 ((data_02088bdc.mUnk_44.mUnk_00[rowIndex >> 5] >> (rowIndex & 31)) & 1) == 0) {
                 CopyNewEnpgIntoFileBuffer();
             }
-            if (QueueModelTextureAndPalette(mStaffrollNsbmdAndNsbca.mUnk_58, gStaffrollMaterialName, textureData,
+            if (QueueModelTextureAndPalette(mStaffrollNsbmdAndNsbca.mModelResource, gStaffrollMaterialName, textureData,
                                             0x10000, palette, 0x200, gTextureOffsets[otherSlotIndex],
                                             gPaletteOffsets[otherSlotIndex]) != 0) {
                 mTextureQueued = 1;
@@ -417,7 +418,7 @@ BOOL EndKp::DrawModelAndUpdateTransition() {
     Vector scale(0x1000, 0x1000, 0x1000);
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     func_02044888(&data_0208b6e8, -0x4000);
-    mModelAndAnimation.mUnk_60 = data_0208b6e8;
+    mModelAndAnimation.mDrawMatrix = data_0208b6e8;
     mModelAndAnimation.DrawWithScale(&scale);
     if (mTransitionStarted != 0 && mTransitionFinished == 0) {
         mTransition.mScreenTransition.UpdateTransition();
@@ -592,7 +593,7 @@ BOOL EndKpjr::DrawModel() {
     Vector scale(0x1000, 0x1000, 0x1000);
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     func_02044888(&data_0208b6e8, -0x4000);
-    mModelAndAnimation.mUnk_60 = data_0208b6e8;
+    mModelAndAnimation.mDrawMatrix = data_0208b6e8;
     mModelAndAnimation.DrawWithScale(&scale);
     return TRUE;
 }

@@ -91,7 +91,7 @@ public:
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk0217487cFn a, s32 b);
 
-    /* 3f4 */ UnkStruct_02019948 mObjBellowsNsbmd;
+    /* 3f4 */ ModelRender mObjBellowsNsbmd;
     /* 484 */ Bounds mUnk_484;
     /* 4f0 */ s32 mUnk_4f0;
     /* 4f4 */ s32 mUnk_4f4;
@@ -117,7 +117,7 @@ public:
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk021749a4Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_02019948 mObjCorkNsbmd;
+    /* 3f4 */ ModelRender mObjCorkNsbmd;
     /* 484 */ Bounds mUnk_484;
     /* 4f0 */ Unk021749a4Fn mCurrentFunc;
     /* 4f8 */ u32 mUnk_4f8;

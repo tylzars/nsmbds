@@ -76,7 +76,7 @@ s32 Swing::DrawObject() {
     func_0204485c(&data_0208b6e8, v2.mAngleZ);
     func_020448b4(&data_0208b6e8, v2.mAngleX);
     func_02044888(&data_0208b6e8, v2.mAngleY);
-    mSwingNsbmd.mUnk_60 = data_0208b6e8;
+    mSwingNsbmd.mDrawMatrix = data_0208b6e8;
     mSwingNsbmd.DrawWithScale(&mScale);
     return TRUE;
 }

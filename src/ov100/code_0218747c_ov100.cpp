@@ -119,7 +119,7 @@ BOOL UnkStruct_02189664::AdvanceNormalState() {
 s32 UnkStruct_02189664::DrawObject() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     func_0204485c(&data_0208b6e8, mRotation.mAngleZ);
-    mUnk_3f4.mUnk_60 = data_0208b6e8;
+    mUnk_3f4.mDrawMatrix = data_0208b6e8;
     mUnk_3f4.DrawWithScale(&mScale);
     return TRUE;
 }

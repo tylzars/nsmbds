@@ -13,9 +13,8 @@
 #include "main/code_02012638.h"
 #include "ov004/unk_types.h"
 
-void (UnkStruct_020ccaf4::*data_ov004_020ccdc0[3])() = {&UnkStruct_020ccaf4::func_ov004_020cc6a8,
-                                                        &UnkStruct_020ccaf4::func_ov004_020cc5e8,
-                                                        &UnkStruct_020ccaf4::func_ov004_020cc5e4};
+void (DropSlot::*gDropSlotHandlers[3])() = {&DropSlot::func_ov004_020cc6a8, &DropSlot::func_ov004_020cc5e8,
+                                            &DropSlot::NopStateHandler};
 
 const s32 data_ov004_020ccc18[4] = {0, 0x2a4, 0x168, 0x10a};
 const s32 data_ov004_020ccc28[4] = {3, 0x34, 0x34, 0x34};
@@ -27,7 +26,7 @@ Process *func_ov004_020ccbf0(void) {
 
 ProcessKindRecord data_ov004_020ccd30 = {{func_ov004_020ccbf0, 0x13b, 0x132}, NULL};
 
-OamSourceEntry *data_ov004_020ccd3c[8] = {
+OamSourceEntry *gDropSlotOamSources[8] = {
     &data_ov054_0216f614, &data_ov054_0216f654, &data_ov054_0216f64c, &data_ov054_0216f644,
     &data_ov054_0216f63c, &data_ov054_0216f634, &data_ov054_0216f644, &data_ov054_0216f62c,
 };
@@ -36,13 +35,13 @@ UnkStruct_020ccb0c::UnkStruct_020ccb0c() {}
 
 UnkStruct_020ccb0c::~UnkStruct_020ccb0c() {}
 
-UnkStruct_020ccaf4::UnkStruct_020ccaf4() {
+DropSlot::DropSlot() {
     mState = 0;
     mUnk_01 = 0;
     mUnk_04 = 0;
 }
 
-UnkStruct_020ccaf4::~UnkStruct_020ccaf4() {}
+DropSlot::~DropSlot() {}
 
 s32 UnkStruct_020ccb0c::TryInitOnCreate() {
     data_0208588c[0] = (Unk02003bf8E *) func_02009c64(0x78b, 0);
@@ -71,7 +70,7 @@ s32 UnkStruct_020ccb0c::DrawObject() {
     switch (mState) {
         case 0:
             for (s32 i = 0; i < 8; i++) {
-                mSlots[i].func_ov004_020cc90c();
+                mSlots[i].DrawByState();
             }
             break;
         case 1:
@@ -84,11 +83,11 @@ s32 UnkStruct_020ccb0c::DrawObject() {
     return 1;
 }
 
-void UnkStruct_020ccaf4::func_ov004_020cc90c() {
+void DropSlot::DrawByState() {
     if (mState == 1) {
-        AddMainOamEntriesWithScale(data_ov004_020ccd3c[mSlotIndex], mX, mY, 0, 0, 0, 0, 0, 0, 0);
+        AddMainOamEntriesWithScale(gDropSlotOamSources[mSlotIndex], mX, mY, 0, 0, 0, 0, 0, 0, 0);
     } else if (mState == 2) {
-        func_0200421c(mSlotIndex, data_ov004_020ccd3c[mSlotIndex], 0, 0, 0, 0, 0, 0, 0, 0, 0);
+        func_0200421c(mSlotIndex, gDropSlotOamSources[mSlotIndex], 0, 0, 0, 0, 0, 0, 0, 0, 0);
     }
 }
 
@@ -146,13 +145,13 @@ s32 UnkStruct_020ccb0c::AdvanceOnExecute() {
     return 1;
 }
 
-void UnkStruct_020ccaf4::AdvanceState() {
-    if (data_ov004_020ccdc0[mState] != 0) {
-        (this->*data_ov004_020ccdc0[mState])();
+void DropSlot::AdvanceState() {
+    if (gDropSlotHandlers[mState] != 0) {
+        (this->*gDropSlotHandlers[mState])();
     }
 }
 
-void UnkStruct_020ccaf4::func_ov004_020cc6a8() {
+void DropSlot::func_ov004_020cc6a8() {
     u8 slotIndex = mSlotIndex;
     Unk02003bf8B *entries = data_0208588c[0]->mEntries;
     mX = entries[slotIndex].mX;
@@ -164,7 +163,7 @@ void UnkStruct_020ccaf4::func_ov004_020cc6a8() {
     mState = 1;
 }
 
-void UnkStruct_020ccaf4::func_ov004_020cc5e8() {
+void DropSlot::func_ov004_020cc5e8() {
     s32 frames;
     s32 b;
     s32 c;
@@ -191,4 +190,4 @@ void UnkStruct_020ccaf4::func_ov004_020cc5e8() {
     mUnk_04 = mUnk_04 + 1;
 }
 
-void UnkStruct_020ccaf4::func_ov004_020cc5e4() {}
+void DropSlot::NopStateHandler() {}

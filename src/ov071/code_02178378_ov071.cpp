@@ -56,8 +56,9 @@ s32 Kabochan::TryCreateModelsOrLocateTexture() {
         return 0;
     }
     void *v3 = FindSlotFileData(0x566);
-    return ((UnkStruct_02018c3c *) &mKabochanNsbtp)
-               ->InitAnimationObject(&mKabochanNsbmdAndNsbca.mRenderObject, v3, 0, mKabochanNsbmdAndNsbca.mUnk_5c) != 0;
+    return ((AnimationHolder *) &mKabochanNsbtp)
+               ->InitAnimationObject(&mKabochanNsbmdAndNsbca.mRenderObject, v3, 0,
+                                     mKabochanNsbmdAndNsbca.mTextureResource) != 0;
 }
 
 BOOL Kabochan::SetCurrentFunc(Unk02179894Fn newFunc, s32 b) {
@@ -109,7 +110,7 @@ void Kabochan::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
         if (mUnk_4c9 != 0) {
             mUnk_4c9 = mUnk_4c9 - 1;
         }
-        *mKabochanNsbtp.mUnk_14 = 0x1000;
+        *mKabochanNsbtp.mAnimationObject = 0x1000;
         if (mUnk_4c9 == 0) {
             StartSoundId(0xa4, &mPos);
             mPendingReactions = mPendingReactions | 0x2000;
@@ -231,7 +232,7 @@ s32 Kabochan::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return 0;
     }
-    *mKabochanNsbtp.mUnk_14 = 0;
+    *mKabochanNsbtp.mAnimationObject = 0;
     mScale.x = 0x1200;
     mScale.y = 0x1200;
     mScale.z = 0x1200;
@@ -269,7 +270,7 @@ s32 Kabochan::TryInitOnCreate() {
 u16 gKabochanTexPlttBase;
 
 void UnkStruct_020194e0::func_ov071_02178678(u32 b, s32 c) {
-    NNSG3dResMatData *v1 = func_0201980c(b);
+    NNSG3dResMatData *v1 = GetMatData(b);
     u16 v2 = data_ov071_021792a4[c];
     v1->mTexPlttBase = v2 + gKabochanTexPlttBase;
 }
@@ -331,7 +332,7 @@ s32 Kabochan::DrawObject() {
     mKabochanNsbmdAndNsbca.func_ov071_02178678(0, 2 - mUnk_4c9);
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
-    mKabochanNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
+    mKabochanNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
     mKabochanNsbmdAndNsbca.DrawWithScale(&mScale);
     return 1;
 }

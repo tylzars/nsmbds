@@ -35,8 +35,8 @@ inline StraightLine::StraightLine() {}
 
 inline StraightLine::~StraightLine() {}
 
-Process *func_ov097_021875c0(void) {
-    return new UnkStruct_02188984();
+Process *CreateHeightBumpSurface(void) {
+    return new HeightBumpSurface();
 }
 
 BOOL UnkStruct_021863d8::func_ov097_021875a8() {
@@ -44,12 +44,12 @@ BOOL UnkStruct_021863d8::func_ov097_021875a8() {
     return TRUE;
 }
 
-s32 UnkStruct_02188984::TryCreateModelsOrLocateTexture() {
-    return mUnk_400.TryLocateAllTexture();
+s32 HeightBumpSurface::TryCreateModelsOrLocateTexture() {
+    return mHeightBand.TryLocateAllTexture();
 }
 
-void UnkStruct_02188984::func_ov097_021872d0() {
-    Unk021872d0A *v1 = (Unk021872d0A *) mUnk_430.mAttachedContacts[1];
+void HeightBumpSurface::UpdateContactsAndStartBump() {
+    Unk021872d0A *v1 = (Unk021872d0A *) mBounds.mAttachedContacts[1];
     if (v1 != 0) {
         do {
             ReactiveObject *v2 = v1->mUnk_04;
@@ -58,9 +58,9 @@ void UnkStruct_02188984::func_ov097_021872d0() {
                     s32 v4 = v1->mUnk_8e;
                     if ((u32) v4 < 2) {
                         s32 v5 = v1->mUnk_18->mFirst;
-                        if (mUnk_49c[0].TryStart(v5 + 0x3000 - mPos.x, v4)) {
-                            mUnk_3f4.mFirst = v5 + 0x3000 - mPos.x;
-                            mMainTileContact.SetBoundsFromObject(this, 0, &mUnk_3f4, 0, 0);
+                        if (mBumps[0].TryStart(v5 + 0x3000 - mPos.x, v4)) {
+                            mTileBoundsRecord.mFirst = v5 + 0x3000 - mPos.x;
+                            mMainTileContact.SetBoundsFromObject(this, 0, &mTileBoundsRecord, 0, 0);
                             mMainTileContact.mOwnerSlot = v4;
                             mOwnerSlot = v4;
                         }
@@ -70,15 +70,15 @@ void UnkStruct_02188984::func_ov097_021872d0() {
             v1 = v1->mUnk_2c;
         } while (v1 != 0);
     }
-    Unk021872d0A *v6 = (Unk021872d0A *) mUnk_430.mAttachedContacts[0];
+    Unk021872d0A *v6 = (Unk021872d0A *) mBounds.mAttachedContacts[0];
     if (v6 == 0) {
         return;
     }
     do {
         ReactiveObject *v7 = v6->mUnk_04;
         if (v7 != 0) {
-            HeightBump *v8 = mUnk_49c;
-            HeightBump *v9 = (HeightBump *) mUnk_4b4;
+            HeightBump *v8 = mBumps;
+            HeightBump *v9 = (HeightBump *) mColumnHeights;
             do {
                 if (!func_ov097_02186c40_inline(v8)) {
                     s32 v10 = v8->mCenterX + mPos.x;
@@ -119,24 +119,24 @@ void UnkStruct_02188984::func_ov097_021872d0() {
     } while (v6 != 0);
 }
 
-s32 UnkStruct_02188984::TryInitOnCreate() {
+s32 HeightBumpSurface::TryInitOnCreate() {
     if (!TryCreateFittedHeap(0x40, data_0208b720)) {
         return FALSE;
     }
     mPendingReactions = 1;
-    mUnk_400.func_ov097_02186b70();
+    mHeightBand.func_ov097_02186b70();
     s32 v1 = (mUnk_08 & 15) + 1;
     s32 v4 = -v1 << 15;
-    mUnk_538 = v4;
-    mUnk_430.InitWithBounds(this, v4 + 0x2000, 0x4000, -(v4 + 0x2000), -0x8000, NULL, NULL, NULL, 0, 0, NULL);
-    mUnk_430.AddToList();
-    mUnk_53c = v1 * 4 + 1;
-    mUnk_3f4.mFlags = data_ov097_021886d8[0];
-    mUnk_3f4.mFirst = data_ov097_021886d8[1];
-    mUnk_3f4.mSecond = data_ov097_021886d8[2];
+    mLeftX = v4;
+    mBounds.InitWithBounds(this, v4 + 0x2000, 0x4000, -(v4 + 0x2000), -0x8000, NULL, NULL, NULL, 0, 0, NULL);
+    mBounds.AddToList();
+    mColumnCount = v1 * 4 + 1;
+    mTileBoundsRecord.mFlags = data_ov097_021886d8[0];
+    mTileBoundsRecord.mFirst = data_ov097_021886d8[1];
+    mTileBoundsRecord.mSecond = data_ov097_021886d8[2];
     mViewBoundsSize.mX = v1 << 4;
     mViewBoundsSize.mY = 0x20;
-    HeightBump *v2 = mUnk_49c;
+    HeightBump *v2 = mBumps;
     HeightBump *v3 = v2 + 1;
     for (; v2 < v3; v2++) {
         v2->Init(0);
@@ -144,12 +144,12 @@ s32 UnkStruct_02188984::TryInitOnCreate() {
     return TRUE;
 }
 
-BOOL UnkStruct_02188984::AdvanceNormalState() {
+BOOL HeightBumpSurface::AdvanceNormalState() {
     if (RequestEndIfOutOfBounds(0)) {
         return TRUE;
     }
-    func_ov097_021872d0();
-    HeightBump *v1 = mUnk_49c;
+    UpdateContactsAndStartBump();
+    HeightBump *v1 = mBumps;
     HeightBump *v2 = v1 + 1;
     for (; v1 < v2; v1++) {
         BOOL v3 = func_ov097_02186c40_inline(v1);
@@ -158,48 +158,48 @@ BOOL UnkStruct_02188984::AdvanceNormalState() {
         }
         v1->AdvanceHandler();
     }
-    mUnk_430.RefreshBounds();
+    mBounds.RefreshBounds();
     return TRUE;
 }
 
-void UnkStruct_02188984::func_ov097_02186ecc() {
-    u32 v1 = mUnk_53c;
-    s16 *v2 = mUnk_4b4;
-    MIi_CpuClear16(0, v2, v1 * 2);
-    HeightBump *v3 = mUnk_49c;
-    HeightBump *v4 = v3 + 1;
-    for (; v3 < v4; v3++) {
-        s32 v5 = v3->mCenterX;
-        s32 v6 = v3->mHeight;
+void HeightBumpSurface::UpdateColumnHeights() {
+    u32 columnCount = mColumnCount;
+    s16 *columnHeights = mColumnHeights;
+    MIi_CpuClear16(0, columnHeights, columnCount * 2);
+    HeightBump *bump = mBumps;
+    HeightBump *bumpEnd = bump + 1;
+    for (; bump < bumpEnd; bump++) {
+        s32 bumpCenter = bump->mCenterX;
+        s32 bumpHeight = bump->mHeight;
         if (data_02085a98 != 0) {
             s32 v9;
             s32 v7 = -0x3000;
             u32 v8 = data_02085aa4;
-            s32 v10 = (v5 & v8) - (mUnk_538 & v8);
+            s32 v10 = (bumpCenter & v8) - (mLeftX & v8);
             v9 = (v10 & v8) - 0x10000;
             for (s32 i = 0; i < 8; i++) {
                 v9 &= v8;
                 s32 k = v9 / 0x4000;
-                if (k < v1) {
+                if (k < columnCount) {
                     s32 t = data_02080304[((u16) v7 >> 4) * 2] + 0x1000;
-                    s32 w = (s32) (((s64) t * v6 + 0x800) >> 12) >> 6;
-                    if (v2[k] < w) {
-                        v2[k] = w;
+                    s32 w = (s32) (((s64) t * bumpHeight + 0x800) >> 12) >> 6;
+                    if (columnHeights[k] < w) {
+                        columnHeights[k] = w;
                     }
                 }
                 v7 += 0x2000;
                 v9 += 0x4000;
             }
         } else {
-            s32 j = (v5 - mUnk_538 - 0x10000) / 0x4000;
+            s32 j = (bumpCenter - mLeftX - 0x10000) / 0x4000;
             s32 e = j + 8;
             s32 v7 = -0x3000;
             for (; j < e; j++) {
-                if (j < v1) {
+                if (j < columnCount) {
                     s32 t = data_02080304[((u16) v7 >> 4) * 2] + 0x1000;
-                    s32 w = (s32) (((s64) t * v6 + 0x800) >> 12) >> 6;
-                    if (v2[j] < w) {
-                        v2[j] = w;
+                    s32 w = (s32) (((s64) t * bumpHeight + 0x800) >> 12) >> 6;
+                    if (columnHeights[j] < w) {
+                        columnHeights[j] = w;
                     }
                 }
                 v7 += 0x2000;
@@ -208,40 +208,41 @@ void UnkStruct_02188984::func_ov097_02186ecc() {
     }
 }
 
-s32 UnkStruct_02188984::DrawObject() {
-    func_ov097_02186ecc();
-    HeightBump *v1 = mUnk_49c;
-    HeightBump *v2 = v1 + 1;
-    BOOL v3 = FALSE;
+s32 HeightBumpSurface::DrawObject() {
+    UpdateColumnHeights();
+    HeightBump *bump = mBumps;
+    HeightBump *bumpEnd = bump + 1;
+    BOOL isBumpActive = FALSE;
     do {
-        BOOL v5 = func_ov097_02186c40_inline(v1);
+        BOOL v5 = func_ov097_02186c40_inline(bump);
         if (!v5) {
-            v3 = TRUE;
+            isBumpActive = TRUE;
             break;
         }
-        v1++;
-    } while (v1 < v2);
+        bump++;
+    } while (bump < bumpEnd);
     NNS_G3dGeFlushBuffer();
-    Vector v4(mPos);
-    func_ov000_020a04c0(&v4, NULL, 1);
+    Vector drawPos(mPos);
+    func_ov000_020a04c0(&drawPos, NULL, 1);
     G3_LoadMtx43(&data_02085b20);
-    mUnk_400.func_ov097_021863d8(&v4, mUnk_4b4, mUnk_53c, mUnk_538, !v3);
+    mHeightBand.func_ov097_021863d8(&drawPos, mColumnHeights, mColumnCount, mLeftX, !isBumpActive);
     if (data_02085a98 == 1) {
-        if ((v4.x >> 19) != 0) {
-            v4.x -= 0x100000;
+        if ((drawPos.x >> 19) != 0) {
+            drawPos.x -= 0x100000;
         } else {
-            v4.x += 0x100000;
+            drawPos.x += 0x100000;
         }
         G3_LoadMtx43(&data_02085b20);
-        mUnk_400.func_ov097_021863d8(&v4, mUnk_4b4, mUnk_53c, mUnk_538, !v3);
+        mHeightBand.func_ov097_021863d8(&drawPos, mColumnHeights, mColumnCount, mLeftX, !isBumpActive);
     }
     return TRUE;
 }
 
-s32 UnkStruct_02188984::Release() {
-    mUnk_430.RemoveFromList();
+s32 HeightBumpSurface::Release() {
+    mBounds.RemoveFromList();
     return TRUE;
 }
 
 const s32 data_ov097_021886d8[3] = {(s32) 0x90080000, 0, 0xc000};
-ProcessKindRecord data_ov097_02188970 = {{func_ov097_021875c0, 0xbc, 0xea}, UnkStruct_021863d8::func_ov097_021875a8};
+ProcessKindRecord gHeightBumpSurfaceRecord = {{CreateHeightBumpSurface, 0xbc, 0xea},
+                                              UnkStruct_021863d8::func_ov097_021875a8};

@@ -29,9 +29,9 @@ public:
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk02151d88Fn *a);
 
-    /* 3f4 */ UnkStruct_02019948 mIKillerHoudaiNsbmd;
-    /* 484 */ UnkStruct_02019948 mIKillerAshibaNsbmd;
-    /* 514 */ UnkStruct_02019948 mBodyNsbmd;
+    /* 3f4 */ ModelRender mIKillerHoudaiNsbmd;
+    /* 484 */ ModelRender mIKillerAshibaNsbmd;
+    /* 514 */ ModelRender mBodyNsbmd;
     /* 5a4 */ UnkStruct_020194e0 mMagnumBatteryNsbmdAndNsbca;
     /* 64c */ BoundsRecord mBoundsRecord;
     /* 668 */ Bounds mBounds;

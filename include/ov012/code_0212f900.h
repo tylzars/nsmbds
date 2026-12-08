@@ -33,7 +33,7 @@ public:
     BOOL SetCurrentFunc(Unk021320d0Fn *a);
 
     /* 4bc */ Unk021320d0Fn *mCurrentFuncEntry;
-    /* 4c0 */ UnkStruct_02019948 mAllGoalFlagNsbmd;
+    /* 4c0 */ ModelRender mAllGoalFlagNsbmd;
     /* 550 */ Vector mFlagPos;
     /* 560 */ Vector mBoundsScale;
     /* 570 */ Bounds mBounds;

@@ -38,7 +38,7 @@ s32 EfWater::TryCreateModelsOrLocateTexture() {
     if (mEfWaterNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return 0;
     }
-    return ((UnkStruct_02018c3c *) &mEfWaterNsbma)
+    return ((AnimationHolder *) &mEfWaterNsbma)
                ->InitAnimationObject(&mEfWaterNsbmdAndNsbca.mRenderObject, FindSlotFileData(0x4f7), 0, 0) != 0;
 }
 
@@ -47,17 +47,17 @@ s32 EfWater::TryInitOnCreate() {
         return 0;
     }
     mEfWaterNsbmdAndNsbca.mUnk_90.ReplaceClampBits(0x40000000);
-    func_0205a270(mEfWaterNsbmdAndNsbca.mUnk_58, 1, 0x8000);
-    NNS_G3dMdlSetMdlFogEnableFlagAll(mEfWaterNsbmdAndNsbca.mUnk_58, 0);
-    func_0205a270(mEfWaterNsbmdAndNsbca.mUnk_58, 1, 0x3f000000);
-    NNS_G3dMdlSetMdlPolygonID(mEfWaterNsbmdAndNsbca.mUnk_58, 0, 5);
-    NNS_G3dMdlSetMdlPolygonID(mEfWaterNsbmdAndNsbca.mUnk_58, 1, 6);
+    func_0205a270(mEfWaterNsbmdAndNsbca.mModelResource, 1, 0x8000);
+    NNS_G3dMdlSetMdlFogEnableFlagAll(mEfWaterNsbmdAndNsbca.mModelResource, 0);
+    func_0205a270(mEfWaterNsbmdAndNsbca.mModelResource, 1, 0x3f000000);
+    NNS_G3dMdlSetMdlPolygonID(mEfWaterNsbmdAndNsbca.mModelResource, 0, 5);
+    NNS_G3dMdlSetMdlPolygonID(mEfWaterNsbmdAndNsbca.mModelResource, 1, 6);
     return 1;
 }
 
 s32 EfWater::DrawObject() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    mEfWaterNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
+    mEfWaterNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
     mEfWaterNsbmdAndNsbca.DrawWithScale(&mScale);
     return 1;
 }
@@ -67,6 +67,6 @@ s32 EfWater::AdvanceOnExecute() {
         this->RequestEnd();
     }
     mEfWaterNsbmdAndNsbca.mUnk_90.func_0201feb8();
-    *mEfWaterNsbma.mUnk_00.mUnk_14 = mEfWaterNsbmdAndNsbca.mUnk_90.mUnk_04;
+    *mEfWaterNsbma.mUnk_00.mAnimationObject = mEfWaterNsbmdAndNsbca.mUnk_90.mUnk_04;
     return 1;
 }

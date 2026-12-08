@@ -456,13 +456,13 @@ s32 UnkStruct_02146884::DrawObject() {
         func_ov000_020a04c0(&a, &b, 1);
         func_02044814(&data_0208b6e8, a.x, a.y, a.z);
         ConcatRotationsYXZ(&data_0208b6e8, b.mAngleX, b.mAngleY, b.mAngleZ);
-        mUnk_3f4.mUnk_60 = data_0208b6e8;
+        mUnk_3f4.mDrawMatrix = data_0208b6e8;
         mUnk_3f4.DrawWithScale(&mScale);
     }
     if (data_02088bdc.mUnk_20 == 1 || data_02088bdc.mUnk_20 == 4) {
         func_02044814(&data_0208b6e8, mUnk_52c.x, mUnk_52c.y, mUnk_52c.z);
         ConcatRotationsYXZ(&data_0208b6e8, mUnk_53c.mAngleX, mUnk_53c.mAngleY, mUnk_53c.mAngleZ);
-        mUnk_49c.mUnk_60 = data_0208b6e8;
+        mUnk_49c.mDrawMatrix = data_0208b6e8;
         mUnk_49c.DrawWithScale(&mScale);
     }
     return 1;

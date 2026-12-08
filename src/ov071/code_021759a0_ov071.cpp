@@ -656,7 +656,7 @@ s32 BalloonTeresa::TryCreateModelsOrLocateTexture() {
         return 0;
     }
     void *v3 = FindSlotFileData(0x4b5);
-    if (mBalloonTeresaNsbtp.func_02018cf4(&mModel.mRenderObject, v3, 0, mModel.mUnk_5c)) {
+    if (mBalloonTeresaNsbtp.InitAnimationObjectAndCounter(&mModel.mRenderObject, v3, 0, mModel.mTextureResource)) {
         return 1;
     }
     return 0;

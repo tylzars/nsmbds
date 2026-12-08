@@ -25,7 +25,7 @@ public:
     BOOL SetCurrentFunc(Unk02146884Fn a, s32 b);
 
     /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
-    /* 49c */ UnkStruct_02019948 mUnk_49c;
+    /* 49c */ ModelRender mUnk_49c;
     /* 52c */ Vector mUnk_52c;
     /* 53c */ Rotation mUnk_53c;
     /* 548 */ u32 mUnk_548;

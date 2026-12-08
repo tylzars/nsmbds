@@ -53,7 +53,7 @@ s32 UnkStruct_02148b1c::TryCreateModelsOrLocateTexture() {
         return 0;
     }
     void *e = FindSlotFileData(0x574);
-    if (((UnkStruct_02018c3c *) &mKoopaJrNsbva)->InitAnimationObject(&mKoopaJrModel.mRenderObject, e, 0, 0) == 0) {
+    if (((AnimationHolder *) &mKoopaJrNsbva)->InitAnimationObject(&mKoopaJrModel.mRenderObject, e, 0, 0) == 0) {
         return 0;
     }
     u32 v1[5] = {0x4d3, 0x4d4, 0x4d5, 0x4d6, 0x4d7};
@@ -396,7 +396,7 @@ BOOL UnkStruct_02148b1c::AdvanceUntilSignaled(s32 a) {
         mKoopaJrModel.mUnk_90.func_0201feb8();
         if ((u16) (mKoopaJrModel.mUnk_90.mUnk_04 >> 12) == 9) {
             mVisibilityFrame = 0x1000;
-            *mKoopaJrNsbva.mUnk_14 = mVisibilityFrame;
+            *mKoopaJrNsbva.mAnimationObject = mVisibilityFrame;
         }
         if (mSignaled != 0) {
             SetCurrentFunc(&UnkStruct_02148b1c::AdvanceCreateKoopaJr, 0);
@@ -454,7 +454,7 @@ s32 UnkStruct_02148b1c::TryInitOnCreate() {
     mKoopaJrScale.y = 0x1000;
     mKoopaJrScale.z = 0x1000;
     mVisibilityFrame = 0;
-    *mKoopaJrNsbva.mUnk_14 = mVisibilityFrame;
+    *mKoopaJrNsbva.mAnimationObject = mVisibilityFrame;
     mMainTileContact.SetBoundsFromObject(this, &gTopBounds, 0, 0, 0);
     for (s32 i = 0; i < 7; i++) {
         mBonePositions[i].x = mKoopaJrPos.x;
@@ -492,7 +492,7 @@ s32 UnkStruct_02148b1c::DrawObject() {
         func_ov000_020a04c0(&v1, &v2, 1);
         func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
         ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
-        mPotModel.mUnk_60 = data_0208b6e8;
+        mPotModel.mDrawMatrix = data_0208b6e8;
         mPotModel.DrawWithScale(&mScale);
         RefreshNodePosition();
     }
@@ -505,7 +505,7 @@ s32 UnkStruct_02148b1c::DrawObject() {
     func_ov000_020a04c0(&v1, &v2, 1);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
-    mKoopaJrModel.mUnk_60 = data_0208b6e8;
+    mKoopaJrModel.mDrawMatrix = data_0208b6e8;
     mKoopaJrModel.DrawWithScale(&mKoopaJrScale);
     if (mBonesShown == 1) {
         Vector v3;
@@ -522,7 +522,7 @@ s32 UnkStruct_02148b1c::DrawObject() {
             func_ov000_020a04c0(&v1, &v2, 1);
             func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
             ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
-            mBoneModels[gBoneModelIndex[i]].mUnk_60 = data_0208b6e8;
+            mBoneModels[gBoneModelIndex[i]].mDrawMatrix = data_0208b6e8;
             mBoneModels[gBoneModelIndex[i]].DrawWithScale(&v3);
         }
     }

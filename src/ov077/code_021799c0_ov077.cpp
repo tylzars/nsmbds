@@ -914,12 +914,12 @@ s32 Wakaba::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
-    func_0205a2d8(mModel.mUnk_58, 1, 0x80);
-    func_0205a2d8(mModel.mUnk_58, 1, 0x400);
-    func_0205a2d8(mSideModel.mUnk_58, 1, 0x80);
-    func_0205a2d8(mSideModel.mUnk_58, 1, 0x400);
-    func_0205a2d8(mSegmentModel.mUnk_58, 1, 0x80);
-    func_0205a2d8(mSegmentModel.mUnk_58, 1, 0x400);
+    func_0205a2d8(mModel.mModelResource, 1, 0x80);
+    func_0205a2d8(mModel.mModelResource, 1, 0x400);
+    func_0205a2d8(mSideModel.mModelResource, 1, 0x80);
+    func_0205a2d8(mSideModel.mModelResource, 1, 0x400);
+    func_0205a2d8(mSegmentModel.mModelResource, 1, 0x80);
+    func_0205a2d8(mSegmentModel.mModelResource, 1, 0x400);
     mEntryKind = mUnk_08 & 0xf;
     if (mEntryKind < 2) {
         mSideModelShown = 0;
@@ -984,10 +984,10 @@ s32 Wakaba::DrawObject() {
     }
     func_02044888(&data_0208b6e8, b.mAngleY);
     if (mSideModelShown == 0) {
-        mModel.mUnk_60 = data_0208b6e8;
+        mModel.mDrawMatrix = data_0208b6e8;
         mModel.DrawWithScale(&mDrawScale);
     } else {
-        mSideModel.mUnk_60 = data_0208b6e8;
+        mSideModel.mDrawMatrix = data_0208b6e8;
         mSideModel.DrawWithScale(&mDrawScale);
     }
     b.mAngleX = 0;
@@ -1006,7 +1006,7 @@ s32 Wakaba::DrawObject() {
             func_020448b4(&data_0208b6e8, -b.mAngleX);
         }
         func_0204485c(&data_0208b6e8, b.mAngleZ);
-        mSegmentModel.mUnk_60 = data_0208b6e8;
+        mSegmentModel.mDrawMatrix = data_0208b6e8;
         mSegmentModel.DrawWithScale(&mScale);
     }
     return TRUE;

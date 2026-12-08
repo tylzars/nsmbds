@@ -34,19 +34,21 @@ s32 FSnake::TryCreateModelsOrLocateTexture() {
     if (mFSnakeNsbmd.InitModelRenderObject(FindSlotFileData(0x4fe), 0, 0) == 0) {
         return FALSE;
     }
-    if (((UnkStruct_02018c3c *) &mFSnakeNsbtp)
-            ->InitAnimationObject(&mFSnakeNsbmd.mRenderObject, FindSlotFileData(0x4ff), 0, mFSnakeNsbmd.mUnk_5c) == 0) {
+    if (((AnimationHolder *) &mFSnakeNsbtp)
+            ->InitAnimationObject(&mFSnakeNsbmd.mRenderObject, FindSlotFileData(0x4ff), 0,
+                                  mFSnakeNsbmd.mTextureResource) == 0) {
         return FALSE;
     }
-    *mFSnakeNsbtp.mUnk_14 = 0;
+    *mFSnakeNsbtp.mAnimationObject = 0;
     if (mFBodyNsbmd.InitModelRenderObject(FindSlotFileData(0x4fc), 0, 0) == 0) {
         return FALSE;
     }
-    if (((UnkStruct_02018c3c *) &mFBodyNsbtp)
-            ->InitAnimationObject(&mFBodyNsbmd.mRenderObject, FindSlotFileData(0x4fd), 0, mFBodyNsbmd.mUnk_5c) == 0) {
+    if (((AnimationHolder *) &mFBodyNsbtp)
+            ->InitAnimationObject(&mFBodyNsbmd.mRenderObject, FindSlotFileData(0x4fd), 0,
+                                  mFBodyNsbmd.mTextureResource) == 0) {
         return FALSE;
     }
-    *mFBodyNsbtp.mUnk_14 = 0;
+    *mFBodyNsbtp.mAnimationObject = 0;
     return TRUE;
 }
 
@@ -170,7 +172,7 @@ void FSnake::DrawTrail() {
     do {
         Vector drawPos(point->mX, point->mY, drawZ);
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-        mFBodyNsbmd.mUnk_60 = data_0208b6e8;
+        mFBodyNsbmd.mDrawMatrix = data_0208b6e8;
         static Vector v(0x1000, 0x1000, 0x1000);
         mFBodyNsbmd.DrawWithScale(&v);
         drawZ -= 0x1000;
@@ -283,8 +285,8 @@ BOOL FSnake::AdvanceNormalState() {
     UpdateRotationToNearest();
     mPatternFrames = mPatternFrames + 1;
     s32 patternFrame = (mPatternFrames & 7) << 12;
-    *mFSnakeNsbtp.mUnk_14 = patternFrame;
-    *mFBodyNsbtp.mUnk_14 = patternFrame;
+    *mFSnakeNsbtp.mAnimationObject = patternFrame;
+    *mFBodyNsbtp.mAnimationObject = patternFrame;
     UpdateTrail();
     func_ov023_0213e490();
     return TRUE;
@@ -295,7 +297,7 @@ s32 FSnake::DrawObject() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     func_020448b4(&data_0208b6e8, mRotation.mAngleX);
     func_02044888(&data_0208b6e8, mRotation.mAngleY);
-    mFSnakeNsbmd.mUnk_60 = data_0208b6e8;
+    mFSnakeNsbmd.mDrawMatrix = data_0208b6e8;
     mFSnakeNsbmd.DrawWithScale(&mDrawScale);
     DrawTrail();
     return TRUE;

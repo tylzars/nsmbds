@@ -53,7 +53,7 @@ public:
     BOOL AdvanceUntilContactThenRotate(s32 a);
     BOOL SetCurrentFunc(Unk0218e0c4Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_02019948 mModels[2];
+    /* 3f4 */ ModelRender mModels[2];
     /* 514 */ Rotation mSavedRotation;
     /* 520 */ Bounds mBounds;
     /* 58c */ Unk0218e0c4Fn mCurrentFunc;

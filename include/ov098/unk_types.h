@@ -80,7 +80,7 @@ public:
     BOOL SetCurrentFunc(Unk021894a8Fn *a);
 
     /* 4a0 */ BulgeCurveStrip mCurve;
-    /* 58c */ UnkStruct_02019948 mIHatenaBlockNsbmd;
+    /* 58c */ ModelRender mIHatenaBlockNsbmd;
     /* 61c */ Bounds mBounds;
     /* 688 */ Vector mBoundsScale;
     /* 698 */ Vector mCurveStartPos;
@@ -143,7 +143,7 @@ public:
     BOOL SetCurrentFunc(Unk02189604Fn *a);
 
     /* 4a0 */ HangingStrip mStrip;
-    /* 92c */ UnkStruct_02019948 mIHatenaBlockNsbmd;
+    /* 92c */ ModelRender mIHatenaBlockNsbmd;
     /* 9bc */ Unk02189604Fn *mCurrentFuncEntry;
     /* 9c0 */ s32 mContentObjectId;
     /* 9c4 */ Bounds mBounds;
@@ -202,7 +202,7 @@ public:
     /* 494 */ Rope mRopeNsbtx;
     /* 5cc */ SmoothedValue mFirstSlotSag;
     /* 5ec */ SmoothedValue mSecondSlotSag;
-    /* 60c */ UnkStruct_02019948 mRopeEndNsbmd;
+    /* 60c */ ModelRender mRopeEndNsbmd;
     /* 69c */ UnkStruct_020030e8 mEndBounds[2];
     /* 77c */ UnkStruct_020030d8 mCurvePoints[4];
     /* 7ac */ s32 mHalfLength;
@@ -231,7 +231,7 @@ public:
     BOOL SetCurrentFunc(Unk02189884Fn a, s32 b);
 
     /* 3f4 */ Unk02189884Fn mCurrentFunc;
-    /* 3fc */ UnkStruct_02019948 mModel;
+    /* 3fc */ ModelRender mModel;
     /* 48c */ UnkStruct_020030e8 mBounds;
     /* 4fc */ s32 mPitchOffset;
     /* 500 */ u16 mWaveAngle;

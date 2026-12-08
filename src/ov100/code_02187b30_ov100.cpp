@@ -446,7 +446,7 @@ s32 KaitenWaku::DrawObject() {
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
         func_02044888(&data_0208b6e8, mRotation.mAngleY);
         func_0204485c(&data_0208b6e8, mRotation.mAngleZ);
-        mIWakuSNsbmd.mUnk_60 = data_0208b6e8;
+        mIWakuSNsbmd.mDrawMatrix = data_0208b6e8;
         mIWakuSNsbmd.DrawWithScale(&mScale);
     }
     drawPos.x = mBackPos.x;
@@ -457,7 +457,7 @@ s32 KaitenWaku::DrawObject() {
         drawPos.y -= 0x1000;
     }
     func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
-    mBackModel.mUnk_60 = data_0208b6e8;
+    mBackModel.mDrawMatrix = data_0208b6e8;
     mBackModel.DrawWithScale(&mScale);
     return TRUE;
 }

@@ -218,8 +218,8 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
         mWaitTimer--;
     } else {
         mTHanachanNsbtp.AdvanceAnimationFrame();
-        if (mTHanachanNsbtp.mUnk_20.func_0201fe34()) {
-            mTHanachanNsbtp.func_02018c3c(0);
+        if (mTHanachanNsbtp.mFrameCounter.func_0201fe34()) {
+            mTHanachanNsbtp.SetFrameIndex(0);
             mWaitTimer = 0x60;
         }
     }

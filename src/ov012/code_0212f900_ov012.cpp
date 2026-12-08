@@ -343,7 +343,7 @@ s32 GoalFlag::DrawObject() {
         func_020448b4(&data_0208b6e8, drawRotation.mAngleX);
         func_02044888(&data_0208b6e8, drawRotation.mAngleY);
         func_0204485c(&data_0208b6e8, drawRotation.mAngleZ);
-        mAllGoalFlagNsbmd.mUnk_60 = data_0208b6e8;
+        mAllGoalFlagNsbmd.mDrawMatrix = data_0208b6e8;
         mAllGoalFlagNsbmd.DrawWithScale(&mDrawScale);
         Vector grabbedScoreIconPos;
         grabbedScoreIconPos.x = mPoleLeftPosX + 0xc000;
@@ -360,7 +360,7 @@ s32 GoalFlag::DrawObject() {
         func_020448b4(&data_0208b6e8, drawRotation.mAngleX);
         func_02044888(&data_0208b6e8, drawRotation.mAngleY);
         func_0204485c(&data_0208b6e8, drawRotation.mAngleZ);
-        mModel.mUnk_60 = data_0208b6e8;
+        mModel.mDrawMatrix = data_0208b6e8;
         mModel.DrawWithScale(&mDrawScale);
         if (mAwardHandle != 0) {
             Vector scoreIconPos(mPos);

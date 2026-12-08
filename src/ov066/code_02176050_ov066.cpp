@@ -110,8 +110,9 @@ s32 Jugem::TryCreateModelsOrLocateTexture() {
         return FALSE;
     }
     void *texturePatternFile = FindSlotFileData(0x562);
-    return mJugemWaitNsbtp.func_02018cf4(&mJugemCloudAndBodyNsbmdAndNsbca[1].mRenderObject, texturePatternFile, 0,
-                                         mJugemCloudAndBodyNsbmdAndNsbca[1].mUnk_5c) != 0;
+    return mJugemWaitNsbtp.InitAnimationObjectAndCounter(&mJugemCloudAndBodyNsbmdAndNsbca[1].mRenderObject,
+                                                         texturePatternFile, 0,
+                                                         mJugemCloudAndBodyNsbmdAndNsbca[1].mTextureResource) != 0;
 }
 
 BOOL Jugem::SetCurrentFunc(Unk02178b04Fn newFunc, s32 b) {
@@ -808,7 +809,7 @@ s32 Jugem::DrawObject() {
         func_0204485c(&data_0208b6e8, drawAngles.mAngleZ);
         func_02044888(&data_0208b6e8, drawAngles.mAngleY);
         func_020448b4(&data_0208b6e8, drawAngles.mAngleX);
-        mJugemCloudAndBodyNsbmdAndNsbca[0].mUnk_60 = data_0208b6e8;
+        mJugemCloudAndBodyNsbmdAndNsbca[0].mDrawMatrix = data_0208b6e8;
         if (mOutsideViewFlags & 1) {
             mJugemCloudAndBodyNsbmdAndNsbca[0].mRenderObject.mFlag =
                 mJugemCloudAndBodyNsbmdAndNsbca[0].mRenderObject.mFlag | 4;
@@ -835,7 +836,7 @@ s32 Jugem::DrawObject() {
         func_0204485c(&data_0208b6e8, drawAngles.mAngleZ);
         func_02044888(&data_0208b6e8, drawAngles.mAngleY);
         func_020448b4(&data_0208b6e8, drawAngles.mAngleX);
-        mJugemCloudAndBodyNsbmdAndNsbca[1].mUnk_60 = data_0208b6e8;
+        mJugemCloudAndBodyNsbmdAndNsbca[1].mDrawMatrix = data_0208b6e8;
         if (mOutsideViewFlags & 2) {
             mJugemCloudAndBodyNsbmdAndNsbca[1].mRenderObject.mFlag =
                 mJugemCloudAndBodyNsbmdAndNsbca[1].mRenderObject.mFlag | 4;

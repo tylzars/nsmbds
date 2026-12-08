@@ -258,7 +258,7 @@ void WanwanChain::DrawLinks() {
     for (; link < linksEnd; link++) {
         Vec3 *drawPos = &link->mDrawPos;
         func_02044814(&data_0208b6e8, drawPos->x, drawPos->y, drawPos->z);
-        mWanwanChainNsbmd.mUnk_60 = data_0208b6e8;
+        mWanwanChainNsbmd.mDrawMatrix = data_0208b6e8;
         mWanwanChainNsbmd.DrawWithScale(&mLinkScale);
     }
 }

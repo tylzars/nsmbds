@@ -331,7 +331,7 @@ s32 ObjRotCannon::DrawObject() {
                 ConcatTranslationMatrix(&data_0208b6e8, 0, -0x8000, 0);
                 func_0204485c(&data_0208b6e8, drawAngles.mAngleZ);
                 u8 modelIndex = (mFollowerMask & segmentBit) >> segmentIndex;
-                mModels[modelIndex].mUnk_60 = data_0208b6e8;
+                mModels[modelIndex].mDrawMatrix = data_0208b6e8;
                 mModels[modelIndex].DrawWithScale(&mScale);
             }
         }
@@ -347,7 +347,7 @@ s32 ObjRotCannon::DrawObject() {
             func_02044814(&data_0208b6e8, drawPosition.x, drawPosition.y, drawPosition.z);
             ConcatRotationsYXZ(&data_0208b6e8, drawAngles.mAngleX, drawAngles.mAngleY, drawAngles.mAngleZ);
             u8 modelIndexIntact = (mFollowerMask & (1 << segmentIndex)) >> segmentIndex;
-            mModels[modelIndexIntact].mUnk_60 = data_0208b6e8;
+            mModels[modelIndexIntact].mDrawMatrix = data_0208b6e8;
             mModels[modelIndexIntact].DrawWithScale(&mScale);
         }
     }

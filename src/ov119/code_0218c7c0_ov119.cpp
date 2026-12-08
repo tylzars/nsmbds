@@ -50,10 +50,10 @@ s32 UnkStruct_0218e194::DrawObject() {
             v3.z = v4;
         }
         if (mSegmentKind[i] == 0) {
-            mTHeadNsbmdAndTHanachanHeadNsbca.mUnk_60 = data_0208b6e8;
+            mTHeadNsbmdAndTHanachanHeadNsbca.mDrawMatrix = data_0208b6e8;
             mTHeadNsbmdAndTHanachanHeadNsbca.DrawWithScale(&v3);
         } else {
-            mUnk_4e8[mSegmentKind[i] - 1].mUnk_60 = data_0208b6e8;
+            mUnk_4e8[mSegmentKind[i] - 1].mDrawMatrix = data_0208b6e8;
             mUnk_4e8[mSegmentKind[i] - 1].DrawWithScale(&v3);
         }
     }

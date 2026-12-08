@@ -1756,8 +1756,8 @@ BOOL ContentObject::TryInitOnCreate() {
         if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
             return 0;
         }
-        func_0205a2d8(mModelRender.mUnk_58, 1, 0x80);
-        func_0205a2d8(mModelRender.mUnk_58, 1, 0x400);
+        func_0205a2d8(mModelRender.mModelResource, 1, 0x80);
+        func_0205a2d8(mModelRender.mModelResource, 1, 0x400);
         mScale.x = 0x1000;
         mScale.y = 0x1000;
         mScale.z = 0x1000;
@@ -1780,8 +1780,8 @@ BOOL ContentObject::TryInitOnCreate() {
         if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
             return 0;
         }
-        func_0205a2d8(mModelRender.mUnk_58, 1, 0x80);
-        func_0205a2d8(mModelRender.mUnk_58, 1, 0x400);
+        func_0205a2d8(mModelRender.mModelResource, 1, 0x80);
+        func_0205a2d8(mModelRender.mModelResource, 1, 0x400);
         data_02085a08 = 1;
         mCenterOffset.x = 0;
         mCenterOffset.y = 0xc000;
@@ -1978,7 +1978,7 @@ s32 ContentObject::DrawObject() {
     Vector v1;
     Rotation v2;
     if (mModelVisible != 0) {
-        mModelRender.func_0201980c(0)->mTexPlttBase = gTexPlttBases[mTexPlttBaseIndex] - -(gMatTexPlttBaseAddend);
+        mModelRender.GetMatData(0)->mTexPlttBase = gTexPlttBases[mTexPlttBaseIndex] - -(gMatTexPlttBaseAddend);
         v2.mAngleX = mRotation.mAngleX;
         v2.mAngleY = mRotation.mAngleY;
         v2.mAngleZ = *&mRotation.mAngleZ;
@@ -1990,7 +1990,7 @@ s32 ContentObject::DrawObject() {
         func_02044888(&data_0208b6e8, v2.mAngleY);
         func_020448b4(&data_0208b6e8, v2.mAngleX);
         func_0204485c(&data_0208b6e8, v2.mAngleZ);
-        mModelRender.mUnk_60 = data_0208b6e8;
+        mModelRender.mDrawMatrix = data_0208b6e8;
         mModelRender.DrawWithScale(&mModelScale);
     }
     if (mKind == 4) {
@@ -2005,7 +2005,7 @@ s32 ContentObject::DrawObject() {
         func_02044888(&data_0208b6e8, v2.mAngleY);
         func_020448b4(&data_0208b6e8, v2.mAngleX);
         func_0204485c(&data_0208b6e8, v2.mAngleZ);
-        mModelAndAnimation.mUnk_60 = data_0208b6e8;
+        mModelAndAnimation.mDrawMatrix = data_0208b6e8;
         mModelAndAnimation.DrawWithScale(&mScale);
         return 1;
     }

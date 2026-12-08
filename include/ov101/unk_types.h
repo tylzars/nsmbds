@@ -58,9 +58,9 @@ public:
     void AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk02185cd8Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
-    /* 484 */ UnkStruct_02019948 mUnk_484;
-    /* 514 */ UnkStruct_02018c3c mUnk_514;
+    /* 3f4 */ ModelRender mUnk_3f4;
+    /* 484 */ ModelRender mUnk_484;
+    /* 514 */ AnimationHolder mUnk_514;
     /* 540 */ Vector mUnk_540;
     /* 550 */ Rotation mUnk_550;
     /* 55c */ Bounds mUnk_55c;
@@ -90,9 +90,9 @@ public:
     void AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk02186a00Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_02019948 mBurner1x6RightNsbmd;
-    /* 484 */ UnkStruct_02019948 mFireCannonNsbmd;
-    /* 514 */ UnkStruct_02018c3c mBurnerAllNsbta;
+    /* 3f4 */ ModelRender mBurner1x6RightNsbmd;
+    /* 484 */ ModelRender mFireCannonNsbmd;
+    /* 514 */ AnimationHolder mBurnerAllNsbta;
     /* 540 */ Vector mFireCannonScale;
     /* 550 */ Rotation mFireCannonRotation;
     /* 55c */ s16 mEmitterDirection[3];

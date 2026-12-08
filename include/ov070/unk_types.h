@@ -59,7 +59,7 @@ public:
     BOOL SetCurrentFunc(Unk02177634Fn a, s32 b);
 
     /* 3f4 */ UnkStruct_020194e0 mKeronpaNsbmdAndNsbca;
-    /* 49c */ UnkStruct_02019948 mKeronpaBodyNsbmd;
+    /* 49c */ ModelRender mKeronpaBodyNsbmd;
     /* 52c */ UnkStruct_02018f28 mKeronpaBodyNsbtp;
     /* 544 */ u8 pad_544[8];
     /* 54c */ UnkStruct_020030d8 mTrail[64];
@@ -89,7 +89,7 @@ public:
     void func_ov070_02177314();
     void func_ov070_02177108(s32 a);
 
-    /* 3f4 */ UnkStruct_02019948 mKeronpaBodyNsbmd;
+    /* 3f4 */ ModelRender mKeronpaBodyNsbmd;
     /* 484 */ UnkStruct_02018f28 mKeronpaBodyNsbtp;
     /* 49c */ u8 pad_49c[8];
     /* 4a4 */ s32 mUnk_4a4;

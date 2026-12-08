@@ -177,7 +177,7 @@ s32 WheelLift::DrawObject() {
         func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     }
     func_0204485c(&data_0208b6e8, mAngle - 0x4000);
-    mModel.mUnk_60 = data_0208b6e8;
+    mModel.mDrawMatrix = data_0208b6e8;
     static Vector v2(0x1000, 0x1000, 0x1000);
     mModel.DrawWithScale(&v2);
     return TRUE;

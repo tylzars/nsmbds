@@ -82,7 +82,7 @@ public:
 
     /* 3f4 */ Unk020d0be4A *mParent;
     /* 3f8 */ UnkStruct_020194e0 mModelAndAnimation;
-    /* 4a0 */ UnkStruct_02019948 mModelRender;
+    /* 4a0 */ ModelRender mModelRender;
     /* 530 */ TileBoundsRecord mUnk_530;
     /* 53c */ Unk020d0be4Fn mHandlerFunc;
     /* 544 */ struct SlotPlayer *mCollisionObject;

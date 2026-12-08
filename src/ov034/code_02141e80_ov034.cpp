@@ -360,7 +360,7 @@ s32 NetNokonoko::DrawObject() {
     func_020448b4(&data_0208b6e8, b.mAngleX);
     ConcatTranslationMatrix(&data_0208b6e8, 0, -0x8000, 0);
     func_0204485c(&data_0208b6e8, b.mAngleZ);
-    mNetNokonokoNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
+    mNetNokonokoNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
     mNetNokonokoNsbmdAndNsbca.DrawWithScale(&mDrawScale);
     return TRUE;
 }
@@ -399,7 +399,7 @@ s32 NetNokonoko::func_ov034_02142138(const TileBoundsRecord *a) {
 }
 
 void UnkStruct_020194e0::func_ov034_02142104(u32 b, u32 c) {
-    NNSG3dResMatData *v1 = func_0201980c(b);
+    NNSG3dResMatData *v1 = GetMatData(b);
     u16 v2 = data_ov034_02144f4c[c];
     u16 v3 = gNetNokonokoTexPlttBase;
     v1->mTexPlttBase = v2 + v3;

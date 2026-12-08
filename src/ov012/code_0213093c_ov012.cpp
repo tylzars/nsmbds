@@ -121,7 +121,7 @@ s32 Yajirusi::DrawObject() {
     ConcatTranslationMatrix(&data_0208b6e8, 0, mRotationOffset.mY, 0);
     func_0204485c(&data_0208b6e8, b.mAngleZ);
     ConcatTranslationMatrix(&data_0208b6e8, 0, -mRotationOffset.mY, 0);
-    mModel.mUnk_60 = data_0208b6e8;
+    mModel.mDrawMatrix = data_0208b6e8;
     mModel.DrawWithScale(&mDrawScale);
     return 1;
 }

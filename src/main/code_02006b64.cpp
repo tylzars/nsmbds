@@ -218,7 +218,7 @@ extern u8 data_ov097_02188a98[];
 extern u8 data_ov121_0218e0d0[];
 extern u8 data_ov088_021821a0[];
 extern u8 gMHoleRecord[];
-extern u8 data_ov097_02188970[];
+extern u8 gHeightBumpSurfaceRecord[];
 extern u8 gRockingMushroomRecord[];
 extern u8 gSeesawMushroomRecord[];
 extern u8 gRideHeightMushroomRecord[];
@@ -608,7 +608,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov121_0218e0d0,
                             data_ov088_021821a0,
                             gMHoleRecord,
-                            data_ov097_02188970,
+                            gHeightBumpSurfaceRecord,
                             gRockingMushroomRecord,
                             gSeesawMushroomRecord,
                             gRideHeightMushroomRecord,

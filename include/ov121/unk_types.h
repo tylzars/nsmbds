@@ -22,7 +22,7 @@ public:
     void AdvanceCurrentFunc();
     BOOL SetCurrentFunc(Unk0218dfbcFn a);
 
-    /* 3f4 */ UnkStruct_02019948 mIronBallNsbmd;
+    /* 3f4 */ ModelRender mIronBallNsbmd;
     /* 484 */ Unk0218dfbcFn mCurrentFunc;
     /* 48c */ s32 mColliderX;
     /* 490 */ s32 mColliderY;
@@ -56,7 +56,7 @@ public:
     void AdvanceCurrentFunc();
     BOOL SetCurrentFunc(Unk0218e0e4Fn a);
 
-    /* 3f4 */ UnkStruct_02019948 mBigIronBallNsbmd;
+    /* 3f4 */ ModelRender mBigIronBallNsbmd;
     /* 484 */ Unk0218e0e4Fn mCurrentFunc;
     /* 48c */ s32 mColliderX;
     /* 490 */ s32 mColliderY;

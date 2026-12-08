@@ -96,7 +96,7 @@ BOOL Tobira::TryInitModelAndAnimationByKind(s32 a) {
 
 BOOL Tobira::DrawModel() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    mModelAndAnimation.mUnk_60 = data_0208b6e8;
+    mModelAndAnimation.mDrawMatrix = data_0208b6e8;
     UnkStruct_020194e0 *v1 = &mModelAndAnimation;
     v1->DrawWithScale(&mScale);
     return 1;

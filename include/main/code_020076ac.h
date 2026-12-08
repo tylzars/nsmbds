@@ -38,7 +38,7 @@ public:
     void DrawShapeModel(s32 a, s32 *b, s32 c, s32 d, s32 e);
     BOOL TryInitModelRenderObjectSlots();
 
-    /* 0x004 */ UnkStruct_02019948 mShapeModels[10];
+    /* 0x004 */ ModelRender mShapeModels[10];
     /* 0x5a4 */ s32 mFullLevelBrightness;
     /* 0x5a8 */ s32 mPlacementKind;
 // ScreenTransition.mLevel: 0 when shown, 0x1000 when hidden.

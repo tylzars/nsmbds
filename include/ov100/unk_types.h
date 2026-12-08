@@ -100,7 +100,7 @@ public:
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTexture();
 
-    /* 4a4 */ UnkStruct_02019948 mRectLiftNsbmd;
+    /* 4a4 */ ModelRender mRectLiftNsbmd;
     /* 534 */ UnkStruct_020030e8 mUnk_534[4];
 };
 
@@ -111,7 +111,7 @@ public:
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTexture();
 
-    /* 4a4 */ UnkStruct_02019948 mTriLiftNsbmd;
+    /* 4a4 */ ModelRender mTriLiftNsbmd;
     /* 534 */ UnkStruct_020030e8 mUnk_534[3];
 };
 
@@ -122,7 +122,7 @@ public:
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTexture();
 
-    /* 4a4 */ UnkStruct_02019948 mSquareLiftNsbmd;
+    /* 4a4 */ ModelRender mSquareLiftNsbmd;
     /* 534 */ UnkStruct_020030e8 mUnk_534[4];
 };
 
@@ -143,7 +143,7 @@ public:
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02189664Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
+    /* 3f4 */ ModelRender mUnk_3f4;
     /* 484 */ UnkStruct_020030e8 mUnk_484[2];
     /* 564 */ Unk02189664Fn mCurrentFunc;
     /* 56c */ s8 mCurrentFuncStep;
@@ -181,8 +181,8 @@ public:
     BOOL SetCurrentFunc(Unk021897a0Fn *a);
 
     /* 3f4 */ RotatedStrip mStrip;
-    /* 42c */ UnkStruct_02019948 mIWakuSNsbmd;
-    /* 4bc */ UnkStruct_02019948 mBackModel;
+    /* 42c */ ModelRender mIWakuSNsbmd;
+    /* 4bc */ ModelRender mBackModel;
     /* 54c */ Unk021897a0Fn *mCurrentFuncEntry;
     /* 550 */ s32 mContactObjectIds[16];
     /* 590 */ s32 mCarriedObjectIds[16];

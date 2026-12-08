@@ -42,7 +42,7 @@ public:
 
     /* 3f4 */ Unk021487fcFn mCurrentFunc;
 // Slot 0 is the W_kusari model, slot 1 the W_rift model.
-    /* 3fc */ UnkStruct_02019948 mModels[2];
+    /* 3fc */ ModelRender mModels[2];
     /* 51c */ UnkStruct_020030e8 mLine;
     /* 58c */ s32 mHomeY;
     /* 590 */ s32 mOffsetY;
@@ -72,7 +72,7 @@ public:
     BOOL SetCurrentFunc(Unk02148934Fn a, s32 b);
 
     /* 3f4 */ Unk02148934Fn mCurrentFunc;
-    /* 3fc */ UnkStruct_02019948 mBalanceANsbmd;
+    /* 3fc */ ModelRender mBalanceANsbmd;
     /* 48c */ UnkStruct_020030e8 mUnk_48c;
     /* 4fc */ u8 pad_4fc[4];
     /* 500 */ s16 mUnk_500;

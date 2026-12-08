@@ -285,7 +285,8 @@ s32 WCannon::TryCreateModelsOrLocateTexture() {
         return FALSE;
     }
     void *v3 = FindSlotFileData(0x5fa);
-    return mWCannonNsbtp.func_02018cf4(&mWCannonNsbmdAndNsbca.mRenderObject, v3, 0, mWCannonNsbmdAndNsbca.mUnk_5c) != 0;
+    return mWCannonNsbtp.InitAnimationObjectAndCounter(&mWCannonNsbmdAndNsbca.mRenderObject, v3, 0,
+                                                       mWCannonNsbmdAndNsbca.mTextureResource) != 0;
 }
 
 void WCannon::func_ov089_0217eea0() {
@@ -329,7 +330,7 @@ s32 WCannon::TryInitOnCreate() {
     } else {
         mUnk_6ec = 0;
     }
-    mWCannonNsbtp.func_02018c3c(mUnk_6ec);
+    mWCannonNsbtp.SetFrameIndex(mUnk_6ec);
     mCollider.SetupCollider(this, &data_ov089_0217f93c, 0);
     mUnk_554.x = 0x1200;
     mUnk_554.y = 0x1200;
@@ -377,7 +378,7 @@ s32 WCannon::DrawObject() {
     Vector v1 = mPos;
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
-    mWCannonNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
+    mWCannonNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
     mWCannonNsbmdAndNsbca.DrawWithScale(&mScale);
     mWCannonNsbmdAndNsbca.TryGetNodePosition(4, &mUnk_534);
     mWCannonNsbmdAndNsbca.TryGetNodePosition(8, &mUnk_544);

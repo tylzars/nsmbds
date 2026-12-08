@@ -97,8 +97,8 @@ s32 SandTornado::TryCreateModelsOrLocateTexture() {
         return FALSE;
     }
     void *v3 = FindSlotFileData(0x5cf);
-    return mSandTornadoNsbta.func_02018cf4(&mSandTornadoNsbmdAndNsbca.mRenderObject, v3, 0,
-                                           mSandTornadoNsbmdAndNsbca.mUnk_5c) != 0;
+    return mSandTornadoNsbta.InitAnimationObjectAndCounter(&mSandTornadoNsbmdAndNsbca.mRenderObject, v3, 0,
+                                                           mSandTornadoNsbmdAndNsbca.mTextureResource) != 0;
 }
 
 s32 SandTornado::TryInitOnCreate() {
@@ -111,8 +111,8 @@ s32 SandTornado::TryInitOnCreate() {
     mPos.z = 0x100000;
     mUnk_4d8 = 0;
     mUnk_4dc = 0;
-    NNS_G3dMdlSetMdlPolygonID(mSandTornadoNsbmdAndNsbca.mUnk_58, 0, 5);
-    NNS_G3dMdlSetMdlPolygonID(mSandTornadoNsbmdAndNsbca.mUnk_58, 1, 6);
+    NNS_G3dMdlSetMdlPolygonID(mSandTornadoNsbmdAndNsbca.mModelResource, 0, 5);
+    NNS_G3dMdlSetMdlPolygonID(mSandTornadoNsbmdAndNsbca.mModelResource, 1, 6);
     mSandTornadoNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
     mSandTornadoNsbta.StartAnimation(0, 0, 0x800, 0);
     mCollider.SetupCollider(this, &data_ov086_0217eb40, 0);
@@ -125,7 +125,7 @@ s32 SandTornado::DrawObject() {
     func_02044888(&data_0208b6e8, mRotation.mAngleY);
     func_020448b4(&data_0208b6e8, mRotation.mAngleX + 0x800);
     func_0204485c(&data_0208b6e8, mRotation.mAngleZ);
-    mSandTornadoNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
+    mSandTornadoNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
     mSandTornadoNsbmdAndNsbca.DrawWithScale(&mScale);
     return TRUE;
 }

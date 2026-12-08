@@ -29,8 +29,8 @@ public:
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0213f93cFn *a);
 
-    /* 3f4 */ UnkStruct_02019948 mFirebar1Nsbmd;
-    /* 484 */ UnkStruct_02018c3c mFirebar1Nsbtp;
+    /* 3f4 */ ModelRender mFirebar1Nsbmd;
+    /* 484 */ AnimationHolder mFirebar1Nsbtp;
     /* 4b0 */ Unk0213f93cFn *mCurrentFuncEntry;
     /* 4b4 */ Collider mUnk_4b4[32];
     /* 1ab4 */ UnkStruct_02003080 mUnk_1ab4[32];

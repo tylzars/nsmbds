@@ -64,7 +64,7 @@ public:
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk0217fbb4FnA a, s32 b);
 
-    /* 3f4 */ UnkStruct_02019948 mSeesawNsbmd;
+    /* 3f4 */ ModelRender mSeesawNsbmd;
     /* 484 */ UnkStruct_020030e8 mUnk_484;
     /* 4f4 */ Unk0217fbb4FnA mCurrentFunc;
     /* 4fc */ Unk0217fbb4FnB mUnk_4fc;
@@ -98,7 +98,7 @@ public:
     BOOL SetCurrentFunc(Unk0217fd20Fn *a);
     void func_ov089_0217f0f4(WCannon *b);
 
-    /* 3f4 */ UnkStruct_02018c3c mWCannonNsbtp;
+    /* 3f4 */ AnimationHolder mWCannonNsbtp;
     /* 420 */ Bounds mUnk_420;
     /* 48c */ UnkStruct_020194e0 mWCannonNsbmdAndNsbca;
     /* 534 */ Vector mUnk_534;

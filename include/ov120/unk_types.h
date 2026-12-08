@@ -53,7 +53,7 @@ public:
 
     /* 3f4 */ s8 mKind;
     /* 3f5 */ u8 pad_3f5[3];
-    /* 3f8 */ UnkStruct_02019948 mITestKuiNsbmd;
+    /* 3f8 */ ModelRender mITestKuiNsbmd;
     /* 488 */ Collider mUnk_488;
     /* 538 */ Collider mUnk_538;
     /* 5e8 */ u8 pad_5e8[0xa];

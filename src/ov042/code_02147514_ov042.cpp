@@ -416,16 +416,16 @@ s32 KillerCannon::TryInitOnCreate() {
     }
     mPendingReactions = mPendingReactions & ~6;
     mPos.y = mPos.y - 0x1000;
-    func_0205a2d8(mBodyNsbmd.mUnk_58, 1, 128);
-    func_0205a2d8(mBodyNsbmd.mUnk_58, 1, 1024);
+    func_0205a2d8(mBodyNsbmd.mModelResource, 1, 128);
+    func_0205a2d8(mBodyNsbmd.mModelResource, 1, 1024);
     if (mKind != 0) {
-        func_0205a2d8(mIKillerHoudaiNsbmd.mUnk_58, 1, 128);
-        func_0205a2d8(mIKillerHoudaiNsbmd.mUnk_58, 1, 1024);
-        func_0205a2d8(mIKillerAshibaNsbmd.mUnk_58, 1, 128);
-        func_0205a2d8(mIKillerAshibaNsbmd.mUnk_58, 1, 1024);
+        func_0205a2d8(mIKillerHoudaiNsbmd.mModelResource, 1, 128);
+        func_0205a2d8(mIKillerHoudaiNsbmd.mModelResource, 1, 1024);
+        func_0205a2d8(mIKillerAshibaNsbmd.mModelResource, 1, 128);
+        func_0205a2d8(mIKillerAshibaNsbmd.mModelResource, 1, 1024);
     } else {
-        func_0205a2d8(mMagnumBatteryNsbmdAndNsbca.mUnk_58, 1, 128);
-        func_0205a2d8(mMagnumBatteryNsbmdAndNsbca.mUnk_58, 1, 1024);
+        func_0205a2d8(mMagnumBatteryNsbmdAndNsbca.mModelResource, 1, 128);
+        func_0205a2d8(mMagnumBatteryNsbmdAndNsbca.mModelResource, 1, 1024);
         mMagnumBatteryNsbmdAndNsbca.StartAnimation(0, 0x40000000, 0x1000, 0);
     }
     u32 param = mUnk_08;
@@ -524,14 +524,14 @@ s32 KillerCannon::DrawObject() {
         drawPos.z = drawPos.z - 0x1000;
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
         ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
-        mBodyNsbmd.mUnk_60 = data_0208b6e8;
+        mBodyNsbmd.mDrawMatrix = data_0208b6e8;
         mBodyNsbmd.DrawWithScale(&drawScale);
         drawScale.x = mPulseScale.x;
         drawScale.y = mPulseScale.y;
         drawScale.z = mPulseScale.z;
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
         ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
-        mMagnumBatteryNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
+        mMagnumBatteryNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
         mMagnumBatteryNsbmdAndNsbca.DrawWithScale(&drawScale);
         return 1;
     } else if (mIsBrokenApart != 0) {
@@ -545,7 +545,7 @@ s32 KillerCannon::DrawObject() {
                 func_ov000_020a04c0(&drawPos, &angles, 1);
                 func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
                 ConcatRotationsYXZ(&data_0208b6e8, angles.mAngleX, angles.mAngleY, angles.mAngleZ);
-                mBodyNsbmd.mUnk_60 = data_0208b6e8;
+                mBodyNsbmd.mDrawMatrix = data_0208b6e8;
                 mBodyNsbmd.DrawWithScale(&drawScale);
             }
         }
@@ -557,7 +557,7 @@ s32 KillerCannon::DrawObject() {
         func_ov000_020a04c0(&drawPos, &angles, 1);
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
         ConcatRotationsYXZ(&data_0208b6e8, angles.mAngleX, angles.mAngleY, angles.mAngleZ);
-        mIKillerAshibaNsbmd.mUnk_60 = data_0208b6e8;
+        mIKillerAshibaNsbmd.mDrawMatrix = data_0208b6e8;
         mIKillerAshibaNsbmd.DrawWithScale(&drawScale);
         drawPos.x = mTopPartPos.x;
         drawPos.y = mTopPartPos.y;
@@ -567,7 +567,7 @@ s32 KillerCannon::DrawObject() {
         func_ov000_020a04c0(&drawPos, &angles, 1);
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
         ConcatRotationsYXZ(&data_0208b6e8, angles.mAngleX, angles.mAngleY, angles.mAngleZ);
-        mIKillerHoudaiNsbmd.mUnk_60 = data_0208b6e8;
+        mIKillerHoudaiNsbmd.mDrawMatrix = data_0208b6e8;
         mIKillerHoudaiNsbmd.DrawWithScale(&drawScale);
     } else {
         drawPos.y = drawPos.y + (drawScale.y << 3);
@@ -575,14 +575,14 @@ s32 KillerCannon::DrawObject() {
             for (u8 i = 0; i < mSegmentCount; i++) {
                 func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
                 ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
-                mBodyNsbmd.mUnk_60 = data_0208b6e8;
+                mBodyNsbmd.mDrawMatrix = data_0208b6e8;
                 mBodyNsbmd.DrawWithScale(&drawScale);
                 drawPos.y = drawPos.y + (drawScale.y << 4);
             }
         }
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
         ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
-        mIKillerAshibaNsbmd.mUnk_60 = data_0208b6e8;
+        mIKillerAshibaNsbmd.mDrawMatrix = data_0208b6e8;
         mIKillerAshibaNsbmd.DrawWithScale(&mScale);
         drawScale.x = mPulseScale.x;
         drawScale.y = mPulseScale.y;
@@ -591,7 +591,7 @@ s32 KillerCannon::DrawObject() {
         drawPos.y = drawPos.y + (mScale.y << 4);
         func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
         ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
-        mIKillerHoudaiNsbmd.mUnk_60 = data_0208b6e8;
+        mIKillerHoudaiNsbmd.mDrawMatrix = data_0208b6e8;
         mIKillerHoudaiNsbmd.DrawWithScale(&drawScale);
     }
     return 1;

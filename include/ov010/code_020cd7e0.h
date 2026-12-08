@@ -43,7 +43,7 @@ public:
     virtual void func_v67();
     virtual void RefreshNodePositionsAfterDraw();
 
-    /* 3f4 */ UnkStruct_02019948 mModel;
+    /* 3f4 */ ModelRender mModel;
     /* 484 */ PlaneVector mRotationOffset;
     /* 490 */ PlaneVector mDrawOffset;
     /* 49c */ u8 mUnk_49c;

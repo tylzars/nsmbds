@@ -88,7 +88,7 @@ public:
     virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
 
-    /* 3f4 */ UnkStruct_02019948 mSwingNsbmd;
+    /* 3f4 */ ModelRender mSwingNsbmd;
     /* 484 */ UnkStruct_020030e8 mUnk_484;
     /* 4f4 */ s32 mUnk_4f4;
     /* 4f8 */ u16 mUnk_4f8;
@@ -118,7 +118,7 @@ public:
     void FlushBufferAndDrawWithModel();
     void func_ov088_0217f300();
 
-    /* 3f4 */ UnkStruct_02019948 mAJikuNsbmd;
+    /* 3f4 */ ModelRender mAJikuNsbmd;
     /* 484 */ ThreePartQuad mWheelLiftNsbtx;
     /* 4b8 */ Unk021821b4Fn mUnk_4b8;
     /* 4c0 */ Unk021821b4FnA mCurrentFunc;
@@ -268,7 +268,7 @@ public:
     void func_ov088_02181864(ReactiveObject *b, Bounds *c);
     void func_ov088_02181a00(ReactiveObject *b);
 
-    /* 3f4 */ UnkStruct_02019948 mWNegiNsbmd;
+    /* 3f4 */ ModelRender mWNegiNsbmd;
     /* 484 */ Unk0218258cA mUnk_484;
     /* 4b0 */ Bounds mUnk_4b0;
     /* 51c */ Bounds mUnk_51c;

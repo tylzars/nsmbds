@@ -650,7 +650,7 @@ void Karon::RefreshNodePositionsAfterDraw() {
     func_020448b4(&data_0208b6e8, b.mAngleX);
     ConcatTranslationMatrix(&data_0208b6e8, 0, -mUnk_6a4, 0);
     func_0204485c(&data_0208b6e8, b.mAngleZ);
-    mKaronHeadNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
+    mKaronHeadNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
     mKaronHeadNsbmdAndNsbca.DrawWithScale(&mScale);
 }
 

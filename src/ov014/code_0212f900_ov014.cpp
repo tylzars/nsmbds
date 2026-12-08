@@ -935,14 +935,14 @@ void Kuribo::UpdateRandomTexturePattern() {
         if ((random & 1) != 0) {
             mTexturePatternTimer = (random & 0x7f) + 0x40;
             mTexturePatternPlaying = 1;
-            mKuriboNsbtp.func_02018c3c(0);
+            mKuriboNsbtp.SetFrameIndex(0);
         }
     }
     if (mTexturePatternPlaying == 0) {
         return;
     }
     mKuriboNsbtp.AdvanceAnimationFrame();
-    if (mKuriboNsbtp.mUnk_20.func_0201fe34() != 0) {
+    if (mKuriboNsbtp.mFrameCounter.func_0201fe34() != 0) {
         mTexturePatternPlaying = 0;
     }
 }
@@ -959,7 +959,7 @@ BOOL Kuribo::AdvanceMoveInFacing(s32 a) {
             mVelocity.x = gKuriboMoveVelocitySlow[t];
             mVelocity.y = 0;
             mVelocity.z = 0;
-            mKuriboNsbtp.mUnk_20.mUnk_08 = 0xc00;
+            mKuriboNsbtp.mFrameCounter.mUnk_08 = 0xc00;
         } else if (mDamageLevel == 1) {
             mModel.StartAnimation(0, 0, 0x1000, 0);
             mVelocity.x = gKuriboMoveVelocityMedium[t];
@@ -970,7 +970,7 @@ BOOL Kuribo::AdvanceMoveInFacing(s32 a) {
             mVelocity.x = gKuriboMoveVelocityFast[t];
             mVelocity.y = 0;
             mVelocity.z = 0;
-            mKuriboNsbtp.mUnk_20.mUnk_08 = 0x1400;
+            mKuriboNsbtp.mFrameCounter.mUnk_08 = 0x1400;
         }
         mVerticalAcceleration = -0x300;
         mSquashScaleY = mScale.y;
@@ -1395,7 +1395,7 @@ s32 Kuribo::TryCreateModelsOrLocateTexture() {
         return 0;
     }
     void *c = FindSlotFileData(0x584);
-    return mKuriboNsbtp.func_02018cf4(&mModel.mRenderObject, c, 0, mModel.mUnk_5c) != 0;
+    return mKuriboNsbtp.InitAnimationObjectAndCounter(&mModel.mRenderObject, c, 0, mModel.mTextureResource) != 0;
 }
 
 s32 Kuribo::TryInitOnCreate() {

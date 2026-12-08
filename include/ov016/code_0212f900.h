@@ -82,7 +82,7 @@ public:
     BOOL StartHurtOrDefeat(s32 a);
 
 // mGroundModel: jimen is Japanese for ground, from the name of its model file.
-    /* 4bc */ UnkStruct_02019948 mGroundModel;
+    /* 4bc */ ModelRender mGroundModel;
     /* 54c */ UnkStruct_02018f28 mSandWormNsbva;
     /* 564 */ u8 pad_564[8];
     /* 56c */ Collider mFirstPartCollider;

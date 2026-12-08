@@ -140,12 +140,13 @@ s32 Wiggler::TryCreateModelsOrLocateTexture() {
             return FALSE;
         }
         void *texturePatternFile = FindSlotFileData(gTexturePatternAnimationFileIds[i]);
-        if (((UnkStruct_02018c3c *) &mTexturePatternAnimations[i])
-                ->InitAnimationObject(&segment->mRenderObject, texturePatternFile, 0, mSegmentModels[i].mUnk_5c) == 0) {
+        if (((AnimationHolder *) &mTexturePatternAnimations[i])
+                ->InitAnimationObject(&segment->mRenderObject, texturePatternFile, 0,
+                                      mSegmentModels[i].mTextureResource) == 0) {
             return FALSE;
         }
         mSegmentModels[i].StartAnimation(0, 0, 0x800, 0);
-        *mTexturePatternAnimations[i].mUnk_14 = 0;
+        *mTexturePatternAnimations[i].mAnimationObject = 0;
     }
     return TRUE;
 }
@@ -328,7 +329,7 @@ BOOL Wiggler::AdvanceAfterStomp() {
         mStateCounter = mStateCounter + 1;
         s32 segmentIndex = mStateCounter >> 1;
         if (segmentIndex < 5) {
-            *mTexturePatternAnimations[segmentIndex].mUnk_14 = 0x2000;
+            *mTexturePatternAnimations[segmentIndex].mAnimationObject = 0x2000;
         }
         if (mStateCounter > 0x60) {
             SetCurrentFunc(func_ov033_02141e80_inline6());
@@ -813,7 +814,7 @@ s32 Wiggler::DrawObject() {
             ConcatTranslationMatrix(&data_0208b6e8, v5, centerOffset, v5);
             func_0204485c(&data_0208b6e8, segmentRotation.mAngleZ);
             ConcatTranslationMatrix(&data_0208b6e8, v6, -centerOffset, v6);
-            mSegmentModels[i].mUnk_60 = data_0208b6e8;
+            mSegmentModels[i].mDrawMatrix = data_0208b6e8;
             if (mIsPulsing != 0) {
                 mDrawScale.x = fullScale;
                 mDrawScale.z = fullScale;
@@ -885,7 +886,7 @@ void Wiggler::ReactToGroundPoundDive() {
     if (mSpeedLevel < 1) {
         mSpeedLevel = mSpeedLevel + 1;
         for (s32 i = 0; i < 5; i++) {
-            *mTexturePatternAnimations[i].mUnk_14 = 0x2000;
+            *mTexturePatternAnimations[i].mAnimationObject = 0x2000;
         }
         SetCurrentFunc(func_ov033_02141e80_inline22());
     }
@@ -907,7 +908,7 @@ s32 Wiggler::ReactToHazard() {
     if (mSpeedLevel < 1) {
         mSpeedLevel = mSpeedLevel + 1;
         for (s32 i = 0; i < 5; i++) {
-            *mTexturePatternAnimations[i].mUnk_14 = 0x2000;
+            *mTexturePatternAnimations[i].mAnimationObject = 0x2000;
         }
     }
     mAnimationSpeed = 0x2000;

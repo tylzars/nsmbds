@@ -50,7 +50,7 @@ public:
     /* 3f4 */ UnkStruct_020194e0 mPotModel;
     /* 49c */ UnkStruct_020194e0 mKoopaJrModel;
     /* 544 */ UnkStruct_020194e0 mUnk_544;
-    /* 5ec */ UnkStruct_02019948 mBoneModels[5];
+    /* 5ec */ ModelRender mBoneModels[5];
     /* 8bc */ UnkStruct_02018f28 mKoopaJrNsbva;
     /* 8d4 */ u8 pad_8d4[8];
     /* 8dc */ ParabolaSet mBoneParabolas;

@@ -99,7 +99,7 @@ public:
     /* 008 */ Vector mAnchorPos;
     /* 018 */ ChainLink mLinks[7];
     /* 1a0 */ UnkStruct_020030d8 mTrailPositions[32];
-    /* 320 */ UnkStruct_02019948 mWanwanChainNsbmd;
+    /* 320 */ ModelRender mWanwanChainNsbmd;
     /* 3b0 */ s32 mIsModelReady;
     /* 3b4 */ Vector mLinkScale;
     /* 3c4 */ s32 mTrailOffsetY;

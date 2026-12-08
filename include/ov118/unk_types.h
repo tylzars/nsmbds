@@ -67,7 +67,7 @@ public:
     void SetCurrentFunc(Unk0218fd9cFn a, s32 b);
     void AdvanceSequence();
 
-    /* 3f4 */ UnkStruct_02019948 mSavageLiftNsbmd;
+    /* 3f4 */ ModelRender mSavageLiftNsbmd;
     /* 484 */ UnkStruct_020030e8 mUnk_484;
     /* 4f4 */ Unk0218fd9cFn mCurrentFunc;
     /* 4fc */ s16 mCurrentFuncStep;
@@ -122,7 +122,7 @@ public:
     void AdvanceState0();
     void EnterState0();
 
-    /* 3f4 */ UnkStruct_02019948 mWTurntableNsbmd;
+    /* 3f4 */ ModelRender mWTurntableNsbmd;
     /* 484 */ UnkStruct_020030e8 mUnk_484;
     /* 4f4 */ Rotation mNode2Angle;
     /* 500 */ Rotation mNode3Angle;

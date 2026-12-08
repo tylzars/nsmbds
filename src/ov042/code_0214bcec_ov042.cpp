@@ -778,14 +778,14 @@ s32 Bombhei::DrawObject() {
     ConcatTranslationMatrix(&data_0208b6e8, 0, 0x6000, 0);
     func_020448b4(&data_0208b6e8, drawAngles.mAngleX);
     ConcatTranslationMatrix(&data_0208b6e8, 0, -0x6000, 0);
-    mBombheiNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
+    mBombheiNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
     u16 fuseRemaining = mFuseTimer;
     if (fuseRemaining != 0) {
         if (fuseRemaining < 60) {
             if ((data_02088bd8 & 2) != 0) {
-                NNS_G3dMdlSetMdlFogEnableFlagAll(mBombheiNsbmdAndNsbca.mUnk_58, 1);
+                NNS_G3dMdlSetMdlFogEnableFlagAll(mBombheiNsbmdAndNsbca.mModelResource, 1);
                 mBombheiNsbmdAndNsbca.DrawWithScale(&mDrawScale);
-                NNS_G3dMdlSetMdlFogEnableFlagAll(mBombheiNsbmdAndNsbca.mUnk_58, 0);
+                NNS_G3dMdlSetMdlFogEnableFlagAll(mBombheiNsbmdAndNsbca.mModelResource, 0);
             } else {
                 mBombheiNsbmdAndNsbca.DrawWithScale(&mDrawScale);
             }

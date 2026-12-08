@@ -107,7 +107,8 @@ s32 Firebar1::TryCreateModelsOrLocateTexture() {
         return FALSE;
     }
     void *v2 = FindSlotFileData(0x504);
-    if (mFirebar1Nsbtp.func_02018cf4(&mFirebar1Nsbmd.mRenderObject, v2, 0, mFirebar1Nsbmd.mUnk_5c) != 0) {
+    if (mFirebar1Nsbtp.InitAnimationObjectAndCounter(&mFirebar1Nsbmd.mRenderObject, v2, 0,
+                                                     mFirebar1Nsbmd.mTextureResource) != 0) {
         return TRUE;
     }
     return FALSE;
@@ -189,7 +190,7 @@ s32 Firebar1::DrawObject() {
     b.y = b.y + 0x8000;
     func_02044814(&data_0208b6e8, b.x, b.y, b.z);
     ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
-    mFirebar1Nsbmd.mUnk_60 = data_0208b6e8;
+    mFirebar1Nsbmd.mDrawMatrix = data_0208b6e8;
     mFirebar1Nsbmd.DrawWithScale(&a);
     for (u8 i = 0; i < mUnk_1cba; i++) {
         b.x = mPos.x;
@@ -199,7 +200,7 @@ s32 Firebar1::DrawObject() {
         b.y = b.y + 0x8000 + mUnk_1ab4[i].y;
         func_02044814(&data_0208b6e8, b.x, b.y, b.z);
         ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
-        mFirebar1Nsbmd.mUnk_60 = data_0208b6e8;
+        mFirebar1Nsbmd.mDrawMatrix = data_0208b6e8;
         mFirebar1Nsbmd.DrawWithScale(&mScale);
         if (mUnk_1cbc == 1) {
             b.x = mPos.x;
@@ -209,7 +210,7 @@ s32 Firebar1::DrawObject() {
             b.y = b.y + 0x8000 + mUnk_1ab4[i + mUnk_1cba].y;
             func_02044814(&data_0208b6e8, b.x, b.y, b.z);
             ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
-            mFirebar1Nsbmd.mUnk_60 = data_0208b6e8;
+            mFirebar1Nsbmd.mDrawMatrix = data_0208b6e8;
             mFirebar1Nsbmd.DrawWithScale(&mScale);
         }
     }

@@ -36,7 +36,7 @@ s32 UnkStruct_02146734::TryCreateModelsOrLocateTexture() {
         return 0;
     }
     void *visibilityFile = FindSlotFileData(0x57f);
-    return ((UnkStruct_02018c3c *) &mVisibilityAnimation)
+    return ((AnimationHolder *) &mVisibilityAnimation)
                ->InitAnimationObject(&mModel.mRenderObject, visibilityFile, 0, 0) != 0;
 }
 
@@ -710,7 +710,7 @@ s32 UnkStruct_02146734::TryInitOnCreate() {
         mRotation.mAngleY = 0;
     }
     mUnk_518 = 0;
-    *mVisibilityAnimation.mUnk_14 = mUnk_518;
+    *mVisibilityAnimation.mAnimationObject = mUnk_518;
     mMainTileContact.SetBoundsFromObject(this, &data_ov040_02146474, 0, 0, 0);
     mEndBoundsSize.mX = 0x20;
     mEndBoundsSize.mY = 0x20;

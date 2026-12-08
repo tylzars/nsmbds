@@ -37,7 +37,7 @@ public:
     BOOL SetCurrentFunc(Unk0217b728Fn a, s32 b);
 
     /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
-    /* 49c */ UnkStruct_02019948 mUnk_49c;
+    /* 49c */ ModelRender mUnk_49c;
     /* 52c */ Unk0217b728Fn mCurrentFunc;
     /* 534 */ Collider mUnk_534;
     /* 5e4 */ Vector mNodeOffsetPosition;

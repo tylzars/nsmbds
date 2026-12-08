@@ -26,15 +26,16 @@ BOOL RoamingModel::TryInitModelsAndAnimations(s32 a) {
             return 0;
         }
     } else if (a == 1) {
-        if (mBodyNsbtp.func_02018cf4(&mBodyNsbmdAndNsbca.mRenderObject, FindSlotFileData(0x5b5), 0,
-                                     mBodyNsbmdAndNsbca.mUnk_5c) == 0) {
+        if (mBodyNsbtp.InitAnimationObjectAndCounter(&mBodyNsbmdAndNsbca.mRenderObject, FindSlotFileData(0x5b5), 0,
+                                                     mBodyNsbmdAndNsbca.mTextureResource) == 0) {
             return 0;
         }
-        mBodyNsbtp.func_02018c3c(1);
+        mBodyNsbtp.SetFrameIndex(1);
         if (mSecondNsbmd.InitModelRenderObject(FindSlotFileData(0x627), 0, 0) == 0) {
             return 0;
         }
-        if (mSecondNsbca.func_02018cf4(&mSecondNsbmd.mRenderObject, FindSlotFileData(0x626), 0, 0) == 0) {
+        if (mSecondNsbca.InitAnimationObjectAndCounter(&mSecondNsbmd.mRenderObject, FindSlotFileData(0x626), 0, 0) ==
+            0) {
             return 0;
         }
     }

@@ -31,8 +31,9 @@ s32 UnkStruct_0218e194::TryCreateModelsOrLocateTexture() {
         return FALSE;
     }
     mTHeadNsbmdAndTHanachanHeadNsbca.StartAnimation(0, 0, 0x800, 0);
-    if (mTHanachanNsbtp.func_02018cf4(&mTHeadNsbmdAndTHanachanHeadNsbca.mRenderObject, FindSlotFileData(0x5e0), 0,
-                                      mTHeadNsbmdAndTHanachanHeadNsbca.mUnk_5c) == 0) {
+    if (mTHanachanNsbtp.InitAnimationObjectAndCounter(&mTHeadNsbmdAndTHanachanHeadNsbca.mRenderObject,
+                                                      FindSlotFileData(0x5e0), 0,
+                                                      mTHeadNsbmdAndTHanachanHeadNsbca.mTextureResource) == 0) {
         return FALSE;
     }
     mTHanachanNsbtp.StartAnimation(0, 0x40000000, 0x800, 0);

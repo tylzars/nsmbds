@@ -597,8 +597,8 @@ s32 Killer::DrawObject() {
     func_ov000_020a04c0(&drawPosition, &drawAngles, 1);
     func_02044814(&data_0208b6e8, drawPosition.x, drawPosition.y, drawPosition.z);
     ConcatRotationsYXZ(&data_0208b6e8, drawAngles.mAngleX, drawAngles.mAngleY, drawAngles.mAngleZ);
-    mModel.mUnk_60 = data_0208b6e8;
-    UnkStruct_02019948 *modelPtr = &mModel;
+    mModel.mDrawMatrix = data_0208b6e8;
+    ModelRender *modelPtr = &mModel;
     modelPtr->DrawWithScale(&mDrawScale);
     return 1;
 }

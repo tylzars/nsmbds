@@ -207,7 +207,7 @@ BOOL ObjBellows::AdvanceNormalState() {
 
 s32 ObjBellows::DrawObject() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    mObjBellowsNsbmd.mUnk_60 = data_0208b6e8;
+    mObjBellowsNsbmd.mDrawMatrix = data_0208b6e8;
     mObjBellowsNsbmd.DrawWithScale(&mScale);
     return TRUE;
 }

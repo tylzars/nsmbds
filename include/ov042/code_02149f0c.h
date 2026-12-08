@@ -45,7 +45,7 @@ public:
     /* 466 */ u8 pad_466[2];
     /* 468 */ UnkStruct_02003080 mFallPositions[8];
     /* 4e8 */ UnkStruct_02003080 mFallVelocities[8];
-    /* 568 */ UnkStruct_02019948 mModels[2];
+    /* 568 */ ModelRender mModels[2];
     /* 688 */ Unk0214ab14Fn mCurrentFuncs[8];
     /* 6c8 */ BoundsRecord mBoundsRecord;
     /* 6e4 */ s16 mPitchAngles[8];

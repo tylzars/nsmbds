@@ -38,7 +38,7 @@ public:
     /* 0x0958 */ ProjectilePool mUnk_958;
     /* 0x121c */ TransientPool mUnk_121c;
     /* 0x4cc4 */ ModelProjectilePool mUnk_4cc4;
-    /* 0x6360 */ UnkStruct_02019948 mUnk_6360;
+    /* 0x6360 */ ModelRender mUnk_6360;
     /* 0x63f0 */ PlaneVector mPulseScale;
     /* 0x63fc */ s32 mState;
     /* 0x6400 */ s32 mStep;

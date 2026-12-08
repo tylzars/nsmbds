@@ -168,8 +168,8 @@ s32 IYukidama::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
-    func_0205a2d8(mIYukidamaNsbmd.mUnk_58, 1, 0x80);
-    func_0205a2d8(mIYukidamaNsbmd.mUnk_58, 1, 0x400);
+    func_0205a2d8(mIYukidamaNsbmd.mModelResource, 1, 0x80);
+    func_0205a2d8(mIYukidamaNsbmd.mModelResource, 1, 0x400);
     mEndBoundsSize.mX = 0x40;
     mEndBoundsSize.mY = 0x40;
     mBoundsOffset.mX = 0;
@@ -223,7 +223,7 @@ s32 IYukidama::DrawObject() {
     func_ov000_020a04c0(&v1, &v2, 1);
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
-    mIYukidamaNsbmd.mUnk_60 = data_0208b6e8;
+    mIYukidamaNsbmd.mDrawMatrix = data_0208b6e8;
     mIYukidamaNsbmd.DrawWithScale(&mScale);
     return TRUE;
 }

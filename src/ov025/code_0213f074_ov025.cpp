@@ -461,7 +461,7 @@ s32 Gesso::DrawObject() {
             func_ov000_020a04c0(&v1, &v3, 1);
             func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
             ConcatRotationsYXZ(&data_0208b6e8, v3.mAngleX, v3.mAngleY, v3.mAngleZ);
-            mUnk_3f4[i].mUnk_60 = data_0208b6e8;
+            mUnk_3f4[i].mDrawMatrix = data_0208b6e8;
             if (i == 0) {
                 RefreshDrawScale();
                 v2.x = mDrawScale.x;
@@ -471,9 +471,9 @@ s32 Gesso::DrawObject() {
                 func_ov010_02105640_inline(v2, mScale.x >> 1, mScale.y >> 1, mScale.z >> 1);
             }
             if (mUnk_1056 != 0) {
-                NNS_G3dMdlSetMdlPolygonModeAll(mUnk_3f4[i].mUnk_58, 2);
+                NNS_G3dMdlSetMdlPolygonModeAll(mUnk_3f4[i].mModelResource, 2);
                 mUnk_3f4[i].DrawWithScale(&v2);
-                NNS_G3dMdlSetMdlPolygonModeAll(mUnk_3f4[i].mUnk_58, 0);
+                NNS_G3dMdlSetMdlPolygonModeAll(mUnk_3f4[i].mModelResource, 0);
             } else {
                 mUnk_3f4[i].DrawWithScale(&v2);
             }

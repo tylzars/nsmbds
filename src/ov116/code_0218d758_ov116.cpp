@@ -513,11 +513,11 @@ s32 Mominoki::DrawObject() {
         ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
         if (mYukiModelKind == 4) {
             if (mLandedYukiScale.y > 0) {
-                mModels[3].mUnk_60 = data_0208b6e8;
+                mModels[3].mDrawMatrix = data_0208b6e8;
                 mModels[3].DrawWithScale(&mLandedYukiScale);
             }
         } else if (mScale.y > 0) {
-            mModels[0].mUnk_60 = data_0208b6e8;
+            mModels[0].mDrawMatrix = data_0208b6e8;
             mModels[0].DrawWithScale(&mScale);
         }
     }
@@ -526,7 +526,7 @@ s32 Mominoki::DrawObject() {
     Vector scale(0x1000, 0x1000, 0x1000);
     func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
     ConcatRotationsYXZ(&data_0208b6e8, mEdaRotation.mAngleX, mEdaRotation.mAngleY, mEdaRotation.mAngleZ);
-    mModels[mIsMirrored + 1].mUnk_60 = data_0208b6e8;
+    mModels[mIsMirrored + 1].mDrawMatrix = data_0208b6e8;
     mModels[mIsMirrored + 1].DrawWithScale(&scale);
     return TRUE;
 }
@@ -537,8 +537,8 @@ s32 Mominoki::TryInitOnCreate() {
     }
     mPendingReactions = 1;
     for (s32 v1 = 0; v1 < 4; v1++) {
-        func_0205a2d8(mModels[v1].mUnk_58, 1, 0x80);
-        func_0205a2d8(mModels[v1].mUnk_58, 1, 0x400);
+        func_0205a2d8(mModels[v1].mModelResource, 1, 0x80);
+        func_0205a2d8(mModels[v1].mModelResource, 1, 0x400);
     }
     mScale.x = 0x1000;
     mScale.y = 0x1000;

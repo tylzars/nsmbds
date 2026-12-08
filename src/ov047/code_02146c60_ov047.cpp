@@ -157,7 +157,7 @@ s32 Dossy::DrawObject() {
     func_0204485c(&data_0208b6e8, v2.mAngleZ);
     func_020448b4(&data_0208b6e8, v2.mAngleX);
     func_02044888(&data_0208b6e8, v2.mAngleY);
-    mDossyNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
+    mDossyNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
     mDossyNsbmdAndNsbca.DrawWithScale(&mScale);
     mDossyNsbmdAndNsbca.TryGetNodePosition(4, &mUnk_6b8);
     mDossyNsbmdAndNsbca.TryGetNodePosition(3, &mUnk_6c8);

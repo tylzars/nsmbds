@@ -41,7 +41,7 @@ public:
     virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
 
-    /* 3f4 */ UnkStruct_02019948 mWMarutaNsbmd;
+    /* 3f4 */ ModelRender mWMarutaNsbmd;
     /* 484 */ UnkStruct_020030e8 mUnk_484;
     /* 4f4 */ s16 mUnk_4f4;
     /* 4f6 */ u8 pad_4f6[2];
@@ -89,7 +89,7 @@ public:
     BOOL SetCurrentFunc(Unk0217f8b0Fn a, s32 b);
 
     /* 3f4 */ UnkStruct_020194e0 mWaterlandUzuNsbmdAndNsbca;
-    /* 49c */ UnkStruct_02018c3c mWaterlandUzuNsbta;
+    /* 49c */ AnimationHolder mWaterlandUzuNsbta;
     /* 4c8 */ Unk0217f8b0Fn mCurrentFunc;
     /* 4d0 */ Unk0217f8b0Fn mPrevFunc;
     /* 4d8 */ u8 pad_4d8[4];

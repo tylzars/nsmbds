@@ -303,11 +303,12 @@ s32 Hanabi::TryCreateModelsOrLocateTexture() {
         return FALSE;
     }
     void *v3 = FindSlotFileData(0x517);
-    if (((UnkStruct_02018c3c *) &mHanabiNsbtp)
-            ->InitAnimationObject(&mHanabiNsbmdAndNsbca.mRenderObject, v3, 0, mHanabiNsbmdAndNsbca.mUnk_5c) == 0) {
+    if (((AnimationHolder *) &mHanabiNsbtp)
+            ->InitAnimationObject(&mHanabiNsbmdAndNsbca.mRenderObject, v3, 0, mHanabiNsbmdAndNsbca.mTextureResource) ==
+        0) {
         return FALSE;
     }
-    *mHanabiNsbtp.mUnk_14 = 0;
+    *mHanabiNsbtp.mAnimationObject = 0;
     return TRUE;
 }
 
@@ -340,17 +341,17 @@ BOOL Hanabi::AdvanceNormalState() {
         mUnk_4ec = mUnk_4ec - 1;
         if (mUnk_4ec > 0xe0) {
             if (data_02088bd8 & 4) {
-                *mHanabiNsbtp.mUnk_14 = 0x1000;
+                *mHanabiNsbtp.mAnimationObject = 0x1000;
             } else {
-                *mHanabiNsbtp.mUnk_14 = 0;
+                *mHanabiNsbtp.mAnimationObject = 0;
             }
         } else if (mUnk_4ec > 0x30) {
-            *mHanabiNsbtp.mUnk_14 = 0x1000;
+            *mHanabiNsbtp.mAnimationObject = 0x1000;
         } else {
             if (data_02088bd8 & 2) {
-                *mHanabiNsbtp.mUnk_14 = 0x1000;
+                *mHanabiNsbtp.mAnimationObject = 0x1000;
             } else {
-                *mHanabiNsbtp.mUnk_14 = 0;
+                *mHanabiNsbtp.mAnimationObject = 0;
             }
         }
     }
@@ -468,7 +469,7 @@ s32 Hanabi::DrawObject() {
     ConcatTranslationMatrix(&data_0208b6e8, 0, -0x8000, 0);
     func_0204485c(&data_0208b6e8, b.mAngleZ);
     RefreshDrawScale();
-    mHanabiNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
+    mHanabiNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
     if (mUnk_4f4 != 0) {
         mHanabiNsbmdAndNsbca.mRenderObject.mFlag |= 4;
     } else {
