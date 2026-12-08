@@ -110,7 +110,7 @@ void WheelLift::AddLinesToList() {
 }
 
 void WheelLift::JumpRidersBelowLimit() {
-    s32 levelBottom = data_ov000_020cae0c[gCurrentSlot];
+    s32 surfaceHeight = data_ov000_020cae0c[gCurrentSlot];
     UnkStruct_020030e8 *line = mLines;
     UnkStruct_020030e8 *linesEnd = line + 3;
     do {
@@ -122,7 +122,7 @@ void WheelLift::JumpRidersBelowLimit() {
                 if ((player)->mPower == 3) {
                     limitOffset = limitOffset + 0x40000;
                 }
-                if (line->mUnk_58.mY + mPos.y < levelBottom - limitOffset) {
+                if (line->mUnk_58.mY + mPos.y < surfaceHeight - limitOffset) {
                     player->TryJumpWithSpeed(0x1000, 0, 0, 1, 0);
                 }
             }
