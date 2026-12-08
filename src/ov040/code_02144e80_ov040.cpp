@@ -348,7 +348,7 @@ BOOL KoopaKey::func_ov040_0214560c() {
                 if (mUnk_504 == 0) {
                     Vector a(GetObjectBySlot(0)->mPos);
                     StartSoundId(0x197, &a);
-                    ((UnkStruct_02146884 *) FindNextObjectOfKind(0x73, 0))->mUnk_568 = 1;
+                    ((UnkStruct_02146884 *) FindNextObjectOfKind(0x73, 0))->mAdvanceRequested = 1;
                     mUnk_504 = 60;
                     mUnk_530 = 11;
                 }

@@ -3,12 +3,12 @@
 #include "types.h"
 #include "ov022/unk_types.h"
 
-extern const u16 data_ov022_0213c4c0[4];
+extern const u16 gGoombaOrBombheiCreatorTimers[4];
 extern const s32 data_ov022_0213c4c8[4];
 extern const s32 data_ov022_0213c4d8[4];
 extern const s32 data_ov022_0213c4e8[4];
 extern const s32 data_ov022_0213c4f8[4];
 extern Unk0213c55cFn data_ov022_0213c680;
 
-BOOL func_ov022_0213c45c(void);
-Process *func_ov022_0213c490(void);
+BOOL LoadGoombaOrBombheiCreatorFiles(void);
+Process *CreateGoombaOrBombheiCreator(void);

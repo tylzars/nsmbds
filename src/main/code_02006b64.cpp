@@ -94,7 +94,7 @@ extern u8 gPukupukuCreatorRecord[];
 extern u8 gHojiroCreatorRecord[];
 extern u8 gViewTopObjectCreatorRecord[];
 extern u8 gGasagosoCreatorRecord[];
-extern u8 data_ov022_0213c548[];
+extern u8 gGoombaOrBombheiCreatorRecord[];
 extern u8 data_ov024_0213f928[];
 extern u8 gCoinRecord[];
 extern u8 gStarCoinRecord[];
@@ -484,7 +484,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             gHojiroCreatorRecord,
                             gViewTopObjectCreatorRecord,
                             gGasagosoCreatorRecord,
-                            data_ov022_0213c548,
+                            gGoombaOrBombheiCreatorRecord,
                             data_ov024_0213f928,
                             gCoinRecord,
                             gStarCoinRecord,

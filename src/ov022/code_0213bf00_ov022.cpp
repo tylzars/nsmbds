@@ -8,23 +8,24 @@
 
 inline Vector::Vector() {}
 
-Unk0213c55cFn data_ov022_0213c680 = &UnkStruct_0213c55c::func_ov022_0213c034;
+Unk0213c55cFn data_ov022_0213c680 = &GoombaOrBombheiCreator::AdvanceCreateOnTimerOrEnd;
 
-ProcessKindRecord data_ov022_0213c548 = {{func_ov022_0213c490, 0x40, 0x4e}, func_ov022_0213c45c};
+ProcessKindRecord gGoombaOrBombheiCreatorRecord = {{CreateGoombaOrBombheiCreator, 0x40, 0x4e},
+                                                   LoadGoombaOrBombheiCreatorFiles};
 
-Process *func_ov022_0213c490() {
-    return new UnkStruct_0213c55c;
+Process *CreateGoombaOrBombheiCreator() {
+    return new GoombaOrBombheiCreator;
 }
 
-BOOL func_ov022_0213c45c() {
+BOOL LoadGoombaOrBombheiCreatorFiles() {
     func_02009c64(0xc70904d1, 0);
     func_02009c64(0xc70804d0, 0);
     return TRUE;
 }
 
-BOOL UnkStruct_0213c55c::SetCurrentFunc(const Unk0213c55cFn *newFuncEntry) {
+BOOL GoombaOrBombheiCreator::SetCurrentFunc(const Unk0213c55cFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
-        if (mCurrentFuncEntry != 0) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
@@ -35,37 +36,37 @@ BOOL UnkStruct_0213c55c::SetCurrentFunc(const Unk0213c55cFn *newFuncEntry) {
     return TRUE;
 }
 
-void UnkStruct_0213c55c::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+void GoombaOrBombheiCreator::AdvanceCurrentFuncOrDefault() {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&data_ov022_0213c680);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
-void UnkStruct_0213c55c::func_ov022_0213c2ec() {
+void GoombaOrBombheiCreator::CreateGoombaUnlessAtLimit() {
     if (CountByRegisteredId(this, 0x53) >= 8) {
         return;
     }
-    u32 a = mFacing << 4;
-    Vector v1(mPos);
-    v1.x = v1.x + data_ov022_0213c4c8[mFacing];
-    v1.y = v1.y + data_ov022_0213c4e8[mFacing];
-    CreateObjectByKind(0x94, a | 2, &v1);
+    u32 creationValue = mFacing << 4;
+    Vector createPos(mPos);
+    createPos.x = createPos.x + data_ov022_0213c4c8[mFacing];
+    createPos.y = createPos.y + data_ov022_0213c4e8[mFacing];
+    CreateObjectByKind(0x94, creationValue | 2, &createPos);
 }
 
-void UnkStruct_0213c55c::func_ov022_0213c248() {
+void GoombaOrBombheiCreator::CreateBombheiUnlessAtLimit() {
     if (CountByRegisteredId(this, 0x23) >= 8) {
         return;
     }
-    u32 a = mFacing | 0x40000000;
-    Vector v1(mPos);
-    v1.x = v1.x + data_ov022_0213c4f8[mFacing];
-    v1.y = v1.y + data_ov022_0213c4d8[mFacing];
-    v1.z = -0x100000;
-    CreateObjectByKind(0x1c, a, &v1);
+    u32 creationValue = mFacing | 0x40000000;
+    Vector createPos(mPos);
+    createPos.x = createPos.x + data_ov022_0213c4f8[mFacing];
+    createPos.y = createPos.y + data_ov022_0213c4d8[mFacing];
+    createPos.z = -0x100000;
+    CreateObjectByKind(0x1c, creationValue, &createPos);
 }
 
-BOOL UnkStruct_0213c55c::func_ov022_0213c034() {
+BOOL GoombaOrBombheiCreator::AdvanceCreateOnTimerOrEnd() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mTimer = 60;
@@ -75,11 +76,11 @@ BOOL UnkStruct_0213c55c::func_ov022_0213c034() {
             RequestEndAndAdjustEntry(1);
             return TRUE;
         }
-        s32 a;
-        s32 b;
-        FindNearestSlotObject(&a, &b);
+        s32 horizontalOffset;
+        s32 verticalOffset;
+        FindNearestSlotObject(&horizontalOffset, &verticalOffset);
         if (mFacing == 0) {
-            s32 c = a;
+            s32 c = horizontalOffset;
             if (c < 0) {
                 c = -c;
             }
@@ -87,11 +88,11 @@ BOOL UnkStruct_0213c55c::func_ov022_0213c034() {
                 return TRUE;
             }
         } else if (mFacing == 2) {
-            if (b < 24 && b > -15 && (u32) (a + 25) <= 1) {
+            if (verticalOffset < 24 && verticalOffset > -15 && (u32) (horizontalOffset + 25) <= 1) {
                 return TRUE;
             }
         } else if (mFacing == 3) {
-            if (b < 24 && b > -15 && (u32) (a - 24) <= 1) {
+            if (verticalOffset < 24 && verticalOffset > -15 && (u32) (horizontalOffset - 24) <= 1) {
                 return TRUE;
             }
         }
@@ -105,26 +106,26 @@ BOOL UnkStruct_0213c55c::func_ov022_0213c034() {
             mTimer--;
         }
         if (mTimer == 0) {
-            if (mUnk_3f8 != 0) {
+            if (mKind != 0) {
                 mTimer = 0x153;
-                func_ov022_0213c248();
+                CreateBombheiUnlessAtLimit();
             } else {
                 mTimerTableIndex++;
                 if (mTimerTableIndex >= 3) {
                     mTimerTableIndex = 0;
                 }
-                mTimer = data_ov022_0213c4c0[mTimerTableIndex];
-                func_ov022_0213c2ec();
+                mTimer = gGoombaOrBombheiCreatorTimers[mTimerTableIndex];
+                CreateGoombaUnlessAtLimit();
             }
         }
     }
     return TRUE;
 }
 
-s32 UnkStruct_0213c55c::TryInitOnCreate() {
-    u32 a = mUnk_08;
-    mFacing = a & 0xf;
-    mUnk_3f8 = (a >> 4) & 0xf;
+s32 GoombaOrBombheiCreator::TryInitOnCreate() {
+    u32 creationValue = mUnk_08;
+    mFacing = creationValue & 0xf;
+    mKind = (creationValue >> 4) & 0xf;
     mVisible = 0;
     mPendingReactions = 1;
     mCenterOffset.x = 0x10000;
@@ -134,12 +135,12 @@ s32 UnkStruct_0213c55c::TryInitOnCreate() {
     return TRUE;
 }
 
-s32 UnkStruct_0213c55c::AdvanceOnExecute() {
+s32 GoombaOrBombheiCreator::AdvanceOnExecute() {
     AdvanceCurrentFuncOrDefault();
     return TRUE;
 }
 
-const u16 data_ov022_0213c4c0[4] = {0x71, 0x71, 0xe2, 0};
+const u16 gGoombaOrBombheiCreatorTimers[4] = {0x71, 0x71, 0xe2, 0};
 const s32 data_ov022_0213c4d8[4] = {-0x10000, -0x20000, -0x18000, -0x18000};
 const s32 data_ov022_0213c4e8[4] = {-0x10000, -0x20000, -0x18000, -0x18000};
 const s32 data_ov022_0213c4c8[4] = {0x10000, 0x10000, 0x8000, 0x18000};

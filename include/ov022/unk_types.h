@@ -3,24 +3,26 @@
 #include "types.h"
 #include "ov000/code_020986e0.h"
 
-class UnkStruct_0213c55c;
+class GoombaOrBombheiCreator;
 
-typedef BOOL (UnkStruct_0213c55c::*Unk0213c55cFn)();
+typedef BOOL (GoombaOrBombheiCreator::*Unk0213c55cFn)();
 
-class UnkStruct_0213c55c : public ReactiveObject {
+// GoombaOrBombheiCreator: invisible; at each timer end it creates a Bombhei or a Goomba unless 8 or more are counted.
+class GoombaOrBombheiCreator : public ReactiveObject {
 public:
-    UnkStruct_0213c55c() {}
-    virtual ~UnkStruct_0213c55c() {}
+    GoombaOrBombheiCreator() {}
+    virtual ~GoombaOrBombheiCreator() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
-    BOOL func_ov022_0213c034();
-    void func_ov022_0213c248();
-    void func_ov022_0213c2ec();
+    BOOL AdvanceCreateOnTimerOrEnd();
+    void CreateBombheiUnlessAtLimit();
+    void CreateGoombaUnlessAtLimit();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(const Unk0213c55cFn *a);
 
     /* 3f4 */ const Unk0213c55cFn *mCurrentFuncEntry;
-    /* 3f8 */ s32 mUnk_3f8;
+// Creation value bits 4 to 7: non-zero creates Bombhei objects, zero creates Goomba objects.
+    /* 3f8 */ s32 mKind;
     /* 3fc */ u16 mTimer;
     /* 3fe */ u16 mTimerTableIndex;
     /* 400 */ s8 mCurrentFuncStep;

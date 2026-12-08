@@ -24,21 +24,24 @@ public:
     BOOL func_ov040_02144954(s32 a);
     BOOL SetCurrentFunc(Unk02146884Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
-    /* 49c */ ModelRender mUnk_49c;
-    /* 52c */ Vector mUnk_52c;
-    /* 53c */ Rotation mUnk_53c;
-    /* 548 */ u32 mUnk_548;
-    /* 54c */ u32 mUnk_54c;
+    /* 3f4 */ UnkStruct_020194e0 mPeachNsbmdAndNsbca;
+    /* 49c */ ModelRender mW3SignOrW6SignNsbmd;
+    /* 52c */ Vector mW3SignOrW6SignPos;
+    /* 53c */ Rotation mW3SignOrW6SignRotation;
+    /* 548 */ u32 mFirstFallEmitterEntry;
+    /* 54c */ u32 mSecondFallEmitterEntry;
     /* 550 */ u32 mUnk_550;
     /* 554 */ u8 pad_554[4];
     /* 558 */ Unk02146884Fn mCurrentFunc;
     /* 560 */ s16 mCurrentFuncStep;
-    /* 562 */ s16 mUnk_562;
+    /* 562 */ s16 mStep;
+// Counts down by 1 per call in most steps; step 25 of func_ov040_02144170 counts it up.
     /* 564 */ s16 mUnk_564;
+// In func_ov040_02144170: set to 5 in step 20 and to 0 in step 21, counted up in step 22.
     /* 566 */ s16 mUnk_566;
-    /* 568 */ u8 mUnk_568;
-    /* 569 */ u8 mUnk_569;
+// Set to 1 by other objects that find this one by process kind 0x73; most steps that act on it clear it.
+    /* 568 */ u8 mAdvanceRequested;
+    /* 569 */ u8 mIsPeachShown;
     /* 56a */ u8 pad_56a[2];
 };
 

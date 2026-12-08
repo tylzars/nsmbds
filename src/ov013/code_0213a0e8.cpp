@@ -179,7 +179,7 @@ BOOL UnkStruct_0213b30c::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
         mClearPos.x = mClearPos.x + 0x10000;
         mClearPos.y = mClearPos.y + 0x40000;
         if (mKind == 8) {
-            ((UnkStruct_02146884 *) FindNextObjectOfKind(0x73, 0))->mUnk_568 = 1;
+            ((UnkStruct_02146884 *) FindNextObjectOfKind(0x73, 0))->mAdvanceRequested = 1;
         }
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
@@ -385,7 +385,7 @@ BOOL UnkStruct_0213b30c::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                 }
                 break;
             case 51:
-                ((UnkStruct_02146884 *) FindNextObjectOfKind(0x73, 0))->mUnk_568 = 1;
+                ((UnkStruct_02146884 *) FindNextObjectOfKind(0x73, 0))->mAdvanceRequested = 1;
                 mStep = 52;
                 break;
             case 52:
