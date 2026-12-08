@@ -4,7 +4,7 @@
 #include "code_0207f730.h"
 #include "code_0207fcd4.h"
 
-extern void SwiWriteByte(u8 *a);
+extern void SwiWriteByte(const u8 *a);
 extern u32 SwiReadByte(void);
 
 u32 func_0207ed64(Unk0207e614 *a, Unk0207e614F *b) {
@@ -293,7 +293,7 @@ u8 *func_0207e7e8(u8 *a, u32 *b) {
     return a + 4;
 }
 
-s32 SwiReadBytes(void *fileHandle, u8 *buffer, u32 *countPtr) {
+s32 SwiReadBytes(s32 fileHandle, u8 *buffer, u32 *countPtr) {
     u32 i;
     u32 n;
 
@@ -308,7 +308,7 @@ s32 SwiReadBytes(void *fileHandle, u8 *buffer, u32 *countPtr) {
     return 0;
 }
 
-s32 SwiWriteBytes(void *a, u8 *b, u32 *c) {
+s32 SwiWriteBytes(s32 a, const u8 *b, const u32 *c, u32 d) {
     u32 i;
     u32 n;
 
@@ -319,6 +319,6 @@ s32 SwiWriteBytes(void *a, u8 *b, u32 *c) {
     return 0;
 }
 
-u32 SwiCloseFile(void) {
+s32 SwiCloseFile(void) {
     return 0;
 }
