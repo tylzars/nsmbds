@@ -46,6 +46,12 @@ struct Unk02020608D {
 typedef void (SlotPlayer::*Unk02020608Fn0)();
 typedef BOOL (SlotPlayer::*Unk02020608Fn1)(s32);
 
+// CHOICE_PANEL_DRAW_*: HIDDEN: DrawLinesAndOptions and DrawSelectedEdges draw nothing; SKIP_ONCE: DrawLinesAndOptions
+// skips its next call; NORMAL: both draw.
+#define CHOICE_PANEL_DRAW_NORMAL 0
+#define CHOICE_PANEL_DRAW_SKIP_ONCE 1
+#define CHOICE_PANEL_DRAW_HIDDEN 2
+
 class ChoicePanel {
 public:
     ChoicePanel();

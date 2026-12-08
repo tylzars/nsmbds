@@ -1389,7 +1389,7 @@ Unk02015258 *ChoicePanel::CreateLinesCanvasAt(void *a, s32 *b, u32 c) {
             }
         }
     }
-    mDrawState = 1;
+    mDrawState = CHOICE_PANEL_DRAW_SKIP_ONCE;
     return canvas;
 }
 
@@ -1398,11 +1398,11 @@ Unk02015258 *ChoicePanel::CreateLinesCanvas(void *a, s32 *b) {
 }
 
 void ChoicePanel::DrawLinesAndOptions(s32 a, s32 b) {
-    if (mDrawState == 2) {
+    if (mDrawState == CHOICE_PANEL_DRAW_HIDDEN) {
         return;
     }
-    if (mDrawState == 1) {
-        mDrawState = 0;
+    if (mDrawState == CHOICE_PANEL_DRAW_SKIP_ONCE) {
+        mDrawState = CHOICE_PANEL_DRAW_NORMAL;
         return;
     }
     AddMainOamEntriesWithScale(&mLineEntries, a + 0x10, b + 0x30 + mLineOffsetY, 0, 0, 0, NULL, 0, NULL, 0);
@@ -1414,7 +1414,7 @@ void ChoicePanel::DrawLinesAndOptions(s32 a, s32 b) {
 }
 
 void ChoicePanel::DrawSelectedEdges(s32 a, s32 b, s32 c) {
-    if (mDrawState == 2) {
+    if (mDrawState == CHOICE_PANEL_DRAW_HIDDEN) {
         return;
     }
     if (mOptionsVisible == TRUE) {
@@ -1431,7 +1431,7 @@ void ChoicePanel::DrawSelectedEdges(s32 a, s32 b, s32 c) {
 
 void ChoicePanel::func_020144a8() {
     mOptionsVisible = FALSE;
-    mDrawState = 2;
+    mDrawState = CHOICE_PANEL_DRAW_HIDDEN;
 }
 
 void ChoicePanel::CreateOptionTexts() {
@@ -1509,12 +1509,12 @@ Unk02015258 *CreateOptionCanvas(void *a, void *b, s32 *c, u32 d, void *e) {
 
 void ChoicePanel::SetupLinesLayout() {
     mOptionsVisible = FALSE;
-    mDrawState = 2;
+    mDrawState = CHOICE_PANEL_DRAW_HIDDEN;
 }
 
 void ChoicePanel::SetupOptionsLayout() {
     mOptionsVisible = TRUE;
-    mDrawState = 2;
+    mDrawState = CHOICE_PANEL_DRAW_HIDDEN;
 }
 
 s32 GetOptionEdgeY(void) {
