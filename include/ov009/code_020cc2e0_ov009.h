@@ -18,4 +18,4 @@ extern Unk020dbbb0Fn gStateHandlers[];
 extern s32 data_ov009_020da620;
 
 void ResetTitleFlasher(TitleFlasher *flasher);
-void func_ov009_020d8cf4(SHana *a, UnkStruct_020a0edc *b, s32 c);
+void func_ov009_020d8cf4(SHana *a, WorldObject *b, s32 c);

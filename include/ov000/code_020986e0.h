@@ -84,7 +84,7 @@ class ReactiveObject;
 class SlotPlayer;
 class UnkStruct_020a0048;
 
-class ColliderObject : public UnkStruct_020a0edc {
+class ColliderObject : public WorldObject {
 public:
     ColliderObject();
     virtual ~ColliderObject();

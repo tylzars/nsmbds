@@ -9,7 +9,7 @@
 #include "ov091/unk_types.h"
 #include "autoload_2/code_0204c568.h"
 
-inline UnkStruct_0217e228::~UnkStruct_0217e228() {}
+inline WaveSurface::~WaveSurface() {}
 
 ProcessKindRecord data_ov091_0217e334 = {{func_ov091_0217e190, 0xcf, 0xfe}, NULL};
 
@@ -17,7 +17,7 @@ Process *func_ov091_0217e190(void) {
     return new UnkStruct_0217e348;
 }
 
-void UnkStruct_0217e228::ComputeWaveValues() {
+void WaveSurface::ComputeWaveValues() {
     u16 v1 = mWaveAngle;
     s32 *v2 = &mWaveValues[1];
     s32 *v3 = v2 + 32;
@@ -42,7 +42,7 @@ void UnkStruct_0217e228::ComputeWaveValues() {
 }
 
 s32 UnkStruct_0217e348::TryInitOnCreate() {
-    if (UnkStruct_0217e228::TryInitOnCreate() == 0) {
+    if (WaveSurface::TryInitOnCreate() == 0) {
         return FALSE;
     }
     mWaveAngle = 0;
@@ -53,5 +53,5 @@ s32 UnkStruct_0217e348::TryInitOnCreate() {
 BOOL UnkStruct_0217e348::AdvanceNormalState() {
     mWaveAngle += 0x200;
     ComputeWaveValues();
-    return UnkStruct_0217e228::AdvanceNormalState();
+    return WaveSurface::AdvanceNormalState();
 }

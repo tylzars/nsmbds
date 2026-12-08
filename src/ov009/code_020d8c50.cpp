@@ -86,7 +86,7 @@ s32 SHana::AdvanceOnExecute() {
     return TRUE;
 }
 
-void func_ov009_020d8cf4(SHana *a, UnkStruct_020a0edc *b, s32 c) {
+void func_ov009_020d8cf4(SHana *a, WorldObject *b, s32 c) {
     if (b == a->mTriggerObject && c == a->mSHanaNsbmdAndNsbca.mAnimationIndex) {
         return;
     }

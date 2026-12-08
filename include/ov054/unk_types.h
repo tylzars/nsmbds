@@ -839,7 +839,7 @@ public:
     /* 519 */ u8 mIsReached;
 };
 
-class EfWater : public UnkStruct_020a0edc {
+class EfWater : public WorldObject {
 public:
     EfWater();
     virtual s32 TryInitOnCreate();

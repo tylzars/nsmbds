@@ -2749,7 +2749,7 @@ void TitleSequence::InitVramLoadFilesAndEnterState(TitleMenu *a) {
     LoadFilesAndInitEmitterManagers();
     mLogo.LoadMenuTitleLogoUBncl();
     SetLightAndMaterialFromTable(0);
-    data_ov000_020caa38 = (UnkStruct_020a0edc *) func_02013188(0x143, data_ov009_020dbba8, 0, 0);
+    data_ov000_020caa38 = (WorldObject *) func_02013188(0x143, data_ov009_020dbba8, 0, 0);
     CreateChildren();
     mScrollingBackground.InitBuffersAndLoadCastleNcg();
     mAlternateSequence = 0;
@@ -3259,7 +3259,7 @@ void TitleSequence::SkipToLogoScreen() {
     mSkipUpdate = 1;
 }
 
-void TitleSequence::StartHanaAnimationOnPass(UnkStruct_020a0edc *passingObject) {
+void TitleSequence::StartHanaAnimationOnPass(WorldObject *passingObject) {
     s32 horizontalSpeed = passingObject->mVelocity.x;
     if ((horizontalSpeed < 0 ? -horizontalSpeed : horizontalSpeed) <= 0x800) {
         return;
@@ -3729,7 +3729,7 @@ void ViewOscillation::Advance() {
         }
         mRequestedKind = 0;
     }
-    UnkStruct_020a0edc *p = data_ov000_020caa38;
+    WorldObject *p = data_ov000_020caa38;
     mAngle += mAnglePerFrame;
     mAmplitude += mAmplitudePerFrame;
     if (mAmplitude < 0) {

@@ -3138,7 +3138,7 @@ void WorldMap::ApplyPathAlphaAndPolygonId(NNSG3dRS *renderState) {
     NNS_G3dMdlSetMdlPolygonIDAll(mMapNsbmdPtr->mModelResource, mPathPolygonIds[3]);
 }
 
-static inline void func_ov008_020d2264_inline(Vector *a, UnkStruct_020a0edc *b) {
+static inline void func_ov008_020d2264_inline(Vector *a, WorldObject *b) {
     Vec3 *v = OFFSET_PTR(Vec3, a, 4);
     VEC_Add(v, &b->mTargetVelocity, v);
 }
@@ -3147,7 +3147,7 @@ void WorldMap::DrawWindow(s32 a) {
     Vector v1;
     Vector v2;
     s32 b;
-    UnkStruct_020a0edc *v4 = data_ov000_020caa38;
+    WorldObject *v4 = data_ov000_020caa38;
     v1.x = 0;
     v1.y = 0;
     v1.z = -0x10000;

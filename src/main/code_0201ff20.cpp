@@ -263,16 +263,16 @@ UnkStruct_0201ff20::UnkStruct_0201ff20() {
 }
 
 s32 UnkStruct_0201ff20::TryPassExecuteGate() {
-    if (!UnkStruct_020a0edc::TryPassExecuteGate() || data_0208b320 != 0 && mUnk_120 == 0) {
+    if (!WorldObject::TryPassExecuteGate() || data_0208b320 != 0 && mUnk_120 == 0) {
         return 0;
     }
     return 1;
 }
 
-void UnkStruct_020a0edc::AddPosX(s32 a) {
+void WorldObject::AddPosX(s32 a) {
     mPos.x += a;
 }
 
-void UnkStruct_020a0edc::SetPosX(s32 a) {
+void WorldObject::SetPosX(s32 a) {
     mPos.x = a;
 }

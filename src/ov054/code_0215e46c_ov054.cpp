@@ -126,7 +126,7 @@ void CourseScene::InitCourseSetup() {
     ((SubScreen *) &mSubScreen)->InitSubScreen();
     u16 v7 = 0;
     GXS_LoadBGPltt(&v7, 0, 2);
-    data_ov000_020ca8b8 = (UnkStruct_020a0edc *) CreateWithStartValues(0x145, 0, 0, 0, 0, 0);
+    data_ov000_020ca8b8 = (WorldObject *) CreateWithStartValues(0x145, 0, 0, 0, 0, 0);
     InitColliderList();
     gListTail = 0;
     gListHead = 0;
@@ -207,7 +207,7 @@ void CourseScene::InitCourseSetup() {
                              &data_ov000_020ca928[slotIndex], v18);
         }
     }
-    data_ov000_020caa38 = (UnkStruct_020a0edc *) func_02013188(0x13c, this, 0, 0);
+    data_ov000_020caa38 = (WorldObject *) func_02013188(0x13c, this, 0, 0);
     InitFogAndClearTables();
     NopAfterFogInit();
     gScreenTransitionHolder.mScreenTransition.SetupTransition(2, 0, 0);

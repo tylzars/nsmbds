@@ -40,7 +40,7 @@ public:
 
 // WorldMap: the object of process kind 0x13f; it loads the world's map, character and cursor models and runs one of
 // twenty state handlers chosen by mState through gWorldMapStateEnterFuncs and gWorldMapStateAdvanceFuncs.
-class WorldMap : public UnkStruct_020a0edc {
+class WorldMap : public WorldObject {
 public:
     WorldMap();
     virtual ~WorldMap();

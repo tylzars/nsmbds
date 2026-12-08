@@ -2397,7 +2397,7 @@ void Unk020a70a0::func_ov000_020a70a0(u32 a, u8 b, s8 c, u8 d) {
     s32 f;
     u16 j;
     u16 i;
-    UnkStruct_020a0edc *q;
+    WorldObject *q;
     u32 m1;
     u32 m2;
     u32 m3;

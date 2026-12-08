@@ -4,7 +4,7 @@
 #include "main/code_020030d8.h"
 
 class LineRider;
-class UnkStruct_020a0edc;
+class WorldObject;
 class UnkStruct_02019c88;
 class Vector;
 
@@ -17,7 +17,7 @@ public:
     void AddToList();
     void ClearLinks();
 
-    /* 04 */ UnkStruct_020a0edc *mOwner;
+    /* 04 */ WorldObject *mOwner;
     /* 08 */ Line *mPrev;
     /* 0c */ Line *mNext;
     /* 10 */ LineRider *mFirstRider;
@@ -43,7 +43,7 @@ public:
     void CarryRider(LineRider *a);
     void CarryRiders();
     void UpdateLine();
-    void SetupLine(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e, s16 f, u8 g, Vector *h, u8 i, u8 j);
+    void SetupLine(WorldObject *a, s32 b, s32 c, s32 d, s32 e, s16 f, u8 g, Vector *h, u8 i, u8 j);
 
     /* 28 */ PlaneVector mUnk_28;
     /* 34 */ PlaneVector mStartPos;
@@ -63,8 +63,7 @@ public:
     s16 GetAngleAtIndex(u32 a);
     void SetAngles(s16 a, s16 b, s16 c);
     void WriteLengths(s32 a, s32 b, s32 c, UnkStruct_020030d8 *d);
-    void SetupLine(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s16 e, s16 f, s16 g, u8 h, UnkStruct_020030d8 *i, u8 j,
-                   u8 k);
+    void SetupLine(WorldObject *a, s32 b, s32 c, s32 d, s16 e, s16 f, s16 g, u8 h, UnkStruct_020030d8 *i, u8 j, u8 k);
 
     /* 28 */ UnkStruct_020030d8 mPoints[4];
     /* 58 */ s32 mLengths[3];
@@ -91,10 +90,10 @@ public:
     BOOL TryAttachToLine(UnkStruct_02019c88 *a);
     void AdvanceLastLineTimer();
     BOOL TryAttachToListedLine();
-    void SetObjectAndLayer(UnkStruct_020a0edc *a, u8 b);
+    void SetObjectAndLayer(WorldObject *a, u8 b);
     void ClearLine();
 
-    /* 00 */ UnkStruct_020a0edc *mObject;
+    /* 00 */ WorldObject *mObject;
     /* 04 */ LineRider *mNext;
     /* 08 */ Line *mLine;
     /* 0c */ Line *mLastLine;

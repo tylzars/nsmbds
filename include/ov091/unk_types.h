@@ -4,14 +4,14 @@
 #include "ov000/code_020986e0.h"
 #include "main/code_020018ec.h"
 
-class UnkStruct_0217e228 : public ReactiveObject {
+class WaveSurface : public ReactiveObject {
 public:
-    UnkStruct_0217e228() {}
-    virtual ~UnkStruct_0217e228();
+    WaveSurface() {}
+    virtual ~WaveSurface();
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
     virtual BOOL AdvanceNormalState();
-    void func_ov091_0217de34();
+    void UpdateSegmentPointsFromOwner();
     void SetSegmentEnds();
     void InitSegments();
     void ComputeWaveValues();
@@ -22,7 +22,7 @@ public:
     /* 127a */ u8 pad_127a[2];
 };
 
-class UnkStruct_0217e348 : public UnkStruct_0217e228 {
+class UnkStruct_0217e348 : public WaveSurface {
 public:
     UnkStruct_0217e348() {}
     virtual ~UnkStruct_0217e348() {}

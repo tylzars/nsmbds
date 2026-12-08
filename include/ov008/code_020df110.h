@@ -48,7 +48,7 @@ public:
 
 // StaffrollAndEnd: the process of kind 0x13a that owns one Staffroll, one EndKp and one EndKpjr and calls each of them
 // in every phase.
-class StaffrollAndEnd : public UnkStruct_020a0edc {
+class StaffrollAndEnd : public WorldObject {
 public:
     virtual ~StaffrollAndEnd() {}
     virtual s32 TryInitOnCreate();

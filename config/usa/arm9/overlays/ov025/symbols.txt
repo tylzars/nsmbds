@@ -92,20 +92,20 @@ _ZN5Gesso30UpdateVerticalVelocityToTargetEv kind:function(arm,size=0x44) addr:0x
 _Z19func_ov025_02140ad8v kind:function(arm,size=0xcc) addr:0x02140ad8
 _Z19func_ov025_02140ba4v kind:function(arm,size=0xcc) addr:0x02140ba4
 _Z19func_ov025_02140c70v kind:function(arm,size=0xcc) addr:0x02140c70
-_ZN18UnkStruct_02140d3cD1Ev kind:function(arm,size=0x68) addr:0x02140d3c weak
-_ZN18UnkStruct_02140d3cD0Ev kind:function(arm,size=0x70) addr:0x02140da4 weak
-_ZN18UnkStruct_02140d3c13ReactToHazardEv kind:function(arm,size=0x4) addr:0x02140e14
-_ZN18UnkStruct_02140d3c19StartDefeatedFlightEiiih kind:function(arm,size=0x18) addr:0x02140e18
-_ZN18UnkStruct_02140d3c7ReleaseEv kind:function(arm,size=0x1c) addr:0x02140e30
-_ZN18UnkStruct_02140d3c18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x02140e4c
-_ZN18UnkStruct_02140d3c10DrawObjectEv kind:function(arm,size=0x120) addr:0x02140e50
-_ZN18UnkStruct_02140d3c18AdvanceNormalStateEv kind:function(arm,size=0x40) addr:0x02140f70
-_ZN18UnkStruct_02140d3c15TryInitOnCreateEv kind:function(arm,size=0xf4) addr:0x02140fb0
-_ZN18UnkStruct_02140d3c19func_ov025_021410a4Ev kind:function(arm,size=0x194) addr:0x021410a4
-_ZN18UnkStruct_02140d3c18AdvanceCurrentFuncEv kind:function(arm,size=0x3c) addr:0x02141238
-_ZN18UnkStruct_02140d3c14SetCurrentFuncEMS_FivE kind:function(arm,size=0xd0) addr:0x02141274
-_ZN18UnkStruct_02140d3c30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x58) addr:0x02141344
-_Z19func_ov025_0214139cv kind:function(arm,size=0x38) addr:0x0214139c
+_ZN10GessoChildD1Ev kind:function(arm,size=0x68) addr:0x02140d3c weak
+_ZN10GessoChildD0Ev kind:function(arm,size=0x70) addr:0x02140da4 weak
+_ZN10GessoChild13ReactToHazardEv kind:function(arm,size=0x4) addr:0x02140e14
+_ZN10GessoChild19StartDefeatedFlightEiiih kind:function(arm,size=0x18) addr:0x02140e18
+_ZN10GessoChild7ReleaseEv kind:function(arm,size=0x1c) addr:0x02140e30
+_ZN10GessoChild18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x02140e4c
+_ZN10GessoChild10DrawObjectEv kind:function(arm,size=0x120) addr:0x02140e50
+_ZN10GessoChild18AdvanceNormalStateEv kind:function(arm,size=0x40) addr:0x02140f70
+_ZN10GessoChild15TryInitOnCreateEv kind:function(arm,size=0xf4) addr:0x02140fb0
+_ZN10GessoChild31AdvanceLifetimeMoveAndAnimationEv kind:function(arm,size=0x194) addr:0x021410a4
+_ZN10GessoChild18AdvanceCurrentFuncEv kind:function(arm,size=0x3c) addr:0x02141238
+_ZN10GessoChild14SetCurrentFuncEMS_FivE kind:function(arm,size=0xd0) addr:0x02141274
+_ZN10GessoChild30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x58) addr:0x02141344
+_Z16CreateGessoChildv kind:function(arm,size=0x38) addr:0x0214139c
 gPukupukuCreatorChildKinds kind:data(any) addr:0x021413d4
 gPukupukuCreatorLastCreateTimers kind:data(any) addr:0x021413d8
 gPukupukuCreatorCreateYOffsets kind:data(word[4]) addr:0x021413e0
@@ -139,11 +139,11 @@ data_ov025_02141508 kind:data(word[7]) addr:0x02141508
 data_ov025_02141524 kind:data(any) addr:0x02141524
 data_ov025_02141528 kind:data(any) addr:0x02141528
 data_ov025_0214152c kind:data(any) addr:0x0214152c
-data_ov025_02141530 kind:data(any) addr:0x02141530
-data_ov025_02141534 kind:data(any) addr:0x02141534
+gGessoChildStartVelocityYNegated kind:data(any) addr:0x02141530
+gGessoChildStartVelocityXByFacing kind:data(any) addr:0x02141534
 data_ov025_02141538 kind:data(any) addr:0x02141538
-data_ov025_02141540 kind:data(any) addr:0x02141540
-data_ov025_02141550 kind:data(any) addr:0x02141550
+gGessoChildBobOffsetByFrame kind:data(any) addr:0x02141540
+gGessoChildColliderParams kind:data(any) addr:0x02141550
 __sinit_code_0213bf00_ov025.cpp kind:function(arm,size=0x50) addr:0x0214156c local
 __sinit_code_0213cf84_ov025.cpp kind:function(arm,size=0xd0) addr:0x021415bc local
 .p__sinit_code_0213bf00_ov025.cpp kind:data(word) addr:0x0214168c local
@@ -171,7 +171,7 @@ data_ov025_02141ba0 kind:data(any) addr:0x02141ba0
 data_ov025_02141bac kind:data(any) addr:0x02141bac
 data_ov025_02141bb8 kind:data(any) addr:0x02141bb8
 @3256 kind:data(any) addr:0x02141cdc local
-data_ov025_02141ce4 kind:data(any) addr:0x02141ce4
+gGessoChildRecord kind:data(any) addr:0x02141ce4
 gPukupukuCreatorInRectFuncEntry kind:bss addr:0x02141e20
 gPukupukuCreatorRunsFuncEntry kind:bss(size=0x8) addr:0x02141e28
 gPukupukuTexPlttBase kind:bss(size=0x2) addr:0x02141e30
@@ -184,4 +184,4 @@ data_ov025_02141e5c kind:bss(size=0x8) addr:0x02141e5c
 _ZTV15PukupukuCreator kind:data(word[69]) addr:0x021416bc
 _ZTV9ObjWakame kind:data(word[71]) addr:0x02141a5c
 _ZTV5Gesso kind:data(word[70]) addr:0x02141bc4
-_ZTV18UnkStruct_02140d3c kind:data(word[69]) addr:0x02141cf0
+_ZTV10GessoChild kind:data(word[69]) addr:0x02141cf0

@@ -1025,8 +1025,8 @@ public:
 
 typedef void (DropBinScene::*Unk020ce2dcGFn)();
 
-class UnkStruct_020d0f3c;
-typedef void (UnkStruct_020d0f3c::*Unk020d0f3cFn)();
+class Chain;
+typedef void (Chain::*Unk020d0f3cFn)();
 extern s32 gInitialTargetAmount;
 extern u16 data_ov128_02105d20;
 extern u32 *data_ov127_020b3eb4[];
@@ -1037,10 +1037,10 @@ extern void *gSegmentImages[];
 extern void *data_ov127_020b3f14[];
 extern void *data_ov127_020b3ee4[];
 
-class UnkStruct_020d0f3c {
+class Chain {
 public:
-    UnkStruct_020d0f3c();
-    ~UnkStruct_020d0f3c();
+    Chain();
+    ~Chain();
     void DrawSegmentsInRow();
     void DrawSegments();
     void AdvanceMoveThenShrink();
@@ -1078,12 +1078,12 @@ public:
     /* 18 */ UnkStruct_020030d8 mSegmentPos[5];
     /* 54 */ s32 mSpeed;
     /* 58 */ s32 mTargetSpeed;
-    /* 5c */ s32 mUnk_5c;
+    /* 5c */ s32 mHeadExtraImageRemaining;
     /* 60 */ s32 mSegmentLength[5];
     /* 74 */ s32 mShrinkFrames;
     /* 78 */ s32 mIndex;
-    /* 7c */ s32 mUnk_7c;
-    /* 80 */ s32 mUnk_80;
+    /* 7c */ s32 mPlayingSoundId;
+    /* 80 */ s32 mSoundId;
     /* 84 */ s32 mIsSilent;
     union {
         u16 mAppearance;
@@ -1106,17 +1106,17 @@ public:
     /* a4 */ s16 mReactionStartTimer;
     /* a6 */ u8 mEnabled;
     /* a7 */ u8 mIsReacting;
-    /* a8 */ u8 mUnk_a8;
+    /* a8 */ u8 mIsStiff;
     /* a9 */ u8 mHeadImageIndex;
     /* aa */ u8 pad_aa[0x2];
 };
 
-class UnkStruct_020d0eac;
-typedef void (UnkStruct_020d0eac::*Unk020d0eacFn)();
+class ChainScene;
+typedef void (ChainScene::*Unk020d0eacFn)();
 
-class UnkStruct_020d0eac : public ValueTableScene {
+class ChainScene : public ValueTableScene {
 public:
-    UnkStruct_020d0eac() {}
+    ChainScene() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
@@ -1140,8 +1140,8 @@ public:
     /* 252c */ s32 mTimer;
     /* 2530 */ s32 mSecondsRemaining;
     /* 2534 */ s32 mSecondTimer;
-    /* 2538 */ UnkStruct_020d0f3c mChains[15];
-    /* 2f4c */ UnkStruct_020d0f3c *mTargetChain;
+    /* 2538 */ Chain mChains[15];
+    /* 2f4c */ Chain *mTargetChain;
     /* 2f50 */ u8 mIsTargetTouched;
 };
 

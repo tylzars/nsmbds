@@ -150,7 +150,7 @@ extern TitleMenu *data_ov009_020dbba8;
 typedef struct TitleSequence {
     TitleSequence();
     virtual ~TitleSequence();
-    void StartHanaAnimationOnPass(UnkStruct_020a0edc *a);
+    void StartHanaAnimationOnPass(WorldObject *a);
     void ShowChildrenWhenReady();
     void Update();
     void func_ov009_020cd994();
@@ -250,7 +250,7 @@ public:
 class TitleFlasher;
 typedef void (TitleFlasher::*Unk020d5238Fn)();
 
-class TitleFlasher : public UnkStruct_020a0edc {
+class TitleFlasher : public WorldObject {
 public:
     TitleFlasher();
     virtual ~TitleFlasher();
@@ -293,7 +293,7 @@ class TitleKoopajr;
 typedef void (TitleKoopajr::*TitleKoopajrFn)();
 
 // TitleKoopajr: the object of kind 0x132 that TitleSequence creates and keeps in mKoopajr.
-class TitleKoopajr : public UnkStruct_020a0edc {
+class TitleKoopajr : public WorldObject {
 public:
     TitleKoopajr() {}
     virtual ~TitleKoopajr() {}
@@ -326,7 +326,7 @@ public:
 class ShellGreenB;
 typedef void (ShellGreenB::*Unk020d598cFn)();
 
-class ShellGreenB : public UnkStruct_020a0edc {
+class ShellGreenB : public WorldObject {
 public:
     ShellGreenB() {}
     virtual ~ShellGreenB() {}
@@ -353,7 +353,7 @@ public:
 class TitleCharacter;
 typedef void (TitleCharacter::*Unk020d5d8cFn)();
 
-class TitleCharacter : public UnkStruct_020a0edc {
+class TitleCharacter : public WorldObject {
 public:
     TitleCharacter() {}
     virtual ~TitleCharacter() {}
@@ -423,7 +423,7 @@ public:
 class Peach;
 typedef void (Peach::*Unk020d76e0Fn)();
 
-class Peach : public UnkStruct_020a0edc {
+class Peach : public WorldObject {
 public:
     Peach() {}
     virtual ~Peach() {}
@@ -501,7 +501,7 @@ public:
     /* 28 */ Vector mPos;
 };
 
-class Kinoji : public UnkStruct_020a0edc {
+class Kinoji : public WorldObject {
 public:
     Kinoji();
     virtual ~Kinoji();
@@ -519,7 +519,7 @@ public:
 class SLogo;
 typedef void (SLogo::*Unk020d8918Fn)();
 
-class SLogo : public UnkStruct_020a0edc {
+class SLogo : public WorldObject {
 public:
     SLogo() {}
     virtual ~SLogo() {}
@@ -545,7 +545,7 @@ extern Unk020d8918Fn data_ov009_020dc188[];
 
 // SHana: hana is Japanese for flower; the stems s_hana1, s_hana2 and s_hana are the two flower models and their
 // animation file.
-class SHana : public UnkStruct_020a0edc {
+class SHana : public WorldObject {
 public:
     SHana() {}
     virtual ~SHana() {}
@@ -558,7 +558,7 @@ public:
 
     /* 120 */ ModelRenderAnimation mSHanaNsbmdAndNsbca;
     /* 1c8 */ TitleSequence *mCreator;
-    /* 1cc */ UnkStruct_020a0edc *mTriggerObject;
+    /* 1cc */ WorldObject *mTriggerObject;
 };
 
 class TtlBirdEntry;
@@ -596,7 +596,7 @@ public:
 
 extern Unk020d8fe8Fn data_ov009_020dc1a4[];
 
-class TtlBird : public UnkStruct_020a0edc {
+class TtlBird : public WorldObject {
 public:
     TtlBird();
     virtual ~TtlBird();

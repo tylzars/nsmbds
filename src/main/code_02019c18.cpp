@@ -19,7 +19,7 @@ void LineRider::ClearLine() {
     mLine = NULL;
 }
 
-void LineRider::SetObjectAndLayer(UnkStruct_020a0edc *object, u8 layer) {
+void LineRider::SetObjectAndLayer(WorldObject *object, u8 layer) {
     mObject = object;
     mLayer = layer;
 }
@@ -436,7 +436,7 @@ void Line::RemoveFromList() {
     ClearLinks();
 }
 
-void StraightLine::SetupLine(UnkStruct_020a0edc *owner, s32 offsetHorizontal, s32 offsetVertical, s32 endDistance,
+void StraightLine::SetupLine(WorldObject *owner, s32 offsetHorizontal, s32 offsetVertical, s32 endDistance,
                              s32 startDistance, s16 angle, u8 layer, Vector *scale, u8 i, u8 j) {
     mIsSegmented = 0;
     if (scale == NULL) {
@@ -499,7 +499,7 @@ void StraightLine::CarryRiders() {
 }
 
 void StraightLine::CarryRider(LineRider *rider) {
-    UnkStruct_020a0edc *riderObject = rider->mObject;
+    WorldObject *riderObject = rider->mObject;
     u32 i = (u16) mAngle >> 4;
     s32 distance = rider->mLineDistance;
     s32 y;
@@ -520,7 +520,7 @@ void StraightLine::func_0201a020(s16 a) {
     mAngle = a;
 }
 
-void UnkStruct_02019c88::SetupLine(UnkStruct_020a0edc *owner, s32 b, s32 c, s32 d, s16 e, s16 f, s16 g, u8 layer,
+void UnkStruct_02019c88::SetupLine(WorldObject *owner, s32 b, s32 c, s32 d, s16 e, s16 f, s16 g, u8 layer,
                                    UnkStruct_020030d8 *i, u8 j, u8 k) {
     mIsSegmented = 1;
     WriteLengths(b, c, d, i);

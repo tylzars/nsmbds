@@ -12,10 +12,10 @@ inline PlaneVector::~PlaneVector() {}
 
 inline Vector::~Vector() {}
 
-class UnkStruct_020a0edc : public EndOnFailedCreateProcess {
+class WorldObject : public EndOnFailedCreateProcess {
 public:
-    UnkStruct_020a0edc();
-    virtual ~UnkStruct_020a0edc();
+    WorldObject();
+    virtual ~WorldObject();
     virtual s32 TryPassCreateGate();
     virtual void ProcessCreateResult(s32 a);
     virtual s32 TryPassDeleteGate();

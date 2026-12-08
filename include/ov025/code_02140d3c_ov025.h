@@ -4,14 +4,14 @@
 #include "main/code_02018fb8.h"
 #include "ov000/code_020986e0.h"
 
-class UnkStruct_02140d3c;
+class GessoChild;
 
-typedef BOOL (UnkStruct_02140d3c::*Unk02140d3cFn)();
+typedef BOOL (GessoChild::*Unk02140d3cFn)();
 
-class UnkStruct_02140d3c : public ReactiveObject {
+class GessoChild : public ReactiveObject {
 public:
-    UnkStruct_02140d3c() {}
-    virtual ~UnkStruct_02140d3c();
+    GessoChild() {}
+    virtual ~GessoChild();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -20,26 +20,26 @@ public:
     virtual BOOL AdvanceNormalState();
     virtual s32 ReactToHazard();
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
-    BOOL func_ov025_021410a4();
+    BOOL AdvanceLifetimeMoveAndAnimation();
     void AdvanceCurrentFunc();
     BOOL SetCurrentFunc(Unk02140d3cFn a);
 
-    /* 3f4 */ ModelRenderAnimation mUnk_3f4;
+    /* 3f4 */ ModelRenderAnimation mGessoNsbmdAndNsbca;
     /* 49c */ Unk02140d3cFn mCurrentFunc;
     /* 4a4 */ s16 mUnk_4a4;
     /* 4a6 */ s16 mUnk_4a6;
     /* 4a8 */ s8 mCurrentFuncStep;
-    /* 4a9 */ u8 mUnk_4a9;
+    /* 4a9 */ u8 mLifetimeRemaining;
     /* 4aa */ u8 pad_4aa[2];
 };
 
-extern const u8 data_ov025_02141540[];
+extern const u8 gGessoChildBobOffsetByFrame[];
 extern const s8 data_ov025_02141524[];
 extern const u8 data_ov025_02141528[];
 extern const u8 data_ov025_0214152c[];
-extern const s8 data_ov025_02141530[];
-extern const s8 data_ov025_02141534[];
+extern const s8 gGessoChildStartVelocityYNegated[];
+extern const s8 gGessoChildStartVelocityXByFacing[];
 extern const s32 data_ov025_02141538[];
-extern const ColliderParams data_ov025_02141550;
+extern const ColliderParams gGessoChildColliderParams;
 
-Process *func_ov025_0214139c(void);
+Process *CreateGessoChild(void);

@@ -8,7 +8,7 @@ class Unk02015258;
 class PlaneVector;
 class Vector;
 
-class UnkStruct_020a0edc;
+class WorldObject;
 
 class SlotPlayer;
 
@@ -94,7 +94,7 @@ public:
 };
 
 extern const u32 gModelIndices[10];
-extern UnkStruct_020a0edc *data_ov000_020caa38;
+extern WorldObject *data_ov000_020caa38;
 extern s32 data_ov000_020caa3c;
 extern MtxFx43 data_ov000_020caa54;
 extern MtxFx43 data_0208b6e8;

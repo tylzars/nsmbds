@@ -48,7 +48,7 @@ BOOL ReactiveObject::IsAnySlotObjectInSameRect() {
     return FALSE;
 }
 
-UnkStruct_020a0edc::UnkStruct_020a0edc() {
+WorldObject::WorldObject() {
     if (gStartPosition != 0) {
         func_ov000_020a0edc_inline(&mPos, gStartPosition);
         func_ov000_020a0edc_inline(&mPrevPos, gStartPosition);
@@ -90,25 +90,25 @@ UnkStruct_020a0edc::UnkStruct_020a0edc() {
     mGroupMask = 0x80;
 }
 
-UnkStruct_020a0edc::~UnkStruct_020a0edc() {}
+WorldObject::~WorldObject() {}
 
-s32 UnkStruct_020a0edc::TryPassCreateGate() {
+s32 WorldObject::TryPassCreateGate() {
     return Process::TryPassCreateGate() != 0;
 }
 
-void UnkStruct_020a0edc::ProcessCreateResult(s32 b) {
+void WorldObject::ProcessCreateResult(s32 b) {
     EndOnFailedCreateProcess::ProcessCreateResult(b);
 }
 
-s32 UnkStruct_020a0edc::TryPassDeleteGate() {
+s32 WorldObject::TryPassDeleteGate() {
     return Process::TryPassDeleteGate() != 0;
 }
 
-void UnkStruct_020a0edc::ProcessDeleteResult(s32 b) {
+void WorldObject::ProcessDeleteResult(s32 b) {
     Process::ProcessDeleteResult(b);
 }
 
-s32 UnkStruct_020a0edc::TryPassExecuteGate() {
+s32 WorldObject::TryPassExecuteGate() {
     if (this->Process::TryPassExecuteGate() == 0) {
         return 0;
     }
@@ -127,11 +127,11 @@ s32 UnkStruct_020a0edc::TryPassExecuteGate() {
     return 1;
 }
 
-void UnkStruct_020a0edc::ProcessExecuteResult(s32 b) {
+void WorldObject::ProcessExecuteResult(s32 b) {
     Process::ProcessExecuteResult(b);
 }
 
-s32 UnkStruct_020a0edc::TryPassDrawGate() {
+s32 WorldObject::TryPassDrawGate() {
     if (!this->Process::TryPassDrawGate() || (u8) (data_ov000_020ca84c & (u8) ((1 << mGroup) | 0x80)) != 0) {
         return 0;
     }
@@ -141,7 +141,7 @@ s32 UnkStruct_020a0edc::TryPassDrawGate() {
     return 1;
 }
 
-void UnkStruct_020a0edc::ProcessDrawResult(s32 a) {
+void WorldObject::ProcessDrawResult(s32 a) {
     Process::ProcessDrawResult(a);
 }
 
@@ -168,11 +168,11 @@ Process *CreateWithStartValues(u16 kind, u32 param, Vector *position, Rotation *
     return func_02013188(kind, FindNextObjectOfKind(data_0203bd34, 0), param, 2);
 }
 
-void UnkStruct_020a0edc::SetOwnerSlot(s32 ownerSlot) {
+void WorldObject::SetOwnerSlot(s32 ownerSlot) {
     mOwnerSlot = ownerSlot;
 }
 
-Vector UnkStruct_020a0edc::ComputeClampedMovement(Vector *velocityPtr) {
+Vector WorldObject::ComputeClampedMovement(Vector *velocityPtr) {
     Vector movement;
 
     movement.x = velocityPtr->x + mExtraVelocity.x;
@@ -195,16 +195,16 @@ Vector UnkStruct_020a0edc::ComputeClampedMovement(Vector *velocityPtr) {
     return movement;
 }
 
-void UnkStruct_020a0edc::AddPosVector(Vector *step) {
+void WorldObject::AddPosVector(Vector *step) {
     func_ov000_020a0aac_inline(mPos, *step);
 }
 
-void UnkStruct_020a0edc::AdvancePosByVelocity() {
+void WorldObject::AdvancePosByVelocity() {
     Vector movement = ComputeClampedMovement(&mVelocity);
     AddPosVector(&movement);
 }
 
-void UnkStruct_020a0edc::AdvancePosAlongAngle(u32 angle) {
+void WorldObject::AdvancePosAlongAngle(u32 angle) {
     Vector velocity;
     s32 tableIndex = (u16) angle >> 4;
     s32 horizontalMagnitude = mVelocity.x;
@@ -219,7 +219,7 @@ void UnkStruct_020a0edc::AdvancePosAlongAngle(u32 angle) {
     AddPosVector(&movement);
 }
 
-void UnkStruct_020a0edc::RefreshVelocityFromSpeed() {
+void WorldObject::RefreshVelocityFromSpeed() {
     s32 speed = mMoveSpeed;
     s32 verticalFloor = mVerticalTarget;
     s32 verticalSum;
@@ -234,7 +234,7 @@ void UnkStruct_020a0edc::RefreshVelocityFromSpeed() {
     mVelocity.z = depthValue;
 }
 
-void UnkStruct_020a0edc::ApproachTargetVelocityX() {
+void WorldObject::ApproachTargetVelocityX() {
     s32 horizontalVelocity = mVelocity.x;
     s32 targetHorizontal = mTargetVelocity.x;
 
@@ -252,7 +252,7 @@ void UnkStruct_020a0edc::ApproachTargetVelocityX() {
     mVelocity.x = horizontalVelocity;
 }
 
-void UnkStruct_020a0edc::AdvanceVelocityY() {
+void WorldObject::AdvanceVelocityY() {
     s32 verticalVelocity = mVelocity.y + mVerticalAcceleration;
 
     if (verticalVelocity < mTargetVelocity.y) {
@@ -261,7 +261,7 @@ void UnkStruct_020a0edc::AdvanceVelocityY() {
     mVelocity.y = verticalVelocity;
 }
 
-void UnkStruct_020a0edc::ApproachTargetVelocityY() {
+void WorldObject::ApproachTargetVelocityY() {
     s32 target = mVerticalTarget;
     s32 current = mVelocity.y;
 
@@ -282,7 +282,7 @@ void UnkStruct_020a0edc::ApproachTargetVelocityY() {
     }
 }
 
-void UnkStruct_020a0edc::ApproachTargetSpeed() {
+void WorldObject::ApproachTargetSpeed() {
     s32 target = mTargetSpeed;
     s32 current = mMoveSpeed;
 
@@ -303,24 +303,24 @@ void UnkStruct_020a0edc::ApproachTargetSpeed() {
     }
 }
 
-void UnkStruct_020a0edc::ApproachSpeedAndVelocityY() {
+void WorldObject::ApproachSpeedAndVelocityY() {
     ApproachTargetSpeed();
     mVelocity.x = mMoveSpeed;
     ApproachTargetVelocityY();
 }
 
-void UnkStruct_020a0edc::AdvancePosFromSpeed(s32 a) {
+void WorldObject::AdvancePosFromSpeed(s32 a) {
     RefreshVelocityFromSpeed();
     AdvancePosByVelocity();
 }
 
-void UnkStruct_020a0edc::DecayExtraVelocity() {
+void WorldObject::DecayExtraVelocity() {
     ApproachTargetValueByFraction(&mExtraVelocity.x, 0, 0x200, 0x4000, 0x100);
     ApproachTargetValueByFraction(&mExtraVelocity.y, 0, 0x200, 0x4000, 0x100);
     ApproachTargetValueByFraction(&mExtraVelocity.z, 0, 0x200, 0x4000, 0x100);
 }
 
-Vector UnkStruct_020a0edc::ComputeCenterPos() {
+Vector WorldObject::ComputeCenterPos() {
     Vector center;
     s32 positionHorizontal = mPos.x;
     s32 offsetHorizontal = mCenterOffset.x;
@@ -335,7 +335,7 @@ Vector UnkStruct_020a0edc::ComputeCenterPos() {
     return center;
 }
 
-BOOL UnkStruct_020a0edc::func_ov000_020a06dc(Vector *a, u32 b) {
+BOOL WorldObject::func_ov000_020a06dc(Vector *a, u32 b) {
     s32 u = a->x;
     s32 t = gViewTop[b] + gViewHeight[b];
     s32 v = mPos.y + u + 0x18000;

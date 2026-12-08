@@ -25,7 +25,7 @@ void Collider::func_ov000_020a4808() {
     mInList = 0;
 }
 
-void Collider::SetupCollider(UnkStruct_020a0edc *b, const ColliderParams *c, u8 d) {
+void Collider::SetupCollider(WorldObject *b, const ColliderParams *c, u8 d) {
     mOwner = b;
     mUnk_14.mOffsetX = c->mOffsetX;
     mUnk_14.mOffsetY = c->mOffsetY;
@@ -162,7 +162,7 @@ u16 Collider::func_ov000_020a44b0(s32 b) {
 
 u16 Collider::func_ov000_020a445c(Vector *b, const ColliderParams *c, u8 d, s32 e) {
     SetupCollider(data_ov000_020ca8b8, c, d);
-    UnkStruct_020a0edc *f = data_ov000_020ca8b8;
+    WorldObject *f = data_ov000_020ca8b8;
     f->mPos.x = b->x;
     f->mPos.y = b->y;
     f->mPos.z = b->z;
@@ -176,8 +176,8 @@ void InitColliderList(void) {
 }
 
 BOOL func_ov000_020a4344(Collider *a, Collider *b) {
-    UnkStruct_020a0edc *f = a->mOwner;
-    UnkStruct_020a0edc *g = b->mOwner;
+    WorldObject *f = a->mOwner;
+    WorldObject *g = b->mOwner;
     if (f == g) {
         return FALSE;
     }
@@ -229,8 +229,8 @@ BOOL func_ov000_020a4264(Collider *a, Collider *b) {
 }
 
 BOOL func_ov000_020a40a4(Collider *a, Collider *b) {
-    UnkStruct_020a0edc *c = a->mOwner;
-    UnkStruct_020a0edc *d = b->mOwner;
+    WorldObject *c = a->mOwner;
+    WorldObject *d = b->mOwner;
     if (c == d) {
         return 0;
     }
@@ -313,8 +313,8 @@ BOOL func_ov000_020a3fc4(Collider *a, Collider *b) {
 }
 
 BOOL func_ov000_020a3e04(Collider *a, Collider *b) {
-    UnkStruct_020a0edc *c = a->mOwner;
-    UnkStruct_020a0edc *d = b->mOwner;
+    WorldObject *c = a->mOwner;
+    WorldObject *d = b->mOwner;
     if (c == d) {
         return 0;
     }
@@ -390,8 +390,8 @@ SlotPlayer *func_ov000_020a3d68(Collider *a) {
 }
 
 BOOL Collider::func_ov000_020a3cc0(Collider *a) {
-    UnkStruct_020a0edc *b = mOwner;
-    UnkStruct_020a0edc *c = a->mOwner;
+    WorldObject *b = mOwner;
+    WorldObject *c = a->mOwner;
     s32 *i = &mUnk_14.mOffsetX;
     s32 *h = &a->mUnk_14.mOffsetX;
     s32 d = i[0] + b->mPos.x;

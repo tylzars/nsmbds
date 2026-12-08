@@ -10,7 +10,7 @@
 #include "autoload_2/code_0204c568.h"
 #include "autoload_3/data_02085b10.h"
 
-void UnkStruct_0217e228::InitSegments() {
+void WaveSurface::InitSegments() {
     TwoPointLine *v1 = mSegments;
     TwoPointLine *v2 = v1 + 32;
     s32 v3 = 0;
@@ -23,7 +23,7 @@ void UnkStruct_0217e228::InitSegments() {
     } while (v1 < v2);
 }
 
-void UnkStruct_0217e228::SetSegmentEnds() {
+void WaveSurface::SetSegmentEnds() {
     TwoPointLine *v2 = mSegments;
     TwoPointLine *v3 = v2 + 32;
     s32 v4 = 0;
@@ -36,32 +36,32 @@ void UnkStruct_0217e228::SetSegmentEnds() {
     } while (v2 < v3);
 }
 
-void UnkStruct_0217e228::func_ov091_0217de34() {
-    TwoPointLine *v1 = mSegments;
-    TwoPointLine *v2 = v1 + 32;
+void WaveSurface::UpdateSegmentPointsFromOwner() {
+    TwoPointLine *segment = mSegments;
+    TwoPointLine *segmentsEnd = segment + 32;
     do {
-        v1->RefreshPointsFromOwner();
-        v1++;
-    } while (v1 < v2);
+        segment->RefreshPointsFromOwner();
+        segment++;
+    } while (segment < segmentsEnd);
 }
 
-s32 UnkStruct_0217e228::TryInitOnCreate() {
+s32 WaveSurface::TryInitOnCreate() {
     mPendingReactions = 1;
     MIi_CpuClear32(0, mWaveValues, 0x84);
     InitSegments();
     return TRUE;
 }
 
-BOOL UnkStruct_0217e228::AdvanceNormalState() {
+BOOL WaveSurface::AdvanceNormalState() {
     if (RequestEndIfOutOfBounds(0) != 0) {
         return TRUE;
     }
     SetSegmentEnds();
-    func_ov091_0217de34();
+    UpdateSegmentPointsFromOwner();
     return TRUE;
 }
 
-s32 UnkStruct_0217e228::DrawObject() {
+s32 WaveSurface::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     s32 v3 = mPos.z;
@@ -101,4 +101,4 @@ s32 UnkStruct_0217e228::DrawObject() {
     return TRUE;
 }
 
-UnkStruct_0217e228::~UnkStruct_0217e228() {}
+WaveSurface::~WaveSurface() {}

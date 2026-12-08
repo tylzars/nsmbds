@@ -527,7 +527,7 @@
   (UnkStruct_020dbc74::WriteBinMarkerTiles, DropBinScene::WriteBinMarkerTiles and WriteBinTiles).
 - A constant start value kept in a register (`add r0, r5, r0, asr #1`) instead of folded into the sum -> `c += (s16) (x
   >> 1);` with the cast; the loop's other values from `i` (`i * 6144`), not counters
-  (UnkStruct_020d0f3c::DrawSegmentsInRow, UnkStruct_020e0b50::DrawSegmentsInRow).
+  (Chain::DrawSegmentsInRow, UnkStruct_020e0b50::DrawSegmentsInRow).
 - A value summed in each turn of the outer loop in a stack slot after the counter, other stepped values in registers
   below the counter -> products of the counters (`i * k`, `j * 256 - 384`), no stepped variables; their order follows
   the lines (UnkStruct_020c2740::SetupFromPoints, MultiRibbon::SetupFromPoints).
@@ -919,10 +919,10 @@
 - A vector built from values, a later load between its stores and a value made after the first store -> the empty inline
   constructor and three member stores, the second from a local (ObjRotCannon::AdvanceCreateShotThenRotate).
 - The copy of an array element made through the element's own pointer in a register -> the copy constructor
-  `b(mUnk_18[i])`, not a constructor with both members (UnkStruct_020d0f3c::DrawSegments,
+  `b(mUnk_18[i])`, not a constructor with both members (Chain::DrawSegments,
   UnkStruct_020e0b50::DrawSegments).
 - A value set in an inner block that has the first stack slot -> declare it above the loop
-  (UnkStruct_020d0f3c::DrawSegments, UnkStruct_020e0b50::DrawSegments).
+  (Chain::DrawSegments, UnkStruct_020e0b50::DrawSegments).
 - Two values loaded together before the first store, each used once -> set each local twice so that the load stays where
   it is written (`x = a; y = b; x = m + (x << 12); p = x; y = n + (y << 12); q = y;`), the later reads of the same
   members through inlines so that they are loaded again (ShotScene::AdvanceDragThenLaunchOnRelease and

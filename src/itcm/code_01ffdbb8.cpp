@@ -93,8 +93,8 @@ void RecordAllPairContacts(void) {
 BOOL TrySetPairOverlap(Collider *first, Collider *second) {
     ColliderParams *firstBox;
     ColliderParams *secondBox;
-    UnkStruct_020a0edc *secondOwner;
-    UnkStruct_020a0edc *firstOwner;
+    WorldObject *secondOwner;
+    WorldObject *firstOwner;
     s32 firstColumn;
     s32 firstRow;
     s32 secondColumn;
@@ -164,7 +164,7 @@ BOOL TrySetPairOverlapWrapped(Collider *a, Collider *b) {
     s32 d;
     u32 e;
     u32 f;
-    UnkStruct_020a0edc *g;
+    WorldObject *g;
     g = a->mOwner;
     if (g == b->mOwner) {
         return 0;

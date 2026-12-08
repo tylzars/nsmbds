@@ -121,8 +121,8 @@ typedef struct Unk020b4a14 {
 } Unk020b4a14;
 extern Unk020b4a14 data_ov127_020b4a14;
 
-class UnkStruct_020a0edc;
-extern UnkStruct_020a0edc *data_ov000_020ca8b8;
+class WorldObject;
+extern WorldObject *data_ov000_020ca8b8;
 
 typedef struct PathEntry {
     /* 00 */ s32 mLength;

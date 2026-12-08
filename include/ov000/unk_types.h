@@ -20,12 +20,12 @@ typedef struct Unk020cac04 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
 } Unk020cac04;
-class UnkStruct_020a0edc;
-extern UnkStruct_020a0edc *data_ov000_020caa38;
+class WorldObject;
+extern WorldObject *data_ov000_020caa38;
 
 extern PlaneVector data_ov000_020cc164[4];
 
-class UnkStruct_020a0edc;
+class WorldObject;
 class Collider;
 typedef void (*Unk020a4820Fn)(Collider *, Collider *);
 
@@ -55,7 +55,7 @@ public:
     void AddToColliderList();
     void func_ov000_020a4714();
     void func_ov000_020a4758(s16 b, s32 c, s32 d);
-    void SetupCollider(UnkStruct_020a0edc *b, const ColliderParams *c, u8 d);
+    void SetupCollider(WorldObject *b, const ColliderParams *c, u8 d);
     void func_ov000_020a4808();
     static void ResolveSlotObjectContact(Collider *self, Collider *otherCollider);
     BOOL func_ov000_020a3cc0(Collider *a);
@@ -70,7 +70,7 @@ public:
     void ResolveRideHeightPlayerContact(Collider *b);
     BOOL TrySetPairOverlapAtX(Collider *b, s32 c, s32 d);
 
-    /* 04 */ UnkStruct_020a0edc *mOwner;
+    /* 04 */ WorldObject *mOwner;
     /* 08 */ u8 pad_08[4];
     /* 0c */ Collider *mNext;
     /* 10 */ Collider *mPrev;

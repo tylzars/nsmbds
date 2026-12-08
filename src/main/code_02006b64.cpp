@@ -176,7 +176,7 @@ extern u8 gFlagSequenceGateRecord[];
 extern u8 data_ov025_02141bb8[];
 extern u8 data_ov025_02141ba0[];
 extern u8 data_ov025_02141bac[];
-extern u8 data_ov025_02141ce4[];
+extern u8 gGessoChildRecord[];
 extern u8 data_ov068_021792c0[];
 extern u8 data_ov038_02143368[];
 extern u8 data_ov026_0213d878[];
@@ -264,7 +264,7 @@ extern u8 gMirroredLinePairRecord[];
 extern u8 gSunaSurfaceRecord[];
 extern u8 data_ov098_02189718[];
 extern u8 gPuyoLiftRecord[];
-extern u8 data_ov101_02187468[];
+extern u8 gBurner1x3Record[];
 extern u8 gBurner1x6Record[];
 extern u8 data_ov012_02132494[];
 extern u8 gJumpStepRecord[];
@@ -382,7 +382,7 @@ extern u8 data_ov128_020feea8[];
 extern u8 gGridSceneRecord[];
 extern u8 data_ov128_020ff9a0[];
 extern u8 data_ov128_021006fc[];
-extern u8 data_ov128_020ff2bc[];
+extern u8 gChainSceneRecord[];
 extern u8 gRoamerTrapSceneRecord[];
 extern u8 data_ov128_02100c00[];
 extern u8 data_ov128_02100938[];
@@ -566,7 +566,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov025_02141bb8,
                             data_ov025_02141ba0,
                             data_ov025_02141bac,
-                            data_ov025_02141ce4,
+                            gGessoChildRecord,
                             data_ov068_021792c0,
                             data_ov038_02143368,
                             data_ov026_0213d878,
@@ -654,7 +654,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             gSunaSurfaceRecord,
                             data_ov098_02189718,
                             gPuyoLiftRecord,
-                            data_ov101_02187468,
+                            gBurner1x3Record,
                             gBurner1x6Record,
                             data_ov012_02132494,
                             gJumpStepRecord,
@@ -773,7 +773,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             gGridSceneRecord,
                             data_ov128_020ff9a0,
                             data_ov128_021006fc,
-                            data_ov128_020ff2bc,
+                            gChainSceneRecord,
                             gRoamerTrapSceneRecord,
                             data_ov128_02100c00,
                             data_ov128_02100938,

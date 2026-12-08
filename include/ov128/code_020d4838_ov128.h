@@ -244,7 +244,7 @@ public:
     };
 };
 
-UnkStruct_020d0eac *func_ov128_020d49b4(void);
+ChainScene *CreateChainScene(void);
 void DrawNumberPopups(void);
 void UpdateNumberPopups(void);
 void ClearNumberPopups(void);

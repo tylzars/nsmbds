@@ -56,7 +56,7 @@ u16 gMaterialDiffuse;
 u16 gMaterialAmbient;
 u16 gMaterialEmission;
 u16 data_ov000_020caa28;
-UnkStruct_020a0edc *data_ov000_020caa38;
+WorldObject *data_ov000_020caa38;
 s32 data_ov000_020caa3c;
 u16 data_ov000_020caa40[4];
 MtxFx43 data_ov000_020caa54;

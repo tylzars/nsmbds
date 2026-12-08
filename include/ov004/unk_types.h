@@ -39,7 +39,7 @@ public:
     virtual void NotifyEndRequested();
 };
 
-class UnkStruct_020ccb0c : public UnkStruct_020a0edc {
+class UnkStruct_020ccb0c : public WorldObject {
 public:
     UnkStruct_020ccb0c();
     virtual ~UnkStruct_020ccb0c();

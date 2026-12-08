@@ -60,7 +60,7 @@ void WAwa::AdvanceCurrentFuncOrDefault() {
 }
 
 void WAwa::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    UnkStruct_020a0edc *v1 = a->mOwner;
+    WorldObject *v1 = a->mOwner;
     Vector *v10 = &v1->mPos;
     Vector v2 = *v10;
     Vector *v11 = &b->mPos;

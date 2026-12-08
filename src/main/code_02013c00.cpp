@@ -15,7 +15,7 @@ inline Vector::Vector() {}
 const u32 gModelIndices[10] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 8};
 u8 gCharacterShapeIndices[4] = {3, 4, 0, 0};
 
-static inline void func_02013c00_inline(Vector *a, UnkStruct_020a0edc *b) {
+static inline void func_02013c00_inline(Vector *a, WorldObject *b) {
     VEC_Add(a, &b->mVelocity, a);
 }
 
@@ -39,7 +39,7 @@ void ScreenTransition::DrawShapeModel(s32 shapeIndex, s32 *scaleAndLevel, s32 di
     Vector scale;
     s16 h;
     s32 scaleFactor = data_ov000_020caa3c;
-    UnkStruct_020a0edc *p = data_ov000_020caa38;
+    WorldObject *p = data_ov000_020caa38;
     s32 currentSlot;
 
     scale.x = (s32) (((s64) scaleAndLevel[0] * scaleFactor + 0x800) >> 12);

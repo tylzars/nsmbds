@@ -55,7 +55,7 @@ typedef struct Unk0212e3b8 {
 } Unk0212e3b8;
 extern Unk0212e3b8 data_ov011_0212e3b8;
 
-class SceneDriver : public UnkStruct_020a0edc {
+class SceneDriver : public WorldObject {
 public:
     virtual ~SceneDriver() {}
     virtual s32 AdvanceOnExecute();

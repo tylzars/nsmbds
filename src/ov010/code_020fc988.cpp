@@ -15439,7 +15439,7 @@ void SlotPlayer::RefreshContactFlags(BOOL a) {
                 v1->mSurfaceSpeed = v8->x;
             }
             if (v1->mMainLineAttachment.GetLineOrFoundLine() != 0) {
-                UnkStruct_020a0edc *v19 = v1->mMainLineAttachment.GetLineOrFoundLine()->mUnk_04;
+                WorldObject *v19 = v1->mMainLineAttachment.GetLineOrFoundLine()->mUnk_04;
                 if (v19 != 0 && v19->mKindNumber == 0xae) {
                     v1->mSurfaceSpeed = v1->mMainLineAttachment.GetLineOrFoundLine()->mUnk_04->mMoveDelta.x;
                 }

@@ -1,17 +1,17 @@
-_ZN18UnkStruct_0217e228D0Ev kind:function(arm,size=0x88) addr:0x0217db60
-_ZN18UnkStruct_0217e228D1Ev kind:function(arm,size=0x80) addr:0x0217dbe8
-_ZN18UnkStruct_0217e22810DrawObjectEv kind:function(arm,size=0x168) addr:0x0217dc68
-_ZN18UnkStruct_0217e22818AdvanceNormalStateEv kind:function(arm,size=0x34) addr:0x0217ddd0
-_ZN18UnkStruct_0217e22815TryInitOnCreateEv kind:function(arm,size=0x30) addr:0x0217de04
-_ZN18UnkStruct_0217e22819func_ov091_0217de34Ev kind:function(arm,size=0x3c) addr:0x0217de34
-_ZN18UnkStruct_0217e22814SetSegmentEndsEv kind:function(arm,size=0x58) addr:0x0217de70
-_ZN18UnkStruct_0217e22812InitSegmentsEv kind:function(arm,size=0x70) addr:0x0217dec8
+_ZN11WaveSurfaceD0Ev kind:function(arm,size=0x88) addr:0x0217db60
+_ZN11WaveSurfaceD1Ev kind:function(arm,size=0x80) addr:0x0217dbe8
+_ZN11WaveSurface10DrawObjectEv kind:function(arm,size=0x168) addr:0x0217dc68
+_ZN11WaveSurface18AdvanceNormalStateEv kind:function(arm,size=0x34) addr:0x0217ddd0
+_ZN11WaveSurface15TryInitOnCreateEv kind:function(arm,size=0x30) addr:0x0217de04
+_ZN11WaveSurface28UpdateSegmentPointsFromOwnerEv kind:function(arm,size=0x3c) addr:0x0217de34
+_ZN11WaveSurface14SetSegmentEndsEv kind:function(arm,size=0x58) addr:0x0217de70
+_ZN11WaveSurface12InitSegmentsEv kind:function(arm,size=0x70) addr:0x0217dec8
 _ZN18UnkStruct_0217e348D1Ev kind:function(arm,size=0x8c) addr:0x0217df38 weak
 _ZN18UnkStruct_0217e348D0Ev kind:function(arm,size=0x94) addr:0x0217dfc4 weak
 _ZN18UnkStruct_0217e34818AdvanceNormalStateEv kind:function(arm,size=0x28) addr:0x0217e058
 _ZN18UnkStruct_0217e34815TryInitOnCreateEv kind:function(arm,size=0x34) addr:0x0217e080
-_ZN18UnkStruct_0217e22817ComputeWaveValuesEv kind:function(arm,size=0xdc) addr:0x0217e0b4
+_ZN11WaveSurface17ComputeWaveValuesEv kind:function(arm,size=0xdc) addr:0x0217e0b4
 _Z19func_ov091_0217e190v kind:function(arm,size=0x70) addr:0x0217e190
-_ZTV18UnkStruct_0217e228 kind:data(word[69]) addr:0x0217e220
+_ZTV11WaveSurface kind:data(word[69]) addr:0x0217e220
 data_ov091_0217e334 kind:data(any) addr:0x0217e334 ambiguous
 _ZTV18UnkStruct_0217e348 kind:data(word[69]) addr:0x0217e340

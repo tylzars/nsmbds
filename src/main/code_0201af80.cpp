@@ -28,7 +28,7 @@ LineAttachment::LineAttachment() {
 
 LineAttachment::~LineAttachment() {}
 
-void LineAttachment::InitOwner(UnkStruct_020a0edc *a, u8 b) {
+void LineAttachment::InitOwner(WorldObject *a, u8 b) {
     mOwner = (ReactiveObject *) a;
     mPosition = &a->mPos;
     mLayer = b;
@@ -825,8 +825,8 @@ AngleLine::AngleLine() {
     mUnk_50 = 0;
 }
 
-void AngleLine::SetupFromArgs(UnkStruct_020a0edc *owner, s32 offsetHorizontal, s32 offsetVertical, s32 d,
-                              s32 endDistance, s32 startDistance, s16 angle, u8 h, const Vector *scale) {
+void AngleLine::SetupFromArgs(WorldObject *owner, s32 offsetHorizontal, s32 offsetVertical, s32 d, s32 endDistance,
+                              s32 startDistance, s16 angle, u8 h, const Vector *scale) {
     mUnk_04 = owner;
     if (scale == 0) {
         mOffset.mX = offsetHorizontal;
@@ -847,7 +847,7 @@ void AngleLine::SetupFromArgs(UnkStruct_020a0edc *owner, s32 offsetHorizontal, s
     RefreshPointsFromOwner();
 }
 
-void AngleLine::SetupFromRecord(UnkStruct_020a0edc *owner, Unk0201bc50A *record, const Vector *scale) {
+void AngleLine::SetupFromRecord(WorldObject *owner, Unk0201bc50A *record, const Vector *scale) {
     mUnk_04 = owner;
     if (scale == 0) {
         mOffset.mX = record->mOffsetX;
@@ -923,7 +923,7 @@ TwoPointLine::TwoPointLine() {
     mUnk_50 = 2;
 }
 
-void TwoPointLine::SetupFromPoints(UnkStruct_020a0edc *owner, UnkStruct_020030d8 *firstPoint,
+void TwoPointLine::SetupFromPoints(WorldObject *owner, UnkStruct_020030d8 *firstPoint,
                                    UnkStruct_020030d8 *secondPoint) {
     mUnk_04 = owner;
     SortPointsLeftToRight(*firstPoint, *secondPoint);
@@ -931,8 +931,8 @@ void TwoPointLine::SetupFromPoints(UnkStruct_020a0edc *owner, UnkStruct_020030d8
     mUnk_44 = ComputeLength(mUnk_2c);
 }
 
-void TwoPointLine::SetupFromArgs(UnkStruct_020a0edc *owner, s32 firstHorizontal, s32 firstVertical,
-                                 s32 secondHorizontal, s32 secondVertical) {
+void TwoPointLine::SetupFromArgs(WorldObject *owner, s32 firstHorizontal, s32 firstVertical, s32 secondHorizontal,
+                                 s32 secondVertical) {
     mUnk_04 = owner;
     SortCoordinatesLeftToRight(firstHorizontal, firstVertical, secondHorizontal, secondVertical);
     RefreshPointsFromOwner();
@@ -989,7 +989,7 @@ UnkStruct_0201afec::UnkStruct_0201afec() {
     mUnk_50 = 4;
 }
 
-void UnkStruct_0201afec::func_0201b6d4(UnkStruct_020a0edc *a, UnkStruct_020030d8 *b, UnkStruct_020030d8 *c,
+void UnkStruct_0201afec::func_0201b6d4(WorldObject *a, UnkStruct_020030d8 *b, UnkStruct_020030d8 *c,
                                        UnkStruct_020030d8 *d, UnkStruct_020030d8 *e) {
     mUnk_04 = a;
     func_0201b67c(*b, *c);
@@ -1042,8 +1042,7 @@ UnkStruct_0201b074::UnkStruct_0201b074() {
     mUnk_50 = 5;
 }
 
-void UnkStruct_0201b074::func_0201b420(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e, s32 f, s16 g, s32 h, s32 i,
-                                       u8 j) {
+void UnkStruct_0201b074::func_0201b420(WorldObject *a, s32 b, s32 c, s32 d, s32 e, s32 f, s16 g, s32 h, s32 i, u8 j) {
     mUnk_04 = a;
     mUnk_7c = b;
     mUnk_58.mX = c;
@@ -1069,7 +1068,7 @@ void UnkStruct_0201b074::func_0201b420(UnkStruct_020a0edc *a, s32 b, s32 c, s32 
 }
 
 void UnkStruct_0201b074::RefreshPointsFromOwner() {
-    UnkStruct_020a0edc *p;
+    WorldObject *p;
     Vector *r;
     const s16 *t;
     u16 w;

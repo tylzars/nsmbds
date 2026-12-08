@@ -1117,7 +1117,7 @@ Unk020c6d44 data_ov000_020c6e0c[10] = {{1, 0}, {2, 1}, {4, 0}, {2, 1}, {2, 1}, {
 u8 data_ov000_020ca87c;
 u8 data_ov000_020ca898;
 u8 data_ov000_020ca890;
-UnkStruct_020a0edc *data_ov000_020ca8b8;
+WorldObject *data_ov000_020ca8b8;
 u32 data_ov000_020ca8d8[2];
 ChoicePanel data_ov000_020ca9b0;
 u8 data_ov000_020ca89c;

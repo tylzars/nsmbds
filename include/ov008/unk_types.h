@@ -31,7 +31,7 @@ extern ScaleWave gScaleWave;
 extern Vector gInitialPos;
 extern Vector gEndKpjrPos;
 
-class ScriptedCursor : public UnkStruct_020a0edc {
+class ScriptedCursor : public WorldObject {
 public:
     ScriptedCursor() {}
     virtual ~ScriptedCursor();
@@ -189,7 +189,7 @@ public:
     /* 64 */ u8 pad_64[0x4];
 };
 
-class WorldSelectRing : public UnkStruct_020a0edc {
+class WorldSelectRing : public WorldObject {
 public:
     virtual ~WorldSelectRing();
     virtual s32 TryInitOnCreate();

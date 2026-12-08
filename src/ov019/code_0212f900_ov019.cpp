@@ -1098,8 +1098,8 @@ void Chorotank::AdvanceBodyFire(s32 a) {
                         e.x = mPos.x + mShotNodeOffsets[a].x + data_ov000_020c4ec4[(s64) mBodySides[a]] * 0xd000;
                         e.y = mPos.y + mShotNodeOffsets[a].y;
                         e.z = 0;
-                        UnkStruct_020a0edc *o =
-                            (UnkStruct_020a0edc *) TryCreateSmallShotBelowCount(&e, mBodySides[a] << 4 | 0x10000001, 0);
+                        WorldObject *o =
+                            (WorldObject *) TryCreateSmallShotBelowCount(&e, mBodySides[a] << 4 | 0x10000001, 0);
                         o->mVelocity.x = data_ov019_0213707c[mBodySides[a]];
                         StartShakeOnMatchingSlots(4, mContainingRectId);
                         CreateBodyShotEmitters(a);
@@ -1140,7 +1140,7 @@ void Chorotank::AdvanceBodySweepFire(s32 a) {
                     e.x = mPos.x + mShotNodeOffsets[a].x - 0xd000;
                     e.z = 0;
                     e.y = mPos.y + mShotNodeOffsets[a].y;
-                    UnkStruct_020a0edc *o = (UnkStruct_020a0edc *) TryCreateSmallShotBelowCount(&e, 0x20000011, 0);
+                    WorldObject *o = (WorldObject *) TryCreateSmallShotBelowCount(&e, 0x20000011, 0);
                     o->mVelocity.x = -0x2800;
                     mSweepShotTimers[a] = 6;
                     CreateBodyShotEmitters(a);
@@ -1151,7 +1151,7 @@ void Chorotank::AdvanceBodySweepFire(s32 a) {
                     e.x = mPos.x + mShotNodeOffsets[a].x + 0xd000;
                     e.z = 0;
                     e.y = mPos.y + mShotNodeOffsets[a].y;
-                    UnkStruct_020a0edc *o = (UnkStruct_020a0edc *) TryCreateSmallShotBelowCount(&e, 0x20000001, 0);
+                    WorldObject *o = (WorldObject *) TryCreateSmallShotBelowCount(&e, 0x20000001, 0);
                     o->mVelocity.x = 0x2000;
                     mSweepShotTimers[a] = 6;
                     CreateBodyShotEmitters(a);

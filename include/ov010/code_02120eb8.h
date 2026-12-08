@@ -10,7 +10,7 @@ class Process;
 class UnkStruct_021291d0;
 typedef BOOL (UnkStruct_021291d0::*Unk021291d0Fn)(s32);
 
-class UnkStruct_021291d0 : public UnkStruct_020a0edc {
+class UnkStruct_021291d0 : public WorldObject {
 public:
     UnkStruct_021291d0();
     virtual s32 TryInitOnCreate();

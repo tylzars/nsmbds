@@ -9,7 +9,7 @@ struct Unk0201fb30 {
     /* 04 */ u32 mUnk_04;
 };
 
-class UnkStruct_0201ff20 : public UnkStruct_020a0edc {
+class UnkStruct_0201ff20 : public WorldObject {
 public:
     UnkStruct_0201ff20();
     virtual ~UnkStruct_0201ff20() {}

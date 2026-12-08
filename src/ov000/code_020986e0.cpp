@@ -1554,7 +1554,7 @@ void ReactiveObject::ProcessExecuteResult(s32 a) {
 }
 
 s32 ReactiveObject::TryPassDrawGate() {
-    if (this->UnkStruct_020a0edc::TryPassDrawGate() == 0) {
+    if (this->WorldObject::TryPassDrawGate() == 0) {
         return FALSE;
     }
     return IsOutsideView() == 0;

@@ -31,7 +31,7 @@ ColliderObject::~ColliderObject() {
 
 s32 ColliderObject::TryPassExecuteGate() {
     mUnk_2c0 = 0;
-    if (UnkStruct_020a0edc::TryPassExecuteGate() == 0) {
+    if (WorldObject::TryPassExecuteGate() == 0) {
         return 0;
     }
     if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingIn() == 0) {
@@ -51,5 +51,5 @@ void ColliderObject::ProcessExecuteResult(s32 b) {
             mMainLineAttachment.TryAttachToFoundLine();
         }
     }
-    UnkStruct_020a0edc::ProcessExecuteResult(b);
+    WorldObject::ProcessExecuteResult(b);
 }

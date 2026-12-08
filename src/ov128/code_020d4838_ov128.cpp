@@ -12,13 +12,13 @@
 #include "code_0206320c.h"
 #include "code_02067258.h"
 
-UnkStruct_020d0f3c::UnkStruct_020d0f3c() {}
+Chain::Chain() {}
 
-UnkStruct_020d0eac *func_ov128_020d49b4(void) {
-    return new UnkStruct_020d0eac();
+ChainScene *CreateChainScene(void) {
+    return new ChainScene();
 }
 
-void UnkStruct_020d0eac::LoadMainAndSubBg3() {
+void ChainScene::LoadMainAndSubBg3() {
     void *v1 = LoadFileToHeapAndStoreCache(0xd000);
     void *v2 = LoadFileToHeapAndStoreCache(0xd002);
     void *v3 = LoadFileToHeapAndStoreCache(0xd001);

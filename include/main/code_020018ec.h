@@ -43,7 +43,7 @@ public:
 
 typedef Vector UnkStruct_02003080;
 
-struct UnkStruct_020a0edc;
+struct WorldObject;
 class LineAttachment;
 
 class UnkStruct_0201c0f4 {
@@ -57,7 +57,7 @@ public:
     void AddToList();
     void func_0201c0d8();
 
-    /* 0x04 */ UnkStruct_020a0edc *mUnk_04;
+    /* 0x04 */ WorldObject *mUnk_04;
     /* 0x08 */ UnkStruct_0201c0f4 *mPrev;
     /* 0x0c */ UnkStruct_0201c0f4 *mNext;
     /* 0x10 */ LineAttachment *mUnk_10;
@@ -98,8 +98,8 @@ public:
     void SetStartDistanceAndLength(s32 a);
     void SetEndDistanceAndLength(s32 a);
     void SetScaledSideOffset(s32 a, s32 b);
-    void SetupFromRecord(UnkStruct_020a0edc *a, Unk0201bc50A *b, const Vector *c);
-    void SetupFromArgs(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e, s32 f, s16 g, u8 h, const Vector *i);
+    void SetupFromRecord(WorldObject *a, Unk0201bc50A *b, const Vector *c);
+    void SetupFromArgs(WorldObject *a, s32 b, s32 c, s32 d, s32 e, s32 f, s16 g, u8 h, const Vector *i);
 
     /* 0x58 */ UnkStruct_020030d8 mOffset;
     /* 0x64 */ s32 mSideOffset;
@@ -115,8 +115,8 @@ public:
     virtual ~TwoPointLine();
     void SortCoordinatesLeftToRight(s32 a, s32 b, s32 c, s32 d);
     void SortPointsLeftToRight(PlaneVector a, PlaneVector b);
-    void SetupFromArgs(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e);
-    void SetupFromPoints(UnkStruct_020a0edc *a, UnkStruct_020030d8 *b, UnkStruct_020030d8 *c);
+    void SetupFromArgs(WorldObject *a, s32 b, s32 c, s32 d, s32 e);
+    void SetupFromPoints(WorldObject *a, UnkStruct_020030d8 *b, UnkStruct_020030d8 *c);
 
     /* 0x58 */ UnkStruct_020030d8 mLeftOffset;
     /* 0x64 */ UnkStruct_020030d8 mRightOffset;
@@ -129,7 +129,7 @@ public:
     virtual void RefreshPointsFromOwner();
     virtual void func_v4();
     void func_0201b67c(PlaneVector a, PlaneVector b);
-    void func_0201b6d4(UnkStruct_020a0edc *a, UnkStruct_020030d8 *b, UnkStruct_020030d8 *c, UnkStruct_020030d8 *d,
+    void func_0201b6d4(WorldObject *a, UnkStruct_020030d8 *b, UnkStruct_020030d8 *c, UnkStruct_020030d8 *d,
                        UnkStruct_020030d8 *e);
 
     /* 0x58 */ UnkStruct_020030d8 mUnk_58;
@@ -148,7 +148,7 @@ public:
     virtual void CarryRidersAlongLine();
     virtual void func_v4();
 
-    void func_0201b420(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e, s32 f, s16 g, s32 h, s32 i, u8 j);
+    void func_0201b420(WorldObject *a, s32 b, s32 c, s32 d, s32 e, s32 f, s16 g, s32 h, s32 i, u8 j);
 
     /* 0x58 */ UnkStruct_020030d8 mUnk_58;
     /* 0x64 */ UnkStruct_020030d8 mUnk_64;

@@ -13,7 +13,7 @@ class TileFollowerPlatform;
 typedef BOOL (SFlag::*Unk02131d04Fn)(s32);
 typedef BOOL (TileFollowerPlatform::*Unk02132378Fn)(s32);
 
-class SFlag : public UnkStruct_020a0edc {
+class SFlag : public WorldObject {
 public:
     SFlag();
     virtual s32 TryInitOnCreate();

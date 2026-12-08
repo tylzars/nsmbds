@@ -1,17 +1,17 @@
-_ZN18UnkStruct_02185cd819func_ov101_02185600Ei kind:function(arm,size=0x50) addr:0x02185600
-_ZN18UnkStruct_02185cd827AdvanceCurrentFuncOrDefaultEi kind:function(arm,size=0x68) addr:0x02185650
-_ZN18UnkStruct_02185cd814SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xf4) addr:0x021856b8
-_ZN18UnkStruct_02185cd818AdvanceNormalStateEv kind:function(arm,size=0x34) addr:0x021857ac
-_ZN18UnkStruct_02185cd810DrawObjectEv kind:function(arm,size=0x1c4) addr:0x021857e0
-_ZN18UnkStruct_02185cd815TryInitOnCreateEv kind:function(arm,size=0x120) addr:0x021859a4
-_ZN18UnkStruct_02185cd830TryCreateModelsOrLocateTextureEv kind:function(arm,size=0xb4) addr:0x02185ac4
-_ZN18UnkStruct_02185cd8D0Ev kind:function(arm,size=0xb4) addr:0x02185b78
-_ZN18UnkStruct_02185cd8D1Ev kind:function(arm,size=0xac) addr:0x02185c2c
-_ZN18UnkStruct_02185cd8C1Ev kind:function(arm,size=0xb4) addr:0x02185cd8
+_ZN9Burner1x324AdvanceAnimationAndSoundEi kind:function(arm,size=0x50) addr:0x02185600
+_ZN9Burner1x327AdvanceCurrentFuncOrDefaultEi kind:function(arm,size=0x68) addr:0x02185650
+_ZN9Burner1x314SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xf4) addr:0x021856b8
+_ZN9Burner1x318AdvanceNormalStateEv kind:function(arm,size=0x34) addr:0x021857ac
+_ZN9Burner1x310DrawObjectEv kind:function(arm,size=0x1c4) addr:0x021857e0
+_ZN9Burner1x315TryInitOnCreateEv kind:function(arm,size=0x120) addr:0x021859a4
+_ZN9Burner1x330TryCreateModelsOrLocateTextureEv kind:function(arm,size=0xb4) addr:0x02185ac4
+_ZN9Burner1x3D0Ev kind:function(arm,size=0xb4) addr:0x02185b78
+_ZN9Burner1x3D1Ev kind:function(arm,size=0xac) addr:0x02185c2c
+_ZN9Burner1x3C1Ev kind:function(arm,size=0xb4) addr:0x02185cd8
 _Z19func_ov101_02185d8cj kind:function(arm,size=0x10) addr:0x02185d8c
 _Z19func_ov101_02185d9cP8ColliderS0_ kind:function(arm,size=0x50) addr:0x02185d9c
-_Z19func_ov101_02185decv kind:function(arm,size=0x44) addr:0x02185dec
-_Z19func_ov101_02185e30v kind:function(arm,size=0x2c) addr:0x02185e30
+_Z18LoadBurner1x3Filesv kind:function(arm,size=0x44) addr:0x02185dec
+_Z15CreateBurner1x3v kind:function(arm,size=0x2c) addr:0x02185e30
 _ZN9Burner1x618UpdateColliderDownEv kind:function(arm,size=0x7c) addr:0x02185e5c
 _ZN9Burner1x616UpdateColliderUpEv kind:function(arm,size=0x7c) addr:0x02185ed8
 _ZN9Burner1x618UpdateColliderLeftEv kind:function(arm,size=0x7c) addr:0x02185f54
@@ -44,11 +44,11 @@ _ZN7ITekkyuD1Ev kind:function(arm,size=0x88) addr:0x021870f8
 _ZN7ITekkyuC1Ev kind:function(arm,size=0x9c) addr:0x02187180
 _Z16LoadITekkyuFilesv kind:function(arm,size=0x34) addr:0x0218721c
 _Z19func_ov101_02187250v kind:function(arm,size=0x2c) addr:0x02187250
-data_ov101_0218727c kind:data(any) addr:0x0218727c
-data_ov101_02187284 kind:data(any) addr:0x02187284
-data_ov101_0218728c kind:data(any) addr:0x0218728c
-data_ov101_021872a8 kind:data(any) addr:0x021872a8
-data_ov101_021872d8 kind:data(word[28]) addr:0x021872d8
+gBurner1x3AngleZByDirection kind:data(any) addr:0x0218727c
+gBurner1x3FireCannonAngleZ kind:data(any) addr:0x02187284
+gBurner1x3BoundsRecord kind:data(any) addr:0x0218728c
+gBurner1x3OffsetByDirection kind:data(any) addr:0x021872a8
+gBurner1x3ColliderParams kind:data(word[28]) addr:0x021872d8
 gBurner1x6AngleZByDirection kind:data(any) addr:0x02187348
 gFireCannonAngleZByDirection kind:data(any) addr:0x02187350
 gBurner1x6EmitterDirections kind:data(any) addr:0x02187358
@@ -60,7 +60,7 @@ data_ov101_02187430 kind:data(any) addr:0x02187430
 data_ov101_02187438 kind:data(any) addr:0x02187438
 data_ov101_02187440 kind:data(any) addr:0x02187440
 @2240 kind:data(any) addr:0x02187460 local
-data_ov101_02187468 kind:data(any) addr:0x02187468 ambiguous
+gBurner1x3Record kind:data(any) addr:0x02187468 ambiguous
 @3214 kind:data(any) addr:0x02187588 local
 @3166 kind:data(any) addr:0x02187590 local
 @3089 kind:data(any) addr:0x02187598 local
@@ -69,6 +69,6 @@ data_ov101_02187468 kind:data(any) addr:0x02187468 ambiguous
 gBurner1x6Record kind:data(any) addr:0x021875b0 ambiguous
 @2950 kind:data(any) addr:0x021876d0 local
 data_ov101_021876d8 kind:data(any) addr:0x021876d8 ambiguous
-_ZTV18UnkStruct_02185cd8 kind:data(word[69]) addr:0x02187474
+_ZTV9Burner1x3 kind:data(word[69]) addr:0x02187474
 _ZTV9Burner1x6 kind:data(word[69]) addr:0x021875bc
 _ZTV7ITekkyu kind:data(word[69]) addr:0x021876e4

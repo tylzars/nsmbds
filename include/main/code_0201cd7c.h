@@ -9,13 +9,13 @@ class LineAttachment;
 
 class ReactiveObject;
 
-class UnkStruct_020a0edc;
+class WorldObject;
 
 struct Unk0201c1e4B;
 
 struct Unk0201cd7c {
     /* 00 */ u8 pad_00[4];
-    /* 04 */ UnkStruct_020a0edc *mUnk_04;
+    /* 04 */ WorldObject *mUnk_04;
     /* 08 */ Unk0201cd7c *mUnk_08;
     /* 0c */ u8 pad_0c[4];
     /* 10 */ LineAttachment *mUnk_10;
@@ -49,7 +49,7 @@ class LineAttachment {
 public:
     LineAttachment();
     virtual ~LineAttachment();
-    void InitOwner(UnkStruct_020a0edc *a, u8 b);
+    void InitOwner(WorldObject *a, u8 b);
     void SetupPosition(Vector *a, u8 b);
     void SetLine(Unk0201cd7c *a);
     Unk0201cd7c *GetLineOrFoundLine();

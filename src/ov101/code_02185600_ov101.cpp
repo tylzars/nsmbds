@@ -14,21 +14,21 @@
 
 inline Vector::Vector() {}
 
-const s16 data_ov101_02187284[4] = {0, 0, 0x4000, 0x4000};
-const s16 data_ov101_0218727c[4] = {0, -0x8000, 0x4000, -0x4000};
-const BoundsRecord data_ov101_0218728c = {-0x8000, 0x8000, 0x8000, -0x8000, 0, 0, 0};
-const Unk021872a8 data_ov101_021872a8[4] = {{0x8000, 0, 0}, {-0x8000, 0, 0}, {0, 0x8000, 0}, {0, -0x8000, 0}};
-const ColliderParams data_ov101_021872d8[4] = {{0x1c000, 0, 0x14000, 0x5000, 4, 0, 1, 0, 0, func_ov101_02185d9c},
-                                               {-0x1c000, 0, 0x14000, 0x5000, 4, 0, 1, 0, 0, func_ov101_02185d9c},
-                                               {0, 0x1c000, 0x5000, 0x14000, 4, 0, 1, 0, 0, func_ov101_02185d9c},
-                                               {0, -0x20000, 0x5000, 0x18000, 4, 0, 1, 0, 0, func_ov101_02185d9c}};
-ProcessKindRecord data_ov101_02187468 = {{func_ov101_02185e30, 0xea, 0xc5}, func_ov101_02185dec};
+const s16 gBurner1x3FireCannonAngleZ[4] = {0, 0, 0x4000, 0x4000};
+const s16 gBurner1x3AngleZByDirection[4] = {0, -0x8000, 0x4000, -0x4000};
+const BoundsRecord gBurner1x3BoundsRecord = {-0x8000, 0x8000, 0x8000, -0x8000, 0, 0, 0};
+const Unk021872a8 gBurner1x3OffsetByDirection[4] = {{0x8000, 0, 0}, {-0x8000, 0, 0}, {0, 0x8000, 0}, {0, -0x8000, 0}};
+const ColliderParams gBurner1x3ColliderParams[4] = {{0x1c000, 0, 0x14000, 0x5000, 4, 0, 1, 0, 0, func_ov101_02185d9c},
+                                                    {-0x1c000, 0, 0x14000, 0x5000, 4, 0, 1, 0, 0, func_ov101_02185d9c},
+                                                    {0, 0x1c000, 0x5000, 0x14000, 4, 0, 1, 0, 0, func_ov101_02185d9c},
+                                                    {0, -0x20000, 0x5000, 0x18000, 4, 0, 1, 0, 0, func_ov101_02185d9c}};
+ProcessKindRecord gBurner1x3Record = {{CreateBurner1x3, 0xea, 0xc5}, LoadBurner1x3Files};
 
-Process *func_ov101_02185e30(void) {
-    return new UnkStruct_02185cd8;
+Process *CreateBurner1x3(void) {
+    return new Burner1x3;
 }
 
-BOOL func_ov101_02185dec(void) {
+BOOL LoadBurner1x3Files(void) {
     func_02009c64(0x4e2, 0);
     func_02009c64(0x502, 0);
     func_02009c64(0x4e4, 0);
@@ -48,27 +48,28 @@ s8 func_ov101_02185d8c(u32 a) {
     return a & 3;
 }
 
-UnkStruct_02185cd8::UnkStruct_02185cd8() {
+Burner1x3::Burner1x3() {
     Unk02185cd8Fn v1 = 0;
     mCurrentFunc = v1;
     mPrevFunc = v1;
-    mUnk_5e9 = func_ov101_02185d8c(mUnk_08);
+    mDirection = func_ov101_02185d8c(mUnk_08);
 }
 
-UnkStruct_02185cd8::~UnkStruct_02185cd8() {}
+Burner1x3::~Burner1x3() {}
 
-s32 UnkStruct_02185cd8::TryCreateModelsOrLocateTexture() {
-    if (mUnk_3f4.InitModelRenderObject(FindSlotFileData(0x4e2), 0, 0) == 0) {
+s32 Burner1x3::TryCreateModelsOrLocateTexture() {
+    if (mBurner1x3RightNsbmd.InitModelRenderObject(FindSlotFileData(0x4e2), 0, 0) == 0) {
         return FALSE;
     }
-    if (mUnk_514.InitAnimationObjectAndCounter(&mUnk_3f4.mRenderObject, FindSlotFileData(0x4e4), 0, 0) == 0) {
+    if (mBurnerAllNsbta.InitAnimationObjectAndCounter(&mBurner1x3RightNsbmd.mRenderObject, FindSlotFileData(0x4e4), 0,
+                                                      0) == 0) {
         return FALSE;
     }
-    return mUnk_484.InitModelRenderObject(FindSlotFileData(0x502), 0, 0) != 0;
+    return mFireCannonNsbmd.InitModelRenderObject(FindSlotFileData(0x502), 0, 0) != 0;
 }
 
-s32 UnkStruct_02185cd8::TryInitOnCreate() {
-    s8 v1 = mUnk_5e9;
+s32 Burner1x3::TryInitOnCreate() {
+    s8 direction = mDirection;
     if (TryCreateFittedHeap(0x60, data_0208b720) == 0) {
         return FALSE;
     }
@@ -84,51 +85,51 @@ s32 UnkStruct_02185cd8::TryInitOnCreate() {
     mPos.z = 0x100000;
     mRotation.mAngleX = 0;
     mRotation.mAngleY = 0;
-    mRotation.mAngleZ = data_ov101_0218727c[v1];
-    mUnk_540.x = 0x1000;
-    mUnk_540.y = 0x1000;
-    mUnk_540.z = 0x1000;
-    mUnk_550.mAngleX = 0;
-    mUnk_550.mAngleY = 0;
-    mUnk_550.mAngleZ = data_ov101_02187284[v1];
-    mCollider.SetupCollider(this, &data_ov101_021872d8[v1], 0);
+    mRotation.mAngleZ = gBurner1x3AngleZByDirection[direction];
+    mFireCannonScale.x = 0x1000;
+    mFireCannonScale.y = 0x1000;
+    mFireCannonScale.z = 0x1000;
+    mFireCannonRotation.mAngleX = 0;
+    mFireCannonRotation.mAngleY = 0;
+    mFireCannonRotation.mAngleZ = gBurner1x3FireCannonAngleZ[direction];
+    mCollider.SetupCollider(this, &gBurner1x3ColliderParams[direction], 0);
     mCollider.AddToColliderList();
-    mUnk_55c.InitFromRecord(this, (BoundsRecord *) &data_ov101_0218728c, 0, 0, 0);
-    mUnk_55c.AddToList();
+    mBounds.InitFromRecord(this, (BoundsRecord *) &gBurner1x3BoundsRecord, 0, 0, 0);
+    mBounds.AddToList();
     return TRUE;
 }
 
-s32 UnkStruct_02185cd8::DrawObject() {
-    const Unk021872a8 *v3 = &data_ov101_021872a8[mUnk_5e9];
-    Vector v1(mPos.x + v3->mUnk_00, mPos.y + v3->mUnk_04, mPos.z + v3->mUnk_08);
-    Rotation v2 = mRotation;
-    func_ov000_020a04c0(&v1, &v2, 0);
-    func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    func_0204485c(&data_0208b6e8, v2.mAngleZ);
-    mUnk_3f4.mDrawMatrix = data_0208b6e8;
-    mUnk_3f4.DrawWithScale(&mScale);
-    v1.x = mPos.x;
-    v1.y = mPos.y;
-    v1.z = mPos.z;
-    v2.mAngleX = mUnk_550.mAngleX;
-    v2.mAngleY = mUnk_550.mAngleY;
-    v2.mAngleZ = mUnk_550.mAngleZ;
-    func_ov000_020a04c0(&v1, &v2, 0);
-    func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    func_0204485c(&data_0208b6e8, v2.mAngleZ);
-    mUnk_484.mDrawMatrix = data_0208b6e8;
-    mUnk_484.DrawWithScale(&mUnk_540);
+s32 Burner1x3::DrawObject() {
+    const Unk021872a8 *offsetRow = &gBurner1x3OffsetByDirection[mDirection];
+    Vector drawPos(mPos.x + offsetRow->mOffsetX, mPos.y + offsetRow->mOffsetY, mPos.z + offsetRow->mOffsetZ);
+    Rotation drawRotation = mRotation;
+    func_ov000_020a04c0(&drawPos, &drawRotation, 0);
+    func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
+    func_0204485c(&data_0208b6e8, drawRotation.mAngleZ);
+    mBurner1x3RightNsbmd.mDrawMatrix = data_0208b6e8;
+    mBurner1x3RightNsbmd.DrawWithScale(&mScale);
+    drawPos.x = mPos.x;
+    drawPos.y = mPos.y;
+    drawPos.z = mPos.z;
+    drawRotation.mAngleX = mFireCannonRotation.mAngleX;
+    drawRotation.mAngleY = mFireCannonRotation.mAngleY;
+    drawRotation.mAngleZ = mFireCannonRotation.mAngleZ;
+    func_ov000_020a04c0(&drawPos, &drawRotation, 0);
+    func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
+    func_0204485c(&data_0208b6e8, drawRotation.mAngleZ);
+    mFireCannonNsbmd.mDrawMatrix = data_0208b6e8;
+    mFireCannonNsbmd.DrawWithScale(&mFireCannonScale);
     return TRUE;
 }
 
-BOOL UnkStruct_02185cd8::AdvanceNormalState() {
+BOOL Burner1x3::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault(0);
     RequestEndIfOutOfBounds(0);
-    mUnk_55c.RefreshBounds();
+    mBounds.RefreshBounds();
     return TRUE;
 }
 
-BOOL UnkStruct_02185cd8::SetCurrentFunc(Unk02185cd8Fn newFunc, s32 b) {
+BOOL Burner1x3::SetCurrentFunc(Unk02185cd8Fn newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -142,19 +143,19 @@ BOOL UnkStruct_02185cd8::SetCurrentFunc(Unk02185cd8Fn newFunc, s32 b) {
     return TRUE;
 }
 
-void UnkStruct_02185cd8::AdvanceCurrentFuncOrDefault(s32 a) {
+void Burner1x3::AdvanceCurrentFuncOrDefault(s32 a) {
     if (mCurrentFunc == 0) {
-        SetCurrentFunc(&UnkStruct_02185cd8::func_ov101_02185600, 0);
+        SetCurrentFunc(&Burner1x3::AdvanceAnimationAndSound, 0);
     }
     (this->*mCurrentFunc)(a);
 }
 
-BOOL UnkStruct_02185cd8::func_ov101_02185600(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
-        mUnk_514.AdvanceAnimationFrame();
+BOOL Burner1x3::AdvanceAnimationAndSound(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+    } else if (step != -1) {
+        mBurnerAllNsbta.AdvanceAnimationFrame();
         StartSoundIdUnlessRunning(0x87, &mPos);
     }
     return TRUE;

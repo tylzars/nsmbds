@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_020a0edc;
+class WorldObject;
 class TileContact;
 
 class TileMapView;
@@ -35,7 +35,7 @@ extern u16 data_ov000_020c7168[50];
 struct Unk020a70a0 {
     void func_ov000_020a70a0(u32 a, u8 b, s8 c, u8 d);
     /* 00 */ u8 pad_00[4];
-    /* 04 */ UnkStruct_020a0edc *mUnk_04;
+    /* 04 */ WorldObject *mUnk_04;
     /* 08 */ u8 pad_08[0xc];
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
