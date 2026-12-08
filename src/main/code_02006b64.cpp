@@ -354,7 +354,7 @@ extern u8 data_ov008_020e98cc[];
 extern u8 data_ov008_020e9990[];
 extern u8 data_ov008_020e8bec[];
 extern u8 data_ov009_020daadc[];
-extern u8 data_ov008_020e9bf0[];
+extern u8 gFixedOrthographicCameraRecord[];
 extern u8 gSceneDriverRecord[];
 extern u8 data_ov001_020ceb24[];
 extern u8 data_ov130_021388c4[];
@@ -744,7 +744,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov008_020e9990,
                             data_ov008_020e8bec,
                             data_ov009_020daadc,
-                            data_ov008_020e9bf0,
+                            gFixedOrthographicCameraRecord,
                             gSceneDriverRecord,
                             data_ov001_020ceb24,
                             &data_0203d320,

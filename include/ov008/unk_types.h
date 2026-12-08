@@ -145,7 +145,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    Vector func_ov008_020de288(s32 a, s32 b, s32 c);
+    Vector VectorWrapper(s32 a, s32 b, s32 c);
     void SetOrthoProjection(s32 a, s32 b, s32 c, s32 d);
     void AdvanceState();
     void SetState(s32 a);
@@ -159,8 +159,8 @@ public:
     /* 128 */ u8 pad_128[0x10];
 };
 
-extern void (FixedOrthographicCamera::*data_ov008_020ee888[])();
-extern void (FixedOrthographicCamera::*data_ov008_020ee890[])();
+extern void (FixedOrthographicCamera::*gFixedOrthographicCameraStateFuncs[])();
+extern void (FixedOrthographicCamera::*gFixedOrthographicCameraEnterFuncs[])();
 
 class SaveSlotScene : public UnkStruct_020137b8 {
 public:

@@ -18,12 +18,12 @@ static inline Vec3 *func_ov008_020de424_inline(Vector *p) {
     return p;
 }
 
-const s32 data_ov008_020e40a0[7] = {0x15b, 0x15e, 0x16a, 0x163, 0x167, 0x177, 0x178};
-const s32 data_ov008_020e4114[26] = {0x34,  0x35,  0x39,  0x6e,  0x6f,  0x70,  0xf5,  0xfa,  0x128,
+const s32 gGlyphThirdSoundIds[7] = {0x15b, 0x15e, 0x16a, 0x163, 0x167, 0x177, 0x178};
+const s32 gGlyphFirstSoundIds[26] = {0x34,  0x35,  0x39,  0x6e,  0x6f,  0x70,  0xf5,  0xfa,  0x128,
                                      0x103, 0x123, 0x10b, 0x166, 0x14f, 0x149, 0x152, 0x153, 0x168,
                                      0x16c, 0x171, 0x172, 0x17b, 0x17c, 0x1a9, 0x1ab, 0x1ad};
-const s32 data_ov008_020e40bc[22] = {0x36,  0x37,  0x3b,  0x3c,  0x3d,  0x77,  0xf6,  0xfc,  0xff,  0x10a, 0x101,
-                                     0x102, 0x104, 0x109, 0x10d, 0x10e, 0x10f, 0x110, 0x170, 0x174, 0x13a, 0x13e};
+const s32 gGlyphSecondSoundIds[22] = {0x36,  0x37,  0x3b,  0x3c,  0x3d,  0x77,  0xf6,  0xfc,  0xff,  0x10a, 0x101,
+                                      0x102, 0x104, 0x109, 0x10d, 0x10e, 0x10f, 0x110, 0x170, 0x174, 0x13a, 0x13e};
 
 inline Vector::Vector() {}
 
@@ -33,12 +33,12 @@ inline UnkStruct_020e5940::~UnkStruct_020e5940() {}
 
 inline FixedOrthographicCamera::~FixedOrthographicCamera() {}
 
-void func_ov008_020df0d8(void) {
-    s32 v1 = data_ov008_020ee8b0;
-    if (v1 < 2) {
+void DrawGlyphsIfStateInRange(void) {
+    s32 state = data_ov008_020ee8b0;
+    if (state < 2) {
         return;
     }
-    if (v1 > 5) {
+    if (state > 5) {
         return;
     }
     DrawGlyphs();
@@ -48,316 +48,320 @@ BOOL func_ov008_020df0bc(void) {
     return data_ov008_020ee898 != 0;
 }
 
-void func_ov008_020df0a8(void) {
+void SetSubBlendFadeRequested(void) {
     data_ov008_020ee89c = 1;
 }
 
-void func_ov008_020defc4(void) {
-    u8 v1 = data_0208b4c4;
-    BOOL v2 = FALSE;
-    if (data_0208b4c8[v1].mDown != 0) {
-        v2 = data_0208b4c8[v1].mUnk_01 != 0;
+void AdvanceTouchRipples(void) {
+    u8 touchIndex = data_0208b4c4;
+    BOOL isDownWithSecondByteSet = FALSE;
+    if (data_0208b4c8[touchIndex].mDown != 0) {
+        isDownWithSecondByteSet = data_0208b4c8[touchIndex].mUnk_01 != 0;
     }
-    if (v2) {
-        s32 v3 = func_ov008_020dec40();
-        u8 v4 = data_0208b4c4;
-        u8 v5 = data_0208b4c8[v4].mX;
-        u8 v6 = data_0208b4c8[v4].mY;
-        if (v3 != -1) {
-            data_ov008_020eeaa4[v3].func_ov008_020dea18(v5, v6);
+    if (isDownWithSecondByteSet) {
+        s32 rippleIndex = GetInactiveRippleIndex();
+        u8 touchIndexNow = data_0208b4c4;
+        u8 pointX = data_0208b4c8[touchIndexNow].mX;
+        u8 pointY = data_0208b4c8[touchIndexNow].mY;
+        if (rippleIndex != -1) {
+            gTouchRipples[rippleIndex].StartAtPoint(pointX, pointY);
         } else {
-            func_ov008_020de72c(v5, v6, 0x148);
+            StartSoundAtPoint(pointX, pointY, 0x148);
         }
     }
-    func_ov008_020def14();
+    AdvanceRippleRadii();
     for (s32 i = 0; i < 6; i++) {
-        if (data_ov008_020ee8dc[i].mUnk_04 != 0) {
-            func_ov008_020ded60(i);
+        if (gGlyphLines[i].mUnk_04 != 0) {
+            AdvanceLineGlyphRipples(i);
         }
     }
-    func_ov008_020def90();
+    AdvanceRippleBlinkTimers();
 }
 
-void func_ov008_020def90(void) {
+void AdvanceRippleBlinkTimers(void) {
     for (s32 i = 0; i < 4; i++) {
-        data_ov008_020eeaa4[i].func_ov008_020deafc();
+        gTouchRipples[i].AdvanceBlinkTimer();
     }
 }
 
-s32 func_ov008_020def48(s32 a) {
-    s32 v1 = 0;
+BOOL IsGlyphBlinkOnInAnyRipple(s32 glyphIndex) {
+    s32 isBlinkOn = 0;
     for (s32 i = 0; i < 4; i++) {
-        v1 = v1 | data_ov008_020eeaa4[i].func_ov008_020deab4(a);
+        isBlinkOn = isBlinkOn | gTouchRipples[i].IsGlyphBlinkOn(glyphIndex);
     }
-    return v1;
+    return isBlinkOn;
 }
 
-void func_ov008_020def14(void) {
+void AdvanceRippleRadii(void) {
     for (s32 i = 0; i < 4; i++) {
-        data_ov008_020eeaa4[i].func_ov008_020deb2c();
+        gTouchRipples[i].AdvanceRadius();
     }
 }
 
-void func_ov008_020ded60(s32 a) {
-    s32 v1 = data_ov008_020ee8dc[(u32) a].mUnk_00;
-    if (v1 > data_ov008_020ee8dc[a].mUnk_01) {
+void AdvanceLineGlyphRipples(s32 lineIndex) {
+    s32 glyphIndex = gGlyphLines[(u32) lineIndex].mFirstGlyphIndex;
+    if (glyphIndex > gGlyphLines[lineIndex].mLastGlyphIndex) {
         return;
     }
-    u8 *q = data_ov008_020ee924 + v1;
-    Unk020ee8dc *p = &data_ov008_020ee8dc[a];
+    u8 *reachTimer = gGlyphReachTimers + glyphIndex;
+    GlyphLine *line = &gGlyphLines[lineIndex];
     do {
-        func_ov008_020decbc(v1);
-        data_ov008_020efc64[v1] = 0;
-        data_ov008_020efe64[v1] = 0;
+        ApplyRipplesToGlyph(glyphIndex);
+        gGlyphRippleOffsetX[glyphIndex] = 0;
+        gGlyphRippleOffsetY[glyphIndex] = 0;
         s32 i;
-        s32 *p1 = data_ov008_020f0c64[0];
-        u16 *p2 = data_ov008_020f0064[0];
-        s32 *p3 = data_ov008_020f0464[0];
-        for (i = 0; i < 4; p1 += 0x80, p2 += 0x80, p3 += 0x80, i++) {
-            if (p1[v1] == 0 && p3[v1] == 0) {
+        s32 *displacements = gRippleGlyphDisplacements[0];
+        u16 *angles = gRippleGlyphAngles[0];
+        s32 *speeds = gRippleGlyphSpeeds[0];
+        for (i = 0; i < 4; displacements += 0x80, angles += 0x80, speeds += 0x80, i++) {
+            if (displacements[glyphIndex] == 0 && speeds[glyphIndex] == 0) {
                 continue;
             }
-            if (p1[v1] >= -0x100 && p1[v1] <= 0x100 && p3[v1] >= -32 && p3[v1] <= 32) {
-                p1[v1] = 0;
-                p3[v1] = 0;
+            if (displacements[glyphIndex] >= -0x100 && displacements[glyphIndex] <= 0x100 &&
+                speeds[glyphIndex] >= -32 && speeds[glyphIndex] <= 32) {
+                displacements[glyphIndex] = 0;
+                speeds[glyphIndex] = 0;
                 continue;
             }
-            p1[v1] = p1[v1] + p3[v1];
-            p3[v1] = p3[v1] * 15 >> 4;
-            p3[v1] = p3[v1] - (p1[v1] >> 5);
-            data_ov008_020efc64[v1] = data_ov008_020efc64[v1] + (p1[v1] * data_02080304[(p2[v1] >> 4 << 1) + 1] >> 12);
-            data_ov008_020efe64[v1] = data_ov008_020efe64[v1] + (p1[v1] * data_02080304[p2[v1] >> 4 << 1] >> 12);
+            displacements[glyphIndex] = displacements[glyphIndex] + speeds[glyphIndex];
+            speeds[glyphIndex] = speeds[glyphIndex] * 15 >> 4;
+            speeds[glyphIndex] = speeds[glyphIndex] - (displacements[glyphIndex] >> 5);
+            gGlyphRippleOffsetX[glyphIndex] =
+                gGlyphRippleOffsetX[glyphIndex] +
+                (displacements[glyphIndex] * data_02080304[(angles[glyphIndex] >> 4 << 1) + 1] >> 12);
+            gGlyphRippleOffsetY[glyphIndex] =
+                gGlyphRippleOffsetY[glyphIndex] +
+                (displacements[glyphIndex] * data_02080304[angles[glyphIndex] >> 4 << 1] >> 12);
         }
 
-        v1++;
-        if (*q != 0) {
-            *q = *q - 1;
+        glyphIndex++;
+        if (*reachTimer != 0) {
+            *reachTimer = *reachTimer - 1;
         }
-        q++;
-    } while (v1 <= p->mUnk_01);
+        reachTimer++;
+    } while (glyphIndex <= line->mLastGlyphIndex);
 }
 
-void func_ov008_020decbc(s32 a) {
-    s32 v1 = 0;
-    s32 v2;
-    s32 v3;
+void ApplyRipplesToGlyph(s32 glyphIndex) {
+    s32 isPositionRead = 0;
+    s32 glyphX;
+    s32 glyphY;
     for (s32 i = 0; i < 4; i++) {
-        if (data_ov008_020eeaa4[i].func_ov008_020dea8c() != 0 &&
-            data_ov008_020eeaa4[i].func_ov008_020de9f0((u32) a) == 0) {
-            if (v1 == 0) {
-                v2 = data_ov008_020ef264[a];
-                v3 = data_ov008_020ef464[a];
-                v1 = 1;
+        if (gTouchRipples[i].IsActive() != 0 && gTouchRipples[i].IsGlyphReached((u32) glyphIndex) == 0) {
+            if (isPositionRead == 0) {
+                glyphX = gGlyphHomeX[glyphIndex];
+                glyphY = gGlyphHomeY[glyphIndex];
+                isPositionRead = 1;
             }
-            data_ov008_020f0464[i][a] = data_ov008_020eeaa4[i].func_ov008_020de938(v2, v3, a, i);
+            gRippleGlyphSpeeds[i][glyphIndex] = gTouchRipples[i].ReachGlyphAndGetSpeed(glyphX, glyphY, glyphIndex, i);
         }
     }
 }
 
-void func_ov008_020dec88(s32 a) {
+void CombineLineIntoAllReachedMasks(s32 lineIndex) {
     for (s32 i = 0; i < 4; i++) {
-        data_ov008_020eeaa4[i].func_ov008_020deb8c(a);
+        gTouchRipples[i].CombineLineGlyphsIntoReachedMask(lineIndex);
     }
 }
 
-ProcessKind data_ov008_020e9bf0 = {func_ov008_020de6a8, 0x144, 4};
+ProcessKind gFixedOrthographicCameraRecord = {CreateFixedOrthographicCamera, 0x144, 4};
 
-s32 func_ov008_020dec40(void) {
+s32 GetInactiveRippleIndex(void) {
     for (s32 i = 0; i < 4; i++) {
-        if (data_ov008_020eeaa4[i].func_ov008_020deaa0() != 0) {
+        if (gTouchRipples[i].IsInactive() != 0) {
             return i;
         }
     }
     return -1;
 }
 
-UnkStruct_020eeaa4::UnkStruct_020eeaa4() {}
+TouchRipple::TouchRipple() {}
 
-UnkStruct_020eeaa4::~UnkStruct_020eeaa4() {}
+TouchRipple::~TouchRipple() {}
 
-void UnkStruct_020eeaa4::ResetState() {
-    mUnk_00 = 8;
-    mUnk_0c = 0;
+void TouchRipple::ResetState() {
+    mRadius = 8;
+    mIsActive = 0;
     for (s32 i = 0; i < 4; i++) {
-        mUnk_20[i] = 0;
+        mReachedMask[i] = 0;
     }
-    mUnk_18 = -1;
+    mNearestGlyphIndex = -1;
 }
 
-void UnkStruct_020eeaa4::func_ov008_020deb8c(s32 a) {
-    s32 v1 = data_ov008_020ee8dc[a].mUnk_00;
-    s32 v2 = data_ov008_020ee8dc[a].mUnk_01;
-    s32 v4 = v1 & 31;
-    s32 v3 = v1 >> 5 & 3;
-    if (v1 > v2) {
+void TouchRipple::CombineLineGlyphsIntoReachedMask(s32 lineIndex) {
+    s32 glyphIndex = gGlyphLines[lineIndex].mFirstGlyphIndex;
+    s32 lastGlyphIndex = gGlyphLines[lineIndex].mLastGlyphIndex;
+    s32 bitIndex = glyphIndex & 31;
+    s32 wordIndex = glyphIndex >> 5 & 3;
+    if (glyphIndex > lastGlyphIndex) {
         return;
     }
-    Unk020ee8dc *p = &data_ov008_020ee8dc[(s64) a];
+    GlyphLine *line = &gGlyphLines[(s64) lineIndex];
     do {
-        mUnk_20[v3] = mUnk_20[v3] | 1 << v4;
-        v1++;
-        v4++;
-        if (v4 >= 32) {
-            v4 = 0;
-            v3++;
+        mReachedMask[wordIndex] = mReachedMask[wordIndex] | 1 << bitIndex;
+        glyphIndex++;
+        bitIndex++;
+        if (bitIndex >= 32) {
+            bitIndex = 0;
+            wordIndex++;
         }
-    } while (v1 <= p->mUnk_01);
+    } while (glyphIndex <= line->mLastGlyphIndex);
 }
 
-void UnkStruct_020eeaa4::func_ov008_020deb2c() {
-    if (mUnk_0c != 1) {
+void TouchRipple::AdvanceRadius() {
+    if (mIsActive != 1) {
         return;
     }
-    mUnk_00 = mUnk_00 + 2;
-    if (mUnk_00 >= 0x100) {
+    mRadius = mRadius + 2;
+    if (mRadius >= 0x100) {
         ResetState();
         return;
     }
-    mUnk_04 = mUnk_00 * mUnk_00;
-    mUnk_08 = (0x100 - mUnk_00) * 3;
+    mRadiusSquared = mRadius * mRadius;
+    mGlyphSpeed = (0x100 - mRadius) * 3;
 }
 
-void UnkStruct_020eeaa4::func_ov008_020deafc() {
-    if (mUnk_0c != 1) {
+void TouchRipple::AdvanceBlinkTimer() {
+    if (mIsActive != 1) {
         return;
     }
-    if (mUnk_18 == -1) {
+    if (mNearestGlyphIndex == -1) {
         return;
     }
-    if (mUnk_1c > 0) {
-        mUnk_1c = mUnk_1c - 1;
+    if (mBlinkTimer > 0) {
+        mBlinkTimer = mBlinkTimer - 1;
     }
 }
 
-BOOL UnkStruct_020eeaa4::func_ov008_020deab4(s32 a) {
-    if (mUnk_0c != 1) {
-        return 0;
+BOOL TouchRipple::IsGlyphBlinkOn(s32 glyphIndex) {
+    if (mIsActive != 1) {
+        return FALSE;
     }
-    if (mUnk_18 != a) {
-        return 0;
+    if (mNearestGlyphIndex != glyphIndex) {
+        return FALSE;
     }
-    s32 v1 = mUnk_1c;
-    while (v1 > 12) {
-        v1 = v1 - 12;
+    s32 remainder = mBlinkTimer;
+    while (remainder > 12) {
+        remainder = remainder - 12;
     }
-    return v1 > 6;
+    return remainder > 6;
 }
 
-BOOL UnkStruct_020eeaa4::func_ov008_020deaa0() {
-    return mUnk_0c == 0;
+BOOL TouchRipple::IsInactive() {
+    return mIsActive == 0;
 }
 
-BOOL UnkStruct_020eeaa4::func_ov008_020dea8c() {
-    return mUnk_0c == 1;
+BOOL TouchRipple::IsActive() {
+    return mIsActive == 1;
 }
 
-void UnkStruct_020eeaa4::func_ov008_020dea18(s32 a, s32 b) {
+void TouchRipple::StartAtPoint(s32 pointX, s32 pointY) {
     ResetState();
-    mUnk_0c = 1;
-    mUnk_10 = a;
-    mUnk_14 = b;
-    mUnk_00 = 0;
-    mUnk_04 = 0;
-    mUnk_08 = 0;
-    mUnk_18 = func_ov008_020de844(a, b);
-    if (mUnk_18 >= 0) {
-        mUnk_1c = 0x42;
+    mIsActive = 1;
+    mCenterX = pointX;
+    mCenterY = pointY;
+    mRadius = 0;
+    mRadiusSquared = 0;
+    mGlyphSpeed = 0;
+    mNearestGlyphIndex = GetNearestGlyphIndex(pointX, pointY);
+    if (mNearestGlyphIndex >= 0) {
+        mBlinkTimer = 0x42;
     }
-    func_ov008_020de72c(a, b, func_ov008_020de770());
+    StartSoundAtPoint(pointX, pointY, ComputeNearestGlyphSoundId());
 }
 
-BOOL UnkStruct_020eeaa4::func_ov008_020de9f0(s32 a) {
-    if ((mUnk_20[(a >> 5) & 3] & (1 << (a & 31))) == 0) {
-        return 0;
+BOOL TouchRipple::IsGlyphReached(s32 glyphIndex) {
+    if ((mReachedMask[(glyphIndex >> 5) & 3] & (1 << (glyphIndex & 31))) == 0) {
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-s32 UnkStruct_020eeaa4::func_ov008_020de938(s32 a, s32 b, s32 c, s32 d) {
-    s32 v1 = mUnk_14;
-    s32 v2 = mUnk_10;
-    s32 v4 = a - v2;
-    s32 v3 = b - v1;
-    s32 v5 = v4 * v4 + v3 * v3;
-    if (mUnk_04 < v5) {
+s32 TouchRipple::ReachGlyphAndGetSpeed(s32 glyphX, s32 glyphY, s32 glyphIndex, s32 rippleIndex) {
+    s32 centerY = mCenterY;
+    s32 centerX = mCenterX;
+    s32 dx = glyphX - centerX;
+    s32 dy = glyphY - centerY;
+    s32 distanceSquared = dx * dx + dy * dy;
+    if (mRadiusSquared < distanceSquared) {
         return 0;
     }
-    func_ov008_020de914(c);
-    if (data_ov008_020ef664[c] != 0 || data_ov008_020ef864[c] != 0) {
+    CombineGlyphIntoReachedMask(glyphIndex);
+    if (gGlyphOffsetX[glyphIndex] != 0 || gGlyphOffsetY[glyphIndex] != 0) {
         return 0;
     }
-    data_ov008_020ee924[c] = 24;
-    if (v5 == 0) {
+    gGlyphReachTimers[glyphIndex] = 24;
+    if (distanceSquared == 0) {
         return 0;
     }
-    data_ov008_020f0064[d][c] = FX_Atan2Idx(v3, v4);
-    return mUnk_08;
+    gRippleGlyphAngles[rippleIndex][glyphIndex] = FX_Atan2Idx(dy, dx);
+    return mGlyphSpeed;
 }
 
-void UnkStruct_020eeaa4::func_ov008_020de914(s32 a) {
-    s32 v1 = (a >> 5) & 3;
-    mUnk_20[v1] = mUnk_20[v1] | (1 << (a & 31));
+void TouchRipple::CombineGlyphIntoReachedMask(s32 glyphIndex) {
+    s32 wordIndex = (glyphIndex >> 5) & 3;
+    mReachedMask[wordIndex] = mReachedMask[wordIndex] | (1 << (glyphIndex & 31));
 }
 
-s32 UnkStruct_020eeaa4::func_ov008_020de844(s32 a, s32 b) {
-    s32 v1 = -1;
-    s32 v2 = 0x40;
-    Unk020ee8dc *p = data_ov008_020ee8dc;
-    for (s32 i = 0; i < 6; i++, p++) {
-        if (p->mUnk_04 == 0) {
+s32 TouchRipple::GetNearestGlyphIndex(s32 pointX, s32 pointY) {
+    s32 nearestIndex = -1;
+    s32 nearestDistanceSquared = 0x40;
+    GlyphLine *line = gGlyphLines;
+    for (s32 i = 0; i < 6; i++, line++) {
+        if (line->mUnk_04 == 0) {
             continue;
         }
-        s32 j = p->mUnk_00;
-        s32 e = p->mUnk_01;
-        for (; j <= e; j++) {
-            if (data_ov008_020ef664[j] != 0 || data_ov008_020ef864[j] != 0) {
+        s32 j = line->mFirstGlyphIndex;
+        s32 lastGlyphIndex = line->mLastGlyphIndex;
+        for (; j <= lastGlyphIndex; j++) {
+            if (gGlyphOffsetX[j] != 0 || gGlyphOffsetY[j] != 0) {
                 continue;
             }
-            s32 y = data_ov008_020ef264[j] + 8 - a;
-            s32 x = data_ov008_020ef464[j] + 8 - b;
-            s32 z = y * y + x * x;
-            if (z < v2) {
-                v2 = z;
-                v1 = j;
+            s32 dx = gGlyphHomeX[j] + 8 - pointX;
+            s32 dy = gGlyphHomeY[j] + 8 - pointY;
+            s32 distanceSquared = dx * dx + dy * dy;
+            if (distanceSquared < nearestDistanceSquared) {
+                nearestDistanceSquared = distanceSquared;
+                nearestIndex = j;
             }
         }
     }
-    return v1;
+    return nearestIndex;
 }
 
-s32 UnkStruct_020eeaa4::func_ov008_020de770() {
-    s32 v1 = mUnk_18;
-    if (v1 < 0) {
+s32 TouchRipple::ComputeNearestGlyphSoundId() {
+    s32 glyphIndex = mNearestGlyphIndex;
+    if (glyphIndex < 0) {
         return 0x148;
     }
-    u8 v2 = data_ov008_020eea24[v1];
-    if (v2 <= 25) {
-        return data_ov008_020e4114[(u8) (v2 - 0)];
+    u8 glyphByte = gGlyphLineBytes[glyphIndex];
+    if (glyphByte <= 25) {
+        return gGlyphFirstSoundIds[(u8) (glyphByte - 0)];
     }
-    if (v2 >= 26 && v2 <= 51) {
-        return data_ov008_020e4114[(u8) (v2 - 26)];
+    if (glyphByte >= 26 && glyphByte <= 51) {
+        return gGlyphFirstSoundIds[(u8) (glyphByte - 26)];
     }
-    if (v2 >= 52 && v2 <= 73) {
-        return data_ov008_020e40bc[(u8) (v2 - 52)];
+    if (glyphByte >= 52 && glyphByte <= 73) {
+        return gGlyphSecondSoundIds[(u8) (glyphByte - 52)];
     }
-    if (v2 >= 75 && v2 <= 96) {
-        return data_ov008_020e40bc[(u8) (v2 - 75)];
+    if (glyphByte >= 75 && glyphByte <= 96) {
+        return gGlyphSecondSoundIds[(u8) (glyphByte - 75)];
     }
-    if (v2 == 74) {
+    if (glyphByte == 74) {
         return 0x14d;
     }
-    if (v2 >= 97 && v2 <= 103) {
-        return data_ov008_020e40a0[(u8) (v2 - 97)];
+    if (glyphByte >= 97 && glyphByte <= 103) {
+        return gGlyphThirdSoundIds[(u8) (glyphByte - 97)];
     }
     return 0x148;
 }
 
-void func_ov008_020de72c(s32 a, s32 b, s32 c) {
-    Vector v(a, b, 0x76543210);
-    StartSoundId(c, &v);
+void StartSoundAtPoint(s32 pointX, s32 pointY, s32 soundId) {
+    Vector position(pointX, pointY, 0x76543210);
+    StartSoundId(soundId, &position);
 }
 
-Process *func_ov008_020de6a8(void) {
+Process *CreateFixedOrthographicCamera(void) {
     return new FixedOrthographicCamera();
 }
 
@@ -415,7 +419,7 @@ s32 FixedOrthographicCamera::AdvanceOnExecute() {
 void FixedOrthographicCamera::NopStateHandler() {}
 
 void FixedOrthographicCamera::AdvanceOrthoView() {
-    Vector v = func_ov008_020de288(0, -0xc0000, 0);
+    Vector v = VectorWrapper(0, -0xc0000, 0);
     s32 d = v.x;
     s32 f = v.z;
     s32 e = v.y;
@@ -437,19 +441,19 @@ void FixedOrthographicCamera::AdvanceOrthoView() {
 
 void FixedOrthographicCamera::SetState(s32 a) {
     mState = a;
-    mStateFunc = data_ov008_020ee888[a];
+    mStateFunc = gFixedOrthographicCameraStateFuncs[a];
     mEnterPending = 1;
 }
 
 void FixedOrthographicCamera::AdvanceState() {
     if (mEnterPending != 0) {
-        (this->*data_ov008_020ee890[mState])();
+        (this->*gFixedOrthographicCameraEnterFuncs[mState])();
         mEnterPending = 0;
     }
     (this->*mStateFunc)();
 }
 
-Vector FixedOrthographicCamera::func_ov008_020de288(s32 a, s32 b, s32 c) {
+Vector FixedOrthographicCamera::VectorWrapper(s32 a, s32 b, s32 c) {
     return Vector(a, b, c);
 }
 
@@ -459,5 +463,5 @@ void FixedOrthographicCamera::SetOrthoProjection(s32 a, s32 b, s32 c, s32 d) {
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0x50;
 }
 
-void (FixedOrthographicCamera::*data_ov008_020ee890[])() = {&FixedOrthographicCamera::NopStateHandler};
-void (FixedOrthographicCamera::*data_ov008_020ee888[])() = {&FixedOrthographicCamera::AdvanceOrthoView};
+void (FixedOrthographicCamera::*gFixedOrthographicCameraEnterFuncs[])() = {&FixedOrthographicCamera::NopStateHandler};
+void (FixedOrthographicCamera::*gFixedOrthographicCameraStateFuncs[])() = {&FixedOrthographicCamera::AdvanceOrthoView};

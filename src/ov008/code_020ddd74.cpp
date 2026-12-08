@@ -97,7 +97,7 @@ s32 UnkStruct_020e9b98::Release() {
 void UnkStruct_020e9b98::NotifyEndRequested() {}
 
 s32 UnkStruct_020e9b98::DrawObject() {
-    func_ov008_020df0d8();
+    DrawGlyphsIfStateInRange();
     func_ov008_020e2584();
     return 1;
 }

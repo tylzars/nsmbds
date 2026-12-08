@@ -535,7 +535,7 @@ void EndKp::func_ov008_020e0a7c() {
                 v2 = func_ov008_020e206c(v2);
             } while (v2 != -1);
         }
-        func_ov008_020df0a8();
+        SetSubBlendFadeRequested();
         StartSoundId(0x19b, 0);
     }
     if (mUnk_d4 == 0) {

@@ -1087,24 +1087,24 @@ s32 data_ov008_020ee8a4;
 s32 data_ov008_020ee8c8;
 s32 data_ov008_020ee8ac;
 s32 data_ov008_020ee8b0;
-Unk020ee8dc data_ov008_020ee8dc[6];
-u8 data_ov008_020ee924[0x80];
+GlyphLine gGlyphLines[6];
+u8 gGlyphReachTimers[0x80];
 u8 data_ov008_020ee9a4[0x80];
-u8 data_ov008_020eea24[0x80];
+u8 gGlyphLineBytes[0x80];
 u16 data_ov008_020eeb64[0x80];
 s32 data_ov008_020eec64[0x80];
 s32 data_ov008_020eee64[0x80];
-s32 data_ov008_020ef264[0x80];
-s32 data_ov008_020ef464[0x80];
-s32 data_ov008_020ef864[0x80];
+s32 gGlyphHomeX[0x80];
+s32 gGlyphHomeY[0x80];
+s32 gGlyphOffsetY[0x80];
 s32 data_ov008_020efa64[0x80];
-s32 data_ov008_020efc64[0x80];
-s32 data_ov008_020efe64[0x80];
+s32 gGlyphRippleOffsetX[0x80];
+s32 gGlyphRippleOffsetY[0x80];
 s32 data_ov008_020ef064[0x80];
-s32 data_ov008_020ef664[0x80];
-u16 data_ov008_020f0064[4][0x80];
-s32 data_ov008_020f0c64[4][0x80];
-s32 data_ov008_020f0464[4][0x80];
+s32 gGlyphOffsetX[0x80];
+u16 gRippleGlyphAngles[4][0x80];
+s32 gRippleGlyphDisplacements[4][0x80];
+s32 gRippleGlyphSpeeds[4][0x80];
 
 s32 func_ov008_020e03d4(u32 a) {
     if (a >= 104) {
@@ -1141,7 +1141,7 @@ void ResetGlyphState(void) {
     data_ov008_020ee8b0 = 0;
     s32 i;
     for (i = 0; i < 6; i++) {
-        data_ov008_020ee8dc[i].mUnk_04 = 0;
+        gGlyphLines[i].mUnk_04 = 0;
     }
     data_ov008_020ee8c0 = 0;
     data_ov008_020ee8cc = 0;
@@ -1165,20 +1165,20 @@ void DrawGlyphs(void) {
     s32 v2;
     s32 v3;
     s32 j;
-    Unk020ee8dc *p;
+    GlyphLine *p;
     u8 *q;
     u8 *r;
     s32 i;
-    p = data_ov008_020ee8dc;
+    p = gGlyphLines;
     for (i = 0; i < 6; i++, p++) {
         if (p->mUnk_04 == 0) {
             continue;
         }
-        j = p->mUnk_00;
-        if (j > p->mUnk_01) {
+        j = p->mFirstGlyphIndex;
+        if (j > p->mLastGlyphIndex) {
             continue;
         }
-        q = data_ov008_020ee924 + j;
+        q = gGlyphReachTimers + j;
         r = data_ov008_020ee9a4 + j;
         do {
             data_ov008_020e9c68.mUnk_04h = data_ov008_020e9c68.mUnk_04h & ~0x3ff | (u16) data_ov008_020eec64[j] & 0x3ff;
@@ -1187,7 +1187,7 @@ void DrawGlyphs(void) {
             if (v2 >= 7) {
                 v2 = 7;
             }
-            if (func_ov008_020def48(j) != 0) {
+            if (IsGlyphBlinkOnInAnyRipple(j) != 0) {
                 if (v3 == 0) {
                     v3 = 8;
                 } else {
@@ -1195,14 +1195,12 @@ void DrawGlyphs(void) {
                 }
             }
             v1 &= AddSubOamEntriesUnscaled(
-                &data_ov008_020e9c68,
-                data_ov008_020ef264[j] + (data_ov008_020ef664[j] >> 4) + (data_ov008_020efc64[j] >> 8),
-                data_ov008_020ef464[j] + (data_ov008_020ef864[j] >> 4) + (data_ov008_020efe64[j] >> 8), 4, v2 + v3, 0,
-                0);
+                &data_ov008_020e9c68, gGlyphHomeX[j] + (gGlyphOffsetX[j] >> 4) + (gGlyphRippleOffsetX[j] >> 8),
+                gGlyphHomeY[j] + (gGlyphOffsetY[j] >> 4) + (gGlyphRippleOffsetY[j] >> 8), 4, v2 + v3, 0, 0);
             j++;
             q++;
             r++;
-        } while (j <= p->mUnk_01);
+        } while (j <= p->mLastGlyphIndex);
     }
 }
 
@@ -1222,27 +1220,27 @@ void AddLineGlyphs(s32 a, u8 *b, s32 c) {
             if (v3 >= 128) {
                 return;
             }
-            data_ov008_020ef264[v3] = v1 - func_ov008_020e03d4(b[i]);
-            data_ov008_020ef464[v3] = a;
+            gGlyphHomeX[v3] = v1 - func_ov008_020e03d4(b[i]);
+            gGlyphHomeY[v3] = a;
             data_ov008_020eec64[v3] = ((b[i] & 15) << 1) + ((b[i] & 0x70) << 2);
-            data_ov008_020eea24[v3] = b[i];
-            if (data_ov008_020ef264[v3] > 124) {
-                data_ov008_020ef664[data_ov008_020ee8c4] = ((v2 + (data_ov008_020ef264[v3] - 124)) * 2 + 80) << 4;
+            gGlyphLineBytes[v3] = b[i];
+            if (gGlyphHomeX[v3] > 124) {
+                gGlyphOffsetX[data_ov008_020ee8c4] = ((v2 + (gGlyphHomeX[v3] - 124)) * 2 + 80) << 4;
             } else {
-                data_ov008_020ef664[data_ov008_020ee8c4] = ((v2 + (124 - data_ov008_020ef264[v3])) * 2 + 80) << 4;
+                gGlyphOffsetX[data_ov008_020ee8c4] = ((v2 + (124 - gGlyphHomeX[v3])) * 2 + 80) << 4;
             }
-            data_ov008_020efa64[data_ov008_020ee8c4] = data_ov008_020ef664[data_ov008_020ee8c4];
+            data_ov008_020efa64[data_ov008_020ee8c4] = gGlyphOffsetX[data_ov008_020ee8c4];
             data_ov008_020eee64[data_ov008_020ee8c4] = (func_0200693c() & 0x7c) >> 2;
             data_ov008_020ef064[data_ov008_020ee8c4] = ((func_0200693c() & 0x7c) >> 2) + 10;
-            data_ov008_020ef864[data_ov008_020ee8c4] = 0;
-            data_ov008_020efc64[data_ov008_020ee8c4] = 0;
-            data_ov008_020efe64[data_ov008_020ee8c4] = 0;
+            gGlyphOffsetY[data_ov008_020ee8c4] = 0;
+            gGlyphRippleOffsetX[data_ov008_020ee8c4] = 0;
+            gGlyphRippleOffsetY[data_ov008_020ee8c4] = 0;
             for (s32 j = 0; j < 4; j++) {
-                data_ov008_020f0c64[j][data_ov008_020ee8c4] = 0;
-                data_ov008_020f0464[j][data_ov008_020ee8c4] = 0;
+                gRippleGlyphDisplacements[j][data_ov008_020ee8c4] = 0;
+                gRippleGlyphSpeeds[j][data_ov008_020ee8c4] = 0;
             }
             v3 = data_ov008_020ee8c4;
-            u16 v6 = FX_Atan2Idx(data_ov008_020ef464[v3] - 96, data_ov008_020ef264[v3] - 124);
+            u16 v6 = FX_Atan2Idx(gGlyphHomeY[v3] - 96, gGlyphHomeX[v3] - 124);
             data_ov008_020ee9a4[v3] = 7;
             data_ov008_020eeb64[v3] = v6;
             data_ov008_020ee8c4 = data_ov008_020ee8c4 + 1;
@@ -1265,18 +1263,18 @@ void func_ov008_020dfcc0(s32 a) {
         return;
     }
     s32 v3 = 0;
-    Unk020ee8dc *p = data_ov008_020ee8dc;
+    GlyphLine *p = gGlyphLines;
     for (i = 0; i < 6; i++, p++) {
         if (a != data_ov008_020ea678[v1].mUnk_04) {
             break;
         }
         v3++;
         if (p->mUnk_04 == 0) {
-            p->mUnk_02 = data_ov008_020ea678[v1].mUnk_05;
+            p->mHomeY = data_ov008_020ea678[v1].mUnk_05;
             p->mUnk_03 = data_ov008_020ea678[v1].mUnk_06;
-            p->mUnk_00 = data_ov008_020ee8c4;
-            AddLineGlyphs(p->mUnk_02, data_ov008_020ea678[v1].mUnk_00, 0);
-            p->mUnk_01 = data_ov008_020ee8c4 - 1;
+            p->mFirstGlyphIndex = data_ov008_020ee8c4;
+            AddLineGlyphs(p->mHomeY, data_ov008_020ea678[v1].mUnk_00, 0);
+            p->mLastGlyphIndex = data_ov008_020ee8c4 - 1;
             p->mUnk_08 = 0;
         }
         if (data_ov008_020ea678[v1].mUnk_07 != 0) {
@@ -1304,12 +1302,12 @@ BOOL func_ov008_020dfc08(void) {
     }
     data_ov008_020ee8c4 = 0;
     for (s32 i = 0; i < 6; i++) {
-        Unk020ee8dc *p = &data_ov008_020ee8dc[i];
+        GlyphLine *p = &gGlyphLines[i];
         if (p->mUnk_04 == 1) {
-            func_ov008_020dec88(i);
+            CombineLineIntoAllReachedMasks(i);
             p->mUnk_04 = 0;
         } else if (p->mUnk_04 == 2) {
-            data_ov008_020ee8c4 = p->mUnk_01 + 1;
+            data_ov008_020ee8c4 = p->mLastGlyphIndex + 1;
         }
     }
     func_ov008_020dfcc0(data_ov008_020ee8c8);
@@ -1317,8 +1315,8 @@ BOOL func_ov008_020dfc08(void) {
 }
 
 void func_ov008_020dfb10(s32 a, s32 b) {
-    s32 v1 = data_ov008_020ee8dc[a].mUnk_00;
-    s32 v2 = data_ov008_020ee8dc[a].mUnk_01;
+    s32 v1 = gGlyphLines[a].mFirstGlyphIndex;
+    s32 v2 = gGlyphLines[a].mLastGlyphIndex;
     if (v1 > v2) {
         return;
     }
@@ -1330,17 +1328,16 @@ void func_ov008_020dfb10(s32 a, s32 b) {
                 if (v4 > 8) {
                     v4 = 8;
                 }
-                s32 v6 =
-                    (((OFFSET_PTR(Unk020ee8dc, data_ov008_020ee8dc, a * 12)->mUnk_08 % data_ov008_020ef064[v1]) << 16) /
-                     data_ov008_020ef064[v1]) &
-                    0xffff;
+                s32 v6 = (((OFFSET_PTR(GlyphLine, gGlyphLines, a * 12)->mUnk_08 % data_ov008_020ef064[v1]) << 16) /
+                          data_ov008_020ef064[v1]) &
+                         0xffff;
                 s32 v7 = (data_02080304[((v6 >> 4) << 1) + 1] + 0x1000) * v4 >> 9;
                 v7 -= v4 << 3;
-                data_ov008_020ef864[v1] += v7;
+                gGlyphOffsetY[v1] += v7;
             }
         }
         v1++;
-    } while (v1 <= OFFSET_PTR(Unk020ee8dc, data_ov008_020ee8dc, a * 12)->mUnk_01);
+    } while (v1 <= OFFSET_PTR(GlyphLine, gGlyphLines, a * 12)->mLastGlyphIndex);
 }
 
 void func_ov008_020dfa74(s32 a) {
@@ -1349,8 +1346,8 @@ void func_ov008_020dfa74(s32 a) {
     s32 v4 = data_02080304[v1];
     s32 v2 = data_ov008_020efa64[a];
     s32 v5 = v2 * v3;
-    data_ov008_020ef664[a] = v5 >> 12;
-    data_ov008_020ef864[a] = v2 * v4 >> 12;
+    gGlyphOffsetX[a] = v5 >> 12;
+    gGlyphOffsetY[a] = v2 * v4 >> 12;
     if (v2 >= 0x400) {
         data_ov008_020ee9a4[a] = 7;
     } else {
@@ -1359,9 +1356,9 @@ void func_ov008_020dfa74(s32 a) {
 }
 
 BOOL func_ov008_020df92c(s32 a) {
-    data_ov008_020ee8dc[a].mUnk_08 = (data_ov008_020ee8dc[a].mUnk_08 + 1) & 0x3f;
-    s32 v1 = data_ov008_020ee8dc[a].mUnk_00;
-    s32 v2 = data_ov008_020ee8dc[a].mUnk_01;
+    gGlyphLines[a].mUnk_08 = (gGlyphLines[a].mUnk_08 + 1) & 0x3f;
+    s32 v1 = gGlyphLines[a].mFirstGlyphIndex;
+    s32 v2 = gGlyphLines[a].mLastGlyphIndex;
     BOOL v3 = 1;
     if (v1 <= v2) {
         u8 *q = data_ov008_020ee9a4 + v1;
@@ -1371,7 +1368,7 @@ BOOL func_ov008_020df92c(s32 a) {
                 *q = 0;
             } else {
                 v3 = 0;
-                s32 v5 = (((data_ov008_020eee64[v1] + data_ov008_020ee8dc[a].mUnk_08) & 31) << 11) >> 4;
+                s32 v5 = (((data_ov008_020eee64[v1] + gGlyphLines[a].mUnk_08) & 31) << 11) >> 4;
                 s32 v6 = 80;
                 v6 -= ((data_02080304[(v5 << 1) + 1] + 0x1000) >> 9);
                 if (v6 < 16) {
@@ -1379,8 +1376,8 @@ BOOL func_ov008_020df92c(s32 a) {
                 }
                 if (v4 <= v6) {
                     data_ov008_020efa64[v1] = 0;
-                    data_ov008_020ef664[v1] = 0;
-                    data_ov008_020ef864[v1] = 0;
+                    gGlyphOffsetX[v1] = 0;
+                    gGlyphOffsetY[v1] = 0;
                     *q = 0;
                 } else {
                     data_ov008_020efa64[v1] = data_ov008_020efa64[v1] - v6;
@@ -1389,7 +1386,7 @@ BOOL func_ov008_020df92c(s32 a) {
             }
             q++;
             v1++;
-        } while (v1 <= data_ov008_020ee8dc[a].mUnk_01);
+        } while (v1 <= gGlyphLines[a].mLastGlyphIndex);
     }
     if (v3 == 0) {
         func_ov008_020dfb10(a, 0);
@@ -1401,7 +1398,7 @@ BOOL func_ov008_020df8e8(void) {
     s32 i;
     BOOL v1 = 1;
     for (i = 0; i < 6; i++) {
-        if (data_ov008_020ee8dc[i].mUnk_04 != 0) {
+        if (gGlyphLines[i].mUnk_04 != 0) {
             v1 &= func_ov008_020df92c(i);
         }
     }
@@ -1410,17 +1407,17 @@ BOOL func_ov008_020df8e8(void) {
 
 s32 func_ov008_020df81c(s32 a) {
     s32 v2;
-    s32 v1 = data_ov008_020ee8dc[a].mUnk_02 - 88;
+    s32 v1 = gGlyphLines[a].mHomeY - 88;
     s32 v3 = 0;
     if (v1 < 0) {
         v1 = -v1;
     }
-    v2 = data_ov008_020ee8dc[a].mUnk_00;
-    u16 v4 = data_ov008_020ee8dc[a].mUnk_01;
+    v2 = gGlyphLines[a].mFirstGlyphIndex;
+    u16 v4 = gGlyphLines[a].mLastGlyphIndex;
     if (v2 <= v4) {
         u8 *q = data_ov008_020ee9a4 + v2;
         do {
-            s32 v5 = data_ov008_020ef264[v2];
+            s32 v5 = gGlyphHomeX[v2];
             if (v5 > 124) {
                 data_ov008_020efa64[v2] = v1 + (v5 - 124);
             } else {
@@ -1430,8 +1427,8 @@ s32 func_ov008_020df81c(s32 a) {
             if (data_ov008_020efa64[v2] > v3) {
                 v3 = data_ov008_020efa64[v2];
             }
-            data_ov008_020ef664[v2] = 0;
-            data_ov008_020ef864[v2] = 0;
+            gGlyphOffsetX[v2] = 0;
+            gGlyphOffsetY[v2] = 0;
             v2++;
             *(q++) = 0;
         } while (v2 <= v4);
@@ -1440,8 +1437,8 @@ s32 func_ov008_020df81c(s32 a) {
 }
 
 void func_ov008_020df7d0(s32 a, s32 b) {
-    s32 v1 = data_ov008_020ee8dc[a].mUnk_00;
-    s32 v2 = data_ov008_020ee8dc[a].mUnk_01;
+    s32 v1 = gGlyphLines[a].mFirstGlyphIndex;
+    s32 v2 = gGlyphLines[a].mLastGlyphIndex;
     if (v1 > v2) {
         return;
     }
@@ -1455,7 +1452,7 @@ void func_ov008_020df738(void) {
     s32 i;
     s32 v1 = 0;
     for (i = 0; i < 6; i++) {
-        if (data_ov008_020ee8dc[i].mUnk_04 == 1) {
+        if (gGlyphLines[i].mUnk_04 == 1) {
             s32 v2 = func_ov008_020df81c(i);
             if (v1 < v2) {
                 v1 = v2;
@@ -1463,7 +1460,7 @@ void func_ov008_020df738(void) {
         }
     }
     for (i = 0; i < 6; i++) {
-        if (data_ov008_020ee8dc[i].mUnk_04 == 1) {
+        if (gGlyphLines[i].mUnk_04 == 1) {
             func_ov008_020df7d0(i, 224);
         }
     }
@@ -1473,8 +1470,8 @@ void func_ov008_020df738(void) {
 
 BOOL func_ov008_020df638(s32 a) {
     BOOL v1 = 1;
-    s32 v2 = data_ov008_020ee8dc[a].mUnk_00;
-    s32 v3 = data_ov008_020ee8dc[a].mUnk_01;
+    s32 v2 = gGlyphLines[a].mFirstGlyphIndex;
+    s32 v3 = gGlyphLines[a].mLastGlyphIndex;
     if (v2 <= v3) {
         u8 *q = data_ov008_020ee9a4 + v2;
         do {
@@ -1499,7 +1496,7 @@ BOOL func_ov008_020df638(s32 a) {
             }
             v2++;
             q++;
-        } while (v2 <= data_ov008_020ee8dc[a].mUnk_01);
+        } while (v2 <= gGlyphLines[a].mLastGlyphIndex);
     }
     if (v1 == 0) {
         func_ov008_020dfb10(a, 1);
@@ -1511,7 +1508,7 @@ BOOL func_ov008_020df5f4(void) {
     s32 i;
     BOOL v1 = 1;
     for (i = 0; i < 6; i++) {
-        if (data_ov008_020ee8dc[i].mUnk_04 == 1) {
+        if (gGlyphLines[i].mUnk_04 == 1) {
             v1 &= func_ov008_020df638(i);
         }
     }
@@ -1555,9 +1552,9 @@ void LoadScreenGraphics(void) {
     GX_LoadBGPltt(&data_ov008_020ee8a0, 0, 2);
     ResetGlyphState();
     for (s32 i = 0; i < 4; i++) {
-        data_ov008_020eeaa4[i].ResetState();
+        gTouchRipples[i].ResetState();
     }
-    u8 *q = data_ov008_020ee924;
+    u8 *q = gGlyphReachTimers;
     for (s32 i = 0; i < 128; i++) {
         *q++ = 0;
     }
@@ -1640,8 +1637,8 @@ void AdvanceSubScreenState(void) {
     }
     data_ov008_020ee8b8++;
     if (data_ov008_020ee8b0 < 6) {
-        func_ov008_020defc4();
+        AdvanceTouchRipples();
     }
 }
 
-UnkStruct_020eeaa4 data_ov008_020eeaa4[4];
+TouchRipple gTouchRipples[4];

@@ -21,80 +21,85 @@ public:
     /* 64 */ u8 pad_64[0x4];
 };
 
-typedef struct Unk020ee8dc {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
+// GlyphLine: the first and last glyph index and the row of one added line of glyphs.
+typedef struct GlyphLine {
+    /* 00 */ u8 mFirstGlyphIndex;
+    /* 01 */ u8 mLastGlyphIndex;
+    /* 02 */ u8 mHomeY;
     /* 03 */ u8 mUnk_03;
     /* 04 */ u8 mUnk_04;
     /* 05 */ u8 pad_05[3];
     /* 08 */ s32 mUnk_08;
-} Unk020ee8dc;
+} GlyphLine;
 
-class UnkStruct_020eeaa4 {
+// TouchRipple: a ring that grows from a touch point; a glyph inside it is handed a speed at most once, and the glyph
+// nearest to the touch point blinks and picks the sound.
+class TouchRipple {
 public:
-    UnkStruct_020eeaa4();
-    ~UnkStruct_020eeaa4();
-    s32 func_ov008_020de770();
-    s32 func_ov008_020de844(s32 a, s32 b);
-    void func_ov008_020de914(s32 a);
-    s32 func_ov008_020de938(s32 a, s32 b, s32 c, s32 d);
-    BOOL func_ov008_020de9f0(s32 a);
-    void func_ov008_020dea18(s32 a, s32 b);
-    BOOL func_ov008_020dea8c();
-    BOOL func_ov008_020deaa0();
-    BOOL func_ov008_020deab4(s32 a);
-    void func_ov008_020deafc();
-    void func_ov008_020deb2c();
-    void func_ov008_020deb8c(s32 a);
+    TouchRipple();
+    ~TouchRipple();
+    s32 ComputeNearestGlyphSoundId();
+    s32 GetNearestGlyphIndex(s32 a, s32 b);
+    void CombineGlyphIntoReachedMask(s32 a);
+    s32 ReachGlyphAndGetSpeed(s32 a, s32 b, s32 c, s32 d);
+    BOOL IsGlyphReached(s32 a);
+    void StartAtPoint(s32 a, s32 b);
+    BOOL IsActive();
+    BOOL IsInactive();
+    BOOL IsGlyphBlinkOn(s32 a);
+    void AdvanceBlinkTimer();
+    void AdvanceRadius();
+    void CombineLineGlyphsIntoReachedMask(s32 a);
     void ResetState();
 
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u32 mUnk_20[4];
+    /* 00 */ s32 mRadius;
+    /* 04 */ s32 mRadiusSquared;
+    /* 08 */ s32 mGlyphSpeed;
+    /* 0c */ s32 mIsActive;
+    /* 10 */ s32 mCenterX;
+    /* 14 */ s32 mCenterY;
+    /* 18 */ s32 mNearestGlyphIndex;
+    /* 1c */ s32 mBlinkTimer;
+// TouchRipple.mReachedMask: one bit per glyph index, set for glyphs the ring has covered and for every glyph of a
+// line record that the glyph code switches off.
+    /* 20 */ u32 mReachedMask[4];
 };
 
-extern UnkStruct_020eeaa4 data_ov008_020eeaa4[4];
-extern Unk020ee8dc data_ov008_020ee8dc[6];
-extern u8 data_ov008_020ee924[];
-extern u8 data_ov008_020eea24[];
-extern s32 data_ov008_020ef264[];
-extern s32 data_ov008_020ef464[];
-extern s32 data_ov008_020ef664[];
-extern s32 data_ov008_020ef864[];
-extern s32 data_ov008_020efc64[];
-extern s32 data_ov008_020efe64[];
-extern u16 data_ov008_020f0064[4][0x80];
-extern s32 data_ov008_020f0464[4][0x80];
-extern s32 data_ov008_020f0c64[4][0x80];
-extern const s32 data_ov008_020e4114[26];
-extern const s32 data_ov008_020e40bc[22];
-extern const s32 data_ov008_020e40a0[7];
+extern TouchRipple gTouchRipples[4];
+extern GlyphLine gGlyphLines[6];
+extern u8 gGlyphReachTimers[];
+extern u8 gGlyphLineBytes[];
+extern s32 gGlyphHomeX[];
+extern s32 gGlyphHomeY[];
+extern s32 gGlyphOffsetX[];
+extern s32 gGlyphOffsetY[];
+extern s32 gGlyphRippleOffsetX[];
+extern s32 gGlyphRippleOffsetY[];
+extern u16 gRippleGlyphAngles[4][0x80];
+extern s32 gRippleGlyphSpeeds[4][0x80];
+extern s32 gRippleGlyphDisplacements[4][0x80];
+extern const s32 gGlyphFirstSoundIds[26];
+extern const s32 gGlyphSecondSoundIds[22];
+extern const s32 gGlyphThirdSoundIds[7];
 extern u32 data_ov008_020e9b78[2];
 extern u32 data_ov008_020e9b80[2];
 extern ProcessKind data_ov008_020e9b88;
-extern ProcessKind data_ov008_020e9bf0;
+extern ProcessKind gFixedOrthographicCameraRecord;
 
 Process *func_ov008_020de0d8(void);
-Process *func_ov008_020de6a8(void);
-void func_ov008_020de72c(s32 a, s32 b, s32 c);
-s32 func_ov008_020dec40(void);
-void func_ov008_020dec88(s32 a);
-void func_ov008_020decbc(s32 a);
-void func_ov008_020ded60(s32 a);
-void func_ov008_020def14(void);
-s32 func_ov008_020def48(s32 a);
-void func_ov008_020def90(void);
-void func_ov008_020defc4(void);
-void func_ov008_020df0a8(void);
+Process *CreateFixedOrthographicCamera(void);
+void StartSoundAtPoint(s32 pointX, s32 pointY, s32 soundId);
+s32 GetInactiveRippleIndex(void);
+void CombineLineIntoAllReachedMasks(s32 lineIndex);
+void ApplyRipplesToGlyph(s32 glyphIndex);
+void AdvanceLineGlyphRipples(s32 lineIndex);
+void AdvanceRippleRadii(void);
+BOOL IsGlyphBlinkOnInAnyRipple(s32 glyphIndex);
+void AdvanceRippleBlinkTimers(void);
+void AdvanceTouchRipples(void);
+void SetSubBlendFadeRequested(void);
 BOOL func_ov008_020df0bc(void);
-void func_ov008_020df0d8(void);
+void DrawGlyphsIfStateInRange(void);
 void AdvanceSubScreenState(void);
 void LoadScreenGraphics(void);
 BOOL LoadStaffrollAndEndFiles(void);
