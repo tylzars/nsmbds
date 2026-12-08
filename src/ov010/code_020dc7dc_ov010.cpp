@@ -53,7 +53,7 @@ s32 UnkStruct_02125c9c::TryInitOnCreate() {
     return 1;
 }
 
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline AngleLine::~AngleLine() {}
 
 inline UnkStruct_02125b80::~UnkStruct_02125b80() {}
 

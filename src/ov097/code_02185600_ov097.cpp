@@ -66,7 +66,7 @@ s32 SunaSurface::TryInitOnCreate() {
         mPointRanges[i].mY = shapePoints[i].mTargetY;
     }
     for (i = 0; i < 11; i++) {
-        mSegments[i].func_0201b918(this, mPoints[i].mX, mPoints[i].mY, (mPoints + 1)[i].mX, (mPoints + 1)[i].mY);
+        mSegments[i].SetupFromArgs(this, mPoints[i].mX, mPoints[i].mY, (mPoints + 1)[i].mX, (mPoints + 1)[i].mY);
         mSegments[i].mUnk_4e |= 0x23;
         mSegments[i].mUnk_51 = 1;
         mSegments[i].mUnk_55 = 14;
@@ -221,7 +221,7 @@ void SunaSurface::AdvanceRampUpState() {
         mPoints[i].mY = (((s64) heightSpan * heightFraction + 0x800) >> 12);
     }
     for (i = 0; i < 11; i++) {
-        mSegments[i].func_0201b88c(mPoints[i].mX, mPoints[i].mY, mPoints[i + 1].mX, mPoints[i + 1].mY);
+        mSegments[i].SortCoordinatesLeftToRight(mPoints[i].mX, mPoints[i].mY, mPoints[i + 1].mX, mPoints[i + 1].mY);
     }
 }
 
@@ -255,7 +255,7 @@ void SunaSurface::AdvanceRampDownState() {
         mPoints[i].mY = (((s64) heightSpan * heightFraction + 0x800) >> 12);
     }
     for (i = 0; i < 11; i++) {
-        mSegments[i].func_0201b88c(mPoints[i].mX, mPoints[i].mY, mPoints[i + 1].mX, mPoints[i + 1].mY);
+        mSegments[i].SortCoordinatesLeftToRight(mPoints[i].mX, mPoints[i].mY, mPoints[i + 1].mX, mPoints[i + 1].mY);
     }
 }
 

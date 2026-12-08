@@ -38,7 +38,7 @@ class UnkStruct_02185d68 {
 public:
     UnkStruct_02185d68();
 
-    /* 00 */ UnkStruct_020030e8 mUnk_00;
+    /* 00 */ AngleLine mUnk_00;
     /* 70 */ UnkStruct_020030d8 mUnk_70;
     /* 7c */ UnkStruct_020030d8 mUnk_7c;
     /* 88 */ u16 mUnk_88;
@@ -130,7 +130,7 @@ public:
     /* 4a9 */ u8 mUnk_4a9;
     /* 4aa */ u8 mUnk_4aa;
     /* 4ab */ u8 mUnk_4ab;
-    /* 4ac */ UnkStruct_020030e8 mUnk_4ac;
+    /* 4ac */ AngleLine mUnk_4ac;
 };
 
 BOOL ResetNextZIndex(void);

@@ -128,31 +128,31 @@ void PlainRideHeightMushroom::ResolveContactWithPlayer(Collider *a, ReactiveObje
 }
 
 void PlainRideHeightMushroom::AddLines() {
-    UnkStruct_020030e8 *lines = mLines;
+    AngleLine *lines = mLines;
     lines[0].AddToList();
     lines[1].AddToList();
     lines[2].AddToList();
 }
 
 void PlainRideHeightMushroom::RemoveLines() {
-    UnkStruct_020030e8 *lines = mLines;
+    AngleLine *lines = mLines;
     lines[0].RemoveFromList();
     lines[1].RemoveFromList();
     lines[2].RemoveFromList();
 }
 
 void PlainRideHeightMushroom::RefreshLines(PlaneVector *center, s32 topOffset) {
-    UnkStruct_020030e8 *lines = mLines;
+    AngleLine *lines = mLines;
     PlaneVector sidePoint;
-    lines[0].mUnk_64 = topOffset;
-    lines[0].mUnk_58.mX = center->mX;
-    lines[0].mUnk_58.mY = center->mY;
+    lines[0].mSideOffset = topOffset;
+    lines[0].mOffset.mX = center->mX;
+    lines[0].mOffset.mY = center->mY;
     sidePoint.mX = mHalfWidth + center->mX;
     sidePoint.mY = topOffset + center->mY;
-    lines[1].mUnk_58.mX = sidePoint.mX;
-    lines[1].mUnk_58.mY = sidePoint.mY;
-    lines[2].mUnk_58.mX = -sidePoint.mX;
-    lines[2].mUnk_58.mY = sidePoint.mY;
+    lines[1].mOffset.mX = sidePoint.mX;
+    lines[1].mOffset.mY = sidePoint.mY;
+    lines[2].mOffset.mX = -sidePoint.mX;
+    lines[2].mOffset.mY = sidePoint.mY;
 }
 
 void PlainRideHeightMushroom::AdvanceHeightToward(s32 target) {
@@ -198,8 +198,8 @@ void PlainRideHeightMushroom::AdvanceHeightToward(s32 target) {
 }
 
 s32 PlainRideHeightMushroom::GetRiderContactCode() {
-    UnkStruct_020030e8 *line = mLines;
-    UnkStruct_020030e8 *linesEnd = line + 3;
+    AngleLine *line = mLines;
+    AngleLine *linesEnd = line + 3;
     do {
         LineAttachment *attachment = line->mUnk_10;
         while (attachment != NULL) {
@@ -338,7 +338,7 @@ BOOL PlainRideHeightMushroom::AdvanceTowardStartHeight(s32 a) {
 
 s32 PlainRideHeightMushroom::TryInitOnCreate() {
     s32 halfStartHeight;
-    UnkStruct_020030e8 *lines;
+    AngleLine *lines;
     u32 creationValue;
     s32 halfWidth;
     s32 startHeight;
@@ -416,7 +416,7 @@ BOOL PlainRideHeightMushroom::AdvanceNormalState() {
     }
     AdvanceCurrentFunc(0);
     mDrawer.func_ov049_02147094(mHeight);
-    UnkStruct_020030e8 *lines = mLines;
+    AngleLine *lines = mLines;
     lines[0].RefreshPointsFromOwner();
     lines[1].RefreshPointsFromOwner();
     lines[2].RefreshPointsFromOwner();

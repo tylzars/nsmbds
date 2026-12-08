@@ -19,7 +19,7 @@
 #include "main/code_020204d0.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline AngleLine::~AngleLine() {}
 
 static const s32 data_ov096_unused[2] = {0, 0};
 

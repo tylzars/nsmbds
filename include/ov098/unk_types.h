@@ -203,7 +203,7 @@ public:
     /* 5cc */ SmoothedValue mFirstSlotSag;
     /* 5ec */ SmoothedValue mSecondSlotSag;
     /* 60c */ ModelRender mRopeEndNsbmd;
-    /* 69c */ UnkStruct_020030e8 mEndBounds[2];
+    /* 69c */ AngleLine mEndBounds[2];
     /* 77c */ UnkStruct_020030d8 mCurvePoints[4];
     /* 7ac */ s32 mHalfLength;
     /* 7b0 */ u8 mPrevContactSlots;
@@ -232,7 +232,7 @@ public:
 
     /* 3f4 */ Unk02189884Fn mCurrentFunc;
     /* 3fc */ ModelRender mModel;
-    /* 48c */ UnkStruct_020030e8 mBounds;
+    /* 48c */ AngleLine mBounds;
     /* 4fc */ s32 mPitchOffset;
     /* 500 */ u16 mWaveAngle;
     /* 502 */ u16 mWaveAmplitude;

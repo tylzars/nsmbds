@@ -28,7 +28,7 @@
 #include "main/code_020204d0.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline AngleLine::~AngleLine() {}
 
 inline Vector::Vector() {}
 

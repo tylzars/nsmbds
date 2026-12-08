@@ -17,7 +17,7 @@ static inline BOOL func_ov010_020e8410_inline(SlotPlayer *a) {
 
 inline Vector::Vector() {}
 
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline AngleLine::~AngleLine() {}
 
 Bone0KindModel::Bone0KindModel() {}
 

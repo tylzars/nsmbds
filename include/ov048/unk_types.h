@@ -43,7 +43,7 @@ public:
     /* 3f4 */ Unk021487fcFn mCurrentFunc;
 // Slot 0 is the W_kusari model, slot 1 the W_rift model.
     /* 3fc */ ModelRender mModels[2];
-    /* 51c */ UnkStruct_020030e8 mLine;
+    /* 51c */ AngleLine mLine;
     /* 58c */ s32 mHomeY;
     /* 590 */ s32 mOffsetY;
     /* 594 */ s32 mOffsetSpeedY;
@@ -73,7 +73,7 @@ public:
 
     /* 3f4 */ Unk02148934Fn mCurrentFunc;
     /* 3fc */ ModelRender mBalanceANsbmd;
-    /* 48c */ UnkStruct_020030e8 mUnk_48c;
+    /* 48c */ AngleLine mUnk_48c;
     /* 4fc */ u8 pad_4fc[4];
     /* 500 */ s16 mUnk_500;
     /* 502 */ s16 mUnk_502;

@@ -50,7 +50,7 @@ public:
     void InitPoints();
 
     /* 3f4 */ CloudSurfaceDrawer mDrawer;
-    /* 41c */ UnkStruct_020030a4 mSegments[0x23];
+    /* 41c */ TwoPointLine mSegments[0x23];
     /* 136c */ UnkStruct_020030d8 mCollisionPoints[0x24];
     /* 151c */ UnkStruct_020030d8 mControlPoints[0x24];
     /* 16cc */ UnkStruct_020030d8 mCurvePoints[0x89];
@@ -61,7 +61,7 @@ public:
     /* 1e5c */ s32 mTargetByteCount;
     /* 1e60 */ UnkStruct_020030d8 *mCollisionPointsEnd;
     /* 1e64 */ UnkStruct_020030d8 *mControlPointsEnd;
-    /* 1e68 */ UnkStruct_020030a4 *mSegmentsEnd;
+    /* 1e68 */ TwoPointLine *mSegmentsEnd;
     /* 1e6c */ u8 mLastSegmentIndex;
     /* 1e6d */ u8 pad_1e6d[3];
 };

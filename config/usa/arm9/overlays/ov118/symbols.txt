@@ -1,20 +1,20 @@
-_ZN18UnkStruct_0218fc44D1Ev kind:function(arm,size=0x5c) addr:0x0218c7c0 weak
-_ZN18UnkStruct_0218fc44D0Ev kind:function(arm,size=0x64) addr:0x0218c81c weak
-_ZN18UnkStruct_0218fc447ReleaseEv kind:function(arm,size=0x8) addr:0x0218c880
-_ZN18UnkStruct_0218fc4418NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x0218c888
-_ZN18UnkStruct_0218fc4419func_ov118_0218c88cEv kind:function(arm,size=0x1c) addr:0x0218c88c
-_ZN18UnkStruct_0218fc4410DrawObjectEv kind:function(arm,size=0x88) addr:0x0218c8a8
-_ZN18UnkStruct_0218fc4413UpdateMaskBitEv kind:function(arm,size=0xc8) addr:0x0218c930
-_ZN18UnkStruct_0218fc4418AdvanceNormalStateEv kind:function(arm,size=0x2c) addr:0x0218c9f8
-_ZN18UnkStruct_0218fc4415TryInitOnCreateEv kind:function(arm,size=0xc0) addr:0x0218ca24
-_ZN18UnkStruct_0218fc4419func_ov118_0218cae4Ev kind:function(arm,size=0x58) addr:0x0218cae4
-_ZN18UnkStruct_0218fc4419DisableOnSecondStepEi kind:function(arm,size=0x94) addr:0x0218cb3c
-_ZN18UnkStruct_0218fc4418EnableOnSecondStepEi kind:function(arm,size=0x94) addr:0x0218cbd0
-_ZN18UnkStruct_0218fc4419func_ov118_0218cc64Ei kind:function(arm,size=0x1c) addr:0x0218cc64
-_ZN18UnkStruct_0218fc4427AdvanceCurrentFuncOrDefaultEi kind:function(arm,size=0x60) addr:0x0218cc80
-_ZN18UnkStruct_0218fc4414SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xd4) addr:0x0218cce0
-_Z19func_ov118_0218cdb4P8ColliderS0_ kind:function(arm,size=0x14c) addr:0x0218cdb4
-_Z19func_ov118_0218cf00v kind:function(arm,size=0x2c) addr:0x0218cf00
+_ZN12FlagEntranceD1Ev kind:function(arm,size=0x5c) addr:0x0218c7c0 weak
+_ZN12FlagEntranceD0Ev kind:function(arm,size=0x64) addr:0x0218c81c weak
+_ZN12FlagEntrance7ReleaseEv kind:function(arm,size=0x8) addr:0x0218c880
+_ZN12FlagEntrance18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x0218c888
+_ZN12FlagEntrance21LoadFlagEntranceFilesEv kind:function(arm,size=0x1c) addr:0x0218c88c
+_ZN12FlagEntrance10DrawObjectEv kind:function(arm,size=0x88) addr:0x0218c8a8
+_ZN12FlagEntrance13UpdateMaskBitEv kind:function(arm,size=0xc8) addr:0x0218c930
+_ZN12FlagEntrance18AdvanceNormalStateEv kind:function(arm,size=0x2c) addr:0x0218c9f8
+_ZN12FlagEntrance15TryInitOnCreateEv kind:function(arm,size=0xc0) addr:0x0218ca24
+_ZN12FlagEntrance24StartEntranceFromContactEv kind:function(arm,size=0x58) addr:0x0218cae4
+_ZN12FlagEntrance19DisableOnSecondStepEi kind:function(arm,size=0x94) addr:0x0218cb3c
+_ZN12FlagEntrance18EnableOnSecondStepEi kind:function(arm,size=0x94) addr:0x0218cbd0
+_ZN12FlagEntrance20AdvanceFirstStepOnlyEi kind:function(arm,size=0x1c) addr:0x0218cc64
+_ZN12FlagEntrance27AdvanceCurrentFuncOrDefaultEi kind:function(arm,size=0x60) addr:0x0218cc80
+_ZN12FlagEntrance14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xd4) addr:0x0218cce0
+_Z26ResolveFlagEntranceContactP8ColliderS0_ kind:function(arm,size=0x14c) addr:0x0218cdb4
+_Z18CreateFlagEntrancev kind:function(arm,size=0x2c) addr:0x0218cf00
 _ZN10SavageLiftD1Ev kind:function(arm,size=0x8c) addr:0x0218cf2c weak
 _ZN10SavageLiftD0Ev kind:function(arm,size=0x94) addr:0x0218cfb8 weak
 _ZN10SavageLift7ReleaseEv kind:function(arm,size=0x24) addr:0x0218d04c
@@ -90,7 +90,7 @@ _ZN3Dip5StartEP11PlaneVectorji kind:function(arm,size=0xe0) addr:0x0218f8f4
 _ZN3Dip5ResetEi kind:function(arm,size=0x38) addr:0x0218f9d4
 _ZN3Dip20AdvanceEaseToLowestYEv kind:function(arm,size=0x60) addr:0x0218fa0c
 _ZN3Dip10NopAdvanceEv kind:function(arm,size=0x4) addr:0x0218fa6c
-data_ov118_0218fa70 kind:data(word[7]) addr:0x0218fa70
+gFlagEntranceColliderParams kind:data(word[7]) addr:0x0218fa70
 gSequenceTable kind:data(word[28]) addr:0x0218fa8c
 gAnglePerFrameBySide kind:data(any) addr:0x0218fafc
 gJointOffset kind:data(any) addr:0x0218fb00
@@ -102,7 +102,7 @@ __sinit_code_0218dd28_ov118.cpp kind:function(arm,size=0xe0) addr:0x0218fb0c loc
 @3538 kind:data(any) addr:0x0218fc18 local
 @3532 kind:data(any) addr:0x0218fc20 local
 @3526 kind:data(any) addr:0x0218fc28 local
-data_ov118_0218fc30 kind:data(any) addr:0x0218fc30
+gFlagEntranceRecord kind:data(any) addr:0x0218fc30
 @2405 kind:data(any) addr:0x0218fd50 local
 @2417 kind:data(any) addr:0x0218fd58 local
 @2393 kind:data(any) addr:0x0218fd60 local
@@ -133,6 +133,6 @@ _ZGVkindHandlers$2434 kind:bss addr:0x02190160 local
 kindHandlers$2434 kind:bss(size=0x38) addr:0x02190164 local
 gStateAdvanceFuncs kind:bss addr:0x0219019c
 gStateEnterFuncs kind:bss(size=0x20) addr:0x021901bc
-_ZTV18UnkStruct_0218fc44 kind:data(word[69]) addr:0x0218fc3c
+_ZTV12FlagEntrance kind:data(word[69]) addr:0x0218fc3c
 _ZTV10SavageLift kind:data(word[69]) addr:0x0218fd94
 _ZTV14DippingSurface kind:data(word[69]) addr:0x02190040

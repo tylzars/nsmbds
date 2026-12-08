@@ -30,7 +30,7 @@
 #include "code_02044cc8.h"
 
 inline Vector::Vector() {}
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline AngleLine::~AngleLine() {}
 
 ProcessKindRecord gSeesawMushroomRecord = {{CreateSeesawMushroom, 0xbe, 0xec}, LoadSeesawMushroomFiles};
 
@@ -50,7 +50,7 @@ s32 SeesawMushroom::TryCreateModelsOrLocateTexture() {
 void SeesawMushroom::RefreshLinesAtAngle(u16 angle) {
     PlaneVector *lineCenter = &mLineCenter;
     s16 angleValue = angle;
-    UnkStruct_020030e8 *lines = mLines;
+    AngleLine *lines = mLines;
     lines[0].mAngle = angleValue;
     s32 limitState = 0;
     if (angleValue >= -0x2000 && angleValue <= 0x2000) {
@@ -86,8 +86,8 @@ void SeesawMushroom::RefreshLinesAtAngle(u16 angle) {
     rightPoint.mY += topCosineProduct;
     rightPoint.mX += lineCenter->mX;
     rightPoint.mY += lineCenter->mY;
-    lines[1].mUnk_58.mX = rightPoint.mX;
-    lines[1].mUnk_58.mY = rightPoint.mY;
+    lines[1].mOffset.mX = rightPoint.mX;
+    lines[1].mOffset.mY = rightPoint.mY;
     s16 rightAngle;
     if (angleValue < -0x1800) {
         rightAngle = angleValue;
@@ -113,8 +113,8 @@ void SeesawMushroom::RefreshLinesAtAngle(u16 angle) {
     leftPoint.mY += topCosineProduct;
     leftPoint.mX += lineCenter->mX;
     leftPoint.mY += lineCenter->mY;
-    lines[2].mUnk_58.mX = leftPoint.mX;
-    lines[2].mUnk_58.mY = leftPoint.mY;
+    lines[2].mOffset.mX = leftPoint.mX;
+    lines[2].mOffset.mY = leftPoint.mY;
     s16 leftAngle = angleValue;
     if (angleValue <= 0x1800) {
         leftAngle = angle + 0x12e4;
@@ -146,8 +146,8 @@ s32 SeesawMushroom::ComputeRestoringAcceleration() {
 
 s32 SeesawMushroom::ComputeRiderAccelerationOrHold() {
     s32 riderAcceleration = 0;
-    UnkStruct_020030e8 *line = mLines;
-    UnkStruct_020030e8 *linesEnd = line + 3;
+    AngleLine *line = mLines;
+    AngleLine *linesEnd = line + 3;
     do {
         LineAttachment *attachment = line->mUnk_10;
         while (attachment != 0) {
@@ -189,7 +189,7 @@ s32 SeesawMushroom::TryInitOnCreate() {
     s32 widthIndex = (mUnk_08 & 0x30) >> 4;
     mDrawer.InitSizes(widthIndex);
     mPos.y = mPos.y - 0x64000;
-    UnkStruct_020030e8 *lines = mLines;
+    AngleLine *lines = mLines;
     mDrawPos.x = mPos.x;
     mDrawPos.y = mPos.y;
     mDrawPos.z = mPos.z;
@@ -259,7 +259,7 @@ BOOL SeesawMushroom::AdvanceNormalState() {
         mAngle = 0x3000;
     }
     RefreshLinesAtAngle(mAngle);
-    UnkStruct_020030e8 *lines = mLines;
+    AngleLine *lines = mLines;
     lines[0].RefreshPointsFromOwner();
     lines[1].RefreshPointsFromOwner();
     lines[2].RefreshPointsFromOwner();
@@ -277,7 +277,7 @@ s32 SeesawMushroom::DrawObject() {
 }
 
 s32 SeesawMushroom::Release() {
-    UnkStruct_020030e8 *lines = mLines;
+    AngleLine *lines = mLines;
     lines[0].RemoveFromList();
     lines[1].RemoveFromList();
     lines[2].RemoveFromList();

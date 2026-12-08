@@ -4,7 +4,7 @@
 
 inline Vector::Vector() {}
 
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline AngleLine::~AngleLine() {}
 
 Unk02126be0 data_ov010_02126be0 = {func_ov010_020e933c, 0x1d0016, 0};
 

@@ -4,7 +4,7 @@
 
 inline Vector::Vector() {}
 
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline AngleLine::~AngleLine() {}
 
 Unk02126b7c gCountdownTimerRecord = {CreateCountdownTimer, 0x1a0013, 0};
 

@@ -4,7 +4,7 @@
 
 inline Vector::Vector() {}
 
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline AngleLine::~AngleLine() {}
 
 GuidedByObjectState::GuidedByObjectState() {
     mHorizontalOffset = 0;

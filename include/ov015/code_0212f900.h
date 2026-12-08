@@ -63,9 +63,9 @@ public:
     static BOOL LoadBossPackunFiles();
 
     /* 3f4 */ UnkStruct_02018fb8 mModelAndAnimation;
-    /* 4b8 */ UnkStruct_020030e8 mFirstBounds;
-    /* 528 */ UnkStruct_020030e8 mSecondBounds;
-    /* 598 */ UnkStruct_020030e8 mMiddleBounds;
+    /* 4b8 */ AngleLine mFirstBounds;
+    /* 528 */ AngleLine mSecondBounds;
+    /* 598 */ AngleLine mMiddleBounds;
     /* 608 */ s32 mColliderOffsetX;
     /* 60c */ s32 mColliderOffsetY;
     /* 610 */ s32 mColliderHalfWidth;

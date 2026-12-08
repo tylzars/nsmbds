@@ -39,7 +39,7 @@ s32 Kuruma4::TryCreateModelsOrLocateTexture() {
     return mKurumaLiftNsbtx.TryLocateTextureById(0x588);
 }
 
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline AngleLine::~AngleLine() {}
 
 BOOL Kuruma4::func_ov096_02186b50(PlaneVector *a) {
     return (GetTileValueAtFixedPos(a->mX, a->mY) & 0x10000) != 0;
@@ -106,8 +106,8 @@ void Kuruma4::func_ov096_02186888() {
         v2->mUnk_70.mX = data_02080304[v5 * 2 + 1] << 5;
         v2->mUnk_70.mY = data_02080304[v5 * 2] << 5;
         v1 += 0x4000;
-        v2->mUnk_00.mUnk_58.mX = v2->mUnk_70.mX;
-        v2->mUnk_00.mUnk_58.mY = v2->mUnk_70.mY;
+        v2->mUnk_00.mOffset.mX = v2->mUnk_70.mX;
+        v2->mUnk_00.mOffset.mY = v2->mUnk_70.mY;
         v2->mUnk_70.mX = v2->mUnk_70.mX + mPos.x;
         v2->mUnk_70.mY = v2->mUnk_70.mY + mPos.y;
         v2->mUnk_88 = v4;

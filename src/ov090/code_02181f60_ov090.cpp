@@ -30,7 +30,7 @@
 #include "code_02044cc8.h"
 
 inline Vector::Vector() {}
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline AngleLine::~AngleLine() {}
 
 ProcessKindRecord gPulsingMushroomRecord = {{CreatePulsingMushroom, 0xc1, 0xef}, LoadPulsingMushroomFiles};
 
@@ -175,14 +175,14 @@ static inline BOOL func_ov090_0218306c_inline(s32 a, s32 b) {
 }
 
 void PulsingMushroom::RefreshLines() {
-    UnkStruct_020030e8 *lines = mLines;
+    AngleLine *lines = mLines;
     s32 extraWidth = mExtraWidth;
     s32 halfWidth = (extraWidth >> 1) + 0xe000;
     s32 negatedHalfWidth = -halfWidth;
-    lines->func_0201bbe4(negatedHalfWidth, halfWidth);
+    lines->SetDistancesAndLength(negatedHalfWidth, halfWidth);
     s32 height = mHeight;
-    lines[1].mUnk_58 = PlaneVector(func_ov090_021830a4_inline(extraWidth), height);
-    func_ov000_020a8de8_inline(lines[2].mUnk_58, negatedHalfWidth, height);
+    lines[1].mOffset = PlaneVector(func_ov090_021830a4_inline(extraWidth), height);
+    func_ov000_020a8de8_inline(lines[2].mOffset, negatedHalfWidth, height);
 }
 
 BOOL PulsingMushroom::func_ov090_0218306c(LineAttachment *a) {
@@ -449,7 +449,7 @@ s32 PulsingMushroom::TryInitOnCreate() {
     mCapThicknessAmplitude = 0x8000;
     mDrawer.InitSizes(&mPos, height, 0x20000);
     mExtraWidthAmplitude = gExtraWidthAmplitudes[(creationValue & 0x100) >> 8];
-    UnkStruct_020030e8 *lines = mLines;
+    AngleLine *lines = mLines;
     mHeight = height;
     lines[0].SetupFromArgs(this, 0, 0, height, 0, 0, 0, 0, 0);
     lines[0].mUnk_55 = 11;
@@ -463,7 +463,7 @@ s32 PulsingMushroom::TryInitOnCreate() {
     lines[2].mUnk_55 = 11;
     lines[2].mUnk_4e = 0x80;
     lines[2].mUnk_4e = lines[2].mUnk_4e | 0x400;
-    UnkStruct_020030e8 *lineSet = mLines;
+    AngleLine *lineSet = mLines;
     lineSet[0].AddToList();
     lineSet[1].AddToList();
     lineSet[2].AddToList();
@@ -484,7 +484,7 @@ BOOL PulsingMushroom::AdvanceNormalState() {
     }
     AdvanceCurrentFunc(0);
     mPrevExtraWidth = mExtraWidth;
-    UnkStruct_020030e8 *lines = mLines;
+    AngleLine *lines = mLines;
     lines[0].RefreshPointsFromOwner();
     lines[1].RefreshPointsFromOwner();
     lines[2].RefreshPointsFromOwner();
@@ -499,7 +499,7 @@ s32 PulsingMushroom::DrawObject() {
 }
 
 s32 PulsingMushroom::Release() {
-    UnkStruct_020030e8 *lines = mLines;
+    AngleLine *lines = mLines;
     lines[0].RemoveFromList();
     lines[1].RemoveFromList();
     lines[2].RemoveFromList();

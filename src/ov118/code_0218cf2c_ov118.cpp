@@ -18,7 +18,7 @@
 
 inline Vector::Vector() {}
 
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline AngleLine::~AngleLine() {}
 
 Process *func_ov118_0218dce0(void) {
     return new SavageLift;

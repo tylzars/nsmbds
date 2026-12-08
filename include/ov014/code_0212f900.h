@@ -75,9 +75,9 @@ public:
     /* 5a4 */ s32 mColliderHalfHeight;
     /* 5a8 */ Unk021330fcFn mCurrentFunc;
     /* 5b0 */ Unk021330fcFn mResumeFunc;
-    /* 5b8 */ UnkStruct_020030a4 mMiddleBounds;
-    /* 628 */ UnkStruct_020030a4 mLeftBounds;
-    /* 698 */ UnkStruct_020030a4 mRightBounds;
+    /* 5b8 */ TwoPointLine mMiddleBounds;
+    /* 628 */ TwoPointLine mLeftBounds;
+    /* 698 */ TwoPointLine mRightBounds;
     /* 708 */ Vector mAimNodePos;
     /* 718 */ Vector mBoundsAnchorPos;
     /* 728 */ Vector mFirstFootstepPos;

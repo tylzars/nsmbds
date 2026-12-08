@@ -71,7 +71,7 @@ public:
     void AdvanceUntilFlagSet();
     void func_ov097_02185b74();
 
-    /* 3f4 */ UnkStruct_020030a4 mSegments[11];
+    /* 3f4 */ TwoPointLine mSegments[11];
     /* 8c4 */ UnkStruct_020030d8 mPoints[12];
     /* 954 */ UnkStruct_020030d8 mPointRanges[12];
     /* 9e4 */ SmoothedValue mHeightFraction;

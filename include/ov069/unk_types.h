@@ -64,7 +64,7 @@ public:
     /* 4bc */ ModelRender mGoremHead1Nsbmd;
     /* 54c */ AnimationHolder mGoremNsbtp;
     /* 578 */ AnimationHolder mGoremHeadNsbtp;
-    /* 5a4 */ UnkStruct_020030e8 mUnk_5a4;
+    /* 5a4 */ AngleLine mUnk_5a4;
     /* 614 */ u8 pad_614[8];
     /* 61c */ Bounds mHeadBounds;
     /* 688 */ BoundsRecord mHeadBoundsRecord;

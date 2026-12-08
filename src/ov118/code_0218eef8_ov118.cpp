@@ -21,7 +21,7 @@
 #include "main/code_020204d0.h"
 
 inline Vector::Vector() {}
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline AngleLine::~AngleLine() {}
 void Dip::NopAdvance() {}
 
 void Dip::AdvanceEaseToLowestY() {

@@ -80,7 +80,7 @@ static inline Unk0218ba40Fn func_ov109_021899e0_inline15() {
 
 inline Vector::Vector() {}
 
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline AngleLine::~AngleLine() {}
 
 void PathTileChainEnd::AdvancePathIndex() {
     if (mOwner == NULL) {

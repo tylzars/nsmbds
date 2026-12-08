@@ -203,7 +203,7 @@ public:
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02184c9cFn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020030e8 mLines[3];
+    /* 3f4 */ AngleLine mLines[3];
     /* 544 */ RockingMushroomDrawer mDrawer;
     /* 6c8 */ Vector mDrawPos;
     /* 6d8 */ Unk02184c9cFn mCurrentFunc;
@@ -263,7 +263,7 @@ public:
     s32 ComputeRestoringAcceleration();
     void RefreshLinesAtAngle(u16 a);
 
-    /* 3f4 */ UnkStruct_020030e8 mLines[3];
+    /* 3f4 */ AngleLine mLines[3];
     /* 544 */ SeesawMushroomDrawer mDrawer;
     /* 6c4 */ Vector mDrawPos;
     /* 6d4 */ PlaneVector mLineCenter;
@@ -311,7 +311,7 @@ public:
     void FlushBufferAndDrawAtPosition();
     void NopDraw();
 
-    /* 3f4 */ UnkStruct_020030e8 mLines[3];
+    /* 3f4 */ AngleLine mLines[3];
     /* 544 */ RideHeightMushroomDrawer mDrawer;
     /* 578 */ Unk0218509cFn mDrawFunc;
     /* 580 */ Unk0218509cFnB mCurrentFunc;
@@ -360,7 +360,7 @@ public:
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02185244Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020030e8 mLines[3];
+    /* 3f4 */ AngleLine mLines[3];
     /* 544 */ PulsingMushroomDrawer mDrawer;
     /* 6d8 */ Vector mUnk_6d8;
     /* 6e8 */ Unk02185244Fn mCurrentFunc;
@@ -390,7 +390,7 @@ public:
     void LaunchPlayersAndStartSpring();
     void RefreshDisplacement();
 
-    /* 3f4 */ UnkStruct_020030e8 mLine;
+    /* 3f4 */ AngleLine mLine;
     /* 464 */ SpringMushroomDrawer mDrawer;
     /* 5e0 */ u8 mBoostWindowBySlot[2][2];
     /* 5e4 */ Vector mDrawPos;
@@ -430,7 +430,7 @@ public:
     /* 00 */ Vector mTipOffset;
     /* 10 */ u8 mSizeIndex;
     /* 11 */ u8 pad_11[3];
-    /* 14 */ UnkStruct_020030a4 mLines[3];
+    /* 14 */ TwoPointLine mLines[3];
     /* 164 */ PlaneVector mOutlinePoints[4];
     /* 194 */ UnkStruct_0217db60 mCapDrawer;
 };

@@ -14,7 +14,7 @@ inline Vector::Vector() {}
 
 Unk02125904 data_ov010_02125904 = {CreateVerticalQuadMover, 0xc800a1, LoadFileAndResetNextZIndex};
 
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline AngleLine::~AngleLine() {}
 
 VerticalQuadMover *CreateVerticalQuadMover(void) {
     return new VerticalQuadMover();

@@ -29,7 +29,7 @@
 
 inline Vector::Vector() {}
 
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline AngleLine::~AngleLine() {}
 
 Process *CreateTravelingRockingMushroom(void) {
     return new TravelingRockingMushroom;
@@ -191,7 +191,7 @@ s32 TravelingRockingMushroom::TryInitOnCreate() {
 
 BOOL TravelingRockingMushroom::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
-    UnkStruct_020030e8 *lines = mLines;
+    AngleLine *lines = mLines;
     lines[0].RefreshPointsFromOwner();
     lines[1].RefreshPointsFromOwner();
     lines[2].RefreshPointsFromOwner();

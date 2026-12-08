@@ -10,7 +10,7 @@
 #include "code_02061d7c.h"
 #include "code_01ff9010.h"
 
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline AngleLine::~AngleLine() {}
 
 inline Vector::Vector() {}
 

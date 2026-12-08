@@ -36,7 +36,7 @@ static inline BOOL func_ov020_02130a54_inline_b(SlotPlayer *a) {
     return FALSE;
 }
 
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline AngleLine::~AngleLine() {}
 
 Process *CreateDamagingEdgeMover() {
     return new DamagingEdgeMover;
@@ -142,13 +142,13 @@ void DamagingEdgeMover::UpdateSideLineOffsets() {
         axisVector.mX = 0;
         axisVector.mY = mAxisOffset;
     }
-    mSideLines[0].mUnk_58 = PlaneVector(axisVector.mX + 0x1000, axisVector.mY);
-    mSideLines[1].mUnk_58 = PlaneVector(axisVector.mX + mRightLineX, axisVector.mY);
+    mSideLines[0].mOffset = PlaneVector(axisVector.mX + 0x1000, axisVector.mY);
+    mSideLines[1].mOffset = PlaneVector(axisVector.mX + mRightLineX, axisVector.mY);
 }
 
 void DamagingEdgeMover::UpdateSideLinePoints() {
-    UnkStruct_020030e8 *p = mSideLines;
-    UnkStruct_020030e8 *q = mSideLines + 2;
+    AngleLine *p = mSideLines;
+    AngleLine *q = mSideLines + 2;
     do {
         p->RefreshPointsFromOwner();
         p++;
@@ -156,8 +156,8 @@ void DamagingEdgeMover::UpdateSideLinePoints() {
 }
 
 void DamagingEdgeMover::RemoveSideLines() {
-    UnkStruct_020030e8 *p = mSideLines;
-    UnkStruct_020030e8 *q = mSideLines + 2;
+    AngleLine *p = mSideLines;
+    AngleLine *q = mSideLines + 2;
     do {
         p->RemoveFromList();
         p++;

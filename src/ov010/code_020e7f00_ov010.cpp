@@ -22,7 +22,7 @@ extern "C" const ColliderParams data_ov010_02121e28 = {0, 0x10000, 0x8000, 0x400
 extern "C" const BoundsRect gThirdKindBoundsRect = {0, 0x10000, 0x10000, 0x10000};
 extern "C" const s32 gThirdKindVelocityXs[2] = {0x1400, -0x1400};
 
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline AngleLine::~AngleLine() {}
 
 ThirdKindModel::ThirdKindModel() {}
 

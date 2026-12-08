@@ -20,7 +20,7 @@
 #include "code_0205a094.h"
 
 inline Vector::Vector() {}
-inline UnkStruct_020030a4::~UnkStruct_020030a4() {}
+inline TwoPointLine::~TwoPointLine() {}
 
 const s32 gHeapSizeByKind[2] = {0x60, 0x40};
 const s32 gCreateVerticalOffsetByKind[2] = {0x30000, 0x18000};

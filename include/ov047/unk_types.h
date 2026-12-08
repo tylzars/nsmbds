@@ -41,8 +41,8 @@ public:
     void func_ov047_0214793c();
 
     /* 3f4 */ UnkStruct_02018fb8 mDossyNsbmdAndNsbca;
-    /* 4b8 */ UnkStruct_020030e8 mUnk_4b8[2];
-    /* 598 */ UnkStruct_020030a4 mUnk_598[2];
+    /* 4b8 */ AngleLine mUnk_4b8[2];
+    /* 598 */ TwoPointLine mUnk_598[2];
     /* 678 */ UnkStruct_0201c0f4 *mUnk_678[4];
     /* 688 */ UnkStruct_02148298 mUnk_688;
     /* 6b8 */ Vector mUnk_6b8;

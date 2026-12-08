@@ -29,7 +29,7 @@ static inline s32 func_ov069_0217743c_inline(s32 a) {
 
 inline Vector::Vector() {}
 
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline AngleLine::~AngleLine() {}
 
 Process *CreateGorem() {
     return new Gorem;
@@ -338,7 +338,7 @@ void Gorem::RefreshHeadBoundsFixed() {
         s32 countShiftedSecond = mHeadsRemaining << 12;
         mUnk_6b4.mSecond = (s32) (((s64) countShiftedSecond * 0x10000 + 0x800) >> 12) + 0xc000;
     } else {
-        mUnk_5a4.func_0201bc30(mNodePos.y - mPos.y + data_ov069_0217821c[headCount], mScale.y);
+        mUnk_5a4.SetScaledSideOffset(mNodePos.y - mPos.y + data_ov069_0217821c[headCount], mScale.y);
         mUnk_6b4.mSecond = 0x10000;
     }
 }
@@ -354,7 +354,7 @@ void Gorem::RefreshHeadBoundsFromNode() {
         s32 countShiftedSecond = mHeadsRemaining << 12;
         mUnk_6b4.mSecond = (s32) (((s64) countShiftedSecond * 0x10000 + 0x800) >> 12) + 0xc000;
     } else {
-        mUnk_5a4.func_0201bc30(mNodePos.y - mPos.y + data_ov069_02178208[headCount], mScale.y);
+        mUnk_5a4.SetScaledSideOffset(mNodePos.y - mPos.y + data_ov069_02178208[headCount], mScale.y);
         mUnk_6b4.mSecond = 0x10000;
     }
 }

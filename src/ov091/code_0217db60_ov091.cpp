@@ -11,11 +11,11 @@
 #include "autoload_3/data_02085b10.h"
 
 void UnkStruct_0217e228::InitSegments() {
-    UnkStruct_020030a4 *v1 = mSegments;
-    UnkStruct_020030a4 *v2 = v1 + 32;
+    TwoPointLine *v1 = mSegments;
+    TwoPointLine *v2 = v1 + 32;
     s32 v3 = 0;
     do {
-        v1->func_0201b918(this, v3, 0, v3 + 0x8000, 0);
+        v1->SetupFromArgs(this, v3, 0, v3 + 0x8000, 0);
         v1->mUnk_4e |= 1;
         v1->AddToList();
         v1++;
@@ -24,12 +24,12 @@ void UnkStruct_0217e228::InitSegments() {
 }
 
 void UnkStruct_0217e228::SetSegmentEnds() {
-    UnkStruct_020030a4 *v2 = mSegments;
-    UnkStruct_020030a4 *v3 = v2 + 32;
+    TwoPointLine *v2 = mSegments;
+    TwoPointLine *v3 = v2 + 32;
     s32 v4 = 0;
     s32 *v1 = mWaveValues;
     do {
-        v2->func_0201b88c(v4, v1[0], v4 + 0x8000, v1[1]);
+        v2->SortCoordinatesLeftToRight(v4, v1[0], v4 + 0x8000, v1[1]);
         v2++;
         v4 += 0x8000;
         v1++;
@@ -37,8 +37,8 @@ void UnkStruct_0217e228::SetSegmentEnds() {
 }
 
 void UnkStruct_0217e228::func_ov091_0217de34() {
-    UnkStruct_020030a4 *v1 = mSegments;
-    UnkStruct_020030a4 *v2 = v1 + 32;
+    TwoPointLine *v1 = mSegments;
+    TwoPointLine *v2 = v1 + 32;
     do {
         v1->RefreshPointsFromOwner();
         v1++;

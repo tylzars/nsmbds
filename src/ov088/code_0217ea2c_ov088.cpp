@@ -29,7 +29,7 @@
 
 inline Vector::Vector() {}
 
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline AngleLine::~AngleLine() {}
 
 ProcessKindRecord data_ov088_021821a0 = {{func_ov088_0217f384, 0xba, 0xe7}, LoadAJikuFilesAndResetNextZIndex};
 
@@ -83,8 +83,8 @@ void AJiku::AdvanceCurrentFunc(s32 a) {
 }
 
 void AJiku::func_ov088_0217f0e4() {
-    UnkStruct_020030e8 *v1 = mUnk_4c8;
-    UnkStruct_020030e8 *v2 = v1 + 4;
+    AngleLine *v1 = mUnk_4c8;
+    AngleLine *v2 = v1 + 4;
     do {
         v1->SetupFromArgs(this, 0, 0, 0x8000, 0x34000, -0x34000, 0, 0, 0);
         v1++;
@@ -92,8 +92,8 @@ void AJiku::func_ov088_0217f0e4() {
 }
 
 void AJiku::func_ov088_0217f0b0() {
-    UnkStruct_020030e8 *v1 = mUnk_4c8;
-    UnkStruct_020030e8 *v2 = v1 + 4;
+    AngleLine *v1 = mUnk_4c8;
+    AngleLine *v2 = v1 + 4;
     do {
         v1->RemoveFromList();
         v1++;
@@ -101,8 +101,8 @@ void AJiku::func_ov088_0217f0b0() {
 }
 
 void AJiku::func_ov088_0217f074() {
-    UnkStruct_020030e8 *v1 = mUnk_4c8;
-    UnkStruct_020030e8 *v2 = v1 + 4;
+    AngleLine *v1 = mUnk_4c8;
+    AngleLine *v2 = v1 + 4;
     do {
         v1->RefreshPointsFromOwner();
         v1++;
@@ -110,12 +110,12 @@ void AJiku::func_ov088_0217f074() {
 }
 
 void AJiku::DrawAtFourOffsets() {
-    UnkStruct_020030e8 *record = mUnk_4c8;
-    UnkStruct_020030e8 *recordsEnd = record + 4;
+    AngleLine *record = mUnk_4c8;
+    AngleLine *recordsEnd = record + 4;
     do {
         Vector position = mPos;
-        position.x = position.x + record->mUnk_58.mX;
-        position.y = position.y + record->mUnk_58.mY;
+        position.x = position.x + record->mOffset.mX;
+        position.y = position.y + record->mOffset.mY;
         position.x = position.x & -0x1000;
         position.y = position.y & -0x1000;
         G3_LoadMtx43(&data_02085b20);
@@ -127,22 +127,22 @@ void AJiku::DrawAtFourOffsets() {
 
 void AJiku::func_ov088_0217eee8() {
     s32 v1 = mRotation.mAngleZ;
-    UnkStruct_020030e8 *v2 = mUnk_4c8;
-    UnkStruct_020030e8 *v3 = v2 + 4;
+    AngleLine *v2 = mUnk_4c8;
+    AngleLine *v3 = v2 + 4;
     do {
         s32 v4 = (u16) v1 >> 4;
         s32 v5;
         v5 = data_02080304[v4 * 2 + 1];
         v5 = v5 * 0x60U;
-        v2->mUnk_58 = PlaneVector(v5, data_02080304[v4 * 2] * 0x60);
+        v2->mOffset = PlaneVector(v5, data_02080304[v4 * 2] * 0x60);
         v1 += 0x4000;
         v2++;
     } while (v2 < v3);
 }
 
 void AJiku::func_ov088_0217eeb4() {
-    UnkStruct_020030e8 *v1 = mUnk_4c8;
-    UnkStruct_020030e8 *v2 = v1 + 4;
+    AngleLine *v1 = mUnk_4c8;
+    AngleLine *v2 = v1 + 4;
     do {
         v1->RemoveFromList();
         v1++;
@@ -150,8 +150,8 @@ void AJiku::func_ov088_0217eeb4() {
 }
 
 void AJiku::func_ov088_0217ee80() {
-    UnkStruct_020030e8 *v1 = mUnk_4c8;
-    UnkStruct_020030e8 *v2 = v1 + 4;
+    AngleLine *v1 = mUnk_4c8;
+    AngleLine *v2 = v1 + 4;
     do {
         v1->AddToList();
         v1++;

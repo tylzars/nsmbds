@@ -19,7 +19,7 @@ static inline BOOL func_ov012_0212fcac_inline(s32 a, s32 b) {
 
 inline Vector::Vector() {}
 
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline AngleLine::~AngleLine() {}
 
 Process *CreateGoalFlag(void) {
     return new GoalFlag();

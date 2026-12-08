@@ -79,45 +79,47 @@ public:
 };
 
 struct Unk0201bc50A {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+    /* 00 */ s32 mOffsetX;
+    /* 04 */ s32 mOffsetY;
+    /* 08 */ s32 mSideOffset;
+    /* 0c */ s32 mEndDistance;
+    /* 10 */ s32 mStartDistance;
     /* 14 */ s16 mAngle;
     /* 16 */ u8 mUnk_16;
 };
 
-class UnkStruct_020030e8 : public UnkStruct_0201c0f4 {
+// AngleLine: end points are the owner position plus mOffset, moved along mAngle and across it by mSideOffset.
+class AngleLine : public UnkStruct_0201c0f4 {
 public:
-    UnkStruct_020030e8();
+    AngleLine();
     virtual void RefreshPointsFromOwner();
-    virtual ~UnkStruct_020030e8();
-    void func_0201bbe4(s32 a, s32 b);
-    void func_0201bc00(s32 a);
-    void func_0201bc18(s32 a);
-    void func_0201bc30(s32 a, s32 b);
+    virtual ~AngleLine();
+    void SetDistancesAndLength(s32 a, s32 b);
+    void SetStartDistanceAndLength(s32 a);
+    void SetEndDistanceAndLength(s32 a);
+    void SetScaledSideOffset(s32 a, s32 b);
     void SetupFromRecord(UnkStruct_020a0edc *a, Unk0201bc50A *b, const Vector *c);
     void SetupFromArgs(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e, s32 f, s16 g, u8 h, const Vector *i);
 
-    /* 0x58 */ UnkStruct_020030d8 mUnk_58;
-    /* 0x64 */ s32 mUnk_64;
-    /* 0x68 */ s32 mUnk_68;
-    /* 0x6c */ s32 mUnk_6c;
+    /* 0x58 */ UnkStruct_020030d8 mOffset;
+    /* 0x64 */ s32 mSideOffset;
+    /* 0x68 */ s32 mEndDistance;
+    /* 0x6c */ s32 mStartDistance;
 };
 
-class UnkStruct_020030a4 : public UnkStruct_0201c0f4 {
+// TwoPointLine: end points are the owner position plus mLeftOffset and mRightOffset; the angle comes from them.
+class TwoPointLine : public UnkStruct_0201c0f4 {
 public:
-    UnkStruct_020030a4();
+    TwoPointLine();
     virtual void RefreshPointsFromOwner();
-    virtual ~UnkStruct_020030a4();
-    void func_0201b88c(s32 a, s32 b, s32 c, s32 d);
-    void func_0201b8c0(PlaneVector a, PlaneVector b);
-    void func_0201b918(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e);
-    void func_0201b964(UnkStruct_020a0edc *a, UnkStruct_020030d8 *b, UnkStruct_020030d8 *c);
+    virtual ~TwoPointLine();
+    void SortCoordinatesLeftToRight(s32 a, s32 b, s32 c, s32 d);
+    void SortPointsLeftToRight(PlaneVector a, PlaneVector b);
+    void SetupFromArgs(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e);
+    void SetupFromPoints(UnkStruct_020a0edc *a, UnkStruct_020030d8 *b, UnkStruct_020030d8 *c);
 
-    /* 0x58 */ UnkStruct_020030d8 mUnk_58;
-    /* 0x64 */ UnkStruct_020030d8 mUnk_64;
+    /* 0x58 */ UnkStruct_020030d8 mLeftOffset;
+    /* 0x64 */ UnkStruct_020030d8 mRightOffset;
 };
 
 class UnkStruct_0201afec : public UnkStruct_0201c0f4 {

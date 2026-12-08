@@ -821,74 +821,74 @@ void UnkStruct_0201c0f4::CarryRidersAlongLine() {
 
 void UnkStruct_0201c0f4::func_v4() {}
 
-UnkStruct_020030e8::UnkStruct_020030e8() {
+AngleLine::AngleLine() {
     mUnk_50 = 0;
 }
 
-void UnkStruct_020030e8::SetupFromArgs(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e, s32 f, s16 g, u8 h,
-                                       const Vector *i) {
-    mUnk_04 = a;
-    if (i == 0) {
-        mUnk_58.mX = b;
-        mUnk_58.mY = c;
-        mUnk_64 = d;
-        mUnk_68 = e;
-        mUnk_6c = f;
+void AngleLine::SetupFromArgs(UnkStruct_020a0edc *owner, s32 offsetHorizontal, s32 offsetVertical, s32 d,
+                              s32 endDistance, s32 startDistance, s16 angle, u8 h, const Vector *scale) {
+    mUnk_04 = owner;
+    if (scale == 0) {
+        mOffset.mX = offsetHorizontal;
+        mOffset.mY = offsetVertical;
+        mSideOffset = d;
+        mEndDistance = endDistance;
+        mStartDistance = startDistance;
     } else {
-        mUnk_58.mX = (s32) (((s64) b * i->x + 0x800) >> 12);
-        mUnk_58.mY = (s32) (((s64) c * i->y + 0x800) >> 12);
-        mUnk_64 = (s32) (((s64) d * i->y + 0x800) >> 12);
-        mUnk_68 = (s32) (((s64) e * i->x + 0x800) >> 12);
-        mUnk_6c = (s32) (((s64) f * i->x + 0x800) >> 12);
+        mOffset.mX = (s32) (((s64) offsetHorizontal * scale->x + 0x800) >> 12);
+        mOffset.mY = (s32) (((s64) offsetVertical * scale->y + 0x800) >> 12);
+        mSideOffset = (s32) (((s64) d * scale->y + 0x800) >> 12);
+        mEndDistance = (s32) (((s64) endDistance * scale->x + 0x800) >> 12);
+        mStartDistance = (s32) (((s64) startDistance * scale->x + 0x800) >> 12);
     }
-    mAngle = g;
+    mAngle = angle;
     mUnk_53 = h;
-    mUnk_44 = mUnk_68 - mUnk_6c;
+    mUnk_44 = mEndDistance - mStartDistance;
     RefreshPointsFromOwner();
 }
 
-void UnkStruct_020030e8::SetupFromRecord(UnkStruct_020a0edc *a, Unk0201bc50A *b, const Vector *c) {
-    mUnk_04 = a;
-    if (c == 0) {
-        mUnk_58.mX = b->mUnk_00;
-        mUnk_58.mY = b->mUnk_04;
-        mUnk_64 = b->mUnk_08;
-        mUnk_68 = b->mUnk_0c;
-        mUnk_6c = b->mUnk_10;
+void AngleLine::SetupFromRecord(UnkStruct_020a0edc *owner, Unk0201bc50A *record, const Vector *scale) {
+    mUnk_04 = owner;
+    if (scale == 0) {
+        mOffset.mX = record->mOffsetX;
+        mOffset.mY = record->mOffsetY;
+        mSideOffset = record->mSideOffset;
+        mEndDistance = record->mEndDistance;
+        mStartDistance = record->mStartDistance;
     } else {
-        mUnk_58.mX = (s32) (((s64) b->mUnk_00 * c->x + 0x800) >> 12);
-        mUnk_58.mY = (s32) (((s64) b->mUnk_04 * c->y + 0x800) >> 12);
-        mUnk_64 = (s32) (((s64) b->mUnk_08 * c->y + 0x800) >> 12);
-        mUnk_68 = (s32) (((s64) b->mUnk_0c * c->x + 0x800) >> 12);
-        mUnk_6c = (s32) (((s64) b->mUnk_10 * c->x + 0x800) >> 12);
+        mOffset.mX = (s32) (((s64) record->mOffsetX * scale->x + 0x800) >> 12);
+        mOffset.mY = (s32) (((s64) record->mOffsetY * scale->y + 0x800) >> 12);
+        mSideOffset = (s32) (((s64) record->mSideOffset * scale->y + 0x800) >> 12);
+        mEndDistance = (s32) (((s64) record->mEndDistance * scale->x + 0x800) >> 12);
+        mStartDistance = (s32) (((s64) record->mStartDistance * scale->x + 0x800) >> 12);
     }
-    mAngle = b->mAngle;
-    mUnk_53 = b->mUnk_16;
-    mUnk_44 = mUnk_68 - mUnk_6c;
+    mAngle = record->mAngle;
+    mUnk_53 = record->mUnk_16;
+    mUnk_44 = mEndDistance - mStartDistance;
     RefreshPointsFromOwner();
 }
 
-void UnkStruct_020030e8::func_0201bc30(s32 a, s32 b) {
-    mUnk_64 = (s32) (((s64) a * b + 0x800) >> 12);
+void AngleLine::SetScaledSideOffset(s32 offset, s32 scale) {
+    mSideOffset = (s32) (((s64) offset * scale + 0x800) >> 12);
 }
 
-void UnkStruct_020030e8::func_0201bc18(s32 a) {
-    mUnk_68 = a;
-    mUnk_44 = mUnk_68 - mUnk_6c;
+void AngleLine::SetEndDistanceAndLength(s32 endDistance) {
+    mEndDistance = endDistance;
+    mUnk_44 = mEndDistance - mStartDistance;
 }
 
-void UnkStruct_020030e8::func_0201bc00(s32 a) {
-    mUnk_6c = a;
-    mUnk_44 = mUnk_68 - mUnk_6c;
+void AngleLine::SetStartDistanceAndLength(s32 startDistance) {
+    mStartDistance = startDistance;
+    mUnk_44 = mEndDistance - mStartDistance;
 }
 
-void UnkStruct_020030e8::func_0201bbe4(s32 a, s32 b) {
-    mUnk_6c = a;
-    mUnk_68 = b;
-    mUnk_44 = mUnk_68 - mUnk_6c;
+void AngleLine::SetDistancesAndLength(s32 startDistance, s32 endDistance) {
+    mStartDistance = startDistance;
+    mEndDistance = endDistance;
+    mUnk_44 = mEndDistance - mStartDistance;
 }
 
-void UnkStruct_020030e8::RefreshPointsFromOwner() {
+void AngleLine::RefreshPointsFromOwner() {
     s32 i;
     s32 s;
     s32 c;
@@ -902,14 +902,15 @@ void UnkStruct_020030e8::RefreshPointsFromOwner() {
     s = data_02080304[i];
     c = data_02080304[i + 1];
     m = p->x & data_02085aa4;
-    mUnk_14.mX =
-        m + (mUnk_58.mX + ((s32) (((s64) mUnk_68 * c + 0x800) >> 12) - (s32) (((s64) mUnk_64 * s + 0x800) >> 12)));
+    mUnk_14.mX = m + (mOffset.mX +
+                      ((s32) (((s64) mEndDistance * c + 0x800) >> 12) - (s32) (((s64) mSideOffset * s + 0x800) >> 12)));
     mUnk_14.mY =
-        p->y + (mUnk_58.mY + ((s32) (((s64) mUnk_68 * s + 0x800) >> 12) + (s32) (((s64) mUnk_64 * c + 0x800) >> 12)));
-    mUnk_20.mX =
-        m + (mUnk_58.mX + ((s32) (((s64) mUnk_6c * c + 0x800) >> 12) - (s32) (((s64) mUnk_64 * s + 0x800) >> 12)));
-    mUnk_20.mY =
-        p->y + (mUnk_58.mY + ((s32) (((s64) mUnk_6c * s + 0x800) >> 12) + (s32) (((s64) mUnk_64 * c + 0x800) >> 12)));
+        p->y +
+        (mOffset.mY + ((s32) (((s64) mEndDistance * s + 0x800) >> 12) + (s32) (((s64) mSideOffset * c + 0x800) >> 12)));
+    mUnk_20.mX = m + (mOffset.mX + ((s32) (((s64) mStartDistance * c + 0x800) >> 12) -
+                                    (s32) (((s64) mSideOffset * s + 0x800) >> 12)));
+    mUnk_20.mY = p->y + (mOffset.mY + ((s32) (((s64) mStartDistance * s + 0x800) >> 12) +
+                                       (s32) (((s64) mSideOffset * c + 0x800) >> 12)));
     mUnk_2c.mX = mUnk_14.mX - mUnk_20.mX;
     mUnk_2c.mY = mUnk_14.mY - mUnk_20.mY;
     CarryRidersAlongLine();
@@ -918,49 +919,52 @@ void UnkStruct_020030e8::RefreshPointsFromOwner() {
     mUnk_48 = mUnk_20.mY - mUnk_38.mY;
 }
 
-UnkStruct_020030a4::UnkStruct_020030a4() {
+TwoPointLine::TwoPointLine() {
     mUnk_50 = 2;
 }
 
-void UnkStruct_020030a4::func_0201b964(UnkStruct_020a0edc *a, UnkStruct_020030d8 *b, UnkStruct_020030d8 *c) {
-    mUnk_04 = a;
-    func_0201b8c0(*b, *c);
+void TwoPointLine::SetupFromPoints(UnkStruct_020a0edc *owner, UnkStruct_020030d8 *firstPoint,
+                                   UnkStruct_020030d8 *secondPoint) {
+    mUnk_04 = owner;
+    SortPointsLeftToRight(*firstPoint, *secondPoint);
     RefreshPointsFromOwner();
     mUnk_44 = ComputeLength(mUnk_2c);
 }
 
-void UnkStruct_020030a4::func_0201b918(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e) {
-    mUnk_04 = a;
-    func_0201b88c(b, c, d, e);
+void TwoPointLine::SetupFromArgs(UnkStruct_020a0edc *owner, s32 firstHorizontal, s32 firstVertical,
+                                 s32 secondHorizontal, s32 secondVertical) {
+    mUnk_04 = owner;
+    SortCoordinatesLeftToRight(firstHorizontal, firstVertical, secondHorizontal, secondVertical);
     RefreshPointsFromOwner();
     mUnk_44 = ComputeLength(mUnk_2c);
 }
 
-void UnkStruct_020030a4::func_0201b8c0(PlaneVector a, PlaneVector b) {
-    if (a.mX < b.mX) {
-        mUnk_58 = a;
-        mUnk_64 = b;
+void TwoPointLine::SortPointsLeftToRight(PlaneVector firstPoint, PlaneVector secondPoint) {
+    if (firstPoint.mX < secondPoint.mX) {
+        mLeftOffset = firstPoint;
+        mRightOffset = secondPoint;
     } else {
-        mUnk_58 = b;
-        mUnk_64 = a;
+        mLeftOffset = secondPoint;
+        mRightOffset = firstPoint;
     }
 }
 
-void UnkStruct_020030a4::func_0201b88c(s32 a, s32 b, s32 c, s32 d) {
-    if (a < c) {
-        mUnk_58.mX = a;
-        mUnk_58.mY = b;
-        mUnk_64.mX = c;
-        mUnk_64.mY = d;
+void TwoPointLine::SortCoordinatesLeftToRight(s32 firstHorizontal, s32 firstVertical, s32 secondHorizontal,
+                                              s32 secondVertical) {
+    if (firstHorizontal < secondHorizontal) {
+        mLeftOffset.mX = firstHorizontal;
+        mLeftOffset.mY = firstVertical;
+        mRightOffset.mX = secondHorizontal;
+        mRightOffset.mY = secondVertical;
     } else {
-        mUnk_58.mX = c;
-        mUnk_58.mY = d;
-        mUnk_64.mX = a;
-        mUnk_64.mY = b;
+        mLeftOffset.mX = secondHorizontal;
+        mLeftOffset.mY = secondVertical;
+        mRightOffset.mX = firstHorizontal;
+        mRightOffset.mY = firstVertical;
     }
 }
 
-void UnkStruct_020030a4::RefreshPointsFromOwner() {
+void TwoPointLine::RefreshPointsFromOwner() {
     s32 m;
     Vector *p;
 
@@ -968,10 +972,10 @@ void UnkStruct_020030a4::RefreshPointsFromOwner() {
     mUnk_38.mX = mUnk_20.mX;
     mUnk_38.mY = mUnk_20.mY;
     m = p->x & data_02085aa4;
-    mUnk_20.mX = mUnk_58.mX + m;
-    mUnk_20.mY = mUnk_58.mY + p->y;
-    mUnk_14.mX = mUnk_64.mX + m;
-    mUnk_14.mY = mUnk_64.mY + p->y;
+    mUnk_20.mX = mLeftOffset.mX + m;
+    mUnk_20.mY = mLeftOffset.mY + p->y;
+    mUnk_14.mX = mRightOffset.mX + m;
+    mUnk_14.mY = mRightOffset.mY + p->y;
     mUnk_2c.mX = mUnk_14.mX - mUnk_20.mX;
     mUnk_2c.mY = mUnk_14.mY - mUnk_20.mY;
     mAngle = FX_Atan2Idx(mUnk_2c.mY, mUnk_2c.mX);
@@ -1145,6 +1149,6 @@ inline UnkStruct_0201b074::~UnkStruct_0201b074() {}
 
 inline UnkStruct_0201afec::~UnkStruct_0201afec() {}
 
-inline UnkStruct_020030a4::~UnkStruct_020030a4() {}
+inline TwoPointLine::~TwoPointLine() {}
 
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline AngleLine::~AngleLine() {}

@@ -17,27 +17,27 @@
 #include "code_02044cc8.h"
 
 static inline Unk0218fc44Fn func_ov118_0218c7c0_inline2() {
-    return &UnkStruct_0218fc44::EnableOnSecondStep;
+    return &FlagEntrance::EnableOnSecondStep;
 }
 
 static inline Unk0218fc44Fn func_ov118_0218c7c0_inline1() {
-    return &UnkStruct_0218fc44::func_ov118_0218cc64;
+    return &FlagEntrance::AdvanceFirstStepOnly;
 }
 
 static inline Unk0218fc44Fn func_ov118_0218c7c0_inline6() {
-    return &UnkStruct_0218fc44::func_ov118_0218cc64;
+    return &FlagEntrance::AdvanceFirstStepOnly;
 }
 
 static inline Unk0218fc44Fn func_ov118_0218c7c0_inline5() {
-    return &UnkStruct_0218fc44::func_ov118_0218cc64;
+    return &FlagEntrance::AdvanceFirstStepOnly;
 }
 
 static inline Unk0218fc44Fn func_ov118_0218c7c0_inline4() {
-    return &UnkStruct_0218fc44::func_ov118_0218cc64;
+    return &FlagEntrance::AdvanceFirstStepOnly;
 }
 
 static inline Unk0218fc44Fn func_ov118_0218c7c0_inline3() {
-    return &UnkStruct_0218fc44::DisableOnSecondStep;
+    return &FlagEntrance::DisableOnSecondStep;
 }
 
 static inline BOOL func_ov118_0218cdb4_inline(SlotPlayer *a) {
@@ -46,49 +46,49 @@ static inline BOOL func_ov118_0218cdb4_inline(SlotPlayer *a) {
 
 inline Vector::Vector() {}
 
-Process *func_ov118_0218cf00(void) {
-    return new UnkStruct_0218fc44;
+Process *CreateFlagEntrance(void) {
+    return new FlagEntrance;
 }
 
-void func_ov118_0218cdb4(Collider *a, Collider *b) {
-    UnkStruct_0218fc44 *v1 = (UnkStruct_0218fc44 *) a->mOwner;
-    if (v1->mEnabled == 0) {
+void ResolveFlagEntranceContact(Collider *collider, Collider *otherCollider) {
+    FlagEntrance *owner = (FlagEntrance *) collider->mOwner;
+    if (owner->mEnabled == 0) {
         return;
     }
-    if (b->mOwner->mGroup != 1) {
+    if (otherCollider->mOwner->mGroup != 1) {
         return;
     }
     if (GetSlotCount() == 1) {
-        SlotPlayer *v2 = GetCurrentSlotObject();
-        if (func_ov118_0218cdb4_inline(v2)) {
+        SlotPlayer *slotPlayer = GetCurrentSlotObject();
+        if (func_ov118_0218cdb4_inline(slotPlayer)) {
             return;
         }
-        if (v2->IsUpKeyDownInGroundMove() == 0) {
+        if (slotPlayer->IsUpKeyDownInGroundMove() == 0) {
             return;
         }
-        v2->TryEnterInertAction(1);
-        v1->func_ov118_0218cae4();
+        slotPlayer->TryEnterInertAction(1);
+        owner->StartEntranceFromContact();
         return;
     }
-    SlotPlayer *v3 = GetObjectBySlot(0);
-    SlotPlayer *v4 = GetObjectBySlot(1);
-    if (!func_ov118_0218cdb4_inline(v3)) {
-        if (v3->IsUpKeyDownInGroundMove() != 0) {
-            v3->TryEnterInertAction(1);
-            v1->func_ov118_0218cae4();
+    SlotPlayer *firstPlayer = GetObjectBySlot(0);
+    SlotPlayer *secondPlayer = GetObjectBySlot(1);
+    if (!func_ov118_0218cdb4_inline(firstPlayer)) {
+        if (firstPlayer->IsUpKeyDownInGroundMove() != 0) {
+            firstPlayer->TryEnterInertAction(1);
+            owner->StartEntranceFromContact();
         }
     }
-    if (func_ov118_0218cdb4_inline(v4)) {
+    if (func_ov118_0218cdb4_inline(secondPlayer)) {
         return;
     }
-    if (v4->IsUpKeyDownInGroundMove() == 0) {
+    if (secondPlayer->IsUpKeyDownInGroundMove() == 0) {
         return;
     }
-    v4->TryEnterInertAction(1);
-    v1->func_ov118_0218cae4();
+    secondPlayer->TryEnterInertAction(1);
+    owner->StartEntranceFromContact();
 }
 
-BOOL UnkStruct_0218fc44::SetCurrentFunc(Unk0218fc44Fn newFunc, s32 argument) {
+BOOL FlagEntrance::SetCurrentFunc(Unk0218fc44Fn newFunc, s32 argument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -101,66 +101,66 @@ BOOL UnkStruct_0218fc44::SetCurrentFunc(Unk0218fc44Fn newFunc, s32 argument) {
     return TRUE;
 }
 
-void UnkStruct_0218fc44::AdvanceCurrentFuncOrDefault(s32 a) {
+void FlagEntrance::AdvanceCurrentFuncOrDefault(s32 argument) {
     if (mCurrentFunc == 0) {
         SetCurrentFunc(func_ov118_0218c7c0_inline6(), 0);
     }
-    (this->*mCurrentFunc)(a);
+    (this->*mCurrentFunc)(argument);
 }
 
-BOOL UnkStruct_0218fc44::func_ov118_0218cc64(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+BOOL FlagEntrance::AdvanceFirstStepOnly(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
     }
     return TRUE;
 }
 
-BOOL UnkStruct_0218fc44::EnableOnSecondStep(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
-        Vector v2;
-        v2.x = mPos.x;
-        v2.y = mPos.y + 0x18000;
-        v2.z = mPos.z;
-        func_02022244(v2);
+BOOL FlagEntrance::EnableOnSecondStep(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+    } else if (step != -1) {
+        Vector burstPosition;
+        burstPosition.x = mPos.x;
+        burstPosition.y = mPos.y + 0x18000;
+        burstPosition.z = mPos.z;
+        func_02022244(burstPosition);
         SetCurrentFunc(func_ov118_0218c7c0_inline5(), 0);
         mEnabled = 1;
     }
     return TRUE;
 }
 
-BOOL UnkStruct_0218fc44::DisableOnSecondStep(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
-        Vector v2;
-        v2.x = mPos.x;
-        v2.y = mPos.y + 0x18000;
-        v2.z = mPos.z;
-        func_02022244(v2);
+BOOL FlagEntrance::DisableOnSecondStep(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+    } else if (step != -1) {
+        Vector burstPosition;
+        burstPosition.x = mPos.x;
+        burstPosition.y = mPos.y + 0x18000;
+        burstPosition.z = mPos.z;
+        func_02022244(burstPosition);
         SetCurrentFunc(func_ov118_0218c7c0_inline4(), 0);
         mEnabled = 0;
     }
     return TRUE;
 }
 
-void UnkStruct_0218fc44::func_ov118_0218cae4() {
-    u32 v1 = mUnk_08;
-    SlotPlayer *v2 = func_ov000_020a3d68(&mCollider);
-    SetFlatItemIndexAndEntryId(v1 & 0xff, (v1 >> 8) & 0xff);
-    SetSlotEntryById(gEntryId, v2->mOwnerSlot);
-    v2->StartApproachTargetPosAndColor(&mPos);
+void FlagEntrance::StartEntranceFromContact() {
+    u32 creationValue = mUnk_08;
+    SlotPlayer *slotPlayer = func_ov000_020a3d68(&mCollider);
+    SetFlatItemIndexAndEntryId(creationValue & 0xff, (creationValue >> 8) & 0xff);
+    SetSlotEntryById(gEntryId, slotPlayer->mOwnerSlot);
+    slotPlayer->StartApproachTargetPosAndColor(&mPos);
 }
 
-s32 UnkStruct_0218fc44::TryInitOnCreate() {
+s32 FlagEntrance::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
-    mCollider.SetupCollider(this, &data_ov118_0218fa70, 0);
+    mCollider.SetupCollider(this, &gFlagEntranceColliderParams, 0);
     mCollider.AddToColliderList();
     if ((data_ov000_020ca2cc.mUnk_00 & gFlags) != 0) {
         mBitSet = 1;
@@ -175,14 +175,14 @@ s32 UnkStruct_0218fc44::TryInitOnCreate() {
     return TRUE;
 }
 
-BOOL UnkStruct_0218fc44::AdvanceNormalState() {
+BOOL FlagEntrance::AdvanceNormalState() {
     UpdateMaskBit();
     AdvanceCurrentFuncOrDefault(0);
     RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 
-BOOL UnkStruct_0218fc44::UpdateMaskBit() {
+BOOL FlagEntrance::UpdateMaskBit() {
     if ((mFlagMask & gFlags) != 0) {
         mBitSet = 1;
     } else {
@@ -200,26 +200,27 @@ BOOL UnkStruct_0218fc44::UpdateMaskBit() {
     return TRUE;
 }
 
-s32 UnkStruct_0218fc44::DrawObject() {
+s32 FlagEntrance::DrawObject() {
     if (mEnabled == 1) {
-        PlaneVector v1;
-        v1.mX = 0x1000;
-        v1.mY = 0x1000;
-        AddMainOamEntriesScrolled(data_ov054_0216f710, mPos.x, mPos.y, 0x10, 0, 5, &v1, 0, 0, 0);
+        PlaneVector scale;
+        scale.mX = 0x1000;
+        scale.mY = 0x1000;
+        AddMainOamEntriesScrolled(data_ov054_0216f710, mPos.x, mPos.y, 0x10, 0, 5, &scale, 0, 0, 0);
     }
     return TRUE;
 }
 
-BOOL UnkStruct_0218fc44::func_ov118_0218c88c() {
+BOOL FlagEntrance::LoadFlagEntranceFiles() {
     LoadFileTableToObjVramOnce(0x19);
     return TRUE;
 }
 
-void UnkStruct_0218fc44::NotifyEndRequested() {}
+void FlagEntrance::NotifyEndRequested() {}
 
-s32 UnkStruct_0218fc44::Release() {
+s32 FlagEntrance::Release() {
     return TRUE;
 }
 
-const ColliderParams data_ov118_0218fa70 = {0, 0x14000, 0xa000, 0x14000, 4, 0, 3, 0xfffe, 0, func_ov118_0218cdb4};
-ProcessKindRecord data_ov118_0218fc30 = {{func_ov118_0218cf00, 0x107, 0x106}, UnkStruct_0218fc44::func_ov118_0218c88c};
+const ColliderParams gFlagEntranceColliderParams = {0, 0x14000, 0xa000, 0x14000, 4,
+                                                    0, 3,       0xfffe, 0,       ResolveFlagEntranceContact};
+ProcessKindRecord gFlagEntranceRecord = {{CreateFlagEntrance, 0x107, 0x106}, FlagEntrance::LoadFlagEntranceFiles};

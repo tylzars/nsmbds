@@ -39,11 +39,11 @@ UnkStruct_02003128::UnkStruct_02003128() {}
 
 UnkStruct_0200314c::~UnkStruct_0200314c() {}
 
-UnkStruct_020030e8::~UnkStruct_020030e8() {}
+AngleLine::~AngleLine() {}
 
 PlaneVector::~PlaneVector() {}
 
-UnkStruct_020030a4::~UnkStruct_020030a4() {}
+TwoPointLine::~TwoPointLine() {}
 
 ScreenTransitionHolder::~ScreenTransitionHolder() {}
 

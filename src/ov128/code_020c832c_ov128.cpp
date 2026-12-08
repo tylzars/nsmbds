@@ -67,28 +67,30 @@ extern u8 data_ov127_020b3000[];
 extern u8 data_ov127_020b3030[];
 extern u8 data_ov127_020b3098[];
 
-u8 data_ov128_020fec0c[2] = {2, 3};
-u8 data_ov128_020fec08[2] = {8, 8};
-u8 data_ov128_020fec04[2] = {0, 1};
-u8 data_ov128_020fec28[4] = {0xa, 0xb, 0xe, 0xf};
+u8 gPieceZoneFrameIndicesSideOne[2] = {2, 3};
+u8 gPieceZoneFrameLengths[2] = {8, 8};
+u8 gPieceZoneFrameIndicesSideZero[2] = {0, 1};
+u8 gPieceExpiringFrameIndicesSideZero[4] = {0xa, 0xb, 0xe, 0xf};
 u8 gPieceFrameCounts[4] = {2, 4, 4, 6};
-u8 data_ov128_020fec10[4] = {5, 5, 5, 5};
-u8 data_ov128_020fec24[4] = {0xc, 0xd, 0xe, 0xf};
-u8 data_ov128_020fec1c[4] = {3, 3, 3, 3};
-u8 data_ov128_020fec14[4] = {6, 7, 6, 7};
-u8 data_ov128_020fec20[4] = {4, 5, 4, 5};
-u8 data_ov128_020fec34[6] = {0xc, 6, 6, 6, 6, 6};
-u8 data_ov128_020fec3c[6] = {0x10, 0x13, 0x14, 0x15, 0x16, 0x17};
-u8 data_ov128_020fec2c[6] = {0x11, 0x13, 0x14, 0x15, 0x16, 0x17};
+u8 gPieceMovingFrameLengths[4] = {5, 5, 5, 5};
+u8 gPieceExpiringFrameIndicesSideOne[4] = {0xc, 0xd, 0xe, 0xf};
+u8 gPieceExpiringFrameLengths[4] = {3, 3, 3, 3};
+u8 gPieceMovingFrameIndicesSideOne[4] = {6, 7, 6, 7};
+u8 gPieceMovingFrameIndicesSideZero[4] = {4, 5, 4, 5};
+u8 gPieceRemovalFrameLengths[6] = {0xc, 6, 6, 6, 6, 6};
+u8 gPieceRemovalFrameIndicesSideZero[6] = {0x10, 0x13, 0x14, 0x15, 0x16, 0x17};
+u8 gPieceRemovalFrameIndicesSideOne[6] = {0x11, 0x13, 0x14, 0x15, 0x16, 0x17};
 extern s32 data_ov128_020fec7c[];
 
-u8 *gPieceFrameIndicesSideZero[4] = {data_ov128_020fec04, data_ov128_020fec20, data_ov128_020fec28,
-                                     data_ov128_020fec3c};
-u8 *gPieceFrameIndicesSideOne[4] = {data_ov128_020fec0c, data_ov128_020fec14, data_ov128_020fec24, data_ov128_020fec2c};
-u8 *gPieceFrameLengths[4] = {data_ov128_020fec08, data_ov128_020fec10, data_ov128_020fec1c, data_ov128_020fec34};
+u8 *gPieceFrameIndicesSideZero[4] = {gPieceZoneFrameIndicesSideZero, gPieceMovingFrameIndicesSideZero,
+                                     gPieceExpiringFrameIndicesSideZero, gPieceRemovalFrameIndicesSideZero};
+u8 *gPieceFrameIndicesSideOne[4] = {gPieceZoneFrameIndicesSideOne, gPieceMovingFrameIndicesSideOne,
+                                    gPieceExpiringFrameIndicesSideOne, gPieceRemovalFrameIndicesSideOne};
+u8 *gPieceFrameLengths[4] = {gPieceZoneFrameLengths, gPieceMovingFrameLengths, gPieceExpiringFrameLengths,
+                             gPieceRemovalFrameLengths};
 s32 data_ov128_020fec7c[2] = {12, 47};
 
-Unk020feb50 data_ov128_020fed84 = {func_ov128_020cbb38, 344, 344, 1, 8, data_ov128_020fec7c};
+Unk020feb50 gPieceZoneSceneRecord = {CreatePieceZoneScene, 344, 344, 1, 8, data_ov128_020fec7c};
 void *gPieceEntries[24] = {data_ov127_020b3118, data_ov127_020b3110, data_ov127_020b3108, data_ov127_020b3100,
                            data_ov127_020b3148, data_ov127_020b3140, data_ov127_020b3138, data_ov127_020b3130,
                            data_ov127_020b3128, data_ov127_020b3120, data_ov127_020b2fe0, data_ov127_020b2fd8,
@@ -96,60 +98,60 @@ void *gPieceEntries[24] = {data_ov127_020b3118, data_ov127_020b3110, data_ov127_
                            data_ov127_020b2ff0, data_ov127_020b2ff8, data_ov127_020b2fe8, data_ov127_020b3008,
                            data_ov127_020b3010, data_ov127_020b3000, data_ov127_020b3030, data_ov127_020b3098};
 
-UnkStruct_020cbb38 *func_ov128_020cbb38(void) {
-    return new UnkStruct_020cbb38();
+PieceZoneScene *CreatePieceZoneScene(void) {
+    return new PieceZoneScene();
 }
 
-s32 UnkStruct_020cbb38::TryInitOnCreate() {
+s32 PieceZoneScene::TryInitOnCreate() {
     data_0208b594 |= 8;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
-    void *v1 = LoadFileToHeapAndStoreCache(0xcc06);
-    func_02067258(v1, BG3_CHAR_U8() + 0x2000);
-    FreeBlockIfNotNull(v1);
-    v1 = LoadFileToHeapAndStoreCache(0xcc07);
-    GX_LoadBGPltt(v1, 96, 416);
-    FreeBlockIfNotNull(v1);
-    v1 = LoadFileToHeapAndStoreCache(0xcc03);
-    func_02067258(v1, G2_GetBG3ScrPtr());
-    FreeBlockIfNotNull(v1);
+    void *fileData = LoadFileToHeapAndStoreCache(0xcc06);
+    func_02067258(fileData, BG3_CHAR_U8() + 0x2000);
+    FreeBlockIfNotNull(fileData);
+    fileData = LoadFileToHeapAndStoreCache(0xcc07);
+    GX_LoadBGPltt(fileData, 96, 416);
+    FreeBlockIfNotNull(fileData);
+    fileData = LoadFileToHeapAndStoreCache(0xcc03);
+    func_02067258(fileData, G2_GetBG3ScrPtr());
+    FreeBlockIfNotNull(fileData);
     data_0208b594 |= 4;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 1;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x9410;
-    v1 = LoadFileToHeapAndStoreCache(0xcc00);
+    fileData = LoadFileToHeapAndStoreCache(0xcc00);
     MIi_CpuClear16(0xb100, G2_GetBG2ScrPtr(), 0x1000);
-    func_02067258(v1, G2_GetBG2ScrPtr());
-    FreeBlockIfNotNull(v1);
+    func_02067258(fileData, G2_GetBG2ScrPtr());
+    FreeBlockIfNotNull(fileData);
     data_0208b594 |= 1;
     reg_G2_BG0CNT &= ~3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & 0x43) | 0x5610;
-    v1 = LoadFileToHeapAndStoreCache(0xcc04);
-    func_02067258(v1, G2_GetBG0ScrPtr());
-    FreeBlockIfNotNull(v1);
-    v1 = LoadFileToHeapAndStoreCache(0xcc01);
-    func_02067258(v1, BG0_SCR_U8() + 0x800);
-    FreeBlockIfNotNull(v1);
+    fileData = LoadFileToHeapAndStoreCache(0xcc04);
+    func_02067258(fileData, G2_GetBG0ScrPtr());
+    FreeBlockIfNotNull(fileData);
+    fileData = LoadFileToHeapAndStoreCache(0xcc01);
+    func_02067258(fileData, BG0_SCR_U8() + 0x800);
+    FreeBlockIfNotNull(fileData);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 28, 4, 3);
     void *v2 = LoadFileToHeapAndStoreCache(0xcc0d);
-    void *v3 = LoadFileToHeapAndStoreCache(0xcc0e);
+    void *paletteData = LoadFileToHeapAndStoreCache(0xcc0e);
     func_02067258(v2, OBJ_VRAM_PTR);
-    GX_LoadOBJPltt(v3, 0, 256);
+    GX_LoadOBJPltt(paletteData, 0, 256);
     data_0208b590 |= 8;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 2;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x210;
-    v1 = LoadFileToHeapAndStoreCache(0xcc06);
-    func_02067258(v1, SUB_BG3_CHAR_U8() + 0x2000);
-    FreeBlockIfNotNull(v1);
-    v1 = LoadFileToHeapAndStoreCache(0xcc07);
-    GXS_LoadBGPltt(v1, 96, 416);
-    FreeBlockIfNotNull(v1);
-    v1 = LoadFileToHeapAndStoreCache(0xcc02);
-    func_02067258(v1, G2S_GetBG3ScrPtr());
-    FreeBlockIfNotNull(v1);
+    fileData = LoadFileToHeapAndStoreCache(0xcc06);
+    func_02067258(fileData, SUB_BG3_CHAR_U8() + 0x2000);
+    FreeBlockIfNotNull(fileData);
+    fileData = LoadFileToHeapAndStoreCache(0xcc07);
+    GXS_LoadBGPltt(fileData, 96, 416);
+    FreeBlockIfNotNull(fileData);
+    fileData = LoadFileToHeapAndStoreCache(0xcc02);
+    func_02067258(fileData, G2S_GetBG3ScrPtr());
+    FreeBlockIfNotNull(fileData);
     func_02067258(v2, SUB_OBJ_VRAM_PTR);
-    GXS_LoadOBJPltt(v3, 0, 256);
+    GXS_LoadOBJPltt(paletteData, 0, 256);
     FreeBlockIfNotNull(v2);
-    FreeBlockIfNotNull(v3);
+    FreeBlockIfNotNull(paletteData);
     ResetAll();
     SetupEntranceActors();
     SetupZoneActors();
@@ -161,7 +163,7 @@ s32 UnkStruct_020cbb38::TryInitOnCreate() {
     return 1;
 }
 
-s32 UnkStruct_020cbb38::AdvanceOnExecute() {
+s32 PieceZoneScene::AdvanceOnExecute() {
     if (mStateHoldTimer != 0) {
         mStateHoldTimer--;
         if ((s16) mStateHoldTimer <= 0) {
@@ -175,7 +177,7 @@ s32 UnkStruct_020cbb38::AdvanceOnExecute() {
     return 1;
 }
 
-s32 UnkStruct_020cbb38::DrawObject() {
+s32 PieceZoneScene::DrawObject() {
     DrawLatestValueAndEntry();
     DrawZoneActors();
     DrawTopActor();
@@ -187,7 +189,7 @@ s32 UnkStruct_020cbb38::DrawObject() {
     return 1;
 }
 
-void UnkStruct_020cbb38::ResetForStartCode(s32 a) {
+void PieceZoneScene::ResetForStartCode(s32 a) {
     ResetAll();
     mGainedAmount = 0;
     mState = 0;
@@ -195,7 +197,7 @@ void UnkStruct_020cbb38::ResetForStartCode(s32 a) {
     func_02023bbc(0, 0);
 }
 
-void UnkStruct_020cbb38::ResetAll() {
+void PieceZoneScene::ResetAll() {
     ClearPieces();
     mAddTimer = 0;
     mPickedSide = 255;
@@ -215,14 +217,14 @@ void UnkStruct_020cbb38::ResetAll() {
     SetFixedEntryShown();
 }
 
-void UnkStruct_020cbb38::SetupActorsThenEnterState() {
+void PieceZoneScene::SetupActorsThenEnterState() {
     SetupEntranceActors();
     SetupZoneActors();
     SetupTopActor();
     mState = 1;
 }
 
-void UnkStruct_020cbb38::SetFlagsOnceAndEnterState() {
+void PieceZoneScene::SetFlagsOnceAndEnterState() {
     if (mBlinkCycles == 0) {
         mIsEntryEnabled = 1;
         mBlinkCycles = 1;
@@ -231,21 +233,21 @@ void UnkStruct_020cbb38::SetFlagsOnceAndEnterState() {
     mState = 2;
 }
 
-void UnkStruct_020cbb38::AdvanceEntranceActorsAndPieces() {
+void PieceZoneScene::AdvanceEntranceActorsAndPieces() {
     AdvanceEntranceActors();
     AddPieces();
     AdvancePieces();
     FinishIfZoneFull();
 }
 
-void UnkStruct_020cbb38::AdvanceStepAndActors() {
+void PieceZoneScene::AdvanceStepAndActors() {
     (this->*gMainStepAdvanceFuncs[mStep])();
     AdvanceEntranceActors();
     AdvanceZoneActors();
     AdvanceTopActor();
 }
 
-void UnkStruct_020cbb38::AdvanceTimerThenFinish() {
+void PieceZoneScene::AdvanceTimerThenFinish() {
     if (mStepTimer == 0) {
         return;
     }
@@ -258,7 +260,7 @@ void UnkStruct_020cbb38::AdvanceTimerThenFinish() {
     mIsEntryEnabled = 0;
 }
 
-void UnkStruct_020cbb38::AdvanceTimerThenMovePiecesToEdge() {
+void PieceZoneScene::AdvanceTimerThenMovePiecesToEdge() {
     AdvancePieces();
     if (mStepTimer != 0) {
         mStepTimer--;
@@ -270,14 +272,14 @@ void UnkStruct_020cbb38::AdvanceTimerThenMovePiecesToEdge() {
     if (mEndKind != 0) {
         s32 b = 0;
         s32 c = 0;
-        for (s32 a = 0; a < 112; a++) {
-            if (mPieces[a].mSlotState != 0) {
-                if (mPieces[a].mState != 6) {
-                    mPieces[a].mState = 6;
-                    mPieces[a].mStep = 0;
-                    mPieces[a].mSpeed = 0x4000;
+        for (s32 pieceIndex = 0; pieceIndex < 112; pieceIndex++) {
+            if (mPieces[pieceIndex].mSlotState != 0) {
+                if (mPieces[pieceIndex].mState != 6) {
+                    mPieces[pieceIndex].mState = 6;
+                    mPieces[pieceIndex].mStep = 0;
+                    mPieces[pieceIndex].mSpeed = 0x4000;
                     c++;
-                    if (mPieces[a].mSide != 0) {
+                    if (mPieces[pieceIndex].mSide != 0) {
                         b = 1;
                     }
                 }
@@ -293,13 +295,13 @@ void UnkStruct_020cbb38::AdvanceTimerThenMovePiecesToEdge() {
             }
         }
     } else {
-        for (s32 a = 0; a < 112; a++) {
-            if (mPieces[a].mSlotState != 0) {
-                if (mPieces[a].mState == 5) {
-                    if (mFullSide == mPieces[a].mSide) {
-                        mPieces[a].mState = 6;
-                        mPieces[a].mStep = 0;
-                        mPieces[a].mSpeed = 0x4000;
+        for (s32 pieceIndex = 0; pieceIndex < 112; pieceIndex++) {
+            if (mPieces[pieceIndex].mSlotState != 0) {
+                if (mPieces[pieceIndex].mState == 5) {
+                    if (mFullSide == mPieces[pieceIndex].mSide) {
+                        mPieces[pieceIndex].mState = 6;
+                        mPieces[pieceIndex].mStep = 0;
+                        mPieces[pieceIndex].mSpeed = 0x4000;
                     }
                 }
             }
@@ -310,18 +312,18 @@ void UnkStruct_020cbb38::AdvanceTimerThenMovePiecesToEdge() {
     mStep = 1;
 }
 
-void UnkStruct_020cbb38::AdvancePiecesThenAssignSlots() {
+void PieceZoneScene::AdvancePiecesThenAssignSlots() {
     AdvancePieces();
     s32 b = 0;
     s32 a = 0;
-    for (s32 c = 0; c < 112; c++) {
-        if (mPieces[c].mSlotState != 0) {
-            if (mPieces[c].mState == 6) {
-                u8 d = mPieces[c].mStep;
-                if (d != 2) {
+    for (s32 pieceIndex = 0; pieceIndex < 112; pieceIndex++) {
+        if (mPieces[pieceIndex].mSlotState != 0) {
+            if (mPieces[pieceIndex].mState == 6) {
+                u8 step = mPieces[pieceIndex].mStep;
+                if (step != 2) {
                     a++;
                 }
-                if (d != 4) {
+                if (step != 4) {
                     b++;
                 }
             }
@@ -341,18 +343,18 @@ void UnkStruct_020cbb38::AdvancePiecesThenAssignSlots() {
     mIsGainedAmountShown = 1;
 }
 
-BOOL UnkStruct_020cbb38::IsAnyLivePieceStepping() {
-    for (s32 a = 0; a < 112; a++) {
-        if (mPieces[a].mSlotState == 1) {
-            if (mPieces[a].mState == 6) {
-                return 1;
+BOOL PieceZoneScene::IsAnyLivePieceStepping() {
+    for (s32 pieceIndex = 0; pieceIndex < 112; pieceIndex++) {
+        if (mPieces[pieceIndex].mSlotState == 1) {
+            if (mPieces[pieceIndex].mState == 6) {
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
-void UnkStruct_020cbb38::AdvanceGainPerPiece() {
+void PieceZoneScene::AdvanceGainPerPiece() {
     AdvancePieces();
     if (mStepTimer != 0) {
         mStepTimer--;
@@ -373,11 +375,11 @@ void UnkStruct_020cbb38::AdvanceGainPerPiece() {
         return;
     }
     s32 b = 0;
-    for (s32 a = 0; a < 112; a++) {
-        if (mPieces[a].mSlotState == 1) {
-            if (mPieces[a].mState == 6) {
-                if (mPieces[a].mStep == 4) {
-                    b = a + 1;
+    for (s32 pieceIndex = 0; pieceIndex < 112; pieceIndex++) {
+        if (mPieces[pieceIndex].mSlotState == 1) {
+            if (mPieces[pieceIndex].mState == 6) {
+                if (mPieces[pieceIndex].mStep == 4) {
+                    b = pieceIndex + 1;
                 }
             }
         }
@@ -398,7 +400,7 @@ void UnkStruct_020cbb38::AdvanceGainPerPiece() {
     mStep = 3;
 }
 
-void UnkStruct_020cbb38::AdvanceTimerThenAddGainedToValue() {
+void PieceZoneScene::AdvanceTimerThenAddGainedToValue() {
     AdvancePieces();
     if (mStepTimer != 0) {
         mStepTimer--;
@@ -407,12 +409,12 @@ void UnkStruct_020cbb38::AdvanceTimerThenAddGainedToValue() {
         }
         return;
     }
-    for (s32 a = 0; a < 112; a++) {
-        if (mPieces[a].mSlotState == 2) {
-            if (mPieces[a].mState == 6) {
-                if (mPieces[a].mStep == 4) {
-                    mPieces[a].mSlotState = 0;
-                    mPieces[a].mIsVisible = 0;
+    for (s32 pieceIndex = 0; pieceIndex < 112; pieceIndex++) {
+        if (mPieces[pieceIndex].mSlotState == 2) {
+            if (mPieces[pieceIndex].mState == 6) {
+                if (mPieces[pieceIndex].mStep == 4) {
+                    mPieces[pieceIndex].mSlotState = 0;
+                    mPieces[pieceIndex].mIsVisible = 0;
                 }
             }
         }
@@ -434,47 +436,47 @@ void UnkStruct_020cbb38::AdvanceTimerThenAddGainedToValue() {
     func_02023bbc(0, 0);
 }
 
-void UnkStruct_020cbb38::ClearPieces() {
-    for (s32 a = 0; a < 112; a++) {
-        mPieces[a].mPosX = 0;
-        mPieces[a].mPosY = 0;
-        mPieces[a].mGrabOffsetX = 0;
-        mPieces[a].mGrabOffsetY = 0;
-        mPieces[a].mSpeed = 0;
-        mPieces[a].mUnk_14 = 0;
-        mPieces[a].mUnk_18 = 0;
-        mPieces[a].mLastPosX = 0;
-        mPieces[a].mLastPosY = 0;
-        mPieces[a].mUnk_24 = 0;
-        mPieces[a].mUnk_28 = 0;
-        mPieces[a].mAngle = 0;
-        mPieces[a].mFrameShownFrames = 0;
-        mPieces[a].mTimer = 0;
-        mPieces[a].mLifeTimer = 0;
-        mPieces[a].mFrameKind = 0;
-        mPieces[a].mFrameIndex = 0;
-        mPieces[a].mSide = 0;
-        mPieces[a].mState = 0;
-        mPieces[a].mSlotState = 0;
-        mPieces[a].mStep = 0;
-        mPieces[a].mIsVisible = 0;
-        mPieces[a].mEndZoneNumber = 0;
-        mPieces[a].mGridSlot = 0;
-        mPieces[a].mIsRemoving = 0;
+void PieceZoneScene::ClearPieces() {
+    for (s32 pieceIndex = 0; pieceIndex < 112; pieceIndex++) {
+        mPieces[pieceIndex].mPosX = 0;
+        mPieces[pieceIndex].mPosY = 0;
+        mPieces[pieceIndex].mGrabOffsetX = 0;
+        mPieces[pieceIndex].mGrabOffsetY = 0;
+        mPieces[pieceIndex].mSpeed = 0;
+        mPieces[pieceIndex].mUnk_14 = 0;
+        mPieces[pieceIndex].mUnk_18 = 0;
+        mPieces[pieceIndex].mLastPosX = 0;
+        mPieces[pieceIndex].mLastPosY = 0;
+        mPieces[pieceIndex].mUnk_24 = 0;
+        mPieces[pieceIndex].mUnk_28 = 0;
+        mPieces[pieceIndex].mAngle = 0;
+        mPieces[pieceIndex].mFrameShownFrames = 0;
+        mPieces[pieceIndex].mTimer = 0;
+        mPieces[pieceIndex].mLifeTimer = 0;
+        mPieces[pieceIndex].mFrameKind = 0;
+        mPieces[pieceIndex].mFrameIndex = 0;
+        mPieces[pieceIndex].mSide = 0;
+        mPieces[pieceIndex].mState = 0;
+        mPieces[pieceIndex].mSlotState = 0;
+        mPieces[pieceIndex].mStep = 0;
+        mPieces[pieceIndex].mIsVisible = 0;
+        mPieces[pieceIndex].mEndZoneNumber = 0;
+        mPieces[pieceIndex].mGridSlot = 0;
+        mPieces[pieceIndex].mIsRemoving = 0;
     }
 }
 
-void UnkStruct_020cbb38::HideSteppingPieces() {
-    for (s32 a = 0; a < 112; a++) {
-        if (mPieces[a].mSlotState != 0) {
-            if (mPieces[a].mState == 6) {
-                mPieces[a].mIsVisible = 0;
+void PieceZoneScene::HideSteppingPieces() {
+    for (s32 pieceIndex = 0; pieceIndex < 112; pieceIndex++) {
+        if (mPieces[pieceIndex].mSlotState != 0) {
+            if (mPieces[pieceIndex].mState == 6) {
+                mPieces[pieceIndex].mIsVisible = 0;
             }
         }
     }
 }
 
-void UnkStruct_020cbb38::AddPieces() {
+void PieceZoneScene::AddPieces() {
     if (mAddTimer != 0) {
         mAddTimer--;
         if ((s16) mAddTimer < 0) {
@@ -611,235 +613,243 @@ void UnkStruct_020cbb38::AddPieces() {
     mAddTimer = gPieceAddDelays[stage];
 }
 
-void UnkStruct_020cbb38::AdvancePieces() {
+void PieceZoneScene::AdvancePieces() {
     if (data_0208b4c8[data_0208b4c4].mDown == 0) {
         mPickedSide = 255;
     }
-    for (s32 a = 0; a < 112; a++) {
-        if (mPieces[a].mSlotState != 0) {
-            (this->*gPieceStateAdvanceFuncs[mPieces[a].mState])(a);
-            AdvancePieceFrame(a);
+    for (s32 pieceIndex = 0; pieceIndex < 112; pieceIndex++) {
+        if (mPieces[pieceIndex].mSlotState != 0) {
+            (this->*gPieceStateAdvanceFuncs[mPieces[pieceIndex].mState])(pieceIndex);
+            AdvancePieceFrame(pieceIndex);
         }
     }
 }
 
-void UnkStruct_020cbb38::AdvanceTimerThenShow(s32 a) {
-    if (mPieces[a].mTimer != 0) {
-        mPieces[a].mTimer--;
+void PieceZoneScene::AdvanceTimerThenShow(s32 pieceIndex) {
+    if (mPieces[pieceIndex].mTimer != 0) {
+        mPieces[pieceIndex].mTimer--;
         return;
     }
-    mPieces[a].mIsVisible = 1;
-    mPieces[a].mFrameKind = 1;
-    mPieces[a].mState = 1;
+    mPieces[pieceIndex].mIsVisible = 1;
+    mPieces[pieceIndex].mFrameKind = 1;
+    mPieces[pieceIndex].mState = 1;
 }
 
-void UnkStruct_020cbb38::AdvanceLifeTimerAndMove(s32 a) {
-    if (mPieces[a].mLifeTimer != 0) {
+void PieceZoneScene::AdvanceLifeTimerAndMove(s32 pieceIndex) {
+    if (mPieces[pieceIndex].mLifeTimer != 0) {
         if (mIsPiecesFrozen == 0) {
-            mPieces[a].mLifeTimer--;
+            mPieces[pieceIndex].mLifeTimer--;
         }
-        if ((s16) mPieces[a].mLifeTimer < 0) {
-            mPieces[a].mLifeTimer = 0;
+        if ((s16) mPieces[pieceIndex].mLifeTimer < 0) {
+            mPieces[pieceIndex].mLifeTimer = 0;
         }
-        if (mPieces[a].mLifeTimer <= 64) {
-            mPieces[a].mFrameKind = 2;
+        if (mPieces[pieceIndex].mLifeTimer <= 64) {
+            mPieces[pieceIndex].mFrameKind = 2;
         }
     } else {
-        mPieces[a].mLifeTimer = 0;
-        mPieces[a].mState = 4;
-        mPieces[a].mFrameKind = 3;
-        mPieces[a].mFrameIndex = 0;
-        mPieces[a].mFrameShownFrames = 0;
-        mPieces[a].mEndZoneNumber = 0;
-        mPieces[a].mIsRemoving = 1;
-        StartEndFromPiece(a);
+        mPieces[pieceIndex].mLifeTimer = 0;
+        mPieces[pieceIndex].mState = 4;
+        mPieces[pieceIndex].mFrameKind = 3;
+        mPieces[pieceIndex].mFrameIndex = 0;
+        mPieces[pieceIndex].mFrameShownFrames = 0;
+        mPieces[pieceIndex].mEndZoneNumber = 0;
+        mPieces[pieceIndex].mIsRemoving = 1;
+        StartEndFromPiece(pieceIndex);
         return;
     }
     if (mIsPiecesFrozen != 0) {
         return;
     }
-    mPieces[a].mPosX += func_ov128_020ca088_inline(data_02080304[(mPieces[a].mAngle >> 4) * 2 + 1], mPieces[a].mSpeed);
-    mPieces[a].mPosY += func_ov128_020ca088_inline(data_02080304[(mPieces[a].mAngle >> 4) * 2], mPieces[a].mSpeed);
-    ReflectAtWalls(a);
-    PickPieceAtTouch(a);
-    mPieces[a].mLastPosX = mPieces[a].mPosX;
-    mPieces[a].mLastPosY = mPieces[a].mPosY;
+    mPieces[pieceIndex].mPosX += func_ov128_020ca088_inline(data_02080304[(mPieces[pieceIndex].mAngle >> 4) * 2 + 1],
+                                                            mPieces[pieceIndex].mSpeed);
+    mPieces[pieceIndex].mPosY +=
+        func_ov128_020ca088_inline(data_02080304[(mPieces[pieceIndex].mAngle >> 4) * 2], mPieces[pieceIndex].mSpeed);
+    ReflectAtWalls(pieceIndex);
+    PickPieceAtTouch(pieceIndex);
+    mPieces[pieceIndex].mLastPosX = mPieces[pieceIndex].mPosX;
+    mPieces[pieceIndex].mLastPosY = mPieces[pieceIndex].mPosY;
 }
 
-void UnkStruct_020cbb38::AdvanceDragUntilRelease(s32 a) {
+void PieceZoneScene::AdvanceDragUntilRelease(s32 pieceIndex) {
     if (mPickedSide == 255) {
-        mPieces[a].mState = 1;
-        mPieces[a].mLifeTimer += 64;
-        EnterOwnZoneIfInside(a);
-        StartRemovalIfInOtherZone(a);
+        mPieces[pieceIndex].mState = 1;
+        mPieces[pieceIndex].mLifeTimer += 64;
+        EnterOwnZoneIfInside(pieceIndex);
+        StartRemovalIfInOtherZone(pieceIndex);
         return;
     }
     u8 b = data_0208b4c4;
-    s32 c = mPieces[a].mPosX >> 12;
-    s32 d = mPieces[a].mPosY >> 12;
-    mPieces[a].mPosX = (data_0208b4c8[b].mX << 12) - mPieces[a].mGrabOffsetX;
-    mPieces[a].mPosY = (data_0208b4c8[b].mY << 12) - mPieces[a].mGrabOffsetY;
-    ReflectAtWalls(a);
-    mPieces[a].mPosX = (data_0208b4c8[data_0208b4c4].mX << 12) - mPieces[a].mGrabOffsetX;
-    mPieces[a].mPosY = (data_0208b4c8[data_0208b4c4].mY << 12) - mPieces[a].mGrabOffsetY;
-    u8 e = mPieces[a].mIsOverZone;
-    if (mPieces[a].mSide != 0) {
+    s32 c = mPieces[pieceIndex].mPosX >> 12;
+    s32 d = mPieces[pieceIndex].mPosY >> 12;
+    mPieces[pieceIndex].mPosX = (data_0208b4c8[b].mX << 12) - mPieces[pieceIndex].mGrabOffsetX;
+    mPieces[pieceIndex].mPosY = (data_0208b4c8[b].mY << 12) - mPieces[pieceIndex].mGrabOffsetY;
+    ReflectAtWalls(pieceIndex);
+    mPieces[pieceIndex].mPosX = (data_0208b4c8[data_0208b4c4].mX << 12) - mPieces[pieceIndex].mGrabOffsetX;
+    mPieces[pieceIndex].mPosY = (data_0208b4c8[data_0208b4c4].mY << 12) - mPieces[pieceIndex].mGrabOffsetY;
+    u8 e = mPieces[pieceIndex].mIsOverZone;
+    if (mPieces[pieceIndex].mSide != 0) {
         if (c > 192 && d > 64 && d < 128) {
-            mPieces[a].mIsOverZone = 1;
+            mPieces[pieceIndex].mIsOverZone = 1;
         } else {
-            mPieces[a].mIsOverZone = 0;
+            mPieces[pieceIndex].mIsOverZone = 0;
         }
     } else {
         if (c < 64 && d > 64 && d < 128) {
-            mPieces[a].mIsOverZone = 1;
+            mPieces[pieceIndex].mIsOverZone = 1;
         } else {
-            mPieces[a].mIsOverZone = 0;
+            mPieces[pieceIndex].mIsOverZone = 0;
         }
     }
-    if (e == 0 && mPieces[a].mIsOverZone != 0) {
-        func_ov130_02123270(0x167, mPieces[a].mPosX);
+    if (e == 0 && mPieces[pieceIndex].mIsOverZone != 0) {
+        func_ov130_02123270(0x167, mPieces[pieceIndex].mPosX);
     }
-    mPieces[a].mUnk_28 =
-        func_ov130_02123120(mPieces[a].mUnk_28, 1, 0x168, 4, 0, 0, func_ov130_02123200(mPieces[a].mPosX), 0);
-    mPieces[a].mLastPosX = mPieces[a].mPosX;
-    mPieces[a].mLastPosY = mPieces[a].mPosY;
+    mPieces[pieceIndex].mUnk_28 = func_ov130_02123120(mPieces[pieceIndex].mUnk_28, 1, 0x168, 4, 0, 0,
+                                                      func_ov130_02123200(mPieces[pieceIndex].mPosX), 0);
+    mPieces[pieceIndex].mLastPosX = mPieces[pieceIndex].mPosX;
+    mPieces[pieceIndex].mLastPosY = mPieces[pieceIndex].mPosY;
 }
 
-void UnkStruct_020cbb38::AdvanceTimerThenStartRemoval(s32 a) {
-    if (mPieces[a].mTimer != 0) {
-        mPieces[a].mTimer--;
-        if ((s16) mPieces[a].mTimer < 0) {
-            mPieces[a].mTimer = 0;
+void PieceZoneScene::AdvanceTimerThenStartRemoval(s32 pieceIndex) {
+    if (mPieces[pieceIndex].mTimer != 0) {
+        mPieces[pieceIndex].mTimer--;
+        if ((s16) mPieces[pieceIndex].mTimer < 0) {
+            mPieces[pieceIndex].mTimer = 0;
         }
         return;
     }
-    mPieces[a].mState = 4;
-    mPieces[a].mFrameKind = 3;
-    mPieces[a].mFrameIndex = 0;
-    mPieces[a].mFrameShownFrames = 0;
+    mPieces[pieceIndex].mState = 4;
+    mPieces[pieceIndex].mFrameKind = 3;
+    mPieces[pieceIndex].mFrameIndex = 0;
+    mPieces[pieceIndex].mFrameShownFrames = 0;
 }
 
-void UnkStruct_020cbb38::AdvanceHoldStateOnRemoval(s32 a) {
-    if (mPieces[a].mIsRemoving == 0) {
+void PieceZoneScene::AdvanceHoldStateOnRemoval(s32 pieceIndex) {
+    if (mPieces[pieceIndex].mIsRemoving == 0) {
         return;
     }
-    if (mPieces[a].mFrameIndex != 0) {
+    if (mPieces[pieceIndex].mFrameIndex != 0) {
         return;
     }
-    if (mPieces[a].mFrameShownFrames != 1) {
+    if (mPieces[pieceIndex].mFrameShownFrames != 1) {
         return;
     }
     func_ov130_021232a8(0x163);
     mStateHoldTimer = 96;
 }
 
-void UnkStruct_020cbb38::AdvanceMoveInZone(s32 a) {
-    mPieces[a].mPosX += func_ov128_020ca088_inline(data_02080304[(mPieces[a].mAngle >> 4) * 2 + 1], mPieces[a].mSpeed);
-    mPieces[a].mPosY += func_ov128_020ca088_inline(data_02080304[(mPieces[a].mAngle >> 4) * 2], mPieces[a].mSpeed);
-    s32 b = mPieces[a].mPosX >> 12;
-    s32 c = mPieces[a].mPosY >> 12;
-    if (mPieces[a].mSide != 0) {
+void PieceZoneScene::AdvanceMoveInZone(s32 pieceIndex) {
+    mPieces[pieceIndex].mPosX += func_ov128_020ca088_inline(data_02080304[(mPieces[pieceIndex].mAngle >> 4) * 2 + 1],
+                                                            mPieces[pieceIndex].mSpeed);
+    mPieces[pieceIndex].mPosY +=
+        func_ov128_020ca088_inline(data_02080304[(mPieces[pieceIndex].mAngle >> 4) * 2], mPieces[pieceIndex].mSpeed);
+    s32 b = mPieces[pieceIndex].mPosX >> 12;
+    s32 c = mPieces[pieceIndex].mPosY >> 12;
+    if (mPieces[pieceIndex].mSide != 0) {
         if (b + 12 > 256) {
-            mPieces[a].mAngle = 0x8000 - mPieces[a].mAngle;
-            mPieces[a].mPosX = 999424;
+            mPieces[pieceIndex].mAngle = 0x8000 - mPieces[pieceIndex].mAngle;
+            mPieces[pieceIndex].mPosX = 999424;
         } else if (b - 12 < 192) {
-            mPieces[a].mAngle = 0x8000 - mPieces[a].mAngle;
-            mPieces[a].mPosX = 835584;
+            mPieces[pieceIndex].mAngle = 0x8000 - mPieces[pieceIndex].mAngle;
+            mPieces[pieceIndex].mPosX = 835584;
         }
         if (c + 12 > 128) {
-            mPieces[a].mAngle = -mPieces[a].mAngle;
-            mPieces[a].mPosY = 475136;
+            mPieces[pieceIndex].mAngle = -mPieces[pieceIndex].mAngle;
+            mPieces[pieceIndex].mPosY = 475136;
         } else if (c - 12 < 64) {
-            mPieces[a].mAngle = -mPieces[a].mAngle;
-            mPieces[a].mPosY = 311296;
+            mPieces[pieceIndex].mAngle = -mPieces[pieceIndex].mAngle;
+            mPieces[pieceIndex].mPosY = 311296;
         }
     } else {
         if (b + 12 > 64) {
-            mPieces[a].mAngle = 0x8000 - mPieces[a].mAngle;
-            mPieces[a].mPosX = 212992;
+            mPieces[pieceIndex].mAngle = 0x8000 - mPieces[pieceIndex].mAngle;
+            mPieces[pieceIndex].mPosX = 212992;
         } else if (b - 12 < 0) {
-            mPieces[a].mAngle = 0x8000 - mPieces[a].mAngle;
-            mPieces[a].mPosX = 49152;
+            mPieces[pieceIndex].mAngle = 0x8000 - mPieces[pieceIndex].mAngle;
+            mPieces[pieceIndex].mPosX = 49152;
         }
         if (c + 12 > 128) {
-            mPieces[a].mAngle = -mPieces[a].mAngle;
-            mPieces[a].mPosY = 475136;
+            mPieces[pieceIndex].mAngle = -mPieces[pieceIndex].mAngle;
+            mPieces[pieceIndex].mPosY = 475136;
         } else if (c - 12 < 64) {
-            mPieces[a].mAngle = -mPieces[a].mAngle;
-            mPieces[a].mPosY = 311296;
+            mPieces[pieceIndex].mAngle = -mPieces[pieceIndex].mAngle;
+            mPieces[pieceIndex].mPosY = 311296;
         }
     }
 }
 
-void UnkStruct_020cbb38::AdvanceByStep(s32 a) {
-    (this->*gPieceStepAdvanceFuncs[mPieces[a].mStep])(a);
+void PieceZoneScene::AdvanceByStep(s32 pieceIndex) {
+    (this->*gPieceStepAdvanceFuncs[mPieces[pieceIndex].mStep])(pieceIndex);
 }
 
-void UnkStruct_020cbb38::AdvanceMoveToSideEdge(s32 a) {
-    s32 f = (mPieces[a].mSide != 0) ? (256) : (0);
+void PieceZoneScene::AdvanceMoveToSideEdge(s32 pieceIndex) {
+    s32 f = (mPieces[pieceIndex].mSide != 0) ? (256) : (0);
     s32 e = 96;
     u32 g;
     s32 h;
     g = e;
     h = f;
-    h -= mPieces[a].mPosX >> 12;
-    mPieces[a].mAngle = func_02043b6c(g -= mPieces[a].mPosY >> 12, h);
-    mPieces[a].mPosX += func_ov128_020ca088_inline(data_02080304[(mPieces[a].mAngle >> 4) * 2 + 1], mPieces[a].mSpeed);
-    mPieces[a].mPosY += func_ov128_020ca088_inline(data_02080304[(mPieces[a].mAngle >> 4) * 2], mPieces[a].mSpeed);
+    h -= mPieces[pieceIndex].mPosX >> 12;
+    mPieces[pieceIndex].mAngle = func_02043b6c(g -= mPieces[pieceIndex].mPosY >> 12, h);
+    mPieces[pieceIndex].mPosX += func_ov128_020ca088_inline(data_02080304[(mPieces[pieceIndex].mAngle >> 4) * 2 + 1],
+                                                            mPieces[pieceIndex].mSpeed);
+    mPieces[pieceIndex].mPosY +=
+        func_ov128_020ca088_inline(data_02080304[(mPieces[pieceIndex].mAngle >> 4) * 2], mPieces[pieceIndex].mSpeed);
     s32 b = 0;
-    s32 c = mPieces[a].mPosX >> 12;
-    s32 d = mPieces[a].mPosY >> 12;
-    if (mPieces[a].mSide != 0) {
+    s32 c = mPieces[pieceIndex].mPosX >> 12;
+    s32 d = mPieces[pieceIndex].mPosY >> 12;
+    if (mPieces[pieceIndex].mSide != 0) {
         b = 256;
     }
     if (c <= b + 2 && c >= b - 2 && d <= 98 && d >= 94) {
-        mPieces[a].mStep = 1;
-        if (mPieces[a].mSide != 0) {
-            mPieces[a].mAngle = 0;
+        mPieces[pieceIndex].mStep = 1;
+        if (mPieces[pieceIndex].mSide != 0) {
+            mPieces[pieceIndex].mAngle = 0;
         } else {
-            mPieces[a].mAngle = 0x8000;
+            mPieces[pieceIndex].mAngle = 0x8000;
         }
     }
-    StartZoneActor(mPieces[a].mSide);
+    StartZoneActor(mPieces[pieceIndex].mSide);
 }
 
-void UnkStruct_020cbb38::AdvanceMoveOffScreen(s32 a) {
-    mPieces[a].mPosX += func_ov128_020ca088_inline(data_02080304[(mPieces[a].mAngle >> 4) * 2 + 1], mPieces[a].mSpeed);
-    mPieces[a].mPosY += func_ov128_020ca088_inline(data_02080304[(mPieces[a].mAngle >> 4) * 2], mPieces[a].mSpeed);
-    s32 b = mPieces[a].mPosX >> 12;
-    if (mPieces[a].mSide != 0) {
+void PieceZoneScene::AdvanceMoveOffScreen(s32 pieceIndex) {
+    mPieces[pieceIndex].mPosX += func_ov128_020ca088_inline(data_02080304[(mPieces[pieceIndex].mAngle >> 4) * 2 + 1],
+                                                            mPieces[pieceIndex].mSpeed);
+    mPieces[pieceIndex].mPosY +=
+        func_ov128_020ca088_inline(data_02080304[(mPieces[pieceIndex].mAngle >> 4) * 2], mPieces[pieceIndex].mSpeed);
+    s32 b = mPieces[pieceIndex].mPosX >> 12;
+    if (mPieces[pieceIndex].mSide != 0) {
         if (b >= 272) {
-            mPieces[a].mStep = 2;
-            mPieces[a].mPosX = 0x80000;
-            mPieces[a].mPosY = -0xf0000;
+            mPieces[pieceIndex].mStep = 2;
+            mPieces[pieceIndex].mPosX = 0x80000;
+            mPieces[pieceIndex].mPosY = -0xf0000;
         }
     } else {
         if (b <= -16) {
-            mPieces[a].mStep = 2;
-            mPieces[a].mPosX = 0x80000;
-            mPieces[a].mPosY = -0xf0000;
+            mPieces[pieceIndex].mStep = 2;
+            mPieces[pieceIndex].mPosX = 0x80000;
+            mPieces[pieceIndex].mPosY = -0xf0000;
         }
     }
-    StartZoneActor(mPieces[a].mSide);
+    StartZoneActor(mPieces[pieceIndex].mSide);
 }
 
-void UnkStruct_020cbb38::func_ov128_020ca084(s32 a) {}
+void PieceZoneScene::func_ov128_020ca084(s32 a) {}
 
-void UnkStruct_020cbb38::AdvanceMoveToGridSlot(s32 a) {
+void PieceZoneScene::AdvanceMoveToGridSlot(s32 pieceIndex) {
     s32 f;
     s32 b;
     s32 c;
     s32 g;
     s32 e;
     s32 h;
-    if (mPieces[a].mTimer != 0) {
-        mPieces[a].mTimer--;
-        if ((s16) mPieces[a].mTimer < 0) {
-            mPieces[a].mTimer = 0;
+    if (mPieces[pieceIndex].mTimer != 0) {
+        mPieces[pieceIndex].mTimer--;
+        if ((s16) mPieces[pieceIndex].mTimer < 0) {
+            mPieces[pieceIndex].mTimer = 0;
         }
         return;
     }
-    b = mPieces[a].mGridSlot;
+    b = mPieces[pieceIndex].mGridSlot;
     c = 0;
     while (b >= 10) {
         b -= 10;
@@ -848,43 +858,43 @@ void UnkStruct_020cbb38::AdvanceMoveToGridSlot(s32 a) {
     g = c * 20 - 192;
     b *= 16;
     e = b + 56;
-    f = mPieces[a].mPosX >> 12;
-    h = mPieces[a].mPosY >> 12;
+    f = mPieces[pieceIndex].mPosX >> 12;
+    h = mPieces[pieceIndex].mPosY >> 12;
     if (e == f && g == h) {
-        mPieces[a].mStep = 4;
-        if (mPieces[a].mSide != 0) {
-            func_ov130_02123270(0x15c, mPieces[a].mPosX);
+        mPieces[pieceIndex].mStep = 4;
+        if (mPieces[pieceIndex].mSide != 0) {
+            func_ov130_02123270(0x15c, mPieces[pieceIndex].mPosX);
         } else {
-            func_ov130_02123270(0x15d, mPieces[a].mPosX);
+            func_ov130_02123270(0x15d, mPieces[pieceIndex].mPosX);
         }
         return;
     }
     if (g != h) {
-        mPieces[a].mPosY += mPieces[a].mSpeed;
-        if ((mPieces[a].mPosY >> 12) >= g) {
-            mPieces[a].mPosY = g << 12;
+        mPieces[pieceIndex].mPosY += mPieces[pieceIndex].mSpeed;
+        if ((mPieces[pieceIndex].mPosY >> 12) >= g) {
+            mPieces[pieceIndex].mPosY = g << 12;
         }
         return;
     }
     if (e > f) {
-        mPieces[a].mPosX += mPieces[a].mSpeed;
-        if (e <= (mPieces[a].mPosX >> 12)) {
-            mPieces[a].mPosX = e << 12;
+        mPieces[pieceIndex].mPosX += mPieces[pieceIndex].mSpeed;
+        if (e <= (mPieces[pieceIndex].mPosX >> 12)) {
+            mPieces[pieceIndex].mPosX = e << 12;
         }
         return;
     }
     if (e >= f) {
         return;
     }
-    mPieces[a].mPosX -= mPieces[a].mSpeed;
+    mPieces[pieceIndex].mPosX -= mPieces[pieceIndex].mSpeed;
     if (e >= f) {
-        mPieces[a].mPosX = e << 12;
+        mPieces[pieceIndex].mPosX = e << 12;
     }
 }
 
-void UnkStruct_020cbb38::func_ov128_020c9ec4(s32 a) {}
+void PieceZoneScene::func_ov128_020c9ec4(s32 a) {}
 
-void UnkStruct_020cbb38::AssignGridSlots() {
+void PieceZoneScene::AssignGridSlots() {
     s32 sideOneCount = 0;
     s32 sideZeroCount = 0;
     s32 orderCount = 0;
@@ -933,7 +943,7 @@ void UnkStruct_020cbb38::AssignGridSlots() {
     StartTopActorFrameUp();
 }
 
-void UnkStruct_020cbb38::DrawPieces() {
+void PieceZoneScene::DrawPieces() {
     for (s32 pieceIndex = 0; pieceIndex < 112; pieceIndex++) {
         if (mPieces[pieceIndex].mIsVisible != 0) {
             s32 frameKind = mPieces[pieceIndex].mFrameKind;
@@ -960,7 +970,7 @@ void UnkStruct_020cbb38::DrawPieces() {
 
 #define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
 
-void UnkStruct_020cbb38::ReflectAtWalls(s32 pieceIndex) {
+void PieceZoneScene::ReflectAtWalls(s32 pieceIndex) {
     s32 pieceX = mPieces[pieceIndex].mPosX >> 12;
     s32 pieceY = mPieces[pieceIndex].mPosY >> 12;
     if (pieceX + 12 > 256) {
@@ -1088,7 +1098,7 @@ void UnkStruct_020cbb38::ReflectAtWalls(s32 pieceIndex) {
     }
 }
 
-void UnkStruct_020cbb38::PickPieceAtTouch(s32 pieceIndex) {
+void PieceZoneScene::PickPieceAtTouch(s32 pieceIndex) {
     u8 touchIndex = data_0208b4c4;
     s32 isTouchStarted = 0;
     if (data_0208b4c8[touchIndex].mDown == 0) {
@@ -1117,7 +1127,7 @@ void UnkStruct_020cbb38::PickPieceAtTouch(s32 pieceIndex) {
     func_ov130_02123270(0x15b, mPieces[pieceIndex].mPosX);
 }
 
-void UnkStruct_020cbb38::StartRemovalIfInOtherZone(s32 pieceIndex) {
+void PieceZoneScene::StartRemovalIfInOtherZone(s32 pieceIndex) {
     s32 pieceX = mPieces[pieceIndex].mPosX >> 12;
     s32 pieceY = mPieces[pieceIndex].mPosY >> 12;
     if (mPieces[pieceIndex].mSide != 0) {
@@ -1147,7 +1157,7 @@ void UnkStruct_020cbb38::StartRemovalIfInOtherZone(s32 pieceIndex) {
     }
 }
 
-void UnkStruct_020cbb38::EnterOwnZoneIfInside(s32 pieceIndex) {
+void PieceZoneScene::EnterOwnZoneIfInside(s32 pieceIndex) {
     s32 pieceX = mPieces[pieceIndex].mPosX >> 12;
     s32 pieceY = mPieces[pieceIndex].mPosY >> 12;
     if (mPieces[pieceIndex].mSide != 0) {
@@ -1173,7 +1183,7 @@ void UnkStruct_020cbb38::EnterOwnZoneIfInside(s32 pieceIndex) {
     }
 }
 
-void UnkStruct_020cbb38::AdvancePieceFrame(s32 pieceIndex) {
+void PieceZoneScene::AdvancePieceFrame(s32 pieceIndex) {
     mPieces[pieceIndex].mFrameShownFrames++;
     s32 frameKind = mPieces[pieceIndex].mFrameKind;
     s32 frameIndex = mPieces[pieceIndex].mFrameIndex;
@@ -1211,11 +1221,11 @@ void UnkStruct_020cbb38::AdvancePieceFrame(s32 pieceIndex) {
     mPieces[pieceIndex].mFrameIndex = frameLength;
 }
 
-void UnkStruct_020cbb38::StartEndFromPiece(s32 a) {
+void PieceZoneScene::StartEndFromPiece(s32 pieceIndex) {
     u32 d;
     for (s32 b = 0; b < 112; b++) {
-        if (mPieces[b].mSlotState != 0 && b != a) {
-            s32 c = mPieces[a].mEndZoneNumber;
+        if (mPieces[b].mSlotState != 0 && b != pieceIndex) {
+            s32 c = mPieces[pieceIndex].mEndZoneNumber;
             if (c == 0) {
                 if (mPieces[b].mState != 5) {
                     mPieces[b].mState = 3;
@@ -1240,13 +1250,13 @@ void UnkStruct_020cbb38::StartEndFromPiece(s32 a) {
     if (mEndKind != 0) {
         return;
     }
-    mEndKind = mPieces[a].mEndZoneNumber + 1;
+    mEndKind = mPieces[pieceIndex].mEndZoneNumber + 1;
     mStepTimer = 96;
     mState = 3;
     mStep = 0;
 }
 
-void UnkStruct_020cbb38::FinishIfZoneFull() {
+void PieceZoneScene::FinishIfZoneFull() {
     s32 sideZeroCount;
     s32 sideOneCount = 0;
     sideZeroCount = 0;
@@ -1285,194 +1295,194 @@ void UnkStruct_020cbb38::FinishIfZoneFull() {
     }
 }
 
-void UnkStruct_020cbb38::DrawGainedAmount() {
+void PieceZoneScene::DrawGainedAmount() {
     if (mIsGainedAmountShown != 0) {
         DrawNumberUncapped(128, 12, mGainedAmount, 1, -1, 0, 0);
     }
 }
 
-void UnkStruct_020cbb38::StartEntranceActor(s32 a) {
-    if (mEntranceActors[a].mState != 0) {
+void PieceZoneScene::StartEntranceActor(s32 actorIndex) {
+    if (mEntranceActors[actorIndex].mState != 0) {
         return;
     }
-    mEntranceActors[a].mState = 1;
+    mEntranceActors[actorIndex].mState = 1;
     func_ov130_021232a8(0x165);
-    if (a != 0) {
+    if (actorIndex != 0) {
         return;
     }
-    StartCycleActor(a);
+    StartCycleActor(actorIndex);
 }
 
-void UnkStruct_020cbb38::ClearEntranceActorFlags() {
-    for (s32 a = 0; a < 2; a++) {
-        mEntranceActors[a].mIsActive = 0;
-        mEntranceActors[a].mUnk_0e = 0;
+void PieceZoneScene::ClearEntranceActorFlags() {
+    for (s32 actorIndex = 0; actorIndex < 2; actorIndex++) {
+        mEntranceActors[actorIndex].mIsActive = 0;
+        mEntranceActors[actorIndex].mUnk_0e = 0;
     }
 }
 
-void UnkStruct_020cbb38::SetupEntranceActors() {
-    for (s32 a = 0; a < 2; a++) {
-        mEntranceActors[a].mIsActive = 1;
-        mEntranceActors[a].mState = 0;
-        mEntranceActors[a].mPosX = gEntranceActorX[a] << 12;
-        mEntranceActors[a].mPosY = gEntranceActorY[a] << 12;
-        mEntranceActors[a].mUnk_0f = 0;
-        mEntranceActors[a].mCounter = 0;
-        mEntranceActors[a].mUnk_0e = 1;
+void PieceZoneScene::SetupEntranceActors() {
+    for (s32 actorIndex = 0; actorIndex < 2; actorIndex++) {
+        mEntranceActors[actorIndex].mIsActive = 1;
+        mEntranceActors[actorIndex].mState = 0;
+        mEntranceActors[actorIndex].mPosX = gEntranceActorX[actorIndex] << 12;
+        mEntranceActors[actorIndex].mPosY = gEntranceActorY[actorIndex] << 12;
+        mEntranceActors[actorIndex].mUnk_0f = 0;
+        mEntranceActors[actorIndex].mCounter = 0;
+        mEntranceActors[actorIndex].mUnk_0e = 1;
     }
 }
 
-void UnkStruct_020cbb38::AdvanceEntranceActors() {
-    for (s32 a = 0; a < 2; a++) {
-        if (mEntranceActors[a].mIsActive != 0) {
-            (this->*gEntranceActorStateAdvanceFuncs[mEntranceActors[a].mState])(a);
+void PieceZoneScene::AdvanceEntranceActors() {
+    for (s32 actorIndex = 0; actorIndex < 2; actorIndex++) {
+        if (mEntranceActors[actorIndex].mIsActive != 0) {
+            (this->*gEntranceActorStateAdvanceFuncs[mEntranceActors[actorIndex].mState])(actorIndex);
         }
     }
 }
 
-void UnkStruct_020cbb38::ClearEntranceActorCounter(s32 a) {
-    mEntranceActors[a].mCounter = 0;
+void PieceZoneScene::ClearEntranceActorCounter(s32 actorIndex) {
+    mEntranceActors[actorIndex].mCounter = 0;
 }
 
-void UnkStruct_020cbb38::AdvanceEntranceFrameUp(s32 a) {
-    mEntranceActors[a].mCounter++;
-    if (mEntranceActors[a].mCounter >= 5) {
-        mEntranceActors[a].mCounter = 0;
-        mEntranceActors[a].mUnk_0f++;
-        if (a == 0 && (mEntranceActors[a].mUnk_0f == 2 || mEntranceActors[a].mUnk_0f == 4)) {
+void PieceZoneScene::AdvanceEntranceFrameUp(s32 actorIndex) {
+    mEntranceActors[actorIndex].mCounter++;
+    if (mEntranceActors[actorIndex].mCounter >= 5) {
+        mEntranceActors[actorIndex].mCounter = 0;
+        mEntranceActors[actorIndex].mUnk_0f++;
+        if (actorIndex == 0 && (mEntranceActors[actorIndex].mUnk_0f == 2 || mEntranceActors[actorIndex].mUnk_0f == 4)) {
             mCycleActors[0].mPosY += 0x8000;
         }
-        if (mEntranceActors[a].mUnk_0f == 3 && a == 1) {
-            StartCycleActor(a);
+        if (mEntranceActors[actorIndex].mUnk_0f == 3 && actorIndex == 1) {
+            StartCycleActor(actorIndex);
         }
-        if (mEntranceActors[a].mUnk_0f >= 4) {
-            mEntranceActors[a].mState = 2;
+        if (mEntranceActors[actorIndex].mUnk_0f >= 4) {
+            mEntranceActors[actorIndex].mState = 2;
         }
     }
 }
 
-void UnkStruct_020cbb38::func_ov128_020c8cec(s32 a) {}
+void PieceZoneScene::func_ov128_020c8cec(s32 a) {}
 
-void UnkStruct_020cbb38::AdvanceEntranceFrameDown(s32 a) {
-    if (mEntranceActors[a].mUnk_0f != 0) {
-        mEntranceActors[a].mCounter++;
-        if (mEntranceActors[a].mCounter >= 3) {
-            mEntranceActors[a].mCounter = 0;
-            mEntranceActors[a].mUnk_0f--;
+void PieceZoneScene::AdvanceEntranceFrameDown(s32 actorIndex) {
+    if (mEntranceActors[actorIndex].mUnk_0f != 0) {
+        mEntranceActors[actorIndex].mCounter++;
+        if (mEntranceActors[actorIndex].mCounter >= 3) {
+            mEntranceActors[actorIndex].mCounter = 0;
+            mEntranceActors[actorIndex].mUnk_0f--;
         }
     } else {
-        mEntranceActors[a].mState = 0;
+        mEntranceActors[actorIndex].mState = 0;
     }
 }
 
-void UnkStruct_020cbb38::DrawEntranceActors() {
-    for (s32 a = 0; a < 2; a++) {
-        if (mEntranceActors[a].mUnk_0e != 0) {
-            s32 c = mEntranceActors[a].mPosX >> 12;
-            s32 d = mEntranceActors[a].mPosY >> 12;
-            u8 e = mEntranceActors[a].mUnk_0f;
-            DrawEntriesOnLower(a == 0 ? data_ov127_020b3748[e] : data_ov127_020b3654[e], c, d, -1, 2);
+void PieceZoneScene::DrawEntranceActors() {
+    for (s32 actorIndex = 0; actorIndex < 2; actorIndex++) {
+        if (mEntranceActors[actorIndex].mUnk_0e != 0) {
+            s32 c = mEntranceActors[actorIndex].mPosX >> 12;
+            s32 d = mEntranceActors[actorIndex].mPosY >> 12;
+            u8 e = mEntranceActors[actorIndex].mUnk_0f;
+            DrawEntriesOnLower(actorIndex == 0 ? data_ov127_020b3748[e] : data_ov127_020b3654[e], c, d, -1, 2);
         }
     }
 }
 
-void UnkStruct_020cbb38::ClearZoneActorFlags() {
-    for (s32 a = 0; a < 2; a++) {
-        mZoneActors[a].mIsActive = 0;
-        mZoneActors[a].mUnk_0e = 0;
+void PieceZoneScene::ClearZoneActorFlags() {
+    for (s32 actorIndex = 0; actorIndex < 2; actorIndex++) {
+        mZoneActors[actorIndex].mIsActive = 0;
+        mZoneActors[actorIndex].mUnk_0e = 0;
     }
 }
 
-void UnkStruct_020cbb38::StartZoneActor(s32 a) {
-    if (mZoneActors[a].mState != 0) {
-        if (mZoneActors[a].mState == 2) {
-            mZoneActors[a].mCounter = 32;
+void PieceZoneScene::StartZoneActor(s32 actorIndex) {
+    if (mZoneActors[actorIndex].mState != 0) {
+        if (mZoneActors[actorIndex].mState == 2) {
+            mZoneActors[actorIndex].mCounter = 32;
         } else {
-            mZoneActors[a].mState = 1;
+            mZoneActors[actorIndex].mState = 1;
         }
     } else {
-        mZoneActors[a].mState = 1;
+        mZoneActors[actorIndex].mState = 1;
         func_02023bbc(256, 0);
     }
 }
 
-void UnkStruct_020cbb38::SetupZoneActors() {
-    for (s32 a = 0; a < 2; a++) {
-        mZoneActors[a].mIsActive = 1;
-        mZoneActors[a].mState = 0;
-        mZoneActors[a].mUnk_0e = 1;
-        mZoneActors[a].mPosX = gZoneActorX[a] << 12;
-        mZoneActors[a].mPosY = gZoneActorY[a] << 12;
-        mZoneActors[a].mUnk_0f = 0;
-        mZoneActors[a].mCounter = 0;
+void PieceZoneScene::SetupZoneActors() {
+    for (s32 actorIndex = 0; actorIndex < 2; actorIndex++) {
+        mZoneActors[actorIndex].mIsActive = 1;
+        mZoneActors[actorIndex].mState = 0;
+        mZoneActors[actorIndex].mUnk_0e = 1;
+        mZoneActors[actorIndex].mPosX = gZoneActorX[actorIndex] << 12;
+        mZoneActors[actorIndex].mPosY = gZoneActorY[actorIndex] << 12;
+        mZoneActors[actorIndex].mUnk_0f = 0;
+        mZoneActors[actorIndex].mCounter = 0;
     }
 }
 
-void UnkStruct_020cbb38::AdvanceZoneActors() {
-    for (s32 a = 0; a < 2; a++) {
-        if (mZoneActors[a].mIsActive != 0) {
-            (this->*gZoneActorStateAdvanceFuncs[mZoneActors[a].mState])(a);
+void PieceZoneScene::AdvanceZoneActors() {
+    for (s32 actorIndex = 0; actorIndex < 2; actorIndex++) {
+        if (mZoneActors[actorIndex].mIsActive != 0) {
+            (this->*gZoneActorStateAdvanceFuncs[mZoneActors[actorIndex].mState])(actorIndex);
         }
     }
 }
 
-void UnkStruct_020cbb38::ClearZoneActorCounter(s32 a) {
-    mZoneActors[a].mCounter = 0;
+void PieceZoneScene::ClearZoneActorCounter(s32 actorIndex) {
+    mZoneActors[actorIndex].mCounter = 0;
 }
 
-void UnkStruct_020cbb38::AdvanceZoneFrameUpThenHold(s32 a) {
-    mZoneActors[a].mCounter++;
-    if (mZoneActors[a].mCounter >= 5) {
-        mZoneActors[a].mCounter = 0;
-        mZoneActors[a].mUnk_0f++;
-        if (mZoneActors[a].mUnk_0f >= 4) {
-            mZoneActors[a].mState = 2;
-            mZoneActors[a].mCounter = 32;
+void PieceZoneScene::AdvanceZoneFrameUpThenHold(s32 actorIndex) {
+    mZoneActors[actorIndex].mCounter++;
+    if (mZoneActors[actorIndex].mCounter >= 5) {
+        mZoneActors[actorIndex].mCounter = 0;
+        mZoneActors[actorIndex].mUnk_0f++;
+        if (mZoneActors[actorIndex].mUnk_0f >= 4) {
+            mZoneActors[actorIndex].mState = 2;
+            mZoneActors[actorIndex].mCounter = 32;
         }
     }
 }
 
-void UnkStruct_020cbb38::AdvanceZoneHoldCounterDown(s32 a) {
-    if (mZoneActors[a].mCounter != 0) {
-        mZoneActors[a].mCounter--;
-        if ((s16) mZoneActors[a].mCounter < 0) {
-            mZoneActors[a].mCounter = 0;
-        }
-    } else {
-        mZoneActors[a].mState = 3;
-    }
-}
-
-void UnkStruct_020cbb38::AdvanceZoneFrameDown(s32 a) {
-    if (mZoneActors[a].mUnk_0f != 0) {
-        mZoneActors[a].mCounter++;
-        if (mZoneActors[a].mCounter >= 4) {
-            mZoneActors[a].mCounter = 0;
-            mZoneActors[a].mUnk_0f--;
+void PieceZoneScene::AdvanceZoneHoldCounterDown(s32 actorIndex) {
+    if (mZoneActors[actorIndex].mCounter != 0) {
+        mZoneActors[actorIndex].mCounter--;
+        if ((s16) mZoneActors[actorIndex].mCounter < 0) {
+            mZoneActors[actorIndex].mCounter = 0;
         }
     } else {
-        mZoneActors[a].mState = 0;
+        mZoneActors[actorIndex].mState = 3;
     }
 }
 
-void UnkStruct_020cbb38::DrawZoneActors() {
-    for (s32 a = 0; a < 2; a++) {
-        s32 c = mZoneActors[a].mPosX >> 12;
-        s32 d = mZoneActors[a].mPosY >> 12;
-        s32 b = mZoneActors[a].mUnk_0f;
-        if (a != 0) {
+void PieceZoneScene::AdvanceZoneFrameDown(s32 actorIndex) {
+    if (mZoneActors[actorIndex].mUnk_0f != 0) {
+        mZoneActors[actorIndex].mCounter++;
+        if (mZoneActors[actorIndex].mCounter >= 4) {
+            mZoneActors[actorIndex].mCounter = 0;
+            mZoneActors[actorIndex].mUnk_0f--;
+        }
+    } else {
+        mZoneActors[actorIndex].mState = 0;
+    }
+}
+
+void PieceZoneScene::DrawZoneActors() {
+    for (s32 actorIndex = 0; actorIndex < 2; actorIndex++) {
+        s32 c = mZoneActors[actorIndex].mPosX >> 12;
+        s32 d = mZoneActors[actorIndex].mPosY >> 12;
+        s32 b = mZoneActors[actorIndex].mUnk_0f;
+        if (actorIndex != 0) {
             b += 5;
         }
         DrawEntriesOnLower(data_ov128_02101360[b], c, d, -1, -1);
     }
 }
 
-void UnkStruct_020cbb38::ClearTopActorFlags() {
+void PieceZoneScene::ClearTopActorFlags() {
     mTopActor[0].mIsActive = 0;
     mTopActor[0].mUnk_0f = 0;
 }
 
-void UnkStruct_020cbb38::SetupTopActor() {
+void PieceZoneScene::SetupTopActor() {
     mTopActor[0].mIsActive = 1;
     mTopActor[0].mState = 0;
     mTopActor[0].mUnk_0e = 0;
@@ -1482,116 +1492,116 @@ void UnkStruct_020cbb38::SetupTopActor() {
     mTopActor[0].mPosY = 0x8000;
 }
 
-void UnkStruct_020cbb38::AdvanceTopActor() {
+void PieceZoneScene::AdvanceTopActor() {
     if (mTopActor[0].mIsActive != 0) {
         (this->*gTopActorStateAdvanceFuncs[mTopActor[0].mState])(0);
     }
 }
 
-void UnkStruct_020cbb38::ClearTopActorCounter(s32 a) {
-    mTopActor[a].mCounter = 0;
+void PieceZoneScene::ClearTopActorCounter(s32 actorIndex) {
+    mTopActor[actorIndex].mCounter = 0;
 }
 
-void UnkStruct_020cbb38::AdvanceTopFrameUp(s32 a) {
-    if (mTopActor[a].mUnk_0e >= 4) {
-        mTopActor[a].mUnk_0e = 4;
-        mTopActor[a].mState = 2;
+void PieceZoneScene::AdvanceTopFrameUp(s32 actorIndex) {
+    if (mTopActor[actorIndex].mUnk_0e >= 4) {
+        mTopActor[actorIndex].mUnk_0e = 4;
+        mTopActor[actorIndex].mState = 2;
         return;
     }
-    mTopActor[a].mCounter++;
-    if (mTopActor[a].mCounter >= 3) {
-        mTopActor[a].mCounter = 0;
-        mTopActor[a].mUnk_0e++;
-        if (mTopActor[a].mUnk_0e >= 4) {
-            mTopActor[a].mUnk_0e = 4;
-            mTopActor[a].mState = 2;
+    mTopActor[actorIndex].mCounter++;
+    if (mTopActor[actorIndex].mCounter >= 3) {
+        mTopActor[actorIndex].mCounter = 0;
+        mTopActor[actorIndex].mUnk_0e++;
+        if (mTopActor[actorIndex].mUnk_0e >= 4) {
+            mTopActor[actorIndex].mUnk_0e = 4;
+            mTopActor[actorIndex].mState = 2;
         }
     }
 }
 
-void UnkStruct_020cbb38::func_ov128_020c878c(s32 a) {}
+void PieceZoneScene::func_ov128_020c878c(s32 a) {}
 
-void UnkStruct_020cbb38::AdvanceTopFrameDown(s32 a) {
-    if (mTopActor[a].mUnk_0e != 0) {
-        mTopActor[a].mCounter++;
-        if (mTopActor[a].mCounter >= 3) {
-            mTopActor[a].mCounter = 0;
-            mTopActor[a].mUnk_0e--;
+void PieceZoneScene::AdvanceTopFrameDown(s32 actorIndex) {
+    if (mTopActor[actorIndex].mUnk_0e != 0) {
+        mTopActor[actorIndex].mCounter++;
+        if (mTopActor[actorIndex].mCounter >= 3) {
+            mTopActor[actorIndex].mCounter = 0;
+            mTopActor[actorIndex].mUnk_0e--;
         }
     } else {
-        mTopActor[a].mState = 0;
+        mTopActor[actorIndex].mState = 0;
     }
 }
 
-void UnkStruct_020cbb38::DrawTopActor() {
+void PieceZoneScene::DrawTopActor() {
     if (mTopActor[0].mUnk_0f != 0) {
         DrawEntriesOnUpper(data_ov127_020b3748[mTopActor[0].mUnk_0e], mTopActor[0].mPosX >> 12,
                            mTopActor[0].mPosY >> 12, -1, 2);
     }
 }
 
-void UnkStruct_020cbb38::StartTopActorFrameUp() {
+void PieceZoneScene::StartTopActorFrameUp() {
     mTopActor[0].mState = 1;
     func_ov130_021232a8(0x165);
 }
 
-void UnkStruct_020cbb38::StartTopActorFrameDown() {
+void PieceZoneScene::StartTopActorFrameDown() {
     mTopActor[0].mState = 3;
     func_ov130_021232a8(0x166);
 }
 
-void UnkStruct_020cbb38::DrawLatestValueAndEntry() {
+void PieceZoneScene::DrawLatestValueAndEntry() {
     DrawNumberAndEntry(GetLatestValueIfLive(), 4);
 }
 
-void UnkStruct_020cbb38::ClearCycleActorStates() {
-    for (s32 a = 0; a < 2; a++) {
-        mCycleActors[a].mState = 0;
-        mCycleActors[a].mIsActive = 0;
+void PieceZoneScene::ClearCycleActorStates() {
+    for (s32 actorIndex = 0; actorIndex < 2; actorIndex++) {
+        mCycleActors[actorIndex].mState = 0;
+        mCycleActors[actorIndex].mIsActive = 0;
     }
 }
 
-void UnkStruct_020cbb38::StartCycleActor(s32 a) {
-    mCycleActors[a].mState = 1;
-    mCycleActors[a].mIsActive = 1;
-    mCycleActors[a].mPosX = 0x80000;
-    mCycleActors[a].mPosY = gCycleActorY[a] << 12;
-    mCycleActors[a].mCounter = 0;
-    mCycleActors[a].mUnk_0e = 0;
+void PieceZoneScene::StartCycleActor(s32 actorIndex) {
+    mCycleActors[actorIndex].mState = 1;
+    mCycleActors[actorIndex].mIsActive = 1;
+    mCycleActors[actorIndex].mPosX = 0x80000;
+    mCycleActors[actorIndex].mPosY = gCycleActorY[actorIndex] << 12;
+    mCycleActors[actorIndex].mCounter = 0;
+    mCycleActors[actorIndex].mUnk_0e = 0;
 }
 
-void UnkStruct_020cbb38::AdvanceCycleActors() {
-    for (s32 a = 0; a < 2; a++) {
-        if (mCycleActors[a].mState != 0) {
-            mCycleActors[a].mCounter++;
-            if (mCycleActors[a].mCounter >= 4) {
-                mCycleActors[a].mCounter = 0;
-                mCycleActors[a].mUnk_0e++;
-                mCycleActors[a].mUnk_0e &= 3;
+void PieceZoneScene::AdvanceCycleActors() {
+    for (s32 actorIndex = 0; actorIndex < 2; actorIndex++) {
+        if (mCycleActors[actorIndex].mState != 0) {
+            mCycleActors[actorIndex].mCounter++;
+            if (mCycleActors[actorIndex].mCounter >= 4) {
+                mCycleActors[actorIndex].mCounter = 0;
+                mCycleActors[actorIndex].mUnk_0e++;
+                mCycleActors[actorIndex].mUnk_0e &= 3;
             }
         }
     }
 }
 
-void UnkStruct_020cbb38::DrawCycleActors() {
-    for (s32 a = 0; a < 2; a++) {
-        if (mCycleActors[a].mIsActive != 0) {
-            s32 c = mCycleActors[a].mPosX >> 12;
-            s32 d = mCycleActors[a].mPosY >> 12;
-            u8 e = mCycleActors[a].mUnk_0e;
-            DrawEntriesOnLower(a != 0 ? data_ov127_020b2e48[e] : data_ov127_020b2eb8[e], c, d, -1, 1);
+void PieceZoneScene::DrawCycleActors() {
+    for (s32 actorIndex = 0; actorIndex < 2; actorIndex++) {
+        if (mCycleActors[actorIndex].mIsActive != 0) {
+            s32 c = mCycleActors[actorIndex].mPosX >> 12;
+            s32 d = mCycleActors[actorIndex].mPosY >> 12;
+            u8 e = mCycleActors[actorIndex].mUnk_0e;
+            DrawEntriesOnLower(actorIndex != 0 ? data_ov127_020b2e48[e] : data_ov127_020b2eb8[e], c, d, -1, 1);
         }
     }
 }
 
-void UnkStruct_020cbb38::ClearOffsetState() {
+void PieceZoneScene::ClearOffsetState() {
     mOffset = 0;
     mOffsetState = 0;
     mOffsetHoldTimer = 0;
     func_02023b94(0, 0);
 }
 
-void UnkStruct_020cbb38::AdvanceOffsetState() {
+void PieceZoneScene::AdvanceOffsetState() {
     if (mOffsetState == 0) {
         return;
     }
@@ -1627,11 +1637,11 @@ void UnkStruct_020cbb38::AdvanceOffsetState() {
     }
 }
 
-void UnkStruct_020cbb38::SetFixedEntryShown() {
+void PieceZoneScene::SetFixedEntryShown() {
     mIsFixedEntryShown = 1;
 }
 
-void UnkStruct_020cbb38::DrawFixedEntry() {
+void PieceZoneScene::DrawFixedEntry() {
     if (mIsFixedEntryShown != 0) {
         DrawEntriesOnUpper(data_ov128_02101564, 128, 192, -1, 1);
     }
@@ -1652,134 +1662,134 @@ Unk020cbb38FnB gMainStepAdvanceFuncs[4];
 Unk020cbb38Fn gZoneActorStateAdvanceFuncs[4];
 
 static inline Unk020cbb38FnB AdvanceTimerThenMovePiecesToEdge_inline() {
-    return &UnkStruct_020cbb38::AdvanceTimerThenMovePiecesToEdge;
+    return &PieceZoneScene::AdvanceTimerThenMovePiecesToEdge;
 }
 
 static inline Unk020cbb38FnB SetFlagsOnceAndEnterState_inline() {
-    return &UnkStruct_020cbb38::SetFlagsOnceAndEnterState;
+    return &PieceZoneScene::SetFlagsOnceAndEnterState;
 }
 
 static inline Unk020cbb38Fn AdvanceLifeTimerAndMove_inline() {
-    return &UnkStruct_020cbb38::AdvanceLifeTimerAndMove;
+    return &PieceZoneScene::AdvanceLifeTimerAndMove;
 }
 
 static inline Unk020cbb38Fn AdvanceEntranceFrameUp_inline() {
-    return &UnkStruct_020cbb38::AdvanceEntranceFrameUp;
+    return &PieceZoneScene::AdvanceEntranceFrameUp;
 }
 
 static inline Unk020cbb38Fn AdvanceMoveToGridSlot_inline() {
-    return &UnkStruct_020cbb38::AdvanceMoveToGridSlot;
+    return &PieceZoneScene::AdvanceMoveToGridSlot;
 }
 
 static inline Unk020cbb38Fn AdvanceZoneHoldCounterDown_inline() {
-    return &UnkStruct_020cbb38::AdvanceZoneHoldCounterDown;
+    return &PieceZoneScene::AdvanceZoneHoldCounterDown;
 }
 
 static inline Unk020cbb38Fn AdvanceMoveInZone_inline() {
-    return &UnkStruct_020cbb38::AdvanceMoveInZone;
+    return &PieceZoneScene::AdvanceMoveInZone;
 }
 
 static inline Unk020cbb38Fn AdvanceTimerThenStartRemoval_inline() {
-    return &UnkStruct_020cbb38::AdvanceTimerThenStartRemoval;
+    return &PieceZoneScene::AdvanceTimerThenStartRemoval;
 }
 
 static inline Unk020cbb38Fn ClearTopActorCounter_inline() {
-    return &UnkStruct_020cbb38::ClearTopActorCounter;
+    return &PieceZoneScene::ClearTopActorCounter;
 }
 
 static inline Unk020cbb38Fn AdvanceMoveOffScreen_inline() {
-    return &UnkStruct_020cbb38::AdvanceMoveOffScreen;
+    return &PieceZoneScene::AdvanceMoveOffScreen;
 }
 
 static inline Unk020cbb38Fn func_ov128_020ca084_inline() {
-    return &UnkStruct_020cbb38::func_ov128_020ca084;
+    return &PieceZoneScene::func_ov128_020ca084;
 }
 
 static inline Unk020cbb38Fn ClearZoneActorCounter_inline() {
-    return &UnkStruct_020cbb38::ClearZoneActorCounter;
+    return &PieceZoneScene::ClearZoneActorCounter;
 }
 
 static inline Unk020cbb38Fn AdvanceTopFrameUp_inline() {
-    return &UnkStruct_020cbb38::AdvanceTopFrameUp;
+    return &PieceZoneScene::AdvanceTopFrameUp;
 }
 static inline Unk020cbb38FnB AdvanceEntranceActorsAndPieces_inline() {
-    return &UnkStruct_020cbb38::AdvanceEntranceActorsAndPieces;
+    return &PieceZoneScene::AdvanceEntranceActorsAndPieces;
 }
 
 static inline Unk020cbb38FnB AdvanceGainPerPiece_inline() {
-    return &UnkStruct_020cbb38::AdvanceGainPerPiece;
+    return &PieceZoneScene::AdvanceGainPerPiece;
 }
 
 static inline Unk020cbb38FnB AdvancePiecesThenAssignSlots_inline() {
-    return &UnkStruct_020cbb38::AdvancePiecesThenAssignSlots;
+    return &PieceZoneScene::AdvancePiecesThenAssignSlots;
 }
 
 static inline Unk020cbb38FnB AdvanceTimerThenAddGainedToValue_inline() {
-    return &UnkStruct_020cbb38::AdvanceTimerThenAddGainedToValue;
+    return &PieceZoneScene::AdvanceTimerThenAddGainedToValue;
 }
 
 static inline Unk020cbb38Fn AdvanceTimerThenShow_inline() {
-    return &UnkStruct_020cbb38::AdvanceTimerThenShow;
+    return &PieceZoneScene::AdvanceTimerThenShow;
 }
 
 static inline Unk020cbb38Fn AdvanceZoneFrameDown_inline() {
-    return &UnkStruct_020cbb38::AdvanceZoneFrameDown;
+    return &PieceZoneScene::AdvanceZoneFrameDown;
 }
 
 static inline Unk020cbb38Fn AdvanceDragUntilRelease_inline() {
-    return &UnkStruct_020cbb38::AdvanceDragUntilRelease;
+    return &PieceZoneScene::AdvanceDragUntilRelease;
 }
 
 static inline Unk020cbb38Fn func_ov128_020c8cec_inline() {
-    return &UnkStruct_020cbb38::func_ov128_020c8cec;
+    return &PieceZoneScene::func_ov128_020c8cec;
 }
 
 static inline Unk020cbb38Fn AdvanceEntranceFrameDown_inline() {
-    return &UnkStruct_020cbb38::AdvanceEntranceFrameDown;
+    return &PieceZoneScene::AdvanceEntranceFrameDown;
 }
 
 static inline Unk020cbb38Fn AdvanceByStep_inline() {
-    return &UnkStruct_020cbb38::AdvanceByStep;
+    return &PieceZoneScene::AdvanceByStep;
 }
 
 static inline Unk020cbb38FnB SetupActorsThenEnterState_inline() {
-    return &UnkStruct_020cbb38::SetupActorsThenEnterState;
+    return &PieceZoneScene::SetupActorsThenEnterState;
 }
 
 static inline Unk020cbb38Fn func_ov128_020c9ec4_inline() {
-    return &UnkStruct_020cbb38::func_ov128_020c9ec4;
+    return &PieceZoneScene::func_ov128_020c9ec4;
 }
 
 static inline Unk020cbb38FnB AdvanceTimerThenFinish_inline() {
-    return &UnkStruct_020cbb38::AdvanceTimerThenFinish;
+    return &PieceZoneScene::AdvanceTimerThenFinish;
 }
 
 static inline Unk020cbb38Fn ClearEntranceActorCounter_inline() {
-    return &UnkStruct_020cbb38::ClearEntranceActorCounter;
+    return &PieceZoneScene::ClearEntranceActorCounter;
 }
 
 static inline Unk020cbb38FnB AdvanceStepAndActors_inline() {
-    return &UnkStruct_020cbb38::AdvanceStepAndActors;
+    return &PieceZoneScene::AdvanceStepAndActors;
 }
 
 static inline Unk020cbb38Fn AdvanceTopFrameDown_inline() {
-    return &UnkStruct_020cbb38::AdvanceTopFrameDown;
+    return &PieceZoneScene::AdvanceTopFrameDown;
 }
 
 static inline Unk020cbb38Fn AdvanceMoveToSideEdge_inline() {
-    return &UnkStruct_020cbb38::AdvanceMoveToSideEdge;
+    return &PieceZoneScene::AdvanceMoveToSideEdge;
 }
 
 static inline Unk020cbb38Fn AdvanceZoneFrameUpThenHold_inline() {
-    return &UnkStruct_020cbb38::AdvanceZoneFrameUpThenHold;
+    return &PieceZoneScene::AdvanceZoneFrameUpThenHold;
 }
 
 static inline Unk020cbb38Fn func_ov128_020c878c_inline() {
-    return &UnkStruct_020cbb38::func_ov128_020c878c;
+    return &PieceZoneScene::func_ov128_020c878c;
 }
 
 static inline Unk020cbb38Fn AdvanceHoldStateOnRemoval_inline() {
-    return &UnkStruct_020cbb38::AdvanceHoldStateOnRemoval;
+    return &PieceZoneScene::AdvanceHoldStateOnRemoval;
 }
 
 struct Init {

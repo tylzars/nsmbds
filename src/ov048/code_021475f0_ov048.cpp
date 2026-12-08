@@ -9,7 +9,7 @@
 
 inline Vector::Vector() {}
 
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline AngleLine::~AngleLine() {}
 
 ProcessKindRecord data_ov048_02148920 = {{func_ov048_02147c20, 0xaa, 0xd1}, LoadBalanceANsbmd};
 

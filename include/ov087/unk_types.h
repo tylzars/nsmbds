@@ -42,7 +42,7 @@ public:
     virtual BOOL AdvanceNormalState();
 
     /* 3f4 */ ModelRender mWMarutaNsbmd;
-    /* 484 */ UnkStruct_020030e8 mUnk_484;
+    /* 484 */ AngleLine mUnk_484;
     /* 4f4 */ s16 mUnk_4f4;
     /* 4f6 */ u8 pad_4f6[2];
     /* 4f8 */ u8 mUnk_4f8;

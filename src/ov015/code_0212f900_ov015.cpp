@@ -31,7 +31,7 @@
 
 inline Vector::Vector() {}
 
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline AngleLine::~AngleLine() {}
 
 template <class T> static inline BOOL func_ov015_02132f80_inline(T a, s32 b) {
     return a == b;

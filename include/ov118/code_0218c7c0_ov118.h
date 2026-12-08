@@ -5,4 +5,4 @@
 
 class Collider;
 
-Process *func_ov118_0218cf00(void);
+Process *CreateFlagEntrance(void);

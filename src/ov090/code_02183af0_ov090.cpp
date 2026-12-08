@@ -143,7 +143,7 @@ void MushroomCap::AddLinesAtOwner(TiltingMushroom *a) {
             PlaneVector lineEnd;
             lineEnd.mX = outline[lineIndex + 1].mX;
             lineEnd.mY = outline[lineIndex + 1].mY;
-            mLines[lineIndex].func_0201b964(a, &lineStart, &lineEnd);
+            mLines[lineIndex].SetupFromPoints(a, &lineStart, &lineEnd);
         }
         mLines[lineIndex].AddToList();
     }

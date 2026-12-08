@@ -8,7 +8,7 @@ static inline BOOL func_ov010_020db664_inline(s32 value, s32 expected) {
 
 inline Vector::Vector() {}
 
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline AngleLine::~AngleLine() {}
 
 BOOL LoadNinePartQuadFilesWrapper(void) {
     LoadNinePartQuadFiles();

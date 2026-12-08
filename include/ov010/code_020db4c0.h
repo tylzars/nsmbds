@@ -24,7 +24,7 @@ public:
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02125918Fn a, s32 b);
 
-    /* 430 */ UnkStruct_020030e8 mLine;
+    /* 430 */ AngleLine mLine;
     /* 4a0 */ s32 mLimitYs[2];
     /* 4a8 */ Vector mHomePos;
     /* 4b8 */ Vector mDrawOffset;
@@ -56,7 +56,7 @@ public:
     BOOL SetCurrentFunc(Unk02125a6cFn a, s32 b);
 
     /* 430 */ Unk02125a6cFn mCurrentFunc;
-    /* 438 */ UnkStruct_020030e8 mLine;
+    /* 438 */ AngleLine mLine;
     /* 4a8 */ BoundsRect mOverlapBox;
     /* 4b8 */ Vector mDrawOffset;
     /* 4c8 */ s32 mOffsetX;

@@ -178,7 +178,7 @@ const ColliderParams gKuriboColliderParams = {0, 0x50000, 0x30000, 0x24000, 4, 0
 
 ProcessKindRecord data_ov014_021330e8 = {{CreateKuribo, 0xef, 0x1e}, Kuribo::LoadKuriboFiles};
 
-inline UnkStruct_020030a4::~UnkStruct_020030a4() {}
+inline TwoPointLine::~TwoPointLine() {}
 
 Process *CreateKuribo(void) {
     return new Kuribo();
@@ -229,7 +229,7 @@ void Kuribo::UpdateScalePulse() {
 }
 
 void Kuribo::PlaceAndAddMiddleBounds() {
-    mMiddleBounds.func_0201b918(this, mBoundsAnchorPos.x - 0x10000 - mPos.x, mBoundsAnchorPos.y + 0x28000 - mPos.y,
+    mMiddleBounds.SetupFromArgs(this, mBoundsAnchorPos.x - 0x10000 - mPos.x, mBoundsAnchorPos.y + 0x28000 - mPos.y,
                                 mBoundsAnchorPos.x + 0x10000 - mPos.x, mBoundsAnchorPos.y + 0x28000 - mPos.y);
     mMiddleBounds.mUnk_4e = 0x200;
     mMiddleBounds.AddToList();
@@ -237,7 +237,7 @@ void Kuribo::PlaceAndAddMiddleBounds() {
 }
 
 void Kuribo::PlaceAndAddLeftBounds() {
-    mLeftBounds.func_0201b918(this, mBoundsAnchorPos.x - 0x30000 - mPos.x, mBoundsAnchorPos.y - 0x14000 - mPos.y,
+    mLeftBounds.SetupFromArgs(this, mBoundsAnchorPos.x - 0x30000 - mPos.x, mBoundsAnchorPos.y - 0x14000 - mPos.y,
                               mBoundsAnchorPos.x - 0x10000 - mPos.x, mBoundsAnchorPos.y + 0x28000 - mPos.y);
     mLeftBounds.mUnk_4e = 0x200;
     mLeftBounds.AddToList();
@@ -245,7 +245,7 @@ void Kuribo::PlaceAndAddLeftBounds() {
 }
 
 void Kuribo::PlaceAndAddRightBounds() {
-    mRightBounds.func_0201b918(this, mBoundsAnchorPos.x + 0x30000 - mPos.x, mBoundsAnchorPos.y - 0x14000 - mPos.y,
+    mRightBounds.SetupFromArgs(this, mBoundsAnchorPos.x + 0x30000 - mPos.x, mBoundsAnchorPos.y - 0x14000 - mPos.y,
                                mBoundsAnchorPos.x + 0x10000 - mPos.x, mBoundsAnchorPos.y + 0x28000 - mPos.y);
     mRightBounds.mUnk_4e = 0x200;
     mRightBounds.AddToList();

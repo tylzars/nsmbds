@@ -35,7 +35,7 @@ ProcessKindRecord gKillerRecord = {{CreateKiller, 0x1b, 0x26}, LoadKillerNsbmd};
 ProcessKindRecord gMagKillerRecord = {{CreateMagKiller, 0xee, 0x27}, LoadMagKillerNsbmd};
 
 inline Vector::Vector() {}
-inline UnkStruct_020030a4::~UnkStruct_020030a4() {}
+inline TwoPointLine::~TwoPointLine() {}
 
 Process *CreateKiller() {
     return new Killer();
@@ -302,7 +302,7 @@ BOOL Killer::TryResolveSlopeLineContacts() {
 
 void Killer::InitSlopeLine() {
     u32 tableIndex = mFacing * 4;
-    mSlopeLine.func_0201b918(this, gSlopeLineByFacing[tableIndex], gSlopeLineByFacing[tableIndex + 1],
+    mSlopeLine.SetupFromArgs(this, gSlopeLineByFacing[tableIndex], gSlopeLineByFacing[tableIndex + 1],
                              gSlopeLineByFacing[tableIndex + 2], gSlopeLineByFacing[tableIndex + 3]);
     mSlopeLine.mUnk_4e = 0x200;
     mSlopeLine.AddToList();

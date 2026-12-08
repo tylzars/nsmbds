@@ -31,7 +31,7 @@
 #include "code_02044cc8.h"
 
 inline Vector::Vector() {}
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline AngleLine::~AngleLine() {}
 ProcessKindRecord gSpringMushroomRecord = {{CreateSpringMushroom, 0xc2, 0xf0}, LoadSpringMushroomFiles};
 
 Process *CreateSpringMushroom(void) {

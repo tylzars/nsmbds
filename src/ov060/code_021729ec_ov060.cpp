@@ -46,11 +46,11 @@ void CloudPlatform::InitPoints() {
 }
 
 void CloudPlatform::InitSegments() {
-    UnkStruct_020030a4 *segment = mSegments;
-    UnkStruct_020030a4 *segmentsEnd = mSegmentsEnd;
+    TwoPointLine *segment = mSegments;
+    TwoPointLine *segmentsEnd = mSegmentsEnd;
     UnkStruct_020030d8 *point = mCollisionPoints;
     do {
-        segment->func_0201b918(this, point[0].mX, point[0].mY, point[1].mX, point[1].mY);
+        segment->SetupFromArgs(this, point[0].mX, point[0].mY, point[1].mX, point[1].mY);
         segment->mUnk_55 = 11;
         segment->AddToList();
         segment++;
@@ -201,19 +201,19 @@ void CloudPlatform::UpdateControlPointHeights() {
 }
 
 void CloudPlatform::UpdateSegmentEndPoints() {
-    UnkStruct_020030a4 *segment = mSegments;
-    UnkStruct_020030a4 *segmentsEnd = mSegmentsEnd;
+    TwoPointLine *segment = mSegments;
+    TwoPointLine *segmentsEnd = mSegmentsEnd;
     UnkStruct_020030d8 *point = mCollisionPoints;
     do {
-        segment->func_0201b88c(point[0].mX, point[0].mY, point[1].mX, point[1].mY);
+        segment->SortCoordinatesLeftToRight(point[0].mX, point[0].mY, point[1].mX, point[1].mY);
         segment++;
         point++;
     } while (segment < segmentsEnd);
 }
 
 void CloudPlatform::UpdateSegmentPointsFromOwner() {
-    UnkStruct_020030a4 *segment = mSegments;
-    UnkStruct_020030a4 *segmentsEnd = mSegmentsEnd;
+    TwoPointLine *segment = mSegments;
+    TwoPointLine *segmentsEnd = mSegmentsEnd;
     do {
         segment->RefreshPointsFromOwner();
         segment++;

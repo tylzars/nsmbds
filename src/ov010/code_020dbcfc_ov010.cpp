@@ -16,7 +16,7 @@ inline Vector::Vector() {}
 Unk02125a4c data_ov010_02125a4c = {func_ov010_020dc5e0, 0xc900a2, LoadFileAndResetNextZIndex};
 Unk02125a4c data_ov010_02125a58 = {CreateHorizontalQuadMover, 0xca00a3, LoadFileAndResetNextZIndex};
 
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline AngleLine::~AngleLine() {}
 
 HorizontalQuadMover *func_ov010_020dc5e0(void) {
     return new HorizontalQuadMover();
@@ -182,8 +182,8 @@ BOOL HorizontalQuadMover::AdvanceNormalState() {
     }
     AdvanceCurrentFunc(0);
     ((TileFollowerPlatform *) this)->AdvanceScale();
-    mLine.mUnk_58.mX = mHalfLength + mOffsetX;
-    mLine.mUnk_58.mY = 0;
+    mLine.mOffset.mX = mHalfLength + mOffsetX;
+    mLine.mOffset.mY = 0;
     mCenterOffset = Vector(mHalfLength + mOffsetX, 0, 0);
     mLine.RefreshPointsFromOwner();
     return 1;

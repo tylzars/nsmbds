@@ -25,7 +25,7 @@ extern "C" const TileBoundsRecord data_ov010_02121e44 = {0, 0x4000, 0};
 extern "C" const TileBoundsRecord data_ov010_02121e50 = {0, 0, 0x4000};
 extern "C" const TileBoundsRecord data_ov010_02121e5c = {0, 0, -0x4000};
 
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline AngleLine::~AngleLine() {}
 
 FourthKindModel::FourthKindModel() {}
 

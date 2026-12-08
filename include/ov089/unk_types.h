@@ -39,7 +39,7 @@ public:
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk0217fa64Fn a, s32 b);
 
-    /* 430 */ UnkStruct_020030e8 mUnk_430;
+    /* 430 */ AngleLine mUnk_430;
     /* 4a0 */ Vector mUnk_4a0;
     /* 4b0 */ Unk0217fa64Fn mCurrentFunc;
     /* 4b8 */ s32 mUnk_4b8;
@@ -65,7 +65,7 @@ public:
     BOOL SetCurrentFunc(Unk0217fbb4FnA a, s32 b);
 
     /* 3f4 */ ModelRender mSeesawNsbmd;
-    /* 484 */ UnkStruct_020030e8 mUnk_484;
+    /* 484 */ AngleLine mUnk_484;
     /* 4f4 */ Unk0217fbb4FnA mCurrentFunc;
     /* 4fc */ Unk0217fbb4FnB mUnk_4fc;
     /* 504 */ u32 mUnk_504;
@@ -104,9 +104,9 @@ public:
     /* 534 */ Vector mUnk_534;
     /* 544 */ Vector mUnk_544;
     /* 554 */ Vector mUnk_554;
-    /* 564 */ UnkStruct_020030a4 mUnk_564;
-    /* 5d4 */ UnkStruct_020030a4 mUnk_5d4;
-    /* 644 */ UnkStruct_020030a4 mUnk_644;
+    /* 564 */ TwoPointLine mUnk_564;
+    /* 5d4 */ TwoPointLine mUnk_5d4;
+    /* 644 */ TwoPointLine mUnk_644;
     /* 6b4 */ Unk0217fd20Fn *mCurrentFuncEntry;
     /* 6b8 */ Vec3 mUnk_6b8;
     /* 6c4 */ u8 pad_6c4[4];

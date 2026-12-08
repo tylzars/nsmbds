@@ -17,7 +17,7 @@ public:
     void ComputeWaveValues();
 
     /* 3f4 */ s32 mWaveValues[33];
-    /* 478 */ UnkStruct_020030a4 mSegments[32];
+    /* 478 */ TwoPointLine mSegments[32];
     /* 1278 */ u16 mWaveAngle;
     /* 127a */ u8 pad_127a[2];
 };

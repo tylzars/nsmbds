@@ -30,11 +30,11 @@ public:
     virtual BOOL AdvanceNormalState();
     ReactiveObject **func_ov100_02185720();
     void func_ov100_0218581c();
-    void func_ov100_02185828(const Unk02188e4cA *a, UnkStruct_020030e8 *b);
+    void func_ov100_02185828(const Unk02188e4cA *a, AngleLine *b);
 
     /* 3f4 */ TileFollower mUnk_3f4;
     /* 468 */ const Unk02188e4cA *mUnk_468;
-    /* 46c */ UnkStruct_020030e8 *mUnk_46c;
+    /* 46c */ AngleLine *mUnk_46c;
     /* 470 */ ReactiveObject *mUnk_470[2];
     /* 478 */ u8 mUnk_478;
     /* 479 */ u8 mUnk_479;
@@ -101,7 +101,7 @@ public:
     virtual s32 TryCreateModelsOrLocateTexture();
 
     /* 4a4 */ ModelRender mRectLiftNsbmd;
-    /* 534 */ UnkStruct_020030e8 mUnk_534[4];
+    /* 534 */ AngleLine mUnk_534[4];
 };
 
 class TriLift : public Lift {
@@ -112,7 +112,7 @@ public:
     virtual s32 TryCreateModelsOrLocateTexture();
 
     /* 4a4 */ ModelRender mTriLiftNsbmd;
-    /* 534 */ UnkStruct_020030e8 mUnk_534[3];
+    /* 534 */ AngleLine mUnk_534[3];
 };
 
 class SquareLift : public Lift {
@@ -123,7 +123,7 @@ public:
     virtual s32 TryCreateModelsOrLocateTexture();
 
     /* 4a4 */ ModelRender mSquareLiftNsbmd;
-    /* 534 */ UnkStruct_020030e8 mUnk_534[4];
+    /* 534 */ AngleLine mUnk_534[4];
 };
 
 class UnkStruct_02189664;
@@ -144,7 +144,7 @@ public:
     BOOL SetCurrentFunc(Unk02189664Fn a, s32 b);
 
     /* 3f4 */ ModelRender mUnk_3f4;
-    /* 484 */ UnkStruct_020030e8 mUnk_484[2];
+    /* 484 */ AngleLine mUnk_484[2];
     /* 564 */ Unk02189664Fn mCurrentFunc;
     /* 56c */ s8 mCurrentFuncStep;
     /* 56d */ u8 mUnk_56d;

@@ -12,8 +12,8 @@ ov010/code_020cdd1c_ov010.o _ZTV18UnkStruct_020e5940 local
 main/code_02003000.o _ZN11PlaneVectorD0Ev weak
 main/code_02003000.o _ZN8RotationD0Ev weak
 main/code_02003000.o _ZN6VectorD0Ev weak
-main/code_02003000.o _ZN18UnkStruct_020030a4D0Ev local
-main/code_02003000.o _ZN18UnkStruct_020030e8D0Ev local
+main/code_02003000.o _ZN12TwoPointLineD0Ev local
+main/code_02003000.o _ZN9AngleLineD0Ev local
 main/code_02003000.o _ZN11PlaneVectorC1Ev global
 main/code_02003000.o .dwarf._ZN6VectorD0Ev weak
 main/code_02003000.o .dwarf._ZN8RotationD0Ev weak

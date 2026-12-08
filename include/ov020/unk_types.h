@@ -72,7 +72,7 @@ public:
     /* 4bc */ Bounds mBounds;
     /* 528 */ BoundsRect mViewBounds;
     /* 538 */ Collider mEdgeColliders[3];
-    /* 748 */ UnkStruct_020030e8 mSideLines[2];
+    /* 748 */ AngleLine mSideLines[2];
     /* 828 */ PlaneVector mDrawOffset;
     /* 834 */ TravelLeg mTravelLegs[2];
     /* 84c */ UnkStruct_020030d8 mEdgeColliderOffsets[3];
@@ -183,7 +183,7 @@ public:
     virtual s32 DrawObject();
     virtual BOOL AdvanceNormalState();
 
-    /* 430 */ UnkStruct_020030e8 mUnk_430;
+    /* 430 */ AngleLine mUnk_430;
     /* 4a0 */ u8 mUnk_4a0;
     /* 4a1 */ u8 pad_4a1[3];
 };

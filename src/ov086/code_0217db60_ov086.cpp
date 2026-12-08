@@ -38,8 +38,8 @@ s32 WheelLift::TryCreateModelsOrLocateTexture() {
 
 void WheelLift::InitLines(s32 sizeIndex) {
     s32 halfLength = gLineHalfLengths[sizeIndex];
-    UnkStruct_020030e8 *line = mLines;
-    UnkStruct_020030e8 *linesEnd = line + 3;
+    AngleLine *line = mLines;
+    AngleLine *linesEnd = line + 3;
     do {
         line->SetupFromArgs(this, 0, 0, 0x8000, halfLength, -halfLength, 0, 0, 0);
         line++;
@@ -47,8 +47,8 @@ void WheelLift::InitLines(s32 sizeIndex) {
 }
 
 void WheelLift::RemoveLinesFromList() {
-    UnkStruct_020030e8 *line = mLines;
-    UnkStruct_020030e8 *linesEnd = line + 3;
+    AngleLine *line = mLines;
+    AngleLine *linesEnd = line + 3;
     do {
         line->RemoveFromList();
         line++;
@@ -56,8 +56,8 @@ void WheelLift::RemoveLinesFromList() {
 }
 
 void WheelLift::UpdateLinePointsFromOwner() {
-    UnkStruct_020030e8 *line = mLines;
-    UnkStruct_020030e8 *linesEnd = line + 3;
+    AngleLine *line = mLines;
+    AngleLine *linesEnd = line + 3;
     do {
         line->RefreshPointsFromOwner();
         line++;
@@ -65,12 +65,12 @@ void WheelLift::UpdateLinePointsFromOwner() {
 }
 
 void WheelLift::DrawLineQuads() {
-    UnkStruct_020030e8 *line = mLines;
-    UnkStruct_020030e8 *linesEnd = line + 3;
+    AngleLine *line = mLines;
+    AngleLine *linesEnd = line + 3;
     do {
         Vector drawPosition = mPos;
-        drawPosition.x = drawPosition.x + line->mUnk_58.mX;
-        drawPosition.y = drawPosition.y + line->mUnk_58.mY;
+        drawPosition.x = drawPosition.x + line->mOffset.mX;
+        drawPosition.y = drawPosition.y + line->mOffset.mY;
         drawPosition.x = drawPosition.x & -0x1000;
         drawPosition.y = drawPosition.y & -0x1000;
         G3_LoadMtx43(&data_02085b20);
@@ -80,8 +80,8 @@ void WheelLift::DrawLineQuads() {
 }
 
 void WheelLift::UpdateLineOffsets() {
-    UnkStruct_020030e8 *line;
-    UnkStruct_020030e8 *linesEnd;
+    AngleLine *line;
+    AngleLine *linesEnd;
     s16 angle;
     u8 radius;
     angle = mAngle;
@@ -94,15 +94,15 @@ void WheelLift::UpdateLineOffsets() {
         horizontalOffset *= radius;
         s32 verticalOffset = data_02080304[tableIndex * 2];
         verticalOffset *= radius;
-        line->mUnk_58 = PlaneVector(horizontalOffset, verticalOffset);
+        line->mOffset = PlaneVector(horizontalOffset, verticalOffset);
         line++;
         angle = angle + 0x5555;
     } while (line < linesEnd);
 }
 
 void WheelLift::AddLinesToList() {
-    UnkStruct_020030e8 *line = mLines;
-    UnkStruct_020030e8 *linesEnd = line + 3;
+    AngleLine *line = mLines;
+    AngleLine *linesEnd = line + 3;
     do {
         line->AddToList();
         line++;
@@ -111,8 +111,8 @@ void WheelLift::AddLinesToList() {
 
 void WheelLift::JumpRidersBelowLimit() {
     s32 surfaceHeight = data_ov000_020cae0c[gCurrentSlot];
-    UnkStruct_020030e8 *line = mLines;
-    UnkStruct_020030e8 *linesEnd = line + 3;
+    AngleLine *line = mLines;
+    AngleLine *linesEnd = line + 3;
     do {
         LineAttachment *riderNode = line->mUnk_10;
         while (riderNode != 0) {
@@ -122,7 +122,7 @@ void WheelLift::JumpRidersBelowLimit() {
                 if ((player)->mPower == 3) {
                     limitOffset = limitOffset + 0x40000;
                 }
-                if (line->mUnk_58.mY + mPos.y < surfaceHeight - limitOffset) {
+                if (line->mOffset.mY + mPos.y < surfaceHeight - limitOffset) {
                     player->TryJumpWithSpeed(0x1000, 0, 0, 1, 0);
                 }
             }

@@ -78,7 +78,7 @@ public:
     void FlushBufferAndDrawAtPosition();
     void NopDraw();
 
-    /* 3f4 */ UnkStruct_020030e8 mLines[3];
+    /* 3f4 */ AngleLine mLines[3];
     /* 544 */ UnkStruct_ov049_02146c60 mDrawer;
     /* 578 */ Unk02148004FnB mDrawFunc;
     /* 580 */ Unk02148004Fn mCurrentFunc;

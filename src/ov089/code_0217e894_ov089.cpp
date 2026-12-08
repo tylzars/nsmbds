@@ -22,7 +22,7 @@ static inline BOOL func_ov089_0217f738_inline(u8 a) {
     return FALSE;
 }
 
-inline UnkStruct_020030a4::~UnkStruct_020030a4() {}
+inline TwoPointLine::~TwoPointLine() {}
 
 Process *func_ov089_0217f8a4(void) {
     return new WCannon;
@@ -290,11 +290,11 @@ s32 WCannon::TryCreateModelsOrLocateTexture() {
 }
 
 void WCannon::func_ov089_0217eea0() {
-    mUnk_564.func_0201b918(this, 0x18000, 0x9000, -0x18000, 0x9000);
+    mUnk_564.SetupFromArgs(this, 0x18000, 0x9000, -0x18000, 0x9000);
     mUnk_564.AddToList();
-    mUnk_5d4.func_0201b918(this, -0x18000, 0x9000, -0x20000, -0x4000);
+    mUnk_5d4.SetupFromArgs(this, -0x18000, 0x9000, -0x20000, -0x4000);
     mUnk_5d4.AddToList();
-    mUnk_644.func_0201b918(this, 0x20000, -0x4000, 0x18000, 0x9000);
+    mUnk_644.SetupFromArgs(this, 0x20000, -0x4000, 0x18000, 0x9000);
     mUnk_644.AddToList();
 }
 

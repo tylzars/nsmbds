@@ -3,9 +3,9 @@
 #include "types.h"
 #include "ov128/unk_types.h"
 
-class UnkStruct_020cbb38;
-typedef void (UnkStruct_020cbb38::*Unk020cbb38Fn)(s32);
-typedef void (UnkStruct_020cbb38::*Unk020cbb38FnB)();
+class PieceZoneScene;
+typedef void (PieceZoneScene::*Unk020cbb38Fn)(s32);
+typedef void (PieceZoneScene::*Unk020cbb38FnB)();
 
 typedef struct Unk020cbb38A {
     /* 00 */ s32 mPosX;
@@ -48,9 +48,10 @@ typedef struct Unk020cbb38B {
     /* 3f */ u8 pad_3f[0x1];
 } Unk020cbb38B;
 
-class UnkStruct_020cbb38 : public ValueTableScene {
+// PieceZoneScene: 112 pieces with a side are dragged by touch; side 0 zone x < 64, side 1 zone x > 192, y 64 to 128.
+class PieceZoneScene : public ValueTableScene {
 public:
-    virtual ~UnkStruct_020cbb38() {}
+    virtual ~PieceZoneScene() {}
     virtual s32 TryInitOnCreate();
     void HideSteppingPieces();
     void DrawFixedEntry();
@@ -113,7 +114,7 @@ public:
     void AdvanceLifeTimerAndMove(s32 a);
     void AdvanceTimerThenShow(s32 a);
     void AdvancePieces();
-    UnkStruct_020cbb38() {}
+    PieceZoneScene() {}
     void AddPieces();
     void ClearPieces();
     void AdvanceTimerThenAddGainedToValue();

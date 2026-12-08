@@ -41,7 +41,7 @@ public:
     /* 028 */ s16 mTimer;
     /* 02a */ u8 pad_02a[2];
     /* 02c */ Bounds mBounds;
-    /* 098 */ UnkStruct_020030e8 mLine;
+    /* 098 */ AngleLine mLine;
     /* 108 */ ReactiveObject *mOwner;
 };
 
@@ -123,20 +123,20 @@ public:
     /* 3fc */ s16 mTimer;
     /* 3fe */ s8 mUnk_3fe;
     /* 3ff */ u8 pad_3ff;
-// Step codes read through gDirectionOffsetX and gDirectionOffsetY: 0 ends the path, 1 and 2 add +1 and -1 to y, 3
-// and 4 add -1 and +1 to x.
+    // Step codes read through gDirectionOffsetX and gDirectionOffsetY: 0 ends the path, 1 and 2 add +1 and -1 to y, 3
+    // and 4 add -1 and +1 to x.
     /* 400 */ s8 *mDirectionCodes;
     /* 404 */ s32 mDirectionCodeCount;
     /* 408 */ s8 mClearTilesPending;
-// Function entered after AdvanceReverseXThenPick: 0 AdvanceElementsByVelocity, 1 AdvanceFallOneByOneOnPath, 2
-// AdvanceFallOneByOne.
+    // Function entered after AdvanceReverseXThenPick: 0 AdvanceElementsByVelocity, 1 AdvanceFallOneByOneOnPath, 2
+    // AdvanceFallOneByOne.
     /* 409 */ s8 mNextFuncKind;
     /* 40a */ s8 mLastFallingIndex;
     /* 40b */ s8 mFramesSinceFallStart;
     /* 40c */ Unk0218ba40Fn mPathEndHandler;
     /* 414 */ u8 pad_414[4];
     /* 418 */ s32 mSpeed;
-    /* 41c */ UnkStruct_020030e8 mLine;
+    /* 41c */ AngleLine mLine;
     /* 48c */ Unk0218ba40FnB mCurrentFunc;
     /* 494 */ s8 mCurrentFuncStep;
     /* 495 */ u8 pad_495[3];

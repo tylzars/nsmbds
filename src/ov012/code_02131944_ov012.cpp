@@ -11,7 +11,7 @@
 
 inline Vector::Vector() {}
 
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline AngleLine::~AngleLine() {}
 
 Process *func_ov012_02131e78(void) {
     return new SFlag();

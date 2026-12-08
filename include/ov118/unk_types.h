@@ -10,28 +10,29 @@
 #include "main/code_020a0edc.h"
 #include "code_02057b94.h"
 
-class UnkStruct_0218fc44;
+class FlagEntrance;
 class SavageLift;
 class WTurntable;
 class SlotPlayer;
 
-typedef BOOL (UnkStruct_0218fc44::*Unk0218fc44Fn)(s32);
+typedef BOOL (FlagEntrance::*Unk0218fc44Fn)(s32);
 typedef BOOL (SavageLift::*Unk0218fd9cFn)(s32);
 
-class UnkStruct_0218fc44 : public ReactiveObject {
+// FlagEntrance: enabled by a bit of gFlags; a touching player is sent to the entry the creation value gives.
+class FlagEntrance : public ReactiveObject {
 public:
-    virtual ~UnkStruct_0218fc44() {}
+    virtual ~FlagEntrance() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
     virtual BOOL AdvanceNormalState();
-    static BOOL func_ov118_0218c88c();
+    static BOOL LoadFlagEntranceFiles();
     BOOL UpdateMaskBit();
-    void func_ov118_0218cae4();
+    void StartEntranceFromContact();
     BOOL DisableOnSecondStep(s32 a);
     BOOL EnableOnSecondStep(s32 a);
-    BOOL func_ov118_0218cc64(s32 a);
+    BOOL AdvanceFirstStepOnly(s32 a);
     void AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk0218fc44Fn a, s32 b);
 
@@ -68,7 +69,7 @@ public:
     void AdvanceSequence();
 
     /* 3f4 */ ModelRender mSavageLiftNsbmd;
-    /* 484 */ UnkStruct_020030e8 mUnk_484;
+    /* 484 */ AngleLine mUnk_484;
     /* 4f4 */ Unk0218fd9cFn mCurrentFunc;
     /* 4fc */ s16 mCurrentFuncStep;
     /* 4fe */ s16 mSequenceTableIndex;
@@ -123,7 +124,7 @@ public:
     void EnterState0();
 
     /* 3f4 */ ModelRender mWTurntableNsbmd;
-    /* 484 */ UnkStruct_020030e8 mUnk_484;
+    /* 484 */ AngleLine mUnk_484;
     /* 4f4 */ Rotation mNode2Angle;
     /* 500 */ Rotation mNode3Angle;
     /* 50c */ Vector mJointPos;
@@ -227,8 +228,8 @@ extern const s16 gAnglePerFrameBySide[2];
 extern s16 gAngleBySide[2];
 extern Unk0218ff00Fn gStateAdvanceFuncs[];
 extern Unk0218ff00Fn gStateEnterFuncs[];
-extern const ColliderParams data_ov118_0218fa70;
-void func_ov118_0218cdb4(Collider *a, Collider *b);
+extern const ColliderParams gFlagEntranceColliderParams;
+void ResolveFlagEntranceContact(Collider *collider, Collider *otherCollider);
 struct Unk0218fa8c {
     /* 00 */ u8 mKind;
     /* 04 */ s32 mFuncArgument;

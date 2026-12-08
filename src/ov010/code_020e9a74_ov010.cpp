@@ -8,7 +8,7 @@ inline Vector::Vector() {}
 
 Unk02126e2c data_ov010_02126e2c = {CreateWavePlatform, 0xd700b0, func_ov010_020e9a54};
 
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline AngleLine::~AngleLine() {}
 
 inline RiderPlatform::~RiderPlatform() {}
 

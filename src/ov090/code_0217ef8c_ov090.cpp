@@ -31,7 +31,7 @@
 
 inline Vector::Vector() {}
 
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline AngleLine::~AngleLine() {}
 
 const u32 gMinHeights[] = {0x34000, 0x54000};
 
@@ -67,11 +67,11 @@ void RockingMushroom::AdvanceCurrentFunc(s32 a) {
 }
 
 void RockingMushroom::RefreshLines(PlaneVector *centerPos, s32 angle) {
-    UnkStruct_020030e8 *lines = mLines;
+    AngleLine *lines = mLines;
     s32 topOffset = mTopLineOffset;
-    lines[0].mUnk_64 = topOffset;
-    lines[0].mUnk_58.mX = centerPos->mX;
-    lines[0].mUnk_58.mY = centerPos->mY;
+    lines[0].mSideOffset = topOffset;
+    lines[0].mOffset.mX = centerPos->mX;
+    lines[0].mOffset.mY = centerPos->mY;
     lines[0].mAngle = angle;
     s32 halfWidth = mHalfWidth;
     s32 tableIndex = (angle >> 4) * 2;
@@ -85,7 +85,7 @@ void RockingMushroom::RefreshLines(PlaneVector *centerPos, s32 angle) {
     rightVertical += topCosineProduct;
     s32 rightLineHorizontal = rightHorizontal + centerPos->mX;
     s32 rightLineVertical = rightVertical + centerPos->mY;
-    lines[1].mUnk_58 = PlaneVector(rightLineHorizontal, rightLineVertical);
+    lines[1].mOffset = PlaneVector(rightLineHorizontal, rightLineVertical);
     lines[1].mAngle = angle - 0x12e4;
     s32 leftHorizontal = MUL_FIXED12_ROUNDED(-halfWidth, cosine);
     leftHorizontal -= topSineProduct;
@@ -93,13 +93,13 @@ void RockingMushroom::RefreshLines(PlaneVector *centerPos, s32 angle) {
     leftVertical += topCosineProduct;
     s32 leftLineHorizontal = leftHorizontal + centerPos->mX;
     s32 leftLineVertical = leftVertical + centerPos->mY;
-    lines[2].mUnk_58 = PlaneVector(leftLineHorizontal, leftLineVertical);
+    lines[2].mOffset = PlaneVector(leftLineHorizontal, leftLineVertical);
     lines[2].mAngle = angle + 0x12e4;
 }
 
 BOOL RockingMushroom::IsPlayerOnLines() {
-    UnkStruct_020030e8 *line = mLines;
-    UnkStruct_020030e8 *linesEnd = line + 3;
+    AngleLine *line = mLines;
+    AngleLine *linesEnd = line + 3;
     do {
         LineAttachment *attachment = line->mUnk_10;
         while (attachment != 0) {
@@ -138,7 +138,7 @@ s32 RockingMushroom::TryInitOnCreate() {
     u32 widthBits;
     s32 height;
     s32 halfHeight;
-    UnkStruct_020030e8 *lines;
+    AngleLine *lines;
     u32 creationValue;
     u32 isHeightOscillating;
     s32 halfWidth;
@@ -201,7 +201,7 @@ s32 RockingMushroom::TryInitOnCreate() {
         mDrawPos.y = mPos.y + (height >> 1);
         mTopLineOffset = mTopLineRise + (height >> 1);
     }
-    UnkStruct_020030e8 *firstLine = mLines;
+    AngleLine *firstLine = mLines;
     firstLine[0].AddToList();
     firstLine[1].AddToList();
     firstLine[2].AddToList();
@@ -240,7 +240,7 @@ BOOL RockingMushroom::AdvanceNormalState() {
         centerOffset.mY = mDrawPos.y - mPos.y;
         RefreshLines(&centerOffset, angle);
     }
-    UnkStruct_020030e8 *lines = mLines;
+    AngleLine *lines = mLines;
     lines[0].RefreshPointsFromOwner();
     lines[1].RefreshPointsFromOwner();
     lines[2].RefreshPointsFromOwner();
@@ -258,7 +258,7 @@ s32 RockingMushroom::DrawObject() {
 }
 
 s32 RockingMushroom::Release() {
-    UnkStruct_020030e8 *lines = mLines;
+    AngleLine *lines = mLines;
     lines[0].RemoveFromList();
     lines[1].RemoveFromList();
     lines[2].RemoveFromList();

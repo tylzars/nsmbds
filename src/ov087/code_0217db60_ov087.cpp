@@ -20,7 +20,7 @@
 
 inline Vector::Vector() {}
 
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline AngleLine::~AngleLine() {}
 
 Process *func_ov087_0217dfe8(void) {
     return new WMaruta;
@@ -93,7 +93,7 @@ BOOL WMaruta::AdvanceNormalState() {
         }
     }
     mRotation.mAngleX = mRotation.mAngleX + (s16) mMoveSpeed;
-    mUnk_484.func_0201bc30(MUL_FIXED12_ROUNDED(data_02080304[(mUnk_4f4 >> 4) * 2 + 1], 0x20000), mScale.y);
+    mUnk_484.SetScaledSideOffset(MUL_FIXED12_ROUNDED(data_02080304[(mUnk_4f4 >> 4) * 2 + 1], 0x20000), mScale.y);
     mUnk_484.RefreshPointsFromOwner();
     RequestEndIfOutOfBounds(0);
     return TRUE;

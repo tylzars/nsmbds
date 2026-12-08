@@ -42,7 +42,7 @@ static inline Unk02189884Fn func_ov098_02188920_inline3() {
     return &MHole::AdvanceWaveOnContact;
 }
 
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline AngleLine::~AngleLine() {}
 
 Process *CreateMHole(void) {
     return new MHole();

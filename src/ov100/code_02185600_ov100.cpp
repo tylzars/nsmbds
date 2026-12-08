@@ -7,11 +7,11 @@
 
 UnkStruct_02188fe8::~UnkStruct_02188fe8() {}
 
-void UnkStruct_02188fe8::func_ov100_02185828(const Unk02188e4cA *a, UnkStruct_020030e8 *b) {
+void UnkStruct_02188fe8::func_ov100_02185828(const Unk02188e4cA *a, AngleLine *b) {
     mUnk_468 = a;
     mUnk_46c = b;
     const Unk02188e4cB *v1 = a->mUnk_00;
-    UnkStruct_020030e8 *v2 = b + a->mUnk_04;
+    AngleLine *v2 = b + a->mUnk_04;
     for (; b < v2; b++) {
         b->SetupFromArgs(this, 0, 0, v1->mUnk_00, v1->mUnk_04, v1->mUnk_08, v1->mUnk_0c, 0, 0);
         b->mUnk_55 = 11;
@@ -42,8 +42,8 @@ ReactiveObject **UnkStruct_02188fe8::func_ov100_02185720() {
         *v1 = 0;
         v1++;
     } while (v1 < v7);
-    UnkStruct_020030e8 *v2 = mUnk_46c;
-    UnkStruct_020030e8 *v3 = v2 + mUnk_468->mUnk_04;
+    AngleLine *v2 = mUnk_46c;
+    AngleLine *v3 = v2 + mUnk_468->mUnk_04;
     for (; v2 < v3; v2++) {
         for (LineAttachment *v4 = v2->mUnk_10; v4 != 0; v4 = v4->mNextObject) {
             ReactiveObject *v5 = v4->mOwner;
@@ -60,8 +60,8 @@ ReactiveObject **UnkStruct_02188fe8::func_ov100_02185720() {
 
 BOOL UnkStruct_02188fe8::AdvanceNormalState() {
     const Unk02188e4cB *v2 = mUnk_468->mUnk_00;
-    UnkStruct_020030e8 *v1 = mUnk_46c;
-    UnkStruct_020030e8 *v3 = v1 + mUnk_468->mUnk_04;
+    AngleLine *v1 = mUnk_46c;
+    AngleLine *v3 = v1 + mUnk_468->mUnk_04;
     for (; v1 < v3; v1++) {
         if (mUnk_479 != 0) {
             s16 v4 = v2->mUnk_0c + mRotation.mAngleZ;
@@ -83,9 +83,9 @@ BOOL UnkStruct_02188fe8::AdvanceNormalState() {
 
 s32 UnkStruct_02188fe8::Release() {
     if (mUnk_478 != 0) {
-        UnkStruct_020030e8 *v1 = mUnk_46c;
+        AngleLine *v1 = mUnk_46c;
         if (v1 != 0) {
-            UnkStruct_020030e8 *v2 = v1 + mUnk_468->mUnk_04;
+            AngleLine *v2 = v1 + mUnk_468->mUnk_04;
             for (; v1 < v2; v1++) {
                 v1->RemoveFromList();
             }

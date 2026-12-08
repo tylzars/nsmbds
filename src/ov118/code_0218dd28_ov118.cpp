@@ -26,7 +26,7 @@
 
 inline Vector::Vector() {}
 
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline AngleLine::~AngleLine() {}
 
 void SetVertexCoord(u16 *outCoord, s32 value) {
     *outCoord = value >> 6;
@@ -116,7 +116,7 @@ void WTurntable::AdvanceState0() {
                 if ((mFacing & 1) == 0) {
                     mUnk_5cc = v1;
                 } else {
-                    mUnk_5cc = -(mUnk_484.mUnk_6c + v1);
+                    mUnk_5cc = -(mUnk_484.mStartDistance + v1);
                 }
             } else if (func_ov000_0209acd4(this, &mPos) != 0) {
                 mUnk_5cc = -v1;
@@ -268,7 +268,7 @@ void WTurntable::AdvanceState2() {
                     if ((mFacing & 1) == 0) {
                         mUnk_5cc = v1;
                     } else {
-                        mUnk_5cc = -(mUnk_484.mUnk_6c + v1);
+                        mUnk_5cc = -(mUnk_484.mStartDistance + v1);
                     }
                 } else if (func_ov000_0209acd4(this, &mPos) != 0) {
                     mUnk_5cc = v1;

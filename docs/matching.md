@@ -122,7 +122,7 @@
   and no inline that adds the base (RefreshLineScrollBuffers).
 - A volatile element tested, then used as an index without a second load -> a local for it (RefreshLineScrollBuffers).
 - A struct element's address made after a call whose result it stores -> the result in a local first
-  (UnkStruct_020cbb38::AddPieces); for `+=` too, the raw result in a `u32` local and no pointer to the element
+  (PieceZoneScene::AddPieces); for `+=` too, the raw result in a `u32` local and no pointer to the element
   (UnkStruct_020d5a10::PlacePiecesInFixedLayout, PlaceNextPiece).
 - A call result shifted and scaled after stores that reload constants into `r2` and not `r0` -> the raw result in a
   `u32` local, scaled after the stores (UnkStruct_020f7968::SetupRandomObstacles).
@@ -299,7 +299,7 @@
 - `add rX, rY, #0` after a stored zero -> the zero in a local that is stored and then added to in place (`z += n`)
   (DamagingEdgeMover::func_v0).
 - A spilled zero with a `mov r0, #0` of its own beside another local's zero -> it is set earlier than the other, before
-  the tests above them (UnkStruct_020cbb38::AddPieces).
+  the tests above them (PieceZoneScene::AddPieces).
 - A zero that stays in one register across calls -> a second local for another value read before it (`s32 k = g->x; s32
   z = 0;`) (func_020492a0).
 - A zero kept in a register and OR-ed with the first call result, where it folds to `orr #0` -> set the zero before the
@@ -436,7 +436,7 @@
   (MultiRoamerTrapScene::TrapIfSharedOrStrokeAtPoints).
 - Two loads, then the second value's `asr` after the sum it is compared with -> the local of the sum's input is
   multiplied in place first (`b *= 16; e = b + 56;`), and the locals are declared `f, b, c, g, e, h`
-  (UnkStruct_020cbb38::AdvanceMoveToGridSlot).
+  (PieceZoneScene::AdvanceMoveToGridSlot).
 - A negated table value subtracted by `rsb; sub`, not folded into an add -> loaded into a local, `x = -x;` in its own
   statement, then `x = w - x;` (TileMapView::ToggleMirrorAndBuildScreen).
 - A negated limit added later as `add` -> name it in a block, `s32 n = -e; if (g > n) { *a = f + n; }`, with the product
@@ -521,7 +521,7 @@
   arguments, made once before the loop, not a local array of zeros; each loop has its own counter and pointer
   (TryLoadOverlayAndCountReference).
 - A sum started from a copy of the loop counter's zero (`mov fp, r7`) and stepped by a local each turn -> no sum in the
-  source, `e * i` at its uses (UnkStruct_020cbb38::AddPieces).
+  source, `e * i` at its uses (PieceZoneScene::AddPieces).
 - Two values that step by 32 in the outer loop, the second after the first -> no counters of their own: both from the
   loop variable inside the loop (`p = base + i * 32 + o; v = v1 + i * 32;`), every local declared at the top
   (UnkStruct_020dbc74::WriteBinMarkerTiles, UnkStruct_020ce2dc::WriteBinMarkerTiles and WriteBinTiles).

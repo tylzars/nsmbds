@@ -64,7 +64,7 @@ public:
     /* 3fc */ TextureParams mUnk_3fc;
     /* 404 */ TextureParams mUnk_404;
     /* 40c */ TextureParams mUnk_40c;
-    /* 414 */ UnkStruct_020030a4 mSegments[33];
+    /* 414 */ TwoPointLine mSegments[33];
     /* 1284 */ UnkStruct_020030d8 mSurfacePoints[34];
     /* 141c */ UnkStruct_020030d8 mDrawPoints[34];
     /* 15b4 */ UnkStruct_020030d8 mCurvePoints[129];
@@ -75,7 +75,7 @@ public:
     /* 1cd4 */ s32 mTargetByteCount;
     /* 1cd8 */ UnkStruct_020030d8 *mSurfacePointsEnd;
     /* 1cdc */ UnkStruct_020030d8 *mDrawPointsEnd;
-    /* 1ce0 */ UnkStruct_020030a4 *mSegmentsEnd;
+    /* 1ce0 */ TwoPointLine *mSegmentsEnd;
     /* 1ce4 */ u8 mLastSegmentIndex;
     /* 1ce5 */ u8 pad_1ce5[3];
 };

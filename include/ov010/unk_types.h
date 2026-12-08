@@ -833,7 +833,7 @@ public:
     s32 SetSecondCurrentFunc(Unk02126d18FnA a, s32 b);
 
     /* 3f4 */ ThreePartQuad mThreePartQuad;
-    /* 428 */ UnkStruct_020030e8 mLine;
+    /* 428 */ AngleLine mLine;
     /* 498 */ Vector mDrawOffset;
     /* 4a8 */ Unk02126d18FnA mCurrentFunc;
     /* 4b0 */ Unk02126d18Fn mDrawFunc;

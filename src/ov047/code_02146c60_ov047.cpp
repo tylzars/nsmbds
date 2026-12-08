@@ -96,7 +96,7 @@ s32 Dossy::TryInitOnCreate() {
     mUnk_4b8[0].SetupFromRecord(this, &data_ov047_021482bc[mFacing], &mScale);
     mUnk_4b8[1].SetupFromArgs(this, 0, 0, 0, 0, 0, 0, 0, 0);
     for (i = 0; i < 2; i++) {
-        mUnk_598[i].func_0201b918(this, 0, 0, 0, 0);
+        mUnk_598[i].SetupFromArgs(this, 0, 0, 0, 0);
     }
     mUnk_598[0].mUnk_50 = 3;
     mUnk_598[0].mUnk_4e = 8;
@@ -337,9 +337,9 @@ void Dossy::func_ov047_021472f8() {
         v3 = v1.x + MUL_FIXED12_ROUNDED(mScale.x, 0x22000);
         v4 = v1.x - MUL_FIXED12_ROUNDED(mScale.x, 0x6000);
     }
-    mUnk_4b8[1].mUnk_64 = v2;
-    mUnk_4b8[1].func_0201bc18(v3);
-    mUnk_4b8[1].func_0201bc00(v4);
+    mUnk_4b8[1].mSideOffset = v2;
+    mUnk_4b8[1].SetEndDistanceAndLength(v3);
+    mUnk_4b8[1].SetStartDistanceAndLength(v4);
 }
 
 void Dossy::func_ov047_02146f74() {
@@ -369,7 +369,7 @@ void Dossy::func_ov047_02146f74() {
         v1.mX = v2.mX + v3.mX;
         v1.mY = v2.mY + v3.mY;
     }
-    mUnk_598[0].func_0201b8c0(v1, v2);
+    mUnk_598[0].SortPointsLeftToRight(v1, v2);
     if (mFacing != 0) {
         v1.mX = mUnk_4b8[0].mUnk_14.mX - mPos.x;
         v1.mY = mUnk_4b8[0].mUnk_14.mY - mPos.y;
@@ -383,7 +383,7 @@ void Dossy::func_ov047_02146f74() {
         v1.mX = v1.mX + v2.mX;
         v1.mY = v1.mY + v2.mY;
     }
-    mUnk_598[1].func_0201b8c0(v1, v2);
+    mUnk_598[1].SortPointsLeftToRight(v1, v2);
 }
 
 void UnkStruct_02148298::UpdateSpeedAndVelocity(s32 *a) {

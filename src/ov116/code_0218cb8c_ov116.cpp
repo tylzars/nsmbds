@@ -54,11 +54,11 @@ void SinkingSurface::InitPoints() {
 }
 
 void SinkingSurface::InitSegments() {
-    UnkStruct_020030a4 *segmentPtr = mSegments;
-    UnkStruct_020030a4 *segmentsEndPtr = mSegmentsEnd;
+    TwoPointLine *segmentPtr = mSegments;
+    TwoPointLine *segmentsEndPtr = mSegmentsEnd;
     UnkStruct_020030d8 *pointPtr = mSurfacePoints;
     do {
-        segmentPtr->func_0201b918(this, pointPtr->mX, pointPtr->mY, pointPtr[1].mX, pointPtr[1].mY);
+        segmentPtr->SetupFromArgs(this, pointPtr->mX, pointPtr->mY, pointPtr[1].mX, pointPtr[1].mY);
         segmentPtr->mUnk_4e |= 1;
         segmentPtr->mUnk_55 = 12;
         segmentPtr->AddToList();
@@ -68,8 +68,8 @@ void SinkingSurface::InitSegments() {
 }
 
 void SinkingSurface::ClearSlopedFlags() {
-    UnkStruct_020030a4 *segmentPtr = mSegments;
-    UnkStruct_020030a4 *segmentsEndPtr = mSegmentsEnd;
+    TwoPointLine *segmentPtr = mSegments;
+    TwoPointLine *segmentsEndPtr = mSegmentsEnd;
     do {
         segmentPtr->mUnk_4e &= ~0x1000;
         segmentPtr++;
@@ -249,11 +249,11 @@ void SinkingSurface::UpdateDrawHeights() {
 }
 
 void SinkingSurface::UpdateSegments() {
-    UnkStruct_020030a4 *segmentPtr = mSegments;
-    UnkStruct_020030a4 *lastSegmentPtr = mSegmentsEnd - 1;
+    TwoPointLine *segmentPtr = mSegments;
+    TwoPointLine *lastSegmentPtr = mSegmentsEnd - 1;
     UnkStruct_020030d8 *pointPtr = mSurfacePoints;
     do {
-        segmentPtr->func_0201b88c(pointPtr->mX, pointPtr->mY, pointPtr[1].mX, pointPtr[1].mY);
+        segmentPtr->SortCoordinatesLeftToRight(pointPtr->mX, pointPtr->mY, pointPtr[1].mX, pointPtr[1].mY);
         if (pointPtr->mY != pointPtr[1].mY) {
             segmentPtr->mUnk_4e |= 0x1000;
             segmentPtr[1].mUnk_4e |= 0x1000;
@@ -261,15 +261,15 @@ void SinkingSurface::UpdateSegments() {
         segmentPtr++;
         pointPtr++;
     } while (segmentPtr < lastSegmentPtr);
-    segmentPtr->func_0201b88c(pointPtr->mX, pointPtr->mY, pointPtr[1].mX, pointPtr[1].mY);
+    segmentPtr->SortCoordinatesLeftToRight(pointPtr->mX, pointPtr->mY, pointPtr[1].mX, pointPtr[1].mY);
     if (pointPtr->mY != pointPtr[1].mY) {
         segmentPtr->mUnk_4e |= 0x1000;
     }
 }
 
 void SinkingSurface::UpdateSegmentPointsFromOwner() {
-    UnkStruct_020030a4 *segmentPtr = mSegments;
-    UnkStruct_020030a4 *segmentsEndPtr = mSegmentsEnd;
+    TwoPointLine *segmentPtr = mSegments;
+    TwoPointLine *segmentsEndPtr = mSegmentsEnd;
     do {
         segmentPtr->RefreshPointsFromOwner();
         segmentPtr++;

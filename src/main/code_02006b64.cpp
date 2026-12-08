@@ -293,7 +293,7 @@ extern u8 data_ov069_02178438[];
 extern u8 gFlyingBlockRecord[];
 extern u8 gFlyingRandomBlockRecord[];
 extern u8 gObjRotCannonRecord[];
-extern u8 data_ov118_0218fc30[];
+extern u8 gFlagEntranceRecord[];
 extern u8 gChildBlockRecord[];
 extern u8 data_ov013_0213bd2c[];
 extern u8 data_ov040_02146ad8[];
@@ -373,7 +373,7 @@ extern u8 gPairSceneRecord[];
 extern u8 data_ov128_020ff560[];
 extern u8 gShotSceneRecord[];
 extern u8 gCatcherSceneRecord[];
-extern u8 data_ov128_020fed84[];
+extern u8 gPieceZoneSceneRecord[];
 extern u8 data_ov128_020feb50[];
 extern u8 data_ov128_020ff3a8[];
 extern u8 data_ov128_02100828[];
@@ -683,7 +683,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             gFlyingBlockRecord,
                             gFlyingRandomBlockRecord,
                             gObjRotCannonRecord,
-                            data_ov118_0218fc30,
+                            gFlagEntranceRecord,
                             gChildBlockRecord,
                             data_ov013_0213bd2c,
                             data_ov040_02146ad8,
@@ -764,7 +764,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov128_020ff560,
                             gShotSceneRecord,
                             gCatcherSceneRecord,
-                            data_ov128_020fed84,
+                            gPieceZoneSceneRecord,
                             data_ov128_020feb50,
                             data_ov128_020ff3a8,
                             data_ov128_02100828,

@@ -31,7 +31,7 @@ public:
 
     /* 3f4 */ ModelRender mModel;
     /* 484 */ ThreePartQuad mThreePartQuad;
-    /* 4b8 */ UnkStruct_020030e8 mLines[3];
+    /* 4b8 */ AngleLine mLines[3];
     /* 608 */ Vector mQuadOffset;
     /* 618 */ s32 mQuadLength;
     /* 61c */ s16 mAngle;

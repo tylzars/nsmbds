@@ -21,7 +21,7 @@
 
 inline Vector::Vector() {}
 
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline AngleLine::~AngleLine() {}
 
 static inline BOOL func_ov087_0217e578_inline(s8 a, s32 b) {
     return a == b;

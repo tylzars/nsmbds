@@ -55,7 +55,7 @@ public:
     void AdvanceScale();
     void ResetScale();
 
-    /* 430 */ UnkStruct_020030e8 mLine;
+    /* 430 */ AngleLine mLine;
     /* 4a0 */ TileFollower mTileFollower;
     /* 514 */ Unk02132378Fn mCurrentFunc;
     /* 51c */ Vector mStartPos;

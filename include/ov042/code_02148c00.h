@@ -45,7 +45,7 @@ public:
     BOOL SetCurrentFunc(Unk0214929cFn *a);
 
     /* 3f4 */ ModelRender mModel;
-    /* 484 */ UnkStruct_020030a4 mSlopeLine;
+    /* 484 */ TwoPointLine mSlopeLine;
     /* 4f4 */ Collider mSecondCollider;
     /* 5a4 */ s32 mColliderOffsetX;
     /* 5a8 */ s32 mColliderOffsetY;

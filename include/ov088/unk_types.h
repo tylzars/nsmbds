@@ -60,7 +60,7 @@ public:
     void AdvanceHoldAfterAddSpeed();
     void EnterHoldAfterAddSpeedState();
 
-    /* 3f4 */ UnkStruct_020030e8 mLines[2];
+    /* 3f4 */ AngleLine mLines[2];
     /* 4d4 */ ThreePartQuad mThreePartQuads[2];
     /* 53c */ Unk02181f44Fn mStateFunc;
     /* 544 */ s32 mState;
@@ -89,7 +89,7 @@ public:
     virtual BOOL AdvanceNormalState();
 
     /* 3f4 */ ModelRender mSwingNsbmd;
-    /* 484 */ UnkStruct_020030e8 mUnk_484;
+    /* 484 */ AngleLine mUnk_484;
     /* 4f4 */ s32 mUnk_4f4;
     /* 4f8 */ u16 mUnk_4f8;
     /* 4fa */ u16 mUnk_4fa;
@@ -122,7 +122,7 @@ public:
     /* 484 */ ThreePartQuad mWheelLiftNsbtx;
     /* 4b8 */ Unk021821b4Fn mUnk_4b8;
     /* 4c0 */ Unk021821b4FnA mCurrentFunc;
-    /* 4c8 */ UnkStruct_020030e8 mUnk_4c8[4];
+    /* 4c8 */ AngleLine mUnk_4c8[4];
     /* 688 */ s32 mUnk_688;
     /* 68c */ s16 mUnk_68c;
     /* 68e */ s8 mCurrentFuncStep;
@@ -164,7 +164,7 @@ public:
     BOOL SetCurrentFunc(Unk021822f4FnA a, s32 b);
 
     /* 3f4 */ LiftDrawer mDrawer;
-    /* 44c */ UnkStruct_020030e8 mLine;
+    /* 44c */ AngleLine mLine;
     /* 4bc */ Unk021822f4FnA mCurrentFunc;
     /* 4c4 */ s32 mKeepsLineOnRelease;
     /* 4c8 */ s16 mLifetimeFrameCount;
@@ -208,7 +208,7 @@ public:
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02182454FnA a, s32 b);
 
-    /* 430 */ UnkStruct_020030e8 mLine;
+    /* 430 */ AngleLine mLine;
     /* 4a0 */ Vector mDrawOffset;
     /* 4b0 */ Unk02182454FnA mCurrentFunc;
     /* 4b8 */ Unk02182454Fn mDrawFunc;

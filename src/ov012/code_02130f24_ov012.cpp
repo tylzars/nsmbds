@@ -22,7 +22,7 @@ static inline BOOL func_ov012_02131100_inline(s32 a, s32 b) {
     return a == b;
 }
 
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline AngleLine::~AngleLine() {}
 
 struct Unk02131734 {
     /* 00 */ u8 pad_00[4];

@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-class UnkStruct_020cbb38;
+class PieceZoneScene;
 
-UnkStruct_020cbb38 *func_ov128_020cbb38(void);
+PieceZoneScene *CreatePieceZoneScene(void);

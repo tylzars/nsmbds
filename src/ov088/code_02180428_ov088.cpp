@@ -26,7 +26,7 @@
 #include "autoload_3/data_0208af3c.h"
 #include "autoload_3/data_02085b10.h"
 
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
+inline AngleLine::~AngleLine() {}
 
 inline Vector::Vector() {}
 
