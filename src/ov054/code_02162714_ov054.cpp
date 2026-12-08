@@ -34,7 +34,7 @@ EfWater::~EfWater() {}
 
 s32 EfWater::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x4f8);
-    void *v2 = FindSlotFileData(0x4f6);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(0x4f6);
     if (mEfWaterNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return 0;
     }

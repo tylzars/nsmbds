@@ -896,7 +896,7 @@ BOOL Gorem::AdvanceDefeatedFlightState() {
 
 s32 Gorem::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x50f);
-    void *v2 = FindSlotFileData(0x50d);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(0x50d);
     if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }

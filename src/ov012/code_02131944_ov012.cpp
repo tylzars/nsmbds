@@ -43,7 +43,7 @@ SFlag::~SFlag() {}
 
 s32 SFlag::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *a = FindSlotFileData(0x5c5);
-    void *b = FindSlotFileData(0x5c4);
+    NNSG3dResFileHeader *b = FindSlotFileData(0x5c4);
     return mSFlagNsbmdAndNsbca.TryInitModelAndAnm(a, b, 0, 0, 0) != 0;
 }
 

@@ -24,7 +24,7 @@ BOOL LoadObjWakameFiles(void) {
 
 s32 ObjWakame::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x5af);
-    void *v2 = FindSlotFileData(0x5ae);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(0x5ae);
     return mModel.TryInitModelAndAnm(v1, v2, 0, 0, 3) != 0;
 }
 

@@ -51,7 +51,7 @@ BOOL LoadKabochanFilesAndTexPlttBase(void) {
 
 s32 Kabochan::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x565);
-    void *v2 = FindSlotFileData(0x564);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(0x564);
     if (mKabochanNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return 0;
     }

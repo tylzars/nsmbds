@@ -29,7 +29,7 @@ BOOL LoadPukupukuFiles() {
 
 s32 SurfaceJumper::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x5bc);
-    void *v2 = FindSlotFileData(0x5bb);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(0x5bb);
     return mPukupukuNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
 }
 

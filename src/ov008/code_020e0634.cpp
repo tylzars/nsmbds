@@ -90,12 +90,12 @@ s32 StaffrollAndEnd::Release() {
 
 BOOL Staffroll::TryInitModelsAndAnimations() {
     NNSG3dResFileHeader *modelFile = FindSlotFileData(0x434);
-    void *animationFile = FindSlotFileData(0x433);
+    NNSG3dResFileHeader *animationFile = FindSlotFileData(0x433);
     if (mStaffrollNsbmdAndNsbca.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) == 0) {
         return FALSE;
     }
     NNSG3dResFileHeader *backModelFile = FindSlotFileData(0x49f);
-    void *backAnimationFile = FindSlotFileData(0x433);
+    NNSG3dResFileHeader *backAnimationFile = FindSlotFileData(0x433);
     if (mStaffrollBackNsbmd.TryInitModelAndAnm(backModelFile, backAnimationFile, 0, 0, 0) == 0) {
         return FALSE;
     }
@@ -396,7 +396,7 @@ void Staffroll::NopStateHandler() {}
 
 BOOL EndKp::TryInitModelAndAnmEntries() {
     NNSG3dResFileHeader *modelFile = FindSlotFileData(0x431);
-    void *animationFile = FindSlotFileData(0x430);
+    NNSG3dResFileHeader *animationFile = FindSlotFileData(0x430);
     return mModelAndAnimation.TryInitModelAndAnmEntries(modelFile, animationFile, 0, 0, 0) != 0;
 }
 
@@ -570,7 +570,7 @@ void EndKp::func_ov008_020e0a7c() {
 
 BOOL EndKpjr::TryInitModelAndAnmEntries() {
     NNSG3dResFileHeader *modelFile = FindSlotFileData(0x57e);
-    void *animationFile = FindSlotFileData(0x432);
+    NNSG3dResFileHeader *animationFile = FindSlotFileData(0x432);
     return mModelAndAnimation.TryInitModelAndAnmEntries(modelFile, animationFile, 0, 0, 0) != 0;
 }
 

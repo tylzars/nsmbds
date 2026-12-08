@@ -75,7 +75,7 @@ BOOL CheckpointFlagFlight::AdvanceFlight() {
         target.x = func_ov000_020be490() << 12;
         target.y = -(gViewHeight[0] + 0x20000);
         target.z = 0x200000;
-        mPath.StartPath(&target, (s32) &mViewPos, 0x60000, 0x40);
+        mPath.StartPath(&target, &mViewPos, 0x60000, 0x40);
         return 0;
     }
     if (mPath.AdvancePath(&mViewPos) != 0) {
@@ -112,7 +112,7 @@ BOOL LoadSFlagNsbmdAndNsbca(void) {
 
 s32 CheckpointFlag::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x5c5);
-    void *v2 = FindSlotFileData(0x5c4);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(0x5c4);
     return mSFlagNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
 }
 

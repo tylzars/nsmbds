@@ -455,7 +455,7 @@ BOOL SledgeBros::AdvanceLandingAnimation() {
 
 s32 SledgeBros::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x522);
-    void *v2 = FindSlotFileData(0x521);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(0x521);
     if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }

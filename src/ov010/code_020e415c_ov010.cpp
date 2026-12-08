@@ -860,13 +860,13 @@ void Transient::SetupEntryTable() {
 }
 
 void Transient::DrawEntryTable() {
-    s16 zeroRecord[2];
+    RotationCenter zeroRecord;
     PlaneVector scale;
-    zeroRecord[0] = 0;
-    zeroRecord[1] = 0;
+    zeroRecord.mUnk_00 = 0;
+    zeroRecord.mCenterY = 0;
     scale.mX = 0x1000;
     scale.mY = 0x1000;
-    mEntryTable.AddCurrentRowMainOamEntries(mPos.x, mPos.y + 0x4000, mInitValue, 0, 3, &scale, 0, zeroRecord, 0);
+    mEntryTable.AddCurrentRowMainOamEntries(mPos.x, mPos.y + 0x4000, mInitValue, 0, 3, &scale, 0, &zeroRecord, 0);
 }
 
 void Transient::AdvanceEntryTableThenRemove() {

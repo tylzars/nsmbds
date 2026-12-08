@@ -135,7 +135,7 @@ s32 Wiggler::TryCreateModelsOrLocateTexture() {
     for (s32 i = 0; i < 5; i++) {
         ModelRenderAnimation *segment = &mSegmentModels[i];
         NNSG3dResFileHeader *modelFile = FindSlotFileData(gWigglerModelFileIds[i]);
-        void *animationFile = FindSlotFileData(gAnimationFileIds[i]);
+        NNSG3dResFileHeader *animationFile = FindSlotFileData(gAnimationFileIds[i]);
         if (mSegmentModels[i].TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) == 0) {
             return FALSE;
         }

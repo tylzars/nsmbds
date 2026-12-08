@@ -1900,7 +1900,7 @@ void KoopaJr::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
 
 s32 KoopaJr::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x573);
-    void *v2 = FindSlotFileData(0x57c);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(0x57c);
     if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
@@ -2082,14 +2082,14 @@ void KoopaJr::RefreshNodePositionsAfterDraw() {
         }
     }
     if (v2 != 0) {
-        s16 v4[2];
-        v4[0] = 0;
-        v4[1] = -0x16;
+        RotationCenter v4;
+        v4.mUnk_00 = 0;
+        v4.mCenterY = -0x16;
         PlaneVector v3;
         v3.mX = 0x1000;
         v3.mY = 0x1000;
         mThrowEntryTable.AddCurrentRowMainOamEntries(mThrowNodePos.x, mThrowNodePos.y, mFacing, 0, 3, &v3,
-                                                     mRotation.mAngleX, v4, 0);
+                                                     mRotation.mAngleX, &v4, 0);
     }
     mThrowNodePos.x = v1.x;
     mThrowNodePos.y = v1.y;

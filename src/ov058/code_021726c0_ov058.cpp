@@ -169,7 +169,7 @@ BOOL LoadTogepukuFiles(void) {
 
 s32 Togepuku::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x5e9);
-    void *v2 = FindSlotFileData(0x5e8);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(0x5e8);
     return mTogepukuNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
 }
 

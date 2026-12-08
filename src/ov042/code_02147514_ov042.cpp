@@ -384,7 +384,7 @@ BOOL KillerCannon::AdvanceDefeatedFlightState() {
 s32 KillerCannon::TryCreateModelsOrLocateTexture() {
     if (mKind == 0) {
         NNSG3dResFileHeader *modelFile = FindSlotFileData(0x58d);
-        void *nsbcaFile = FindSlotFileData(0x58c);
+        NNSG3dResFileHeader *nsbcaFile = FindSlotFileData(0x58c);
         if (mMagnumBatteryNsbmdAndNsbca.TryInitModelAndAnm(modelFile, nsbcaFile, 0, 0, 0) == 0) {
             return 0;
         }

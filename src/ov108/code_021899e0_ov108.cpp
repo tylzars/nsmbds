@@ -486,7 +486,7 @@ BOOL Crasher::AdvanceDefeatedFlightState() {
 
 s32 Crasher::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x4eb);
-    void *v2 = FindSlotFileData(0x4ea);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(0x4ea);
     if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }

@@ -852,7 +852,7 @@ BOOL Gasagoso::AdvanceSoundStartedFlightState() {
 
 s32 Gasagoso::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x50a);
-    void *v2 = FindSlotFileData(0x509);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(0x509);
     if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0) {
         return TRUE;
     }

@@ -163,7 +163,7 @@ void UnkStruct_0209dcac::HideNodesNotInMask(NNSG3dRS *renderState) {
 }
 
 BOOL UnkStruct_0209dcac::LoadModelsAndStart() {
-    void *waitFileData;
+    NNSG3dResFileHeader *waitFileData;
     mCharacterModelHeader = func_ov130_02124a00(&mLuigiDModelFile);
     waitFileData = func_ov130_021249cc(&mLuigiDWaitFile);
     func_ov130_021249cc(&mLuigiDShuffleStartFile);
@@ -584,7 +584,7 @@ void UnkStruct_0209dba8::ApplyJointTilt(NNSG3dRS *renderState) {
 void UnkStruct_0209dba8::LoadModelsAndStart() {
     NNSG3dResFileHeader *modelHeader = func_ov130_02124a00(&mKinoDModelFile);
     NNSG3dResFileHeader *shadowHeader = func_ov130_02124a00(&mShadowCylinderModelFile);
-    void *waitFileData = func_ov130_021249cc(&mKinoWaitFile);
+    NNSG3dResFileHeader *waitFileData = func_ov130_021249cc(&mKinoWaitFile);
     func_ov130_021249cc(&mKinoWalkFile);
     mModel.TryInitModelAndAnmEntries(modelHeader, waitFileData, 0, 0, 0);
     mModel.StartAnimationBlend(mKinoWaitFile.mData, 0, 0, 0, 0x800, 0);

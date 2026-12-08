@@ -59,7 +59,7 @@ BOOL LoadVPakkunFiles(void) {
 
 s32 VPakkun::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0xc71205f1);
-    void *v2 = FindSlotFileData(0xc71105f0);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(0xc71105f0);
     return mVPakkunNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
 }
 

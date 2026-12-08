@@ -6,6 +6,8 @@
 #include "autoload_2/code_0204d23c.h"
 
 struct OamSourceEntry;
+struct RotationCenter;
+struct ProcessKind;
 class ScreenTransitionHolder;
 
 class ValueExchangeScreen;
@@ -13,11 +15,7 @@ class SubScreenAnimation;
 
 extern u8 gSecondStartupThreadDone;
 extern s32 data_02039678;
-struct Unk0203967c {
-    ValueExchangeScreen *(*mUnk_00)(void);
-    u32 mUnk_04;
-};
-extern Unk0203967c gValueExchangeScreenRecord;
+extern ProcessKind gValueExchangeScreenRecord;
 extern ScreenTransitionHolder gScreenTransitionHolder;
 extern u8 data_02088f30;
 extern s32 data_02085a84;
@@ -194,8 +192,8 @@ struct EntryTable {
 // EntryTableAnimation: steps the rows of an EntryTable by frame count and adds the current row's entries to OAM.
 class EntryTableAnimation {
 public:
-    void AddCurrentRowSubOamEntries(s32 a, s32 b, s32 c, u8 d, u8 e, PlaneVector *f, u16 g, void *h, u8 i);
-    void AddCurrentRowMainOamEntries(s32 a, s32 b, u8 c, u8 d, u8 e, PlaneVector *f, u16 g, void *h, u8 i);
+    void AddCurrentRowSubOamEntries(s32 a, s32 b, s32 c, u8 d, u8 e, PlaneVector *f, u16 g, RotationCenter *h, u8 i);
+    void AddCurrentRowMainOamEntries(s32 a, s32 b, u8 c, u8 d, u8 e, PlaneVector *f, u16 g, RotationCenter *h, u8 i);
     s32 AdvanceEntryTable();
     void SetupEntryTable(void *a, s32 b, u8 c, s32 d, u16 e);
 
@@ -214,7 +212,7 @@ public:
     ValueExchange();
     virtual ~ValueExchange();
     BOOL TrySendValue(s32 *a);
-    void SetupBuffersAndHandler(u8 a, void (*b)(s32, ValueExchangeScreen *), ValueExchangeScreen *c);
+    void SetupBuffersAndHandler(u8 a, void (*b)(s32, ValueExchangeScreen *), void *c);
 
     /* 0x04 */ u8 *mParticipantBuffers[4];
     /* 0x14 */ u8 mHandlerIndex;
@@ -326,4 +324,4 @@ int main(void);
 void ReceiveSlotValueWrapper(s32 slotIndex, ValueExchangeScreen *screen);
 void func_020037b4(s32 p);
 void LoadOverlaysArchivesAndSoundGroup(s32 a);
-ValueExchangeScreen *CreateValueExchangeScreen(void);
+Process *CreateValueExchangeScreen(void);

@@ -156,7 +156,7 @@ public:
     TargetPath();
     ~TargetPath();
     BOOL AdvancePath(Vector *a);
-    void StartPath(Vector *a, s32 b, s32 c, s32 d);
+    void StartPath(Vector *a, Vector *b, s32 c, s32 d);
 
     /* 00 */ Vector mTargetPos;
     /* 10 */ s32 mOffsetScale;

@@ -51,9 +51,9 @@ void func_ov009_020d7c3c(Peach *a) {
 }
 
 s32 Peach::TryCreateModelsOrLocateTexture() {
-    void *v1 = FindSlotFileData(0x5b7);
-    void *v2 = FindSlotFileData(0x5b8);
-    return mPeachNsbmdAndPeachTtlNsbca.TryInitModelAndAnm((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0;
+    NNSG3dResFileHeader *v1 = FindSlotFileData(0x5b7);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(0x5b8);
+    return mPeachNsbmdAndPeachTtlNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
 }
 
 s32 Peach::Release() {

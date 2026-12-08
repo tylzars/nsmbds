@@ -1390,7 +1390,7 @@ BOOL Kuribo::AdvanceDefeatFinish(s32 a) {
 
 s32 Kuribo::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *a = FindSlotFileData(0x583);
-    void *b = FindSlotFileData(0x582);
+    NNSG3dResFileHeader *b = FindSlotFileData(0x582);
     if (mModel.TryInitModelAndAnm(a, b, 0, 0, 0) == 0) {
         return 0;
     }

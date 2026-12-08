@@ -62,7 +62,7 @@ BOOL Bosspuku::LoadBosspukuFiles() {
 
 s32 Bosspuku::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *a = FindSlotFileData(0x4df);
-    void *b = FindSlotFileData(0x4de);
+    NNSG3dResFileHeader *b = FindSlotFileData(0x4de);
     if (mBosspukuNsbmdAndNsbca.TryInitModelAndAnm(a, b, 0, 0, 0) == 0) {
         return 0;
     }

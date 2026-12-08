@@ -591,7 +591,7 @@ BOOL Pukupuku::func_ov025_0213d98c() {
 
 s32 Pukupuku::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x5bc);
-    void *v2 = FindSlotFileData(0x5bb);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(0x5bb);
     return mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
 }
 

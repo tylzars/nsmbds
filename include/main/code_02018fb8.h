@@ -73,7 +73,7 @@ public:
     virtual void DrawWithScale(Vec3 *a);
     virtual void DrawWithMatrixAndScale(MtxFx43 *a, Vec3 *b);
     virtual void DrawWithoutTransformSetup();
-    BOOL TryInitModelAndAnm(NNSG3dResFileHeader *a, void *b, u32 c, s32 d, s32 e);
+    BOOL TryInitModelAndAnm(NNSG3dResFileHeader *a, NNSG3dResFileHeader *b, u32 c, s32 d, s32 e);
     void StartAnimation(s32 a, s32 b, s32 c, u16 d);
     void SetNetNokonokoTexPlttBase(u32 b, u32 c);
     void SetKabochanTexPlttBase(u32 b, s32 c);
@@ -132,7 +132,7 @@ public:
     virtual void DrawWithScale(Vec3 *a);
     virtual void DrawWithMatrixAndScale(MtxFx43 *a, Vec3 *b);
     virtual void DrawWithoutTransformSetup();
-    BOOL TryInitModelAndAnmEntries(NNSG3dResFileHeader *a, void *b, u32 c, s32 d, s32 e);
+    BOOL TryInitModelAndAnmEntries(NNSG3dResFileHeader *a, NNSG3dResFileHeader *b, u32 c, s32 d, s32 e);
     void AddAnimationObjectEntry(Unk02018fb8B *a);
     void RemoveAnimationObjectEntry(Unk02018fb8B *a);
     void AdvanceAnimationBlend();

@@ -134,7 +134,7 @@ s32 OpponentSearchScreen::TryInitOnCreate() {
         mLastFoundId[i] = 0;
     }
     mFoundIndex = 0;
-    mValueExchange.SetupBuffersAndHandler(2, ReceiveSlotValueCallback, (ValueExchangeScreen *) this);
+    mValueExchange.SetupBuffersAndHandler(2, ReceiveSlotValueCallback, this);
     mSentValue = data_02085ad4[0];
     mUnk_21d = data_02088bdc.mUnk_33c.mUnk_08;
     mReceivedMask = 0;

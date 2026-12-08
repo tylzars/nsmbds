@@ -79,7 +79,7 @@ s32 BombMenbo::TryInitOnCreate() {
 
 s32 BombMenbo::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x4cf);
-    void *v2 = FindSlotFileData(0x4ce);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(0x4ce);
     if (mBombMenboNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0) {
         return TRUE;
     }

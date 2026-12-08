@@ -198,12 +198,12 @@ void ModelRenderDefaultScale::DrawWithoutTransformSetup() {
     DrawRenderObject();
 }
 
-void ModelRenderDefaultScale::DrawWithScaleAddress(s32 a) {
+void ModelRenderDefaultScale::DrawWithScaleAddress(const Vec3 *a) {
     MI_Copy36B(&mDrawMatrix, &data_027e0184);
     NNS_G3dGlb.mFlag &= ~0xa4;
     NNS_G3dGlbSetBaseTrans(&mDrawMatrix.mRows[3]);
     if (a != 0) {
-        NNS_G3dGlbSetBaseScale((Vec3 *) a);
+        NNS_G3dGlbSetBaseScale(a);
     } else {
         NNS_G3dGlbSetBaseScale(&data_ov130_02137bf4);
     }
@@ -277,7 +277,7 @@ void ModelRenderDefaultScaleAnimation::DrawWithoutTransformSetup() {
     ModelRenderDefaultScale::DrawWithoutTransformSetup();
 }
 
-void ModelRenderDefaultScaleAnimation::DrawWithScaleAddress(s32 a) {
+void ModelRenderDefaultScaleAnimation::DrawWithScaleAddress(const Vec3 *a) {
     mAnimationObject->mFrame = mFrameIndexCounter.mUnk_04;
     ModelRenderDefaultScale::DrawWithScaleAddress(a);
 }
@@ -325,8 +325,9 @@ ModelRenderDefaultScaleBlend::~ModelRenderDefaultScaleBlend() {
     }
 }
 
-BOOL ModelRenderDefaultScaleBlend::TryInitModelAndAnmEntries(NNSG3dResFileHeader *modelFile, void *animationFile,
-                                                             u32 modelIndex, s32 animationIndex, s32 e) {
+BOOL ModelRenderDefaultScaleBlend::TryInitModelAndAnmEntries(NNSG3dResFileHeader *modelFile,
+                                                             NNSG3dResFileHeader *animationFile, u32 modelIndex,
+                                                             s32 animationIndex, s32 e) {
     s32 i;
     Unk02018e74A *animationResource;
     u32 n;
@@ -334,7 +335,7 @@ BOOL ModelRenderDefaultScaleBlend::TryInitModelAndAnmEntries(NNSG3dResFileHeader
         return FALSE;
     }
     mAnimationFile = animationFile;
-    animationResource = (Unk02018e74A *) func_0205a70c((NNSG3dResFileHeader *) mAnimationFile, animationIndex);
+    animationResource = (Unk02018e74A *) func_0205a70c(mAnimationFile, animationIndex);
     if (animationResource == NULL) {
         return FALSE;
     }
@@ -380,7 +381,7 @@ void ModelRenderDefaultScaleBlend::DrawWithoutTransformSetup() {
     ModelRenderDefaultScale::DrawWithoutTransformSetup();
 }
 
-void ModelRenderDefaultScaleBlend::DrawWithScaleAddress(s32 a) {
+void ModelRenderDefaultScaleBlend::DrawWithScaleAddress(const Vec3 *a) {
     mAnimationEntries[mCurrentEntryIndex].mAnimationObject->mFrame = mFrameIndexCounter.mUnk_04;
     mAnimationEntries[mCurrentEntryIndex].mAnimationObject->mRatio = mBlendRatio;
     mAnimationEntries[mPreviousEntryIndex].mAnimationObject->mRatio = 0x1000 - mBlendRatio;

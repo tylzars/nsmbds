@@ -92,7 +92,7 @@ SandTornado::~SandTornado() {}
 
 s32 SandTornado::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x5ce);
-    void *v2 = FindSlotFileData(0x5cd);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(0x5cd);
     if (mSandTornadoNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }

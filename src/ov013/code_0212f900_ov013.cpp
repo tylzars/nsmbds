@@ -740,7 +740,7 @@ s32 KoopaNew::TryCreateModelsOrLocateTexture() {
     s32 kind = mKind;
     if (kind == 0) {
         NNSG3dResFileHeader *modelFile = FindSlotFileData(0x577);
-        void *pairFile = FindSlotFileData(0x576);
+        NNSG3dResFileHeader *pairFile = FindSlotFileData(0x576);
         if (mBodyModel.TryInitModelAndAnmEntries(modelFile, pairFile, 0, 0, 0) == 0) {
             return 0;
         }
@@ -751,7 +751,7 @@ s32 KoopaNew::TryCreateModelsOrLocateTexture() {
         }
     } else if (kind == 1) {
         NNSG3dResFileHeader *modelFile = FindSlotFileData(0x4d9);
-        void *pairFile = FindSlotFileData(0x4d8);
+        NNSG3dResFileHeader *pairFile = FindSlotFileData(0x4d8);
         if (mBodyModel.TryInitModelAndAnmEntries(modelFile, pairFile, 0, 0, 0) == 0) {
             return 0;
         }
@@ -763,7 +763,7 @@ s32 KoopaNew::TryCreateModelsOrLocateTexture() {
         }
     } else if (kind == 2) {
         NNSG3dResFileHeader *modelFile = FindSlotFileData(0x577);
-        void *pairFile = FindSlotFileData(0x576);
+        NNSG3dResFileHeader *pairFile = FindSlotFileData(0x576);
         if (mBodyModel.TryInitModelAndAnmEntries(modelFile, pairFile, 0, 0, 0) == 0) {
             return 0;
         }

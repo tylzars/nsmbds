@@ -99,7 +99,7 @@ WaterlandUzu::~WaterlandUzu() {}
 
 s32 WaterlandUzu::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x611);
-    void *v2 = FindSlotFileData(0x610);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(0x610);
     if (mWaterlandUzuNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }

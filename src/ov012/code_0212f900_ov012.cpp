@@ -241,7 +241,7 @@ BOOL GoalFlag::AdvanceAtBottom() {
 s32 GoalFlag::TryCreateModelsOrLocateTexture() {
     if (mModelKind == 0) {
         NNSG3dResFileHeader *modelFile = FindSlotFileData(0x5a8);
-        void *animationFile = FindSlotFileData(0x5a7);
+        NNSG3dResFileHeader *animationFile = FindSlotFileData(0x5a7);
         if (mModel.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) == 0) {
             return 0;
         }
@@ -250,7 +250,7 @@ s32 GoalFlag::TryCreateModelsOrLocateTexture() {
         }
     } else {
         NNSG3dResFileHeader *modelFileOther = FindSlotFileData(0x5a9);
-        void *animationFileOther = FindSlotFileData(0x5a7);
+        NNSG3dResFileHeader *animationFileOther = FindSlotFileData(0x5a7);
         if (mModel.TryInitModelAndAnm(modelFileOther, animationFileOther, 0, 0, 0) == 0) {
             return 0;
         }

@@ -85,7 +85,7 @@ BOOL Tobira::TryInitModelAndAnimationByKind(s32 a) {
     }
     mAnimationIndex = mAnimations->mSecondAnimation;
     NNSG3dResFileHeader *v2 = FindSlotFileData(mModelFileId);
-    void *v3 = FindSlotFileData(mAnimationFileId);
+    NNSG3dResFileHeader *v3 = FindSlotFileData(mAnimationFileId);
     if (mModelAndAnimation.TryInitModelAndAnm(v2, v3, 0, 0, 0) == 0) {
         return 0;
     }

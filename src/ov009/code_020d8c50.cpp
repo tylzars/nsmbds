@@ -36,15 +36,15 @@ void func_ov009_020d8f1c(SHana *a) {
 
 s32 SHana::TryCreateModelsOrLocateTexture() {
     if (mUnk_08 == 0) {
-        void *v1 = FindSlotFileData(0x5c7);
-        void *v2 = FindSlotFileData(0x5c6);
-        if (!mSHanaNsbmdAndNsbca.TryInitModelAndAnm((NNSG3dResFileHeader *) v1, v2, 0, 0, 0)) {
+        NNSG3dResFileHeader *v1 = FindSlotFileData(0x5c7);
+        NNSG3dResFileHeader *v2 = FindSlotFileData(0x5c6);
+        if (!mSHanaNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0)) {
             return FALSE;
         }
     } else {
-        void *v1 = FindSlotFileData(0x5c8);
-        void *v2 = FindSlotFileData(0x5c6);
-        if (!mSHanaNsbmdAndNsbca.TryInitModelAndAnm((NNSG3dResFileHeader *) v1, v2, 0, 0, 0)) {
+        NNSG3dResFileHeader *v1 = FindSlotFileData(0x5c8);
+        NNSG3dResFileHeader *v2 = FindSlotFileData(0x5c6);
+        if (!mSHanaNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0)) {
             return FALSE;
         }
     }

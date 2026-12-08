@@ -298,7 +298,7 @@ BOOL LoadHanabiFiles(void) {
 
 s32 Hanabi::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x516);
-    void *v2 = FindSlotFileData(0x515);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(0x515);
     if (mHanabiNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }

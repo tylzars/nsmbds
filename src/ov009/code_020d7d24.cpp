@@ -66,9 +66,9 @@ s32 Kinoji::TryInitOnCreate() {
 }
 
 s32 Kinoji::TryCreateModelsOrLocateTexture() {
-    void *v1 = FindSlotFileData(0x571);
-    void *v2 = FindSlotFileData(0x570);
-    return mKinojiNsbmdAndNsbca.TryInitModelAndAnm((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0;
+    NNSG3dResFileHeader *v1 = FindSlotFileData(0x571);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(0x570);
+    return mKinojiNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
 }
 
 s32 Kinoji::Release() {

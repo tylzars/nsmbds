@@ -31,7 +31,7 @@ BOOL func_ov040_02143b04(void) {
 
 s32 UnkStruct_02146734::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFile = FindSlotFileData(0x57e);
-    void *animationFile = FindSlotFileData(0x57d);
+    NNSG3dResFileHeader *animationFile = FindSlotFileData(0x57d);
     if (mModel.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) == 0) {
         return 0;
     }

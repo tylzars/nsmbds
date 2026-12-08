@@ -70,9 +70,9 @@ BOOL ProjectilePool::func_ov010_020e4008() {
 
 void ProjectilePool::DrawProjectiles() {
     PlaneVector scale;
-    s16 zeroRecord[2];
-    zeroRecord[0] = 0;
-    zeroRecord[1] = 0;
+    RotationCenter zeroRecord;
+    zeroRecord.mUnk_00 = 0;
+    zeroRecord.mCenterY = 0;
     s32 i = 0;
     Projectile *projectile = mProjectiles;
     for (; i < 16; i++) {
@@ -81,7 +81,7 @@ void ProjectilePool::DrawProjectiles() {
             scale.mY = projectile->mScale.y;
             projectile->mEntryTable.AddCurrentRowMainOamEntries(
                 projectile->mPos.x, projectile->mPos.y + 0x4000,
-                (u8) (projectile->mTileDrawBits | (projectile->mDirection ^ 1)), 0, 3, &scale, 0, zeroRecord, 0);
+                (u8) (projectile->mTileDrawBits | (projectile->mDirection ^ 1)), 0, 3, &scale, 0, &zeroRecord, 0);
         }
         projectile++;
     }

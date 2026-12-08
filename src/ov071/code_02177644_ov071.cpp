@@ -47,7 +47,7 @@ Finger::~Finger() {}
 
 s32 Finger::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x501);
-    void *v2 = FindSlotFileData(0x500);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(0x500);
     if (mFingerNsbmdAndNsbca.TryInitModelAndAnmEntries(v1, v2, 0, 1, 0) != 0) {
         return 1;
     }

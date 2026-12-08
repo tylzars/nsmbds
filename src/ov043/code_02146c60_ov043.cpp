@@ -43,12 +43,12 @@ BOOL func_ov043_021487d0(void) {
 
 s32 UnkStruct_02148b1c::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *a = FindSlotFileData(0x5ba);
-    void *b = FindSlotFileData(0x5b9);
+    NNSG3dResFileHeader *b = FindSlotFileData(0x5b9);
     if (mPotModel.TryInitModelAndAnm(a, b, 0, 0, 0) == 0) {
         return 0;
     }
     NNSG3dResFileHeader *c = FindSlotFileData(0x573);
-    void *d = FindSlotFileData(0x580);
+    NNSG3dResFileHeader *d = FindSlotFileData(0x580);
     if (mKoopaJrModel.TryInitModelAndAnm(c, d, 0, 0, 0) == 0) {
         return 0;
     }

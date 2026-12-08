@@ -214,13 +214,13 @@ ModelRenderAnimation::ModelRenderAnimation() {
 
 ModelRenderAnimation::~ModelRenderAnimation() {}
 
-BOOL ModelRenderAnimation::TryInitModelAndAnm(NNSG3dResFileHeader *modelFile, void *animationFile, u32 modelIndex,
-                                              s32 animationIndex, s32 e) {
+BOOL ModelRenderAnimation::TryInitModelAndAnm(NNSG3dResFileHeader *modelFile, NNSG3dResFileHeader *animationFile,
+                                              u32 modelIndex, s32 animationIndex, s32 e) {
     Unk02018e74A *animationResource;
     if (InitModelRenderObject(modelFile, modelIndex, e) == 0) {
         return FALSE;
     }
-    mAnimationFile = (NNSG3dResFileHeader *) animationFile;
+    mAnimationFile = animationFile;
     if (mAnimationFile == NULL) {
         return FALSE;
     }
@@ -286,15 +286,16 @@ ModelRenderAnimationBlend::ModelRenderAnimationBlend() {
 
 ModelRenderAnimationBlend::~ModelRenderAnimationBlend() {}
 
-BOOL ModelRenderAnimationBlend::TryInitModelAndAnmEntries(NNSG3dResFileHeader *modelFile, void *animationFile,
-                                                          u32 modelIndex, s32 animationIndex, s32 e) {
+BOOL ModelRenderAnimationBlend::TryInitModelAndAnmEntries(NNSG3dResFileHeader *modelFile,
+                                                          NNSG3dResFileHeader *animationFile, u32 modelIndex,
+                                                          s32 animationIndex, s32 e) {
     s32 i;
     Unk02018e74A *animationResource;
     u32 n;
     if (InitModelRenderObject(modelFile, modelIndex, e) == 0) {
         return FALSE;
     }
-    mAnimationFile = (NNSG3dResFileHeader *) animationFile;
+    mAnimationFile = animationFile;
     if (mAnimationFile == NULL) {
         return FALSE;
     }

@@ -79,8 +79,8 @@ TargetPath::TargetPath() {}
 
 TargetPath::~TargetPath() {}
 
-void TargetPath::StartPath(Vector *target, s32 b, s32 c, s32 d) {
-    Vector t = ComputeVectorDifference(*target, *(Vec3 *) (b + 4));
+void TargetPath::StartPath(Vector *target, Vector *source, s32 c, s32 d) {
+    Vector t = ComputeVectorDifference(*target, *source);
     s32 r;
     s32 v;
 

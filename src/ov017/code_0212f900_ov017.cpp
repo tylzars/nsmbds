@@ -1451,7 +1451,7 @@ BOOL ThunderJugem::AdvanceDefeat() {
 
 s32 ThunderJugem::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *a = FindSlotFileData(0x5e5);
-    void *b = FindSlotFileData(0x5e4);
+    NNSG3dResFileHeader *b = FindSlotFileData(0x5e4);
     return mModel.TryInitModelAndAnm(a, b, 0, 0, 0) != 0;
 }
 

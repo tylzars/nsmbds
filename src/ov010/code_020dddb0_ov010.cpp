@@ -942,9 +942,9 @@ s32 KoopaTroopa::DrawObject() {
     func_ov000_020a04c0(&position, &rotation, 1);
     RefreshDrawScale();
     PlaneVector drawScale;
-    s16 rotationCenter[2];
-    rotationCenter[0] = 0;
-    rotationCenter[1] = -14;
+    RotationCenter rotationCenter;
+    rotationCenter.mUnk_00 = 0;
+    rotationCenter.mCenterY = -14;
     s32 direction;
     if (mReflectTimer != 0) {
         direction = mOtherSide;
@@ -956,12 +956,12 @@ s32 KoopaTroopa::DrawObject() {
     drawScale.mX = mDrawScale.x;
     drawScale.mY = mDrawScale.y;
     if (mStateNumber == 1) {
-        rotationCenter[1] = -8;
+        rotationCenter.mCenterY = -8;
     }
     u8 v2 = func_ov000_02098798(0);
     u8 drawParam = gDrawParamByKind[mUnk_08 & 3];
     mEntryTable.AddCurrentRowMainOamEntries(position.x, position.y, v2 | direction, drawParam, 3, &drawScale,
-                                            rotation.mAngleX, rotationCenter, 0);
+                                            rotation.mAngleX, &rotationCenter, 0);
     if (data_02085a98 == 1) {
         s32 shifted = 0;
         if (position.x < 0x10000) {
@@ -973,7 +973,7 @@ s32 KoopaTroopa::DrawObject() {
         }
         if (shifted != 0) {
             mEntryTable.AddCurrentRowMainOamEntries(position.x, position.y, v2 | direction, drawParam, 3, &drawScale,
-                                                    rotation.mAngleX, rotationCenter, 2);
+                                                    rotation.mAngleX, &rotationCenter, 2);
         }
     }
     return 1;

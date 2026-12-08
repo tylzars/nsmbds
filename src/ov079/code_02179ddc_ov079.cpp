@@ -624,13 +624,13 @@ BOOL Moray::AdvanceDefeatedFlightState() {
 s32 Moray::TryCreateModelsOrLocateTexture() {
     if (mKindNumber == 0x4c) {
         NNSG3dResFileHeader *v1 = FindSlotFileData(0x595);
-        void *v2 = FindSlotFileData(0x594);
+        NNSG3dResFileHeader *v2 = FindSlotFileData(0x594);
         if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
             return FALSE;
         }
     } else {
         NNSG3dResFileHeader *v1 = FindSlotFileData(0x593);
-        void *v2 = FindSlotFileData(0x592);
+        NNSG3dResFileHeader *v2 = FindSlotFileData(0x592);
         if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
             return FALSE;
         }

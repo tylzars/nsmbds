@@ -556,7 +556,7 @@ BOOL Bakubaku::func_ov046_021470c8() {
 
 s32 Bakubaku::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *a = FindSlotFileData(0x4ae);
-    void *b = FindSlotFileData(0x4ad);
+    NNSG3dResFileHeader *b = FindSlotFileData(0x4ad);
     if (mModel.TryInitModelAndAnm(a, b, 0, 0, 0)) {
         return 1;
     }

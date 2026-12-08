@@ -66,7 +66,7 @@ public:
     virtual void NopBeforeMatrixRefresh();
     virtual void DrawWithScale(const Vec3 *a);
     virtual void DrawWithoutTransformSetup();
-    virtual void DrawWithScaleAddress(s32 a);
+    virtual void DrawWithScaleAddress(const Vec3 *a);
     NNSG3dResMatData *GetMatData(s32 a);
     void SetInitFunc(NNSG3dSbcCallBackFunc a);
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a, u8 *b, u8 c, u32 d);
@@ -86,7 +86,7 @@ public:
     virtual ~ModelRenderDefaultScaleAnimation();
     virtual void DrawWithScale(const Vec3 *a);
     virtual void DrawWithoutTransformSetup();
-    virtual void DrawWithScaleAddress(s32 a);
+    virtual void DrawWithScaleAddress(const Vec3 *a);
     void StartAnm(NNSG3dResFileHeader *a, s32 b, u32 c, s32 d, u16 e);
     BOOL TryInitModelAndAnm(NNSG3dResFileHeader *a, NNSG3dResFileHeader *b, u32 c, s32 d, s32 e);
 
@@ -115,15 +115,15 @@ public:
     virtual ~ModelRenderDefaultScaleBlend();
     virtual void DrawWithScale(const Vec3 *a);
     virtual void DrawWithoutTransformSetup();
-    virtual void DrawWithScaleAddress(s32 a);
+    virtual void DrawWithScaleAddress(const Vec3 *a);
     void StartAnimationBlend(NNSG3dResFileHeader *a, s32 b, s32 c, s32 d, s32 e, u16 f);
     void AdvanceAnimationBlend();
     void RemoveAnimationObjectEntry(Unk0212509cB *a);
     void AddAnimationObjectEntry(Unk0212509cB *a);
-    BOOL TryInitModelAndAnmEntries(NNSG3dResFileHeader *a, void *b, u32 c, s32 d, s32 e);
+    BOOL TryInitModelAndAnmEntries(NNSG3dResFileHeader *a, NNSG3dResFileHeader *b, u32 c, s32 d, s32 e);
 
     /* 90 */ FrameCounter mFrameIndexCounter;
-    /* 9c */ void *mAnimationFile;
+    /* 9c */ NNSG3dResFileHeader *mAnimationFile;
     /* a0 */ Unk02018e74A *mAnimationResource;
     /* a4 */ Unk02018e74A *mPreviousAnimationResource;
     /* a8 */ Unk0212509cB mAnimationEntries[2];

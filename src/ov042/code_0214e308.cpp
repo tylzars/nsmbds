@@ -227,7 +227,7 @@ s32 Togezo::TryCreateModelsOrLocateTexture() {
         return 0;
     }
     NNSG3dResFileHeader *togezoModel = FindSlotFileData(0xc70f05eb);
-    void *togezoAnimation = FindSlotFileData(0xc70e05ea);
+    NNSG3dResFileHeader *togezoAnimation = FindSlotFileData(0xc70e05ea);
     if (mTogezoNsbmdAndNsbca.TryInitModelAndAnm(togezoModel, togezoAnimation, 0, 0, 0) == 0) {
         return 0;
     }

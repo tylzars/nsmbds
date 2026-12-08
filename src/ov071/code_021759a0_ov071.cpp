@@ -651,7 +651,7 @@ BOOL BalloonTeresa::AdvanceGrowWhileApproaching() {
 
 s32 BalloonTeresa::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x4b4);
-    void *v2 = FindSlotFileData(0x4b3);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(0x4b3);
     if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return 0;
     }

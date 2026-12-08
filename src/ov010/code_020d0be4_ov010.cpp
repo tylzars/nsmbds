@@ -1550,7 +1550,7 @@ s32 ContentObject::TryCreateModelsOrLocateTexture() {
         }
     } else {
         NNSG3dResFileHeader *modelHeader = FindSlotFileData(0xc52f05a2);
-        void *secondFile = FindSlotFileData(0xc52e05a1);
+        NNSG3dResFileHeader *secondFile = FindSlotFileData(0xc52e05a1);
         if (!mModelAndAnimation.TryInitModelAndAnm(modelHeader, secondFile, 0, 0, 0)) {
             return 0;
         }

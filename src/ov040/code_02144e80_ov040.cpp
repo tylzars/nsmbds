@@ -118,7 +118,7 @@ BOOL KoopaKey::func_ov040_02145dec() {
             mUnk_4c8.y = mUnk_4c8.y - 0x10000;
             mUnk_4c8.x = mUnk_4c8.x - 0x8000;
         }
-        mUnk_4d8.StartPath(&mUnk_4c8, (s32) &mPos, 0x50000, 0x28);
+        mUnk_4d8.StartPath(&mUnk_4c8, &mPos, 0x50000, 0x28);
         mUnk_4c8.x = mUnk_4c8.x + 0x10000;
         mUnk_520 = 0;
         mUnk_524 = 0;

@@ -187,7 +187,7 @@ BOOL LoadBombheiFiles() {
 
 s32 Bombhei::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFile = FindSlotFileData(0xc70904d1);
-    void *animationFile = FindSlotFileData(0xc70804d0);
+    NNSG3dResFileHeader *animationFile = FindSlotFileData(0xc70804d0);
     if (mBombheiNsbmdAndNsbca.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) != 0) {
         return 1;
     }

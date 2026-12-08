@@ -61,7 +61,7 @@ BOOL LoadPeachFilesAndW3SignAndW6Sign(void) {
 
 s32 UnkStruct_02146884::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFile = FindSlotFileData(0x5b7);
-    void *animationFile = FindSlotFileData(0x5b6);
+    NNSG3dResFileHeader *animationFile = FindSlotFileData(0x5b6);
     if (mPeachNsbmdAndNsbca.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) == 0) {
         return 0;
     }

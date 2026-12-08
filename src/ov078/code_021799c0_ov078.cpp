@@ -352,7 +352,7 @@ BOOL Hojiro::AdvanceDefeatedFlightState() {
 
 s32 Hojiro::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x524);
-    void *v2 = FindSlotFileData(0x523);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(0x523);
     return mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
 }
 

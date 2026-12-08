@@ -53,7 +53,7 @@ BOOL LoadFlyingBlockFiles(void) {
 
 s32 FlyingBlock::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x5b4);
-    void *v2 = FindSlotFileData(0x5b3);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(0x5b3);
     if (mPataBlockNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return 0;
     }

@@ -514,12 +514,12 @@ BOOL Karon::func_ov024_0213c664() {
 
 s32 Karon::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x568);
-    void *v2 = FindSlotFileData(0x567);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(0x567);
     if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
     NNSG3dResFileHeader *v3 = FindSlotFileData(0x56a);
-    void *v4 = FindSlotFileData(0x569);
+    NNSG3dResFileHeader *v4 = FindSlotFileData(0x569);
     if (mKaronHeadNsbmdAndNsbca.TryInitModelAndAnm(v3, v4, 0, 0, 0) != 0) {
         return TRUE;
     }

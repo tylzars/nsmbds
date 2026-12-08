@@ -221,7 +221,7 @@ BOOL LoadGabonFilesAndIYukidamaNsbmd(void) {
 
 s32 Gabon::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFile = FindSlotFileData(0x506);
-    void *animationFile = FindSlotFileData(0x505);
+    NNSG3dResFileHeader *animationFile = FindSlotFileData(0x505);
     if (mModel.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) == 0) {
         return FALSE;
     }

@@ -51,9 +51,9 @@ s32 TtlBird::TryInitOnCreate() {
 }
 
 s32 TtlBird::TryCreateModelsOrLocateTexture() {
-    void *v1 = FindSlotFileData(0x5ef);
-    void *v2 = FindSlotFileData(0x5ee);
-    return mTtlBirdNsbmdAndNsbca.TryInitModelAndAnm((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0;
+    NNSG3dResFileHeader *v1 = FindSlotFileData(0x5ef);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(0x5ee);
+    return mTtlBirdNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
 }
 
 s32 TtlBird::Release() {

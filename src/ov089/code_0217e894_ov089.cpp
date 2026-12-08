@@ -280,7 +280,7 @@ void WCannon::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
 
 s32 WCannon::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x5f9);
-    void *v2 = FindSlotFileData(0x5f8);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(0x5f8);
     if (mWCannonNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }

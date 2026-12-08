@@ -202,7 +202,7 @@ BOOL LoadCrowFiles(void) {
 
 s32 Crow::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x4ed);
-    void *v2 = FindSlotFileData(0x4ec);
+    NNSG3dResFileHeader *v2 = FindSlotFileData(0x4ec);
     if (mCrowNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0) {
         return TRUE;
     }

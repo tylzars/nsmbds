@@ -73,10 +73,9 @@ void ResetTitleKoopajr(TitleKoopajr *koopajr) {
 }
 
 s32 TitleKoopajr::TryCreateModelsOrLocateTexture() {
-    void *modelFile = FindSlotFileData(0x57e);
-    void *animationFile = FindSlotFileData(0x581);
-    return mKoopajrDemoNsbmdAndKoopajrTtlNsbca.TryInitModelAndAnm((NNSG3dResFileHeader *) modelFile, animationFile, 0,
-                                                                  0, 0) != 0;
+    NNSG3dResFileHeader *modelFile = FindSlotFileData(0x57e);
+    NNSG3dResFileHeader *animationFile = FindSlotFileData(0x581);
+    return mKoopajrDemoNsbmdAndKoopajrTtlNsbca.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) != 0;
 }
 
 s32 TitleKoopajr::Release() {

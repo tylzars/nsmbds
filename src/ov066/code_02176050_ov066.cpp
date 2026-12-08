@@ -99,13 +99,13 @@ BOOL LoadJugemAndTogezoFiles(void) {
 
 s32 Jugem::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *cloudModelFile = FindSlotFileData(0x561);
-    void *cloudAnimationFile = FindSlotFileData(0x560);
+    NNSG3dResFileHeader *cloudAnimationFile = FindSlotFileData(0x560);
     if (mJugemCloudAndBodyNsbmdAndNsbca[0].TryInitModelAndAnm(cloudModelFile, cloudAnimationFile, 0, 0, 0) == 0) {
         return FALSE;
     }
     mJugemCloudAndBodyNsbmdAndNsbca[0].StartAnimation(0, 0, 0x800, 0);
     NNSG3dResFileHeader *bodyModelFile = FindSlotFileData(0x55f);
-    void *bodyAnimationFile = FindSlotFileData(0x55e);
+    NNSG3dResFileHeader *bodyAnimationFile = FindSlotFileData(0x55e);
     if (mJugemCloudAndBodyNsbmdAndNsbca[1].TryInitModelAndAnm(bodyModelFile, bodyAnimationFile, 0, 0, 0) == 0) {
         return FALSE;
     }

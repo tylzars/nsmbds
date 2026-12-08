@@ -1458,7 +1458,7 @@ BOOL SandWorm::AdvanceDefeatFinish() {
 
 s32 SandWorm::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *a = FindSlotFileData(0x5d1);
-    void *b = FindSlotFileData(0x5d0);
+    NNSG3dResFileHeader *b = FindSlotFileData(0x5d0);
     if (!mModel.TryInitModelAndAnm(a, b, 0, 0, 0)) {
         return 0;
     }

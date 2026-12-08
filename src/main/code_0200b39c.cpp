@@ -190,13 +190,13 @@ s32 EntryTableAnimation::AdvanceEntryTable() {
 }
 
 void EntryTableAnimation::AddCurrentRowMainOamEntries(s32 a, s32 b, u8 c, u8 d, u8 e, PlaneVector *scale, u16 angle,
-                                                      void *rotationCenter, u8 i) {
+                                                      RotationCenter *rotationCenter, u8 i) {
     AddMainOamEntriesScrolled(mTable[mTableIndex].mEntries, a, b, c, d, e, scale, angle,
-                              (RotationCenter *) rotationCenter, i);
+                              rotationCenter, i);
 }
 
 void EntryTableAnimation::AddCurrentRowSubOamEntries(s32 a, s32 b, s32 c, u8 d, u8 e, PlaneVector *scale, u16 angle,
-                                                     void *rotationCenter, u8 i) {
+                                                     RotationCenter *rotationCenter, u8 i) {
     AddSubOamEntriesWithScale(mTable[mTableIndex].mEntries, a, b, c, d, e, (s32 *) scale, angle,
-                              (RotationCenter *) rotationCenter, i);
+                              rotationCenter, i);
 }
