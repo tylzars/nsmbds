@@ -8,27 +8,27 @@ class Process;
 class UnkStruct_02018b68;
 class Vector;
 class Collider;
-class UnkStruct_021330a4;
+class DamagingEdgeMover;
 
 void DrawNinePartQuad(UnkStruct_02018b68 *a, Vector *b);
 
-struct Unk02132eb0 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 mUnk_05;
+struct TravelSpeedRow {
+    /* 00 */ s16 mCruiseSpeed;
+    /* 02 */ s16 mSpeedPerFrame;
+    /* 04 */ u8 mRampFrameCount;
+    /* 05 */ u8 mCruiseFramesPerTravelCount;
 };
 
-extern const u8 data_ov020_02132ea8[];
-extern const Unk02132eb0 data_ov020_02132eb0[];
+extern const u8 gDamagingEdgeQuadBits[];
+extern const TravelSpeedRow gDamagingEdgeSpeedRows[];
 
-extern const ColliderParams data_ov020_02132ec8;
-extern const ColliderParams data_ov020_02132ee4;
+extern const ColliderParams gDamagingEdgeCornerColliderParams;
+extern const ColliderParams gDamagingEdgeSpanColliderParams;
 
-void func_ov020_02130a54(UnkStruct_021330a4 *e, SlotPlayer *a);
-void func_ov020_02130c64(UnkStruct_021330a4 *e, SlotPlayer *a);
-void func_ov020_02130d6c(UnkStruct_021330a4 *e, SlotPlayer *a);
+void ResolveEdgeSideContact(DamagingEdgeMover *edgeMover, SlotPlayer *toucher);
+void ResolveEdgeUndersideContact(DamagingEdgeMover *edgeMover, SlotPlayer *toucher);
+void ResolveEdgeTopContact(DamagingEdgeMover *edgeMover, SlotPlayer *toucher);
 
-BOOL func_ov020_02131488(void);
-Process *func_ov020_021314a0(void);
-void func_ov020_021312c8(Collider *a, Collider *b);
+BOOL LoadDamagingEdgeMoverFiles(void);
+Process *CreateDamagingEdgeMover(void);
+void ResolveEdgeColliderContact(Collider *ownCollider, Collider *otherCollider);

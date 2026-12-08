@@ -198,7 +198,7 @@ extern u8 data_ov100_02189650[];
 extern u8 data_ov010_02125dd8[];
 extern u8 data_ov010_02125f34[];
 extern u8 data_ov010_02125f28[];
-extern u8 data_ov020_02133090[];
+extern u8 gDamagingEdgeMoverRecord[];
 extern u8 data_ov048_021487e8[];
 extern u8 data_ov048_02148920[];
 extern u8 data_ov089_0217fba0[];
@@ -588,7 +588,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov010_02125dd8,
                             data_ov010_02125f34,
                             data_ov010_02125f28,
-                            data_ov020_02133090,
+                            gDamagingEdgeMoverRecord,
                             data_ov048_021487e8,
                             data_ov048_02148920,
                             data_ov089_0217fba0,

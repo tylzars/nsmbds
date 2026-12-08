@@ -504,10 +504,10 @@ void KoopaJr::ClampPosXToObjectBounds() {
         return;
     }
     if (mFirstBoundsObjectId != 0) {
-        UnkStruct_021330a4 *v3 = (UnkStruct_021330a4 *) func_0204d6a8(mFirstBoundsObjectId);
+        DamagingEdgeMover *v3 = (DamagingEdgeMover *) func_0204d6a8(mFirstBoundsObjectId);
         if (v3 != 0) {
-            v1[0] = v3->func_ov020_0212fb34() + 0x1000;
-            v1[1] = v3->func_ov020_0212fb10() - 0x1000;
+            v1[0] = v3->ComputeBodyLeftX() + 0x1000;
+            v1[1] = v3->ComputeBodyRightX() - 0x1000;
             v2++;
         }
     }

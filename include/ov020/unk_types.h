@@ -12,79 +12,79 @@
 #include "ov010/code_020f9900.h"
 #include "ov000/code_020a6c28.h"
 
-class UnkStruct_021330a4;
+class DamagingEdgeMover;
 class UnkStruct_021331e8;
 
-typedef BOOL (UnkStruct_021330a4::*Unk021330a4Fn)(s32);
+typedef BOOL (DamagingEdgeMover::*Unk021330a4Fn)(s32);
 typedef BOOL (UnkStruct_021331e8::*Unk021331e8Fn)();
 
-struct Unk021330a4A {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
+struct TravelLeg {
+    /* 00 */ s32 mEndOffset;
+    /* 04 */ s16 mCruiseSpeed;
+    /* 06 */ s16 mSpeedPerFrame;
+    /* 08 */ u16 mPauseFrameCount;
     /* 0a */ u8 pad_0a[2];
 };
 
-class UnkStruct_021330a4 : public ReactiveObject {
+class DamagingEdgeMover : public ReactiveObject {
 public:
-    UnkStruct_021330a4() {}
-    virtual ~UnkStruct_021330a4() {}
+    DamagingEdgeMover() {}
+    virtual ~DamagingEdgeMover() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
     virtual BOOL IsOutsideView();
-    s32 func_ov020_0212fb10();
-    s32 func_ov020_0212fb34();
-    BOOL func_ov020_02130428();
-    BOOL func_ov020_0213078c(s32 a);
-    BOOL func_ov020_0213083c(s32 a);
-    BOOL func_ov020_021308e0(s32 a);
-    BOOL func_ov020_02130974(s32 a);
-    BOOL func_ov020_02130a38(s32 a);
-    void func_ov020_02130e74(s32 a, s32 b, s32 c);
-    void func_ov020_02130ee0();
-    void func_ov020_02130f1c();
-    void func_ov020_02130fc4();
-    void func_ov020_02131000();
-    void func_ov020_02131044();
-    void func_ov020_02131084(s32 a);
-    void func_ov020_021310dc(s32 a);
-    void func_ov020_02131168(s32 a);
-    void func_ov020_02131178(s32 a);
-    void func_ov020_021311e0(s32 a, s32 b);
-    void func_ov020_0213127c(s32 a, s32 b);
+    s32 ComputeBodyRightX();
+    s32 ComputeBodyLeftX();
+    BOOL EnterFuncByCyclePosition();
+    BOOL AdvancePause(s32 a);
+    BOOL AdvanceSlowDown(s32 a);
+    BOOL AdvanceCruise(s32 a);
+    BOOL AdvanceSpeedUp(s32 a);
+    BOOL AdvanceStill(s32 a);
+    void SetupBodyCorners(s32 a, s32 b, s32 c);
+    void RemoveEdgeColliders();
+    void UpdateEdgeColliderOffsets();
+    void RemoveSideLines();
+    void UpdateSideLinePoints();
+    void UpdateSideLineOffsets();
+    void AddSideLines(s32 a);
+    void SetupSideLines(s32 a);
+    void SetRightLineX(s32 a);
+    void AddEdgeColliders(s32 a);
+    void SetupEdgeColliders(s32 a, s32 b);
+    void SetEdgeColliderOffsets(s32 a, s32 b);
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk021330a4Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_02018b68 mUnk_3f4[5];
+    /* 3f4 */ UnkStruct_02018b68 mNinePartTextureParts[5];
     /* 41c */ u8 pad_41c[0x4bc - 0x41c];
-    /* 4bc */ Bounds mUnk_4bc;
-    /* 528 */ BoundsRect mUnk_528;
-    /* 538 */ Collider mUnk_538[3];
-    /* 748 */ UnkStruct_020030e8 mUnk_748[2];
-    /* 828 */ PlaneVector mUnk_828;
-    /* 834 */ Unk021330a4A mUnk_834[2];
-    /* 84c */ UnkStruct_020030d8 mUnk_84c[3];
-    /* 870 */ UnkStruct_020030d8 mUnk_870[2];
+    /* 4bc */ Bounds mBounds;
+    /* 528 */ BoundsRect mViewBounds;
+    /* 538 */ Collider mEdgeColliders[3];
+    /* 748 */ UnkStruct_020030e8 mSideLines[2];
+    /* 828 */ PlaneVector mDrawOffset;
+    /* 834 */ TravelLeg mTravelLegs[2];
+    /* 84c */ UnkStruct_020030d8 mEdgeColliderOffsets[3];
+    /* 870 */ UnkStruct_020030d8 mBodyCorners[2];
     /* 888 */ Unk021330a4Fn mCurrentFunc;
-    /* 890 */ Unk021330a4A *mUnk_890;
-    /* 894 */ s32 mUnk_894;
-    /* 898 */ s32 mUnk_898;
-    /* 89c */ s32 mUnk_89c;
-    /* 8a0 */ s32 mUnk_8a0;
+    /* 890 */ TravelLeg *mCurrentLeg;
+    /* 894 */ s32 mRightLineX;
+    /* 898 */ s32 mCurrentSpeedPerFrame;
+    /* 89c */ s32 mAxisSpeed;
+    /* 8a0 */ s32 mAxisOffset;
     /* 8a4 */ s32 mUnk_8a4;
-    /* 8a8 */ s32 mUnk_8a8;
-    /* 8ac */ s32 mUnk_8ac;
-    /* 8b0 */ u16 mUnk_8b0;
-    /* 8b2 */ u16 mUnk_8b2;
+    /* 8a8 */ s32 mLimitMin;
+    /* 8ac */ s32 mLimitMax;
+    /* 8b0 */ u16 mCruiseFrameCount;
+    /* 8b2 */ u16 mCurrentFuncTimer;
     /* 8b4 */ s8 mCurrentFuncStep;
-    /* 8b5 */ u8 mUnk_8b5;
-    /* 8b6 */ u8 mUnk_8b6;
-    /* 8b7 */ u8 mUnk_8b7;
-    /* 8b8 */ u8 mUnk_8b8;
+    /* 8b5 */ u8 mRampFrameCount;
+    /* 8b6 */ u8 mEdgeKind;
+    /* 8b7 */ u8 mLegIndex;
+    /* 8b8 */ u8 mIsHorizontal;
     /* 8b9 */ u8 pad_8b9[3];
 };
 

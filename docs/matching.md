@@ -95,7 +95,7 @@
   (func_0207eeb4).
 - A limit raised step by step (`x += n;`) that takes the register below the factor compared with it -> the limit is
   declared near the top, and the sum in each branch is built in two steps (`l = m * j; l += acc;`)
-  (func_ov020_02130428).
+  (EnterFuncByCyclePosition).
 - In a nested loop, values that depend only on the outer counter take their registers from how they are written: `v4 =
   (y & 7) << 2;` in one expression gets the higher register, `v3 = y >> 3; v3 <<= 5;` the lower one
   (UnkStruct_020f53e4::PlotBandPixel).
@@ -297,7 +297,7 @@
 - `mov r0, #1` / `mov r0, #0` of an inline not shared with flag variables of the same values -> the flags are set at
   their declarations, before the first call or test (StartHangAnimationBySpeedSign).
 - `add rX, rY, #0` after a stored zero -> the zero in a local that is stored and then added to in place (`z += n`)
-  (UnkStruct_021330a4::func_v0).
+  (DamagingEdgeMover::func_v0).
 - A spilled zero with a `mov r0, #0` of its own beside another local's zero -> it is set earlier than the other, before
   the tests above them (UnkStruct_020cbb38::AddPieces).
 - A zero that stays in one register across calls -> a second local for another value read before it (`s32 k = g->x; s32
@@ -311,7 +311,7 @@
 - `add r1, r1, ip` against `add r1, ip, r1` after a product, or the terms of product + base + member in the other order
   -> add in steps, `v = product; v += base; v += member;` (RockingMushroom::func_v20, RockingMushroom::func_v0).
 - All rows equal but the registers of one sum -> build the sum in steps on one local, `v = a; v += b;`, or keep the
-  first half in its own local (func_ov020_02130a54, func_ov088_02181864, AdvanceExplodeAndBreakTiles).
+  first half in its own local (ResolveEdgeSideContact, func_ov088_02181864, AdvanceExplodeAndBreakTiles).
 - A field read, updated and masked, registers off -> mask both coordinates into locals first (`s32 v3 = f.y & m; s32 v2
   = f.x & m;`), then update the fields, the difference in its own local (AdvanceShallowLowerTop).
 - A sum whose last operand comes first -> a local for the first part (`s32 v = a->x + b->y;` then `v + b->z`)
@@ -341,7 +341,7 @@
   differences first, in the parameters themselves, then each product through an inline with s64 parameters and its sum
   in steps (func_ov000_020b8ca8).
 - A product whose factor `m - 1` and result have each other's registers -> a local updated in place (`z = m - 1; z *=
-  p->f;`) and stored (UnkStruct_021330a4::func_v0).
+  p->f;`) and stored (DamagingEdgeMover::func_v0).
 - A product of a product finished late -> no local for the inner product; write it in the outer expression
   (AdvanceSlip).
 - Rounded products nested in one another whose loads are spread through the block -> an inline `s32 f(s32 a, s32 b)`
@@ -762,7 +762,7 @@
   the value is one more argument of the call (NNSi_G3dFuncSbc_SHP, NNSi_G3dFuncSbc_MAT).
 - A block that leaves r0 alone up to a call with no arguments, `this` in r0 since the entry -> the callee is a member
   (UnkStruct_020b9ce0::func_v5). A call whose r1 is never set -> the callee has no parameter
-  (UnkStruct_021330a4::func_v0).
+  (DamagingEdgeMover::func_v0).
 - A call that looks like it has one argument less in a second arm: r0 can still hold the 0 stored to the stack just
   before, so the first argument is 0, not the other arm's value.
 - A parameter register that nothing reuses although registers are short -> the parameter is passed on to a later call,

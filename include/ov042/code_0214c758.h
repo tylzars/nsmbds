@@ -3,8 +3,6 @@
 #include "types.h"
 #include "ov042/code_0214b39c.h"
 
-
-
 struct Unk0214c758A {
     /* 000 */ u8 pad_000[0x83c];
     /* 83c */ Vector mUnk_83c;

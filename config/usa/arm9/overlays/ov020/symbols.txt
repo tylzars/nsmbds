@@ -1,39 +1,39 @@
-_ZN18UnkStruct_021330a4D1Ev kind:function(arm,size=0x104) addr:0x0212f900 weak
-_ZN18UnkStruct_021330a4D0Ev kind:function(arm,size=0x10c) addr:0x0212fa04 weak
-_ZN18UnkStruct_021330a419func_ov020_0212fb10Ev kind:function(arm,size=0x24) addr:0x0212fb10
-_ZN18UnkStruct_021330a419func_ov020_0212fb34Ev kind:function(arm,size=0x24) addr:0x0212fb34
-_ZN18UnkStruct_021330a413IsOutsideViewEv kind:function(arm,size=0xc4) addr:0x0212fb58
-_ZN18UnkStruct_021330a47ReleaseEv kind:function(arm,size=0x30) addr:0x0212fc1c
-_ZN18UnkStruct_021330a410DrawObjectEv kind:function(arm,size=0xec) addr:0x0212fc4c
-_ZN18UnkStruct_021330a418AdvanceNormalStateEv kind:function(arm,size=0x190) addr:0x0212fd38
-_ZN18UnkStruct_021330a415TryInitOnCreateEv kind:function(arm,size=0x560) addr:0x0212fec8
-_ZN18UnkStruct_021330a419func_ov020_02130428Ev kind:function(arm,size=0x364) addr:0x02130428
-_ZN18UnkStruct_021330a419func_ov020_0213078cEi kind:function(arm,size=0xb0) addr:0x0213078c
-_ZN18UnkStruct_021330a419func_ov020_0213083cEi kind:function(arm,size=0xa4) addr:0x0213083c
-_ZN18UnkStruct_021330a419func_ov020_021308e0Ei kind:function(arm,size=0x94) addr:0x021308e0
-_ZN18UnkStruct_021330a419func_ov020_02130974Ei kind:function(arm,size=0xc4) addr:0x02130974
-_ZN18UnkStruct_021330a419func_ov020_02130a38Ei kind:function(arm,size=0x1c) addr:0x02130a38
-_Z19func_ov020_02130a54P18UnkStruct_021330a4P10SlotPlayer kind:function(arm,size=0x210) addr:0x02130a54
-_Z19func_ov020_02130c64P18UnkStruct_021330a4P10SlotPlayer kind:function(arm,size=0x108) addr:0x02130c64
-_Z19func_ov020_02130d6cP18UnkStruct_021330a4P10SlotPlayer kind:function(arm,size=0x108) addr:0x02130d6c
-_ZN18UnkStruct_021330a419func_ov020_02130e74Eiii kind:function(arm,size=0x6c) addr:0x02130e74
-_ZN18UnkStruct_021330a419func_ov020_02130ee0Ev kind:function(arm,size=0x3c) addr:0x02130ee0
-_ZN18UnkStruct_021330a419func_ov020_02130f1cEv kind:function(arm,size=0xa8) addr:0x02130f1c
-_ZN18UnkStruct_021330a419func_ov020_02130fc4Ev kind:function(arm,size=0x3c) addr:0x02130fc4
-_ZN18UnkStruct_021330a419func_ov020_02131000Ev kind:function(arm,size=0x44) addr:0x02131000
-_ZN18UnkStruct_021330a419func_ov020_02131044Ev kind:function(arm,size=0x40) addr:0x02131044
-_ZN18UnkStruct_021330a419func_ov020_02131084Ei kind:function(arm,size=0x58) addr:0x02131084
-_ZN18UnkStruct_021330a419func_ov020_021310dcEi kind:function(arm,size=0x8c) addr:0x021310dc
-_ZN18UnkStruct_021330a419func_ov020_02131168Ei kind:function(arm,size=0x10) addr:0x02131168
-_ZN18UnkStruct_021330a419func_ov020_02131178Ei kind:function(arm,size=0x68) addr:0x02131178
-_ZN18UnkStruct_021330a419func_ov020_021311e0Eii kind:function(arm,size=0x9c) addr:0x021311e0
-_ZN18UnkStruct_021330a419func_ov020_0213127cEii kind:function(arm,size=0x4c) addr:0x0213127c
-_Z19func_ov020_021312c8P8ColliderS0_ kind:function(arm,size=0x90) addr:0x021312c8
-_ZN18UnkStruct_021330a418AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x02131358
-_ZN18UnkStruct_021330a414SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x02131394
-_ZN18UnkStruct_021330a426TryCreateModelsOrLocateTexEv kind:function(arm,size=0x10) addr:0x02131478
-_Z19func_ov020_02131488v kind:function(arm,size=0x18) addr:0x02131488
-_Z19func_ov020_021314a0v kind:function(arm,size=0x118) addr:0x021314a0
+_ZN17DamagingEdgeMoverD1Ev kind:function(arm,size=0x104) addr:0x0212f900 weak
+_ZN17DamagingEdgeMoverD0Ev kind:function(arm,size=0x10c) addr:0x0212fa04 weak
+_ZN17DamagingEdgeMover17ComputeBodyRightXEv kind:function(arm,size=0x24) addr:0x0212fb10
+_ZN17DamagingEdgeMover16ComputeBodyLeftXEv kind:function(arm,size=0x24) addr:0x0212fb34
+_ZN17DamagingEdgeMover13IsOutsideViewEv kind:function(arm,size=0xc4) addr:0x0212fb58
+_ZN17DamagingEdgeMover7ReleaseEv kind:function(arm,size=0x30) addr:0x0212fc1c
+_ZN17DamagingEdgeMover10DrawObjectEv kind:function(arm,size=0xec) addr:0x0212fc4c
+_ZN17DamagingEdgeMover18AdvanceNormalStateEv kind:function(arm,size=0x190) addr:0x0212fd38
+_ZN17DamagingEdgeMover15TryInitOnCreateEv kind:function(arm,size=0x560) addr:0x0212fec8
+_ZN17DamagingEdgeMover24EnterFuncByCyclePositionEv kind:function(arm,size=0x364) addr:0x02130428
+_ZN17DamagingEdgeMover12AdvancePauseEi kind:function(arm,size=0xb0) addr:0x0213078c
+_ZN17DamagingEdgeMover15AdvanceSlowDownEi kind:function(arm,size=0xa4) addr:0x0213083c
+_ZN17DamagingEdgeMover13AdvanceCruiseEi kind:function(arm,size=0x94) addr:0x021308e0
+_ZN17DamagingEdgeMover14AdvanceSpeedUpEi kind:function(arm,size=0xc4) addr:0x02130974
+_ZN17DamagingEdgeMover12AdvanceStillEi kind:function(arm,size=0x1c) addr:0x02130a38
+_Z22ResolveEdgeSideContactP17DamagingEdgeMoverP10SlotPlayer kind:function(arm,size=0x210) addr:0x02130a54
+_Z27ResolveEdgeUndersideContactP17DamagingEdgeMoverP10SlotPlayer kind:function(arm,size=0x108) addr:0x02130c64
+_Z21ResolveEdgeTopContactP17DamagingEdgeMoverP10SlotPlayer kind:function(arm,size=0x108) addr:0x02130d6c
+_ZN17DamagingEdgeMover16SetupBodyCornersEiii kind:function(arm,size=0x6c) addr:0x02130e74
+_ZN17DamagingEdgeMover19RemoveEdgeCollidersEv kind:function(arm,size=0x3c) addr:0x02130ee0
+_ZN17DamagingEdgeMover25UpdateEdgeColliderOffsetsEv kind:function(arm,size=0xa8) addr:0x02130f1c
+_ZN17DamagingEdgeMover15RemoveSideLinesEv kind:function(arm,size=0x3c) addr:0x02130fc4
+_ZN17DamagingEdgeMover20UpdateSideLinePointsEv kind:function(arm,size=0x44) addr:0x02131000
+_ZN17DamagingEdgeMover21UpdateSideLineOffsetsEv kind:function(arm,size=0x40) addr:0x02131044
+_ZN17DamagingEdgeMover12AddSideLinesEi kind:function(arm,size=0x58) addr:0x02131084
+_ZN17DamagingEdgeMover14SetupSideLinesEi kind:function(arm,size=0x8c) addr:0x021310dc
+_ZN17DamagingEdgeMover13SetRightLineXEi kind:function(arm,size=0x10) addr:0x02131168
+_ZN17DamagingEdgeMover16AddEdgeCollidersEi kind:function(arm,size=0x68) addr:0x02131178
+_ZN17DamagingEdgeMover18SetupEdgeCollidersEii kind:function(arm,size=0x9c) addr:0x021311e0
+_ZN17DamagingEdgeMover22SetEdgeColliderOffsetsEii kind:function(arm,size=0x4c) addr:0x0213127c
+_Z26ResolveEdgeColliderContactP8ColliderS0_ kind:function(arm,size=0x90) addr:0x021312c8
+_ZN17DamagingEdgeMover18AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x02131358
+_ZN17DamagingEdgeMover14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x02131394
+_ZN17DamagingEdgeMover26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x10) addr:0x02131478
+_Z26LoadDamagingEdgeMoverFilesv kind:function(arm,size=0x18) addr:0x02131488
+_Z23CreateDamagingEdgeMoverv kind:function(arm,size=0x118) addr:0x021314a0
 _ZN18UnkStruct_021331e8D1Ev kind:function(arm,size=0x5c) addr:0x021315b8 weak
 _ZN18UnkStruct_021331e8D0Ev kind:function(arm,size=0x64) addr:0x02131614 weak
 _ZN18UnkStruct_021331e87ReleaseEv kind:function(arm,size=0x30) addr:0x02131678
@@ -72,10 +72,10 @@ _ZN18UnkStruct_0213342810DrawObjectEv kind:function(arm,size=0xf8) addr:0x02132b
 _ZN18UnkStruct_0213342818AdvanceNormalStateEv kind:function(arm,size=0x110) addr:0x02132c14
 _ZN18UnkStruct_0213342815TryInitOnCreateEv kind:function(arm,size=0x114) addr:0x02132d24
 _Z19func_ov020_02132e38v kind:function(arm,size=0x70) addr:0x02132e38
-data_ov020_02132ea8 kind:data(any) addr:0x02132ea8
-data_ov020_02132eb0 kind:data(any) addr:0x02132eb0
-data_ov020_02132ec8 kind:data(any) addr:0x02132ec8
-data_ov020_02132ee4 kind:data(word[7]) addr:0x02132ee4
+gDamagingEdgeQuadBits kind:data(any) addr:0x02132ea8
+gDamagingEdgeSpeedRows kind:data(any) addr:0x02132eb0
+gDamagingEdgeCornerColliderParams kind:data(any) addr:0x02132ec8
+gDamagingEdgeSpanColliderParams kind:data(word[7]) addr:0x02132ee4
 data_ov020_02132f00 kind:data(any) addr:0x02132f00
 data_ov020_02132f08 kind:data(any) addr:0x02132f08
 data_ov020_02132f10 kind:data(any) addr:0x02132f10
@@ -98,7 +98,7 @@ __sinit_code_021315b8_ov020.cpp kind:function(arm,size=0x68) addr:0x02132f94 loc
 @3507 kind:data(any) addr:0x02133078 local
 @3492 kind:data(any) addr:0x02133080 local
 @3477 kind:data(any) addr:0x02133088 local
-data_ov020_02133090 kind:data(any) addr:0x02133090 ambiguous
+gDamagingEdgeMoverRecord kind:data(any) addr:0x02133090 ambiguous
 @3694 kind:data(any) addr:0x021331b0 local
 @3698 kind:data(any) addr:0x021331b8 local
 @3696 kind:data(any) addr:0x021331c0 local
@@ -113,6 +113,6 @@ data_ov020_02133550 kind:bss(size=0x8) addr:0x02133550
 _ZGVv1$3057 kind:bss addr:0x02133558 local
 @3060 kind:bss addr:0x0213355c local
 v1$3057 kind:bss(size=0x10) addr:0x02133568 local
-_ZTV18UnkStruct_021330a4 kind:data(word[69]) addr:0x0213309c
+_ZTV17DamagingEdgeMover kind:data(word[69]) addr:0x0213309c
 _ZTV18UnkStruct_02133308 kind:data(word[69]) addr:0x02133300
 _ZTV18UnkStruct_02133428 kind:data(word[69]) addr:0x02133420

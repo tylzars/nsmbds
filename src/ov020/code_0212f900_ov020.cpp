@@ -16,10 +16,11 @@
 
 inline Vector::Vector() {}
 
-const ColliderParams data_ov020_02132ec8 = {0, 0, 0x4000, 0x8000, 4, 0, 0x81, 0, 0, func_ov020_021312c8};
-const Unk02132eb0 data_ov020_02132eb0[] = {
+const ColliderParams gDamagingEdgeCornerColliderParams = {0, 0,    0x4000, 0x8000, 4,
+                                                          0, 0x81, 0,      0,      ResolveEdgeColliderContact};
+const TravelSpeedRow gDamagingEdgeSpeedRows[] = {
     {0x400, 0x10, 0x40, 0x40}, {0x800, 0x40, 0x20, 0x20}, {0x1000, 0x100, 0x10, 0x10}, {0x2000, 0x400, 8, 8}};
-const u8 data_ov020_02132ea8[] = {0, 1, 2, 3, 4, 8, 0xc, 0};
+const u8 gDamagingEdgeQuadBits[] = {0, 1, 2, 3, 4, 8, 0xc, 0};
 
 static inline BOOL func_ov020_02130a54_inline(s32 a, s32 b) {
     if (a == b) {
@@ -37,765 +38,768 @@ static inline BOOL func_ov020_02130a54_inline_b(SlotPlayer *a) {
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
-Process *func_ov020_021314a0() {
-    return new UnkStruct_021330a4;
+Process *CreateDamagingEdgeMover() {
+    return new DamagingEdgeMover;
 }
 
-BOOL func_ov020_02131488() {
+BOOL LoadDamagingEdgeMoverFiles() {
     LoadNinePartQuadFiles();
     return TRUE;
 }
 
-s32 UnkStruct_021330a4::TryCreateModelsOrLocateTex() {
-    return mUnk_3f4->TryLocateAllNinePartQuadTexture();
+s32 DamagingEdgeMover::TryCreateModelsOrLocateTex() {
+    return mNinePartTextureParts->TryLocateAllNinePartQuadTexture();
 }
 
-BOOL UnkStruct_021330a4::SetCurrentFunc(Unk021330a4Fn newFunc, s32 b) {
+BOOL DamagingEdgeMover::SetCurrentFunc(Unk021330a4Fn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*mCurrentFunc)(b);
+            (this->*mCurrentFunc)(funcArgument);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*mCurrentFunc)(b);
+        (this->*mCurrentFunc)(funcArgument);
     }
     return TRUE;
 }
 
-void UnkStruct_021330a4::AdvanceCurrentFunc(s32 a) {
-    (this->*mCurrentFunc)(a);
+void DamagingEdgeMover::AdvanceCurrentFunc(s32 funcArgument) {
+    (this->*mCurrentFunc)(funcArgument);
 }
 
-void func_ov020_021312c8(Collider *a, Collider *b) {
-    ReactiveObject *d = (ReactiveObject *) a->mOwner;
-    ReactiveObject *c = (ReactiveObject *) b->mOwner;
-    if (c->mGroup != 1) {
+void ResolveEdgeColliderContact(Collider *ownCollider, Collider *otherCollider) {
+    ReactiveObject *edgeMover = (ReactiveObject *) ownCollider->mOwner;
+    ReactiveObject *toucher = (ReactiveObject *) otherCollider->mOwner;
+    if (toucher->mGroup != 1) {
         return;
     }
-    if (d->TryClaimContactFromPlayer(a, b) != 0) {
+    if (edgeMover->TryClaimContactFromPlayer(ownCollider, otherCollider) != 0) {
         return;
     }
-    s32 e = a->mUnk_3c[0];
-    if (e > 0x4000 || e < -0x4000) {
-        d->ResolveContactWithPlayer(a, c);
+    s32 halfOverlap = ownCollider->mUnk_3c[0];
+    if (halfOverlap > 0x4000 || halfOverlap < -0x4000) {
+        edgeMover->ResolveContactWithPlayer(ownCollider, toucher);
         return;
     }
-    TryAddClampedPosX((SlotPlayer *) c, -e << 1);
-    c->mMoveSpeed = 0;
+    TryAddClampedPosX((SlotPlayer *) toucher, -halfOverlap << 1);
+    toucher->mMoveSpeed = 0;
 }
 
-void UnkStruct_021330a4::func_ov020_0213127c(s32 a, s32 b) {
-    mUnk_84c[0].mX = 0x5000;
-    mUnk_84c[0].mY = -0x9000;
-    mUnk_84c[1].mX = (a << 16) - 0x6000;
-    mUnk_84c[1].mY = -0x9000;
-    mUnk_84c[2].mX = a << 15;
-    mUnk_84c[2].mY = ((-b) << 16) + 0x9000;
+void DamagingEdgeMover::SetEdgeColliderOffsets(s32 widthCount, s32 heightCount) {
+    mEdgeColliderOffsets[0].mX = 0x5000;
+    mEdgeColliderOffsets[0].mY = -0x9000;
+    mEdgeColliderOffsets[1].mX = (widthCount << 16) - 0x6000;
+    mEdgeColliderOffsets[1].mY = -0x9000;
+    mEdgeColliderOffsets[2].mX = widthCount << 15;
+    mEdgeColliderOffsets[2].mY = ((-heightCount) << 16) + 0x9000;
 }
 
-void UnkStruct_021330a4::func_ov020_021311e0(s32 a, s32 b) {
-    func_ov020_0213127c(a, b);
-    mUnk_538[0].SetupCollider(this, &data_ov020_02132ec8, 0);
-    mUnk_538[1].SetupCollider(this, &data_ov020_02132ec8, 0);
-    ColliderParams v1 = data_ov020_02132ee4;
-    v1.mHalfWidth = a << 15;
-    mUnk_538[2].SetupCollider(this, &v1, 0);
+void DamagingEdgeMover::SetupEdgeColliders(s32 widthCount, s32 heightCount) {
+    SetEdgeColliderOffsets(widthCount, heightCount);
+    mEdgeColliders[0].SetupCollider(this, &gDamagingEdgeCornerColliderParams, 0);
+    mEdgeColliders[1].SetupCollider(this, &gDamagingEdgeCornerColliderParams, 0);
+    ColliderParams spanParams = gDamagingEdgeSpanColliderParams;
+    spanParams.mHalfWidth = widthCount << 15;
+    mEdgeColliders[2].SetupCollider(this, &spanParams, 0);
 }
 
-void UnkStruct_021330a4::func_ov020_02131178(s32 a) {
-    if (a == 1 || a == 3) {
-        mUnk_538[0].AddToColliderList();
-        mUnk_538[1].AddToColliderList();
+void DamagingEdgeMover::AddEdgeColliders(s32 edgeKind) {
+    if (edgeKind == 1 || edgeKind == 3) {
+        mEdgeColliders[0].AddToColliderList();
+        mEdgeColliders[1].AddToColliderList();
     }
-    if (a == 2 || a == 3) {
-        mUnk_538[2].AddToColliderList();
-    }
-}
-
-void UnkStruct_021330a4::func_ov020_02131168(s32 a) {
-    mUnk_894 = (a << 16) - 0x1000;
-}
-
-void UnkStruct_021330a4::func_ov020_021310dc(s32 a) {
-    func_ov020_02131168(a);
-    mUnk_748[0].SetupFromArgs(this, 0x1000, 0, 0, 0, -0x8000, 0, 0, 0);
-    mUnk_748[1].SetupFromArgs(this, mUnk_894, 0, 0, 0x8000, 0, 0, 0, 0);
-}
-
-void UnkStruct_021330a4::func_ov020_02131084(s32 a) {
-    if (a == 5 || a == 6) {
-        mUnk_748[0].AddToList();
-    }
-    if (a == 4 || a == 6) {
-        mUnk_748[1].AddToList();
+    if (edgeKind == 2 || edgeKind == 3) {
+        mEdgeColliders[2].AddToColliderList();
     }
 }
 
-void UnkStruct_021330a4::func_ov020_02131044() {
-    PlaneVector w;
-    if (mUnk_8b8 != 0) {
-        w.mX = mUnk_8a0;
-        w.mY = 0;
+void DamagingEdgeMover::SetRightLineX(s32 widthCount) {
+    mRightLineX = (widthCount << 16) - 0x1000;
+}
+
+void DamagingEdgeMover::SetupSideLines(s32 widthCount) {
+    SetRightLineX(widthCount);
+    mSideLines[0].SetupFromArgs(this, 0x1000, 0, 0, 0, -0x8000, 0, 0, NULL);
+    mSideLines[1].SetupFromArgs(this, mRightLineX, 0, 0, 0x8000, 0, 0, 0, NULL);
+}
+
+void DamagingEdgeMover::AddSideLines(s32 edgeKind) {
+    if (edgeKind == 5 || edgeKind == 6) {
+        mSideLines[0].AddToList();
+    }
+    if (edgeKind == 4 || edgeKind == 6) {
+        mSideLines[1].AddToList();
+    }
+}
+
+void DamagingEdgeMover::UpdateSideLineOffsets() {
+    PlaneVector axisVector;
+    if (mIsHorizontal != 0) {
+        axisVector.mX = mAxisOffset;
+        axisVector.mY = 0;
     } else {
-        w.mX = 0;
-        w.mY = mUnk_8a0;
+        axisVector.mX = 0;
+        axisVector.mY = mAxisOffset;
     }
-    mUnk_748[0].mUnk_58 = PlaneVector(w.mX + 0x1000, w.mY);
-    mUnk_748[1].mUnk_58 = PlaneVector(w.mX + mUnk_894, w.mY);
+    mSideLines[0].mUnk_58 = PlaneVector(axisVector.mX + 0x1000, axisVector.mY);
+    mSideLines[1].mUnk_58 = PlaneVector(axisVector.mX + mRightLineX, axisVector.mY);
 }
 
-void UnkStruct_021330a4::func_ov020_02131000() {
-    UnkStruct_020030e8 *p = mUnk_748;
-    UnkStruct_020030e8 *q = mUnk_748 + 2;
+void DamagingEdgeMover::UpdateSideLinePoints() {
+    UnkStruct_020030e8 *p = mSideLines;
+    UnkStruct_020030e8 *q = mSideLines + 2;
     do {
         p->RefreshPointsFromOwner();
         p++;
     } while (p < q);
 }
 
-void UnkStruct_021330a4::func_ov020_02130fc4() {
-    UnkStruct_020030e8 *p = mUnk_748;
-    UnkStruct_020030e8 *q = mUnk_748 + 2;
+void DamagingEdgeMover::RemoveSideLines() {
+    UnkStruct_020030e8 *p = mSideLines;
+    UnkStruct_020030e8 *q = mSideLines + 2;
     do {
         p->RemoveFromList();
         p++;
     } while (p < q);
 }
 
-void UnkStruct_021330a4::func_ov020_02130f1c() {
-    PlaneVector v1;
-    if (mUnk_8b8 != 0) {
-        v1.mX = mUnk_8a0;
-        v1.mY = 0;
+void DamagingEdgeMover::UpdateEdgeColliderOffsets() {
+    PlaneVector axisVector;
+    if (mIsHorizontal != 0) {
+        axisVector.mX = mAxisOffset;
+        axisVector.mY = 0;
     } else {
-        func_ov000_020a8de8_inline(v1, 0, mUnk_8a0);
+        func_ov000_020a8de8_inline(axisVector, 0, mAxisOffset);
     }
-    for (s32 i = 0; i < 3; i++) {
-        PlaneVector v2;
-        v2 = ComputeSum(v1, &mUnk_84c[i].mX);
-        s32 x = v2.mX;
-        s32 y = v2.mY;
-        mUnk_538[i].mUnk_14.mOffsetX = x;
-        mUnk_538[i].mUnk_14.mOffsetY = y;
+    for (s32 colliderIndex = 0; colliderIndex < 3; colliderIndex++) {
+        PlaneVector sum;
+        sum = ComputeSum(axisVector, &mEdgeColliderOffsets[colliderIndex].mX);
+        s32 horizontal = sum.mX;
+        s32 vertical = sum.mY;
+        mEdgeColliders[colliderIndex].mUnk_14.mOffsetX = horizontal;
+        mEdgeColliders[colliderIndex].mUnk_14.mOffsetY = vertical;
     }
 }
 
-void UnkStruct_021330a4::func_ov020_02130ee0() {
-    Collider *p = mUnk_538;
-    Collider *q = mUnk_538 + 3;
+void DamagingEdgeMover::RemoveEdgeColliders() {
+    Collider *p = mEdgeColliders;
+    Collider *q = mEdgeColliders + 3;
     do {
         (p)->RemoveFromColliderList();
         p++;
     } while (p < q);
 }
 
-void UnkStruct_021330a4::func_ov020_02130e74(s32 a, s32 b, s32 c) {
-    mUnk_870[0].mX = 0x1000;
-    mUnk_870[0].mY = 0;
-    mUnk_870[1].mX = (b << 16) - 0x2000;
-    mUnk_870[1].mY = ((-c) << 16) + 0x1000;
-    if (a == 1 || a == 3) {
-        mUnk_870[0].mY = mUnk_870[0].mY - 0x1000;
+void DamagingEdgeMover::SetupBodyCorners(s32 edgeKind, s32 widthCount, s32 heightCount) {
+    mBodyCorners[0].mX = 0x1000;
+    mBodyCorners[0].mY = 0;
+    mBodyCorners[1].mX = (widthCount << 16) - 0x2000;
+    mBodyCorners[1].mY = ((-heightCount) << 16) + 0x1000;
+    if (edgeKind == 1 || edgeKind == 3) {
+        mBodyCorners[0].mY = mBodyCorners[0].mY - 0x1000;
     }
-    if (a == 2 || a == 3) {
-        mUnk_870[1].mY = mUnk_870[1].mY + 0x10000;
-    }
-}
-
-void func_ov020_02130d6c(UnkStruct_021330a4 *e, SlotPlayer *a) {
-    if (data_ov000_020ca8c0 & 3) {
-        return;
-    }
-    if (func_ov020_02130a54_inline(a->mGroup, 2)) {
-        (a)->mPushedSideBits |= 4;
-        return;
-    }
-    if (!func_ov020_02130a54_inline(a->mGroup, 1)) {
-        return;
-    }
-    if (e->mUnk_8b6 == 1 || e->mUnk_8b6 == 3) {
-        if (!func_ov020_02130a54_inline_b(a) && GetBlueShellSlideKind(a) != 1) {
-            ((ReactiveObject *) a)->func_v25(e, 0, 0x4000, 0);
-        }
-    }
-    if (e->mUnk_8b8 != 0) {
-        return;
-    }
-    if (e->mUnk_89c > 0) {
-        a->mMoverPushedSideBits |= 1;
+    if (edgeKind == 2 || edgeKind == 3) {
+        mBodyCorners[1].mY = mBodyCorners[1].mY + 0x10000;
     }
 }
 
-void func_ov020_02130c64(UnkStruct_021330a4 *e, SlotPlayer *a) {
+void ResolveEdgeTopContact(DamagingEdgeMover *edgeMover, SlotPlayer *toucher) {
     if (data_ov000_020ca8c0 & 3) {
         return;
     }
-    if (func_ov020_02130a54_inline(a->mGroup, 2)) {
-        (a)->mPushedSideBits |= 8;
+    if (func_ov020_02130a54_inline(toucher->mGroup, 2)) {
+        (toucher)->mPushedSideBits |= 4;
         return;
     }
-    if (!func_ov020_02130a54_inline(a->mGroup, 1)) {
+    if (!func_ov020_02130a54_inline(toucher->mGroup, 1)) {
         return;
     }
-    if (e->mUnk_8b6 == 2 || e->mUnk_8b6 == 3) {
-        if (!func_ov020_02130a54_inline_b(a) && GetBlueShellSlideKind(a) != 1) {
-            ((ReactiveObject *) a)->func_v25(e, 0, 0x4000, 0);
+    if (edgeMover->mEdgeKind == 1 || edgeMover->mEdgeKind == 3) {
+        if (!func_ov020_02130a54_inline_b(toucher) && GetBlueShellSlideKind(toucher) != 1) {
+            toucher->TryTakeDamage(edgeMover, 0, 0x4000, 0);
         }
     }
-    if (e->mUnk_8b8 != 0) {
+    if (edgeMover->mIsHorizontal != 0) {
         return;
     }
-    if (e->mUnk_89c < 0) {
-        a->mMoverPushedSideBits |= 2;
+    if (edgeMover->mAxisSpeed > 0) {
+        toucher->mMoverPushedSideBits |= 1;
     }
 }
 
-void func_ov020_02130a54(UnkStruct_021330a4 *e, SlotPlayer *a) {
+void ResolveEdgeUndersideContact(DamagingEdgeMover *edgeMover, SlotPlayer *toucher) {
     if (data_ov000_020ca8c0 & 3) {
         return;
     }
-    if (func_ov020_02130a54_inline(a->mGroup, 2)) {
-        s32 b = e->mUnk_870[0].mX;
-        b += e->mUnk_870[1].mX;
-        b = e->mPos.x + (b >> 1);
-        s32 v3 = a->mPos.x;
-        if (e->mUnk_8b8 != 0) {
-            b += e->mUnk_8a0;
+    if (func_ov020_02130a54_inline(toucher->mGroup, 2)) {
+        (toucher)->mPushedSideBits |= 8;
+        return;
+    }
+    if (!func_ov020_02130a54_inline(toucher->mGroup, 1)) {
+        return;
+    }
+    if (edgeMover->mEdgeKind == 2 || edgeMover->mEdgeKind == 3) {
+        if (!func_ov020_02130a54_inline_b(toucher) && GetBlueShellSlideKind(toucher) != 1) {
+            toucher->TryTakeDamage(edgeMover, 0, 0x4000, 0);
         }
-        if (v3 < b) {
-            (a)->mPushedSideBits |= 2;
+    }
+    if (edgeMover->mIsHorizontal != 0) {
+        return;
+    }
+    if (edgeMover->mAxisSpeed < 0) {
+        toucher->mMoverPushedSideBits |= 2;
+    }
+}
+
+void ResolveEdgeSideContact(DamagingEdgeMover *edgeMover, SlotPlayer *toucher) {
+    if (data_ov000_020ca8c0 & 3) {
+        return;
+    }
+    if (func_ov020_02130a54_inline(toucher->mGroup, 2)) {
+        s32 pushCenter = edgeMover->mBodyCorners[0].mX;
+        pushCenter += edgeMover->mBodyCorners[1].mX;
+        pushCenter = edgeMover->mPos.x + (pushCenter >> 1);
+        s32 pushedHorizontal = toucher->mPos.x;
+        if (edgeMover->mIsHorizontal != 0) {
+            pushCenter += edgeMover->mAxisOffset;
+        }
+        if (pushedHorizontal < pushCenter) {
+            (toucher)->mPushedSideBits |= 2;
         } else {
-            (a)->mPushedSideBits |= 1;
+            (toucher)->mPushedSideBits |= 1;
         }
         return;
     }
-    if (!func_ov020_02130a54_inline(a->mGroup, 1)) {
+    if (!func_ov020_02130a54_inline(toucher->mGroup, 1)) {
         return;
     }
-    s32 v2 = e->mUnk_870[0].mX;
-    v2 += e->mUnk_870[1].mX;
-    s32 c = e->mPos.x;
-    c += v2 >> 1;
-    s32 d = a->mPos.x;
-    if (e->mUnk_8b8 != 0) {
-        c += e->mUnk_8a0;
+    s32 cornerSum = edgeMover->mBodyCorners[0].mX;
+    cornerSum += edgeMover->mBodyCorners[1].mX;
+    s32 bodyCenter = edgeMover->mPos.x;
+    bodyCenter += cornerSum >> 1;
+    s32 toucherHorizontal = toucher->mPos.x;
+    if (edgeMover->mIsHorizontal != 0) {
+        bodyCenter += edgeMover->mAxisOffset;
     }
-    if (d < c) {
-        if (e->mUnk_8b6 == 5 || e->mUnk_8b6 == 6) {
-            if (!func_ov020_02130a54_inline_b(a) && GetBlueShellSlideKind(a) != 1) {
-                ((ReactiveObject *) a)->func_v25(e, 0, 0x4000, 0);
+    if (toucherHorizontal < bodyCenter) {
+        if (edgeMover->mEdgeKind == 5 || edgeMover->mEdgeKind == 6) {
+            if (!func_ov020_02130a54_inline_b(toucher) && GetBlueShellSlideKind(toucher) != 1) {
+                toucher->TryTakeDamage(edgeMover, 0, 0x4000, 0);
             }
         }
     } else {
-        if (e->mUnk_8b6 == 4 || e->mUnk_8b6 == 6) {
-            if (!func_ov020_02130a54_inline_b(a) && GetBlueShellSlideKind(a) != 1) {
-                ((ReactiveObject *) a)->func_v25(e, 0, 0x4000, 0);
+        if (edgeMover->mEdgeKind == 4 || edgeMover->mEdgeKind == 6) {
+            if (!func_ov020_02130a54_inline_b(toucher) && GetBlueShellSlideKind(toucher) != 1) {
+                toucher->TryTakeDamage(edgeMover, 0, 0x4000, 0);
             }
         }
     }
-    if (e->mUnk_8b8 == 0) {
+    if (edgeMover->mIsHorizontal == 0) {
         return;
     }
-    if (d < c) {
-        if (e->mUnk_89c < 0) {
-            a->mMoverPushedSideBits |= 4;
+    if (toucherHorizontal < bodyCenter) {
+        if (edgeMover->mAxisSpeed < 0) {
+            toucher->mMoverPushedSideBits |= 4;
         }
     } else {
-        if (e->mUnk_89c > 0) {
-            a->mMoverPushedSideBits |= 8;
+        if (edgeMover->mAxisSpeed > 0) {
+            toucher->mMoverPushedSideBits |= 8;
         }
     }
 }
 
-BOOL UnkStruct_021330a4::func_ov020_02130a38(s32 a) {
+BOOL DamagingEdgeMover::AdvanceStill(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
     }
     return TRUE;
 }
 
-BOOL UnkStruct_021330a4::func_ov020_02130974(s32 a) {
+BOOL DamagingEdgeMover::AdvanceSpeedUp(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
-        mUnk_898 = mUnk_890->mUnk_06;
+        mCurrentSpeedPerFrame = mCurrentLeg->mSpeedPerFrame;
     } else if (mCurrentFuncStep != -1) {
-        mUnk_89c = mUnk_89c + mUnk_898;
-        mUnk_8a0 = mUnk_8a0 + mUnk_89c;
-        mUnk_8b2--;
-        if (mUnk_8b2 == 0) {
-            u16 b = mUnk_8b0;
-            if (b != 0) {
-                mUnk_8b2 = b;
-                SetCurrentFunc(&UnkStruct_021330a4::func_ov020_021308e0, 0);
+        mAxisSpeed = mAxisSpeed + mCurrentSpeedPerFrame;
+        mAxisOffset = mAxisOffset + mAxisSpeed;
+        mCurrentFuncTimer--;
+        if (mCurrentFuncTimer == 0) {
+            u16 cruiseFrameCount = mCruiseFrameCount;
+            if (cruiseFrameCount != 0) {
+                mCurrentFuncTimer = cruiseFrameCount;
+                SetCurrentFunc(&DamagingEdgeMover::AdvanceCruise, 0);
             } else {
-                mUnk_8b2 = mUnk_8b5;
-                SetCurrentFunc(&UnkStruct_021330a4::func_ov020_0213083c, 0);
+                mCurrentFuncTimer = mRampFrameCount;
+                SetCurrentFunc(&DamagingEdgeMover::AdvanceSlowDown, 0);
             }
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_021330a4::func_ov020_021308e0(s32 a) {
+BOOL DamagingEdgeMover::AdvanceCruise(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
-        mUnk_89c = mUnk_890->mUnk_04;
-        mUnk_898 = 0;
+        mAxisSpeed = mCurrentLeg->mCruiseSpeed;
+        mCurrentSpeedPerFrame = 0;
     } else if (mCurrentFuncStep != -1) {
-        mUnk_8a0 = mUnk_8a0 + mUnk_89c;
-        mUnk_8b2--;
-        if (mUnk_8b2 == 0) {
-            mUnk_8b2 = mUnk_8b5;
-            SetCurrentFunc(&UnkStruct_021330a4::func_ov020_0213083c, 0);
+        mAxisOffset = mAxisOffset + mAxisSpeed;
+        mCurrentFuncTimer--;
+        if (mCurrentFuncTimer == 0) {
+            mCurrentFuncTimer = mRampFrameCount;
+            SetCurrentFunc(&DamagingEdgeMover::AdvanceSlowDown, 0);
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_021330a4::func_ov020_0213083c(s32 a) {
+BOOL DamagingEdgeMover::AdvanceSlowDown(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
-        mUnk_898 = -mUnk_890->mUnk_06;
+        mCurrentSpeedPerFrame = -mCurrentLeg->mSpeedPerFrame;
     } else if (mCurrentFuncStep != -1) {
-        mUnk_89c = mUnk_89c + mUnk_898;
-        mUnk_8a0 = mUnk_8a0 + mUnk_89c;
-        mUnk_8b2--;
-        if (mUnk_8b2 == 0) {
-            mUnk_8b2 = mUnk_890->mUnk_08;
-            SetCurrentFunc(&UnkStruct_021330a4::func_ov020_0213078c, 0);
+        mAxisSpeed = mAxisSpeed + mCurrentSpeedPerFrame;
+        mAxisOffset = mAxisOffset + mAxisSpeed;
+        mCurrentFuncTimer--;
+        if (mCurrentFuncTimer == 0) {
+            mCurrentFuncTimer = mCurrentLeg->mPauseFrameCount;
+            SetCurrentFunc(&DamagingEdgeMover::AdvancePause, 0);
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_021330a4::func_ov020_0213078c(s32 a) {
+BOOL DamagingEdgeMover::AdvancePause(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
-        mUnk_89c = 0;
-        mUnk_8a0 = mUnk_890->mUnk_00;
+        mAxisSpeed = 0;
+        mAxisOffset = mCurrentLeg->mEndOffset;
     } else if (mCurrentFuncStep == -1) {
-        s32 a = (mUnk_8b7 + 1) & 1;
-        mUnk_8b7 = a;
-        mUnk_890 = &mUnk_834[a];
+        s32 a = (mLegIndex + 1) & 1;
+        mLegIndex = a;
+        mCurrentLeg = &mTravelLegs[a];
     } else {
-        mUnk_8b2--;
-        if (mUnk_8b2 == 0) {
-            mUnk_8b2 = mUnk_8b5;
-            SetCurrentFunc(&UnkStruct_021330a4::func_ov020_02130974, 0);
+        mCurrentFuncTimer--;
+        if (mCurrentFuncTimer == 0) {
+            mCurrentFuncTimer = mRampFrameCount;
+            SetCurrentFunc(&DamagingEdgeMover::AdvanceSpeedUp, 0);
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_021330a4::func_ov020_02130428() {
-    s32 segmentB;
-    s32 x;
-    s32 segmentC;
-    Unk021330a4A *entryA;
-    Unk021330a4A *entryB;
-    s32 slopeB;
-    s32 start;
-    s32 startB;
-    s32 sum;
-    s32 sumB;
-    s32 slopeA;
-    s32 seed;
-    s32 endB;
-    u32 offset;
-    s32 deltaA;
-    s32 posA;
+BOOL DamagingEdgeMover::EnterFuncByCyclePosition() {
+    s32 cruiseFrameCount;
+    s32 phaseEnd;
+    s32 rampFrameCount;
+    TravelLeg *firstLeg;
+    TravelLeg *secondLeg;
+    s32 secondSpeedPerFrame;
+    s32 phaseStart;
+    s32 secondPhaseStart;
+    s32 firstLegTravel;
+    s32 secondLegTravel;
+    s32 firstSpeedPerFrame;
+    s32 frameCounter;
+    s32 secondSlowDownEnd;
+    u32 cyclePosition;
+    s32 firstRampSpeed;
+    s32 phaseElapsed;
     s32 area;
-    s32 rate;
+    s32 legCruiseSpeed;
     s32 total;
     u32 span;
-    s32 posB;
-    s32 deltaB;
+    s32 rampElapsed;
+    s32 secondRampSpeed;
     s32 posC;
-    segmentB = mUnk_8b0;
-    segmentC = mUnk_8b5;
-    span = segmentB * 2 + segmentC * 4;
-    span += mUnk_834[0].mUnk_08;
-    span += mUnk_834[1].mUnk_08;
-    seed = data_02088bd8;
+    cruiseFrameCount = mCruiseFrameCount;
+    rampFrameCount = mRampFrameCount;
+    span = cruiseFrameCount * 2 + rampFrameCount * 4;
+    span += mTravelLegs[0].mPauseFrameCount;
+    span += mTravelLegs[1].mPauseFrameCount;
+    frameCounter = data_02088bd8;
     if (span == 0) {
-        offset = 0;
+        cyclePosition = 0;
     } else {
-        offset = FX_ModS32(seed & 0x7fffffff, span);
+        cyclePosition = FX_ModS32(frameCounter & 0x7fffffff, span);
     }
-    entryA = mUnk_890;
-    x = segmentC;
-    sum = 0;
-    slopeA = entryA->mUnk_06;
-    if (offset < segmentC) {
-        mUnk_8b2 = segmentC - offset;
-        deltaA = slopeA * offset;
-        mUnk_89c = deltaA;
-        mUnk_8a0 += (s32) (offset * deltaA) >> 1;
-        return SetCurrentFunc(&UnkStruct_021330a4::func_ov020_02130974, 0);
+    firstLeg = mCurrentLeg;
+    phaseEnd = rampFrameCount;
+    firstLegTravel = 0;
+    firstSpeedPerFrame = firstLeg->mSpeedPerFrame;
+    if (cyclePosition < rampFrameCount) {
+        mCurrentFuncTimer = rampFrameCount - cyclePosition;
+        firstRampSpeed = firstSpeedPerFrame * cyclePosition;
+        mAxisSpeed = firstRampSpeed;
+        mAxisOffset += (s32) (cyclePosition * firstRampSpeed) >> 1;
+        return SetCurrentFunc(&DamagingEdgeMover::AdvanceSpeedUp, 0);
     }
-    sum += (segmentC * (slopeA * segmentC)) >> 1;
-    start = segmentC;
-    if (segmentB != 0) {
-        x = segmentC + segmentB;
-        if (offset < x) {
-            posA = offset - segmentC;
-            mUnk_8b2 = segmentB - posA;
-            area = mUnk_890->mUnk_04 * posA;
-            area += sum;
-            mUnk_8a0 += area;
-            return SetCurrentFunc(&UnkStruct_021330a4::func_ov020_021308e0, 0);
+    firstLegTravel += (rampFrameCount * (firstSpeedPerFrame * rampFrameCount)) >> 1;
+    phaseStart = rampFrameCount;
+    if (cruiseFrameCount != 0) {
+        phaseEnd = rampFrameCount + cruiseFrameCount;
+        if (cyclePosition < phaseEnd) {
+            phaseElapsed = cyclePosition - rampFrameCount;
+            mCurrentFuncTimer = cruiseFrameCount - phaseElapsed;
+            area = mCurrentLeg->mCruiseSpeed * phaseElapsed;
+            area += firstLegTravel;
+            mAxisOffset += area;
+            return SetCurrentFunc(&DamagingEdgeMover::AdvanceCruise, 0);
         }
-        start = x;
-        sum += entryA->mUnk_04 * segmentB;
+        phaseStart = phaseEnd;
+        firstLegTravel += firstLeg->mCruiseSpeed * cruiseFrameCount;
     }
-    x += segmentC;
-    if (offset < x) {
-        posA = offset - start;
-        mUnk_8b2 = segmentC - posA;
-        rate = mUnk_890->mUnk_04;
-        area = slopeA * posA;
-        mUnk_89c = rate - area;
-        total = rate * posA - ((posA * area) >> 1);
-        total += sum;
-        mUnk_8a0 += total;
-        return SetCurrentFunc(&UnkStruct_021330a4::func_ov020_0213083c, 0);
+    phaseEnd += rampFrameCount;
+    if (cyclePosition < phaseEnd) {
+        phaseElapsed = cyclePosition - phaseStart;
+        mCurrentFuncTimer = rampFrameCount - phaseElapsed;
+        legCruiseSpeed = mCurrentLeg->mCruiseSpeed;
+        area = firstSpeedPerFrame * phaseElapsed;
+        mAxisSpeed = legCruiseSpeed - area;
+        total = legCruiseSpeed * phaseElapsed - ((phaseElapsed * area) >> 1);
+        total += firstLegTravel;
+        mAxisOffset += total;
+        return SetCurrentFunc(&DamagingEdgeMover::AdvanceSlowDown, 0);
     }
-    span = entryA->mUnk_08;
-    start = x;
-    x += span;
-    if (offset < x) {
-        mUnk_8b2 = span - (offset - start);
-        return SetCurrentFunc(&UnkStruct_021330a4::func_ov020_0213078c, 0);
+    span = firstLeg->mPauseFrameCount;
+    phaseStart = phaseEnd;
+    phaseEnd += span;
+    if (cyclePosition < phaseEnd) {
+        mCurrentFuncTimer = span - (cyclePosition - phaseStart);
+        return SetCurrentFunc(&DamagingEdgeMover::AdvancePause, 0);
     }
-    start = x;
-    x += segmentC;
-    mUnk_8a0 = entryA->mUnk_00;
-    mUnk_8b7 = 1;
-    mUnk_890 = &mUnk_834[mUnk_8b7];
-    entryB = mUnk_890;
-    slopeB = entryB->mUnk_06;
-    sumB = 0;
-    if (offset < x) {
-        posB = offset - start;
-        mUnk_8b2 = segmentC - posB;
-        deltaB = slopeB * posB;
-        mUnk_89c = deltaB;
-        mUnk_8a0 += (posB * deltaB) >> 1;
-        return SetCurrentFunc(&UnkStruct_021330a4::func_ov020_02130974, 0);
+    phaseStart = phaseEnd;
+    phaseEnd += rampFrameCount;
+    mAxisOffset = firstLeg->mEndOffset;
+    mLegIndex = 1;
+    mCurrentLeg = &mTravelLegs[mLegIndex];
+    secondLeg = mCurrentLeg;
+    secondSpeedPerFrame = secondLeg->mSpeedPerFrame;
+    secondLegTravel = 0;
+    if (cyclePosition < phaseEnd) {
+        rampElapsed = cyclePosition - phaseStart;
+        mCurrentFuncTimer = rampFrameCount - rampElapsed;
+        secondRampSpeed = secondSpeedPerFrame * rampElapsed;
+        mAxisSpeed = secondRampSpeed;
+        mAxisOffset += (rampElapsed * secondRampSpeed) >> 1;
+        return SetCurrentFunc(&DamagingEdgeMover::AdvanceSpeedUp, 0);
     }
-    sumB += (segmentC * (slopeB * segmentC)) >> 1;
-    startB = x;
-    if (segmentB != 0) {
-        x += segmentB;
-        if (offset < x) {
-            posC = offset - startB;
-            mUnk_8b2 = segmentB - posC;
-            area = mUnk_890->mUnk_04 * posC;
-            area += sumB;
-            mUnk_8a0 += area;
-            return SetCurrentFunc(&UnkStruct_021330a4::func_ov020_021308e0, 0);
+    secondLegTravel += (rampFrameCount * (secondSpeedPerFrame * rampFrameCount)) >> 1;
+    secondPhaseStart = phaseEnd;
+    if (cruiseFrameCount != 0) {
+        phaseEnd += cruiseFrameCount;
+        if (cyclePosition < phaseEnd) {
+            posC = cyclePosition - secondPhaseStart;
+            mCurrentFuncTimer = cruiseFrameCount - posC;
+            area = mCurrentLeg->mCruiseSpeed * posC;
+            area += secondLegTravel;
+            mAxisOffset += area;
+            return SetCurrentFunc(&DamagingEdgeMover::AdvanceCruise, 0);
         }
-        startB = x;
-        sumB = entryB->mUnk_04 * segmentB + sumB;
+        secondPhaseStart = phaseEnd;
+        secondLegTravel = secondLeg->mCruiseSpeed * cruiseFrameCount + secondLegTravel;
     }
-    endB = x + segmentC;
-    if (offset < endB) {
-        posC = offset - startB;
-        mUnk_8b2 = segmentC - posC;
-        rate = mUnk_890->mUnk_04;
-        area = slopeB * posC;
-        mUnk_89c = rate - area;
-        total = rate * posC - ((posC * area) >> 1);
-        total += sumB;
-        mUnk_8a0 += total;
-        return SetCurrentFunc(&UnkStruct_021330a4::func_ov020_0213083c, 0);
+    secondSlowDownEnd = phaseEnd + rampFrameCount;
+    if (cyclePosition < secondSlowDownEnd) {
+        posC = cyclePosition - secondPhaseStart;
+        mCurrentFuncTimer = rampFrameCount - posC;
+        legCruiseSpeed = mCurrentLeg->mCruiseSpeed;
+        area = secondSpeedPerFrame * posC;
+        mAxisSpeed = legCruiseSpeed - area;
+        total = legCruiseSpeed * posC - ((posC * area) >> 1);
+        total += secondLegTravel;
+        mAxisOffset += total;
+        return SetCurrentFunc(&DamagingEdgeMover::AdvanceSlowDown, 0);
     }
-    posC = entryB->mUnk_08 - (offset - endB);
+    posC = secondLeg->mPauseFrameCount - (cyclePosition - secondSlowDownEnd);
     if (posC == 0) {
         posC = 1;
     }
-    mUnk_8b2 = posC;
-    return SetCurrentFunc(&UnkStruct_021330a4::func_ov020_0213078c, 0);
+    mCurrentFuncTimer = posC;
+    return SetCurrentFunc(&DamagingEdgeMover::AdvancePause, 0);
 }
 
-const ColliderParams data_ov020_02132ee4 = {0, 0, 0, 0x8000, 4, 0, 0x81, 0, 0, func_ov020_021312c8};
-ProcessKindRecord data_ov020_02133090 = {{func_ov020_021314a0, 0xa8, 0xcf}, func_ov020_02131488};
+const ColliderParams gDamagingEdgeSpanColliderParams = {0, 0, 0, 0x8000, 4, 0, 0x81, 0, 0, ResolveEdgeColliderContact};
+ProcessKindRecord gDamagingEdgeMoverRecord = {{CreateDamagingEdgeMover, 0xa8, 0xcf}, LoadDamagingEdgeMoverFiles};
 
-s32 UnkStruct_021330a4::TryInitOnCreate() {
+s32 DamagingEdgeMover::TryInitOnCreate() {
     if (!func_v13(0x40, data_0208b720)) {
         return FALSE;
     }
     mPendingReactions = 1;
     mPos.z = 0;
-    mUnk_898 = 0;
-    mUnk_89c = 0;
-    mUnk_8a0 = 0;
-    u32 b = (mUnk_08 & 0x10000000) >> 28;
-    u32 c = (mUnk_08 & 0x7000000) >> 24;
-    u32 a = mUnk_08;
-    mUnk_8b8 = b;
-    mUnk_8b6 = c;
-    u32 d = (a & 0xf) + 1;
-    u32 e;
-    switch (c) {
+    mCurrentSpeedPerFrame = 0;
+    mAxisSpeed = 0;
+    mAxisOffset = 0;
+    u32 isHorizontal = (mUnk_08 & 0x10000000) >> 28;
+    u32 edgeKind = (mUnk_08 & 0x7000000) >> 24;
+    u32 parameter = mUnk_08;
+    mIsHorizontal = isHorizontal;
+    mEdgeKind = edgeKind;
+    u32 widthCount = (parameter & 0xf) + 1;
+    u32 minWidthCount;
+    switch (edgeKind) {
         case 4:
         case 5:
-            e = 3;
+            minWidthCount = 3;
             break;
         case 6:
-            e = 4;
+            minWidthCount = 4;
             break;
         default:
-            e = 2;
+            minWidthCount = 2;
             break;
     }
-    if (d < e) {
-        d = e;
+    if (widthCount < minWidthCount) {
+        widthCount = minWidthCount;
     }
-    s32 h = d << 16;
-    mUnk_8a4 = h;
-    u32 f = ((a & 0xf0) >> 4) + 1;
-    u32 g;
-    switch (c) {
+    s32 width = widthCount << 16;
+    mUnk_8a4 = width;
+    u32 heightCount = ((parameter & 0xf0) >> 4) + 1;
+    u32 minHeightCount;
+    switch (edgeKind) {
         case 1:
         case 2:
-            g = 2;
+            minHeightCount = 2;
             break;
         case 3:
-            g = 3;
+            minHeightCount = 3;
             break;
         default:
-            g = 1;
+            minHeightCount = 1;
             break;
     }
-    if (f < g) {
-        f = g;
+    if (heightCount < minHeightCount) {
+        heightCount = minHeightCount;
     }
-    s32 i = -f;
-    s32 j = i << 16;
-    func_ov020_021311e0(d, f);
-    func_ov020_02130f1c();
-    func_ov020_02131178(c);
-    func_ov020_021310dc(d);
-    func_ov020_02131044();
-    func_ov020_02131084(c);
-    func_ov020_02130e74(c, d, f);
-    s32 k = f - 1;
-    s32 l = d - 2;
-    switch (c) {
+    s32 negHeightCount = -heightCount;
+    s32 negHeight = negHeightCount << 16;
+    SetupEdgeColliders(widthCount, heightCount);
+    UpdateEdgeColliderOffsets();
+    AddEdgeColliders(edgeKind);
+    SetupSideLines(widthCount);
+    UpdateSideLineOffsets();
+    AddSideLines(edgeKind);
+    SetupBodyCorners(edgeKind, widthCount, heightCount);
+    s32 centerHeightCount = heightCount - 1;
+    s32 centerWidthCount = widthCount - 2;
+    switch (edgeKind) {
         case 1:
         case 2:
-            k -= 1;
+            centerHeightCount -= 1;
             break;
         case 3:
-            k -= 2;
+            centerHeightCount -= 2;
             break;
         case 4:
         case 5:
-            l -= 1;
+            centerWidthCount -= 1;
             break;
         case 6:
-            l -= 2;
+            centerWidthCount -= 2;
             break;
     }
-    mUnk_3f4[0].SetupNinePartQuadSize(l, k, data_ov020_02132ea8[c & 7]);
-    mUnk_828.mX = d << 15;
-    mUnk_828.mY = i << 15;
-    switch (c) {
+    mNinePartTextureParts[0].SetupNinePartQuadSize(centerWidthCount, centerHeightCount,
+                                                   gDamagingEdgeQuadBits[edgeKind & 7]);
+    mDrawOffset.mX = widthCount << 15;
+    mDrawOffset.mY = negHeightCount << 15;
+    switch (edgeKind) {
         case 1:
-            mUnk_828.mY -= 0x8000;
+            mDrawOffset.mY -= 0x8000;
             break;
         case 2:
-            mUnk_828.mY += 0x8000;
+            mDrawOffset.mY += 0x8000;
             break;
         case 4:
-            mUnk_828.mX -= 0x8000;
+            mDrawOffset.mX -= 0x8000;
             break;
         case 5:
-            mUnk_828.mX += 0x8000;
+            mDrawOffset.mX += 0x8000;
             break;
     }
-    s32 m = (a & 0x7000) >> 12;
-    s32 n = m << 16;
-    if (a & 0x8000) {
-        n = -n;
-        mUnk_8a8 = n;
-        mUnk_8ac = 0;
+    s32 travelCount = (parameter & 0x7000) >> 12;
+    s32 travel = travelCount << 16;
+    if (parameter & 0x8000) {
+        travel = -travel;
+        mLimitMin = travel;
+        mLimitMax = 0;
     } else {
-        mUnk_8a8 = 0;
-        mUnk_8ac = n;
+        mLimitMin = 0;
+        mLimitMax = travel;
     }
-    s32 z = 0;
-    mUnk_834[1].mUnk_00 = z;
-    z += n;
-    mUnk_834[0].mUnk_00 = z;
-    s32 o = (a & 0xf0000) >> 16;
-    s32 p = (a & 0xf00000) >> 20;
-    if (n < 0) {
-        mUnk_834[0].mUnk_08 = (p + 1) << 4;
-        mUnk_834[1].mUnk_08 = (o + 1) << 4;
+    s32 legEndOffset = 0;
+    mTravelLegs[1].mEndOffset = legEndOffset;
+    legEndOffset += travel;
+    mTravelLegs[0].mEndOffset = legEndOffset;
+    s32 pauseCodeLow = (parameter & 0xf0000) >> 16;
+    s32 pauseCodeHigh = (parameter & 0xf00000) >> 20;
+    if (travel < 0) {
+        mTravelLegs[0].mPauseFrameCount = (pauseCodeHigh + 1) << 4;
+        mTravelLegs[1].mPauseFrameCount = (pauseCodeLow + 1) << 4;
     } else {
-        mUnk_834[0].mUnk_08 = (o + 1) << 4;
-        mUnk_834[1].mUnk_08 = (p + 1) << 4;
+        mTravelLegs[0].mPauseFrameCount = (pauseCodeLow + 1) << 4;
+        mTravelLegs[1].mPauseFrameCount = (pauseCodeHigh + 1) << 4;
     }
-    const Unk02132eb0 *q = &data_ov020_02132eb0[(a & 0x300) >> 8];
-    func_ov010_02105640_inline(mTargetVelocity, 0, -q->mUnk_00, 0);
-    if (n < 0) {
-        mUnk_834[0].mUnk_04 = -q->mUnk_00;
-        mUnk_834[0].mUnk_06 = -q->mUnk_02;
-        mUnk_834[1].mUnk_04 = q->mUnk_00;
-        mUnk_834[1].mUnk_06 = q->mUnk_02;
+    const TravelSpeedRow *speedRow = &gDamagingEdgeSpeedRows[(parameter & 0x300) >> 8];
+    func_ov010_02105640_inline(mTargetVelocity, 0, -speedRow->mCruiseSpeed, 0);
+    if (travel < 0) {
+        mTravelLegs[0].mCruiseSpeed = -speedRow->mCruiseSpeed;
+        mTravelLegs[0].mSpeedPerFrame = -speedRow->mSpeedPerFrame;
+        mTravelLegs[1].mCruiseSpeed = speedRow->mCruiseSpeed;
+        mTravelLegs[1].mSpeedPerFrame = speedRow->mSpeedPerFrame;
     } else {
-        mUnk_834[0].mUnk_04 = q->mUnk_00;
-        mUnk_834[0].mUnk_06 = q->mUnk_02;
-        mUnk_834[1].mUnk_04 = -q->mUnk_00;
-        mUnk_834[1].mUnk_06 = -q->mUnk_02;
+        mTravelLegs[0].mCruiseSpeed = speedRow->mCruiseSpeed;
+        mTravelLegs[0].mSpeedPerFrame = speedRow->mSpeedPerFrame;
+        mTravelLegs[1].mCruiseSpeed = -speedRow->mCruiseSpeed;
+        mTravelLegs[1].mSpeedPerFrame = -speedRow->mSpeedPerFrame;
     }
-    s32 z2 = m - 1;
-    z2 *= q->mUnk_05;
-    mUnk_8b0 = z2;
-    mUnk_8b5 = q->mUnk_04;
-    mUnk_8b2 = 0;
-    mUnk_8b7 = 0;
-    mUnk_890 = &mUnk_834[mUnk_8b7];
+    s32 cruiseFrameCount = travelCount - 1;
+    cruiseFrameCount *= speedRow->mCruiseFramesPerTravelCount;
+    mCruiseFrameCount = cruiseFrameCount;
+    mRampFrameCount = speedRow->mRampFrameCount;
+    mCurrentFuncTimer = 0;
+    mLegIndex = 0;
+    mCurrentLeg = &mTravelLegs[mLegIndex];
     mCurrentFunc = 0;
-    if (m != 0) {
-        func_ov020_02130428();
+    if (travelCount != 0) {
+        EnterFuncByCyclePosition();
     } else {
-        SetCurrentFunc(&UnkStruct_021330a4::func_ov020_02130a38, 0);
+        SetCurrentFunc(&DamagingEdgeMover::AdvanceStill, 0);
     }
-    mUnk_528.mUnk_00 = h >> 1;
-    mUnk_528.mUnk_04 = j >> 1;
-    mUnk_528.mUnk_08 = h >> 1;
-    mUnk_528.mUnk_0c = -j >> 1;
-    if (mUnk_8b8 != 0) {
-        mViewBoundsSize.mX = (m << 5) + 0x100;
+    mViewBounds.mUnk_00 = width >> 1;
+    mViewBounds.mUnk_04 = negHeight >> 1;
+    mViewBounds.mUnk_08 = width >> 1;
+    mViewBounds.mUnk_0c = -negHeight >> 1;
+    if (mIsHorizontal != 0) {
+        mViewBoundsSize.mX = (travelCount << 5) + 0x100;
         mViewBoundsSize.mY = 0x100;
     } else {
         mViewBoundsSize.mX = 0x100;
-        mViewBoundsSize.mY = (m << 5) + 0x100;
+        mViewBoundsSize.mY = (travelCount << 5) + 0x100;
     }
-    if (b != 0) {
-        mUnk_4bc.InitWithBounds(this, mUnk_8a0 + mUnk_870[0].mX, mUnk_870[0].mY, mUnk_8a0 + mUnk_870[1].mX,
-                                mUnk_870[1].mY, func_ov020_02130d6c, (Unk020abcfcFn) func_ov020_02130c64,
-                                (Unk020abcfcFn) func_ov020_02130a54, 0, 0xff, 0);
+    if (isHorizontal != 0) {
+        mBounds.InitWithBounds(this, mAxisOffset + mBodyCorners[0].mX, mBodyCorners[0].mY,
+                               mAxisOffset + mBodyCorners[1].mX, mBodyCorners[1].mY, ResolveEdgeTopContact,
+                               (Unk020abcfcFn) ResolveEdgeUndersideContact, (Unk020abcfcFn) ResolveEdgeSideContact, 0,
+                               0xff, NULL);
     } else {
-        mUnk_4bc.InitWithBounds(this, mUnk_870[0].mX, mUnk_8a0 + mUnk_870[0].mY, mUnk_870[1].mX,
-                                mUnk_8a0 + mUnk_870[1].mY, func_ov020_02130d6c, (Unk020abcfcFn) func_ov020_02130c64,
-                                (Unk020abcfcFn) func_ov020_02130a54, 0, 0xff, 0);
+        mBounds.InitWithBounds(this, mBodyCorners[0].mX, mAxisOffset + mBodyCorners[0].mY, mBodyCorners[1].mX,
+                               mAxisOffset + mBodyCorners[1].mY, ResolveEdgeTopContact,
+                               (Unk020abcfcFn) ResolveEdgeUndersideContact, (Unk020abcfcFn) ResolveEdgeSideContact, 0,
+                               0xff, NULL);
     }
-    mUnk_4bc.mOptionFlags = 2;
-    switch ((a & 0x60000000) >> 29) {
+    mBounds.mOptionFlags = 2;
+    switch ((parameter & 0x60000000) >> 29) {
         case 1:
-            mUnk_4bc.mScanFlags = 0xa0;
+            mBounds.mScanFlags = 0xa0;
             break;
         case 2:
-            mUnk_4bc.mScanFlags = 0x40;
+            mBounds.mScanFlags = 0x40;
             break;
     }
-    mUnk_4bc.AddToList();
+    mBounds.AddToList();
     return TRUE;
 }
 
-BOOL UnkStruct_021330a4::AdvanceNormalState() {
+BOOL DamagingEdgeMover::AdvanceNormalState() {
     if (!(u8) (data_0208b168[0]->mUnk_02 & 0x20)) {
         if (RequestEndIfOutOfBounds(0)) {
             return TRUE;
         }
     }
     AdvanceCurrentFunc(0);
-    if (mUnk_8a0 < mUnk_8a8) {
-        mUnk_8a0 = mUnk_8a8;
-    } else if (mUnk_8a0 > mUnk_8ac) {
-        mUnk_8a0 = mUnk_8ac;
+    if (mAxisOffset < mLimitMin) {
+        mAxisOffset = mLimitMin;
+    } else if (mAxisOffset > mLimitMax) {
+        mAxisOffset = mLimitMax;
     }
-    func_ov020_02130f1c();
-    func_ov020_02131044();
-    func_ov020_02131000();
+    UpdateEdgeColliderOffsets();
+    UpdateSideLineOffsets();
+    UpdateSideLinePoints();
     {
-        PlaneVector *a = &mUnk_4bc.mLocalTopLeft;
-        PlaneVector *b = &mUnk_4bc.mLocalBottomRight;
-        PlaneVector v1;
-        v1.mX = a->mX;
-        v1.mY = a->mY;
-        PlaneVector v2;
-        v2.mX = b->mX;
-        v2.mY = b->mY;
-        if (mUnk_8b8 != 0) {
-            v1.mX = mUnk_8a0 + mUnk_870[0].mX;
-            v2.mX = mUnk_8a0 + mUnk_870[1].mX;
+        PlaneVector *boundsTopLeft = &mBounds.mLocalTopLeft;
+        PlaneVector *boundsBottomRight = &mBounds.mLocalBottomRight;
+        PlaneVector topLeft;
+        topLeft.mX = boundsTopLeft->mX;
+        topLeft.mY = boundsTopLeft->mY;
+        PlaneVector bottomRight;
+        bottomRight.mX = boundsBottomRight->mX;
+        bottomRight.mY = boundsBottomRight->mY;
+        if (mIsHorizontal != 0) {
+            topLeft.mX = mAxisOffset + mBodyCorners[0].mX;
+            bottomRight.mX = mAxisOffset + mBodyCorners[1].mX;
         } else {
-            v1.mY = mUnk_8a0 + mUnk_870[0].mY;
-            v2.mY = mUnk_8a0 + mUnk_870[1].mY;
+            topLeft.mY = mAxisOffset + mBodyCorners[0].mY;
+            bottomRight.mY = mAxisOffset + mBodyCorners[1].mY;
         }
-        PlaneVector v3(v1);
-        PlaneVector v4(v2);
-        mUnk_4bc.func_ov000_020ab560(&v3, &v4, 0);
+        PlaneVector newTopLeft(topLeft);
+        PlaneVector newBottomRight(bottomRight);
+        mBounds.func_ov000_020ab560(&newTopLeft, &newBottomRight, NULL);
     }
-    mUnk_4bc.RefreshBounds();
+    mBounds.RefreshBounds();
     return TRUE;
 }
 
-s32 UnkStruct_021330a4::DrawObject() {
+s32 DamagingEdgeMover::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    Vector v1(mPos);
-    func_ov000_020a04c0(&v1, 0, 1);
-    if (mUnk_8b8 != 0) {
-        v1.x = v1.x + mUnk_8a0;
+    Vector drawPos(mPos);
+    func_ov000_020a04c0(&drawPos, NULL, 1);
+    if (mIsHorizontal != 0) {
+        drawPos.x = drawPos.x + mAxisOffset;
     } else {
-        v1.y = v1.y + mUnk_8a0;
+        drawPos.y = drawPos.y + mAxisOffset;
     }
-    v1.x = v1.x + mUnk_828.mX;
-    v1.y = v1.y + mUnk_828.mY;
-    v1.x = v1.x + 0x800;
-    v1.y = v1.y + 0x800;
-    v1.z = v1.z + 0x800;
-    v1.x = v1.x & ~0xfff;
-    v1.y = v1.y & ~0xfff;
-    DrawNinePartQuad(mUnk_3f4, &v1);
+    drawPos.x = drawPos.x + mDrawOffset.mX;
+    drawPos.y = drawPos.y + mDrawOffset.mY;
+    drawPos.x = drawPos.x + 0x800;
+    drawPos.y = drawPos.y + 0x800;
+    drawPos.z = drawPos.z + 0x800;
+    drawPos.x = drawPos.x & ~0xfff;
+    drawPos.y = drawPos.y & ~0xfff;
+    DrawNinePartQuad(mNinePartTextureParts, &drawPos);
     return TRUE;
 }
 
-s32 UnkStruct_021330a4::Release() {
-    mUnk_4bc.RemoveFromList();
-    func_ov020_02130ee0();
-    func_ov020_02130fc4();
+s32 DamagingEdgeMover::Release() {
+    mBounds.RemoveFromList();
+    RemoveEdgeColliders();
+    RemoveSideLines();
     return TRUE;
 }
 
-BOOL UnkStruct_021330a4::IsOutsideView() {
+BOOL DamagingEdgeMover::IsOutsideView() {
     if (mAlwaysInView != 0) {
         return FALSE;
     }
     if (mBehaviorState == 5) {
         return FALSE;
     }
-    Vector v1(mPos);
-    if (mUnk_8b8 != 0) {
-        v1.x = v1.x + mUnk_8a0;
+    Vector viewPos(mPos);
+    if (mIsHorizontal != 0) {
+        viewPos.x = viewPos.x + mAxisOffset;
     } else {
-        v1.y = v1.y + mUnk_8a0;
+        viewPos.y = viewPos.y + mAxisOffset;
     }
-    if (func_0200ae9c(&v1, &mUnk_528, gCurrentSlot)) {
+    if (func_0200ae9c(&viewPos, &mViewBounds, gCurrentSlot)) {
         return TRUE;
     }
     return FALSE;
 }
 
-s32 UnkStruct_021330a4::func_ov020_0212fb34() {
-    s32 v1 = mPos.x + mUnk_870[0].mX;
-    if (mUnk_8b8 != 0) {
-        v1 += mUnk_8a0;
+s32 DamagingEdgeMover::ComputeBodyLeftX() {
+    s32 bodyLeft = mPos.x + mBodyCorners[0].mX;
+    if (mIsHorizontal != 0) {
+        bodyLeft += mAxisOffset;
     }
-    return v1;
+    return bodyLeft;
 }
 
-s32 UnkStruct_021330a4::func_ov020_0212fb10() {
-    s32 v1 = mPos.x + mUnk_870[1].mX;
-    if (mUnk_8b8 != 0) {
-        v1 += mUnk_8a0;
+s32 DamagingEdgeMover::ComputeBodyRightX() {
+    s32 bodyRight = mPos.x + mBodyCorners[1].mX;
+    if (mIsHorizontal != 0) {
+        bodyRight += mAxisOffset;
     }
-    return v1;
+    return bodyRight;
 }
