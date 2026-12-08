@@ -732,8 +732,8 @@ s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
                     if (mRadius <= 0) {
                         mRadius = 0;
                         Vector v15(mPos.mX - 0x80000, mScrollPos.mY - mPos.mY + 0x110000, 0x20000);
-                        u32 v16 = func_02022890(0, 4, *(Vector *) &Vector(v15), NULL, NULL, NULL, NULL);
-                        u32 v17 = func_02022890(0, 5, *(Vector *) &Vector(v15), NULL, NULL, NULL, NULL);
+                        u32 v16 = func_02022890(0, 4, Vector(v15), NULL, NULL, NULL, NULL);
+                        u32 v17 = func_02022890(0, 5, Vector(v15), NULL, NULL, NULL, NULL);
                         ParticleEmitter *v18 = func_02022a04(v16);
                         if (v18 != NULL) {
                             v18->mUnk_5c = -32222;
@@ -1390,8 +1390,8 @@ void UnkStruct_020ee5b0::ResolveContacts() {
         }
         if (r4 >= 0x800) {
             Vector f(b.mX - 0x80000, mScrollPos.mY - b.mY + 0x110000, mRadius);
-            u32 g1 = func_02022890(0, 4, *(Vector *) &Vector(f), NULL, NULL, NULL, NULL);
-            u32 g2 = func_02022890(0, 5, *(Vector *) &Vector(f), NULL, NULL, NULL, NULL);
+            u32 g1 = func_02022890(0, 4, Vector(f), NULL, NULL, NULL, NULL);
+            u32 g2 = func_02022890(0, 5, Vector(f), NULL, NULL, NULL, NULL);
             ParticleEmitter *p = func_02022a04(g1);
             if (p != NULL) {
                 p->mUnk_5c = (s16) ((mRadius - 0x4000) * 11 / 60 + 0x3000);

@@ -33,7 +33,7 @@ void func_020226e4(s32 a, s32 b, s32 c);
 u32 func_02022754(u32 a, u32 b, s32 c, s32 d, s32 e, s16 *f);
 u32 func_020227bc(u32 a, u32 b, s32 c, s32 d, s32 e, s16 *f);
 u32 KeepOrCreateSecondEmitterEntry(u32 a, u32 b, Vector &c, const s16 *d, const s32 *e, const s16 *f, s32 *g);
-u32 func_02022890(u32 a, u32 b, Vector &c, const s16 *d, const s32 *e, const s16 *f, s32 *g);
+u32 func_02022890(u32 a, u32 b, const Vector &c, const s16 *d, const s32 *e, const s16 *f, s32 *g);
 ParticleEmitter *func_02022a04(u32 a);
 void *func_02022a30(u32 a, Vector &b, void *c);
 void func_02022a44(ParticleEmitter *a, void *b);

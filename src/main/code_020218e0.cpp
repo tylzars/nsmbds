@@ -286,7 +286,7 @@ ParticleEmitter *func_02022a04(u32 a) {
     return FindEmitterEntry(&gEmitterManagers->mEntryTable, a)->mEmitter;
 }
 
-u32 func_02022890(u32 a, u32 b, Vector &c, const s16 *d, const s32 *e, const s16 *f, s32 *g) {
+u32 func_02022890(u32 a, u32 b, const Vector &c, const s16 *d, const s32 *e, const s16 *f, s32 *g) {
     Vector v = c;
     EmitterEntryTable *l;
     EmitterEntry *n;
