@@ -73,11 +73,11 @@ s32 SHana::AdvanceOnExecute() {
     } else {
         mPos.z = 0xc8000;
     }
-    mSHanaNsbmdAndNsbca.mUnk_90.func_0201feb8();
-    switch (mSHanaNsbmdAndNsbca.mUnk_a4) {
+    mSHanaNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
+    switch (mSHanaNsbmdAndNsbca.mAnimationIndex) {
         case 1:
         case 2:
-            if (mSHanaNsbmdAndNsbca.mUnk_90.func_0201fe34()) {
+            if (mSHanaNsbmdAndNsbca.mFrameIndexCounter.func_0201fe34()) {
                 mSHanaNsbmdAndNsbca.StartAnimation(0, 0, 0x1000, 0);
                 mTriggerObject = NULL;
             }
@@ -87,7 +87,7 @@ s32 SHana::AdvanceOnExecute() {
 }
 
 void func_ov009_020d8cf4(SHana *a, UnkStruct_020a0edc *b, s32 c) {
-    if (b == a->mTriggerObject && c == a->mSHanaNsbmdAndNsbca.mUnk_a4) {
+    if (b == a->mTriggerObject && c == a->mSHanaNsbmdAndNsbca.mAnimationIndex) {
         return;
     }
     a->mTriggerObject = b;

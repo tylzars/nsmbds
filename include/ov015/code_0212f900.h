@@ -62,7 +62,7 @@ public:
     void AddDamageAndStartBlink(s32 a);
     static BOOL LoadBossPackunFiles();
 
-    /* 3f4 */ UnkStruct_02018fb8 mModelAndAnimation;
+    /* 3f4 */ ModelRenderAnimationBlend mModelAndAnimation;
     /* 4b8 */ AngleLine mFirstBounds;
     /* 528 */ AngleLine mSecondBounds;
     /* 598 */ AngleLine mMiddleBounds;

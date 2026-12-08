@@ -67,7 +67,7 @@ _ZN8Kabochan19func_ov071_02178534Ev kind:function(arm,size=0x1c) addr:0x02178534
 _ZN8Kabochan19func_ov071_02178550Ev kind:function(arm,size=0x68) addr:0x02178550
 _ZN8Kabochan19func_ov071_021785b8Ev kind:function(arm,size=0x78) addr:0x021785b8
 _ZN8Kabochan19func_ov071_02178630Ev kind:function(arm,size=0x48) addr:0x02178630
-_ZN18UnkStruct_020194e019func_ov071_02178678Eji kind:function(arm,size=0x34) addr:0x02178678
+_ZN20ModelRenderAnimation22SetKabochanTexPlttBaseEji kind:function(arm,size=0x34) addr:0x02178678
 _ZN8Kabochan15TryInitOnCreateEv kind:function(arm,size=0x178) addr:0x021786ac
 _ZN8Kabochan19func_ov071_02178824Ei kind:function(arm,size=0x108) addr:0x02178824
 _ZN8Kabochan19func_ov071_0217892cEi kind:function(arm,size=0xc4) addr:0x0217892c
@@ -96,7 +96,7 @@ gMaxSpeedHorizontalDiagonal kind:data(any) addr:0x02179230
 gAccelPerCallVertical kind:data(word[10]) addr:0x02179258
 gFingerTargetVelocityX kind:data(any) addr:0x02179280
 gFingerTargetColliderParams kind:data(word[7]) addr:0x02179288
-data_ov071_021792a4 kind:data(any) addr:0x021792a4
+gKabochanPaletteOffsetByIndex kind:data(any) addr:0x021792a4
 data_ov071_021792a8 kind:data(any) addr:0x021792a8
 data_ov071_021792ac kind:data(any) addr:0x021792ac
 data_ov071_021792b0 kind:data(any) addr:0x021792b0

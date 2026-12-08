@@ -153,12 +153,12 @@ void SledgeBros::AdvanceThrow() {
         return;
     }
     if (mThrowStep == 1) {
-        mModel.mUnk_90.ReplaceClampBits(0x40000000);
+        mModel.mFrameIndexCounter.ReplaceClampBits(0x40000000);
         mThrowStep = 2;
         return;
     }
     if (mThrowStep == 2) {
-        if (mModel.mUnk_90.func_0201fe34() == 0) {
+        if (mModel.mFrameIndexCounter.func_0201fe34() == 0) {
             return;
         }
         mThrowStep = 3;
@@ -197,7 +197,7 @@ void SledgeBros::AdvanceThrow() {
                 mProjectileRotation.mAngleZ = 0x2000;
             }
         }
-        if (((mModel.mUnk_90.mUnk_04 + 0x1000) & -0x1000) != 0xa000) {
+        if (((mModel.mFrameIndexCounter.mUnk_04 + 0x1000) & -0x1000) != 0xa000) {
             return;
         }
         mProjectileHoldTimer = 3;
@@ -213,19 +213,19 @@ void SledgeBros::AdvanceThrow() {
             return;
         }
         CreateProjectile();
-        mModel.mUnk_90.mUnk_08 = 0x1000;
+        mModel.mFrameIndexCounter.mUnk_08 = 0x1000;
         mThrowStep = 5;
         return;
     }
     if (mThrowStep != 5) {
         return;
     }
-    if (mModel.mUnk_90.func_0201fe34() == 0) {
+    if (mModel.mFrameIndexCounter.func_0201fe34() == 0) {
         return;
     }
     mThrowStep = 0;
     mIsThrowing = 0;
-    if (mModel.mUnk_a4 == 0) {
+    if (mModel.mAnimationIndex == 0) {
         return;
     }
     mModel.StartAnimation(0, 0, 0x1000, 0);
@@ -234,7 +234,7 @@ void SledgeBros::AdvanceThrow() {
 void SledgeBros::UpdateThrow() {
     if (mFirstTimer == 0x7c || mFirstTimer == 0x34) {
         if (mIsRotatingToFacing == 0 && mIsThrowing == 0) {
-            if (mModel.mUnk_a4 != 0) {
+            if (mModel.mAnimationIndex != 0) {
                 mModel.StartAnimation(0, 0, 0x1000, 0);
             }
             mIsThrowing = 1;
@@ -281,7 +281,7 @@ BOOL SledgeBros::AdvanceBackAndForth() {
                             mJumpKind = 1;
                         }
                         AdvanceRotationToFacing();
-                        mModel.mUnk_90.func_0201feb8();
+                        mModel.mFrameIndexCounter.func_0201feb8();
                         return TRUE;
                     }
                 } else {
@@ -302,7 +302,7 @@ BOOL SledgeBros::AdvanceBackAndForth() {
             if (mCycleTimer == 0) {
                 mCycleIndex++;
                 mCycleTimer = 0x40;
-                if (mIsThrowing == 0 && mModel.mUnk_a4 != 0) {
+                if (mIsThrowing == 0 && mModel.mAnimationIndex != 0) {
                     mModel.StartAnimation(0, 0, 0x1000, 0);
                 }
             }
@@ -321,7 +321,7 @@ BOOL SledgeBros::AdvanceBackAndForth() {
             mVelocity.y = 0;
         }
         AdvanceRotationToFacing();
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -344,7 +344,7 @@ BOOL SledgeBros::AdvanceThrowThenJump() {
             SetCurrentFunc(&gSledgeBrosJumpFuncEntry);
         }
         AdvanceRotationToFacing();
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -363,11 +363,11 @@ BOOL SledgeBros::AdvanceAnimationThenJump() {
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        if (mModel.mUnk_90.func_0201fe34() != 0) {
+        if (mModel.mFrameIndexCounter.func_0201fe34() != 0) {
             SetCurrentFunc(&gSledgeBrosJumpFuncEntry);
         }
         AdvanceRotationToFacing();
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -422,7 +422,7 @@ BOOL SledgeBros::AdvanceJump() {
             }
         }
         AdvanceRotationToFacing();
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -440,15 +440,15 @@ BOOL SledgeBros::AdvanceLandingAnimation() {
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        if (mModel.mUnk_90.func_0201fe34() != 0) {
+        if (mModel.mFrameIndexCounter.func_0201fe34() != 0) {
             SetCurrentFunc(&gBackAndForthFuncEntry);
-            if (mModel.mUnk_a4 != 0) {
+            if (mModel.mAnimationIndex != 0) {
                 mModel.StartAnimation(0, 0, 0x1000, 0);
             }
             mJumpKind = 0;
         }
         AdvanceRotationToFacing();
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }

@@ -88,7 +88,7 @@ public:
     BOOL AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk0217f8b0Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020194e0 mWaterlandUzuNsbmdAndNsbca;
+    /* 3f4 */ ModelRenderAnimation mWaterlandUzuNsbmdAndNsbca;
     /* 49c */ AnimationHolder mWaterlandUzuNsbta;
     /* 4c8 */ Unk0217f8b0Fn mCurrentFunc;
     /* 4d0 */ Unk0217f8b0Fn mPrevFunc;

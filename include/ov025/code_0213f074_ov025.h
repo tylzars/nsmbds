@@ -44,7 +44,7 @@ public:
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk0213f074Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020194e0 mUnk_3f4[5];
+    /* 3f4 */ ModelRenderAnimation mUnk_3f4[5];
     /* 73c */ Unk0213f074Fn mCurrentFunc;
     /* 744 */ ColliderParams mUnk_744;
     /* 760 */ Collider mUnk_760[5];

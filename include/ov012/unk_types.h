@@ -26,7 +26,7 @@ public:
     void AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk02131d04Fn a, s32 b);
 
-    /* 120 */ UnkStruct_020194e0 mSFlagNsbmdAndNsbca;
+    /* 120 */ ModelRenderAnimation mSFlagNsbmdAndNsbca;
     /* 1c8 */ Unk02131d04Fn mCurrentFunc;
     /* 1d0 */ Unk02131d04Fn mPrevFunc;
     /* 1d8 */ s32 mUnk_1d8;

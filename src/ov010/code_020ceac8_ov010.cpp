@@ -67,5 +67,5 @@ s32 AnimatedModelObject::DrawObject() {
 }
 
 void AnimatedModelObject::AdvanceVisualsAfterMove() {
-    mModel.mUnk_90.func_0201feb8();
+    mModel.mFrameIndexCounter.func_0201feb8();
 }

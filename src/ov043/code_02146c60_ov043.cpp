@@ -168,7 +168,7 @@ BOOL UnkStruct_02148b1c::AdvanceTiltBonesUntilPlayerNear(s32 a) {
                 mTimer = 1;
             }
         }
-        mKoopaJrModel.mUnk_90.func_0201feb8();
+        mKoopaJrModel.mFrameIndexCounter.func_0201feb8();
         mFirstEmitterEntry = KeepOrCreateSecondEmitterEntry(mFirstEmitterEntry, 37, mPos, 0, 0, 0, 0);
         mSecondEmitterEntry = KeepOrCreateSecondEmitterEntry(mSecondEmitterEntry, 38, mPos, 0, 0, 0, 0);
     }
@@ -186,10 +186,10 @@ BOOL UnkStruct_02148b1c::AdvanceAnimationBeforeFlyBones(s32 a) {
         if (mUnk_ac6 == 0) {
             StartSoundId(0x193, &mPos);
         }
-        if (mKoopaJrModel.mUnk_90.func_0201fe34() != 0) {
+        if (mKoopaJrModel.mFrameIndexCounter.func_0201fe34() != 0) {
             SetCurrentFunc(&UnkStruct_02148b1c::AdvanceFlyBones, 0);
         }
-        mKoopaJrModel.mUnk_90.func_0201feb8();
+        mKoopaJrModel.mFrameIndexCounter.func_0201feb8();
         mFirstEmitterEntry = KeepOrCreateSecondEmitterEntry(mFirstEmitterEntry, 37, mPos, 0, 0, 0, 0);
         mSecondEmitterEntry = KeepOrCreateSecondEmitterEntry(mSecondEmitterEntry, 38, mPos, 0, 0, 0, 0);
     }
@@ -223,10 +223,10 @@ BOOL UnkStruct_02148b1c::AdvanceFlyBones(s32 a) {
                 }
             }
         }
-        if (mKoopaJrModel.mUnk_90.func_0201fe34() != 0) {
+        if (mKoopaJrModel.mFrameIndexCounter.func_0201fe34() != 0) {
             mBonesShown = 0;
             SetCurrentFunc(&UnkStruct_02148b1c::AdvanceRotateToFirstAngle, 0);
-        } else if ((u16) (mKoopaJrModel.mUnk_90.mUnk_04 >> 12) == 18) {
+        } else if ((u16) (mKoopaJrModel.mFrameIndexCounter.mUnk_04 >> 12) == 18) {
             mStateCounter = 0;
             if (mUnk_ac6 == 0) {
                 StartSoundId(0x191, &mPos);
@@ -234,19 +234,19 @@ BOOL UnkStruct_02148b1c::AdvanceFlyBones(s32 a) {
                 mUnk_ac6 = 1;
             }
         }
-        u16 frameIndex = mKoopaJrModel.mUnk_90.mUnk_04 >> 12;
+        u16 frameIndex = mKoopaJrModel.mFrameIndexCounter.mUnk_04 >> 12;
         if (frameIndex >= 40) {
             if (frameIndex == 40) {
                 StartSoundId(0x1a7, &mPos);
                 CreateSecondEmitterAt(35, mPos);
                 CreateSecondEmitterAt(36, mPos);
             }
-            mPotModel.mUnk_90.func_0201feb8();
+            mPotModel.mFrameIndexCounter.func_0201feb8();
         } else {
             mFirstEmitterEntry = KeepOrCreateSecondEmitterEntry(mFirstEmitterEntry, 37, mPos, 0, 0, 0, 0);
             mSecondEmitterEntry = KeepOrCreateSecondEmitterEntry(mSecondEmitterEntry, 38, mPos, 0, 0, 0, 0);
         }
-        mKoopaJrModel.mUnk_90.func_0201feb8();
+        mKoopaJrModel.mFrameIndexCounter.func_0201feb8();
     }
     return 1;
 }
@@ -261,8 +261,8 @@ BOOL UnkStruct_02148b1c::AdvanceRotateToFirstAngle(s32 a) {
         if (mKoopaJrRotation.mAngleY == data_ov000_020c4ec8[0]) {
             SetCurrentFunc(&UnkStruct_02148b1c::AdvancePotSequence, 0);
         }
-        mPotModel.mUnk_90.func_0201feb8();
-        mKoopaJrModel.mUnk_90.func_0201feb8();
+        mPotModel.mFrameIndexCounter.func_0201feb8();
+        mKoopaJrModel.mFrameIndexCounter.func_0201feb8();
         mNodeEmitterEntry = KeepOrCreateSecondEmitterEntry(mNodeEmitterEntry, 16, mNodePosition, 0, 0, 0, 0);
         mNodeEmitterFrames = mNodeEmitterFrames + 1;
     }
@@ -281,7 +281,7 @@ BOOL UnkStruct_02148b1c::AdvancePotSequence(s32 a) {
     } else if (step != -1) {
         switch (mStep) {
             case 0: {
-                u16 frameIndex = mPotModel.mUnk_90.mUnk_04 >> 12;
+                u16 frameIndex = mPotModel.mFrameIndexCounter.mUnk_04 >> 12;
                 if (frameIndex == 10) {
                     StartSoundId(0x1a8, &mPos);
                 } else if (frameIndex == 27) {
@@ -292,28 +292,28 @@ BOOL UnkStruct_02148b1c::AdvancePotSequence(s32 a) {
                 break;
             }
             case 1:
-                if ((u16) (mPotModel.mUnk_90.mUnk_04 >> 12) == 0) {
+                if ((u16) (mPotModel.mFrameIndexCounter.mUnk_04 >> 12) == 0) {
                     mStateCounter = mStateCounter + 1;
                     if (mStateCounter == 10) {
                         mPotModel.StartAnimation(0, 0x40000000, 0x800, 0);
-                        mPotModel.mUnk_90.mUnk_04 = 0x1b000;
+                        mPotModel.mFrameIndexCounter.mUnk_04 = 0x1b000;
                         mStep = 2;
                         StartShakeOnMatchingSlots(7, (GetCurrentSlotObject())->mContainingRectId);
                     }
                 }
                 break;
             case 2:
-                if (mPotModel.mUnk_90.func_0201fe34() != 0) {
+                if (mPotModel.mFrameIndexCounter.func_0201fe34() != 0) {
                     mPotModel.StartAnimation(2, 0x40000000, 0x800, 0);
                     mStateCounter = 0;
                     mNodeEmitterEntry = 0;
                     mStep = 3;
-                } else if ((u16) (mPotModel.mUnk_90.mUnk_04 >> 12) == 0x23) {
+                } else if ((u16) (mPotModel.mFrameIndexCounter.mUnk_04 >> 12) == 0x23) {
                     StartSoundId(0x1aa, &mPos);
                 }
                 break;
             case 3:
-                if (mPotModel.mUnk_90.func_0201fe34() != 0) {
+                if (mPotModel.mFrameIndexCounter.func_0201fe34() != 0) {
                     mPotHidden = 1;
                     u16 carriedValue = ((Unk0209bf10B *) FindNextObjectOfKind(0x109, 0))->mUnk_33c;
                     Vector spawnPosition(mPos);
@@ -332,13 +332,13 @@ BOOL UnkStruct_02148b1c::AdvancePotSequence(s32 a) {
                     StartSeqRememberingId(0x15);
                     StartSoundId(0x1a9, &mPos);
                     ((Unk02146c60A *) FindNextObjectOfKind(0x73, 0))->mUnk_568 = 1;
-                } else if ((u16) (mPotModel.mUnk_90.mUnk_04 >> 12) == 14) {
+                } else if ((u16) (mPotModel.mFrameIndexCounter.mUnk_04 >> 12) == 14) {
                     ClearShakesWrapper();
                 }
                 break;
         }
-        mPotModel.mUnk_90.func_0201feb8();
-        mKoopaJrModel.mUnk_90.func_0201feb8();
+        mPotModel.mFrameIndexCounter.func_0201feb8();
+        mKoopaJrModel.mFrameIndexCounter.func_0201feb8();
         mNodeEmitterFrames = mNodeEmitterFrames + 1;
         if (mNodeEmitterFrames < 0xf0) {
             mNodeEmitterEntry = KeepOrCreateSecondEmitterEntry(mNodeEmitterEntry, 16, mNodePosition, 0, 0, 0, 0);
@@ -355,10 +355,10 @@ BOOL UnkStruct_02148b1c::AdvanceAnimationBeforeSecondAngle(s32 a) {
         mKoopaJrModel.StartAnimation(2, 0x40000000, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
-        if (mKoopaJrModel.mUnk_90.func_0201fe34() != 0) {
+        if (mKoopaJrModel.mFrameIndexCounter.func_0201fe34() != 0) {
             SetCurrentFunc(&UnkStruct_02148b1c::AdvanceRotateToSecondAngle, 0);
         }
-        mKoopaJrModel.mUnk_90.func_0201feb8();
+        mKoopaJrModel.mFrameIndexCounter.func_0201feb8();
     }
     return 1;
 }
@@ -373,7 +373,7 @@ BOOL UnkStruct_02148b1c::AdvanceRotateToSecondAngle(s32 a) {
         if (mKoopaJrRotation.mAngleY == -0x4000) {
             SetCurrentFunc(&UnkStruct_02148b1c::AdvanceUntilSignaled, 0);
         }
-        mKoopaJrModel.mUnk_90.func_0201feb8();
+        mKoopaJrModel.mFrameIndexCounter.func_0201feb8();
     }
     return 1;
 }
@@ -393,8 +393,8 @@ BOOL UnkStruct_02148b1c::AdvanceUntilSignaled(s32 a) {
         ResetFollowXAndHoldTimer();
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
-        mKoopaJrModel.mUnk_90.func_0201feb8();
-        if ((u16) (mKoopaJrModel.mUnk_90.mUnk_04 >> 12) == 9) {
+        mKoopaJrModel.mFrameIndexCounter.func_0201feb8();
+        if ((u16) (mKoopaJrModel.mFrameIndexCounter.mUnk_04 >> 12) == 9) {
             mVisibilityFrame = 0x1000;
             *mKoopaJrNsbva.mAnimationObject = mVisibilityFrame;
         }
@@ -412,8 +412,8 @@ BOOL UnkStruct_02148b1c::AdvanceCreateKoopaJr(s32 a) {
     if (step == 0) {
         mCurrentFuncStep = step + 1;
     } else if (step != -1) {
-        mKoopaJrModel.mUnk_90.func_0201feb8();
-        if ((u16) (mKoopaJrModel.mUnk_90.mUnk_04 >> 12) == 0x24) {
+        mKoopaJrModel.mFrameIndexCounter.func_0201feb8();
+        if ((u16) (mKoopaJrModel.mFrameIndexCounter.mUnk_04 >> 12) == 0x24) {
             ((Unk02146c60A *) FindNextObjectOfKind(0x73, 0))->mUnk_568 = 1;
             u16 carriedValue = ((Unk0209bf10B *) FindNextObjectOfKind(0x109, 0))->mUnk_33c;
             Vector spawnPosition(mKoopaJrPos);

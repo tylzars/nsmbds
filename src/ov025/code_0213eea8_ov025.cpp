@@ -47,7 +47,7 @@ s32 ObjWakame::TryInitOnCreate() {
 }
 
 BOOL ObjWakame::AdvanceNormalState() {
-    mModel.mUnk_90.func_0201feb8();
+    mModel.mFrameIndexCounter.func_0201feb8();
     RequestEndIfOutOfBounds(0);
     return TRUE;
 }

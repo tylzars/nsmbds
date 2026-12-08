@@ -1963,11 +1963,11 @@ s32 BossPackun::DrawObject() {
     }
     if (mIsFogEnabled != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mModelAndAnimation.mModelResource, 1);
-        UnkStruct_02018fb8 *modelPtr = &mModelAndAnimation;
+        ModelRenderAnimationBlend *modelPtr = &mModelAndAnimation;
         modelPtr->DrawWithScale(&mDrawScale);
         NNS_G3dMdlSetMdlFogEnableFlagAll(mModelAndAnimation.mModelResource, 0);
     } else {
-        UnkStruct_02018fb8 *modelPtrAgain = &mModelAndAnimation;
+        ModelRenderAnimationBlend *modelPtrAgain = &mModelAndAnimation;
         modelPtrAgain->DrawWithScale(&mDrawScale);
     }
     RefreshNodePositions();

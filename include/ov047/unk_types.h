@@ -40,7 +40,7 @@ public:
     void func_ov047_021478a0();
     void func_ov047_0214793c();
 
-    /* 3f4 */ UnkStruct_02018fb8 mDossyNsbmdAndNsbca;
+    /* 3f4 */ ModelRenderAnimationBlend mDossyNsbmdAndNsbca;
     /* 4b8 */ AngleLine mUnk_4b8[2];
     /* 598 */ TwoPointLine mUnk_598[2];
     /* 678 */ UnkStruct_0201c0f4 *mUnk_678[4];

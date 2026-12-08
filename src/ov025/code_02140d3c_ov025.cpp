@@ -72,9 +72,9 @@ BOOL UnkStruct_02140d3c::func_ov025_021410a4() {
             }
         }
         AdvancePosByVelocity();
-        mUnk_3f4.mUnk_90.func_0201feb8();
-        if (mUnk_3f4.mUnk_90.func_0201fe34() != 0) {
-            if (mUnk_3f4.mUnk_a4 == 0) {
+        mUnk_3f4.mFrameIndexCounter.func_0201feb8();
+        if (mUnk_3f4.mFrameIndexCounter.func_0201fe34() != 0) {
+            if (mUnk_3f4.mAnimationIndex == 0) {
                 mUnk_3f4.StartAnimation(1, 0x40000000, 0x800, 0);
             } else {
                 mUnk_3f4.StartAnimation(0, 0x40000000, 0x800, 0);

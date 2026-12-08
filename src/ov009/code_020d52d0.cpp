@@ -101,7 +101,7 @@ s32 TitleKoopajr::AdvanceOnExecute() {
     }
     ApproachTargetSpeed();
     AdvancePosFromSpeed(0);
-    mKoopajrDemoNsbmdAndKoopajrTtlNsbca.mUnk_90.func_0201feb8();
+    mKoopajrDemoNsbmdAndKoopajrTtlNsbca.mFrameIndexCounter.func_0201feb8();
     (this->*mStateHandler)();
     if (mStateNumber < 6) {
         mCreator->StartHanaAnimationOnPass(this);
@@ -121,14 +121,14 @@ void TitleKoopajr::AdvanceHoldThenStartFirstAnimation() {
 
 void TitleKoopajr::AdvanceFirstAnimation() {
     u16 soundFrame = gTitleKoopajrFirstSoundFrames[mFrameTableIndex];
-    if (soundFrame == (u32) (mKoopajrDemoNsbmdAndKoopajrTtlNsbca.mUnk_90.mUnk_04 << 4) >> 16) {
+    if (soundFrame == (u32) (mKoopajrDemoNsbmdAndKoopajrTtlNsbca.mFrameIndexCounter.mUnk_04 << 4) >> 16) {
         StartSoundId(0x104, &mPos);
         if (mUnk_08 != 0 && mFrameTableIndex == 1) {
             StartSeqUnlessCurrent(0x6e, 0);
         }
         mFrameTableIndex = mFrameTableIndex + 1;
     }
-    if (mKoopajrDemoNsbmdAndKoopajrTtlNsbca.mUnk_90.func_0201fe34() != 1) {
+    if (mKoopajrDemoNsbmdAndKoopajrTtlNsbca.mFrameIndexCounter.func_0201fe34() != 1) {
         return;
     }
     func_ov009_020d8cf4(mCreator->mFirstHana, this, 2);
@@ -140,11 +140,11 @@ void TitleKoopajr::AdvanceFirstAnimation() {
 
 void TitleKoopajr::AdvanceSecondAnimation() {
     u16 soundFrame = gTitleKoopajrSecondSoundFrames[mFrameTableIndex];
-    if (soundFrame == (u32) (mKoopajrDemoNsbmdAndKoopajrTtlNsbca.mUnk_90.mUnk_04 << 4) >> 16) {
+    if (soundFrame == (u32) (mKoopajrDemoNsbmdAndKoopajrTtlNsbca.mFrameIndexCounter.mUnk_04 << 4) >> 16) {
         StartSoundId(0x104, &mPos);
         mFrameTableIndex = mFrameTableIndex + 1;
     }
-    if (mKoopajrDemoNsbmdAndKoopajrTtlNsbca.mUnk_90.func_0201fe34() != 1) {
+    if (mKoopajrDemoNsbmdAndKoopajrTtlNsbca.mFrameIndexCounter.func_0201fe34() != 1) {
         return;
     }
     mMoveSpeed = 0x2300;
@@ -179,7 +179,7 @@ void TitleKoopajr::AdvanceHoldThenMoveRight() {
 }
 
 void TitleKoopajr::AdvanceUntilRightLimit() {
-    u32 animationFrame = ((u32) mKoopajrDemoNsbmdAndKoopajrTtlNsbca.mUnk_90.mUnk_04 << 4) >> 16;
+    u32 animationFrame = ((u32) mKoopajrDemoNsbmdAndKoopajrTtlNsbca.mFrameIndexCounter.mUnk_04 << 4) >> 16;
     if (animationFrame == 3 || animationFrame == 13) {
         StartSoundId(0x104, &mPos);
     }

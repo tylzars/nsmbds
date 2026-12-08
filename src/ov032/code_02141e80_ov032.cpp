@@ -224,15 +224,15 @@ BOOL VPakkun::func_ov032_02142ebc(s32 a) {
             AdvancePosByVelocity();
         }
         func_ov032_021433c4();
-        if (mUnk_596 != 0 && (((u32) mVPakkunNsbmdAndNsbca.mUnk_90.mUnk_04 << 4) >> 16) > 8) {
+        if (mUnk_596 != 0 && (((u32) mVPakkunNsbmdAndNsbca.mFrameIndexCounter.mUnk_04 << 4) >> 16) > 8) {
             func_ov032_02142dec();
         }
-        mVPakkunNsbmdAndNsbca.mUnk_90.func_0201feb8();
-        s32 v3 = mVPakkunNsbmdAndNsbca.mUnk_90.mUnk_04;
+        mVPakkunNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
+        s32 v3 = mVPakkunNsbmdAndNsbca.mFrameIndexCounter.mUnk_04;
         if (v3 == 0x2e000 || v3 == 0x3b000 || v3 == 0x49000) {
             StartSoundId(0x78, &mPos);
         }
-        if (mVPakkunNsbmdAndNsbca.mUnk_90.func_0201fe34() != 0) {
+        if (mVPakkunNsbmdAndNsbca.mFrameIndexCounter.func_0201fe34() != 0) {
             if ((mUnk_598 & 2) != 0 && mUnk_596 == 0) {
                 mUnk_590 = 0x38;
             } else {
@@ -314,8 +314,8 @@ BOOL VPakkun::func_ov032_02142bb8(s32 a) {
             SetCurrentFunc(&VPakkun::func_ov032_02142938, 0);
             return TRUE;
         }
-        mVPakkunNsbmdAndNsbca.mUnk_90.func_0201feb8();
-        s32 v3 = mVPakkunNsbmdAndNsbca.mUnk_90.mUnk_04;
+        mVPakkunNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
+        s32 v3 = mVPakkunNsbmdAndNsbca.mFrameIndexCounter.mUnk_04;
         if (v3 == 0x6000 || v3 == 0x13000 || v3 == 0x21000) {
             StartSoundId(0x78, &mPos);
         }
@@ -327,7 +327,8 @@ BOOL VPakkun::func_ov032_02142938(s32 a) {
     PlaneVector v1;
     if (mCurrentFuncStep == 0) {
         mVPakkunNsbmdAndNsbca.StartAnimation(data_ov032_02143860[mUnk_596], 0x40000000, -0x1000, 0);
-        mVPakkunNsbmdAndNsbca.mUnk_90.mUnk_04 = (u16) (mVPakkunNsbmdAndNsbca.mUnk_90.GetFrameCount() - 1) << 12;
+        mVPakkunNsbmdAndNsbca.mFrameIndexCounter.mUnk_04 =
+            (u16) (mVPakkunNsbmdAndNsbca.mFrameIndexCounter.GetFrameCount() - 1) << 12;
         u8 v2 = mUnk_598;
         if ((v2 & 2) != 0) {
             mVelocity.x = -data_ov032_02143868[v2 & 1];
@@ -357,12 +358,12 @@ BOOL VPakkun::func_ov032_02142938(s32 a) {
         if (mUnk_596 != 0) {
             func_02043604(&mUnk_594, 0, 6, 0x1800);
         }
-        mVPakkunNsbmdAndNsbca.mUnk_90.func_0201feb8();
-        s32 v3 = mVPakkunNsbmdAndNsbca.mUnk_90.mUnk_04;
+        mVPakkunNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
+        s32 v3 = mVPakkunNsbmdAndNsbca.mFrameIndexCounter.mUnk_04;
         if (v3 == 0x2e000 || v3 == 0x3b000 || v3 == 0x49000) {
             StartSoundId(0x78, &mPos);
         }
-        if (mVPakkunNsbmdAndNsbca.mUnk_90.func_0201fe34() != 0) {
+        if (mVPakkunNsbmdAndNsbca.mFrameIndexCounter.func_0201fe34() != 0) {
             if ((mUnk_598 & 2) != 0) {
                 mPos.x = mUnk_58c;
                 mUnk_590 = data_ov032_0214384c[mUnk_596];

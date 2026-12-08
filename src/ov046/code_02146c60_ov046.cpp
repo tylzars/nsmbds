@@ -199,7 +199,7 @@ BOOL Bakubaku::func_ov046_02147d88() {
             mFacing ^= 1;
             mUnk_5de = 1;
             mUnk_5dc = 1;
-            mModel.mUnk_90.mUnk_08 = 0x1800;
+            mModel.mFrameIndexCounter.mUnk_08 = 0x1800;
         }
         mSpeedPerCall = 0x40;
         mTargetVelocity.x = 0;
@@ -261,7 +261,7 @@ BOOL Bakubaku::func_ov046_02147a18() {
     } else if (v1 != -1) {
         func_ov046_02147c14();
         if (func_ov046_02147d3c()) {
-            mModel.mUnk_90.mUnk_08 = 0x800;
+            mModel.mFrameIndexCounter.mUnk_08 = 0x800;
         }
         if (mUnk_5de == 0) {
             SlotPlayer *p = FindNearestSlotObject(0, 0);
@@ -292,7 +292,7 @@ BOOL Bakubaku::func_ov046_02147a18() {
                 }
             }
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return 1;
 }
@@ -377,7 +377,7 @@ BOOL Bakubaku::func_ov046_021476a8() {
                 SetCurrentFunc(&data_ov046_02148698);
             }
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return 1;
 }
@@ -399,7 +399,7 @@ BOOL Bakubaku::func_ov046_02147278() {
     } else if (v3 == -1) {
         mPos.z = 0x80000;
     } else {
-        v2 = (mModel.mUnk_90.mUnk_04 + 0x1000) & -0x1000;
+        v2 = (mModel.mFrameIndexCounter.mUnk_04 + 0x1000) & -0x1000;
         if (v2 == 0x10000 && mUnk_5bc != v2) {
             StartSoundId(0x93, &mPos);
         }
@@ -501,7 +501,7 @@ BOOL Bakubaku::func_ov046_02147278() {
             }
         }
         if (mUnk_5d4 == 0) {
-            mModel.mUnk_90.func_0201feb8();
+            mModel.mFrameIndexCounter.func_0201feb8();
         }
     }
     return 1;
@@ -519,7 +519,7 @@ BOOL Bakubaku::func_ov046_021471dc() {
         if (mFirstTimer == 0) {
             SetCurrentFunc(&data_ov046_02148688);
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return 1;
 }
@@ -531,7 +531,7 @@ BOOL Bakubaku::func_ov046_021470c8() {
         mUnk_5ce = 0x40;
         StartSoundId(0x99, &mPos);
     } else if (v1 != -1) {
-        s32 v2 = (mModel.mUnk_90.mUnk_04 + 0x1000) & -0x1000;
+        s32 v2 = (mModel.mFrameIndexCounter.mUnk_04 + 0x1000) & -0x1000;
         if (v2 == 0x2a000 && mUnk_5bc != v2) {
             StartSoundId(0x94, &mPos);
         }
@@ -549,7 +549,7 @@ BOOL Bakubaku::func_ov046_021470c8() {
             p->TryStartDamageReaction((s32) this, 0, 0, 6);
             SetCurrentFunc(&data_ov046_02148690);
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return 1;
 }

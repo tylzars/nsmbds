@@ -120,8 +120,8 @@ public:
 
     /* 3f4 */ ScrollLimitTracker mScrollLimitTracker;
     /* 414 */ ModelRender mTireModel;
-    /* 4a4 */ UnkStruct_020194e0 mBodyModels[3];
-    /* 69c */ UnkStruct_020194e0 mChoropuModel;
+    /* 4a4 */ ModelRenderAnimation mBodyModels[3];
+    /* 69c */ ModelRenderAnimation mChoropuModel;
     /* 744 */ Unk0213746cFn mCurrentFunc;
     /* 74c */ Unk0213746cFn mChoropuCurrentFunc;
     /* 754 */ Unk0213746cFn mChoropuPrevFunc;

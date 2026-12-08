@@ -176,7 +176,7 @@ s32 Pukupuku::ReactToHazard() {
 }
 
 void Pukupuku::ReactToPlayerAttack() {
-    mModel.mUnk_90.mUnk_08 = 0x800;
+    mModel.mFrameIndexCounter.mUnk_08 = 0x800;
     func_ov025_0213ebc4();
     ReactiveObject::ReactToPlayerAttack();
     if (mUnk_d14 == 2) {
@@ -192,7 +192,7 @@ void Pukupuku::ReactToPlayerAttack() {
 
 void Pukupuku::ReactToEnemyContact() {
     mCollider.RemoveFromColliderList();
-    mModel.mUnk_90.mUnk_08 = 0x800;
+    mModel.mFrameIndexCounter.mUnk_08 = 0x800;
     func_ov025_0213ebc4();
     if (mUnk_d14 == 2) {
         mTargetVelocity.y = -0x4000;
@@ -205,7 +205,7 @@ void Pukupuku::ReactToEnemyContact() {
 
 void Pukupuku::ReactToProjectile() {
     mCollider.RemoveFromColliderList();
-    mModel.mUnk_90.mUnk_08 = 0x800;
+    mModel.mFrameIndexCounter.mUnk_08 = 0x800;
     func_ov025_0213ebc4();
     if (mUnk_d14 == 2) {
         func_ov000_0209d694();
@@ -241,9 +241,9 @@ BOOL Pukupuku::AdvanceDefeatedFlightState() {
 void Pukupuku::func_ov025_0213e670() {
     if (mUnk_d4b != 1) {
         if (mUnk_d3e != 0) {
-            mModel.mUnk_90.mUnk_08 = 0x2000;
+            mModel.mFrameIndexCounter.mUnk_08 = 0x2000;
         } else {
-            mModel.mUnk_90.mUnk_08 = 0x800;
+            mModel.mFrameIndexCounter.mUnk_08 = 0x800;
         }
     }
 }
@@ -324,7 +324,7 @@ BOOL Pukupuku::func_ov025_0213e398() {
         }
         AdvancePosByVelocity();
         func_ov025_0213e670();
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -421,7 +421,7 @@ BOOL Pukupuku::func_ov025_0213df5c() {
                 mModel.StartAnimation(0, 0, 0x800, 0);
             }
             func_ov025_0213e670();
-            mModel.mUnk_90.func_0201feb8();
+            mModel.mFrameIndexCounter.func_0201feb8();
         }
     }
     return TRUE;
@@ -450,7 +450,7 @@ BOOL Pukupuku::func_ov025_0213ddf0() {
                 mUnk_d3a = 0;
             }
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -501,7 +501,7 @@ BOOL Pukupuku::func_ov025_0213dc38() {
                 mVelocity.y = 0x3000;
             }
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -530,7 +530,7 @@ BOOL Pukupuku::func_ov025_0213db80() {
                 SetCurrentFunc(&data_ov025_02141e5c);
             }
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -584,7 +584,7 @@ BOOL Pukupuku::func_ov025_0213d98c() {
         func_ov025_0213e62c();
         func_ov025_0213ec24();
         func_ov025_0213e604();
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }

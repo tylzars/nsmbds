@@ -381,7 +381,7 @@ BOOL Bosspuku::AdvanceMoveBetweenLimits(s32 a) {
             mRotation.mAngleX = w;
             func_02043604(&mRotation.mAngleX, w, 0x40, 0x800);
         }
-        mBosspukuNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mBosspukuNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
         if (mRotation.mAngleY == data_ov000_020c4ec8[mFacing]) {
             BOOL k = 1;
             if (mFacing == 0) {
@@ -436,7 +436,7 @@ BOOL Bosspuku::AdvanceDiveThenRise(s32 a) {
         s16 t = func_02043b6c(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]);
         mRotation.mAngleX = t;
         func_02043604(&mRotation.mAngleX, t, 8, 0x1000);
-        mBosspukuNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mBosspukuNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     }
     return 1;
 }
@@ -510,10 +510,10 @@ BOOL Bosspuku::AdvanceJumpArc(s32 a) {
                 return 1;
             }
         }
-        mBosspukuNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mBosspukuNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
         if (mAnimationKind == 2) {
             mBosspukuNsbtp.AdvanceAnimationFrame();
-            if (mBosspukuNsbmdAndNsbca.mUnk_90.func_0201fe34() != 0 && mPreviousAnimationKind == 1) {
+            if (mBosspukuNsbmdAndNsbca.mFrameIndexCounter.func_0201fe34() != 0 && mPreviousAnimationKind == 1) {
                 mBosspukuNsbmdAndNsbca.StartAnimation(4, 0, 0x800, 0);
                 mPreviousAnimationKind = mAnimationKind;
                 mAnimationKind = 1;
@@ -598,11 +598,11 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
         }
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
-        mBosspukuNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mBosspukuNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
         mBosspukuNsbtp.AdvanceAnimationFrame();
         switch (mDefeatStep) {
             case 0:
-                if (mBosspukuNsbmdAndNsbca.mUnk_90.func_0201fe34() != 0 && mFlashToggle == 0) {
+                if (mBosspukuNsbmdAndNsbca.mFrameIndexCounter.func_0201fe34() != 0 && mFlashToggle == 0) {
                     mBosspukuNsbmdAndNsbca.StartAnimation(1, 0x40000000, 0x800, 0);
                     mBosspukuNsbtp.StartAnimation(1, 0x40000000, 0x800, 0);
                     mFogState = 1;
@@ -623,7 +623,7 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 a) {
                 }
                 break;
             case 1:
-                if (mBosspukuNsbmdAndNsbca.mUnk_90.func_0201fe34() != 0) {
+                if (mBosspukuNsbmdAndNsbca.mFrameIndexCounter.func_0201fe34() != 0) {
                     mBosspukuNsbmdAndNsbca.StartAnimation(2, 0, 0x800, 0);
                     mBosspukuNsbtp.StartAnimation(2, 0, 0x800, 0);
                     mSpeedPerCall = 0;
@@ -977,11 +977,11 @@ s32 Bosspuku::DrawObject() {
     mBosspukuNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;
     if (mFlashToggle != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mBosspukuNsbmdAndNsbca.mModelResource, 1);
-        UnkStruct_020194e0 *p = &mBosspukuNsbmdAndNsbca;
+        ModelRenderAnimation *p = &mBosspukuNsbmdAndNsbca;
         p->DrawWithScale(&mDrawScale);
         NNS_G3dMdlSetMdlFogEnableFlagAll(mBosspukuNsbmdAndNsbca.mModelResource, 0);
     } else {
-        UnkStruct_020194e0 *p = &mBosspukuNsbmdAndNsbca;
+        ModelRenderAnimation *p = &mBosspukuNsbmdAndNsbca;
         p->DrawWithScale(&mDrawScale);
     }
     RefreshNodeOffsetPosition();

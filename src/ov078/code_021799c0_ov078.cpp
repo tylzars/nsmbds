@@ -163,7 +163,7 @@ void Hojiro::func_ov078_0217a564(s32 a) {
     if (mUnk_59c <= 0x1000) {
         mUnk_59c = 0x1000;
     }
-    mModel.mUnk_90.mUnk_08 = mUnk_59c;
+    mModel.mFrameIndexCounter.mUnk_08 = mUnk_59c;
 }
 
 BOOL Hojiro::func_ov078_0217a430() {
@@ -195,7 +195,7 @@ BOOL Hojiro::func_ov078_0217a430() {
                 mUnk_4bc.mUnk_14.mHalfHeight = mUnk_588;
             }
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -241,7 +241,7 @@ BOOL Hojiro::func_ov078_02179f74() {
             }
             if (mUnk_5b8 == 6) {
                 mUnk_59c = 0x3000;
-                mModel.mUnk_90.mUnk_08 = mUnk_59c;
+                mModel.mFrameIndexCounter.mUnk_08 = mUnk_59c;
             }
             if (mUnk_5b8 == 0) {
                 mRotation.mAngleZ = 0;
@@ -333,7 +333,7 @@ BOOL Hojiro::func_ov078_02179f74() {
                 }
             }
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -345,7 +345,7 @@ BOOL Hojiro::AdvanceDefeatedFlightState() {
     }
     AdvanceVelocityY();
     AdvancePosByVelocity();
-    mModel.mUnk_90.func_0201feb8();
+    mModel.mFrameIndexCounter.func_0201feb8();
     RequestEndIfOutOfBounds(0);
     return TRUE;
 }
@@ -469,7 +469,7 @@ s32 Hojiro::TryInitOnCreate() {
         } else {
             SetCurrentFunc(&data_ov078_0217b5e8);
         }
-        mModel.mUnk_90.mUnk_08 = 0x2000;
+        mModel.mFrameIndexCounter.mUnk_08 = 0x2000;
     }
     return TRUE;
 }

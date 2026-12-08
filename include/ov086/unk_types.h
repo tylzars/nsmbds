@@ -53,7 +53,7 @@ public:
     void AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk0217ec9cFn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020194e0 mSandTornadoNsbmdAndNsbca;
+    /* 3f4 */ ModelRenderAnimation mSandTornadoNsbmdAndNsbca;
     /* 49c */ AnimationHolder mSandTornadoNsbta;
     /* 4c8 */ Unk0217ec9cFn mCurrentFunc;
     /* 4d0 */ Unk0217ec9cFn mPrevFunc;

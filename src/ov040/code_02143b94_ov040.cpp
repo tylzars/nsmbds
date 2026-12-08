@@ -119,10 +119,10 @@ BOOL UnkStruct_02146884::func_ov040_02144954(s32 a) {
                 }
                 break;
             case 2:
-                if (mPeachNsbmdAndNsbca.mUnk_90.func_0201fe34() != 0) {
+                if (mPeachNsbmdAndNsbca.mFrameIndexCounter.func_0201fe34() != 0) {
                     mUnk_564 = 30;
                     mStep = 3;
-                } else if (((u32) (mPeachNsbmdAndNsbca.mUnk_90.mUnk_04 << 4) >> 16) >= 8) {
+                } else if (((u32) (mPeachNsbmdAndNsbca.mFrameIndexCounter.mUnk_04 << 4) >> 16) >= 8) {
                     mRotation.mAngleY = mRotation.mAngleY - 0x200;
                     if (mRotation.mAngleY < 0x3000) {
                         mRotation.mAngleY = 0x3000;
@@ -151,7 +151,7 @@ BOOL UnkStruct_02146884::func_ov040_02144954(s32 a) {
                 AdvancePositionByAngle();
                 break;
         }
-        mPeachNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mPeachNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -227,7 +227,7 @@ BOOL UnkStruct_02146884::func_ov040_02144170(s32 a) {
                 }
                 break;
             case 3:
-                if (mPeachNsbmdAndNsbca.mUnk_90.func_0201fe34() != 0) {
+                if (mPeachNsbmdAndNsbca.mFrameIndexCounter.func_0201fe34() != 0) {
                     mPeachNsbmdAndNsbca.StartAnimation(7, 0, 0x1000, 0);
                     Vector *q = &GetObjectBySlot(0)->mPos;
                     Vector a;
@@ -258,7 +258,7 @@ BOOL UnkStruct_02146884::func_ov040_02144170(s32 a) {
                 }
                 break;
             case 5:
-                if (mPeachNsbmdAndNsbca.mUnk_90.func_0201fe34() != 0) {
+                if (mPeachNsbmdAndNsbca.mFrameIndexCounter.func_0201fe34() != 0) {
                     mPeachNsbmdAndNsbca.StartAnimation(9, 0, 0x1000, 0);
                     mUnk_564 = 10;
                     mStep = 6;
@@ -351,7 +351,7 @@ BOOL UnkStruct_02146884::func_ov040_02144170(s32 a) {
                 break;
         }
         if (mStep != 2) {
-            mPeachNsbmdAndNsbca.mUnk_90.func_0201feb8();
+            mPeachNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
         }
     }
     return TRUE;

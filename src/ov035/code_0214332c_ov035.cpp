@@ -152,7 +152,7 @@ BOOL Bakudan::func_ov035_021434ac(s32 a) {
             ReactToStomp();
             return TRUE;
         }
-        mBakudanNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mBakudanNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }

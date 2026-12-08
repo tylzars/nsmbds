@@ -147,7 +147,7 @@ BOOL TogeMetBody::func_ov068_02177cb0(s32 a) {
         } else {
             mUnk_7bd = (u16) ((0x2000 - mRotation.mAngleX) & 0xc000) >> 14;
         }
-        mTogeMetBodyNsbmdAndMetNsbca.mUnk_90.func_0201feb8();
+        mTogeMetBodyNsbmdAndMetNsbca.mFrameIndexCounter.func_0201feb8();
         if (mUnk_7bc != 0) {
             mRotation.mAngleX = FX_Atan2Idx(mUnk_4b4[mUnk_7bb].mY - mUnk_4a4.y, mUnk_4b4[mUnk_7bb].mX - mUnk_4a4.x);
             mCollider.func_ov000_020a4758(mRotation.mAngleX, 0, 0x8000);

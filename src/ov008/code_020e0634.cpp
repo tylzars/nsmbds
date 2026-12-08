@@ -313,8 +313,8 @@ BOOL Staffroll::EnterTextureState() {
     }
     mStaffrollNsbmdAndNsbca.StartAnimation(0, 0x40000000, 0x1000, 0);
     mStaffrollBackNsbmd.StartAnimation(0, 0x40000000, 0x1000, 0);
-    mStaffrollNsbmdAndNsbca.mUnk_90.mUnk_04 = 0;
-    mStaffrollBackNsbmd.mUnk_90.mUnk_04 = 0;
+    mStaffrollNsbmdAndNsbca.mFrameIndexCounter.mUnk_04 = 0;
+    mStaffrollBackNsbmd.mFrameIndexCounter.mUnk_04 = 0;
     mStaffrollNsbtp.StartAnimation(0, 0x40000000, 0, 1);
     mStaffrollNsbtp.SetFrameIndex(mTextureSlotIndex);
     if (mStartedEntryCount < mExtraFrameEntryCount) {
@@ -352,7 +352,7 @@ void Staffroll::AdvanceTextureState() {
             }
         }
     }
-    if (mStaffrollNsbmdAndNsbca.mUnk_90.func_0201fe34() != 0) {
+    if (mStaffrollNsbmdAndNsbca.mFrameIndexCounter.func_0201fe34() != 0) {
         if (mTextureEntryIndex == -1) {
             if (TryEnterState(2) != 0) {
                 mIsModelHidden = 1;
@@ -381,8 +381,8 @@ void Staffroll::AdvanceTextureState() {
             data_ov008_020f146c = 1;
         }
         mUploadPending = 0;
-        mStaffrollNsbmdAndNsbca.mUnk_90.func_0201feb8();
-        mStaffrollBackNsbmd.mUnk_90.func_0201feb8();
+        mStaffrollNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
+        mStaffrollBackNsbmd.mFrameIndexCounter.func_0201feb8();
         return;
     }
     mUploadFrames = mUploadFrames + 1;

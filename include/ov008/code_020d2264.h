@@ -122,8 +122,8 @@ public:
     /* d18 */ ModelRender mTreeNsbmd;
     /* da8 */ AnimationHolder mTreeNsbca;
     /* dd4 */ AnimationHolder mTreeNsbtp;
-    /* e00 */ UnkStruct_020194e0 mBuildings[4];
-    /* 10a0 */ UnkStruct_020194e0 mBridgeNsbmdAndNsbca;
+    /* e00 */ ModelRenderAnimation mBuildings[4];
+    /* 10a0 */ ModelRenderAnimation mBridgeNsbmdAndNsbca;
     /* 1148 */ ModelRender mMapPointNsbmd[4];
     /* 1388 */ AnimationHolder mMapPointNsbtp[4];
     /* 1438 */ ModelRender mMapDragonNsbmd[5];
@@ -131,8 +131,8 @@ public:
     /* 17e4 */ AnimationHolder mMapDragonNsbtp[5];
     /* 18c0 */ ModelRender mKinokoNsbmd[5];
     /* 1b90 */ ModelRender mWindowNsbmd;
-    /* 1c20 */ UnkStruct_020194e0 mPlayerCursorNsbmdAndMoveNsbca;
-    /* 1cc8 */ UnkStruct_020194e0 mRoamingCursorNsbmdAndMoveNsbca[2];
+    /* 1c20 */ ModelRenderAnimation mPlayerCursorNsbmdAndMoveNsbca;
+    /* 1cc8 */ ModelRenderAnimation mRoamingCursorNsbmdAndMoveNsbca[2];
     /* 1e18 */ u8 *mScriptPairPtr;
     /* 1e1c */ Vector mCursorPos;
     /* 1e2c */ Vector mRoamingPos[2];

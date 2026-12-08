@@ -47,9 +47,9 @@ public:
     BOOL AdvanceAnimationBeforeFlyBones(s32 a);
     BOOL SetCurrentFunc(Unk02148b1cFn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020194e0 mPotModel;
-    /* 49c */ UnkStruct_020194e0 mKoopaJrModel;
-    /* 544 */ UnkStruct_020194e0 mUnk_544;
+    /* 3f4 */ ModelRenderAnimation mPotModel;
+    /* 49c */ ModelRenderAnimation mKoopaJrModel;
+    /* 544 */ ModelRenderAnimation mUnk_544;
     /* 5ec */ ModelRender mBoneModels[5];
     /* 8bc */ UnkStruct_02018f28 mKoopaJrNsbva;
     /* 8d4 */ u8 pad_8d4[8];

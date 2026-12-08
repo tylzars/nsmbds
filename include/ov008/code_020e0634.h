@@ -28,7 +28,7 @@ public:
     BOOL InitPosAndStartAnimation();
     BOOL TryInitModelAndAnmEntries();
 
-    /* 00 */ UnkStruct_02018fb8 mModelAndAnimation;
+    /* 00 */ ModelRenderAnimationBlend mModelAndAnimation;
     /* c4 */ Vector mPos;
     /* d4 */ u8 mTransitionStarted;
     /* d5 */ u8 mTransitionFrames;
@@ -74,8 +74,8 @@ public:
     BOOL InitBuffersAndEnterState();
     BOOL TryInitModelsAndAnimations();
 
-    /* 00 */ UnkStruct_020194e0 mStaffrollNsbmdAndNsbca;
-    /* a8 */ UnkStruct_020194e0 mStaffrollBackNsbmd;
+    /* 00 */ ModelRenderAnimation mStaffrollNsbmdAndNsbca;
+    /* a8 */ ModelRenderAnimation mStaffrollBackNsbmd;
     /* 150 */ AnimationHolder mStaffrollNsbtp;
     /* 17c */ u16 mTextureTimer;
     /* 17e */ s16 mTextureEntryIndex;

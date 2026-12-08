@@ -255,7 +255,7 @@ BOOL SurfaceJumper::AdvanceMoveBelowSurface(s32 a) {
                 mRotation.mAngleX = v7;
                 func_02043604(&mRotation.mAngleX, v7, 0x40, 0x800);
             }
-            mPukupukuNsbmdAndNsbca.mUnk_90.func_0201feb8();
+            mPukupukuNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
             if (mRotation.mAngleY == data_ov000_020c4ec8[mFacing]) {
                 s32 v8 = 1;
                 if (mUnk_4c2 == 0) {
@@ -328,7 +328,7 @@ BOOL SurfaceJumper::AdvanceMoveBelowSurface(s32 a) {
                     SetCurrentFunc(func_ov050_02146c60_inline10(), v15);
                 }
             }
-            mPukupukuNsbmdAndNsbca.mUnk_90.func_0201feb8();
+            mPukupukuNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
         }
     }
     return TRUE;
@@ -387,7 +387,7 @@ BOOL SurfaceJumper::AdvanceDiveThenRise(s32 a) {
         s16 v6 = func_02043b6c(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]);
         mRotation.mAngleX = v6;
         func_02043604(&mRotation.mAngleX, v6, 0x10, 0x1000);
-        mPukupukuNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mPukupukuNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -468,7 +468,7 @@ BOOL SurfaceJumper::AdvanceJumpArc(s32 a) {
                 return TRUE;
             }
         }
-        mPukupukuNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mPukupukuNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }

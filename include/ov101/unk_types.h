@@ -123,7 +123,7 @@ public:
     void AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk02187180Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020194e0 mITekkyuNsbmdAndNsbca;
+    /* 3f4 */ ModelRenderAnimation mITekkyuNsbmdAndNsbca;
     /* 49c */ Unk02187180Fn mCurrentFunc;
     /* 4a4 */ Unk02187180Fn mPrevFunc;
     /* 4ac */ UnkStruct_02003080 mUnk_4ac[2];

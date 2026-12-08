@@ -636,12 +636,12 @@ BOOL SandWorm::AdvanceIntroRise() {
                 mPos.y = mRiseLimitPosY;
                 f = 1;
             }
-            if (mModel.mUnk_90.func_0201fe34() != 0 && f != 0) {
+            if (mModel.mFrameIndexCounter.func_0201fe34() != 0 && f != 0) {
                 ClearShakesWrapper();
                 mUnk_94c = 0;
                 SetCurrentFunc(&data_ov016_02133c00);
             }
-            mModel.mUnk_90.func_0201feb8();
+            mModel.mFrameIndexCounter.func_0201feb8();
         } else if (mHandlerTimer <= 0x20) {
             KeepEmittersAtHomeHeight();
         }
@@ -669,7 +669,7 @@ BOOL SandWorm::AdvanceIntroEnd() {
             mAttackTableIndex = ((AdvanceRandomAndSetCaller() & 0x7fff) * 6) >> 15;
             SetCurrentFunc(&data_ov016_02133c28);
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return 1;
 }
@@ -806,10 +806,10 @@ BOOL SandWorm::AdvanceRisePartial() {
                     mUnk_94c = 0;
                 }
             }
-            if (mModel.mUnk_90.func_0201fe34() != 0 && f != 0) {
+            if (mModel.mFrameIndexCounter.func_0201fe34() != 0 && f != 0) {
                 SetCurrentFunc(&data_ov016_02133c38);
             }
-            mModel.mUnk_90.func_0201feb8();
+            mModel.mFrameIndexCounter.func_0201feb8();
         } else {
             KeepEmittersAtHomeHeight();
         }
@@ -878,7 +878,7 @@ BOOL SandWorm::AdvancePartialRiseHold() {
                 }
             }
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return 1;
 }
@@ -920,13 +920,13 @@ BOOL SandWorm::AdvanceRiseFull() {
                     mUnk_94c = 0;
                 }
             }
-            if (mModel.mUnk_90.func_0201fe34() != 0 && f != 0) {
+            if (mModel.mFrameIndexCounter.func_0201fe34() != 0 && f != 0) {
                 SetCurrentFunc(&data_ov016_02133c28);
             }
             Vector v(mPos);
             v.y = mHomePos.y - 0x8000;
             mThirdEmitterEntry = KeepOrCreateSecondEmitterEntry(mThirdEmitterEntry, 0x1f, v, 0, 0, 0, 0);
-            mModel.mUnk_90.func_0201feb8();
+            mModel.mFrameIndexCounter.func_0201feb8();
         } else {
             KeepEmittersAtHomeHeight();
         }
@@ -981,7 +981,7 @@ BOOL SandWorm::AdvanceAimAndShoot() {
                 mAimAngleStored = 0;
             }
         } else {
-            s32 r = (mModel.mUnk_90.mUnk_04 + 0x1000) & -0x1000;
+            s32 r = (mModel.mFrameIndexCounter.mUnk_04 + 0x1000) & -0x1000;
             if (r == 0xc000 && mLastShotFrame != r) {
                 s16 h = mAimAngle;
                 Vector v(mShotNodePos);
@@ -993,11 +993,11 @@ BOOL SandWorm::AdvanceAimAndShoot() {
                 mLastShotFrame = r;
                 StartSoundId(0xc5, &mPos);
             }
-            if (mModel.mUnk_90.func_0201fe34() != 0) {
+            if (mModel.mFrameIndexCounter.func_0201fe34() != 0) {
                 SetCurrentFunc(&data_ov016_02133bf0);
                 mNodeRotationActive = 0;
             }
-            mModel.mUnk_90.func_0201feb8();
+            mModel.mFrameIndexCounter.func_0201feb8();
         }
     }
     return 1;
@@ -1019,7 +1019,7 @@ BOOL SandWorm::AdvanceHoldBeforeSubmerge() {
             mVelocity.x = 0;
             SetCurrentFunc(&data_ov016_02133c18);
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return 1;
 }
@@ -1047,14 +1047,14 @@ BOOL SandWorm::AdvanceSubmerge() {
         if (mPos.y < mHiddenPosY + 0x8000) {
             RemovePartColliders();
         }
-        if (mModel.mUnk_90.func_0201fe34() != 0 && f != 0) {
+        if (mModel.mFrameIndexCounter.func_0201fe34() != 0 && f != 0) {
             if (mUnk_94c != 0) {
                 ClearShakesWrapper();
                 mUnk_94c = 0;
             }
             SetCurrentFunc(&data_ov016_02133be0);
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return 1;
 }
@@ -1089,10 +1089,10 @@ BOOL SandWorm::AdvanceFallToHidden() {
             mPos.y = mHiddenPosY;
             f = 1;
         }
-        if (mModel.mUnk_90.func_0201fe34() != 0 && f != 0) {
+        if (mModel.mFrameIndexCounter.func_0201fe34() != 0 && f != 0) {
             SetCurrentFunc(&data_ov016_02133be0);
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return 1;
 }
@@ -1129,11 +1129,11 @@ BOOL SandWorm::AdvanceCarryPlayerDown() {
         if (mPos.y <= mCarryStartPosY - 0x8000) {
             mPos.y = mCarryStartPosY - 0x8000;
         }
-        s32 r = (mModel.mUnk_90.mUnk_04 + 0x1000) & -0x1000;
+        s32 r = (mModel.mFrameIndexCounter.mUnk_04 + 0x1000) & -0x1000;
         if (r == 0xf000) {
             SetCurrentFunc(&data_ov016_02133c20);
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return 1;
 }
@@ -1190,11 +1190,11 @@ BOOL SandWorm::AdvanceThrowPlayerAway() {
         }
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mModel.mUnk_90.func_0201fe34() != 0 && f != 0) {
+        if (mModel.mFrameIndexCounter.func_0201fe34() != 0 && f != 0) {
             mVelocity.x = 0;
             SetCurrentFunc(&data_ov016_02133c18);
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return 1;
 }
@@ -1221,7 +1221,7 @@ BOOL SandWorm::AdvanceStopThenSubmerge() {
         if (mTargetVelocity.x == mVelocity.x) {
             SetCurrentFunc(&data_ov016_02133c18);
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return 1;
 }
@@ -1281,13 +1281,13 @@ BOOL SandWorm::AdvanceSquash() {
                 RemovePartColliders();
             }
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return 1;
 }
 
 void SandWorm::StartSoundAtFrame() {
-    s32 r = (mModel.mUnk_90.mUnk_04 + 0x1000) & -0x1000;
+    s32 r = (mModel.mFrameIndexCounter.mUnk_04 + 0x1000) & -0x1000;
     if (r != 0x30000 && r != 0x41000) {
         return;
     }
@@ -1331,7 +1331,7 @@ BOOL SandWorm::AdvanceDefeat() {
             mPos.y = mRiseLimitPosY;
             f = 1;
         }
-        s32 r = (mModel.mUnk_90.mUnk_04 + 0x1000) & -0x1000;
+        s32 r = (mModel.mFrameIndexCounter.mUnk_04 + 0x1000) & -0x1000;
         if (r >= 0x3c000) {
             UpdateDefeatParts();
         }
@@ -1339,7 +1339,7 @@ BOOL SandWorm::AdvanceDefeat() {
         if (r >= 0x40000 && f != 0) {
             SetCurrentFunc(&data_ov016_02133bf8);
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return 1;
 }
@@ -1451,7 +1451,7 @@ BOOL SandWorm::AdvanceDefeatFinish() {
             CreateWithStartValues(0x5d, 0, &v, 0, 0, 0);
             RequestEndAndAdjustEntry(1);
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return 1;
 }

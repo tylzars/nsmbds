@@ -313,7 +313,7 @@ public:
     void AdvanceFirstAnimation();
     void AdvanceHoldThenStartFirstAnimation();
 
-    /* 120 */ UnkStruct_020194e0 mKoopajrDemoNsbmdAndKoopajrTtlNsbca;
+    /* 120 */ ModelRenderAnimation mKoopajrDemoNsbmdAndKoopajrTtlNsbca;
     /* 1c8 */ Unk020d52d0Fn mStateHandler;
     /* 1d0 */ s32 mStateNumber;
     /* 1d4 */ TitleSequence *mCreator;
@@ -444,7 +444,7 @@ public:
     void StopAndStartNoticeAfterFrames();
     void StartOnCreatorHalt();
 
-    /* 120 */ UnkStruct_020194e0 mPeachNsbmdAndPeachTtlNsbca;
+    /* 120 */ ModelRenderAnimation mPeachNsbmdAndPeachTtlNsbca;
     /* 1c8 */ Unk020d76e0Fn mStateHandler;
     /* 1d0 */ s32 mStateNumber;
     /* 1d4 */ TitleSequence *mCreator;
@@ -511,7 +511,7 @@ public:
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTexture();
 
-    /* 120 */ UnkStruct_020194e0 mKinojiNsbmdAndNsbca;
+    /* 120 */ ModelRenderAnimation mKinojiNsbmdAndNsbca;
     /* 1c8 */ TitleSequence *mCreator;
     /* 1cc */ KinojiEntry mEntries[5];
 };
@@ -556,7 +556,7 @@ public:
     virtual void NotifyEndRequested();
     virtual s32 TryCreateModelsOrLocateTexture();
 
-    /* 120 */ UnkStruct_020194e0 mSHanaNsbmdAndNsbca;
+    /* 120 */ ModelRenderAnimation mSHanaNsbmdAndNsbca;
     /* 1c8 */ TitleSequence *mCreator;
     /* 1cc */ UnkStruct_020a0edc *mTriggerObject;
 };
@@ -606,7 +606,7 @@ public:
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTexture();
 
-    /* 120 */ UnkStruct_020194e0 mTtlBirdNsbmdAndNsbca;
+    /* 120 */ ModelRenderAnimation mTtlBirdNsbmdAndNsbca;
     /* 1c8 */ TitleSequence *mCreator;
     /* 1cc */ TtlBirdEntry mEntries[2];
 };

@@ -48,7 +48,7 @@ public:
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0213f470Fn *a);
 
-    /* 4bc */ UnkStruct_020194e0 mKaronHeadNsbmdAndNsbca;
+    /* 4bc */ ModelRenderAnimation mKaronHeadNsbmdAndNsbca;
     /* 564 */ TileContact mUnk_564;
     /* 61c */ LineAttachment mUnk_61c;
     /* 650 */ Vector mUnk_650;

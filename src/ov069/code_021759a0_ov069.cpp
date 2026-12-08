@@ -427,7 +427,7 @@ void Gorem::EnterCrouchStateOnContact() {
         return;
     }
     SetCurrentFunc(&gCrouchThenLeapFuncEntry);
-    mModel.mUnk_90.mUnk_04 = 0;
+    mModel.mFrameIndexCounter.mUnk_04 = 0;
 }
 
 void Gorem::StartMoveAwayFromPlayerOnContact() {
@@ -501,7 +501,7 @@ BOOL Gorem::AdvanceUntilPlayerNear() {
         }
         StartMoveAwayFromPlayerOnContact();
         RefreshHeadBoundsFixed();
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -543,7 +543,7 @@ BOOL Gorem::AdvanceWhilePlayerNear() {
         }
         StartMoveAwayFromPlayerOnContact();
         StartSoundIdUnlessRunning(0xb2, &mPos);
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -555,7 +555,7 @@ BOOL Gorem::AdvanceCrouchThenLeap() {
         mModel.StartAnimation(3, 0x40000000, 0x800, 0);
         mUnk_702 = 0;
         if (mPlayerContactTimer == 0) {
-            mModel.mUnk_90.mUnk_04 = mModel.mUnk_90.GetFrameCount() << 12;
+            mModel.mFrameIndexCounter.mUnk_04 = mModel.mFrameIndexCounter.GetFrameCount() << 12;
             mUnk_702 = 1;
         }
         RefreshHeadBoundsFromNode();
@@ -576,7 +576,7 @@ BOOL Gorem::AdvanceCrouchThenLeap() {
         }
         if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
             TryBoostOnContact(1);
-            if (mModel.mUnk_90.func_0201fe34() != 0) {
+            if (mModel.mFrameIndexCounter.func_0201fe34() != 0) {
                 mColliderBox.mFlags = 0;
                 mColliderBox.mFirst = (((s64) mScale.y * 0xc000 + 0x800) >> 12);
                 mColliderBox.mSecond = (((s64) mScale.x * 0x8000 + 0x800) >> 12);
@@ -598,7 +598,7 @@ BOOL Gorem::AdvanceCrouchThenLeap() {
             }
         }
         RefreshHeadBoundsFromNode();
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -633,7 +633,7 @@ BOOL Gorem::AdvanceLeap() {
         }
         AdvanceRotationIfRotating();
         RefreshHeadBoundsFromNode();
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -650,7 +650,7 @@ BOOL Gorem::AdvanceLandAnimation() {
             mVelocity.y = 0;
         }
         if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
-            if (mModel.mUnk_90.func_0201fe34() != 0) {
+            if (mModel.mFrameIndexCounter.func_0201fe34() != 0) {
                 if (mPlayerContactTimer != 0) {
                     SetCurrentFunc(&gHoldThenMatchFacingFuncEntry);
                     mHoldTimer = 0x80;
@@ -661,7 +661,7 @@ BOOL Gorem::AdvanceLandAnimation() {
         }
         AdvanceRotationIfRotating();
         RefreshHeadBoundsFromNode();
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -695,7 +695,7 @@ BOOL Gorem::AdvanceHoldThenMatchFacing() {
             }
         }
         RefreshHeadBoundsFromNode();
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -744,7 +744,7 @@ BOOL Gorem::AdvanceStride() {
                     mHoldTimer = 0x10;
                 }
             }
-            s32 animationFrame = (mModel.mUnk_90.mUnk_04 + 0x1000) & -0x1000;
+            s32 animationFrame = (mModel.mFrameIndexCounter.mUnk_04 + 0x1000) & -0x1000;
             if (animationFrame == 0x1000 || animationFrame == 0xd000) {
                 if (mLastFootstepFrame != animationFrame) {
                     StartSoundId(0xb0, &mPos);
@@ -753,7 +753,7 @@ BOOL Gorem::AdvanceStride() {
             }
         }
         RefreshHeadBoundsFromNode();
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -778,7 +778,7 @@ BOOL Gorem::AdvanceFlipFacingAndRotate() {
             }
         }
         RefreshHeadBoundsFromNode();
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -799,7 +799,7 @@ BOOL Gorem::AdvanceRotateToZero() {
             SetCurrentFunc(&gReverseAnimationFuncEntry);
         }
         RefreshHeadBoundsFromNode();
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -809,7 +809,7 @@ BOOL Gorem::AdvanceReverseAnimation() {
     if (step == 0) {
         mCurrentFuncStep = step + 1;
         mVelocity.x = 0;
-        mModel.StartAnimation(3, 0x40000000, -0x800, mModel.mUnk_90.GetFrameCount());
+        mModel.StartAnimation(3, 0x40000000, -0x800, mModel.mFrameIndexCounter.GetFrameCount());
         mColliderBox.mFlags = 0;
         mColliderBox.mFirst = (((s64) mScale.y * 0x8000 + 0x800) >> 12);
         mColliderBox.mSecond = (((s64) mScale.x * 0x8000 + 0x800) >> 12);
@@ -830,7 +830,7 @@ BOOL Gorem::AdvanceReverseAnimation() {
             mVelocity.y = 0;
             CreateLandingEmitterIfAirborne();
         }
-        if (mModel.mUnk_90.func_0201fe34() != 0 && (mMainTileContact.mContactFlags & 0x1f40) != 0) {
+        if (mModel.mFrameIndexCounter.func_0201fe34() != 0 && (mMainTileContact.mContactFlags & 0x1f40) != 0) {
             Unk02178464Fn *entry = mCurrentFuncEntry;
             BOOL isReverseEntry = entry == &gReverseAnimationFuncEntry;
             if (isReverseEntry) {
@@ -840,7 +840,7 @@ BOOL Gorem::AdvanceReverseAnimation() {
         }
         RefreshHeadBoundsFromNode();
         if (mAnimationHoldTimer == 0) {
-            mModel.mUnk_90.func_0201feb8();
+            mModel.mFrameIndexCounter.func_0201feb8();
         }
     }
     return TRUE;
@@ -881,7 +881,7 @@ BOOL Gorem::AdvanceHoldAfterHeadRemoved() {
             }
         }
         RefreshHeadBoundsFromNode();
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }

@@ -543,7 +543,7 @@ BOOL KoopaJr::RaiseAnimationSpeed(s32 a, s32 b) {
     if (mAnimationSpeed >= b) {
         mAnimationSpeed = b;
     }
-    mModel.mUnk_90.mUnk_08 = mAnimationSpeed;
+    mModel.mFrameIndexCounter.mUnk_08 = mAnimationSpeed;
     return TRUE;
 }
 
@@ -552,7 +552,7 @@ BOOL KoopaJr::LowerAnimationSpeed(s32 a) {
     if (mAnimationSpeed <= 0) {
         mAnimationSpeed = 0;
     }
-    mModel.mUnk_90.mUnk_08 = mAnimationSpeed;
+    mModel.mFrameIndexCounter.mUnk_08 = mAnimationSpeed;
     return TRUE;
 }
 
@@ -565,7 +565,7 @@ BOOL KoopaJr::func_ov028_0213fc3c(const TileBoundsRecord *a) {
 }
 
 void KoopaJr::StartRunSoundAtFrame() {
-    s32 v1 = (mModel.mUnk_90.mUnk_04 + 0x1000) & -0x1000;
+    s32 v1 = (mModel.mFrameIndexCounter.mUnk_04 + 0x1000) & -0x1000;
     if (v1 != 0x3000 && v1 != 0xd000) {
         return;
     }
@@ -743,7 +743,7 @@ BOOL KoopaJr::AdvanceIntro() {
             if ((mFlagMask & gFlags) != 0) {
                 SetCurrentFunc(&data_ov028_021415b0);
             }
-            mModel.mUnk_90.func_0201feb8();
+            mModel.mFrameIndexCounter.func_0201feb8();
             return TRUE;
         }
         s32 v1[2];
@@ -751,7 +751,7 @@ BOOL KoopaJr::AdvanceIntro() {
         if (mAttackTimer != 0) {
             mAttackTimer = mAttackTimer - 1;
         }
-        s32 v3 = (mModel.mUnk_90.mUnk_04 + 0x1000) & -0x1000;
+        s32 v3 = (mModel.mFrameIndexCounter.mUnk_04 + 0x1000) & -0x1000;
         if (mIntroSoundStarted == 0 && v3 >= 0x8000) {
             StartSoundId(0x193, &mPos);
             mIntroSoundStarted = 1;
@@ -767,7 +767,7 @@ BOOL KoopaJr::AdvanceIntro() {
                 data_ov000_020ca28c = 1;
             }
         } else if (mIntroStep == 1) {
-            if (mModel.mUnk_90.func_0201fe34() != 0) {
+            if (mModel.mFrameIndexCounter.func_0201fe34() != 0) {
                 mModel.StartAnimation(0, 0, 0x800, 0);
                 mCollider.mUnk_14.mCategoryMask = mCollider.mUnk_14.mCategoryMask | 0x80;
                 mCollider.mUnk_14.mSecondCategoryMask = mCollider.mUnk_14.mSecondCategoryMask | 2;
@@ -792,7 +792,7 @@ BOOL KoopaJr::AdvanceIntro() {
                 }
             }
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -839,7 +839,7 @@ BOOL KoopaJr::AdvanceReady() {
         } else {
             TryFinishRotation(1);
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -848,7 +848,7 @@ BOOL KoopaJr::AdvanceJumpThenRun() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mModel.StartAnimation(7, 0, 0x1000, 0);
-        mModel.mUnk_90.mUnk_08 = data_ov028_02140f20[mDamageLevel];
+        mModel.mFrameIndexCounter.mUnk_08 = data_ov028_02140f20[mDamageLevel];
         mVelocity.x = 0;
         mVelocity.y = 0x3000;
         mVelocity.z = 0;
@@ -862,7 +862,7 @@ BOOL KoopaJr::AdvanceJumpThenRun() {
             CreateEmitterAt(0xa0, &mPos);
             SetCurrentFunc(&data_ov028_02141510);
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -912,7 +912,7 @@ BOOL KoopaJr::AdvanceRunAtFixedSpeed() {
                 }
             }
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -1033,7 +1033,7 @@ BOOL KoopaJr::AdvanceRunTowardPlayer() {
                 }
             }
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -1077,7 +1077,7 @@ BOOL KoopaJr::AdvanceSlowToStop() {
         if (mVelocity.x == 0 && mRotating == 0) {
             SetCurrentFunc(&data_ov028_021415b0);
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -1093,13 +1093,13 @@ BOOL KoopaJr::AdvanceJumpStart() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         func_ov000_020991f8();
-        if (mModel.mUnk_90.func_0201fe34() != 0) {
+        if (mModel.mFrameIndexCounter.func_0201fe34() != 0) {
             SetCurrentFunc(&data_ov028_021415c8);
         }
         if (mHoldTimer != 0) {
             mHoldTimer = mHoldTimer - 1;
         } else {
-            mModel.mUnk_90.func_0201feb8();
+            mModel.mFrameIndexCounter.func_0201feb8();
         }
     }
     return TRUE;
@@ -1131,7 +1131,7 @@ BOOL KoopaJr::AdvanceJumpAirborne() {
             StartSoundId(0x37, &mPos);
             CreateEmitterAt(0xa0, &mPos);
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -1145,10 +1145,10 @@ BOOL KoopaJr::AdvanceJumpLanding() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         func_ov000_020991f8();
-        if (mModel.mUnk_90.func_0201fe34() != 0) {
+        if (mModel.mFrameIndexCounter.func_0201fe34() != 0) {
             SetCurrentFunc(&data_ov028_021415b0);
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -1168,11 +1168,11 @@ BOOL KoopaJr::AdvanceProjectileBegin() {
         AdvancePositionByAngle();
         func_ov000_020991f8();
         if (TryStartAttack() == 0) {
-            if (mModel.mUnk_90.func_0201fe34() != 0) {
+            if (mModel.mFrameIndexCounter.func_0201fe34() != 0) {
                 SetCurrentFunc(&data_ov028_021415a8);
             }
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -1221,7 +1221,7 @@ BOOL KoopaJr::AdvanceProjectileHold() {
             CreateProjectile();
             mProjectileColliderTimer = 0x1c;
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -1234,7 +1234,7 @@ BOOL KoopaJr::AdvanceProjectileThrow() {
         } else {
             mModel.StartAnimation(1, 0x40000000, 0x800, 0);
         }
-        mModel.mUnk_90.mUnk_08 = data_ov028_02140f2c[mDamageLevel];
+        mModel.mFrameIndexCounter.mUnk_08 = data_ov028_02140f2c[mDamageLevel];
         mProjectileId = 0;
         StartSoundId(0x191, &mPos);
     } else if (mCurrentFuncStep != -1) {
@@ -1242,11 +1242,11 @@ BOOL KoopaJr::AdvanceProjectileThrow() {
         AdvancePositionByAngle();
         func_ov000_020991f8();
         if (TryStartAttack() == 0) {
-            if (mProjectileCreated == 0 && ((mModel.mUnk_90.mUnk_04 + 0x1000) & -0x1000) >= 0x4000) {
+            if (mProjectileCreated == 0 && ((mModel.mFrameIndexCounter.mUnk_04 + 0x1000) & -0x1000) >= 0x4000) {
                 CreateProjectile();
                 mProjectileColliderTimer = 0x10;
             }
-            if (mModel.mUnk_90.func_0201fe34() != 0) {
+            if (mModel.mFrameIndexCounter.func_0201fe34() != 0) {
                 SetCurrentFunc(&data_ov028_021415b0);
                 mAttackTimer = 0x40;
             }
@@ -1254,7 +1254,7 @@ BOOL KoopaJr::AdvanceProjectileThrow() {
             CreateProjectile();
             mProjectileColliderTimer = 0x1c;
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -1313,7 +1313,7 @@ BOOL KoopaJr::AdvanceGuard() {
         if (mGuardTimer != 0) {
             mGuardTimer = mGuardTimer - 1;
         }
-        s32 v2 = (mModel.mUnk_90.mUnk_04 + 0x1000) & -0x1000;
+        s32 v2 = (mModel.mFrameIndexCounter.mUnk_04 + 0x1000) & -0x1000;
         if (v2 >= 0x3000 && v2 <= 0x16000) {
             mFirstGuardEmitterEntry = func_02022890(mFirstGuardEmitterEntry, 0x52, mPos, 0, 0, 0, 0);
             mSecondGuardEmitterEntry = func_02022890(mSecondGuardEmitterEntry, 0x53, mPos, 0, 0, 0, 0);
@@ -1322,14 +1322,14 @@ BOOL KoopaJr::AdvanceGuard() {
         if (v2 >= 0x7000) {
             *mKoopaJrNsbva.mAnimationObject = 0x2000;
         }
-        if (mModel.mUnk_90.func_0201fe34() != 0) {
+        if (mModel.mFrameIndexCounter.func_0201fe34() != 0) {
             if (mGuardTimer == 0) {
                 SetCurrentFunc(&data_ov028_02141590);
             } else {
                 StartSoundIdUnlessRunning(0x3a, &mPos);
             }
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -1337,9 +1337,9 @@ BOOL KoopaJr::AdvanceGuard() {
 BOOL KoopaJr::AdvanceGuardEnd() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mModel.mUnk_90.mUnk_08 = data_ov028_02140f58[mKind];
-        mModel.mUnk_90.mUnk_04 = mModel.mUnk_90.GetFrameCount() << 12;
-        mGuardRepeatFrame = mModel.mUnk_90.GetFrameCount() - 0x5000;
+        mModel.mFrameIndexCounter.mUnk_08 = data_ov028_02140f58[mKind];
+        mModel.mFrameIndexCounter.mUnk_04 = mModel.mFrameIndexCounter.GetFrameCount() << 12;
+        mGuardRepeatFrame = mModel.mFrameIndexCounter.GetFrameCount() - 0x5000;
         StartSoundId(0x3b, &mPos);
     } else if (mCurrentFuncStep == -1) {
         s32 v7 = MUL_FIXED12_ROUNDED(mRotation.mAngleY, 0x800);
@@ -1374,7 +1374,7 @@ BOOL KoopaJr::AdvanceGuardEnd() {
                 mRotating = 1;
             }
         }
-        s32 v2 = (mModel.mUnk_90.mUnk_04 + 0x1000) & -0x1000;
+        s32 v2 = (mModel.mFrameIndexCounter.mUnk_04 + 0x1000) & -0x1000;
         mAnimationFrame = v2;
         BOOL v3 = TRUE;
         if (mDamageLevel == 2) {
@@ -1391,18 +1391,18 @@ BOOL KoopaJr::AdvanceGuardEnd() {
             }
             if (v6 <= 0x18 && (v5->mMainTileContact.mContactFlags & 0x1f40) == 0) {
                 SetCurrentFunc(&data_ov028_02141598);
-                mModel.mUnk_90.mUnk_04 = mModel.mUnk_90.GetFrameCount() << 12;
+                mModel.mFrameIndexCounter.mUnk_04 = mModel.mFrameIndexCounter.GetFrameCount() << 12;
             }
         }
         if (v2 < 0x7000) {
             *mKoopaJrNsbva.mAnimationObject = mDefaultVisibilityFrame;
         }
-        if (mModel.mUnk_90.func_0201fe34() != 0) {
+        if (mModel.mFrameIndexCounter.func_0201fe34() != 0) {
             if (func_ov028_0213c0f0_inline(mCurrentFuncEntry, &data_ov028_02141590) != 0) {
                 SetCurrentFunc(&data_ov028_021415b0);
             }
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -1419,10 +1419,10 @@ BOOL KoopaJr::AdvanceKnockedUp() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         func_ov000_020991f8();
-        if (mModel.mUnk_90.func_0201fe34() != 0) {
+        if (mModel.mFrameIndexCounter.func_0201fe34() != 0) {
             SetCurrentFunc(&data_ov028_02141578);
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -1469,7 +1469,7 @@ BOOL KoopaJr::AdvanceStunned() {
             SetCurrentFunc(&data_ov028_02141598);
         }
         mStunnedEmitterEntry = func_02022890(mStunnedEmitterEntry, 0x54, mPos, 0, 0, 0, 0);
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -1544,7 +1544,7 @@ BOOL KoopaJr::AdvanceHurtAfterStomp() {
             }
         }
         if (mPlayerReleaseTimer <= 1) {
-            mModel.mUnk_90.func_0201feb8();
+            mModel.mFrameIndexCounter.func_0201feb8();
         }
     }
     return TRUE;
@@ -1561,11 +1561,11 @@ BOOL KoopaJr::AdvanceAnimationThenReady() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         func_ov000_020991f8();
-        if (mModel.mUnk_90.func_0201fe34() != 0) {
+        if (mModel.mFrameIndexCounter.func_0201fe34() != 0) {
             SetCurrentFunc(&data_ov028_021415b0);
             mAttackTimer = 0x20;
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -1611,7 +1611,7 @@ BOOL KoopaJr::AdvanceDefeatGroundContacts() {
                 } else {
                     mVelocity.y = 0x800;
                     mEndStep = 2;
-                    mModel.mUnk_90.ReplaceClampBits(0x40000000);
+                    mModel.mFrameIndexCounter.ReplaceClampBits(0x40000000);
                 }
                 if (mScripted != 0) {
                     mEndStep = 3;
@@ -1625,7 +1625,7 @@ BOOL KoopaJr::AdvanceDefeatGroundContacts() {
             }
         } else if (mEndStep == 2) {
             if ((func_ov000_020991f8() & 1) != 0) {
-                if (mModel.mUnk_90.func_0201fe34() != 0) {
+                if (mModel.mFrameIndexCounter.func_0201fe34() != 0) {
                     v1 = 1;
                 }
             }
@@ -1650,7 +1650,7 @@ BOOL KoopaJr::AdvanceDefeatGroundContacts() {
         if (mEndStep != 3) {
             mRotation.mAngleX = mSpinAngle;
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -1700,10 +1700,10 @@ BOOL KoopaJr::AdvanceAnimationAfterSignal() {
                 StartSoundId(0x36, &mPos);
             }
         } else {
-            if (((mModel.mUnk_90.mUnk_04 + 0x1000) & -0x1000) == 0x34000) {
+            if (((mModel.mFrameIndexCounter.mUnk_04 + 0x1000) & -0x1000) == 0x34000) {
                 StartSoundId(0x3d, &mPos);
             }
-            if (mModel.mUnk_90.func_0201fe34() != 0) {
+            if (mModel.mFrameIndexCounter.func_0201fe34() != 0) {
                 BOOL v2 = 0;
                 if (mRotation.mAngleY != data_ov000_020c4ec8[0]) {
                     v2 = 1;
@@ -1715,7 +1715,7 @@ BOOL KoopaJr::AdvanceAnimationAfterSignal() {
                 }
             }
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -1739,7 +1739,7 @@ BOOL KoopaJr::AdvanceRotateToFaceRight() {
         if (TryFinishRotation(1) != 0) {
             SetCurrentFunc(&data_ov028_02141550);
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -1759,10 +1759,10 @@ BOOL KoopaJr::AdvanceExitJumpStart() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         func_ov000_020991f8();
-        if (mModel.mUnk_90.func_0201fe34() != 0) {
+        if (mModel.mFrameIndexCounter.func_0201fe34() != 0) {
             SetCurrentFunc(&data_ov028_02141508);
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -1798,7 +1798,7 @@ BOOL KoopaJr::AdvanceJumpOutOfView() {
             SetCurrentFunc(&data_ov028_02141548);
             data_ov000_020ca28c = 0;
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -1856,7 +1856,7 @@ BOOL KoopaJr::AdvanceRunOffAndEnd() {
                 RequestEnd();
             }
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -1865,7 +1865,7 @@ BOOL KoopaJr::AdvanceDefeatedFlightState() {
     mRotation.mAngleX = mRotation.mAngleX + 0x300;
     AdvanceVelocityY();
     AdvancePosByVelocity();
-    mModel.mUnk_90.func_0201feb8();
+    mModel.mFrameIndexCounter.func_0201feb8();
     if (IsOutsideView() != 0) {
         mVisible = 0;
         mBehaviorState = 0;

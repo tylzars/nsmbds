@@ -24,7 +24,7 @@ public:
     void AdvanceCurrentFunc();
     BOOL SetCurrentFunc(Unk02140d3cFn a);
 
-    /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
+    /* 3f4 */ ModelRenderAnimation mUnk_3f4;
     /* 49c */ Unk02140d3cFn mCurrentFunc;
     /* 4a4 */ s16 mUnk_4a4;
     /* 4a6 */ s16 mUnk_4a6;

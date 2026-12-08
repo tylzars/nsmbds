@@ -464,10 +464,10 @@ BOOL Togezo::AdvanceMoveUntilWallOrTile() {
         }
         if (mTimer != 0) {
             if ((mMainTileContact.mContactFlags & 0x1f40) == 0) {
-                mTogezoNsbmdAndNsbca.mUnk_90.func_0201feb8();
+                mTogezoNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
             }
         } else {
-            mTogezoNsbmdAndNsbca.mUnk_90.func_0201feb8();
+            mTogezoNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
         }
     }
     return 1;
@@ -609,7 +609,7 @@ BOOL Togezo::AdvanceMoveAlongCeiling() {
             StartSlideFromStriker((ReactiveObject *) secondNearestObject);
             return 1;
         }
-        mTogezoNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mTogezoNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     }
     return 1;
 }
@@ -780,7 +780,7 @@ BOOL Togezo::AdvanceFlipFacingAndRotateYaw() {
         mFacing = mFacing ^ 1;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
-        mTogezoNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mTogezoNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
         if (mModelKind == 4) {
             u32 eventBits = data_ov000_020ca2c0;
             if (((eventBits & 10) != 0 && ((1 << mContainingRectId) & data_ov000_020ca2c4[0]) != 0) ||

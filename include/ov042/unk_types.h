@@ -118,7 +118,7 @@ public:
     BOOL AdvanceRollAndReflect();
     BOOL AdvanceUntilNotCarried();
 
-    /* 3f4 */ UnkStruct_020194e0 mTogezoNsbmdAndNsbca;
+    /* 3f4 */ ModelRenderAnimation mTogezoNsbmdAndNsbca;
     /* 49c */ ModelRender mPaipoNsbmd;
     /* 52c */ ModelRender mTogezoShellNsbmd;
     /* 5bc */ Unk021526e0Fn mCurrentFunc;

@@ -25,7 +25,7 @@ const TileBoundsRecord data_ov071_021792b0 = {0, 0, 0};
 const TileBoundsRecord data_ov071_021792bc = {0, 0, 0x10000};
 const TileBoundsRecord data_ov071_021792c8 = {0, 0x8000, 0x8000};
 const ColliderParams data_ov071_021792d4 = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0xd3, 0xfffe, 0, func_ov000_02098c78};
-const u16 data_ov071_021792a4[] = {0, 0x20};
+const u16 gKabochanPaletteOffsetByIndex[] = {0, 0x20};
 const s16 data_ov071_021792a8[] = {0x200, -0x200};
 const s16 data_ov071_021792ac[] = {0x2000, -0x2000};
 
@@ -201,7 +201,7 @@ BOOL Kabochan::func_ov071_0217892c(s32 a) {
         if (v2 != 0) {
             SetCurrentFunc(&Kabochan::func_ov071_02178824, 0);
         }
-        mKabochanNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mKabochanNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -223,7 +223,7 @@ BOOL Kabochan::func_ov071_02178824(s32 a) {
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        mKabochanNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mKabochanNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -269,9 +269,9 @@ s32 Kabochan::TryInitOnCreate() {
 
 u16 gKabochanTexPlttBase;
 
-void UnkStruct_020194e0::func_ov071_02178678(u32 b, s32 c) {
+void ModelRenderAnimation::SetKabochanTexPlttBase(u32 b, s32 c) {
     NNSG3dResMatData *v1 = GetMatData(b);
-    u16 v2 = data_ov071_021792a4[c];
+    u16 v2 = gKabochanPaletteOffsetByIndex[c];
     v1->mTexPlttBase = v2 + gKabochanTexPlttBase;
 }
 
@@ -329,7 +329,7 @@ BOOL Kabochan::AdvanceNormalState() {
 }
 
 s32 Kabochan::DrawObject() {
-    mKabochanNsbmdAndNsbca.func_ov071_02178678(0, 2 - mUnk_4c9);
+    mKabochanNsbmdAndNsbca.SetKabochanTexPlttBase(0, 2 - mUnk_4c9);
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     ConcatRotationsYXZ(&data_0208b6e8, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
     mKabochanNsbmdAndNsbca.mDrawMatrix = data_0208b6e8;

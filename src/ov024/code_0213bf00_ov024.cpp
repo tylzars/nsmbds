@@ -216,7 +216,7 @@ BOOL Karon::func_ov024_0213d070() {
                 SetCurrentFunc(&data_ov024_0213fa80);
             }
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -235,7 +235,7 @@ BOOL Karon::func_ov024_0213cfbc() {
         if (AdvanceRotationToLimit(data_ov024_0213f0dc, data_ov024_0213f0d8) != 0) {
             SetCurrentFunc(&data_ov024_0213fa88);
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -321,7 +321,7 @@ void Karon::func_ov024_0213cc5c() {
     if (mUnk_6be == 0) {
         return;
     }
-    u32 v1 = (u32) (mModel.mUnk_90.mUnk_04 << 4) >> 16;
+    u32 v1 = (u32) (mModel.mFrameIndexCounter.mUnk_04 << 4) >> 16;
     if (v1 == 7) {
         mUnk_6c1 = 1;
         mUnk_650.x = mUnk_670.x;
@@ -357,10 +357,10 @@ BOOL Karon::func_ov024_0213cb80() {
         AdvancePositionByAngle();
         func_ov024_0213d1e8();
         func_ov024_0213cc5c();
-        if (mModel.mUnk_90.func_0201fe34() == 1) {
+        if (mModel.mFrameIndexCounter.func_0201fe34() == 1) {
             SetCurrentFunc(&data_ov024_0213fa60);
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -384,7 +384,7 @@ BOOL Karon::func_ov024_0213cadc() {
         } else {
             SetCurrentFunc(&data_ov024_0213fa68);
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -452,7 +452,7 @@ BOOL Karon::func_ov024_0213c710() {
         if (mPos.y - mUnk_650.y < 0x10000) {
             v2 = FALSE;
             if (mUnk_6c3 == 0) {
-                if (((u32) (mModel.mUnk_90.mUnk_04 << 4) >> 16) == 0x37) {
+                if (((u32) (mModel.mFrameIndexCounter.mUnk_04 << 4) >> 16) == 0x37) {
                     v2 = TRUE;
                 }
             }
@@ -464,10 +464,10 @@ BOOL Karon::func_ov024_0213c710() {
             StartSoundId(0x8e, &mPos);
             mModel.StartAnimation(1, 0x40000000, 0x800, 0);
         }
-        if (((u32) (mModel.mUnk_90.mUnk_04 << 4) >> 16) >= 0x38) {
+        if (((u32) (mModel.mFrameIndexCounter.mUnk_04 << 4) >> 16) >= 0x38) {
             mUnk_6c1 = 0;
         }
-        if (mUnk_6b8 != 0 && mModel.mUnk_90.func_0201fe34() == 1) {
+        if (mUnk_6b8 != 0 && mModel.mFrameIndexCounter.func_0201fe34() == 1) {
             if (mSavedFuncEntry == &data_ov024_0213fa80) {
                 SetCurrentFunc(mSavedFuncEntry);
             } else if (mSavedFuncEntry == &data_ov024_0213fa70) {
@@ -484,10 +484,10 @@ BOOL Karon::func_ov024_0213c710() {
             mAlwaysInView = 0;
         }
         if (v2 == 0 && mUnk_6b8 != 0) {
-            mModel.mUnk_90.func_0201feb8();
+            mModel.mFrameIndexCounter.func_0201feb8();
         }
         if (mUnk_6c0 == 0) {
-            mKaronHeadNsbmdAndNsbca.mUnk_90.func_0201feb8();
+            mKaronHeadNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
         }
     }
     return TRUE;

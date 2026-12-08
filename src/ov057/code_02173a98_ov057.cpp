@@ -429,7 +429,8 @@ BOOL Wanwan::AdvanceLunge(s32 argument) {
             }
         }
         AdvanceRotationToFacing();
-        if (mWanwanNsbmdAndNsbca.mUnk_90.func_0201fd1c(3) != 0 || mWanwanNsbmdAndNsbca.mUnk_90.func_0201fd1c(9) != 0) {
+        if (mWanwanNsbmdAndNsbca.mFrameIndexCounter.func_0201fd1c(3) != 0 ||
+            mWanwanNsbmdAndNsbca.mFrameIndexCounter.func_0201fd1c(9) != 0) {
             StartSoundId(4, &mPos);
         }
         mLungeFrames = mLungeFrames + 1;
@@ -668,7 +669,7 @@ BOOL Wanwan::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     mChain.Update(&mPos);
     RefreshColliderOffset();
-    mWanwanNsbmdAndNsbca.mUnk_90.func_0201feb8();
+    mWanwanNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     if (mContactTimer != 0) {
         mContactTimer = mContactTimer - 1;
     }

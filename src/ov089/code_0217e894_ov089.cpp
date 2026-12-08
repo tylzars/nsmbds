@@ -228,7 +228,7 @@ BOOL WCannon::func_ov089_0217f14c() {
                 func_02022a7c(0x7c, &mUnk_544, v4);
                 func_02022a7c(0x7d, &mUnk_544, v4);
             }
-            mWCannonNsbmdAndNsbca.mUnk_90.func_0201feb8();
+            mWCannonNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
         }
     }
     return TRUE;
@@ -239,7 +239,7 @@ BOOL WCannon::func_ov089_0217f0fc() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mUnk_6d8 = 0;
     } else if (mCurrentFuncStep != -1) {
-        mWCannonNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mWCannonNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }

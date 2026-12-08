@@ -165,7 +165,7 @@ BOOL FlyingRandomBlock::AdvanceFlying(s32 a) {
             }
         }
         AdvanceWavePosition();
-        mPataBlockNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mPataBlockNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     }
     return 1;
 }

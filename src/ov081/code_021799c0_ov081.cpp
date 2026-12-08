@@ -103,11 +103,11 @@ BOOL UnkStruct_0217b728::AdvanceRotateToSlotObjectAndSound(s32 a) {
             v2.mY = -v2.mY;
         }
         func_02043604(&mRotation.mAngleY, func_02043b6c(v2.mX, v2.mY), 0x10, 0x200);
-        if (mPakkunNsbmdAndNsbca.mUnk_90.func_0201fe34() != 0) {
-            mPakkunNsbmdAndNsbca.mUnk_90.mUnk_04 = 0;
+        if (mPakkunNsbmdAndNsbca.mFrameIndexCounter.func_0201fe34() != 0) {
+            mPakkunNsbmdAndNsbca.mFrameIndexCounter.mUnk_04 = 0;
         }
-        mPakkunNsbmdAndNsbca.mUnk_90.func_0201feb8();
-        s32 v3 = mPakkunNsbmdAndNsbca.mUnk_90.mUnk_04;
+        mPakkunNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
+        s32 v3 = mPakkunNsbmdAndNsbca.mFrameIndexCounter.mUnk_04;
         if (v3 == 0xf000 || v3 == 0x1d000 || v3 == 0x33000 || v3 == 0x4a000) {
             if (mKindNumber == 99) {
                 StartSoundId(0x78, &mPos);
@@ -142,7 +142,7 @@ BOOL UnkStruct_0217b728::AdvanceShrinkCreateThenEnd(s32 a) {
         if (RefreshSurfaceVelocity() != 0) {
             mVelocity.y = 0;
         }
-        if (((u32) (mPakkunNsbmdAndNsbca.mUnk_90.mUnk_04 << 4) >> 16) >= 0x3b) {
+        if (((u32) (mPakkunNsbmdAndNsbca.mFrameIndexCounter.mUnk_04 << 4) >> 16) >= 0x3b) {
             s32 scale = mScale.x - 0x80;
             if (scale < 1) {
                 scale = 1;
@@ -158,7 +158,7 @@ BOOL UnkStruct_0217b728::AdvanceShrinkCreateThenEnd(s32 a) {
             mScale.z = scale;
             return TRUE;
         }
-        mPakkunNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mPakkunNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }

@@ -213,7 +213,7 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
         mPrevSegmentPos[i].y = mSegmentPos[i].y;
         mPrevSegmentPos[i].z = mSegmentPos[i].z;
     }
-    mTHeadNsbmdAndTHanachanHeadNsbca.mUnk_90.func_0201feb8();
+    mTHeadNsbmdAndTHanachanHeadNsbca.mFrameIndexCounter.func_0201feb8();
     if (mWaitTimer != 0) {
         mWaitTimer--;
     } else {

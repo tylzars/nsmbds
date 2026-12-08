@@ -48,7 +48,7 @@ public:
     BOOL TryExpireFuse();
     void AdvanceCurrentFunc(s32 a);
 
-    /* 3f4 */ UnkStruct_020194e0 mBombheiNsbmdAndNsbca;
+    /* 3f4 */ ModelRenderAnimation mBombheiNsbmdAndNsbca;
     /* 49c */ Unk0214bcecFn mCurrentFunc;
     /* 4a4 */ Unk0214bcecFn mPrevFunc;
     /* 4ac */ s32 mCarrierObjectId;

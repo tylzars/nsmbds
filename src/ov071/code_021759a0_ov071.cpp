@@ -250,7 +250,7 @@ void BalloonTeresa::UpdateGrowSound() {
     if (mGrowSoundTimer != 0) {
         return;
     }
-    if (((mModel.mUnk_90.mUnk_04 + 0x1000) & -0x1000) != 0x4000) {
+    if (((mModel.mFrameIndexCounter.mUnk_04 + 0x1000) & -0x1000) != 0x4000) {
         return;
     }
     StartSoundId(0xa7, &mPos);
@@ -435,7 +435,7 @@ void BalloonTeresa::UpdateScaleAndCollider(s32 a) {
             mColliderOffsetVertical = mNodeOffset.y;
             if (v1 == 1) {
                 StartSoundIdUnlessRunning(0xa6, &mPos);
-                if (mModel.mUnk_a4 != 1) {
+                if (mModel.mAnimationIndex != 1) {
                     mModel.StartAnimation(1, 0, 0x800, 0);
                     mBalloonTeresaNsbtp.StartAnimation(0, 0, 0x800, 0);
                 }
@@ -443,13 +443,13 @@ void BalloonTeresa::UpdateScaleAndCollider(s32 a) {
                 UpdateShrinkEmitters();
             } else if (v1 == 2) {
                 UpdateGrowSound();
-                if (mModel.mUnk_a4 != 2) {
+                if (mModel.mAnimationIndex != 2) {
                     mModel.StartAnimation(2, 0, 0x800, 0);
                     mBalloonTeresaNsbtp.StartAnimation(1, 0, 0x800, 0);
                 }
                 UpdateGrowEmitters();
             } else {
-                if (mModel.mUnk_a4 != 0) {
+                if (mModel.mAnimationIndex != 0) {
                     mModel.StartAnimation(0, 0, 0x800, 0);
                     mBalloonTeresaNsbtp.StartAnimation(0, 0, 0x800, 0);
                 }
@@ -587,7 +587,7 @@ BOOL BalloonTeresa::AdvanceApproachSlotObject() {
         }
         if (mUsesModel != 0) {
             mBalloonTeresaNsbtp.AdvanceAnimationFrame();
-            mModel.mUnk_90.func_0201feb8();
+            mModel.mFrameIndexCounter.func_0201feb8();
         } else {
             AdvanceImageSequence();
         }
@@ -617,7 +617,7 @@ BOOL BalloonTeresa::AdvanceShrinkOnFlag() {
         mCollider.mUnk_14.mOffsetY = mColliderOffsetVertical;
         mCollider.mUnk_14.mHalfWidth = mColliderSizeHorizontal;
         mCollider.mUnk_14.mHalfHeight = mColliderSizeVertical;
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -644,7 +644,7 @@ BOOL BalloonTeresa::AdvanceGrowWhileApproaching() {
         mCollider.mUnk_14.mOffsetY = mColliderOffsetVertical;
         mCollider.mUnk_14.mHalfWidth = mColliderSizeHorizontal;
         mCollider.mUnk_14.mHalfHeight = mColliderSizeVertical;
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }

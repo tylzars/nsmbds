@@ -40,7 +40,7 @@ public:
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02145214Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020194e0 mNetNokonokoNsbmdAndNsbca;
+    /* 3f4 */ ModelRenderAnimation mNetNokonokoNsbmdAndNsbca;
     /* 49c */ Unk02145214Fn mCurrentFunc;
     /* 4a4 */ Unk02145214Fn mPrevFunc;
     /* 4ac */ s32 mUnk_4ac;
@@ -112,7 +112,7 @@ void StartShakeOnMatchingSlots(s32 a, u8 b);
 
 extern u16 gNetNokonokoTexPlttBase;
 
-extern const u16 data_ov034_02144f4c[];
+extern const u16 gNetNokonokoPaletteOffsetByIndex[];
 extern const s16 data_ov034_02144f50[];
 extern const s16 data_ov034_02144f54[];
 extern const s16 data_ov034_02144f58[];

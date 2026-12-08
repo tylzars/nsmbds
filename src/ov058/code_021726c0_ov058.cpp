@@ -91,7 +91,7 @@ BOOL Togepuku::func_ov058_02172dd8() {
         }
         func_020433f8(&mRotation.mAngleX, func_02043b6c(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]),
                       0x180);
-        mTogepukuNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mTogepukuNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
         if (mUnk_4b4 != 0) {
             mUnk_4b4 = mUnk_4b4 - 1;
             if (mUnk_4b4 == 0) {
@@ -125,7 +125,7 @@ BOOL Togepuku::func_ov058_02172c9c() {
         }
         func_020433f8(&mRotation.mAngleX, func_02043b6c(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]),
                       0x400);
-        mTogepukuNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mTogepukuNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -155,7 +155,7 @@ BOOL Togepuku::func_ov058_02172b4c() {
             SetCurrentFunc(&Togepuku::func_ov058_02172dd8);
             return TRUE;
         }
-        mTogepukuNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mTogepukuNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }

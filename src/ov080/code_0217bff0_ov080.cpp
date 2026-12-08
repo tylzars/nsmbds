@@ -202,7 +202,7 @@ BOOL Gamaguchi::func_ov080_0217cad0() {
             SetCurrentFunc(&data_ov080_0217db20);
         }
         AdvanceRotationToLimit(data_ov000_020c4ec8, data_ov000_020c4ed0);
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -229,7 +229,7 @@ BOOL Gamaguchi::func_ov080_0217c9e4() {
             mUnk_4d4 = 0;
             SetCurrentFunc(&data_ov080_0217db48);
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -262,26 +262,26 @@ BOOL Gamaguchi::func_ov080_0217c5f8() {
                 mUnk_4d8 = 1;
                 mVelocity.x = v3;
             }
-            if (mUnk_4d8 == 1 && mModel.mUnk_90.func_0201fe34() == 1) {
-                mModel.mUnk_90.mUnk_04 = 0;
+            if (mUnk_4d8 == 1 && mModel.mFrameIndexCounter.func_0201fe34() == 1) {
+                mModel.mFrameIndexCounter.mUnk_04 = 0;
                 mUnk_4d8 = 2;
                 if (mUnk_4d4 != 0) {
                     mFacing = func_ov000_0209acd4(this, &mPos);
-                    mModel.mUnk_90.mUnk_08 = 0x1000;
+                    mModel.mFrameIndexCounter.mUnk_08 = 0x1000;
                     mUnk_4c4 = 0;
                 } else if (mUnk_4c4 == 0) {
                     if (IsPlayerWithinDistance(0x80000) == 0) {
                         mFacing = func_ov000_0209acd4(this, &mPos);
-                        mModel.mUnk_90.mUnk_08 = 0x1000;
+                        mModel.mFrameIndexCounter.mUnk_08 = 0x1000;
                         mUnk_4c4 = 1;
                     }
                 } else if (IsPlayerWithinDistance(0x50000) != 0) {
                     mFacing = func_ov000_0209acd4(this, &mPos);
-                    mModel.mUnk_90.mUnk_08 = 0x1000;
+                    mModel.mFrameIndexCounter.mUnk_08 = 0x1000;
                     mUnk_4c4 = 0;
                 }
             }
-            if (mUnk_4d8 == 2 && ((mModel.mUnk_90.mUnk_04 + 0x1000) & -0x1000) == 0x8000) {
+            if (mUnk_4d8 == 2 && ((mModel.mFrameIndexCounter.mUnk_04 + 0x1000) & -0x1000) == 0x8000) {
                 if (mUnk_4c4 != 0) {
                     mVelocity.x = 0;
                     mVelocity.y = 0x3000;
@@ -310,9 +310,9 @@ BOOL Gamaguchi::func_ov080_0217c5f8() {
             CreateEmitterAt(0x6e, &v4);
         }
         AdvanceRotationToLimit(data_ov000_020c4ec8, data_ov000_020c4ed0);
-        if (((mModel.mUnk_90.mUnk_04 + 0x1000) & -0x1000) != 0x8000 || mUnk_4d8 != 0) {
+        if (((mModel.mFrameIndexCounter.mUnk_04 + 0x1000) & -0x1000) != 0x8000 || mUnk_4d8 != 0) {
             if (!func_ov080_0217c5f8_inline(mCurrentFuncEntry, &data_ov080_0217db18)) {
-                mModel.mUnk_90.func_0201feb8();
+                mModel.mFrameIndexCounter.func_0201feb8();
             }
         }
     }
@@ -366,7 +366,7 @@ BOOL Gamaguchi::func_ov080_0217c450() {
             mScale.y = 0x1800;
             SetCurrentFunc(&data_ov080_0217db48);
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }

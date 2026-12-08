@@ -45,7 +45,7 @@ public:
     BOOL func_ov032_02142ebc(s32 a);
     BOOL func_ov032_021430d8(s32 a);
 
-    /* 3f4 */ UnkStruct_020194e0 mVPakkunNsbmdAndNsbca;
+    /* 3f4 */ ModelRenderAnimation mVPakkunNsbmdAndNsbca;
     /* 49c */ Unk02143a00Fn mCurrentFunc;
     /* 4a4 */ Vector mUnk_4a4;
     /* 4b4 */ Vector mUnk_4b4;

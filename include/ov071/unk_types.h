@@ -24,7 +24,7 @@ public:
     void AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk02177be4Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_02018fb8 mFingerNsbmdAndNsbca;
+    /* 3f4 */ ModelRenderAnimationBlend mFingerNsbmdAndNsbca;
     /* 4b8 */ Unk02177be4Fn mCurrentFunc;
     /* 4c0 */ Unk02177be4Fn mPrevFunc;
     /* 4c8 */ u8 pad_4c8[8];
@@ -96,7 +96,7 @@ public:
     void AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk02179894Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020194e0 mKabochanNsbmdAndNsbca;
+    /* 3f4 */ ModelRenderAnimation mKabochanNsbmdAndNsbca;
     /* 49c */ UnkStruct_02018f28 mKabochanNsbtp;
     /* 4b4 */ u8 pad_4b4[0xc];
     /* 4c0 */ Unk02179894Fn mCurrentFunc;
@@ -213,7 +213,7 @@ extern const u16 gImageSequenceNormal[];
 extern const u16 gImageSequenceRotate[];
 extern const s32 gFingerTargetVelocityX[];
 extern const ColliderParams gFingerTargetColliderParams;
-extern const u16 data_ov071_021792a4[];
+extern const u16 gKabochanPaletteOffsetByIndex[];
 extern const s16 data_ov071_021792a8[];
 extern const s16 data_ov071_021792ac[];
 extern const TileBoundsRecord data_ov071_021792b0;

@@ -396,7 +396,7 @@ BOOL HammerBros::AdvanceJumpAndThrowHammers() {
             StartSoundId(0x135, &mPos);
         }
         AdvanceRotationToFacing();
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }

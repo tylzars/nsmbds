@@ -701,7 +701,7 @@ public:
     void AdvanceCurrentFunc(s32 a);
     void SetCurrentFunc(Unk0216ded8Fn b, s32 c);
 
-    /* 3f4 */ UnkStruct_020194e0 mPataBlockNsbmdAndNsbca;
+    /* 3f4 */ ModelRenderAnimation mPataBlockNsbmdAndNsbca;
     /* 49c */ ModelRender mIHatenaNormalNsbmd;
     /* 52c */ ModelRender mIHatenaBlockNsbmd;
     /* 5bc */ s8 mIsVisible;
@@ -765,7 +765,7 @@ public:
     void AdvanceCurrentFunc(s32 a);
     void SetCurrentFunc(Unk0216e058Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020194e0 mPataBlockNsbmdAndNsbca;
+    /* 3f4 */ ModelRenderAnimation mPataBlockNsbmdAndNsbca;
     /* 49c */ ModelRender mIHatenaPataNsbmd;
     /* 52c */ ModelRender mIHatenaBlockNsbmd;
     /* 5bc */ Unk02018f28E mPataBlockNsbtp;
@@ -807,7 +807,7 @@ public:
     void DrawModel();
     BOOL AdvanceFlight();
 
-    /* 00 */ UnkStruct_020194e0 *mModel;
+    /* 00 */ ModelRenderAnimation *mModel;
     /* 04 */ TargetPath mPath;
     /* 30 */ Vector mViewPos;
     /* 40 */ Vector mScale;
@@ -832,7 +832,7 @@ public:
     virtual BOOL AdvanceNormalState();
     BOOL IsPlayerOnOtherSide();
 
-    /* 3f4 */ UnkStruct_020194e0 mSFlagNsbmdAndNsbca;
+    /* 3f4 */ ModelRenderAnimation mSFlagNsbmdAndNsbca;
     /* 49c */ PathProgressTracker mPathProgressTracker;
     /* 4bc */ CheckpointFlagFlight mFlight;
     /* 518 */ u8 mInitialSide;
@@ -848,7 +848,7 @@ public:
     virtual s32 TryCreateModelsOrLocateTexture();
     virtual ~EfWater();
 
-    /* 120 */ UnkStruct_020194e0 mEfWaterNsbmdAndNsbca;
+    /* 120 */ ModelRenderAnimation mEfWaterNsbmdAndNsbca;
     /* 1c8 */ Unk02018f28E mEfWaterNsbma;
 };
 
@@ -1003,7 +1003,7 @@ public:
         ::operator delete(a);
     }
 
-    /* 04 */ UnkStruct_020194e0 mModelAndAnimation;
+    /* 04 */ ModelRenderAnimation mModelAndAnimation;
     /* ac */ const TobiraAnimations *mAnimations;
     /* b0 */ Vector mPos;
     /* c0 */ Vector mScale;

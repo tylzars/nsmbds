@@ -97,7 +97,7 @@ BOOL Tobira::TryInitModelAndAnimationByKind(s32 a) {
 BOOL Tobira::DrawModel() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     mModelAndAnimation.mDrawMatrix = data_0208b6e8;
-    UnkStruct_020194e0 *v1 = &mModelAndAnimation;
+    ModelRenderAnimation *v1 = &mModelAndAnimation;
     v1->DrawWithScale(&mScale);
     return 1;
 }
@@ -109,14 +109,14 @@ BOOL Tobira::AdvanceFirstAnimation() {
         mModelAndAnimation.StartAnimation(mAnimationIndex, 0x40000000, 0x1000, 0);
         return 0;
     }
-    if (mModelAndAnimation.mUnk_90.func_0201fd1c(0) != 0 && mStyleIndex != 3) {
+    if (mModelAndAnimation.mFrameIndexCounter.func_0201fd1c(0) != 0 && mStyleIndex != 3) {
         StartSoundIdStacked(gTobiraFirstSoundIds[mStyleIndex], &mPos);
     }
-    mModelAndAnimation.mUnk_90.func_0201feb8();
-    if (mStyleIndex == 3 && mModelAndAnimation.mUnk_90.func_0201fe34() == 0) {
+    mModelAndAnimation.mFrameIndexCounter.func_0201feb8();
+    if (mStyleIndex == 3 && mModelAndAnimation.mFrameIndexCounter.func_0201fe34() == 0) {
         func_0201220c(gTobiraFirstSoundIds[mStyleIndex], &mPos);
     }
-    return mModelAndAnimation.mUnk_90.func_0201fe34();
+    return mModelAndAnimation.mFrameIndexCounter.func_0201fe34();
 }
 
 BOOL Tobira::AdvanceSecondAnimation() {
@@ -127,8 +127,8 @@ BOOL Tobira::AdvanceSecondAnimation() {
         mIsSoundStarted = 0;
         return 0;
     }
-    mModelAndAnimation.mUnk_90.func_0201feb8();
-    if (mModelAndAnimation.mUnk_90.func_0201fe34() == 0) {
+    mModelAndAnimation.mFrameIndexCounter.func_0201feb8();
+    if (mModelAndAnimation.mFrameIndexCounter.func_0201fe34() == 0) {
         if (mStyleIndex == 3) {
             func_0201220c(0x1a3, &mPos);
         }
@@ -136,5 +136,5 @@ BOOL Tobira::AdvanceSecondAnimation() {
         StartSoundIdStacked(gTobiraSecondSoundIds[mStyleIndex], &mPos);
         mIsSoundStarted = 1;
     }
-    return mModelAndAnimation.mUnk_90.func_0201fe34();
+    return mModelAndAnimation.mFrameIndexCounter.func_0201fe34();
 }

@@ -148,7 +148,7 @@ void Crasher::func_ov108_0218a8c0() {
     if (mUnk_504 != 0) {
         mUnk_504--;
     }
-    s32 v1 = (mModel.mUnk_90.mUnk_04 + 0x1000) & -0x1000;
+    s32 v1 = (mModel.mFrameIndexCounter.mUnk_04 + 0x1000) & -0x1000;
     if (v1 == 0x2000 && mUnk_504 == 0) {
         StartSoundId(0xa9, &mPos);
         mUnk_504 = 8;
@@ -178,7 +178,7 @@ BOOL Crasher::func_ov108_0218a82c(s32 a) {
     if (mUnk_4fc >= 0x1800) {
         mUnk_4fc = 0x1800;
     }
-    mModel.mUnk_90.mUnk_08 = mUnk_4fc;
+    mModel.mFrameIndexCounter.mUnk_08 = mUnk_4fc;
     return TRUE;
 }
 
@@ -235,7 +235,7 @@ BOOL Crasher::func_ov108_0218a5ec() {
             mUnk_510 = (func_ov000_0209a0e8() & 0x3f) + 0x20;
             SetCurrentFunc(&data_ov108_0218b040);
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -258,7 +258,7 @@ BOOL Crasher::func_ov108_0218a524() {
         if (AdvanceRotationToLimit(data_ov000_020c4ec8, data_ov000_020c4ed0) != 0) {
             SetCurrentFunc(&gCrasherDefaultFuncEntry);
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -336,7 +336,7 @@ BOOL Crasher::func_ov108_0218a278() {
             SetCurrentFunc(&data_ov108_0218b048);
             mFacing = v2;
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -370,7 +370,7 @@ BOOL Crasher::func_ov108_0218a150() {
         mMainTileContact.RefreshSideContactFlags(0, 0);
         func_ov108_0218a7e0();
         func_ov108_0218a8c0();
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -445,7 +445,7 @@ BOOL Crasher::func_ov108_02189ec0() {
         }
         func_ov108_0218a7e0();
         func_ov108_0218a8c0();
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -471,7 +471,7 @@ BOOL Crasher::func_ov108_02189de0() {
             mCollider.AddToColliderList();
             SetCurrentFunc(&data_ov108_0218b030);
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -479,7 +479,7 @@ BOOL Crasher::func_ov108_02189de0() {
 BOOL Crasher::AdvanceDefeatedFlightState() {
     AdvanceVelocityY();
     AdvancePosByVelocity();
-    mModel.mUnk_90.func_0201feb8();
+    mModel.mFrameIndexCounter.func_0201feb8();
     RequestEndIfOutOfBounds((u32) ((mFlags & 2) << 15) >> 16);
     return TRUE;
 }

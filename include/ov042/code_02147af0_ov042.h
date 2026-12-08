@@ -32,7 +32,7 @@ public:
     /* 3f4 */ ModelRender mIKillerHoudaiNsbmd;
     /* 484 */ ModelRender mIKillerAshibaNsbmd;
     /* 514 */ ModelRender mBodyNsbmd;
-    /* 5a4 */ UnkStruct_020194e0 mMagnumBatteryNsbmdAndNsbca;
+    /* 5a4 */ ModelRenderAnimation mMagnumBatteryNsbmdAndNsbca;
     /* 64c */ BoundsRecord mBoundsRecord;
     /* 668 */ Bounds mBounds;
     /* 6d4 */ Vector mBoundsScale;

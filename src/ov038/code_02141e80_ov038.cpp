@@ -52,7 +52,7 @@ BOOL Crow::func_ov038_02142c00() {
             SetCurrentFunc(&Crow::func_ov038_021429cc);
             return TRUE;
         }
-        mCrowNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mCrowNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -89,7 +89,7 @@ BOOL Crow::func_ov038_021429cc() {
                 mRotation.mAngleZ = -0x4000;
             }
         }
-        mCrowNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mCrowNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -135,7 +135,7 @@ BOOL Crow::func_ov038_0214270c() {
             SetCurrentFunc(&Crow::func_ov038_021425b4);
             return TRUE;
         }
-        mCrowNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mCrowNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -164,7 +164,7 @@ BOOL Crow::func_ov038_021425b4() {
         if (mRotation.mAngleZ != 0) {
             func_02043604(&mRotation.mAngleZ, 0, 0x10, 0x400);
         }
-        mCrowNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mCrowNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -189,7 +189,7 @@ BOOL Crow::func_ov038_02142414() {
         if (mRotation.mAngleZ != 0) {
             func_02043604(&mRotation.mAngleZ, 0, 0x10, 0x400);
         }
-        mCrowNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mCrowNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }

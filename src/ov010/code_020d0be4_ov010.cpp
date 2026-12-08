@@ -732,7 +732,7 @@ BOOL ContentObject::AdvanceDropInFromAbove() {
             AdvancePulseScale();
         }
         if (mKind == 4) {
-            mModelAndAnimation.mUnk_90.func_0201feb8();
+            mModelAndAnimation.mFrameIndexCounter.func_0201feb8();
         }
     }
     return 1;
@@ -947,10 +947,10 @@ BOOL ContentObject::AdvanceRunAfterAnimation() {
         mModelAndAnimation.StartAnimation(0, 0x40000000, 0x1000, 0);
     } else {
         if (mIntroStep == 0) {
-            if (((mModelAndAnimation.mUnk_90.mUnk_04 + 0x1000) & -0x1000) == 0x46000) {
+            if (((mModelAndAnimation.mFrameIndexCounter.mUnk_04 + 0x1000) & -0x1000) == 0x46000) {
                 mCollider.AddToColliderList();
             }
-            if (mModelAndAnimation.mUnk_90.func_0201fe34() != 0) {
+            if (mModelAndAnimation.mFrameIndexCounter.func_0201fe34() != 0) {
                 mPos.z = 0xc0000;
                 mModelVisible = 0;
                 mIntroStep = 1;
@@ -997,7 +997,7 @@ BOOL ContentObject::AdvanceRunAfterAnimation() {
                 EndIfCenterInTile();
             }
         }
-        mModelAndAnimation.mUnk_90.func_0201feb8();
+        mModelAndAnimation.mFrameIndexCounter.func_0201feb8();
     }
     return 1;
 }
@@ -1019,7 +1019,7 @@ BOOL ContentObject::AdvanceLaunch() {
             mCollider.AddToColliderList();
         }
         if (mKind == 4) {
-            mModelAndAnimation.mUnk_90.func_0201feb8();
+            mModelAndAnimation.mFrameIndexCounter.func_0201feb8();
         }
     }
     return 1;
@@ -1042,7 +1042,7 @@ BOOL ContentObject::func_ov010_020d34cc() {
             mCollider.AddToColliderList();
         }
         if (mKind == 4) {
-            mModelAndAnimation.mUnk_90.func_0201feb8();
+            mModelAndAnimation.mFrameIndexCounter.func_0201feb8();
         }
     }
     return 1;

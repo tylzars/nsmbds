@@ -36,7 +36,7 @@ public:
     void AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk0217b728Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020194e0 mPakkunNsbmdAndNsbca;
+    /* 3f4 */ ModelRenderAnimation mPakkunNsbmdAndNsbca;
 // Render object of the bubble model; set up at creation and never drawn by this class.
     /* 49c */ ModelRender mBubbleNsbmd;
     /* 52c */ Unk0217b728Fn mCurrentFunc;
@@ -78,7 +78,7 @@ public:
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk0217b8a4Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020194e0 mPakkunNsbmdAndNsbca;
+    /* 3f4 */ ModelRenderAnimation mPakkunNsbmdAndNsbca;
     /* 49c */ Unk0217b8a4Fn mCurrentFunc;
     /* 4a4 */ Collider mUnk_4a4;
     /* 554 */ ColliderParams mUnk_554;

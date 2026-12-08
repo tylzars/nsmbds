@@ -168,8 +168,8 @@ public:
     BOOL AdvancePauseAtEdge(s32 a);
     BOOL NopTryInterrupt();
 
-    /* 3f4 */ UnkStruct_02018fb8 mBodyModel;
-    /* 4b8 */ UnkStruct_020194e0 mSecondModel;
+    /* 3f4 */ ModelRenderAnimationBlend mBodyModel;
+    /* 4b8 */ ModelRenderAnimation mSecondModel;
     /* 560 */ ModelRender mPieceModels[6];
     /* 8c0 */ UnkStruct_0212fae0 mPieces[8];
     /* 9e0 */ Unk021388a8FnB mCurrentFunc;

@@ -24,7 +24,7 @@ public:
     BOOL func_ov040_02144954(s32 a);
     BOOL SetCurrentFunc(Unk02146884Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020194e0 mPeachNsbmdAndNsbca;
+    /* 3f4 */ ModelRenderAnimation mPeachNsbmdAndNsbca;
     /* 49c */ ModelRender mW3SignOrW6SignNsbmd;
     /* 52c */ Vector mW3SignOrW6SignPos;
     /* 53c */ Rotation mW3SignOrW6SignRotation;

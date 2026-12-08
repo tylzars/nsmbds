@@ -101,7 +101,7 @@ public:
 
     /* 3f4 */ AnimationHolder mWCannonNsbtp;
     /* 420 */ Bounds mUnk_420;
-    /* 48c */ UnkStruct_020194e0 mWCannonNsbmdAndNsbca;
+    /* 48c */ ModelRenderAnimation mWCannonNsbmdAndNsbca;
     /* 534 */ Vector mUnk_534;
     /* 544 */ Vector mUnk_544;
     /* 554 */ Vector mUnk_554;

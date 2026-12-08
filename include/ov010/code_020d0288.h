@@ -81,7 +81,7 @@ public:
     BOOL SetHandlerFunc(Unk020d0be4Fn a);
 
     /* 3f4 */ Unk020d0be4A *mParent;
-    /* 3f8 */ UnkStruct_020194e0 mModelAndAnimation;
+    /* 3f8 */ ModelRenderAnimation mModelAndAnimation;
     /* 4a0 */ ModelRender mModelRender;
     /* 530 */ TileBoundsRecord mUnk_530;
     /* 53c */ Unk020d0be4Fn mHandlerFunc;

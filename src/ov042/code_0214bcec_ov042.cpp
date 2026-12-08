@@ -231,7 +231,7 @@ BOOL Bombhei::AdvanceMoveUntilWall(s32 handlerArg) {
             SetCurrentFunc(func_ov042_0214bcec_inline32(), 0);
             return 1;
         }
-        mBombheiNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mBombheiNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     }
     return 1;
 }
@@ -259,7 +259,7 @@ BOOL Bombhei::AdvanceFlipFacingAndRotate(s32 handlerArg) {
             return 1;
         }
         mRotation.mAngleY = yaw + gYawPerCallByFacing[mFacing];
-        mBombheiNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mBombheiNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     }
     return 1;
 }
@@ -299,7 +299,7 @@ BOOL Bombhei::AdvanceMoveAndCountFuse(s32 handlerArg) {
             SetCurrentFunc(func_ov042_0214bcec_inline31(), 0);
             return 1;
         }
-        mBombheiNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mBombheiNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     }
     return 1;
 }
@@ -351,7 +351,7 @@ BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
             SetCurrentFunc(func_ov042_0214bcec_inline29(), 0);
             return 1;
         }
-        mBombheiNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mBombheiNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     }
     return 1;
 }
@@ -548,7 +548,7 @@ BOOL Bombhei::AdvanceWhileCarried(s32 a) {
             SetCurrentFunc(func_ov042_0214bcec_inline22(), 0);
             return 1;
         }
-        mBombheiNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mBombheiNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     }
     return 1;
 }
@@ -581,7 +581,7 @@ BOOL Bombhei::AdvanceMoveFromParamVelocity(s32 a) {
             return 1;
         }
         AdvancePosByVelocity();
-        mBombheiNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mBombheiNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     }
     return 1;
 }
@@ -829,7 +829,7 @@ s32 Bombhei::Release() {
 }
 
 void Bombhei::AdvanceVisualsAfterMove() {
-    mBombheiNsbmdAndNsbca.mUnk_90.func_0201feb8();
+    mBombheiNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
 }
 
 void Bombhei::ReactToProjectile() {

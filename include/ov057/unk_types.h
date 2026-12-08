@@ -146,7 +146,7 @@ public:
 
     /* 3f4 */ WanwanChain mChain;
     /* 7c4 */ Unk02175764Fn mCurrentFunc;
-    /* 7cc */ UnkStruct_020194e0 mWanwanNsbmdAndNsbca;
+    /* 7cc */ ModelRenderAnimation mWanwanNsbmdAndNsbca;
     /* 874 */ Vector mHomePos;
     /* 884 */ Vector mAnchorPos;
     /* 894 */ s32 mGroundY;

@@ -45,7 +45,7 @@ public:
     /* 43d */ u8 mWaveCount;
     /* 43e */ u8 mUnk_43e;
     /* 43f */ u8 mWaitTimer;
-    /* 440 */ UnkStruct_020194e0 mTHeadNsbmdAndTHanachanHeadNsbca;
+    /* 440 */ ModelRenderAnimation mTHeadNsbmdAndTHanachanHeadNsbca;
     /* 4e8 */ ModelRender mUnk_4e8[4];
     /* 728 */ AnimationHolder mTHanachanNsbtp;
     /* 754 */ u8 pad_754[0x83c - 0x754];

@@ -165,7 +165,7 @@ BOOL BigPukupuku::func_ov067_02176150() {
             func_020433f8(&mRotation.mAngleX, v3, 0x40);
         }
         AdvancePosByVelocity();
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -272,7 +272,7 @@ BOOL BigPukupuku::func_ov067_02175cfc() {
                 mUnk_4cf = 0;
                 mModel.StartAnimation(0, 0, 0x800, 0);
             }
-            mModel.mUnk_90.func_0201feb8();
+            mModel.mFrameIndexCounter.func_0201feb8();
         }
     }
     return TRUE;

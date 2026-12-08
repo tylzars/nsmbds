@@ -107,7 +107,7 @@ BOOL Basabasa::func_ov027_0213c814() {
                 SetCurrentFunc(&Basabasa::func_ov027_0213c73c);
             }
         }
-        mUnk_3f4[mUnk_54e].mUnk_90.func_0201feb8();
+        mUnk_3f4[mUnk_54e].mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -162,7 +162,7 @@ BOOL Basabasa::func_ov027_0213c5a0() {
                 }
             }
         }
-        mUnk_3f4[mUnk_54e].mUnk_90.func_0201feb8();
+        mUnk_3f4[mUnk_54e].mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -176,7 +176,7 @@ BOOL Basabasa::func_ov027_0213c4fc() {
     } else if (mCurrentFuncStep != -1) {
         ApproachTargetVelocityY();
         AdvancePosByVelocity();
-        mUnk_3f4[mUnk_54e].mUnk_90.func_0201feb8();
+        mUnk_3f4[mUnk_54e].mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }

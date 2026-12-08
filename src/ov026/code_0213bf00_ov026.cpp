@@ -66,7 +66,7 @@ BOOL Hanabi::func_ov026_0213d500() {
             SetCurrentFunc(&Hanabi::func_ov026_0213d2b4);
             return TRUE;
         }
-        mHanabiNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mHanabiNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -107,7 +107,7 @@ BOOL Hanabi::func_ov026_0213d2b4() {
             }
             return TRUE;
         }
-        mHanabiNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mHanabiNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -153,7 +153,7 @@ BOOL Hanabi::func_ov026_0213cfe0() {
             }
             return TRUE;
         }
-        mHanabiNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mHanabiNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     }
     StartSoundIdUnlessRunning(0x3e, &mPos);
     return TRUE;
@@ -211,7 +211,7 @@ BOOL Hanabi::func_ov026_0213cd88() {
                 return TRUE;
             }
         }
-        mHanabiNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mHanabiNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     }
     StartSoundIdUnlessRunning(0x3e, &mPos);
     return TRUE;
@@ -237,7 +237,7 @@ BOOL Hanabi::func_ov026_0213cc44() {
             SetCurrentFunc(&Hanabi::func_ov026_0213cb64);
             return TRUE;
         }
-        mHanabiNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mHanabiNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     }
     StartSoundIdUnlessRunning(0x3e, &mPos);
     StartSoundIdUnlessRunning(0x3f, &mPos);
@@ -257,7 +257,7 @@ BOOL Hanabi::func_ov026_0213cb64() {
             SetCurrentFunc(&Hanabi::func_ov026_0213ca74);
             return TRUE;
         }
-        mHanabiNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mHanabiNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }

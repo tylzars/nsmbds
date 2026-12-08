@@ -38,7 +38,7 @@ public:
     BOOL InitPosAndStartAnimation();
     BOOL TryInitModelAndAnmEntries();
 
-    /* 00 */ UnkStruct_02018fb8 mModelAndAnimation;
+    /* 00 */ ModelRenderAnimationBlend mModelAndAnimation;
     /* c4 */ UnkStruct_02018f28 mUnk_c4;
     /* dc */ u8 pad_dc[0x8];
     /* e4 */ Vector mPos;

@@ -253,7 +253,7 @@ BOOL Gasagoso::AdvanceUntilSlotObjectClose() {
             SetCurrentFunc(&gNearOrLengthDownFuncEntry);
             mIsInactive = 0;
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -271,7 +271,7 @@ BOOL Gasagoso::AdvanceUntilSlotObjectNear() {
                 SetCurrentFunc(&gNearOrLengthDownFuncEntry);
             }
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -289,7 +289,7 @@ BOOL Gasagoso::AdvanceNearOrLengthDown() {
         } else {
             SetCurrentFunc(&gCountdownThenCurveFuncEntry);
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -414,7 +414,7 @@ BOOL Gasagoso::AdvanceCountdownThenCurve() {
                 SetCurrentFunc(&gDropToGroundFuncEntry);
             }
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -496,7 +496,7 @@ BOOL Gasagoso::AdvanceSpinWithOscillation() {
             }
         }
         mRotation.mAngleY += mSpinSpeed;
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -512,7 +512,7 @@ BOOL Gasagoso::AdvanceLengthDownToStart() {
             SetCurrentFunc(&gUntilSlotObjectNearFuncEntry);
         }
         func_020433f8(&mRotation.mAngleY, 0, 0x800);
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -561,13 +561,13 @@ BOOL Gasagoso::AdvanceDropToGround() {
             SetCurrentFunc(&gMoveOnGroundFuncEntry);
         }
         mMainTileContact.RefreshSideContactFlags(0, 0);
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
 
 void Gasagoso::UpdateMoveSound() {
-    s32 v1 = (mModel.mUnk_90.mUnk_04 + 0x1000) & 0xfffff000;
+    s32 v1 = (mModel.mFrameIndexCounter.mUnk_04 + 0x1000) & 0xfffff000;
     if (v1 == 0x1000 || v1 == 0x2000) {
         if (mLastSoundFramePos >= 0x8000) {
             mLastSoundFramePos = v1;
@@ -622,8 +622,8 @@ BOOL Gasagoso::AdvanceMoveOnGround() {
             }
         }
         UpdateMoveSound();
-        mModel.mUnk_90.mUnk_08 = mAnimationSpeed;
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.mUnk_08 = mAnimationSpeed;
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -651,7 +651,7 @@ BOOL Gasagoso::AdvanceReverseFacingToJump() {
         mCollider.mUnk_14.mHalfWidth = mColliderSizeHorizontal;
         mCollider.mUnk_14.mHalfHeight = mColliderSizeVertical;
         UpdateMoveSound();
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -671,7 +671,7 @@ BOOL Gasagoso::AdvanceJump() {
             mVelocity.y = 0;
             SetCurrentFunc(&gMoveFastFuncEntry);
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -683,7 +683,7 @@ BOOL Gasagoso::AdvanceMoveFast() {
         mSpeedPerCall = 0x180;
         mAnimationSpeed = 0;
         mIsAtWall = 0;
-        mModel.mUnk_90.mUnk_08 = mAnimationSpeed;
+        mModel.mFrameIndexCounter.mUnk_08 = mAnimationSpeed;
     } else if (v1 != -1) {
         if (TryFinishRotationsAfterDrop() != 0) {
             mAnimationSpeed += 0x200;
@@ -717,8 +717,8 @@ BOOL Gasagoso::AdvanceMoveFast() {
             }
         }
         UpdateMoveSound();
-        mModel.mUnk_90.mUnk_08 = mAnimationSpeed;
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.mUnk_08 = mAnimationSpeed;
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -752,8 +752,8 @@ BOOL Gasagoso::AdvanceSlowToStop() {
             SetCurrentFunc(&gReverseFacingToMoveFuncEntry);
         }
         UpdateMoveSound();
-        mModel.mUnk_90.mUnk_08 = mAnimationSpeed;
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.mUnk_08 = mAnimationSpeed;
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -785,7 +785,7 @@ BOOL Gasagoso::AdvanceReverseFacingToMove() {
         mCollider.mUnk_14.mHalfWidth = mColliderSizeHorizontal;
         mCollider.mUnk_14.mHalfHeight = mColliderSizeVertical;
         UpdateMoveSound();
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -822,7 +822,7 @@ BOOL Gasagoso::AdvanceDefeatedFlightState() {
     AdvanceVelocityY();
     AdvancePosByVelocity();
     func_ov000_0209c590(mPos, &mPrevPos, mRippleAmplitudeIndex, 1);
-    mModel.mUnk_90.func_0201feb8();
+    mModel.mFrameIndexCounter.func_0201feb8();
     if (mCurveLengthDownProgress == 2) {
         mCurve.mTargetLength = mCurveLength;
         if (mCurve.mFinished != 0) {
@@ -840,7 +840,7 @@ BOOL Gasagoso::AdvanceSoundStartedFlightState() {
     mRotation.mAngleX += 0xc00;
     AdvancePosByVelocity();
     AdvanceVelocityY();
-    mModel.mUnk_90.func_0201feb8();
+    mModel.mFrameIndexCounter.func_0201feb8();
     if (mCurveLengthDownProgress == 2) {
         mCurve.mTargetLength = mCurveLength;
         if (mCurve.mFinished != 0) {

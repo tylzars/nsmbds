@@ -2868,7 +2868,7 @@ BOOL KoopaNew::AdvanceSecondModelRiseAndFall(s32 a) {
     } else if (funcStep == -1) {
         RequestEndAndAdjustEntry(1);
     } else if (funcStep == 1) {
-        mSecondModel.mUnk_90.func_0201feb8();
+        mSecondModel.mFrameIndexCounter.func_0201feb8();
         StartSoundIdUnlessRunning(220, &mPos);
         UpdateEmittersAtSlotHeight();
         AdvancePositionByAngle();
@@ -2877,7 +2877,7 @@ BOOL KoopaNew::AdvanceSecondModelRiseAndFall(s32 a) {
             mCurrentFuncStep = 2;
         }
     } else if (funcStep == 2) {
-        mSecondModel.mUnk_90.func_0201feb8();
+        mSecondModel.mFrameIndexCounter.func_0201feb8();
         AdvancePositionByAngle();
         StartSoundIdUnlessRunning(220, &mPos);
         UpdateEmittersAtSlotHeight();
@@ -2891,7 +2891,7 @@ BOOL KoopaNew::AdvanceSecondModelRiseAndFall(s32 a) {
             mCurrentFuncStep = 3;
         }
     } else if (funcStep == 3) {
-        mSecondModel.mUnk_90.func_0201feb8();
+        mSecondModel.mFrameIndexCounter.func_0201feb8();
         AdvanceVelocityY();
         AdvancePositionByAngle();
         UpdateEmittersAtSlotHeight();
@@ -3748,11 +3748,11 @@ void KoopaNew::DrawFirstKind() {
     mBodyModel.mDrawMatrix = data_0208b6e8;
     if (mIsFlashing != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModel.mModelResource, 1);
-        UnkStruct_02018fb8 *modelPtr = &mBodyModel;
+        ModelRenderAnimationBlend *modelPtr = &mBodyModel;
         modelPtr->DrawWithScale(&mScale);
         NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModel.mModelResource, 0);
     } else {
-        UnkStruct_02018fb8 *modelPtr = &mBodyModel;
+        ModelRenderAnimationBlend *modelPtr = &mBodyModel;
         modelPtr->DrawWithScale(&mScale);
     }
     UpdateHeadPos();
@@ -3770,7 +3770,7 @@ void KoopaNew::DrawSecondModel() {
     func_02044814(&data_0208b6e8, ownPos.x, ownPos.y, ownPos.z);
     ConcatRotationsYXZ(&data_0208b6e8, ownRotation.mAngleX, ownRotation.mAngleY, ownRotation.mAngleZ);
     mSecondModel.mDrawMatrix = data_0208b6e8;
-    UnkStruct_020194e0 *secondModelPtr = &mSecondModel;
+    ModelRenderAnimation *secondModelPtr = &mSecondModel;
     secondModelPtr->DrawWithScale(&mScale);
 }
 
@@ -3782,11 +3782,11 @@ void KoopaNew::DrawSecondKind() {
     mBodyModel.mDrawMatrix = data_0208b6e8;
     if (mIsFlashing != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModel.mModelResource, 1);
-        UnkStruct_02018fb8 *modelPtr = &mBodyModel;
+        ModelRenderAnimationBlend *modelPtr = &mBodyModel;
         modelPtr->DrawWithScale(&mScale);
         NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModel.mModelResource, 0);
     } else {
-        UnkStruct_02018fb8 *modelPtr = &mBodyModel;
+        ModelRenderAnimationBlend *modelPtr = &mBodyModel;
         modelPtr->DrawWithScale(&mScale);
     }
     UpdateHeadPos();
@@ -3809,11 +3809,11 @@ void KoopaNew::DrawThirdKind() {
     mBodyModel.mDrawMatrix = data_0208b6e8;
     if (mIsFlashing != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModel.mModelResource, 1);
-        UnkStruct_02018fb8 *modelPtr = &mBodyModel;
+        ModelRenderAnimationBlend *modelPtr = &mBodyModel;
         modelPtr->DrawWithScale(&mScale);
         NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModel.mModelResource, 0);
     } else {
-        UnkStruct_02018fb8 *modelPtr = &mBodyModel;
+        ModelRenderAnimationBlend *modelPtr = &mBodyModel;
         modelPtr->DrawWithScale(&mScale);
     }
     UpdateHeadPos();

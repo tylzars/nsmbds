@@ -99,7 +99,7 @@ s32 Kinoji::AdvanceOnExecute() {
     for (s32 v1 = 0; v1 < 5; v1++) {
         mEntries[v1].AdvanceState();
     }
-    mKinojiNsbmdAndNsbca.mUnk_90.func_0201feb8();
+    mKinojiNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     return TRUE;
 }
 
@@ -192,7 +192,7 @@ void KinojiEntry::AdvanceRandomMotion() {
             mAngle = 0x4000;
             mWaitLimit = (AdvanceRandomAndSetCaller() >> 16 & 0xff) + 0x3c;
             mDirectionSign = mDirectionSign == 1 ? -1 : 1;
-            data_ov009_020dc164->mKinojiNsbmdAndNsbca.mUnk_90.mUnk_08 = 0x2000;
+            data_ov009_020dc164->mKinojiNsbmdAndNsbca.mFrameIndexCounter.mUnk_08 = 0x2000;
         }
         mWaitFrames = mWaitFrames + 1;
     }
@@ -216,7 +216,7 @@ void KinojiEntry::AdvanceTowardPoint() {
                 }
                 mWaitFrames = 0;
                 mMotionKind = 5;
-                data_ov009_020dc164->mKinojiNsbmdAndNsbca.mUnk_90.mUnk_08 = 0x1000;
+                data_ov009_020dc164->mKinojiNsbmdAndNsbca.mFrameIndexCounter.mUnk_08 = 0x1000;
                 mUnk_06 = 0;
             }
             mWaitFrames = mWaitFrames + 1;

@@ -41,7 +41,7 @@ public:
     BOOL AdvanceCurrentFunc();
     BOOL SetCurrentFunc(Unk02143b04Fn a);
 
-    /* 3f4 */ UnkStruct_020194e0 mBombMenboNsbmdAndNsbca;
+    /* 3f4 */ ModelRenderAnimation mBombMenboNsbmdAndNsbca;
     /* 49c */ Unk02143b04Fn mCurrentFunc;
     /* 4a4 */ Vector mUnk_4a4;
     /* 4b4 */ u8 mUnk_4b4;
@@ -79,7 +79,7 @@ public:
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02143c2cFn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020194e0 mBakudanNsbmdAndNsbca;
+    /* 3f4 */ ModelRenderAnimation mBakudanNsbmdAndNsbca;
     /* 49c */ UnkStruct_02018f28 mBakudanNsbtp;
     /* 4b4 */ u8 pad_4b4[8];
     /* 4bc */ Unk02143c2cFn mCurrentFunc;

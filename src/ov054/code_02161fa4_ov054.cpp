@@ -48,7 +48,7 @@ CheckpointFlagFlight::CheckpointFlagFlight() {
 BOOL CheckpointFlagFlight::AdvanceFlight() {
     SlotPlayer *player = GetObjectBySlot(0);
     Vector target;
-    mModel->mUnk_90.func_0201feb8();
+    mModel->mFrameIndexCounter.func_0201feb8();
     if (mFollowTimer != 0) {
         mFollowTimer -= 1;
         s32 scale = mScale.x;

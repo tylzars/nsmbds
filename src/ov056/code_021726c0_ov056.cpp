@@ -256,7 +256,7 @@ BOOL ThrowingBros::AdvanceJumpAndThrowHammers() {
             mThrowStep = 3;
         }
         AdvanceRotationToFacing();
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -334,7 +334,7 @@ BOOL ThrowingBros::AdvanceJumpAndThrowKindThree() {
             StartSoundId(0x168, &mPos);
         }
         AdvanceRotationToFacing();
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -405,7 +405,7 @@ BOOL ThrowingBros::AdvanceMoveAndThrowBoomerangs() {
         }
         mProjectileRotation.mAngleZ = gProjectileAngleZByFacing[mFacing];
         AdvanceRotationToFacing();
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }

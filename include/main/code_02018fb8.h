@@ -10,8 +10,8 @@ struct NNSG3dResFileHeader;
 struct NNSG3dResMatData;
 
 struct Unk02018fb8B {
-    /* 00 */ NNSG3dAnmObj *mUnk_00;
-    /* 04 */ u8 mUnk_04;
+    /* 00 */ NNSG3dAnmObj *mAnimationObject;
+    /* 04 */ u8 mAdded;
 };
 
 extern u8 data_020391e8[];
@@ -66,22 +66,22 @@ public:
     /* 14 */ u32 *mAnimationObject;
 };
 
-class UnkStruct_020194e0 : public ModelRender {
+class ModelRenderAnimation : public ModelRender {
 public:
-    UnkStruct_020194e0();
-    virtual ~UnkStruct_020194e0();
+    ModelRenderAnimation();
+    virtual ~ModelRenderAnimation();
     virtual void DrawWithScale(Vec3 *a);
     virtual void DrawWithMatrixAndScale(MtxFx43 *a, Vec3 *b);
     virtual void DrawWithoutTransformSetup();
     BOOL TryInitModelAndAnm(NNSG3dResFileHeader *a, void *b, u32 c, s32 d, s32 e);
     void StartAnimation(s32 a, s32 b, s32 c, u16 d);
-    void func_ov034_02142104(u32 b, u32 c);
-    void func_ov071_02178678(u32 b, s32 c);
+    void SetNetNokonokoTexPlttBase(u32 b, u32 c);
+    void SetKabochanTexPlttBase(u32 b, s32 c);
 
-    /* 90 */ FrameCounter mUnk_90;
-    /* 9c */ NNSG3dResFileHeader *mUnk_9c;
-    /* a0 */ NNSG3dAnmObj *mUnk_a0;
-    /* a4 */ s32 mUnk_a4;
+    /* 90 */ FrameCounter mFrameIndexCounter;
+    /* 9c */ NNSG3dResFileHeader *mAnimationFile;
+    /* a0 */ NNSG3dAnmObj *mAnimationObject;
+    /* a4 */ s32 mAnimationIndex;
 };
 
 struct TextureParams;
@@ -125,10 +125,10 @@ public:
     /* 04 */ NNSG3dResTex *mUnk_04;
 };
 
-class UnkStruct_02018fb8 : public ModelRender {
+class ModelRenderAnimationBlend : public ModelRender {
 public:
-    UnkStruct_02018fb8();
-    virtual ~UnkStruct_02018fb8();
+    ModelRenderAnimationBlend();
+    virtual ~ModelRenderAnimationBlend();
     virtual void DrawWithScale(Vec3 *a);
     virtual void DrawWithMatrixAndScale(MtxFx43 *a, Vec3 *b);
     virtual void DrawWithoutTransformSetup();
@@ -142,11 +142,11 @@ public:
     /* 9c */ NNSG3dResFileHeader *mAnimationFile;
     /* a0 */ Unk02018fb8B mAnimationEntries[2];
     /* b0 */ s32 mAnimationIndex;
-    /* b4 */ s32 mUnk_b4;
-    /* b8 */ s32 mUnk_b8;
-    /* bc */ s32 mUnk_bc;
+    /* b4 */ s32 mPreviousAnimationIndex;
+    /* b8 */ s32 mBlendRatio;
+    /* bc */ s32 mBlendRatioPerCall;
     /* c0 */ s8 mCurrentEntryIndex;
-    /* c1 */ s8 mUnk_c1;
+    /* c1 */ s8 mPreviousEntryIndex;
 };
 
 void NopReleaseG3d(void);

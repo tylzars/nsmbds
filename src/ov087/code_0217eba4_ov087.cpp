@@ -138,7 +138,7 @@ s32 WaterlandUzu::DrawObject() {
 
 BOOL WaterlandUzu::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault(0);
-    mWaterlandUzuNsbmdAndNsbca.mUnk_90.func_0201feb8();
+    mWaterlandUzuNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     mWaterlandUzuNsbta.AdvanceAnimationFrame();
     RequestEndIfOutOfBounds(0);
     return TRUE;

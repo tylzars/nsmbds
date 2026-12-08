@@ -52,8 +52,8 @@ public:
     void AdvanceStartOnHandlersEnabled();
     void NopStateHandler();
 
-    /* 120 */ UnkStruct_020194e0 mCursorModel;
-    /* 1c8 */ UnkStruct_020194e0 mPlayerCursorNsbmdAndMoveNsbca;
+    /* 120 */ ModelRenderAnimation mCursorModel;
+    /* 1c8 */ ModelRenderAnimation mPlayerCursorNsbmdAndMoveNsbca;
     /* 270 */ u8 *mScriptPairPtr;
     /* 274 */ Vector mNodePos;
     /* 284 */ void (ScriptedCursor::*mStateFunc)();
@@ -83,7 +83,7 @@ public:
     BOOL TryInitModelsAndAnimations(s32 a);
     void StartAnimations(s32 b);
 
-    /* 004 */ UnkStruct_020194e0 mBodyNsbmdAndNsbca;
+    /* 004 */ ModelRenderAnimation mBodyNsbmdAndNsbca;
     /* 0ac */ AnimationHolder mBodyNsbtp;
     /* 0d8 */ ModelRender mSecondNsbmd;
     /* 168 */ AnimationHolder mSecondNsbca;

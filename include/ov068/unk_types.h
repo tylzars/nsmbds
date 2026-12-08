@@ -47,7 +47,7 @@ public:
     void AdvanceUpsideDownPitchAndFunc(s32 a);
     BOOL SetCurrentFunc(Unk02179194Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020194e0 mMetBodyNsbmdAndMetNsbca;
+    /* 3f4 */ ModelRenderAnimation mMetBodyNsbmdAndMetNsbca;
     /* 49c */ ModelRender mMetShellNsbmd;
     /* 52c */ Unk02179194Fn mCurrentFunc;
     /* 534 */ Unk02179194Fn mPrevFunc;
@@ -98,7 +98,7 @@ public:
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk021792e4Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020194e0 mTogeMetBodyNsbmdAndMetNsbca;
+    /* 3f4 */ ModelRenderAnimation mTogeMetBodyNsbmdAndMetNsbca;
     /* 49c */ Unk021792e4Fn mCurrentFunc;
     /* 4a4 */ Vector mUnk_4a4;
     /* 4b4 */ UnkStruct_020030d8 mUnk_4b4[64];
@@ -153,7 +153,7 @@ public:
     void AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk02179434Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020194e0 mBilikyuNsbmdAndNsbca;
+    /* 3f4 */ ModelRenderAnimation mBilikyuNsbmdAndNsbca;
     /* 49c */ ModelRender mElecNsbmd;
     /* 52c */ AnimationHolder mElecNsbtp;
     /* 558 */ UnkStruct_02018f28 mElecNsbta;

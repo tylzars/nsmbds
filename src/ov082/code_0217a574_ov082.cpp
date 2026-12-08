@@ -77,7 +77,7 @@ BOOL Gabon::AdvanceHoldThenProjectileFlight() {
         } else {
             SetCurrentFunc(&Gabon::AdvanceProjectileFlightState);
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -99,7 +99,7 @@ BOOL Gabon::AdvanceTurnState() {
             SetCurrentFunc(&Gabon::AdvanceHoldThenProjectileFlight);
             return TRUE;
         }
-        mModel.mUnk_90.func_0201feb8();
+        mModel.mFrameIndexCounter.func_0201feb8();
     }
     return TRUE;
 }
@@ -123,8 +123,8 @@ BOOL Gabon::AdvanceProjectileFlightState() {
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        mModel.mUnk_90.func_0201feb8();
-        s32 frame = mModel.mUnk_90.mUnk_04;
+        mModel.mFrameIndexCounter.func_0201feb8();
+        s32 frame = mModel.mFrameIndexCounter.mUnk_04;
         if (frame < 0xc000) {
             mProjectilePos.x = mThrowNodePos.x;
             mProjectilePos.y = mThrowNodePos.y;
@@ -161,8 +161,8 @@ BOOL Gabon::AdvanceCarryProjectileState() {
         mProjectilePos.x = mCarriedNodePos.x;
         mProjectilePos.y = mCarriedNodePos.y;
         mProjectilePos.z = mCarriedNodePos.z;
-        mModel.mUnk_90.func_0201feb8();
-        if (mModel.mUnk_90.func_0201fe34() != 0) {
+        mModel.mFrameIndexCounter.func_0201feb8();
+        if (mModel.mFrameIndexCounter.func_0201fe34() != 0) {
             SetCurrentFunc(&Gabon::AdvanceThrowProjectileState);
             return TRUE;
         }
@@ -187,8 +187,8 @@ BOOL Gabon::AdvanceThrowProjectileState() {
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        mModel.mUnk_90.func_0201feb8();
-        if (mModel.mUnk_90.func_0201fe34() != 0) {
+        mModel.mFrameIndexCounter.func_0201feb8();
+        if (mModel.mFrameIndexCounter.func_0201fe34() != 0) {
             mFirstTimer = 0x80;
             SetCurrentFunc(&Gabon::AdvanceHoldThenProjectileFlight);
             return TRUE;
@@ -196,7 +196,7 @@ BOOL Gabon::AdvanceThrowProjectileState() {
         mProjectilePos.x = mCarriedNodePos.x;
         mProjectilePos.y = mCarriedNodePos.y;
         mProjectilePos.z = mCarriedNodePos.z;
-        if (mModel.mUnk_90.mUnk_04 == 0xc000) {
+        if (mModel.mFrameIndexCounter.mUnk_04 == 0xc000) {
             mIsProjectileShown = 0;
             Vector startPos = mProjectilePos;
             startPos.y = startPos.y - 0x8000;
@@ -357,7 +357,7 @@ BOOL Gabon::IsOutsideView() {
 
 void Gabon::AdvanceVisualsAfterMove() {
     if (func_ov082_0217a6ac_inline(&mCurrentFunc, &Gabon::AdvanceProjectileFlightState)) {
-        if (mModel.mUnk_90.mUnk_04 < 0xc000) {
+        if (mModel.mFrameIndexCounter.mUnk_04 < 0xc000) {
             mProjectilePos.x = mThrowNodePos.x;
             mProjectilePos.y = mThrowNodePos.y;
             mProjectilePos.z = mThrowNodePos.z;
@@ -375,7 +375,7 @@ void Gabon::AdvanceVisualsAfterMove() {
         return;
     }
     if (func_ov082_0217a6ac_inline(&mCurrentFunc, &Gabon::AdvanceThrowProjectileState)) {
-        if (mModel.mUnk_90.mUnk_04 < 0xc000) {
+        if (mModel.mFrameIndexCounter.mUnk_04 < 0xc000) {
             mProjectilePos.x = mCarriedNodePos.x;
             mProjectilePos.y = mCarriedNodePos.y;
             mProjectilePos.z = mCarriedNodePos.z;

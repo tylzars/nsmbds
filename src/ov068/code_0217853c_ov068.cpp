@@ -71,7 +71,7 @@ BOOL Bilikyu::AdvanceElecShown(s32 a) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
         UpdateBobOffset();
-        mBilikyuNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mBilikyuNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
         mElecNsbtp.AdvanceAnimationFrame();
         *mElecNsbta.mAnimationObject = mElecNsbtp.mFrameCounter.mUnk_04;
     }
@@ -87,8 +87,8 @@ BOOL Bilikyu::AdvanceElecHidden(s32 a) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
         UpdateBobOffset();
-        mBilikyuNsbmdAndNsbca.mUnk_90.func_0201feb8();
-        if (mBilikyuNsbmdAndNsbca.mUnk_90.func_0201fe34() != 0) {
+        mBilikyuNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
+        if (mBilikyuNsbmdAndNsbca.mFrameIndexCounter.func_0201fe34() != 0) {
             mTimer = mTimer - 1;
             if (mTimer == 0) {
                 SetCurrentFunc(&Bilikyu::AdvanceElecShown, 0);

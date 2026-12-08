@@ -43,7 +43,7 @@ public:
     BOOL AdvanceMoveBelowSurface(s32 a);
     BOOL SetCurrentFunc(Unk021483c4Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020194e0 mPukupukuNsbmdAndNsbca;
+    /* 3f4 */ ModelRenderAnimation mPukupukuNsbmdAndNsbca;
     /* 49c */ s32 mBosspukuId;
     /* 4a0 */ s32 mActorIndex;
     /* 4a4 */ s32 mIsBosspukuChild;

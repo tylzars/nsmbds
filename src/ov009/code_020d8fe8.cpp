@@ -83,7 +83,7 @@ s32 TtlBird::AdvanceOnExecute() {
     for (s32 v1 = 0; v1 < 2; v1++) {
         mEntries[v1].AdvanceState();
     }
-    mTtlBirdNsbmdAndNsbca.mUnk_90.func_0201feb8();
+    mTtlBirdNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
     return TRUE;
 }
 
@@ -122,7 +122,7 @@ void TtlBirdEntry::StartWhenChildrenShown() {
 void TtlBirdEntry::AdvanceUntilHalt() {
     if (data_ov009_020dc1a0->mCreator->mState == 3) {
         mState = 2;
-        data_ov009_020dc1a0->mTtlBirdNsbmdAndNsbca.mUnk_90.mUnk_08 = 0x800;
+        data_ov009_020dc1a0->mTtlBirdNsbmdAndNsbca.mFrameIndexCounter.mUnk_08 = 0x800;
         return;
     }
     mAngleY = mAngleY + (((AdvanceRandomAndSetCaller() >> 16) & 0x7ff) + 0x100);
@@ -131,7 +131,7 @@ void TtlBirdEntry::AdvanceUntilHalt() {
 void TtlBirdEntry::AdvanceUntilSurprise() {
     TtlBird *birdObject = data_ov009_020dc1a0;
     if (birdObject->mCreator->mState == 5) {
-        birdObject->mTtlBirdNsbmdAndNsbca.mUnk_90.mUnk_08 = 0x800;
+        birdObject->mTtlBirdNsbmdAndNsbca.mFrameIndexCounter.mUnk_08 = 0x800;
         mState = 3;
         mAmplitudeX = 0x14cd;
         mAngleY = 0x4000;

@@ -59,7 +59,7 @@ public:
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02177634Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020194e0 mKeronpaNsbmdAndNsbca;
+    /* 3f4 */ ModelRenderAnimation mKeronpaNsbmdAndNsbca;
     /* 49c */ ModelRender mKeronpaBodyNsbmd;
     /* 52c */ UnkStruct_02018f28 mKeronpaBodyNsbtp;
     /* 544 */ u8 pad_544[8];

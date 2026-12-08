@@ -46,7 +46,7 @@ s32 EfWater::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return 0;
     }
-    mEfWaterNsbmdAndNsbca.mUnk_90.ReplaceClampBits(0x40000000);
+    mEfWaterNsbmdAndNsbca.mFrameIndexCounter.ReplaceClampBits(0x40000000);
     func_0205a270(mEfWaterNsbmdAndNsbca.mModelResource, 1, 0x8000);
     NNS_G3dMdlSetMdlFogEnableFlagAll(mEfWaterNsbmdAndNsbca.mModelResource, 0);
     func_0205a270(mEfWaterNsbmdAndNsbca.mModelResource, 1, 0x3f000000);
@@ -63,10 +63,10 @@ s32 EfWater::DrawObject() {
 }
 
 s32 EfWater::AdvanceOnExecute() {
-    if (mEfWaterNsbmdAndNsbca.mUnk_90.func_0201fe34() != 0) {
+    if (mEfWaterNsbmdAndNsbca.mFrameIndexCounter.func_0201fe34() != 0) {
         this->RequestEnd();
     }
-    mEfWaterNsbmdAndNsbca.mUnk_90.func_0201feb8();
-    *mEfWaterNsbma.mUnk_00.mAnimationObject = mEfWaterNsbmdAndNsbca.mUnk_90.mUnk_04;
+    mEfWaterNsbmdAndNsbca.mFrameIndexCounter.func_0201feb8();
+    *mEfWaterNsbma.mUnk_00.mAnimationObject = mEfWaterNsbmdAndNsbca.mFrameIndexCounter.mUnk_04;
     return 1;
 }

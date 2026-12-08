@@ -89,7 +89,7 @@ public:
     /* e54 */ s16 mAngleYRing[120];
     /* f44 */ s16 mAngleZRing[31];
     /* f82 */ u8 pad_f82[2];
-    /* f84 */ UnkStruct_020194e0 mSegmentModels[5];
+    /* f84 */ ModelRenderAnimation mSegmentModels[5];
     /* 12cc */ UnkStruct_02018f28D mTexturePatternAnimations[5];
     /* 136c */ UnkStruct_02003080 mSegmentPositions[5];
     /* 13bc */ s16 mSegmentAnglesY[5];

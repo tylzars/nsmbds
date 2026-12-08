@@ -60,7 +60,7 @@ public:
     virtual void func_v67();
     virtual void RefreshNodePositionsAfterDraw();
 
-    /* 3f4 */ UnkStruct_020194e0 mModel;
+    /* 3f4 */ ModelRenderAnimation mModel;
     /* 49c */ s8 mUnk_49c;
     /* 49d */ u8 pad_49d;
     /* 49e */ s16 mDrawAngleY;

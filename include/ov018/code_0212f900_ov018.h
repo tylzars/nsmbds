@@ -54,7 +54,7 @@ public:
     void AddDamageAndStartHurt(s32 a);
     static BOOL LoadBosspukuFiles();
 
-    /* 3f4 */ UnkStruct_020194e0 mBosspukuNsbmdAndNsbca;
+    /* 3f4 */ ModelRenderAnimation mBosspukuNsbmdAndNsbca;
     /* 49c */ AnimationHolder mBosspukuNsbtp;
     /* 4c8 */ Vector mChildCreatePos;
     /* 4d8 */ Vector mNodeOffsetPosition;

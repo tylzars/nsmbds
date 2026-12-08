@@ -77,7 +77,7 @@ public:
     void AdvanceCurrentFunc();
     BOOL SetCurrentFunc(Unk0217babcFn a);
 
-    /* 3f4 */ UnkStruct_020194e0 mModel;
+    /* 3f4 */ ModelRenderAnimation mModel;
     /* 49c */ ModelRender mProjectileModel;
     /* 52c */ Unk0217babcFn mCurrentFunc;
     /* 534 */ Unk0217babcFn mPrevFunc;
