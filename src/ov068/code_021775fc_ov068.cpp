@@ -297,4 +297,3 @@ void TogeMetBody::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
 }
 
 s32 TogeMetBody::ReactToHazard() {}
-

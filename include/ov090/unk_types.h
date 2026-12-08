@@ -16,18 +16,18 @@ typedef struct Unk02184c00 {
 } Unk02184c00;
 extern const Unk02184c00 gAngleAccelerations;
 
-extern const u32 data_ov090_02184bb4[];
+extern const u32 gCapTextureFileIds[];
 extern const u32 gFileIdsOv090[];
 
-class UnkStruct_02184c9c;
-class UnkStruct_02184dcc;
-typedef BOOL (UnkStruct_02184c9c::*Unk02184c9cFn)(s32);
-typedef BOOL (UnkStruct_02184dcc::*Unk02184dccFn)();
+class RockingMushroom;
+class TravelingRockingMushroom;
+typedef BOOL (RockingMushroom::*Unk02184c9cFn)(s32);
+typedef BOOL (TravelingRockingMushroom::*Unk02184dccFn)();
 
 extern Unk02184dccFn gDefaultFuncEntryOv090;
-extern Unk02184dccFn data_ov090_021855e8;
-extern const u32 data_ov090_02184bc8[];
-extern const TileBoundsRecord data_ov090_02184bd0;
+extern Unk02184dccFn gTravelFuncEntry;
+extern const u32 gMinHeights[];
+extern const TileBoundsRecord gTravelingBounds;
 
 BOOL LoadTextureById(u32 a);
 
@@ -47,40 +47,41 @@ public:
     /* 16 */ s16 mUnk_16;
 };
 
-class UnkStruct_0217de10 {
+// StalkBand: kuki is Japanese for stalk, as in the I_kinoko_kuki_l.nsbtx stalk texture file.
+class StalkBand {
 public:
-    void func_ov090_0217de10(Vector *a, s32 b);
-    void func_ov090_0217de58(s32 a, u8 b, s32 c, u16 d);
-    void func_ov090_0217dea4(s32 a);
-    BOOL func_ov090_0217df50(u32 a);
-    BOOL func_ov090_0217e3d0();
-    BOOL func_ov090_0217e70c();
-    BOOL func_ov090_0217e8d8();
+    void DrawAtAngle(Vector *a, s32 b);
+    void InitBand(s32 a, u8 b, s32 c, u16 d);
+    void RefreshControlPoints(s32 a);
+    BOOL TryLocateTextureByIdWrapper(u32 a);
+    BOOL TryLocateIKinokoKukiTLTexture();
+    BOOL TryLocateIKinokoKukiYLTexture();
+    BOOL TryLocateIKinokoKukiSLTexture();
 
     /* 000 */ UnkStruct_02018b68 mUnk_000;
     /* 008 */ u8 pad_008[0x14];
     /* 01c */ UnkStruct_020030d8 mUnk_01c[9];
     /* 088 */ s32 mUnk_088[8];
     /* 0a8 */ UnkStruct_0200314c mUnk_0a8[9];
-    /* 138 */ UnkStruct_020030d8 mUnk_138[3];
+    /* 138 */ UnkStruct_020030d8 mControlPoints[3];
     /* 15c */ s32 mUnk_15c;
     /* 160 */ s32 mUnk_160;
-    /* 164 */ s32 mUnk_164;
+    /* 164 */ s32 mLength;
 };
 
-class UnkStruct_0217e0a8 {
+class RockingMushroomDrawer {
 public:
-    virtual ~UnkStruct_0217e0a8();
+    virtual ~RockingMushroomDrawer();
     static void operator delete(void *a) {
         ::operator delete(a);
     }
-    void func_ov090_0217df68(s32 a);
-    void func_ov090_0217df90(Vector *a, s32 b);
-    void func_ov090_0217e018(s32 a, s32 b, s32 c);
-    BOOL func_ov090_0217e058(u32 a);
+    void SetHeight(s32 a);
+    void DrawAtAngle(Vector *a, s32 b);
+    void InitSizes(s32 a, s32 b, s32 c);
+    BOOL TryLocateTextures(u32 a);
 
-    /* 04 */ UnkStruct_0217db60 mUnk_04;
-    /* 1c */ UnkStruct_0217de10 mUnk_1c;
+    /* 04 */ UnkStruct_0217db60 mCapDrawer;
+    /* 1c */ StalkBand mStalkBand;
 };
 
 class UnkStruct_0217e190 {
@@ -96,14 +97,14 @@ public:
     /* 12 */ s16 mUnk_12;
 };
 
-class UnkStruct_0217e3f8 {
+class SpringMushroomDrawer {
 public:
-    void func_ov090_0217e3f8(Vector *a, s32 b);
-    void func_ov090_0217e478(s32 a);
-    BOOL func_ov090_0217e4b4();
+    void DrawWithDisplacement(Vector *a, s32 b);
+    void InitSizes(s32 a);
+    BOOL TryLocateTextures();
 
-    /* 00 */ UnkStruct_0217e190 mUnk_00;
-    /* 14 */ UnkStruct_0217de10 mUnk_14;
+    /* 00 */ UnkStruct_0217e190 mCapDrawer;
+    /* 14 */ StalkBand mStalkBand;
 };
 
 class UnkStruct_0217e4f0 {
@@ -120,28 +121,28 @@ public:
     /* 12 */ s16 mUnk_12;
 };
 
-class UnkStruct_0217e734 {
+class PulsingMushroomDrawer {
 public:
-    void func_ov090_0217e734(s32 a);
-    void func_ov090_0217e75c(s32 a);
-    void func_ov090_0217e7ec(Vector *a, s32 b, s32 c);
-    BOOL func_ov090_0217e854();
+    void SetCapThickness(s32 a);
+    void DrawWithExtraWidth(s32 a);
+    void InitSizes(Vector *a, s32 b, s32 c);
+    BOOL TryLocateTextures();
 
-    /* 000 */ UnkStruct_0217e4f0 mUnk_000;
-    /* 014 */ UnkStruct_0217de10 mUnk_014;
-    /* 17c */ Vector mUnk_17c;
-    /* 18c */ s32 mUnk_18c;
-    /* 190 */ s32 mUnk_190;
+    /* 000 */ UnkStruct_0217e4f0 mCapDrawer;
+    /* 014 */ StalkBand mStalkBand;
+    /* 17c */ Vector mDrawPos;
+    /* 18c */ s32 mHeight;
+    /* 190 */ s32 mStalkLength;
 };
 
-class UnkStruct_0217e900 {
+class SeesawMushroomDrawer {
 public:
-    void func_ov090_0217e900(Vector *a, u16 b);
-    void func_ov090_0217e984(s32 a);
-    BOOL func_ov090_0217e9c0();
+    void DrawAtAngle(Vector *a, u16 b);
+    void InitSizes(s32 a);
+    BOOL TryLocateTextures();
 
-    /* 00 */ UnkStruct_0217db60 mUnk_00;
-    /* 18 */ UnkStruct_0217de10 mUnk_18;
+    /* 00 */ UnkStruct_0217db60 mCapDrawer;
+    /* 18 */ StalkBand mStalkBand;
 };
 
 class UnkStruct_0217e9fc {
@@ -171,226 +172,231 @@ public:
     /* 10 */ u32 mUnk_10;
 };
 
-class UnkStruct_0217ee44 {
+class RideHeightMushroomDrawer {
 public:
-    void func_ov090_0217ee44(s32 a);
-    void func_ov090_0217ee6c(Vector *a);
-    void func_ov090_0217ef24(s32 a, s32 b, s32 c);
-    BOOL func_ov090_0217ef50(u32 a);
+    void SetHeight(s32 a);
+    void DrawAtPosition(Vector *a);
+    void InitSizes(s32 a, s32 b, s32 c);
+    BOOL TryLocateTextures(u32 a);
 
-    /* 00 */ UnkStruct_0217e9fc mUnk_00;
-    /* 18 */ UnkStruct_0217ec74 mUnk_18;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
+    /* 00 */ UnkStruct_0217e9fc mCapDrawer;
+    /* 18 */ UnkStruct_0217ec74 mStalkBody;
+    /* 2c */ s32 mMaxHeight;
+    /* 30 */ s32 mHeight;
 };
 
-class UnkStruct_02184c9c : public UnkStruct_021256bc {
+// RockingMushroom: kinoko ashiba is Japanese for mushroom platform (file I_kinoko_ashiba.nsbtx).
+class RockingMushroom : public UnkStruct_021256bc {
 public:
-    UnkStruct_02184c9c() {}
-    virtual ~UnkStruct_02184c9c() {}
+    RockingMushroom() {}
+    virtual ~RockingMushroom() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    void func_ov090_0217f0cc();
-    BOOL func_ov090_0217f754(s32 a);
-    BOOL func_ov090_0217f78c(s32 a);
-    BOOL func_ov090_0217f7e4();
-    void func_ov090_0217f82c(PlaneVector *a, s32 b);
+    void RefreshFromWaveAngle();
+    BOOL AdvanceRocking(s32 a);
+    BOOL AdvanceUntilRidden(s32 a);
+    BOOL IsPlayerOnLines();
+    void RefreshLines(PlaneVector *a, s32 b);
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02184c9cFn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020030e8 mUnk_3f4[3];
-    /* 544 */ UnkStruct_0217e0a8 mUnk_544;
-    /* 6c8 */ Vector mUnk_6c8;
+    /* 3f4 */ UnkStruct_020030e8 mLines[3];
+    /* 544 */ RockingMushroomDrawer mDrawer;
+    /* 6c8 */ Vector mDrawPos;
     /* 6d8 */ Unk02184c9cFn mCurrentFunc;
-    /* 6e0 */ s32 mUnk_6e0;
-    /* 6e4 */ s32 mUnk_6e4;
-    /* 6e8 */ s32 mUnk_6e8;
-    /* 6ec */ s32 mUnk_6ec;
-    /* 6f0 */ s32 mUnk_6f0;
-    /* 6f4 */ s16 mUnk_6f4;
-    /* 6f6 */ u16 mUnk_6f6;
-    /* 6f8 */ u16 mUnk_6f8;
-    /* 6fa */ u16 mUnk_6fa;
+    /* 6e0 */ s32 mTopLineRise;
+    /* 6e4 */ s32 mHeightAmplitude;
+    /* 6e8 */ s32 mMinHeight;
+    /* 6ec */ s32 mHalfWidth;
+    /* 6f0 */ s32 mTopLineOffset;
+    /* 6f4 */ s16 mWaveAnglePerCall;
+    /* 6f6 */ u16 mWaveAngle;
+    /* 6f8 */ u16 mAngleAmplitude;
+    /* 6fa */ u16 mAngle;
     /* 6fc */ s8 mCurrentFuncStep;
-    /* 6fd */ u8 mUnk_6fd;
+    /* 6fd */ u8 mTextureTableIndex;
     /* 6fe */ u8 pad_6fe[2];
 };
 
-class UnkStruct_02184dcc : public UnkStruct_02184c9c {
+class TravelingRockingMushroom : public RockingMushroom {
 public:
-    UnkStruct_02184dcc() {}
-    virtual ~UnkStruct_02184dcc() {}
+    TravelingRockingMushroom() {}
+    virtual ~TravelingRockingMushroom() {}
     virtual s32 TryInitOnCreate();
     virtual BOOL AdvanceNormalState();
-    BOOL func_ov090_0217ff28();
-    BOOL func_ov090_021801f4();
+    BOOL AdvanceTravel();
+    BOOL AdvanceUntilRiddenThenTravel();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk02184dccFn *a);
 
     /* 700 */ Unk02184dccFn *mCurrentFuncEntry;
-    /* 704 */ TileFollower mUnk_704;
-    /* 778 */ s32 mUnk_778[2];
-    /* 780 */ s32 mUnk_780;
-    /* 784 */ s32 mUnk_784;
-    /* 788 */ u16 mUnk_788;
-    /* 78a */ u16 mUnk_78a;
+    /* 704 */ TileFollower mTileFollower;
+    /* 778 */ s32 mTargetSpeedByFacing[2];
+    /* 780 */ s32 mSpeedMultiplier;
+    /* 784 */ s32 mFollowsTiles;
+    /* 788 */ u16 mInitialAngleAmplitude;
+    /* 78a */ u16 mDoubledAngleAmplitude;
     /* 78c */ u16 mUnk_78c;
-    /* 78e */ u16 mUnk_78e;
-    /* 790 */ u8 mUnk_790;
-    /* 791 */ u8 mUnk_791;
-    /* 792 */ u8 mUnk_792;
-    /* 793 */ u8 mUnk_793;
+    /* 78e */ u16 mGrowingAngleAmplitude;
+    /* 790 */ u8 mAmplitudeStep;
+    /* 791 */ u8 mGrowingHeightAmplitudeInteger;
+    /* 792 */ u8 mInitialHeightAmplitudeInteger;
+    /* 793 */ u8 mIsPositiveHalf;
     /* 794 */ s8 mCurrentFuncStep;
     /* 795 */ u8 pad_795[3];
 };
 
-class UnkStruct_02184eec : public UnkStruct_021256bc {
+// SeesawMushroom: kinoko is Japanese for mushroom, as in the I_kinoko_ashib_s.nsbtx texture file.
+class SeesawMushroom : public UnkStruct_021256bc {
 public:
-    UnkStruct_02184eec() {}
-    virtual ~UnkStruct_02184eec() {}
+    SeesawMushroom() {}
+    virtual ~SeesawMushroom() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    s32 func_ov090_02180b0c();
-    s32 func_ov090_02180bd4();
-    void func_ov090_02180bf4(u16 a);
+    s32 ComputeRiderAccelerationOrHold();
+    s32 ComputeRestoringAcceleration();
+    void RefreshLinesAtAngle(u16 a);
 
-    /* 3f4 */ UnkStruct_020030e8 mUnk_3f4[3];
-    /* 544 */ UnkStruct_0217e900 mUnk_544;
-    /* 6c4 */ Vector mUnk_6c4;
-    /* 6d4 */ PlaneVector mUnk_6d4;
-    /* 6e0 */ s32 mUnk_6e0;
-    /* 6e4 */ s16 mUnk_6e4;
-    /* 6e6 */ s16 mUnk_6e6;
+    /* 3f4 */ UnkStruct_020030e8 mLines[3];
+    /* 544 */ SeesawMushroomDrawer mDrawer;
+    /* 6c4 */ Vector mDrawPos;
+    /* 6d4 */ PlaneVector mLineCenter;
+    /* 6e0 */ s32 mHalfWidth;
+    /* 6e4 */ s16 mAngleSpeed;
+    /* 6e6 */ s16 mAngle;
     /* 6e8 */ u8 mTimer;
     /* 6e9 */ u8 pad_6e9[3];
 };
 
-class UnkStruct_0218509c;
-typedef void (UnkStruct_0218509c::*Unk0218509cFn)();
-typedef BOOL (UnkStruct_0218509c::*Unk0218509cFnB)(s32);
+class RideHeightMushroom;
+typedef void (RideHeightMushroom::*Unk0218509cFn)();
+typedef BOOL (RideHeightMushroom::*Unk0218509cFnB)(s32);
 
-extern const ColliderParams data_ov090_02184bdc;
+extern const ColliderParams gRideHeightMushroomColliderParams;
 
 class Collider;
 
-class UnkStruct_0218509c : public UnkStruct_021256bc {
+// RideHeightMushroom: kinoko is Japanese for mushroom, as in the I_kinoko_ashib_u.nsbtx texture file.
+class RideHeightMushroom : public UnkStruct_021256bc {
 public:
-    UnkStruct_0218509c() {}
-    virtual ~UnkStruct_0218509c() {}
+    RideHeightMushroom() {}
+    virtual ~RideHeightMushroom() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    BOOL func_ov090_02181580(s32 a);
-    BOOL func_ov090_021815f4(s32 a);
-    BOOL func_ov090_021816f8(s32 a);
-    BOOL func_ov090_02181814(s32 a);
-    BOOL func_ov090_021818ac(s32 a);
-    BOOL func_ov090_0218199c(s32 a);
-    void func_ov090_02181a80();
-    s32 func_ov090_02181ad8();
-    void func_ov090_02181b30();
-    void func_ov090_02181bac(s32 a);
-    void func_ov090_02181c94(PlaneVector *a, s32 b);
-    void func_ov090_02181ce4();
-    void func_ov090_02181d08();
+    BOOL AdvanceVanishing(s32 a);
+    BOOL AdvanceTowardStartHeight(s32 a);
+    BOOL AdvanceTowardRiddenHeight(s32 a);
+    BOOL AdvanceOneWayToRiddenHeight(s32 a);
+    BOOL AdvanceUntilRidden(s32 a);
+    BOOL AdvanceRemoved(s32 a);
+    void StartParticlesAtTop();
+    s32 GetRiderContactCode();
+    void StartMoveSound();
+    void AdvanceHeightToward(s32 a);
+    void RefreshLines(PlaneVector *a, s32 b);
+    void RemoveLines();
+    void AddLines();
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk0218509cFnB a, s32 b);
     void FlushBufferAndDrawAtPosition();
-    void func_ov090_02181ea8();
+    void NopDraw();
 
-    /* 3f4 */ UnkStruct_020030e8 mUnk_3f4[3];
-    /* 544 */ UnkStruct_0217ee44 mUnk_544;
-    /* 578 */ Unk0218509cFn mUnk_578;
+    /* 3f4 */ UnkStruct_020030e8 mLines[3];
+    /* 544 */ RideHeightMushroomDrawer mDrawer;
+    /* 578 */ Unk0218509cFn mDrawFunc;
     /* 580 */ Unk0218509cFnB mCurrentFunc;
-    /* 588 */ s32 mUnk_588;
-    /* 58c */ s32 mUnk_58c;
-    /* 590 */ s32 mUnk_590;
-    /* 594 */ s32 mUnk_594;
-    /* 598 */ s16 mUnk_598;
+    /* 588 */ s32 mHeight;
+    /* 58c */ s32 mStartHeight;
+    /* 590 */ s32 mRiddenHeight;
+    /* 594 */ s32 mHalfWidth;
+    /* 598 */ s16 mHeightSpeed;
     /* 59a */ s8 mCurrentFuncStep;
-    /* 59b */ u8 mUnk_59b;
-    /* 59c */ u8 mUnk_59c;
+    /* 59b */ u8 mIsFlagControlled;
+    /* 59c */ u8 mMovesBothWays;
     /* 59d */ u8 mTimer;
-    /* 59e */ u8 mUnk_59e;
-    /* 59f */ u8 mUnk_59f;
+    /* 59e */ u8 mPlayerTouched;
+    /* 59f */ u8 mTextureIndex;
 };
 
-class UnkStruct_02185244;
-typedef BOOL (UnkStruct_02185244::*Unk02185244Fn)();
+class PulsingMushroom;
+typedef BOOL (PulsingMushroom::*Unk02185244Fn)();
 
-extern const s32 data_ov090_02184bf8[];
+extern const s32 gExtraWidthAmplitudes[];
 
-class UnkStruct_02185244 : public UnkStruct_021256bc {
+// PulsingMushroom: kinoko is Japanese for mushroom, as in the I_kinoko_ashib_y.nsbtx texture file.
+class PulsingMushroom : public UnkStruct_021256bc {
 public:
-    UnkStruct_02185244() {}
-    virtual ~UnkStruct_02185244() {}
+    PulsingMushroom() {}
+    virtual ~PulsingMushroom() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    BOOL func_ov090_021827d4();
-    BOOL func_ov090_02182840();
-    BOOL func_ov090_021828fc();
-    BOOL func_ov090_02182970();
-    BOOL func_ov090_02182a24();
-    BOOL func_ov090_02182a90();
-    BOOL func_ov090_02182b60();
-    BOOL func_ov090_02182bd4();
-    void func_ov090_02182450();
-    void func_ov090_02182c94();
-    void func_ov090_02182cac();
-    void func_ov090_021830a4();
+    BOOL AdvanceHoldAfterQuiverNarrowed();
+    BOOL AdvanceQuiverNarrowed();
+    BOOL AdvanceHoldNarrowed();
+    BOOL AdvanceNarrow();
+    BOOL AdvanceHoldAfterQuiverWidened();
+    BOOL AdvanceQuiverWidened();
+    BOOL AdvanceHoldWidened();
+    BOOL AdvanceWiden();
+    void EnterStateByCyclePosition();
+    void RefreshLinesAndRescaleRiders();
+    void RescaleRiderDistances();
+    void RefreshLines();
     BOOL func_ov090_0218306c(LineAttachment *a);
-    s32 func_ov090_021830f4(u16 a);
+    s32 ComputeExtraWidthAndSetCapThickness(u16 a);
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02185244Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020030e8 mUnk_3f4[3];
-    /* 544 */ UnkStruct_0217e734 mUnk_544;
+    /* 3f4 */ UnkStruct_020030e8 mLines[3];
+    /* 544 */ PulsingMushroomDrawer mDrawer;
     /* 6d8 */ Vector mUnk_6d8;
     /* 6e8 */ Unk02185244Fn mCurrentFunc;
-    /* 6f0 */ s32 mUnk_6f0;
-    /* 6f4 */ s32 mUnk_6f4;
-    /* 6f8 */ s32 mUnk_6f8;
-    /* 6fc */ s32 mUnk_6fc;
-    /* 700 */ s32 mUnk_700;
-    /* 704 */ s32 mUnk_704;
-    /* 708 */ s16 mUnk_708;
-    /* 70a */ u16 mUnk_70a;
+    /* 6f0 */ s32 mExtraWidthAmplitude;
+    /* 6f4 */ s32 mExtraWidth;
+    /* 6f8 */ s32 mDrawExtraWidth;
+    /* 6fc */ s32 mPrevExtraWidth;
+    /* 700 */ s32 mCapThicknessAmplitude;
+    /* 704 */ s32 mHeight;
+    /* 708 */ s16 mWidthAngle;
+    /* 70a */ u16 mQuiverAngle;
     /* 70c */ s8 mCurrentFuncStep;
     /* 70d */ u8 mTimer;
     /* 70e */ u8 pad_70e[2];
 };
 
-class UnkStruct_02185364 : public UnkStruct_021256bc {
+// SpringMushroom: kinoko is Japanese for mushroom, as in the I_kinoko_ashib_t.nsbtx texture file.
+class SpringMushroom : public UnkStruct_021256bc {
 public:
-    UnkStruct_02185364() {}
-    virtual ~UnkStruct_02185364() {}
+    SpringMushroom() {}
+    virtual ~SpringMushroom() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    void func_ov090_021838b8();
-    void func_ov090_021839a4();
+    void LaunchPlayersAndStartSpring();
+    void RefreshDisplacement();
 
-    /* 3f4 */ UnkStruct_020030e8 mUnk_3f4;
-    /* 464 */ UnkStruct_0217e3f8 mUnk_464;
-    /* 5e0 */ u8 mUnk_5e0[2][2];
-    /* 5e4 */ Vector mUnk_5e4;
-    /* 5f4 */ s32 mUnk_5f4;
-    /* 5f8 */ s32 mUnk_5f8;
-    /* 5fc */ u16 mUnk_5fc;
+    /* 3f4 */ UnkStruct_020030e8 mLine;
+    /* 464 */ SpringMushroomDrawer mDrawer;
+    /* 5e0 */ u8 mBoostWindowBySlot[2][2];
+    /* 5e4 */ Vector mDrawPos;
+    /* 5f4 */ s32 mDisplacement;
+    /* 5f8 */ s32 mSpringAmplitude;
+    /* 5fc */ u16 mSpringAngle;
     /* 5fe */ u8 pad_5fe[2];
 };
 

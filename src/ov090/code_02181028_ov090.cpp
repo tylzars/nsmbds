@@ -31,107 +31,108 @@
 #include "code_02044cc8.h"
 
 static inline Unk0218509cFnB func_ov090_02181028_inline16() {
-    return &UnkStruct_0218509c::func_ov090_0218199c;
+    return &RideHeightMushroom::AdvanceRemoved;
 }
 
 static inline Unk0218509cFn func_ov090_02181028_inline11() {
-    return &UnkStruct_0218509c::FlushBufferAndDrawAtPosition;
+    return &RideHeightMushroom::FlushBufferAndDrawAtPosition;
 }
 
 static inline Unk0218509cFn func_ov090_02181028_inline1() {
-    return &UnkStruct_0218509c::func_ov090_02181ea8;
+    return &RideHeightMushroom::NopDraw;
 }
 
 static inline Unk0218509cFnB func_ov090_02181028_inline2() {
-    return &UnkStruct_0218509c::func_ov090_021815f4;
+    return &RideHeightMushroom::AdvanceTowardStartHeight;
 }
 
 static inline Unk0218509cFnB func_ov090_02181028_inline3() {
-    return &UnkStruct_0218509c::func_ov090_021818ac;
+    return &RideHeightMushroom::AdvanceUntilRidden;
 }
 
 static inline Unk0218509cFn func_ov090_02181028_inline4() {
-    return &UnkStruct_0218509c::FlushBufferAndDrawAtPosition;
+    return &RideHeightMushroom::FlushBufferAndDrawAtPosition;
 }
 
 static inline Unk0218509cFnB func_ov090_02181028_inline5() {
-    return &UnkStruct_0218509c::func_ov090_02181580;
+    return &RideHeightMushroom::AdvanceVanishing;
 }
 
 static inline Unk0218509cFnB func_ov090_02181028_inline6() {
-    return &UnkStruct_0218509c::func_ov090_02181814;
+    return &RideHeightMushroom::AdvanceOneWayToRiddenHeight;
 }
 
 static inline Unk0218509cFnB func_ov090_02181028_inline7() {
-    return &UnkStruct_0218509c::func_ov090_02181580;
+    return &RideHeightMushroom::AdvanceVanishing;
 }
 
 static inline Unk0218509cFn func_ov090_02181028_inline8() {
-    return &UnkStruct_0218509c::FlushBufferAndDrawAtPosition;
+    return &RideHeightMushroom::FlushBufferAndDrawAtPosition;
 }
 
 static inline Unk0218509cFnB func_ov090_02181028_inline9() {
-    return &UnkStruct_0218509c::func_ov090_02181580;
+    return &RideHeightMushroom::AdvanceVanishing;
 }
 
 static inline Unk0218509cFnB func_ov090_02181028_inline10() {
-    return &UnkStruct_0218509c::func_ov090_021815f4;
+    return &RideHeightMushroom::AdvanceTowardStartHeight;
 }
 
 static inline Unk0218509cFn func_ov090_02181028_inline15() {
-    return &UnkStruct_0218509c::FlushBufferAndDrawAtPosition;
+    return &RideHeightMushroom::FlushBufferAndDrawAtPosition;
 }
 
 static inline Unk0218509cFnB func_ov090_02181028_inline12() {
-    return &UnkStruct_0218509c::func_ov090_02181580;
+    return &RideHeightMushroom::AdvanceVanishing;
 }
 
 static inline Unk0218509cFnB func_ov090_02181028_inline13() {
-    return &UnkStruct_0218509c::func_ov090_021816f8;
+    return &RideHeightMushroom::AdvanceTowardRiddenHeight;
 }
 
 static inline Unk0218509cFnB func_ov090_02181028_inline14() {
-    return &UnkStruct_0218509c::func_ov090_0218199c;
+    return &RideHeightMushroom::AdvanceRemoved;
 }
 
 static inline Unk0218509cFnB func_ov090_02181028_inline17() {
-    return &UnkStruct_0218509c::func_ov090_021815f4;
+    return &RideHeightMushroom::AdvanceTowardStartHeight;
 }
 
 static inline Unk0218509cFnB func_ov090_02181028_inline18() {
-    return &UnkStruct_0218509c::func_ov090_021818ac;
+    return &RideHeightMushroom::AdvanceUntilRidden;
 }
 
 inline Vector::Vector() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
-const ColliderParams data_ov090_02184bdc = {0, 0, 0, 0x8000, 4, 0, 1, 0, 0, func_ov090_02181d38};
+const ColliderParams gRideHeightMushroomColliderParams = {0, 0, 0, 0x8000, 4,
+                                                          0, 1, 0, 0,      ResolveRideHeightPlayerContact};
 
-ProcessKindRecord data_ov090_02185088 = {{func_ov090_02181ee0, 0xbf, 0xed}, func_ov090_02181ec8};
+ProcessKindRecord gRideHeightMushroomRecord = {{CreateRideHeightMushroom, 0xbf, 0xed}, LoadRideHeightMushroomFiles};
 
-Process *func_ov090_02181ee0(void) {
-    return new UnkStruct_0218509c;
+Process *CreateRideHeightMushroom(void) {
+    return new RideHeightMushroom;
 }
 
-BOOL func_ov090_02181ec8(void) {
-    func_ov090_0217ef74();
+BOOL LoadRideHeightMushroomFiles(void) {
+    LoadRideHeightMushroomDrawerFiles();
     return ResetNextZIndex();
 }
 
-s32 UnkStruct_0218509c::TryCreateModelsOrLocateTex() {
-    return mUnk_544.func_ov090_0217ef50(mUnk_59f);
+s32 RideHeightMushroom::TryCreateModelsOrLocateTex() {
+    return mDrawer.TryLocateTextures(mTextureIndex);
 }
 
-void UnkStruct_0218509c::func_ov090_02181ea8() {}
+void RideHeightMushroom::NopDraw() {}
 
-void UnkStruct_0218509c::FlushBufferAndDrawAtPosition() {
+void RideHeightMushroom::FlushBufferAndDrawAtPosition() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    mUnk_544.func_ov090_0217ee6c(&mPos);
+    mDrawer.DrawAtPosition(&mPos);
 }
 
-BOOL UnkStruct_0218509c::SetCurrentFunc(Unk0218509cFnB newFunc, s32 b) {
+BOOL RideHeightMushroom::SetCurrentFunc(Unk0218509cFnB newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -144,143 +145,143 @@ BOOL UnkStruct_0218509c::SetCurrentFunc(Unk0218509cFnB newFunc, s32 b) {
     return TRUE;
 }
 
-void UnkStruct_0218509c::AdvanceCurrentFunc(s32 a) {
+void RideHeightMushroom::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-void func_ov090_02181d38(Collider *a, Collider *b) {
-    ReactiveObject *v1 = (ReactiveObject *) b->mOwner;
-    ReactiveObject *v2 = (ReactiveObject *) a->mOwner;
-    if ((v1)->mGroup == 1) {
-        v2->ResolveContactWithPlayer(a, v1);
+void ResolveRideHeightPlayerContact(Collider *ownCollider, Collider *otherCollider) {
+    ReactiveObject *otherOwner = (ReactiveObject *) otherCollider->mOwner;
+    ReactiveObject *ownOwner = (ReactiveObject *) ownCollider->mOwner;
+    if ((otherOwner)->mGroup == 1) {
+        ownOwner->ResolveContactWithPlayer(ownCollider, otherOwner);
     }
 }
 
-void UnkStruct_0218509c::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    mUnk_59e = 1;
+void RideHeightMushroom::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
+    mPlayerTouched = 1;
 }
 
-void UnkStruct_0218509c::func_ov090_02181d08() {
-    UnkStruct_020030e8 *v1 = mUnk_3f4;
+void RideHeightMushroom::AddLines() {
+    UnkStruct_020030e8 *v1 = mLines;
     v1[0].AddToList();
     v1[1].AddToList();
     v1[2].AddToList();
 }
 
-void UnkStruct_0218509c::func_ov090_02181ce4() {
-    UnkStruct_020030e8 *v1 = mUnk_3f4;
+void RideHeightMushroom::RemoveLines() {
+    UnkStruct_020030e8 *v1 = mLines;
     v1[0].RemoveFromList();
     v1[1].RemoveFromList();
     v1[2].RemoveFromList();
 }
 
-void UnkStruct_0218509c::func_ov090_02181c94(PlaneVector *a, s32 b) {
-    UnkStruct_020030e8 *v1 = mUnk_3f4;
-    PlaneVector v2;
-    v1[0].mUnk_64 = b;
-    v1[0].mUnk_58.mX = a->mX;
-    v1[0].mUnk_58.mY = a->mY;
-    v2.mX = mUnk_594 + a->mX;
-    v2.mY = b + a->mY;
-    v1[1].mUnk_58.mX = v2.mX;
-    v1[1].mUnk_58.mY = v2.mY;
-    v1[2].mUnk_58.mX = -v2.mX;
-    v1[2].mUnk_58.mY = v2.mY;
+void RideHeightMushroom::RefreshLines(PlaneVector *center, s32 topOffset) {
+    UnkStruct_020030e8 *lines = mLines;
+    PlaneVector sidePoint;
+    lines[0].mUnk_64 = topOffset;
+    lines[0].mUnk_58.mX = center->mX;
+    lines[0].mUnk_58.mY = center->mY;
+    sidePoint.mX = mHalfWidth + center->mX;
+    sidePoint.mY = topOffset + center->mY;
+    lines[1].mUnk_58.mX = sidePoint.mX;
+    lines[1].mUnk_58.mY = sidePoint.mY;
+    lines[2].mUnk_58.mX = -sidePoint.mX;
+    lines[2].mUnk_58.mY = sidePoint.mY;
 }
 
-void UnkStruct_0218509c::func_ov090_02181bac(s32 a) {
-    s32 v1 = a - mUnk_588;
-    s32 v2 = v1 >> 2;
-    s32 v3 = mUnk_598;
-    if (v1 < 0) {
-        if (v2 < v3) {
-            v2 = v3 - 0x400;
-            if (v2 < -0x2000) {
-                v2 = -0x2000;
+void RideHeightMushroom::AdvanceHeightToward(s32 target) {
+    s32 distance = target - mHeight;
+    s32 newSpeed = distance >> 2;
+    s32 currentSpeed = mHeightSpeed;
+    if (distance < 0) {
+        if (newSpeed < currentSpeed) {
+            newSpeed = currentSpeed - 0x400;
+            if (newSpeed < -0x2000) {
+                newSpeed = -0x2000;
             }
-            mUnk_598 = v2;
-        } else if (v2 > -0x400) {
-            mUnk_588 = a;
-            mUnk_598 = 0;
+            mHeightSpeed = newSpeed;
+        } else if (newSpeed > -0x400) {
+            mHeight = target;
+            mHeightSpeed = 0;
             return;
         } else {
-            mUnk_598 = v2;
+            mHeightSpeed = newSpeed;
         }
     } else {
-        if (v2 > v3) {
-            v2 = v3 + 0x400;
-            if (v2 > 0x2000) {
-                v2 = 0x2000;
+        if (newSpeed > currentSpeed) {
+            newSpeed = currentSpeed + 0x400;
+            if (newSpeed > 0x2000) {
+                newSpeed = 0x2000;
             }
-            mUnk_598 = v2;
-        } else if (v2 < 0x400) {
-            mUnk_588 = a;
-            v2 = 0;
-            mUnk_598 = 0;
+            mHeightSpeed = newSpeed;
+        } else if (newSpeed < 0x400) {
+            mHeight = target;
+            newSpeed = 0;
+            mHeightSpeed = 0;
         } else {
-            mUnk_598 = v2;
+            mHeightSpeed = newSpeed;
         }
     }
-    s32 v4 = mUnk_588 + v2;
-    s32 v5 = v4 >> 1;
-    mUnk_588 = v4;
-    PlaneVector v6;
-    v6.mX = 0;
-    v6.mY = v5;
-    func_ov090_02181c94(&v6, v5 + 0x21000);
+    s32 newHeight = mHeight + newSpeed;
+    s32 halfHeight = newHeight >> 1;
+    mHeight = newHeight;
+    PlaneVector center;
+    center.mX = 0;
+    center.mY = halfHeight;
+    RefreshLines(&center, halfHeight + 0x21000);
 }
 
-void UnkStruct_0218509c::func_ov090_02181b30() {
-    Vector v1 = mPos;
-    v1.y = v1.y + mUnk_588;
-    if (mUnk_598 < 0) {
-        StartSoundIdUnlessRunning(300, &v1);
-    } else if (mUnk_598 > 0) {
-        StartSoundIdUnlessRunning(304, &v1);
+void RideHeightMushroom::StartMoveSound() {
+    Vector soundPos = mPos;
+    soundPos.y = soundPos.y + mHeight;
+    if (mHeightSpeed < 0) {
+        StartSoundIdUnlessRunning(300, &soundPos);
+    } else if (mHeightSpeed > 0) {
+        StartSoundIdUnlessRunning(304, &soundPos);
     }
 }
 
-s32 UnkStruct_0218509c::func_ov090_02181ad8() {
-    UnkStruct_020030e8 *v1 = mUnk_3f4;
-    UnkStruct_020030e8 *v2 = v1 + 3;
+s32 RideHeightMushroom::GetRiderContactCode() {
+    UnkStruct_020030e8 *line = mLines;
+    UnkStruct_020030e8 *linesEnd = line + 3;
     do {
-        LineAttachment *v3 = v1->mUnk_10;
-        while (v3 != 0) {
-            ReactiveObject *v4 = v3->mOwner;
-            if (v4->mGroup == 1) {
-                if ((v4)->mMainTileContact.mContactFlags & 8000) {
+        LineAttachment *attachment = line->mUnk_10;
+        while (attachment != 0) {
+            ReactiveObject *owner = attachment->mOwner;
+            if (owner->mGroup == 1) {
+                if ((owner)->mMainTileContact.mContactFlags & 8000) {
                     return 1;
                 }
                 return 2;
             }
-            v3 = v3->mNextObject;
+            attachment = attachment->mNextObject;
         }
-        v1++;
-    } while (v1 < v2);
+        line++;
+    } while (line < linesEnd);
     return 0;
 }
 
-void UnkStruct_0218509c::func_ov090_02181a80() {
-    Vector v1 = mPos;
-    v1.y = v1.y + mUnk_588;
-    v1.y = v1.y + 0x18000;
-    func_02022244(v1);
+void RideHeightMushroom::StartParticlesAtTop() {
+    Vector particlePos = mPos;
+    particlePos.y = particlePos.y + mHeight;
+    particlePos.y = particlePos.y + 0x18000;
+    func_02022244(particlePos);
 }
 
-BOOL UnkStruct_0218509c::func_ov090_0218199c(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+BOOL RideHeightMushroom::AdvanceRemoved(s32 a) {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
         mCollider.RemoveFromColliderList();
-        func_ov090_02181ce4();
-        mUnk_578 = func_ov090_02181028_inline1();
-    } else if (v1 != -1) {
+        RemoveLines();
+        mDrawFunc = func_ov090_02181028_inline1();
+    } else if (funcStep != -1) {
         if ((gFlags & mFlagMask) != 0) {
-            if (mUnk_59c != 0) {
-                mUnk_588 = mUnk_58c;
-                mUnk_598 = 0;
+            if (mMovesBothWays != 0) {
+                mHeight = mStartHeight;
+                mHeightSpeed = 0;
                 mCollider.AddToColliderList();
-                func_ov090_02181a80();
+                StartParticlesAtTop();
                 SetCurrentFunc(func_ov090_02181028_inline2(), 0);
             } else {
                 SetCurrentFunc(func_ov090_02181028_inline3(), 0);
@@ -290,95 +291,95 @@ BOOL UnkStruct_0218509c::func_ov090_0218199c(s32 a) {
     return TRUE;
 }
 
-BOOL UnkStruct_0218509c::func_ov090_021818ac(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        mUnk_588 = mUnk_58c;
-        mUnk_598 = 0;
-        func_ov090_02181d08();
-        if (mUnk_59b != 0) {
-            func_ov090_02181a80();
+BOOL RideHeightMushroom::AdvanceUntilRidden(s32 a) {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
+        mHeight = mStartHeight;
+        mHeightSpeed = 0;
+        AddLines();
+        if (mIsFlagControlled != 0) {
+            StartParticlesAtTop();
         }
-        mUnk_578 = func_ov090_02181028_inline4();
-    } else if (v1 != -1) {
-        if (mUnk_59b != 0 && (gFlags & mFlagMask) == 0) {
+        mDrawFunc = func_ov090_02181028_inline4();
+    } else if (funcStep != -1) {
+        if (mIsFlagControlled != 0 && (gFlags & mFlagMask) == 0) {
             SetCurrentFunc(func_ov090_02181028_inline5(), 0);
-        } else if (func_ov090_02181ad8() != 0) {
+        } else if (GetRiderContactCode() != 0) {
             SetCurrentFunc(func_ov090_02181028_inline6(), 0);
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_0218509c::func_ov090_02181814(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
-        if (mUnk_59b != 0 && (gFlags & mFlagMask) == 0) {
+BOOL RideHeightMushroom::AdvanceOneWayToRiddenHeight(s32 a) {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
+    } else if (funcStep != -1) {
+        if (mIsFlagControlled != 0 && (gFlags & mFlagMask) == 0) {
             SetCurrentFunc(func_ov090_02181028_inline7(), 0);
         } else {
-            func_ov090_02181bac(mUnk_590);
-            func_ov090_02181b30();
+            AdvanceHeightToward(mRiddenHeight);
+            StartMoveSound();
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_0218509c::func_ov090_021816f8(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+BOOL RideHeightMushroom::AdvanceTowardRiddenHeight(s32 a) {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
         mCollider.AddToColliderList();
-        func_ov090_02181d08();
-        mUnk_578 = func_ov090_02181028_inline8();
-    } else if (v1 != -1) {
-        if (mUnk_59b != 0 && (gFlags & mFlagMask) == 0) {
+        AddLines();
+        mDrawFunc = func_ov090_02181028_inline8();
+    } else if (funcStep != -1) {
+        if (mIsFlagControlled != 0 && (gFlags & mFlagMask) == 0) {
             SetCurrentFunc(func_ov090_02181028_inline9(), 0);
-        } else if (func_ov090_02181ad8() != 0) {
-            func_ov090_02181bac(mUnk_590);
-            func_ov090_02181b30();
-        } else if (mUnk_59e != 0) {
-            mUnk_598 = 0;
+        } else if (GetRiderContactCode() != 0) {
+            AdvanceHeightToward(mRiddenHeight);
+            StartMoveSound();
+        } else if (mPlayerTouched != 0) {
+            mHeightSpeed = 0;
         } else {
             SetCurrentFunc(func_ov090_02181028_inline10(), 0);
         }
-        mUnk_59e = 0;
-        mCollider.mUnk_14.mOffsetY = mUnk_588 + 0x1d000;
+        mPlayerTouched = 0;
+        mCollider.mUnk_14.mOffsetY = mHeight + 0x1d000;
     }
     return TRUE;
 }
 
-BOOL UnkStruct_0218509c::func_ov090_021815f4(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+BOOL RideHeightMushroom::AdvanceTowardStartHeight(s32 a) {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
         mCollider.AddToColliderList();
-        func_ov090_02181d08();
-        mUnk_578 = func_ov090_02181028_inline11();
-    } else if (v1 != -1) {
-        if (mUnk_59b != 0 && (gFlags & mFlagMask) == 0) {
+        AddLines();
+        mDrawFunc = func_ov090_02181028_inline11();
+    } else if (funcStep != -1) {
+        if (mIsFlagControlled != 0 && (gFlags & mFlagMask) == 0) {
             SetCurrentFunc(func_ov090_02181028_inline12(), 0);
-        } else if (func_ov090_02181ad8() != 0) {
+        } else if (GetRiderContactCode() != 0) {
             SetCurrentFunc(func_ov090_02181028_inline13(), 0);
         } else {
-            func_ov090_02181bac(mUnk_58c);
-            func_ov090_02181b30();
+            AdvanceHeightToward(mStartHeight);
+            StartMoveSound();
         }
-        mUnk_59e = 0;
-        mCollider.mUnk_14.mOffsetY = mUnk_588 + 0x1d000;
+        mPlayerTouched = 0;
+        mCollider.mUnk_14.mOffsetY = mHeight + 0x1d000;
     }
     return TRUE;
 }
 
-BOOL UnkStruct_0218509c::func_ov090_02181580(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+BOOL RideHeightMushroom::AdvanceVanishing(s32 a) {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
         mTimer = 16;
-        func_ov090_02181a80();
-    } else if (v1 != -1) {
+        StartParticlesAtTop();
+    } else if (funcStep != -1) {
         mTimer = mTimer - 1;
         if (mTimer == 0) {
             SetCurrentFunc(func_ov090_02181028_inline14(), 0);
@@ -387,20 +388,20 @@ BOOL UnkStruct_0218509c::func_ov090_02181580(s32 a) {
     return TRUE;
 }
 
-s32 UnkStruct_0218509c::TryInitOnCreate() {
-    s32 v4;
-    s32 v9;
-    UnkStruct_020030e8 *v11;
-    u32 v1;
-    s32 v5;
-    s32 v6;
-    v1 = mUnk_08;
-    u32 v2 = (v1 & 0xf0) >> 4;
-    u32 v3 = (v1 & 0xf00) >> 8;
-    if (v3 < v2) {
-        mUnk_59f = 1;
+s32 RideHeightMushroom::TryInitOnCreate() {
+    s32 startSize;
+    s32 halfStartHeight;
+    UnkStruct_020030e8 *lines;
+    u32 creationValue;
+    s32 startHeight;
+    s32 riddenHeight;
+    creationValue = mUnk_08;
+    u32 startIndex = (creationValue & 0xf0) >> 4;
+    u32 riddenIndex = (creationValue & 0xf00) >> 8;
+    if (riddenIndex < startIndex) {
+        mTextureIndex = 1;
     } else {
-        mUnk_59f = 0;
+        mTextureIndex = 0;
     }
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
@@ -408,58 +409,58 @@ s32 UnkStruct_0218509c::TryInitOnCreate() {
     if (UnkStruct_021256bc::TryInitOnCreate() == 0) {
         return FALSE;
     }
-    v4 = v2 + 1;
-    v5 = v4 << 16;
-    mUnk_58c = v5;
-    mUnk_588 = v5;
-    mPos.y -= v5;
-    v6 = ((v3 + 1) << 16) - 0x1000;
-    s32 v7 = v1 & 0xf;
-    s32 v8 = v7 << 15;
-    mUnk_590 = v6;
-    v9 = v5 >> 1;
-    s32 v10 = v8 + 0x6000;
-    mUnk_594 = v10;
-    v11 = mUnk_3f4;
-    v11[0].SetupFromArgs(this, 0, v9, v9 + 0x21000, v10, -v10, 0, 0, 0);
-    v11[0].mUnk_55 = 11;
-    v11[0].mUnk_4e = 0x180;
-    v11[0].mUnk_51 = 1;
-    v11[0].mUnk_4e = v11[0].mUnk_4e | 0xc00;
-    v11[1].SetupFromArgs(this, 0, 0, 0, 0x1138c, 0, -0x12e4, 0, 0);
-    v11[1].mUnk_55 = 11;
-    v11[1].mUnk_4e = 0x100;
-    v11[1].mUnk_51 = 1;
-    v11[1].mUnk_4e = v11[1].mUnk_4e | 0x800;
-    v11[2].SetupFromArgs(this, 0, 0, 0, 0, -0x1138c, 0x12e4, 0, 0);
-    v11[2].mUnk_55 = 11;
-    v11[2].mUnk_4e = 0x80;
-    v11[2].mUnk_51 = 1;
-    v11[2].mUnk_4e = v11[2].mUnk_4e | 0x400;
+    startSize = startIndex + 1;
+    startHeight = startSize << 16;
+    mStartHeight = startHeight;
+    mHeight = startHeight;
+    mPos.y -= startHeight;
+    riddenHeight = ((riddenIndex + 1) << 16) - 0x1000;
+    s32 widthBits = creationValue & 0xf;
+    s32 widthExtent = widthBits << 15;
+    mRiddenHeight = riddenHeight;
+    halfStartHeight = startHeight >> 1;
+    s32 halfWidth = widthExtent + 0x6000;
+    mHalfWidth = halfWidth;
+    lines = mLines;
+    lines[0].SetupFromArgs(this, 0, halfStartHeight, halfStartHeight + 0x21000, halfWidth, -halfWidth, 0, 0, 0);
+    lines[0].mUnk_55 = 11;
+    lines[0].mUnk_4e = 0x180;
+    lines[0].mUnk_51 = 1;
+    lines[0].mUnk_4e = lines[0].mUnk_4e | 0xc00;
+    lines[1].SetupFromArgs(this, 0, 0, 0, 0x1138c, 0, -0x12e4, 0, 0);
+    lines[1].mUnk_55 = 11;
+    lines[1].mUnk_4e = 0x100;
+    lines[1].mUnk_51 = 1;
+    lines[1].mUnk_4e = lines[1].mUnk_4e | 0x800;
+    lines[2].SetupFromArgs(this, 0, 0, 0, 0, -0x1138c, 0x12e4, 0, 0);
+    lines[2].mUnk_55 = 11;
+    lines[2].mUnk_4e = 0x80;
+    lines[2].mUnk_51 = 1;
+    lines[2].mUnk_4e = lines[2].mUnk_4e | 0x400;
     {
-        PlaneVector v12(0, v9);
-        func_ov090_02181c94(&v12, v9 + 0x21000);
+        PlaneVector centerPos(0, halfStartHeight);
+        RefreshLines(&centerPos, halfStartHeight + 0x21000);
     }
-    mUnk_544.func_ov090_0217ef24(v6 > v5 ? v6 : v5, (u32) v4 << 16, v7);
-    mUnk_598 = 0;
-    mCollider.SetupCollider(this, &data_ov090_02184bdc, 0);
-    if (v6 > (s32) ((u32) v4 << 16)) {
-        mCollider.mUnk_14.mHalfWidth = v8 + 0x9000;
+    mDrawer.InitSizes(riddenHeight > startHeight ? riddenHeight : startHeight, (u32) startSize << 16, widthBits);
+    mHeightSpeed = 0;
+    mCollider.SetupCollider(this, &gRideHeightMushroomColliderParams, 0);
+    if (riddenHeight > (s32) ((u32) startSize << 16)) {
+        mCollider.mUnk_14.mHalfWidth = widthExtent + 0x9000;
     } else {
-        mCollider.mUnk_14.mHalfWidth = v8 + 0x11000;
+        mCollider.mUnk_14.mHalfWidth = widthExtent + 0x11000;
     }
-    mCollider.mUnk_14.mOffsetY = v5 + 0x1d000;
-    u32 v13 = (v1 & 0x1000) >> 12;
-    mUnk_59e = 0;
-    mUnk_59c = v13;
-    mUnk_578 = func_ov090_02181028_inline15();
+    mCollider.mUnk_14.mOffsetY = startHeight + 0x1d000;
+    u32 movesBothWays = (creationValue & 0x1000) >> 12;
+    mPlayerTouched = 0;
+    mMovesBothWays = movesBothWays;
+    mDrawFunc = func_ov090_02181028_inline15();
     mCurrentFunc = 0;
     if (data_ov000_020ca2cc.mUnk_00 != 0) {
-        mUnk_59b = 1;
+        mIsFlagControlled = 1;
         SetCurrentFunc(func_ov090_02181028_inline16(), 0);
     } else {
-        mUnk_59b = 0;
-        if (v13 != 0) {
+        mIsFlagControlled = 0;
+        if (movesBothWays != 0) {
             SetCurrentFunc(func_ov090_02181028_inline17(), 0);
         } else {
             SetCurrentFunc(func_ov090_02181028_inline18(), 0);
@@ -468,25 +469,25 @@ s32 UnkStruct_0218509c::TryInitOnCreate() {
     return TRUE;
 }
 
-BOOL UnkStruct_0218509c::AdvanceNormalState() {
+BOOL RideHeightMushroom::AdvanceNormalState() {
     if (RequestEndIfOutOfBounds(0) != 0) {
         return TRUE;
     }
     AdvanceCurrentFunc(0);
-    mUnk_544.func_ov090_0217ee44(mUnk_588);
-    UnkStruct_020030e8 *v1 = mUnk_3f4;
-    v1[0].RefreshPointsFromOwner();
-    v1[1].RefreshPointsFromOwner();
-    v1[2].RefreshPointsFromOwner();
+    mDrawer.SetHeight(mHeight);
+    UnkStruct_020030e8 *lines = mLines;
+    lines[0].RefreshPointsFromOwner();
+    lines[1].RefreshPointsFromOwner();
+    lines[2].RefreshPointsFromOwner();
     return TRUE;
 }
 
-s32 UnkStruct_0218509c::DrawObject() {
-    (this->*mUnk_578)();
+s32 RideHeightMushroom::DrawObject() {
+    (this->*mDrawFunc)();
     return TRUE;
 }
 
-s32 UnkStruct_0218509c::Release() {
-    func_ov090_02181ce4();
+s32 RideHeightMushroom::Release() {
+    RemoveLines();
     return TRUE;
 }

@@ -5644,12 +5644,12 @@ static inline Unk02020608Fn1 func_ov010_02115aac_inline1() {
 void SlotPlayer::StartActionByEntranceType(u8 entranceType) {
     static Unk02020608Fn0 startFuncs[22] = {
         func_ov010_0211efb0_inline1(), func_ov010_0211efb0_inline2(), func_ov010_0211f4d0_inline1(),
-        func_ov010_0211f710_inline(), func_ov010_0211f6c8_inline(), func_ov010_0211f680_inline(),
-        func_ov010_0211f638_inline(), func_ov010_0211ef3c_inline(), func_ov010_0211efb0_inline3(),
+        func_ov010_0211f710_inline(),  func_ov010_0211f6c8_inline(),  func_ov010_0211f680_inline(),
+        func_ov010_0211f638_inline(),  func_ov010_0211ef3c_inline(),  func_ov010_0211efb0_inline3(),
         func_ov010_0211efb0_inline4(), func_ov010_0211efb0_inline5(), func_ov010_0211efb0_inline6(),
-        func_ov010_0211f4d0_inline2(), func_ov010_0211f3f8_inline(), func_ov010_0211f488_inline(),
-        func_ov010_0211f440_inline(), func_ov010_0211f5f0_inline(), func_ov010_0211f5a8_inline(),
-        func_ov010_0211f560_inline(), func_ov010_0211f518_inline(), func_ov010_0211f3dc_inline(),
+        func_ov010_0211f4d0_inline2(), func_ov010_0211f3f8_inline(),  func_ov010_0211f488_inline(),
+        func_ov010_0211f440_inline(),  func_ov010_0211f5f0_inline(),  func_ov010_0211f5a8_inline(),
+        func_ov010_0211f560_inline(),  func_ov010_0211f518_inline(),  func_ov010_0211f3dc_inline(),
         func_ov010_0211f3c0_inline(),
     };
     (this->*startFuncs[entranceType])();

@@ -572,4 +572,3 @@ BOOL ParabolaSet::AdvanceParabola(UnkStruct_02003080 *a, s32 b) {
     }
     return 1;
 }
-

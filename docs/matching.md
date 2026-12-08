@@ -110,7 +110,7 @@
   StartFromSideDuringPlay, StartFromSideAtGameStart, FindTopContacts, UnkStruct_02100d04::AdvanceCardDragsAndFinishes, func_0201f624,
   UnkStruct_020c2740::SetupFromPoints, UnkStruct_020c3ab0::func_ov129_020c4ea8).
 - A shift or sum of a local computed again after a call -> one of the two goes through a static inline whose parameter
-  is a const reference (func_ov090_021830a4).
+  is a const reference (RefreshLines).
 - A table index in ip and the element pointer in a lower register -> the index has its own local (`s32 n = a[i].n;
   b[n].f`), not a pointer local (func_ov129_020f1700, FollowFlyerAndRefreshTilt).
 - A table base kept in one register for two accesses, the second with its own index shift, or two fields read at one
@@ -172,7 +172,7 @@
 - A global read several times and the global plus one, both kept in registers after the locals -> the global and the sum
   written out at each use, no locals for them (func_0200ace4).
 - A halfword loaded once, in r3, and used for a table index and then for its own update -> read the member twice (`t[m
-  >> 4]`, `m += k`), no local for it (func_ov090_02182840, func_ov090_02182a90, func_ov088_02181628,
+  >> 4]`, `m += k`), no local for it (AdvanceQuiverNarrowed, AdvanceQuiverWidened, func_ov088_02181628,
   func_ov068_02176914, AdvanceSlideAndHalveAtWalls).
 - Loaded members shifted far from their loads, between conditional loads of other globals -> no locals for the loaded
   values, the conditional set first, then each shift written with its load (RefreshLineScrollBuffers).
@@ -309,7 +309,7 @@
 - `add rD, a, b` with the operands the other way -> the order in the source: `b + m.x` and `m.x + b` differ
   (FindUndersideContacts, FindSideContacts).
 - `add r1, r1, ip` against `add r1, ip, r1` after a product, or the terms of product + base + member in the other order
-  -> add in steps, `v = product; v += base; v += member;` (UnkStruct_02184c9c::func_v20, UnkStruct_02184c9c::func_v0).
+  -> add in steps, `v = product; v += base; v += member;` (RockingMushroom::func_v20, RockingMushroom::func_v0).
 - All rows equal but the registers of one sum -> build the sum in steps on one local, `v = a; v += b;`, or keep the
   first half in its own local (func_ov020_02130a54, func_ov088_02181864, AdvanceExplodeAndBreakTiles).
 - A field read, updated and masked, registers off -> mask both coordinates into locals first (`s32 v3 = f.y & m; s32 v2
@@ -380,13 +380,13 @@
 - Rounded products: the `adds`/`adc` pairs come in source order. The first pair for the product used once and the second
   for the one used again later -> write them in steps (`p.x = a * b; p.x -= c;`), since a shared product inside one
   expression is made first; keep the shared product in a local to change its register
-  (UnkStruct_02184eec::func_ov090_02180bf4).
+  (SeesawMushroom::RefreshLinesAtAngle).
 - The product's operand loaded before the global of the next statement -> the rounded product in a local first, then the
   global updated, then the sum (`v = MUL_FIXED12_ROUNDED(a->x, f); seed = ...; e->x = v + ...;`); one local reused for a
   following product too (SPLEmitter_EmitChildren).
 - A constant of a 64-bit rounding made before some loops only, or two constants folded where they are added one by one
   -> step statements after the product: `s32 v = (s32) (... >> 32); v += a / 2; v += 0xe000;`; a limit also used in the
-  sums is a local (UnkStruct_02185244::func_ov090_02182cac).
+  sums is a local (PulsingMushroom::RescaleRiderDistances).
 - A table value loaded once and multiplied twice later -> `s16` locals for it, read before the first product, with
   `MUL_FIXED12_ROUNDED(constant, value)` (SegmentChain::UpdateSegmentsAndOffsets).
 - `mul` of a table halfword where a twin product is `smulbb`, the product in the register of the index before it -> the
@@ -399,7 +399,7 @@
 - A rotation (`x * c + z * s`, `x * s - z * c`) whose two products are combined before the later uses -> `s16` sine and
   cosine locals and each result built in steps, `s32 a = x * c; a += z * s;` (RotatedStrip::ProjectRotatedPoint).
 - Two rotations that share two products -> step statements for each sum, `s32 x = MUL(a, c); s32 p = MUL(b, s); x -=
-  p;`, and the second rotation's statements after the first result is stored (UnkStruct_02184c9c::func_ov090_0217f82c).
+  p;`, and the second rotation's statements after the first result is stored (RockingMushroom::RefreshLines).
 - Two fixed-point products added to a vector -> the arguments computed into locals, the second product written first,
   and the sums `+=` and `-=` on the members (AdvanceLaunchIcons).
 - Products of two table values stored into a class object -> each product in two steps, `s32 x = t[i]; x *= k;`
@@ -465,7 +465,7 @@
 - A scaled random value in lr and a byte member loaded after it in ip -> the sum `r + k` in the local itself, not a
   local without it (Chorotank::ThrowBombhei).
 - A shift that another local already holds is done again for a later call and compare -> the later ones shift the
-  unsigned value, `(u32) v << 16` (UnkStruct_02148004::func_v0, UnkStruct_0218509c::func_v0).
+  unsigned value, `(u32) v << 16` (UnkStruct_02148004::func_v0, RideHeightMushroom::func_v0).
 - A masked halfword index made apart from the unmasked one -> the mask written at each use, no local for it
   (LoadTileMapFiles).
 - `lsl #28; add asr #16` of a four-bit field, the product added to it in the wrong register -> `(s16) (field << 12)`
@@ -853,7 +853,7 @@
   constants split into their two halves, the values in `s16` locals from signed members, no packed `u16` or `u32`
   locals, the last position in a local of its own (UnkStruct_0217db60::func_ov090_0217db60,
   UnkStruct_0217e9fc::func_ov090_0217e9fc, UnkStruct_ov049_02146c60::func_ov049_02146c60,
-  UnkStruct_0217e190::func_ov090_0217e190, UnkStruct_0217f418::func_ov088_0217f418,
+  UnkStruct_0217e190::func_ov090_0217e190, LiftDrawer::DrawSegments,
   CloudSurfaceDrawer::DrawSurface, ThreePartQuad::DrawQuadsOfLength,
   NinePartQuad::DrawTexturedQuad). Where the first use must not go through an inline, its store is written out and the
   local is `s32` (UnkStruct_0217e190::func_ov090_0217e190).
@@ -994,7 +994,7 @@
 - An array element's address stepped in a register of its own, two more spilled words around it -> a `Vec3 *` to the
   element and three member stores (UnkStruct_020d2264::func_v9).
 - Objects built from two sums whose members are read in member order -> the sums in locals first, then the constructor
-  call (UnkStruct_02184c9c::func_ov090_0217f82c).
+  call (RockingMushroom::RefreshLines).
 - Sums that go into a class object -> each coordinate a local computed before the constructor call, and a choice between
   two addends one conditional expression (func_0200b000).
 - A 4x3 block of stores where the last row's x and y are stored before the first products and the constant 0x1000 last
@@ -1020,7 +1020,7 @@
   gets the register after the one of the stored value (TileContact::RefreshPlayerSideContacts).
 - A mask kept in r3 through a block although it is only shifted after it, with the zero of the block in r6 -> the masked
   and shifted value set in one statement between the other reads, before the conditional, its local declared first
-  (UnkStruct_02184c9c::func_v0).
+  (RockingMushroom::func_v0).
 - A shift result spilled only after the next value is ready, the shift in r2 instead of r1 -> the conditional value
   worked out in a local before the statements that round and shift (NNSi_SndCaptureStart).
 - Both coordinates loaded before the first difference and its absolute value, the second `sub` after the compare -> the
@@ -1033,7 +1033,7 @@
   loop read first (each indexed by the same value), then the four values (two of them shifted where they are read), then
   the sums of one axis complete, then the other axis (func_ov000_0209b040).
 - A sum made before a call where it comes out after it, next to its use -> one function-level variable updated in place
-  (`v += v >> 2`), shared by the blocks that do the same (UnkStruct_02185244::func_ov090_02182450).
+  (`v += v >> 2`), shared by the blocks that do the same (PulsingMushroom::EnterStateByCyclePosition).
 - Packed low bits gathered from several words -> the packing statement right after each load, each mask taking its own
   load; check that a register difference is not a wrong operand (getRotDataByIdx_).
 - Sums and masked halfwords made before a call for stores after it, while the variable they use is already stepped in

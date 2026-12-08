@@ -208,25 +208,25 @@ _ZN19TitleCharacterModel12TryInitModelEhi kind:function(arm,size=0x90) addr:0x02
 _ZN19TitleCharacterModelD0Ev kind:function(arm,size=0x2c) addr:0x020d4968
 _ZN19TitleCharacterModelD1Ev kind:function(arm,size=0x24) addr:0x020d4994
 _ZN19TitleCharacterModelC1Ev kind:function(arm,size=0x24) addr:0x020d49b8
-_Z19func_ov009_020d49dcv kind:function(arm,size=0x8) addr:0x020d49dc
-_ZN18UnkStruct_020d523819func_ov009_020d49e4Ev kind:function(arm,size=0x70) addr:0x020d49e4
-_ZN18UnkStruct_020d523819func_ov009_020d4a54Ei kind:function(arm,size=0x100) addr:0x020d4a54
-_ZN18UnkStruct_020d523819func_ov009_020d4b54Ev kind:function(arm,size=0x64) addr:0x020d4b54
-_ZN18UnkStruct_020d523813SetLightLevelEi kind:function(arm,size=0x20) addr:0x020d4bb8
-_Z19func_ov009_020d4bd8P18UnkStruct_020d5238 kind:function(arm,size=0x88) addr:0x020d4bd8
-_ZN18UnkStruct_020d523819func_ov009_020d4c60Eii kind:function(arm,size=0xa8) addr:0x020d4c60
-_ZN18UnkStruct_020d523819func_ov009_020d4d08Ev kind:function(arm,size=0xd0) addr:0x020d4d08
-_ZN18UnkStruct_020d523819func_ov009_020d4dd8Ev kind:function(arm,size=0x148) addr:0x020d4dd8
-_ZN18UnkStruct_020d523819func_ov009_020d4f20Ev kind:function(arm,size=0x9c) addr:0x020d4f20
-_ZN18UnkStruct_020d523819func_ov009_020d4fbcEv kind:function(arm,size=0x58) addr:0x020d4fbc
-_ZN18UnkStruct_020d523816AdvanceOnExecuteEv kind:function(arm,size=0x6c) addr:0x020d5014
-_ZN18UnkStruct_020d523810DrawObjectEv kind:function(arm,size=0x198) addr:0x020d5080
-_ZN18UnkStruct_020d52387ReleaseEv kind:function(arm,size=0x8) addr:0x020d5218
-_ZN18UnkStruct_020d523815TryInitOnCreateEv kind:function(arm,size=0x18) addr:0x020d5220
-_ZN18UnkStruct_020d5238D0Ev kind:function(arm,size=0x28) addr:0x020d5238
-_ZN18UnkStruct_020d5238D1Ev kind:function(arm,size=0x20) addr:0x020d5260
-_ZN18UnkStruct_020d5238C1Ev kind:function(arm,size=0x28) addr:0x020d5280
-_Z19func_ov009_020d52a8v kind:function(arm,size=0x28) addr:0x020d52a8
+_Z24NopLoadTitleFlasherFilesv kind:function(arm,size=0x8) addr:0x020d49dc
+_ZN12TitleFlasher29KeepFirstFlashPositionEmitterEv kind:function(arm,size=0x70) addr:0x020d49e4
+_ZN12TitleFlasher17KeepFlashEmittersEi kind:function(arm,size=0x100) addr:0x020d4a54
+_ZN12TitleFlasher21KeepFollowingEmittersEv kind:function(arm,size=0x64) addr:0x020d4b54
+_ZN12TitleFlasher13SetLightLevelEi kind:function(arm,size=0x20) addr:0x020d4bb8
+_Z17ResetTitleFlasherP12TitleFlasher kind:function(arm,size=0x88) addr:0x020d4bd8
+_ZN12TitleFlasher11AdvanceSwayEii kind:function(arm,size=0xa8) addr:0x020d4c60
+_ZN12TitleFlasher16AdvanceDepartureEv kind:function(arm,size=0xd0) addr:0x020d4d08
+_ZN12TitleFlasher14AdvanceFlashesEv kind:function(arm,size=0x148) addr:0x020d4dd8
+_ZN12TitleFlasher15AdvanceApproachEv kind:function(arm,size=0x9c) addr:0x020d4f20
+_ZN12TitleFlasher20AdvanceUntilApproachEv kind:function(arm,size=0x58) addr:0x020d4fbc
+_ZN12TitleFlasher16AdvanceOnExecuteEv kind:function(arm,size=0x6c) addr:0x020d5014
+_ZN12TitleFlasher10DrawObjectEv kind:function(arm,size=0x198) addr:0x020d5080
+_ZN12TitleFlasher7ReleaseEv kind:function(arm,size=0x8) addr:0x020d5218
+_ZN12TitleFlasher15TryInitOnCreateEv kind:function(arm,size=0x18) addr:0x020d5220
+_ZN12TitleFlasherD0Ev kind:function(arm,size=0x28) addr:0x020d5238
+_ZN12TitleFlasherD1Ev kind:function(arm,size=0x20) addr:0x020d5260
+_ZN12TitleFlasherC1Ev kind:function(arm,size=0x28) addr:0x020d5280
+_Z18CreateTitleFlasherv kind:function(arm,size=0x28) addr:0x020d52a8
 _ZN18UnkStruct_020d52d0D1Ev kind:function(arm,size=0x2c) addr:0x020d52d0 weak
 _ZN18UnkStruct_020d52d0D0Ev kind:function(arm,size=0x34) addr:0x020d52fc weak
 _Z19func_ov009_020d5330v kind:function(arm,size=0x34) addr:0x020d5330
@@ -425,7 +425,7 @@ data_ov009_020d9684 kind:data(word[18]) addr:0x020d9684
 data_ov009_020d96cc kind:data(any) addr:0x020d96cc
 gFileAnimationIndexByAnimation kind:data(any) addr:0x020d96d0
 gTitleAnimationRecords kind:data(word[108]) addr:0x020d9718
-data_ov009_020d98c8 kind:data(word[3]) addr:0x020d98c8
+gFlashPositionsX kind:data(word[3]) addr:0x020d98c8
 data_ov009_020d98d4 kind:data(any) addr:0x020d98d4
 data_ov009_020d98e0 kind:data(word[4]) addr:0x020d98e0
 data_ov009_020d98f0 kind:data(word) addr:0x020d98f0
@@ -592,8 +592,8 @@ _ZTV19TitleCharacterModel kind:data(word[4]) addr:0x020dab84
 @1532 kind:data(any) addr:0x020dab9c local
 @1536 kind:data(any) addr:0x020daba4 local
 @1534 kind:data(any) addr:0x020dabac local
-data_ov009_020dabb4 kind:data(any) addr:0x020dabb4
-_ZTV18UnkStruct_020d5238 kind:data(word[22]) addr:0x020dabc0
+gTitleFlasherRecord kind:data(any) addr:0x020dabb4
+_ZTV12TitleFlasher kind:data(word[22]) addr:0x020dabc0
 @1701 kind:data(any) addr:0x020dac18 local
 @1707 kind:data(any) addr:0x020dac20 local
 @1695 kind:data(any) addr:0x020dac28 local
@@ -753,7 +753,7 @@ v1$4060 kind:bss addr:0x020dbcb4 local
 gRecordStateHandlers kind:bss addr:0x020dbd24
 v1$3621 kind:bss addr:0x020dbda4 local
 gStateHandlers kind:bss(size=0xf0) addr:0x020dbe4c
-data_ov009_020dbf3c kind:bss(size=0x20) addr:0x020dbf3c
+gTitleFlasherStateHandlers kind:bss(size=0x20) addr:0x020dbf3c
 data_ov009_020dbf5c kind:bss(size=0x40) addr:0x020dbf5c
 data_ov009_020dbf9c kind:bss(size=0x20) addr:0x020dbf9c
 data_ov009_020dbfbc kind:bss(size=0x160) addr:0x020dbfbc

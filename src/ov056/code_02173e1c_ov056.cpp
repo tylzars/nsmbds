@@ -600,4 +600,3 @@ s32 SledgeBros::Release() {
     mSecondCollider.RemoveFromColliderList();
     return TRUE;
 }
-

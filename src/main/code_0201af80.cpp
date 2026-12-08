@@ -428,8 +428,7 @@ Unk0201cd7c *data_0208ae8c;
 UnkStruct_0201c0f4 *gListTail;
 UnkStruct_0201c0f4 *gListHead;
 
-Unk0201d174Fn gHandlers[3] = {&LineAttachment::TrySnapToLineByKind,
-                              &LineAttachment::TrySnapToLineByKindWithWrap,
+Unk0201d174Fn gHandlers[3] = {&LineAttachment::TrySnapToLineByKind, &LineAttachment::TrySnapToLineByKindWithWrap,
                               &LineAttachment::TrySnapToLineByKindWithWrap};
 
 Unk0208aebc data_0208aebc = {
@@ -440,10 +439,8 @@ Unk0208aebc data_0208aebc = {
         {&LineAttachment::TrySnapToRotatedLine, &LineAttachment::TrySnapToSlopedLine},
     },
     {&LineAttachment::TrySnapToThreePartLine, &LineAttachment::TrySnapToThreePartLine,
-     &LineAttachment::TrySnapToCircleUpperHalf,
-     &LineAttachment::TrySnapToCircleUpperHalf,
-     &LineAttachment::TrySnapToCircleLowerHalf,
-     &LineAttachment::TrySnapToCircleLowerHalf,
+     &LineAttachment::TrySnapToCircleUpperHalf, &LineAttachment::TrySnapToCircleUpperHalf,
+     &LineAttachment::TrySnapToCircleLowerHalf, &LineAttachment::TrySnapToCircleLowerHalf,
      &LineAttachment::TrySnapToFlatLineWithBounds},
 };
 

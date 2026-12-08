@@ -32,24 +32,24 @@ inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
 inline Vector::Vector() {}
 
-const s16 data_ov088_02181cb8[] = {0, 0x55, 0x88, 0};
-const s32 data_ov088_02181cc8[] = {0x400, -0x400};
-const s32 data_ov088_02181cc0[] = {7, 1};
+const s16 gShiftFactorByRiderCount[] = {0, 0x55, 0x88, 0};
+const s32 gLiftVerticalSpeeds[] = {0x400, -0x400};
+const s32 gMiddleSegmentTextureIndices[] = {7, 1};
 
-Process *func_ov088_021803e0(void) {
-    return new UnkStruct_021822f4();
+Process *CreateShiftingLift(void) {
+    return new ShiftingLift();
 }
 
-BOOL func_ov088_021803c8(void) {
+BOOL LoadShiftingLiftFiles(void) {
     LoadBLiftNsbtx();
     return TRUE;
 }
 
-s32 UnkStruct_021822f4::TryCreateModelsOrLocateTex() {
-    return mUnk_3f4.mUnk_00.TryLocateBLiftTexture();
+s32 ShiftingLift::TryCreateModelsOrLocateTex() {
+    return mDrawer.mTextureHolder.TryLocateBLiftTexture();
 }
 
-BOOL UnkStruct_021822f4::SetCurrentFunc(Unk021822f4FnA newFunc, s32 b) {
+BOOL ShiftingLift::SetCurrentFunc(Unk021822f4FnA newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -62,158 +62,158 @@ BOOL UnkStruct_021822f4::SetCurrentFunc(Unk021822f4FnA newFunc, s32 b) {
     return TRUE;
 }
 
-void UnkStruct_021822f4::AdvanceCurrentFunc(s32 a) {
+void ShiftingLift::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-s32 UnkStruct_021822f4::func_ov088_02180168(s32 *a, s32 *b, s32 *c) {
-    s32 v1 = 0;
-    *b = 0;
-    *a = 0;
-    *c = 0;
-    u8 v3 = mUnk_4d0;
-    LineAttachment *v2 = mUnk_44c.mUnk_10;
-    if (v2 != 0) {
+s32 ShiftingLift::ScanRidersAndDefeatGroupTwo(s32 *offsetSum, s32 *diveFlag, s32 *contactFlags) {
+    s32 riderCount = 0;
+    *diveFlag = 0;
+    *offsetSum = 0;
+    *contactFlags = 0;
+    u8 diveTimer = mDiveTimer;
+    LineAttachment *attachment = mLine.mUnk_10;
+    if (attachment != 0) {
         do {
-            ReactiveObject *v4 = v2->mOwner;
-            if (v4->mGroup == 1) {
-                *a = *a + (v2->mLineDistance - 0x3c000);
-                v1++;
-                if (mUnk_4d4 == 0) {
-                    if ((((SlotPlayer *) v4)->mContactFlags & 2) != 0) {
-                        v3 = 30;
-                        *c = *c | 1;
+            ReactiveObject *owner = attachment->mOwner;
+            if (owner->mGroup == 1) {
+                *offsetSum = *offsetSum + (attachment->mLineDistance - 0x3c000);
+                riderCount++;
+                if (mIsMovingDown == 0) {
+                    if ((((SlotPlayer *) owner)->mContactFlags & 2) != 0) {
+                        diveTimer = 30;
+                        *contactFlags = *contactFlags | 1;
                     }
                 }
-                if ((((SlotPlayer *) v4)->mContactFlags & 0xc00) != 0) {
-                    *c = *c | 2;
+                if ((((SlotPlayer *) owner)->mContactFlags & 0xc00) != 0) {
+                    *contactFlags = *contactFlags | 2;
                 }
-                if (v3 == 0) {
-                    if ((((SlotPlayer *) v4)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
-                        v3 = 30;
-                        *b = 1;
+                if (diveTimer == 0) {
+                    if ((((SlotPlayer *) owner)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+                        diveTimer = 30;
+                        *diveFlag = 1;
                     }
                 }
-            } else if (v4->mGroup == 2) {
-                if (v4->mMainTileContact.RefreshContactFlags(0) != 0) {
-                    v4->mContactSide = ((v2->mLineDistance - 0x3c000) >> 31) & 1;
-                    v4->func_ov088_0217f734();
+            } else if (owner->mGroup == 2) {
+                if (owner->mMainTileContact.RefreshContactFlags(0) != 0) {
+                    owner->mContactSide = ((attachment->mLineDistance - 0x3c000) >> 31) & 1;
+                    owner->DefeatAndAddScore();
                 }
             }
-            v2 = v2->mNextObject;
-        } while (v2 != 0);
+            attachment = attachment->mNextObject;
+        } while (attachment != 0);
     }
-    if (v3 != 0) {
-        mUnk_4d0 = v3 - 1;
+    if (diveTimer != 0) {
+        mDiveTimer = diveTimer - 1;
     }
-    return v1;
+    return riderCount;
 }
 
-void UnkStruct_021822f4::func_ov088_0218010c(s16 a) {
-    s16 v1 = mRotation.mAngleZ;
-    s16 v2;
-    if ((s16) (a - v1) < 0) {
-        s16 v3 = v1 - 0x100;
-        v2 = v3;
-        if ((s16) (a - v3) > 0) {
-            v2 = a;
+void ShiftingLift::AdvanceRotationToward(s16 targetAngle) {
+    s16 angle = mRotation.mAngleZ;
+    s16 newAngle;
+    if ((s16) (targetAngle - angle) < 0) {
+        s16 v3 = angle - 0x100;
+        newAngle = v3;
+        if ((s16) (targetAngle - v3) > 0) {
+            newAngle = targetAngle;
         }
     } else {
-        s16 v3 = v1 + 0x100;
-        v2 = v3;
-        if ((s16) (a - v3) < 0) {
-            v2 = a;
+        s16 v3 = angle + 0x100;
+        newAngle = v3;
+        if ((s16) (targetAngle - v3) < 0) {
+            newAngle = targetAngle;
         }
     }
-    mRotation.mAngleZ = v2;
+    mRotation.mAngleZ = newAngle;
 }
 
-BOOL UnkStruct_021822f4::func_ov088_02180038(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        mUnk_3f4.mUnk_50[0] = 4;
-        switch (mUnk_4cc) {
+BOOL ShiftingLift::AdvanceUntilEnoughRiders(s32 a) {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
+        mDrawer.mSegmentTextureIndices[0] = 4;
+        switch (mMoveKind) {
             case 0:
-                mUnk_3f4.mUnk_50[3] = 8;
+                mDrawer.mSegmentTextureIndices[3] = 8;
                 break;
             case 1:
-                mUnk_3f4.mUnk_50[3] = 2;
+                mDrawer.mSegmentTextureIndices[3] = 2;
                 break;
             case 2:
-                mUnk_3f4.mUnk_50[3] = (mUnk_4d4 << 1) + 8;
+                mDrawer.mSegmentTextureIndices[3] = (mIsMovingDown << 1) + 8;
                 break;
         }
-        mUnk_3f4.mUnk_50[6] = 6;
-    } else if (v1 != -1) {
-        s32 v2;
-        s32 v3;
-        s32 v4;
-        if (func_ov088_02180168(&v2, &v3, &v4) >= mUnk_4cd) {
-            SetCurrentFunc(&UnkStruct_021822f4::func_ov088_0217fd2c, 0);
+        mDrawer.mSegmentTextureIndices[6] = 6;
+    } else if (funcStep != -1) {
+        s32 offsetSum;
+        s32 diveFlag;
+        s32 contactFlags;
+        if (ScanRidersAndDefeatGroupTwo(&offsetSum, &diveFlag, &contactFlags) >= mRidersToStart) {
+            SetCurrentFunc(&ShiftingLift::AdvanceMoving, 0);
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_021822f4::func_ov088_0217fd2c(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        mUnk_3f4.mUnk_50[0] = 3;
-        switch (mUnk_4cc) {
+BOOL ShiftingLift::AdvanceMoving(s32 a) {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
+        mDrawer.mSegmentTextureIndices[0] = 3;
+        switch (mMoveKind) {
             case 0:
-                mUnk_3f4.mUnk_50[3] = 7;
+                mDrawer.mSegmentTextureIndices[3] = 7;
                 break;
             case 1:
-                mUnk_3f4.mUnk_50[3] = 1;
+                mDrawer.mSegmentTextureIndices[3] = 1;
                 break;
             case 2:
-                mUnk_3f4.mUnk_50[3] = (mUnk_4d4 << 1) + 7;
+                mDrawer.mSegmentTextureIndices[3] = (mIsMovingDown << 1) + 7;
                 break;
         }
-        mUnk_3f4.mUnk_50[6] = 5;
-    } else if (v1 != -1) {
-        s32 v2;
-        s32 v3;
-        s32 v4;
-        s32 v5 = func_ov088_02180168(&v2, &v3, &v4);
-        if (v2 < 0) {
-            mUnk_3f4.mUnk_50[0] = 3;
-            mUnk_3f4.mUnk_50[6] = 6;
-        } else if (v2 > 0) {
-            mUnk_3f4.mUnk_50[0] = 4;
-            mUnk_3f4.mUnk_50[6] = 5;
+        mDrawer.mSegmentTextureIndices[6] = 5;
+    } else if (funcStep != -1) {
+        s32 offsetSum;
+        s32 diveFlag;
+        s32 contactFlags;
+        s32 riderCount = ScanRidersAndDefeatGroupTwo(&offsetSum, &diveFlag, &contactFlags);
+        if (offsetSum < 0) {
+            mDrawer.mSegmentTextureIndices[0] = 3;
+            mDrawer.mSegmentTextureIndices[6] = 6;
+        } else if (offsetSum > 0) {
+            mDrawer.mSegmentTextureIndices[0] = 4;
+            mDrawer.mSegmentTextureIndices[6] = 5;
         } else {
-            mUnk_3f4.mUnk_50[0] = 4;
-            mUnk_3f4.mUnk_50[6] = 6;
+            mDrawer.mSegmentTextureIndices[0] = 4;
+            mDrawer.mSegmentTextureIndices[6] = 6;
         }
-        switch (mUnk_4ce) {
+        switch (mLifetimeKind) {
             case 1:
-                mUnk_4ca = mUnk_4ca - 1;
+                mLifetimeRemaining = mLifetimeRemaining - 1;
                 break;
             case 2:
             case 3:
-                if (v5 < mUnk_4cf) {
-                    mUnk_4ca = mUnk_4ca - 1;
+                if (riderCount < mRidersToKeep) {
+                    mLifetimeRemaining = mLifetimeRemaining - 1;
                 } else {
-                    mUnk_4ca = mUnk_4c8;
+                    mLifetimeRemaining = mLifetimeFrameCount;
                 }
                 break;
         }
-        s32 v6;
-        if ((v4 & 2) != 0) {
-            v6 = 0;
+        s32 shift;
+        if ((contactFlags & 2) != 0) {
+            shift = 0;
         } else {
-            v6 = MUL_FIXED12_ROUNDED(v2, data_ov088_02181cb8[v5]);
-            if (v6 < -0x4000) {
-                v6 = -0x4000;
-            } else if (v6 > 0x4000) {
-                v6 = 0x4000;
+            shift = MUL_FIXED12_ROUNDED(offsetSum, gShiftFactorByRiderCount[riderCount]);
+            if (shift < -0x4000) {
+                shift = -0x4000;
+            } else if (shift > 0x4000) {
+                shift = 0x4000;
             }
         }
-        mPos.x = mPos.x + v6;
-        switch (mUnk_4cc) {
+        mPos.x = mPos.x + shift;
+        switch (mMoveKind) {
             case 0:
                 mPos.y = mPos.y + 0x400;
                 break;
@@ -221,70 +221,70 @@ BOOL UnkStruct_021822f4::func_ov088_0217fd2c(s32 a) {
                 mPos.y = mPos.y - 0x400;
                 break;
             case 2:
-                if ((v4 & 1) != 0) {
-                    mUnk_4d4 = 1;
-                    mUnk_4d2 = 0x78;
-                } else if (v3 != 0) {
-                    if (mUnk_4d4 != 0) {
-                        mUnk_4d4 = 0;
-                        mUnk_4d2 = 0;
+                if ((contactFlags & 1) != 0) {
+                    mIsMovingDown = 1;
+                    mMovingDownTimer = 0x78;
+                } else if (diveFlag != 0) {
+                    if (mIsMovingDown != 0) {
+                        mIsMovingDown = 0;
+                        mMovingDownTimer = 0;
                     }
                 }
-                if (mUnk_4d2 != 0) {
-                    mUnk_4d2 = mUnk_4d2 - 1;
-                    if (mUnk_4d2 == 0) {
-                        mUnk_4d4 = 0;
+                if (mMovingDownTimer != 0) {
+                    mMovingDownTimer = mMovingDownTimer - 1;
+                    if (mMovingDownTimer == 0) {
+                        mIsMovingDown = 0;
                     }
                 }
-                mUnk_3f4.mUnk_50[3] = data_ov088_02181cc0[mUnk_4d4 & 1];
-                mPos.y = mPos.y + data_ov088_02181cc8[mUnk_4d4];
+                mDrawer.mSegmentTextureIndices[3] = gMiddleSegmentTextureIndices[mIsMovingDown & 1];
+                mPos.y = mPos.y + gLiftVerticalSpeeds[mIsMovingDown];
                 break;
         }
-        if ((v4 & 2) == 0) {
-            func_ov088_0218010c(-v6 >> 2);
+        if ((contactFlags & 2) == 0) {
+            AdvanceRotationToward(-shift >> 2);
         }
-        RectRecord *v7 = FindRectById(mContainingRectId, 0);
-        s32 v8 = -(v7->mTop << 12);
-        v8 = v8 - 0x80000;
-        if (mPos.y >= v8) {
-            mPos.y = v8;
-            SetCurrentFunc(&UnkStruct_021822f4::func_ov088_0217fc88, 0);
+        RectRecord *rect = FindRectById(mContainingRectId, 0);
+        s32 topLimit = -(rect->mTop << 12);
+        topLimit = topLimit - 0x80000;
+        if (mPos.y >= topLimit) {
+            mPos.y = topLimit;
+            SetCurrentFunc(&ShiftingLift::AdvanceStopped, 0);
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_021822f4::func_ov088_0217fc88(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        mUnk_3f4.mUnk_50[0] = 4;
-        switch (mUnk_4cc) {
+BOOL ShiftingLift::AdvanceStopped(s32 a) {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
+        mDrawer.mSegmentTextureIndices[0] = 4;
+        switch (mMoveKind) {
             case 0:
-                mUnk_3f4.mUnk_50[3] = 8;
+                mDrawer.mSegmentTextureIndices[3] = 8;
                 break;
             case 1:
-                mUnk_3f4.mUnk_50[3] = 2;
+                mDrawer.mSegmentTextureIndices[3] = 2;
                 break;
             case 2:
-                mUnk_3f4.mUnk_50[3] = (mUnk_4d4 << 1) + 8;
+                mDrawer.mSegmentTextureIndices[3] = (mIsMovingDown << 1) + 8;
                 break;
         }
-        mUnk_3f4.mUnk_50[6] = 6;
-    } else if (v1 != -1) {
-        func_ov088_0218010c(0);
+        mDrawer.mSegmentTextureIndices[6] = 6;
+    } else if (funcStep != -1) {
+        AdvanceRotationToward(0);
     }
     return TRUE;
 }
 
-ProcessKindRecord data_ov088_021822e0 = {{func_ov088_021803e0, 0xc6, 0xf5}, func_ov088_021803c8};
+ProcessKindRecord gShiftingLiftRecord = {{CreateShiftingLift, 0xc6, 0xf5}, LoadShiftingLiftFiles};
 
-s32 UnkStruct_021822f4::TryInitOnCreate() {
-    mUnk_4c4 = 0;
-    mUnk_44c.SetupFromArgs(this, 0, 0, 0x8000, 0x3c000, -0x3c000, 0, 0, 0);
-    u32 v2;
-    u32 v1 = mUnk_08;
-    if ((v1 & 0x100000) != 0 && data_02085a1c == 0) {
+s32 ShiftingLift::TryInitOnCreate() {
+    mKeepsLineOnRelease = 0;
+    mLine.SetupFromArgs(this, 0, 0, 0x8000, 0x3c000, -0x3c000, 0, 0, 0);
+    u32 startKind;
+    u32 creationValue = mUnk_08;
+    if ((creationValue & 0x100000) != 0 && data_02085a1c == 0) {
         return FALSE;
     }
     if (func_v13(0x40, data_0208b720) == 0) {
@@ -298,53 +298,53 @@ s32 UnkStruct_021822f4::TryInitOnCreate() {
     mViewBoundsSize.mX = 0x70;
     mViewBoundsSize.mY = 0x10;
     mRotation.mAngleZ = 0;
-    mUnk_3f4.func_ov088_0217f590();
-    mUnk_44c.AddToList();
-    mUnk_4cc = v1 & 3;
-    mUnk_4d4 = 0;
-    v2 = (v1 & 0x30) >> 4;
-    switch (v2) {
+    mDrawer.InitSegments();
+    mLine.AddToList();
+    mMoveKind = creationValue & 3;
+    mIsMovingDown = 0;
+    startKind = (creationValue & 0x30) >> 4;
+    switch (startKind) {
         case 0:
-            mUnk_4cd = 1;
+            mRidersToStart = 1;
             break;
         case 1:
-            mUnk_4cd = GetSlotCount();
+            mRidersToStart = GetSlotCount();
             break;
     }
-    mUnk_4c4 = v1 & 0x100;
+    mKeepsLineOnRelease = creationValue & 0x100;
     mUnk_4d1 = 0;
-    u32 v3 = (v1 & 0x3000) >> 12;
-    mUnk_4ce = v3;
-    switch (v3) {
+    u32 lifetimeKind = (creationValue & 0x3000) >> 12;
+    mLifetimeKind = lifetimeKind;
+    switch (lifetimeKind) {
         case 2:
-            mUnk_4cf = 1;
+            mRidersToKeep = 1;
             break;
         case 3:
-            mUnk_4cf = GetSlotCount();
+            mRidersToKeep = GetSlotCount();
             break;
     }
-    u32 v4 = (v1 & 0xf0000) >> 16;
-    if (v4 == 0) {
-        v4 = 5;
+    u32 lifetimeMultiplier = (creationValue & 0xf0000) >> 16;
+    if (lifetimeMultiplier == 0) {
+        lifetimeMultiplier = 5;
     }
-    mUnk_4c8 = (v4 << 6);
-    mUnk_4ca = (v4 << 6);
-    mUnk_4d0 = 0;
-    mUnk_4d2 = 0;
+    mLifetimeFrameCount = (lifetimeMultiplier << 6);
+    mLifetimeRemaining = (lifetimeMultiplier << 6);
+    mDiveTimer = 0;
+    mMovingDownTimer = 0;
     mCurrentFunc = 0;
-    if (v2 == 2) {
-        SetCurrentFunc(&UnkStruct_021822f4::func_ov088_0217fd2c, 0);
+    if (startKind == 2) {
+        SetCurrentFunc(&ShiftingLift::AdvanceMoving, 0);
     } else {
-        SetCurrentFunc(&UnkStruct_021822f4::func_ov088_02180038, 0);
+        SetCurrentFunc(&ShiftingLift::AdvanceUntilEnoughRiders, 0);
     }
     return TRUE;
 }
 
-BOOL UnkStruct_021822f4::AdvanceNormalState() {
+BOOL ShiftingLift::AdvanceNormalState() {
     if (RequestEndIfOutOfBounds(0) != 0) {
         return TRUE;
     }
-    if (mUnk_4ce != 0 && mUnk_4ca <= 0) {
+    if (mLifetimeKind != 0 && mLifetimeRemaining <= 0) {
         RequestEnd();
         if (mEntryFlagsPointer != 0) {
             *mEntryFlagsPointer = 0;
@@ -352,61 +352,61 @@ BOOL UnkStruct_021822f4::AdvanceNormalState() {
         return TRUE;
     }
     AdvanceCurrentFunc(0);
-    mUnk_44c.mAngle = mRotation.mAngleZ;
-    mUnk_44c.RefreshPointsFromOwner();
+    mLine.mAngle = mRotation.mAngleZ;
+    mLine.RefreshPointsFromOwner();
     return TRUE;
 }
 
-s32 UnkStruct_021822f4::DrawObject() {
-    if (mUnk_4ce != 0 && mUnk_4ca < 0x80 && ((mUnk_4ca >> 2) & 1) != 0) {
+s32 ShiftingLift::DrawObject() {
+    if (mLifetimeKind != 0 && mLifetimeRemaining < 0x80 && ((mLifetimeRemaining >> 2) & 1) != 0) {
         return TRUE;
     }
-    Vector v1 = mPos;
-    Rotation v2 = mRotation;
-    func_ov000_020a04c0(&v1, &v2, 1);
+    Vector drawPos = mPos;
+    Rotation rotation = mRotation;
+    func_ov000_020a04c0(&drawPos, &rotation, 1);
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     {
-        Vector v3(v1.x & -0x1000, v1.y & -0x1000, v1.z);
-        mUnk_3f4.func_ov088_0217f418(&v3, v2.mAngleZ);
+        Vector roundedPos(drawPos.x & -0x1000, drawPos.y & -0x1000, drawPos.z);
+        mDrawer.DrawSegments(&roundedPos, rotation.mAngleZ);
     }
     if (data_02085a98 == 1) {
-        if ((v1.x >> 19) != 0) {
-            v1.x = v1.x - 0x100000;
+        if ((drawPos.x >> 19) != 0) {
+            drawPos.x = drawPos.x - 0x100000;
         } else {
-            v1.x = v1.x + 0x100000;
+            drawPos.x = drawPos.x + 0x100000;
         }
         G3_LoadMtx43(&data_02085b20);
-        Vector v4(v1.x & -0x1000, v1.y & -0x1000, v1.z);
-        mUnk_3f4.func_ov088_0217f418(&v4, v2.mAngleZ);
+        Vector wrappedPos(drawPos.x & -0x1000, drawPos.y & -0x1000, drawPos.z);
+        mDrawer.DrawSegments(&wrappedPos, rotation.mAngleZ);
     }
     return TRUE;
 }
 
-s32 UnkStruct_021822f4::Release() {
-    if (mUnk_4c4 != 0) {
+s32 ShiftingLift::Release() {
+    if (mKeepsLineOnRelease != 0) {
         mUnk_4d1 = 1;
         return FALSE;
     }
-    mUnk_44c.RemoveFromList();
+    mLine.RemoveFromList();
     return TRUE;
 }
 
-void ReactiveObject::func_ov088_0217f734() {
-    Vector *v4 = &mPos;
-    Vector v1 = *v4;
-    Vector *v5 = &mCenterOffset;
-    Vector v2 = *v5;
+void ReactiveObject::DefeatAndAddScore() {
+    Vector *posPtr = &mPos;
+    Vector pos = *posPtr;
+    Vector *centerOffsetPtr = &mCenterOffset;
+    Vector centerOffset = *centerOffsetPtr;
     mDefeated = 1;
     for (s32 i = 0; i < GetSlotCount(); i++) {
-        SlotPlayer *v3 = GetObjectBySlot(i);
-        if (v3 != 0 && v3->mLinkedObject == this) {
-            TryUnlinkObject(v3, this);
+        SlotPlayer *player = GetObjectBySlot(i);
+        if (player != 0 && player->mLinkedObject == this) {
+            TryUnlinkObject(player, this);
         }
     }
-    func_ov000_020a0aac_inline(v1, v2);
-    func_02022220(v1);
-    StartSoundId(0x70, &v1);
+    func_ov000_020a0aac_inline(pos, centerOffset);
+    func_02022220(pos);
+    StartSoundId(0x70, &pos);
     RequestEndAndAdjustEntry(1);
     AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, gCurrentSlot);
 }

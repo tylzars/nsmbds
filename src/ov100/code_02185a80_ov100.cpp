@@ -494,4 +494,3 @@ BOOL UnkStruct_021891cc::AdvanceNormalState() {
     AdvanceScale();
     return UnkStruct_02188fe8::AdvanceNormalState();
 }
-

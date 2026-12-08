@@ -27,7 +27,7 @@
 #include "ov054/unk_types.h"
 #include "ov090/unk_types.h"
 
-const u32 data_ov090_02184bb4[] = {0x538, 0x539, 0x534};
+const u32 gCapTextureFileIds[] = {0x538, 0x539, 0x534};
 
 static inline void func_ov090_0217db60_inline1(s16 s, s16 t) {
     reg_G3_TEXCOORD = s | (t << 16);
@@ -44,83 +44,83 @@ static inline void func_ov090_0217db60_inline3(s16 x, s16 y) {
 
 inline Vector::Vector() {}
 
-UnkStruct_0217e0a8::~UnkStruct_0217e0a8() {}
+RockingMushroomDrawer::~RockingMushroomDrawer() {}
 
-void func_ov090_0217e088(u32 a) {
-    func_ov090_0217ddf4(a);
-    func_ov090_0217df5c(0x53b);
+void LoadRockingMushroomDrawerFiles(u32 a) {
+    LoadCapTextureFileByTableIndex(a);
+    LoadTextureByIdWrapper(0x53b);
 }
 
-BOOL UnkStruct_0217e0a8::func_ov090_0217e058(u32 a) {
-    if (mUnk_04.TryLocateTextureByTableIndex(a) == 0) {
+BOOL RockingMushroomDrawer::TryLocateTextures(u32 tableIndex) {
+    if (mCapDrawer.TryLocateTextureByTableIndex(tableIndex) == 0) {
         return FALSE;
     }
-    return mUnk_1c.func_ov090_0217df50(0x53b);
+    return mStalkBand.TryLocateTextureByIdWrapper(0x53b);
 }
 
-void UnkStruct_0217e0a8::func_ov090_0217e018(s32 a, s32 b, s32 c) {
-    mUnk_04.func_ov090_0217dd50(a >> 1, b);
-    mUnk_1c.func_ov090_0217de58(a, 16, 0x20000, 0);
+void RockingMushroomDrawer::InitSizes(s32 height, s32 widthIndex, s32 c) {
+    mCapDrawer.func_ov090_0217dd50(height >> 1, widthIndex);
+    mStalkBand.InitBand(height, 16, 0x20000, 0);
 }
 
-void UnkStruct_0217e0a8::func_ov090_0217df90(Vector *a, s32 b) {
+void RockingMushroomDrawer::DrawAtAngle(Vector *drawPos, s32 angle) {
     reg_G3_MTX_PUSH = 0;
-    mUnk_04.func_ov090_0217db60(a, b);
+    mCapDrawer.func_ov090_0217db60(drawPos, angle);
     reg_G3_MTX_POP = 1;
-    Vector v1 = *a;
-    v1.z = 0x20000;
-    mUnk_1c.func_ov090_0217de10(&v1, b);
+    Vector bandPos = *drawPos;
+    bandPos.z = 0x20000;
+    mStalkBand.DrawAtAngle(&bandPos, angle);
 }
 
-void UnkStruct_0217e0a8::func_ov090_0217df68(s32 a) {
-    mUnk_04.func_ov090_0217dda4(a >> 1);
-    mUnk_1c.mUnk_164 = a;
+void RockingMushroomDrawer::SetHeight(s32 height) {
+    mCapDrawer.func_ov090_0217dda4(height >> 1);
+    mStalkBand.mLength = height;
 }
 
-BOOL func_ov090_0217df5c(u32 a) {
+BOOL LoadTextureByIdWrapper(u32 a) {
     return LoadTextureById(a);
 }
 
-BOOL UnkStruct_0217de10::func_ov090_0217df50(u32 a) {
+BOOL StalkBand::TryLocateTextureByIdWrapper(u32 a) {
     return ((CurveBand *) this)->TryLocateTextureById(a);
 }
 
-void UnkStruct_0217de10::func_ov090_0217dea4(s32 a) {
-    s32 v1 = (u16) (a + 0x4000) >> 4;
-    s32 v2 = mUnk_164;
-    mUnk_138[0].mX = MUL_FIXED12_ROUNDED(v2, data_02080304[v1 * 2 + 1]);
-    mUnk_138[0].mY = MUL_FIXED12_ROUNDED(v2, data_02080304[v1 * 2]);
-    s32 v3 = -v2;
+void StalkBand::RefreshControlPoints(s32 angle) {
+    s32 tableIndex = (u16) (angle + 0x4000) >> 4;
+    s32 length = mLength;
+    mControlPoints[0].mX = MUL_FIXED12_ROUNDED(length, data_02080304[tableIndex * 2 + 1]);
+    mControlPoints[0].mY = MUL_FIXED12_ROUNDED(length, data_02080304[tableIndex * 2]);
+    s32 lowerOffset = -length;
     if (gZoom[gCurrentSlot] == 0x1000) {
-        v3 = v3 - 0x2000;
+        lowerOffset = lowerOffset - 0x2000;
     } else {
-        v3 = v3 - 0x4000;
+        lowerOffset = lowerOffset - 0x4000;
     }
-    mUnk_138[2].mX = 0;
-    mUnk_138[2].mY = v3;
-    mUnk_15c = v2;
-    mUnk_160 = v2;
+    mControlPoints[2].mX = 0;
+    mControlPoints[2].mY = lowerOffset;
+    mUnk_15c = length;
+    mUnk_160 = length;
 }
 
-void UnkStruct_0217de10::func_ov090_0217de58(s32 a, u8 b, s32 c, u16 d) {
-    mUnk_164 = a;
-    func_ov090_0217dea4(d);
-    mUnk_138[1].mX = 0;
-    mUnk_138[1].mY = 0;
+void StalkBand::InitBand(s32 length, u8 b, s32 c, u16 angle) {
+    mLength = length;
+    RefreshControlPoints(angle);
+    mControlPoints[1].mX = 0;
+    mControlPoints[1].mY = 0;
     ((CurveBand *) this)->InitDrawParams(b, c, 0, 3);
 }
 
-void UnkStruct_0217de10::func_ov090_0217de10(Vector *a, s32 b) {
-    func_ov090_0217dea4(b);
-    ((CurveBand *) this)->BuildPointsAndDraw(a, mUnk_138, mUnk_138 + 3, &mUnk_15c, mUnk_0a8, 0);
+void StalkBand::DrawAtAngle(Vector *drawPos, s32 angle) {
+    RefreshControlPoints(angle);
+    ((CurveBand *) this)->BuildPointsAndDraw(drawPos, mControlPoints, mControlPoints + 3, &mUnk_15c, mUnk_0a8, 0);
 }
 
-void func_ov090_0217ddf4(u32 a) {
-    func_02009c64(data_ov090_02184bb4[a], 0);
+void LoadCapTextureFileByTableIndex(u32 a) {
+    func_02009c64(gCapTextureFileIds[a], 0);
 }
 
 BOOL UnkStruct_0217db60::TryLocateTextureByTableIndex(u32 a) {
-    return mUnk_00.LocateTexture(FindSlotFileData(data_ov090_02184bb4[a])) != 0;
+    return mUnk_00.LocateTexture(FindSlotFileData(gCapTextureFileIds[a])) != 0;
 }
 
 void UnkStruct_0217db60::func_ov090_0217dda4(s32 a) {

@@ -53,14 +53,10 @@ static inline Unk0218fd9cFn func_ov118_0218d70c_inline() {
 }
 
 void SavageLift::AdvanceSequence() {
-    static Unk0218fd9cFn kindHandlers[7] = {
-        func_ov118_0218d3b0_inline(),
-        func_ov118_0218d9f8_inline(),
-        func_ov118_0218d61c_inline(),
-        func_ov118_0218d470_inline(),
-        func_ov118_0218d70c_inline(),
-        func_ov118_0218d950_inline(),
-        func_ov118_0218d400_inline()};
+    static Unk0218fd9cFn kindHandlers[7] = {func_ov118_0218d3b0_inline(), func_ov118_0218d9f8_inline(),
+                                            func_ov118_0218d61c_inline(), func_ov118_0218d470_inline(),
+                                            func_ov118_0218d70c_inline(), func_ov118_0218d950_inline(),
+                                            func_ov118_0218d400_inline()};
     mSequenceTableIndex = mSequenceTableIndex + 1;
     SetCurrentFunc(kindHandlers[gSequenceTable[mSequenceTableIndex].mKind],
                    gSequenceTable[mSequenceTableIndex].mFuncArgument);

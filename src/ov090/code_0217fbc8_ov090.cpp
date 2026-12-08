@@ -31,11 +31,11 @@ inline Vector::Vector() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
-Process *func_ov090_0218036c(void) {
-    return new UnkStruct_02184dcc;
+Process *CreateTravelingRockingMushroom(void) {
+    return new TravelingRockingMushroom;
 }
 
-BOOL UnkStruct_02184dcc::SetCurrentFunc(Unk02184dccFn *newFuncEntry) {
+BOOL TravelingRockingMushroom::SetCurrentFunc(Unk02184dccFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -48,140 +48,140 @@ BOOL UnkStruct_02184dcc::SetCurrentFunc(Unk02184dccFn *newFuncEntry) {
     return TRUE;
 }
 
-void UnkStruct_02184dcc::AdvanceCurrentFuncOrDefault() {
+void TravelingRockingMushroom::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == 0) {
         SetCurrentFunc(&gDefaultFuncEntryOv090);
     }
     (this->**mCurrentFuncEntry)();
 }
 
-BOOL UnkStruct_02184dcc::func_ov090_021801f4() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        mUnk_793 = 0;
-        mUnk_792 = mUnk_6e4 >> 12;
-        mUnk_788 = mUnk_6f8;
-        mUnk_78a = mUnk_6f8 << 1;
-        mUnk_78c = mUnk_6f8 >> 1;
-        mUnk_6e4 = mUnk_792 << 12;
-        mUnk_6f6 = 0x8000;
-        func_ov090_0217f0cc();
-    } else if (v1 != -1) {
-        if (func_ov090_0217f7e4() != 0) {
-            SetCurrentFunc(&data_ov090_021855e8);
+BOOL TravelingRockingMushroom::AdvanceUntilRiddenThenTravel() {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
+        mIsPositiveHalf = 0;
+        mInitialHeightAmplitudeInteger = mHeightAmplitude >> 12;
+        mInitialAngleAmplitude = mAngleAmplitude;
+        mDoubledAngleAmplitude = mAngleAmplitude << 1;
+        mUnk_78c = mAngleAmplitude >> 1;
+        mHeightAmplitude = mInitialHeightAmplitudeInteger << 12;
+        mWaveAngle = 0x8000;
+        RefreshFromWaveAngle();
+    } else if (funcStep != -1) {
+        if (IsPlayerOnLines() != 0) {
+            SetCurrentFunc(&gTravelFuncEntry);
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_02184dcc::func_ov090_0217ff28() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+BOOL TravelingRockingMushroom::AdvanceTravel() {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
         mSpeedPerCall = 0x200;
         mFirstTimer = 16;
-        mUnk_78e = 0x300;
-        mUnk_791 = 8;
-        mUnk_6f8 = mUnk_78e;
-        mUnk_6e4 = mUnk_791 << 12;
-        mUnk_790 = 0;
-    } else if (v1 != -1) {
-        if (mUnk_784 != 0) {
-            mUnk_704.AdvanceUnlessStopped();
-            UnkStruct_020030d8 v2 = mUnk_704.GetPos();
-            mPos.x = v2.mX;
-            mPos.y = v2.mY;
-            mUnk_6c8.x = v2.mX;
-            mUnk_6c8.y = v2.mY;
+        mGrowingAngleAmplitude = 0x300;
+        mGrowingHeightAmplitudeInteger = 8;
+        mAngleAmplitude = mGrowingAngleAmplitude;
+        mHeightAmplitude = mGrowingHeightAmplitudeInteger << 12;
+        mAmplitudeStep = 0;
+    } else if (funcStep != -1) {
+        if (mFollowsTiles != 0) {
+            mTileFollower.AdvanceUnlessStopped();
+            UnkStruct_020030d8 followerPos = mTileFollower.GetPos();
+            mPos.x = followerPos.mX;
+            mPos.y = followerPos.mY;
+            mDrawPos.x = followerPos.mX;
+            mDrawPos.y = followerPos.mY;
         } else {
             ApproachTargetVelocityX();
             AdvancePositionByAngle();
-            mUnk_6c8.x = mPos.x;
+            mDrawPos.x = mPos.x;
             if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {
                 mFacing = mFacing ^ 1;
-                mTargetVelocity.x = mUnk_778[mFacing];
+                mTargetVelocity.x = mTargetSpeedByFacing[mFacing];
                 mVelocity.x = -mVelocity.x;
             }
         }
-        u32 v3 = (u16) (mUnk_6f4 + mUnk_6f6);
-        u8 v4 = 0;
-        if (mUnk_793 != 0) {
-            if (v3 >= 0x8000) {
-                v3 = 0;
-                v4++;
+        u32 nextWaveAngle = (u16) (mWaveAnglePerCall + mWaveAngle);
+        u8 wrapCount = 0;
+        if (mIsPositiveHalf != 0) {
+            if (nextWaveAngle >= 0x8000) {
+                nextWaveAngle = 0;
+                wrapCount++;
             }
-        } else if ((s16) v3 > 0) {
-            v3 = 0;
-            v4++;
+        } else if ((s16) nextWaveAngle > 0) {
+            nextWaveAngle = 0;
+            wrapCount++;
         }
-        if (v4 != 0) {
-            u32 v5 = func_ov000_0209a0e8() >> 16;
-            mUnk_793 = (v5 >> 4) & 1;
-            v3 = mUnk_793 != 0 ? 0 : 0x8000;
-            u16 v6;
-            if (mUnk_790 == 0) {
+        if (wrapCount != 0) {
+            u32 randomValue = func_ov000_0209a0e8() >> 16;
+            mIsPositiveHalf = (randomValue >> 4) & 1;
+            nextWaveAngle = mIsPositiveHalf != 0 ? 0 : 0x8000;
+            u16 nextAmplitude;
+            if (mAmplitudeStep == 0) {
                 if (mFirstTimer == 0) {
-                    mUnk_790 = 1;
+                    mAmplitudeStep = 1;
                     mFirstTimer = 16;
                 }
-                mUnk_78e = mUnk_78e + 0x40;
-                mUnk_791 = mUnk_791 + 4;
-                if (mUnk_791 >= 32) {
-                    mUnk_791 = 32;
+                mGrowingAngleAmplitude = mGrowingAngleAmplitude + 0x40;
+                mGrowingHeightAmplitudeInteger = mGrowingHeightAmplitudeInteger + 4;
+                if (mGrowingHeightAmplitudeInteger >= 32) {
+                    mGrowingHeightAmplitudeInteger = 32;
                 }
-                v6 = mUnk_78e;
-                mUnk_6e4 = mUnk_791 << 12;
-            } else if (mUnk_790 == 1) {
+                nextAmplitude = mGrowingAngleAmplitude;
+                mHeightAmplitude = mGrowingHeightAmplitudeInteger << 12;
+            } else if (mAmplitudeStep == 1) {
                 if (mFirstTimer == 0) {
-                    mUnk_790 = 2;
+                    mAmplitudeStep = 2;
                 }
-                v6 = mUnk_788;
-                mUnk_6e4 = (u8) (mUnk_792 >> 1) << 12;
+                nextAmplitude = mInitialAngleAmplitude;
+                mHeightAmplitude = (u8) (mInitialHeightAmplitudeInteger >> 1) << 12;
             } else {
-                u8 v7 = (v5 >> 1) & 1;
-                if (v7 != 0) {
-                    mUnk_6e4 = mUnk_792 << 12;
+                u8 isFullHeight = (randomValue >> 1) & 1;
+                if (isFullHeight != 0) {
+                    mHeightAmplitude = mInitialHeightAmplitudeInteger << 12;
                 } else {
-                    mUnk_6e4 = (u8) (mUnk_792 >> 1) << 12;
+                    mHeightAmplitude = (u8) (mInitialHeightAmplitudeInteger >> 1) << 12;
                 }
-                u8 v8 = (v5 >> 8) & 3;
-                if (v8 == 0 || v8 == 2) {
-                    v6 = mUnk_788;
+                u8 amplitudeBits = (randomValue >> 8) & 3;
+                if (amplitudeBits == 0 || amplitudeBits == 2) {
+                    nextAmplitude = mInitialAngleAmplitude;
                 } else {
-                    v6 = mUnk_78a;
+                    nextAmplitude = mDoubledAngleAmplitude;
                 }
             }
-            mUnk_6f8 = v6;
+            mAngleAmplitude = nextAmplitude;
         }
-        mUnk_6f6 = v3;
-        func_ov090_0217f0cc();
+        mWaveAngle = nextWaveAngle;
+        RefreshFromWaveAngle();
     }
     return TRUE;
 }
 
-s32 UnkStruct_02184dcc::TryInitOnCreate() {
-    if (UnkStruct_02184c9c::TryInitOnCreate() != 0) {
-        u32 v1 = mUnk_08;
-        mUnk_780 = ((v1 >> 24) & 0xf) + 1;
-        mUnk_784 = (v1 >> 28) & 1;
-        mDefeated = (v1 >> 31) & 1;
+s32 TravelingRockingMushroom::TryInitOnCreate() {
+    if (RockingMushroom::TryInitOnCreate() != 0) {
+        u32 creationValue = mUnk_08;
+        mSpeedMultiplier = ((creationValue >> 24) & 0xf) + 1;
+        mFollowsTiles = (creationValue >> 28) & 1;
+        mDefeated = (creationValue >> 31) & 1;
         mFacing = 0;
-        s32 v3 = MUL_FIXED12_ROUNDED((u32) (mUnk_780 << 12), 0x400);
-        mUnk_778[0] = v3;
-        mUnk_778[1] = -v3;
-        if (mUnk_784 != 0) {
-            mUnk_704.InitAtPosWithSpeed(&PlaneVector(mPos.x, mPos.y), v3, 0);
-            mUnk_704.StartOnLeftTileOrFall();
+        s32 speed = MUL_FIXED12_ROUNDED((u32) (mSpeedMultiplier << 12), 0x400);
+        mTargetSpeedByFacing[0] = speed;
+        mTargetSpeedByFacing[1] = -speed;
+        if (mFollowsTiles != 0) {
+            mTileFollower.InitAtPosWithSpeed(&PlaneVector(mPos.x, mPos.y), speed, 0);
+            mTileFollower.StartOnLeftTileOrFall();
         } else {
-            mTargetVelocity.x = mUnk_778[mFacing];
+            mTargetVelocity.x = mTargetSpeedByFacing[mFacing];
             mTargetVelocity.y = 0;
             mTargetVelocity.z = 0;
         }
-        mMainTileContact.SetBoundsFromObject(this, 0, 0, &data_ov090_02184bd0, 0);
+        mMainTileContact.SetBoundsFromObject(this, 0, 0, &gTravelingBounds, 0);
         SetCurrentFunc(&gDefaultFuncEntryOv090);
         mPendingReactions = 1;
         return TRUE;
@@ -189,17 +189,18 @@ s32 UnkStruct_02184dcc::TryInitOnCreate() {
     return FALSE;
 }
 
-BOOL UnkStruct_02184dcc::AdvanceNormalState() {
+BOOL TravelingRockingMushroom::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
-    UnkStruct_020030e8 *v1 = mUnk_3f4;
-    v1[0].RefreshPointsFromOwner();
-    v1[1].RefreshPointsFromOwner();
-    v1[2].RefreshPointsFromOwner();
+    UnkStruct_020030e8 *lines = mLines;
+    lines[0].RefreshPointsFromOwner();
+    lines[1].RefreshPointsFromOwner();
+    lines[2].RefreshPointsFromOwner();
     RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 
-Unk02184dccFn gDefaultFuncEntryOv090 = &UnkStruct_02184dcc::func_ov090_021801f4;
-Unk02184dccFn data_ov090_021855e8 = &UnkStruct_02184dcc::func_ov090_0217ff28;
-const TileBoundsRecord data_ov090_02184bd0 = {0, 0x10000, 0x10000};
-ProcessKindRecord data_ov090_02184db8 = {{func_ov090_0218036c, 0xc3, 0xf1}, func_ov090_0217faa4};
+Unk02184dccFn gDefaultFuncEntryOv090 = &TravelingRockingMushroom::AdvanceUntilRiddenThenTravel;
+Unk02184dccFn gTravelFuncEntry = &TravelingRockingMushroom::AdvanceTravel;
+const TileBoundsRecord gTravelingBounds = {0, 0x10000, 0x10000};
+ProcessKindRecord gTravelingRockingMushroomRecord = {{CreateTravelingRockingMushroom, 0xc3, 0xf1},
+                                                     LoadRockingMushroomFiles};

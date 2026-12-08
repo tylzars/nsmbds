@@ -16,50 +16,50 @@
 
 inline Vector::Vector() {}
 
-ProcessKindRecord data_ov009_020dabb4 = {{func_ov009_020d52a8, 0x131, 0xb}, func_ov009_020d49dc};
+ProcessKindRecord gTitleFlasherRecord = {{CreateTitleFlasher, 0x131, 0xb}, NopLoadTitleFlasherFiles};
 
-const s32 data_ov009_020d98c8[3] = {0xc0000, 0xb1000, 0xcf000};
+const s32 gFlashPositionsX[3] = {0xc0000, 0xb1000, 0xcf000};
 
-Unk020d5238Fn data_ov009_020dbf3c[4] = {
-    &UnkStruct_020d5238::func_ov009_020d4fbc,
-    &UnkStruct_020d5238::func_ov009_020d4f20,
-    &UnkStruct_020d5238::func_ov009_020d4dd8,
-    &UnkStruct_020d5238::func_ov009_020d4d08,
+Unk020d5238Fn gTitleFlasherStateHandlers[4] = {
+    &TitleFlasher::AdvanceUntilApproach,
+    &TitleFlasher::AdvanceApproach,
+    &TitleFlasher::AdvanceFlashes,
+    &TitleFlasher::AdvanceDeparture,
 };
 
-Process *func_ov009_020d52a8(void) {
-    return new UnkStruct_020d5238();
+Process *CreateTitleFlasher(void) {
+    return new TitleFlasher();
 }
 
-UnkStruct_020d5238::UnkStruct_020d5238() {
+TitleFlasher::TitleFlasher() {
     mState = 0;
 }
 
-UnkStruct_020d5238::~UnkStruct_020d5238() {}
+TitleFlasher::~TitleFlasher() {}
 
-s32 UnkStruct_020d5238::TryInitOnCreate() {
-    func_ov009_020d4bd8(this);
+s32 TitleFlasher::TryInitOnCreate() {
+    ResetTitleFlasher(this);
     return TRUE;
 }
 
-s32 UnkStruct_020d5238::Release() {
+s32 TitleFlasher::Release() {
     return TRUE;
 }
 
-s32 UnkStruct_020d5238::DrawObject() {
+s32 TitleFlasher::DrawObject() {
     if (mCreator->mChildrenHidden != 0) {
         return TRUE;
     }
-    if (mState == 2 && (mUnk_120 & 1) != 0) {
-        MtxFx43 v1;
+    if (mState == 2 && (mFlashStep & 1) != 0) {
+        MtxFx43 modelMatrix;
         NNS_G3dGeFlushBuffer();
         reg_G3_TEXIMAGE_PARAM = 0;
         reg_G3_TEXPLTT_BASE = 0;
         func_02044814(&data_0208b6e8, 0x80000, -0x60000, mPos.z - 0x2000);
         func_020449f8(&data_0208b6e8, 0x20000, 0x20000, 0x20000);
-        MTX_Concat43(&data_0208b6e8, &data_02085b20, &v1);
+        MTX_Concat43(&data_0208b6e8, &data_02085b20, &modelMatrix);
         reg_G3_MTX_MODE = 1;
-        G3_LoadMtx43(&v1);
+        G3_LoadMtx43(&modelMatrix);
         reg_G3_MTX_MODE = 3;
         reg_G3_MTX_IDENTITY = 0;
         reg_G3_MTX_MODE = 2;
@@ -81,68 +81,68 @@ s32 UnkStruct_020d5238::DrawObject() {
     return TRUE;
 }
 
-s32 UnkStruct_020d5238::AdvanceOnExecute() {
+s32 TitleFlasher::AdvanceOnExecute() {
     if (mCreator->mSkipUpdate != 0) {
         return TRUE;
     }
-    if (data_ov009_020dbf3c[mState] != NULL) {
-        (this->*data_ov009_020dbf3c[mState])();
+    if (gTitleFlasherStateHandlers[mState] != NULL) {
+        (this->*gTitleFlasherStateHandlers[mState])();
     }
     return TRUE;
 }
 
-void UnkStruct_020d5238::func_ov009_020d4fbc() {
+void TitleFlasher::AdvanceUntilApproach() {
     if (mCreator->mState != 3) {
         return;
     }
     mState = 1;
     mStateFrames = 0;
-    mUnk_12c = 0x7000;
-    mUnk_122 = 0;
+    mSwayAmplitude = 0x7000;
+    mSwayAngle = 0;
     StartSoundId(0x105, &mPos);
 }
 
-void UnkStruct_020d5238::func_ov009_020d4f20() {
-    func_ov009_020d4b54();
+void TitleFlasher::AdvanceApproach() {
+    KeepFollowingEmitters();
     func_020434d8(&mPos.y, -0x28000, 0xf6);
-    func_ov009_020d4c60(0x222, 2);
-    func_0204354c(&mUnk_124, 0x2000, 0x31);
+    AdvanceSway(0x222, 2);
+    func_0204354c(&mEmitterParameter, 0x2000, 0x31);
     if (mCreator->mState == 5) {
         mState = 2;
-        mUnk_120 = 1;
+        mFlashStep = 1;
         mStateFrames = 0;
-        mUnk_122 = 0;
-        mUnk_12c = 0x16000;
+        mSwayAngle = 0;
+        mSwayAmplitude = 0x16000;
         StartSoundId(0x102, &mPos);
     } else {
         mStateFrames++;
     }
 }
 
-void UnkStruct_020d5238::func_ov009_020d4dd8() {
-    if (mUnk_120 >= 0x10) {
-        func_ov009_020d49e4();
+void TitleFlasher::AdvanceFlashes() {
+    if (mFlashStep >= 0x10) {
+        KeepFirstFlashPositionEmitter();
     }
-    func_ov009_020d4b54();
-    func_ov009_020d4c60(0x1e1, 1);
-    if (mUnk_120 == 0xf0) {
+    KeepFollowingEmitters();
+    AdvanceSway(0x1e1, 1);
+    if (mFlashStep == 0xf0) {
         SetLightLevel(0x1f);
-    } else if ((mUnk_120 & 1) != 0) {
+    } else if ((mFlashStep & 1) != 0) {
         SetLightLevel(10);
-        func_ov009_020d4a54(mUnk_120 >> 4);
+        KeepFlashEmitters(mFlashStep >> 4);
         mCreator->mViewOscillation.RequestLarge();
         if (mStateFrames >= 8) {
             mStateFrames = 0;
-            mUnk_120 = mUnk_120 + 16;
-            mUnk_120 = mUnk_120 & 0xf0;
+            mFlashStep = mFlashStep + 16;
+            mFlashStep = mFlashStep & 0xf0;
         }
     } else {
         SetLightLevel(0x1f);
-        if ((mUnk_120 >> 4) == 3) {
-            mUnk_120 = 0xf0;
+        if ((mFlashStep >> 4) == 3) {
+            mFlashStep = 0xf0;
         } else if (mStateFrames >= 0x28) {
             mStateFrames = 0;
-            mUnk_120 = mUnk_120 | 1;
+            mFlashStep = mFlashStep | 1;
             StartSoundId(0x102, &mPos);
         }
     }
@@ -152,83 +152,86 @@ void UnkStruct_020d5238::func_ov009_020d4dd8() {
     }
     mState = 3;
     mStateFrames = 0;
-    mUnk_122 = 0x4500;
-    mUnk_120 = 0xf0;
+    mSwayAngle = 0x4500;
+    mFlashStep = 0xf0;
 }
 
-void UnkStruct_020d5238::func_ov009_020d4d08() {
-    func_ov009_020d49e4();
+void TitleFlasher::AdvanceDeparture() {
+    KeepFirstFlashPositionEmitter();
     if (mPos.x < 0x120000) {
-        func_ov009_020d4b54();
+        KeepFollowingEmitters();
     }
-    if (func_02043790(mUnk_122, 0x5000) >= 0x100) {
-        mUnk_122 = mUnk_122 - 0x350;
+    if (func_02043790(mSwayAngle, 0x5000) >= 0x100) {
+        mSwayAngle = mSwayAngle - 0x350;
     }
-    mPos.x += mStateFrames * MUL_FIXED12_ROUNDED(data_02080304[((u16) mUnk_122 >> 4) * 2], 0x7b);
+    mPos.x += mStateFrames * MUL_FIXED12_ROUNDED(data_02080304[((u16) mSwayAngle >> 4) * 2], 0x7b);
     mPos.y += 0x400;
     if (mCreator->mState != 9) {
         mStateFrames++;
         return;
     }
-    func_ov009_020d4bd8(this);
+    ResetTitleFlasher(this);
 }
 
-void UnkStruct_020d5238::func_ov009_020d4c60(s32 a, s32 b) {
-    if (func_02043790(mUnk_122, (s16) (a + 1)) > a) {
-        mUnk_122 = mUnk_122 - a;
-        s32 v1 = data_02080304[((u16) mUnk_122 >> 4) * 2];
-        mPos.x = data_ov009_020d98c8[0] + MUL_FIXED12_ROUNDED(v1, mUnk_12c);
+void TitleFlasher::AdvanceSway(s32 angleStep, s32 amplitudeShift) {
+    if (func_02043790(mSwayAngle, (s16) (angleStep + 1)) > angleStep) {
+        mSwayAngle = mSwayAngle - angleStep;
+        s32 sineValue = data_02080304[((u16) mSwayAngle >> 4) * 2];
+        mPos.x = gFlashPositionsX[0] + MUL_FIXED12_ROUNDED(sineValue, mSwayAmplitude);
         return;
     }
-    mUnk_12c = mUnk_12c >> b;
-    mUnk_122 = 0;
+    mSwayAmplitude = mSwayAmplitude >> amplitudeShift;
+    mSwayAngle = 0;
 }
 
-void func_ov009_020d4bd8(UnkStruct_020d5238 *a) {
-    a->mState = 0;
-    a->mPos.x = data_ov009_020d98c8[0];
-    a->mPos.y = -0x1e000;
-    a->mPos.z = 0;
-    a->mStateFrames = 0;
-    a->mUnk_122 = 0;
-    a->mUnk_120 = 0xf0;
-    a->mUnk_124 = 0x99a;
-    a->mUnk_134 = 0;
-    a->mUnk_138 = 0;
-    a->mUnk_13c = 0;
-    a->mUnk_140 = 0;
-    a->mUnk_144 = 0;
-    a->mUnk_148 = 0;
-    a->mUnk_14c = 0;
-    a->mUnk_150 = 0;
-    a->mUnk_154 = 0;
-    a->mUnk_158 = 0;
-    a->SetLightLevel(0x1f);
+void ResetTitleFlasher(TitleFlasher *flasher) {
+    flasher->mState = 0;
+    flasher->mPos.x = gFlashPositionsX[0];
+    flasher->mPos.y = -0x1e000;
+    flasher->mPos.z = 0;
+    flasher->mStateFrames = 0;
+    flasher->mSwayAngle = 0;
+    flasher->mFlashStep = 0xf0;
+    flasher->mEmitterParameter = 0x99a;
+    flasher->mFirstFollowingEmitterHandle = 0;
+    flasher->mSecondFollowingEmitterHandle = 0;
+    flasher->mFirstFlashEmitterHandle = 0;
+    flasher->mSecondFlashEmitterHandle = 0;
+    flasher->mThirdFlashEmitterHandle = 0;
+    flasher->mFourthFlashEmitterHandle = 0;
+    flasher->mFifthFlashEmitterHandle = 0;
+    flasher->mFirstFlashPositionEmitterHandle = 0;
+    flasher->mUnk_154 = 0;
+    flasher->mUnk_158 = 0;
+    flasher->SetLightLevel(0x1f);
 }
 
-void UnkStruct_020d5238::SetLightLevel(s32 a) {
+void TitleFlasher::SetLightLevel(s32 a) {
     NNS_G3dGlbLightColor(0, (u16) (a | a << 5 | a << 10));
 }
 
-void UnkStruct_020d5238::func_ov009_020d4b54() {
-    mUnk_134 = func_02022890(mUnk_134, 1, mPos, NULL, NULL, &mUnk_124, NULL);
-    mUnk_138 = func_02022890(mUnk_138, 2, mPos, NULL, NULL, &mUnk_124, NULL);
+void TitleFlasher::KeepFollowingEmitters() {
+    mFirstFollowingEmitterHandle =
+        func_02022890(mFirstFollowingEmitterHandle, 1, mPos, NULL, NULL, &mEmitterParameter, NULL);
+    mSecondFollowingEmitterHandle =
+        func_02022890(mSecondFollowingEmitterHandle, 2, mPos, NULL, NULL, &mEmitterParameter, NULL);
 }
 
-void UnkStruct_020d5238::func_ov009_020d4a54(s32 a) {
-    Vector v1(data_ov009_020d98c8[a], -0x28000, mPos.z);
-    mUnk_13c = func_02022890(mUnk_13c, 8, v1, NULL, NULL, NULL, NULL);
-    mUnk_140 = func_02022890(mUnk_140, 9, v1, NULL, NULL, NULL, NULL);
-    mUnk_144 = func_02022890(mUnk_144, 10, v1, NULL, NULL, NULL, NULL);
-    mUnk_148 = func_02022890(mUnk_148, 11, v1, NULL, NULL, NULL, NULL);
-    mUnk_14c = func_02022890(mUnk_14c, 12, v1, NULL, NULL, NULL, NULL);
+void TitleFlasher::KeepFlashEmitters(s32 flashIndex) {
+    Vector flashPos(gFlashPositionsX[flashIndex], -0x28000, mPos.z);
+    mFirstFlashEmitterHandle = func_02022890(mFirstFlashEmitterHandle, 8, flashPos, NULL, NULL, NULL, NULL);
+    mSecondFlashEmitterHandle = func_02022890(mSecondFlashEmitterHandle, 9, flashPos, NULL, NULL, NULL, NULL);
+    mThirdFlashEmitterHandle = func_02022890(mThirdFlashEmitterHandle, 10, flashPos, NULL, NULL, NULL, NULL);
+    mFourthFlashEmitterHandle = func_02022890(mFourthFlashEmitterHandle, 11, flashPos, NULL, NULL, NULL, NULL);
+    mFifthFlashEmitterHandle = func_02022890(mFifthFlashEmitterHandle, 12, flashPos, NULL, NULL, NULL, NULL);
 }
 
-void UnkStruct_020d5238::func_ov009_020d49e4() {
-    Vector v1(data_ov009_020d98c8[0], -0x28000, mPos.z);
-    mUnk_150 = func_02022890(mUnk_150, 0, v1, NULL, NULL, NULL, NULL);
+void TitleFlasher::KeepFirstFlashPositionEmitter() {
+    Vector emitterPos(gFlashPositionsX[0], -0x28000, mPos.z);
+    mFirstFlashPositionEmitterHandle =
+        func_02022890(mFirstFlashPositionEmitterHandle, 0, emitterPos, NULL, NULL, NULL, NULL);
 }
 
-BOOL func_ov009_020d49dc(void) {
+BOOL NopLoadTitleFlasherFiles(void) {
     return TRUE;
 }

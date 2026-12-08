@@ -8,22 +8,22 @@ _ZN7WMaruta7ReleaseEv kind:function(arm,size=0x24) addr:0x0217df0c
 _ZN7WMaruta26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x38) addr:0x0217df30
 _ZN7WMaruta15TryInitOnCreateEv kind:function(arm,size=0x80) addr:0x0217df68
 _Z19func_ov087_0217dfe8v kind:function(arm,size=0x48) addr:0x0217dfe8
-_ZN18UnkStruct_0217f770D1Ev kind:function(arm,size=0x80) addr:0x0217e030 weak
-_ZN18UnkStruct_0217f770D0Ev kind:function(arm,size=0x88) addr:0x0217e0b0 weak
-_ZN18UnkStruct_0217e420D1Ev kind:function(arm,size=0x14) addr:0x0217e138
-_ZN18UnkStruct_0217e42019func_ov087_0217e14cEv kind:function(arm,size=0xf8) addr:0x0217e14c
-_ZN18UnkStruct_0217e42019func_ov087_0217e244Ev kind:function(arm,size=0x14c) addr:0x0217e244
-_ZN18UnkStruct_0217e42019func_ov087_0217e390Eiiih kind:function(arm,size=0x90) addr:0x0217e390
-_ZN18UnkStruct_0217e420C1Ev kind:function(arm,size=0x1c) addr:0x0217e420
-_ZN18UnkStruct_0217f7707ReleaseEv kind:function(arm,size=0x8) addr:0x0217e43c
-_ZN18UnkStruct_0217f77018NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x0217e444
-_ZN18UnkStruct_0217f77010DrawObjectEv kind:function(arm,size=0x34) addr:0x0217e448
-_ZN18UnkStruct_0217f77018AdvanceNormalStateEv kind:function(arm,size=0xfc) addr:0x0217e47c
-_ZN18UnkStruct_0217f77019func_ov087_0217e578Ev kind:function(arm,size=0x1c8) addr:0x0217e578
-_ZN18UnkStruct_0217f77019func_ov087_0217e740Ev kind:function(arm,size=0x108) addr:0x0217e740
-_ZN18UnkStruct_0217f77015TryInitOnCreateEv kind:function(arm,size=0x1a0) addr:0x0217e848
-_Z19func_ov087_0217e9e8v kind:function(arm,size=0x1c) addr:0x0217e9e8
-_Z19func_ov087_0217ea04v kind:function(arm,size=0x68) addr:0x0217ea04
+_ZN12WaterCurrentD1Ev kind:function(arm,size=0x80) addr:0x0217e030 weak
+_ZN12WaterCurrentD0Ev kind:function(arm,size=0x88) addr:0x0217e0b0 weak
+_ZN15CurrentParticleD1Ev kind:function(arm,size=0x14) addr:0x0217e138
+_ZN15CurrentParticle4DrawEv kind:function(arm,size=0xf8) addr:0x0217e14c
+_ZN15CurrentParticle7AdvanceEv kind:function(arm,size=0x14c) addr:0x0217e244
+_ZN15CurrentParticle8TryStartEiiih kind:function(arm,size=0x90) addr:0x0217e390
+_ZN15CurrentParticleC1Ev kind:function(arm,size=0x1c) addr:0x0217e420
+_ZN12WaterCurrent7ReleaseEv kind:function(arm,size=0x8) addr:0x0217e43c
+_ZN12WaterCurrent18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x0217e444
+_ZN12WaterCurrent10DrawObjectEv kind:function(arm,size=0x34) addr:0x0217e448
+_ZN12WaterCurrent18AdvanceNormalStateEv kind:function(arm,size=0xfc) addr:0x0217e47c
+_ZN12WaterCurrent13TryPushPlayerEv kind:function(arm,size=0x1c8) addr:0x0217e578
+_ZN12WaterCurrent13StartParticleEv kind:function(arm,size=0x108) addr:0x0217e740
+_ZN12WaterCurrent15TryInitOnCreateEv kind:function(arm,size=0x1a0) addr:0x0217e848
+_Z21LoadWaterCurrentFilesv kind:function(arm,size=0x1c) addr:0x0217e9e8
+_Z18CreateWaterCurrentv kind:function(arm,size=0x68) addr:0x0217ea04
 _Z19func_ov087_0217ea6cv kind:function(arm,size=0x68) addr:0x0217ea6c
 _Z19func_ov087_0217ead4v kind:function(arm,size=0x68) addr:0x0217ead4
 _Z19func_ov087_0217eb3cv kind:function(arm,size=0x68) addr:0x0217eb3c
@@ -43,27 +43,27 @@ _ZN12WaterlandUzuC1Ev kind:function(arm,size=0x70) addr:0x0217f318
 _Z19func_ov087_0217f388P8ColliderS0_ kind:function(arm,size=0xf8) addr:0x0217f388
 _Z21LoadWaterlandUzuFilesv kind:function(arm,size=0x40) addr:0x0217f480
 _Z19func_ov087_0217f4c0v kind:function(arm,size=0x2c) addr:0x0217f4c0
-data_ov087_0217f4ec kind:data(any) addr:0x0217f4ec
-data_ov087_0217f4f0 kind:data(any) addr:0x0217f4f0
-data_ov087_0217f500 kind:data(any) addr:0x0217f500
-data_ov087_0217f510 kind:data(any) addr:0x0217f510
-data_ov087_0217f520 kind:data(any) addr:0x0217f520
-data_ov087_0217f530 kind:data(any) addr:0x0217f530
-data_ov087_0217f540 kind:data(any) addr:0x0217f540
-data_ov087_0217f560 kind:data(word[28]) addr:0x0217f560
+gParticleSwayOffsets kind:data(any) addr:0x0217f4ec
+gParticleStartSpeedsVertical kind:data(any) addr:0x0217f4f0
+gPushByDistance kind:data(any) addr:0x0217f500
+gScanOffsetsHorizontal kind:data(any) addr:0x0217f510
+gScanOffsetsVertical kind:data(any) addr:0x0217f520
+gParticleStartSpeedsHorizontal kind:data(any) addr:0x0217f530
+gParticleStartOffsets kind:data(any) addr:0x0217f540
+gWaterCurrentColliderParams kind:data(word[28]) addr:0x0217f560
 data_ov087_0217f5d0 kind:data(any) addr:0x0217f5d0
 data_ov087_0217f5e0 kind:data(any) addr:0x0217f5e0
 data_ov087_0217f600 kind:data(any) addr:0x0217f600 ambiguous
 data_ov087_0217f60c kind:data(any) addr:0x0217f60c
-data_ov087_0217f738 kind:data(any) addr:0x0217f738 ambiguous
-data_ov087_0217f744 kind:data(any) addr:0x0217f744 ambiguous
-data_ov087_0217f750 kind:data(any) addr:0x0217f750 ambiguous
-data_ov087_0217f75c kind:data(any) addr:0x0217f75c ambiguous
+gSecondWaterCurrentRecord kind:data(any) addr:0x0217f738 ambiguous
+gFourthWaterCurrentRecord kind:data(any) addr:0x0217f744 ambiguous
+gThirdWaterCurrentRecord kind:data(any) addr:0x0217f750 ambiguous
+gFirstWaterCurrentRecord kind:data(any) addr:0x0217f75c ambiguous
 @3498 kind:data(any) addr:0x0217f87c local
 @3522 kind:data(any) addr:0x0217f884 local
 @3539 kind:data(any) addr:0x0217f88c local
 @3460 kind:data(any) addr:0x0217f894 local
 data_ov087_0217f89c kind:data(any) addr:0x0217f89c ambiguous
 _ZTV7WMaruta kind:data(word[69]) addr:0x0217f624
-_ZTV18UnkStruct_0217f770 kind:data(word[69]) addr:0x0217f768
+_ZTV12WaterCurrent kind:data(word[69]) addr:0x0217f768
 _ZTV12WaterlandUzu kind:data(word[69]) addr:0x0217f8a8

@@ -122,7 +122,6 @@ void UnkStruct_020f07e4::ResetTimersAndEnterDealState() {
     mHandlerFunc = func_ov129_0211a764_inline();
 }
 
-
 void UnkStruct_020f07e4::AdvanceDealThenCountdown() {
     static PlaneVector countPanelTarget(0xe8000, 0x60000);
     if (mDealProgress < 1) {

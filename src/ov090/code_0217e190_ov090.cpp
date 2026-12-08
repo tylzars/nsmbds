@@ -43,41 +43,41 @@ static inline void func_ov090_0217db60_inline3(s16 x, s16 y) {
 
 inline Vector::Vector() {}
 
-void func_ov090_0217ef74(void) {
-    func_ov090_0217ec44();
+void LoadRideHeightMushroomDrawerFiles(void) {
+    LoadRideHeightMushroomCapFiles();
     LoadIKinokoKukiUNsbtx();
 }
 
-BOOL UnkStruct_0217ee44::func_ov090_0217ef50(u32 a) {
-    if (mUnk_00.func_ov090_0217ec10(a) == 0) {
+BOOL RideHeightMushroomDrawer::TryLocateTextures(u32 tableIndex) {
+    if (mCapDrawer.func_ov090_0217ec10(tableIndex) == 0) {
         return FALSE;
     }
-    return mUnk_18.TryLocateIKinokoKukiUTexture();
+    return mStalkBody.TryLocateIKinokoKukiUTexture();
 }
 
-void UnkStruct_0217ee44::func_ov090_0217ef24(s32 a, s32 b, s32 c) {
-    mUnk_2c = a;
-    mUnk_30 = b;
-    mUnk_00.func_ov090_0217eba0((b >> 1) + 0x10000, c);
-    mUnk_18.func_ov090_0217edb0();
+void RideHeightMushroomDrawer::InitSizes(s32 maxHeight, s32 height, s32 widthIndex) {
+    mMaxHeight = maxHeight;
+    mHeight = height;
+    mCapDrawer.func_ov090_0217eba0((height >> 1) + 0x10000, widthIndex);
+    mStalkBody.func_ov090_0217edb0();
 }
 
-void UnkStruct_0217ee44::func_ov090_0217ee6c(Vector *a) {
+void RideHeightMushroomDrawer::DrawAtPosition(Vector *drawPos) {
     reg_G3_MTX_PUSH = 0;
     {
-        Vector v1 = *a;
-        v1.y = v1.y + (mUnk_30 >> 1);
-        mUnk_00.func_ov090_0217e9fc(&v1);
+        Vector capPos = *drawPos;
+        capPos.y = capPos.y + (mHeight >> 1);
+        mCapDrawer.func_ov090_0217e9fc(&capPos);
     }
     reg_G3_MTX_POP = 1;
-    Vector v2 = *a;
-    v2.z = v2.z - 0x400;
-    mUnk_18.func_ov090_0217ec74(&v2, mUnk_2c, mUnk_30);
+    Vector bodyPos = *drawPos;
+    bodyPos.z = bodyPos.z - 0x400;
+    mStalkBody.func_ov090_0217ec74(&bodyPos, mMaxHeight, mHeight);
 }
 
-void UnkStruct_0217ee44::func_ov090_0217ee44(s32 a) {
-    mUnk_00.func_ov090_0217ebf4((a >> 1) + 0x10000);
-    mUnk_30 = a;
+void RideHeightMushroomDrawer::SetHeight(s32 height) {
+    mCapDrawer.func_ov090_0217ebf4((height >> 1) + 0x10000);
+    mHeight = height;
 }
 
 void LoadIKinokoKukiUNsbtx(void) {
@@ -127,7 +127,7 @@ void UnkStruct_0217ec74::func_ov090_0217ec74(Vector *a, s32 b, s32 c) {
     reg_G3_END_VTXS = 0;
 }
 
-void func_ov090_0217ec44(void) {
+void LoadRideHeightMushroomCapFiles(void) {
     func_02009c64(0x536, 0);
     func_02009c64(0x532, 0);
 }
@@ -189,38 +189,38 @@ void UnkStruct_0217e9fc::func_ov090_0217e9fc(Vector *a) {
     reg_G3_END_VTXS = 0;
 }
 
-void func_ov090_0217e9e4(void) {
+void LoadSeesawMushroomDrawerFiles(void) {
     LoadIKinokoAshibSNsbtx();
-    func_ov090_0217e8ec();
+    LoadIKinokoKukiSLTexture();
 }
 
-BOOL UnkStruct_0217e900::func_ov090_0217e9c0() {
-    if (mUnk_00.TryLocateIKinokoAshibSTexture() == 0) {
+BOOL SeesawMushroomDrawer::TryLocateTextures() {
+    if (mCapDrawer.TryLocateIKinokoAshibSTexture() == 0) {
         return FALSE;
     }
-    return mUnk_18.func_ov090_0217e8d8();
+    return mStalkBand.TryLocateIKinokoKukiSLTexture();
 }
 
-void UnkStruct_0217e900::func_ov090_0217e984(s32 a) {
-    mUnk_00.func_ov090_0217dd50(0x32000, a);
-    mUnk_18.func_ov090_0217de58(0x64000, 16, 0x20000, 0);
+void SeesawMushroomDrawer::InitSizes(s32 widthIndex) {
+    mCapDrawer.func_ov090_0217dd50(0x32000, widthIndex);
+    mStalkBand.InitBand(0x64000, 16, 0x20000, 0);
 }
 
-void UnkStruct_0217e900::func_ov090_0217e900(Vector *a, u16 b) {
+void SeesawMushroomDrawer::DrawAtAngle(Vector *drawPos, u16 angle) {
     reg_G3_MTX_PUSH = 0;
-    mUnk_00.func_ov090_0217db60(a, b);
+    mCapDrawer.func_ov090_0217db60(drawPos, angle);
     reg_G3_MTX_POP = 1;
-    Vector v1 = *a;
-    v1.z = v1.z - 0x400;
-    mUnk_18.func_ov090_0217de10(&v1, b);
+    Vector bandPos = *drawPos;
+    bandPos.z = bandPos.z - 0x400;
+    mStalkBand.DrawAtAngle(&bandPos, angle);
 }
 
-BOOL func_ov090_0217e8ec(void) {
-    return func_ov090_0217df5c(0x53d);
+BOOL LoadIKinokoKukiSLTexture(void) {
+    return LoadTextureByIdWrapper(0x53d);
 }
 
-BOOL UnkStruct_0217de10::func_ov090_0217e8d8() {
-    return func_ov090_0217df50(0x53d);
+BOOL StalkBand::TryLocateIKinokoKukiSLTexture() {
+    return TryLocateTextureByIdWrapper(0x53d);
 }
 
 void LoadIKinokoAshibSNsbtx(void) {
@@ -231,53 +231,53 @@ BOOL UnkStruct_0217db60::TryLocateIKinokoAshibSTexture() {
     return mUnk_00.LocateTexture(FindSlotFileData(0x534)) != 0;
 }
 
-void func_ov090_0217e878(void) {
+void LoadPulsingMushroomDrawerFiles(void) {
     LoadIKinokoAshibYNsbtx();
-    func_ov090_0217e720();
+    LoadIKinokoKukiYLTexture();
 }
 
-BOOL UnkStruct_0217e734::func_ov090_0217e854() {
-    if (mUnk_000.TryLocateIKinokoAshibYTexture() == 0) {
+BOOL PulsingMushroomDrawer::TryLocateTextures() {
+    if (mCapDrawer.TryLocateIKinokoAshibYTexture() == 0) {
         return FALSE;
     }
-    return mUnk_014.func_ov090_0217e70c();
+    return mStalkBand.TryLocateIKinokoKukiYLTexture();
 }
 
-void UnkStruct_0217e734::func_ov090_0217e7ec(Vector *a, s32 b, s32 c) {
-    mUnk_17c.x = a->x;
-    mUnk_17c.y = a->y;
-    s32 v1 = b;
-    mUnk_17c.z = a->z;
-    v1 = v1 - c;
-    mUnk_18c = b;
-    mUnk_190 = v1 + 0x8000;
-    mUnk_000.func_ov090_0217e66c(b, v1);
-    mUnk_014.func_ov090_0217de58(v1 + 0x8000, 8, 0x10000, 0);
+void PulsingMushroomDrawer::InitSizes(Vector *drawPos, s32 height, s32 capThickness) {
+    mDrawPos.x = drawPos->x;
+    mDrawPos.y = drawPos->y;
+    s32 stalkLength = height;
+    mDrawPos.z = drawPos->z;
+    stalkLength = stalkLength - capThickness;
+    mHeight = height;
+    mStalkLength = stalkLength + 0x8000;
+    mCapDrawer.func_ov090_0217e66c(height, stalkLength);
+    mStalkBand.InitBand(stalkLength + 0x8000, 8, 0x10000, 0);
 }
 
-void UnkStruct_0217e734::func_ov090_0217e75c(s32 a) {
+void PulsingMushroomDrawer::DrawWithExtraWidth(s32 extraWidth) {
     reg_G3_MTX_PUSH = 0;
-    mUnk_000.func_ov090_0217e4f0(&mUnk_17c, a);
+    mCapDrawer.func_ov090_0217e4f0(&mDrawPos, extraWidth);
     reg_G3_MTX_POP = 1;
-    Vector v1 = mUnk_17c;
-    v1.y = v1.y + (mUnk_190 >> 1);
-    v1.z = 0x20000;
-    mUnk_014.func_ov090_0217de10(&v1, 0);
+    Vector bandPos = mDrawPos;
+    bandPos.y = bandPos.y + (mStalkLength >> 1);
+    bandPos.z = 0x20000;
+    mStalkBand.DrawAtAngle(&bandPos, 0);
 }
 
-void UnkStruct_0217e734::func_ov090_0217e734(s32 a) {
-    s32 v1 = mUnk_18c - a + 0x8000;
-    mUnk_190 = v1;
-    mUnk_014.mUnk_164 = v1;
-    mUnk_000.func_ov090_0217e6ac(mUnk_18c - a);
+void PulsingMushroomDrawer::SetCapThickness(s32 capThickness) {
+    s32 stalkLength = mHeight - capThickness + 0x8000;
+    mStalkLength = stalkLength;
+    mStalkBand.mLength = stalkLength;
+    mCapDrawer.func_ov090_0217e6ac(mHeight - capThickness);
 }
 
-BOOL func_ov090_0217e720(void) {
-    return func_ov090_0217df5c(0x543);
+BOOL LoadIKinokoKukiYLTexture(void) {
+    return LoadTextureByIdWrapper(0x543);
 }
 
-BOOL UnkStruct_0217de10::func_ov090_0217e70c() {
-    return func_ov090_0217df50(0x543);
+BOOL StalkBand::TryLocateIKinokoKukiYLTexture() {
+    return TryLocateTextureByIdWrapper(0x543);
 }
 
 void LoadIKinokoAshibYNsbtx(void) {
@@ -343,38 +343,38 @@ void UnkStruct_0217e4f0::func_ov090_0217e4f0(Vector *a, s32 b) {
     reg_G3_END_VTXS = 0;
 }
 
-void func_ov090_0217e4d8(void) {
+void LoadSpringMushroomDrawerFiles(void) {
     LoadIKinokoAshibTNsbtx();
-    func_ov090_0217e3e4();
+    LoadIKinokoKukiTLTexture();
 }
 
-BOOL UnkStruct_0217e3f8::func_ov090_0217e4b4() {
-    if (mUnk_00.TryLocateIKinokoAshibTTexture() == 0) {
+BOOL SpringMushroomDrawer::TryLocateTextures() {
+    if (mCapDrawer.TryLocateIKinokoAshibTTexture() == 0) {
         return FALSE;
     }
-    return mUnk_14.func_ov090_0217e3d0();
+    return mStalkBand.TryLocateIKinokoKukiTLTexture();
 }
 
-void UnkStruct_0217e3f8::func_ov090_0217e478(s32 a) {
-    mUnk_00.func_ov090_0217e33c(a >> 1);
-    mUnk_14.func_ov090_0217de58(a, 8, 0x10000, 0);
+void SpringMushroomDrawer::InitSizes(s32 height) {
+    mCapDrawer.func_ov090_0217e33c(height >> 1);
+    mStalkBand.InitBand(height, 8, 0x10000, 0);
 }
 
-void UnkStruct_0217e3f8::func_ov090_0217e3f8(Vector *a, s32 b) {
+void SpringMushroomDrawer::DrawWithDisplacement(Vector *drawPos, s32 displacement) {
     reg_G3_MTX_PUSH = 0;
-    mUnk_00.func_ov090_0217e190(a, b);
+    mCapDrawer.func_ov090_0217e190(drawPos, displacement);
     reg_G3_MTX_POP = 1;
-    Vector v1 = *a;
-    v1.z = v1.z - 0x400;
-    mUnk_14.func_ov090_0217de10(&v1, 0);
+    Vector bandPos = *drawPos;
+    bandPos.z = bandPos.z - 0x400;
+    mStalkBand.DrawAtAngle(&bandPos, 0);
 }
 
-BOOL func_ov090_0217e3e4(void) {
-    return func_ov090_0217df5c(0x53f);
+BOOL LoadIKinokoKukiTLTexture(void) {
+    return LoadTextureByIdWrapper(0x53f);
 }
 
-BOOL UnkStruct_0217de10::func_ov090_0217e3d0() {
-    return func_ov090_0217df50(0x53f);
+BOOL StalkBand::TryLocateIKinokoKukiTLTexture() {
+    return TryLocateTextureByIdWrapper(0x53f);
 }
 
 void LoadIKinokoAshibTNsbtx(void) {

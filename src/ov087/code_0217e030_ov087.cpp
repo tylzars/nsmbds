@@ -28,75 +28,75 @@ static inline BOOL func_ov087_0217e578_inline(s8 a, s32 b) {
 }
 
 Process *func_ov087_0217eb3c(void) {
-    return new UnkStruct_0217f770;
+    return new WaterCurrent;
 }
 
 Process *func_ov087_0217ead4(void) {
-    return new UnkStruct_0217f770;
+    return new WaterCurrent;
 }
 
 Process *func_ov087_0217ea6c(void) {
-    return new UnkStruct_0217f770;
+    return new WaterCurrent;
 }
 
-Process *func_ov087_0217ea04(void) {
-    return new UnkStruct_0217f770;
+Process *CreateWaterCurrent(void) {
+    return new WaterCurrent;
 }
 
-BOOL func_ov087_0217e9e8(void) {
+BOOL LoadWaterCurrentFiles(void) {
     LoadFileTableToObjVramOnce(0x12);
     return TRUE;
 }
 
-s32 UnkStruct_0217f770::TryInitOnCreate() {
+s32 WaterCurrent::TryInitOnCreate() {
     if (mKindNumber == 0x32) {
-        mUnk_486 = 0;
+        mDirectionIndex = 0;
     } else if (mKindNumber == 0x33) {
-        mUnk_486 = 1;
+        mDirectionIndex = 1;
     } else if (mKindNumber == 0x34) {
-        mUnk_486 = 2;
+        mDirectionIndex = 2;
     } else {
-        mUnk_486 = 3;
+        mDirectionIndex = 3;
     }
-    mUnk_488 = 0;
+    mHasWatchedTile = 0;
     s32 v4 = mPos.x;
     s32 v5 = mPos.y;
-    mUnk_478.mX = v4;
-    mUnk_478.mY = v5;
-    mUnk_478.mX = mUnk_478.mX - (data_ov087_0217f510[mUnk_486] >> 1);
-    mUnk_478.mY = mUnk_478.mY - (data_ov087_0217f520[mUnk_486] >> 1);
+    mWatchedTilePos.mX = v4;
+    mWatchedTilePos.mY = v5;
+    mWatchedTilePos.mX = mWatchedTilePos.mX - (gScanOffsetsHorizontal[mDirectionIndex] >> 1);
+    mWatchedTilePos.mY = mWatchedTilePos.mY - (gScanOffsetsVertical[mDirectionIndex] >> 1);
     s32 v1 = 0;
     do {
-        u32 v2 = GetTileValueAtFixedPos(mUnk_478.mX, mUnk_478.mY);
+        u32 v2 = GetTileValueAtFixedPos(mWatchedTilePos.mX, mWatchedTilePos.mY);
         if ((v2 & 0x1000000) != 0 && (v2 & 0x10000) != 0 && (v2 & 0x20) == 0) {
-            mUnk_488 = 1;
+            mHasWatchedTile = 1;
             break;
         }
         v1++;
-        mUnk_478.mX = mUnk_478.mX + data_ov087_0217f510[mUnk_486];
-        mUnk_478.mY = mUnk_478.mY + data_ov087_0217f520[mUnk_486];
+        mWatchedTilePos.mX = mWatchedTilePos.mX + gScanOffsetsHorizontal[mDirectionIndex];
+        mWatchedTilePos.mY = mWatchedTilePos.mY + gScanOffsetsVertical[mDirectionIndex];
     } while (v1 < 8);
-    const ColliderParams *v3 = &data_ov087_0217f560[mUnk_486];
-    mUnk_45c.mOffsetX = v3->mOffsetX;
-    mUnk_45c.mOffsetY = v3->mOffsetY;
-    mUnk_45c.mHalfWidth = v3->mHalfWidth;
-    mUnk_45c.mHalfHeight = v3->mHalfHeight;
-    mUnk_45c.mCategory = v3->mCategory;
-    mUnk_45c.mSecondCategory = v3->mSecondCategory;
-    mUnk_45c.mCategoryMask = v3->mCategoryMask;
-    mUnk_45c.mSecondCategoryMask = v3->mSecondCategoryMask;
-    mUnk_45c.mFlags = v3->mFlags;
-    mUnk_45c.mContactCallback = v3->mContactCallback;
-    mCollider.SetupCollider(this, &mUnk_45c, 0);
+    const ColliderParams *v3 = &gWaterCurrentColliderParams[mDirectionIndex];
+    mColliderParams.mOffsetX = v3->mOffsetX;
+    mColliderParams.mOffsetY = v3->mOffsetY;
+    mColliderParams.mHalfWidth = v3->mHalfWidth;
+    mColliderParams.mHalfHeight = v3->mHalfHeight;
+    mColliderParams.mCategory = v3->mCategory;
+    mColliderParams.mSecondCategory = v3->mSecondCategory;
+    mColliderParams.mCategoryMask = v3->mCategoryMask;
+    mColliderParams.mSecondCategoryMask = v3->mSecondCategoryMask;
+    mColliderParams.mFlags = v3->mFlags;
+    mColliderParams.mContactCallback = v3->mContactCallback;
+    mCollider.SetupCollider(this, &mColliderParams, 0);
     mCollider.AddToColliderList();
     return TRUE;
 }
 
-void UnkStruct_0217f770::func_ov087_0217e740() {
+void WaterCurrent::StartParticle() {
     Vector v1(mPos);
-    v1.x = v1.x + data_ov087_0217f540[mUnk_486][0];
-    v1.y = v1.y + data_ov087_0217f540[mUnk_486][1];
-    if ((mUnk_486 & 2) != 0) {
+    v1.x = v1.x + gParticleStartOffsets[mDirectionIndex][0];
+    v1.y = v1.y + gParticleStartOffsets[mDirectionIndex][1];
+    if ((mDirectionIndex & 2) != 0) {
         u32 v2 = ((AdvanceRandomAndSetCaller() & 0x7fff) * 24) >> 15;
         v1.y = v1.y + (v2 << 12);
     } else {
@@ -104,33 +104,33 @@ void UnkStruct_0217f770::func_ov087_0217e740() {
         v1.x = v1.x + (v2 << 12);
     }
     for (s32 i = 0; i < 3; i++) {
-        if (mUnk_3f4[i].func_ov087_0217e390(v1.x, v1.y, mUnk_486, 0x28) != 0) {
+        if (mParticles[i].TryStart(v1.x, v1.y, mDirectionIndex, 0x28) != 0) {
             break;
         }
     }
 }
 
-BOOL UnkStruct_0217f770::func_ov087_0217e578() {
+BOOL WaterCurrent::TryPushPlayer() {
     if ((u16) (mCollider.mUnk_a0 & 1) == 0) {
         return FALSE;
     }
     SlotPlayer *v1 = func_ov000_020a3d68(&mCollider);
     Vector v2 = mPos;
-    if ((mUnk_486 & 2) != 0) {
+    if ((mDirectionIndex & 2) != 0) {
         s32 v3 = v1->mMoveSpeed;
         s32 v4 = v3 < 0 ? -v3 : v3;
         if (v4 < 0x2000) {
-            if ((mUnk_486 & 1) == 0) {
+            if ((mDirectionIndex & 1) == 0) {
                 v2.x = v2.x + 0x20000;
             }
             v4 = v1->mPos.x + v1->mCenterOffset.x - v2.x;
             if (v4 < 0) {
                 v4 = -v4;
             }
-            if ((mUnk_486 & 1) != 0) {
-                v3 = v3 + data_ov087_0217f500[v4 >> 16];
+            if ((mDirectionIndex & 1) != 0) {
+                v3 = v3 + gPushByDistance[v4 >> 16];
             } else {
-                v3 = v3 - data_ov087_0217f500[v4 >> 16];
+                v3 = v3 - gPushByDistance[v4 >> 16];
             }
             v1->mMoveSpeed = v3;
         }
@@ -140,22 +140,22 @@ BOOL UnkStruct_0217f770::func_ov087_0217e578() {
         u32 v7;
         s32 v4 = v3 < 0 ? -v3 : v3;
         if (v4 <= 0x2000) {
-            if ((mUnk_486 & 1) != 0) {
+            if ((mDirectionIndex & 1) != 0) {
                 v2.y = v2.y - 0x20000;
             }
             v4 = v1->mPos.y + v1->mCenterOffset.y - v2.y;
             if (v4 < 0) {
                 v4 = -v4;
             }
-            if (mUnk_486 != 0) {
+            if (mDirectionIndex != 0) {
                 if (v3 > -0x3b00) {
-                    v6 = data_ov087_0217f500[v4 >> 16];
+                    v6 = gPushByDistance[v4 >> 16];
                 }
             } else {
                 v7 = v1->mContactFlags;
                 if ((v7 & 2) == 0) {
                     if (v3 < 0x3c00) {
-                        v6 = -data_ov087_0217f500[v4 >> 16];
+                        v6 = -gPushByDistance[v4 >> 16];
                     }
                 }
                 if ((v7 & 1) != 0) {
@@ -171,12 +171,12 @@ BOOL UnkStruct_0217f770::func_ov087_0217e578() {
     return TRUE;
 }
 
-BOOL UnkStruct_0217f770::AdvanceNormalState() {
+BOOL WaterCurrent::AdvanceNormalState() {
     for (s32 i = 0; i < 3; i++) {
-        mUnk_3f4[i].func_ov087_0217e244();
+        mParticles[i].Advance();
     }
-    if (mUnk_488 != 0) {
-        if (GetTileValueAtFixedPos(mUnk_478.mX, mUnk_478.mY) == 0) {
+    if (mHasWatchedTile != 0) {
+        if (GetTileValueAtFixedPos(mWatchedTilePos.mX, mWatchedTilePos.mY) == 0) {
             mDefeated = 1;
             RequestEndIfOutOfBounds(0);
             return TRUE;
@@ -187,137 +187,137 @@ BOOL UnkStruct_0217f770::AdvanceNormalState() {
         return TRUE;
     }
     StartSoundIdUnlessRunning(0x9b, &mPos);
-    mUnk_484 = mUnk_484 + 1;
-    if ((mUnk_484 & 0xf) == 0) {
-        func_ov087_0217e740();
+    mParticleFrames = mParticleFrames + 1;
+    if ((mParticleFrames & 0xf) == 0) {
+        StartParticle();
     }
-    func_ov087_0217e578();
+    TryPushPlayer();
     RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 
-s32 UnkStruct_0217f770::DrawObject() {
+s32 WaterCurrent::DrawObject() {
     for (s32 i = 0; i < 3; i++) {
-        mUnk_3f4[i].func_ov087_0217e14c();
+        mParticles[i].Draw();
     }
     return TRUE;
 }
 
-void UnkStruct_0217f770::NotifyEndRequested() {}
+void WaterCurrent::NotifyEndRequested() {}
 
-s32 UnkStruct_0217f770::Release() {
+s32 WaterCurrent::Release() {
     return TRUE;
 }
 
-UnkStruct_0217e420::UnkStruct_0217e420() {
-    mUnk_1c = 0;
+CurrentParticle::CurrentParticle() {
+    mIsActive = 0;
 }
 
-BOOL UnkStruct_0217e420::func_ov087_0217e390(s32 a, s32 b, s32 c, u8 d) {
-    if (mUnk_1c != 0) {
+BOOL CurrentParticle::TryStart(s32 a, s32 b, s32 c, u8 d) {
+    if (mIsActive != 0) {
         return FALSE;
     }
-    mUnk_00.mX = a;
-    mUnk_00.mY = b;
-    mUnk_18 = c;
-    mUnk_19 = d;
-    mUnk_1a = ((AdvanceRandomAndSetCaller() & 0x7fff) * 49) >> 15;
-    mUnk_1b = 0;
-    mUnk_0c.mX = data_ov087_0217f530[c];
-    mUnk_0c.mY = data_ov087_0217f4f0[c];
-    mUnk_1c = 1;
+    mPos.mX = a;
+    mPos.mY = b;
+    mDirectionIndex = c;
+    mTimer = d;
+    mDriftFrames = ((AdvanceRandomAndSetCaller() & 0x7fff) * 49) >> 15;
+    mIsDrifting = 0;
+    mVelocity.mX = gParticleStartSpeedsHorizontal[c];
+    mVelocity.mY = gParticleStartSpeedsVertical[c];
+    mIsActive = 1;
     return TRUE;
 }
 
-void UnkStruct_0217e420::func_ov087_0217e244() {
-    if (mUnk_1c == 0) {
+void CurrentParticle::Advance() {
+    if (mIsActive == 0) {
         return;
     }
-    if (mUnk_19 != 0) {
-        mUnk_19 = mUnk_19 - 1;
-        if (mUnk_19 == 0) {
-            mUnk_1c = 0;
+    if (mTimer != 0) {
+        mTimer = mTimer - 1;
+        if (mTimer == 0) {
+            mIsActive = 0;
             return;
         }
     }
-    if (mUnk_1b != 0) {
-        mUnk_1a = mUnk_1a + 1;
-        if ((mUnk_1a & 0x30) == 0) {
+    if (mIsDrifting != 0) {
+        mDriftFrames = mDriftFrames + 1;
+        if ((mDriftFrames & 0x30) == 0) {
             return;
         }
-        if (mUnk_18 == 2) {
-            mUnk_00.mX = mUnk_00.mX - 0x1000;
-        } else if (mUnk_18 == 3) {
-            mUnk_00.mX = mUnk_00.mX + 0x1000;
+        if (mDirectionIndex == 2) {
+            mPos.mX = mPos.mX - 0x1000;
+        } else if (mDirectionIndex == 3) {
+            mPos.mX = mPos.mX + 0x1000;
         } else {
-            mUnk_00.mY = mUnk_00.mY + 0x1000;
+            mPos.mY = mPos.mY + 0x1000;
         }
         return;
     }
-    mUnk_00.mX = mUnk_00.mX + mUnk_0c.mX;
-    mUnk_00.mY = mUnk_00.mY + mUnk_0c.mY;
-    if (mUnk_18 == 0) {
-        if (mUnk_0c.mY >= 0) {
-            mUnk_0c.mY = mUnk_0c.mY - 0x700;
+    mPos.mX = mPos.mX + mVelocity.mX;
+    mPos.mY = mPos.mY + mVelocity.mY;
+    if (mDirectionIndex == 0) {
+        if (mVelocity.mY >= 0) {
+            mVelocity.mY = mVelocity.mY - 0x700;
         } else {
-            mUnk_1b = mUnk_1b + 1;
+            mIsDrifting = mIsDrifting + 1;
         }
-    } else if (mUnk_18 == 1) {
-        if (mUnk_0c.mY <= 0) {
-            mUnk_0c.mY = mUnk_0c.mY + 0x700;
+    } else if (mDirectionIndex == 1) {
+        if (mVelocity.mY <= 0) {
+            mVelocity.mY = mVelocity.mY + 0x700;
         } else {
-            mUnk_1b = mUnk_1b + 1;
+            mIsDrifting = mIsDrifting + 1;
         }
-    } else if (mUnk_18 == 2) {
-        if (mUnk_0c.mX >= 0) {
-            mUnk_0c.mX = mUnk_0c.mX - 0x700;
+    } else if (mDirectionIndex == 2) {
+        if (mVelocity.mX >= 0) {
+            mVelocity.mX = mVelocity.mX - 0x700;
         } else {
-            mUnk_1b = mUnk_1b + 1;
+            mIsDrifting = mIsDrifting + 1;
         }
     } else {
-        if (mUnk_0c.mX <= 0) {
-            mUnk_0c.mX = mUnk_0c.mX + 0x700;
+        if (mVelocity.mX <= 0) {
+            mVelocity.mX = mVelocity.mX + 0x700;
         } else {
-            mUnk_1b = mUnk_1b + 1;
+            mIsDrifting = mIsDrifting + 1;
         }
     }
 }
 
-void UnkStruct_0217e420::func_ov087_0217e14c() {
+void CurrentParticle::Draw() {
     PlaneVector v1;
-    if (mUnk_1c == 0) {
+    if (mIsActive == 0) {
         return;
     }
-    v1.mX = mUnk_00.mX;
-    v1.mY = mUnk_00.mY;
-    if ((mUnk_18 & 2) != 0) {
-        v1.mY = v1.mY + (data_ov087_0217f4ec[((u32) data_02088bd8 & 0xc) >> 2] << 12);
+    v1.mX = mPos.mX;
+    v1.mY = mPos.mY;
+    if ((mDirectionIndex & 2) != 0) {
+        v1.mY = v1.mY + (gParticleSwayOffsets[((u32) data_02088bd8 & 0xc) >> 2] << 12);
     } else {
-        v1.mX = v1.mX + (data_ov087_0217f4ec[((u32) data_02088bd8 & 0xc) >> 2] << 12);
+        v1.mX = v1.mX + (gParticleSwayOffsets[((u32) data_02088bd8 & 0xc) >> 2] << 12);
     }
     PlaneVector v2(0x1000, 0x1000);
     AddMainOamEntriesScrolled(data_ov054_0216f714, v1.mX, v1.mY, 0x20, 0, 3, &v2, 0, 0, 0);
 }
 
-UnkStruct_0217e420::~UnkStruct_0217e420() {}
-const s8 data_ov087_0217f4ec[4] = {0, 1, 0, -1};
-const s32 data_ov087_0217f4f0[4] = {0x8000, -0x8000, 0, 0};
-const s32 data_ov087_0217f530[4] = {0, 0, 0x8000, -0x8000};
-const s16 data_ov087_0217f500[8] = {-0x180, -0x180, -0x100, -0x100, -0x80, -0x80, -0x80, -0x80};
-const s32 data_ov087_0217f510[4] = {0, 0, 0x10000, -0x10000};
-const s32 data_ov087_0217f520[4] = {0x10000, -0x10000, 0, 0};
-const s32 data_ov087_0217f540[4][2] = {{-0xc000, 0x4000}, {-0xc000, -0x4000}, {0x4000, -0xc000}, {-0x4000, -0xc000}};
-const ColliderParams data_ov087_0217f560[4] = {
+CurrentParticle::~CurrentParticle() {}
+const s8 gParticleSwayOffsets[4] = {0, 1, 0, -1};
+const s32 gParticleStartSpeedsVertical[4] = {0x8000, -0x8000, 0, 0};
+const s32 gParticleStartSpeedsHorizontal[4] = {0, 0, 0x8000, -0x8000};
+const s16 gPushByDistance[8] = {-0x180, -0x180, -0x100, -0x100, -0x80, -0x80, -0x80, -0x80};
+const s32 gScanOffsetsHorizontal[4] = {0, 0, 0x10000, -0x10000};
+const s32 gScanOffsetsVertical[4] = {0x10000, -0x10000, 0, 0};
+const s32 gParticleStartOffsets[4][2] = {{-0xc000, 0x4000}, {-0xc000, -0x4000}, {0x4000, -0xc000}, {-0x4000, -0xc000}};
+const ColliderParams gWaterCurrentColliderParams[4] = {
     {0x0, 0x30000, 0xe000, 0x30000, 4, 0, 0x3, 0xfffe, 0x0, 0},
     {0x0, -0x30000, 0xe000, 0x30000, 4, 0, 0x3, 0xfffe, 0x0, 0},
     {0x30000, 0x0, 0x30000, 0xe000, 4, 0, 0x3, 0xfffe, 0x0, 0},
     {-0x30000, 0x0, 0x30000, 0xe000, 4, 0, 0x3, 0xfffe, 0x0, 0},
 };
 
-ProcessKindRecord data_ov087_0217f744 = {{func_ov087_0217ea04, 0x35, 0x43}, func_ov087_0217e9e8};
+ProcessKindRecord gFourthWaterCurrentRecord = {{CreateWaterCurrent, 0x35, 0x43}, LoadWaterCurrentFiles};
 
-ProcessKindRecord data_ov087_0217f75c = {{func_ov087_0217eb3c, 0x32, 0x40}, func_ov087_0217e9e8};
+ProcessKindRecord gFirstWaterCurrentRecord = {{func_ov087_0217eb3c, 0x32, 0x40}, LoadWaterCurrentFiles};
 
-ProcessKindRecord data_ov087_0217f738 = {{func_ov087_0217ead4, 0x33, 0x41}, func_ov087_0217e9e8};
+ProcessKindRecord gSecondWaterCurrentRecord = {{func_ov087_0217ead4, 0x33, 0x41}, LoadWaterCurrentFiles};
 
-ProcessKindRecord data_ov087_0217f750 = {{func_ov087_0217ea6c, 0x34, 0x42}, func_ov087_0217e9e8};
+ProcessKindRecord gThirdWaterCurrentRecord = {{func_ov087_0217ea6c, 0x34, 0x42}, LoadWaterCurrentFiles};

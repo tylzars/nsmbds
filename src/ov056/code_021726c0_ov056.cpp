@@ -589,4 +589,3 @@ ProcessKindRecord gBoomerangBrosRecord = {{CreateBoomerangBros, 0x59, 0x70}, All
 const s16 gProjectileAngleYByFacing[2] = {0, -0x8000};
 const u16 gRiseTimerByIndex[2] = {0x28, 0x20};
 const TileBoundsRecord gAllKindsSideBounds = {0, 0x8000, 0x8000};
-

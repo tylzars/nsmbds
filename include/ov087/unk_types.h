@@ -11,21 +11,21 @@
 class WaterlandUzu;
 typedef BOOL (WaterlandUzu::*Unk0217f8b0Fn)(s32);
 
-class UnkStruct_0217e420 {
+class CurrentParticle {
 public:
-    UnkStruct_0217e420();
-    ~UnkStruct_0217e420();
-    void func_ov087_0217e14c();
-    void func_ov087_0217e244();
-    BOOL func_ov087_0217e390(s32 a, s32 b, s32 c, u8 d);
+    CurrentParticle();
+    ~CurrentParticle();
+    void Draw();
+    void Advance();
+    BOOL TryStart(s32 a, s32 b, s32 c, u8 d);
 
-    /* 00 */ PlaneVector mUnk_00;
-    /* 0c */ PlaneVector mUnk_0c;
-    /* 18 */ u8 mUnk_18;
-    /* 19 */ u8 mUnk_19;
-    /* 1a */ u8 mUnk_1a;
-    /* 1b */ u8 mUnk_1b;
-    /* 1c */ u8 mUnk_1c;
+    /* 00 */ PlaneVector mPos;
+    /* 0c */ PlaneVector mVelocity;
+    /* 18 */ u8 mDirectionIndex;
+    /* 19 */ u8 mTimer;
+    /* 1a */ u8 mDriftFrames;
+    /* 1b */ u8 mIsDrifting;
+    /* 1c */ u8 mIsActive;
     /* 1d */ u8 pad_1d[3];
 };
 
@@ -49,26 +49,26 @@ public:
     /* 4f9 */ u8 pad_4f9[3];
 };
 
-class UnkStruct_0217f770 : public ReactiveObject {
+class WaterCurrent : public ReactiveObject {
 public:
-    UnkStruct_0217f770() {}
-    virtual ~UnkStruct_0217f770() {}
+    WaterCurrent() {}
+    virtual ~WaterCurrent() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
     virtual BOOL AdvanceNormalState();
-    BOOL func_ov087_0217e578();
-    void func_ov087_0217e740();
+    BOOL TryPushPlayer();
+    void StartParticle();
 
-    /* 3f4 */ UnkStruct_0217e420 mUnk_3f4[3];
+    /* 3f4 */ CurrentParticle mParticles[3];
     /* 454 */ u8 pad_454[8];
-    /* 45c */ ColliderParams mUnk_45c;
-    /* 478 */ PlaneVector mUnk_478;
-    /* 484 */ u16 mUnk_484;
-    /* 486 */ u8 mUnk_486;
+    /* 45c */ ColliderParams mColliderParams;
+    /* 478 */ PlaneVector mWatchedTilePos;
+    /* 484 */ u16 mParticleFrames;
+    /* 486 */ u8 mDirectionIndex;
     /* 487 */ u8 pad_487;
-    /* 488 */ u8 mUnk_488;
+    /* 488 */ u8 mHasWatchedTile;
     /* 489 */ u8 pad_489[3];
 };
 
@@ -100,14 +100,14 @@ public:
     /* 4e6 */ u8 pad_4e6[2];
 };
 
-extern const s8 data_ov087_0217f4ec[4];
-extern const s32 data_ov087_0217f4f0[4];
-extern const s16 data_ov087_0217f500[8];
-extern const s32 data_ov087_0217f510[4];
-extern const s32 data_ov087_0217f520[4];
-extern const s32 data_ov087_0217f530[4];
-extern const s32 data_ov087_0217f540[4][2];
-extern const ColliderParams data_ov087_0217f560[4];
+extern const s8 gParticleSwayOffsets[4];
+extern const s32 gParticleStartSpeedsVertical[4];
+extern const s16 gPushByDistance[8];
+extern const s32 gScanOffsetsHorizontal[4];
+extern const s32 gScanOffsetsVertical[4];
+extern const s32 gParticleStartSpeedsHorizontal[4];
+extern const s32 gParticleStartOffsets[4][2];
+extern const ColliderParams gWaterCurrentColliderParams[4];
 extern const BoundsRect data_ov087_0217f5d0;
 extern const ColliderParams data_ov087_0217f5e0;
 extern Unk0201bc50A data_ov087_0217f60c;

@@ -223,7 +223,7 @@ void MushroomCap::FlushBufferAndDrawAtOffsetPosition(Vector *a, u16 b) {
 
 BOOL LoadTiltingMushroomFiles(void) {
     func_02009c64(0x53c, 0);
-    func_ov090_0217ddf4(2);
+    LoadCapTextureFileByTableIndex(2);
     return TRUE;
 }
 

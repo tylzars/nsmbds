@@ -25,22 +25,22 @@ BOOL UnkStruct_02018b68::TryLocateBLiftTexture() {
     return LocateTexture(FindSlotFileData(0x4ac)) != 0;
 }
 
-void UnkStruct_0217f418::func_ov088_0217f590() {
-    u8 *v1 = mUnk_50;
+void LiftDrawer::InitSegments() {
+    u8 *v1 = mSegmentTextureIndices;
     u8 *v2 = v1 + 7;
     do {
         *v1 = 0;
         v1++;
     } while (v1 < v2);
-    mUnk_00.WriteTextureParamsForRange(mUnk_08, 0, 0, 9);
+    mTextureHolder.WriteTextureParamsForRange(mTextureParams, 0, 0, 9);
 }
 
-void UnkStruct_0217f418::func_ov088_0217f418(Vector *a, u16 b) {
+void LiftDrawer::DrawSegments(Vector *a, u16 b) {
     SetTranslateScaleRotZAndAttr(*a, &gDrawScale, b);
-    u8 *v2 = mUnk_50;
+    u8 *v2 = mSegmentTextureIndices;
     u8 *v3 = v2 + 7;
     s16 v1 = -0xe00;
-    SetTexImageParamAndPlttBase(&mUnk_08[*v2]);
+    SetTexImageParamAndPlttBase(&mTextureParams[*v2]);
     reg_G3_BEGIN_VTXS = 1;
     func_ov088_0217f418_inline1(0, 0);
     func_ov088_0217f418_inline2(v1, 0x200, 0);
@@ -54,7 +54,7 @@ void UnkStruct_0217f418::func_ov088_0217f418(Vector *a, u16 b) {
     reg_G3_END_VTXS = 0;
     v2++;
     do {
-        SetTexImageParamAndPlttBase(&mUnk_08[*v2]);
+        SetTexImageParamAndPlttBase(&mTextureParams[*v2]);
         reg_G3_BEGIN_VTXS = 1;
         func_ov088_0217f418_inline1(0, 0);
         func_ov088_0217f418_inline3(v1, 0x200);

@@ -17,5 +17,5 @@ extern Unk020cc85cFn gRecordStateHandlers[];
 extern Unk020dbbb0Fn gStateHandlers[];
 extern s32 data_ov009_020da620;
 
-void func_ov009_020d4bd8(UnkStruct_020d5238 *a);
+void ResetTitleFlasher(TitleFlasher *flasher);
 void func_ov009_020d8cf4(SHana *a, UnkStruct_020a0edc *b, s32 c);

@@ -550,4 +550,3 @@ Unk02189604Fn gStripDefaultFuncEntry;
 ProcessKindRecord gStripRecord = {{func_ov098_021879e0, 0x102, 0xab}, func_ov098_0218778c};
 Unk02189604Fn gStripStruckFuncEntry;
 static Init sInit;
-

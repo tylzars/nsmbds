@@ -127,55 +127,55 @@ public:
     /* 68f */ u8 pad_68f;
 };
 
-class UnkStruct_021822f4;
-typedef BOOL (UnkStruct_021822f4::*Unk021822f4FnA)(s32);
+class ShiftingLift;
+typedef BOOL (ShiftingLift::*Unk021822f4FnA)(s32);
 
-extern const s16 data_ov088_02181cb8[4];
-extern const s32 data_ov088_02181cc0[2];
-extern const s32 data_ov088_02181cc8[2];
+extern const s16 gShiftFactorByRiderCount[4];
+extern const s32 gMiddleSegmentTextureIndices[2];
+extern const s32 gLiftVerticalSpeeds[2];
 
-class UnkStruct_0217f418 {
+class LiftDrawer {
 public:
-    void func_ov088_0217f418(Vector *a, u16 b);
-    void func_ov088_0217f590();
+    void DrawSegments(Vector *a, u16 b);
+    void InitSegments();
 
-    /* 00 */ UnkStruct_02018b68 mUnk_00;
-    /* 08 */ TextureParams mUnk_08[9];
-    /* 50 */ u8 mUnk_50[7];
+    /* 00 */ UnkStruct_02018b68 mTextureHolder;
+    /* 08 */ TextureParams mTextureParams[9];
+    /* 50 */ u8 mSegmentTextureIndices[7];
     /* 57 */ u8 pad_57;
 };
 
-class UnkStruct_021822f4 : public ReactiveObject {
+class ShiftingLift : public ReactiveObject {
 public:
-    virtual ~UnkStruct_021822f4() {}
+    virtual ~ShiftingLift() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    BOOL func_ov088_0217fc88(s32 a);
-    BOOL func_ov088_0217fd2c(s32 a);
-    BOOL func_ov088_02180038(s32 a);
-    void func_ov088_0218010c(s16 a);
-    s32 func_ov088_02180168(s32 *a, s32 *b, s32 *c);
+    BOOL AdvanceStopped(s32 a);
+    BOOL AdvanceMoving(s32 a);
+    BOOL AdvanceUntilEnoughRiders(s32 a);
+    void AdvanceRotationToward(s16 a);
+    s32 ScanRidersAndDefeatGroupTwo(s32 *a, s32 *b, s32 *c);
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk021822f4FnA a, s32 b);
 
-    /* 3f4 */ UnkStruct_0217f418 mUnk_3f4;
-    /* 44c */ UnkStruct_020030e8 mUnk_44c;
+    /* 3f4 */ LiftDrawer mDrawer;
+    /* 44c */ UnkStruct_020030e8 mLine;
     /* 4bc */ Unk021822f4FnA mCurrentFunc;
-    /* 4c4 */ s32 mUnk_4c4;
-    /* 4c8 */ s16 mUnk_4c8;
-    /* 4ca */ s16 mUnk_4ca;
-    /* 4cc */ u8 mUnk_4cc;
-    /* 4cd */ u8 mUnk_4cd;
-    /* 4ce */ u8 mUnk_4ce;
-    /* 4cf */ u8 mUnk_4cf;
-    /* 4d0 */ u8 mUnk_4d0;
+    /* 4c4 */ s32 mKeepsLineOnRelease;
+    /* 4c8 */ s16 mLifetimeFrameCount;
+    /* 4ca */ s16 mLifetimeRemaining;
+    /* 4cc */ u8 mMoveKind;
+    /* 4cd */ u8 mRidersToStart;
+    /* 4ce */ u8 mLifetimeKind;
+    /* 4cf */ u8 mRidersToKeep;
+    /* 4d0 */ u8 mDiveTimer;
     /* 4d1 */ u8 mUnk_4d1;
-    /* 4d2 */ u8 mUnk_4d2;
+    /* 4d2 */ u8 mMovingDownTimer;
     /* 4d3 */ s8 mCurrentFuncStep;
-    /* 4d4 */ u8 mUnk_4d4 : 1;
+    /* 4d4 */ u8 mIsMovingDown : 1;
     /* 4d5 */ u8 pad_4d5[3];
 };
 

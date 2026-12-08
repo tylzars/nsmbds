@@ -1295,7 +1295,6 @@ void UnkStruct_020d0f3c::DrawSegmentsInRow() {
     }
 }
 
-
 s16 gMoveKind;
 u16 data_ov128_02105d20;
 s16 gSharedAppearanceCount;

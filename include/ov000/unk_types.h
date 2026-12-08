@@ -67,7 +67,7 @@ public:
     static void RecordContactByIndex(Collider *a, Collider *b);
     void func_ov020_021312c8(Collider *b);
     void func_ov025_0213f5fc(Collider *b);
-    void func_ov090_02181d38(Collider *b);
+    void ResolveRideHeightPlayerContact(Collider *b);
     BOOL TrySetPairOverlapAtX(Collider *b, s32 c, s32 d);
 
     /* 04 */ UnkStruct_020a0edc *mOwner;

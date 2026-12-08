@@ -140,7 +140,7 @@ class TitleCharacter;
 class UnkStruct_020d52d0;
 class Peach;
 class ShellGreenB;
-class UnkStruct_020d5238;
+class TitleFlasher;
 class Kinoji;
 class SLogo;
 class SHana;
@@ -191,7 +191,7 @@ typedef struct TitleSequence {
     /* 018 */ UnkStruct_020d52d0 *mKoopajr;
     /* 01c */ Peach *mPeach;
     /* 020 */ ShellGreenB *mShellGreenB;
-    /* 024 */ UnkStruct_020d5238 *mUnk_024;
+    /* 024 */ TitleFlasher *mUnk_024;
     /* 028 */ Kinoji *mKinoji;
     /* 02c */ SLogo *mSLogo;
     /* 030 */ SHana *mFirstHana;
@@ -247,44 +247,44 @@ public:
     /* 3d7 */ u8 pad_3d7;
 };
 
-class UnkStruct_020d5238;
-typedef void (UnkStruct_020d5238::*Unk020d5238Fn)();
+class TitleFlasher;
+typedef void (TitleFlasher::*Unk020d5238Fn)();
 
-class UnkStruct_020d5238 : public UnkStruct_020a0edc {
+class TitleFlasher : public UnkStruct_020a0edc {
 public:
-    UnkStruct_020d5238();
-    virtual ~UnkStruct_020d5238();
+    TitleFlasher();
+    virtual ~TitleFlasher();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    void func_ov009_020d49e4();
-    void func_ov009_020d4a54(s32 a);
-    void func_ov009_020d4b54();
+    void KeepFirstFlashPositionEmitter();
+    void KeepFlashEmitters(s32 a);
+    void KeepFollowingEmitters();
     void SetLightLevel(s32 a);
-    void func_ov009_020d4c60(s32 a, s32 b);
-    void func_ov009_020d4d08();
-    void func_ov009_020d4dd8();
-    void func_ov009_020d4f20();
-    void func_ov009_020d4fbc();
+    void AdvanceSway(s32 a, s32 b);
+    void AdvanceDeparture();
+    void AdvanceFlashes();
+    void AdvanceApproach();
+    void AdvanceUntilApproach();
 
-    /* 120 */ u8 mUnk_120;
+    /* 120 */ u8 mFlashStep;
     /* 121 */ u8 mState;
-    /* 122 */ s16 mUnk_122;
-    /* 124 */ s16 mUnk_124;
+    /* 122 */ s16 mSwayAngle;
+    /* 124 */ s16 mEmitterParameter;
     /* 126 */ u8 pad_126[2];
     // restarts inside state 2 for its sub-steps and is multiplied into the x step in state 3
     /* 128 */ s32 mStateFrames;
-    /* 12c */ s32 mUnk_12c;
+    /* 12c */ s32 mSwayAmplitude;
     /* 130 */ TitleSequence *mCreator;
-    /* 134 */ u32 mUnk_134;
-    /* 138 */ u32 mUnk_138;
-    /* 13c */ u32 mUnk_13c;
-    /* 140 */ u32 mUnk_140;
-    /* 144 */ u32 mUnk_144;
-    /* 148 */ u32 mUnk_148;
-    /* 14c */ u32 mUnk_14c;
-    /* 150 */ u32 mUnk_150;
+    /* 134 */ u32 mFirstFollowingEmitterHandle;
+    /* 138 */ u32 mSecondFollowingEmitterHandle;
+    /* 13c */ u32 mFirstFlashEmitterHandle;
+    /* 140 */ u32 mSecondFlashEmitterHandle;
+    /* 144 */ u32 mThirdFlashEmitterHandle;
+    /* 148 */ u32 mFourthFlashEmitterHandle;
+    /* 14c */ u32 mFifthFlashEmitterHandle;
+    /* 150 */ u32 mFirstFlashPositionEmitterHandle;
     /* 154 */ u32 mUnk_154;
     /* 158 */ u32 mUnk_158;
 };
@@ -628,7 +628,7 @@ public:
     void SetOrthoProjection(s32 a, s32 b, s32 c, s32 d);
 };
 
-extern const s32 data_ov009_020d98c8[];
+extern const s32 gFlashPositionsX[];
 
 extern u8 data_ov009_020dbb80;
 

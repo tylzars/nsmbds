@@ -441,4 +441,3 @@ Unk021894a8Fn gCurveInitialFuncEntry;
 ProcessKindRecord gCurveRecord = {{func_ov098_02186664, 0xfa, 0x6a}, func_ov098_02186414};
 Unk021894a8Fn gCurveBrokenFuncEntry;
 static Init sInit;
-

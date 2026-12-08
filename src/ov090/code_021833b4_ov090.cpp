@@ -32,67 +32,67 @@
 
 inline Vector::Vector() {}
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
-ProcessKindRecord data_ov090_02185350 = {{func_ov090_02183a18, 0xc2, 0xf0}, func_ov090_02183a00};
+ProcessKindRecord gSpringMushroomRecord = {{CreateSpringMushroom, 0xc2, 0xf0}, LoadSpringMushroomFiles};
 
-Process *func_ov090_02183a18(void) {
-    return new UnkStruct_02185364;
+Process *CreateSpringMushroom(void) {
+    return new SpringMushroom;
 }
 
-BOOL func_ov090_02183a00(void) {
-    func_ov090_0217e4d8();
+BOOL LoadSpringMushroomFiles(void) {
+    LoadSpringMushroomDrawerFiles();
     return ResetNextZIndex();
 }
 
-s32 UnkStruct_02185364::TryCreateModelsOrLocateTex() {
-    return mUnk_464.func_ov090_0217e4b4();
+s32 SpringMushroom::TryCreateModelsOrLocateTex() {
+    return mDrawer.TryLocateTextures();
 }
 
-void UnkStruct_02185364::func_ov090_021839a4() {
-    mUnk_5f4 = MUL_FIXED12_ROUNDED(mUnk_5f8, -data_02080304[(mUnk_5fc >> 4) * 2]);
+void SpringMushroom::RefreshDisplacement() {
+    mDisplacement = MUL_FIXED12_ROUNDED(mSpringAmplitude, -data_02080304[(mSpringAngle >> 4) * 2]);
 }
 
-void UnkStruct_02185364::func_ov090_021838b8() {
-    LineAttachment *v1 = mUnk_3f4.mUnk_10;
-    if (v1 == 0) {
+void SpringMushroom::LaunchPlayersAndStartSpring() {
+    LineAttachment *attachment = mLine.mUnk_10;
+    if (attachment == 0) {
         return;
     }
-    s32 v2 = 5;
-    s32 v3 = 16;
+    s32 boostFrames = 5;
+    s32 launchFrames = 16;
     do {
-        SlotPlayer *v4 = (SlotPlayer *) v1->mOwner;
-        if (v4->mGroup == 1) {
-            s8 v5 = v4->mOwnerSlot;
-            if ((u32) v5 < 2) {
-                u8 *v6 = mUnk_5e0[v5];
-                if (v4->mUnk_778 & 0x80000000) {
-                    v6[0] = 0;
+        SlotPlayer *player = (SlotPlayer *) attachment->mOwner;
+        if (player->mGroup == 1) {
+            s8 slot = player->mOwnerSlot;
+            if ((u32) slot < 2) {
+                u8 *boostWindow = mBoostWindowBySlot[slot];
+                if (player->mUnk_778 & 0x80000000) {
+                    boostWindow[0] = 0;
                     StartSoundId(0x15e, &mPos);
                 } else {
-                    v6[0] = v2;
-                    if ((v4)->IsJumpKeyPressedRecently() != 0) {
-                        v6[1] = 1;
+                    boostWindow[0] = boostFrames;
+                    if ((player)->IsJumpKeyPressedRecently() != 0) {
+                        boostWindow[1] = 1;
                     } else {
-                        v6[1] = 0;
+                        boostWindow[1] = 0;
                     }
                     StartSoundId(0x15d, &mPos);
                 }
-                v4->func_ov011_0212beb8(0x4000, v3, 0, 1, 0);
-                mUnk_5f8 = 0x4000;
-                mUnk_5fc = 0;
+                player->func_ov011_0212beb8(0x4000, launchFrames, 0, 1, 0);
+                mSpringAmplitude = 0x4000;
+                mSpringAngle = 0;
             }
         }
-        v1 = v1->mNextObject;
-    } while (v1 != 0);
+        attachment = attachment->mNextObject;
+    } while (attachment != 0);
 }
 
-s32 UnkStruct_02185364::TryInitOnCreate() {
-    u32 v7;
-    u32 v2;
-    u32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    u32 v1;
+s32 SpringMushroom::TryInitOnCreate() {
+    u32 lineFlags;
+    u32 sideIndex;
+    u32 heightSize;
+    s32 height;
+    s32 rightEnd;
+    s32 leftEnd;
+    u32 creationValue;
 
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
@@ -100,72 +100,72 @@ s32 UnkStruct_02185364::TryInitOnCreate() {
     if (UnkStruct_021256bc::TryInitOnCreate() == 0) {
         return FALSE;
     }
-    v1 = mUnk_08;
-    v3 = (v1 & 7) + 1;
-    v2 = (v1 & 0x30) >> 4;
-    if (v2 != 1) {
-        if (v2 == 2) {
+    creationValue = mUnk_08;
+    heightSize = (creationValue & 7) + 1;
+    sideIndex = (creationValue & 0x30) >> 4;
+    if (sideIndex != 1) {
+        if (sideIndex == 2) {
             mPos.x = mPos.x + 0x8000;
         }
     } else {
         mPos.x = mPos.x - 0x8000;
     }
-    v4 = (v3 << 16) + 0x4000;
-    mPos.y = mPos.y - v4;
-    mUnk_5e4.x = mPos.x;
-    mUnk_5e4.y = mPos.y;
-    mUnk_5e4.z = mPos.z;
-    mUnk_5e4.y = mUnk_5e4.y + (v4 >> 1);
-    v5 = 0x34000;
-    v6 = -0x34000;
-    v7 = 2;
-    if (v1 & 0x100) {
-        v7 = v7 | 0x80;
-        v5 = v5 - 0x4000;
+    height = (heightSize << 16) + 0x4000;
+    mPos.y = mPos.y - height;
+    mDrawPos.x = mPos.x;
+    mDrawPos.y = mPos.y;
+    mDrawPos.z = mPos.z;
+    mDrawPos.y = mDrawPos.y + (height >> 1);
+    rightEnd = 0x34000;
+    leftEnd = -0x34000;
+    lineFlags = 2;
+    if (creationValue & 0x100) {
+        lineFlags = lineFlags | 0x80;
+        rightEnd = rightEnd - 0x4000;
     }
-    if (v1 & 0x1000) {
-        v6 = v6 + 0x4000;
-        v7 = v7 | 0x100;
+    if (creationValue & 0x1000) {
+        leftEnd = leftEnd + 0x4000;
+        lineFlags = lineFlags | 0x100;
     }
-    mUnk_3f4.SetupFromArgs(this, 0, v4 >> 1, (v4 >> 1) + 0xc000, v5, v6, 0, 0, 0);
-    mUnk_3f4.mUnk_4e = v7;
-    mUnk_3f4.AddToList();
-    mUnk_464.func_ov090_0217e478(v4);
-    MIi_CpuClear32(0, mUnk_5e0, 4);
-    mUnk_5f8 = 0;
-    mUnk_5fc = 0;
-    func_ov090_021839a4();
-    func_ov090_021838b8();
-    mUnk_3f4.RefreshPointsFromOwner();
+    mLine.SetupFromArgs(this, 0, height >> 1, (height >> 1) + 0xc000, rightEnd, leftEnd, 0, 0, 0);
+    mLine.mUnk_4e = lineFlags;
+    mLine.AddToList();
+    mDrawer.InitSizes(height);
+    MIi_CpuClear32(0, mBoostWindowBySlot, 4);
+    mSpringAmplitude = 0;
+    mSpringAngle = 0;
+    RefreshDisplacement();
+    LaunchPlayersAndStartSpring();
+    mLine.RefreshPointsFromOwner();
     return TRUE;
 }
 
-BOOL UnkStruct_02185364::AdvanceNormalState() {
+BOOL SpringMushroom::AdvanceNormalState() {
     if (RequestEndIfOutOfBounds(0) != 0) {
         return TRUE;
     }
-    mUnk_5fc = mUnk_5fc + 0x2000;
-    mUnk_5f8 = mUnk_5f8 - 0x100;
-    if (mUnk_5f8 < 0) {
-        mUnk_5f8 = 0;
+    mSpringAngle = mSpringAngle + 0x2000;
+    mSpringAmplitude = mSpringAmplitude - 0x100;
+    if (mSpringAmplitude < 0) {
+        mSpringAmplitude = 0;
     }
-    func_ov090_021839a4();
-    func_ov090_021838b8();
-    mUnk_3f4.RefreshPointsFromOwner();
-    s32 v1;
-    SlotPlayer *v2;
-    u8 *v3 = mUnk_5e0[0];
-    for (v1 = 0; v1 < 2; v1++, v3 += 2) {
-        if (v3[0] != 0) {
-            v2 = GetObjectBySlot(v1);
-            if (v2 != 0) {
-                if (v2->IsJumpKeyPressed() != 0) {
-                    v3[1] = 1;
+    RefreshDisplacement();
+    LaunchPlayersAndStartSpring();
+    mLine.RefreshPointsFromOwner();
+    s32 slot;
+    SlotPlayer *player;
+    u8 *boostWindow = mBoostWindowBySlot[0];
+    for (slot = 0; slot < 2; slot++, boostWindow += 2) {
+        if (boostWindow[0] != 0) {
+            player = GetObjectBySlot(slot);
+            if (player != 0) {
+                if (player->IsJumpKeyPressed() != 0) {
+                    boostWindow[1] = 1;
                 }
-                v3[0] = v3[0] - 1;
-                if (v3[0] == 0) {
-                    if (v3[1] != 0) {
-                        (v2)->func_ov011_0212beb8(0x4c00, 16, 0, 1, 0);
+                boostWindow[0] = boostWindow[0] - 1;
+                if (boostWindow[0] == 0) {
+                    if (boostWindow[1] != 0) {
+                        (player)->func_ov011_0212beb8(0x4c00, 16, 0, 1, 0);
                         StartSoundId(0x15e, &mPos);
                     }
                 }
@@ -175,14 +175,14 @@ BOOL UnkStruct_02185364::AdvanceNormalState() {
     return TRUE;
 }
 
-s32 UnkStruct_02185364::DrawObject() {
+s32 SpringMushroom::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    mUnk_464.func_ov090_0217e3f8(&mUnk_5e4, mUnk_5f4);
+    mDrawer.DrawWithDisplacement(&mDrawPos, mDisplacement);
     return TRUE;
 }
 
-s32 UnkStruct_02185364::Release() {
-    mUnk_3f4.RemoveFromList();
+s32 SpringMushroom::Release() {
+    mLine.RemoveFromList();
     return TRUE;
 }

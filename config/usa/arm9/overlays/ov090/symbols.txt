@@ -2,166 +2,166 @@ _ZN18UnkStruct_0217db6019func_ov090_0217db60EP6Vectori kind:function(arm,size=0x
 _ZN18UnkStruct_0217db6019func_ov090_0217dd50Eii kind:function(arm,size=0x54) addr:0x0217dd50
 _ZN18UnkStruct_0217db6019func_ov090_0217dda4Ei kind:function(arm,size=0x1c) addr:0x0217dda4
 _ZN18UnkStruct_0217db6028TryLocateTextureByTableIndexEj kind:function(arm,size=0x34) addr:0x0217ddc0
-_Z19func_ov090_0217ddf4j kind:function(arm,size=0x1c) addr:0x0217ddf4
-_ZN18UnkStruct_0217de1019func_ov090_0217de10EP6Vectori kind:function(arm,size=0x48) addr:0x0217de10
-_ZN18UnkStruct_0217de1019func_ov090_0217de58Eihit kind:function(arm,size=0x4c) addr:0x0217de58
-_ZN18UnkStruct_0217de1019func_ov090_0217dea4Ei kind:function(arm,size=0xac) addr:0x0217dea4
-_ZN18UnkStruct_0217de1019func_ov090_0217df50Ej kind:function(arm,size=0xc) addr:0x0217df50
-_Z19func_ov090_0217df5cj kind:function(arm,size=0xc) addr:0x0217df5c
-_ZN18UnkStruct_0217e0a819func_ov090_0217df68Ei kind:function(arm,size=0x28) addr:0x0217df68
-_ZN18UnkStruct_0217e0a819func_ov090_0217df90EP6Vectori kind:function(arm,size=0x88) addr:0x0217df90
-_ZN18UnkStruct_0217e0a819func_ov090_0217e018Eiii kind:function(arm,size=0x40) addr:0x0217e018
-_ZN18UnkStruct_0217e0a819func_ov090_0217e058Ej kind:function(arm,size=0x30) addr:0x0217e058
-_Z19func_ov090_0217e088j kind:function(arm,size=0x20) addr:0x0217e088
-_ZN18UnkStruct_0217e0a8D0Ev kind:function(arm,size=0x78) addr:0x0217e0a8
-_ZN18UnkStruct_0217e0a8D1Ev kind:function(arm,size=0x70) addr:0x0217e120
+_Z30LoadCapTextureFileByTableIndexj kind:function(arm,size=0x1c) addr:0x0217ddf4
+_ZN9StalkBand11DrawAtAngleEP6Vectori kind:function(arm,size=0x48) addr:0x0217de10
+_ZN9StalkBand8InitBandEihit kind:function(arm,size=0x4c) addr:0x0217de58
+_ZN9StalkBand20RefreshControlPointsEi kind:function(arm,size=0xac) addr:0x0217dea4
+_ZN9StalkBand27TryLocateTextureByIdWrapperEj kind:function(arm,size=0xc) addr:0x0217df50
+_Z22LoadTextureByIdWrapperj kind:function(arm,size=0xc) addr:0x0217df5c
+_ZN21RockingMushroomDrawer9SetHeightEi kind:function(arm,size=0x28) addr:0x0217df68
+_ZN21RockingMushroomDrawer11DrawAtAngleEP6Vectori kind:function(arm,size=0x88) addr:0x0217df90
+_ZN21RockingMushroomDrawer9InitSizesEiii kind:function(arm,size=0x40) addr:0x0217e018
+_ZN21RockingMushroomDrawer17TryLocateTexturesEj kind:function(arm,size=0x30) addr:0x0217e058
+_Z30LoadRockingMushroomDrawerFilesj kind:function(arm,size=0x20) addr:0x0217e088
+_ZN21RockingMushroomDrawerD0Ev kind:function(arm,size=0x78) addr:0x0217e0a8
+_ZN21RockingMushroomDrawerD1Ev kind:function(arm,size=0x70) addr:0x0217e120
 _ZN18UnkStruct_0217e19019func_ov090_0217e190EP6Vectori kind:function(arm,size=0x1ac) addr:0x0217e190
 _ZN18UnkStruct_0217e19019func_ov090_0217e33cEi kind:function(arm,size=0x30) addr:0x0217e33c
 _ZN18UnkStruct_0217e19019func_ov090_0217e36cEi kind:function(arm,size=0x1c) addr:0x0217e36c
 _ZN18UnkStruct_0217e19029TryLocateIKinokoAshibTTextureEv kind:function(arm,size=0x30) addr:0x0217e388
 _Z22LoadIKinokoAshibTNsbtxv kind:function(arm,size=0x18) addr:0x0217e3b8
-_ZN18UnkStruct_0217de1019func_ov090_0217e3d0Ev kind:function(arm,size=0x14) addr:0x0217e3d0
-_Z19func_ov090_0217e3e4v kind:function(arm,size=0x14) addr:0x0217e3e4
-_ZN18UnkStruct_0217e3f819func_ov090_0217e3f8EP6Vectori kind:function(arm,size=0x80) addr:0x0217e3f8
-_ZN18UnkStruct_0217e3f819func_ov090_0217e478Ei kind:function(arm,size=0x3c) addr:0x0217e478
-_ZN18UnkStruct_0217e3f819func_ov090_0217e4b4Ev kind:function(arm,size=0x24) addr:0x0217e4b4
-_Z19func_ov090_0217e4d8v kind:function(arm,size=0x18) addr:0x0217e4d8
+_ZN9StalkBand29TryLocateIKinokoKukiTLTextureEv kind:function(arm,size=0x14) addr:0x0217e3d0
+_Z24LoadIKinokoKukiTLTexturev kind:function(arm,size=0x14) addr:0x0217e3e4
+_ZN20SpringMushroomDrawer20DrawWithDisplacementEP6Vectori kind:function(arm,size=0x80) addr:0x0217e3f8
+_ZN20SpringMushroomDrawer9InitSizesEi kind:function(arm,size=0x3c) addr:0x0217e478
+_ZN20SpringMushroomDrawer17TryLocateTexturesEv kind:function(arm,size=0x24) addr:0x0217e4b4
+_Z29LoadSpringMushroomDrawerFilesv kind:function(arm,size=0x18) addr:0x0217e4d8
 _ZN18UnkStruct_0217e4f019func_ov090_0217e4f0EP6Vectori kind:function(arm,size=0x17c) addr:0x0217e4f0
 _ZN18UnkStruct_0217e4f019func_ov090_0217e66cEii kind:function(arm,size=0x40) addr:0x0217e66c
 _ZN18UnkStruct_0217e4f019func_ov090_0217e6acEi kind:function(arm,size=0xc) addr:0x0217e6ac
 _ZN18UnkStruct_0217e4f019func_ov090_0217e6b8Ei kind:function(arm,size=0xc) addr:0x0217e6b8
 _ZN18UnkStruct_0217e4f029TryLocateIKinokoAshibYTextureEv kind:function(arm,size=0x30) addr:0x0217e6c4
 _Z22LoadIKinokoAshibYNsbtxv kind:function(arm,size=0x18) addr:0x0217e6f4
-_ZN18UnkStruct_0217de1019func_ov090_0217e70cEv kind:function(arm,size=0x14) addr:0x0217e70c
-_Z19func_ov090_0217e720v kind:function(arm,size=0x14) addr:0x0217e720
-_ZN18UnkStruct_0217e73419func_ov090_0217e734Ei kind:function(arm,size=0x28) addr:0x0217e734
-_ZN18UnkStruct_0217e73419func_ov090_0217e75cEi kind:function(arm,size=0x90) addr:0x0217e75c
-_ZN18UnkStruct_0217e73419func_ov090_0217e7ecEP6Vectorii kind:function(arm,size=0x68) addr:0x0217e7ec
-_ZN18UnkStruct_0217e73419func_ov090_0217e854Ev kind:function(arm,size=0x24) addr:0x0217e854
-_Z19func_ov090_0217e878v kind:function(arm,size=0x18) addr:0x0217e878
+_ZN9StalkBand29TryLocateIKinokoKukiYLTextureEv kind:function(arm,size=0x14) addr:0x0217e70c
+_Z24LoadIKinokoKukiYLTexturev kind:function(arm,size=0x14) addr:0x0217e720
+_ZN21PulsingMushroomDrawer15SetCapThicknessEi kind:function(arm,size=0x28) addr:0x0217e734
+_ZN21PulsingMushroomDrawer18DrawWithExtraWidthEi kind:function(arm,size=0x90) addr:0x0217e75c
+_ZN21PulsingMushroomDrawer9InitSizesEP6Vectorii kind:function(arm,size=0x68) addr:0x0217e7ec
+_ZN21PulsingMushroomDrawer17TryLocateTexturesEv kind:function(arm,size=0x24) addr:0x0217e854
+_Z30LoadPulsingMushroomDrawerFilesv kind:function(arm,size=0x18) addr:0x0217e878
 _ZN18UnkStruct_0217db6029TryLocateIKinokoAshibSTextureEv kind:function(arm,size=0x30) addr:0x0217e890
 _Z22LoadIKinokoAshibSNsbtxv kind:function(arm,size=0x18) addr:0x0217e8c0
-_ZN18UnkStruct_0217de1019func_ov090_0217e8d8Ev kind:function(arm,size=0x14) addr:0x0217e8d8
-_Z19func_ov090_0217e8ecv kind:function(arm,size=0x14) addr:0x0217e8ec
-_ZN18UnkStruct_0217e90019func_ov090_0217e900EP6Vectort kind:function(arm,size=0x84) addr:0x0217e900
-_ZN18UnkStruct_0217e90019func_ov090_0217e984Ei kind:function(arm,size=0x3c) addr:0x0217e984
-_ZN18UnkStruct_0217e90019func_ov090_0217e9c0Ev kind:function(arm,size=0x24) addr:0x0217e9c0
-_Z19func_ov090_0217e9e4v kind:function(arm,size=0x18) addr:0x0217e9e4
+_ZN9StalkBand29TryLocateIKinokoKukiSLTextureEv kind:function(arm,size=0x14) addr:0x0217e8d8
+_Z24LoadIKinokoKukiSLTexturev kind:function(arm,size=0x14) addr:0x0217e8ec
+_ZN20SeesawMushroomDrawer11DrawAtAngleEP6Vectort kind:function(arm,size=0x84) addr:0x0217e900
+_ZN20SeesawMushroomDrawer9InitSizesEi kind:function(arm,size=0x3c) addr:0x0217e984
+_ZN20SeesawMushroomDrawer17TryLocateTexturesEv kind:function(arm,size=0x24) addr:0x0217e9c0
+_Z29LoadSeesawMushroomDrawerFilesv kind:function(arm,size=0x18) addr:0x0217e9e4
 _ZN18UnkStruct_0217e9fc19func_ov090_0217e9fcEP6Vector kind:function(arm,size=0x1a4) addr:0x0217e9fc
 _ZN18UnkStruct_0217e9fc19func_ov090_0217eba0Eii kind:function(arm,size=0x54) addr:0x0217eba0
 _ZN18UnkStruct_0217e9fc19func_ov090_0217ebf4Ei kind:function(arm,size=0x1c) addr:0x0217ebf4
 _ZN18UnkStruct_0217e9fc19func_ov090_0217ec10Ej kind:function(arm,size=0x34) addr:0x0217ec10
-_Z19func_ov090_0217ec44v kind:function(arm,size=0x30) addr:0x0217ec44
+_Z30LoadRideHeightMushroomCapFilesv kind:function(arm,size=0x30) addr:0x0217ec44
 _ZN18UnkStruct_0217ec7419func_ov090_0217ec74EP6Vectorii kind:function(arm,size=0x13c) addr:0x0217ec74
 _ZN18UnkStruct_0217ec7419func_ov090_0217edb0Ev kind:function(arm,size=0x54) addr:0x0217edb0
 _ZN18UnkStruct_0217ec7428TryLocateIKinokoKukiUTextureEv kind:function(arm,size=0x2c) addr:0x0217ee04
 _Z21LoadIKinokoKukiUNsbtxv kind:function(arm,size=0x14) addr:0x0217ee30
-_ZN18UnkStruct_0217ee4419func_ov090_0217ee44Ei kind:function(arm,size=0x28) addr:0x0217ee44
-_ZN18UnkStruct_0217ee4419func_ov090_0217ee6cEP6Vector kind:function(arm,size=0xb8) addr:0x0217ee6c
-_ZN18UnkStruct_0217ee4419func_ov090_0217ef24Eiii kind:function(arm,size=0x2c) addr:0x0217ef24
-_ZN18UnkStruct_0217ee4419func_ov090_0217ef50Ej kind:function(arm,size=0x24) addr:0x0217ef50
-_Z19func_ov090_0217ef74v kind:function(arm,size=0x18) addr:0x0217ef74
-_ZN18UnkStruct_02184c9cD1Ev kind:function(arm,size=0x9c) addr:0x0217ef8c weak
-_ZN18UnkStruct_02184c9cD0Ev kind:function(arm,size=0xa4) addr:0x0217f028 weak
-_ZN18UnkStruct_02184c9c19func_ov090_0217f0ccEv kind:function(arm,size=0x108) addr:0x0217f0cc
-_ZN18UnkStruct_02184c9c7ReleaseEv kind:function(arm,size=0x28) addr:0x0217f1d4
-_ZN18UnkStruct_02184c9c10DrawObjectEv kind:function(arm,size=0xac) addr:0x0217f1fc
-_ZN18UnkStruct_02184c9c18AdvanceNormalStateEv kind:function(arm,size=0x170) addr:0x0217f2a8
-_ZN18UnkStruct_02184c9c15TryInitOnCreateEv kind:function(arm,size=0x33c) addr:0x0217f418
-_ZN18UnkStruct_02184c9c19func_ov090_0217f754Ei kind:function(arm,size=0x38) addr:0x0217f754
-_ZN18UnkStruct_02184c9c19func_ov090_0217f78cEi kind:function(arm,size=0x58) addr:0x0217f78c
-_ZN18UnkStruct_02184c9c19func_ov090_0217f7e4Ev kind:function(arm,size=0x48) addr:0x0217f7e4
-_ZN18UnkStruct_02184c9c19func_ov090_0217f82cEP11PlaneVectori kind:function(arm,size=0x13c) addr:0x0217f82c
-_ZN18UnkStruct_02184c9c18AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x0217f968
-_ZN18UnkStruct_02184c9c14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x0217f9a4
-_ZN18UnkStruct_02184c9c26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x1c) addr:0x0217fa88
-_Z19func_ov090_0217faa4v kind:function(arm,size=0x24) addr:0x0217faa4
-_Z19func_ov090_0217fac8v kind:function(arm,size=0x100) addr:0x0217fac8
-_ZN18UnkStruct_02184dccD1Ev kind:function(arm,size=0xe0) addr:0x0217fbc8 weak
-_ZN18UnkStruct_02184dccD0Ev kind:function(arm,size=0xe8) addr:0x0217fca8 weak
-_ZN18UnkStruct_02184dcc18AdvanceNormalStateEv kind:function(arm,size=0x5c) addr:0x0217fd90
-_ZN18UnkStruct_02184dcc15TryInitOnCreateEv kind:function(arm,size=0x13c) addr:0x0217fdec
-_ZN18UnkStruct_02184dcc19func_ov090_0217ff28Ev kind:function(arm,size=0x2cc) addr:0x0217ff28
-_ZN18UnkStruct_02184dcc19func_ov090_021801f4Ev kind:function(arm,size=0xa4) addr:0x021801f4
-_ZN18UnkStruct_02184dcc27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x02180298
-_ZN18UnkStruct_02184dcc14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x021802e0
-_Z19func_ov090_0218036cv kind:function(arm,size=0x154) addr:0x0218036c
-_ZN18UnkStruct_02184eecD1Ev kind:function(arm,size=0x110) addr:0x021804c0 weak
-_ZN18UnkStruct_02184eecD0Ev kind:function(arm,size=0x118) addr:0x021805d0 weak
-_ZN18UnkStruct_02184eec7ReleaseEv kind:function(arm,size=0x28) addr:0x021806e8
-_ZN18UnkStruct_02184eec10DrawObjectEv kind:function(arm,size=0x44) addr:0x02180710
-_ZN18UnkStruct_02184eec18AdvanceNormalStateEv kind:function(arm,size=0x1c4) addr:0x02180754
-_ZN18UnkStruct_02184eec15TryInitOnCreateEv kind:function(arm,size=0x1f4) addr:0x02180918
-_ZN18UnkStruct_02184eec19func_ov090_02180b0cEv kind:function(arm,size=0xc8) addr:0x02180b0c
-_ZN18UnkStruct_02184eec19func_ov090_02180bd4Ev kind:function(arm,size=0x20) addr:0x02180bd4
-_ZN18UnkStruct_02184eec19func_ov090_02180bf4Et kind:function(arm,size=0x300) addr:0x02180bf4
-_ZN18UnkStruct_02184eec26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x18) addr:0x02180ef4
-_Z19func_ov090_02180f0cv kind:function(arm,size=0x18) addr:0x02180f0c
-_Z19func_ov090_02180f24v kind:function(arm,size=0x104) addr:0x02180f24
-_ZN18UnkStruct_0218509cD1Ev kind:function(arm,size=0xa4) addr:0x02181028 weak
-_ZN18UnkStruct_0218509cD0Ev kind:function(arm,size=0xac) addr:0x021810cc weak
-_ZN18UnkStruct_0218509c7ReleaseEv kind:function(arm,size=0x18) addr:0x02181178
-_ZN18UnkStruct_0218509c10DrawObjectEv kind:function(arm,size=0x40) addr:0x02181190
-_ZN18UnkStruct_0218509c18AdvanceNormalStateEv kind:function(arm,size=0x78) addr:0x021811d0
-_ZN18UnkStruct_0218509c15TryInitOnCreateEv kind:function(arm,size=0x338) addr:0x02181248
-_ZN18UnkStruct_0218509c19func_ov090_02181580Ei kind:function(arm,size=0x74) addr:0x02181580
-_ZN18UnkStruct_0218509c19func_ov090_021815f4Ei kind:function(arm,size=0x104) addr:0x021815f4
-_ZN18UnkStruct_0218509c19func_ov090_021816f8Ei kind:function(arm,size=0x11c) addr:0x021816f8
-_ZN18UnkStruct_0218509c19func_ov090_02181814Ei kind:function(arm,size=0x98) addr:0x02181814
-_ZN18UnkStruct_0218509c19func_ov090_021818acEi kind:function(arm,size=0xf0) addr:0x021818ac
-_ZN18UnkStruct_0218509c19func_ov090_0218199cEi kind:function(arm,size=0xe4) addr:0x0218199c
-_ZN18UnkStruct_0218509c19func_ov090_02181a80Ev kind:function(arm,size=0x58) addr:0x02181a80
-_ZN18UnkStruct_0218509c19func_ov090_02181ad8Ev kind:function(arm,size=0x58) addr:0x02181ad8
-_ZN18UnkStruct_0218509c19func_ov090_02181b30Ev kind:function(arm,size=0x7c) addr:0x02181b30
-_ZN18UnkStruct_0218509c19func_ov090_02181bacEi kind:function(arm,size=0xe8) addr:0x02181bac
-_ZN18UnkStruct_0218509c19func_ov090_02181c94EP11PlaneVectori kind:function(arm,size=0x50) addr:0x02181c94
-_ZN18UnkStruct_0218509c19func_ov090_02181ce4Ev kind:function(arm,size=0x24) addr:0x02181ce4
-_ZN18UnkStruct_0218509c19func_ov090_02181d08Ev kind:function(arm,size=0x24) addr:0x02181d08
-_ZN18UnkStruct_0218509c24ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function(arm,size=0xc) addr:0x02181d2c
-_Z19func_ov090_02181d38P8ColliderS0_ kind:function(arm,size=0x38) addr:0x02181d38
-_ZN18UnkStruct_0218509c18AdvanceCurrentFuncEi kind:function(arm,size=0x34) addr:0x02181d70
-_ZN18UnkStruct_0218509c14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xd4) addr:0x02181da4
-_ZN18UnkStruct_0218509c28FlushBufferAndDrawAtPositionEv kind:function(arm,size=0x30) addr:0x02181e78
-_ZN18UnkStruct_0218509c19func_ov090_02181ea8Ev kind:function(arm,size=0x4) addr:0x02181ea8
-_ZN18UnkStruct_0218509c26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x1c) addr:0x02181eac
-_Z19func_ov090_02181ec8v kind:function(arm,size=0x18) addr:0x02181ec8
-_Z19func_ov090_02181ee0v kind:function(arm,size=0x80) addr:0x02181ee0
-_ZN18UnkStruct_02185244D1Ev kind:function(arm,size=0xfc) addr:0x02181f60 weak
-_ZN18UnkStruct_02185244D0Ev kind:function(arm,size=0x104) addr:0x0218205c weak
-_ZN18UnkStruct_021852447ReleaseEv kind:function(arm,size=0x28) addr:0x02182160
-_ZN18UnkStruct_0218524410DrawObjectEv kind:function(arm,size=0x34) addr:0x02182188
-_ZN18UnkStruct_0218524418AdvanceNormalStateEv kind:function(arm,size=0x78) addr:0x021821bc
-_ZN18UnkStruct_0218524415TryInitOnCreateEv kind:function(arm,size=0x21c) addr:0x02182234
-_ZN18UnkStruct_0218524419func_ov090_02182450Ev kind:function(arm,size=0x384) addr:0x02182450
-_ZN18UnkStruct_0218524419func_ov090_021827d4Ev kind:function(arm,size=0x6c) addr:0x021827d4
-_ZN18UnkStruct_0218524419func_ov090_02182840Ev kind:function(arm,size=0xbc) addr:0x02182840
-_ZN18UnkStruct_0218524419func_ov090_021828fcEv kind:function(arm,size=0x74) addr:0x021828fc
-_ZN18UnkStruct_0218524419func_ov090_02182970Ev kind:function(arm,size=0xb4) addr:0x02182970
-_ZN18UnkStruct_0218524419func_ov090_02182a24Ev kind:function(arm,size=0x6c) addr:0x02182a24
-_ZN18UnkStruct_0218524419func_ov090_02182a90Ev kind:function(arm,size=0xd0) addr:0x02182a90
-_ZN18UnkStruct_0218524419func_ov090_02182b60Ev kind:function(arm,size=0x74) addr:0x02182b60
-_ZN18UnkStruct_0218524419func_ov090_02182bd4Ev kind:function(arm,size=0xc0) addr:0x02182bd4
-_ZN18UnkStruct_0218524419func_ov090_02182c94Ev kind:function(arm,size=0x18) addr:0x02182c94
-_ZN18UnkStruct_0218524419func_ov090_02182cacEv kind:function(arm,size=0x3c0) addr:0x02182cac
-_ZN18UnkStruct_0218524419func_ov090_0218306cEP14LineAttachment kind:function(arm,size=0x38) addr:0x0218306c
-_ZN18UnkStruct_0218524419func_ov090_021830a4Ev kind:function(arm,size=0x50) addr:0x021830a4
-_ZN18UnkStruct_0218524419func_ov090_021830f4Et kind:function(arm,size=0x78) addr:0x021830f4
-_ZN18UnkStruct_0218524418AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x0218316c
-_ZN18UnkStruct_0218524414SetCurrentFuncEMS_FivEi kind:function(arm,size=0xe4) addr:0x021831a8
-_ZN18UnkStruct_0218524426TryCreateModelsOrLocateTexEv kind:function(arm,size=0x18) addr:0x0218328c
-_Z19func_ov090_021832a4v kind:function(arm,size=0x18) addr:0x021832a4
-_Z19func_ov090_021832bcv kind:function(arm,size=0xf8) addr:0x021832bc
-_ZN18UnkStruct_02185364D1Ev kind:function(arm,size=0xfc) addr:0x021833b4 weak
-_ZN18UnkStruct_02185364D0Ev kind:function(arm,size=0x104) addr:0x021834b0 weak
-_ZN18UnkStruct_021853647ReleaseEv kind:function(arm,size=0x1c) addr:0x021835b4
-_ZN18UnkStruct_0218536410DrawObjectEv kind:function(arm,size=0x40) addr:0x021835d0
-_ZN18UnkStruct_0218536418AdvanceNormalStateEv kind:function(arm,size=0x120) addr:0x02183610
-_ZN18UnkStruct_0218536415TryInitOnCreateEv kind:function(arm,size=0x188) addr:0x02183730
-_ZN18UnkStruct_0218536419func_ov090_021838b8Ev kind:function(arm,size=0xec) addr:0x021838b8
-_ZN18UnkStruct_0218536419func_ov090_021839a4Ev kind:function(arm,size=0x44) addr:0x021839a4
-_ZN18UnkStruct_0218536426TryCreateModelsOrLocateTexEv kind:function(arm,size=0x18) addr:0x021839e8
-_Z19func_ov090_02183a00v kind:function(arm,size=0x18) addr:0x02183a00
-_Z19func_ov090_02183a18v kind:function(arm,size=0xd8) addr:0x02183a18
+_ZN24RideHeightMushroomDrawer9SetHeightEi kind:function(arm,size=0x28) addr:0x0217ee44
+_ZN24RideHeightMushroomDrawer14DrawAtPositionEP6Vector kind:function(arm,size=0xb8) addr:0x0217ee6c
+_ZN24RideHeightMushroomDrawer9InitSizesEiii kind:function(arm,size=0x2c) addr:0x0217ef24
+_ZN24RideHeightMushroomDrawer17TryLocateTexturesEj kind:function(arm,size=0x24) addr:0x0217ef50
+_Z33LoadRideHeightMushroomDrawerFilesv kind:function(arm,size=0x18) addr:0x0217ef74
+_ZN15RockingMushroomD1Ev kind:function(arm,size=0x9c) addr:0x0217ef8c weak
+_ZN15RockingMushroomD0Ev kind:function(arm,size=0xa4) addr:0x0217f028 weak
+_ZN15RockingMushroom20RefreshFromWaveAngleEv kind:function(arm,size=0x108) addr:0x0217f0cc
+_ZN15RockingMushroom7ReleaseEv kind:function(arm,size=0x28) addr:0x0217f1d4
+_ZN15RockingMushroom10DrawObjectEv kind:function(arm,size=0xac) addr:0x0217f1fc
+_ZN15RockingMushroom18AdvanceNormalStateEv kind:function(arm,size=0x170) addr:0x0217f2a8
+_ZN15RockingMushroom15TryInitOnCreateEv kind:function(arm,size=0x33c) addr:0x0217f418
+_ZN15RockingMushroom14AdvanceRockingEi kind:function(arm,size=0x38) addr:0x0217f754
+_ZN15RockingMushroom18AdvanceUntilRiddenEi kind:function(arm,size=0x58) addr:0x0217f78c
+_ZN15RockingMushroom15IsPlayerOnLinesEv kind:function(arm,size=0x48) addr:0x0217f7e4
+_ZN15RockingMushroom12RefreshLinesEP11PlaneVectori kind:function(arm,size=0x13c) addr:0x0217f82c
+_ZN15RockingMushroom18AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x0217f968
+_ZN15RockingMushroom14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x0217f9a4
+_ZN15RockingMushroom26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x1c) addr:0x0217fa88
+_Z24LoadRockingMushroomFilesv kind:function(arm,size=0x24) addr:0x0217faa4
+_Z21CreateRockingMushroomv kind:function(arm,size=0x100) addr:0x0217fac8
+_ZN24TravelingRockingMushroomD1Ev kind:function(arm,size=0xe0) addr:0x0217fbc8 weak
+_ZN24TravelingRockingMushroomD0Ev kind:function(arm,size=0xe8) addr:0x0217fca8 weak
+_ZN24TravelingRockingMushroom18AdvanceNormalStateEv kind:function(arm,size=0x5c) addr:0x0217fd90
+_ZN24TravelingRockingMushroom15TryInitOnCreateEv kind:function(arm,size=0x13c) addr:0x0217fdec
+_ZN24TravelingRockingMushroom13AdvanceTravelEv kind:function(arm,size=0x2cc) addr:0x0217ff28
+_ZN24TravelingRockingMushroom28AdvanceUntilRiddenThenTravelEv kind:function(arm,size=0xa4) addr:0x021801f4
+_ZN24TravelingRockingMushroom27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x02180298
+_ZN24TravelingRockingMushroom14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x021802e0
+_Z30CreateTravelingRockingMushroomv kind:function(arm,size=0x154) addr:0x0218036c
+_ZN14SeesawMushroomD1Ev kind:function(arm,size=0x110) addr:0x021804c0 weak
+_ZN14SeesawMushroomD0Ev kind:function(arm,size=0x118) addr:0x021805d0 weak
+_ZN14SeesawMushroom7ReleaseEv kind:function(arm,size=0x28) addr:0x021806e8
+_ZN14SeesawMushroom10DrawObjectEv kind:function(arm,size=0x44) addr:0x02180710
+_ZN14SeesawMushroom18AdvanceNormalStateEv kind:function(arm,size=0x1c4) addr:0x02180754
+_ZN14SeesawMushroom15TryInitOnCreateEv kind:function(arm,size=0x1f4) addr:0x02180918
+_ZN14SeesawMushroom30ComputeRiderAccelerationOrHoldEv kind:function(arm,size=0xc8) addr:0x02180b0c
+_ZN14SeesawMushroom28ComputeRestoringAccelerationEv kind:function(arm,size=0x20) addr:0x02180bd4
+_ZN14SeesawMushroom19RefreshLinesAtAngleEt kind:function(arm,size=0x300) addr:0x02180bf4
+_ZN14SeesawMushroom26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x18) addr:0x02180ef4
+_Z23LoadSeesawMushroomFilesv kind:function(arm,size=0x18) addr:0x02180f0c
+_Z20CreateSeesawMushroomv kind:function(arm,size=0x104) addr:0x02180f24
+_ZN18RideHeightMushroomD1Ev kind:function(arm,size=0xa4) addr:0x02181028 weak
+_ZN18RideHeightMushroomD0Ev kind:function(arm,size=0xac) addr:0x021810cc weak
+_ZN18RideHeightMushroom7ReleaseEv kind:function(arm,size=0x18) addr:0x02181178
+_ZN18RideHeightMushroom10DrawObjectEv kind:function(arm,size=0x40) addr:0x02181190
+_ZN18RideHeightMushroom18AdvanceNormalStateEv kind:function(arm,size=0x78) addr:0x021811d0
+_ZN18RideHeightMushroom15TryInitOnCreateEv kind:function(arm,size=0x338) addr:0x02181248
+_ZN18RideHeightMushroom16AdvanceVanishingEi kind:function(arm,size=0x74) addr:0x02181580
+_ZN18RideHeightMushroom24AdvanceTowardStartHeightEi kind:function(arm,size=0x104) addr:0x021815f4
+_ZN18RideHeightMushroom25AdvanceTowardRiddenHeightEi kind:function(arm,size=0x11c) addr:0x021816f8
+_ZN18RideHeightMushroom27AdvanceOneWayToRiddenHeightEi kind:function(arm,size=0x98) addr:0x02181814
+_ZN18RideHeightMushroom18AdvanceUntilRiddenEi kind:function(arm,size=0xf0) addr:0x021818ac
+_ZN18RideHeightMushroom14AdvanceRemovedEi kind:function(arm,size=0xe4) addr:0x0218199c
+_ZN18RideHeightMushroom19StartParticlesAtTopEv kind:function(arm,size=0x58) addr:0x02181a80
+_ZN18RideHeightMushroom19GetRiderContactCodeEv kind:function(arm,size=0x58) addr:0x02181ad8
+_ZN18RideHeightMushroom14StartMoveSoundEv kind:function(arm,size=0x7c) addr:0x02181b30
+_ZN18RideHeightMushroom19AdvanceHeightTowardEi kind:function(arm,size=0xe8) addr:0x02181bac
+_ZN18RideHeightMushroom12RefreshLinesEP11PlaneVectori kind:function(arm,size=0x50) addr:0x02181c94
+_ZN18RideHeightMushroom11RemoveLinesEv kind:function(arm,size=0x24) addr:0x02181ce4
+_ZN18RideHeightMushroom8AddLinesEv kind:function(arm,size=0x24) addr:0x02181d08
+_ZN18RideHeightMushroom24ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function(arm,size=0xc) addr:0x02181d2c
+_Z30ResolveRideHeightPlayerContactP8ColliderS0_ kind:function(arm,size=0x38) addr:0x02181d38
+_ZN18RideHeightMushroom18AdvanceCurrentFuncEi kind:function(arm,size=0x34) addr:0x02181d70
+_ZN18RideHeightMushroom14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xd4) addr:0x02181da4
+_ZN18RideHeightMushroom28FlushBufferAndDrawAtPositionEv kind:function(arm,size=0x30) addr:0x02181e78
+_ZN18RideHeightMushroom7NopDrawEv kind:function(arm,size=0x4) addr:0x02181ea8
+_ZN18RideHeightMushroom26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x1c) addr:0x02181eac
+_Z27LoadRideHeightMushroomFilesv kind:function(arm,size=0x18) addr:0x02181ec8
+_Z24CreateRideHeightMushroomv kind:function(arm,size=0x80) addr:0x02181ee0
+_ZN15PulsingMushroomD1Ev kind:function(arm,size=0xfc) addr:0x02181f60 weak
+_ZN15PulsingMushroomD0Ev kind:function(arm,size=0x104) addr:0x0218205c weak
+_ZN15PulsingMushroom7ReleaseEv kind:function(arm,size=0x28) addr:0x02182160
+_ZN15PulsingMushroom10DrawObjectEv kind:function(arm,size=0x34) addr:0x02182188
+_ZN15PulsingMushroom18AdvanceNormalStateEv kind:function(arm,size=0x78) addr:0x021821bc
+_ZN15PulsingMushroom15TryInitOnCreateEv kind:function(arm,size=0x21c) addr:0x02182234
+_ZN15PulsingMushroom25EnterStateByCyclePositionEv kind:function(arm,size=0x384) addr:0x02182450
+_ZN15PulsingMushroom30AdvanceHoldAfterQuiverNarrowedEv kind:function(arm,size=0x6c) addr:0x021827d4
+_ZN15PulsingMushroom21AdvanceQuiverNarrowedEv kind:function(arm,size=0xbc) addr:0x02182840
+_ZN15PulsingMushroom19AdvanceHoldNarrowedEv kind:function(arm,size=0x74) addr:0x021828fc
+_ZN15PulsingMushroom13AdvanceNarrowEv kind:function(arm,size=0xb4) addr:0x02182970
+_ZN15PulsingMushroom29AdvanceHoldAfterQuiverWidenedEv kind:function(arm,size=0x6c) addr:0x02182a24
+_ZN15PulsingMushroom20AdvanceQuiverWidenedEv kind:function(arm,size=0xd0) addr:0x02182a90
+_ZN15PulsingMushroom18AdvanceHoldWidenedEv kind:function(arm,size=0x74) addr:0x02182b60
+_ZN15PulsingMushroom12AdvanceWidenEv kind:function(arm,size=0xc0) addr:0x02182bd4
+_ZN15PulsingMushroom28RefreshLinesAndRescaleRidersEv kind:function(arm,size=0x18) addr:0x02182c94
+_ZN15PulsingMushroom21RescaleRiderDistancesEv kind:function(arm,size=0x3c0) addr:0x02182cac
+_ZN15PulsingMushroom19func_ov090_0218306cEP14LineAttachment kind:function(arm,size=0x38) addr:0x0218306c
+_ZN15PulsingMushroom12RefreshLinesEv kind:function(arm,size=0x50) addr:0x021830a4
+_ZN15PulsingMushroom35ComputeExtraWidthAndSetCapThicknessEt kind:function(arm,size=0x78) addr:0x021830f4
+_ZN15PulsingMushroom18AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x0218316c
+_ZN15PulsingMushroom14SetCurrentFuncEMS_FivEi kind:function(arm,size=0xe4) addr:0x021831a8
+_ZN15PulsingMushroom26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x18) addr:0x0218328c
+_Z24LoadPulsingMushroomFilesv kind:function(arm,size=0x18) addr:0x021832a4
+_Z21CreatePulsingMushroomv kind:function(arm,size=0xf8) addr:0x021832bc
+_ZN14SpringMushroomD1Ev kind:function(arm,size=0xfc) addr:0x021833b4 weak
+_ZN14SpringMushroomD0Ev kind:function(arm,size=0x104) addr:0x021834b0 weak
+_ZN14SpringMushroom7ReleaseEv kind:function(arm,size=0x1c) addr:0x021835b4
+_ZN14SpringMushroom10DrawObjectEv kind:function(arm,size=0x40) addr:0x021835d0
+_ZN14SpringMushroom18AdvanceNormalStateEv kind:function(arm,size=0x120) addr:0x02183610
+_ZN14SpringMushroom15TryInitOnCreateEv kind:function(arm,size=0x188) addr:0x02183730
+_ZN14SpringMushroom27LaunchPlayersAndStartSpringEv kind:function(arm,size=0xec) addr:0x021838b8
+_ZN14SpringMushroom19RefreshDisplacementEv kind:function(arm,size=0x44) addr:0x021839a4
+_ZN14SpringMushroom26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x18) addr:0x021839e8
+_Z23LoadSpringMushroomFilesv kind:function(arm,size=0x18) addr:0x02183a00
+_Z20CreateSpringMushroomv kind:function(arm,size=0xd8) addr:0x02183a18
 _ZN15TiltingMushroomD1Ev kind:function(arm,size=0xfc) addr:0x02183af0 weak
 _ZN15TiltingMushroomD0Ev kind:function(arm,size=0x104) addr:0x02183bec weak
 _ZN15TiltingMushroom7ReleaseEv kind:function(arm,size=0x8) addr:0x02183cf0
@@ -185,25 +185,25 @@ _ZN10StalkStrip28SetStripAndDrawTexturedStripEP6Vectort kind:function(arm,size=0
 _ZN10StalkStrip18RefreshStripPointsEP6Vectori kind:function(arm,size=0x228) addr:0x02184890
 _ZN10StalkStrip17ReadTextureParamsEi kind:function(arm,size=0x48) addr:0x02184ab8
 _Z21CreateTiltingMushroomv kind:function(arm,size=0xb4) addr:0x02184b00
-data_ov090_02184bb4 kind:data(word[3]) addr:0x02184bb4
+gCapTextureFileIds kind:data(word[3]) addr:0x02184bb4
 gFileIdsOv090 kind:data(word[2]) addr:0x02184bc0
-data_ov090_02184bc8 kind:data(word[2]) addr:0x02184bc8
-data_ov090_02184bd0 kind:data(word[3]) addr:0x02184bd0
-data_ov090_02184bdc kind:data(word[7]) addr:0x02184bdc
-data_ov090_02184bf8 kind:data(word[2]) addr:0x02184bf8
+gMinHeights kind:data(word[2]) addr:0x02184bc8
+gTravelingBounds kind:data(word[3]) addr:0x02184bd0
+gRideHeightMushroomColliderParams kind:data(word[7]) addr:0x02184bdc
+gExtraWidthAmplitudes kind:data(word[2]) addr:0x02184bf8
 gAngleAccelerations kind:data(any) addr:0x02184c00
 __sinit_code_0217fbc8_ov090.cpp kind:function(arm,size=0x50) addr:0x02184c08 local
 .p__sinit_code_0217fbc8_ov090.cpp kind:data(word) addr:0x02184c58 local
-_ZTV18UnkStruct_0217e0a8 kind:data(word[4]) addr:0x02184c60
+_ZTV21RockingMushroomDrawer kind:data(word[4]) addr:0x02184c60
 @3922 kind:data(any) addr:0x02184c70 local
 @3918 kind:data(any) addr:0x02184c78 local
 @3877 kind:data(any) addr:0x02184c80 local
-data_ov090_02184c88 kind:data(any) addr:0x02184c88 ambiguous
+gRockingMushroomRecord kind:data(any) addr:0x02184c88 ambiguous
 @3755 kind:data(any) addr:0x02184da8 local
 @3757 kind:data(any) addr:0x02184db0 local
-data_ov090_02184db8 kind:data(any) addr:0x02184db8 ambiguous
-_ZTV18UnkStruct_02184dcc kind:data(word[69]) addr:0x02184dc4
-data_ov090_02184ed8 kind:data(any) addr:0x02184ed8 ambiguous
+gTravelingRockingMushroomRecord kind:data(any) addr:0x02184db8 ambiguous
+_ZTV24TravelingRockingMushroom kind:data(word[69]) addr:0x02184dc4
+gSeesawMushroomRecord kind:data(any) addr:0x02184ed8 ambiguous
 @3760 kind:data(any) addr:0x02184ff8 local
 @3754 kind:data(any) addr:0x02185000 local
 @3856 kind:data(any) addr:0x02185008 local
@@ -222,7 +222,7 @@ data_ov090_02184ed8 kind:data(any) addr:0x02184ed8 ambiguous
 @3778 kind:data(any) addr:0x02185070 local
 @3772 kind:data(any) addr:0x02185078 local
 @3766 kind:data(any) addr:0x02185080 local
-data_ov090_02185088 kind:data(any) addr:0x02185088 ambiguous
+gRideHeightMushroomRecord kind:data(any) addr:0x02185088 ambiguous
 @4102 kind:data(any) addr:0x021851a8 local
 @4135 kind:data(any) addr:0x021851b0 local
 @4132 kind:data(any) addr:0x021851b8 local
@@ -240,16 +240,16 @@ data_ov090_02185088 kind:data(any) addr:0x02185088 ambiguous
 @3985 kind:data(any) addr:0x02185218 local
 @3966 kind:data(any) addr:0x02185220 local
 @3764 kind:data(any) addr:0x02185228 local
-data_ov090_02185230 kind:data(any) addr:0x02185230 ambiguous
-data_ov090_02185350 kind:data(any) addr:0x02185350 ambiguous
+gPulsingMushroomRecord kind:data(any) addr:0x02185230 ambiguous
+gSpringMushroomRecord kind:data(any) addr:0x02185350 ambiguous
 @4023 kind:data(any) addr:0x02185470 local
 gTiltingMushroomRecord kind:data(any) addr:0x02185478 ambiguous
 data_ov090_02185484 kind:data(any) addr:0x02185484
 gDefaultFuncEntryOv090 kind:bss addr:0x021855e0
-data_ov090_021855e8 kind:bss(size=0x8) addr:0x021855e8
-_ZTV18UnkStruct_02184c9c kind:data(word[69]) addr:0x02184c94
-_ZTV18UnkStruct_02184eec kind:data(word[69]) addr:0x02184ee4
-_ZTV18UnkStruct_0218509c kind:data(word[69]) addr:0x02185094
-_ZTV18UnkStruct_02185244 kind:data(word[69]) addr:0x0218523c
-_ZTV18UnkStruct_02185364 kind:data(word[69]) addr:0x0218535c
+gTravelFuncEntry kind:bss(size=0x8) addr:0x021855e8
+_ZTV15RockingMushroom kind:data(word[69]) addr:0x02184c94
+_ZTV14SeesawMushroom kind:data(word[69]) addr:0x02184ee4
+_ZTV18RideHeightMushroom kind:data(word[69]) addr:0x02185094
+_ZTV15PulsingMushroom kind:data(word[69]) addr:0x0218523c
+_ZTV14SpringMushroom kind:data(word[69]) addr:0x0218535c
 _ZTV15TiltingMushroom kind:data(any) addr:0x021854cc

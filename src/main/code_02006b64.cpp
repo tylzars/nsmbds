@@ -80,10 +80,10 @@ extern u8 data_ov023_0213ed38[];
 extern u8 gKaitenWakuRecord[];
 extern u8 gKaitenAmiRecord[];
 extern u8 data_ov010_02125088[];
-extern u8 data_ov087_0217f75c[];
-extern u8 data_ov087_0217f738[];
-extern u8 data_ov087_0217f750[];
-extern u8 data_ov087_0217f744[];
+extern u8 gFirstWaterCurrentRecord[];
+extern u8 gSecondWaterCurrentRecord[];
+extern u8 gThirdWaterCurrentRecord[];
+extern u8 gFourthWaterCurrentRecord[];
 extern u8 data_ov068_02179180[];
 extern u8 data_ov024_0213f450[];
 extern u8 data_ov024_0213f45c[];
@@ -219,16 +219,16 @@ extern u8 data_ov121_0218e0d0[];
 extern u8 data_ov088_021821a0[];
 extern u8 gMHoleRecord[];
 extern u8 data_ov097_02188970[];
-extern u8 data_ov090_02184c88[];
-extern u8 data_ov090_02184ed8[];
-extern u8 data_ov090_02185088[];
+extern u8 gRockingMushroomRecord[];
+extern u8 gSeesawMushroomRecord[];
+extern u8 gRideHeightMushroomRecord[];
 extern u8 data_ov049_02147ff0[];
-extern u8 data_ov090_02185230[];
-extern u8 data_ov090_02185350[];
-extern u8 data_ov090_02184db8[];
+extern u8 gPulsingMushroomRecord[];
+extern u8 gSpringMushroomRecord[];
+extern u8 gTravelingRockingMushroomRecord[];
 extern u8 data_ov107_0218a870[];
 extern u8 gWTutaRecord[];
-extern u8 data_ov088_021822e0[];
+extern u8 gShiftingLiftRecord[];
 extern u8 data_ov118_02190034[];
 extern u8 data_ov116_0218efc0[];
 extern u8 data_ov060_021734e0[];
@@ -335,7 +335,7 @@ extern u8 data_ov025_02141a50[];
 extern u8 data_ov054_02170084[];
 extern u8 data_ov000_020c9388[];
 extern u8 data_ov052_0215c67c[];
-extern u8 data_ov009_020dabb4[];
+extern u8 gTitleFlasherRecord[];
 extern u8 data_ov009_020dac58[];
 extern u8 data_ov009_020dacdc[];
 extern u8 data_ov009_020daea0[];
@@ -470,10 +470,10 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             gKaitenWakuRecord,
                             gKaitenAmiRecord,
                             data_ov010_02125088,
-                            data_ov087_0217f75c,
-                            data_ov087_0217f738,
-                            data_ov087_0217f750,
-                            data_ov087_0217f744,
+                            gFirstWaterCurrentRecord,
+                            gSecondWaterCurrentRecord,
+                            gThirdWaterCurrentRecord,
+                            gFourthWaterCurrentRecord,
                             data_ov068_02179180,
                             data_ov024_0213f450,
                             data_ov024_0213f45c,
@@ -609,16 +609,16 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov088_021821a0,
                             gMHoleRecord,
                             data_ov097_02188970,
-                            data_ov090_02184c88,
-                            data_ov090_02184ed8,
-                            data_ov090_02185088,
+                            gRockingMushroomRecord,
+                            gSeesawMushroomRecord,
+                            gRideHeightMushroomRecord,
                             data_ov049_02147ff0,
-                            data_ov090_02185230,
-                            data_ov090_02185350,
-                            data_ov090_02184db8,
+                            gPulsingMushroomRecord,
+                            gSpringMushroomRecord,
+                            gTravelingRockingMushroomRecord,
                             data_ov107_0218a870,
                             gWTutaRecord,
-                            data_ov088_021822e0,
+                            gShiftingLiftRecord,
                             data_ov118_02190034,
                             data_ov116_0218efc0,
                             data_ov060_021734e0,
@@ -725,7 +725,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov054_02170084,
                             data_ov000_020c9388,
                             data_ov052_0215c67c,
-                            data_ov009_020dabb4,
+                            gTitleFlasherRecord,
                             data_ov009_020dac58,
                             data_ov009_020dacdc,
                             data_ov009_020daea0,

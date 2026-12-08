@@ -2925,7 +2925,7 @@ void TitleSequence::LoadFilesAndInitEmitterManagers() {
     LoadShellGreenBNsbmd();
     LoadSLogoNsbmd();
     LoadPeachFiles();
-    func_ov009_020d49dc();
+    NopLoadTitleFlasherFiles();
     LoadMatTextureParamsCallback();
     LoadKinojiFiles();
     func_ov009_020d8cb0();
@@ -2950,7 +2950,7 @@ void TitleSequence::CreateChildren() {
         (UnkStruct_020d52d0 *) CreateWithStartValues(0x132, data_ov009_020dbba8->mUnk_08, 0, 0, 0, 0);
     koopajrDemo->mCreator = this;
     mKoopajr = koopajrDemo;
-    UnkStruct_020d5238 *v4 = (UnkStruct_020d5238 *) CreateWithStartValues(0x131, 0, 0, 0, 0, 0);
+    TitleFlasher *v4 = (TitleFlasher *) CreateWithStartValues(0x131, 0, 0, 0, 0, 0);
     v4->mCreator = this;
     mUnk_024 = v4;
     ShellGreenB *shellGreenB = (ShellGreenB *) CreateWithStartValues(0x133, 0, 0, 0, 0, 0);
@@ -2999,7 +2999,7 @@ void TitleSequence::ResetAndEnterHiddenState() {
     func_ov009_020d58ac(mKoopajr);
     func_ov009_020d7c3c(mPeach);
     func_ov009_020d5cd8(mShellGreenB);
-    func_ov009_020d4bd8(mUnk_024);
+    ResetTitleFlasher(mUnk_024);
     func_ov009_020d8514(mKinoji);
     func_ov009_020d8bb8(mSLogo);
     func_ov009_020d8f1c(mFirstHana);
@@ -3253,7 +3253,7 @@ void TitleSequence::SkipToLogoScreen() {
     mTransitionRequest.Request(transitionKind, 0);
     mScrollSpeed = 0;
     SetState(nextState);
-    func_ov009_020d4bd8(mUnk_024);
+    ResetTitleFlasher(mUnk_024);
     mViewOscillation.Reset();
     mSkipUpdate = 1;
 }

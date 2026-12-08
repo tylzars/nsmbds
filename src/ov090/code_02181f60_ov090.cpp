@@ -32,26 +32,26 @@
 inline Vector::Vector() {}
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
-ProcessKindRecord data_ov090_02185230 = {{func_ov090_021832bc, 0xc1, 0xef}, func_ov090_021832a4};
+ProcessKindRecord gPulsingMushroomRecord = {{CreatePulsingMushroom, 0xc1, 0xef}, LoadPulsingMushroomFiles};
 
-static inline void func_ov090_02182cac_inline(UnkStruct_02185244 *p) {
+static inline void func_ov090_02182cac_inline(PulsingMushroom *p) {
     s64 v1;
     LineAttachment *v2;
-    if (p->mCurrentFunc == &UnkStruct_02185244::func_ov090_02182970) {
-        s32 v5 = p->mUnk_6fc;
-        s32 v6 = p->mUnk_6f4;
+    if (p->mCurrentFunc == &PulsingMushroom::AdvanceNarrow) {
+        s32 v5 = p->mPrevExtraWidth;
+        s32 v6 = p->mExtraWidth;
         if (v5 > -0x1000 && v5 < 0x1000) {
             v1 = v6 << 20;
         } else {
             v1 = FX_InvFx64c(v6, v5);
         }
-        for (v2 = p->mUnk_3f4[2].mUnk_10; v2 != 0; v2 = v2->mNextObject) {
+        for (v2 = p->mLines[2].mUnk_10; v2 != 0; v2 = v2->mNextObject) {
             if (p->func_ov090_0218306c(v2) != 0) {
                 v2->mAttachFlags = v2->mAttachFlags | 8;
             } else {
-                s32 v3 = v2->mLineDistance - p->mUnk_6fc / 2 - 0x19509;
+                s32 v3 = v2->mLineDistance - p->mPrevExtraWidth / 2 - 0x19509;
                 s32 v4 = (((s64) v1 * v3 + 0x80000000LL) >> 32);
-                v4 += p->mUnk_6f4 / 2;
+                v4 += p->mExtraWidth / 2;
                 v4 += 0x19509;
                 if (v4 < 0) {
                     v4 = 0;
@@ -59,23 +59,23 @@ static inline void func_ov090_02182cac_inline(UnkStruct_02185244 *p) {
                 v2->mLineDistance = v4;
             }
         }
-        for (v2 = p->mUnk_3f4[0].mUnk_10; v2 != 0; v2 = v2->mNextObject) {
+        for (v2 = p->mLines[0].mUnk_10; v2 != 0; v2 = v2->mNextObject) {
             if (p->func_ov090_0218306c(v2) != 0) {
                 v2->mAttachFlags = v2->mAttachFlags | 8;
             } else {
-                s32 v3 = v2->mLineDistance - p->mUnk_6fc / 2 - 0xe000;
+                s32 v3 = v2->mLineDistance - p->mPrevExtraWidth / 2 - 0xe000;
                 s32 v4 = (((s64) v1 * v3 + 0x80000000LL) >> 32);
-                v4 += p->mUnk_6f4 / 2;
+                v4 += p->mExtraWidth / 2;
                 v4 += 0xe000;
                 v2->mLineDistance = v4;
             }
         }
-        for (v2 = p->mUnk_3f4[1].mUnk_10; v2 != 0; v2 = v2->mNextObject) {
+        for (v2 = p->mLines[1].mUnk_10; v2 != 0; v2 = v2->mNextObject) {
             if (p->func_ov090_0218306c(v2) != 0) {
                 v2->mAttachFlags = v2->mAttachFlags | 8;
             } else {
-                s32 v3 = v2->mLineDistance + p->mUnk_6fc / 2 + 0xe000;
-                s32 v4 = (s32) (((s64) v1 * v3 + 0x80000000LL) >> 32) - p->mUnk_6f4 / 2 - 0xe000;
+                s32 v3 = v2->mLineDistance + p->mPrevExtraWidth / 2 + 0xe000;
+                s32 v4 = (s32) (((s64) v1 * v3 + 0x80000000LL) >> 32) - p->mExtraWidth / 2 - 0xe000;
                 if (v4 > 0xb509) {
                     v4 = 0xb509;
                 }
@@ -83,8 +83,8 @@ static inline void func_ov090_02182cac_inline(UnkStruct_02185244 *p) {
             }
         }
     } else {
-        v1 = FX_InvFx64c(p->mUnk_6f4 + 0x32a12, p->mUnk_6fc + 0x32a12);
-        for (v2 = p->mUnk_3f4[2].mUnk_10; v2 != 0; v2 = v2->mNextObject) {
+        v1 = FX_InvFx64c(p->mExtraWidth + 0x32a12, p->mPrevExtraWidth + 0x32a12);
+        for (v2 = p->mLines[2].mUnk_10; v2 != 0; v2 = v2->mNextObject) {
             if (p->func_ov090_0218306c(v2) != 0) {
                 v2->mAttachFlags = v2->mAttachFlags | 8;
             } else {
@@ -95,7 +95,7 @@ static inline void func_ov090_02182cac_inline(UnkStruct_02185244 *p) {
                 v2->mLineDistance = v3;
             }
         }
-        for (v2 = p->mUnk_3f4[0].mUnk_10; v2 != 0; v2 = v2->mNextObject) {
+        for (v2 = p->mLines[0].mUnk_10; v2 != 0; v2 = v2->mNextObject) {
             if (p->func_ov090_0218306c(v2) != 0) {
                 v2->mAttachFlags = v2->mAttachFlags | 8;
             } else {
@@ -104,16 +104,16 @@ static inline void func_ov090_02182cac_inline(UnkStruct_02185244 *p) {
             }
         }
         s32 v7 = 0xb509;
-        for (v2 = p->mUnk_3f4[1].mUnk_10; v2 != 0; v2 = v2->mNextObject) {
+        for (v2 = p->mLines[1].mUnk_10; v2 != 0; v2 = v2->mNextObject) {
             if (p->func_ov090_0218306c(v2) != 0) {
                 v2->mAttachFlags = v2->mAttachFlags | 8;
             } else {
                 s32 v3 = v2->mLineDistance + v7;
-                v3 += p->mUnk_6fc;
+                v3 += p->mPrevExtraWidth;
                 v3 += 0x1c000;
                 s32 v4 = (((s64) v1 * v3 + 0x80000000LL) >> 32);
                 v4 -= v7;
-                v4 -= p->mUnk_6f4;
+                v4 -= p->mExtraWidth;
                 v4 -= 0x1c000;
                 if (v4 > v7) {
                     v4 = v7;
@@ -128,43 +128,43 @@ static inline s32 func_ov090_021830a4_inline(const s32 &a) {
     return (a >> 1) + 0xe000;
 }
 
-Process *func_ov090_021832bc(void) {
-    return new UnkStruct_02185244;
+Process *CreatePulsingMushroom(void) {
+    return new PulsingMushroom;
 }
 
-BOOL func_ov090_021832a4(void) {
-    func_ov090_0217e878();
+BOOL LoadPulsingMushroomFiles(void) {
+    LoadPulsingMushroomDrawerFiles();
     return ResetNextZIndex();
 }
 
-s32 UnkStruct_02185244::TryCreateModelsOrLocateTex() {
-    return mUnk_544.func_ov090_0217e854();
+s32 PulsingMushroom::TryCreateModelsOrLocateTex() {
+    return mDrawer.TryLocateTextures();
 }
 
-BOOL UnkStruct_02185244::SetCurrentFunc(Unk02185244Fn newFunc, s32 b) {
+BOOL PulsingMushroom::SetCurrentFunc(Unk02185244Fn newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
-            (this->*(BOOL(UnkStruct_02185244::*)(s32)) mCurrentFunc)(b);
+            (this->*(BOOL(PulsingMushroom::*)(s32)) mCurrentFunc)(b);
         }
         mCurrentFunc = newFunc;
         mCurrentFuncStep = 0;
-        (this->*(BOOL(UnkStruct_02185244::*)(s32)) mCurrentFunc)(b);
+        (this->*(BOOL(PulsingMushroom::*)(s32)) mCurrentFunc)(b);
     }
     return TRUE;
 }
 
-void UnkStruct_02185244::AdvanceCurrentFunc(s32 a) {
-    (this->*(BOOL(UnkStruct_02185244::*)(s32)) mCurrentFunc)(a);
+void PulsingMushroom::AdvanceCurrentFunc(s32 a) {
+    (this->*(BOOL(PulsingMushroom::*)(s32)) mCurrentFunc)(a);
 }
 
-s32 UnkStruct_02185244::func_ov090_021830f4(u16 a) {
-    s16 v1 = data_02080304[(a >> 4) * 2 + 1];
-    s32 v2 = mUnk_6f0;
-    s32 v4 = MUL_FIXED12_ROUNDED(v2, -v1);
-    v4 += v2;
-    mUnk_544.func_ov090_0217e734(MUL_FIXED12_ROUNDED(mUnk_700, v1) + 0x18000);
-    return v4;
+s32 PulsingMushroom::ComputeExtraWidthAndSetCapThickness(u16 widthAngle) {
+    s16 cosine = data_02080304[(widthAngle >> 4) * 2 + 1];
+    s32 extraWidthAmplitude = mExtraWidthAmplitude;
+    s32 extraWidth = MUL_FIXED12_ROUNDED(extraWidthAmplitude, -cosine);
+    extraWidth += extraWidthAmplitude;
+    mDrawer.SetCapThickness(MUL_FIXED12_ROUNDED(mCapThicknessAmplitude, cosine) + 0x18000);
+    return extraWidth;
 }
 
 static inline BOOL func_ov090_0218306c_inline(s32 a, s32 b) {
@@ -174,18 +174,18 @@ static inline BOOL func_ov090_0218306c_inline(s32 a, s32 b) {
     return FALSE;
 }
 
-void UnkStruct_02185244::func_ov090_021830a4() {
-    UnkStruct_020030e8 *v2 = mUnk_3f4;
-    s32 v1 = mUnk_6f4;
-    s32 v3 = (v1 >> 1) + 0xe000;
-    s32 v4 = -v3;
-    v2->func_0201bbe4(v4, v3);
-    s32 v6 = mUnk_704;
-    v2[1].mUnk_58 = PlaneVector(func_ov090_021830a4_inline(v1), v6);
-    func_ov000_020a8de8_inline(v2[2].mUnk_58, v4, v6);
+void PulsingMushroom::RefreshLines() {
+    UnkStruct_020030e8 *lines = mLines;
+    s32 extraWidth = mExtraWidth;
+    s32 halfWidth = (extraWidth >> 1) + 0xe000;
+    s32 negatedHalfWidth = -halfWidth;
+    lines->func_0201bbe4(negatedHalfWidth, halfWidth);
+    s32 height = mHeight;
+    lines[1].mUnk_58 = PlaneVector(func_ov090_021830a4_inline(extraWidth), height);
+    func_ov000_020a8de8_inline(lines[2].mUnk_58, negatedHalfWidth, height);
 }
 
-BOOL UnkStruct_02185244::func_ov090_0218306c(LineAttachment *a) {
+BOOL PulsingMushroom::func_ov090_0218306c(LineAttachment *a) {
     ReactiveObject *v1 = a->mOwner;
     if (func_ov090_0218306c_inline(v1->mGroup, 2)) {
         return func_ov090_0218306c_inline(v1->mBehaviorState, 9);
@@ -193,315 +193,315 @@ BOOL UnkStruct_02185244::func_ov090_0218306c(LineAttachment *a) {
     return FALSE;
 }
 
-void UnkStruct_02185244::func_ov090_02182cac() {
+void PulsingMushroom::RescaleRiderDistances() {
     func_ov090_02182cac_inline(this);
 }
 
-void UnkStruct_02185244::func_ov090_02182c94() {
-    func_ov090_02182cac();
-    func_ov090_021830a4();
+void PulsingMushroom::RefreshLinesAndRescaleRiders() {
+    RescaleRiderDistances();
+    RefreshLines();
 }
 
-BOOL UnkStruct_02185244::func_ov090_02182bd4() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 == -1) {
-        mUnk_708 = -0x8000;
+BOOL PulsingMushroom::AdvanceWiden() {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
+    } else if (funcStep == -1) {
+        mWidthAngle = -0x8000;
         mTimer = 80;
     } else {
         mTimer = mTimer - 1;
         if (mTimer == 0) {
-            SetCurrentFunc(&UnkStruct_02185244::func_ov090_02182b60, 0);
+            SetCurrentFunc(&PulsingMushroom::AdvanceHoldWidened, 0);
         } else {
-            mUnk_708 = mUnk_708 + 712;
-            if (mUnk_708 < 0) {
-                mUnk_708 = -0x8000;
+            mWidthAngle = mWidthAngle + 712;
+            if (mWidthAngle < 0) {
+                mWidthAngle = -0x8000;
             }
         }
-        mUnk_6f4 = func_ov090_021830f4(mUnk_708);
-        func_ov090_02182c94();
-        mUnk_6f8 = mUnk_6f4;
+        mExtraWidth = ComputeExtraWidthAndSetCapThickness(mWidthAngle);
+        RefreshLinesAndRescaleRiders();
+        mDrawExtraWidth = mExtraWidth;
     }
     return TRUE;
 }
 
-BOOL UnkStruct_02185244::func_ov090_02182b60() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 == -1) {
-        mUnk_70a = 0;
+BOOL PulsingMushroom::AdvanceHoldWidened() {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
+    } else if (funcStep == -1) {
+        mQuiverAngle = 0;
         mTimer = 32;
     } else {
         mTimer = mTimer - 1;
         if (mTimer == 0) {
-            SetCurrentFunc(&UnkStruct_02185244::func_ov090_02182a90, 0);
+            SetCurrentFunc(&PulsingMushroom::AdvanceQuiverWidened, 0);
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_02185244::func_ov090_02182a90() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+BOOL PulsingMushroom::AdvanceQuiverWidened() {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
         StartSoundId(0x12e, &mPos);
-    } else if (v1 == -1) {
-        mUnk_708 = -0x8000;
+    } else if (funcStep == -1) {
+        mWidthAngle = -0x8000;
         mTimer = 16;
     } else {
         mTimer = mTimer - 1;
         if (mTimer == 0) {
-            SetCurrentFunc(&UnkStruct_02185244::func_ov090_02182a24, 0);
+            SetCurrentFunc(&PulsingMushroom::AdvanceHoldAfterQuiverWidened, 0);
         } else {
-            s32 v3 = data_02080304[(mUnk_70a >> 4) * 2];
-            mUnk_70a += 0x800;
-            mUnk_6f8 = func_ov090_021830f4((u16) (v3 + (v3 >> 2)) + 0x8000);
+            s32 quiverSine = data_02080304[(mQuiverAngle >> 4) * 2];
+            mQuiverAngle += 0x800;
+            mDrawExtraWidth = ComputeExtraWidthAndSetCapThickness((u16) (quiverSine + (quiverSine >> 2)) + 0x8000);
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_02185244::func_ov090_02182a24() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 == -1) {
+BOOL PulsingMushroom::AdvanceHoldAfterQuiverWidened() {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
+    } else if (funcStep == -1) {
         mTimer = 46;
     } else {
         mTimer = mTimer - 1;
         if (mTimer == 0) {
-            SetCurrentFunc(&UnkStruct_02185244::func_ov090_02182970, 0);
+            SetCurrentFunc(&PulsingMushroom::AdvanceNarrow, 0);
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_02185244::func_ov090_02182970() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 == -1) {
-        mUnk_708 = 0;
+BOOL PulsingMushroom::AdvanceNarrow() {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
+    } else if (funcStep == -1) {
+        mWidthAngle = 0;
         mTimer = 80;
     } else {
         mTimer = mTimer - 1;
         if (mTimer == 0) {
-            SetCurrentFunc(&UnkStruct_02185244::func_ov090_021828fc, 0);
+            SetCurrentFunc(&PulsingMushroom::AdvanceHoldNarrowed, 0);
         } else {
-            mUnk_708 = mUnk_708 + 712;
-            if (mUnk_708 >= 0) {
-                mUnk_708 = 0;
+            mWidthAngle = mWidthAngle + 712;
+            if (mWidthAngle >= 0) {
+                mWidthAngle = 0;
             }
         }
-        mUnk_6f4 = func_ov090_021830f4(mUnk_708);
-        func_ov090_02182c94();
-        mUnk_6f8 = mUnk_6f4;
+        mExtraWidth = ComputeExtraWidthAndSetCapThickness(mWidthAngle);
+        RefreshLinesAndRescaleRiders();
+        mDrawExtraWidth = mExtraWidth;
     }
     return TRUE;
 }
 
-BOOL UnkStruct_02185244::func_ov090_021828fc() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 == -1) {
-        mUnk_70a = 0;
+BOOL PulsingMushroom::AdvanceHoldNarrowed() {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
+    } else if (funcStep == -1) {
+        mQuiverAngle = 0;
         mTimer = 32;
     } else {
         mTimer = mTimer - 1;
         if (mTimer == 0) {
-            SetCurrentFunc(&UnkStruct_02185244::func_ov090_02182840, 0);
+            SetCurrentFunc(&PulsingMushroom::AdvanceQuiverNarrowed, 0);
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_02185244::func_ov090_02182840() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+BOOL PulsingMushroom::AdvanceQuiverNarrowed() {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
         StartSoundId(0x12d, &mPos);
-    } else if (v1 == -1) {
-        mUnk_708 = 0;
+    } else if (funcStep == -1) {
+        mWidthAngle = 0;
         mTimer = 16;
     } else {
         mTimer = mTimer - 1;
         if (mTimer == 0) {
-            SetCurrentFunc(&UnkStruct_02185244::func_ov090_021827d4, 0);
+            SetCurrentFunc(&PulsingMushroom::AdvanceHoldAfterQuiverNarrowed, 0);
         } else {
-            s32 v3 = data_02080304[(mUnk_70a >> 4) * 2];
-            mUnk_70a += 0x800;
-            mUnk_6f8 = func_ov090_021830f4(v3 + (v3 >> 2));
+            s32 quiverSine = data_02080304[(mQuiverAngle >> 4) * 2];
+            mQuiverAngle += 0x800;
+            mDrawExtraWidth = ComputeExtraWidthAndSetCapThickness(quiverSine + (quiverSine >> 2));
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_02185244::func_ov090_021827d4() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 == -1) {
+BOOL PulsingMushroom::AdvanceHoldAfterQuiverNarrowed() {
+    s8 funcStep = mCurrentFuncStep;
+    if (funcStep == 0) {
+        mCurrentFuncStep = funcStep + 1;
+    } else if (funcStep == -1) {
         mTimer = 46;
     } else {
         mTimer = mTimer - 1;
         if (mTimer == 0) {
-            SetCurrentFunc(&UnkStruct_02185244::func_ov090_02182bd4, 0);
+            SetCurrentFunc(&PulsingMushroom::AdvanceWiden, 0);
         }
     }
     return TRUE;
 }
 
-void UnkStruct_02185244::func_ov090_02182450() {
-    s32 v3;
-    s32 v1 = data_02088bd8;
+void PulsingMushroom::EnterStateByCyclePosition() {
+    s32 quiverSine;
+    s32 counterValue = data_02088bd8;
     if ((mUnk_08 & 0x10) != 0) {
-        v1 = v1 + 174;
+        counterValue = counterValue + 174;
     }
-    u32 v2 = FX_ModS32(v1 & 0x7fffffff, 348);
-    if (v2 < 80) {
-        mUnk_708 = 0;
-        mTimer = 80 - v2;
-        SetCurrentFunc(&UnkStruct_02185244::func_ov090_021828fc, 0);
-        mUnk_6f4 = func_ov090_021830f4(mUnk_708);
-        mUnk_6f8 = mUnk_6f4;
+    u32 cyclePosition = FX_ModS32(counterValue & 0x7fffffff, 348);
+    if (cyclePosition < 80) {
+        mWidthAngle = 0;
+        mTimer = 80 - cyclePosition;
+        SetCurrentFunc(&PulsingMushroom::AdvanceHoldNarrowed, 0);
+        mExtraWidth = ComputeExtraWidthAndSetCapThickness(mWidthAngle);
+        mDrawExtraWidth = mExtraWidth;
         return;
     }
-    if (v2 < 112) {
-        mUnk_708 = 0;
-        mUnk_70a = (v2 - 80) << 11;
-        v3 = data_02080304[(mUnk_70a >> 4) * 2];
-        v3 += v3 >> 2;
-        mTimer = 112 - v2;
-        SetCurrentFunc(&UnkStruct_02185244::func_ov090_02182840, 0);
-        mUnk_6f4 = func_ov090_021830f4(mUnk_708);
-        mUnk_6f8 = func_ov090_021830f4(v3);
+    if (cyclePosition < 112) {
+        mWidthAngle = 0;
+        mQuiverAngle = (cyclePosition - 80) << 11;
+        quiverSine = data_02080304[(mQuiverAngle >> 4) * 2];
+        quiverSine += quiverSine >> 2;
+        mTimer = 112 - cyclePosition;
+        SetCurrentFunc(&PulsingMushroom::AdvanceQuiverNarrowed, 0);
+        mExtraWidth = ComputeExtraWidthAndSetCapThickness(mWidthAngle);
+        mDrawExtraWidth = ComputeExtraWidthAndSetCapThickness(quiverSine);
         return;
     }
-    if (v2 < 128) {
-        mUnk_708 = 0;
-        mTimer = 128 - v2;
-        SetCurrentFunc(&UnkStruct_02185244::func_ov090_021827d4, 0);
-        mUnk_6f4 = func_ov090_021830f4(mUnk_708);
-        mUnk_6f8 = mUnk_6f4;
+    if (cyclePosition < 128) {
+        mWidthAngle = 0;
+        mTimer = 128 - cyclePosition;
+        SetCurrentFunc(&PulsingMushroom::AdvanceHoldAfterQuiverNarrowed, 0);
+        mExtraWidth = ComputeExtraWidthAndSetCapThickness(mWidthAngle);
+        mDrawExtraWidth = mExtraWidth;
         return;
     }
-    if (v2 < 174) {
-        mUnk_708 = (v2 - 128) * 712;
-        mTimer = 174 - v2;
-        SetCurrentFunc(&UnkStruct_02185244::func_ov090_02182bd4, 0);
-        mUnk_6f4 = func_ov090_021830f4(mUnk_708);
-        mUnk_6f8 = mUnk_6f4;
+    if (cyclePosition < 174) {
+        mWidthAngle = (cyclePosition - 128) * 712;
+        mTimer = 174 - cyclePosition;
+        SetCurrentFunc(&PulsingMushroom::AdvanceWiden, 0);
+        mExtraWidth = ComputeExtraWidthAndSetCapThickness(mWidthAngle);
+        mDrawExtraWidth = mExtraWidth;
         return;
     }
-    if (v2 < 254) {
-        mUnk_708 = -0x8000;
-        mTimer = 254 - v2;
-        SetCurrentFunc(&UnkStruct_02185244::func_ov090_02182b60, 0);
-        mUnk_6f4 = func_ov090_021830f4(mUnk_708);
-        mUnk_6f8 = mUnk_6f4;
+    if (cyclePosition < 254) {
+        mWidthAngle = -0x8000;
+        mTimer = 254 - cyclePosition;
+        SetCurrentFunc(&PulsingMushroom::AdvanceHoldWidened, 0);
+        mExtraWidth = ComputeExtraWidthAndSetCapThickness(mWidthAngle);
+        mDrawExtraWidth = mExtraWidth;
         return;
     }
-    if (v2 < 286) {
-        mUnk_708 = -0x8000;
-        mUnk_70a = (v2 - 254) << 11;
-        v3 = data_02080304[(mUnk_70a >> 4) * 2];
-        mTimer = 286 - v2;
-        v3 += v3 >> 2;
-        SetCurrentFunc(&UnkStruct_02185244::func_ov090_02182a90, 0);
-        mUnk_6f4 = func_ov090_021830f4(mUnk_708);
-        mUnk_6f8 = func_ov090_021830f4((u16) v3 + 0x8000);
+    if (cyclePosition < 286) {
+        mWidthAngle = -0x8000;
+        mQuiverAngle = (cyclePosition - 254) << 11;
+        quiverSine = data_02080304[(mQuiverAngle >> 4) * 2];
+        mTimer = 286 - cyclePosition;
+        quiverSine += quiverSine >> 2;
+        SetCurrentFunc(&PulsingMushroom::AdvanceQuiverWidened, 0);
+        mExtraWidth = ComputeExtraWidthAndSetCapThickness(mWidthAngle);
+        mDrawExtraWidth = ComputeExtraWidthAndSetCapThickness((u16) quiverSine + 0x8000);
         return;
     }
-    if (v2 < 302) {
-        mUnk_708 = -0x8000;
-        mTimer = 302 - v2;
-        SetCurrentFunc(&UnkStruct_02185244::func_ov090_02182a24, 0);
-        mUnk_6f4 = func_ov090_021830f4(mUnk_708);
-        mUnk_6f8 = mUnk_6f4;
+    if (cyclePosition < 302) {
+        mWidthAngle = -0x8000;
+        mTimer = 302 - cyclePosition;
+        SetCurrentFunc(&PulsingMushroom::AdvanceHoldAfterQuiverWidened, 0);
+        mExtraWidth = ComputeExtraWidthAndSetCapThickness(mWidthAngle);
+        mDrawExtraWidth = mExtraWidth;
         return;
     }
-    mUnk_708 = (v2 - 302) * 712 - 0x8000;
-    mTimer = 348 - v2;
-    SetCurrentFunc(&UnkStruct_02185244::func_ov090_02182970, 0);
-    mUnk_6f4 = func_ov090_021830f4(mUnk_708);
-    mUnk_6f8 = mUnk_6f4;
+    mWidthAngle = (cyclePosition - 302) * 712 - 0x8000;
+    mTimer = 348 - cyclePosition;
+    SetCurrentFunc(&PulsingMushroom::AdvanceNarrow, 0);
+    mExtraWidth = ComputeExtraWidthAndSetCapThickness(mWidthAngle);
+    mDrawExtraWidth = mExtraWidth;
 }
 
-const s32 data_ov090_02184bf8[] = {0x40000, 0x18000};
+const s32 gExtraWidthAmplitudes[] = {0x40000, 0x18000};
 
-s32 UnkStruct_02185244::TryInitOnCreate() {
+s32 PulsingMushroom::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     if (UnkStruct_021256bc::TryInitOnCreate() == 0) {
         return FALSE;
     }
-    u32 v1 = mUnk_08;
-    s32 v2 = (v1 & 7) + 2;
-    v2 = v2 << 16;
+    u32 creationValue = mUnk_08;
+    s32 height = (creationValue & 7) + 2;
+    height = height << 16;
     mUnk_6d8.x = mPos.x;
     mUnk_6d8.y = mPos.y;
     mUnk_6d8.z = mPos.z;
-    mPos.y = mPos.y - v2;
-    mUnk_700 = 0x8000;
-    mUnk_544.func_ov090_0217e7ec(&mPos, v2, 0x20000);
-    mUnk_6f0 = data_ov090_02184bf8[(v1 & 0x100) >> 8];
-    UnkStruct_020030e8 *v4 = mUnk_3f4;
-    mUnk_704 = v2;
-    v4[0].SetupFromArgs(this, 0, 0, v2, 0, 0, 0, 0, 0);
-    v4[0].mUnk_55 = 11;
-    v4[0].mUnk_4e = 0x180;
-    v4[0].mUnk_4e = v4[0].mUnk_4e | 0xc00;
-    v4[1].SetupFromArgs(this, 0, 0, 0, 0xb509, 0, -0x2000, 0, 0);
-    v4[1].mUnk_55 = 11;
-    v4[1].mUnk_4e = 0x100;
-    v4[1].mUnk_4e = v4[1].mUnk_4e | 0x800;
-    v4[2].SetupFromArgs(this, 0, 0, 0, 0, -0xb509, 0x2000, 0, 0);
-    v4[2].mUnk_55 = 11;
-    v4[2].mUnk_4e = 0x80;
-    v4[2].mUnk_4e = v4[2].mUnk_4e | 0x400;
-    UnkStruct_020030e8 *v5 = mUnk_3f4;
-    v5[0].AddToList();
-    v5[1].AddToList();
-    v5[2].AddToList();
-    mUnk_6f4 = 0;
-    mUnk_6f8 = 0;
-    mUnk_708 = 0;
-    mUnk_70a = 0;
+    mPos.y = mPos.y - height;
+    mCapThicknessAmplitude = 0x8000;
+    mDrawer.InitSizes(&mPos, height, 0x20000);
+    mExtraWidthAmplitude = gExtraWidthAmplitudes[(creationValue & 0x100) >> 8];
+    UnkStruct_020030e8 *lines = mLines;
+    mHeight = height;
+    lines[0].SetupFromArgs(this, 0, 0, height, 0, 0, 0, 0, 0);
+    lines[0].mUnk_55 = 11;
+    lines[0].mUnk_4e = 0x180;
+    lines[0].mUnk_4e = lines[0].mUnk_4e | 0xc00;
+    lines[1].SetupFromArgs(this, 0, 0, 0, 0xb509, 0, -0x2000, 0, 0);
+    lines[1].mUnk_55 = 11;
+    lines[1].mUnk_4e = 0x100;
+    lines[1].mUnk_4e = lines[1].mUnk_4e | 0x800;
+    lines[2].SetupFromArgs(this, 0, 0, 0, 0, -0xb509, 0x2000, 0, 0);
+    lines[2].mUnk_55 = 11;
+    lines[2].mUnk_4e = 0x80;
+    lines[2].mUnk_4e = lines[2].mUnk_4e | 0x400;
+    UnkStruct_020030e8 *lineSet = mLines;
+    lineSet[0].AddToList();
+    lineSet[1].AddToList();
+    lineSet[2].AddToList();
+    mExtraWidth = 0;
+    mDrawExtraWidth = 0;
+    mWidthAngle = 0;
+    mQuiverAngle = 0;
     mTimer = 0;
-    func_ov090_02182450();
-    func_ov090_02182c94();
-    mUnk_6fc = mUnk_6f4;
+    EnterStateByCyclePosition();
+    RefreshLinesAndRescaleRiders();
+    mPrevExtraWidth = mExtraWidth;
     return TRUE;
 }
 
-BOOL UnkStruct_02185244::AdvanceNormalState() {
+BOOL PulsingMushroom::AdvanceNormalState() {
     if (RequestEndIfOutOfBounds(0) != 0) {
         return TRUE;
     }
     AdvanceCurrentFunc(0);
-    mUnk_6fc = mUnk_6f4;
-    UnkStruct_020030e8 *v1 = mUnk_3f4;
-    v1[0].RefreshPointsFromOwner();
-    v1[1].RefreshPointsFromOwner();
-    v1[2].RefreshPointsFromOwner();
+    mPrevExtraWidth = mExtraWidth;
+    UnkStruct_020030e8 *lines = mLines;
+    lines[0].RefreshPointsFromOwner();
+    lines[1].RefreshPointsFromOwner();
+    lines[2].RefreshPointsFromOwner();
     return TRUE;
 }
 
-s32 UnkStruct_02185244::DrawObject() {
+s32 PulsingMushroom::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    mUnk_544.func_ov090_0217e75c(mUnk_6f8);
+    mDrawer.DrawWithExtraWidth(mDrawExtraWidth);
     return TRUE;
 }
 
-s32 UnkStruct_02185244::Release() {
-    UnkStruct_020030e8 *v1 = mUnk_3f4;
-    v1[0].RemoveFromList();
-    v1[1].RemoveFromList();
-    v1[2].RemoveFromList();
+s32 PulsingMushroom::Release() {
+    UnkStruct_020030e8 *lines = mLines;
+    lines[0].RemoveFromList();
+    lines[1].RemoveFromList();
+    lines[2].RemoveFromList();
     return TRUE;
 }

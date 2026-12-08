@@ -343,4 +343,3 @@ s32 Kabochan::Release() {
 }
 
 inline Kabochan::~Kabochan() {}
-

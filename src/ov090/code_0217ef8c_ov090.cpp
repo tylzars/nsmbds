@@ -33,23 +33,23 @@ inline Vector::Vector() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
-const u32 data_ov090_02184bc8[] = {0x34000, 0x54000};
+const u32 gMinHeights[] = {0x34000, 0x54000};
 
-Process *func_ov090_0217fac8(void) {
-    return new UnkStruct_02184c9c;
+Process *CreateRockingMushroom(void) {
+    return new RockingMushroom;
 }
 
-BOOL func_ov090_0217faa4(void) {
-    func_ov090_0217e088(0);
-    func_ov090_0217e088(1);
+BOOL LoadRockingMushroomFiles(void) {
+    LoadRockingMushroomDrawerFiles(0);
+    LoadRockingMushroomDrawerFiles(1);
     return ResetNextZIndex();
 }
 
-s32 UnkStruct_02184c9c::TryCreateModelsOrLocateTex() {
-    return mUnk_544.func_ov090_0217e058(mUnk_6fd);
+s32 RockingMushroom::TryCreateModelsOrLocateTex() {
+    return mDrawer.TryLocateTextures(mTextureTableIndex);
 }
 
-BOOL UnkStruct_02184c9c::SetCurrentFunc(Unk02184c9cFn newFunc, s32 b) {
+BOOL RockingMushroom::SetCurrentFunc(Unk02184c9cFn newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -62,228 +62,228 @@ BOOL UnkStruct_02184c9c::SetCurrentFunc(Unk02184c9cFn newFunc, s32 b) {
     return TRUE;
 }
 
-void UnkStruct_02184c9c::AdvanceCurrentFunc(s32 a) {
+void RockingMushroom::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-void UnkStruct_02184c9c::func_ov090_0217f82c(PlaneVector *a, s32 b) {
-    UnkStruct_020030e8 *v9 = mUnk_3f4;
-    s32 v2 = mUnk_6f0;
-    v9[0].mUnk_64 = v2;
-    v9[0].mUnk_58.mX = a->mX;
-    v9[0].mUnk_58.mY = a->mY;
-    v9[0].mAngle = b;
-    s32 v1 = mUnk_6ec;
-    s32 v10 = (b >> 4) * 2;
-    s32 v3 = data_02080304[v10 + 1];
-    s32 v4 = data_02080304[v10];
-    s32 v5 = MUL_FIXED12_ROUNDED(v1, v3);
-    s32 v11 = MUL_FIXED12_ROUNDED(v2, v4);
-    v5 -= v11;
-    s32 v6 = MUL_FIXED12_ROUNDED(v1, v4);
-    s32 v12 = MUL_FIXED12_ROUNDED(v2, v3);
-    v6 += v12;
-    s32 v13 = v5 + a->mX;
-    s32 v14 = v6 + a->mY;
-    v9[1].mUnk_58 = PlaneVector(v13, v14);
-    v9[1].mAngle = b - 0x12e4;
-    s32 v7 = MUL_FIXED12_ROUNDED(-v1, v3);
-    v7 -= v11;
-    s32 v8 = MUL_FIXED12_ROUNDED(-v1, v4);
-    v8 += v12;
-    s32 v15 = v7 + a->mX;
-    s32 v16 = v8 + a->mY;
-    v9[2].mUnk_58 = PlaneVector(v15, v16);
-    v9[2].mAngle = b + 0x12e4;
+void RockingMushroom::RefreshLines(PlaneVector *centerPos, s32 angle) {
+    UnkStruct_020030e8 *lines = mLines;
+    s32 topOffset = mTopLineOffset;
+    lines[0].mUnk_64 = topOffset;
+    lines[0].mUnk_58.mX = centerPos->mX;
+    lines[0].mUnk_58.mY = centerPos->mY;
+    lines[0].mAngle = angle;
+    s32 halfWidth = mHalfWidth;
+    s32 tableIndex = (angle >> 4) * 2;
+    s32 cosine = data_02080304[tableIndex + 1];
+    s32 sine = data_02080304[tableIndex];
+    s32 rightHorizontal = MUL_FIXED12_ROUNDED(halfWidth, cosine);
+    s32 topSineProduct = MUL_FIXED12_ROUNDED(topOffset, sine);
+    rightHorizontal -= topSineProduct;
+    s32 rightVertical = MUL_FIXED12_ROUNDED(halfWidth, sine);
+    s32 topCosineProduct = MUL_FIXED12_ROUNDED(topOffset, cosine);
+    rightVertical += topCosineProduct;
+    s32 rightLineHorizontal = rightHorizontal + centerPos->mX;
+    s32 rightLineVertical = rightVertical + centerPos->mY;
+    lines[1].mUnk_58 = PlaneVector(rightLineHorizontal, rightLineVertical);
+    lines[1].mAngle = angle - 0x12e4;
+    s32 leftHorizontal = MUL_FIXED12_ROUNDED(-halfWidth, cosine);
+    leftHorizontal -= topSineProduct;
+    s32 leftVertical = MUL_FIXED12_ROUNDED(-halfWidth, sine);
+    leftVertical += topCosineProduct;
+    s32 leftLineHorizontal = leftHorizontal + centerPos->mX;
+    s32 leftLineVertical = leftVertical + centerPos->mY;
+    lines[2].mUnk_58 = PlaneVector(leftLineHorizontal, leftLineVertical);
+    lines[2].mAngle = angle + 0x12e4;
 }
 
-BOOL UnkStruct_02184c9c::func_ov090_0217f7e4() {
-    UnkStruct_020030e8 *v3 = mUnk_3f4;
-    UnkStruct_020030e8 *v4 = v3 + 3;
+BOOL RockingMushroom::IsPlayerOnLines() {
+    UnkStruct_020030e8 *line = mLines;
+    UnkStruct_020030e8 *linesEnd = line + 3;
     do {
-        LineAttachment *v1 = v3->mUnk_10;
-        while (v1 != 0) {
-            ReactiveObject *v2 = v1->mOwner;
-            if (v2->mGroup == 1) {
+        LineAttachment *attachment = line->mUnk_10;
+        while (attachment != 0) {
+            ReactiveObject *owner = attachment->mOwner;
+            if (owner->mGroup == 1) {
                 return TRUE;
             }
-            v1 = v1->mNextObject;
+            attachment = attachment->mNextObject;
         }
-        v3++;
-    } while (v3 < v4);
+        line++;
+    } while (line < linesEnd);
     return FALSE;
 }
 
-BOOL UnkStruct_02184c9c::func_ov090_0217f78c(s32 a) {
+BOOL RockingMushroom::AdvanceUntilRidden(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        if (func_ov090_0217f7e4() != 0) {
-            SetCurrentFunc(&UnkStruct_02184c9c::func_ov090_0217f754, 0);
+        if (IsPlayerOnLines() != 0) {
+            SetCurrentFunc(&RockingMushroom::AdvanceRocking, 0);
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_02184c9c::func_ov090_0217f754(s32 a) {
+BOOL RockingMushroom::AdvanceRocking(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        mUnk_6f6 = mUnk_6f6 + mUnk_6f4;
+        mWaveAngle = mWaveAngle + mWaveAnglePerCall;
     }
     return TRUE;
 }
 
-s32 UnkStruct_02184c9c::TryInitOnCreate() {
-    u32 v6;
-    s32 v4;
-    s32 v5;
-    UnkStruct_020030e8 *v9;
-    u32 v1;
-    u32 v8;
-    s32 v7;
-    v1 = mUnk_08;
-    mUnk_6fd = (v1 & 0x800000) >> 23;
+s32 RockingMushroom::TryInitOnCreate() {
+    u32 widthBits;
+    s32 height;
+    s32 halfHeight;
+    UnkStruct_020030e8 *lines;
+    u32 creationValue;
+    u32 isHeightOscillating;
+    s32 halfWidth;
+    creationValue = mUnk_08;
+    mTextureTableIndex = (creationValue & 0x800000) >> 23;
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     if (UnkStruct_021256bc::TryInitOnCreate() == 0) {
         return FALSE;
     }
-    mUnk_6f6 = 0;
-    mUnk_6fa = 0;
-    mUnk_6f4 = (s32) ((v1 & 0x3f) << 26) >> 20;
-    mUnk_6f8 = ((v1 & 0x700) >> 8) << 11;
-    v6 = (v1 & 0x7000) >> 12;
-    s32 v3 = v1 & 0x30000;
-    s32 v2 = data_ov090_02184bc8[(v1 & 0x40000) >> 18];
-    v8 = v1 & 0x200000;
-    mUnk_6e8 = v2;
-    if (v8 != 0) {
-        v4 = v3 + v2;
-        mUnk_6e4 = v3 >> 1;
+    mWaveAngle = 0;
+    mAngle = 0;
+    mWaveAnglePerCall = (s32) ((creationValue & 0x3f) << 26) >> 20;
+    mAngleAmplitude = ((creationValue & 0x700) >> 8) << 11;
+    widthBits = (creationValue & 0x7000) >> 12;
+    s32 extraHeight = creationValue & 0x30000;
+    s32 minHeight = gMinHeights[(creationValue & 0x40000) >> 18];
+    isHeightOscillating = creationValue & 0x200000;
+    mMinHeight = minHeight;
+    if (isHeightOscillating != 0) {
+        height = extraHeight + minHeight;
+        mHeightAmplitude = extraHeight >> 1;
     } else {
-        v4 = v3 + 0x34000;
+        height = extraHeight + 0x34000;
     }
-    mUnk_6e0 = 0xc000;
-    mPos.y = mPos.y - v4;
-    v5 = v4 >> 1;
-    mUnk_6c8.x = mPos.x;
-    mUnk_6c8.y = mPos.y;
-    mUnk_6c8.z = mPos.z;
-    v9 = mUnk_3f4;
-    mUnk_6c8.y = mUnk_6c8.y + v5;
-    v7 = (v6 << 16) + 0xe000;
-    mUnk_6ec = v7;
-    v9[0].SetupFromArgs(this, 0, v5, v5 + 0xc000, v7, -v7, 0, 0, 0);
-    v9[0].mUnk_55 = 11;
-    v9[0].mUnk_4e = 0x180;
-    v9[0].mUnk_4e = v9[0].mUnk_4e | 0xc00;
-    v9[1].SetupFromArgs(this, 0, 0, 0, 0x14330, 0, 0, 0, 0);
-    v9[1].mUnk_55 = 11;
-    v9[1].mUnk_4e = 0x100;
-    v9[1].mUnk_4e = v9[1].mUnk_4e | 0x800;
-    v9[2].SetupFromArgs(this, 0, 0, 0, 0, -0x14330, 0, 0, 0);
-    v9[2].mUnk_55 = 11;
-    v9[2].mUnk_4e = 0x80;
-    v9[2].mUnk_4e = v9[2].mUnk_4e | 0x400;
-    mUnk_6f0 = v5 + 0xc000;
+    mTopLineRise = 0xc000;
+    mPos.y = mPos.y - height;
+    halfHeight = height >> 1;
+    mDrawPos.x = mPos.x;
+    mDrawPos.y = mPos.y;
+    mDrawPos.z = mPos.z;
+    lines = mLines;
+    mDrawPos.y = mDrawPos.y + halfHeight;
+    halfWidth = (widthBits << 16) + 0xe000;
+    mHalfWidth = halfWidth;
+    lines[0].SetupFromArgs(this, 0, halfHeight, halfHeight + 0xc000, halfWidth, -halfWidth, 0, 0, 0);
+    lines[0].mUnk_55 = 11;
+    lines[0].mUnk_4e = 0x180;
+    lines[0].mUnk_4e = lines[0].mUnk_4e | 0xc00;
+    lines[1].SetupFromArgs(this, 0, 0, 0, 0x14330, 0, 0, 0, 0);
+    lines[1].mUnk_55 = 11;
+    lines[1].mUnk_4e = 0x100;
+    lines[1].mUnk_4e = lines[1].mUnk_4e | 0x800;
+    lines[2].SetupFromArgs(this, 0, 0, 0, 0, -0x14330, 0, 0, 0);
+    lines[2].mUnk_55 = 11;
+    lines[2].mUnk_4e = 0x80;
+    lines[2].mUnk_4e = lines[2].mUnk_4e | 0x400;
+    mTopLineOffset = halfHeight + 0xc000;
     {
-        PlaneVector v13(0, v5);
-        func_ov090_0217f82c(&v13, 0);
+        PlaneVector centerPos(0, halfHeight);
+        RefreshLines(&centerPos, 0);
     }
-    if (v8 != 0) {
-        s32 v10 = mUnk_6e4;
-        s32 v11 = (u16) ((u16) (mUnk_6f6 * 2) + 0x8000) >> 4;
-        v4 = MUL_FIXED12_ROUNDED(v10, data_02080304[v11 * 2 + 1]);
-        v4 += v10;
-        v4 += mUnk_6e8;
-        mUnk_6c8.y = mPos.y + (v4 >> 1);
-        mUnk_6f0 = mUnk_6e0 + (v4 >> 1);
+    if (isHeightOscillating != 0) {
+        s32 heightAmplitude = mHeightAmplitude;
+        s32 tableIndex = (u16) ((u16) (mWaveAngle * 2) + 0x8000) >> 4;
+        height = MUL_FIXED12_ROUNDED(heightAmplitude, data_02080304[tableIndex * 2 + 1]);
+        height += heightAmplitude;
+        height += mMinHeight;
+        mDrawPos.y = mPos.y + (height >> 1);
+        mTopLineOffset = mTopLineRise + (height >> 1);
     }
-    UnkStruct_020030e8 *v12 = mUnk_3f4;
-    v12[0].AddToList();
-    v12[1].AddToList();
-    v12[2].AddToList();
-    mUnk_544.func_ov090_0217e018(v4, v6, 0xc000);
-    if (v1 & 0x80000) {
-        SetCurrentFunc(&UnkStruct_02184c9c::func_ov090_0217f78c, 0);
+    UnkStruct_020030e8 *firstLine = mLines;
+    firstLine[0].AddToList();
+    firstLine[1].AddToList();
+    firstLine[2].AddToList();
+    mDrawer.InitSizes(height, widthBits, 0xc000);
+    if (creationValue & 0x80000) {
+        SetCurrentFunc(&RockingMushroom::AdvanceUntilRidden, 0);
     } else {
-        SetCurrentFunc(&UnkStruct_02184c9c::func_ov090_0217f754, 0);
+        SetCurrentFunc(&RockingMushroom::AdvanceRocking, 0);
     }
     return TRUE;
 }
 
-BOOL UnkStruct_02184c9c::AdvanceNormalState() {
+BOOL RockingMushroom::AdvanceNormalState() {
     if (RequestEndIfOutOfBounds(0) != 0) {
         return TRUE;
     }
     AdvanceCurrentFunc(0);
-    u16 v1 = mUnk_6f6;
+    u16 waveAngle = mWaveAngle;
     if (mUnk_08 & 0x200000) {
-        s32 v2 = mUnk_6e4;
-        u16 v7 = v1 * 2;
-    v7 += 0x8000;
-    s32 v5 = v7 >> 4;
-        s32 v3 = MUL_FIXED12_ROUNDED(v2, data_02080304[v5 * 2 + 1]);
-        v3 += v2;
-        v3 += mUnk_6e8;
-        mUnk_544.func_ov090_0217df68(v3);
-        mUnk_6c8.y = mPos.y + (v3 >> 1);
-        mUnk_6f0 = mUnk_6e0 + (v3 >> 1);
+        s32 heightAmplitude = mHeightAmplitude;
+        u16 angle = waveAngle * 2;
+        angle += 0x8000;
+        s32 tableIndex = angle >> 4;
+        s32 height = MUL_FIXED12_ROUNDED(heightAmplitude, data_02080304[tableIndex * 2 + 1]);
+        height += heightAmplitude;
+        height += mMinHeight;
+        mDrawer.SetHeight(height);
+        mDrawPos.y = mPos.y + (height >> 1);
+        mTopLineOffset = mTopLineRise + (height >> 1);
     }
-    u32 v7 = (u16) (((u16) mUnk_6f8 * data_02080304[(v1 >> 4) * 2]) >> 12);
-    mUnk_6fa = v7;
+    u32 angle = (u16) (((u16) mAngleAmplitude * data_02080304[(waveAngle >> 4) * 2]) >> 12);
+    mAngle = angle;
     {
-        PlaneVector v4;
-        v4.mX = mUnk_6c8.x - mPos.x;
-        v4.mY = mUnk_6c8.y - mPos.y;
-        func_ov090_0217f82c(&v4, v7);
+        PlaneVector centerOffset;
+        centerOffset.mX = mDrawPos.x - mPos.x;
+        centerOffset.mY = mDrawPos.y - mPos.y;
+        RefreshLines(&centerOffset, angle);
     }
-    UnkStruct_020030e8 *v6 = mUnk_3f4;
-    v6[0].RefreshPointsFromOwner();
-    v6[1].RefreshPointsFromOwner();
-    v6[2].RefreshPointsFromOwner();
+    UnkStruct_020030e8 *lines = mLines;
+    lines[0].RefreshPointsFromOwner();
+    lines[1].RefreshPointsFromOwner();
+    lines[2].RefreshPointsFromOwner();
     return TRUE;
 }
 
-s32 UnkStruct_02184c9c::DrawObject() {
+s32 RockingMushroom::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    Vector v1 = mUnk_6c8;
-    Rotation v2 = mRotation;
-    func_ov000_020a04c0(&v1, &v2, 1);
-    mUnk_544.func_ov090_0217df90(&v1, mUnk_6fa);
+    Vector drawPos = mDrawPos;
+    Rotation rotation = mRotation;
+    func_ov000_020a04c0(&drawPos, &rotation, 1);
+    mDrawer.DrawAtAngle(&drawPos, mAngle);
     return TRUE;
 }
 
-s32 UnkStruct_02184c9c::Release() {
-    UnkStruct_020030e8 *v1 = mUnk_3f4;
-    v1[0].RemoveFromList();
-    v1[1].RemoveFromList();
-    v1[2].RemoveFromList();
+s32 RockingMushroom::Release() {
+    UnkStruct_020030e8 *lines = mLines;
+    lines[0].RemoveFromList();
+    lines[1].RemoveFromList();
+    lines[2].RemoveFromList();
     return TRUE;
 }
 
-void UnkStruct_02184c9c::func_ov090_0217f0cc() {
-    u16 v1 = mUnk_6f6;
-    u16 v7 = v1 * 2;
-    v7 += 0x8000;
-    s32 v5 = v7 >> 4;
-    s32 v2 = mUnk_6e4;
-    s32 v3 = MUL_FIXED12_ROUNDED(v2, data_02080304[v5 * 2 + 1]);
-    v3 += v2;
-    v3 += mUnk_6e8;
-    v3 = (u32) v3;
-    mUnk_544.func_ov090_0217df68(v3);
-    mUnk_6c8.y = mPos.y + (v3 >> 1);
-    mUnk_6f0 = mUnk_6e0 + (v3 >> 1);
-    u16 v6 = mUnk_6f8 * data_02080304[(v1 >> 4) * 2] >> 12;
-    mUnk_6fa = v6;
-    PlaneVector v4;
-    v4.mX = mUnk_6c8.x - mPos.x;
-    v4.mY = mUnk_6c8.y - mPos.y;
-    func_ov090_0217f82c(&v4, v6);
+void RockingMushroom::RefreshFromWaveAngle() {
+    u16 waveAngle = mWaveAngle;
+    u16 heightAngle = waveAngle * 2;
+    heightAngle += 0x8000;
+    s32 tableIndex = heightAngle >> 4;
+    s32 heightAmplitude = mHeightAmplitude;
+    s32 height = MUL_FIXED12_ROUNDED(heightAmplitude, data_02080304[tableIndex * 2 + 1]);
+    height += heightAmplitude;
+    height += mMinHeight;
+    height = (u32) height;
+    mDrawer.SetHeight(height);
+    mDrawPos.y = mPos.y + (height >> 1);
+    mTopLineOffset = mTopLineRise + (height >> 1);
+    u16 angle = mAngleAmplitude * data_02080304[(waveAngle >> 4) * 2] >> 12;
+    mAngle = angle;
+    PlaneVector centerOffset;
+    centerOffset.mX = mDrawPos.x - mPos.x;
+    centerOffset.mY = mDrawPos.y - mPos.y;
+    RefreshLines(&centerOffset, angle);
 }
 
-ProcessKindRecord data_ov090_02184c88 = {{func_ov090_0217fac8, 0xbd, 0xeb}, func_ov090_0217faa4};
+ProcessKindRecord gRockingMushroomRecord = {{CreateRockingMushroom, 0xbd, 0xeb}, LoadRockingMushroomFiles};

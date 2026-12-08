@@ -4,5 +4,5 @@
 
 class Process;
 
-BOOL func_ov090_02183a00(void);
-Process *func_ov090_02183a18(void);
+BOOL LoadSpringMushroomFiles(void);
+Process *CreateSpringMushroom(void);

@@ -846,4 +846,3 @@ s32 BalloonTeresa::DrawObject() {
     }
     return 1;
 }
-

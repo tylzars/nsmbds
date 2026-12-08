@@ -58,27 +58,27 @@ _ZN5AJiku19func_ov088_0217f300Ev kind:function(arm,size=0x4) addr:0x0217f300
 _ZN5AJiku26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x50) addr:0x0217f304
 _Z32LoadAJikuFilesAndResetNextZIndexv kind:function(arm,size=0x30) addr:0x0217f354
 _Z19func_ov088_0217f384v kind:function(arm,size=0x94) addr:0x0217f384
-_ZN18UnkStruct_0217f41819func_ov088_0217f418EP6Vectort kind:function(arm,size=0x178) addr:0x0217f418
-_ZN18UnkStruct_0217f41819func_ov088_0217f590Ev kind:function(arm,size=0x3c) addr:0x0217f590
+_ZN10LiftDrawer12DrawSegmentsEP6Vectort kind:function(arm,size=0x178) addr:0x0217f418
+_ZN10LiftDrawer12InitSegmentsEv kind:function(arm,size=0x3c) addr:0x0217f590
 _ZN18UnkStruct_02018b6821TryLocateBLiftTextureEv kind:function(arm,size=0x30) addr:0x0217f5cc
 _Z14LoadBLiftNsbtxv kind:function(arm,size=0x18) addr:0x0217f5fc
-_ZN18UnkStruct_021822f4D1Ev kind:function(arm,size=0x8c) addr:0x0217f614 weak
-_ZN18UnkStruct_021822f4D0Ev kind:function(arm,size=0x94) addr:0x0217f6a0 weak
-_ZN14ReactiveObject19func_ov088_0217f734Ev kind:function(arm,size=0x10c) addr:0x0217f734
-_ZN18UnkStruct_021822f47ReleaseEv kind:function(arm,size=0x40) addr:0x0217f840
-_ZN18UnkStruct_021822f410DrawObjectEv kind:function(arm,size=0x184) addr:0x0217f880
-_ZN18UnkStruct_021822f418AdvanceNormalStateEv kind:function(arm,size=0x90) addr:0x0217fa04
-_ZN18UnkStruct_021822f415TryInitOnCreateEv kind:function(arm,size=0x1f4) addr:0x0217fa94
-_ZN18UnkStruct_021822f419func_ov088_0217fc88Ei kind:function(arm,size=0xa4) addr:0x0217fc88
-_ZN18UnkStruct_021822f419func_ov088_0217fd2cEi kind:function(arm,size=0x30c) addr:0x0217fd2c
-_ZN18UnkStruct_021822f419func_ov088_02180038Ei kind:function(arm,size=0xd4) addr:0x02180038
-_ZN18UnkStruct_021822f419func_ov088_0218010cEs kind:function(arm,size=0x5c) addr:0x0218010c
-_ZN18UnkStruct_021822f419func_ov088_02180168EPiS0_S0_ kind:function(arm,size=0x130) addr:0x02180168
-_ZN18UnkStruct_021822f418AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x02180298
-_ZN18UnkStruct_021822f414SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x021802d4
-_ZN18UnkStruct_021822f426TryCreateModelsOrLocateTexEv kind:function(arm,size=0x10) addr:0x021803b8
-_Z19func_ov088_021803c8v kind:function(arm,size=0x18) addr:0x021803c8
-_Z19func_ov088_021803e0v kind:function(arm,size=0x48) addr:0x021803e0
+_ZN12ShiftingLiftD1Ev kind:function(arm,size=0x8c) addr:0x0217f614 weak
+_ZN12ShiftingLiftD0Ev kind:function(arm,size=0x94) addr:0x0217f6a0 weak
+_ZN14ReactiveObject17DefeatAndAddScoreEv kind:function(arm,size=0x10c) addr:0x0217f734
+_ZN12ShiftingLift7ReleaseEv kind:function(arm,size=0x40) addr:0x0217f840
+_ZN12ShiftingLift10DrawObjectEv kind:function(arm,size=0x184) addr:0x0217f880
+_ZN12ShiftingLift18AdvanceNormalStateEv kind:function(arm,size=0x90) addr:0x0217fa04
+_ZN12ShiftingLift15TryInitOnCreateEv kind:function(arm,size=0x1f4) addr:0x0217fa94
+_ZN12ShiftingLift14AdvanceStoppedEi kind:function(arm,size=0xa4) addr:0x0217fc88
+_ZN12ShiftingLift13AdvanceMovingEi kind:function(arm,size=0x30c) addr:0x0217fd2c
+_ZN12ShiftingLift24AdvanceUntilEnoughRidersEi kind:function(arm,size=0xd4) addr:0x02180038
+_ZN12ShiftingLift21AdvanceRotationTowardEs kind:function(arm,size=0x5c) addr:0x0218010c
+_ZN12ShiftingLift27ScanRidersAndDefeatGroupTwoEPiS0_S0_ kind:function(arm,size=0x130) addr:0x02180168
+_ZN12ShiftingLift18AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x02180298
+_ZN12ShiftingLift14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x021802d4
+_ZN12ShiftingLift26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x10) addr:0x021803b8
+_Z21LoadShiftingLiftFilesv kind:function(arm,size=0x18) addr:0x021803c8
+_Z18CreateShiftingLiftv kind:function(arm,size=0x48) addr:0x021803e0
 _ZN18UnkStruct_02182454D1Ev kind:function(arm,size=0xb0) addr:0x02180428 weak
 _ZN18UnkStruct_02182454D0Ev kind:function(arm,size=0xb8) addr:0x021804d8 weak
 _ZN18UnkStruct_021824547ReleaseEv kind:function(arm,size=0x1c) addr:0x02180590
@@ -127,9 +127,9 @@ _ZN5WNegi26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x48) addr:0x0218
 _Z14LoadWNegiFilesv kind:function(arm,size=0x28) addr:0x02181bbc
 _Z19func_ov088_02181be4v kind:function(arm,size=0xd0) addr:0x02181be4
 data_ov088_02181cb4 kind:data(word) addr:0x02181cb4
-data_ov088_02181cb8 kind:data(any) addr:0x02181cb8
-data_ov088_02181cc0 kind:data(any) addr:0x02181cc0
-data_ov088_02181cc8 kind:data(word[2]) addr:0x02181cc8
+gShiftFactorByRiderCount kind:data(any) addr:0x02181cb8
+gMiddleSegmentTextureIndices kind:data(any) addr:0x02181cc0
+gLiftVerticalSpeeds kind:data(word[2]) addr:0x02181cc8
 data_ov088_02181cd0 kind:data(word[24]) addr:0x02181cd0
 data_ov088_02181d30 kind:data(any) addr:0x02181d30
 data_ov088_02181d40 kind:data(any) addr:0x02181d40
@@ -162,7 +162,7 @@ data_ov088_021821a0 kind:data(any) addr:0x021821a0 ambiguous
 @3972 kind:data(any) addr:0x021822c8 local
 @3927 kind:data(any) addr:0x021822d0 local
 @3862 kind:data(any) addr:0x021822d8 local
-data_ov088_021822e0 kind:data(any) addr:0x021822e0 ambiguous
+gShiftingLiftRecord kind:data(any) addr:0x021822e0 ambiguous
 @3532 kind:data(any) addr:0x02182400 local
 @3622 kind:data(any) addr:0x02182408 local
 @3596 kind:data(any) addr:0x02182410 local
@@ -183,6 +183,6 @@ _ZGVv3$3658 kind:bss addr:0x02182700 local
 v3$3658 kind:bss addr:0x02182710 local
 _ZTV5Swing kind:data(word[69]) addr:0x0218205c
 _ZTV5AJiku kind:data(word[69]) addr:0x021821ac
-_ZTV18UnkStruct_021822f4 kind:data(word[69]) addr:0x021822ec
+_ZTV12ShiftingLift kind:data(word[69]) addr:0x021822ec
 _ZTV18UnkStruct_02182454 kind:data(word[69]) addr:0x0218244c
 _ZTV5WNegi kind:data(word[69]) addr:0x02182584
