@@ -552,6 +552,7 @@ libs/NitroSDK/gx/src/code_02061d7c.c:
 
 // provisional: file name and boundaries
 libs/autoload_2/src/asm_02062434.s:
+    complete
     .text       start:0x02062434 end:0x020624c8
 
 // provisional: file name and boundaries
@@ -607,6 +608,7 @@ libs/autoload_2/src/code_02063b4c.c:
 
 // provisional: file name and boundaries
 libs/autoload_2/src/asm_02063eb4.s:
+    complete
     .text       start:0x02063eb4 end:0x02063ed8
 
 // provisional: file name and boundaries
@@ -621,14 +623,17 @@ libs/NitroSDK/os/src/code_02063fd4.c:
 
 // provisional: file name and boundaries
 libs/autoload_2/src/asm_02063fec.s:
+    complete
     .text       start:0x02063fec end:0x02063ff8
 
 // provisional: file name and boundaries
 libs/autoload_2/src/asm_02063ff8.s:
+    complete
     .text       start:0x02063ff8 end:0x02064050
 
 // provisional: file name and boundaries
 libs/autoload_2/src/asm_02064050.s:
+    complete
     .text       start:0x02064050 end:0x02064080
 
 // provisional: file name and boundaries
@@ -688,6 +693,7 @@ libs/autoload_2/src/code_02065528.c:
 
 // provisional: file name and boundaries
 libs/autoload_2/src/asm_0206560c.s:
+    complete
     .text       start:0x0206560c end:0x02065670
 
 // provisional: file name and boundaries
@@ -723,6 +729,7 @@ libs/NitroSDK/os/src/code_02065c28.c:
 
 // provisional: file name and boundaries
 libs/autoload_2/src/asm_02065c44.s:
+    complete
     .text       start:0x02065c44 end:0x02065d40
 
 // provisional: file name and boundaries
@@ -757,14 +764,17 @@ libs/autoload_2/src/code_02066084.c:
 
 // provisional: file name and boundaries
 libs/autoload_2/src/asm_0206621c.s:
+    complete
     .text       start:0x0206621c end:0x020662d4
 
 // provisional: file name and boundaries
 libs/autoload_2/src/asm_020662d4.s:
+    complete
     .text       start:0x020662d4 end:0x020662e8
 
 // provisional: file name and boundaries
 libs/autoload_2/src/asm_020662e8.s:
+    complete
     .text       start:0x020662e8 end:0x020663e4
 
 // provisional: file name and boundaries
@@ -789,6 +799,7 @@ libs/NitroSDK/os/src/code_02066804.c:
 
 // provisional: file name and boundaries
 libs/autoload_2/src/asm_0206689c.s:
+    complete
     .text       start:0x0206689c end:0x020668a4
 
 // provisional: file name and boundaries
@@ -818,22 +829,27 @@ libs/NitroSDK/mi/src/code_02066e64.c:
 
 // provisional: file name and boundaries
 libs/autoload_2/src/asm_02066e98.s:
+    complete
     .text       start:0x02066e98 end:0x02066fe8
 
 // provisional: file name and boundaries
 libs/autoload_2/src/asm_02066fe8.s:
+    complete
     .text       start:0x02066fe8 end:0x020671ac
 
 // provisional: file name and boundaries
 libs/autoload_2/src/asm_020671ac.s:
+    complete
     .text       start:0x020671ac end:0x020671bc
 
 // provisional: file name and boundaries
 libs/autoload_2/src/asm_020671bc.s:
+    complete
     .text       start:0x020671bc end:0x02067258
 
 // provisional: file name and boundaries
 libs/autoload_2/src/asm_02067258.s:
+    complete
     .text       start:0x02067258 end:0x02067330
 
 // provisional: file name and boundaries
@@ -843,6 +859,7 @@ libs/autoload_2/src/code_02067330.c:
 
 // provisional: file name and boundaries
 libs/autoload_2/src/asm_020673bc.s:
+    complete
     .text       start:0x020673bc end:0x020674bc
 
 // provisional: file name and boundaries
@@ -1098,6 +1115,7 @@ libs/autoload_2/src/code_0206b7b8.c:
 
 // provisional: file name and boundaries
 libs/autoload_2/src/asm_0206b7f8.s:
+    complete
     .text       start:0x0206b7f8 end:0x0206ba8c
 
 // provisional: file name and boundaries
@@ -1127,6 +1145,7 @@ libs/autoload_2/src/code_0206c170.c:
 
 // provisional: file name and boundaries
 libs/autoload_2/src/asm_0206c4c0.s:
+    complete
     .text       start:0x0206c4c0 end:0x0206c4d8
 
 // provisional: file name and boundaries
@@ -1201,6 +1220,7 @@ libs/autoload_2/src/code_0206d674.c:
 
 // provisional: file name and boundaries
 libs/autoload_2/src/asm_0206d6dc.s:
+    complete
     .text       start:0x0206d6dc end:0x0206d6f4
 
 // provisional: file name and boundaries
@@ -1491,30 +1511,37 @@ libs/autoload_2/src/code_0207d1b8.c:
 
 // provisional: file name and boundaries
 libs/autoload_2/src/asm_0207d50c.s:
+    complete
     .text       start:0x0207d50c end:0x0207daac
 
 // provisional: file name and boundaries
 libs/autoload_2/src/asm_0207daac.s:
+    complete
     .text       start:0x0207daac end:0x0207dc54
 
 // provisional: file name and boundaries
 libs/autoload_2/src/asm_0207dc54.s:
+    complete
     .text       start:0x0207dc54 end:0x0207ddfc
 
 // provisional: file name and boundaries
 libs/autoload_2/src/asm_0207ddfc.s:
+    complete
     .text       start:0x0207ddfc end:0x0207dea0
 
 // provisional: file name and boundaries
 libs/autoload_2/src/asm_0207dea0.s:
+    complete
     .text       start:0x0207dea0 end:0x0207df30
 
 // provisional: file name and boundaries
 libs/autoload_2/src/asm_0207df30.s:
+    complete
     .text       start:0x0207df30 end:0x0207e138
 
 // provisional: file name and boundaries
 libs/autoload_2/src/asm_0207e138.s:
+    complete
     .text       start:0x0207e138 end:0x0207e528
 
 // provisional: file name and boundaries
@@ -1530,6 +1557,7 @@ libs/autoload_2/src/code_0207e53c.c:
 
 // provisional: file name and boundaries
 libs/autoload_2/src/asm_0207e548.s:
+    complete
     .text       start:0x0207e548 end:0x0207e5c4
 
 // provisional: file name and boundaries
@@ -1551,6 +1579,7 @@ libs/autoload_2/src/code_0207e614.c:
 
 // provisional: file name and boundaries
 libs/autoload_2/src/asm_0207e714.s:
+    complete
     .text       start:0x0207e714 end:0x0207e74c
 
 // provisional: file name and boundaries

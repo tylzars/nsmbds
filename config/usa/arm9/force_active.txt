@@ -48,3 +48,6 @@ func_02000b44
 data_ov052_0215c67c
 data_ov129_0211e744
 data_020019c0
+func_0207daac
+func_0207dc54
+func_0207ddfc
