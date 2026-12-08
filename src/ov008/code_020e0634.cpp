@@ -16,12 +16,12 @@
 
 inline UnkStruct_02008558::~UnkStruct_02008558() {}
 
-typedef BOOL (UnkStruct_020e1120::*Unk020e1120BoolFn)();
-typedef void (UnkStruct_020e1120::*Unk020e1120VoidFn)();
+typedef BOOL (Staffroll::*Unk020e1120BoolFn)();
+typedef void (Staffroll::*Unk020e1120VoidFn)();
 typedef BOOL (EndKp::*EndKpBoolFn)();
 typedef void (EndKp::*EndKpVoidFn)();
-typedef BOOL (UnkStruct_020e0590::*Unk020e0590BoolFn)();
-typedef void (UnkStruct_020e0590::*Unk020e0590VoidFn)();
+typedef BOOL (EndKpjr::*Unk020e0590BoolFn)();
+typedef void (EndKpjr::*Unk020e0590VoidFn)();
 static inline Unk020e0590BoolFn h_00();
 static inline Unk020e0590BoolFn h_01();
 static inline Unk020e0590VoidFn h_02();
@@ -45,94 +45,95 @@ static inline Unk020e1120VoidFn h_19();
 static inline EndKpBoolFn h_20();
 static inline Unk020e1120BoolFn h_21();
 
-s32 UnkStruct_020ee2dc::TryCreateModelsOrLocateTex() {
-    if (mUnk_8c0.TryInitModelsAndAnimations() == 0) {
+s32 StaffrollAndEnd::TryCreateModelsOrLocateTex() {
+    if (mStaffroll.TryInitModelsAndAnimations() == 0) {
         return 0;
     }
-    if (mUnk_7c4.TryInitModelAndAnmEntries() == 0) {
+    if (mEndKpjr.TryInitModelAndAnmEntries() == 0) {
         return 0;
     }
     return mEndKp.TryInitModelAndAnmEntries() != 0;
 }
 
-s32 UnkStruct_020ee2dc::TryInitOnCreate() {
+s32 StaffrollAndEnd::TryInitOnCreate() {
     if (func_v13(0x200, data_0208b720) == 0) {
         return 0;
     }
     data_ov008_020f146c = 0;
     func_ov008_020e2124();
-    mUnk_8c0.func_ov008_020e1a64();
-    mUnk_7c4.func_ov008_020e09c8();
-    mEndKp.func_ov008_020e1070();
+    mStaffroll.InitBuffersAndEnterState();
+    mEndKpjr.InitPosAndStartAnimation();
+    mEndKp.InitPosAndStartAnimation();
     return 1;
 }
 
-s32 UnkStruct_020ee2dc::AdvanceOnExecute() {
-    mUnk_8c0.func_ov008_020e1a4c();
-    mUnk_7c4.func_ov008_020e09ac();
-    mEndKp.func_ov008_020e1058();
+s32 StaffrollAndEnd::AdvanceOnExecute() {
+    mStaffroll.AdvanceStateWrapper();
+    mEndKpjr.AdvanceStateAndSetPos();
+    mEndKp.AdvanceStateWrapper();
     return 1;
 }
 
-s32 UnkStruct_020ee2dc::DrawObject() {
-    mUnk_8c0.DrawQuadsOrModels();
-    mUnk_7c4.func_ov008_020e0914();
+s32 StaffrollAndEnd::DrawObject() {
+    mStaffroll.DrawQuadsOrModels();
+    mEndKpjr.DrawModel();
     mEndKp.DrawModelAndUpdateTransition();
     return 1;
 }
 
-s32 UnkStruct_020ee2dc::Release() {
-    mUnk_8c0.func_ov008_020e180c();
+s32 StaffrollAndEnd::Release() {
+    mStaffroll.Release();
     mEndKp.func_ov008_020e0f98();
-    mUnk_7c4.func_ov008_020e090c();
+    mEndKpjr.func_ov008_020e090c();
     return 1;
 }
 
-BOOL UnkStruct_020e1120::TryInitModelsAndAnimations() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x434);
-    void *v2 = FindSlotFileData(0x433);
-    if (mUnk_00.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
-        return 0;
+BOOL Staffroll::TryInitModelsAndAnimations() {
+    NNSG3dResFileHeader *modelFile = FindSlotFileData(0x434);
+    void *animationFile = FindSlotFileData(0x433);
+    if (mStaffrollNsbmdAndNsbca.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) == 0) {
+        return FALSE;
     }
-    NNSG3dResFileHeader *v3 = FindSlotFileData(0x49f);
-    void *v4 = FindSlotFileData(0x433);
-    if (mUnk_a8.TryInitModelAndAnm(v3, v4, 0, 0, 0) == 0) {
-        return 0;
+    NNSG3dResFileHeader *backModelFile = FindSlotFileData(0x49f);
+    void *backAnimationFile = FindSlotFileData(0x433);
+    if (mStaffrollBackNsbmd.TryInitModelAndAnm(backModelFile, backAnimationFile, 0, 0, 0) == 0) {
+        return FALSE;
     }
-    return mUnk_150.func_02018cf4(&mUnk_00.mRenderObject, FindSlotFileData(0x435), 0, mUnk_00.mUnk_5c) != 0;
+    return mStaffrollNsbtp.func_02018cf4(&mStaffrollNsbmdAndNsbca.mRenderObject, FindSlotFileData(0x435), 0,
+                                         mStaffrollNsbmdAndNsbca.mUnk_5c) != 0;
 }
 
-BOOL UnkStruct_020e1120::func_ov008_020e1a64() {
-    mUnk_188 = 0;
+BOOL Staffroll::InitBuffersAndEnterState() {
+    mFileBuffer = NULL;
     LoadStaffrollNewEnpgIfNull();
     TryEnterState(0);
-    return 1;
+    return TRUE;
 }
 
-BOOL UnkStruct_020e1120::func_ov008_020e1a4c() {
+BOOL Staffroll::AdvanceStateWrapper() {
     AdvanceState();
-    return 1;
+    return TRUE;
 }
 
-s32 data_ov008_020ee210 = 0x69;
+s32 gTextureCount = 0x69;
 static inline Unk020e0590BoolFn h_08() {
-    return &UnkStruct_020e0590::func_ov008_020e05ec;
+    return &EndKpjr::func_ov008_020e05ec;
 }
 static inline EndKpVoidFn h_16() {
     return &EndKp::func_ov008_020e0a7c;
 }
 static inline Unk020e0590BoolFn h_10() {
-    return &UnkStruct_020e0590::func_ov008_020e0564;
+    return &EndKpjr::func_ov008_020e0564;
 }
 static inline Unk020e0590VoidFn h_02() {
-    return &UnkStruct_020e0590::func_ov008_020e0590;
+    return &EndKpjr::func_ov008_020e0590;
 }
 
-Vector data_ov008_020f14c0(0x3c000, -0xb0000, -0x64000);
+Vector gInitialPos(0x3c000, -0xb0000, -0x64000);
 static inline EndKpVoidFn h_05() {
-    return &EndKp::func_ov008_020e0dbc;
+    return &EndKp::AdvanceInitialState;
 }
-const Unk020e4198 data_ov008_020e4198[105] = {
+const StaffrollTextureEntry gStaffrollTextureEntries[105] = {
     {0x436, "W1_01", 0, 0, 1},  {0x437, "W1_02", 0, 0, 2},  {0x438, "W1_03", 0, 0, 3},  {0x439, "W1_TW", 0, 0, 4},
     {0x43a, "W1_TW", 1, 0, 4},  {0x43b, "W1_DK", 0, 0, 9},  {0x43c, "W1_04", 0, 0, 5},  {0x43d, "W1_05", 0, 0, 6},
     {0x43e, "W1_0A", 0, 0, 12}, {0x43f, "W1_SH", 0, 0, 7},  {0x440, "W1_SH", 1, 0, 7},  {0x441, "W2_01", 0, 1, 1},
@@ -161,295 +162,298 @@ const Unk020e4198 data_ov008_020e4198[105] = {
     {0x49a, "W8_T2", 0, 7, 11}, {0x49b, "W8_T2", 1, 7, 11}, {0x49c, "W8_S2", 0, 7, 12}, {0x49d, "W8_S2", 1, 7, 12},
     {0x49e, "W8_S2", 0, 7, 12}};
 static inline Unk020e1120BoolFn h_13() {
-    return &UnkStruct_020e1120::func_ov008_020e1378;
+    return &Staffroll::EnterTextureState;
 }
 
-BOOL UnkStruct_020e1120::DrawQuadsOrModels() {
-    if (mUnk_185 == 0) {
-        if (mUnk_186 != 0) {
-            DrawQuadWithModelTexture(0, mUnk_00.mUnk_58, data_ov008_020e417c[mUnk_194], data_ov008_020e4184[mUnk_194]);
+BOOL Staffroll::DrawQuadsOrModels() {
+    if (mIsModelHidden == 0) {
+        if (mUploadPending != 0) {
+            DrawQuadWithModelTexture(0, mStaffrollNsbmdAndNsbca.mUnk_58, gTextureOffsets[mTextureSlotIndex],
+                                     gPaletteOffsets[mTextureSlotIndex]);
         } else {
             static Vector v1(0x80000, -0x60000, 0);
-            static Vector v2(0x80000, -0x60000, 0x4000);
-            Vector v3(0x1000, 0x1000, 0x1000);
+            static Vector backModelPos(0x80000, -0x60000, 0x4000);
+            Vector scale(0x1000, 0x1000, 0x1000);
             func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-            mUnk_00.mUnk_60 = data_0208b6e8;
-            mUnk_00.DrawWithScale(&v3);
-            func_02044814(&data_0208b6e8, v2.x, v2.y, v2.z);
-            mUnk_a8.mUnk_60 = data_0208b6e8;
-            mUnk_a8.DrawWithScale(&v3);
+            mStaffrollNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
+            mStaffrollNsbmdAndNsbca.DrawWithScale(&scale);
+            func_02044814(&data_0208b6e8, backModelPos.x, backModelPos.y, backModelPos.z);
+            mStaffrollBackNsbmd.mUnk_60 = data_0208b6e8;
+            mStaffrollBackNsbmd.DrawWithScale(&scale);
         }
     }
-    if (mUnk_184 == 0) {
-        u8 v4 = (mUnk_194 + 1) & 1;
-        DrawQuadWithModelTexture(-0x1000, mUnk_00.mUnk_58, data_ov008_020e417c[v4], data_ov008_020e4184[v4]);
+    if (mPastLastEntry == 0) {
+        u8 otherSlotIndex = (mTextureSlotIndex + 1) & 1;
+        DrawQuadWithModelTexture(-0x1000, mStaffrollNsbmdAndNsbca.mUnk_58, gTextureOffsets[otherSlotIndex],
+                                 gPaletteOffsets[otherSlotIndex]);
     }
-    return 1;
+    return TRUE;
 }
 
-BOOL UnkStruct_020e1120::func_ov008_020e180c() {
+BOOL Staffroll::Release() {
     func_ov008_020e2d0c();
-    func_ov008_020e17c4();
-    func_ov008_020e1768();
-    return 1;
+    FreeFileBufferAndClearPointer();
+    FreeNewEnpgBufferAndClearPointer();
+    return TRUE;
 }
 
-void UnkStruct_020e1120::LoadFileBufferIfNull(u32 a) {
-    if (mUnk_188 == 0) {
-        mUnk_188 = (u8 *) LoadCompressedFileToHeap(a);
+void Staffroll::LoadFileBufferIfNull(u32 fileId) {
+    if (mFileBuffer == NULL) {
+        mFileBuffer = (u8 *) LoadCompressedFileToHeap(fileId);
     }
 }
 
-void UnkStruct_020e1120::func_ov008_020e17c4() {
-    if (mUnk_188 != 0) {
-        FreeBlockIfNotNull(mUnk_188);
-        mUnk_188 = 0;
+void Staffroll::FreeFileBufferAndClearPointer() {
+    if (mFileBuffer != NULL) {
+        FreeBlockIfNotNull(mFileBuffer);
+        mFileBuffer = NULL;
     }
 }
 
-u8 *UnkStruct_020e1120::func_ov008_020e17b4() {
-    if (mUnk_188 == 0) {
-        return 0;
+u8 *Staffroll::GetFileBuffer() {
+    if (mFileBuffer == NULL) {
+        return NULL;
     }
-    return mUnk_188;
+    return mFileBuffer;
 }
 
-void UnkStruct_020e1120::LoadStaffrollNewEnpgIfNull() {
-    if (mUnk_18c == 0) {
-        mUnk_18c = (u8 *) LoadCompressedFileToHeap(0x4a1);
-    }
-}
-
-void UnkStruct_020e1120::func_ov008_020e1768() {
-    if (mUnk_18c != 0) {
-        FreeBlockIfNotNull(mUnk_18c);
-        mUnk_18c = 0;
+void Staffroll::LoadStaffrollNewEnpgIfNull() {
+    if (mNewEnpgBuffer == NULL) {
+        mNewEnpgBuffer = (u8 *) LoadCompressedFileToHeap(0x4a1);
     }
 }
 
-void UnkStruct_020e1120::func_ov008_020e16d4() {
-    u8 *v1 = mUnk_18c;
-    if (v1 == 0) {
+void Staffroll::FreeNewEnpgBufferAndClearPointer() {
+    if (mNewEnpgBuffer != NULL) {
+        FreeBlockIfNotNull(mNewEnpgBuffer);
+        mNewEnpgBuffer = NULL;
+    }
+}
+
+void Staffroll::CopyNewEnpgIntoFileBuffer() {
+    u8 *newEnpgData = mNewEnpgBuffer;
+    if (newEnpgData == NULL) {
         return;
     }
-    u16 *v2 = (u16 *) (v1 + 0x1000);
-    u16 *v3 = (u16 *) (func_ov008_020e17b4() + 0x10000);
+    u16 *source = (u16 *) (newEnpgData + 0x1000);
+    u16 *destination = (u16 *) (GetFileBuffer() + 0x10000);
     for (u32 i = 1; i < 5; i++) {
-        (v3 + i)[-1] = v2[i];
+        (destination + i)[-1] = source[i];
     }
-    u8 *v4 = func_ov008_020e17b4();
-    for (u32 a = 0; a < 64; a++) {
-        for (u32 b = 0, e = a; b < 64; b++, e += 64) {
-            u32 d = a + 0xb6 + ((b + 0x80) << 8);
-            u8 c = v1[e];
-            if (c != 0) {
-                v4[d] = c - 1;
+    u8 *fileBuffer = GetFileBuffer();
+    for (u32 column = 0; column < 64; column++) {
+        for (u32 row = 0, sourceIndex = column; row < 64; row++, sourceIndex += 64) {
+            u32 destIndex = column + 0xb6 + ((row + 0x80) << 8);
+            u8 sourceByte = newEnpgData[sourceIndex];
+            if (sourceByte != 0) {
+                fileBuffer[destIndex] = sourceByte - 1;
             }
         }
     }
 }
 
-const char data_ov008_020e418c[11] = "mat_s_roll";
+const char gStaffrollMaterialName[11] = "mat_s_roll";
 u8 data_ov008_020f1464 __attribute__((aligned(4)));
 static inline EndKpBoolFn h_20() {
     return &EndKp::func_ov008_020e0ce8;
 }
 
-BOOL UnkStruct_020e1120::TryEnterState(s32 a) {
+BOOL Staffroll::TryEnterState(s32 state) {
     static Unk020e1120BoolFn v1[3] = {h_21(), h_13(), h_17()};
-    if (a < 3) {
-        if ((this->*v1[a])() != 0) {
-            mUnk_198 = a;
-            return 1;
+    if (state < 3) {
+        if ((this->*v1[state])() != 0) {
+            mState = state;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 static inline Unk020e1120BoolFn h_17() {
-    return &UnkStruct_020e1120::NopTryEnterState;
+    return &Staffroll::NopTryEnterState;
 }
-s32 data_ov008_020ee214 = 1;
+s32 gTextureFrameCount = 1;
 u8 data_ov008_020f1468 __attribute__((aligned(4)));
 static inline Unk020e1120VoidFn h_14() {
-    return &UnkStruct_020e1120::NopStateHandler;
+    return &Staffroll::NopStateHandler;
 }
 
-void UnkStruct_020e1120::AdvanceState() {
+void Staffroll::AdvanceState() {
     static Unk020e1120VoidFn v1[3] = {h_19(), h_15(), h_14()};
-    if (mUnk_198 < 3) {
-        (this->*v1[mUnk_198])();
+    if (mState < 3) {
+        (this->*v1[mState])();
     }
 }
 
-BOOL UnkStruct_020e1120::InitModelTexture() {
-    mUnk_186 = 1;
-    mUnk_192 = 0;
-    mUnk_190 = 0x3f48 - (data_ov008_020ee214 + 0x41) * data_ov008_020ee210;
+BOOL Staffroll::InitModelTexture() {
+    mUploadPending = 1;
+    mStartedEntryCount = 0;
+    mExtraFrameEntryCount = 0x3f48 - (gTextureFrameCount + 0x41) * gTextureCount;
     LoadFileBufferIfNull(0x4a0);
-    UploadModelTextureAndPalette(mUnk_00.mUnk_58, data_ov008_020e418c, func_ov008_020e17b4(), 0x10000,
-                                 func_ov008_020e17b4() + 0x10000, 0x200);
-    func_ov008_020e17c4();
-    mUnk_17e = func_ov008_020e20f4();
-    return 1;
+    UploadModelTextureAndPalette(mStaffrollNsbmdAndNsbca.mUnk_58, gStaffrollMaterialName, GetFileBuffer(), 0x10000,
+                                 GetFileBuffer() + 0x10000, 0x200);
+    FreeFileBufferAndClearPointer();
+    mTextureEntryIndex = func_ov008_020e20f4();
+    return TRUE;
 }
 
-void UnkStruct_020e1120::func_ov008_020e1488() {
+void Staffroll::AdvanceInitialState() {
     if (func_ov008_020df0bc() != 0) {
         TryEnterState(1);
     }
 }
 
-BOOL UnkStruct_020e1120::func_ov008_020e1378() {
-    mUnk_186 = 1;
-    if (mUnk_17e == -1) {
-        mUnk_194 = (mUnk_194 + 1) & 1;
+BOOL Staffroll::EnterTextureState() {
+    mUploadPending = 1;
+    if (mTextureEntryIndex == -1) {
+        mTextureSlotIndex = (mTextureSlotIndex + 1) & 1;
     } else {
-        mUnk_194 = func_ov008_020e20a4(mUnk_17e);
+        mTextureSlotIndex = func_ov008_020e20a4(mTextureEntryIndex);
     }
-    mUnk_00.StartAnimation(0, 0x40000000, 0x1000, 0);
-    mUnk_a8.StartAnimation(0, 0x40000000, 0x1000, 0);
-    mUnk_00.mUnk_90.mUnk_04 = 0;
-    mUnk_a8.mUnk_90.mUnk_04 = 0;
-    mUnk_150.StartAnimation(0, 0x40000000, 0, 1);
-    mUnk_150.func_02018c3c(mUnk_194);
-    if (mUnk_192 < mUnk_190) {
-        mUnk_17c = data_ov008_020ee214 + 1;
+    mStaffrollNsbmdAndNsbca.StartAnimation(0, 0x40000000, 0x1000, 0);
+    mStaffrollBackNsbmd.StartAnimation(0, 0x40000000, 0x1000, 0);
+    mStaffrollNsbmdAndNsbca.mUnk_90.mUnk_04 = 0;
+    mStaffrollBackNsbmd.mUnk_90.mUnk_04 = 0;
+    mStaffrollNsbtp.StartAnimation(0, 0x40000000, 0, 1);
+    mStaffrollNsbtp.func_02018c3c(mTextureSlotIndex);
+    if (mStartedEntryCount < mExtraFrameEntryCount) {
+        mTextureTimer = gTextureFrameCount + 1;
     } else {
-        mUnk_17c = data_ov008_020ee214;
+        mTextureTimer = gTextureFrameCount;
     }
-    if (mUnk_17e == 104) {
-        mUnk_17c = mUnk_17c << 1;
+    if (mTextureEntryIndex == 104) {
+        mTextureTimer = mTextureTimer << 1;
     }
-    mUnk_183 = 0;
-    mUnk_180 = 0;
-    mUnk_192 = mUnk_192 + 1;
-    return 1;
+    mTextureQueued = 0;
+    mUploadFrames = 0;
+    mStartedEntryCount = mStartedEntryCount + 1;
+    return TRUE;
 }
 
-void UnkStruct_020e1120::func_ov008_020e112c() {
-    if (mUnk_183 == 0) {
-        u32 v1 = mUnk_17e;
-        if (v1 < 105) {
-            u32 v2 = v1 % 105;
-            LoadFileBufferIfNull(data_ov008_020e4198[v2].mUnk_00);
-            u32 v3 = func_ov008_020e20a4(mUnk_17e);
-            u32 v4 = (v3 + 1) & 1;
-            u8 *v5 = func_ov008_020e17b4();
-            u8 *v6 = func_ov008_020e17b4() + 0x10000;
+void Staffroll::AdvanceTextureState() {
+    if (mTextureQueued == 0) {
+        u32 entryIndex = mTextureEntryIndex;
+        if (entryIndex < 105) {
+            u32 rowIndex = entryIndex % 105;
+            LoadFileBufferIfNull(gStaffrollTextureEntries[rowIndex].mFileId);
+            u32 slotIndex = func_ov008_020e20a4(mTextureEntryIndex);
+            u32 otherSlotIndex = (slotIndex + 1) & 1;
+            u8 *textureData = GetFileBuffer();
+            u8 *palette = GetFileBuffer() + 0x10000;
             if ((data_02088bdc.mUnk_08 & 0x20) != 0 &&
-                ((data_02088bdc.mUnk_44.mUnk_00[v2 >> 5] >> (v2 & 31)) & 1) == 0) {
-                func_ov008_020e16d4();
+                ((data_02088bdc.mUnk_44.mUnk_00[rowIndex >> 5] >> (rowIndex & 31)) & 1) == 0) {
+                CopyNewEnpgIntoFileBuffer();
             }
-            if (QueueModelTextureAndPalette(mUnk_00.mUnk_58, data_ov008_020e418c, v5, 0x10000, v6, 0x200,
-                                            data_ov008_020e417c[v4], data_ov008_020e4184[v4]) != 0) {
-                mUnk_183 = 1;
+            if (QueueModelTextureAndPalette(mStaffrollNsbmdAndNsbca.mUnk_58, gStaffrollMaterialName, textureData,
+                                            0x10000, palette, 0x200, gTextureOffsets[otherSlotIndex],
+                                            gPaletteOffsets[otherSlotIndex]) != 0) {
+                mTextureQueued = 1;
             }
         }
     }
-    if (mUnk_00.mUnk_90.func_0201fe34() != 0) {
-        if (mUnk_17e == -1) {
+    if (mStaffrollNsbmdAndNsbca.mUnk_90.func_0201fe34() != 0) {
+        if (mTextureEntryIndex == -1) {
             if (TryEnterState(2) != 0) {
-                mUnk_185 = 1;
+                mIsModelHidden = 1;
                 return;
             }
         }
-        func_ov008_020e17c4();
-        if (mUnk_17c != 0) {
-            mUnk_17c = mUnk_17c - 1;
+        FreeFileBufferAndClearPointer();
+        if (mTextureTimer != 0) {
+            mTextureTimer = mTextureTimer - 1;
         }
-        if (mUnk_17c == 0) {
-            s16 v7 = mUnk_17e;
-            mUnk_17e = func_ov008_020e206c(v7);
+        if (mTextureTimer == 0) {
+            s16 previousEntryIndex = mTextureEntryIndex;
+            mTextureEntryIndex = func_ov008_020e206c(previousEntryIndex);
             if (TryEnterState(1) == 0) {
-                mUnk_17e = v7;
+                mTextureEntryIndex = previousEntryIndex;
             } else {
-                if (mUnk_17e == -1) {
-                    mUnk_184 = 1;
+                if (mTextureEntryIndex == -1) {
+                    mPastLastEntry = 1;
                 }
                 return;
             }
         }
     }
-    if (IsAnyUploadQueued() == 0 && mUnk_180 >= 5) {
-        if (mUnk_184 != 0) {
+    if (IsAnyUploadQueued() == 0 && mUploadFrames >= 5) {
+        if (mPastLastEntry != 0) {
             data_ov008_020f146c = 1;
         }
-        mUnk_186 = 0;
-        mUnk_00.mUnk_90.func_0201feb8();
-        mUnk_a8.mUnk_90.func_0201feb8();
+        mUploadPending = 0;
+        mStaffrollNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mStaffrollBackNsbmd.mUnk_90.func_0201feb8();
         return;
     }
-    mUnk_180 = mUnk_180 + 1;
+    mUploadFrames = mUploadFrames + 1;
 }
 
-BOOL UnkStruct_020e1120::NopTryEnterState() {
-    return 1;
+BOOL Staffroll::NopTryEnterState() {
+    return TRUE;
 }
 
-void UnkStruct_020e1120::NopStateHandler() {}
+void Staffroll::NopStateHandler() {}
 
 BOOL EndKp::TryInitModelAndAnmEntries() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x431);
-    void *v2 = FindSlotFileData(0x430);
-    return mUnk_00.TryInitModelAndAnmEntries(v1, v2, 0, 0, 0) != 0;
+    NNSG3dResFileHeader *modelFile = FindSlotFileData(0x431);
+    void *animationFile = FindSlotFileData(0x430);
+    return mModelAndAnimation.TryInitModelAndAnmEntries(modelFile, animationFile, 0, 0, 0) != 0;
 }
 
-BOOL EndKp::func_ov008_020e1070() {
-    mUnk_00.StartAnimationBlend(1, 0, 0, 0x1800, 0);
-    mUnk_00.mFrameIndexCounter.mUnk_04 = 0;
-    mPos.x = data_ov008_020f14c0.x;
-    mPos.y = data_ov008_020f14c0.y;
-    mPos.z = data_ov008_020f14c0.z;
-    return 1;
+BOOL EndKp::InitPosAndStartAnimation() {
+    mModelAndAnimation.StartAnimationBlend(1, 0, 0, 0x1800, 0);
+    mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
+    mPos.x = gInitialPos.x;
+    mPos.y = gInitialPos.y;
+    mPos.z = gInitialPos.z;
+    return TRUE;
 }
 
-BOOL EndKp::func_ov008_020e1058() {
+BOOL EndKp::AdvanceStateWrapper() {
     AdvanceState();
-    return 1;
+    return TRUE;
 }
 
 BOOL EndKp::DrawModelAndUpdateTransition() {
-    Vector v1(0x1000, 0x1000, 0x1000);
+    Vector scale(0x1000, 0x1000, 0x1000);
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     func_02044888(&data_0208b6e8, -0x4000);
-    mUnk_00.mUnk_60 = data_0208b6e8;
-    mUnk_00.DrawWithScale(&v1);
-    if (mUnk_d4 != 0 && mUnk_d6 == 0) {
-        mUnk_dc.mUnk_00.UpdateTransition();
+    mModelAndAnimation.mUnk_60 = data_0208b6e8;
+    mModelAndAnimation.DrawWithScale(&scale);
+    if (mTransitionStarted != 0 && mTransitionFinished == 0) {
+        mTransition.mUnk_00.UpdateTransition();
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL EndKp::func_ov008_020e0f98() {
-    return 1;
+    return TRUE;
 }
 
 static inline EndKpVoidFn h_12() {
     return &EndKp::func_ov008_020e0cb0;
 }
 
-BOOL EndKp::TryEnterState(s32 a) {
+BOOL EndKp::TryEnterState(s32 state) {
     static EndKpBoolFn v1[4] = {h_07(), h_09(), h_20(), h_04()};
-    if (a < 4) {
-        if ((this->*v1[a])() != 0) {
-            mState = a;
-            return 1;
+    if (state < 4) {
+        if ((this->*v1[state])() != 0) {
+            mState = state;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 static inline EndKpBoolFn h_04() {
     return &EndKp::func_ov008_020e0c74;
 }
 static inline Unk020e0590VoidFn h_06() {
-    return &UnkStruct_020e0590::func_ov008_020e0730;
+    return &EndKpjr::AdvanceInitialState;
 }
 static inline EndKpBoolFn h_09() {
     return &EndKp::func_ov008_020e0d80;
 }
-const u32 data_ov008_020e417c[2] = {0, 0x10000};
+const u32 gTextureOffsets[2] = {0, 0x10000};
 static inline EndKpBoolFn h_07() {
     return &EndKp::NopTryEnterState;
 }
@@ -462,256 +466,256 @@ void EndKp::AdvanceState() {
 }
 
 BOOL EndKp::NopTryEnterState() {
-    return 1;
+    return TRUE;
 }
 
-void EndKp::func_ov008_020e0dbc() {
+void EndKp::AdvanceInitialState() {
     if (data_ov008_020f146c != 0) {
         TryEnterState(1);
     }
 }
 
 BOOL EndKp::func_ov008_020e0d80() {
-    mUnk_00.StartAnimationBlend(1, 0, 0, 0x1800, 0);
-    mUnk_00.mFrameIndexCounter.mUnk_04 = 0;
-    return 1;
+    mModelAndAnimation.StartAnimationBlend(1, 0, 0, 0x1800, 0);
+    mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
+    return TRUE;
 }
 
 void EndKp::func_ov008_020e0d24() {
-    Vec3 *v1 = (Vec3 *) &func_ov008_020e0528()->x;
-    mPos.x = v1->x;
-    mPos.y = v1->y;
-    mPos.z = v1->z;
+    Vec3 *position = (Vec3 *) &GetEndKpjrPos()->x;
+    mPos.x = position->x;
+    mPos.y = position->y;
+    mPos.z = position->z;
     if (data_ov008_020f146c == 0 && TryEnterState(2) != 0) {
         return;
     }
-    mUnk_00.AdvanceAnimationBlend();
+    mModelAndAnimation.AdvanceAnimationBlend();
 }
 
 BOOL EndKp::func_ov008_020e0ce8() {
-    mUnk_00.StartAnimationBlend(0, 4, 0x40000000, 0x1000, 0);
-    mUnk_00.mFrameIndexCounter.mUnk_04 = 0;
-    return 1;
+    mModelAndAnimation.StartAnimationBlend(0, 4, 0x40000000, 0x1000, 0);
+    mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
+    return TRUE;
 }
 
 void EndKp::func_ov008_020e0cb0() {
     if (data_ov008_020f146c != 0 && TryEnterState(3) != 0) {
         return;
     }
-    mUnk_00.AdvanceAnimationBlend();
+    mModelAndAnimation.AdvanceAnimationBlend();
 }
 
 BOOL EndKp::func_ov008_020e0c74() {
-    mUnk_00.StartAnimationBlend(1, 4, 0, 0x1800, 0);
-    mUnk_00.mFrameIndexCounter.mUnk_04 = 0;
-    return 1;
+    mModelAndAnimation.StartAnimationBlend(1, 4, 0, 0x1800, 0);
+    mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
+    return TRUE;
 }
 
 void EndKp::func_ov008_020e0a7c() {
-    Vec3 *v1 = (Vec3 *) &func_ov008_020e0528()->x;
-    mPos.x = v1->x;
-    mPos.y = v1->y;
-    mPos.z = v1->z;
-    mUnk_00.AdvanceAnimationBlend();
+    Vec3 *position = (Vec3 *) &GetEndKpjrPos()->x;
+    mPos.x = position->x;
+    mPos.y = position->y;
+    mPos.z = position->z;
+    mModelAndAnimation.AdvanceAnimationBlend();
     if (mPos.x < 0xb4000) {
         return;
     }
-    if (mUnk_d4 == 0) {
-        mUnk_dc.mUnk_00.mUnk_5bc[gCurrentSlot] |= 1;
-        mUnk_dc.mUnk_00.mUnk_5bc[gCurrentSlot] &= ~2;
-        mUnk_dc.mUnk_00.SetupTransition(2, 0, 0);
-        mUnk_dc.mUnk_00.mUnk_5bc[0] |= 1;
-        mUnk_dc.mUnk_00.mUnk_5bc[0] &= ~2;
-        mUnk_dc.mUnk_00.func_02007cf8(0x4b, 0);
-        mUnk_d4 = 1;
-        mUnk_dc.mUnk_00.mUnk_5a8 = 2;
-        u32 v2 = func_ov008_020e20f4();
-        if (v2 != -1) {
+    if (mTransitionStarted == 0) {
+        mTransition.mUnk_00.mUnk_5bc[gCurrentSlot] |= 1;
+        mTransition.mUnk_00.mUnk_5bc[gCurrentSlot] &= ~2;
+        mTransition.mUnk_00.SetupTransition(2, 0, 0);
+        mTransition.mUnk_00.mUnk_5bc[0] |= 1;
+        mTransition.mUnk_00.mUnk_5bc[0] &= ~2;
+        mTransition.mUnk_00.func_02007cf8(0x4b, 0);
+        mTransitionStarted = 1;
+        mTransition.mUnk_00.mUnk_5a8 = 2;
+        u32 entryIndex = func_ov008_020e20f4();
+        if (entryIndex != -1) {
             do {
-                u32 v3 = v2 % 105;
-                if (v3 < 128) {
-                    data_02088bdc.mUnk_44.mUnk_00[v3 >> 5] |= 1 << (v3 & 31);
+                u32 bitIndex = entryIndex % 105;
+                if (bitIndex < 128) {
+                    data_02088bdc.mUnk_44.mUnk_00[bitIndex >> 5] |= 1 << (bitIndex & 31);
                 }
-                v2 = func_ov008_020e206c(v2);
-            } while (v2 != -1);
+                entryIndex = func_ov008_020e206c(entryIndex);
+            } while (entryIndex != -1);
         }
         SetSubBlendFadeRequested();
         StartSoundId(0x19b, 0);
     }
-    if (mUnk_d4 == 0) {
+    if (mTransitionStarted == 0) {
         return;
     }
-    BOOL v4 = (mUnk_dc.mUnk_00.mUnk_5be[0] & 8) == 0;
-    if (v4 == 0) {
+    BOOL isBitClear = (mTransition.mUnk_00.mUnk_5be[0] & 8) == 0;
+    if (isBitClear == 0) {
         return;
     }
-    if (mUnk_d5 == 60) {
+    if (mTransitionFrames == 60) {
         return;
     }
-    if (mUnk_d5 == 0) {
+    if (mTransitionFrames == 0) {
         data_ov008_020f1464 = 1;
     }
-    if (mUnk_d5 >= 60) {
+    if (mTransitionFrames >= 60) {
         return;
     }
-    mUnk_d5 = mUnk_d5 + 1;
-    if (mUnk_d5 != 60) {
+    mTransitionFrames = mTransitionFrames + 1;
+    if (mTransitionFrames != 60) {
         return;
     }
     func_ov008_020e2550();
     data_ov008_020f146c = 0;
-    mUnk_d6 = 1;
+    mTransitionFinished = 1;
 }
 
-BOOL UnkStruct_020e0590::TryInitModelAndAnmEntries() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x57e);
-    void *v2 = FindSlotFileData(0x432);
-    return mUnk_00.TryInitModelAndAnmEntries(v1, v2, 0, 0, 0) != 0;
+BOOL EndKpjr::TryInitModelAndAnmEntries() {
+    NNSG3dResFileHeader *modelFile = FindSlotFileData(0x57e);
+    void *animationFile = FindSlotFileData(0x432);
+    return mModelAndAnimation.TryInitModelAndAnmEntries(modelFile, animationFile, 0, 0, 0) != 0;
 }
 
-BOOL UnkStruct_020e0590::func_ov008_020e09c8() {
-    mUnk_00.StartAnimationBlend(1, 0, 0, 0x1800, 0);
-    mUnk_00.mFrameIndexCounter.mUnk_04 = 0;
-    mUnk_e4.x = data_ov008_020f14c0.x;
-    mUnk_e4.y = data_ov008_020f14c0.y;
-    mUnk_e4.z = data_ov008_020f14c0.z;
-    return 1;
+BOOL EndKpjr::InitPosAndStartAnimation() {
+    mModelAndAnimation.StartAnimationBlend(1, 0, 0, 0x1800, 0);
+    mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
+    mPos.x = gInitialPos.x;
+    mPos.y = gInitialPos.y;
+    mPos.z = gInitialPos.z;
+    return TRUE;
 }
 
-BOOL UnkStruct_020e0590::func_ov008_020e09ac() {
-    func_ov008_020e0768();
-    func_ov008_020e0534(mUnk_e4);
-    return 1;
+BOOL EndKpjr::AdvanceStateAndSetPos() {
+    AdvanceState();
+    SetEndKpjrPos(mPos);
+    return TRUE;
 }
 
-BOOL UnkStruct_020e0590::func_ov008_020e0914() {
-    Vector v1(0x1000, 0x1000, 0x1000);
-    func_02044814(&data_0208b6e8, mUnk_e4.x, mUnk_e4.y, mUnk_e4.z);
+BOOL EndKpjr::DrawModel() {
+    Vector scale(0x1000, 0x1000, 0x1000);
+    func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     func_02044888(&data_0208b6e8, -0x4000);
-    mUnk_00.mUnk_60 = data_0208b6e8;
-    mUnk_00.DrawWithScale(&v1);
-    return 1;
+    mModelAndAnimation.mUnk_60 = data_0208b6e8;
+    mModelAndAnimation.DrawWithScale(&scale);
+    return TRUE;
 }
 
-BOOL UnkStruct_020e0590::func_ov008_020e090c() {
-    return 1;
+BOOL EndKpjr::func_ov008_020e090c() {
+    return TRUE;
 }
 
 static inline Unk020e1120VoidFn h_15() {
-    return &UnkStruct_020e1120::func_ov008_020e112c;
+    return &Staffroll::AdvanceTextureState;
 }
 static inline Unk020e0590VoidFn h_18() {
-    return &UnkStruct_020e0590::func_ov008_020e0634;
+    return &EndKpjr::func_ov008_020e0634;
 }
 static inline Unk020e1120VoidFn h_19() {
-    return &UnkStruct_020e1120::func_ov008_020e1488;
+    return &Staffroll::AdvanceInitialState;
 }
-const u32 data_ov008_020e4184[2] = {0, 0x200};
+const u32 gPaletteOffsets[2] = {0, 0x200};
 static inline Unk020e0590BoolFn h_01() {
-    return &UnkStruct_020e0590::func_ov008_020e06f4;
+    return &EndKpjr::func_ov008_020e06f4;
 }
 
-BOOL UnkStruct_020e0590::func_ov008_020e0834(s32 a) {
+BOOL EndKpjr::TryEnterState(s32 state) {
     static Unk020e0590BoolFn v1[4] = {h_00(), h_01(), h_08(), h_10()};
-    if (a < 4) {
-        if ((this->*v1[a])() != 0) {
-            mUnk_f8 = a;
-            return 1;
+    if (state < 4) {
+        if ((this->*v1[state])() != 0) {
+            mState = state;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 inline Vector::Vector() {}
-Vector data_ov008_020f14f0;
+Vector gEndKpjrPos;
 u8 data_ov008_020f146c __attribute__((aligned(4)));
 static inline Unk020e1120BoolFn h_21() {
-    return &UnkStruct_020e1120::InitModelTexture;
+    return &Staffroll::InitModelTexture;
 }
 static inline Unk020e0590BoolFn h_00() {
-    return &UnkStruct_020e0590::func_ov008_020e0760;
+    return &EndKpjr::NopTryEnterState;
 }
 static inline EndKpVoidFn h_11() {
     return &EndKp::func_ov008_020e0d24;
 }
 
-void UnkStruct_020e0590::func_ov008_020e0768() {
+void EndKpjr::AdvanceState() {
     static Unk020e0590VoidFn v1[4] = {h_06(), h_18(), h_02(), h_03()};
-    if (mUnk_f8 < 4) {
-        (this->*v1[mUnk_f8])();
+    if (mState < 4) {
+        (this->*v1[mState])();
     }
 }
 
-BOOL UnkStruct_020e0590::func_ov008_020e0760() {
-    return 1;
+BOOL EndKpjr::NopTryEnterState() {
+    return TRUE;
 }
 
-void UnkStruct_020e0590::func_ov008_020e0730() {
+void EndKpjr::AdvanceInitialState() {
     if (data_ov008_020f146c != 0) {
-        func_ov008_020e0834(1);
+        TryEnterState(1);
     }
 }
 
-BOOL UnkStruct_020e0590::func_ov008_020e06f4() {
-    mUnk_00.StartAnimationBlend(1, 0, 0, 0x1800, 0);
-    mUnk_00.mFrameIndexCounter.mUnk_04 = 0;
-    return 1;
+BOOL EndKpjr::func_ov008_020e06f4() {
+    mModelAndAnimation.StartAnimationBlend(1, 0, 0, 0x1800, 0);
+    mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
+    return TRUE;
 }
 
-void UnkStruct_020e0590::func_ov008_020e0634() {
-    if (data_ov008_020f1464 == 0 && mUnk_00.mFrameIndexCounter.func_0201fd1c(0x2d) == 0 &&
-        mUnk_00.mFrameIndexCounter.func_0201fd1c(10) != 0) {
-        StartSoundId(0x16d, &mUnk_e4);
+void EndKpjr::func_ov008_020e0634() {
+    if (data_ov008_020f1464 == 0 && mModelAndAnimation.mFrameIndexCounter.func_0201fd1c(0x2d) == 0 &&
+        mModelAndAnimation.mFrameIndexCounter.func_0201fd1c(10) != 0) {
+        StartSoundId(0x16d, &mPos);
     }
-    if (mUnk_f8 == 1 && (u16) (mUnk_00.mFrameIndexCounter.mUnk_04 >> 12) == 0 && mUnk_e4.x >= 0x80000) {
+    if (mState == 1 && (u16) (mModelAndAnimation.mFrameIndexCounter.mUnk_04 >> 12) == 0 && mPos.x >= 0x80000) {
         data_ov008_020f146c = 0;
-        func_ov008_020e0834(2);
+        TryEnterState(2);
         return;
     }
-    mUnk_e4.x = mUnk_e4.x + 0x51f;
-    mUnk_00.AdvanceAnimationBlend();
+    mPos.x = mPos.x + 0x51f;
+    mModelAndAnimation.AdvanceAnimationBlend();
 }
 
-BOOL UnkStruct_020e0590::func_ov008_020e05ec() {
-    mUnk_00.StartAnimationBlend(0, 4, 0x40000000, 0x1000, 0);
-    mUnk_00.mFrameIndexCounter.mUnk_04 = 0;
+BOOL EndKpjr::func_ov008_020e05ec() {
+    mModelAndAnimation.StartAnimationBlend(0, 4, 0x40000000, 0x1000, 0);
+    mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
     data_ov008_020f1468 = 1;
     return TRUE;
 }
 
-void UnkStruct_020e0590::func_ov008_020e0590() {
-    if (mUnk_00.mFrameIndexCounter.func_0201fe34() != 0 && func_ov008_020e0834(3) != 0) {
+void EndKpjr::func_ov008_020e0590() {
+    if (mModelAndAnimation.mFrameIndexCounter.func_0201fe34() != 0 && TryEnterState(3) != 0) {
         return;
     }
-    if (((u32) (mUnk_00.mFrameIndexCounter.mUnk_04 << 4) >> 16) == 0x31) {
-        StartSoundId(0x192, &mUnk_e4);
+    if (((u32) (mModelAndAnimation.mFrameIndexCounter.mUnk_04 << 4) >> 16) == 0x31) {
+        StartSoundId(0x192, &mPos);
     }
-    mUnk_00.AdvanceAnimationBlend();
+    mModelAndAnimation.AdvanceAnimationBlend();
 }
 
-BOOL UnkStruct_020e0590::func_ov008_020e0564() {
+BOOL EndKpjr::func_ov008_020e0564() {
     if (func_ov008_020e06f4() != 0) {
         data_ov008_020f146c = 1;
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void UnkStruct_020e0590::func_ov008_020e0558() {
+void EndKpjr::func_ov008_020e0558() {
     func_ov008_020e0634();
 }
 
-void func_ov008_020e0534(Vector &a) {
-    data_ov008_020f14f0.x = a.x;
-    data_ov008_020f14f0.y = a.y;
-    data_ov008_020f14f0.z = a.z;
+void SetEndKpjrPos(Vector &position) {
+    gEndKpjrPos.x = position.x;
+    gEndKpjrPos.y = position.y;
+    gEndKpjrPos.z = position.z;
 }
 
-Vector *func_ov008_020e0528(void) {
-    return &data_ov008_020f14f0;
+Vector *GetEndKpjrPos(void) {
+    return &gEndKpjrPos;
 }
 
 static inline Unk020e0590VoidFn h_03() {
-    return &UnkStruct_020e0590::func_ov008_020e0558;
+    return &EndKpjr::func_ov008_020e0558;
 }
-ProcessKindRecord data_ov008_020ee2c8 = {{func_ov008_020e236c, 0x13a, 0x131}, NULL};
+ProcessKindRecord gStaffrollAndEndRecord = {{CreateStaffrollAndEnd, 0x13a, 0x131}, NULL};

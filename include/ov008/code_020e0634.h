@@ -8,6 +8,8 @@
 
 struct ProcessKindRecord;
 
+// EndKp: a model with its animation file, a position and a four-entry state table; its states copy the position that
+// EndKpjr stores in gEndKpjrPos and one of them sets up a screen transition.
 class EndKp {
 public:
     void func_ov008_020e0a7c();
@@ -16,84 +18,89 @@ public:
     BOOL func_ov008_020e0ce8();
     void func_ov008_020e0d24();
     BOOL func_ov008_020e0d80();
-    void func_ov008_020e0dbc();
+    void AdvanceInitialState();
     BOOL NopTryEnterState();
     void AdvanceState();
     BOOL TryEnterState(s32 a);
     BOOL func_ov008_020e0f98();
     BOOL DrawModelAndUpdateTransition();
-    BOOL func_ov008_020e1058();
-    BOOL func_ov008_020e1070();
+    BOOL AdvanceStateWrapper();
+    BOOL InitPosAndStartAnimation();
     BOOL TryInitModelAndAnmEntries();
 
-    /* 00 */ UnkStruct_02018fb8 mUnk_00;
+    /* 00 */ UnkStruct_02018fb8 mModelAndAnimation;
     /* c4 */ Vector mPos;
-    /* d4 */ u8 mUnk_d4;
-    /* d5 */ u8 mUnk_d5;
-    /* d6 */ u8 mUnk_d6;
+    /* d4 */ u8 mTransitionStarted;
+    /* d5 */ u8 mTransitionFrames;
+    /* d6 */ u8 mTransitionFinished;
     /* d7 */ u8 pad_d7;
     /* d8 */ s32 mState;
-    /* dc */ UnkStruct_02008558 mUnk_dc;
+    /* dc */ UnkStruct_02008558 mTransition;
 };
 
-typedef struct Unk020e4198 {
-    /* 00 */ u32 mUnk_00;
+// StaffrollTextureEntry: one row of gStaffrollTextureEntries: the file loaded for the entry, a string, a selector of
+// the tested bit and two indices into the save cache table.
+typedef struct StaffrollTextureEntry {
+    /* 00 */ u32 mFileId;
     /* 04 */ char mUnk_04[20];
     /* 18 */ u8 mUnk_18;
-    /* 19 */ u8 mUnk_19;
-    /* 1a */ u8 mUnk_1a;
+    /* 19 */ u8 mWorldIndex;
+    /* 1a */ u8 mSaveCacheEntryIndex;
     /* 1b */ u8 pad_1b;
-} Unk020e4198;
+} StaffrollTextureEntry;
 
-class UnkStruct_020e1120 {
+// Staffroll: queues the file of each row of gStaffrollTextureEntries that passes its save cache bit test as the texture
+// of its model; a three-entry state table, of which state 1 steps from row to row and counts the timer of each row
+// down.
+class Staffroll {
 public:
     void NopStateHandler();
     BOOL NopTryEnterState();
-    void func_ov008_020e112c();
-    BOOL func_ov008_020e1378();
-    void func_ov008_020e1488();
+    void AdvanceTextureState();
+    BOOL EnterTextureState();
+    void AdvanceInitialState();
     BOOL InitModelTexture();
     void AdvanceState();
     BOOL TryEnterState(s32 a);
-    void func_ov008_020e16d4();
-    void func_ov008_020e1768();
+    void CopyNewEnpgIntoFileBuffer();
+    void FreeNewEnpgBufferAndClearPointer();
     void LoadStaffrollNewEnpgIfNull();
-    u8 *func_ov008_020e17b4();
-    void func_ov008_020e17c4();
+    u8 *GetFileBuffer();
+    void FreeFileBufferAndClearPointer();
     void LoadFileBufferIfNull(u32 a);
-    BOOL func_ov008_020e180c();
+    BOOL Release();
     BOOL DrawQuadsOrModels();
-    BOOL func_ov008_020e1a4c();
-    BOOL func_ov008_020e1a64();
+    BOOL AdvanceStateWrapper();
+    BOOL InitBuffersAndEnterState();
     BOOL TryInitModelsAndAnimations();
 
-    /* 00 */ UnkStruct_020194e0 mUnk_00;
-    /* a8 */ UnkStruct_020194e0 mUnk_a8;
-    /* 150 */ UnkStruct_02018c3c mUnk_150;
-    /* 17c */ u16 mUnk_17c;
-    /* 17e */ s16 mUnk_17e;
-    /* 180 */ u16 mUnk_180;
+    /* 00 */ UnkStruct_020194e0 mStaffrollNsbmdAndNsbca;
+    /* a8 */ UnkStruct_020194e0 mStaffrollBackNsbmd;
+    /* 150 */ UnkStruct_02018c3c mStaffrollNsbtp;
+    /* 17c */ u16 mTextureTimer;
+    /* 17e */ s16 mTextureEntryIndex;
+    /* 180 */ u16 mUploadFrames;
     /* 182 */ u8 pad_182;
-    /* 183 */ u8 mUnk_183;
-    /* 184 */ u8 mUnk_184;
-    /* 185 */ u8 mUnk_185;
-    /* 186 */ u8 mUnk_186;
+    /* 183 */ u8 mTextureQueued;
+    /* 184 */ u8 mPastLastEntry;
+    /* 185 */ u8 mIsModelHidden;
+    /* 186 */ u8 mUploadPending;
     /* 187 */ u8 pad_187;
-    /* 188 */ u8 *mUnk_188;
-    /* 18c */ u8 *mUnk_18c;
-    /* 190 */ u16 mUnk_190;
-    /* 192 */ u16 mUnk_192;
-    /* 194 */ u8 mUnk_194;
+    /* 188 */ u8 *mFileBuffer;
+    /* 18c */ u8 *mNewEnpgBuffer;
+    /* 190 */ u16 mExtraFrameEntryCount;
+    /* 192 */ u16 mStartedEntryCount;
+    /* 194 */ u8 mTextureSlotIndex;
     /* 195 */ u8 pad_195[3];
-    /* 198 */ s32 mUnk_198;
+    /* 198 */ s32 mState;
 };
 
 extern u8 data_ov008_020f1464;
-extern const u32 data_ov008_020e417c[2];
-extern const u32 data_ov008_020e4184[2];
-extern const char data_ov008_020e418c[11];
-extern const Unk020e4198 data_ov008_020e4198[105];
-extern ProcessKindRecord data_ov008_020ee2c8;
+extern const u32 gTextureOffsets[2];
+extern const u32 gPaletteOffsets[2];
+extern const char gStaffrollMaterialName[11];
+extern const StaffrollTextureEntry gStaffrollTextureEntries[105];
+extern ProcessKindRecord gStaffrollAndEndRecord;
 extern u8 data_ov008_020f146c;
 
 s32 func_ov008_020e20f4(void);

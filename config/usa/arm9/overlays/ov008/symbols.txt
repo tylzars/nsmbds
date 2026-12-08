@@ -374,64 +374,64 @@ _Z19func_ov008_020e035cPhi kind:function(arm,size=0x54) addr:0x020e035c
 _Z19func_ov008_020e03b0j kind:function(arm,size=0x24) addr:0x020e03b0
 _Z19func_ov008_020e03d4j kind:function(arm,size=0x18) addr:0x020e03d4
 __arraydtor$1954 kind:function(arm,size=0x24) addr:0x020e03ec local
-_ZN18UnkStruct_020ee2dcD1Ev kind:function(arm,size=0x88) addr:0x020e0410 weak
-_ZN18UnkStruct_020ee2dcD0Ev kind:function(arm,size=0x90) addr:0x020e0498 weak
-func_ov008_020e0528 kind:function(arm,size=0xc) addr:0x020e0528
-_Z19func_ov008_020e0534R6Vector kind:function(arm,size=0x24) addr:0x020e0534
-_ZN18UnkStruct_020e059019func_ov008_020e0558Ev kind:function(arm,size=0xc) addr:0x020e0558
-_ZN18UnkStruct_020e059019func_ov008_020e0564Ev kind:function(arm,size=0x2c) addr:0x020e0564
-_ZN18UnkStruct_020e059019func_ov008_020e0590Ev kind:function(arm,size=0x5c) addr:0x020e0590
-_ZN18UnkStruct_020e059019func_ov008_020e05ecEv kind:function(arm,size=0x48) addr:0x020e05ec
-_ZN18UnkStruct_020e059019func_ov008_020e0634Ev kind:function(arm,size=0xc0) addr:0x020e0634
-_ZN18UnkStruct_020e059019func_ov008_020e06f4Ev kind:function(arm,size=0x3c) addr:0x020e06f4
-_ZN18UnkStruct_020e059019func_ov008_020e0730Ev kind:function(arm,size=0x30) addr:0x020e0730
-_ZN18UnkStruct_020e059019func_ov008_020e0760Ev kind:function(arm,size=0x8) addr:0x020e0760
-_ZN18UnkStruct_020e059019func_ov008_020e0768Ev kind:function(arm,size=0xcc) addr:0x020e0768
-_ZN18UnkStruct_020e059019func_ov008_020e0834Ei kind:function(arm,size=0xd8) addr:0x020e0834
-_ZN18UnkStruct_020e059019func_ov008_020e090cEv kind:function(arm,size=0x8) addr:0x020e090c
-_ZN18UnkStruct_020e059019func_ov008_020e0914Ev kind:function(arm,size=0x98) addr:0x020e0914
-_ZN18UnkStruct_020e059019func_ov008_020e09acEv kind:function(arm,size=0x1c) addr:0x020e09ac
-_ZN18UnkStruct_020e059019func_ov008_020e09c8Ev kind:function(arm,size=0x5c) addr:0x020e09c8
-_ZN18UnkStruct_020e059025TryInitModelAndAnmEntriesEv kind:function(arm,size=0x58) addr:0x020e0a24
+_ZN15StaffrollAndEndD1Ev kind:function(arm,size=0x88) addr:0x020e0410 weak
+_ZN15StaffrollAndEndD0Ev kind:function(arm,size=0x90) addr:0x020e0498 weak
+GetEndKpjrPos kind:function(arm,size=0xc) addr:0x020e0528
+_Z13SetEndKpjrPosR6Vector kind:function(arm,size=0x24) addr:0x020e0534
+_ZN7EndKpjr19func_ov008_020e0558Ev kind:function(arm,size=0xc) addr:0x020e0558
+_ZN7EndKpjr19func_ov008_020e0564Ev kind:function(arm,size=0x2c) addr:0x020e0564
+_ZN7EndKpjr19func_ov008_020e0590Ev kind:function(arm,size=0x5c) addr:0x020e0590
+_ZN7EndKpjr19func_ov008_020e05ecEv kind:function(arm,size=0x48) addr:0x020e05ec
+_ZN7EndKpjr19func_ov008_020e0634Ev kind:function(arm,size=0xc0) addr:0x020e0634
+_ZN7EndKpjr19func_ov008_020e06f4Ev kind:function(arm,size=0x3c) addr:0x020e06f4
+_ZN7EndKpjr19AdvanceInitialStateEv kind:function(arm,size=0x30) addr:0x020e0730
+_ZN7EndKpjr16NopTryEnterStateEv kind:function(arm,size=0x8) addr:0x020e0760
+_ZN7EndKpjr12AdvanceStateEv kind:function(arm,size=0xcc) addr:0x020e0768
+_ZN7EndKpjr13TryEnterStateEi kind:function(arm,size=0xd8) addr:0x020e0834
+_ZN7EndKpjr19func_ov008_020e090cEv kind:function(arm,size=0x8) addr:0x020e090c
+_ZN7EndKpjr9DrawModelEv kind:function(arm,size=0x98) addr:0x020e0914
+_ZN7EndKpjr21AdvanceStateAndSetPosEv kind:function(arm,size=0x1c) addr:0x020e09ac
+_ZN7EndKpjr24InitPosAndStartAnimationEv kind:function(arm,size=0x5c) addr:0x020e09c8
+_ZN7EndKpjr25TryInitModelAndAnmEntriesEv kind:function(arm,size=0x58) addr:0x020e0a24
 _ZN5EndKp19func_ov008_020e0a7cEv kind:function(arm,size=0x1f8) addr:0x020e0a7c
 _ZN5EndKp19func_ov008_020e0c74Ev kind:function(arm,size=0x3c) addr:0x020e0c74
 _ZN5EndKp19func_ov008_020e0cb0Ev kind:function(arm,size=0x38) addr:0x020e0cb0
 _ZN5EndKp19func_ov008_020e0ce8Ev kind:function(arm,size=0x3c) addr:0x020e0ce8
 _ZN5EndKp19func_ov008_020e0d24Ev kind:function(arm,size=0x5c) addr:0x020e0d24
 _ZN5EndKp19func_ov008_020e0d80Ev kind:function(arm,size=0x3c) addr:0x020e0d80
-_ZN5EndKp19func_ov008_020e0dbcEv kind:function(arm,size=0x30) addr:0x020e0dbc
+_ZN5EndKp19AdvanceInitialStateEv kind:function(arm,size=0x30) addr:0x020e0dbc
 _ZN5EndKp16NopTryEnterStateEv kind:function(arm,size=0x8) addr:0x020e0dec
 _ZN5EndKp12AdvanceStateEv kind:function(arm,size=0xcc) addr:0x020e0df4
 _ZN5EndKp13TryEnterStateEi kind:function(arm,size=0xd8) addr:0x020e0ec0
 _ZN5EndKp19func_ov008_020e0f98Ev kind:function(arm,size=0x8) addr:0x020e0f98
 _ZN5EndKp28DrawModelAndUpdateTransitionEv kind:function(arm,size=0xb8) addr:0x020e0fa0
-_ZN5EndKp19func_ov008_020e1058Ev kind:function(arm,size=0x18) addr:0x020e1058
-_ZN5EndKp19func_ov008_020e1070Ev kind:function(arm,size=0x5c) addr:0x020e1070
+_ZN5EndKp19AdvanceStateWrapperEv kind:function(arm,size=0x18) addr:0x020e1058
+_ZN5EndKp24InitPosAndStartAnimationEv kind:function(arm,size=0x5c) addr:0x020e1070
 _ZN5EndKp25TryInitModelAndAnmEntriesEv kind:function(arm,size=0x54) addr:0x020e10cc
-_ZN18UnkStruct_020e112015NopStateHandlerEv kind:function(arm,size=0x4) addr:0x020e1120
-_ZN18UnkStruct_020e112016NopTryEnterStateEv kind:function(arm,size=0x8) addr:0x020e1124
-_ZN18UnkStruct_020e112019func_ov008_020e112cEv kind:function(arm,size=0x24c) addr:0x020e112c
-_ZN18UnkStruct_020e112019func_ov008_020e1378Ev kind:function(arm,size=0x110) addr:0x020e1378
-_ZN18UnkStruct_020e112019func_ov008_020e1488Ev kind:function(arm,size=0x24) addr:0x020e1488
-_ZN18UnkStruct_020e112016InitModelTextureEv kind:function(arm,size=0xb4) addr:0x020e14ac
-_ZN18UnkStruct_020e112012AdvanceStateEv kind:function(arm,size=0xb4) addr:0x020e1560
-_ZN18UnkStruct_020e112013TryEnterStateEi kind:function(arm,size=0xc0) addr:0x020e1614
-_ZN18UnkStruct_020e112019func_ov008_020e16d4Ev kind:function(arm,size=0x94) addr:0x020e16d4
-_ZN18UnkStruct_020e112019func_ov008_020e1768Ev kind:function(arm,size=0x24) addr:0x020e1768
-_ZN18UnkStruct_020e112026LoadStaffrollNewEnpgIfNullEv kind:function(arm,size=0x28) addr:0x020e178c
-_ZN18UnkStruct_020e112019func_ov008_020e17b4Ev kind:function(arm,size=0x10) addr:0x020e17b4
-_ZN18UnkStruct_020e112019func_ov008_020e17c4Ev kind:function(arm,size=0x24) addr:0x020e17c4
-_ZN18UnkStruct_020e112020LoadFileBufferIfNullEj kind:function(arm,size=0x24) addr:0x020e17e8
-_ZN18UnkStruct_020e112019func_ov008_020e180cEv kind:function(arm,size=0x24) addr:0x020e180c
-_ZN18UnkStruct_020e112017DrawQuadsOrModelsEv kind:function(arm,size=0x21c) addr:0x020e1830
-_ZN18UnkStruct_020e112019func_ov008_020e1a4cEv kind:function(arm,size=0x18) addr:0x020e1a4c
-_ZN18UnkStruct_020e112019func_ov008_020e1a64Ev kind:function(arm,size=0x28) addr:0x020e1a64
-_ZN18UnkStruct_020e112026TryInitModelsAndAnimationsEv kind:function(arm,size=0xd4) addr:0x020e1a8c
-_ZN18UnkStruct_020ee2dc7ReleaseEv kind:function(arm,size=0x30) addr:0x020e1b60
-_ZN18UnkStruct_020ee2dc10DrawObjectEv kind:function(arm,size=0x30) addr:0x020e1b90
-_ZN18UnkStruct_020ee2dc16AdvanceOnExecuteEv kind:function(arm,size=0x30) addr:0x020e1bc0
-_ZN18UnkStruct_020ee2dc15TryInitOnCreateEv kind:function(arm,size=0x6c) addr:0x020e1bf0
-_ZN18UnkStruct_020ee2dc26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x50) addr:0x020e1c5c
+_ZN9Staffroll15NopStateHandlerEv kind:function(arm,size=0x4) addr:0x020e1120
+_ZN9Staffroll16NopTryEnterStateEv kind:function(arm,size=0x8) addr:0x020e1124
+_ZN9Staffroll19AdvanceTextureStateEv kind:function(arm,size=0x24c) addr:0x020e112c
+_ZN9Staffroll17EnterTextureStateEv kind:function(arm,size=0x110) addr:0x020e1378
+_ZN9Staffroll19AdvanceInitialStateEv kind:function(arm,size=0x24) addr:0x020e1488
+_ZN9Staffroll16InitModelTextureEv kind:function(arm,size=0xb4) addr:0x020e14ac
+_ZN9Staffroll12AdvanceStateEv kind:function(arm,size=0xb4) addr:0x020e1560
+_ZN9Staffroll13TryEnterStateEi kind:function(arm,size=0xc0) addr:0x020e1614
+_ZN9Staffroll25CopyNewEnpgIntoFileBufferEv kind:function(arm,size=0x94) addr:0x020e16d4
+_ZN9Staffroll32FreeNewEnpgBufferAndClearPointerEv kind:function(arm,size=0x24) addr:0x020e1768
+_ZN9Staffroll26LoadStaffrollNewEnpgIfNullEv kind:function(arm,size=0x28) addr:0x020e178c
+_ZN9Staffroll13GetFileBufferEv kind:function(arm,size=0x10) addr:0x020e17b4
+_ZN9Staffroll29FreeFileBufferAndClearPointerEv kind:function(arm,size=0x24) addr:0x020e17c4
+_ZN9Staffroll20LoadFileBufferIfNullEj kind:function(arm,size=0x24) addr:0x020e17e8
+_ZN9Staffroll7ReleaseEv kind:function(arm,size=0x24) addr:0x020e180c
+_ZN9Staffroll17DrawQuadsOrModelsEv kind:function(arm,size=0x21c) addr:0x020e1830
+_ZN9Staffroll19AdvanceStateWrapperEv kind:function(arm,size=0x18) addr:0x020e1a4c
+_ZN9Staffroll24InitBuffersAndEnterStateEv kind:function(arm,size=0x28) addr:0x020e1a64
+_ZN9Staffroll26TryInitModelsAndAnimationsEv kind:function(arm,size=0xd4) addr:0x020e1a8c
+_ZN15StaffrollAndEnd7ReleaseEv kind:function(arm,size=0x30) addr:0x020e1b60
+_ZN15StaffrollAndEnd10DrawObjectEv kind:function(arm,size=0x30) addr:0x020e1b90
+_ZN15StaffrollAndEnd16AdvanceOnExecuteEv kind:function(arm,size=0x30) addr:0x020e1bc0
+_ZN15StaffrollAndEnd15TryInitOnCreateEv kind:function(arm,size=0x6c) addr:0x020e1bf0
+_ZN15StaffrollAndEnd26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x50) addr:0x020e1c5c
 _Z24DrawQuadWithModelTextureiP12NNSG3dResMdljj kind:function(arm,size=0x1a4) addr:0x020e1cac
 _Z28UploadModelTextureAndPaletteP12NNSG3dResMdlPKcPhjS3_i kind:function(arm,size=0xa0) addr:0x020e1e50
 _Z24LoadStaffrollAndEndFilesv kind:function(arm,size=0x48) addr:0x020e1ef0
@@ -446,7 +446,7 @@ _Z19func_ov008_020e2184i kind:function(arm,size=0x3c) addr:0x020e2184
 _Z19func_ov008_020e21c0i kind:function(arm,size=0x10) addr:0x020e21c0
 _Z19func_ov008_020e21d0ii kind:function(arm,size=0xf8) addr:0x020e21d0
 _Z19func_ov008_020e22c8i kind:function(arm,size=0xa4) addr:0x020e22c8
-_Z19func_ov008_020e236cv kind:function(arm,size=0x90) addr:0x020e236c
+_Z21CreateStaffrollAndEndv kind:function(arm,size=0x90) addr:0x020e236c
 _Z19func_ov008_020e23fcii kind:function(arm,size=0x50) addr:0x020e23fc
 _Z19func_ov008_020e244cv kind:function(arm,size=0x3c) addr:0x020e244c
 _Z19func_ov008_020e2488v kind:function(arm,size=0x50) addr:0x020e2488
@@ -646,10 +646,10 @@ gAnimationRecords kind:data(word[36]) addr:0x020e4010
 gGlyphThirdSoundIds kind:data(any) addr:0x020e40a0
 gGlyphSecondSoundIds kind:data(any) addr:0x020e40bc
 gGlyphFirstSoundIds kind:data(word[26]) addr:0x020e4114
-data_ov008_020e417c kind:data(any) addr:0x020e417c
-data_ov008_020e4184 kind:data(any) addr:0x020e4184
-data_ov008_020e418c kind:data(byte[11]) addr:0x020e418c
-data_ov008_020e4198 kind:data(word[735]) addr:0x020e4198
+gTextureOffsets kind:data(any) addr:0x020e417c
+gPaletteOffsets kind:data(any) addr:0x020e4184
+gStaffrollMaterialName kind:data(byte[11]) addr:0x020e418c
+gStaffrollTextureEntries kind:data(word[735]) addr:0x020e4198
 __sinit_code_020ccc04.cpp kind:function(arm,size=0x50) addr:0x020e4d14 local
 __sinit_code_020cd340.cpp kind:function(arm,size=0x80) addr:0x020e4d64 local
 __sinit_code_020cd9ac.cpp kind:function(arm,size=0x128) addr:0x020e4de4 local
@@ -1227,8 +1227,8 @@ data_ov008_020ea410 kind:data(any) addr:0x020ea410
 data_ov008_020ea478 kind:data(any) addr:0x020ea478
 data_ov008_020ea678 kind:data(any) addr:0x020ea678
 data_ov008_020eaa10 kind:data(word[3584]) addr:0x020eaa10
-data_ov008_020ee210 kind:data(any) addr:0x020ee210
-data_ov008_020ee214 kind:data(any) addr:0x020ee214
+gTextureCount kind:data(any) addr:0x020ee210
+gTextureFrameCount kind:data(any) addr:0x020ee214
 @2193 kind:data(any) addr:0x020ee218 local
 @2150 kind:data(any) addr:0x020ee220 local
 @1688 kind:data(any) addr:0x020ee228 local
@@ -1251,8 +1251,8 @@ data_ov008_020ee214 kind:data(any) addr:0x020ee214
 @2144 kind:data(any) addr:0x020ee2b0 local
 @1798 kind:data(any) addr:0x020ee2b8 local
 @2187 kind:data(any) addr:0x020ee2c0 local
-data_ov008_020ee2c8 kind:data(any) addr:0x020ee2c8
-_ZTV18UnkStruct_020ee2dc kind:data(word[22]) addr:0x020ee2d4
+gStaffrollAndEndRecord kind:data(any) addr:0x020ee2c8
+_ZTV15StaffrollAndEnd kind:data(word[22]) addr:0x020ee2d4
 data_ov008_020ee2dc kind:data(word[20]) addr:0x020ee2dc
 data_ov008_020ee32c kind:data(any) addr:0x020ee32c
 data_ov008_020ee340 kind:bss(size=0x4) addr:0x020ee340
@@ -1378,7 +1378,7 @@ _ZGVv1$2204 kind:bss addr:0x020f1470 local
 _ZGVv1$1839 kind:bss addr:0x020f1474 local
 _ZGVv1$2014 kind:bss addr:0x020f1478 local
 _ZGVv1$1804 kind:bss addr:0x020f147c local
-_ZGVv2$1715 kind:bss addr:0x020f1480 local
+_ZGVbackModelPos$1715 kind:bss addr:0x020f1480 local
 _ZGVv1$1711 kind:bss addr:0x020f1484 local
 _ZGVv1$2156 kind:bss addr:0x020f1488 local
 _ZGVv1$1965 kind:bss addr:0x020f148c local
@@ -1386,10 +1386,10 @@ _ZGVv1$1965 kind:bss addr:0x020f148c local
 @2181 kind:bss addr:0x020f149c local
 @1714 kind:bss addr:0x020f14a8 local
 @1718 kind:bss addr:0x020f14b4 local
-data_ov008_020f14c0 kind:bss addr:0x020f14c0
+gInitialPos kind:bss addr:0x020f14c0
 v1$1711 kind:bss addr:0x020f14d0 local
-v2$1715 kind:bss addr:0x020f14e0 local
-data_ov008_020f14f0 kind:bss addr:0x020f14f0
+backModelPos$1715 kind:bss addr:0x020f14e0 local
+gEndKpjrPos kind:bss addr:0x020f14f0
 v1$1839 kind:bss addr:0x020f1500 local
 v1$1804 kind:bss addr:0x020f1518 local
 v1$1965 kind:bss addr:0x020f1530 local

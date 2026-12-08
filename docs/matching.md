@@ -654,7 +654,7 @@
   the block ends with a `return` of its own (CourseScene::AdvancePauseMenuState).
 - A last constant in r0 and the base of its store in r1 (`mov r0, #1; strb r0, [r1]`) -> the function returns that
   constant; check whether callers test the result, and a table of member functions that casts the entry names the return
-  type (LoadModelsAndStart, UnkStruct_020e0590::func_ov008_020e05ec).
+  type (LoadModelsAndStart, EndKpjr::func_ov008_020e05ec).
 - A compare whose flags nothing reads, at the end of an `if` block -> the block assigned the value the variable already
   has; write the assignment, only the last compare survives.
 - A compare whose flags nothing reads, then `b` to the end -> an if that only sets a local not read again, with an else

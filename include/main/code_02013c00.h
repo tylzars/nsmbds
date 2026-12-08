@@ -101,7 +101,7 @@ extern MtxFx43 data_0208b6e8;
 extern s32 gViewWidth[];
 
 extern "C" {
-Vector *func_ov008_020e0528(void);
+Vector *GetEndKpjrPos(void);
 }
 
 Unk02015258 *CreateOptionCanvas(void *a, void *b, s32 *c, u32 d, OamSourceEntry *e);

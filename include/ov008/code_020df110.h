@@ -18,7 +18,9 @@ typedef struct Unk020ea678 {
     /* 07 */ u8 mUnk_07;
 } Unk020ea678;
 
-class UnkStruct_020e0590 {
+// EndKpjr: a model with its animation file, a position and a four-entry state table; each execute call runs the state
+// function and stores the position in gEndKpjrPos.
+class EndKpjr {
 public:
     void func_ov008_020e0558();
     BOOL func_ov008_020e0564();
@@ -26,27 +28,29 @@ public:
     BOOL func_ov008_020e05ec();
     BOOL func_ov008_020e06f4();
     void func_ov008_020e0634();
-    BOOL func_ov008_020e0834(s32 a);
-    void func_ov008_020e0730();
-    BOOL func_ov008_020e0760();
-    void func_ov008_020e0768();
+    BOOL TryEnterState(s32 a);
+    void AdvanceInitialState();
+    BOOL NopTryEnterState();
+    void AdvanceState();
     BOOL func_ov008_020e090c();
-    BOOL func_ov008_020e0914();
-    BOOL func_ov008_020e09ac();
-    BOOL func_ov008_020e09c8();
+    BOOL DrawModel();
+    BOOL AdvanceStateAndSetPos();
+    BOOL InitPosAndStartAnimation();
     BOOL TryInitModelAndAnmEntries();
 
-    /* 00 */ UnkStruct_02018fb8 mUnk_00;
+    /* 00 */ UnkStruct_02018fb8 mModelAndAnimation;
     /* c4 */ UnkStruct_02018f28 mUnk_c4;
     /* dc */ u8 pad_dc[0x8];
-    /* e4 */ Vector mUnk_e4;
+    /* e4 */ Vector mPos;
     /* f4 */ u8 pad_f4[0x4];
-    /* f8 */ s32 mUnk_f8;
+    /* f8 */ s32 mState;
 };
 
-class UnkStruct_020ee2dc : public UnkStruct_020a0edc {
+// StaffrollAndEnd: the process of kind 0x13a that owns one Staffroll, one EndKp and one EndKpjr and calls each of them
+// in every phase.
+class StaffrollAndEnd : public UnkStruct_020a0edc {
 public:
-    virtual ~UnkStruct_020ee2dc() {}
+    virtual ~StaffrollAndEnd() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
@@ -54,8 +58,8 @@ public:
     virtual s32 TryCreateModelsOrLocateTex();
 
     /* 120 */ EndKp mEndKp;
-    /* 7c4 */ UnkStruct_020e0590 mUnk_7c4;
-    /* 8c0 */ UnkStruct_020e1120 mUnk_8c0;
+    /* 7c4 */ EndKpjr mEndKpjr;
+    /* 8c0 */ Staffroll mStaffroll;
 };
 
 extern Unk020ea678 data_ov008_020ea678[115];

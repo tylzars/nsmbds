@@ -28,8 +28,8 @@ typedef struct ScaleWave {
 } ScaleWave;
 extern ScaleWave gScaleWave;
 
-extern Vector data_ov008_020f14c0;
-extern Vector data_ov008_020f14f0;
+extern Vector gInitialPos;
+extern Vector gEndKpjrPos;
 
 class ScriptedCursor : public UnkStruct_020a0edc {
 public:
@@ -216,7 +216,7 @@ public:
     /* 5bb */ u8 mSelectedIndex;
 };
 
-extern s32 data_ov008_020ee210;
+extern s32 gTextureCount;
 
 extern u8 data_ov008_020ee374;
 
@@ -314,7 +314,7 @@ extern u8 data_ov008_020f15b0;
 
 extern u8 data_ov008_020f15b4;
 
-extern s32 data_ov008_020ee214;
+extern s32 gTextureFrameCount;
 
 typedef struct Unk020ee3b4 {
     /* 00 */ u8 mUnk_00;

@@ -105,7 +105,7 @@ void UnkStruct_020076ac::func_02013c00(s32 a, s32 *b, s32 c, s32 d, s32 e) {
         MTX_MultVec43(&v1, &data_0208b6e8, &v1);
         func_02013c00_inline(&v1, p);
     } else {
-        Vector t = *func_ov008_020e0528();
+        Vector t = *GetEndKpjrPos();
 
         v1.x = t.x - 0x90000;
         v1.y = t.y + 0x78000;

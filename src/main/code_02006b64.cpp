@@ -344,7 +344,7 @@ extern u8 data_ov009_020dafd0[];
 extern u8 data_ov009_020db04c[];
 extern u8 data_ov009_020db0b0[];
 extern u8 data_ov009_020db134[];
-extern u8 data_ov008_020ee2c8[];
+extern u8 gStaffrollAndEndRecord[];
 extern u8 data_ov004_020ccd30[];
 extern u8 gCourseCameraRecord[];
 extern u8 data_ov008_020e59a8[];
@@ -734,7 +734,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov009_020db04c,
                             data_ov009_020db0b0,
                             data_ov009_020db134,
-                            data_ov008_020ee2c8,
+                            gStaffrollAndEndRecord,
                             data_ov004_020ccd30,
                             gCourseCameraRecord,
                             data_ov008_020e59a8,

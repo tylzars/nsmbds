@@ -8,7 +8,7 @@ struct NNSG3dResDict;
 
 struct NNSG3dResMdl;
 class ChoicePanel;
-class UnkStruct_020ee2dc;
+class StaffrollAndEnd;
 
 typedef struct QueuedUpload {
     /* 00 */ s32 mVramOffset;
@@ -41,4 +41,4 @@ void func_ov008_020e2514(void);
 BOOL LoadEndKpjrFiles(void);
 BOOL LoadEndKpFiles(void);
 BOOL LoadStaffrollFiles(void);
-Process *func_ov008_020e236c(void);
+Process *CreateStaffrollAndEnd(void);
