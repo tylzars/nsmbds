@@ -143,7 +143,7 @@ void NNS_SndStrmStop(NNSSndStrm *a);
 void NNS_SndStrmStart(NNSSndStrm *stream);
 void NNS_SndStrmFreeChannel(NNSSndStrm *a);
 void func_0205e130(void);
-void AlarmCallback(Unk0205e464 *arg);
+void AlarmCallback(void *alarmArg);
 void NNSi_SndCaptureEndSleep(void);
 void NNSi_SndCaptureBeginSleep(void);
 void NNSi_SndCaptureStop(void);

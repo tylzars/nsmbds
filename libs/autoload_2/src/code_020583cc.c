@@ -10,7 +10,7 @@ void *NNS_G3dSendJointSRT_FuncArray[3] = {NNSi_G3dSendJointSRTBasic, NNSi_G3dSen
 void *NNS_G3dSendTexSRT_FuncArray[4] = {NNSi_G3dSendTexSRTMaya, NNSi_G3dSendTexSRTSi3d, NNSi_G3dSendTexSRT3dsMax,
                           NNSi_G3dSendTexSRTXsi};
 
-BOOL NNSi_G3dAnmBlendMat(void *result, NNSG3dAnmObj *anmObj, u32 matId) {
+BOOL NNSi_G3dAnmBlendMat(NNSG3dMatAnmResult *result, NNSG3dAnmObj *anmObj, u32 matId) {
     BOOL d;
     u16 e;
 

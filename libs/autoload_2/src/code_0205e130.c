@@ -158,7 +158,7 @@ s32 NNSi_SndCaptureStart(s32 type, void *left, void *right, s32 length, s32 form
     SND_SetupChannelPcm(3, l40, right, loop != 0 ? 1 : 2, 0, (u32) length >> 2, volume, 0, fp, panRight);
     SND_SetupCapture(1, l36, right, (u32) length >> 2, loop, input, output);
     if (r6 >= 0) {
-        SND_SetupAlarm(r6, l48 + r5, l48, (SNDAlarmHandler) AlarmCallback, t);
+        SND_SetupAlarm(r6, l48 + r5, l48, AlarmCallback, t);
     }
     if (type == 1) {
         SND_SetOutputSelector(1, 2, 1, 1);
@@ -245,7 +245,8 @@ void NNSi_SndCaptureEndSleep(void) {
     SND_StartTimer(g->mUnk_24, g->mUnk_28, g->mUnk_2c >= 0 ? 1 << g->mUnk_2c : 0, 0);
 }
 
-void AlarmCallback(Unk0205e464 *arg) {
+void AlarmCallback(void *alarmArg) {
+    Unk0205e464 *arg = alarmArg;
     u8 *p;
     u8 *q;
     s32 n;

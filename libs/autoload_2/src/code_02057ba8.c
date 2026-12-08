@@ -10,9 +10,9 @@
 #include "code_02057ec0.h"
 
 typedef void (*Unk02057e20Fn)(NNSG3dAnmObj *, const NNSG3dResAnmHeader *, const NNSG3dResMdl *);
-NNSG3dFuncAnmBlendMat data_020853fc = (NNSG3dFuncAnmBlendMat) NNSi_G3dAnmBlendMat;
-NNSG3dFuncAnmBlendJnt data_020853f8 = (NNSG3dFuncAnmBlendJnt) NNSi_G3dAnmBlendJnt;
-NNSG3dFuncAnmBlendVis data_020853f4 = (NNSG3dFuncAnmBlendVis) NNSi_G3dAnmBlendVis;
+NNSG3dFuncAnmBlendMat data_020853fc = NNSi_G3dAnmBlendMat;
+NNSG3dFuncAnmBlendJnt data_020853f8 = NNSi_G3dAnmBlendJnt;
+NNSG3dFuncAnmBlendVis data_020853f4 = NNSi_G3dAnmBlendVis;
 NNSG3dFuncAnm data_020853f0 = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBma;
 NNSG3dFuncAnm data_020853ec = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBtp;
 NNSG3dFuncAnm data_020853e8 = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBta;

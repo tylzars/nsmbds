@@ -12,7 +12,7 @@ void NNS_G3dGlbSetBaseScale(const Vec3 *a);
 void NNS_G3dGlbSetBaseTrans(Vec3 *a);
 void NNS_G3dGlbFlushP(void);
 void NNS_G3dGlbInit(void);
-BOOL NNSi_G3dAnmBlendVis(u32 *result, NNSG3dAnmObj *anmObj, u32 nodeId);
+BOOL NNSi_G3dAnmBlendVis(NNSG3dVisAnmResult *result, NNSG3dAnmObj *anmObj, u32 nodeId);
 
 #ifdef __cplusplus
 }

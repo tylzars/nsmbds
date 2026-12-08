@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-BOOL NNSi_G3dAnmBlendMat(void *result, NNSG3dAnmObj *anmObj, u32 matId);
+BOOL NNSi_G3dAnmBlendMat(NNSG3dMatAnmResult *result, NNSG3dAnmObj *anmObj, u32 matId);
 
 #ifdef __cplusplus
 }

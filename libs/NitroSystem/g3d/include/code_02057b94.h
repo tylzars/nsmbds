@@ -49,11 +49,11 @@ struct NNSG3dMatAnmResult {
     /* 34 */ s32 mMagH;
 };
 
-typedef BOOL (*NNSG3dFuncAnmBlendMat)(NNSG3dMatAnmResult *, const NNSG3dAnmObj *, u32);
+typedef BOOL (*NNSG3dFuncAnmBlendMat)(NNSG3dMatAnmResult *, NNSG3dAnmObj *, u32);
 
-typedef BOOL (*NNSG3dFuncAnmBlendJnt)(NNSG3dJntAnmResult *, const NNSG3dAnmObj *, u32);
+typedef BOOL (*NNSG3dFuncAnmBlendJnt)(NNSG3dJntAnmResult *, NNSG3dAnmObj *, u32);
 
-typedef BOOL (*NNSG3dFuncAnmBlendVis)(NNSG3dVisAnmResult *, const NNSG3dAnmObj *, u32);
+typedef BOOL (*NNSG3dFuncAnmBlendVis)(NNSG3dVisAnmResult *, NNSG3dAnmObj *, u32);
 
 typedef void (*NNSG3dSbcCallBackFunc)(NNSG3dRS *);
 

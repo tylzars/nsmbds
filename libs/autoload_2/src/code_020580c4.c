@@ -6,18 +6,18 @@ extern void MTX_Identity43_(MtxFx43 *dst);
 extern void MTX_Identity44_(MtxFx44 *dst);
 extern void MTX_Identity33_(MtxFx33 *dst);
 
-BOOL NNSi_G3dAnmBlendVis(u32 *result, NNSG3dAnmObj *anmObj, u32 nodeId) {
+BOOL NNSi_G3dAnmBlendVis(NNSG3dVisAnmResult *result, NNSG3dAnmObj *anmObj, u32 nodeId) {
     u32 d;
     BOOL e;
     u16 f;
 
     e = 0;
-    *result = 0;
+    result->mIsVisible = 0;
     do {
         f = anmObj->mMapData[nodeId];
         if ((f & 0x100) != 0) {
             anmObj->mFuncAnm(&d, anmObj, f & 0xff);
-            *result |= d;
+            result->mIsVisible |= d;
             e = 1;
         }
         anmObj = anmObj->mNext;
