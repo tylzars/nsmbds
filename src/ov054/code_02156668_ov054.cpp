@@ -45,7 +45,7 @@ void FlagTileRect::AdvanceCurrentFuncOrDefault() {
 }
 
 void FlagTileRect::RefreshTiles(s32 a, s32 b) {
-    Vector emitterPosition;
+    Vector emitterPos;
     u16 v6;
     u16 i;
     u16 v3;
@@ -85,16 +85,16 @@ void FlagTileRect::RefreshTiles(s32 a, s32 b) {
                             func_ov000_0209ee64(v7 << 12, (-v3) << 12, 2, 1, 0, 3, v10);
                         }
                     } else {
-                        emitterPosition.y = (-(v3 + 8)) << 12;
-                        emitterPosition.x = (v7 + 8) << 12;
-                        emitterPosition.z = mPos.z;
+                        emitterPos.y = (-(v3 + 8)) << 12;
+                        emitterPos.x = (v7 + 8) << 12;
+                        emitterPos.z = mPos.z;
                         if (mTileIndex != 2) {
-                            IsInFlaggedTileOrBelowLimit(emitterPosition.x, emitterPosition.y, 0, -1);
-                            CreateEmitterAt(0x76, &emitterPosition);
-                            CreateEmitterAt(0x77, &emitterPosition);
-                            CreateEmitterAt(0x78, &emitterPosition);
+                            IsInFlaggedTileOrBelowLimit(emitterPos.x, emitterPos.y, 0, -1);
+                            CreateEmitterAt(0x76, &emitterPos);
+                            CreateEmitterAt(0x77, &emitterPos);
+                            CreateEmitterAt(0x78, &emitterPos);
                         }
-                        StartSoundId(0x70, &emitterPosition);
+                        StartSoundId(0x70, &emitterPos);
                     }
                 }
             }
