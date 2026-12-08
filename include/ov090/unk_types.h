@@ -31,20 +31,21 @@ extern const TileBoundsRecord gTravelingBounds;
 
 BOOL LoadTextureById(u32 a);
 
-class UnkStruct_0217db60 {
+// AngledCapDrawer: draws a run of quads turned about z by the angle it is given.
+class AngledCapDrawer {
 public:
-    void func_ov090_0217db60(Vector *a, s32 b);
-    void func_ov090_0217dd50(s32 a, s32 b);
-    void func_ov090_0217dda4(s32 a);
+    void DrawAtAngle(Vector *a, s32 b);
+    void SetupWithOffsetAndWidthIndex(s32 a, s32 b);
+    void RefreshVertexYs(s32 a);
     BOOL TryLocateTextureByTableIndex(u32 a);
     BOOL TryLocateIKinokoAshibSTexture();
 
-    /* 00 */ UnkStruct_02018b68 mUnk_00;
-    /* 08 */ TextureParams mUnk_08;
-    /* 10 */ s16 mUnk_10;
-    /* 12 */ s16 mUnk_12;
-    /* 14 */ s16 mUnk_14;
-    /* 16 */ s16 mUnk_16;
+    /* 00 */ UnkStruct_02018b68 mTextureHolder;
+    /* 08 */ TextureParams mTextureParams;
+    /* 10 */ s16 mTopVertexY;
+    /* 12 */ s16 mBottomVertexY;
+    /* 14 */ s16 mLeftVertexX;
+    /* 16 */ s16 mMiddleEndVertexX;
 };
 
 // StalkBand: kuki is Japanese for stalk, as in the I_kinoko_kuki_l.nsbtx stalk texture file.
@@ -80,21 +81,22 @@ public:
     void InitSizes(s32 a, s32 b, s32 c);
     BOOL TryLocateTextures(u32 a);
 
-    /* 04 */ UnkStruct_0217db60 mCapDrawer;
+    /* 04 */ AngledCapDrawer mCapDrawer;
     /* 1c */ StalkBand mStalkBand;
 };
 
-class UnkStruct_0217e190 {
+// SpringCapDrawer: draws a vertex strip; its top and bottom y move by a sine of the column angle times a displacement.
+class SpringCapDrawer {
 public:
-    void func_ov090_0217e190(Vector *a, s32 b);
-    void func_ov090_0217e33c(s32 a);
-    void func_ov090_0217e36c(s32 a);
+    void DrawWithDisplacement(Vector *a, s32 b);
+    void SetupWithOffset(s32 a);
+    void RefreshVertexYs(s32 a);
     BOOL TryLocateIKinokoAshibTTexture();
 
-    /* 00 */ UnkStruct_02018b68 mUnk_00;
-    /* 08 */ TextureParams mUnk_08;
-    /* 10 */ s16 mUnk_10;
-    /* 12 */ s16 mUnk_12;
+    /* 00 */ UnkStruct_02018b68 mTextureHolder;
+    /* 08 */ TextureParams mTextureParams;
+    /* 10 */ s16 mTopVertexY;
+    /* 12 */ s16 mBottomVertexY;
 };
 
 class SpringMushroomDrawer {
@@ -103,7 +105,7 @@ public:
     void InitSizes(s32 a);
     BOOL TryLocateTextures();
 
-    /* 00 */ UnkStruct_0217e190 mCapDrawer;
+    /* 00 */ SpringCapDrawer mCapDrawer;
     /* 14 */ StalkBand mStalkBand;
 };
 
@@ -141,7 +143,7 @@ public:
     void InitSizes(s32 a);
     BOOL TryLocateTextures();
 
-    /* 00 */ UnkStruct_0217db60 mCapDrawer;
+    /* 00 */ AngledCapDrawer mCapDrawer;
     /* 18 */ StalkBand mStalkBand;
 };
 
@@ -432,7 +434,7 @@ public:
     /* 11 */ u8 pad_11[3];
     /* 14 */ TwoPointLine mLines[3];
     /* 164 */ PlaneVector mOutlinePoints[4];
-    /* 194 */ UnkStruct_0217db60 mCapDrawer;
+    /* 194 */ AngledCapDrawer mCapDrawer;
 };
 
 // TiltingMushroom: kinoko kuki is Japanese for mushroom stalk.

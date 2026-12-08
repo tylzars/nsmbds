@@ -16,33 +16,34 @@ struct Unk0217fd20B {
     u32 mUnk_28 : 4;
 };
 
-class UnkStruct_0217fa64;
+class FallingQuadPlatform;
 class Seesaw;
 class WCannon;
 
-typedef BOOL (UnkStruct_0217fa64::*Unk0217fa64Fn)(s32);
+typedef BOOL (FallingQuadPlatform::*Unk0217fa64Fn)(s32);
 typedef BOOL (Seesaw::*Unk0217fbb4FnA)(s32);
 typedef void (Seesaw::*Unk0217fbb4FnB)();
 typedef BOOL (WCannon::*Unk0217fd20Fn)();
 
-class UnkStruct_0217fa64 : public UnkStruct_021257d0 {
+// FallingQuadPlatform: waits for an object of group 1 on its line, then falls and asks to end when out of bounds.
+class FallingQuadPlatform : public UnkStruct_021257d0 {
 public:
-    UnkStruct_0217fa64() {}
-    virtual ~UnkStruct_0217fa64() {}
+    FallingQuadPlatform() {}
+    virtual ~FallingQuadPlatform() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual BOOL AdvanceNormalState();
-    BOOL func_ov089_0217de74(s32 a);
-    BOOL func_ov089_0217dee8(s32 a);
-    BOOL func_ov089_0217df40();
+    BOOL AdvanceFall(s32 a);
+    BOOL AdvanceUntilRiddenThenFall(s32 a);
+    BOOL IsPlayerOnLine();
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk0217fa64Fn a, s32 b);
 
-    /* 430 */ AngleLine mUnk_430;
-    /* 4a0 */ Vector mUnk_4a0;
+    /* 430 */ AngleLine mLine;
+    /* 4a0 */ Vector mDrawOffset;
     /* 4b0 */ Unk0217fa64Fn mCurrentFunc;
-    /* 4b8 */ s32 mUnk_4b8;
+    /* 4b8 */ s32 mLength;
     /* 4bc */ s8 mCurrentFuncStep;
     /* 4bd */ u8 pad_4bd[3];
 };

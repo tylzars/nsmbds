@@ -202,13 +202,13 @@ BOOL SeesawMushroomDrawer::TryLocateTextures() {
 }
 
 void SeesawMushroomDrawer::InitSizes(s32 widthIndex) {
-    mCapDrawer.func_ov090_0217dd50(0x32000, widthIndex);
+    mCapDrawer.SetupWithOffsetAndWidthIndex(0x32000, widthIndex);
     mStalkBand.InitBand(0x64000, 16, 0x20000, 0);
 }
 
 void SeesawMushroomDrawer::DrawAtAngle(Vector *drawPos, u16 angle) {
     reg_G3_MTX_PUSH = 0;
-    mCapDrawer.func_ov090_0217db60(drawPos, angle);
+    mCapDrawer.DrawAtAngle(drawPos, angle);
     reg_G3_MTX_POP = 1;
     Vector bandPos = *drawPos;
     bandPos.z = bandPos.z - 0x400;
@@ -227,8 +227,8 @@ void LoadIKinokoAshibSNsbtx(void) {
     func_02009c64(0x534, 0);
 }
 
-BOOL UnkStruct_0217db60::TryLocateIKinokoAshibSTexture() {
-    return mUnk_00.LocateTexture(FindSlotFileData(0x534)) != 0;
+BOOL AngledCapDrawer::TryLocateIKinokoAshibSTexture() {
+    return mTextureHolder.LocateTexture(FindSlotFileData(0x534)) != 0;
 }
 
 void LoadPulsingMushroomDrawerFiles(void) {
@@ -356,13 +356,13 @@ BOOL SpringMushroomDrawer::TryLocateTextures() {
 }
 
 void SpringMushroomDrawer::InitSizes(s32 height) {
-    mCapDrawer.func_ov090_0217e33c(height >> 1);
+    mCapDrawer.SetupWithOffset(height >> 1);
     mStalkBand.InitBand(height, 8, 0x10000, 0);
 }
 
 void SpringMushroomDrawer::DrawWithDisplacement(Vector *drawPos, s32 displacement) {
     reg_G3_MTX_PUSH = 0;
-    mCapDrawer.func_ov090_0217e190(drawPos, displacement);
+    mCapDrawer.DrawWithDisplacement(drawPos, displacement);
     reg_G3_MTX_POP = 1;
     Vector bandPos = *drawPos;
     bandPos.z = bandPos.z - 0x400;
@@ -381,52 +381,52 @@ void LoadIKinokoAshibTNsbtx(void) {
     func_02009c64(0x535, 0);
 }
 
-BOOL UnkStruct_0217e190::TryLocateIKinokoAshibTTexture() {
-    return mUnk_00.LocateTexture(FindSlotFileData(0x535)) != 0;
+BOOL SpringCapDrawer::TryLocateIKinokoAshibTTexture() {
+    return mTextureHolder.LocateTexture(FindSlotFileData(0x535)) != 0;
 }
 
-void UnkStruct_0217e190::func_ov090_0217e36c(s32 a) {
-    mUnk_10 = (a + 0xc000) >> 6;
-    mUnk_12 = (a - 0xc000) >> 6;
+void SpringCapDrawer::RefreshVertexYs(s32 offset) {
+    mTopVertexY = (offset + 0xc000) >> 6;
+    mBottomVertexY = (offset - 0xc000) >> 6;
 }
 
-void UnkStruct_0217e190::func_ov090_0217e33c(s32 a) {
-    func_ov090_0217e36c(a);
-    WriteTextureParams(&mUnk_00, &mUnk_08, 0, 0, 0);
+void SpringCapDrawer::SetupWithOffset(s32 offset) {
+    RefreshVertexYs(offset);
+    WriteTextureParams(&mTextureHolder, &mTextureParams, 0, 0, 0);
 }
 
-void UnkStruct_0217e190::func_ov090_0217e190(Vector *a, s32 b) {
-    s16 v2;
-    s32 v1;
+void SpringCapDrawer::DrawWithDisplacement(Vector *drawPos, s32 displacement) {
+    s16 bottom;
+    s32 top;
     s16 v5;
-    s32 v6;
+    s32 angle;
     s32 i;
     s32 v7;
-    s32 v8;
+    s32 sineValue;
     s32 v11;
-    SetTranslateScaleAndAttr(*a, &gDrawScale);
-    SetTexImageParamAndPlttBase(&mUnk_08);
+    SetTranslateScaleAndAttr(*drawPos, &gDrawScale);
+    SetTexImageParamAndPlttBase(&mTextureParams);
     reg_G3_BEGIN_VTXS = 3;
-    v1 = mUnk_10;
-    v2 = mUnk_12;
+    top = mTopVertexY;
+    bottom = mBottomVertexY;
     v5 = -0xc00;
     func_ov090_0217db60_inline1(0, 0);
-    reg_G3_VTX_16 = (u16) v5 | ((u16) v1 << 16);
+    reg_G3_VTX_16 = (u16) v5 | ((u16) top << 16);
     reg_G3_VTX_16 = 0;
     func_ov090_0217db60_inline1(0, 0x180);
-    func_ov090_0217db60_inline3(v5, v2);
+    func_ov090_0217db60_inline3(v5, bottom);
     v5 += 0x600;
-    v6 = 0x2000;
+    angle = 0x2000;
     v7 = 0x180;
     for (i = 0; i < 4; i++) {
-        v8 = data_02080304[(v6 >> 4) * 2];
-        v11 = MUL_FIXED12_ROUNDED(b, v8) >> 6;
+        sineValue = data_02080304[(angle >> 4) * 2];
+        v11 = MUL_FIXED12_ROUNDED(displacement, sineValue) >> 6;
         func_ov090_0217db60_inline1(v7, 0);
-        func_ov090_0217db60_inline3(v5, v1 + v11);
+        func_ov090_0217db60_inline3(v5, top + v11);
         func_ov090_0217db60_inline1(v7, 0x180);
-        func_ov090_0217db60_inline3(v5, v2 - v11);
+        func_ov090_0217db60_inline3(v5, bottom - v11);
         v5 += 0x600;
-        v6 = (u16) (v6 + 0x2000);
+        angle = (u16) (angle + 0x2000);
         v7 += 0x180;
     }
     reg_G3_END_VTXS = 0;

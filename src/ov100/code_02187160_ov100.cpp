@@ -30,7 +30,7 @@ s32 SquareLift::TryCreateModelsOrLocateTexture() {
 }
 
 s32 SquareLift::TryInitOnCreate() {
-    func_ov100_0218581c();
+    ClearLinesPointer();
     if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
@@ -51,9 +51,9 @@ s32 SquareLift::DrawObject() {
     return TRUE;
 }
 
-const Unk02188e4cA data_ov100_02188ee8 = {data_ov100_02188ef0, 4};
-const Unk02188e4cB data_ov100_02188ef0[4] = {{0x18000, 0x18000, -0x18000, 0},
-                                             {0x18000, 0x18000, -0x18000, 0x4000},
-                                             {0x18000, 0x18000, -0x18000, 0x8000},
-                                             {0x18000, 0x18000, -0x18000, 0xc000}};
+const StopTable data_ov100_02188ee8 = {data_ov100_02188ef0, 4};
+const StopRecord data_ov100_02188ef0[4] = {{0x18000, 0x18000, -0x18000, 0},
+                                           {0x18000, 0x18000, -0x18000, 0x4000},
+                                           {0x18000, 0x18000, -0x18000, 0x8000},
+                                           {0x18000, 0x18000, -0x18000, 0xc000}};
 ProcessKindRecord data_ov100_02189518 = {{func_ov100_021873a0, 0xb5, 0xdc}, LoadSquareLiftNsbmd};

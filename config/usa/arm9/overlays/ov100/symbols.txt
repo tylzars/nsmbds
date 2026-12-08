@@ -1,12 +1,12 @@
-_ZN18UnkStruct_02188fe87ReleaseEv kind:function(arm,size=0x60) addr:0x02185600
-_ZN18UnkStruct_02188fe818AdvanceNormalStateEv kind:function(arm,size=0xc0) addr:0x02185660
-_ZN18UnkStruct_02188fe819func_ov100_02185720Ev kind:function(arm,size=0x90) addr:0x02185720
-_ZN18UnkStruct_02188fe815TryInitOnCreateEv kind:function(arm,size=0x6c) addr:0x021857b0
-_ZN18UnkStruct_02188fe819func_ov100_0218581cEv kind:function(arm,size=0xc) addr:0x0218581c
-_ZN18UnkStruct_02188fe819func_ov100_02185828EPK12Unk02188e4cAP9AngleLine kind:function(arm,size=0xa0) addr:0x02185828
-_ZN18UnkStruct_02188fe8D2Ev kind:function(arm,size=0x90) addr:0x021858c8
-_ZN18UnkStruct_02188fe8D0Ev kind:function(arm,size=0x98) addr:0x02185958
-_ZN18UnkStruct_02188fe8D1Ev kind:function(arm,size=0x90) addr:0x021859f0
+_ZN11LiftLineSet7ReleaseEv kind:function(arm,size=0x60) addr:0x02185600
+_ZN11LiftLineSet18AdvanceNormalStateEv kind:function(arm,size=0xc0) addr:0x02185660
+_ZN11LiftLineSet12UpdateRidersEv kind:function(arm,size=0x90) addr:0x02185720
+_ZN11LiftLineSet15TryInitOnCreateEv kind:function(arm,size=0x6c) addr:0x021857b0
+_ZN11LiftLineSet17ClearLinesPointerEv kind:function(arm,size=0xc) addr:0x0218581c
+_ZN11LiftLineSet19func_ov100_02185828EPK9StopTableP9AngleLine kind:function(arm,size=0xa0) addr:0x02185828
+_ZN11LiftLineSetD2Ev kind:function(arm,size=0x90) addr:0x021858c8
+_ZN11LiftLineSetD0Ev kind:function(arm,size=0x98) addr:0x02185958
+_ZN11LiftLineSetD1Ev kind:function(arm,size=0x90) addr:0x021859f0
 _ZN4LiftD1Ev kind:function(arm,size=0x2c) addr:0x02185a80 weak
 _ZN4LiftD0Ev kind:function(arm,size=0x34) addr:0x02185aac weak
 _ZN4Lift18AdvanceNormalStateEv kind:function(arm,size=0x60) addr:0x02185ae0
@@ -93,7 +93,7 @@ _Z15CreateKaitenAmiv kind:function(arm,size=0x74) addr:0x02188c28
 _Z16CreateKaitenWakuv kind:function(arm,size=0x68) addr:0x02188c9c
 _ZN9KaitenAmiD1Ev kind:function(arm,size=0xa0) addr:0x02188d04 weak
 _ZN9KaitenAmiD0Ev kind:function(arm,size=0xa8) addr:0x02188da4 weak
-data_ov100_02188e4c kind:data(word[2]) addr:0x02188e4c
+gLiftLineSetEmptyStopTable kind:data(word[2]) addr:0x02188e4c
 gLiftPauseFrameCounts kind:data(any) addr:0x02188e54
 gLiftStepAnglePerCall kind:data(any) addr:0x02188e58
 gLiftSpinAnglePerCall kind:data(word[2]) addr:0x02188e60
@@ -111,7 +111,7 @@ gKaitenWakuColliderParams kind:data(any) addr:0x02188f48
 gKaitenAmiColliderParams kind:data(any) addr:0x02188f64
 __sinit_code_02187b30_ov100.cpp kind:function(arm,size=0x50) addr:0x02188f80 local
 .p__sinit_code_02187b30_ov100.cpp kind:data(word) addr:0x02188fd0 local
-_ZTV18UnkStruct_02188fe8 kind:data(word[69]) addr:0x02188fe0
+_ZTV11LiftLineSet kind:data(word[69]) addr:0x02188fe0
 @2786 kind:data(any) addr:0x021890f4 local
 @2774 kind:data(any) addr:0x021890fc local
 @2770 kind:data(any) addr:0x02189104 local

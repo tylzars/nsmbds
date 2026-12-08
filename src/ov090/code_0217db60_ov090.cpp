@@ -59,13 +59,13 @@ BOOL RockingMushroomDrawer::TryLocateTextures(u32 tableIndex) {
 }
 
 void RockingMushroomDrawer::InitSizes(s32 height, s32 widthIndex, s32 c) {
-    mCapDrawer.func_ov090_0217dd50(height >> 1, widthIndex);
+    mCapDrawer.SetupWithOffsetAndWidthIndex(height >> 1, widthIndex);
     mStalkBand.InitBand(height, 16, 0x20000, 0);
 }
 
 void RockingMushroomDrawer::DrawAtAngle(Vector *drawPos, s32 angle) {
     reg_G3_MTX_PUSH = 0;
-    mCapDrawer.func_ov090_0217db60(drawPos, angle);
+    mCapDrawer.DrawAtAngle(drawPos, angle);
     reg_G3_MTX_POP = 1;
     Vector bandPos = *drawPos;
     bandPos.z = 0x20000;
@@ -73,7 +73,7 @@ void RockingMushroomDrawer::DrawAtAngle(Vector *drawPos, s32 angle) {
 }
 
 void RockingMushroomDrawer::SetHeight(s32 height) {
-    mCapDrawer.func_ov090_0217dda4(height >> 1);
+    mCapDrawer.RefreshVertexYs(height >> 1);
     mStalkBand.mLength = height;
 }
 
@@ -115,75 +115,75 @@ void StalkBand::DrawAtAngle(Vector *drawPos, s32 angle) {
     ((CurveBand *) this)->BuildPointsAndDraw(drawPos, mControlPoints, mControlPoints + 3, &mUnk_15c, mUnk_0a8, 0);
 }
 
-void LoadCapTextureFileByTableIndex(u32 a) {
-    func_02009c64(gCapTextureFileIds[a], 0);
+void LoadCapTextureFileByTableIndex(u32 tableIndex) {
+    func_02009c64(gCapTextureFileIds[tableIndex], 0);
 }
 
-BOOL UnkStruct_0217db60::TryLocateTextureByTableIndex(u32 a) {
-    return mUnk_00.LocateTexture(FindSlotFileData(gCapTextureFileIds[a])) != 0;
+BOOL AngledCapDrawer::TryLocateTextureByTableIndex(u32 tableIndex) {
+    return mTextureHolder.LocateTexture(FindSlotFileData(gCapTextureFileIds[tableIndex])) != 0;
 }
 
-void UnkStruct_0217db60::func_ov090_0217dda4(s32 a) {
-    mUnk_10 = (a + 0xc000) >> 6;
-    mUnk_12 = (a - 0xc000) >> 6;
+void AngledCapDrawer::RefreshVertexYs(s32 offset) {
+    mTopVertexY = (offset + 0xc000) >> 6;
+    mBottomVertexY = (offset - 0xc000) >> 6;
 }
 
-void UnkStruct_0217db60::func_ov090_0217dd50(s32 a, s32 b) {
-    func_ov090_0217dda4(a);
-    s32 v1 = ((u32) (-b << 16) >> 6) - 0x800;
-    mUnk_14 = v1;
-    mUnk_16 = v1 + 0x800 + (b << 11);
-    WriteTextureParams(&mUnk_00, &mUnk_08, 0x50000, 0, 0);
+void AngledCapDrawer::SetupWithOffsetAndWidthIndex(s32 offset, s32 widthIndex) {
+    RefreshVertexYs(offset);
+    s32 leftEdge = ((u32) (-widthIndex << 16) >> 6) - 0x800;
+    mLeftVertexX = leftEdge;
+    mMiddleEndVertexX = leftEdge + 0x800 + (widthIndex << 11);
+    WriteTextureParams(&mTextureHolder, &mTextureParams, 0x50000, 0, 0);
 }
 
-void UnkStruct_0217db60::func_ov090_0217db60(Vector *a, s32 b) {
-    s32 v1 = a->z;
-    s32 v2 = a->y;
-    s32 v3 = a->x;
+void AngledCapDrawer::DrawAtAngle(Vector *drawPos, s32 angle) {
+    s32 v1 = drawPos->z;
+    s32 v2 = drawPos->y;
+    s32 v3 = drawPos->x;
     reg_G3_MTX_TRANS = v3;
     reg_G3_MTX_TRANS = v2;
     reg_G3_MTX_TRANS = v1;
-    ApplyRotZByAngle(b);
+    ApplyRotZByAngle(angle);
     reg_G3_MTX_SCALE = 0x40000;
     reg_G3_MTX_SCALE = 0x40000;
     reg_G3_MTX_SCALE = 0x40000;
     SetDifAmbAndSpeEmi();
     reg_G3_POLYGON_ATTR = 0x1f0080;
     ResetTextureMatrix();
-    SetTexImageParamAndPlttBase(&mUnk_08);
+    SetTexImageParamAndPlttBase(&mTextureParams);
     reg_G3_BEGIN_VTXS = 1;
-    s16 v4 = mUnk_14;
-    s16 v5 = mUnk_10;
-    s16 v6 = mUnk_12;
-    s16 v8 = v4 + 0x800;
+    s16 leftEdge = mLeftVertexX;
+    s16 top = mTopVertexY;
+    s16 bottom = mBottomVertexY;
+    s16 v8 = leftEdge + 0x800;
     func_ov090_0217db60_inline1(0, 0);
-    func_ov090_0217db60_inline2(v4, v5, 0);
+    func_ov090_0217db60_inline2(leftEdge, top, 0);
     func_ov090_0217db60_inline1(0, 0x180);
-    func_ov090_0217db60_inline3(v4, v6);
+    func_ov090_0217db60_inline3(leftEdge, bottom);
     func_ov090_0217db60_inline1(0x200, 0x180);
-    func_ov090_0217db60_inline3(v8, v6);
+    func_ov090_0217db60_inline3(v8, bottom);
     func_ov090_0217db60_inline1(0x200, 0);
-    func_ov090_0217db60_inline3(v8, v5);
-    s16 v10 = mUnk_16;
+    func_ov090_0217db60_inline3(v8, top);
+    s16 v10 = mMiddleEndVertexX;
     while (v8 < v10) {
         func_ov090_0217db60_inline1(0x200, 0);
-        func_ov090_0217db60_inline3(v8, v5);
+        func_ov090_0217db60_inline3(v8, top);
         func_ov090_0217db60_inline1(0x200, 0x180);
-        func_ov090_0217db60_inline3(v8, v6);
+        func_ov090_0217db60_inline3(v8, bottom);
         v8 += 0x800;
         func_ov090_0217db60_inline1(0x400, 0x180);
-        func_ov090_0217db60_inline3(v8, v6);
+        func_ov090_0217db60_inline3(v8, bottom);
         func_ov090_0217db60_inline1(0x400, 0);
-        func_ov090_0217db60_inline3(v8, v5);
+        func_ov090_0217db60_inline3(v8, top);
     }
     func_ov090_0217db60_inline1(0x600, 0);
-    func_ov090_0217db60_inline3(v8, v5);
+    func_ov090_0217db60_inline3(v8, top);
     func_ov090_0217db60_inline1(0x600, 0x180);
-    func_ov090_0217db60_inline3(v8, v6);
+    func_ov090_0217db60_inline3(v8, bottom);
     v8 += 0x800;
     func_ov090_0217db60_inline1(0x800, 0x180);
-    func_ov090_0217db60_inline3(v8, v6);
+    func_ov090_0217db60_inline3(v8, bottom);
     func_ov090_0217db60_inline1(0x800, 0);
-    func_ov090_0217db60_inline3(v8, v5);
+    func_ov090_0217db60_inline3(v8, top);
     reg_G3_END_VTXS = 0;
 }

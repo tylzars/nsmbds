@@ -8,36 +8,39 @@
 #include "ov010/code_020f51f0.h"
 #include "main/code_0200a234.h"
 
-struct Unk02188e4cB {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s16 mUnk_0c;
+// StopRecord: side offset, end distance, start distance and angle of one line; Lift also steps through them as stops.
+struct StopRecord {
+    /* 00 */ s32 mSideOffset;
+    /* 04 */ s32 mEndDistance;
+    /* 08 */ s32 mStartDistance;
+    /* 0c */ s16 mAngle;
     /* 0e */ u8 pad_0e[2];
 };
 
-struct Unk02188e4cA {
-    /* 00 */ const Unk02188e4cB *mUnk_00;
-    /* 04 */ u8 mUnk_04;
+// StopTable: the records a LiftLineSet sets up its lines from and Lift steps through as stops, and their count.
+struct StopTable {
+    /* 00 */ const StopRecord *mRecords;
+    /* 04 */ u8 mCount;
     /* 05 */ u8 pad_05[3];
 };
 
-class UnkStruct_02188fe8 : public ReactiveObject {
+// LiftLineSet: the parent of Lift; one line per StopTable record, turned with the object, and the riders on them.
+class LiftLineSet : public ReactiveObject {
 public:
-    virtual ~UnkStruct_02188fe8();
+    virtual ~LiftLineSet();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual BOOL AdvanceNormalState();
-    ReactiveObject **func_ov100_02185720();
-    void func_ov100_0218581c();
-    void func_ov100_02185828(const Unk02188e4cA *a, AngleLine *b);
+    ReactiveObject **UpdateRiders();
+    void ClearLinesPointer();
+    void func_ov100_02185828(const StopTable *a, AngleLine *b);
 
-    /* 3f4 */ TileFollower mUnk_3f4;
-    /* 468 */ const Unk02188e4cA *mUnk_468;
-    /* 46c */ AngleLine *mUnk_46c;
-    /* 470 */ ReactiveObject *mUnk_470[2];
-    /* 478 */ u8 mUnk_478;
-    /* 479 */ u8 mUnk_479;
+    /* 3f4 */ TileFollower mTileFollower;
+    /* 468 */ const StopTable *mUnk_468;
+    /* 46c */ AngleLine *mLines;
+    /* 470 */ ReactiveObject *mRiders[2];
+    /* 478 */ u8 mRemoveFromListPending;
+    /* 479 */ u8 mIsActive;
     /* 47a */ u8 pad_47a[2];
 };
 
@@ -45,7 +48,7 @@ class Lift;
 
 typedef BOOL (Lift::*Unk021891ccFn)(s32);
 
-class Lift : public UnkStruct_02188fe8 {
+class Lift : public LiftLineSet {
 public:
     virtual ~Lift() {}
     virtual s32 TryInitOnCreate();
@@ -88,7 +91,7 @@ public:
     /* 4a3 */ u8 pad_4a3;
 };
 
-extern const Unk02188e4cA data_ov100_02188e4c;
+extern const StopTable gLiftLineSetEmptyStopTable;
 extern const u8 gLiftPauseFrameCounts[4];
 extern const s16 gLiftStepAnglePerCall[2][2];
 extern const s16 gLiftSpinAnglePerCall[2][2];
@@ -217,16 +220,16 @@ public:
 BOOL ResetNextZIndex(void);
 void LoadIKaitenAmiNsbtx(void);
 
-extern const Unk02188e4cA data_ov100_02188e68;
-extern const Unk02188e4cA data_ov100_02188eb0;
-extern const Unk02188e4cA data_ov100_02188ee8;
+extern const StopTable data_ov100_02188e68;
+extern const StopTable data_ov100_02188eb0;
+extern const StopTable data_ov100_02188ee8;
 extern const u32 gFileIdsOv100[2];
 extern const ColliderParams gKaitenWakuColliderParams;
 extern const ColliderParams gKaitenAmiColliderParams;
 void FlagKaitenWakuContact(Collider *a, Collider *b);
-extern const Unk02188e4cB data_ov100_02188e70[4];
-extern const Unk02188e4cB data_ov100_02188eb8[3];
-extern const Unk02188e4cB data_ov100_02188ef0[4];
+extern const StopRecord data_ov100_02188e70[4];
+extern const StopRecord data_ov100_02188eb8[3];
+extern const StopRecord data_ov100_02188ef0[4];
 extern const s16 gKaitenAmiRotationSteps[2];
 extern const s16 gKaitenWakuRotationSteps[2];
 extern const s32 gCarriedDepths[2];

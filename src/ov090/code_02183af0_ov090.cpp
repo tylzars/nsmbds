@@ -217,7 +217,7 @@ void MushroomCap::FlushBufferAndDrawAtOffsetPosition(Vector *a, u16 b) {
     drawPos.x = a->x + mTipOffset.x;
     drawPos.y = a->y + mTipOffset.y;
     drawPos.z = a->z + mTipOffset.z;
-    mCapDrawer.func_ov090_0217db60(&drawPos, b);
+    mCapDrawer.DrawAtAngle(&drawPos, b);
     reg_G3_MTX_POP = 1;
 }
 
@@ -361,7 +361,7 @@ s32 TiltingMushroom::TryInitOnCreate() {
     s32 sizeIndex = mUnk_08 >> 4 & 3;
     mCap.mSizeIndex = sizeIndex;
     mCap.RefreshOutline();
-    mCap.mCapDrawer.func_ov090_0217dd50(0xc800, sizeIndex);
+    mCap.mCapDrawer.SetupWithOffsetAndWidthIndex(0xc800, sizeIndex);
     SetCurrentFunc(&TiltingMushroom::AdvanceTilt, 0);
     return TRUE;
 }

@@ -16,13 +16,13 @@ inline Vector::Vector() {}
 
 inline AngleLine::~AngleLine() {}
 
-ProcessKindRecord data_ov089_0217fa50 = {{func_ov089_0217e07c, 0xad, 0xd4}, LoadFileAndResetNextZIndex};
+ProcessKindRecord gFallingQuadPlatformRecord = {{CreateFallingQuadPlatform, 0xad, 0xd4}, LoadFileAndResetNextZIndex};
 
-Process *func_ov089_0217e07c(void) {
-    return new UnkStruct_0217fa64;
+Process *CreateFallingQuadPlatform(void) {
+    return new FallingQuadPlatform;
 }
 
-BOOL UnkStruct_0217fa64::SetCurrentFunc(Unk0217fa64Fn newFunc, s32 b) {
+BOOL FallingQuadPlatform::SetCurrentFunc(Unk0217fa64Fn newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -35,34 +35,34 @@ BOOL UnkStruct_0217fa64::SetCurrentFunc(Unk0217fa64Fn newFunc, s32 b) {
     return TRUE;
 }
 
-void UnkStruct_0217fa64::AdvanceCurrentFunc(s32 a) {
+void FallingQuadPlatform::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-BOOL UnkStruct_0217fa64::func_ov089_0217df40() {
-    LineAttachment *v1 = mUnk_430.mUnk_10;
-    while (v1 != 0) {
-        SlotPlayer *v2 = (SlotPlayer *) v1->mOwner;
-        if (v2->mGroup == 1) {
+BOOL FallingQuadPlatform::IsPlayerOnLine() {
+    LineAttachment *attachment = mLine.mUnk_10;
+    while (attachment != NULL) {
+        SlotPlayer *owner = (SlotPlayer *) attachment->mOwner;
+        if (owner->mGroup == 1) {
             return TRUE;
         }
-        v1 = v1->mNextObject;
+        attachment = attachment->mNextObject;
     }
     return FALSE;
 }
 
-BOOL UnkStruct_0217fa64::func_ov089_0217dee8(s32 a) {
+BOOL FallingQuadPlatform::AdvanceUntilRiddenThenFall(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        if (func_ov089_0217df40() != 0) {
-            SetCurrentFunc(&UnkStruct_0217fa64::func_ov089_0217de74, 0);
+        if (IsPlayerOnLine() != 0) {
+            SetCurrentFunc(&FallingQuadPlatform::AdvanceFall, 0);
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_0217fa64::func_ov089_0217de74(s32 a) {
+BOOL FallingQuadPlatform::AdvanceFall(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVelocity.x = 0;
@@ -79,42 +79,42 @@ BOOL UnkStruct_0217fa64::func_ov089_0217de74(s32 a) {
     return TRUE;
 }
 
-s32 UnkStruct_0217fa64::TryInitOnCreate() {
+s32 FallingQuadPlatform::TryInitOnCreate() {
     if (UnkStruct_021257d0::TryInitOnCreate() == 0) {
         return 0;
     }
     s32 v1 = ((mUnk_08 & 3) + 1) * 2;
-    mUnk_4b8 = v1 << 16;
-    mUnk_4a0.x = -v1 << 15;
-    mUnk_4a0.y = 0x8000;
-    mUnk_4a0.z = 0;
+    mLength = v1 << 16;
+    mDrawOffset.x = -v1 << 15;
+    mDrawOffset.y = 0x8000;
+    mDrawOffset.z = 0;
     mThreePartQuad.SetupWithFlipBits(0);
-    s32 v2 = v1 << 15;
-    mUnk_430.SetupFromArgs(this, 0, 0, 0x8000, v2 + 0x4000, -(v2 + 0x4000), 0, 0, 0);
-    mUnk_430.AddToList();
+    s32 halfLength = v1 << 15;
+    mLine.SetupFromArgs(this, 0, 0, 0x8000, halfLength + 0x4000, -(halfLength + 0x4000), 0, 0, 0);
+    mLine.AddToList();
     mCurrentFunc = 0;
-    SetCurrentFunc(&UnkStruct_0217fa64::func_ov089_0217dee8, 0);
+    SetCurrentFunc(&FallingQuadPlatform::AdvanceUntilRiddenThenFall, 0);
     return 1;
 }
 
-BOOL UnkStruct_0217fa64::AdvanceNormalState() {
+BOOL FallingQuadPlatform::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
-    mUnk_430.RefreshPointsFromOwner();
+    mLine.RefreshPointsFromOwner();
     RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 
-s32 UnkStruct_0217fa64::DrawObject() {
-    Vector v1 = mPos;
-    v1.x = v1.x & -0x1000;
-    v1.y = v1.y & -0x1000;
+s32 FallingQuadPlatform::DrawObject() {
+    Vector drawPos = mPos;
+    drawPos.x = drawPos.x & -0x1000;
+    drawPos.y = drawPos.y & -0x1000;
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    mThreePartQuad.DrawQuadsOfLength(&v1, &mUnk_4a0, mUnk_4b8, 0);
+    mThreePartQuad.DrawQuadsOfLength(&drawPos, &mDrawOffset, mLength, 0);
     return TRUE;
 }
 
-s32 UnkStruct_0217fa64::Release() {
-    mUnk_430.RemoveFromList();
+s32 FallingQuadPlatform::Release() {
+    mLine.RemoveFromList();
     return TRUE;
 }

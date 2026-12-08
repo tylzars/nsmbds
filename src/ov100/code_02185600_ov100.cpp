@@ -5,95 +5,95 @@
 #include "main/code_0201cd7c.h"
 #include "ov100/unk_types.h"
 
-UnkStruct_02188fe8::~UnkStruct_02188fe8() {}
+LiftLineSet::~LiftLineSet() {}
 
-void UnkStruct_02188fe8::func_ov100_02185828(const Unk02188e4cA *a, AngleLine *b) {
-    mUnk_468 = a;
-    mUnk_46c = b;
-    const Unk02188e4cB *v1 = a->mUnk_00;
-    AngleLine *v2 = b + a->mUnk_04;
-    for (; b < v2; b++) {
-        b->SetupFromArgs(this, 0, 0, v1->mUnk_00, v1->mUnk_04, v1->mUnk_08, v1->mUnk_0c, 0, 0);
-        b->mUnk_55 = 11;
-        b->mUnk_4e |= 0xc00;
-        v1++;
+void LiftLineSet::func_ov100_02185828(const StopTable *table, AngleLine *line) {
+    mUnk_468 = table;
+    mLines = line;
+    const StopRecord *row = table->mRecords;
+    AngleLine *linesEnd = line + table->mCount;
+    for (; line < linesEnd; line++) {
+        line->SetupFromArgs(this, 0, 0, row->mSideOffset, row->mEndDistance, row->mStartDistance, row->mAngle, 0, 0);
+        line->mUnk_55 = 11;
+        line->mUnk_4e |= 0xc00;
+        row++;
     }
 }
 
-void UnkStruct_02188fe8::func_ov100_0218581c() {
-    mUnk_46c = 0;
+void LiftLineSet::ClearLinesPointer() {
+    mLines = NULL;
 }
 
-s32 UnkStruct_02188fe8::TryInitOnCreate() {
+s32 LiftLineSet::TryInitOnCreate() {
     mPendingReactions = 1;
-    mUnk_478 = 1;
-    mUnk_468 = &data_ov100_02188e4c;
-    mUnk_46c = 0;
-    mUnk_479 = 0;
-    UnkStruct_020030d8 v1(mPos.x, mPos.y);
-    mUnk_3f4.InitAtPosWithSpeed(&v1, 0, 0);
+    mRemoveFromListPending = 1;
+    mUnk_468 = &gLiftLineSetEmptyStopTable;
+    mLines = NULL;
+    mIsActive = 0;
+    UnkStruct_020030d8 followerPos(mPos.x, mPos.y);
+    mTileFollower.InitAtPosWithSpeed(&followerPos, 0, 0);
     return TRUE;
 }
 
-ReactiveObject **UnkStruct_02188fe8::func_ov100_02185720() {
-    ReactiveObject **v1 = mUnk_470;
-    ReactiveObject **v7 = v1 + 2;
+ReactiveObject **LiftLineSet::UpdateRiders() {
+    ReactiveObject **rider = mRiders;
+    ReactiveObject **ridersEnd = rider + 2;
     do {
-        *v1 = 0;
-        v1++;
-    } while (v1 < v7);
-    AngleLine *v2 = mUnk_46c;
-    AngleLine *v3 = v2 + mUnk_468->mUnk_04;
-    for (; v2 < v3; v2++) {
-        for (LineAttachment *v4 = v2->mUnk_10; v4 != 0; v4 = v4->mNextObject) {
-            ReactiveObject *v5 = v4->mOwner;
-            if (v5->mGroup == 1) {
-                u32 v6 = v5->mOwnerSlot;
-                if (v6 < 2) {
-                    mUnk_470[v6] = v5;
+        *rider = NULL;
+        rider++;
+    } while (rider < ridersEnd);
+    AngleLine *line = mLines;
+    AngleLine *linesEnd = line + mUnk_468->mCount;
+    for (; line < linesEnd; line++) {
+        for (LineAttachment *attachment = line->mUnk_10; attachment != NULL; attachment = attachment->mNextObject) {
+            ReactiveObject *owner = attachment->mOwner;
+            if (owner->mGroup == 1) {
+                u32 ownerSlot = owner->mOwnerSlot;
+                if (ownerSlot < 2) {
+                    mRiders[ownerSlot] = owner;
                 }
             }
         }
     }
-    return mUnk_470;
+    return mRiders;
 }
 
-BOOL UnkStruct_02188fe8::AdvanceNormalState() {
-    const Unk02188e4cB *v2 = mUnk_468->mUnk_00;
-    AngleLine *v1 = mUnk_46c;
-    AngleLine *v3 = v1 + mUnk_468->mUnk_04;
-    for (; v1 < v3; v1++) {
-        if (mUnk_479 != 0) {
-            s16 v4 = v2->mUnk_0c + mRotation.mAngleZ;
-            if (v4 >= -0x3f00 && v4 <= 0x3f00) {
-                v1->AddToList();
-                v1->mAngle = v4;
-                v1->RefreshPointsFromOwner();
+BOOL LiftLineSet::AdvanceNormalState() {
+    const StopRecord *row = mUnk_468->mRecords;
+    AngleLine *line = mLines;
+    AngleLine *linesEnd = line + mUnk_468->mCount;
+    for (; line < linesEnd; line++) {
+        if (mIsActive != 0) {
+            s16 angle = row->mAngle + mRotation.mAngleZ;
+            if (angle >= -0x3f00 && angle <= 0x3f00) {
+                line->AddToList();
+                line->mAngle = angle;
+                line->RefreshPointsFromOwner();
             } else {
-                v1->RemoveFromList();
+                line->RemoveFromList();
             }
         } else {
-            v1->RemoveFromList();
+            line->RemoveFromList();
         }
-        v2++;
+        row++;
     }
     RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 
-s32 UnkStruct_02188fe8::Release() {
-    if (mUnk_478 != 0) {
-        AngleLine *v1 = mUnk_46c;
-        if (v1 != 0) {
-            AngleLine *v2 = v1 + mUnk_468->mUnk_04;
-            for (; v1 < v2; v1++) {
-                v1->RemoveFromList();
+s32 LiftLineSet::Release() {
+    if (mRemoveFromListPending != 0) {
+        AngleLine *line = mLines;
+        if (line != NULL) {
+            AngleLine *linesEnd = line + mUnk_468->mCount;
+            for (; line < linesEnd; line++) {
+                line->RemoveFromList();
             }
         }
-        mUnk_478 = 0;
+        mRemoveFromListPending = 0;
         return FALSE;
     }
     return TRUE;
 }
 
-const Unk02188e4cA data_ov100_02188e4c = {0, 0};
+const StopTable gLiftLineSetEmptyStopTable = {NULL, 0};

@@ -203,7 +203,7 @@ extern u8 gWRiftRecord[];
 extern u8 data_ov048_02148920[];
 extern u8 data_ov089_0217fba0[];
 extern u8 data_ov106_0218ad60[];
-extern u8 data_ov089_0217fa50[];
+extern u8 gFallingQuadPlatformRecord[];
 extern u8 gRiderStartedQuadRecord[];
 extern u8 data_ov086_0217eb60[];
 extern u8 data_ov010_02126e2c[];
@@ -593,7 +593,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov048_02148920,
                             data_ov089_0217fba0,
                             data_ov106_0218ad60,
-                            data_ov089_0217fa50,
+                            gFallingQuadPlatformRecord,
                             gRiderStartedQuadRecord,
                             data_ov086_0217eb60,
                             data_ov010_02126e2c,

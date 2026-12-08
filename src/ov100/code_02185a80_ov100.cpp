@@ -90,7 +90,7 @@ void Lift::SetFullScale() {
 }
 
 void Lift::UpdateFollowerSpeed() {
-    TileFollower *follower = &mUnk_3f4;
+    TileFollower *follower = &mTileFollower;
     s32 angleSpeed = mAnglePerCall;
     s32 followerSpeed;
     switch (follower->mHandlerKind) {
@@ -116,7 +116,7 @@ void Lift::UpdateFollowerSpeed() {
 }
 
 void Lift::ResetToHomeAndStartScaleWave() {
-    TileFollower *follower = &mUnk_3f4;
+    TileFollower *follower = &mTileFollower;
     mPos.x = mHomePos.x;
     mPos.y = mHomePos.y;
     mPos.z = mHomePos.z;
@@ -129,18 +129,18 @@ void Lift::ResetToHomeAndStartScaleWave() {
     if (mStartOnLeftTile != 0) {
         follower->StartOnLeftTileOrFall();
     }
-    mUnk_479 = 1;
+    mIsActive = 1;
     StartScaleWave();
 }
 
 void Lift::StartHide() {
-    mUnk_479 = 0;
+    mIsActive = 0;
     StartScaleShrink();
 }
 
 s32 Lift::GetSideBalance() {
     s32 balance = 0;
-    ReactiveObject **rider = func_ov100_02185720();
+    ReactiveObject **rider = UpdateRiders();
     ReactiveObject **ridersEnd = rider + 2;
     do {
         if (*rider != 0) {
@@ -229,13 +229,13 @@ BOOL Lift::AdvanceStepForward(s32 a) {
     if (step == 0) {
         mCurrentFuncStep = step + 1;
         UpdateFollowerSpeed();
-        const Unk02188e4cA *stopTable = mUnk_468;
+        const StopTable *stopTable = mUnk_468;
         mStopIndex = mStopIndex + 1;
-        if (mStopIndex >= stopTable->mUnk_04) {
+        if (mStopIndex >= stopTable->mCount) {
             mStopIndex = 0;
         }
     } else if (step == -1) {
-        mUnk_3f4.SetSpeedWithDirection(0);
+        mTileFollower.SetSpeedWithDirection(0);
     } else {
         BOOL isFlagOff = FALSE;
         if (mIsFlagControlled != 0) {
@@ -245,8 +245,8 @@ BOOL Lift::AdvanceStepForward(s32 a) {
             SetCurrentFunc(&Lift::AdvanceHiddenBeforePauseForward, 0);
         } else {
             mRotation.mAngleZ = mRotation.mAngleZ + mAnglePerCall;
-            const Unk02188e4cB *stopRecord = mUnk_468->mUnk_00 + mStopIndex;
-            u16 stopAngle = stopRecord->mUnk_0c;
+            const StopRecord *stopRecord = mUnk_468->mRecords + mStopIndex;
+            u16 stopAngle = stopRecord->mAngle;
             s16 angleRemaining = stopAngle - mRotation.mAngleZ;
             if (angleRemaining <= 0) {
                 mRotation.mAngleZ = stopAngle;
@@ -302,11 +302,11 @@ BOOL Lift::AdvanceStepBackward(s32 a) {
         UpdateFollowerSpeed();
         u8 stopIndex = mStopIndex;
         if (stopIndex == 0) {
-            stopIndex = mUnk_468->mUnk_04;
+            stopIndex = mUnk_468->mCount;
         }
         mStopIndex = stopIndex - 1;
     } else if (step == -1) {
-        mUnk_3f4.SetSpeedWithDirection(0);
+        mTileFollower.SetSpeedWithDirection(0);
     } else {
         BOOL isFlagOff = FALSE;
         if (mIsFlagControlled != 0) {
@@ -316,8 +316,8 @@ BOOL Lift::AdvanceStepBackward(s32 a) {
             SetCurrentFunc(&Lift::AdvanceHiddenBeforePauseBackward, 0);
         } else {
             mRotation.mAngleZ = mRotation.mAngleZ + mAnglePerCall;
-            const Unk02188e4cB *stopRecord = mUnk_468->mUnk_00 + mStopIndex;
-            u16 stopAngle = stopRecord->mUnk_0c;
+            const StopRecord *stopRecord = mUnk_468->mRecords + mStopIndex;
+            u16 stopAngle = stopRecord->mAngle;
             s16 angleRemaining = stopAngle - mRotation.mAngleZ;
             if (angleRemaining >= 0) {
                 mRotation.mAngleZ = stopAngle;
@@ -387,7 +387,7 @@ const u8 gLiftPauseFrameCounts[4] = {0x80, 0x40, 0, 0};
 const s16 gLiftSpinAnglePerCall[2][2] = {{0x80, -0x80}, {0x100, -0x100}};
 
 s32 Lift::TryInitOnCreate() {
-    if (UnkStruct_02188fe8::TryInitOnCreate() == 0) {
+    if (LiftLineSet::TryInitOnCreate() == 0) {
         return FALSE;
     }
     mScale.x = 0x1000;
@@ -404,7 +404,7 @@ s32 Lift::TryInitOnCreate() {
     mIsFlagControlled = isFlagControlled;
     u32 startOnLeftTile = (param & 0x100000) >> 20;
     mStartOnLeftTile = startOnLeftTile;
-    TileFollower *follower = &mUnk_3f4;
+    TileFollower *follower = &mTileFollower;
     if (startOnLeftTile != 0) {
         follower->StartOnLeftTileOrFall();
     }
@@ -484,7 +484,7 @@ s32 Lift::TryInitOnCreate() {
 
 BOOL Lift::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
-    TileFollower *follower = &mUnk_3f4;
+    TileFollower *follower = &mTileFollower;
     follower->AdvanceUnlessStopped();
     {
         UnkStruct_020030d8 followerPos = follower->GetPos();
@@ -492,5 +492,5 @@ BOOL Lift::AdvanceNormalState() {
         mPos.y = followerPos.mY;
     }
     AdvanceScale();
-    return UnkStruct_02188fe8::AdvanceNormalState();
+    return LiftLineSet::AdvanceNormalState();
 }

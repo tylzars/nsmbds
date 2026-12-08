@@ -29,7 +29,7 @@ s32 RectLift::TryCreateModelsOrLocateTexture() {
 }
 
 s32 RectLift::TryInitOnCreate() {
-    func_ov100_0218581c();
+    ClearLinesPointer();
     if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
@@ -50,9 +50,9 @@ s32 RectLift::DrawObject() {
     return TRUE;
 }
 
-const Unk02188e4cA data_ov100_02188e68 = {data_ov100_02188e70, 4};
-const Unk02188e4cB data_ov100_02188e70[4] = {{0x10000, 0x20000, -0x20000, 0},
-                                             {0x20000, 0x10000, -0x10000, 0x4000},
-                                             {0x10000, 0x20000, -0x20000, 0x8000},
-                                             {0x20000, 0x10000, -0x10000, 0xc000}};
+const StopTable data_ov100_02188e68 = {data_ov100_02188e70, 4};
+const StopRecord data_ov100_02188e70[4] = {{0x10000, 0x20000, -0x20000, 0},
+                                           {0x20000, 0x10000, -0x10000, 0x4000},
+                                           {0x10000, 0x20000, -0x20000, 0x8000},
+                                           {0x20000, 0x10000, -0x10000, 0xc000}};
 ProcessKindRecord data_ov100_021892d8 = {{func_ov100_02186d5c, 0xb3, 0xda}, LoadRectLiftNsbmd};

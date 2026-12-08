@@ -851,12 +851,12 @@
 - Draw functions: runs of `lsl #16; lsr #16; orr ..., lsl #16` stored to `reg_G3_TEXCOORD` and `reg_G3_VTX_*` -> three
   inlines with `s16` parameters that cast to `(u16)` and store (a pair, a pair and a third value, a pair), the texcoord
   constants split into their two halves, the values in `s16` locals from signed members, no packed `u16` or `u32`
-  locals, the last position in a local of its own (UnkStruct_0217db60::func_ov090_0217db60,
+  locals, the last position in a local of its own (AngledCapDrawer::DrawAtAngle,
   RideHeightCapDrawer::DrawAtPosition, UnkStruct_ov049_02146c60::func_ov049_02146c60,
-  UnkStruct_0217e190::func_ov090_0217e190, LiftDrawer::DrawSegments,
+  SpringCapDrawer::DrawWithDisplacement, LiftDrawer::DrawSegments,
   CloudSurfaceDrawer::DrawSurface, ThreePartQuad::DrawQuadsOfLength,
   NinePartQuad::DrawTexturedQuad). Where the first use must not go through an inline, its store is written out and the
-  local is `s32` (UnkStruct_0217e190::func_ov090_0217e190).
+  local is `s32` (SpringCapDrawer::DrawWithDisplacement).
 - A vertex member loaded before the texcoord member whose store comes first -> one inline that takes the texcoord and
   the vertex pair and stores both (Unk0218258cA::func_ov088_02180d2c).
 - Two coordinates packed into one register word where the y half is converted first and finished last -> both in `s16`
