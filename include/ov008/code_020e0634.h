@@ -35,7 +35,7 @@ public:
     /* d6 */ u8 mTransitionFinished;
     /* d7 */ u8 pad_d7;
     /* d8 */ s32 mState;
-    /* dc */ UnkStruct_02008558 mTransition;
+    /* dc */ ScreenTransitionHolder mTransition;
 };
 
 // StaffrollTextureEntry: one row of gStaffrollTextureEntries: the file loaded for the entry, a string, a selector of

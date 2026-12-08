@@ -13,116 +13,116 @@
 inline Vector::Vector() {}
 
 const u32 gModelIndices[10] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 8};
-u8 data_0203bd88[4] = {3, 4, 0, 0};
+u8 gCharacterShapeIndices[4] = {3, 4, 0, 0};
 
 static inline void func_02013c00_inline(Vector *a, UnkStruct_020a0edc *b) {
     VEC_Add(a, &b->mVelocity, a);
 }
 
-UnkStruct_020076ac::UnkStruct_020076ac() {}
+ScreenTransition::ScreenTransition() {}
 
-UnkStruct_020076ac::~UnkStruct_020076ac() {}
+ScreenTransition::~ScreenTransition() {}
 
-BOOL UnkStruct_020076ac::TryInitModelRenderObjectSlots() {
+BOOL ScreenTransition::TryInitModelRenderObjectSlots() {
     s32 i;
 
     for (i = 0; i < 10; i++) {
-        if (mUnk_04[i].InitModelRenderObject(FindSlotFileData(0xc5300614), gModelIndices[i], 14) == 0) {
+        if (mShapeModels[i].InitModelRenderObject(FindSlotFileData(0xc5300614), gModelIndices[i], 14) == 0) {
             return FALSE;
         }
     }
     return TRUE;
 }
 
-void UnkStruct_020076ac::func_02013c00(s32 a, s32 *b, s32 c, s32 d, s32 e) {
-    Vector v1;
-    Vector v2;
+void ScreenTransition::DrawShapeModel(s32 shapeIndex, s32 *scaleAndLevel, s32 diffuse, s32 alpha, s32 placementKind) {
+    Vector position;
+    Vector scale;
     s16 h;
-    s32 s = data_ov000_020caa3c;
+    s32 scaleFactor = data_ov000_020caa3c;
     UnkStruct_020a0edc *p = data_ov000_020caa38;
-    s32 k;
+    s32 currentSlot;
 
-    v2.x = (s32) (((s64) b[0] * s + 0x800) >> 12);
-    v2.y = (s32) (((s64) b[1] * s + 0x800) >> 12);
-    v2.z = 0x1000;
-    k = gCurrentSlot;
+    scale.x = (s32) (((s64) scaleAndLevel[0] * scaleFactor + 0x800) >> 12);
+    scale.y = (s32) (((s64) scaleAndLevel[1] * scaleFactor + 0x800) >> 12);
+    scale.z = 0x1000;
+    currentSlot = gCurrentSlot;
     h = 0;
-    if (e == 1) {
-        v1.x = 0;
-        v1.y = 0;
-        v1.z = 0x3f0000;
-        if (a == 8) {
-            v1.y = ((0x1000 - b[2]) << 8) + 0x60000;
-        } else if (a == 9) {
-            v1.y = (0x1000 - b[2]) * -0x100 - 0x60000;
+    if (placementKind == 1) {
+        position.x = 0;
+        position.y = 0;
+        position.z = 0x3f0000;
+        if (shapeIndex == 8) {
+            position.y = ((0x1000 - scaleAndLevel[2]) << 8) + 0x60000;
+        } else if (shapeIndex == 9) {
+            position.y = (0x1000 - scaleAndLevel[2]) * -0x100 - 0x60000;
             h = -0x8000;
         }
         data_0208b6e8 = data_ov000_020caa54;
-        MTX_MultVec43(&v1, &data_0208b6e8, &v1);
-        func_02013c00_inline(&v1, p);
-    } else if (e == 0) {
-        SlotPlayer *o = GetObjectBySlot(h);
-        Vector *q = &o->mPos;
+        MTX_MultVec43(&position, &data_0208b6e8, &position);
+        func_02013c00_inline(&position, p);
+    } else if (placementKind == 0) {
+        SlotPlayer *slotPlayer = GetObjectBySlot(h);
+        Vector *q = &slotPlayer->mPos;
         Vector t = *q;
 
-        v1.x = h;
-        if (o->mPower == 0) {
-            v1.y = t.y + 0x190000;
+        position.x = h;
+        if (slotPlayer->mPower == 0) {
+            position.y = t.y + 0x190000;
         } else {
-            v1.y = t.y + 0x198000;
+            position.y = t.y + 0x198000;
         }
         data_0208b6e8 = data_ov000_020caa54;
-        v1.z = 0x3f0000;
-        MTX_MultVec43(&v1, &data_0208b6e8, &v1);
-        func_02013c00_inline(&v1, p);
-    } else if (e == 3 || e == 4) {
-        SlotPlayer *o = GetObjectBySlot(h);
-        Vector *q = &o->mPos;
+        position.z = 0x3f0000;
+        MTX_MultVec43(&position, &data_0208b6e8, &position);
+        func_02013c00_inline(&position, p);
+    } else if (placementKind == 3 || placementKind == 4) {
+        SlotPlayer *slotPlayer = GetObjectBySlot(h);
+        Vector *q = &slotPlayer->mPos;
         Vector t = *q;
         s32 x = ((t.x - gViewLeft[0] + 1) & -0x1000) + 0x8000;
         s32 y = -(t.y + gViewTop[0]);
 
-        v1.x = x;
-        v1.y = y;
-        if (e == 3) {
-            if (o->mPower == 4) {
-                v1.x = x - 0x4000;
-                v1.y = 0x9c000 - y;
-            } else if (o->mPower == 0) {
-                v1.y = 0xa0000 - y;
+        position.x = x;
+        position.y = y;
+        if (placementKind == 3) {
+            if (slotPlayer->mPower == 4) {
+                position.x = x - 0x4000;
+                position.y = 0x9c000 - y;
+            } else if (slotPlayer->mPower == 0) {
+                position.y = 0xa0000 - y;
             } else {
-                v1.y = 0xa8000 - y;
+                position.y = 0xa8000 - y;
             }
         } else {
-            if (o->mPower == 0) {
-                v1.y = 0xd0000 - y;
+            if (slotPlayer->mPower == 0) {
+                position.y = 0xd0000 - y;
             } else {
-                v1.y = 0xd8000 - y;
+                position.y = 0xd8000 - y;
             }
         }
         data_0208b6e8 = data_ov000_020caa54;
-        v1.z = 0x3f0000;
-        MTX_MultVec43(&v1, &data_0208b6e8, &v1);
-        func_02013c00_inline(&v1, p);
+        position.z = 0x3f0000;
+        MTX_MultVec43(&position, &data_0208b6e8, &position);
+        func_02013c00_inline(&position, p);
     } else {
         Vector t = *GetEndKpjrPos();
 
-        v1.x = t.x - 0x90000;
-        v1.y = t.y + 0x78000;
-        v1.z = 0x3f0000;
+        position.x = t.x - 0x90000;
+        position.y = t.y + 0x78000;
+        position.z = 0x3f0000;
         data_0208b6e8 = data_ov000_020caa54;
-        MTX_MultVec43(&v1, &data_0208b6e8, &v1);
-        func_02013c00_inline(&v1, p);
+        MTX_MultVec43(&position, &data_0208b6e8, &position);
+        func_02013c00_inline(&position, p);
     }
-    if (e != 3 && e != 4) {
-        v1.x += gViewWidth[k] / 2;
-        v1.y += gViewHeight[k] / 2;
+    if (placementKind != 3 && placementKind != 4) {
+        position.x += gViewWidth[currentSlot] / 2;
+        position.y += gViewHeight[currentSlot] / 2;
     }
-    func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
+    func_02044814(&data_0208b6e8, position.x, position.y, position.z);
     MTX_Concat43(&data_ov000_020caa54, &data_0208b6e8, &data_0208b6e8);
     func_0204485c(&data_0208b6e8, h);
-    mUnk_04[a].mUnk_60 = data_0208b6e8;
-    NNS_G3dMdlSetMdlDiffAll(mUnk_04[a].mUnk_58, c);
-    NNS_G3dMdlSetMdlAlphaAll(mUnk_04[a].mUnk_58, d);
-    mUnk_04[a].DrawWithScale(&v2);
+    mShapeModels[shapeIndex].mUnk_60 = data_0208b6e8;
+    NNS_G3dMdlSetMdlDiffAll(mShapeModels[shapeIndex].mUnk_58, diffuse);
+    NNS_G3dMdlSetMdlAlphaAll(mShapeModels[shapeIndex].mUnk_58, alpha);
+    mShapeModels[shapeIndex].DrawWithScale(&scale);
 }

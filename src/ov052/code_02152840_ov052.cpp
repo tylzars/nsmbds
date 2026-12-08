@@ -78,16 +78,16 @@ s32 TwoPlayerCourseIntroScreen::TryInitOnCreate() {
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & 0xffcfffef;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1000;
     data_02085a8c = 0x10;
-    data_02088f48.mUnk_00.func_02007bfc();
+    gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
     mShownFrames = 0;
-    data_02085c28 = 0x10;
+    gTransitionFrameCountOverride = 0x10;
     func_0200ee9c((void (*)(s32)) func_02018b40, 0, 10, 2);
     return 1;
 }
 
 s32 TwoPlayerCourseIntroScreen::Release() {
     ReleaseAllSlotFiles(gAlternateFileSlots, 0x80);
-    data_02088f48.mUnk_00.func_02007bfc();
+    gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
     func_0200e7b8(0);
     func_0201dfe8();
     return 1;

@@ -45,7 +45,7 @@ PlaneVector::~PlaneVector() {}
 
 UnkStruct_020030a4::~UnkStruct_020030a4() {}
 
-UnkStruct_02008558::~UnkStruct_02008558() {}
+ScreenTransitionHolder::~ScreenTransitionHolder() {}
 
 Vector::~Vector() {}
 

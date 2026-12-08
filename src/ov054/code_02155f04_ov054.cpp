@@ -37,7 +37,7 @@ void EntranceCollider::AdvanceCurrentFuncOrDefault() {
 void EntranceCollider::StartEntrance(SlotPlayer *slotPlayer) {
     SetFlatItemIndexAndEntryId(mEntryId, mItemHandle);
     if (mUnk_418 != 0) {
-        data_02088f48.mUnk_00.mUnk_5c0[slotPlayer->mOwnerSlot] = 8;
+        gScreenTransitionHolder.mScreenTransition.mShapeIndex[slotPlayer->mOwnerSlot] = 8;
         data_0208b098[slotPlayer->mOwnerSlot] = data_0208b098[slotPlayer->mOwnerSlot] | 2;
     }
     if (mItemHandle != 0) {

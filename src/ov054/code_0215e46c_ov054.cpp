@@ -210,19 +210,19 @@ void CourseScene::InitCourseSetup() {
     data_ov000_020caa38 = (UnkStruct_020a0edc *) func_02013188(0x13c, this, 0, 0);
     InitFogAndClearTables();
     NopAfterFogInit();
-    data_02088f48.mUnk_00.SetupTransition(2, 0, 0);
+    gScreenTransitionHolder.mScreenTransition.SetupTransition(2, 0, 0);
     u8 v24 = data_0208b098[0];
     if ((u8) (v24 & 2) != 0) {
         data_0208b098[0] = v24 & ~2;
-        data_02088f48.mUnk_00.mUnk_5c0[0] = 9;
-        data_02088f48.mUnk_00.mUnk_5c0[1] = 9;
+        gScreenTransitionHolder.mScreenTransition.mShapeIndex[0] = 9;
+        gScreenTransitionHolder.mScreenTransition.mShapeIndex[1] = 9;
     } else if ((u8) (v24 & 4) != 0) {
         data_0208b098[0] = v24 & ~4;
-        data_02088f48.mUnk_00.mUnk_5c0[0] = 8;
-        data_02088f48.mUnk_00.mUnk_5c0[1] = 8;
+        gScreenTransitionHolder.mScreenTransition.mShapeIndex[0] = 8;
+        gScreenTransitionHolder.mScreenTransition.mShapeIndex[1] = 8;
     } else {
-        data_02088f48.mUnk_00.mUnk_5c0[0] = func_02013b98(GetSlotCharacter(0));
-        data_02088f48.mUnk_00.mUnk_5c0[1] = func_02013b98(GetSlotCharacter(1));
+        gScreenTransitionHolder.mScreenTransition.mShapeIndex[0] = GetShapeIndexForCharacter(GetSlotCharacter(0));
+        gScreenTransitionHolder.mScreenTransition.mShapeIndex[1] = GetShapeIndexForCharacter(GetSlotCharacter(1));
     }
     ResetZoom(data_ov000_020ca8f4.mUnk_00);
     if (data_ov000_020ca8f4.mUnk_00 != data_ov000_020ca8f4.mUnk_04) {

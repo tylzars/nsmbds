@@ -94,7 +94,7 @@ s32 UnkStruct_020031f0::TryInitOnCreate() {
     u16 s;
 
     s = 0;
-    data_02088f48.mUnk_00.SetupTransition(0, 1, 0);
+    gScreenTransitionHolder.mScreenTransition.SetupTransition(0, 1, 0);
     GX_LoadBGPltt(&s, 0, 2);
     data_02088f30 = 0;
     SetupMainAndSubScreens();
@@ -103,8 +103,8 @@ s32 UnkStruct_020031f0::TryInitOnCreate() {
     mState = 0;
     func_02006674(1);
     mUnk_100 = 0;
-    data_02088f48.mUnk_00.mLevel[0] = 0x1000;
-    data_02088f48.mUnk_00.mLevel[1] = 0x1000;
+    gScreenTransitionHolder.mScreenTransition.mLevel[0] = 0x1000;
+    gScreenTransitionHolder.mScreenTransition.mLevel[1] = 0x1000;
     data_02085a84 = 2;
     mUnk_e4.func_02010bb0(2, func_0200379c, this);
     mUnk_104 = 0;
@@ -167,8 +167,8 @@ s32 UnkStruct_020031f0::AdvanceOnExecute() {
                     p = NULL;
                 }
                 WriteText(&gArgumentSourceText, &p->mUnk_02, p->mUnk_01);
-                data_02088f48.mUnk_00.mUnk_5c4 = 0;
-                data_02088f48.mUnk_00.mUnk_5a4 = -16;
+                gScreenTransitionHolder.mScreenTransition.mUnk_5c4 = 0;
+                gScreenTransitionHolder.mScreenTransition.mFullLevelBrightness = -16;
                 func_020131fc(5, 0);
                 mState = 5;
             }

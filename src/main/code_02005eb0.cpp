@@ -91,7 +91,7 @@ void func_0200696c(u32 param_1, s32 param_2, u8 param_3, u8 param_4, u8 param_5,
     data_02085a20 = 1;
     data_02085a84 = param_2;
     func_020131fc(param_1, c);
-    data_02088f48.mUnk_00.func_02007bfc();
+    gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
     data_02085ac0 = param_17;
     func_02006b64();
     GX_LoadBGPltt(data_02085a68, 0, 2);

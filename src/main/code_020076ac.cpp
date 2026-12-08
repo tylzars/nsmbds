@@ -13,7 +13,7 @@ static inline BOOL func_02007e34_inline(u8 v) {
     return (v & 1) == 0;
 }
 
-u32 data_02039f80[192] = {
+u32 gCircleEdgeTable[192] = {
     0xc0000, 0xbfff5, 0xbffd5, 0xbffa0, 0xbff55, 0xbfef5, 0xbfe80, 0xbfdf5, 0xbfd55, 0xbfca0, 0xbfbd5, 0xbfaf4, 0xbf9fe,
     0xbf8f3, 0xbf7d3, 0xbf69c, 0xbf551, 0xbf3ef, 0xbf278, 0xbf0ec, 0xbef4a, 0xbed92, 0xbebc4, 0xbe9e1, 0xbe7e8, 0xbe5d9,
     0xbe3b4, 0xbe179, 0xbdf28, 0xbdcc2, 0xbda45, 0xbd7b2, 0xbd508, 0xbd249, 0xbcf73, 0xbcc87, 0xbc984, 0xbc66b, 0xbc33b,
@@ -30,167 +30,167 @@ u32 data_02039f80[192] = {
     0x5b1ef, 0x593dc, 0x574f5, 0x5552b, 0x5346d, 0x512aa, 0x4efcc, 0x4cbbc, 0x4a65c, 0x47f8e, 0x4572a, 0x42d03, 0x400e0,
     0x3d27d, 0x3a184, 0x36d86, 0x335f0, 0x2f9fa, 0x2b881, 0x26fcb, 0x21cef, 0x1ba40, 0x13920};
 
-BOOL UnkStruct_020076ac::func_02007e34(s32 param_1, s32 v1) {
-    s32 c;
-    s32 g;
-    u8 *p;
+BOOL ScreenTransition::StartFadeIn(s32 frames, s32 slot) {
+    s32 currentSlot;
+    s32 overrideFrames;
+    u8 *levelFlagsPtr;
 
-    g = data_02085c28;
-    if (g != 0) {
-        param_1 = g;
+    overrideFrames = gTransitionFrameCountOverride;
+    if (overrideFrames != 0) {
+        frames = overrideFrames;
     }
-    p = &mUnk_5be[v1];
-    c = gCurrentSlot;
-    if (!(*p & 2)) {
-        *p = 3;
-        if (param_1 == 0) {
-            mLevelPerFrame[v1] = -0x1000;
+    levelFlagsPtr = &mLevelFlags[slot];
+    currentSlot = gCurrentSlot;
+    if (!(*levelFlagsPtr & 2)) {
+        *levelFlagsPtr = 3;
+        if (frames == 0) {
+            mLevelPerFrame[slot] = -0x1000;
         } else {
-            mLevelPerFrame[v1] = FX_Div(-0x1000, param_1 << 12);
+            mLevelPerFrame[slot] = FX_Div(-0x1000, frames << 12);
         }
-        if (v1 == c && (u8) (mUnk_5bc[v1] & 1) != 0) {
+        if (slot == currentSlot && (u8) (mScreenFlags[slot] & 1) != 0) {
             reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (data_02085a88 << 8);
-            switch (mUnk_5c2) {
+            switch (mMode) {
                 case 1:
-                    SetupHBlankWindows(1, v1);
+                    SetupHBlankWindows(1, slot);
                     break;
                 case 2:
-                    mUnk_5c3 = 4;
-                    data_02085a28 |= 1 << v1;
+                    mDisplayRestoreTimer = 4;
+                    data_02085a28 |= 1 << slot;
                     reg_GX_DISPCNT &= ~0x1f00;
                     break;
             }
         }
     }
-    return func_02007e34_inline(*p) != 0;
+    return func_02007e34_inline(*levelFlagsPtr) != 0;
 }
 
-BOOL UnkStruct_020076ac::func_02007df0(s32 param_1) {
+BOOL ScreenTransition::StartFadeOutBothSlots(s32 frames) {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        func_02007cf8(param_1, i);
+        StartFadeOut(frames, i);
     }
-    return func_02007c68() != 0;
+    return IsAnySlotNotFadingOut() != 0;
 }
 
 static inline BOOL func_02007cf8_inline(u8 v) {
     return (v & 8) == 0;
 }
 
-BOOL UnkStruct_020076ac::func_02007cf8(s32 param_1, s32 v1) {
-    s32 c;
-    s32 g;
-    u8 *p;
+BOOL ScreenTransition::StartFadeOut(s32 frames, s32 slot) {
+    s32 currentSlot;
+    s32 overrideFrames;
+    u8 *levelFlagsPtr;
 
-    g = data_02085c28;
-    if (g != 0) {
-        param_1 = g;
+    overrideFrames = gTransitionFrameCountOverride;
+    if (overrideFrames != 0) {
+        frames = overrideFrames;
     }
-    p = &mUnk_5be[v1];
-    c = gCurrentSlot;
-    if (!(*p & 0x10)) {
-        *p = 0x18;
-        if (param_1 == 0) {
-            mLevelPerFrame[v1] = 0x1000;
+    levelFlagsPtr = &mLevelFlags[slot];
+    currentSlot = gCurrentSlot;
+    if (!(*levelFlagsPtr & 0x10)) {
+        *levelFlagsPtr = 0x18;
+        if (frames == 0) {
+            mLevelPerFrame[slot] = 0x1000;
         } else {
-            mLevelPerFrame[v1] = FX_Div(0x1000, param_1 << 12);
+            mLevelPerFrame[slot] = FX_Div(0x1000, frames << 12);
         }
-        if (v1 == c && (u8) (mUnk_5bc[v1] & 1) != 0) {
-            switch (mUnk_5c2) {
+        if (slot == currentSlot && (u8) (mScreenFlags[slot] & 1) != 0) {
+            switch (mMode) {
                 case 1:
-                    SetupHBlankWindows(8, v1);
+                    SetupHBlankWindows(8, slot);
                     break;
                 case 2:
-                    data_02085a28 |= 1 << v1;
+                    data_02085a28 |= 1 << slot;
                     break;
             }
         }
     }
-    return func_02007cf8_inline(*p) != 0;
+    return func_02007cf8_inline(*levelFlagsPtr) != 0;
 }
 
-u32 UnkStruct_020076ac::func_02007cb0() {
+u32 ScreenTransition::IsAnySlotNotFadingIn() {
     u32 r;
     s32 i;
 
     r = 0;
     for (i = 0; i < 2; i++) {
-        r |= (mUnk_5be[i] & 1) == 0;
+        r |= (mLevelFlags[i] & 1) == 0;
     }
     return r;
 }
 
-u32 UnkStruct_020076ac::func_02007c68() {
+u32 ScreenTransition::IsAnySlotNotFadingOut() {
     u32 r;
     s32 i;
 
     r = 0;
     for (i = 0; i < 2; i++) {
-        r |= (mUnk_5be[i] & 8) == 0;
+        r |= (mLevelFlags[i] & 8) == 0;
     }
     return r;
 }
 
-void UnkStruct_020076ac::func_02007c44() {
+void ScreenTransition::EnableMainScreenBothSlots() {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        mUnk_5bc[i] |= 1;
+        mScreenFlags[i] |= 1;
     }
 }
 
-void UnkStruct_020076ac::func_02007c20() {
+void ScreenTransition::DisableMainScreenBothSlots() {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        mUnk_5bc[i] &= ~1;
+        mScreenFlags[i] &= ~1;
     }
 }
 
-void UnkStruct_020076ac::func_02007bfc() {
+void ScreenTransition::EnableSubScreenBothSlots() {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        mUnk_5bc[i] |= 2;
+        mScreenFlags[i] |= 2;
     }
 }
 
-void UnkStruct_020076ac::func_02007bd8() {
+void ScreenTransition::DisableSubScreenBothSlots() {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        mUnk_5bc[i] &= ~2;
+        mScreenFlags[i] &= ~2;
     }
 }
 
-void UnkStruct_020076ac::func_02007bb4() {
+void ScreenTransition::RequestFadeInBothSlots() {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        mUnk_5be[i] |= 5;
+        mLevelFlags[i] |= 5;
     }
 }
 
-void UnkStruct_020076ac::func_02007b90() {
+void ScreenTransition::RequestFadeOutBothSlots() {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        mUnk_5be[i] |= 0x28;
+        mLevelFlags[i] |= 0x28;
     }
 }
 
-void func_02007af8(void) {
+void ApplyWindowInsetsOnHBlank(void) {
     u32 v;
     u32 w;
-    u32 l;
+    u32 scanline;
     u32 a;
-    l = reg_GX_VCOUNT;
-    if ((s32) l < 192) {
-        v = data_02085c38[l];
+    scanline = reg_GX_VCOUNT;
+    if ((s32) scanline < 192) {
+        v = gWindowLineInsets[scanline];
         reg_G2_WIN0H = v << 8 & 0xff00 | 0x80;
         reg_G2_WIN0V = 192;
-        w = data_02085c38[l];
+        w = gWindowLineInsets[scanline];
         reg_G2_WIN1H = 256 - w & 0xff | 0x8000;
         reg_G2_WIN1V = 192;
     }
@@ -199,7 +199,7 @@ void func_02007af8(void) {
     ((u32 *) (a + 0x3000))[0x3fe] = ((u32 *) ((u32) data_027e0000 + 0x3000))[0x3fe] | 2;
 }
 
-void UnkStruct_020076ac::SetupHBlankWindows(u32 v1, s32 v2) {
+void ScreenTransition::SetupHBlankWindows(u32 flags, s32 slot) {
     u16 t;
     u32 v;
     s32 i;
@@ -212,13 +212,13 @@ void UnkStruct_020076ac::SetupHBlankWindows(u32 v1, s32 v2) {
     v |= 0x2000;
     reg_G2_WININ = v;
     reg_G2_WINOUT &= ~0x3f;
-    if (v1 & 1) {
+    if (flags & 1) {
         reg_G2_WIN0H = 0x8080;
         reg_G2_WIN0V = 0;
         reg_G2_WIN1H = 0;
         reg_G2_WIN1V = 0;
         for (i = 0; i < 192; i++) {
-            data_02085c38[i] = 0x80;
+            gWindowLineInsets[i] = 0x80;
         }
 
     } else {
@@ -227,39 +227,39 @@ void UnkStruct_020076ac::SetupHBlankWindows(u32 v1, s32 v2) {
         reg_G2_WIN1H = 0x8000;
         reg_G2_WIN1V = 0xc0;
         for (a = 0; a < 192; a++) {
-            data_02085c38[a] = 0;
+            gWindowLineInsets[a] = 0;
         }
     }
-    switch (mUnk_5c0[v2]) {
+    switch (mShapeIndex[slot]) {
         case 1:
 
         case 2:
             t = reg_OS_IME;
             reg_OS_IME = 0;
-            OS_SetIrqFunction(2, (void (*)(u32)) func_02007af8);
+            OS_SetIrqFunction(2, (void (*)(u32)) ApplyWindowInsetsOnHBlank);
             OS_EnableIrqMask(2);
             GX_HBlankIntr(1);
             t = reg_OS_IME;
             reg_OS_IME = 1;
-            func_020076ac(v2);
+            UpdateWindowShape(slot);
             break;
     }
 }
 
-void UnkStruct_020076ac::func_020076ac(s32 v1) {
-    s32 v;
+void ScreenTransition::UpdateWindowShape(s32 slot) {
+    s32 level;
     s32 a;
     s32 b;
     u16 c;
     s32 d;
-    s32 e;
+    s32 linePair;
     s32 f;
-    s32 g;
-    switch (mUnk_5c0[v1]) {
+    s32 inset;
+    switch (mShapeIndex[slot]) {
         case 0:
-            v = mLevel[v1];
-            b = v << 7 >> 12;
-            a = v * 96 >> 12;
+            level = mLevel[slot];
+            b = level << 7 >> 12;
+            a = level * 96 >> 12;
             reg_G2_WIN0H = b << 8 & 0xff00 | 0x80;
             c = a << 8 & 0xff00 | 192 - a & 0xff;
             reg_G2_WIN0V = c;
@@ -268,52 +268,52 @@ void UnkStruct_020076ac::func_020076ac(s32 v1) {
             break;
 
         case 1:
-            for (e = 0; e < 96; e++) {
-                a = (s32) (((s64) mLevel[v1] << 8) + 0x800 >> 12) - (e << 7) / 96;
+            for (linePair = 0; linePair < 96; linePair++) {
+                a = (s32) (((s64) mLevel[slot] << 8) + 0x800 >> 12) - (linePair << 7) / 96;
                 if (a < 0) {
                     a = 0;
                 } else if (a > 128) {
                     a = 128;
                 }
-                data_02085c38[191 - e] = a;
-                data_02085c38[e] = data_02085c38[191 - e];
+                gWindowLineInsets[191 - linePair] = a;
+                gWindowLineInsets[linePair] = gWindowLineInsets[191 - linePair];
             }
-            reg_G2_WIN0H = data_02085c38[0] << 8 & 0xff00 | 0x80;
+            reg_G2_WIN0H = gWindowLineInsets[0] << 8 & 0xff00 | 0x80;
             reg_G2_WIN0V = 192;
-            reg_G2_WIN1H = 256 - data_02085c38[0] & 0xff | 0x8000;
+            reg_G2_WIN1H = 256 - gWindowLineInsets[0] & 0xff | 0x8000;
             reg_G2_WIN1V = 192;
             break;
 
         case 2:
-            a = 4096 - mLevel[v1];
+            a = 4096 - mLevel[slot];
             d = FX_Div(0x1000, a);
-            for (e = 0; e < 96; e++) {
-                b = (s32) ((s64) (96 - e) * d + 0x800 >> 12);
+            for (linePair = 0; linePair < 96; linePair++) {
+                b = (s32) ((s64) (96 - linePair) * d + 0x800 >> 12);
                 if (b >= 192 || a == 0) {
-                    g = 128;
+                    inset = 128;
                 } else {
-                    f = data_02039f80[b];
-                    g = 128 - ((s32) ((s64) a * f + 0x800 >> 12) >> 12);
-                    if (g < 0) {
-                        g = 0;
-                    } else if (g > 128) {
-                        g = 128;
+                    f = gCircleEdgeTable[b];
+                    inset = 128 - ((s32) ((s64) a * f + 0x800 >> 12) >> 12);
+                    if (inset < 0) {
+                        inset = 0;
+                    } else if (inset > 128) {
+                        inset = 128;
                     }
                 }
-                data_02085c38[191 - e] = g;
-                data_02085c38[e] = data_02085c38[191 - e];
+                gWindowLineInsets[191 - linePair] = inset;
+                gWindowLineInsets[linePair] = gWindowLineInsets[191 - linePair];
             }
-            reg_G2_WIN0H = data_02085c38[0] << 8 & 0xff00 | 0x80;
+            reg_G2_WIN0H = gWindowLineInsets[0] << 8 & 0xff00 | 0x80;
             reg_G2_WIN0V = 192;
-            reg_G2_WIN1H = 256 - data_02085c38[0] & 0xff | 0x8000;
+            reg_G2_WIN1H = 256 - gWindowLineInsets[0] & 0xff | 0x8000;
             reg_G2_WIN1V = 192;
             break;
     }
 }
 
-s32 data_02085c34;
-u32 data_02085c30;
-s32 data_02085c2c;
-s32 data_02085c28;
-u32 data_02085c24;
-vu8 data_02085c38[192];
+s32 gFadeInBlendPlane2;
+u32 gFadeInBlendEv1;
+s32 gFadeInBlendEv2;
+s32 gTransitionFrameCountOverride;
+u32 gFadeInBlendPlane1;
+vu8 gWindowLineInsets[192];

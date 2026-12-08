@@ -2,7 +2,7 @@
 #include "main/code_020076ac.h"
 
 WindowSwitch *data_02085b10;
-UnkStruct_020076ac *data_02085b14;
+ScreenTransition *gScreenTransition;
 s32 data_02085b1c;
 void (*data_02085b18)(void);
 MtxFx43 data_02085b20;

@@ -134,10 +134,10 @@ s32 gLastWinnerSlot = 0;
 
 s32 RoundResultScreen::TryInitOnCreate() {
     u8 ownSlot = data_020887f0;
-    data_02085c24 = 0;
-    data_02085c34 = 0x3e;
-    data_02085c30 = 0x10;
-    data_02085c2c = 0x10;
+    gFadeInBlendPlane1 = 0;
+    gFadeInBlendPlane2 = 0x3e;
+    gFadeInBlendEv1 = 0x10;
+    gFadeInBlendEv2 = 0x10;
     mOwnSlot = ownSlot;
     GX_ResetBankForBG();
     GX_ResetBankForOBJ();

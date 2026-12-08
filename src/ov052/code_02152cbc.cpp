@@ -203,9 +203,9 @@ void CourseScene::InitUpperFileIdSetup() {
     data_ov000_020caa38 = (UnkStruct_020a0edc *) func_02013188(0x13c, this, 0, 0);
     InitFogAndClearTables();
     NopAfterFogInit();
-    data_02088f48.mUnk_00.SetupTransition(2, 0, 0);
-    data_02088f48.mUnk_00.mUnk_5c0[0] = func_02013b98(GetSlotCharacter(0));
-    data_02088f48.mUnk_00.mUnk_5c0[1] = func_02013b98(GetSlotCharacter(1));
+    gScreenTransitionHolder.mScreenTransition.SetupTransition(2, 0, 0);
+    gScreenTransitionHolder.mScreenTransition.mShapeIndex[0] = GetShapeIndexForCharacter(GetSlotCharacter(0));
+    gScreenTransitionHolder.mScreenTransition.mShapeIndex[1] = GetShapeIndexForCharacter(GetSlotCharacter(1));
     ResetZoom(v7);
     if (v7 != v8) {
         u8 v26 = 0;

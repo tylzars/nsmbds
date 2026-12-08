@@ -5,8 +5,8 @@ alias _Z21HaltWithStackSnapshotv HaltWithStackSnapshot 0
 alias HaltWithRegisters _Z17HaltWithRegistersv 0
 
 
-alias UpdateTransition _ZN18UnkStruct_020076ac16UpdateTransitionEv 0
-alias SetupTransition _ZN18UnkStruct_020076ac15SetupTransitionEhii 0
+alias UpdateTransition _ZN16ScreenTransition16UpdateTransitionEv 0
+alias SetupTransition _ZN16ScreenTransition15SetupTransitionEhii 0
 
 
 alias _Z13SetRandomSeedPvj SetRandomSeed 0

@@ -111,8 +111,8 @@ s32 CourseIntroScreen::TryInitOnCreate() {
     func_0204c0ac(v3);
     GXS_LoadBGPltt(data_ov054_02171720, 0, 2);
     mStartTick = OS_GetTick();
-    data_02088f48.mUnk_00.func_02007bd8();
-    data_02085c28 = 0x10;
+    gScreenTransitionHolder.mScreenTransition.DisableSubScreenBothSlots();
+    gTransitionFrameCountOverride = 0x10;
     StartThreadOrRunDirectly((void (*)(u32)) RunCourseLoadThread, (u32) this, 0x11, 0, 0x2000);
     return 1;
 }
@@ -127,7 +127,7 @@ s32 CourseIntroScreen::Release() {
     if (data_0203bd30 != 3) {
         func_ov054_0215e444();
     }
-    data_02088f48.mUnk_00.func_02007bfc();
+    gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
     return 1;
 }
 

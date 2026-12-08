@@ -367,7 +367,7 @@ BOOL UnkStruct_0213b30c::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
             case 31:
                 mStepTimer = mStepTimer - 1;
                 if (mStepTimer == 0) {
-                    data_02088f48.mUnk_00.mUnk_5a8 = 3;
+                    gScreenTransitionHolder.mScreenTransition.mPlacementKind = 3;
                     data_ov000_020ca8c0 = data_ov000_020ca8c0 | 0x10;
                     mStep = 20;
                 }

@@ -4516,15 +4516,16 @@ BOOL SlotPlayer::func_ov010_0211b4fc(s32 b) {
         default: {
             s8 slot = mOwnerSlot;
             if (mActionFuncStep == 1) {
-                if ((u8) (data_02088f48.mUnk_00.mUnk_5be[slot] & 0x48) != 0) {
+                if ((u8) (gScreenTransitionHolder.mScreenTransition.mLevelFlags[slot] & 0x48) != 0) {
                     mActionFuncStep++;
                 }
             } else if (mActionFuncStep == 2) {
-                u8 *flagsPtr = &data_02088f48.mUnk_00.mUnk_5be[slot];
+                u8 *flagsPtr = &gScreenTransitionHolder.mScreenTransition.mLevelFlags[slot];
                 BOOL isClear = (*flagsPtr & 8) == 0;
                 if (isClear) {
                     mActionFuncStep++;
-                    data_02088f48.mUnk_00.mUnk_5c0[slot] = func_02013b98(GetSlotCharacter(slot));
+                    gScreenTransitionHolder.mScreenTransition.mShapeIndex[slot] =
+                        GetShapeIndexForCharacter(GetSlotCharacter(slot));
                     *flagsPtr |= 5;
                 }
             }
@@ -5765,17 +5766,18 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
             } else {
                 slotFlags = data_0208b098[slot];
                 if ((u8) (slotFlags & 8) != 0) {
-                    data_02088f48.mUnk_00.mUnk_5c0[slot] = 1;
+                    gScreenTransitionHolder.mScreenTransition.mShapeIndex[slot] = 1;
                 } else if ((u8) (slotFlags & 2) != 0) {
-                    data_02088f48.mUnk_00.mUnk_5c0[slot] = 8;
+                    gScreenTransitionHolder.mScreenTransition.mShapeIndex[slot] = 8;
                 } else if ((u8) (slotFlags & 4) != 0) {
-                    data_02088f48.mUnk_00.mUnk_5c0[slot] = 9;
+                    gScreenTransitionHolder.mScreenTransition.mShapeIndex[slot] = 9;
                 } else {
-                    data_02088f48.mUnk_00.mUnk_5c0[slot] = func_02013b98(GetSlotCharacter(slot));
+                    gScreenTransitionHolder.mScreenTransition.mShapeIndex[slot] =
+                        GetShapeIndexForCharacter(GetSlotCharacter(slot));
                 }
             }
             data_0208b098[slot] &= ~6;
-            data_02088f48.mUnk_00.mUnk_5be[slot] |= 0x28;
+            gScreenTransitionHolder.mScreenTransition.mLevelFlags[slot] |= 0x28;
             data_ov000_020ca88c |= (u8) (1 << slot);
             {
                 slotValue = func_0201e020(slot);
@@ -5790,7 +5792,8 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
         default:
             switch (mActionFuncStep) {
                 case 1:
-                    if (func_ov010_0211870c_inline1(data_02088f48.mUnk_00.mUnk_5be[slot] & 8, 0)) {
+                    if (func_ov010_0211870c_inline1(gScreenTransitionHolder.mScreenTransition.mLevelFlags[slot] & 8,
+                                                    0)) {
                         mActionFuncStep++;
                     }
                     break;
@@ -5861,16 +5864,16 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                     mActionFuncStep++;
                     flagsPtr = &data_0208b098[slot];
                     if ((u8) (*flagsPtr & 8) != 0) {
-                        data_02088f48.mUnk_00.mUnk_5c0[slot] = 1;
+                        gScreenTransitionHolder.mScreenTransition.mShapeIndex[slot] = 1;
                     } else {
-                        valuePtr = &data_02088f48.mUnk_00.mUnk_5c0[slot];
+                        valuePtr = &gScreenTransitionHolder.mScreenTransition.mShapeIndex[slot];
                         value = *valuePtr;
                         if (value == 8) {
                             *valuePtr = 9;
                         } else if (value == 9) {
                             *valuePtr = 8;
                         } else {
-                            *valuePtr = func_02013b98(GetSlotCharacter(slot));
+                            *valuePtr = GetShapeIndexForCharacter(GetSlotCharacter(slot));
                         }
                     }
                     if ((gSlotEntries[slot]->mFlags & 1) != 0) {
@@ -5878,7 +5881,7 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                     } else {
                         *flagsPtr &= ~1;
                     }
-                    data_02088f48.mUnk_00.mUnk_5be[slot] |= 5;
+                    gScreenTransitionHolder.mScreenTransition.mLevelFlags[slot] |= 5;
                     slotBit = 1 << slot;
                     *flagsPtr &= ~8;
                     data_ov000_020ca88c &= ~slotBit;
@@ -5912,8 +5915,10 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                     }
                     if (func_ov010_0211870c_inline2(data_02085a84)) {
                         if ((mUnk_784 & 4) == 0) {
-                            if (func_ov010_0211870c_inline1(data_02088f48.mUnk_00.mUnk_5be[slot] & 1, 0)) {
-                                data_02088f48.mUnk_00.mUnk_5c0[slot] = func_02013b98(GetSlotCharacter(slot));
+                            if (func_ov010_0211870c_inline1(
+                                    gScreenTransitionHolder.mScreenTransition.mLevelFlags[slot] & 1, 0)) {
+                                gScreenTransitionHolder.mScreenTransition.mShapeIndex[slot] =
+                                    GetShapeIndexForCharacter(GetSlotCharacter(slot));
                                 if (mUnk_b68 != 0) {
                                     func_ov010_0211f3f8();
                                 } else {
@@ -5921,8 +5926,10 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                                 }
                             }
                         }
-                    } else if (func_ov010_0211870c_inline1(data_02088f48.mUnk_00.mUnk_5be[slot] & 1, 0)) {
-                        data_02088f48.mUnk_00.mUnk_5c0[slot] = func_02013b98(GetSlotCharacter(slot));
+                    } else if (func_ov010_0211870c_inline1(
+                                   gScreenTransitionHolder.mScreenTransition.mLevelFlags[slot] & 1, 0)) {
+                        gScreenTransitionHolder.mScreenTransition.mShapeIndex[slot] =
+                            GetShapeIndexForCharacter(GetSlotCharacter(slot));
                         if (mUnk_b68 != 0) {
                             func_ov010_0211f3f8();
                         } else {
@@ -5950,13 +5957,13 @@ BOOL SlotPlayer::AdvanceEntranceSetupAndStart(s32 b) {
     if (mActionFuncStep != -1) {
         if (mActionFuncStep == 0) {
             mActionFuncStep = mActionFuncStep + 1;
-            data_02088f48.mUnk_00.mUnk_5bc[slot] &= ~1;
-            data_02088f48.mUnk_00.mUnk_5bc[slot] |= 2;
-            data_02088f48.mUnk_00.mUnk_5be[slot] |= 0x28;
+            gScreenTransitionHolder.mScreenTransition.mScreenFlags[slot] &= ~1;
+            gScreenTransitionHolder.mScreenTransition.mScreenFlags[slot] |= 2;
+            gScreenTransitionHolder.mScreenTransition.mLevelFlags[slot] |= 0x28;
         } else {
             switch (mActionFuncStep) {
                 case 1:
-                    if (func_ov010_02118554_inline1(data_02088f48.mUnk_00.mUnk_5be[slot]) != 0) {
+                    if (func_ov010_02118554_inline1(gScreenTransitionHolder.mScreenTransition.mLevelFlags[slot]) != 0) {
                         mActionFuncStep++;
                     }
                     break;
@@ -5968,13 +5975,13 @@ BOOL SlotPlayer::AdvanceEntranceSetupAndStart(s32 b) {
                 case 3:
                     if (data_ov000_020cbfc0[slot] == 0 || (data_02087650[data_02087634].mPressedBits & 0x2000) != 0) {
                         mActionFuncStep++;
-                        data_02088f48.mUnk_00.mUnk_5be[slot] |= 5;
+                        gScreenTransitionHolder.mScreenTransition.mLevelFlags[slot] |= 5;
                     }
                     break;
                 case 4:
-                    if (func_ov010_02118554_inline2(data_02088f48.mUnk_00.mUnk_5be[slot]) != 0) {
-                        data_02088f48.mUnk_00.mUnk_5bc[slot] |= 1;
-                        data_02088f48.mUnk_00.mUnk_5bc[slot] &= ~2;
+                    if (func_ov010_02118554_inline2(gScreenTransitionHolder.mScreenTransition.mLevelFlags[slot]) != 0) {
+                        gScreenTransitionHolder.mScreenTransition.mScreenFlags[slot] |= 1;
+                        gScreenTransitionHolder.mScreenTransition.mScreenFlags[slot] &= ~2;
                         StartActionByEntranceType(gSlotEntries[slot]->mEntranceType);
                     }
                     break;

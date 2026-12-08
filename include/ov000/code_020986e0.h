@@ -11,7 +11,7 @@
 
 struct Unk0209b040A;
 struct Unk0209b040B;
-class UnkStruct_02008558;
+class ScreenTransitionHolder;
 
 class PlaneVector;
 class Vector;
@@ -431,7 +431,7 @@ void func_ov000_0209aff8(s32 a, BOOL b);
 extern s32 gPrevZoom[2];
 extern u8 gEntryFlagTable[];
 extern u16 gEntryTimerTable[];
-extern UnkStruct_02008558 data_02088f48;
+extern ScreenTransitionHolder gScreenTransitionHolder;
 extern s32 data_02085a84;
 extern u32 data_02085aa4;
 

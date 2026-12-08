@@ -585,10 +585,10 @@ void TileMapView::ResetSlot(Vector *b, s32 c, BOOL d) {
         reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
         reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 1;
         reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
-        data_02085c24 = 0;
-        data_02085c34 = 63;
-        data_02085c30 = 11;
-        data_02085c2c = 5;
+        gFadeInBlendPlane1 = 0;
+        gFadeInBlendPlane2 = 63;
+        gFadeInBlendEv1 = 11;
+        gFadeInBlendEv2 = 5;
     }
     e = gSlotEntries[c]->mUnk_12;
     mRegionIndex[c] = e;

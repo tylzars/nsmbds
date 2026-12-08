@@ -1855,10 +1855,10 @@ s32 WorldMapScene::TryInitOnCreate() {
     data_ov008_020ee58c.func_020144a8();
     data_ov008_020ee58c.CreateOptionTexts();
     data_ov008_020ee58c.SetupLinesLayout();
-    data_02085c24 = 1;
-    data_02085c34 = 0x3e;
-    data_02085c30 = 0x10;
-    data_02085c2c = 0x10;
+    gFadeInBlendPlane1 = 1;
+    gFadeInBlendPlane2 = 0x3e;
+    gFadeInBlendEv1 = 0x10;
+    gFadeInBlendEv2 = 0x10;
     SetLightAndMaterialFromTable(0);
     mEmitterManagers.InitEmitterManagers(1);
     data_ov000_020caa38 = (UnkStruct_020a0edc *) func_02013188(0x142, this, 0, 0);
@@ -2055,7 +2055,7 @@ s32 WorldMapScene::AdvanceOnExecute() {
 }
 
 void WorldMapScene::AdvanceInitialState() {
-    if (data_02088f48.mUnk_00.func_02007cb0() == 0) {
+    if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingIn() == 0) {
         return;
     }
     if (data_ov008_020ee378 != 0) {

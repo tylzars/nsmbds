@@ -34,7 +34,7 @@ s32 ColliderObject::TryPassExecuteGate() {
     if (UnkStruct_020a0edc::TryPassExecuteGate() == 0) {
         return 0;
     }
-    if (data_02088f48.mUnk_00.func_02007cb0() == 0) {
+    if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingIn() == 0) {
         return 0;
     }
     ClearAttachCandidates(&mMainTileContact);

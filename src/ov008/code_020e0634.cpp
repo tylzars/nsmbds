@@ -14,7 +14,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_02008558::~UnkStruct_02008558() {}
+inline ScreenTransitionHolder::~ScreenTransitionHolder() {}
 
 typedef BOOL (Staffroll::*Unk020e1120BoolFn)();
 typedef void (Staffroll::*Unk020e1120VoidFn)();
@@ -420,7 +420,7 @@ BOOL EndKp::DrawModelAndUpdateTransition() {
     mModelAndAnimation.mUnk_60 = data_0208b6e8;
     mModelAndAnimation.DrawWithScale(&scale);
     if (mTransitionStarted != 0 && mTransitionFinished == 0) {
-        mTransition.mUnk_00.UpdateTransition();
+        mTransition.mScreenTransition.UpdateTransition();
     }
     return TRUE;
 }
@@ -521,14 +521,14 @@ void EndKp::func_ov008_020e0a7c() {
         return;
     }
     if (mTransitionStarted == 0) {
-        mTransition.mUnk_00.mUnk_5bc[gCurrentSlot] |= 1;
-        mTransition.mUnk_00.mUnk_5bc[gCurrentSlot] &= ~2;
-        mTransition.mUnk_00.SetupTransition(2, 0, 0);
-        mTransition.mUnk_00.mUnk_5bc[0] |= 1;
-        mTransition.mUnk_00.mUnk_5bc[0] &= ~2;
-        mTransition.mUnk_00.func_02007cf8(0x4b, 0);
+        mTransition.mScreenTransition.mScreenFlags[gCurrentSlot] |= 1;
+        mTransition.mScreenTransition.mScreenFlags[gCurrentSlot] &= ~2;
+        mTransition.mScreenTransition.SetupTransition(2, 0, 0);
+        mTransition.mScreenTransition.mScreenFlags[0] |= 1;
+        mTransition.mScreenTransition.mScreenFlags[0] &= ~2;
+        mTransition.mScreenTransition.StartFadeOut(0x4b, 0);
         mTransitionStarted = 1;
-        mTransition.mUnk_00.mUnk_5a8 = 2;
+        mTransition.mScreenTransition.mPlacementKind = 2;
         u32 entryIndex = func_ov008_020e20f4();
         if (entryIndex != -1) {
             do {
@@ -545,7 +545,7 @@ void EndKp::func_ov008_020e0a7c() {
     if (mTransitionStarted == 0) {
         return;
     }
-    BOOL isBitClear = (mTransition.mUnk_00.mUnk_5be[0] & 8) == 0;
+    BOOL isBitClear = (mTransition.mScreenTransition.mLevelFlags[0] & 8) == 0;
     if (isBitClear == 0) {
         return;
     }

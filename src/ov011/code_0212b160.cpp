@@ -894,7 +894,7 @@ BOOL SlotPlayerState::RemoveLifeOnce() {
         mLifeRemoved = 1;
         func_0202048c(i);
         if (data_02088f34 == 0) {
-            data_02088f48.mUnk_00.mUnk_5c0[mOwnerSlot] = 2;
+            gScreenTransitionHolder.mScreenTransition.mShapeIndex[mOwnerSlot] = 2;
         }
         if (func_ov011_0212b740_inline()) {
             if (r != 0) {

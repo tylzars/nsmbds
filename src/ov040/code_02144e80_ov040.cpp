@@ -378,7 +378,7 @@ BOOL KoopaKey::func_ov040_0214560c() {
                 mUnk_504 = mUnk_504 - 1;
                 if (mUnk_504 == 0) {
                     u32 c = data_ov000_020ca8c0;
-                    data_02088f48.mUnk_00.mUnk_5a8 = 3;
+                    gScreenTransitionHolder.mScreenTransition.mPlacementKind = 3;
                     data_ov000_020ca8c0 = c | 0x10;
                     mUnk_530 = 20;
                 }

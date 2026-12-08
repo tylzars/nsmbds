@@ -295,10 +295,10 @@ BOOL UnkStruct_02146884::func_ov040_02144170(s32 a) {
             case 20:
                 mUnk_564 = mUnk_564 - 1;
                 if (mUnk_564 == 0) {
-                    data_02088f48.mUnk_00.mUnk_5c0[0] = 0;
-                    data_02088f48.mUnk_00.mUnk_5a8 = 0;
-                    data_02085c28 = 100;
-                    data_02088f48.mUnk_00.func_02007b90();
+                    gScreenTransitionHolder.mScreenTransition.mShapeIndex[0] = 0;
+                    gScreenTransitionHolder.mScreenTransition.mPlacementKind = 0;
+                    gTransitionFrameCountOverride = 100;
+                    gScreenTransitionHolder.mScreenTransition.RequestFadeOutBothSlots();
                     mUnk_564 = 75;
                     mUnk_566 = 5;
                     mUnk_562 = 21;
@@ -310,7 +310,7 @@ BOOL UnkStruct_02146884::func_ov040_02144170(s32 a) {
             case 21:
                 mUnk_564 = mUnk_564 - 1;
                 if (mUnk_564 == 0) {
-                    data_02088f48.mUnk_00.mUnk_5c5 = 1;
+                    gScreenTransitionHolder.mScreenTransition.mSkipLevelStep = 1;
                     if (GetObjectBySlot(0)->mPower == 0) {
                         mUnk_3f4.StartAnimation(11, 0x40000000, 0x1000, 0);
                     } else {
@@ -334,7 +334,7 @@ BOOL UnkStruct_02146884::func_ov040_02144170(s32 a) {
             case 25:
                 mUnk_564 = mUnk_564 + 1;
                 if (mUnk_564 == 41) {
-                    data_02088f48.mUnk_00.mUnk_5c5 = 0;
+                    gScreenTransitionHolder.mScreenTransition.mSkipLevelStep = 0;
                     mUnk_564 = 88;
                     StartSoundId(0x19c, &mPos);
                     mUnk_562 = 26;

@@ -192,7 +192,7 @@ void RoundBanner::NopDraw() {}
 
 void RoundBanner::AdvanceStart() {
     if (mStep == 0) {
-        if (data_02088f48.mUnk_00.func_02007cb0() == 0) {
+        if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingIn() == 0) {
             return;
         }
         mTimer = mTimer - 1;
@@ -259,7 +259,7 @@ void RoundBanner::AdvanceStart() {
 }
 
 static inline BOOL IsEndBitClear(void) {
-    return (data_02088f48.mUnk_00.mUnk_5be[gCurrentSlot] & 8) == 0;
+    return (gScreenTransitionHolder.mScreenTransition.mLevelFlags[gCurrentSlot] & 8) == 0;
 }
 
 static inline BOOL func_ov010_020fc214_inline(void) {

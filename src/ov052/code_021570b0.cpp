@@ -607,8 +607,8 @@ void OpponentSearchScreen::AdvanceFourthPage() {
             if (mCounter > 0) {
                 return;
             }
-            data_02088f48.mUnk_00.func_02007c20();
-            data_02088f48.mUnk_00.func_02007b90();
+            gScreenTransitionHolder.mScreenTransition.DisableMainScreenBothSlots();
+            gScreenTransitionHolder.mScreenTransition.RequestFadeOutBothSlots();
             StopSeqAndClearRequest(30);
             RequestPageAndStartTimer(&gConnectPage, 33, 0);
             break;
@@ -721,7 +721,7 @@ void OpponentSearchScreen::EnterConnectPage() {
         mStep = 1;
     } else {
         mSubScreen.LoadSubScreen();
-        data_02088f48.mUnk_00.func_02007bb4();
+        gScreenTransitionHolder.mScreenTransition.RequestFadeInBothSlots();
         mStep = 0;
     }
     mCounter = 0;
@@ -747,8 +747,8 @@ Page gStartFailedPage(&OpponentSearchScreen::EnterStartFailedPage, &OpponentSear
 extern "C" const s32 gSearchMessageByKind[3] = {0xe, 0x3, 0x4};
 
 void OpponentSearchScreen::AdvanceConnectPage() {
-    if (data_02088f48.mUnk_00.func_02007cb0() != 0) {
-        data_02088f48.mUnk_00.func_02007c44();
+    if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingIn() != 0) {
+        gScreenTransitionHolder.mScreenTransition.EnableMainScreenBothSlots();
     }
     switch (mStep) {
         case 0: {
@@ -868,9 +868,9 @@ void OpponentSearchScreen::AdvanceStartFailedPage() {
         if ((data_02087650[data_02087634].mPressedBits & 1) == 0) {
             return;
         }
-        data_02088f48.mUnk_00.func_02007b90();
+        gScreenTransitionHolder.mScreenTransition.RequestFadeOutBothSlots();
         mStep = 1;
-    } else if (data_02088f48.mUnk_00.func_02007c68() != 0) {
+    } else if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingOut() != 0) {
         func_0200514c(0x10100);
     }
 }
@@ -964,7 +964,7 @@ void OpponentSearchScreen::ReceiveSlotValue(s32 slotIndex) {
 }
 
 void SlidingButton::AdvancePosition() {
-    if (data_02088f48.mUnk_00.func_02007cb0() == 0) {
+    if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingIn() == 0) {
         return;
     }
     switch (mState) {

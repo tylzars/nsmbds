@@ -424,7 +424,7 @@ void SettingsScreen::AdvanceSlideInUntilReady() {
     AdvanceSlideTowardZero();
     mDrawOffset.mX = mSlideOffset.mX;
     mDrawOffset.mY = mSlideOffset.mY;
-    if (data_02088f48.mUnk_00.func_02007cb0() == 0) {
+    if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingIn() == 0) {
         return;
     }
     if (data_02085a84 == 0) {
@@ -844,7 +844,7 @@ void SettingsScreen::AdvanceHoldThenConfirmOrBack() {
 }
 
 void SettingsScreen::AdvanceUntilTransitionDone() {
-    if (data_02088f48.mUnk_00.func_02007c68() == 0) {
+    if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingOut() == 0) {
         return;
     }
     if (mState == 8) {
@@ -861,8 +861,8 @@ void SettingsScreen::StartGameWithLives() {
     u8 selectedEntryValue = GetEntryArchiveIndex();
     func_0200696c(0xf, (u8) a, 9, selectedEntryValue, 0, data_020887f0, 3, data_0208ae54[0], data_0208ae54[1], 0, 0xff,
                   1, 1, 0xff, 0, 0, -1);
-    data_02088f48.mUnk_00.func_02007c44();
-    data_02088f48.mUnk_00.func_02007bfc();
+    gScreenTransitionHolder.mScreenTransition.EnableMainScreenBothSlots();
+    gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
     data_02085a58 = 0;
     StopSeqAndClearRequest(0x1e);
 }
@@ -1142,7 +1142,7 @@ u8 GetGoalWinCount(void) {
 void SettingsScreen::ConfirmSelectedEntry() {
     gUsedEntryMask = gUsedEntryMask | (1 << gSelectedEntry);
     mState = 8;
-    data_02088f48.mUnk_00.func_02007bb4();
+    gScreenTransitionHolder.mScreenTransition.RequestFadeInBothSlots();
 }
 
 void SettingsScreen::RefreshDrawOffsetFromEntry() {

@@ -1811,7 +1811,7 @@ BOOL KoopaJr::AdvanceEndAfterTimer() {
         if (mFirstTimer == 0) {
             data_ov000_020ca298 = GetObjectBySlot(gCurrentSlot)->mOwnerSlot;
             RequestEnd();
-            data_02088f48.mUnk_00.mUnk_5a8 = 4;
+            gScreenTransitionHolder.mScreenTransition.mPlacementKind = 4;
             func_ov000_020a189c(1);
         }
     }

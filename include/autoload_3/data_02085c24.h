@@ -2,5 +2,5 @@
 
 #include "types.h"
 
-extern s32 data_02085c28;
-extern vu8 data_02085c38[192];
+extern s32 gTransitionFrameCountOverride;
+extern vu8 gWindowLineInsets[192];

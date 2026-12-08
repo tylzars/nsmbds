@@ -1116,7 +1116,7 @@ s32 UnkStruct_020d2264::AdvanceOnExecute() {
     for (e = 0; e < 4; e++) {
         if ((mBuildingFlags[e] & 0x1e) != 0) {
             if ((mBuildingFlags[e] & 2) != 0) {
-                if (data_02088f48.mUnk_00.func_02007cb0() != 0) {
+                if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingIn() != 0) {
                     mBuildings[e].mUnk_90.func_0201feb8();
                     if ((mBuildingFlags[e] & 0x20) != 0) {
                         mBuildingFlags[e] = mBuildingFlags[e] & ~0x20;

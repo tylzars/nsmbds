@@ -1568,7 +1568,7 @@ void AdvanceSubScreenState(void) {
             data_ov008_020ee8b0 = 1;
             break;
         case 1:
-            if (data_02088f48.mUnk_00.func_02007cb0() != 0) {
+            if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingIn() != 0) {
                 StartSeqUnlessCurrent(0x6c, 0);
                 GXS_LoadOBJPltt(data_ov008_020ea478, 0, 0x200);
                 ResetGlyphState();

@@ -255,98 +255,98 @@ u32 UnloadOverlayWrapper(u32 a, u32 b) {
     return FS_UnloadOverlay(a, b);
 }
 
-UnkStruct_02008558::UnkStruct_02008558() {
+ScreenTransitionHolder::ScreenTransitionHolder() {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        mUnk_00.mUnk_5bc[i] = 3;
+        mScreenTransition.mScreenFlags[i] = 3;
     }
 }
 
-void UnkStruct_020076ac::SetupTransition(u8 a, s32 b, s32 c) {
+void ScreenTransition::SetupTransition(u8 mode, s32 isPositiveBrightness, s32 setsAlphaBlend) {
     s32 i;
-    s32 d;
-    u8 *p;
+    s32 currentSlot;
+    u8 *screenFlagsPtr;
 
-    d = gCurrentSlot;
-    if (b != 0) {
-        mUnk_5a4 = 16;
+    currentSlot = gCurrentSlot;
+    if (isPositiveBrightness != 0) {
+        mFullLevelBrightness = 16;
     } else {
-        mUnk_5a4 = -16;
+        mFullLevelBrightness = -16;
     }
     for (i = 0; i < 2; i++) {
-        mUnk_5be[i] = 5;
+        mLevelFlags[i] = 5;
         mLevelPerFrame[i] = 0;
     }
-    mUnk_5c2 = a;
-    mUnk_5c3 = 4;
-    data_02085c28 = 0;
-    mUnk_5c5 = 0;
-    mUnk_5a8 = 1;
-    p = &mUnk_5bc[d];
-    if ((u8) (*p & 1) != 0) {
-        switch (mUnk_5c2) {
+    mMode = mode;
+    mDisplayRestoreTimer = 4;
+    gTransitionFrameCountOverride = 0;
+    mSkipLevelStep = 0;
+    mPlacementKind = 1;
+    screenFlagsPtr = &mScreenFlags[currentSlot];
+    if ((u8) (*screenFlagsPtr & 1) != 0) {
+        switch (mMode) {
             case 1:
-                SetupHBlankWindows(1, d);
-                if (c != 0) {
+                SetupHBlankWindows(1, currentSlot);
+                if (setsAlphaBlend != 0) {
                     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 62, 15, 15);
                 }
                 break;
             case 2:
-                if (func_02013bd0(this) != 0) {
+                if (TryInitModelSlotsWrapper(this) != 0) {
                     data_02085a28 = 3;
                     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 62, 15, 15);
                     break;
                 }
-                mUnk_5c2 = 0;
+                mMode = 0;
             default:
-                G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 63, mUnk_5a4);
+                G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 63, mFullLevelBrightness);
                 reg_GX_DISPCNT &= ~0xe000;
                 break;
         }
     }
-    if ((u8) (*p & 2) != 0) {
-        G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 63, mUnk_5a4);
+    if ((u8) (*screenFlagsPtr & 2) != 0) {
+        G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 63, mFullLevelBrightness);
         reg_GXS_DB_DISPCNT &= ~0xe000;
     }
 }
 
-void UnkStruct_020076ac::UpdateTransition() {
+void ScreenTransition::UpdateTransition() {
     s32 i;
-    s32 f;
-    u8 *q;
-    s32 d;
-    s32 c;
-    Vector e;
+    s32 alpha;
+    u8 *shapeIndexPtr;
+    s32 isCurrentSlotActive;
+    s32 currentSlot;
+    Vector scaleVector;
 
-    c = gCurrentSlot;
-    d = 0;
+    currentSlot = gCurrentSlot;
+    isCurrentSlotActive = 0;
     for (i = 0; i < 2; i++) {
-        if (mUnk_5be[i] == 0) {
+        if (mLevelFlags[i] == 0) {
             continue;
         }
-        if (i == c) {
-            d = 1;
+        if (i == currentSlot) {
+            isCurrentSlotActive = 1;
         }
-        if (mUnk_5c5 != 0) {
+        if (mSkipLevelStep != 0) {
             continue;
         }
-        if (mUnk_5be[i] & 2) {
+        if (mLevelFlags[i] & 2) {
             mLevel[i] += mLevelPerFrame[i];
             if (mLevel[i] > 0) {
                 continue;
             }
             mLevel[i] = 0;
-            mUnk_5be[i] = 0;
+            mLevelFlags[i] = 0;
             data_02085a28 &= ~(1 << i);
-            if (i != c) {
+            if (i != currentSlot) {
                 continue;
             }
-            d = 0;
-            if ((u8) (mUnk_5bc[i] & 1) == 0) {
+            isCurrentSlotActive = 0;
+            if ((u8) (mScreenFlags[i] & 1) == 0) {
                 continue;
             }
-            if (mUnk_5c2 == 1) {
+            if (mMode == 1) {
                 reg_GX_DISPCNT &= ~0xe000;
                 reg_OS_IME;
                 reg_OS_IME = 0;
@@ -355,22 +355,23 @@ void UnkStruct_020076ac::UpdateTransition() {
                 reg_OS_IME;
                 reg_OS_IME = 1;
             }
-            G2x_SetBlendAlpha_(&reg_G2_BLDCNT, data_02085c24, data_02085c34, data_02085c30, data_02085c2c);
-        } else if (mUnk_5be[i] & 0x10) {
+            G2x_SetBlendAlpha_(&reg_G2_BLDCNT, gFadeInBlendPlane1, gFadeInBlendPlane2, gFadeInBlendEv1,
+                               gFadeInBlendEv2);
+        } else if (mLevelFlags[i] & 0x10) {
             mLevel[i] += mLevelPerFrame[i];
             if (mLevel[i] < 0x1000) {
                 continue;
             }
             mLevel[i] = 0x1000;
-            mUnk_5be[i] = 0x40;
+            mLevelFlags[i] = 0x40;
             data_02085a28 &= ~(1 << i);
-            if (i != c) {
+            if (i != currentSlot) {
                 continue;
             }
-            d = 0;
-            if ((u8) (mUnk_5bc[i] & 1) != 0) {
+            isCurrentSlotActive = 0;
+            if ((u8) (mScreenFlags[i] & 1) != 0) {
                 reg_GX_DISPCNT &= ~0x1f00;
-                if (mUnk_5c2 == 1) {
+                if (mMode == 1) {
                     reg_G2_WIN0H = 0;
                     reg_G2_WIN0V = 0;
                     reg_G2_WIN1H = 0;
@@ -382,56 +383,56 @@ void UnkStruct_020076ac::UpdateTransition() {
                     reg_OS_IME;
                     reg_OS_IME = 1;
                 } else {
-                    G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 63, mUnk_5a4);
+                    G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 63, mFullLevelBrightness);
                 }
             }
-            if ((u8) (mUnk_5bc[i] & 2) != 0) {
-                G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 63, mUnk_5a4);
+            if ((u8) (mScreenFlags[i] & 2) != 0) {
+                G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 63, mFullLevelBrightness);
             }
         }
     }
-    if (d != 0) {
-        if ((u8) (mUnk_5bc[c] & 1) != 0) {
-            switch (mUnk_5c2) {
+    if (isCurrentSlotActive != 0) {
+        if ((u8) (mScreenFlags[currentSlot] & 1) != 0) {
+            switch (mMode) {
                 case 1:
-                    func_020076ac(c);
+                    UpdateWindowShape(currentSlot);
                     break;
                 case 2:
-                    if (mUnk_5c3 != 0) {
-                        mUnk_5c3--;
-                        if (mUnk_5c3 == 0) {
+                    if (mDisplayRestoreTimer != 0) {
+                        mDisplayRestoreTimer--;
+                        if (mDisplayRestoreTimer == 0) {
                             reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (data_02085a88 << 8);
-                            G2x_SetBlendAlpha_(&reg_G2_BLDCNT, data_02085c24, data_02085c34, data_02085c30,
-                                               data_02085c2c);
+                            G2x_SetBlendAlpha_(&reg_G2_BLDCNT, gFadeInBlendPlane1, gFadeInBlendPlane2, gFadeInBlendEv1,
+                                               gFadeInBlendEv2);
                         }
                     }
-                    q = &mUnk_5c0[c];
-                    f = 31;
-                    if (*q >= 8) {
-                        e.x = 0x1000;
-                        e.y = 0x1000;
-                        e.z = mLevel[c];
+                    shapeIndexPtr = &mShapeIndex[currentSlot];
+                    alpha = 31;
+                    if (*shapeIndexPtr >= 8) {
+                        scaleVector.x = 0x1000;
+                        scaleVector.y = 0x1000;
+                        scaleVector.z = mLevel[currentSlot];
                     } else {
-                        s32 t = (0x1000 - mLevel[c]) * 384;
+                        s32 t = (0x1000 - mLevel[currentSlot]) * 384;
                         if (t < 0x1000) {
                             t = 0x1000;
                         }
-                        e.x = t;
-                        e.y = t;
-                        e.z = t;
-                        if (*q != 0 && mLevel[c] < 0x400) {
-                            f = mLevel[c] >> 5;
+                        scaleVector.x = t;
+                        scaleVector.y = t;
+                        scaleVector.z = t;
+                        if (*shapeIndexPtr != 0 && mLevel[currentSlot] < 0x400) {
+                            alpha = mLevel[currentSlot] >> 5;
                         }
                     }
-                    func_02013ba8(this, *q, &e.x, 0, f, mUnk_5a8);
+                    DrawShapeModelWrapper(this, *shapeIndexPtr, &scaleVector.x, 0, alpha, mPlacementKind);
                     break;
                 default:
-                    G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 63, (mUnk_5a4 * mLevel[c]) >> 12);
+                    G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 63, (mFullLevelBrightness * mLevel[currentSlot]) >> 12);
                     break;
             }
         }
-        if ((u8) (mUnk_5bc[c] & 2) != 0) {
-            G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 63, (mUnk_5a4 * mLevel[c]) >> 12);
+        if ((u8) (mScreenFlags[currentSlot] & 2) != 0) {
+            G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 63, (mFullLevelBrightness * mLevel[currentSlot]) >> 12);
         }
     }
 }

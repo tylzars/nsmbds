@@ -481,8 +481,8 @@ void SubScreenPanel::RefreshSlotPanel(s32 b) {
 void SubScreenPanel::MoveButtonAfterTimer(s32 b) {
     s16 *q;
 
-    if ((u8) (data_02088f48.mUnk_00.mUnk_5be[b] & 0x49) == 0 &&
-        (u8) (data_02088f48.mUnk_00.mUnk_5be[b ^ 1] & 0x49) == 0) {
+    if ((u8) (gScreenTransitionHolder.mScreenTransition.mLevelFlags[b] & 0x49) == 0 &&
+        (u8) (gScreenTransitionHolder.mScreenTransition.mLevelFlags[b ^ 1] & 0x49) == 0) {
         q = &mButtonOffset[1].mUnk_08H[b];
         if (*q > 0) {
             *q = *q - 1;

@@ -43,7 +43,7 @@ Process *func_ov001_020cce88(void) {
 }
 
 s32 UnkStruct_020cd0f0::TryInitOnCreate() {
-    data_02088f48.mUnk_00.SetupTransition(0, 1, 0);
+    gScreenTransitionHolder.mScreenTransition.SetupTransition(0, 1, 0);
     if (func_0200563c() == 0) {
         ::DisableEachBank();
         GX_SetBankForBG(1);
@@ -102,8 +102,8 @@ s32 UnkStruct_020cd0f0::TryInitOnCreate() {
     }
     gStartupThreadDone = StartThreadOrRunDirectly((void (*)(u32)) func_02004d90, 0, 0xf, 0, 0x1000);
     if (func_0200563c() == 0) {
-        data_02088f48.mUnk_00.mLevel[0] = 0x1000;
-        data_02088f48.mUnk_00.mLevel[1] = 0x1000;
+        gScreenTransitionHolder.mScreenTransition.mLevel[0] = 0x1000;
+        gScreenTransitionHolder.mScreenTransition.mLevel[1] = 0x1000;
     }
     return 1;
 }
@@ -135,7 +135,7 @@ s32 UnkStruct_020cd0f0::AdvanceOnExecute() {
         }
         InitTextRendering();
     }
-    if (data_02088f48.mUnk_00.func_02007cb0() != 0) {
+    if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingIn() != 0) {
         if (mSelectionOffTimer != 0) {
             mSelectionOffTimer -= timerStep;
             if (mSelectionOffTimer == 0) {
@@ -170,8 +170,8 @@ s32 UnkStruct_020cd0f0::AdvanceOnExecute() {
                             func_020131fc(4, 0);
                         }
                     }
-                    data_02088f48.mUnk_00.mUnk_5c4 = 0;
-                    data_02088f48.mUnk_00.mUnk_5a4 = -16;
+                    gScreenTransitionHolder.mScreenTransition.mUnk_5c4 = 0;
+                    gScreenTransitionHolder.mScreenTransition.mFullLevelBrightness = -16;
                 }
                 break;
             case 1:
@@ -271,8 +271,8 @@ s32 UnkStruct_020cd0f0::AdvanceOnExecute() {
                     if (func_020130b4() == 0) {
                         mState = 9;
                     } else {
-                        data_02088f48.mUnk_00.mUnk_5c4 = 0;
-                        data_02088f48.mUnk_00.mUnk_5a4 = -16;
+                        gScreenTransitionHolder.mScreenTransition.mUnk_5c4 = 0;
+                        gScreenTransitionHolder.mScreenTransition.mFullLevelBrightness = -16;
                         func_020131fc(4, 0);
                     }
                 }

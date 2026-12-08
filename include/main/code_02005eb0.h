@@ -4,7 +4,7 @@
 #include "main/code_02012638.h"
 #include "code_02064dd8.h"
 
-class UnkStruct_02008558;
+class ScreenTransitionHolder;
 
 struct OSThread;
 
@@ -39,7 +39,7 @@ typedef struct UnkStruct_020131fc {
     /* 0x02 */ u16 mUnk_02;
 } UnkStruct_020131fc;
 
-extern UnkStruct_02008558 data_02088f48;
+extern ScreenTransitionHolder gScreenTransitionHolder;
 extern s32 gLoopProcNumber;
 extern u32 OSi_MainExArenaEnabled;
 extern u8 data_027e0000[];

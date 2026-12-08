@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_02008558;
+class ScreenTransitionHolder;
 
 class Process;
 
@@ -102,7 +102,7 @@ extern u8 data_02085974;
 extern u8 data_02088f30;
 extern u8 data_02088f34;
 extern u32 data_02088f38;
-extern UnkStruct_02008558 data_02088f48;
+extern ScreenTransitionHolder gScreenTransitionHolder;
 
 extern "C" {
 u32 GetCoinCount(s32 a);

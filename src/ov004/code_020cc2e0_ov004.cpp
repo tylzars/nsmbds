@@ -66,14 +66,14 @@ s32 UnkStruct_020cc59c::TryInitOnCreate() {
     LoadMainObjPalette(0x75c, 0, 1);
     ResetHeapAndLoadSeqAndGroupZero(20);
     CreateWithStartValues(0x13b, 0, 0, 0, 0, 0);
-    data_02088f48.mUnk_00.func_02007bd8();
+    gScreenTransitionHolder.mScreenTransition.DisableSubScreenBothSlots();
     return 1;
 }
 
 s32 UnkStruct_020cc59c::Release() {
     func_02009b64();
     func_02011d40();
-    data_02088f48.mUnk_00.func_02007bfc();
+    gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
     return 1;
 }
 

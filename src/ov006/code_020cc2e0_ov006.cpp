@@ -64,7 +64,7 @@ s32 UnkStruct_020cc300::DrawObject() {
 }
 
 s32 UnkStruct_020cc300::AdvanceOnExecute() {
-    if (data_02088f48.mUnk_00.func_02007cb0() == 0) {
+    if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingIn() == 0) {
         return 1;
     }
     if ((u16) (data_02087650[data_02087634].mDownBits & 0xc) == 0xc) {

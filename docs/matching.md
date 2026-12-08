@@ -194,7 +194,7 @@
   (SegmentChain::UpdateSegmentsAndOffsets).
 - A masked value on the stack above a shared address -> written twice, not in a local
   (TileMapView::LoadBg1AndBg3ScreenData).
-- Extra stack slots or a member reached through a raw pointer -> the member arrays directly, `mUnk_5be[i]`, no pointer
+- Extra stack slots or a member reached through a raw pointer -> the member arrays directly, `mLevelFlags[i]`, no pointer
   local, and a vector's fields passed as `&e.x` (UpdateTransition).
 - `add rX, rY, #0x7800` for a store made before the stored value, or the strides of nested arrays multiplied in another
   order -> the real member arrays (`mUnk_7824[i].mUnk_000[j].mUnk_06`), not sums on a byte pointer
@@ -489,7 +489,7 @@
   before it -> `if (0 < n) { do { … i++; } while ((u32) i < n); }` with the value's whole expression and the base
   address inside the loop (bindMdlPltt_Internal_).
 - Lifted loops with a stepped pointer, a kept table address and `if (i < n) { do { ... } while (i < n); }` -> a plain
-  `for` with the table indexed each time, `t[191 - i] = a; t[i] = t[191 - i];` (func_020076ac).
+  `for` with the table indexed each time, `t[191 - i] = a; t[i] = t[191 - i];` (UpdateWindowShape).
 - Nested copy loops lifted as do-while with hand-stepped offsets -> plain nested `for` loops, the row and column offsets
   (`y * 8`, `x * 4`, the product) in locals at the level where they are computed and the block pointer stepped in the
   `for` header, `x++, v2 += 32`; the product local is `s32` (ConvertRecordToTiles).

@@ -954,7 +954,7 @@ void InitDisplay(void) {
     G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 0x3f, b);
     reg_GXS_DB_DISPCNT |= 0x10000;
     data_02085b18 = 0;
-    data_02085b14 = 0;
+    gScreenTransition = NULL;
     data_02085b10 = 0;
     InitOrthoView();
     ResetBgScroll();
@@ -992,8 +992,8 @@ void func_02006f40(void) {
 }
 
 void func_02006f14(void) {
-    if (data_02085b14 != 0) {
-        data_02085b14->UpdateTransition();
+    if (gScreenTransition != NULL) {
+        gScreenTransition->UpdateTransition();
     }
 }
 
@@ -1040,10 +1040,10 @@ void func_02006cf4(void) {
     data_02085a74 = 0;
     data_02085a78 = 0;
     func_0200e50c();
-    data_02085c24 = 1;
-    data_02085c34 = 62;
-    data_02085c30 = 16;
-    data_02085c2c = 16;
+    gFadeInBlendPlane1 = 1;
+    gFadeInBlendPlane2 = 62;
+    gFadeInBlendEv1 = 16;
+    gFadeInBlendEv2 = 16;
     func_020067dc(0);
 }
 

@@ -145,13 +145,14 @@ u32 func_0201e944(s32 a, s32 b, s32 c) {
             SetFlatItemIndexAndEntryIdFromEntry(p);
             u8 *q = &data_0208b098[c];
             *q &= ~6;
-            data_02088f48.mUnk_00.mUnk_5c0[c] = (d = func_02013b98(GetSlotCharacter(c)));
+            gScreenTransitionHolder.mScreenTransition.mShapeIndex[c] =
+                (d = GetShapeIndexForCharacter(GetSlotCharacter(c)));
             if (f & 0x10) {
                 if ((u8) (*q & 1) == 0) {
-                    data_02088f48.mUnk_00.mUnk_5c0[c] = 8;
+                    gScreenTransitionHolder.mScreenTransition.mShapeIndex[c] = 8;
                     *q |= 3;
                 } else {
-                    data_02088f48.mUnk_00.mUnk_5c0[c] = 9;
+                    gScreenTransitionHolder.mScreenTransition.mShapeIndex[c] = 9;
                     *q |= 5;
                 }
             } else if (GetEntryById(gEntryId)->mFlags & 1) {

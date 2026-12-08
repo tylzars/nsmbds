@@ -3,12 +3,12 @@
 #include "types.h"
 
 struct MtxFx43;
-class UnkStruct_020076ac;
+class ScreenTransition;
 
 class WindowSwitch;
 
 extern WindowSwitch *data_02085b10;
-extern UnkStruct_020076ac *data_02085b14;
+extern ScreenTransition *gScreenTransition;
 extern s32 data_02085b1c;
 extern void (*data_02085b18)(void);
 extern MtxFx43 data_02085b20;

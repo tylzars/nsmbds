@@ -72,7 +72,7 @@ s32 UnkStruct_020e9b98::TryInitOnCreate() {
     gViewHeight[0] = 0xc0000;
     func_ov008_020e2d20();
     func_020058b0(UploadLastQueued);
-    func_02013bdc();
+    LoadShapeModelFile();
     LoadStaffrollAndEndFiles();
     LoadScreenGraphics();
     InitStateAndLoadObjFiles();

@@ -4,57 +4,68 @@
 #include "main/code_02018fb8.h"
 
 extern u8 data_027e0000[];
-extern u32 data_02039f80[192];
+extern u32 gCircleEdgeTable[192];
 extern s32 gCurrentSlot;
-extern u32 data_02085c24;
-extern s32 data_02085c2c;
-extern u32 data_02085c30;
-extern s32 data_02085c34;
+extern u32 gFadeInBlendPlane1;
+extern s32 gFadeInBlendEv2;
+extern u32 gFadeInBlendEv1;
+extern s32 gFadeInBlendPlane2;
 
 extern "C" {}
 
-void func_02007af8(void);
+void ApplyWindowInsetsOnHBlank(void);
 
-class UnkStruct_020076ac {
+// ScreenTransition: a level per slot (0 = shown, 0x1000 = hidden) moved by StartFadeIn and StartFadeOut.
+class ScreenTransition {
 public:
-    UnkStruct_020076ac();
-    virtual ~UnkStruct_020076ac();
-    void func_020076ac(s32 idx);
+    ScreenTransition();
+    virtual ~ScreenTransition();
+    void UpdateWindowShape(s32 idx);
     void SetupHBlankWindows(u32 flags, s32 idx);
-    void func_02007b90();
-    void func_02007bb4();
-    void func_02007bd8();
-    void func_02007bfc();
-    void func_02007c20();
-    void func_02007c44();
-    u32 func_02007c68();
-    u32 func_02007cb0();
-    BOOL func_02007cf8(s32 param_1, s32 idx);
-    BOOL func_02007df0(s32 param_1);
-    BOOL func_02007e34(s32 param_1, s32 idx);
+    void RequestFadeOutBothSlots();
+    void RequestFadeInBothSlots();
+    void DisableSubScreenBothSlots();
+    void EnableSubScreenBothSlots();
+    void DisableMainScreenBothSlots();
+    void EnableMainScreenBothSlots();
+    u32 IsAnySlotNotFadingOut();
+    u32 IsAnySlotNotFadingIn();
+    BOOL StartFadeOut(s32 param_1, s32 idx);
+    BOOL StartFadeOutBothSlots(s32 param_1);
+    BOOL StartFadeIn(s32 param_1, s32 idx);
     void UpdateTransition();
     void SetupTransition(u8 a, s32 b, s32 c);
-    void func_02013c00(s32 a, s32 *b, s32 c, s32 d, s32 e);
+    void DrawShapeModel(s32 a, s32 *b, s32 c, s32 d, s32 e);
     BOOL TryInitModelRenderObjectSlots();
 
-    /* 0x004 */ UnkStruct_02019948 mUnk_04[10];
-    /* 0x5a4 */ s32 mUnk_5a4;
-    /* 0x5a8 */ s32 mUnk_5a8;
+    /* 0x004 */ UnkStruct_02019948 mShapeModels[10];
+    /* 0x5a4 */ s32 mFullLevelBrightness;
+    /* 0x5a8 */ s32 mPlacementKind;
+// ScreenTransition.mLevel: 0 when shown, 0x1000 when hidden.
     /* 0x5ac */ s32 mLevel[2];
     /* 0x5b4 */ s32 mLevelPerFrame[2];
-    /* 0x5bc */ u8 mUnk_5bc[2];
-    /* 0x5be */ u8 mUnk_5be[2];
-    /* 0x5c0 */ u8 mUnk_5c0[2];
-    /* 0x5c2 */ u8 mUnk_5c2;
-    /* 0x5c3 */ u8 mUnk_5c3;
+// ScreenTransition.mScreenFlags: per slot, bit 0 lets the transition write the main screen's registers, bit 1 the
+// sub screen's.
+    /* 0x5bc */ u8 mScreenFlags[2];
+// ScreenTransition.mLevelFlags: per slot, bits 0 to 2 are fade in busy, stepping and requested, bits 3 to 5 the
+// same for a fade out; bit 6 is stored when a fade out ends.
+    /* 0x5be */ u8 mLevelFlags[2];
+// ScreenTransition.mShapeIndex: per slot; mode 1 switches on it to pick the window outline, mode 2 uses it as the
+// index into mShapeModels.
+    /* 0x5c0 */ u8 mShapeIndex[2];
+// ScreenTransition.mMode: 0 brightness blend, 1 window insets, 2 drawn model; SetupTransition stores it and its
+// callers pass 0 or 2.
+    /* 0x5c2 */ u8 mMode;
+    /* 0x5c3 */ u8 mDisplayRestoreTimer;
     /* 0x5c4 */ u8 mUnk_5c4;
-    /* 0x5c5 */ u8 mUnk_5c5;
+    /* 0x5c5 */ u8 mSkipLevelStep;
 };
 
-class UnkStruct_02008558 {
+// ScreenTransitionHolder: the global holder of the one ScreenTransition.
+class ScreenTransitionHolder {
 public:
-    UnkStruct_02008558();
-    ~UnkStruct_02008558();
+    ScreenTransitionHolder();
+    ~ScreenTransitionHolder();
 
-    /* 0x000 */ UnkStruct_020076ac mUnk_00;
+    /* 0x000 */ ScreenTransition mScreenTransition;
 };

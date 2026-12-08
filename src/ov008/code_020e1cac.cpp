@@ -27,7 +27,7 @@
 #include "code_0207d1b8.h"
 #include "code_01ff9010.h"
 
-inline UnkStruct_02008558::~UnkStruct_02008558() {}
+inline ScreenTransitionHolder::~ScreenTransitionHolder() {}
 
 u8 data_ov008_020f15b0 __attribute__((aligned(4)));
 void *data_ov008_020f15c0;

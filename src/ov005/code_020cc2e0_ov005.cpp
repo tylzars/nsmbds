@@ -116,7 +116,7 @@ s32 UnkStruct_020cccc8::TryInitOnCreate() {
         func_ov005_020cc2e0();
     }
     StartSoundId(0xee, 0);
-    data_02088f48.mUnk_00.func_02007bd8();
+    gScreenTransitionHolder.mScreenTransition.DisableSubScreenBothSlots();
     data_02088f30 = 0;
     return 1;
 }
@@ -124,7 +124,7 @@ s32 UnkStruct_020cccc8::TryInitOnCreate() {
 s32 UnkStruct_020cccc8::Release() {
     FreeBlockIfNotNull(mUnk_dc);
     func_02009b64();
-    data_02088f48.mUnk_00.func_02007bfc();
+    gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
     data_02088f30 = 1;
     return 1;
 }
@@ -149,7 +149,7 @@ s32 UnkStruct_020cccc8::DrawObject() {
 }
 
 s32 UnkStruct_020cccc8::AdvanceOnExecute() {
-    if (data_02088f48.mUnk_00.func_02007cb0() == 0) {
+    if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingIn() == 0) {
         return 1;
     }
     switch (mState) {

@@ -295,10 +295,10 @@ s32 CourseScene::Release() {
     NopReleaseG3d();
     ReleaseKindModelsInPool();
     u16 a = data_0203bd30;
-    data_02085c24 = 1;
-    data_02085c34 = 62;
-    data_02085c30 = 16;
-    data_02085c2c = 16;
+    gFadeInBlendPlane1 = 1;
+    gFadeInBlendPlane2 = 62;
+    gFadeInBlendEv1 = 16;
+    gFadeInBlendEv2 = 16;
     if (a == 9) {
         func_02012da4();
     }
@@ -338,7 +338,7 @@ s32 CourseScene::DrawObject() {
     GetCurrentSlotObject();
     DrawProjectilePool();
     DrawModelProjectilePool();
-    if (!((u8) (data_02088f48.mUnk_00.mUnk_5be[gCurrentSlot] & 0x49))) {
+    if (!((u8) (gScreenTransitionHolder.mScreenTransition.mLevelFlags[gCurrentSlot] & 0x49))) {
         DrawCounters();
     }
     return TRUE;
@@ -398,9 +398,9 @@ s32 CourseScene::AdvanceOnExecute() {
 }
 
 void CourseScene::AdvanceStartState() {
-    if (data_02088f48.mUnk_00.func_02007cb0() != 0) {
-        data_02088f48.mUnk_00.mUnk_5c0[0] = func_02013b98(GetSlotCharacter(0));
-        data_02088f48.mUnk_00.mUnk_5c0[1] = func_02013b98(GetSlotCharacter(1));
+    if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingIn() != 0) {
+        gScreenTransitionHolder.mScreenTransition.mShapeIndex[0] = GetShapeIndexForCharacter(GetSlotCharacter(0));
+        gScreenTransitionHolder.mScreenTransition.mShapeIndex[1] = GetShapeIndexForCharacter(GetSlotCharacter(1));
         mState = 1;
     }
     AdvanceActiveState();
@@ -430,7 +430,7 @@ void CourseScene::AdvanceActiveState() {
     mEmitterManagers.AdvanceEmitterManagers();
     UpdateZoom();
     UpdateShakes();
-    if (data_02088f48.mUnk_00.func_02007cb0() == 0) {
+    if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingIn() == 0) {
         goto end;
     }
     if (data_ov000_020ca8c0 & 3) {
@@ -917,14 +917,14 @@ void func_ov000_020a189c(u32 a) {
         }
         if (data_02088bdc.mUnk_20 == 7 && (u16) (data_02085a6c & 0x10) && (a & 1)) {
             data_02088bdc.mUnk_60.mUnk_00[7] = data_02088bdc.mUnk_60.mUnk_00[7] | 0x80;
-            data_02085c28 = 0x78;
+            gTransitionFrameCountOverride = 0x78;
             func_ov000_020a183c(12, 0);
         } else {
             func_ov000_020a183c(9, r5);
         }
     }
     StopSeqAndClearRequest(30);
-    data_02088f48.mUnk_00.func_02007c44();
+    gScreenTransitionHolder.mScreenTransition.EnableMainScreenBothSlots();
 }
 
 void func_ov000_020a183c(s32 a, u32 b) {
@@ -934,7 +934,7 @@ void func_ov000_020a183c(s32 a, u32 b) {
         data_02085a20 = 0;
         return;
     }
-    data_02088f48.mUnk_00.func_02007bfc();
+    gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
     data_02085a20 = 2;
 }
 
@@ -963,7 +963,7 @@ void RunCallbacksAndSavePaletteState(void) {
         }
     }
     func_ov010_020e3e84();
-    func_02013bdc();
+    LoadShapeModelFile();
     GetHeapAllocatableSizeWordAligned(gMainHeap);
     func_02056ce8(data_ov000_020ca988);
     NNS_GfdGetFrmPlttVramState(data_ov000_020ca8d8);

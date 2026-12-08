@@ -109,10 +109,10 @@ s32 WorldSelectScene::TryInitOnCreate() {
         MI_CpuCopy8(&b, e, 1);
         e++;
     }
-    data_02085c24 = 0x10;
-    data_02085c34 = 0x37;
-    data_02085c30 = 0x10;
-    data_02085c2c = 0x10;
+    gFadeInBlendPlane1 = 0x10;
+    gFadeInBlendPlane2 = 0x37;
+    gFadeInBlendEv1 = 0x10;
+    gFadeInBlendEv2 = 0x10;
     s32 k;
     u8 *q = SUB_BG0_CHAR_U8();
     k = 0;
