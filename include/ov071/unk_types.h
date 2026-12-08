@@ -18,7 +18,7 @@ public:
     virtual ~Finger();
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     BOOL func_ov071_02177644(s32 a);
     void AdvanceCurrentFuncOrDefault(s32 a);
@@ -44,7 +44,7 @@ public:
     virtual ~UnkStruct_02178264();
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     BOOL func_ov071_02177cb0(s32 a);
@@ -80,7 +80,7 @@ public:
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual void ReactToStomp();
     virtual BOOL TryClaimContactFromPlayer(Collider *a, Collider *b);
@@ -120,7 +120,7 @@ public:
     virtual ~BalloonTeresa() {}
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     BOOL TryRequestEndOutOfEndBounds();

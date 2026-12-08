@@ -339,7 +339,7 @@ BOOL LoadITestKuiNsbmd(void) {
     return TRUE;
 }
 
-s32 ITestKui::TryCreateModelsOrLocateTex() {
+s32 ITestKui::TryCreateModelsOrLocateTexture() {
     if (!mITestKuiNsbmd.InitModelRenderObject(FindSlotFileData(0x554), 0, 0)) {
         return 0;
     }
@@ -347,7 +347,7 @@ s32 ITestKui::TryCreateModelsOrLocateTex() {
 }
 
 s32 ITestKui::TryInitOnCreate() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     switch (mKindNumber) {

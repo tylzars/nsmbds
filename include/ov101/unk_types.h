@@ -52,7 +52,7 @@ public:
     virtual ~UnkStruct_02185cd8();
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     BOOL func_ov101_02185600(s32 a);
     void AdvanceCurrentFuncOrDefault(s32 a);
@@ -78,7 +78,7 @@ public:
     virtual ~UnkStruct_02186a00();
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     void func_ov101_02185e5c();
     void func_ov101_02185ed8();
@@ -115,7 +115,7 @@ public:
     virtual ~ITekkyu();
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     void func_ov101_02186b84();
     BOOL func_ov101_02186c5c(s32 a);

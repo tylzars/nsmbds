@@ -278,7 +278,7 @@ void WCannon::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
     mWCannonNsbmdAndNsbca.SetRenderObjectCallback(a, 0, 6, 2);
 }
 
-s32 WCannon::TryCreateModelsOrLocateTex() {
+s32 WCannon::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x5f9);
     void *v2 = FindSlotFileData(0x5f8);
     if (mWCannonNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
@@ -298,7 +298,7 @@ void WCannon::func_ov089_0217eea0() {
 }
 
 s32 WCannon::TryInitOnCreate() {
-    if (func_v13(0xa0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0xa0, data_0208b720) == 0) {
         return FALSE;
     }
     SetRenderObjectCallback(WriteNodeTransform);

@@ -269,10 +269,10 @@ s32 UnkStruct_0201ff20::TryPassExecuteGate() {
     return 1;
 }
 
-void UnkStruct_020a0edc::func_v19(s32 a) {
+void UnkStruct_020a0edc::AddPosX(s32 a) {
     mPos.x += a;
 }
 
-void UnkStruct_020a0edc::func_v18(s32 a) {
+void UnkStruct_020a0edc::SetPosX(s32 a) {
     mPos.x = a;
 }

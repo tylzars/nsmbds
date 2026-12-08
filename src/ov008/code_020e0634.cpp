@@ -45,7 +45,7 @@ static inline Unk020e1120VoidFn h_19();
 static inline EndKpBoolFn h_20();
 static inline Unk020e1120BoolFn h_21();
 
-s32 StaffrollAndEnd::TryCreateModelsOrLocateTex() {
+s32 StaffrollAndEnd::TryCreateModelsOrLocateTexture() {
     if (mStaffroll.TryInitModelsAndAnimations() == 0) {
         return 0;
     }
@@ -56,7 +56,7 @@ s32 StaffrollAndEnd::TryCreateModelsOrLocateTex() {
 }
 
 s32 StaffrollAndEnd::TryInitOnCreate() {
-    if (func_v13(0x200, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x200, data_0208b720) == 0) {
         return 0;
     }
     data_ov008_020f146c = 0;

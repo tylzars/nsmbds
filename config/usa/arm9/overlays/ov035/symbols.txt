@@ -19,7 +19,7 @@ _ZN9BombMenbo18AdvanceNormalStateEv kind:function(arm,size=0x6c) addr:0x02142c08
 _ZN9BombMenbo10DrawObjectEv kind:function(arm,size=0x140) addr:0x02142c74
 _ZN9BombMenbo18NotifyEndRequestedEv kind:function(arm,size=0x1c) addr:0x02142db4
 _ZN9BombMenbo7ReleaseEv kind:function(arm,size=0x8) addr:0x02142dd0
-_ZN9BombMenbo26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x58) addr:0x02142dd8
+_ZN9BombMenbo30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x58) addr:0x02142dd8
 _ZN9BombMenbo15TryInitOnCreateEv kind:function(arm,size=0x18c) addr:0x02142e30
 _ZN9BombMenbo18AdvanceCurrentFuncEv kind:function(arm,size=0x3c) addr:0x02142fbc
 _ZN9BombMenbo14SetCurrentFuncEMS_FivE kind:function(arm,size=0x9c) addr:0x02142ff8
@@ -43,7 +43,7 @@ _ZN7Bakudan13ReactToHazardEv kind:function(arm,size=0x28) addr:0x02143818
 _ZN7Bakudan12ReactToStompEv kind:function(arm,size=0x20) addr:0x02143840
 _ZN7Bakudan24ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function(arm,size=0x78) addr:0x02143860
 _ZN7Bakudan19ResolveEnemyContactEP8ColliderP14ReactiveObject kind:function(arm,size=0x4) addr:0x021438d8
-_ZN7Bakudan26TryCreateModelsOrLocateTexEv kind:function(arm,size=0xa0) addr:0x021438dc
+_ZN7Bakudan30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0xa0) addr:0x021438dc
 _Z16LoadBakudanFilesv kind:function(arm,size=0x40) addr:0x0214397c
 _Z19func_ov035_021439bcv kind:function(arm,size=0x44) addr:0x021439bc
 data_ov035_02143a00 kind:data(any) addr:0x02143a00

@@ -60,7 +60,7 @@ public:
     virtual void StartStopInPlaceAction();
     virtual void StartApproachTargetPosAndColor(Vector *a);
     virtual void SetDrivenPosXAndAnglePerCall(s32 a, s16 b);
-    virtual BOOL func_v56();
+    virtual BOOL IsUpKeyDownInGroundMove();
     virtual BOOL func_v57();
     virtual BOOL func_v58();
     virtual BOOL TryClaimForApproach();

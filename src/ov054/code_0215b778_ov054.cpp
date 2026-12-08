@@ -95,7 +95,7 @@ BOOL LoadFlyingRandomBlockFiles(void) {
     return 1;
 }
 
-s32 FlyingRandomBlock::TryCreateModelsOrLocateTex() {
+s32 FlyingRandomBlock::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x5b4);
     void *v2 = FindSlotFileData(0x5b3);
     if (mPataBlockNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
@@ -308,7 +308,7 @@ s32 FlyingRandomBlock::TryInitOnCreate() {
     if (gTileMapView->IsTileChanged(mTilePos.mX, mTilePos.mY) != 0) {
         return 0;
     }
-    if (func_v13(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return 0;
     }
     *mPataBlockNsbtp.mUnk_00.mUnk_14 = 0x1000;

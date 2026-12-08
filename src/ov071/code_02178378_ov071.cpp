@@ -49,7 +49,7 @@ BOOL LoadKabochanFilesAndTexPlttBase(void) {
     return TRUE;
 }
 
-s32 Kabochan::TryCreateModelsOrLocateTex() {
+s32 Kabochan::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x565);
     void *v2 = FindSlotFileData(0x564);
     if (mKabochanNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
@@ -228,7 +228,7 @@ BOOL Kabochan::func_ov071_02178824(s32 a) {
 }
 
 s32 Kabochan::TryInitOnCreate() {
-    if (func_v13(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return 0;
     }
     *mKabochanNsbtp.mUnk_14 = 0;

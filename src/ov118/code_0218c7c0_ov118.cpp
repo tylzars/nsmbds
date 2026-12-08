@@ -63,7 +63,7 @@ void func_ov118_0218cdb4(Collider *a, Collider *b) {
         if (func_ov118_0218cdb4_inline(v2)) {
             return;
         }
-        if (v2->func_v56() == 0) {
+        if (v2->IsUpKeyDownInGroundMove() == 0) {
             return;
         }
         v2->TryEnterInertAction(1);
@@ -73,7 +73,7 @@ void func_ov118_0218cdb4(Collider *a, Collider *b) {
     SlotPlayer *v3 = GetObjectBySlot(0);
     SlotPlayer *v4 = GetObjectBySlot(1);
     if (!func_ov118_0218cdb4_inline(v3)) {
-        if (v3->func_v56() != 0) {
+        if (v3->IsUpKeyDownInGroundMove() != 0) {
             v3->TryEnterInertAction(1);
             v1->func_ov118_0218cae4();
         }
@@ -81,7 +81,7 @@ void func_ov118_0218cdb4(Collider *a, Collider *b) {
     if (func_ov118_0218cdb4_inline(v4)) {
         return;
     }
-    if (v4->func_v56() == 0) {
+    if (v4->IsUpKeyDownInGroundMove() == 0) {
         return;
     }
     v4->TryEnterInertAction(1);
@@ -157,7 +157,7 @@ void UnkStruct_0218fc44::func_ov118_0218cae4() {
 }
 
 s32 UnkStruct_0218fc44::TryInitOnCreate() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     mCollider.SetupCollider(this, &data_ov118_0218fa70, 0);

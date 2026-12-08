@@ -23,7 +23,7 @@ _Z19func_ov117_0218dc30P8ColliderS0_ kind:function(arm,size=0x9c) addr:0x0218dc3
 _Z19func_ov117_0218dcccP18UnkStruct_0218e0c4P14ReactiveObject kind:function(arm,size=0x68) addr:0x0218dccc
 _Z19func_ov117_0218dd34P18UnkStruct_0218e0c4P14ReactiveObject kind:function(arm,size=0x18) addr:0x0218dd34
 _Z19func_ov117_0218dd4cP18UnkStruct_0218e0c4P14ReactiveObject kind:function(arm,size=0x38) addr:0x0218dd4c
-_ZN18UnkStruct_0218e0c426TryCreateModelsOrLocateTexEv kind:function(arm,size=0x6c) addr:0x0218dd84
+_ZN18UnkStruct_0218e0c430TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x6c) addr:0x0218dd84
 _Z19func_ov117_0218ddf0v kind:function(arm,size=0x34) addr:0x0218ddf0
 _Z19func_ov117_0218de24v kind:function(arm,size=0x6c) addr:0x0218de24
 data_ov117_0218de90 kind:data(any) addr:0x0218de90

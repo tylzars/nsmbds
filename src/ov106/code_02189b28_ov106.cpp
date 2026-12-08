@@ -40,7 +40,7 @@ BOOL LoadSPulleyFilesAndResetNextZIndex(void) {
     return ResetNextZIndex();
 }
 
-s32 SPulley::TryCreateModelsOrLocateTex() {
+s32 SPulley::TryCreateModelsOrLocateTexture() {
     if (mSPulleyNsbmd.InitModelRenderObject(FindSlotFileData(0x5ca), 0, 0) == 0) {
         return FALSE;
     }
@@ -390,7 +390,7 @@ BOOL SPulley::func_ov106_02189e60(s32 a) {
 
 s32 SPulley::TryInitOnCreate() {
     func_ov106_0218a7d0();
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     if (UnkStruct_021256bc::TryInitOnCreate() == 0) {

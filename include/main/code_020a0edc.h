@@ -24,8 +24,8 @@ public:
     virtual void ProcessExecuteResult(s32 a);
     virtual s32 TryPassDrawGate();
     virtual void ProcessDrawResult(s32 a);
-    virtual void func_v18(s32 a);
-    virtual void func_v19(s32 a);
+    virtual void SetPosX(s32 a);
+    virtual void AddPosX(s32 a);
     void SetOwnerSlot(s32 a);
     void AdvanceVelocityY();
     void ApproachTargetVelocityX();

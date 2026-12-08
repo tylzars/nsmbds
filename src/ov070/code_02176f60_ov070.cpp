@@ -36,7 +36,7 @@ BOOL LoadKeronpaBodyFiles(void) {
     return TRUE;
 }
 
-s32 KeronpaBody::TryCreateModelsOrLocateTex() {
+s32 KeronpaBody::TryCreateModelsOrLocateTexture() {
     if (mKeronpaBodyNsbmd.InitModelRenderObject(FindSlotFileData(0x56d), 0, 0) == 0) {
         return FALSE;
     }
@@ -56,7 +56,7 @@ void KeronpaBody::func_ov070_02177314() {
 }
 
 s32 KeronpaBody::TryInitOnCreate() {
-    if (func_v13(0x60, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x60, data_0208b720) == 0) {
         return FALSE;
     }
     mEndBoundsSize.mX = 0x10;

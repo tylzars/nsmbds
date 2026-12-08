@@ -60,7 +60,7 @@ BOOL Bosspuku::LoadBosspukuFiles() {
     return 1;
 }
 
-s32 Bosspuku::TryCreateModelsOrLocateTex() {
+s32 Bosspuku::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *a = FindSlotFileData(0x4df);
     void *b = FindSlotFileData(0x4de);
     if (mBosspukuNsbmdAndNsbca.TryInitModelAndAnm(a, b, 0, 0, 0) == 0) {
@@ -892,7 +892,7 @@ BOOL Bosspuku::AdvanceNormalState() {
 }
 
 s32 Bosspuku::TryInitOnCreate() {
-    if (func_v13(0xa0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0xa0, data_0208b720) == 0) {
         return 0;
     }
     mScale.x = 0x14cc;

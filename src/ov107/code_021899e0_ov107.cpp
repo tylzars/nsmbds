@@ -32,7 +32,7 @@ void PendulumChain::DrawThroughPoints(Vector *a, s32 b) {
 }
 
 s32 PendulumChain::TryInitOnCreate() {
-    if (!func_v13(0x40, data_0208b720)) {
+    if (!TryCreateFittedHeap(0x40, data_0208b720)) {
         return FALSE;
     }
     Unk0218a3b0A spawnParams = *(Unk0218a3b0A *) &mUnk_08;
@@ -94,7 +94,7 @@ s32 PendulumChain::TryInitOnCreate() {
     return TRUE;
 }
 
-s32 PendulumChain::TryCreateModelsOrLocateTex() {
+s32 PendulumChain::TryCreateModelsOrLocateTexture() {
     return mRopeDrawer.TryLocateTextureById(0x5c2);
 }
 

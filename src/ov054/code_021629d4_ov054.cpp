@@ -393,7 +393,7 @@ BOOL LoadWYouganNsbmdAndObjVramFiles(void) {
     return 1;
 }
 
-s32 WYougan::TryCreateModelsOrLocateTex() {
+s32 WYougan::TryCreateModelsOrLocateTexture() {
     return mWYouganNsbmd.InitModelRenderObject(FindSlotFileData(0x60a), 0, 0) != 0;
 }
 
@@ -401,7 +401,7 @@ s32 WYougan::TryInitOnCreate() {
     PlaneVector v1;
     PlaneVector v2;
     s32 v3 = gCurrentSlot;
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return 0;
     }
     func_0205a2d8(mWYouganNsbmd.mUnk_58, 1, 0x80);

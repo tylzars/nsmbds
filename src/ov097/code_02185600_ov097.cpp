@@ -38,7 +38,7 @@ Process *func_ov097_021861e4(void) {
 s32 UnkStruct_02188844::TryInitOnCreate() {
     u32 i;
     Unk02185fc8A v1 = *(Unk02185fc8A *) &mUnk_08;
-    if (!func_v13(0x40, data_0208b720)) {
+    if (!TryCreateFittedHeap(0x40, data_0208b720)) {
         return FALSE;
     }
     for (i = 0; i < 2; i++) {
@@ -78,7 +78,7 @@ s32 UnkStruct_02188844::TryInitOnCreate() {
     return TRUE;
 }
 
-s32 UnkStruct_02188844::TryCreateModelsOrLocateTex() {
+s32 UnkStruct_02188844::TryCreateModelsOrLocateTexture() {
     return mUnk_a04.LocateTexture(FindSlotFileData(0x551)) != 0;
 }
 

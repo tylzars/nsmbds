@@ -98,7 +98,7 @@ public:
     virtual ~RectLift() {}
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
 
     /* 4a4 */ UnkStruct_02019948 mRectLiftNsbmd;
     /* 534 */ UnkStruct_020030e8 mUnk_534[4];
@@ -109,7 +109,7 @@ public:
     virtual ~TriLift() {}
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
 
     /* 4a4 */ UnkStruct_02019948 mTriLiftNsbmd;
     /* 534 */ UnkStruct_020030e8 mUnk_534[3];
@@ -120,7 +120,7 @@ public:
     virtual ~SquareLift() {}
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
 
     /* 4a4 */ UnkStruct_02019948 mSquareLiftNsbmd;
     /* 534 */ UnkStruct_020030e8 mUnk_534[4];
@@ -136,7 +136,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     BOOL func_ov100_02187814(s32 a);
     BOOL func_ov100_021878ac(s32 a);
@@ -166,7 +166,7 @@ public:
     virtual s32 TryPassExecuteGate();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     BOOL AdvanceFlip();
     void EndPlayerRotations();
     void UpdatePlayerPositions();

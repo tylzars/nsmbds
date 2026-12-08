@@ -30,7 +30,7 @@ BOOL LoadFSnakeFiles() {
     return TRUE;
 }
 
-s32 FSnake::TryCreateModelsOrLocateTex() {
+s32 FSnake::TryCreateModelsOrLocateTexture() {
     if (mFSnakeNsbmd.InitModelRenderObject(FindSlotFileData(0x4fe), 0, 0) == 0) {
         return FALSE;
     }
@@ -255,7 +255,7 @@ const ColliderParams gFSnakeColliderParams = {0, 0x4000, 0x4000, 0x4000, 5, 0, 0
 ProcessKindRecord gFirstFSnakeRecord = {{CreateFSnake, 0x2e, 0x3c}, LoadFSnakeFiles};
 
 s32 FSnake::TryInitOnCreate() {
-    if (func_v13(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return FALSE;
     }
     mScale.x = 0x1000;

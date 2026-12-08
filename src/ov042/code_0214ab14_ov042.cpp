@@ -27,7 +27,7 @@ BOOL ObjRotCannon::LoadObjRotCannonFiles() {
 
 inline Vector::Vector() {}
 
-s32 ObjRotCannon::TryCreateModelsOrLocateTex() {
+s32 ObjRotCannon::TryCreateModelsOrLocateTexture() {
     if (mModels[0].InitModelRenderObject(FindSlotFileData(0x5ab), 0, 0) == 0) {
         return 0;
     }
@@ -208,7 +208,7 @@ s32 ObjRotCannon::TryInitOnCreate() {
     } else {
         mRotationDirectionMask = (mUnk_08 & 0xff00000) >> 20;
     }
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return 0;
     }
     mScale.x = 0x1000;

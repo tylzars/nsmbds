@@ -569,7 +569,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 TryPassExecuteGate();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     void AdvanceScroll();
     void AdvanceWaveOffset();
@@ -783,7 +783,7 @@ public:
     virtual ~UnkStruct_021257d0() {}
 #endif
     virtual s32 TryInitOnCreate();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
 
     /* 3f4 */ ThreePartQuad mThreePartQuad;
     /* 428 */ s16 mScaleValue;
@@ -817,7 +817,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     u32 IsAnyRiderOn();
     s32 AdvanceLineAndRiders(s32 a);

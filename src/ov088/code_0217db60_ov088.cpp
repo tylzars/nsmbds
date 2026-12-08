@@ -36,7 +36,7 @@ Process *CreateMirroredLinePair(void) {
 }
 
 s32 MirroredLinePair::TryInitOnCreate() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     Unk02181f44A creationValue = *(Unk02181f44A *) &mUnk_08;
@@ -77,7 +77,7 @@ s32 MirroredLinePair::TryInitOnCreate() {
     return TRUE;
 }
 
-s32 MirroredLinePair::TryCreateModelsOrLocateTex() {
+s32 MirroredLinePair::TryCreateModelsOrLocateTexture() {
     for (s32 i = 0; i < 2; i++) {
         if (mThreePartQuads[i].TryLocateTextureById(0x4ee) == FALSE) {
             return FALSE;

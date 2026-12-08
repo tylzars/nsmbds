@@ -42,7 +42,7 @@ TtlBirdEntry::TtlBirdEntry() {
 TtlBirdEntry::~TtlBirdEntry() {}
 
 s32 TtlBird::TryInitOnCreate() {
-    if (!func_v13(0x60, data_0208b720)) {
+    if (!TryCreateFittedHeap(0x60, data_0208b720)) {
         return FALSE;
     }
     data_ov009_020dc1a0 = this;
@@ -50,7 +50,7 @@ s32 TtlBird::TryInitOnCreate() {
     return TRUE;
 }
 
-s32 TtlBird::TryCreateModelsOrLocateTex() {
+s32 TtlBird::TryCreateModelsOrLocateTexture() {
     void *v1 = FindSlotFileData(0x5ef);
     void *v2 = FindSlotFileData(0x5ee);
     return mTtlBirdNsbmdAndNsbca.TryInitModelAndAnm((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0;

@@ -23,12 +23,12 @@ BOOL LoadFileAndResetNextZIndex(void) {
 
 inline RotatingPlatform::~RotatingPlatform() {}
 
-s32 UnkStruct_021257d0::TryCreateModelsOrLocateTex() {
+s32 UnkStruct_021257d0::TryCreateModelsOrLocateTexture() {
     return mThreePartQuad.TryLocateTextureById(0xc70b0596);
 }
 
 s32 UnkStruct_021257d0::TryInitOnCreate() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return 0;
     }
     mScale.x = 0x1000;

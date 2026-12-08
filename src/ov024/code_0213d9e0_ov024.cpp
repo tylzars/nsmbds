@@ -222,7 +222,7 @@ BOOL Dossun::func_ov024_0213dd74() {
     return TRUE;
 }
 
-s32 Dossun::TryCreateModelsOrLocateTex() {
+s32 Dossun::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x4f2);
     if (mModel.InitModelRenderObject(v1, 0, 0) == 0) {
         return FALSE;
@@ -235,7 +235,7 @@ s32 Dossun::TryCreateModelsOrLocateTex() {
 }
 
 s32 Dossun::TryInitOnCreate() {
-    if (func_v13(0x60, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x60, data_0208b720) == 0) {
         return FALSE;
     }
     mPos.y = mPos.y - 0x4000;

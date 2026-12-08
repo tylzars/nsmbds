@@ -49,7 +49,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     void func_ov118_0218d140(s32 a);
     void func_ov118_0218d158(s32 a);
@@ -106,7 +106,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     void ComputeJointPos();
     void SetNodeCallback(NNSG3dSbcCallBackFunc a);

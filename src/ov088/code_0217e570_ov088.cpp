@@ -36,7 +36,7 @@ Process *func_ov088_0217e9e4(void) {
 }
 
 s32 Swing::TryInitOnCreate() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     Unk02181f44A v1 = *(Unk02181f44A *) &mUnk_08;
@@ -57,7 +57,7 @@ s32 Swing::TryInitOnCreate() {
     return TRUE;
 }
 
-s32 Swing::TryCreateModelsOrLocateTex() {
+s32 Swing::TryCreateModelsOrLocateTexture() {
     return mSwingNsbmd.InitModelRenderObject(FindSlotFileData(0x5d9), 0, 0) != 0;
 }
 

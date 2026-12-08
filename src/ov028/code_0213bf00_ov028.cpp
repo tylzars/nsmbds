@@ -1898,7 +1898,7 @@ void KoopaJr::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
     mModel.SetRenderObjectCallback(a, 0, 6, 2);
 }
 
-s32 KoopaJr::TryCreateModelsOrLocateTex() {
+s32 KoopaJr::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x573);
     void *v2 = FindSlotFileData(0x57c);
     if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
@@ -1909,7 +1909,7 @@ s32 KoopaJr::TryCreateModelsOrLocateTex() {
 }
 
 s32 KoopaJr::TryInitOnCreate() {
-    if (func_v13(0xc0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0xc0, data_0208b720) == 0) {
         return FALSE;
     }
     SetRenderObjectCallback(WriteKoopaJrNodeRotationY);

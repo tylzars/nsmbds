@@ -26,7 +26,7 @@ BOOL LoadSeesawNsbmd(void) {
 
 ProcessKindRecord data_ov089_0217fba0 = {{func_ov089_0217e84c, 0xab, 0xd2}, LoadSeesawNsbmd};
 
-s32 Seesaw::TryCreateModelsOrLocateTex() {
+s32 Seesaw::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x5d4);
     return mSeesawNsbmd.InitModelRenderObject(v1, 0, 0) != 0;
 }
@@ -143,7 +143,7 @@ void Seesaw::func_ov089_0217e3c0() {
 }
 
 s32 Seesaw::TryInitOnCreate() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     mPendingReactions = 1;

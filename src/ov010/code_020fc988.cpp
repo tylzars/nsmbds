@@ -13026,12 +13026,12 @@ SlotPlayer::~SlotPlayer() {
     RecordPowerForSlot();
 }
 
-void SlotPlayer::func_v18(s32 a) {
+void SlotPlayer::SetPosX(s32 a) {
     mPos.x = a;
     ClampPosXToBounds();
 }
 
-void SlotPlayer::func_v19(s32 a) {
+void SlotPlayer::AddPosX(s32 a) {
     mPos.x += a;
     ClampPosXToBounds();
 }
@@ -15958,7 +15958,7 @@ void SlotPlayer::SetDrivenPosXAndAnglePerCall(s32 b, s16 c) {
     mUnk_b84 = c;
 }
 
-BOOL SlotPlayer::func_v56() {
+BOOL SlotPlayer::IsUpKeyDownInGroundMove() {
     if (!func_ov010_02102534_inline1(this) && !func_ov010_02102534_inline2(this) &&
         func_ov010_02102534_inline3(this, func_ov010_02115aac_inline67())) {
         if (IsUpKeyDown() != 0) {
@@ -16734,7 +16734,7 @@ void SlotPlayer::AdvanceAfterMoveFunc() {
     (this->*mAfterMoveFunc)();
 }
 
-BOOL SlotPlayer::TryCreateModelsOrLocateTex() {
+BOOL SlotPlayer::TryCreateModelsOrLocateTexture() {
     if (!mUnk_2c4.TryInitModels(mTableSetIndex, data_ov010_02122690[mTableSetIndex])) {
         return 0;
     }
@@ -16970,7 +16970,7 @@ s32 SlotPlayer::TryInitOnCreate() {
     if (FindSlotFileData(0x603) != 0 || FindSlotFileData(0x605) != 0) {
         v4 += 0x120;
     }
-    if (func_v13(v4, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(v4, data_0208b720) == 0) {
         return 0;
     }
     v1->mUnk_2c4.SetRenderUserData(v1);

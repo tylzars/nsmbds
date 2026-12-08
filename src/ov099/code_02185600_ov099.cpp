@@ -29,7 +29,7 @@ Process *func_ov099_02185db4() {
 }
 
 s32 UnkStruct_02186384::TryInitOnCreate() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return 0;
     }
     if (mUnk_480.TryReadImageParam(&mUnk_488, 0) == 0) {
@@ -51,7 +51,7 @@ s32 UnkStruct_02186384::TryInitOnCreate() {
     return 1;
 }
 
-s32 UnkStruct_02186384::TryCreateModelsOrLocateTex() {
+s32 UnkStruct_02186384::TryCreateModelsOrLocateTexture() {
     return mUnk_480.LocateTexture(FindSlotFileData(0x5bd)) != 0;
 }
 

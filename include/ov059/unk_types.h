@@ -43,7 +43,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     BOOL func_ov059_02173238(s32 a);
     BOOL func_ov059_021732fc(s32 a);
@@ -76,7 +76,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
     void func_ov059_021739a4(void *a);
@@ -109,7 +109,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     BOOL func_ov059_0217441c(s32 a);
     BOOL func_ov059_02174514(s32 a);

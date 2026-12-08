@@ -86,7 +86,7 @@ BOOL LoadPlainRideHeightMushroomFiles(void) {
     return ResetNextZIndex();
 }
 
-s32 PlainRideHeightMushroom::TryCreateModelsOrLocateTex() {
+s32 PlainRideHeightMushroom::TryCreateModelsOrLocateTexture() {
     return mDrawer.func_ov049_021471a0();
 }
 
@@ -343,7 +343,7 @@ s32 PlainRideHeightMushroom::TryInitOnCreate() {
     s32 halfWidth;
     s32 startHeight;
     s32 riddenHeight;
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     if (UnkStruct_021256bc::TryInitOnCreate() == 0) {

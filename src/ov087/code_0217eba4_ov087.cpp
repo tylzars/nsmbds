@@ -97,7 +97,7 @@ WaterlandUzu::WaterlandUzu() {
 
 WaterlandUzu::~WaterlandUzu() {}
 
-s32 WaterlandUzu::TryCreateModelsOrLocateTex() {
+s32 WaterlandUzu::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x611);
     void *v2 = FindSlotFileData(0x610);
     if (mWaterlandUzuNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
@@ -108,7 +108,7 @@ s32 WaterlandUzu::TryCreateModelsOrLocateTex() {
 }
 
 s32 WaterlandUzu::TryInitOnCreate() {
-    if (func_v13(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return FALSE;
     }
     mScale.x = 0x1200;

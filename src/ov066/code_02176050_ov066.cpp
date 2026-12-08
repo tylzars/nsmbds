@@ -97,7 +97,7 @@ BOOL LoadJugemAndTogezoFiles(void) {
     return TRUE;
 }
 
-s32 Jugem::TryCreateModelsOrLocateTex() {
+s32 Jugem::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *cloudModelFile = FindSlotFileData(0x561);
     void *cloudAnimationFile = FindSlotFileData(0x560);
     if (mJugemCloudAndBodyNsbmdAndNsbca[0].TryInitModelAndAnm(cloudModelFile, cloudAnimationFile, 0, 0, 0) == 0) {
@@ -654,7 +654,7 @@ BOOL Jugem::AdvanceCarryRider(s32 a) {
 
 s32 Jugem::TryInitOnCreate() {
     s32 offsetToPlayer[2];
-    if (func_v13(0xc0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0xc0, data_0208b720) == 0) {
         return FALSE;
     }
     mFollowMode = (mUnk_08 & 0x3000) >> 12;

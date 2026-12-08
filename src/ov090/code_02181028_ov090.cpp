@@ -120,7 +120,7 @@ BOOL LoadRideHeightMushroomFiles(void) {
     return ResetNextZIndex();
 }
 
-s32 RideHeightMushroom::TryCreateModelsOrLocateTex() {
+s32 RideHeightMushroom::TryCreateModelsOrLocateTexture() {
     return mDrawer.TryLocateTextures(mTextureIndex);
 }
 
@@ -403,7 +403,7 @@ s32 RideHeightMushroom::TryInitOnCreate() {
     } else {
         mTextureIndex = 0;
     }
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     if (UnkStruct_021256bc::TryInitOnCreate() == 0) {

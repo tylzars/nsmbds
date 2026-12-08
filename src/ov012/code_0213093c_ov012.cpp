@@ -53,7 +53,7 @@ BOOL Yajirusi::func_ov012_02130d84() {
     return 1;
 }
 
-s32 Yajirusi::TryCreateModelsOrLocateTex() {
+s32 Yajirusi::TryCreateModelsOrLocateTexture() {
     if ((mUnk_08 & 1) == 0) {
         if (mModel.InitModelRenderObject(FindSlotFileData(0x615), 0, 0) == 0) {
             return 0;
@@ -67,7 +67,7 @@ s32 Yajirusi::TryCreateModelsOrLocateTex() {
 }
 
 s32 Yajirusi::TryInitOnCreate() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return 0;
     }
     u32 f = mUnk_08;

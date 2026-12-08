@@ -193,7 +193,7 @@ s32 CourseScene::TryInitOnCreate() {
             InitCourseSetup();
         }
         mState = 0;
-        if (!func_v13(0x60, data_0208b720)) {
+        if (!TryCreateFittedHeap(0x60, data_0208b720)) {
             return 0;
         }
         if (func_ov000_020a3b08_inline2()) {
@@ -267,7 +267,7 @@ void func_ov000_020a3114(void) {
     }
 }
 
-s32 CourseScene::TryCreateModelsOrLocateTex() {
+s32 CourseScene::TryCreateModelsOrLocateTexture() {
     return func_ov010_020e65b4() != 0;
 }
 

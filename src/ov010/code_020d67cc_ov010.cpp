@@ -190,7 +190,7 @@ BOOL LoadEvfTcloud1BNsbtx(void) {
 
 ScrollingQuadGrid::ScrollingQuadGrid() {}
 
-s32 ScrollingQuadGrid::TryCreateModelsOrLocateTex() {
+s32 ScrollingQuadGrid::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *textureFile;
     switch (mKindNumber) {
         case 0x11f:
@@ -273,7 +273,7 @@ s32 ScrollingQuadGrid::TryInitOnCreate() {
     if (IsAnySlotObjectInSameRect() == 0) {
         return 0;
     }
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return 0;
     }
     s32 v10 = 1;

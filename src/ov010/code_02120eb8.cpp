@@ -44,12 +44,12 @@ UnkStruct_021291d0::UnkStruct_021291d0() {
 
 UnkStruct_021291d0::~UnkStruct_021291d0() {}
 
-s32 UnkStruct_021291d0::TryCreateModelsOrLocateTex() {
+s32 UnkStruct_021291d0::TryCreateModelsOrLocateTexture() {
     return TryFillPartQuadBarTextureParams(mPartQuadBar.mTextureParams);
 }
 
 s32 UnkStruct_021291d0::TryInitOnCreate() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return 0;
     }
     mPartQuadBarLength = 0;

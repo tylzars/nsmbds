@@ -181,7 +181,7 @@ BOOL Basabasa::func_ov027_0213c4fc() {
     return TRUE;
 }
 
-s32 Basabasa::TryCreateModelsOrLocateTex() {
+s32 Basabasa::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x4ba);
     void *v2 = FindSlotFileData(0x4b9);
     if (mUnk_3f4[0].TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
@@ -200,7 +200,7 @@ s32 Basabasa::TryInitOnCreate() {
         return FALSE;
     }
     mUnk_54e = 0;
-    if (func_v13(0xa0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0xa0, data_0208b720) == 0) {
         return FALSE;
     }
     if ((mUnk_08 & 1) != 0) {

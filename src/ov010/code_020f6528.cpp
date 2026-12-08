@@ -101,7 +101,7 @@ static inline BOOL func_ov010_020f8200_inline(ReactiveObject *a) {
     return a->mGroup == 1;
 }
 
-s32 SegmentChain::TryCreateModelsOrLocateTex() {
+s32 SegmentChain::TryCreateModelsOrLocateTexture() {
     return TryFillIDokanTextureParams(mTextureParams);
 }
 
@@ -222,7 +222,7 @@ void SegmentChain::UpdateSegmentsAndOffsets() {
 }
 
 s32 SegmentChain::TryInitOnCreate() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return 0;
     }
     mPendingReactions = 1;

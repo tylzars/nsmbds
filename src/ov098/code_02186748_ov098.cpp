@@ -378,7 +378,7 @@ void UnkStruct_02189604::UpdateStripScaleThenEnd() {
     RequestEnd();
 }
 
-s32 UnkStruct_02189604::TryCreateModelsOrLocateTex() {
+s32 UnkStruct_02189604::TryCreateModelsOrLocateTexture() {
     if (mModel.InitModelRenderObject(FindSlotFileData(0x529), 0, 0) == 0) {
         return FALSE;
     }
@@ -393,7 +393,7 @@ s32 UnkStruct_02189604::TryInitOnCreate() {
     if (gTileMapView->IsTileChanged(mTilePos.mX, mTilePos.mY) != 0) {
         return FALSE;
     }
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     func_0205a2d8(mModel.mUnk_58, 1, 0x80);

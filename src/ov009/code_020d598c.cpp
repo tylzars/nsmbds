@@ -25,7 +25,7 @@ Process *func_ov009_020d5d58(void) {
 }
 
 s32 ShellGreenB::TryInitOnCreate() {
-    return func_v13(0x40, data_0208b720);
+    return TryCreateFittedHeap(0x40, data_0208b720);
 }
 
 void func_ov009_020d5cd8(ShellGreenB *a) {
@@ -42,7 +42,7 @@ void func_ov009_020d5cd8(ShellGreenB *a) {
     a->SetState(0);
 }
 
-s32 ShellGreenB::TryCreateModelsOrLocateTex() {
+s32 ShellGreenB::TryCreateModelsOrLocateTexture() {
     return mShellGreenBNsbmd.InitModelRenderObject(FindSlotFileData(0x5d5), 0, 0) != 0;
 }
 

@@ -39,7 +39,7 @@ s32 ExchangeHeapGroupId(Heap *heap, s32 groupId) {
     s32 c;
 
     LockHeap(heap);
-    c = heap->func_v17(groupId);
+    c = heap->SetGroupId(groupId);
     UnlockHeap(heap);
     return c;
 }
@@ -64,7 +64,7 @@ s32 AdjustHeap(Heap *heap) {
     s32 result;
 
     LockHeap(heap);
-    result = heap->func_v19();
+    result = heap->ShrinkToUsed();
     if (result == 0 && (heap->mBits & 0x4000)) {
         HaltWithRegisters();
     }

@@ -22,7 +22,7 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     virtual void ReactToBlueShellSlide();
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     BOOL func_ov024_0213ecc0();

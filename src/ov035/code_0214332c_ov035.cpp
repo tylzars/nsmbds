@@ -29,7 +29,7 @@ BOOL LoadBakudanFiles(void) {
     return TRUE;
 }
 
-s32 Bakudan::TryCreateModelsOrLocateTex() {
+s32 Bakudan::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x4b0);
     void *v2 = FindSlotFileData(0x4af);
     if (mBakudanNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
@@ -176,7 +176,7 @@ void Bakudan::func_ov035_02143428() {
 }
 
 s32 Bakudan::TryInitOnCreate() {
-    if (func_v13(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return FALSE;
     }
     mFlags = 0x21;

@@ -34,7 +34,7 @@ BOOL LoadWNegiNsbmdAndWBouNsbtx(void) {
     return TRUE;
 }
 
-s32 UnkStruct_02188aac::TryCreateModelsOrLocateTex() {
+s32 UnkStruct_02188aac::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x5fd);
     if (mWNegiNsbmd.InitModelRenderObject(v1, 0, 0) == 0) {
         return FALSE;
@@ -226,7 +226,7 @@ s32 UnkStruct_02188aac::TryInitOnCreate() {
     s32 v5;
     u32 v6;
     u32 v1;
-    if (!func_v13(0x40, data_0208b720)) {
+    if (!TryCreateFittedHeap(0x40, data_0208b720)) {
         return FALSE;
     }
     mPendingReactions = 1;

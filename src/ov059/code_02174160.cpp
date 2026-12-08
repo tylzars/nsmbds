@@ -18,7 +18,7 @@ BOOL LoadObjCorkNsbmd(void) {
     return TRUE;
 }
 
-s32 ObjCork::TryCreateModelsOrLocateTex() {
+s32 ObjCork::TryCreateModelsOrLocateTexture() {
     return mObjCorkNsbmd.InitModelRenderObject(FindSlotFileData(0x5a4), 0, 0) != 0;
 }
 
@@ -73,7 +73,7 @@ BOOL ObjCork::func_ov059_0217441c(s32 a) {
 }
 
 s32 ObjCork::TryInitOnCreate() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     mPendingReactions = 1;

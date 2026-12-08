@@ -45,7 +45,7 @@ Finger::Finger() {
 
 Finger::~Finger() {}
 
-s32 Finger::TryCreateModelsOrLocateTex() {
+s32 Finger::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x501);
     void *v2 = FindSlotFileData(0x500);
     if (mFingerNsbmdAndNsbca.TryInitModelAndAnmEntries(v1, v2, 0, 1, 0) != 0) {
@@ -61,7 +61,7 @@ s32 Finger::TryInitOnCreate() {
             return 0;
         }
     }
-    if (func_v13(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return 0;
     }
     func_0205a2d8(mFingerNsbmdAndNsbca.mUnk_58, 1, 0x80);

@@ -78,7 +78,7 @@ s32 UnkStruct_020cd2b8::TryInitOnCreate() {
     return 1;
 }
 
-s32 UnkStruct_020cd2b8::TryCreateModelsOrLocateTex() {
+s32 UnkStruct_020cd2b8::TryCreateModelsOrLocateTexture() {
     return 1;
 }
 

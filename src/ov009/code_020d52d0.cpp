@@ -53,7 +53,7 @@ const u16 data_ov009_020d98d4[6] = {0x7, 0x14, 0x1e, 0x27, 0xffff, 0x0};
 const u16 data_ov009_020d98e0[8] = {0xa, 0x28, 0x50, 0x71, 0x9a, 0xb9, 0xffff, 0x0};
 
 s32 UnkStruct_020d52d0::TryInitOnCreate() {
-    return func_v13(0x80, data_0208b720);
+    return TryCreateFittedHeap(0x80, data_0208b720);
 }
 
 void func_ov009_020d58ac(UnkStruct_020d52d0 *a) {
@@ -72,7 +72,7 @@ void func_ov009_020d58ac(UnkStruct_020d52d0 *a) {
     a->SetState(0);
 }
 
-s32 UnkStruct_020d52d0::TryCreateModelsOrLocateTex() {
+s32 UnkStruct_020d52d0::TryCreateModelsOrLocateTexture() {
     void *v1 = FindSlotFileData(0x57e);
     void *v2 = FindSlotFileData(0x581);
     return mKoopajrDemoNsbmdAndKoopajrTtlNsbca.TryInitModelAndAnm((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0;

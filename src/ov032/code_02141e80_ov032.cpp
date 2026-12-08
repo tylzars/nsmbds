@@ -57,7 +57,7 @@ BOOL LoadVPakkunFiles(void) {
     return TRUE;
 }
 
-s32 VPakkun::TryCreateModelsOrLocateTex() {
+s32 VPakkun::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0xc71205f1);
     void *v2 = FindSlotFileData(0xc71105f0);
     return mVPakkunNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
@@ -395,7 +395,7 @@ BOOL VPakkun::func_ov032_0214288c(s32 a) {
 }
 
 s32 VPakkun::TryInitOnCreate() {
-    if (func_v13(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return FALSE;
     }
     if (mKindNumber == 0x17) {

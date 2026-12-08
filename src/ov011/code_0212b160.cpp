@@ -444,7 +444,7 @@ void SlotPlayerState::StartApproachTargetPosAndColor(Vector *a) {}
 
 void SlotPlayerState::SetDrivenPosXAndAnglePerCall(s32 a, s16 b) {}
 
-BOOL SlotPlayerState::func_v56() {
+BOOL SlotPlayerState::IsUpKeyDownInGroundMove() {
     return 0;
 }
 

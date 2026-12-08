@@ -222,7 +222,7 @@ BOOL LoadTogezoPaipoAndShellFiles(void) {
     return 1;
 }
 
-s32 Togezo::TryCreateModelsOrLocateTex() {
+s32 Togezo::TryCreateModelsOrLocateTexture() {
     if (mPaipoNsbmd.InitModelRenderObject(FindSlotFileData(0xc70c05b0), 0, 0) == 0) {
         return 0;
     }
@@ -956,7 +956,7 @@ s32 Togezo::TryInitOnCreate() {
     } else {
         mModelKind = mUnk_08 & 3;
     }
-    if (func_v13(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return 0;
     }
     mFirstCarrierObjectId = 0;
@@ -1069,12 +1069,12 @@ BOOL Togezo::AdvanceNormalState() {
     AdvanceUpsideDownPitchAndFunc();
     if (IsPushedIntoSurface() != 0) {
         AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, 0);
-        func_v55();
+        BurstAndRequestEnd();
         return 1;
     }
     if (mModelKind == 1) {
         if (TryCreateEmittersAtEndPos(&mPos) != 0) {
-            func_v55();
+            BurstAndRequestEnd();
             return 1;
         }
         probePos.x = mPos.x;

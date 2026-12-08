@@ -317,11 +317,11 @@ void LockHeap(Heap *self) {
     if (OS_GetProcMode() != 31 && !(self->mBits & 0x2000)) {
         HaltWithRegisters();
     }
-    self->func_v2();
+    self->Lock();
 }
 
 void UnlockHeap(Heap *self) {
-    self->func_v3();
+    self->Unlock();
 }
 
 void func_020451d8(void) {}
@@ -348,7 +348,7 @@ void DeleteHeap(Heap *self) {
     Heap *p;
 
     LockHeap(self);
-    self->func_v5();
+    self->DestroyLibraryHeap();
     self->mStart = NULL;
     self->mExtent = NULL;
     UnlockHeap(self);
@@ -380,7 +380,7 @@ void *AllocFromHeapEx(Heap *self, u32 a, s32 b) {
     if (a == -1) {
         a = GetHeapAllocatableSize(self, b);
     }
-    r = self->func_v6(a, b);
+    r = self->AllocBlock(a, b);
     if (gAllocHook != NULL && (self->mBits & 0x400)) {
         gAllocHook(self, r, a, b);
     }
@@ -437,7 +437,7 @@ u32 GetHeapAllocatableSizeWordAligned(Heap *self) {
     u32 r;
 
     LockHeap(self);
-    r = self->func_v13();
+    r = self->GetAllocatableSizeWordAligned();
     UnlockHeap(self);
     return r;
 }
@@ -462,7 +462,7 @@ u32 GetHeapAllocatableSize(Heap *self, s32 alignment) {
     u32 size;
 
     LockHeap(self);
-    size = self->func_v15(alignment);
+    size = self->GetAllocatableSize(alignment);
     UnlockHeap(self);
     return size;
 }
@@ -487,7 +487,7 @@ u32 ResizeHeapBlock(Heap *self, s32 block, s32 size) {
     u32 r;
 
     LockHeap(self);
-    r = self->func_v11(block, size);
+    r = self->ResizeBlock(block, size);
     UnlockHeap(self);
     return r;
 }
@@ -508,7 +508,7 @@ void FreeToHeap(Heap *self, void *a) {
     if (gFreeHook != NULL && (self->mBits & 0x800)) {
         gFreeHook(self, a);
     }
-    self->func_v7(a);
+    self->FreeBlock(a);
     UnlockHeap(self);
 }
 
@@ -540,7 +540,7 @@ u32 GetHeapBlockSize(Heap *self, s32 block) {
     u32 size;
 
     LockHeap(self);
-    size = self->func_v12(block);
+    size = self->GetBlockSize(block);
     UnlockHeap(self);
     return size;
 }

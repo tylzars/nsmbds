@@ -46,7 +46,7 @@ s32 BombMenbo::TryInitOnCreate() {
             return FALSE;
         }
     }
-    if (func_v13(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return FALSE;
     }
     mEndBoundsSize.mX = 0x300;
@@ -77,7 +77,7 @@ s32 BombMenbo::TryInitOnCreate() {
     return TRUE;
 }
 
-s32 BombMenbo::TryCreateModelsOrLocateTex() {
+s32 BombMenbo::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x4cf);
     void *v2 = FindSlotFileData(0x4ce);
     if (mBombMenboNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0) {

@@ -99,7 +99,7 @@ BOOL Bilikyu::AdvanceElecHidden(s32 a) {
     return TRUE;
 }
 
-s32 Bilikyu::TryCreateModelsOrLocateTex() {
+s32 Bilikyu::TryCreateModelsOrLocateTexture() {
     if (mBilikyuNsbmdAndNsbca.TryInitModelAndAnm(FindSlotFileData(0x4c1), FindSlotFileData(0x4c0), 0, 0, 0) == 0) {
         return FALSE;
     }
@@ -114,7 +114,7 @@ s32 Bilikyu::TryCreateModelsOrLocateTex() {
 }
 
 s32 Bilikyu::TryInitOnCreate() {
-    if (func_v13(0xa0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0xa0, data_0208b720) == 0) {
         return FALSE;
     }
     if ((mUnk_08 & 0x10) != 0) {

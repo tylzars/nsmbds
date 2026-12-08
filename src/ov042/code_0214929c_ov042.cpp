@@ -417,7 +417,7 @@ BOOL Killer::AdvanceFlyAndCreateEmitter() {
     return 1;
 }
 
-s32 Killer::TryCreateModelsOrLocateTex() {
+s32 Killer::TryCreateModelsOrLocateTexture() {
     if (mIsSmall != 0) {
         if (!mModel.InitModelRenderObject(FindSlotFileData(0xc70a056f), 0, 0)) {
             return 0;
@@ -439,7 +439,7 @@ s32 Killer::TryInitOnCreate() {
     } else {
         mIsSmall = 0;
     }
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return 0;
     }
     u32 parameter = mUnk_08;

@@ -160,12 +160,12 @@ BOOL LoadIYukidamaNsbmd(void) {
     return TRUE;
 }
 
-s32 IYukidama::TryCreateModelsOrLocateTex() {
+s32 IYukidama::TryCreateModelsOrLocateTexture() {
     return mIYukidamaNsbmd.InitModelRenderObject(FindSlotFileData(0x55c), 0, 0) != 0;
 }
 
 s32 IYukidama::TryInitOnCreate() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     func_0205a2d8(mIYukidamaNsbmd.mUnk_58, 1, 0x80);

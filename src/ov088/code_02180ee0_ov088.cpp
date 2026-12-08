@@ -56,7 +56,7 @@ BOOL LoadWNegiFiles(void) {
     return TRUE;
 }
 
-s32 WNegi::TryCreateModelsOrLocateTex() {
+s32 WNegi::TryCreateModelsOrLocateTexture() {
     if (mWNegiNsbmd.InitModelRenderObject(FindSlotFileData(0x5fd), 0, 0) == 0) {
         return FALSE;
     }
@@ -252,7 +252,7 @@ s32 WNegi::TryInitOnCreate() {
     s32 v8;
     s32 v7;
     u32 v1;
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     mPendingReactions = 1;

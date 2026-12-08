@@ -27,7 +27,7 @@ Process *func_ov087_0217dfe8(void) {
 }
 
 s32 WMaruta::TryInitOnCreate() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     mScale.x = 0x1000;
@@ -40,7 +40,7 @@ s32 WMaruta::TryInitOnCreate() {
     return TRUE;
 }
 
-s32 WMaruta::TryCreateModelsOrLocateTex() {
+s32 WMaruta::TryCreateModelsOrLocateTexture() {
     return mWMarutaNsbmd.InitModelRenderObject(FindSlotFileData(0x5fc), 0, 0) != 0;
 }
 

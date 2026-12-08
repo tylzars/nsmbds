@@ -174,7 +174,7 @@ Process *func_ov009_020d76a8(void) {
 const s16 data_ov009_020d98f0[2] = {0x4000, 0};
 
 s32 TitleCharacter::TryInitOnCreate() {
-    return func_v13(0x700, data_0208b720);
+    return TryCreateFittedHeap(0x700, data_0208b720);
 }
 
 void func_ov009_020d75ac(TitleCharacter *a) {
@@ -208,7 +208,7 @@ void func_ov009_020d75ac(TitleCharacter *a) {
     }
 }
 
-s32 TitleCharacter::TryCreateModelsOrLocateTex() {
+s32 TitleCharacter::TryCreateModelsOrLocateTexture() {
     return mModel.TryInitModel((u8) (mUnk_08 & 1), 0);
 }
 

@@ -41,12 +41,12 @@ ITekkyu::ITekkyu() {
 
 ITekkyu::~ITekkyu() {}
 
-s32 ITekkyu::TryCreateModelsOrLocateTex() {
+s32 ITekkyu::TryCreateModelsOrLocateTexture() {
     return mITekkyuNsbmdAndNsbca.TryInitModelAndAnm(FindSlotFileData(0x553), FindSlotFileData(0x552), 0, 0, 0) != 0;
 }
 
 s32 ITekkyu::TryInitOnCreate() {
-    if (func_v13(0x60, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x60, data_0208b720) == 0) {
         return FALSE;
     }
     mEndBoundsSize.mX = 0xb0;

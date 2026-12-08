@@ -23,7 +23,7 @@ Process *func_ov098_0218882c(void) {
 }
 
 s32 UnkStruct_0218972c::TryInitOnCreate() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     mPos.z = 0x100000;
@@ -78,7 +78,7 @@ static inline s32 func_v20_inline(s32 a, s32 b) {
     return ((s64) a * b + 0x800) >> 12;
 }
 
-s32 UnkStruct_0218972c::TryCreateModelsOrLocateTex() {
+s32 UnkStruct_0218972c::TryCreateModelsOrLocateTexture() {
     if (mRopeEndNsbmd.InitModelRenderObject(FindSlotFileData(0x5c3), 0, 0) == 0) {
         return FALSE;
     }

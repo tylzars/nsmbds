@@ -621,7 +621,7 @@ BOOL Moray::AdvanceDefeatedFlightState() {
     return TRUE;
 }
 
-s32 Moray::TryCreateModelsOrLocateTex() {
+s32 Moray::TryCreateModelsOrLocateTexture() {
     if (mKindNumber == 0x4c) {
         NNSG3dResFileHeader *v1 = FindSlotFileData(0x595);
         void *v2 = FindSlotFileData(0x594);
@@ -656,7 +656,7 @@ s32 Moray::TryInitOnCreate() {
             }
         }
     }
-    if (func_v13(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return FALSE;
     }
     if (mFacing != 0) {

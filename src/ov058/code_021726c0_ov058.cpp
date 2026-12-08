@@ -167,14 +167,14 @@ BOOL LoadTogepukuFiles(void) {
     return TRUE;
 }
 
-s32 Togepuku::TryCreateModelsOrLocateTex() {
+s32 Togepuku::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x5e9);
     void *v2 = FindSlotFileData(0x5e8);
     return mTogepukuNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
 }
 
 s32 Togepuku::TryInitOnCreate() {
-    if (func_v13(0x60, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x60, data_0208b720) == 0) {
         return FALSE;
     }
     mScale.x = 0x2000;

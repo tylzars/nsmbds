@@ -185,7 +185,7 @@ BOOL LoadBombheiFiles() {
     return 1;
 }
 
-s32 Bombhei::TryCreateModelsOrLocateTex() {
+s32 Bombhei::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFile = FindSlotFileData(0xc70904d1);
     void *animationFile = FindSlotFileData(0xc70804d0);
     if (mBombheiNsbmdAndNsbca.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) != 0) {
@@ -592,7 +592,7 @@ void Bombhei::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, 
 }
 
 s32 Bombhei::TryInitOnCreate() {
-    if (func_v13(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return 0;
     }
     mScale.x = 0x1000;

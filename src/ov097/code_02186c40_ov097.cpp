@@ -44,7 +44,7 @@ BOOL UnkStruct_021863d8::func_ov097_021875a8() {
     return TRUE;
 }
 
-s32 UnkStruct_02188984::TryCreateModelsOrLocateTex() {
+s32 UnkStruct_02188984::TryCreateModelsOrLocateTexture() {
     return mUnk_400.TryLocateAllTexture();
 }
 
@@ -120,7 +120,7 @@ void UnkStruct_02188984::func_ov097_021872d0() {
 }
 
 s32 UnkStruct_02188984::TryInitOnCreate() {
-    if (!func_v13(0x40, data_0208b720)) {
+    if (!TryCreateFittedHeap(0x40, data_0208b720)) {
         return FALSE;
     }
     mPendingReactions = 1;

@@ -196,7 +196,7 @@ BOOL StarCoin::AdvanceRiseHoldAndFall() {
     return TRUE;
 }
 
-s32 StarCoin::TryCreateModelsOrLocateTex() {
+s32 StarCoin::TryCreateModelsOrLocateTexture() {
     if (mIsAlreadyCollected == 0) {
         if (mModel.InitModelRenderObject(FindSlotFileData(0x4e9), 0, 0) == 0) {
             return FALSE;
@@ -225,7 +225,7 @@ s32 StarCoin::TryInitOnCreate() {
     } else if ((u8) (data_02085a2c & (1 << mCoinIndex)) != 0) {
         return FALSE;
     }
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     if (gRegionTransitionRecordNumber[0] != 0) {

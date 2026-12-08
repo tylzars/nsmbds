@@ -484,7 +484,7 @@ BOOL Crasher::AdvanceDefeatedFlightState() {
     return TRUE;
 }
 
-s32 Crasher::TryCreateModelsOrLocateTex() {
+s32 Crasher::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x4eb);
     void *v2 = FindSlotFileData(0x4ea);
     if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
@@ -494,7 +494,7 @@ s32 Crasher::TryCreateModelsOrLocateTex() {
 }
 
 s32 Crasher::TryInitOnCreate() {
-    if (func_v13(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return FALSE;
     }
     mScale.x = 0xc00;

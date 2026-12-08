@@ -1456,7 +1456,7 @@ BOOL SandWorm::AdvanceDefeatFinish() {
     return 1;
 }
 
-s32 SandWorm::TryCreateModelsOrLocateTex() {
+s32 SandWorm::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *a = FindSlotFileData(0x5d1);
     void *b = FindSlotFileData(0x5d0);
     if (!mModel.TryInitModelAndAnm(a, b, 0, 0, 0)) {
@@ -1500,7 +1500,7 @@ void SandWorm::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
 }
 
 s32 SandWorm::TryInitOnCreate() {
-    if (func_v13(0xc0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0xc0, data_0208b720) == 0) {
         return 0;
     }
     SetRenderObjectCallback(WriteNodeRotationYOrX);

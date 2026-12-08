@@ -16,7 +16,7 @@ public:
     virtual ~UnkStruct_02146884() {}
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     void AdvanceCurrentFunc(s32 a);
     BOOL func_ov040_02144060(s32 a);

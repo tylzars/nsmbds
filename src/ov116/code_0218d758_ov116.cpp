@@ -70,7 +70,7 @@ static inline Unk0218f17cFn func_ov116_0218f0e0_inline() {
     return &UnkStruct_0218f17c::func_ov116_0218dd6c;
 }
 
-s32 UnkStruct_0218f17c::TryCreateModelsOrLocateTex() {
+s32 UnkStruct_0218f17c::TryCreateModelsOrLocateTexture() {
     if (mUnk_3f4[0].InitModelRenderObject(FindSlotFileData(0x54b), 0, 0) == 0) {
         return FALSE;
     }
@@ -532,7 +532,7 @@ s32 UnkStruct_0218f17c::DrawObject() {
 }
 
 s32 UnkStruct_0218f17c::TryInitOnCreate() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     mPendingReactions = 1;

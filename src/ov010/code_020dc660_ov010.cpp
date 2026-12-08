@@ -15,12 +15,12 @@ BOOL LoadNinePartQuadFilesWrapper(void) {
     return 1;
 }
 
-s32 UnkStruct_02125b80::TryCreateModelsOrLocateTex() {
+s32 UnkStruct_02125b80::TryCreateModelsOrLocateTexture() {
     return mNinePartTextureParts->TryLocateAllNinePartQuadTexture();
 }
 
 s32 UnkStruct_02125b80::TryInitOnCreate() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return 0;
     }
     mPendingReactions = 1;

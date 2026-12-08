@@ -55,7 +55,7 @@ public:
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
 
     /* 120 */ EndKp mEndKp;
     /* 7c4 */ EndKpjr mEndKpjr;

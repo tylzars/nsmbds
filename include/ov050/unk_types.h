@@ -27,7 +27,7 @@ public:
     virtual ~UnkStruct_021483c4() {}
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual void ReactToProjectile();
     virtual void ReactToPowerThreeContact();

@@ -18,7 +18,7 @@ class Koopafire : public ReactiveObject {
 public:
     Koopafire() {}
     virtual ~Koopafire();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     virtual void RequestEndOnEvent(ReactiveObject *a);
     BOOL AdvanceCurrentFunc(s32 b);
     s32 ResolvePlayerContact();

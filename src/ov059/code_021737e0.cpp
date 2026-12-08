@@ -22,7 +22,7 @@ BOOL LoadObjBellowsNsbmd(void) {
     return TRUE;
 }
 
-s32 ObjBellows::TryCreateModelsOrLocateTex() {
+s32 ObjBellows::TryCreateModelsOrLocateTexture() {
     return mObjBellowsNsbmd.InitModelRenderObject(FindSlotFileData(0x5a0), 0, 0) != 0;
 }
 
@@ -172,7 +172,7 @@ BOOL ObjBellows::func_ov059_02173bd4(s32 a) {
 }
 
 s32 ObjBellows::TryInitOnCreate() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     mPendingReactions = 1;

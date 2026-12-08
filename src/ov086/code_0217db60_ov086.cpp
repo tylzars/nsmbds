@@ -28,7 +28,7 @@ BOOL LoadKuruma3FilesAndKurumaLiftNsbtx(void) {
     return ResetNextZIndex();
 }
 
-s32 WheelLift::TryCreateModelsOrLocateTex() {
+s32 WheelLift::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(gModelFileIds[mIsLarge & 1]);
     if (mModel.InitModelRenderObject(v1, 0, 0) == 0) {
         return FALSE;
@@ -137,7 +137,7 @@ s32 WheelLift::TryInitOnCreate() {
     u32 v1 = mUnk_08;
     v2 = v1 & 1;
     mIsLarge = (s32) v2 & 1;
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     if (UnkStruct_021256bc::TryInitOnCreate() == 0) {

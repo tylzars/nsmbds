@@ -45,7 +45,7 @@ BOOL LoadShiftingLiftFiles(void) {
     return TRUE;
 }
 
-s32 ShiftingLift::TryCreateModelsOrLocateTex() {
+s32 ShiftingLift::TryCreateModelsOrLocateTexture() {
     return mDrawer.mTextureHolder.TryLocateBLiftTexture();
 }
 
@@ -287,7 +287,7 @@ s32 ShiftingLift::TryInitOnCreate() {
     if ((creationValue & 0x100000) != 0 && data_02085a1c == 0) {
         return FALSE;
     }
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     mPendingReactions = 1;

@@ -25,13 +25,13 @@ BOOL LoadTriLiftNsbmd(void) {
     return TRUE;
 }
 
-s32 TriLift::TryCreateModelsOrLocateTex() {
+s32 TriLift::TryCreateModelsOrLocateTexture() {
     return mTriLiftNsbmd.InitModelRenderObject(FindSlotFileData(0x5ed), 0, 0) != 0;
 }
 
 s32 TriLift::TryInitOnCreate() {
     func_ov100_0218581c();
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     if (Lift::TryInitOnCreate() == 0) {

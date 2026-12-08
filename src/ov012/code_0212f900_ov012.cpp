@@ -238,7 +238,7 @@ BOOL GoalFlag::AdvanceAtBottom() {
     return 1;
 }
 
-s32 GoalFlag::TryCreateModelsOrLocateTex() {
+s32 GoalFlag::TryCreateModelsOrLocateTexture() {
     if (mModelKind == 0) {
         NNSG3dResFileHeader *modelFile = FindSlotFileData(0x5a8);
         void *animationFile = FindSlotFileData(0x5a7);
@@ -266,7 +266,7 @@ s32 GoalFlag::TryInitOnCreate() {
     if (IsAnySlotObjectInSameRect() == 0) {
         return 0;
     }
-    if (func_v13(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return 0;
     }
     mFlagPos.x = mPos.x - 0x2000;

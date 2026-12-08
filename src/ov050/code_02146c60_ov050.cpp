@@ -27,7 +27,7 @@ BOOL LoadPukupukuFiles() {
     return 1;
 }
 
-s32 UnkStruct_021483c4::TryCreateModelsOrLocateTex() {
+s32 UnkStruct_021483c4::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x5bc);
     void *v2 = FindSlotFileData(0x5bb);
     return mPukupukuNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
@@ -564,7 +564,7 @@ BOOL UnkStruct_021483c4::AdvanceNormalState() {
 }
 
 s32 UnkStruct_021483c4::TryInitOnCreate() {
-    if (func_v13(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return 0;
     }
     mUnk_4a0 = mUnk_08 & 3;

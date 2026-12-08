@@ -15,7 +15,7 @@ _ZN13CloudPlatform27UpdateCollisionPointHeightsEv kind:function(arm,size=0x98) a
 _ZN13CloudPlatform17UpdateSinkTargetsEv kind:function(arm,size=0x258) addr:0x02173028
 _ZN13CloudPlatform12InitSegmentsEv kind:function(arm,size=0x78) addr:0x02173280
 _ZN13CloudPlatform10InitPointsEv kind:function(arm,size=0x8c) addr:0x021732f8
-_ZN13CloudPlatform26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x10) addr:0x02173384
+_ZN13CloudPlatform30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x10) addr:0x02173384
 _Z19func_ov060_02173394v kind:function(arm,size=0x18) addr:0x02173394
 _Z19CreateCloudPlatformv kind:function(arm,size=0xe0) addr:0x021733ac
 gTinyCollisionTargets kind:data(any) addr:0x0217348c

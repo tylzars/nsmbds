@@ -32,7 +32,7 @@ BOOL LoadKuruma4FilesAndResetNextZIndex(void) {
     return ResetNextZIndex();
 }
 
-s32 Kuruma4::TryCreateModelsOrLocateTex() {
+s32 Kuruma4::TryCreateModelsOrLocateTexture() {
     if (mKuruma4Nsbmd.InitModelRenderObject(FindSlotFileData(0x587), 0, 0) == 0) {
         return FALSE;
     }
@@ -359,7 +359,7 @@ BOOL Kuruma4::func_ov096_02185f3c(s32 a) {
 }
 
 s32 Kuruma4::TryInitOnCreate() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     if (UnkStruct_021256bc::TryInitOnCreate() == 0) {

@@ -22,7 +22,7 @@ public:
     ThrowingBros() {}
     virtual ~ThrowingBros() {}
     virtual s32 TryInitOnCreate();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual void ReactToStomp();
     virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
@@ -96,7 +96,7 @@ public:
     virtual ~SledgeBros() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual void ReactToEnemyContact();
     virtual void ReactToProjectile();

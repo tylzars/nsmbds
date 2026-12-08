@@ -227,7 +227,7 @@ BOOL LoadTiltingMushroomFiles(void) {
     return TRUE;
 }
 
-s32 TiltingMushroom::TryCreateModelsOrLocateTex() {
+s32 TiltingMushroom::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *fileData = FindSlotFileData(0x53c);
     BOOL isLocated = mStalk.mTextureHolder.LocateTexture(fileData) != 0;
     if (isLocated == 0) {
@@ -342,7 +342,7 @@ BOOL TiltingMushroom::AdvanceCurrentFunc(s32 a) {
 }
 
 s32 TiltingMushroom::TryInitOnCreate() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     mTiltAngle = 0;

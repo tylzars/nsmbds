@@ -90,7 +90,7 @@ SandTornado::SandTornado() {}
 
 SandTornado::~SandTornado() {}
 
-s32 SandTornado::TryCreateModelsOrLocateTex() {
+s32 SandTornado::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x5ce);
     void *v2 = FindSlotFileData(0x5cd);
     if (mSandTornadoNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
@@ -102,7 +102,7 @@ s32 SandTornado::TryCreateModelsOrLocateTex() {
 }
 
 s32 SandTornado::TryInitOnCreate() {
-    if (func_v13(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return FALSE;
     }
     mScale.x = 0x1200;

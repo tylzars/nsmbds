@@ -43,7 +43,7 @@ BOOL LoadAJikuFilesAndResetNextZIndex(void) {
     return ResetNextZIndex();
 }
 
-s32 AJiku::TryCreateModelsOrLocateTex() {
+s32 AJiku::TryCreateModelsOrLocateTexture() {
     if (mAJikuNsbmd.InitModelRenderObject(FindSlotFileData(0x4a9), 0, 0) == 0) {
         return FALSE;
     }
@@ -193,7 +193,7 @@ BOOL AJiku::func_ov088_0217ed20(s32 a) {
 const s16 data_ov088_02181cb4[] = {0x80, -0x80};
 
 s32 AJiku::TryInitOnCreate() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     if (UnkStruct_021256bc::TryInitOnCreate() == 0) {

@@ -25,7 +25,7 @@ BOOL func_ov060_02173394(void) {
     return TRUE;
 }
 
-s32 CloudPlatform::TryCreateModelsOrLocateTex() {
+s32 CloudPlatform::TryCreateModelsOrLocateTexture() {
     return mDrawer.TryLocateIKumoTexture();
 }
 
@@ -221,7 +221,7 @@ void CloudPlatform::UpdateSegmentPointsFromOwner() {
 }
 
 s32 CloudPlatform::TryInitOnCreate() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     mPendingReactions = 1;

@@ -70,7 +70,7 @@ BOOL LoadKoopafire1AndKoopafire2() {
     return 1;
 }
 
-s32 Koopafire::TryCreateModelsOrLocateTex() {
+s32 Koopafire::TryCreateModelsOrLocateTexture() {
     u32 kind = mUnk_08 & 15;
     if (mModel.InitModelRenderObject(FindSlotFileData(gModelFileIdByKind[kind]), 0, 0) == 0) {
         return 0;
@@ -347,7 +347,7 @@ s16 Koopafire::ComputeAngleToPoint(PlaneVector *point) {
 }
 
 s32 Koopafire::TryInitOnCreate() {
-    if (func_v13(0x60, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x60, data_0208b720) == 0) {
         return 0;
     }
     gLastPolygonIdOffset = (s8) (gLastPolygonIdOffset + 1) % 5;

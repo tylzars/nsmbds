@@ -20,7 +20,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual void NotifyEndRequested();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual BOOL IsOutsideView();
     virtual BOOL AdvanceDefeatedFlightState();

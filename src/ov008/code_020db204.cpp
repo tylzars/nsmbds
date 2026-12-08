@@ -133,7 +133,7 @@ Process *func_ov008_020dbc40(void) {
 }
 
 s32 ScriptedCursor::TryInitOnCreate() {
-    if (func_v13(0xa0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0xa0, data_0208b720) == 0) {
         return 0;
     }
     mScale.x = 0x1000;
@@ -169,7 +169,7 @@ s32 ScriptedCursor::TryInitOnCreate() {
     return 1;
 }
 
-s32 ScriptedCursor::TryCreateModelsOrLocateTex() {
+s32 ScriptedCursor::TryCreateModelsOrLocateTexture() {
     Unk020daaacA v1 = *(Unk020daaacA *) &mUnk_08;
     s32 v2 = data_02088bdc.mUnk_20;
     mFilePairIndex = (v1.mUnk_00 >> 28) & 1;

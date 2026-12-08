@@ -29,7 +29,7 @@ Process *func_ov009_020d7cf0(void) {
 }
 
 s32 Peach::TryInitOnCreate() {
-    return func_v13(0xa0, data_0208b720);
+    return TryCreateFittedHeap(0xa0, data_0208b720);
 }
 
 void func_ov009_020d7c3c(Peach *a) {
@@ -50,7 +50,7 @@ void func_ov009_020d7c3c(Peach *a) {
     a->SetState(0);
 }
 
-s32 Peach::TryCreateModelsOrLocateTex() {
+s32 Peach::TryCreateModelsOrLocateTexture() {
     void *v1 = FindSlotFileData(0x5b7);
     void *v2 = FindSlotFileData(0x5b8);
     return mPeachNsbmdAndPeachTtlNsbca.TryInitModelAndAnm((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0;

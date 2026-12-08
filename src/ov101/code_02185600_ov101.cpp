@@ -57,7 +57,7 @@ UnkStruct_02185cd8::UnkStruct_02185cd8() {
 
 UnkStruct_02185cd8::~UnkStruct_02185cd8() {}
 
-s32 UnkStruct_02185cd8::TryCreateModelsOrLocateTex() {
+s32 UnkStruct_02185cd8::TryCreateModelsOrLocateTexture() {
     if (mUnk_3f4.InitModelRenderObject(FindSlotFileData(0x4e2), 0, 0) == 0) {
         return FALSE;
     }
@@ -69,7 +69,7 @@ s32 UnkStruct_02185cd8::TryCreateModelsOrLocateTex() {
 
 s32 UnkStruct_02185cd8::TryInitOnCreate() {
     s8 v1 = mUnk_5e9;
-    if (func_v13(0x60, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x60, data_0208b720) == 0) {
         return FALSE;
     }
     mEndBoundsSize.mX = 0x50;

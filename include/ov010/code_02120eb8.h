@@ -16,7 +16,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     virtual ~UnkStruct_021291d0();
     BOOL AdvanceTimerBlinkAndRequestEnd(s32 a);
     BOOL AdvanceGrowPartQuadBarLength(s32 a);

@@ -894,7 +894,7 @@ BOOL Gorem::AdvanceDefeatedFlightState() {
     return TRUE;
 }
 
-s32 Gorem::TryCreateModelsOrLocateTex() {
+s32 Gorem::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x50f);
     void *v2 = FindSlotFileData(0x50d);
     if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
@@ -911,7 +911,7 @@ s32 Gorem::TryCreateModelsOrLocateTex() {
 }
 
 s32 Gorem::TryInitOnCreate() {
-    if (func_v13(0xc0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0xc0, data_0208b720) == 0) {
         return FALSE;
     }
     func_0205a2d8(mModel.mUnk_58, 1, 0x80);

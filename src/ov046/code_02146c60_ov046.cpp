@@ -554,7 +554,7 @@ BOOL Bakubaku::func_ov046_021470c8() {
     return 1;
 }
 
-s32 Bakubaku::TryCreateModelsOrLocateTex() {
+s32 Bakubaku::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *a = FindSlotFileData(0x4ae);
     void *b = FindSlotFileData(0x4ad);
     if (mModel.TryInitModelAndAnm(a, b, 0, 0, 0)) {
@@ -567,7 +567,7 @@ BOOL Bakubaku::TryInitOnCreate() {
     if (CountByRegisteredId(this, 0x70) >= 2) {
         return 0;
     }
-    if (func_v13(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return 0;
     }
     mScale.x = 0x1400;

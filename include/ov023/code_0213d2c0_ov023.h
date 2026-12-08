@@ -29,7 +29,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual void NudgeUpLight();
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);

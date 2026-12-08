@@ -197,7 +197,7 @@ Surface::Surface() {
     mStateNumber = -1;
 }
 
-s32 Surface::TryCreateModelsOrLocateTex() {
+s32 Surface::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1;
     switch (mKindNumber) {
         case 0x116:
@@ -308,7 +308,7 @@ void Surface::InitSurface() {
 }
 
 BOOL Surface::TryInitWater() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return 0;
     }
     InitSurface();
@@ -337,7 +337,7 @@ BOOL Surface::TryInitWater() {
 }
 
 BOOL Surface::TryInitLava() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return 0;
     }
     InitSurface();
@@ -368,7 +368,7 @@ BOOL Surface::TryInitLava() {
 }
 
 BOOL Surface::TryInitPoison() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return 0;
     }
     InitSurface();
@@ -387,7 +387,7 @@ BOOL Surface::TryInitPoison() {
 }
 
 BOOL Surface::TryInitQuad() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return 0;
     }
     InitSurface();

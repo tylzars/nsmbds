@@ -200,7 +200,7 @@ BOOL LoadCrowFiles(void) {
     return TRUE;
 }
 
-s32 Crow::TryCreateModelsOrLocateTex() {
+s32 Crow::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x4ed);
     void *v2 = FindSlotFileData(0x4ec);
     if (mCrowNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0) {
@@ -210,7 +210,7 @@ s32 Crow::TryCreateModelsOrLocateTex() {
 }
 
 s32 Crow::TryInitOnCreate() {
-    if (func_v13(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return FALSE;
     }
     mScale.x = 0xc00;

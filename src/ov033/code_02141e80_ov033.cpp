@@ -131,7 +131,7 @@ Process *CreateWiggler(void) {
     return new Wiggler;
 }
 
-s32 Wiggler::TryCreateModelsOrLocateTex() {
+s32 Wiggler::TryCreateModelsOrLocateTexture() {
     for (s32 i = 0; i < 5; i++) {
         UnkStruct_020194e0 *segment = &mSegmentModels[i];
         NNSG3dResFileHeader *modelFile = FindSlotFileData(gWigglerModelFileIds[i]);
@@ -386,7 +386,7 @@ BOOL Wiggler::AdvanceReverse() {
 
 s32 Wiggler::TryInitOnCreate() {
     u32 sizeFlag = mUnk_08 & 1;
-    if (func_v13(0x1c0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x1c0, data_0208b720) == 0) {
         return FALSE;
     }
     mCenterOffset.x = 0;

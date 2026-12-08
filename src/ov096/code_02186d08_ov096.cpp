@@ -34,7 +34,7 @@ BOOL LoadBarrelNsbmd(void) {
     return TRUE;
 }
 
-s32 Barrel::TryCreateModelsOrLocateTex() {
+s32 Barrel::TryCreateModelsOrLocateTexture() {
     return mBarrelNsbmd.InitModelRenderObject(FindSlotFileData(0x4b6), 0, 0) != 0;
 }
 
@@ -425,7 +425,7 @@ BOOL Barrel::AdvanceNormalState() {
 }
 
 s32 Barrel::TryInitOnCreate() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     mPendingReactions = 1;

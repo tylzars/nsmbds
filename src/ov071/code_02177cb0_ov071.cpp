@@ -52,7 +52,7 @@ UnkStruct_02178264::~UnkStruct_02178264() {
     data_ov000_020ca874 = 0;
 }
 
-s32 UnkStruct_02178264::TryCreateModelsOrLocateTex() {
+s32 UnkStruct_02178264::TryCreateModelsOrLocateTexture() {
     return 1;
 }
 

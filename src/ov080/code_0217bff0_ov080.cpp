@@ -404,7 +404,7 @@ BOOL Gamaguchi::func_ov080_0217c2bc() {
     return TRUE;
 }
 
-s32 Gamaguchi::TryCreateModelsOrLocateTex() {
+s32 Gamaguchi::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x508);
     void *v2 = FindSlotFileData(0x507);
     if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0) {
@@ -414,7 +414,7 @@ s32 Gamaguchi::TryCreateModelsOrLocateTex() {
 }
 
 s32 Gamaguchi::TryInitOnCreate() {
-    if (func_v13(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return FALSE;
     }
     mScale.x = 0x1800;

@@ -53,7 +53,7 @@ BOOL LoadMHoleNsbmd(void) {
     return TRUE;
 }
 
-s32 MHole::TryCreateModelsOrLocateTex() {
+s32 MHole::TryCreateModelsOrLocateTexture() {
     return mModel.InitModelRenderObject(FindSlotFileData(0x58a), 0, 0) != 0;
 }
 
@@ -259,7 +259,7 @@ BOOL MHole::AdvanceDecayFromPositiveOffset(s32 a) {
 }
 
 s32 MHole::TryInitOnCreate() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     mPendingReactions = 1;

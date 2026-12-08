@@ -22,7 +22,7 @@ BOOL LoadBalanceANsbmd(void) {
     return 1;
 }
 
-s32 BalanceA::TryCreateModelsOrLocateTex() {
+s32 BalanceA::TryCreateModelsOrLocateTexture() {
     return mBalanceANsbmd.InitModelRenderObject(FindSlotFileData(0x4b2), 0, 0) != 0;
 }
 
@@ -109,7 +109,7 @@ BOOL BalanceA::func_ov048_021478e0(s32 a) {
 }
 
 s32 BalanceA::TryInitOnCreate() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return 0;
     }
     mPendingReactions = 1;

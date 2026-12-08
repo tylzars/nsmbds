@@ -19,7 +19,7 @@ _ZN14SinkingSurface23UpdateTargetsFromRidersEv kind:function(arm,size=0x290) add
 _ZN14SinkingSurface16ClearSlopedFlagsEv kind:function(arm,size=0x30) addr:0x0218d528
 _ZN14SinkingSurface12InitSegmentsEv kind:function(arm,size=0x84) addr:0x0218d558
 _ZN14SinkingSurface10InitPointsEv kind:function(arm,size=0x74) addr:0x0218d5dc
-_ZN14SinkingSurface26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x10) addr:0x0218d650
+_ZN14SinkingSurface30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x10) addr:0x0218d650
 _Z25LoadIYukiYukaNsbtxWrapperv kind:function(arm,size=0x18) addr:0x0218d660
 _Z20CreateSinkingSurfacev kind:function(arm,size=0xe0) addr:0x0218d678
 _ZN18UnkStruct_0218f17cD1Ev kind:function(arm,size=0x9c) addr:0x0218d758 weak
@@ -37,7 +37,7 @@ _ZN18UnkStruct_0218f17c19func_ov116_0218ea24Ei kind:function(arm,size=0x9c) addr
 _ZN18UnkStruct_0218f17c14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xf8) addr:0x0218eac0
 _ZN18UnkStruct_0218f17c21ReactToBlueShellSlideEv kind:function(arm,size=0x70) addr:0x0218ebb8
 _ZN18UnkStruct_0218f17c24ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function(arm,size=0x140) addr:0x0218ec28
-_ZN18UnkStruct_0218f17c26TryCreateModelsOrLocateTexEv kind:function(arm,size=0xd4) addr:0x0218ed68
+_ZN18UnkStruct_0218f17c30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0xd4) addr:0x0218ed68
 _Z19func_ov116_0218ee3cv kind:function(arm,size=0x54) addr:0x0218ee3c
 _Z19func_ov116_0218ee90v kind:function(arm,size=0x84) addr:0x0218ee90
 data_ov116_0218ef14 kind:data(any) addr:0x0218ef14

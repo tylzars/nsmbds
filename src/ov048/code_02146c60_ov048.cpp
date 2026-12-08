@@ -20,7 +20,7 @@ BOOL func_ov048_02147550(void) {
     return 1;
 }
 
-s32 UnkStruct_021487fc::TryCreateModelsOrLocateTex() {
+s32 UnkStruct_021487fc::TryCreateModelsOrLocateTexture() {
     if (mUnk_3fc[0].InitModelRenderObject(FindSlotFileData(0x5fb), 0, 0) == 0) {
         return 0;
     }
@@ -184,7 +184,7 @@ BOOL UnkStruct_021487fc::func_ov048_021470b4(s32 a) {
 }
 
 s32 UnkStruct_021487fc::TryInitOnCreate() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return 0;
     }
     mPendingReactions = 1;

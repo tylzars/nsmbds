@@ -850,7 +850,7 @@ BOOL Gasagoso::AdvanceSoundStartedFlightState() {
     return TRUE;
 }
 
-s32 Gasagoso::TryCreateModelsOrLocateTex() {
+s32 Gasagoso::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x50a);
     void *v2 = FindSlotFileData(0x509);
     if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0) {
@@ -881,7 +881,7 @@ void Gasagoso::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
 }
 
 s32 Gasagoso::TryInitOnCreate() {
-    if (func_v13(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return FALSE;
     }
     u32 v1 = mUnk_08;

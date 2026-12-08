@@ -73,7 +73,7 @@ Process *func_ov118_0218ecbc(void) {
     return new WTurntable;
 }
 
-s32 WTurntable::TryCreateModelsOrLocateTex() {
+s32 WTurntable::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x608);
     return mWTurntableNsbmd.InitModelRenderObject(v1, 0, 0) != 0;
 }
@@ -406,7 +406,7 @@ s32 WTurntable::DrawObject() {
 }
 
 s32 WTurntable::TryInitOnCreate() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     SetNodeCallback(ApplyNodeAngles);

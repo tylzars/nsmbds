@@ -763,7 +763,7 @@ BOOL LoadChorotankFiles(void) {
     return TRUE;
 }
 
-s32 Chorotank::TryCreateModelsOrLocateTex() {
+s32 Chorotank::TryCreateModelsOrLocateTexture() {
     if (mTireModel.InitModelRenderObject(FindSlotFileData(0x5e6), 0, 0) == 0) {
         return FALSE;
     }
@@ -780,7 +780,7 @@ s32 Chorotank::TryCreateModelsOrLocateTex() {
 }
 
 s32 Chorotank::TryInitOnCreate() {
-    if (func_v13(0xe0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0xe0, data_0208b720) == 0) {
         return 0;
     }
     mIntroTimer = 0;

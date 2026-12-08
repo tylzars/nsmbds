@@ -19,7 +19,7 @@ _ZN18UnkStruct_02148b1c15AdvanceFlyBonesEi kind:function(arm,size=0x2c4) addr:0x
 _ZN18UnkStruct_02148b1c30AdvanceAnimationBeforeFlyBonesEi kind:function(arm,size=0x11c) addr:0x021480a0
 _ZN18UnkStruct_02148b1c31AdvanceTiltBonesUntilPlayerNearEi kind:function(arm,size=0x3c4) addr:0x021481bc
 _ZN18UnkStruct_02148b1c14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xf8) addr:0x02148580
-_ZN18UnkStruct_02148b1c26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x158) addr:0x02148678
+_ZN18UnkStruct_02148b1c30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x158) addr:0x02148678
 _Z19func_ov043_021487d0v kind:function(arm,size=0xb8) addr:0x021487d0
 _Z19func_ov043_02148888v kind:function(arm,size=0x128) addr:0x02148888
 gTiltCounts kind:data(any) addr:0x021489b0

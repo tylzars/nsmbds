@@ -25,7 +25,7 @@ class Vector;
 class WTuta : public PendulumChain {
 public:
     virtual ~WTuta() {}
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     virtual void ResetPointsAndLengths();
     virtual void SetPointOffset(PlaneVector *a, s32 b);
     virtual void SetSegmentLength(s32 a, s32 b);
@@ -51,7 +51,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     BOOL func_ov096_021861d4(s32 a);
     BOOL func_ov096_02185f3c(s32 a);
@@ -98,7 +98,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     BOOL func_ov096_02187250(s32 a);
     BOOL func_ov096_021873f4(s32 a);

@@ -16,7 +16,7 @@ public:
     virtual ~RotatingPlatform();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
     void SetCallbackUser(void *a);

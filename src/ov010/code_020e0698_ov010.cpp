@@ -875,7 +875,7 @@ BOOL Goomba::AdvanceNormalState() {
     if (v1) {
         Vector centerPos = ComputeVectorSum(mPos, mCenterOffset);
         if (IsSolidAtWrappedPosition(centerPos.x, centerPos.y)) {
-            func_v55();
+            BurstAndRequestEnd();
             return 1;
         }
     }

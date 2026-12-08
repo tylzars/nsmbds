@@ -362,7 +362,7 @@ BOOL KaitenWaku::AdvanceFlip() {
     return TRUE;
 }
 
-s32 KaitenWaku::TryCreateModelsOrLocateTex() {
+s32 KaitenWaku::TryCreateModelsOrLocateTexture() {
     if (mIsStripKind == 0) {
         if (mIWakuSNsbmd.InitModelRenderObject(FindSlotFileData(0x55a), 0, 0) == 0) {
             return FALSE;
@@ -387,7 +387,7 @@ s32 KaitenWaku::TryInitOnCreate() {
     } else {
         mIsStripKind = 0;
     }
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     if (mIsStripKind == 0) {

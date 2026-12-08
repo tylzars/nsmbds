@@ -286,12 +286,12 @@ BOOL WAwa::func_ov110_02189de0() {
     return TRUE;
 }
 
-s32 WAwa::TryCreateModelsOrLocateTex() {
+s32 WAwa::TryCreateModelsOrLocateTexture() {
     return mModel.InitModelRenderObject(FindSlotFileData(0x5f4), 0, 0) != 0;
 }
 
 s32 WAwa::TryInitOnCreate() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return 0;
     }
     u32 v1 = mUnk_08;

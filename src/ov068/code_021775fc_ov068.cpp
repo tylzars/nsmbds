@@ -23,7 +23,7 @@ Process *func_ov068_021784c8(void) {
 }
 
 s32 TogeMetBody::TryInitOnCreate() {
-    if (func_v13(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return FALSE;
     }
     mUnk_7bd = (mUnk_08 & 0x30) >> 4;
@@ -84,7 +84,7 @@ const ColliderParams data_ov068_0217906c = {0x0, 0x8000, 0x6000, 0x6000, 0x4,
                                             0x0, 0x93,   0xfffc, 0x0,    func_ov000_02098c78};
 const s32 data_ov068_02178fe8[2] = {0x400, -0x400};
 
-s32 TogeMetBody::TryCreateModelsOrLocateTex() {
+s32 TogeMetBody::TryCreateModelsOrLocateTexture() {
     if (mTogeMetBodyNsbmdAndMetNsbca.TryInitModelAndAnm(FindSlotFileData(0x5e7), FindSlotFileData(0x58f), 0, 0, 0) ==
         0) {
         return FALSE;

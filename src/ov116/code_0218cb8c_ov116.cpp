@@ -35,7 +35,7 @@ BOOL LoadIYukiYukaNsbtxWrapper(void) {
     return TRUE;
 }
 
-s32 SinkingSurface::TryCreateModelsOrLocateTex() {
+s32 SinkingSurface::TryCreateModelsOrLocateTexture() {
     return ((SurfaceDrawer *) &mDrawer)->TryLocateIYukiYukaTexture();
 }
 
@@ -277,7 +277,7 @@ void SinkingSurface::UpdateSegmentPointsFromOwner() {
 }
 
 s32 SinkingSurface::TryInitOnCreate() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     mPendingReactions = 1;

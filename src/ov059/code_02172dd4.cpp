@@ -38,7 +38,7 @@ BOOL func_ov059_02173780(void) {
     return TRUE;
 }
 
-s32 UnkStruct_0217472c::TryCreateModelsOrLocateTex() {
+s32 UnkStruct_0217472c::TryCreateModelsOrLocateTexture() {
     return TryFillIDokanTextureParams((TextureParams *) &mUnk_3f4);
 }
 
@@ -172,7 +172,7 @@ BOOL UnkStruct_0217472c::func_ov059_02173238(s32 a) {
 s32 UnkStruct_0217472c::TryInitOnCreate() {
     mUnk_4a0 = 0;
     mUnk_4a4 = 0;
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     mPendingReactions = 1;

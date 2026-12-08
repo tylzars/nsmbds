@@ -381,7 +381,7 @@ BOOL KillerCannon::AdvanceDefeatedFlightState() {
     return 1;
 }
 
-s32 KillerCannon::TryCreateModelsOrLocateTex() {
+s32 KillerCannon::TryCreateModelsOrLocateTexture() {
     if (mKind == 0) {
         NNSG3dResFileHeader *modelFile = FindSlotFileData(0x58d);
         void *nsbcaFile = FindSlotFileData(0x58c);
@@ -411,7 +411,7 @@ s32 KillerCannon::TryInitOnCreate() {
     } else {
         mKind = 0;
     }
-    if (func_v13(gHeapSizeByKind[mKind], data_0208b720) == 0) {
+    if (TryCreateFittedHeap(gHeapSizeByKind[mKind], data_0208b720) == 0) {
         return 0;
     }
     mPendingReactions = mPendingReactions & ~6;

@@ -736,7 +736,7 @@ BOOL LoadThirdKindFiles() {
     return 1;
 }
 
-s32 KoopaNew::TryCreateModelsOrLocateTex() {
+s32 KoopaNew::TryCreateModelsOrLocateTexture() {
     s32 kind = mKind;
     if (kind == 0) {
         NNSG3dResFileHeader *modelFile = FindSlotFileData(0x577);
@@ -3280,7 +3280,7 @@ BOOL KoopaNew::AdvanceDefeatThirdKind(s32 a) {
 s32 KoopaNew::TryInitOnCreate() {
     SetupKindFuncs();
     Unk0213b540 modelFileIds = data_ov013_0213b540;
-    if (func_v13(modelFileIds.mUnk_00[mKind], data_0208b720) == 0) {
+    if (TryCreateFittedHeap(modelFileIds.mUnk_00[mKind], data_0208b720) == 0) {
         return 0;
     }
     SetFacingFromSide();

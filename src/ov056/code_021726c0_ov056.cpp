@@ -434,7 +434,7 @@ void ThrowingBros::SetRenderObjectCallback(NNSG3dSbcCallBackFunc renderHandler) 
     mModel.SetRenderObjectCallback(renderHandler, 0, 6, 2);
 }
 
-s32 ThrowingBros::TryCreateModelsOrLocateTex() {
+s32 ThrowingBros::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFile = FindSlotFileData(0x514);
     void *animationFile = FindSlotFileData(0x513);
     if (mModel.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) == 0) {
@@ -461,7 +461,7 @@ s32 ThrowingBros::TryInitOnCreate() {
     } else {
         mBroKind = 2;
     }
-    if (func_v13(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return FALSE;
     }
     SetRenderObjectCallback(AllKindsWriteNodeRotationY);

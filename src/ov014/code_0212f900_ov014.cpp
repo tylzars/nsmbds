@@ -1388,7 +1388,7 @@ BOOL Kuribo::AdvanceDefeatFinish(s32 a) {
     return 1;
 }
 
-s32 Kuribo::TryCreateModelsOrLocateTex() {
+s32 Kuribo::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *a = FindSlotFileData(0x583);
     void *b = FindSlotFileData(0x582);
     if (mModel.TryInitModelAndAnm(a, b, 0, 0, 0) == 0) {
@@ -1399,7 +1399,7 @@ s32 Kuribo::TryCreateModelsOrLocateTex() {
 }
 
 s32 Kuribo::TryInitOnCreate() {
-    if (func_v13(0xa0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0xa0, data_0208b720) == 0) {
         return 0;
     }
     mHomePosX = mPos.x;

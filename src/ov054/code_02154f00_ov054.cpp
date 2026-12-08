@@ -281,7 +281,7 @@ BOOL JumpStep::AdvanceThrownReverseKeepSpeedState() {
     func_ov000_02099040();
     if (IsPushedIntoSurface() != 0) {
         AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
-        func_v55();
+        BurstAndRequestEnd();
     }
     if ((mMainTileContact.mContactFlags & 0x1f40) != 0) {
         mGroundedFrames = mGroundedFrames + 1;
@@ -376,12 +376,12 @@ void JumpStep::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
     mModel.SetRenderObjectCallback(a, 0, 6, 2);
 }
 
-s32 JumpStep::TryCreateModelsOrLocateTex() {
+s32 JumpStep::TryCreateModelsOrLocateTexture() {
     return mModel.InitModelRenderObject(FindSlotFileData(0x563), 0, 0) != 0;
 }
 
 s32 JumpStep::TryInitOnCreate() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return 0;
     }
     SetRenderObjectCallback(WriteJumpStepNodeScale);

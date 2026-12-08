@@ -585,14 +585,14 @@ BOOL Donketu::func_ov036_02142204() {
     return TRUE;
 }
 
-s32 Donketu::TryCreateModelsOrLocateTex() {
+s32 Donketu::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x4f1);
     void *v2 = FindSlotFileData(0x4f0);
     return mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
 }
 
 s32 Donketu::TryInitOnCreate() {
-    if (func_v13(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return FALSE;
     }
     mScale.x = 0x1000;

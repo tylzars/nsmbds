@@ -46,7 +46,7 @@ Process *func_ov008_020cd950(void) {
 }
 
 s32 WorldSelectRing::TryInitOnCreate() {
-    if (func_v13(0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0, data_0208b720) == 0) {
         return 0;
     }
     mPos.x = 0;
@@ -65,7 +65,7 @@ s32 WorldSelectRing::TryInitOnCreate() {
     return 1;
 }
 
-s32 WorldSelectRing::TryCreateModelsOrLocateTex() {
+s32 WorldSelectRing::TryCreateModelsOrLocateTexture() {
     for (s32 i = 0; i < 8; i++) {
         if (mWorldNsbmd[i].InitModelRenderObject(FindSlotFileData(gWorldNsbmdFileIds[i]), 0, 0) == 0) {
             return 0;

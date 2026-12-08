@@ -25,7 +25,7 @@ _ZN7SPulley14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x0218a84
 _ZN7SPulley30DrawModelThenFlushAndDrawQuadsEv kind:function(arm,size=0x1a8) addr:0x0218a92c
 _ZN7SPulley19func_ov106_0218aad4Ev kind:function(arm,size=0x4) addr:0x0218aad4
 _ZN7SPulley23DrawModelAtTwoPositionsEv kind:function(arm,size=0x118) addr:0x0218aad8
-_ZN7SPulley26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x48) addr:0x0218abf0
+_ZN7SPulley30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x48) addr:0x0218abf0
 _Z34LoadSPulleyFilesAndResetNextZIndexv kind:function(arm,size=0x2c) addr:0x0218ac38
 _Z19func_ov106_0218ac64v kind:function(arm,size=0x60) addr:0x0218ac64
 @3259 kind:data(any) addr:0x0218ace0 local

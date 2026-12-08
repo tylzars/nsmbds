@@ -59,7 +59,7 @@ BOOL LoadPeachFilesAndW3SignAndW6Sign(void) {
     return 1;
 }
 
-s32 UnkStruct_02146884::TryCreateModelsOrLocateTex() {
+s32 UnkStruct_02146884::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *a = FindSlotFileData(0x5b7);
     void *b = FindSlotFileData(0x5b6);
     if (mUnk_3f4.TryInitModelAndAnm(a, b, 0, 0, 0) == 0) {
@@ -402,7 +402,7 @@ BOOL UnkStruct_02146884::AdvanceNormalState() {
 }
 
 s32 UnkStruct_02146884::TryInitOnCreate() {
-    if (func_v13(160, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(160, data_0208b720) == 0) {
         return 0;
     }
     mEndBoundsSize.mX = 32;

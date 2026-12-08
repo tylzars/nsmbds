@@ -32,7 +32,7 @@ public:
     virtual ~UnkStruct_02148b1c() {}
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     BOOL AdvanceTiltBonesUntilPlayerNear(s32 a);
     void RefreshNodePosition();

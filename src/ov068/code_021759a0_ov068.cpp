@@ -451,7 +451,7 @@ BOOL LoadMetBodyMetShellNsbmdAndMetNsbca(void) {
     return TRUE;
 }
 
-s32 Met::TryCreateModelsOrLocateTex() {
+s32 Met::TryCreateModelsOrLocateTexture() {
     if (mMetBodyNsbmdAndMetNsbca.TryInitModelAndAnm(FindSlotFileData(0x590), FindSlotFileData(0x58f), 0, 0, 0) == 0) {
         return FALSE;
     }
@@ -459,7 +459,7 @@ s32 Met::TryCreateModelsOrLocateTex() {
 }
 
 s32 Met::TryInitOnCreate() {
-    if (func_v13(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return FALSE;
     }
     mCarryKind = 1;

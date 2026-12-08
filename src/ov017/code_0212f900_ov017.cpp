@@ -1449,14 +1449,14 @@ BOOL ThunderJugem::AdvanceDefeat() {
     return 1;
 }
 
-s32 ThunderJugem::TryCreateModelsOrLocateTex() {
+s32 ThunderJugem::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *a = FindSlotFileData(0x5e5);
     void *b = FindSlotFileData(0x5e4);
     return mModel.TryInitModelAndAnm(a, b, 0, 0, 0) != 0;
 }
 
 s32 ThunderJugem::TryInitOnCreate() {
-    if (func_v13(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return 0;
     }
     s32 a;

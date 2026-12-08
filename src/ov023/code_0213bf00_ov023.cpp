@@ -59,7 +59,7 @@ const s32 data_ov023_0213eb38[9][2] = {{0x400, 0x1800},  {-0x800, 0x1e00}, {0x12
                                        {-0xc00, 0x2400}, {0x1400, 0x3000}, {-0x1200, 0x3600},
                                        {0x800, 0x4200},  {-0x400, 0x3c00}, {0x200, 0x4800}};
 
-s32 Sanbo::TryCreateModelsOrLocateTex() {
+s32 Sanbo::TryCreateModelsOrLocateTexture() {
     if (mUnk_3f4[0].InitModelRenderObject(FindSlotFileData(0x5cc), 0, 0) == 0) {
         return FALSE;
     }
@@ -188,7 +188,7 @@ ProcessKindRecord data_ov023_0213ebf0 = {{func_ov023_0213dbdc, 0x62, 0xe8}, Load
 s32 Sanbo::TryInitOnCreate() {
     u32 b;
     mUnk_ff9 = (mUnk_08 & 7) + 2;
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return 0;
     }
     b = mUnk_ff9 * 2 << 1 << 1;

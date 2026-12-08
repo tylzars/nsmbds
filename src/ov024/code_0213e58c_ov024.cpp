@@ -101,7 +101,7 @@ BOOL Firebar1::func_ov024_0213ecc0() {
     return TRUE;
 }
 
-s32 Firebar1::TryCreateModelsOrLocateTex() {
+s32 Firebar1::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x503);
     if (mFirebar1Nsbmd.InitModelRenderObject(v1, 0, 0) == 0) {
         return FALSE;
@@ -114,7 +114,7 @@ s32 Firebar1::TryCreateModelsOrLocateTex() {
 }
 
 s32 Firebar1::TryInitOnCreate() {
-    if (func_v13(0x60, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x60, data_0208b720) == 0) {
         return 0;
     }
     mPos.z = 0x80000;

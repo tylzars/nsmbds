@@ -301,7 +301,7 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     void SetState(s32 a);
     void func_ov009_020d5390();
     void func_ov009_020d5424();
@@ -333,7 +333,7 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     void SetState(s32 a);
     void StartHanaAnimationsAtFrames();
     void RequestViewOscillationAfterFrames();
@@ -360,7 +360,7 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     void StartSoundOnAnimationFrames(u32 a);
     void SetState(s32 a);
     void AdvanceAroundCircle();
@@ -430,7 +430,7 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     void SetState(s32 a);
     void FollowKoopajr();
     void FollowKoopajrAndStartSound();
@@ -507,7 +507,7 @@ public:
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
 
     /* 120 */ UnkStruct_020194e0 mKinojiNsbmdAndNsbca;
     /* 1c8 */ TitleSequence *mCreator;
@@ -530,7 +530,7 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
 
     /* 120 */ UnkStruct_02019948 mSLogoNsbmd;
     /* 1b0 */ Unk020d8918Fn mStateHandler;
@@ -552,7 +552,7 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
 
     /* 120 */ UnkStruct_020194e0 mSHanaNsbmdAndNsbca;
     /* 1c8 */ TitleSequence *mCreator;
@@ -602,7 +602,7 @@ public:
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
 
     /* 120 */ UnkStruct_020194e0 mTtlBirdNsbmdAndNsbca;
     /* 1c8 */ TitleSequence *mCreator;

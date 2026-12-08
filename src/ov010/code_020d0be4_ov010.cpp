@@ -1543,7 +1543,7 @@ BOOL ContentObject::AdvanceFlyUntilPlayerContact() {
     return 1;
 }
 
-s32 ContentObject::TryCreateModelsOrLocateTex() {
+s32 ContentObject::TryCreateModelsOrLocateTexture() {
     if (mMode == 10) {
         if (!mModelRender.InitModelRenderObject(FindSlotFileData(0xc50b0528), 0, 0)) {
             return 0;
@@ -1753,7 +1753,7 @@ BOOL ContentObject::TryInitOnCreate() {
         return 1;
     }
     if (mMode == 10) {
-        if (func_v13(0x40, data_0208b720) == 0) {
+        if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
             return 0;
         }
         func_0205a2d8(mModelRender.mUnk_58, 1, 0x80);
@@ -1777,7 +1777,7 @@ BOOL ContentObject::TryInitOnCreate() {
         return 1;
     }
     if (mMode == 5) {
-        if (func_v13(0x80, data_0208b720) == 0) {
+        if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
             return 0;
         }
         func_0205a2d8(mModelRender.mUnk_58, 1, 0x80);

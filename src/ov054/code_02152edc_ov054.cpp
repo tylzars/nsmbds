@@ -146,7 +146,7 @@ BOOL LoadObjE3RingFiles(void) {
     return TRUE;
 }
 
-s32 ObjE3Ring::TryCreateModelsOrLocateTex() {
+s32 ObjE3Ring::TryCreateModelsOrLocateTexture() {
     if (mObjE3RingNsbmd.InitModelRenderObject(FindSlotFileData(0x5a5), 0, 0) == 0) {
         return FALSE;
     }
@@ -202,7 +202,7 @@ void ObjE3Ring::RefreshPlayerOffset(s32 slot) {
 
 s32 ObjE3Ring::TryInitOnCreate() {
     Vector a;
-    if (func_v13(0x60, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x60, data_0208b720) == 0) {
         return FALSE;
     }
     if (GetPointValue(mPos.x, mPos.y) != 0) {

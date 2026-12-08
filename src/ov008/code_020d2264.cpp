@@ -309,7 +309,7 @@ s32 UnkStruct_020d2264::TryInitOnCreate() {
     s32 v6;
     u8 v7[16];
     v1 = data_02088bdc.mUnk_20;
-    if (func_v13(0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0, data_0208b720) == 0) {
         return 0;
     }
     v2 = data_02088bdc.mUnk_28;
@@ -740,7 +740,7 @@ static inline NNSG3dRenderObj *func_02019948_inline(UnkStruct_02019948 *a) {
     return &a->mRenderObject;
 }
 
-s32 UnkStruct_020d2264::TryCreateModelsOrLocateTex() {
+s32 UnkStruct_020d2264::TryCreateModelsOrLocateTexture() {
     s32 v1 = data_02088bdc.mUnk_20;
     s32 a = GetWorldFileId(v1, 0);
     s32 b = GetWorldFileId(v1, 1);

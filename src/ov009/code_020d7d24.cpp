@@ -57,7 +57,7 @@ KinojiEntry::KinojiEntry() {
 KinojiEntry::~KinojiEntry() {}
 
 s32 Kinoji::TryInitOnCreate() {
-    if (!func_v13(0x80, data_0208b720)) {
+    if (!TryCreateFittedHeap(0x80, data_0208b720)) {
         return FALSE;
     }
     data_ov009_020dc164 = this;
@@ -65,7 +65,7 @@ s32 Kinoji::TryInitOnCreate() {
     return TRUE;
 }
 
-s32 Kinoji::TryCreateModelsOrLocateTex() {
+s32 Kinoji::TryCreateModelsOrLocateTexture() {
     void *v1 = FindSlotFileData(0x571);
     void *v2 = FindSlotFileData(0x570);
     return mKinojiNsbmdAndNsbca.TryInitModelAndAnm((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0;

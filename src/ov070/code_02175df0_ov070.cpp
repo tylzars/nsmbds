@@ -37,7 +37,7 @@ BOOL LoadKeronpaAndKeronpaBodyFiles(void) {
     return TRUE;
 }
 
-s32 Keronpa::TryCreateModelsOrLocateTex() {
+s32 Keronpa::TryCreateModelsOrLocateTexture() {
     if (mKeronpaNsbmdAndNsbca.TryInitModelAndAnm(FindSlotFileData(0x56c), FindSlotFileData(0x56b), 0, 0, 0) == 0) {
         return FALSE;
     }
@@ -257,7 +257,7 @@ BOOL Keronpa::AdvanceFall(s32 a) {
 }
 
 s32 Keronpa::TryInitOnCreate() {
-    if (func_v13(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return FALSE;
     }
     mEndBoundsSize.mX = 0x80;

@@ -336,7 +336,7 @@ BOOL func_ov109_0218b7e0() {
     return TRUE;
 }
 
-s32 UnkStruct_0218ba40::TryCreateModelsOrLocateTex() {
+s32 UnkStruct_0218ba40::TryCreateModelsOrLocateTexture() {
     return TRUE;
 }
 
@@ -833,7 +833,7 @@ s32 UnkStruct_0218ba40::TryInitOnCreate() {
             return FALSE;
         }
     }
-    if (!func_v13(0x40, data_0208b720)) {
+    if (!TryCreateFittedHeap(0x40, data_0208b720)) {
         return FALSE;
     }
     InitSpeed();

@@ -24,13 +24,13 @@ BOOL LoadRectLiftNsbmd(void) {
     return TRUE;
 }
 
-s32 RectLift::TryCreateModelsOrLocateTex() {
+s32 RectLift::TryCreateModelsOrLocateTexture() {
     return mRectLiftNsbmd.InitModelRenderObject(FindSlotFileData(0x5c1), 0, 0) != 0;
 }
 
 s32 RectLift::TryInitOnCreate() {
     func_ov100_0218581c();
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     if (Lift::TryInitOnCreate() == 0) {

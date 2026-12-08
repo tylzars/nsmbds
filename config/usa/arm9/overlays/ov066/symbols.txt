@@ -41,7 +41,7 @@ _ZN5Jugem13AdvanceGrowInEi kind:function(arm,size=0x3e0) addr:0x02178088
 _ZN5Jugem13AdvanceFlyOffEi kind:function(arm,size=0x130) addr:0x02178468
 _ZN5Jugem18AdvanceCurrentFuncEi kind:function(arm,size=0x34) addr:0x02178598
 _ZN5Jugem14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x021785cc
-_ZN5Jugem26TryCreateModelsOrLocateTexEv kind:function(arm,size=0xfc) addr:0x021786b0
+_ZN5Jugem30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0xfc) addr:0x021786b0
 _Z23LoadJugemAndTogezoFilesv kind:function(arm,size=0x64) addr:0x021787ac
 _Z11CreateJugemv kind:function(arm,size=0x88) addr:0x02178810
 gJugemFacingAngleY kind:data(any) addr:0x02178898

@@ -75,7 +75,7 @@ class UnkStruct_02125b80 : public ReactiveObject {
 public:
     virtual ~UnkStruct_02125b80();
     virtual s32 TryInitOnCreate();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     void SetupSizeFromUnits(s32 a, s32 b);
 
     /* 3f4 */ UnkStruct_02018b68 mNinePartTextureParts[5];

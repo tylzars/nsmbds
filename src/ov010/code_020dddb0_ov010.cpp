@@ -792,14 +792,14 @@ BOOL KoopaTroopa::AdvanceNormalState() {
     AdvanceAngleThenCurrentFunc();
     if (IsPushedIntoSurface() != 0) {
         AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, 0);
-        func_v55();
+        BurstAndRequestEnd();
         return 1;
     }
     if (mStateNumber == 2) {
         RefreshFallSlowdownAndAddRipple(-0x240);
     } else if (mStateNumber == 3 || mStateNumber == 4) {
         if (TryCreateEmittersAtEndPos(&mPos) != 0) {
-            func_v55();
+            BurstAndRequestEnd();
             return 1;
         }
     } else {

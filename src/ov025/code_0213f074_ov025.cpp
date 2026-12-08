@@ -62,7 +62,7 @@ BOOL LoadGessoFiles(void) {
     return TRUE;
 }
 
-s32 Gesso::TryCreateModelsOrLocateTex() {
+s32 Gesso::TryCreateModelsOrLocateTexture() {
     for (s32 i = 0; i < mUnk_104e; i++) {
         NNSG3dResFileHeader *v1 = FindSlotFileData(0x50c);
         void *v2 = FindSlotFileData(0x50b);
@@ -314,7 +314,7 @@ s32 Gesso::TryInitOnCreate() {
         mUnk_104e = 5;
         v1 = 0xe0;
     }
-    if (func_v13(v1, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(v1, data_0208b720) == 0) {
         return FALSE;
     }
     if (mKindNumber == 0x91) {

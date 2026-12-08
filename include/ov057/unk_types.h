@@ -29,7 +29,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     BOOL AdvanceSinkToTarget(s32 a);
     BOOL AdvanceUntilGroundPounded(s32 a);
@@ -122,7 +122,7 @@ public:
     virtual ~Wanwan() {}
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual void ReactToEnemyContact();
     virtual void ReactToPlayerAttack();

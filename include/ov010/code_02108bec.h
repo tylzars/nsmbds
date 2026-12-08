@@ -29,8 +29,8 @@ public:
     virtual ~SlotPlayer();
     BOOL TryStartBlockedWithAnimation(s32 b);
     virtual s32 TryInitOnCreate();
-    virtual void func_v18(s32 a);
-    virtual void func_v19(s32 a);
+    virtual void SetPosX(s32 a);
+    virtual void AddPosX(s32 a);
     virtual void RefreshContactFlags(BOOL a);
     virtual BOOL Release();
     virtual void NotifyEndRequested();
@@ -87,7 +87,7 @@ public:
     void ResetState();
     void RefreshPosZFromRotationAngle();
     void UpdatePosZUnlessFlagged();
-    virtual BOOL TryCreateModelsOrLocateTex();
+    virtual BOOL TryCreateModelsOrLocateTexture();
     void AdvanceAfterMoveFunc();
     void SetAfterMoveFunc(Unk02020608Fn0 b);
     void AdvanceTargetSpeedFunc();
@@ -130,7 +130,7 @@ public:
     virtual void StartApproachTargetPosAndFlag(Vector *b);
     virtual BOOL TryClaimForApproach();
     BOOL IsFreeForApproach();
-    virtual BOOL func_v56();
+    virtual BOOL IsUpKeyDownInGroundMove();
     virtual void SetDrivenPosXAndAnglePerCall(s32 b, s16 c);
     virtual void StartApproachTargetPosAndColor(Vector *b);
     virtual void StartStopInPlaceAction();

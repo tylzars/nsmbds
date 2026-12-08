@@ -73,7 +73,7 @@ BOOL LoadNetNokonokoFiles(void) {
     return TRUE;
 }
 
-s32 NetNokonoko::TryCreateModelsOrLocateTex() {
+s32 NetNokonoko::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x599);
     void *v2 = FindSlotFileData(0x598);
     if (mNetNokonokoNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0) {
@@ -277,7 +277,7 @@ BOOL NetNokonoko::func_ov034_02142660(s32 a) {
 }
 
 s32 NetNokonoko::TryInitOnCreate() {
-    if (func_v13(0xa0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0xa0, data_0208b720) == 0) {
         return FALSE;
     }
     mStompSoundId = 0x6f;

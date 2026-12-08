@@ -47,7 +47,7 @@ BOOL LoadDamagingEdgeMoverFiles() {
     return TRUE;
 }
 
-s32 DamagingEdgeMover::TryCreateModelsOrLocateTex() {
+s32 DamagingEdgeMover::TryCreateModelsOrLocateTexture() {
     return mNinePartTextureParts->TryLocateAllNinePartQuadTexture();
 }
 
@@ -525,7 +525,7 @@ const ColliderParams gDamagingEdgeSpanColliderParams = {0, 0, 0, 0x8000, 4, 0, 0
 ProcessKindRecord gDamagingEdgeMoverRecord = {{CreateDamagingEdgeMover, 0xa8, 0xcf}, LoadDamagingEdgeMoverFiles};
 
 s32 DamagingEdgeMover::TryInitOnCreate() {
-    if (!func_v13(0x40, data_0208b720)) {
+    if (!TryCreateFittedHeap(0x40, data_0208b720)) {
         return FALSE;
     }
     mPendingReactions = 1;

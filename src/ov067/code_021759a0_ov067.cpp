@@ -278,7 +278,7 @@ BOOL BigPukupuku::func_ov067_02175cfc() {
     return TRUE;
 }
 
-s32 BigPukupuku::TryCreateModelsOrLocateTex() {
+s32 BigPukupuku::TryCreateModelsOrLocateTexture() {
     return mModel.TryInitModelAndAnm(FindSlotFileData(0x4bf), FindSlotFileData(0x4be), 0, 0, 0) != 0;
 }
 
@@ -294,7 +294,7 @@ s32 BigPukupuku::TryInitOnCreate() {
             return FALSE;
         }
     }
-    if (func_v13(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return FALSE;
     }
     mScale.x = 0x4330;

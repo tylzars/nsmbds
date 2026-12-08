@@ -32,7 +32,7 @@ EfWater::EfWater() {}
 
 EfWater::~EfWater() {}
 
-s32 EfWater::TryCreateModelsOrLocateTex() {
+s32 EfWater::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x4f8);
     void *v2 = FindSlotFileData(0x4f6);
     if (mEfWaterNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
@@ -43,7 +43,7 @@ s32 EfWater::TryCreateModelsOrLocateTex() {
 }
 
 s32 EfWater::TryInitOnCreate() {
-    if (func_v13(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return 0;
     }
     mEfWaterNsbmdAndNsbca.mUnk_90.func_0201fe74(0x40000000);

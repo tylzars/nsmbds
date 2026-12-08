@@ -20,7 +20,7 @@ Process *func_ov009_020d8fb4(void) {
 const s32 data_ov009_020d9928[2] = {0xb1d9c, 0x130d9c};
 
 s32 SHana::TryInitOnCreate() {
-    return func_v13(0x80, data_0208b720);
+    return TryCreateFittedHeap(0x80, data_0208b720);
 }
 
 void func_ov009_020d8f1c(SHana *a) {
@@ -34,7 +34,7 @@ void func_ov009_020d8f1c(SHana *a) {
     a->mTriggerObject = NULL;
 }
 
-s32 SHana::TryCreateModelsOrLocateTex() {
+s32 SHana::TryCreateModelsOrLocateTexture() {
     if (mUnk_08 == 0) {
         void *v1 = FindSlotFileData(0x5c7);
         void *v2 = FindSlotFileData(0x5c6);

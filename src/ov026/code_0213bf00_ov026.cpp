@@ -296,7 +296,7 @@ BOOL LoadHanabiFiles(void) {
     return TRUE;
 }
 
-s32 Hanabi::TryCreateModelsOrLocateTex() {
+s32 Hanabi::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x516);
     void *v2 = FindSlotFileData(0x515);
     if (mHanabiNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
@@ -312,7 +312,7 @@ s32 Hanabi::TryCreateModelsOrLocateTex() {
 }
 
 s32 Hanabi::TryInitOnCreate() {
-    if (func_v13(0xa0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0xa0, data_0208b720) == 0) {
         return FALSE;
     }
     mScale.x = 0x1000;

@@ -26,7 +26,7 @@ Process *func_ov009_020d8c1c(void) {
 }
 
 s32 SLogo::TryInitOnCreate() {
-    return func_v13(0x40, data_0208b720);
+    return TryCreateFittedHeap(0x40, data_0208b720);
 }
 
 void func_ov009_020d8bb8(SLogo *a) {
@@ -39,7 +39,7 @@ void func_ov009_020d8bb8(SLogo *a) {
     a->SetState(0);
 }
 
-s32 SLogo::TryCreateModelsOrLocateTex() {
+s32 SLogo::TryCreateModelsOrLocateTexture() {
     void *v1 = FindSlotFileData(0x5c9);
     return mSLogoNsbmd.InitModelRenderObject((NNSG3dResFileHeader *) v1, 0, 0) != 0;
 }

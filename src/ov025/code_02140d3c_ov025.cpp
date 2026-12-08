@@ -26,7 +26,7 @@ Process *func_ov025_0214139c(void) {
     return new UnkStruct_02140d3c;
 }
 
-s32 UnkStruct_02140d3c::TryCreateModelsOrLocateTex() {
+s32 UnkStruct_02140d3c::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x50c);
     void *v2 = FindSlotFileData(0x50b);
     return mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
@@ -85,7 +85,7 @@ BOOL UnkStruct_02140d3c::func_ov025_021410a4() {
 }
 
 s32 UnkStruct_02140d3c::TryInitOnCreate() {
-    if (func_v13(0x60, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x60, data_0208b720) == 0) {
         return FALSE;
     }
     mFlags = 0x230;

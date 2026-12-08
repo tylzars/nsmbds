@@ -41,14 +41,14 @@ SFlag::SFlag() {
 
 SFlag::~SFlag() {}
 
-s32 SFlag::TryCreateModelsOrLocateTex() {
+s32 SFlag::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *a = FindSlotFileData(0x5c5);
     void *b = FindSlotFileData(0x5c4);
     return mSFlagNsbmdAndNsbca.TryInitModelAndAnm(a, b, 0, 0, 0) != 0;
 }
 
 s32 SFlag::TryInitOnCreate() {
-    if (func_v13(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return 0;
     }
     data_ov012_02132548 = 0;

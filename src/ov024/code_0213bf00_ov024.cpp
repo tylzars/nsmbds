@@ -512,7 +512,7 @@ BOOL Karon::func_ov024_0213c664() {
     return FALSE;
 }
 
-s32 Karon::TryCreateModelsOrLocateTex() {
+s32 Karon::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x568);
     void *v2 = FindSlotFileData(0x567);
     if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
@@ -551,7 +551,7 @@ void Karon::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
 }
 
 s32 Karon::TryInitOnCreate() {
-    if (func_v13(0xa0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0xa0, data_0208b720) == 0) {
         return FALSE;
     }
     if (mKindNumber == 0x37) {

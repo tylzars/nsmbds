@@ -63,7 +63,7 @@ static inline s32 func_0204ccec_inline(Process *v1, Heap *v2) {
         AllocFromHeapEx(v2, 16, 16);
     }
     f = SetCurrentHeap(v2);
-    r = v1->TryCreateModelsOrLocateTex();
+    r = v1->TryCreateModelsOrLocateTexture();
     SetCurrentHeap(f);
     if (t == 0) {
         if (AllocFromHeapEx(v2, 16, 16) == 0) {
@@ -180,7 +180,7 @@ Process *Process::GetParent() {
     return 0;
 }
 
-s32 Process::func_v13(u32 size, Heap *parentHeap) {
+s32 Process::TryCreateFittedHeap(u32 size, Heap *parentHeap) {
     Heap *f;
     Heap *trialHeap;
     u32 r6;
@@ -201,7 +201,7 @@ s32 Process::func_v13(u32 size, Heap *parentHeap) {
                 AllocFromHeapEx(trialHeap, 16, 16);
             }
             f = SetCurrentHeap(trialHeap);
-            r5 = TryCreateModelsOrLocateTex();
+            r5 = TryCreateModelsOrLocateTexture();
             SetCurrentHeap(f);
             if (t == 0) {
                 if (AllocFromHeapEx(trialHeap, 16, 16) == 0) {
@@ -230,7 +230,7 @@ s32 Process::func_v13(u32 size, Heap *parentHeap) {
             AllocFromHeapEx(trialHeap, 16, 16);
         }
         d = SetCurrentHeap(trialHeap);
-        r5 = TryCreateModelsOrLocateTex();
+        r5 = TryCreateModelsOrLocateTexture();
         SetCurrentHeap(d);
         if (size == 0) {
             if (AllocFromHeapEx(trialHeap, 16, 16) == 0) {
@@ -257,7 +257,7 @@ s32 Process::func_v13(u32 size, Heap *parentHeap) {
                 DeleteHeap(trialHeap);
                 trialHeap = 0;
                 f = SetCurrentHeap(r4);
-                r5 = TryCreateModelsOrLocateTex();
+                r5 = TryCreateModelsOrLocateTexture();
                 SetCurrentHeap(f);
                 if (r5 == 0) {
                     DeleteHeap(r4);
@@ -283,7 +283,7 @@ s32 Process::func_v13(u32 size, Heap *parentHeap) {
     return 0;
 }
 
-s32 Process::func_v14(u32 size, Heap *parentHeap) {
+s32 Process::TryCreateExactHeap(u32 size, Heap *parentHeap) {
     Heap *newHeap;
     s32 hookResult;
 
@@ -307,7 +307,7 @@ s32 Process::func_v14(u32 size, Heap *parentHeap) {
     return 0;
 }
 
-s32 Process::TryCreateModelsOrLocateTex() {
+s32 Process::TryCreateModelsOrLocateTexture() {
     return 1;
 }
 

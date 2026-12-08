@@ -279,7 +279,7 @@ BOOL BossPackun::LoadBossPackunFiles() {
     return 1;
 }
 
-s32 BossPackun::TryCreateModelsOrLocateTex() {
+s32 BossPackun::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFile = FindSlotFileData(0x4dd);
     void *animFile = FindSlotFileData(0x4dc);
     return mModelAndAnimation.TryInitModelAndAnmEntries(modelFile, animFile, 0, 0, 0) != 0;
@@ -1975,7 +1975,7 @@ s32 BossPackun::DrawObject() {
 }
 
 s32 BossPackun::TryInitOnCreate() {
-    if (func_v13(0xc0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0xc0, data_0208b720) == 0) {
         return 0;
     }
     SetRenderObjectCallback(ApplyJointRotations);

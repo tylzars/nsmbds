@@ -350,7 +350,7 @@ BOOL Hojiro::AdvanceDefeatedFlightState() {
     return TRUE;
 }
 
-s32 Hojiro::TryCreateModelsOrLocateTex() {
+s32 Hojiro::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x524);
     void *v2 = FindSlotFileData(0x523);
     return mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
@@ -371,7 +371,7 @@ void Hojiro::func_ov078_02179e34() {
 }
 
 s32 Hojiro::TryInitOnCreate() {
-    if (func_v13(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return FALSE;
     }
     u32 v1 = mUnk_08;

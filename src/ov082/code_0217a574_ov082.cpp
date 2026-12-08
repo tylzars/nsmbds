@@ -219,7 +219,7 @@ BOOL LoadGabonFilesAndIYukidamaNsbmd(void) {
     return TRUE;
 }
 
-s32 UnkStruct_0217babc::TryCreateModelsOrLocateTex() {
+s32 UnkStruct_0217babc::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x506);
     void *v2 = FindSlotFileData(0x505);
     if (mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
@@ -229,7 +229,7 @@ s32 UnkStruct_0217babc::TryCreateModelsOrLocateTex() {
 }
 
 s32 UnkStruct_0217babc::TryInitOnCreate() {
-    if (func_v13(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return FALSE;
     }
     func_0205a2d8(mUnk_3f4.mUnk_58, 1, 0x80);

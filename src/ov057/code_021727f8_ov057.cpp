@@ -39,7 +39,7 @@ BOOL LoadWPileNsbtxAndWanwanFiles(void) {
     return TRUE;
 }
 
-s32 WanwanAnchor::TryCreateModelsOrLocateTex() {
+s32 WanwanAnchor::TryCreateModelsOrLocateTexture() {
     return mQuad.TryLocateWPileTexture();
 }
 
@@ -208,7 +208,7 @@ s32 WanwanAnchor::TryInitOnCreate() {
     if (savedCount >= 3) {
         return FALSE;
     }
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     mReleaseKind = 1;

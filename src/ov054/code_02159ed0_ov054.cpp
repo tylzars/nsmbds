@@ -51,7 +51,7 @@ BOOL LoadFlyingBlockFiles(void) {
     return 1;
 }
 
-s32 FlyingBlock::TryCreateModelsOrLocateTex() {
+s32 FlyingBlock::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x5b4);
     void *v2 = FindSlotFileData(0x5b3);
     if (mPataBlockNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
@@ -271,7 +271,7 @@ s32 FlyingBlock::TryInitOnCreate() {
     if (gTileMapView->IsTileChanged(mTilePos.mX, mTilePos.mY) != 0) {
         return 0;
     }
-    if (func_v13(0x60, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x60, data_0208b720) == 0) {
         return 0;
     }
     u32 v1 = mUnk_08;

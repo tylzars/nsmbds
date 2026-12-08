@@ -45,7 +45,7 @@ BOOL LoadRockingMushroomFiles(void) {
     return ResetNextZIndex();
 }
 
-s32 RockingMushroom::TryCreateModelsOrLocateTex() {
+s32 RockingMushroom::TryCreateModelsOrLocateTexture() {
     return mDrawer.TryLocateTextures(mTextureTableIndex);
 }
 
@@ -144,7 +144,7 @@ s32 RockingMushroom::TryInitOnCreate() {
     s32 halfWidth;
     creationValue = mUnk_08;
     mTextureTableIndex = (creationValue & 0x800000) >> 23;
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     if (UnkStruct_021256bc::TryInitOnCreate() == 0) {

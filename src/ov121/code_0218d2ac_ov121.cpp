@@ -25,7 +25,7 @@ BOOL LoadBigIronBallNsbmd(void) {
     return TRUE;
 }
 
-s32 BigIronBall::TryCreateModelsOrLocateTex() {
+s32 BigIronBall::TryCreateModelsOrLocateTexture() {
     if (!mBigIronBallNsbmd.InitModelRenderObject(FindSlotFileData(0x4bd), 0, 0)) {
         return 0;
     }
@@ -180,7 +180,7 @@ BOOL func_ov121_0218d700(Collider *a, Collider *b) {
 }
 
 s32 BigIronBall::TryInitOnCreate() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return 0;
     }
     if (data_ov000_020ca2a4.mUnk_00b[0] != 0) {

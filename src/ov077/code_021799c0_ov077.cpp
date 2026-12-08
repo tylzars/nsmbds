@@ -900,7 +900,7 @@ BOOL Wakaba::AdvanceNormalState() {
     return TRUE;
 }
 
-s32 Wakaba::TryCreateModelsOrLocateTex() {
+s32 Wakaba::TryCreateModelsOrLocateTexture() {
     if (mModel.InitModelRenderObject(FindSlotFileData(0x60b), 0, 0) == 0) {
         return FALSE;
     }
@@ -911,7 +911,7 @@ s32 Wakaba::TryCreateModelsOrLocateTex() {
 }
 
 s32 Wakaba::TryInitOnCreate() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     func_0205a2d8(mModel.mUnk_58, 1, 0x80);

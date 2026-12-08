@@ -26,7 +26,7 @@ BOOL func_ov100_02187a88(void) {
     return ResetNextZIndex();
 }
 
-s32 UnkStruct_02189664::TryCreateModelsOrLocateTex() {
+s32 UnkStruct_02189664::TryCreateModelsOrLocateTexture() {
     return mUnk_3f4.InitModelRenderObject(FindSlotFileData(gFileIdsOv100[mUnk_56f & 1]), 0, 0) != 0;
 }
 
@@ -87,7 +87,7 @@ s32 UnkStruct_02189664::TryInitOnCreate() {
     if (UnkStruct_021256bc::TryInitOnCreate() == 0) {
         return FALSE;
     }
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     mScale.x = 0x1000;

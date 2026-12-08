@@ -25,7 +25,7 @@ _ZN8Bosspuku21ReactToBlueShellSlideEv kind:function(arm,size=0x144) addr:0x02131
 _ZN8Bosspuku17ReactToProjectileEv kind:function(arm,size=0xc0) addr:0x02131c88
 _ZN8Bosspuku24ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function(arm,size=0x41c) addr:0x02131d48
 _ZN8Bosspuku21AddDamageAndStartHurtEi kind:function(arm,size=0x104) addr:0x02132164
-_ZN8Bosspuku26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x94) addr:0x02132268
+_ZN8Bosspuku30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x94) addr:0x02132268
 _ZN8Bosspuku17LoadBosspukuFilesEv kind:function(arm,size=0x48) addr:0x021322fc
 _Z14CreateBosspukuv kind:function(arm,size=0x5c) addr:0x02132344
 gBosspukuKnockBackSpeed kind:data(any) addr:0x021323a0

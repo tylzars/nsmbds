@@ -16,7 +16,7 @@ public:
     Donketu() {}
     virtual ~Donketu() {}
     virtual s32 TryInitOnCreate();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual void ReactToMovingPlayer();
     virtual void func_v47();

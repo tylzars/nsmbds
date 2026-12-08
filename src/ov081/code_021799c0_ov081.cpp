@@ -46,7 +46,7 @@ BOOL LoadPakkunFilesAndBubbleNsbmd(void) {
     return TRUE;
 }
 
-s32 UnkStruct_0217b728::TryCreateModelsOrLocateTex() {
+s32 UnkStruct_0217b728::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x5b2);
     void *v2 = FindSlotFileData(0x5b1);
     if (mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
@@ -164,7 +164,7 @@ BOOL UnkStruct_0217b728::func_ov081_0217a1f8(s32 a) {
 }
 
 s32 UnkStruct_0217b728::TryInitOnCreate() {
-    if (func_v13(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return FALSE;
     }
     mCollider.SetupCollider(this, &data_ov081_0217b650, 0);

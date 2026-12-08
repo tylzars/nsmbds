@@ -38,7 +38,7 @@ public:
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
 
     /* 3f4 */ UnkStruct_02019948 mWMarutaNsbmd;
@@ -79,7 +79,7 @@ public:
     virtual ~WaterlandUzu();
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
-    virtual s32 TryCreateModelsOrLocateTex();
+    virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     BOOL func_ov087_0217eba4(s32 a);
     BOOL func_ov087_0217ec48(s32 a);

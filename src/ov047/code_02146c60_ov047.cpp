@@ -59,7 +59,7 @@ s32 Dossy::TryInitOnCreate() {
             }
         }
     }
-    if (func_v13(0xa0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0xa0, data_0208b720) == 0) {
         return 0;
     }
     mDossyNsbmdAndNsbca.StartAnimationBlend(0, 10, 0, 0x800, 0);
@@ -127,7 +127,7 @@ s32 Dossy::TryInitOnCreate() {
     return 1;
 }
 
-s32 Dossy::TryCreateModelsOrLocateTex() {
+s32 Dossy::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x4f5);
     return mDossyNsbmdAndNsbca.TryInitModelAndAnmEntries(v1, FindSlotFileData(0x4f4), 0, 0, 0) != 0;
 }

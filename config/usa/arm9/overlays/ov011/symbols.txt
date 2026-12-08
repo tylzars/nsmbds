@@ -53,7 +53,7 @@ _ZN15SlotPlayerState29StartApproachTargetPosAndFlagEP6Vector kind:function(arm,s
 _ZN15SlotPlayerState19TryClaimForApproachEv kind:function(arm,size=0x8) addr:0x0212bfc4
 _ZN15SlotPlayerState8func_v58Ev kind:function(arm,size=0x8) addr:0x0212bfcc
 _ZN15SlotPlayerState8func_v57Ev kind:function(arm,size=0x8) addr:0x0212bfd4
-_ZN15SlotPlayerState8func_v56Ev kind:function(arm,size=0x8) addr:0x0212bfdc
+_ZN15SlotPlayerState23IsUpKeyDownInGroundMoveEv kind:function(arm,size=0x8) addr:0x0212bfdc
 _ZN15SlotPlayerState28SetDrivenPosXAndAnglePerCallEis kind:function(arm,size=0x4) addr:0x0212bfe4
 _ZN15SlotPlayerState30StartApproachTargetPosAndColorEP6Vector kind:function(arm,size=0x4) addr:0x0212bfe8
 _ZN15SlotPlayerState22StartStopInPlaceActionEv kind:function(arm,size=0x4) addr:0x0212bfec

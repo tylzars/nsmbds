@@ -302,12 +302,12 @@ void RotatingPlatform::SetRenderObjectCallback(NNSG3dSbcCallBackFunc callback) {
     mModel.SetRenderObjectCallback(callback, 0, 6, 2);
 }
 
-s32 RotatingPlatform::TryCreateModelsOrLocateTex() {
+s32 RotatingPlatform::TryCreateModelsOrLocateTexture() {
     return mModel.InitModelRenderObject(FindSlotFileData(0xc70d05d6), 0, 0) != 0;
 }
 
 s32 RotatingPlatform::TryInitOnCreate() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return 0;
     }
     func_0205a2d8(mModel.mUnk_58, 1, 0x80);

@@ -404,12 +404,12 @@ void KoopaKey::StopBeingThrown() {
     SetCurrentFunc(&data_ov040_02146c40);
 }
 
-s32 KoopaKey::TryCreateModelsOrLocateTex() {
+s32 KoopaKey::TryCreateModelsOrLocateTexture() {
     return mModel.InitModelRenderObject(FindSlotFileData(0x575), 0, 0) != 0;
 }
 
 s32 KoopaKey::TryInitOnCreate() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return 0;
     }
     mEndBoundsSize.mX = 0x20;

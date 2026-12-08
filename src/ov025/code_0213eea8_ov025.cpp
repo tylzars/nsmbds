@@ -22,14 +22,14 @@ BOOL LoadObjWakameFiles(void) {
     return TRUE;
 }
 
-s32 ObjWakame::TryCreateModelsOrLocateTex() {
+s32 ObjWakame::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x5af);
     void *v2 = FindSlotFileData(0x5ae);
     return mModel.TryInitModelAndAnm(v1, v2, 0, 0, 3) != 0;
 }
 
 s32 ObjWakame::TryInitOnCreate() {
-    if (func_v13(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return FALSE;
     }
     mScale.x = 0x2400;

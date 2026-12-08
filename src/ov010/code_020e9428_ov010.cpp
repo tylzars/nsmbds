@@ -12,7 +12,7 @@ inline Vector::Vector() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
-s32 RiderPlatform::TryCreateModelsOrLocateTex() {
+s32 RiderPlatform::TryCreateModelsOrLocateTexture() {
     return mThreePartQuad.TryLocateTextureById(0xc70b0596);
 }
 
@@ -83,7 +83,7 @@ s32 RiderPlatform::AdvanceLineAndRiders(s32 a) {
 }
 
 s32 RiderPlatform::TryInitOnCreate() {
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return 0;
     }
     mPendingReactions = 1;

@@ -110,7 +110,7 @@ BOOL LoadSFlagNsbmdAndNsbca(void) {
     return 1;
 }
 
-s32 CheckpointFlag::TryCreateModelsOrLocateTex() {
+s32 CheckpointFlag::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x5c5);
     void *v2 = FindSlotFileData(0x5c4);
     return mSFlagNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
@@ -131,7 +131,7 @@ BOOL CheckpointFlag::IsPlayerOnOtherSide() {
 }
 
 s32 CheckpointFlag::TryInitOnCreate() {
-    if (func_v13(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return 0;
     }
     mPathProgressTracker.InitForOwner(this);

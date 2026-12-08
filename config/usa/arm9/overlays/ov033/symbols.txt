@@ -34,7 +34,7 @@ _ZN7Wiggler22AdvanceMoveAlongGroundEv kind:function(arm,size=0x238) addr:0x02143
 _ZN7Wiggler18AdvanceCurrentFuncEv kind:function(arm,size=0x3c) addr:0x02144184
 _ZN7Wiggler14SetCurrentFuncEMS_FivE kind:function(arm,size=0x9c) addr:0x021441c0
 _Z16LoadWigglerFilesv kind:function(arm,size=0x64) addr:0x0214425c
-_ZN7Wiggler26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x11c) addr:0x021442c0
+_ZN7Wiggler30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x11c) addr:0x021442c0
 _Z13CreateWigglerv kind:function(arm,size=0x11c) addr:0x021443dc
 gReverseAngleSteps kind:data(any) addr:0x021444f8
 gFacingAnglesY kind:data(any) addr:0x021444fc

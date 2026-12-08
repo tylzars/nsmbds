@@ -25,13 +25,13 @@ BOOL LoadSquareLiftNsbmd(void) {
     return TRUE;
 }
 
-s32 SquareLift::TryCreateModelsOrLocateTex() {
+s32 SquareLift::TryCreateModelsOrLocateTexture() {
     return mSquareLiftNsbmd.InitModelRenderObject(FindSlotFileData(0x5d7), 0, 0) != 0;
 }
 
 s32 SquareLift::TryInitOnCreate() {
     func_ov100_0218581c();
-    if (func_v13(0x40, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     if (Lift::TryInitOnCreate() == 0) {

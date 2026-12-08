@@ -29,7 +29,7 @@ BOOL func_ov040_02143b04(void) {
     return 1;
 }
 
-s32 UnkStruct_02146734::TryCreateModelsOrLocateTex() {
+s32 UnkStruct_02146734::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFile = FindSlotFileData(0x57e);
     void *animationFile = FindSlotFileData(0x57d);
     if (mModel.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) == 0) {
@@ -690,7 +690,7 @@ s32 UnkStruct_02146734::TryInitOnCreate() {
     mKind = creationParam & 0xf;
     mFormIndex = (creationParam >> 4) & 1;
     mZoneId = (creationParam >> 20) & 0xff;
-    if (func_v13(data_ov040_0214646c[mFormIndex], data_0208b720) == 0) {
+    if (TryCreateFittedHeap(data_ov040_0214646c[mFormIndex], data_0208b720) == 0) {
         return FALSE;
     }
     if (mFormIndex == 0) {

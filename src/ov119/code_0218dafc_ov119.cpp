@@ -24,7 +24,7 @@ BOOL func_ov119_0218df34(void) {
     return TRUE;
 }
 
-s32 UnkStruct_0218e194::TryCreateModelsOrLocateTex() {
+s32 UnkStruct_0218e194::TryCreateModelsOrLocateTexture() {
     s32 i;
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x5e3);
     if (mTHeadNsbmdAndTHanachanHeadNsbca.TryInitModelAndAnm(v1, FindSlotFileData(0x5e2), 0, 0, 0) == 0) {
@@ -52,7 +52,7 @@ s32 UnkStruct_0218e194::GetHomeY(s32 x) {
 s32 UnkStruct_0218e194::TryInitOnCreate() {
     Vector v1;
     s32 i;
-    if (func_v13(0xa0, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0xa0, data_0208b720) == 0) {
         return FALSE;
     }
     mUnk_3f4.TryStartOnPath(mUnk_08 & 0xf, &mUnk_424, &mVelocity, &mMoveSpeed, 0, 0);

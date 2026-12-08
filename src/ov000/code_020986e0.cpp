@@ -485,7 +485,7 @@ BOOL ReactiveObject::AdvanceNormalState() {
     return TRUE;
 }
 
-BOOL ReactiveObject::func_v22() {
+BOOL ReactiveObject::AdvanceUnusedState() {
     return TRUE;
 }
 
@@ -521,11 +521,11 @@ BOOL ReactiveObject::AdvanceSoundStartedFlightState() {
     return TRUE;
 }
 
-BOOL ReactiveObject::func_v64() {
+BOOL ReactiveObject::ClearContactHandler() {
     mCollider.mUnk_14.mContactCallback = 0;
 }
 
-void ReactiveObject::func_v65() {
+void ReactiveObject::FlipFacingAndRestoreContactHandler() {
     mFacing ^= 1;
     mVelocity.x = -mVelocity.x;
     mCollider.mUnk_14.mContactCallback = (Unk020a4820Fn) func_ov000_02098c78;
@@ -536,7 +536,7 @@ void ReactiveObject::func_ov000_020a020c() {
         return;
     }
     mBehaviorState = 4;
-    func_v64();
+    ClearContactHandler();
 }
 
 void ReactiveObject::func_ov000_020a01b4() {
@@ -544,7 +544,7 @@ void ReactiveObject::func_ov000_020a01b4() {
     mDepthIndex ^= 1;
     mCollider.mUnk_a4 = data_ov000_020c1f38[mDepthIndex];
     mPos.z = data_ov000_020c1f58[mDepthIndex];
-    func_v65();
+    FlipFacingAndRestoreContactHandler();
 }
 
 BOOL ReactiveObject::func_v25(ReactiveObject *a, s32 b, s32 c, s32 d) {
@@ -683,7 +683,7 @@ BOOL ReactiveObject::AdvanceBeingCarriedState() {
         }
         if (IsPushedIntoSurface()) {
             AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, p->mOwnerSlot);
-            func_v55();
+            BurstAndRequestEnd();
             return 1;
         }
         mTargetVelocity.x = data_ov000_020c4ec4[mFacing] * 0x6000;
@@ -724,7 +724,7 @@ void ReactiveObject::StopBeingThrown() {
     mFlags &= 0xfffe;
 }
 
-BOOL ReactiveObject::func_v27() {
+BOOL ReactiveObject::AdvanceThrownInPlaceState() {
     AdvanceVisualsAfterMove();
     return TRUE;
 }
@@ -734,7 +734,7 @@ BOOL ReactiveObject::AdvanceThrownReverseKeepSpeedState() {
     if (f) {
         Vector v = ComputeVectorSum(mPos, mCenterOffset);
         if (IsSolidAtWrappedPosition(v.x, v.y)) {
-            func_v55();
+            BurstAndRequestEnd();
             return TRUE;
         }
     }
@@ -745,7 +745,7 @@ BOOL ReactiveObject::AdvanceThrownReverseKeepSpeedState() {
     func_ov000_02099040();
     if (IsPushedIntoSurface()) {
         AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
-        func_v55();
+        BurstAndRequestEnd();
         return TRUE;
     }
     u32 k = mMainTileContact.mContactFlags;
@@ -782,7 +782,7 @@ BOOL ReactiveObject::AdvanceThrownReverseKeepSpeedState() {
     return TRUE;
 }
 
-BOOL ReactiveObject::func_v29() {
+BOOL ReactiveObject::AdvanceThrownReverseHalfSpeedState() {
     AdvanceVelocityY();
     AdvancePositionByAngle();
     RefreshSurfaceVelocity();
@@ -790,7 +790,7 @@ BOOL ReactiveObject::func_v29() {
     func_ov000_02099040();
     if (IsPushedIntoSurface()) {
         AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
-        func_v55();
+        BurstAndRequestEnd();
         return TRUE;
     }
     u32 contactFlags = mMainTileContact.mContactFlags;
@@ -924,7 +924,7 @@ BOOL ReactiveObject::AdvanceSlideState() {
     if (f) {
         Vector v = ComputeVectorSum(mPos, mCenterOffset);
         if (IsSolidAtWrappedPosition(v.x, v.y)) {
-            func_v55();
+            BurstAndRequestEnd();
             return TRUE;
         }
     }
@@ -935,7 +935,7 @@ BOOL ReactiveObject::AdvanceSlideState() {
     if (IsPushedIntoSurface()) {
         s32 v1 = mOwnerSlot;
         AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, v1);
-        func_v55();
+        BurstAndRequestEnd();
         return TRUE;
     }
     if (mIsLimitedSlide != 0) {
@@ -980,7 +980,7 @@ s32 ReactiveObject::AdvanceOnExecute() {
     if (mBehaviorState == 0) {
         AdvanceNormalState();
     } else if (mBehaviorState == 1) {
-        func_v22();
+        AdvanceUnusedState();
     } else if (mBehaviorState == 2) {
         AdvanceDefeatedFlightState();
     } else if (mBehaviorState == 3) {
@@ -990,11 +990,11 @@ s32 ReactiveObject::AdvanceOnExecute() {
     } else if (mBehaviorState == 5) {
         AdvanceBeingCarriedState();
     } else if (mBehaviorState == 6) {
-        func_v27();
+        AdvanceThrownInPlaceState();
     } else if (mBehaviorState == 7) {
         AdvanceThrownReverseKeepSpeedState();
     } else if (mBehaviorState == 8) {
-        func_v29();
+        AdvanceThrownReverseHalfSpeedState();
     } else if (mBehaviorState == 9) {
         AdvanceSlideState();
     } else {
@@ -1845,7 +1845,7 @@ void ReactiveObject::ReactToGroundPoundDive() {
     RequestEndAndAdjustEntry(1);
 }
 
-void ReactiveObject::func_v55() {
+void ReactiveObject::BurstAndRequestEnd() {
     s32 slot;
     SlotPlayer *slotPlayer;
     Vector &centerOffset = mCenterOffset;
@@ -1996,7 +1996,7 @@ void ReactiveObject::RefreshFallSlowdownAndAddRipple(s32 normalAcceleration) {
 
 void ReactiveObject::RefreshFallSlowdownOrEnd(Vector *position, s32 normalAcceleration) {
     if (TryCreateEmittersAtEndPos(position)) {
-        func_v55();
+        BurstAndRequestEnd();
         return;
     }
     if (mHasFallSlowdownEnded != 0) {
@@ -3762,7 +3762,7 @@ BOOL ReactiveObject::TryCreateEmittersAtEndPos(Vector *position) {
     return isEnding;
 }
 
-void ReactiveObject::func_v58() {
+void ReactiveObject::ClearVelocityXYAndAcceleration() {
     mVelocity.x = 0;
     mVelocity.y = 0;
     mVerticalAcceleration = 0;

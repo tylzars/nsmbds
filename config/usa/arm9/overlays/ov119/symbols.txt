@@ -9,7 +9,7 @@ _ZN18UnkStruct_0218e19410DrawObjectEv kind:function(arm,size=0x220) addr:0x0218c
 _ZN18UnkStruct_0218e19418AdvanceNormalStateEv kind:function(arm,size=0xa40) addr:0x0218d0bc
 _ZN18UnkStruct_0218e19415TryInitOnCreateEv kind:function(arm,size=0x2ec) addr:0x0218dafc
 _ZN18UnkStruct_0218e1948GetHomeYEi kind:function(arm,size=0x14) addr:0x0218dde8
-_ZN18UnkStruct_0218e19426TryCreateModelsOrLocateTexEv kind:function(arm,size=0x138) addr:0x0218ddfc
+_ZN18UnkStruct_0218e19430TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x138) addr:0x0218ddfc
 _Z19func_ov119_0218df34v kind:function(arm,size=0x50) addr:0x0218df34
 _Z19func_ov119_0218df84v kind:function(arm,size=0x15c) addr:0x0218df84
 gWaveTimerStart kind:data(any) addr:0x0218e0e0

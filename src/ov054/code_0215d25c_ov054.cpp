@@ -355,7 +355,7 @@ BOOL HammerBros::AdvanceJumpAndThrowHammers() {
             }
             mMainTileContact.RefreshSideContactFlags(0, 0);
             if (TryCreateEmittersAtEndPos(&mPos) != 0) {
-                func_v55();
+                BurstAndRequestEnd();
             }
         }
         if (mThrowStep == 0) {
@@ -425,7 +425,7 @@ void HammerBros::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
     mModel.SetRenderObjectCallback(a, 0, 6, 2);
 }
 
-s32 HammerBros::TryCreateModelsOrLocateTex() {
+s32 HammerBros::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x514);
     void *v2 = FindSlotFileData(0x513);
     if (mModel.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
@@ -438,7 +438,7 @@ s32 HammerBros::TryInitOnCreate() {
     u32 v1 = mUnk_08;
     mDropKind = v1 & 0xf;
     mIsHighJump = (v1 >> 8) & 0xf;
-    if (func_v13(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return FALSE;
     }
     SetRenderObjectCallback(HammerBrosWriteNodeRotationY);

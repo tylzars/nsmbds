@@ -80,7 +80,7 @@ BOOL LoadWanwanFiles(void) {
     return TRUE;
 }
 
-s32 Wanwan::TryCreateModelsOrLocateTex() {
+s32 Wanwan::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x60e);
     void *v2 = FindSlotFileData(0x60d);
     if (mWanwanNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
@@ -615,7 +615,7 @@ s32 Wanwan::TryInitOnCreate() {
     if ((GetPointValue(mHomePos.x, mHomePos.y) & 0x10) != 0) {
         return FALSE;
     }
-    if (func_v13(0x80, data_0208b720) == 0) {
+    if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return FALSE;
     }
     mPendingReactions = 1;
