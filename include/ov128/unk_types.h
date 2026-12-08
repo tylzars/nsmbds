@@ -500,9 +500,7 @@ public:
     /* 54 */ s32 mLaunchVelocityY;
     /* 58 */ Rotation mRotation;
     /* 64 */ s16 mScreenPosX;
-    // the two bytes after mScreenPosX hold the second short that ProjectToScreen writes (the screen row; mScreenPosX is
-    // the first).
-    /* 66 */ u8 pad_66[0x2];
+    /* 66 */ s16 mScreenPosY;
     /* 68 */ s16 mRow;
     /* 6a */ u8 pad_6a[0x2];
     /* 6c */ u32 mObjectId;
