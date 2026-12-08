@@ -1105,7 +1105,6 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void ResetForStartCode(s32 a);
-    virtual ~UnkStruct_020d0eac();
     void LoadMainAndSubBg3();
     void NopHandler();
     void AdvanceUntilTimerOrTouch();
