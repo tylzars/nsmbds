@@ -11,11 +11,11 @@
 #include "code_02057b94.h"
 
 class Gasagoso;
-class UnkStruct_0217b918;
+class GasagosoCreator;
 class Gamaguchi;
 
 typedef BOOL (Gasagoso::*Unk021799c0Fn)();
-typedef BOOL (UnkStruct_0217b918::*Unk0217b918Fn)();
+typedef BOOL (GasagosoCreator::*Unk0217b918Fn)();
 typedef BOOL (Gamaguchi::*Unk0217bff0Fn)();
 
 class Process;
@@ -104,24 +104,24 @@ public:
     /* 607 */ s8 mCurrentFuncStep;
 };
 
-class UnkStruct_0217b918 : public ReactiveObject {
+class GasagosoCreator : public ReactiveObject {
 public:
-    virtual ~UnkStruct_0217b918() {}
+    virtual ~GasagosoCreator() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
-    void func_ov080_0217b9fc();
-    BOOL func_ov080_0217bad0();
-    void func_ov080_0217bc84(SlotPlayer *a, s32 b);
-    Process *func_ov080_0217bd28(SlotPlayer *a);
+    void RequestEndIfNoPlayerInZone();
+    BOOL AdvanceCreateWhileInRect();
+    void CreateChildPairWhenTimerEnds(SlotPlayer *a, s32 b);
+    Process *CreateChildPairNearPlayer(SlotPlayer *a);
     BOOL func_ov080_0217be58(SlotPlayer *a);
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0217b918Fn *a);
 
     /* 3f4 */ Vector mUnk_3f4;
     /* 404 */ Unk0217b918Fn *mCurrentFuncEntry;
-    /* 408 */ u16 mUnk_408;
-    /* 40a */ u16 mUnk_40a;
-    /* 40c */ u16 mUnk_40c;
+    /* 408 */ u16 mFirstCreateTimer;
+    /* 40a */ u16 mSecondCreateTimer;
+    /* 40c */ u16 mCreateCount;
     /* 40e */ u8 pad_40e;
     /* 40f */ u8 mUnk_40f;
     /* 410 */ u8 mUnk_410;
@@ -179,9 +179,9 @@ extern const s32 gLengthAccelPerCall[2];
 extern const TileBoundsRecord data_ov080_0217d29c;
 extern const TileBoundsRecord data_ov080_0217d2a8;
 extern const ColliderParams data_ov080_0217d2b4;
-extern const s32 data_ov080_0217d2d0[4];
-extern const s32 data_ov080_0217d2e0[4];
-extern const u16 data_ov080_0217d2f0[8];
+extern const s32 gGasagosoCreatorSecondChildY[4];
+extern const s32 gGasagosoCreatorFirstChildY[4];
+extern const u16 gGasagosoCreatorCreateTimers[8];
 extern const s32 data_ov080_0217d300[2];
 extern const s32 data_ov080_0217d308[2];
 extern const TileBoundsRecord data_ov080_0217d310;
@@ -203,7 +203,7 @@ extern Unk021799c0Fn gSpinWithOscillationFuncEntry;
 extern Unk021799c0Fn gCountdownThenCurveFuncEntry;
 extern Unk021799c0Fn gNearOrLengthDownFuncEntry;
 extern Unk021799c0Fn gUntilSlotObjectNearFuncEntry;
-extern Unk0217b918Fn data_ov080_0217db10;
+extern Unk0217b918Fn gGasagosoCreatorInRectFuncEntry;
 extern Unk0217bff0Fn data_ov080_0217db18;
 extern Unk0217bff0Fn data_ov080_0217db20;
 extern Unk0217bff0Fn data_ov080_0217db28;

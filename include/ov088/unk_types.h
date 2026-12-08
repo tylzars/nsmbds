@@ -181,42 +181,43 @@ public:
     /* 4d5 */ u8 pad_4d5[3];
 };
 
-class UnkStruct_02182454;
-typedef void (UnkStruct_02182454::*Unk02182454Fn)();
-typedef BOOL (UnkStruct_02182454::*Unk02182454FnA)(s32);
+class RiderStartedQuad;
+typedef void (RiderStartedQuad::*Unk02182454Fn)();
+typedef BOOL (RiderStartedQuad::*Unk02182454FnA)(s32);
 
 struct Unk02181cd0A {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+    /* 00 */ s32 mVelocityX;
+    /* 04 */ s32 mVelocityY;
 };
 
-extern const Unk02181cd0A data_ov088_02181cd0[3][4];
+extern const Unk02181cd0A gRiderStartedQuadVelocities[3][4];
 
-class UnkStruct_02182454 : public UnkStruct_021257d0 {
+class RiderStartedQuad : public UnkStruct_021257d0 {
 public:
-    virtual ~UnkStruct_02182454() {}
+    virtual ~RiderStartedQuad() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual BOOL AdvanceNormalState();
     void FlushBufferAndDrawAtRoundedPosition();
-    void func_ov088_021807cc();
-    BOOL func_ov088_021807d0(s32 a);
-    BOOL func_ov088_021808f8(s32 a);
-    BOOL func_ov088_021809f8(s32 a);
-    BOOL func_ov088_02180ab4();
+    void NopDraw();
+    BOOL AdvanceMovingState(s32 a);
+    BOOL AdvanceShownState(s32 a);
+    BOOL AdvanceHiddenState(s32 a);
+    BOOL TryCombineRiderPushedSideBit();
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02182454FnA a, s32 b);
 
-    /* 430 */ UnkStruct_020030e8 mUnk_430;
-    /* 4a0 */ Vector mUnk_4a0;
+    /* 430 */ UnkStruct_020030e8 mLine;
+    /* 4a0 */ Vector mDrawOffset;
     /* 4b0 */ Unk02182454FnA mCurrentFunc;
-    /* 4b8 */ Unk02182454Fn mUnk_4b8;
-    /* 4c0 */ Vector mUnk_4c0;
-    /* 4d0 */ s32 mUnk_4d0;
-    /* 4d4 */ s32 mUnk_4d4;
+    /* 4b8 */ Unk02182454Fn mDrawFunc;
+    /* 4c0 */ Vector mHomePos;
+    /* 4d0 */ s32 mLength;
+    /* 4d4 */ s32 mFlagGated;
     /* 4d8 */ s8 mCurrentFuncStep;
-    /* 4d9 */ u8 mUnk_4d9;
+// mIsYClamped: creation bit 20; the moving state keeps y at or below -0x128000.
+    /* 4d9 */ u8 mIsYClamped;
     /* 4da */ u8 pad_4da[2];
 };
 

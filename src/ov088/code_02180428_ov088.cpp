@@ -30,17 +30,17 @@ inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
 inline Vector::Vector() {}
 
-const Unk02181cd0A data_ov088_02181cd0[3][4] = {
+const Unk02181cd0A gRiderStartedQuadVelocities[3][4] = {
     {{0, 0x1000}, {0, -0x1000}, {0x1000, 0}, {-0x1000, 0}},
     {{0, 0x800}, {0, -0x800}, {0x800, 0}, {-0x800, 0}},
     {{0, 0x400}, {0, -0x400}, {0x400, 0}, {-0x400, 0}},
 };
 
-Process *func_ov088_02180bfc(void) {
-    return new UnkStruct_02182454();
+Process *CreateRiderStartedQuad(void) {
+    return new RiderStartedQuad();
 }
 
-BOOL UnkStruct_02182454::SetCurrentFunc(Unk02182454FnA newFunc, s32 b) {
+BOOL RiderStartedQuad::SetCurrentFunc(Unk02182454FnA newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -53,152 +53,152 @@ BOOL UnkStruct_02182454::SetCurrentFunc(Unk02182454FnA newFunc, s32 b) {
     return TRUE;
 }
 
-void UnkStruct_02182454::AdvanceCurrentFunc(s32 a) {
+void RiderStartedQuad::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-BOOL UnkStruct_02182454::func_ov088_02180ab4() {
-    LineAttachment *v1 = mUnk_430.mUnk_10;
-    while (v1 != 0) {
-        SlotPlayer *v2 = (SlotPlayer *) v1->mOwner;
-        if (v2->mGroup == 1) {
-            v2->mMoverPushedSideBits = v2->mMoverPushedSideBits | 1;
+BOOL RiderStartedQuad::TryCombineRiderPushedSideBit() {
+    LineAttachment *attachment = mLine.mUnk_10;
+    while (attachment != NULL) {
+        SlotPlayer *owner = (SlotPlayer *) attachment->mOwner;
+        if (owner->mGroup == 1) {
+            owner->mMoverPushedSideBits = owner->mMoverPushedSideBits | 1;
             return TRUE;
         }
-        v1 = v1->mNextObject;
+        attachment = attachment->mNextObject;
     }
     return FALSE;
 }
 
-BOOL UnkStruct_02182454::func_ov088_021809f8(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        mUnk_4b8 = &UnkStruct_02182454::func_ov088_021807cc;
-        mPos.x = mUnk_4c0.x;
-        mPos.y = mUnk_4c0.y;
-        mPos.z = mUnk_4c0.z;
+BOOL RiderStartedQuad::AdvanceHiddenState(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mDrawFunc = &RiderStartedQuad::NopDraw;
+        mPos.x = mHomePos.x;
+        mPos.y = mHomePos.y;
+        mPos.z = mHomePos.z;
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
-    } else if (v1 != -1) {
+    } else if (step != -1) {
         if ((gFlags & mFlagMask) != 0) {
-            SetCurrentFunc(&UnkStruct_02182454::func_ov088_021808f8, 0);
+            SetCurrentFunc(&RiderStartedQuad::AdvanceShownState, 0);
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_02182454::func_ov088_021808f8(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        mUnk_430.AddToList();
-        mUnk_4b8 = &UnkStruct_02182454::FlushBufferAndDrawAtRoundedPosition;
+BOOL RiderStartedQuad::AdvanceShownState(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mLine.AddToList();
+        mDrawFunc = &RiderStartedQuad::FlushBufferAndDrawAtRoundedPosition;
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
-    } else if (v1 != -1) {
-        if (mUnk_4d4 != 0 && (gFlags & mFlagMask) == 0) {
-            mUnk_430.RemoveFromList();
-            SetCurrentFunc(&UnkStruct_02182454::func_ov088_021809f8, 0);
-        } else if (func_ov088_02180ab4() != 0) {
-            SetCurrentFunc(&UnkStruct_02182454::func_ov088_021807d0, 0);
+    } else if (step != -1) {
+        if (mFlagGated != 0 && (gFlags & mFlagMask) == 0) {
+            mLine.RemoveFromList();
+            SetCurrentFunc(&RiderStartedQuad::AdvanceHiddenState, 0);
+        } else if (TryCombineRiderPushedSideBit() != 0) {
+            SetCurrentFunc(&RiderStartedQuad::AdvanceMovingState, 0);
         }
-        mUnk_430.RefreshPointsFromOwner();
+        mLine.RefreshPointsFromOwner();
     }
     return TRUE;
 }
 
-BOOL UnkStruct_02182454::func_ov088_021807d0(s32 a) {
-    s8 v1 = mCurrentFuncStep;
+BOOL RiderStartedQuad::AdvanceMovingState(s32 a) {
+    s8 step = mCurrentFuncStep;
     s32 b;
     const Unk02181cd0A *c;
     const Unk02181cd0A *d;
     const Unk02181cd0A *e;
     s32 f;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        u32 v3 = (mUnk_08 & 0x3000000) >> 24;
-        if (v3 >= 3) {
-            v3 = 2;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        u32 speedIndex = (mUnk_08 & 0x3000000) >> 24;
+        if (speedIndex >= 3) {
+            speedIndex = 2;
         }
-        u32 v4 = (mUnk_08 & 0x30000) >> 16;
-        const Unk02181cd0A *v5 = data_ov088_02181cd0[v3];
-        e = v5 + v4;
-        b = e->mUnk_04;
-        d = &v5[v4];
-        mVelocity.x = d->mUnk_00;
+        u32 directionIndex = (mUnk_08 & 0x30000) >> 16;
+        const Unk02181cd0A *speedRow = gRiderStartedQuadVelocities[speedIndex];
+        e = speedRow + directionIndex;
+        b = e->mVelocityY;
+        d = &speedRow[directionIndex];
+        mVelocity.x = d->mVelocityX;
         c = d;
         mVelocity.y = b;
         mVelocity.z = 0;
-        f = e->mUnk_04;
-        mTargetVelocity.x = c->mUnk_00;
+        f = e->mVelocityY;
+        mTargetVelocity.x = c->mVelocityX;
         mTargetVelocity.y = f;
         mTargetVelocity.z = 0;
-    } else if (v1 != -1) {
+    } else if (step != -1) {
         AdvancePosByVelocity();
-        if (mUnk_4d9 != 0) {
+        if (mIsYClamped != 0) {
             if (mPos.y > -0x128000) {
                 mPos.y = -0x128000;
             }
         }
-        func_ov088_02180ab4();
-        if (mUnk_4d4 != 0 && (gFlags & mFlagMask) == 0) {
-            mUnk_430.RemoveFromList();
-            SetCurrentFunc(&UnkStruct_02182454::func_ov088_021809f8, 0);
+        TryCombineRiderPushedSideBit();
+        if (mFlagGated != 0 && (gFlags & mFlagMask) == 0) {
+            mLine.RemoveFromList();
+            SetCurrentFunc(&RiderStartedQuad::AdvanceHiddenState, 0);
         }
-        mUnk_430.RefreshPointsFromOwner();
+        mLine.RefreshPointsFromOwner();
     }
     return TRUE;
 }
 
-void UnkStruct_02182454::func_ov088_021807cc() {}
+void RiderStartedQuad::NopDraw() {}
 
-ProcessKindRecord data_ov088_02182440 = {{func_ov088_02180bfc, 0xae, 0xd5}, LoadFileAndResetNextZIndex};
+ProcessKindRecord gRiderStartedQuadRecord = {{CreateRiderStartedQuad, 0xae, 0xd5}, LoadFileAndResetNextZIndex};
 
-void UnkStruct_02182454::FlushBufferAndDrawAtRoundedPosition() {
+void RiderStartedQuad::FlushBufferAndDrawAtRoundedPosition() {
     Vector position = mPos;
     position.x = position.x & -0x1000;
     position.y = position.y & -0x1000;
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    mThreePartQuad.DrawQuadsOfLength(&position, &mUnk_4a0, mUnk_4d0, 0);
+    mThreePartQuad.DrawQuadsOfLength(&position, &mDrawOffset, mLength, 0);
 }
 
-s32 UnkStruct_02182454::TryInitOnCreate() {
+s32 RiderStartedQuad::TryInitOnCreate() {
     if (UnkStruct_021257d0::TryInitOnCreate() == 0) {
         return FALSE;
     }
     mVerticalAcceleration = 0;
-    u32 v1 = mUnk_08;
-    u32 v2 = (v1 & 0xf) + 1;
-    if (v2 < 2) {
-        v2 = 2;
+    u32 creationValue = mUnk_08;
+    u32 lengthUnits = (creationValue & 0xf) + 1;
+    if (lengthUnits < 2) {
+        lengthUnits = 2;
     }
-    mUnk_4d0 = v2 << 16;
-    mUnk_4a0.x = -v2 << 15;
-    mUnk_4a0.y = 0x8000;
-    mUnk_4a0.z = 0;
+    mLength = lengthUnits << 16;
+    mDrawOffset.x = -lengthUnits << 15;
+    mDrawOffset.y = 0x8000;
+    mDrawOffset.z = 0;
     mThreePartQuad.SetupWithFlipBits(0);
-    s32 v3 = (v2 << 15) + 0x4000;
-    mUnk_430.SetupFromArgs(this, 0, 0, 0x8000, v3, -v3, 0, 0, 0);
-    mUnk_4d9 = (v1 & 0x100000) >> 20;
+    s32 edgeOffset = (lengthUnits << 15) + 0x4000;
+    mLine.SetupFromArgs(this, 0, 0, 0x8000, edgeOffset, -edgeOffset, 0, 0, 0);
+    mIsYClamped = (creationValue & 0x100000) >> 20;
     mCurrentFunc = 0;
-    u32 v4 = v1 & 0x100;
-    mUnk_4d4 = v4;
-    if (v4 != 0) {
-        mUnk_4c0.x = mPos.x;
-        mUnk_4c0.y = mPos.y;
-        mUnk_4c0.z = mPos.z;
-        SetCurrentFunc(&UnkStruct_02182454::func_ov088_021809f8, 0);
+    u32 flagGated = creationValue & 0x100;
+    mFlagGated = flagGated;
+    if (flagGated != 0) {
+        mHomePos.x = mPos.x;
+        mHomePos.y = mPos.y;
+        mHomePos.z = mPos.z;
+        SetCurrentFunc(&RiderStartedQuad::AdvanceHiddenState, 0);
     } else {
-        SetCurrentFunc(&UnkStruct_02182454::func_ov088_021808f8, 0);
+        SetCurrentFunc(&RiderStartedQuad::AdvanceShownState, 0);
     }
     return TRUE;
 }
 
-BOOL UnkStruct_02182454::AdvanceNormalState() {
+BOOL RiderStartedQuad::AdvanceNormalState() {
     if (RequestEndIfOutOfBounds(0) != 0) {
         return TRUE;
     }
@@ -206,12 +206,12 @@ BOOL UnkStruct_02182454::AdvanceNormalState() {
     return TRUE;
 }
 
-s32 UnkStruct_02182454::DrawObject() {
-    (this->*mUnk_4b8)();
+s32 RiderStartedQuad::DrawObject() {
+    (this->*mDrawFunc)();
     return TRUE;
 }
 
-s32 UnkStruct_02182454::Release() {
-    mUnk_430.RemoveFromList();
+s32 RiderStartedQuad::Release() {
+    mLine.RemoveFromList();
     return TRUE;
 }

@@ -46,30 +46,30 @@ _ZN18UnkStruct_0218762019func_ov097_02187774Ev kind:function(arm,size=0x40) addr
 _ZN18UnkStruct_0218762019func_ov097_021877b4Ei kind:function(arm,size=0x2c) addr:0x021877b4
 _ZN18UnkStruct_0218762020TryLocateWBouTextureEv kind:function(arm,size=0x30) addr:0x021877e0
 _Z13LoadWBouNsbtxv kind:function(arm,size=0x18) addr:0x02187810
-_ZN18UnkStruct_02188aacD1Ev kind:function(arm,size=0xe8) addr:0x02187828 weak
-_ZN18UnkStruct_02188aacD0Ev kind:function(arm,size=0xf0) addr:0x02187910 weak
-_ZN18UnkStruct_02188aac7ReleaseEv kind:function(arm,size=0x24) addr:0x02187a00
-_ZN18UnkStruct_02188aac10DrawObjectEv kind:function(arm,size=0x114) addr:0x02187a24
-_ZN18UnkStruct_02188aac18AdvanceNormalStateEv kind:function(arm,size=0x13c) addr:0x02187b38
-_ZN18UnkStruct_02188aac15TryInitOnCreateEv kind:function(arm,size=0x280) addr:0x02187c74
-_ZN18UnkStruct_02188aac19func_ov097_02187ef4Ei kind:function(arm,size=0x1f0) addr:0x02187ef4
-_ZN18UnkStruct_02188aac19func_ov097_021880e4Eii kind:function(arm,size=0xe8) addr:0x021880e4
-_ZN18UnkStruct_02188aac19func_ov097_021881ccEv kind:function(arm,size=0x30) addr:0x021881cc
-_ZN18UnkStruct_02188aac19func_ov097_021881fcEPiS0_S0_ kind:function(arm,size=0x98) addr:0x021881fc
-_ZN18UnkStruct_02188aac18AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x02188294
-_ZN18UnkStruct_02188aac14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x021882d0
-_ZN18UnkStruct_02188aac23SetRenderObjectCallbackEPFvP8NNSG3dRSE kind:function(arm,size=0x28) addr:0x021883b4
+_ZN16PendulumPlatformD1Ev kind:function(arm,size=0xe8) addr:0x02187828 weak
+_ZN16PendulumPlatformD0Ev kind:function(arm,size=0xf0) addr:0x02187910 weak
+_ZN16PendulumPlatform7ReleaseEv kind:function(arm,size=0x24) addr:0x02187a00
+_ZN16PendulumPlatform10DrawObjectEv kind:function(arm,size=0x114) addr:0x02187a24
+_ZN16PendulumPlatform18AdvanceNormalStateEv kind:function(arm,size=0x13c) addr:0x02187b38
+_ZN16PendulumPlatform15TryInitOnCreateEv kind:function(arm,size=0x280) addr:0x02187c74
+_ZN16PendulumPlatform18AdvanceRiderDrivenEi kind:function(arm,size=0x1f0) addr:0x02187ef4
+_ZN16PendulumPlatform15UpdateAmplitudeEii kind:function(arm,size=0xe8) addr:0x021880e4
+_ZN16PendulumPlatform20UpdateAngleFromPhaseEv kind:function(arm,size=0x30) addr:0x021881cc
+_ZN16PendulumPlatform18ComputeRiderInputsEPiS0_S0_ kind:function(arm,size=0x98) addr:0x021881fc
+_ZN16PendulumPlatform18AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x02188294
+_ZN16PendulumPlatform14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x021882d0
+_ZN16PendulumPlatform23SetRenderObjectCallbackEPFvP8NNSG3dRSE kind:function(arm,size=0x28) addr:0x021883b4
 _Z22WriteWNegiNodeRotationP8NNSG3dRS kind:function(arm,size=0x84) addr:0x021883dc
-_ZN18UnkStruct_02188aac19func_ov097_02188460EPv kind:function(arm,size=0x8) addr:0x02188460
-_ZN18UnkStruct_02188aac30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x48) addr:0x02188468
+_ZN16PendulumPlatform19SetRenderObjectUserEPv kind:function(arm,size=0x8) addr:0x02188460
+_ZN16PendulumPlatform30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x48) addr:0x02188468
 _Z26LoadWNegiNsbmdAndWBouNsbtxv kind:function(arm,size=0x28) addr:0x021884b0
 _Z19func_ov097_021884d8v kind:function(arm,size=0xd8) addr:0x021884d8
 gPointsPositiveY kind:data(any) addr:0x021885b0
 gPointsNegativeY kind:data(word[36]) addr:0x02188640
 gFileIdsOv097 kind:data(byte[6]) addr:0x021886d0
 data_ov097_021886d8 kind:data(word[3]) addr:0x021886d8
-data_ov097_021886e4 kind:data(any) addr:0x021886e4
-data_ov097_021886e8 kind:data(any) addr:0x021886e8
+gPendulumPlatformNodeAnglePerCall kind:data(any) addr:0x021886e4
+gPendulumPlatformFollowerSpeed kind:data(any) addr:0x021886e8
 __sinit_code_02185600_ov097.cpp kind:function(arm,size=0xe0) addr:0x021886f0 local
 .p__sinit_code_02185600_ov097.cpp kind:data(word) addr:0x021887d0 local
 @2652 kind:data(any) addr:0x021887e0 local
@@ -97,4 +97,4 @@ gStateAdvanceFuncsOv097 kind:bss(size=0x20) addr:0x02188be0
 gSunaStripTextureCoords kind:bss(size=0x70) addr:0x02188c00
 gSunaStripPoints kind:bss(size=0x70) addr:0x02188c70
 _ZTV18UnkStruct_02188984 kind:data(word[69]) addr:0x0218897c
-_ZTV18UnkStruct_02188aac kind:data(word[69]) addr:0x02188aa4
+_ZTV16PendulumPlatform kind:data(word[69]) addr:0x02188aa4

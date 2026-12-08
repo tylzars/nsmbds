@@ -2,22 +2,22 @@ _ZN12Unk0217472cA14DrawAtPositionEP6Vector kind:function(arm,size=0xbc) addr:0x0
 _ZN12Unk0217472cA19func_ov059_0217277cEi kind:function(arm,size=0x64) addr:0x0217277c
 _ZN12Unk0217472cA19func_ov059_021727e0Ei kind:function(arm,size=0x5b8) addr:0x021727e0
 _ZN12Unk0217472cA19func_ov059_02172d98Ei kind:function(arm,size=0x3c) addr:0x02172d98
-_ZN18UnkStruct_0217472cD1Ev kind:function(arm,size=0x70) addr:0x02172dd4 weak
-_ZN18UnkStruct_0217472cD0Ev kind:function(arm,size=0x78) addr:0x02172e44 weak
-_ZN18UnkStruct_0217472c7ReleaseEv kind:function(arm,size=0x40) addr:0x02172ebc
-_ZN18UnkStruct_0217472c10DrawObjectEv kind:function(arm,size=0x2c) addr:0x02172efc
-_ZN18UnkStruct_0217472c18AdvanceNormalStateEv kind:function(arm,size=0xec) addr:0x02172f28
-_ZN18UnkStruct_0217472c15TryInitOnCreateEv kind:function(arm,size=0x224) addr:0x02173014
-_ZN18UnkStruct_0217472c19func_ov059_02173238Ei kind:function(arm,size=0xc4) addr:0x02173238
-_ZN18UnkStruct_0217472c19func_ov059_021732fcEi kind:function(arm,size=0x110) addr:0x021732fc
-_ZN18UnkStruct_0217472c19func_ov059_0217340cEi kind:function(arm,size=0xbc) addr:0x0217340c
-_ZN18UnkStruct_0217472c19func_ov059_021734c8Ei kind:function(arm,size=0xa0) addr:0x021734c8
-_ZN18UnkStruct_0217472c19func_ov059_02173568Ev kind:function(arm,size=0xe8) addr:0x02173568
-_ZN18UnkStruct_0217472c18AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x02173650
-_ZN18UnkStruct_0217472c14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x0217368c
-_ZN18UnkStruct_0217472c30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x10) addr:0x02173770
-_Z19func_ov059_02173780v kind:function(arm,size=0x20) addr:0x02173780
-_Z19func_ov059_021737a0v kind:function(arm,size=0x40) addr:0x021737a0
+_ZN17BellowsCorkParentD1Ev kind:function(arm,size=0x70) addr:0x02172dd4 weak
+_ZN17BellowsCorkParentD0Ev kind:function(arm,size=0x78) addr:0x02172e44 weak
+_ZN17BellowsCorkParent7ReleaseEv kind:function(arm,size=0x40) addr:0x02172ebc
+_ZN17BellowsCorkParent10DrawObjectEv kind:function(arm,size=0x2c) addr:0x02172efc
+_ZN17BellowsCorkParent18AdvanceNormalStateEv kind:function(arm,size=0xec) addr:0x02172f28
+_ZN17BellowsCorkParent15TryInitOnCreateEv kind:function(arm,size=0x224) addr:0x02173014
+_ZN17BellowsCorkParent25AdvanceUntilPlayerClaimedEi kind:function(arm,size=0xc4) addr:0x02173238
+_ZN17BellowsCorkParent33AdvanceLaunchCorkThenReduceHeightEi kind:function(arm,size=0x110) addr:0x021732fc
+_ZN17BellowsCorkParent17AdvanceGrowHeightEi kind:function(arm,size=0xbc) addr:0x0217340c
+_ZN17BellowsCorkParent26AdvanceUntilBellowsContactEi kind:function(arm,size=0xa0) addr:0x021734c8
+_ZN17BellowsCorkParent22TryClaimAttachedPlayerEv kind:function(arm,size=0xe8) addr:0x02173568
+_ZN17BellowsCorkParent18AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x02173650
+_ZN17BellowsCorkParent14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x0217368c
+_ZN17BellowsCorkParent30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x10) addr:0x02173770
+_Z26LoadBellowsCorkParentFilesv kind:function(arm,size=0x20) addr:0x02173780
+_Z23CreateBellowsCorkParentv kind:function(arm,size=0x40) addr:0x021737a0
 _ZN10ObjBellowsD1Ev kind:function(arm,size=0x78) addr:0x021737e0 weak
 _ZN10ObjBellowsD0Ev kind:function(arm,size=0x80) addr:0x02173858 weak
 _ZN10ObjBellows23SetRenderObjectCallbackEPFvP8NNSG3dRSE kind:function(arm,size=0x28) addr:0x021738d8
@@ -59,7 +59,7 @@ _Z19func_ov059_02174694v kind:function(arm,size=0x44) addr:0x02174694
 @3300 kind:data(any) addr:0x02174700 local
 @3294 kind:data(any) addr:0x02174708 local
 @3325 kind:data(any) addr:0x02174710 local
-data_ov059_02174718 kind:data(any) addr:0x02174718 ambiguous
+gBellowsCorkParentRecord kind:data(any) addr:0x02174718 ambiguous
 @2994 kind:data(any) addr:0x02174838 local
 @3016 kind:data(any) addr:0x02174840 local
 @3025 kind:data(any) addr:0x02174848 local
@@ -69,6 +69,6 @@ data_ov059_02174718 kind:data(any) addr:0x02174718 ambiguous
 data_ov059_02174868 kind:data(any) addr:0x02174868 ambiguous
 @2104 kind:data(any) addr:0x02174988 local
 data_ov059_02174990 kind:data(any) addr:0x02174990 ambiguous
-_ZTV18UnkStruct_0217472c kind:data(word[69]) addr:0x02174724
+_ZTV17BellowsCorkParent kind:data(word[69]) addr:0x02174724
 _ZTV10ObjBellows kind:data(word[69]) addr:0x02174874
 _ZTV7ObjCork kind:data(word[69]) addr:0x0217499c

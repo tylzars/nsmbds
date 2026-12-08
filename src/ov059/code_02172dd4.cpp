@@ -25,24 +25,24 @@ static inline BOOL func_ov059_02173568_inline(ReactiveObject *a) {
     return a->mGroup == 1;
 }
 
-ProcessKindRecord data_ov059_02174718 = {{func_ov059_021737a0, 0xcc, 0xfb}, func_ov059_02173780};
+ProcessKindRecord gBellowsCorkParentRecord = {{CreateBellowsCorkParent, 0xcc, 0xfb}, LoadBellowsCorkParentFiles};
 
-Process *func_ov059_021737a0(void) {
-    return new UnkStruct_0217472c;
+Process *CreateBellowsCorkParent(void) {
+    return new BellowsCorkParent;
 }
 
-BOOL func_ov059_02173780(void) {
+BOOL LoadBellowsCorkParentFiles(void) {
     LoadObjBellowsNsbmd();
     LoadObjCorkNsbmd();
     LoadIDokanNsbtx();
     return TRUE;
 }
 
-s32 UnkStruct_0217472c::TryCreateModelsOrLocateTexture() {
-    return TryFillIDokanTextureParams((TextureParams *) &mUnk_3f4);
+s32 BellowsCorkParent::TryCreateModelsOrLocateTexture() {
+    return TryFillIDokanTextureParams((TextureParams *) &mDrawer);
 }
 
-BOOL UnkStruct_0217472c::SetCurrentFunc(Unk0217472cFn newFunc, s32 b) {
+BOOL BellowsCorkParent::SetCurrentFunc(Unk0217472cFn newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -55,199 +55,200 @@ BOOL UnkStruct_0217472c::SetCurrentFunc(Unk0217472cFn newFunc, s32 b) {
     return TRUE;
 }
 
-void UnkStruct_0217472c::AdvanceCurrentFunc(s32 a) {
+void BellowsCorkParent::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-BOOL UnkStruct_0217472c::func_ov059_02173568() {
-    TileContact *v1 = mUnk_42c.mAttachedContacts[0];
-    while (v1 != 0) {
-        s32 v5;
-        ReactiveObject *v3 = v1->mOwner;
-        if (v3 != 0 && func_ov059_02173568_inline(v3)) {
-            s8 v4 = v1->mOwnerSlot;
-            if ((u32) v4 < 2) {
-                v5 = v3->mPos.x;
+BOOL BellowsCorkParent::TryClaimAttachedPlayer() {
+    TileContact *contact = mBounds.mAttachedContacts[0];
+    while (contact != NULL) {
+        s32 ownerHorizontal;
+        ReactiveObject *owner = contact->mOwner;
+        if (owner != NULL && func_ov059_02173568_inline(owner)) {
+            s8 ownerSlot = contact->mOwnerSlot;
+            if ((u32) ownerSlot < 2) {
+                ownerHorizontal = owner->mPos.x;
                 Vector v2;
-                TryGetTopBounds(&v3->mMainTileContact, &v2);
-                s32 v6 = mPos.x;
-                if (v5 + v2.x > v6 - 0x10000 && v5 + v2.y < v6 + 0x10000) {
-                    if (((SlotPlayer *) v3)->TryClaimForApproach() != 0) {
-                        mUnk_4a8 = v3;
-                        mUnk_4b6 = v4;
+                TryGetTopBounds(&owner->mMainTileContact, &v2);
+                s32 centerHorizontal = mPos.x;
+                if (ownerHorizontal + v2.x > centerHorizontal - 0x10000 &&
+                    ownerHorizontal + v2.y < centerHorizontal + 0x10000) {
+                    if (((SlotPlayer *) owner)->TryClaimForApproach() != 0) {
+                        mLine = owner;
+                        mUnk_4b6 = ownerSlot;
                         return TRUE;
                     }
                 }
             }
         }
-        v1 = v1->mNextAttached[0];
+        contact = contact->mNextAttached[0];
     }
     return FALSE;
 }
 
-BOOL UnkStruct_0217472c::func_ov059_021734c8(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        mUnk_4a4->mUnk_500 = mUnk_4a4->mUnk_500 & ~3;
-    } else if (v1 != -1) {
-        u32 v2 = mUnk_4a4->mUnk_500;
-        if ((v2 & 1) != 0) {
-            mUnk_4ac = 0x200;
-            SetCurrentFunc(&UnkStruct_0217472c::func_ov059_0217340c, 0);
-        } else if ((v2 & 2) != 0) {
-            mUnk_4ac = 0x600;
-            SetCurrentFunc(&UnkStruct_0217472c::func_ov059_0217340c, 0);
+BOOL BellowsCorkParent::AdvanceUntilBellowsContact(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mBellows->mUnk_500 = mBellows->mUnk_500 & ~3;
+    } else if (step != -1) {
+        u32 bellowsBits = mBellows->mUnk_500;
+        if ((bellowsBits & 1) != 0) {
+            mHeightPerCall = 0x200;
+            SetCurrentFunc(&BellowsCorkParent::AdvanceGrowHeight, 0);
+        } else if ((bellowsBits & 2) != 0) {
+            mHeightPerCall = 0x600;
+            SetCurrentFunc(&BellowsCorkParent::AdvanceGrowHeight, 0);
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_0217472c::func_ov059_0217340c(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        mUnk_4b5 = 20;
-    } else if (v1 != -1) {
-        if (mUnk_4b5 <= 10) {
-            ObjCork *v2 = mUnk_4a0;
-            v2->mPos.y = v2->mPos.y + (mUnk_4ac << 1);
+BOOL BellowsCorkParent::AdvanceGrowHeight(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mTimer = 20;
+    } else if (step != -1) {
+        if (mTimer <= 10) {
+            ObjCork *cork = mCork;
+            cork->mPos.y = cork->mPos.y + (mHeightPerCall << 1);
         }
-        mUnk_4b0 = mUnk_4b0 + mUnk_4ac;
-        if (mUnk_4b0 >= 0xc800) {
-            SetCurrentFunc(&UnkStruct_0217472c::func_ov059_021732fc, 0);
+        mHeight = mHeight + mHeightPerCall;
+        if (mHeight >= 0xc800) {
+            SetCurrentFunc(&BellowsCorkParent::AdvanceLaunchCorkThenReduceHeight, 0);
         } else {
-            mUnk_4b5 = mUnk_4b5 - 1;
-            if (mUnk_4b5 == 0) {
-                SetCurrentFunc(&UnkStruct_0217472c::func_ov059_021734c8, 0);
+            mTimer = mTimer - 1;
+            if (mTimer == 0) {
+                SetCurrentFunc(&BellowsCorkParent::AdvanceUntilBellowsContact, 0);
             }
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_0217472c::func_ov059_021732fc(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        mUnk_4a4->RequestEnd();
-        mUnk_4a4 = 0;
-        func_ov059_021732fc_inline(mUnk_4a0);
-        mUnk_4a0 = 0;
-        Vector v2(mPos.x, mPos.y + mUnk_42c.mLocalTopLeft.mY, mPos.z + 0x1000);
-        s16 v3[3];
-        v3[0] = data_02080304[0x801];
-        v3[1] = data_02080304[0x800];
-        v3[2] = 0;
-        func_02022a7c(0x98, &v2, v3);
-        func_02022a7c(0x99, &v2, v3);
-    } else if (v1 != -1) {
-        mUnk_4b0 -= 0x2000;
-        if (mUnk_4b0 <= 0) {
-            mUnk_4b0 = 0;
-            SetCurrentFunc(&UnkStruct_0217472c::func_ov059_02173238, 0);
+BOOL BellowsCorkParent::AdvanceLaunchCorkThenReduceHeight(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mBellows->RequestEnd();
+        mBellows = NULL;
+        func_ov059_021732fc_inline(mCork);
+        mCork = NULL;
+        Vector emitterPos(mPos.x, mPos.y + mBounds.mLocalTopLeft.mY, mPos.z + 0x1000);
+        s16 angleSineCosine[3];
+        angleSineCosine[0] = data_02080304[0x801];
+        angleSineCosine[1] = data_02080304[0x800];
+        angleSineCosine[2] = 0;
+        func_02022a7c(0x98, &emitterPos, angleSineCosine);
+        func_02022a7c(0x99, &emitterPos, angleSineCosine);
+    } else if (step != -1) {
+        mHeight -= 0x2000;
+        if (mHeight <= 0) {
+            mHeight = 0;
+            SetCurrentFunc(&BellowsCorkParent::AdvanceUntilPlayerClaimed, 0);
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_0217472c::func_ov059_02173238(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
-        if (func_ov059_02173568() != 0) {
-            ReactiveObject *v2 = mUnk_4a8;
-            Vector v3 = mPos;
-            v3.y += 0x30000;
-            v3.z = -0x80000;
-            ((SlotPlayer *) v2)->StartApproachTargetPosBelow(&v3);
-            SetFlatItemIndexAndEntryId(mUnk_4b7, mUnk_4b8);
-            SetSlotEntryById(gEntryId, v2->mOwnerSlot);
+BOOL BellowsCorkParent::AdvanceUntilPlayerClaimed(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+    } else if (step != -1) {
+        if (TryClaimAttachedPlayer() != 0) {
+            ReactiveObject *claimedPlayer = mLine;
+            Vector approachPos = mPos;
+            approachPos.y += 0x30000;
+            approachPos.z = -0x80000;
+            ((SlotPlayer *) claimedPlayer)->StartApproachTargetPosBelow(&approachPos);
+            SetFlatItemIndexAndEntryId(mEntryId, mUnk_4b8);
+            SetSlotEntryById(gEntryId, claimedPlayer->mOwnerSlot);
         }
     }
     return TRUE;
 }
 
-s32 UnkStruct_0217472c::TryInitOnCreate() {
-    mUnk_4a0 = 0;
-    mUnk_4a4 = 0;
+s32 BellowsCorkParent::TryInitOnCreate() {
+    mCork = NULL;
+    mBellows = NULL;
     if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     mPendingReactions = 1;
     mPos.z = 0;
     {
-        Vector v1 = mPos;
-        v1.x += 0x1000;
-        v1.y += 0x30000;
-        v1.z -= 0x10000;
-        mUnk_4a0 = (ObjCork *) CreateWithStartValues(0xcd, 0, &v1, 0, 0, 0);
-        if (mUnk_4a0 == 0) {
+        Vector corkPos = mPos;
+        corkPos.x += 0x1000;
+        corkPos.y += 0x30000;
+        corkPos.z -= 0x10000;
+        mCork = (ObjCork *) CreateWithStartValues(0xcd, 0, &corkPos, 0, 0, 0);
+        if (mCork == NULL) {
             return FALSE;
         }
     }
-    u32 v3 = mUnk_08;
+    u32 creationValue = mUnk_08;
     {
-        s32 v4 = (s32) ((v3 & 0x1f0) >> 4) << 27 >> 11;
+        s32 v4 = (s32) ((creationValue & 0x1f0) >> 4) << 27 >> 11;
         if (v4 < 0) {
             v4 -= 0x20000;
         } else {
             v4 += 0x30000;
         }
-        Vector v2 = mPos;
-        v2.x += v4;
-        v2.y += (s32) ((v3 & 0x1f000) >> 12) << 27 >> 11;
-        mUnk_4a4 = (ObjBellows *) CreateWithStartValues(0xcb, 0, &v2, 0, 0, 0);
-        if (mUnk_4a4 == 0) {
+        Vector bellowsPos = mPos;
+        bellowsPos.x += v4;
+        bellowsPos.y += (s32) ((creationValue & 0x1f000) >> 12) << 27 >> 11;
+        mBellows = (ObjBellows *) CreateWithStartValues(0xcb, 0, &bellowsPos, 0, 0, 0);
+        if (mBellows == NULL) {
             return FALSE;
         }
     }
-    mUnk_4b7 = v3 & 0xf;
-    mUnk_4b8 = (v3 & 0xf00000) >> 20;
-    mUnk_4b0 = 0;
-    s32 v7 = mUnk_3f4.func_ov059_0217277c(mUnk_4b0);
-    mUnk_42c.InitWithBounds(this, -0x10000, v7 + 0x10000, 0x10000, 0, 0, 0, 0, 0, 0, 0);
-    mUnk_42c.AddToList();
+    mEntryId = creationValue & 0xf;
+    mUnk_4b8 = (creationValue & 0xf00000) >> 20;
+    mHeight = 0;
+    s32 v7 = mDrawer.func_ov059_0217277c(mHeight);
+    mBounds.InitWithBounds(this, -0x10000, v7 + 0x10000, 0x10000, 0, 0, 0, 0, 0, 0, 0);
+    mBounds.AddToList();
     mCurrentFunc = 0;
-    SetCurrentFunc(&UnkStruct_0217472c::func_ov059_021734c8, 0);
+    SetCurrentFunc(&BellowsCorkParent::AdvanceUntilBellowsContact, 0);
     return TRUE;
 }
 
-BOOL UnkStruct_0217472c::AdvanceNormalState() {
+BOOL BellowsCorkParent::AdvanceNormalState() {
     if (RequestEndIfOutOfBounds(0) != 0) {
         return TRUE;
     }
     AdvanceCurrentFunc(0);
-    s32 v1 = mUnk_3f4.func_ov059_0217277c(mUnk_4b0);
+    s32 v1 = mDrawer.func_ov059_0217277c(mHeight);
     {
-        PlaneVector *v6 = &mUnk_42c.mLocalTopLeft;
+        PlaneVector *v6 = &mBounds.mLocalTopLeft;
         PlaneVector v2 = *v6;
-        PlaneVector *v7 = &mUnk_42c.mLocalBottomRight;
+        PlaneVector *v7 = &mBounds.mLocalBottomRight;
         PlaneVector v3 = *v7;
         v2.mY = v1 + 0x10000;
         PlaneVector v4 = v2;
         PlaneVector v5 = v3;
-        mUnk_42c.func_ov000_020ab560(&v4, &v5, 0);
+        mBounds.func_ov000_020ab560(&v4, &v5, 0);
     }
-    mUnk_42c.RefreshBounds();
+    mBounds.RefreshBounds();
     return TRUE;
 }
 
-s32 UnkStruct_0217472c::DrawObject() {
+s32 BellowsCorkParent::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    mUnk_3f4.DrawAtPosition(&mPos);
+    mDrawer.DrawAtPosition(&mPos);
     return TRUE;
 }
 
-s32 UnkStruct_0217472c::Release() {
-    mUnk_42c.RemoveFromList();
-    if (mUnk_4a0 != 0) {
-        mUnk_4a0->RequestEnd();
+s32 BellowsCorkParent::Release() {
+    mBounds.RemoveFromList();
+    if (mCork != NULL) {
+        mCork->RequestEnd();
     }
-    if (mUnk_4a4 != 0) {
-        mUnk_4a4->RequestEnd();
+    if (mBellows != NULL) {
+        mBellows->RequestEnd();
     }
     return TRUE;
 }

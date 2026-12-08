@@ -4,5 +4,5 @@
 
 class Process;
 
-Process *func_ov059_021737a0(void);
-BOOL func_ov059_02173780(void);
+Process *CreateBellowsCorkParent(void);
+BOOL LoadBellowsCorkParentFiles(void);

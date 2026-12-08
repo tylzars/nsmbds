@@ -28,7 +28,7 @@
 - A counter and its limit swapped in one of two similar loops -> that loop's limit in its own variable
   (PathTileChain::InitDirectionCodes).
 - A flag tested twice and a shift used twice, the saved registers of the locals rotated -> a local for each, then the
-  declarations: the one in the lowest saved register is declared last (UnkStruct_02188aac::func_v0).
+  declarations: the one in the lowest saved register is declared last (PendulumPlatform::func_v0).
 - Locals declared in the order of their registers (SinkingSurface::UpdateTargetsFromRiders).
 - Two values that swap r0 / r1 in the last part of a function where both locals are used a second time -> the local with
   the earlier first statement (`s32 e = 0;` at the top) takes the lower register (func_ov000_0209bddc).

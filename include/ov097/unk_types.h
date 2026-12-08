@@ -16,11 +16,11 @@
 
 class SunaSurface;
 class HeightBump;
-class UnkStruct_02188aac;
+class PendulumPlatform;
 
 typedef void (SunaSurface::*Unk02188844Fn)();
 typedef void (HeightBump::*Unk0218629cFn)();
-typedef BOOL (UnkStruct_02188aac::*Unk02188aacFn)(s32);
+typedef BOOL (PendulumPlatform::*Unk02188aacFn)(s32);
 
 struct Unk02185fc8A {
     u32 mUnk_00 : 24;
@@ -147,8 +147,8 @@ extern const u16 gFileIdsOv097[3];
 extern const s32 data_ov097_021886d8[3];
 extern u32 gSunaStripTextureCoords[28];
 extern s16 gSunaStripPoints[56];
-extern const s16 data_ov097_021886e4[2];
-extern const s32 data_ov097_021886e8[2];
+extern const s16 gPendulumPlatformNodeAnglePerCall[2];
+extern const s32 gPendulumPlatformFollowerSpeed[2];
 
 class UnkStruct_02187620 {
 public:
@@ -166,40 +166,41 @@ public:
     /* 22 */ u8 pad_22[2];
 };
 
-class UnkStruct_02188aac : public ReactiveObject {
+class PendulumPlatform : public ReactiveObject {
 public:
-    virtual ~UnkStruct_02188aac() {}
+    virtual ~PendulumPlatform() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    void func_ov097_021880e4(s32 a, s32 b);
-    void func_ov097_021881cc();
-    s32 func_ov097_021881fc(s32 *a, s32 *b, s32 *c);
+    void UpdateAmplitude(s32 a, s32 b);
+    void UpdateAngleFromPhase();
+    s32 ComputeRiderInputs(s32 *a, s32 *b, s32 *c);
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02188aacFn a, s32 b);
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
-    void func_ov097_02188460(void *a);
-    BOOL func_ov097_02187ef4(s32 a);
+    void SetRenderObjectUser(void *a);
+    BOOL AdvanceRiderDriven(s32 a);
 
     /* 3f4 */ UnkStruct_02019948 mWNegiNsbmd;
-    /* 484 */ UnkStruct_02187620 mUnk_484;
-    /* 4a8 */ UnkStruct_02019c18 mUnk_4a8;
-    /* 504 */ TileFollower mUnk_504;
-    /* 578 */ Rotation mUnk_578;
+// mWBouDrawer: locates the texture file W_bou.nsbtx, which LoadWBouNsbtx requests.
+    /* 484 */ UnkStruct_02187620 mWBouDrawer;
+    /* 4a8 */ UnkStruct_02019c18 mLine;
+    /* 504 */ TileFollower mTileFollower;
+    /* 578 */ Rotation mNodeRotation;
     /* 584 */ Unk02188aacFn mCurrentFunc;
     /* 58c */ s32 mUnk_58c;
-    /* 590 */ s16 mUnk_590;
-    /* 592 */ s16 mUnk_592;
+    /* 590 */ s16 mPhase;
+    /* 592 */ s16 mPhasePerCall;
     /* 594 */ s16 mUnk_594;
-    /* 596 */ s16 mUnk_596;
-    /* 598 */ s16 mUnk_598;
-    /* 59a */ s16 mUnk_59a;
-    /* 59c */ s16 mUnk_59c;
-    /* 59e */ s16 mUnk_59e;
+    /* 596 */ s16 mAmplitude;
+    /* 598 */ s16 mPushGain;
+    /* 59a */ s16 mOpposedPushGain;
+    /* 59c */ s16 mDecayGain;
+    /* 59e */ s16 mNodeAnglePerCall;
     /* 5a0 */ s8 mCurrentFuncStep;
-    /* 5a1 */ u8 mUnk_5a1;
-    /* 5a2 */ u8 mUnk_5a2;
+    /* 5a1 */ u8 mRiderCount;
+    /* 5a2 */ u8 mUseTileFollower;
     /* 5a3 */ u8 mTimer;
 };

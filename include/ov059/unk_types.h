@@ -6,12 +6,12 @@
 #include "main/code_02018fb8.h"
 #include "code_02057b94.h"
 
-class UnkStruct_0217472c;
+class BellowsCorkParent;
 class ObjBellows;
 class ObjCork;
 struct TextureParams;
 
-typedef BOOL (UnkStruct_0217472c::*Unk0217472cFn)(s32);
+typedef BOOL (BellowsCorkParent::*Unk0217472cFn)(s32);
 typedef BOOL (ObjBellows::*Unk0217487cFn)(s32);
 typedef BOOL (ObjCork::*Unk021749a4Fn)(s32);
 
@@ -36,35 +36,36 @@ struct Unk0217472cA {
     /* 36 */ u8 pad_36[2];
 };
 
-class UnkStruct_0217472c : public ReactiveObject {
+class BellowsCorkParent : public ReactiveObject {
 public:
-    UnkStruct_0217472c() {}
-    virtual ~UnkStruct_0217472c() {}
+    BellowsCorkParent() {}
+    virtual ~BellowsCorkParent() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    BOOL func_ov059_02173238(s32 a);
-    BOOL func_ov059_021732fc(s32 a);
-    BOOL func_ov059_0217340c(s32 a);
-    BOOL func_ov059_021734c8(s32 a);
-    BOOL func_ov059_02173568();
+    BOOL AdvanceUntilPlayerClaimed(s32 a);
+    BOOL AdvanceLaunchCorkThenReduceHeight(s32 a);
+    BOOL AdvanceGrowHeight(s32 a);
+    BOOL AdvanceUntilBellowsContact(s32 a);
+    BOOL TryClaimAttachedPlayer();
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk0217472cFn a, s32 b);
 
-    /* 3f4 */ Unk0217472cA mUnk_3f4;
-    /* 42c */ Bounds mUnk_42c;
+// mDrawer: draws with the I_dokan texture (dokan is Japanese for a pipe).
+    /* 3f4 */ Unk0217472cA mDrawer;
+    /* 42c */ Bounds mBounds;
     /* 498 */ Unk0217472cFn mCurrentFunc;
-    /* 4a0 */ ObjCork *mUnk_4a0;
-    /* 4a4 */ ObjBellows *mUnk_4a4;
-    /* 4a8 */ ReactiveObject *mUnk_4a8;
-    /* 4ac */ s32 mUnk_4ac;
-    /* 4b0 */ s32 mUnk_4b0;
+    /* 4a0 */ ObjCork *mCork;
+    /* 4a4 */ ObjBellows *mBellows;
+    /* 4a8 */ ReactiveObject *mLine;
+    /* 4ac */ s32 mHeightPerCall;
+    /* 4b0 */ s32 mHeight;
     /* 4b4 */ s8 mCurrentFuncStep;
-    /* 4b5 */ u8 mUnk_4b5;
+    /* 4b5 */ u8 mTimer;
     /* 4b6 */ u8 mUnk_4b6;
-    /* 4b7 */ u8 mUnk_4b7;
+    /* 4b7 */ u8 mEntryId;
     /* 4b8 */ u8 mUnk_4b8;
     /* 4b9 */ u8 pad_4b9[3];
 };

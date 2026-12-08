@@ -93,7 +93,7 @@ extern u8 gJugemCreatorRecord[];
 extern u8 gPukupukuCreatorRecord[];
 extern u8 gHojiroCreatorRecord[];
 extern u8 gViewTopObjectCreatorRecord[];
-extern u8 data_ov080_0217d810[];
+extern u8 gGasagosoCreatorRecord[];
 extern u8 data_ov022_0213c548[];
 extern u8 data_ov024_0213f928[];
 extern u8 gCoinRecord[];
@@ -204,7 +204,7 @@ extern u8 data_ov048_02148920[];
 extern u8 data_ov089_0217fba0[];
 extern u8 data_ov106_0218ad60[];
 extern u8 data_ov089_0217fa50[];
-extern u8 data_ov088_02182440[];
+extern u8 gRiderStartedQuadRecord[];
 extern u8 data_ov086_0217eb60[];
 extern u8 data_ov010_02126e2c[];
 extern u8 data_ov020_021332f4[];
@@ -234,7 +234,7 @@ extern u8 data_ov116_0218efc0[];
 extern u8 data_ov060_021734e0[];
 extern u8 data_ov010_02127478[];
 extern u8 data_ov059_02174868[];
-extern u8 data_ov059_02174718[];
+extern u8 gBellowsCorkParentRecord[];
 extern u8 data_ov059_02174990[];
 extern u8 gFlagTileRectRecord[];
 extern u8 data_ov091_0217e334[];
@@ -483,7 +483,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             gPukupukuCreatorRecord,
                             gHojiroCreatorRecord,
                             gViewTopObjectCreatorRecord,
-                            data_ov080_0217d810,
+                            gGasagosoCreatorRecord,
                             data_ov022_0213c548,
                             data_ov024_0213f928,
                             gCoinRecord,
@@ -594,7 +594,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov089_0217fba0,
                             data_ov106_0218ad60,
                             data_ov089_0217fa50,
-                            data_ov088_02182440,
+                            gRiderStartedQuadRecord,
                             data_ov086_0217eb60,
                             data_ov010_02126e2c,
                             data_ov020_021332f4,
@@ -624,7 +624,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov060_021734e0,
                             data_ov010_02127478,
                             data_ov059_02174868,
-                            data_ov059_02174718,
+                            gBellowsCorkParentRecord,
                             data_ov059_02174990,
                             gFlagTileRectRecord,
                             data_ov091_0217e334,

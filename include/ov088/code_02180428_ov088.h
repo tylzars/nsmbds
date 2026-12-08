@@ -4,4 +4,4 @@
 
 class Process;
 
-Process *func_ov088_02180bfc(void);
+Process *CreateRiderStartedQuad(void);

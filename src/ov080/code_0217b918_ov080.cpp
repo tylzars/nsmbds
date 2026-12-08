@@ -20,16 +20,16 @@
 
 inline Vector::Vector() {}
 
-Process *func_ov080_0217bfb4() {
-    return new UnkStruct_0217b918();
+Process *CreateGasagosoCreator() {
+    return new GasagosoCreator();
 }
 
-BOOL func_ov080_0217bf9c() {
+BOOL LoadGasagosoFilesWrapper() {
     LoadGasagosoFiles();
     return TRUE;
 }
 
-BOOL UnkStruct_0217b918::SetCurrentFunc(Unk0217b918Fn *newFuncEntry) {
+BOOL GasagosoCreator::SetCurrentFunc(Unk0217b918Fn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -42,14 +42,14 @@ BOOL UnkStruct_0217b918::SetCurrentFunc(Unk0217b918Fn *newFuncEntry) {
     return TRUE;
 }
 
-void UnkStruct_0217b918::AdvanceCurrentFuncOrDefault() {
+void GasagosoCreator::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == 0) {
-        SetCurrentFunc(&data_ov080_0217db10);
+        SetCurrentFunc(&gGasagosoCreatorInRectFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
-BOOL UnkStruct_0217b918::func_ov080_0217be58(SlotPlayer *a) {
+BOOL GasagosoCreator::func_ov080_0217be58(SlotPlayer *a) {
     s32 v1[4];
     FindZoneRectById(mUnk_410, v1);
     s32 v3 = v1[0];
@@ -63,94 +63,94 @@ BOOL UnkStruct_0217b918::func_ov080_0217be58(SlotPlayer *a) {
     return FALSE;
 }
 
-Process *UnkStruct_0217b918::func_ov080_0217bd28(SlotPlayer *a) {
+Process *GasagosoCreator::CreateChildPairNearPlayer(SlotPlayer *player) {
     if (CountByRegisteredId(this, 0x75) >= 6) {
         return NULL;
     }
-    Vector v1;
-    s8 v7 = a->mOwnerSlot;
-    Vector *v8 = &a->mPos;
-    Vector v2(*v8);
-    v1.x = a->mPos.x + 0x80000;
-    v1.y = data_ov080_0217d2e0[mUnk_40c & 3] - gViewTop[v7];
-    v1.z = 0x80000;
-    s32 v4;
-    if (v2.y >= -0x268000) {
-        v4 = a->mPos.x - 0x40000;
+    Vector createPos;
+    s8 slotIndex = player->mOwnerSlot;
+    Vector *v8 = &player->mPos;
+    Vector playerPos(*v8);
+    createPos.x = player->mPos.x + 0x80000;
+    createPos.y = gGasagosoCreatorFirstChildY[mCreateCount & 3] - gViewTop[slotIndex];
+    createPos.z = 0x80000;
+    s32 secondHorizontal;
+    if (playerPos.y >= -0x268000) {
+        secondHorizontal = player->mPos.x - 0x40000;
     } else {
-        v4 = a->mPos.x;
+        secondHorizontal = player->mPos.x;
     }
-    s32 v5 = data_ov080_0217d2d0[mUnk_40c & 3] - gViewTop[v7];
-    Process *v6 = CreateWithStartValues(0x75, 0x10000041, &v1, 0, 0, 0);
-    v1.x = v4;
-    v1.y = v5;
-    CreateWithStartValues(0x75, 0x10000041, &v1, 0, 0, 0);
-    return v6;
+    s32 secondVertical = gGasagosoCreatorSecondChildY[mCreateCount & 3] - gViewTop[slotIndex];
+    Process *firstChild = CreateWithStartValues(0x75, 0x10000041, &createPos, 0, 0, 0);
+    createPos.x = secondHorizontal;
+    createPos.y = secondVertical;
+    CreateWithStartValues(0x75, 0x10000041, &createPos, 0, 0, 0);
+    return firstChild;
 }
 
-void UnkStruct_0217b918::func_ov080_0217bc84(SlotPlayer *a, s32 b) {
-    if (b == 0) {
-        if (mUnk_408 != 0) {
-            mUnk_408 = mUnk_408 - 1;
+void GasagosoCreator::CreateChildPairWhenTimerEnds(SlotPlayer *player, s32 isSecondTimer) {
+    if (isSecondTimer == 0) {
+        if (mFirstCreateTimer != 0) {
+            mFirstCreateTimer = mFirstCreateTimer - 1;
             return;
         }
-        func_ov080_0217bd28(a);
-        mUnk_408 = data_ov080_0217d2f0[mUnk_40c & 7];
-        mUnk_40c = mUnk_40c + 1;
+        CreateChildPairNearPlayer(player);
+        mFirstCreateTimer = gGasagosoCreatorCreateTimers[mCreateCount & 7];
+        mCreateCount = mCreateCount + 1;
     } else {
-        if (mUnk_40a != 0) {
-            mUnk_40a = mUnk_40a - 1;
+        if (mSecondCreateTimer != 0) {
+            mSecondCreateTimer = mSecondCreateTimer - 1;
             return;
         }
-        func_ov080_0217bd28(a);
-        mUnk_40a = data_ov080_0217d2f0[mUnk_40c & 7];
-        mUnk_40c = mUnk_40c + 1;
+        CreateChildPairNearPlayer(player);
+        mSecondCreateTimer = gGasagosoCreatorCreateTimers[mCreateCount & 7];
+        mCreateCount = mCreateCount + 1;
     }
 }
 
-BOOL UnkStruct_0217b918::func_ov080_0217bad0() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        mUnk_408 = 0;
-        mUnk_40a = 0;
-        mUnk_40c = 0;
-    } else if (v1 != -1) {
+BOOL GasagosoCreator::AdvanceCreateWhileInRect() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mFirstCreateTimer = 0;
+        mSecondCreateTimer = 0;
+        mCreateCount = 0;
+    } else if (step != -1) {
         SlotPlayer *v2;
         SlotPlayer *v3;
         if (GetSlotCount() == 1) {
             v2 = GetCurrentSlotObject();
             if (func_ov080_0217be58(v2) != 0) {
-                func_ov080_0217bc84(v2, 0);
+                CreateChildPairWhenTimerEnds(v2, 0);
             }
         } else {
             v2 = GetObjectBySlot(0);
             v3 = GetObjectBySlot(1);
             if (mUnk_40f == 0) {
-                u8 v4 = 0;
-                if (v2 != 0 && func_ov080_0217be58(v2) != 0) {
-                    v4 |= 1;
+                u8 insideMask = 0;
+                if (v2 != NULL && func_ov080_0217be58(v2) != 0) {
+                    insideMask |= 1;
                 }
-                if (v3 != 0 && func_ov080_0217be58(v3) != 0) {
-                    v4 = v4 | 2;
+                if (v3 != NULL && func_ov080_0217be58(v3) != 0) {
+                    insideMask = insideMask | 2;
                 }
-                if (v4 == 3) {
+                if (insideMask == 3) {
                     if (v2->mPos.x > v3->mPos.x) {
-                        func_ov080_0217bc84(v2, 0);
+                        CreateChildPairWhenTimerEnds(v2, 0);
                     } else {
-                        func_ov080_0217bc84(v3, 0);
+                        CreateChildPairWhenTimerEnds(v3, 0);
                     }
-                } else if ((v4 & 1) != 0) {
-                    func_ov080_0217bc84(v2, 0);
-                } else if ((v4 & 2) != 0) {
-                    func_ov080_0217bc84(v3, 0);
+                } else if ((insideMask & 1) != 0) {
+                    CreateChildPairWhenTimerEnds(v2, 0);
+                } else if ((insideMask & 2) != 0) {
+                    CreateChildPairWhenTimerEnds(v3, 0);
                 }
             } else {
                 if (func_ov080_0217be58(v2) != 0) {
-                    func_ov080_0217bc84(v2, 0);
+                    CreateChildPairWhenTimerEnds(v2, 0);
                 }
                 if (func_ov080_0217be58(v3) != 0) {
-                    func_ov080_0217bc84(v3, 1);
+                    CreateChildPairWhenTimerEnds(v3, 1);
                 }
             }
         }
@@ -158,15 +158,15 @@ BOOL UnkStruct_0217b918::func_ov080_0217bad0() {
     return TRUE;
 }
 
-s32 UnkStruct_0217b918::TryInitOnCreate() {
+s32 GasagosoCreator::TryInitOnCreate() {
     mUnk_410 = mUnk_08 >> 8;
     mVisible = 0;
     mPendingReactions = 1;
-    SetCurrentFunc(&data_ov080_0217db10);
+    SetCurrentFunc(&gGasagosoCreatorInRectFuncEntry);
     return TRUE;
 }
 
-void UnkStruct_0217b918::func_ov080_0217b9fc() {
+void GasagosoCreator::RequestEndIfNoPlayerInZone() {
     if (GetSlotCount() == 1) {
         u8 v1 = GetObjectBySlot(data_020887f0)->mContainingRectId;
         if (v1 == mContainingRectId) {
@@ -186,15 +186,15 @@ void UnkStruct_0217b918::func_ov080_0217b9fc() {
     }
 }
 
-s32 UnkStruct_0217b918::AdvanceOnExecute() {
+s32 GasagosoCreator::AdvanceOnExecute() {
     AdvanceCurrentFuncOrDefault();
-    func_ov080_0217b9fc();
+    RequestEndIfNoPlayerInZone();
     return TRUE;
 }
 
-Unk0217b918Fn data_ov080_0217db10 = &UnkStruct_0217b918::func_ov080_0217bad0;
+Unk0217b918Fn gGasagosoCreatorInRectFuncEntry = &GasagosoCreator::AdvanceCreateWhileInRect;
 
-const s32 data_ov080_0217d2e0[4] = {0x20000, 0x10000, 0x20000, 0x20000};
-const u16 data_ov080_0217d2f0[8] = {0xf0, 0x12c, 0xf0, 0x12c, 0xf0, 0xb4, 0xf0, 0x12c};
-const s32 data_ov080_0217d2d0[4] = {0x20000, 0x20000, 0x18000, 0x10000};
-ProcessKindRecord data_ov080_0217d810 = {{func_ov080_0217bfb4, 0x3f, 0x4d}, func_ov080_0217bf9c};
+const s32 gGasagosoCreatorFirstChildY[4] = {0x20000, 0x10000, 0x20000, 0x20000};
+const u16 gGasagosoCreatorCreateTimers[8] = {0xf0, 0x12c, 0xf0, 0x12c, 0xf0, 0xb4, 0xf0, 0x12c};
+const s32 gGasagosoCreatorSecondChildY[4] = {0x20000, 0x20000, 0x18000, 0x10000};
+ProcessKindRecord gGasagosoCreatorRecord = {{CreateGasagosoCreator, 0x3f, 0x4d}, LoadGasagosoFilesWrapper};
