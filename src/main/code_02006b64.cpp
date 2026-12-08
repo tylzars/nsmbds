@@ -32,7 +32,7 @@
 #include "code_01ff9010.h"
 
 extern u8 data_ov001_020cd0e0[];
-extern u8 data_ov002_020cd298[];
+extern u8 gEntryMenuProcessRecord[];
 extern u8 data_ov000_020c6d28[];
 extern u8 data_ov009_020da814[];
 extern u8 data_ov052_0215b6c0[];
@@ -271,7 +271,7 @@ extern u8 gJumpStepRecord[];
 extern u8 gMagKillerRecord[];
 extern u8 data_ov014_021330e8[];
 extern u8 data_ov010_02124014[];
-extern u8 data_ov010_021245a8[];
+extern u8 gTimedBumpRecord[];
 extern u8 data_ov054_02171020[];
 extern u8 data_ov054_0217102c[];
 extern u8 data_ov054_02171038[];
@@ -379,7 +379,7 @@ extern u8 data_ov128_020ff3a8[];
 extern u8 data_ov128_02100828[];
 extern u8 gDropBinSceneRecord[];
 extern u8 data_ov128_020feea8[];
-extern u8 data_ov128_02100000[];
+extern u8 gGridSceneRecord[];
 extern u8 data_ov128_020ff9a0[];
 extern u8 data_ov128_021006fc[];
 extern u8 data_ov128_020ff2bc[];
@@ -422,7 +422,7 @@ void (*data_02039970[3])(void *a, s32 b) = {(void (*)(void *, s32)) func_0200686
                                             (void (*)(void *, s32)) func_020067f8};
 void *data_0203997c[385] = {data_ov001_020cd0e0,
                             &data_0203967c,
-                            data_ov002_020cd298,
+                            gEntryMenuProcessRecord,
                             data_ov000_020c6d28,
                             data_ov009_020da814,
                             data_ov052_0215b6c0,
@@ -661,7 +661,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             gMagKillerRecord,
                             data_ov014_021330e8,
                             data_ov010_02124014,
-                            data_ov010_021245a8,
+                            gTimedBumpRecord,
                             data_ov054_02171020,
                             data_ov054_0217102c,
                             data_ov054_02171038,
@@ -770,7 +770,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov128_02100828,
                             gDropBinSceneRecord,
                             data_ov128_020feea8,
-                            data_ov128_02100000,
+                            gGridSceneRecord,
                             data_ov128_020ff9a0,
                             data_ov128_021006fc,
                             data_ov128_020ff2bc,

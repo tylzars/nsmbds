@@ -634,12 +634,12 @@ void Thrower::InitModelsAndSequences(s32 playerIndex) {
     func_ov130_021249cc(&gLoserThirdAnmFile);
     NNSG3dResFileHeader *headModelFile = func_ov130_02124a00(&gHeadModelFile);
     mHeadModel.TryInitModelAndAnmEntries(headModelFile, func_ov130_021249cc(&gHeadAnmFile), 0, 0, 0);
-    gModelTexPltt = mBodyModel.func_ov130_02125434(0)->mTexPlttBase;
+    gModelTexPltt = mBodyModel.GetMatData(0)->mTexPlttBase;
     mBodyModel.mRenderObject.mPtrUser = this;
     mBodyModel.SetInitFunc(SetRenderCallbacks);
     mHeadModel.mRenderObject.mPtrUser = this;
     mHeadModel.SetRenderObjectCallback(SetMaterialPaletteWrapper, 0, 4, 2);
-    mBodyModel.mUnk_90.mUnk_08 = 0x800;
+    mBodyModel.mFrameIndexCounter.mUnk_08 = 0x800;
     mPlayerIndex = playerIndex;
     mRunMarkerSequence.func_ov130_02125a7c(&data_ov129_0211e8d8, 2, 0, 1, 1);
     mRunMarkerSequence.mUnk_32 = 0;
@@ -692,20 +692,20 @@ void Thrower::AdvanceHandlerFuncAndTimers() {
     (this->*mHandlerFunc)();
     ApproachTargetValue(&mBlinkRemaining, 0, 1);
     ApproachTargetValue(&mEmptyWarningRemaining, 0, 1);
-    mBodyModel.func_ov130_02124e34();
+    mBodyModel.AdvanceAnimationBlend();
 }
 
 void Thrower::EnterStandState() {
     mRunMarkerSequence.mUnk_32 = 0;
     mAimMarkerSequence.mUnk_32 = 0;
-    mBodyModel.func_ov130_02124ca8(gStandAnmFile.mData, 0, 4, 0, 0x800, 0);
+    mBodyModel.StartAnimationBlend(gStandAnmFile.mData, 0, 4, 0, 0x800, 0);
     mHandlerFunc = data_ov129_0211b678;
 }
 
 void Thrower::NopHandler() {}
 
 void Thrower::EnterRunToTargetState() {
-    mBodyModel.func_ov130_02124ca8(gRunAnmFile.mData, 0, 4, 0, 0x800, 0);
+    mBodyModel.StartAnimationBlend(gRunAnmFile.mData, 0, 4, 0, 0x800, 0);
     mHandlerFunc = data_ov129_0211b670;
 }
 
@@ -719,7 +719,7 @@ void Thrower::EnterReadyState() {
     if (mAmmoCount == 0 && mPlayerIndex == data_020887f0) {
         ShowHintOnLocalSideSupplies();
     }
-    mBodyModel.func_ov130_02124ca8(gStandAnmFile.mData, 0, 4, 0, 0x800, 0);
+    mBodyModel.StartAnimationBlend(gStandAnmFile.mData, 0, 4, 0, 0x800, 0);
     mHandlerFunc = data_ov129_0211b668;
 }
 
@@ -754,7 +754,7 @@ void Thrower::AdvanceTouchThenEnterRunOrThrow() {
 }
 
 void Thrower::EnterRunTowardTouchState() {
-    mBodyModel.func_ov130_02124ca8(gRunAnmFile.mData, 0, 4, 0, 0x1000, 0);
+    mBodyModel.StartAnimationBlend(gRunAnmFile.mData, 0, 4, 0, 0x1000, 0);
     mPlayingSoundId = 0;
     mHandlerFunc = data_ov129_0211b660;
 }
@@ -814,15 +814,15 @@ void Thrower::EnterThrowState() {
     Vector aimOffset = ComputeVectorDifference(mAimPos, mPos);
     mAimAngle = func_02043b6c(aimOffset.x, -aimOffset.y);
     mAimMarkerSequence.mUnk_32 = 1;
-    mBodyModel.func_ov130_02124ca8(gThrowAnmFile.mData, 0, 2, 0x40000000, 0x800, 0);
-    mBodyModel.mUnk_90.mUnk_04 = 0;
+    mBodyModel.StartAnimationBlend(gThrowAnmFile.mData, 0, 2, 0x40000000, 0x800, 0);
+    mBodyModel.mFrameIndexCounter.mUnk_04 = 0;
     mHandlerFunc = data_ov129_0211b648;
 }
 
 void Thrower::AdvanceThrowThenEnterReadyOrRun() {
     mAimMarkerSequence.func_ov130_021259e8();
     func_020433f8(&mRotation.mAngleY, mAimAngle, 0x800);
-    if (mBodyModel.mUnk_90.func_0201fd1c(6) != 0) {
+    if (mBodyModel.mFrameIndexCounter.func_0201fd1c(6) != 0) {
         s32 soundId;
         if (IsPlayerOnOpposingTeam(mPlayerIndex) != 0) {
             soundId = 183;
@@ -836,7 +836,7 @@ void Thrower::AdvanceThrowThenEnterReadyOrRun() {
         AddMissile(mPos, &mAimPos, mPlayerIndex);
         ApproachTargetValue(&mAmmoCount, 0, 1);
     }
-    if (mBodyModel.mUnk_90.func_0201fe34() != 0) {
+    if (mBodyModel.mFrameIndexCounter.func_0201fe34() != 0) {
         mAimMarkerSequence.mUnk_32 = 0;
         s32 playerIndex = mPlayerIndex;
         if (data_0208b4c8[playerIndex].mDown != 0 && data_0208b4c8[playerIndex].mY >= 0x60) {
@@ -847,7 +847,7 @@ void Thrower::AdvanceThrowThenEnterReadyOrRun() {
         EnterReadyState();
         return;
     }
-    if ((((u32) mBodyModel.mUnk_90.mUnk_04 << 4) >> 16) <= 6) {
+    if ((((u32) mBodyModel.mFrameIndexCounter.mUnk_04 << 4) >> 16) <= 6) {
         return;
     }
     s32 secondPlayerIndex = mPlayerIndex;
@@ -874,7 +874,7 @@ void Thrower::EnterStruckState() {
     ConvertWorldToTeamPoint(data_020887f0, &mPos, &screenPoint);
     mRunMarkerSequence.mUnk_32 = 0;
     mAimMarkerSequence.mUnk_32 = 0;
-    mBodyModel.func_ov130_02124ca8(gStruckAnmFile.mData, 0, 4, 0x40000000, 0x800, 0);
+    mBodyModel.StartAnimationBlend(gStruckAnmFile.mData, 0, 4, 0x40000000, 0x800, 0);
     mBlinkRemaining = 90;
     StartBurstAtPos(mPos);
     func_ov130_02123270(0x158, screenPoint.mPosX << 12);
@@ -883,7 +883,7 @@ void Thrower::EnterStruckState() {
 }
 
 void Thrower::AdvanceStruckThenEnterReadyOrRun() {
-    if (mBodyModel.mUnk_90.func_0201fe34() == 0) {
+    if (mBodyModel.mFrameIndexCounter.func_0201fe34() == 0) {
         return;
     }
     s32 playerIndex = mPlayerIndex;
@@ -896,7 +896,7 @@ void Thrower::AdvanceStruckThenEnterReadyOrRun() {
 }
 
 void Thrower::EnterWinnerState() {
-    mBodyModel.func_ov130_02124ca8(gWinnerAnmFile.mData, 0, 4, 0, 0x800, 0);
+    mBodyModel.StartAnimationBlend(gWinnerAnmFile.mData, 0, 4, 0, 0x800, 0);
     func_ov130_021232a8(0x159);
     mHandlerFunc = data_ov129_0211b5f0;
 }
@@ -923,7 +923,7 @@ void Thrower::EnterLoserState(s32 poseIndex) {
             poseFile = (s32) gLoserThirdAnmFile.mData;
             break;
     }
-    mBodyModel.func_ov130_02124ca8((NNSG3dResFileHeader *) poseFile, 0, 4, 0, 0x800, 0);
+    mBodyModel.StartAnimationBlend((NNSG3dResFileHeader *) poseFile, 0, 4, 0, 0x800, 0);
     mHandlerFunc = data_ov129_0211b628;
 }
 
@@ -1041,7 +1041,7 @@ void Thrower::RefreshModelMatrix() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     func_020448b4(&data_0208b6e8, mRotation.mAngleX);
     func_02044888(&data_0208b6e8, mRotation.mAngleY);
-    mBodyModel.mUnk_60 = data_0208b6e8;
+    mBodyModel.mDrawMatrix = data_0208b6e8;
 }
 
 void InitPlayers(Thrower *throwerPtr, s32 playerCount) {

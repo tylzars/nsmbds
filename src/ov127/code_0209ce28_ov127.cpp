@@ -109,7 +109,7 @@ static inline BOOL func_ov127_0209e75c_inline(UnkStruct_0209dcac *p) {
     BOOL isReadyInPose = 0;
     BOOL hasHandler = p->mHandlerFunc != &UnkStruct_0209dcac::NopHandler;
     if (hasHandler == 0) {
-        if (p->mCharacterModel.mUnk_a0 == func_0205a70c(p->mLuigiDWaitFile.mData, 0)) {
+        if (p->mCharacterModel.mAnimationResource == func_0205a70c(p->mLuigiDWaitFile.mData, 0)) {
             isReadyInPose = 1;
         }
     }
@@ -180,7 +180,7 @@ BOOL UnkStruct_0209dcac::LoadModelsAndStart() {
     mCharacterModel.TryInitModelAndAnmEntries(mCharacterModelHeader, waitFileData, 0, 0, 0);
     mCharacterModel.mRenderObject.mPtrUser = this;
     mCharacterModel.SetRenderObjectCallback(HideNodesNotInMaskCallback, 0, 2, 2);
-    mCharacterModel.func_ov130_02124ca8(mLuigiDWaitFile.mData, 0, 0, 0, 0x800, 0);
+    mCharacterModel.StartAnimationBlend(mLuigiDWaitFile.mData, 0, 0, 0, 0x800, 0);
     SetIdentityMatrices();
     mUnk_08.x = data_0208b748.mUnk_04;
     mUnk_08.y = (s32) data_0208b748.mUnk_08;
@@ -193,24 +193,24 @@ BOOL UnkStruct_0209dcac::LoadModelsAndStart() {
     EnterReadyState();
     mBoardModelHeader = func_ov130_02124a00(&mCasinoBackModelFile);
     mBoardModel.InitRenderObject(mBoardModelHeader, 0, 0);
-    func_0205a270(mBoardModel.mUnk_58, 1, 15);
-    s32 boardMaterial =
-        NNS_G3dGetResDictIdxByName(&OFFSET_PTR(NNSG3dResMat, mBoardModel.mUnk_58, mBoardModel.mUnk_58->mOfsMat)->mDict,
-                                   (const Unk0205a390K *) gBoardMaterialName);
-    s32 lightMaterial =
-        NNS_G3dGetResDictIdxByName(&OFFSET_PTR(NNSG3dResMat, mBoardModel.mUnk_58, mBoardModel.mUnk_58->mOfsMat)->mDict,
-                                   (const Unk0205a390K *) gLightMaterialName);
-    s32 slotMaterial =
-        NNS_G3dGetResDictIdxByName(&OFFSET_PTR(NNSG3dResMat, mBoardModel.mUnk_58, mBoardModel.mUnk_58->mOfsMat)->mDict,
-                                   (const Unk0205a390K *) gSlotMaterialName);
-    NNS_G3dMdlSetMdlLightEnableFlag(mBoardModel.mUnk_58, boardMaterial, 1);
-    NNS_G3dMdlSetMdlLightEnableFlag(mBoardModel.mUnk_58, slotMaterial, 1);
-    NNS_G3dMdlSetMdlLightEnableFlag(mBoardModel.mUnk_58, lightMaterial, 2);
-    NNS_G3dMdlSetMdlDiff(mBoardModel.mUnk_58, boardMaterial, 0);
-    NNS_G3dMdlSetMdlAmb(mBoardModel.mUnk_58, boardMaterial, 0);
-    NNS_G3dMdlSetMdlDiff(mBoardModel.mUnk_58, slotMaterial, 0);
-    NNS_G3dMdlSetMdlAmb(mBoardModel.mUnk_58, slotMaterial, 0);
-    NNS_G3dMdlSetMdlEmi(mBoardModel.mUnk_58, lightMaterial, 0x318c);
+    func_0205a270(mBoardModel.mModelResource, 1, 15);
+    s32 boardMaterial = NNS_G3dGetResDictIdxByName(
+        &OFFSET_PTR(NNSG3dResMat, mBoardModel.mModelResource, mBoardModel.mModelResource->mOfsMat)->mDict,
+        (const Unk0205a390K *) gBoardMaterialName);
+    s32 lightMaterial = NNS_G3dGetResDictIdxByName(
+        &OFFSET_PTR(NNSG3dResMat, mBoardModel.mModelResource, mBoardModel.mModelResource->mOfsMat)->mDict,
+        (const Unk0205a390K *) gLightMaterialName);
+    s32 slotMaterial = NNS_G3dGetResDictIdxByName(
+        &OFFSET_PTR(NNSG3dResMat, mBoardModel.mModelResource, mBoardModel.mModelResource->mOfsMat)->mDict,
+        (const Unk0205a390K *) gSlotMaterialName);
+    NNS_G3dMdlSetMdlLightEnableFlag(mBoardModel.mModelResource, boardMaterial, 1);
+    NNS_G3dMdlSetMdlLightEnableFlag(mBoardModel.mModelResource, slotMaterial, 1);
+    NNS_G3dMdlSetMdlLightEnableFlag(mBoardModel.mModelResource, lightMaterial, 2);
+    NNS_G3dMdlSetMdlDiff(mBoardModel.mModelResource, boardMaterial, 0);
+    NNS_G3dMdlSetMdlAmb(mBoardModel.mModelResource, boardMaterial, 0);
+    NNS_G3dMdlSetMdlDiff(mBoardModel.mModelResource, slotMaterial, 0);
+    NNS_G3dMdlSetMdlAmb(mBoardModel.mModelResource, slotMaterial, 0);
+    NNS_G3dMdlSetMdlEmi(mBoardModel.mModelResource, lightMaterial, 0x318c);
     mPathModel.LoadModelsAndStart();
     mLightTimer = 0;
     mLightPattern = 1;
@@ -222,7 +222,7 @@ void UnkStruct_0209dcac::AdvanceHandlerLightsAndPathModel() {
     if (mHandlerFunc) {
         (this->*mHandlerFunc)();
     }
-    mCharacterModel.func_ov130_02124e34();
+    mCharacterModel.AdvanceAnimationBlend();
     if (func_0204354c(&mLightTimer, 0, 1)) {
         mLightPattern = mLightPattern + 1;
         if (mLightPattern > 7) {
@@ -256,8 +256,8 @@ void UnkStruct_0209dcac::DrawModelsWithLights() {
     NNS_G3dGlbLightColor(1, 0x7fff);
     NNS_G3dGlbLightVector(0, mainLight.x, mainLight.y, mainLight.z);
     NNS_G3dGlbLightVector(1, secondLight.x, secondLight.y, secondLight.z);
-    NNS_G3dMdlSetMdlDiffAll(mCharacterModel.mUnk_58, 0x7fff);
-    NNS_G3dMdlSetMdlAmbAll(mCharacterModel.mUnk_58, 0x4210);
+    NNS_G3dMdlSetMdlDiffAll(mCharacterModel.mModelResource, 0x7fff);
+    NNS_G3dMdlSetMdlAmbAll(mCharacterModel.mModelResource, 0x4210);
     for (i = 0; i < 3; i++) {
         if ((mLightPattern >> i) & 1) {
             emissionLevels[i] = 31;
@@ -265,18 +265,19 @@ void UnkStruct_0209dcac::DrawModelsWithLights() {
             emissionLevels[i] = 20;
         }
     }
-    func_0205a2d8(mBoardModel.mUnk_58, 1, 0x400);
-    boardMaterial =
-        NNS_G3dGetResDictIdxByName(&OFFSET_PTR(NNSG3dResMat, mBoardModel.mUnk_58, mBoardModel.mUnk_58->mOfsMat)->mDict,
-                                   (const Unk0205a390K *) data_ov127_020a6d64);
-    NNS_G3dGetResDictIdxByName(&OFFSET_PTR(NNSG3dResMat, mBoardModel.mUnk_58, mBoardModel.mUnk_58->mOfsMat)->mDict,
-                               (const Unk0205a390K *) data_ov127_020a6d78);
-    slotMaterial =
-        NNS_G3dGetResDictIdxByName(&OFFSET_PTR(NNSG3dResMat, mBoardModel.mUnk_58, mBoardModel.mUnk_58->mOfsMat)->mDict,
-                                   (const Unk0205a390K *) data_ov127_020a6d8c);
-    NNS_G3dMdlSetMdlEmi(mBoardModel.mUnk_58, boardMaterial,
+    func_0205a2d8(mBoardModel.mModelResource, 1, 0x400);
+    boardMaterial = NNS_G3dGetResDictIdxByName(
+        &OFFSET_PTR(NNSG3dResMat, mBoardModel.mModelResource, mBoardModel.mModelResource->mOfsMat)->mDict,
+        (const Unk0205a390K *) data_ov127_020a6d64);
+    NNS_G3dGetResDictIdxByName(
+        &OFFSET_PTR(NNSG3dResMat, mBoardModel.mModelResource, mBoardModel.mModelResource->mOfsMat)->mDict,
+        (const Unk0205a390K *) data_ov127_020a6d78);
+    slotMaterial = NNS_G3dGetResDictIdxByName(
+        &OFFSET_PTR(NNSG3dResMat, mBoardModel.mModelResource, mBoardModel.mModelResource->mOfsMat)->mDict,
+        (const Unk0205a390K *) data_ov127_020a6d8c);
+    NNS_G3dMdlSetMdlEmi(mBoardModel.mModelResource, boardMaterial,
                         (u16) (emissionLevels[0] | (emissionLevels[1] << 5) | (emissionLevels[2] << 10)));
-    NNS_G3dMdlSetMdlEmi(mBoardModel.mUnk_58, slotMaterial,
+    NNS_G3dMdlSetMdlEmi(mBoardModel.mModelResource, slotMaterial,
                         (u16) (emissionLevels[1] | (emissionLevels[2] << 5) | (emissionLevels[0] << 10)));
     mCharacterModel.DrawWithScale(0);
     mPathModel.RefreshMatrixAndDrawModel();
@@ -286,13 +287,13 @@ void UnkStruct_0209dcac::DrawModelsWithLights() {
 
 void UnkStruct_0209dcac::EnterReadyState() {
     if (mUnk_24 == 1) {
-        mCharacterModel.func_ov130_02124ca8(mLuigiDDealWaitFile.mData, 0, 0, 0, 0x800, 0);
+        mCharacterModel.StartAnimationBlend(mLuigiDDealWaitFile.mData, 0, 0, 0, 0x800, 0);
         if (mIsDealEndSoundStarted == 0) {
             func_ov130_021232a8(0xff);
             mIsDealEndSoundStarted = 1;
         }
     } else {
-        mCharacterModel.func_ov130_02124ca8(mLuigiDWaitFile.mData, 0, 0, 0, 0x800, 0);
+        mCharacterModel.StartAnimationBlend(mLuigiDWaitFile.mData, 0, 0, 0, 0x800, 0);
     }
     mHandlerFunc = func_ov127_020b1a14_inline();
 }
@@ -321,7 +322,7 @@ void UnkStruct_0209dcac::StartShuffleThenDeal(s32 a, s16 dealCycles, s16 *dealtC
     mIsDealEndSoundStarted = 0;
     mDealCyclesRemaining = dealCycles;
     mDealtCountPtr = dealtCountPtr;
-    mCharacterModel.func_ov130_02124ca8(mLuigiDShuffleStartFile.mData, 0, 0, 0x40000000, 0x800, 0);
+    mCharacterModel.StartAnimationBlend(mLuigiDShuffleStartFile.mData, 0, 0, 0x40000000, 0x800, 0);
     mHandlerFunc = func_ov127_020b19e4_inline();
 }
 
@@ -330,18 +331,18 @@ void UnkStruct_0209dcac::AdvanceShuffleThenDeal() {
         func_ov130_021232a8(0xfe);
         mIsShuffleSoundStarted = 1;
     }
-    if (mCharacterModel.mUnk_a0 == func_0205a70c(mLuigiDShuffleStartFile.mData, 0)) {
-        if (!mCharacterModel.mUnk_90.func_0201fe34()) {
+    if (mCharacterModel.mAnimationResource == func_0205a70c(mLuigiDShuffleStartFile.mData, 0)) {
+        if (!mCharacterModel.mFrameIndexCounter.func_0201fe34()) {
             return;
         }
-        mCharacterModel.func_ov130_02124ca8(mLuigiDShuffleFile.mData, 0, 0, 0, 0x800, 0);
+        mCharacterModel.StartAnimationBlend(mLuigiDShuffleFile.mData, 0, 0, 0, 0x800, 0);
         return;
     }
-    if (mCharacterModel.mUnk_90.func_0201fd1c(0) && !(mCyclesRemaining-- > 0)) {
+    if (mCharacterModel.mFrameIndexCounter.func_0201fd1c(0) && !(mCyclesRemaining-- > 0)) {
         StartDeal(mDealCyclesRemaining, mDealtCountPtr);
         return;
     }
-    if (!mCharacterModel.mUnk_90.func_0201fd1c(4)) {
+    if (!mCharacterModel.mFrameIndexCounter.func_0201fd1c(4)) {
         return;
     }
     func_ov130_021232a8(0x105);
@@ -357,32 +358,32 @@ void UnkStruct_0209dcac::AdvanceShuffleThenDeal() {
 void UnkStruct_0209dcac::StartDeal(s16 dealCycles, s16 *dealtCountPtr) {
     mDealCyclesRemaining = dealCycles;
     mDealtCountPtr = dealtCountPtr;
-    if (IsReady() && mCharacterModel.mUnk_a0 != func_0205a70c(mLuigiDDealWaitFile.mData, 0)) {
-        mCharacterModel.func_ov130_02124ca8(mLuigiDShuffleStartFile.mData, 0, 0, 0x40000000, 0x800, 0);
+    if (IsReady() && mCharacterModel.mAnimationResource != func_0205a70c(mLuigiDDealWaitFile.mData, 0)) {
+        mCharacterModel.StartAnimationBlend(mLuigiDShuffleStartFile.mData, 0, 0, 0x40000000, 0x800, 0);
     } else {
-        mCharacterModel.func_ov130_02124ca8(mLuigiDDealStartFile.mData, 0, 0, 0x40000000, 0x800, 0);
+        mCharacterModel.StartAnimationBlend(mLuigiDDealStartFile.mData, 0, 0, 0x40000000, 0x800, 0);
     }
     mHandlerFunc = func_ov127_020b19cc_inline();
 }
 
 void UnkStruct_0209dcac::AdvanceDealSequence() {
-    if (mCharacterModel.mUnk_a0 == func_0205a70c(mLuigiDDealStartFile.mData, 0) &&
-        mCharacterModel.mUnk_90.func_0201fe34()) {
-        mCharacterModel.func_ov130_02124ca8(mLuigiDDealFile.mData, 0, 0, 0, 0x800, 0);
+    if (mCharacterModel.mAnimationResource == func_0205a70c(mLuigiDDealStartFile.mData, 0) &&
+        mCharacterModel.mFrameIndexCounter.func_0201fe34()) {
+        mCharacterModel.StartAnimationBlend(mLuigiDDealFile.mData, 0, 0, 0, 0x800, 0);
     }
-    if (mCharacterModel.mUnk_a0 == func_0205a70c(mLuigiDDealEndFile.mData, 0) ||
-        mCharacterModel.mUnk_a0 == func_0205a70c(mLuigiDDealEnd2File.mData, 0)) {
-        if (!mCharacterModel.mUnk_90.func_0201fe34()) {
+    if (mCharacterModel.mAnimationResource == func_0205a70c(mLuigiDDealEndFile.mData, 0) ||
+        mCharacterModel.mAnimationResource == func_0205a70c(mLuigiDDealEnd2File.mData, 0)) {
+        if (!mCharacterModel.mFrameIndexCounter.func_0201fe34()) {
             return;
         }
         mDealtCountPtr = 0;
         EnterReadyState();
         return;
     }
-    if (mCharacterModel.mUnk_a0 == func_0205a70c(mLuigiDDealFile.mData, 0)) {
-        if (mCharacterModel.mUnk_90.func_0201fd1c(0) && !(mDealCyclesRemaining-- > 0)) {
+    if (mCharacterModel.mAnimationResource == func_0205a70c(mLuigiDDealFile.mData, 0)) {
+        if (mCharacterModel.mFrameIndexCounter.func_0201fd1c(0) && !(mDealCyclesRemaining-- > 0)) {
             if (mUnk_24 == 0) {
-                mCharacterModel.func_ov130_02124ca8(mLuigiDDealEndFile.mData, 0, 0, 0x40000000, 0x800, 0);
+                mCharacterModel.StartAnimationBlend(mLuigiDDealEndFile.mData, 0, 0, 0x40000000, 0x800, 0);
                 if (mIsDealEndSoundStarted != 0) {
                     return;
                 }
@@ -391,7 +392,7 @@ void UnkStruct_0209dcac::AdvanceDealSequence() {
                 return;
             }
             if (mUnk_24 == 2) {
-                mCharacterModel.func_ov130_02124ca8(mLuigiDDealEnd2File.mData, 0, 0, 0x40000000, 0x800, 0);
+                mCharacterModel.StartAnimationBlend(mLuigiDDealEnd2File.mData, 0, 0, 0x40000000, 0x800, 0);
                 if (mIsDealEndSoundStarted != 0) {
                     return;
                 }
@@ -405,35 +406,35 @@ void UnkStruct_0209dcac::AdvanceDealSequence() {
         if (mDealtCountPtr == 0) {
             return;
         }
-        if (!mCharacterModel.mUnk_90.func_0201fd1c(5)) {
+        if (!mCharacterModel.mFrameIndexCounter.func_0201fd1c(5)) {
             return;
         }
         func_ov130_021232a8(0x106);
         (*mDealtCountPtr)++;
         return;
     }
-    if (mCharacterModel.mUnk_a0 != func_0205a70c(mLuigiDShuffleStartFile.mData, 0)) {
+    if (mCharacterModel.mAnimationResource != func_0205a70c(mLuigiDShuffleStartFile.mData, 0)) {
         return;
     }
-    if (!mCharacterModel.mUnk_90.func_0201fe34()) {
+    if (!mCharacterModel.mFrameIndexCounter.func_0201fe34()) {
         return;
     }
-    mCharacterModel.func_ov130_02124ca8(mLuigiDDealStartFile.mData, 0, 0, 0x40000000, 0x800, 0);
+    mCharacterModel.StartAnimationBlend(mLuigiDDealStartFile.mData, 0, 0, 0x40000000, 0x800, 0);
 }
 
 void UnkStruct_0209dcac::StartDealCycles(s16 dealCycles, s16 *dealtCountPtr) {
     mDealCyclesRemaining = dealCycles;
     mDealtCountPtr = dealtCountPtr;
-    mCharacterModel.func_ov130_02124ca8(mLuigiDDealFile.mData, 0, 8, 0, 0x800, 0);
+    mCharacterModel.StartAnimationBlend(mLuigiDDealFile.mData, 0, 8, 0, 0x800, 0);
     mHandlerFunc = func_ov127_020b1a34_inline();
 }
 
 void UnkStruct_0209dcac::AdvanceDealCycles() {
-    if (mCharacterModel.mUnk_a0 == func_0205a70c(mLuigiDDealFile.mData, 0)) {
-        if (mCharacterModel.mUnk_90.func_0201fd1c(0) && !(mDealCyclesRemaining-- > 0)) {
+    if (mCharacterModel.mAnimationResource == func_0205a70c(mLuigiDDealFile.mData, 0)) {
+        if (mCharacterModel.mFrameIndexCounter.func_0201fd1c(0) && !(mDealCyclesRemaining-- > 0)) {
             mDealtCountPtr = 0;
             if (mUnk_24 == 0) {
-                mCharacterModel.func_ov130_02124ca8(mLuigiDDealEndFile.mData, 0, 0, 0x40000000, 0x800, 0);
+                mCharacterModel.StartAnimationBlend(mLuigiDDealEndFile.mData, 0, 0, 0x40000000, 0x800, 0);
                 if (mIsDealEndSoundStarted != 0) {
                     return;
                 }
@@ -442,7 +443,7 @@ void UnkStruct_0209dcac::AdvanceDealCycles() {
                 return;
             }
             if (mUnk_24 == 2) {
-                mCharacterModel.func_ov130_02124ca8(mLuigiDDealEnd2File.mData, 0, 0, 0x40000000, 0x800, 0);
+                mCharacterModel.StartAnimationBlend(mLuigiDDealEnd2File.mData, 0, 0, 0x40000000, 0x800, 0);
                 if (mIsDealEndSoundStarted != 0) {
                     return;
                 }
@@ -456,18 +457,18 @@ void UnkStruct_0209dcac::AdvanceDealCycles() {
         if (mDealtCountPtr == 0) {
             return;
         }
-        if (!mCharacterModel.mUnk_90.func_0201fd1c(5)) {
+        if (!mCharacterModel.mFrameIndexCounter.func_0201fd1c(5)) {
             return;
         }
         func_ov130_021232a8(0x106);
         (*mDealtCountPtr)++;
         return;
     }
-    if (mCharacterModel.mUnk_a0 != func_0205a70c(mLuigiDDealEndFile.mData, 0) &&
-        mCharacterModel.mUnk_a0 != func_0205a70c(mLuigiDDealEnd2File.mData, 0)) {
+    if (mCharacterModel.mAnimationResource != func_0205a70c(mLuigiDDealEndFile.mData, 0) &&
+        mCharacterModel.mAnimationResource != func_0205a70c(mLuigiDDealEnd2File.mData, 0)) {
         return;
     }
-    if (mCharacterModel.mUnk_90.func_0201fe34()) {
+    if (mCharacterModel.mFrameIndexCounter.func_0201fe34()) {
         EnterReadyState();
     }
 }
@@ -478,59 +479,60 @@ BOOL UnkStruct_0209dcac::IsDealing() {
 
 void UnkStruct_0209dcac::StartFail() {
     if (mUnk_24 == 1) {
-        mCharacterModel.func_ov130_02124ca8(mLuigiDDealEndFile.mData, 0, 0, 0x40000000, 0x800, 0);
+        mCharacterModel.StartAnimationBlend(mLuigiDDealEndFile.mData, 0, 0, 0x40000000, 0x800, 0);
     } else {
         func_ov130_021232a8(0x101);
-        mCharacterModel.func_ov130_02124ca8(mLuigiDLoseFile.mData, 0, 0, 0x40000000, 0x800, 0);
+        mCharacterModel.StartAnimationBlend(mLuigiDLoseFile.mData, 0, 0, 0x40000000, 0x800, 0);
     }
     mHandlerFunc = func_ov127_020b1a04_inline();
 }
 
 void UnkStruct_0209dcac::AdvanceFail() {
-    if (!mCharacterModel.mUnk_90.func_0201fe34()) {
+    if (!mCharacterModel.mFrameIndexCounter.func_0201fe34()) {
         return;
     }
-    if (mCharacterModel.mUnk_a0 == func_0205a70c(mLuigiDLoseFile.mData, 0)) {
+    if (mCharacterModel.mAnimationResource == func_0205a70c(mLuigiDLoseFile.mData, 0)) {
         EnterReadyState();
         return;
     }
     func_ov130_021232a8(0x101);
     mUnk_24 = 0;
-    mCharacterModel.func_ov130_02124ca8(mLuigiDLoseFile.mData, 0, 0, 0x40000000, 0x800, 0);
+    mCharacterModel.StartAnimationBlend(mLuigiDLoseFile.mData, 0, 0, 0x40000000, 0x800, 0);
 }
 
 void UnkStruct_0209dcac::StartWin() {
     func_ov130_021232a8(0x100);
-    mCharacterModel.func_ov130_02124ca8(mLuigiDWinStartFile.mData, 0, 0, 0x40000000, 0x800, 0);
+    mCharacterModel.StartAnimationBlend(mLuigiDWinStartFile.mData, 0, 0, 0x40000000, 0x800, 0);
     mCyclesRemaining = 5;
     mHandlerFunc = func_ov127_020b19dc_inline();
 }
 
 void UnkStruct_0209dcac::AdvanceWin() {
-    if (mCharacterModel.mUnk_a0 == func_0205a70c(mLuigiDWinStartFile.mData, 0) &&
-        mCharacterModel.mUnk_90.func_0201fe34()) {
-        mCharacterModel.func_ov130_02124ca8(mLuigiDWinFile.mData, 0, 0, 0, 0x800, 0);
+    if (mCharacterModel.mAnimationResource == func_0205a70c(mLuigiDWinStartFile.mData, 0) &&
+        mCharacterModel.mFrameIndexCounter.func_0201fe34()) {
+        mCharacterModel.StartAnimationBlend(mLuigiDWinFile.mData, 0, 0, 0, 0x800, 0);
         return;
     }
-    if (mCharacterModel.mUnk_a0 == func_0205a70c(mLuigiDWinFile.mData, 0) && mCharacterModel.mUnk_90.func_0201fd1c(0)) {
+    if (mCharacterModel.mAnimationResource == func_0205a70c(mLuigiDWinFile.mData, 0) &&
+        mCharacterModel.mFrameIndexCounter.func_0201fd1c(0)) {
         mCyclesRemaining = mCyclesRemaining - 1;
         if (mCyclesRemaining == 0) {
-            mCharacterModel.func_ov130_02124ca8(mLuigiDWinEndFile.mData, 0, 0, 0x40000000, 0x800, 0);
+            mCharacterModel.StartAnimationBlend(mLuigiDWinEndFile.mData, 0, 0, 0x40000000, 0x800, 0);
             return;
         }
     }
-    if (mCharacterModel.mUnk_a0 != func_0205a70c(mLuigiDWinEndFile.mData, 0)) {
+    if (mCharacterModel.mAnimationResource != func_0205a70c(mLuigiDWinEndFile.mData, 0)) {
         return;
     }
-    if (mCharacterModel.mUnk_90.func_0201fe34()) {
+    if (mCharacterModel.mFrameIndexCounter.func_0201fe34()) {
         EnterReadyState();
     }
 }
 
 void UnkStruct_0209dcac::SetIdentityMatrices() {
     MtxFx43 a = gIdentityMatrix;
-    mCharacterModel.mUnk_60 = a;
-    mBoardModel.mUnk_60 = a;
+    mCharacterModel.mDrawMatrix = a;
+    mBoardModel.mDrawMatrix = a;
 }
 
 void Camera::ResetView() {
@@ -585,10 +587,10 @@ void UnkStruct_0209dba8::LoadModelsAndStart() {
     void *waitFileData = func_ov130_021249cc(&mKinoWaitFile);
     func_ov130_021249cc(&mKinoWalkFile);
     mModel.TryInitModelAndAnmEntries(modelHeader, waitFileData, 0, 0, 0);
-    mModel.func_ov130_02124ca8(mKinoWaitFile.mData, 0, 0, 0, 0x800, 0);
+    mModel.StartAnimationBlend(mKinoWaitFile.mData, 0, 0, 0, 0x800, 0);
     mModel.mRenderObject.mPtrUser = this;
     mModel.SetRenderObjectCallback(ApplyJointTiltCallback, 0, 6, 2);
-    NNS_G3dMdlSetMdlPolygonIDAll(mModel.mUnk_58, 1);
+    NNS_G3dMdlSetMdlPolygonIDAll(mModel.mModelResource, 1);
     mShadow.LocateModelAndTex(shadowHeader, 0, 0);
     mUnk_104.x = 0x1000;
     mUnk_104.y = 0x1000;
@@ -606,7 +608,7 @@ void UnkStruct_0209dba8::AdvanceHandlerAndFacing() {
     s16 facingAngle;
     s16 angleDifference;
     (this->*mHandlerFunc)();
-    mModel.func_ov130_02124e34();
+    mModel.AdvanceAnimationBlend();
     if (mIsFacingPoint != 0) {
         {
             Vector facingPoint(gFacingPoint.x, gFacingPoint.y, gFacingPoint.z);
@@ -631,18 +633,18 @@ void UnkStruct_0209dba8::RefreshMatrixAndDrawModel() {
 }
 
 void UnkStruct_0209dba8::DrawShadow() {
-    mShadow.func_ov130_02124a70(&mModel.mUnk_60, 0x3c000, 0x14000, 0x3c000, 12);
+    mShadow.func_ov130_02124a70(&mModel.mDrawMatrix, 0x3c000, 0x14000, 0x3c000, 12);
 }
 
 void UnkStruct_0209dba8::RefreshModelMatrix() {
     mModel.NopBeforeMatrixRefresh();
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     func_02044888(&data_0208b6e8, mRotation.mAngleY);
-    mModel.mUnk_60 = data_0208b6e8;
+    mModel.mDrawMatrix = data_0208b6e8;
 }
 
 void UnkStruct_0209dba8::StartNextPath() {
-    mModel.func_ov130_02124ca8(mKinoWalkFile.mData, 0, 0, 0, 0x800, 0);
+    mModel.StartAnimationBlend(mKinoWalkFile.mData, 0, 0, 0, 0x800, 0);
     if (mPathIndex < 3) {
         mPathIndex = mPathIndex + 1;
     } else {
@@ -719,14 +721,14 @@ void UnkStruct_0209dba8::AdvanceAlongPath() {
             StartNextPath();
         }
     } else if (func_0204354c(&mTimer, 0, 1)) {
-        if (mModel.mUnk_90.func_0201fd1c(0)) {
+        if (mModel.mFrameIndexCounter.func_0201fd1c(0)) {
             StartPause();
         }
     }
 }
 
 void UnkStruct_0209dba8::StartPause() {
-    mModel.func_ov130_02124ca8(mKinoWaitFile.mData, 0, 8, 0, 0x800, 0);
+    mModel.StartAnimationBlend(mKinoWaitFile.mData, 0, 8, 0, 0x800, 0);
     mTimer = 120;
     mIsFacingPoint = 1;
     mHandlerFunc = func_ov127_020b19f4_inline();
@@ -736,7 +738,7 @@ void UnkStruct_0209dba8::AdvanceTimerThenStartPath() {
     if (!func_0204354c(&mTimer, 0, 1)) {
         return;
     }
-    mModel.func_ov130_02124ca8(mKinoWalkFile.mData, 0, 0, 0, 0x800, 0);
+    mModel.StartAnimationBlend(mKinoWalkFile.mData, 0, 0, 0, 0x800, 0);
     mTimer = (AdvanceRandomAndSetCallerShifted() * 600 >> 12) + 600;
     mIsFacingPoint = 0;
     mHandlerFunc = func_ov127_020b1a1c_inline();

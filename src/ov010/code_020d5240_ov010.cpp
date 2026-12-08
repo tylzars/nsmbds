@@ -13,17 +13,17 @@
 #include "main/code_020204d0.h"
 #include "ov010/code_020e6320.h"
 
-extern "C" const TileBoundsRecord data_ov010_02121628 = {0x10080000, 0, 0x11000};
+extern "C" const TileBoundsRecord gTimedBumpBounds = {0x10080000, 0, 0x11000};
 
 inline Vector::Vector() {}
 
-Unk021245a8 data_ov010_021245a8 = {func_ov010_020d5830, 0x11500f1, 0};
+Unk021245a8 gTimedBumpRecord = {CreateTimedBump, 0x11500f1, 0};
 
-UnkStruct_020d5240 *func_ov010_020d5830(void) {
-    return new UnkStruct_020d5240();
+TimedBump *CreateTimedBump(void) {
+    return new TimedBump();
 }
 
-BOOL UnkStruct_020d5240::SetCurrentFunc(Unk020d5240Fn newFunc, u8 slot) {
+BOOL TimedBump::SetCurrentFunc(Unk020d5240Fn newFunc, u8 slot) {
     if (mCurrentFuncs[slot] != newFunc) {
         if (mCurrentFuncs[slot] != 0) {
             mCurrentFuncSteps[slot] = -1;
@@ -33,19 +33,19 @@ BOOL UnkStruct_020d5240::SetCurrentFunc(Unk020d5240Fn newFunc, u8 slot) {
         mCurrentFuncSteps[slot] = 0;
         (this->*mCurrentFuncs[slot])(slot);
     }
-    return 1;
+    return TRUE;
 }
 
-void UnkStruct_020d5240::AdvanceCurrentFuncOrDefault(u8 slot) {
+void TimedBump::AdvanceCurrentFuncOrDefault(u8 slot) {
     if (mCurrentFuncs[slot] == 0) {
-        SetCurrentFunc(&UnkStruct_020d5240::func_ov010_020d561c, slot);
+        SetCurrentFunc(&TimedBump::AdvanceBumpUntilTimerEnds, slot);
     }
     (this->*mCurrentFuncs[slot])(slot);
 }
 
-s32 UnkStruct_020d5240::ReactToHazard() {}
+s32 TimedBump::ReactToHazard() {}
 
-void UnkStruct_020d5240::func_ov010_020d56b0() {
+void TimedBump::JumpOrKnockBackContactSlots() {
     if (mBumpKind == 2) {
         JumpContactSlots();
     } else {
@@ -53,7 +53,7 @@ void UnkStruct_020d5240::func_ov010_020d56b0() {
     }
 }
 
-BOOL UnkStruct_020d5240::func_ov010_020d561c(u8 slot) {
+BOOL TimedBump::AdvanceBumpUntilTimerEnds(u8 slot) {
     s8 *stepPointer = &mCurrentFuncSteps[slot];
     if (*stepPointer == 0) {
         mEndTimer = 4;
@@ -63,32 +63,32 @@ BOOL UnkStruct_020d5240::func_ov010_020d561c(u8 slot) {
         mMainTileContact.RefreshContactFlags(0);
         if (mEndTimer != 0) {
             mEndTimer--;
-            func_ov010_020d56b0();
+            JumpOrKnockBackContactSlots();
         } else {
             this->RequestEnd();
         }
     }
-    return 1;
+    return TRUE;
 }
 
-s32 UnkStruct_020d5240::TryInitOnCreate() {
-    u32 v2;
+s32 TimedBump::TryInitOnCreate() {
+    u32 variant;
     u32 initWord = mUnk_08;
-    v2 = (initWord >> 4) & 3;
-    mUnk_4eb = v2;
+    variant = (initWord >> 4) & 3;
+    mVariant = variant;
     mBumpKind = (initWord >> 24) & 3;
     mPos.x += 0x8000;
     mPos.y -= 0x10000;
-    mMainTileContact.SetBoundsFromObject(this, 0, &data_ov010_02121628, 0, 0);
-    u8 v3 = (initWord >> 16) & 3;
-    s8 v4 = v3;
-    mOwnerSlot = v4;
-    mMainTileContact.mOwnerSlot = v4;
-    BOOL v5 = 0;
-    if (v3 != 3) {
-        BOOL isGiant = GetObjectBySlot(v3)->mPower == 3;
+    mMainTileContact.SetBoundsFromObject(this, 0, &gTimedBumpBounds, 0, 0);
+    u8 slotIndex = (initWord >> 16) & 3;
+    s8 ownerSlot = slotIndex;
+    mOwnerSlot = ownerSlot;
+    mMainTileContact.mOwnerSlot = ownerSlot;
+    BOOL v5 = FALSE;
+    if (slotIndex != 3) {
+        BOOL isGiant = GetObjectBySlot(slotIndex)->mPower == 3;
         if (isGiant) {
-            v5 = 1;
+            v5 = TRUE;
         }
     }
     u16 v6 = 0;
@@ -106,7 +106,7 @@ s32 UnkStruct_020d5240::TryInitOnCreate() {
         mScale.x = 0x1000;
         mScale.y = 0x1000;
         mScale.z = 0x1000;
-        if (mUnk_4eb != 3) {
+        if (mVariant != 3) {
             mBoundsScale.x = mScale.x;
             mBoundsScale.y = mScale.y;
             mBoundsScale.z = mScale.z;
@@ -125,12 +125,12 @@ s32 UnkStruct_020d5240::TryInitOnCreate() {
         }
     }
     ResetBumpState();
-    SetCurrentFunc(&UnkStruct_020d5240::func_ov010_020d561c, (u8) mCurrentFuncSlot);
-    AddTransientToPool(0x16, &mPos, 0, 0, v4, v2 | ((u8) ((initWord >> 20) & 0xf) << 8));
+    SetCurrentFunc(&TimedBump::AdvanceBumpUntilTimerEnds, (u8) mCurrentFuncSlot);
+    AddTransientToPool(0x16, &mPos, 0, 0, ownerSlot, variant | ((u8) ((initWord >> 20) & 0xf) << 8));
     return 1;
 }
 
-s32 UnkStruct_020d5240::AdvanceOnExecute() {
+s32 TimedBump::AdvanceOnExecute() {
     AdvanceCurrentFuncOrDefault(mCurrentFuncSlot);
     if (mInList != 0) {
         mBounds.RefreshBounds();
@@ -145,17 +145,17 @@ s32 UnkStruct_020d5240::AdvanceOnExecute() {
     return 1;
 }
 
-s32 UnkStruct_020d5240::DrawObject() {
+s32 TimedBump::DrawObject() {
     return 1;
 }
 
-void UnkStruct_020d5240::NotifyEndRequested() {}
+void TimedBump::NotifyEndRequested() {}
 
-s32 UnkStruct_020d5240::Release() {
+s32 TimedBump::Release() {
     if (mInList != 0) {
         mBounds.RemoveFromList();
     }
     return 1;
 }
 
-inline UnkStruct_020d5240::~UnkStruct_020d5240() {}
+inline TimedBump::~TimedBump() {}

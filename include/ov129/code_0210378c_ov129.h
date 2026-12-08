@@ -49,7 +49,7 @@ public:
     /* 6c */ Rotation mPrevRotation;
     /* 78 */ s32 mRadius;
     /* 7c */ PlaneVector mUpperPiecePos;
-    /* 88 */ UnkStruct_021255fc mModel;
+    /* 88 */ ModelRenderDefaultScale mModel;
     /* 118 */ u8 mPointContactNow[32];
     /* 138 */ u8 mPointContactAny[32];
     /* 158 */ u8 mPointBlocked[32];

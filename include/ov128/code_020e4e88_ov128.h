@@ -31,9 +31,9 @@ struct Unk020e6094D {
     /* 08 */ s32 mOffsetX;
 };
 
-class UnkStruct_020e6094 : public ValueTableScene {
+class GridScene : public ValueTableScene {
 public:
-    virtual ~UnkStruct_020e6094();
+    virtual ~GridScene();
     virtual s32 TryInitOnCreate();
     void DrawParticles();
     void AdvanceParticles();

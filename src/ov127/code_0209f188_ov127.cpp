@@ -50,7 +50,7 @@ BOOL PartDropper::InitModelAndFallingParts() {
 void PartDropper::AdvanceHandlerAndFallingParts() {
     s32 i;
     (this->*mHandlerFunc)();
-    mModel.mUnk_90.func_0201feb8();
+    mModel.mFrameIndexCounter.func_0201feb8();
     for (i = 0; i < 22; i++) {
         if (mFallingParts[i].mIsActive != 0) {
             mFallingParts[i].AdvanceFallAndTumble();
@@ -65,9 +65,9 @@ void PartDropper::DrawModelAndFallingParts() {
     RotateXZ(lightDirection, 0x600);
     NNS_G3dGlbLightVector(0, lightDirection.x, lightDirection.y, lightDirection.z);
     NNS_G3dGlbLightColor(0, 0x7fff);
-    NNS_G3dMdlSetMdlDiffAll(mModel.mUnk_58, 0x2bff);
-    NNS_G3dMdlSetMdlAmbAll(mModel.mUnk_58, 0x1211);
-    mModel.mUnk_60 = gFigureIdentityMatrix;
+    NNS_G3dMdlSetMdlDiffAll(mModel.mModelResource, 0x2bff);
+    NNS_G3dMdlSetMdlAmbAll(mModel.mModelResource, 0x1211);
+    mModel.mDrawMatrix = gFigureIdentityMatrix;
     mModel.DrawWithScale(0);
     for (i = 0; i < 22; i++) {
         if (mFallingParts[i].mIsActive != 0) {
@@ -105,7 +105,7 @@ void PartDropper::NopHandler() {}
 void PartDropper::StartDropPart() {
     s32 i;
     mModel.StartAnm(mPickAnimationFile.mData, 0, 0x40000000, 0x800, 0);
-    mModel.mUnk_90.mUnk_04 = 0;
+    mModel.mFrameIndexCounter.mUnk_04 = 0;
     for (i = 0; i < 22; i++) {
         if (mFallingParts[i].mIsActive != 0) {
             continue;
@@ -122,7 +122,7 @@ void PartDropper::StartDropPart() {
 }
 
 void PartDropper::AdvanceDropThenEnterReady() {
-    if (mModel.mUnk_90.func_0201fe34()) {
+    if (mModel.mFrameIndexCounter.func_0201fe34()) {
         EnterReadyState();
     }
 }
@@ -227,5 +227,5 @@ void FallingPart::RefreshModelMatrix() {
     MTX_MultVec33(&gUpVector, (MtxFx33 *) &rotationMatrix, &mUpAxis);
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     MTX_Concat43(&rotationMatrix, &data_0208b6e8, &data_0208b6e8);
-    mModel.mUnk_60 = data_0208b6e8;
+    mModel.mDrawMatrix = data_0208b6e8;
 }

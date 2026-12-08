@@ -135,7 +135,7 @@
   (UnkStruct_020d5a10::PlaceNextPiece).
 - An element of a pointer array loaded again after stores through it, all other code the same -> those reads through the
   array cast to `u32 *` (Floater::StartSquashOnLandingFromAbove, Floater::StartSquashOrPushOnContact;
-  UnkStruct_020e6094::RefreshCellsAndScramble, where one of the two reads is cast and the index is a local).
+  GridScene::RefreshCellsAndScramble, where one of the two reads is cast and the index is a local).
 - An array element's pointer loaded again for each of several stores -> read through a volatile pointer, the last read
   plain (TryAllocMultiRibbonFromPoints).
 - A member tested earlier loaded again through a pointer kept in a register (`ldrsh r1, [r8]`), nothing stored in
@@ -564,7 +564,7 @@
   pointer set before it (MBi_ChildCallback).
 - A loop's limit member kept in a register and used after the loop without a load, also over calls -> a local set both
   before the loop and in its step: `for (i = 0, n = mUnk; i < n; i++, n = mUnk)`
-  (UnkStruct_020e6094::RefreshCellsAndScramble).
+  (GridScene::RefreshCellsAndScramble).
 - A loop's shift made once before it and stepped -> `(s32) ((u32) v << 8)` at the call, and the loop end in a local made
   from the pointer (RotatedStrip::UpdateStripVertices).
 - The end of a pointer loop made from the pointer itself (`add r2, r3, #36`) -> a local `end = p + 18` set after the

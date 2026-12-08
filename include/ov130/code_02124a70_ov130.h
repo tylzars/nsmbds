@@ -59,42 +59,42 @@ public:
     /* 34 */ s32 mUnk_34;
 };
 
-class UnkStruct_021255fc : public UnkStruct_02125700 {
+class ModelRenderDefaultScale : public UnkStruct_02125700 {
 public:
-    UnkStruct_021255fc();
-    virtual ~UnkStruct_021255fc();
+    ModelRenderDefaultScale();
+    virtual ~ModelRenderDefaultScale();
     virtual void NopBeforeMatrixRefresh();
     virtual void DrawWithScale(const Vec3 *a);
     virtual void DrawWithoutTransformSetup();
     virtual void DrawWithScaleAddress(s32 a);
-    NNSG3dResMatData *func_ov130_02125434(s32 a);
+    NNSG3dResMatData *GetMatData(s32 a);
     void SetInitFunc(NNSG3dSbcCallBackFunc a);
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a, u8 *b, u8 c, u32 d);
     void FlushGlobalState();
-    void func_ov130_02125590();
+    void DrawRenderObject();
     BOOL InitRenderObject(NNSG3dResFileHeader *a, u32 b, s32 c);
 
     /* 04 */ NNSG3dRenderObj mRenderObject;
-    /* 58 */ NNSG3dResMdl *mUnk_58;
+    /* 58 */ NNSG3dResMdl *mModelResource;
     /* 5c */ NNSG3dResTex *mTexture;
-    /* 60 */ MtxFx43 mUnk_60;
+    /* 60 */ MtxFx43 mDrawMatrix;
 };
 
-class UnkStruct_02125378 : public UnkStruct_021255fc {
+class ModelRenderDefaultScaleAnimation : public ModelRenderDefaultScale {
 public:
-    UnkStruct_02125378();
-    virtual ~UnkStruct_02125378();
+    ModelRenderDefaultScaleAnimation();
+    virtual ~ModelRenderDefaultScaleAnimation();
     virtual void DrawWithScale(const Vec3 *a);
     virtual void DrawWithoutTransformSetup();
     virtual void DrawWithScaleAddress(s32 a);
     void StartAnm(NNSG3dResFileHeader *a, s32 b, u32 c, s32 d, u16 e);
     BOOL TryInitModelAndAnm(NNSG3dResFileHeader *a, NNSG3dResFileHeader *b, u32 c, s32 d, s32 e);
 
-    /* 90 */ FrameCounter mUnk_90;
+    /* 90 */ FrameCounter mFrameIndexCounter;
     /* 9c */ NNSG3dAnmObj *mAnimationObject;
-    /* a0 */ Unk02018e74A *mUnk_a0;
-    /* a4 */ NNSG3dResFileHeader *mUnk_a4;
-    /* a8 */ s32 mUnk_a8;
+    /* a0 */ Unk02018e74A *mAnimationResource;
+    /* a4 */ NNSG3dResFileHeader *mAnimationFile;
+    /* a8 */ s32 mAnimationIndex;
 };
 
 class UnkStruct_02124c48 {
@@ -109,28 +109,28 @@ public:
     /* 08 */ NNSG3dResTex *mTexture;
 };
 
-class UnkStruct_0212509cB : public UnkStruct_021255fc {
+class ModelRenderDefaultScaleBlend : public ModelRenderDefaultScale {
 public:
-    UnkStruct_0212509cB();
-    virtual ~UnkStruct_0212509cB();
+    ModelRenderDefaultScaleBlend();
+    virtual ~ModelRenderDefaultScaleBlend();
     virtual void DrawWithScale(const Vec3 *a);
     virtual void DrawWithoutTransformSetup();
     virtual void DrawWithScaleAddress(s32 a);
-    void func_ov130_02124ca8(NNSG3dResFileHeader *a, s32 b, s32 c, s32 d, s32 e, u16 f);
-    void func_ov130_02124e34();
+    void StartAnimationBlend(NNSG3dResFileHeader *a, s32 b, s32 c, s32 d, s32 e, u16 f);
+    void AdvanceAnimationBlend();
     void RemoveAnimationObjectEntry(Unk0212509cB *a);
     void AddAnimationObjectEntry(Unk0212509cB *a);
     BOOL TryInitModelAndAnmEntries(NNSG3dResFileHeader *a, void *b, u32 c, s32 d, s32 e);
 
-    /* 90 */ FrameCounter mUnk_90;
-    /* 9c */ void *mUnk_9c;
-    /* a0 */ Unk02018e74A *mUnk_a0;
-    /* a4 */ Unk02018e74A *mUnk_a4;
-    /* a8 */ Unk0212509cB mUnk_a8[2];
-    /* b8 */ s32 mUnk_b8;
-    /* bc */ s32 mUnk_bc;
-    /* c0 */ s32 mUnk_c0;
-    /* c4 */ s32 mUnk_c4;
-    /* c8 */ s8 mUnk_c8;
-    /* c9 */ s8 mUnk_c9;
+    /* 90 */ FrameCounter mFrameIndexCounter;
+    /* 9c */ void *mAnimationFile;
+    /* a0 */ Unk02018e74A *mAnimationResource;
+    /* a4 */ Unk02018e74A *mPreviousAnimationResource;
+    /* a8 */ Unk0212509cB mAnimationEntries[2];
+    /* b8 */ s32 mAnimationIndex;
+    /* bc */ s32 mPreviousAnimationIndex;
+    /* c0 */ s32 mBlendRatio;
+    /* c4 */ s32 mBlendRatioPerCall;
+    /* c8 */ s8 mCurrentEntryIndex;
+    /* c9 */ s8 mPreviousEntryIndex;
 };

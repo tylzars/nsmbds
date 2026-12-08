@@ -848,7 +848,7 @@ alias func_ov007_020cc460 _ZN18UnkStruct_020cc5d815TryInitOnCreateEv 0
 alias func_ov007_020cc5d8 _Z19func_ov007_020cc5d8v 0
 
 
-alias _ZN18UnkStruct_020cd2b819func_ov002_020cd098Ev _ZN18UnkStruct_020cd2b816AdvanceOnExecuteEv 0
+alias _ZN16EntryMenuProcess19func_ov002_020cd098Ev _ZN16EntryMenuProcess16AdvanceOnExecuteEv 0
 alias func_ov001_020cc2e0 _ZN18UnkStruct_020cd0f0D1Ev 0
 alias func_ov001_020cc300 _ZN18UnkStruct_020cd0f0D0Ev 0
 alias RefreshResultMasks _ZN18UnkStruct_020cd0f018RefreshResultMasksEv 0
@@ -872,13 +872,13 @@ alias func_ov001_020cd074 _ZN11NoLevelFade12StartFadeOutEv 0
 alias func_ov001_020cd084 _ZN11NoLevelFade11StartFadeInEii 0
 alias func_ov001_020cd094 _ZN11NoLevelFade19func_ov001_020cd094Ev 0
 alias func_ov001_020cd098 _ZN11NoLevelFadeC1Ev 0
-alias func_ov002_020cc328 _ZN18UnkStruct_020cd2b819func_ov002_020cc328Ev 0
-alias func_ov002_020cd0a0 _ZN18UnkStruct_020cd2b810DrawObjectEv 0
-alias func_ov002_020cd0a8 _ZN18UnkStruct_020cd2b818NotifyEndRequestedEv 0
-alias func_ov002_020cd0ac _ZN18UnkStruct_020cd2b87ReleaseEv 0
-alias func_ov002_020cd0d8 _ZN18UnkStruct_020cd2b830TryCreateModelsOrLocateTextureEv 0
-alias func_ov002_020cd0e0 _ZN18UnkStruct_020cd2b815TryInitOnCreateEv 0
-alias func_ov002_020cd0e8 _Z19func_ov002_020cd0e8v 0
+alias AdvanceEntryGrid _ZN16EntryMenuProcess16AdvanceEntryGridEv 0
+alias func_ov002_020cd0a0 _ZN16EntryMenuProcess10DrawObjectEv 0
+alias func_ov002_020cd0a8 _ZN16EntryMenuProcess18NotifyEndRequestedEv 0
+alias func_ov002_020cd0ac _ZN16EntryMenuProcess7ReleaseEv 0
+alias func_ov002_020cd0d8 _ZN16EntryMenuProcess30TryCreateModelsOrLocateTextureEv 0
+alias func_ov002_020cd0e0 _ZN16EntryMenuProcess15TryInitOnCreateEv 0
+alias CreateEntryMenuProcess _Z22CreateEntryMenuProcessv 0
 
 
 
@@ -4456,7 +4456,7 @@ alias AdvanceLookAroundAfterEntry _ZN6Wakaba27AdvanceLookAroundAfterEntryEv 0
 
 alias func_ov001_020cc580 _ZN18UnkStruct_020cd0f016AdvanceOnExecuteEv 0
 
-alias func_ov002_020cc514 _ZN18UnkStruct_020cd2b819func_ov002_020cc514Ev 0
+alias AdvanceRowMenu _ZN16EntryMenuProcess14AdvanceRowMenuEv 0
 
 
 
@@ -4470,7 +4470,7 @@ alias func_ov110_02189b28 _ZN4WAwa10DrawObjectEv 0
 alias func_ov121_0218c898 _ZN8IronBall13ReactToHazardEv 0
 alias func_ov121_0218d384 _ZN11BigIronBall13ReactToHazardEv 0
 
-alias func_ov002_020cd098 _ZN18UnkStruct_020cd2b816AdvanceOnExecuteEv 0
+alias func_ov002_020cd098 _ZN16EntryMenuProcess16AdvanceOnExecuteEv 0
 alias func_ov006_020cc59c _Z19func_ov006_020cc59cv 0
 alias func_ov007_020cc300 _ZN18UnkStruct_020cc5d8D0Ev 0
 alias func_ov011_0212c2e4 _ZN15SlotPlayerStateD2Ev 0
@@ -4542,8 +4542,8 @@ alias data_ov129_02119428 _ZTV18UnkStruct_020d0b14 8
 alias data_ov009_020daaec _ZTV18OrthographicCamera 8
 alias data_ov009_020dab3c _ZTV18UnkStruct_020dab3c 8
 
-alias func_ov002_020cc2e0 _ZN18UnkStruct_020cd2b8D1Ev 0
-alias func_ov002_020cc300 _ZN18UnkStruct_020cd2b8D0Ev 0
+alias func_ov002_020cc2e0 _ZN16EntryMenuProcessD1Ev 0
+alias func_ov002_020cc300 _ZN16EntryMenuProcessD0Ev 0
 
 alias func_ov006_020cc2e0 _ZN18UnkStruct_020cc300D1Ev 0
 
@@ -4609,7 +4609,7 @@ alias _Z28WM_GetDispersionBeaconPeriodv WM_GetDispersionBeaconPeriod 0
 inner data_ov054_0216cd20 0x60
 alias data_02097fd0 data_02097f80 0x50
 inner gSubBg2ScrData 0x2b8
-alias data_ov002_020cd2b8 _ZTV18UnkStruct_020cd2b8 8
+alias data_ov002_020cd2b8 _ZTV16EntryMenuProcess 8
 alias data_ov097_02188844 _ZTV11SunaSurface 8
 inner ov018:@4470 8
 alias _ZN19UnkStruct_02018f28DC1Ev _ZN18UnkStruct_02018f28C1Ev 0

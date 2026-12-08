@@ -50,7 +50,7 @@ public:
     /* 4c */ Unk020a4bb0Fn mHandlerFunc;
     /* 54 */ s32 mAnimationIndex;
     /* 58 */ u8 pad_58[0x4];
-    /* 5c */ UnkStruct_02125378 mModelAndAnimation;
+    /* 5c */ ModelRenderDefaultScaleAnimation mModelAndAnimation;
     /* 108 */ u8 pad_108[0x8];
 };
 

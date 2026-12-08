@@ -61,7 +61,7 @@ public:
     /* 08 */ UnkStruct_02124a5c mShadowCylinderModelFile;
     /* 10 */ UnkStruct_021249ec mKinoWaitFile;
     /* 18 */ UnkStruct_021249ec mKinoWalkFile;
-    /* 20 */ UnkStruct_0212509cB mModel;
+    /* 20 */ ModelRenderDefaultScaleBlend mModel;
     /* ec */ UnkStruct_0209dc3c mShadow;
     /* f8 */ Unk020b1a3cA *mPath;
     /* fc */ Unk0209dba8Fn mHandlerFunc;

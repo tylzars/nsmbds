@@ -25,7 +25,7 @@ public:
     /* 30 */ Vector mUpAxis;
     /* 40 */ Quaternion mRotation;
     /* 50 */ s32 mIsActive;
-    /* 54 */ UnkStruct_021255fc mModel;
+    /* 54 */ ModelRenderDefaultScale mModel;
     /* e4 */ s16 mTimer;
     /* e6 */ u8 pad_e6[0x2];
 };
@@ -52,7 +52,7 @@ public:
 
     /* 00 */ Unk0209f540Fn mHandlerFunc;
     /* 08 */ FallingPart mFallingParts[22];
-    /* 13f8 */ UnkStruct_02125378 mModel;
+    /* 13f8 */ ModelRenderDefaultScaleAnimation mModel;
     /* 14a4 */ UnkStruct_02124a5c mModelFile;
     /* 14ac */ UnkStruct_02124a5c mFallingPartModelFile;
     /* 14b4 */ UnkStruct_021249ec mWaitAnimationFile;

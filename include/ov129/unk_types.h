@@ -1248,8 +1248,8 @@ public:
 
     /* 004 */ u8 pad_004[0x4];
     /* 008 */ Unk0210beb4Fn mHandlerFunc;
-    /* 010 */ UnkStruct_0212509cB mBodyModel;
-    /* 0dc */ UnkStruct_0212509cB mHeadModel;
+    /* 010 */ ModelRenderDefaultScaleBlend mBodyModel;
+    /* 0dc */ ModelRenderDefaultScaleBlend mHeadModel;
     /* 1a8 */ FrameSequence mRunMarkerSequence;
     /* 1e0 */ FrameSequence mAimMarkerSequence;
     /* 218 */ u8 pad_218[0x30];

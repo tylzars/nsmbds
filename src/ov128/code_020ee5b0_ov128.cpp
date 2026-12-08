@@ -1279,7 +1279,7 @@ void UnkStruct_020ee5b0::RefreshCameraAndModelMatrix() {
     func_0204485c(&data_0208b6e8, mRotation.mAngleZ);
     func_020448b4(&data_0208b6e8, mRotation.mAngleX);
     func_02044888(&data_0208b6e8, mRotation.mAngleY);
-    mModel.mUnk_60 = data_0208b6e8;
+    mModel.mDrawMatrix = data_0208b6e8;
 }
 
 void UnkStruct_020ee5b0::ResolveContacts() {

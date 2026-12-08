@@ -132,7 +132,7 @@ public:
     /* 5c60 */ Quaternion mOrientation;
     /* 5c70 */ s32 mRadius;
     /* 5c74 */ UnkStruct_02124a48D mUnk_5c74;
-    /* 5c7c */ UnkStruct_021255fc mModel;
+    /* 5c7c */ ModelRenderDefaultScale mModel;
     /* 5d0c */ NNSG3dResFileHeader *mModelHeader;
     /* 5d10 */ u8 mPointContactNow[32];
     /* 5d30 */ u8 mPointContactAny[32];

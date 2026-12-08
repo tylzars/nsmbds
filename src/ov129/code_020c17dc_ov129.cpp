@@ -189,8 +189,8 @@ BOOL UnkStruct_020c3294::TryInitModelAndAnimation() {
         gFirstCamera->ProjectToScreen(&mPos, &mScreenPosX);
     }
     mGravity = 0;
-    NNS_G3dMdlSetMdlDiffAll(mModelAndAnimation.mUnk_58, 32767);
-    NNS_G3dMdlSetMdlAmbAll(mModelAndAnimation.mUnk_58, 17407);
+    NNS_G3dMdlSetMdlDiffAll(mModelAndAnimation.mModelResource, 32767);
+    NNS_G3dMdlSetMdlAmbAll(mModelAndAnimation.mModelResource, 17407);
     ResetToStart();
     return result;
 }
@@ -305,7 +305,7 @@ void UnkStruct_020c3294::AdvanceFallingMove() {
                 }
                 mAnimationIndex = 2;
                 mModelAndAnimation.StartAnm(*gObjectAnimationRefs[mAnimationIndex], 0, 1073741824, 2048, 0);
-                mModelAndAnimation.mUnk_90.mUnk_04 = 0;
+                mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
                 StartIdOffsetSoundForLocalPlayer(mAnimationIndex, mPos.x);
                 mHandlerFunc = func_ov129_021188fc_inline();
                 return;
@@ -479,7 +479,7 @@ void UnkStruct_020c3294::StartImpulseMove() {
         mAnimationIndex = 1;
     }
     mModelAndAnimation.StartAnm(*gObjectAnimationRefs[mAnimationIndex], 0, 1073741824, 2048, 0);
-    mModelAndAnimation.mUnk_90.mUnk_04 = 0;
+    mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
     StartIdOffsetSoundForLocalPlayer(mAnimationIndex, mPos.x);
     mHandlerFunc = func_ov129_02118934_inline();
     AdvanceRisingMove();
@@ -525,7 +525,7 @@ void UnkStruct_020c3294::AdvanceRisingMove() {
             }
             mAnimationIndex = 2;
             mModelAndAnimation.StartAnm(*gObjectAnimationRefs[mAnimationIndex], 0, 1073741824, 2048, 0);
-            mModelAndAnimation.mUnk_90.mUnk_04 = 0;
+            mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
             StartIdOffsetSoundForLocalPlayer(mAnimationIndex, mPos.x);
             StartSoundBySideForLocalPlayer();
         }
@@ -600,7 +600,7 @@ void UnkStruct_020c3294::StartImpulseMoveWithEmitters() {
     ClearRibbonContactKind();
     mEdgeContactCount = 0;
     mModelAndAnimation.StartAnm(data_ov129_02121af0, 0, 1073741824, 2048, 0);
-    mModelAndAnimation.mUnk_90.mUnk_04 = 0;
+    mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
     StartIdOffsetSoundForLocalPlayer(4, mPos.x);
     StartSoundForLocalPlayer(324, mPos.x);
     mUnk_8c = 0;
@@ -614,8 +614,9 @@ void UnkStruct_020c3294::AdvanceRisingMoveWithFrameSounds() {
         StartFallingMove();
         return;
     }
-    if (mModelAndAnimation.mUnk_a0 == func_0205a70c(data_ov129_02121b4c.mData, 0)) {
-        if (mModelAndAnimation.mUnk_90.func_0201fd1c(12) != 0 || mModelAndAnimation.mUnk_90.func_0201fd1c(24) != 0) {
+    if (mModelAndAnimation.mAnimationResource == func_0205a70c(data_ov129_02121b4c.mData, 0)) {
+        if (mModelAndAnimation.mFrameIndexCounter.func_0201fd1c(12) != 0 ||
+            mModelAndAnimation.mFrameIndexCounter.func_0201fd1c(24) != 0) {
             StartSoundForLocalPlayer(324, mPos.x);
         }
     }
@@ -631,7 +632,7 @@ void UnkStruct_020c3294::AdvanceRisingMoveWithFrameSounds() {
         if (ApproachTargetValue(&mEdgeContactCount, 5, 1) == 0) {
             mAnimationIndex = 2;
             mModelAndAnimation.StartAnm(*gObjectAnimationRefs[mAnimationIndex], 0, 1073741824, 2048, 0);
-            mModelAndAnimation.mUnk_90.mUnk_04 = 0;
+            mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
             StartIdOffsetSoundForLocalPlayer(mAnimationIndex, mPos.x);
             s32 v3 = (s32) (((s64) -mVelocity.x * 4608 + 0x800) >> 12);
             if (v3 < -5120) {
@@ -754,7 +755,7 @@ void UnkStruct_020c3294::StartLaunchUpThenReset() {
     mVelocity.y = 8192;
     StartSoundForLocalPlayer(341, mPos.x);
     mModelAndAnimation.StartAnm(data_ov129_02121ae4, 0, 0, 2048, 0);
-    mModelAndAnimation.mUnk_90.mUnk_04 = 0;
+    mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
     mHandlerFunc = &UnkStruct_020c3294::ResetIfPastYLimits;
 }
 
@@ -790,14 +791,14 @@ void UnkStruct_020c3294::AdvanceHandlerAndMove() {
     }
     AdvanceVelocityAndPosition();
     RefreshModelMatrix();
-    mModelAndAnimation.mUnk_90.func_0201feb8();
+    mModelAndAnimation.mFrameIndexCounter.func_0201feb8();
 }
 
 void UnkStruct_020c3294::RefreshModelMatrix() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     func_02044888(&data_0208b6e8, mRotation.mAngleY);
     func_0204485c(&data_0208b6e8, mRotation.mAngleZ);
-    mModelAndAnimation.mUnk_60 = data_0208b6e8;
+    mModelAndAnimation.mDrawMatrix = data_0208b6e8;
 }
 
 PlaneVector UnkStruct_020c3294::ComputeScreenPos() {
@@ -808,8 +809,8 @@ void UnkStruct_020c3294::DrawModelIfVisible() {
     if (mVisible == 0) {
         return;
     }
-    NNS_G3dMdlSetMdlDiffAll(mModelAndAnimation.mUnk_58, 32767);
-    NNS_G3dMdlSetMdlAmbAll(mModelAndAnimation.mUnk_58, 17407);
+    NNS_G3dMdlSetMdlDiffAll(mModelAndAnimation.mModelResource, 32767);
+    NNS_G3dMdlSetMdlAmbAll(mModelAndAnimation.mModelResource, 17407);
     mModelAndAnimation.DrawWithScale(&gObjectDrawScale);
 }
 

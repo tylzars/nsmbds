@@ -3,10 +3,10 @@
 #include "types.h"
 
 struct OamSourceEntry;
-class UnkStruct_020e6094;
+class GridScene;
 
-typedef void (UnkStruct_020e6094::*Unk020e6094FnA)(s32);
-typedef void (UnkStruct_020e6094::*Unk020e6094FnB)();
+typedef void (GridScene::*Unk020e6094FnA)(s32);
+typedef void (GridScene::*Unk020e6094FnB)();
 
 extern const s32 gSmallStepOffsets[];
 extern const s32 gLargeStepOffsets[];

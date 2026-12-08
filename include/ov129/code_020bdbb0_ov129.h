@@ -63,7 +63,7 @@ public:
     /* 58 */ s32 mPlayerIndex;
     /* 5c */ s32 mAnimationIndex;
     /* 60 */ u8 pad_60[0x4];
-    /* 64 */ UnkStruct_02125378 mModelAndAnimation;
+    /* 64 */ ModelRenderDefaultScaleAnimation mModelAndAnimation;
     /* 110 */ u8 pad_110[0x8];
 };
 

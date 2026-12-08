@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct TileBoundsRecord;
-class UnkStruct_020d5240;
+class TimedBump;
 class UnkStruct_021246e8;
 class UnkStruct_02124814;
 class UnkStruct_02124958;
@@ -11,7 +11,7 @@ class ScrollZoneMarker;
 class PathScrollMarker;
 class ScrollEdgeMarker;
 
-UnkStruct_020d5240 *func_ov010_020d5830(void);
+TimedBump *CreateTimedBump(void);
 UnkStruct_021246e8 *func_ov010_020d5a98(void);
 UnkStruct_021246e8 *func_ov010_020d5ac4(void);
 UnkStruct_02124814 *func_ov010_020d5d8c(void);
@@ -25,12 +25,12 @@ PathScrollMarker *CreatePathScrollMarker(void);
 ScrollEdgeMarker *CreateScrollEdgeMarker(void);
 
 struct Unk021245a8 {
-    /* 00 */ UnkStruct_020d5240 *(*mUnk_00)(void);
+    /* 00 */ TimedBump *(*mUnk_00)(void);
     /* 04 */ u32 mUnk_04;
     /* 08 */ u32 mUnk_08;
 };
 
-extern Unk021245a8 data_ov010_021245a8;
+extern Unk021245a8 gTimedBumpRecord;
 
 struct Unk021246c8 {
     /* 00 */ UnkStruct_021246e8 *(*mUnk_00)(void);
@@ -120,4 +120,4 @@ struct Unk02124ca4 {
 
 extern Unk02124ca4 gScrollEdgeMarkerRecord;
 
-extern const TileBoundsRecord data_ov010_02121628;
+extern const TileBoundsRecord gTimedBumpBounds;

@@ -510,7 +510,7 @@ public:
     /* 78 */ s16 mTimer;
     /* 7a */ u8 pad_7a[0x2];
     /* 7c */ Unk020c2008Fn mHandlerFunc;
-    /* 84 */ UnkStruct_02125378 mModelAndAnimation;
+    /* 84 */ ModelRenderDefaultScaleAnimation mModelAndAnimation;
 };
 
 class Die {

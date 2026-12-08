@@ -178,8 +178,8 @@ BOOL MultiCharacter::TryInitModelAndAnimation(s32 playerIndex) {
     }
     BOOL v1 = data_0208b61c->mKindNumber == 360;
     if (v1) {
-        NNS_G3dMdlSetMdlDiffAll(mModelAndAnimation.mUnk_58, 0x7fff);
-        NNS_G3dMdlSetMdlAmbAll(mModelAndAnimation.mUnk_58, 528);
+        NNS_G3dMdlSetMdlDiffAll(mModelAndAnimation.mModelResource, 0x7fff);
+        NNS_G3dMdlSetMdlAmbAll(mModelAndAnimation.mModelResource, 528);
     }
     mModelAndAnimation.StartAnm(gCharacterJumpAnm, 0, 0x40000000, 2048, 0);
     StartHidden();
@@ -267,8 +267,9 @@ void MultiCharacter::AdvanceRisingMove() {
         AdvanceFallingMove();
         return;
     }
-    if (mModelAndAnimation.mUnk_a0 == func_0205a70c(gCharacterRollJumpAnmFile.mData, 0)) {
-        if (mModelAndAnimation.mUnk_90.func_0201fd1c(12) != 0 || mModelAndAnimation.mUnk_90.func_0201fd1c(24) != 0) {
+    if (mModelAndAnimation.mAnimationResource == func_0205a70c(gCharacterRollJumpAnmFile.mData, 0)) {
+        if (mModelAndAnimation.mFrameIndexCounter.func_0201fd1c(12) != 0 ||
+            mModelAndAnimation.mFrameIndexCounter.func_0201fd1c(24) != 0) {
             StartSoundWithPanFromX(324, mPos.x);
         }
     }
@@ -277,14 +278,14 @@ void MultiCharacter::AdvanceRisingMove() {
         if (mVelocity.y > 0) {
             mAnimationIndex = 2;
             mModelAndAnimation.StartAnm(*gCharacterAnmTable[mAnimationIndex], 0, 0x40000000, 2048, 0);
-            mModelAndAnimation.mUnk_90.mUnk_04 = 0;
+            mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
         }
     } else if (mPos.x > 442368 && mVelocity.x > 0) {
         mVelocity.x = -(s32) (((s64) mVelocity.x * 3328 + 0x800) >> 12);
         if (mVelocity.y > 0) {
             mAnimationIndex = 2;
             mModelAndAnimation.StartAnm(*gCharacterAnmTable[mAnimationIndex], 0, 0x40000000, 2048, 0);
-            mModelAndAnimation.mUnk_90.mUnk_04 = 0;
+            mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
         }
     } else if (mRequestCode == 1) {
         mRequestCode = 0;
@@ -315,7 +316,7 @@ s32 gStartPosXForSix[6] = {-0x48000, -0x2c000, -0x10000, 0x10000, 0x2c000, 0x480
 
 void MultiCharacter::StartRisingMoveWithSound() {
     mModelAndAnimation.StartAnm(gCharacterRollJumpAnm, 0, 0x40000000, 2048, 0);
-    mModelAndAnimation.mUnk_90.mUnk_04 = 0;
+    mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
     if (mHandlerFunc == func_ov129_020bf31c_inline2()) {
         func_ov130_02123270(mPlayerIndex + 152, mScreenPosX << 12);
     } else {
@@ -345,15 +346,16 @@ void MultiCharacter::StartRiseOffscreen() {
     mVelocity.x = 0;
     mVelocity.y = gCharacterLaunchVelocityY;
     mModelAndAnimation.StartAnm(gCharacterRollJumpAnm, 0, 0x40000000, 2048, 0);
-    mModelAndAnimation.mUnk_90.mUnk_04 = 0;
+    mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
     func_ov130_021232a8(mPlayerIndex + 168);
     func_ov130_02123270(324, mScreenPosX << 12);
     mHandlerFunc = func_ov129_020bee8c_inline();
 }
 
 void MultiCharacter::AdvanceRiseOffscreen() {
-    if (mModelAndAnimation.mUnk_a0 == func_0205a70c(gCharacterRollJumpAnmFile.mData, 0)) {
-        if (mModelAndAnimation.mUnk_90.func_0201fd1c(12) != 0 || mModelAndAnimation.mUnk_90.func_0201fd1c(24) != 0) {
+    if (mModelAndAnimation.mAnimationResource == func_0205a70c(gCharacterRollJumpAnmFile.mData, 0)) {
+        if (mModelAndAnimation.mFrameIndexCounter.func_0201fd1c(12) != 0 ||
+            mModelAndAnimation.mFrameIndexCounter.func_0201fd1c(24) != 0) {
             StartSoundWithPanFromX(324, mPos.x);
         }
     }
@@ -381,7 +383,7 @@ void MultiCharacter::StartLowerOffscreen() {
     mVelocity.y = 8192;
     func_ov130_021232a8(mPlayerIndex + 164);
     mModelAndAnimation.StartAnm(gCharacterStruggleAnm, 0, 0, 2048, 0);
-    mModelAndAnimation.mUnk_90.mUnk_04 = 0;
+    mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
     mHandlerFunc = func_ov129_020bed78_inline();
 }
 
@@ -444,7 +446,7 @@ void MultiCharacter::AdvanceFallingMove() {
                     mAnimationIndex = 1;
                 }
                 mModelAndAnimation.StartAnm(*gCharacterAnmTable[mAnimationIndex], 0, 0x40000000, 2048, 0);
-                mModelAndAnimation.mUnk_90.mUnk_04 = 0;
+                mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
                 {
                     Vector v7(mPos.x, mPos.y, mPos.z);
                     CreateEmitterAt(0, &v7);
@@ -479,7 +481,7 @@ void MultiCharacter::AdvanceFallingMove() {
         if (mVelocity.y > 0) {
             mAnimationIndex = 2;
             mModelAndAnimation.StartAnm(*gCharacterAnmTable[mAnimationIndex], 0, 0x40000000, 2048, 0);
-            mModelAndAnimation.mUnk_90.mUnk_04 = 0;
+            mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
             StartSoundWithIdOffsetAndPanFromX(0, mAnimationIndex, mPos.x);
         }
     } else if (mPos.x > 442368 && mVelocity.x > 0) {
@@ -487,7 +489,7 @@ void MultiCharacter::AdvanceFallingMove() {
         if (mVelocity.y > 0) {
             mAnimationIndex = 2;
             mModelAndAnimation.StartAnm(*gCharacterAnmTable[mAnimationIndex], 0, 0x40000000, 2048, 0);
-            mModelAndAnimation.mUnk_90.mUnk_04 = 0;
+            mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
             StartSoundWithIdOffsetAndPanFromX(0, mAnimationIndex, mPos.x);
         }
     }
@@ -509,7 +511,7 @@ void MultiCharacter::StartHurtWithPush() {
         mVelocity.y = -mVelocity.y;
     }
     mModelAndAnimation.StartAnm(gCharacterSdownAnm, 0, 0x40000000, 2048, 0);
-    mModelAndAnimation.mUnk_90.mUnk_04 = 0;
+    mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
     StartSoundWithPanFromX(mPlayerIndex + 160, mPos.x);
     mTimer = 32;
     mHandlerFunc = func_ov129_020be684_inline();
@@ -579,7 +581,7 @@ UnkStruct_02124a5cD gModelFileForFirstPlayer(0xd307);
 void MultiCharacter::StartHurtInPlace() {
     mRequestCode = 0;
     mModelAndAnimation.StartAnm(gCharacterSdownAnm, 0, 0x40000000, 2048, 0);
-    mModelAndAnimation.mUnk_90.mUnk_04 = 0;
+    mModelAndAnimation.mFrameIndexCounter.mUnk_04 = 0;
     StartSoundWithPanFromX(mPlayerIndex + 160, mPos.x);
     mTimer = 32;
     mHandlerFunc = func_ov129_020be684_inline2();
@@ -658,7 +660,7 @@ void MultiCharacter::AdvanceHandlerAndMove() {
     (this->*mHandlerFunc)();
     gFirstCamera->ProjectToScreen(&mPos, &mScreenPosX);
     RefreshModelMatrix();
-    mModelAndAnimation.mUnk_90.func_0201feb8();
+    mModelAndAnimation.mFrameIndexCounter.func_0201feb8();
 }
 
 void MultiCharacter::DrawModelAndIndicator() {
@@ -666,11 +668,11 @@ void MultiCharacter::DrawModelAndIndicator() {
         return;
     }
     if (gCurrentCameraIndex == 1) {
-        NNS_G3dMdlSetMdlDiffAll(mModelAndAnimation.mUnk_58, 0x7fff);
-        NNS_G3dMdlSetMdlAmbAll(mModelAndAnimation.mUnk_58, gAmbientColorSecondCamera);
+        NNS_G3dMdlSetMdlDiffAll(mModelAndAnimation.mModelResource, 0x7fff);
+        NNS_G3dMdlSetMdlAmbAll(mModelAndAnimation.mModelResource, gAmbientColorSecondCamera);
     } else {
-        NNS_G3dMdlSetMdlDiffAll(mModelAndAnimation.mUnk_58, 0x7fff);
-        NNS_G3dMdlSetMdlAmbAll(mModelAndAnimation.mUnk_58, gAmbientColorFirstCamera);
+        NNS_G3dMdlSetMdlDiffAll(mModelAndAnimation.mModelResource, 0x7fff);
+        NNS_G3dMdlSetMdlAmbAll(mModelAndAnimation.mModelResource, gAmbientColorFirstCamera);
     }
     if (gIsCharacterIndicatorShown != 0 && mPlayerIndex == data_020887f0) {
         s16 indicatorScreenPos[2];
@@ -693,7 +695,7 @@ void MultiCharacter::DrawModelAndIndicator() {
 void MultiCharacter::RefreshModelMatrix() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     func_02044888(&data_0208b6e8, mRotation.mAngleY);
-    mModelAndAnimation.mUnk_60 = data_0208b6e8;
+    mModelAndAnimation.mDrawMatrix = data_0208b6e8;
 }
 
 PlaneVector MultiCharacter::ComputeScreenPos() {

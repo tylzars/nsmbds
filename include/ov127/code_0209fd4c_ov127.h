@@ -69,7 +69,7 @@ public:
     /* 28 */ s32 mHomePosZ;
     /* 2c */ s32 mPatternKind;
     /* 30 */ Unk020a04a4Fn mHandlerFunc;
-    /* 38 */ UnkStruct_02125378 mModel;
+    /* 38 */ ModelRenderDefaultScaleAnimation mModel;
     /* e4 */ Vector mPos;
     /* f4 */ Vector mVelocity;
     /* 104 */ Vector mTargetPos;

@@ -66,8 +66,8 @@ static inline BOOL func_ov128_020dbe9c_inline2(u8 a) {
     return r;
 }
 
-UnkStruct_020e6094 *func_ov128_020e9090(void) {
-    return new UnkStruct_020e6094();
+GridScene *CreateGridScene(void) {
+    return new GridScene();
 }
 
 extern s32 data_ov128_020fff6c[];
@@ -125,7 +125,7 @@ u16 data_ov128_021002cc[20] = {242,  16881, 8378,  0,   243,  16885, 8217, 0, 33
                                8219, 0,     16387, 501, 8281, 0,     3,    5, 8283,  65535};
 u8 data_ov128_0210015c[36] = {0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0,
                               0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0};
-Unk020feb50 data_ov128_02100000 = {func_ov128_020e9090, 350, 350, 2, 5, data_ov128_020fff6c};
+Unk020feb50 gGridSceneRecord = {CreateGridScene, 350, 350, 2, 5, data_ov128_020fff6c};
 u16 data_ov128_0210027c[20] = {238,  16877, 8378, 0,     3,    496, 8313, 0,     1,    9,
                                8345, 0,     248,  16888, 8314, 0,   238,  28677, 8378, 65535};
 u8 gLevelNewPatternValues[32] = {1, 0, 1, 0, 1, 2, 0, 2, 0, 2, 1, 0, 1, 0, 0, 2,
@@ -168,7 +168,7 @@ void *gParticleEntries[8] = {data_ov128_0210035c, data_ov128_0210027c, data_ov12
                              data_ov128_021002cc, data_ov128_02100014, data_ov128_020ffff0, data_ov128_020ffebc};
 u16 gCellPosXGridFour[16] = {80, 112, 144, 176, 80, 112, 144, 176, 80, 112, 144, 176, 80, 112, 144, 176};
 
-s32 UnkStruct_020e6094::TryInitOnCreate() {
+s32 GridScene::TryInitOnCreate() {
     data_0208b594 |= 8;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     reg_G2_BG3CNT &= ~0x40;
@@ -248,14 +248,14 @@ s32 UnkStruct_020e6094::TryInitOnCreate() {
     return 1;
 }
 
-s32 UnkStruct_020e6094::AdvanceOnExecute() {
+s32 GridScene::AdvanceOnExecute() {
     (this->*gGridStateAdvanceFuncs[mState])();
     AdvanceOffsetStep();
     AdvanceParticles();
     return TRUE;
 }
 
-s32 UnkStruct_020e6094::DrawObject() {
+s32 GridScene::DrawObject() {
     DrawTally(224, 20, 1);
     DrawAttemptsRemaining();
     DrawTouchCounter();
@@ -265,7 +265,7 @@ s32 UnkStruct_020e6094::DrawObject() {
     return TRUE;
 }
 
-void UnkStruct_020e6094::ResetForStartCode(s32 isReset) {
+void GridScene::ResetForStartCode(s32 isReset) {
     if (isReset == 0) {
         mRoundIndex = mRoundIndex + 1;
         if ((u32) mRoundIndex > 9998) {
@@ -276,10 +276,10 @@ void UnkStruct_020e6094::ResetForStartCode(s32 isReset) {
         if ((u32) mRoundIndex > 9998) {
             mRoundIndex = 9998;
         }
-        if (gLiveObject != 0) {
+        if (gLiveObject != NULL) {
             gLiveObject->mTallyCount = 0;
         }
-        SetLatestValueAndBeatBestIfLive(gLiveObject != 0 ? gLiveObject->mTallyCount : 0);
+        SetLatestValueAndBeatBestIfLive(gLiveObject != NULL ? gLiveObject->mTallyCount : 0);
     }
     RemoveButtonsOfKind(47);
     ResetRoundState();
@@ -293,13 +293,13 @@ void UnkStruct_020e6094::ResetForStartCode(s32 isReset) {
     data_0208b590 &= ~1;
 }
 
-void UnkStruct_020e6094::StartTouchCounterAndEnterNextState() {
+void GridScene::StartTouchCounterAndEnterNextState() {
     StartTouchCounter();
     mState = 1;
     mTouchCounterSlideOutCount = 0;
 }
 
-void UnkStruct_020e6094::AdvanceTouchCounterState() {
+void GridScene::AdvanceTouchCounterState() {
     if (mTouchCounterSlideOutCount == 0) {
         AdvanceTouchCounter();
         mTargetImageShownFrames = 0;
@@ -316,7 +316,7 @@ void UnkStruct_020e6094::AdvanceTouchCounterState() {
     }
 }
 
-void UnkStruct_020e6094::AdvanceTouchState() {
+void GridScene::AdvanceTouchState() {
     s32 cell;
     ToggleCellAndNeighboursAtTouch();
     AdvanceTouchCounter();
@@ -329,7 +329,7 @@ void UnkStruct_020e6094::AdvanceTouchState() {
     StartMismatchWhenTouchesUsed();
 }
 
-void UnkStruct_020e6094::AdvanceMismatchThenEnterUndoState() {
+void GridScene::AdvanceMismatchThenEnterUndoState() {
     s32 cellState;
     s32 activeCount;
     s32 cell;
@@ -350,7 +350,7 @@ void UnkStruct_020e6094::AdvanceMismatchThenEnterUndoState() {
     mSequenceTimer = 64;
 }
 
-void UnkStruct_020e6094::AdvanceUndoState() {
+void GridScene::AdvanceUndoState() {
     s32 cell;
     AdvanceTouchCounter();
     mBusyCellCount = 1;
@@ -360,7 +360,7 @@ void UnkStruct_020e6094::AdvanceUndoState() {
     }
 }
 
-void UnkStruct_020e6094::AdvanceSolutionState() {
+void GridScene::AdvanceSolutionState() {
     s32 cell;
     AdvanceTouchCounter();
     AdvanceSolutionStep();
@@ -369,7 +369,7 @@ void UnkStruct_020e6094::AdvanceSolutionState() {
     }
 }
 
-void UnkStruct_020e6094::AdvanceResultState() {
+void GridScene::AdvanceResultState() {
     s32 activeCount;
     s32 cell;
     s32 isTouchStarted;
@@ -409,7 +409,7 @@ void UnkStruct_020e6094::AdvanceResultState() {
             mIsAttemptsShown = 0;
             mIsEntryEnabled = 0;
             tallyOwner = gLiveObject;
-            if (tallyOwner != 0) {
+            if (tallyOwner != NULL) {
                 if (tallyOwner->mTallyCount < 9999) {
                     tallyOwner->mTallyCount = tallyOwner->mTallyCount + 1;
                 }
@@ -417,7 +417,7 @@ void UnkStruct_020e6094::AdvanceResultState() {
                     tallyOwner->mHighestTallyCount = tallyOwner->mTallyCount;
                 }
             }
-            SetLatestValueAndBeatBestIfLive(gLiveObject != 0 ? gLiveObject->mTallyCount : 0);
+            SetLatestValueAndBeatBestIfLive(gLiveObject != NULL ? gLiveObject->mTallyCount : 0);
         } else {
             mStateTimer = 16;
             mState = 7;
@@ -429,7 +429,7 @@ void UnkStruct_020e6094::AdvanceResultState() {
     }
 }
 
-void UnkStruct_020e6094::AdvanceSlideOutState() {
+void GridScene::AdvanceSlideOutState() {
     s32 cell;
     for (cell = 0; cell < mCellCount; cell++) {
         (this->*gGridCellStateAdvanceFuncs[mCellStates[cell]])(cell);
@@ -448,11 +448,11 @@ void UnkStruct_020e6094::AdvanceSlideOutState() {
     ClearTouchCounterShown();
 }
 
-void UnkStruct_020e6094::AdvanceCellNoneState(s32 cell) {
+void GridScene::AdvanceCellNoneState(s32 cell) {
     mUnk_2e4a[cell] = 0;
 }
 
-void UnkStruct_020e6094::AdvanceCellFlip(s32 cell) {
+void GridScene::AdvanceCellFlip(s32 cell) {
     u32 framesPerStep;
     mBusyCellCount = mBusyCellCount + 1;
     if (mCellTimer[cell] != 0) {
@@ -479,7 +479,7 @@ void UnkStruct_020e6094::AdvanceCellFlip(s32 cell) {
     }
 }
 
-void UnkStruct_020e6094::AdvanceCellBlink(s32 cell) {
+void GridScene::AdvanceCellBlink(s32 cell) {
     mCellFrames[cell]++;
     if ((mCellFrames[cell] >> 3 & 1) != 0) {
         mIsCellVisible[cell] = 1;
@@ -493,7 +493,7 @@ void UnkStruct_020e6094::AdvanceCellBlink(s32 cell) {
     }
 }
 
-void UnkStruct_020e6094::AdvanceCellSlide(s32 cell) {
+void GridScene::AdvanceCellSlide(s32 cell) {
     s32 row;
     s32 column;
     s32 gridSide;
@@ -525,14 +525,14 @@ void UnkStruct_020e6094::AdvanceCellSlide(s32 cell) {
     mCellStates[cellBelow] = 3;
 }
 
-void UnkStruct_020e6094::StartFirstRowSliding() {
+void GridScene::StartFirstRowSliding() {
     s32 cell;
     for (cell = 0; cell < mGridSide; cell++) {
         mCellStates[cell] = 3;
     }
 }
 
-void UnkStruct_020e6094::ResetRoundState() {
+void GridScene::ResetRoundState() {
     s32 index;
     for (index = 0; index < 36; index++) {
         mCellPosX[index] = 0;
@@ -582,7 +582,7 @@ void UnkStruct_020e6094::ResetRoundState() {
     ClearParticles();
 }
 
-void UnkStruct_020e6094::ResetScrambleHistory() {
+void GridScene::ResetScrambleHistory() {
     s32 historyRow;
     s32 position;
     for (historyRow = 0; historyRow < 5; historyRow++) {
@@ -592,7 +592,7 @@ void UnkStruct_020e6094::ResetScrambleHistory() {
     }
 }
 
-BOOL UnkStruct_020e6094::TryAddScrambleToHistory() {
+BOOL GridScene::TryAddScrambleToHistory() {
     s32 historyRow;
     s32 isDifferent;
     s32 position;
@@ -621,7 +621,7 @@ BOOL UnkStruct_020e6094::TryAddScrambleToHistory() {
     return TRUE;
 }
 
-void UnkStruct_020e6094::RefreshLevelAndPattern() {
+void GridScene::RefreshLevelAndPattern() {
     s32 level;
     s32 patternIndex;
     u8 *sideEntry;
@@ -672,7 +672,7 @@ void UnkStruct_020e6094::RefreshLevelAndPattern() {
     mLevelIndex = level;
 }
 
-void UnkStruct_020e6094::RefreshCellsAndScramble() {
+void GridScene::RefreshCellsAndScramble() {
     s32 scrambleCell;
     s32 duplicateCount;
     s32 touchCount;
@@ -723,7 +723,7 @@ void UnkStruct_020e6094::RefreshCellsAndScramble() {
     } while (TryAddScrambleToHistory() == 0 || hasDifference == 0);
 }
 
-void UnkStruct_020e6094::ToggleCellAndNeighbourValues(s32 cell) {
+void GridScene::ToggleCellAndNeighbourValues(s32 cell) {
     s32 gridSide;
     s32 columnCount;
     s32 rowCount;
@@ -759,14 +759,14 @@ void UnkStruct_020e6094::ToggleCellAndNeighbourValues(s32 cell) {
     }
 }
 
-void UnkStruct_020e6094::SetAllCellsVisible(s32 a) {
+void GridScene::SetAllCellsVisible(s32 a) {
     s32 cell;
     for (cell = 0; cell < mCellCount; cell++) {
         mIsCellVisible[cell] = 1;
     }
 }
 
-void UnkStruct_020e6094::ToggleCellAndNeighboursAtTouch() {
+void GridScene::ToggleCellAndNeighboursAtTouch() {
     s32 cell;
     s32 penHorizontal;
     s32 penVertical;
@@ -847,7 +847,7 @@ void UnkStruct_020e6094::ToggleCellAndNeighboursAtTouch() {
     } while (++cell < cellCount);
 }
 
-void UnkStruct_020e6094::AdvanceSolvedSoundTimer() {
+void GridScene::AdvanceSolvedSoundTimer() {
     s32 hasMismatch;
     s32 cell;
     s32 cellCount;
@@ -875,7 +875,7 @@ void UnkStruct_020e6094::AdvanceSolvedSoundTimer() {
     func_ov130_021232a8(0x157);
 }
 
-void UnkStruct_020e6094::EnterResultStateWhenSolved() {
+void GridScene::EnterResultStateWhenSolved() {
     s32 hasMismatch;
     s32 cell;
     hasMismatch = 0;
@@ -896,7 +896,7 @@ void UnkStruct_020e6094::EnterResultStateWhenSolved() {
     mStateTimer = 64;
 }
 
-void UnkStruct_020e6094::StartBlinkingMismatchedCells() {
+void GridScene::StartBlinkingMismatchedCells() {
     s32 cell;
     for (cell = 0; cell < mCellCount; cell++) {
         if (mCellValues[cell] != mTargetValues[cell]) {
@@ -906,7 +906,7 @@ void UnkStruct_020e6094::StartBlinkingMismatchedCells() {
     }
 }
 
-void UnkStruct_020e6094::DrawCells() {
+void GridScene::DrawCells() {
     s32 horizontal;
     s32 vertical;
     s32 cell;
@@ -940,7 +940,7 @@ void UnkStruct_020e6094::DrawCells() {
     } while (cell < mCellCount);
 }
 
-void UnkStruct_020e6094::UndoNextTouchOrEnterTouchState() {
+void GridScene::UndoNextTouchOrEnterTouchState() {
     s32 hasActive;
     s32 cell;
     s32 touchedCell;
@@ -1018,12 +1018,12 @@ void UnkStruct_020e6094::UndoNextTouchOrEnterTouchState() {
     func_ov130_021232a8(0x17e);
 }
 
-void UnkStruct_020e6094::AdvanceSolutionStep() {
+void GridScene::AdvanceSolutionStep() {
     (this->*gGridSolutionStepAdvanceFuncs[mSolutionStep])();
     AdvanceMarker();
 }
 
-void UnkStruct_020e6094::StartSolutionOnButtonTouch() {
+void GridScene::StartSolutionOnButtonTouch() {
     s32 touchIndex;
     s32 isTouchStarted;
     s32 horizontalFromButton;
@@ -1060,7 +1060,7 @@ void UnkStruct_020e6094::StartSolutionOnButtonTouch() {
     mSequenceTimer = 32;
 }
 
-void UnkStruct_020e6094::AdvanceToggleAllCells() {
+void GridScene::AdvanceToggleAllCells() {
     s32 cell;
     if (mSequenceTimer != 0) {
         mSequenceTimer--;
@@ -1078,7 +1078,7 @@ void UnkStruct_020e6094::AdvanceToggleAllCells() {
     mSequenceTimer = 32;
 }
 
-void UnkStruct_020e6094::AdvanceRebuildScrambledCells() {
+void GridScene::AdvanceRebuildScrambledCells() {
     s32 scrambledValues[36];
     s32 v2;
     s32 scrambleCellCount;
@@ -1171,7 +1171,7 @@ void UnkStruct_020e6094::AdvanceRebuildScrambledCells() {
     mScrambleCellIndex = 0;
 }
 
-void UnkStruct_020e6094::AdvanceNextScrambleTouch() {
+void GridScene::AdvanceNextScrambleTouch() {
     s32 scrambleCell;
     s32 gridSide;
     s32 rowCount;
@@ -1228,7 +1228,7 @@ void UnkStruct_020e6094::AdvanceNextScrambleTouch() {
     mScrambleCellIndex++;
 }
 
-void UnkStruct_020e6094::StartMismatchWhenTouchesUsed() {
+void GridScene::StartMismatchWhenTouchesUsed() {
     if (mBusyCellCount != 0) {
         return;
     }
@@ -1251,20 +1251,20 @@ void UnkStruct_020e6094::StartMismatchWhenTouchesUsed() {
     }
 }
 
-void UnkStruct_020e6094::StartTouchCounter() {
+void GridScene::StartTouchCounter() {
     mIsTouchCounterActive = 1;
     mTouchCounterStep = 0;
     mTouchesRemaining = 0;
 }
 
-void UnkStruct_020e6094::AdvanceTouchCounter() {
+void GridScene::AdvanceTouchCounter() {
     if (mIsTouchCounterActive == 0) {
         return;
     }
     (this->*gGridTouchCounterStepAdvanceFuncs[mTouchCounterStep])();
 }
 
-void UnkStruct_020e6094::StartTouchCounterSlideIn() {
+void GridScene::StartTouchCounterSlideIn() {
     mTouchCounterPosX = 0x110000;
     mTouchCounterPosY = 0x60000;
     mTouchCounterVelocityX = -0x3000;
@@ -1272,7 +1272,7 @@ void UnkStruct_020e6094::StartTouchCounterSlideIn() {
     mTouchCounterStep = 1;
 }
 
-void UnkStruct_020e6094::AdvanceTouchCounterSlideIn() {
+void GridScene::AdvanceTouchCounterSlideIn() {
     s32 stopPoint;
     s32 pixelHorizontal;
     mTouchCounterPosX += mTouchCounterVelocityX;
@@ -1290,7 +1290,7 @@ void UnkStruct_020e6094::AdvanceTouchCounterSlideIn() {
     mTouchCounterTimer = 128;
 }
 
-void UnkStruct_020e6094::AdvanceTouchCounterHold() {
+void GridScene::AdvanceTouchCounterHold() {
     if (mTouchCounterTimer != 0) {
         mTouchCounterTimer--;
         if ((s16) mTouchCounterTimer < 0) {
@@ -1302,7 +1302,7 @@ void UnkStruct_020e6094::AdvanceTouchCounterHold() {
     }
 }
 
-void UnkStruct_020e6094::AdvanceTouchCounterSlideOut() {
+void GridScene::AdvanceTouchCounterSlideOut() {
     mTouchCounterPosX += mTouchCounterVelocityX;
     mTouchCounterVelocityX -= 1024;
     if ((mTouchCounterPosX >> 12) > -64) {
@@ -1325,27 +1325,27 @@ void UnkStruct_020e6094::AdvanceTouchCounterSlideOut() {
     func_ov130_021232a8(0x17e);
 }
 
-void UnkStruct_020e6094::func_ov128_020e6b64() {}
+void GridScene::func_ov128_020e6b64() {}
 
-void UnkStruct_020e6094::SetTouchCounterShown() {
+void GridScene::SetTouchCounterShown() {
     mIsTouchCounterShown = 1;
 }
 
-void UnkStruct_020e6094::ClearTouchCounterShown() {
+void GridScene::ClearTouchCounterShown() {
     mIsTouchCounterShown = 0;
 }
 
-void UnkStruct_020e6094::DecrementTouchesRemaining() {
+void GridScene::DecrementTouchesRemaining() {
     if (mTouchesRemaining != 0) {
         mTouchesRemaining--;
     }
 }
 
-void UnkStruct_020e6094::ResetTouchesRemaining() {
+void GridScene::ResetTouchesRemaining() {
     mTouchesRemaining = mScrambleCellCount;
 }
 
-void UnkStruct_020e6094::DrawTouchCounter() {
+void GridScene::DrawTouchCounter() {
     s32 drawHorizontal;
     s32 drawVertical;
     s32 entryIndex;
@@ -1367,14 +1367,14 @@ void UnkStruct_020e6094::DrawTouchCounter() {
     }
 }
 
-void UnkStruct_020e6094::DrawAttemptsRemaining() {
+void GridScene::DrawAttemptsRemaining() {
     if (mIsAttemptsShown == 0) {
         return;
     }
     DrawEntriesOnLower(data_ov128_02102e2c[mAttemptsRemaining], 240, 36, -1, -1);
 }
 
-void UnkStruct_020e6094::StartMarkerAtCell(s32 cell) {
+void GridScene::StartMarkerAtCell(s32 cell) {
     mIsMarkerActive = 1;
     mIsMarkerShown = 1;
     mMarkerPosX = mCellPosX[cell];
@@ -1384,7 +1384,7 @@ void UnkStruct_020e6094::StartMarkerAtCell(s32 cell) {
     mMarkerStep = 0;
 }
 
-void UnkStruct_020e6094::AdvanceMarker() {
+void GridScene::AdvanceMarker() {
     if (mIsMarkerActive == 0) {
         return;
     }
@@ -1398,7 +1398,7 @@ void UnkStruct_020e6094::AdvanceMarker() {
     (this->*gGridMarkerStepAdvanceFuncs[mMarkerStep])();
 }
 
-void UnkStruct_020e6094::AdvanceMarkerRise() {
+void GridScene::AdvanceMarkerRise() {
     mMarkerFrames++;
     if (mMarkerFrames < 4) {
         return;
@@ -1408,7 +1408,7 @@ void UnkStruct_020e6094::AdvanceMarkerRise() {
     mMarkerStep = 1;
 }
 
-void UnkStruct_020e6094::AdvanceMarkerLower() {
+void GridScene::AdvanceMarkerLower() {
     mMarkerFrames++;
     if (mMarkerFrames < 8) {
         return;
@@ -1418,20 +1418,20 @@ void UnkStruct_020e6094::AdvanceMarkerLower() {
     mMarkerStep = 2;
 }
 
-void UnkStruct_020e6094::func_ov128_020e68b4() {}
+void GridScene::func_ov128_020e68b4() {}
 
-void UnkStruct_020e6094::DrawMarker() {
+void GridScene::DrawMarker() {
     if (mIsMarkerShown == 0) {
         return;
     }
     DrawMatrixEntryOnLowerAsIs(data_ov128_02102e9c, mMarkerPosX >> 12, mMarkerPosY >> 12, 0);
 }
 
-void UnkStruct_020e6094::DisableOffsetSteps() {
+void GridScene::DisableOffsetSteps() {
     mOffsetSteps[0].mIsActive = 0;
 }
 
-void UnkStruct_020e6094::EnableOffsetSteps() {
+void GridScene::EnableOffsetSteps() {
     mOffsetSteps[0].mIsActive = 1;
     mUnk_2548 = 0;
     mOffsetSteps[0].mOffsetY = 0;
@@ -1439,16 +1439,16 @@ void UnkStruct_020e6094::EnableOffsetSteps() {
     mOffsetSteps[0].mStep = 0;
 }
 
-void UnkStruct_020e6094::AdvanceOffsetStep() {
+void GridScene::AdvanceOffsetStep() {
     if (mOffsetSteps[0].mIsActive == 0) {
         return;
     }
     (this->*gGridOffsetStepAdvanceFuncs[mOffsetSteps[0].mStep])(0);
 }
 
-void UnkStruct_020e6094::NopOffsetStepHandler(s32 a) {}
+void GridScene::NopOffsetStepHandler(s32 a) {}
 
-void UnkStruct_020e6094::AdvanceLargeOffsetStep(s32 offsetIndex) {
+void GridScene::AdvanceLargeOffsetStep(s32 offsetIndex) {
     mOffsetSteps[offsetIndex].mStepFrames++;
     if (mOffsetSteps[offsetIndex].mStepFrames >= 32) {
         mOffsetSteps[offsetIndex].mStepFrames = 0;
@@ -1462,7 +1462,7 @@ void UnkStruct_020e6094::AdvanceLargeOffsetStep(s32 offsetIndex) {
     func_02023b6c(0, mOffsetSteps[offsetIndex].mOffsetY);
 }
 
-void UnkStruct_020e6094::AdvanceSmallOffsetStepThenFinish(s32 offsetIndex) {
+void GridScene::AdvanceSmallOffsetStepThenFinish(s32 offsetIndex) {
     mOffsetSteps[offsetIndex].mStepFrames++;
     if (mOffsetSteps[offsetIndex].mStepFrames >= 32) {
         mOffsetSteps[offsetIndex].mStepFrames = 0;
@@ -1480,7 +1480,7 @@ void UnkStruct_020e6094::AdvanceSmallOffsetStepThenFinish(s32 offsetIndex) {
     func_02023b6c(0, mOffsetSteps[offsetIndex].mOffsetY);
 }
 
-void UnkStruct_020e6094::StartOffsetStepIfStopped() {
+void GridScene::StartOffsetStepIfStopped() {
     if (mOffsetSteps[0].mStep != 0) {
         return;
     }
@@ -1489,13 +1489,13 @@ void UnkStruct_020e6094::StartOffsetStepIfStopped() {
     data_0208b590 |= 1;
 }
 
-void UnkStruct_020e6094::ClearScrollState() {
+void GridScene::ClearScrollState() {
     mIsScrollStarted = 0;
     func_02023b94(0, 0);
     func_02023b44(0, 0);
 }
 
-void UnkStruct_020e6094::StartScroll() {
+void GridScene::StartScroll() {
     mIsScrollStarted = 1;
     mOffsetSteps[0].mOffsetX = 0;
     mScrollY = 0;
@@ -1507,7 +1507,7 @@ void UnkStruct_020e6094::StartScroll() {
     func_ov130_021232a8(384);
 }
 
-void UnkStruct_020e6094::AdvanceAlternatingOffsetThenScroll() {
+void GridScene::AdvanceAlternatingOffsetThenScroll() {
     u32 firstRandom;
     u32 secondRandom;
     s32 v4;
@@ -1570,7 +1570,7 @@ void UnkStruct_020e6094::AdvanceAlternatingOffsetThenScroll() {
     func_02023b44(v3, v4);
 }
 
-void UnkStruct_020e6094::ClearParticles() {
+void GridScene::ClearParticles() {
     s32 particleIndex;
     for (particleIndex = 0; particleIndex < 64; particleIndex++) {
         mParticles[particleIndex].mIsActive = 0;
@@ -1578,7 +1578,7 @@ void UnkStruct_020e6094::ClearParticles() {
     }
 }
 
-void UnkStruct_020e6094::AddParticle(s32 startHorizontal, s32 startVertical, s32 isFixed) {
+void GridScene::AddParticle(s32 startHorizontal, s32 startVertical, s32 isFixed) {
     s32 particleIndex;
     for (particleIndex = 0; particleIndex < 64; particleIndex++) {
         if (mParticles[particleIndex].mIsActive == 0) {
@@ -1608,7 +1608,7 @@ void UnkStruct_020e6094::AddParticle(s32 startHorizontal, s32 startVertical, s32
     }
 }
 
-void UnkStruct_020e6094::AdvanceParticles() {
+void GridScene::AdvanceParticles() {
     s32 particleIndex;
     for (particleIndex = 0; particleIndex < 64; particleIndex++) {
         if (mParticles[particleIndex].mIsActive != 0) {
@@ -1634,7 +1634,7 @@ void UnkStruct_020e6094::AdvanceParticles() {
     }
 }
 
-void UnkStruct_020e6094::DrawParticles() {
+void GridScene::DrawParticles() {
     s32 particleIndex;
     for (particleIndex = 0; particleIndex < 64; particleIndex++) {
         if (mParticles[particleIndex].mIsVisible != 0) {
@@ -1644,7 +1644,7 @@ void UnkStruct_020e6094::DrawParticles() {
     }
 }
 
-inline UnkStruct_020e6094::~UnkStruct_020e6094() {}
+inline GridScene::~GridScene() {}
 
 void *gCellEntries[6] = {data_ov127_020b3d54.mUnk_00, data_ov127_020b3d54.mUnk_04, data_ov127_020b3d54.mUnk_08,
                          data_ov127_020b3d80.mUnk_00, data_ov127_020b3d80.mUnk_04, data_ov127_020b3d80.mUnk_08};
@@ -1699,111 +1699,111 @@ Unk020e6094FnA gGridOffsetStepAdvanceFuncs[3] = {func_ov128_020e67d8_inline(), f
                                                  func_ov128_020e664c_inline()};
 
 static inline Unk020e6094FnB func_ov128_020e8510_inline() {
-    return &UnkStruct_020e6094::AdvanceSlideOutState;
+    return &GridScene::AdvanceSlideOutState;
 }
 
 static inline Unk020e6094FnB func_ov128_020e6b64_inline() {
-    return &UnkStruct_020e6094::func_ov128_020e6b64;
+    return &GridScene::func_ov128_020e6b64;
 }
 
 static inline Unk020e6094FnB func_ov128_020e6cd8_inline() {
-    return &UnkStruct_020e6094::StartTouchCounterSlideIn;
+    return &GridScene::StartTouchCounterSlideIn;
 }
 
 static inline Unk020e6094FnB func_ov128_020e8840_inline() {
-    return &UnkStruct_020e6094::AdvanceUndoState;
+    return &GridScene::AdvanceUndoState;
 }
 
 static inline Unk020e6094FnB func_ov128_020e8a1c_inline() {
-    return &UnkStruct_020e6094::AdvanceTouchCounterState;
+    return &GridScene::AdvanceTouchCounterState;
 }
 
 static inline Unk020e6094FnA func_ov128_020e84fc_inline() {
-    return &UnkStruct_020e6094::AdvanceCellNoneState;
+    return &GridScene::AdvanceCellNoneState;
 }
 
 static inline Unk020e6094FnB func_ov128_020e6c6c_inline() {
-    return &UnkStruct_020e6094::AdvanceTouchCounterSlideIn;
+    return &GridScene::AdvanceTouchCounterSlideIn;
 }
 
 static inline Unk020e6094FnB func_ov128_020e6c24_inline() {
-    return &UnkStruct_020e6094::AdvanceTouchCounterHold;
+    return &GridScene::AdvanceTouchCounterHold;
 }
 
 static inline Unk020e6094FnB func_ov128_020e8a90_inline() {
-    return &UnkStruct_020e6094::StartTouchCounterAndEnterNextState;
+    return &GridScene::StartTouchCounterAndEnterNextState;
 }
 
 static inline Unk020e6094FnB func_ov128_020e6e0c_inline() {
-    return &UnkStruct_020e6094::AdvanceNextScrambleTouch;
+    return &GridScene::AdvanceNextScrambleTouch;
 }
 
 s32 data_ov128_020fff6c[2] = {0x1e, 0x2f};
 static inline Unk020e6094FnB func_ov128_020e85d8_inline() {
-    return &UnkStruct_020e6094::AdvanceResultState;
+    return &GridScene::AdvanceResultState;
 }
 
 static inline Unk020e6094FnB func_ov128_020e7220_inline() {
-    return &UnkStruct_020e6094::AdvanceToggleAllCells;
+    return &GridScene::AdvanceToggleAllCells;
 }
 
 static inline Unk020e6094FnB func_ov128_020e88d0_inline() {
-    return &UnkStruct_020e6094::AdvanceMismatchThenEnterUndoState;
+    return &GridScene::AdvanceMismatchThenEnterUndoState;
 }
 
 static inline Unk020e6094FnB func_ov128_020e87bc_inline() {
-    return &UnkStruct_020e6094::AdvanceSolutionState;
+    return &GridScene::AdvanceSolutionState;
 }
 
 static inline Unk020e6094FnB func_ov128_020e6fa8_inline() {
-    return &UnkStruct_020e6094::AdvanceRebuildScrambledCells;
+    return &GridScene::AdvanceRebuildScrambledCells;
 }
 
 static inline Unk020e6094FnB func_ov128_020e68b8_inline() {
-    return &UnkStruct_020e6094::AdvanceMarkerLower;
+    return &GridScene::AdvanceMarkerLower;
 }
 
 static inline Unk020e6094FnA func_ov128_020e67d8_inline() {
-    return &UnkStruct_020e6094::NopOffsetStepHandler;
+    return &GridScene::NopOffsetStepHandler;
 }
 
 static inline Unk020e6094FnB func_ov128_020e68b4_inline() {
-    return &UnkStruct_020e6094::func_ov128_020e68b4;
+    return &GridScene::func_ov128_020e68b4;
 }
 
 static inline Unk020e6094FnB func_ov128_020e68f8_inline() {
-    return &UnkStruct_020e6094::AdvanceMarkerRise;
+    return &GridScene::AdvanceMarkerRise;
 }
 
 static inline Unk020e6094FnB func_ov128_020e72bc_inline() {
-    return &UnkStruct_020e6094::StartSolutionOnButtonTouch;
+    return &GridScene::StartSolutionOnButtonTouch;
 }
 
 static inline Unk020e6094FnA func_ov128_020e664c_inline() {
-    return &UnkStruct_020e6094::AdvanceSmallOffsetStepThenFinish;
+    return &GridScene::AdvanceSmallOffsetStepThenFinish;
 }
 
 u16 data_ov128_020ffebc[4] = {252, 508, 8345, 65535};
 static inline Unk020e6094FnB func_ov128_020e8980_inline() {
-    return &UnkStruct_020e6094::AdvanceTouchState;
+    return &GridScene::AdvanceTouchState;
 }
 
 static inline Unk020e6094FnA func_ov128_020e672c_inline() {
-    return &UnkStruct_020e6094::AdvanceLargeOffsetStep;
+    return &GridScene::AdvanceLargeOffsetStep;
 }
 
 static inline Unk020e6094FnA func_ov128_020e82a0_inline() {
-    return &UnkStruct_020e6094::AdvanceCellSlide;
+    return &GridScene::AdvanceCellSlide;
 }
 
 static inline Unk020e6094FnA func_ov128_020e8420_inline() {
-    return &UnkStruct_020e6094::AdvanceCellFlip;
+    return &GridScene::AdvanceCellFlip;
 }
 
 static inline Unk020e6094FnA func_ov128_020e8388_inline() {
-    return &UnkStruct_020e6094::AdvanceCellBlink;
+    return &GridScene::AdvanceCellBlink;
 }
 
 static inline Unk020e6094FnB func_ov128_020e6b68_inline() {
-    return &UnkStruct_020e6094::AdvanceTouchCounterSlideOut;
+    return &GridScene::AdvanceTouchCounterSlideOut;
 }

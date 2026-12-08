@@ -154,207 +154,211 @@ NNSG3dResMdl *FindModelAndTextureUnguarded(NNSG3dResFileHeader *a, s32 b, NNSG3d
     return m;
 }
 
-UnkStruct_021255fc::UnkStruct_021255fc() {
-    mUnk_58 = 0;
-    mTexture = 0;
+ModelRenderDefaultScale::ModelRenderDefaultScale() {
+    mModelResource = NULL;
+    mTexture = NULL;
 }
 
-UnkStruct_021255fc::~UnkStruct_021255fc() {}
+ModelRenderDefaultScale::~ModelRenderDefaultScale() {}
 
-BOOL UnkStruct_021255fc::InitRenderObject(NNSG3dResFileHeader *a, u32 b, s32 c) {
-    mUnk_58 = FindModelAndTextureUnguarded(a, b, &mTexture);
-    if (mUnk_58 == 0) {
-        return 0;
+BOOL ModelRenderDefaultScale::InitRenderObject(NNSG3dResFileHeader *modelFile, u32 modelIndex, s32 c) {
+    mModelResource = FindModelAndTextureUnguarded(modelFile, modelIndex, &mTexture);
+    if (mModelResource == NULL) {
+        return FALSE;
     }
-    NNS_G3dRenderObjInit(&mRenderObject, mUnk_58);
-    NNS_G3dMdlSetMdlPolygonIDAll(mUnk_58, c);
-    return 1;
+    NNS_G3dRenderObjInit(&mRenderObject, mModelResource);
+    NNS_G3dMdlSetMdlPolygonIDAll(mModelResource, c);
+    return TRUE;
 }
 
-void UnkStruct_021255fc::NopBeforeMatrixRefresh() {}
+void ModelRenderDefaultScale::NopBeforeMatrixRefresh() {}
 
-void UnkStruct_021255fc::func_ov130_02125590() {
+void ModelRenderDefaultScale::DrawRenderObject() {
     NNS_G3dDraw(&mRenderObject);
 }
 
-void UnkStruct_021255fc::FlushGlobalState() {
+void ModelRenderDefaultScale::FlushGlobalState() {
     NNS_G3dGlbFlushP();
 }
 
-void UnkStruct_021255fc::DrawWithScale(const Vec3 *a) {
-    MI_Copy36B(&mUnk_60, &data_027e0184);
+void ModelRenderDefaultScale::DrawWithScale(const Vec3 *scale) {
+    MI_Copy36B(&mDrawMatrix, &data_027e0184);
     NNS_G3dGlb.mFlag &= ~0xa4;
-    NNS_G3dGlbSetBaseTrans(&mUnk_60.mRows[3]);
-    if (a != 0) {
-        NNS_G3dGlbSetBaseScale(a);
+    NNS_G3dGlbSetBaseTrans(&mDrawMatrix.mRows[3]);
+    if (scale != NULL) {
+        NNS_G3dGlbSetBaseScale(scale);
     } else {
         NNS_G3dGlbSetBaseScale(&data_ov130_02137c00);
     }
     FlushGlobalState();
-    func_ov130_02125590();
+    DrawRenderObject();
 }
 
-void UnkStruct_021255fc::DrawWithoutTransformSetup() {
-    func_ov130_02125590();
+void ModelRenderDefaultScale::DrawWithoutTransformSetup() {
+    DrawRenderObject();
 }
 
-void UnkStruct_021255fc::DrawWithScaleAddress(s32 a) {
-    MI_Copy36B(&mUnk_60, &data_027e0184);
+void ModelRenderDefaultScale::DrawWithScaleAddress(s32 a) {
+    MI_Copy36B(&mDrawMatrix, &data_027e0184);
     NNS_G3dGlb.mFlag &= ~0xa4;
-    NNS_G3dGlbSetBaseTrans(&mUnk_60.mRows[3]);
+    NNS_G3dGlbSetBaseTrans(&mDrawMatrix.mRows[3]);
     if (a != 0) {
         NNS_G3dGlbSetBaseScale((Vec3 *) a);
     } else {
         NNS_G3dGlbSetBaseScale(&data_ov130_02137bf4);
     }
     FlushGlobalState();
-    func_ov130_02125590();
+    DrawRenderObject();
 }
 
-void UnkStruct_021255fc::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a, u8 *b, u8 c, u32 d) {
+void ModelRenderDefaultScale::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a, u8 *b, u8 c, u32 d) {
     NNS_G3dRenderObjSetCallBack(&mRenderObject, a, b, c, d);
 }
 
-void UnkStruct_021255fc::SetInitFunc(NNSG3dSbcCallBackFunc a) {
+void ModelRenderDefaultScale::SetInitFunc(NNSG3dSbcCallBackFunc a) {
     NNS_G3dRenderObjSetInitFunc(&mRenderObject, a);
 }
 
-NNSG3dResMatData *UnkStruct_021255fc::func_ov130_02125434(s32 a) {
-    Unk020207f4A *t = OFFSET_PTR(Unk020207f4A, mUnk_58, mUnk_58->mOfsMat);
+NNSG3dResMatData *ModelRenderDefaultScale::GetMatData(s32 matIndex) {
+    Unk020207f4A *t = OFFSET_PTR(Unk020207f4A, mModelResource, mModelResource->mOfsMat);
     NNSG3dResDictEntryHeader *e = OFFSET_PTR(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
-    return OFFSET_PTR(NNSG3dResMatData, t, *(u32 *) (e->mData + e->mSizeUnit * a));
+    return OFFSET_PTR(NNSG3dResMatData, t, *(u32 *) (e->mData + e->mSizeUnit * matIndex));
 }
 
-UnkStruct_02125378::UnkStruct_02125378() {
-    mUnk_a0 = 0;
-    mAnimationObject = 0;
-    mUnk_a8 = 0;
-    mUnk_90.mUnk_04 = 0;
-    mUnk_90.mUnk_08 = 0x1000;
+ModelRenderDefaultScaleAnimation::ModelRenderDefaultScaleAnimation() {
+    mAnimationResource = NULL;
+    mAnimationObject = NULL;
+    mAnimationIndex = 0;
+    mFrameIndexCounter.mUnk_04 = 0;
+    mFrameIndexCounter.mUnk_08 = 0x1000;
 }
 
-UnkStruct_02125378::~UnkStruct_02125378() {
-    if (mAnimationObject != 0) {
+ModelRenderDefaultScaleAnimation::~ModelRenderDefaultScaleAnimation() {
+    if (mAnimationObject != NULL) {
         func_0204c0ac(mAnimationObject);
-        mAnimationObject = 0;
+        mAnimationObject = NULL;
     }
 }
 
-BOOL UnkStruct_02125378::TryInitModelAndAnm(NNSG3dResFileHeader *a, NNSG3dResFileHeader *b, u32 c, s32 d, s32 e) {
-    if (InitRenderObject(a, c, e) == 0) {
-        return 0;
+BOOL ModelRenderDefaultScaleAnimation::TryInitModelAndAnm(NNSG3dResFileHeader *modelFile,
+                                                          NNSG3dResFileHeader *animationFile, u32 modelIndex,
+                                                          s32 animationIndex, s32 e) {
+    if (InitRenderObject(modelFile, modelIndex, e) == 0) {
+        return FALSE;
     }
-    mUnk_a4 = b;
-    if (mUnk_a4 == 0) {
-        return 0;
+    mAnimationFile = animationFile;
+    if (mAnimationFile == NULL) {
+        return FALSE;
     }
-    Unk02018e74A *v1 = (Unk02018e74A *) func_0205a70c(mUnk_a4, d);
-    if (v1 == 0) {
-        return 0;
+    Unk02018e74A *animationResource = (Unk02018e74A *) func_0205a70c(mAnimationFile, animationIndex);
+    if (animationResource == NULL) {
+        return FALSE;
     }
-    u32 v2 = NNS_G3dAnmObjCalcSizeRequired(v1, mUnk_58);
-    mUnk_a0 = v1;
+    u32 v2 = NNS_G3dAnmObjCalcSizeRequired(animationResource, mModelResource);
+    mAnimationResource = animationResource;
     mAnimationObject = (NNSG3dAnmObj *) func_0204c0c4(v2);
-    if (mAnimationObject == 0) {
-        return 0;
+    if (mAnimationObject == NULL) {
+        return FALSE;
     }
-    mUnk_a8 = d;
-    NNS_G3dAnmObjInit(mAnimationObject, mUnk_a0, mUnk_58, 0);
-    mUnk_90.ResetFrameCounter(mUnk_a0->mUnk_04, 0, 0x1000, 0);
+    mAnimationIndex = animationIndex;
+    NNS_G3dAnmObjInit(mAnimationObject, mAnimationResource, mModelResource, 0);
+    mFrameIndexCounter.ResetFrameCounter(mAnimationResource->mUnk_04, 0, 0x1000, 0);
     NNS_G3dRenderObjAddAnmObj(&mRenderObject, mAnimationObject);
-    return 1;
+    return TRUE;
 }
 
-void UnkStruct_02125378::DrawWithScale(const Vec3 *a) {
-    mAnimationObject->mFrame = mUnk_90.mUnk_04;
-    UnkStruct_021255fc::DrawWithScale(a);
+void ModelRenderDefaultScaleAnimation::DrawWithScale(const Vec3 *scale) {
+    mAnimationObject->mFrame = mFrameIndexCounter.mUnk_04;
+    ModelRenderDefaultScale::DrawWithScale(scale);
 }
 
-void UnkStruct_02125378::DrawWithoutTransformSetup() {
-    mAnimationObject->mFrame = mUnk_90.mUnk_04;
-    UnkStruct_021255fc::DrawWithoutTransformSetup();
+void ModelRenderDefaultScaleAnimation::DrawWithoutTransformSetup() {
+    mAnimationObject->mFrame = mFrameIndexCounter.mUnk_04;
+    ModelRenderDefaultScale::DrawWithoutTransformSetup();
 }
 
-void UnkStruct_02125378::DrawWithScaleAddress(s32 a) {
-    mAnimationObject->mFrame = mUnk_90.mUnk_04;
-    UnkStruct_021255fc::DrawWithScaleAddress(a);
+void ModelRenderDefaultScaleAnimation::DrawWithScaleAddress(s32 a) {
+    mAnimationObject->mFrame = mFrameIndexCounter.mUnk_04;
+    ModelRenderDefaultScale::DrawWithScaleAddress(a);
 }
 
-void UnkStruct_02125378::StartAnm(NNSG3dResFileHeader *a, s32 b, u32 c, s32 d, u16 e) {
-    Unk02018e74A *v1 = (Unk02018e74A *) func_0205a70c(a, b);
-    if (mUnk_a0 == v1) {
-        mUnk_90.ReplaceClampBits(c);
-        mUnk_90.mUnk_08 = d;
+void ModelRenderDefaultScaleAnimation::StartAnm(NNSG3dResFileHeader *animationFile, s32 animationIndex, u32 c, s32 d,
+                                                u16 e) {
+    Unk02018e74A *animationResource = (Unk02018e74A *) func_0205a70c(animationFile, animationIndex);
+    if (mAnimationResource == animationResource) {
+        mFrameIndexCounter.ReplaceClampBits(c);
+        mFrameIndexCounter.mUnk_08 = d;
         return;
     }
-    mUnk_a0 = v1;
-    mUnk_a4 = a;
-    mUnk_a8 = b;
+    mAnimationResource = animationResource;
+    mAnimationFile = animationFile;
+    mAnimationIndex = animationIndex;
     NNS_G3dRenderObjRemoveAnmObj(&mRenderObject, mAnimationObject);
-    NNS_G3dAnmObjInit(mAnimationObject, v1, mUnk_58, 0);
-    mUnk_90.ResetFrameCounter(v1->mUnk_04, c, d, e);
+    NNS_G3dAnmObjInit(mAnimationObject, animationResource, mModelResource, 0);
+    mFrameIndexCounter.ResetFrameCounter(animationResource->mUnk_04, c, d, e);
     NNS_G3dRenderObjAddAnmObj(&mRenderObject, mAnimationObject);
 }
 
-UnkStruct_0212509cB::UnkStruct_0212509cB() {
+ModelRenderDefaultScaleBlend::ModelRenderDefaultScaleBlend() {
     s32 i;
     for (i = 0; i < 2; i++) {
-        mUnk_a8[i].mAnimationObject = 0;
-        mUnk_a8[i].mAdded = 0;
+        mAnimationEntries[i].mAnimationObject = NULL;
+        mAnimationEntries[i].mAdded = 0;
     }
-    mUnk_a4 = 0;
-    mUnk_b8 = 0;
-    mUnk_bc = 0;
-    mUnk_c8 = 0;
-    mUnk_c9 = 0;
-    mUnk_90.mUnk_04 = 0;
-    mUnk_90.mUnk_08 = 0x1000;
-    mUnk_c0 = 0x1000;
+    mPreviousAnimationResource = NULL;
+    mAnimationIndex = 0;
+    mPreviousAnimationIndex = 0;
+    mCurrentEntryIndex = 0;
+    mPreviousEntryIndex = 0;
+    mFrameIndexCounter.mUnk_04 = 0;
+    mFrameIndexCounter.mUnk_08 = 0x1000;
+    mBlendRatio = 0x1000;
 }
 
-UnkStruct_0212509cB::~UnkStruct_0212509cB() {
+ModelRenderDefaultScaleBlend::~ModelRenderDefaultScaleBlend() {
     s32 i;
     for (i = 0; i < 2; i++) {
-        if (mUnk_a8[i].mAnimationObject != 0) {
-            func_0204c0ac(mUnk_a8[i].mAnimationObject);
-            mUnk_a8[i].mAnimationObject = 0;
+        if (mAnimationEntries[i].mAnimationObject != NULL) {
+            func_0204c0ac(mAnimationEntries[i].mAnimationObject);
+            mAnimationEntries[i].mAnimationObject = NULL;
         }
     }
 }
 
-BOOL UnkStruct_0212509cB::TryInitModelAndAnmEntries(NNSG3dResFileHeader *a, void *b, u32 c, s32 d, s32 e) {
+BOOL ModelRenderDefaultScaleBlend::TryInitModelAndAnmEntries(NNSG3dResFileHeader *modelFile, void *animationFile,
+                                                             u32 modelIndex, s32 animationIndex, s32 e) {
     s32 i;
-    Unk02018e74A *r;
+    Unk02018e74A *animationResource;
     u32 n;
-    if (InitRenderObject(a, c, e) == 0) {
-        return 0;
+    if (InitRenderObject(modelFile, modelIndex, e) == 0) {
+        return FALSE;
     }
-    mUnk_9c = b;
-    r = (Unk02018e74A *) func_0205a70c((NNSG3dResFileHeader *) mUnk_9c, d);
-    if (r == 0) {
-        return 0;
+    mAnimationFile = animationFile;
+    animationResource = (Unk02018e74A *) func_0205a70c((NNSG3dResFileHeader *) mAnimationFile, animationIndex);
+    if (animationResource == NULL) {
+        return FALSE;
     }
-    n = NNS_G3dAnmObjCalcSizeRequired(r, mUnk_58);
+    n = NNS_G3dAnmObjCalcSizeRequired(animationResource, mModelResource);
     for (i = 0; i < 2; i++) {
-        mUnk_a8[i].mAnimationObject = (NNSG3dAnmObj *) func_0204c0c4(n);
-        if (mUnk_a8[i].mAnimationObject == 0) {
-            return 0;
+        mAnimationEntries[i].mAnimationObject = (NNSG3dAnmObj *) func_0204c0c4(n);
+        if (mAnimationEntries[i].mAnimationObject == NULL) {
+            return FALSE;
         }
-        NNS_G3dAnmObjInit(mUnk_a8[i].mAnimationObject, r, mUnk_58, 0);
+        NNS_G3dAnmObjInit(mAnimationEntries[i].mAnimationObject, animationResource, mModelResource, 0);
     }
-    mUnk_a0 = r;
-    mUnk_b8 = d;
-    mUnk_90.ResetFrameCounter(r->mUnk_04, 0, 0x1000, 0);
-    AddAnimationObjectEntry(&mUnk_a8[mUnk_c8]);
-    return 1;
+    mAnimationResource = animationResource;
+    mAnimationIndex = animationIndex;
+    mFrameIndexCounter.ResetFrameCounter(animationResource->mUnk_04, 0, 0x1000, 0);
+    AddAnimationObjectEntry(&mAnimationEntries[mCurrentEntryIndex]);
+    return TRUE;
 }
 
-void UnkStruct_0212509cB::AddAnimationObjectEntry(Unk0212509cB *a) {
+void ModelRenderDefaultScaleBlend::AddAnimationObjectEntry(Unk0212509cB *a) {
     NNS_G3dRenderObjAddAnmObj(&mRenderObject, a->mAnimationObject);
     a->mAdded = 1;
 }
 
-void UnkStruct_0212509cB::RemoveAnimationObjectEntry(Unk0212509cB *a) {
+void ModelRenderDefaultScaleBlend::RemoveAnimationObjectEntry(Unk0212509cB *a) {
     if (a->mAdded == 0) {
         return;
     }
@@ -362,70 +366,71 @@ void UnkStruct_0212509cB::RemoveAnimationObjectEntry(Unk0212509cB *a) {
     a->mAdded = 0;
 }
 
-void UnkStruct_0212509cB::DrawWithScale(const Vec3 *a) {
-    mUnk_a8[mUnk_c8].mAnimationObject->mFrame = mUnk_90.mUnk_04;
-    mUnk_a8[mUnk_c8].mAnimationObject->mRatio = mUnk_c0;
-    mUnk_a8[mUnk_c9].mAnimationObject->mRatio = 0x1000 - mUnk_c0;
-    UnkStruct_021255fc::DrawWithScale(a);
+void ModelRenderDefaultScaleBlend::DrawWithScale(const Vec3 *scale) {
+    mAnimationEntries[mCurrentEntryIndex].mAnimationObject->mFrame = mFrameIndexCounter.mUnk_04;
+    mAnimationEntries[mCurrentEntryIndex].mAnimationObject->mRatio = mBlendRatio;
+    mAnimationEntries[mPreviousEntryIndex].mAnimationObject->mRatio = 0x1000 - mBlendRatio;
+    ModelRenderDefaultScale::DrawWithScale(scale);
 }
 
-void UnkStruct_0212509cB::DrawWithoutTransformSetup() {
-    mUnk_a8[mUnk_c8].mAnimationObject->mFrame = mUnk_90.mUnk_04;
-    mUnk_a8[mUnk_c8].mAnimationObject->mRatio = mUnk_c0;
-    mUnk_a8[mUnk_c9].mAnimationObject->mRatio = 0x1000 - mUnk_c0;
-    UnkStruct_021255fc::DrawWithoutTransformSetup();
+void ModelRenderDefaultScaleBlend::DrawWithoutTransformSetup() {
+    mAnimationEntries[mCurrentEntryIndex].mAnimationObject->mFrame = mFrameIndexCounter.mUnk_04;
+    mAnimationEntries[mCurrentEntryIndex].mAnimationObject->mRatio = mBlendRatio;
+    mAnimationEntries[mPreviousEntryIndex].mAnimationObject->mRatio = 0x1000 - mBlendRatio;
+    ModelRenderDefaultScale::DrawWithoutTransformSetup();
 }
 
-void UnkStruct_0212509cB::DrawWithScaleAddress(s32 a) {
-    mUnk_a8[mUnk_c8].mAnimationObject->mFrame = mUnk_90.mUnk_04;
-    mUnk_a8[mUnk_c8].mAnimationObject->mRatio = mUnk_c0;
-    mUnk_a8[mUnk_c9].mAnimationObject->mRatio = 0x1000 - mUnk_c0;
-    UnkStruct_021255fc::DrawWithScaleAddress(a);
+void ModelRenderDefaultScaleBlend::DrawWithScaleAddress(s32 a) {
+    mAnimationEntries[mCurrentEntryIndex].mAnimationObject->mFrame = mFrameIndexCounter.mUnk_04;
+    mAnimationEntries[mCurrentEntryIndex].mAnimationObject->mRatio = mBlendRatio;
+    mAnimationEntries[mPreviousEntryIndex].mAnimationObject->mRatio = 0x1000 - mBlendRatio;
+    ModelRenderDefaultScale::DrawWithScaleAddress(a);
 }
 
-void UnkStruct_0212509cB::func_ov130_02124e34() {
-    mUnk_90.func_0201feb8();
-    if (mUnk_c0 >= 0x1000) {
+void ModelRenderDefaultScaleBlend::AdvanceAnimationBlend() {
+    mFrameIndexCounter.func_0201feb8();
+    if (mBlendRatio >= 0x1000) {
         return;
     }
-    mUnk_c0 += mUnk_c4;
-    if (mUnk_c0 < 0x1000) {
+    mBlendRatio += mBlendRatioPerCall;
+    if (mBlendRatio < 0x1000) {
         return;
     }
-    mUnk_c0 = 0x1000;
-    RemoveAnimationObjectEntry(&mUnk_a8[mUnk_c9]);
+    mBlendRatio = 0x1000;
+    RemoveAnimationObjectEntry(&mAnimationEntries[mPreviousEntryIndex]);
 }
 
-void UnkStruct_0212509cB::func_ov130_02124ca8(NNSG3dResFileHeader *a, s32 b, s32 c, s32 d, s32 e, u16 f) {
-    Unk02018e74A *r = (Unk02018e74A *) func_0205a70c(a, b);
-    if (mUnk_a0 == r) {
-        mUnk_90.ReplaceClampBits(d);
-        mUnk_90.mUnk_08 = e;
+void ModelRenderDefaultScaleBlend::StartAnimationBlend(NNSG3dResFileHeader *animationFile, s32 animationIndex, s32 c,
+                                                       s32 d, s32 e, u16 f) {
+    Unk02018e74A *animationResource = (Unk02018e74A *) func_0205a70c(animationFile, animationIndex);
+    if (mAnimationResource == animationResource) {
+        mFrameIndexCounter.ReplaceClampBits(d);
+        mFrameIndexCounter.mUnk_08 = e;
         return;
     }
-    if (mUnk_bc == b && mUnk_c0 != 0x1000) {
-        mUnk_c0 = mUnk_a8[mUnk_c9].mAnimationObject->mRatio;
+    if (mPreviousAnimationIndex == animationIndex && mBlendRatio != 0x1000) {
+        mBlendRatio = mAnimationEntries[mPreviousEntryIndex].mAnimationObject->mRatio;
     } else {
-        mUnk_c0 = 0;
+        mBlendRatio = 0;
     }
-    mUnk_a4 = mUnk_a0;
-    mUnk_a0 = r;
-    mUnk_bc = mUnk_b8;
-    mUnk_b8 = b;
-    mUnk_c9 = mUnk_c8;
-    mUnk_c8 = (mUnk_c8 + 1) & 1;
-    RemoveAnimationObjectEntry(&mUnk_a8[mUnk_c8]);
-    NNS_G3dAnmObjInit(mUnk_a8[mUnk_c8].mAnimationObject, r, mUnk_58, 0);
-    AddAnimationObjectEntry(&mUnk_a8[mUnk_c8]);
-    mUnk_90.ResetFrameCounter(mUnk_a0->mUnk_04, d, e, f);
+    mPreviousAnimationResource = mAnimationResource;
+    mAnimationResource = animationResource;
+    mPreviousAnimationIndex = mAnimationIndex;
+    mAnimationIndex = animationIndex;
+    mPreviousEntryIndex = mCurrentEntryIndex;
+    mCurrentEntryIndex = (mCurrentEntryIndex + 1) & 1;
+    RemoveAnimationObjectEntry(&mAnimationEntries[mCurrentEntryIndex]);
+    NNS_G3dAnmObjInit(mAnimationEntries[mCurrentEntryIndex].mAnimationObject, animationResource, mModelResource, 0);
+    AddAnimationObjectEntry(&mAnimationEntries[mCurrentEntryIndex]);
+    mFrameIndexCounter.ResetFrameCounter(mAnimationResource->mUnk_04, d, e, f);
     if (c <= 0) {
-        mUnk_c0 = 0x1000;
-        RemoveAnimationObjectEntry(&mUnk_a8[mUnk_c9]);
+        mBlendRatio = 0x1000;
+        RemoveAnimationObjectEntry(&mAnimationEntries[mPreviousEntryIndex]);
         return;
     }
-    mUnk_c4 = FX_Div(0x1000, (c + 1) << 12);
-    mUnk_a8[mUnk_c8].mAnimationObject->mRatio = mUnk_c0;
-    mUnk_a8[mUnk_c9].mAnimationObject->mRatio = 0x1000 - mUnk_c0;
+    mBlendRatioPerCall = FX_Div(0x1000, (c + 1) << 12);
+    mAnimationEntries[mCurrentEntryIndex].mAnimationObject->mRatio = mBlendRatio;
+    mAnimationEntries[mPreviousEntryIndex].mAnimationObject->mRatio = 0x1000 - mBlendRatio;
 }
 
 UnkStruct_02124c48::UnkStruct_02124c48() {}

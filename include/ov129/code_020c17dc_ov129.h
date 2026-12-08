@@ -70,7 +70,7 @@ public:
     /* 90 */ s16 mTimer;
     /* 92 */ s16 mVisible;
     /* 94 */ Unk020c3294Fn mHandlerFunc;
-    /* 9c */ UnkStruct_02125378 mModelAndAnimation;
+    /* 9c */ ModelRenderDefaultScaleAnimation mModelAndAnimation;
 };
 
 extern NNSG3dResFileHeader **gObjectAnimationRefs[];

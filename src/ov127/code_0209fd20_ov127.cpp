@@ -93,11 +93,11 @@ BOOL Floater::TryInitModelAndAnimation() {
         return 0;
     }
     mModel.StartAnm(animation, 0, 0, 0x800, 0);
-    NNS_G3dMdlSetMdlLightEnableFlagAll(mModel.mUnk_58, 2);
+    NNS_G3dMdlSetMdlLightEnableFlagAll(mModel.mModelResource, 2);
     c = data_0208b61c->mKindNumber;
     if (func_ov127_020a3128_inline(c, 0x15a) || func_ov127_020a3128_inline(c, 360)) {
-        NNS_G3dMdlSetMdlDiffAll(mModel.mUnk_58, 0x63ff);
-        NNS_G3dMdlSetMdlAmbAll(mModel.mUnk_58, 0x6214);
+        NNS_G3dMdlSetMdlDiffAll(mModel.mModelResource, 0x63ff);
+        NNS_G3dMdlSetMdlAmbAll(mModel.mModelResource, 0x6214);
     }
     RefreshModelMatrix();
     EnterParkedState();
@@ -1151,7 +1151,7 @@ void Floater::NopHandler() {}
 
 void Floater::AdvanceHandlerAnimationAndMatrix() {
     (this->*mHandlerFunc)();
-    mModel.mUnk_90.func_0201feb8();
+    mModel.mFrameIndexCounter.func_0201feb8();
     RefreshModelMatrix();
 }
 UnkStruct_021249ecD gFloaterAnimationFile(0xdc01);
@@ -1172,7 +1172,7 @@ void Floater::DrawModelUnlessParked() {
 void Floater::RefreshModelMatrix() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     func_02044888(&data_0208b6e8, mRotation.mAngleY);
-    mModel.mUnk_60 = data_0208b6e8;
+    mModel.mDrawMatrix = data_0208b6e8;
 }
 
 static inline void func_ov127_020a0050_inline(Vector *a, const Vec3 &b) {

@@ -10,18 +10,18 @@ struct Unk020cd118 {
     /* 08 */ u32 mUnk_08;
 };
 
-class UnkStruct_020cd2b8 : public UnkStruct_020137b8 {
+class EntryMenuProcess : public UnkStruct_020137b8 {
 public:
-    UnkStruct_020cd2b8() {}
-    virtual ~UnkStruct_020cd2b8() {}
+    EntryMenuProcess() {}
+    virtual ~EntryMenuProcess() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
     virtual s32 TryCreateModelsOrLocateTexture();
-    void func_ov002_020cc328();
-    void func_ov002_020cc514();
+    void AdvanceEntryGrid();
+    void AdvanceRowMenu();
 
     /* 64 */ u8 mSubitemLimits[0x174];
     /* 1d8 */ s32 mUnk_1d8;
@@ -40,8 +40,8 @@ public:
     /* 20c */ s32 mUnk_20c;
     /* 210 */ s32 mUnk_210;
     /* 214 */ s32 mUnk_214;
-    /* 218 */ s32 mUnk_218;
-    /* 21c */ s32 mUnk_21c;
+    /* 218 */ s32 mLives;
+    /* 21c */ s32 mKeySetting;
     /* 220 */ s32 mUnk_220;
     /* 224 */ s32 mUnk_224;
     /* 228 */ s32 mUnk_228;
@@ -54,4 +54,4 @@ extern s32 data_ov002_020cd300;
 extern s32 data_ov002_020cd304;
 extern const u8 gChoiceBits[];
 extern u8 data_ov002_020cd220[];
-extern void (UnkStruct_020cd2b8::*data_ov002_020cd308[2])();
+extern void (EntryMenuProcess::*data_ov002_020cd308[2])();

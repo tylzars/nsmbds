@@ -11,20 +11,20 @@ public:
     virtual ~UnkStruct_020d5120() {}
 };
 
-class UnkStruct_020d5240;
-typedef BOOL (UnkStruct_020d5240::*Unk020d5240Fn)(u8);
+class TimedBump;
+typedef BOOL (TimedBump::*Unk020d5240Fn)(u8);
 
-class UnkStruct_020d5240 : public BumpingBlock {
+class TimedBump : public BumpingBlock {
 public:
-    virtual ~UnkStruct_020d5240();
+    virtual ~TimedBump();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
     virtual s32 ReactToHazard();
-    BOOL func_ov010_020d561c(u8 a);
-    void func_ov010_020d56b0();
+    BOOL AdvanceBumpUntilTimerEnds(u8 a);
+    void JumpOrKnockBackContactSlots();
     void AdvanceCurrentFuncOrDefault(u8 a);
     BOOL SetCurrentFunc(Unk020d5240Fn a, u8 b);
 
@@ -38,7 +38,7 @@ public:
     /* 4e2 */ u16 mCurrentFuncSlot;
     /* 4e4 */ u16 mInList;
     /* 4e6 */ s8 mCurrentFuncSteps[5];
-    /* 4eb */ u8 mUnk_4eb;
+    /* 4eb */ u8 mVariant;
 };
 
 u16 func_ov010_020d4530(s32 a);

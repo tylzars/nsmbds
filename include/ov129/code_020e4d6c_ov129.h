@@ -120,7 +120,7 @@ public:
     /* 2424 */ u8 pad_2424[0x430];
     /* 2854 */ UnkStruct_020bfab8 mEntriesAndCounters;
     /* 2950 */ PenMarkers mUnk_2950;
-    /* 2990 */ UnkStruct_021255fc mUnk_2990;
+    /* 2990 */ ModelRenderDefaultScale mUnk_2990;
     /* 2a20 */ s32 mScrollY;
     /* 2a24 */ s32 mScrollYPerCall;
     /* 2a28 */ u32 mUnk_2a28;

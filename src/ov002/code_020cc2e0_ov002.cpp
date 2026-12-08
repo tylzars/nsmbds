@@ -32,7 +32,7 @@ extern char data_ov002_020cd278[];
 extern char data_ov002_020cd280[];
 extern char data_ov002_020cd288[];
 extern char data_ov002_020cd290[];
-Process *func_ov002_020cd0e8(void);
+Process *CreateEntryMenuProcess(void);
 
 char data_ov002_020cd278[] = "ERROR";
 char data_ov002_020cd250[] = "CRSIN";
@@ -53,11 +53,11 @@ char data_ov002_020cd280[] = "WORLD";
 char data_ov002_020cd270[] = "SOUND";
 const u8 gChoiceBits[4] = {0, 1, 3, 0};
 char data_ov002_020cd224[] = "KEY";
-ProcessKind data_ov002_020cd298 = {func_ov002_020cd0e8, 2, 9};
+ProcessKind gEntryMenuProcessRecord = {CreateEntryMenuProcess, 2, 9};
 s32 data_ov002_020cd304;
 u8 data_ov002_020cd240[3][2] = {{0, 0}, {1, 0}, {0, 1}};
-void (UnkStruct_020cd2b8::*data_ov002_020cd308[2])() = {&UnkStruct_020cd2b8::func_ov002_020cc514,
-                                                        &UnkStruct_020cd2b8::func_ov002_020cc328};
+void (EntryMenuProcess::*data_ov002_020cd308[2])() = {&EntryMenuProcess::AdvanceRowMenu,
+                                                      &EntryMenuProcess::AdvanceEntryGrid};
 char data_ov002_020cd228[] = "SAVE";
 u8 data_ov002_020cd220[3] = {1, 1, 3};
 char data_ov002_020cd248[] = "TITLE";
@@ -70,36 +70,36 @@ static inline u32 func_ov002_020cc514_inline(void) {
     return (gRepeatBits)[0];
 }
 
-Process *func_ov002_020cd0e8(void) {
-    return new UnkStruct_020cd2b8();
+Process *CreateEntryMenuProcess(void) {
+    return new EntryMenuProcess();
 }
 
-s32 UnkStruct_020cd2b8::TryInitOnCreate() {
+s32 EntryMenuProcess::TryInitOnCreate() {
     return 1;
 }
 
-s32 UnkStruct_020cd2b8::TryCreateModelsOrLocateTexture() {
+s32 EntryMenuProcess::TryCreateModelsOrLocateTexture() {
     return 1;
 }
 
-s32 UnkStruct_020cd2b8::Release() {
+s32 EntryMenuProcess::Release() {
     func_02009b64();
     u16 a = 0;
     GX_LoadBGPltt(&a, 0, 2);
     return 1;
 }
 
-void UnkStruct_020cd2b8::NotifyEndRequested() {}
+void EntryMenuProcess::NotifyEndRequested() {}
 
-s32 UnkStruct_020cd2b8::DrawObject() {
+s32 EntryMenuProcess::DrawObject() {
     return 1;
 }
 
-s32 UnkStruct_020cd2b8::AdvanceOnExecute() {
+s32 EntryMenuProcess::AdvanceOnExecute() {
     return 1;
 }
 
-void UnkStruct_020cd2b8::func_ov002_020cc514() {
+void EntryMenuProcess::AdvanceRowMenu() {
     u32 a = data_02087634;
     if ((data_02087650[a].mPressedBits & 4) != 0) {
         mUnk_1d8 = 1;
@@ -277,17 +277,17 @@ void UnkStruct_020cd2b8::func_ov002_020cc514() {
         case 7: {
             u32 e = func_ov002_020cc514_inline();
             if ((e & 0x10) != 0) {
-                mUnk_21c++;
-                if (mUnk_21c >= 5) {
-                    mUnk_21c = 0;
+                mKeySetting++;
+                if (mKeySetting >= 5) {
+                    mKeySetting = 0;
                 }
             } else if ((e & 0x20) != 0) {
-                mUnk_21c--;
-                if (mUnk_21c < 0) {
-                    mUnk_21c = 4;
+                mKeySetting--;
+                if (mKeySetting < 0) {
+                    mKeySetting = 4;
                 }
             }
-            gKeySetting = mUnk_21c;
+            gKeySetting = mKeySetting;
             break;
         }
         case 9: {
@@ -336,27 +336,27 @@ void UnkStruct_020cd2b8::func_ov002_020cc514() {
             if ((e & 0x10) != 0) {
                 u32 g = data_02087650[a].mDownBits;
                 if ((g & 0x200) != 0 || (g & 0x100) != 0) {
-                    mUnk_218 += 10;
+                    mLives += 10;
                 } else {
-                    mUnk_218++;
+                    mLives++;
                 }
-                if (mUnk_218 > 999) {
-                    mUnk_218 = 0;
+                if (mLives > 999) {
+                    mLives = 0;
                 }
             } else if ((e & 0x20) != 0) {
                 u32 g = data_02087650[a].mDownBits;
                 if ((g & 0x200) != 0 || (g & 0x100) != 0) {
-                    mUnk_218 -= 10;
+                    mLives -= 10;
                 } else {
-                    mUnk_218--;
+                    mLives--;
                 }
-                if (mUnk_218 < 0) {
-                    mUnk_218 = 999;
+                if (mLives < 0) {
+                    mLives = 999;
                 }
             }
-            if (mUnk_218 != 0) {
-                SetLivesRemaining(0, mUnk_218);
-                SetLivesRemaining(1, mUnk_218);
+            if (mLives != 0) {
+                SetLivesRemaining(0, mLives);
+                SetLivesRemaining(1, mLives);
             } else {
                 SetLivesRemaining(0, 3);
                 SetLivesRemaining(1, 3);
@@ -471,7 +471,7 @@ void UnkStruct_020cd2b8::func_ov002_020cc514() {
     StopSeqAndClearRequest(30);
 }
 
-void UnkStruct_020cd2b8::func_ov002_020cc328() {
+void EntryMenuProcess::AdvanceEntryGrid() {
     u32 a = data_02087634;
     if ((data_02087650[a].mPressedBits & 4) != 0) {
         mUnk_1d8 = 0;

@@ -1,14 +1,14 @@
-_ZN18UnkStruct_020cd2b8D1Ev kind:function(arm,size=0x20) addr:0x020cc2e0 weak
-_ZN18UnkStruct_020cd2b8D0Ev kind:function(arm,size=0x28) addr:0x020cc300 weak
-_ZN18UnkStruct_020cd2b819func_ov002_020cc328Ev kind:function(arm,size=0x1ec) addr:0x020cc328
-_ZN18UnkStruct_020cd2b819func_ov002_020cc514Ev kind:function(arm,size=0xb84) addr:0x020cc514
-_ZN18UnkStruct_020cd2b816AdvanceOnExecuteEv kind:function(arm,size=0x8) addr:0x020cd098
-_ZN18UnkStruct_020cd2b810DrawObjectEv kind:function(arm,size=0x8) addr:0x020cd0a0
-_ZN18UnkStruct_020cd2b818NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x020cd0a8
-_ZN18UnkStruct_020cd2b87ReleaseEv kind:function(arm,size=0x2c) addr:0x020cd0ac
-_ZN18UnkStruct_020cd2b830TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x8) addr:0x020cd0d8
-_ZN18UnkStruct_020cd2b815TryInitOnCreateEv kind:function(arm,size=0x8) addr:0x020cd0e0
-_Z19func_ov002_020cd0e8v kind:function(arm,size=0x2c) addr:0x020cd0e8
+_ZN16EntryMenuProcessD1Ev kind:function(arm,size=0x20) addr:0x020cc2e0 weak
+_ZN16EntryMenuProcessD0Ev kind:function(arm,size=0x28) addr:0x020cc300 weak
+_ZN16EntryMenuProcess16AdvanceEntryGridEv kind:function(arm,size=0x1ec) addr:0x020cc328
+_ZN16EntryMenuProcess14AdvanceRowMenuEv kind:function(arm,size=0xb84) addr:0x020cc514
+_ZN16EntryMenuProcess16AdvanceOnExecuteEv kind:function(arm,size=0x8) addr:0x020cd098
+_ZN16EntryMenuProcess10DrawObjectEv kind:function(arm,size=0x8) addr:0x020cd0a0
+_ZN16EntryMenuProcess18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x020cd0a8
+_ZN16EntryMenuProcess7ReleaseEv kind:function(arm,size=0x2c) addr:0x020cd0ac
+_ZN16EntryMenuProcess30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x8) addr:0x020cd0d8
+_ZN16EntryMenuProcess15TryInitOnCreateEv kind:function(arm,size=0x8) addr:0x020cd0e0
+_Z22CreateEntryMenuProcessv kind:function(arm,size=0x2c) addr:0x020cd0e8
 gChoiceBits kind:data(any) addr:0x020cd114
 gEntryTable kind:data(any) addr:0x020cd118
 __sinit_code_020cc2e0_ov002.cpp kind:function(arm,size=0x3c) addr:0x020cd1c0 local
@@ -29,10 +29,10 @@ data_ov002_020cd278 kind:data(any) addr:0x020cd278
 data_ov002_020cd280 kind:data(any) addr:0x020cd280
 data_ov002_020cd288 kind:data(any) addr:0x020cd288
 data_ov002_020cd290 kind:data(any) addr:0x020cd290
-data_ov002_020cd298 kind:data(any) addr:0x020cd298 ambiguous
+gEntryMenuProcessRecord kind:data(any) addr:0x020cd298 ambiguous
 @1630 kind:data(any) addr:0x020cd2a0 local
 @1632 kind:data(any) addr:0x020cd2a8 local
-_ZTV18UnkStruct_020cd2b8 kind:data(word[20]) addr:0x020cd2b0
+_ZTV16EntryMenuProcess kind:data(word[20]) addr:0x020cd2b0
 data_ov002_020cd2b8 kind:data(word[18]) addr:0x020cd2b8
 data_ov002_020cd300 kind:bss addr:0x020cd300
 data_ov002_020cd304 kind:bss addr:0x020cd304

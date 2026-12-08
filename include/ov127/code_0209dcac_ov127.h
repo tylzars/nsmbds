@@ -42,8 +42,8 @@ public:
     /* 18 */ Rotation mUnk_18;
     /* 24 */ s16 mUnk_24;
     /* 26 */ u8 pad_26[0x2];
-    /* 28 */ UnkStruct_0212509cB mCharacterModel;
-    /* f4 */ UnkStruct_021255fc mBoardModel;
+    /* 28 */ ModelRenderDefaultScaleBlend mCharacterModel;
+    /* f4 */ ModelRenderDefaultScale mBoardModel;
     /* 184 */ UnkStruct_0209dba8 mPathModel;
     /* 2d8 */ s16 *mDealtCountPtr;
     /* 2dc */ s16 mCyclesRemaining;

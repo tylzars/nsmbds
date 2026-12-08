@@ -3,7 +3,7 @@
 #include "types.h"
 #include "ov128/unk_types.h"
 
-class UnkStruct_020e6094;
+class GridScene;
 
 class UnkStruct_020e90c0;
 typedef void (UnkStruct_020e90c0::*Unk020e90c0Fn)(s32);
@@ -235,4 +235,4 @@ public:
     /* 2ae7 */ u8 mIsTimeUp;
 };
 
-UnkStruct_020e6094 *func_ov128_020e9090(void);
+GridScene *CreateGridScene(void);
