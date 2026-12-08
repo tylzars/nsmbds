@@ -110,7 +110,7 @@ void CameraScene::ProcessDeleteResult(s32 a) {
     ValueTableScene::ProcessDeleteResult(a);
 }
 
-BOOL CameraScene::GetScreenMode() {
+s32 CameraScene::GetScreenMode() {
     return 1;
 }
 

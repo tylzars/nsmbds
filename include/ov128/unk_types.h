@@ -266,7 +266,7 @@ public:
     virtual s32 TryContinueVBlankWrite();
     virtual s32 UpdateOnVBlank();
     virtual void StartNextSceneRequest();
-    virtual BOOL GetScreenMode();
+    virtual s32 GetScreenMode();
     virtual s32 GetOpenCount();
     virtual void NotifyKindButtonOpening();
     virtual void OpenButtonPanel();
@@ -342,7 +342,7 @@ public:
     virtual void ProcessDeleteResult(s32 a);
     virtual s32 TryPassExecuteGate();
     virtual s32 TryPassDrawGate();
-    virtual BOOL GetScreenMode();
+    virtual s32 GetScreenMode();
     virtual void SetupBanksAndLoadObjFiles();
     void LoadSubBg3();
 
@@ -361,7 +361,7 @@ public:
     virtual void ProcessDrawResult(s32 a);
     virtual s32 TryContinueVBlankWrite();
     virtual s32 UpdateOnVBlank();
-    virtual BOOL GetScreenMode();
+    virtual s32 GetScreenMode();
     virtual void OpenButtonPanel();
     virtual void CloseButtonPanel();
     virtual void SaveDisplayAndUploadPanelGraphics();

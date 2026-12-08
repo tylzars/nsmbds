@@ -250,7 +250,7 @@ s32 TwoCameraScene::UpdateOnVBlank() {
     return ValueTableScene::UpdateOnVBlank() != 0;
 }
 
-BOOL TwoCameraScene::GetScreenMode() {
+s32 TwoCameraScene::GetScreenMode() {
     return 2;
 }
 

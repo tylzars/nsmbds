@@ -547,7 +547,7 @@ s32 ValueTableScene::DrawObject() {
 void ValueTableScene::NotifyEndRequested() {}
 
 // Screen mode: 0 leaves 3D rendering off, 1 turns it on, 2 also keeps one tile slot table (see TwoCameraScene).
-BOOL ValueTableScene::GetScreenMode() {
+s32 ValueTableScene::GetScreenMode() {
     return 0;
 }
 
