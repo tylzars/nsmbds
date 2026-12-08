@@ -54,11 +54,11 @@ s32 UnkStruct_020ccb0c::TryInitOnCreate() {
     mStateTimer = 300;
     mSelectedIndex = 0;
     mUnk_220.func_020144a8();
-    mUnk_220.func_0201443c();
-    void *p = LoadFileToHeapAndStoreCache(func_02017190(3));
-    mUnk_220.func_02014268();
+    mUnk_220.CreateOptionTexts();
+    void *p = LoadFileToHeapAndStoreCache(GetMessageFileId(3));
+    mUnk_220.SetupLinesLayout();
     s32 v = 12;
-    mUnk_220.func_020146d0(p, &v);
+    mUnk_220.CreateLinesCanvas(p, &v);
     FreeBlockIfNotNull(p);
     return 1;
 }
@@ -76,8 +76,8 @@ s32 UnkStruct_020ccb0c::DrawObject() {
             break;
         case 1:
         case 2:
-            mUnk_220.func_020144bc(mSelectedIndex, 0, 0);
-            mUnk_220.func_020145f8(0, 0);
+            mUnk_220.DrawSelectedEdges(mSelectedIndex, 0, 0);
+            mUnk_220.DrawLinesAndOptions(0, 0);
             func_0201486c(0, 0, 0);
             break;
     }

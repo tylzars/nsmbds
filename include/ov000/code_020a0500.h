@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_020141b8;
+class ChoicePanel;
 class Rotation;
 class Vector;
 
@@ -13,7 +13,7 @@ extern s32 *data_ov000_020ca868;
 extern u8 data_ov000_020ca84c;
 extern u8 data_ov000_020ca850;
 extern u32 data_ov000_020ca8d0;
-extern UnkStruct_020141b8 data_ov000_020ca9b0;
+extern ChoicePanel data_ov000_020ca9b0;
 extern u32 data_ov000_020ca988[];
 extern u32 data_ov000_020ca8d8[];
 extern u16 data_ov000_020c6d30[];

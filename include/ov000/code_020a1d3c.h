@@ -65,7 +65,7 @@ void func_ov000_020a183c(s32 a, u32 b);
 void func_ov000_020a189c(u32 a);
 void func_ov000_020c1f14(void);
 void func_0200f3d8(void);
-void func_02017510(void);
+void RunMessageScreen(void);
 
 extern u8 data_ov000_020ca850;
 extern u8 data_ov000_020ca870;

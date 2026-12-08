@@ -161,7 +161,7 @@ Unk02010aa8 *func_02010aa8(void) {
 }
 
 void func_02010a84(void) {
-    func_020103bc(func_02010964, func_02017560, func_0201097c);
+    func_020103bc(func_02010964, RunMessageScreenWithLcdAndSound, func_0201097c);
 }
 
 BOOL func_02010a60(void) {

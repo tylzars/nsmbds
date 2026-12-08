@@ -239,7 +239,8 @@ void ResolveEdgeUndersideContact(DamagingEdgeMover *edgeMover, SlotPlayer *touch
     if (!func_ov020_02130a54_inline(toucher->mGroup, 1)) {
         return;
     }
-    if (edgeMover->mEdgeKind == DAMAGING_EDGE_KIND_UNDERSIDE || edgeMover->mEdgeKind == DAMAGING_EDGE_KIND_TOP_UNDERSIDE) {
+    if (edgeMover->mEdgeKind == DAMAGING_EDGE_KIND_UNDERSIDE ||
+        edgeMover->mEdgeKind == DAMAGING_EDGE_KIND_TOP_UNDERSIDE) {
         if (!func_ov020_02130a54_inline_b(toucher) && GetBlueShellSlideKind(toucher) != 1) {
             toucher->TryTakeDamage(edgeMover, 0, 0x4000, 0);
         }

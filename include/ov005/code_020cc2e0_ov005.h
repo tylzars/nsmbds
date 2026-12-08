@@ -23,7 +23,7 @@ public:
     void AdvanceStateTimer();
     void AdvanceState1();
 
-    /* 64 */ UnkStruct_020141b8 mUnk_64;
+    /* 64 */ ChoicePanel mUnk_64;
     /* dc */ void *mUnk_dc;
     /* e0 */ s32 mUnk_e0;
     /* e4 */ s32 mState;

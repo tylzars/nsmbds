@@ -44,7 +44,7 @@ void CourseIntroScreen::LoadCourseFiles() {
     gTileMapView->LoadFilesAndUploadBgPalettes();
     gTileMapView->SetGraphicsModeAndBgControl();
     data_ov000_020ca8d4 = func_02009c64(0x788, 0);
-    data_ov000_020ca8cc = func_02009c64(func_02017190(3), 0);
+    data_ov000_020ca8cc = func_02009c64(GetMessageFileId(3), 0);
     Load1PGameInAndMenuOptionFiles();
     Load1PGameInTenPalette();
 }

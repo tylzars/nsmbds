@@ -7,7 +7,7 @@ class Process;
 struct NNSG3dResDict;
 
 struct NNSG3dResMdl;
-class UnkStruct_020141b8;
+class ChoicePanel;
 class UnkStruct_020ee2dc;
 
 typedef struct QueuedUpload {
@@ -21,7 +21,7 @@ typedef struct QueuedUpload {
 extern u32 data_ov008_020ee32c[5];
 extern s32 data_ov008_020f15bc;
 extern QueuedUpload gQueuedUploads[10];
-extern UnkStruct_020141b8 data_ov008_020f15d0;
+extern ChoicePanel data_ov008_020f15d0;
 
 s32 GetMaterialIndexByName(NNSG3dResMdl *model, const char *name);
 s32 GetDictionaryIndexByName(NNSG3dResDict *dict, const u8 *name);

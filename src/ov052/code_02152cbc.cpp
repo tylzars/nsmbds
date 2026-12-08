@@ -232,8 +232,8 @@ void CourseScene::InitUpperFileIdSetup() {
     data_ov000_020ca8ac = 0;
     data_ov000_020ca884 = 0;
     data_ov000_020ca9b0.func_020144a8();
-    data_ov000_020ca9b0.func_020143d0();
-    data_ov000_020ca9b0.func_02014268();
+    data_ov000_020ca9b0.CreateAlternateOptionTexts();
+    data_ov000_020ca9b0.SetupLinesLayout();
     data_ov000_020ca8c8 = -1;
     mExitRequested = 0;
     func_02013188(0x130, this, 0, 0);

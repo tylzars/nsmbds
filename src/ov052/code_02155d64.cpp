@@ -244,12 +244,12 @@ s32 RoundResultScreen::TryInitOnCreate() {
     mButtonOffsets[1].mX = 0x100000;
     mButtonOffsets[1].mY = 0;
     mSelectedPaletteOffset = 0;
-    mTextPanel.func_020180c0(4);
+    mTextPanel.LoadMessages(4);
     if (gLastWinnerSlot == mOwnSlot) {
-        mTextPanel.func_02017c90(0x5a, 0x44, 0x5a, 0x94);
+        mTextPanel.SetupTwoMainCanvases(0x5a, 0x44, 0x5a, 0x94);
         StartSeqUnlessCurrent(0x21, 0);
     } else {
-        mTextPanel.func_02017c90(0x5a, 0x54, 0x5a, 0x14);
+        mTextPanel.SetupTwoMainCanvases(0x5a, 0x54, 0x5a, 0x14);
         StartSeqUnlessCurrent(0x22, 0);
     }
     mStartupFunc = GetUntilSeqSlotEmptyFunc();
@@ -258,7 +258,7 @@ s32 RoundResultScreen::TryInitOnCreate() {
 }
 
 s32 RoundResultScreen::Release() {
-    mTextPanel.func_020180a4();
+    mTextPanel.ReleaseMessages();
     func_0200e7b8(0);
     if (mSelectedButton != 0) {
         func_02009b64();
@@ -392,7 +392,7 @@ void RoundResultScreen::AdvanceHoldThenRequestScene() {
         func_0200f3d8();
         BOOL a = ((OSSystemWork *) 0x027ffc00)->mWmBootBuf.mBootType == 2;
         if (a) {
-            func_02017510();
+            RunMessageScreen();
         }
         func_020131fc(4, 0);
         StopSeqAndClearRequest(30);
@@ -422,7 +422,7 @@ void RoundResultScreen::DrawWinsAndButtonsWrapper() {
 }
 
 void RoundResultScreen::DrawWinsAndButtons() {
-    mTextPanel.func_02018060();
+    mTextPanel.Draw();
     u8 ownSlot = mOwnSlot;
     if (gLastWinnerSlot == ownSlot) {
         if (data_0208ae54[ownSlot] == 0) {

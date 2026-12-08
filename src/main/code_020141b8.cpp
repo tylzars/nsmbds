@@ -24,19 +24,19 @@
 #include "code_02060f04.h"
 #include "code_02066e98.h"
 
-u8 func_02017740(s32 a, s32 b, s32 c) {
-    u8 r;
-    s32 v = (a - (b << 4) - c * (b - 1)) / 2;
-    r = 0;
-    if (v > 0) {
-        r = v;
+u8 ComputeFirstLineRow(s32 a, s32 b, s32 c) {
+    u8 row;
+    s32 freeHalf = (a - (b << 4) - c * (b - 1)) / 2;
+    row = 0;
+    if (freeHalf > 0) {
+        row = freeHalf;
     }
-    return r;
+    return row;
 }
 
-void UnkStruct_02017768::func_020175c0(const Unk020148b4C *a, s32 b, Unk020148b4B *c, u16 d, u16 e, u16 f) {
+void TextPanel::WriteSubOamSourceEntries(const Unk020148b4C *a, s32 b, Unk020148b4B *c, u16 d, u16 e, u16 f) {
     s32 i;
-    Unk020148b4B *p = c;
+    Unk020148b4B *entry = c;
     u32 g;
     i = 0;
     i = (u8) i;
@@ -45,45 +45,45 @@ void UnkStruct_02017768::func_020175c0(const Unk020148b4C *a, s32 b, Unk020148b4
     i = g;
     while (i < b) {
         i++;
-        p->mUnk_00_0 = a->mUnk_02 << 3;
-        p->mUnk_00_8 = 0;
-        p->mUnk_00_a = 0;
-        p->mUnk_00_c = 0;
-        p->mUnk_00_d = 0;
-        p->mUnk_00_e = (u16) ((s32) a->mUnk_08 >> 14 & 3);
-        p->mUnk_02_0 = (u16) (a->mUnk_00 << 3);
-        p->mUnk_02_9 = 0;
-        p->mUnk_02_e = (u16) ((s32) a->mUnk_08 >> 30 & 3);
-        p->mUnk_04_0 = (u16) (d + a->mUnk_04);
-        p->mUnk_04_a = f;
-        p->mUnk_04_c = e;
-        p->mUnk_06 = g;
+        entry->mUnk_00_0 = a->mUnk_02 << 3;
+        entry->mUnk_00_8 = 0;
+        entry->mUnk_00_a = 0;
+        entry->mUnk_00_c = 0;
+        entry->mUnk_00_d = 0;
+        entry->mUnk_00_e = (u16) ((s32) a->mUnk_08 >> 14 & 3);
+        entry->mUnk_02_0 = (u16) (a->mUnk_00 << 3);
+        entry->mUnk_02_9 = 0;
+        entry->mUnk_02_e = (u16) ((s32) a->mUnk_08 >> 30 & 3);
+        entry->mUnk_04_0 = (u16) (d + a->mUnk_04);
+        entry->mUnk_04_a = f;
+        entry->mUnk_04_c = e;
+        entry->mUnk_06 = g;
         a++;
-        p++;
+        entry++;
     }
 
     c[b - 1].mUnk_06 = 0xffff;
 }
 
-void func_02017560(void) {
-    UnkStruct_02017768 v;
+void RunMessageScreenWithLcdAndSound(void) {
+    TextPanel panel;
 
-    data_0208adbc = &v;
-    func_0201739c();
+    gMessageScreenPanel = &panel;
+    SetupMessageScreen();
     EnableLcdPowerAndRestoreBacklight();
     StartSoundId(0xee, NULL);
-    func_02017314();
-    data_02039824 = func_02017274;
+    RunFirstTwoMessageFrames();
+    data_02039824 = UpdateMessageScreen;
     func_02005198();
 }
 
-void func_02017510(void) {
-    UnkStruct_02017768 v;
+void RunMessageScreen(void) {
+    TextPanel panel;
 
-    data_0208adbc = &v;
-    func_0201739c();
-    func_02017314();
-    data_02039824 = func_02017274;
+    gMessageScreenPanel = &panel;
+    SetupMessageScreen();
+    RunFirstTwoMessageFrames();
+    data_02039824 = UpdateMessageScreen;
     func_02005198();
 }
 
@@ -91,8 +91,8 @@ static inline BOOL func_02017274_inline(void) {
     return SYSTEM_WORK->mWmBootBuf.mBootType == 2;
 }
 
-void func_0201739c(void) {
-    s32 v;
+void SetupMessageScreen(void) {
+    s32 entryIndex;
 
     reg_GX_DISPCNT &= ~0x1f00;
     reg_GXS_DB_DISPCNT &= ~0x1f00;
@@ -110,17 +110,17 @@ void func_0201739c(void) {
     MIi_CpuClear16(0x7fff, OBJ_PLTT_U8 + 0x1e, 2);
     MIi_CpuClear16(0, BG_PLTT_PTR, 2);
     MIi_CpuClear16(0, SUB_BG_PLTT_PTR, 2);
-    data_0208adbc->func_020180c0(2);
-    v = func_02017274_inline() ? 0x13 : 0x12;
-    data_0208adbc->func_02017bb0(&v);
+    gMessageScreenPanel->LoadMessages(2);
+    entryIndex = func_02017274_inline() ? 0x13 : 0x12;
+    gMessageScreenPanel->SetupMainCanvasAtTileZero(&entryIndex);
     RenderTextCanvases();
     StopSeqAndClearRequest(0);
 }
 
-void func_02017314(void) {
+void RunFirstTwoMessageFrames(void) {
     UpdateInputAndRepeatBits();
     func_02006fac();
-    data_0208adbc->func_02018060();
+    gMessageScreenPanel->Draw();
     data_0208b668++;
     SuspendUntilIrqCountReached();
     func_02010094();
@@ -130,18 +130,18 @@ void func_02017314(void) {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1000;
     UpdateInputAndRepeatBits();
     func_02006fac();
-    data_0208adbc->func_02018060();
+    gMessageScreenPanel->Draw();
     data_0208b668++;
 }
 
-s32 func_02017274(void) {
+s32 UpdateMessageScreen(void) {
     func_02010094();
     UpdateSoundRequest();
     FlushTextCanvases();
     func_02006f6c();
     UpdateInputAndRepeatBits();
     func_02006fac();
-    data_0208adbc->func_02018060();
+    gMessageScreenPanel->Draw();
     if (!func_02017274_inline()) {
         if (data_02087650[data_02087634].mDownBits & 1) {
             func_0200514c(0x10100);
@@ -193,8 +193,8 @@ void UnkStruct_020171a0::Init() {
     }
 }
 
-u32 func_02017190(u32 a) {
-    return data_0202665c[a];
+u32 GetMessageFileId(u32 a) {
+    return gMessageFileIds[a];
 }
 
 void func_02017184(void *a, u32 b) {
@@ -655,12 +655,12 @@ u32 ReadEntryIntoBuffer(UnkStruct_020170ac *a, UnkStruct_02016614 *b, void *c, s
     return r;
 }
 
-void func_020161d8(Unk02015258 *a, const Unk020148b4C *b, s32 c) {
+void SetCanvasTileRecords(Unk02015258 *a, const Unk020148b4C *b, s32 c) {
     a->mTileRecords = b;
     a->mTileRecordCount = c;
 }
 
-u32 func_020161b0(Unk02015258 *a) {
+u32 CountCanvasLines(Unk02015258 *a) {
     return a->mMeasurer->CountLines(a->mText.GetTextBuffer());
 }
 
@@ -897,9 +897,9 @@ Unk02015258 *CreateCanvasFromEntry(TextRenderer *a, u32 b, s32 c, s32 d, void *e
     Unk02015258 *p = a->FindFreeCanvas();
     if (p != 0) {
         u32 r = 0;
-        ResetCanvas(p, b, c, d, func_02014ac0());
+        ResetCanvas(p, b, c, d, GetFirstFont());
         if (TryInitCanvasBuffers(p) != 0) {
-            if (ReadEntryIntoBuffer(func_02014aa8(), &p->mText, e, f) == 0) {
+            if (ReadEntryIntoBuffer(GetEntryParser(), &p->mText, e, f) == 0) {
                 r = 1;
             }
         } else {
@@ -933,11 +933,11 @@ Unk02015258 *CreateCanvasFromText(TextRenderer *a, u32 b, s32 c, s32 d, UnkStruc
     return p;
 }
 
-u32 func_020158a0(TextRenderer *a, s32 b, void *c, s32 *d) {
-    return ReadEntryIntoBuffer(func_02014aa8(), a->mArgumentTexts + b, c, d);
+u32 ReadEntryToArgumentText(TextRenderer *a, s32 b, void *c, s32 *d) {
+    return ReadEntryIntoBuffer(GetEntryParser(), a->mArgumentTexts + b, c, d);
 }
 
-u32 func_02015874(TextRenderer *a, s32 b, UnkStruct_02016614 *c) {
+u32 CopyToArgumentText(TextRenderer *a, s32 b, UnkStruct_02016614 *c) {
     return (a->mArgumentTexts + b)->CopyTextFromBuffer(c);
 }
 
@@ -1296,15 +1296,15 @@ void TextRenderer::SetColorIndex(Unk02016b34 *a) {
     mColorIndex = func_02016a90(a);
 }
 
-Unk02089524 *func_02014ac0(void) {
+Unk02089524 *GetFirstFont(void) {
     return &data_02089524.mUnk_00[0];
 }
 
-Unk02089524 *func_02014ab4(void) {
+Unk02089524 *GetSecondFont(void) {
     return &data_02089524.mUnk_00[1];
 }
 
-UnkStruct_020170ac *func_02014aa8(void) {
+UnkStruct_020170ac *GetEntryParser(void) {
     return &data_02089524.mUnk_18;
 }
 
@@ -1326,25 +1326,25 @@ void FlushTextCanvases(void) {
     data_02089524.mUnk_70.FlushCanvasesToDestination();
 }
 
-void func_020148b4(const Unk020148b4C *a, s32 b, Unk020148b4B *c, u32 d, u16 e, u16 f) {
+void WriteMainOamSourceEntries(const Unk020148b4C *a, s32 b, Unk020148b4B *c, u32 d, u16 e, u16 f) {
     s32 i;
-    Unk020148b4B *p = c;
+    Unk020148b4B *entry = c;
     for (i = 0; i < b; i++) {
-        p->mUnk_00_0 = a->mUnk_02 << 3;
-        p->mUnk_00_8 = 0;
-        p->mUnk_00_a = 0;
-        p->mUnk_00_c = 0;
-        p->mUnk_00_d = 0;
-        p->mUnk_00_e = ((s32) a->mUnk_08 >> 14) & 3;
-        p->mUnk_02_0 = a->mUnk_00 << 3;
-        p->mUnk_02_9 = 0;
-        p->mUnk_02_e = ((s32) a->mUnk_08 >> 30) & 3;
-        p->mUnk_04_0 = (d + a->mUnk_04) >> 2;
-        p->mUnk_04_a = f;
-        p->mUnk_04_c = e;
-        p->mUnk_06 = 0;
+        entry->mUnk_00_0 = a->mUnk_02 << 3;
+        entry->mUnk_00_8 = 0;
+        entry->mUnk_00_a = 0;
+        entry->mUnk_00_c = 0;
+        entry->mUnk_00_d = 0;
+        entry->mUnk_00_e = ((s32) a->mUnk_08 >> 14) & 3;
+        entry->mUnk_02_0 = a->mUnk_00 << 3;
+        entry->mUnk_02_9 = 0;
+        entry->mUnk_02_e = ((s32) a->mUnk_08 >> 30) & 3;
+        entry->mUnk_04_0 = (d + a->mUnk_04) >> 2;
+        entry->mUnk_04_a = f;
+        entry->mUnk_04_c = e;
+        entry->mUnk_06 = 0;
         a++;
-        p++;
+        entry++;
     }
     c[b - 1].mUnk_06 = 0xffff;
 }
@@ -1357,199 +1357,200 @@ void func_02014824(s32 a, s32 b) {
     AddMainOamEntriesWithScale(&data_ov011_0212e9e8, a + 0xdc, b + 0x87, 0, 0, 0, NULL, 0, NULL, 0);
 }
 
-UnkStruct_020141b8::UnkStruct_020141b8() {}
+ChoicePanel::ChoicePanel() {}
 
-UnkStruct_020141b8::~UnkStruct_020141b8() {}
+ChoicePanel::~ChoicePanel() {}
 
-Unk02015258 *UnkStruct_020141b8::func_020146e4(void *a, s32 *b, u32 c) {
+Unk02015258 *ChoicePanel::CreateLinesCanvasAt(void *a, s32 *b, u32 c) {
     u32 i;
-    Unk02015258 *p;
-    u32 d = (c << 11) >> 16;
+    Unk02015258 *canvas;
+    u32 tile = (c << 11) >> 16;
 
-    func_020148b4(data_0203c1e4, 8, (Unk020148b4B *) this, d, 0, 0);
-    p = CreateCanvasFromEntry(GetTextRenderer(), (d << 5) + 0x6400000, 0x1c, 0xc, a, b);
+    WriteMainOamSourceEntries(gLineTileRecords, 8, (Unk020148b4B *) this, tile, 0, 0);
+    canvas = CreateCanvasFromEntry(GetTextRenderer(), (tile << 5) + 0x6400000, 0x1c, 0xc, a, b);
     for (i = 0; i < 6; i++) {
-        mUnk_64[i] = 0x30;
-        mUnk_6a[i] = 0xd0;
+        mLineLeftX[i] = 0x30;
+        mLineRightX[i] = 0xd0;
     }
-    if (p != NULL) {
-        func_020161d8(p, data_0203c1e4, 8);
-        mUnk_60 = func_020161b0(p);
-        func_020141c0(mUnk_60);
-        p->mFirstLineRow = 0;
-        p->mLineSpacing = 3;
-        p->mUnk_14c[0] = 13;
-        p->mAlignment = 1;
-        for (i = 0; i < mUnk_60; i++) {
-            s32 r = MeasureCanvasLineWidth(p, i);
+    if (canvas != NULL) {
+        SetCanvasTileRecords(canvas, gLineTileRecords, 8);
+        mLineCount = CountCanvasLines(canvas);
+        RefreshLineOffsetY(mLineCount);
+        canvas->mFirstLineRow = 0;
+        canvas->mLineSpacing = 3;
+        canvas->mUnk_14c[0] = 13;
+        canvas->mAlignment = 1;
+        for (i = 0; i < mLineCount; i++) {
+            s32 r = MeasureCanvasLineWidth(canvas, i);
             if (r >= 0) {
                 r = (r >> 1) + 4;
-                mUnk_64[i] = 0x80 - r;
-                mUnk_6a[i] = 0x80 + r;
+                mLineLeftX[i] = 0x80 - r;
+                mLineRightX[i] = 0x80 + r;
             }
         }
     }
-    mUnk_76 = 1;
-    return p;
+    mDrawState = 1;
+    return canvas;
 }
 
-Unk02015258 *UnkStruct_020141b8::func_020146d0(void *a, s32 *b) {
-    return func_020146e4(a, b, 0x1d580);
+Unk02015258 *ChoicePanel::CreateLinesCanvas(void *a, s32 *b) {
+    return CreateLinesCanvasAt(a, b, 0x1d580);
 }
 
-void UnkStruct_020141b8::func_020145f8(s32 a, s32 b) {
-    if (mUnk_76 == 2) {
+void ChoicePanel::DrawLinesAndOptions(s32 a, s32 b) {
+    if (mDrawState == 2) {
         return;
     }
-    if (mUnk_76 == 1) {
-        mUnk_76 = 0;
+    if (mDrawState == 1) {
+        mDrawState = 0;
         return;
     }
-    AddMainOamEntriesWithScale(&mUnk_00, a + 0x10, b + 0x30 + mUnk_74, 0, 0, 0, NULL, 0, NULL, 0);
-    if (mUnk_75 != 1) {
+    AddMainOamEntriesWithScale(&mLineEntries, a + 0x10, b + 0x30 + mLineOffsetY, 0, 0, 0, NULL, 0, NULL, 0);
+    if (mOptionsVisible != TRUE) {
         return;
     }
-    AddMainOamEntriesWithScale(&mUnk_50, a + 0x90, b + 0x7e, 0, 0, 0, NULL, 0, NULL, 0);
-    AddMainOamEntriesWithScale(&mUnk_40, a + 0x30, b + 0x7e, 0, 0, 0, NULL, 0, NULL, 0);
+    AddMainOamEntriesWithScale(&mRightOptionEntries, a + 0x90, b + 0x7e, 0, 0, 0, NULL, 0, NULL, 0);
+    AddMainOamEntriesWithScale(&mLeftOptionEntries, a + 0x30, b + 0x7e, 0, 0, 0, NULL, 0, NULL, 0);
 }
 
-void UnkStruct_020141b8::func_020144bc(s32 a, s32 b, s32 c) {
-    if (mUnk_76 == 2) {
+void ChoicePanel::DrawSelectedEdges(s32 a, s32 b, s32 c) {
+    if (mDrawState == 2) {
         return;
     }
-    if (mUnk_75 == 1) {
-        s32 d = c + func_0201424c();
-        AddMainOamEntriesWithScale(&data_ov011_0212ea00, b + func_02014240(a), d, 0, 0, 0, NULL, 0, NULL, 0);
-        AddMainOamEntriesWithScale(&data_ov011_0212e700, b + func_02014234(a), d, 0, 0, 0, NULL, 0, NULL, 0);
+    if (mOptionsVisible == TRUE) {
+        s32 optionEdgeY = c + GetOptionEdgeY();
+        AddMainOamEntriesWithScale(&data_ov011_0212ea00, b + GetOptionLeftX(a), optionEdgeY, 0, 0, 0, NULL, 0, NULL, 0);
+        AddMainOamEntriesWithScale(&data_ov011_0212e700, b + GetOptionRightX(a), optionEdgeY, 0, 0, 0, NULL, 0, NULL,
+                                   0);
     } else {
-        s32 d = c + func_02014220(a);
-        AddMainOamEntriesWithScale(&data_ov011_0212ea00, b + func_02014214(a), d, 0, 0, 0, NULL, 0, NULL, 0);
-        AddMainOamEntriesWithScale(&data_ov011_0212e700, b + func_02014208(a), d, 0, 0, 0, NULL, 0, NULL, 0);
+        s32 lineEdgeY = c + GetLineEdgeY(a);
+        AddMainOamEntriesWithScale(&data_ov011_0212ea00, b + GetLineLeftX(a), lineEdgeY, 0, 0, 0, NULL, 0, NULL, 0);
+        AddMainOamEntriesWithScale(&data_ov011_0212e700, b + GetLineRightX(a), lineEdgeY, 0, 0, 0, NULL, 0, NULL, 0);
     }
 }
 
-void UnkStruct_020141b8::func_020144a8() {
-    mUnk_75 = 0;
-    mUnk_76 = 2;
+void ChoicePanel::func_020144a8() {
+    mOptionsVisible = FALSE;
+    mDrawState = 2;
 }
 
-void UnkStruct_020141b8::func_0201443c() {
-    void *p;
-    s32 v[2];
+void ChoicePanel::CreateOptionTexts() {
+    void *file;
+    s32 entryIndices[2];
 
-    p = LoadFileToHeapAndStoreCache(func_02017190(3));
-    v[0] = 0;
-    v[1] = 1;
-    func_02014368(p, &v[0], 0x1d380);
-    func_02014300(p, &v[1], 0x1d180);
-    FreeBlockIfNotNull(p);
+    file = LoadFileToHeapAndStoreCache(GetMessageFileId(3));
+    entryIndices[0] = 0;
+    entryIndices[1] = 1;
+    CreateLeftOptionText(file, &entryIndices[0], 0x1d380);
+    CreateRightOptionText(file, &entryIndices[1], 0x1d180);
+    FreeBlockIfNotNull(file);
 }
 
-void UnkStruct_020141b8::func_020143d0() {
-    void *p;
-    s32 v[2];
+void ChoicePanel::CreateAlternateOptionTexts() {
+    void *file;
+    s32 entryIndices[2];
 
-    p = LoadFileToHeapAndStoreCache(func_02017190(4));
-    v[0] = 17;
-    v[1] = 18;
-    func_02014368(p, &v[0], 0x1d380);
-    func_02014300(p, &v[1], 0x1d180);
-    FreeBlockIfNotNull(p);
+    file = LoadFileToHeapAndStoreCache(GetMessageFileId(4));
+    entryIndices[0] = 17;
+    entryIndices[1] = 18;
+    CreateLeftOptionText(file, &entryIndices[0], 0x1d380);
+    CreateRightOptionText(file, &entryIndices[1], 0x1d180);
+    FreeBlockIfNotNull(file);
 }
 
-void UnkStruct_020141b8::func_02014368(void *a, s32 *b, u32 c) {
-    Unk02015258 *p = func_0201427c(this, a, b, c, &mUnk_40);
-    s32 r;
+void ChoicePanel::CreateLeftOptionText(void *a, s32 *b, u32 c) {
+    Unk02015258 *canvas = CreateOptionCanvas(this, a, b, c, &mLeftOptionEntries);
+    s32 extent;
 
-    mUnk_70[0] = 0x30;
-    mUnk_72[0] = 0x70;
-    if (p == NULL) {
+    mOptionLeftX[0] = 0x30;
+    mOptionRightX[0] = 0x70;
+    if (canvas == NULL) {
         return;
     }
-    r = MeasureCanvasLineWidth(p, 0);
-    if (r < 0) {
+    extent = MeasureCanvasLineWidth(canvas, 0);
+    if (extent < 0) {
         return;
     }
-    r = (r >> 1) + 4;
-    mUnk_70[0] = 0x50 - r;
-    mUnk_72[0] = 0x50 + r;
+    extent = (extent >> 1) + 4;
+    mOptionLeftX[0] = 0x50 - extent;
+    mOptionRightX[0] = 0x50 + extent;
 }
 
-void UnkStruct_020141b8::func_02014300(void *a, s32 *b, u32 c) {
-    Unk02015258 *p = func_0201427c(this, a, b, c, &mUnk_50);
-    s32 r;
+void ChoicePanel::CreateRightOptionText(void *a, s32 *b, u32 c) {
+    Unk02015258 *canvas = CreateOptionCanvas(this, a, b, c, &mRightOptionEntries);
+    s32 extent;
 
-    mUnk_70[1] = 0x90;
-    mUnk_72[1] = 0xd0;
-    if (p == NULL) {
+    mOptionLeftX[1] = 0x90;
+    mOptionRightX[1] = 0xd0;
+    if (canvas == NULL) {
         return;
     }
-    r = MeasureCanvasLineWidth(p, 0);
-    if (r < 0) {
+    extent = MeasureCanvasLineWidth(canvas, 0);
+    if (extent < 0) {
         return;
     }
-    r = (r >> 1) + 4;
-    mUnk_70[1] = 0xb0 - r;
-    mUnk_72[1] = 0xb0 + r;
+    extent = (extent >> 1) + 4;
+    mOptionLeftX[1] = 0xb0 - extent;
+    mOptionRightX[1] = 0xb0 + extent;
 }
 
-Unk02015258 *func_0201427c(void *a, void *b, s32 *c, u32 d, void *e) {
-    u32 r = (d << 11) >> 16;
-    Unk02015258 *p;
+Unk02015258 *CreateOptionCanvas(void *a, void *b, s32 *c, u32 d, void *e) {
+    u32 tile = (d << 11) >> 16;
+    Unk02015258 *canvas;
 
-    func_020148b4(data_0203c044, 2, (Unk020148b4B *) e, r, 0, 0);
-    p = CreateCanvasFromEntry(GetTextRenderer(), (r << 5) + 0x6400000, 8, 2, b, c);
-    if (p != NULL) {
-        func_020161d8(p, data_0203c044, 2);
-        p->mAlignment = 1;
+    WriteMainOamSourceEntries(gOptionTileRecords, 2, (Unk020148b4B *) e, tile, 0, 0);
+    canvas = CreateCanvasFromEntry(GetTextRenderer(), (tile << 5) + 0x6400000, 8, 2, b, c);
+    if (canvas != NULL) {
+        SetCanvasTileRecords(canvas, gOptionTileRecords, 2);
+        canvas->mAlignment = 1;
     }
-    return p;
+    return canvas;
 }
 
-void UnkStruct_020141b8::func_02014268() {
-    mUnk_75 = 0;
-    mUnk_76 = 2;
+void ChoicePanel::SetupLinesLayout() {
+    mOptionsVisible = FALSE;
+    mDrawState = 2;
 }
 
-void UnkStruct_020141b8::func_02014254() {
-    mUnk_75 = 1;
-    mUnk_76 = 2;
+void ChoicePanel::SetupOptionsLayout() {
+    mOptionsVisible = TRUE;
+    mDrawState = 2;
 }
 
-s32 func_0201424c(void) {
+s32 GetOptionEdgeY(void) {
     return 0x86;
 }
 
-u8 UnkStruct_020141b8::func_02014240(s32 a) {
-    return mUnk_70[a];
+u8 ChoicePanel::GetOptionLeftX(s32 a) {
+    return mOptionLeftX[a];
 }
 
-u8 UnkStruct_020141b8::func_02014234(s32 a) {
-    return mUnk_72[a];
+u8 ChoicePanel::GetOptionRightX(s32 a) {
+    return mOptionRightX[a];
 }
 
-s32 UnkStruct_020141b8::func_02014220(s32 a) {
-    return a * 19 + mUnk_74 + 0x37;
+s32 ChoicePanel::GetLineEdgeY(s32 a) {
+    return a * 19 + mLineOffsetY + 0x37;
 }
 
-u8 UnkStruct_020141b8::func_02014214(s32 a) {
-    return mUnk_64[a];
+u8 ChoicePanel::GetLineLeftX(s32 a) {
+    return mLineLeftX[a];
 }
 
-u8 UnkStruct_020141b8::func_02014208(s32 a) {
-    return mUnk_6a[a];
+u8 ChoicePanel::GetLineRightX(s32 a) {
+    return mLineRightX[a];
 }
 
-void UnkStruct_020141b8::func_020141c0(u32 a) {
-    if (mUnk_75 == 1) {
-        mUnk_74 = ((0x49 - (a * 19 - 3)) >> 1) + 2;
+void ChoicePanel::RefreshLineOffsetY(u32 a) {
+    if (mOptionsVisible == TRUE) {
+        mLineOffsetY = ((0x49 - (a * 19 - 3)) >> 1) + 2;
     } else {
-        mUnk_74 = (0x60 - (a * 19 - 3)) >> 1;
+        mLineOffsetY = (0x60 - (a * 19 - 3)) >> 1;
     }
 }
 
-u32 UnkStruct_020141b8::func_020141b8() {
-    return mUnk_60;
+u32 ChoicePanel::GetLineCount() {
+    return mLineCount;
 }
 
 static inline Unk020148b4A data_0203bfc4_inline() {
@@ -1576,7 +1577,7 @@ static inline Unk02015ec0Fn data_0203bfcc_inline() {
     return &TextMeasurer::InsertFirstArgumentText;
 }
 
-Unk020148b4C data_0203c1e4[8] = {
+Unk020148b4C gLineTileRecords[8] = {
     {0, 0, 0, 0, 0xc0000000},        {8, 0, 0x40, 0, 0xc0000000},     {0x10, 0, 0x80, 0, 0xc0000000},
     {0x18, 0, 0xc0, 0, 0xc0008000},  {0, 8, 0xe0, 0, 0xc0004000},     {8, 8, 0x100, 0, 0xc0004000},
     {0x10, 8, 0x120, 0, 0xc0004000}, {0x18, 8, 0x140, 0, 0x80000000},
@@ -1586,12 +1587,12 @@ static inline Unk020148b4A data_0203c01c_inline() {
     return &TextRenderer::InsertSecondArgumentText;
 }
 
-Unk020148b4C data_0203c044[2] = {
+Unk020148b4C gOptionTileRecords[2] = {
     {0, 0, 0, 0, 0x80004000},
     {4, 0, 8, 0, 0x80004000},
 };
 
-const u32 data_0202665c[5] = {0x737, 0x738, 0xca02, 0x739, 0xc92b};
+const u32 gMessageFileIds[5] = {0x737, 0x738, 0xca02, 0x739, 0xc92b};
 
 UnkStruct_02017254 data_02089524;
 

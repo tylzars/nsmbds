@@ -256,7 +256,7 @@ s32 TitleMenu::TryInitOnCreate() {
         if (data_02085a84 >= 2) {
             data_02085a84 = 1;
         }
-        mUnk_ab4.func_020180c0(1);
+        mUnk_ab4.LoadMessages(1);
         data_02085a50 = 0;
         func_0204dad8(0);
         ResetHeapAndLoadSeqAndGroup(27, 46);
@@ -267,7 +267,7 @@ s32 TitleMenu::TryInitOnCreate() {
 
 s32 TitleMenu::Release() {
     if (mUnk_08 == 0) {
-        mUnk_ab4.func_020180a4();
+        mUnk_ab4.ReleaseMessages();
     }
     mUnk_1ac.Release();
     return 1;
@@ -526,7 +526,7 @@ void TitleMenu::ResetSlotList() {
     mSecondButtonOffset = 0;
     mFirstButtonOffset = 0;
     s32 a = 0;
-    mUnk_ab4.func_02017bc4(&a, 0, -mSlideOffset);
+    mUnk_ab4.SetupSubCanvas(&a, 0, -mSlideOffset);
     mUnk_70 = 0;
     mUnk_71 = 0;
     mStep = 1;
@@ -544,8 +544,8 @@ void TitleMenu::AdvanceSlotListSlideIn() {
     }
     mUnk_80 = mSlideOffset;
     s32 a = mSlideOffset;
-    mUnk_ab4.mUnk_98 = 0;
-    mUnk_ab4.mUnk_9c = -a;
+    mUnk_ab4.mFirstPositionX = 0;
+    mUnk_ab4.mFirstPositionY = -a;
     if (mUnk_78 != 0) {
         return;
     }
@@ -764,8 +764,8 @@ void TitleMenu::AdvanceSlotListSlideOutToMenu() {
         mBackButtonSlideOffset = mSlideOffset;
         mUnk_80 = mSlideOffset;
         s32 a = -mSlideOffset;
-        mUnk_ab4.mUnk_98 = 0;
-        mUnk_ab4.mUnk_9c = a;
+        mUnk_ab4.mFirstPositionX = 0;
+        mUnk_ab4.mFirstPositionY = a;
     } else {
         mState = 0;
         mStep = 0;
@@ -778,8 +778,8 @@ void TitleMenu::AdvanceSlotListSlideOutToExtra() {
         mSlideOffset = (mSlideCounter << 6) / 12;
         mUnk_80 = mSlideOffset;
         s32 a = -mSlideOffset;
-        mUnk_ab4.mUnk_98 = 0;
-        mUnk_ab4.mUnk_9c = a;
+        mUnk_ab4.mFirstPositionX = 0;
+        mUnk_ab4.mFirstPositionY = a;
         return;
     }
     switch (mState1Selected) {
@@ -904,7 +904,7 @@ void TitleMenu::ResetSlotPair() {
     mSlideCounter = 12;
     mIndicatorVisible = 0;
     a = 1;
-    mUnk_ab4.func_02017bc4(&a, 0, -mSlideOffset);
+    mUnk_ab4.SetupSubCanvas(&a, 0, -mSlideOffset);
     for (i = 0; i < 3; i++) {
         if ((mSlotInfos[i].mStatusBits & 2) != 0) {
             break;
@@ -931,8 +931,8 @@ void TitleMenu::AdvanceSlotPairSlideIn() {
         mSlideOffset = (mSlideCounter << 6) / 12;
     }
     s32 a = -mSlideOffset;
-    mUnk_ab4.mUnk_98 = 0;
-    mUnk_ab4.mUnk_9c = a;
+    mUnk_ab4.mFirstPositionX = 0;
+    mUnk_ab4.mFirstPositionY = a;
 }
 
 void TitleMenu::AdvanceSlotPairFirstSelectionInput() {
@@ -1009,12 +1009,12 @@ void TitleMenu::AdvanceSlotPairFirstSlideOut() {
         mSlideCounter++;
         mSlideOffset = (mSlideCounter << 6) / 12;
         s32 b = -mSlideOffset;
-        mUnk_ab4.mUnk_98 = 0;
-        mUnk_ab4.mUnk_9c = b;
+        mUnk_ab4.mFirstPositionX = 0;
+        mUnk_ab4.mFirstPositionY = b;
     } else {
         mStep = 4;
         s32 a = 2;
-        mUnk_ab4.func_02017bc4(&a, 0, -mSlideOffset);
+        mUnk_ab4.SetupSubCanvas(&a, 0, -mSlideOffset);
         mSlideCounter = 12;
     }
 }
@@ -1034,8 +1034,8 @@ void TitleMenu::AdvanceSlotPairSecondSlideIn() {
         mSlideOffset = (mSlideCounter << 6) / 12;
     }
     s32 a = -mSlideOffset;
-    mUnk_ab4.mUnk_98 = 0;
-    mUnk_ab4.mUnk_9c = a;
+    mUnk_ab4.mFirstPositionX = 0;
+    mUnk_ab4.mFirstPositionY = a;
 }
 
 void TitleMenu::AdvanceSlotPairSecondSelectionInput() {
@@ -1081,8 +1081,8 @@ void TitleMenu::func_ov009_020d1bb0() {
         mSlideOffset = (mSlideCounter << 6) / 12;
     }
     s32 a = -mSlideOffset;
-    mUnk_ab4.mUnk_98 = 0;
-    mUnk_ab4.mUnk_9c = a;
+    mUnk_ab4.mFirstPositionX = 0;
+    mUnk_ab4.mFirstPositionY = a;
     mSlotPanels[mState2Other].mOffsetX = mSlideCounter * 320 / 12;
     mBackButtonSlideOffset = mSlideOffset;
 }
@@ -1120,8 +1120,8 @@ void TitleMenu::AdvanceSlotPairChoiceSlideIn() {
         mSlideOffset = (mSlideCounter << 6) / 12;
     }
     s32 a = -mSlideOffset;
-    mUnk_ab4.mUnk_98 = 0;
-    mUnk_ab4.mUnk_9c = a;
+    mUnk_ab4.mFirstPositionX = 0;
+    mUnk_ab4.mFirstPositionY = a;
     mUnk_80 = mSlideOffset;
 }
 
@@ -1204,8 +1204,8 @@ void TitleMenu::func_ov009_020d17b8() {
         mSlideOffset = (mSlideCounter << 6) / 12;
     }
     s32 a = mSlideOffset;
-    mUnk_ab4.mUnk_98 = 0;
-    mUnk_ab4.mUnk_9c = -a;
+    mUnk_ab4.mFirstPositionX = 0;
+    mUnk_ab4.mFirstPositionY = -a;
 }
 
 void TitleMenu::func_ov009_020d16b0() {
@@ -1246,12 +1246,12 @@ void TitleMenu::func_ov009_020d1568() {
         }
         if (mUnk_7a == 12) {
             s32 a = 5;
-            mUnk_ab4.func_02017bc4(&a, 0, 0);
+            mUnk_ab4.SetupSubCanvas(&a, 0, 0);
             mUnk_75 = 1;
         }
         s32 b = -mSlideOffset;
-        mUnk_ab4.mUnk_98 = 0;
-        mUnk_ab4.mUnk_9c = b;
+        mUnk_ab4.mFirstPositionX = 0;
+        mUnk_ab4.mFirstPositionY = b;
         return;
     }
     if ((data_02087650[data_02087634].mPressedBits & 1) != 0 || (gTouchDown[0] != 0 && gTouchChanged[0] != 0 ? 1 : 0)) {
@@ -1272,8 +1272,8 @@ void TitleMenu::AdvanceSlotPairSlideOutToSlotList() {
         mSlideOffset = (mSlideCounter << 6) / 12;
         mUnk_80 = mSlideOffset;
         s32 a = -mSlideOffset;
-        mUnk_ab4.mUnk_98 = 0;
-        mUnk_ab4.mUnk_9c = a;
+        mUnk_ab4.mFirstPositionX = 0;
+        mUnk_ab4.mFirstPositionY = a;
     } else {
         mChoiceVisible = 0;
         mState = 1;
@@ -1407,8 +1407,8 @@ void TitleMenu::AdvanceSlotPairCancelFirstSlideOut() {
         mSlideOffset = (mSlideCounter << 6) / 12;
         mUnk_80 = mSlideOffset;
         s32 a = -mSlideOffset;
-        mUnk_ab4.mUnk_98 = 0;
-        mUnk_ab4.mUnk_9c = a;
+        mUnk_ab4.mFirstPositionX = 0;
+        mUnk_ab4.mFirstPositionY = a;
     } else {
         mState = 1;
         mStep = 0;
@@ -1423,8 +1423,8 @@ void TitleMenu::AdvanceSlotPairCancelSecondSlideOut() {
         mSlideOffset = (mSlideCounter << 6) / 12;
         mUnk_80 = mSlideOffset;
         s32 a = -mSlideOffset;
-        mUnk_ab4.mUnk_98 = 0;
-        mUnk_ab4.mUnk_9c = a;
+        mUnk_ab4.mFirstPositionX = 0;
+        mUnk_ab4.mFirstPositionY = a;
     } else {
         mStep = 0;
         ResetSlotPair();
@@ -1437,8 +1437,8 @@ void TitleMenu::func_ov009_020d0f38() {
         mSlideOffset = (mSlideCounter << 6) / 12;
         mBackButtonSlideOffset = mSlideOffset;
         s32 a = -mSlideOffset;
-        mUnk_ab4.mUnk_98 = 0;
-        mUnk_ab4.mUnk_9c = a;
+        mUnk_ab4.mFirstPositionX = 0;
+        mUnk_ab4.mFirstPositionY = a;
         mSlotPanels[mState2Other].mOffsetX = mSlideCounter * 320 / 12;
     } else {
         mUnk_72 = 1;
@@ -1450,14 +1450,14 @@ void TitleMenu::func_ov009_020d0f38() {
         }
         if ((mSlotInfos[mState2Second].mStatusBits & 2) != 0) {
             s32 b = 3;
-            mUnk_ab4.func_02017bc4(&b, 0, -mSlideOffset);
+            mUnk_ab4.SetupSubCanvas(&b, 0, -mSlideOffset);
             mStep = 7;
             mChoiceIndex = 1;
             mChoiceVisible = 1;
             mUnk_80 = mSlideOffset;
         } else {
             s32 c = 4;
-            mUnk_ab4.func_02017bc4(&c, 0, -mSlideOffset);
+            mUnk_ab4.SetupSubCanvas(&c, 0, -mSlideOffset);
             mStep = 9;
         }
     }
@@ -1471,12 +1471,12 @@ void TitleMenu::func_ov009_020d0e94() {
         mSlideOffset = (mSlideCounter << 6) / 12;
         mUnk_80 = mSlideOffset;
         s32 b = -mSlideOffset;
-        mUnk_ab4.mUnk_98 = 0;
-        mUnk_ab4.mUnk_9c = b;
+        mUnk_ab4.mFirstPositionX = 0;
+        mUnk_ab4.mFirstPositionY = b;
     } else {
         mChoiceVisible = 0;
         a = 4;
-        mUnk_ab4.func_02017bc4(&a, 0, -mSlideOffset);
+        mUnk_ab4.SetupSubCanvas(&a, 0, -mSlideOffset);
         mStep = 9;
     }
 }
@@ -1489,13 +1489,13 @@ void TitleMenu::func_ov009_020d0dd8() {
         mSlideOffset = (mSlideCounter << 6) / 12;
         mUnk_80 = mSlideOffset;
         s32 b = -mSlideOffset;
-        mUnk_ab4.mUnk_98 = 0;
-        mUnk_ab4.mUnk_9c = b;
+        mUnk_ab4.mFirstPositionX = 0;
+        mUnk_ab4.mFirstPositionY = b;
     } else {
         mChoiceVisible = 0;
         mSlideOffset = 64;
         a = 2;
-        mUnk_ab4.func_02017bc4(&a, 0, -mSlideOffset);
+        mUnk_ab4.SetupSubCanvas(&a, 0, -mSlideOffset);
         mStep = 6;
         mUnk_72 = 0;
         mBackButtonSlideOffset = mSlideOffset;
@@ -1522,7 +1522,7 @@ void TitleMenu::ResetSingleSlot() {
     mUnk_79 = 0;
     mChoiceVisible = 0;
     a = 6;
-    mUnk_ab4.func_02017bc4(&a, 0, -mSlideOffset);
+    mUnk_ab4.SetupSubCanvas(&a, 0, -mSlideOffset);
     for (i = 0; i < 3; i++) {
         if ((mSlotInfos[i].mStatusBits & 2) != 0) {
             break;
@@ -1546,8 +1546,8 @@ void TitleMenu::AdvanceSingleSlotSlideIn() {
         mSlideOffset = (mSlideCounter << 6) / 12;
     }
     s32 a = -mSlideOffset;
-    mUnk_ab4.mUnk_98 = 0;
-    mUnk_ab4.mUnk_9c = a;
+    mUnk_ab4.mFirstPositionX = 0;
+    mUnk_ab4.mFirstPositionY = a;
 }
 
 void TitleMenu::AdvanceSingleSlotSelectionInput() {
@@ -1719,12 +1719,12 @@ void TitleMenu::func_ov009_020d054c() {
         }
         if (mUnk_7a == 12) {
             s32 a = 8;
-            mUnk_ab4.func_02017bc4(&a, 0, 0);
+            mUnk_ab4.SetupSubCanvas(&a, 0, 0);
             mChoiceVisible = 0;
         }
         s32 b = -mSlideOffset;
-        mUnk_ab4.mUnk_98 = 0;
-        mUnk_ab4.mUnk_9c = b;
+        mUnk_ab4.mFirstPositionX = 0;
+        mUnk_ab4.mFirstPositionY = b;
     }
     StartSoundIdUnlessRunning(0x114, 0);
 }
@@ -1763,11 +1763,11 @@ void TitleMenu::func_ov009_020d0338() {
         }
         if (mUnk_7a == 12) {
             s32 a = 9;
-            mUnk_ab4.func_02017bc4(&a, 0, 0);
+            mUnk_ab4.SetupSubCanvas(&a, 0, 0);
         }
         s32 b = -mSlideOffset;
-        mUnk_ab4.mUnk_98 = 0;
-        mUnk_ab4.mUnk_9c = b;
+        mUnk_ab4.mFirstPositionX = 0;
+        mUnk_ab4.mFirstPositionY = b;
         return;
     }
     if ((data_02087650[data_02087634].mPressedBits & 1) != 0 || (gTouchDown[0] != 0 && gTouchChanged[0] != 0 ? 1 : 0)) {
@@ -1834,8 +1834,8 @@ void TitleMenu::AdvanceSingleSlotSlideOutToSlotList() {
         mSlideOffset = (mSlideCounter << 6) / 12;
         mUnk_80 = mSlideOffset;
         s32 a = -mSlideOffset;
-        mUnk_ab4.mUnk_98 = 0;
-        mUnk_ab4.mUnk_9c = a;
+        mUnk_ab4.mFirstPositionX = 0;
+        mUnk_ab4.mFirstPositionY = a;
     } else {
         mState = 1;
         mStep = 0;
@@ -1851,13 +1851,13 @@ void TitleMenu::AdvanceSingleSlotSlideOutToChoice() {
         mBackButtonSlideOffset = mSlideOffset;
         mUnk_80 = mSlideOffset;
         s32 a = -mSlideOffset;
-        mUnk_ab4.mUnk_98 = 0;
-        mUnk_ab4.mUnk_9c = a;
+        mUnk_ab4.mFirstPositionX = 0;
+        mUnk_ab4.mFirstPositionY = a;
     } else {
         mUnk_72 = 1;
         mStep = 8;
         s32 a = 7;
-        mUnk_ab4.func_02017bc4(&a, 0, -mSlideOffset);
+        mUnk_ab4.SetupSubCanvas(&a, 0, -mSlideOffset);
         mSlideCounter = 12;
         mChoiceVisible = 1;
     }
@@ -1873,8 +1873,8 @@ void TitleMenu::AdvanceSingleSlotChoiceSlideIn() {
     }
     mUnk_80 = mSlideOffset;
     s32 a = -mSlideOffset;
-    mUnk_ab4.mUnk_98 = 0;
-    mUnk_ab4.mUnk_9c = a;
+    mUnk_ab4.mFirstPositionX = 0;
+    mUnk_ab4.mFirstPositionY = a;
 }
 
 void TitleMenu::AdvanceSingleSlotSlideOutToInput() {
@@ -1883,8 +1883,8 @@ void TitleMenu::AdvanceSingleSlotSlideOutToInput() {
         mSlideOffset = (mSlideCounter << 6) / 12;
         mUnk_80 = mSlideOffset;
         s32 a = -mSlideOffset;
-        mUnk_ab4.mUnk_98 = 0;
-        mUnk_ab4.mUnk_9c = a;
+        mUnk_ab4.mFirstPositionX = 0;
+        mUnk_ab4.mFirstPositionY = a;
     } else {
         mUnk_72 = 0;
         mStep = 10;
@@ -1892,7 +1892,7 @@ void TitleMenu::AdvanceSingleSlotSlideOutToInput() {
         mChoiceVisible = 0;
         mUnk_80 = mSlideOffset;
         s32 a = 6;
-        mUnk_ab4.func_02017bc4(&a, 0, -mSlideOffset);
+        mUnk_ab4.SetupSubCanvas(&a, 0, -mSlideOffset);
     }
 }
 
@@ -1906,8 +1906,8 @@ void TitleMenu::AdvanceSingleSlotInputSlideIn() {
     }
     mBackButtonSlideOffset = mSlideOffset;
     s32 a = -mSlideOffset;
-    mUnk_ab4.mUnk_98 = 0;
-    mUnk_ab4.mUnk_9c = a;
+    mUnk_ab4.mFirstPositionX = 0;
+    mUnk_ab4.mFirstPositionY = a;
 }
 
 static inline Unk020ce6c4Fn h_020da83c() {
@@ -2337,7 +2337,7 @@ void TitleMenu::DrawState1() {
     if (mStep == 0) {
         return;
     }
-    mUnk_ab4.func_02018060();
+    mUnk_ab4.Draw();
     for (i = 0; i <= 2; i++) {
         DrawSlotPanel(i, ComputeSlotPanelImage(i));
     }
@@ -2352,7 +2352,7 @@ void TitleMenu::DrawState1() {
 void TitleMenu::DrawState2() {
     s32 i;
 
-    mUnk_ab4.func_02018060();
+    mUnk_ab4.Draw();
     for (i = 2; i >= 0; i--) {
         if (mSlotPanelTargetY[i] > mSlotPanels[i].mOffsetY) {
             mSlotPanels[i].mOffsetY += mSlotPanels[i].mOffsetSpeedPerCall;
@@ -2399,7 +2399,7 @@ void TitleMenu::DrawState2() {
 void TitleMenu::DrawState3() {
     s32 i;
 
-    mUnk_ab4.func_02018060();
+    mUnk_ab4.Draw();
     for (i = 0; i <= 2; i++) {
         DrawSlotPanel(i, ComputeSlotPanelImage(i));
     }

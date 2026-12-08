@@ -72,9 +72,9 @@ s32 UnkStruct_020cccc8::TryInitOnCreate() {
     data_02087700 = 0;
     LoadFileTableToObjVramOnce(0);
     LoadMainObjPalette(0x75c, 0, 1);
-    mUnk_dc = LoadFileToHeapAndStoreCache(func_02017190(2));
+    mUnk_dc = LoadFileToHeapAndStoreCache(GetMessageFileId(2));
     mUnk_64.func_020144a8();
-    mUnk_64.func_0201443c();
+    mUnk_64.CreateOptionTexts();
     u32 a = mUnk_08 & 0xff;
     mCheckMask = mUnk_08 & 0xf00;
     switch (a) {
@@ -135,7 +135,7 @@ s32 UnkStruct_020cccc8::DrawObject() {
     switch (mState) {
         case 6:
         case 7:
-            mUnk_64.func_020144bc(mSelectedIndex, 0, 0);
+            mUnk_64.DrawSelectedEdges(mSelectedIndex, 0, 0);
             break;
         case 3:
         case 9:
@@ -143,7 +143,7 @@ s32 UnkStruct_020cccc8::DrawObject() {
             func_02014824(0, 0);
             break;
     }
-    mUnk_64.func_020145f8(0, 0);
+    mUnk_64.DrawLinesAndOptions(0, 0);
     func_0201486c(0, 0, 0);
     return 1;
 }
@@ -306,12 +306,12 @@ void UnkStruct_020cccc8::func_ov005_020cc3a4(s32 a) {
     mUnk_e0 = a;
     if (mUnk_e0 == 11 || mUnk_e0 == 14) {
         mSelectedIndex = 1;
-        mUnk_64.func_02014254();
+        mUnk_64.SetupOptionsLayout();
     } else {
-        mUnk_64.func_02014268();
+        mUnk_64.SetupLinesLayout();
     }
     s32 b = mUnk_e0;
-    mUnk_64.func_020146d0(mUnk_dc, &b);
+    mUnk_64.CreateLinesCanvas(mUnk_dc, &b);
 }
 
 void UnkStruct_020cccc8::func_ov005_020cc314() {
@@ -322,7 +322,7 @@ void UnkStruct_020cccc8::func_ov005_020cc314() {
     for (s32 i = 0; i < 4; i++) {
         if ((mCheckMask & gCheckMaskBits[i]) != 0) {
             b = gCheckBitValues[i];
-            func_020158a0(GetTextRenderer(), position, mUnk_dc, &b);
+            ReadEntryToArgumentText(GetTextRenderer(), position, mUnk_dc, &b);
             position = position + 1;
             count = count + 1;
         }
@@ -332,9 +332,9 @@ void UnkStruct_020cccc8::func_ov005_020cc314() {
 
 void UnkStruct_020cccc8::func_ov005_020cc2e0() {
     if (mTableBitCount != 3) {
-        u32 a = mUnk_64.func_020141b8();
+        u32 a = mUnk_64.GetLineCount();
         a = (u32) (mTableBitCount + a);
         a = (u32) (a - 3);
-        mUnk_64.func_020141c0(a);
+        mUnk_64.RefreshLineOffsetY(a);
     }
 }

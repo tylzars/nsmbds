@@ -8,7 +8,7 @@
 #include "main/code_02015590.h"
 #include "code_02066e98.h"
 
-UnkStruct_02017768 *data_0208adbc;
+TextPanel *gMessageScreenPanel;
 
 static inline u8 *func_02017a90_inline1() {
     return OBJ_VRAM_U8;
@@ -26,191 +26,196 @@ static inline void *func_02017a90_inline4(u32 a) {
     return func_02017a90_inline2() + a;
 }
 
-UnkStruct_02018160::UnkStruct_02018160() {}
+CharacterText::CharacterText() {}
 
-UnkStruct_02018160::~UnkStruct_02018160() {}
+CharacterText::~CharacterText() {}
 
-void UnkStruct_02018160::func_02018170(u32 a) {
+void CharacterText::WriteCharacter(u32 a) {
     u32 n = GetTextBufferSize();
     MI_CpuFill8(GetTextBuffer(), 0, n);
-    mUnk_24[0] = a;
-    mUnk_24[1] = 0;
+    mText[0] = a;
+    mText[1] = 0;
 }
 
-u32 UnkStruct_02018160::GetTextBufferSize() {
+u32 CharacterText::GetTextBufferSize() {
     return 4;
 }
 
-u8 *UnkStruct_02018160::GetTextBuffer() {
-    return (u8 *) mUnk_24;
+u8 *CharacterText::GetTextBuffer() {
+    return (u8 *) mText;
 }
 
-UnkStruct_02017768::UnkStruct_02017768() {
-    mUnk_04 = 0;
-    mUnk_08 = 0;
-    mUnk_98 = 0;
-    mUnk_9c = 0;
-    mUnk_a0 = 0;
-    mUnk_a4 = 0;
+TextPanel::TextPanel() {
+    mMessages = NULL;
+    mDrawFunc = NULL;
+    mFirstPositionX = 0;
+    mFirstPositionY = 0;
+    mSecondPositionX = 0;
+    mSecondPositionY = 0;
     mCycleFrames = -1;
     mCycleFrameIndex = -1;
 }
 
-UnkStruct_02017768::~UnkStruct_02017768() {}
+TextPanel::~TextPanel() {}
 
-void UnkStruct_02017768::func_020180c0(s32 a) {
-    mUnk_04 = LoadFileToHeapAndStoreCache(func_02017190(a));
-    func_0201803c();
+void TextPanel::LoadMessages(s32 a) {
+    mMessages = LoadFileToHeapAndStoreCache(GetMessageFileId(a));
+    Reset();
 }
 
-void UnkStruct_02017768::func_020180a4() {
-    FreeBlockIfNotNull(mUnk_04);
-    mUnk_04 = 0;
+void TextPanel::ReleaseMessages() {
+    FreeBlockIfNotNull(mMessages);
+    mMessages = NULL;
 }
 
-void UnkStruct_02017768::func_02018060() {
-    if (mUnk_08) {
-        (this->*mUnk_08)();
+void TextPanel::Draw() {
+    if (mDrawFunc) {
+        (this->*mDrawFunc)();
     }
 }
 
-void UnkStruct_02017768::func_0201803c() {
-    mUnk_08 = 0;
-    func_02017768();
+void TextPanel::Reset() {
+    mDrawFunc = NULL;
+    ResetOamEntries();
 }
 
-void UnkStruct_02017768::func_02017ff8(s32 *a) {
-    func_02015874(GetTextRenderer(), 0, &data_0208adcc);
-    func_020179a0(a, 0xe34, 1);
+void TextPanel::SetupMainCanvasWithArgument(s32 *a) {
+    CopyToArgumentText(GetTextRenderer(), 0, &gArgumentSourceText);
+    SetupMainCanvas(a, 0xe34, 1);
 }
 
-const Unk020148b4C data_02026698[4] = {{0x0, 0x0, 0x0, 0x0, 0xc0004000},
-                                       {0x8, 0x0, 0x20, 0x0, 0xc0004000},
-                                       {0x10, 0x0, 0x40, 0x0, 0xc0004000},
-                                       {0x18, 0x0, 0x60, 0x0, 0x80000000}};
+const Unk020148b4C gTwoSubCanvasTileRecords[4] = {{0x0, 0x0, 0x0, 0x0, 0xc0004000},
+                                                  {0x8, 0x0, 0x20, 0x0, 0xc0004000},
+                                                  {0x10, 0x0, 0x40, 0x0, 0xc0004000},
+                                                  {0x18, 0x0, 0x60, 0x0, 0x80000000}};
 
-void UnkStruct_02017768::func_02017e2c(u32 b, u32 c) {
-    s32 v;
-    s32 w;
-    Unk02015258 *p;
+void TextPanel::SetupTwoSubCanvases(u32 b, u32 c) {
+    s32 firstEntryIndex;
+    s32 secondEntryIndex;
+    Unk02015258 *canvas;
 
-    mUnk_08 = &UnkStruct_02017768::AddTwoCanvasSubOamEntrySets;
-    func_02017768();
-    v = 0;
-    p = CreateCanvasFromEntry(GetTextRenderer(), (u32) func_02017a90_inline4(0x2000), 0x1c, 4, mUnk_04, &v);
-    if (p != NULL) {
-        func_020161d8(p, data_02026698, 4);
-        p->mFirstLineRow = func_02017740(0x20, func_020161b0(p), 0);
-        p->mAlignment = 1;
+    mDrawFunc = &TextPanel::AddTwoCanvasSubOamEntrySets;
+    ResetOamEntries();
+    firstEntryIndex = 0;
+    canvas = CreateCanvasFromEntry(GetTextRenderer(), (u32) func_02017a90_inline4(0x2000), 0x1c, 4, mMessages,
+                                   &firstEntryIndex);
+    if (canvas != NULL) {
+        SetCanvasTileRecords(canvas, gTwoSubCanvasTileRecords, 4);
+        canvas->mFirstLineRow = ComputeFirstLineRow(0x20, CountCanvasLines(canvas), 0);
+        canvas->mAlignment = 1;
         if (b != 0 && c != 0) {
-            p->mUnk_14c[0] = 0xd;
+            canvas->mUnk_14c[0] = 0xd;
         } else {
-            p->mUnk_14c[0] = 0xb;
+            canvas->mUnk_14c[0] = 0xb;
         }
-        func_020175c0(data_02026698, 4, (Unk020148b4B *) mUnk_10, 0x100, (u16) b, 0);
+        WriteSubOamSourceEntries(gTwoSubCanvasTileRecords, 4, (Unk020148b4B *) mOamEntries, 0x100, (u16) b, 0);
     }
-    w = 1;
-    p = CreateCanvasFromEntry(GetTextRenderer(), (u32) func_02017a90_inline4(0x2e00), 0x1c, 4, mUnk_04, &w);
-    if (p != NULL) {
-        func_020161d8(p, data_02026698, 4);
-        p->mFirstLineRow = func_02017740(0x20, func_020161b0(p), 0);
-        p->mAlignment = 1;
+    secondEntryIndex = 1;
+    canvas = CreateCanvasFromEntry(GetTextRenderer(), (u32) func_02017a90_inline4(0x2e00), 0x1c, 4, mMessages,
+                                   &secondEntryIndex);
+    if (canvas != NULL) {
+        SetCanvasTileRecords(canvas, gTwoSubCanvasTileRecords, 4);
+        canvas->mFirstLineRow = ComputeFirstLineRow(0x20, CountCanvasLines(canvas), 0);
+        canvas->mAlignment = 1;
         if (b == 0 && c != 0) {
-            p->mUnk_14c[0] = 0xd;
+            canvas->mUnk_14c[0] = 0xd;
         } else {
-            p->mUnk_14c[0] = 0xb;
+            canvas->mUnk_14c[0] = 0xb;
         }
-        func_020175c0(data_02026698, 4, (Unk020148b4B *) &mUnk_10[4], 0x170, (u16) (b ? 0 : 1), 0);
+        WriteSubOamSourceEntries(gTwoSubCanvasTileRecords, 4, (Unk020148b4B *) &mOamEntries[4], 0x170,
+                                 (u16) (b ? 0 : 1), 0);
     }
-    mUnk_98 = 0;
-    mUnk_9c = 0;
-    mUnk_a0 = 0;
-    mUnk_a4 = 0;
+    mFirstPositionX = 0;
+    mFirstPositionY = 0;
+    mSecondPositionX = 0;
+    mSecondPositionY = 0;
 }
 
-void UnkStruct_02017768::func_02017e14(s32 *a) {
-    func_020179a0(a, 0xeb8, 0);
+void TextPanel::SetupMainCanvasWrapper(s32 *a) {
+    SetupMainCanvas(a, 0xeb8, 0);
 }
 
-UnkStruct_02016428 data_0208adcc;
+UnkStruct_02016428 gArgumentSourceText;
 
-const Unk020148b4C data_020266c8[4] = {{0x0, 0x0, 0x0, 0x0, 0xc0004000},
-                                       {0x8, 0x0, 0x20, 0x0, 0xc0004000},
-                                       {0x10, 0x0, 0x40, 0x0, 0xc0004000},
-                                       {0x18, 0x0, 0x60, 0x0, 0xc0004000}};
-const Unk020148b4C data_020266f8[5] = {{0x0, 0x0, 0x0, 0x0, 0x80004000},
-                                       {0x4, 0x0, 0x8, 0x0, 0x80004000},
-                                       {0x8, 0x0, 0x10, 0x0, 0x80004000},
-                                       {0xc, 0x0, 0x18, 0x0, 0x80004000},
-                                       {0x10, 0x0, 0x20, 0x0, 0x40000000}};
+const Unk020148b4C gSubCanvasTileRecords[4] = {{0x0, 0x0, 0x0, 0x0, 0xc0004000},
+                                               {0x8, 0x0, 0x20, 0x0, 0xc0004000},
+                                               {0x10, 0x0, 0x40, 0x0, 0xc0004000},
+                                               {0x18, 0x0, 0x60, 0x0, 0xc0004000}};
+const Unk020148b4C gTwoMainCanvasTileRecords[5] = {{0x0, 0x0, 0x0, 0x0, 0x80004000},
+                                                   {0x4, 0x0, 0x8, 0x0, 0x80004000},
+                                                   {0x8, 0x0, 0x10, 0x0, 0x80004000},
+                                                   {0xc, 0x0, 0x18, 0x0, 0x80004000},
+                                                   {0x10, 0x0, 0x20, 0x0, 0x40000000}};
 
-void UnkStruct_02017768::func_02017c90(s32 a, s32 b, s32 c, s32 d) {
-    TextRenderer *r;
-    s32 v8;
-    s32 v12;
-    Unk02015258 *p;
+void TextPanel::SetupTwoMainCanvases(s32 a, s32 b, s32 c, s32 d) {
+    TextRenderer *renderer;
+    s32 firstEntryIndex;
+    s32 secondEntryIndex;
+    Unk02015258 *canvas;
 
-    mUnk_08 = &UnkStruct_02017768::func_0201784c;
-    func_02017768();
-    r = GetTextRenderer();
-    v8 = 0x13;
-    p = CreateCanvasFromEntry(r, (u32) func_02017a90_inline3(0x1d700), 0x12, 2, mUnk_04, &v8);
-    if (p != NULL) {
-        func_020161d8(p, data_020266f8, 5);
-        p->mFirstLineRow = func_02017740(0x10, func_020161b0(p), 0);
-        p->mAlignment = 0;
-        func_020148b4(data_020266f8, 5, (Unk020148b4B *) mUnk_10, 0xeb8, 0, 0);
+    mDrawFunc = &TextPanel::AddTwoCanvasMainOamEntrySets;
+    ResetOamEntries();
+    renderer = GetTextRenderer();
+    firstEntryIndex = 0x13;
+    canvas =
+        CreateCanvasFromEntry(renderer, (u32) func_02017a90_inline3(0x1d700), 0x12, 2, mMessages, &firstEntryIndex);
+    if (canvas != NULL) {
+        SetCanvasTileRecords(canvas, gTwoMainCanvasTileRecords, 5);
+        canvas->mFirstLineRow = ComputeFirstLineRow(0x10, CountCanvasLines(canvas), 0);
+        canvas->mAlignment = 0;
+        WriteMainOamSourceEntries(gTwoMainCanvasTileRecords, 5, (Unk020148b4B *) mOamEntries, 0xeb8, 0, 0);
     }
-    v12 = 0x14;
-    func_02015874(r, 0, &data_0208adcc);
-    p = CreateCanvasFromEntry(r, (u32) func_02017a90_inline3(0x1db80), 0x12, 2, mUnk_04, &v12);
-    if (p != NULL) {
-        func_020161d8(p, data_020266f8, 5);
-        p->mFirstLineRow = func_02017740(0x10, func_020161b0(p), 0);
-        p->mAlignment = 0;
-        func_020148b4(data_020266f8, 5, (Unk020148b4B *) &mUnk_10[5], 0xedc, 0, 0);
+    secondEntryIndex = 0x14;
+    CopyToArgumentText(renderer, 0, &gArgumentSourceText);
+    canvas =
+        CreateCanvasFromEntry(renderer, (u32) func_02017a90_inline3(0x1db80), 0x12, 2, mMessages, &secondEntryIndex);
+    if (canvas != NULL) {
+        SetCanvasTileRecords(canvas, gTwoMainCanvasTileRecords, 5);
+        canvas->mFirstLineRow = ComputeFirstLineRow(0x10, CountCanvasLines(canvas), 0);
+        canvas->mAlignment = 0;
+        WriteMainOamSourceEntries(gTwoMainCanvasTileRecords, 5, (Unk020148b4B *) &mOamEntries[5], 0xedc, 0, 0);
     }
-    mUnk_98 = a;
-    mUnk_9c = b;
-    mUnk_a0 = c;
-    mUnk_a4 = d;
+    mFirstPositionX = a;
+    mFirstPositionY = b;
+    mSecondPositionX = c;
+    mSecondPositionY = d;
 }
 
-const Unk020148b4C data_02026734[12] = {
+const Unk020148b4C gMainCanvasTileRecords[12] = {
     {0x0, 0x0, 0x0, 0x0, 0xc0000000},    {0x8, 0x0, 0x40, 0x0, 0xc0000000},   {0x10, 0x0, 0x80, 0x0, 0xc0000000},
     {0x18, 0x0, 0xc0, 0x0, 0x80008000},  {0x18, 0x4, 0xc8, 0x0, 0x80008000},  {0x0, 0x8, 0xd0, 0x0, 0xc0004000},
     {0x8, 0x8, 0xf0, 0x0, 0xc0004000},   {0x10, 0x8, 0x110, 0x0, 0xc0004000}, {0x18, 0x8, 0x130, 0x0, 0x80008000},
     {0x1a, 0x0, 0x138, 0x0, 0x40008000}, {0x1a, 0x4, 0x13c, 0x0, 0x40008000}, {0x1a, 0x8, 0x140, 0x0, 0x40008000}};
 
-void UnkStruct_02017768::func_02017bc4(s32 *a, s32 b, s32 c) {
-    Unk02015258 *p;
+void TextPanel::SetupSubCanvas(s32 *a, s32 b, s32 c) {
+    Unk02015258 *canvas;
 
-    mUnk_08 = &UnkStruct_02017768::AddCanvasSubOamEntrySet;
-    func_02017768();
-    p = CreateCanvasFromEntry(GetTextRenderer(), (u32) func_02017a90_inline4(0x3000), 0x20, 4, mUnk_04, a);
-    if (p != NULL) {
-        func_020161d8(p, data_020266c8, 4);
-        p->mFirstLineRow = func_02017740(0x20, func_020161b0(p), 0);
-        p->mAlignment = 1;
-        func_020175c0(data_020266c8, 4, (Unk020148b4B *) mUnk_10, 0x180, 0, 0);
+    mDrawFunc = &TextPanel::AddCanvasSubOamEntrySet;
+    ResetOamEntries();
+    canvas = CreateCanvasFromEntry(GetTextRenderer(), (u32) func_02017a90_inline4(0x3000), 0x20, 4, mMessages, a);
+    if (canvas != NULL) {
+        SetCanvasTileRecords(canvas, gSubCanvasTileRecords, 4);
+        canvas->mFirstLineRow = ComputeFirstLineRow(0x20, CountCanvasLines(canvas), 0);
+        canvas->mAlignment = 1;
+        WriteSubOamSourceEntries(gSubCanvasTileRecords, 4, (Unk020148b4B *) mOamEntries, 0x180, 0, 0);
     }
-    mUnk_98 = b;
-    mUnk_9c = c;
+    mFirstPositionX = b;
+    mFirstPositionY = c;
 }
 
-void UnkStruct_02017768::func_02017bb0(s32 *a) {
-    func_020179a0(a, 0, 0);
+void TextPanel::SetupMainCanvasAtTileZero(s32 *a) {
+    SetupMainCanvas(a, 0, 0);
 }
 
-void UnkStruct_02017768::StartCycle() {
+void TextPanel::StartCycle() {
     mCycleFrames = 4;
     mCycleFrameIndex = 8;
     AdvanceCycle();
 }
 
-const Unk020148b4C data_0202668c[1] = {{0x0, 0x0, 0x0, 0x0, 0x40000000}};
+const Unk020148b4C gCycleTileRecords[1] = {{0x0, 0x0, 0x0, 0x0, 0x40000000}};
 
-void UnkStruct_02017768::AdvanceCycle() {
+void TextPanel::AdvanceCycle() {
     if (mCycleFrames < 0) {
         return;
     }
@@ -223,94 +228,97 @@ void UnkStruct_02017768::AdvanceCycle() {
     if (mCycleFrameIndex >= 8) {
         mCycleFrameIndex = 0;
     }
-    u32 s = mCycleFrameIndex + 0xe020;
-    UnkStruct_02018160 v;
-    v.func_02018170(s);
-    TextRenderer *r = GetTextRenderer();
-    Unk02015258 *p = CreateCanvasFromText(r, (u32) func_02017a90_inline3(0x1c600), 2, 2, &v, func_02014ab4());
-    if (p != NULL) {
-        func_020161d8(p, data_0202668c, 1);
-        p->mUnk_14c[0] = 0xd;
-        p->mHasShadow = 0;
-        func_020148b4(data_0202668c, 1, (Unk020148b4B *) &mUnk_90, 0xe30, 2, 0);
+    u32 characterCode = mCycleFrameIndex + 0xe020;
+    CharacterText cycleText;
+    cycleText.WriteCharacter(characterCode);
+    TextRenderer *renderer = GetTextRenderer();
+    Unk02015258 *canvas =
+        CreateCanvasFromText(renderer, (u32) func_02017a90_inline3(0x1c600), 2, 2, &cycleText, GetSecondFont());
+    if (canvas != NULL) {
+        SetCanvasTileRecords(canvas, gCycleTileRecords, 1);
+        canvas->mUnk_14c[0] = 0xd;
+        canvas->mHasShadow = FALSE;
+        WriteMainOamSourceEntries(gCycleTileRecords, 1, (Unk020148b4B *) &mCycleOamEntry, 0xe30, 2, 0);
     }
 }
 
-void UnkStruct_02017768::StopCycle() {
+void TextPanel::StopCycle() {
     mCycleFrames = -1;
     mCycleFrameIndex = -1;
 }
 
-void UnkStruct_02017768::func_020179a0(s32 *a, u32 b, u32 c) {
-    Unk02015258 *p;
-    u32 n;
+void TextPanel::SetupMainCanvas(s32 *a, u32 b, u32 c) {
+    Unk02015258 *canvas;
+    u32 lineCount;
 
-    mUnk_08 = &UnkStruct_02017768::func_0201795c;
-    func_02017768();
-    p = CreateCanvasFromEntry(GetTextRenderer(), (b << 5) + 0x6400000, 0x1b, 0xc, mUnk_04, a);
-    if (p == NULL) {
+    mDrawFunc = &TextPanel::AddCycleAndCanvasMainOamEntries;
+    ResetOamEntries();
+    canvas = CreateCanvasFromEntry(GetTextRenderer(), (b << 5) + 0x6400000, 0x1b, 0xc, mMessages, a);
+    if (canvas == NULL) {
         return;
     }
-    func_020161d8(p, data_02026734, 0xc);
-    n = func_020161b0(p);
-    p->mFirstLineRow = func_02017740(0x60, n, 3);
-    p->mLineSpacing = 3;
-    p->mAlignment = 1;
-    p->mUnk_14c[1] = 0xb;
-    p->mUnk_14c[2] = 0xb;
-    func_020148b4(data_02026734, 0xc, (Unk020148b4B *) mUnk_10, (u16) b, (u16) c, 0);
+    SetCanvasTileRecords(canvas, gMainCanvasTileRecords, 0xc);
+    lineCount = CountCanvasLines(canvas);
+    canvas->mFirstLineRow = ComputeFirstLineRow(0x60, lineCount, 3);
+    canvas->mLineSpacing = 3;
+    canvas->mAlignment = 1;
+    canvas->mUnk_14c[1] = 0xb;
+    canvas->mUnk_14c[2] = 0xb;
+    WriteMainOamSourceEntries(gMainCanvasTileRecords, 0xc, (Unk020148b4B *) mOamEntries, (u16) b, (u16) c, 0);
 }
 
-void UnkStruct_02017768::func_0201795c() {
-    func_020177c0();
-    AddMainOamEntriesWithScale(&mUnk_10[0], 0x14, 0x30, 0, 0, 0, NULL, 0, NULL, 0);
+void TextPanel::AddCycleAndCanvasMainOamEntries() {
+    AddCycleMainOamEntry();
+    AddMainOamEntriesWithScale(&mOamEntries[0], 0x14, 0x30, 0, 0, 0, NULL, 0, NULL, 0);
 }
 
-void UnkStruct_02017768::AddTwoCanvasSubOamEntrySets() {
-    OamSourceEntry *p = &mUnk_10[4];
-    if (!AddSubOamEntriesWithScale(&mUnk_10[0], mUnk_98 + 0x10, mUnk_9c + 0x34, 0x10, 0, 0, NULL, 0, NULL, 0)) {
+void TextPanel::AddTwoCanvasSubOamEntrySets() {
+    OamSourceEntry *secondEntries = &mOamEntries[4];
+    if (!AddSubOamEntriesWithScale(&mOamEntries[0], mFirstPositionX + 0x10, mFirstPositionY + 0x34, 0x10, 0, 0, NULL, 0,
+                                   NULL, 0)) {
         return;
     }
-    AddSubOamEntriesWithScale(p, mUnk_a0 + 0x10, mUnk_a4 + 0x6c, 0x10, 0, 0, NULL, 0, NULL, 0);
+    AddSubOamEntriesWithScale(secondEntries, mSecondPositionX + 0x10, mSecondPositionY + 0x6c, 0x10, 0, 0, NULL, 0,
+                              NULL, 0);
 }
 
-void UnkStruct_02017768::func_0201784c() {
-    OamSourceEntry *p = &mUnk_10[5];
-    if (!AddMainOamEntriesWithScale(&mUnk_10[0], mUnk_98, mUnk_9c, 0, 0, 0, NULL, 0, NULL, 0)) {
+void TextPanel::AddTwoCanvasMainOamEntrySets() {
+    OamSourceEntry *secondEntries = &mOamEntries[5];
+    if (!AddMainOamEntriesWithScale(&mOamEntries[0], mFirstPositionX, mFirstPositionY, 0, 0, 0, NULL, 0, NULL, 0)) {
         return;
     }
-    AddMainOamEntriesWithScale(p, mUnk_a0, mUnk_a4, 0, 0, 0, NULL, 0, NULL, 0);
+    AddMainOamEntriesWithScale(secondEntries, mSecondPositionX, mSecondPositionY, 0, 0, 0, NULL, 0, NULL, 0);
 }
 
-void UnkStruct_02017768::AddCanvasSubOamEntrySet() {
-    AddSubOamEntriesWithScale(&mUnk_10[0], mUnk_98, mUnk_9c, 0x10, 0, 0, NULL, 0, NULL, 0);
+void TextPanel::AddCanvasSubOamEntrySet() {
+    AddSubOamEntriesWithScale(&mOamEntries[0], mFirstPositionX, mFirstPositionY, 0x10, 0, 0, NULL, 0, NULL, 0);
 }
 
-void UnkStruct_02017768::func_020177c0() {
+void TextPanel::AddCycleMainOamEntry() {
     if (mCycleFrames < 0) {
         return;
     }
-    AddMainOamEntriesWithScale(&mUnk_90, 0xd8, 0x83, 0, 0, 0, NULL, 0, NULL, 0);
+    AddMainOamEntriesWithScale(&mCycleOamEntry, 0xd8, 0x83, 0, 0, 0, NULL, 0, NULL, 0);
 }
 
-const Unk020877a0 data_02026684 = {0x0, 0x0, 0x0, 0xffff};
+const Unk020877a0 gEmptyOamSourceEntry = {0x0, 0x0, 0x0, 0xffff};
 
-void UnkStruct_02017768::func_02017768() {
-    OamSourceEntry *v1 = &mUnk_90;
-    OamSourceEntry *p = mUnk_10;
+void TextPanel::ResetOamEntries() {
+    OamSourceEntry *endEntry = &mCycleOamEntry;
+    OamSourceEntry *entry = mOamEntries;
 
-    if (p >= v1) {
+    if (entry >= endEntry) {
         return;
     }
-    u16 a = data_02026684.mUnk_00;
-    u16 b = data_02026684.mUnk_02;
-    u16 c = data_02026684.mUnk_04;
-    u16 d = data_02026684.mUnk_06;
+    u16 first = gEmptyOamSourceEntry.mUnk_00;
+    u16 second = gEmptyOamSourceEntry.mUnk_02;
+    u16 third = gEmptyOamSourceEntry.mUnk_04;
+    u16 fourth = gEmptyOamSourceEntry.mUnk_06;
     do {
-        p->mUnk_00h = a;
-        p->mUnk_02 = b;
-        p->mUnk_04h = c;
-        p->mUnk_06 = d;
-        p++;
-    } while (p < v1);
+        entry->mUnk_00h = first;
+        entry->mUnk_02 = second;
+        entry->mUnk_04h = third;
+        entry->mUnk_06 = fourth;
+        entry++;
+    } while (entry < endEntry);
 }

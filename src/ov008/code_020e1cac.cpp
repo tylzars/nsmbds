@@ -85,8 +85,8 @@ void InitStateAndLoadObjFiles(void) {
     LoadFileTableToObjVramOnce(0);
     LoadMainObjPalette(0x75c, 0, 1);
     data_ov008_020f15d0.func_020144a8();
-    data_ov008_020f15d0.func_0201443c();
-    data_ov008_020f15c0 = LoadFileToHeapAndStoreCache(func_02017190(0));
+    data_ov008_020f15d0.CreateOptionTexts();
+    data_ov008_020f15c0 = LoadFileToHeapAndStoreCache(GetMessageFileId(0));
 }
 
 void func_ov008_020e29b4(void) {
@@ -206,7 +206,7 @@ void func_ov008_020e2584(void) {
         case 4:
         case 5:
         case 6:
-            data_ov008_020f15d0.func_020144bc(data_ov008_020f15b0, 0, 0);
+            data_ov008_020f15d0.DrawSelectedEdges(data_ov008_020f15b0, 0, 0);
             break;
         case 8:
             if (data_ov008_020f15b8 == 0) {
@@ -214,7 +214,7 @@ void func_ov008_020e2584(void) {
             }
             break;
     }
-    data_ov008_020f15d0.func_020145f8(0, 0);
+    data_ov008_020f15d0.DrawLinesAndOptions(0, 0);
     func_0201486c(0, 0, 0);
 }
 
@@ -254,12 +254,12 @@ void func_ov008_020e244c(void) {
 void func_ov008_020e23fc(s32 a, s32 b) {
     s32 v1[2];
     if (b != 0) {
-        data_ov008_020f15d0.func_02014254();
+        data_ov008_020f15d0.SetupOptionsLayout();
     } else {
-        data_ov008_020f15d0.func_02014268();
+        data_ov008_020f15d0.SetupLinesLayout();
     }
     v1[0] = a;
-    data_ov008_020f15d0.func_020146d0(data_ov008_020f15c0, &v1[0]);
+    data_ov008_020f15d0.CreateLinesCanvas(data_ov008_020f15c0, &v1[0]);
 }
 
 Process *func_ov008_020e236c(void) {
@@ -463,4 +463,4 @@ void DrawQuadWithModelTexture(s32 a, NNSG3dResMdl *b, u32 c, u32 d) {
     reg_G3_MTX_POP = 1;
 }
 
-UnkStruct_020141b8 data_ov008_020f15d0;
+ChoicePanel data_ov008_020f15d0;

@@ -592,7 +592,7 @@ Unk020ee424 data_ov008_020e75b8[20] = {
 Unk020ee424A data_ov008_020e5e90[3] = {{0x4, 0x4, 0x43}, {0x6, 0x5, 0x1}, {0xff}};
 Unk020ee424A data_ov008_020e5e48[3] = {{0x9, 0x13, 0x2}, {0x11, 0x12, 0x40}, {0xff}};
 
-UnkStruct_020141b8 data_ov008_020ee58c;
+ChoicePanel data_ov008_020ee58c;
 Unk020ee3b4 data_ov008_020e6ad4[23] = {{0x0},
                                        {0x1},
                                        {0x2},
@@ -1845,7 +1845,7 @@ s32 UnkStruct_020e67ec::TryInitOnCreate() {
         MI_CpuCopy8(&n, o, 1);
         o++;
     }
-    data_ov008_020ee3f4 = (Unk020ee3f4 *) func_02009c64(func_02017190(0), 0);
+    data_ov008_020ee3f4 = (Unk020ee3f4 *) func_02009c64(GetMessageFileId(0), 0);
     u32 p = data_02088bdc.mUnk_08;
     data_ov008_020ee3b8 = -1;
     data_ov008_020ee380 = 0;
@@ -1854,8 +1854,8 @@ s32 UnkStruct_020e67ec::TryInitOnCreate() {
     }
     mUnk_87d = data_ov008_020e5a30[data_ov008_020ee380];
     data_ov008_020ee58c.func_020144a8();
-    data_ov008_020ee58c.func_0201443c();
-    data_ov008_020ee58c.func_02014268();
+    data_ov008_020ee58c.CreateOptionTexts();
+    data_ov008_020ee58c.SetupLinesLayout();
     data_02085c24 = 1;
     data_02085c34 = 0x3e;
     data_02085c30 = 0x10;
@@ -2682,12 +2682,12 @@ Unk02015258 *func_ov008_020cdc30(s32 a, s32 b, void *c) {
     }
     data_ov008_020ee3b8 = a;
     if (b != 0) {
-        data_ov008_020ee58c.func_02014254();
+        data_ov008_020ee58c.SetupOptionsLayout();
     } else {
-        data_ov008_020ee58c.func_02014268();
+        data_ov008_020ee58c.SetupLinesLayout();
     }
     s32 e = a;
-    return data_ov008_020ee58c.func_020146d0(c, &e);
+    return data_ov008_020ee58c.CreateLinesCanvas(c, &e);
 }
 
 void func_ov008_020cdbd0(void) {
@@ -2704,13 +2704,13 @@ void func_ov008_020cdb70(s32 a, s32 b) {
     switch (a) {
         case 1:
         case 2:
-            data_ov008_020ee58c.func_020144bc(b, 0, 0);
+            data_ov008_020ee58c.DrawSelectedEdges(b, 0, 0);
             break;
         case 3:
             func_02014824(0, 0);
             break;
     }
-    data_ov008_020ee58c.func_020145f8(0, 0);
+    data_ov008_020ee58c.DrawLinesAndOptions(0, 0);
 }
 
 void func_ov008_020cdb44(u32 a, u32 b) {

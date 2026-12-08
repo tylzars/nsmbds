@@ -166,7 +166,7 @@ s32 UnkStruct_020031f0::AdvanceOnExecute() {
                 if (p->mUnk_1d == 0) {
                     p = NULL;
                 }
-                WriteText(&data_0208adcc, &p->mUnk_02, p->mUnk_01);
+                WriteText(&gArgumentSourceText, &p->mUnk_02, p->mUnk_01);
                 data_02088f48.mUnk_00.mUnk_5c4 = 0;
                 data_02088f48.mUnk_00.mUnk_5a4 = -16;
                 func_020131fc(5, 0);

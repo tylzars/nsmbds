@@ -260,9 +260,9 @@ data_02088f48 kind:bss(size=0x5c8) addr:0x02088f48
 _ZGVv2$2101 kind:bss addr:0x02089510 local
 _ZGVv2$1885 kind:bss addr:0x02089514 local
 data_02089524 kind:bss(size=0x1898) addr:0x02089524
-data_0208adbc kind:bss addr:0x0208adbc
+gMessageScreenPanel kind:bss addr:0x0208adbc
 @971 kind:bss addr:0x0208adc0 local
-data_0208adcc kind:bss(size=0x3c) addr:0x0208adcc
+gArgumentSourceText kind:bss(size=0x3c) addr:0x0208adcc
 gGlyphMaskSelect kind:bss(size=0x1) addr:0x0208ae08
 gCommandRecordIndex kind:bss(size=0x1) addr:0x0208ae0c
 gLineWidthTiles kind:bss(size=0x1) addr:0x0208ae10

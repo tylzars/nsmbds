@@ -11,52 +11,56 @@ class TextRenderer;
 
 class Vector;
 
-class UnkStruct_02017768;
+class TextPanel;
 
-typedef void (UnkStruct_02017768::*Unk02017768Fn)();
+typedef void (TextPanel::*Unk02017768Fn)();
 
-class UnkStruct_02017768 {
+class TextPanel {
 public:
-    UnkStruct_02017768();
-    virtual ~UnkStruct_02017768();
-    void func_020175c0(const Unk020148b4C *a, s32 b, Unk020148b4B *c, u16 d, u16 e, u16 f);
-    void func_02017768();
-    void func_020177c0();
+    TextPanel();
+    virtual ~TextPanel();
+    void WriteSubOamSourceEntries(const Unk020148b4C *a, s32 b, Unk020148b4B *c, u16 d, u16 e, u16 f);
+    void ResetOamEntries();
+    void AddCycleMainOamEntry();
     void AddCanvasSubOamEntrySet();
-    void func_0201784c();
+    void AddTwoCanvasMainOamEntrySets();
     void AddTwoCanvasSubOamEntrySets();
-    void func_0201795c();
-    void func_020179a0(s32 *a, u32 b, u32 c);
+    void AddCycleAndCanvasMainOamEntries();
+    void SetupMainCanvas(s32 *a, u32 b, u32 c);
     void StopCycle();
     void AdvanceCycle();
     void StartCycle();
-    void func_02017bb0(s32 *a);
-    void func_02017bc4(s32 *a, s32 b, s32 c);
-    void func_02017c90(s32 a, s32 b, s32 c, s32 d);
-    void func_02017e14(s32 *a);
-    void func_02017e2c(u32 b, u32 c);
-    void func_02017ff8(s32 *a);
-    void func_0201803c();
-    void func_02018060();
-    void func_020180a4();
-    void func_020180c0(s32 a);
+    void SetupMainCanvasAtTileZero(s32 *a);
+    void SetupSubCanvas(s32 *a, s32 b, s32 c);
+    void SetupTwoMainCanvases(s32 a, s32 b, s32 c, s32 d);
+    void SetupMainCanvasWrapper(s32 *a);
+    void SetupTwoSubCanvases(u32 b, u32 c);
+    void SetupMainCanvasWithArgument(s32 *a);
+    void Reset();
+    void Draw();
+    void ReleaseMessages();
+    void LoadMessages(s32 a);
 
-    /* 04 */ void *mUnk_04;
-    /* 08 */ Unk02017768Fn mUnk_08;
-    /* 10 */ OamSourceEntry mUnk_10[16];
-    /* 90 */ OamSourceEntry mUnk_90;
-    /* 98 */ s32 mUnk_98;
-    /* 9c */ s32 mUnk_9c;
-    /* a0 */ s32 mUnk_a0;
-    /* a4 */ s32 mUnk_a4;
+    /* 04 */ void *mMessages;
+// Called by Draw; every Setup method sets it and Reset clears it.
+    /* 08 */ Unk02017768Fn mDrawFunc;
+    /* 10 */ OamSourceEntry mOamEntries[16];
+    /* 90 */ OamSourceEntry mCycleOamEntry;
+    // The position of the first entry set in AddCanvasSubOamEntrySet, AddTwoCanvasSubOamEntrySets (plus a constant) and
+    // AddTwoCanvasMainOamEntrySets.
+    /* 98 */ s32 mFirstPositionX;
+    /* 9c */ s32 mFirstPositionY;
+    // The same use as the first pair, for the second entry set.
+    /* a0 */ s32 mSecondPositionX;
+    /* a4 */ s32 mSecondPositionY;
     /* a8 */ s32 mCycleFrames;
     /* ac */ s32 mCycleFrameIndex;
 };
 
-extern UnkStruct_02017768 *data_0208adbc;
-extern const u32 data_0202665c[5];
-extern const Unk020877a0 data_02026684;
-extern const Unk020148b4C data_02026734[12];
+extern TextPanel *gMessageScreenPanel;
+extern const u32 gMessageFileIds[5];
+extern const Unk020877a0 gEmptyOamSourceEntry;
+extern const Unk020148b4C gMainCanvasTileRecords[12];
 
 extern s32 (*data_02039824)(void);
 
@@ -64,13 +68,13 @@ extern "C" {}
 
 void func_02017164(void *a, u32 b);
 void func_02017184(void *a, u32 b);
-u32 func_02017190(u32 a);
-u8 func_02017740(s32 a, s32 b, s32 c);
-s32 func_02017274(void);
-void func_02017314(void);
-void func_0201739c(void);
-void func_02017510(void);
-void func_02017560(void);
+u32 GetMessageFileId(u32 a);
+u8 ComputeFirstLineRow(s32 a, s32 b, s32 c);
+s32 UpdateMessageScreen(void);
+void RunFirstTwoMessageFrames(void);
+void SetupMessageScreen(void);
+void RunMessageScreen(void);
+void RunMessageScreenWithLcdAndSound(void);
 void EnableLcdPowerAndRestoreBacklight(void);
 void func_02005198(void);
 void func_0200514c(u32 a);

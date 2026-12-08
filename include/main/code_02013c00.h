@@ -46,43 +46,48 @@ struct Unk02020608D {
 typedef void (SlotPlayer::*Unk02020608Fn0)();
 typedef BOOL (SlotPlayer::*Unk02020608Fn1)(s32);
 
-class UnkStruct_020141b8 {
+class ChoicePanel {
 public:
-    UnkStruct_020141b8();
-    ~UnkStruct_020141b8();
-    u32 func_020141b8();
-    void func_020141c0(u32 a);
-    u8 func_02014208(s32 a);
-    u8 func_02014214(s32 a);
-    s32 func_02014220(s32 a);
-    u8 func_02014234(s32 a);
-    u8 func_02014240(s32 a);
-    void func_02014254();
-    void func_02014268();
-    void func_02014300(void *a, s32 *b, u32 c);
-    void func_02014368(void *a, s32 *b, u32 c);
-    void func_020143d0();
-    void func_0201443c();
+    ChoicePanel();
+    ~ChoicePanel();
+    u32 GetLineCount();
+    void RefreshLineOffsetY(u32 a);
+    u8 GetLineRightX(s32 a);
+    u8 GetLineLeftX(s32 a);
+    s32 GetLineEdgeY(s32 a);
+    u8 GetOptionRightX(s32 a);
+    u8 GetOptionLeftX(s32 a);
+    void SetupOptionsLayout();
+    void SetupLinesLayout();
+    void CreateRightOptionText(void *a, s32 *b, u32 c);
+    void CreateLeftOptionText(void *a, s32 *b, u32 c);
+    void CreateAlternateOptionTexts();
+    void CreateOptionTexts();
     void func_020144a8();
-    void func_020144bc(s32 a, s32 b, s32 c);
-    void func_020145f8(s32 a, s32 b);
-    Unk02015258 *func_020146d0(void *a, s32 *b);
-    Unk02015258 *func_020146e4(void *a, s32 *b, u32 c);
+    void DrawSelectedEdges(s32 a, s32 b, s32 c);
+    void DrawLinesAndOptions(s32 a, s32 b);
+    Unk02015258 *CreateLinesCanvas(void *a, s32 *b);
+    Unk02015258 *CreateLinesCanvasAt(void *a, s32 *b, u32 c);
 
-    /* 00 */ OamSourceEntry mUnk_00;
+// Source entries of the lines canvas: eight, starting here.
+    /* 00 */ OamSourceEntry mLineEntries;
     /* 08 */ u8 pad_08[0x38];
-    /* 40 */ OamSourceEntry mUnk_40;
+// Source entries of the left option canvas: two, starting here.
+    /* 40 */ OamSourceEntry mLeftOptionEntries;
     /* 48 */ u8 pad_48[8];
-    /* 50 */ OamSourceEntry mUnk_50;
+// Source entries of the right option canvas: two, starting here.
+    /* 50 */ OamSourceEntry mRightOptionEntries;
     /* 58 */ u8 pad_58[8];
-    /* 60 */ u32 mUnk_60;
-    /* 64 */ u8 mUnk_64[6];
-    /* 6a */ u8 mUnk_6a[6];
-    /* 70 */ u8 mUnk_70[2];
-    /* 72 */ u8 mUnk_72[2];
-    /* 74 */ u8 mUnk_74;
-    /* 75 */ u8 mUnk_75;
-    /* 76 */ u8 mUnk_76;
+    /* 60 */ u32 mLineCount;
+    /* 64 */ u8 mLineLeftX[6];
+    /* 6a */ u8 mLineRightX[6];
+    /* 70 */ u8 mOptionLeftX[2];
+    /* 72 */ u8 mOptionRightX[2];
+// Added to the y of the lines and of the edges around them; recomputed from the line count.
+    /* 74 */ u8 mLineOffsetY;
+// 1: the two option texts are drawn and the edges go around options; 0: the edges go around lines.
+    /* 75 */ u8 mOptionsVisible;
+    /* 76 */ u8 mDrawState;
 };
 
 extern const u32 gModelIndices[10];
@@ -96,7 +101,7 @@ extern "C" {
 Vector *func_ov008_020e0528(void);
 }
 
-Unk02015258 *func_0201427c(void *a, void *b, s32 *c, u32 d, void *e);
-s32 func_0201424c(void);
+Unk02015258 *CreateOptionCanvas(void *a, void *b, s32 *c, u32 d, void *e);
+s32 GetOptionEdgeY(void);
 void func_02014824(s32 a, s32 b);
 void func_0201486c(s32 a, s32 b, PlaneVector *c);

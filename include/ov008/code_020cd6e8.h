@@ -19,7 +19,7 @@ struct Unk020ee404;
 struct Unk020ee408;
 struct Unk020ee424;
 struct Unk020ee424A;
-class UnkStruct_020141b8;
+class ChoicePanel;
 class WorldSelectRing;
 
 #define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
@@ -74,7 +74,7 @@ extern u8 data_ov008_020e5cc8[][2];
 extern s32 data_ov008_020e64ec[][2];
 extern s32 data_ov008_020e8794[][16];
 extern s32 data_ov008_020e61ac[];
-extern UnkStruct_020141b8 data_ov008_020ee58c;
+extern ChoicePanel data_ov008_020ee58c;
 extern const s32 data_ov008_020e2d34[2];
 extern const u32 data_ov008_020e2d44[5];
 extern const s32 data_ov008_020e2d70[7];

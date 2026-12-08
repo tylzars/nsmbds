@@ -51,7 +51,7 @@ public:
     void AdvanceState0();
 
     /* 120 */ UnkStruct_020ccaf4 mSlots[8];
-    /* 220 */ UnkStruct_020141b8 mUnk_220;
+    /* 220 */ ChoicePanel mUnk_220;
     /* 298 */ s32 mState;
     /* 29c */ s32 mStateTimer;
     /* 2a0 */ s32 mSelectedIndex;

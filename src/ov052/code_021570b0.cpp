@@ -142,8 +142,8 @@ s32 OpponentSearchScreen::TryInitOnCreate() {
         mActiveButtons[i] = 0;
     }
     mButtons[2].SetPositionAndImage(0, 0, 0, 0);
-    mTextPanel.func_020180c0(4);
-    mSecondTextPanel.func_020180c0(2);
+    mTextPanel.LoadMessages(4);
+    mSecondTextPanel.LoadMessages(2);
     SetPage(&gInitialPage);
     mNextPageTimer = 0;
     func_02006674(1);
@@ -175,8 +175,8 @@ s32 OpponentSearchScreen::AdvanceOnExecute() {
 
 s32 OpponentSearchScreen::DrawObject() {
     s32 i;
-    mTextPanel.func_02018060();
-    mSecondTextPanel.func_02018060();
+    mTextPanel.Draw();
+    mSecondTextPanel.Draw();
     if (mPage.mDrawFunc) {
         (this->*mPage.mDrawFunc)();
     }
@@ -189,8 +189,8 @@ s32 OpponentSearchScreen::DrawObject() {
 }
 
 s32 OpponentSearchScreen::Release() {
-    mTextPanel.func_020180a4();
-    mSecondTextPanel.func_020180a4();
+    mTextPanel.ReleaseMessages();
+    mSecondTextPanel.ReleaseMessages();
     DecrementOverlayCountOrHalt((s32) SDK_OVERLAY_OV010_ID);
     DecrementOverlayCountOrHalt((s32) SDK_OVERLAY_OV011_ID);
     DecrementOverlayCountOrHalt((s32) SDK_OVERLAY_OV052_ID);
@@ -248,10 +248,10 @@ void OpponentSearchScreen::EnterInitialPage() {
     mLabeledButtons[1].SetPositionAndImage(2, 256, 0, 5);
     mLabeledButtons[1].StartSlideAndSetScreen(0, 0, this);
     mActiveButtons[1] = &mLabeledButtons[1];
-    mTextPanel.mUnk_98 = -256;
-    mTextPanel.mUnk_9c = 0;
-    mTextPanel.mUnk_a0 = 256;
-    mTextPanel.mUnk_a4 = 0;
+    mTextPanel.mFirstPositionX = -256;
+    mTextPanel.mFirstPositionY = 0;
+    mTextPanel.mSecondPositionX = 256;
+    mTextPanel.mSecondPositionY = 0;
     mButtons[2].mPaletteOffset = 0;
     mActiveButtons[2] = &mButtons[2];
     RefreshButtonPaletteOffsets(mSelectedOpponentKind);
@@ -335,7 +335,7 @@ void OpponentSearchScreen::EnterSecondPage() {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (data_02085a88 << 8);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
     messageIndex = 2;
-    mTextPanel.func_02017ff8(&messageIndex);
+    mTextPanel.SetupMainCanvasWithArgument(&messageIndex);
     func_0200f65c();
     mButtons[0].SetPositionAndImage(1, -256, 0, 1);
     mButtons[0].StartSlideTo(0, 0);
@@ -431,7 +431,7 @@ void OpponentSearchScreen::EnterThirdPage() {
         }
     }
     messageIndex = gSearchMessageByKind[mSearchKind];
-    mTextPanel.func_02017ff8(&messageIndex);
+    mTextPanel.SetupMainCanvasWithArgument(&messageIndex);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
     mButtons[2].mPaletteOffset = 0;
     mActiveButtons[2] = &mButtons[2];
@@ -489,7 +489,7 @@ void OpponentSearchScreen::AdvanceThirdPage() {
         return;
     }
     RequestPageAndStartTimer(&gFourthPage, 1, 1);
-    WriteText(&data_0208adcc, foundEntry + 2, foundEntry[1]);
+    WriteText(&gArgumentSourceText, foundEntry + 2, foundEntry[1]);
     mTextPanel.StopCycle();
 }
 
@@ -503,10 +503,10 @@ void OpponentSearchScreen::EnterFourthPage() {
     mSelectedAnswer = 0;
     if (mSelectedCharacter == 1) {
         marioAppearedMessage = 6;
-        mTextPanel.func_02017ff8(&marioAppearedMessage);
+        mTextPanel.SetupMainCanvasWithArgument(&marioAppearedMessage);
     } else {
         luigiAppearedMessage = 5;
-        mTextPanel.func_02017ff8(&luigiAppearedMessage);
+        mTextPanel.SetupMainCanvasWithArgument(&luigiAppearedMessage);
     }
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
     mButtons[0].SetPositionAndImage(3, -256, 0, 3);
@@ -631,7 +631,7 @@ void OpponentSearchScreen::EnterEntryRequestPage() {
     s32 messageIndex;
     mStep = 0;
     messageIndex = 9;
-    mTextPanel.func_02017ff8(&messageIndex);
+    mTextPanel.SetupMainCanvasWithArgument(&messageIndex);
     mTextPanel.StartCycle();
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
     mButtons[2].mPaletteOffset = 0;
@@ -684,10 +684,10 @@ void OpponentSearchScreen::EnterOpponentLeftPage() {
     s32 luigiLeftMessage;
     if (mSelectedCharacter == 1) {
         marioLeftMessage = 8;
-        mTextPanel.func_02017ff8(&marioLeftMessage);
+        mTextPanel.SetupMainCanvasWithArgument(&marioLeftMessage);
     } else {
         luigiLeftMessage = 7;
-        mTextPanel.func_02017ff8(&luigiLeftMessage);
+        mTextPanel.SetupMainCanvasWithArgument(&luigiLeftMessage);
     }
     mCounter = 0x78;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
@@ -708,7 +708,7 @@ void OpponentSearchScreen::func_ov052_02157ba8() {
 
 void OpponentSearchScreen::EnterConnectPage() {
     s32 messageIndex = 9;
-    mTextPanel.func_02017ff8(&messageIndex);
+    mTextPanel.SetupMainCanvasWithArgument(&messageIndex);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
     if (mSearchKind == 0 && mSelectedCharacter == 1) {
         data_0208ae54[0] = 1;
@@ -858,7 +858,7 @@ void OpponentSearchScreen::DrawConnectPage() {
 
 void OpponentSearchScreen::EnterStartFailedPage() {
     s32 messageIndex = 0x12;
-    mSecondTextPanel.func_02017ff8(&messageIndex);
+    mSecondTextPanel.SetupMainCanvasWithArgument(&messageIndex);
     mCounter = 0x78;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
 }
@@ -889,7 +889,7 @@ void OpponentSearchScreen::RefreshButtonPaletteOffsets(s32 buttonIndex) {
 }
 
 void OpponentSearchScreen::RefreshLabels() {
-    mTextPanel.func_02017e2c(mSelectedOpponentKind == 0, 1);
+    mTextPanel.SetupTwoSubCanvases(mSelectedOpponentKind == 0, 1);
 }
 
 void OpponentSearchScreen::UpdateLabelPositions() {
@@ -897,10 +897,10 @@ void OpponentSearchScreen::UpdateLabelPositions() {
     s32 secondVertical = mLabeledButtons[1].mPos.mY;
     s32 secondHorizontal = mLabeledButtons[1].mPos.mX;
     s32 firstVertical = mLabeledButtons[0].mPos.mY;
-    mTextPanel.mUnk_98 = firstHorizontal >> 12;
-    mTextPanel.mUnk_9c = firstVertical >> 12;
-    mTextPanel.mUnk_a0 = secondHorizontal >> 12;
-    mTextPanel.mUnk_a4 = secondVertical >> 12;
+    mTextPanel.mFirstPositionX = firstHorizontal >> 12;
+    mTextPanel.mFirstPositionY = firstVertical >> 12;
+    mTextPanel.mSecondPositionX = secondHorizontal >> 12;
+    mTextPanel.mSecondPositionY = secondVertical >> 12;
 }
 
 BOOL OpponentSearchScreen::TryStartSearch() {

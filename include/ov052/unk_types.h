@@ -110,7 +110,7 @@ public:
     /* 069 */ u8 pad_069[0x3];
     /* 06c */ s32 mUnk_6c;
     /* 070 */ Unk02003bf8B *mUnk_70;
-    /* 074 */ UnkStruct_02017768 mTextPanel;
+    /* 074 */ TextPanel mTextPanel;
     /* 124 */ void *mSubBg1ScreenData;
     /* 128 */ s32 mSubBg1ScreenSize;
     /* 12c */ PlaneVector mSlideOffset;
@@ -169,7 +169,7 @@ public:
     /* 98 */ s16 mTimer;
     /* 9a */ u8 mSelectedPaletteOffset;
     /* 9b */ u8 mOwnSlot;
-    /* 9c */ UnkStruct_02017768 mTextPanel;
+    /* 9c */ TextPanel mTextPanel;
 };
 
 typedef void (OpponentSearchScreen::*Unk021570b0Fn)();
@@ -251,8 +251,8 @@ public:
     /* 21c */ u8 mSentValue;
     /* 21d */ u8 mUnk_21d;
     /* 21e */ u8 pad_21e[0x2];
-    /* 220 */ UnkStruct_02017768 mTextPanel;
-    /* 2d0 */ UnkStruct_02017768 mSecondTextPanel;
+    /* 220 */ TextPanel mTextPanel;
+    /* 2d0 */ TextPanel mSecondTextPanel;
 };
 
 class PlayerPanel;

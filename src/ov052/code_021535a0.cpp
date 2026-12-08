@@ -342,9 +342,9 @@ s32 SettingsScreen::TryInitOnCreate() {
     ResetAllSlots();
     ClearFlagsAndTimers();
     LoadPalettes();
-    mTextPanel.func_020180c0(4);
+    mTextPanel.LoadMessages(4);
     s32 v2 = IsMultiBootParentActive() != 0 ? 10 : 11;
-    mTextPanel.func_02017e14(&v2);
+    mTextPanel.SetupMainCanvasWrapper(&v2);
     if (data_0203bd2c == 6 || data_0203bd2c == 1 || data_0203bd2c == 10) {
         mSelectedRow = 0;
         gSelectedEntry = 0;
@@ -388,7 +388,7 @@ s32 SettingsScreen::TryInitOnCreate() {
 }
 
 s32 SettingsScreen::Release() {
-    mTextPanel.func_020180a4();
+    mTextPanel.ReleaseMessages();
     func_02005700();
     return 1;
 }
@@ -714,7 +714,7 @@ void SettingsScreen::ResetBgScreensAndState() {
     mState = 14;
     mBackSelected = 0;
     s32 b = IsMultiBootParentActive() != 0 ? 12 : 13;
-    mTextPanel.func_02017e14(&b);
+    mTextPanel.SetupMainCanvasWrapper(&b);
     mDrawOffset.mX = mSlideOffset.mX;
     mDrawOffset.mY = mSlideOffset.mY;
 }
@@ -834,7 +834,7 @@ void SettingsScreen::AdvanceHoldThenConfirmOrBack() {
             gSelectedEntry = 0;
             mState = 15;
             s32 a = IsMultiBootParentActive() != 0 ? 10 : 11;
-            mTextPanel.func_02017e14(&a);
+            mTextPanel.SetupMainCanvasWrapper(&a);
         } else {
             ConfirmSelectedEntry();
         }
@@ -946,7 +946,7 @@ void SettingsScreen::DrawRowsAndButtons() {
     s32 z = -(mSlideOffset.mY >> 12);
     s32 x = -(mDrawOffset.mX >> 12);
     s32 y = -(mDrawOffset.mY >> 12);
-    mTextPanel.func_02018060();
+    mTextPanel.Draw();
     u8 a;
     if (mSelectedRow == 0) {
         a = 0;
@@ -1073,7 +1073,7 @@ void SettingsScreen::func_ov052_02153cfc() {
 
 void SettingsScreen::DrawEntriesAndBackButton() {
     s32 verticalOffset = -(mSlideOffset.mY >> 12);
-    mTextPanel.func_02018060();
+    mTextPanel.Draw();
     func_0200419c(1, data_ov052_0215b7c4[data_ov052_0215c884], 0, 0, 0, 0, 0, 0, 0, 0, verticalOffset);
     func_0200419c(0, &data_ov052_0215ba84, 0, 0, 0, 0, 0, 0, 0, 0, verticalOffset);
     s32 i;
@@ -1252,7 +1252,7 @@ void InitMainScreenLoadOverlaysAndFiles(void) {
     gTileMapView->LoadFilesAndUploadBgPalettes();
     SetEmitterResourceFile((Unk02022cb4 *) LoadFileToHeapAndStoreCache(0x6cd));
     data_ov000_020ca8d4 = func_02009c64(0xc00e0797, 0);
-    data_ov000_020ca8cc = func_02009c64(func_02017190(4), 0);
+    data_ov000_020ca8cc = func_02009c64(GetMessageFileId(4), 0);
 }
 
 s32 data_ov052_0215b7ec[8] = {0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19};

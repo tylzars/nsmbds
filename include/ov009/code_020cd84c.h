@@ -171,7 +171,7 @@ public:
     /* 144 */ Unk020ce6c4A mUnk_144[2];
     /* 164 */ SlotSummary mSlotInfos[3];
     /* 1ac */ TitleSequence mUnk_1ac;
-    /* ab4 */ UnkStruct_02017768 mUnk_ab4;
+    /* ab4 */ TextPanel mUnk_ab4;
 };
 
 extern const TouchRectTable gTouchRects;

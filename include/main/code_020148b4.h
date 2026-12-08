@@ -183,15 +183,15 @@ public:
 };
 
 extern UnkStruct_02017254 data_02089524;
-extern Unk020148b4C data_0203c044[2];
-extern Unk020148b4C data_0203c1e4[8];
+extern Unk020148b4C gOptionTileRecords[2];
+extern Unk020148b4C gLineTileRecords[8];
 
-void func_020148b4(const Unk020148b4C *a, s32 b, Unk020148b4B *c, u32 d, u16 e, u16 f);
+void WriteMainOamSourceEntries(const Unk020148b4C *a, s32 b, Unk020148b4B *c, u32 d, u16 e, u16 f);
 void FlushTextCanvases(void);
 void RenderTextCanvases(void);
 void func_02014a58(void);
 TextRenderer *GetTextRenderer(void);
-UnkStruct_020170ac *func_02014aa8(void);
-Unk02089524 *func_02014ab4(void);
-Unk02089524 *func_02014ac0(void);
+UnkStruct_020170ac *GetEntryParser(void);
+Unk02089524 *GetSecondFont(void);
+Unk02089524 *GetFirstFont(void);
 void GetBlockDimensions(u32 *a, u32 *b, u32 c);

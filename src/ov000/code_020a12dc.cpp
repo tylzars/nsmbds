@@ -660,7 +660,7 @@ void CourseScene::AdvancePauseMenuState() {
                             }
                             BOOL w = SYSTEM_WORK->mWmBootBuf.mBootType == 2;
                             if (w) {
-                                func_02017510();
+                                RunMessageScreen();
                             } else {
                                 func_ov000_020a183c(4, 0);
                                 mMenuInputEnabled = 0;
@@ -998,12 +998,12 @@ Unk02015258 *func_ov000_020a163c(s32 a, s32 b, void *c) {
     }
     data_ov000_020ca8c8 = a;
     if (b != 0) {
-        data_ov000_020ca9b0.func_02014254();
+        data_ov000_020ca9b0.SetupOptionsLayout();
     } else {
-        data_ov000_020ca9b0.func_02014268();
+        data_ov000_020ca9b0.SetupLinesLayout();
     }
     v = a;
-    return data_ov000_020ca9b0.func_020146d0(c, &v);
+    return data_ov000_020ca9b0.CreateLinesCanvas(c, &v);
 }
 
 void func_ov000_020a1580(void) {
@@ -1037,13 +1037,13 @@ void func_ov000_020a151c(void *a, s32 b, s32 c) {
     switch (b) {
         case 1:
         case 2:
-            data_ov000_020ca9b0.func_020144bc(c, 0, 0);
+            data_ov000_020ca9b0.DrawSelectedEdges(c, 0, 0);
             break;
         case 3:
             func_02014824(0, 0);
             break;
     }
-    data_ov000_020ca9b0.func_020145f8(0, 0);
+    data_ov000_020ca9b0.DrawLinesAndOptions(0, 0);
 }
 
 void func_ov000_020a1470(u32 a, u32 b) {
@@ -1119,7 +1119,7 @@ u8 data_ov000_020ca898;
 u8 data_ov000_020ca890;
 UnkStruct_020a0edc *data_ov000_020ca8b8;
 u32 data_ov000_020ca8d8[2];
-UnkStruct_020141b8 data_ov000_020ca9b0;
+ChoicePanel data_ov000_020ca9b0;
 u8 data_ov000_020ca89c;
 u8 data_ov000_020ca870;
 u8 data_ov000_020ca8a0;
