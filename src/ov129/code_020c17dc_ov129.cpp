@@ -17,17 +17,17 @@
 #include "ov127/code_020986e0_ov127.h"
 #include "code_01ffc968.h"
 #include "autoload_3/data_0208b6e8.h"
+static inline const Unk020c3294Fn &func_ov129_021188fc_inline();
+static inline const Unk020c3294Fn &func_ov129_0211895c_inline();
 static inline const Unk020c3294Fn &func_ov129_0211893c_inline();
+static inline const Unk020c3294Fn &func_ov129_02118934_inline();
+static inline const Unk020c3294Fn &func_ov129_0211892c_inline();
 static inline const Unk020c3294Fn &func_ov129_0211894c_inline();
 static inline const Unk020c3294Fn &func_ov129_02118954_inline();
-static inline const Unk020c3294Fn &func_ov129_0211896c_inline();
 static inline const Unk020c3294Fn &func_ov129_021188ec_inline();
-static inline const Unk020c3294Fn &func_ov129_021188fc_inline();
 static inline const Unk020c3294Fn &func_ov129_0211890c_inline();
 static inline const Unk020c3294Fn &func_ov129_02118924_inline();
-static inline const Unk020c3294Fn &func_ov129_0211892c_inline();
-static inline const Unk020c3294Fn &func_ov129_02118934_inline();
-static inline const Unk020c3294Fn &func_ov129_0211895c_inline();
+static inline const Unk020c3294Fn &func_ov129_0211896c_inline();
 static inline const Unk020c3294Fn &func_ov129_02118964_inline();
 
 inline Vector::Vector() {}
@@ -671,77 +671,74 @@ void UnkStruct_020c3294::AdvanceRisingMoveWithFrameSounds() {
     }
 }
 
-s32 gObjectCountLimit;
+NNSG3dResFileHeader *data_ov129_02121aec;
 UnkStruct_02124a5cD data_ov129_02121b54(0xd307);
 UnkStruct_021249ecD data_ov129_02121b3c(0xd305);
-UnkStruct_021249ecD data_ov129_02121b34(0xd300);
-UnkStruct_021249ecD data_ov129_02121b14(0xd30f);
-NNSG3dResFileHeader *data_ov129_02121ae0;
-static inline const Unk020c3294Fn &func_ov129_021188fc_inline() {
-    return &UnkStruct_020c3294::AdvanceRisingMove;
-}
-UnkStruct_021249ecD data_ov129_02121b24(0xd301);
-UnkStruct_021249ecD data_ov129_02121b1c(0xd304);
-UnkStruct_020c3294 *gObjectArray;
-static inline const Unk020c3294Fn &func_ov129_0211895c_inline() {
-    return &UnkStruct_020c3294::AdvanceTimerThenShowAndLaunch;
-}
-UnkStruct_021249ecD data_ov129_02121b4c(0xd308);
-static s32 data_ov129_unused_08[2] = {1, 1}; // no code reads it; the link drops it
-static s32 data_ov129_unused_14[2] = {1, 1}; // no code reads it; the link drops it
-UnkStruct_021249ecD data_ov129_02121b44(0xd30b);
-NNSG3dResFileHeader *data_ov129_02121ae4;
-static inline const Unk020c3294Fn &func_ov129_0211893c_inline() {
-    return &UnkStruct_020c3294::ClearPosY;
-}
-NNSG3dResFileHeader *data_ov129_02121af8;
-static s32 data_ov129_unused_01[2] = {1, 1}; // no code reads it; the link drops it
-static s32 data_ov129_unused_03[2] = {1, 1}; // no code reads it; the link drops it
-static inline const Unk020c3294Fn &func_ov129_02118934_inline() {
-    return &UnkStruct_020c3294::AdvanceRisingMove;
-}
 s32 data_ov129_02121b0c;
-static s32 data_ov129_unused_10[2] = {1, 1}; // no code reads it; the link drops it
-s32 gFallOutsRemainingBySide[2] = {3, 3};
-static inline const Unk020c3294Fn &func_ov129_0211892c_inline() {
-    return &UnkStruct_020c3294::AdvanceFallingMove;
-}
-static s32 data_ov129_unused_11[2] = {1, 1}; // no code reads it; the link drops it
-static inline const Unk020c3294Fn &func_ov129_0211894c_inline() {
-    return &UnkStruct_020c3294::ClearPosY;
-}
-s32 data_ov129_02121b08;
-static s32 data_ov129_unused_09[2] = {1, 1}; // no code reads it; the link drops it
-static s32 data_ov129_unused_07[2] = {1, 1}; // no code reads it; the link drops it
-NNSG3dResFileHeader *data_ov129_02121afc;
+static s32 data_ov129_unused_05[2] = {1, 1}; // no code reads it; the link drops it
+static s32 data_ov129_unused_01[2] = {1, 1}; // no code reads it; the link drops it
 NNSG3dResFileHeader *data_ov129_02121ae8;
-NNSG3dResFileHeader *data_ov129_02121adc;
-static s32 data_ov129_unused_13[2] = {1, 1}; // no code reads it; the link drops it
-NNSG3dResFileHeader *data_ov129_02121af0;
-static inline const Unk020c3294Fn &func_ov129_02118954_inline() {
-    return &UnkStruct_020c3294::ClearPosY;
-}
-static s32 data_ov129_unused_04[2] = {1, 1}; // no code reads it; the link drops it
+s32 gObjectCount;
 static inline const Unk020c3294Fn &func_ov129_021188ec_inline() {
     return &UnkStruct_020c3294::AdvanceFallingMove;
 }
-UnkStruct_021249ecD data_ov129_02121b2c(0xd30a);
-NNSG3dResFileHeader **gObjectAnimationRefs[3] = {&data_ov129_02121af8, &data_ov129_02121ae8, &data_ov129_02121ae0};
-static inline const Unk020c3294Fn &func_ov129_0211890c_inline() {
-    return &UnkStruct_020c3294::AdvanceFallOut;
+NNSG3dResFileHeader *data_ov129_02121afc;
+s32 data_ov129_02121b08;
+static s32 data_ov129_unused_02[2] = {1, 1}; // no code reads it; the link drops it
+static s32 data_ov129_unused_06[2] = {1, 1}; // no code reads it; the link drops it
+NNSG3dResFileHeader *data_ov129_02121ae0;
+NNSG3dResFileHeader *data_ov129_02121ae4;
+static s32 data_ov129_unused_13[2] = {1, 1}; // no code reads it; the link drops it
+UnkStruct_020c3294 *gObjectArray;
+NNSG3dResFileHeader *data_ov129_02121af8;
+static inline const Unk020c3294Fn &func_ov129_02118964_inline() {
+    return &UnkStruct_020c3294::AdvanceRisingMoveWithFrameSounds;
 }
+static s32 data_ov129_unused_09[2] = {1, 1}; // no code reads it; the link drops it
+static inline const Unk020c3294Fn &func_ov129_021188fc_inline() {
+    return &UnkStruct_020c3294::AdvanceRisingMove;
+}
+s32 gNextLaunchSide;
+NNSG3dResFileHeader **gObjectAnimationRefs[3] = {&data_ov129_02121af8, &data_ov129_02121ae8, &data_ov129_02121ae0};
+static inline const Unk020c3294Fn &func_ov129_0211894c_inline() {
+    return &UnkStruct_020c3294::ClearPosY;
+}
+const Vec3 gObjectDrawScale = {0x2000, 0x2000, 0x2000};
+static inline const Unk020c3294Fn &func_ov129_0211893c_inline() {
+    return &UnkStruct_020c3294::ClearPosY;
+}
+static inline const Unk020c3294Fn &func_ov129_02118934_inline() {
+    return &UnkStruct_020c3294::AdvanceRisingMove;
+}
+static s32 data_ov129_unused_00[2] = {1, 1}; // no code reads it; the link drops it
 static inline const Unk020c3294Fn &func_ov129_02118924_inline() {
     return &UnkStruct_020c3294::AdvanceTimerThenLaunchAtRandomX;
 }
-const Vec3 gObjectDrawScale = {0x2000, 0x2000, 0x2000};
-static s32 data_ov129_unused_06[2] = {1, 1}; // no code reads it; the link drops it
+static inline const Unk020c3294Fn &func_ov129_0211892c_inline() {
+    return &UnkStruct_020c3294::AdvanceFallingMove;
+}
+static inline const Unk020c3294Fn &func_ov129_0211895c_inline() {
+    return &UnkStruct_020c3294::AdvanceTimerThenShowAndLaunch;
+}
 static inline const Unk020c3294Fn &func_ov129_0211896c_inline() {
     return &UnkStruct_020c3294::AdvanceTimerThenShowAndLaunch;
 }
-s32 gNextLaunchSide;
+static s32 data_ov129_unused_07[2] = {1, 1}; // no code reads it; the link drops it
+UnkStruct_021249ecD data_ov129_02121b34(0xd300);
+UnkStruct_021249ecD data_ov129_02121b14(0xd30f);
+s32 gObjectCountLimit;
+UnkStruct_021249ecD data_ov129_02121b24(0xd301);
+NNSG3dResFileHeader *data_ov129_02121af0;
+UnkStruct_021249ecD data_ov129_02121b1c(0xd304);
+UnkStruct_021249ecD data_ov129_02121b4c(0xd308);
+UnkStruct_021249ecD data_ov129_02121b44(0xd30b);
 static s32 data_ov129_unused_12[2] = {1, 1}; // no code reads it; the link drops it
-static s32 data_ov129_unused_15[2] = {1, 1}; // no code reads it; the link drops it
-static s32 data_ov129_unused_02[2] = {1, 1}; // no code reads it; the link drops it
+UnkStruct_021249ecD data_ov129_02121b2c(0xd30a);
+s32 gFallOutsRemainingBySide[2] = {3, 3};
+NNSG3dResFileHeader *data_ov129_02121adc;
+static inline const Unk020c3294Fn &func_ov129_0211890c_inline() {
+    return &UnkStruct_020c3294::AdvanceFallOut;
+}
 
 void UnkStruct_020c3294::StartLaunchUpThenReset() {
     if (mHandlerFunc == &UnkStruct_020c3294::ClearPosY) {
@@ -824,11 +821,12 @@ Vector *UnkStruct_020c3294::GetPrevPosition() {
     return &mPrevPos;
 }
 
-static inline const Unk020c3294Fn &func_ov129_02118964_inline() {
-    return &UnkStruct_020c3294::AdvanceRisingMoveWithFrameSounds;
+static inline const Unk020c3294Fn &func_ov129_02118954_inline() {
+    return &UnkStruct_020c3294::ClearPosY;
 }
-NNSG3dResFileHeader *data_ov129_02121aec;
-static s32 data_ov129_unused_05[2] = {1, 1}; // no code reads it; the link drops it
+static s32 data_ov129_unused_03[2] = {1, 1}; // no code reads it; the link drops it
+static s32 data_ov129_unused_08[2] = {1, 1}; // no code reads it; the link drops it
+static s32 data_ov129_unused_04[2] = {1, 1}; // no code reads it; the link drops it
 
 BOOL UnkStruct_020c3294::IsCrossable() {
     BOOL v1 = 0;
@@ -842,8 +840,8 @@ BOOL UnkStruct_020c3294::IsCrossable() {
     return v1;
 }
 
-static s32 data_ov129_unused_00[2] = {1, 1}; // no code reads it; the link drops it
-s32 gObjectCount;
+static s32 data_ov129_unused_10[2] = {1, 1}; // no code reads it; the link drops it
+static s32 data_ov129_unused_11[2] = {1, 1}; // no code reads it; the link drops it
 
 Vector *UnkStruct_020c3294::GetVelocity() {
     return &mVelocity;
