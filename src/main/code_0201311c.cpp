@@ -52,8 +52,8 @@ void EndOnFailedCreateProcess::ProcessCreateResult(s32 b) {
     this->Process::ProcessCreateResult(b);
 }
 
-Process *func_02013188(u16 a, void *b, u32 c, u32 d) {
-    Process *p = func_0204c920(a, (Process *) b, c, d);
+Process *func_02013188(u16 a, Process *process, u32 c, u32 d) {
+    Process *p = func_0204c920(a, process, c, d);
     if (p->mEndRequested != 0) {
         return 0;
     }

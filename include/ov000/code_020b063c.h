@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "autoload_2/code_0204d23c.h"
 
 struct Unk020b063cB {
     /* 00 */ s32 mUnk_00;
@@ -41,8 +42,8 @@ struct Unk020b063cH {
     /* 7824 */ RegionPart mUnk_7824;
 };
 
-struct Unk020b063cA {
-    /* 00 */ u8 pad_00[0x60];
+struct Unk020b063cA : public Process {
+    /* 5c */ u8 pad_5c[4];
     /* 60 */ s32 mUnk_60;
     /* 64 */ s32 mUnk_64;
 };

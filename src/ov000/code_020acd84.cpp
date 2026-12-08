@@ -4488,13 +4488,13 @@ void TileMapView::MoveReactiveObjectsToMirroredScroll(s32 slot) {
     y = b;
     y = -object->mUnk_64 - y;
     object->mUnk_64 = -(y + mMirroredScrollY);
-    object = (Unk020b063cA *) func_0204d630(2, (Process *) object);
+    object = (Unk020b063cA *) func_0204d630(2, object);
     while (object != 0) {
         x = object->mUnk_60 - data_ov000_020caf18[slot].mUnk_08;
         object->mUnk_60 = x + mMirroredScrollX;
         y = (u32) (-object->mUnk_64) - data_ov000_020caf38[slot].mUnk_08;
         object->mUnk_64 = -(y + mMirroredScrollY);
-        object = (Unk020b063cA *) func_0204d630(2, (Process *) object);
+        object = (Unk020b063cA *) func_0204d630(2, object);
     }
 }
 

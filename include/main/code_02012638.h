@@ -156,6 +156,6 @@ u32 func_020130b4(void);
 void ClearSaveCache(void);
 void func_02013164(void);
 Process *func_02013168(u32 a, u32 b, u32 c);
-Process *func_02013188(u16 a, void *b, u32 c, u32 d);
+Process *func_02013188(u16 a, Process *process, u32 c, u32 d);
 void func_020131d8(u32 a);
 void DisableEachBank(void);
