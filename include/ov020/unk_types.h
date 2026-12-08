@@ -26,6 +26,14 @@ struct TravelLeg {
     /* 0a */ u8 pad_0a[2];
 };
 
+// DamagingEdgeMover.mEdgeKind: which edges damage a player that touches them.
+#define DAMAGING_EDGE_KIND_TOP 1
+#define DAMAGING_EDGE_KIND_UNDERSIDE 2
+#define DAMAGING_EDGE_KIND_TOP_UNDERSIDE 3
+#define DAMAGING_EDGE_KIND_RIGHT 4
+#define DAMAGING_EDGE_KIND_LEFT 5
+#define DAMAGING_EDGE_KIND_BOTH_SIDES 6
+
 class DamagingEdgeMover : public ReactiveObject {
 public:
     DamagingEdgeMover() {}

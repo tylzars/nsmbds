@@ -105,11 +105,11 @@ void DamagingEdgeMover::SetupEdgeColliders(s32 widthCount, s32 heightCount) {
 }
 
 void DamagingEdgeMover::AddEdgeColliders(s32 edgeKind) {
-    if (edgeKind == 1 || edgeKind == 3) {
+    if (edgeKind == DAMAGING_EDGE_KIND_TOP || edgeKind == DAMAGING_EDGE_KIND_TOP_UNDERSIDE) {
         mEdgeColliders[0].AddToColliderList();
         mEdgeColliders[1].AddToColliderList();
     }
-    if (edgeKind == 2 || edgeKind == 3) {
+    if (edgeKind == DAMAGING_EDGE_KIND_UNDERSIDE || edgeKind == DAMAGING_EDGE_KIND_TOP_UNDERSIDE) {
         mEdgeColliders[2].AddToColliderList();
     }
 }
@@ -125,10 +125,10 @@ void DamagingEdgeMover::SetupSideLines(s32 widthCount) {
 }
 
 void DamagingEdgeMover::AddSideLines(s32 edgeKind) {
-    if (edgeKind == 5 || edgeKind == 6) {
+    if (edgeKind == DAMAGING_EDGE_KIND_LEFT || edgeKind == DAMAGING_EDGE_KIND_BOTH_SIDES) {
         mSideLines[0].AddToList();
     }
-    if (edgeKind == 4 || edgeKind == 6) {
+    if (edgeKind == DAMAGING_EDGE_KIND_RIGHT || edgeKind == DAMAGING_EDGE_KIND_BOTH_SIDES) {
         mSideLines[1].AddToList();
     }
 }
@@ -196,10 +196,10 @@ void DamagingEdgeMover::SetupBodyCorners(s32 edgeKind, s32 widthCount, s32 heigh
     mBodyCorners[0].mY = 0;
     mBodyCorners[1].mX = (widthCount << 16) - 0x2000;
     mBodyCorners[1].mY = ((-heightCount) << 16) + 0x1000;
-    if (edgeKind == 1 || edgeKind == 3) {
+    if (edgeKind == DAMAGING_EDGE_KIND_TOP || edgeKind == DAMAGING_EDGE_KIND_TOP_UNDERSIDE) {
         mBodyCorners[0].mY = mBodyCorners[0].mY - 0x1000;
     }
-    if (edgeKind == 2 || edgeKind == 3) {
+    if (edgeKind == DAMAGING_EDGE_KIND_UNDERSIDE || edgeKind == DAMAGING_EDGE_KIND_TOP_UNDERSIDE) {
         mBodyCorners[1].mY = mBodyCorners[1].mY + 0x10000;
     }
 }
@@ -215,7 +215,7 @@ void ResolveEdgeTopContact(DamagingEdgeMover *edgeMover, SlotPlayer *toucher) {
     if (!func_ov020_02130a54_inline(toucher->mGroup, 1)) {
         return;
     }
-    if (edgeMover->mEdgeKind == 1 || edgeMover->mEdgeKind == 3) {
+    if (edgeMover->mEdgeKind == DAMAGING_EDGE_KIND_TOP || edgeMover->mEdgeKind == DAMAGING_EDGE_KIND_TOP_UNDERSIDE) {
         if (!func_ov020_02130a54_inline_b(toucher) && GetBlueShellSlideKind(toucher) != 1) {
             toucher->TryTakeDamage(edgeMover, 0, 0x4000, 0);
         }
@@ -239,7 +239,7 @@ void ResolveEdgeUndersideContact(DamagingEdgeMover *edgeMover, SlotPlayer *touch
     if (!func_ov020_02130a54_inline(toucher->mGroup, 1)) {
         return;
     }
-    if (edgeMover->mEdgeKind == 2 || edgeMover->mEdgeKind == 3) {
+    if (edgeMover->mEdgeKind == DAMAGING_EDGE_KIND_UNDERSIDE || edgeMover->mEdgeKind == DAMAGING_EDGE_KIND_TOP_UNDERSIDE) {
         if (!func_ov020_02130a54_inline_b(toucher) && GetBlueShellSlideKind(toucher) != 1) {
             toucher->TryTakeDamage(edgeMover, 0, 0x4000, 0);
         }
@@ -283,13 +283,13 @@ void ResolveEdgeSideContact(DamagingEdgeMover *edgeMover, SlotPlayer *toucher) {
         bodyCenter += edgeMover->mAxisOffset;
     }
     if (toucherHorizontal < bodyCenter) {
-        if (edgeMover->mEdgeKind == 5 || edgeMover->mEdgeKind == 6) {
+        if (edgeMover->mEdgeKind == DAMAGING_EDGE_KIND_LEFT || edgeMover->mEdgeKind == DAMAGING_EDGE_KIND_BOTH_SIDES) {
             if (!func_ov020_02130a54_inline_b(toucher) && GetBlueShellSlideKind(toucher) != 1) {
                 toucher->TryTakeDamage(edgeMover, 0, 0x4000, 0);
             }
         }
     } else {
-        if (edgeMover->mEdgeKind == 4 || edgeMover->mEdgeKind == 6) {
+        if (edgeMover->mEdgeKind == DAMAGING_EDGE_KIND_RIGHT || edgeMover->mEdgeKind == DAMAGING_EDGE_KIND_BOTH_SIDES) {
             if (!func_ov020_02130a54_inline_b(toucher) && GetBlueShellSlideKind(toucher) != 1) {
                 toucher->TryTakeDamage(edgeMover, 0, 0x4000, 0);
             }
@@ -540,11 +540,11 @@ s32 DamagingEdgeMover::TryInitOnCreate() {
     u32 widthCount = (parameter & 0xf) + 1;
     u32 minWidthCount;
     switch (edgeKind) {
-        case 4:
-        case 5:
+        case DAMAGING_EDGE_KIND_RIGHT:
+        case DAMAGING_EDGE_KIND_LEFT:
             minWidthCount = 3;
             break;
-        case 6:
+        case DAMAGING_EDGE_KIND_BOTH_SIDES:
             minWidthCount = 4;
             break;
         default:
@@ -559,11 +559,11 @@ s32 DamagingEdgeMover::TryInitOnCreate() {
     u32 heightCount = ((parameter & 0xf0) >> 4) + 1;
     u32 minHeightCount;
     switch (edgeKind) {
-        case 1:
-        case 2:
+        case DAMAGING_EDGE_KIND_TOP:
+        case DAMAGING_EDGE_KIND_UNDERSIDE:
             minHeightCount = 2;
             break;
-        case 3:
+        case DAMAGING_EDGE_KIND_TOP_UNDERSIDE:
             minHeightCount = 3;
             break;
         default:
@@ -585,18 +585,18 @@ s32 DamagingEdgeMover::TryInitOnCreate() {
     s32 centerHeightCount = heightCount - 1;
     s32 centerWidthCount = widthCount - 2;
     switch (edgeKind) {
-        case 1:
-        case 2:
+        case DAMAGING_EDGE_KIND_TOP:
+        case DAMAGING_EDGE_KIND_UNDERSIDE:
             centerHeightCount -= 1;
             break;
-        case 3:
+        case DAMAGING_EDGE_KIND_TOP_UNDERSIDE:
             centerHeightCount -= 2;
             break;
-        case 4:
-        case 5:
+        case DAMAGING_EDGE_KIND_RIGHT:
+        case DAMAGING_EDGE_KIND_LEFT:
             centerWidthCount -= 1;
             break;
-        case 6:
+        case DAMAGING_EDGE_KIND_BOTH_SIDES:
             centerWidthCount -= 2;
             break;
     }
@@ -605,16 +605,16 @@ s32 DamagingEdgeMover::TryInitOnCreate() {
     mDrawOffset.mX = widthCount << 15;
     mDrawOffset.mY = negHeightCount << 15;
     switch (edgeKind) {
-        case 1:
+        case DAMAGING_EDGE_KIND_TOP:
             mDrawOffset.mY -= 0x8000;
             break;
-        case 2:
+        case DAMAGING_EDGE_KIND_UNDERSIDE:
             mDrawOffset.mY += 0x8000;
             break;
-        case 4:
+        case DAMAGING_EDGE_KIND_RIGHT:
             mDrawOffset.mX -= 0x8000;
             break;
-        case 5:
+        case DAMAGING_EDGE_KIND_LEFT:
             mDrawOffset.mX += 0x8000;
             break;
     }
