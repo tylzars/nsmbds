@@ -44,7 +44,8 @@ void MBi_ChildCallback(WirelessMessage *a) {
             }
             b->mUnk_51c(21, a);
             MBi_CheckWmErrcode(29,
-                          WM_SetLifeTime(MBi_ChildCallback, mbi_life_table_no, mbi_life_cam, mbi_life_frame, mbi_life_mp));
+                          WM_SetLifeTime(MBi_ChildCallback, mbi_life_table_no, mbi_life_cam, mbi_life_frame,
+                                         mbi_life_mp));
             return;
         case 29:
             if (a->mResultCode != 0) {
@@ -113,7 +114,8 @@ void MBi_ChildCallback(WirelessMessage *a) {
                             MBi_CommEnd();
                         }
                     }
-                    MBi_CheckWmErrcode(10, WM_StartScan((void (*)(void *))MBi_ChildCallback, (Unk0207077c *)&data_02098060));
+                    MBi_CheckWmErrcode(
+                        10, WM_StartScan((void (*)(void *))MBi_ChildCallback, (Unk0207077c *)&data_02098060));
                     return;
                 case 4:
                     b->mUnk_51c(5, a);
@@ -125,7 +127,8 @@ void MBi_ChildCallback(WirelessMessage *a) {
                             MBi_CommEnd();
                         }
                     }
-                    MBi_CheckWmErrcode(10, WM_StartScan((void (*)(void *))MBi_ChildCallback, (Unk0207077c *)&data_02098060));
+                    MBi_CheckWmErrcode(
+                        10, WM_StartScan((void (*)(void *))MBi_ChildCallback, (Unk0207077c *)&data_02098060));
                     return;
                 default:
                     b->mUnk_51c(0x100, a);

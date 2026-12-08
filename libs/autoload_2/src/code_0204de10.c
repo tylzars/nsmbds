@@ -48,7 +48,8 @@ s32 func_0204e5ac(s32 a) {
         i = func_0204dc6c(data_0208fbf8 + 1, 0, 1);
         p = &data_0208fc08[i];
         NNS_SndPlayerStopSeq(&p->mUnk_00, 30);
-        if (data_0208fbd8 == -1 || a == 4 || a == 28 || a == 5 || a == 20 || a == 22 || a == 19 || a == 111 || a == 33 || a == 34 || a == 108 || a == 8) {
+        if (data_0208fbd8 == -1 || a == 4 || a == 28 || a == 5 || a == 20 || a == 22 || a == 19 || a == 111 || a == 33
+            || a == 34 || a == 108 || a == 8) {
             NNS_SndArcPlayerStartSeq(p, a);
             data_0208fbf0 = 0;
             data_0208fbcc = -1;
@@ -189,7 +190,8 @@ s32 func_0204de10(s32 a, s32 b, s32 *p, s32 c) {
         return 0;
     }
     if (data_0208fbc4 != 0) {
-        if ((b == 1 && a == 26) || (b == 28 && a == 1) || (b == 28 && a == 3) || (b == 28 && a == 5) || (b == 28 && a == 7)
+        if ((b == 1 && a == 26) || (b == 28 && a == 1) || (b == 28 && a == 3) || (b == 28 && a == 5)
+            || (b == 28 && a == 7)
             || (b == 14 && a == 0) || (b == 14 && a == 15) || (b == 19 && a == 5) || (b == 34 && a == 7)
             || (b == 37 && a == 6) || (b == 15 && a == 8)) {
             a++;
@@ -204,7 +206,8 @@ s32 func_0204de10(s32 a, s32 b, s32 *p, s32 c) {
             e = func_0204e358(1);
         }
     } else if (e != 0) {
-        if ((b == 8 && a == 1) || (b == 14 && a == 7) || (b == 15 && a == 10) || (b == 15 && a == 11) || (b == 23 && a == 15)) {
+        if ((b == 8 && a == 1) || (b == 14 && a == 7) || (b == 15 && a == 10) || (b == 15 && a == 11)
+            || (b == 23 && a == 15)) {
             g = ComputeAbsoluteValue(p[0] - 128);
             h = ComputeAbsoluteValue(data_0208fbac);
             if (ComputeAbsoluteValue(g - h) <= 256) {

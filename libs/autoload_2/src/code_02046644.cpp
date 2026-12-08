@@ -2554,7 +2554,8 @@ void StartParentBlockSession(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, vo
         j->mUnk_3544 = l;
         l->mUnk_084 = 1;
         MI_CpuFill8(l, 0, 0x8c0);
-        WBT_RegisterBlock((Unk02072fc4N *) l->mUnk_004, 0x20000, (void *) data_0208025c, i->mUnk_20, data_0208b7c4->mUnk_24, 0);
+        WBT_RegisterBlock((Unk02072fc4N *) l->mUnk_004, 0x20000, (void *) data_0208025c, i->mUnk_20,
+                          data_0208b7c4->mUnk_24, 0);
         i->mUnk_0c = 1;
         func_02047cf0();
         return;

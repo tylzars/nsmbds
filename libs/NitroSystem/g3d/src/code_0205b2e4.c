@@ -15,7 +15,8 @@ void getMdlTrans_(NNSG3dJntAnmResult *out) {
     rs = data_0208feac;
     nodeInfo = rs->mResNodeInfo;
     table = OFFSET_PTR(NNSG3dResDictEntryHeader, nodeInfo, nodeInfo->mOfsEntry);
-    node = OFFSET_PTR(NNSG3dResNodeData, nodeInfo, OFFSET_PTR(NNSG3dResDictEntryHeader, table, table->mSizeUnit * rs->mC[1])->mUnk_04);
+    node = OFFSET_PTR(NNSG3dResNodeData, nodeInfo,
+                      OFFSET_PTR(NNSG3dResDictEntryHeader, table, table->mSizeUnit * rs->mC[1])->mUnk_04);
     if (node->mFlag & NODE_DATA_MOVE_OMITTED) {
         out->mFlag |= JOINT_RESULT_NO_MOVE;
         return;

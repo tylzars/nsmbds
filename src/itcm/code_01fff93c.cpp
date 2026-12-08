@@ -108,11 +108,13 @@ void TileMapView::StopOrResetDmaChannels() {
     } else {
         if (data_ov000_020cad00[a] != 0) {
             MI_StopDma(2);
-            func_01ff8420(2, data_ov000_020cac94 == 1 ? data_ov000_020cad18 : data_ov000_020cad34, (void *) &reg_G2_BG1OFS, 2);
+            func_01ff8420(2, data_ov000_020cac94 == 1 ? data_ov000_020cad18 : data_ov000_020cad34,
+                          (void *) &reg_G2_BG1OFS, 2);
         }
         if (data_ov000_020cad50[a] != 0) {
             MI_StopDma(1);
-            func_01ff8420(1, data_ov000_020cac94 == 1 ? data_ov000_020cad20 : data_ov000_020cad1c, (void *) 0x04000038, 4);
+            func_01ff8420(1, data_ov000_020cac94 == 1 ? data_ov000_020cad20 : data_ov000_020cad1c,
+                          (void *) 0x04000038, 4);
         }
     }
 }
