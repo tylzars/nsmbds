@@ -16987,13 +16987,11 @@ s32 SlotPlayer::TryInitOnCreate() {
     v1->ClearAngleRecords();
     MTX_Identity43_(&v1->mUnk_68c);
     s32 v8 = 0;
-    SlotPlayer *v7 = v1;
     do {
+        v1->mUnk_2c4.mNodeMatrices[v8].mRows[3].x = v1->mPos.x;
+        v1->mUnk_2c4.mNodeMatrices[v8].mRows[3].y = v1->mPos.y;
+        v1->mUnk_2c4.mNodeMatrices[v8].mRows[3].z = v1->mPos.z;
         v8++;
-        v7->mUnk_2c4.mNodeMatrices[0].mRows[3].x = v1->mPos.x;
-        v7->mUnk_2c4.mNodeMatrices[0].mRows[3].y = v1->mPos.y;
-        v7->mUnk_2c4.mNodeMatrices[0].mRows[3].z = v1->mPos.z;
-        v7 = (SlotPlayer *) ((u8 *) v7 + 0x30);
     } while (v8 < 5);
     v1->LinkObject(0);
     v1->mUnk_7b5 = 1;

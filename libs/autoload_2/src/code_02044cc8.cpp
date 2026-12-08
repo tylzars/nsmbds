@@ -219,7 +219,7 @@ Heap *CreateExpHeapInBlock(void *block, s32 size) {
     NNSFndHeapHandle handle;
 
     innerSize = size - 0x30;
-    innerStart = (u8 *) block + 0x30;
+    innerStart = (Heap *) block + 1;
     handle = NNS_FndCreateExpHeapEx(innerStart, innerSize, gHeapOptionFlags);
     if (handle != NULL) {
         if (block != NULL) {
@@ -254,7 +254,7 @@ Heap *CreateExpHeap(s32 a, Heap *b) {
     }
     p = (Heap *) AllocFromHeapEx(h, t, 4);
     if (p != NULL) {
-        q = (u8 *) p + 0x30;
+        q = p + 1;
         e = NNS_FndCreateExpHeapEx(q, n, gHeapOptionFlags);
         if (e == NULL) {
             FreeToHeap(h, p);

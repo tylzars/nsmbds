@@ -749,7 +749,7 @@ void ContentObject::CreateEmittersSoundAndRequestEnd() {
     CreateEmitterAt(0x77, &position);
     CreateEmitterAt(0x78, &position);
     StartSoundId(0x7c, &mPos);
-    ((Process *) this)->RequestEnd();
+    this->Process::RequestEnd();
 }
 
 BOOL ContentObject::AdvanceFallAndStay() {
@@ -1189,7 +1189,7 @@ BOOL ContentObject::AdvanceGrowTileTrail() {
             gTileMapView->GetTileFlagsForSlot((u16) (mPos.x >> 12), (u16) (-probeHeight >> 12), gCurrentSlot);
         if (mDirection == 3) {
             if (mPos.y <= (s32) 0xff000000 || tileFlags == 0x23) {
-                ((Process *) this)->RequestEnd();
+                this->Process::RequestEnd();
                 CreateEmittersAtOffsetY(1);
                 return 1;
             }

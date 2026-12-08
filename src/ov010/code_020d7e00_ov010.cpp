@@ -29,9 +29,9 @@ s32 CrossWatcher::TryInitOnCreate() {
         SlotPlayer *slotObject = GetObjectBySlot(slotIndex);
         if (slotObject != 0) {
             if (mPos.x > slotObject->mPos.x) {
-                *(s32 *) ((u8 *) this + 0x418) = 1;
+                mOnLeft[2] = 1;
             } else {
-                *(s32 *) ((u8 *) this + 0x418) = 0;
+                mOnLeft[2] = 0;
             }
         }
     }
