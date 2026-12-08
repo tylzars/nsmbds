@@ -206,6 +206,19 @@ struct Unk020e1544L {
     /* 17 */ u8 mUnk_17;
 };
 
+struct Unk020e1544M {
+    /* 00 */ s32 mPosX;
+    /* 04 */ s32 mPosY;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ u16 mUnk_10;
+    /* 12 */ u16 mUnk_12;
+    /* 14 */ u8 mUnk_14;
+    /* 15 */ u8 mUnk_15;
+    /* 16 */ u8 mUnk_16;
+    /* 17 */ u8 mUnk_17;
+};
+
 struct Runner {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
@@ -430,7 +443,7 @@ public:
             /* 2520 */ Shot mUnk_2520B[48];
             /* 3120 */ Catcher mCatchers[3];
             /* 31e0 */ Unk020e1544L mCatchBursts[16];
-            /* 3360 */ Unk020e1544L mValuePopups[16];
+            /* 3360 */ Unk020e1544M mValuePopups[16];
             /* 34e0 */ Runner mRunners[2];
             /* 3520 */ s32 mStep;
             /* 3524 */ s32 mBandLineError;
