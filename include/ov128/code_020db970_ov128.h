@@ -5,7 +5,7 @@
 
 class UnkStruct_020db3bc;
 
-struct Unk020e1544A {
+struct Rocker {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ u8 pad_08[0x8];
@@ -13,11 +13,11 @@ struct Unk020e1544A {
     /* 12 */ u16 mUnk_12;
     /* 14 */ u8 mIsActive;
     /* 15 */ u8 mIsShown;
-    /* 16 */ u8 mUnk_16;
+    /* 16 */ u8 mIsAngleDecreasing;
     /* 17 */ u8 pad_17[0x1];
 };
 
-struct Unk020e1544C {
+struct Scroll {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ s32 mVelocityX;
@@ -27,15 +27,15 @@ struct Unk020e1544C {
     /* 13 */ u8 mState;
 };
 
-struct Unk020e1544D {
+struct FallerEntry {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ s32 mVelocityX;
     /* 0c */ s32 mVelocityY;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
+    /* 10 */ s32 mDrawOffsetX;
+    /* 14 */ s32 mDrawOffsetY;
+    /* 18 */ s32 mDrawOffsetLength;
+    /* 1c */ s32 mPlayingSoundId;
     /* 20 */ s32 mScale;
     /* 24 */ u16 mAngle;
     /* 26 */ u16 mMoveAngle;
@@ -55,19 +55,19 @@ struct Unk020e1544D {
     /* 37 */ u8 pad_37[0x1];
 };
 
-struct Unk020e1544E {
+struct ScorePopup {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ u16 mScore;
     /* 0a */ u16 mTimer;
 };
 
-struct Unk020e1544F {
+struct Flyer {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ s32 mVelocityX;
     /* 0c */ s32 mVelocityY;
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mPlayingSoundId;
     /* 14 */ u16 mTimer;
     /* 16 */ u8 mIsActive;
     /* 17 */ u8 mIsShown;
@@ -77,7 +77,7 @@ struct Unk020e1544F {
     /* 1b */ u8 pad_1b[0x1];
 };
 
-struct Unk020e1544G {
+struct Mover {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ s32 mVelocityX;
@@ -95,7 +95,7 @@ struct Unk020e1544G {
     /* 1b */ u8 pad_1b[0x1];
 };
 
-struct Unk020e1544H {
+struct DragShot {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ s32 mVelocityX;
@@ -105,8 +105,8 @@ struct Unk020e1544H {
     /* 18 */ s32 mPrevPosX;
     /* 1c */ s32 mPrevPosY;
     /* 20 */ s32 mSpeed;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
+    /* 24 */ s32 mAcceleration;
+    /* 28 */ s32 mPlayingSoundId;
     /* 2c */ s32 mDragDistance;
     /* 30 */ u16 mAngle;
     /* 32 */ u16 mTimer;
@@ -116,7 +116,7 @@ struct Unk020e1544H {
     /* 37 */ u8 mSentAwayCount;
 };
 
-struct Unk020e1544I {
+struct BurstEntry {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ u16 mImageShownFrames;
@@ -129,7 +129,7 @@ struct Unk020e1544I {
     /* 11 */ u8 pad_11[0x3];
 };
 
-struct Unk020e1544J {
+struct Target {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ u8 mIsAlive;
@@ -149,7 +149,7 @@ struct Shot {
     /* 1c */ s32 mPrevPosY;
     /* 20 */ s32 mSpeed;
     /* 24 */ s32 mAcceleration;
-    /* 28 */ s32 mUnk_28;
+    /* 28 */ s32 mPlayingSoundId;
     /* 2c */ s32 mDragDistance;
     /* 30 */ u16 mAngle;
     /* 32 */ u16 mAngleStep;
@@ -177,7 +177,7 @@ struct Catcher {
     /* 20 */ s32 mSavedPosY;
     /* 24 */ s32 mSavedVelocityX;
     /* 28 */ s32 mSavedVelocityY;
-    /* 2c */ s32 mUnk_2c;
+    /* 2c */ s32 mPlayingSoundId;
     /* 30 */ u16 mAngle;
     /* 32 */ u16 mTimer;
     /* 34 */ u8 mIsActive;
@@ -227,8 +227,8 @@ struct Runner {
     /* 1f */ u8 pad_1f[0x1];
 };
 
-class UnkStruct_020e1544;
-typedef void (UnkStruct_020e1544::*Unk020e1544Fn)(s32);
+class ShotScene;
+typedef void (ShotScene::*Unk020e1544Fn)(s32);
 extern Unk020e1544Fn gMoverStateAdvanceFuncs[];
 extern Unk020e1544Fn gFallerStateAdvanceFuncs[];
 extern Unk020e1544Fn gScrollStateAdvanceFuncs[];
@@ -267,12 +267,12 @@ extern const s32 gRunnerLeftLimitsX[];
 extern const u8 gRunnerEndPoseImageShownFrames[];
 extern const u8 gRunnerEndPoseImages[];
 extern const u16 gRunnerStandImageShownFrames[];
-extern const u16 *data_ov128_020ffcc4[];
+extern const u16 *gRunnerStandImages[];
 extern const s32 gRunnerStartX[];
 
-class UnkStruct_020e1544 : public UnkStruct_020bb3b4 {
+class ShotScene : public UnkStruct_020bb3b4 {
 public:
-    virtual ~UnkStruct_020e1544() {}
+    virtual ~ShotScene() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
@@ -304,8 +304,8 @@ public:
     void AdvanceBursts();
     void AddBurst(s32 a, s32 b, s32 c, s32 d, s32 e);
     void StartEndStateIfNoTargetAlive();
-    void func_ov128_020ddd6c();
-    void func_ov128_020ddd88();
+    void DrawLatestValue();
+    void DrawTopValue();
     void DrawScorePopups();
     void AdvanceScorePopups();
     void AddScorePopupAndAddToScore(s32 a, u16 b);
@@ -416,15 +416,15 @@ public:
 
     union {
         struct {
-            /* 2520 */ Unk020e1544D mFallers[30];
-            /* 2bb0 */ Unk020e1544E mScorePopups[30];
-            /* 2d18 */ Unk020e1544A mRockers[3];
-            /* 2d60 */ Unk020e1544G mMovers[2];
-            /* 2d98 */ Unk020e1544H mShots[48];
-            /* 3818 */ Unk020e1544I mBursts[30];
-            /* 3a70 */ Unk020e1544F mFlyers[1];
-            /* 3a8c */ Unk020e1544J mTargets[4];
-            /* 3abc */ Unk020e1544C mScrolls[1];
+            /* 2520 */ FallerEntry mFallers[30];
+            /* 2bb0 */ ScorePopup mScorePopups[30];
+            /* 2d18 */ Rocker mRockers[3];
+            /* 2d60 */ Mover mMovers[2];
+            /* 2d98 */ DragShot mShots[48];
+            /* 3818 */ BurstEntry mBursts[30];
+            /* 3a70 */ Flyer mFlyers[1];
+            /* 3a8c */ Target mTargets[4];
+            /* 3abc */ Scroll mScrolls[1];
         };
         struct {
             /* 2520 */ Shot mUnk_2520B[48];
@@ -454,7 +454,7 @@ public:
     /* 3ada */ u8 pad_3ada[0x2];
     /* 3adc */ u16 mShotDelayTimer;
     /* 3ade */ u16 mUnk_3ade;
-    /* 3ae0 */ u16 mUnk_3ae0;
+    /* 3ae0 */ u16 mHasAddedFirstShot;
     /* 3ae2 */ u16 mUnk_3ae2;
     /* 3ae4 */ u16 mFallerTimer;
     /* 3ae6 */ u16 mAddedFallerCount;

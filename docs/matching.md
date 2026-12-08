@@ -359,9 +359,9 @@
 - Everything equal but the operand order of a few `smull`, and swapping the factors moves the registers -> swap the
   factors and put the cast on the second one: `a * (s64) b` (Quaternion::Multiply).
 - `smull` with the factors swapped -> the first factor in a local (`v = table[i]; x = MUL_FIXED12_ROUNDED(v, n);`)
-  (UnkStruct_020e1544::AimFallerAtRandomTarget).
+  (ShotScene::AimFallerAtRandomTarget).
 - A product scaled in a second statement (`v = f(..); v = v * 9 / 10;`) takes a lower register
-  (UnkStruct_020e1544::AimFallerAtRandomTarget).
+  (ShotScene::AimFallerAtRandomTarget).
 - `smull`/`umull` with the call result as the 64-bit operand first -> the result in an `s64` local, `s64 r = f(x, y);
   s32 w = (s32) ((r * k + 0x80000000LL) >> 32); w += v;` (RefreshBandPoints, RefreshBandPoints).
 - `adds r, acc, v` / `adc r, hi, v, asr #31` with the accumulated s64 first -> the sum so far in its own s64 local and
@@ -482,7 +482,7 @@
 - A loop whose second condition is at the top of the body while the first is tested at the bottom -> `for (; A;) { if
   (B) { break; } ... }` (TileMapView::func_ov000_020b3d00).
 - A loop with its test at the top and `b` back to it -> `for (;;) { if (cond) break; ... }` with the element indexed in
-  full, not through a pointer (UnkStruct_020e1544::AimFallerAtRandomTarget).
+  full, not through a pointer (ShotScene::AimFallerAtRandomTarget).
 - A pointer sum made between a compare and its branch, after another test of the same byte -> the first test reads
   `p[(u32) j]`, then `q = p + j; if (*q == 0xff) { break; }` (TileMapView::func_ov000_020b3d00).
 - A loop with no jump to its test, the first and the bottom test in different compares (`bls` / `bcc`) and a value made
@@ -502,7 +502,7 @@
   `continue` (one destructor copy at the step) (LineRider::TryAttachToStraightLine).
 - Two loops whose back edges both go to a compare before the first of them, that compare placed after a store instead of
   mixed with it, other values spilled -> one `for (;;)` with `if (d == 0) { ..; break; } else if (d > 0)` inside, each
-  branch ending in its own `if (p == e) break;` (UnkStruct_020e1544::DrawLinesToShot,
+  branch ending in its own `if (p == e) break;` (ShotScene::DrawLinesToShot,
   UnkStruct_020f53e4::RefreshBandLines, UnkStruct_020f0ae8::RefreshBandLines, where an `if`/`else` for the end,
   not a ternary, sets its stack slot).
 - A `mov` of the counter's 0 at a loop head, the loop branching back to after it -> the copy is made once: a stored
@@ -912,7 +912,7 @@
   `autoload_2/data_02080304.h`: the sine and cosine read in `s32` inlines of a `u16` angle and **all four** members
   written as products (`o[2]` a negated product, not `-o[1]`); the repeated products are merged. Set the values that the
   next call takes (index, x, y) in locals before it (UnkStruct_020dbc74::DrawSpinner,
-  UnkStruct_020e1544::DrawFallers, DrawFourDigitNumberWithMatrix).
+  ShotScene::DrawFallers, DrawFourDigitNumberWithMatrix).
 - A pointer copied before the first of two member stores and stepped between them (`mov r1, r4; ...; add r4, r4, #12;
   str r0, [r1, #8]`) -> a class copy with the steps in it, `*p++ = *q++` (CurveBand::RefreshExtendedPoints,
   ThreePartCurveBand::RefreshExtendedPoints).
@@ -925,7 +925,7 @@
   (UnkStruct_020d0f3c::DrawSegments, UnkStruct_020e0b50::DrawSegments).
 - Two values loaded together before the first store, each used once -> set each local twice so that the load stays where
   it is written (`x = a; y = b; x = m + (x << 12); p = x; y = n + (y << 12); q = y;`), the later reads of the same
-  members through inlines so that they are loaded again (UnkStruct_020e1544::AdvanceDragThenLaunchOnRelease and
+  members through inlines so that they are loaded again (ShotScene::AdvanceDragThenLaunchOnRelease and
   AdvanceShotDragThenLaunch, where the later `>> 12` values also go into the local that held the first value;
   UnkStruct_020f0ae8::AdvanceDragThenLaunchOnRelease, where `c` and `b` first take the bytes and then have the members subtracted;
   UnkStruct_020f53e4::AdvanceDragThenLaunchOnRelease, where the reused local is `u32` and the compares cast it;
@@ -1001,7 +1001,7 @@
   -> the assignments written column by column (all `.x`, then all `.y`, then all `.z`) (SPLDraw_Child_DirectionalBillboard, SPLDraw_DirectionalBillboard).
 - `v.x = v.y = v.z = 0` stores the last member first (SPLEmitter_Update).
 - Two squared fields loaded after both addresses -> local pointers to the fields
-  (UnkStruct_020e1544::AimFallerAtRandomTarget).
+  (ShotScene::AimFallerAtRandomTarget).
 
 ## Statement Order
 - A zero set apart from other zeros (`mov r8, #0`, not `mov r8, rX`), or a store after a conditional -> that statement

@@ -371,8 +371,8 @@ extern u8 data_ov130_02139098[];
 extern u8 data_ov126_0209a840[];
 extern u8 data_ov128_020ff76c[];
 extern u8 data_ov128_020ff560[];
-extern u8 data_ov128_020ffbb0[];
-extern u8 data_ov128_020ffda8[];
+extern u8 gShotSceneRecord[];
+extern u8 gCatcherSceneRecord[];
 extern u8 data_ov128_020fed84[];
 extern u8 data_ov128_020feb50[];
 extern u8 data_ov128_020ff3a8[];
@@ -762,8 +762,8 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov126_0209a840,
                             data_ov128_020ff76c,
                             data_ov128_020ff560,
-                            data_ov128_020ffbb0,
-                            data_ov128_020ffda8,
+                            gShotSceneRecord,
+                            gCatcherSceneRecord,
                             data_ov128_020fed84,
                             data_ov128_020feb50,
                             data_ov128_020ff3a8,

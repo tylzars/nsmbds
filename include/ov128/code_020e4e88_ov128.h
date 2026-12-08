@@ -3,7 +3,7 @@
 #include "types.h"
 #include "ov128/unk_types.h"
 
-class UnkStruct_020e6064;
+class CatcherScene;
 
 extern const u8 gShotGroundImages[];
 extern void *gParticleEntries[];
@@ -171,4 +171,4 @@ public:
     /* 2ea9 */ u8 mSolvedSoundTimer;
 };
 
-UnkStruct_020e6064 *func_ov128_020e6064(void);
+CatcherScene *CreateCatcherScene(void);
