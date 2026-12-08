@@ -5,10 +5,10 @@
 #include "main/code_02018fb8.h"
 
 class Togepuku;
-class UnkStruct_021737bc;
+class TogepukuCreator;
 
 typedef BOOL (Togepuku::*Unk02173694Fn)();
-typedef BOOL (UnkStruct_021737bc::*Unk021737bcFn)();
+typedef BOOL (TogepukuCreator::*Unk021737bcFn)();
 
 // Togepuku: toge is Japanese for a spike.
 class Togepuku : public ReactiveObject {
@@ -39,21 +39,22 @@ public:
     /* 4b7 */ s8 mCurrentFuncStep;
 };
 
-class UnkStruct_021737bc : public ReactiveObject {
+// TogepukuCreator: invisible; creates a Togepuku outside the view while the object of the current slot is in its rect.
+class TogepukuCreator : public ReactiveObject {
 public:
-    UnkStruct_021737bc() {}
-    virtual ~UnkStruct_021737bc() {}
+    TogepukuCreator() {}
+    virtual ~TogepukuCreator() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
-    BOOL func_ov058_021732d4();
-    s32 func_ov058_02173424(ReactiveObject *a);
+    BOOL AdvanceCreateWhileInRect();
+    s32 CreateChildAtViewEdge(ReactiveObject *a);
     void AdvanceCurrentFunc();
     BOOL SetCurrentFunc(Unk021737bcFn a);
 
     /* 3f4 */ Unk021737bcFn mCurrentFunc;
-    /* 3fc */ s32 mUnk_3fc;
-    /* 400 */ u16 mUnk_400;
-    /* 402 */ u8 mUnk_402;
+    /* 3fc */ s32 mChildId;
+    /* 400 */ u16 mCreateTimer;
+    /* 402 */ u8 mRectId;
     /* 403 */ s8 mCurrentFuncStep;
 };
 

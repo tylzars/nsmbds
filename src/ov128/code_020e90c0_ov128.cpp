@@ -27,8 +27,8 @@ static inline s32 func_ov128_020eb6b4_inline(s32 a, s32 b) {
     return ((s64) a * b + 0x800) >> 12;
 }
 
-UnkStruct_020e90c0 *func_ov128_020ec91c(void) {
-    return new UnkStruct_020e90c0();
+RoamerTrapScene *CreateRoamerTrapScene(void) {
+    return new RoamerTrapScene();
 }
 
 const u16 gDasherStandFrameCounts[2] = {8, 12};
@@ -53,14 +53,14 @@ static inline Unk020e90c0Fn func_ov128_020eb7b0_inline();
 static inline Unk020e90c0Fn func_ov128_020e9f6c_inline();
 
 static inline Unk020e90c0Fn func_ov128_020e9c98_inline() {
-    return &UnkStruct_020e90c0::AdvanceTimerThenEndIntro;
+    return &RoamerTrapScene::AdvanceTimerThenEndIntro;
 }
 
 extern s32 data_ov128_02100510[];
-Unk020feb50 data_ov128_021005f0 = {func_ov128_020ec91c, 354, 354, 1, 11, data_ov128_02100510};
+Unk020feb50 gRoamerTrapSceneRecord = {CreateRoamerTrapScene, 354, 354, 1, 11, data_ov128_02100510};
 u32 gStampMask[8] = {0x00111100, 0x01111110, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x01111110, 0x00111100};
 
-s32 UnkStruct_020e90c0::TryInitOnCreate() {
+s32 RoamerTrapScene::TryInitOnCreate() {
     reg_G2_BG2CNT &= ~3;
     reg_G2_BG2CNT &= ~0x40;
     reg_G2_BG2OFS = 0;
@@ -127,13 +127,13 @@ s32 UnkStruct_020e90c0::TryInitOnCreate() {
     return 1;
 }
 
-s32 UnkStruct_020e90c0::AdvanceOnExecute() {
+s32 RoamerTrapScene::AdvanceOnExecute() {
     (this->*gRoundStateAdvanceFuncs[mState])();
     AdvanceMarkers();
     return 1;
 }
 
-s32 UnkStruct_020e90c0::DrawObject() {
+s32 RoamerTrapScene::DrawObject() {
     DrawTally(224, 20, 1);
     DrawOrderNumbers();
     DrawCountdown();
@@ -146,7 +146,7 @@ s32 UnkStruct_020e90c0::DrawObject() {
     return 1;
 }
 
-void UnkStruct_020e90c0::ResetForStartCode(s32 isReset) {
+void RoamerTrapScene::ResetForStartCode(s32 isReset) {
     if (isReset == 0) {
         mRoundIndex++;
         if ((u32) mRoundIndex > 0x270e) {
@@ -173,11 +173,11 @@ void UnkStruct_020e90c0::ResetForStartCode(s32 isReset) {
     FreeBlockIfNotNull(fileData);
 }
 
-void UnkStruct_020e90c0::NotifyKindButtonOpening() {
+void RoamerTrapScene::NotifyKindButtonOpening() {
     RemoveButtonsOfKind(8);
 }
 
-void UnkStruct_020e90c0::StampLinePoint(s32 stampCenterColumn, s32 stampCenterRow, s32 colorIndex, s32 stampSize) {
+void RoamerTrapScene::StampLinePoint(s32 stampCenterColumn, s32 stampCenterRow, s32 colorIndex, s32 stampSize) {
     s32 pixelColumn;
     s32 pixelRow;
     u32 rowBits;
@@ -204,17 +204,17 @@ void UnkStruct_020e90c0::StampLinePoint(s32 stampCenterColumn, s32 stampCenterRo
     }
 }
 
-void UnkStruct_020e90c0::AdvanceStartThenEnterIntro() {
+void RoamerTrapScene::AdvanceStartThenEnterIntro() {
     mState = 1;
 }
 
-void UnkStruct_020e90c0::AdvanceIntro() {
+void RoamerTrapScene::AdvanceIntro() {
     AdvanceIntroActor();
-    func_ov128_020e9be4();
+    NopIntro();
     AdvanceRoamers();
 }
 
-void UnkStruct_020e90c0::AdvanceDrawingAndCountdown() {
+void RoamerTrapScene::AdvanceDrawingAndCountdown() {
     if (mEntryTimer != 0) {
         mEntryTimer--;
         if (mEntryTimer == 0) {
@@ -235,7 +235,7 @@ void UnkStruct_020e90c0::AdvanceDrawingAndCountdown() {
     EnterNumberingIfTimeUpOrAllTrapped();
 }
 
-void UnkStruct_020e90c0::AdvanceNumberingThenEnterResult() {
+void RoamerTrapScene::AdvanceNumberingThenEnterResult() {
     AdvanceDasher();
     AdvanceStrokeDrawing();
     if (mTimer != 0) {
@@ -279,7 +279,7 @@ void UnkStruct_020e90c0::AdvanceNumberingThenEnterResult() {
     func_ov130_021232a8(0x175);
 }
 
-void UnkStruct_020e90c0::AdvanceResultTimerThenChangeTally() {
+void RoamerTrapScene::AdvanceResultTimerThenChangeTally() {
     AdvanceDasher();
     AdvanceRoamers();
     AdvanceBursts();
@@ -314,7 +314,7 @@ void UnkStruct_020e90c0::AdvanceResultTimerThenChangeTally() {
     mIsEntryEnabled = 0;
 }
 
-void UnkStruct_020e90c0::ResetRoundState() {
+void RoamerTrapScene::ResetRoundState() {
     for (s32 i = 0; i < 16; i++) {
         mRoamers[i].mPosX = 0;
         mRoamers[i].mPosY = 0;
@@ -364,12 +364,12 @@ void UnkStruct_020e90c0::ResetRoundState() {
     mBlinkFrames = 0;
     mBlinkStep = 0;
     ClearDasher();
-    mUnk_2ac8 = 0;
+    mPlayingStrokeSoundId = 0;
     mFirstTrappedIndex = 255;
     mIsTimeUp = 0;
 }
 
-void UnkStruct_020e90c0::RefreshTouch() {
+void RoamerTrapScene::RefreshTouch() {
     if (data_0208b4c8[data_0208b4c4].mDown != 0) {
         if (mIsTouching == 0) {
             mTouchPosX = data_0208b4c8[data_0208b4c4].mX;
@@ -388,7 +388,7 @@ void UnkStruct_020e90c0::RefreshTouch() {
     }
 }
 
-void UnkStruct_020e90c0::AdvanceStrokeDrawing() {
+void RoamerTrapScene::AdvanceStrokeDrawing() {
     if (mIsDrawingEnabled == 0) {
         return;
     }
@@ -405,7 +405,8 @@ void UnkStruct_020e90c0::AdvanceStrokeDrawing() {
         }
         if (isShortSegment == 0) {
             DrawLine(mPrevTouchPosX, mPrevTouchPosY, mTouchPosX, mTouchPosY, 0, 8);
-            mUnk_2ac8 = func_ov130_02123120(mUnk_2ac8, 1, 0x17b, 4, 0, 0, func_ov130_02123200(mTouchPosX << 12), 0);
+            mPlayingStrokeSoundId =
+                func_ov130_02123120(mPlayingStrokeSoundId, 1, 0x17b, 4, 0, 0, func_ov130_02123200(mTouchPosX << 12), 0);
         }
     }
     if (isShortSegment == 0) {
@@ -414,7 +415,7 @@ void UnkStruct_020e90c0::AdvanceStrokeDrawing() {
     }
 }
 
-void UnkStruct_020e90c0::SetupRoamersForRound() {
+void RoamerTrapScene::SetupRoamersForRound() {
     s32 patternIndex = mRoundIndex;
     if (patternIndex >= 15) {
         s32 randomPick = (AdvanceRandomState(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15;
@@ -473,7 +474,7 @@ void UnkStruct_020e90c0::SetupRoamersForRound() {
     }
 }
 
-void UnkStruct_020e90c0::AdvanceRoamers() {
+void RoamerTrapScene::AdvanceRoamers() {
     for (s32 i = 0; i < 16; i++) {
         if (mRoamers[i].mIsActive != 0) {
             (this->*gRoamerStateAdvanceFuncs[mRoamers[i].mState])(i);
@@ -482,7 +483,7 @@ void UnkStruct_020e90c0::AdvanceRoamers() {
     }
 }
 
-void UnkStruct_020e90c0::AdvanceRoamerImage(s32 roamerIndex) {
+void RoamerTrapScene::AdvanceRoamerImage(s32 roamerIndex) {
     if (mRoamers[roamerIndex].mState >= 6) {
         return;
     }
@@ -497,7 +498,7 @@ void UnkStruct_020e90c0::AdvanceRoamerImage(s32 roamerIndex) {
     }
 }
 
-void UnkStruct_020e90c0::AdvanceSetupThenEnterMove(s32 roamerIndex) {
+void RoamerTrapScene::AdvanceSetupThenEnterMove(s32 roamerIndex) {
     mRoamers[roamerIndex].mIsVisible = 1;
     mRoamers[roamerIndex].mCounter = 96;
     mRoamers[roamerIndex].mUnk_19 = 0;
@@ -512,7 +513,7 @@ void UnkStruct_020e90c0::AdvanceSetupThenEnterMove(s32 roamerIndex) {
     }
 }
 
-void UnkStruct_020e90c0::AdvanceMoveUntilIntroEnds(s32 roamerIndex) {
+void RoamerTrapScene::AdvanceMoveUntilIntroEnds(s32 roamerIndex) {
     mRoamers[roamerIndex].mCounter = 0;
     MoveAlongAngle(roamerIndex);
     ReflectAtWalls(roamerIndex);
@@ -523,7 +524,7 @@ void UnkStruct_020e90c0::AdvanceMoveUntilIntroEnds(s32 roamerIndex) {
     }
 }
 
-void UnkStruct_020e90c0::EnterFadeForMovingRoamers() {
+void RoamerTrapScene::EnterFadeForMovingRoamers() {
     for (s32 i = 0; i < 16; i++) {
         if (mRoamers[i].mIsActive != 0) {
             if (mRoamers[i].mState == 1) {
@@ -533,7 +534,7 @@ void UnkStruct_020e90c0::EnterFadeForMovingRoamers() {
     }
 }
 
-void UnkStruct_020e90c0::MoveAlongAngle(s32 roamerIndex) {
+void RoamerTrapScene::MoveAlongAngle(s32 roamerIndex) {
     s32 tableOffset;
     tableOffset = (mRoamers[roamerIndex].mAngle >> 4) * 2;
     tableOffset += 1;
@@ -543,7 +544,7 @@ void UnkStruct_020e90c0::MoveAlongAngle(s32 roamerIndex) {
                                                               mRoamers[roamerIndex].mSpeed);
 }
 
-void UnkStruct_020e90c0::ReflectAtWalls(s32 roamerIndex) {
+void RoamerTrapScene::ReflectAtWalls(s32 roamerIndex) {
     s32 pixelColumn = mRoamers[roamerIndex].mPosX >> 12;
     s32 pixelRow = mRoamers[roamerIndex].mPosY >> 12;
     if (pixelColumn + 8 > 254) {
@@ -562,7 +563,7 @@ void UnkStruct_020e90c0::ReflectAtWalls(s32 roamerIndex) {
     }
 }
 
-void UnkStruct_020e90c0::AdvanceFadeThenEnterMoveAndTrap(s32 roamerIndex) {
+void RoamerTrapScene::AdvanceFadeThenEnterMoveAndTrap(s32 roamerIndex) {
     MoveAlongAngle(roamerIndex);
     ReflectAtWalls(roamerIndex);
     if (data_02080304[(mRoamers[roamerIndex].mAngle >> 4) * 2 + 1] >= 0) {
@@ -587,7 +588,7 @@ void UnkStruct_020e90c0::AdvanceFadeThenEnterMoveAndTrap(s32 roamerIndex) {
     mRoamers[roamerIndex].mUnk_1b = 1;
 }
 
-void UnkStruct_020e90c0::AdvanceMoveReverseAndTrap(s32 roamerIndex) {
+void RoamerTrapScene::AdvanceMoveReverseAndTrap(s32 roamerIndex) {
     MoveAndReflectIfSpeedKindNonZero(roamerIndex);
     ReverseAngleIfStrokeNear(roamerIndex);
     TrapIfStrokeAtPoints(roamerIndex);
@@ -598,7 +599,7 @@ void UnkStruct_020e90c0::AdvanceMoveReverseAndTrap(s32 roamerIndex) {
     }
 }
 
-void UnkStruct_020e90c0::AdvanceMoveAndTrapUntilTimer(s32 roamerIndex) {
+void RoamerTrapScene::AdvanceMoveAndTrapUntilTimer(s32 roamerIndex) {
     if (mRoamers[roamerIndex].mCounter != 0) {
         mRoamers[roamerIndex].mCounter--;
         if ((s16) mRoamers[roamerIndex].mCounter <= 0) {
@@ -617,7 +618,7 @@ void UnkStruct_020e90c0::AdvanceMoveAndTrapUntilTimer(s32 roamerIndex) {
     TrapIfStrokeAtPoints(roamerIndex);
 }
 
-void UnkStruct_020e90c0::AdvanceTimerThenAddBurstAndRemove(s32 roamerIndex) {
+void RoamerTrapScene::AdvanceTimerThenAddBurstAndRemove(s32 roamerIndex) {
     if (mState != 4) {
         return;
     }
@@ -633,7 +634,7 @@ void UnkStruct_020e90c0::AdvanceTimerThenAddBurstAndRemove(s32 roamerIndex) {
     }
 }
 
-void UnkStruct_020e90c0::AdvanceFadeThenEnterReverseTimer(s32 roamerIndex) {
+void RoamerTrapScene::AdvanceFadeThenEnterReverseTimer(s32 roamerIndex) {
     if (mRoamers[roamerIndex].mSoundTimer != 0) {
         mRoamers[roamerIndex].mSoundTimer--;
         if (mRoamers[roamerIndex].mSoundTimer == 0 && mRoamers[roamerIndex].mIsSoundRoamer != 0) {
@@ -677,7 +678,7 @@ void UnkStruct_020e90c0::AdvanceFadeThenEnterReverseTimer(s32 roamerIndex) {
     mRoamers[roamerIndex].mState = 7;
 }
 
-void UnkStruct_020e90c0::AdvanceTimerThenReverseAndFade(s32 roamerIndex) {
+void RoamerTrapScene::AdvanceTimerThenReverseAndFade(s32 roamerIndex) {
     if (mRoamers[roamerIndex].mSoundTimer != 0) {
         mRoamers[roamerIndex].mSoundTimer--;
         if (mRoamers[roamerIndex].mSoundTimer == 0) {
@@ -728,7 +729,7 @@ void UnkStruct_020e90c0::AdvanceTimerThenReverseAndFade(s32 roamerIndex) {
     }
 }
 
-void UnkStruct_020e90c0::MoveAndReflectIfSpeedKindNonZero(s32 roamerIndex) {
+void RoamerTrapScene::MoveAndReflectIfSpeedKindNonZero(s32 roamerIndex) {
     if (mRoamers[roamerIndex].mSpeedKind == 0) {
         return;
     }
@@ -736,7 +737,7 @@ void UnkStruct_020e90c0::MoveAndReflectIfSpeedKindNonZero(s32 roamerIndex) {
     ReflectAtWalls(roamerIndex);
 }
 
-void UnkStruct_020e90c0::ReverseAngleIfStrokeNear(s32 roamerIndex) {
+void RoamerTrapScene::ReverseAngleIfStrokeNear(s32 roamerIndex) {
     s32 pixelColumn;
     s32 pixelRow;
     s32 strokeCount = 0;
@@ -761,7 +762,7 @@ void UnkStruct_020e90c0::ReverseAngleIfStrokeNear(s32 roamerIndex) {
     mRoamers[roamerIndex].mAngle = mRoamers[roamerIndex].mAngle + 0x8000;
 }
 
-void UnkStruct_020e90c0::TrapIfStrokeAtPoints(s32 roamerIndex) {
+void RoamerTrapScene::TrapIfStrokeAtPoints(s32 roamerIndex) {
     if (mRoamers[roamerIndex].mIsTrapped != 0) {
         return;
     }
@@ -802,7 +803,7 @@ void UnkStruct_020e90c0::TrapIfStrokeAtPoints(s32 roamerIndex) {
     }
 }
 
-void UnkStruct_020e90c0::StartFreeRoamersLeaving() {
+void RoamerTrapScene::StartFreeRoamersLeaving() {
     s32 leavingCount = 0;
     for (s32 i = 0; i < 16; i++) {
         if (mRoamers[i].mIsActive != 0 && (u8) (mRoamers[i].mState + 253) <= 1) {
@@ -824,7 +825,7 @@ void UnkStruct_020e90c0::StartFreeRoamersLeaving() {
     }
 }
 
-void UnkStruct_020e90c0::DrawRoamers() {
+void RoamerTrapScene::DrawRoamers() {
     for (s32 i = 0; i < 16; i++) {
         if (mRoamers[i].mIsVisible != 0) {
             s32 pixelRow;
@@ -851,7 +852,7 @@ void UnkStruct_020e90c0::DrawRoamers() {
     }
 }
 
-void UnkStruct_020e90c0::EnterNumberingIfTimeUpOrAllTrapped() {
+void RoamerTrapScene::EnterNumberingIfTimeUpOrAllTrapped() {
     if (mSecondsRemaining == 0 && mIsDrawingEnabled != 0) {
         mIsSuccess = 0;
         mState = 3;
@@ -876,7 +877,7 @@ void UnkStruct_020e90c0::EnterNumberingIfTimeUpOrAllTrapped() {
     mIsSuccess = 1;
 }
 
-void UnkStruct_020e90c0::EnableDrawingAfterFadeIn() {
+void RoamerTrapScene::EnableDrawingAfterFadeIn() {
     if (mIsDrawingEnabled != 0) {
         return;
     }
@@ -894,7 +895,7 @@ void UnkStruct_020e90c0::EnableDrawingAfterFadeIn() {
     mIsDrawingEnabled++;
 }
 
-void UnkStruct_020e90c0::AddMarker(s32 roamerIndex) {
+void RoamerTrapScene::AddMarker(s32 roamerIndex) {
     for (s32 i = 0; i < 16; i++) {
         if (mMarkers[i].mIsActive == 0) {
             mMarkers[i].mIsActive = 1;
@@ -907,7 +908,7 @@ void UnkStruct_020e90c0::AddMarker(s32 roamerIndex) {
     }
 }
 
-void UnkStruct_020e90c0::AdvanceMarkers() {
+void RoamerTrapScene::AdvanceMarkers() {
     for (s32 i = 0; i < 16; i++) {
         if (mMarkers[i].mIsActive != 0) {
             if (mMarkers[i].mTimer != 0) {
@@ -923,7 +924,7 @@ void UnkStruct_020e90c0::AdvanceMarkers() {
     }
 }
 
-void UnkStruct_020e90c0::DrawMarkers() {
+void RoamerTrapScene::DrawMarkers() {
     for (s32 i = 0; i < 16; i++) {
         if (mMarkers[i].mIsVisible != 0) {
             s32 pixelColumn = mMarkers[i].mPosX >> 12;
@@ -939,7 +940,7 @@ void UnkStruct_020e90c0::DrawMarkers() {
     }
 }
 
-void UnkStruct_020e90c0::StartCountdownIfDrawingEnabled() {
+void RoamerTrapScene::StartCountdownIfDrawingEnabled() {
     if (mIsDrawingEnabled == 0) {
         return;
     }
@@ -957,7 +958,7 @@ void UnkStruct_020e90c0::StartCountdownIfDrawingEnabled() {
     func_ov130_021232a8(65);
 }
 
-void UnkStruct_020e90c0::AdvanceCountdown() {
+void RoamerTrapScene::AdvanceCountdown() {
     if (mIsCountdownStarted == 0) {
         return;
     }
@@ -983,7 +984,7 @@ void UnkStruct_020e90c0::AdvanceCountdown() {
     }
 }
 
-void UnkStruct_020e90c0::DrawCountdown() {
+void RoamerTrapScene::DrawCountdown() {
     if (mIsCountdownShown == 0) {
         return;
     }
@@ -991,7 +992,7 @@ void UnkStruct_020e90c0::DrawCountdown() {
     DrawMatrixEntryOnUpperAsIs(data_ov128_02100dec[3], 128, 72, 0);
 }
 
-void UnkStruct_020e90c0::AddBurst(s32 roamerIndex) {
+void RoamerTrapScene::AddBurst(s32 roamerIndex) {
     for (s32 i = 0; i < 16; i++) {
         if (mBursts[i].mIsActive == 0) {
             mBursts[i].mPosX = mRoamers[roamerIndex].mPosX;
@@ -1005,7 +1006,7 @@ void UnkStruct_020e90c0::AddBurst(s32 roamerIndex) {
     }
 }
 
-void UnkStruct_020e90c0::AdvanceBursts() {
+void RoamerTrapScene::AdvanceBursts() {
     for (s32 i = 0; i < 16; i++) {
         if (mBursts[i].mIsActive != 0) {
             mBursts[i].mImageShownFrames++;
@@ -1022,7 +1023,7 @@ void UnkStruct_020e90c0::AdvanceBursts() {
     }
 }
 
-void UnkStruct_020e90c0::DrawBursts() {
+void RoamerTrapScene::DrawBursts() {
     for (s32 i = 0; i < 16; i++) {
         if (mBursts[i].mIsVisible != 0) {
             DrawEntriesOnLower(data_ov127_020b35a8[mBursts[i].mImageIndex], mBursts[i].mPosX >> 12,
@@ -1031,7 +1032,7 @@ void UnkStruct_020e90c0::DrawBursts() {
     }
 }
 
-void UnkStruct_020e90c0::AddOrderNumbersForTrapped() {
+void RoamerTrapScene::AddOrderNumbersForTrapped() {
     for (s32 i = 0; i < 16; i++) {
         if (mRoamers[i].mIsActive != 0 && mRoamers[i].mState == 5) {
             AddOrderNumber(i);
@@ -1039,7 +1040,7 @@ void UnkStruct_020e90c0::AddOrderNumbersForTrapped() {
     }
 }
 
-void UnkStruct_020e90c0::AddOrderNumber(s32 roamerIndex) {
+void RoamerTrapScene::AddOrderNumber(s32 roamerIndex) {
     for (s32 i = 0; i < 16; i++) {
         if (mOrderNumbers[i].mIsActive == 0) {
             mOrderNumbers[i].mIsActive = 1;
@@ -1054,7 +1055,7 @@ void UnkStruct_020e90c0::AddOrderNumber(s32 roamerIndex) {
     }
 }
 
-void UnkStruct_020e90c0::AdvanceOrderNumbers() {
+void RoamerTrapScene::AdvanceOrderNumbers() {
     for (s32 i = 0; i < 16; i++) {
         if (mOrderNumbers[i].mIsActive != 0) {
             if (mOrderNumbers[i].mStep == 0) {
@@ -1087,7 +1088,7 @@ void UnkStruct_020e90c0::AdvanceOrderNumbers() {
     }
 }
 
-BOOL UnkStruct_020e90c0::IsAnyOrderNumberBusy() {
+BOOL RoamerTrapScene::IsAnyOrderNumberBusy() {
     s32 busyCount = 0;
     for (s32 i = 0; i < 16; i++) {
         if (mOrderNumbers[i].mIsActive != 0 && mOrderNumbers[i].mStep != 2) {
@@ -1097,14 +1098,14 @@ BOOL UnkStruct_020e90c0::IsAnyOrderNumberBusy() {
     return busyCount != 0;
 }
 
-void UnkStruct_020e90c0::ClearOrderNumbers() {
+void RoamerTrapScene::ClearOrderNumbers() {
     for (s32 i = 0; i < 16; i++) {
         mOrderNumbers[i].mIsActive = 0;
         mOrderNumbers[i].mIsVisible = 0;
     }
 }
 
-void UnkStruct_020e90c0::DrawOrderNumbers() {
+void RoamerTrapScene::DrawOrderNumbers() {
     for (s32 i = 0; i < 16; i++) {
         if (mOrderNumbers[i].mIsVisible != 0) {
             s32 pixelColumn = mOrderNumbers[i].mPosX >> 12;
@@ -1120,19 +1121,19 @@ void UnkStruct_020e90c0::DrawOrderNumbers() {
     }
 }
 
-void UnkStruct_020e90c0::ClearIntroActor() {
+void RoamerTrapScene::ClearIntroActor() {
     mIntroActors[0].mIsVisible = 0;
     mIntroActors[0].mIsActive = 0;
 }
 
-void UnkStruct_020e90c0::StartIntroActor() {
+void RoamerTrapScene::StartIntroActor() {
     mIntroActors[0].mPosX = 0xa0000;
     mIntroActors[0].mPosY = 0x60000;
     mIntroActors[0].mIsActive = 1;
     mIntroActors[0].mIsVisible = 1;
     mIntroActors[0].mState = 0;
     mIntroActors[0].mImageIndex = 0;
-    mIntroActors[0].mUnk_10 = 0;
+    mIntroActors[0].mAngle = 0;
     mIntroActors[0].mImageShownFrames = 0;
     mIntroActors[0].mCounter = 0;
     mIntroActors[0].mUnk_1b = 0;
@@ -1140,20 +1141,20 @@ void UnkStruct_020e90c0::StartIntroActor() {
     mIntroActors[0].mStep = 0;
 }
 
-void UnkStruct_020e90c0::AdvanceIntroActor() {
+void RoamerTrapScene::AdvanceIntroActor() {
     if (mIntroActors[0].mIsActive == 0) {
         return;
     }
     (this->*gIntroActorStateAdvanceFuncs[mIntroActors[0].mState])(0);
 }
 
-void UnkStruct_020e90c0::AdvanceStartThenEnterMoveIn(s32 actorIndex) {
+void RoamerTrapScene::AdvanceStartThenEnterMoveIn(s32 actorIndex) {
     mIntroActors[actorIndex].mState = 1;
     mIntroActors[actorIndex].mCounter = 64;
     mIntroActors[actorIndex].mVelocityX = -0xb00;
 }
 
-void UnkStruct_020e90c0::AdvanceMoveInThenEnterPose(s32 actorIndex) {
+void RoamerTrapScene::AdvanceMoveInThenEnterPose(s32 actorIndex) {
     mIntroActors[actorIndex].mImageShownFrames++;
     if (mIntroActors[actorIndex].mImageShownFrames >= 8) {
         mIntroActors[actorIndex].mImageShownFrames = 0;
@@ -1183,7 +1184,7 @@ void UnkStruct_020e90c0::AdvanceMoveInThenEnterPose(s32 actorIndex) {
     mIntroActors[actorIndex].mVelocityX = 0;
 }
 
-void UnkStruct_020e90c0::AdvanceStandThenEnterLower(s32 actorIndex) {
+void RoamerTrapScene::AdvanceStandThenEnterLower(s32 actorIndex) {
     mIntroActors[actorIndex].mImageShownFrames++;
     if (mIntroActors[actorIndex].mImageShownFrames < 8) {
         return;
@@ -1202,7 +1203,7 @@ void UnkStruct_020e90c0::AdvanceStandThenEnterLower(s32 actorIndex) {
     func_ov130_021232a8(0x17c);
 }
 
-void UnkStruct_020e90c0::AdvanceLowerThenRise(s32 actorIndex) {
+void RoamerTrapScene::AdvanceLowerThenRise(s32 actorIndex) {
     if (mIntroActors[actorIndex].mStep == 0) {
         mIntroActors[actorIndex].mCounter++;
         mIntroActors[actorIndex].mPosY += mIntroActors[actorIndex].mVelocityY;
@@ -1235,7 +1236,7 @@ void UnkStruct_020e90c0::AdvanceLowerThenRise(s32 actorIndex) {
     }
 }
 
-void UnkStruct_020e90c0::AdvanceTimerThenEndIntro(s32 actorIndex) {
+void RoamerTrapScene::AdvanceTimerThenEndIntro(s32 actorIndex) {
     if (mIntroActors[actorIndex].mCounter != 0) {
         mIntroActors[actorIndex].mCounter--;
         return;
@@ -1252,36 +1253,36 @@ void UnkStruct_020e90c0::AdvanceTimerThenEndIntro(s32 actorIndex) {
     func_ov130_021232a8(0x178);
 }
 
-void UnkStruct_020e90c0::DrawIntroActor() {
+void RoamerTrapScene::DrawIntroActor() {
     if (mIntroActors[0].mIsVisible == 0) {
         return;
     }
     AddOamEntriesWithScaleAndAngle(0, data_ov127_020b45e0[mIntroActors[0].mImageIndex], mIntroActors[0].mPosX >> 12,
-                                   mIntroActors[0].mPosY >> 12, -1, 0, 0x1000, 0x1000, mIntroActors[0].mUnk_10, -1);
+                                   mIntroActors[0].mPosY >> 12, -1, 0, 0x1000, 0x1000, mIntroActors[0].mAngle, -1);
 }
 
-void UnkStruct_020e90c0::HideIntroImage() {
+void RoamerTrapScene::HideIntroImage() {
     mUnk_2a88 = 0;
     mIsIntroImageVisible = 0;
 }
 
-void UnkStruct_020e90c0::ShowIntroImage() {
+void RoamerTrapScene::ShowIntroImage() {
     mIntroImagePosX = 0x50000;
     mIntroImagePosY = 0x40000;
     mUnk_2a88 = 1;
     mIsIntroImageVisible = 1;
 }
 
-void UnkStruct_020e90c0::func_ov128_020e9be4() {}
+void RoamerTrapScene::NopIntro() {}
 
-void UnkStruct_020e90c0::DrawIntroImage() {
+void RoamerTrapScene::DrawIntroImage() {
     if (mIsIntroImageVisible == 0) {
         return;
     }
     DrawEntriesOnUpper(data_ov127_020b45ac, mIntroImagePosX >> 12, mIntroImagePosY >> 12, -1, -1);
 }
 
-void UnkStruct_020e90c0::AdvanceBlink() {
+void RoamerTrapScene::AdvanceBlink() {
     if (mBlinkStep >= 8) {
         return;
     }
@@ -1300,12 +1301,12 @@ void UnkStruct_020e90c0::AdvanceBlink() {
     }
 }
 
-void UnkStruct_020e90c0::ClearDasher() {
+void RoamerTrapScene::ClearDasher() {
     mDashers[0].mIsActive = 0;
     mDashers[0].mIsVisible = 0;
 }
 
-void UnkStruct_020e90c0::StartDasher() {
+void RoamerTrapScene::StartDasher() {
     mDashers[0].mIsActive = 1;
     mDashers[0].mPosX = 0x80000;
     mDashers[0].mPosY = 0x100000;
@@ -1320,14 +1321,14 @@ void UnkStruct_020e90c0::StartDasher() {
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 12, 12, 16);
 }
 
-void UnkStruct_020e90c0::AdvanceDasher() {
+void RoamerTrapScene::AdvanceDasher() {
     if (mDashers[0].mIsActive == 0) {
         return;
     }
     (this->*gDasherStateAdvanceFuncs[mDashers[0].mState])(0);
 }
 
-void UnkStruct_020e90c0::AdvanceRiseThenEnterTimer(s32 dasherIndex) {
+void RoamerTrapScene::AdvanceRiseThenEnterTimer(s32 dasherIndex) {
     mDashers[dasherIndex].mIsVisible = 1;
     mDashers[dasherIndex].mPosY += mDashers[dasherIndex].mVelocityY;
     mDashers[dasherIndex].mVelocityY -= 0x100;
@@ -1341,7 +1342,7 @@ void UnkStruct_020e90c0::AdvanceRiseThenEnterTimer(s32 dasherIndex) {
     OpenButton(13, 128, 64, 1, -1, 16);
 }
 
-void UnkStruct_020e90c0::AdvanceTimerThenEnterRandomRun(s32 dasherIndex) {
+void RoamerTrapScene::AdvanceTimerThenEnterRandomRun(s32 dasherIndex) {
     u8 standIndex = mDashers[dasherIndex].mImageIndex - 8;
     if (standIndex < 2) {
         mDashers[dasherIndex].mImageShownFrames++;
@@ -1374,7 +1375,7 @@ void UnkStruct_020e90c0::AdvanceTimerThenEnterRandomRun(s32 dasherIndex) {
     }
 }
 
-void UnkStruct_020e90c0::AdvanceRunLeft(s32 dasherIndex) {
+void RoamerTrapScene::AdvanceRunLeft(s32 dasherIndex) {
     mDashers[dasherIndex].mImageShownFrames++;
     if (mDashers[dasherIndex].mImageShownFrames >= 4) {
         mDashers[dasherIndex].mImageShownFrames = 0;
@@ -1407,7 +1408,7 @@ void UnkStruct_020e90c0::AdvanceRunLeft(s32 dasherIndex) {
     }
 }
 
-void UnkStruct_020e90c0::AdvanceRunRight(s32 dasherIndex) {
+void RoamerTrapScene::AdvanceRunRight(s32 dasherIndex) {
     mDashers[dasherIndex].mImageShownFrames++;
     if (mDashers[dasherIndex].mImageShownFrames >= 4) {
         mDashers[dasherIndex].mImageShownFrames = 0;
@@ -1440,7 +1441,7 @@ void UnkStruct_020e90c0::AdvanceRunRight(s32 dasherIndex) {
     }
 }
 
-void UnkStruct_020e90c0::AdvanceTimerThenEnterOppositeRun(s32 dasherIndex) {
+void RoamerTrapScene::AdvanceTimerThenEnterOppositeRun(s32 dasherIndex) {
     if (mDashers[dasherIndex].mIsStopRequested != 0) {
         mDashers[dasherIndex].mState = 6;
         return;
@@ -1463,7 +1464,7 @@ void UnkStruct_020e90c0::AdvanceTimerThenEnterOppositeRun(s32 dasherIndex) {
     }
 }
 
-void UnkStruct_020e90c0::AdvanceRunOutThenEnterStop(s32 dasherIndex) {
+void RoamerTrapScene::AdvanceRunOutThenEnterStop(s32 dasherIndex) {
     mDashers[dasherIndex].mImageShownFrames++;
     if (mDashers[dasherIndex].mImageShownFrames >= 8) {
         mDashers[dasherIndex].mImageShownFrames = 0;
@@ -1493,7 +1494,7 @@ void UnkStruct_020e90c0::AdvanceRunOutThenEnterStop(s32 dasherIndex) {
     }
 }
 
-void UnkStruct_020e90c0::AdvanceStopAndLoadImages(s32 dasherIndex) {
+void RoamerTrapScene::AdvanceStopAndLoadImages(s32 dasherIndex) {
     mDashers[dasherIndex].mVelocityX = 0;
     mDashers[dasherIndex].mVelocityY = 0;
     mDashers[dasherIndex].mIsVisible = 0;
@@ -1503,9 +1504,9 @@ void UnkStruct_020e90c0::AdvanceStopAndLoadImages(s32 dasherIndex) {
     FreeBlockIfNotNull(fileData);
 }
 
-void UnkStruct_020e90c0::func_ov128_020e9344(s32 a) {}
+void RoamerTrapScene::func_ov128_020e9344(s32 a) {}
 
-void UnkStruct_020e90c0::AdvanceEndPoseRiseThenImages(s32 dasherIndex) {
+void RoamerTrapScene::AdvanceEndPoseRiseThenImages(s32 dasherIndex) {
     if ((mDashers[dasherIndex].mPosY >> 12) == 192) {
         mDashers[dasherIndex].mImageShownFrames++;
         if (mIsSuccess != 0) {
@@ -1543,7 +1544,7 @@ void UnkStruct_020e90c0::AdvanceEndPoseRiseThenImages(s32 dasherIndex) {
     }
 }
 
-void UnkStruct_020e90c0::DrawDasher() {
+void RoamerTrapScene::DrawDasher() {
     if (mDashers[0].mIsVisible == 0) {
         return;
     }
@@ -1553,17 +1554,17 @@ void UnkStruct_020e90c0::DrawDasher() {
     if (mDashers[0].mIsMovingRight != 0) {
         imageIndex += 4;
     }
-    DrawEntriesOnUpper(mDashers[0].mState == 8 ? data_ov128_0210245c[imageIndex] : data_ov128_02101590[imageIndex],
+    DrawEntriesOnUpper(mDashers[0].mState == 8 ? gDasherEndPoseImages[imageIndex] : gDasherImages[imageIndex],
                        pixelColumn, pixelRow, -1, -1);
 }
 
-void UnkStruct_020e90c0::RequestDasherStop() {
+void RoamerTrapScene::RequestDasherStop() {
     if (mDashers[0].mIsActive != 0) {
         mDashers[0].mIsStopRequested = 1;
     }
 }
 
-void UnkStruct_020e90c0::EnterDasherEndPose() {
+void RoamerTrapScene::EnterDasherEndPose() {
     if (mIsSuccess != 0) {
         mDashers[0].mImageIndex = 3;
     } else {
@@ -1580,23 +1581,23 @@ void UnkStruct_020e90c0::EnterDasherEndPose() {
 }
 
 static inline Unk020e90c0Fn func_ov128_020e93a4_inline() {
-    return &UnkStruct_020e90c0::AdvanceRunOutThenEnterStop;
+    return &RoamerTrapScene::AdvanceRunOutThenEnterStop;
 }
 
 static inline Unk020e90c0Fn func_ov128_020eb49c_inline() {
-    return &UnkStruct_020e90c0::AdvanceFadeThenEnterMoveAndTrap;
+    return &RoamerTrapScene::AdvanceFadeThenEnterMoveAndTrap;
 }
 
 static inline Unk020e90c0Fn func_ov128_020eb420_inline() {
-    return &UnkStruct_020e90c0::AdvanceMoveReverseAndTrap;
+    return &RoamerTrapScene::AdvanceMoveReverseAndTrap;
 }
 
 static inline Unk020e90c0Fn func_ov128_020eb354_inline() {
-    return &UnkStruct_020e90c0::AdvanceMoveAndTrapUntilTimer;
+    return &RoamerTrapScene::AdvanceMoveAndTrapUntilTimer;
 }
 
 static inline Unk020e90c0Fn func_ov128_020eb2d4_inline() {
-    return &UnkStruct_020e90c0::AdvanceTimerThenAddBurstAndRemove;
+    return &RoamerTrapScene::AdvanceTimerThenAddBurstAndRemove;
 }
 
 Unk020e90c0FnB gRoundStateAdvanceFuncs[5] = {func_ov128_020ec258_inline(), func_ov128_020ec238_inline(),
@@ -1604,35 +1605,35 @@ Unk020e90c0FnB gRoundStateAdvanceFuncs[5] = {func_ov128_020ec258_inline(), func_
                                              func_ov128_020ebf58_inline()};
 
 static inline Unk020e90c0Fn func_ov128_020eae98_inline() {
-    return &UnkStruct_020e90c0::AdvanceTimerThenReverseAndFade;
+    return &RoamerTrapScene::AdvanceTimerThenReverseAndFade;
 }
 
 static inline Unk020e90c0FnB func_ov128_020ec258_inline() {
-    return &UnkStruct_020e90c0::AdvanceStartThenEnterIntro;
+    return &RoamerTrapScene::AdvanceStartThenEnterIntro;
 }
 
 static inline Unk020e90c0Fn func_ov128_020e96ac_inline() {
-    return &UnkStruct_020e90c0::AdvanceRunLeft;
+    return &RoamerTrapScene::AdvanceRunLeft;
 }
 
 static inline Unk020e90c0Fn func_ov128_020ea0c8_inline() {
-    return &UnkStruct_020e90c0::AdvanceStartThenEnterMoveIn;
+    return &RoamerTrapScene::AdvanceStartThenEnterMoveIn;
 }
 
 static inline Unk020e90c0FnB func_ov128_020ec054_inline() {
-    return &UnkStruct_020e90c0::AdvanceNumberingThenEnterResult;
+    return &RoamerTrapScene::AdvanceNumberingThenEnterResult;
 }
 
 static inline Unk020e90c0Fn func_ov128_020e9ed0_inline() {
-    return &UnkStruct_020e90c0::AdvanceStandThenEnterLower;
+    return &RoamerTrapScene::AdvanceStandThenEnterLower;
 }
 
 static inline Unk020e90c0FnB func_ov128_020ec238_inline() {
-    return &UnkStruct_020e90c0::AdvanceIntro;
+    return &RoamerTrapScene::AdvanceIntro;
 }
 
 static inline Unk020e90c0Fn func_ov128_020e9344_inline() {
-    return &UnkStruct_020e90c0::func_ov128_020e9344;
+    return &RoamerTrapScene::func_ov128_020e9344;
 }
 
 Unk020e90c0Fn gRoamerStateAdvanceFuncs[8] = {func_ov128_020eb82c_inline(), func_ov128_020eb7b0_inline(),
@@ -1641,23 +1642,23 @@ Unk020e90c0Fn gRoamerStateAdvanceFuncs[8] = {func_ov128_020eb82c_inline(), func_
                                              func_ov128_020eb0dc_inline(), func_ov128_020eae98_inline()};
 
 static inline Unk020e90c0FnB func_ov128_020ec1ac_inline() {
-    return &UnkStruct_020e90c0::AdvanceDrawingAndCountdown;
+    return &RoamerTrapScene::AdvanceDrawingAndCountdown;
 }
 
 static inline Unk020e90c0Fn func_ov128_020eb82c_inline() {
-    return &UnkStruct_020e90c0::AdvanceSetupThenEnterMove;
+    return &RoamerTrapScene::AdvanceSetupThenEnterMove;
 }
 
 static inline Unk020e90c0Fn func_ov128_020e9348_inline() {
-    return &UnkStruct_020e90c0::AdvanceStopAndLoadImages;
+    return &RoamerTrapScene::AdvanceStopAndLoadImages;
 }
 
 static inline Unk020e90c0Fn func_ov128_020e9960_inline() {
-    return &UnkStruct_020e90c0::AdvanceRiseThenEnterTimer;
+    return &RoamerTrapScene::AdvanceRiseThenEnterTimer;
 }
 
 static inline Unk020e90c0Fn func_ov128_020eb0dc_inline() {
-    return &UnkStruct_020e90c0::AdvanceFadeThenEnterReverseTimer;
+    return &RoamerTrapScene::AdvanceFadeThenEnterReverseTimer;
 }
 
 Unk020e90c0Fn gIntroActorStateAdvanceFuncs[5] = {func_ov128_020ea0c8_inline(), func_ov128_020e9f6c_inline(),
@@ -1665,36 +1666,36 @@ Unk020e90c0Fn gIntroActorStateAdvanceFuncs[5] = {func_ov128_020ea0c8_inline(), f
                                                  func_ov128_020e9c98_inline()};
 
 static inline Unk020e90c0FnB func_ov128_020ebf58_inline() {
-    return &UnkStruct_020e90c0::AdvanceResultTimerThenChangeTally;
+    return &RoamerTrapScene::AdvanceResultTimerThenChangeTally;
 }
 
 static inline Unk020e90c0Fn func_ov128_020e9d44_inline() {
-    return &UnkStruct_020e90c0::AdvanceLowerThenRise;
+    return &RoamerTrapScene::AdvanceLowerThenRise;
 }
 
 static inline Unk020e90c0Fn func_ov128_020e94b8_inline() {
-    return &UnkStruct_020e90c0::AdvanceTimerThenEnterOppositeRun;
+    return &RoamerTrapScene::AdvanceTimerThenEnterOppositeRun;
 }
 
 static inline Unk020e90c0Fn func_ov128_020eb7b0_inline() {
-    return &UnkStruct_020e90c0::AdvanceMoveUntilIntroEnds;
+    return &RoamerTrapScene::AdvanceMoveUntilIntroEnds;
 }
 
 static inline Unk020e90c0Fn func_ov128_020e9588_inline() {
-    return &UnkStruct_020e90c0::AdvanceRunRight;
+    return &RoamerTrapScene::AdvanceRunRight;
 }
 
 static inline Unk020e90c0Fn func_ov128_020e91f8_inline() {
-    return &UnkStruct_020e90c0::AdvanceEndPoseRiseThenImages;
+    return &RoamerTrapScene::AdvanceEndPoseRiseThenImages;
 }
 
 static inline Unk020e90c0Fn func_ov128_020e9f6c_inline() {
-    return &UnkStruct_020e90c0::AdvanceMoveInThenEnterPose;
+    return &RoamerTrapScene::AdvanceMoveInThenEnterPose;
 }
 
 s32 data_ov128_02100510[2] = {0x19, 0x2f};
 static inline Unk020e90c0Fn func_ov128_020e97e8_inline() {
-    return &UnkStruct_020e90c0::AdvanceTimerThenEnterRandomRun;
+    return &RoamerTrapScene::AdvanceTimerThenEnterRandomRun;
 }
 
 Unk020e90c0Fn gDasherStateAdvanceFuncs[9] = {

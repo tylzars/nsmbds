@@ -38,7 +38,7 @@
   set to 0 again, and the mask is `1 << i` at each use; a new local for either takes its register before the pointer
   (Sanbo::func_ov023_0213c8f8).
 - The arguments of a call loaded at the start of a loop's body, mixed, in other registers -> every argument in a local
-  declared first in the block and set in the order of the loads (UnkStruct_020e90c0::DrawRoamers,
+  declared first in the block and set in the order of the loads (RoamerTrapScene::DrawRoamers,
   MultiRoamerTrapScene::DrawRoamers, where the byte offset `n * 4` is also a local, used for the second table).
 - Two spilled values with each other's stack slots, one loaded from a byte -> the byte's local is a `u32`, declared
   after the others (UpdateZoom).
@@ -588,7 +588,7 @@
   (UnkStruct_020c2740::DrawVertexGrid, MultiRibbon::DrawVertexGrid).
 - Two coordinates of a nested loop, the parts made from the outer counter not taken out of the inner loop -> both made
   in the inner loop from the parameters (`s32 y = b - 1 + i;`, `s32 y = b - k + i;`), no counter beside `i`
-  (UnkStruct_020f53e4::PlotBandPixel, MultiRoamerTrapScene::func_v18, UnkStruct_020e90c0::func_v18).
+  (UnkStruct_020f53e4::PlotBandPixel, MultiRoamerTrapScene::func_v18, RoamerTrapScene::func_v18).
 - `d += 16` folded into the calls of the loop after it, where it should stay before the loop -> a second local `e = d;`
   for the loop (UnkStruct_020e41d4::DrawLifeIcons).
 - The shifts of a 16-bit loop value and of its limit mixed in another order -> the limit in an s32 local (`h = (s16) g;`
@@ -852,7 +852,7 @@
   inlines with `s16` parameters that cast to `(u16)` and store (a pair, a pair and a third value, a pair), the texcoord
   constants split into their two halves, the values in `s16` locals from signed members, no packed `u16` or `u32`
   locals, the last position in a local of its own (AngledCapDrawer::DrawAtAngle,
-  RideHeightCapDrawer::DrawAtPosition, UnkStruct_ov049_02146c60::func_ov049_02146c60,
+  RideHeightCapDrawer::DrawAtPosition, PlainRideHeightDrawer::DrawCapAtPosition,
   SpringCapDrawer::DrawWithDisplacement, LiftDrawer::DrawSegments,
   CloudSurfaceDrawer::DrawSurface, ThreePartQuad::DrawQuadsOfLength,
   NinePartQuad::DrawTexturedQuad). Where the first use must not go through an inline, its store is written out and the

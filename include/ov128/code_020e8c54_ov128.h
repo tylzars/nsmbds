@@ -5,16 +5,16 @@
 
 class GridScene;
 
-class UnkStruct_020e90c0;
-typedef void (UnkStruct_020e90c0::*Unk020e90c0Fn)(s32);
+class RoamerTrapScene;
+typedef void (RoamerTrapScene::*Unk020e90c0Fn)(s32);
 
 extern const u8 gDasherFirstRunStates[];
 extern const u16 gDasherStandFrameCounts[];
 extern const u8 gIntroActorStandImages[];
 extern const u8 gIntroActorMoveImages[];
 extern const u16 gBlinkStepFrameCounts[];
-extern OamSourceEntry *data_ov128_02101590[];
-extern OamSourceEntry *data_ov128_0210245c[];
+extern OamSourceEntry *gDasherImages[];
+extern OamSourceEntry *gDasherEndPoseImages[];
 extern Unk020e90c0Fn gIntroActorStateAdvanceFuncs[];
 extern Unk020e90c0Fn gDasherStateAdvanceFuncs[];
 extern void *data_ov127_020b45e0[];
@@ -24,7 +24,7 @@ struct IntroActor {
     /* 04 */ s32 mPosY;
     /* 08 */ s32 mVelocityX;
     /* 0c */ s32 mVelocityY;
-    /* 10 */ u16 mUnk_10;
+    /* 10 */ u16 mAngle;
     /* 12 */ u16 mImageShownFrames;
     /* 14 */ u16 mCounter;
     /* 16 */ u8 pad_16[0x2];
@@ -109,9 +109,10 @@ struct OrderNumber {
     /* 13 */ u8 mStep;
 };
 
-class UnkStruct_020e90c0 : public ValueTableScene {
+// RoamerTrapScene: a roamer is trapped when its centre and at least one of four other points are on stroke pixels.
+class RoamerTrapScene : public ValueTableScene {
 public:
-    virtual ~UnkStruct_020e90c0() {}
+    virtual ~RoamerTrapScene() {}
     virtual s32 TryInitOnCreate();
     void EnterDasherEndPose();
     void RequestDasherStop();
@@ -130,7 +131,7 @@ public:
     void ClearDasher();
     void AdvanceBlink();
     void DrawIntroImage();
-    void func_ov128_020e9be4();
+    void NopIntro();
     void ShowIntroImage();
     void HideIntroImage();
     void DrawIntroActor();
@@ -211,7 +212,7 @@ public:
     /* 2abc */ s32 mUnk_2abc;
     /* 2ac0 */ s32 mUnk_2ac0;
     /* 2ac4 */ u8 pad_2ac4[0x4];
-    /* 2ac8 */ s32 mUnk_2ac8;
+    /* 2ac8 */ s32 mPlayingStrokeSoundId;
     /* 2acc */ u16 mTimer;
     /* 2ace */ u16 mBlinkTimer;
     /* 2ad0 */ u16 mUnk_2ad0;

@@ -19,72 +19,72 @@ static inline void func_ov049_02146c60_inline3(s16 x, s16 y) {
     reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
 }
 
-void func_ov049_021471c4(void) {
+void LoadPlainRideHeightDrawerFiles(void) {
     LoadIKinokoAshib3UNsbtx();
     LoadIKinokoKukiU3Nsbtx();
 }
 
-BOOL UnkStruct_ov049_02146c60::func_ov049_021471a0() {
+BOOL PlainRideHeightDrawer::TryLocateTextures() {
     if (TryLocateIKinokoAshib3UTexture() == 0) {
-        return 0;
+        return FALSE;
     }
-    return mUnk_18.TryLocateIKinokoKukiU3Texture();
+    return mStalkBody.TryLocateIKinokoKukiU3Texture();
 }
 
-void UnkStruct_ov049_02146c60::func_ov049_02147174(s32 a, s32 b, s32 c) {
-    mUnk_2c = a;
-    mUnk_30 = b;
-    func_ov049_02146e04((b >> 1) + 0x10000, c);
-    mUnk_18.func_ov049_02146ff8();
+void PlainRideHeightDrawer::InitSizes(s32 maxHeight, s32 height, s32 widthIndex) {
+    mMaxHeight = maxHeight;
+    mHeight = height;
+    SetupWithOffsetAndWidthIndex((height >> 1) + 0x10000, widthIndex);
+    mStalkBody.SetupTextureParams();
 }
 
-void UnkStruct_ov049_02146c60::func_ov049_021470bc(Vector *a) {
+void PlainRideHeightDrawer::DrawAtPosition(Vector *drawPos) {
     reg_G3_MTX_PUSH = 0;
     {
-        Vector v1;
-        v1.x = a->x;
-        v1.y = a->y;
-        v1.z = a->z;
-        v1.y = v1.y + (mUnk_30 >> 1);
-        func_ov049_02146c60(&v1);
+        Vector capPos;
+        capPos.x = drawPos->x;
+        capPos.y = drawPos->y;
+        capPos.z = drawPos->z;
+        capPos.y = capPos.y + (mHeight >> 1);
+        DrawCapAtPosition(&capPos);
     }
     reg_G3_MTX_POP = 1;
-    Vector v2;
-    v2.x = a->x;
-    v2.y = a->y;
-    v2.z = a->z;
-    v2.z = v2.z - 0x400;
-    mUnk_18.func_ov049_02146ebc(&v2, mUnk_2c, mUnk_30);
+    Vector bodyPos;
+    bodyPos.x = drawPos->x;
+    bodyPos.y = drawPos->y;
+    bodyPos.z = drawPos->z;
+    bodyPos.z = bodyPos.z - 0x400;
+    mStalkBody.DrawWithHeights(&bodyPos, mMaxHeight, mHeight);
 }
 
-void UnkStruct_ov049_02146c60::func_ov049_02147094(s32 a) {
-    func_ov049_02146e58((a >> 1) + 0x10000);
-    mUnk_30 = a;
+void PlainRideHeightDrawer::SetHeight(s32 height) {
+    RefreshVertexYs((height >> 1) + 0x10000);
+    mHeight = height;
 }
 
 void LoadIKinokoKukiU3Nsbtx(void) {
     func_02009c64(0x541, 0);
 }
 
-BOOL UnkStruct_02146ebc::TryLocateIKinokoKukiU3Texture() {
-    return mUnk_00.LocateTexture(FindSlotFileData(0x541)) != 0;
+BOOL PlainRideHeightStalkBodyDrawer::TryLocateIKinokoKukiU3Texture() {
+    return mTextureHolder.LocateTexture(FindSlotFileData(0x541)) != 0;
 }
 
-void UnkStruct_02146ebc::func_ov049_02146ff8() {
-    u32 v1 = mUnk_00.GetTexImageParam(0);
-    mUnk_08 = v1;
-    mUnk_0c = ((v1 & -0x3900000) | (((v1 & 0xffff) + 0x20) & 0xffff)) | 0x820000;
-    mUnk_10 = mUnk_00.GetPlttBase(0);
+void PlainRideHeightStalkBodyDrawer::SetupTextureParams() {
+    u32 v1 = mTextureHolder.GetTexImageParam(0);
+    mSecondQuadTexImageParam = v1;
+    mFirstQuadTexImageParam = ((v1 & -0x3900000) | (((v1 & 0xffff) + 0x20) & 0xffff)) | 0x820000;
+    mTexPlttBase = mTextureHolder.GetPlttBase(0);
 }
 
-void UnkStruct_02146ebc::func_ov049_02146ebc(Vector *a, s32 b, s32 c) {
-    SetTranslateScaleAndAttr(*a, &gDrawScale);
-    u32 v1 = (u16) (b << 8 >> 16) << 16;
-    s32 v2 = c << 10 >> 16;
+void PlainRideHeightStalkBodyDrawer::DrawWithHeights(Vector *drawPos, s32 maxHeight, s32 height) {
+    SetTranslateScaleAndAttr(*drawPos, &gDrawScale);
+    u32 v1 = (u16) (maxHeight << 8 >> 16) << 16;
+    s32 v2 = height << 10 >> 16;
     u32 v3 = (u16) v2 << 16;
-    reg_G3_TEXPLTT_BASE = mUnk_10;
+    reg_G3_TEXPLTT_BASE = mTexPlttBase;
     s32 v4 = (u16) ((s16) (v2 + 0x400)) << 16;
-    reg_G3_TEXIMAGE_PARAM = mUnk_0c;
+    reg_G3_TEXIMAGE_PARAM = mFirstQuadTexImageParam;
     reg_G3_BEGIN_VTXS = 1;
     reg_G3_TEXCOORD = v1;
     reg_G3_VTX_16 = 0xfe00;
@@ -96,7 +96,7 @@ void UnkStruct_02146ebc::func_ov049_02146ebc(Vector *a, s32 b, s32 c) {
     reg_G3_TEXCOORD = 0;
     reg_G3_VTX_XY = v3 | 0xfe00;
     reg_G3_END_VTXS = 0;
-    reg_G3_TEXIMAGE_PARAM = mUnk_08;
+    reg_G3_TEXIMAGE_PARAM = mSecondQuadTexImageParam;
     reg_G3_BEGIN_VTXS = 1;
     reg_G3_TEXCOORD = 0x1000000;
     reg_G3_VTX_XY = v3 | 0xfe00;
@@ -113,59 +113,59 @@ void LoadIKinokoAshib3UNsbtx(void) {
     func_02009c64(0x533, 0);
 }
 
-BOOL UnkStruct_ov049_02146c60::TryLocateIKinokoAshib3UTexture() {
-    return mUnk_00.LocateTexture(FindSlotFileData(0x533)) != 0;
+BOOL PlainRideHeightDrawer::TryLocateIKinokoAshib3UTexture() {
+    return mTextureHolder.LocateTexture(FindSlotFileData(0x533)) != 0;
 }
 
-void UnkStruct_ov049_02146c60::func_ov049_02146e58(s32 a) {
-    mUnk_10 = (a + 0x11000) >> 6;
-    mUnk_12 = (a - 0x7000) >> 6;
+void PlainRideHeightDrawer::RefreshVertexYs(s32 offset) {
+    mTopVertexY = (offset + 0x11000) >> 6;
+    mBottomVertexY = (offset - 0x7000) >> 6;
 }
 
-void UnkStruct_ov049_02146c60::func_ov049_02146e04(s32 a, s32 b) {
-    func_ov049_02146e58(a);
-    s32 v1 = ((u32) (-b << 15) >> 6) - 0x400;
-    mUnk_14 = v1;
-    mUnk_16 = v1 + 0x400 + (b << 10);
-    WriteTextureParams(&mUnk_00, &mUnk_08, 0x50000, 0, 0);
+void PlainRideHeightDrawer::SetupWithOffsetAndWidthIndex(s32 offset, s32 widthIndex) {
+    RefreshVertexYs(offset);
+    s32 leftEdge = ((u32) (-widthIndex << 15) >> 6) - 0x400;
+    mLeftVertexX = leftEdge;
+    mMiddleEndVertexX = leftEdge + 0x400 + (widthIndex << 10);
+    WriteTextureParams(&mTextureHolder, &mTextureParams, 0x50000, 0, 0);
 }
 
-void UnkStruct_ov049_02146c60::func_ov049_02146c60(Vector *a) {
-    SetTranslateScaleAndAttr(*a, &gDrawScale);
-    SetTexImageParamAndPlttBase(&mUnk_08);
+void PlainRideHeightDrawer::DrawCapAtPosition(Vector *drawPos) {
+    SetTranslateScaleAndAttr(*drawPos, &gDrawScale);
+    SetTexImageParamAndPlttBase(&mTextureParams);
     reg_G3_BEGIN_VTXS = 1;
-    s16 v4 = mUnk_14;
-    s16 v5 = mUnk_10;
-    s16 v6 = mUnk_12;
-    s16 v8 = v4 + 0x400;
+    s16 leftEdge = mLeftVertexX;
+    s16 top = mTopVertexY;
+    s16 bottom = mBottomVertexY;
+    s16 v8 = leftEdge + 0x400;
     func_ov049_02146c60_inline1(0, 0);
-    func_ov049_02146c60_inline2(v4, v5, 0);
+    func_ov049_02146c60_inline2(leftEdge, top, 0);
     func_ov049_02146c60_inline1(0, 0x180);
-    func_ov049_02146c60_inline3(v4, v6);
+    func_ov049_02146c60_inline3(leftEdge, bottom);
     func_ov049_02146c60_inline1(0x100, 0x180);
-    func_ov049_02146c60_inline3(v8, v6);
+    func_ov049_02146c60_inline3(v8, bottom);
     func_ov049_02146c60_inline1(0x100, 0);
-    func_ov049_02146c60_inline3(v8, v5);
-    s16 v10 = mUnk_16;
+    func_ov049_02146c60_inline3(v8, top);
+    s16 v10 = mMiddleEndVertexX;
     while (v8 < v10) {
         func_ov049_02146c60_inline1(0x100, 0);
-        func_ov049_02146c60_inline3(v8, v5);
+        func_ov049_02146c60_inline3(v8, top);
         func_ov049_02146c60_inline1(0x100, 0x180);
-        func_ov049_02146c60_inline3(v8, v6);
+        func_ov049_02146c60_inline3(v8, bottom);
         v8 += 0x400;
         func_ov049_02146c60_inline1(0x200, 0x180);
-        func_ov049_02146c60_inline3(v8, v6);
+        func_ov049_02146c60_inline3(v8, bottom);
         func_ov049_02146c60_inline1(0x200, 0);
-        func_ov049_02146c60_inline3(v8, v5);
+        func_ov049_02146c60_inline3(v8, top);
     }
     func_ov049_02146c60_inline1(0x700, 0);
-    func_ov049_02146c60_inline3(v8, v5);
+    func_ov049_02146c60_inline3(v8, top);
     func_ov049_02146c60_inline1(0x700, 0x180);
-    func_ov049_02146c60_inline3(v8, v6);
+    func_ov049_02146c60_inline3(v8, bottom);
     v8 += 0x400;
     func_ov049_02146c60_inline1(0x800, 0x180);
-    func_ov049_02146c60_inline3(v8, v6);
+    func_ov049_02146c60_inline3(v8, bottom);
     func_ov049_02146c60_inline1(0x800, 0);
-    func_ov049_02146c60_inline3(v8, v5);
+    func_ov049_02146c60_inline3(v8, top);
     reg_G3_END_VTXS = 0;
 }

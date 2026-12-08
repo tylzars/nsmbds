@@ -290,13 +290,14 @@ public:
     /* 4c */ s32 mOffset;
 };
 
-class UnkStruct_02128218 : public MovingWidget {
+// LobbyKindButton: its screen answers a taken press by requesting the lobby screen with kind 0 or 3.
+class LobbyKindButton : public MovingWidget {
 public:
-    UnkStruct_02128218();
-    virtual ~UnkStruct_02128218();
+    LobbyKindButton();
+    virtual ~LobbyKindButton();
     virtual void DrawItem();
-    BOOL func_ov130_02128134();
-    void func_ov130_021281a8(s32 a);
+    BOOL TryTakeLobbyKindPress();
+    void InitLobbyKindButton(s32 a);
 
     /* 40 */ s32 mImageIndex;
 };
@@ -337,8 +338,8 @@ public:
     virtual s32 DrawObject();
 
     /* 64 */ BackButton mUnk_64;
-    /* c4 */ UnkStruct_02128218 mUnk_c4;
-    /* 108 */ UnkStruct_02128218 mUnk_108;
+    /* c4 */ LobbyKindButton mUnk_c4;
+    /* 108 */ LobbyKindButton mUnk_108;
     /* 14c */ s32 mUnk_14c;
 };
 
@@ -1117,7 +1118,7 @@ extern u8 data_ov130_02138a24[][2];
 
 extern s16 data_ov130_02138a30[][2];
 
-extern const u16 data_ov130_02137c28[2];
+extern const u16 gLobbyKindButtonImageIndices[2];
 
 extern s16 gStartButtonPosX[];
 

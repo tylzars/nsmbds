@@ -14,38 +14,40 @@ typedef void (PlainRideHeightMushroom::*Unk02148004FnB)();
 
 extern const ColliderParams gPlainRideHeightColliderParams;
 
-class UnkStruct_02146ebc {
+// PlainRideHeightStalkBodyDrawer: draws a quad as high as its last argument >> 6 and a quad 0x400 high above it.
+class PlainRideHeightStalkBodyDrawer {
 public:
-    void func_ov049_02146ebc(Vector *a, s32 b, s32 c);
-    void func_ov049_02146ff8();
+    void DrawWithHeights(Vector *a, s32 b, s32 c);
+    void SetupTextureParams();
     BOOL TryLocateIKinokoKukiU3Texture();
 
-    /* 00 */ UnkStruct_02018b68 mUnk_00;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ u32 mUnk_0c;
-    /* 10 */ u32 mUnk_10;
+    /* 00 */ UnkStruct_02018b68 mTextureHolder;
+    /* 08 */ u32 mSecondQuadTexImageParam;
+    /* 0c */ u32 mFirstQuadTexImageParam;
+    /* 10 */ u32 mTexPlttBase;
 };
 
-class UnkStruct_ov049_02146c60 {
+// PlainRideHeightDrawer: the cap quad members, a PlainRideHeightStalkBodyDrawer and the two heights it is drawn with.
+class PlainRideHeightDrawer {
 public:
-    void func_ov049_02146c60(Vector *a);
-    void func_ov049_02146e04(s32 a, s32 b);
-    void func_ov049_02146e58(s32 a);
+    void DrawCapAtPosition(Vector *a);
+    void SetupWithOffsetAndWidthIndex(s32 a, s32 b);
+    void RefreshVertexYs(s32 a);
     BOOL TryLocateIKinokoAshib3UTexture();
-    void func_ov049_02147094(s32 a);
-    void func_ov049_021470bc(Vector *a);
-    void func_ov049_02147174(s32 a, s32 b, s32 c);
-    BOOL func_ov049_021471a0();
+    void SetHeight(s32 a);
+    void DrawAtPosition(Vector *a);
+    void InitSizes(s32 a, s32 b, s32 c);
+    BOOL TryLocateTextures();
 
-    /* 00 */ UnkStruct_02018b68 mUnk_00;
-    /* 08 */ TextureParams mUnk_08;
-    /* 10 */ s16 mUnk_10;
-    /* 12 */ s16 mUnk_12;
-    /* 14 */ s16 mUnk_14;
-    /* 16 */ s16 mUnk_16;
-    /* 18 */ UnkStruct_02146ebc mUnk_18;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
+    /* 00 */ UnkStruct_02018b68 mTextureHolder;
+    /* 08 */ TextureParams mTextureParams;
+    /* 10 */ s16 mTopVertexY;
+    /* 12 */ s16 mBottomVertexY;
+    /* 14 */ s16 mLeftVertexX;
+    /* 16 */ s16 mMiddleEndVertexX;
+    /* 18 */ PlainRideHeightStalkBodyDrawer mStalkBody;
+    /* 2c */ s32 mMaxHeight;
+    /* 30 */ s32 mHeight;
 };
 
 class Collider;
@@ -79,7 +81,7 @@ public:
     void NopDraw();
 
     /* 3f4 */ AngleLine mLines[3];
-    /* 544 */ UnkStruct_ov049_02146c60 mDrawer;
+    /* 544 */ PlainRideHeightDrawer mDrawer;
     /* 578 */ Unk02148004FnB mDrawFunc;
     /* 580 */ Unk02148004Fn mCurrentFunc;
     /* 588 */ s32 mHeight;

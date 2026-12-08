@@ -7,10 +7,10 @@
 #include "main/code_02018fb8.h"
 
 class Crow;
-class UnkStruct_021434a4;
+class CrowCreator;
 
 typedef BOOL (Crow::*Unk0214337cFn)();
-typedef BOOL (UnkStruct_021434a4::*Unk021434a4Fn)();
+typedef BOOL (CrowCreator::*Unk021434a4Fn)();
 
 class Collider;
 
@@ -49,21 +49,22 @@ public:
     /* 4e7 */ s8 mCurrentFuncStep;
 };
 
-class UnkStruct_021434a4 : public ReactiveObject {
+// CrowCreator: invisible; creates a Crow outside the view while the object of the current slot is in its rect.
+class CrowCreator : public ReactiveObject {
 public:
-    UnkStruct_021434a4() {}
-    virtual ~UnkStruct_021434a4() {}
+    CrowCreator() {}
+    virtual ~CrowCreator() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
-    BOOL func_ov038_02142f6c();
-    s32 func_ov038_021430a4(ReactiveObject *a);
+    BOOL AdvanceCreateWhileInRect();
+    s32 CreateChildAtViewEdgeAndSetBounds(ReactiveObject *a);
     void AdvanceCurrentFunc();
     BOOL SetCurrentFunc(Unk021434a4Fn a);
 
     /* 3f4 */ Unk021434a4Fn mCurrentFunc;
-    /* 3fc */ s32 mUnk_3fc;
-    /* 400 */ u16 mUnk_400;
-    /* 402 */ u8 mUnk_402;
+    /* 3fc */ s32 mChildId;
+    /* 400 */ u16 mCreateTimer;
+    /* 402 */ u8 mRectId;
     /* 403 */ s8 mCurrentFuncStep;
 };
 

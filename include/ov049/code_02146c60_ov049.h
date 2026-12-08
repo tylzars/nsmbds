@@ -7,7 +7,7 @@ class Collider;
 
 void LoadIKinokoAshib3UNsbtx(void);
 void LoadIKinokoKukiU3Nsbtx(void);
-void func_ov049_021471c4(void);
+void LoadPlainRideHeightDrawerFiles(void);
 BOOL LoadPlainRideHeightMushroomFiles(void);
 Process *CreatePlainRideHeightMushroom(void);
 void ResolvePlainRideHeightPlayerContact(Collider *ownCollider, Collider *otherCollider);

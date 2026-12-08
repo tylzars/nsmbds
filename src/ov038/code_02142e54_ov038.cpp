@@ -8,18 +8,18 @@
 
 inline Vector::Vector() {}
 
-ProcessKindRecord data_ov038_02143490 = {{func_ov038_0214329c, 0x9a, 0xb3}, func_ov038_02143284};
+ProcessKindRecord gCrowCreatorRecord = {{CreateCrowCreator, 0x9a, 0xb3}, LoadCrowFilesWrapper};
 
-Process *func_ov038_0214329c(void) {
-    return new UnkStruct_021434a4;
+Process *CreateCrowCreator(void) {
+    return new CrowCreator;
 }
 
-BOOL func_ov038_02143284(void) {
+BOOL LoadCrowFilesWrapper(void) {
     LoadCrowFiles();
     return TRUE;
 }
 
-BOOL UnkStruct_021434a4::SetCurrentFunc(Unk021434a4Fn newFunc) {
+BOOL CrowCreator::SetCurrentFunc(Unk021434a4Fn newFunc) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -32,83 +32,83 @@ BOOL UnkStruct_021434a4::SetCurrentFunc(Unk021434a4Fn newFunc) {
     return TRUE;
 }
 
-void UnkStruct_021434a4::AdvanceCurrentFunc() {
+void CrowCreator::AdvanceCurrentFunc() {
     (this->*mCurrentFunc)();
 }
 
-s32 UnkStruct_021434a4::func_ov038_021430a4(ReactiveObject *a) {
-    Vector v;
-    s8 v1 = a->mOwnerSlot;
-    Vector *r = &data_ov000_020caed8[v1];
+s32 CrowCreator::CreateChildAtViewEdgeAndSetBounds(ReactiveObject *slotObject) {
+    Vector createPos;
+    s8 slotIndex = slotObject->mOwnerSlot;
+    Vector *r = &data_ov000_020caed8[slotIndex];
     s32 v2 = r->x;
-    u8 v3 = (v2 & 0x80000000) >> 31;
-    s32 v4 = gViewWidth[v1];
-    s32 v5 = gViewLeft[v1];
-    s32 v6 = v4 >> 1;
-    v.x = v5 + v6;
-    v.x = v.x + data_ov000_020c4ec4[v3] * (v6 + 0x20000);
-    v.y = mPos.y;
-    v.z = 0x80000;
-    ReactiveObject *p = (ReactiveObject *) CreateWithStartValues(0x94, 0, &v, 0, 0, 0);
-    if (p == 0) {
+    u8 signBit = (v2 & 0x80000000) >> 31;
+    s32 viewWidth = gViewWidth[slotIndex];
+    s32 viewLeft = gViewLeft[slotIndex];
+    s32 halfWidth = viewWidth >> 1;
+    createPos.x = viewLeft + halfWidth;
+    createPos.x = createPos.x + data_ov000_020c4ec4[signBit] * (halfWidth + 0x20000);
+    createPos.y = mPos.y;
+    createPos.z = 0x80000;
+    ReactiveObject *createdObject = (ReactiveObject *) CreateWithStartValues(0x94, 0, &createPos, 0, 0, 0);
+    if (createdObject == NULL) {
         return 0;
     }
-    p->mEndBoundsSize.mX = 0x30;
-    p->mEndBoundsSize.mY = 0x30;
-    p->mBoundsOffset.mX = 0;
-    p->mBoundsOffset.mY = 0;
-    p->mViewBoundsSize.mX = 0x30;
-    p->mViewBoundsSize.mY = 0x30;
-    return p->mId;
+    createdObject->mEndBoundsSize.mX = 0x30;
+    createdObject->mEndBoundsSize.mY = 0x30;
+    createdObject->mBoundsOffset.mX = 0;
+    createdObject->mBoundsOffset.mY = 0;
+    createdObject->mViewBoundsSize.mX = 0x30;
+    createdObject->mViewBoundsSize.mY = 0x30;
+    return createdObject->mId;
 }
 
-BOOL UnkStruct_021434a4::func_ov038_02142f6c() {
+BOOL CrowCreator::AdvanceCreateWhileInRect() {
     if (mCurrentFuncStep == 0) {
-        mUnk_3fc = 0;
+        mChildId = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        ReactiveObject *p = (ReactiveObject *) GetCurrentSlotObject();
-        if (p == 0) {
+        ReactiveObject *slotObject = (ReactiveObject *) GetCurrentSlotObject();
+        if (slotObject == NULL) {
             RequestEndAndAdjustEntry(0);
             return TRUE;
         }
-        if (mContainingRectId != p->mContainingRectId) {
+        if (mContainingRectId != slotObject->mContainingRectId) {
             RequestEndAndAdjustEntry(0);
             return TRUE;
         }
-        if (IsObjectInRect(p, mUnk_402) != 0) {
-            if (mUnk_3fc == 0) {
-                if (mUnk_400 != 0) {
-                    mUnk_400 = mUnk_400 - 1;
+        if (IsObjectInRect(slotObject, mRectId) != 0) {
+            if (mChildId == 0) {
+                if (mCreateTimer != 0) {
+                    mCreateTimer = mCreateTimer - 1;
                 } else {
-                    mUnk_3fc = func_ov038_021430a4(p);
-                    mUnk_400 = 0x80;
+                    mChildId = CreateChildAtViewEdgeAndSetBounds(slotObject);
+                    mCreateTimer = 0x80;
                 }
-            } else if (func_0204d6a8(mUnk_3fc) == 0) {
-                mUnk_3fc = 0;
+            } else if (func_0204d6a8(mChildId) == NULL) {
+                mChildId = 0;
             }
-        } else if (mUnk_3fc != 0) {
-            ReactiveObject *q = (ReactiveObject *) func_0204d6a8(mUnk_3fc);
-            if (q != 0) {
-                q->mUnk_2ca = 1;
+        } else if (mChildId != 0) {
+            ReactiveObject *childObject = (ReactiveObject *) func_0204d6a8(mChildId);
+            if (childObject != NULL) {
+                childObject->mUnk_2ca = 1;
             } else {
-                mUnk_3fc = 0;
-                mUnk_400 = 0;
+                mChildId = 0;
+                mCreateTimer = 0;
             }
         }
     }
     return TRUE;
 }
 
-s32 UnkStruct_021434a4::TryInitOnCreate() {
-    mUnk_402 = mUnk_08 >> 8;
+s32 CrowCreator::TryInitOnCreate() {
+    mRectId = mUnk_08 >> 8;
     mVisible = 0;
     mPendingReactions = 1;
-    SetCurrentFunc(&UnkStruct_021434a4::func_ov038_02142f6c);
+    SetCurrentFunc(&CrowCreator::AdvanceCreateWhileInRect);
     return TRUE;
 }
 
-s32 UnkStruct_021434a4::AdvanceOnExecute() {
+s32 CrowCreator::AdvanceOnExecute() {
     AdvanceCurrentFunc();
     return TRUE;
 }

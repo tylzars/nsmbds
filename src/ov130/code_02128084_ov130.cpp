@@ -84,8 +84,8 @@ s32 UnkStruct_02138a58::TryInitOnCreate() {
     data_0208b590 = 0x18;
     SetupTextTargetsAndClearMap(BG0_CHAR_U8(), 0, 15, BG0_SCR_U16(), 612, 24, 4);
     RenderTextToScreenMap(146, 0, 0, 1, 0);
-    mUnk_c4.func_ov130_021281a8(0);
-    mUnk_108.func_ov130_021281a8(1);
+    mUnk_c4.InitLobbyKindButton(0);
+    mUnk_108.InitLobbyKindButton(1);
     mUnk_14c = 0;
     mUnk_64.InitBackButton(232, 170, 1, 0);
     func_02006674(1);
@@ -115,10 +115,10 @@ s32 UnkStruct_02138a58::AdvanceOnExecute() {
         mUnk_14c = 1;
         mUnk_64.mIsShown = 1;
     }
-    if (mUnk_c4.func_ov130_02128134() != 0) {
+    if (mUnk_c4.TryTakeLobbyKindPress() != 0) {
         data_ov130_02137de4 = 0x14a;
         RequestObjectIfChangedWithValue(0x14e, 0, 0x7fff);
-    } else if (mUnk_108.func_ov130_02128134() != 0) {
+    } else if (mUnk_108.TryTakeLobbyKindPress() != 0) {
         data_ov130_02137de4 = 0x14a;
         RequestObjectIfChangedWithValue(0x14e, 3, 0x7fff);
     } else if (mUnk_64.TryTakeBackPress(-1) != 0) {
@@ -141,30 +141,30 @@ s32 UnkStruct_02138a58::Release() {
     return 1;
 }
 
-UnkStruct_02128218::UnkStruct_02128218() {}
+LobbyKindButton::LobbyKindButton() {}
 
-UnkStruct_02128218::~UnkStruct_02128218() {}
+LobbyKindButton::~LobbyKindButton() {}
 
-void UnkStruct_02128218::func_ov130_021281a8(s32 a) {
-    InitMovingWidget(1, data_ov130_02138a30[a][0], data_ov130_02138a30[a][1], data_ov130_02138a24[a][0],
-                     data_ov130_02138a24[a][1]);
-    mImageIndex = data_ov130_02137c28[a];
+void LobbyKindButton::InitLobbyKindButton(s32 buttonIndex) {
+    InitMovingWidget(1, data_ov130_02138a30[buttonIndex][0], data_ov130_02138a30[buttonIndex][1],
+                     data_ov130_02138a24[buttonIndex][0], data_ov130_02138a24[buttonIndex][1]);
+    mImageIndex = gLobbyKindButtonImageIndices[buttonIndex];
 }
 
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
-void UnkStruct_02128218::DrawItem() {
+void LobbyKindButton::DrawItem() {
     AddOamEntriesToSecondList(data_02042590[mImageIndex + mIsAlternateImage], mPosX, mPosY);
 }
 
-BOOL UnkStruct_02128218::func_ov130_02128134() {
-    BOOL v1 = TryTakePressUnlessMoving(-1);
-    if (v1 != 0) {
+BOOL LobbyKindButton::TryTakeLobbyKindPress() {
+    BOOL isTaken = TryTakePressUnlessMoving(-1);
+    if (isTaken != 0) {
         ShowAlternateImageOrFlip();
         mIsEnabled = 0;
         func_ov130_021232bc(30);
     }
-    return v1;
+    return isTaken;
 }
 
 inline UnkStruct_02138a58::~UnkStruct_02138a58() {}
@@ -178,4 +178,4 @@ s16 data_ov130_02138a30[2][2] = {
 
 ProcessKind data_ov130_02138a28 = {func_ov130_021287f8, 0x14d, 0x14d};
 
-const u16 data_ov130_02137c28[2] = {0x7e, 0x80};
+const u16 gLobbyKindButtonImageIndices[2] = {0x7e, 0x80};

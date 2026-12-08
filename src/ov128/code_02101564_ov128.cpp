@@ -121,10 +121,9 @@ OamSourceEntry data_ov128_021016fc[40] = {
     {0x1b444cb, 0x603b},  {0x1c404cb, 0x603d},  {0x18444d3, 0x603e},  {0x419444d3, 0x6057}, {0x41b444d3, 0x605b},
     {0x18404db, 0x605f},  {0x418c44db, 0x6077}, {0x1ac04db, 0x607b},  {0x1c444db, 0x607c},  {0x18c44e3, 0x607e},
     {0x419c44e3, 0x6097}, {0x1cc04e3, 0x609b},  {0x419c44eb, 0x609c}, {0x1bc44eb, 0x60b7},  {0x1cc04eb, 0xffff60b9}};
-OamSourceEntry *data_ov128_02101590[11] = {data_ov128_021016fc, data_ov128_0210198c, data_ov128_0210183c,
-                                           data_ov128_02101edc, data_ov128_021015bc, data_ov128_02101adc,
-                                           data_ov128_02101c2c, data_ov128_021022fc, data_ov128_02101d7c,
-                                           data_ov128_0210203c, data_ov128_0210219c};
+OamSourceEntry *gDasherImages[11] = {data_ov128_021016fc, data_ov128_0210198c, data_ov128_0210183c, data_ov128_02101edc,
+                                     data_ov128_021015bc, data_ov128_02101adc, data_ov128_02101c2c, data_ov128_021022fc,
+                                     data_ov128_02101d7c, data_ov128_0210203c, data_ov128_0210219c};
 OamSourceEntry data_ov128_02101568[5] = {
     {0x403040f8, 0x31ea}, {0x401040f8, 0x31ea}, {0x41f040f8, 0x31ea}, {0x41d040f8, 0x31ea}, {0x41b040f8, 0xffff31ea}};
 OamSourceEntry *data_ov128_02101564 = data_ov128_02101568;

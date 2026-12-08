@@ -79,6 +79,6 @@ OamSourceEntry data_ov128_02102530[23] = {
     {0x1f040d1, 0x4050},  {0x100880c1, 0x4011}, {0x100040d1, 0x4050},    {0x100000b9, 0x4030}, {0x1fb40c8, 0x7085},
     {0x41ed40f8, 0x40ee}, {0x41e800df, 0x400e}, {0x1f640d7, 0x7045},     {0x600d7, 0x7047},    {0x1f640df, 0x7065},
     {0x800cc, 0x706a},    {0x81ed00d8, 0x406e}, {0x11f000cc, 0xffff706a}};
-OamSourceEntry *data_ov128_0210245c[7] = {data_ov128_021027f0, data_ov128_021029b8, data_ov128_02102bc0,
-                                          data_ov128_021026a0, data_ov128_02102530, data_ov128_02102478,
-                                          data_ov128_021025e8};
+OamSourceEntry *gDasherEndPoseImages[7] = {data_ov128_021027f0, data_ov128_021029b8, data_ov128_02102bc0,
+                                           data_ov128_021026a0, data_ov128_02102530, data_ov128_02102478,
+                                           data_ov128_021025e8};

@@ -82,12 +82,12 @@ Process *CreatePlainRideHeightMushroom(void) {
 }
 
 BOOL LoadPlainRideHeightMushroomFiles(void) {
-    func_ov049_021471c4();
+    LoadPlainRideHeightDrawerFiles();
     return ResetNextZIndex();
 }
 
 s32 PlainRideHeightMushroom::TryCreateModelsOrLocateTexture() {
-    return mDrawer.func_ov049_021471a0();
+    return mDrawer.TryLocateTextures();
 }
 
 void PlainRideHeightMushroom::NopDraw() {}
@@ -95,7 +95,7 @@ void PlainRideHeightMushroom::NopDraw() {}
 void PlainRideHeightMushroom::FlushBufferAndDrawAtPosition() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    mDrawer.func_ov049_021470bc(&mPos);
+    mDrawer.DrawAtPosition(&mPos);
 }
 
 BOOL PlainRideHeightMushroom::SetCurrentFunc(Unk02148004Fn newFunc, s32 b) {
@@ -383,7 +383,7 @@ s32 PlainRideHeightMushroom::TryInitOnCreate() {
         RefreshLines(&centerPos, halfStartHeight + 0x21000);
     }
     s32 largerHeight = riddenHeight > startHeight ? riddenHeight : startHeight;
-    mDrawer.func_ov049_02147174(largerHeight, (u32) startSize << 16, widthBits);
+    mDrawer.InitSizes(largerHeight, (u32) startSize << 16, widthBits);
     mHeightSpeed = 0;
     mCollider.SetupCollider(this, &gPlainRideHeightColliderParams, 0);
     if (riddenHeight > (s32) ((u32) startSize << 16)) {
@@ -415,7 +415,7 @@ BOOL PlainRideHeightMushroom::AdvanceNormalState() {
         return TRUE;
     }
     AdvanceCurrentFunc(0);
-    mDrawer.func_ov049_02147094(mHeight);
+    mDrawer.SetHeight(mHeight);
     AngleLine *lines = mLines;
     lines[0].RefreshPointsFromOwner();
     lines[1].RefreshPointsFromOwner();

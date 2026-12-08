@@ -7,7 +7,7 @@
 #include "ov128/code_020e8c54_ov128.h"
 #include "autoload_2/code_02043fe0.h"
 
-typedef void (UnkStruct_020e90c0::*Unk020e90c0FnB)();
+typedef void (RoamerTrapScene::*Unk020e90c0FnB)();
 
 extern Unk020e90c0FnB gRoundStateAdvanceFuncs[];
 extern Unk020e90c0Fn gRoamerStateAdvanceFuncs[];
@@ -91,4 +91,4 @@ public:
     /* 3e72 */ u8 pad_3e72[0x2];
 };
 
-UnkStruct_020e90c0 *func_ov128_020ec91c(void);
+RoamerTrapScene *CreateRoamerTrapScene(void);

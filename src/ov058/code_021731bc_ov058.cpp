@@ -7,16 +7,16 @@
 
 inline Vector::Vector() {}
 
-Process *func_ov058_02173600(void) {
-    return new UnkStruct_021737bc;
+Process *CreateTogepukuCreator(void) {
+    return new TogepukuCreator;
 }
 
-BOOL func_ov058_021735e8(void) {
+BOOL LoadTogepukuFilesWrapper(void) {
     LoadTogepukuFiles();
     return TRUE;
 }
 
-BOOL UnkStruct_021737bc::SetCurrentFunc(Unk021737bcFn newFunc) {
+BOOL TogepukuCreator::SetCurrentFunc(Unk021737bcFn newFunc) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -29,80 +29,80 @@ BOOL UnkStruct_021737bc::SetCurrentFunc(Unk021737bcFn newFunc) {
     return TRUE;
 }
 
-void UnkStruct_021737bc::AdvanceCurrentFunc() {
+void TogepukuCreator::AdvanceCurrentFunc() {
     (this->*mCurrentFunc)();
 }
 
-s32 UnkStruct_021737bc::func_ov058_02173424(ReactiveObject *a) {
-    Vector v1;
-    s8 v2 = a->mOwnerSlot;
-    Vector *v7 = &data_ov000_020caed8[v2];
-    u8 v3 = (v7->x & 0x80000000) >> 31;
-    s32 v4 = gViewWidth[v2];
-    s32 v5 = gViewLeft[v2] + (v4 >> 1);
-    v1.x = v5;
-    v1.x = v5 + data_ov000_020c4ec4[v3] * ((v4 >> 1) + 0x20000);
-    v1.y = mPos.y;
-    v1.z = 0x80000;
-    Unk0209bf10B *v6 = CreateObjectByKind(0x102, 0x10, &v1);
-    if (v6 != 0) {
-        ((Togepuku *) v6)->mUnk_4ac = mId;
-        return v6->mUnk_04;
+s32 TogepukuCreator::CreateChildAtViewEdge(ReactiveObject *slotObject) {
+    Vector createPos;
+    s8 slotIndex = slotObject->mOwnerSlot;
+    Vector *v7 = &data_ov000_020caed8[slotIndex];
+    u8 signBit = (v7->x & 0x80000000) >> 31;
+    s32 viewWidth = gViewWidth[slotIndex];
+    s32 viewCenter = gViewLeft[slotIndex] + (viewWidth >> 1);
+    createPos.x = viewCenter;
+    createPos.x = viewCenter + data_ov000_020c4ec4[signBit] * ((viewWidth >> 1) + 0x20000);
+    createPos.y = mPos.y;
+    createPos.z = 0x80000;
+    Unk0209bf10B *createdObject = CreateObjectByKind(0x102, 0x10, &createPos);
+    if (createdObject != NULL) {
+        ((Togepuku *) createdObject)->mUnk_4ac = mId;
+        return createdObject->mUnk_04;
     }
     return 0;
 }
 
-BOOL UnkStruct_021737bc::func_ov058_021732d4() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
+BOOL TogepukuCreator::AdvanceCreateWhileInRect() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
         mFirstTimer = 0;
-        mUnk_3fc = 0;
+        mChildId = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (v1 != -1) {
-        ReactiveObject *v2 = (ReactiveObject *) GetCurrentSlotObject();
-        if (v2 == 0) {
+    } else if (step != -1) {
+        ReactiveObject *slotObject = (ReactiveObject *) GetCurrentSlotObject();
+        if (slotObject == NULL) {
             RequestEndAndAdjustEntry(0);
             return TRUE;
         }
-        if (mContainingRectId != v2->mContainingRectId) {
+        if (mContainingRectId != slotObject->mContainingRectId) {
             RequestEndAndAdjustEntry(0);
             return TRUE;
         }
-        if (IsObjectInRect(v2, mUnk_402) != 0) {
-            if (mUnk_3fc == 0) {
-                if (mUnk_400 != 0) {
-                    mUnk_400 = mUnk_400 - 1;
+        if (IsObjectInRect(slotObject, mRectId) != 0) {
+            if (mChildId == 0) {
+                if (mCreateTimer != 0) {
+                    mCreateTimer = mCreateTimer - 1;
                 } else if (mFirstTimer == 0) {
-                    mUnk_3fc = func_ov058_02173424(v2);
+                    mChildId = CreateChildAtViewEdge(slotObject);
                 }
-            } else if (func_0204d6a8(mUnk_3fc) == 0) {
-                mUnk_3fc = 0;
-                mUnk_400 = 0x80;
+            } else if (func_0204d6a8(mChildId) == NULL) {
+                mChildId = 0;
+                mCreateTimer = 0x80;
             }
-        } else if (mUnk_3fc != 0) {
-            ReactiveObject *v3 = (ReactiveObject *) func_0204d6a8(mUnk_3fc);
-            if (v3 != 0) {
-                v3->mUnk_2ca = 1;
+        } else if (mChildId != 0) {
+            ReactiveObject *childObject = (ReactiveObject *) func_0204d6a8(mChildId);
+            if (childObject != NULL) {
+                childObject->mUnk_2ca = 1;
             } else {
-                mUnk_3fc = 0;
-                mUnk_400 = 0x80;
+                mChildId = 0;
+                mCreateTimer = 0x80;
             }
         }
     }
     return TRUE;
 }
 
-s32 UnkStruct_021737bc::TryInitOnCreate() {
-    mUnk_402 = mUnk_08 >> 8;
+s32 TogepukuCreator::TryInitOnCreate() {
+    mRectId = mUnk_08 >> 8;
     mVisible = 0;
     mPendingReactions = 1;
-    SetCurrentFunc(&UnkStruct_021737bc::func_ov058_021732d4);
+    SetCurrentFunc(&TogepukuCreator::AdvanceCreateWhileInRect);
     return TRUE;
 }
 
-s32 UnkStruct_021737bc::AdvanceOnExecute() {
+s32 TogepukuCreator::AdvanceOnExecute() {
     AdvanceCurrentFunc();
     return TRUE;
 }
 
-ProcessKindRecord data_ov058_021737a8 = {{func_ov058_02173600, 0x9d, 0xb7}, func_ov058_021735e8};
+ProcessKindRecord gTogepukuCreatorRecord = {{CreateTogepukuCreator, 0x9d, 0xb7}, LoadTogepukuFilesWrapper};

@@ -184,10 +184,10 @@ extern u8 data_ov058_02173680[];
 extern u8 gObjE3RingRecord[];
 extern u8 data_ov071_021795d0[];
 extern u8 data_ov071_02179710[];
-extern u8 data_ov038_02143490[];
+extern u8 gCrowCreatorRecord[];
 extern u8 gGabonRecord[];
 extern u8 data_ov082_0217b928[];
-extern u8 data_ov058_021737a8[];
+extern u8 gTogepukuCreatorRecord[];
 extern u8 gCheckpointFlagOffsetXRecord[];
 extern u8 gCheckpointFlagOffsetYRecord[];
 extern u8 data_ov054_0216e2b0[];
@@ -383,7 +383,7 @@ extern u8 gGridSceneRecord[];
 extern u8 data_ov128_020ff9a0[];
 extern u8 data_ov128_021006fc[];
 extern u8 data_ov128_020ff2bc[];
-extern u8 data_ov128_021005f0[];
+extern u8 gRoamerTrapSceneRecord[];
 extern u8 data_ov128_02100c00[];
 extern u8 data_ov128_02100938[];
 extern u8 data_ov128_02100a34[];
@@ -574,10 +574,10 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             gObjE3RingRecord,
                             data_ov071_021795d0,
                             data_ov071_02179710,
-                            data_ov038_02143490,
+                            gCrowCreatorRecord,
                             gGabonRecord,
                             data_ov082_0217b928,
-                            data_ov058_021737a8,
+                            gTogepukuCreatorRecord,
                             gCheckpointFlagOffsetXRecord,
                             gCheckpointFlagOffsetYRecord,
                             data_ov054_0216e2b0,
@@ -774,7 +774,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov128_020ff9a0,
                             data_ov128_021006fc,
                             data_ov128_020ff2bc,
-                            data_ov128_021005f0,
+                            gRoamerTrapSceneRecord,
                             data_ov128_02100c00,
                             data_ov128_02100938,
                             data_ov128_02100a34,
