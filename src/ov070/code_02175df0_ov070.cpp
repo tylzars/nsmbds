@@ -336,8 +336,8 @@ s32 Keronpa::DrawObject() {
         Vector segmentPos(trailEntry->mX, trailEntry->mY, depth);
         func_02044814(&data_0208b6e8, segmentPos.x, segmentPos.y, segmentPos.z);
         mKeronpaBodyNsbmd.mUnk_60 = data_0208b6e8;
-        static Vector v6(0xb33, 0xb33, 0xb33);
-        mKeronpaBodyNsbmd.DrawWithScale(&v6);
+        static Vector segmentScale(0xb33, 0xb33, 0xb33);
+        mKeronpaBodyNsbmd.DrawWithScale(&segmentScale);
         depth = depth - 0x1000;
     }
     if (mCurrentFunc == func_ov070_02176904_inline2()) {

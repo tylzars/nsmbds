@@ -69,9 +69,9 @@ data_ov070_02177488 kind:data(any) addr:0x02177488 ambiguous
 @3501 kind:data(any) addr:0x02177618 local
 gKeronpaRecord kind:data(any) addr:0x02177620 ambiguous
 data_ov070_02177740 kind:data(any) addr:0x02177740 ambiguous
-_ZGVv6$3457 kind:bss addr:0x02177860 local
+_ZGVsegmentScale$3457 kind:bss addr:0x02177860 local
 @3460 kind:bss addr:0x02177864 local
-v6$3457 kind:bss addr:0x02177870 local
+segmentScale$3457 kind:bss addr:0x02177870 local
 _ZTV18UnkStruct_0217749c kind:data(word[69]) addr:0x02177494
 _ZTV7Keronpa kind:data(word[69]) addr:0x0217762c
 _ZTV11KeronpaBody kind:data(any) addr:0x0217774c
