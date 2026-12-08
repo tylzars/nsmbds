@@ -47,6 +47,7 @@ src/ov128/code_020be344_ov128.cpp:
 
 // provisional: file name and boundaries
 src/ov128/code_020bff00_ov128.cpp:
+    complete
     .init       start:0x020fbdf4 end:0x020fc0d0
     .ctor       start:0x020fdda0 end:0x020fdda4
     .rodata     start:0x020fb2cc end:0x020fb340

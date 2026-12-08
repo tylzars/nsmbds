@@ -1166,23 +1166,6 @@ public:
     /* a8 */ s32 mIsHintShown;
 };
 
-class TeamScore {
-public:
-    TeamScore();
-    virtual ~TeamScore();
-    void DrawIconsAndScore();
-    void InitPosAndPlayerMask(PlaneVector *a, s32 b);
-    static void operator delete(void *a) {
-        ::operator delete(a);
-    }
-
-    /* 04 */ PlaneVector mPos;
-    /* 10 */ s32 mScore;
-    /* 14 */ s32 mPlayerMask;
-    /* 18 */ s16 mImageIndex;
-    /* 1a */ s16 mImageShownFrames;
-};
-
 class Thrower;
 
 struct Unk02125434A {
@@ -1211,6 +1194,23 @@ public:
     /* 44 */ s32 mIsActive;
     /* 48 */ s32 mFramesRemaining;
     /* 4c */ s32 mPlayerIndex;
+};
+
+class TeamScore {
+public:
+    TeamScore();
+    virtual ~TeamScore();
+    void DrawIconsAndScore();
+    void InitPosAndPlayerMask(PlaneVector *a, s32 b);
+    static void operator delete(void *a) {
+        ::operator delete(a);
+    }
+
+    /* 04 */ PlaneVector mPos;
+    /* 10 */ s32 mScore;
+    /* 14 */ s32 mPlayerMask;
+    /* 18 */ s16 mImageIndex;
+    /* 1a */ s16 mImageShownFrames;
 };
 
 class Thrower;

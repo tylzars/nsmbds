@@ -17,21 +17,18 @@
 #include "ov127/code_020986e0_ov127.h"
 #include "code_01ffc968.h"
 #include "autoload_3/data_0208b6e8.h"
-
-NNSG3dResFileHeader *data_ov129_02121adc;
-NNSG3dResFileHeader *data_ov129_02121ae8;
-NNSG3dResFileHeader *data_ov129_02121aec;
-UnkStruct_020c3294 *gObjectArray;
-NNSG3dResFileHeader *data_ov129_02121af8;
-NNSG3dResFileHeader *data_ov129_02121afc;
-s32 gObjectCountLimit;
-s32 data_ov129_02121b0c;
-NNSG3dResFileHeader *data_ov129_02121ae0;
-NNSG3dResFileHeader *data_ov129_02121ae4;
-NNSG3dResFileHeader *data_ov129_02121af0;
-s32 gObjectCount;
-s32 data_ov129_02121b08;
-s32 gNextLaunchSide;
+static inline const Unk020c3294Fn &func_ov129_0211893c_inline();
+static inline const Unk020c3294Fn &func_ov129_0211894c_inline();
+static inline const Unk020c3294Fn &func_ov129_02118954_inline();
+static inline const Unk020c3294Fn &func_ov129_0211896c_inline();
+static inline const Unk020c3294Fn &func_ov129_021188ec_inline();
+static inline const Unk020c3294Fn &func_ov129_021188fc_inline();
+static inline const Unk020c3294Fn &func_ov129_0211890c_inline();
+static inline const Unk020c3294Fn &func_ov129_02118924_inline();
+static inline const Unk020c3294Fn &func_ov129_0211892c_inline();
+static inline const Unk020c3294Fn &func_ov129_02118934_inline();
+static inline const Unk020c3294Fn &func_ov129_0211895c_inline();
+static inline const Unk020c3294Fn &func_ov129_02118964_inline();
 
 inline Vector::Vector() {}
 
@@ -125,7 +122,7 @@ void StartSpreadLaunchTimers() {
 void AddObjectAndStartTimer() {
     ApproachTargetValue(&gObjectCount, gObjectCountLimit, 1);
     for (s32 i = 0; i < gObjectCount; i++) {
-        if (gObjectArray[i].mHandlerFunc == &UnkStruct_020c3294::ClearPosY) {
+        if (gObjectArray[i].mHandlerFunc == func_ov129_0211893c_inline()) {
             gObjectArray[i].StartTimerBeforeShowAndLaunch(i * 20);
             gObjectArray[i].mPos.x = 0;
             s32 v2 = gObjectArray[i].mLaunchSpeedX;
@@ -147,7 +144,7 @@ void StartEachObjectLaunchUp() {
 
 BOOL DoesEveryObjectHaveClearPosYHandler() {
     for (s32 i = 0; i < gObjectCount; i++) {
-        if (gObjectArray[i].mHandlerFunc != &UnkStruct_020c3294::ClearPosY) {
+        if (gObjectArray[i].mHandlerFunc != func_ov129_0211894c_inline()) {
             return 0;
         }
     }
@@ -209,7 +206,7 @@ void UnkStruct_020c3294::ResetToStart() {
     mGravity = 0;
     mEdgeContactCount = 0;
     mModelAndAnimation.StartAnm(data_ov129_02121af8, 0, 0, 2048, 0);
-    mHandlerFunc = &UnkStruct_020c3294::ClearPosY;
+    mHandlerFunc = func_ov129_02118954_inline();
 }
 
 void UnkStruct_020c3294::ClearPosY() {
@@ -234,19 +231,6 @@ void UnkStruct_020c3294::StartSoundForLocalPlayer(s32 soundId, s32 centerOffset)
     StartSoundWithPanFromX(soundId, centerOffset);
 }
 
-UnkStruct_02124a5cD data_ov129_02121b54(0xd307);
-UnkStruct_021249ecD data_ov129_02121b3c(0xd305);
-UnkStruct_021249ecD data_ov129_02121b34(0xd300);
-UnkStruct_021249ecD data_ov129_02121b14(0xd30f);
-UnkStruct_021249ecD data_ov129_02121b24(0xd301);
-UnkStruct_021249ecD data_ov129_02121b1c(0xd304);
-UnkStruct_021249ecD data_ov129_02121b4c(0xd308);
-s32 gFallOutsRemainingBySide[2] = {3, 3};
-UnkStruct_021249ecD data_ov129_02121b44(0xd30b);
-UnkStruct_021249ecD data_ov129_02121b2c(0xd30a);
-
-NNSG3dResFileHeader **gObjectAnimationRefs[3] = {&data_ov129_02121af8, &data_ov129_02121ae8, &data_ov129_02121ae0};
-
 static inline void func_ov129_020c1ed0_inline(Vector *a, const Vec3 &b) {
     VEC_Subtract(a, &b, a);
 }
@@ -270,7 +254,7 @@ void UnkStruct_020c3294::StartIdOffsetSoundForLocalPlayer(s32 soundId, s32 cente
 void UnkStruct_020c3294::StartTimerBeforeShowAndLaunch(s16 frameCount) {
     mTimer = frameCount;
     RefreshSpeedsFromSquared(4096);
-    mHandlerFunc = &UnkStruct_020c3294::AdvanceTimerThenShowAndLaunch;
+    mHandlerFunc = func_ov129_0211896c_inline();
 }
 
 void UnkStruct_020c3294::AdvanceTimerThenShowAndLaunch() {
@@ -287,7 +271,7 @@ void UnkStruct_020c3294::AdvanceTimerThenShowAndLaunch() {
 }
 
 void UnkStruct_020c3294::StartFallingMove() {
-    mHandlerFunc = &UnkStruct_020c3294::AdvanceFallingMove;
+    mHandlerFunc = func_ov129_021188ec_inline();
     AdvanceFallingMove();
 }
 
@@ -323,7 +307,7 @@ void UnkStruct_020c3294::AdvanceFallingMove() {
                 mModelAndAnimation.StartAnm(*gObjectAnimationRefs[mAnimationIndex], 0, 1073741824, 2048, 0);
                 mModelAndAnimation.mUnk_90.mUnk_04 = 0;
                 StartIdOffsetSoundForLocalPlayer(mAnimationIndex, mPos.x);
-                mHandlerFunc = &UnkStruct_020c3294::AdvanceRisingMove;
+                mHandlerFunc = func_ov129_021188fc_inline();
                 return;
             }
         }
@@ -353,7 +337,7 @@ void UnkStruct_020c3294::StartFallOut() {
     }
     mModelAndAnimation.StartAnm(data_ov129_02121ae4, 0, 0, 2048, 0);
     mTimer = 40;
-    mHandlerFunc = &UnkStruct_020c3294::AdvanceFallOut;
+    mHandlerFunc = func_ov129_0211890c_inline();
 }
 
 void UnkStruct_020c3294::AdvanceFallOut() {
@@ -401,7 +385,7 @@ void UnkStruct_020c3294::StartTimerBeforeLaunchAtRandomX() {
     mPrevPos.z = mPos.z;
     mVelocity.y = 0;
     mModelAndAnimation.StartAnm(data_ov129_02121ae0, 0, 1073741824, 2048, 0);
-    mHandlerFunc = &UnkStruct_020c3294::AdvanceTimerThenLaunchAtRandomX;
+    mHandlerFunc = func_ov129_02118924_inline();
 }
 
 void UnkStruct_020c3294::AdvanceTimerThenLaunchAtRandomX() {
@@ -445,7 +429,7 @@ void UnkStruct_020c3294::StartLaunchAlternatingSide() {
     mModelAndAnimation.StartAnm(data_ov129_02121ae0, 0, 1073741824, 2048, 0);
     StartSoundForLocalPlayer(243, mPos.x);
     mUnk_8c = 0;
-    mHandlerFunc = &UnkStruct_020c3294::AdvanceFallingMove;
+    mHandlerFunc = func_ov129_0211892c_inline();
 }
 
 void UnkStruct_020c3294::StartImpulseMove() {
@@ -497,7 +481,7 @@ void UnkStruct_020c3294::StartImpulseMove() {
     mModelAndAnimation.StartAnm(*gObjectAnimationRefs[mAnimationIndex], 0, 1073741824, 2048, 0);
     mModelAndAnimation.mUnk_90.mUnk_04 = 0;
     StartIdOffsetSoundForLocalPlayer(mAnimationIndex, mPos.x);
-    mHandlerFunc = &UnkStruct_020c3294::AdvanceRisingMove;
+    mHandlerFunc = func_ov129_02118934_inline();
     AdvanceRisingMove();
 }
 
@@ -602,7 +586,7 @@ void UnkStruct_020c3294::StartImpulseMoveWithEmitters() {
     v10[0] = v3.x;
     v10[1] = v3.y;
     v10[2] = v3.z;
-    if (mHandlerFunc != &UnkStruct_020c3294::AdvanceTimerThenShowAndLaunch) {
+    if (mHandlerFunc != func_ov129_0211895c_inline()) {
         {
             Vector v11(mPos.x, mPos.y, mPos.z);
             func_02022890(0, 6, v11, v10, 0, 0, 0);
@@ -620,7 +604,7 @@ void UnkStruct_020c3294::StartImpulseMoveWithEmitters() {
     StartIdOffsetSoundForLocalPlayer(4, mPos.x);
     StartSoundForLocalPlayer(324, mPos.x);
     mUnk_8c = 0;
-    mHandlerFunc = &UnkStruct_020c3294::AdvanceRisingMoveWithFrameSounds;
+    mHandlerFunc = func_ov129_02118964_inline();
     AdvanceRisingMoveWithFrameSounds();
 }
 
@@ -687,6 +671,78 @@ void UnkStruct_020c3294::AdvanceRisingMoveWithFrameSounds() {
     }
 }
 
+s32 gObjectCountLimit;
+UnkStruct_02124a5cD data_ov129_02121b54(0xd307);
+UnkStruct_021249ecD data_ov129_02121b3c(0xd305);
+UnkStruct_021249ecD data_ov129_02121b34(0xd300);
+UnkStruct_021249ecD data_ov129_02121b14(0xd30f);
+NNSG3dResFileHeader *data_ov129_02121ae0;
+static inline const Unk020c3294Fn &func_ov129_021188fc_inline() {
+    return &UnkStruct_020c3294::AdvanceRisingMove;
+}
+UnkStruct_021249ecD data_ov129_02121b24(0xd301);
+UnkStruct_021249ecD data_ov129_02121b1c(0xd304);
+UnkStruct_020c3294 *gObjectArray;
+static inline const Unk020c3294Fn &func_ov129_0211895c_inline() {
+    return &UnkStruct_020c3294::AdvanceTimerThenShowAndLaunch;
+}
+UnkStruct_021249ecD data_ov129_02121b4c(0xd308);
+static s32 data_ov129_unused_08[2] = {1, 1}; // no code reads it; the link drops it
+static s32 data_ov129_unused_14[2] = {1, 1}; // no code reads it; the link drops it
+UnkStruct_021249ecD data_ov129_02121b44(0xd30b);
+NNSG3dResFileHeader *data_ov129_02121ae4;
+static inline const Unk020c3294Fn &func_ov129_0211893c_inline() {
+    return &UnkStruct_020c3294::ClearPosY;
+}
+NNSG3dResFileHeader *data_ov129_02121af8;
+static s32 data_ov129_unused_01[2] = {1, 1}; // no code reads it; the link drops it
+static s32 data_ov129_unused_03[2] = {1, 1}; // no code reads it; the link drops it
+static inline const Unk020c3294Fn &func_ov129_02118934_inline() {
+    return &UnkStruct_020c3294::AdvanceRisingMove;
+}
+s32 data_ov129_02121b0c;
+static s32 data_ov129_unused_10[2] = {1, 1}; // no code reads it; the link drops it
+s32 gFallOutsRemainingBySide[2] = {3, 3};
+static inline const Unk020c3294Fn &func_ov129_0211892c_inline() {
+    return &UnkStruct_020c3294::AdvanceFallingMove;
+}
+static s32 data_ov129_unused_11[2] = {1, 1}; // no code reads it; the link drops it
+static inline const Unk020c3294Fn &func_ov129_0211894c_inline() {
+    return &UnkStruct_020c3294::ClearPosY;
+}
+s32 data_ov129_02121b08;
+static s32 data_ov129_unused_09[2] = {1, 1}; // no code reads it; the link drops it
+static s32 data_ov129_unused_07[2] = {1, 1}; // no code reads it; the link drops it
+NNSG3dResFileHeader *data_ov129_02121afc;
+NNSG3dResFileHeader *data_ov129_02121ae8;
+NNSG3dResFileHeader *data_ov129_02121adc;
+static s32 data_ov129_unused_13[2] = {1, 1}; // no code reads it; the link drops it
+NNSG3dResFileHeader *data_ov129_02121af0;
+static inline const Unk020c3294Fn &func_ov129_02118954_inline() {
+    return &UnkStruct_020c3294::ClearPosY;
+}
+static s32 data_ov129_unused_04[2] = {1, 1}; // no code reads it; the link drops it
+static inline const Unk020c3294Fn &func_ov129_021188ec_inline() {
+    return &UnkStruct_020c3294::AdvanceFallingMove;
+}
+UnkStruct_021249ecD data_ov129_02121b2c(0xd30a);
+NNSG3dResFileHeader **gObjectAnimationRefs[3] = {&data_ov129_02121af8, &data_ov129_02121ae8, &data_ov129_02121ae0};
+static inline const Unk020c3294Fn &func_ov129_0211890c_inline() {
+    return &UnkStruct_020c3294::AdvanceFallOut;
+}
+static inline const Unk020c3294Fn &func_ov129_02118924_inline() {
+    return &UnkStruct_020c3294::AdvanceTimerThenLaunchAtRandomX;
+}
+const Vec3 gObjectDrawScale = {0x2000, 0x2000, 0x2000};
+static s32 data_ov129_unused_06[2] = {1, 1}; // no code reads it; the link drops it
+static inline const Unk020c3294Fn &func_ov129_0211896c_inline() {
+    return &UnkStruct_020c3294::AdvanceTimerThenShowAndLaunch;
+}
+s32 gNextLaunchSide;
+static s32 data_ov129_unused_12[2] = {1, 1}; // no code reads it; the link drops it
+static s32 data_ov129_unused_15[2] = {1, 1}; // no code reads it; the link drops it
+static s32 data_ov129_unused_02[2] = {1, 1}; // no code reads it; the link drops it
+
 void UnkStruct_020c3294::StartLaunchUpThenReset() {
     if (mHandlerFunc == &UnkStruct_020c3294::ClearPosY) {
         return;
@@ -704,8 +760,6 @@ void UnkStruct_020c3294::StartLaunchUpThenReset() {
     mModelAndAnimation.mUnk_90.mUnk_04 = 0;
     mHandlerFunc = &UnkStruct_020c3294::ResetIfPastYLimits;
 }
-
-const Vec3 gObjectDrawScale = {0x2000, 0x2000, 0x2000};
 
 void UnkStruct_020c3294::ResetIfPastYLimits() {
     s32 v1 = mPos.y;
@@ -770,6 +824,12 @@ Vector *UnkStruct_020c3294::GetPrevPosition() {
     return &mPrevPos;
 }
 
+static inline const Unk020c3294Fn &func_ov129_02118964_inline() {
+    return &UnkStruct_020c3294::AdvanceRisingMoveWithFrameSounds;
+}
+NNSG3dResFileHeader *data_ov129_02121aec;
+static s32 data_ov129_unused_05[2] = {1, 1}; // no code reads it; the link drops it
+
 BOOL UnkStruct_020c3294::IsCrossable() {
     BOOL v1 = 0;
     BOOL v2 = mHandlerFunc != &UnkStruct_020c3294::AdvanceFallOut;
@@ -781,6 +841,9 @@ BOOL UnkStruct_020c3294::IsCrossable() {
     }
     return v1;
 }
+
+static s32 data_ov129_unused_00[2] = {1, 1}; // no code reads it; the link drops it
+s32 gObjectCount;
 
 Vector *UnkStruct_020c3294::GetVelocity() {
     return &mVelocity;

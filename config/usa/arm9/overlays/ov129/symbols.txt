@@ -1597,8 +1597,8 @@ _ZN18UnkStruct_02105e3c20AdvanceToRandomStateEi kind:function(arm,size=0x68) add
 _ZN18UnkStruct_02105e3c15AdvanceDriftersEv kind:function(arm,size=0xf4) addr:0x0210851c
 _ZN18UnkStruct_02105e3c13ResetDriftersEv kind:function(arm,size=0x170) addr:0x02108610
 _Z19func_ov129_02108780v kind:function(arm,size=0x2c) addr:0x02108780
-_ZN18UnkStruct_021087acD1Ev kind:function(arm,size=0xd0) addr:0x021087ac
-_ZN18UnkStruct_021087acD0Ev kind:function(arm,size=0xd8) addr:0x0210887c
+_ZN18UnkStruct_021087acD1Ev kind:function(arm,size=0xd0) addr:0x021087ac weak
+_ZN18UnkStruct_021087acD0Ev kind:function(arm,size=0xd8) addr:0x0210887c weak
 _ZN6SupplyD1Ev kind:function(arm,size=0x44) addr:0x02108954
 _ZN10ScoreTokenD1Ev kind:function(arm,size=0x38) addr:0x02108998
 _ZN12TeamRoulette17TryDrawTeamLineupEv kind:function(arm,size=0x220) addr:0x021089d0
@@ -2088,7 +2088,7 @@ gMultiRoamerCountByPattern kind:data(word[15]) addr:0x0211623c
 gMultiDrawingBgColors kind:data(any) addr:0x02116278
 __sinit_code_020b8920_ov129.cpp kind:function(arm,size=0x4) addr:0x02116298 local
 __sinit_code_020bd4d8_ov129.cpp kind:function(arm,size=0x194) addr:0x0211629c local
-__sinit_ov129_02116430 kind:function(arm,size=0x17c) addr:0x02116430
+__sinit_code_020c17dc_ov129.cpp kind:function(arm,size=0x17c) addr:0x02116430 local
 __sinit_code_020ccd94_ov129.cpp kind:function(arm,size=0x1cc) addr:0x021165ac local
 __sinit_code_020d0b14_ov129.cpp kind:function(arm,size=0x238) addr:0x02116778 local
 __sinit_code_020d3018_ov129.cpp kind:function(arm,size=0x150) addr:0x021169b0 local
@@ -2102,11 +2102,11 @@ __sinit_code_020f0ae8_ov129.cpp kind:function(arm,size=0x278) addr:0x02117564 lo
 __sinit_code_020f53e4_ov129.cpp kind:function(arm,size=0x300) addr:0x021177dc local
 __sinit_code_020f9824_ov129.cpp kind:function(arm,size=0x290) addr:0x02117adc local
 __sinit_code_02102f9c_ov129.cpp kind:function(arm,size=0x1b4) addr:0x02117d6c local
-__sinit_ov129_02117f20 kind:function(arm,size=0x1f4) addr:0x02117f20
+__sinit_code_021087ac_ov129.cpp kind:function(arm,size=0x1f4) addr:0x02117f20 local
 __sinit_code_02110428_ov129.cpp kind:function(arm,size=0x228) addr:0x02118114 local
 .p__sinit_code_020b8920_ov129.cpp kind:data(word) addr:0x0211833c local
 .p__sinit_code_020bd4d8_ov129.cpp kind:data(word) addr:0x02118340 local
-.p__sinit_ov129_02116430 kind:data(word) addr:0x02118344
+.p__sinit_code_020c17dc_ov129.cpp kind:data(word) addr:0x02118344 local
 .p__sinit_code_020ccd94_ov129.cpp kind:data(word) addr:0x02118348 local
 .p__sinit_code_020d0b14_ov129.cpp kind:data(word) addr:0x0211834c local
 .p__sinit_code_020d3018_ov129.cpp kind:data(word) addr:0x02118350 local
@@ -2120,7 +2120,7 @@ __sinit_code_02110428_ov129.cpp kind:function(arm,size=0x228) addr:0x02118114 lo
 .p__sinit_code_020f53e4_ov129.cpp kind:data(word) addr:0x02118370 local
 .p__sinit_code_020f9824_ov129.cpp kind:data(word) addr:0x02118374 local
 .p__sinit_code_02102f9c_ov129.cpp kind:data(word) addr:0x02118378 local
-.p__sinit_ov129_02117f20 kind:data(word) addr:0x0211837c
+.p__sinit_code_021087ac_ov129.cpp kind:data(word) addr:0x0211837c local
 .p__sinit_code_02110428_ov129.cpp kind:data(word) addr:0x02118380 local
 gPlayerOrder kind:data(any) addr:0x021183a0
 _ZTV18UnkStruct_020b9698 kind:data(word[34]) addr:0x021183b0
@@ -2235,24 +2235,24 @@ data_ov129_021188b4 kind:data(word[2]) addr:0x021188b4
 @2287 kind:data(any) addr:0x021188d4 local
 @2325 kind:data(any) addr:0x021188dc local
 @2090 kind:data(word[2]) addr:0x021188e4 local
-@2205 kind:data(any) addr:0x021188ec local
-@2493 kind:data(any) addr:0x021188f4 local
-@2237 kind:data(any) addr:0x021188fc local
-@2500 kind:data(any) addr:0x02118904 local
-@2261 kind:data(any) addr:0x0211890c local
-@2584 kind:data(any) addr:0x02118914 local
+@2506 kind:data(any) addr:0x021188ec local
+@2527 kind:data(any) addr:0x021188f4 local
+@2467 kind:data(any) addr:0x021188fc local
+@2534 kind:data(any) addr:0x02118904 local
+@2512 kind:data(any) addr:0x0211890c local
+@2623 kind:data(any) addr:0x02118914 local
 gFallOutsRemainingBySide kind:data(any) addr:0x0211891c
-@2289 kind:data(any) addr:0x02118924 local
-@2310 kind:data(any) addr:0x0211892c local
-@2343 kind:data(any) addr:0x02118934 local
-@2050 kind:data(any) addr:0x0211893c local
-@2508 kind:data(any) addr:0x02118944 local
-@2081 kind:data(any) addr:0x0211894c local
-@2119 kind:data(any) addr:0x02118954 local
-@2421 kind:data(any) addr:0x0211895c local
-@2431 kind:data(any) addr:0x02118964 local
-@2193 kind:data(any) addr:0x0211896c local
-@2590 kind:data(any) addr:0x02118974 local
+@2517 kind:data(any) addr:0x02118924 local
+@2491 kind:data(any) addr:0x0211892c local
+@2486 kind:data(any) addr:0x02118934 local
+@2481 kind:data(any) addr:0x0211893c local
+@2542 kind:data(any) addr:0x02118944 local
+@2496 kind:data(any) addr:0x0211894c local
+@2501 kind:data(any) addr:0x02118954 local
+@2474 kind:data(any) addr:0x0211895c local
+@2616 kind:data(any) addr:0x02118964 local
+@2522 kind:data(any) addr:0x0211896c local
+@2629 kind:data(any) addr:0x02118974 local
 gObjectAnimationRefs kind:data(any) addr:0x0211897c
 _ZTV18UnkStruct_020c3294 kind:data(word[7]) addr:0x02118988
 data_ov129_021189a4 kind:data(any) addr:0x021189a4
@@ -3713,15 +3713,15 @@ data_ov129_02121b3c kind:bss addr:0x02121b3c
 data_ov129_02121b44 kind:bss addr:0x02121b44
 data_ov129_02121b4c kind:bss addr:0x02121b4c
 data_ov129_02121b54 kind:bss addr:0x02121b54
-@2147 kind:bss addr:0x02121b5c local
-@2148 kind:bss addr:0x02121b68 local
-@2149 kind:bss addr:0x02121b74 local
-@2150 kind:bss addr:0x02121b80 local
-@2151 kind:bss addr:0x02121b8c local
-@2152 kind:bss addr:0x02121b98 local
-@2144 kind:bss addr:0x02121ba4 local
-@2145 kind:bss addr:0x02121bb0 local
-@2146 kind:bss addr:0x02121bbc local
+@2462 kind:bss addr:0x02121b5c local
+@2468 kind:bss addr:0x02121b68 local
+@2469 kind:bss addr:0x02121b74 local
+@2475 kind:bss addr:0x02121b80 local
+@2476 kind:bss addr:0x02121b8c local
+@2507 kind:bss addr:0x02121b98 local
+@2459 kind:bss addr:0x02121ba4 local
+@2460 kind:bss addr:0x02121bb0 local
+@2461 kind:bss addr:0x02121bbc local
 data_ov129_02121bc8 kind:bss addr:0x02121bc8
 data_ov129_02121bcc kind:bss addr:0x02121bcc
 data_ov129_02121bd0 kind:bss addr:0x02121bd0
@@ -3813,7 +3813,7 @@ gMultiDrifterFastStepAdvanceFuncs kind:bss(size=0x20) addr:0x021224d0
 gPlayers kind:bss addr:0x021224f0
 gMissileCount kind:bss addr:0x021224f4
 gSupplies kind:bss addr:0x021224f8
-_ZGVdepthAxis\$3276 kind:bss addr:0x021224fc local
+_ZGVdepthAxis$3243 kind:bss addr:0x021224fc local
 gModelTexPltt kind:bss(size=0x4) addr:0x02122500
 gMissiles kind:bss addr:0x02122504
 gPlayerCount kind:bss addr:0x02122508
@@ -3833,20 +3833,20 @@ gHeadAnmFile kind:bss addr:0x0212255c
 gStandAnmFile kind:bss addr:0x02122564
 gHeadModelFile kind:bss addr:0x0212256c
 gThrowAnmFile kind:bss addr:0x02122574
-@2823 kind:bss addr:0x0212257c local
-@2824 kind:bss addr:0x02122588 local
-@2825 kind:bss addr:0x02122594 local
-@3279 kind:bss addr:0x021225a0 local
-@2826 kind:bss addr:0x021225ac local
-@2827 kind:bss addr:0x021225b8 local
-@2828 kind:bss addr:0x021225c4 local
-@2818 kind:bss addr:0x021225d0 local
-@2819 kind:bss addr:0x021225dc local
-@2820 kind:bss addr:0x021225e8 local
-@2821 kind:bss addr:0x021225f4 local
-@2822 kind:bss addr:0x02122600 local
-@2829 kind:bss addr:0x0212260c local
-depthAxis\$3276 kind:bss addr:0x02122618 local
+@3233 kind:bss addr:0x0212257c local
+@3234 kind:bss addr:0x02122588 local
+@3235 kind:bss addr:0x02122594 local
+@3246 kind:bss addr:0x021225a0 local
+@3259 kind:bss addr:0x021225ac local
+@3260 kind:bss addr:0x021225b8 local
+@3261 kind:bss addr:0x021225c4 local
+@3228 kind:bss addr:0x021225d0 local
+@3229 kind:bss addr:0x021225dc local
+@3230 kind:bss addr:0x021225e8 local
+@3231 kind:bss addr:0x021225f4 local
+@3232 kind:bss addr:0x02122600 local
+@3262 kind:bss addr:0x0212260c local
+depthAxis$3243 kind:bss addr:0x02122618 local
 gReflectingImageStateAdvanceFuncs kind:bss addr:0x02122628
 gMultiRoundStateAdvanceFuncs kind:bss addr:0x02122640
 gMultiIntroActorStateAdvanceFuncs kind:bss addr:0x02122668

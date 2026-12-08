@@ -67,7 +67,6 @@ extern Unk0210beb4Fn data_ov129_0211b678;
 extern Unk021087acFn data_ov129_0211b680;
 extern Unk021089d0Fn data_ov129_0211b688;
 extern Unk02108954Fn data_ov129_0211b690;
-s32 data_ov129_0211b6b4[4] = {0x1f, 0x29, 0x20, 0x2f};
 
 static inline void func_ov129_0210a924_inline(Vector *a, const Vec3 &b) {
     VEC_Subtract(a, &b, a);
@@ -247,12 +246,6 @@ s32 UnkStruct_021087ac::TryInitOnCreate() {
     ResetForStartCode(-1);
     return 1;
 }
-
-s32 gIsHintActive;
-
-const Vec3 gPlayerModelScale = {0x1c00, 0x1c00, 0x1c00};
-const s32 gPlayerTexPlttOffsets[4] = {2, 0, 6, 4};
-const s32 gTeamRowTwoPlayers[4] = {0, 1, 2, 3};
 
 inline Vector::Vector() {}
 
@@ -661,28 +654,6 @@ void Thrower::InitModelsAndSequences(s32 playerIndex) {
     ResetPosAndAmmo();
     RefreshModelMatrix();
 }
-
-Missile *gMissiles;
-s32 gSupplyCount;
-
-const Unk021160e0 gLoserPoseOrders = {0, 1, 2, 2, 1, 0};
-const s32 gTeamRowsThreePlayers[3][4] = {0, 1, 2, 3, 0, 2, 1, 3, 1, 0, 2, 3};
-Unk02118e0c data_ov129_0211b6e8 = {func_ov129_0210d474, 0x17e017e, 1, 9, data_ov129_0211b6b4};
-const u16 gShadowVertices[24] = {0xff00, 0,      0, 0xff4b, 0x5a, 0, 0xff4b, 0xffa5, 0, 0,     0x80, 0,
-                                 0,      0xff80, 0, 0xb5,   0x5a, 0, 0xb5,   0xffa5, 0, 0x100, 0,    0};
-
-UnkStruct_02124a5cD gBodyModelFile(0xe00a);
-UnkStruct_021249ecD gStandAnmFile(0xe006);
-UnkStruct_021249ecD gRunAnmFile(0xe001);
-UnkStruct_021249ecD gThrowAnmFile(0xe007);
-UnkStruct_021249ecD gStruckAnmFile(0xe008);
-UnkStruct_021249ecD gWinnerAnmFile(0xe005);
-UnkStruct_021249ecD gLoserFirstAnmFile(0xe002);
-UnkStruct_021249ecD gLoserSecondAnmFile(0xe003);
-UnkStruct_021249ecD gLoserThirdAnmFile(0xe004);
-UnkStruct_02124a5cD gHeadModelFile(0xe009);
-UnkStruct_021249ecD gHeadAnmFile(0xe000);
-UnkStruct_02124a5cD gMissileModelFile(0xe00b);
 
 void Thrower::ResetPosAndAmmo() {
     mBlinkRemaining = 0;
@@ -1208,19 +1179,26 @@ void Missile::InitModel() {
     mIsActive = 0;
 }
 
-s32 gPlayerCount;
-s32 gMissileCount;
-s32 gModelTexPltt;
-Thrower *gPlayers;
-Supply *gTargetListHead;
-Supply *gSupplies;
-const s32 *gTeamRow;
-
-const Vec3 gMissileScale = {0x4b00, 0x4b00, 0x4b00};
+UnkStruct_02124a5cD gBodyModelFile(0xe00a);
+UnkStruct_021249ecD gStandAnmFile(0xe006);
+UnkStruct_021249ecD gRunAnmFile(0xe001);
+UnkStruct_021249ecD gThrowAnmFile(0xe007);
+UnkStruct_021249ecD gStruckAnmFile(0xe008);
 Unk0211b72c gTeamStartPositions[4] = {0x40000,  -0xa0000, 0, -0x40000, 0xa0000, 0,
                                       -0x40000, -0xa0000, 0, 0x40000,  0xa0000, 0};
-const s32 gTeamRowsFourPlayers[3][4] = {0, 1, 2, 3, 0, 2, 1, 3, 0, 1, 3, 2};
-const Unk0211610c gHalfScaleMatrix = {0x800, 0, 0, 0x800};
+const Unk021160e0 gLoserPoseOrders = {0, 1, 2, 2, 1, 0};
+UnkStruct_021249ecD gWinnerAnmFile(0xe005);
+static s32 data_ov129_unused_04[2] = {1, 1}; // no code reads it; the link drops it
+const s32 gPlayerTexPlttOffsets[4] = {2, 0, 6, 4};
+static s32 data_ov129_unused_11[2] = {1, 1}; // no code reads it; the link drops it
+s32 data_ov129_0211b6b4[4] = {0x1f, 0x29, 0x20, 0x2f};
+UnkStruct_021249ecD gLoserFirstAnmFile(0xe002);
+s32 gMissileCount;
+static s32 data_ov129_unused_02[2] = {1, 1}; // no code reads it; the link drops it
+UnkStruct_021249ecD gLoserSecondAnmFile(0xe003);
+const s32 *gTeamRow;
+s32 gSupplyCount;
+s32 gModelTexPltt;
 
 void Missile::Start(Vector *startPosPtr, Vector *targetPosPtr, s32 playerIndex) {
     static Vector depthAxis(0, 0, 0x1000);
@@ -1236,6 +1214,39 @@ void Missile::Start(Vector *startPosPtr, Vector *targetPosPtr, s32 playerIndex) 
     mPos.z += 0x8000;
     func_ov000_020a0aac_inline(mPos, mVelocity.ComputeMultiplied(0x4000));
 }
+
+UnkStruct_021249ecD gLoserThirdAnmFile(0xe004);
+UnkStruct_02124a5cD gHeadModelFile(0xe009);
+UnkStruct_021249ecD gHeadAnmFile(0xe000);
+static s32 data_ov129_unused_01[2] = {1, 1}; // no code reads it; the link drops it
+static s32 data_ov129_unused_07[2] = {1, 1}; // no code reads it; the link drops it
+static s32 data_ov129_unused_12[2] = {1, 1}; // no code reads it; the link drops it
+static s32 data_ov129_unused_13[2] = {1, 1}; // no code reads it; the link drops it
+const Vec3 gPlayerModelScale = {0x1c00, 0x1c00, 0x1c00};
+const s32 gTeamRowsThreePlayers[3][4] = {0, 1, 2, 3, 0, 2, 1, 3, 1, 0, 2, 3};
+static s32 data_ov129_unused_14[2] = {1, 1}; // no code reads it; the link drops it
+s32 gPlayerCount;
+Supply *gSupplies;
+Supply *gTargetListHead;
+Missile *gMissiles;
+s32 gIsHintActive;
+static s32 data_ov129_unused_00[2] = {1, 1}; // no code reads it; the link drops it
+const s32 gTeamRowTwoPlayers[4] = {0, 1, 2, 3};
+static s32 data_ov129_unused_08[2] = {1, 1}; // no code reads it; the link drops it
+static s32 data_ov129_unused_15[2] = {1, 1}; // no code reads it; the link drops it
+static s32 data_ov129_unused_09[2] = {1, 1}; // no code reads it; the link drops it
+static s32 data_ov129_unused_03[2] = {1, 1}; // no code reads it; the link drops it
+static s32 data_ov129_unused_10[2] = {1, 1}; // no code reads it; the link drops it
+Unk02118e0c data_ov129_0211b6e8 = {func_ov129_0210d474, 0x17e017e, 1, 9, data_ov129_0211b6b4};
+UnkStruct_02124a5cD gMissileModelFile(0xe00b);
+Thrower *gPlayers;
+const Vec3 gMissileScale = {0x4b00, 0x4b00, 0x4b00};
+const s32 gTeamRowsFourPlayers[3][4] = {0, 1, 2, 3, 0, 2, 1, 3, 0, 1, 3, 2};
+const Unk0211610c gHalfScaleMatrix = {0x800, 0, 0, 0x800};
+static s32 data_ov129_unused_06[2] = {1, 1}; // no code reads it; the link drops it
+const u16 gShadowVertices[24] = {0xff00, 0,      0, 0xff4b, 0x5a, 0, 0xff4b, 0xffa5, 0, 0,     0x80, 0,
+                                 0,      0xff80, 0, 0xb5,   0x5a, 0, 0xb5,   0xffa5, 0, 0x100, 0,    0};
+static s32 data_ov129_unused_05[2] = {1, 1}; // no code reads it; the link drops it
 
 BOOL Missile::TryContactTargets() {
     Supply *supplyPtr = gTargetListHead;
