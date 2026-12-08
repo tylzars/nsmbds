@@ -41,14 +41,14 @@ BOOL VerticalQuadMover::AdvanceHiddenState(s32 funcArgument) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
-        ((UnkStruct_02132378 *) this)->StartScaleShrink();
+        ((TileFollowerPlatform *) this)->StartScaleShrink();
         mLine.RemoveFromList();
     } else if (step == -1) {
         mPos.x = mHomePos.x;
         mPos.y = mHomePos.y;
         mPos.z = mHomePos.z;
         mLimitIndex = mStartLimitIndex;
-        ((UnkStruct_02132378 *) this)->StartScaleWave();
+        ((TileFollowerPlatform *) this)->StartScaleWave();
     } else if ((gFlags & mFlagMask) != 0) {
         SetCurrentFunc(&VerticalQuadMover::AdvanceMovingState, 0);
     }
@@ -124,7 +124,7 @@ s32 VerticalQuadMover::TryInitOnCreate() {
     mDrawOffset.y = 0x8000;
     mDrawOffset.z = 0;
     mThreePartQuad.SetupWithFlipBits(0);
-    ((UnkStruct_02132378 *) this)->ResetScale();
+    ((TileFollowerPlatform *) this)->ResetScale();
     s32 halfLength = lengthUnits << 15;
     mCenterOffset.x = halfLength;
     mCenterOffset.y = 0;
@@ -161,13 +161,13 @@ s32 VerticalQuadMover::TryInitOnCreate() {
     mFlagGated = flagGated;
     if (flagGated != 0) {
         if ((data_ov000_020ca2cc.mUnk_00 & gFlags) != 0) {
-            ((UnkStruct_02132378 *) this)->SetScaleFull();
+            ((TileFollowerPlatform *) this)->SetScaleFull();
             SetCurrentFunc(&VerticalQuadMover::AdvanceMovingState, 0);
         } else {
             SetCurrentFunc(&VerticalQuadMover::AdvanceHiddenState, 0);
         }
     } else {
-        ((UnkStruct_02132378 *) this)->SetScaleFull();
+        ((TileFollowerPlatform *) this)->SetScaleFull();
         SetCurrentFunc(&VerticalQuadMover::AdvanceMovingState, 0);
     }
     return 1;
@@ -178,7 +178,7 @@ BOOL VerticalQuadMover::AdvanceNormalState() {
         return 1;
     }
     AdvanceCurrentFunc(0);
-    ((UnkStruct_02132378 *) this)->AdvanceScale();
+    ((TileFollowerPlatform *) this)->AdvanceScale();
     mLine.RefreshPointsFromOwner();
     return 1;
 }

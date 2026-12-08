@@ -282,7 +282,7 @@
   is also read again inside the loop).
 - A constant set again in an arm where the local already holds it (`movlt r2, #2048` after `mov r2, #2048`) -> the local
   is declared with that value before an earlier if that joins again (`if (v2 < 0) v2 = -v2;`), not between that if and
-  the arms; a value known only across a join is set again (UnkStruct_021483c4::func_ov050_02147618).
+  the arms; a value known only across a join is set again (SurfaceJumper::AdvanceDiveThenRise).
 - A block of products in other registers, the last hi word and a constant set after them both in r0 -> the constant is
   set to its variable before the products (MultiRibbon::SetupFromPoints).
 - A constant base kept in a register for both arms of a sign test -> set the result to it first, then step (`e = 0x4000;
@@ -471,7 +471,7 @@
 - `lsl #28; add asr #16` of a four-bit field, the product added to it in the wrong register -> `(s16) (field << 12)`
   added to the product, the member its first factor (PendulumChain::func_v0).
 - `and #7; lsl #16; add .., lsr #4` -> a `u16` local scaled by 12, `u16 v = f() >> 16 & 7; x + (v << 12)`
-  (UnkStruct_02148a5c::func_ov048_02148450).
+  (SurfaceRebounder::AddTrailEntry).
 - `lsl #4; lsr #16` of a difference, the address sum of its store before the `sub` -> `(u16) ((a - b) >> 12)` in the
   store, not `<< 4` in an unsigned local (TileMapView::ResetSlot).
 - `and #255; and #15; ... orr lsl #4` -> a 4-bit field (MBi_CommParentRecvDataPerChild).

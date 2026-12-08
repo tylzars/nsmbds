@@ -8,17 +8,17 @@
 
 class WRift;
 class BalanceA;
-class UnkStruct_02148a5c;
+class SurfaceRebounder;
 typedef BOOL (WRift::*Unk021487fcFn)(s32);
 typedef BOOL (BalanceA::*Unk02148934Fn)(s32);
-typedef BOOL (UnkStruct_02148a5c::*Unk02148a5cFn)();
+typedef BOOL (SurfaceRebounder::*Unk02148a5cFn)();
 
 extern const u16 gWRiftTiltAngleLimits[4];
 extern const u16 data_ov048_02148700[2];
-extern const u16 data_ov048_02148720[16];
-extern const s32 data_ov048_02148740[25];
-extern const ColliderParams data_ov048_02148704;
-extern Unk02148a5cFn data_ov048_02148b80;
+extern const u16 gSurfaceRebounderImageIndices[16];
+extern const s32 gSurfaceRebounderLaunchValues[25];
+extern const ColliderParams gSurfaceRebounderColliderParams;
+extern Unk02148a5cFn gSurfaceRebounderDefaultFuncEntry;
 
 // WRift: the stem of the file W_rift.nsbmd, the model of this object that is drawn rotated by its tilt angle.
 class WRift : public ReactiveObject {
@@ -84,10 +84,10 @@ public:
 
 class Collider;
 
-class UnkStruct_02148a5c : public ReactiveObject {
+class SurfaceRebounder : public ReactiveObject {
 public:
-    UnkStruct_02148a5c() {}
-    virtual ~UnkStruct_02148a5c() {}
+    SurfaceRebounder() {}
+    virtual ~SurfaceRebounder() {}
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
     virtual BOOL AdvanceNormalState();
@@ -95,28 +95,28 @@ public:
     virtual BOOL AdvanceSoundStartedFlightState();
     virtual void ReactToBlueShellSlide();
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    BOOL func_ov048_02147fd0();
-    void func_ov048_02148238();
-    BOOL func_ov048_021482ec(s32 a);
-    void func_ov048_021483ec();
-    void func_ov048_02148450();
+    BOOL AdvanceReboundState();
+    void AddRippleAndEmitterOnCrossing();
+    BOOL IsEndPosAtOffset(s32 a);
+    void UpdateTrail();
+    void AddTrailEntry();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk02148a5cFn *a);
 
     /* 3f4 */ Unk02148a5cFn *mCurrentFuncEntry;
-    /* 3f8 */ UnkStruct_02003080 mUnk_3f8[8];
-    /* 478 */ s32 mUnk_478;
+    /* 3f8 */ UnkStruct_02003080 mTrailPositions[8];
+    /* 478 */ s32 mHomeY;
     /* 47c */ u8 pad_47c[0xc];
-    /* 488 */ u16 mUnk_488[8];
+    /* 488 */ u16 mTrailIsActive[8];
     /* 498 */ u8 pad_498[0x10];
-    /* 4a8 */ u16 mUnk_4a8[8];
-    /* 4b8 */ u16 mUnk_4b8[8];
-    /* 4c8 */ u16 mUnk_4c8;
-    /* 4ca */ u16 mUnk_4ca;
-    /* 4cc */ u16 mUnk_4cc;
-    /* 4ce */ u16 mUnk_4ce;
-    /* 4d0 */ u16 mUnk_4d0;
-    /* 4d2 */ u16 mUnk_4d2;
+    /* 4a8 */ u16 mTrailFrames[8];
+    /* 4b8 */ u16 mTrailImageIndices[8];
+    /* 4c8 */ u16 mIsHidden;
+    /* 4ca */ u16 mHiddenTimer;
+    /* 4cc */ u16 mTrailAddTimer;
+    /* 4ce */ u16 mVelocityHoldTimer;
+    /* 4d0 */ u16 mImageSequenceIndex;
+    /* 4d2 */ u16 mImageIndex;
     /* 4d4 */ u8 pad_4d4[2];
     /* 4d6 */ u16 mUnk_4d6;
     /* 4d8 */ s8 mCurrentFuncStep;

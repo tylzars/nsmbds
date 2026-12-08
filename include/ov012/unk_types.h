@@ -8,10 +8,10 @@
 #include "main/code_020a0edc.h"
 
 class SFlag;
-class UnkStruct_02132378;
+class TileFollowerPlatform;
 
 typedef BOOL (SFlag::*Unk02131d04Fn)(s32);
-typedef BOOL (UnkStruct_02132378::*Unk02132378Fn)(s32);
+typedef BOOL (TileFollowerPlatform::*Unk02132378Fn)(s32);
 
 class SFlag : public UnkStruct_020a0edc {
 public:
@@ -34,19 +34,19 @@ public:
     /* 1dd */ u8 pad_1dd[0x3];
 };
 
-class UnkStruct_02132378 : public UnkStruct_021257d0 {
+class TileFollowerPlatform : public UnkStruct_021257d0 {
 public:
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
-    virtual ~UnkStruct_02132378() {}
+    virtual ~TileFollowerPlatform() {}
     virtual BOOL AdvanceNormalState();
 
-    BOOL func_ov012_021313fc(s32 a);
-    BOOL func_ov012_021314d0(s32 a);
-    BOOL func_ov012_0213158c(s32 a);
-    void func_ov012_02131660();
-    BOOL func_ov012_02131734();
+    BOOL AdvanceFollowTiles(s32 a);
+    BOOL AdvanceUntilRiddenThenFollow(s32 a);
+    BOOL AdvanceHiddenState(s32 a);
+    void StartTileFollower();
+    BOOL IsPlayerOnLine();
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02132378Fn a, s32 b);
     void SetScaleFull();
@@ -55,11 +55,11 @@ public:
     void AdvanceScale();
     void ResetScale();
 
-    /* 430 */ UnkStruct_020030e8 mUnk_430;
-    /* 4a0 */ TileFollower mUnk_4a0;
+    /* 430 */ UnkStruct_020030e8 mLine;
+    /* 4a0 */ TileFollower mTileFollower;
     /* 514 */ Unk02132378Fn mCurrentFunc;
-    /* 51c */ Vector mUnk_51c;
-    /* 52c */ u32 mUnk_52c;
+    /* 51c */ Vector mStartPos;
+    /* 52c */ u32 mFlagGated;
     /* 530 */ s8 mCurrentFuncStep;
     /* 531 */ u8 pad_531[3];
 };

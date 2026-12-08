@@ -37,14 +37,14 @@ s32 UnkStruct_021257d0::TryInitOnCreate() {
     return UnkStruct_021256bc::TryInitOnCreate();
 }
 
-void UnkStruct_02132378::ResetScale() {
+void TileFollowerPlatform::ResetScale() {
     mScaleValue = 0;
     mAmplitude = 0x1000;
     mWaveAngle = 0;
     mScaleState = 0;
 }
 
-void UnkStruct_02132378::AdvanceScale() {
+void TileFollowerPlatform::AdvanceScale() {
     u8 state = mScaleState;
     if (state == 1) {
         s32 amplitudeBefore = mAmplitude;
@@ -76,14 +76,14 @@ void UnkStruct_02132378::AdvanceScale() {
     }
 }
 
-void UnkStruct_02132378::StartScaleWave() {
+void TileFollowerPlatform::StartScaleWave() {
     mScaleValue = 0;
     mAmplitude = 0x1000;
     mWaveAngle = 0x2000;
     mScaleState = 1;
 }
 
-void UnkStruct_02132378::StartScaleShrink() {
+void TileFollowerPlatform::StartScaleShrink() {
     if (mScaleValue != 0) {
         mScaleState = 3;
     } else {
@@ -91,7 +91,7 @@ void UnkStruct_02132378::StartScaleShrink() {
     }
 }
 
-void UnkStruct_02132378::SetScaleFull() {
+void TileFollowerPlatform::SetScaleFull() {
     mScaleValue = 0x1000;
     mThreePartQuad.SetScale(0x1000);
     mScaleState = 2;

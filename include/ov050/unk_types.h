@@ -5,26 +5,26 @@
 #include "main/code_02018fb8.h"
 #include "ov000/unk_types.h"
 
-class UnkStruct_021483c4;
-typedef BOOL (UnkStruct_021483c4::*Unk021483c4Fn)(s32);
+class SurfaceJumper;
+typedef BOOL (SurfaceJumper::*Unk021483c4Fn)(s32);
 
-extern const s16 data_ov050_02148298[2];
-extern const s32 data_ov050_0214829c[2];
-extern const s32 data_ov050_021482a4[3];
-extern const s32 data_ov050_021482b0[3];
-extern const TileBoundsRecord data_ov050_021482bc;
-extern const s32 data_ov050_021482c8[3];
-extern const u16 data_ov050_021482d4[4][2];
-extern const s32 data_ov050_021482f4[3][2];
+extern const s16 gSurfaceJumperJumpAngleYByFacing[2];
+extern const s32 gSurfaceJumperMoveVelocityByFacing[2];
+extern const s32 gSurfaceJumperSpeedPerCallByLevel[3];
+extern const s32 gSurfaceJumperAngleYStepByLevel[3];
+extern const TileBoundsRecord gSurfaceJumperTileBounds;
+extern const s32 gSurfaceJumperDiveAccelerations[3];
+extern const u16 gSurfaceJumperJumpVelocities[4][2];
+extern const s32 gSurfaceJumperMoveVelocitiesByLevel[3][2];
 extern const u16 data_ov050_021482e4[8];
-extern const ColliderParams data_ov050_0214830c;
+extern const ColliderParams gSurfaceJumperColliderParams;
 
 class Collider;
 
-class UnkStruct_021483c4 : public ReactiveObject {
+class SurfaceJumper : public ReactiveObject {
 public:
-    UnkStruct_021483c4() {}
-    virtual ~UnkStruct_021483c4() {}
+    SurfaceJumper() {}
+    virtual ~SurfaceJumper() {}
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTexture();
@@ -36,27 +36,27 @@ public:
     virtual void ReactToBlueShellSlide();
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     void AdvanceCurrentFunc(s32 a);
-    BOOL func_ov050_0214702c(s32 a);
-    BOOL func_ov050_02147078(s32 a);
-    BOOL func_ov050_0214729c(s32 a);
-    BOOL func_ov050_02147618(s32 a);
-    BOOL func_ov050_02147860(s32 a);
+    BOOL AdvanceClearChildAndEnd(s32 a);
+    BOOL AdvanceDefeatedFall(s32 a);
+    BOOL AdvanceJumpArc(s32 a);
+    BOOL AdvanceDiveThenRise(s32 a);
+    BOOL AdvanceMoveBelowSurface(s32 a);
     BOOL SetCurrentFunc(Unk021483c4Fn a, s32 b);
 
     /* 3f4 */ UnkStruct_020194e0 mPukupukuNsbmdAndNsbca;
-    /* 49c */ s32 mUnk_49c;
-    /* 4a0 */ s32 mUnk_4a0;
-    /* 4a4 */ s32 mUnk_4a4;
-    /* 4a8 */ s32 mUnk_4a8;
-    /* 4ac */ s32 mUnk_4ac;
-    /* 4b0 */ s32 mUnk_4b0;
+    /* 49c */ s32 mBosspukuId;
+    /* 4a0 */ s32 mActorIndex;
+    /* 4a4 */ s32 mIsBosspukuChild;
+    /* 4a8 */ s32 mViewLeftX;
+    /* 4ac */ s32 mViewRightX;
+    /* 4b0 */ s32 mSavedVelocityX;
     /* 4b4 */ Unk021483c4Fn mCurrentFunc;
     /* 4bc */ s16 mCurrentFuncStep;
     /* 4be */ u8 pad_4be[2];
-    /* 4c0 */ u16 mUnk_4c0;
+    /* 4c0 */ u16 mLevel;
     /* 4c2 */ u16 mUnk_4c2;
     /* 4c4 */ u8 pad_4c4;
     /* 4c5 */ u8 mUnk_4c5;
-    /* 4c6 */ u8 mUnk_4c6;
+    /* 4c6 */ u8 mDefeatKind;
     /* 4c7 */ u8 pad_4c7;
 };

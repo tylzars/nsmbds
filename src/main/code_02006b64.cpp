@@ -87,7 +87,7 @@ extern u8 gFourthWaterCurrentRecord[];
 extern u8 gMetRecord[];
 extern u8 data_ov024_0213f450[];
 extern u8 data_ov024_0213f45c[];
-extern u8 data_ov048_02148a48[];
+extern u8 gSurfaceRebounderRecord[];
 extern u8 gKillerCreatorRecord[];
 extern u8 gJugemCreatorRecord[];
 extern u8 gPukupukuCreatorRecord[];
@@ -166,7 +166,7 @@ extern u8 gSecondKindRecord[];
 extern u8 gThirdKindRecord[];
 extern u8 data_ov123_0218f3e8[];
 extern u8 data_ov018_021324f8[];
-extern u8 data_ov050_021483b0[];
+extern u8 gSurfaceJumperRecord[];
 extern u8 gAllFlagsGateRecord[];
 extern u8 gAnyFlagGateRecord[];
 extern u8 gRandomFlagGateRecord[];
@@ -212,7 +212,7 @@ extern u8 data_ov020_02133414[];
 extern u8 data_ov100_021892d8[];
 extern u8 data_ov100_021893f8[];
 extern u8 data_ov100_02189518[];
-extern u8 data_ov012_02132364[];
+extern u8 gTileFollowerPlatformRecord[];
 extern u8 data_ov096_02188040[];
 extern u8 data_ov097_02188a98[];
 extern u8 data_ov121_0218e0d0[];
@@ -477,7 +477,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             gMetRecord,
                             data_ov024_0213f450,
                             data_ov024_0213f45c,
-                            data_ov048_02148a48,
+                            gSurfaceRebounderRecord,
                             gKillerCreatorRecord,
                             gJugemCreatorRecord,
                             gPukupukuCreatorRecord,
@@ -556,7 +556,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             gThirdKindRecord,
                             data_ov123_0218f3e8,
                             data_ov018_021324f8,
-                            data_ov050_021483b0,
+                            gSurfaceJumperRecord,
                             gAllFlagsGateRecord,
                             gAnyFlagGateRecord,
                             gRandomFlagGateRecord,
@@ -602,7 +602,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov100_021892d8,
                             data_ov100_021893f8,
                             data_ov100_02189518,
-                            data_ov012_02132364,
+                            gTileFollowerPlatformRecord,
                             data_ov096_02188040,
                             data_ov097_02188a98,
                             data_ov121_0218e0d0,

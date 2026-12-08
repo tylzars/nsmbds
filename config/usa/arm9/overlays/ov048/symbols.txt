@@ -30,29 +30,29 @@ _ZN8BalanceA14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xd4) addr:0x02147a
 _ZN8BalanceA30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x38) addr:0x02147bc4
 _Z17LoadBalanceANsbmdv kind:function(arm,size=0x24) addr:0x02147bfc
 _Z19func_ov048_02147c20v kind:function(arm,size=0x48) addr:0x02147c20
-_ZN18UnkStruct_02148a5cD1Ev kind:function(arm,size=0x78) addr:0x02147c68 weak
-_ZN18UnkStruct_02148a5cD0Ev kind:function(arm,size=0x80) addr:0x02147ce0 weak
-_ZN18UnkStruct_02148a5c10DrawObjectEv kind:function(arm,size=0x168) addr:0x02147d60
-_ZN18UnkStruct_02148a5c18AdvanceNormalStateEv kind:function(arm,size=0x48) addr:0x02147ec8
-_ZN18UnkStruct_02148a5c15TryInitOnCreateEv kind:function(arm,size=0xc0) addr:0x02147f10
-_ZN18UnkStruct_02148a5c19func_ov048_02147fd0Ev kind:function(arm,size=0x268) addr:0x02147fd0
-_ZN18UnkStruct_02148a5c19func_ov048_02148238Ev kind:function(arm,size=0xb4) addr:0x02148238
-_ZN18UnkStruct_02148a5c19func_ov048_021482ecEi kind:function(arm,size=0x80) addr:0x021482ec
-_ZN18UnkStruct_02148a5c30AdvanceSoundStartedFlightStateEv kind:function(arm,size=0x40) addr:0x0214836c
-_ZN18UnkStruct_02148a5c26AdvanceDefeatedFlightStateEv kind:function(arm,size=0x40) addr:0x021483ac
-_ZN18UnkStruct_02148a5c19func_ov048_021483ecEv kind:function(arm,size=0x64) addr:0x021483ec
-_ZN18UnkStruct_02148a5c19func_ov048_02148450Ev kind:function(arm,size=0x98) addr:0x02148450
-_ZN18UnkStruct_02148a5c21ReactToBlueShellSlideEv kind:function(arm,size=0x3c) addr:0x021484e8
-_ZN18UnkStruct_02148a5c24ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function(arm,size=0x88) addr:0x02148524
-_ZN18UnkStruct_02148a5c27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x021485ac
-_ZN18UnkStruct_02148a5c14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x021485f4
-_Z19func_ov048_02148680v kind:function(arm,size=0x1c) addr:0x02148680
-_Z19func_ov048_0214869cv kind:function(arm,size=0x5c) addr:0x0214869c
+_ZN16SurfaceRebounderD1Ev kind:function(arm,size=0x78) addr:0x02147c68 weak
+_ZN16SurfaceRebounderD0Ev kind:function(arm,size=0x80) addr:0x02147ce0 weak
+_ZN16SurfaceRebounder10DrawObjectEv kind:function(arm,size=0x168) addr:0x02147d60
+_ZN16SurfaceRebounder18AdvanceNormalStateEv kind:function(arm,size=0x48) addr:0x02147ec8
+_ZN16SurfaceRebounder15TryInitOnCreateEv kind:function(arm,size=0xc0) addr:0x02147f10
+_ZN16SurfaceRebounder19AdvanceReboundStateEv kind:function(arm,size=0x268) addr:0x02147fd0
+_ZN16SurfaceRebounder29AddRippleAndEmitterOnCrossingEv kind:function(arm,size=0xb4) addr:0x02148238
+_ZN16SurfaceRebounder16IsEndPosAtOffsetEi kind:function(arm,size=0x80) addr:0x021482ec
+_ZN16SurfaceRebounder30AdvanceSoundStartedFlightStateEv kind:function(arm,size=0x40) addr:0x0214836c
+_ZN16SurfaceRebounder26AdvanceDefeatedFlightStateEv kind:function(arm,size=0x40) addr:0x021483ac
+_ZN16SurfaceRebounder11UpdateTrailEv kind:function(arm,size=0x64) addr:0x021483ec
+_ZN16SurfaceRebounder13AddTrailEntryEv kind:function(arm,size=0x98) addr:0x02148450
+_ZN16SurfaceRebounder21ReactToBlueShellSlideEv kind:function(arm,size=0x3c) addr:0x021484e8
+_ZN16SurfaceRebounder24ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function(arm,size=0x88) addr:0x02148524
+_ZN16SurfaceRebounder27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x021485ac
+_ZN16SurfaceRebounder14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x021485f4
+_Z33LoadFileTableToObjVramOnceWrapperv kind:function(arm,size=0x1c) addr:0x02148680
+_Z22CreateSurfaceRebounderv kind:function(arm,size=0x5c) addr:0x0214869c
 gWRiftTiltAngleLimits kind:data(word[2]) addr:0x021486f8
 data_ov048_02148700 kind:data(any) addr:0x02148700
-data_ov048_02148704 kind:data(any) addr:0x02148704
-data_ov048_02148720 kind:data(any) addr:0x02148720
-data_ov048_02148740 kind:data(any) addr:0x02148740
+gSurfaceRebounderColliderParams kind:data(any) addr:0x02148704
+gSurfaceRebounderImageIndices kind:data(any) addr:0x02148720
+gSurfaceRebounderLaunchValues kind:data(any) addr:0x02148740
 __sinit_code_02147c68_ov048.cpp kind:function(arm,size=0x24) addr:0x021487a4 local
 .p__sinit_code_02147c68_ov048.cpp kind:data(word) addr:0x021487c8 local
 @2048 kind:data(any) addr:0x021487e0 local
@@ -62,8 +62,8 @@ gWRiftRecord kind:data(any) addr:0x021487e8
 @1998 kind:data(any) addr:0x02148918 local
 data_ov048_02148920 kind:data(any) addr:0x02148920
 @3174 kind:data(any) addr:0x02148a40 local
-data_ov048_02148a48 kind:data(any) addr:0x02148a48 ambiguous
-data_ov048_02148b80 kind:bss(size=0x8) addr:0x02148b80
+gSurfaceRebounderRecord kind:data(any) addr:0x02148a48 ambiguous
+gSurfaceRebounderDefaultFuncEntry kind:bss(size=0x8) addr:0x02148b80
 _ZTV5WRift kind:data(word[69]) addr:0x021487f4
 _ZTV8BalanceA kind:data(word[69]) addr:0x0214892c
-_ZTV18UnkStruct_02148a5c kind:data(word[69]) addr:0x02148a54
+_ZTV16SurfaceRebounder kind:data(word[69]) addr:0x02148a54

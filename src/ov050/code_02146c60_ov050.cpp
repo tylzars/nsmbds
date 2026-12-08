@@ -17,94 +17,95 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-Process *func_ov050_02148260() {
-    return new UnkStruct_021483c4();
+Process *CreateSurfaceJumper() {
+    return new SurfaceJumper();
 }
 
 BOOL LoadPukupukuFiles() {
     func_02009c64(0x5bc, 0);
     func_02009c64(0x5bb, 0);
-    return 1;
+    return TRUE;
 }
 
-s32 UnkStruct_021483c4::TryCreateModelsOrLocateTexture() {
+s32 SurfaceJumper::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *v1 = FindSlotFileData(0x5bc);
     void *v2 = FindSlotFileData(0x5bb);
     return mPukupukuNsbmdAndNsbca.TryInitModelAndAnm(v1, v2, 0, 0, 0) != 0;
 }
 
 static inline Unk021483c4Fn func_ov050_02146c60_inline1() {
-    return &UnkStruct_021483c4::func_ov050_0214729c;
+    return &SurfaceJumper::AdvanceJumpArc;
 }
 
 static inline Unk021483c4Fn func_ov050_02146c60_inline14() {
-    return &UnkStruct_021483c4::func_ov050_02147860;
+    return &SurfaceJumper::AdvanceMoveBelowSurface;
 }
 
 static inline Unk021483c4Fn func_ov050_02146c60_inline13() {
-    return &UnkStruct_021483c4::func_ov050_0214702c;
+    return &SurfaceJumper::AdvanceClearChildAndEnd;
 }
 
 static inline Unk021483c4Fn func_ov050_02146c60_inline11() {
-    return &UnkStruct_021483c4::func_ov050_0214729c;
+    return &SurfaceJumper::AdvanceJumpArc;
 }
 
 static inline Unk021483c4Fn func_ov050_02146c60_inline10() {
-    return &UnkStruct_021483c4::func_ov050_02147618;
+    return &SurfaceJumper::AdvanceDiveThenRise;
 }
 
 static inline Unk021483c4Fn func_ov050_02146c60_inline12() {
-    return &UnkStruct_021483c4::func_ov050_02147860;
+    return &SurfaceJumper::AdvanceMoveBelowSurface;
 }
 
 static inline Unk021483c4Fn func_ov050_02146c60_inline9() {
-    return &UnkStruct_021483c4::func_ov050_02147618;
+    return &SurfaceJumper::AdvanceDiveThenRise;
 }
 
 static inline Unk021483c4Fn func_ov050_02146c60_inline4() {
-    return &UnkStruct_021483c4::func_ov050_02147078;
+    return &SurfaceJumper::AdvanceDefeatedFall;
 }
 
 static inline Unk021483c4Fn func_ov050_02146c60_inline2() {
-    return &UnkStruct_021483c4::func_ov050_02147078;
+    return &SurfaceJumper::AdvanceDefeatedFall;
 }
 
 static inline Unk021483c4Fn func_ov050_02146c60_inline3() {
-    return &UnkStruct_021483c4::func_ov050_02147078;
+    return &SurfaceJumper::AdvanceDefeatedFall;
 }
 
 static inline Unk021483c4Fn func_ov050_02146c60_inline6() {
-    return &UnkStruct_021483c4::func_ov050_02147078;
+    return &SurfaceJumper::AdvanceDefeatedFall;
 }
 
 static inline Unk021483c4Fn func_ov050_02146c60_inline5() {
-    return &UnkStruct_021483c4::func_ov050_02147078;
+    return &SurfaceJumper::AdvanceDefeatedFall;
 }
 
 static inline Unk021483c4Fn func_ov050_02146c60_inline7() {
-    return &UnkStruct_021483c4::func_ov050_02147618;
+    return &SurfaceJumper::AdvanceDiveThenRise;
 }
 
 static inline Unk021483c4Fn func_ov050_02146c60_inline8() {
-    return &UnkStruct_021483c4::func_ov050_02147618;
+    return &SurfaceJumper::AdvanceDiveThenRise;
 }
 
 inline Vector::Vector() {}
 
-const s16 data_ov050_02148298[2] = {0x3000, -0x3000};
-const s32 data_ov050_0214829c[2] = {0x1000, -0x1000};
-const s32 data_ov050_021482b0[3] = {0x400, 0x800, 0xc00};
-const TileBoundsRecord data_ov050_021482bc = {0, 0, -0x10000};
-const s32 data_ov050_021482c8[3] = {-0x400, -0x600, -0x800};
-const s32 data_ov050_021482a4[3] = {0x100, 0x200, 0x400};
-const u16 data_ov050_021482d4[4][2] = {{0x6000, 0x2000}, {0x6400, 0x1c00}, {0x6200, 0x1e00}, {0x5e00, 0x1c00}};
+const s16 gSurfaceJumperJumpAngleYByFacing[2] = {0x3000, -0x3000};
+const s32 gSurfaceJumperMoveVelocityByFacing[2] = {0x1000, -0x1000};
+const s32 gSurfaceJumperAngleYStepByLevel[3] = {0x400, 0x800, 0xc00};
+const TileBoundsRecord gSurfaceJumperTileBounds = {0, 0, -0x10000};
+const s32 gSurfaceJumperDiveAccelerations[3] = {-0x400, -0x600, -0x800};
+const s32 gSurfaceJumperSpeedPerCallByLevel[3] = {0x100, 0x200, 0x400};
+// Row picked by a random value from 0 to 3: the upward speed first, the sideways speed second.
+const u16 gSurfaceJumperJumpVelocities[4][2] = {{0x6000, 0x2000}, {0x6400, 0x1c00}, {0x6200, 0x1e00}, {0x5e00, 0x1c00}};
 const u16 data_ov050_021482e4[8] = {0x7000, 0x2000, 0x5400, 0x1c00, 0x5200, 0x1e00, 0x4e00, 0x1c00};
-const s32 data_ov050_021482f4[3][2] = {{0x2000, -0x2000}, {0x3000, -0x3000}, {0x4000, -0x4000}};
-const ColliderParams data_ov050_0214830c = {0, 0, 0x4000, 0x4000, 4, 0, 0x93, -2, 0, func_ov000_02098c78};
+const s32 gSurfaceJumperMoveVelocitiesByLevel[3][2] = {{0x2000, -0x2000}, {0x3000, -0x3000}, {0x4000, -0x4000}};
+const ColliderParams gSurfaceJumperColliderParams = {0, 0, 0x4000, 0x4000, 4, 0, 0x93, -2, 0, func_ov000_02098c78};
 
-ProcessKindRecord data_ov050_021483b0 = {{func_ov050_02148260, 0x88, 0x9a}, LoadPukupukuFiles};
+ProcessKindRecord gSurfaceJumperRecord = {{CreateSurfaceJumper, 0x88, 0x9a}, LoadPukupukuFiles};
 
-void UnkStruct_021483c4::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
+void SurfaceJumper::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
     s32 v1 = 0;
     if (GetBlueShellSlideKind(b) == 1) {
         return;
@@ -128,7 +129,7 @@ void UnkStruct_021483c4::ResolveContactWithPlayer(Collider *a, ReactiveObject *b
     }
 }
 
-void UnkStruct_021483c4::ReactToStomp() {
+void SurfaceJumper::ReactToStomp() {
     mFacing = mContactSide;
     mCollider.RemoveFromColliderList();
     s16 v1 = mRotation.mAngleY;
@@ -138,31 +139,31 @@ void UnkStruct_021483c4::ReactToStomp() {
     mRotation.mAngleY = v1;
 }
 
-void UnkStruct_021483c4::ReactToProjectile() {
+void SurfaceJumper::ReactToProjectile() {
     ReactiveObject::ReactToProjectile();
     mBehaviorState = 0;
     SetCurrentFunc(func_ov050_02146c60_inline3(), 1);
 }
 
-void UnkStruct_021483c4::ReactToBlueShellSlide() {
+void SurfaceJumper::ReactToBlueShellSlide() {
     ReactiveObject::ReactToBlueShellSlide();
     mBehaviorState = 0;
     SetCurrentFunc(func_ov050_02146c60_inline4(), 1);
 }
 
-void UnkStruct_021483c4::ReactToGroundPoundDive() {
-    SlotPlayer *v1 = GetObjectBySlot(mOwnerSlot);
-    Vector v2 = ComputeVectorSum(mPos, mCenterOffset);
+void SurfaceJumper::ReactToGroundPoundDive() {
+    SlotPlayer *player = GetObjectBySlot(mOwnerSlot);
+    Vector centerPos = ComputeVectorSum(mPos, mCenterOffset);
     mCollider.RemoveFromColliderList();
-    if (v1->mUnk_7b7 < 10) {
-        v1->mUnk_7b7 = v1->mUnk_7b7 + 1;
+    if (player->mUnk_7b7 < 10) {
+        player->mUnk_7b7 = player->mUnk_7b7 + 1;
     }
-    v1->mUnk_7b8 = v1->mUnk_7b8 + 1;
-    v1->mUnk_7b8 = v1->mUnk_7b8 % 4;
-    if (v1->mUnk_7b7 > 8) {
-        v1->mUnk_7b7 = 8;
+    player->mUnk_7b8 = player->mUnk_7b8 + 1;
+    player->mUnk_7b8 = player->mUnk_7b8 % 4;
+    if (player->mUnk_7b7 > 8) {
+        player->mUnk_7b7 = 8;
     }
-    AddScoreAtOffsetUnlessTwoSlots(v1->mUnk_7b7, 0, 0x18000, mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(player->mUnk_7b7, 0, 0x18000, mOwnerSlot);
     {
         Vector v3;
         s32 v4 = mOwnContactPoint.mY;
@@ -174,18 +175,18 @@ void UnkStruct_021483c4::ReactToGroundPoundDive() {
         CreateEmitterAt(0xbb, &v3);
         CreateEmitterAt(0xbc, &v3);
     }
-    StartSoundId(0x70, &v2);
+    StartSoundId(0x70, &centerPos);
     mBehaviorState = 0;
     SetCurrentFunc(func_ov050_02146c60_inline5(), 1);
 }
 
-void UnkStruct_021483c4::ReactToPowerThreeContact() {
+void SurfaceJumper::ReactToPowerThreeContact() {
     SetCurrentFunc(func_ov050_02146c60_inline6(), 2);
     ReactiveObject::ReactToPowerThreeContact();
     mBehaviorState = 0;
 }
 
-BOOL UnkStruct_021483c4::SetCurrentFunc(Unk021483c4Fn newFunc, s32 b) {
+BOOL SurfaceJumper::SetCurrentFunc(Unk021483c4Fn newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -200,11 +201,11 @@ BOOL UnkStruct_021483c4::SetCurrentFunc(Unk021483c4Fn newFunc, s32 b) {
     return TRUE;
 }
 
-BOOL UnkStruct_021483c4::func_ov050_02147860(s32 a) {
+BOOL SurfaceJumper::AdvanceMoveBelowSurface(s32 a) {
     if (mCurrentFuncStep == 0) {
-        mSpeedPerCall = data_ov050_021482a4[mUnk_4c0];
-        if (mUnk_4a4 != 1) {
-            mVelocity.x = data_ov050_0214829c[mFacing];
+        mSpeedPerCall = gSurfaceJumperSpeedPerCallByLevel[mLevel];
+        if (mIsBosspukuChild != 1) {
+            mVelocity.x = gSurfaceJumperMoveVelocityByFacing[mFacing];
             if (mUnk_4c2 != 0) {
                 mVelocity.x = mVelocity.x << 1;
             }
@@ -215,17 +216,17 @@ BOOL UnkStruct_021483c4::func_ov050_02147860(s32 a) {
     } else if (mCurrentFuncStep != -1) {
         ApproachTargetVelocityX();
         AdvancePositionByAngle();
-        s32 v1 = data_ov000_020cae0c[gCurrentSlot];
-        if (mPos.y + 0xc000 < v1) {
+        s32 surfaceHeight = data_ov000_020cae0c[gCurrentSlot];
+        if (mPos.y + 0xc000 < surfaceHeight) {
             mVelocity.y = mVelocity.y + 0x200;
             if (mVelocity.y > 0x400) {
                 mVelocity.y = 0x400;
             }
         } else {
-            mPos.y = v1 - 0xc000;
+            mPos.y = surfaceHeight - 0xc000;
             mVelocity.y = 0;
         }
-        if (mUnk_4a4 == 1) {
+        if (mIsBosspukuChild == 1) {
             s32 v2 = mVelocity.x;
             s32 v3 = mTargetVelocity.x;
             if (v3 == v2) {
@@ -237,12 +238,12 @@ BOOL UnkStruct_021483c4::func_ov050_02147860(s32 a) {
             mFacing = (mVelocity.x & 0x80000000) >> 31;
             s32 v4 = mTargetVelocity.x;
             if (v4 > 0 && mVelocity.x > -0x200) {
-                mRotation.mAngleY = mRotation.mAngleY + data_ov050_021482b0[mUnk_4c0];
+                mRotation.mAngleY = mRotation.mAngleY + gSurfaceJumperAngleYStepByLevel[mLevel];
                 if (mRotation.mAngleY > data_ov000_020c4ec8[0]) {
                     mRotation.mAngleY = data_ov000_020c4ec8[0];
                 }
             } else if (v4 < 0 && mVelocity.x < 0x200) {
-                mRotation.mAngleY = mRotation.mAngleY - data_ov050_021482b0[mUnk_4c0];
+                mRotation.mAngleY = mRotation.mAngleY - gSurfaceJumperAngleYStepByLevel[mLevel];
                 if (mRotation.mAngleY < data_ov000_020c4ec8[1]) {
                     mRotation.mAngleY = data_ov000_020c4ec8[1];
                 }
@@ -273,10 +274,10 @@ BOOL UnkStruct_021483c4::func_ov050_02147860(s32 a) {
                     v8 = 0;
                 }
                 if (v8 != 0) {
-                    if (mUnk_49c != 0) {
-                        Process *v10 = func_0204d6a8(mUnk_49c);
-                        if (v10 != 0) {
-                            v8 = ((Bosspuku *) v10)->AdvanceActionOrder(mUnk_4a0);
+                    if (mBosspukuId != 0) {
+                        Process *boss = func_0204d6a8(mBosspukuId);
+                        if (boss != 0) {
+                            v8 = ((Bosspuku *) boss)->AdvanceActionOrder(mActorIndex);
                         }
                         if (v8 == 0) {
                             mUnk_4c2 = 1;
@@ -330,20 +331,20 @@ BOOL UnkStruct_021483c4::func_ov050_02147860(s32 a) {
             mPukupukuNsbmdAndNsbca.mUnk_90.func_0201feb8();
         }
     }
-    return 1;
+    return TRUE;
 }
 
-BOOL UnkStruct_021483c4::func_ov050_02147618(s32 a) {
+BOOL SurfaceJumper::AdvanceDiveThenRise(s32 a) {
     FindNearestSlotObject(0, 0);
     if (mCurrentFuncStep == 0) {
-        if (mUnk_4a4 == 1) {
-            if (mUnk_49c != 0) {
-                Process *v1 = func_0204d6a8(mUnk_49c);
-                if (v1 != 0) {
-                    mUnk_4c0 = ((Bosspuku *) v1)->mDamage / 30;
+        if (mIsBosspukuChild == 1) {
+            if (mBosspukuId != 0) {
+                Process *boss = func_0204d6a8(mBosspukuId);
+                if (boss != 0) {
+                    mLevel = ((Bosspuku *) boss)->mDamage / 30;
                 }
             }
-            mVerticalAcceleration = data_ov050_021482c8[mUnk_4c0];
+            mVerticalAcceleration = gSurfaceJumperDiveAccelerations[mLevel];
         } else {
             mVerticalAcceleration = -0x600;
             s32 v2 = data_ov000_020caed8[0].x;
@@ -371,14 +372,14 @@ BOOL UnkStruct_021483c4::func_ov050_02147618(s32 a) {
     } else if (mCurrentFuncStep != -1) {
         ApproachTargetVelocityY();
         AdvancePositionByAngle();
-        s32 v4 = data_ov000_020cae0c[gCurrentSlot];
-        if (mPos.y + 0xc000 > v4) {
-            Vector v5(mPos.x, v4, mPos.z);
+        s32 surfaceHeight = data_ov000_020cae0c[gCurrentSlot];
+        if (mPos.y + 0xc000 > surfaceHeight) {
+            Vector v5(mPos.x, surfaceHeight, mPos.z);
             func_020221fc(v5);
             StartSoundId(0x173, &mPos);
             AddSurfaceRipple(mPos.x, 1);
             SetCurrentFunc(func_ov050_02146c60_inline11(), 0);
-            return 1;
+            return TRUE;
         }
         if (mVelocity.y == mVerticalTarget) {
             mVerticalTarget = 0x4e00;
@@ -388,17 +389,17 @@ BOOL UnkStruct_021483c4::func_ov050_02147618(s32 a) {
         func_02043604(&mRotation.mAngleX, v6, 0x10, 0x1000);
         mPukupukuNsbmdAndNsbca.mUnk_90.func_0201feb8();
     }
-    return 1;
+    return TRUE;
 }
 
-BOOL UnkStruct_021483c4::func_ov050_0214729c(s32 a) {
+BOOL SurfaceJumper::AdvanceJumpArc(s32 a) {
     FindNearestSlotObject(0, 0);
     if (mCurrentFuncStep == 0) {
-        u8 v1 = AdvanceRandomAndSetCaller() & 3;
-        mUnk_4b0 = mVelocity.x;
-        mRotation.mAngleY = data_ov050_02148298[mFacing];
-        if (mUnk_4a4 == 1) {
-            s32 v2 = data_ov050_021482d4[v1][0];
+        u8 randomIndex = AdvanceRandomAndSetCaller() & 3;
+        mSavedVelocityX = mVelocity.x;
+        mRotation.mAngleY = gSurfaceJumperJumpAngleYByFacing[mFacing];
+        if (mIsBosspukuChild == 1) {
+            s32 v2 = gSurfaceJumperJumpVelocities[randomIndex][0];
             mVelocity.y = v2;
             mVerticalTarget = -v2;
             PlaneVector v3;
@@ -418,7 +419,7 @@ BOOL UnkStruct_021483c4::func_ov050_0214729c(s32 a) {
                 mVelocity.y = mVelocity.y + 0x1000;
                 mVerticalTarget = -mVelocity.y;
             } else {
-                mVelocity.x = data_ov000_020c4ec4[mFacing] * data_ov050_021482d4[v1][1];
+                mVelocity.x = data_ov000_020c4ec4[mFacing] * gSurfaceJumperJumpVelocities[randomIndex][1];
             }
         } else {
             s32 v9 = data_ov050_021482e4[0];
@@ -428,8 +429,8 @@ BOOL UnkStruct_021483c4::func_ov050_0214729c(s32 a) {
         mVerticalAcceleration = -0x300;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep == -1) {
-        if (mUnk_4a4 == 0) {
-            mVelocity.x = mUnk_4b0;
+        if (mIsBosspukuChild == 0) {
+            mVelocity.x = mSavedVelocityX;
         }
         mVerticalTarget = 0;
         mVerticalAcceleration = 0;
@@ -437,7 +438,7 @@ BOOL UnkStruct_021483c4::func_ov050_0214729c(s32 a) {
         AdvancePosByVelocity();
         ApproachTargetVelocityY();
         s16 v5 = func_02043b6c(-mVelocity.y, mVelocity.x * data_ov000_020c4ec4[mFacing]);
-        if (mUnk_4a4 == 1) {
+        if (mIsBosspukuChild == 1) {
             mRotation.mAngleX = v5;
             func_02043604(&mRotation.mAngleX, v5, 0x40, 0x1000);
         } else {
@@ -445,36 +446,36 @@ BOOL UnkStruct_021483c4::func_ov050_0214729c(s32 a) {
         }
         if (mVelocity.y < 0) {
             if (mUnk_4c2 != 0) {
-                if (mPos.y - 0x20000 < data_ov000_020cae0c[gCurrentSlot] && mUnk_4a4 == 1) {
-                    if (mUnk_49c != 0) {
-                        Process *v6 = func_0204d6a8(mUnk_49c);
-                        if (v6 != 0) {
-                            ((Bosspuku *) v6)->FinishActorAction(mUnk_4a0);
+                if (mPos.y - 0x20000 < data_ov000_020cae0c[gCurrentSlot] && mIsBosspukuChild == 1) {
+                    if (mBosspukuId != 0) {
+                        Process *boss = func_0204d6a8(mBosspukuId);
+                        if (boss != 0) {
+                            ((Bosspuku *) boss)->FinishActorAction(mActorIndex);
                             mUnk_4c2 = 0;
                         }
                     }
                 }
             }
-            s32 v7 = data_ov000_020cae0c[gCurrentSlot];
-            if (mPos.y + 0xc000 < v7) {
-                Vector v8(mPos.x, v7, mPos.z);
+            s32 surfaceHeight = data_ov000_020cae0c[gCurrentSlot];
+            if (mPos.y + 0xc000 < surfaceHeight) {
+                Vector v8(mPos.x, surfaceHeight, mPos.z);
                 func_020221fc(v8);
                 StartSoundId(0x173, &mPos);
                 AddSurfaceRipple(mPos.x, 1);
-                mVelocity.x = data_ov050_021482f4[mUnk_4c0][mFacing];
+                mVelocity.x = gSurfaceJumperMoveVelocitiesByLevel[mLevel][mFacing];
                 mVelocity.y = -0x1800;
                 SetCurrentFunc(func_ov050_02146c60_inline12(), 0);
-                return 1;
+                return TRUE;
             }
         }
         mPukupukuNsbmdAndNsbca.mUnk_90.func_0201feb8();
     }
-    return 1;
+    return TRUE;
 }
 
-BOOL UnkStruct_021483c4::func_ov050_02147078(s32 a) {
+BOOL SurfaceJumper::AdvanceDefeatedFall(s32 a) {
     if (mCurrentFuncStep == 0) {
-        mUnk_4c6 = a;
+        mDefeatKind = a;
         if (a != 2) {
             s16 v1 = mRotation.mAngleY;
             ReactiveObject::ReactToEnemyContact();
@@ -489,21 +490,21 @@ BOOL UnkStruct_021483c4::func_ov050_02147078(s32 a) {
             mVelocity.x = 0;
             mCollider.RemoveFromColliderList();
         }
-        if (mUnk_49c != 0) {
-            Process *v2 = func_0204d6a8(mUnk_49c);
-            if (v2 != 0) {
-                ((Bosspuku *) v2)->FinishActorAction(mUnk_4a0);
+        if (mBosspukuId != 0) {
+            Process *boss = func_0204d6a8(mBosspukuId);
+            if (boss != 0) {
+                ((Bosspuku *) boss)->FinishActorAction(mActorIndex);
             }
         }
         mUnk_4c2 = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        if (mUnk_4c6 == 2) {
+        if (mDefeatKind == 2) {
             ApproachTargetVelocityX();
         }
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_4c6 != 0) {
+        if (mDefeatKind != 0) {
             mRotation.mAngleX = mRotation.mAngleX + 0x1000;
         } else {
             if (*(u16 *) &mRotation.mAngleZ != 0x8000) {
@@ -523,9 +524,9 @@ BOOL UnkStruct_021483c4::func_ov050_02147078(s32 a) {
                 }
             }
         }
-        s32 v3 = data_ov000_020cae0c[gCurrentSlot];
-        if (mPos.y + 0x8000 < v3 && mUnk_4c2 == 0) {
-            Vector v4(mPos.x, v3, mPos.z);
+        s32 surfaceHeight = data_ov000_020cae0c[gCurrentSlot];
+        if (mPos.y + 0x8000 < surfaceHeight && mUnk_4c2 == 0) {
+            Vector v4(mPos.x, surfaceHeight, mPos.z);
             func_020221fc(v4);
             StartSoundId(0x173, &mPos);
             AddSurfaceRipple(mPos.x, 1);
@@ -535,40 +536,40 @@ BOOL UnkStruct_021483c4::func_ov050_02147078(s32 a) {
             SetCurrentFunc(func_ov050_02146c60_inline13(), 0);
         }
     }
-    return 1;
+    return TRUE;
 }
 
-BOOL UnkStruct_021483c4::func_ov050_0214702c(s32 a) {
+BOOL SurfaceJumper::AdvanceClearChildAndEnd(s32 a) {
     if (mCurrentFuncStep == 0) {
-        if (mUnk_49c != 0) {
-            Process *v1 = func_0204d6a8(mUnk_49c);
-            if (v1 != 0) {
-                ((Bosspuku *) v1)->ClearChild(mUnk_4a0);
+        if (mBosspukuId != 0) {
+            Process *boss = func_0204d6a8(mBosspukuId);
+            if (boss != 0) {
+                ((Bosspuku *) boss)->ClearChild(mActorIndex);
             }
         }
         RequestEndAndAdjustEntry(mDefeated);
     }
-    return 1;
+    return TRUE;
 }
 
-void UnkStruct_021483c4::AdvanceCurrentFunc(s32 a) {
+void SurfaceJumper::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-BOOL UnkStruct_021483c4::AdvanceNormalState() {
+BOOL SurfaceJumper::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
-    if (mUnk_4a4 == 0) {
+    if (mIsBosspukuChild == 0) {
         RequestEndIfOutOfBounds(0);
     }
-    return 1;
+    return TRUE;
 }
 
-s32 UnkStruct_021483c4::TryInitOnCreate() {
+s32 SurfaceJumper::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return 0;
     }
-    mUnk_4a0 = mUnk_08 & 3;
-    mUnk_4a4 = (mUnk_08 >> 4) & 1;
+    mActorIndex = mUnk_08 & 3;
+    mIsBosspukuChild = (mUnk_08 >> 4) & 1;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
@@ -577,33 +578,33 @@ s32 UnkStruct_021483c4::TryInitOnCreate() {
     mCenterOffset.x = 0;
     mCenterOffset.y = 0;
     mCenterOffset.z = 0;
-    mCollider.SetupCollider(this, &data_ov050_0214830c, 0);
+    mCollider.SetupCollider(this, &gSurfaceJumperColliderParams, 0);
     mCollider.AddToColliderList();
-    mMainTileContact.SetBoundsFromObject(this, &data_ov050_021482bc, 0, 0, 0);
+    mMainTileContact.SetBoundsFromObject(this, &gSurfaceJumperTileBounds, 0, 0, 0);
     mUnk_4c5 = 0;
     mUnk_4c2 = 0;
-    mUnk_4c0 = 0;
-    if (mUnk_4a4 == 1) {
-        mVelocity.x = data_ov050_021482f4[mUnk_4c0][mFacing];
+    mLevel = 0;
+    if (mIsBosspukuChild == 1) {
+        mVelocity.x = gSurfaceJumperMoveVelocitiesByLevel[mLevel][mFacing];
         mTargetVelocity.x = mVelocity.x;
     } else {
-        mVelocity.x = data_ov050_0214829c[mFacing];
+        mVelocity.x = gSurfaceJumperMoveVelocityByFacing[mFacing];
         mTargetVelocity.x = mVelocity.x;
     }
-    mUnk_49c = 0;
-    mUnk_4a8 = gViewLeft[0];
-    mUnk_4ac = mUnk_4a8 + 0x100000;
+    mBosspukuId = 0;
+    mViewLeftX = gViewLeft[0];
+    mViewRightX = mViewLeftX + 0x100000;
     mPukupukuNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
     SetCurrentFunc(func_ov050_02146c60_inline14(), 0);
     return 1;
 }
 
-s32 UnkStruct_021483c4::DrawObject() {
-    Vector v1 = mPos;
-    Rotation v2 = mRotation;
-    func_ov000_020a04c0(&v1, &v2, 1);
-    func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
+s32 SurfaceJumper::DrawObject() {
+    Vector drawPos = mPos;
+    Rotation rotation = mRotation;
+    func_ov000_020a04c0(&drawPos, &rotation, 1);
+    func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationsYXZ(&data_0208b6e8, rotation.mAngleX, rotation.mAngleY, rotation.mAngleZ);
     RefreshDrawScale();
     mPukupukuNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
     mPukupukuNsbmdAndNsbca.DrawWithScale(&mDrawScale);

@@ -47,13 +47,13 @@ BOOL HorizontalQuadMover::AdvanceHiddenState(s32 funcArgument) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
-        ((UnkStruct_02132378 *) this)->StartScaleShrink();
+        ((TileFollowerPlatform *) this)->StartScaleShrink();
         mLine.RemoveFromList();
     } else if (step == -1) {
         mOffsetX = 0;
         mVelocityX = 0;
         mFacing = mStartLimitIndex;
-        ((UnkStruct_02132378 *) this)->StartScaleWave();
+        ((TileFollowerPlatform *) this)->StartScaleWave();
     } else if ((gFlags & mFlagMask) != 0) {
         SetCurrentFunc(&HorizontalQuadMover::AdvanceMovingState, 0);
     }
@@ -133,7 +133,7 @@ s32 HorizontalQuadMover::TryInitOnCreate() {
     mDrawOffset.y = 0x8000;
     mDrawOffset.z = 0;
     mThreePartQuad.SetupWithFlipBits(0);
-    ((UnkStruct_02132378 *) this)->ResetScale();
+    ((TileFollowerPlatform *) this)->ResetScale();
     s32 halfLength = lengthUnits << 15;
     mHalfLength = halfLength;
     mOverlapBox.mUnk_00 = halfLength;
@@ -164,13 +164,13 @@ s32 HorizontalQuadMover::TryInitOnCreate() {
     mFlagGated = flagGated;
     if (flagGated != 0) {
         if ((data_ov000_020ca2cc.mUnk_00 & gFlags) != 0) {
-            ((UnkStruct_02132378 *) this)->SetScaleFull();
+            ((TileFollowerPlatform *) this)->SetScaleFull();
             SetCurrentFunc(&HorizontalQuadMover::AdvanceMovingState, 0);
         } else {
             SetCurrentFunc(&HorizontalQuadMover::AdvanceHiddenState, 0);
         }
     } else {
-        ((UnkStruct_02132378 *) this)->SetScaleFull();
+        ((TileFollowerPlatform *) this)->SetScaleFull();
         SetCurrentFunc(&HorizontalQuadMover::AdvanceMovingState, 0);
     }
     return 1;
@@ -181,7 +181,7 @@ BOOL HorizontalQuadMover::AdvanceNormalState() {
         return 1;
     }
     AdvanceCurrentFunc(0);
-    ((UnkStruct_02132378 *) this)->AdvanceScale();
+    ((TileFollowerPlatform *) this)->AdvanceScale();
     mLine.mUnk_58.mX = mHalfLength + mOffsetX;
     mLine.mUnk_58.mY = 0;
     mCenterOffset = Vector(mHalfLength + mOffsetX, 0, 0);
