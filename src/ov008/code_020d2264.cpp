@@ -448,7 +448,7 @@ s32 UnkStruct_020d2264::TryInitOnCreate() {
             }
             mRoamingEndFrame[v3] = mRoamingFrame[v3];
             mIsRoamingMoving[v3] = 0;
-            mRoamingOffset[v3] = func_ov008_020ce0e4(v6);
+            mRoamingOffset[v3] = GetRoamingOffset(v6);
             mRoamingExtraOffset[v3].x = 0;
             mRoamingExtraOffset[v3].y = 0;
             mRoamingExtraOffset[v3].z = 0;
@@ -742,18 +742,18 @@ static inline NNSG3dRenderObj *func_02019948_inline(UnkStruct_02019948 *a) {
 
 s32 UnkStruct_020d2264::TryCreateModelsOrLocateTex() {
     s32 v1 = data_02088bdc.mUnk_20;
-    s32 a = func_ov008_020ce214(v1, 0);
-    s32 b = func_ov008_020ce214(v1, 1);
-    mUnk_2270 = func_ov008_020ce214(v1, 2);
-    mMapNsbtaFileId = func_ov008_020ce214(v1, 3);
-    mMapNsbtpFileId = func_ov008_020ce214(v1, 4);
-    mTreeNsbmdFileId = func_ov008_020ce214(v1, 5);
-    mTreeNsbcaFileId = func_ov008_020ce214(v1, 6);
-    mTreeNsbtpFileId = func_ov008_020ce214(v1, 7);
-    mTowerNsbmdFileId = func_ov008_020ce214(v1, 8);
-    s32 c = func_ov008_020ce214(v1, 9);
-    mCastleNsbmdFileId = func_ov008_020ce214(v1, 10);
-    s32 d = func_ov008_020ce214(v1, 11);
+    s32 a = GetWorldFileId(v1, 0);
+    s32 b = GetWorldFileId(v1, 1);
+    mUnk_2270 = GetWorldFileId(v1, 2);
+    mMapNsbtaFileId = GetWorldFileId(v1, 3);
+    mMapNsbtpFileId = GetWorldFileId(v1, 4);
+    mTreeNsbmdFileId = GetWorldFileId(v1, 5);
+    mTreeNsbcaFileId = GetWorldFileId(v1, 6);
+    mTreeNsbtpFileId = GetWorldFileId(v1, 7);
+    mTowerNsbmdFileId = GetWorldFileId(v1, 8);
+    s32 c = GetWorldFileId(v1, 9);
+    mCastleNsbmdFileId = GetWorldFileId(v1, 10);
+    s32 d = GetWorldFileId(v1, 11);
     if (mMapNsbmd.InitModelRenderObject(FindSlotFileData(a), 0, 0) == 0) {
         return 0;
     }
@@ -854,8 +854,8 @@ s32 UnkStruct_020d2264::TryCreateModelsOrLocateTex() {
         }
     }
     for (e = 0; e < 4; e++) {
-        if (mKinokoNsbmd[e].InitModelRenderObject(FindSlotFileData(func_ov008_020ce214(v1, gKinokoFileColumns[e])), 0,
-                                                  0) == 0) {
+        if (mKinokoNsbmd[e].InitModelRenderObject(FindSlotFileData(GetWorldFileId(v1, gKinokoFileColumns[e])), 0, 0) ==
+            0) {
             return 0;
         }
     }
@@ -1233,13 +1233,13 @@ void UnkStruct_020d2264::AdvanceInput() {
     if (mIsMusicPending != 0) {
         mIsMusicPending = 0;
         mUnk_22f6 = 0;
-        StartSeqUnlessCurrent(func_ov008_020ce12c(v1), 0);
+        StartSeqUnlessCurrent(GetWorldSeqId(v1), 0);
     }
-    if (data_ov008_020e5a2c != -1) {
+    if (gTouchedWorldIndex != -1) {
         return;
     }
     if ((data_02087650[data_02087634].mPressedBits & 8) != 0) {
-        func_ov008_020ced20();
+        EnterMapMenuState();
         return;
     }
     if (TryEnterNodeState() != 0) {
@@ -1253,13 +1253,13 @@ void UnkStruct_020d2264::AdvanceInput() {
         SetState(12);
         v3 = mCursorPos.x;
         data_ov008_020ee3e8 = v3;
-        if ((s32) v3 < func_ov008_020ce1b4(v1)) {
-            data_ov008_020ee3e8 = func_ov008_020ce1b4(v1);
+        if ((s32) v3 < GetTargetMinHorizontal(v1)) {
+            data_ov008_020ee3e8 = GetTargetMinHorizontal(v1);
             return;
         }
         v3 = data_ov008_020ee3e8;
-        if ((s32) v3 > func_ov008_020ce184(v1)) {
-            data_ov008_020ee3e8 = func_ov008_020ce184(v1);
+        if ((s32) v3 > GetTargetMaxHorizontal(v1)) {
+            data_ov008_020ee3e8 = GetTargetMaxHorizontal(v1);
         }
         return;
     }
@@ -1597,7 +1597,7 @@ void UnkStruct_020d2264::AdvanceScriptedTravel() {
             if (AdvanceCursorFrameAndEmitters(0) == 0) {
                 return;
             }
-            s32 v4 = func_ov008_020ce298(data_02088bdc.mUnk_20);
+            s32 v4 = ComputeNextWorldIndex(data_02088bdc.mUnk_20);
             mScriptPairPtr = mScriptPairPtr + 2;
             if ((u16) (data_ov008_020ee424[data_02088bdc.mUnk_28].mBits & 0x10) != 0) {
                 if ((data_ov008_020ee3d8 & 0x100) != 0) {
@@ -2239,16 +2239,16 @@ void UnkStruct_020d2264::AdvanceScrollView() {
             mScrollIndicatorFlags = 1;
             s32 e = data_ov008_020ee3e8 - mScrollApproachSpeed.x;
             data_ov008_020ee3e8 = e;
-            if (e < func_ov008_020ce1b4(b)) {
-                data_ov008_020ee3e8 = func_ov008_020ce1b4(b);
+            if (e < GetTargetMinHorizontal(b)) {
+                data_ov008_020ee3e8 = GetTargetMinHorizontal(b);
             }
             data_ov008_020ee394 = 1;
         } else if ((d & 0x100) != 0) {
             mScrollIndicatorFlags = 2;
             s32 e = data_ov008_020ee3e8 + mScrollApproachSpeed.x;
             data_ov008_020ee3e8 = e;
-            if (e > func_ov008_020ce184(b)) {
-                data_ov008_020ee3e8 = func_ov008_020ce184(b);
+            if (e > GetTargetMaxHorizontal(b)) {
+                data_ov008_020ee3e8 = GetTargetMaxHorizontal(b);
             }
             data_ov008_020ee394 = 1;
         }
@@ -2857,7 +2857,7 @@ BOOL UnkStruct_020d2264::func_ov008_020d2e00() {
         }
         if ((u16) (data_ov008_020ee424[data_02088bdc.mUnk_28].mBits & 0x10) != 0 &&
             (data_ov008_020ee3d8 & 0x100) != 0) {
-            s32 e = func_ov008_020ce298(a);
+            s32 e = ComputeNextWorldIndex(a);
             if ((data_ov008_020ee3d8 & 0x200) != 0 || (u16) (data_02088bdc.mUnk_60.mUnk_00[e] & 0x40) == 0) {
                 data_02085ac4 = e | 0x3000;
                 data_ov008_020ee3d8 = data_ov008_020ee3d8 | 0x400;
@@ -2904,7 +2904,7 @@ BOOL UnkStruct_020d2264::TryEnterAppearKinokoState() {
 BOOL UnkStruct_020d2264::StartPendingMessage() {
     if (mHasPendingMessage != 0) {
         mHasPendingMessage = 0;
-        func_ov008_020ce5ec();
+        EnterSaveChoiceState();
     }
     return 0;
 }

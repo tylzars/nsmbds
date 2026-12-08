@@ -80,8 +80,8 @@ BOOL func_ov008_020d20ac(void) {
     s32 i = 0;
     s32 j = 0;
     for (; i < 16; i++) {
-        if (func_ov008_020ce214(a, i) != 0) {
-            func_02009c64(func_ov008_020ce214(a, i), j);
+        if (GetWorldFileId(a, i) != 0) {
+            func_02009c64(GetWorldFileId(a, i), j);
         }
     }
     func_02009c64(0x629, 0);
@@ -137,15 +137,15 @@ s32 WorldMapCamera::TryInitOnCreate() {
     mCamPos.z = 0x200000;
     mViewIndex = 0;
     s32 a = data_02088bdc.mUnk_20;
-    mViewOffset.y = func_ov008_020ce200(a, mViewIndex);
-    mViewOffset.z = func_ov008_020ce1ec(a, mViewIndex);
-    mViewOffset.x = func_ov008_020ce1d8(a, mViewIndex);
-    mAngleDegrees = func_ov008_020ce1c4(a, mViewIndex);
-    mTargetMinHorizontal = func_ov008_020ce1b4(a);
-    mTargetMaxHorizontal = func_ov008_020ce184(a);
-    mLightDirection.x = func_ov008_020ce16c(a);
-    mLightDirection.y = func_ov008_020ce154(a);
-    mLightDirection.z = func_ov008_020ce13c(a);
+    mViewOffset.y = GetViewOffsetY(a, mViewIndex);
+    mViewOffset.z = GetViewOffsetZ(a, mViewIndex);
+    mViewOffset.x = GetViewOffsetX(a, mViewIndex);
+    mAngleDegrees = GetAngleDegrees(a, mViewIndex);
+    mTargetMinHorizontal = GetTargetMinHorizontal(a);
+    mTargetMaxHorizontal = GetTargetMaxHorizontal(a);
+    mLightDirection.x = GetLightDirectionX(a);
+    mLightDirection.y = GetLightDirectionY(a);
+    mLightDirection.z = GetLightDirectionZ(a);
     for (s32 i = 0; i < 4; i++) {
         {
             Vector w(mLightDirection);
@@ -290,12 +290,12 @@ void WorldMapCamera::EnterToggleViewState() {
 void WorldMapCamera::AdvanceEaseToView() {
     Vector targetValues;
     s32 world = data_02088bdc.mUnk_20;
-    targetValues.y = func_ov008_020ce200(world, mViewIndex);
-    targetValues.z = func_ov008_020ce1ec(world, mViewIndex);
-    targetValues.x = func_ov008_020ce1d8(world, mViewIndex);
+    targetValues.y = GetViewOffsetY(world, mViewIndex);
+    targetValues.z = GetViewOffsetZ(world, mViewIndex);
+    targetValues.x = GetViewOffsetX(world, mViewIndex);
     s32 offsetRemaining = mViewOffset.ApproachTarget(&targetValues, 0x200, 0x100000, 0x200);
     s32 angleRemaining =
-        ApproachTargetValueByFraction(&mAngleDegrees, func_ov008_020ce1c4(world, mViewIndex), 0x200, 0x1000, 0x1000);
+        ApproachTargetValueByFraction(&mAngleDegrees, GetAngleDegrees(world, mViewIndex), 0x200, 0x1000, 0x1000);
     if (mViewIndex != 0) {
         targetValues.x = 0;
         targetValues.y = 0;

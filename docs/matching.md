@@ -675,7 +675,7 @@
 - `movne r9, sl` after `movne sl, #0` -> one variable copied from the other (`s = 0; o = s;`) (ReadHeaderRangesIntoBlock).
 - `a ? b : 0` shape with two `bne` -> `d = !c && b != 0;` (ReadHeaderRangesIntoBlock).
 - `ldrne rN, [sp, #n]` / `ldreq rN, [pc]` with a shift several instructions later -> a `?:` in one variable and the
-  shift in a second after the next assignment (UnkStruct_020e67ec::func_ov008_020d0a58).
+  shift in a second after the next assignment (WorldMapScene::DrawEntries).
 - A first difference taken as its own value before a later limit is loaded (`sub` before the table load, its `add` after
   it) -> a local set by a conditional with two equal arms, `t = a ? x - l : x - l;` (func_0200b104).
 - Two members masked in place, the first stored after the second -> the first in a local reassigned by a conditional
@@ -737,7 +737,7 @@
   the type of the compare and drop the cast, also when the cast names the local's own type (func_0200b104).
 - A pointer passed as `(s32) p` to a parameter that should be a pointer, or the address of a loop's local built before
   each call with `add r3, sp, #n` -> the parameter is a pointer, not an s32 that gets a cast
-  (UnkStruct_020d2264::func_v0, UnkStruct_020e67ec::func_ov008_020d0a58).
+  (UnkStruct_020d2264::func_v0, WorldMapScene::DrawEntries).
 - Two tables four bytes apart, both indexed with the stride of one class -> two members of one array of that class; use
   its setter, `data_ov000_020cc14c[a].func_ov000_020a8de8_inline(x, y)`, the whole expression written as both arguments
   (func_ov000_020bffdc, LoadSubScreenGraphics, func_0201df90).
@@ -1007,9 +1007,9 @@
 - A zero set apart from other zeros (`mov r8, #0`, not `mov r8, rX`), or a store after a conditional -> that statement
   belongs there: move it, it stays where written (ProbeTileSpan, UnkStruct_020ee5b0::func_v6).
 - Many globals set from one table entry, the loads in rotated registers and the stores not in field order -> the
-  statements in field order; the stores come out reordered (UnkStruct_020e67ec::func_v0).
+  statements in field order; the stores come out reordered (WorldMapScene::func_v0).
 - Values around a conditional store in r5 to r7 while r1 to r3 look free -> the store that follows the condition is
-  written before the `if` (UnkStruct_020e67ec::func_v0).
+  written before the `if` (WorldMapScene::func_v0).
 - A conditional store placed late, after values made for the code that follows, and the next bit test after a spill ->
   the zero locals used further down are set after the `if` of the store, not before it
   (TileContact::ProbeTopTile).

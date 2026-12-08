@@ -10,7 +10,7 @@
 class Process;
 
 struct Unk020e2dfc;
-struct Unk020e6e38;
+struct WorldPair;
 
 class Unk02015258;
 struct Unk020ee3b4;
@@ -41,38 +41,38 @@ typedef struct Unk020e79c4 {
 extern Unk020e79c4 data_ov008_020e79c4[];
 
 typedef struct Unk020e2d58 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 00 */ s32 mX;
+    /* 04 */ s32 mY;
+    /* 08 */ s32 mZ;
 } Unk020e2d58;
-extern const Unk020e2d58 data_ov008_020e2d58[];
+extern const Unk020e2d58 gRoamingOffsets[];
 
 typedef struct Unk020e6bf0 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 00 */ s32 mX;
+    /* 04 */ s32 mY;
+    /* 08 */ s32 mZ;
 } Unk020e6bf0;
-extern Unk020e6bf0 data_ov008_020e6bf0[];
+extern Unk020e6bf0 gLightDirections[];
 
 typedef struct Unk020e6714 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+    /* 00 */ s32 mTargetMinHorizontal;
+    /* 04 */ s32 mTargetMaxHorizontal;
 } Unk020e6714;
-extern Unk020e6714 data_ov008_020e6714[];
+extern Unk020e6714 gTargetHorizontalLimits[];
 
 typedef struct Unk020e77a4 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 00 */ s32 mViewOffsetY;
+    /* 04 */ s32 mViewOffsetZ;
+    /* 08 */ s32 mViewOffsetX;
+    /* 0c */ s32 mAngleDegrees;
 } Unk020e77a4;
-extern Unk020e77a4 data_ov008_020e77a4[][2];
+extern Unk020e77a4 gViewTable[][2];
 
 extern const s32 data_ov008_020e2d3c[];
-extern u32 data_ov008_020e650c[];
-extern u8 data_ov008_020e5cc8[][2];
+extern u32 gWorldMapSeqIds[];
+extern u8 gMenuEntryIndices[][2];
 extern s32 data_ov008_020e64ec[][2];
-extern s32 data_ov008_020e8794[][16];
+extern s32 gWorldFileIds[][16];
 extern s32 data_ov008_020e61ac[];
 extern ChoicePanel data_ov008_020ee58c;
 extern const s32 data_ov008_020e2d34[2];
@@ -81,62 +81,64 @@ extern const s32 data_ov008_020e2d70[7];
 extern const u32 data_ov008_020e2d8c[8];
 extern const u32 data_ov008_020e2dac[9];
 extern const s16 data_ov008_020e2dd0[22];
-extern const Unk020e2dfc data_ov008_020e2dfc[8];
-extern s8 data_ov008_020e5a2c;
+extern const Unk020e2dfc gButtonComboSteps[8];
+extern s8 gTouchedWorldIndex;
 extern u8 data_ov008_020e5a30[4];
 extern s32 data_ov008_020e5ec0[3];
 extern void *data_ov008_020e64d4[6];
 extern void *data_ov008_020e6d70[24];
-extern Unk020e6e38 data_ov008_020e6e38[9];
+extern WorldPair gWorldPairs[9];
 
-class UnkStruct_020e67ec : public UnkStruct_020137b8 {
+// WorldMapScene: the process of the world map screen; it creates the camera, the map object and the node marker process
+// and runs one of five state handlers chosen by gState.
+class WorldMapScene : public UnkStruct_020137b8 {
 public:
-    UnkStruct_020e67ec() {}
-    virtual ~UnkStruct_020e67ec();
+    WorldMapScene() {}
+    virtual ~WorldMapScene();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual void ProcessExecuteResult(s32 a);
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
-    void func_ov008_020ce228();
-    void func_ov008_020ce330();
-    void func_ov008_020ce674();
-    void func_ov008_020ced90();
-    void func_ov008_020cefd4();
+    void NopStateHandler();
+    void AdvanceSaveChoiceState();
+    void AdvanceMenuState();
+    void AdvanceMapState();
+    void AdvanceInitialState();
     void func_ov008_020d06b0();
-    void func_ov008_020d06bc();
+    void AdvanceSelectionInputWrapper();
     void func_ov008_020d06c8();
     void func_ov008_020d06fc();
     void func_ov008_020d0708();
     void RecordTouchedEntry();
-    void func_ov008_020d0a4c();
-    void func_ov008_020d0a58();
-    BOOL func_ov008_020d04fc();
-    void func_ov008_020d0534();
-    void func_ov008_020d08dc();
-    void func_ov008_020d113c();
+    void DrawSelectionRowsWrapper();
+    void DrawEntries();
+    BOOL AdvanceButtonCombo();
+    void ClearMatchedCountWrapper();
+    void AdvanceSelectionState();
+    void DrawSelectionState();
 
-    /* 064 */ UnkStruct_02023180 mUnk_64;
-    /* 858 */ PlaneVector mUnk_858;
-    /* 864 */ s32 mUnk_864;
-    /* 868 */ s32 mUnk_868;
-    /* 86c */ s32 mUnk_86c;
-    /* 870 */ s32 mUnk_870;
+    /* 064 */ UnkStruct_02023180 mEmitterManagers;
+    /* 858 */ PlaneVector mDrawScale;
+    /* 864 */ s32 mClosePending;
+    /* 868 */ s32 mSaveWriteTimer;
+    /* 86c */ s32 mDisplayedValue;
+    /* 870 */ s32 mDecrementTimer;
     /* 874 */ s32 mUnk_874;
     /* 878 */ u8 pad_878[0x2];
-    /* 87a */ u16 mUnk_87a;
-    /* 87c */ u8 mUnk_87c;
-    /* 87d */ u8 mUnk_87d;
-    /* 87e */ u8 mUnk_87e;
+    /* 87a */ u16 mScaleAngle;
+    /* 87c */ u8 mSelectedIndex;
+    /* 87d */ u8 mMaxSelectedIndex;
+    /* 87e */ u8 mIsWindowVisible;
     /* 87f */ u8 mUnk_87f;
-    /* 880 */ u8 mUnk_880;
+    /* 880 */ u8 mMenuStep;
     /* 881 */ u8 pad_881[0x1];
-    /* 882 */ u16 mUnk_882;
-    /* 884 */ Unk02003bf8B *mUnk_884;
+    /* 882 */ u16 mDrawFrames;
+    /* 884 */ Unk02003bf8B *mEntries;
 };
 
-extern void (UnkStruct_020e67ec::*gStateHandlerTable[])();
+extern void (WorldMapScene::*gStateHandlerTable[])();
 
 Process *func_ov008_020cd950(void);
 u8 func_ov008_020cda24(s32 a, s32 b, u32 c);
@@ -144,31 +146,31 @@ u16 func_ov008_020cda4c(s32 a, s32 b, u32 c);
 u16 func_ov008_020cda7c(s32 a);
 Unk020ee424A *func_ov008_020cda94(s32 a, s32 b);
 BOOL func_ov008_020cdab8(s32 a);
-void func_ov008_020cdb44(u32 a, u32 b);
+void StopSeqAndRequestScene(u32 sceneNumber, u32 sceneValue);
 void func_ov008_020cdb70(s32 a, s32 b);
 void func_ov008_020cdbd0(void);
 Unk02015258 *func_ov008_020cdc30(s32 a, s32 b, void *c);
-u8 func_ov008_020cdcac(s32 a);
-void func_ov008_020cdccc(u32 a);
+u8 GetMenuEntryIndex(s32 entryIndex);
+void CombineWorldFlagBitsThrough(u32 lastWorldIndex);
 u32 func_ov008_020cdcf8(void);
 u32 func_ov008_020cddd8(void);
 u32 func_ov008_020cdec0(void);
 u32 func_ov008_020cdf9c(void);
 void func_ov008_020ce0a0(void);
 s32 func_ov008_020ce0d4(s32 a);
-Vector func_ov008_020ce0e4(s32 a);
-s32 func_ov008_020ce12c(s32 a);
-s32 func_ov008_020ce13c(s32 a);
-s32 func_ov008_020ce154(s32 a);
-s32 func_ov008_020ce16c(s32 a);
-s32 func_ov008_020ce184(s32 a);
-s32 func_ov008_020ce1b4(s32 a);
-s32 func_ov008_020ce1c4(s32 a, s32 b);
-s32 func_ov008_020ce1d8(s32 a, s32 b);
-s32 func_ov008_020ce1ec(s32 a, s32 b);
-s32 func_ov008_020ce200(s32 a, s32 b);
-s32 func_ov008_020ce214(s32 a, s32 b);
+Vector GetRoamingOffset(s32 rowIndex);
+s32 GetWorldSeqId(s32 worldIndex);
+s32 GetLightDirectionZ(s32 worldIndex);
+s32 GetLightDirectionY(s32 worldIndex);
+s32 GetLightDirectionX(s32 worldIndex);
+s32 GetTargetMaxHorizontal(s32 worldIndex);
+s32 GetTargetMinHorizontal(s32 worldIndex);
+s32 GetAngleDegrees(s32 worldIndex, s32 viewIndex);
+s32 GetViewOffsetX(s32 worldIndex, s32 viewIndex);
+s32 GetViewOffsetZ(s32 worldIndex, s32 viewIndex);
+s32 GetViewOffsetY(s32 worldIndex, s32 viewIndex);
+s32 GetWorldFileId(s32 worldIndex, s32 columnIndex);
 void func_ov008_020ce22c(void);
-s32 func_ov008_020ce298(s32 a);
-void func_ov008_020ce5ec(void);
-void func_ov008_020ced20(void);
+s32 ComputeNextWorldIndex(s32 worldIndex);
+void EnterSaveChoiceState(void);
+void EnterMapMenuState(void);

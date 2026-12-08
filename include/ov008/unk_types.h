@@ -10,21 +10,23 @@
 
 extern Vector data_ov008_020ee48c;
 
-typedef struct Unk020ee49c {
-    Unk020ee49c() {
-        func_ov008_020d1478(0);
+// ScaleWave: a scale factor of 0x1000 plus a sine of mWaveAngle times mAmplitude; mMode selects the timer length and
+// the end test.
+typedef struct ScaleWave {
+    ScaleWave() {
+        StartWave(0);
     }
-    ~Unk020ee49c();
-    void func_ov008_020d12ac();
-    void func_ov008_020d1478(s32 b);
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-} Unk020ee49c;
-extern Unk020ee49c data_ov008_020ee49c;
+    ~ScaleWave();
+    void AdvanceWave();
+    void StartWave(s32 b);
+    /* 00 */ s32 mScaleFactor;
+    /* 04 */ s32 mAmplitude;
+    /* 08 */ s32 mWaveAngle;
+    /* 0c */ s32 mTimer;
+    /* 10 */ s32 mDecayFrames;
+    /* 14 */ s32 mMode;
+} ScaleWave;
+extern ScaleWave gScaleWave;
 
 extern Vector data_ov008_020f14c0;
 extern Vector data_ov008_020f14f0;
@@ -250,21 +252,22 @@ extern u8 data_ov008_020ee3b0;
 
 extern s32 data_ov008_020ee3b8;
 
-extern s32 data_ov008_020ee3bc;
+extern s32 gTargetWorldIndex;
 
 extern s32 data_ov008_020ee3d0;
 
-class Unk020ee3d4 {
+// ButtonCombo: counts steps of a table of eight getters; at the eighth step it flips one global flag.
+class ButtonCombo {
 public:
-    Unk020ee3d4() {
-        func_ov008_020d0614();
+    ButtonCombo() {
+        ClearMatchedCount();
     }
-    ~Unk020ee3d4();
-    void func_ov008_020d0614();
-    BOOL func_ov008_020d0548();
-    /* 00 */ u32 mUnk_00;
+    ~ButtonCombo();
+    void ClearMatchedCount();
+    BOOL AdvanceMatch();
+    /* 00 */ u32 mMatchedCount;
 };
-extern Unk020ee3d4 data_ov008_020ee3d4;
+extern ButtonCombo gButtonCombo;
 
 extern s32 data_ov008_020ee3d8;
 

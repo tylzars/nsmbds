@@ -179,7 +179,7 @@ s32 ScriptedCursor::TryCreateModelsOrLocateTex() {
         return 0;
     }
     NNSG3dResFileHeader *v5 = FindSlotFileData(0x629);
-    void *v6 = FindSlotFileData(func_ov008_020ce214(v2, 1));
+    void *v6 = FindSlotFileData(GetWorldFileId(v2, 1));
     if (mPlayerCursorNsbmdAndMoveNsbca.TryInitModelAndAnm(v5, v6, 0, 0, 0) != 0) {
         return 1;
     }

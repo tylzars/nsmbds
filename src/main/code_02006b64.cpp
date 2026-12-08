@@ -39,7 +39,7 @@ extern u8 data_ov052_0215b6c0[];
 extern u8 data_ov052_0215bdec[];
 extern u8 data_ov008_020e5820[];
 extern u8 data_ov008_020e5878[];
-extern u8 data_ov008_020e5cc0[];
+extern u8 gWorldMapSceneRecord[];
 extern u8 data_ov052_0215bb9c[];
 extern u8 data_ov005_020ccd40[];
 extern u8 data_ov008_020e9b88[];
@@ -429,7 +429,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov052_0215bdec,
                             data_ov008_020e5820,
                             data_ov008_020e5878,
-                            data_ov008_020e5cc0,
+                            gWorldMapSceneRecord,
                             data_ov052_0215bb9c,
                             data_ov005_020ccd40,
                             data_ov008_020e9b88,
