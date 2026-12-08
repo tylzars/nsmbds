@@ -1811,7 +1811,7 @@ s32 WorldMapScene::TryInitOnCreate() {
     reg_G2S_DB_BG1OFS = 0x40000;
     reg_G2S_DB_BG2OFS = 0x40000;
     reg_G2S_DB_BG3OFS = 0;
-    func_02005734();
+    StartSubBgScrollWrites();
     reg_G2S_DB_BG0CNT = reg_G2S_DB_BG0CNT & ~0x40;
     reg_G2S_DB_BG1CNT = reg_G2S_DB_BG1CNT & ~0x40;
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
@@ -1883,7 +1883,7 @@ s32 WorldMapScene::Release() {
     if (data_0203bd30 != 9) {
         func_02011d40();
     }
-    func_02005700();
+    StopSubBgScrollWrites();
     return 1;
 }
 

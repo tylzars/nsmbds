@@ -71,7 +71,7 @@ s32 UnkStruct_020e9b98::TryInitOnCreate() {
     gViewWidth[0] = 0x100000;
     gViewHeight[0] = 0xc0000;
     func_ov008_020e2d20();
-    func_020058b0(UploadLastQueued);
+    SetIrqCountCallback(UploadLastQueued);
     LoadShapeModelFile();
     LoadStaffrollAndEndFiles();
     LoadScreenGraphics();
@@ -89,7 +89,7 @@ s32 UnkStruct_020e9b98::TryInitOnCreate() {
 s32 UnkStruct_020e9b98::Release() {
     func_ov008_020e29b4();
     func_02009b64();
-    func_0200589c();
+    ClearIrqCountCallbackPointer();
     func_02011d40();
     return 1;
 }

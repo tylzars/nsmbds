@@ -6,20 +6,21 @@
 
 inline Vector::Vector() {}
 
-Process *func_ov121_0218de90(void) {
-    return new UnkStruct_0218e204;
+Process *CreateIronBallStarter(void) {
+    return new IronBallStarter;
 }
 
-s32 UnkStruct_0218e204::TryInitOnCreate() {
+s32 IronBallStarter::TryInitOnCreate() {
     mUnk_3f3 = mUnk_08 & 0xf;
     mVisible = 0;
     return TRUE;
 }
 
-BOOL UnkStruct_0218e204::AdvanceNormalState() {
+// If the tile at the position has bit 0x10000: sets the start request of the first IronBall with the same group id.
+BOOL IronBallStarter::AdvanceNormalState() {
     if (GetTileValueAtFixedPos(mPos.x, mPos.y) & 0x10000) {
-        IronBall *p = (IronBall *) FindNextObjectOfKind(0x67, 0);
-        while (p != 0) {
+        IronBall *p = (IronBall *) FindNextObjectOfKind(0x67, NULL);
+        while (p != NULL) {
             if (mUnk_3f3 == p->mGroupId) {
                 p->mStartRequested = 1;
                 RequestEndAndAdjustEntry(0);
@@ -32,10 +33,10 @@ BOOL UnkStruct_0218e204::AdvanceNormalState() {
     return TRUE;
 }
 
-void UnkStruct_0218e204::NotifyEndRequested() {}
+void IronBallStarter::NotifyEndRequested() {}
 
-s32 UnkStruct_0218e204::Release() {
+s32 IronBallStarter::Release() {
     return TRUE;
 }
 
-ProcessKindRecord data_ov121_0218e1f0 = {{func_ov121_0218de90, 0x68, 0xe1}, 0};
+ProcessKindRecord gIronBallStarterRecord = {{CreateIronBallStarter, 0x68, 0xe1}, 0};

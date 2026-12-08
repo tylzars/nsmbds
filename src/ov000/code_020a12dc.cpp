@@ -214,7 +214,7 @@ s32 CourseScene::TryInitOnCreate() {
         mUnk_60 = 8;
     }
     data_ov000_020ca28c = 0;
-    func_02005734();
+    StartSubBgScrollWrites();
     return 1;
 }
 
@@ -316,7 +316,7 @@ s32 CourseScene::Release() {
             data_02085acc |= 0x10;
         }
     }
-    func_02005700();
+    StopSubBgScrollWrites();
     BOOL g = data_02085a84 != 0;
     if (g) {
         func_02018b1c();

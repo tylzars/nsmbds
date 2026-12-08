@@ -30,13 +30,13 @@ _ZN11BigIronBall14SetCurrentFuncEMS_FivE kind:function(arm,size=0xd0) addr:0x021
 _ZN11BigIronBall30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x38) addr:0x0218dc84
 _Z20LoadBigIronBallNsbmdv kind:function(arm,size=0x24) addr:0x0218dcbc
 _Z19func_ov121_0218dce0v kind:function(arm,size=0x38) addr:0x0218dce0
-_ZN18UnkStruct_0218e204D1Ev kind:function(arm,size=0x5c) addr:0x0218dd18 weak
-_ZN18UnkStruct_0218e204D0Ev kind:function(arm,size=0x64) addr:0x0218dd74 weak
-_ZN18UnkStruct_0218e2047ReleaseEv kind:function(arm,size=0x8) addr:0x0218ddd8
-_ZN18UnkStruct_0218e20418NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x0218dde0
-_ZN18UnkStruct_0218e20418AdvanceNormalStateEv kind:function(arm,size=0x90) addr:0x0218dde4
-_ZN18UnkStruct_0218e20415TryInitOnCreateEv kind:function(arm,size=0x1c) addr:0x0218de74
-_Z19func_ov121_0218de90v kind:function(arm,size=0x2c) addr:0x0218de90
+_ZN15IronBallStarterD1Ev kind:function(arm,size=0x5c) addr:0x0218dd18 weak
+_ZN15IronBallStarterD0Ev kind:function(arm,size=0x64) addr:0x0218dd74 weak
+_ZN15IronBallStarter7ReleaseEv kind:function(arm,size=0x8) addr:0x0218ddd8
+_ZN15IronBallStarter18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x0218dde0
+_ZN15IronBallStarter18AdvanceNormalStateEv kind:function(arm,size=0x90) addr:0x0218dde4
+_ZN15IronBallStarter15TryInitOnCreateEv kind:function(arm,size=0x1c) addr:0x0218de74
+_Z21CreateIronBallStarterv kind:function(arm,size=0x2c) addr:0x0218de90
 data_ov121_0218debc kind:data(any) addr:0x0218debc
 data_ov121_0218decc kind:data(any) addr:0x0218decc
 data_ov121_0218dedc kind:data(any) addr:0x0218dedc
@@ -53,7 +53,7 @@ data_ov121_0218df80 kind:data(any) addr:0x0218df80
 data_ov121_0218dfa8 kind:data(any) addr:0x0218dfa8 ambiguous
 @2219 kind:data(any) addr:0x0218e0c8 local
 data_ov121_0218e0d0 kind:data(any) addr:0x0218e0d0 ambiguous
-data_ov121_0218e1f0 kind:data(any) addr:0x0218e1f0 ambiguous
+gIronBallStarterRecord kind:data(any) addr:0x0218e1f0 ambiguous
 _ZTV8IronBall kind:data(word[69]) addr:0x0218dfb4
 _ZTV11BigIronBall kind:data(word[69]) addr:0x0218e0dc
-_ZTV18UnkStruct_0218e204 kind:data(word[69]) addr:0x0218e1fc
+_ZTV15IronBallStarter kind:data(word[69]) addr:0x0218e1fc

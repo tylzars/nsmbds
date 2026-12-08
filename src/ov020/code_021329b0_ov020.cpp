@@ -14,21 +14,21 @@ inline AngleLine::~AngleLine() {}
 
 inline Vector::Vector() {}
 
-ProcessKindRecord data_ov020_02133414 = {{func_ov020_02132e38, 0xb2, 0xd9}, LoadFileAndResetNextZIndex};
+ProcessKindRecord gStraightQuadPlatformRecord = {{CreateStraightQuadPlatform, 0xb2, 0xd9}, LoadFileAndResetNextZIndex};
 
-Process *func_ov020_02132e38() {
-    return new UnkStruct_02133428;
+Process *CreateStraightQuadPlatform() {
+    return new StraightQuadPlatform;
 }
 
-s32 UnkStruct_02133428::TryInitOnCreate() {
+s32 StraightQuadPlatform::TryInitOnCreate() {
     if (UnkStruct_021257d0::TryInitOnCreate() == 0) {
         return FALSE;
     }
-    u32 a = mUnk_08;
-    mUnk_4a0 = (a & 0x10000000) >> 28;
-    const Unk02132f54 *b = &data_ov020_02132f54[a & 3];
-    mPos.x = mPos.x + b->mUnk_00;
-    mPos.y = mPos.y + b->mUnk_04;
+    u32 creationValue = mUnk_08;
+    mIsEndIfOutOfBoundsSkipped = (creationValue & 0x10000000) >> 28;
+    const Unk02132f54 *tableRow = &data_ov020_02132f54[creationValue & 3];
+    mPos.x = mPos.x + tableRow->mUnk_00;
+    mPos.y = mPos.y + tableRow->mUnk_04;
     mThreePartQuad.SetupWithFlipBits(0);
     mEndBoundsSize.mX = 0x40;
     mEndBoundsSize.mY = 0x180;
@@ -36,15 +36,15 @@ s32 UnkStruct_02133428::TryInitOnCreate() {
     mBoundsOffset.mY = -8;
     mViewBoundsSize.mX = 0x40;
     mViewBoundsSize.mY = 0x10;
-    mUnk_430.SetupFromArgs(this, 0, 0, 0, 0x44000, -0x4000, 0, 0, 0);
-    mUnk_430.AddToList();
-    s32 c = b->mUnk_0c;
-    s32 d = b->mUnk_08;
+    mLine.SetupFromArgs(this, 0, 0, 0, 0x44000, -0x4000, 0, 0, 0);
+    mLine.AddToList();
+    s32 c = tableRow->mUnk_0c;
+    s32 d = tableRow->mUnk_08;
     mVelocity.x = d;
     mVelocity.y = c;
     mVelocity.z = 0;
-    c = b->mUnk_0c;
-    d = b->mUnk_08;
+    c = tableRow->mUnk_0c;
+    d = tableRow->mUnk_08;
     mTargetVelocity.x = d;
     mTargetVelocity.y = c;
     mTargetVelocity.z = 0;
@@ -52,15 +52,15 @@ s32 UnkStruct_02133428::TryInitOnCreate() {
     return TRUE;
 }
 
-BOOL UnkStruct_02133428::AdvanceNormalState() {
-    if (mUnk_4a0 == 0) {
+BOOL StraightQuadPlatform::AdvanceNormalState() {
+    if (mIsEndIfOutOfBoundsSkipped == 0) {
         if (RequestEndIfOutOfBounds(0)) {
             return TRUE;
         }
     }
     AdvanceVelocityY();
     AdvancePosByVelocity();
-    mUnk_430.RefreshPointsFromOwner();
+    mLine.RefreshPointsFromOwner();
     if (mVelocity.y > 0) {
         s32 a = 0x7fffffff;
         u32 b = func_02020280();
@@ -90,7 +90,7 @@ BOOL UnkStruct_02133428::AdvanceNormalState() {
     return TRUE;
 }
 
-s32 UnkStruct_02133428::DrawObject() {
+s32 StraightQuadPlatform::DrawObject() {
     static Vector v1(0, 0, 0);
     NNS_G3dGeFlushBuffer();
     Vector v2(mPos);
@@ -102,7 +102,7 @@ s32 UnkStruct_02133428::DrawObject() {
     return TRUE;
 }
 
-s32 UnkStruct_02133428::Release() {
-    mUnk_430.RemoveFromList();
+s32 StraightQuadPlatform::Release() {
+    mLine.RemoveFromList();
     return TRUE;
 }

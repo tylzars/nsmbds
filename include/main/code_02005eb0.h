@@ -8,10 +8,10 @@ class ScreenTransitionHolder;
 
 struct OSThread;
 
-typedef struct UnkStruct_02005eb0 {
+typedef struct MapTextBits {
     /* 0x00 */ u16 mUnk_00;
-    /* 0x02 */ u16 mUnk_02;
-} UnkStruct_02005eb0;
+    /* 0x02 */ u16 mEntryBits;
+} MapTextBits;
 
 typedef struct UnkStruct_02085aa4 {
     /* 0x00 */ u32 mUnk_00;
@@ -77,11 +77,11 @@ void func_02020290(u32 a);
 void SetSlotCharacter(s32 a, u32 b);
 
 void PrintHaltScreenInfo(void);
-void func_020061e4(void);
-void func_0200626c(u16 *a, u32 b, u32 c);
+void PrintStackDumpToSubMap(void);
+void PrintMemoryWordsToMap(u16 *a, u32 b, u32 c);
 BOOL IsRangeInRamOrDtcm(u32 a, u32 b);
-void func_02006370(UnkStruct_02005eb0 *a, u16 *b, const char *c, ...);
-void func_020063ac(UnkStruct_02005eb0 *a, u16 *b, const char *c);
+void PrintFormattedToMapWithBits(MapTextBits *a, u16 *b, const char *c, ...);
+void PrintStringToMapWithBits(MapTextBits *a, u16 *b, const char *c);
 void PrintFormattedToMap(u16 *a, u16 b, const char *c, char *d);
 void PrintStringToMap(u16 *a, u16 b, const char *c);
 void WriteMapEntry(u16 *a, u16 b, s8 c);

@@ -69,9 +69,9 @@ public:
     /* 4a6 */ u8 pad_4a6[2];
 };
 
-class UnkStruct_0218e204 : public ReactiveObject {
+class IronBallStarter : public ReactiveObject {
 public:
-    virtual ~UnkStruct_0218e204() {}
+    virtual ~IronBallStarter() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual void NotifyEndRequested();

@@ -53,7 +53,7 @@ static inline BOOL func_02020354_inline(void) {
 
 BOOL TryAddCoin(s32 slotIndex) {
     if (slotIndex < 0 || slotIndex >= 2) {
-        return 0;
+        return FALSE;
     }
     if (func_02020354_inline()) {
         if (gCoinCounts[slotIndex] != 7) {
@@ -70,7 +70,7 @@ BOOL TryAddCoin(s32 slotIndex) {
             gCoinCounts[slotIndex] = 0;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 void SetScore(s32 slotIndex, u32 score) {

@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/data_02039210.h"
 
-struct UnkStruct_020859b8;
+struct SubBgScrollRequests;
 
 extern u8 data_02085974;
 extern u8 data_02039810;
@@ -45,13 +45,13 @@ BOOL GetMainFunctionIndex(void);
 void SetMainFunctionIndex(u32 a);
 void RunMainFunction(void);
 void func_020056a8(void);
-void func_020056d4(s32 a, u32 b, u32 c);
-void func_02005700(void);
-void func_02005734(void);
-void func_0200578c(void);
-void func_020057a0(UnkStruct_020859b8 *a);
-void func_0200589c(void);
-void func_020058b0(void (*a)(void));
+void RequestSubBgScroll(s32 bgIndex, u32 horizontal, u32 vertical);
+void StopSubBgScrollWrites(void);
+void StartSubBgScrollWrites(void);
+void WriteGlobalRequestedSubBgScrolls(void);
+void WriteRequestedSubBgScrolls(SubBgScrollRequests *a);
+void ClearIrqCountCallbackPointer(void);
+void SetIrqCountCallback(void (*a)(void));
 void SuspendUntilIrqCountThenCallback(void);
 void SuspendUntilIrqCountReached(void);
 void SuspendUntilNextIrq(void);

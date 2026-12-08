@@ -174,16 +174,16 @@ public:
     /* 3fb */ u8 pad_3fb[0x1];
 };
 
-class UnkStruct_02133428 : public UnkStruct_021257d0 {
+class StraightQuadPlatform : public UnkStruct_021257d0 {
 public:
-    UnkStruct_02133428() {}
-    virtual ~UnkStruct_02133428() {}
+    StraightQuadPlatform() {}
+    virtual ~StraightQuadPlatform() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual BOOL AdvanceNormalState();
 
-    /* 430 */ AngleLine mUnk_430;
-    /* 4a0 */ u8 mUnk_4a0;
+    /* 430 */ AngleLine mLine;
+    /* 4a0 */ u8 mIsEndIfOutOfBoundsSkipped;
     /* 4a1 */ u8 pad_4a1[3];
 };

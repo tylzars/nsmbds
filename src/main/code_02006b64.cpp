@@ -134,7 +134,7 @@ extern u8 data_ov081_0217b708[];
 extern u8 data_ov081_0217b884[];
 extern u8 data_ov081_0217b890[];
 extern u8 data_ov121_0218dfa8[];
-extern u8 data_ov121_0218e1f0[];
+extern u8 gIronBallStarterRecord[];
 extern u8 gTiltingMushroomRecord[];
 extern u8 gSecondFSnakeRecord[];
 extern u8 gKeronpaCreatorRecord[];
@@ -208,7 +208,7 @@ extern u8 gRiderStartedQuadRecord[];
 extern u8 data_ov086_0217eb60[];
 extern u8 data_ov010_02126e2c[];
 extern u8 data_ov020_021332f4[];
-extern u8 data_ov020_02133414[];
+extern u8 gStraightQuadPlatformRecord[];
 extern u8 data_ov100_021892d8[];
 extern u8 data_ov100_021893f8[];
 extern u8 data_ov100_02189518[];
@@ -524,7 +524,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov081_0217b884,
                             data_ov081_0217b890,
                             data_ov121_0218dfa8,
-                            data_ov121_0218e1f0,
+                            gIronBallStarterRecord,
                             gTiltingMushroomRecord,
                             gSecondFSnakeRecord,
                             gKeronpaCreatorRecord,
@@ -598,7 +598,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov086_0217eb60,
                             data_ov010_02126e2c,
                             data_ov020_021332f4,
-                            data_ov020_02133414,
+                            gStraightQuadPlatformRecord,
                             data_ov100_021892d8,
                             data_ov100_021893f8,
                             data_ov100_02189518,

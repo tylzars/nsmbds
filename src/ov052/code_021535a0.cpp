@@ -381,7 +381,7 @@ s32 SettingsScreen::TryInitOnCreate() {
         mState = 5;
         LoadSettingFilesByState();
     }
-    func_02005734();
+    StartSubBgScrollWrites();
     StartSeqUnlessCurrent(0x1f, 0);
     mUnk_5c = 0x20;
     return 1;
@@ -389,7 +389,7 @@ s32 SettingsScreen::TryInitOnCreate() {
 
 s32 SettingsScreen::Release() {
     mTextPanel.ReleaseMessages();
-    func_02005700();
+    StopSubBgScrollWrites();
     return 1;
 }
 
@@ -635,9 +635,9 @@ void SettingsScreen::AdvanceRowLevelsAndSelectedRow() {
         StartSoundId(0xe5, 0);
     }
     if (mSelectedRow >= 4) {
-        func_020056d4(0, 0, 0x40);
+        RequestSubBgScroll(0, 0, 0x40);
     } else {
-        func_020056d4(0, 0, mSelectedRow * -36);
+        RequestSubBgScroll(0, 0, mSelectedRow * -36);
     }
     if (f != mSelectedRow) {
         if (mSelectedRow == 4) {
@@ -1035,8 +1035,8 @@ void SettingsScreen::DrawRowsAndButtons() {
         }
         func_0200419c(1, &data_ov052_0215b9d4, 0, f, 0, 0, 0, 0, 0, x, y);
     }
-    func_020056d4(1, -x, -y);
-    func_020056d4(2, mSlideOffset.mX >> 12, -z);
+    RequestSubBgScroll(1, -x, -y);
+    RequestSubBgScroll(2, mSlideOffset.mX >> 12, -z);
 }
 
 void SettingsScreen::func_ov052_02153d50() {
@@ -1095,8 +1095,8 @@ void SettingsScreen::DrawEntriesAndBackButton() {
         }
         func_0200419c(0xb, &data_ov052_0215b87c, 0, isBackHighlighted, 0, 0, 0, 0, 0, 0, -verticalOffset);
     }
-    func_020056d4(1, mDrawOffset.mX >> 12, mDrawOffset.mY >> 12);
-    func_020056d4(2, mSlideOffset.mX >> 12, -verticalOffset);
+    RequestSubBgScroll(1, mDrawOffset.mX >> 12, mDrawOffset.mY >> 12);
+    RequestSubBgScroll(2, mSlideOffset.mX >> 12, -verticalOffset);
 }
 
 void SettingsScreen::func_ov052_02153b38() {

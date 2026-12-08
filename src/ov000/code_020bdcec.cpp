@@ -617,9 +617,9 @@ void SubScreenPanel::func_ov000_020bfe00(s32 b) {
     v1 = mPanelOffset[b].mUnk_00 >> 12;
     v2 = mPanelOffset[b].mUnk_04 >> 12;
     DrawBoxAndProgressBar(b);
-    func_020056d4(0, v1, v2);
-    func_020056d4(1, v1, v2);
-    func_020056d4(2, v1, v2);
+    RequestSubBgScroll(0, v1, v2);
+    RequestSubBgScroll(1, v1, v2);
+    RequestSubBgScroll(2, v1, v2);
 }
 
 void SubScreenPanel::DrawBoxProgressAndButton(s32 b) {

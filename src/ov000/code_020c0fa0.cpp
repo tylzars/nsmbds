@@ -53,9 +53,9 @@ void func_ov000_020c1dac(void) {
         data_ov000_020cc2b4++;
         data_ov000_020cc2c4 = data_ov000_020cc2b4 * 250 / 12;
         v1 = data_0203bd34 == 9 ? 4 : 0;
-        func_020056d4(0, data_ov000_020cc2c4, v1);
-        func_020056d4(1, data_ov000_020cc2c4, v1);
-        func_020056d4(2, data_ov000_020cc2c4, v1);
+        RequestSubBgScroll(0, data_ov000_020cc2c4, v1);
+        RequestSubBgScroll(1, data_ov000_020cc2c4, v1);
+        RequestSubBgScroll(2, data_ov000_020cc2c4, v1);
         return;
     }
     if (data_0203bd34 == 9) {
@@ -257,9 +257,9 @@ void func_ov000_020c164c(void) {
         data_ov000_020cc2b4--;
         data_ov000_020cc2c4 = data_ov000_020cc2b4 * 250 / 12;
         v1 = data_0203bd34 == 9 ? 4 : 0;
-        func_020056d4(0, data_ov000_020cc2c4, v1);
-        func_020056d4(1, data_ov000_020cc2c4, v1);
-        func_020056d4(2, data_ov000_020cc2c4, v1);
+        RequestSubBgScroll(0, data_ov000_020cc2c4, v1);
+        RequestSubBgScroll(1, data_ov000_020cc2c4, v1);
+        RequestSubBgScroll(2, data_ov000_020cc2c4, v1);
     } else {
         data_ov000_020cc2c0 = 0;
     }

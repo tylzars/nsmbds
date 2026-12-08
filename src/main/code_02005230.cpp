@@ -43,8 +43,8 @@ void func_02005e68(void) {
     u16 *a;
     u16 *b;
 
-    a = data_020859ec;
-    b = data_020859e8;
+    a = gHaltScreenMainMap;
+    b = gHaltScreenSubMap;
     FillWordsFast(0x007f007f, a, 0x800);
     FillWordsFast(0x007f007f, b, 0x800);
 }
@@ -72,8 +72,8 @@ void InitHaltScreen(void) {
     BG_PLTT_VU16[12] = 0x7c00;
     SUB_BG_PLTT_VU16[0] = 0x7c00;
     SUB_BG_PLTT_VU16[12] = 0x7c00;
-    data_020859ec = BG1_SCR_U16();
-    data_020859e8 = SUB_BG1_SCR_U16();
+    gHaltScreenMainMap = BG1_SCR_U16();
+    gHaltScreenSubMap = SUB_BG1_SCR_U16();
     func_02005e68();
     GX_DispOn();
     reg_GXS_DB_DISPCNT |= 0x10000;
@@ -139,7 +139,7 @@ void UpdateHaltScreen(void) {
             d++;
         case 6:
             PrintHaltScreenInfo();
-            func_020061e4();
+            PrintStackDumpToSubMap();
             c = e & 4;
             if (c && (b & 1) && c) {
                 if (OS_GetProcMode() == 31) {
@@ -249,55 +249,56 @@ void SuspendUntilIrqCountThenCallback(void) {
     }
 }
 
-void func_020058b0(void (*a)(void)) {
+void SetIrqCountCallback(void (*a)(void)) {
     gIrqCountCallback = a;
 }
 
-void func_0200589c(void) {
+void ClearIrqCountCallbackPointer(void) {
     gIrqCountCallback = NULL;
 }
 
-void func_020057a0(UnkStruct_020859b8 *a) {
-    if (a->mUnk_20[0] != 0) {
-        reg_G2S_DB_BG0OFS = (a->mUnk_00[0] & 0x1ff) | ((a->mUnk_10[0] << 16) & 0x01ff0000);
-        a->mUnk_20[0] = 0;
+// For each BG with its request flag set: stores the scroll pair in the sub-screen BG offset register, clears the flag.
+void WriteRequestedSubBgScrolls(SubBgScrollRequests *a) {
+    if (a->mRequested[0] != 0) {
+        reg_G2S_DB_BG0OFS = (a->mScrollX[0] & 0x1ff) | ((a->mScrollY[0] << 16) & 0x01ff0000);
+        a->mRequested[0] = 0;
     }
-    if (a->mUnk_20[1] != 0) {
-        reg_G2S_DB_BG1OFS = (a->mUnk_00[1] & 0x1ff) | ((a->mUnk_10[1] << 16) & 0x01ff0000);
-        a->mUnk_20[1] = 0;
+    if (a->mRequested[1] != 0) {
+        reg_G2S_DB_BG1OFS = (a->mScrollX[1] & 0x1ff) | ((a->mScrollY[1] << 16) & 0x01ff0000);
+        a->mRequested[1] = 0;
     }
-    if (a->mUnk_20[2] != 0) {
-        reg_G2S_DB_BG2OFS = (a->mUnk_00[2] & 0x1ff) | ((a->mUnk_10[2] << 16) & 0x01ff0000);
-        a->mUnk_20[2] = 0;
+    if (a->mRequested[2] != 0) {
+        reg_G2S_DB_BG2OFS = (a->mScrollX[2] & 0x1ff) | ((a->mScrollY[2] << 16) & 0x01ff0000);
+        a->mRequested[2] = 0;
     }
-    if (a->mUnk_20[3] != 0) {
-        reg_G2S_DB_BG3OFS = (a->mUnk_00[3] & 0x1ff) | ((a->mUnk_10[3] << 16) & 0x01ff0000);
-        a->mUnk_20[3] = 0;
+    if (a->mRequested[3] != 0) {
+        reg_G2S_DB_BG3OFS = (a->mScrollX[3] & 0x1ff) | ((a->mScrollY[3] << 16) & 0x01ff0000);
+        a->mRequested[3] = 0;
     }
 }
 
-void func_0200578c(void) {
-    func_020057a0(&data_020859b8);
+void WriteGlobalRequestedSubBgScrolls(void) {
+    WriteRequestedSubBgScrolls(&gSubBgScrollRequests);
 }
 
-void func_02005734(void) {
-    MI_CpuFill8(data_020859b8.mUnk_00, 0, 16);
-    MI_CpuFill8(data_020859b8.mUnk_10, 0, 16);
-    MI_CpuFill8(data_020859b8.mUnk_20, 0, 4);
-    func_020058b0(func_0200578c);
+void StartSubBgScrollWrites(void) {
+    MI_CpuFill8(gSubBgScrollRequests.mScrollX, 0, 16);
+    MI_CpuFill8(gSubBgScrollRequests.mScrollY, 0, 16);
+    MI_CpuFill8(gSubBgScrollRequests.mRequested, 0, 4);
+    SetIrqCountCallback(WriteGlobalRequestedSubBgScrolls);
 }
 
-void func_02005700(void) {
-    if (gIrqCountCallback != func_0200578c) {
+void StopSubBgScrollWrites(void) {
+    if (gIrqCountCallback != WriteGlobalRequestedSubBgScrolls) {
         return;
     }
-    func_0200589c();
+    ClearIrqCountCallbackPointer();
 }
 
-void func_020056d4(s32 a, u32 b, u32 c) {
-    data_020859b8.mUnk_00[a] = b;
-    data_020859b8.mUnk_10[a] = c;
-    data_020859b8.mUnk_20[a] = 1;
+void RequestSubBgScroll(s32 bgIndex, u32 horizontal, u32 vertical) {
+    gSubBgScrollRequests.mScrollX[bgIndex] = horizontal;
+    gSubBgScrollRequests.mScrollY[bgIndex] = vertical;
+    gSubBgScrollRequests.mRequested[bgIndex] = 1;
 }
 
 void func_020056a8(void) {

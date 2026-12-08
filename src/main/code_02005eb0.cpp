@@ -283,15 +283,15 @@ void PrintFormattedToMap(u16 *a, u16 b, const char *c, char *d) {
     PrintStringToMap(a, b, v1);
 }
 
-void func_020063ac(UnkStruct_02005eb0 *a, u16 *b, const char *c) {
-    PrintStringToMap(b, a->mUnk_02, c);
+void PrintStringToMapWithBits(MapTextBits *a, u16 *b, const char *c) {
+    PrintStringToMap(b, a->mEntryBits, c);
 }
 
-void func_02006370(UnkStruct_02005eb0 *a, u16 *b, const char *c, ...) {
+void PrintFormattedToMapWithBits(MapTextBits *a, u16 *b, const char *c, ...) {
     char *d;
 
     d = (char *) (((u32) &c & ~3) + 4);
-    PrintFormattedToMap(b, a->mUnk_02, c, d);
+    PrintFormattedToMap(b, a->mEntryBits, c, d);
 }
 
 BOOL IsRangeInRamOrDtcm(u32 a, u32 b) {
@@ -304,12 +304,13 @@ BOOL IsRangeInRamOrDtcm(u32 a, u32 b) {
     e = d + 0x4000;
     f = (OSi_MainExArenaEnabled != 0) ? ((s32) data_027e0000) : (0x023ff000);
     if (a >= 0x2000000 && c <= f || d <= a && c <= e) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_0200626c(u16 *a, u32 b, u32 c) {
+// Prints the words of the range in hex, eight map entries apart, and stops at the first word outside RAM and DTCM.
+void PrintMemoryWordsToMap(u16 *a, u32 b, u32 c) {
     u16 d;
     u32 *e;
     u32 *f;
@@ -317,9 +318,9 @@ void func_0200626c(u16 *a, u32 b, u32 c) {
     d = 0xd000;
     e = (u32 *) (b & ~3);
     f = (u32 *) (b + c);
-    UnkStruct_02005eb0 g;
+    MapTextBits g;
     g.mUnk_00 = d;
-    g.mUnk_02 = d;
+    g.mEntryBits = d;
     if (e >= f) {
         return;
     }
@@ -327,52 +328,52 @@ void func_0200626c(u16 *a, u32 b, u32 c) {
         if (IsRangeInRamOrDtcm((u32) e, 4) == 0) {
             return;
         }
-        g.mUnk_02 = d;
-        func_02006370(&g, a, "%08x", *e);
+        g.mEntryBits = d;
+        PrintFormattedToMapWithBits(&g, a, "%08x", *e);
         a += 8;
         d ^= 0x3000;
         e += 1;
     } while (e < f);
 }
 
-void func_020061e4(void) {
-    UnkStruct_02005eb0 a;
+void PrintStackDumpToSubMap(void) {
+    MapTextBits a;
     u16 *b;
     u32 c;
 
     a.mUnk_00 = 0xd000;
-    a.mUnk_02 = 0xd000;
-    b = data_020859e8;
+    a.mEntryBits = 0xd000;
+    b = gHaltScreenSubMap;
     if (gRegisterSnapshot != NULL) {
         c = gRegisterSnapshot[14];
     } else {
         c = data_020859f0;
     }
-    func_02006370(&a, b + 0x20, "SP = %08X", c);
+    PrintFormattedToMapWithBits(&a, b + 0x20, "SP = %08X", c);
     if (IsRangeInRamOrDtcm(c, 4) == 0) {
         return;
     }
-    func_0200626c(b + 0x40, c, 0x160);
+    PrintMemoryWordsToMap(b + 0x40, c, 0x160);
 }
 
 void PrintHaltScreenInfo(void) {
-    u16 *const b = data_020859ec;
+    u16 *const b = gHaltScreenMainMap;
     OSThread *f;
     s32 g;
-    UnkStruct_02005eb0 a;
+    MapTextBits a;
     s32 c;
     u16 d;
 
     a.mUnk_00 = 0xd000;
-    a.mUnk_02 = 0xd000;
-    func_020063ac(&a, b, gBuildtimeText);
+    a.mEntryBits = 0xd000;
+    PrintStringToMapWithBits(&a, b, gBuildtimeText);
     if (CARD_IsPulledOut() != 0) {
-        func_020063ac(&a, b + 0x144, "GAME CARD is pulled out");
+        PrintStringToMapWithBits(&a, b + 0x144, "GAME CARD is pulled out");
         return;
     }
     c = gLoopProcNumber;
     if (c != 0 && c < 6) {
-        func_02006370(&a, b + 0xc0, "LoopProc %1u:%s", c, LookupLoopProcName(c));
+        PrintFormattedToMapWithBits(&a, b + 0xc0, "LoopProc %1u:%s", c, LookupLoopProcName(c));
     }
     d = 0xffff;
     if (gCurrentObject != NULL) {
@@ -383,31 +384,31 @@ void PrintHaltScreenInfo(void) {
         d = gCreatingObjectId;
     }
     if (d != 0xffff) {
-        func_02006370(&a, b + 0xe0, "ProfName[%d]Step[%u]", d, gCreatingObjectStep);
+        PrintFormattedToMapWithBits(&a, b + 0xe0, "ProfName[%d]Step[%u]", d, gCreatingObjectStep);
     }
     u32 *const e = gRegisterSnapshot;
     if (e != NULL) {
         for (u32 i = 0; i < 18; i++) {
-            func_02006370(&a, b + (i + 2) * 32 + 20, "%.3s:%08X", data_02026258 + i * 3, e[i]);
+            PrintFormattedToMapWithBits(&a, b + (i + 2) * 32 + 20, "%.3s:%08X", data_02026258 + i * 3, e[i]);
         }
         u32 *p = &gRegisterSnapshot[25];
-        func_02006370(&a, b + 0x294, "SPSR%08X", p[0]);
-        func_02006370(&a, b + 0x2b4, "CP15%08X", p[1]);
+        PrintFormattedToMapWithBits(&a, b + 0x294, "SPSR%08X", p[0]);
+        PrintFormattedToMapWithBits(&a, b + 0x2b4, "CP15%08X", p[1]);
     } else {
-        func_02006370(&a, b + 0x214, "SP  %08X", data_020859f0);
-        func_02006370(&a, b + 0x254, "PC4 %08X", gHaltScreenPcValue);
+        PrintFormattedToMapWithBits(&a, b + 0x214, "SP  %08X", data_020859f0);
+        PrintFormattedToMapWithBits(&a, b + 0x254, "PC4 %08X", gHaltScreenPcValue);
     }
     if (data_020859f4 != 0) {
-        func_02006370(&a, b + 0x240, "%s:%u", data_020859f4, gHaltScreenNumber);
-        func_020063ac(&a, b + 0x260, gHaltScreenMessage);
+        PrintFormattedToMapWithBits(&a, b + 0x240, "%s:%u", data_020859f4, gHaltScreenNumber);
+        PrintStringToMapWithBits(&a, b + 0x260, gHaltScreenMessage);
     }
     g = OS_GetProcMode();
     f = data_020942b4.mUnk_04;
-    func_02006370(&a, b + 0x40, "ID:%u mode:%02x", f->mId, g);
-    func_02006370(&a, b + 0x60, "S:%08x-%08x", f->mStackTop, f->mStackBottom);
+    PrintFormattedToMapWithBits(&a, b + 0x40, "ID:%u mode:%02x", f->mId, g);
+    PrintFormattedToMapWithBits(&a, b + 0x60, "S:%08x-%08x", f->mStackTop, f->mStackBottom);
     g = func_02063ed8();
     if (g != 0) {
-        func_02006370(&a, b + 0x80, "IrqStkErr%u", g);
+        PrintFormattedToMapWithBits(&a, b + 0x80, "IrqStkErr%u", g);
         return;
     }
     s32 h = 0;
@@ -422,5 +423,5 @@ void PrintHaltScreenInfo(void) {
     if (f == NULL) {
         return;
     }
-    func_02006370(&a, b + 0x80, "StkErr%u:%u:%x", h, f->mId, f->mStackWarningOffset);
+    PrintFormattedToMapWithBits(&a, b + 0x80, "StkErr%u:%u:%x", h, f->mId, f->mStackWarningOffset);
 }

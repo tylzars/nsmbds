@@ -4,4 +4,4 @@
 
 class Process;
 
-Process *func_ov121_0218de90(void);
+Process *CreateIronBallStarter(void);
