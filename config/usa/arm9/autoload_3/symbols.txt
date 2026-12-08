@@ -89,7 +89,7 @@ data_02085acc kind:bss addr:0x02085acc
 data_02085ad0 kind:bss addr:0x02085ad0
 data_02085ad4 kind:bss addr:0x02085ad4
 data_02085adc kind:bss addr:0x02085adc
-@3507 kind:bss addr:0x02085ae4 local
+@3511 kind:bss addr:0x02085ae4 local
 data_02085af0 kind:bss(size=0x20) addr:0x02085af0
 data_02085b10 kind:bss addr:0x02085b10
 data_02085b14 kind:bss addr:0x02085b14
@@ -159,7 +159,7 @@ data_02087704 kind:bss(size=0x4) addr:0x02087704
 data_02087708 kind:bss(size=0x4) addr:0x02087708
 data_0208770c kind:bss(size=0x4) addr:0x0208770c
 data_02087710 kind:bss(size=0x4) addr:0x02087710
-@1190 kind:bss(size=0xc) addr:0x02087714 local
+@1194 kind:bss(size=0xc) addr:0x02087714 local
 data_02087720 kind:bss(size=0x30) addr:0x02087720
 data_02087760 kind:bss(size=0x40) addr:0x02087760
 gSubEntryLists kind:bss(size=0x40) addr:0x020877a0
@@ -205,7 +205,7 @@ data_02088868 kind:bss(size=0x4) addr:0x02088868
 data_0208886c kind:bss(size=0x4) addr:0x0208886c
 data_02088870 kind:bss(size=0x4) addr:0x02088870
 data_02088874 kind:bss(size=0x4) addr:0x02088874
-@1462 kind:bss(size=0xc) addr:0x02088878 local
+@1466 kind:bss(size=0xc) addr:0x02088878 local
 data_02088884 kind:bss(size=0x14) addr:0x02088884
 data_02088898 kind:bss(size=0x18) addr:0x02088898
 data_020888b0 kind:bss(size=0x20) addr:0x020888b0
@@ -256,12 +256,12 @@ data_02088f34 kind:bss(size=0x1) addr:0x02088f34
 data_02088f38 kind:bss(size=0x4) addr:0x02088f38
 @1377 kind:bss(size=0xc) addr:0x02088f3c local
 data_02088f48 kind:bss(size=0x5c8) addr:0x02088f48
-@2637 kind:bss addr:0x02089518 local
-_ZGVv2$2101 kind:bss addr:0x02089510 local
-_ZGVv2$1885 kind:bss addr:0x02089514 local
+@2641 kind:bss addr:0x02089518 local
+_ZGVv2$2105 kind:bss addr:0x02089510 local
+_ZGVv2$1889 kind:bss addr:0x02089514 local
 data_02089524 kind:bss(size=0x1898) addr:0x02089524
 gMessageScreenPanel kind:bss addr:0x0208adbc
-@971 kind:bss addr:0x0208adc0 local
+@975 kind:bss addr:0x0208adc0 local
 gArgumentSourceText kind:bss(size=0x3c) addr:0x0208adcc
 gGlyphMaskSelect kind:bss(size=0x1) addr:0x0208ae08
 gCommandRecordIndex kind:bss(size=0x1) addr:0x0208ae0c
@@ -419,10 +419,10 @@ data_0208b614 kind:bss addr:0x0208b614
 gRequestedObjectArgument kind:bss addr:0x0208b618
 data_0208b61c kind:bss addr:0x0208b61c
 data_0208b620 kind:bss addr:0x0208b620
-@1199 kind:bss addr:0x0208b628 local
-@1200 kind:bss addr:0x0208b634 local
+@1203 kind:bss addr:0x0208b628 local
+@1204 kind:bss addr:0x0208b634 local
 gEndFade kind:bss addr:0x0208b640
-@1201 kind:bss addr:0x0208b64c local
+@1205 kind:bss addr:0x0208b64c local
 gObjectFade kind:bss(size=0x10) addr:0x0208b658
 data_0208b668 kind:bss addr:0x0208b668
 data_0208b66c kind:bss addr:0x0208b66c

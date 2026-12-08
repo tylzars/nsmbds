@@ -107,7 +107,7 @@ extern "C" {
 Vector *func_ov008_020e0528(void);
 }
 
-Unk02015258 *CreateOptionCanvas(void *a, void *b, s32 *c, u32 d, void *e);
+Unk02015258 *CreateOptionCanvas(void *a, void *b, s32 *c, u32 d, OamSourceEntry *e);
 s32 GetOptionEdgeY(void);
 void func_02014824(s32 a, s32 b);
 void func_0201486c(s32 a, s32 b, PlaneVector *c);

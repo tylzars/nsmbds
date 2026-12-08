@@ -35,12 +35,12 @@ data_ov108_0218adac kind:data(any) addr:0x0218adac
 data_ov108_0218adb4 kind:data(any) addr:0x0218adb4
 __sinit_code_021899e0_ov108.cpp kind:function(arm,size=0xd0) addr:0x0218add0 local
 .p__sinit_code_021899e0_ov108.cpp kind:data(word) addr:0x0218aea0 local
-@3687 kind:data(any) addr:0x0218aec0 local
-@3697 kind:data(any) addr:0x0218aec8 local
-@3695 kind:data(any) addr:0x0218aed0 local
-@3693 kind:data(any) addr:0x0218aed8 local
-@3691 kind:data(any) addr:0x0218aee0 local
-@3689 kind:data(any) addr:0x0218aee8 local
+@3691 kind:data(any) addr:0x0218aec0 local
+@3701 kind:data(any) addr:0x0218aec8 local
+@3699 kind:data(any) addr:0x0218aed0 local
+@3697 kind:data(any) addr:0x0218aed8 local
+@3695 kind:data(any) addr:0x0218aee0 local
+@3693 kind:data(any) addr:0x0218aee8 local
 data_ov108_0218aef0 kind:data(any) addr:0x0218aef0 ambiguous
 gCrasherDefaultFuncEntry kind:bss addr:0x0218b020
 data_ov108_0218b028 kind:bss addr:0x0218b028

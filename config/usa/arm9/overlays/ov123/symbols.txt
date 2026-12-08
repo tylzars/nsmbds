@@ -57,24 +57,24 @@ __sinit_code_0218c7c0_ov123.cpp kind:function(arm,size=0x130) addr:0x0218f144 lo
 __sinit_code_0218d7ec_ov123.cpp kind:function(arm,size=0x110) addr:0x0218f274 local
 .p__sinit_code_0218c7c0_ov123.cpp kind:data(word) addr:0x0218f384 local
 .p__sinit_code_0218d7ec_ov123.cpp kind:data(word) addr:0x0218f388 local
-@3933 kind:data(any) addr:0x0218f3a0 local
-@3949 kind:data(any) addr:0x0218f3a8 local
-@3947 kind:data(any) addr:0x0218f3b0 local
-@3945 kind:data(any) addr:0x0218f3b8 local
-@3943 kind:data(any) addr:0x0218f3c0 local
-@3941 kind:data(any) addr:0x0218f3c8 local
-@3939 kind:data(any) addr:0x0218f3d0 local
-@3937 kind:data(any) addr:0x0218f3d8 local
-@3935 kind:data(any) addr:0x0218f3e0 local
+@3937 kind:data(any) addr:0x0218f3a0 local
+@3953 kind:data(any) addr:0x0218f3a8 local
+@3951 kind:data(any) addr:0x0218f3b0 local
+@3949 kind:data(any) addr:0x0218f3b8 local
+@3947 kind:data(any) addr:0x0218f3c0 local
+@3945 kind:data(any) addr:0x0218f3c8 local
+@3943 kind:data(any) addr:0x0218f3d0 local
+@3941 kind:data(any) addr:0x0218f3d8 local
+@3939 kind:data(any) addr:0x0218f3e0 local
 data_ov123_0218f3e8 kind:data(any) addr:0x0218f3e8
-@3908 kind:data(any) addr:0x0218f510 local
-@3902 kind:data(any) addr:0x0218f518 local
-@3872 kind:data(any) addr:0x0218f520 local
-@3896 kind:data(any) addr:0x0218f528 local
-@3890 kind:data(any) addr:0x0218f530 local
-@3884 kind:data(any) addr:0x0218f538 local
-@3878 kind:data(any) addr:0x0218f540 local
-@3866 kind:data(any) addr:0x0218f548 local
+@3912 kind:data(any) addr:0x0218f510 local
+@3906 kind:data(any) addr:0x0218f518 local
+@3876 kind:data(any) addr:0x0218f520 local
+@3900 kind:data(any) addr:0x0218f528 local
+@3894 kind:data(any) addr:0x0218f530 local
+@3888 kind:data(any) addr:0x0218f538 local
+@3882 kind:data(any) addr:0x0218f540 local
+@3870 kind:data(any) addr:0x0218f548 local
 data_ov123_0218f550 kind:data(any) addr:0x0218f550
 _ZTV18UnkStruct_0218f564 kind:data(word[69]) addr:0x0218f55c
 _ZTV18UnkStruct_0218f678 kind:data(word[69]) addr:0x0218f670 weak

@@ -108,7 +108,7 @@ void TextPanel::SetupTwoSubCanvases(u32 b, u32 c) {
         } else {
             canvas->mUnk_14c[0] = 0xb;
         }
-        WriteSubOamSourceEntries(gTwoSubCanvasTileRecords, 4, (Unk020148b4B *) mOamEntries, 0x100, (u16) b, 0);
+        WriteSubOamSourceEntries(gTwoSubCanvasTileRecords, 4, mOamEntries, 0x100, (u16) b, 0);
     }
     secondEntryIndex = 1;
     canvas = CreateCanvasFromEntry(GetTextRenderer(), (u32) func_02017a90_inline4(0x2e00), 0x1c, 4, mMessages,
@@ -122,8 +122,7 @@ void TextPanel::SetupTwoSubCanvases(u32 b, u32 c) {
         } else {
             canvas->mUnk_14c[0] = 0xb;
         }
-        WriteSubOamSourceEntries(gTwoSubCanvasTileRecords, 4, (Unk020148b4B *) &mOamEntries[4], 0x170,
-                                 (u16) (b ? 0 : 1), 0);
+        WriteSubOamSourceEntries(gTwoSubCanvasTileRecords, 4, &mOamEntries[4], 0x170, (u16) (b ? 0 : 1), 0);
     }
     mFirstPositionX = 0;
     mFirstPositionY = 0;
@@ -163,7 +162,7 @@ void TextPanel::SetupTwoMainCanvases(s32 a, s32 b, s32 c, s32 d) {
         SetCanvasTileRecords(canvas, gTwoMainCanvasTileRecords, 5);
         canvas->mFirstLineRow = ComputeFirstLineRow(0x10, CountCanvasLines(canvas), 0);
         canvas->mAlignment = 0;
-        WriteMainOamSourceEntries(gTwoMainCanvasTileRecords, 5, (Unk020148b4B *) mOamEntries, 0xeb8, 0, 0);
+        WriteMainOamSourceEntries(gTwoMainCanvasTileRecords, 5, mOamEntries, 0xeb8, 0, 0);
     }
     secondEntryIndex = 0x14;
     CopyToArgumentText(renderer, 0, &gArgumentSourceText);
@@ -173,7 +172,7 @@ void TextPanel::SetupTwoMainCanvases(s32 a, s32 b, s32 c, s32 d) {
         SetCanvasTileRecords(canvas, gTwoMainCanvasTileRecords, 5);
         canvas->mFirstLineRow = ComputeFirstLineRow(0x10, CountCanvasLines(canvas), 0);
         canvas->mAlignment = 0;
-        WriteMainOamSourceEntries(gTwoMainCanvasTileRecords, 5, (Unk020148b4B *) &mOamEntries[5], 0xedc, 0, 0);
+        WriteMainOamSourceEntries(gTwoMainCanvasTileRecords, 5, &mOamEntries[5], 0xedc, 0, 0);
     }
     mFirstPositionX = a;
     mFirstPositionY = b;
@@ -197,7 +196,7 @@ void TextPanel::SetupSubCanvas(s32 *a, s32 b, s32 c) {
         SetCanvasTileRecords(canvas, gSubCanvasTileRecords, 4);
         canvas->mFirstLineRow = ComputeFirstLineRow(0x20, CountCanvasLines(canvas), 0);
         canvas->mAlignment = 1;
-        WriteSubOamSourceEntries(gSubCanvasTileRecords, 4, (Unk020148b4B *) mOamEntries, 0x180, 0, 0);
+        WriteSubOamSourceEntries(gSubCanvasTileRecords, 4, mOamEntries, 0x180, 0, 0);
     }
     mFirstPositionX = b;
     mFirstPositionY = c;
@@ -238,7 +237,7 @@ void TextPanel::AdvanceCycle() {
         SetCanvasTileRecords(canvas, gCycleTileRecords, 1);
         canvas->mUnk_14c[0] = 0xd;
         canvas->mHasShadow = FALSE;
-        WriteMainOamSourceEntries(gCycleTileRecords, 1, (Unk020148b4B *) &mCycleOamEntry, 0xe30, 2, 0);
+        WriteMainOamSourceEntries(gCycleTileRecords, 1, &mCycleOamEntry, 0xe30, 2, 0);
     }
 }
 
@@ -264,7 +263,7 @@ void TextPanel::SetupMainCanvas(s32 *a, u32 b, u32 c) {
     canvas->mAlignment = 1;
     canvas->mUnk_14c[1] = 0xb;
     canvas->mUnk_14c[2] = 0xb;
-    WriteMainOamSourceEntries(gMainCanvasTileRecords, 0xc, (Unk020148b4B *) mOamEntries, (u16) b, (u16) c, 0);
+    WriteMainOamSourceEntries(gMainCanvasTileRecords, 0xc, mOamEntries, (u16) b, (u16) c, 0);
 }
 
 void TextPanel::AddCycleAndCanvasMainOamEntries() {
@@ -301,7 +300,7 @@ void TextPanel::AddCycleMainOamEntry() {
     AddMainOamEntriesWithScale(&mCycleOamEntry, 0xd8, 0x83, 0, 0, 0, NULL, 0, NULL, 0);
 }
 
-const Unk020877a0 gEmptyOamSourceEntry = {0x0, 0x0, 0x0, 0xffff};
+const OamSourceEntry gEmptyOamSourceEntry = {{0x0}, {0xffff0000}};
 
 void TextPanel::ResetOamEntries() {
     OamSourceEntry *endEntry = &mCycleOamEntry;
@@ -310,9 +309,9 @@ void TextPanel::ResetOamEntries() {
     if (entry >= endEntry) {
         return;
     }
-    u16 first = gEmptyOamSourceEntry.mUnk_00;
+    u16 first = gEmptyOamSourceEntry.mUnk_00h;
     u16 second = gEmptyOamSourceEntry.mUnk_02;
-    u16 third = gEmptyOamSourceEntry.mUnk_04;
+    u16 third = gEmptyOamSourceEntry.mUnk_04h;
     u16 fourth = gEmptyOamSourceEntry.mUnk_06;
     do {
         entry->mUnk_00h = first;

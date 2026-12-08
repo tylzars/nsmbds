@@ -54,7 +54,7 @@ data_ov126_0209a768 kind:data(any) addr:0x0209a768
 __sinit_code_020986e0_ov126.cpp kind:function(arm,size=0x34) addr:0x0209a7f8 local
 .p__sinit_code_020986e0_ov126.cpp kind:data(word) addr:0x0209a82c local
 data_ov126_0209a840 kind:data(any) addr:0x0209a840
-@2640 kind:bss addr:0x0209a920 local
+@2644 kind:bss addr:0x0209a920 local
 data_ov126_0209a92c kind:bss addr:0x0209a92c
 _ZTV18UnkStruct_0209a850 kind:data(any) addr:0x0209a848
 _ZTV18UnkStruct_0209a868 kind:data(any) addr:0x0209a860

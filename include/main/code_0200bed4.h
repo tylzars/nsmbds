@@ -22,6 +22,17 @@ struct OamSourceEntry {
             u32 mA : 5;
             u32 mSizeIndex : 2;
         };
+        struct {
+            u16 mYh : 8;
+            u16 mUnk_08h : 2;
+            u16 mMh : 2;
+            u16 mUnk_0ch : 1;
+            u16 mUnk_0dh : 1;
+            u16 mShapeIndexh : 2;
+            u16 mXh : 9;
+            u16 mAh : 5;
+            u16 mSizeIndexh : 2;
+        };
     };
     union {
         u32 mUnk_04;
@@ -35,19 +46,18 @@ struct OamSourceEntry {
             u32 mL : 4;
             u32 mUnk_10 : 16;
         };
+        struct {
+            u16 mTh : 10;
+            u16 mPh : 2;
+            u16 mLh : 4;
+            u16 mUnk_10h;
+        };
     };
 };
 
 struct EntrySize {
     /* 00 */ u8 mWidth;
     /* 01 */ u8 mHeight;
-};
-
-struct Unk020877a0 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
 };
 
 struct Unk020883e0 {

@@ -387,7 +387,7 @@ _Z26AddMainOamEntriesWithScaleP14OamSourceEntryiiihhP11PlaneVectortP14RotationCe
 BuildAndUploadOam kind:function(arm,size=0x1e8) addr:0x0200da60
 _Z13func_0200dc48v kind:function(arm,size=0x14c) addr:0x0200dc48
 ResetOamBuffers kind:function(arm,size=0x128) addr:0x0200dd94
-__arraydtor$1189 kind:function(arm,size=0x24) addr:0x0200debc local
+__arraydtor$1193 kind:function(arm,size=0x24) addr:0x0200debc local
 _Z13func_0200dee0Phi kind:function(arm,size=0x160) addr:0x0200dee0
 _Z13func_0200e040v kind:function(arm,size=0x6c) addr:0x0200e040
 _Z13func_0200e0aci kind:function(arm,size=0x4c) addr:0x0200e0ac
@@ -626,7 +626,7 @@ _ZN11ChoicePanel14GetOptionLeftXEi kind:function(arm,size=0xc) addr:0x02014240
 _Z14GetOptionEdgeYv kind:function(arm,size=0x8) addr:0x0201424c
 _ZN11ChoicePanel18SetupOptionsLayoutEv kind:function(arm,size=0x14) addr:0x02014254
 _ZN11ChoicePanel16SetupLinesLayoutEv kind:function(arm,size=0x14) addr:0x02014268
-_Z18CreateOptionCanvasPvS_PijS_ kind:function(arm,size=0x84) addr:0x0201427c
+_Z18CreateOptionCanvasPvS_PijP14OamSourceEntry kind:function(arm,size=0x84) addr:0x0201427c
 _ZN11ChoicePanel21CreateRightOptionTextEPvPij kind:function(arm,size=0x68) addr:0x02014300
 _ZN11ChoicePanel20CreateLeftOptionTextEPvPij kind:function(arm,size=0x68) addr:0x02014368
 _ZN11ChoicePanel26CreateAlternateOptionTextsEv kind:function(arm,size=0x6c) addr:0x020143d0
@@ -640,7 +640,7 @@ _ZN11ChoicePanelD1Ev kind:function(arm,size=0x4) addr:0x0201481c
 _ZN11ChoicePanelC1Ev kind:function(arm,size=0x4) addr:0x02014820
 _Z13func_02014824ii kind:function(arm,size=0x48) addr:0x02014824
 _Z13func_0201486ciiP11PlaneVector kind:function(arm,size=0x48) addr:0x0201486c
-_Z25WriteMainOamSourceEntriesPK12Unk020148b4CiP12Unk020148b4Bjtt kind:function(arm,size=0x17c) addr:0x020148b4
+_Z25WriteMainOamSourceEntriesPK12Unk020148b4CiP14OamSourceEntryjtt kind:function(arm,size=0x17c) addr:0x020148b4
 _Z17FlushTextCanvasesv kind:function(arm,size=0x14) addr:0x02014a30
 _Z18RenderTextCanvasesv kind:function(arm,size=0x14) addr:0x02014a44
 _Z13func_02014a58v kind:function(arm,size=0x44) addr:0x02014a58
@@ -787,7 +787,7 @@ _Z24RunFirstTwoMessageFramesv kind:function(arm,size=0x88) addr:0x02017314
 _Z18SetupMessageScreenv kind:function(arm,size=0x174) addr:0x0201739c
 _Z16RunMessageScreenv kind:function(arm,size=0x50) addr:0x02017510
 _Z31RunMessageScreenWithLcdAndSoundv kind:function(arm,size=0x60) addr:0x02017560
-_ZN9TextPanel24WriteSubOamSourceEntriesEPK12Unk020148b4CiP12Unk020148b4Bttt kind:function(arm,size=0x180) addr:0x020175c0
+_ZN9TextPanel24WriteSubOamSourceEntriesEPK12Unk020148b4CiP14OamSourceEntryttt kind:function(arm,size=0x180) addr:0x020175c0
 _Z19ComputeFirstLineRowiii kind:function(arm,size=0x28) addr:0x02017740
 _ZN9TextPanel15ResetOamEntriesEv kind:function(arm,size=0x58) addr:0x02017768
 _ZN9TextPanel20AddCycleMainOamEntryEv kind:function(arm,size=0x4c) addr:0x020177c0
@@ -1491,13 +1491,13 @@ data_02039678 kind:data(any) addr:0x02039678
 data_0203967c kind:data(any) addr:0x0203967c
 _ZTV18UnkStruct_020031f0 kind:data(any) addr:0x02039684
 data_0203968c kind:data(word[18]) addr:0x0203968c
-@1165 kind:data(any) addr:0x020396d4 local
-@1419 kind:data(any) addr:0x020396dc local
-@1388 kind:data(any) addr:0x020396e4 local
-@1153 kind:data(any) addr:0x020396ec local
-@1171 kind:data(any) addr:0x020396f4 local
-@1159 kind:data(any) addr:0x020396fc local
-@1316 kind:data(any) addr:0x02039704 local
+@1169 kind:data(any) addr:0x020396d4 local
+@1423 kind:data(any) addr:0x020396dc local
+@1392 kind:data(any) addr:0x020396e4 local
+@1157 kind:data(any) addr:0x020396ec local
+@1175 kind:data(any) addr:0x020396f4 local
+@1163 kind:data(any) addr:0x020396fc local
+@1320 kind:data(any) addr:0x02039704 local
 gFirstMarkerEntry kind:data(any) addr:0x0203970c
 gSecondMarkerFirstEntry kind:data(any) addr:0x02039714
 gTargetEntry kind:data(any) addr:0x0203971c
@@ -1519,21 +1519,21 @@ data_02039824 kind:data(any) addr:0x02039824
 data_02039828 kind:data(any) addr:0x02039828
 gMainFunctions kind:data(any) addr:0x02039830
 data_02039838 kind:data(word[24]) addr:0x02039838
-@1519 kind:data(any) addr:0x02039898 local
-@1520 kind:data(any) addr:0x020398b0 local
-@1521 kind:data(byte[21]) addr:0x020398c0 local
-@1522 kind:data(byte[10]) addr:0x020398d8 local
-@1523 kind:data(byte[9]) addr:0x020398e4 local
-@1524 kind:data(byte[9]) addr:0x020398f0 local
-@1525 kind:data(byte[9]) addr:0x020398fc local
-@1526 kind:data(byte[9]) addr:0x02039908 local
-@1527 kind:data(byte[6]) addr:0x02039914 local
-@1528 kind:data(any) addr:0x0203991c local
-@1529 kind:data(any) addr:0x0203992c local
-@1530 kind:data(any) addr:0x02039938 local
-@1531 kind:data(byte[15]) addr:0x02039944 local
-@1546 kind:data(byte[10]) addr:0x02039954 local
-@1558 kind:data(byte[5]) addr:0x02039960 local
+@1523 kind:data(any) addr:0x02039898 local
+@1524 kind:data(any) addr:0x020398b0 local
+@1525 kind:data(byte[21]) addr:0x020398c0 local
+@1526 kind:data(byte[10]) addr:0x020398d8 local
+@1527 kind:data(byte[9]) addr:0x020398e4 local
+@1528 kind:data(byte[9]) addr:0x020398f0 local
+@1529 kind:data(byte[9]) addr:0x020398fc local
+@1530 kind:data(byte[9]) addr:0x02039908 local
+@1531 kind:data(byte[6]) addr:0x02039914 local
+@1532 kind:data(any) addr:0x0203991c local
+@1533 kind:data(any) addr:0x0203992c local
+@1534 kind:data(any) addr:0x02039938 local
+@1535 kind:data(byte[15]) addr:0x02039944 local
+@1550 kind:data(byte[10]) addr:0x02039954 local
+@1562 kind:data(byte[5]) addr:0x02039960 local
 data_02039968 kind:data(any) addr:0x02039968
 data_0203996c kind:data(any) addr:0x0203996c
 data_02039970 kind:data(any) addr:0x02039970
@@ -1670,7 +1670,7 @@ _ZTV18UnkStruct_02010b34 kind:data(any) addr:0x0203ae80
 _ZTV17ReservedFourBytes kind:data(any) addr:0x0203ae90
 _ZTV12ReservedByte kind:data(word[4]) addr:0x0203aea0
 gSoundSeqArcTable kind:data(word[902]) addr:0x0203aeb0
-@1508 kind:data(byte[11]) addr:0x0203bcc8 local
+@1512 kind:data(byte[11]) addr:0x0203bcc8 local
 data_0203bcd4 kind:data(byte) addr:0x0203bcd4
 _ZTV24EndOnFailedCreateProcess kind:data(word[20]) addr:0x0203bcd8
 data_0203bce0 kind:data(word[18]) addr:0x0203bce0
@@ -1691,19 +1691,19 @@ data_0203bedc kind:data(any) addr:0x0203bedc
 data_0203bf1c kind:data(any) addr:0x0203bf1c
 data_0203bf5c kind:data(word[16]) addr:0x0203bf5c
 data_0203bf9c kind:data(word[8]) addr:0x0203bf9c
-@1855 kind:data(any) addr:0x0203bfbc local
-@2600 kind:data(any) addr:0x0203bfc4 local
-@2630 kind:data(any) addr:0x0203bfcc local
-@1879 kind:data(any) addr:0x0203bfd4 local
-@1849 kind:data(any) addr:0x0203bfdc local
-@1873 kind:data(any) addr:0x0203bfe4 local
-@1867 kind:data(any) addr:0x0203bfec local
-@2606 kind:data(any) addr:0x0203bff4 local
-@1861 kind:data(any) addr:0x0203bffc local
-@2618 kind:data(any) addr:0x0203c004 local
-@2612 kind:data(any) addr:0x0203c00c local
-@2624 kind:data(any) addr:0x0203c014 local
-@2636 kind:data(any) addr:0x0203c01c local
+@1859 kind:data(any) addr:0x0203bfbc local
+@2604 kind:data(any) addr:0x0203bfc4 local
+@2634 kind:data(any) addr:0x0203bfcc local
+@1883 kind:data(any) addr:0x0203bfd4 local
+@1853 kind:data(any) addr:0x0203bfdc local
+@1877 kind:data(any) addr:0x0203bfe4 local
+@1871 kind:data(any) addr:0x0203bfec local
+@2610 kind:data(any) addr:0x0203bff4 local
+@1865 kind:data(any) addr:0x0203bffc local
+@2622 kind:data(any) addr:0x0203c004 local
+@2616 kind:data(any) addr:0x0203c00c local
+@2628 kind:data(any) addr:0x0203c014 local
+@2640 kind:data(any) addr:0x0203c01c local
 _ZTV18UnkStruct_020170ac kind:data(any) addr:0x0203c024
 _ZTV11Unk02015258 kind:data(any) addr:0x0203c034
 gOptionTileRecords kind:data(any) addr:0x0203c044
@@ -1715,13 +1715,13 @@ _ZTV18UnkStruct_020163b0 kind:data(any) addr:0x0203c0e4
 _ZTV18UnkStruct_02016614 kind:data(any) addr:0x0203c10c
 _ZTV18UnkStruct_02016428 kind:data(any) addr:0x0203c134
 _ZTV18UnkStruct_0201659c kind:data(any) addr:0x0203c15c
-v2$1885 kind:data(any) addr:0x0203c184 local
+v2$1889 kind:data(any) addr:0x0203c184 local
 gLineTileRecords kind:data(any) addr:0x0203c1e4
-v2$2101 kind:data(word[28]) addr:0x0203c244 local
-@985 kind:data(any) addr:0x0203c2b4 local
-@953 kind:data(any) addr:0x0203c2bc local
-@1041 kind:data(any) addr:0x0203c2c4 local
-@999 kind:data(any) addr:0x0203c2cc local
+v2$2105 kind:data(word[28]) addr:0x0203c244 local
+@989 kind:data(any) addr:0x0203c2b4 local
+@957 kind:data(any) addr:0x0203c2bc local
+@1045 kind:data(any) addr:0x0203c2c4 local
+@1003 kind:data(any) addr:0x0203c2cc local
 _ZTV9TextPanel kind:data(any) addr:0x0203c2d4
 gRenderedTextIndex kind:data(byte[2]) addr:0x0203c30c
 gGlyphWidthTable kind:data(word[97]) addr:0x0203c310

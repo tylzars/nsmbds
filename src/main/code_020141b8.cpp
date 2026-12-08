@@ -34,9 +34,9 @@ u8 ComputeFirstLineRow(s32 a, s32 b, s32 c) {
     return row;
 }
 
-void TextPanel::WriteSubOamSourceEntries(const Unk020148b4C *a, s32 b, Unk020148b4B *c, u16 d, u16 e, u16 f) {
+void TextPanel::WriteSubOamSourceEntries(const Unk020148b4C *a, s32 b, OamSourceEntry *c, u16 d, u16 e, u16 f) {
     s32 i;
-    Unk020148b4B *entry = c;
+    OamSourceEntry *entry = c;
     u32 g;
     i = 0;
     i = (u8) i;
@@ -45,18 +45,18 @@ void TextPanel::WriteSubOamSourceEntries(const Unk020148b4C *a, s32 b, Unk020148
     i = g;
     while (i < b) {
         i++;
-        entry->mUnk_00_0 = a->mUnk_02 << 3;
-        entry->mUnk_00_8 = 0;
-        entry->mUnk_00_a = 0;
-        entry->mUnk_00_c = 0;
-        entry->mUnk_00_d = 0;
-        entry->mUnk_00_e = (u16) ((s32) a->mUnk_08 >> 14 & 3);
-        entry->mUnk_02_0 = (u16) (a->mUnk_00 << 3);
-        entry->mUnk_02_9 = 0;
-        entry->mUnk_02_e = (u16) ((s32) a->mUnk_08 >> 30 & 3);
-        entry->mUnk_04_0 = (u16) (d + a->mUnk_04);
-        entry->mUnk_04_a = f;
-        entry->mUnk_04_c = e;
+        entry->mYh = a->mUnk_02 << 3;
+        entry->mUnk_08h = 0;
+        entry->mMh = 0;
+        entry->mUnk_0ch = 0;
+        entry->mUnk_0dh = 0;
+        entry->mShapeIndexh = (u16) ((s32) a->mUnk_08 >> 14 & 3);
+        entry->mXh = (u16) (a->mUnk_00 << 3);
+        entry->mAh = 0;
+        entry->mSizeIndexh = (u16) ((s32) a->mUnk_08 >> 30 & 3);
+        entry->mTh = (u16) (d + a->mUnk_04);
+        entry->mPh = f;
+        entry->mLh = e;
         entry->mUnk_06 = g;
         a++;
         entry++;
@@ -1326,22 +1326,22 @@ void FlushTextCanvases(void) {
     data_02089524.mUnk_70.FlushCanvasesToDestination();
 }
 
-void WriteMainOamSourceEntries(const Unk020148b4C *a, s32 b, Unk020148b4B *c, u32 d, u16 e, u16 f) {
+void WriteMainOamSourceEntries(const Unk020148b4C *a, s32 b, OamSourceEntry *c, u32 d, u16 e, u16 f) {
     s32 i;
-    Unk020148b4B *entry = c;
+    OamSourceEntry *entry = c;
     for (i = 0; i < b; i++) {
-        entry->mUnk_00_0 = a->mUnk_02 << 3;
-        entry->mUnk_00_8 = 0;
-        entry->mUnk_00_a = 0;
-        entry->mUnk_00_c = 0;
-        entry->mUnk_00_d = 0;
-        entry->mUnk_00_e = ((s32) a->mUnk_08 >> 14) & 3;
-        entry->mUnk_02_0 = a->mUnk_00 << 3;
-        entry->mUnk_02_9 = 0;
-        entry->mUnk_02_e = ((s32) a->mUnk_08 >> 30) & 3;
-        entry->mUnk_04_0 = (d + a->mUnk_04) >> 2;
-        entry->mUnk_04_a = f;
-        entry->mUnk_04_c = e;
+        entry->mYh = a->mUnk_02 << 3;
+        entry->mUnk_08h = 0;
+        entry->mMh = 0;
+        entry->mUnk_0ch = 0;
+        entry->mUnk_0dh = 0;
+        entry->mShapeIndexh = ((s32) a->mUnk_08 >> 14) & 3;
+        entry->mXh = a->mUnk_00 << 3;
+        entry->mAh = 0;
+        entry->mSizeIndexh = ((s32) a->mUnk_08 >> 30) & 3;
+        entry->mTh = (d + a->mUnk_04) >> 2;
+        entry->mPh = f;
+        entry->mLh = e;
         entry->mUnk_06 = 0;
         a++;
         entry++;
@@ -1366,7 +1366,7 @@ Unk02015258 *ChoicePanel::CreateLinesCanvasAt(void *a, s32 *b, u32 c) {
     Unk02015258 *canvas;
     u32 tile = (c << 11) >> 16;
 
-    WriteMainOamSourceEntries(gLineTileRecords, 8, (Unk020148b4B *) this, tile, 0, 0);
+    WriteMainOamSourceEntries(gLineTileRecords, 8, &mLineEntries, tile, 0, 0);
     canvas = CreateCanvasFromEntry(GetTextRenderer(), (tile << 5) + 0x6400000, 0x1c, 0xc, a, b);
     for (i = 0; i < 6; i++) {
         mLineLeftX[i] = 0x30;
@@ -1494,11 +1494,11 @@ void ChoicePanel::CreateRightOptionText(void *a, s32 *b, u32 c) {
     mOptionRightX[1] = 0xb0 + extent;
 }
 
-Unk02015258 *CreateOptionCanvas(void *a, void *b, s32 *c, u32 d, void *e) {
+Unk02015258 *CreateOptionCanvas(void *a, void *b, s32 *c, u32 d, OamSourceEntry *e) {
     u32 tile = (d << 11) >> 16;
     Unk02015258 *canvas;
 
-    WriteMainOamSourceEntries(gOptionTileRecords, 2, (Unk020148b4B *) e, tile, 0, 0);
+    WriteMainOamSourceEntries(gOptionTileRecords, 2, e, tile, 0, 0);
     canvas = CreateCanvasFromEntry(GetTextRenderer(), (tile << 5) + 0x6400000, 8, 2, b, c);
     if (canvas != NULL) {
         SetCanvasTileRecords(canvas, gOptionTileRecords, 2);

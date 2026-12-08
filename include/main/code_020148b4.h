@@ -1,5 +1,6 @@
 #pragma once
 
+#include "main/code_0200bed4.h"
 #include "main/code_02016268.h"
 #include "types.h"
 struct Unk02057268;
@@ -10,22 +11,6 @@ struct Unk020148b4C {
     /* 04 */ u16 mUnk_04;
     /* 06 */ u16 mUnk_06;
     /* 08 */ u32 mUnk_08;
-};
-
-struct Unk020148b4B {
-    /* 00 */ u16 mUnk_00_0 : 8;
-    /* 00 */ u16 mUnk_00_8 : 2;
-    /* 00 */ u16 mUnk_00_a : 2;
-    /* 00 */ u16 mUnk_00_c : 1;
-    /* 00 */ u16 mUnk_00_d : 1;
-    /* 00 */ u16 mUnk_00_e : 2;
-    /* 02 */ u16 mUnk_02_0 : 9;
-    /* 02 */ u16 mUnk_02_9 : 5;
-    /* 02 */ u16 mUnk_02_e : 2;
-    /* 04 */ u16 mUnk_04_0 : 10;
-    /* 04 */ u16 mUnk_04_a : 2;
-    /* 04 */ u16 mUnk_04_c : 4;
-    /* 06 */ u16 mUnk_06;
 };
 
 struct UnkVt {
@@ -186,7 +171,7 @@ extern UnkStruct_02017254 data_02089524;
 extern Unk020148b4C gOptionTileRecords[2];
 extern Unk020148b4C gLineTileRecords[8];
 
-void WriteMainOamSourceEntries(const Unk020148b4C *a, s32 b, Unk020148b4B *c, u32 d, u16 e, u16 f);
+void WriteMainOamSourceEntries(const Unk020148b4C *a, s32 b, OamSourceEntry *c, u32 d, u16 e, u16 f);
 void FlushTextCanvases(void);
 void RenderTextCanvases(void);
 void func_02014a58(void);

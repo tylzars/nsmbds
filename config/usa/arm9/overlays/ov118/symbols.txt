@@ -96,41 +96,41 @@ gAnglePerFrameBySide kind:data(any) addr:0x0218fafc
 gJointOffset kind:data(any) addr:0x0218fb00
 __sinit_code_0218dd28_ov118.cpp kind:function(arm,size=0xe0) addr:0x0218fb0c local
 .p__sinit_code_0218dd28_ov118.cpp kind:data(word) addr:0x0218fbec local
-@3516 kind:data(any) addr:0x0218fc00 local
-@3510 kind:data(any) addr:0x0218fc08 local
-@3540 kind:data(any) addr:0x0218fc10 local
-@3534 kind:data(any) addr:0x0218fc18 local
-@3528 kind:data(any) addr:0x0218fc20 local
-@3522 kind:data(any) addr:0x0218fc28 local
+@3520 kind:data(any) addr:0x0218fc00 local
+@3514 kind:data(any) addr:0x0218fc08 local
+@3544 kind:data(any) addr:0x0218fc10 local
+@3538 kind:data(any) addr:0x0218fc18 local
+@3532 kind:data(any) addr:0x0218fc20 local
+@3526 kind:data(any) addr:0x0218fc28 local
 data_ov118_0218fc30 kind:data(any) addr:0x0218fc30
-@2401 kind:data(any) addr:0x0218fd50 local
-@2413 kind:data(any) addr:0x0218fd58 local
-@2389 kind:data(any) addr:0x0218fd60 local
-@2425 kind:data(any) addr:0x0218fd68 local
-@2419 kind:data(any) addr:0x0218fd70 local
-@2395 kind:data(any) addr:0x0218fd78 local
-@2407 kind:data(any) addr:0x0218fd80 local
+@2405 kind:data(any) addr:0x0218fd50 local
+@2417 kind:data(any) addr:0x0218fd58 local
+@2393 kind:data(any) addr:0x0218fd60 local
+@2429 kind:data(any) addr:0x0218fd68 local
+@2423 kind:data(any) addr:0x0218fd70 local
+@2399 kind:data(any) addr:0x0218fd78 local
+@2411 kind:data(any) addr:0x0218fd80 local
 data_ov118_0218fd88 kind:data(any) addr:0x0218fd88
 gAngleBySide kind:data(any) addr:0x0218fea8
-@3678 kind:data(any) addr:0x0218feac local
-@3648 kind:data(any) addr:0x0218feb4 local
-@3636 kind:data(any) addr:0x0218febc local
-@3660 kind:data(any) addr:0x0218fec4 local
-@3666 kind:data(any) addr:0x0218fecc local
-@3672 kind:data(any) addr:0x0218fed4 local
-@3654 kind:data(any) addr:0x0218fedc local
-@3642 kind:data(any) addr:0x0218fee4 local
+@3682 kind:data(any) addr:0x0218feac local
+@3652 kind:data(any) addr:0x0218feb4 local
+@3640 kind:data(any) addr:0x0218febc local
+@3664 kind:data(any) addr:0x0218fec4 local
+@3670 kind:data(any) addr:0x0218fecc local
+@3676 kind:data(any) addr:0x0218fed4 local
+@3658 kind:data(any) addr:0x0218fedc local
+@3646 kind:data(any) addr:0x0218fee4 local
 data_ov118_0218feec kind:data(any) addr:0x0218feec
 _ZTV10WTurntable kind:data(word[69]) addr:0x0218fef8
 data_ov118_0218ff00 kind:data(word[67]) addr:0x0218ff00
-@3409 kind:data(any) addr:0x0219000c local
-@3463 kind:data(any) addr:0x02190014 local
-@3449 kind:data(any) addr:0x0219001c local
-@3429 kind:data(any) addr:0x02190024 local
-@3421 kind:data(any) addr:0x0219002c local
+@3413 kind:data(any) addr:0x0219000c local
+@3467 kind:data(any) addr:0x02190014 local
+@3453 kind:data(any) addr:0x0219001c local
+@3433 kind:data(any) addr:0x02190024 local
+@3425 kind:data(any) addr:0x0219002c local
 data_ov118_02190034 kind:data(any) addr:0x02190034
-_ZGVkindHandlers$2430 kind:bss addr:0x02190160 local
-kindHandlers$2430 kind:bss(size=0x38) addr:0x02190164 local
+_ZGVkindHandlers$2434 kind:bss addr:0x02190160 local
+kindHandlers$2434 kind:bss(size=0x38) addr:0x02190164 local
 gStateAdvanceFuncs kind:bss addr:0x0219019c
 gStateEnterFuncs kind:bss(size=0x20) addr:0x021901bc
 _ZTV18UnkStruct_0218fc44 kind:data(word[69]) addr:0x0218fc3c

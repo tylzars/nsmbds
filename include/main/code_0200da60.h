@@ -54,9 +54,9 @@ u32 AdvanceRandomAndSetCaller(void);
 extern u8 data_0203ab70;
 extern u8 data_0203ab6c;
 
-extern Unk020877a0 data_02087760[8];
+extern OamSourceEntry data_02087760[8];
 extern OamSourceEntry data_02087be0[128];
-extern Unk020877a0 gSubEntryLists[8];
+extern OamSourceEntry gSubEntryLists[8];
 extern Unk02087fe0 data_020877e0[128];
 extern Unk02087fe0 gSubOamRecords[128];
 extern OamSourceEntry gSubEntryPool[128];

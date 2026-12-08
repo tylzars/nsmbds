@@ -88,9 +88,9 @@ void BuildAndUploadOam(void) {
     s32 n;
     k = 0;
     for (i = 0; i < 8; i++) {
-        n = data_02087760[i].mUnk_04;
+        n = data_02087760[i].mUnk_04h;
         d = k + n - 1;
-        s = data_02087760[i].mUnk_00;
+        s = data_02087760[i].mUnk_00h;
         for (j = 0; j < n; j++) {
             data_020877e0[d].mUnk_00 = data_02087be0[s].mUnk_00;
             data_020877e0[d].mUnk_04h = data_02087be0[s].mUnk_04h;
@@ -111,9 +111,9 @@ void BuildAndUploadOam(void) {
     }
     k = 0;
     for (i = 0; i < 8; i++) {
-        n = gSubEntryLists[i].mUnk_04;
+        n = gSubEntryLists[i].mUnk_04h;
         d = k + n - 1;
-        s = gSubEntryLists[i].mUnk_00;
+        s = gSubEntryLists[i].mUnk_00h;
         for (j = 0; j < n; j++) {
             gSubOamRecords[d].mUnk_00 = gSubEntryPool[s].mUnk_00;
             gSubOamRecords[d].mUnk_04h = gSubEntryPool[s].mUnk_04h;
@@ -152,8 +152,8 @@ s32 data_020876fc;
 u32 data_02087700;
 s32 data_02087704;
 UnkStruct_020030d8 data_02087720[4];
-Unk020877a0 gSubEntryLists[8];
-Unk020877a0 data_02087760[8] __attribute__((aligned(32)));
+OamSourceEntry gSubEntryLists[8];
+OamSourceEntry data_02087760[8] __attribute__((aligned(32)));
 Unk02087fe0 data_020877e0[128];
 Unk02087fe0 gSubOamRecords[128];
 OamSourceEntry gSubEntryPool[128];
@@ -319,10 +319,10 @@ BOOL func_0200d2a4(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, u8 j) {
                         data_02087760[f].mUnk_06++;
                         data_020876e8--;
                     } else {
-                        o.mUnk_06 = data_02087760[f].mUnk_00;
+                        o.mUnk_06 = data_02087760[f].mUnk_00h;
                         data_02087be0[data_020876f4] = o;
-                        data_02087760[f].mUnk_00 = data_020876f4;
-                        data_02087760[f].mUnk_04++;
+                        data_02087760[f].mUnk_00h = data_020876f4;
+                        data_02087760[f].mUnk_04h++;
                         data_020876f4++;
                     }
                     data_020876e4--;
@@ -420,10 +420,10 @@ BOOL func_0200ce10(OamSourceEntry *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s
                         data_02087760[f].mUnk_06++;
                         data_020876e8--;
                     } else {
-                        o.mUnk_06 = data_02087760[f].mUnk_00;
+                        o.mUnk_06 = data_02087760[f].mUnk_00h;
                         data_02087be0[data_020876f4] = o;
-                        data_02087760[f].mUnk_00 = data_020876f4;
-                        data_02087760[f].mUnk_04++;
+                        data_02087760[f].mUnk_00h = data_020876f4;
+                        data_02087760[f].mUnk_04h++;
                         data_020876f4++;
                     }
                     data_020876e4--;
