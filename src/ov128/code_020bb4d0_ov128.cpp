@@ -94,7 +94,7 @@ void InitSubOamEntries(void) {
         if (d < 256) {
             do {
                 data_ov128_021043a0[entryIndex].mUnk_00 = b & 0xff | 0xc0000c00 | (d & 0x1ff) << 16;
-                *(u16 *) &data_ov128_021043a0[entryIndex].mUnk_04 = e + (c << 5) | 0xf000;
+                data_ov128_021043a0[entryIndex].mUnk_04H[0] = e + (c << 5) | 0xf000;
                 d += 64;
                 e += 8;
                 entryIndex = entryIndex + 1u;

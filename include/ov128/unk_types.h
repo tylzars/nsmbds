@@ -369,7 +369,10 @@ public:
 
 typedef struct Unk021043a0 {
     /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
+    union {
+        /* 04 */ u32 mUnk_04;
+        u16 mUnk_04H[2];
+    };
 } Unk021043a0;
 extern Unk021043a0 data_ov128_021043a0[128];
 
