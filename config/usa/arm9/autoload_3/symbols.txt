@@ -159,7 +159,7 @@ data_02087704 kind:bss(size=0x4) addr:0x02087704
 data_02087708 kind:bss(size=0x4) addr:0x02087708
 data_0208770c kind:bss(size=0x4) addr:0x0208770c
 data_02087710 kind:bss(size=0x4) addr:0x02087710
-@1194 kind:bss(size=0xc) addr:0x02087714 local
+@1182 kind:bss(size=0xc) addr:0x02087714 local
 data_02087720 kind:bss(size=0x30) addr:0x02087720
 data_02087760 kind:bss(size=0x40) addr:0x02087760
 gSubEntryLists kind:bss(size=0x40) addr:0x020877a0
@@ -221,8 +221,8 @@ data_02088a5c kind:bss addr:0x02088a5c
 gReservedMask kind:bss addr:0x02088a60
 data_02088a64 kind:bss addr:0x02088a64
 gByteExchangeRandomState kind:bss addr:0x02088a68
-@1253 kind:bss addr:0x02088a6c local
-@1254 kind:bss addr:0x02088a78 local
+@1241 kind:bss addr:0x02088a6c local
+@1242 kind:bss addr:0x02088a78 local
 gParticipantMasks kind:bss addr:0x02088a84
 gSendBytes kind:bss addr:0x02088a94
 gSendQueue kind:bss addr:0x02088ab4
@@ -419,10 +419,10 @@ data_0208b614 kind:bss addr:0x0208b614
 gRequestedObjectArgument kind:bss addr:0x0208b618
 data_0208b61c kind:bss addr:0x0208b61c
 gEndResetHook kind:bss addr:0x0208b620
-@1203 kind:bss addr:0x0208b628 local
-@1204 kind:bss addr:0x0208b634 local
+@1191 kind:bss addr:0x0208b628 local
+@1192 kind:bss addr:0x0208b634 local
 gEndFade kind:bss addr:0x0208b640
-@1205 kind:bss addr:0x0208b64c local
+@1193 kind:bss addr:0x0208b64c local
 gObjectFade kind:bss(size=0x10) addr:0x0208b658
 data_0208b668 kind:bss addr:0x0208b668
 data_0208b66c kind:bss addr:0x0208b66c

@@ -28,19 +28,19 @@ gTiltAmplitude kind:data(any) addr:0x021489b8
 gTiltCenterAngle kind:data(any) addr:0x021489c0
 gBoneModelIndex kind:data(any) addr:0x021489c8
 gTopBounds kind:data(any) addr:0x021489d0
-@3777 kind:data(any) addr:0x021489dc local
+@3765 kind:data(any) addr:0x021489dc local
 gBonePeakHeight kind:data(any) addr:0x021489f0
 gBoneFrameCounts kind:data(any) addr:0x02148a0c
 gBoneStartRotation kind:data(byte[42]) addr:0x02148a2c
 gBoneStartOffset kind:data(any) addr:0x02148a58
-@4023 kind:data(any) addr:0x02148ac0 local
-@3920 kind:data(any) addr:0x02148ac8 local
-@3947 kind:data(any) addr:0x02148ad0 local
-@4043 kind:data(any) addr:0x02148ad8 local
-@4088 kind:data(any) addr:0x02148ae0 local
-@3887 kind:data(any) addr:0x02148ae8 local
-@3864 kind:data(any) addr:0x02148af0 local
-@3985 kind:data(any) addr:0x02148af8 local
-@4007 kind:data(any) addr:0x02148b00 local
+@4011 kind:data(any) addr:0x02148ac0 local
+@3908 kind:data(any) addr:0x02148ac8 local
+@3935 kind:data(any) addr:0x02148ad0 local
+@4031 kind:data(any) addr:0x02148ad8 local
+@4076 kind:data(any) addr:0x02148ae0 local
+@3875 kind:data(any) addr:0x02148ae8 local
+@3852 kind:data(any) addr:0x02148af0 local
+@3973 kind:data(any) addr:0x02148af8 local
+@3995 kind:data(any) addr:0x02148b00 local
 data_ov043_02148b08 kind:data(any) addr:0x02148b08 ambiguous
 _ZTV18UnkStruct_02148b1c kind:data(word[69]) addr:0x02148b14

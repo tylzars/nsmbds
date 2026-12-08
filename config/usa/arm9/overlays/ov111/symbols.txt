@@ -17,9 +17,9 @@ _ZN18UnkStruct_0218a640D0Ev kind:function(arm,size=0x68) addr:0x0218a418 weak
 gHeightLimits kind:data(any) addr:0x0218a480
 __sinit_code_021899e0_ov111.cpp kind:function(arm,size=0x68) addr:0x0218a490 local
 .p__sinit_code_021899e0_ov111.cpp kind:data(word) addr:0x0218a4f8 local
-@2698 kind:data(any) addr:0x0218a500 local
-@2702 kind:data(any) addr:0x0218a508 local
-@2700 kind:data(any) addr:0x0218a510 local
+@2686 kind:data(any) addr:0x0218a500 local
+@2690 kind:data(any) addr:0x0218a508 local
+@2688 kind:data(any) addr:0x0218a510 local
 gGrowingBlockRecord kind:data(any) addr:0x0218a518 ambiguous
 _ZTV18UnkStruct_0218a640 kind:data(word[69]) addr:0x0218a638 weak
 gGrowingBlockUntilBumpFuncEntry kind:bss addr:0x0218a760

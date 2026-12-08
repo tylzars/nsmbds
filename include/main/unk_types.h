@@ -196,35 +196,6 @@ public:
     /* 158 */ s32 mUnk_158;
 };
 
-class UnkStruct_02045508 {
-public:
-    UnkStruct_02045508();
-    virtual ~UnkStruct_02045508();
-    virtual void func_v2();
-    virtual void func_v3();
-    virtual s32 func_v4();
-    virtual s32 func_v5() = 0;
-    virtual void func_v6(s32 a, s32 b) = 0;
-    virtual void func_v7(s32 a) = 0;
-    virtual void func_v8() = 0;
-    virtual s32 func_v9() = 0;
-    virtual void func_v10() = 0;
-    virtual void func_v11() = 0;
-    virtual s32 func_v12(s32 a) = 0;
-    virtual void func_v13() = 0;
-    virtual void func_v14() = 0;
-    virtual void func_v15() = 0;
-    virtual void func_v16() = 0;
-    virtual s32 func_v17() = 0;
-    virtual s32 func_v18() = 0;
-    virtual s32 func_v19() = 0;
-
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
 class UnkStruct_02015e78 : public TextReader {
 public:
     UnkStruct_02015e78();
@@ -239,55 +210,6 @@ public:
     /* 25 */ u8 pad_25[0x7];
     /* 2c */ s32 mUnk_2c;
     /* 30 */ void *mUnk_30;
-};
-
-class UnkStruct_02045478 : public UnkStruct_02045508 {
-public:
-    UnkStruct_02045478();
-    virtual ~UnkStruct_02045478();
-    virtual s32 func_v5();
-    virtual void func_v6(s32 a, s32 b);
-    virtual void func_v7(s32 a);
-    virtual void func_v8();
-    virtual s32 func_v9();
-    virtual void func_v10();
-    virtual void func_v11();
-    virtual s32 func_v12(s32 a);
-    virtual void func_v13();
-    virtual void func_v14();
-    virtual void func_v15();
-    virtual void func_v16();
-    virtual s32 func_v17();
-    virtual s32 func_v18();
-    virtual s32 func_v19();
-
-    /* 14 */ void *mUnk_14;
-};
-
-class UnkStruct_020454c0 : public UnkStruct_02045508 {
-public:
-    UnkStruct_020454c0();
-    virtual ~UnkStruct_020454c0();
-    virtual void func_v2();
-    virtual void func_v3();
-    virtual s32 func_v4();
-    virtual s32 func_v5();
-    virtual void func_v6(s32 a, s32 b);
-    virtual void func_v7(s32 a);
-    virtual void func_v8();
-    virtual s32 func_v9();
-    virtual void func_v10();
-    virtual void func_v11();
-    virtual s32 func_v12(s32 a);
-    virtual void func_v13();
-    virtual void func_v14();
-    virtual void func_v15();
-    virtual void func_v16();
-    virtual s32 func_v17();
-    virtual s32 func_v18();
-    virtual s32 func_v19();
-
-    /* 14 */ void *mUnk_14;
 };
 
 class UnkStruct_02016348 : public UnkStruct_02016614 {

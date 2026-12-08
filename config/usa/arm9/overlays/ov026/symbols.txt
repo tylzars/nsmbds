@@ -32,28 +32,28 @@ data_ov026_0213d784 kind:data(any) addr:0x0213d784
 data_ov026_0213d788 kind:data(any) addr:0x0213d788
 data_ov026_0213d794 kind:data(any) addr:0x0213d794
 data_ov026_0213d7a0 kind:data(any) addr:0x0213d7a0
-@3480 kind:data(any) addr:0x0213d7c0 local
-@3626 kind:data(any) addr:0x0213d7c8 local
-@3664 kind:data(any) addr:0x0213d7d0 local
-@3464 kind:data(any) addr:0x0213d7d8 local
-@3527 kind:data(any) addr:0x0213d7e0 local
-@3435 kind:data(any) addr:0x0213d7e8 local
-@3511 kind:data(any) addr:0x0213d7f0 local
-@3502 kind:data(any) addr:0x0213d7f8 local
-@3485 kind:data(any) addr:0x0213d800 local
-@3621 kind:data(any) addr:0x0213d808 local
-@3460 kind:data(any) addr:0x0213d810 local
-@3576 kind:data(any) addr:0x0213d818 local
-@3441 kind:data(any) addr:0x0213d820 local
-@3541 kind:data(any) addr:0x0213d828 local
-@3432 kind:data(any) addr:0x0213d830 local
-@3423 kind:data(any) addr:0x0213d838 local
-@3419 kind:data(any) addr:0x0213d840 local
-@3412 kind:data(any) addr:0x0213d848 local
-@3396 kind:data(any) addr:0x0213d850 local
-@3387 kind:data(any) addr:0x0213d858 local
-@3382 kind:data(any) addr:0x0213d860 local
-@3649 kind:data(any) addr:0x0213d868 local
-@3695 kind:data(any) addr:0x0213d870 local
+@3468 kind:data(any) addr:0x0213d7c0 local
+@3614 kind:data(any) addr:0x0213d7c8 local
+@3652 kind:data(any) addr:0x0213d7d0 local
+@3452 kind:data(any) addr:0x0213d7d8 local
+@3515 kind:data(any) addr:0x0213d7e0 local
+@3423 kind:data(any) addr:0x0213d7e8 local
+@3499 kind:data(any) addr:0x0213d7f0 local
+@3490 kind:data(any) addr:0x0213d7f8 local
+@3473 kind:data(any) addr:0x0213d800 local
+@3609 kind:data(any) addr:0x0213d808 local
+@3448 kind:data(any) addr:0x0213d810 local
+@3564 kind:data(any) addr:0x0213d818 local
+@3429 kind:data(any) addr:0x0213d820 local
+@3529 kind:data(any) addr:0x0213d828 local
+@3420 kind:data(any) addr:0x0213d830 local
+@3411 kind:data(any) addr:0x0213d838 local
+@3407 kind:data(any) addr:0x0213d840 local
+@3400 kind:data(any) addr:0x0213d848 local
+@3384 kind:data(any) addr:0x0213d850 local
+@3375 kind:data(any) addr:0x0213d858 local
+@3370 kind:data(any) addr:0x0213d860 local
+@3637 kind:data(any) addr:0x0213d868 local
+@3683 kind:data(any) addr:0x0213d870 local
 data_ov026_0213d878 kind:data(any) addr:0x0213d878
 _ZTV6Hanabi kind:data(word[69]) addr:0x0213d884

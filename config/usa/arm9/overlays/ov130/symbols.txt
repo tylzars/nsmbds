@@ -564,7 +564,7 @@ gTitleButtonHalfSizes kind:data(any) addr:0x02137c18
 gTitleButtonImageIndices kind:data(any) addr:0x02137c1c
 gTitleButtonStartPositions kind:data(word[2]) addr:0x02137c20
 gLobbyKindButtonImageIndices kind:data(word) addr:0x02137c28
-@3177 kind:data(word) addr:0x02137c2c local
+@3165 kind:data(word) addr:0x02137c2c local
 gRankSoundIds kind:data(any) addr:0x02137c30
 gTiedRowPositions kind:data(any) addr:0x02137c40
 gLowerRowPositions kind:data(word[8]) addr:0x02137c60
@@ -572,7 +572,7 @@ gSubBgScrollYByEntry kind:data(any) addr:0x02137c80
 gPaletteFileIdByEntry kind:data(any) addr:0x02137c90
 gSubBgScrollXByEntry kind:data(word[4]) addr:0x02137ca0
 gEntryCounts kind:data(word[4]) addr:0x02137cb0
-@2424 kind:data(word[27]) addr:0x02137cc0 local
+@2412 kind:data(word[27]) addr:0x02137cc0 local
 gIdentityQuaternion kind:data(any) addr:0x02137d2c
 __sinit_code_02122a3c_ov130.cpp kind:function(arm,size=0x14) addr:0x02137d3c local
 __sinit_code_02129f24_ov130.cpp kind:function(arm,size=0x24) addr:0x02137d50 local
@@ -599,7 +599,7 @@ data_ov130_021385a4 kind:data(any) addr:0x021385a4
 data_ov130_021385a8 kind:data(any) addr:0x021385a8
 data_ov130_021385ac kind:data(any) addr:0x021385ac
 data_ov130_021385b0 kind:data(any) addr:0x021385b0
-@4150 kind:data(byte[22]) addr:0x02138660 local
+@4138 kind:data(byte[22]) addr:0x02138660 local
 data_ov130_02138678 kind:data(any) addr:0x02138678
 data_ov130_0213867c kind:data(any) addr:0x0213867c
 data_ov130_02138680 kind:data(any) addr:0x02138680
@@ -612,13 +612,13 @@ _ZTV13FrameSequence kind:data(word[4]) addr:0x021387b8
 data_ov130_021387c8 kind:data(word[40]) addr:0x021387c8
 _ZTV15EntryMenuScreen kind:data(word[23]) addr:0x02138868
 gTitleScreenRecord kind:data(any) addr:0x021388c4
-@1861 kind:data(any) addr:0x0213894c local
+@1849 kind:data(any) addr:0x0213894c local
 data_ov130_02138954 kind:data(any) addr:0x02138954
-@1864 kind:data(byte[13]) addr:0x0213895c local
-@1865 kind:data(byte[18]) addr:0x0213896c local
+@1852 kind:data(byte[13]) addr:0x0213895c local
+@1853 kind:data(byte[18]) addr:0x0213896c local
 gMenuEntryLabels kind:data(any) addr:0x02138980
-@1862 kind:data(byte[23]) addr:0x02138994 local
-@1863 kind:data(byte[26]) addr:0x021389ac local
+@1850 kind:data(byte[23]) addr:0x02138994 local
+@1851 kind:data(byte[26]) addr:0x021389ac local
 gLobbyKindButtonHalfSizes kind:data(word[1]) addr:0x02138a24
 gLobbyKindScreenRecord kind:data(any) addr:0x02138a28
 gLobbyKindButtonStartPositions kind:data(word[2]) addr:0x02138a30
@@ -654,34 +654,34 @@ gHubButtonRows kind:data(byte[2]) addr:0x02138f84
 gHubButtonImageIndices kind:data(any) addr:0x02138f88
 gHubButtonStartColumns kind:data(any) addr:0x02138f8c
 gHubScreenRecord kind:data(any) addr:0x02138f90
-@2405 kind:data(byte[5]) addr:0x02139000 local
-@2400 kind:data(byte[5]) addr:0x02139008 local
-@2411 kind:data(byte[5]) addr:0x02139010 local
-@2407 kind:data(byte[6]) addr:0x02139018 local
-@2406 kind:data(byte[6]) addr:0x02139020 local
-@2423 kind:data(byte[6]) addr:0x02139028 local
-@2414 kind:data(byte[6]) addr:0x02139030 local
-@2410 kind:data(byte[6]) addr:0x02139038 local
-@2399 kind:data(byte[6]) addr:0x02139040 local
-@2401 kind:data(byte[7]) addr:0x02139048 local
-@2416 kind:data(byte[7]) addr:0x02139050 local
-@2408 kind:data(byte[7]) addr:0x02139058 local
-@2412 kind:data(byte[7]) addr:0x02139060 local
-@2422 kind:data(byte[7]) addr:0x02139068 local
-@2419 kind:data(any) addr:0x02139070 local
-@2420 kind:data(any) addr:0x02139078 local
-@2402 kind:data(any) addr:0x02139080 local
-@2421 kind:data(any) addr:0x02139088 local
-@2404 kind:data(any) addr:0x02139090 local
+@2393 kind:data(byte[5]) addr:0x02139000 local
+@2388 kind:data(byte[5]) addr:0x02139008 local
+@2399 kind:data(byte[5]) addr:0x02139010 local
+@2395 kind:data(byte[6]) addr:0x02139018 local
+@2394 kind:data(byte[6]) addr:0x02139020 local
+@2411 kind:data(byte[6]) addr:0x02139028 local
+@2402 kind:data(byte[6]) addr:0x02139030 local
+@2398 kind:data(byte[6]) addr:0x02139038 local
+@2387 kind:data(byte[6]) addr:0x02139040 local
+@2389 kind:data(byte[7]) addr:0x02139048 local
+@2404 kind:data(byte[7]) addr:0x02139050 local
+@2396 kind:data(byte[7]) addr:0x02139058 local
+@2400 kind:data(byte[7]) addr:0x02139060 local
+@2410 kind:data(byte[7]) addr:0x02139068 local
+@2407 kind:data(any) addr:0x02139070 local
+@2408 kind:data(any) addr:0x02139078 local
+@2390 kind:data(any) addr:0x02139080 local
+@2409 kind:data(any) addr:0x02139088 local
+@2392 kind:data(any) addr:0x02139090 local
 data_ov130_02139098 kind:data(any) addr:0x02139098
-@2397 kind:data(byte[9]) addr:0x021390a0 local
-@2398 kind:data(byte[9]) addr:0x021390ac local
-@2403 kind:data(byte[9]) addr:0x021390b8 local
-@2417 kind:data(byte[9]) addr:0x021390c4 local
-@2409 kind:data(byte[9]) addr:0x021390d0 local
-@2413 kind:data(byte[10]) addr:0x021390dc local
-@2418 kind:data(byte[11]) addr:0x021390e8 local
-@2415 kind:data(any) addr:0x021390f4 local
+@2385 kind:data(byte[9]) addr:0x021390a0 local
+@2386 kind:data(byte[9]) addr:0x021390ac local
+@2391 kind:data(byte[9]) addr:0x021390b8 local
+@2405 kind:data(byte[9]) addr:0x021390c4 local
+@2397 kind:data(byte[9]) addr:0x021390d0 local
+@2401 kind:data(byte[10]) addr:0x021390dc local
+@2406 kind:data(byte[11]) addr:0x021390e8 local
+@2403 kind:data(any) addr:0x021390f4 local
 gMenuEntryCodes kind:data(byte[54]) addr:0x02139100
 data_ov130_02139194 kind:data(byte[2]) addr:0x02139194
 data_ov130_02139198 kind:data(byte[2]) addr:0x02139198
@@ -748,7 +748,7 @@ data_ov130_0213acec kind:bss(size=0x2) addr:0x0213acec
 data_ov130_0213acf0 kind:bss(size=0x2) addr:0x0213acf0
 data_ov130_0213acf4 kind:bss addr:0x0213acf4
 data_ov130_0213acf8 kind:bss addr:0x0213acf8
-@2462 kind:bss addr:0x0213acfc local
+@2450 kind:bss addr:0x0213acfc local
 data_ov130_0213ad08 kind:bss addr:0x0213ad08
 data_ov130_0213ad34 kind:bss(size=0x600) addr:0x0213ad34
 gRoundIndex kind:bss addr:0x0213b334

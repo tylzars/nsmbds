@@ -387,7 +387,7 @@ _Z26AddMainOamEntriesWithScaleP14OamSourceEntryiiihhP11PlaneVectortP14RotationCe
 BuildAndUploadOam kind:function(arm,size=0x1e8) addr:0x0200da60
 _Z13func_0200dc48v kind:function(arm,size=0x14c) addr:0x0200dc48
 ResetOamBuffers kind:function(arm,size=0x128) addr:0x0200dd94
-__arraydtor$1193 kind:function(arm,size=0x24) addr:0x0200debc local
+__arraydtor$1181 kind:function(arm,size=0x24) addr:0x0200debc local
 _Z13func_0200dee0Phi kind:function(arm,size=0x160) addr:0x0200dee0
 _Z13func_0200e040v kind:function(arm,size=0x6c) addr:0x0200e040
 _Z13func_0200e0aci kind:function(arm,size=0x4c) addr:0x0200e0ac
@@ -1739,24 +1739,24 @@ _ZTV11ModelRender kind:data(word[8]) addr:0x0203c514
 _ZTV18UnkStruct_02019c88 kind:data(any) addr:0x0203c554
 _ZTV12StraightLine kind:data(any) addr:0x0203c568
 _ZTV4Line kind:data(word[5]) addr:0x0203c57c
-@2014 kind:data(any) addr:0x0203c590 local
-@2016 kind:data(any) addr:0x0203c598 local
-@2026 kind:data(any) addr:0x0203c5a0 local
-@2046 kind:data(any) addr:0x0203c5a8 local
-@2044 kind:data(any) addr:0x0203c5b0 local
-@2042 kind:data(any) addr:0x0203c5b8 local
-@2040 kind:data(any) addr:0x0203c5c0 local
-@2038 kind:data(any) addr:0x0203c5c8 local
-@2036 kind:data(any) addr:0x0203c5d0 local
-@2030 kind:data(any) addr:0x0203c5d8 local
-@2048 kind:data(any) addr:0x0203c5e0 local
-@2032 kind:data(any) addr:0x0203c5e8 local
-@2028 kind:data(any) addr:0x0203c5f0 local
-@2034 kind:data(any) addr:0x0203c5f8 local
-@2024 kind:data(any) addr:0x0203c600 local
-@2022 kind:data(any) addr:0x0203c608 local
-@2020 kind:data(any) addr:0x0203c610 local
-@2018 kind:data(any) addr:0x0203c618 local
+@2002 kind:data(any) addr:0x0203c590 local
+@2004 kind:data(any) addr:0x0203c598 local
+@2014 kind:data(any) addr:0x0203c5a0 local
+@2034 kind:data(any) addr:0x0203c5a8 local
+@2032 kind:data(any) addr:0x0203c5b0 local
+@2030 kind:data(any) addr:0x0203c5b8 local
+@2028 kind:data(any) addr:0x0203c5c0 local
+@2026 kind:data(any) addr:0x0203c5c8 local
+@2024 kind:data(any) addr:0x0203c5d0 local
+@2018 kind:data(any) addr:0x0203c5d8 local
+@2036 kind:data(any) addr:0x0203c5e0 local
+@2020 kind:data(any) addr:0x0203c5e8 local
+@2016 kind:data(any) addr:0x0203c5f0 local
+@2022 kind:data(any) addr:0x0203c5f8 local
+@2012 kind:data(any) addr:0x0203c600 local
+@2010 kind:data(any) addr:0x0203c608 local
+@2008 kind:data(any) addr:0x0203c610 local
+@2006 kind:data(any) addr:0x0203c618 local
 _ZTV14LineAttachment kind:data(any) addr:0x0203c620
 _ZTV10CircleLine kind:data(any) addr:0x0203c630
 _ZTV9AngleLine kind:data(any) addr:0x0203c64c
