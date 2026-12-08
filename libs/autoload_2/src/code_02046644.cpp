@@ -236,7 +236,7 @@ u32 TrySetParentParameter(void) {
     s32 a;
 
     SetWirelessState(3);
-    a = WM_SetParentParameter((WirelessMessageCallback) ProcessSetParentParameterMessage, &data_0208b8e0);
+    a = WM_SetParentParameter(ProcessSetParentParameterMessage, &data_0208b8e0);
     if (a == 2) {
         return 1;
     }
@@ -245,9 +245,9 @@ u32 TrySetParentParameter(void) {
     return 0;
 }
 
-void ProcessSetParentParameterMessage(Unk0204baf0 *a) {
-    if (a->mUnk_02 != 0) {
-        RecordFirstWirelessResult(a->mUnk_02);
+void ProcessSetParentParameterMessage(WirelessMessage *a) {
+    if (a->mResultCode != 0) {
+        RecordFirstWirelessResult(a->mResultCode);
         SetWirelessState(9);
         return;
     }
@@ -360,15 +360,15 @@ u32 TryStartParentMp(void) {
     return 0;
 }
 
-void ProcessParentSharingMessage(Unk0204baf0 *a) {
+void ProcessParentSharingMessage(WirelessMessage *a) {
     s32 b;
 
-    if (a->mUnk_02 != 0) {
-        RecordFirstWirelessResult(a->mUnk_02);
+    if (a->mResultCode != 0) {
+        RecordFirstWirelessResult(a->mResultCode);
         SetWirelessState(9);
         return;
     }
-    switch (a->mUnk_04) {
+    switch (a->mState) {
     case 10:
         if (data_0208b7cc == 2) {
             if (gWirelessState == 4) {
@@ -431,7 +431,7 @@ BOOL TryEndParentMp(void) {
     s32 r;
 
     SetWirelessState(3);
-    r = WM_EndMP((WirelessMessageCallback) ProcessEndParentMpMessage);
+    r = WM_EndMP(ProcessEndParentMpMessage);
     if (r == 2) {
         return 1;
     }
@@ -439,9 +439,9 @@ BOOL TryEndParentMp(void) {
     return 0;
 }
 
-void ProcessEndParentMpMessage(Unk0204ae54 *m) {
-    if (m->mUnk_02 != 0) {
-        RecordFirstWirelessResult(m->mUnk_02);
+void ProcessEndParentMpMessage(WirelessMessage *m) {
+    if (m->mResultCode != 0) {
+        RecordFirstWirelessResult(m->mResultCode);
         func_0204a8b0();
         return;
     }
@@ -454,7 +454,7 @@ void ProcessEndParentMpMessage(Unk0204ae54 *m) {
 BOOL TryEndParent(void) {
     s32 r;
 
-    r = WM_EndParent((WirelessMessageCallback) ProcessEndParentMessage);
+    r = WM_EndParent(ProcessEndParentMessage);
     if (r == 2) {
         return 1;
     }
@@ -462,9 +462,9 @@ BOOL TryEndParent(void) {
     return 0;
 }
 
-void ProcessEndParentMessage(Unk0204ae54 *m) {
-    if (m->mUnk_02 != 0) {
-        RecordFirstWirelessResult(m->mUnk_02);
+void ProcessEndParentMessage(WirelessMessage *m) {
+    if (m->mResultCode != 0) {
+        RecordFirstWirelessResult(m->mResultCode);
         return;
     }
     SetWirelessState(1);
@@ -609,7 +609,7 @@ BOOL func_0204b710(void) {
 BOOL TryEndScan(void) {
     s32 r;
 
-    r = WM_EndScan((WirelessMessageCallback) ProcessEndScanMessage);
+    r = WM_EndScan(ProcessEndScanMessage);
     if (r == 2) {
         return 1;
     }
@@ -617,9 +617,9 @@ BOOL TryEndScan(void) {
     return 0;
 }
 
-void ProcessEndScanMessage(Unk0204ae54 *m) {
-    if (m->mUnk_02 != 0) {
-        RecordFirstWirelessResult(m->mUnk_02);
+void ProcessEndScanMessage(WirelessMessage *m) {
+    if (m->mResultCode != 0) {
+        RecordFirstWirelessResult(m->mResultCode);
         return;
     }
     SetWirelessState(1);
@@ -738,8 +738,8 @@ BOOL func_0204b39c(void) {
     return 0;
 }
 
-void ProcessChildSharingMessage(Unk0204ae54 *m) {
-    u16 e = m->mUnk_02;
+void ProcessChildSharingMessage(WirelessMessage *m) {
+    u16 e = m->mResultCode;
     s32 r;
 
     if (e != 0) {
@@ -756,7 +756,7 @@ void ProcessChildSharingMessage(Unk0204ae54 *m) {
         func_0204a8b0();
         return;
     }
-    switch (m->mUnk_04 - 10) {
+    switch (m->mState - 10) {
     case 0:
         if (data_0208b7cc == 3) {
             if (gWirelessState == 6) {
@@ -826,7 +826,7 @@ BOOL TryEndChildMp(void) {
     s32 r;
 
     SetWirelessState(3);
-    r = WM_EndMP((WirelessMessageCallback) ProcessEndChildMpMessage);
+    r = WM_EndMP(ProcessEndChildMpMessage);
     if (r == 2) {
         return 1;
     }
@@ -834,9 +834,9 @@ BOOL TryEndChildMp(void) {
     return 0;
 }
 
-void ProcessEndChildMpMessage(Unk0204ae54 *m) {
-    if (m->mUnk_02 != 0) {
-        RecordFirstWirelessResult(m->mUnk_02);
+void ProcessEndChildMpMessage(WirelessMessage *m) {
+    if (m->mResultCode != 0) {
+        RecordFirstWirelessResult(m->mResultCode);
         func_0204a7bc();
         return;
     }
@@ -859,9 +859,9 @@ BOOL TryDisconnectFromParent(void) {
     return 0;
 }
 
-void ProcessDisconnectMessage(Unk0204ae54 *m) {
-    if (m->mUnk_02 != 0) {
-        RecordFirstWirelessResult(m->mUnk_02);
+void ProcessDisconnectMessage(WirelessMessage *m) {
+    if (m->mResultCode != 0) {
+        RecordFirstWirelessResult(m->mResultCode);
         return;
     }
     SetWirelessState(1);
@@ -871,7 +871,7 @@ BOOL TryResetWireless(void) {
     s32 r;
 
     SetWirelessState(3);
-    r = WM_Reset((WirelessMessageCallback) ProcessResetMessage);
+    r = WM_Reset(ProcessResetMessage);
     if (r == 2) {
         return 1;
     }
@@ -879,17 +879,17 @@ BOOL TryResetWireless(void) {
     return 0;
 }
 
-void ProcessResetMessage(Unk0204ae54 *m) {
-    if (m->mUnk_02 != 0) {
+void ProcessResetMessage(WirelessMessage *m) {
+    if (m->mResultCode != 0) {
         SetWirelessState(9);
-        RecordFirstWirelessResult(m->mUnk_02);
+        RecordFirstWirelessResult(m->mResultCode);
         return;
     }
     SetWirelessState(1);
 }
 
-void ProcessEndWirelessMessage(Unk0204ae54 *m) {
-    if (m->mUnk_02 != 0) {
+void ProcessEndWirelessMessage(WirelessMessage *m) {
+    if (m->mResultCode != 0) {
         SetWirelessState(10);
         return;
     }
@@ -1082,7 +1082,7 @@ BOOL TryInitializeWireless(void) {
     s32 r;
 
     SetWirelessState(3);
-    r = WM_Initialize(data_0208d8e0, (WirelessMessageCallback) ProcessInitializeMessage, 1);
+    r = WM_Initialize(data_0208d8e0, ProcessInitializeMessage, 1);
     if (r == 2) {
         return 1;
     }
@@ -1091,11 +1091,11 @@ BOOL TryInitializeWireless(void) {
     return 0;
 }
 
-void ProcessInitializeMessage(Unk0204a1ccE *a) {
+void ProcessInitializeMessage(WirelessMessage *a) {
     s32 r;
 
-    if (a->mUnk_02 != 0) {
-        RecordFirstWirelessResult(a->mUnk_02);
+    if (a->mResultCode != 0) {
+        RecordFirstWirelessResult(a->mResultCode);
         SetWirelessState(10);
         return;
     }
@@ -1222,7 +1222,7 @@ void func_0204a7bc(void) {
 
 BOOL TryEndWireless(void) {
     SetWirelessState(3);
-    if (WM_End((WirelessMessageCallback) ProcessEndWirelessMessage) == 2) {
+    if (WM_End(ProcessEndWirelessMessage) == 2) {
         return 1;
     }
     SetWirelessState(9);

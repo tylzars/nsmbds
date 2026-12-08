@@ -209,7 +209,7 @@ void MBi_WMDisconnect(void) {
     Unk0207c1e4 *p;
 
     wmWork->mUnk_1c = 1;
-    r = WM_EndMP((WirelessMessageCallback) MBi_WMStateOutEndMP);
+    r = WM_EndMP(MBi_WMStateOutEndMP);
     if (r == 2) {
         return;
     }
@@ -223,16 +223,16 @@ void MBi_WMDisconnect(void) {
     p->mUnk_00(255, &m);
 }
 
-void MBi_WMStateOutEndMP(Unk0207b298 *a) {
+void MBi_WMStateOutEndMP(WirelessMessage *a) {
     Unk0207b1ec m;
 
-    if (a->mUnk_02 != 0) {
+    if (a->mResultCode != 0) {
         u16 v;
         u16 w;
 
         wmWork->mUnk_1c = 0;
-        v = a->mUnk_02;
-        w = a->mUnk_00;
+        v = a->mResultCode;
+        w = a->mCommand;
         if (wmWork->mUnk_00 == 0) {
             return;
         }
@@ -263,16 +263,16 @@ void MBi_WMStateInDisconnect(void) {
     p->mUnk_00(255, &m);
 }
 
-void MBi_WMStateOutDisconnect(Unk0207b298 *a) {
+void MBi_WMStateOutDisconnect(WirelessMessage *a) {
     Unk0207b1ec m;
     Unk0207c1e4 *p;
     u16 v;
     u16 w;
 
     wmWork->mUnk_1c = 0;
-    v = a->mUnk_02;
+    v = a->mResultCode;
     if (v != 0) {
-        w = a->mUnk_00;
+        w = a->mCommand;
         p = wmWork;
         if (p->mUnk_00 == 0) {
             return;
@@ -289,7 +289,7 @@ void MBi_WMStateOutDisconnect(Unk0207b298 *a) {
 
 void MBi_WMReset(void) {
     Unk0207b1ec m;
-    s32 r = WM_Reset((WirelessMessageCallback) MBi_WMStateOutReset);
+    s32 r = WM_Reset(MBi_WMStateOutReset);
     Unk0207c1e4 *p;
 
     if (r == 2) {
@@ -304,13 +304,13 @@ void MBi_WMReset(void) {
     p->mUnk_00(255, &m);
 }
 
-void MBi_WMStateOutReset(Unk0207b298 *a) {
+void MBi_WMStateOutReset(WirelessMessage *a) {
     Unk0207b1ec m;
     Unk0207c1e4 *p;
-    u16 v = a->mUnk_02;
+    u16 v = a->mResultCode;
 
     if (v != 0) {
-        u16 w = a->mUnk_00;
+        u16 w = a->mCommand;
         p = wmWork;
         if (p->mUnk_00 == 0) {
             return;
@@ -637,16 +637,16 @@ void MB_FakeEndScan(void) {
 }
 
 void MBFi_StateInEndScan(void) {
-    s32 r = WM_EndScan((WirelessMessageCallback) MBFi_StateOutEndScan);
+    s32 r = WM_EndScan(MBFi_StateOutEndScan);
 
     if (r != 2) {
         MBFi_ScanErrorCallback(11, r);
     }
 }
 
-void MBFi_StateOutEndScan(Unk0207b298 *a) {
-    if (a->mUnk_02 != 0) {
-        MBFi_ScanErrorCallback(11, a->mUnk_02);
+void MBFi_StateOutEndScan(WirelessMessage *a) {
+    if (a->mResultCode != 0) {
+        MBFi_ScanErrorCallback(11, a->mResultCode);
         return;
     }
     mbf_work->mUnk_5efc = 0;

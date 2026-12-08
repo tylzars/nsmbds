@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02070734.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -44,7 +45,7 @@ s32 GetSharedDataAddress(s32 a);
 void func_0204a960(s32 a);
 BOOL TryConnectToParent(s32 kind, void *parentDescription);
 BOOL TrySetupParentParameter(s32 kind, u16 groupId, u16 channel);
-void ProcessInitializeMessage(Unk0204a1ccE *a);
+void ProcessInitializeMessage(WirelessMessage *a);
 BOOL TryInitializeWireless(void);
 void HaltOnIndicationCode(Unk0204a1ccE *a);
 BOOL func_0204abc0(void);

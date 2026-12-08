@@ -112,13 +112,13 @@ BOOL func_020461c0(void) {
     return 0;
 }
 
-void func_020461ac(void) {
+void func_020461ac(WirelessMessage *a) {
     data_0208b7c8 = 1;
 }
 
 BOOL TryInitAndEnableWireless(void) {
     if (WM_Init(data_0208d8e0, 1) == 0) {
-        if (WM_Enable((WirelessMessageCallback)func_020461ac) == 2) {
+        if (WM_Enable(func_020461ac) == 2) {
             return 1;
         }
         TryDisableAndFinishWireless();
@@ -126,7 +126,7 @@ BOOL TryInitAndEnableWireless(void) {
     return 0;
 }
 
-void func_0204614c(void) {
+void func_0204614c(WirelessMessage *a) {
     data_0208b7c8 = 0;
 }
 
@@ -134,7 +134,7 @@ BOOL TryDisableAndFinishWireless(void) {
     u64 a;
 
     if (data_0208b7c8 != 0) {
-        if (WM_Disable((WirelessMessageCallback)func_0204614c) != 2) {
+        if (WM_Disable(func_0204614c) != 2) {
             return 0;
         }
         a = OS_GetTick();

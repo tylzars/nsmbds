@@ -1,9 +1,9 @@
 #pragma once
 
 #include "types.h"
+#include "code_02070734.h"
 
 struct WMDataSharingInfo;
-struct WirelessMessage;
 
 #ifdef __cplusplus
 extern "C" {
@@ -39,26 +39,26 @@ BOOL TryStartMeasureWithMacSeed(void);
 s32 GetWirelessState(void);
 void SetParentUserGameInfo(u32 userGameInfo, u16 length);
 void SetParentGgid(u32 ggid);
-void ProcessEndWirelessMessage(Unk0204ae54 *m);
-void ProcessResetMessage(Unk0204ae54 *m);
-void ProcessDisconnectMessage(Unk0204ae54 *m);
+void ProcessEndWirelessMessage(WirelessMessage *m);
+void ProcessResetMessage(WirelessMessage *m);
+void ProcessDisconnectMessage(WirelessMessage *m);
 BOOL TryDisconnectFromParent(void);
-void ProcessEndChildMpMessage(Unk0204ae54 *m);
+void ProcessEndChildMpMessage(WirelessMessage *m);
 BOOL TryStartChildKeySharing(void);
-void ProcessChildSharingMessage(Unk0204ae54 *m);
+void ProcessChildSharingMessage(WirelessMessage *m);
 BOOL func_0204b39c(void);
 void ProcessStartConnectMessage(Unk0204ae54 *m);
 void ProcessSetChildWepKeyMessage(WirelessMessage *m);
-void ProcessEndScanMessage(Unk0204ae54 *m);
+void ProcessEndScanMessage(WirelessMessage *m);
 BOOL TryEndScan(void);
 BOOL func_0204b710(void);
 void ProcessStartScanMessage(Unk0204ae54 *m);
 BOOL TryStartScanOnNextChannel(void);
 BOOL TryStartScanForParent(void (*messageHandler)(void *), u16 *b, u16 c);
 void func_0204b9fc(void);
-void ProcessEndParentMessage(Unk0204ae54 *m);
+void ProcessEndParentMessage(WirelessMessage *m);
 BOOL TryEndParent(void);
-void ProcessEndParentMpMessage(Unk0204ae54 *m);
+void ProcessEndParentMpMessage(WirelessMessage *m);
 BOOL TryEndParentMp(void);
 
 extern WMDataSharingInfo data_0208d0c0;

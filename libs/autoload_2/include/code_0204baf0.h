@@ -1,8 +1,7 @@
 #pragma once
 
 #include "types.h"
-
-struct WirelessMessage;
+#include "code_02070734.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -21,13 +20,13 @@ typedef struct Unk0204baf0 {
 
 u32 TryEndParentKeySharingAndMp(void);
 u32 TryStartParentKeySharing(void);
-void ProcessParentSharingMessage(Unk0204baf0 *a);
+void ProcessParentSharingMessage(WirelessMessage *a);
 u32 TryStartParentMp(void);
 void ProcessStartParentMessage(Unk0204baf0 *a);
 u32 TryStartParent(void);
 void ProcessSetParentWepKeyMessage(WirelessMessage *a);
 u32 TrySetParentWepKey(void);
-void ProcessSetParentParameterMessage(Unk0204baf0 *a);
+void ProcessSetParentParameterMessage(WirelessMessage *a);
 u32 TrySetParentParameter(void);
 void RecordFirstWirelessResult(s32 result);
 void SetWirelessState(s32 state);

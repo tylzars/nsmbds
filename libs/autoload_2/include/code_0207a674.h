@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02070734.h"
 #include "code_02064dd8.h"
 
 #ifdef __cplusplus
@@ -166,7 +167,7 @@ void MBFi_CommChildSendData(void);
 void MBFi_CommChildRecvData(WMPortRecvCallback *a);
 void MBFi_WMCallback(s32 a, Unk0207abfc *b);
 s32 MB_FakeEntryToParent(u32 a);
-void MBFi_StateOutEndScan(Unk0207b298 *a);
+void MBFi_StateOutEndScan(WirelessMessage *a);
 void MBFi_StateInEndScan(void);
 void MB_FakeEndScan(void);
 s32 RotateChannel(void);
@@ -189,11 +190,11 @@ void ProcessMpSendToParentMessage(Unk0207b298 *a);
 s32 MBi_MPSendToParent(s32 a, u16 b, void *c);
 void ChildPortCallback(Unk0207b298 *a);
 s32 IsSendEnabled(void);
-void MBi_WMStateOutReset(Unk0207b298 *a);
+void MBi_WMStateOutReset(WirelessMessage *a);
 void MBi_WMReset(void);
-void MBi_WMStateOutDisconnect(Unk0207b298 *a);
+void MBi_WMStateOutDisconnect(WirelessMessage *a);
 void MBi_WMStateInDisconnect(void);
-void MBi_WMStateOutEndMP(Unk0207b298 *a);
+void MBi_WMStateOutEndMP(WirelessMessage *a);
 void MBi_WMDisconnect(void);
 void ChildStateOutStartMP(Unk0207b298 *a);
 void MBi_ChildStartMP(Unk0207b6e4 *a, void *b);
