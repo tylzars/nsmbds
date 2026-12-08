@@ -18,8 +18,8 @@
 #include "ov128/code_020d4838_ov128.h"
 #include "main/unk_types.h"
 
-s32 gChainCount = 3;
 s32 gInitialTargetAmount = 10;
+s32 gChainCount = 3;
 extern s32 data_ov128_020ff1a4[];
 typedef struct Unk020ff2bc {
     /* 00 */ UnkStruct_020d0eac *(*mUnk_00)(void);
@@ -35,48 +35,62 @@ Unk020ff2bc data_ov128_020ff2bc = {func_ov128_020d49b4, 353, 353, 2, 14, data_ov
 const s16 gMoveKindByLatestValue[10] = {0x0, 0x0, 0x0, 0x1, 0x1, 0x2, 0x2, 0x2, 0x3, 0x3};
 const s32 gChainCountByLatestValue[10] = {0x3, 0x4, 0x5, 0x4, 0x6, 0x3, 0x4, 0x5, 0xf, 0xf};
 
-static inline const Unk020d0f3cFn &func_ov128_020d200c_inline() {
-    return &UnkStruct_020d0f3c::AdvanceHeadAngleAndBlinkThenResume;
-}
+s32 data_ov128_020ff1a4[2] = {0x10, 0x2f};
 
-static inline const Unk020d0f3cFn &func_ov128_020d1f54_inline1() {
-    return &UnkStruct_020d0f3c::AdvanceReactionStartTimerThenReact;
-}
-
-static inline const Unk020d0eacFn &func_ov128_020d3e14_inline() {
-    return &UnkStruct_020d0eac::NopHandler;
-}
-
-static inline const Unk020d0eacFn &func_ov128_020d3e18_inline1() {
-    return &UnkStruct_020d0eac::AdvanceUntilTimerOrTouch;
-}
-
-static inline const Unk020d0f3cFn &func_ov128_020d306c_inline() {
-    return &UnkStruct_020d0f3c::WrapRowAtEdges;
+static inline const Unk020d0f3cFn &func_ov128_020d3734_inline9() {
+    return &UnkStruct_020d0f3c::AdvanceHeadAngleToTargetAngle;
 }
 
 static inline const Unk020d0f3cFn &func_ov128_020d3734_inline7() {
     return &UnkStruct_020d0f3c::AdvanceHeadAngleToTargetAngle;
 }
 
-static inline const Unk020d0f3cFn &func_ov128_020d3734_inline1() {
+static inline const Unk020d0f3cFn &func_ov128_020d1d0c_inline2() {
+    return &UnkStruct_020d0f3c::AdvanceReactionStartTimerThenShrink;
+}
+
+static inline const Unk020d0f3cFn &func_ov128_020d200c_inline() {
+    return &UnkStruct_020d0f3c::AdvanceHeadAngleAndBlinkThenResume;
+}
+
+static inline const Unk020d0f3cFn &func_ov128_020d1e18_inline2() {
+    return &UnkStruct_020d0f3c::AdvanceHeadAngleAndBlink;
+}
+
+static inline const Unk020d0f3cFn &func_ov128_020d1d0c_inline1() {
+    return &UnkStruct_020d0f3c::AdvanceReactionStartTimerThenShrink;
+}
+
+static inline const Unk020d0eacFn &func_ov128_020d3e18_inline1() {
+    return &UnkStruct_020d0eac::AdvanceUntilTimerOrTouch;
+}
+
+static inline const Unk020d0eacFn &func_ov128_020d43f8_inline1() {
+    return &UnkStruct_020d0eac::AdvanceStartTimerThenEnterTouch;
+}
+
+static inline const Unk020d0eacFn &func_ov128_020d4024_inline1() {
+    return &UnkStruct_020d0eac::AdvanceTouchOrCountdown;
+}
+
+static inline const Unk020d0f3cFn &func_ov128_020d3734_inline5() {
     return &UnkStruct_020d0f3c::AdvanceHeadAngleToTargetAngle;
 }
 
-static inline const Unk020d0f3cFn &func_ov128_020d3734_inline2() {
-    return &UnkStruct_020d0f3c::AdvanceHeadAngleToTargetAngle;
-}
-
-static inline const Unk020d0f3cFn &func_ov128_020d330c_inline2() {
-    return &UnkStruct_020d0f3c::AdvanceTargetAngleToRandomPoint;
+static inline const Unk020d0eacFn &func_ov128_020d3f00_inline1() {
+    return &UnkStruct_020d0eac::AdvanceRevealThenEnterByTouch;
 }
 
 static inline const Unk020d0eacFn &func_ov128_020d3edc_inline1() {
     return &UnkStruct_020d0eac::func_ov128_020d3edc;
 }
 
-static inline const Unk020d0eacFn &func_ov128_020d3f00_inline1() {
-    return &UnkStruct_020d0eac::AdvanceRevealThenEnterByTouch;
+static inline const Unk020d0f3cFn &func_ov128_020d3734_inline2() {
+    return &UnkStruct_020d0f3c::AdvanceHeadAngleToTargetAngle;
+}
+
+static inline const Unk020d0f3cFn &func_ov128_020d3734_inline1() {
+    return &UnkStruct_020d0f3c::AdvanceHeadAngleToTargetAngle;
 }
 
 static inline const Unk020d0f3cFn &func_ov128_020d1f54_inline3() {
@@ -91,8 +105,8 @@ static inline const Unk020d0eacFn &func_ov128_020d3f00_inline2() {
     return &UnkStruct_020d0eac::AdvanceRevealThenEnterByTouch;
 }
 
-static inline const Unk020d0eacFn &func_ov128_020d3edc_inline2() {
-    return &UnkStruct_020d0eac::func_ov128_020d3edc;
+static inline const Unk020d0f3cFn &func_ov128_020d1f54_inline2() {
+    return &UnkStruct_020d0f3c::AdvanceReactionStartTimerThenReact;
 }
 
 static inline const Unk020d0eacFn &func_ov128_020d3e18_inline2() {
@@ -107,27 +121,23 @@ static inline const Unk020d0f3cFn &func_ov128_020d3734_inline3() {
     return &UnkStruct_020d0f3c::AdvanceHeadAngleToTargetAngle;
 }
 
-static inline const Unk020d0f3cFn &func_ov128_020d1d0c_inline2() {
-    return &UnkStruct_020d0f3c::AdvanceReactionStartTimerThenShrink;
+static inline const Unk020d0f3cFn &func_ov128_020d1c68_inline() {
+    return &UnkStruct_020d0f3c::AdvanceMoveThenShrink;
 }
 
-static inline const Unk020d0f3cFn &func_ov128_020d330c_inline1() {
-    return &UnkStruct_020d0f3c::AdvanceTargetAngleToRandomPoint;
-}
-
-static inline const Unk020d0f3cFn &func_ov128_020d1f54_inline2() {
+static inline const Unk020d0f3cFn &func_ov128_020d1f54_inline4() {
     return &UnkStruct_020d0f3c::AdvanceReactionStartTimerThenReact;
 }
 
-static inline const Unk020d0eacFn &func_ov128_020d4024_inline1() {
-    return &UnkStruct_020d0eac::AdvanceTouchOrCountdown;
-}
-
-static inline const Unk020d0f3cFn &func_ov128_020d1e18_inline2() {
+static inline const Unk020d0f3cFn &func_ov128_020d1e18_inline1() {
     return &UnkStruct_020d0f3c::AdvanceHeadAngleAndBlink;
 }
 
-static inline const Unk020d0f3cFn &func_ov128_020d3734_inline5() {
+static inline const Unk020d0f3cFn &func_ov128_020d306c_inline() {
+    return &UnkStruct_020d0f3c::WrapRowAtEdges;
+}
+
+static inline const Unk020d0f3cFn &func_ov128_020d3734_inline10() {
     return &UnkStruct_020d0f3c::AdvanceHeadAngleToTargetAngle;
 }
 
@@ -135,37 +145,37 @@ static inline const Unk020d0f3cFn &func_ov128_020d3734_inline4() {
     return &UnkStruct_020d0f3c::AdvanceHeadAngleToTargetAngle;
 }
 
-static inline const Unk020d0f3cFn &func_ov128_020d3734_inline10() {
-    return &UnkStruct_020d0f3c::AdvanceHeadAngleToTargetAngle;
+static inline const Unk020d0eacFn &func_ov128_020d3edc_inline2() {
+    return &UnkStruct_020d0eac::func_ov128_020d3edc;
 }
 
-static inline const Unk020d0f3cFn &func_ov128_020d1d0c_inline1() {
-    return &UnkStruct_020d0f3c::AdvanceReactionStartTimerThenShrink;
+static inline const Unk020d0f3cFn &func_ov128_020d330c_inline2() {
+    return &UnkStruct_020d0f3c::AdvanceTargetAngleToRandomPoint;
+}
+
+static inline const Unk020d0eacFn &func_ov128_020d3e14_inline() {
+    return &UnkStruct_020d0eac::NopHandler;
 }
 
 static inline const Unk020d0f3cFn &func_ov128_020d3500_inline() {
     return &UnkStruct_020d0f3c::func_ov128_020d3500;
 }
 
-static inline const Unk020d0f3cFn &func_ov128_020d1f54_inline4() {
-    return &UnkStruct_020d0f3c::AdvanceReactionStartTimerThenReact;
-}
-
-static inline const Unk020d0eacFn &func_ov128_020d43f8_inline1() {
-    return &UnkStruct_020d0eac::AdvanceStartTimerThenEnterTouch;
-}
-
-static inline const Unk020d0f3cFn &func_ov128_020d1e18_inline1() {
-    return &UnkStruct_020d0f3c::AdvanceHeadAngleAndBlink;
-}
-
-static inline const Unk020d0f3cFn &func_ov128_020d3734_inline9() {
+static inline const Unk020d0f3cFn &func_ov128_020d3734_inline8() {
     return &UnkStruct_020d0f3c::AdvanceHeadAngleToTargetAngle;
 }
 
-static inline const Unk020d0f3cFn &func_ov128_020d3734_inline6();
-static inline const Unk020d0f3cFn &func_ov128_020d1c68_inline();
-static inline const Unk020d0f3cFn &func_ov128_020d3734_inline8();
+static inline const Unk020d0f3cFn &func_ov128_020d3734_inline6() {
+    return &UnkStruct_020d0f3c::AdvanceHeadAngleToTargetAngle;
+}
+
+static inline const Unk020d0f3cFn &func_ov128_020d1f54_inline1() {
+    return &UnkStruct_020d0f3c::AdvanceReactionStartTimerThenReact;
+}
+
+static inline const Unk020d0f3cFn &func_ov128_020d330c_inline1() {
+    return &UnkStruct_020d0f3c::AdvanceTargetAngleToRandomPoint;
+}
 
 static inline void func_ov128_020d2ea4_inline(UnkStruct_020030d8 *p, const PlaneVector &t) {
     p->mX = t.mX;
@@ -1063,20 +1073,6 @@ void UnkStruct_020d0f3c::AdvanceWaveAngle() {
         }
     }
     mWaveAngle += mWaveAnglePerCall;
-}
-
-s32 data_ov128_020ff1a4[2] = {0x10, 0x2f};
-
-static inline const Unk020d0f3cFn &func_ov128_020d1c68_inline() {
-    return &UnkStruct_020d0f3c::AdvanceMoveThenShrink;
-}
-
-static inline const Unk020d0f3cFn &func_ov128_020d3734_inline8() {
-    return &UnkStruct_020d0f3c::AdvanceHeadAngleToTargetAngle;
-}
-
-static inline const Unk020d0f3cFn &func_ov128_020d3734_inline6() {
-    return &UnkStruct_020d0f3c::AdvanceHeadAngleToTargetAngle;
 }
 
 void UnkStruct_020d0f3c::AdvanceHeadAngleAndBlinkThenResume() {
