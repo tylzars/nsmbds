@@ -14,6 +14,12 @@ that object. Overlays that share a class each emit their own copy of its inline 
 definition. A multidef copy wins over the weak copies of the other modules, so the overlay whose copy sits in the ROM
 keeps it.
 
+`<object path suffix> <symbol> weak` makes a symbol of any binding weak in that object, so a definition of the same name in a
+later unit (written by hand, or from a unit that holds the other copy) wins over it and this copy is dropped.
+
+`<object path suffix> <symbol> global` makes a weak or multidef symbol a plain global one (the original defines it once, outside
+any inline copy).
+
 `<object path suffix> <symbol> local` makes the symbol local to that object instead. One link keeps one copy of a
 weak name, so a unit whose inline function (a constructor, a destructor, a vtable) also exists in another module
 cannot have its own copy by either binding: weak loses to the other module's copy, multidef beats it and takes the
@@ -31,6 +37,7 @@ from elf32 import SHN_UNDEF, Elf
 STB_MW_MULTIDEF = 13
 STB_MW_WEAK = 14
 STB_LOCAL = 0
+STB_GLOBAL = 1
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -59,6 +66,12 @@ def demote(path):
         p = symtab.offset + i * symtab.entsize + 12  # st_info
         if name in local and shndx != SHN_UNDEF:
             data[p] = (STB_LOCAL << 4) | (data[p] & 0xF)
+            continue
+        if name in glob and shndx != SHN_UNDEF:
+            data[p] = (STB_GLOBAL << 4) | (data[p] & 0xF)
+            continue
+        if name in weak and shndx != SHN_UNDEF:
+            data[p] = (STB_MW_WEAK << 4) | (data[p] & 0xF)
             continue
         if name in keep:
             continue

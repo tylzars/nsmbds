@@ -42,6 +42,12 @@ src/ov001/code_020ce86c_ov001.cpp:
 
 // provisional: file name and boundaries
 src/ov001/code_020ccf0c_ov001.cpp:
-    .text       start:0x020ccf0c end:0x020cd0d4
+    complete
+    .text       start:0x020ccf0c end:0x020ccffc
+
+// provisional: file name and boundaries
+src/ov001/code_020ccffc_ov001.cpp:
+    complete
+    .text       start:0x020ccffc end:0x020cd0d4
     .data       start:0x020ceb24 end:0x020cebac
     .bss        start:0x020cebc4 end:0x020cebc8

@@ -1,56 +1,74 @@
-#include "ov001/code_020ccb1c.h"
-#include "autoload_2/code_0204c568.h"
-#include "ov001/unk_types.h"
+#include "types.h"
 
-UnkStruct_020ccf0c::UnkStruct_020ccf0c() {
-    StartFadeIn(0, 0);
+extern "C" {
+extern u8 _ZTV18UnkStruct_020ccf0c[];
+extern u8 _ZTV18UnkStruct_020ceb64[];
+extern u8 _ZTV18UnkStruct_0203d2d0[];
+extern u8 _ZTV24EndOnFailedCreateProcess[];
+void _ZN11VirtualRootD2Ev(void);
+void _ZN7ProcessD2Ev(void);
+void _ZN7ProcessdlEPv(void);
+void _ZdlPv(void);
+
+asm void _ZN18UnkStruct_020ccf0cD0Ev(void) {
+    stmfd sp!, {r4, lr}
+    ldr r1, =_ZTV18UnkStruct_020ccf0c + 8
+    mov r4, r0
+    str r1, [r4]
+    bl _ZN11VirtualRootD2Ev
+    mov r0, r4
+    bl _ZdlPv
+    mov r0, r4
+    ldmfd sp!, {r4, pc}
 }
 
-void UnkStruct_020ccf0c::func_ov001_020cd094() {}
-
-s32 UnkStruct_020ccf0c::StartFadeIn(s32 a, s32 b) {
-    mState = 1;
-    return 1;
+asm void _ZN18UnkStruct_020ceb64D1Ev(void) {
+    stmfd sp!, {r4, lr}
+    ldr r2, =_ZTV18UnkStruct_020ceb64 + 8
+    mov r4, r0
+    ldr r1, =_ZTV18UnkStruct_020ccf0c + 8
+    str r2, [r4]
+    add r0, r4, #112
+    str r1, [r4, #112]
+    bl _ZN11VirtualRootD2Ev
+    ldr r0, =_ZTV18UnkStruct_0203d2d0 + 8
+    ldr r1, =_ZTV24EndOnFailedCreateProcess + 8
+    str r0, [r4]
+    mov r0, r4
+    str r1, [r4]
+    bl _ZN7ProcessD2Ev
+    mov r0, r4
+    ldmfd sp!, {r4, pc}
 }
 
-s32 UnkStruct_020ccf0c::StartFadeOut() {
-    mState = 2;
-    return 1;
+asm void _ZN18UnkStruct_020ceb64D0Ev(void) {
+    stmfd sp!, {r4, lr}
+    ldr r2, =_ZTV18UnkStruct_020ceb64 + 8
+    mov r4, r0
+    ldr r1, =_ZTV18UnkStruct_020ccf0c + 8
+    str r2, [r4]
+    add r0, r4, #112
+    str r1, [r4, #112]
+    bl _ZN11VirtualRootD2Ev
+    ldr r0, =_ZTV18UnkStruct_0203d2d0 + 8
+    ldr r1, =_ZTV24EndOnFailedCreateProcess + 8
+    str r0, [r4]
+    mov r0, r4
+    str r1, [r4]
+    bl _ZN7ProcessD2Ev
+    mov r0, r4
+    bl _ZN7ProcessdlEPv
+    mov r0, r4
+    ldmfd sp!, {r4, pc}
 }
 
-s32 UnkStruct_020ccf0c::IsFadeClear() {
-    if (mState == 1) {
-        return 1;
-    }
-    return 0;
+asm void _ZN18UnkStruct_020ccf0cD1Ev(void) {
+    stmfd sp!, {r4, lr}
+    ldr r1, =_ZTV18UnkStruct_020ccf0c + 8
+    mov r4, r0
+    str r1, [r4]
+    bl _ZN11VirtualRootD2Ev
+    mov r0, r4
+    ldmfd sp!, {r4, pc}
 }
-
-s32 UnkStruct_020ccf0c::IsFaded() {
-    if (mState == 2) {
-        return 1;
-    }
-    return 0;
 }
-
-s32 UnkStruct_020ccf0c::func_ov001_020cd038() {
-    if (mState != 1) {
-        return 1;
-    }
-    return 0;
-}
-
-void UnkStruct_020ccf0c::func_ov001_020cd034() {}
-
-void UnkStruct_020ccf0c::func_ov001_020cd030() {}
-
-u8 gSecondStartupThreadDone;
-
-ProcessKind data_ov001_020ceb24 = {func_ov001_020ccffc, 0x146, 0x146};
-
-Process *func_ov001_020ccffc(void) {
-    return new UnkStruct_020ceb64();
-}
-
-inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
-
-UnkStruct_020ceb64::~UnkStruct_020ceb64() {}

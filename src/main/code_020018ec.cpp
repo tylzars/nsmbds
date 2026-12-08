@@ -14,68 +14,6 @@
 #include "code_0206f53c.h"
 #include "code_02046644.h"
 
-#pragma explicit_zero_data on
-#pragma define_section ZERO_TEXT ".text"                                                                               \
-                                 ".bss" abs32 RWX
-#pragma section ZERO_TEXT begin
-
-u8 data_020019c0[0x1640] = {0};
-
-#pragma section ZERO_TEXT end
-#pragma explicit_zero_data reset
-
-Vector::Vector() {}
-
-Rotation::Rotation() {}
-
-UnkStruct_0200314c::UnkStruct_0200314c() {}
-
-UnkStruct_0200313c::UnkStruct_0200313c() {
-    mUnk_00 = 0;
-    mUnk_04 = 0;
-}
-
-UnkStruct_02003128::UnkStruct_02003128() {}
-
-UnkStruct_0200314c::~UnkStruct_0200314c() {}
-
-UnkStruct_020030e8::~UnkStruct_020030e8() {}
-
-UnkStruct_020030a4::~UnkStruct_020030a4() {}
-
-UnkStruct_02008558::~UnkStruct_02008558() {}
-
-Rotation::~Rotation() {}
-
-PlaneVector::~PlaneVector() {}
-
-Vector::~Vector() {}
-
-int main(void) {
-    u32 a;
-    u32 b;
-    u32 c;
-
-    if (ConnectionMB_IsMultiBootChild() != 0) {
-        if (func_020109c8() != 0) {
-            a = 0;
-        } else {
-            a = 1;
-        }
-        b = 0;
-    } else {
-        a = SYSTEM_WORK->mUnk_020 & 0xf;
-        b = (SYSTEM_WORK->mUnk_020 & 0xf00) >> 8;
-    }
-    c = (SYSTEM_WORK->mUnk_020 & 0xf0000) >> 16;
-    SetMainFunctionIndex(a);
-    func_0200564c(b);
-    func_0200562c(c);
-    while (1) {
-        RunMainFunction();
-    }
-}
-
 s32 UnkStruct_020ceb64::TryInitOnCreate() {
     u16 s;
 

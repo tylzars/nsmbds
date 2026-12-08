@@ -4,7 +4,6 @@
 alias _Z21HaltWithStackSnapshotv HaltWithStackSnapshot 0
 alias HaltWithRegisters _Z17HaltWithRegistersv 0
 
-alias _ZN18UnkStruct_0200313cC2Ev _ZN18UnkStruct_0200313cC1Ev 0
 
 alias UpdateTransition _ZN18UnkStruct_020076ac16UpdateTransitionEv 0
 alias SetupTransition _ZN18UnkStruct_020076ac15SetupTransitionEhii 0
@@ -4491,6 +4490,8 @@ alias func_ov121_0218ddd8 _ZN18UnkStruct_0218e2047ReleaseEv 0
 alias func_ov121_0218dde0 _ZN18UnkStruct_0218e20418NotifyEndRequestedEv 0
 alias func_ov121_0218dde4 _ZN18UnkStruct_0218e20418AdvanceNormalStateEv 0
 alias data_02039208 _ZTV6Vector 8
+alias data_020391e8 _ZTV11PlaneVector 8
+alias data_020391f8 _ZTV8Rotation 8
 alias data_0203968c _ZTV18UnkStruct_020031f0 8
 alias data_0203bce0 _ZTV24EndOnFailedCreateProcess 8
 alias data_0203bd40 _ZTV18UnkStruct_020137b8 8
