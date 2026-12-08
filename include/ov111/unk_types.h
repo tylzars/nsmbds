@@ -11,51 +11,54 @@ public:
     UnkStruct_0218a640() {}
     virtual ~UnkStruct_0218a640() {}
 
-    /* 3f4 */ PlaneVector mUnk_3f4;
+    /* 3f4 */ PlaneVector mBumpScale;
     /* 400 */ u8 pad_400[5];
     /* 405 */ s8 mUnk_405;
     /* 406 */ s8 mUnk_406;
     /* 407 */ s8 mUnk_407;
     /* 408 */ s8 mUnk_408;
     /* 409 */ u8 pad_409[9];
-    /* 412 */ u8 mUnk_412;
+    /* 412 */ u8 mBumpActive;
     /* 413 */ u8 pad_413[9];
 };
 
-class UnkStruct_0218a52c;
-typedef BOOL (UnkStruct_0218a52c::*Unk0218a52cFn)();
+class GrowingBlock;
+typedef BOOL (GrowingBlock::*Unk0218a52cFn)();
 
-class UnkStruct_0218a52c : public UnkStruct_0218a640 {
+class GrowingBlock : public UnkStruct_0218a640 {
 public:
-    UnkStruct_0218a52c() {}
-    virtual ~UnkStruct_0218a52c() {}
+    GrowingBlock() {}
+    virtual ~GrowingBlock() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual BOOL AdvanceNormalState();
-    BOOL func_ov111_02189df8();
-    BOOL func_ov111_02189e98();
-    BOOL func_ov111_0218a124();
-    void func_ov111_0218a160();
-    BOOL func_ov111_0218a1b4();
+    BOOL AdvanceHoldThenShrink();
+    BOOL AdvanceBumpUp();
+    BOOL AdvanceUntilBump();
+    void UpdateBoundsFromHeight();
+    BOOL StartBumpUpIfBumped();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0218a52cFn *a);
     BOOL func_ov111_0218a1b4_inline(Unk0218a52cFn *a);
 
-    /* 41c */ Bounds mUnk_41c;
-    /* 488 */ BoundsRecord mUnk_488;
-    /* 4a4 */ Vector mUnk_4a4;
+    /* 41c */ Bounds mBounds;
+    /* 488 */ BoundsRecord mBoundsRecord;
+    /* 4a4 */ Vector mBoundsScale;
     /* 4b4 */ Unk0218a52cFn *mCurrentFuncEntry;
     /* 4b8 */ s32 mHeight;
     /* 4bc */ s32 mHomeY;
+// Only written: 0x1000 at creation, and the scale y with its low 12 bits cleared in the bump reaction; never read.
     /* 4c0 */ s32 mUnk_4c0;
+// Only written: 0x8000 at creation; nothing reads it.
     /* 4c4 */ s32 mUnk_4c4;
-    /* 4c8 */ s32 mUnk_4c8;
+    /* 4c8 */ s32 mKeepsHeight;
     /* 4cc */ s32 mTimer;
     /* 4d0 */ u16 mHeightLevel;
-    /* 4d2 */ u16 mUnk_4d2;
+    /* 4d2 */ u16 mLevelBeforeBump;
     /* 4d4 */ u8 pad_4d4[2];
-    /* 4d6 */ u8 mUnk_4d6;
+    /* 4d6 */ u8 mBumpingUp;
+// Only written: set to 0, then to the bytes at 0x407 and 0x408 when not -1, in the bump reaction; never read.
     /* 4d7 */ s8 mUnk_4d7;
     /* 4d8 */ s8 mCurrentFuncStep;
     /* 4d9 */ u8 pad_4d9[3];

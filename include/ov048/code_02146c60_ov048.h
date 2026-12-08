@@ -4,5 +4,5 @@
 
 class Process;
 
-BOOL func_ov048_02147550(void);
-Process *func_ov048_02147584(void);
+BOOL LoadWRiftFiles(void);
+Process *CreateWRift(void);

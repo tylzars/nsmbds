@@ -512,9 +512,9 @@ void KoopaJr::ClampPosXToObjectBounds() {
         }
     }
     if (mSecondBoundsObjectId != 0) {
-        UnkStruct_021487fc *v4 = (UnkStruct_021487fc *) func_0204d6a8(mSecondBoundsObjectId);
+        WRift *v4 = (WRift *) func_0204d6a8(mSecondBoundsObjectId);
         if (v4 != 0) {
-            v4->func_ov048_02146da0(&v1[0], &v1[1]);
+            v4->WriteLeftAndRightX(&v1[0], &v1[1]);
             v2++;
         }
     }

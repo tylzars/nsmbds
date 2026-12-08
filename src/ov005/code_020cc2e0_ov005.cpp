@@ -22,17 +22,17 @@
 const s32 gCheckBitValues[4] = {1, 2, 3, 4};
 const u32 gCheckMaskBits[4] = {0x100, 0x200, 0x400, 0x800};
 
-Process *func_ov005_020cccf0(void) {
-    return new UnkStruct_020cccc8();
+Process *CreateSaveResetScene(void) {
+    return new SaveResetScene();
 }
 
-ProcessKind data_ov005_020ccd40 = {func_ov005_020cccf0, 0x0b, 0x12};
+ProcessKind gSaveResetSceneRecord = {CreateSaveResetScene, 0x0b, 0x12};
 
-UnkStruct_020cccc8::UnkStruct_020cccc8() {}
+SaveResetScene::SaveResetScene() {}
 
-UnkStruct_020cccc8::~UnkStruct_020cccc8() {}
+SaveResetScene::~SaveResetScene() {}
 
-s32 UnkStruct_020cccc8::TryInitOnCreate() {
+s32 SaveResetScene::TryInitOnCreate() {
     reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;
     GX_ResetBankForBG();
     GX_ResetBankForOBJ();
@@ -72,9 +72,9 @@ s32 UnkStruct_020cccc8::TryInitOnCreate() {
     data_02087700 = 0;
     LoadFileTableToObjVramOnce(0);
     LoadMainObjPalette(0x75c, 0, 1);
-    mUnk_dc = LoadFileToHeapAndStoreCache(GetMessageFileId(2));
-    mUnk_64.func_020144a8();
-    mUnk_64.CreateOptionTexts();
+    mMessages = LoadFileToHeapAndStoreCache(GetMessageFileId(2));
+    mChoicePanel.func_020144a8();
+    mChoicePanel.CreateOptionTexts();
     u32 a = mUnk_08 & 0xff;
     mCheckMask = mUnk_08 & 0xf00;
     switch (a) {
@@ -90,13 +90,13 @@ s32 UnkStruct_020cccc8::TryInitOnCreate() {
             mTimer = 120;
             if (mCheckMask != 0xf00) {
                 a = 0;
-                func_ov005_020cc314();
+                ReadArgumentTextsForCheckMask();
             }
             break;
         case 0:
             mState = 2;
             mTimer = 120;
-            func_ov005_020cc314();
+            ReadArgumentTextsForCheckMask();
             break;
         case 7:
             mState = 2;
@@ -111,31 +111,31 @@ s32 UnkStruct_020cccc8::TryInitOnCreate() {
             mState = 0;
             break;
     }
-    func_ov005_020cc3a4(a);
+    SetupMessage(a);
     if (a == 0) {
-        func_ov005_020cc2e0();
+        RefreshLineOffsetForBitCount();
     }
-    StartSoundId(0xee, 0);
+    StartSoundId(0xee, NULL);
     gScreenTransitionHolder.mScreenTransition.DisableSubScreenBothSlots();
     data_02088f30 = 0;
     return 1;
 }
 
-s32 UnkStruct_020cccc8::Release() {
-    FreeBlockIfNotNull(mUnk_dc);
+s32 SaveResetScene::Release() {
+    FreeBlockIfNotNull(mMessages);
     func_02009b64();
     gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
     data_02088f30 = 1;
     return 1;
 }
 
-void UnkStruct_020cccc8::NotifyEndRequested() {}
+void SaveResetScene::NotifyEndRequested() {}
 
-s32 UnkStruct_020cccc8::DrawObject() {
+s32 SaveResetScene::DrawObject() {
     switch (mState) {
         case 6:
         case 7:
-            mUnk_64.DrawSelectedEdges(mSelectedIndex, 0, 0);
+            mChoicePanel.DrawSelectedEdges(mSelectedIndex, 0, 0);
             break;
         case 3:
         case 9:
@@ -143,12 +143,12 @@ s32 UnkStruct_020cccc8::DrawObject() {
             func_02014824(0, 0);
             break;
     }
-    mUnk_64.DrawLinesAndOptions(0, 0);
+    mChoicePanel.DrawLinesAndOptions(0, 0);
     func_0201486c(0, 0, 0);
     return 1;
 }
 
-s32 UnkStruct_020cccc8::AdvanceOnExecute() {
+s32 SaveResetScene::AdvanceOnExecute() {
     if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingIn() == 0) {
         return 1;
     }
@@ -168,25 +168,25 @@ s32 UnkStruct_020cccc8::AdvanceOnExecute() {
         case 3:
         case 9:
         case 11:
-            func_ov005_020cc664();
+            AdvanceUntilPressed();
             break;
         case 5:
-            func_ov005_020cc5bc();
+            AdvanceResetState();
             break;
         case 6:
         case 7:
-            func_ov005_020cc4a4();
+            AdvanceChoiceState();
             break;
     }
     return 1;
 }
 
-void UnkStruct_020cccc8::AdvanceState1() {
+void SaveResetScene::AdvanceState1() {
     EnableLcdPowerAndRestoreBacklight();
     func_020045cc();
 }
 
-void UnkStruct_020cccc8::AdvanceStateTimer() {
+void SaveResetScene::AdvanceStateTimer() {
     if (mTimer > 0) {
         mTimer = mTimer - 1;
     } else {
@@ -194,14 +194,14 @@ void UnkStruct_020cccc8::AdvanceStateTimer() {
     }
 }
 
-void UnkStruct_020cccc8::func_ov005_020cc664() {
+void SaveResetScene::AdvanceUntilPressed() {
     if ((data_02087650[data_02087634].mPressedBits & 1) == 0) {
         return;
     }
-    StartSoundId(0xe9, 0);
+    StartSoundId(0xe9, NULL);
     switch (mState) {
         case 3:
-            func_ov005_020cc3a4(9);
+            SetupMessage(9);
             mState = 4;
             mTimer = 120;
             data_02085974 = data_02085974 | 0x10;
@@ -212,11 +212,11 @@ void UnkStruct_020cccc8::func_ov005_020cc664() {
             break;
         case 11:
             if (mCheckMask == 0xf00) {
-                func_ov005_020cc3a4(5);
+                SetupMessage(5);
             } else {
-                func_ov005_020cc314();
-                func_ov005_020cc3a4(0);
-                func_ov005_020cc2e0();
+                ReadArgumentTextsForCheckMask();
+                SetupMessage(0);
+                RefreshLineOffsetForBitCount();
             }
             mState = 2;
             mTimer = 120;
@@ -227,8 +227,8 @@ void UnkStruct_020cccc8::func_ov005_020cc664() {
     }
 }
 
-void UnkStruct_020cccc8::func_ov005_020cc5bc() {
-    if (func_ov005_020cc404() != 0) {
+void SaveResetScene::AdvanceResetState() {
+    if (TryResetAndWriteBlocksForCheckMask() != 0) {
         u32 a = mUnk_08 & 0xf00;
         if (mCheckMask == 0x1000 && a != 0) {
             mState = 10;
@@ -236,31 +236,31 @@ void UnkStruct_020cccc8::func_ov005_020cc5bc() {
         } else {
             mState = 8;
         }
-        func_ov005_020cc3a4(10);
+        SetupMessage(10);
         mTimer = 120;
         data_02085ad4[0] = data_02088bdc.mUnk_33c.mUnk_0c;
         func_02006444(data_02088bdc.mUnk_33c.mUnk_08);
     } else {
-        func_ov005_020cc3a4(8);
+        SetupMessage(8);
         mState = 0;
     }
     data_02085974 = data_02085974 & ~0x10;
 }
 
-void UnkStruct_020cccc8::func_ov005_020cc4a4() {
-    u16 a = data_02087650[data_02087634].mPressedBits;
-    if ((a & 0x20) != 0) {
+void SaveResetScene::AdvanceChoiceState() {
+    u16 pressedBits = data_02087650[data_02087634].mPressedBits;
+    if ((pressedBits & 0x20) != 0) {
         if (mSelectedIndex > 0) {
             mSelectedIndex = mSelectedIndex - 1;
-            StartSoundId(0xe5, 0);
+            StartSoundId(0xe5, NULL);
         }
-    } else if ((a & 0x10) != 0) {
+    } else if ((pressedBits & 0x10) != 0) {
         if (mSelectedIndex < 1) {
             mSelectedIndex = mSelectedIndex + 1;
-            StartSoundId(0xe5, 0);
+            StartSoundId(0xe5, NULL);
         }
-    } else if ((a & 1) != 0) {
-        StartSoundId(0xe9, 0);
+    } else if ((pressedBits & 1) != 0) {
+        StartSoundId(0xe9, NULL);
         if (mSelectedIndex != 0) {
             func_020131fc(4, 0);
             mState = 0;
@@ -268,10 +268,10 @@ void UnkStruct_020cccc8::func_ov005_020cc4a4() {
             switch (mState) {
                 case 6:
                     mState = 7;
-                    func_ov005_020cc3a4(14);
+                    SetupMessage(14);
                     break;
                 case 7:
-                    func_ov005_020cc3a4(9);
+                    SetupMessage(9);
                     mState = 4;
                     mTimer = 120;
                     data_02085974 = data_02085974 | 0x10;
@@ -281,7 +281,7 @@ void UnkStruct_020cccc8::func_ov005_020cc4a4() {
     }
 }
 
-u32 UnkStruct_020cccc8::func_ov005_020cc404() {
+u32 SaveResetScene::TryResetAndWriteBlocksForCheckMask() {
     s32 i;
     u32 result = 1;
     if ((mCheckMask & 0x1000) != 0) {
@@ -302,19 +302,19 @@ u32 UnkStruct_020cccc8::func_ov005_020cc404() {
     return result;
 }
 
-void UnkStruct_020cccc8::func_ov005_020cc3a4(s32 a) {
-    mUnk_e0 = a;
-    if (mUnk_e0 == 11 || mUnk_e0 == 14) {
+void SaveResetScene::SetupMessage(s32 messageIndex) {
+    mMessageIndex = messageIndex;
+    if (mMessageIndex == 11 || mMessageIndex == 14) {
         mSelectedIndex = 1;
-        mUnk_64.SetupOptionsLayout();
+        mChoicePanel.SetupOptionsLayout();
     } else {
-        mUnk_64.SetupLinesLayout();
+        mChoicePanel.SetupLinesLayout();
     }
-    s32 b = mUnk_e0;
-    mUnk_64.CreateLinesCanvas(mUnk_dc, &b);
+    s32 b = mMessageIndex;
+    mChoicePanel.CreateLinesCanvas(mMessages, &b);
 }
 
-void UnkStruct_020cccc8::func_ov005_020cc314() {
+void SaveResetScene::ReadArgumentTextsForCheckMask() {
     s32 count = 0;
     GetTextRenderer()->ClearArgumentTexts(4);
     s32 b = -1;
@@ -322,7 +322,7 @@ void UnkStruct_020cccc8::func_ov005_020cc314() {
     for (s32 i = 0; i < 4; i++) {
         if ((mCheckMask & gCheckMaskBits[i]) != 0) {
             b = gCheckBitValues[i];
-            ReadEntryToArgumentText(GetTextRenderer(), position, mUnk_dc, &b);
+            ReadEntryToArgumentText(GetTextRenderer(), position, mMessages, &b);
             position = position + 1;
             count = count + 1;
         }
@@ -330,11 +330,11 @@ void UnkStruct_020cccc8::func_ov005_020cc314() {
     mTableBitCount = count;
 }
 
-void UnkStruct_020cccc8::func_ov005_020cc2e0() {
+void SaveResetScene::RefreshLineOffsetForBitCount() {
     if (mTableBitCount != 3) {
-        u32 a = mUnk_64.GetLineCount();
+        u32 a = mChoicePanel.GetLineCount();
         a = (u32) (mTableBitCount + a);
         a = (u32) (a - 3);
-        mUnk_64.RefreshLineOffsetY(a);
+        mChoicePanel.RefreshLineOffsetY(a);
     }
 }

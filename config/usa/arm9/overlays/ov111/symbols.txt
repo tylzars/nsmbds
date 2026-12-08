@@ -1,17 +1,17 @@
-_ZN18UnkStruct_0218a52cD1Ev kind:function(arm,size=0x88) addr:0x021899e0 weak
-_ZN18UnkStruct_0218a52cD0Ev kind:function(arm,size=0x90) addr:0x02189a68 weak
-_ZN18UnkStruct_0218a52c7ReleaseEv kind:function(arm,size=0x24) addr:0x02189af8
-_ZN18UnkStruct_0218a52c10DrawObjectEv kind:function(arm,size=0x144) addr:0x02189b1c
-_ZN18UnkStruct_0218a52c18AdvanceNormalStateEv kind:function(arm,size=0x68) addr:0x02189c60
-_ZN18UnkStruct_0218a52c15TryInitOnCreateEv kind:function(arm,size=0x130) addr:0x02189cc8
-_ZN18UnkStruct_0218a52c19func_ov111_02189df8Ev kind:function(arm,size=0xa0) addr:0x02189df8
-_ZN18UnkStruct_0218a52c19func_ov111_02189e98Ev kind:function(arm,size=0x28c) addr:0x02189e98
-_ZN18UnkStruct_0218a52c19func_ov111_0218a124Ev kind:function(arm,size=0x3c) addr:0x0218a124
-_ZN18UnkStruct_0218a52c19func_ov111_0218a160Ev kind:function(arm,size=0x54) addr:0x0218a160
-_ZN18UnkStruct_0218a52c19func_ov111_0218a1b4Ev kind:function(arm,size=0xcc) addr:0x0218a1b4
-_ZN18UnkStruct_0218a52c27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x0218a280
-_ZN18UnkStruct_0218a52c14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x0218a2c8
-_Z19func_ov111_0218a354v kind:function(arm,size=0x64) addr:0x0218a354
+_ZN12GrowingBlockD1Ev kind:function(arm,size=0x88) addr:0x021899e0 weak
+_ZN12GrowingBlockD0Ev kind:function(arm,size=0x90) addr:0x02189a68 weak
+_ZN12GrowingBlock7ReleaseEv kind:function(arm,size=0x24) addr:0x02189af8
+_ZN12GrowingBlock10DrawObjectEv kind:function(arm,size=0x144) addr:0x02189b1c
+_ZN12GrowingBlock18AdvanceNormalStateEv kind:function(arm,size=0x68) addr:0x02189c60
+_ZN12GrowingBlock15TryInitOnCreateEv kind:function(arm,size=0x130) addr:0x02189cc8
+_ZN12GrowingBlock21AdvanceHoldThenShrinkEv kind:function(arm,size=0xa0) addr:0x02189df8
+_ZN12GrowingBlock13AdvanceBumpUpEv kind:function(arm,size=0x28c) addr:0x02189e98
+_ZN12GrowingBlock16AdvanceUntilBumpEv kind:function(arm,size=0x3c) addr:0x0218a124
+_ZN12GrowingBlock22UpdateBoundsFromHeightEv kind:function(arm,size=0x54) addr:0x0218a160
+_ZN12GrowingBlock19StartBumpUpIfBumpedEv kind:function(arm,size=0xcc) addr:0x0218a1b4
+_ZN12GrowingBlock27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x0218a280
+_ZN12GrowingBlock14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x0218a2c8
+_Z18CreateGrowingBlockv kind:function(arm,size=0x64) addr:0x0218a354
 _ZN18UnkStruct_0218a640D1Ev kind:function(arm,size=0x60) addr:0x0218a3b8 weak
 _ZN18UnkStruct_0218a640D0Ev kind:function(arm,size=0x68) addr:0x0218a418 weak
 gHeightLimits kind:data(any) addr:0x0218a480
@@ -20,9 +20,9 @@ __sinit_code_021899e0_ov111.cpp kind:function(arm,size=0x68) addr:0x0218a490 loc
 @2698 kind:data(any) addr:0x0218a500 local
 @2702 kind:data(any) addr:0x0218a508 local
 @2700 kind:data(any) addr:0x0218a510 local
-data_ov111_0218a518 kind:data(any) addr:0x0218a518 ambiguous
+gGrowingBlockRecord kind:data(any) addr:0x0218a518 ambiguous
 _ZTV18UnkStruct_0218a640 kind:data(word[69]) addr:0x0218a638 weak
-data_ov111_0218a760 kind:bss addr:0x0218a760
-data_ov111_0218a768 kind:bss addr:0x0218a768
+gGrowingBlockUntilBumpFuncEntry kind:bss addr:0x0218a760
+gGrowingBlockHoldFuncEntry kind:bss addr:0x0218a768
 gDefaultFuncEntryOv111 kind:bss(size=0x8) addr:0x0218a770
-_ZTV18UnkStruct_0218a52c kind:data(any) addr:0x0218a524
+_ZTV12GrowingBlock kind:data(any) addr:0x0218a524

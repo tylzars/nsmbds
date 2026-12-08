@@ -6,51 +6,53 @@
 #include "main/code_02018fb8.h"
 #include "ov000/unk_types.h"
 
-class UnkStruct_021487fc;
+class WRift;
 class BalanceA;
 class UnkStruct_02148a5c;
-typedef BOOL (UnkStruct_021487fc::*Unk021487fcFn)(s32);
+typedef BOOL (WRift::*Unk021487fcFn)(s32);
 typedef BOOL (BalanceA::*Unk02148934Fn)(s32);
 typedef BOOL (UnkStruct_02148a5c::*Unk02148a5cFn)();
 
-extern const u16 data_ov048_021486f8[4];
+extern const u16 gWRiftTiltAngleLimits[4];
 extern const u16 data_ov048_02148700[2];
 extern const u16 data_ov048_02148720[16];
 extern const s32 data_ov048_02148740[25];
 extern const ColliderParams data_ov048_02148704;
 extern Unk02148a5cFn data_ov048_02148b80;
 
-class UnkStruct_021487fc : public ReactiveObject {
+// WRift: the stem of the file W_rift.nsbmd, the model of this object that is drawn rotated by its tilt angle.
+class WRift : public ReactiveObject {
 public:
-    UnkStruct_021487fc() {}
-    virtual ~UnkStruct_021487fc() {}
+    WRift() {}
+    virtual ~WRift() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    void func_ov048_02146da0(s32 *a, s32 *b);
-    BOOL func_ov048_021470b4(s32 a);
-    void func_ov048_02147174();
-    void func_ov048_0214721c();
-    void func_ov048_02147288();
-    void func_ov048_021472f8();
-    s32 func_ov048_021473b0();
+    void WriteLeftAndRightX(s32 *a, s32 *b);
+    BOOL AdvanceTiltState(s32 a);
+    void UpdateOffsetAndPosY();
+    void DecayOffsetSpeedAndOffsetTowardZero();
+    void DecayAngleSpeedAndTiltTowardZero();
+    void UpdateAccelerationsFromRiders();
+    s32 ComputeRestoringAcceleration();
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk021487fcFn a, s32 b);
 
     /* 3f4 */ Unk021487fcFn mCurrentFunc;
-    /* 3fc */ UnkStruct_02019948 mUnk_3fc[2];
-    /* 51c */ UnkStruct_020030e8 mUnk_51c;
-    /* 58c */ s32 mUnk_58c;
-    /* 590 */ s32 mUnk_590;
-    /* 594 */ s32 mUnk_594;
-    /* 598 */ s32 mUnk_598;
-    /* 59c */ s16 mUnk_59c;
-    /* 59e */ u16 mUnk_59e;
+// Slot 0 is the W_kusari model, slot 1 the W_rift model.
+    /* 3fc */ UnkStruct_02019948 mModels[2];
+    /* 51c */ UnkStruct_020030e8 mLine;
+    /* 58c */ s32 mHomeY;
+    /* 590 */ s32 mOffsetY;
+    /* 594 */ s32 mOffsetSpeedY;
+    /* 598 */ s32 mOffsetAccelerationY;
+    /* 59c */ s16 mTiltAngle;
+    /* 59e */ u16 mTiltAngleLimit;
     /* 5a0 */ s8 mCurrentFuncStep;
-    /* 5a1 */ s8 mUnk_5a1;
-    /* 5a2 */ s8 mUnk_5a2;
+    /* 5a1 */ s8 mAngleAcceleration;
+    /* 5a2 */ s8 mAngleSpeed;
     /* 5a3 */ u8 pad_5a3;
 };
 

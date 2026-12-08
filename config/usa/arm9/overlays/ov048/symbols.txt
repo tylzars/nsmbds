@@ -1,21 +1,21 @@
-_ZN18UnkStruct_021487fcD1Ev kind:function(arm,size=0x9c) addr:0x02146c60 weak
-_ZN18UnkStruct_021487fcD0Ev kind:function(arm,size=0xa4) addr:0x02146cfc weak
-_ZN18UnkStruct_021487fc19func_ov048_02146da0EPiS0_ kind:function(arm,size=0x70) addr:0x02146da0
-_ZN18UnkStruct_021487fc7ReleaseEv kind:function(arm,size=0x24) addr:0x02146e10
-_ZN18UnkStruct_021487fc10DrawObjectEv kind:function(arm,size=0x118) addr:0x02146e34
-_ZN18UnkStruct_021487fc18AdvanceNormalStateEv kind:function(arm,size=0x48) addr:0x02146f4c
-_ZN18UnkStruct_021487fc15TryInitOnCreateEv kind:function(arm,size=0x120) addr:0x02146f94
-_ZN18UnkStruct_021487fc19func_ov048_021470b4Ei kind:function(arm,size=0xc0) addr:0x021470b4
-_ZN18UnkStruct_021487fc19func_ov048_02147174Ev kind:function(arm,size=0xa8) addr:0x02147174
-_ZN18UnkStruct_021487fc19func_ov048_0214721cEv kind:function(arm,size=0x6c) addr:0x0214721c
-_ZN18UnkStruct_021487fc19func_ov048_02147288Ev kind:function(arm,size=0x70) addr:0x02147288
-_ZN18UnkStruct_021487fc19func_ov048_021472f8Ev kind:function(arm,size=0xb8) addr:0x021472f8
-_ZN18UnkStruct_021487fc19func_ov048_021473b0Ev kind:function(arm,size=0x2c) addr:0x021473b0
-_ZN18UnkStruct_021487fc18AdvanceCurrentFuncEi kind:function(arm,size=0x34) addr:0x021473dc
-_ZN18UnkStruct_021487fc14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xd4) addr:0x02147410
-_ZN18UnkStruct_021487fc30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x6c) addr:0x021474e4
-_Z19func_ov048_02147550v kind:function(arm,size=0x34) addr:0x02147550
-_Z19func_ov048_02147584v kind:function(arm,size=0x6c) addr:0x02147584
+_ZN5WRiftD1Ev kind:function(arm,size=0x9c) addr:0x02146c60 weak
+_ZN5WRiftD0Ev kind:function(arm,size=0xa4) addr:0x02146cfc weak
+_ZN5WRift18WriteLeftAndRightXEPiS0_ kind:function(arm,size=0x70) addr:0x02146da0
+_ZN5WRift7ReleaseEv kind:function(arm,size=0x24) addr:0x02146e10
+_ZN5WRift10DrawObjectEv kind:function(arm,size=0x118) addr:0x02146e34
+_ZN5WRift18AdvanceNormalStateEv kind:function(arm,size=0x48) addr:0x02146f4c
+_ZN5WRift15TryInitOnCreateEv kind:function(arm,size=0x120) addr:0x02146f94
+_ZN5WRift16AdvanceTiltStateEi kind:function(arm,size=0xc0) addr:0x021470b4
+_ZN5WRift19UpdateOffsetAndPosYEv kind:function(arm,size=0xa8) addr:0x02147174
+_ZN5WRift35DecayOffsetSpeedAndOffsetTowardZeroEv kind:function(arm,size=0x6c) addr:0x0214721c
+_ZN5WRift32DecayAngleSpeedAndTiltTowardZeroEv kind:function(arm,size=0x70) addr:0x02147288
+_ZN5WRift29UpdateAccelerationsFromRidersEv kind:function(arm,size=0xb8) addr:0x021472f8
+_ZN5WRift28ComputeRestoringAccelerationEv kind:function(arm,size=0x2c) addr:0x021473b0
+_ZN5WRift18AdvanceCurrentFuncEi kind:function(arm,size=0x34) addr:0x021473dc
+_ZN5WRift14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xd4) addr:0x02147410
+_ZN5WRift30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x6c) addr:0x021474e4
+_Z14LoadWRiftFilesv kind:function(arm,size=0x34) addr:0x02147550
+_Z11CreateWRiftv kind:function(arm,size=0x6c) addr:0x02147584
 _ZN8BalanceAD1Ev kind:function(arm,size=0x8c) addr:0x021475f0 weak
 _ZN8BalanceAD0Ev kind:function(arm,size=0x94) addr:0x0214767c weak
 _ZN8BalanceA7ReleaseEv kind:function(arm,size=0x24) addr:0x02147710
@@ -48,7 +48,7 @@ _ZN18UnkStruct_02148a5c27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x
 _ZN18UnkStruct_02148a5c14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x021485f4
 _Z19func_ov048_02148680v kind:function(arm,size=0x1c) addr:0x02148680
 _Z19func_ov048_0214869cv kind:function(arm,size=0x5c) addr:0x0214869c
-data_ov048_021486f8 kind:data(word[2]) addr:0x021486f8
+gWRiftTiltAngleLimits kind:data(word[2]) addr:0x021486f8
 data_ov048_02148700 kind:data(any) addr:0x02148700
 data_ov048_02148704 kind:data(any) addr:0x02148704
 data_ov048_02148720 kind:data(any) addr:0x02148720
@@ -56,7 +56,7 @@ data_ov048_02148740 kind:data(any) addr:0x02148740
 __sinit_code_02147c68_ov048.cpp kind:function(arm,size=0x24) addr:0x021487a4 local
 .p__sinit_code_02147c68_ov048.cpp kind:data(word) addr:0x021487c8 local
 @2048 kind:data(any) addr:0x021487e0 local
-data_ov048_021487e8 kind:data(any) addr:0x021487e8
+gWRiftRecord kind:data(any) addr:0x021487e8
 @2031 kind:data(any) addr:0x02148908 local
 @2004 kind:data(any) addr:0x02148910 local
 @1998 kind:data(any) addr:0x02148918 local
@@ -64,6 +64,6 @@ data_ov048_02148920 kind:data(any) addr:0x02148920
 @3174 kind:data(any) addr:0x02148a40 local
 data_ov048_02148a48 kind:data(any) addr:0x02148a48 ambiguous
 data_ov048_02148b80 kind:bss(size=0x8) addr:0x02148b80
-_ZTV18UnkStruct_021487fc kind:data(word[69]) addr:0x021487f4
+_ZTV5WRift kind:data(word[69]) addr:0x021487f4
 _ZTV8BalanceA kind:data(word[69]) addr:0x0214892c
 _ZTV18UnkStruct_02148a5c kind:data(word[69]) addr:0x02148a54

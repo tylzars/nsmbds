@@ -41,7 +41,7 @@ extern u8 data_ov008_020e5820[];
 extern u8 data_ov008_020e5878[];
 extern u8 gWorldMapSceneRecord[];
 extern u8 data_ov052_0215bb9c[];
-extern u8 data_ov005_020ccd40[];
+extern u8 gSaveResetSceneRecord[];
 extern u8 data_ov008_020e9b88[];
 extern u8 gCourseIntroScreenKind[];
 extern u8 data_ov004_020cccc0[];
@@ -112,7 +112,7 @@ extern u8 gKoopafireRecord[];
 extern u8 data_ov047_02148284[];
 extern u8 gRedCoinRecord[];
 extern u8 data_ov035_02143af0[];
-extern u8 data_ov111_0218a518[];
+extern u8 gGrowingBlockRecord[];
 extern u8 gGoombaRecord[];
 extern u8 gParagoombaRecord[];
 extern u8 gSmallGoombaRecord[];
@@ -199,7 +199,7 @@ extern u8 data_ov010_02125dd8[];
 extern u8 data_ov010_02125f34[];
 extern u8 data_ov010_02125f28[];
 extern u8 gDamagingEdgeMoverRecord[];
-extern u8 data_ov048_021487e8[];
+extern u8 gWRiftRecord[];
 extern u8 data_ov048_02148920[];
 extern u8 data_ov089_0217fba0[];
 extern u8 data_ov106_0218ad60[];
@@ -431,7 +431,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov008_020e5878,
                             gWorldMapSceneRecord,
                             data_ov052_0215bb9c,
-                            data_ov005_020ccd40,
+                            gSaveResetSceneRecord,
                             data_ov008_020e9b88,
                             gCourseIntroScreenKind,
                             data_ov004_020cccc0,
@@ -502,7 +502,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov047_02148284,
                             gRedCoinRecord,
                             data_ov035_02143af0,
-                            data_ov111_0218a518,
+                            gGrowingBlockRecord,
                             gGoombaRecord,
                             gParagoombaRecord,
                             gSmallGoombaRecord,
@@ -589,7 +589,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov010_02125f34,
                             data_ov010_02125f28,
                             gDamagingEdgeMoverRecord,
-                            data_ov048_021487e8,
+                            gWRiftRecord,
                             data_ov048_02148920,
                             data_ov089_0217fba0,
                             data_ov106_0218ad60,

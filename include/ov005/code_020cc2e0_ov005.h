@@ -4,28 +4,28 @@
 #include "main/code_020018ec.h"
 #include "main/code_02013c00.h"
 
-class UnkStruct_020cccc8 : public UnkStruct_020137b8 {
+class SaveResetScene : public UnkStruct_020137b8 {
 public:
-    UnkStruct_020cccc8();
-    virtual ~UnkStruct_020cccc8();
+    SaveResetScene();
+    virtual ~SaveResetScene();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
-    void func_ov005_020cc2e0();
-    void func_ov005_020cc314();
-    void func_ov005_020cc3a4(s32 a);
-    u32 func_ov005_020cc404();
-    void func_ov005_020cc4a4();
-    void func_ov005_020cc5bc();
-    void func_ov005_020cc664();
+    void RefreshLineOffsetForBitCount();
+    void ReadArgumentTextsForCheckMask();
+    void SetupMessage(s32 a);
+    u32 TryResetAndWriteBlocksForCheckMask();
+    void AdvanceChoiceState();
+    void AdvanceResetState();
+    void AdvanceUntilPressed();
     void AdvanceStateTimer();
     void AdvanceState1();
 
-    /* 64 */ ChoicePanel mUnk_64;
-    /* dc */ void *mUnk_dc;
-    /* e0 */ s32 mUnk_e0;
+    /* 64 */ ChoicePanel mChoicePanel;
+    /* dc */ void *mMessages;
+    /* e0 */ s32 mMessageIndex;
     /* e4 */ s32 mState;
     /* e8 */ s32 mTimer;
     /* ec */ u32 mCheckMask;
@@ -33,7 +33,7 @@ public:
     /* f4 */ s32 mSelectedIndex;
 };
 
-Process *func_ov005_020cccf0(void);
+Process *CreateSaveResetScene(void);
 
 extern const u32 gCheckMaskBits[4];
 extern const s32 gCheckBitValues[4];

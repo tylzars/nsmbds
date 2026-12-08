@@ -10,24 +10,24 @@ inline Vector::Vector() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
-Process *func_ov048_02147584(void) {
-    return new UnkStruct_021487fc();
+Process *CreateWRift(void) {
+    return new WRift();
 }
 
-BOOL func_ov048_02147550(void) {
+BOOL LoadWRiftFiles(void) {
     func_02009c64(0x5fb, 0);
     func_02009c64(0x5ff, 0);
-    return 1;
+    return TRUE;
 }
 
-s32 UnkStruct_021487fc::TryCreateModelsOrLocateTexture() {
-    if (mUnk_3fc[0].InitModelRenderObject(FindSlotFileData(0x5fb), 0, 0) == 0) {
+s32 WRift::TryCreateModelsOrLocateTexture() {
+    if (mModels[0].InitModelRenderObject(FindSlotFileData(0x5fb), 0, 0) == 0) {
         return 0;
     }
-    return mUnk_3fc[1].InitModelRenderObject(FindSlotFileData(0x5ff), 0, 0) != 0;
+    return mModels[1].InitModelRenderObject(FindSlotFileData(0x5ff), 0, 0) != 0;
 }
 
-BOOL UnkStruct_021487fc::SetCurrentFunc(Unk021487fcFn newFunc, s32 b) {
+BOOL WRift::SetCurrentFunc(Unk021487fcFn newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -40,150 +40,150 @@ BOOL UnkStruct_021487fc::SetCurrentFunc(Unk021487fcFn newFunc, s32 b) {
     return TRUE;
 }
 
-void UnkStruct_021487fc::AdvanceCurrentFunc(s32 a) {
+void WRift::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-s32 UnkStruct_021487fc::func_ov048_021473b0() {
-    s32 v1 = -mUnk_59c >> 8;
-    if (v1 < -64) {
-        v1 = -64;
-    } else if (v1 > 64) {
-        v1 = 64;
+s32 WRift::ComputeRestoringAcceleration() {
+    s32 acceleration = -mTiltAngle >> 8;
+    if (acceleration < -64) {
+        acceleration = -64;
+    } else if (acceleration > 64) {
+        acceleration = 64;
     }
-    return v1;
+    return acceleration;
 }
 
-void UnkStruct_021487fc::func_ov048_021472f8() {
-    LineAttachment *v1 = mUnk_51c.mUnk_10;
+void WRift::UpdateAccelerationsFromRiders() {
+    LineAttachment *attachment = mLine.mUnk_10;
     s32 v2 = 0;
     s32 v3 = 0;
-    while (v1 != 0) {
-        ReactiveObject *v4 = v1->mOwner;
-        if (v4->mGroup == 1) {
-            s32 v5 = mPos.x - v4->mPos.x >> 12;
+    while (attachment != NULL) {
+        ReactiveObject *owner = attachment->mOwner;
+        if (owner->mGroup == 1) {
+            s32 v5 = mPos.x - owner->mPos.x >> 12;
             v3 = v3 + (192 * v5 >> 8);
             v2 = v2 - 0x155;
         }
-        v1 = v1->mNextObject;
+        attachment = attachment->mNextObject;
     }
 
-    s32 v6 = mUnk_5a1 + v3;
-    if (v6 < -64) {
-        v6 = -64;
-    } else if (v6 > 64) {
-        v6 = 64;
+    s32 acceleration = mAngleAcceleration + v3;
+    if (acceleration < -64) {
+        acceleration = -64;
+    } else if (acceleration > 64) {
+        acceleration = 64;
     }
-    mUnk_5a1 = v6;
-    s32 v7 = mUnk_598 + v2;
+    mAngleAcceleration = acceleration;
+    s32 v7 = mOffsetAccelerationY + v2;
     if (v7 < -0x2000) {
         v7 = -0x2000;
     } else if (v7 > 0x2000) {
         v7 = 0x2000;
     }
-    mUnk_598 = v7;
+    mOffsetAccelerationY = v7;
 }
 
-void UnkStruct_021487fc::func_ov048_02147288() {
-    s32 v1 = mUnk_5a2 - (mUnk_5a2 >> 5);
-    mUnk_5a2 = v1;
-    if (v1 <= -8) {
+void WRift::DecayAngleSpeedAndTiltTowardZero() {
+    s32 newSpeed = mAngleSpeed - (mAngleSpeed >> 5);
+    mAngleSpeed = newSpeed;
+    if (newSpeed <= -8) {
         return;
     }
-    if (v1 >= 8) {
+    if (newSpeed >= 8) {
         return;
     }
-    s32 v2 = mUnk_59c;
-    if (v2 < 0) {
-        mUnk_59c = v2 + 8;
-        if (mUnk_59c > 0) {
-            mUnk_59c = 0;
+    s32 angle = mTiltAngle;
+    if (angle < 0) {
+        mTiltAngle = angle + 8;
+        if (mTiltAngle > 0) {
+            mTiltAngle = 0;
         }
-    } else if (v2 > 0) {
-        mUnk_59c = v2 - 8;
-        if (mUnk_59c < 0) {
-            mUnk_59c = 0;
+    } else if (angle > 0) {
+        mTiltAngle = angle - 8;
+        if (mTiltAngle < 0) {
+            mTiltAngle = 0;
         }
     }
 }
 
-void UnkStruct_021487fc::func_ov048_0214721c() {
-    s32 v1 = mUnk_594 - (mUnk_594 >> 5);
-    mUnk_594 = v1;
-    if (v1 <= -256) {
+void WRift::DecayOffsetSpeedAndOffsetTowardZero() {
+    s32 newSpeed = mOffsetSpeedY - (mOffsetSpeedY >> 5);
+    mOffsetSpeedY = newSpeed;
+    if (newSpeed <= -256) {
         return;
     }
-    if (v1 >= 256) {
+    if (newSpeed >= 256) {
         return;
     }
-    if (mUnk_590 < 0) {
-        mUnk_590 = mUnk_590 + 256;
-        if (mUnk_590 > 0) {
-            mUnk_590 = 0;
+    if (mOffsetY < 0) {
+        mOffsetY = mOffsetY + 256;
+        if (mOffsetY > 0) {
+            mOffsetY = 0;
         }
-    } else if (mUnk_590 > 0) {
-        mUnk_590 = mUnk_590 - 256;
-        if (mUnk_590 < 0) {
-            mUnk_590 = 0;
+    } else if (mOffsetY > 0) {
+        mOffsetY = mOffsetY - 256;
+        if (mOffsetY < 0) {
+            mOffsetY = 0;
         }
     }
 }
 
-void UnkStruct_021487fc::func_ov048_02147174() {
-    s32 v1 = mUnk_594 + mUnk_598;
-    if (v1 < -0x2000) {
-        v1 = -0x2000;
-    } else if (v1 > 0x2000) {
-        v1 = 0x2000;
+void WRift::UpdateOffsetAndPosY() {
+    s32 newSpeed = mOffsetSpeedY + mOffsetAccelerationY;
+    if (newSpeed < -0x2000) {
+        newSpeed = -0x2000;
+    } else if (newSpeed > 0x2000) {
+        newSpeed = 0x2000;
     }
-    mUnk_594 = v1;
-    func_ov048_0214721c();
-    s32 v2 = mUnk_590 + v1;
-    if (v2 < -0x20000) {
-        v2 = -0x20000;
-    } else if (v2 > 0x20000) {
-        v2 = 0x20000;
+    mOffsetSpeedY = newSpeed;
+    DecayOffsetSpeedAndOffsetTowardZero();
+    s32 newOffset = mOffsetY + newSpeed;
+    if (newOffset < -0x20000) {
+        newOffset = -0x20000;
+    } else if (newOffset > 0x20000) {
+        newOffset = 0x20000;
     }
-    mUnk_590 = v2;
-    mPos.y = v2 + mUnk_58c;
-    s32 v3 = -mUnk_590 >> 5;
-    if (v3 < -0x2000) {
-        v3 = -0x2000;
-    } else if (v3 > 0x2000) {
-        v3 = 0x2000;
+    mOffsetY = newOffset;
+    mPos.y = newOffset + mHomeY;
+    s32 acceleration = -mOffsetY >> 5;
+    if (acceleration < -0x2000) {
+        acceleration = -0x2000;
+    } else if (acceleration > 0x2000) {
+        acceleration = 0x2000;
     }
-    mUnk_598 = v3;
+    mOffsetAccelerationY = acceleration;
 }
 
-BOOL UnkStruct_021487fc::func_ov048_021470b4(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
-        s32 v2 = mUnk_5a2 + mUnk_5a1;
-        if (v2 < -127) {
-            v2 = -127;
-        } else if (v2 > 127) {
-            v2 = 127;
+BOOL WRift::AdvanceTiltState(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+    } else if (step != -1) {
+        s32 newSpeed = mAngleSpeed + mAngleAcceleration;
+        if (newSpeed < -127) {
+            newSpeed = -127;
+        } else if (newSpeed > 127) {
+            newSpeed = 127;
         }
-        mUnk_5a2 = v2;
-        func_ov048_02147288();
-        mUnk_59c = mUnk_59c + mUnk_5a2;
-        s32 v3 = mUnk_59e;
-        if (mUnk_59c > v3) {
-            mUnk_59c = v3;
-        } else if (mUnk_59c < -v3) {
-            mUnk_59c = -v3;
+        mAngleSpeed = newSpeed;
+        DecayAngleSpeedAndTiltTowardZero();
+        mTiltAngle = mTiltAngle + mAngleSpeed;
+        s32 limit = mTiltAngleLimit;
+        if (mTiltAngle > limit) {
+            mTiltAngle = limit;
+        } else if (mTiltAngle < -limit) {
+            mTiltAngle = -limit;
         }
-        mUnk_5a1 = func_ov048_021473b0();
-        mRotation.mAngleZ = mUnk_59c;
-        func_ov048_02147174();
-        func_ov048_021472f8();
+        mAngleAcceleration = ComputeRestoringAcceleration();
+        mRotation.mAngleZ = mTiltAngle;
+        UpdateOffsetAndPosY();
+        UpdateAccelerationsFromRiders();
     }
-    return 1;
+    return TRUE;
 }
 
-s32 UnkStruct_021487fc::TryInitOnCreate() {
+s32 WRift::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, data_0208b720) == 0) {
         return 0;
     }
@@ -191,57 +191,57 @@ s32 UnkStruct_021487fc::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mUnk_58c = mPos.y;
-    mUnk_590 = 0;
-    mUnk_594 = 0;
-    mUnk_598 = 0;
-    mUnk_59e = data_ov048_021486f8[mUnk_08 & 3];
-    mUnk_5a2 = 0;
-    mUnk_59c = 0;
-    mUnk_5a1 = func_ov048_021473b0();
+    mHomeY = mPos.y;
+    mOffsetY = 0;
+    mOffsetSpeedY = 0;
+    mOffsetAccelerationY = 0;
+    mTiltAngleLimit = gWRiftTiltAngleLimits[mUnk_08 & 3];
+    mAngleSpeed = 0;
+    mTiltAngle = 0;
+    mAngleAcceleration = ComputeRestoringAcceleration();
     mCurrentFunc = 0;
-    SetCurrentFunc(&UnkStruct_021487fc::func_ov048_021470b4, 0);
-    mUnk_51c.SetupFromArgs(this, 0, 0, 0, 0x64000, -0x64000, 0, 0, 0);
-    mUnk_51c.AddToList();
+    SetCurrentFunc(&WRift::AdvanceTiltState, 0);
+    mLine.SetupFromArgs(this, 0, 0, 0, 0x64000, -0x64000, 0, 0, 0);
+    mLine.AddToList();
     return 1;
 }
 
-BOOL UnkStruct_021487fc::AdvanceNormalState() {
+BOOL WRift::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
-    mUnk_51c.mAngle = mUnk_59c;
-    mUnk_51c.RefreshPointsFromOwner();
+    mLine.mAngle = mTiltAngle;
+    mLine.RefreshPointsFromOwner();
     RequestEndIfOutOfBounds(0);
-    return 1;
+    return TRUE;
 }
 
-s32 UnkStruct_021487fc::DrawObject() {
+s32 WRift::DrawObject() {
     {
         Vector v1(mPos);
         v1.z = v1.z + 0x1000;
         func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
         func_0204485c(&data_0208b6e8, mRotation.mAngleZ);
-        mUnk_3fc[1].mUnk_60 = data_0208b6e8;
-        mUnk_3fc[1].DrawWithScale(&mScale);
+        mModels[1].mUnk_60 = data_0208b6e8;
+        mModels[1].DrawWithScale(&mScale);
     }
     Vector v2(mPos);
     v2.y = v2.y - 0x4000;
     func_02044814(&data_0208b6e8, v2.x, v2.y, v2.z);
-    mUnk_3fc[0].mUnk_60 = data_0208b6e8;
-    mUnk_3fc[0].DrawWithScale(&mScale);
+    mModels[0].mUnk_60 = data_0208b6e8;
+    mModels[0].DrawWithScale(&mScale);
     return 1;
 }
 
-s32 UnkStruct_021487fc::Release() {
-    mUnk_51c.RemoveFromList();
+s32 WRift::Release() {
+    mLine.RemoveFromList();
     return 1;
 }
 
-void UnkStruct_021487fc::func_ov048_02146da0(s32 *a, s32 *b) {
-    s32 v1 = MUL_FIXED12_ROUNDED(data_02080304[(((u16) mUnk_59c >> 4) << 1) + 1], 0x60000);
-    *b = mPos.x + v1;
-    *a = mPos.x - v1;
+void WRift::WriteLeftAndRightX(s32 *a, s32 *b) {
+    s32 halfWidth = MUL_FIXED12_ROUNDED(data_02080304[(((u16) mTiltAngle >> 4) << 1) + 1], 0x60000);
+    *b = mPos.x + halfWidth;
+    *a = mPos.x - halfWidth;
 }
 
-ProcessKindRecord data_ov048_021487e8 = {{func_ov048_02147584, 0xa9, 0xd0}, func_ov048_02147550};
+ProcessKindRecord gWRiftRecord = {{CreateWRift, 0xa9, 0xd0}, LoadWRiftFiles};
 
-const u16 data_ov048_021486f8[4] = {0x2a00, 0x1500, 0xa80, 0x540};
+const u16 gWRiftTiltAngleLimits[4] = {0x2a00, 0x1500, 0xa80, 0x540};

@@ -9,21 +9,21 @@
 
 inline Vector::Vector() {}
 
-inline BOOL UnkStruct_0218a52c::func_ov111_0218a1b4_inline(Unk0218a52cFn *a) {
+inline BOOL GrowingBlock::func_ov111_0218a1b4_inline(Unk0218a52cFn *a) {
     return mCurrentFuncEntry == a;
 }
 
-Unk0218a52cFn data_ov111_0218a760 = &UnkStruct_0218a52c::func_ov111_0218a124;
-Unk0218a52cFn gDefaultFuncEntryOv111 = &UnkStruct_0218a52c::func_ov111_02189e98;
-Unk0218a52cFn data_ov111_0218a768 = &UnkStruct_0218a52c::func_ov111_02189df8;
+Unk0218a52cFn gGrowingBlockUntilBumpFuncEntry = &GrowingBlock::AdvanceUntilBump;
+Unk0218a52cFn gDefaultFuncEntryOv111 = &GrowingBlock::AdvanceBumpUp;
+Unk0218a52cFn gGrowingBlockHoldFuncEntry = &GrowingBlock::AdvanceHoldThenShrink;
 
-Process *func_ov111_0218a354(void) {
-    return new UnkStruct_0218a52c;
+Process *CreateGrowingBlock(void) {
+    return new GrowingBlock;
 }
 
-BOOL UnkStruct_0218a52c::SetCurrentFunc(Unk0218a52cFn *newFuncEntry) {
+BOOL GrowingBlock::SetCurrentFunc(Unk0218a52cFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
-        if (mCurrentFuncEntry != 0) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
@@ -34,15 +34,15 @@ BOOL UnkStruct_0218a52c::SetCurrentFunc(Unk0218a52cFn *newFuncEntry) {
     return TRUE;
 }
 
-void UnkStruct_0218a52c::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
+void GrowingBlock::AdvanceCurrentFuncOrDefault() {
+    if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gDefaultFuncEntryOv111);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
-BOOL UnkStruct_0218a52c::func_ov111_0218a1b4() {
-    if (mUnk_412 != 0) {
+BOOL GrowingBlock::StartBumpUpIfBumped() {
+    if (mBumpActive != 0) {
         mUnk_4d7 = 0;
         s8 v1 = mUnk_407;
         if (v1 != -1) {
@@ -52,7 +52,8 @@ BOOL UnkStruct_0218a52c::func_ov111_0218a1b4() {
         if (v1 != -1) {
             mUnk_4d7 = v1;
         }
-        if (func_ov111_0218a1b4_inline(&data_ov111_0218a768) || func_ov111_0218a1b4_inline(&data_ov111_0218a760)) {
+        if (func_ov111_0218a1b4_inline(&gGrowingBlockHoldFuncEntry) ||
+            func_ov111_0218a1b4_inline(&gGrowingBlockUntilBumpFuncEntry)) {
             if (mTimer == 0) {
                 mUnk_4c0 = mScale.y & -0x1000;
             }
@@ -64,186 +65,187 @@ BOOL UnkStruct_0218a52c::func_ov111_0218a1b4() {
     return FALSE;
 }
 
-void UnkStruct_0218a52c::func_ov111_0218a160() {
-    mUnk_488.mTop = mHeight + 0x10000;
-    mUnk_41c.InitFromRecord(this, &mUnk_488, 0, 0, &mUnk_4a4);
+void GrowingBlock::UpdateBoundsFromHeight() {
+    mBoundsRecord.mTop = mHeight + 0x10000;
+    mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mBoundsScale);
 }
 
-BOOL UnkStruct_0218a52c::func_ov111_0218a124() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
-        func_ov111_0218a1b4();
+BOOL GrowingBlock::AdvanceUntilBump() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+    } else if (step != -1) {
+        StartBumpUpIfBumped();
     }
     return TRUE;
 }
 
-BOOL UnkStruct_0218a52c::func_ov111_02189e98() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
+BOOL GrowingBlock::AdvanceBumpUp() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
         mVelocity.y = 0x2800;
         mTimer = 0x100;
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mHeightLevel = mHeight >> 16;
-        mUnk_4d2 = mHeightLevel;
-        s32 v2 = (u8) mHeightLevel;
+        mLevelBeforeBump = mHeightLevel;
+        s32 volume = (u8) mHeightLevel;
         if (mHeightLevel >= 3) {
-            v2 = 2;
+            volume = 2;
         }
-        StartSoundIdWithVolume(0x132, &mPos, v2);
+        StartSoundIdWithVolume(0x132, &mPos, volume);
         mHeightLevel = mHeightLevel + 1;
         if (mHeightLevel >= 3) {
             mHeightLevel = 3;
         }
-        mUnk_4d6 = 1;
-    } else if (v1 != -1) {
+        mBumpingUp = 1;
+    } else if (step != -1) {
         mVelocity.y = mVelocity.y - 0x400;
         if (mVelocity.y <= -0x2000) {
             mVelocity.y = -0x2000;
         }
-        if (mUnk_4d2 != mHeightLevel) {
+        if (mLevelBeforeBump != mHeightLevel) {
             if (mVelocity.y > 0) {
-                mUnk_3f4.mX = mUnk_3f4.mX + 0xe0;
-                if (mUnk_3f4.mX >= 0x1480) {
-                    mUnk_3f4.mX = 0x1480;
+                mBumpScale.mX = mBumpScale.mX + 0xe0;
+                if (mBumpScale.mX >= 0x1480) {
+                    mBumpScale.mX = 0x1480;
                 }
             } else {
-                mUnk_412 = 0;
-                mUnk_3f4.mX = mUnk_3f4.mX - 0xe0;
-                if (mUnk_3f4.mX <= 0x1000) {
-                    mUnk_3f4.mX = 0x1000;
+                mBumpActive = 0;
+                mBumpScale.mX = mBumpScale.mX - 0xe0;
+                if (mBumpScale.mX <= 0x1000) {
+                    mBumpScale.mX = 0x1000;
                 }
             }
-            mUnk_3f4.mY = mUnk_3f4.mX;
+            mBumpScale.mY = mBumpScale.mX;
         }
         AdvancePosByVelocity();
-        func_ov111_0218a1b4();
+        StartBumpUpIfBumped();
         mHeight = mHeight + 0x2000;
         if (mHeight >= gHeightLimits[mHeightLevel]) {
             mHeight = gHeightLimits[mHeightLevel];
         }
         if (mHomeY >= mPos.y) {
-            mUnk_3f4.mX = 0x1000;
-            mUnk_3f4.mY = 0x1000;
-            mUnk_4d6 = 0;
-            if (mUnk_4c8 == 0) {
+            mBumpScale.mX = 0x1000;
+            mBumpScale.mY = 0x1000;
+            mBumpingUp = 0;
+            if (mKeepsHeight == 0) {
                 mPos.y = mHomeY;
-                SetCurrentFunc(&data_ov111_0218a768);
+                SetCurrentFunc(&gGrowingBlockHoldFuncEntry);
             } else if (mHeightLevel == 3) {
                 mPos.y = mHomeY;
                 RequestEnd();
-                PlaneVector v3;
-                v3.mX = mPos.x - 0x8000;
-                v3.mY = mPos.y + 0x10000;
+                PlaneVector tilePos;
+                tilePos.mX = mPos.x - 0x8000;
+                tilePos.mY = mPos.y + 0x10000;
                 for (s32 v4 = 0; v4 < 4; v4++) {
-                    gTileMapView->WriteTileValueFromTable(v3.mX >> 12, -(v3.mY >> 12), 1, 0);
-                    v3.mY = v3.mY + 0x10000;
+                    gTileMapView->WriteTileValueFromTable(tilePos.mX >> 12, -(tilePos.mY >> 12), 1, 0);
+                    tilePos.mY = tilePos.mY + 0x10000;
                 }
             } else {
                 mPos.y = mHomeY;
-                SetCurrentFunc(&data_ov111_0218a768);
+                SetCurrentFunc(&gGrowingBlockHoldFuncEntry);
             }
         }
-        func_ov111_0218a160();
+        UpdateBoundsFromHeight();
     }
     return TRUE;
 }
 
-BOOL UnkStruct_0218a52c::func_ov111_02189df8() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
-        if (mUnk_4c8 == 0) {
+BOOL GrowingBlock::AdvanceHoldThenShrink() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+    } else if (step != -1) {
+        if (mKeepsHeight == 0) {
             if (mTimer != 0) {
                 mTimer = mTimer - 1;
-                func_ov111_0218a1b4();
+                StartBumpUpIfBumped();
             } else {
                 mHeight = mHeight - 0x2000;
                 if (mHeight <= 0) {
                     mHeight = 0;
-                    SetCurrentFunc(&data_ov111_0218a760);
+                    SetCurrentFunc(&gGrowingBlockUntilBumpFuncEntry);
                 } else {
-                    func_ov111_0218a1b4();
+                    StartBumpUpIfBumped();
                 }
             }
         } else {
-            func_ov111_0218a1b4();
+            StartBumpUpIfBumped();
         }
-        func_ov111_0218a160();
+        UpdateBoundsFromHeight();
     }
     return TRUE;
 }
 
-s32 UnkStruct_0218a52c::TryInitOnCreate() {
-    mUnk_4c8 = mUnk_08 & 0xf;
+s32 GrowingBlock::TryInitOnCreate() {
+    mKeepsHeight = mUnk_08 & 0xf;
     mHomeY = mPos.y;
     mUnk_4c0 = 0x1000;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mUnk_4d6 = 0;
+    mBumpingUp = 0;
     mHeightLevel = 0;
     mHeight = 0;
-    mUnk_4a4.x = mScale.x;
-    mUnk_4a4.y = mScale.y;
-    mUnk_4a4.z = mScale.z;
-    mUnk_488.mUnk_10 = RecordContactSlotAndStrikeObject;
-    mUnk_488.mUndersideContactFunc = (Unk020abcfcFn) RecordStrikerSlotAndStartBump;
-    mUnk_488.mSideContactFunc = 0;
-    mUnk_488.mLeft = -0x8000;
-    mUnk_488.mTop = 0x10000;
-    mUnk_488.mRight = 0x8000;
-    mUnk_488.mBottom = 0;
-    mUnk_41c.InitFromRecord(this, &mUnk_488, 0, 0, &mUnk_4a4);
-    mUnk_41c.AddToList();
+    mBoundsScale.x = mScale.x;
+    mBoundsScale.y = mScale.y;
+    mBoundsScale.z = mScale.z;
+    mBoundsRecord.mUnk_10 = RecordContactSlotAndStrikeObject;
+    mBoundsRecord.mUndersideContactFunc = (Unk020abcfcFn) RecordStrikerSlotAndStartBump;
+    mBoundsRecord.mSideContactFunc = 0;
+    mBoundsRecord.mLeft = -0x8000;
+    mBoundsRecord.mTop = 0x10000;
+    mBoundsRecord.mRight = 0x8000;
+    mBoundsRecord.mBottom = 0;
+    mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mBoundsScale);
+    mBounds.AddToList();
     ((BumpingBlock *) this)->ResetBumpState();
     mEndBoundsSize.mX = 0x20;
     mEndBoundsSize.mY = 0x80;
     mBoundsOffset.mX = 0;
     mBoundsOffset.mY = 0x40;
     mUnk_4c4 = 0x8000;
-    mUnk_3f4.mX = 0x1000;
-    mUnk_3f4.mY = 0x1000;
-    SetCurrentFunc(&data_ov111_0218a760);
+    mBumpScale.mX = 0x1000;
+    mBumpScale.mY = 0x1000;
+    SetCurrentFunc(&gGrowingBlockUntilBumpFuncEntry);
     return 1;
 }
 
-BOOL UnkStruct_0218a52c::AdvanceNormalState() {
+BOOL GrowingBlock::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
-    mUnk_41c.RefreshBounds();
-    mUnk_412 = 0;
+    mBounds.RefreshBounds();
+    mBumpActive = 0;
     mUnk_405 = -1;
     mUnk_406 = -1;
     mUnk_407 = -1;
     mUnk_408 = -1;
-    if (func_ov111_0218a1b4_inline(&data_ov111_0218a760)) {
+    if (func_ov111_0218a1b4_inline(&gGrowingBlockUntilBumpFuncEntry)) {
         RequestEndIfOutOfBounds(0);
     }
     return TRUE;
 }
 
-s32 UnkStruct_0218a52c::DrawObject() {
-    Vector v1;
-    Rotation v2(mRotation);
-    v1.x = mPos.x;
-    v1.y = mPos.y;
-    func_ov000_020a04c0(&v1, &v2, 1);
-    AddMainOamEntriesScrolled(data_ov011_0212f180[mUnk_4d6 + 19], v1.x, v1.y + 0x8000, 0x20, 0, 0, &mUnk_3f4, 0, 0, 0);
-    for (s32 v3 = mHeight; v3 > 0; v3 -= 0x10000) {
-        v1.x = mPos.x;
-        v1.y = mPos.y + v3;
-        func_ov000_020a04c0(&v1, &v2, 1);
-        AddMainOamEntriesScrolled(data_ov011_0212f180[19], v1.x, v1.y + 0x8000, 0x20, 0, 0, 0, 0, 0, 0);
+s32 GrowingBlock::DrawObject() {
+    Vector drawPos;
+    Rotation rotation(mRotation);
+    drawPos.x = mPos.x;
+    drawPos.y = mPos.y;
+    func_ov000_020a04c0(&drawPos, &rotation, 1);
+    AddMainOamEntriesScrolled(data_ov011_0212f180[mBumpingUp + 19], drawPos.x, drawPos.y + 0x8000, 0x20, 0, 0,
+                              &mBumpScale, 0, 0, 0);
+    for (s32 height = mHeight; height > 0; height -= 0x10000) {
+        drawPos.x = mPos.x;
+        drawPos.y = mPos.y + height;
+        func_ov000_020a04c0(&drawPos, &rotation, 1);
+        AddMainOamEntriesScrolled(data_ov011_0212f180[19], drawPos.x, drawPos.y + 0x8000, 0x20, 0, 0, 0, 0, 0, 0);
     }
     return 1;
 }
 
-s32 UnkStruct_0218a52c::Release() {
-    mUnk_41c.RemoveFromList();
+s32 GrowingBlock::Release() {
+    mBounds.RemoveFromList();
     return 1;
 }
 
-ProcessKindRecord data_ov111_0218a518 = {{func_ov111_0218a354, 0x52, 0x68}, 0};
+ProcessKindRecord gGrowingBlockRecord = {{CreateGrowingBlock, 0x52, 0x68}, 0};
 const s32 gHeightLimits[4] = {0, 0x10000, 0x20000, 0x30000};
