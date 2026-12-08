@@ -103,7 +103,7 @@ void UnkStruct_020c2740::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *sec
     mAlpha = 31;
     RefreshGridOffsets(&mUnk_48, &mUnk_58);
     UpdateGridNormals();
-    UnkStruct_020c2008 *crossedTarget = NULL;
+    RibbonCharacter *crossedTarget = NULL;
     mScale = Vector(4096, 4096, 4096);
     s32 a2 = 0;
     s32 z = 0;

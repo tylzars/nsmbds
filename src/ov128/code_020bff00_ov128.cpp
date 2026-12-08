@@ -22,73 +22,77 @@ static inline Unk020c2008Fn func_ov128_020fe620_inline();
 static inline Unk020c2008Fn func_ov128_020fe678_inline();
 static inline Unk020c2008Fn func_ov128_020fe688_inline();
 static inline Unk020c2008Fn func_ov128_020fe690_inline();
-static inline void func_ov128_020c18f4_inline(UnkStruct_020c2008 *p);
-static inline BOOL func_ov128_020bff08_inline2(UnkStruct_020c2008 *p);
-static inline BOOL func_ov128_020bff08_inline1(UnkStruct_020c2008 *p);
+static inline void func_ov128_020c18f4_inline(RibbonCharacter *p);
+static inline BOOL func_ov128_020bff08_inline2(RibbonCharacter *p);
+static inline BOOL func_ov128_020bff08_inline1(RibbonCharacter *p);
 static inline Unk020c2008Fn func_ov128_020fe648_inline();
 static inline BOOL func_ov128_020c21d4_inline();
-static inline void func_ov128_020c01bc_inline2(UnkStruct_020c2008 *p);
+static inline void func_ov128_020c01bc_inline2(RibbonCharacter *p);
 static inline Unk020c2008Fn func_ov128_020fe698_inline();
 static inline Unk020c2008Fn func_ov128_020fe660_inline();
-static inline void func_ov128_020c1a24_inline(UnkStruct_020c2008 *p);
+static inline void func_ov128_020c1a24_inline(RibbonCharacter *p);
 static inline Unk020c2008Fn func_ov128_020fe6b0_inline();
 static inline Unk020c2008Fn func_ov128_020fe658_inline();
-static inline BOOL func_ov128_020c1d4c_inline(UnkStruct_020c2008 *p);
+static inline BOOL func_ov128_020c1d4c_inline(RibbonCharacter *p);
 static inline Unk020c2008Fn func_ov128_020fe670_inline();
 static inline Unk020c2008Fn func_ov128_020fe618_inline();
-static inline void func_ov128_020c01bc_inline1(UnkStruct_020c2008 *p);
+static inline void func_ov128_020c01bc_inline1(RibbonCharacter *p);
 static inline Unk020c2008Fn func_ov128_020fe6b8_inline();
 static inline Unk020c2008Fn func_ov128_020fe630_inline();
 
 inline Vector::Vector() {}
 
-UnkStruct_02124a5cD data_ov128_02104d1c(0xd307);
-UnkStruct_021249ecD data_ov128_02104ce4(0xd305);
-UnkStruct_021249ecD data_ov128_02104cfc(0xd300);
-UnkStruct_021249ecD data_ov128_02104cc4(0xd30f);
-UnkStruct_021249ecD data_ov128_02104cdc(0xd303);
-UnkStruct_021249ecD data_ov128_02104ccc(0xd309);
-UnkStruct_021249ecD data_ov128_02104cbc(0xd30e);
+UnkStruct_02124a5cD gRibbonModelFile(0xd307);
+UnkStruct_021249ecD gRibbonJumpAnimationFile(0xd305);
+UnkStruct_021249ecD gRibbonAlternateJumpAnimationFile(0xd300);
+UnkStruct_021249ecD gRibbonWjmpAnimationFile(0xd30f);
+UnkStruct_021249ecD gRibbonHangUpAnimationFile(0xd303);
+UnkStruct_021249ecD gRibbonRollJumpEndAnimationFile(0xd309);
+UnkStruct_021249ecD gRibbonWalkAnimationFile(0xd30e);
 UnkStruct_021249ecD data_ov128_02104cd4(0xd301);
-UnkStruct_021249ecD data_ov128_02104d24(0xd304);
-UnkStruct_021249ecD data_ov128_02104cec(0xd30d);
-NNSG3dResFileHeader *data_ov128_02104cac;
-UnkStruct_021249ecD data_ov128_02104d14(0xd30c);
-static inline BOOL func_ov128_020bff08_inline2(UnkStruct_020c2008 *p) {
-    return p->mHandlerFunc != &UnkStruct_020c2008::SetYToFirstRowHeight;
+UnkStruct_021249ecD gRibbonJmpedAnimationFile(0xd304);
+UnkStruct_021249ecD gRibbonTurnAnimationFile(0xd30d);
+NNSG3dResFileHeader *gRibbonJumpAnimation;
+UnkStruct_021249ecD gRibbonTrnedAnimationFile(0xd30c);
+static inline BOOL func_ov128_020bff08_inline2(RibbonCharacter *p) {
+    return p->mHandlerFunc != &RibbonCharacter::SetYToFirstRowHeight;
 }
-NNSG3dResFileHeader *data_ov128_02104c58;
-s32 data_ov128_020fe614 = 3;
-NNSG3dResFileHeader *data_ov128_02104c64;
+NNSG3dResFileHeader *gRibbonWalkAnimation;
+// starts at 3, lowered when a fall-out ends; at 0 the owner starts its end timer.
+s32 gFallOutsRemaining = 3;
+NNSG3dResFileHeader *gRibbonJmpedAnimation;
 static inline Unk020c2008Fn func_ov128_020fe688_inline() {
-    return &UnkStruct_020c2008::ResetIfBelowBottom;
+    return &RibbonCharacter::ResetIfBelowBottom;
 }
 static s32 data_ov128_unused_05[2] = {1, 1}; // no code reads it; the link drops it
 static inline Unk020c2008Fn func_ov128_020fe690_inline() {
-    return &UnkStruct_020c2008::func_ov128_020c19e8;
+    return &RibbonCharacter::AdvanceMoveRightThenRise;
 }
-NNSG3dResFileHeader **data_ov128_020fe6c8[] = {&data_ov128_02104cac, &data_ov128_02104c84, &data_ov128_02104c68};
+NNSG3dResFileHeader **gRibbonAnimationTable[] = {&gRibbonJumpAnimation, &gRibbonAlternateJumpAnimation,
+                                                 &gRibbonWjmpAnimation};
+// located from the 2jmp2 file object, never read.
 NNSG3dResFileHeader *data_ov128_02104c88;
-NNSG3dResFileHeader *data_ov128_02104c7c;
+NNSG3dResFileHeader *gRibbonTurnAnimation;
 static s32 data_ov128_unused_06[2] = {1, 1}; // no code reads it; the link drops it
-UnkStruct_020c2008 *gArray;
+RibbonCharacter *gArray;
 static inline Unk020c2008Fn func_ov128_020fe618_inline() {
-    return &UnkStruct_020c2008::AdvanceFallingMove;
+    return &RibbonCharacter::AdvanceFallingMove;
 }
-NNSG3dResFileHeader *data_ov128_02104c6c;
-NNSG3dResFileHeader *data_ov128_02104c80;
-static inline void func_ov128_020c01bc_inline1(UnkStruct_020c2008 *p) {
-    if (p->mHandlerFunc == &UnkStruct_020c2008::SetYToFirstRowHeight) {
+NNSG3dResFileHeader *gRibbonRollJumpAnimation;
+NNSG3dResFileHeader *gRibbonHangUpAnimation;
+static inline void func_ov128_020c01bc_inline1(RibbonCharacter *p) {
+    if (p->mHandlerFunc == &RibbonCharacter::SetYToFirstRowHeight) {
         return;
     }
     func_ov128_020c01bc_inline2(p);
 }
 s32 gOffscreenCount;
-s32 data_ov128_02104c9c;
+// objects that left the start state and have not yet fallen out or gone offscreen.
+s32 gActiveCount;
 static s32 data_ov128_unused_01[2] = {1, 1}; // no code reads it; the link drops it
 static inline BOOL func_ov128_020c21d4_inline() {
     for (s32 v1 = 0; v1 < gArrayCount; v1++) {
-        if (gArray[v1].mHandlerFunc != &UnkStruct_020c2008::SetYToFirstRowHeight) {
+        if (gArray[v1].mHandlerFunc != &RibbonCharacter::SetYToFirstRowHeight) {
             return 0;
         }
     }
@@ -96,15 +100,16 @@ static inline BOOL func_ov128_020c21d4_inline() {
 }
 static s32 data_ov128_unused_00[2] = {1, 1}; // no code reads it; the link drops it
 static s32 data_ov128_unused_07[2] = {1, 1}; // no code reads it; the link drops it
-s32 data_ov128_02104c90;
+// objects in the right-side handler or moving offscreen; the owner's side swap is blocked while non-zero.
+s32 gSideSwapBlockCount;
 static inline Unk020c2008Fn func_ov128_020fe648_inline() {
-    return &UnkStruct_020c2008::AdvanceRisingMove;
+    return &RibbonCharacter::AdvanceRisingMove;
 }
-static inline BOOL func_ov128_020bff08_inline1(UnkStruct_020c2008 *p) {
-    return p->mHandlerFunc != &UnkStruct_020c2008::AdvanceFallOut && func_ov128_020bff08_inline2(p);
+static inline BOOL func_ov128_020bff08_inline1(RibbonCharacter *p) {
+    return p->mHandlerFunc != &RibbonCharacter::AdvanceFallOut && func_ov128_020bff08_inline2(p);
 }
-NNSG3dResFileHeader *data_ov128_02104c84;
-static inline void func_ov128_020c1a24_inline(UnkStruct_020c2008 *p) {
+NNSG3dResFileHeader *gRibbonAlternateJumpAnimation;
+static inline void func_ov128_020c1a24_inline(RibbonCharacter *p) {
     p->mGravity = 0;
     p->mPos.y = gHeightByRow[0];
     p->mPos.z = 0;
@@ -115,112 +120,115 @@ static inline void func_ov128_020c1a24_inline(UnkStruct_020c2008 *p) {
     p->mVelocity.y = 0;
     p->mVelocity.z = 0;
     p->mRotation.mAngleY = 16384;
-    p->mModelAndAnimation.StartAnm(data_ov128_02104c58, 0, 0, 2048, 0);
-    if (p->mHandlerFunc != &UnkStruct_020c2008::func_ov128_020c1b08) {
-        data_ov128_02104c9c = data_ov128_02104c9c + 1;
+    p->mModelAndAnimation.StartAnm(gRibbonWalkAnimation, 0, 0, 2048, 0);
+    if (p->mHandlerFunc != &RibbonCharacter::AdvanceMoveToLeftLimitAndTurn) {
+        gActiveCount = gActiveCount + 1;
     }
     p->mHandlerFunc = func_ov128_020fe690_inline();
 }
-NNSG3dResFileHeader *data_ov128_02104cb0;
+NNSG3dResFileHeader *gRibbonRollJumpEndAnimation;
 static inline Unk020c2008Fn func_ov128_020fe6b0_inline() {
-    return &UnkStruct_020c2008::func_ov128_020c1730;
+    return &RibbonCharacter::AdvanceMoveToRightLimitAndTurn;
 }
 s32 gArrayCount;
 static inline Unk020c2008Fn func_ov128_020fe660_inline() {
-    return &UnkStruct_020c2008::func_ov128_020c0824;
+    return &RibbonCharacter::AdvanceRisingMoveWithFrameSounds;
 }
-s16 data_ov128_02104c54;
-NNSG3dResFileHeader *data_ov128_02104c60;
+// row index stored from the owner's side value; a right-side landing or approach on this row ends in
+// StartMoveOffscreen.
+s16 gOffscreenRow;
+NNSG3dResFileHeader *gRibbonStruggleAnimation;
 static inline Unk020c2008Fn func_ov128_020fe6b8_inline() {
-    return &UnkStruct_020c2008::func_ov128_020c164c;
+    return &RibbonCharacter::AdvanceMoveLeftThenRise;
 }
 static inline Unk020c2008Fn func_ov128_020fe6c0_inline() {
-    return &UnkStruct_020c2008::AdvanceMoveOffscreenThenReset;
+    return &RibbonCharacter::AdvanceMoveOffscreenThenReset;
 }
-UnkStruct_021249ecD data_ov128_02104cf4(0xd308);
-UnkStruct_021249ecD data_ov128_02104d04(0xd30b);
+UnkStruct_021249ecD gRibbonRollJumpAnimationFile(0xd308);
+UnkStruct_021249ecD gRibbonStruggleAnimationFile(0xd30b);
+// created with id 0xd30a, not read anywhere in this file.
 UnkStruct_021249ecD data_ov128_02104d0c(0xd30a);
 s32 gHeightByRow[2] = {gInitialHeightByRow.mUnk_00, gInitialHeightByRow.mUnk_04};
 static inline Unk020c2008Fn func_ov128_020fe620_inline() {
-    return &UnkStruct_020c2008::AdvanceFallOut;
+    return &RibbonCharacter::AdvanceFallOut;
 }
 static s32 data_ov128_unused_04[2] = {1, 1}; // no code reads it; the link drops it
 s32 gVelocityYLimit = gInitialVelocityYLimit;
-static inline void func_ov128_020c01bc_inline2(UnkStruct_020c2008 *p) {
-    if (p->mHandlerFunc == &UnkStruct_020c2008::AdvanceMoveOffscreenThenReset) {
+static inline void func_ov128_020c01bc_inline2(RibbonCharacter *p) {
+    if (p->mHandlerFunc == &RibbonCharacter::AdvanceMoveOffscreenThenReset) {
         return;
     }
     p->mGravity = 256;
     p->mVelocity.x = 0;
     p->mVelocity.y = 8192;
     func_ov130_021232a8(341);
-    p->mModelAndAnimation.StartAnm(data_ov128_02104c60, 0, 0, 2048, 0);
+    p->mModelAndAnimation.StartAnm(gRibbonStruggleAnimation, 0, 0, 2048, 0);
     p->mModelAndAnimation.mUnk_90.mUnk_04 = 0;
     p->mHandlerFunc = func_ov128_020fe688_inline();
 }
 s32 gGravity = gInitialGravity;
 s32 gLaunchSpeedX = gInitialLaunchSpeedX;
-s32 data_ov128_02104c74 = data_ov128_020fb2d0;
-const Vec3 data_ov128_020fb2ec = {0x2000, 0x2000, 0x2000};
+s32 gLaunchSpeedY = gInitialLaunchSpeedY;
+const Vec3 gRibbonModelDrawScale = {0x2000, 0x2000, 0x2000};
 static inline Unk020c2008Fn func_ov128_020fe658_inline() {
-    return &UnkStruct_020c2008::SetYToFirstRowHeight;
+    return &RibbonCharacter::SetYToFirstRowHeight;
 }
 static s32 data_ov128_unused_02[2] = {1, 1}; // no code reads it; the link drops it
-s32 data_ov128_02104c78 = data_ov128_020fb2dc;
+s32 gMaxSpeedY = gInitialMaxSpeedY;
 static inline Unk020c2008Fn func_ov128_020fe670_inline() {
-    return &UnkStruct_020c2008::func_ov128_020c1b08;
+    return &RibbonCharacter::AdvanceMoveToLeftLimitAndTurn;
 }
-NNSG3dResFileHeader *data_ov128_02104c68;
-const s32 data_ov128_020fb2d0 = 0x4800;
+NNSG3dResFileHeader *gRibbonWjmpAnimation;
+const s32 gInitialLaunchSpeedY = 0x4800;
 const Unk020fb2f8 gStartPositions[6] = {{-0x50000, 0x100000, 0}, {-0x30000, 0x100000, 0}, {0x10000, 0x100000, 0},
                                         {0x10000, 0x100000, 0},  {0x30000, 0x100000, 0},  {0x50000, 0x100000, 0}};
 const s32 gInitialGravity = 0xe0;
 static inline Unk020c2008Fn func_ov128_020fe630_inline() {
-    return &UnkStruct_020c2008::AdvanceRisingMove;
+    return &RibbonCharacter::AdvanceRisingMove;
 }
 const s32 gInitialVelocityYLimit = -0x2400;
-const s32 data_ov128_020fb2dc = 0x5400;
+const s32 gInitialMaxSpeedY = 0x5400;
 static s32 data_ov128_unused_03[2] = {1, 1}; // no code reads it; the link drops it
-static inline BOOL func_ov128_020c1d4c_inline(UnkStruct_020c2008 *p) {
-    return p->mHandlerFunc == &UnkStruct_020c2008::SetYToFirstRowHeight;
+static inline BOOL func_ov128_020c1d4c_inline(RibbonCharacter *p) {
+    return p->mHandlerFunc == &RibbonCharacter::SetYToFirstRowHeight;
 }
 static inline Unk020c2008Fn func_ov128_020fe678_inline() {
-    return &UnkStruct_020c2008::AdvanceLandOnRow;
+    return &RibbonCharacter::AdvanceLandOnRow;
 }
 const s32 gInitialLaunchSpeedX = 0xc00;
 s32 gStartPositionIndex;
 const Unk020fb2e4 gInitialHeightByRow = {0x28000, -0x98000};
-NNSG3dResFileHeader *data_ov128_02104c8c;
+NNSG3dResFileHeader *gRibbonTrnedAnimation;
 static inline Unk020c2008Fn func_ov128_020fe698_inline() {
-    return &UnkStruct_020c2008::AdvanceApproachRowHeight;
+    return &RibbonCharacter::AdvanceApproachRowHeight;
 }
 const s32 data_ov128_020fb2cc = 0x14;
-static inline void func_ov128_020c18f4_inline(UnkStruct_020c2008 *p) {
+static inline void func_ov128_020c18f4_inline(RibbonCharacter *p) {
     p->mGravity = 0;
     p->mPos.y = gHeightByRow[p->mRow];
     p->mPos.z = 0;
     p->mVelocity.x = 0;
     p->mVelocity.y = 0;
     p->mVelocity.z = 0;
-    if (p->mHandlerFunc == &UnkStruct_020c2008::AdvanceLandOnRow) {
-        p->mModelAndAnimation.StartAnm(data_ov128_02104c64, 0, 0x40000000, 2048, 0);
+    if (p->mHandlerFunc == &RibbonCharacter::AdvanceLandOnRow) {
+        p->mModelAndAnimation.StartAnm(gRibbonJmpedAnimation, 0, 0x40000000, 2048, 0);
     } else {
-        p->mModelAndAnimation.StartAnm(data_ov128_02104c58, 0, 0, 2048, 0);
+        p->mModelAndAnimation.StartAnm(gRibbonWalkAnimation, 0, 0, 2048, 0);
     }
-    data_ov128_02104c90 = data_ov128_02104c90 + 1;
+    gSideSwapBlockCount = gSideSwapBlockCount + 1;
     p->mHandlerFunc = func_ov128_020fe6b0_inline();
 }
 
-BOOL UnkStruct_020c2008::TryInitArray(s32 b) {
-    gArrayCount = b;
+BOOL RibbonCharacter::TryInitArray(s32 arrayCount) {
+    gArrayCount = arrayCount;
     gArray = this;
-    for (s32 c = 0; c < gArrayCount; c++) {
-        if (gArray[c].TryInitModelAndAnimation() == 0) {
+    for (s32 index = 0; index < gArrayCount; index++) {
+        if (gArray[index].TryInitModelAndAnimation() == FALSE) {
             return FALSE;
         }
-        UnkStruct_020c2008 *d = &gArray[c];
-        if (c < 5) {
-            gRibbonTargets[c] = d;
+        RibbonCharacter *slot = &gArray[index];
+        if (index < 5) {
+            gRibbonTargets[index] = slot;
         }
     }
     return TRUE;
@@ -239,20 +247,20 @@ void RefreshSpeedsFromSquared(s32 squared) {
     gVelocityYLimit = ((s64) root * -9216 + 0x800) >> 12;
     gGravity = ((s64) squared * 224 + 0x800) >> 12;
     gLaunchSpeedX = ((s64) root * 3072 + 0x800) >> 12;
-    data_ov128_02104c74 = ((s64) root * 18432 + 0x800) >> 12;
-    data_ov128_02104c78 = ((s64) root * 21504 + 0x800) >> 12;
+    gLaunchSpeedY = ((s64) root * 18432 + 0x800) >> 12;
+    gMaxSpeedY = ((s64) root * 21504 + 0x800) >> 12;
 }
 
-void ResetArrayAndSpeeds(u32 a, s32 heightOffset) {
-    RefreshSpeedsFromSquared((a % 5 + a / 5) * 336 + 4096);
+void ResetArrayAndSpeeds(u32 valueTens, s32 heightOffset) {
+    RefreshSpeedsFromSquared((valueTens % 5 + valueTens / 5) * 336 + 4096);
     RefreshHeightByRow(heightOffset);
-    data_ov128_020fe614 = 3;
+    gFallOutsRemaining = 3;
     gOffscreenCount = 0;
-    data_ov128_02104c9c = 0;
-    data_ov128_02104c90 = 0;
-    for (s32 c = 0; c < gArrayCount; c++) {
-        gArray[c].ResetToStart();
-        gArray[c].RefreshModelMatrix();
+    gActiveCount = 0;
+    gSideSwapBlockCount = 0;
+    for (s32 index = 0; index < gArrayCount; index++) {
+        gArray[index].ResetToStart();
+        gArray[index].RefreshModelMatrix();
     }
     ResetFallMarkers(0, NULL);
 }
@@ -261,7 +269,7 @@ void AdvanceArray(void) {
     for (s32 index = 0; index < gArrayCount; index++) {
         gArray[index].AdvanceHandlerAndMove();
     }
-    if (data_ov128_02104c90 != 0) {
+    if (gSideSwapBlockCount != 0) {
         UnkStruct_020ee494::BlockSideSwap();
     } else {
         UnkStruct_020ee494::UnblockSideSwap();
@@ -269,93 +277,93 @@ void AdvanceArray(void) {
     AdvanceFallMarkers();
 }
 
-void func_ov128_020c22e4(void) {
-    Vector a(0, 0, -4088);
-    RotateYZ(a, 8192);
-    RotateXZ(a, 0);
+void WriteLightsAndDrawArrayAndMarkers(void) {
+    Vector firstLightDirection(0, 0, -4088);
+    RotateYZ(firstLightDirection, 8192);
+    RotateXZ(firstLightDirection, 0);
     NNS_G3dGlbLightColor(0, 0x7fff);
-    NNS_G3dGlbLightVector(0, a.x, a.y, a.z);
-    Vector b(0, 0, -4088);
-    RotateYZ(b, -8192);
+    NNS_G3dGlbLightVector(0, firstLightDirection.x, firstLightDirection.y, firstLightDirection.z);
+    Vector secondLightDirection(0, 0, -4088);
+    RotateYZ(secondLightDirection, -8192);
     NNS_G3dGlbLightColor(0, 0x7fff);
-    NNS_G3dGlbLightVector(0, b.x, b.y, b.z);
-    for (s32 c = 0; c < gArrayCount; c++) {
-        gArray[c].func_ov128_020bffb8();
+    NNS_G3dGlbLightVector(0, secondLightDirection.x, secondLightDirection.y, secondLightDirection.z);
+    for (s32 index = 0; index < gArrayCount; index++) {
+        gArray[index].DrawWithScaleWrapper();
     }
     DrawFallMarkers();
 }
 
-void func_ov128_020c225c(void) {
+void StartArrayLaunchUp(void) {
     s32 i = 0;
     gGravity = 256;
     gVelocityYLimit = -18432;
     for (; i < gArrayCount; i++) {
-        gArray[i].func_ov128_020c01bc();
+        gArray[i].StartLaunchUpThenReset();
         gArray[i].RefreshModelMatrix();
     }
 }
 
-BOOL func_ov128_020c21d4(void) {
+BOOL IsEveryArrayEntryAtStart(void) {
     return func_ov128_020c21d4_inline();
 }
 
-UnkStruct_020c2008::UnkStruct_020c2008() {}
+RibbonCharacter::RibbonCharacter() {}
 
-UnkStruct_020c2008::~UnkStruct_020c2008() {
-    func_0204430c(&data_ov128_02104d1c);
-    func_0204430c(&data_ov128_02104ce4);
-    func_0204430c(&data_ov128_02104cfc);
-    func_0204430c(&data_ov128_02104cc4);
-    func_0204430c(&data_ov128_02104cdc);
-    func_0204430c(&data_ov128_02104ccc);
-    func_0204430c(&data_ov128_02104cbc);
+RibbonCharacter::~RibbonCharacter() {
+    func_0204430c(&gRibbonModelFile);
+    func_0204430c(&gRibbonJumpAnimationFile);
+    func_0204430c(&gRibbonAlternateJumpAnimationFile);
+    func_0204430c(&gRibbonWjmpAnimationFile);
+    func_0204430c(&gRibbonHangUpAnimationFile);
+    func_0204430c(&gRibbonRollJumpEndAnimationFile);
+    func_0204430c(&gRibbonWalkAnimationFile);
     func_0204430c(&data_ov128_02104cd4);
-    func_0204430c(&data_ov128_02104d24);
-    func_0204430c(&data_ov128_02104cec);
-    func_0204430c(&data_ov128_02104d14);
-    func_0204430c(&data_ov128_02104cf4);
-    func_0204430c(&data_ov128_02104d04);
-    data_ov128_02104cac = 0;
-    data_ov128_02104c84 = 0;
-    data_ov128_02104c68 = 0;
-    data_ov128_02104c80 = 0;
-    data_ov128_02104cb0 = 0;
-    data_ov128_02104c58 = 0;
-    data_ov128_02104c88 = 0;
-    data_ov128_02104c64 = 0;
-    data_ov128_02104c7c = 0;
-    data_ov128_02104c8c = 0;
-    data_ov128_02104c6c = 0;
-    data_ov128_02104c60 = 0;
+    func_0204430c(&gRibbonJmpedAnimationFile);
+    func_0204430c(&gRibbonTurnAnimationFile);
+    func_0204430c(&gRibbonTrnedAnimationFile);
+    func_0204430c(&gRibbonRollJumpAnimationFile);
+    func_0204430c(&gRibbonStruggleAnimationFile);
+    gRibbonJumpAnimation = NULL;
+    gRibbonAlternateJumpAnimation = NULL;
+    gRibbonWjmpAnimation = NULL;
+    gRibbonHangUpAnimation = NULL;
+    gRibbonRollJumpEndAnimation = NULL;
+    gRibbonWalkAnimation = NULL;
+    data_ov128_02104c88 = NULL;
+    gRibbonJmpedAnimation = NULL;
+    gRibbonTurnAnimation = NULL;
+    gRibbonTrnedAnimation = NULL;
+    gRibbonRollJumpAnimation = NULL;
+    gRibbonStruggleAnimation = NULL;
 }
 
-BOOL UnkStruct_020c2008::TryInitModelAndAnimation() {
-    NNSG3dResFileHeader *a = func_ov130_02124a00(&data_ov128_02104d1c);
-    data_ov128_02104cac = func_ov130_021249cc(&data_ov128_02104ce4);
-    data_ov128_02104c84 = func_ov130_021249cc(&data_ov128_02104cfc);
-    data_ov128_02104c68 = func_ov130_021249cc(&data_ov128_02104cc4);
-    data_ov128_02104c80 = func_ov130_021249cc(&data_ov128_02104cdc);
-    data_ov128_02104cb0 = func_ov130_021249cc(&data_ov128_02104ccc);
-    data_ov128_02104c58 = func_ov130_021249cc(&data_ov128_02104cbc);
+BOOL RibbonCharacter::TryInitModelAndAnimation() {
+    NNSG3dResFileHeader *modelHeader = func_ov130_02124a00(&gRibbonModelFile);
+    gRibbonJumpAnimation = func_ov130_021249cc(&gRibbonJumpAnimationFile);
+    gRibbonAlternateJumpAnimation = func_ov130_021249cc(&gRibbonAlternateJumpAnimationFile);
+    gRibbonWjmpAnimation = func_ov130_021249cc(&gRibbonWjmpAnimationFile);
+    gRibbonHangUpAnimation = func_ov130_021249cc(&gRibbonHangUpAnimationFile);
+    gRibbonRollJumpEndAnimation = func_ov130_021249cc(&gRibbonRollJumpEndAnimationFile);
+    gRibbonWalkAnimation = func_ov130_021249cc(&gRibbonWalkAnimationFile);
     data_ov128_02104c88 = func_ov130_021249cc(&data_ov128_02104cd4);
-    data_ov128_02104c64 = func_ov130_021249cc(&data_ov128_02104d24);
-    data_ov128_02104c7c = func_ov130_021249cc(&data_ov128_02104cec);
-    data_ov128_02104c8c = func_ov130_021249cc(&data_ov128_02104d14);
-    data_ov128_02104c6c = func_ov130_021249cc(&data_ov128_02104cf4);
-    data_ov128_02104c60 = func_ov130_021249cc(&data_ov128_02104d04);
-    BOOL b = mModelAndAnimation.TryInitModelAndAnm(a, data_ov128_02104c58, 0, 0, 0);
+    gRibbonJmpedAnimation = func_ov130_021249cc(&gRibbonJmpedAnimationFile);
+    gRibbonTurnAnimation = func_ov130_021249cc(&gRibbonTurnAnimationFile);
+    gRibbonTrnedAnimation = func_ov130_021249cc(&gRibbonTrnedAnimationFile);
+    gRibbonRollJumpAnimation = func_ov130_021249cc(&gRibbonRollJumpAnimationFile);
+    gRibbonStruggleAnimation = func_ov130_021249cc(&gRibbonStruggleAnimationFile);
+    BOOL result = mModelAndAnimation.TryInitModelAndAnm(modelHeader, gRibbonWalkAnimation, 0, 0, 0);
     mAnimationIndex = 0;
-    if (data_ov128_0210438c != 0) {
-        data_ov128_0210438c->ProjectToScreen(&mPos, &mUnk_64);
+    if (data_ov128_0210438c != NULL) {
+        data_ov128_0210438c->ProjectToScreen(&mPos, &mScreenPosX);
     }
     mGravity = 0;
     NNS_G3dMdlSetMdlDiffAll(mModelAndAnimation.mUnk_58, 0x6bff);
     NNS_G3dMdlSetMdlAmbAll(mModelAndAnimation.mUnk_58, 0x21d);
     ResetToStart();
-    return b;
+    return result;
 }
 
-void UnkStruct_020c2008::ResetToStart() {
+void RibbonCharacter::ResetToStart() {
     mPos.y = gHeightByRow[0];
     mPos.x = -589824;
     mPos.z = 0;
@@ -363,45 +371,45 @@ void UnkStruct_020c2008::ResetToStart() {
     mVelocity.y = (s32) data_0208b748.mUnk_08;
     mVelocity.z = (s32) data_0208b748.mUnk_0c;
     mGravity = 0;
-    mModelAndAnimation.StartAnm(data_ov128_02104c58, 0, 0, 2048, 0);
+    mModelAndAnimation.StartAnm(gRibbonWalkAnimation, 0, 0, 2048, 0);
     mHandlerFunc = func_ov128_020fe658_inline();
 }
 
-void UnkStruct_020c2008::SetYToFirstRowHeight() {
+void RibbonCharacter::SetYToFirstRowHeight() {
     mPos.y = gHeightByRow[0];
 }
 
-BOOL UnkStruct_020c2008::func_ov128_020c1d4c() {
+BOOL RibbonCharacter::IsAtStart() {
     return func_ov128_020c1d4c_inline(this);
 }
 
-void UnkStruct_020c2008::func_ov128_020c1cd4() {
+void RibbonCharacter::StartMoveToLeftLimit() {
     mGravity = 0;
     mPos.y = gHeightByRow[0];
     mPos.z = 0;
     mVelocity.x = 0;
     mVelocity.y = 0;
     mVelocity.z = 0;
-    mModelAndAnimation.StartAnm(data_ov128_02104c64, 0, 0x40000000, 2048, 0);
+    mModelAndAnimation.StartAnm(gRibbonJmpedAnimation, 0, 0x40000000, 2048, 0);
     mHandlerFunc = func_ov128_020fe670_inline();
 }
 
-void UnkStruct_020c2008::func_ov128_020c1b08() {
+void RibbonCharacter::AdvanceMoveToLeftLimitAndTurn() {
     mPos.y = gHeightByRow[0];
-    if (mModelAndAnimation.mUnk_a0 == func_0205a70c(data_ov128_02104d24.mData, 0)) {
+    if (mModelAndAnimation.mUnk_a0 == func_0205a70c(gRibbonJmpedAnimationFile.mData, 0)) {
         if (mModelAndAnimation.mUnk_90.func_0201fe34() != 0) {
-            mModelAndAnimation.StartAnm(data_ov128_02104c58, 0, 0, 2048, 0);
+            mModelAndAnimation.StartAnm(gRibbonWalkAnimation, 0, 0, 2048, 0);
             return;
         }
     }
-    if (mModelAndAnimation.mUnk_a0 == func_0205a70c(data_ov128_02104cbc.mData, 0)) {
+    if (mModelAndAnimation.mUnk_a0 == func_0205a70c(gRibbonWalkAnimationFile.mData, 0)) {
         if (mVelocity.x < 0) {
             if (mPos.x >= -458752) {
                 return;
             }
             mPos.x = -458752;
             mVelocity.x = 0;
-            mModelAndAnimation.StartAnm(data_ov128_02104c7c, 0, 0x40000000, 2048, 0);
+            mModelAndAnimation.StartAnm(gRibbonTurnAnimation, 0, 0x40000000, 2048, 0);
             return;
         }
         if (func_020433f8(&mRotation.mAngleY, -16384, 2048) != 0) {
@@ -409,26 +417,26 @@ void UnkStruct_020c2008::func_ov128_020c1b08() {
         }
         return;
     }
-    if (mModelAndAnimation.mUnk_a0 == func_0205a70c(data_ov128_02104cec.mData, 0)) {
+    if (mModelAndAnimation.mUnk_a0 == func_0205a70c(gRibbonTurnAnimationFile.mData, 0)) {
         if (mModelAndAnimation.mUnk_90.func_0201fe34() != 0) {
-            mModelAndAnimation.StartAnm(data_ov128_02104c8c, 0, 0x40000000, 2048, 0);
+            mModelAndAnimation.StartAnm(gRibbonTrnedAnimation, 0, 0x40000000, 2048, 0);
             return;
         }
     }
-    if (mModelAndAnimation.mUnk_a0 != func_0205a70c(data_ov128_02104d14.mData, 0)) {
+    if (mModelAndAnimation.mUnk_a0 != func_0205a70c(gRibbonTrnedAnimationFile.mData, 0)) {
         return;
     }
     if (mModelAndAnimation.mUnk_90.func_0201fe34() == 0) {
         return;
     }
-    func_ov128_020c1a24();
+    StartMoveRight();
 }
 
-void UnkStruct_020c2008::func_ov128_020c1a24() {
+void RibbonCharacter::StartMoveRight() {
     func_ov128_020c1a24_inline(this);
 }
 
-void UnkStruct_020c2008::func_ov128_020c19e8() {
+void RibbonCharacter::AdvanceMoveRightThenRise() {
     mPos.y = gHeightByRow[0];
     if (mPos.x <= -376840) {
         return;
@@ -436,26 +444,26 @@ void UnkStruct_020c2008::func_ov128_020c19e8() {
     StartRisingMove();
 }
 
-void UnkStruct_020c2008::func_ov128_020c18f4() {
+void RibbonCharacter::StartMoveToRightLimit() {
     func_ov128_020c18f4_inline(this);
 }
 
-void UnkStruct_020c2008::func_ov128_020c1730() {
+void RibbonCharacter::AdvanceMoveToRightLimitAndTurn() {
     mPos.y = gHeightByRow[mRow];
-    if (mModelAndAnimation.mUnk_a0 == func_0205a70c(data_ov128_02104d24.mData, 0)) {
+    if (mModelAndAnimation.mUnk_a0 == func_0205a70c(gRibbonJmpedAnimationFile.mData, 0)) {
         if (mModelAndAnimation.mUnk_90.func_0201fe34() != 0) {
-            mModelAndAnimation.StartAnm(data_ov128_02104c58, 0, 0, 2048, 0);
+            mModelAndAnimation.StartAnm(gRibbonWalkAnimation, 0, 0, 2048, 0);
             return;
         }
     }
-    if (mModelAndAnimation.mUnk_a0 == func_0205a70c(data_ov128_02104cbc.mData, 0)) {
+    if (mModelAndAnimation.mUnk_a0 == func_0205a70c(gRibbonWalkAnimationFile.mData, 0)) {
         if (mVelocity.x > 0) {
             if (mPos.x <= 458752) {
                 return;
             }
             mPos.x = 458752;
             mVelocity.x = 0;
-            mModelAndAnimation.StartAnm(data_ov128_02104c7c, 0, 0x40000000, 2048, 0);
+            mModelAndAnimation.StartAnm(gRibbonTurnAnimation, 0, 0x40000000, 2048, 0);
             return;
         }
         if (func_020433f8(&mRotation.mAngleY, 16384, 2048) != 0) {
@@ -463,22 +471,22 @@ void UnkStruct_020c2008::func_ov128_020c1730() {
         }
         return;
     }
-    if (mModelAndAnimation.mUnk_a0 == func_0205a70c(data_ov128_02104cec.mData, 0)) {
+    if (mModelAndAnimation.mUnk_a0 == func_0205a70c(gRibbonTurnAnimationFile.mData, 0)) {
         if (mModelAndAnimation.mUnk_90.func_0201fe34() != 0) {
-            mModelAndAnimation.StartAnm(data_ov128_02104c8c, 0, 0x40000000, 2048, 0);
+            mModelAndAnimation.StartAnm(gRibbonTrnedAnimation, 0, 0x40000000, 2048, 0);
             return;
         }
     }
-    if (mModelAndAnimation.mUnk_a0 != func_0205a70c(data_ov128_02104d14.mData, 0)) {
+    if (mModelAndAnimation.mUnk_a0 != func_0205a70c(gRibbonTrnedAnimationFile.mData, 0)) {
         return;
     }
     if (mModelAndAnimation.mUnk_90.func_0201fe34() == 0) {
         return;
     }
-    func_ov128_020c16a0();
+    StartMoveLeft();
 }
 
-void UnkStruct_020c2008::func_ov128_020c16a0() {
+void RibbonCharacter::StartMoveLeft() {
     mGravity = 0;
     mPos.y = gHeightByRow[mRow];
     mPos.z = 0;
@@ -486,55 +494,55 @@ void UnkStruct_020c2008::func_ov128_020c16a0() {
     mVelocity.y = 0;
     mVelocity.z = 0;
     mRotation.mAngleY = -16384;
-    mModelAndAnimation.StartAnm(data_ov128_02104c58, 0, 0, 2048, 0);
+    mModelAndAnimation.StartAnm(gRibbonWalkAnimation, 0, 0, 2048, 0);
     mHandlerFunc = func_ov128_020fe6b8_inline();
 }
 
-void UnkStruct_020c2008::func_ov128_020c164c() {
+void RibbonCharacter::AdvanceMoveLeftThenRise() {
     mPos.y = gHeightByRow[mRow];
     if (mPos.x >= 376824) {
         return;
     }
-    data_ov128_02104c90 = data_ov128_02104c90 - 1;
+    gSideSwapBlockCount = gSideSwapBlockCount - 1;
     StartRisingMove();
 }
 
-void UnkStruct_020c2008::StartFallingMove() {
+void RibbonCharacter::StartFallingMove() {
     mHandlerFunc = func_ov128_020fe618_inline();
     AdvanceFallingMove();
 }
 
-void UnkStruct_020c2008::AdvanceFallingMove() {
+void RibbonCharacter::AdvanceFallingMove() {
     if (mRibbonContactKind == 1) {
-        func_ov128_020c0ff0();
+        StartImpulseMove();
         return;
     }
     if (mRibbonContactKind == 2) {
-        func_ov128_020c0abc();
+        StartImpulseMoveWithEmitters();
         return;
     }
-    data_ov128_0210438c->ProjectToScreen(&mPos, &mUnk_64);
-    s32 a = mPos.x;
-    if ((a < -376832 && mVelocity.x < 0) || (a > 376832 && mVelocity.x > 0)) {
-        s32 b = mPos.y;
-        if (b > gHeightByRow[0]) {
+    data_ov128_0210438c->ProjectToScreen(&mPos, &mScreenPosX);
+    s32 currentX = mPos.x;
+    if ((currentX < -376832 && mVelocity.x < 0) || (currentX > 376832 && mVelocity.x > 0)) {
+        s32 currentY = mPos.y;
+        if (currentY > gHeightByRow[0]) {
             mRow = 0;
             StartLandOnRow();
             return;
         }
-        if (b > gHeightByRow[0] - 131072) {
-            if (a > 0) {
+        if (currentY > gHeightByRow[0] - 131072) {
+            if (currentX > 0) {
                 mRow = 0;
                 StartApproachRowHeight();
                 return;
             }
-        } else if (a > 0 && b < gHeightByRow[1] + 196608) {
-            if (b > gHeightByRow[1]) {
+        } else if (currentX > 0 && currentY < gHeightByRow[1] + 196608) {
+            if (currentY > gHeightByRow[1]) {
                 mRow = 1;
                 StartLandOnRow();
                 return;
             }
-            if (b > gHeightByRow[1] - 131072) {
+            if (currentY > gHeightByRow[1] - 131072) {
                 mRow = 1;
                 StartApproachRowHeight();
                 return;
@@ -546,36 +554,36 @@ void UnkStruct_020c2008::AdvanceFallingMove() {
         ClearRibbonContactKind();
         mVelocity.x *= -1;
     }
-    s32 c = mVelocity.x;
-    if (c > 16384) {
+    s32 currentVelocityX = mVelocity.x;
+    if (currentVelocityX > 16384) {
         func_020433f8(&mRotation.mAngleY, 16384, 3072);
-    } else if (c < -32768) {
+    } else if (currentVelocityX < -32768) {
         func_020433f8(&mRotation.mAngleY, -16384, 3072);
     } else {
-        func_020433f8(&mRotation.mAngleY, (s16) c, 3072);
+        func_020433f8(&mRotation.mAngleY, (s16) currentVelocityX, 3072);
     }
     if (mPos.y < -819200) {
         StartFallOut();
     }
 }
 
-void UnkStruct_020c2008::StartFallOut() {
-    if (data_ov128_020fe614 > 1) {
+void RibbonCharacter::StartFallOut() {
+    if (gFallOutsRemaining > 1) {
         func_ov130_02123270(342, mPos.x + 524288);
     } else {
         func_ov130_021232a8(341);
     }
-    mModelAndAnimation.StartAnm(data_ov128_02104c60, 0, 0, 2048, 0);
+    mModelAndAnimation.StartAnm(gRibbonStruggleAnimation, 0, 0, 2048, 0);
     mTimer = 40;
     mHandlerFunc = func_ov128_020fe620_inline();
 }
 
-void UnkStruct_020c2008::AdvanceFallOut() {
+void RibbonCharacter::AdvanceFallOut() {
     mTimer = mTimer - 1;
     if (mTimer == 0) {
-        AddFallMarker(mUnk_64, 192);
-        data_ov128_02104c9c = data_ov128_02104c9c - 1;
-        ApproachTargetValue(&data_ov128_020fe614, 0, 1);
+        AddFallMarker(mScreenPosX, 192);
+        gActiveCount = gActiveCount - 1;
+        ApproachTargetValue(&gFallOutsRemaining, 0, 1);
         func_ov130_021232a8(245);
         ResetToStart();
         return;
@@ -588,91 +596,92 @@ void UnkStruct_020c2008::AdvanceFallOut() {
     }
 }
 
-void UnkStruct_020c2008::StartRisingMove() {
+void RibbonCharacter::StartRisingMove() {
     mGravity = gGravity;
     mVelocity.x = gLaunchSpeedX + AdvanceRandomAndSetCallerShifted();
     if (mPos.x > 0) {
         mVelocity.x = -mVelocity.x;
     }
-    mVelocity.y = mVelocity.y + (s32) (((s64) data_ov128_02104c74 * 2048 + 0x800) >> 12);
+    mVelocity.y = mVelocity.y + (s32) (((s64) gLaunchSpeedY * 2048 + 0x800) >> 12);
     ClearRibbonContactKind();
     mAnimationIndex = 0;
-    mModelAndAnimation.StartAnm(*data_ov128_020fe6c8[mAnimationIndex], 0, 0x40000000, 2048, 0);
+    mModelAndAnimation.StartAnm(*gRibbonAnimationTable[mAnimationIndex], 0, 0x40000000, 2048, 0);
     mModelAndAnimation.mUnk_90.mUnk_04 = 0;
     func_ov128_020bb608(0, mAnimationIndex, mPos.x);
     mHandlerFunc = func_ov128_020fe630_inline();
     AdvanceRisingMove();
 }
 
-void UnkStruct_020c2008::func_ov128_020c0ff0() {
-    s32 a = mCrossOffset;
-    s32 b = mCrossHalfLength;
-    if (a < 0) {
-        a = -a;
+void RibbonCharacter::StartImpulseMove() {
+    s32 offsetMagnitude = mCrossOffset;
+    s32 halfLength = mCrossHalfLength;
+    if (offsetMagnitude < 0) {
+        offsetMagnitude = -offsetMagnitude;
     }
     Vector *p1 = &mCrossDirection;
-    Vector d(*p1);
+    Vector contactVector(*p1);
     {
-        Vector e = d.ComputeMultiplied((s32) (((s64) func_ov128_020c0abc_inline2(mVelocity, d) * 4608 + 0x800) >> 12));
-        func_ov128_020c0abc_inline(mVelocity, e);
+        Vector removedPart = contactVector.ComputeMultiplied(
+            (s32) (((s64) func_ov128_020c0abc_inline2(mVelocity, contactVector) * 4608 + 0x800) >> 12));
+        func_ov128_020c0abc_inline(mVelocity, removedPart);
     }
-    s32 c = FX_Div(b, b + a);
+    s32 crossShare = FX_Div(halfLength, halfLength + offsetMagnitude);
     mGravity = gGravity;
     {
-        Vector f = d.ComputeMultiplied((s32) (((s64) data_ov128_02104c74 * c + 0x800) >> 12));
-        func_ov000_020a0aac_inline(mVelocity, f);
+        Vector impulse = contactVector.ComputeMultiplied((s32) (((s64) gLaunchSpeedY * crossShare + 0x800) >> 12));
+        func_ov000_020a0aac_inline(mVelocity, impulse);
     }
-    s32 j = mVelocity.x;
-    if (j < -4096) {
-        j = -4096;
-    } else if (j > 4096) {
-        j = 4096;
+    s32 clampedVelocityX = mVelocity.x;
+    if (clampedVelocityX < -4096) {
+        clampedVelocityX = -4096;
+    } else if (clampedVelocityX > 4096) {
+        clampedVelocityX = 4096;
     }
-    mVelocity.x = j;
-    s32 k = data_ov128_02104c74 >> 2;
-    if (mVelocity.y >= k) {
-        k = mVelocity.y;
+    mVelocity.x = clampedVelocityX;
+    s32 minVelocityY = gLaunchSpeedY >> 2;
+    if (mVelocity.y >= minVelocityY) {
+        minVelocityY = mVelocity.y;
     }
-    mVelocity.y = k;
+    mVelocity.y = minVelocityY;
     ClearRibbonContactKind();
     if (mAnimationIndex != 0) {
         mAnimationIndex = 0;
     } else {
         mAnimationIndex = 1;
     }
-    mModelAndAnimation.StartAnm(*data_ov128_020fe6c8[mAnimationIndex], 0, 0x40000000, 2048, 0);
+    mModelAndAnimation.StartAnm(*gRibbonAnimationTable[mAnimationIndex], 0, 0x40000000, 2048, 0);
     mModelAndAnimation.mUnk_90.mUnk_04 = 0;
     func_ov128_020bb608(0, mAnimationIndex, mPos.x);
     mHandlerFunc = func_ov128_020fe648_inline();
     AdvanceRisingMove();
 }
-void UnkStruct_020c2008::AdvanceRisingMove() {
+void RibbonCharacter::AdvanceRisingMove() {
     if (mVelocity.y <= 0) {
         StartFallingMove();
         return;
     }
-    data_ov128_0210438c->ProjectToScreen(&mPos, &mUnk_64);
-    s32 a = mPos.x;
-    if ((a < -376832 && mVelocity.x < 0) || (a > 376832 && mVelocity.x > 0)) {
-        s32 b = mPos.y;
-        if (b > gHeightByRow[0]) {
+    data_ov128_0210438c->ProjectToScreen(&mPos, &mScreenPosX);
+    s32 currentX = mPos.x;
+    if ((currentX < -376832 && mVelocity.x < 0) || (currentX > 376832 && mVelocity.x > 0)) {
+        s32 currentY = mPos.y;
+        if (currentY > gHeightByRow[0]) {
             mRow = 0;
             StartLandOnRow();
             return;
         }
-        if (b > gHeightByRow[0] - 131072) {
-            if (a > 0) {
+        if (currentY > gHeightByRow[0] - 131072) {
+            if (currentX > 0) {
                 mRow = 0;
                 StartApproachRowHeight();
                 return;
             }
-        } else if (a > 0 && b < gHeightByRow[1] + 196608) {
-            if (b > gHeightByRow[1]) {
+        } else if (currentX > 0 && currentY < gHeightByRow[1] + 196608) {
+            if (currentY > gHeightByRow[1]) {
                 mRow = 1;
                 StartLandOnRow();
                 return;
             }
-            if (b > gHeightByRow[1] - 131072) {
+            if (currentY > gHeightByRow[1] - 131072) {
                 mRow = 1;
                 StartApproachRowHeight();
                 return;
@@ -680,7 +689,7 @@ void UnkStruct_020c2008::AdvanceRisingMove() {
         }
         if (mVelocity.y > 0) {
             mAnimationIndex = 2;
-            mModelAndAnimation.StartAnm(*data_ov128_020fe6c8[mAnimationIndex], 0, 0x40000000, 2048, 0);
+            mModelAndAnimation.StartAnm(*gRibbonAnimationTable[mAnimationIndex], 0, 0x40000000, 2048, 0);
             mModelAndAnimation.mUnk_90.mUnk_04 = 0;
             func_ov128_020bb608(0, mAnimationIndex, mPos.x);
         }
@@ -690,16 +699,16 @@ void UnkStruct_020c2008::AdvanceRisingMove() {
         ClearRibbonContactKind();
         mVelocity.x *= -1;
     }
-    s32 c = mVelocity.x;
-    if (c > 16384) {
+    s32 currentVelocityX = mVelocity.x;
+    if (currentVelocityX > 16384) {
         func_020433f8(&mRotation.mAngleY, 16384, 3072);
         return;
     }
-    if (c < -16384) {
+    if (currentVelocityX < -16384) {
         func_020433f8(&mRotation.mAngleY, -16384, 3072);
         return;
     }
-    func_020433f8(&mRotation.mAngleY, (s16) c, 3072);
+    func_020433f8(&mRotation.mAngleY, (s16) currentVelocityX, 3072);
 }
 
 static inline void func_ov128_020c0abc_inline1(u32 a, s32 x, s32 y, s32 z, s16 *c) {
@@ -712,43 +721,44 @@ static inline u32 func_ov128_020c0abc_inline3(u32 a, s32 x, s32 y, s32 z) {
     return func_02022890(a, 8, v, 0, 0, 0, 0);
 }
 
-void UnkStruct_020c2008::func_ov128_020c0abc() {
-    s32 a = mCrossOffset;
+void RibbonCharacter::StartImpulseMoveWithEmitters() {
+    s32 offsetMagnitude = mCrossOffset;
     s32 b = mCrossHalfLength;
-    s16 c[3];
-    if (a < 0) {
-        a = -a;
+    s16 shortDirection[3];
+    if (offsetMagnitude < 0) {
+        offsetMagnitude = -offsetMagnitude;
     }
     Vector *p1 = &mCrossDirection;
-    Vector d(*p1);
+    Vector contactVector(*p1);
     {
-        Vector e = d.ComputeMultiplied((s32) (((s64) func_ov128_020c0abc_inline2(mVelocity, d) * 5120 + 0x800) >> 12));
-        func_ov128_020c0abc_inline(mVelocity, e);
+        Vector removedPart = contactVector.ComputeMultiplied(
+            (s32) (((s64) func_ov128_020c0abc_inline2(mVelocity, contactVector) * 5120 + 0x800) >> 12));
+        func_ov128_020c0abc_inline(mVelocity, removedPart);
     }
-    b = FX_Div(b, b + a);
+    b = FX_Div(b, b + offsetMagnitude);
     mGravity = gGravity;
-    c[0] = d.x;
-    c[1] = d.y;
-    c[2] = d.z;
-    func_ov128_020c0abc_inline1(6, mPos.x, mPos.y, mPos.z, c);
-    func_ov128_020c0abc_inline1(7, mPos.x, mPos.y, mPos.z, c);
+    shortDirection[0] = contactVector.x;
+    shortDirection[1] = contactVector.y;
+    shortDirection[2] = contactVector.z;
+    func_ov128_020c0abc_inline1(6, mPos.x, mPos.y, mPos.z, shortDirection);
+    func_ov128_020c0abc_inline1(7, mPos.x, mPos.y, mPos.z, shortDirection);
     mObjectId = func_ov128_020c0abc_inline3(mObjectId, mPos.x, mPos.y, mPos.z);
     {
-        Vector i = d.ComputeMultiplied((s32) (((s64) data_ov128_02104c78 * b + 0x800) >> 12));
-        func_ov000_020a0aac_inline(mVelocity, i);
+        Vector impulse = contactVector.ComputeMultiplied((s32) (((s64) gMaxSpeedY * b + 0x800) >> 12));
+        func_ov000_020a0aac_inline(mVelocity, impulse);
     }
-    s32 j = mVelocity.x;
-    if (j < -4096) {
-        j = -4096;
-    } else if (j > 4096) {
-        j = 4096;
+    s32 clampedVelocityX = mVelocity.x;
+    if (clampedVelocityX < -4096) {
+        clampedVelocityX = -4096;
+    } else if (clampedVelocityX > 4096) {
+        clampedVelocityX = 4096;
     }
-    mVelocity.x = j;
-    s32 k = data_ov128_02104c78 >> 1;
-    if (mVelocity.y >= k) {
-        k = mVelocity.y;
+    mVelocity.x = clampedVelocityX;
+    s32 minVelocityY = gMaxSpeedY >> 1;
+    if (mVelocity.y >= minVelocityY) {
+        minVelocityY = mVelocity.y;
     }
-    mVelocity.y = k;
+    mVelocity.y = minVelocityY;
     mLaunchVelocityY = mVelocity.y;
     ClearRibbonContactKind();
     if (mAnimationIndex != 0) {
@@ -756,47 +766,47 @@ void UnkStruct_020c2008::func_ov128_020c0abc() {
     } else {
         mAnimationIndex = 1;
     }
-    mModelAndAnimation.StartAnm(data_ov128_02104c6c, 0, 0x40000000, 2048, 0);
+    mModelAndAnimation.StartAnm(gRibbonRollJumpAnimation, 0, 0x40000000, 2048, 0);
     mModelAndAnimation.mUnk_90.mUnk_04 = 0;
     func_ov128_020bb608(0, 4, mPos.x);
     func_ov130_02123270(324, mPos.x + 524288);
     mUnk_74 = 0;
     mHandlerFunc = func_ov128_020fe660_inline();
-    func_ov128_020c0824();
+    AdvanceRisingMoveWithFrameSounds();
 }
 
-void UnkStruct_020c2008::func_ov128_020c0824() {
+void RibbonCharacter::AdvanceRisingMoveWithFrameSounds() {
     if (mVelocity.y <= 0) {
         StartFallingMove();
         return;
     }
-    if (mModelAndAnimation.mUnk_a0 == func_0205a70c(data_ov128_02104cf4.mData, 0)) {
+    if (mModelAndAnimation.mUnk_a0 == func_0205a70c(gRibbonRollJumpAnimationFile.mData, 0)) {
         if (mModelAndAnimation.mUnk_90.func_0201fd1c(12) != 0 || mModelAndAnimation.mUnk_90.func_0201fd1c(24) != 0) {
             func_ov130_02123270(324, mPos.x + 524288);
         }
     }
-    data_ov128_0210438c->ProjectToScreen(&mPos, &mUnk_64);
-    s32 a = mPos.x;
-    if ((a < -376832 && mVelocity.x < 0) || (a > 376832 && mVelocity.x > 0)) {
-        s32 b = mPos.y;
-        if (b > gHeightByRow[0]) {
+    data_ov128_0210438c->ProjectToScreen(&mPos, &mScreenPosX);
+    s32 currentX = mPos.x;
+    if ((currentX < -376832 && mVelocity.x < 0) || (currentX > 376832 && mVelocity.x > 0)) {
+        s32 currentY = mPos.y;
+        if (currentY > gHeightByRow[0]) {
             mRow = 0;
             StartLandOnRow();
             return;
         }
-        if (b > gHeightByRow[0] - 131072) {
-            if (a > 0) {
+        if (currentY > gHeightByRow[0] - 131072) {
+            if (currentX > 0) {
                 mRow = 0;
                 StartApproachRowHeight();
                 return;
             }
-        } else if (a > 0 && b < gHeightByRow[1] + 196608) {
-            if (b > gHeightByRow[1]) {
+        } else if (currentX > 0 && currentY < gHeightByRow[1] + 196608) {
+            if (currentY > gHeightByRow[1]) {
                 mRow = 1;
                 StartLandOnRow();
                 return;
             }
-            if (b > gHeightByRow[1] - 131072) {
+            if (currentY > gHeightByRow[1] - 131072) {
                 mRow = 1;
                 StartApproachRowHeight();
                 return;
@@ -804,7 +814,7 @@ void UnkStruct_020c2008::func_ov128_020c0824() {
         }
         if (mVelocity.y > 0) {
             mAnimationIndex = 2;
-            mModelAndAnimation.StartAnm(*data_ov128_020fe6c8[mAnimationIndex], 0, 0x40000000, 2048, 0);
+            mModelAndAnimation.StartAnm(*gRibbonAnimationTable[mAnimationIndex], 0, 0x40000000, 2048, 0);
             mModelAndAnimation.mUnk_90.mUnk_04 = 0;
             func_ov128_020bb608(0, mAnimationIndex, mPos.x);
         }
@@ -814,46 +824,46 @@ void UnkStruct_020c2008::func_ov128_020c0824() {
         ClearRibbonContactKind();
         mVelocity.x *= -1;
     }
-    s32 c = mVelocity.x;
-    if (c > 16384) {
+    s32 currentVelocityX = mVelocity.x;
+    if (currentVelocityX > 16384) {
         func_020433f8(&mRotation.mAngleY, 24576, 3072);
         return;
     }
-    if (c < -16384) {
+    if (currentVelocityX < -16384) {
         func_020433f8(&mRotation.mAngleY, -24576, 3072);
         return;
     }
-    func_020433f8(&mRotation.mAngleY, (s16) c, 3072);
+    func_020433f8(&mRotation.mAngleY, (s16) currentVelocityX, 3072);
 }
 
-void UnkStruct_020c2008::StartLandOnRow() {
+void RibbonCharacter::StartLandOnRow() {
     mHandlerFunc = func_ov128_020fe678_inline();
     AdvanceLandOnRow();
 }
 
-void UnkStruct_020c2008::AdvanceLandOnRow() {
+void RibbonCharacter::AdvanceLandOnRow() {
     if (mPos.x > 0) {
-        s16 a = mRow;
-        s32 b = mPos.y;
-        if (b <= gHeightByRow[a]) {
-            if (a == data_ov128_02104c54) {
+        s16 row = mRow;
+        s32 currentY = mPos.y;
+        if (currentY <= gHeightByRow[row]) {
+            if (row == gOffscreenRow) {
                 StartMoveOffscreen();
             } else {
-                func_ov128_020c18f4();
+                StartMoveToRightLimit();
             }
             func_ov130_02123270(323, mPos.x + 524288);
         } else {
-            s32 c = gHeightByRow[1] + 196608;
-            if (b >= c) {
-                if (a == 1) {
-                    mPos.y = c;
+            s32 secondRowLimit = gHeightByRow[1] + 196608;
+            if (currentY >= secondRowLimit) {
+                if (row == 1) {
+                    mPos.y = secondRowLimit;
                 }
             }
         }
     } else {
         if (mPos.y <= gHeightByRow[0]) {
             func_ov130_02123270(323, mPos.x + 524288);
-            func_ov128_020c1cd4();
+            StartMoveToLeftLimit();
             return;
         }
     }
@@ -868,18 +878,18 @@ void UnkStruct_020c2008::AdvanceLandOnRow() {
     }
 }
 
-void UnkStruct_020c2008::StartApproachRowHeight() {
+void RibbonCharacter::StartApproachRowHeight() {
     mVelocity.x = data_0208b748.mUnk_04;
     mVelocity.y = (s32) data_0208b748.mUnk_08;
     mVelocity.z = (s32) data_0208b748.mUnk_0c;
-    mModelAndAnimation.StartAnm(data_ov128_02104c80, 0, 0x40000000, 2048, 0);
+    mModelAndAnimation.StartAnm(gRibbonHangUpAnimation, 0, 0x40000000, 2048, 0);
     func_ov128_020bb608(0, 23, mPos.x);
     mHandlerFunc = func_ov128_020fe698_inline();
     mPos.y = mPos.y + 131072;
     AdvanceApproachRowHeight();
 }
 
-void UnkStruct_020c2008::AdvanceApproachRowHeight() {
+void RibbonCharacter::AdvanceApproachRowHeight() {
     ApproachTargetValue(&mPos.y, gHeightByRow[mRow], 16384);
     if (mPos.x > 0) {
         func_020433f8(&mRotation.mAngleY, 16384, 4096);
@@ -888,44 +898,44 @@ void UnkStruct_020c2008::AdvanceApproachRowHeight() {
     }
     mVelocity.x = 0;
     mVelocity.y = 0;
-    if (mModelAndAnimation.mUnk_a0 != func_0205a70c(data_ov128_02104cdc.mData, 0)) {
+    if (mModelAndAnimation.mUnk_a0 != func_0205a70c(gRibbonHangUpAnimationFile.mData, 0)) {
         return;
     }
     if (mModelAndAnimation.mUnk_90.func_0201fe34() == 0) {
         return;
     }
-    if (mRow == data_ov128_02104c54) {
+    if (mRow == gOffscreenRow) {
         StartMoveOffscreen();
     } else {
-        func_ov128_020c18f4();
+        StartMoveToRightLimit();
     }
 }
 
-void UnkStruct_020c2008::StartMoveOffscreen() {
+void RibbonCharacter::StartMoveOffscreen() {
     mPos.y = gHeightByRow[mRow];
     mVelocity.x = 0;
     mVelocity.y = 0;
     func_ov128_020bb608(0, 16, mPos.x);
-    mModelAndAnimation.StartAnm(data_ov128_02104cb0, 0, 0x40000000, 2048, 0);
-    data_ov128_02104c90 = data_ov128_02104c90 + 1;
+    mModelAndAnimation.StartAnm(gRibbonRollJumpEndAnimation, 0, 0x40000000, 2048, 0);
+    gSideSwapBlockCount = gSideSwapBlockCount + 1;
     mHandlerFunc = func_ov128_020fe6c0_inline();
     AdvanceMoveOffscreenThenReset();
 }
 
-void UnkStruct_020c2008::AdvanceMoveOffscreenThenReset() {
-    s32 a;
-    s32 b;
-    s32 c = gHeightByRow[mRow];
-    if (mPos.y <= c) {
-        mPos.y = c;
+void RibbonCharacter::AdvanceMoveOffscreenThenReset() {
+    s32 screenColumn;
+    s32 screenRow;
+    s32 rowHeight = gHeightByRow[mRow];
+    if (mPos.y <= rowHeight) {
+        mPos.y = rowHeight;
         mVelocity.y = 0;
     }
-    if (mModelAndAnimation.mUnk_a0 == func_0205a70c(data_ov128_02104ccc.mData, 0)) {
+    if (mModelAndAnimation.mUnk_a0 == func_0205a70c(gRibbonRollJumpEndAnimationFile.mData, 0)) {
         func_02043604(&mRotation.mAngleY, 0, 2, 4096);
         if (mModelAndAnimation.mUnk_90.func_0201fe34() == 0) {
             return;
         }
-        mModelAndAnimation.StartAnm(data_ov128_02104c58, 0, 0, 2048, 0);
+        mModelAndAnimation.StartAnm(gRibbonWalkAnimation, 0, 0, 2048, 0);
         return;
     }
     if (mPos.x > 0) {
@@ -940,35 +950,35 @@ void UnkStruct_020c2008::AdvanceMoveOffscreenThenReset() {
     }
     func_ov130_02123270(332, 1048576);
     ApproachTargetValue(&gOffscreenCount, 9999, 1);
-    data_ov128_02104c9c = data_ov128_02104c9c - 1;
-    data_ov128_02104c90 = data_ov128_02104c90 - 1;
+    gActiveCount = gActiveCount - 1;
+    gSideSwapBlockCount = gSideSwapBlockCount - 1;
     if (mPos.y > 0) {
-        data_ov128_0210439c->ProjectToScreenInts(&mPos, &a, &b);
-        b = b - (GetScreenGap() + 192);
+        data_ov128_0210439c->ProjectToScreenInts(&mPos, &screenColumn, &screenRow);
+        screenRow = screenRow - (GetScreenGap() + 192);
     } else {
-        data_ov128_0210438c->ProjectToScreenInts(&mPos, &a, &b);
+        data_ov128_0210438c->ProjectToScreenInts(&mPos, &screenColumn, &screenRow);
     }
-    b = b - 32;
-    AddStackedPopup(b << 12, (s16) gOffscreenCount);
+    screenRow = screenRow - 32;
+    AddStackedPopup(screenRow << 12, (s16) gOffscreenCount);
     gStartPositionIndex = gStartPositionIndex + 1;
     if (gStartPositionIndex >= 6) {
         gStartPositionIndex = 0;
     }
-    const Unk020fb2f8 *d = &gStartPositions[gStartPositionIndex];
-    mPos.x = d->mUnk_00;
-    mPos.y = d->mUnk_04;
-    mPos.z = d->mUnk_08;
+    const Unk020fb2f8 *startPosition = &gStartPositions[gStartPositionIndex];
+    mPos.x = startPosition->mUnk_00;
+    mPos.y = startPosition->mUnk_04;
+    mPos.z = startPosition->mUnk_08;
     mVelocity.x = data_0208b748.mUnk_04;
     mVelocity.y = (s32) data_0208b748.mUnk_08;
     mVelocity.z = (s32) data_0208b748.mUnk_0c;
     ResetToStart();
 }
 
-void UnkStruct_020c2008::func_ov128_020c01bc() {
+void RibbonCharacter::StartLaunchUpThenReset() {
     func_ov128_020c01bc_inline1(this);
 }
 
-void UnkStruct_020c2008::ResetIfBelowBottom() {
+void RibbonCharacter::ResetIfBelowBottom() {
     if (mPos.y >= -0x120000) {
         return;
     }
@@ -976,12 +986,12 @@ void UnkStruct_020c2008::ResetIfBelowBottom() {
     ResetToStart();
 }
 
-void UnkStruct_020c2008::AdvanceVelocityAndPosition() {
+void RibbonCharacter::AdvanceVelocityAndPosition() {
     ApproachTargetValue(&mVelocity.y, gVelocityYLimit, mGravity);
     func_ov000_020a0aac_inline(mPos, mVelocity);
 }
 
-void UnkStruct_020c2008::AdvanceHandlerAndMove() {
+void RibbonCharacter::AdvanceHandlerAndMove() {
     mPrevPos.x = mPos.x;
     mPrevPos.y = mPos.y;
     mPrevPos.z = mPos.z;
@@ -990,45 +1000,45 @@ void UnkStruct_020c2008::AdvanceHandlerAndMove() {
     }
     AdvanceVelocityAndPosition();
     if (mVelocity.y > (s32) ((s64) mLaunchVelocityY * 2891 + 0x800 >> 12)) {
-        if (mModelAndAnimation.mUnk_a0 == func_0205a70c(data_ov128_02104cf4.mData, 0)) {
-            s32 c = mPos.z;
-            s32 d = mPos.y;
-            s32 e = mPos.x;
-            u32 b = mObjectId;
+        if (mModelAndAnimation.mUnk_a0 == func_0205a70c(gRibbonRollJumpAnimationFile.mData, 0)) {
+            s32 currentZ = mPos.z;
+            s32 currentY = mPos.y;
+            s32 currentX = mPos.x;
+            u32 objectId = mObjectId;
             {
-                Vector a(e, d, c);
-                b = func_02022890(b, 8, a, 0, 0, 0, 0);
+                Vector position(currentX, currentY, currentZ);
+                objectId = func_02022890(objectId, 8, position, 0, 0, 0, 0);
             }
-            mObjectId = b;
+            mObjectId = objectId;
         }
     }
     RefreshModelMatrix();
     mModelAndAnimation.mUnk_90.func_0201feb8();
 }
 
-void UnkStruct_020c2008::RefreshModelMatrix() {
+void RibbonCharacter::RefreshModelMatrix() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     func_02044888(&data_0208b6e8, mRotation.mAngleY);
     mModelAndAnimation.mUnk_60 = data_0208b6e8;
 }
 
-void UnkStruct_020c2008::func_ov128_020bffb8() {
-    UnkStruct_02125378 *a = &mModelAndAnimation;
-    a->DrawWithScale(&data_ov128_020fb2ec);
+void RibbonCharacter::DrawWithScaleWrapper() {
+    UnkStruct_02125378 *modelAndAnimation = &mModelAndAnimation;
+    modelAndAnimation->DrawWithScale(&gRibbonModelDrawScale);
 }
 
-Vector *UnkStruct_020c2008::GetPosition() {
+Vector *RibbonCharacter::GetPosition() {
     return &mPos;
 }
 
-Vector *UnkStruct_020c2008::GetPrevPosition() {
+Vector *RibbonCharacter::GetPrevPosition() {
     return &mPrevPos;
 }
 
-BOOL UnkStruct_020c2008::IsCrossable() {
+BOOL RibbonCharacter::IsCrossable() {
     return func_ov128_020bff08_inline1(this);
 }
 
-Vector *UnkStruct_020c2008::GetVelocity() {
+Vector *RibbonCharacter::GetVelocity() {
     return &mVelocity;
 }

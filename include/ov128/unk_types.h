@@ -387,31 +387,31 @@ extern Unk021043a0 data_ov128_021043a0[128];
 
 #include "ov130/code_02123944_ov130.h"
 
-extern UnkStruct_02124a5cD data_ov128_02104d1c;
-extern UnkStruct_021249ecD data_ov128_02104ce4;
-extern UnkStruct_021249ecD data_ov128_02104cfc;
-extern UnkStruct_021249ecD data_ov128_02104cc4;
+extern UnkStruct_02124a5cD gRibbonModelFile;
+extern UnkStruct_021249ecD gRibbonJumpAnimationFile;
+extern UnkStruct_021249ecD gRibbonAlternateJumpAnimationFile;
+extern UnkStruct_021249ecD gRibbonWjmpAnimationFile;
 extern UnkStruct_021249ecD data_ov128_02104cd4;
-extern UnkStruct_021249ecD data_ov128_02104d04;
-extern UnkStruct_021249ecD data_ov128_02104cbc;
-extern UnkStruct_021249ecD data_ov128_02104cec;
-extern UnkStruct_021249ecD data_ov128_02104cf4;
-extern UnkStruct_021249ecD data_ov128_02104ccc;
-extern UnkStruct_021249ecD data_ov128_02104cdc;
-extern UnkStruct_021249ecD data_ov128_02104d14;
-extern UnkStruct_021249ecD data_ov128_02104d24;
+extern UnkStruct_021249ecD gRibbonStruggleAnimationFile;
+extern UnkStruct_021249ecD gRibbonWalkAnimationFile;
+extern UnkStruct_021249ecD gRibbonTurnAnimationFile;
+extern UnkStruct_021249ecD gRibbonRollJumpAnimationFile;
+extern UnkStruct_021249ecD gRibbonRollJumpEndAnimationFile;
+extern UnkStruct_021249ecD gRibbonHangUpAnimationFile;
+extern UnkStruct_021249ecD gRibbonTrnedAnimationFile;
+extern UnkStruct_021249ecD gRibbonJmpedAnimationFile;
 extern UnkStruct_021249ecD data_ov128_02104d0c;
 
 extern s32 gHeightByRow[];
 
 extern s32 gStartPositionIndex;
 
-class UnkStruct_020c2008;
-typedef void (UnkStruct_020c2008::*Unk020c2008Fn)();
+class RibbonCharacter;
+typedef void (RibbonCharacter::*Unk020c2008Fn)();
 
-extern NNSG3dResFileHeader **data_ov128_020fe6c8[];
+extern NNSG3dResFileHeader **gRibbonAnimationTable[];
 
-extern const Vec3 data_ov128_020fb2ec;
+extern const Vec3 gRibbonModelDrawScale;
 
 typedef struct Unk020fb2f8 {
     /* 00 */ s32 mUnk_00;
@@ -448,45 +448,47 @@ extern Piece *gFirstTouchedPiece;
 extern Piece *gSecondTouchedPiece;
 extern Piece *gFirstPiece;
 
-class UnkStruct_020c2008 : public RibbonTarget {
+// RibbonCharacter: an object the ribbon tests. mHandlerFunc is the state run every call; Right means x > 0, the side
+// where AdvanceLandOnRow tests the rows, Left means x <= 0.
+class RibbonCharacter : public RibbonTarget {
 public:
-    UnkStruct_020c2008();
-    ~UnkStruct_020c2008();
+    RibbonCharacter();
+    ~RibbonCharacter();
     virtual Vector *GetPosition();
     virtual Vector *GetPrevPosition();
     virtual Vector *GetVelocity();
     virtual BOOL IsCrossable();
-    void func_ov128_020bffb8();
+    void DrawWithScaleWrapper();
     void RefreshModelMatrix();
     void AdvanceHandlerAndMove();
     void AdvanceVelocityAndPosition();
     void ResetIfBelowBottom();
-    void func_ov128_020c01bc();
+    void StartLaunchUpThenReset();
     void AdvanceMoveOffscreenThenReset();
     void StartMoveOffscreen();
     void AdvanceApproachRowHeight();
     void StartApproachRowHeight();
     void AdvanceLandOnRow();
     void StartLandOnRow();
-    void func_ov128_020c0824();
-    void func_ov128_020c0abc();
+    void AdvanceRisingMoveWithFrameSounds();
+    void StartImpulseMoveWithEmitters();
     void StartFallingMove();
-    void func_ov128_020c18f4();
-    void func_ov128_020c1cd4();
+    void StartMoveToRightLimit();
+    void StartMoveToLeftLimit();
     void ResetToStart();
     void AdvanceRisingMove();
-    void func_ov128_020c0ff0();
+    void StartImpulseMove();
     void StartRisingMove();
     void AdvanceFallOut();
     void StartFallOut();
     void AdvanceFallingMove();
-    void func_ov128_020c164c();
-    void func_ov128_020c16a0();
-    void func_ov128_020c1730();
-    void func_ov128_020c19e8();
-    void func_ov128_020c1a24();
-    void func_ov128_020c1b08();
-    BOOL func_ov128_020c1d4c();
+    void AdvanceMoveLeftThenRise();
+    void StartMoveLeft();
+    void AdvanceMoveToRightLimitAndTurn();
+    void AdvanceMoveRightThenRise();
+    void StartMoveRight();
+    void AdvanceMoveToLeftLimitAndTurn();
+    BOOL IsAtStart();
     void SetYToFirstRowHeight();
     BOOL TryInitModelAndAnimation();
     BOOL TryInitArray(s32 b);
@@ -497,12 +499,15 @@ public:
     /* 50 */ s32 mGravity;
     /* 54 */ s32 mLaunchVelocityY;
     /* 58 */ Rotation mRotation;
-    /* 64 */ s16 mUnk_64;
+    /* 64 */ s16 mScreenPosX;
+    // the two bytes after mScreenPosX hold the second short that ProjectToScreen writes (the screen row; mScreenPosX is
+    // the first).
     /* 66 */ u8 pad_66[0x2];
     /* 68 */ s16 mRow;
     /* 6a */ u8 pad_6a[0x2];
     /* 6c */ u32 mObjectId;
     /* 70 */ s32 mAnimationIndex;
+    // written only with 0 (StartImpulseMoveWithEmitters), never read.
     /* 74 */ s32 mUnk_74;
     /* 78 */ s16 mTimer;
     /* 7a */ u8 pad_7a[0x2];
@@ -658,7 +663,7 @@ extern s32 gSlotCountLimit;
 
 extern s32 gSignedNumberEnabled;
 
-extern s32 data_ov128_020fe614;
+extern s32 gFallOutsRemaining;
 
 extern s32 gActivePieceCountFixed;
 
@@ -676,41 +681,41 @@ extern s32 gPacedCount;
 
 extern s32 gSignedNumberVisible;
 
-extern s16 data_ov128_02104c54;
+extern s16 gOffscreenRow;
 
-extern NNSG3dResFileHeader *data_ov128_02104c58;
+extern NNSG3dResFileHeader *gRibbonWalkAnimation;
 
-extern NNSG3dResFileHeader *data_ov128_02104c60;
+extern NNSG3dResFileHeader *gRibbonStruggleAnimation;
 
-extern NNSG3dResFileHeader *data_ov128_02104c64;
+extern NNSG3dResFileHeader *gRibbonJmpedAnimation;
 
-extern NNSG3dResFileHeader *data_ov128_02104c68;
+extern NNSG3dResFileHeader *gRibbonWjmpAnimation;
 
-extern NNSG3dResFileHeader *data_ov128_02104c6c;
+extern NNSG3dResFileHeader *gRibbonRollJumpAnimation;
 
-extern s32 data_ov128_02104c74;
+extern s32 gLaunchSpeedY;
 
-extern s32 data_ov128_02104c78;
+extern s32 gMaxSpeedY;
 
-extern NNSG3dResFileHeader *data_ov128_02104c7c;
+extern NNSG3dResFileHeader *gRibbonTurnAnimation;
 
-extern NNSG3dResFileHeader *data_ov128_02104c80;
+extern NNSG3dResFileHeader *gRibbonHangUpAnimation;
 
-extern NNSG3dResFileHeader *data_ov128_02104c84;
+extern NNSG3dResFileHeader *gRibbonAlternateJumpAnimation;
 
 extern NNSG3dResFileHeader *data_ov128_02104c88;
 
-extern NNSG3dResFileHeader *data_ov128_02104c8c;
+extern NNSG3dResFileHeader *gRibbonTrnedAnimation;
 
 extern s32 gArrayCount;
 
 extern s32 gLaunchSpeedX;
 
-extern UnkStruct_020c2008 *gArray;
+extern RibbonCharacter *gArray;
 
-extern NNSG3dResFileHeader *data_ov128_02104cac;
+extern NNSG3dResFileHeader *gRibbonJumpAnimation;
 
-extern NNSG3dResFileHeader *data_ov128_02104cb0;
+extern NNSG3dResFileHeader *gRibbonRollJumpEndAnimation;
 
 extern s32 gConfirmEvent;
 
@@ -811,9 +816,9 @@ extern s32 gGravity;
 
 extern s32 gVelocityYLimit;
 
-extern s32 data_ov128_02104c90;
+extern s32 gSideSwapBlockCount;
 
-extern s32 data_ov128_02104c9c;
+extern s32 gActiveCount;
 
 extern s32 gOffscreenCount;
 

@@ -66,7 +66,7 @@ public:
     void EnterScriptedSwipe();
 
     /* 2eac */ Unk020ee494Fn mHandlerFunc;
-    /* 2eb4 */ UnkStruct_020c2008 mSlots[4];
+    /* 2eb4 */ RibbonCharacter mSlots[4];
     /* 3374 */ UnkStruct_020c2740 mUnk_3374[3];
     /* 3d40 */ StackedNumberPopup mStackedPopups[5];
     /* 3e30 */ SideBlink mSideBlink;

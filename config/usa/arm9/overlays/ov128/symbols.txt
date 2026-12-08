@@ -194,53 +194,53 @@ _Z10ResetSlotsv kind:function(arm,size=0xe4) addr:0x020bfdc8
 __arraydtor$1664 kind:function(arm,size=0x24) addr:0x020bfeac local
 _ZN18UnkStruct_020bfee8D1Ev kind:function(arm,size=0x18) addr:0x020bfed0 weak
 _ZN18UnkStruct_020bfee8C1Ev kind:function(arm,size=0x18) addr:0x020bfee8 weak
-_ZN18UnkStruct_020c200811GetVelocityEv kind:function(arm,size=0x8) addr:0x020bff00
-_ZN18UnkStruct_020c200811IsCrossableEv kind:function(arm,size=0xa0) addr:0x020bff08
-_ZN18UnkStruct_020c200815GetPrevPositionEv kind:function(arm,size=0x8) addr:0x020bffa8
-_ZN18UnkStruct_020c200811GetPositionEv kind:function(arm,size=0x8) addr:0x020bffb0
-_ZN18UnkStruct_020c200819func_ov128_020bffb8Ev kind:function(arm,size=0x24) addr:0x020bffb8
-_ZN18UnkStruct_020c200818RefreshModelMatrixEv kind:function(arm,size=0x50) addr:0x020bffdc
-_ZN18UnkStruct_020c200821AdvanceHandlerAndMoveEv kind:function(arm,size=0x120) addr:0x020c002c
-_ZN18UnkStruct_020c200826AdvanceVelocityAndPositionEv kind:function(arm,size=0x3c) addr:0x020c014c
-_ZN18UnkStruct_020c200818ResetIfBelowBottomEv kind:function(arm,size=0x34) addr:0x020c0188
-_ZN18UnkStruct_020c200819func_ov128_020c01bcEv kind:function(arm,size=0xf8) addr:0x020c01bc
-_ZN18UnkStruct_020c200829AdvanceMoveOffscreenThenResetEv kind:function(arm,size=0x270) addr:0x020c02b4
-_ZN18UnkStruct_020c200818StartMoveOffscreenEv kind:function(arm,size=0x9c) addr:0x020c0524
-_ZN18UnkStruct_020c200824AdvanceApproachRowHeightEv kind:function(arm,size=0xc0) addr:0x020c05c0
-_ZN18UnkStruct_020c200822StartApproachRowHeightEv kind:function(arm,size=0x98) addr:0x020c0680
-_ZN18UnkStruct_020c200816AdvanceLandOnRowEv kind:function(arm,size=0xe8) addr:0x020c0718
-_ZN18UnkStruct_020c200814StartLandOnRowEv kind:function(arm,size=0x24) addr:0x020c0800
-_ZN18UnkStruct_020c200819func_ov128_020c0824Ev kind:function(arm,size=0x298) addr:0x020c0824
-_ZN18UnkStruct_020c200819func_ov128_020c0abcEv kind:function(arm,size=0x2fc) addr:0x020c0abc
-_ZN18UnkStruct_020c200817AdvanceRisingMoveEv kind:function(arm,size=0x238) addr:0x020c0db8
-_ZN18UnkStruct_020c200819func_ov128_020c0ff0Ev kind:function(arm,size=0x1f4) addr:0x020c0ff0
-_ZN18UnkStruct_020c200815StartRisingMoveEv kind:function(arm,size=0x104) addr:0x020c11e4
-_ZN18UnkStruct_020c200814AdvanceFallOutEv kind:function(arm,size=0xc0) addr:0x020c12e8
-_ZN18UnkStruct_020c200812StartFallOutEv kind:function(arm,size=0x94) addr:0x020c13a8
-_ZN18UnkStruct_020c200818AdvanceFallingMoveEv kind:function(arm,size=0x1ec) addr:0x020c143c
-_ZN18UnkStruct_020c200816StartFallingMoveEv kind:function(arm,size=0x24) addr:0x020c1628
-_ZN18UnkStruct_020c200819func_ov128_020c164cEv kind:function(arm,size=0x54) addr:0x020c164c
-_ZN18UnkStruct_020c200819func_ov128_020c16a0Ev kind:function(arm,size=0x90) addr:0x020c16a0
-_ZN18UnkStruct_020c200819func_ov128_020c1730Ev kind:function(arm,size=0x1c4) addr:0x020c1730
-_ZN18UnkStruct_020c200819func_ov128_020c18f4Ev kind:function(arm,size=0xf4) addr:0x020c18f4
-_ZN18UnkStruct_020c200819func_ov128_020c19e8Ev kind:function(arm,size=0x3c) addr:0x020c19e8
-_ZN18UnkStruct_020c200819func_ov128_020c1a24Ev kind:function(arm,size=0xe4) addr:0x020c1a24
-_ZN18UnkStruct_020c200819func_ov128_020c1b08Ev kind:function(arm,size=0x1cc) addr:0x020c1b08
-_ZN18UnkStruct_020c200819func_ov128_020c1cd4Ev kind:function(arm,size=0x78) addr:0x020c1cd4
-_ZN18UnkStruct_020c200819func_ov128_020c1d4cEv kind:function(arm,size=0x4c) addr:0x020c1d4c
-_ZN18UnkStruct_020c200820SetYToFirstRowHeightEv kind:function(arm,size=0x14) addr:0x020c1d98
-_ZN18UnkStruct_020c200812ResetToStartEv kind:function(arm,size=0x98) addr:0x020c1dac
-_ZN18UnkStruct_020c200824TryInitModelAndAnimationEv kind:function(arm,size=0x1c4) addr:0x020c1e44
-_ZN18UnkStruct_020c2008D1Ev kind:function(arm,size=0x184) addr:0x020c2008
-_ZN18UnkStruct_020c2008C1Ev kind:function(arm,size=0x48) addr:0x020c218c
-_Z19func_ov128_020c21d4v kind:function(arm,size=0x88) addr:0x020c21d4
-_Z19func_ov128_020c225cv kind:function(arm,size=0x88) addr:0x020c225c
-_Z19func_ov128_020c22e4v kind:function(arm,size=0x140) addr:0x020c22e4
+_ZN15RibbonCharacter11GetVelocityEv kind:function(arm,size=0x8) addr:0x020bff00
+_ZN15RibbonCharacter11IsCrossableEv kind:function(arm,size=0xa0) addr:0x020bff08
+_ZN15RibbonCharacter15GetPrevPositionEv kind:function(arm,size=0x8) addr:0x020bffa8
+_ZN15RibbonCharacter11GetPositionEv kind:function(arm,size=0x8) addr:0x020bffb0
+_ZN15RibbonCharacter20DrawWithScaleWrapperEv kind:function(arm,size=0x24) addr:0x020bffb8
+_ZN15RibbonCharacter18RefreshModelMatrixEv kind:function(arm,size=0x50) addr:0x020bffdc
+_ZN15RibbonCharacter21AdvanceHandlerAndMoveEv kind:function(arm,size=0x120) addr:0x020c002c
+_ZN15RibbonCharacter26AdvanceVelocityAndPositionEv kind:function(arm,size=0x3c) addr:0x020c014c
+_ZN15RibbonCharacter18ResetIfBelowBottomEv kind:function(arm,size=0x34) addr:0x020c0188
+_ZN15RibbonCharacter22StartLaunchUpThenResetEv kind:function(arm,size=0xf8) addr:0x020c01bc
+_ZN15RibbonCharacter29AdvanceMoveOffscreenThenResetEv kind:function(arm,size=0x270) addr:0x020c02b4
+_ZN15RibbonCharacter18StartMoveOffscreenEv kind:function(arm,size=0x9c) addr:0x020c0524
+_ZN15RibbonCharacter24AdvanceApproachRowHeightEv kind:function(arm,size=0xc0) addr:0x020c05c0
+_ZN15RibbonCharacter22StartApproachRowHeightEv kind:function(arm,size=0x98) addr:0x020c0680
+_ZN15RibbonCharacter16AdvanceLandOnRowEv kind:function(arm,size=0xe8) addr:0x020c0718
+_ZN15RibbonCharacter14StartLandOnRowEv kind:function(arm,size=0x24) addr:0x020c0800
+_ZN15RibbonCharacter32AdvanceRisingMoveWithFrameSoundsEv kind:function(arm,size=0x298) addr:0x020c0824
+_ZN15RibbonCharacter28StartImpulseMoveWithEmittersEv kind:function(arm,size=0x2fc) addr:0x020c0abc
+_ZN15RibbonCharacter17AdvanceRisingMoveEv kind:function(arm,size=0x238) addr:0x020c0db8
+_ZN15RibbonCharacter16StartImpulseMoveEv kind:function(arm,size=0x1f4) addr:0x020c0ff0
+_ZN15RibbonCharacter15StartRisingMoveEv kind:function(arm,size=0x104) addr:0x020c11e4
+_ZN15RibbonCharacter14AdvanceFallOutEv kind:function(arm,size=0xc0) addr:0x020c12e8
+_ZN15RibbonCharacter12StartFallOutEv kind:function(arm,size=0x94) addr:0x020c13a8
+_ZN15RibbonCharacter18AdvanceFallingMoveEv kind:function(arm,size=0x1ec) addr:0x020c143c
+_ZN15RibbonCharacter16StartFallingMoveEv kind:function(arm,size=0x24) addr:0x020c1628
+_ZN15RibbonCharacter23AdvanceMoveLeftThenRiseEv kind:function(arm,size=0x54) addr:0x020c164c
+_ZN15RibbonCharacter13StartMoveLeftEv kind:function(arm,size=0x90) addr:0x020c16a0
+_ZN15RibbonCharacter30AdvanceMoveToRightLimitAndTurnEv kind:function(arm,size=0x1c4) addr:0x020c1730
+_ZN15RibbonCharacter21StartMoveToRightLimitEv kind:function(arm,size=0xf4) addr:0x020c18f4
+_ZN15RibbonCharacter24AdvanceMoveRightThenRiseEv kind:function(arm,size=0x3c) addr:0x020c19e8
+_ZN15RibbonCharacter14StartMoveRightEv kind:function(arm,size=0xe4) addr:0x020c1a24
+_ZN15RibbonCharacter29AdvanceMoveToLeftLimitAndTurnEv kind:function(arm,size=0x1cc) addr:0x020c1b08
+_ZN15RibbonCharacter20StartMoveToLeftLimitEv kind:function(arm,size=0x78) addr:0x020c1cd4
+_ZN15RibbonCharacter9IsAtStartEv kind:function(arm,size=0x4c) addr:0x020c1d4c
+_ZN15RibbonCharacter20SetYToFirstRowHeightEv kind:function(arm,size=0x14) addr:0x020c1d98
+_ZN15RibbonCharacter12ResetToStartEv kind:function(arm,size=0x98) addr:0x020c1dac
+_ZN15RibbonCharacter24TryInitModelAndAnimationEv kind:function(arm,size=0x1c4) addr:0x020c1e44
+_ZN15RibbonCharacterD1Ev kind:function(arm,size=0x184) addr:0x020c2008
+_ZN15RibbonCharacterC1Ev kind:function(arm,size=0x48) addr:0x020c218c
+_Z24IsEveryArrayEntryAtStartv kind:function(arm,size=0x88) addr:0x020c21d4
+_Z18StartArrayLaunchUpv kind:function(arm,size=0x88) addr:0x020c225c
+_Z33WriteLightsAndDrawArrayAndMarkersv kind:function(arm,size=0x140) addr:0x020c22e4
 _Z12AdvanceArrayv kind:function(arm,size=0x78) addr:0x020c2424
 _Z19ResetArrayAndSpeedsji kind:function(arm,size=0xe8) addr:0x020c249c
 _Z24RefreshSpeedsFromSquaredi kind:function(arm,size=0x118) addr:0x020c2584
 _Z18RefreshHeightByRowi kind:function(arm,size=0x2c) addr:0x020c269c
-_ZN18UnkStruct_020c200812TryInitArrayEi kind:function(arm,size=0x78) addr:0x020c26c8
+_ZN15RibbonCharacter12TryInitArrayEi kind:function(arm,size=0x78) addr:0x020c26c8
 _ZN18UnkStruct_020c274018RefreshGridOffsetsEP6VectorS1_ kind:function(arm,size=0x100) addr:0x020c2740
 _ZN18UnkStruct_020c274017UpdateGridNormalsEv kind:function(arm,size=0x1d4) addr:0x020c2840
 _ZN18UnkStruct_020c274014DrawVertexGridEv kind:function(arm,size=0x458) addr:0x020c2a14
@@ -1244,13 +1244,13 @@ _Z19func_ov128_020fb27cv kind:function(arm,size=0x2c) addr:0x020fb27c
 gMaxByDigitCount kind:data(word[7]) addr:0x020fb2a8
 data_ov128_020fb2c4 kind:data(byte[5]) addr:0x020fb2c4
 data_ov128_020fb2cc kind:data(any) addr:0x020fb2cc
-data_ov128_020fb2d0 kind:data(any) addr:0x020fb2d0
+gInitialLaunchSpeedY kind:data(any) addr:0x020fb2d0
 gInitialGravity kind:data(any) addr:0x020fb2d4
 gInitialVelocityYLimit kind:data(any) addr:0x020fb2d8
-data_ov128_020fb2dc kind:data(any) addr:0x020fb2dc
+gInitialMaxSpeedY kind:data(any) addr:0x020fb2dc
 gInitialLaunchSpeedX kind:data(any) addr:0x020fb2e0
 gInitialHeightByRow kind:data(any) addr:0x020fb2e4
-data_ov128_020fb2ec kind:data(any) addr:0x020fb2ec
+gRibbonModelDrawScale kind:data(any) addr:0x020fb2ec
 gStartPositions kind:data(any) addr:0x020fb2f8
 data_ov128_020fb340 kind:data(any) addr:0x020fb340
 data_ov128_020fb344 kind:data(any) addr:0x020fb344
@@ -1517,7 +1517,7 @@ gSignedNumberEnabled kind:data(any) addr:0x020fe5c0
 @2008 kind:data(any) addr:0x020fe5fc local
 @2050 kind:data(any) addr:0x020fe604 local
 @2077 kind:data(word[2]) addr:0x020fe60c local
-data_ov128_020fe614 kind:data(any) addr:0x020fe614
+gFallOutsRemaining kind:data(any) addr:0x020fe614
 @2099 kind:data(any) addr:0x020fe618 local
 @2201 kind:data(any) addr:0x020fe620 local
 @2104 kind:data(any) addr:0x020fe628 local
@@ -1540,8 +1540,8 @@ data_ov128_020fe614 kind:data(any) addr:0x020fe614
 @2174 kind:data(any) addr:0x020fe6b0 local
 @2186 kind:data(any) addr:0x020fe6b8 local
 @2192 kind:data(any) addr:0x020fe6c0 local
-data_ov128_020fe6c8 kind:data(any) addr:0x020fe6c8
-_ZTV18UnkStruct_020c2008 kind:data(any) addr:0x020fe6d4
+gRibbonAnimationTable kind:data(any) addr:0x020fe6c8
+_ZTV15RibbonCharacter kind:data(any) addr:0x020fe6d4
 data_ov128_020fe6f0 kind:data(any) addr:0x020fe6f0
 data_ov128_020fe6f4 kind:data(any) addr:0x020fe6f4
 data_ov128_020fe6f8 kind:data(any) addr:0x020fe6f8
@@ -2266,45 +2266,45 @@ gSignedNumber kind:bss addr:0x02104880
 gSlotIndex kind:bss addr:0x02104884
 @1665 kind:bss addr:0x02104888 local
 gSlots kind:bss(size=0x3c0) addr:0x02104894
-data_ov128_02104c54 kind:bss(size=0x2) addr:0x02104c54
-data_ov128_02104c58 kind:bss addr:0x02104c58
+gOffscreenRow kind:bss(size=0x2) addr:0x02104c54
+gRibbonWalkAnimation kind:bss addr:0x02104c58
 gGravity kind:bss addr:0x02104c5c
-data_ov128_02104c60 kind:bss addr:0x02104c60
-data_ov128_02104c64 kind:bss addr:0x02104c64
-data_ov128_02104c68 kind:bss addr:0x02104c68
-data_ov128_02104c6c kind:bss addr:0x02104c6c
+gRibbonStruggleAnimation kind:bss addr:0x02104c60
+gRibbonJmpedAnimation kind:bss addr:0x02104c64
+gRibbonWjmpAnimation kind:bss addr:0x02104c68
+gRibbonRollJumpAnimation kind:bss addr:0x02104c6c
 gVelocityYLimit kind:bss addr:0x02104c70
-data_ov128_02104c74 kind:bss addr:0x02104c74
-data_ov128_02104c78 kind:bss addr:0x02104c78
-data_ov128_02104c7c kind:bss addr:0x02104c7c
-data_ov128_02104c80 kind:bss addr:0x02104c80
-data_ov128_02104c84 kind:bss addr:0x02104c84
+gLaunchSpeedY kind:bss addr:0x02104c74
+gMaxSpeedY kind:bss addr:0x02104c78
+gRibbonTurnAnimation kind:bss addr:0x02104c7c
+gRibbonHangUpAnimation kind:bss addr:0x02104c80
+gRibbonAlternateJumpAnimation kind:bss addr:0x02104c84
 data_ov128_02104c88 kind:bss addr:0x02104c88
-data_ov128_02104c8c kind:bss addr:0x02104c8c
-data_ov128_02104c90 kind:bss addr:0x02104c90
+gRibbonTrnedAnimation kind:bss addr:0x02104c8c
+gSideSwapBlockCount kind:bss addr:0x02104c90
 gArrayCount kind:bss addr:0x02104c94
 gLaunchSpeedX kind:bss addr:0x02104c98
-data_ov128_02104c9c kind:bss addr:0x02104c9c
+gActiveCount kind:bss addr:0x02104c9c
 gOffscreenCount kind:bss addr:0x02104ca0
 gStartPositionIndex kind:bss addr:0x02104ca4
 gArray kind:bss addr:0x02104ca8
-data_ov128_02104cac kind:bss addr:0x02104cac
-data_ov128_02104cb0 kind:bss addr:0x02104cb0
+gRibbonJumpAnimation kind:bss addr:0x02104cac
+gRibbonRollJumpEndAnimation kind:bss addr:0x02104cb0
 gHeightByRow kind:bss addr:0x02104cb4
-data_ov128_02104cbc kind:bss addr:0x02104cbc
-data_ov128_02104cc4 kind:bss addr:0x02104cc4
-data_ov128_02104ccc kind:bss addr:0x02104ccc
+gRibbonWalkAnimationFile kind:bss addr:0x02104cbc
+gRibbonWjmpAnimationFile kind:bss addr:0x02104cc4
+gRibbonRollJumpEndAnimationFile kind:bss addr:0x02104ccc
 data_ov128_02104cd4 kind:bss addr:0x02104cd4
-data_ov128_02104cdc kind:bss addr:0x02104cdc
-data_ov128_02104ce4 kind:bss addr:0x02104ce4
-data_ov128_02104cec kind:bss addr:0x02104cec
-data_ov128_02104cf4 kind:bss addr:0x02104cf4
-data_ov128_02104cfc kind:bss addr:0x02104cfc
-data_ov128_02104d04 kind:bss addr:0x02104d04
+gRibbonHangUpAnimationFile kind:bss addr:0x02104cdc
+gRibbonJumpAnimationFile kind:bss addr:0x02104ce4
+gRibbonTurnAnimationFile kind:bss addr:0x02104cec
+gRibbonRollJumpAnimationFile kind:bss addr:0x02104cf4
+gRibbonAlternateJumpAnimationFile kind:bss addr:0x02104cfc
+gRibbonStruggleAnimationFile kind:bss addr:0x02104d04
 data_ov128_02104d0c kind:bss addr:0x02104d0c
-data_ov128_02104d14 kind:bss addr:0x02104d14
-data_ov128_02104d1c kind:bss addr:0x02104d1c
-data_ov128_02104d24 kind:bss addr:0x02104d24
+gRibbonTrnedAnimationFile kind:bss addr:0x02104d14
+gRibbonModelFile kind:bss addr:0x02104d1c
+gRibbonJmpedAnimationFile kind:bss addr:0x02104d24
 @2060 kind:bss addr:0x02104d2c local
 @2061 kind:bss addr:0x02104d38 local
 @2062 kind:bss addr:0x02104d44 local

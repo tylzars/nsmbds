@@ -229,14 +229,14 @@ void UnkStruct_020ee494::AdvanceSlotsSideSwapAndEnd() {
         }
     }
     AdvanceScrollTargetAndJitter();
-    if (data_ov128_020fe614 == 0) {
+    if (gFallOutsRemaining == 0) {
         mTouchEnabled = 0;
         EnterEndTimer();
     } else if (ApproachTargetValue(&mTimer, 0, 1)) {
-        if (gOffscreenCount >= 5 || data_ov128_02104c9c < 3) {
+        if (gOffscreenCount >= 5 || gActiveCount < 3) {
             for (i = 0; i < 4; i++) {
-                if (mSlots[i].func_ov128_020c1d4c()) {
-                    mSlots[i].func_ov128_020c1a24();
+                if (mSlots[i].IsAtStart()) {
+                    mSlots[i].StartMoveRight();
                     break;
                 }
             }
@@ -279,7 +279,7 @@ void UnkStruct_020ee494::AdvanceSlotsSideSwapAndEnd() {
 }
 
 void UnkStruct_020ee494::EnterEndTimer() {
-    func_ov128_020c225c();
+    StartArrayLaunchUp();
     mTimer = 90;
     mHandlerFunc = &UnkStruct_020ee494::AdvanceEndTimerThenTimerOrTouch;
 }
@@ -289,7 +289,7 @@ void UnkStruct_020ee494::AdvanceEndTimerThenTimerOrTouch() {
     if (ApproachTargetValue(&mTimer, 0, 1) == 0) {
         return;
     }
-    if (func_ov128_020c21d4() == 0) {
+    if (IsEveryArrayEntryAtStart() == 0) {
         return;
     }
     StartStateAndClearRevealIfLive(18);
@@ -326,7 +326,7 @@ s16 UnkStruct_020ee494::GetSide() {
 }
 
 void UnkStruct_020ee494::SetSide(s16 side) {
-    data_ov128_02104c54 = side;
+    gOffscreenRow = side;
     mSide = side;
 }
 
@@ -390,7 +390,7 @@ s32 UnkStruct_020ee494::DrawObject() {
     mSideBlink.DrawBlink(mScrollY);
     DrawStackedPopups();
     if (gCurrentCameraIndex == 1) {
-        s32 a = data_ov128_020fe614;
+        s32 a = gFallOutsRemaining;
         s32 y;
         s32 i;
         for (y = 110, i = 0; i < 3; i++, y += 18) {
@@ -421,7 +421,7 @@ s32 UnkStruct_020ee494::DrawObject() {
     DrawEntriesOnBoth(data_ov128_02101544, mSecondImageOffsetX + 248, imageRow, -1, 2);
     DrawEntriesOnBoth(data_ov128_0210152c[secondImageIndex], 240, imageRow - 32, -1, 2);
     if (mIsFinished == 0) {
-        func_ov128_020c22e4();
+        WriteLightsAndDrawArrayAndMarkers();
         DrawRibbons();
     }
     return 1;

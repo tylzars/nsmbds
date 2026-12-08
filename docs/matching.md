@@ -943,11 +943,11 @@
 - A copied vector's last store after the `adds`/`addne` of the next call's argument -> the absolute value of the other
   local before the copy, the copy through a pointer, the argument through a free inline that takes the pointer
   (UnkStruct_020c3294::StartImpulseMove, UnkStruct_020c3294::StartImpulseMoveWithEmitters,
-  UnkStruct_020c2008::func_ov128_020c0abc, UnkStruct_020c2008::func_ov128_020c0ff0).
+  RibbonCharacter::StartImpulseMoveWithEmitters, RibbonCharacter::StartImpulseMove).
 - The vtable word copied to another register for one of several vectors made alike, a member argument loaded after the
   vector's values -> that vector and its call in an inline that takes the member and the three values
   (UnkStruct_020c3294::StartImpulseMoveWithEmitters); all of them in such inlines when a later temporary sits below them in the
-  frame (UnkStruct_020c2008::func_ov128_020c0abc).
+  frame (RibbonCharacter::StartImpulseMoveWithEmitters).
 - A returned vector copied into a member and its vtable stored again right after the copy, before other stores -> assign
   the call's result to the member (`m = f(...)`), no local (Sanbo::func_v23, Sanbo::func_v24,
   func_ov023_0213d53c).

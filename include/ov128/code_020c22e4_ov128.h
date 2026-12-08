@@ -4,7 +4,7 @@
 #include "main/code_0200a234.h"
 #include "autoload_2/code_02043fe0.h"
 
-class UnkStruct_020c2008;
+class RibbonCharacter;
 
 class UnkStruct_020c2740;
 typedef void (UnkStruct_020c2740::*Unk020c2740Fn)();
@@ -53,7 +53,7 @@ public:
 };
 
 extern UnkStruct_020c2740 gRibbons[4];
-extern UnkStruct_020c2008 *gRibbonTargets[5];
+extern RibbonCharacter *gRibbonTargets[5];
 extern const s32 gRibbonGridWeights[16];
 extern const u16 gRibbonDiffuseColors[4];
 extern const u16 gRibbonAmbientColors[4];
@@ -65,8 +65,8 @@ void DrawFallMarkers(void);
 void AdvanceFallMarkers(void);
 u32 AllocPaletteVramOffset(u32 a, u32 b);
 
-void func_ov128_020c22e4(void);
+void WriteLightsAndDrawArrayAndMarkers(void);
 void AdvanceArray(void);
-void ResetArrayAndSpeeds(u32 a, s32 heightOffset);
+void ResetArrayAndSpeeds(u32 valueTens, s32 heightOffset);
 void RefreshSpeedsFromSquared(s32 squared);
 void RefreshHeightByRow(s32 heightOffset);
