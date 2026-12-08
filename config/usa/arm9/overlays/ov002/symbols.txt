@@ -30,8 +30,8 @@ data_ov002_020cd280 kind:data(any) addr:0x020cd280
 data_ov002_020cd288 kind:data(any) addr:0x020cd288
 data_ov002_020cd290 kind:data(any) addr:0x020cd290
 data_ov002_020cd298 kind:data(any) addr:0x020cd298 ambiguous
-@1596 kind:data(any) addr:0x020cd2a0 local
-@1598 kind:data(any) addr:0x020cd2a8 local
+@1626 kind:data(any) addr:0x020cd2a0 local
+@1628 kind:data(any) addr:0x020cd2a8 local
 _ZTV18UnkStruct_020cd2b8 kind:data(word[20]) addr:0x020cd2b0
 data_ov002_020cd2b8 kind:data(word[18]) addr:0x020cd2b8
 data_ov002_020cd300 kind:bss addr:0x020cd300

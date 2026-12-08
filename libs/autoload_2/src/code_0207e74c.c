@@ -308,7 +308,7 @@ s32 SwiReadBytes(s32 fileHandle, u8 *buffer, u32 *countPtr) {
     return 0;
 }
 
-s32 SwiWriteBytes(s32 a, const u8 *b, const u32 *c, u32 d) {
+s32 SwiWriteBytes(s32 a, const u8 *b, const u32 *c, u32) {
     u32 i;
     u32 n;
 

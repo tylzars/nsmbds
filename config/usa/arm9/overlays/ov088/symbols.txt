@@ -135,52 +135,52 @@ data_ov088_02181d30 kind:data(any) addr:0x02181d30
 data_ov088_02181d40 kind:data(any) addr:0x02181d40
 __sinit_code_0217db60_ov088.cpp kind:function(arm,size=0x140) addr:0x02181d50 local
 .p__sinit_code_0217db60_ov088.cpp kind:data(word) addr:0x02181e90 local
-@3766 kind:data(any) addr:0x02181ea0 local
-@3760 kind:data(any) addr:0x02181ea8 local
-@3802 kind:data(any) addr:0x02181eb0 local
-@3820 kind:data(any) addr:0x02181eb8 local
-@3814 kind:data(any) addr:0x02181ec0 local
-@3808 kind:data(any) addr:0x02181ec8 local
-@3826 kind:data(any) addr:0x02181ed0 local
-@3796 kind:data(any) addr:0x02181ed8 local
-@3790 kind:data(any) addr:0x02181ee0 local
-@3784 kind:data(any) addr:0x02181ee8 local
-@3778 kind:data(any) addr:0x02181ef0 local
-@3772 kind:data(any) addr:0x02181ef8 local
+@3796 kind:data(any) addr:0x02181ea0 local
+@3790 kind:data(any) addr:0x02181ea8 local
+@3832 kind:data(any) addr:0x02181eb0 local
+@3850 kind:data(any) addr:0x02181eb8 local
+@3844 kind:data(any) addr:0x02181ec0 local
+@3838 kind:data(any) addr:0x02181ec8 local
+@3856 kind:data(any) addr:0x02181ed0 local
+@3826 kind:data(any) addr:0x02181ed8 local
+@3820 kind:data(any) addr:0x02181ee0 local
+@3814 kind:data(any) addr:0x02181ee8 local
+@3808 kind:data(any) addr:0x02181ef0 local
+@3802 kind:data(any) addr:0x02181ef8 local
 data_ov088_02181f00 kind:data(any) addr:0x02181f00 ambiguous
 data_ov088_02181f0c kind:data(any) addr:0x02181f0c
 _ZTV18UnkStruct_02181f44 kind:data(word[69]) addr:0x02181f3c
 data_ov088_02182050 kind:data(any) addr:0x02182050 ambiguous
-@3737 kind:data(any) addr:0x02182170 local
-@3728 kind:data(any) addr:0x02182178 local
-@3753 kind:data(any) addr:0x02182180 local
-@3718 kind:data(any) addr:0x02182188 local
-@3710 kind:data(any) addr:0x02182190 local
-@3757 kind:data(any) addr:0x02182198 local
+@3767 kind:data(any) addr:0x02182170 local
+@3758 kind:data(any) addr:0x02182178 local
+@3783 kind:data(any) addr:0x02182180 local
+@3748 kind:data(any) addr:0x02182188 local
+@3740 kind:data(any) addr:0x02182190 local
+@3787 kind:data(any) addr:0x02182198 local
 data_ov088_021821a0 kind:data(any) addr:0x021821a0 ambiguous
-@3968 kind:data(any) addr:0x021822c0 local
-@3972 kind:data(any) addr:0x021822c8 local
-@3927 kind:data(any) addr:0x021822d0 local
-@3862 kind:data(any) addr:0x021822d8 local
+@3998 kind:data(any) addr:0x021822c0 local
+@4002 kind:data(any) addr:0x021822c8 local
+@3957 kind:data(any) addr:0x021822d0 local
+@3892 kind:data(any) addr:0x021822d8 local
 gShiftingLiftRecord kind:data(any) addr:0x021822e0 ambiguous
-@3532 kind:data(any) addr:0x02182400 local
-@3622 kind:data(any) addr:0x02182408 local
-@3596 kind:data(any) addr:0x02182410 local
-@3626 kind:data(any) addr:0x02182418 local
-@3565 kind:data(any) addr:0x02182420 local
-@3559 kind:data(any) addr:0x02182428 local
-@3550 kind:data(any) addr:0x02182430 local
-@3540 kind:data(any) addr:0x02182438 local
+@3562 kind:data(any) addr:0x02182400 local
+@3652 kind:data(any) addr:0x02182408 local
+@3626 kind:data(any) addr:0x02182410 local
+@3656 kind:data(any) addr:0x02182418 local
+@3595 kind:data(any) addr:0x02182420 local
+@3589 kind:data(any) addr:0x02182428 local
+@3580 kind:data(any) addr:0x02182430 local
+@3570 kind:data(any) addr:0x02182438 local
 data_ov088_02182440 kind:data(any) addr:0x02182440 ambiguous
-@3932 kind:data(any) addr:0x02182560 local
-@3972 kind:data(any) addr:0x02182568 local
-@3976 kind:data(any) addr:0x02182570 local
+@3962 kind:data(any) addr:0x02182560 local
+@4002 kind:data(any) addr:0x02182568 local
+@4006 kind:data(any) addr:0x02182570 local
 data_ov088_02182578 kind:data(any) addr:0x02182578 ambiguous
 gStateEnterFuncsOv088 kind:bss addr:0x021826a0
 gStateAdvanceFuncsOv088 kind:bss(size=0x30) addr:0x021826d0
-_ZGVv3$3658 kind:bss addr:0x02182700 local
-@3661 kind:bss addr:0x02182704 local
-v3$3658 kind:bss addr:0x02182710 local
+_ZGVv3$3688 kind:bss addr:0x02182700 local
+@3691 kind:bss addr:0x02182704 local
+v3$3688 kind:bss addr:0x02182710 local
 _ZTV5Swing kind:data(word[69]) addr:0x0218205c
 _ZTV5AJiku kind:data(word[69]) addr:0x021821ac
 _ZTV12ShiftingLift kind:data(word[69]) addr:0x021822ec

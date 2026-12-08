@@ -33,20 +33,20 @@ _ZN18UnkStruct_021864e415TryInitOnCreateEv kind:function(arm,size=0x124) addr:0x
 _Z19func_ov099_0218624cv kind:function(arm,size=0x2c) addr:0x0218624c
 __sinit_code_02185df4_ov099.cpp kind:function(arm,size=0xe0) addr:0x02186278 local
 .p__sinit_code_02185df4_ov099.cpp kind:data(word) addr:0x02186358 local
-@3257 kind:data(any) addr:0x02186360 local
-@3259 kind:data(any) addr:0x02186368 local
+@3287 kind:data(any) addr:0x02186360 local
+@3289 kind:data(any) addr:0x02186368 local
 data_ov099_02186370 kind:data(any) addr:0x02186370 ambiguous
-@2486 kind:data(any) addr:0x02186490 local
-@2480 kind:data(any) addr:0x02186498 local
-@2490 kind:data(any) addr:0x021864a0 local
-@2488 kind:data(any) addr:0x021864a8 local
-@2478 kind:data(any) addr:0x021864b0 local
-@2492 kind:data(any) addr:0x021864b8 local
-@2484 kind:data(any) addr:0x021864c0 local
-@2482 kind:data(any) addr:0x021864c8 local
+@2516 kind:data(any) addr:0x02186490 local
+@2510 kind:data(any) addr:0x02186498 local
+@2520 kind:data(any) addr:0x021864a0 local
+@2518 kind:data(any) addr:0x021864a8 local
+@2508 kind:data(any) addr:0x021864b0 local
+@2522 kind:data(any) addr:0x021864b8 local
+@2514 kind:data(any) addr:0x021864c0 local
+@2512 kind:data(any) addr:0x021864c8 local
 data_ov099_021864d0 kind:data(any) addr:0x021864d0 ambiguous
-_ZGVv$3255 kind:bss addr:0x02186600 local
-v$3255 kind:bss(size=0x10) addr:0x02186604 local
+_ZGVv$3285 kind:bss addr:0x02186600 local
+v$3285 kind:bss(size=0x10) addr:0x02186604 local
 gStateEnterFuncsOv099 kind:bss addr:0x02186614
 gStateAdvanceFuncsOv099 kind:bss(size=0x20) addr:0x02186634
 _ZTV18UnkStruct_02186384 kind:data(word[69]) addr:0x0218637c

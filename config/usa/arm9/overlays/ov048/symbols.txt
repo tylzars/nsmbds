@@ -55,13 +55,13 @@ data_ov048_02148720 kind:data(any) addr:0x02148720
 data_ov048_02148740 kind:data(any) addr:0x02148740
 __sinit_code_02147c68_ov048.cpp kind:function(arm,size=0x24) addr:0x021487a4 local
 .p__sinit_code_02147c68_ov048.cpp kind:data(word) addr:0x021487c8 local
-@2018 kind:data(any) addr:0x021487e0 local
+@2048 kind:data(any) addr:0x021487e0 local
 data_ov048_021487e8 kind:data(any) addr:0x021487e8
-@2001 kind:data(any) addr:0x02148908 local
-@1974 kind:data(any) addr:0x02148910 local
-@1968 kind:data(any) addr:0x02148918 local
+@2031 kind:data(any) addr:0x02148908 local
+@2004 kind:data(any) addr:0x02148910 local
+@1998 kind:data(any) addr:0x02148918 local
 data_ov048_02148920 kind:data(any) addr:0x02148920
-@3140 kind:data(any) addr:0x02148a40 local
+@3170 kind:data(any) addr:0x02148a40 local
 data_ov048_02148a48 kind:data(any) addr:0x02148a48 ambiguous
 data_ov048_02148b80 kind:bss(size=0x8) addr:0x02148b80
 _ZTV18UnkStruct_021487fc kind:data(word[69]) addr:0x021487f4

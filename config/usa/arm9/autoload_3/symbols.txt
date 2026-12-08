@@ -89,7 +89,7 @@ data_02085acc kind:bss addr:0x02085acc
 data_02085ad0 kind:bss addr:0x02085ad0
 data_02085ad4 kind:bss addr:0x02085ad4
 data_02085adc kind:bss addr:0x02085adc
-@3477 kind:bss addr:0x02085ae4 local
+@3507 kind:bss addr:0x02085ae4 local
 data_02085af0 kind:bss(size=0x20) addr:0x02085af0
 data_02085b10 kind:bss addr:0x02085b10
 data_02085b14 kind:bss addr:0x02085b14
@@ -205,7 +205,7 @@ data_02088868 kind:bss(size=0x4) addr:0x02088868
 data_0208886c kind:bss(size=0x4) addr:0x0208886c
 data_02088870 kind:bss(size=0x4) addr:0x02088870
 data_02088874 kind:bss(size=0x4) addr:0x02088874
-@1432 kind:bss(size=0xc) addr:0x02088878 local
+@1462 kind:bss(size=0xc) addr:0x02088878 local
 data_02088884 kind:bss(size=0x14) addr:0x02088884
 data_02088898 kind:bss(size=0x18) addr:0x02088898
 data_020888b0 kind:bss(size=0x20) addr:0x020888b0
@@ -221,8 +221,8 @@ data_02088a5c kind:bss addr:0x02088a5c
 gReservedMask kind:bss addr:0x02088a60
 data_02088a64 kind:bss addr:0x02088a64
 gByteExchangeRandomState kind:bss addr:0x02088a68
-@1223 kind:bss addr:0x02088a6c local
-@1224 kind:bss addr:0x02088a78 local
+@1253 kind:bss addr:0x02088a6c local
+@1254 kind:bss addr:0x02088a78 local
 gParticipantMasks kind:bss addr:0x02088a84
 gSendBytes kind:bss addr:0x02088a94
 gSendQueue kind:bss addr:0x02088ab4
@@ -254,7 +254,7 @@ data_02088f2c kind:bss(size=0x1) addr:0x02088f2c
 data_02088f30 kind:bss(size=0x1) addr:0x02088f30
 data_02088f34 kind:bss(size=0x1) addr:0x02088f34
 data_02088f38 kind:bss(size=0x4) addr:0x02088f38
-@1347 kind:bss(size=0xc) addr:0x02088f3c local
+@1377 kind:bss(size=0xc) addr:0x02088f3c local
 data_02088f48 kind:bss(size=0x5c8) addr:0x02088f48
 @2637 kind:bss addr:0x02089518 local
 _ZGVv2$2101 kind:bss addr:0x02089510 local
@@ -352,7 +352,7 @@ gStripTextureCoords kind:bss addr:0x0208b498
 gStripTextureImageParam kind:bss addr:0x0208b49c
 gStripPointCount kind:bss addr:0x0208b4a0
 gStripTexturePaletteBase kind:bss addr:0x0208b4a4
-@951 kind:bss addr:0x0208b4a8 local
+@982 kind:bss addr:0x0208b4a8 local
 gStripScale kind:bss(size=0x10) addr:0x0208b4b4
 data_0208b4c4 kind:bss(size=0x1) addr:0x0208b4c4
 data_0208b4c8 kind:bss addr:0x0208b4c8
@@ -407,7 +407,7 @@ data_0208b5dc kind:bss addr:0x0208b5dc
 gActiveEndFade kind:bss addr:0x0208b5e0
 gSceneHooks kind:bss(size=0x4) addr:0x0208b5e4
 data_0208b5e8 kind:bss addr:0x0208b5e8
-@189 kind:bss(size=0xc) addr:0x0208b5ec local
+@219 kind:bss(size=0xc) addr:0x0208b5ec local
 data_0208b5f8 kind:bss(size=0x1) addr:0x0208b5f8
 data_0208b5fc kind:bss addr:0x0208b5fc
 data_0208b600 kind:bss addr:0x0208b600
@@ -419,10 +419,10 @@ data_0208b614 kind:bss addr:0x0208b614
 gRequestedObjectArgument kind:bss addr:0x0208b618
 data_0208b61c kind:bss addr:0x0208b61c
 data_0208b620 kind:bss addr:0x0208b620
-@1169 kind:bss addr:0x0208b628 local
-@1170 kind:bss addr:0x0208b634 local
+@1199 kind:bss addr:0x0208b628 local
+@1200 kind:bss addr:0x0208b634 local
 gEndFade kind:bss addr:0x0208b640
-@1171 kind:bss addr:0x0208b64c local
+@1201 kind:bss addr:0x0208b64c local
 gObjectFade kind:bss(size=0x10) addr:0x0208b658
 data_0208b668 kind:bss addr:0x0208b668
 data_0208b66c kind:bss addr:0x0208b66c
@@ -444,11 +444,11 @@ gCurrentHeap kind:bss addr:0x0208b72c
 gMainHeap kind:bss addr:0x0208b730
 gFreeHook kind:bss addr:0x0208b734
 gAllocHook kind:bss addr:0x0208b738
-@773 kind:bss addr:0x0208b73c local
+@803 kind:bss addr:0x0208b73c local
 data_0208b748 kind:bss(size=0x10) addr:0x0208b748
 @856 kind:bss addr:0x0208b758 local
 data_0208b764 kind:bss(size=0xc) addr:0x0208b764
-@435 kind:bss addr:0x0208b770 local
+@437 kind:bss addr:0x0208b770 local
 data_0208b77c kind:bss addr:0x0208b77c
 data_0208b788 kind:bss(size=0x2) addr:0x0208b788
 data_0208b78c kind:bss(size=0x2) addr:0x0208b78c

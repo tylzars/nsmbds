@@ -18,12 +18,12 @@ _Z19func_ov027_0213cc28v kind:function(arm,size=0x5c) addr:0x0213cc28
 data_ov027_0213cc84 kind:data(any) addr:0x0213cc84
 data_ov027_0213cc8c kind:data(any) addr:0x0213cc8c
 data_ov027_0213cca8 kind:data(any) addr:0x0213cca8
-@3534 kind:data(any) addr:0x0213cce0 local
-@3460 kind:data(any) addr:0x0213cce8 local
-@3495 kind:data(any) addr:0x0213ccf0 local
-@3434 kind:data(any) addr:0x0213ccf8 local
-@3531 kind:data(any) addr:0x0213cd00 local
-@3417 kind:data(any) addr:0x0213cd08 local
-@3405 kind:data(any) addr:0x0213cd10 local
+@3564 kind:data(any) addr:0x0213cce0 local
+@3490 kind:data(any) addr:0x0213cce8 local
+@3525 kind:data(any) addr:0x0213ccf0 local
+@3464 kind:data(any) addr:0x0213ccf8 local
+@3561 kind:data(any) addr:0x0213cd00 local
+@3447 kind:data(any) addr:0x0213cd08 local
+@3435 kind:data(any) addr:0x0213cd10 local
 data_ov027_0213cd18 kind:data(any) addr:0x0213cd18
 _ZTV8Basabasa kind:data(word[69]) addr:0x0213cd24

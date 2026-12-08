@@ -18,10 +18,10 @@ _Z19func_ov047_02148114v kind:function(arm,size=0xd0) addr:0x02148114
 __sinit_code_02146c60_ov047.cpp kind:function(arm,size=0x70) addr:0x021481e4 local
 .p__sinit_code_02146c60_ov047.cpp kind:data(word) addr:0x02148254 local
 data_ov047_02148260 kind:data(any) addr:0x02148260
-@3418 kind:data(any) addr:0x02148264 local
-@3416 kind:data(any) addr:0x0214826c local
-@3422 kind:data(any) addr:0x02148274 local
-@3420 kind:data(any) addr:0x0214827c local
+@3448 kind:data(any) addr:0x02148264 local
+@3446 kind:data(any) addr:0x0214826c local
+@3452 kind:data(any) addr:0x02148274 local
+@3450 kind:data(any) addr:0x0214827c local
 data_ov047_02148284 kind:data(any) addr:0x02148284
 _ZTV18UnkStruct_02148298 kind:data(word[3]) addr:0x02148290
 data_ov047_02148298 kind:data(word[1]) addr:0x02148298

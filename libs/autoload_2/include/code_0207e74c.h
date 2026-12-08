@@ -34,7 +34,7 @@ void __end__catch(Unk0207e74cR *a);
 u8 *func_0207e880(u8 *a, u32 *b);
 u8 *func_0207e7e8(u8 *a, u32 *b);
 s32 SwiReadBytes(s32 fileHandle, u8 *buffer, u32 *countPtr);
-s32 SwiWriteBytes(s32 a, const u8 *b, const u32 *c, u32 d);
+s32 SwiWriteBytes(s32 a, const u8 *b, const u32 *c, u32);
 s32 SwiCloseFile(void);
 
 #ifdef __cplusplus

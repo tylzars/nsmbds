@@ -75,26 +75,26 @@ __sinit_code_02141e80_ov040.cpp kind:function(arm,size=0x110) addr:0x02146544 lo
 __sinit_code_02144e80_ov040.cpp kind:function(arm,size=0x68) addr:0x02146654 local
 .p__sinit_code_02141e80_ov040.cpp kind:data(word) addr:0x021466bc local
 .p__sinit_code_02144e80_ov040.cpp kind:data(word) addr:0x021466c0 local
-@4182 kind:data(any) addr:0x021466e0 local
-@4176 kind:data(any) addr:0x021466e8 local
-@4170 kind:data(any) addr:0x021466f0 local
-@4164 kind:data(any) addr:0x021466f8 local
-@4158 kind:data(any) addr:0x02146700 local
-@4152 kind:data(any) addr:0x02146708 local
-@4146 kind:data(any) addr:0x02146710 local
-@4140 kind:data(any) addr:0x02146718 local
+@4212 kind:data(any) addr:0x021466e0 local
+@4206 kind:data(any) addr:0x021466e8 local
+@4200 kind:data(any) addr:0x021466f0 local
+@4194 kind:data(any) addr:0x021466f8 local
+@4188 kind:data(any) addr:0x02146700 local
+@4182 kind:data(any) addr:0x02146708 local
+@4176 kind:data(any) addr:0x02146710 local
+@4170 kind:data(any) addr:0x02146718 local
 data_ov040_02146720 kind:data(any) addr:0x02146720
 _ZTV18UnkStruct_02146734 kind:data(word[71]) addr:0x0214672c
-@3528 kind:data(any) addr:0x02146848 local
-@3534 kind:data(any) addr:0x02146850 local
-@3552 kind:data(any) addr:0x02146858 local
-@3546 kind:data(any) addr:0x02146860 local
-@3540 kind:data(any) addr:0x02146868 local
+@3558 kind:data(any) addr:0x02146848 local
+@3564 kind:data(any) addr:0x02146850 local
+@3582 kind:data(any) addr:0x02146858 local
+@3576 kind:data(any) addr:0x02146860 local
+@3570 kind:data(any) addr:0x02146868 local
 data_ov040_02146870 kind:data(any) addr:0x02146870
-@4060 kind:data(any) addr:0x02146990 local
-@3789 kind:data(any) addr:0x02146998 local
-@3795 kind:data(any) addr:0x021469a0 local
-@3783 kind:data(any) addr:0x021469a8 local
+@4090 kind:data(any) addr:0x02146990 local
+@3819 kind:data(any) addr:0x02146998 local
+@3825 kind:data(any) addr:0x021469a0 local
+@3813 kind:data(any) addr:0x021469a8 local
 data_ov040_021469b0 kind:data(any) addr:0x021469b0
 _ZTV8KoopaKey kind:data(word[71]) addr:0x021469bc
 data_ov040_02146ad8 kind:data(any) addr:0x02146ad8

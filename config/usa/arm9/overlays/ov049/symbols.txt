@@ -40,19 +40,19 @@ _ZN18UnkStruct_0214800426TryCreateModelsOrLocateTexEv kind:function(arm,size=0x1
 _Z19func_ov049_02147ec4v kind:function(arm,size=0x18) addr:0x02147ec4
 _Z19func_ov049_02147edcv kind:function(arm,size=0x80) addr:0x02147edc
 data_ov049_02147f5c kind:data(any) addr:0x02147f5c
-@2723 kind:data(any) addr:0x02147f80 local
-@2717 kind:data(any) addr:0x02147f88 local
-@2795 kind:data(any) addr:0x02147f90 local
-@2789 kind:data(any) addr:0x02147f98 local
-@2783 kind:data(any) addr:0x02147fa0 local
-@2777 kind:data(any) addr:0x02147fa8 local
-@2771 kind:data(any) addr:0x02147fb0 local
-@2765 kind:data(any) addr:0x02147fb8 local
-@2759 kind:data(any) addr:0x02147fc0 local
-@2753 kind:data(any) addr:0x02147fc8 local
-@2747 kind:data(any) addr:0x02147fd0 local
-@2741 kind:data(any) addr:0x02147fd8 local
-@2735 kind:data(any) addr:0x02147fe0 local
-@2729 kind:data(any) addr:0x02147fe8 local
+@2753 kind:data(any) addr:0x02147f80 local
+@2747 kind:data(any) addr:0x02147f88 local
+@2825 kind:data(any) addr:0x02147f90 local
+@2819 kind:data(any) addr:0x02147f98 local
+@2813 kind:data(any) addr:0x02147fa0 local
+@2807 kind:data(any) addr:0x02147fa8 local
+@2801 kind:data(any) addr:0x02147fb0 local
+@2795 kind:data(any) addr:0x02147fb8 local
+@2789 kind:data(any) addr:0x02147fc0 local
+@2783 kind:data(any) addr:0x02147fc8 local
+@2777 kind:data(any) addr:0x02147fd0 local
+@2771 kind:data(any) addr:0x02147fd8 local
+@2765 kind:data(any) addr:0x02147fe0 local
+@2759 kind:data(any) addr:0x02147fe8 local
 data_ov049_02147ff0 kind:data(any) addr:0x02147ff0 ambiguous
 _ZTV18UnkStruct_02148004 kind:data(word[69]) addr:0x02147ffc

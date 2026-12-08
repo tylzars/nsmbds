@@ -72,25 +72,25 @@ data_ov097_021886e4 kind:data(any) addr:0x021886e4
 data_ov097_021886e8 kind:data(any) addr:0x021886e8
 __sinit_code_02185600_ov097.cpp kind:function(arm,size=0xe0) addr:0x021886f0 local
 .p__sinit_code_02185600_ov097.cpp kind:data(word) addr:0x021887d0 local
-@2618 kind:data(any) addr:0x021887e0 local
-@2624 kind:data(any) addr:0x021887e8 local
+@2648 kind:data(any) addr:0x021887e0 local
+@2654 kind:data(any) addr:0x021887e8 local
 data_ov097_021887f0 kind:data(any) addr:0x021887f0
-@2620 kind:data(any) addr:0x021887f8 local
-@2616 kind:data(any) addr:0x02188800 local
+@2650 kind:data(any) addr:0x021887f8 local
+@2646 kind:data(any) addr:0x02188800 local
 gPointTables kind:data(any) addr:0x02188808
-@2614 kind:data(any) addr:0x02188810 local
-@2622 kind:data(any) addr:0x02188818 local
-@2612 kind:data(any) addr:0x02188820 local
-@2610 kind:data(any) addr:0x02188828 local
+@2644 kind:data(any) addr:0x02188810 local
+@2652 kind:data(any) addr:0x02188818 local
+@2642 kind:data(any) addr:0x02188820 local
+@2640 kind:data(any) addr:0x02188828 local
 data_ov097_02188830 kind:data(any) addr:0x02188830 ambiguous
 _ZTV18UnkStruct_02188844 kind:data(word[69]) addr:0x0218883c
 data_ov097_02188844 kind:data(word[67]) addr:0x02188844
-@2295 kind:data(any) addr:0x02188950 local
-@2281 kind:data(any) addr:0x02188958 local
-@2301 kind:data(any) addr:0x02188960 local
-@3215 kind:data(any) addr:0x02188968 local
+@2325 kind:data(any) addr:0x02188950 local
+@2311 kind:data(any) addr:0x02188958 local
+@2331 kind:data(any) addr:0x02188960 local
+@3245 kind:data(any) addr:0x02188968 local
 data_ov097_02188970 kind:data(any) addr:0x02188970 ambiguous
-@3430 kind:data(any) addr:0x02188a90 local
+@3460 kind:data(any) addr:0x02188a90 local
 data_ov097_02188a98 kind:data(any) addr:0x02188a98 ambiguous
 gStateEnterFuncsOv097 kind:bss(size=0x20) addr:0x02188bc0
 gStateAdvanceFuncsOv097 kind:bss(size=0x20) addr:0x02188be0

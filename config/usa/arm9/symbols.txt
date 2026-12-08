@@ -1670,7 +1670,7 @@ _ZTV18UnkStruct_02010b34 kind:data(any) addr:0x0203ae80
 _ZTV17ReservedFourBytes kind:data(any) addr:0x0203ae90
 _ZTV12ReservedByte kind:data(word[4]) addr:0x0203aea0
 gSoundSeqArcTable kind:data(word[902]) addr:0x0203aeb0
-@1478 kind:data(byte[11]) addr:0x0203bcc8 local
+@1508 kind:data(byte[11]) addr:0x0203bcc8 local
 data_0203bcd4 kind:data(byte) addr:0x0203bcd4
 _ZTV24EndOnFailedCreateProcess kind:data(word[20]) addr:0x0203bcd8
 data_0203bce0 kind:data(word[18]) addr:0x0203bce0
@@ -1739,24 +1739,24 @@ _ZTV18UnkStruct_02019948 kind:data(word[8]) addr:0x0203c514
 _ZTV18UnkStruct_02019c88 kind:data(any) addr:0x0203c554
 _ZTV18UnkStruct_02019c18 kind:data(any) addr:0x0203c568
 _ZTV18UnkStruct_0201a524 kind:data(word[5]) addr:0x0203c57c
-@1976 kind:data(any) addr:0x0203c590 local
-@1978 kind:data(any) addr:0x0203c598 local
-@1988 kind:data(any) addr:0x0203c5a0 local
-@2008 kind:data(any) addr:0x0203c5a8 local
-@2006 kind:data(any) addr:0x0203c5b0 local
-@2004 kind:data(any) addr:0x0203c5b8 local
-@2002 kind:data(any) addr:0x0203c5c0 local
-@2000 kind:data(any) addr:0x0203c5c8 local
-@1998 kind:data(any) addr:0x0203c5d0 local
-@1992 kind:data(any) addr:0x0203c5d8 local
-@2010 kind:data(any) addr:0x0203c5e0 local
-@1994 kind:data(any) addr:0x0203c5e8 local
-@1990 kind:data(any) addr:0x0203c5f0 local
-@1996 kind:data(any) addr:0x0203c5f8 local
-@1986 kind:data(any) addr:0x0203c600 local
-@1984 kind:data(any) addr:0x0203c608 local
-@1982 kind:data(any) addr:0x0203c610 local
-@1980 kind:data(any) addr:0x0203c618 local
+@2014 kind:data(any) addr:0x0203c590 local
+@2016 kind:data(any) addr:0x0203c598 local
+@2026 kind:data(any) addr:0x0203c5a0 local
+@2046 kind:data(any) addr:0x0203c5a8 local
+@2044 kind:data(any) addr:0x0203c5b0 local
+@2042 kind:data(any) addr:0x0203c5b8 local
+@2040 kind:data(any) addr:0x0203c5c0 local
+@2038 kind:data(any) addr:0x0203c5c8 local
+@2036 kind:data(any) addr:0x0203c5d0 local
+@2030 kind:data(any) addr:0x0203c5d8 local
+@2048 kind:data(any) addr:0x0203c5e0 local
+@2032 kind:data(any) addr:0x0203c5e8 local
+@2028 kind:data(any) addr:0x0203c5f0 local
+@2034 kind:data(any) addr:0x0203c5f8 local
+@2024 kind:data(any) addr:0x0203c600 local
+@2022 kind:data(any) addr:0x0203c608 local
+@2020 kind:data(any) addr:0x0203c610 local
+@2018 kind:data(any) addr:0x0203c618 local
 _ZTV14LineAttachment kind:data(any) addr:0x0203c620
 _ZTV18UnkStruct_0201b074 kind:data(any) addr:0x0203c630
 _ZTV18UnkStruct_020030e8 kind:data(any) addr:0x0203c64c

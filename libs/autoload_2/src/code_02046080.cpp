@@ -112,7 +112,7 @@ BOOL func_020461c0(void) {
     return 0;
 }
 
-void func_020461ac(WirelessMessage *a) {
+void func_020461ac(WirelessMessage *) {
     data_0208b7c8 = 1;
 }
 
@@ -126,7 +126,7 @@ BOOL TryInitAndEnableWireless(void) {
     return 0;
 }
 
-void func_0204614c(WirelessMessage *a) {
+void func_0204614c(WirelessMessage *) {
     data_0208b7c8 = 0;
 }
 
