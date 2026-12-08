@@ -371,7 +371,7 @@
 - Rounded products made in declaration order, before the sums that use them, not inside the sums -> assign each product
   to the variable that held its first factor (`s32 v8 = table[i]; v8 = MUL(v8, v7);`); a product in its own new variable
   moves to its first use. The same for the angle and the length when two objects are handled one after the other: one
-  variable, assigned again for the second (UnkStruct_020f0ae8::ReflectOffOtherFlyingShots). The order of these statements
+  variable, assigned again for the second (MultiFlyerShotScene::ReflectOffOtherFlyingShots). The order of these statements
   decides which table load has which register; the `adds`/`adc` pairs fix the order of the products, so only the loads
   can move. Check also which product goes in which sum (cosine with sine).
 - A difference of two table entries made before the other factor's index, its product in another register -> one local
@@ -503,7 +503,7 @@
 - Two loops whose back edges both go to a compare before the first of them, that compare placed after a store instead of
   mixed with it, other values spilled -> one `for (;;)` with `if (d == 0) { ..; break; } else if (d > 0)` inside, each
   branch ending in its own `if (p == e) break;` (ShotScene::DrawLinesToShot,
-  UnkStruct_020f53e4::RefreshBandLines, UnkStruct_020f0ae8::RefreshBandLines, where an `if`/`else` for the end,
+  UnkStruct_020f53e4::RefreshBandLines, MultiFlyerShotScene::RefreshBandLines, where an `if`/`else` for the end,
   not a ternary, sets its stack slot).
 - A `mov` of the counter's 0 at a loop head, the loop branching back to after it -> the copy is made once: a stored
   constant (`p[i] = 0`), not `j = i`.
@@ -927,7 +927,7 @@
   it is written (`x = a; y = b; x = m + (x << 12); p = x; y = n + (y << 12); q = y;`), the later reads of the same
   members through inlines so that they are loaded again (ShotScene::AdvanceDragThenLaunchOnRelease and
   AdvanceShotDragThenLaunch, where the later `>> 12` values also go into the local that held the first value;
-  UnkStruct_020f0ae8::AdvanceDragThenLaunchOnRelease, where `c` and `b` first take the bytes and then have the members subtracted;
+  MultiFlyerShotScene::AdvanceDragThenLaunchOnRelease, where `c` and `b` first take the bytes and then have the members subtracted;
   UnkStruct_020f53e4::AdvanceDragThenLaunchOnRelease, where the reused local is `u32` and the compares cast it;
   UnkStruct_020d3018::AdvanceDragUntilRelease, one pair of locals for all values, the bytes in the last part read by inlines
   that take a `u32` index).

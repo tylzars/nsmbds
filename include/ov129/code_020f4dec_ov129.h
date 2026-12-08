@@ -4,7 +4,7 @@
 #include "ov129/unk_types.h"
 #include "ov129/code_020bfab8_ov129.h"
 
-class UnkStruct_020f0ae8;
+class MultiFlyerShotScene;
 
 extern const s32 gValuePopupGlyphBases[];
 extern const s32 gMultiRunnerStartX[];
@@ -241,5 +241,5 @@ public:
     /* 14ea */ u8 mCaughtKindsByCatcher[4][0x7f];
 };
 
-UnkStruct_020f0ae8 *func_ov129_020f53a4(void);
+MultiFlyerShotScene *CreateMultiFlyerShotScene(void);
 UnkStruct_020f53e4 *func_ov129_020f97ec(void);

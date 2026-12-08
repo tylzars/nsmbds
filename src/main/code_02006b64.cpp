@@ -398,7 +398,7 @@ extern u8 data_ov129_02119ba0[];
 extern u8 data_ov129_0211a460[];
 extern u8 data_ov129_021193ac[];
 extern u8 data_ov129_02119598[];
-extern u8 data_ov129_0211a948[];
+extern u8 gMultiFlyerShotSceneRecord[];
 extern u8 data_ov129_0211ab44[];
 extern u8 gMultiRoamerTrapSceneRecord[];
 extern u8 data_ov129_0211981c[];
@@ -789,7 +789,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov129_0211a460,
                             data_ov129_021193ac,
                             data_ov129_02119598,
-                            data_ov129_0211a948,
+                            gMultiFlyerShotSceneRecord,
                             data_ov129_0211ab44,
                             gMultiRoamerTrapSceneRecord,
                             data_ov129_0211981c,

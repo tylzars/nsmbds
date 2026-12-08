@@ -804,7 +804,7 @@ extern Unk02118e0c data_ov129_0211a78c;
 extern const u16 data_ov129_02115990[];
 extern const u16 data_ov129_021159a0[];
 extern s32 data_ov129_0211a93c[];
-extern Unk02118e0c data_ov129_0211a948;
+extern Unk02118e0c gMultiFlyerShotSceneRecord;
 extern s32 data_ov129_0211aad4[];
 extern Unk02118e0c data_ov129_0211ab44;
 extern const s32 gRectangleStartRowsYTwoPlayers[];

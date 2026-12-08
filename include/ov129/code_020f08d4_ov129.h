@@ -75,7 +75,7 @@ struct Unk020f0ae8F {
     /* 0c */ u8 pad_0c[0x4];
     /* 10 */ s32 mAmplitude;
     /* 14 */ s32 mCenterPosY;
-    /* 18 */ s32 mUnk_18;
+    /* 18 */ s32 mPlayingSoundId;
     /* 1c */ u16 mTimer;
     /* 1e */ u16 mAngle;
     /* 20 */ u16 mAngleStep;
@@ -102,7 +102,7 @@ struct MultiShot {
     /* 20 */ s32 mSpeed;
     /* 24 */ s32 mAcceleration;
     /* 28 */ s32 mScale;
-    /* 2c */ s32 mUnk_2c;
+    /* 2c */ s32 mPlayingSoundId;
     /* 30 */ s32 mDragDistance;
     /* 34 */ u16 mAimAngle;
     /* 36 */ u16 mUnk_36;
@@ -137,8 +137,8 @@ struct Unk020f0ae8H {
     /* 10 */ u8 pad_10[0x4];
 };
 
-class UnkStruct_020f0ae8;
-typedef void (UnkStruct_020f0ae8::*Unk020f0ae8Fn)(s32);
+class MultiFlyerShotScene;
+typedef void (MultiFlyerShotScene::*Unk020f0ae8Fn)(s32);
 
 extern Unk020f0ae8Fn gMultiFlyerMarkerStateAdvanceFuncs[];
 extern Unk020f0ae8Fn gMultiFlyerWaveStepAdvanceFuncs[];
@@ -153,10 +153,10 @@ extern const s32 gSweepRowPosYs[];
 extern const s32 gMultiScoreBySentAwayCount[];
 extern void *data_ov127_020b3160[];
 
-class UnkStruct_020f0ae8 : public UnkStruct_020b9698 {
+class MultiFlyerShotScene : public UnkStruct_020b9698 {
 public:
-    UnkStruct_020f0ae8() {}
-    virtual ~UnkStruct_020f0ae8();
+    MultiFlyerShotScene() {}
+    virtual ~MultiFlyerShotScene();
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
