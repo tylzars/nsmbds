@@ -54,8 +54,8 @@ data_ov089_0217f938 kind:data(any) addr:0x0217f938
 data_ov089_0217f93c kind:data(any) addr:0x0217f93c
 __sinit_code_0217e894_ov089.cpp kind:function(arm,size=0xd0) addr:0x0217f958 local
 .p__sinit_code_0217e894_ov089.cpp kind:data(word) addr:0x0217fa28 local
-@3102 kind:data(any) addr:0x0217fa40 local
-@3081 kind:data(any) addr:0x0217fa48 local
+@3101 kind:data(any) addr:0x0217fa40 local
+@3080 kind:data(any) addr:0x0217fa48 local
 gFallingQuadPlatformRecord kind:data(any) addr:0x0217fa50 ambiguous
 @2795 kind:data(any) addr:0x0217fb70 local
 @2818 kind:data(any) addr:0x0217fb78 local

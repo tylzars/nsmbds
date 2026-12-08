@@ -42,8 +42,7 @@ void FallingQuadPlatform::AdvanceCurrentFunc(s32 a) {
 BOOL FallingQuadPlatform::IsPlayerOnLine() {
     LineAttachment *attachment = mLine.mUnk_10;
     while (attachment != NULL) {
-        SlotPlayer *owner = (SlotPlayer *) attachment->mOwner;
-        if (owner->mGroup == 1) {
+        if (attachment->mOwner->mGroup == 1) {
             return TRUE;
         }
         attachment = attachment->mNextObject;
