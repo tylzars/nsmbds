@@ -1094,9 +1094,9 @@ void PlaneVector::DrawAtTileCenter() {
     AddMainOamEntriesScrolled(data_ov011_0212f180[14], mX + 0x8000, mY - 0x8000, 16, 0, 0, &v1, 0, 0, 0);
 }
 
-void Vector::DrawAtTileCenter() {
+void UnkStruct_0218c4d0::DrawAtTileCenter() {
     UnkStruct_020030d8 v1(0x1000, 0x1000);
-    AddMainOamEntriesScrolled(data_ov011_0212f180[14], x + 0x8000, y - 0x8000, 16, 0, 0, &v1, 0, 0, 0);
+    AddMainOamEntriesScrolled(data_ov011_0212f180[14], mPos.x + 0x8000, mPos.y - 0x8000, 16, 0, 0, &v1, 0, 0, 0);
 }
 
 void UnkStruct_0218ba40::NotifyEndRequested() {}

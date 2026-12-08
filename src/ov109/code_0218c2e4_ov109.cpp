@@ -43,7 +43,7 @@ void UnkStruct_0218c4d0::InitEnd(UnkStruct_0218ba40 *a, Vector *b, u16 c, s32 *d
 }
 
 void UnkStruct_0218c4d0::DrawEnd() {
-    mPos.DrawAtTileCenter();
+    DrawAtTileCenter();
 }
 
 BOOL UnkStruct_0218c4d0::AdvanceAlongPath() {

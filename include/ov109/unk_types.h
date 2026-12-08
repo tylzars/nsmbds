@@ -52,6 +52,7 @@ public:
     void RefreshBoundsAtPos();
     void InitFromRecordAndAddToList();
     void DrawEnd();
+    void DrawAtTileCenter();
     void InitEnd(UnkStruct_0218ba40 *a, Vector *b, u16 c, s32 *d, s32 *e);
     void AdvancePathIndex();
     BOOL AdvanceAlongPath();

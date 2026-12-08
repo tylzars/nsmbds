@@ -78,7 +78,6 @@ public:
 class Vector : public Unk02039208A {
 public:
     Vector();
-    void DrawAtTileCenter();
     s32 ApproachTarget(Vector *b, s32 c, s32 d, s32 e);
     BOOL TryNormalize();
     Vector Normalize();
