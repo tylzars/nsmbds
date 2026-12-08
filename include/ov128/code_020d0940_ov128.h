@@ -2,9 +2,9 @@
 
 #include "types.h"
 
-class UnkStruct_020ce2dc;
+class DropBinScene;
 
-UnkStruct_020ce2dc *func_ov128_020d0e7c(void);
+DropBinScene *CreateDropBinScene(void);
 void DrawRiseMarker(void);
 void UpdateRiseMarker(s32 *a);
 void StartRiseMarker(s32 markerX, s32 markerY);

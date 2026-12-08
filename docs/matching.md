@@ -524,7 +524,7 @@
   source, `e * i` at its uses (PieceZoneScene::AddPieces).
 - Two values that step by 32 in the outer loop, the second after the first -> no counters of their own: both from the
   loop variable inside the loop (`p = base + i * 32 + o; v = v1 + i * 32;`), every local declared at the top
-  (UnkStruct_020dbc74::WriteBinMarkerTiles, UnkStruct_020ce2dc::WriteBinMarkerTiles and WriteBinTiles).
+  (UnkStruct_020dbc74::WriteBinMarkerTiles, DropBinScene::WriteBinMarkerTiles and WriteBinTiles).
 - A constant start value kept in a register (`add r0, r5, r0, asr #1`) instead of folded into the sum -> `c += (s16) (x
   >> 1);` with the cast; the loop's other values from `i` (`i * 6144`), not counters
   (UnkStruct_020d0f3c::DrawSegmentsInRow, UnkStruct_020e0b50::DrawSegmentsInRow).
@@ -750,7 +750,7 @@
   declaration; the sine table is (UnkStruct_020d3018::DrawShadows).
 - A difference of two table words kept over a call in a register that is not the one of a local -> the tables are
   declared `const` and the expression is written at every use; its register follows where it is first used again
-  (UnkStruct_020ce2dc::AdvanceDropSeekBin).
+  (DropBinScene::AdvanceDropSeekBin).
 
 ## Calls, Parameters And Frames
 - A callback call that also loads r1 -> the pointer type has a second parameter (FindUndersideContacts). When r1 is not

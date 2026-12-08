@@ -377,7 +377,7 @@ extern u8 gPieceZoneSceneRecord[];
 extern u8 data_ov128_020feb50[];
 extern u8 data_ov128_020ff3a8[];
 extern u8 data_ov128_02100828[];
-extern u8 data_ov128_020ff0e0[];
+extern u8 gDropBinSceneRecord[];
 extern u8 data_ov128_020feea8[];
 extern u8 data_ov128_02100000[];
 extern u8 data_ov128_020ff9a0[];
@@ -768,7 +768,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov128_020feb50,
                             data_ov128_020ff3a8,
                             data_ov128_02100828,
-                            data_ov128_020ff0e0,
+                            gDropBinSceneRecord,
                             data_ov128_020feea8,
                             data_ov128_02100000,
                             data_ov128_020ff9a0,

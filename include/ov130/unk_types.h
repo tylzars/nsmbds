@@ -83,30 +83,33 @@ public:
     /* 1d */ u8 pad_1d[0x3];
 };
 
-class UnkStruct_02126a38 : public UnkStruct_0203d2d0 {
+class EntryMenuScreen : public UnkStruct_0203d2d0 {
 public:
-    UnkStruct_02126a38() {}
-    virtual ~UnkStruct_02126a38();
+    EntryMenuScreen() {}
+    virtual ~EntryMenuScreen();
     virtual s32 TryPassCreateGate();
     virtual s32 TryPassExecuteGate();
     virtual void SetEntryCount() = 0;
     virtual char *GetEntryText(s32 a) = 0;
     virtual void RequestEntryScene(s32 a) = 0;
     void RefreshBg1Scr();
-    void func_ov130_02126fc8();
-    BOOL func_ov130_02127050();
-    BOOL func_ov130_02127110();
-    void func_ov130_021271d0();
+    void MoveSelectedEntry();
+    BOOL TryAdvanceDownRepeat();
+    BOOL TryAdvanceUpRepeat();
+    void PickSelectedOrTouchedEntry();
 
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ s32 mUnk_68;
-    /* 6c */ s32 mUnk_6c;
-    /* 70 */ s16 mUnk_70;
-    /* 72 */ s16 mUnk_72;
-    /* 74 */ s16 mUnk_74;
-    /* 76 */ s16 mUnk_76;
-    /* 78 */ s16 mUnk_78;
-    /* 7a */ s16 mUnk_7a;
+// Gate for the touch pick only; the press that picks the selected entry does not test it.
+    /* 64 */ BOOL mIsTouchPickEnabled;
+    /* 68 */ s32 mEntryCount;
+    /* 6c */ s32 mSelectedEntryIndex;
+// Calls the bit has been held since the last repeat; counts up to the limit and then restarts.
+    /* 70 */ s16 mUpRepeatFrames;
+    /* 72 */ s16 mDownRepeatFrames;
+// Call count after which the next repeat comes: the table value at the stage; 0 while the bit is not held.
+    /* 74 */ s16 mUpRepeatFrameCount;
+    /* 76 */ s16 mUpRepeatStage;
+    /* 78 */ s16 mDownRepeatFrameCount;
+    /* 7a */ s16 mDownRepeatStage;
 };
 
 class WindowFade : public UnkStruct_02023920 {
@@ -298,7 +301,7 @@ public:
     /* 40 */ s32 mImageIndex;
 };
 
-class UnkStruct_021389d0 : public UnkStruct_02126a38 {
+class UnkStruct_021389d0 : public EntryMenuScreen {
 public:
     UnkStruct_021389d0() {}
     virtual ~UnkStruct_021389d0() {}
@@ -969,7 +972,7 @@ public:
     /* 22f */ u8 pad_22f[0x1];
 };
 
-class UnkStruct_02139140 : public UnkStruct_02126a38 {
+class UnkStruct_02139140 : public EntryMenuScreen {
 public:
     UnkStruct_02139140() {}
     virtual ~UnkStruct_02139140() {}
@@ -1094,7 +1097,7 @@ extern const s16 gTiedRowPositions[16];
 
 extern const s16 gLowerRowPositions[16];
 
-extern const s16 data_ov130_02137c0c[];
+extern const s16 gEntryMenuRepeatFrameCounts[];
 
 extern const u8 data_ov130_02137c18[2][2];
 

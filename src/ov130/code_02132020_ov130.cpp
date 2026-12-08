@@ -63,7 +63,7 @@ static inline BOOL func_ov130_021333e0_inline(s32 a) {
 
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
-inline UnkStruct_02126a38::~UnkStruct_02126a38() {}
+inline EntryMenuScreen::~EntryMenuScreen() {}
 
 Process *func_ov130_02134420(void) {
     return new UnkStruct_02138f3c();

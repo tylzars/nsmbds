@@ -30,7 +30,7 @@
 
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
-inline UnkStruct_02126a38::~UnkStruct_02126a38() {}
+inline EntryMenuScreen::~EntryMenuScreen() {}
 
 Process *func_ov130_02134e14(void) {
     return new UnkStruct_02138fb8();

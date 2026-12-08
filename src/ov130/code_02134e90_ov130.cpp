@@ -43,7 +43,7 @@ Process *func_ov130_021351f8(void) {
 }
 
 void UnkStruct_02139140::SetEntryCount() {
-    mUnk_68 = 27;
+    mEntryCount = 27;
 }
 
 char *UnkStruct_02139140::GetEntryText(s32 entryIndex) {
@@ -94,10 +94,10 @@ void UnkStruct_02139140::RequestEntryScene(s32 entryIndex) {
             }
         }
     }
-    mUnk_64 = 0;
+    mIsTouchPickEnabled = 0;
 }
 
-inline UnkStruct_02126a38::~UnkStruct_02126a38() {}
+inline EntryMenuScreen::~EntryMenuScreen() {}
 
 s32 UnkStruct_02139140::TryInitOnCreate() {
     data_0208b594 |= 16;

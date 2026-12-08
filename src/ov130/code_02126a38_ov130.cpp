@@ -14,14 +14,14 @@
 
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
-s32 UnkStruct_02126a38::TryPassCreateGate() {
+s32 EntryMenuScreen::TryPassCreateGate() {
     u8 *a;
     u8 *b;
     if (UnkStruct_0203d2d0::TryPassCreateGate() == 0) {
         return 0;
     }
     func_02024ee0();
-    mUnk_64 = 1;
+    mIsTouchPickEnabled = 1;
     SetEntryCount();
     reg_GXS_DB_DISPCNT |= 0x10000;
     GX_SetGraphicsMode(1, 0, 0);
@@ -43,7 +43,7 @@ s32 UnkStruct_02126a38::TryPassCreateGate() {
     func_02067258(data_02039218, a);
     GX_LoadBGPltt(data_02039210, 0, 6);
     GXS_LoadBGPltt(data_02039210, 0, 6);
-    mUnk_6c = 0;
+    mSelectedEntryIndex = 0;
     RefreshBg1Scr();
     data_0208b594 = 2;
     data_0208b590 = 2;
@@ -52,13 +52,13 @@ s32 UnkStruct_02126a38::TryPassCreateGate() {
     return 1;
 }
 
-s32 UnkStruct_02126a38::TryPassExecuteGate() {
+s32 EntryMenuScreen::TryPassExecuteGate() {
     if (UnkStruct_0203d2d0::TryPassExecuteGate() == 0) {
         return 0;
     }
-    func_ov130_02126fc8();
-    func_ov130_021271d0();
+    MoveSelectedEntry();
+    PickSelectedOrTouchedEntry();
     return 1;
 }
 
-UnkStruct_02126a38::~UnkStruct_02126a38() {}
+EntryMenuScreen::~EntryMenuScreen() {}

@@ -30,22 +30,24 @@ public:
     virtual void func_v47();
     virtual void func_v48();
     virtual void ReactToBlueShellSlide();
-    BOOL func_ov081_0217a1f8(s32 a);
-    BOOL func_ov081_0217a34c(s32 a);
+    BOOL AdvanceShrinkCreateThenEnd(s32 a);
+    BOOL AdvanceRotateToSlotObjectAndSound(s32 a);
     void RefreshNodeOffsetPosition();
     void AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk0217b728Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
-    /* 49c */ ModelRender mUnk_49c;
+    /* 3f4 */ UnkStruct_020194e0 mPakkunNsbmdAndNsbca;
+// Render object of the bubble model; set up at creation and never drawn by this class.
+    /* 49c */ ModelRender mBubbleNsbmd;
     /* 52c */ Unk0217b728Fn mCurrentFunc;
-    /* 534 */ Collider mUnk_534;
+    /* 534 */ Collider mSecondCollider;
     /* 5e4 */ Vector mNodeOffsetPosition;
     /* 5f4 */ u8 pad_5f4[4];
-    /* 5f8 */ u16 mUnk_5f8;
-    /* 5fa */ u8 mUnk_5fa;
-    /* 5fb */ u8 mUnk_5fb;
-    /* 5fc */ u8 mUnk_5fc;
+    /* 5f8 */ u16 mProjectileContactCount;
+// Objects still to create once the scale has reached 1; loaded 0, 1 or 8 from mHasProjectileContact and the kind.
+    /* 5fa */ u8 mCreateRemaining;
+    /* 5fb */ u8 mHasProjectileContact;
+    /* 5fc */ u8 mIsOutsideView;
     /* 5fd */ s8 mCurrentFuncStep;
     /* 5fe */ u8 pad_5fe[2];
 };

@@ -2,46 +2,46 @@
 #include "autoload_2/code_0204c568.h"
 #include "ov001/unk_types.h"
 
-UnkStruct_020ccf0c::UnkStruct_020ccf0c() {
+NoLevelFade::NoLevelFade() {
     StartFadeIn(0, 0);
 }
 
-void UnkStruct_020ccf0c::func_ov001_020cd094() {}
+void NoLevelFade::func_ov001_020cd094() {}
 
-s32 UnkStruct_020ccf0c::StartFadeIn(s32 a, s32 b) {
+s32 NoLevelFade::StartFadeIn(s32 a, s32 b) {
     mState = 1;
     return 1;
 }
 
-s32 UnkStruct_020ccf0c::StartFadeOut() {
+s32 NoLevelFade::StartFadeOut() {
     mState = 2;
     return 1;
 }
 
-s32 UnkStruct_020ccf0c::IsFadeClear() {
+s32 NoLevelFade::IsFadeClear() {
     if (mState == 1) {
         return 1;
     }
     return 0;
 }
 
-s32 UnkStruct_020ccf0c::IsFaded() {
+s32 NoLevelFade::IsFaded() {
     if (mState == 2) {
         return 1;
     }
     return 0;
 }
 
-s32 UnkStruct_020ccf0c::func_ov001_020cd038() {
+s32 NoLevelFade::func_ov001_020cd038() {
     if (mState != 1) {
         return 1;
     }
     return 0;
 }
 
-void UnkStruct_020ccf0c::func_ov001_020cd034() {}
+void NoLevelFade::func_ov001_020cd034() {}
 
-void UnkStruct_020ccf0c::func_ov001_020cd030() {}
+void NoLevelFade::func_ov001_020cd030() {}
 
 u8 gSecondStartupThreadDone;
 

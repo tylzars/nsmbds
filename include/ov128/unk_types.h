@@ -922,13 +922,13 @@ typedef struct Spinner {
     /* 1a */ u8 pad_1a[0x2];
 } Spinner;
 
-class UnkStruct_020ce2dc;
-typedef void (UnkStruct_020ce2dc::*Unk020ce2dcFn)(s32);
+class DropBinScene;
+typedef void (DropBinScene::*Unk020ce2dcFn)(s32);
 
-class UnkStruct_020ce2dc : public ValueTableScene {
+class DropBinScene : public ValueTableScene {
 public:
-    UnkStruct_020ce2dc() {}
-    virtual ~UnkStruct_020ce2dc();
+    DropBinScene() {}
+    virtual ~DropBinScene();
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
@@ -1013,6 +1013,7 @@ public:
     /* 3156 */ u16 mAlternatingOffsetTimer;
     /* 3158 */ u16 mUnk_3158;
     /* 315a */ u8 mUnk_315a;
+// Raised by each start-code reset that follows a round that beat the top value, else 0; never read.
     /* 315b */ u8 mUnk_315b;
     /* 315c */ u8 mDoesAmountBeatTopValue;
     /* 315d */ u8 mUnk_315d;
@@ -1021,7 +1022,7 @@ public:
     /* 3160 */ u8 mAreAllFilledBinsTouched;
 };
 
-typedef void (UnkStruct_020ce2dc::*Unk020ce2dcGFn)();
+typedef void (DropBinScene::*Unk020ce2dcGFn)();
 
 class UnkStruct_020d0f3c;
 typedef void (UnkStruct_020d0f3c::*Unk020d0f3cFn)();

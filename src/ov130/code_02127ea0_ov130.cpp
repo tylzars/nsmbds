@@ -5,14 +5,14 @@
 
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
-inline UnkStruct_02126a38::~UnkStruct_02126a38() {}
+inline EntryMenuScreen::~EntryMenuScreen() {}
 
 Process *func_ov130_0212804c(void) {
     return new UnkStruct_021389d0();
 }
 
 void UnkStruct_021389d0::SetEntryCount() {
-    mUnk_68 = 5;
+    mEntryCount = 5;
 }
 
 char *UnkStruct_021389d0::GetEntryText(s32 entryIndex) {
@@ -46,7 +46,7 @@ void UnkStruct_021389d0::RequestEntryScene(s32 entryIndex) {
             SetMenuLevel(2);
             break;
     }
-    mUnk_64 = 0;
+    mIsTouchPickEnabled = 0;
 }
 
 ProcessKind data_ov130_02138954 = {func_ov130_0212804c, 0x149, 0x149};

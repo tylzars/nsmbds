@@ -9,20 +9,20 @@ _ZN18UnkStruct_020cd0f07ReleaseEv kind:function(arm,size=0x8) addr:0x020ccb28
 _ZN18UnkStruct_020cd0f015TryInitOnCreateEv kind:function(arm,size=0x358) addr:0x020ccb30
 _Z19func_ov001_020cce88v kind:function(arm,size=0x2c) addr:0x020cce88
 InitFileIdRangeFromBuildtime kind:function(arm,size=0x58) addr:0x020cceb4
-_ZN18UnkStruct_020ccf0cD0Ev kind:function(arm,size=0x28) addr:0x020ccf0c
+_ZN11NoLevelFadeD0Ev kind:function(arm,size=0x28) addr:0x020ccf0c
 _ZN18UnkStruct_020ceb64D1Ev kind:function(arm,size=0x50) addr:0x020ccf34
 _ZN18UnkStruct_020ceb64D0Ev kind:function(arm,size=0x58) addr:0x020ccf84
-_ZN18UnkStruct_020ccf0cD1Ev kind:function(arm,size=0x20) addr:0x020ccfdc
+_ZN11NoLevelFadeD1Ev kind:function(arm,size=0x20) addr:0x020ccfdc
 _Z19func_ov001_020ccffcv kind:function(arm,size=0x34) addr:0x020ccffc
-_ZN18UnkStruct_020ccf0c19func_ov001_020cd030Ev kind:function(arm,size=0x4) addr:0x020cd030
-_ZN18UnkStruct_020ccf0c19func_ov001_020cd034Ev kind:function(arm,size=0x4) addr:0x020cd034
-_ZN18UnkStruct_020ccf0c19func_ov001_020cd038Ev kind:function(arm,size=0x14) addr:0x020cd038
-_ZN18UnkStruct_020ccf0c7IsFadedEv kind:function(arm,size=0x14) addr:0x020cd04c
-_ZN18UnkStruct_020ccf0c11IsFadeClearEv kind:function(arm,size=0x14) addr:0x020cd060
-_ZN18UnkStruct_020ccf0c12StartFadeOutEv kind:function(arm,size=0x10) addr:0x020cd074
-_ZN18UnkStruct_020ccf0c11StartFadeInEii kind:function(arm,size=0x10) addr:0x020cd084
-_ZN18UnkStruct_020ccf0c19func_ov001_020cd094Ev kind:function(arm,size=0x4) addr:0x020cd094
-_ZN18UnkStruct_020ccf0cC1Ev kind:function(arm,size=0x3c) addr:0x020cd098
+_ZN11NoLevelFade19func_ov001_020cd030Ev kind:function(arm,size=0x4) addr:0x020cd030
+_ZN11NoLevelFade19func_ov001_020cd034Ev kind:function(arm,size=0x4) addr:0x020cd034
+_ZN11NoLevelFade19func_ov001_020cd038Ev kind:function(arm,size=0x14) addr:0x020cd038
+_ZN11NoLevelFade7IsFadedEv kind:function(arm,size=0x14) addr:0x020cd04c
+_ZN11NoLevelFade11IsFadeClearEv kind:function(arm,size=0x14) addr:0x020cd060
+_ZN11NoLevelFade12StartFadeOutEv kind:function(arm,size=0x10) addr:0x020cd074
+_ZN11NoLevelFade11StartFadeInEii kind:function(arm,size=0x10) addr:0x020cd084
+_ZN11NoLevelFade19func_ov001_020cd094Ev kind:function(arm,size=0x4) addr:0x020cd094
+_ZN11NoLevelFadeC1Ev kind:function(arm,size=0x3c) addr:0x020cd098
 data_ov001_020cd0e0 kind:data(any) addr:0x020cd0e0 ambiguous
 @1895 kind:data(byte[11]) addr:0x020cd138 local
 gMainBg0CharData kind:data(byte[1518]) addr:0x020cd144
@@ -40,5 +40,5 @@ data_ov001_020ceb24 kind:data(any) addr:0x020ceb24
 gStartupThreadDone kind:bss(size=0x1) addr:0x020cebc0
 gSecondStartupThreadDone kind:bss(size=0x1) addr:0x020cebc4
 _ZTV18UnkStruct_020cd0f0 kind:data(any) addr:0x020cd0e8
-_ZTV18UnkStruct_020ccf0c kind:data(any) addr:0x020ceb2c
+_ZTV11NoLevelFade kind:data(any) addr:0x020ceb2c
 _ZTV18UnkStruct_020ceb64 kind:data(word[20]) addr:0x020ceb5c

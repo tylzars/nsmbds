@@ -4,10 +4,10 @@
 #include "main/code_02025f50.h"
 #include "main/code_020249dc.h"
 
-class UnkStruct_020ccf0c : public VirtualRoot {
+class NoLevelFade : public VirtualRoot {
 public:
-    UnkStruct_020ccf0c();
-    virtual ~UnkStruct_020ccf0c() {}
+    NoLevelFade();
+    virtual ~NoLevelFade() {}
     virtual void func_ov001_020cd094();
     virtual s32 StartFadeIn(s32 a, s32 b);
     virtual s32 StartFadeOut();
@@ -33,7 +33,7 @@ public:
     /* 68 */ u8 pad_68[0x4];
     /* 6c */ u8 mUnk_6c;
     /* 6d */ u8 pad_6d[0x3];
-    /* 70 */ UnkStruct_020ccf0c mUnk_70;
+    /* 70 */ NoLevelFade mUnk_70;
 };
 
 extern u8 gStartupThreadDone;
