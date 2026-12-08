@@ -7,7 +7,7 @@ void ResetVramAllocators(void);
 u32 AllocPaletteVramKey(u32 size, u32 fromStart);
 u32 AllocTextureVramKey(u32 size, u32 isCompressed);
 u32 AllocPaletteVramOffset(u32 size, u32 fromStart);
-void AllocCompressedTextureOffsets(s32 *texelOffsetOut, u32 *indexOffsetOut, u32 size);
+void AllocCompressedTextureOffsets(u32 *texelOffsetOut, u32 *indexOffsetOut, u32 size);
 s32 GetMusicKind(void);
 s32 GetMusicId(void);
 void EndJingleAndStartSceneMusic(void);

@@ -583,7 +583,7 @@ void UnkStruct_02099be0::ProcessDeleteResult(s32 a) {
     UnkStruct_0203d2d0::ProcessDeleteResult(a);
 }
 
-void AllocCompressedTextureOffsets(s32 *texelOffsetOut, u32 *indexOffsetOut, u32 size) {
+void AllocCompressedTextureOffsets(u32 *texelOffsetOut, u32 *indexOffsetOut, u32 size) {
     u32 firstStart = gFirstRegionFreeStart;
     if (firstStart + size <= gFirstRegionFreeEnd && gSecondRegionFreeStart + (size >> 1) <= gSecondRegionFreeEnd) {
         *texelOffsetOut = firstStart;
@@ -608,7 +608,7 @@ void AllocCompressedTextureOffsets(s32 *texelOffsetOut, u32 *indexOffsetOut, u32
     *indexOffsetOut = 0x20000;
 }
 
-void AllocTextureOffsetFromEnd(s32 *offsetOut, s32 size) {
+void AllocTextureOffsetFromEnd(u32 *offsetOut, s32 size) {
     u32 fourthFree = gFourthRegionFreeEnd - gFourthRegionFreeStart;
     u32 thirdFree = gThirdRegionFreeEnd - gThirdRegionFreeStart;
     if (fourthFree >= size) {
@@ -678,7 +678,7 @@ u32 AllocPaletteVramOffset(u32 size, u32 fromStart) {
 }
 
 u32 AllocTextureVramKey(u32 size, u32 isCompressed) {
-    s32 texelOffset;
+    u32 texelOffset;
     u32 indexOffset;
     if (isCompressed != 0) {
         AllocCompressedTextureOffsets(&texelOffset, &indexOffset, size);

@@ -138,7 +138,7 @@ void func_ov129_020c598c(UnkStruct_020c3ab0 *a, s32 b) {
         a++;
     }
     data_ov129_02121bc8 = b;
-    AllocTextureOffsetFromEnd((s32 *) &data_ov129_02121bd0, 1024);
+    AllocTextureOffsetFromEnd(&data_ov129_02121bd0, 1024);
     data_ov129_02121bd4 = AllocPaletteVramOffset(32, 0);
     GX_BeginLoadTex();
     GX_LoadTex(data_ov129_021189fc, data_ov129_02121bd0, 1024);

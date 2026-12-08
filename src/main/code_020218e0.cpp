@@ -55,7 +55,7 @@ Unk02022cb4 *func_020232e8(void) {
 }
 
 s32 AllocTextureOffsetFromEndCallback(s32 a) {
-    s32 v;
+    u32 v;
     AllocTextureOffsetFromEnd(&v, a);
     return v;
 }

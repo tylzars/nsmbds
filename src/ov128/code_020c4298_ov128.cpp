@@ -171,7 +171,7 @@ void SetupFixedRibbon(void) {
 }
 
 void UploadRibbonTexture(void) {
-    AllocTextureOffsetFromEnd((s32 *) &gRibbonTextureOffset, 1024);
+    AllocTextureOffsetFromEnd(&gRibbonTextureOffset, 1024);
     gRibbonTexPlttOffset = (Unk02104dd8 *) AllocPaletteVramOffset(32, 0);
     GX_BeginLoadTex();
     GX_LoadTex(gRibbonTextureImage, gRibbonTextureOffset, 1024);

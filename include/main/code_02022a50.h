@@ -83,7 +83,7 @@ extern const u32 data_02026c74[3];
 extern const Unk02022d98 data_02026c80[9];
 
 class ReactiveObject;
-void AllocTextureOffsetFromEnd(s32 *a, s32 b);
+void AllocTextureOffsetFromEnd(u32 *a, s32 b);
 
 ParticleEmitter *func_02022a50(u32 a, Vector *b, void *c);
 void func_02022a64(ParticleEmitter *a, void *b);
