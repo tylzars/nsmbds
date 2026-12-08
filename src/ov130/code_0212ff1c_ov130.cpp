@@ -197,7 +197,7 @@ s32 EntryPickScreen::TryInitOnCreate() {
         mPlayerRows[playerIndex].InitPlayerRow(playerIndex, 0, roundIndex);
     }
     SetRoundIndex((u8) (roundIndex + 1));
-    mState = 0;
+    mState = ENTRY_PICK_STATE_SLIDE_IN_TABS;
     mScrollFixedPos.mX = 0;
     mScrollFixedPos.mY = 0;
     mScrollTargetFixedPos.mX = 0x100000;
@@ -289,7 +289,7 @@ s32 EntryPickScreen::AdvanceOnExecute() {
         return 1;
     }
     switch (mState) {
-        case 0: {
+        case ENTRY_PICK_STATE_SLIDE_IN_TABS: {
             for (s32 entryIndex = 0; entryIndex < 4; entryIndex++) {
                 mEntryTabs[entryIndex].AdvanceSlideIn();
             }
@@ -298,18 +298,18 @@ s32 EntryPickScreen::AdvanceOnExecute() {
             if (isLastTabAtTarget != 0) {
                 mBackButton.mIsShown = TRUE;
                 mCornerBadge.mIsShown = TRUE;
-                mState = 1;
+                mState = ENTRY_PICK_STATE_SCROLL_SUB;
             }
             return 1;
         }
-        case 1:
+        case ENTRY_PICK_STATE_SCROLL_SUB:
             mBackButton.UpdateItem();
             mCornerBadge.UpdateItem();
             mScrollFixedPos.ApproachTarget(&mScrollTargetFixedPos, 0x400, 0x20000, 0x800);
             if ((!func_ov130_02131120_inline_b(mBackButton.mMoveState)) == 1 &&
                 (!func_ov130_02131120_inline_b(mCornerBadge.mMoveState)) == 1 &&
                 mScrollFixedPos.mX == mScrollTargetFixedPos.mX) {
-                mState = 2;
+                mState = ENTRY_PICK_STATE_REMOVE_HOOK;
                 func_02023b6c(mScrollX, mScrollY);
                 if (gEntryCounts[data_ov130_021395f0] == 6) {
                     func_02023b44(0, 0);
@@ -322,11 +322,11 @@ s32 EntryPickScreen::AdvanceOnExecute() {
                 func_02023b44(mScrollFixedPos.mX / 0x1000, 0);
             }
             return 1;
-        case 2:
+        case ENTRY_PICK_STATE_REMOVE_HOOK:
             gSceneHooks = NULL;
-            mState = 3;
+            mState = ENTRY_PICK_STATE_INPUT;
             return 1;
-        case 3:
+        case ENTRY_PICK_STATE_INPUT:
         default:
             break;
     }

@@ -192,7 +192,7 @@ s32 PlainEntryPickScreen::TryInitOnCreate() {
     MIi_CpuClear16(0x3ff, G2S_GetBG2ScrPtr(), 0x800);
     RefreshEntryScrollAndPalettes();
     mPopupMenu.InitButtonsForSlot(data_020887f0);
-    mState = 0;
+    mState = PLAIN_ENTRY_PICK_STATE_SLIDE_IN_TABS;
     mScrollFixedPos.mX = 0;
     mScrollFixedPos.mY = 0;
     mScrollTargetFixedPos.mX = 0x100000;
@@ -313,7 +313,7 @@ s32 PlainEntryPickScreen::AdvanceOnExecute() {
         AdvancePopupMenu();
     } else {
         switch (mState) {
-            case 0: {
+            case PLAIN_ENTRY_PICK_STATE_SLIDE_IN_TABS: {
                 for (s32 entryIndex = 0; entryIndex < 4; entryIndex++) {
                     mEntryTabs[entryIndex].AdvanceSlideIn();
                 }
@@ -321,20 +321,20 @@ s32 PlainEntryPickScreen::AdvanceOnExecute() {
                     ComputeLengthSquared((ComputePairDifference(&mEntryTabs[3].mPos, &mEntryTabs[3].mTargetPos.mX))) ==
                     0;
                 if (isLastTabAtTarget != 0) {
-                    mState = 1;
+                    mState = PLAIN_ENTRY_PICK_STATE_SCROLL_SUB;
                     mBackButton.mIsShown = TRUE;
                     mCornerBadge.mIsShown = TRUE;
                 }
                 return 1;
             }
-            case 1:
+            case PLAIN_ENTRY_PICK_STATE_SCROLL_SUB:
                 mBackButton.UpdateItem();
                 mCornerBadge.UpdateItem();
                 mScrollFixedPos.ApproachTarget(&mScrollTargetFixedPos, 0x400, 0x20000, 0x800);
                 if ((!func_ov126_0209983c_inline(mBackButton.mMoveState)) == 1 &&
                     (!func_ov126_0209983c_inline(mCornerBadge.mMoveState)) == 1 &&
                     mScrollFixedPos.mX == mScrollTargetFixedPos.mX) {
-                    mState = 2;
+                    mState = PLAIN_ENTRY_PICK_STATE_TO_INPUT;
                     func_02023b6c(mScrollX, mScrollY);
                     if (gPlainEntryCounts[data_ov130_021395f8] == 5) {
                         func_02023b44(0, 0);
@@ -347,10 +347,10 @@ s32 PlainEntryPickScreen::AdvanceOnExecute() {
                     func_02023b44(mScrollFixedPos.mX / 0x1000, 0);
                 }
                 return 1;
-            case 2:
-                mState = 3;
+            case PLAIN_ENTRY_PICK_STATE_TO_INPUT:
+                mState = PLAIN_ENTRY_PICK_STATE_INPUT;
                 return 1;
-            case 3:
+            case PLAIN_ENTRY_PICK_STATE_INPUT:
             default:
                 break;
         }
@@ -391,7 +391,7 @@ s32 PlainEntryPickScreen::DrawObject() {
 
 BgVBlankWriter::BgVBlankWriter() {
     mSubBgPalette = NULL;
-    mNextWrite = -1;
+    mNextWrite = BG_VBLANK_WRITE_NONE;
     mSubBgControlRequested = 0;
 }
 
@@ -427,7 +427,7 @@ void BgVBlankWriter::UploadMainAndSubBgPalettes() {
 
 void BgVBlankWriter::RequestVBlankWrite(s32 a) {
     mNextWrite = a;
-    if (a != 0) {
+    if (a != BG_VBLANK_WRITE_SAVE_PALETTES_AND_CONTROL) {
         return;
     }
     if (mSubBgPalette != 0) {
@@ -443,24 +443,24 @@ static inline Unk020995dcA func_ov126_020995dc_inline() {
 
 s32 BgVBlankWriter::TryContinueVBlankWrite() {
     switch (mNextWrite) {
-        case 0:
+        case BG_VBLANK_WRITE_SAVE_PALETTES_AND_CONTROL:
             CopyBgPalettesAndFlush();
             UploadSubBgPalette();
-        case 1:
+        case BG_VBLANK_WRITE_SAVE_CONTROL:
             Unk020995dcA v1 = func_ov126_020995dc_inline();
             mSavedSubBg2Control = v1;
             reg_G2S_DB_BG2CNT =
                 mSavedSubBg2Control.mUnk_07 << 7 | reg_G2S_DB_BG2CNT & 0x43 | 0x600 | mSavedSubBg2Control.mUnk_02 << 2;
             break;
-        case 2:
+        case BG_VBLANK_WRITE_UPLOAD_PALETTES_AND_RESTORE_CONTROL:
             UploadMainAndSubBgPalettes();
-        case 3:
+        case BG_VBLANK_WRITE_RESTORE_CONTROL:
             reg_G2S_DB_BG2CNT = mSavedSubBg2Control.mUnk_0e << 14 | reg_G2S_DB_BG2CNT & 0x43 |
                                 mSavedSubBg2Control.mUnk_07 << 7 | mSavedSubBg2Control.mUnk_08 << 8 |
                                 mSavedSubBg2Control.mUnk_02 << 2;
             break;
     }
-    mNextWrite = -1;
+    mNextWrite = BG_VBLANK_WRITE_NONE;
     return 1;
 }
 
@@ -707,7 +707,7 @@ void BgScrollPopupMenu::SaveScreenState() {
     mUnk_214 = data_0208b590;
     data_0208b594 = 24;
     data_0208b590 = 24;
-    gBgVBlankWriter.RequestVBlankWrite(1);
+    gBgVBlankWriter.RequestVBlankWrite(BG_VBLANK_WRITE_SAVE_CONTROL);
     mSavedMainBg2ScrollX = data_0208b5c4;
     mSavedMainBg2ScrollY = data_0208b5c0;
     mSavedMainBg3ScrollX = data_0208b5b8;
@@ -724,7 +724,7 @@ void BgScrollPopupMenu::SaveScreenState() {
 }
 
 s32 BgScrollPopupMenu::TryRestoreScreenState(s32 a) {
-    gBgVBlankWriter.RequestVBlankWrite(3);
+    gBgVBlankWriter.RequestVBlankWrite(BG_VBLANK_WRITE_RESTORE_CONTROL);
     func_02023b94(mSavedMainBg2ScrollX, mSavedMainBg2ScrollY);
     func_02023b80(mSavedMainBg3ScrollX, mSavedMainBg3ScrollY);
     func_02023b44(mSavedSubBg2ScrollX, mSavedSubBg2ScrollY);
@@ -764,13 +764,13 @@ void BgScrollPopupMenu::HideSubScreenMessage() {
 
 void PlainEntryPickPopupMenu::SaveScreenState() {
     BgScrollPopupMenu::SaveScreenState();
-    gBgVBlankWriter.RequestVBlankWrite(0);
+    gBgVBlankWriter.RequestVBlankWrite(BG_VBLANK_WRITE_SAVE_PALETTES_AND_CONTROL);
     data_ov130_021395e8 = 1;
 }
 
 s32 PlainEntryPickPopupMenu::TryRestoreScreenState(s32 a) {
     BgScrollPopupMenu::TryRestoreScreenState(a);
-    gBgVBlankWriter.RequestVBlankWrite(2);
+    gBgVBlankWriter.RequestVBlankWrite(BG_VBLANK_WRITE_UPLOAD_PALETTES_AND_RESTORE_CONTROL);
     data_ov130_021395e8 = 0;
     return 1;
 }

@@ -861,6 +861,13 @@ public:
     /* 20 */ s32 mTimer;
 };
 
+// ENTRY_PICK_STATE_*: SLIDE_IN_TABS: the four tabs slide in; SCROLL_SUB: the sub screen scrolls; REMOVE_HOOK: one call
+// that sets gSceneHooks to NULL; INPUT: the screen takes input.
+#define ENTRY_PICK_STATE_SLIDE_IN_TABS 0
+#define ENTRY_PICK_STATE_SCROLL_SUB 1
+#define ENTRY_PICK_STATE_REMOVE_HOOK 2
+#define ENTRY_PICK_STATE_INPUT 3
+
 // EntryPickScreen: a pen touch picks an entry tab, then a cell of its 3 x 3 grid; the picked table record is copied
 // into gNextObjectId and the globals beside it.
 class EntryPickScreen : public UnkStruct_0203d2d0 {

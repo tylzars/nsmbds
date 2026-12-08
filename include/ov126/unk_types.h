@@ -73,6 +73,16 @@ public:
     virtual s32 TryRestoreScreenState(s32 a);
 };
 
+// BG_VBLANK_WRITE_*: values of mNextWrite for TryContinueVBlankWrite. SAVE_PALETTES_AND_CONTROL: copies the BG
+// palettes, uploads the sub BG palette, then does SAVE_CONTROL; SAVE_CONTROL: saves the sub BG2 control and rewrites
+// it; UPLOAD_PALETTES_AND_RESTORE_CONTROL: uploads the saved BG palettes, then does RESTORE_CONTROL; RESTORE_CONTROL:
+// writes the saved sub BG2 control back; NONE: nothing requested.
+#define BG_VBLANK_WRITE_NONE -1
+#define BG_VBLANK_WRITE_SAVE_PALETTES_AND_CONTROL 0
+#define BG_VBLANK_WRITE_SAVE_CONTROL 1
+#define BG_VBLANK_WRITE_UPLOAD_PALETTES_AND_RESTORE_CONTROL 2
+#define BG_VBLANK_WRITE_RESTORE_CONTROL 3
+
 // BgVBlankWriter: scene hook whose UpdateOnVBlank writes the sub BG0 and BG2 control registers when requested and whose
 // TryContinueVBlankWrite copies and uploads the BG palettes and rewrites the sub BG2 control.
 class BgVBlankWriter : public UnkStruct_02023e00 {
@@ -94,6 +104,13 @@ public:
     /* 40c */ s32 mNextWrite;
     /* 410 */ s32 mSubBgControlRequested;
 };
+
+// PLAIN_ENTRY_PICK_STATE_*: SLIDE_IN_TABS: the four tabs slide in; SCROLL_SUB: the sub screen scrolls; TO_INPUT: one
+// call that only sets the next state; INPUT: the screen takes input.
+#define PLAIN_ENTRY_PICK_STATE_SLIDE_IN_TABS 0
+#define PLAIN_ENTRY_PICK_STATE_SCROLL_SUB 1
+#define PLAIN_ENTRY_PICK_STATE_TO_INPUT 2
+#define PLAIN_ENTRY_PICK_STATE_INPUT 3
 
 // PlainEntryPickScreen: a pen touch picks an entry tab, then a cell of its 3 x 3 grid; the picked table record is
 // copied into data_ov130_02139604 and the choice latched.
