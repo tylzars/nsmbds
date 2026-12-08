@@ -14,24 +14,24 @@
 #include "ov000/code_020a6c28.h"
 #include "code_02057b94.h"
 
-class UnkStruct_02188844;
+class SunaSurface;
 class HeightBump;
 class UnkStruct_02188aac;
 
-typedef void (UnkStruct_02188844::*Unk02188844Fn)();
+typedef void (SunaSurface::*Unk02188844Fn)();
 typedef void (HeightBump::*Unk0218629cFn)();
 typedef BOOL (UnkStruct_02188aac::*Unk02188aacFn)(s32);
 
 struct Unk02185fc8A {
     u32 mUnk_00 : 24;
-    u32 mUnk_01 : 4;
-    u32 mUnk_02 : 4;
+    u32 mShapeIndex : 4;
+    u32 mEaseKind : 4;
 };
 
 struct PointRecord {
     /* 00 */ s32 mX;
     /* 04 */ s32 mY;
-    /* 08 */ s32 mUnk_08;
+    /* 08 */ s32 mTargetY;
 };
 
 struct Unk021872d0A {
@@ -50,9 +50,10 @@ s32 ComputeAngleFromSineRatio(s32 a, s32 b);
 
 extern Vector gDrawScale;
 
-class UnkStruct_02188844 : public ReactiveObject {
+// SunaSurface: suna is the Japanese word for sand (file /enemy/I_suna.nsbtx).
+class SunaSurface : public ReactiveObject {
 public:
-    virtual ~UnkStruct_02188844() {}
+    virtual ~SunaSurface() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -61,27 +62,27 @@ public:
     virtual BOOL AdvanceNormalState();
     void SetState(s32 a);
     void AdvanceState();
-    void func_ov097_0218585c();
+    void AdvanceRampDownState();
     void func_ov097_021859b8();
-    void func_ov097_021859bc();
+    void AdvanceUntilFlagClear();
     void func_ov097_02185a08();
-    void func_ov097_02185a0c();
+    void AdvanceRampUpState();
     void func_ov097_02185b24();
-    void func_ov097_02185b28();
+    void AdvanceUntilFlagSet();
     void func_ov097_02185b74();
 
     /* 3f4 */ UnkStruct_020030a4 mSegments[11];
     /* 8c4 */ UnkStruct_020030d8 mPoints[12];
     /* 954 */ UnkStruct_020030d8 mPointRanges[12];
-    /* 9e4 */ SmoothedValue mUnk_9e4;
-    /* a04 */ UnkStruct_02018b68 mUnk_a04;
-    /* a0c */ u32 mUnk_a0c[2];
-    /* a14 */ u32 mUnk_a14;
+    /* 9e4 */ SmoothedValue mHeightFraction;
+    /* a04 */ UnkStruct_02018b68 mTexture;
+    /* a0c */ u32 mTextureImageParams[2];
+    /* a14 */ u32 mTexturePaletteBase;
     /* a18 */ Unk02188844Fn mStateFunc;
     /* a20 */ s32 mState;
     /* a24 */ s32 mEnterPending;
-    /* a28 */ s32 mUnk_a28;
-    /* a2c */ u8 mUnk_a2c;
+    /* a28 */ s32 mFillBottomY;
+    /* a2c */ u8 mUsesFractionEase;
     /* a2d */ u8 pad_a2d[3];
 };
 
@@ -138,14 +139,14 @@ public:
 
 extern Unk02188844Fn gStateEnterFuncsOv097[];
 extern Unk02188844Fn gStateAdvanceFuncsOv097[];
-extern s32 data_ov097_021887f0[2];
+extern s32 gFillBottomYs[2];
 extern const PointRecord gPointsPositiveY[12];
 extern const PointRecord gPointsNegativeY[12];
 extern const PointRecord *gPointTables[2];
 extern const u16 gFileIdsOv097[3];
 extern const s32 data_ov097_021886d8[3];
-extern u32 data_ov097_02188c00[28];
-extern s16 data_ov097_02188c70[56];
+extern u32 gSunaStripTextureCoords[28];
+extern s16 gSunaStripPoints[56];
 extern const s16 data_ov097_021886e4[2];
 extern const s32 data_ov097_021886e8[2];
 

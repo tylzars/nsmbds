@@ -4,5 +4,5 @@
 
 class Process;
 
-BOOL func_ov097_02185790(void);
-Process *func_ov097_021861e4(void);
+BOOL LoadSunaSurfaceFiles(void);
+Process *CreateSunaSurface(void);

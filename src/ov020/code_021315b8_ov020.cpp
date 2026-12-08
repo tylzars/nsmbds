@@ -23,16 +23,16 @@ static inline BOOL func_ov020_021316a8_inline(s32 a, s32 b) {
 }
 
 Process *func_ov020_02132718() {
-    return new UnkStruct_021331e8;
+    return new PickupCoin;
 }
 
-Process *func_ov020_021326ec() {
-    return new UnkStruct_021331e8;
+Process *CreatePickupCoin() {
+    return new PickupCoin;
 }
 
-BOOL UnkStruct_021331e8::SetCurrentFunc(const Unk021331e8Fn *newFuncEntry) {
+BOOL PickupCoin::SetCurrentFunc(const Unk021331e8Fn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
-        if (mCurrentFuncEntry != 0) {
+        if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
             (this->*(*mCurrentFuncEntry))();
         }
@@ -43,135 +43,135 @@ BOOL UnkStruct_021331e8::SetCurrentFunc(const Unk021331e8Fn *newFuncEntry) {
     return TRUE;
 }
 
-void UnkStruct_021331e8::AdvanceCurrentFuncOrDefault() {
-    if (mCurrentFuncEntry == 0) {
-        SetCurrentFunc(&data_ov020_02133550);
+void PickupCoin::AdvanceCurrentFuncOrDefault() {
+    if (mCurrentFuncEntry == NULL) {
+        SetCurrentFunc(&gCreatePlacedCoinsFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
-void UnkStruct_021331e8::func_ov020_02132510(SlotPlayer *a, s32 b) {
-    if (mUnk_4c0 == 2 || mUnk_4c0 == 3) {
-        if (a->mUnk_77c & 0x4000000) {
+void PickupCoin::AddCoinAndRequestEnd(SlotPlayer *player, s32 slotIndex) {
+    if (mKind == 2 || mKind == 3) {
+        if (player->mUnk_77c & 0x4000000) {
             return;
         }
     }
-    if (b == GetCurrentSlotObject()->mOwnerSlot) {
-        StartSoundId(0x53, 0);
+    if (slotIndex == GetCurrentSlotObject()->mOwnerSlot) {
+        StartSoundId(0x53, NULL);
     } else {
-        StartSoundId(0x54, 0);
+        StartSoundId(0x54, NULL);
     }
-    func_02020454(b);
-    s32 c = func_0202046c(b);
-    if (c >= GetGoalCount()) {
+    func_02020454(slotIndex);
+    s32 coinCount = func_0202046c(slotIndex);
+    if (coinCount >= GetGoalCount()) {
         RequestEnd();
     } else {
-        if (mUnk_4c0 != 2 && mUnk_4c0 != 3) {
+        if (mKind != 2 && mKind != 3) {
             data_ov000_020cac98 = 1;
         }
         RequestEnd();
     }
-    Vector v1(mPos);
-    v1.y = v1.y + 0x10000;
-    CreateEmitterAt(0xf8, &v1);
-    CreateEmitterAt(0xfa, &v1);
+    Vector emitterPos(mPos);
+    emitterPos.y = emitterPos.y + 0x10000;
+    CreateEmitterAt(0xf8, &emitterPos);
+    CreateEmitterAt(0xfa, &emitterPos);
 }
 
-void UnkStruct_021331e8::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    UnkStruct_021331e8 *c = (UnkStruct_021331e8 *) a->mOwner;
-    if (c->mUnk_4e4 != 0) {
+void PickupCoin::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other) {
+    PickupCoin *owner = (PickupCoin *) collider->mOwner;
+    if (owner->mContactHandled != 0) {
         return;
     }
-    c->mUnk_4e4 = 1;
-    func_ov020_02132510((SlotPlayer *) b, b->mOwnerSlot);
+    owner->mContactHandled = 1;
+    AddCoinAndRequestEnd((SlotPlayer *) other, other->mOwnerSlot);
 }
 
-void UnkStruct_021331e8::ReactToPlayerAttack() {
-    s32 a = mOwnerSlot;
-    func_ov020_02132510(GetObjectBySlot(a), a);
+void PickupCoin::ReactToPlayerAttack() {
+    s32 ownerSlot = mOwnerSlot;
+    AddCoinAndRequestEnd(GetObjectBySlot(ownerSlot), ownerSlot);
 }
 
-void UnkStruct_021331e8::ReactToPowerThreeContact() {
-    UnkStruct_021331e8::ReactToPlayerAttack();
+void PickupCoin::ReactToPowerThreeContact() {
+    PickupCoin::ReactToPlayerAttack();
 }
 
-void UnkStruct_021331e8::func_v47() {
-    UnkStruct_021331e8::ReactToPlayerAttack();
+void PickupCoin::func_v47() {
+    PickupCoin::ReactToPlayerAttack();
 }
 
-void UnkStruct_021331e8::ReactToGroundPoundDive() {
-    UnkStruct_021331e8::ReactToPlayerAttack();
+void PickupCoin::ReactToGroundPoundDive() {
+    PickupCoin::ReactToPlayerAttack();
 }
 
-void UnkStruct_021331e8::ReactToMovingPlayer() {
-    UnkStruct_021331e8::ReactToPlayerAttack();
+void PickupCoin::ReactToMovingPlayer() {
+    PickupCoin::ReactToPlayerAttack();
 }
 
-void UnkStruct_021331e8::ReactToBlueShellSlide() {
-    UnkStruct_021331e8::ReactToPlayerAttack();
+void PickupCoin::ReactToBlueShellSlide() {
+    PickupCoin::ReactToPlayerAttack();
 }
 
-s32 UnkStruct_021331e8::ReactToHazard() {}
+s32 PickupCoin::ReactToHazard() {}
 
-void UnkStruct_021331e8::func_ov020_0213238c() {
-    if (mUnk_4d2 == 0) {
+void PickupCoin::AdvancePulseScale() {
+    if (mPulseStage == 0) {
         mScale.x = mScale.x - 0x52;
         if (mScale.x <= 0xe66) {
             mScale.x = 0xe66;
-            mUnk_4d2 = 1;
+            mPulseStage = 1;
         }
-    } else if (mUnk_4d2 == 1) {
+    } else if (mPulseStage == 1) {
         mScale.x = mScale.x - 0x82;
         if (mScale.x <= 0xccc) {
             mScale.x = 0xccc;
-            mUnk_4d2 = 2;
+            mPulseStage = 2;
         }
-    } else if (mUnk_4d2 == 2) {
+    } else if (mPulseStage == 2) {
         mScale.x = mScale.x + 0x82;
         if (mScale.x >= 0xe66) {
             mScale.x = 0xe66;
-            mUnk_4d2 = 3;
+            mPulseStage = 3;
         }
     } else {
         mScale.x = mScale.x + 0x52;
         if (mScale.x >= 0x1000) {
             mScale.x = 0x1000;
-            mUnk_4d2 = 0;
+            mPulseStage = 0;
         }
     }
     mScale.y = mScale.x;
 }
 
-BOOL UnkStruct_021331e8::func_ov020_021322a4() {
+BOOL PickupCoin::TryCountAndSortPositions() {
     s32 i;
     s32 j;
-    s32 a = 0;
+    s32 counter = 0;
     for (i = 0; i < 32; i++) {
         if (data_ov000_020ca4cc[i].mUnk_08 != 0) {
-            a++;
+            counter++;
         }
     }
-    if (a == 0) {
+    if (counter == 0) {
         return FALSE;
     }
-    mUnk_4de = a;
-    i = a - 1;
+    mPositionCount = counter;
+    i = counter - 1;
     if (i > 0) {
-        for (a = 0; a < i; a++) {
-            s32 m = i - a;
-            for (j = 0; j < m; j++) {
-                Unk0209da0c *p = &data_ov000_020ca4cc[j];
-                Unk0209da0c *q = &data_ov000_020ca4cc[j + 1];
-                if (p->mUnk_08 > q->mUnk_08) {
-                    s32 d = p->mUnk_00;
-                    s32 e = p->mUnk_04;
-                    u16 c = (*(volatile Unk0209da0c *) p).mUnk_08;
-                    p->mUnk_00 = q->mUnk_00;
-                    p->mUnk_04 = q->mUnk_04;
-                    p->mUnk_08 = q->mUnk_08;
-                    q->mUnk_00 = d;
-                    q->mUnk_04 = e;
-                    q->mUnk_08 = c;
+        for (counter = 0; counter < i; counter++) {
+            s32 compareCount = i - counter;
+            for (j = 0; j < compareCount; j++) {
+                Unk0209da0c *current = &data_ov000_020ca4cc[j];
+                Unk0209da0c *following = &data_ov000_020ca4cc[j + 1];
+                if (current->mUnk_08 > following->mUnk_08) {
+                    s32 tempFirst = current->mUnk_00;
+                    s32 tempSecond = current->mUnk_04;
+                    u16 tempThird = (*(volatile Unk0209da0c *) current).mUnk_08;
+                    current->mUnk_00 = following->mUnk_00;
+                    current->mUnk_04 = following->mUnk_04;
+                    current->mUnk_08 = following->mUnk_08;
+                    following->mUnk_00 = tempFirst;
+                    following->mUnk_04 = tempSecond;
+                    following->mUnk_08 = tempThird;
                 }
             }
         }
@@ -179,84 +179,84 @@ BOOL UnkStruct_021331e8::func_ov020_021322a4() {
     return TRUE;
 }
 
-void UnkStruct_021331e8::func_ov020_021320dc(s32 a) {
-    s32 b = 0;
+void PickupCoin::CreatePlacedCoin(s32 withSound) {
+    s32 coinIndex = 0;
     s32 i;
     s32 j;
-    if (mUnk_474[0] != 0) {
-        b++;
+    if (mPlacedCoinObjectIds[0] != 0) {
+        coinIndex++;
     }
-    if (b == 1) {
+    if (coinIndex == 1) {
         return;
     }
-    u32 d = 0;
-    u16 c = mUnk_4de;
-    if (c > 1) {
-        d = c * (AdvanceRandomAndSetCaller() & 0x7fff) * 2 >> 16;
-        if (mUnk_4c4 & 1 << d) {
-            c = mUnk_4de;
-            i = c * (AdvanceRandomAndSetCaller() & 0x7fff) * 2;
-            d = i;
-            d >>= 16;
-            s32 f = 0;
-            u16 e = mUnk_4de;
-            j = (s32) e;
+    u32 positionIndex = 0;
+    u16 positionCount = mPositionCount;
+    if (positionCount > 1) {
+        positionIndex = positionCount * (AdvanceRandomAndSetCaller() & 0x7fff) * 2 >> 16;
+        if (mUsedPositionMask & 1 << positionIndex) {
+            positionCount = mPositionCount;
+            i = positionCount * (AdvanceRandomAndSetCaller() & 0x7fff) * 2;
+            positionIndex = i;
+            positionIndex >>= 16;
+            s32 triedCount = 0;
+            u16 positionLimit = mPositionCount;
+            j = (s32) positionLimit;
             if (j > 0) {
-                u32 g = mUnk_4c4;
-                s32 h = 0;
+                u32 usedMask = mUsedPositionMask;
+                s32 firstIndex = 0;
                 while (1) {
-                    if (!(g & 1 << d)) {
+                    if (!(usedMask & 1 << positionIndex)) {
                         break;
                     }
-                    d = (u16) (d + 1);
-                    if (d >= e) {
-                        d = h;
+                    positionIndex = (u16) (positionIndex + 1);
+                    if (positionIndex >= positionLimit) {
+                        positionIndex = firstIndex;
                     }
-                    f++;
-                    if (f >= e) {
+                    triedCount++;
+                    if (triedCount >= positionLimit) {
                         break;
                     }
                 }
             }
-            if (f == e) {
+            if (triedCount == positionLimit) {
                 return;
             }
-            if (d >= e) {
+            if (positionIndex >= positionLimit) {
                 return;
             }
         }
-        mUnk_4c4 = mUnk_4c4 | 1 << d;
+        mUsedPositionMask = mUsedPositionMask | 1 << positionIndex;
     }
-    mUnk_4c4 = mUnk_4c4 & (-1 ^ 1 << mUnk_4da[b]);
-    Vector v1;
-    v1.x = data_ov000_020ca4cc[d].mUnk_00 + 0x10000;
-    v1.y = data_ov000_020ca4cc[d].mUnk_04 - 0x20000;
-    v1.z = 0x180000;
-    Process *p = CreateWithStartValues(0x22, 1, &v1, 0, 0, 0);
-    if (p != 0) {
-        mUnk_474[b] = p->mId;
-        mUnk_4da[b] = d;
-        if (a != 0) {
-            StartSoundId(0x55, 0);
+    mUsedPositionMask = mUsedPositionMask & (-1 ^ 1 << mPlacedCoinPositionIndices[coinIndex]);
+    Vector coinPos;
+    coinPos.x = data_ov000_020ca4cc[positionIndex].mUnk_00 + 0x10000;
+    coinPos.y = data_ov000_020ca4cc[positionIndex].mUnk_04 - 0x20000;
+    coinPos.z = 0x180000;
+    Process *createdCoin = CreateWithStartValues(0x22, 1, &coinPos, NULL, NULL, NULL);
+    if (createdCoin != NULL) {
+        mPlacedCoinObjectIds[coinIndex] = createdCoin->mId;
+        mPlacedCoinPositionIndices[coinIndex] = positionIndex;
+        if (withSound != 0) {
+            StartSoundId(0x55, NULL);
         }
     }
 }
 
-BOOL UnkStruct_021331e8::func_ov020_0213203c() {
+BOOL PickupCoin::AdvanceCreatePlacedCoinsState() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
-        mUnk_4d6 = 600;
+        mTimer = 600;
     } else if (mCurrentFuncStep != -1) {
-        if (mUnk_4d6 != 0) {
-            mUnk_4d6--;
+        if (mTimer != 0) {
+            mTimer--;
         }
-        if (mUnk_4d6 == 0) {
-            func_ov020_021320dc(1);
+        if (mTimer == 0) {
+            CreatePlacedCoin(1);
         }
-        if (mUnk_474[0] != 0) {
-            if (func_0204d6a8(mUnk_474[0]) == 0) {
-                mUnk_4d6 = 600;
-                mUnk_474[0] = 0;
+        if (mPlacedCoinObjectIds[0] != 0) {
+            if (func_0204d6a8(mPlacedCoinObjectIds[0]) == NULL) {
+                mTimer = 600;
+                mPlacedCoinObjectIds[0] = 0;
             }
         }
         gProgressMarkerCount = 0;
@@ -264,112 +264,112 @@ BOOL UnkStruct_021331e8::func_ov020_0213203c() {
     return TRUE;
 }
 
-BOOL UnkStruct_021331e8::func_ov020_02131f7c() {
+BOOL PickupCoin::AdvancePlacedCoinState() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
-        mUnk_4e8 = 0;
+        mGrowStage = 0;
     } else if (mCurrentFuncStep != -1) {
-        if (mUnk_4e8 == 0) {
+        if (mGrowStage == 0) {
             mScale.x = mScale.x + 0x200;
             if (mScale.x >= 0x1800) {
                 mScale.x = 0x1800;
-                mUnk_4e8 = 1;
+                mGrowStage = 1;
                 mCollider.AddToColliderList();
             }
             mScale.y = mScale.x;
-        } else if (mUnk_4e8 == 1) {
+        } else if (mGrowStage == 1) {
             mScale.x = mScale.x - 0x200;
             if (mScale.x <= 0x1000) {
                 mScale.x = 0x1000;
-                mUnk_4e8 = 2;
+                mGrowStage = 2;
             }
             mScale.y = mScale.x;
         } else {
-            func_ov020_0213238c();
+            AdvancePulseScale();
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_021331e8::func_ov020_02131c54() {
+BOOL PickupCoin::AdvanceDroppedCoinState() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
-        if (mUnk_4c0 == 3) {
-            mVelocity.x = data_ov020_02132f08[mFacing];
+        if (mKind == 3) {
+            mVelocity.x = gExtraVelocityXByFacing[mFacing];
             mVelocity.y = 0x6000;
         } else {
-            if (mUnk_4e6 != 0) {
-                mVelocity.x = data_ov020_02132f00[mFacing];
+            if (mIsLaunched != 0) {
+                mVelocity.x = gLaunchedVelocityXByFacing[mFacing];
             } else {
-                mVelocity.x = data_ov020_02132f10[mFacing];
+                mVelocity.x = gUnlaunchedVelocityXByFacing[mFacing];
             }
             mVelocity.y = 0x7000;
         }
-        mUnk_4d8 = 0x28;
-        mUnk_4d6 = 600;
-        mUnk_4d4 = 0;
-        mUnk_4ea = 0;
-        mUnk_49c.mFlags = 0xc0000000;
-        mUnk_49c.mFirst = 0;
-        mUnk_49c.mSecond = 0;
-        mUnk_4a8.mFlags = 0xc0000000;
-        mUnk_4a8.mFirst = 0;
-        mUnk_4a8.mSecond = 0x20000;
-        mUnk_4b4.mFlags = 0xc0000000;
-        mUnk_4b4.mFirst = 0x10000;
-        mUnk_4b4.mSecond = 0x10000;
-        mMainTileContact.SetBoundsFromObject(this, &mUnk_49c, &mUnk_4a8, &mUnk_4b4, 0);
+        mColliderTimer = 0x28;
+        mTimer = 600;
+        mNoTileContactSeen = 0;
+        mSolidProbeTimer = 0;
+        mTopBounds.mFlags = 0xc0000000;
+        mTopBounds.mFirst = 0;
+        mTopBounds.mSecond = 0;
+        mUndersideBounds.mFlags = 0xc0000000;
+        mUndersideBounds.mFirst = 0;
+        mUndersideBounds.mSecond = 0x20000;
+        mSideBounds.mFlags = 0xc0000000;
+        mSideBounds.mFirst = 0x10000;
+        mSideBounds.mSecond = 0x10000;
+        mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, NULL);
     } else if (mCurrentFuncStep != -1) {
         mUnk_4ec = 0;
-        if (mUnk_4ea != 0) {
-            mUnk_4ea--;
+        if (mSolidProbeTimer != 0) {
+            mSolidProbeTimer--;
         }
-        if (mUnk_4d8 != 0) {
-            mUnk_4d8--;
+        if (mColliderTimer != 0) {
+            mColliderTimer--;
         }
-        if (mUnk_4d8 == 0) {
+        if (mColliderTimer == 0) {
             mCollider.AddToColliderList();
         }
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        if (mUnk_4e6 != 0) {
+        if (mIsLaunched != 0) {
             if (mVelocity.y < 0) {
-                mUnk_4e6 = 0;
+                mIsLaunched = 0;
             }
         }
-        if (mUnk_4e6 == 0) {
-            if (mUnk_4d4 == 0) {
+        if (mIsLaunched == 0) {
+            if (mNoTileContactSeen == 0) {
                 if (mVelocity.y < 0) {
-                    s32 a = 0;
+                    s32 hasContact = 0;
                     if (mMainTileContact.RefreshTopContactWithLine()) {
-                        a = 1;
+                        hasContact = 1;
                     }
                     if (mMainTileContact.RefreshContactFlags(0)) {
-                        a = 1;
+                        hasContact = 1;
                     }
                     if (mMainTileContact.RefreshSideContactFlags(0, 0)) {
-                        a = 1;
+                        hasContact = 1;
                     }
-                    if (a == 0) {
-                        mUnk_4d4 = 1;
-                        mUnk_49c.mFlags = 0;
-                        mUnk_4a8.mFlags = 0;
-                        mUnk_4b4.mFlags = 0;
+                    if (hasContact == 0) {
+                        mNoTileContactSeen = 1;
+                        mTopBounds.mFlags = 0;
+                        mUndersideBounds.mFlags = 0;
+                        mSideBounds.mFlags = 0;
                     }
                 }
-                mUnk_4ea = 0;
+                mSolidProbeTimer = 0;
             } else {
-                u32 b = func_ov000_020991f8();
-                if (b & 1) {
+                u32 contactBits = func_ov000_020991f8();
+                if (contactBits & 1) {
                     mVelocity.y = 0x4000;
                     mUnk_4ec = 1;
                 }
-                if (mUnk_4ea == 0) {
-                    if (b & 2) {
+                if (mSolidProbeTimer == 0) {
+                    if (contactBits & 2) {
                         mVelocity.y = -0x2000;
                         mUnk_4ec = 1;
                     }
-                    if (b & 4) {
+                    if (contactBits & 4) {
                         mFacing = mFacing ^ 1;
                         mVelocity.x = -mVelocity.x;
                         mUnk_4ec = 1;
@@ -378,69 +378,69 @@ BOOL UnkStruct_021331e8::func_ov020_02131c54() {
             }
         }
         RefreshFallSlowdownAndAddRipple(-0x300);
-        if (mUnk_4d6 != 0) {
-            mUnk_4d6--;
+        if (mTimer != 0) {
+            mTimer--;
         }
-        if (mUnk_4d6 < 0x78) {
-            if (mUnk_4d6 == 0) {
+        if (mTimer < 0x78) {
+            if (mTimer == 0) {
                 RequestEnd();
             } else {
-                if (mUnk_4e0 != 0) {
-                    mUnk_4e0--;
+                if (mBlinkTimer != 0) {
+                    mBlinkTimer--;
                 } else {
-                    mUnk_4e0 = 4;
-                    mUnk_4e2 = mUnk_4e2 ^ 1;
+                    mBlinkTimer = 4;
+                    mBlinkHidden = mBlinkHidden ^ 1;
                 }
             }
         }
-        mUnk_47c.AddProgressMarker(1);
+        mPathProgressTracker.AddProgressMarker(1);
     }
     return TRUE;
 }
 
-void UnkStruct_021331e8::func_ov020_02131bbc() {
-    if (mUnk_4c8 == 0) {
+void PickupCoin::CreateExtraCoin() {
+    if (mExtraCoinsLeft == 0) {
         return;
     }
-    mUnk_4c8--;
-    u8 a = mFacing;
-    u8 b = a ^ 1;
-    if ((mUnk_4c8 & 1) == 0) {
-        b = a;
+    mExtraCoinsLeft--;
+    u8 facing = mFacing;
+    u8 coinFacing = facing ^ 1;
+    if ((mExtraCoinsLeft & 1) == 0) {
+        coinFacing = facing;
     }
-    SlotPlayer *p = GetObjectBySlot(mUnk_4cc);
-    Vector v1;
-    Vector *q = &p->mPos;
-    v1.x = q->x;
-    v1.y = q->y;
-    v1.z = q->z;
-    CreateWithStartValues(0x22, (b << 31) | 3, &v1, 0, 0, 0);
+    SlotPlayer *player = GetObjectBySlot(mPlayerSlot);
+    Vector coinPos;
+    Vector *playerPos = &player->mPos;
+    coinPos.x = playerPos->x;
+    coinPos.y = playerPos->y;
+    coinPos.z = playerPos->z;
+    CreateWithStartValues(0x22, (coinFacing << 31) | 3, &coinPos, NULL, NULL, NULL);
 }
 
-s32 UnkStruct_021331e8::TryInitOnCreate() {
-    u32 a = mUnk_08;
-    mUnk_4c0 = a & 0xf;
-    mUnk_4c8 = (a >> 12) & 0xf;
-    mUnk_4c4 = 0;
-    mUnk_4e6 = 0;
-    mUnk_4e0 = 0;
-    mUnk_4e2 = 0;
-    mUnk_4d4 = 0;
-    mUnk_4e4 = 0;
-    mUnk_4d8 = 0;
+s32 PickupCoin::TryInitOnCreate() {
+    u32 creationValue = mUnk_08;
+    mKind = creationValue & 0xf;
+    mExtraCoinsLeft = (creationValue >> 12) & 0xf;
+    mUsedPositionMask = 0;
+    mIsLaunched = 0;
+    mBlinkTimer = 0;
+    mBlinkHidden = 0;
+    mNoTileContactSeen = 0;
+    mContactHandled = 0;
+    mColliderTimer = 0;
     mPendingReactions = mPendingReactions & ~6;
-    if (mUnk_4c0 == 0) {
-        if (func_ov020_021322a4() == 0) {
+    if (mKind == 0) {
+        if (TryCountAndSortPositions() == FALSE) {
             return FALSE;
         }
         mVisible = 0;
-        mUnk_474[0] = 0;
-        mUnk_4da[0] = 0;
+        mPlacedCoinObjectIds[0] = 0;
+        mPlacedCoinPositionIndices[0] = 0;
         gProgressMarkerCount = 0;
-        func_ov020_021320dc(0);
-        SetCurrentFunc(&data_ov020_02133550);
-    } else if (mUnk_4c0 == 1) {
-        SetCurrentFunc(&data_ov020_02133548);
+        CreatePlacedCoin(0);
+        SetCurrentFunc(&gCreatePlacedCoinsFuncEntry);
+    } else if (mKind == 1) {
+        SetCurrentFunc(&gPlacedCoinFuncEntry);
     } else {
         mFacing = ((mUnk_08 >> 31) & 0xff) ^ 1;
         mVerticalAcceleration = -0x300;
@@ -448,10 +448,10 @@ s32 UnkStruct_021331e8::TryInitOnCreate() {
         mTargetVelocity.y = -0x4000;
         mTargetVelocity.z = 0;
         StartSoundId(0x55, &mPos);
-        SetCurrentFunc(&data_ov020_02133540);
+        SetCurrentFunc(&gDroppedCoinFuncEntry);
     }
-    if (mUnk_4c0 != 0) {
-        if (mUnk_4c0 == 1) {
+    if (mKind != 0) {
+        if (mKind == 1) {
             mScale.x = 0x100;
             mScale.y = 0x100;
             mScale.z = 0x100;
@@ -460,13 +460,13 @@ s32 UnkStruct_021331e8::TryInitOnCreate() {
             mScale.y = 0x1000;
             mScale.z = 0x1000;
         }
-        mCollider.SetupCollider(this, &data_ov020_02132f18, 0);
+        mCollider.SetupCollider(this, &gPickupCoinColliderParams, 0);
         mCenterOffset.x = 0;
         mCenterOffset.y = 0x10000;
         mCenterOffset.z = 0;
         mRotation.mAngleY = gSpinRotation.mAngleY;
         mPos.z = 0x180000;
-        mUnk_4d2 = 0;
+        mPulseStage = 0;
         mUnk_4d0 = 5;
         mEndBoundsSize.mX = 0x20;
         mEndBoundsSize.mY = 0x20;
@@ -474,26 +474,26 @@ s32 UnkStruct_021331e8::TryInitOnCreate() {
         mViewBoundsSize.mY = 0x20;
         mBoundsOffset.mX = 0x20;
         mBoundsOffset.mY = 0x10;
-        mUnk_47c.InitForOwner(this);
+        mPathProgressTracker.InitForOwner(this);
         mAlwaysInView = 1;
-        if (mUnk_4c0 == 1) {
-            mUnk_47c.RefreshProgressMarker(1);
+        if (mKind == 1) {
+            mPathProgressTracker.RefreshProgressMarker(1);
         } else {
-            mUnk_47c.AddProgressMarker(1);
+            mPathProgressTracker.AddProgressMarker(1);
         }
-        if (mUnk_4c8 >= 3) {
-            mUnk_4c8 = 3;
+        if (mExtraCoinsLeft >= 3) {
+            mExtraCoinsLeft = 3;
         }
-        if (mUnk_4c8 != 0) {
-            mUnk_4c8--;
+        if (mExtraCoinsLeft != 0) {
+            mExtraCoinsLeft--;
         }
-        mUnk_4cc = (a >> 8) & 0xf;
-        if (a & 0xf0) {
-            mUnk_4e6 = 1;
-            Vector v1(mPos);
-            v1.y = v1.y + 0x80000;
-            v1.x = v1.x & data_02085aa4;
-            mContainingRectId = GetContainingRectId(&v1);
+        mPlayerSlot = (creationValue >> 8) & 0xf;
+        if (creationValue & 0xf0) {
+            mIsLaunched = 1;
+            Vector probePos(mPos);
+            probePos.y = probePos.y + 0x80000;
+            probePos.x = probePos.x & data_02085aa4;
+            mContainingRectId = GetContainingRectId(&probePos);
             mPos.y = mPos.y + 0x20000;
             mVelocity.y = 0x8000;
         }
@@ -501,73 +501,75 @@ s32 UnkStruct_021331e8::TryInitOnCreate() {
     return TRUE;
 }
 
-BOOL UnkStruct_021331e8::AdvanceNormalState() {
+BOOL PickupCoin::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
-    func_ov020_02131bbc();
-    if (mUnk_4c0 != 0) {
+    CreateExtraCoin();
+    if (mKind != 0) {
         mRotation.mAngleY = gSpinRotation.mAngleY;
     }
-    if (mUnk_4c0 == 2 || mUnk_4c0 == 3) {
+    if (mKind == 2 || mKind == 3) {
         if (mVelocity.x < 0) {
             mRotation.mAngleX = mRotation.mAngleX - 0x100;
         } else {
             mRotation.mAngleX = mRotation.mAngleX + 0x100;
         }
-        if (mUnk_4d8 == 0) {
-            Vector v1(mPos);
-            if (IsSolidAtWrappedPosition(v1.x, v1.y + 0x10000)) {
-                mUnk_4ea = 8;
+        if (mColliderTimer == 0) {
+            Vector probePos(mPos);
+            if (IsSolidAtWrappedPosition(probePos.x, probePos.y + 0x10000)) {
+                mSolidProbeTimer = 8;
             }
         }
-        BoundsRect v2;
-        v2.mUnk_00 = mBoundsOffset.mX << 12;
-        v2.mUnk_04 = mBoundsOffset.mY << 12;
-        v2.mUnk_08 = mEndBoundsSize.mX << 11;
-        v2.mUnk_0c = mEndBoundsSize.mY << 11;
-        if (func_ov000_0209ae88(&mPos, &v2, mContainingRectId)) {
+        BoundsRect boundsRect;
+        boundsRect.mUnk_00 = mBoundsOffset.mX << 12;
+        boundsRect.mUnk_04 = mBoundsOffset.mY << 12;
+        boundsRect.mUnk_08 = mEndBoundsSize.mX << 11;
+        boundsRect.mUnk_0c = mEndBoundsSize.mY << 11;
+        if (func_ov000_0209ae88(&mPos, &boundsRect, mContainingRectId)) {
             if (mVelocity.y < 0) {
                 RequestEnd();
             }
         }
     }
     mUnk_4ec = 0;
-    mUnk_4e4 = 0;
+    mContactHandled = 0;
     return TRUE;
 }
 
-s32 UnkStruct_021331e8::DrawObject() {
+s32 PickupCoin::DrawObject() {
     if (func_ov020_021316a8_inline(data_02085a84, 0)) {
-        if (mUnk_4e2 != 0) {
+        if (mBlinkHidden != 0) {
             return TRUE;
         }
         s32 a = 0;
         if (mUnk_3ea != 0) {
             a = 32;
         }
-        PlaneVector v1;
-        v1.mX = mScale.x;
-        v1.mY = mScale.y;
-        Vector v2(mPos);
-        Rotation v3(mRotation);
-        func_ov000_020a04c0(&v2, &v3, 1);
-        AddMainOamEntriesScrolled(data_ov052_0215c43c, v2.x, v2.y + 0x10000, a, 0, 3, &v1, v3.mAngleX, 0, 0);
+        PlaneVector drawScale;
+        drawScale.mX = mScale.x;
+        drawScale.mY = mScale.y;
+        Vector drawPos(mPos);
+        Rotation rotation(mRotation);
+        func_ov000_020a04c0(&drawPos, &rotation, 1);
+        AddMainOamEntriesScrolled(data_ov052_0215c43c, drawPos.x, drawPos.y + 0x10000, a, 0, 3, &drawScale,
+                                  rotation.mAngleX, 0, 0);
     }
     return TRUE;
 }
 
-s32 UnkStruct_021331e8::Release() {
-    if (mUnk_4c0 == 1) {
-        mUnk_47c.ClearProgressMarker();
+s32 PickupCoin::Release() {
+    if (mKind == 1) {
+        mPathProgressTracker.ClearProgressMarker();
     }
     return TRUE;
 }
 
-ProcessKindRecord data_ov020_021331d4 = {{func_ov020_021326ec, 0x22, 0x2f}, 0};
-const ColliderParams data_ov020_02132f18 = {0, 0xd000, 0xc000, 0xf000, 6, 0, 0x13, 0x1f8, 0x8000, func_ov000_02098c78};
-Unk021331e8Fn data_ov020_02133550 = &UnkStruct_021331e8::func_ov020_0213203c;
-const s32 data_ov020_02132f10[] = {0x1000, -0x1000};
-Unk021331e8Fn data_ov020_02133548 = &UnkStruct_021331e8::func_ov020_02131f7c;
-ProcessKindRecord data_ov020_021331c8 = {{func_ov020_02132718, 0x21, 0x2e}, 0};
-Unk021331e8Fn data_ov020_02133540 = &UnkStruct_021331e8::func_ov020_02131c54;
-const s32 data_ov020_02132f08[] = {0x1c00, -0x1c00};
-const s32 data_ov020_02132f00[] = {0x1400, -0x1400};
+ProcessKindRecord gSecondPickupCoinRecord = {{CreatePickupCoin, 0x22, 0x2f}, 0};
+const ColliderParams gPickupCoinColliderParams = {0, 0xd000, 0xc000, 0xf000, 6,
+                                                  0, 0x13,   0x1f8,  0x8000, func_ov000_02098c78};
+Unk021331e8Fn gCreatePlacedCoinsFuncEntry = &PickupCoin::AdvanceCreatePlacedCoinsState;
+const s32 gUnlaunchedVelocityXByFacing[] = {0x1000, -0x1000};
+Unk021331e8Fn gPlacedCoinFuncEntry = &PickupCoin::AdvancePlacedCoinState;
+ProcessKindRecord gFirstPickupCoinRecord = {{func_ov020_02132718, 0x21, 0x2e}, 0};
+Unk021331e8Fn gDroppedCoinFuncEntry = &PickupCoin::AdvanceDroppedCoinState;
+const s32 gExtraVelocityXByFacing[] = {0x1c00, -0x1c00};
+const s32 gLaunchedVelocityXByFacing[] = {0x1400, -0x1400};

@@ -237,7 +237,7 @@
 - `add r1, base, index, lsl #1` then `ldrh [r1, #2]` -> `(&m[h])[1]`, not `m[h + 1]` (getRotData_).
 - Two halfword values worked out before the word store that precedes them -> in that block the two arrays are addressed
   by name (not through the walking pointers, which start after it), the values in s16 locals set before both stores
-  (UnkStruct_02188844::func_v9).
+  (SunaSurface::func_v9).
 - Two table bytes loaded together, the second one first, before either is stored -> a local each in the order of the
   loads, the first one used again for the next value (Thrower::AdvanceRunTowardTouchThenEnterReady;
   TallyRow::StartSlideInFromRight, where the first is a constant stored before a computed value).
@@ -549,7 +549,7 @@
   arrays with the counter and write the mask and the shift inside the loop, no pointer locals
   (CourseScene::InitUpperFileIdSetup).
 - A loop reading an element and the next one through full offsets from `this`, no base pointer made before it -> one
-  counter declared first and shared by the loops, the next element as `(array + 1)[i]` (UnkStruct_02188844::func_v0).
+  counter declared first and shared by the loops, the next element as `(array + 1)[i]` (SunaSurface::func_v0).
 - A loop over an array member with both `add r, p, #off` outside it and `[base, index]` inside -> a local pointer to the
   array set before the result variable and declared before the counter (MBi_CommParentSendBlock).
 - A field array in `this` stepped by its element size, its address made among the values loaded before the loop -> a

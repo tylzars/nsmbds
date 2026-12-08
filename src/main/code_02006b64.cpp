@@ -63,8 +63,8 @@ extern u8 data_ov067_02176770[];
 extern u8 data_ov025_0214180c[];
 extern u8 data_ov010_02124350[];
 extern u8 data_ov010_0212435c[];
-extern u8 data_ov020_021331c8[];
-extern u8 data_ov020_021331d4[];
+extern u8 gFirstPickupCoinRecord[];
+extern u8 gSecondPickupCoinRecord[];
 extern u8 gBombheiRecord[];
 extern u8 gGoalFlagRecord[];
 extern u8 data_ov024_0213f6d0[];
@@ -261,7 +261,7 @@ extern u8 data_ov087_0217f600[];
 extern u8 data_ov088_02182050[];
 extern u8 data_ov099_021864d0[];
 extern u8 gMirroredLinePairRecord[];
-extern u8 data_ov097_02188830[];
+extern u8 gSunaSurfaceRecord[];
 extern u8 data_ov098_02189718[];
 extern u8 data_ov099_02186370[];
 extern u8 data_ov101_02187468[];
@@ -453,8 +453,8 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov025_0214180c,
                             data_ov010_02124350,
                             data_ov010_0212435c,
-                            data_ov020_021331c8,
-                            data_ov020_021331d4,
+                            gFirstPickupCoinRecord,
+                            gSecondPickupCoinRecord,
                             gBombheiRecord,
                             gGoalFlagRecord,
                             data_ov024_0213f6d0,
@@ -651,7 +651,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov088_02182050,
                             data_ov099_021864d0,
                             gMirroredLinePairRecord,
-                            data_ov097_02188830,
+                            gSunaSurfaceRecord,
                             data_ov098_02189718,
                             data_ov099_02186370,
                             data_ov101_02187468,

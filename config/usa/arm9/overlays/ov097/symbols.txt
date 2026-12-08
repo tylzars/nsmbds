@@ -1,23 +1,23 @@
-_ZN18UnkStruct_02188844D1Ev kind:function(arm,size=0xc4) addr:0x02185600 weak
-_ZN18UnkStruct_02188844D0Ev kind:function(arm,size=0xcc) addr:0x021856c4 weak
-_Z19func_ov097_02185790v kind:function(arm,size=0x24) addr:0x02185790
-_ZN18UnkStruct_0218884412AdvanceStateEv kind:function(arm,size=0x7c) addr:0x021857b4
-_ZN18UnkStruct_021888448SetStateEi kind:function(arm,size=0x2c) addr:0x02185830
-_ZN18UnkStruct_0218884419func_ov097_0218585cEv kind:function(arm,size=0x15c) addr:0x0218585c
-_ZN18UnkStruct_0218884419func_ov097_021859b8Ev kind:function(arm,size=0x4) addr:0x021859b8
-_ZN18UnkStruct_0218884419func_ov097_021859bcEv kind:function(arm,size=0x4c) addr:0x021859bc
-_ZN18UnkStruct_0218884419func_ov097_02185a08Ev kind:function(arm,size=0x4) addr:0x02185a08
-_ZN18UnkStruct_0218884419func_ov097_02185a0cEv kind:function(arm,size=0x118) addr:0x02185a0c
-_ZN18UnkStruct_0218884419func_ov097_02185b24Ev kind:function(arm,size=0x4) addr:0x02185b24
-_ZN18UnkStruct_0218884419func_ov097_02185b28Ev kind:function(arm,size=0x4c) addr:0x02185b28
-_ZN18UnkStruct_0218884419func_ov097_02185b74Ev kind:function(arm,size=0x4) addr:0x02185b74
-_ZN18UnkStruct_0218884418AdvanceNormalStateEv kind:function(arm,size=0x48) addr:0x02185b78
-_ZN18UnkStruct_0218884410DrawObjectEv kind:function(arm,size=0x3c4) addr:0x02185bc0
-_ZN18UnkStruct_0218884418NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x02185f84
-_ZN18UnkStruct_021888447ReleaseEv kind:function(arm,size=0x8) addr:0x02185f88
-_ZN18UnkStruct_0218884430TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x38) addr:0x02185f90
-_ZN18UnkStruct_0218884415TryInitOnCreateEv kind:function(arm,size=0x21c) addr:0x02185fc8
-_Z19func_ov097_021861e4v kind:function(arm,size=0xb8) addr:0x021861e4
+_ZN11SunaSurfaceD1Ev kind:function(arm,size=0xc4) addr:0x02185600 weak
+_ZN11SunaSurfaceD0Ev kind:function(arm,size=0xcc) addr:0x021856c4 weak
+_Z20LoadSunaSurfaceFilesv kind:function(arm,size=0x24) addr:0x02185790
+_ZN11SunaSurface12AdvanceStateEv kind:function(arm,size=0x7c) addr:0x021857b4
+_ZN11SunaSurface8SetStateEi kind:function(arm,size=0x2c) addr:0x02185830
+_ZN11SunaSurface20AdvanceRampDownStateEv kind:function(arm,size=0x15c) addr:0x0218585c
+_ZN11SunaSurface19func_ov097_021859b8Ev kind:function(arm,size=0x4) addr:0x021859b8
+_ZN11SunaSurface21AdvanceUntilFlagClearEv kind:function(arm,size=0x4c) addr:0x021859bc
+_ZN11SunaSurface19func_ov097_02185a08Ev kind:function(arm,size=0x4) addr:0x02185a08
+_ZN11SunaSurface18AdvanceRampUpStateEv kind:function(arm,size=0x118) addr:0x02185a0c
+_ZN11SunaSurface19func_ov097_02185b24Ev kind:function(arm,size=0x4) addr:0x02185b24
+_ZN11SunaSurface19AdvanceUntilFlagSetEv kind:function(arm,size=0x4c) addr:0x02185b28
+_ZN11SunaSurface19func_ov097_02185b74Ev kind:function(arm,size=0x4) addr:0x02185b74
+_ZN11SunaSurface18AdvanceNormalStateEv kind:function(arm,size=0x48) addr:0x02185b78
+_ZN11SunaSurface10DrawObjectEv kind:function(arm,size=0x3c4) addr:0x02185bc0
+_ZN11SunaSurface18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x02185f84
+_ZN11SunaSurface7ReleaseEv kind:function(arm,size=0x8) addr:0x02185f88
+_ZN11SunaSurface30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x38) addr:0x02185f90
+_ZN11SunaSurface15TryInitOnCreateEv kind:function(arm,size=0x21c) addr:0x02185fc8
+_Z17CreateSunaSurfacev kind:function(arm,size=0xb8) addr:0x021861e4
 _ZN10HeightBump8TryStartEii kind:function(arm,size=0x6c) addr:0x0218629c
 _ZN10HeightBump14AdvanceHandlerEv kind:function(arm,size=0x34) addr:0x02186308
 _ZN10HeightBump4InitEi kind:function(arm,size=0x18) addr:0x0218633c
@@ -74,7 +74,7 @@ __sinit_code_02185600_ov097.cpp kind:function(arm,size=0xe0) addr:0x021886f0 loc
 .p__sinit_code_02185600_ov097.cpp kind:data(word) addr:0x021887d0 local
 @2652 kind:data(any) addr:0x021887e0 local
 @2658 kind:data(any) addr:0x021887e8 local
-data_ov097_021887f0 kind:data(any) addr:0x021887f0
+gFillBottomYs kind:data(any) addr:0x021887f0
 @2654 kind:data(any) addr:0x021887f8 local
 @2650 kind:data(any) addr:0x02188800 local
 gPointTables kind:data(any) addr:0x02188808
@@ -82,8 +82,8 @@ gPointTables kind:data(any) addr:0x02188808
 @2656 kind:data(any) addr:0x02188818 local
 @2646 kind:data(any) addr:0x02188820 local
 @2644 kind:data(any) addr:0x02188828 local
-data_ov097_02188830 kind:data(any) addr:0x02188830 ambiguous
-_ZTV18UnkStruct_02188844 kind:data(word[69]) addr:0x0218883c
+gSunaSurfaceRecord kind:data(any) addr:0x02188830 ambiguous
+_ZTV11SunaSurface kind:data(word[69]) addr:0x0218883c
 data_ov097_02188844 kind:data(word[67]) addr:0x02188844
 @2329 kind:data(any) addr:0x02188950 local
 @2315 kind:data(any) addr:0x02188958 local
@@ -94,7 +94,7 @@ data_ov097_02188970 kind:data(any) addr:0x02188970 ambiguous
 data_ov097_02188a98 kind:data(any) addr:0x02188a98 ambiguous
 gStateEnterFuncsOv097 kind:bss(size=0x20) addr:0x02188bc0
 gStateAdvanceFuncsOv097 kind:bss(size=0x20) addr:0x02188be0
-data_ov097_02188c00 kind:bss(size=0x70) addr:0x02188c00
-data_ov097_02188c70 kind:bss(size=0x70) addr:0x02188c70
+gSunaStripTextureCoords kind:bss(size=0x70) addr:0x02188c00
+gSunaStripPoints kind:bss(size=0x70) addr:0x02188c70
 _ZTV18UnkStruct_02188984 kind:data(word[69]) addr:0x0218897c
 _ZTV18UnkStruct_02188aac kind:data(word[69]) addr:0x02188aa4

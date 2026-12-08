@@ -13,10 +13,10 @@
 #include "ov000/code_020a6c28.h"
 
 class DamagingEdgeMover;
-class UnkStruct_021331e8;
+class PickupCoin;
 
 typedef BOOL (DamagingEdgeMover::*Unk021330a4Fn)(s32);
-typedef BOOL (UnkStruct_021331e8::*Unk021331e8Fn)();
+typedef BOOL (PickupCoin::*Unk021331e8Fn)();
 
 struct TravelLeg {
     /* 00 */ s32 mEndOffset;
@@ -98,10 +98,11 @@ public:
 
 class Collider;
 
-class UnkStruct_021331e8 : public ReactiveObject {
+// PickupCoin: mKind 0 creates the placed coins, 1 is a placed coin, 2 and 3 are dropped coins.
+class PickupCoin : public ReactiveObject {
 public:
-    UnkStruct_021331e8() {}
-    virtual ~UnkStruct_021331e8() {}
+    PickupCoin() {}
+    virtual ~PickupCoin() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -114,41 +115,41 @@ public:
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    void func_ov020_02131bbc();
-    BOOL func_ov020_02131c54();
-    BOOL func_ov020_02131f7c();
-    BOOL func_ov020_0213203c();
-    void func_ov020_021320dc(s32 a);
-    BOOL func_ov020_021322a4();
-    void func_ov020_0213238c();
-    void func_ov020_02132510(SlotPlayer *a, s32 b);
+    void CreateExtraCoin();
+    BOOL AdvanceDroppedCoinState();
+    BOOL AdvancePlacedCoinState();
+    BOOL AdvanceCreatePlacedCoinsState();
+    void CreatePlacedCoin(s32 a);
+    BOOL TryCountAndSortPositions();
+    void AdvancePulseScale();
+    void AddCoinAndRequestEnd(SlotPlayer *a, s32 b);
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(const Unk021331e8Fn *a);
 
     /* 3f4 */ u8 pad_3f4[0x474 - 0x3f4];
-    /* 474 */ s32 mUnk_474[1];
+    /* 474 */ s32 mPlacedCoinObjectIds[1];
     /* 478 */ const Unk021331e8Fn *mCurrentFuncEntry;
-    /* 47c */ PathProgressTracker mUnk_47c;
-    /* 49c */ TileBoundsRecord mUnk_49c;
-    /* 4a8 */ TileBoundsRecord mUnk_4a8;
-    /* 4b4 */ TileBoundsRecord mUnk_4b4;
-    /* 4c0 */ s32 mUnk_4c0;
-    /* 4c4 */ u32 mUnk_4c4;
-    /* 4c8 */ u32 mUnk_4c8;
-    /* 4cc */ u32 mUnk_4cc;
+    /* 47c */ PathProgressTracker mPathProgressTracker;
+    /* 49c */ TileBoundsRecord mTopBounds;
+    /* 4a8 */ TileBoundsRecord mUndersideBounds;
+    /* 4b4 */ TileBoundsRecord mSideBounds;
+    /* 4c0 */ s32 mKind;
+    /* 4c4 */ u32 mUsedPositionMask;
+    /* 4c8 */ u32 mExtraCoinsLeft;
+    /* 4cc */ u32 mPlayerSlot;
     /* 4d0 */ u16 mUnk_4d0;
-    /* 4d2 */ u16 mUnk_4d2;
-    /* 4d4 */ u16 mUnk_4d4;
-    /* 4d6 */ u16 mUnk_4d6;
-    /* 4d8 */ u16 mUnk_4d8;
-    /* 4da */ u16 mUnk_4da[2];
-    /* 4de */ u16 mUnk_4de;
-    /* 4e0 */ u16 mUnk_4e0;
-    /* 4e2 */ u16 mUnk_4e2;
-    /* 4e4 */ u16 mUnk_4e4;
-    /* 4e6 */ u16 mUnk_4e6;
-    /* 4e8 */ u16 mUnk_4e8;
-    /* 4ea */ u16 mUnk_4ea;
+    /* 4d2 */ u16 mPulseStage;
+    /* 4d4 */ u16 mNoTileContactSeen;
+    /* 4d6 */ u16 mTimer;
+    /* 4d8 */ u16 mColliderTimer;
+    /* 4da */ u16 mPlacedCoinPositionIndices[2];
+    /* 4de */ u16 mPositionCount;
+    /* 4e0 */ u16 mBlinkTimer;
+    /* 4e2 */ u16 mBlinkHidden;
+    /* 4e4 */ u16 mContactHandled;
+    /* 4e6 */ u16 mIsLaunched;
+    /* 4e8 */ u16 mGrowStage;
+    /* 4ea */ u16 mSolidProbeTimer;
     /* 4ec */ u8 mUnk_4ec;
     /* 4ed */ s8 mCurrentFuncStep;
     /* 4ee */ u8 pad_4ee[2];
