@@ -30,18 +30,9 @@ extern void *data_ov127_020b39b4[];
 extern void *data_ov127_020b3930[];
 extern void *data_ov127_020b38f4[];
 
-typedef struct Unk020feea8 {
-    /* 00 */ UnkStruct_020cbb68 *(*mUnk_00)(void);
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 *mUnk_10;
-} Unk020feea8;
-
 s32 gRerollsRemaining = 1;
 s32 data_ov128_020fee9c[3] = {13, 18, 47};
-Unk020feea8 data_ov128_020feea8 = {func_ov128_020ce1b4, 349, 349, 2, 6, data_ov128_020fee9c};
+Unk020feb50 data_ov128_020feea8 = {func_ov128_020ce1b4, 349, 349, 2, 6, data_ov128_020fee9c};
 u16 gDieImageIndices[36] = {0, 0, 0, 0, 0, 0,  1, 2, 4, 3, 0,  1,  2, 6, 5, 0,  1,  2,
                             8, 7, 0, 1, 2, 10, 9, 0, 1, 2, 12, 11, 0, 1, 2, 14, 13, 0};
 s32 gValueWeights[6] = {5, 5, 5, 5, 5, 5};

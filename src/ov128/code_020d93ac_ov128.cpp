@@ -1,4 +1,5 @@
 #include "ov128/code_020da4c0_ov128.h"
+#include "ov128/unk_types.h"
 #include "ov128/code_020d93ac_ov128.h"
 #include "autoload_3/data_0208b4c4.h"
 #include "autoload_3/data_0208b584.h"
@@ -17,15 +18,6 @@
 #include "code_02063894.h"
 #include "code_02067258.h"
 
-typedef struct Unk020ff76c {
-    /* 00 */ UnkStruct_020db350 *(*mUnk_00)(void);
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 *mUnk_10;
-} Unk020ff76c;
-
 u16 gCardSlotsSixteen[32] = {0xb0, 0xa8, 0x90, 0xa8, 0x70, 0xa8, 0x50, 0xa8, 0xb0, 0x78, 0x90,
                              0x78, 0x70, 0x78, 0x50, 0x78, 0xb0, 0x48, 0x90, 0x48, 0x70, 0x48,
                              0x50, 0x48, 0xb0, 0x18, 0x90, 0x18, 0x70, 0x18, 0x50, 0x18};
@@ -34,7 +26,7 @@ u16 gCardSlotsTwenty[40] = {0xc0, 0xa8, 0xa0, 0xa8, 0x80, 0xa8, 0x60, 0xa8, 0x40
                             0x40, 0x48, 0xc0, 0x18, 0xa0, 0x18, 0x80, 0x18, 0x60, 0x18, 0x40, 0x18};
 const s32 gEndRowLengths[4] = {0x4, 0x4, 0x4, 0x5};
 const s32 data_ov128_020fb864[4] = {0x4, 0x4, 0x4, 0x5};
-Unk020ff76c data_ov128_020ff76c = {func_ov128_020db350, 340, 340, 2, 6, data_ov128_020ff744};
+Unk020feb50 data_ov128_020ff76c = {func_ov128_020db350, 340, 340, 2, 6, data_ov128_020ff744};
 u16 gCardImageIndices[56] = {0,  0,  0, 0, 0,  0,  1,  2, 4, 3,  0,  1,  2, 6, 5,  0,  1,  2, 8,
                              7,  0,  1, 2, 10, 9,  0,  1, 2, 12, 11, 0,  1, 2, 14, 13, 0,  1, 2,
                              16, 15, 0, 1, 2,  18, 17, 0, 1, 2,  20, 19, 0, 1, 2,  22, 21, 0};

@@ -79,15 +79,6 @@ UnkStruct_020db3bc *func_ov128_020dcaf4(void) {
     return new UnkStruct_020db3bc();
 }
 
-typedef struct Unk020ff9a0 {
-    /* 00 */ UnkStruct_020db3bc *(*mUnk_00)(void);
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 *mUnk_10;
-} Unk020ff9a0;
-
 s32 data_ov128_020ff974 = 5;
 s32 gKindCount;
 u16 gPieceImageIndices[46] = {0,  0, 0, 0, 0, 0,  1,  2, 4, 3, 0,  1,  2, 6, 5, 0,  1,  2, 8, 7, 0,  1,  2,
@@ -101,7 +92,7 @@ s16 gPairRemoveTimer;
 Piece *gFirstTouchedPiece;
 Piece *gSecondTouchedPiece;
 Piece *gLastVisiblePiece;
-Unk020ff9a0 data_ov128_020ff9a0 = {func_ov128_020dcaf4, 351, 351, 2, 6, data_ov128_020ff984};
+Unk020feb50 data_ov128_020ff9a0 = {func_ov128_020dcaf4, 351, 351, 2, 6, data_ov128_020ff984};
 s32 gPiecesToStartRemaining = 0x50;
 s32 gActivePieceCountFixed = 0x14000;
 void *gPieceImages[19] = {

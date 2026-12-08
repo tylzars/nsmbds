@@ -1,4 +1,5 @@
 #include "ov128/code_020c4958_ov128.h"
+#include "ov128/unk_types.h"
 #include "ov128/code_020c51b4_ov128.h"
 #include "ov128/code_020c5bcc_ov128.h"
 #include "ov128/code_020c7328_ov128.h"
@@ -64,15 +65,6 @@ static inline BOOL func_ov128_020c51b4_inline3(UnkStruct_020c8224 *p, PlaneVecto
     v2.mY = b->mY;
     return p->DoesLineTouchInk(&v1, &v2) == 1;
 }
-
-typedef struct Unk020feb50 {
-    /* 00 */ UnkStruct_020c8224 *(*mUnk_00)(void);
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 *mUnk_10;
-} Unk020feb50;
 
 s32 data_ov128_020feb48[2] = {34, 47};
 Unk020feb50 data_ov128_020feb50 = {func_ov128_020c8224, 345, 345, 1, 10, data_ov128_020feb48};

@@ -1,4 +1,5 @@
 #include "ov128/code_020f9fd8_ov128.h"
+#include "ov128/unk_types.h"
 #include "ov128/code_020b8920_ov128.h"
 #include "ov128/code_020b9e2c_ov128.h"
 #include "ov128/code_020bb930_ov128.h"
@@ -34,15 +35,6 @@
 UnkStruct_020f7968 *func_ov128_020fb27c() {
     return new UnkStruct_020f7968;
 }
-
-typedef struct Unk02100c00 {
-    /* 00 */ UnkStruct_020f7968 *(*mUnk_00)(void);
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 *mUnk_10;
-} Unk02100c00;
 
 extern s32 data_ov128_02100b50[];
 extern u8 gFlyImageFrameCounts[];
@@ -81,7 +73,7 @@ const s32 *gFollowerTargetXByCount[4] = {gFollowerTargetXSingle, gFollowerTarget
 const s32 *gFollowerTargetYByCount[4] = {gFollowerTargetYSingle, gFollowerTargetYSingle, gFollowerTargetYPair,
                                          gFollowerTargetYTriple};
 
-Unk02100c00 data_ov128_02100c00 = {func_ov128_020fb27c, 355, 355, 1, 12, data_ov128_02100b50};
+Unk020feb50 data_ov128_02100c00 = {func_ov128_020fb27c, 355, 355, 1, 12, data_ov128_02100b50};
 u8 *gPlayerSequenceImages[8] = {gStartImages,        gFlyImages, gHurtImages,     gFallImages,
                                 data_ov128_02100af4, gTopImages, gCrashEndImages, gCrashImages};
 u8 *gPlayerSequenceFrameCounts[8] = {gStartImageFrameCounts,    gFlyImageFrameCounts,  gHurtImageFrameCounts,

@@ -1,4 +1,5 @@
 #include "ov128/code_020c7328_ov128.h"
+#include "ov128/unk_types.h"
 #include "ov128/code_020c6c00_ov128.h"
 #include "registers.h"
 #include "ov128/code_020c68d8_ov128.h"
@@ -81,22 +82,13 @@ u8 data_ov128_020fec3c[6] = {0x10, 0x13, 0x14, 0x15, 0x16, 0x17};
 u8 data_ov128_020fec2c[6] = {0x11, 0x13, 0x14, 0x15, 0x16, 0x17};
 extern s32 data_ov128_020fec7c[];
 
-typedef struct Unk020fed84 {
-    /* 00 */ UnkStruct_020cbb38 *(*mUnk_00)(void);
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 *mUnk_10;
-} Unk020fed84;
-
 u8 *gPieceFrameIndicesSideZero[4] = {data_ov128_020fec04, data_ov128_020fec20, data_ov128_020fec28,
                                      data_ov128_020fec3c};
 u8 *gPieceFrameIndicesSideOne[4] = {data_ov128_020fec0c, data_ov128_020fec14, data_ov128_020fec24, data_ov128_020fec2c};
 u8 *gPieceFrameLengths[4] = {data_ov128_020fec08, data_ov128_020fec10, data_ov128_020fec1c, data_ov128_020fec34};
 s32 data_ov128_020fec7c[2] = {12, 47};
 
-Unk020fed84 data_ov128_020fed84 = {func_ov128_020cbb38, 344, 344, 1, 8, data_ov128_020fec7c};
+Unk020feb50 data_ov128_020fed84 = {func_ov128_020cbb38, 344, 344, 1, 8, data_ov128_020fec7c};
 void *gPieceEntries[24] = {data_ov127_020b3118, data_ov127_020b3110, data_ov127_020b3108, data_ov127_020b3100,
                            data_ov127_020b3148, data_ov127_020b3140, data_ov127_020b3138, data_ov127_020b3130,
                            data_ov127_020b3128, data_ov127_020b3120, data_ov127_020b2fe0, data_ov127_020b2fd8,

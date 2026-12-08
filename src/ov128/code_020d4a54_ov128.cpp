@@ -1,4 +1,5 @@
 #include "autoload_2/data_02080304.h"
+#include "ov128/unk_types.h"
 #include "ov128/code_020d8894_ov128.h"
 #include "ov128/code_020d4838_ov128.h"
 #include "ov128/code_020d8390_ov128.h"
@@ -28,15 +29,6 @@ static inline BOOL func_ov128_020d5e14_inline() {
     return data_020887fc != 8 || data_02088814 == 0;
 }
 
-typedef struct Unk020ff3a8 {
-    /* 00 */ UnkStruct_020d4a54 *(*mUnk_00)(void);
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 *mUnk_10;
-} Unk020ff3a8;
-
 UnkStruct_020d4b9c::UnkStruct_020d4b9c() {}
 
 UnkStruct_020d4a54 *func_ov128_020d58fc(void) {
@@ -44,7 +36,7 @@ UnkStruct_020d4a54 *func_ov128_020d58fc(void) {
 }
 
 s32 data_ov128_020ff398[4] = {17, 19, 28, 47};
-Unk020ff3a8 data_ov128_020ff3a8 = {func_ov128_020d58fc, 346, 346, 1, 12, data_ov128_020ff398};
+Unk020feb50 data_ov128_020ff3a8 = {func_ov128_020d58fc, 346, 346, 1, 12, data_ov128_020ff398};
 
 void UnkStruct_020d4a54::ResetForStartCode(s32 a) {
     HideIndicator();

@@ -1,4 +1,5 @@
 #include "ov128/code_020ecbfc_ov128.h"
+#include "ov128/unk_types.h"
 #include "ov128/code_020eb6b4_ov128.h"
 #include "ov128/code_020e8c54_ov128.h"
 #include "ov128/code_020ea1ac_ov128.h"
@@ -40,15 +41,6 @@ const s32 gRoamerCountByPattern[15] = {1, 2, 3, 2, 3, 4, 3, 5, 4, 2, 5, 4, 6, 4,
 const s32 gRoamerSpeedKindByPattern[15] = {1, 1, 1, 3, 3, 1, 5, 1, 2, 6, 3, 4, 1, 5, 8};
 const s32 gRoamerStartKindByPattern[15] = {0, 0, 2, 0, 0, 2, 0, 2, 0, 0, 2, 0, 2, 0, 0};
 
-typedef struct Unk021005f0 {
-    /* 00 */ UnkStruct_020e90c0 *(*mUnk_00)(void);
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 *mUnk_10;
-} Unk021005f0;
-
 static inline Unk020e90c0FnB func_ov128_020ec258_inline();
 static inline Unk020e90c0FnB func_ov128_020ec054_inline();
 static inline Unk020e90c0FnB func_ov128_020ec238_inline();
@@ -65,7 +57,7 @@ static inline Unk020e90c0Fn func_ov128_020e9c98_inline() {
 }
 
 extern s32 data_ov128_02100510[];
-Unk021005f0 data_ov128_021005f0 = {func_ov128_020ec91c, 354, 354, 1, 11, data_ov128_02100510};
+Unk020feb50 data_ov128_021005f0 = {func_ov128_020ec91c, 354, 354, 1, 11, data_ov128_02100510};
 u32 gStampMask[8] = {0x00111100, 0x01111110, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x01111110, 0x00111100};
 
 s32 UnkStruct_020e90c0::TryInitOnCreate() {

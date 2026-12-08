@@ -1,4 +1,5 @@
 #include "ov128/code_020f31d8_ov128.h"
+#include "ov128/unk_types.h"
 #include "ov128/code_020f2db4_ov128.h"
 #include "ov128/code_020f1c60_ov128.h"
 #include "ov128/code_020ee5b0_ov128.h"
@@ -35,18 +36,9 @@ UnkStruct_020f31d8 *func_ov128_020f5434() {
     return new UnkStruct_020f31d8;
 }
 
-typedef struct Unk02100938 {
-    /* 00 */ UnkStruct_020f31d8 *(*mUnk_00)(void);
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 *mUnk_10;
-} Unk02100938;
-
 s32 data_ov128_0210092c[3] = {38, 46, 47};
 
-Unk02100938 data_ov128_02100938 = {func_ov128_020f5434, 356, 356, 1, 11, data_ov128_0210092c};
+Unk020feb50 data_ov128_02100938 = {func_ov128_020f5434, 356, 356, 1, 11, data_ov128_0210092c};
 
 s32 gGainStartsAvailable;
 s32 gPenaltyTouchCount;

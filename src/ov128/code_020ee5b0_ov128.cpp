@@ -1,4 +1,5 @@
 #include "autoload_2/data_02080304.h"
+#include "ov128/unk_types.h"
 #include "ov128/code_020ee5b0_ov128.h"
 #include "ov128/code_020eeeec_ov128.h"
 #include "ov128/code_020f31d8_ov128.h"
@@ -40,18 +41,9 @@ UnkStruct_020ee5b0 *func_ov128_020f31ac(void) {
     return new UnkStruct_020ee5b0();
 }
 
-typedef struct Unk02100828 {
-    /* 00 */ UnkStruct_020ee5b0 *(*mUnk_00)(void);
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 *mUnk_10;
-} Unk02100828;
-
 s32 data_ov128_02100810[2] = {31, 47};
 
-Unk02100828 data_ov128_02100828 = {func_ov128_020f31ac, 347, 347, 1, 9, data_ov128_02100810};
+Unk020feb50 data_ov128_02100828 = {func_ov128_020f31ac, 347, 347, 1, 9, data_ov128_02100810};
 
 Unk020ee5b0Fn gDrifterStateAdvanceFuncs[3] = {&UnkStruct_020ee5b0::AdvanceToRandomState,
                                               &UnkStruct_020ee5b0::AdvanceFastSteps,

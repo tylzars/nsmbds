@@ -16,6 +16,15 @@
 
 #include "ov130/code_02124a70_ov130.h"
 
+typedef struct Unk020feb50 {
+    /* 00 */ void *mUnk_00;
+    /* 04 */ s16 mUnk_04;
+    /* 06 */ s16 mUnk_06;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 *mUnk_10;
+} Unk020feb50;
+
 struct NNSG3dResFileHeader;
 
 extern void *data_ov128_02100dec[];

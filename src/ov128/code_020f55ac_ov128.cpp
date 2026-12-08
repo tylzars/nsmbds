@@ -1,4 +1,5 @@
 #include "ov128/code_020f4f64_ov128.h"
+#include "ov128/unk_types.h"
 #include "ov128/code_020b8920_ov128.h"
 #include "ov128/code_020b9e2c_ov128.h"
 #include "ov128/code_020ba9ac_ov128.h"
@@ -38,18 +39,9 @@ UnkStruct_020f55ac *func_ov128_020f7860() {
     return new UnkStruct_020f55ac();
 }
 
-typedef struct Unk02100a34 {
-    /* 00 */ UnkStruct_020f55ac *(*mUnk_00)(void);
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 *mUnk_10;
-} Unk02100a34;
-
 s32 data_ov128_021009ec[2] = {36, 47};
 
-Unk02100a34 data_ov128_02100a34 = {func_ov128_020f7860, 357, 357, 1, 30, data_ov128_021009ec};
+Unk020feb50 data_ov128_02100a34 = {func_ov128_020f7860, 357, 357, 1, 30, data_ov128_021009ec};
 
 void EdgeShot::Clear() {
     mPos.mX = 0;

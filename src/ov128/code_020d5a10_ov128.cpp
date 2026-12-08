@@ -1,4 +1,5 @@
 #include "ov128/code_020d8894_ov128.h"
+#include "ov128/unk_types.h"
 #include "ov128/code_020d4838_ov128.h"
 #include "ov128/code_020d8390_ov128.h"
 #include "ov128/code_020d7e28_ov128.h"
@@ -30,15 +31,6 @@
 #include "code_02066e98.h"
 #include "code_02067258.h"
 #include "code_01ffa438.h"
-
-typedef struct Unk020ff560 {
-    /* 00 */ UnkStruct_020d5a10 *(*mUnk_00)(void);
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 *mUnk_10;
-} Unk020ff560;
 
 static inline Unk020d5a10FnB func_ov128_020d8d90_inline();
 static inline Unk020d5a10FnB func_ov128_020d8d58_inline();
@@ -74,7 +66,7 @@ u8 gLayoutStyles[20] = {1, 2, 3, 0, 0, 3, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 const s32 gSideStartVelocitiesY[4] = {-0xe00, 0xa00, 0x800, 0xc00};
 const s32 gSideVelocityChanges[4] = {0xc0, 0x80, 0x40, 0xa0};
 extern s32 data_ov128_020ff474[];
-Unk020ff560 data_ov128_020ff560 = {func_ov128_020d937c, 341, 341, 1, 10, data_ov128_020ff474};
+Unk020feb50 data_ov128_020ff560 = {func_ov128_020d937c, 341, 341, 1, 10, data_ov128_020ff474};
 const s32 gCurtainStartXs[2] = {-0x40, 0x140};
 u16 gPatternPieceCounts[20] = {4, 16, 48, 80, 100, 48, 80, 100, 100, 8, 80, 80, 100, 80, 100, 90, 100, 110, 90, 110};
 

@@ -187,15 +187,6 @@ void UnkStruct_020ce2dc::AdvanceDropsBinsUntilAllTouched() {
     }
 }
 
-typedef struct Unk020ff0e0 {
-    /* 00 */ UnkStruct_020ce2dc *(*mUnk_00)(void);
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 *mUnk_10;
-} Unk020ff0e0;
-
 static inline Unk020ce2dcGFn func_ov128_020d0940_inline();
 static inline Unk020ce2dcGFn func_ov128_020d05c8_inline();
 static inline Unk020ce2dcFn func_ov128_020cffbc_inline();
@@ -211,7 +202,7 @@ static inline Unk020ce2dcFn func_ov128_020cf5e0_inline() {
 }
 
 extern s32 data_ov128_020ff0c0[];
-Unk020ff0e0 data_ov128_020ff0e0 = {func_ov128_020d0e7c, 348, 348, 1, 11, data_ov128_020ff0c0};
+Unk020feb50 data_ov128_020ff0e0 = {func_ov128_020d0e7c, 348, 348, 1, 11, data_ov128_020ff0c0};
 
 void UnkStruct_020ce2dc::AdvanceDropsBinsThenSetLatestValue() {
     s32 a = 0;

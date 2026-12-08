@@ -1,4 +1,5 @@
 #include "ov128/code_020e7824_ov128.h"
+#include "ov128/unk_types.h"
 #include "ov128/code_020e6310_ov128.h"
 #include "ov128/code_020e4e88_ov128.h"
 #include "ov128/code_020e1108_ov128.h"
@@ -58,15 +59,6 @@ static inline BOOL func_ov128_020dbe9c_inline2(u8 a) {
 ShotScene *CreateShotScene(void) {
     return new ShotScene();
 }
-
-typedef struct Unk020ffbb0 {
-    /* 00 */ ShotScene *(*mUnk_00)(void);
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 *mUnk_10;
-} Unk020ffbb0;
 
 static inline Unk020e1544Fn func_ov128_020df3b4_inline() {
     return &ShotScene::AdvanceFallerAcceleratingFall;
@@ -183,7 +175,7 @@ const s32 gTargetX[4] = {0x38, 0x68, 0x98, 0xc8};
 const u8 gMoverRightLimitImages[4] = {0x6, 0x5, 0x4, 0x0};
 const u8 gMoverRightImages[8] = {0x7, 0x8, 0x9, 0xa, 0x9, 0x8, 0x0, 0x0};
 s32 data_ov128_020ffb98[3] = {29, 43, 47};
-Unk020ffbb0 gShotSceneRecord = {CreateShotScene, 342, 342, 1, 8, data_ov128_020ffb98};
+Unk020feb50 gShotSceneRecord = {CreateShotScene, 342, 342, 1, 8, data_ov128_020ffb98};
 const s32 gMoverLeftLimits[4] = {0x10, 0x94, 0x20, 0xa4};
 const u8 gMoverLeftLimitImages[4] = {0x4, 0x5, 0x6, 0x0};
 const s32 gRockerX[3] = {0x30, 0x70, 0xb0};

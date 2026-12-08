@@ -1,4 +1,5 @@
 #include "autoload_2/data_02080304.h"
+#include "ov128/unk_types.h"
 #include "ov128/code_020ecbfc_ov128.h"
 #include "ov128/code_020eb6b4_ov128.h"
 #include "ov128/code_020e8c54_ov128.h"
@@ -38,15 +39,6 @@ UnkStruct_020ee494 *func_ov128_020ee494(void) {
 s32 data_ov128_021006c4 = 1;
 const u16 gDrawingBgColors[16] = {0, 0, 32767};
 const s32 gSideImageY[2] = {-48, 120};
-
-typedef struct Unk021006fc {
-    /* 00 */ UnkStruct_020ee494 *(*mUnk_00)(void);
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 *mUnk_10;
-} Unk021006fc;
 
 void UnkStruct_020ee494::LoadBgAndObjGraphics() {
     void *bg2CharData = LoadFileToHeapAndStoreCache(0xda01);
@@ -727,4 +719,4 @@ u32 gPixelRowScratch;
 s32 gSideSwapBlocked;
 
 s32 data_ov128_021006f0[3] = {19, 26, 47};
-Unk021006fc data_ov128_021006fc = {func_ov128_020ee494, 352, 352, 1, 13, data_ov128_021006f0};
+Unk020feb50 data_ov128_021006fc = {func_ov128_020ee494, 352, 352, 1, 13, data_ov128_021006f0};
