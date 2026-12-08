@@ -102,7 +102,7 @@ void UnkStruct_020c2740::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *sec
     mAngleStep = 5120;
     mAlpha = 31;
     RefreshGridOffsets(&mUnk_48, &mUnk_58);
-    RefreshGridNormals();
+    UpdateGridNormals();
     UnkStruct_020c2008 *crossedTarget = NULL;
     mScale = Vector(4096, 4096, 4096);
     s32 a2 = 0;
@@ -263,7 +263,7 @@ BOOL UnkStruct_020c2740::ApplyCrossedTargets() {
             gRibbonTargets[j]->mCrossHalfLength = mHalfLength;
             mAngle = 0;
             RefreshGridOffsets(&mUnk_48, &mUnk_58);
-            if (--mCrossesLeft == 0) {
+            if (--mCrossesRemaining == 0) {
                 mStatus = 3;
                 SetAlphaFadeHandlerFunc();
                 return TRUE;
@@ -313,7 +313,7 @@ void UnkStruct_020c2740::AdvanceApplyTargetsAndMoveGrid() {
             f++;
         }
     }
-    RefreshGridNormals();
+    UpdateGridNormals();
     if (mPolygonId == 3) {
         return;
     }
@@ -351,7 +351,7 @@ void UnkStruct_020c2740::AdvanceAlphaFadeAndMoveGrid() {
             f++;
         }
     }
-    RefreshGridNormals();
+    UpdateGridNormals();
 }
 
 s32 data_ov128_020fe708 = -310;
@@ -370,7 +370,7 @@ void UnkStruct_020c2740::AdvanceAlphaFadeAndGrowScale() {
     mScale.x += 128;
     mScale.y += 128;
     mScale.z += 128;
-    RefreshGridNormals();
+    UpdateGridNormals();
 }
 
 void UnkStruct_020c2740::AdvanceHandlerFunc() {
@@ -445,7 +445,7 @@ void UnkStruct_020c2740::DrawVertexGrid() {
     }
 }
 
-void UnkStruct_020c2740::RefreshGridNormals() {
+void UnkStruct_020c2740::UpdateGridNormals() {
     Vec3 *point = mGridPoints;
     Vec3 *normal = mGridNormals;
     u32 *packedNormal = mGridPackedNormals;

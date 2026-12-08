@@ -14,7 +14,7 @@ public:
     UnkStruct_020c2740();
     ~UnkStruct_020c2740();
     void RefreshGridOffsets(Vector *a, Vector *b);
-    void RefreshGridNormals();
+    void UpdateGridNormals();
     void DrawVertexGrid();
     void AdvanceHandlerFunc();
     void AdvanceAlphaFadeAndGrowScale();
@@ -45,7 +45,7 @@ public:
     /* 336 */ s16 mPolygonId;
     /* 338 */ u16 mAngle;
     /* 33a */ u16 mAngleStep;
-    /* 33c */ u16 mCrossesLeft;
+    /* 33c */ u16 mCrossesRemaining;
     /* 33e */ u16 mColorIndex;
     /* 340 */ u8 mStatus;
     /* 341 */ u8 mAlpha;

@@ -147,7 +147,7 @@ UnkStruct_020c2740 *TryAllocRibbonFromPoints(TouchPoint *firstPoint, TouchPoint 
             secondPointCopy.mPosX = secondPoint->mPosX;
             secondPointCopy.mPosY = secondPoint->mPosY;
             gRibbons[slot].SetupFromPoints(&firstPointCopy, &secondPointCopy);
-            gRibbons[slot].mCrossesLeft = 1;
+            gRibbons[slot].mCrossesRemaining = 1;
             gRibbons[slot].mColorIndex = 0;
             gRibbons[slot].mPolygonId = slot;
             return &gRibbons[slot];
@@ -165,7 +165,7 @@ void SetupFixedRibbon(void) {
     b.mPosX = 232;
     b.mPosY = 176;
     gRibbons[3].SetupFromPoints(&a, &b);
-    gRibbons[3].mCrossesLeft = 3;
+    gRibbons[3].mCrossesRemaining = 3;
     gRibbons[3].mColorIndex = 0;
     gRibbons[3].mPolygonId = 3;
 }
