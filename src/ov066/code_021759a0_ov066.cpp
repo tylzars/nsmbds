@@ -19,7 +19,7 @@ Process *func_ov066_02176020(void) {
 }
 
 BOOL func_ov066_02176008(void) {
-    func_ov066_021787ac();
+    LoadJugemAndTogezoFiles();
     return TRUE;
 }
 
@@ -67,7 +67,7 @@ Unk0209bf10B *UnkStruct_0217895c::func_ov066_02175e28(SlotPlayer *a) {
     v1.x = gViewLeft[v3] + gViewWidth[v3] + 0x8000;
     Unk0209bf10B *v4 = CreateObjectByKind(0x28, v2, &v1);
     if (v4 != 0) {
-        ((UnkStruct_02178b04 *) v4)->mUnk_5b0 = mId;
+        ((Jugem *) v4)->mCreatorObjectId = mId;
     }
     return v4;
 }

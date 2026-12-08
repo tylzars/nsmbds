@@ -8,6 +8,6 @@ class Process;
 
 BOOL func_ov066_02176008(void);
 Process *func_ov066_02176020(void);
-BOOL func_ov066_021787ac(void);
+BOOL LoadJugemAndTogezoFiles(void);
 
-Process *func_ov066_02178810(void);
+Process *CreateJugem(void);

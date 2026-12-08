@@ -8,4 +8,4 @@ class Process;
 
 BOOL LoadMetBodyMetShellNsbmdAndMetNsbca(void);
 
-Process *func_ov068_021775b4(void);
+Process *CreateMet(void);

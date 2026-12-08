@@ -6,7 +6,7 @@
 #include "ov100/unk_types.h"
 #include "autoload_3/data_0208af3c.h"
 
-BOOL UnkStruct_021891cc::SetCurrentFunc(Unk021891ccFn newFunc, s32 b) {
+BOOL Lift::SetCurrentFunc(Unk021891ccFn newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -19,61 +19,61 @@ BOOL UnkStruct_021891cc::SetCurrentFunc(Unk021891ccFn newFunc, s32 b) {
     return TRUE;
 }
 
-void UnkStruct_021891cc::AdvanceCurrentFunc(s32 a) {
+void Lift::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-void UnkStruct_021891cc::InitScale() {
+void Lift::InitScale() {
     mScaleFactor = 0;
     mScaleAmplitude = 0x1000;
     mScaleAngle = 0;
     mScaleState = 0;
 }
 
-void UnkStruct_021891cc::AdvanceScale() {
+void Lift::AdvanceScale() {
     if (mScaleState == 1) {
-        s16 v1 = mScaleAmplitude;
-        s32 v2 = v1 - ((v1 >> 4) + 0x80);
-        if (v2 < 0) {
-            v2 = 0;
+        s16 amplitude = mScaleAmplitude;
+        s32 nextAmplitude = amplitude - ((amplitude >> 4) + 0x80);
+        if (nextAmplitude < 0) {
+            nextAmplitude = 0;
         }
-        s32 v3;
-        if (v2 == 0) {
+        s32 scaleValue;
+        if (nextAmplitude == 0) {
             mScaleState = 2;
-            v3 = 0x1000;
+            scaleValue = 0x1000;
         } else {
-            u16 v4 = mScaleAngle + 0x1000;
-            mScaleAngle = v4;
-            s32 v6 = MUL_FIXED12_ROUNDED(v2, data_02080304[(v4 >> 4) * 2 + 1]);
-            v3 = 0x1000;
-            v3 -= v6;
+            u16 nextAngle = mScaleAngle + 0x1000;
+            mScaleAngle = nextAngle;
+            s32 swingOffset = MUL_FIXED12_ROUNDED(nextAmplitude, data_02080304[(nextAngle >> 4) * 2 + 1]);
+            scaleValue = 0x1000;
+            scaleValue -= swingOffset;
         }
-        mScaleAmplitude = v2;
-        mScaleFactor = v3;
-        mScale.x = v3;
-        mScale.y = v3;
-        mScale.z = v3;
+        mScaleAmplitude = nextAmplitude;
+        mScaleFactor = scaleValue;
+        mScale.x = scaleValue;
+        mScale.y = scaleValue;
+        mScale.z = scaleValue;
     } else if (mScaleState == 3) {
-        s32 v5 = mScaleFactor - 0x1c0;
-        if (v5 <= 0x200) {
-            v5 = 0;
+        s32 shrunkScale = mScaleFactor - 0x1c0;
+        if (shrunkScale <= 0x200) {
+            shrunkScale = 0;
             mScaleState = 0;
         }
-        mScaleFactor = v5;
-        mScale.x = v5;
-        mScale.y = v5;
-        mScale.z = v5;
+        mScaleFactor = shrunkScale;
+        mScale.x = shrunkScale;
+        mScale.y = shrunkScale;
+        mScale.z = shrunkScale;
     }
 }
 
-void UnkStruct_021891cc::StartScaleWave() {
+void Lift::StartScaleWave() {
     mScaleFactor = 0;
     mScaleAmplitude = 0x1000;
     mScaleAngle = 0x2000;
     mScaleState = 1;
 }
 
-void UnkStruct_021891cc::StartScaleShrink() {
+void Lift::StartScaleShrink() {
     if (mScaleFactor != 0) {
         mScaleState = 3;
     } else {
@@ -81,7 +81,7 @@ void UnkStruct_021891cc::StartScaleShrink() {
     }
 }
 
-void UnkStruct_021891cc::SetFullScale() {
+void Lift::SetFullScale() {
     mScaleFactor = 0x1000;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
@@ -89,304 +89,304 @@ void UnkStruct_021891cc::SetFullScale() {
     mScaleState = 2;
 }
 
-void UnkStruct_021891cc::func_ov100_02186820() {
-    TileFollower *v8 = &mUnk_3f4;
-    s32 v1 = mUnk_494;
-    s32 v2;
-    switch (v8->mHandlerKind) {
+void Lift::UpdateFollowerSpeed() {
+    TileFollower *follower = &mUnk_3f4;
+    s32 angleSpeed = mAnglePerCall;
+    s32 followerSpeed;
+    switch (follower->mHandlerKind) {
         case 2:
-            if (v1 < 0) {
-                v2 = v1 * -10;
+            if (angleSpeed < 0) {
+                followerSpeed = angleSpeed * -10;
             } else {
-                v2 = v1 * -21;
+                followerSpeed = angleSpeed * -21;
             }
             break;
         case 3:
-            if (v1 < 0) {
-                v2 = v1 * -21;
+            if (angleSpeed < 0) {
+                followerSpeed = angleSpeed * -21;
             } else {
-                v2 = v1 * -10;
+                followerSpeed = angleSpeed * -10;
             }
             break;
         default:
-            v2 = v1 * -14;
+            followerSpeed = angleSpeed * -14;
             break;
     }
-    v8->SetSpeedWithDirection(v2);
+    follower->SetSpeedWithDirection(followerSpeed);
 }
 
-void UnkStruct_021891cc::func_ov100_0218678c() {
-    TileFollower *v8 = &mUnk_3f4;
-    mPos.x = mUnk_47c.x;
-    mPos.y = mUnk_47c.y;
-    mPos.z = mUnk_47c.z;
+void Lift::ResetToHomeAndStartScaleWave() {
+    TileFollower *follower = &mUnk_3f4;
+    mPos.x = mHomePos.x;
+    mPos.y = mHomePos.y;
+    mPos.z = mHomePos.z;
     mRotation.mAngleZ = 0;
-    mUnk_4a1 = 0;
+    mStopIndex = 0;
     {
-        UnkStruct_020030d8 v1(mPos.x, mPos.y);
-        v8->InitAtPosWithSpeed(&v1, 0, 1);
+        UnkStruct_020030d8 followerPos(mPos.x, mPos.y);
+        follower->InitAtPosWithSpeed(&followerPos, 0, 1);
     }
-    if (mUnk_49e != 0) {
-        v8->StartOnLeftTileOrFall();
+    if (mStartOnLeftTile != 0) {
+        follower->StartOnLeftTileOrFall();
     }
     mUnk_479 = 1;
     StartScaleWave();
 }
 
-void UnkStruct_021891cc::func_ov100_02186778() {
+void Lift::StartHide() {
     mUnk_479 = 0;
     StartScaleShrink();
 }
 
-s32 UnkStruct_021891cc::GetSideBalance() {
-    s32 v1 = 0;
-    ReactiveObject **v2 = func_ov100_02185720();
-    ReactiveObject **v3 = v2 + 2;
+s32 Lift::GetSideBalance() {
+    s32 balance = 0;
+    ReactiveObject **rider = func_ov100_02185720();
+    ReactiveObject **ridersEnd = rider + 2;
     do {
-        if (*v2 != 0) {
-            if ((*v2)->mPos.x - mPos.x < 0) {
-                v1 += 8;
+        if (*rider != 0) {
+            if ((*rider)->mPos.x - mPos.x < 0) {
+                balance += 8;
             } else {
-                v1 -= 8;
+                balance -= 8;
             }
         }
-        v2++;
-    } while (v2 < v3);
-    return v1;
+        rider++;
+    } while (rider < ridersEnd);
+    return balance;
 }
 
-BOOL UnkStruct_021891cc::func_ov100_021866a0(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        func_ov100_02186778();
-    } else if (v1 != -1) {
+BOOL Lift::AdvanceHiddenBeforeSpin(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        StartHide();
+    } else if (step != -1) {
         if ((gFlags & mFlagMask) != 0) {
-            func_ov100_0218678c();
-            SetCurrentFunc(&UnkStruct_021891cc::func_ov100_021865f4, 0);
+            ResetToHomeAndStartScaleWave();
+            SetCurrentFunc(&Lift::AdvanceSpin, 0);
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_021891cc::func_ov100_021865f4(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
-        BOOL v2 = FALSE;
-        if (mUnk_49d != 0) {
-            v2 = !(gFlags & mFlagMask);
+BOOL Lift::AdvanceSpin(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+    } else if (step != -1) {
+        BOOL isFlagOff = FALSE;
+        if (mIsFlagControlled != 0) {
+            isFlagOff = !(gFlags & mFlagMask);
         }
-        if (v2 != 0) {
-            SetCurrentFunc(&UnkStruct_021891cc::func_ov100_021866a0, 0);
+        if (isFlagOff != 0) {
+            SetCurrentFunc(&Lift::AdvanceHiddenBeforeSpin, 0);
         } else {
-            mRotation.mAngleZ = mRotation.mAngleZ + mUnk_494;
+            mRotation.mAngleZ = mRotation.mAngleZ + mAnglePerCall;
         }
     }
-    func_ov100_02186820();
+    UpdateFollowerSpeed();
     return TRUE;
 }
 
-BOOL UnkStruct_021891cc::func_ov100_0218656c(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        func_ov100_02186778();
-    } else if (v1 != -1) {
+BOOL Lift::AdvanceHiddenBeforePauseForward(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        StartHide();
+    } else if (step != -1) {
         if ((gFlags & mFlagMask) != 0) {
-            func_ov100_0218678c();
-            SetCurrentFunc(&UnkStruct_021891cc::func_ov100_021864a4, 0);
+            ResetToHomeAndStartScaleWave();
+            SetCurrentFunc(&Lift::AdvancePauseForward, 0);
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_021891cc::func_ov100_021864a4(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        mUnk_4a0 = mUnk_49f;
-    } else if (v1 != -1) {
-        BOOL v2 = FALSE;
-        if (mUnk_49d != 0) {
-            v2 = !(gFlags & mFlagMask);
+BOOL Lift::AdvancePauseForward(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mPauseRemaining = mPauseMax;
+    } else if (step != -1) {
+        BOOL isFlagOff = FALSE;
+        if (mIsFlagControlled != 0) {
+            isFlagOff = !(gFlags & mFlagMask);
         }
-        if (v2 != 0) {
-            SetCurrentFunc(&UnkStruct_021891cc::func_ov100_0218656c, 0);
+        if (isFlagOff != 0) {
+            SetCurrentFunc(&Lift::AdvanceHiddenBeforePauseForward, 0);
         } else {
-            mUnk_4a0 = mUnk_4a0 - 1;
-            if (mUnk_4a0 == 0) {
-                SetCurrentFunc(&UnkStruct_021891cc::func_ov100_0218636c, 0);
+            mPauseRemaining = mPauseRemaining - 1;
+            if (mPauseRemaining == 0) {
+                SetCurrentFunc(&Lift::AdvanceStepForward, 0);
             }
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_021891cc::func_ov100_0218636c(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        func_ov100_02186820();
-        const Unk02188e4cA *v5 = mUnk_468;
-        mUnk_4a1 = mUnk_4a1 + 1;
-        if (mUnk_4a1 >= v5->mUnk_04) {
-            mUnk_4a1 = 0;
+BOOL Lift::AdvanceStepForward(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        UpdateFollowerSpeed();
+        const Unk02188e4cA *stopTable = mUnk_468;
+        mStopIndex = mStopIndex + 1;
+        if (mStopIndex >= stopTable->mUnk_04) {
+            mStopIndex = 0;
         }
-    } else if (v1 == -1) {
+    } else if (step == -1) {
         mUnk_3f4.SetSpeedWithDirection(0);
     } else {
-        BOOL v2 = FALSE;
-        if (mUnk_49d != 0) {
-            v2 = !(gFlags & mFlagMask);
+        BOOL isFlagOff = FALSE;
+        if (mIsFlagControlled != 0) {
+            isFlagOff = !(gFlags & mFlagMask);
         }
-        if (v2 != 0) {
-            SetCurrentFunc(&UnkStruct_021891cc::func_ov100_0218656c, 0);
+        if (isFlagOff != 0) {
+            SetCurrentFunc(&Lift::AdvanceHiddenBeforePauseForward, 0);
         } else {
-            mRotation.mAngleZ = mRotation.mAngleZ + mUnk_494;
-            const Unk02188e4cB *v3 = mUnk_468->mUnk_00 + mUnk_4a1;
-            u16 v4 = v3->mUnk_0c;
-            s16 v5 = v4 - mRotation.mAngleZ;
-            if (v5 <= 0) {
-                mRotation.mAngleZ = v4;
-                SetCurrentFunc(&UnkStruct_021891cc::func_ov100_021864a4, 0);
+            mRotation.mAngleZ = mRotation.mAngleZ + mAnglePerCall;
+            const Unk02188e4cB *stopRecord = mUnk_468->mUnk_00 + mStopIndex;
+            u16 stopAngle = stopRecord->mUnk_0c;
+            s16 angleRemaining = stopAngle - mRotation.mAngleZ;
+            if (angleRemaining <= 0) {
+                mRotation.mAngleZ = stopAngle;
+                SetCurrentFunc(&Lift::AdvancePauseForward, 0);
             } else {
-                func_ov100_02186820();
+                UpdateFollowerSpeed();
             }
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_021891cc::func_ov100_021862e4(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        func_ov100_02186778();
-    } else if (v1 != -1) {
+BOOL Lift::AdvanceHiddenBeforePauseBackward(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        StartHide();
+    } else if (step != -1) {
         if ((gFlags & mFlagMask) != 0) {
-            func_ov100_0218678c();
-            SetCurrentFunc(&UnkStruct_021891cc::func_ov100_0218621c, 0);
+            ResetToHomeAndStartScaleWave();
+            SetCurrentFunc(&Lift::AdvancePauseBackward, 0);
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_021891cc::func_ov100_0218621c(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        mUnk_4a0 = mUnk_49f;
-    } else if (v1 != -1) {
-        BOOL v2 = FALSE;
-        if (mUnk_49d != 0) {
-            v2 = !(gFlags & mFlagMask);
+BOOL Lift::AdvancePauseBackward(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mPauseRemaining = mPauseMax;
+    } else if (step != -1) {
+        BOOL isFlagOff = FALSE;
+        if (mIsFlagControlled != 0) {
+            isFlagOff = !(gFlags & mFlagMask);
         }
-        if (v2 != 0) {
-            SetCurrentFunc(&UnkStruct_021891cc::func_ov100_021862e4, 0);
+        if (isFlagOff != 0) {
+            SetCurrentFunc(&Lift::AdvanceHiddenBeforePauseBackward, 0);
         } else {
-            mUnk_4a0 = mUnk_4a0 - 1;
-            if (mUnk_4a0 == 0) {
-                SetCurrentFunc(&UnkStruct_021891cc::func_ov100_021860f4, 0);
+            mPauseRemaining = mPauseRemaining - 1;
+            if (mPauseRemaining == 0) {
+                SetCurrentFunc(&Lift::AdvanceStepBackward, 0);
             }
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_021891cc::func_ov100_021860f4(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        func_ov100_02186820();
-        u8 v2 = mUnk_4a1;
-        if (v2 == 0) {
-            v2 = mUnk_468->mUnk_04;
+BOOL Lift::AdvanceStepBackward(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        UpdateFollowerSpeed();
+        u8 stopIndex = mStopIndex;
+        if (stopIndex == 0) {
+            stopIndex = mUnk_468->mUnk_04;
         }
-        mUnk_4a1 = v2 - 1;
-    } else if (v1 == -1) {
+        mStopIndex = stopIndex - 1;
+    } else if (step == -1) {
         mUnk_3f4.SetSpeedWithDirection(0);
     } else {
-        BOOL v3 = FALSE;
-        if (mUnk_49d != 0) {
-            v3 = !(gFlags & mFlagMask);
+        BOOL isFlagOff = FALSE;
+        if (mIsFlagControlled != 0) {
+            isFlagOff = !(gFlags & mFlagMask);
         }
-        if (v3 != 0) {
-            SetCurrentFunc(&UnkStruct_021891cc::func_ov100_021862e4, 0);
+        if (isFlagOff != 0) {
+            SetCurrentFunc(&Lift::AdvanceHiddenBeforePauseBackward, 0);
         } else {
-            mRotation.mAngleZ = mRotation.mAngleZ + mUnk_494;
-            const Unk02188e4cB *v4 = mUnk_468->mUnk_00 + mUnk_4a1;
-            u16 v5 = v4->mUnk_0c;
-            s16 v6 = v5 - mRotation.mAngleZ;
-            if (v6 >= 0) {
-                mRotation.mAngleZ = v5;
-                SetCurrentFunc(&UnkStruct_021891cc::func_ov100_0218621c, 0);
+            mRotation.mAngleZ = mRotation.mAngleZ + mAnglePerCall;
+            const Unk02188e4cB *stopRecord = mUnk_468->mUnk_00 + mStopIndex;
+            u16 stopAngle = stopRecord->mUnk_0c;
+            s16 angleRemaining = stopAngle - mRotation.mAngleZ;
+            if (angleRemaining >= 0) {
+                mRotation.mAngleZ = stopAngle;
+                SetCurrentFunc(&Lift::AdvancePauseBackward, 0);
             } else {
-                func_ov100_02186820();
+                UpdateFollowerSpeed();
             }
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_021891cc::func_ov100_0218606c(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        func_ov100_02186778();
-    } else if (v1 != -1) {
+BOOL Lift::AdvanceHiddenBeforeBalance(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        StartHide();
+    } else if (step != -1) {
         if ((gFlags & mFlagMask) != 0) {
-            func_ov100_0218678c();
-            SetCurrentFunc(&UnkStruct_021891cc::func_ov100_02185f20, 0);
+            ResetToHomeAndStartScaleWave();
+            SetCurrentFunc(&Lift::AdvanceBalance, 0);
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_021891cc::func_ov100_02185f20(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        mUnk_494 = 0;
-    } else if (v1 != -1) {
-        BOOL v2 = 0;
-        if (mUnk_49d != 0) {
-            v2 = !(gFlags & mFlagMask);
+BOOL Lift::AdvanceBalance(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mAnglePerCall = 0;
+    } else if (step != -1) {
+        BOOL isFlagOff = 0;
+        if (mIsFlagControlled != 0) {
+            isFlagOff = !(gFlags & mFlagMask);
         }
-        if (v2 != 0) {
-            SetCurrentFunc(&UnkStruct_021891cc::func_ov100_0218606c, 0);
+        if (isFlagOff != 0) {
+            SetCurrentFunc(&Lift::AdvanceHiddenBeforeBalance, 0);
         } else {
-            mUnk_494 += (s16) GetSideBalance();
-            s16 *v4 = &mUnk_494;
-            if (mUnk_494 < 0) {
-                *v4 += 2;
-                if (mUnk_494 > 0) {
-                    mUnk_494 = 0;
+            mAnglePerCall += (s16) GetSideBalance();
+            s16 *angleSpeedPtr = &mAnglePerCall;
+            if (mAnglePerCall < 0) {
+                *angleSpeedPtr += 2;
+                if (mAnglePerCall > 0) {
+                    mAnglePerCall = 0;
                 }
             } else {
-                *v4 -= 2;
-                if (mUnk_494 < 0) {
-                    mUnk_494 = 0;
+                *angleSpeedPtr -= 2;
+                if (mAnglePerCall < 0) {
+                    mAnglePerCall = 0;
                 }
             }
-            if (mUnk_494 < -0xa0) {
-                mUnk_494 = -0xa0;
-            } else if (mUnk_494 > 0xa0) {
-                mUnk_494 = 0xa0;
+            if (mAnglePerCall < -0xa0) {
+                mAnglePerCall = -0xa0;
+            } else if (mAnglePerCall > 0xa0) {
+                mAnglePerCall = 0xa0;
             }
-            mRotation.mAngleZ = mRotation.mAngleZ + mUnk_494;
+            mRotation.mAngleZ = mRotation.mAngleZ + mAnglePerCall;
         }
     }
-    func_ov100_02186820();
+    UpdateFollowerSpeed();
     return TRUE;
 }
 
-const s16 data_ov100_02188e58[2][2] = {{0x180, -0x180}, {0x300, -0x300}};
-const u8 data_ov100_02188e54[4] = {0x80, 0x40, 0, 0};
-const s16 data_ov100_02188e60[2][2] = {{0x80, -0x80}, {0x100, -0x100}};
+const s16 gLiftStepAnglePerCall[2][2] = {{0x180, -0x180}, {0x300, -0x300}};
+const u8 gLiftPauseFrameCounts[4] = {0x80, 0x40, 0, 0};
+const s16 gLiftSpinAnglePerCall[2][2] = {{0x80, -0x80}, {0x100, -0x100}};
 
-s32 UnkStruct_021891cc::TryInitOnCreate() {
+s32 Lift::TryInitOnCreate() {
     if (UnkStruct_02188fe8::TryInitOnCreate() == 0) {
         return FALSE;
     }
@@ -394,102 +394,102 @@ s32 UnkStruct_021891cc::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     InitScale();
-    u32 v1 = mUnk_08;
-    mPos.y = mPos.y - (((v1 & 0x10000000) >> 28) << 15);
-    mUnk_47c.x = mPos.x;
-    mUnk_47c.y = mPos.y;
-    mUnk_47c.z = mPos.z;
+    u32 param = mUnk_08;
+    mPos.y = mPos.y - (((param & 0x10000000) >> 28) << 15);
+    mHomePos.x = mPos.x;
+    mHomePos.y = mPos.y;
+    mHomePos.z = mPos.z;
     mRotation.mAngleZ = 0;
-    u8 v2 = data_ov000_020ca2cc.mUnk_00 != 0;
-    mUnk_49d = v2;
-    u32 v9 = (v1 & 0x100000) >> 20;
-    mUnk_49e = v9;
-    TileFollower *v8 = &mUnk_3f4;
-    if (v9 != 0) {
-        v8->StartOnLeftTileOrFall();
+    u8 isFlagControlled = data_ov000_020ca2cc.mUnk_00 != 0;
+    mIsFlagControlled = isFlagControlled;
+    u32 startOnLeftTile = (param & 0x100000) >> 20;
+    mStartOnLeftTile = startOnLeftTile;
+    TileFollower *follower = &mUnk_3f4;
+    if (startOnLeftTile != 0) {
+        follower->StartOnLeftTileOrFall();
     }
     mCurrentFunc = 0;
-    u32 v3 = (v1 & 0x300) >> 8;
-    u32 v4 = (v1 & 0x1000000) >> 24;
-    switch (v3) {
+    u32 liftKind = (param & 0x300) >> 8;
+    u32 tableIndex = (param & 0x1000000) >> 24;
+    switch (liftKind) {
         case 1:
-            mUnk_4a1 = 0;
-            mUnk_49f = data_ov100_02188e54[v4];
-            u32 v5 = (v1 & 0x10000) >> 16;
-            mUnk_494 = data_ov100_02188e58[v4][v5];
-            if (v5 != 0) {
-                if (v2 != 0) {
+            mStopIndex = 0;
+            mPauseMax = gLiftPauseFrameCounts[tableIndex];
+            u32 directionBit = (param & 0x10000) >> 16;
+            mAnglePerCall = gLiftStepAnglePerCall[tableIndex][directionBit];
+            if (directionBit != 0) {
+                if (isFlagControlled != 0) {
                     if ((data_ov000_020ca2cc.mUnk_00 & gFlags) != 0) {
-                        func_ov100_0218678c();
+                        ResetToHomeAndStartScaleWave();
                         SetFullScale();
-                        SetCurrentFunc(&UnkStruct_021891cc::func_ov100_0218621c, 0);
+                        SetCurrentFunc(&Lift::AdvancePauseBackward, 0);
                     } else {
-                        SetCurrentFunc(&UnkStruct_021891cc::func_ov100_021862e4, 0);
+                        SetCurrentFunc(&Lift::AdvanceHiddenBeforePauseBackward, 0);
                     }
                 } else {
-                    func_ov100_0218678c();
+                    ResetToHomeAndStartScaleWave();
                     SetFullScale();
-                    SetCurrentFunc(&UnkStruct_021891cc::func_ov100_0218621c, 0);
+                    SetCurrentFunc(&Lift::AdvancePauseBackward, 0);
                 }
             } else {
-                if (v2 != 0) {
+                if (isFlagControlled != 0) {
                     if ((data_ov000_020ca2cc.mUnk_00 & gFlags) != 0) {
-                        func_ov100_0218678c();
+                        ResetToHomeAndStartScaleWave();
                         SetFullScale();
-                        SetCurrentFunc(&UnkStruct_021891cc::func_ov100_021864a4, 0);
+                        SetCurrentFunc(&Lift::AdvancePauseForward, 0);
                     } else {
-                        SetCurrentFunc(&UnkStruct_021891cc::func_ov100_0218656c, 0);
+                        SetCurrentFunc(&Lift::AdvanceHiddenBeforePauseForward, 0);
                     }
                 } else {
-                    func_ov100_0218678c();
+                    ResetToHomeAndStartScaleWave();
                     SetFullScale();
-                    SetCurrentFunc(&UnkStruct_021891cc::func_ov100_021864a4, 0);
+                    SetCurrentFunc(&Lift::AdvancePauseForward, 0);
                 }
             }
             break;
         case 2:
-            if (v2 != 0) {
+            if (isFlagControlled != 0) {
                 if ((data_ov000_020ca2cc.mUnk_00 & gFlags) != 0) {
-                    func_ov100_0218678c();
+                    ResetToHomeAndStartScaleWave();
                     SetFullScale();
-                    SetCurrentFunc(&UnkStruct_021891cc::func_ov100_02185f20, 0);
+                    SetCurrentFunc(&Lift::AdvanceBalance, 0);
                 } else {
-                    SetCurrentFunc(&UnkStruct_021891cc::func_ov100_0218606c, 0);
+                    SetCurrentFunc(&Lift::AdvanceHiddenBeforeBalance, 0);
                 }
             } else {
-                func_ov100_0218678c();
+                ResetToHomeAndStartScaleWave();
                 SetFullScale();
-                SetCurrentFunc(&UnkStruct_021891cc::func_ov100_02185f20, 0);
+                SetCurrentFunc(&Lift::AdvanceBalance, 0);
             }
             break;
         default:
-            mUnk_494 = data_ov100_02188e60[v4][(v1 & 0x10000) >> 16];
-            if (v2 != 0) {
+            mAnglePerCall = gLiftSpinAnglePerCall[tableIndex][(param & 0x10000) >> 16];
+            if (isFlagControlled != 0) {
                 if ((data_ov000_020ca2cc.mUnk_00 & gFlags) != 0) {
-                    func_ov100_0218678c();
+                    ResetToHomeAndStartScaleWave();
                     SetFullScale();
-                    SetCurrentFunc(&UnkStruct_021891cc::func_ov100_021865f4, 0);
+                    SetCurrentFunc(&Lift::AdvanceSpin, 0);
                 } else {
-                    SetCurrentFunc(&UnkStruct_021891cc::func_ov100_021866a0, 0);
+                    SetCurrentFunc(&Lift::AdvanceHiddenBeforeSpin, 0);
                 }
             } else {
-                func_ov100_0218678c();
+                ResetToHomeAndStartScaleWave();
                 SetFullScale();
-                SetCurrentFunc(&UnkStruct_021891cc::func_ov100_021865f4, 0);
+                SetCurrentFunc(&Lift::AdvanceSpin, 0);
             }
             break;
     }
     return TRUE;
 }
 
-BOOL UnkStruct_021891cc::AdvanceNormalState() {
+BOOL Lift::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
-    TileFollower *v2 = &mUnk_3f4;
-    v2->AdvanceUnlessStopped();
+    TileFollower *follower = &mUnk_3f4;
+    follower->AdvanceUnlessStopped();
     {
-        UnkStruct_020030d8 v1 = v2->GetPos();
-        mPos.x = v1.mX;
-        mPos.y = v1.mY;
+        UnkStruct_020030d8 followerPos = follower->GetPos();
+        mPos.x = followerPos.mX;
+        mPos.y = followerPos.mY;
     }
     AdvanceScale();
     return UnkStruct_02188fe8::AdvanceNormalState();

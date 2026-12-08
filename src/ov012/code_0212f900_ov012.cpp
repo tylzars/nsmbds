@@ -21,11 +21,11 @@ inline Vector::Vector() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
-Process *func_ov012_021308cc(void) {
-    return new UnkStruct_021320d0();
+Process *CreateGoalFlag(void) {
+    return new GoalFlag();
 }
 
-BOOL func_ov012_02130864(void) {
+BOOL LoadGoalFlagAndSFlagFiles(void) {
     func_02009c64(0x5a8, 0);
     func_02009c64(0x4aa, 0);
     func_02009c64(0x5a9, 0);
@@ -39,30 +39,30 @@ void func_ov012_02130860(void) {}
 
 void func_ov012_0213085c(void) {}
 
-void Collider::func_ov012_0213082c(Collider *a, Collider *b) {
-    SlotPlayer *p = (SlotPlayer *) b->mOwner;
-    UnkStruct_021320d0 *q = (UnkStruct_021320d0 *) a->mOwner;
-    if (!func_ov012_0212fcac_inline(p->mPower, 3)) {
-        q->mUnk_750 = 1;
+void Collider::FlagTopContactOnGoalFlag(Collider *ownerCollider, Collider *otherCollider) {
+    SlotPlayer *player = (SlotPlayer *) otherCollider->mOwner;
+    GoalFlag *goalFlag = (GoalFlag *) ownerCollider->mOwner;
+    if (!func_ov012_0212fcac_inline(player->mPower, 3)) {
+        goalFlag->mIsTopContact = 1;
     }
 }
 
-void Collider::func_ov012_021307c0(Collider *a, Collider *b) {
-    SlotPlayer *p = (SlotPlayer *) b->mOwner;
-    if (func_ov012_0212fcac_inline(p->mPower, 3)) {
+void Collider::StopPlayerAtGoalFlag(Collider *a, Collider *otherCollider) {
+    SlotPlayer *player = (SlotPlayer *) otherCollider->mOwner;
+    if (func_ov012_0212fcac_inline(player->mPower, 3)) {
         return;
     }
-    if (p->mGroup != 1) {
+    if (player->mGroup != 1) {
         return;
     }
-    Vector *w = &p->mPos;
-    s32 y = w->y;
-    s32 z = w->z;
-    p->mPos = Vector(data_ov000_020ca2b4, y, z);
-    p->mMoveSpeed = 0;
+    Vector *playerPos = &player->mPos;
+    s32 verticalPosition = playerPos->y;
+    s32 depth = playerPos->z;
+    player->mPos = Vector(data_ov000_020ca2b4, verticalPosition, depth);
+    player->mMoveSpeed = 0;
 }
 
-BOOL UnkStruct_021320d0::SetCurrentFunc(Unk021320d0Fn *a) {
+BOOL GoalFlag::SetCurrentFunc(Unk021320d0Fn *a) {
     if (mCurrentFuncEntry != a) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -75,73 +75,73 @@ BOOL UnkStruct_021320d0::SetCurrentFunc(Unk021320d0Fn *a) {
     return 1;
 }
 
-void UnkStruct_021320d0::AdvanceCurrentFuncOrDefault() {
+void GoalFlag::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == 0) {
-        SetCurrentFunc(&data_ov012_02132508);
+        SetCurrentFunc(&gGoalFlagUntilGrabbedFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
-BOOL UnkStruct_021320d0::func_ov012_0213042c() {
+BOOL GoalFlag::TryStartGrabAndAward() {
     if ((u16) (mCollider.mUnk_a0 & 1) != 0 && ((data_ov000_020ca8b4 + 0xfff) >> 12) != 0) {
-        mUnk_756 = mCollider.mUnk_a7;
-        SlotPlayer *p = GetObjectBySlot(mUnk_756);
-        if (p->mActionsBlocked == 0) {
-            BOOL f = 0;
-            if (func_ov012_0212fcac_inline(p->mPower, 3)) {
-                f = 1;
+        mGrabSlot = mCollider.mUnk_a7;
+        SlotPlayer *player = GetObjectBySlot(mGrabSlot);
+        if (player->mActionsBlocked == 0) {
+            BOOL isPowerThree = 0;
+            if (func_ov012_0212fcac_inline(player->mPower, 3)) {
+                isPowerThree = 1;
                 mCollider.RemoveFromColliderList();
             }
-            mUnk_75a = f;
-            s32 h = mUnk_550.y;
-            s32 g = mUnk_740 + 0x10000;
-            Vector v;
-            v.x = g;
-            v.y = h;
-            v.z = 0;
-            p->SetTargetPosAndFlag(&v);
-            if (f != 0) {
-                func_020200d4((s8) mUnk_756, 200);
+            mIsPowerThreeGrab = isPowerThree;
+            s32 flagHeight = mFlagPos.y;
+            s32 targetHorizontal = mPoleLeftPosX + 0x10000;
+            Vector targetPos;
+            targetPos.x = targetHorizontal;
+            targetPos.y = flagHeight;
+            targetPos.z = 0;
+            player->SetTargetPosAndFlag(&targetPos);
+            if (isPowerThree != 0) {
+                func_020200d4((s8) mGrabSlot, 200);
                 mScale.x = 0x1000;
                 mScale.y = 0x1000;
                 mScale.z = 0x1000;
-                mUnk_754 = 8;
-                AddScore(mUnk_756, 8000);
-                StartSoundId(0x178, &mUnk_550);
-                SetCurrentFunc(&data_ov012_02132510);
-                mUnk_570.RemoveFromList();
-                mUnk_5dc.RemoveFromColliderList();
+                mAwardHandle = 8;
+                AddScore(mGrabSlot, 8000);
+                StartSoundId(0x178, &mFlagPos);
+                SetCurrentFunc(&gGoalFlagKnockedAwayFuncEntry);
+                mBounds.RemoveFromList();
+                mBlockerCollider.RemoveFromColliderList();
             } else {
-                SetCurrentFunc(&data_ov012_02132500);
+                SetCurrentFunc(&gGoalFlagLowerFlagFuncEntry);
             }
-            data_ov000_020ca8c0 |= 1 << mUnk_756;
+            data_ov000_020ca8c0 |= 1 << mGrabSlot;
             if (GetSlotCount() == 2) {
-                GetObjectBySlot(mUnk_756 ^ 1)->TryEnterInertAction(1);
+                GetObjectBySlot(mGrabSlot ^ 1)->TryEnterInertAction(1);
             }
-            data_ov000_020ca298 = mUnk_756;
+            data_ov000_020ca298 = mGrabSlot;
             mUnk_3e6 = 1;
-            p->mUnk_7b7 = 0;
-            if (f == 0) {
-                u16 t = (mUnk_744 - p->mPos.y) >> 12;
-                u16 n = 0;
-                if ((s16) t < 0) {
-                    t = 0;
+            player->mUnk_7b7 = 0;
+            if (isPowerThree == 0) {
+                u16 heightFromTop = (mPoleTopPosY - player->mPos.y) >> 12;
+                u16 bandIndex = 0;
+                if ((s16) heightFromTop < 0) {
+                    heightFromTop = 0;
                 }
-                for (; t - 18 >= 0; n++) {
-                    t -= 18;
+                for (; heightFromTop - 18 >= 0; bandIndex++) {
+                    heightFromTop -= 18;
                 }
-                if (n >= 7) {
-                    n = 7;
+                if (bandIndex >= 7) {
+                    bandIndex = 7;
                 }
-                mUnk_754 = data_ov012_02131ea8[n];
-                if (n == 0 && mUnk_752 != 0) {
-                    mUnk_754 = 9;
+                mAwardHandle = gGoalFlagAwardHandles[bandIndex];
+                if (bandIndex == 0 && mWasTopContact != 0) {
+                    mAwardHandle = 9;
                 }
-                if (mUnk_754 == 9) {
-                    StartSoundId(0x17b, &mUnk_550);
-                    AddLifeToSlot(mUnk_756);
+                if (mAwardHandle == 9) {
+                    StartSoundId(0x17b, &mFlagPos);
+                    AddLifeToSlot(mGrabSlot);
                 } else {
-                    AddScore(mUnk_756, data_ov012_02131f0c[n]);
+                    AddScore(mGrabSlot, gGoalFlagScores[bandIndex]);
                 }
             }
             func_020068f0(mUnk_08);
@@ -151,48 +151,48 @@ BOOL UnkStruct_021320d0::func_ov012_0213042c() {
     return 0;
 }
 
-void UnkStruct_021320d0::func_ov012_021302e4() {
-    u16 a = 0xfff0 & (mUnk_740 >> 12);
-    u16 b = -(mUnk_744 >> 12) & 0xfff0;
-    s32 c = a + 16;
+void GoalFlag::WritePoleTiles() {
+    u16 leftColumn = 0xfff0 & (mPoleLeftPosX >> 12);
+    u16 row = -(mPoleTopPosY >> 12) & 0xfff0;
+    s32 rightColumn = leftColumn + 16;
     s32 i;
     for (i = 0; i < 9; i++) {
-        gTileMapView->WriteTileValueFromTable(a, b, 0, 0);
-        gTileMapView->WriteTileValueFromTable(c, b, 0, 0);
-        b += 16;
+        gTileMapView->WriteTileValueFromTable(leftColumn, row, 0, 0);
+        gTileMapView->WriteTileValueFromTable(rightColumn, row, 0, 0);
+        row += 16;
     }
-    gTileMapView->WriteTileValueFromTable(a, b, 0x86, 0);
-    gTileMapView->WriteTileValueFromTable(c, b, 0x87, 0);
-    s32 e = 0x8000 - (b << 12);
-    s32 d = c << 12;
-    func_ov000_0209ee64(d, e, 2, 1, 0, -1, 2);
-    func_ov000_0209ee64(d, e, 0, 1, 0, -1, 2);
+    gTileMapView->WriteTileValueFromTable(leftColumn, row, 0x86, 0);
+    gTileMapView->WriteTileValueFromTable(rightColumn, row, 0x87, 0);
+    s32 topVertical = 0x8000 - (row << 12);
+    s32 topHorizontal = rightColumn << 12;
+    func_ov000_0209ee64(topHorizontal, topVertical, 2, 1, 0, -1, 2);
+    func_ov000_0209ee64(topHorizontal, topVertical, 0, 1, 0, -1, 2);
 }
 
-BOOL UnkStruct_021320d0::func_ov012_0213029c() {
-    s32 s = mCurrentFuncStep;
-    if (s == 0) {
-        mCurrentFuncStep = s + 1;
-    } else if (s != -1) {
-        func_ov012_0213042c();
+BOOL GoalFlag::AdvanceUntilGrabbed() {
+    s32 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+    } else if (step != -1) {
+        TryStartGrabAndAward();
         mModel.mUnk_90.func_0201feb8();
     }
     return 1;
 }
 
-BOOL UnkStruct_021320d0::func_ov012_021301e0() {
-    s32 s = mCurrentFuncStep;
-    if (s == 0) {
-        mCurrentFuncStep = s + 1;
-        func_ov012_021302e4();
+BOOL GoalFlag::AdvanceKnockedAway() {
+    s32 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        WritePoleTiles();
         mFacing = func_ov000_0209acd4(this, &mPos);
         mPos.y += 0x48000;
-        mVelocity.x = data_ov012_02131ea0[mFacing];
+        mVelocity.x = gGoalFlagKnockedVelocityXByFacing[mFacing];
         mVelocity.y = -0x2000;
         mAlwaysInView = 1;
         mDefeated = 1;
         data_ov000_020ca8bc = mPos.x + 0x48000;
-    } else if (s != -1) {
+    } else if (step != -1) {
         this->AdvancePositionByAngle();
         if (mFacing != 0) {
             mRotation.mAngleZ = (s16) mRotation.mAngleZ - 0x800;
@@ -203,24 +203,24 @@ BOOL UnkStruct_021320d0::func_ov012_021301e0() {
     return 1;
 }
 
-BOOL UnkStruct_021320d0::func_ov012_02130104() {
-    s32 s = mCurrentFuncStep;
-    if (s == 0) {
+BOOL GoalFlag::AdvanceLowerFlag() {
+    s32 step = mCurrentFuncStep;
+    if (step == 0) {
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mAlwaysInView = 1;
-    } else if (s != -1) {
-        SlotPlayer *p = GetObjectBySlot(mUnk_756);
-        if ((p->mUnk_778 & 0x4000) != 0) {
-            mUnk_550.y -= 0x1800;
-            mUnk_73c += 0x1800;
-            StartSoundIdUnlessRunning(0x13f, &mUnk_550);
-            if (mUnk_550.y <= mUnk_748) {
-                mUnk_550.y = mUnk_748;
-                SetCurrentFunc(&data_ov012_02132518);
-                p->mUnk_778 |= 0x8000;
+    } else if (step != -1) {
+        SlotPlayer *player = GetObjectBySlot(mGrabSlot);
+        if ((player->mUnk_778 & 0x4000) != 0) {
+            mFlagPos.y -= 0x1800;
+            mScoreIconPosY += 0x1800;
+            StartSoundIdUnlessRunning(0x13f, &mFlagPos);
+            if (mFlagPos.y <= mFlagBottomPosY) {
+                mFlagPos.y = mFlagBottomPosY;
+                SetCurrentFunc(&gGoalFlagAtBottomFuncEntry);
+                player->mUnk_778 |= 0x8000;
             }
         }
         mModel.mUnk_90.func_0201feb8();
@@ -228,180 +228,183 @@ BOOL UnkStruct_021320d0::func_ov012_02130104() {
     return 1;
 }
 
-BOOL UnkStruct_021320d0::func_ov012_021300bc() {
-    s32 s = mCurrentFuncStep;
-    if (s == 0) {
-        mCurrentFuncStep = s + 1;
-    } else if (s != -1) {
+BOOL GoalFlag::AdvanceAtBottom() {
+    s32 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+    } else if (step != -1) {
         mModel.mUnk_90.func_0201feb8();
     }
     return 1;
 }
 
-s32 UnkStruct_021320d0::TryCreateModelsOrLocateTex() {
-    if (mUnk_74c == 0) {
-        NNSG3dResFileHeader *a = FindSlotFileData(0x5a8);
-        void *b = FindSlotFileData(0x5a7);
-        if (mModel.TryInitModelAndAnm(a, b, 0, 0, 0) == 0) {
+s32 GoalFlag::TryCreateModelsOrLocateTex() {
+    if (mModelKind == 0) {
+        NNSG3dResFileHeader *modelFile = FindSlotFileData(0x5a8);
+        void *animationFile = FindSlotFileData(0x5a7);
+        if (mModel.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) == 0) {
             return 0;
         }
-        if (mUnk_4c0.InitModelRenderObject(FindSlotFileData(0x4aa), 0, 0) == 0) {
+        if (mAllGoalFlagNsbmd.InitModelRenderObject(FindSlotFileData(0x4aa), 0, 0) == 0) {
             return 0;
         }
     } else {
-        NNSG3dResFileHeader *a = FindSlotFileData(0x5a9);
-        void *b = FindSlotFileData(0x5a7);
-        if (mModel.TryInitModelAndAnm(a, b, 0, 0, 0) == 0) {
+        NNSG3dResFileHeader *modelFileOther = FindSlotFileData(0x5a9);
+        void *animationFileOther = FindSlotFileData(0x5a7);
+        if (mModel.TryInitModelAndAnm(modelFileOther, animationFileOther, 0, 0, 0) == 0) {
             return 0;
         }
-        if (mUnk_4c0.InitModelRenderObject(FindSlotFileData(0x4ab), 0, 0) == 0) {
+        if (mAllGoalFlagNsbmd.InitModelRenderObject(FindSlotFileData(0x4ab), 0, 0) == 0) {
             return 0;
         }
     }
     return 1;
 }
 
-s32 UnkStruct_021320d0::TryInitOnCreate() {
-    mUnk_74c = (mUnk_08 >> 28) & 0xf;
+s32 GoalFlag::TryInitOnCreate() {
+    mModelKind = (mUnk_08 >> 28) & 0xf;
     if (IsAnySlotObjectInSameRect() == 0) {
         return 0;
     }
     if (func_v13(0x80, data_0208b720) == 0) {
         return 0;
     }
-    mUnk_550.x = mPos.x - 0x2000;
-    mUnk_550.y = mPos.y + 0x6a000;
-    mUnk_550.z = 0;
-    mUnk_740 = mPos.x - 0x10000;
-    mUnk_744 = mPos.y + 0x80000;
-    mUnk_748 = mPos.y;
-    mUnk_73c = mPos.y;
+    mFlagPos.x = mPos.x - 0x2000;
+    mFlagPos.y = mPos.y + 0x6a000;
+    mFlagPos.z = 0;
+    mPoleLeftPosX = mPos.x - 0x10000;
+    mPoleTopPosY = mPos.y + 0x80000;
+    mFlagBottomPosY = mPos.y;
+    mScoreIconPosY = mPos.y;
     mPos.y = mPos.y - 0x10000;
-    mUnk_754 = 0;
-    mUnk_75a = 0;
-    mUnk_752 = 0;
-    mUnk_750 = 0;
-    mCollider.SetupCollider(this, &data_ov012_02131eb8, 0);
+    mAwardHandle = 0;
+    mIsPowerThreeGrab = 0;
+    mWasTopContact = 0;
+    mIsTopContact = 0;
+    mCollider.SetupCollider(this, &gGoalFlagColliderParams, 0);
     mCollider.AddToColliderList();
-    mUnk_68c.SetupCollider(this, &data_ov012_02131ed4, 0);
-    mUnk_68c.AddToColliderList();
-    mUnk_5dc.SetupCollider(this, &data_ov012_02131ef0, 0);
-    mUnk_5dc.AddToColliderList();
-    mUnk_560.x = 0x1000;
-    mUnk_560.y = 0x1000;
-    mUnk_560.z = 0x1000;
-    mUnk_570.InitFromRecord(this, &data_ov012_021320ac, 0, 0, &mUnk_560);
-    mUnk_570.AddToList();
+    mTopCollider.SetupCollider(this, &gGoalFlagTopColliderParams, 0);
+    mTopCollider.AddToColliderList();
+    mBlockerCollider.SetupCollider(this, &gGoalFlagBlockerColliderParams, 0);
+    mBlockerCollider.AddToColliderList();
+    mBoundsScale.x = 0x1000;
+    mBoundsScale.y = 0x1000;
+    mBoundsScale.z = 0x1000;
+    mBounds.InitFromRecord(this, &gGoalFlagBoundsRecord, 0, 0, &mBoundsScale);
+    mBounds.AddToList();
     mScale.x = 0xb30;
     mScale.y = 0xb30;
     mScale.z = 0xb30;
 
     mRotation.mAngleY = -0x4000;
     data_ov000_020ca2b4 = mPos.x + 0x2000;
-    SetCurrentFunc(&data_ov012_02132508);
+    SetCurrentFunc(&gGoalFlagUntilGrabbedFuncEntry);
     mModel.StartAnimation(0, 0, 0x800, 0);
     mPendingReactions = 0;
     return 1;
 }
 
-s32 UnkStruct_021320d0::AdvanceOnExecute() {
-    SlotPlayer *p = GetObjectBySlot(gCurrentSlot);
-    mUnk_570.RemoveFromList();
-    mUnk_5dc.RemoveFromColliderList();
-    mUnk_68c.RemoveFromColliderList();
-    if (!func_ov012_0212fcac_inline(p->mPower, 3)) {
-        mUnk_570.AddToList();
-        mUnk_5dc.AddToColliderList();
-        mUnk_68c.AddToColliderList();
-    } else if (!func_ov012_0212fcac_inline((s32) mCurrentFuncEntry, (s32) &data_ov012_02132510)) {
-        Vector *w = &p->mPos;
+s32 GoalFlag::AdvanceOnExecute() {
+    SlotPlayer *currentPlayer = GetObjectBySlot(gCurrentSlot);
+    mBounds.RemoveFromList();
+    mBlockerCollider.RemoveFromColliderList();
+    mTopCollider.RemoveFromColliderList();
+    if (!func_ov012_0212fcac_inline(currentPlayer->mPower, 3)) {
+        mBounds.AddToList();
+        mBlockerCollider.AddToColliderList();
+        mTopCollider.AddToColliderList();
+    } else if (!func_ov012_0212fcac_inline((s32) mCurrentFuncEntry, (s32) &gGoalFlagKnockedAwayFuncEntry)) {
+        Vector *w = &currentPlayer->mPos;
         s32 y = w->y;
         s32 z = w->z;
         if (w->x >= mPos.x + 0x18000) {
             Vector zero(0, 0, 0);
-            p->mMoveSpeed = zero.x;
-            p->mPos.x = mPos.x + 0x18000;
-            p->mPos.y = y;
-            p->mPos.z = z;
+            currentPlayer->mMoveSpeed = zero.x;
+            currentPlayer->mPos.x = mPos.x + 0x18000;
+            currentPlayer->mPos.y = y;
+            currentPlayer->mPos.z = z;
         }
     }
     AdvanceCurrentFuncOrDefault();
     RequestEndIfOutOfBounds(0);
-    mUnk_752 = mUnk_750;
-    mUnk_750 = 0;
+    mWasTopContact = mIsTopContact;
+    mIsTopContact = 0;
     return 1;
 }
 
-s32 UnkStruct_021320d0::DrawObject() {
-    Vector a(mPos);
-    Rotation b(mRotation);
-    if (mUnk_75a != 0) {
-        b.mAngleY = 0;
+s32 GoalFlag::DrawObject() {
+    Vector drawPos(mPos);
+    Rotation drawRotation(mRotation);
+    if (mIsPowerThreeGrab != 0) {
+        drawRotation.mAngleY = 0;
         RefreshDrawScale();
-        func_ov000_020a04c0(&a, &b, 1);
-        func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-        func_020448b4(&data_0208b6e8, b.mAngleX);
-        func_02044888(&data_0208b6e8, b.mAngleY);
-        func_0204485c(&data_0208b6e8, b.mAngleZ);
-        mUnk_4c0.mUnk_60 = data_0208b6e8;
-        mUnk_4c0.DrawWithScale(&mDrawScale);
-        Vector c;
-        c.x = mUnk_740 + 0xc000;
-        c.y = mUnk_73c;
-        AddMainOamEntriesScrolled(data_ov054_0216fd50[mUnk_754 - 1], c.x, c.y, 12, 0, 1, 0, 0, 0, 0);
+        func_ov000_020a04c0(&drawPos, &drawRotation, 1);
+        func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
+        func_020448b4(&data_0208b6e8, drawRotation.mAngleX);
+        func_02044888(&data_0208b6e8, drawRotation.mAngleY);
+        func_0204485c(&data_0208b6e8, drawRotation.mAngleZ);
+        mAllGoalFlagNsbmd.mUnk_60 = data_0208b6e8;
+        mAllGoalFlagNsbmd.DrawWithScale(&mDrawScale);
+        Vector grabbedScoreIconPos;
+        grabbedScoreIconPos.x = mPoleLeftPosX + 0xc000;
+        grabbedScoreIconPos.y = mScoreIconPosY;
+        AddMainOamEntriesScrolled(data_ov054_0216fd50[mAwardHandle - 1], grabbedScoreIconPos.x, grabbedScoreIconPos.y,
+                                  12, 0, 1, 0, 0, 0, 0);
     } else {
-        a.x = mUnk_550.x;
-        a.y = mUnk_550.y;
-        a.z = mUnk_550.z;
+        drawPos.x = mFlagPos.x;
+        drawPos.y = mFlagPos.y;
+        drawPos.z = mFlagPos.z;
         RefreshDrawScale();
-        func_ov000_020a04c0(&a, &b, 1);
-        func_02044814(&data_0208b6e8, a.x, a.y, a.z);
-        func_020448b4(&data_0208b6e8, b.mAngleX);
-        func_02044888(&data_0208b6e8, b.mAngleY);
-        func_0204485c(&data_0208b6e8, b.mAngleZ);
+        func_ov000_020a04c0(&drawPos, &drawRotation, 1);
+        func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
+        func_020448b4(&data_0208b6e8, drawRotation.mAngleX);
+        func_02044888(&data_0208b6e8, drawRotation.mAngleY);
+        func_0204485c(&data_0208b6e8, drawRotation.mAngleZ);
         mModel.mUnk_60 = data_0208b6e8;
         mModel.DrawWithScale(&mDrawScale);
-        if (mUnk_754 != 0) {
-            Vector d(mPos);
-            d.x = d.x - 0x10000;
-            d.y = mUnk_73c;
-            AddMainOamEntriesScrolled(data_ov054_0216fd50[mUnk_754 - 1], d.x, d.y, 12, 0, 1, 0, 0, 0, 0);
+        if (mAwardHandle != 0) {
+            Vector scoreIconPos(mPos);
+            scoreIconPos.x = scoreIconPos.x - 0x10000;
+            scoreIconPos.y = mScoreIconPosY;
+            AddMainOamEntriesScrolled(data_ov054_0216fd50[mAwardHandle - 1], scoreIconPos.x, scoreIconPos.y, 12, 0, 1,
+                                      0, 0, 0, 0);
         }
     }
     return 1;
 }
 
-void UnkStruct_021320d0::NotifyEndRequested() {}
+void GoalFlag::NotifyEndRequested() {}
 
-s32 UnkStruct_021320d0::Release() {
-    mUnk_570.RemoveFromList();
-    mUnk_5dc.RemoveFromColliderList();
-    mUnk_68c.RemoveFromColliderList();
+s32 GoalFlag::Release() {
+    mBounds.RemoveFromList();
+    mBlockerCollider.RemoveFromColliderList();
+    mTopCollider.RemoveFromColliderList();
     return 1;
 }
 
-Unk021320d0Fn data_ov012_02132510;
-const ColliderParams data_ov012_02131ef0 = {0x8000, 0x210000, 0x6000, 0x180000, 4,
-                                            0,      3,        0,      0,        Collider::func_ov012_021307c0};
-Unk021320d0Fn data_ov012_02132500;
-Unk021320d0Fn data_ov012_02132518;
-const u16 data_ov012_02131ea8[8] = {8, 7, 6, 5, 4, 3, 2, 1};
-BoundsRecord data_ov012_021320ac = {
+Unk021320d0Fn gGoalFlagKnockedAwayFuncEntry;
+const ColliderParams gGoalFlagBlockerColliderParams = {
+    0x8000, 0x210000, 0x6000, 0x180000, 4, 0, 3, 0, 0, Collider::StopPlayerAtGoalFlag};
+Unk021320d0Fn gGoalFlagLowerFlagFuncEntry;
+Unk021320d0Fn gGoalFlagAtBottomFuncEntry;
+const u16 gGoalFlagAwardHandles[8] = {8, 7, 6, 5, 4, 3, 2, 1};
+BoundsRecord gGoalFlagBoundsRecord = {
     -0x10000, 0, 0x10000, -0x10000, func_ov012_02130860, 0, (Unk020abcfcFn) func_ov012_0213085c};
-const s32 data_ov012_02131ea0[2] = {-0x4000, 0x4000};
-const ColliderParams data_ov012_02131eb8 = {0, 0x48000, 0x3000, 0x48000, 4, 0, 3, 0, 0, 0};
-const ColliderParams data_ov012_02131ed4 = {0, 0x93000, 0x3000, 0x3000, 4, 0, 3, 0, 0, Collider::func_ov012_0213082c};
+const s32 gGoalFlagKnockedVelocityXByFacing[2] = {-0x4000, 0x4000};
+const ColliderParams gGoalFlagColliderParams = {0, 0x48000, 0x3000, 0x48000, 4, 0, 3, 0, 0, 0};
+const ColliderParams gGoalFlagTopColliderParams = {0, 0x93000, 0x3000, 0x3000, 4,
+                                                   0, 3,       0,      0,      Collider::FlagTopContactOnGoalFlag};
 
 struct Init {
     Init() {
-        data_ov012_02132508 = &UnkStruct_021320d0::func_ov012_0213029c;
-        data_ov012_02132510 = &UnkStruct_021320d0::func_ov012_021301e0;
-        data_ov012_02132500 = &UnkStruct_021320d0::func_ov012_02130104;
-        data_ov012_02132518 = &UnkStruct_021320d0::func_ov012_021300bc;
+        gGoalFlagUntilGrabbedFuncEntry = &GoalFlag::AdvanceUntilGrabbed;
+        gGoalFlagKnockedAwayFuncEntry = &GoalFlag::AdvanceKnockedAway;
+        gGoalFlagLowerFlagFuncEntry = &GoalFlag::AdvanceLowerFlag;
+        gGoalFlagAtBottomFuncEntry = &GoalFlag::AdvanceAtBottom;
     }
 };
 
-Unk021320d0Fn data_ov012_02132508;
+Unk021320d0Fn gGoalFlagUntilGrabbedFuncEntry;
 static Init sInit;
-ProcessKindRecord data_ov012_021320a0 = {{func_ov012_021308cc, 0x24, 0x31}, func_ov012_02130864};
-const s32 data_ov012_02131f0c[8] = {0x1f40, 0xfa0, 0x7d0, 0x3e8, 0x320, 0x190, 0xc8, 0x64};
+ProcessKindRecord gGoalFlagRecord = {{CreateGoalFlag, 0x24, 0x31}, LoadGoalFlagAndSFlagFiles};
+const s32 gGoalFlagScores[8] = {0x1f40, 0xfa0, 0x7d0, 0x3e8, 0x320, 0x190, 0xc8, 0x64};

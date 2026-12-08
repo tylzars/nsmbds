@@ -62,8 +62,8 @@ public:
     void SlotColliderCallback(Collider *b);
     void func_ov010_020e7ac4(Collider *b);
     static void ShiftPlayerAndFlagUpwardContact(Collider *self, Collider *otherCollider);
-    static void func_ov012_021307c0(Collider *a, Collider *b);
-    static void func_ov012_0213082c(Collider *a, Collider *b);
+    static void StopPlayerAtGoalFlag(Collider *a, Collider *b);
+    static void FlagTopContactOnGoalFlag(Collider *a, Collider *b);
     static void RecordContactByIndex(Collider *a, Collider *b);
     void func_ov020_021312c8(Collider *b);
     void func_ov025_0213f5fc(Collider *b);

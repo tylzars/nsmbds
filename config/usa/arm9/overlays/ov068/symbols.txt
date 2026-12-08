@@ -1,36 +1,36 @@
-_ZN18UnkStruct_02179194D1Ev kind:function(arm,size=0x78) addr:0x021759a0 weak
-_ZN18UnkStruct_02179194D0Ev kind:function(arm,size=0x80) addr:0x02175a18 weak
-_ZN18UnkStruct_0217919422ReactToGroundPoundDiveEv kind:function(arm,size=0xf8) addr:0x02175a98
-_ZN18UnkStruct_0217919419StartDefeatedFlightEiiih kind:function(arm,size=0x28) addr:0x02175b90
-_ZN18UnkStruct_0217919423AdvanceVisualsAfterMoveEv kind:function(arm,size=0x38) addr:0x02175bb8
-_ZN18UnkStruct_0217919413ReactToHazardEv kind:function(arm,size=0xcc) addr:0x02175bf0
-_ZN18UnkStruct_021791947ReleaseEv kind:function(arm,size=0x5c) addr:0x02175cbc
-_ZN18UnkStruct_0217919418NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x02175d18
-_ZN18UnkStruct_0217919410DrawObjectEv kind:function(arm,size=0x180) addr:0x02175d1c
-_ZN18UnkStruct_0217919419ResolveEnemyContactEP8ColliderP14ReactiveObject kind:function(arm,size=0x124) addr:0x02175e9c
-_ZN18UnkStruct_0217919419func_ov068_02175fc0EP14ReactiveObject kind:function(arm,size=0xe8) addr:0x02175fc0
-_ZN18UnkStruct_0217919424ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function(arm,size=0x324) addr:0x021760a8
-_ZN18UnkStruct_0217919418AdvanceNormalStateEv kind:function(arm,size=0xa8) addr:0x021763cc
-_ZN18UnkStruct_0217919415TryInitOnCreateEv kind:function(arm,size=0x280) addr:0x02176474
-_ZN18UnkStruct_0217919426TryCreateModelsOrLocateTexEv kind:function(arm,size=0x8c) addr:0x021766f4
+_ZN3MetD1Ev kind:function(arm,size=0x78) addr:0x021759a0 weak
+_ZN3MetD0Ev kind:function(arm,size=0x80) addr:0x02175a18 weak
+_ZN3Met22ReactToGroundPoundDiveEv kind:function(arm,size=0xf8) addr:0x02175a98
+_ZN3Met19StartDefeatedFlightEiiih kind:function(arm,size=0x28) addr:0x02175b90
+_ZN3Met23AdvanceVisualsAfterMoveEv kind:function(arm,size=0x38) addr:0x02175bb8
+_ZN3Met13ReactToHazardEv kind:function(arm,size=0xcc) addr:0x02175bf0
+_ZN3Met7ReleaseEv kind:function(arm,size=0x5c) addr:0x02175cbc
+_ZN3Met18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x02175d18
+_ZN3Met10DrawObjectEv kind:function(arm,size=0x180) addr:0x02175d1c
+_ZN3Met19ResolveEnemyContactEP8ColliderP14ReactiveObject kind:function(arm,size=0x124) addr:0x02175e9c
+_ZN3Met29TryResolveContactAndSetFacingEP14ReactiveObject kind:function(arm,size=0xe8) addr:0x02175fc0
+_ZN3Met24ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function(arm,size=0x324) addr:0x021760a8
+_ZN3Met18AdvanceNormalStateEv kind:function(arm,size=0xa8) addr:0x021763cc
+_ZN3Met15TryInitOnCreateEv kind:function(arm,size=0x280) addr:0x02176474
+_ZN3Met26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x8c) addr:0x021766f4
 _Z35LoadMetBodyMetShellNsbmdAndMetNsbcav kind:function(arm,size=0x40) addr:0x02176780
-_ZN18UnkStruct_0217919419func_ov068_021767c0Ei kind:function(arm,size=0x154) addr:0x021767c0
-_ZN18UnkStruct_0217919419func_ov068_02176914Ei kind:function(arm,size=0x170) addr:0x02176914
-_ZN18UnkStruct_0217919419func_ov068_02176a84Ev kind:function(arm,size=0xa8) addr:0x02176a84
-_ZN18UnkStruct_0217919415StopBeingThrownEv kind:function(arm,size=0x3c) addr:0x02176b2c
-_ZN18UnkStruct_0217919416StartBeingThrownEv kind:function(arm,size=0x6c) addr:0x02176b68
-_ZN18UnkStruct_0217919424AdvanceBeingCarriedStateEv kind:function(arm,size=0x104) addr:0x02176bd4
-_ZN18UnkStruct_0217919416StopBeingCarriedEv kind:function(arm,size=0x1c) addr:0x02176cd8
-_ZN18UnkStruct_0217919417StartBeingCarriedEv kind:function(arm,size=0x28) addr:0x02176cf4
-_ZN18UnkStruct_021791949StopSlideEv kind:function(arm,size=0x98) addr:0x02176d1c
-_ZN18UnkStruct_0217919410StartSlideEv kind:function(arm,size=0x150) addr:0x02176db4
-_ZN18UnkStruct_0217919419func_ov068_02176f04Ei kind:function(arm,size=0x2ac) addr:0x02176f04
-_ZN18UnkStruct_0217919417AdvanceSlideStateEv kind:function(arm,size=0x4c) addr:0x021771b0
-_ZN18UnkStruct_0217919421StartSlideFromStrikerEP14ReactiveObject kind:function(arm,size=0x120) addr:0x021771fc
-_ZN18UnkStruct_0217919419func_ov068_0217731cEi kind:function(arm,size=0x138) addr:0x0217731c
-_ZN18UnkStruct_0217919419func_ov068_02177454Ei kind:function(arm,size=0x64) addr:0x02177454
-_ZN18UnkStruct_0217919414SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xfc) addr:0x021774b8
-_Z19func_ov068_021775b4v kind:function(arm,size=0x48) addr:0x021775b4
+_ZN3Met29AdvanceFlipFacingAndRotateYawEi kind:function(arm,size=0x154) addr:0x021767c0
+_ZN3Met31AdvanceUpsideDownUntilRecoveredEi kind:function(arm,size=0x170) addr:0x02176914
+_ZN3Met24AdvanceRecoveryCountdownEv kind:function(arm,size=0xa8) addr:0x02176a84
+_ZN3Met15StopBeingThrownEv kind:function(arm,size=0x3c) addr:0x02176b2c
+_ZN3Met16StartBeingThrownEv kind:function(arm,size=0x6c) addr:0x02176b68
+_ZN3Met24AdvanceBeingCarriedStateEv kind:function(arm,size=0x104) addr:0x02176bd4
+_ZN3Met16StopBeingCarriedEv kind:function(arm,size=0x1c) addr:0x02176cd8
+_ZN3Met17StartBeingCarriedEv kind:function(arm,size=0x28) addr:0x02176cf4
+_ZN3Met9StopSlideEv kind:function(arm,size=0x98) addr:0x02176d1c
+_ZN3Met10StartSlideEv kind:function(arm,size=0x150) addr:0x02176db4
+_ZN3Met23AdvanceMoveAlongCeilingEi kind:function(arm,size=0x2ac) addr:0x02176f04
+_ZN3Met17AdvanceSlideStateEv kind:function(arm,size=0x4c) addr:0x021771b0
+_ZN3Met21StartSlideFromStrikerEP14ReactiveObject kind:function(arm,size=0x120) addr:0x021771fc
+_ZN3Met19AdvanceMoveOnGroundEi kind:function(arm,size=0x138) addr:0x0217731c
+_ZN3Met29AdvanceUpsideDownPitchAndFuncEi kind:function(arm,size=0x64) addr:0x02177454
+_ZN3Met14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xfc) addr:0x021774b8
+_Z9CreateMetv kind:function(arm,size=0x48) addr:0x021775b4
 _ZN11TogeMetBodyD1Ev kind:function(arm,size=0x90) addr:0x021775fc weak
 _ZN11TogeMetBodyD0Ev kind:function(arm,size=0x98) addr:0x0217768c weak
 _ZN11TogeMetBody13ReactToHazardEv kind:function(arm,size=0x4) addr:0x02177724
@@ -50,31 +50,31 @@ _ZN11TogeMetBody14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x02
 _ZN11TogeMetBody26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x78) addr:0x02178128
 _ZN11TogeMetBody15TryInitOnCreateEv kind:function(arm,size=0x328) addr:0x021781a0
 _Z19func_ov068_021784c8v kind:function(arm,size=0x74) addr:0x021784c8
-_ZN18UnkStruct_02179434D1Ev kind:function(arm,size=0x98) addr:0x0217853c weak
-_ZN18UnkStruct_02179434D0Ev kind:function(arm,size=0xa0) addr:0x021785d4 weak
-_ZN18UnkStruct_021794347ReleaseEv kind:function(arm,size=0x8) addr:0x02178674
-_ZN18UnkStruct_0217943418NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x0217867c
-_ZN18UnkStruct_0217943410DrawObjectEv kind:function(arm,size=0x1ac) addr:0x02178680
-_ZN18UnkStruct_0217943424ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function(arm,size=0xc8) addr:0x0217882c
-_ZN18UnkStruct_0217943418AdvanceNormalStateEv kind:function(arm,size=0x24) addr:0x021788f4
-_ZN18UnkStruct_0217943415TryInitOnCreateEv kind:function(arm,size=0x17c) addr:0x02178918
-_ZN18UnkStruct_0217943426TryCreateModelsOrLocateTexEv kind:function(arm,size=0x108) addr:0x02178a94
-_ZN18UnkStruct_0217943419func_ov068_02178b9cEi kind:function(arm,size=0xdc) addr:0x02178b9c
-_ZN18UnkStruct_0217943419func_ov068_02178c78Ei kind:function(arm,size=0xac) addr:0x02178c78
-_ZN18UnkStruct_0217943419func_ov068_02178d24Ev kind:function(arm,size=0x38) addr:0x02178d24
-_ZN18UnkStruct_0217943427AdvanceCurrentFuncOrDefaultEi kind:function(arm,size=0x68) addr:0x02178d5c
-_ZN18UnkStruct_0217943414SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x02178dc4
-_Z19func_ov068_02178ea8v kind:function(arm,size=0x60) addr:0x02178ea8
-_Z19func_ov068_02178f08v kind:function(arm,size=0x68) addr:0x02178f08
-data_ov068_02178f70 kind:data(any) addr:0x02178f70
-data_ov068_02178f74 kind:data(any) addr:0x02178f74
-data_ov068_02178f78 kind:data(any) addr:0x02178f78
-data_ov068_02178f7c kind:data(any) addr:0x02178f7c
-data_ov068_02178f80 kind:data(any) addr:0x02178f80
-data_ov068_02178f8c kind:data(any) addr:0x02178f8c
-data_ov068_02178f98 kind:data(any) addr:0x02178f98
-data_ov068_02178fa4 kind:data(any) addr:0x02178fa4
-data_ov068_02178fb4 kind:data(word[7]) addr:0x02178fb4
+_ZN7BilikyuD1Ev kind:function(arm,size=0x98) addr:0x0217853c weak
+_ZN7BilikyuD0Ev kind:function(arm,size=0xa0) addr:0x021785d4 weak
+_ZN7Bilikyu7ReleaseEv kind:function(arm,size=0x8) addr:0x02178674
+_ZN7Bilikyu18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x0217867c
+_ZN7Bilikyu10DrawObjectEv kind:function(arm,size=0x1ac) addr:0x02178680
+_ZN7Bilikyu24ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function(arm,size=0xc8) addr:0x0217882c
+_ZN7Bilikyu18AdvanceNormalStateEv kind:function(arm,size=0x24) addr:0x021788f4
+_ZN7Bilikyu15TryInitOnCreateEv kind:function(arm,size=0x17c) addr:0x02178918
+_ZN7Bilikyu26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x108) addr:0x02178a94
+_ZN7Bilikyu17AdvanceElecHiddenEi kind:function(arm,size=0xdc) addr:0x02178b9c
+_ZN7Bilikyu16AdvanceElecShownEi kind:function(arm,size=0xac) addr:0x02178c78
+_ZN7Bilikyu15UpdateBobOffsetEv kind:function(arm,size=0x38) addr:0x02178d24
+_ZN7Bilikyu27AdvanceCurrentFuncOrDefaultEi kind:function(arm,size=0x68) addr:0x02178d5c
+_ZN7Bilikyu14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x02178dc4
+_Z23LoadBilikyuAndElecFilesv kind:function(arm,size=0x60) addr:0x02178ea8
+_Z13CreateBilikyuv kind:function(arm,size=0x68) addr:0x02178f08
+gMetRecoveryPitchOffsets kind:data(any) addr:0x02178f70
+gMetCeilingYawByFacing kind:data(any) addr:0x02178f74
+gMetSlideVelocityXByFacing kind:data(any) addr:0x02178f78
+gMetMoveVelocityXByFacing kind:data(any) addr:0x02178f7c
+gMetUndersideBounds kind:data(any) addr:0x02178f80
+gMetTopBounds kind:data(any) addr:0x02178f8c
+gMetSideBounds kind:data(any) addr:0x02178f98
+gMetCeilingSlideTopBounds kind:data(any) addr:0x02178fa4
+gMetColliderParams kind:data(word[7]) addr:0x02178fb4
 data_ov068_02178fd0 kind:data(any) addr:0x02178fd0
 data_ov068_02178fd4 kind:data(any) addr:0x02178fd4
 data_ov068_02178fd8 kind:data(any) addr:0x02178fd8
@@ -91,7 +91,7 @@ data_ov068_0217903c kind:data(any) addr:0x0217903c
 data_ov068_0217904c kind:data(any) addr:0x0217904c
 data_ov068_0217905c kind:data(any) addr:0x0217905c
 data_ov068_0217906c kind:data(word[7]) addr:0x0217906c
-data_ov068_02179088 kind:data(any) addr:0x02179088
+gBilikyuColliderParams kind:data(any) addr:0x02179088
 @3453 kind:data(any) addr:0x021790c0 local
 @3477 kind:data(any) addr:0x021790c8 local
 @3483 kind:data(any) addr:0x021790d0 local
@@ -116,7 +116,7 @@ data_ov068_02179088 kind:data(any) addr:0x02179088
 @3501 kind:data(any) addr:0x02179168 local
 @3495 kind:data(any) addr:0x02179170 local
 @3489 kind:data(any) addr:0x02179178 local
-data_ov068_02179180 kind:data(any) addr:0x02179180 ambiguous
+gMetRecord kind:data(any) addr:0x02179180 ambiguous
 @2287 kind:data(any) addr:0x021792a0 local
 @2340 kind:data(any) addr:0x021792a8 local
 @2351 kind:data(any) addr:0x021792b0 local
@@ -129,7 +129,7 @@ data_ov068_021792cc kind:data(any) addr:0x021792cc
 @2282 kind:data(any) addr:0x02179408 local
 @2259 kind:data(any) addr:0x02179410 local
 @2217 kind:data(any) addr:0x02179418 local
-data_ov068_02179420 kind:data(any) addr:0x02179420 ambiguous
-_ZTV18UnkStruct_02179194 kind:data(word[69]) addr:0x0217918c
+gBilikyuRecord kind:data(any) addr:0x02179420 ambiguous
+_ZTV3Met kind:data(word[69]) addr:0x0217918c
 _ZTV11TogeMetBody kind:data(word[69]) addr:0x021792dc
-_ZTV18UnkStruct_02179434 kind:data(any) addr:0x0217942c
+_ZTV7Bilikyu kind:data(any) addr:0x0217942c

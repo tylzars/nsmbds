@@ -8,32 +8,32 @@ _ZN18UnkStruct_0217749c18AdvanceCurrentFuncEi kind:function(arm,size=0x34) addr:
 _ZN18UnkStruct_0217749c14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xd4) addr:0x02175ce0
 _Z19func_ov070_02175db4v kind:function(arm,size=0xc) addr:0x02175db4
 _Z19func_ov070_02175dc0v kind:function(arm,size=0x30) addr:0x02175dc0
-_ZN18UnkStruct_02177634D1Ev kind:function(arm,size=0xa8) addr:0x02175df0 weak
-_ZN18UnkStruct_02177634D0Ev kind:function(arm,size=0xb0) addr:0x02175e98 weak
-_ZN18UnkStruct_0217763424ReactToPowerThreeContactEv kind:function(arm,size=0x2c) addr:0x02175f48
-_ZN18UnkStruct_0217763421ReactToBlueShellSlideEv kind:function(arm,size=0x2c) addr:0x02175f74
-_ZN18UnkStruct_0217763419ReactToMovingPlayerEv kind:function(arm,size=0x2c) addr:0x02175fa0
-_ZN18UnkStruct_0217763419ReactToPlayerAttackEv kind:function(arm,size=0x2c) addr:0x02175fcc
-_ZN18UnkStruct_0217763417ReactToProjectileEv kind:function(arm,size=0x2c) addr:0x02175ff8
-_ZN18UnkStruct_0217763419ReactToEnemyContactEv kind:function(arm,size=0x2c) addr:0x02176024
-_ZN18UnkStruct_0217763412ReactToStompEv kind:function(arm,size=0x1c) addr:0x02176050
-_ZN18UnkStruct_0217763424ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function(arm,size=0x15c) addr:0x0217606c
-_ZN18UnkStruct_0217763410DrawObjectEv kind:function(arm,size=0x398) addr:0x021761c8
-_ZN18UnkStruct_0217763418AdvanceNormalStateEv kind:function(arm,size=0xd8) addr:0x02176560
-_ZN18UnkStruct_0217763415TryInitOnCreateEv kind:function(arm,size=0x138) addr:0x02176638
-_ZN18UnkStruct_0217763419func_ov070_02176770Ei kind:function(arm,size=0x98) addr:0x02176770
-_ZN18UnkStruct_0217763419func_ov070_02176808Ei kind:function(arm,size=0xfc) addr:0x02176808
-_ZN18UnkStruct_0217763419func_ov070_02176904Ei kind:function(arm,size=0x154) addr:0x02176904
-_ZN18UnkStruct_0217763419func_ov070_02176a58Ei kind:function(arm,size=0x9c) addr:0x02176a58
-_ZN18UnkStruct_0217763419func_ov070_02176af4Ev kind:function(arm,size=0xc8) addr:0x02176af4
-_ZN18UnkStruct_0217763419func_ov070_02176bbcEv kind:function(arm,size=0x44) addr:0x02176bbc
-_ZN18UnkStruct_0217763419func_ov070_02176c00EP11PlaneVector kind:function(arm,size=0x50) addr:0x02176c00
-_ZN18UnkStruct_0217763419func_ov070_02176c50Ev kind:function(arm,size=0x30) addr:0x02176c50
-_ZN18UnkStruct_0217763418AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x02176c80
-_ZN18UnkStruct_0217763414SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x02176cbc
-_ZN18UnkStruct_0217763426TryCreateModelsOrLocateTexEv kind:function(arm,size=0xdc) addr:0x02176da0
+_ZN7KeronpaD1Ev kind:function(arm,size=0xa8) addr:0x02175df0 weak
+_ZN7KeronpaD0Ev kind:function(arm,size=0xb0) addr:0x02175e98 weak
+_ZN7Keronpa24ReactToPowerThreeContactEv kind:function(arm,size=0x2c) addr:0x02175f48
+_ZN7Keronpa21ReactToBlueShellSlideEv kind:function(arm,size=0x2c) addr:0x02175f74
+_ZN7Keronpa19ReactToMovingPlayerEv kind:function(arm,size=0x2c) addr:0x02175fa0
+_ZN7Keronpa19ReactToPlayerAttackEv kind:function(arm,size=0x2c) addr:0x02175fcc
+_ZN7Keronpa17ReactToProjectileEv kind:function(arm,size=0x2c) addr:0x02175ff8
+_ZN7Keronpa19ReactToEnemyContactEv kind:function(arm,size=0x2c) addr:0x02176024
+_ZN7Keronpa12ReactToStompEv kind:function(arm,size=0x1c) addr:0x02176050
+_ZN7Keronpa24ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function(arm,size=0x15c) addr:0x0217606c
+_ZN7Keronpa10DrawObjectEv kind:function(arm,size=0x398) addr:0x021761c8
+_ZN7Keronpa18AdvanceNormalStateEv kind:function(arm,size=0xd8) addr:0x02176560
+_ZN7Keronpa15TryInitOnCreateEv kind:function(arm,size=0x138) addr:0x02176638
+_ZN7Keronpa11AdvanceFallEi kind:function(arm,size=0x98) addr:0x02176770
+_ZN7Keronpa12AdvanceBurstEi kind:function(arm,size=0xfc) addr:0x02176808
+_ZN7Keronpa19AdvanceShootSegmentEi kind:function(arm,size=0x154) addr:0x02176904
+_ZN7Keronpa12AdvanceChaseEi kind:function(arm,size=0x9c) addr:0x02176a58
+_ZN7Keronpa19UpdateChaseVelocityEv kind:function(arm,size=0xc8) addr:0x02176af4
+_ZN7Keronpa15RefreshAimAngleEv kind:function(arm,size=0x44) addr:0x02176bbc
+_ZN7Keronpa26WriteOffsetToNearestPlayerEP11PlaneVector kind:function(arm,size=0x50) addr:0x02176c00
+_ZN7Keronpa9InitTrailEv kind:function(arm,size=0x30) addr:0x02176c50
+_ZN7Keronpa18AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x02176c80
+_ZN7Keronpa14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x02176cbc
+_ZN7Keronpa26TryCreateModelsOrLocateTexEv kind:function(arm,size=0xdc) addr:0x02176da0
 _Z30LoadKeronpaAndKeronpaBodyFilesv kind:function(arm,size=0x58) addr:0x02176e7c
-_Z19func_ov070_02176ed4v kind:function(arm,size=0x8c) addr:0x02176ed4
+_Z13CreateKeronpav kind:function(arm,size=0x8c) addr:0x02176ed4
 _ZN11KeronpaBodyD1Ev kind:function(arm,size=0x78) addr:0x02176f60 weak
 _ZN11KeronpaBodyD0Ev kind:function(arm,size=0x80) addr:0x02176fd8 weak
 _ZN11KeronpaBody24ReactToPowerThreeContactEv kind:function(arm,size=0xc) addr:0x02177058
@@ -48,7 +48,7 @@ _ZN11KeronpaBody19func_ov070_02177314Ev kind:function(arm,size=0x2c) addr:0x0217
 _ZN11KeronpaBody26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x8c) addr:0x02177340
 _Z20LoadKeronpaBodyFilesv kind:function(arm,size=0x34) addr:0x021773cc
 _Z19func_ov070_02177400v kind:function(arm,size=0x44) addr:0x02177400
-data_ov070_02177444 kind:data(word[7]) addr:0x02177444
+gKeronpaColliderParams kind:data(word[7]) addr:0x02177444
 data_ov070_02177460 kind:data(any) addr:0x02177460
 @3471 kind:data(any) addr:0x02177480 local
 data_ov070_02177488 kind:data(any) addr:0x02177488 ambiguous
@@ -67,11 +67,11 @@ data_ov070_02177488 kind:data(any) addr:0x02177488 ambiguous
 @3377 kind:data(any) addr:0x02177608 local
 @3372 kind:data(any) addr:0x02177610 local
 @3501 kind:data(any) addr:0x02177618 local
-data_ov070_02177620 kind:data(any) addr:0x02177620 ambiguous
+gKeronpaRecord kind:data(any) addr:0x02177620 ambiguous
 data_ov070_02177740 kind:data(any) addr:0x02177740 ambiguous
 _ZGVv6$3457 kind:bss addr:0x02177860 local
 @3460 kind:bss addr:0x02177864 local
 v6$3457 kind:bss addr:0x02177870 local
 _ZTV18UnkStruct_0217749c kind:data(word[69]) addr:0x02177494
-_ZTV18UnkStruct_02177634 kind:data(word[69]) addr:0x0217762c
+_ZTV7Keronpa kind:data(word[69]) addr:0x0217762c
 _ZTV11KeronpaBody kind:data(any) addr:0x0217774c

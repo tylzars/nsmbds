@@ -173,7 +173,7 @@
   written out at each use, no locals for them (func_0200ace4).
 - A halfword loaded once, in r3, and used for a table index and then for its own update -> read the member twice (`t[m
   >> 4]`, `m += k`), no local for it (AdvanceQuiverNarrowed, AdvanceQuiverWidened, func_ov088_02181628,
-  func_ov068_02176914, AdvanceSlideAndHalveAtWalls).
+  AdvanceUpsideDownUntilRecovered, AdvanceSlideAndHalveAtWalls).
 - Loaded members shifted far from their loads, between conditional loads of other globals -> no locals for the loaded
   values, the conditional set first, then each shift written with its load (RefreshLineScrollBuffers).
 - A loaded value held across a member's address sum, shifted after it -> a local for the loaded value, the shift in the

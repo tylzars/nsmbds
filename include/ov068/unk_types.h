@@ -9,14 +9,14 @@
 #include "main/code_02018b1c.h"
 #include "ov000/code_020a6c28.h"
 
-class UnkStruct_02179194;
-typedef BOOL (UnkStruct_02179194::*Unk02179194Fn)(s32);
+class Met;
+typedef BOOL (Met::*Unk02179194Fn)(s32);
 
 class Collider;
 
-class UnkStruct_02179194 : public ReactiveObject {
+class Met : public ReactiveObject {
 public:
-    virtual ~UnkStruct_02179194() {}
+    virtual ~Met() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -38,40 +38,40 @@ public:
     virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
-    BOOL func_ov068_02175fc0(ReactiveObject *a);
-    BOOL func_ov068_021767c0(s32 a);
-    BOOL func_ov068_02176914(s32 a);
-    BOOL func_ov068_02176a84();
-    BOOL func_ov068_02176f04(s32 a);
-    BOOL func_ov068_0217731c(s32 a);
-    void func_ov068_02177454(s32 a);
+    BOOL TryResolveContactAndSetFacing(ReactiveObject *a);
+    BOOL AdvanceFlipFacingAndRotateYaw(s32 a);
+    BOOL AdvanceUpsideDownUntilRecovered(s32 a);
+    BOOL AdvanceRecoveryCountdown();
+    BOOL AdvanceMoveAlongCeiling(s32 a);
+    BOOL AdvanceMoveOnGround(s32 a);
+    void AdvanceUpsideDownPitchAndFunc(s32 a);
     BOOL SetCurrentFunc(Unk02179194Fn a, s32 b);
 
     /* 3f4 */ UnkStruct_020194e0 mMetBodyNsbmdAndMetNsbca;
     /* 49c */ UnkStruct_02019948 mMetShellNsbmd;
     /* 52c */ Unk02179194Fn mCurrentFunc;
     /* 534 */ Unk02179194Fn mPrevFunc;
-    /* 53c */ ColliderParams mUnk_53c;
-    /* 558 */ TileBoundsRecord mUnk_558;
-    /* 564 */ TileBoundsRecord mUnk_564;
-    /* 570 */ TileBoundsRecord mUnk_570;
-    /* 57c */ u16 mUnk_57c;
+    /* 53c */ ColliderParams mColliderParams;
+    /* 558 */ TileBoundsRecord mUndersideBounds;
+    /* 564 */ TileBoundsRecord mTopBounds;
+    /* 570 */ TileBoundsRecord mSideBounds;
+    /* 57c */ u16 mRecoveryHoldRemaining;
     /* 57e */ u16 mUnk_57e;
-    /* 580 */ u8 mUnk_580;
-    /* 581 */ u8 mUnk_581;
+    /* 580 */ u8 mIsUpsideDown;
+    /* 581 */ u8 mModelKind;
     /* 582 */ s8 mCurrentFuncStep;
     /* 583 */ u8 pad_583[1];
 };
 
-extern const u16 data_ov068_02178f70[2];
-extern const s16 data_ov068_02178f74[2];
-extern const s16 data_ov068_02178f78[2];
-extern const s16 data_ov068_02178f7c[2];
-extern const TileBoundsRecord data_ov068_02178f80;
-extern const TileBoundsRecord data_ov068_02178f8c;
-extern const TileBoundsRecord data_ov068_02178f98;
-extern const TileBoundsRecord data_ov068_02178fa4;
-extern const ColliderParams data_ov068_02178fb4;
+extern const u16 gMetRecoveryPitchOffsets[2];
+extern const s16 gMetCeilingYawByFacing[2];
+extern const s16 gMetSlideVelocityXByFacing[2];
+extern const s16 gMetMoveVelocityXByFacing[2];
+extern const TileBoundsRecord gMetUndersideBounds;
+extern const TileBoundsRecord gMetTopBounds;
+extern const TileBoundsRecord gMetSideBounds;
+extern const TileBoundsRecord gMetCeilingSlideTopBounds;
+extern const ColliderParams gMetColliderParams;
 
 class TogeMetBody;
 typedef BOOL (TogeMetBody::*Unk021792e4Fn)(s32);
@@ -131,14 +131,15 @@ extern const u8 data_ov068_02178fd0[4];
 extern const ColliderParams data_ov068_0217906c;
 extern const TileBoundsRecord data_ov068_02178ff0;
 
-class UnkStruct_02179434;
-typedef BOOL (UnkStruct_02179434::*Unk02179434Fn)(s32);
+class Bilikyu;
+typedef BOOL (Bilikyu::*Unk02179434Fn)(s32);
 
 class Collider;
 
-class UnkStruct_02179434 : public ReactiveObject {
+// Bilikyu: the stem of the file /enemy/bilikyu.nsbca this object loads.
+class Bilikyu : public ReactiveObject {
 public:
-    virtual ~UnkStruct_02179434() {}
+    virtual ~Bilikyu() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -146,24 +147,24 @@ public:
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    BOOL func_ov068_02178b9c(s32 a);
-    BOOL func_ov068_02178c78(s32 a);
-    void func_ov068_02178d24();
+    BOOL AdvanceElecHidden(s32 a);
+    BOOL AdvanceElecShown(s32 a);
+    void UpdateBobOffset();
     void AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk02179434Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
-    /* 49c */ UnkStruct_02019948 mUnk_49c;
-    /* 52c */ UnkStruct_02018c3c mUnk_52c;
-    /* 558 */ UnkStruct_02018f28 mUnk_558;
+    /* 3f4 */ UnkStruct_020194e0 mBilikyuNsbmdAndNsbca;
+    /* 49c */ UnkStruct_02019948 mElecNsbmd;
+    /* 52c */ UnkStruct_02018c3c mElecNsbtp;
+    /* 558 */ UnkStruct_02018f28 mElecNsbta;
     /* 570 */ u8 pad_570[8];
     /* 578 */ Unk02179434Fn mCurrentFunc;
-    /* 580 */ ColliderParams mUnk_580;
-    /* 59c */ s16 mUnk_59c;
-    /* 59e */ u8 mUnk_59e;
-    /* 59f */ u8 mUnk_59f;
+    /* 580 */ ColliderParams mColliderParams;
+    /* 59c */ s16 mBobOffset;
+    /* 59e */ u8 mBobFrames;
+    /* 59f */ u8 mTimer;
     /* 5a0 */ s8 mCurrentFuncStep;
     /* 5a1 */ u8 pad_5a1[3];
 };
 
-extern const ColliderParams data_ov068_02179088;
+extern const ColliderParams gBilikyuColliderParams;

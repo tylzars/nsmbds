@@ -7,49 +7,49 @@
 #include "ov000/code_020abcfc.h"
 #include "main/code_0200a234.h"
 
-class UnkStruct_021320d0;
+class GoalFlag;
 class Yajirusi;
 
-typedef BOOL (UnkStruct_021320d0::*Unk021320d0Fn)();
+typedef BOOL (GoalFlag::*Unk021320d0Fn)();
 typedef BOOL (Yajirusi::*Unk02132200Fn)();
 
-class UnkStruct_021320d0 : public AnimatedModelObject {
+class GoalFlag : public AnimatedModelObject {
 public:
-    UnkStruct_021320d0() {}
-    virtual ~UnkStruct_021320d0() {}
+    GoalFlag() {}
+    virtual ~GoalFlag() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
     virtual s32 TryCreateModelsOrLocateTex();
-    BOOL func_ov012_021300bc();
-    BOOL func_ov012_02130104();
-    BOOL func_ov012_021301e0();
-    BOOL func_ov012_0213029c();
-    void func_ov012_021302e4();
-    BOOL func_ov012_0213042c();
+    BOOL AdvanceAtBottom();
+    BOOL AdvanceLowerFlag();
+    BOOL AdvanceKnockedAway();
+    BOOL AdvanceUntilGrabbed();
+    void WritePoleTiles();
+    BOOL TryStartGrabAndAward();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk021320d0Fn *a);
 
     /* 4bc */ Unk021320d0Fn *mCurrentFuncEntry;
-    /* 4c0 */ UnkStruct_02019948 mUnk_4c0;
-    /* 550 */ Vector mUnk_550;
-    /* 560 */ Vector mUnk_560;
-    /* 570 */ Bounds mUnk_570;
-    /* 5dc */ Collider mUnk_5dc;
-    /* 68c */ Collider mUnk_68c;
-    /* 73c */ s32 mUnk_73c;
-    /* 740 */ s32 mUnk_740;
-    /* 744 */ s32 mUnk_744;
-    /* 748 */ s32 mUnk_748;
-    /* 74c */ s32 mUnk_74c;
-    /* 750 */ u16 mUnk_750;
-    /* 752 */ u16 mUnk_752;
-    /* 754 */ u16 mUnk_754;
-    /* 756 */ u16 mUnk_756;
+    /* 4c0 */ UnkStruct_02019948 mAllGoalFlagNsbmd;
+    /* 550 */ Vector mFlagPos;
+    /* 560 */ Vector mBoundsScale;
+    /* 570 */ Bounds mBounds;
+    /* 5dc */ Collider mBlockerCollider;
+    /* 68c */ Collider mTopCollider;
+    /* 73c */ s32 mScoreIconPosY;
+    /* 740 */ s32 mPoleLeftPosX;
+    /* 744 */ s32 mPoleTopPosY;
+    /* 748 */ s32 mFlagBottomPosY;
+    /* 74c */ s32 mModelKind;
+    /* 750 */ u16 mIsTopContact;
+    /* 752 */ u16 mWasTopContact;
+    /* 754 */ u16 mAwardHandle;
+    /* 756 */ u16 mGrabSlot;
     /* 758 */ u8 pad_758[2];
-    /* 75a */ u8 mUnk_75a;
+    /* 75a */ u8 mIsPowerThreeGrab;
     /* 75b */ s8 mCurrentFuncStep;
 };
 
@@ -73,19 +73,19 @@ public:
     /* 4a5 */ s8 mCurrentFuncStep;
 };
 
-extern Unk021320d0Fn data_ov012_02132500;
-extern Unk021320d0Fn data_ov012_02132508;
-extern Unk021320d0Fn data_ov012_02132510;
-extern Unk021320d0Fn data_ov012_02132518;
+extern Unk021320d0Fn gGoalFlagLowerFlagFuncEntry;
+extern Unk021320d0Fn gGoalFlagUntilGrabbedFuncEntry;
+extern Unk021320d0Fn gGoalFlagKnockedAwayFuncEntry;
+extern Unk021320d0Fn gGoalFlagAtBottomFuncEntry;
 extern Unk02132200Fn data_ov012_02132520;
 
-extern const ColliderParams data_ov012_02131eb8;
-extern const ColliderParams data_ov012_02131ed4;
-extern const ColliderParams data_ov012_02131ef0;
-extern BoundsRecord data_ov012_021320ac;
-extern const s32 data_ov012_02131ea0[2];
-extern const u16 data_ov012_02131ea8[8];
-extern const s32 data_ov012_02131f0c[8];
+extern const ColliderParams gGoalFlagColliderParams;
+extern const ColliderParams gGoalFlagTopColliderParams;
+extern const ColliderParams gGoalFlagBlockerColliderParams;
+extern BoundsRecord gGoalFlagBoundsRecord;
+extern const s32 gGoalFlagKnockedVelocityXByFacing[2];
+extern const u16 gGoalFlagAwardHandles[8];
+extern const s32 gGoalFlagScores[8];
 extern const s32 data_ov012_02131f2c[3];
 extern const s16 data_ov012_02131f38[8];
 extern const s32 data_ov012_02131f48[4];
@@ -101,5 +101,5 @@ extern TileMapView *gTileMapView;
 
 void func_ov012_0213085c(void);
 void func_ov012_02130860(void);
-BOOL func_ov012_02130864(void);
-Process *func_ov012_021308cc(void);
+BOOL LoadGoalFlagAndSFlagFiles(void);
+Process *CreateGoalFlag(void);

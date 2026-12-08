@@ -8,11 +8,11 @@
 #include "main/code_0200a234.h"
 #include "main/code_020a0edc.h"
 
-extern const ColliderParams data_ov066_021788b0;
+extern const ColliderParams gJugemColliderParams;
 
-extern const ColliderParams data_ov066_021788cc;
+extern const ColliderParams gJugemDefeatedColliderParams;
 
-extern const BoundsRect data_ov066_021788e8[2];
+extern const BoundsRect gJugemPartBounds[2];
 
 class SlotPlayer;
 
@@ -49,19 +49,21 @@ public:
     /* 411 */ u8 pad_411[3];
 };
 
-extern const s16 data_ov066_02178898[2];
-extern const s32 data_ov066_0217889c[2];
-extern const TileBoundsRecord data_ov066_021788a4;
+extern const s16 gJugemFacingAngleY[2];
+extern const s32 gJugemTargetVelocityX[2];
+extern const TileBoundsRecord gJugemFollowTileBounds;
 
-class UnkStruct_02178b04;
-typedef BOOL (UnkStruct_02178b04::*Unk02178b04Fn)(s32);
+class Jugem;
+typedef BOOL (Jugem::*Unk02178b04Fn)(s32);
 
 class Collider;
 
-class UnkStruct_02178b04 : public ReactiveObject {
+// Jugem: the stem of the five files /enemy/jugem.nsbca, jugem_body.nsbmd, jugem_cloud.nsbca, jugem_cloud.nsbmd and
+// jugem_wait.nsbtp this object loads.
+class Jugem : public ReactiveObject {
 public:
-    UnkStruct_02178b04() {}
-    virtual ~UnkStruct_02178b04() {}
+    Jugem() {}
+    virtual ~Jugem() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -76,40 +78,40 @@ public:
     virtual void ReactToStomp();
     virtual void ReactToBlueShellSlide();
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    BOOL func_ov066_02176198();
-    SlotPlayer *func_ov066_02176930(s32 a, s32 *b, s32 *c);
-    BOOL func_ov066_02177260(s32 a);
-    BOOL func_ov066_0217784c(s32 a);
-    BOOL func_ov066_021779e4();
-    void func_ov066_02177a40();
-    BOOL func_ov066_02177ac8(s32 a);
-    void func_ov066_02177cfc(ReactiveObject *a);
-    BOOL func_ov066_02177dc8(s32 a);
-    void func_ov066_02177fd8(s32 a);
-    BOOL func_ov066_02178088(s32 a);
-    BOOL func_ov066_02178468(s32 a);
+    BOOL HideBodyAndIsEveryPartOutside();
+    SlotPlayer *FindFollowedPlayer(s32 a, s32 *b, s32 *c);
+    BOOL AdvanceCarryRider(s32 a);
+    BOOL AdvanceEmptyCloud(s32 a);
+    BOOL UpdateCloudLifetime();
+    void StartBodyFall();
+    BOOL AdvanceCreateAndThrow(s32 a);
+    void SetThrownVelocity(ReactiveObject *a);
+    BOOL AdvanceFollowPlayer(s32 a);
+    void RefreshTargetVelocity(s32 a);
+    BOOL AdvanceGrowIn(s32 a);
+    BOOL AdvanceFlyOff(s32 a);
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02178b04Fn a, s32 b);
 
-    /* 3f4 */ UnkStruct_020194e0 mUnk_3f4[2];
-    /* 544 */ UnkStruct_02018c3c mUnk_544;
+    /* 3f4 */ UnkStruct_020194e0 mJugemCloudAndBodyNsbmdAndNsbca[2];
+    /* 544 */ UnkStruct_02018c3c mJugemWaitNsbtp;
     /* 570 */ Unk02178b04Fn mCurrentFunc;
     /* 578 */ Unk02178b04Fn mPrevFunc;
-    /* 580 */ ColliderParams mUnk_580;
-    /* 59c */ Vector mUnk_59c;
-    /* 5ac */ s32 mUnk_5ac;
-    /* 5b0 */ s32 mUnk_5b0;
-    /* 5b4 */ Vector mUnk_5b4;
-    /* 5c4 */ Rotation mUnk_5c4;
-    /* 5d0 */ s32 mUnk_5d0;
-    /* 5d4 */ s32 mUnk_5d4;
-    /* 5d8 */ u16 mUnk_5d8;
-    /* 5da */ u16 mUnk_5da;
-    /* 5dc */ u16 mUnk_5dc;
-    /* 5de */ s8 mUnk_5de;
+    /* 580 */ ColliderParams mColliderParams;
+    /* 59c */ Vector mThrowNodePos;
+    /* 5ac */ s32 mCarriedObjectId;
+    /* 5b0 */ s32 mCreatorObjectId;
+    /* 5b4 */ Vector mBodyPos;
+    /* 5c4 */ Rotation mRotationAtBodyFall;
+    /* 5d0 */ s32 mBodyVelocityY;
+    /* 5d4 */ s32 mLifetimeRemaining;
+    /* 5d8 */ u16 mTimer;
+    /* 5da */ u16 mBlinkFrames;
+    /* 5dc */ u16 mFollowMode;
+    /* 5de */ s8 mOutsideViewFlags;
     /* 5df */ s8 mCurrentFuncStep;
-    /* 5e0 */ u8 mUnk_5e0;
-    /* 5e1 */ u8 mUnk_5e1;
-    /* 5e2 */ s8 mUnk_5e2;
-    /* 5e3 */ u8 mUnk_5e3;
+    /* 5e0 */ u8 mDefeatFlags;
+    /* 5e1 */ u8 mHiddenPartFlags;
+    /* 5e2 */ s8 mRiderSlot;
+    /* 5e3 */ u8 mTargetReachedCount;
 };

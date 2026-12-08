@@ -34,7 +34,7 @@ s32 TriLift::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
-    if (UnkStruct_021891cc::TryInitOnCreate() == 0) {
+    if (Lift::TryInitOnCreate() == 0) {
         return FALSE;
     }
     func_ov100_02185828(&data_ov100_02188eb0, mUnk_534);

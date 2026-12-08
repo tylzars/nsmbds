@@ -24,8 +24,8 @@ static inline BOOL func_ov070_0217606c_inline(ReactiveObject *a) {
     return p->mInvulnerableTimer != 0 || p->mUnk_7c1 != 0;
 }
 
-Process *func_ov070_02176ed4(void) {
-    return new UnkStruct_02177634;
+Process *CreateKeronpa(void) {
+    return new Keronpa;
 }
 
 BOOL LoadKeronpaAndKeronpaBodyFiles(void) {
@@ -37,7 +37,7 @@ BOOL LoadKeronpaAndKeronpaBodyFiles(void) {
     return TRUE;
 }
 
-s32 UnkStruct_02177634::TryCreateModelsOrLocateTex() {
+s32 Keronpa::TryCreateModelsOrLocateTex() {
     if (mKeronpaNsbmdAndNsbca.TryInitModelAndAnm(FindSlotFileData(0x56c), FindSlotFileData(0x56b), 0, 0, 0) == 0) {
         return FALSE;
     }
@@ -53,7 +53,7 @@ s32 UnkStruct_02177634::TryCreateModelsOrLocateTex() {
     return TRUE;
 }
 
-BOOL UnkStruct_02177634::SetCurrentFunc(Unk02177634Fn newFunc, s32 b) {
+BOOL Keronpa::SetCurrentFunc(Unk02177634Fn newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -66,93 +66,93 @@ BOOL UnkStruct_02177634::SetCurrentFunc(Unk02177634Fn newFunc, s32 b) {
     return TRUE;
 }
 
-void UnkStruct_02177634::AdvanceCurrentFunc(s32 a) {
+void Keronpa::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-void UnkStruct_02177634::func_ov070_02176c50() {
-    UnkStruct_020030d8 *v1 = mUnk_54c;
-    UnkStruct_020030d8 *v2 = v1 + 64;
+void Keronpa::InitTrail() {
+    UnkStruct_020030d8 *entry = mTrail;
+    UnkStruct_020030d8 *trailEnd = entry + 64;
     do {
-        s32 v3 = mPos.y;
-        v1->mX = mPos.x;
-        v1->mY = v3;
-        v1++;
-    } while (v1 < v2);
+        s32 verticalPosition = mPos.y;
+        entry->mX = mPos.x;
+        entry->mY = verticalPosition;
+        entry++;
+    } while (entry < trailEnd);
 }
 
-void UnkStruct_02177634::func_ov070_02176c00(PlaneVector *a) {
-    s32 v1;
-    s32 v2;
-    if (FindNearestSlotObject(&v1, &v2) == 0) {
-        a->mX = 0;
-        a->mY = 0;
+void Keronpa::WriteOffsetToNearestPlayer(PlaneVector *offset) {
+    s32 horizontalOffset;
+    s32 verticalOffset;
+    if (FindNearestSlotObject(&horizontalOffset, &verticalOffset) == 0) {
+        offset->mX = 0;
+        offset->mY = 0;
     } else {
-        s32 v3 = v1;
-        s32 v4 = v2;
-        a->mX = v3 << 12;
-        a->mY = v4 << 12;
+        s32 horizontalCopy = horizontalOffset;
+        s32 verticalCopy = verticalOffset;
+        offset->mX = horizontalCopy << 12;
+        offset->mY = verticalCopy << 12;
     }
 }
 
-u16 UnkStruct_02177634::func_ov070_02176bbc() {
-    PlaneVector v1;
-    func_ov070_02176c00(&v1);
-    u16 v2 = FX_Atan2Idx(v1.mY, v1.mX);
-    mUnk_854 = v2;
-    return v2;
+u16 Keronpa::RefreshAimAngle() {
+    PlaneVector offset;
+    WriteOffsetToNearestPlayer(&offset);
+    u16 angle = FX_Atan2Idx(offset.mY, offset.mX);
+    mAimAngle = angle;
+    return angle;
 }
 
-void UnkStruct_02177634::func_ov070_02176af4() {
+void Keronpa::UpdateChaseVelocity() {
     func_ov000_020a0aac_inline(mPos, *&mVelocity);
-    u16 v5 = func_ov070_02176bbc();
-    Vector *v4 = &mPrevPos;
-    mPos.x = v4->x;
-    mPos.y = v4->y;
-    mPos.z = v4->z;
-    s32 v1 = v5 >> 4;
-    s32 v2 = mVelocity.x + (data_02080304[v1 * 2 + 1] >> 5);
-    if (v2 < -0x1100) {
-        v2 = -0x1100;
-    } else if (v2 > 0x1100) {
-        v2 = 0x1100;
+    u16 angle = RefreshAimAngle();
+    Vector *prevPos = &mPrevPos;
+    mPos.x = prevPos->x;
+    mPos.y = prevPos->y;
+    mPos.z = prevPos->z;
+    s32 tableIndex = angle >> 4;
+    s32 nextVelocityHorizontal = mVelocity.x + (data_02080304[tableIndex * 2 + 1] >> 5);
+    if (nextVelocityHorizontal < -0x1100) {
+        nextVelocityHorizontal = -0x1100;
+    } else if (nextVelocityHorizontal > 0x1100) {
+        nextVelocityHorizontal = 0x1100;
     }
-    mVelocity.x = v2;
-    mTargetVelocity.x = v2;
-    s32 v3 = mVelocity.y + (data_02080304[v1 * 2] >> 5);
-    if (v3 < -0x1100) {
-        v3 = -0x1100;
-    } else if (v3 > 0x1100) {
-        v3 = 0x1100;
+    mVelocity.x = nextVelocityHorizontal;
+    mTargetVelocity.x = nextVelocityHorizontal;
+    s32 nextVelocityVertical = mVelocity.y + (data_02080304[tableIndex * 2] >> 5);
+    if (nextVelocityVertical < -0x1100) {
+        nextVelocityVertical = -0x1100;
+    } else if (nextVelocityVertical > 0x1100) {
+        nextVelocityVertical = 0x1100;
     }
-    mVelocity.y = v3;
-    mTargetVelocity.y = v3;
+    mVelocity.y = nextVelocityVertical;
+    mTargetVelocity.y = nextVelocityVertical;
 }
 
 static inline const Unk02177634Fn &func_ov070_02176770_inline2() {
-    return &UnkStruct_02177634::func_ov070_02176770;
+    return &Keronpa::AdvanceFall;
 }
 
 static inline const Unk02177634Fn &func_ov070_02176a58_inline3() {
-    return &UnkStruct_02177634::func_ov070_02176a58;
+    return &Keronpa::AdvanceChase;
 }
 
 static inline const Unk02177634Fn &func_ov070_02176808_inline1() {
-    return &UnkStruct_02177634::func_ov070_02176808;
+    return &Keronpa::AdvanceBurst;
 }
 
-BOOL UnkStruct_02177634::func_ov070_02176a58(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-    } else if (v1 != -1) {
-        func_ov070_02176af4();
+BOOL Keronpa::AdvanceChase(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+    } else if (step != -1) {
+        UpdateChaseVelocity();
         AdvancePosByVelocity();
-        if (mUnk_85a != 0) {
-            mUnk_85a = mUnk_85a - 1;
+        if (mTimer != 0) {
+            mTimer = mTimer - 1;
         }
-        if (mUnk_85a == 0) {
-            if (mUnk_857 != 0) {
+        if (mTimer == 0) {
+            if (mSegmentsRemaining != 0) {
                 SetCurrentFunc(func_ov070_02176904_inline1(), 0);
             } else {
                 SetCurrentFunc(func_ov070_02176808_inline1(), 0);
@@ -162,52 +162,52 @@ BOOL UnkStruct_02177634::func_ov070_02176a58(s32 a) {
     return TRUE;
 }
 
-BOOL UnkStruct_02177634::func_ov070_02176904(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        func_ov070_02176bbc();
-        mUnk_85a = 0x20;
+BOOL Keronpa::AdvanceShootSegment(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        RefreshAimAngle();
+        mTimer = 0x20;
         mKeronpaNsbmdAndNsbca.StartAnimation(1, 0x40000000, 0x1000, 0);
-    } else if (v1 != -1) {
-        mUnk_85a = mUnk_85a - 1;
-        if (mUnk_85a == 1) {
-            s32 v2 = mUnk_854 >> 4;
-            Vector v3(mPos.x + (data_02080304[v2 * 2 + 1] << 2), mPos.y + (data_02080304[v2 * 2] << 2),
-                      mPos.z + 0x20000);
-            Process *v4 = CreateWithStartValues(0x6d, 0, &v3, 0, 0, 0);
-            if (v4 != 0) {
+    } else if (step != -1) {
+        mTimer = mTimer - 1;
+        if (mTimer == 1) {
+            s32 tableIndex = mAimAngle >> 4;
+            Vector shotPos(mPos.x + (data_02080304[tableIndex * 2 + 1] << 2),
+                           mPos.y + (data_02080304[tableIndex * 2] << 2), mPos.z + 0x20000);
+            Process *shotObject = CreateWithStartValues(0x6d, 0, &shotPos, 0, 0, 0);
+            if (shotObject != 0) {
                 StartSoundId(0x8c, &mPos);
-                ((KeronpaBody *) v4)->func_ov070_02177108(mUnk_854);
+                ((KeronpaBody *) shotObject)->func_ov070_02177108(mAimAngle);
             }
-        } else if (mUnk_85a == 0) {
-            mUnk_857 = mUnk_857 - 1;
-            mUnk_85a = 0xc0;
+        } else if (mTimer == 0) {
+            mSegmentsRemaining = mSegmentsRemaining - 1;
+            mTimer = 0xc0;
             SetCurrentFunc(func_ov070_02176a58_inline1(), 0);
         }
     }
     return TRUE;
 }
 
-ProcessKindRecord data_ov070_02177620 = {{func_ov070_02176ed4, 0x6c, 0x7c}, LoadKeronpaAndKeronpaBodyFiles};
+ProcessKindRecord gKeronpaRecord = {{CreateKeronpa, 0x6c, 0x7c}, LoadKeronpaAndKeronpaBodyFiles};
 
 static inline const Unk02177634Fn &func_ov070_02176770_inline1() {
-    return &UnkStruct_02177634::func_ov070_02176770;
+    return &Keronpa::AdvanceFall;
 }
 
 static inline const Unk02177634Fn &func_ov070_02176a58_inline2() {
-    return &UnkStruct_02177634::func_ov070_02176a58;
+    return &Keronpa::AdvanceChase;
 }
 
 static inline const Unk02177634Fn &func_ov070_02176808_inline2() {
-    return &UnkStruct_02177634::func_ov070_02176808;
+    return &Keronpa::AdvanceBurst;
 }
 
-BOOL UnkStruct_02177634::func_ov070_02176808(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
-        mUnk_85a = 0x10;
+BOOL Keronpa::AdvanceBurst(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+        mTimer = 0x10;
         mCollider.RemoveFromColliderList();
         CreateEmitterAt(0x13, &mPos);
         CreateEmitterAt(0x14, &mPos);
@@ -222,20 +222,20 @@ BOOL UnkStruct_02177634::func_ov070_02176808(s32 a) {
         mCollider.mUnk_14.mHalfHeight = 0x12000;
         mFlags = 0x67f0;
         mUnk_2c8 = 0;
-    } else if (v1 != -1) {
+    } else if (step != -1) {
         mCollider.AddToColliderList();
-        mUnk_85a = mUnk_85a - 1;
-        if (mUnk_85a == 0) {
+        mTimer = mTimer - 1;
+        if (mTimer == 0) {
             RequestEnd();
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_02177634::func_ov070_02176770(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+BOOL Keronpa::AdvanceFall(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
         mCollider.RemoveFromColliderList();
         mVelocity.x = 0;
         mVelocity.y = 0x3000;
@@ -244,19 +244,19 @@ BOOL UnkStruct_02177634::func_ov070_02176770(s32 a) {
         mTargetVelocity.y = -0x4000;
         mTargetVelocity.z = 0;
         mVerticalAcceleration = -0x300;
-    } else if (v1 != -1) {
-        s32 v2 = mUnk_859 - 1;
-        if (v2 < 2) {
-            v2 = 2;
+    } else if (step != -1) {
+        s32 nextSpacing = mSegmentSpacing - 1;
+        if (nextSpacing < 2) {
+            nextSpacing = 2;
         }
-        mUnk_859 = v2;
+        mSegmentSpacing = nextSpacing;
         AdvanceVelocityY();
         AdvancePosByVelocity();
     }
     return TRUE;
 }
 
-s32 UnkStruct_02177634::TryInitOnCreate() {
+s32 Keronpa::TryInitOnCreate() {
     if (func_v13(0x80, data_0208b720) == 0) {
         return FALSE;
     }
@@ -271,7 +271,7 @@ s32 UnkStruct_02177634::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    func_ov070_02176bbc();
+    RefreshAimAngle();
     mVelocity.x = 0;
     mVelocity.y = 0;
     mVelocity.z = 0;
@@ -279,21 +279,21 @@ s32 UnkStruct_02177634::TryInitOnCreate() {
     mTargetVelocity.y = 0;
     mTargetVelocity.z = 0;
     mVerticalAcceleration = 0;
-    mCollider.SetupCollider(this, &data_ov070_02177444, 0);
+    mCollider.SetupCollider(this, &gKeronpaColliderParams, 0);
     mCollider.AddToColliderList();
     mKeronpaNsbmdAndNsbca.StartAnimation(0, 0, 0x1000, 0);
-    mUnk_859 = 8;
-    mUnk_85a = 0x40;
+    mSegmentSpacing = 8;
+    mTimer = 0x40;
     mCurrentFunc = 0;
     SetCurrentFunc(func_ov070_02176a58_inline2(), 0);
-    func_ov070_02176c50();
-    mUnk_857 = 4;
-    mUnk_858 = 0;
-    mUnk_85b = 0;
+    InitTrail();
+    mSegmentsRemaining = 4;
+    mTrailIndex = 0;
+    mBodyPatternFrames = 0;
     return TRUE;
 }
 
-BOOL UnkStruct_02177634::AdvanceNormalState() {
+BOOL Keronpa::AdvanceNormalState() {
     if (RequestEndIfOutOfBounds(0) != 0) {
         return TRUE;
     }
@@ -302,157 +302,158 @@ BOOL UnkStruct_02177634::AdvanceNormalState() {
         mKeronpaNsbmdAndNsbca.StartAnimation(0, 0, 0x1000, 0);
     }
     mKeronpaNsbmdAndNsbca.mUnk_90.func_0201feb8();
-    mUnk_85b = mUnk_85b + 1;
-    *mKeronpaBodyNsbtp.mUnk_14 = (mUnk_85b & 7) << 12;
-    u8 v1 = mUnk_858;
-    mUnk_858 = mUnk_858 + 1;
-    UnkStruct_020030d8 *v2 = &mUnk_54c[v1 & 0x3f];
-    s32 v3 = mPos.y;
-    v2->mX = mPos.x;
-    v2->mY = v3;
+    mBodyPatternFrames = mBodyPatternFrames + 1;
+    *mKeronpaBodyNsbtp.mUnk_14 = (mBodyPatternFrames & 7) << 12;
+    u8 trailIndex = mTrailIndex;
+    mTrailIndex = mTrailIndex + 1;
+    UnkStruct_020030d8 *trailEntry = &mTrail[trailIndex & 0x3f];
+    s32 verticalPosition = mPos.y;
+    trailEntry->mX = mPos.x;
+    trailEntry->mY = verticalPosition;
     return TRUE;
 }
 
-s32 UnkStruct_02177634::DrawObject() {
+s32 Keronpa::DrawObject() {
     if (mCurrentFunc == func_ov070_02176808_inline2()) {
         return TRUE;
     }
     RefreshDrawScale();
-    if (mCurrentFunc == func_ov070_02176a58_inline3() && mUnk_857 == 0 && mUnk_85a < 0x40 &&
-        ((mUnk_85a >> 2) & 1) != 0) {
+    if (mCurrentFunc == func_ov070_02176a58_inline3() && mSegmentsRemaining == 0 && mTimer < 0x40 &&
+        ((mTimer >> 2) & 1) != 0) {
         return TRUE;
     }
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
-    func_020448b4(&data_0208b6e8, -data_02080304[(mUnk_854 >> 4) * 2]);
-    func_02044888(&data_0208b6e8, data_02080304[(mUnk_854 >> 4) * 2 + 1]);
+    func_020448b4(&data_0208b6e8, -data_02080304[(mAimAngle >> 4) * 2]);
+    func_02044888(&data_0208b6e8, data_02080304[(mAimAngle >> 4) * 2 + 1]);
     mKeronpaNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
     mKeronpaNsbmdAndNsbca.DrawWithScale(&mDrawScale);
-    s32 v1 = mUnk_857;
-    s32 v2 = mUnk_858 - 1 - (mUnk_859 >> 1);
-    s32 v3 = mPos.z - 0x20000;
-    for (s32 i = 0; i < v1; i++) {
-        v2 = v2 - mUnk_859;
-        UnkStruct_020030d8 *v4 = &mUnk_54c[v2 & 0x3f];
-        Vector v5(v4->mX, v4->mY, v3);
-        func_02044814(&data_0208b6e8, v5.x, v5.y, v5.z);
+    s32 segmentCount = mSegmentsRemaining;
+    s32 trailIndex = mTrailIndex - 1 - (mSegmentSpacing >> 1);
+    s32 depth = mPos.z - 0x20000;
+    for (s32 i = 0; i < segmentCount; i++) {
+        trailIndex = trailIndex - mSegmentSpacing;
+        UnkStruct_020030d8 *trailEntry = &mTrail[trailIndex & 0x3f];
+        Vector segmentPos(trailEntry->mX, trailEntry->mY, depth);
+        func_02044814(&data_0208b6e8, segmentPos.x, segmentPos.y, segmentPos.z);
         mKeronpaBodyNsbmd.mUnk_60 = data_0208b6e8;
         static Vector v6(0xb33, 0xb33, 0xb33);
         mKeronpaBodyNsbmd.DrawWithScale(&v6);
-        v3 = v3 - 0x1000;
+        depth = depth - 0x1000;
     }
     if (mCurrentFunc == func_ov070_02176904_inline2()) {
-        s32 v7 = mUnk_854 >> 4;
-        s32 v8 = mUnk_85a - 1;
-        s32 v9 = 0x1000;
-        v9 -= (v8 << 7);
-        Vector v10(mPos.x + (data_02080304[v7 * 2 + 1] << 2), mPos.y + (data_02080304[v7 * 2] << 2), mPos.z + 0x1f000);
-        Vector v11(v9, v9, v9);
-        func_02044814(&data_0208b6e8, v10.x, v10.y, v10.z);
+        s32 tableIndex = mAimAngle >> 4;
+        s32 framesUntilShot = mTimer - 1;
+        s32 growScale = 0x1000;
+        growScale -= (framesUntilShot << 7);
+        Vector shotPos(mPos.x + (data_02080304[tableIndex * 2 + 1] << 2), mPos.y + (data_02080304[tableIndex * 2] << 2),
+                       mPos.z + 0x1f000);
+        Vector growScaleVector(growScale, growScale, growScale);
+        func_02044814(&data_0208b6e8, shotPos.x, shotPos.y, shotPos.z);
         mKeronpaBodyNsbmd.mUnk_60 = data_0208b6e8;
-        mKeronpaBodyNsbmd.DrawWithScale(&v11);
+        mKeronpaBodyNsbmd.DrawWithScale(&growScaleVector);
     }
     return TRUE;
 }
 
 static inline const Unk02177634Fn &func_ov070_02176770_inline4() {
-    return &UnkStruct_02177634::func_ov070_02176770;
+    return &Keronpa::AdvanceFall;
 }
 
 static inline const Unk02177634Fn &func_ov070_02176904_inline2() {
-    return &UnkStruct_02177634::func_ov070_02176904;
+    return &Keronpa::AdvanceShootSegment;
 }
 
 static inline const Unk02177634Fn &func_ov070_02176a58_inline1() {
-    return &UnkStruct_02177634::func_ov070_02176a58;
+    return &Keronpa::AdvanceChase;
 }
 
 static inline const Unk02177634Fn &func_ov070_02176770_inline5() {
-    return &UnkStruct_02177634::func_ov070_02176770;
+    return &Keronpa::AdvanceFall;
 }
 
 static inline const Unk02177634Fn &func_ov070_02176770_inline7() {
-    return &UnkStruct_02177634::func_ov070_02176770;
+    return &Keronpa::AdvanceFall;
 }
 
 static inline const Unk02177634Fn &func_ov070_02176770_inline3() {
-    return &UnkStruct_02177634::func_ov070_02176770;
+    return &Keronpa::AdvanceFall;
 }
 
 static inline const Unk02177634Fn &func_ov070_02176770_inline6() {
-    return &UnkStruct_02177634::func_ov070_02176770;
+    return &Keronpa::AdvanceFall;
 }
 
 static inline const Unk02177634Fn &func_ov070_02176808_inline3() {
-    return &UnkStruct_02177634::func_ov070_02176808;
+    return &Keronpa::AdvanceBurst;
 }
 
 static inline const Unk02177634Fn &func_ov070_02176904_inline1() {
-    return &UnkStruct_02177634::func_ov070_02176904;
+    return &Keronpa::AdvanceShootSegment;
 }
 
-void UnkStruct_02177634::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
+void Keronpa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject) {
     if (mCurrentFunc == func_ov070_02176808_inline3()) {
-        if (func_ov070_0217606c_inline(b)) {
+        if (func_ov070_0217606c_inline(otherObject)) {
             return;
         }
-        b->func_v25(this, 0, 0x4000, 0);
+        otherObject->func_v25(this, 0, 0x4000, 0);
         return;
     }
-    s32 v1 = func_ov000_0209a80c(a, 0x480, 1, 0);
-    switch (v1) {
+    s32 contactKind = func_ov000_0209a80c(collider, 0x480, 1, 0);
+    switch (contactKind) {
         case 0:
-            if (func_ov070_0217606c_inline(b)) {
+            if (func_ov070_0217606c_inline(otherObject)) {
                 return;
             }
-            if (GetBlueShellSlideKind(b) == 1) {
+            if (GetBlueShellSlideKind(otherObject) == 1) {
                 return;
             }
-            b->func_v25(this, 0, 0x4000, 0);
+            otherObject->func_v25(this, 0, 0x4000, 0);
             return;
         case 1:
-            RequestStomp(b);
+            RequestStomp(otherObject);
             return;
     }
 }
 
-void UnkStruct_02177634::ReactToStomp() {
+void Keronpa::ReactToStomp() {
     SetCurrentFunc(func_ov070_02176770_inline1(), 0);
 }
 
-void UnkStruct_02177634::ReactToEnemyContact() {
+void Keronpa::ReactToEnemyContact() {
     ReactiveObject::ReactToEnemyContact();
     mBehaviorState = 0;
     SetCurrentFunc(func_ov070_02176770_inline2(), 0);
 }
 
-void UnkStruct_02177634::ReactToProjectile() {
+void Keronpa::ReactToProjectile() {
     ReactiveObject::ReactToProjectile();
     mBehaviorState = 0;
     SetCurrentFunc(func_ov070_02176770_inline3(), 0);
 }
 
-void UnkStruct_02177634::ReactToPlayerAttack() {
+void Keronpa::ReactToPlayerAttack() {
     ReactiveObject::ReactToPlayerAttack();
     mBehaviorState = 0;
     SetCurrentFunc(func_ov070_02176770_inline4(), 0);
 }
 
-void UnkStruct_02177634::ReactToMovingPlayer() {
+void Keronpa::ReactToMovingPlayer() {
     ReactiveObject::ReactToMovingPlayer();
     mBehaviorState = 0;
     SetCurrentFunc(func_ov070_02176770_inline5(), 0);
 }
 
-void UnkStruct_02177634::ReactToBlueShellSlide() {
+void Keronpa::ReactToBlueShellSlide() {
     ReactiveObject::ReactToBlueShellSlide();
     mBehaviorState = 0;
     SetCurrentFunc(func_ov070_02176770_inline6(), 0);
 }
 
-void UnkStruct_02177634::ReactToPowerThreeContact() {
+void Keronpa::ReactToPowerThreeContact() {
     ReactiveObject::ReactToPowerThreeContact();
     mBehaviorState = 0;
     SetCurrentFunc(func_ov070_02176770_inline7(), 0);
 }
 
-const ColliderParams data_ov070_02177444 = {0, 0, 0x8000, 0x8000, 5, 0, 0x93, 0x402, 0, func_ov000_02098c78};
+const ColliderParams gKeronpaColliderParams = {0, 0, 0x8000, 0x8000, 5, 0, 0x93, 0x402, 0, func_ov000_02098c78};

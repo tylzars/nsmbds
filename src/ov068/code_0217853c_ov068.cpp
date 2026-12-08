@@ -18,11 +18,11 @@
 
 inline Vector::Vector() {}
 
-Process *func_ov068_02178f08(void) {
-    return new UnkStruct_02179434;
+Process *CreateBilikyu(void) {
+    return new Bilikyu;
 }
 
-BOOL func_ov068_02178ea8(void) {
+BOOL LoadBilikyuAndElecFiles(void) {
     func_02009c64(0x4c1, 0);
     func_02009c64(0x4f9, 0);
     func_02009c64(0x4c0, 0);
@@ -31,10 +31,10 @@ BOOL func_ov068_02178ea8(void) {
     return TRUE;
 }
 
-ProcessKindRecord data_ov068_02179420 = {{func_ov068_02178f08, 0x6e, 0x80}, func_ov068_02178ea8};
-const ColliderParams data_ov068_02179088 = {0x0, 0x0, 0xa000, 0xa000, 0x4, 0x0, 0x91, 0x0, 0x0, func_ov000_02098c78};
+ProcessKindRecord gBilikyuRecord = {{CreateBilikyu, 0x6e, 0x80}, LoadBilikyuAndElecFiles};
+const ColliderParams gBilikyuColliderParams = {0x0, 0x0, 0xa000, 0xa000, 0x4, 0x0, 0x91, 0x0, 0x0, func_ov000_02098c78};
 
-BOOL UnkStruct_02179434::SetCurrentFunc(Unk02179434Fn newFunc, s32 b) {
+BOOL Bilikyu::SetCurrentFunc(Unk02179434Fn newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -47,51 +47,51 @@ BOOL UnkStruct_02179434::SetCurrentFunc(Unk02179434Fn newFunc, s32 b) {
     return TRUE;
 }
 
-void UnkStruct_02179434::AdvanceCurrentFuncOrDefault(s32 a) {
+void Bilikyu::AdvanceCurrentFuncOrDefault(s32 a) {
     if (mCurrentFunc == 0) {
-        SetCurrentFunc(&UnkStruct_02179434::func_ov068_02178c78, 0);
+        SetCurrentFunc(&Bilikyu::AdvanceElecShown, 0);
     }
     (this->*mCurrentFunc)(a);
 }
 
-void UnkStruct_02179434::func_ov068_02178d24() {
-    mUnk_59e = mUnk_59e + 1;
-    if ((mUnk_59e & 0x20) != 0) {
-        mUnk_59c = mUnk_59c - 0x200;
+void Bilikyu::UpdateBobOffset() {
+    mBobFrames = mBobFrames + 1;
+    if ((mBobFrames & 0x20) != 0) {
+        mBobOffset = mBobOffset - 0x200;
     } else {
-        mUnk_59c = mUnk_59c + 0x200;
+        mBobOffset = mBobOffset + 0x200;
     }
 }
 
-BOOL UnkStruct_02179434::func_ov068_02178c78(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
-        mUnk_52c.StartAnimation(0, 0, 0x800, 0);
+BOOL Bilikyu::AdvanceElecShown(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mBilikyuNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
+        mElecNsbtp.StartAnimation(0, 0, 0x800, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (v1 != -1) {
-        func_ov068_02178d24();
-        mUnk_3f4.mUnk_90.func_0201feb8();
-        mUnk_52c.AdvanceAnimationFrame();
-        *mUnk_558.mUnk_14 = mUnk_52c.mUnk_20.mUnk_04;
+    } else if (step != -1) {
+        UpdateBobOffset();
+        mBilikyuNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        mElecNsbtp.AdvanceAnimationFrame();
+        *mElecNsbta.mUnk_14 = mElecNsbtp.mUnk_20.mUnk_04;
     }
     return TRUE;
 }
 
-BOOL UnkStruct_02179434::func_ov068_02178b9c(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mUnk_3f4.StartAnimation(1, 0x40000000, 0x800, 0);
-        mUnk_59f = 0x78;
+BOOL Bilikyu::AdvanceElecHidden(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mBilikyuNsbmdAndNsbca.StartAnimation(1, 0x40000000, 0x800, 0);
+        mTimer = 0x78;
         StartSoundId(0x82, &mPos);
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (v1 != -1) {
-        func_ov068_02178d24();
-        mUnk_3f4.mUnk_90.func_0201feb8();
-        if (mUnk_3f4.mUnk_90.func_0201fe34() != 0) {
-            mUnk_59f = mUnk_59f - 1;
-            if (mUnk_59f == 0) {
-                SetCurrentFunc(&UnkStruct_02179434::func_ov068_02178c78, 0);
+    } else if (step != -1) {
+        UpdateBobOffset();
+        mBilikyuNsbmdAndNsbca.mUnk_90.func_0201feb8();
+        if (mBilikyuNsbmdAndNsbca.mUnk_90.func_0201fe34() != 0) {
+            mTimer = mTimer - 1;
+            if (mTimer == 0) {
+                SetCurrentFunc(&Bilikyu::AdvanceElecShown, 0);
                 return TRUE;
             }
         }
@@ -99,21 +99,21 @@ BOOL UnkStruct_02179434::func_ov068_02178b9c(s32 a) {
     return TRUE;
 }
 
-s32 UnkStruct_02179434::TryCreateModelsOrLocateTex() {
-    if (mUnk_3f4.TryInitModelAndAnm(FindSlotFileData(0x4c1), FindSlotFileData(0x4c0), 0, 0, 0) == 0) {
+s32 Bilikyu::TryCreateModelsOrLocateTex() {
+    if (mBilikyuNsbmdAndNsbca.TryInitModelAndAnm(FindSlotFileData(0x4c1), FindSlotFileData(0x4c0), 0, 0, 0) == 0) {
         return FALSE;
     }
-    if (mUnk_49c.InitModelRenderObject(FindSlotFileData(0x4f9), 0, 0) == 0) {
+    if (mElecNsbmd.InitModelRenderObject(FindSlotFileData(0x4f9), 0, 0) == 0) {
         return FALSE;
     }
-    if (mUnk_52c.func_02018cf4(&mUnk_49c.mRenderObject, FindSlotFileData(0x4fb), 0, mUnk_49c.mUnk_5c) == 0) {
+    if (mElecNsbtp.func_02018cf4(&mElecNsbmd.mRenderObject, FindSlotFileData(0x4fb), 0, mElecNsbmd.mUnk_5c) == 0) {
         return FALSE;
     }
-    return ((UnkStruct_02018c3c *) &mUnk_558)
-               ->InitAnimationObject(&mUnk_49c.mRenderObject, FindSlotFileData(0x4fa), 0, 0) != 0;
+    return ((UnkStruct_02018c3c *) &mElecNsbta)
+               ->InitAnimationObject(&mElecNsbmd.mRenderObject, FindSlotFileData(0x4fa), 0, 0) != 0;
 }
 
-s32 UnkStruct_02179434::TryInitOnCreate() {
+s32 Bilikyu::TryInitOnCreate() {
     if (func_v13(0xa0, data_0208b720) == 0) {
         return FALSE;
     }
@@ -131,60 +131,60 @@ s32 UnkStruct_02179434::TryInitOnCreate() {
     mViewBoundsSize.mY = 0x30;
     mDepthIndex = mUnk_08 & 1;
     mPos.z = data_ov000_020c4ed8[mDepthIndex];
-    mUnk_580 = data_ov068_02179088;
-    mCollider.SetupCollider(this, &mUnk_580, 0);
+    mColliderParams = gBilikyuColliderParams;
+    mCollider.SetupCollider(this, &mColliderParams, 0);
     mCollider.AddToColliderList();
     mCollider.mUnk_a4 = data_ov000_020c4ec0[mDepthIndex];
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x8000;
     mCenterOffset.z = 0;
-    mUnk_59e = 0;
-    mUnk_59c = 0;
+    mBobFrames = 0;
+    mBobOffset = 0;
     mRotation.mAngleY = 0;
     mVelocity.x = 0;
     mVelocity.y = 0;
     mVelocity.z = 0;
-    SetCurrentFunc(&UnkStruct_02179434::func_ov068_02178c78, 0);
+    SetCurrentFunc(&Bilikyu::AdvanceElecShown, 0);
     return TRUE;
 }
 
-BOOL UnkStruct_02179434::AdvanceNormalState() {
+BOOL Bilikyu::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault(0);
     RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 
-void UnkStruct_02179434::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    Unk02179434Fn f = &UnkStruct_02179434::func_ov068_02178c78;
-    BOOL e = mCurrentFunc == f;
-    if (e != 0) {
-        if (b->func_v25(this, 0, 0x4000, 3) != 0) {
-            SetCurrentFunc(&UnkStruct_02179434::func_ov068_02178b9c, 0);
+void Bilikyu::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject) {
+    Unk02179434Fn elecShownFunc = &Bilikyu::AdvanceElecShown;
+    BOOL isElecShown = mCurrentFunc == elecShownFunc;
+    if (isElecShown != 0) {
+        if (otherObject->func_v25(this, 0, 0x4000, 3) != 0) {
+            SetCurrentFunc(&Bilikyu::AdvanceElecHidden, 0);
         }
     }
 }
 
-s32 UnkStruct_02179434::DrawObject() {
-    Vector v1 = mPos;
-    Rotation v2 = mRotation;
-    v1.y = v1.y + mUnk_59c;
-    func_ov000_020a04c0(&v1, &v2, 1);
-    func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
+s32 Bilikyu::DrawObject() {
+    Vector drawPos = mPos;
+    Rotation drawRotation = mRotation;
+    drawPos.y = drawPos.y + mBobOffset;
+    func_ov000_020a04c0(&drawPos, &drawRotation, 1);
+    func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationsYXZ(&data_0208b6e8, drawRotation.mAngleX, drawRotation.mAngleY, drawRotation.mAngleZ);
     RefreshDrawScale();
-    mUnk_3f4.mUnk_60 = data_0208b6e8;
-    mUnk_3f4.DrawWithScale(&mDrawScale);
-    Unk02179434Fn f = &UnkStruct_02179434::func_ov068_02178c78;
-    BOOL e = mCurrentFunc == f;
-    if (e != 0) {
-        mUnk_49c.mUnk_60 = data_0208b6e8;
-        mUnk_49c.DrawWithScale(&mDrawScale);
+    mBilikyuNsbmdAndNsbca.mUnk_60 = data_0208b6e8;
+    mBilikyuNsbmdAndNsbca.DrawWithScale(&mDrawScale);
+    Unk02179434Fn elecShownFunc = &Bilikyu::AdvanceElecShown;
+    BOOL isElecShown = mCurrentFunc == elecShownFunc;
+    if (isElecShown != 0) {
+        mElecNsbmd.mUnk_60 = data_0208b6e8;
+        mElecNsbmd.DrawWithScale(&mDrawScale);
     }
     return TRUE;
 }
 
-void UnkStruct_02179434::NotifyEndRequested() {}
+void Bilikyu::NotifyEndRequested() {}
 
-s32 UnkStruct_02179434::Release() {
+s32 Bilikyu::Release() {
     return TRUE;
 }

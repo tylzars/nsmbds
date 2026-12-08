@@ -26,14 +26,15 @@ public:
     /* 403 */ u8 mUnk_403;
 };
 
-class UnkStruct_02177634;
-typedef BOOL (UnkStruct_02177634::*Unk02177634Fn)(s32);
+class Keronpa;
+typedef BOOL (Keronpa::*Unk02177634Fn)(s32);
 
 class Collider;
 
-class UnkStruct_02177634 : public ReactiveObject {
+// Keronpa: the stem of the file /enemy/keronpa.nsbca this object loads.
+class Keronpa : public ReactiveObject {
 public:
-    virtual ~UnkStruct_02177634() {}
+    virtual ~Keronpa() {}
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTex();
@@ -46,14 +47,14 @@ public:
     virtual void ReactToStomp();
     virtual void ReactToBlueShellSlide();
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    BOOL func_ov070_02176770(s32 a);
-    BOOL func_ov070_02176808(s32 a);
-    BOOL func_ov070_02176904(s32 a);
-    BOOL func_ov070_02176a58(s32 a);
-    void func_ov070_02176af4();
-    u16 func_ov070_02176bbc();
-    void func_ov070_02176c00(PlaneVector *a);
-    void func_ov070_02176c50();
+    BOOL AdvanceFall(s32 a);
+    BOOL AdvanceBurst(s32 a);
+    BOOL AdvanceShootSegment(s32 a);
+    BOOL AdvanceChase(s32 a);
+    void UpdateChaseVelocity();
+    u16 RefreshAimAngle();
+    void WriteOffsetToNearestPlayer(PlaneVector *a);
+    void InitTrail();
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02177634Fn a, s32 b);
 
@@ -61,15 +62,15 @@ public:
     /* 49c */ UnkStruct_02019948 mKeronpaBodyNsbmd;
     /* 52c */ UnkStruct_02018f28 mKeronpaBodyNsbtp;
     /* 544 */ u8 pad_544[8];
-    /* 54c */ UnkStruct_020030d8 mUnk_54c[64];
+    /* 54c */ UnkStruct_020030d8 mTrail[64];
     /* 84c */ Unk02177634Fn mCurrentFunc;
-    /* 854 */ u16 mUnk_854;
+    /* 854 */ u16 mAimAngle;
     /* 856 */ s8 mCurrentFuncStep;
-    /* 857 */ u8 mUnk_857;
-    /* 858 */ u8 mUnk_858;
-    /* 859 */ u8 mUnk_859;
-    /* 85a */ u8 mUnk_85a;
-    /* 85b */ u8 mUnk_85b;
+    /* 857 */ u8 mSegmentsRemaining;
+    /* 858 */ u8 mTrailIndex;
+    /* 859 */ u8 mSegmentSpacing;
+    /* 85a */ u8 mTimer;
+    /* 85b */ u8 mBodyPatternFrames;
 };
 
 class Collider;
@@ -98,5 +99,5 @@ public:
     /* 4ad */ u8 pad_4ad[3];
 };
 
-extern const ColliderParams data_ov070_02177444;
+extern const ColliderParams gKeronpaColliderParams;
 extern const ColliderParams data_ov070_02177460;

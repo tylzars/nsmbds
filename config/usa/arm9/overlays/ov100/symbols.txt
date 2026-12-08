@@ -7,31 +7,31 @@ _ZN18UnkStruct_02188fe819func_ov100_02185828EPK12Unk02188e4cAP18UnkStruct_020030
 _ZN18UnkStruct_02188fe8D2Ev kind:function(arm,size=0x90) addr:0x021858c8
 _ZN18UnkStruct_02188fe8D0Ev kind:function(arm,size=0x98) addr:0x02185958
 _ZN18UnkStruct_02188fe8D1Ev kind:function(arm,size=0x90) addr:0x021859f0
-_ZN18UnkStruct_021891ccD1Ev kind:function(arm,size=0x2c) addr:0x02185a80 weak
-_ZN18UnkStruct_021891ccD0Ev kind:function(arm,size=0x34) addr:0x02185aac weak
-_ZN18UnkStruct_021891cc18AdvanceNormalStateEv kind:function(arm,size=0x60) addr:0x02185ae0
-_ZN18UnkStruct_021891cc15TryInitOnCreateEv kind:function(arm,size=0x3e0) addr:0x02185b40
-_ZN18UnkStruct_021891cc19func_ov100_02185f20Ei kind:function(arm,size=0x14c) addr:0x02185f20
-_ZN18UnkStruct_021891cc19func_ov100_0218606cEi kind:function(arm,size=0x88) addr:0x0218606c
-_ZN18UnkStruct_021891cc19func_ov100_021860f4Ei kind:function(arm,size=0x128) addr:0x021860f4
-_ZN18UnkStruct_021891cc19func_ov100_0218621cEi kind:function(arm,size=0xc8) addr:0x0218621c
-_ZN18UnkStruct_021891cc19func_ov100_021862e4Ei kind:function(arm,size=0x88) addr:0x021862e4
-_ZN18UnkStruct_021891cc19func_ov100_0218636cEi kind:function(arm,size=0x138) addr:0x0218636c
-_ZN18UnkStruct_021891cc19func_ov100_021864a4Ei kind:function(arm,size=0xc8) addr:0x021864a4
-_ZN18UnkStruct_021891cc19func_ov100_0218656cEi kind:function(arm,size=0x88) addr:0x0218656c
-_ZN18UnkStruct_021891cc19func_ov100_021865f4Ei kind:function(arm,size=0xac) addr:0x021865f4
-_ZN18UnkStruct_021891cc19func_ov100_021866a0Ei kind:function(arm,size=0x88) addr:0x021866a0
-_ZN18UnkStruct_021891cc14GetSideBalanceEv kind:function(arm,size=0x50) addr:0x02186728
-_ZN18UnkStruct_021891cc19func_ov100_02186778Ev kind:function(arm,size=0x14) addr:0x02186778
-_ZN18UnkStruct_021891cc19func_ov100_0218678cEv kind:function(arm,size=0x94) addr:0x0218678c
-_ZN18UnkStruct_021891cc19func_ov100_02186820Ev kind:function(arm,size=0x6c) addr:0x02186820
-_ZN18UnkStruct_021891cc12SetFullScaleEv kind:function(arm,size=0x24) addr:0x0218688c
-_ZN18UnkStruct_021891cc16StartScaleShrinkEv kind:function(arm,size=0x20) addr:0x021868b0
-_ZN18UnkStruct_021891cc14StartScaleWaveEv kind:function(arm,size=0x28) addr:0x021868d0
-_ZN18UnkStruct_021891cc12AdvanceScaleEv kind:function(arm,size=0xe4) addr:0x021868f8
-_ZN18UnkStruct_021891cc9InitScaleEv kind:function(arm,size=0x20) addr:0x021869dc
-_ZN18UnkStruct_021891cc18AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x021869fc
-_ZN18UnkStruct_021891cc14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x02186a38
+_ZN4LiftD1Ev kind:function(arm,size=0x2c) addr:0x02185a80 weak
+_ZN4LiftD0Ev kind:function(arm,size=0x34) addr:0x02185aac weak
+_ZN4Lift18AdvanceNormalStateEv kind:function(arm,size=0x60) addr:0x02185ae0
+_ZN4Lift15TryInitOnCreateEv kind:function(arm,size=0x3e0) addr:0x02185b40
+_ZN4Lift14AdvanceBalanceEi kind:function(arm,size=0x14c) addr:0x02185f20
+_ZN4Lift26AdvanceHiddenBeforeBalanceEi kind:function(arm,size=0x88) addr:0x0218606c
+_ZN4Lift19AdvanceStepBackwardEi kind:function(arm,size=0x128) addr:0x021860f4
+_ZN4Lift20AdvancePauseBackwardEi kind:function(arm,size=0xc8) addr:0x0218621c
+_ZN4Lift32AdvanceHiddenBeforePauseBackwardEi kind:function(arm,size=0x88) addr:0x021862e4
+_ZN4Lift18AdvanceStepForwardEi kind:function(arm,size=0x138) addr:0x0218636c
+_ZN4Lift19AdvancePauseForwardEi kind:function(arm,size=0xc8) addr:0x021864a4
+_ZN4Lift31AdvanceHiddenBeforePauseForwardEi kind:function(arm,size=0x88) addr:0x0218656c
+_ZN4Lift11AdvanceSpinEi kind:function(arm,size=0xac) addr:0x021865f4
+_ZN4Lift23AdvanceHiddenBeforeSpinEi kind:function(arm,size=0x88) addr:0x021866a0
+_ZN4Lift14GetSideBalanceEv kind:function(arm,size=0x50) addr:0x02186728
+_ZN4Lift9StartHideEv kind:function(arm,size=0x14) addr:0x02186778
+_ZN4Lift28ResetToHomeAndStartScaleWaveEv kind:function(arm,size=0x94) addr:0x0218678c
+_ZN4Lift19UpdateFollowerSpeedEv kind:function(arm,size=0x6c) addr:0x02186820
+_ZN4Lift12SetFullScaleEv kind:function(arm,size=0x24) addr:0x0218688c
+_ZN4Lift16StartScaleShrinkEv kind:function(arm,size=0x20) addr:0x021868b0
+_ZN4Lift14StartScaleWaveEv kind:function(arm,size=0x28) addr:0x021868d0
+_ZN4Lift12AdvanceScaleEv kind:function(arm,size=0xe4) addr:0x021868f8
+_ZN4Lift9InitScaleEv kind:function(arm,size=0x20) addr:0x021869dc
+_ZN4Lift18AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x021869fc
+_ZN4Lift14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x02186a38
 _ZN8RectLiftD1Ev kind:function(arm,size=0x6c) addr:0x02186b1c weak
 _ZN8RectLiftD0Ev kind:function(arm,size=0x74) addr:0x02186b88 weak
 _ZN8RectLift10DrawObjectEv kind:function(arm,size=0x8c) addr:0x02186bfc
@@ -94,9 +94,9 @@ _Z16CreateKaitenWakuv kind:function(arm,size=0x68) addr:0x02188c9c
 _ZN9KaitenAmiD1Ev kind:function(arm,size=0xa0) addr:0x02188d04 weak
 _ZN9KaitenAmiD0Ev kind:function(arm,size=0xa8) addr:0x02188da4 weak
 data_ov100_02188e4c kind:data(word[2]) addr:0x02188e4c
-data_ov100_02188e54 kind:data(any) addr:0x02188e54
-data_ov100_02188e58 kind:data(any) addr:0x02188e58
-data_ov100_02188e60 kind:data(word[2]) addr:0x02188e60
+gLiftPauseFrameCounts kind:data(any) addr:0x02188e54
+gLiftStepAnglePerCall kind:data(any) addr:0x02188e58
+gLiftSpinAnglePerCall kind:data(word[2]) addr:0x02188e60
 data_ov100_02188e68 kind:data(any) addr:0x02188e68
 data_ov100_02188e70 kind:data(word[16]) addr:0x02188e70
 data_ov100_02188eb0 kind:data(any) addr:0x02188eb0
@@ -138,7 +138,7 @@ _ZTV18UnkStruct_02188fe8 kind:data(word[69]) addr:0x02188fe0
 @2493 kind:data(any) addr:0x021891ac local
 @2476 kind:data(any) addr:0x021891b4 local
 @2756 kind:data(any) addr:0x021891bc local
-_ZTV18UnkStruct_021891cc kind:data(word[69]) addr:0x021891c4
+_ZTV4Lift kind:data(word[69]) addr:0x021891c4
 data_ov100_021892d8 kind:data(any) addr:0x021892d8 ambiguous
 data_ov100_021893f8 kind:data(any) addr:0x021893f8 ambiguous
 data_ov100_02189518 kind:data(any) addr:0x02189518 ambiguous

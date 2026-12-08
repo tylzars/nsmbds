@@ -41,29 +41,29 @@ public:
     /* 47a */ u8 pad_47a[2];
 };
 
-class UnkStruct_021891cc;
+class Lift;
 
-typedef BOOL (UnkStruct_021891cc::*Unk021891ccFn)(s32);
+typedef BOOL (Lift::*Unk021891ccFn)(s32);
 
-class UnkStruct_021891cc : public UnkStruct_02188fe8 {
+class Lift : public UnkStruct_02188fe8 {
 public:
-    virtual ~UnkStruct_021891cc() {}
+    virtual ~Lift() {}
     virtual s32 TryInitOnCreate();
     virtual BOOL AdvanceNormalState();
-    BOOL func_ov100_02185f20(s32 a);
-    BOOL func_ov100_0218606c(s32 a);
-    BOOL func_ov100_021860f4(s32 a);
-    BOOL func_ov100_0218621c(s32 a);
-    BOOL func_ov100_021862e4(s32 a);
-    BOOL func_ov100_0218636c(s32 a);
-    BOOL func_ov100_021864a4(s32 a);
-    BOOL func_ov100_0218656c(s32 a);
-    BOOL func_ov100_021865f4(s32 a);
-    BOOL func_ov100_021866a0(s32 a);
+    BOOL AdvanceBalance(s32 a);
+    BOOL AdvanceHiddenBeforeBalance(s32 a);
+    BOOL AdvanceStepBackward(s32 a);
+    BOOL AdvancePauseBackward(s32 a);
+    BOOL AdvanceHiddenBeforePauseBackward(s32 a);
+    BOOL AdvanceStepForward(s32 a);
+    BOOL AdvancePauseForward(s32 a);
+    BOOL AdvanceHiddenBeforePauseForward(s32 a);
+    BOOL AdvanceSpin(s32 a);
+    BOOL AdvanceHiddenBeforeSpin(s32 a);
     s32 GetSideBalance();
-    void func_ov100_02186778();
-    void func_ov100_0218678c();
-    void func_ov100_02186820();
+    void StartHide();
+    void ResetToHomeAndStartScaleWave();
+    void UpdateFollowerSpeed();
     void SetFullScale();
     void StartScaleShrink();
     void StartScaleWave();
@@ -72,28 +72,28 @@ public:
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk021891ccFn a, s32 b);
 
-    /* 47c */ Vector mUnk_47c;
+    /* 47c */ Vector mHomePos;
     /* 48c */ Unk021891ccFn mCurrentFunc;
-    /* 494 */ s16 mUnk_494;
+    /* 494 */ s16 mAnglePerCall;
     /* 496 */ s16 mScaleFactor;
     /* 498 */ s16 mScaleAmplitude;
     /* 49a */ u16 mScaleAngle;
     /* 49c */ s8 mCurrentFuncStep;
-    /* 49d */ u8 mUnk_49d;
-    /* 49e */ u8 mUnk_49e;
-    /* 49f */ u8 mUnk_49f;
-    /* 4a0 */ u8 mUnk_4a0;
-    /* 4a1 */ u8 mUnk_4a1;
+    /* 49d */ u8 mIsFlagControlled;
+    /* 49e */ u8 mStartOnLeftTile;
+    /* 49f */ u8 mPauseMax;
+    /* 4a0 */ u8 mPauseRemaining;
+    /* 4a1 */ u8 mStopIndex;
     /* 4a2 */ u8 mScaleState;
     /* 4a3 */ u8 pad_4a3;
 };
 
 extern const Unk02188e4cA data_ov100_02188e4c;
-extern const u8 data_ov100_02188e54[4];
-extern const s16 data_ov100_02188e58[2][2];
-extern const s16 data_ov100_02188e60[2][2];
+extern const u8 gLiftPauseFrameCounts[4];
+extern const s16 gLiftStepAnglePerCall[2][2];
+extern const s16 gLiftSpinAnglePerCall[2][2];
 
-class RectLift : public UnkStruct_021891cc {
+class RectLift : public Lift {
 public:
     virtual ~RectLift() {}
     virtual s32 TryInitOnCreate();
@@ -104,7 +104,7 @@ public:
     /* 534 */ UnkStruct_020030e8 mUnk_534[4];
 };
 
-class TriLift : public UnkStruct_021891cc {
+class TriLift : public Lift {
 public:
     virtual ~TriLift() {}
     virtual s32 TryInitOnCreate();
@@ -115,7 +115,7 @@ public:
     /* 534 */ UnkStruct_020030e8 mUnk_534[3];
 };
 
-class SquareLift : public UnkStruct_021891cc {
+class SquareLift : public Lift {
 public:
     virtual ~SquareLift() {}
     virtual s32 TryInitOnCreate();

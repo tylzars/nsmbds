@@ -1,25 +1,25 @@
-_ZN18UnkStruct_021320d0D1Ev kind:function(arm,size=0x64) addr:0x0212f900 weak
-_ZN18UnkStruct_021320d0D0Ev kind:function(arm,size=0x6c) addr:0x0212f964 weak
-_ZN18UnkStruct_021320d07ReleaseEv kind:function(arm,size=0x38) addr:0x0212f9d0
-_ZN18UnkStruct_021320d018NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x0212fa08
-_ZN18UnkStruct_021320d010DrawObjectEv kind:function(arm,size=0x2a0) addr:0x0212fa0c
-_ZN18UnkStruct_021320d016AdvanceOnExecuteEv kind:function(arm,size=0x118) addr:0x0212fcac
-_ZN18UnkStruct_021320d015TryInitOnCreateEv kind:function(arm,size=0x1e4) addr:0x0212fdc4
-_ZN18UnkStruct_021320d026TryCreateModelsOrLocateTexEv kind:function(arm,size=0x114) addr:0x0212ffa8
-_ZN18UnkStruct_021320d019func_ov012_021300bcEv kind:function(arm,size=0x48) addr:0x021300bc
-_ZN18UnkStruct_021320d019func_ov012_02130104Ev kind:function(arm,size=0xdc) addr:0x02130104
-_ZN18UnkStruct_021320d019func_ov012_021301e0Ev kind:function(arm,size=0xbc) addr:0x021301e0
-_ZN18UnkStruct_021320d019func_ov012_0213029cEv kind:function(arm,size=0x48) addr:0x0213029c
-_ZN18UnkStruct_021320d019func_ov012_021302e4Ev kind:function(arm,size=0x148) addr:0x021302e4
-_ZN18UnkStruct_021320d019func_ov012_0213042cEv kind:function(arm,size=0x2c0) addr:0x0213042c
-_ZN18UnkStruct_021320d027AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x021306ec
-_ZN18UnkStruct_021320d014SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x02130734
-_ZN8Collider19func_ov012_021307c0EPS_S0_ kind:function(arm,size=0x6c) addr:0x021307c0
-_ZN8Collider19func_ov012_0213082cEPS_S0_ kind:function(arm,size=0x30) addr:0x0213082c
+_ZN8GoalFlagD1Ev kind:function(arm,size=0x64) addr:0x0212f900 weak
+_ZN8GoalFlagD0Ev kind:function(arm,size=0x6c) addr:0x0212f964 weak
+_ZN8GoalFlag7ReleaseEv kind:function(arm,size=0x38) addr:0x0212f9d0
+_ZN8GoalFlag18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x0212fa08
+_ZN8GoalFlag10DrawObjectEv kind:function(arm,size=0x2a0) addr:0x0212fa0c
+_ZN8GoalFlag16AdvanceOnExecuteEv kind:function(arm,size=0x118) addr:0x0212fcac
+_ZN8GoalFlag15TryInitOnCreateEv kind:function(arm,size=0x1e4) addr:0x0212fdc4
+_ZN8GoalFlag26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x114) addr:0x0212ffa8
+_ZN8GoalFlag15AdvanceAtBottomEv kind:function(arm,size=0x48) addr:0x021300bc
+_ZN8GoalFlag16AdvanceLowerFlagEv kind:function(arm,size=0xdc) addr:0x02130104
+_ZN8GoalFlag18AdvanceKnockedAwayEv kind:function(arm,size=0xbc) addr:0x021301e0
+_ZN8GoalFlag19AdvanceUntilGrabbedEv kind:function(arm,size=0x48) addr:0x0213029c
+_ZN8GoalFlag14WritePoleTilesEv kind:function(arm,size=0x148) addr:0x021302e4
+_ZN8GoalFlag20TryStartGrabAndAwardEv kind:function(arm,size=0x2c0) addr:0x0213042c
+_ZN8GoalFlag27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x021306ec
+_ZN8GoalFlag14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x02130734
+_ZN8Collider20StopPlayerAtGoalFlagEPS_S0_ kind:function(arm,size=0x6c) addr:0x021307c0
+_ZN8Collider24FlagTopContactOnGoalFlagEPS_S0_ kind:function(arm,size=0x30) addr:0x0213082c
 _Z19func_ov012_0213085cv kind:function(arm,size=0x4) addr:0x0213085c
 _Z19func_ov012_02130860v kind:function(arm,size=0x4) addr:0x02130860
-_Z19func_ov012_02130864v kind:function(arm,size=0x68) addr:0x02130864
-_Z19func_ov012_021308ccv kind:function(arm,size=0x70) addr:0x021308cc
+_Z25LoadGoalFlagAndSFlagFilesv kind:function(arm,size=0x68) addr:0x02130864
+_Z14CreateGoalFlagv kind:function(arm,size=0x70) addr:0x021308cc
 _ZN8YajirusiD1Ev kind:function(arm,size=0x80) addr:0x0213093c weak
 _ZN8YajirusiD0Ev kind:function(arm,size=0x88) addr:0x021309bc weak
 _ZN8Yajirusi7ReleaseEv kind:function(arm,size=0x8) addr:0x02130a44
@@ -61,12 +61,12 @@ _ZN5SFlagC1Ev kind:function(arm,size=0x60) addr:0x02131d64
 _Z19func_ov012_02131dc4v kind:function(arm,size=0x80) addr:0x02131dc4
 _Z14LoadSFlagFilesv kind:function(arm,size=0x34) addr:0x02131e44
 _Z19func_ov012_02131e78v kind:function(arm,size=0x28) addr:0x02131e78
-data_ov012_02131ea0 kind:data(any) addr:0x02131ea0
-data_ov012_02131ea8 kind:data(any) addr:0x02131ea8
-data_ov012_02131eb8 kind:data(any) addr:0x02131eb8
-data_ov012_02131ed4 kind:data(any) addr:0x02131ed4
-data_ov012_02131ef0 kind:data(any) addr:0x02131ef0
-data_ov012_02131f0c kind:data(word[8]) addr:0x02131f0c
+gGoalFlagKnockedVelocityXByFacing kind:data(any) addr:0x02131ea0
+gGoalFlagAwardHandles kind:data(any) addr:0x02131ea8
+gGoalFlagColliderParams kind:data(any) addr:0x02131eb8
+gGoalFlagTopColliderParams kind:data(any) addr:0x02131ed4
+gGoalFlagBlockerColliderParams kind:data(any) addr:0x02131ef0
+gGoalFlagScores kind:data(word[8]) addr:0x02131f0c
 data_ov012_02131f2c kind:data(any) addr:0x02131f2c
 data_ov012_02131f38 kind:data(any) addr:0x02131f38
 data_ov012_02131f48 kind:data(any) addr:0x02131f48
@@ -81,9 +81,9 @@ __sinit_code_0213093c_ov012.cpp kind:function(arm,size=0x24) addr:0x02132038 loc
 @3977 kind:data(any) addr:0x02132088 local
 @3973 kind:data(any) addr:0x02132090 local
 @3975 kind:data(any) addr:0x02132098 local
-data_ov012_021320a0 kind:data(any) addr:0x021320a0
-data_ov012_021320ac kind:data(any) addr:0x021320ac
-_ZTV18UnkStruct_021320d0 kind:data(word[71]) addr:0x021320c8
+gGoalFlagRecord kind:data(any) addr:0x021320a0
+gGoalFlagBoundsRecord kind:data(any) addr:0x021320ac
+_ZTV8GoalFlag kind:data(word[71]) addr:0x021320c8
 @2625 kind:data(any) addr:0x021321e4 local
 data_ov012_021321ec kind:data(any) addr:0x021321ec
 @3067 kind:data(any) addr:0x02132314 local
@@ -101,10 +101,10 @@ _ZTV18UnkStruct_02132378 kind:data(word[69]) addr:0x02132370
 @2624 kind:data(any) addr:0x02132484 local
 @2685 kind:data(any) addr:0x0213248c local
 data_ov012_02132494 kind:data(any) addr:0x02132494 ambiguous
-data_ov012_02132500 kind:bss addr:0x02132500
-data_ov012_02132508 kind:bss addr:0x02132508
-data_ov012_02132510 kind:bss addr:0x02132510
-data_ov012_02132518 kind:bss(size=0x8) addr:0x02132518
+gGoalFlagLowerFlagFuncEntry kind:bss addr:0x02132500
+gGoalFlagUntilGrabbedFuncEntry kind:bss addr:0x02132508
+gGoalFlagKnockedAwayFuncEntry kind:bss addr:0x02132510
+gGoalFlagAtBottomFuncEntry kind:bss(size=0x8) addr:0x02132518
 data_ov012_02132520 kind:bss(size=0x8) addr:0x02132520
 _ZGVb$3158 kind:bss addr:0x02132528 local
 @3161 kind:bss addr:0x0213252c local

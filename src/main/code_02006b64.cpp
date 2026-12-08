@@ -66,10 +66,10 @@ extern u8 data_ov010_0212435c[];
 extern u8 data_ov020_021331c8[];
 extern u8 data_ov020_021331d4[];
 extern u8 gBombheiRecord[];
-extern u8 data_ov012_021320a0[];
+extern u8 gGoalFlagRecord[];
 extern u8 data_ov024_0213f6d0[];
 extern u8 data_ov024_0213f6dc[];
-extern u8 data_ov066_02178af0[];
+extern u8 gJugemRecord[];
 extern u8 gTogezoRecord[];
 extern u8 data_ov071_02179378[];
 extern u8 data_ov071_02179384[];
@@ -84,7 +84,7 @@ extern u8 gFirstWaterCurrentRecord[];
 extern u8 gSecondWaterCurrentRecord[];
 extern u8 gThirdWaterCurrentRecord[];
 extern u8 gFourthWaterCurrentRecord[];
-extern u8 data_ov068_02179180[];
+extern u8 gMetRecord[];
 extern u8 data_ov024_0213f450[];
 extern u8 data_ov024_0213f45c[];
 extern u8 data_ov048_02148a48[];
@@ -138,9 +138,9 @@ extern u8 data_ov121_0218e1f0[];
 extern u8 gTiltingMushroomRecord[];
 extern u8 data_ov023_0213ed44[];
 extern u8 data_ov070_02177488[];
-extern u8 data_ov070_02177620[];
+extern u8 gKeronpaRecord[];
 extern u8 data_ov070_02177740[];
-extern u8 data_ov068_02179420[];
+extern u8 gBilikyuRecord[];
 extern u8 gWigglerRecord[];
 extern u8 data_ov046_02148548[];
 extern u8 data_ov028_021413d0[];
@@ -456,10 +456,10 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov020_021331c8,
                             data_ov020_021331d4,
                             gBombheiRecord,
-                            data_ov012_021320a0,
+                            gGoalFlagRecord,
                             data_ov024_0213f6d0,
                             data_ov024_0213f6dc,
-                            data_ov066_02178af0,
+                            gJugemRecord,
                             gTogezoRecord,
                             data_ov071_02179378,
                             data_ov071_02179384,
@@ -474,7 +474,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             gSecondWaterCurrentRecord,
                             gThirdWaterCurrentRecord,
                             gFourthWaterCurrentRecord,
-                            data_ov068_02179180,
+                            gMetRecord,
                             data_ov024_0213f450,
                             data_ov024_0213f45c,
                             data_ov048_02148a48,
@@ -528,9 +528,9 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             gTiltingMushroomRecord,
                             data_ov023_0213ed44,
                             data_ov070_02177488,
-                            data_ov070_02177620,
+                            gKeronpaRecord,
                             data_ov070_02177740,
-                            data_ov068_02179420,
+                            gBilikyuRecord,
                             gWigglerRecord,
                             data_ov046_02148548,
                             data_ov028_021413d0,
