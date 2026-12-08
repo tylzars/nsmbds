@@ -81,7 +81,7 @@ public:
     void PushAndReplaceReadPtr(u8 *a);
     void ResetToReaderState(TextReader *a);
     void ResetToText(u8 *a);
-    s32 ProcessNextCode(s32 a);
+    BOOL ProcessNextCode(BOOL a);
     void ClearReadPtrs();
 
     /* 04 */ u8 *mReadPtr;

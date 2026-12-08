@@ -444,8 +444,8 @@ void TextReader::ProcessCharacter(Unk02016c7c *a) {}
 void TextReader::ProcessCommand(Unk02016b34 *a) {}
 
 // One code at the read address: 0 ends or pops a saved address, 10 ends when a is nonzero, 26 reads a command.
-s32 TextReader::ProcessNextCode(s32 a) {
-    s32 r = 1;
+BOOL TextReader::ProcessNextCode(BOOL a) {
+    BOOL r = 1;
     Unk02016c7c character;
     Unk02016b34 d;
     InitCharacterAt(&character, (u16 *) mReadPtr);

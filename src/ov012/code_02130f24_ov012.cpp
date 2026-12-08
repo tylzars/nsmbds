@@ -24,13 +24,6 @@ static inline BOOL func_ov012_02131100_inline(s32 a, s32 b) {
 
 inline AngleLine::~AngleLine() {}
 
-struct Unk02131734 {
-    /* 00 */ u8 pad_00[4];
-    /* 04 */ UnkStruct_020a0edc *mUnk_04;
-    /* 08 */ u8 pad_08[4];
-    /* 0c */ Unk02131734 *mUnk_0c;
-};
-
 Process *CreateTileFollowerPlatform(void) {
     return new TileFollowerPlatform();
 }
@@ -53,12 +46,12 @@ void TileFollowerPlatform::AdvanceCurrentFunc(s32 a) {
 }
 
 BOOL TileFollowerPlatform::IsPlayerOnLine() {
-    Unk02131734 *attachment = (Unk02131734 *) mLine.mUnk_10;
-    while (attachment != 0) {
-        if (attachment->mUnk_04->mGroup == 1) {
+    LineAttachment *attachment = mLine.mUnk_10;
+    while (attachment != NULL) {
+        if (attachment->mOwner->mGroup == 1) {
             return TRUE;
         }
-        attachment = attachment->mUnk_0c;
+        attachment = attachment->mNextObject;
     }
     return FALSE;
 }
