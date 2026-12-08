@@ -51,8 +51,9 @@
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
 const s32 data_ov130_02137bf0 = 360;
-const Vec3 data_ov130_02137bf4 = {0x1000, 0x1000, 0x1000};
 const Vec3 data_ov130_02137c00 = {0x1000, 0x1000, 0x1000};
+const Vec3 data_ov130_02137bf4 = {0x1000, 0x1000, 0x1000};
+static const s32 data_ov130_unused = 1;
 
 void FrameSequence::func_ov130_02125a7c(Unk02125a7c *a, s32 b, u8 c, u8 d, u8 e) {
     mUnk_04 = a->mUnk_00;
@@ -450,6 +451,7 @@ void UnkStruct_02124c48::DrawMaterialShape(void *a, s32 b, void *c, s32 d, s32 e
 }
 
 void UnkStruct_02124c48::func_ov130_02124a70(MtxFx43 *a, s32 b, s32 c, s32 d, u8 e) {
+    (void) &data_ov130_unused;
     s32 v1[3];
     Unk020207f4A *t;
     NNSG3dResMatData *m;

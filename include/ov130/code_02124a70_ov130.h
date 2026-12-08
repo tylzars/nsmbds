@@ -9,18 +9,6 @@
 struct NNSG3dResFileHeader;
 struct NNSG3dResMatData;
 
-class UnkStruct_02124c48 {
-public:
-    UnkStruct_02124c48();
-    virtual ~UnkStruct_02124c48();
-    void func_ov130_02124a70(MtxFx43 *a, s32 b, s32 c, s32 d, u8 e);
-    void DrawMaterialShape(void *a, s32 b, void *c, s32 d, s32 e);
-    void LocateModelAndTex(NNSG3dResFileHeader *a, s32 b, NNSG3dResFileHeader *c);
-
-    /* 04 */ NNSG3dResMdl *mUnk_04;
-    /* 08 */ NNSG3dResTex *mTexture;
-};
-
 typedef struct Unk0212509cB {
     /* 00 */ NNSG3dAnmObj *mAnimationObject;
     /* 04 */ u8 mAdded;
@@ -107,6 +95,18 @@ public:
     /* a0 */ Unk02018e74A *mUnk_a0;
     /* a4 */ NNSG3dResFileHeader *mUnk_a4;
     /* a8 */ s32 mUnk_a8;
+};
+
+class UnkStruct_02124c48 {
+public:
+    UnkStruct_02124c48();
+    virtual ~UnkStruct_02124c48();
+    void func_ov130_02124a70(MtxFx43 *a, s32 b, s32 c, s32 d, u8 e);
+    void DrawMaterialShape(void *a, s32 b, void *c, s32 d, s32 e);
+    void LocateModelAndTex(NNSG3dResFileHeader *a, s32 b, NNSG3dResFileHeader *c);
+
+    /* 04 */ NNSG3dResMdl *mUnk_04;
+    /* 08 */ NNSG3dResTex *mTexture;
 };
 
 class UnkStruct_0212509cB : public UnkStruct_021255fc {
