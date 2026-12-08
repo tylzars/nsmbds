@@ -64,32 +64,32 @@ _ZN10WTurntable30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x38) a
 _Z19func_ov118_0218ecbcv kind:function(arm,size=0xa0) addr:0x0218ecbc
 _Z15DrawVertexStripPtP6VectorP11PlaneVectorS3_S3_ kind:function(arm,size=0x190) addr:0x0218ed5c
 _Z14SetVertexCoordPti kind:function(arm,size=0xc) addr:0x0218eeec
-_ZN18UnkStruct_02190048D1Ev kind:function(arm,size=0xcc) addr:0x0218eef8 weak
-_ZN18UnkStruct_02190048D0Ev kind:function(arm,size=0xd4) addr:0x0218efc4 weak
+_ZN14DippingSurfaceD1Ev kind:function(arm,size=0xcc) addr:0x0218eef8 weak
+_ZN14DippingSurfaceD0Ev kind:function(arm,size=0xd4) addr:0x0218efc4 weak
 _ZN7SegmentD1Ev kind:function(arm,size=0x14) addr:0x0218f098 weak
-_ZN11Unk0218f0acD1Ev kind:function(arm,size=0x10) addr:0x0218f0ac weak
-_ZN18UnkStruct_021900487ReleaseEv kind:function(arm,size=0x28) addr:0x0218f0bc
-_ZN18UnkStruct_0219004810DrawObjectEv kind:function(arm,size=0x50) addr:0x0218f0e4
-_ZN18UnkStruct_0219004818AdvanceNormalStateEv kind:function(arm,size=0x54) addr:0x0218f134
-_ZN18UnkStruct_0219004815TryInitOnCreateEv kind:function(arm,size=0x98) addr:0x0218f188
-_ZN18UnkStruct_0219004826CopyHeightsToControlPointsEv kind:function(arm,size=0x38) addr:0x0218f220
-_ZN18UnkStruct_0219004819func_ov118_0218f258Ev kind:function(arm,size=0x160) addr:0x0218f258
-_ZN18UnkStruct_0219004819func_ov118_0218f3b8Ev kind:function(arm,size=0x4c) addr:0x0218f3b8
-_ZN18UnkStruct_0219004819func_ov118_0218f404Ev kind:function(arm,size=0x34) addr:0x0218f404
-_ZN18UnkStruct_0219004817InitControlPointsEv kind:function(arm,size=0x60) addr:0x0218f438
-_ZN18UnkStruct_0219004819func_ov118_0218f498Ev kind:function(arm,size=0xe4) addr:0x0218f498
-_ZN18UnkStruct_0219004819func_ov118_0218f57cEv kind:function(arm,size=0x12c) addr:0x0218f57c
-_ZN18UnkStruct_0219004819func_ov118_0218f6a8Ev kind:function(arm,size=0x30) addr:0x0218f6a8
-_ZN18UnkStruct_0219004819func_ov118_0218f6d8Ev kind:function(arm,size=0x30) addr:0x0218f6d8
-_ZN18UnkStruct_0219004812InitSegmentsEi kind:function(arm,size=0x98) addr:0x0218f708
-_Z19func_ov118_0218f7a0v kind:function(arm,size=0xd0) addr:0x0218f7a0
-_ZN11Unk0218f0acC1Ev kind:function(arm,size=0x10) addr:0x0218f870
+_ZN3DipD1Ev kind:function(arm,size=0x10) addr:0x0218f0ac weak
+_ZN14DippingSurface7ReleaseEv kind:function(arm,size=0x28) addr:0x0218f0bc
+_ZN14DippingSurface10DrawObjectEv kind:function(arm,size=0x50) addr:0x0218f0e4
+_ZN14DippingSurface18AdvanceNormalStateEv kind:function(arm,size=0x54) addr:0x0218f134
+_ZN14DippingSurface15TryInitOnCreateEv kind:function(arm,size=0x98) addr:0x0218f188
+_ZN14DippingSurface26CopyHeightsToControlPointsEv kind:function(arm,size=0x38) addr:0x0218f220
+_ZN14DippingSurface19LowerSegmentsToDipsEv kind:function(arm,size=0x160) addr:0x0218f258
+_ZN14DippingSurface11AdvanceDipsEv kind:function(arm,size=0x4c) addr:0x0218f3b8
+_ZN14DippingSurface9ResetDipsEv kind:function(arm,size=0x34) addr:0x0218f404
+_ZN14DippingSurface17InitControlPointsEv kind:function(arm,size=0x60) addr:0x0218f438
+_ZN14DippingSurface26UpdateContactsAndStartDipsEv kind:function(arm,size=0xe4) addr:0x0218f498
+_ZN14DippingSurface17UpdateSegmentRiseEv kind:function(arm,size=0x12c) addr:0x0218f57c
+_ZN14DippingSurface22RemoveSegmentsFromListEv kind:function(arm,size=0x30) addr:0x0218f6a8
+_ZN14DippingSurface19UpdateSegmentBoundsEv kind:function(arm,size=0x30) addr:0x0218f6d8
+_ZN14DippingSurface12InitSegmentsEi kind:function(arm,size=0x98) addr:0x0218f708
+_Z20CreateDippingSurfacev kind:function(arm,size=0xd0) addr:0x0218f7a0
+_ZN3DipC1Ev kind:function(arm,size=0x10) addr:0x0218f870
 _ZN7SegmentC1Ev kind:function(arm,size=0x14) addr:0x0218f880
-_ZN11Unk0218f0ac9TryGetPosEP11PlaneVector kind:function(arm,size=0x60) addr:0x0218f894
-_ZN11Unk0218f0ac19func_ov118_0218f8f4EP11PlaneVectorji kind:function(arm,size=0xe0) addr:0x0218f8f4
-_ZN11Unk0218f0ac5ResetEi kind:function(arm,size=0x38) addr:0x0218f9d4
-_ZN11Unk0218f0ac20AdvanceEaseToLowestYEv kind:function(arm,size=0x60) addr:0x0218fa0c
-_ZN11Unk0218f0ac10NopAdvanceEv kind:function(arm,size=0x4) addr:0x0218fa6c
+_ZN3Dip9TryGetPosEP11PlaneVector kind:function(arm,size=0x60) addr:0x0218f894
+_ZN3Dip5StartEP11PlaneVectorji kind:function(arm,size=0xe0) addr:0x0218f8f4
+_ZN3Dip5ResetEi kind:function(arm,size=0x38) addr:0x0218f9d4
+_ZN3Dip20AdvanceEaseToLowestYEv kind:function(arm,size=0x60) addr:0x0218fa0c
+_ZN3Dip10NopAdvanceEv kind:function(arm,size=0x4) addr:0x0218fa6c
 data_ov118_0218fa70 kind:data(word[7]) addr:0x0218fa70
 gSequenceTable kind:data(word[28]) addr:0x0218fa8c
 gAnglePerFrameBySide kind:data(any) addr:0x0218fafc
@@ -128,11 +128,11 @@ data_ov118_0218ff00 kind:data(word[67]) addr:0x0218ff00
 @3453 kind:data(any) addr:0x0219001c local
 @3433 kind:data(any) addr:0x02190024 local
 @3425 kind:data(any) addr:0x0219002c local
-data_ov118_02190034 kind:data(any) addr:0x02190034
+gDippingSurfaceRecord kind:data(any) addr:0x02190034
 _ZGVkindHandlers$2434 kind:bss addr:0x02190160 local
 kindHandlers$2434 kind:bss(size=0x38) addr:0x02190164 local
 gStateAdvanceFuncs kind:bss addr:0x0219019c
 gStateEnterFuncs kind:bss(size=0x20) addr:0x021901bc
 _ZTV18UnkStruct_0218fc44 kind:data(word[69]) addr:0x0218fc3c
 _ZTV10SavageLift kind:data(word[69]) addr:0x0218fd94
-_ZTV18UnkStruct_02190048 kind:data(word[69]) addr:0x02190040
+_ZTV14DippingSurface kind:data(word[69]) addr:0x02190040

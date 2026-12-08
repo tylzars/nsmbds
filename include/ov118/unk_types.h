@@ -166,14 +166,15 @@ struct Segment {
     /* 6f */ u8 pad_6f;
 };
 
-struct Unk0218f0ac;
+struct Dip;
 
-typedef void (Unk0218f0ac::*Unk0218f0acFn)();
+typedef void (Dip::*Unk0218f0acFn)();
 
-struct Unk0218f0ac {
-    Unk0218f0ac();
+// Dip: one pulled-down point of a DippingSurface; AdvanceEaseToLowestY lowers mPos.mY to mLowestY.
+struct Dip {
+    Dip();
     BOOL TryGetPos(PlaneVector *a);
-    void func_ov118_0218f8f4(PlaneVector *a, u32 b, s32 c);
+    void Start(PlaneVector *a, u32 b, s32 c);
     void Reset(s32 a);
     void AdvanceEaseToLowestY();
     void NopAdvance();
@@ -183,32 +184,34 @@ struct Unk0218f0ac {
     /* 14 */ s32 mLowestY;
     /* 18 */ s32 mUnk_18;
     /* 1c */ u8 mUnk_1c;
-    /* 1d */ u8 mUnk_1d;
+    /* 1d */ u8 mIsGiant;
     /* 1e */ u8 pad_1e[2];
 };
 
-class UnkStruct_02190048 : public ReactiveObject {
+// DippingSurface: the process of kind 0xc7; a diving player's position pulls the tops of the segments below it down,
+// and each segment top then rises back to 0.
+class DippingSurface : public ReactiveObject {
 public:
-    UnkStruct_02190048() {}
+    DippingSurface() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual BOOL AdvanceNormalState();
     void CopyHeightsToControlPoints();
-    void func_ov118_0218f258();
-    void func_ov118_0218f3b8();
-    void func_ov118_0218f404();
+    void LowerSegmentsToDips();
+    void AdvanceDips();
+    void ResetDips();
     void InitControlPoints();
-    void func_ov118_0218f498();
-    void func_ov118_0218f57c();
-    void func_ov118_0218f6a8();
-    void func_ov118_0218f6d8();
+    void UpdateContactsAndStartDips();
+    void UpdateSegmentRise();
+    void RemoveSegmentsFromList();
+    void UpdateSegmentBounds();
     void InitSegments(s32 a);
 
     /* 3f4 */ u16 mBottomCoord;
     /* 3f6 */ u8 pad_3f6[2];
     /* 3f8 */ Segment mSegments[16];
-    /* af8 */ Unk0218f0ac mUnk_af8[2];
+    /* af8 */ Dip mDips[2];
     /* b38 */ PlaneVector mControlPoints[0x22];
     /* cd0 */ PlaneVector mCurvePoints[0x81];
     /* 12dc */ PlaneVector *mControlPointsEnd;

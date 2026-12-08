@@ -102,7 +102,7 @@ BOOL func_ov008_020d20ac(void) {
     return 1;
 }
 
-void func_ov008_020d2024(UnkStruct_020d2264 *a, s32 b) {
+void func_ov008_020d2024(WorldMap *a, s32 b) {
     Vector v1;
     v1.x = a->mBuildingPos[b].x;
     v1.y = a->mBuildingPos[b].y;
@@ -110,9 +110,9 @@ void func_ov008_020d2024(UnkStruct_020d2264 *a, s32 b) {
     if (b == 3) {
         v1.z = v1.z - 0x2d000;
         s32 c = 0x2f000;
-        func_02022a50(data_ov008_020e952c[b], &v1, &c);
+        func_02022a50(gBuildingEmitterKinds[b], &v1, &c);
     } else {
-        CreateEmitterAt(data_ov008_020e952c[b], &v1);
+        CreateEmitterAt(gBuildingEmitterKinds[b], &v1);
     }
 }
 

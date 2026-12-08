@@ -22,15 +22,15 @@
 
 inline Vector::Vector() {}
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
-void Unk0218f0ac::NopAdvance() {}
+void Dip::NopAdvance() {}
 
-void Unk0218f0ac::AdvanceEaseToLowestY() {
+void Dip::AdvanceEaseToLowestY() {
     s32 v1 = mPos.mY;
     s32 v2 = mLowestY;
     s32 v3 = v2 - v1;
     if (v3 >= 0) {
-        mUnk_1d = 0;
-        mAdvanceFunc = &Unk0218f0ac::NopAdvance;
+        mIsGiant = 0;
+        mAdvanceFunc = &Dip::NopAdvance;
         return;
     }
     s32 v4 = (v3 >> 3) - 0x200;
@@ -44,50 +44,50 @@ void Unk0218f0ac::AdvanceEaseToLowestY() {
     mPos.mY = v1;
 }
 
-void Unk0218f0ac::Reset(s32 a) {
-    mAdvanceFunc = &Unk0218f0ac::NopAdvance;
+void Dip::Reset(s32 a) {
+    mAdvanceFunc = &Dip::NopAdvance;
     mPos.mX = 0;
     mPos.mY = 0;
     mLowestY = 0;
     mUnk_18 = a;
     mUnk_1c = 0;
-    mUnk_1d = 0;
+    mIsGiant = 0;
 }
 
-void Unk0218f0ac::func_ov118_0218f8f4(PlaneVector *a, u32 b, s32 c) {
-    if (mAdvanceFunc == &Unk0218f0ac::AdvanceEaseToLowestY) {
+void Dip::Start(PlaneVector *position, u32 slot, s32 c) {
+    if (mAdvanceFunc == &Dip::AdvanceEaseToLowestY) {
         return;
     }
-    if (b >= 2) {
+    if (slot >= 2) {
         return;
     }
-    SlotPlayer *v1 = GetObjectBySlot(b);
-    if (v1 == 0) {
+    SlotPlayer *player = GetObjectBySlot(slot);
+    if (player == NULL) {
         return;
     }
-    BOOL isGiant = v1->mPower == 3;
+    BOOL isGiant = player->mPower == 3;
     if (isGiant) {
-        mUnk_1d = 1;
+        mIsGiant = 1;
     } else {
-        mUnk_1d = 0;
+        mIsGiant = 0;
     }
-    mPos.mX = a->mX;
-    mPos.mY = a->mY;
-    mUnk_1c = b;
-    s32 v3 = a->mY - 0x20000;
+    mPos.mX = position->mX;
+    mPos.mY = position->mY;
+    mUnk_1c = slot;
+    s32 v3 = position->mY - 0x20000;
     if (v3 < c) {
         v3 = c;
     }
     mLowestY = v3;
-    mAdvanceFunc = &Unk0218f0ac::AdvanceEaseToLowestY;
+    mAdvanceFunc = &Dip::AdvanceEaseToLowestY;
 }
 
 static inline s32 func_ov118_0218f188_inline(s32 v3) {
     return v3 + 0x8000;
 }
 
-BOOL Unk0218f0ac::TryGetPos(PlaneVector *a) {
-    if (mAdvanceFunc == &Unk0218f0ac::NopAdvance) {
+BOOL Dip::TryGetPos(PlaneVector *a) {
+    if (mAdvanceFunc == &Dip::NopAdvance) {
         return FALSE;
     }
     a->mX = mPos.mX;
@@ -97,13 +97,13 @@ BOOL Unk0218f0ac::TryGetPos(PlaneVector *a) {
 
 Segment::Segment() {}
 
-Unk0218f0ac::Unk0218f0ac() {}
+Dip::Dip() {}
 
-Process *func_ov118_0218f7a0(void) {
-    return new UnkStruct_02190048;
+Process *CreateDippingSurface(void) {
+    return new DippingSurface;
 }
 
-void UnkStruct_02190048::InitSegments(s32 bottom) {
+void DippingSurface::InitSegments(s32 bottom) {
     s32 v2 = 0;
     s32 v3 = 0;
     Segment *segment = mSegments;
@@ -119,25 +119,25 @@ void UnkStruct_02190048::InitSegments(s32 bottom) {
     } while (segment < segmentsEnd);
 }
 
-void UnkStruct_02190048::func_ov118_0218f6d8() {
-    Segment *v1 = mSegments;
-    Segment *v2 = mSegmentsEnd;
+void DippingSurface::UpdateSegmentBounds() {
+    Segment *segment = mSegments;
+    Segment *segmentsEnd = mSegmentsEnd;
     do {
-        v1->mBounds.RefreshBounds();
-        v1++;
-    } while (v1 < v2);
+        segment->mBounds.RefreshBounds();
+        segment++;
+    } while (segment < segmentsEnd);
 }
 
-void UnkStruct_02190048::func_ov118_0218f6a8() {
-    Segment *v1 = mSegments;
-    Segment *v2 = mSegmentsEnd;
+void DippingSurface::RemoveSegmentsFromList() {
+    Segment *segment = mSegments;
+    Segment *segmentsEnd = mSegmentsEnd;
     do {
-        v1->mBounds.RemoveFromList();
-        v1++;
-    } while (v1 < v2);
+        segment->mBounds.RemoveFromList();
+        segment++;
+    } while (segment < segmentsEnd);
 }
 
-void UnkStruct_02190048::func_ov118_0218f57c() {
+void DippingSurface::UpdateSegmentRise() {
     Segment *segment = mSegments;
     Segment *segmentsEnd = mSegmentsEnd;
     do {
@@ -149,17 +149,17 @@ void UnkStruct_02190048::func_ov118_0218f57c() {
             top.mY += 0x200;
             segment->mTimer--;
         } else {
-            s32 v4 = segment->mRiseSpeed + 0x500;
-            if (v4 > 0x2800) {
-                v4 = 0x2800;
+            s32 riseSpeed = segment->mRiseSpeed + 0x500;
+            if (riseSpeed > 0x2800) {
+                riseSpeed = 0x2800;
             }
-            segment->mRiseSpeed = v4;
+            segment->mRiseSpeed = riseSpeed;
             s32 v5 = (-top.mY >> 4) + 0x200;
             if (v5 > 0x2800) {
                 v5 = 0x2800;
             }
-            if (v4 <= v5) {
-                v5 = v4;
+            if (riseSpeed <= v5) {
+                v5 = riseSpeed;
             }
             top.mY += v5;
         }
@@ -173,33 +173,34 @@ void UnkStruct_02190048::func_ov118_0218f57c() {
     } while (segment < segmentsEnd);
 }
 
-void UnkStruct_02190048::func_ov118_0218f498() {
-    Segment *v6 = mSegmentsEnd;
-    Segment *v1 = mSegments;
+void DippingSurface::UpdateContactsAndStartDips() {
+    Segment *segmentsEnd = mSegmentsEnd;
+    Segment *segment = mSegments;
     do {
-        for (TileContact *v2 = v1->mBounds.mAttachedContacts[0]; v2 != 0; v2 = v2->mNextAttached[0]) {
-            Unk0218f498A *v3 = (Unk0218f498A *) v2->mOwner;
-            if (v3 != 0 && v3->mUnk_11c == 1) {
-                PlaneVector *v7 = &v3->mUnk_5c;
-                v7->mY = v1->mBounds.mLocalTopLeft.mY + mPos.y;
-                if (v3->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
-                    s8 v5 = v3->mUnk_11e;
-                    if ((u32) v5 < 2) {
+        for (TileContact *contact = segment->mBounds.mAttachedContacts[0]; contact != 0;
+             contact = contact->mNextAttached[0]) {
+            Unk0218f498A *owner = (Unk0218f498A *) contact->mOwner;
+            if (owner != 0 && owner->mUnk_11c == 1) {
+                PlaneVector *position = &owner->mUnk_5c;
+                position->mY = segment->mBounds.mLocalTopLeft.mY + mPos.y;
+                if (owner->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
+                    s8 slot = owner->mUnk_11e;
+                    if ((u32) slot < 2) {
                         PlaneVector v4;
-                        v4.mX = v7->mX;
+                        v4.mX = position->mX;
                         v4.mX = v4.mX - mPos.x;
-                        v4.mY = v7->mY;
+                        v4.mY = position->mY;
                         v4.mY = v4.mY - mPos.y;
-                        mUnk_af8[v5].func_ov118_0218f8f4(&v4, v5, mMinLowestY);
+                        mDips[slot].Start(&v4, slot, mMinLowestY);
                     }
                 }
             }
         }
-        v1++;
-    } while (v1 < v6);
+        segment++;
+    } while (segment < segmentsEnd);
 }
 
-void UnkStruct_02190048::InitControlPoints() {
+void DippingSurface::InitControlPoints() {
     PlaneVector *v1 = mControlPoints;
     s32 v2 = 0;
     PlaneVector *v3 = &mControlPoints[mSegmentCount * 2 + 2];
@@ -214,44 +215,44 @@ void UnkStruct_02190048::InitControlPoints() {
     } while (v1 < v3);
 }
 
-void UnkStruct_02190048::func_ov118_0218f404() {
+void DippingSurface::ResetDips() {
     s32 v1 = mPos.y;
-    Unk0218f0ac *v2 = mUnk_af8;
-    Unk0218f0ac *v3 = v2 + 2;
+    Dip *v2 = mDips;
+    Dip *v3 = v2 + 2;
     do {
         v2->Reset(v1);
         v2++;
     } while (v2 < v3);
 }
 
-void UnkStruct_02190048::func_ov118_0218f3b8() {
-    Unk0218f0ac *v1 = mUnk_af8;
-    Unk0218f0ac *v2 = v1 + 2;
+void DippingSurface::AdvanceDips() {
+    Dip *v1 = mDips;
+    Dip *v2 = v1 + 2;
     do {
         (v1->*(v1->mAdvanceFunc))();
         v1++;
     } while (v1 < v2);
 }
 
-void UnkStruct_02190048::func_ov118_0218f258() {
+void DippingSurface::LowerSegmentsToDips() {
     u32 segmentCount = mSegmentCount;
     s32 v7;
     s32 v6;
-    Segment *v5;
-    Unk0218f0ac *v1 = mUnk_af8;
-    Unk0218f0ac *v11 = v1 + 2;
+    Segment *segment;
+    Dip *v1 = mDips;
+    Dip *v11 = v1 + 2;
     do {
         PlaneVector v2;
         if (v1->TryGetPos(&v2)) {
             s32 v14 = v2.mX;
-            if (v1->mUnk_1d) {
+            if (v1->mIsGiant) {
                 v7 = v14 - 0x18000;
             } else {
                 v7 = v14 - 0x8000;
             }
             v7 = v7 - 0x800;
             v7 >>= 16;
-            switch (v1->mUnk_1d) {
+            switch (v1->mIsGiant) {
                 default:
                     v6 = v7 + 3;
                     break;
@@ -261,25 +262,25 @@ void UnkStruct_02190048::func_ov118_0218f258() {
                     break;
             }
 
-            v5 = &mSegments[v7];
+            segment = &mSegments[v7];
             do {
                 if (v7 < segmentCount) {
-                    PlaneVector *v13 = &v5->mBounds.mLocalTopLeft;
+                    PlaneVector *v13 = &segment->mBounds.mLocalTopLeft;
                     PlaneVector v3 = *v13;
                     if (v3.mY > v2.mY) {
                         v3.mY = v2.mY;
-                        PlaneVector *v12 = &v5->mBounds.mLocalBottomRight;
+                        PlaneVector *v12 = &segment->mBounds.mLocalBottomRight;
                         PlaneVector v4 = *v12;
                         {
                             PlaneVector v9 = v3;
                             PlaneVector v10 = v4;
-                            v5->mBounds.func_ov000_020ab560(&v9, &v10, 0);
+                            segment->mBounds.func_ov000_020ab560(&v9, &v10, 0);
                         }
-                        v5->mRiseSpeed = 0x200;
-                        v5->mTimer = 0x60;
+                        segment->mRiseSpeed = 0x200;
+                        segment->mTimer = 0x60;
                     }
                 }
-                v5++;
+                segment++;
                 v7++;
             } while (v7 < v6 + 1);
         }
@@ -287,61 +288,61 @@ void UnkStruct_02190048::func_ov118_0218f258() {
     } while (v1 < v11);
 }
 
-void UnkStruct_02190048::CopyHeightsToControlPoints() {
+void DippingSurface::CopyHeightsToControlPoints() {
     PlaneVector *v2 = &mControlPoints[1];
     Segment *segmentsEnd = mSegmentsEnd;
     Segment *segment = mSegments;
     do {
-        s32 v3 = segment->mBounds.mLocalTopLeft.mY;
+        s32 height = segment->mBounds.mLocalTopLeft.mY;
         segment++;
-        v2[0].mY = v3;
-        v2[1].mY = v3;
+        v2[0].mY = height;
+        v2[1].mY = height;
         v2 += 2;
     } while (segment < segmentsEnd);
 }
 
-s32 UnkStruct_02190048::TryInitOnCreate() {
-    mSegmentsEnd = 0;
+s32 DippingSurface::TryInitOnCreate() {
+    mSegmentsEnd = NULL;
     mPendingReactions = 1;
     mPos.z = 0xc0000;
-    u32 v1 = mUnk_08;
-    s32 v2 = (v1 & 0xf) + 1;
-    u32 v3 = -(((v1 & 0xf0) >> 4) + 1) << 16;
-    mSegmentCount = v2;
-    mSegmentsEnd = &mSegments[v2];
-    mMinLowestY = func_ov118_0218f188_inline(v3);
-    SetVertexCoord(&mBottomCoord, v3);
-    InitSegments(v3);
-    func_ov118_0218f404();
+    u32 creationValue = mUnk_08;
+    s32 segmentCount = (creationValue & 0xf) + 1;
+    u32 bottom = -(((creationValue & 0xf0) >> 4) + 1) << 16;
+    mSegmentCount = segmentCount;
+    mSegmentsEnd = &mSegments[segmentCount];
+    mMinLowestY = func_ov118_0218f188_inline(bottom);
+    SetVertexCoord(&mBottomCoord, bottom);
+    InitSegments(bottom);
+    ResetDips();
     InitControlPoints();
     return 1;
 }
 
-BOOL UnkStruct_02190048::AdvanceNormalState() {
+BOOL DippingSurface::AdvanceNormalState() {
     if (RequestEndIfOutOfBounds(0) != 0) {
         return TRUE;
     }
-    func_ov118_0218f3b8();
-    func_ov118_0218f57c();
-    func_ov118_0218f258();
-    func_ov118_0218f498();
-    func_ov118_0218f6d8();
+    AdvanceDips();
+    UpdateSegmentRise();
+    LowerSegmentsToDips();
+    UpdateContactsAndStartDips();
+    UpdateSegmentBounds();
     CopyHeightsToControlPoints();
     return TRUE;
 }
 
-s32 UnkStruct_02190048::DrawObject() {
+s32 DippingSurface::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     DrawVertexStrip(&mBottomCoord, &mPos, mControlPoints, mControlPointsEnd, mCurvePoints);
     return TRUE;
 }
 
-s32 UnkStruct_02190048::Release() {
-    if (mSegmentsEnd != 0) {
-        func_ov118_0218f6a8();
+s32 DippingSurface::Release() {
+    if (mSegmentsEnd != NULL) {
+        RemoveSegmentsFromList();
     }
     return TRUE;
 }
 
-ProcessKindRecord data_ov118_02190034 = {{func_ov118_0218f7a0, 0xc7, 0xf6}, 0};
+ProcessKindRecord gDippingSurfaceRecord = {{CreateDippingSurface, 0xc7, 0xf6}, 0};

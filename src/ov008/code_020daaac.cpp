@@ -2,8 +2,8 @@
 #include "main/code_0200da60.h"
 #include "ov008/code_020d2264.h"
 
-Process *func_ov008_020db1d8(void) {
-    return new UnkStruct_020d2264();
+Process *CreateWorldMap(void) {
+    return new WorldMap();
 }
 
 BOOL Unk020ee424A::func_ov008_020db164() {
@@ -32,12 +32,12 @@ BOOL Unk020ee424A::func_ov008_020db0f8() {
     return TRUE;
 }
 
-BOOL func_ov008_020db0c8(s32 a, s32 b, s32 *c) {
-    s32 v1;
+BOOL IsNodeOfOtherRoaming(s32 node, s32 b, s32 *c) {
+    s32 index;
 
-    for (v1 = 0; v1 < 2; v1++) {
-        if (v1 != b) {
-            if (a == c[v1]) {
+    for (index = 0; index < 2; index++) {
+        if (index != b) {
+            if (node == c[index]) {
                 return TRUE;
             }
         }
@@ -45,32 +45,32 @@ BOOL func_ov008_020db0c8(s32 a, s32 b, s32 *c) {
     return FALSE;
 }
 
-s32 func_ov008_020db0b8(s32 a, s32 b, s32 c) {
+s32 ComputeExitTableIndex(s32 a, s32 b, s32 c) {
     return c + (a * 12 + b) * 2;
 }
 
-void func_ov008_020db030(u8 *a, s32 b, s32 c, u8 *d, u8 *e, s32 *f, s32 g) {
-    s32 v1;
+void WriteRoamingExit(u8 *a, s32 b, s32 c, u8 *d, u8 *e, s32 *f, s32 g) {
+    s32 node;
     s32 v2;
 
-    v1 = e[c];
-    if (v1 == 0xff) {
+    node = e[c];
+    if (node == 0xff) {
         return;
     }
     if (g != 0) {
-        if (func_ov008_020db0c8(v1, b, f) != 0) {
+        if (IsNodeOfOtherRoaming(node, b, f) != 0) {
             return;
         }
     }
     for (v2 = 0; v2 < 2; v2++) {
-        a[v2] = d[func_ov008_020db0b8(b, c, v2)];
+        a[v2] = d[ComputeExitTableIndex(b, c, v2)];
     }
-    f[b] = v1;
+    f[b] = node;
 }
 
-void func_ov008_020daf34(u8 *a, s32 b, u8 *c, u8 *d, s32 *e, s32 f) {
+void PickRandomRoamingExit(u8 *a, s32 b, u8 *c, u8 *d, s32 *e, s32 f) {
     s32 v1;
-    s32 v2;
+    s32 count;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -78,37 +78,37 @@ void func_ov008_020daf34(u8 *a, s32 b, u8 *c, u8 *d, s32 *e, s32 f) {
     if (f != 0) {
         for (v1 = 0; v1 < 12; v1++) {
             if (d[v1] != 0xff) {
-                if (func_ov008_020db0c8(d[v1], b, e) != 0) {
+                if (IsNodeOfOtherRoaming(d[v1], b, e) != 0) {
                     d[v1] = 0xff;
                 }
             }
         }
     }
-    v2 = 0;
+    count = 0;
     for (v3 = 0; v3 < 12; v3++) {
         if (d[v3] != 0xff) {
-            v2++;
+            count++;
         }
     }
-    if (v2 == 0) {
+    if (count == 0) {
         return;
     }
-    v4 = (v2 * (AdvanceRandomAndSetCaller() & 0x7fff)) >> 15;
+    v4 = (count * (AdvanceRandomAndSetCaller() & 0x7fff)) >> 15;
     for (v5 = 0; v5 < 12; v5++) {
         if (d[v5] != 0xff) {
             if (v4 > 0) {
                 v4--;
             } else {
-                func_ov008_020db030(a, b, v5, c, d, e, 0);
+                WriteRoamingExit(a, b, v5, c, d, e, 0);
                 return;
             }
         }
     }
 }
 
-void UnkStruct_020d2264::func_ov008_020daaac() {
+void WorldMap::PickRoamingExits() {
     Unk020ee424A *p;
-    s32 v7;
+    s32 worldIndex;
     s32 w;
     s32 v1;
     s32 v6[2];
@@ -122,7 +122,7 @@ void UnkStruct_020d2264::func_ov008_020daaac() {
     s32 e;
     s32 r;
     data_ov008_020ee3d8 = data_ov008_020ee3d8 | 0x40;
-    v7 = data_02088bdc.mUnk_20;
+    worldIndex = data_02088bdc.mUnk_20;
     q = v2;
     for (i = 0; i < 2; i++) {
         for (n = 0; n < 12; n++) {
@@ -142,7 +142,7 @@ void UnkStruct_020d2264::func_ov008_020daaac() {
 
     v1 = 1;
     for (i = 0; i < 2; i++) {
-        v6[i] = data_02088bdc.mUnk_228.mUnk_00[v7][i][0];
+        v6[i] = data_02088bdc.mUnk_228.mUnk_00[worldIndex][i][0];
         s32 t1 = v6[i];
         v5[i] = t1;
         w = t1;
@@ -155,7 +155,7 @@ void UnkStruct_020d2264::func_ov008_020daaac() {
                 }
                 if (p->func_ov008_020db0f8() != 0) {
                     if (p->func_ov008_020db164() != 0) {
-                        v2[func_ov008_020db0b8(i, n, 0)] = e;
+                        v2[ComputeExitTableIndex(i, n, 0)] = e;
                         v3[i][n] = p->mUnk_00;
                         n++;
                     } else {
@@ -166,8 +166,8 @@ void UnkStruct_020d2264::func_ov008_020daaac() {
                                 break;
                             }
                             if (t->func_ov008_020db0f8() != 0 && t->func_ov008_020db164() != 0 && t->mUnk_00 != w) {
-                                v2[func_ov008_020db0b8(i, n, 0)] = e;
-                                v2[func_ov008_020db0b8(i, n, v1)] = b;
+                                v2[ComputeExitTableIndex(i, n, 0)] = e;
+                                v2[ComputeExitTableIndex(i, n, v1)] = b;
                                 v3[i][n] = t->mUnk_00;
                                 n++;
                             }
@@ -192,12 +192,12 @@ void UnkStruct_020d2264::func_ov008_020daaac() {
         if (r == -1) {
             return;
         }
-        func_ov008_020daf34(mRoamingExitIndices[r], r, v2, v3[r], v5, 1);
+        PickRandomRoamingExit(mRoamingExitIndices[r], r, v2, v3[r], v5, 1);
         return;
     }
     if (v4[0] == 1 && v4[1] == 1) {
         for (i = 0; i < 2; i++) {
-            func_ov008_020db030(mRoamingExitIndices[i], i, 0, v2, v3[i], v5, i != 0);
+            WriteRoamingExit(mRoamingExitIndices[i], i, 0, v2, v3[i], v5, i != 0);
         }
 
         return;
@@ -211,12 +211,12 @@ void UnkStruct_020d2264::func_ov008_020daaac() {
             }
         }
 
-        func_ov008_020db030(mRoamingExitIndices[r], r, 0, v2, v3[r], v5, 0);
+        WriteRoamingExit(mRoamingExitIndices[r], r, 0, v2, v3[r], v5, 0);
         r = r == 0;
-        func_ov008_020daf34(mRoamingExitIndices[r], r, v2, v3[r], v5, 1);
+        PickRandomRoamingExit(mRoamingExitIndices[r], r, v2, v3[r], v5, 1);
         return;
     }
     for (i = 0; i < 2; i++) {
-        func_ov008_020daf34(mRoamingExitIndices[i], i, v2, v3[i], v5, i != 0);
+        PickRandomRoamingExit(mRoamingExitIndices[i], i, v2, v3[i], v5, i != 0);
     }
 }

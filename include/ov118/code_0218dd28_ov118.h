@@ -16,4 +16,4 @@ void DrawVertexStrip(u16 *bottomCoord, Vector *pos, PlaneVector *controlPoints, 
                      PlaneVector *curvePoints);
 void SetVertexCoord(u16 *outCoord, s32 value);
 
-Process *func_ov118_0218f7a0(void);
+Process *CreateDippingSurface(void);

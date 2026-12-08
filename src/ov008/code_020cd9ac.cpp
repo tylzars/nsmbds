@@ -656,7 +656,7 @@ Unk020ee424A data_ov008_020e5d08[2] = {{0x9, 0x9, 0x43}, {0xff, 0x0, 0x0}};
 Unk020ee3f4 *data_ov008_020ee3f4;
 Unk020ee3b4 *data_ov008_020ee3b4;
 Unk020ee424A data_ov008_020e5bc8[2] = {{0x6, 0x11, 0x43}, {0xff, 0x0, 0x0}};
-UnkStruct_020d2264 *data_ov008_020ee3c0;
+WorldMap *data_ov008_020ee3c0;
 Unk020ee3fc data_ov008_020e68d4[5] = {{0, -0x120000, 0, -0x1c000},
                                       {13, 0x60000, 0, 0x24000},
                                       {0x10, -0x60000, 0, -0x5c000},
@@ -1862,7 +1862,7 @@ s32 WorldMapScene::TryInitOnCreate() {
     SetLightAndMaterialFromTable(0);
     mEmitterManagers.InitEmitterManagers(1);
     data_ov000_020caa38 = (UnkStruct_020a0edc *) func_02013188(0x142, this, 0, 0);
-    data_ov008_020ee3c0 = (UnkStruct_020d2264 *) CreateWithStartValues(0x13f, worldIndex, 0, 0, 0, 0);
+    data_ov008_020ee3c0 = (WorldMap *) CreateWithStartValues(0x13f, worldIndex, 0, 0, 0, 0);
     func_02013188(0x141, this, 0, 0);
     if (e == 0) {
         func_0204dad8(data_02085a50);
@@ -1935,7 +1935,7 @@ s32 WorldMapScene::DrawObject() {
         }
     }
     if (v1 != 0) {
-        data_ov008_020ee3c0->func_ov008_020d2264(data_ov008_020ee3e0);
+        data_ov008_020ee3c0->DrawWindow(data_ov008_020ee3e0);
     }
     func_0200421c(1, (data_ov008_020e6d70 + 1)[data_02088bdc.mUnk_20], 0, 0, 0, 0, 0, 0, 0, 0, 0);
     func_0200421c(2, data_ov008_020e6d70[data_02085a9c], 0, 0, 0, 0, 0, 0, 0, 0, 0);

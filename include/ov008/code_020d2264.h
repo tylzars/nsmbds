@@ -9,7 +9,7 @@
 #include "main/code_02018fb8.h"
 #include "ov008/unk_types.h"
 
-class UnkStruct_020d2264;
+class WorldMap;
 
 typedef struct Unk020d2264C {
     /* 00 */ u32 mObjectId;
@@ -38,17 +38,19 @@ public:
     /* 3d7 */ u8 pad_3d7;
 };
 
-class UnkStruct_020d2264 : public UnkStruct_020a0edc {
+// WorldMap: the object of process kind 0x13f; it loads the world's map, character and cursor models and runs one of
+// twenty state handlers chosen by mState through gWorldMapStateEnterFuncs and gWorldMapStateAdvanceFuncs.
+class WorldMap : public UnkStruct_020a0edc {
 public:
-    UnkStruct_020d2264();
-    virtual ~UnkStruct_020d2264();
+    WorldMap();
+    virtual ~WorldMap();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
     virtual s32 TryCreateModelsOrLocateTexture();
-    void func_ov008_020d2264(s32 a);
+    void DrawWindow(s32 a);
     void ApplyPathAlphaAndPolygonId(NNSG3dRS *a);
     void UpdateRevealObjects();
     void RefreshNodePointIndices(s32 a);
@@ -61,7 +63,7 @@ public:
     BOOL TryEnterAppearKinokoState();
     BOOL TryEnterRemoveKinokoState();
     BOOL TryEnterRevealPathsState(s32 a);
-    BOOL func_ov008_020d2e00();
+    BOOL TryEnterScriptedCursorOrTravelTimer();
     void AdvanceState();
     void SetState(s32 a);
     void func_ov008_020d3304();
@@ -151,9 +153,9 @@ public:
     /* 2050 */ Vector mWindowScaleAndAlpha;
     /* 2060 */ PlaneVector mScrollIndicatorOffset;
     /* 206c */ Unk020ee424A *mTakenExit;
-    /* 2070 */ void (UnkStruct_020d2264::*mStateFunc)();
+    /* 2070 */ void (WorldMap::*mStateFunc)();
     u8 ComputeRandomChoiceWrapper();
-    void func_ov008_020daaac();
+    void PickRoamingExits();
     /* 2078 */ s32 mState;
     /* 207c */ s32 mEnterPending;
     /* 2080 */ s32 mRoamingReversedOrAbsent[4];
@@ -235,12 +237,12 @@ public:
     /* 22ee */ u8 mIsRequirementMet;
     /* 22ef */ u8 mUnk_22ef;
     /* 22f0 */ u8 mIsKinokoAppearPending;
-    /* 22f1 */ u8 mUnk_22f1;
+    /* 22f1 */ u8 mKinokoIndex;
     /* 22f2 */ u8 mFocusNodeIndex;
     /* 22f3 */ u8 mFacingIndex;
     /* 22f4 */ u8 mIsMusicPending;
     /* 22f5 */ u8 mUnk_22f5;
-    /* 22f6 */ u8 mUnk_22f6;
+    /* 22f6 */ u8 mIsTreeAnimationPaused;
     /* 22f7 */ u8 mUnk_22f7;
     /* 22f8 */ u8 mIsScriptedTravelPending;
     /* 22f9 */ u8 pad_22f9;
@@ -248,11 +250,11 @@ public:
     /* 22fb */ u8 mScrollIndicatorFlags;
 };
 
-typedef void (UnkStruct_020d2264::*Unk020d2264Fn)();
+typedef void (WorldMap::*Unk020d2264Fn)();
 
-extern Unk020d2264Fn data_ov008_020ee65c[];
-extern Unk020d2264Fn data_ov008_020ee6fc[];
+extern Unk020d2264Fn gWorldMapStateEnterFuncs[];
+extern Unk020d2264Fn gWorldMapStateAdvanceFuncs[];
 
-void func_ov008_020d24b0(NNSG3dRS *a);
+void ApplyPathAlphaAndPolygonIdWrapper(NNSG3dRS *a);
 extern u32 gOnGroundObjectKinds[2];
 extern u32 gInAirEmitterKinds[2];

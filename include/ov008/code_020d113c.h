@@ -4,17 +4,17 @@
 
 class Process;
 
-class UnkStruct_020d2264;
+class WorldMap;
 class WorldMapScene;
 class WorldMapCamera;
 
 extern s32 gWorldMapCameraShakeDirections[8][2];
 
 extern s32 gSineByDegree[450];
-extern u32 data_ov008_020e952c[];
+extern u32 gBuildingEmitterKinds[];
 
 WorldMapScene *CreateWorldMapScene(void);
 Process *func_ov008_020d1f98(void);
-void func_ov008_020d2024(UnkStruct_020d2264 *a, s32 b);
+void func_ov008_020d2024(WorldMap *a, s32 b);
 BOOL func_ov008_020d20ac(void);
 void func_ov008_020d21d0(s32 a, s32 b);

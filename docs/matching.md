@@ -11,7 +11,7 @@
   declarations and statements in another order: drop volatile reads and casts first, then order the declarations and the
   statements together (ReactiveObject::func_ov000_0209a23c).
 - A function pointer, table or array with the wrong extent (one array that is really two, a bound missing from a
-  declaration) moves loads in and out of loops (UnkStruct_020d2264::func_v0).
+  declaration) moves loads in and out of loops (WorldMap::func_v0).
 - A frame whose push leaves the stack 4 bytes off 8 is padded with `sub sp, sp, #4`.
 
 ## Registers And Declaration Order
@@ -54,7 +54,7 @@
 - A byte set from a constant and counted down in r4 ahead of the temporaries around it -> the first declaration of the
   function (TallyScreen::func_v0).
 - Counters and flags that keep one register across several loops -> one function-level variable for all of them
-  (UnkStruct_020d2264::func_v0, UnkStruct_020d2264::func_v9, func_ov023_0213d53c).
+  (WorldMap::func_v0, WorldMap::func_v9, func_ov023_0213d53c).
 - A second loop's pointer in a lower register than the first loop's counters, other saved registers rotated -> one
   pointer variable for both loops, declared outside them (SPLEmitter_Update, UnkStruct_0218e194::func_v20).
 - Two later loops whose counter sits after the halfword stepped beside it, the first loop's counter shared with them ->
@@ -737,7 +737,7 @@
   the type of the compare and drop the cast, also when the cast names the local's own type (func_0200b104).
 - A pointer passed as `(s32) p` to a parameter that should be a pointer, or the address of a loop's local built before
   each call with `add r3, sp, #n` -> the parameter is a pointer, not an s32 that gets a cast
-  (UnkStruct_020d2264::func_v0, WorldMapScene::DrawEntries).
+  (WorldMap::func_v0, WorldMapScene::DrawEntries).
 - Two tables four bytes apart, both indexed with the stride of one class -> two members of one array of that class; use
   its setter, `data_ov000_020cc14c[a].func_ov000_020a8de8_inline(x, y)`, the whole expression written as both arguments
   (func_ov000_020bffdc, LoadSubScreenGraphics, func_0201df90).
@@ -813,7 +813,7 @@
   direct index folds the offset into the literal -> an inline that returns the entry's address, `f(c)->y`
   (TileMapView::UpdateScrollBounds).
 - A member's address at a small offset in each turn of a loop stepped in a pointer of its own -> the address from a
-  static inline that takes the element (`&p->m`), `add r1, r8, #4` at each use (UnkStruct_020d2264::func_v15), or an
+  static inline that takes the element (`&p->m`), `add r1, r8, #4` at each use (WorldMap::func_v15), or an
   element pointer used for that argument only (Wiggler::func_v15).
 - A call's last address sum made without a copy (`add r0, r0, r7; add r1, r0, #2`, not `mov r1, r0` first) and the value
   moved to r0 after it -> a static inline that takes the address first and the value second and swaps them in its call
@@ -992,7 +992,7 @@
 - A matrix row copied with one direct load and then `add rX, this, #k` for the other two -> a `Vec3 *` to the row and
   three member stores (StartHangAnimationBySpeedSign, AdvanceHang, SlotPlayer::func_v42).
 - An array element's address stepped in a register of its own, two more spilled words around it -> a `Vec3 *` to the
-  element and three member stores (UnkStruct_020d2264::func_v9).
+  element and three member stores (WorldMap::func_v9).
 - Objects built from two sums whose members are read in member order -> the sums in locals first, then the constructor
   call (RockingMushroom::RefreshLines).
 - Sums that go into a class object -> each coordinate a local computed before the constructor call, and a choice between

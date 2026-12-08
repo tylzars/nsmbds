@@ -229,7 +229,7 @@ extern u8 gTravelingRockingMushroomRecord[];
 extern u8 data_ov107_0218a870[];
 extern u8 gWTutaRecord[];
 extern u8 gShiftingLiftRecord[];
-extern u8 data_ov118_02190034[];
+extern u8 gDippingSurfaceRecord[];
 extern u8 data_ov116_0218efc0[];
 extern u8 data_ov060_021734e0[];
 extern u8 data_ov010_02127478[];
@@ -349,7 +349,7 @@ extern u8 data_ov004_020ccd30[];
 extern u8 gCourseCameraRecord[];
 extern u8 data_ov008_020e59a8[];
 extern u8 data_ov008_020e58d0[];
-extern u8 data_ov008_020e9520[];
+extern u8 gWorldMapRecord[];
 extern u8 data_ov008_020e98cc[];
 extern u8 data_ov008_020e9990[];
 extern u8 data_ov008_020e8bec[];
@@ -619,7 +619,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov107_0218a870,
                             gWTutaRecord,
                             gShiftingLiftRecord,
-                            data_ov118_02190034,
+                            gDippingSurfaceRecord,
                             data_ov116_0218efc0,
                             data_ov060_021734e0,
                             data_ov010_02127478,
@@ -739,7 +739,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             gCourseCameraRecord,
                             data_ov008_020e59a8,
                             data_ov008_020e58d0,
-                            data_ov008_020e9520,
+                            gWorldMapRecord,
                             data_ov008_020e98cc,
                             data_ov008_020e9990,
                             data_ov008_020e8bec,
