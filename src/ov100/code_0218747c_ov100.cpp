@@ -16,21 +16,21 @@
 
 inline Vector::Vector() {}
 
-Process *func_ov100_02187abc(void) {
-    return new UnkStruct_02189664();
+Process *CreateRLift(void) {
+    return new RLift();
 }
 
-BOOL func_ov100_02187a88(void) {
+BOOL LoadRLiftFilesAndResetNextZIndex(void) {
     func_02009c64(0x5bf, 0);
     func_02009c64(0x5be, 0);
     return ResetNextZIndex();
 }
 
-s32 UnkStruct_02189664::TryCreateModelsOrLocateTexture() {
-    return mUnk_3f4.InitModelRenderObject(FindSlotFileData(gFileIdsOv100[mUnk_56f & 1]), 0, 0) != 0;
+s32 RLift::TryCreateModelsOrLocateTexture() {
+    return mRLiftNsbmd.InitModelRenderObject(FindSlotFileData(gRLiftFileIds[mKind & 1]), 0, 0) != 0;
 }
 
-BOOL UnkStruct_02189664::SetCurrentFunc(Unk02189664Fn newFunc, s32 b) {
+BOOL RLift::SetCurrentFunc(Unk02189664Fn newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -43,47 +43,47 @@ BOOL UnkStruct_02189664::SetCurrentFunc(Unk02189664Fn newFunc, s32 b) {
     return TRUE;
 }
 
-const u32 gFileIdsOv100[2] = {0x5bf, 0x5be};
+const u32 gRLiftFileIds[2] = {0x5bf, 0x5be};
 
-void UnkStruct_02189664::AdvanceCurrentFunc(s32 a) {
+void RLift::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-BOOL UnkStruct_02189664::func_ov100_021878ac(s32 a) {
+BOOL RLift::AdvanceHoldThenSpin(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
     } else if (mCurrentFuncStep != -1) {
-        mUnk_56d--;
-        if (mUnk_56d == 0) {
-            SetCurrentFunc(&UnkStruct_02189664::func_ov100_02187814, 0);
+        mHoldTimer--;
+        if (mHoldTimer == 0) {
+            SetCurrentFunc(&RLift::AdvanceSpinThenHold, 0);
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_02189664::func_ov100_02187814(s32 a) {
+BOOL RLift::AdvanceSpinThenHold(s32 a) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
-        mUnk_56e = 0x40;
+        mSpinTimer = 0x40;
     } else if (mCurrentFuncStep == -1) {
         mRotation.mAngleZ = mRotation.mAngleZ & -0x8000;
     } else {
         mRotation.mAngleZ = mRotation.mAngleZ + 0x200;
-        mUnk_56e--;
-        if (mUnk_56e == 0) {
-            mUnk_56d = 0x60;
-            SetCurrentFunc(&UnkStruct_02189664::func_ov100_021878ac, 0);
+        mSpinTimer--;
+        if (mSpinTimer == 0) {
+            mHoldTimer = 0x60;
+            SetCurrentFunc(&RLift::AdvanceHoldThenSpin, 0);
         }
     }
     return TRUE;
 }
 
-s32 UnkStruct_02189664::TryInitOnCreate() {
-    u32 v1 = mUnk_08 & 1;
-    mUnk_56f = v1;
+s32 RLift::TryInitOnCreate() {
+    u32 kind = mUnk_08 & 1;
+    mKind = kind;
     if (UnkStruct_021256bc::TryInitOnCreate() == 0) {
         return FALSE;
     }
@@ -93,41 +93,41 @@ s32 UnkStruct_02189664::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    s32 v2 = -((v1 + 1) * 4) << 15;
-    mUnk_484[0].SetupFromArgs(this, 0, 0, 0x8000, -(v2 - 0x4000), v2 - 0x4000, 0, 0, 0);
-    mUnk_484[0].AddToList();
-    mUnk_484[1].SetupFromArgs(this, 0, 0, 0x8000, -(v2 - 0x4000), v2 - 0x4000, -0x8000, 0, 0);
-    mUnk_484[1].AddToList();
+    s32 v2 = -((kind + 1) * 4) << 15;
+    mLines[0].SetupFromArgs(this, 0, 0, 0x8000, -(v2 - 0x4000), v2 - 0x4000, 0, 0, NULL);
+    mLines[0].AddToList();
+    mLines[1].SetupFromArgs(this, 0, 0, 0x8000, -(v2 - 0x4000), v2 - 0x4000, -0x8000, 0, NULL);
+    mLines[1].AddToList();
     mRotation.mAngleZ = 0;
-    mUnk_56d = 0x40;
+    mHoldTimer = 0x40;
     mCurrentFunc = 0;
-    SetCurrentFunc(&UnkStruct_02189664::func_ov100_021878ac, 0);
+    SetCurrentFunc(&RLift::AdvanceHoldThenSpin, 0);
     return TRUE;
 }
 
-BOOL UnkStruct_02189664::AdvanceNormalState() {
+BOOL RLift::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
-    u16 v1 = mRotation.mAngleZ;
-    mUnk_484[0].mAngle = v1;
-    mUnk_484[1].mAngle = v1 + 0x8000;
-    mUnk_484[0].RefreshPointsFromOwner();
-    mUnk_484[1].RefreshPointsFromOwner();
+    u16 angle = mRotation.mAngleZ;
+    mLines[0].mAngle = angle;
+    mLines[1].mAngle = angle + 0x8000;
+    mLines[0].RefreshPointsFromOwner();
+    mLines[1].RefreshPointsFromOwner();
     RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 
-s32 UnkStruct_02189664::DrawObject() {
+s32 RLift::DrawObject() {
     func_02044814(&data_0208b6e8, mPos.x, mPos.y, mPos.z);
     func_0204485c(&data_0208b6e8, mRotation.mAngleZ);
-    mUnk_3f4.mDrawMatrix = data_0208b6e8;
-    mUnk_3f4.DrawWithScale(&mScale);
+    mRLiftNsbmd.mDrawMatrix = data_0208b6e8;
+    mRLiftNsbmd.DrawWithScale(&mScale);
     return TRUE;
 }
 
-s32 UnkStruct_02189664::Release() {
-    mUnk_484[0].RemoveFromList();
-    mUnk_484[1].RemoveFromList();
+s32 RLift::Release() {
+    mLines[0].RemoveFromList();
+    mLines[1].RemoveFromList();
     return TRUE;
 }
 
-ProcessKindRecord data_ov100_02189650 = {{func_ov100_02187abc, 0xa4, 0xcb}, func_ov100_02187a88};
+ProcessKindRecord gRLiftRecord = {{CreateRLift, 0xa4, 0xcb}, LoadRLiftFilesAndResetNextZIndex};

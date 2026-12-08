@@ -32,34 +32,35 @@ public:
     /* 4d1 */ u8 pad_4d1[3];
 };
 
-class UnkStruct_02178264;
+class FingerTarget;
 
-typedef BOOL (UnkStruct_02178264::*Unk02178264Fn)(s32);
+typedef BOOL (FingerTarget::*Unk02178264Fn)(s32);
 
 class Collider;
 
-class UnkStruct_02178264 : public ReactiveObject {
+// FingerTarget: stores its position in data_ov000_020ca918 and sets data_ov000_020ca874, which Finger reads.
+class FingerTarget : public ReactiveObject {
 public:
-    UnkStruct_02178264();
-    virtual ~UnkStruct_02178264();
+    FingerTarget();
+    virtual ~FingerTarget();
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    BOOL func_ov071_02177cb0(s32 a);
-    BOOL func_ov071_02177d48(s32 a);
+    BOOL AdvanceHoldShownThenPatrol(s32 a);
+    BOOL AdvancePatrolHidden(s32 a);
     void AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk02178264Fn a, s32 b);
 
     /* 3f4 */ Vector mUnk_3f4;
     /* 404 */ Unk02178264Fn mCurrentFunc;
     /* 40c */ Unk02178264Fn mPrevFunc;
-    /* 414 */ s32 mUnk_414;
-    /* 418 */ s32 mUnk_418;
+    /* 414 */ s32 mLimitMin;
+    /* 418 */ s32 mLimitMax;
     /* 41c */ s32 mUnk_41c;
     /* 420 */ s32 mUnk_420;
-    /* 424 */ s16 mUnk_424;
+    /* 424 */ s16 mHoldTimer;
     /* 426 */ u8 pad_426[6];
     /* 42c */ u8 mUnk_42c;
     /* 42d */ u8 pad_42d[3];
@@ -210,8 +211,8 @@ extern const s16 gRotationPerCallFast[];
 extern const s16 gRotationLimitSlow[];
 extern const u16 gImageSequenceNormal[];
 extern const u16 gImageSequenceRotate[];
-extern const s32 data_ov071_02179280[];
-extern const ColliderParams data_ov071_02179288;
+extern const s32 gFingerTargetVelocityX[];
+extern const ColliderParams gFingerTargetColliderParams;
 extern const u16 data_ov071_021792a4[];
 extern const s16 data_ov071_021792a8[];
 extern const s16 data_ov071_021792ac[];

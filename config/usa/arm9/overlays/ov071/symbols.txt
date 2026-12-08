@@ -43,20 +43,20 @@ _ZN6FingerD1Ev kind:function(arm,size=0x68) addr:0x02177b7c
 _ZN6FingerC1Ev kind:function(arm,size=0x70) addr:0x02177be4
 _Z15LoadFingerFilesv kind:function(arm,size=0x30) addr:0x02177c54
 _Z19func_ov071_02177c84v kind:function(arm,size=0x2c) addr:0x02177c84
-_ZN18UnkStruct_0217826419func_ov071_02177cb0Ei kind:function(arm,size=0x98) addr:0x02177cb0
-_ZN18UnkStruct_0217826419func_ov071_02177d48Ei kind:function(arm,size=0xc4) addr:0x02177d48
-_ZN18UnkStruct_0217826427AdvanceCurrentFuncOrDefaultEi kind:function(arm,size=0x68) addr:0x02177e0c
-_ZN18UnkStruct_0217826414SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xf4) addr:0x02177e74
-_ZN18UnkStruct_0217826418AdvanceNormalStateEv kind:function(arm,size=0x68) addr:0x02177f68
-_ZN18UnkStruct_0217826424ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function(arm,size=0x5c) addr:0x02177fd0
-_ZN18UnkStruct_0217826410DrawObjectEv kind:function(arm,size=0x74) addr:0x0217802c
-_ZN18UnkStruct_0217826415TryInitOnCreateEv kind:function(arm,size=0xd4) addr:0x021780a0
-_ZN18UnkStruct_0217826430TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x8) addr:0x02178174
-_ZN18UnkStruct_02178264D0Ev kind:function(arm,size=0x78) addr:0x0217817c
-_ZN18UnkStruct_02178264D1Ev kind:function(arm,size=0x70) addr:0x021781f4
-_ZN18UnkStruct_02178264C1Ev kind:function(arm,size=0xd0) addr:0x02178264
-_Z19func_ov071_02178334v kind:function(arm,size=0x1c) addr:0x02178334
-_Z19func_ov071_02178350v kind:function(arm,size=0x28) addr:0x02178350
+_ZN12FingerTarget26AdvanceHoldShownThenPatrolEi kind:function(arm,size=0x98) addr:0x02177cb0
+_ZN12FingerTarget19AdvancePatrolHiddenEi kind:function(arm,size=0xc4) addr:0x02177d48
+_ZN12FingerTarget27AdvanceCurrentFuncOrDefaultEi kind:function(arm,size=0x68) addr:0x02177e0c
+_ZN12FingerTarget14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xf4) addr:0x02177e74
+_ZN12FingerTarget18AdvanceNormalStateEv kind:function(arm,size=0x68) addr:0x02177f68
+_ZN12FingerTarget24ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function(arm,size=0x5c) addr:0x02177fd0
+_ZN12FingerTarget10DrawObjectEv kind:function(arm,size=0x74) addr:0x0217802c
+_ZN12FingerTarget15TryInitOnCreateEv kind:function(arm,size=0xd4) addr:0x021780a0
+_ZN12FingerTarget30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x8) addr:0x02178174
+_ZN12FingerTargetD0Ev kind:function(arm,size=0x78) addr:0x0217817c
+_ZN12FingerTargetD1Ev kind:function(arm,size=0x70) addr:0x021781f4
+_ZN12FingerTargetC1Ev kind:function(arm,size=0xd0) addr:0x02178264
+_Z28LoadFingerTargetObjVramFilesv kind:function(arm,size=0x1c) addr:0x02178334
+_Z18CreateFingerTargetv kind:function(arm,size=0x28) addr:0x02178350
 _ZN8KabochanD1Ev kind:function(arm,size=0x78) addr:0x02178378 weak
 _ZN8KabochanD0Ev kind:function(arm,size=0x80) addr:0x021783f0 weak
 _ZN8Kabochan7ReleaseEv kind:function(arm,size=0x8) addr:0x02178470
@@ -94,8 +94,8 @@ gAccelPerCallHorizontalDiagonal kind:data(any) addr:0x021791e0
 gMaxSpeedHorizontal kind:data(any) addr:0x02179208
 gMaxSpeedHorizontalDiagonal kind:data(any) addr:0x02179230
 gAccelPerCallVertical kind:data(word[10]) addr:0x02179258
-data_ov071_02179280 kind:data(any) addr:0x02179280
-data_ov071_02179288 kind:data(word[7]) addr:0x02179288
+gFingerTargetVelocityX kind:data(any) addr:0x02179280
+gFingerTargetColliderParams kind:data(word[7]) addr:0x02179288
 data_ov071_021792a4 kind:data(any) addr:0x021792a4
 data_ov071_021792a8 kind:data(any) addr:0x021792a8
 data_ov071_021792ac kind:data(any) addr:0x021792ac
@@ -118,7 +118,7 @@ data_ov071_021795d0 kind:data(any) addr:0x021795d0 ambiguous
 @3433 kind:data(any) addr:0x021796f8 local
 @3474 kind:data(any) addr:0x02179700 local
 @3371 kind:data(any) addr:0x02179708 local
-data_ov071_02179710 kind:data(any) addr:0x02179710 ambiguous
+gFingerTargetRecord kind:data(any) addr:0x02179710 ambiguous
 @3689 kind:data(any) addr:0x02179830 local
 @3675 kind:data(any) addr:0x02179838 local
 @3753 kind:data(any) addr:0x02179840 local
@@ -135,5 +135,5 @@ data_ov071_021799a8 kind:bss addr:0x021799a8
 data_ov071_021799b0 kind:bss(size=0x8) addr:0x021799b0
 gKabochanTexPlttBase kind:bss(size=0x2) addr:0x021799b8
 _ZTV6Finger kind:data(word[69]) addr:0x021795dc
-_ZTV18UnkStruct_02178264 kind:data(word[69]) addr:0x0217971c
+_ZTV12FingerTarget kind:data(word[69]) addr:0x0217971c
 _ZTV8Kabochan kind:data(any) addr:0x0217988c

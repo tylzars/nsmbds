@@ -53,19 +53,19 @@ _ZN10SquareLift15TryInitOnCreateEv kind:function(arm,size=0x70) addr:0x021872cc
 _ZN10SquareLift30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x40) addr:0x0218733c
 _Z19LoadSquareLiftNsbmdv kind:function(arm,size=0x24) addr:0x0218737c
 _Z19func_ov100_021873a0v kind:function(arm,size=0xdc) addr:0x021873a0
-_ZN18UnkStruct_02189664D1Ev kind:function(arm,size=0x94) addr:0x0218747c weak
-_ZN18UnkStruct_02189664D0Ev kind:function(arm,size=0x9c) addr:0x02187510 weak
-_ZN18UnkStruct_021896647ReleaseEv kind:function(arm,size=0x30) addr:0x021875ac
-_ZN18UnkStruct_0218966410DrawObjectEv kind:function(arm,size=0x70) addr:0x021875dc
-_ZN18UnkStruct_0218966418AdvanceNormalStateEv kind:function(arm,size=0x6c) addr:0x0218764c
-_ZN18UnkStruct_0218966415TryInitOnCreateEv kind:function(arm,size=0x15c) addr:0x021876b8
-_ZN18UnkStruct_0218966419func_ov100_02187814Ei kind:function(arm,size=0x98) addr:0x02187814
-_ZN18UnkStruct_0218966419func_ov100_021878acEi kind:function(arm,size=0x78) addr:0x021878ac
-_ZN18UnkStruct_0218966418AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x02187924
-_ZN18UnkStruct_0218966414SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x02187960
-_ZN18UnkStruct_0218966430TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x44) addr:0x02187a44
-_Z19func_ov100_02187a88v kind:function(arm,size=0x34) addr:0x02187a88
-_Z19func_ov100_02187abcv kind:function(arm,size=0x74) addr:0x02187abc
+_ZN5RLiftD1Ev kind:function(arm,size=0x94) addr:0x0218747c weak
+_ZN5RLiftD0Ev kind:function(arm,size=0x9c) addr:0x02187510 weak
+_ZN5RLift7ReleaseEv kind:function(arm,size=0x30) addr:0x021875ac
+_ZN5RLift10DrawObjectEv kind:function(arm,size=0x70) addr:0x021875dc
+_ZN5RLift18AdvanceNormalStateEv kind:function(arm,size=0x6c) addr:0x0218764c
+_ZN5RLift15TryInitOnCreateEv kind:function(arm,size=0x15c) addr:0x021876b8
+_ZN5RLift19AdvanceSpinThenHoldEi kind:function(arm,size=0x98) addr:0x02187814
+_ZN5RLift19AdvanceHoldThenSpinEi kind:function(arm,size=0x78) addr:0x021878ac
+_ZN5RLift18AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x02187924
+_ZN5RLift14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x02187960
+_ZN5RLift30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x44) addr:0x02187a44
+_Z32LoadRLiftFilesAndResetNextZIndexv kind:function(arm,size=0x34) addr:0x02187a88
+_Z11CreateRLiftv kind:function(arm,size=0x74) addr:0x02187abc
 _ZN10KaitenWakuD1Ev kind:function(arm,size=0x94) addr:0x02187b30 weak
 _ZN10KaitenWakuD0Ev kind:function(arm,size=0x9c) addr:0x02187bc4 weak
 _ZN10KaitenWaku7ReleaseEv kind:function(arm,size=0x8) addr:0x02187c60
@@ -103,7 +103,7 @@ data_ov100_02188eb0 kind:data(any) addr:0x02188eb0
 data_ov100_02188eb8 kind:data(word[12]) addr:0x02188eb8
 data_ov100_02188ee8 kind:data(any) addr:0x02188ee8
 data_ov100_02188ef0 kind:data(word[16]) addr:0x02188ef0
-gFileIdsOv100 kind:data(word[2]) addr:0x02188f30
+gRLiftFileIds kind:data(word[2]) addr:0x02188f30
 gKaitenAmiRotationSteps kind:data(any) addr:0x02188f38
 gKaitenWakuRotationSteps kind:data(any) addr:0x02188f3c
 gCarriedDepths kind:data(any) addr:0x02188f40
@@ -145,7 +145,7 @@ data_ov100_02189518 kind:data(any) addr:0x02189518 ambiguous
 @3377 kind:data(any) addr:0x02189638 local
 @3364 kind:data(any) addr:0x02189640 local
 @3348 kind:data(any) addr:0x02189648 local
-data_ov100_02189650 kind:data(any) addr:0x02189650 ambiguous
+gRLiftRecord kind:data(any) addr:0x02189650 ambiguous
 @3589 kind:data(any) addr:0x02189770 local
 @3591 kind:data(any) addr:0x02189778 local
 gKaitenAmiRecord kind:data(any) addr:0x02189780 ambiguous
@@ -156,5 +156,5 @@ gDefaultFuncEntryOv100 kind:bss(size=0x8) addr:0x021899c8
 _ZTV8RectLift kind:data(word[69]) addr:0x021892e4
 _ZTV7TriLift kind:data(word[69]) addr:0x02189404
 _ZTV10SquareLift kind:data(word[69]) addr:0x02189524
-_ZTV18UnkStruct_02189664 kind:data(word[69]) addr:0x0218965c
+_ZTV5RLift kind:data(word[69]) addr:0x0218965c
 _ZTV10KaitenWaku kind:data(word[69]) addr:0x02189798

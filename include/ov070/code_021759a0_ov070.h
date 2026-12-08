@@ -4,6 +4,6 @@
 
 class Process;
 
-BOOL func_ov070_02175db4(void);
-Process *func_ov070_02175dc0(void);
+BOOL LoadKeronpaFilesWrapper(void);
+Process *CreateKeronpaCreator(void);
 BOOL LoadKeronpaAndKeronpaBodyFiles(void);

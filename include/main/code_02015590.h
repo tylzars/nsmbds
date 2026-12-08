@@ -6,10 +6,10 @@ struct Unk020148b4C;
 class Unk02015258;
 class TextRenderer;
 class UnkStruct_02016614;
-class UnkStruct_020170ac;
+class EntryParser;
 struct Unk02057268;
 
-u32 ReadEntryIntoBuffer(UnkStruct_020170ac *a, UnkStruct_02016614 *b, void *c, s32 *d);
+u32 ReadEntryIntoBuffer(EntryParser *a, UnkStruct_02016614 *b, void *c, s32 *d);
 void SetCanvasTileRecords(Unk02015258 *a, const Unk020148b4C *b, s32 c);
 s32 MeasureCanvasLineWidth(Unk02015258 *a, s32 b);
 u32 CountCanvasLines(Unk02015258 *a);

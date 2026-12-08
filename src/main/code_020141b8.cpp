@@ -228,29 +228,29 @@ u8 ReadByte(void *a) {
     return *(u8 *) a;
 }
 
-UnkStruct_020170ac::UnkStruct_020170ac() {
+EntryParser::EntryParser() {
     mEntryIndex = -1;
     mEntryOffset = 0;
     mEntrySize = 0;
     mFileData = 0;
     MI_CpuFill8(&mUnk_08, 0, 4);
     MI_CpuFill8(&mUnk_14, 0, 0x20);
-    MI_CpuFill8(&mUnk_34, 0, 0x14);
-    MI_CpuFill8(&mUnk_48, 0, 0xc);
+    MI_CpuFill8(&mEntryTableTag, 0, 0x14);
+    MI_CpuFill8(&mEntryDataTag, 0, 0xc);
 }
 
-UnkStruct_020170ac::~UnkStruct_020170ac() {}
+EntryParser::~EntryParser() {}
 
-bool UnkStruct_020170ac::ParseEntry(UnkStruct_02016614 *a, void *b, s32 *c) {
+bool EntryParser::ParseEntry(UnkStruct_02016614 *a, void *b, s32 *c) {
     bool r;
 
     SetupFileData(b, c);
-    r = func_02016e98() & 1;
+    r = TryReadHeader() & 1;
     if (r) {
-        r = r & func_02016dc8();
+        r = r & TryReadEntryTable();
     }
     if (r) {
-        r = r & func_02016d70();
+        r = r & TryReadEntryData();
     }
     if (r) {
         r = r & ReadEntryOffsetAndSize();
@@ -261,18 +261,18 @@ bool UnkStruct_020170ac::ParseEntry(UnkStruct_02016614 *a, void *b, s32 *c) {
     return r;
 }
 
-void UnkStruct_020170ac::SetupFileData(void *a, s32 *b) {
+void EntryParser::SetupFileData(void *a, s32 *b) {
     mEntryIndex = *b;
     MI_CpuFill8(&mUnk_08, 0, 4);
     mEntryOffset = 0;
     mEntrySize = 0;
     MI_CpuFill8(&mUnk_14, 0, 0x20);
-    MI_CpuFill8(&mUnk_34, 0, 0x14);
-    MI_CpuFill8(&mUnk_48, 0, 0xc);
+    MI_CpuFill8(&mEntryTableTag, 0, 0x14);
+    MI_CpuFill8(&mEntryDataTag, 0, 0xc);
     mFileData = (u8 *) a;
 }
 
-bool UnkStruct_020170ac::func_02016e98() {
+bool EntryParser::TryReadHeader() {
     BOOL a, b, c;
 
     MI_CpuCopy8(mFileData, &mUnk_14, 0x20);
@@ -291,13 +291,13 @@ bool UnkStruct_020170ac::func_02016e98() {
     return false;
 }
 
-BOOL UnkStruct_020170ac::func_02016dc8() {
+BOOL EntryParser::TryReadEntryTable() {
     u32 a;
     u32 b;
     u32 c;
-    MI_CpuCopy8(mFileData + 32, &mUnk_34, 20);
-    mUnk_34 = func_02017134(&mUnk_34);
-    mUnk_38 = ReadWord(&mUnk_38);
+    MI_CpuCopy8(mFileData + 32, &mEntryTableTag, 20);
+    mEntryTableTag = func_02017134(&mEntryTableTag);
+    mEntryTableSize = ReadWord(&mEntryTableSize);
     mEntryCount = ReadHalfword(&mEntryCount);
     mUnk_3e = ReadHalfword(&mUnk_3e);
     mUnk_40 = ReadHalfword(&mUnk_40);
@@ -305,20 +305,20 @@ BOOL UnkStruct_020170ac::func_02016dc8() {
     a = mEntryIndex < mEntryCount;
     b = mUnk_3e == 4;
     c = mUnk_40 == 0;
-    if (mUnk_34 == 0x494e4631 && a && b && c) {
+    if (mEntryTableTag == 0x494e4631 && a && b && c) {
         return 1;
     }
     return 0;
 }
 
-BOOL UnkStruct_020170ac::func_02016d70() {
-    MI_CpuCopy8(mFileData + 32 + mUnk_38, &mUnk_48, 12);
-    mUnk_48 = func_02017134(&mUnk_48);
-    mUnk_4c = ReadWord(&mUnk_4c);
-    return mUnk_48 == 0x44415431;
+BOOL EntryParser::TryReadEntryData() {
+    MI_CpuCopy8(mFileData + 32 + mEntryTableSize, &mEntryDataTag, 12);
+    mEntryDataTag = func_02017134(&mEntryDataTag);
+    mEntryDataSize = ReadWord(&mEntryDataSize);
+    return mEntryDataTag == 0x44415431;
 }
 
-s32 UnkStruct_020170ac::ReadEntryOffsetAndSize() {
+s32 EntryParser::ReadEntryOffsetAndSize() {
     u32 v[2];
     s32 i = mEntryIndex;
     u32 o = i * 4 + 16;
@@ -326,7 +326,7 @@ s32 UnkStruct_020170ac::ReadEntryOffsetAndSize() {
     MI_CpuCopy8(mFileData + 32 + o, v, a ? 4 : 8);
     mEntryOffset = ReadWord(&v[0]);
     if (a) {
-        mEntrySize = mUnk_4c - (mEntryOffset + 8);
+        mEntrySize = mEntryDataSize - (mEntryOffset + 8);
     } else {
         mEntrySize = ReadWord(&v[1]) - mEntryOffset;
     }
@@ -334,8 +334,8 @@ s32 UnkStruct_020170ac::ReadEntryOffsetAndSize() {
     return 1;
 }
 
-u8 UnkStruct_020170ac::CopyEntryToBuffer(UnkStruct_02016614 *a) {
-    return a->CopyText(mFileData + 32 + mUnk_38 + (mEntryOffset + 8));
+u8 EntryParser::CopyEntryToBuffer(UnkStruct_02016614 *a) {
+    return a->CopyText(mFileData + 32 + mEntryTableSize + (mEntryOffset + 8));
 }
 
 Unk02016c7c *InitCharacterAt(Unk02016c7c *a, u16 *b) {
@@ -647,7 +647,7 @@ u8 *UnkStruct_02016258::GetTextBuffer() {
     return (u8 *) mUnk_24;
 }
 
-u32 ReadEntryIntoBuffer(UnkStruct_020170ac *a, UnkStruct_02016614 *b, void *c, s32 *d) {
+u32 ReadEntryIntoBuffer(EntryParser *a, UnkStruct_02016614 *b, void *c, s32 *d) {
     u32 r = 0;
     u32 n = b->GetTextBufferSize();
     MI_CpuFill8(b->GetTextBuffer(), r, n);
@@ -1306,7 +1306,7 @@ Unk02057268 *GetSecondFont(void) {
     return &data_02089524.mUnk_00[1];
 }
 
-UnkStruct_020170ac *GetEntryParser(void) {
+EntryParser *GetEntryParser(void) {
     return &data_02089524.mUnk_18;
 }
 

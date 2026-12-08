@@ -137,7 +137,7 @@ extern u8 data_ov121_0218dfa8[];
 extern u8 data_ov121_0218e1f0[];
 extern u8 gTiltingMushroomRecord[];
 extern u8 gSecondFSnakeRecord[];
-extern u8 data_ov070_02177488[];
+extern u8 gKeronpaCreatorRecord[];
 extern u8 gKeronpaRecord[];
 extern u8 data_ov070_02177740[];
 extern u8 gBilikyuRecord[];
@@ -183,7 +183,7 @@ extern u8 data_ov026_0213d878[];
 extern u8 data_ov058_02173680[];
 extern u8 gObjE3RingRecord[];
 extern u8 data_ov071_021795d0[];
-extern u8 data_ov071_02179710[];
+extern u8 gFingerTargetRecord[];
 extern u8 gCrowCreatorRecord[];
 extern u8 gGabonRecord[];
 extern u8 data_ov082_0217b928[];
@@ -194,7 +194,7 @@ extern u8 data_ov054_0216e2b0[];
 extern u8 data_ov010_02125904[];
 extern u8 data_ov010_02125a4c[];
 extern u8 data_ov010_02125a58[];
-extern u8 data_ov100_02189650[];
+extern u8 gRLiftRecord[];
 extern u8 data_ov010_02125dd8[];
 extern u8 data_ov010_02125f34[];
 extern u8 data_ov010_02125f28[];
@@ -263,7 +263,7 @@ extern u8 gFlagRampRecord[];
 extern u8 gMirroredLinePairRecord[];
 extern u8 gSunaSurfaceRecord[];
 extern u8 data_ov098_02189718[];
-extern u8 data_ov099_02186370[];
+extern u8 gPuyoLiftRecord[];
 extern u8 data_ov101_02187468[];
 extern u8 gBurner1x6Record[];
 extern u8 data_ov012_02132494[];
@@ -527,7 +527,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov121_0218e1f0,
                             gTiltingMushroomRecord,
                             gSecondFSnakeRecord,
-                            data_ov070_02177488,
+                            gKeronpaCreatorRecord,
                             gKeronpaRecord,
                             data_ov070_02177740,
                             gBilikyuRecord,
@@ -573,7 +573,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov058_02173680,
                             gObjE3RingRecord,
                             data_ov071_021795d0,
-                            data_ov071_02179710,
+                            gFingerTargetRecord,
                             gCrowCreatorRecord,
                             gGabonRecord,
                             data_ov082_0217b928,
@@ -584,7 +584,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov010_02125904,
                             data_ov010_02125a4c,
                             data_ov010_02125a58,
-                            data_ov100_02189650,
+                            gRLiftRecord,
                             data_ov010_02125dd8,
                             data_ov010_02125f34,
                             data_ov010_02125f28,
@@ -653,7 +653,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             gMirroredLinePairRecord,
                             gSunaSurfaceRecord,
                             data_ov098_02189718,
-                            data_ov099_02186370,
+                            gPuyoLiftRecord,
                             data_ov101_02187468,
                             gBurner1x6Record,
                             data_ov012_02132494,

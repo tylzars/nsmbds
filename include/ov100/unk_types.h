@@ -129,30 +129,31 @@ public:
     /* 534 */ AngleLine mUnk_534[4];
 };
 
-class UnkStruct_02189664;
+class RLift;
 
-typedef BOOL (UnkStruct_02189664::*Unk02189664Fn)(s32);
+typedef BOOL (RLift::*Unk02189664Fn)(s32);
 
-class UnkStruct_02189664 : public UnkStruct_021256bc {
+// RLift: r_lift_S and r_lift_L are the stems of the two model files /enemy/r_lift_S.nsbmd and r_lift_L.nsbmd it loads.
+class RLift : public UnkStruct_021256bc {
 public:
-    virtual ~UnkStruct_02189664() {}
+    virtual ~RLift() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    BOOL func_ov100_02187814(s32 a);
-    BOOL func_ov100_021878ac(s32 a);
+    BOOL AdvanceSpinThenHold(s32 a);
+    BOOL AdvanceHoldThenSpin(s32 a);
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02189664Fn a, s32 b);
 
-    /* 3f4 */ ModelRender mUnk_3f4;
-    /* 484 */ AngleLine mUnk_484[2];
+    /* 3f4 */ ModelRender mRLiftNsbmd;
+    /* 484 */ AngleLine mLines[2];
     /* 564 */ Unk02189664Fn mCurrentFunc;
     /* 56c */ s8 mCurrentFuncStep;
-    /* 56d */ u8 mUnk_56d;
-    /* 56e */ u8 mUnk_56e;
-    /* 56f */ u8 mUnk_56f;
+    /* 56d */ u8 mHoldTimer;
+    /* 56e */ u8 mSpinTimer;
+    /* 56f */ u8 mKind;
 };
 
 class KaitenWaku;
@@ -223,7 +224,7 @@ void LoadIKaitenAmiNsbtx(void);
 extern const StopTable data_ov100_02188e68;
 extern const StopTable data_ov100_02188eb0;
 extern const StopTable data_ov100_02188ee8;
-extern const u32 gFileIdsOv100[2];
+extern const u32 gRLiftFileIds[2];
 extern const ColliderParams gKaitenWakuColliderParams;
 extern const ColliderParams gKaitenAmiColliderParams;
 void FlagKaitenWakuContact(Collider *a, Collider *b);

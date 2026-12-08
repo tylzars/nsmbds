@@ -6,24 +6,25 @@
 #include "main/code_020030d8.h"
 #include "ov000/unk_types.h"
 
-class UnkStruct_0217749c;
-typedef BOOL (UnkStruct_0217749c::*Unk0217749cFn)(s32);
+class KeronpaCreator;
+typedef BOOL (KeronpaCreator::*Unk0217749cFn)(s32);
 
-class UnkStruct_0217749c : public ReactiveObject {
+// KeronpaCreator: creates kind 0x6c (Keronpa) at the right edge of the view while the slot object is in its rect.
+class KeronpaCreator : public ReactiveObject {
 public:
-    virtual ~UnkStruct_0217749c() {}
+    virtual ~KeronpaCreator() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
-    BOOL func_ov070_02175ad8(s32 a);
-    s32 func_ov070_02175c14(ReactiveObject *a);
+    BOOL AdvanceCreateWhileInRect(s32 a);
+    s32 CreateChildAtRightEdge(ReactiveObject *a);
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk0217749cFn a, s32 b);
 
     /* 3f4 */ Unk0217749cFn mCurrentFunc;
-    /* 3fc */ s32 mUnk_3fc;
-    /* 400 */ u16 mUnk_400;
+    /* 3fc */ s32 mChildId;
+    /* 400 */ u16 mCreateTimer;
     /* 402 */ s8 mCurrentFuncStep;
-    /* 403 */ u8 mUnk_403;
+    /* 403 */ u8 mRectId;
 };
 
 class Keronpa;

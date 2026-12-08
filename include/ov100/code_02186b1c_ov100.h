@@ -10,5 +10,5 @@ BOOL LoadTriLiftNsbmd(void);
 Process *func_ov100_02187084(void);
 BOOL LoadSquareLiftNsbmd(void);
 Process *func_ov100_021873a0(void);
-BOOL func_ov100_02187a88(void);
-Process *func_ov100_02187abc(void);
+BOOL LoadRLiftFilesAndResetNextZIndex(void);
+Process *CreateRLift(void);

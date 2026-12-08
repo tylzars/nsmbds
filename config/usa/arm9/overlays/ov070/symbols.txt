@@ -1,13 +1,13 @@
-_ZN18UnkStruct_0217749cD1Ev kind:function(arm,size=0x5c) addr:0x021759a0 weak
-_ZN18UnkStruct_0217749cD0Ev kind:function(arm,size=0x64) addr:0x021759fc weak
-_ZN18UnkStruct_0217749c16AdvanceOnExecuteEv kind:function(arm,size=0x1c) addr:0x02175a60
-_ZN18UnkStruct_0217749c15TryInitOnCreateEv kind:function(arm,size=0x5c) addr:0x02175a7c
-_ZN18UnkStruct_0217749c19func_ov070_02175ad8Ei kind:function(arm,size=0x13c) addr:0x02175ad8
-_ZN18UnkStruct_0217749c19func_ov070_02175c14EP14ReactiveObject kind:function(arm,size=0x98) addr:0x02175c14
-_ZN18UnkStruct_0217749c18AdvanceCurrentFuncEi kind:function(arm,size=0x34) addr:0x02175cac
-_ZN18UnkStruct_0217749c14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xd4) addr:0x02175ce0
-_Z19func_ov070_02175db4v kind:function(arm,size=0xc) addr:0x02175db4
-_Z19func_ov070_02175dc0v kind:function(arm,size=0x30) addr:0x02175dc0
+_ZN14KeronpaCreatorD1Ev kind:function(arm,size=0x5c) addr:0x021759a0 weak
+_ZN14KeronpaCreatorD0Ev kind:function(arm,size=0x64) addr:0x021759fc weak
+_ZN14KeronpaCreator16AdvanceOnExecuteEv kind:function(arm,size=0x1c) addr:0x02175a60
+_ZN14KeronpaCreator15TryInitOnCreateEv kind:function(arm,size=0x5c) addr:0x02175a7c
+_ZN14KeronpaCreator24AdvanceCreateWhileInRectEi kind:function(arm,size=0x13c) addr:0x02175ad8
+_ZN14KeronpaCreator22CreateChildAtRightEdgeEP14ReactiveObject kind:function(arm,size=0x98) addr:0x02175c14
+_ZN14KeronpaCreator18AdvanceCurrentFuncEi kind:function(arm,size=0x34) addr:0x02175cac
+_ZN14KeronpaCreator14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xd4) addr:0x02175ce0
+_Z23LoadKeronpaFilesWrapperv kind:function(arm,size=0xc) addr:0x02175db4
+_Z20CreateKeronpaCreatorv kind:function(arm,size=0x30) addr:0x02175dc0
 _ZN7KeronpaD1Ev kind:function(arm,size=0xa8) addr:0x02175df0 weak
 _ZN7KeronpaD0Ev kind:function(arm,size=0xb0) addr:0x02175e98 weak
 _ZN7Keronpa24ReactToPowerThreeContactEv kind:function(arm,size=0x2c) addr:0x02175f48
@@ -51,7 +51,7 @@ _Z19func_ov070_02177400v kind:function(arm,size=0x44) addr:0x02177400
 gKeronpaColliderParams kind:data(word[7]) addr:0x02177444
 data_ov070_02177460 kind:data(any) addr:0x02177460
 @3505 kind:data(any) addr:0x02177480 local
-data_ov070_02177488 kind:data(any) addr:0x02177488 ambiguous
+gKeronpaCreatorRecord kind:data(any) addr:0x02177488 ambiguous
 @3362 kind:data(any) addr:0x021775a8 local
 @3540 kind:data(any) addr:0x021775b0 local
 @3555 kind:data(any) addr:0x021775b8 local
@@ -72,6 +72,6 @@ data_ov070_02177740 kind:data(any) addr:0x02177740 ambiguous
 _ZGVsegmentScale$3491 kind:bss addr:0x02177860 local
 @3494 kind:bss addr:0x02177864 local
 segmentScale$3491 kind:bss addr:0x02177870 local
-_ZTV18UnkStruct_0217749c kind:data(word[69]) addr:0x02177494
+_ZTV14KeronpaCreator kind:data(word[69]) addr:0x02177494
 _ZTV7Keronpa kind:data(word[69]) addr:0x0217762c
 _ZTV11KeronpaBody kind:data(any) addr:0x0217774c

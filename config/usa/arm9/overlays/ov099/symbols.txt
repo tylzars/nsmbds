@@ -1,17 +1,17 @@
-_ZN18UnkStruct_02186384D1Ev kind:function(arm,size=0x70) addr:0x02185600 weak
-_ZN18UnkStruct_02186384D0Ev kind:function(arm,size=0x78) addr:0x02185670 weak
-_Z19func_ov099_021856e8v kind:function(arm,size=0x24) addr:0x021856e8
-_ZN18UnkStruct_0218638412AdvanceStateEv kind:function(arm,size=0x34) addr:0x0218570c
-_ZN18UnkStruct_021863848SetStateEi kind:function(arm,size=0x80) addr:0x02185740
-_ZN18UnkStruct_0218638419func_ov099_021857c0Ev kind:function(arm,size=0x118) addr:0x021857c0
-_ZN18UnkStruct_0218638419func_ov099_021858d8Ev kind:function(arm,size=0x64) addr:0x021858d8
-_ZN18UnkStruct_0218638418AdvanceNormalStateEv kind:function(arm,size=0xb8) addr:0x0218593c
-_ZN18UnkStruct_0218638410DrawObjectEv kind:function(arm,size=0x258) addr:0x021859f4
-_ZN18UnkStruct_0218638418NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x02185c4c
-_ZN18UnkStruct_021863847ReleaseEv kind:function(arm,size=0x1c) addr:0x02185c50
-_ZN18UnkStruct_0218638430TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x30) addr:0x02185c6c
-_ZN18UnkStruct_0218638415TryInitOnCreateEv kind:function(arm,size=0x118) addr:0x02185c9c
-_Z19func_ov099_02185db4v kind:function(arm,size=0x40) addr:0x02185db4
+_ZN8PuyoLiftD1Ev kind:function(arm,size=0x70) addr:0x02185600 weak
+_ZN8PuyoLiftD0Ev kind:function(arm,size=0x78) addr:0x02185670 weak
+_Z17LoadPuyoLiftFilesv kind:function(arm,size=0x24) addr:0x021856e8
+_ZN8PuyoLift12AdvanceStateEv kind:function(arm,size=0x34) addr:0x0218570c
+_ZN8PuyoLift8SetStateEi kind:function(arm,size=0x80) addr:0x02185740
+_ZN8PuyoLift23AdvanceLaunchPulseStateEv kind:function(arm,size=0x118) addr:0x021857c0
+_ZN8PuyoLift30AdvanceSquashWhileContactStateEv kind:function(arm,size=0x64) addr:0x021858d8
+_ZN8PuyoLift18AdvanceNormalStateEv kind:function(arm,size=0xb8) addr:0x0218593c
+_ZN8PuyoLift10DrawObjectEv kind:function(arm,size=0x258) addr:0x021859f4
+_ZN8PuyoLift18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x02185c4c
+_ZN8PuyoLift7ReleaseEv kind:function(arm,size=0x1c) addr:0x02185c50
+_ZN8PuyoLift30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x30) addr:0x02185c6c
+_ZN8PuyoLift15TryInitOnCreateEv kind:function(arm,size=0x118) addr:0x02185c9c
+_Z14CreatePuyoLiftv kind:function(arm,size=0x40) addr:0x02185db4
 _ZN8FlagRampD1Ev kind:function(arm,size=0x5c) addr:0x02185df4 weak
 _ZN8FlagRampD0Ev kind:function(arm,size=0x64) addr:0x02185e50 weak
 _Z20NopLoadFlagRampFilesv kind:function(arm,size=0x8) addr:0x02185eb4
@@ -35,7 +35,7 @@ __sinit_code_02185df4_ov099.cpp kind:function(arm,size=0xe0) addr:0x02186278 loc
 .p__sinit_code_02185df4_ov099.cpp kind:data(word) addr:0x02186358 local
 @3291 kind:data(any) addr:0x02186360 local
 @3293 kind:data(any) addr:0x02186368 local
-data_ov099_02186370 kind:data(any) addr:0x02186370 ambiguous
+gPuyoLiftRecord kind:data(any) addr:0x02186370 ambiguous
 @2520 kind:data(any) addr:0x02186490 local
 @2514 kind:data(any) addr:0x02186498 local
 @2524 kind:data(any) addr:0x021864a0 local
@@ -49,5 +49,5 @@ _ZGVv$3289 kind:bss addr:0x02186600 local
 v$3289 kind:bss(size=0x10) addr:0x02186604 local
 gStateEnterFuncsOv099 kind:bss addr:0x02186614
 gStateAdvanceFuncsOv099 kind:bss(size=0x20) addr:0x02186634
-_ZTV18UnkStruct_02186384 kind:data(word[69]) addr:0x0218637c
+_ZTV8PuyoLift kind:data(word[69]) addr:0x0218637c
 _ZTV8FlagRamp kind:data(word[69]) addr:0x021864dc

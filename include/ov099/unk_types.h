@@ -5,7 +5,7 @@
 #include "ov000/code_020abcfc.h"
 #include "main/code_02018b1c.h"
 
-class UnkStruct_02186384;
+class PuyoLift;
 class FlagRamp;
 
 struct Unk02186384A {
@@ -16,13 +16,14 @@ struct Unk021864e4A {
     u32 mUnk_00;
 };
 
-typedef void (UnkStruct_02186384::*Unk02186384Fn)();
+typedef void (PuyoLift::*Unk02186384Fn)();
 typedef void (FlagRamp::*Unk021864e4Fn)();
 
-class UnkStruct_02186384 : public ReactiveObject {
+// PuyoLift: puyo_lift is the stem of the texture file /enemy/puyo_lift.nsbtx it loads.
+class PuyoLift : public ReactiveObject {
 public:
-    UnkStruct_02186384() {}
-    virtual ~UnkStruct_02186384() {}
+    PuyoLift() {}
+    virtual ~PuyoLift() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -31,19 +32,19 @@ public:
     virtual BOOL AdvanceNormalState();
     void AdvanceState();
     void SetState(s32 a);
-    void func_ov099_021857c0();
-    void func_ov099_021858d8();
+    void AdvanceLaunchPulseState();
+    void AdvanceSquashWhileContactState();
 
-    /* 3f4 */ Bounds mUnk_3f4;
+    /* 3f4 */ Bounds mBounds;
     /* 460 */ u8 pad_460[0x480 - 0x460];
-    /* 480 */ UnkStruct_02018b68 mUnk_480;
-    /* 488 */ u32 mUnk_488;
-    /* 48c */ u32 mUnk_48c;
+    /* 480 */ UnkStruct_02018b68 mTextureHolder;
+    /* 488 */ u32 mTexImageParam;
+    /* 48c */ u32 mTexPlttBase;
     /* 490 */ Unk02186384Fn mStateFunc;
     /* 498 */ s32 mStateNumber;
-    /* 49c */ s32 mUnk_49c;
+    /* 49c */ s32 mHoldTimer;
     /* 4a0 */ u8 pad_4a0[2];
-    /* 4a2 */ s16 mUnk_4a2;
+    /* 4a2 */ s16 mSegmentHeight;
 };
 
 // FlagRamp: the object of kind 0xe5; tests gFlags against mFlagMask and steps mRampLevel in its ramp states.

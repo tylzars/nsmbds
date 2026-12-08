@@ -159,7 +159,7 @@ public:
     ~UnkStruct_02017254();
 
     /* 00 */ Unk02057268 mUnk_00[2];
-    /* 18 */ UnkStruct_020170ac mUnk_18;
+    /* 18 */ EntryParser mUnk_18;
     /* 70 */ TextRenderer mUnk_70;
 };
 
@@ -172,7 +172,7 @@ void FlushTextCanvases(void);
 void RenderTextCanvases(void);
 void func_02014a58(void);
 TextRenderer *GetTextRenderer(void);
-UnkStruct_020170ac *GetEntryParser(void);
+EntryParser *GetEntryParser(void);
 Unk02057268 *GetSecondFont(void);
 Unk02057268 *GetFirstFont(void);
 void GetBlockDimensions(u32 *a, u32 *b, u32 c);

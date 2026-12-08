@@ -20,15 +20,15 @@
 
 inline Vector::Vector() {}
 
-Process *func_ov070_02175dc0(void) {
-    return new UnkStruct_0217749c;
+Process *CreateKeronpaCreator(void) {
+    return new KeronpaCreator;
 }
 
-BOOL func_ov070_02175db4(void) {
+BOOL LoadKeronpaFilesWrapper(void) {
     return LoadKeronpaAndKeronpaBodyFiles();
 }
 
-BOOL UnkStruct_0217749c::SetCurrentFunc(Unk0217749cFn newFunc, s32 b) {
+BOOL KeronpaCreator::SetCurrentFunc(Unk0217749cFn newFunc, s32 b) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
@@ -41,76 +41,76 @@ BOOL UnkStruct_0217749c::SetCurrentFunc(Unk0217749cFn newFunc, s32 b) {
     return TRUE;
 }
 
-void UnkStruct_0217749c::AdvanceCurrentFunc(s32 a) {
+void KeronpaCreator::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-s32 UnkStruct_0217749c::func_ov070_02175c14(ReactiveObject *a) {
-    Vector v1;
-    s8 v2 = a->mOwnerSlot;
-    v1.x = gViewLeft[v2];
-    v1.x = v1.x + gViewWidth[v2];
-    v1.x = v1.x + 0x10000;
-    v1.y = mPos.y;
-    v1.z = 0x80000;
-    Process *v3 = CreateWithStartValues(0x6c, 0, &v1, 0, 0, 0);
-    if (v3 != 0) {
-        return v3->mId;
+s32 KeronpaCreator::CreateChildAtRightEdge(ReactiveObject *slotObject) {
+    Vector createPos;
+    s8 slotIndex = slotObject->mOwnerSlot;
+    createPos.x = gViewLeft[slotIndex];
+    createPos.x = createPos.x + gViewWidth[slotIndex];
+    createPos.x = createPos.x + 0x10000;
+    createPos.y = mPos.y;
+    createPos.z = 0x80000;
+    Process *createdObject = CreateWithStartValues(0x6c, 0, &createPos, 0, 0, 0);
+    if (createdObject != NULL) {
+        return createdObject->mId;
     }
     return 0;
 }
 
-BOOL UnkStruct_0217749c::func_ov070_02175ad8(s32 a) {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mUnk_3fc = 0;
+BOOL KeronpaCreator::AdvanceCreateWhileInRect(s32 a) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mChildId = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (v1 != -1) {
-        ReactiveObject *v2 = (ReactiveObject *) GetCurrentSlotObject();
-        if (v2 == 0) {
+    } else if (step != -1) {
+        ReactiveObject *slotObject = (ReactiveObject *) GetCurrentSlotObject();
+        if (slotObject == NULL) {
             RequestEndAndAdjustEntry(0);
             return TRUE;
         }
-        if (mContainingRectId != v2->mContainingRectId) {
+        if (mContainingRectId != slotObject->mContainingRectId) {
             RequestEndAndAdjustEntry(0);
             return TRUE;
         }
-        if (IsObjectInRect(v2, mUnk_403) != 0) {
-            if (mUnk_3fc == 0) {
-                if (mUnk_400 != 0) {
-                    mUnk_400 = mUnk_400 - 1;
+        if (IsObjectInRect(slotObject, mRectId) != 0) {
+            if (mChildId == 0) {
+                if (mCreateTimer != 0) {
+                    mCreateTimer = mCreateTimer - 1;
                 } else {
-                    mUnk_3fc = func_ov070_02175c14(v2);
-                    mUnk_400 = 0x10e;
+                    mChildId = CreateChildAtRightEdge(slotObject);
+                    mCreateTimer = 0x10e;
                 }
-            } else if (func_0204d6a8(mUnk_3fc) == 0) {
-                mUnk_3fc = 0;
+            } else if (func_0204d6a8(mChildId) == NULL) {
+                mChildId = 0;
             }
-        } else if (mUnk_3fc != 0) {
-            ReactiveObject *v3 = (ReactiveObject *) func_0204d6a8(mUnk_3fc);
-            if (v3 != 0) {
-                v3->mUnk_2ca = 1;
+        } else if (mChildId != 0) {
+            ReactiveObject *childObject = (ReactiveObject *) func_0204d6a8(mChildId);
+            if (childObject != NULL) {
+                childObject->mUnk_2ca = 1;
             } else {
-                mUnk_3fc = 0;
-                mUnk_400 = 0;
+                mChildId = 0;
+                mCreateTimer = 0;
             }
         }
     }
     return TRUE;
 }
 
-s32 UnkStruct_0217749c::TryInitOnCreate() {
-    mUnk_403 = (mUnk_08 & 0xff00) >> 8;
+s32 KeronpaCreator::TryInitOnCreate() {
+    mRectId = (mUnk_08 & 0xff00) >> 8;
     mVisible = 0;
     mPendingReactions = 1;
     mCurrentFunc = 0;
-    SetCurrentFunc(&UnkStruct_0217749c::func_ov070_02175ad8, 0);
+    SetCurrentFunc(&KeronpaCreator::AdvanceCreateWhileInRect, 0);
     return TRUE;
 }
 
-s32 UnkStruct_0217749c::AdvanceOnExecute() {
+s32 KeronpaCreator::AdvanceOnExecute() {
     AdvanceCurrentFunc(0);
     return TRUE;
 }
 
-ProcessKindRecord data_ov070_02177488 = {{func_ov070_02175dc0, 0x6b, 0x7b}, func_ov070_02175db4};
+ProcessKindRecord gKeronpaCreatorRecord = {{CreateKeronpaCreator, 0x6b, 0x7b}, LoadKeronpaFilesWrapper};

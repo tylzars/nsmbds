@@ -33,15 +33,16 @@ struct Unk02016b34 {
 
 class UnkStruct_02016614;
 
-class UnkStruct_020170ac {
+// EntryParser: reads one entry of a file made of a header, an entry table part and an entry data part.
+class EntryParser {
 public:
-    UnkStruct_020170ac();
-    virtual ~UnkStruct_020170ac();
+    EntryParser();
+    virtual ~EntryParser();
     u8 CopyEntryToBuffer(UnkStruct_02016614 *a);
     s32 ReadEntryOffsetAndSize();
-    BOOL func_02016d70();
-    BOOL func_02016dc8();
-    bool func_02016e98();
+    BOOL TryReadEntryData();
+    BOOL TryReadEntryTable();
+    bool TryReadHeader();
     void SetupFileData(void *a, s32 *b);
     bool ParseEntry(UnkStruct_02016614 *a, void *b, s32 *c);
 
@@ -56,15 +57,15 @@ public:
     /* 24 */ u8 mUnk_24;
     /* 25 */ u8 pad_25[0xb];
     /* 30 */ u32 mUnk_30;
-    /* 34 */ u32 mUnk_34;
-    /* 38 */ u32 mUnk_38;
+    /* 34 */ u32 mEntryTableTag;
+    /* 38 */ u32 mEntryTableSize;
     /* 3c */ u16 mEntryCount;
     /* 3e */ u16 mUnk_3e;
     /* 40 */ u16 mUnk_40;
     /* 42 */ u8 mUnk_42;
     /* 43 */ u8 mUnk_43[5];
-    /* 48 */ u32 mUnk_48;
-    /* 4c */ u32 mUnk_4c;
+    /* 48 */ u32 mEntryDataTag;
+    /* 4c */ u32 mEntryDataSize;
     /* 50 */ u32 mUnk_50;
     /* 54 */ u8 *mFileData;
 };

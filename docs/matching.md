@@ -670,7 +670,7 @@
   AdvancePowerModelChange).
 - A 0/1 value of a compare whose 0 arm is predicated first (`movle #0; movgt #1`), or a flag tested in several places
   with both arms stored (`movne/strne/moveq/streq`, 1 and 0 swapped) -> a `?:` between two enum values, the 0 value
-  first: `a <= b ? E_0 : E_1` (SlotPlayer::func_v0, UnkStruct_02178264::UnkStruct_02178264,
+  first: `a <= b ? E_0 : E_1` (SlotPlayer::func_v0, FingerTarget::FingerTarget,
   NNSi_SndCaptureStart).
 - `movne r9, sl` after `movne sl, #0` -> one variable copied from the other (`s = 0; o = s;`) (ReadHeaderRangesIntoBlock).
 - `a ? b : 0` shape with two `bne` -> `d = !c && b != 0;` (ReadHeaderRangesIntoBlock).

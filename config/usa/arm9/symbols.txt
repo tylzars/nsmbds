@@ -703,7 +703,7 @@ _ZN11Unk02015258C1Ev kind:function(arm,size=0x6c) addr:0x02016104
 _Z22MeasureCanvasLineWidthP11Unk02015258i kind:function(arm,size=0x40) addr:0x02016170
 _Z16CountCanvasLinesP11Unk02015258 kind:function(arm,size=0x28) addr:0x020161b0
 _Z20SetCanvasTileRecordsP11Unk02015258PK12Unk020148b4Ci kind:function(arm,size=0xc) addr:0x020161d8
-_Z19ReadEntryIntoBufferP18UnkStruct_020170acP18UnkStruct_02016614PvPi kind:function(arm,size=0x74) addr:0x020161e4
+_Z19ReadEntryIntoBufferP11EntryParserP18UnkStruct_02016614PvPi kind:function(arm,size=0x74) addr:0x020161e4
 _ZN18UnkStruct_0201625813GetTextBufferEv kind:function(arm,size=0x8) addr:0x02016258
 _ZN18UnkStruct_0201625817GetTextBufferSizeEv kind:function(arm,size=0x8) addr:0x02016260
 _ZN18UnkStruct_0201625812WriteDecimalEj kind:function(arm,size=0xe0) addr:0x02016268
@@ -757,16 +757,16 @@ _Z14ReadHalfwordAtPhi kind:function(arm,size=0x2c) addr:0x02016b6c
 _Z10ReadByteAtPhi kind:function(arm,size=0x8) addr:0x02016b98
 _Z13ReadCharacterP11Unk02016c7c kind:function(arm,size=0xdc) addr:0x02016ba0
 _Z15InitCharacterAtP11Unk02016c7cPt kind:function(arm,size=0x28) addr:0x02016c7c
-_ZN18UnkStruct_020170ac17CopyEntryToBufferEP18UnkStruct_02016614 kind:function(arm,size=0x2c) addr:0x02016ca4
-_ZN18UnkStruct_020170ac22ReadEntryOffsetAndSizeEv kind:function(arm,size=0xa0) addr:0x02016cd0
-_ZN18UnkStruct_020170ac13func_02016d70Ev kind:function(arm,size=0x58) addr:0x02016d70
-_ZN18UnkStruct_020170ac13func_02016dc8Ev kind:function(arm,size=0xd0) addr:0x02016dc8
-_ZN18UnkStruct_020170ac13func_02016e98Ev kind:function(arm,size=0xd0) addr:0x02016e98
-_ZN18UnkStruct_020170ac13SetupFileDataEPvPi kind:function(arm,size=0x6c) addr:0x02016f68
-_ZN18UnkStruct_020170ac10ParseEntryEP18UnkStruct_02016614PvPi kind:function(arm,size=0xa8) addr:0x02016fd4
-_ZN18UnkStruct_020170acD0Ev kind:function(arm,size=0x20) addr:0x0201707c
-_ZN18UnkStruct_020170acD1Ev kind:function(arm,size=0x10) addr:0x0201709c
-_ZN18UnkStruct_020170acC1Ev kind:function(arm,size=0x70) addr:0x020170ac
+_ZN11EntryParser17CopyEntryToBufferEP18UnkStruct_02016614 kind:function(arm,size=0x2c) addr:0x02016ca4
+_ZN11EntryParser22ReadEntryOffsetAndSizeEv kind:function(arm,size=0xa0) addr:0x02016cd0
+_ZN11EntryParser16TryReadEntryDataEv kind:function(arm,size=0x58) addr:0x02016d70
+_ZN11EntryParser17TryReadEntryTableEv kind:function(arm,size=0xd0) addr:0x02016dc8
+_ZN11EntryParser13TryReadHeaderEv kind:function(arm,size=0xd0) addr:0x02016e98
+_ZN11EntryParser13SetupFileDataEPvPi kind:function(arm,size=0x6c) addr:0x02016f68
+_ZN11EntryParser10ParseEntryEP18UnkStruct_02016614PvPi kind:function(arm,size=0xa8) addr:0x02016fd4
+_ZN11EntryParserD0Ev kind:function(arm,size=0x20) addr:0x0201707c
+_ZN11EntryParserD1Ev kind:function(arm,size=0x10) addr:0x0201709c
+_ZN11EntryParserC1Ev kind:function(arm,size=0x70) addr:0x020170ac
 _Z8ReadBytePv kind:function(arm,size=0x8) addr:0x0201711c
 _Z12ReadHalfwordPv kind:function(arm,size=0x8) addr:0x02017124
 _Z8ReadWordPv kind:function(arm,size=0x8) addr:0x0201712c
@@ -1704,7 +1704,7 @@ data_0203bf9c kind:data(word[8]) addr:0x0203bf9c
 @2616 kind:data(any) addr:0x0203c00c local
 @2628 kind:data(any) addr:0x0203c014 local
 @2640 kind:data(any) addr:0x0203c01c local
-_ZTV18UnkStruct_020170ac kind:data(any) addr:0x0203c024
+_ZTV11EntryParser kind:data(any) addr:0x0203c024
 _ZTV11Unk02015258 kind:data(any) addr:0x0203c034
 gOptionTileRecords kind:data(any) addr:0x0203c044
 _ZTV12TextRenderer kind:data(any) addr:0x0203c05c
