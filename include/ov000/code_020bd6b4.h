@@ -6,7 +6,7 @@
 
 struct SubScreenPanel;
 
-typedef void (UnkStruct_020bdc78::*Unk020bd6b4Fn)(s32);
+typedef void (SubScreen::*Unk020bd6b4Fn)(s32);
 typedef void (SubScreenPanel::*Unk020be378Fn)();
 
 class UnkStruct_020bdcc8 {

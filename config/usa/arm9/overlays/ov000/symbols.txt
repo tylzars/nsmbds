@@ -598,29 +598,29 @@ _ZN11TileMapView19func_ov000_020bce40Et kind:function(arm,size=0x100) addr:0x020
 _Z19func_ov000_020bcf40Pvt kind:function(arm,size=0x84) addr:0x020bcf40
 _ZN11TileMapView15LoadBgCharFilesEv kind:function(arm,size=0x108) addr:0x020bcfc4
 _Z19func_ov000_020bd0ccv kind:function(arm,size=0x30) addr:0x020bd0cc
-_ZN18UnkStruct_020bdc7819func_ov000_020bd0fcEi kind:function(arm,size=0xc) addr:0x020bd0fc
-_ZN18UnkStruct_020bdc7819func_ov000_020bd108Ei kind:function(arm,size=0x28) addr:0x020bd108
-_ZN18UnkStruct_020bdc7819func_ov000_020bd130Ei kind:function(arm,size=0x28) addr:0x020bd130
-_ZN18UnkStruct_020bdc7819func_ov000_020bd158Ei kind:function(arm,size=0x28) addr:0x020bd158
-_ZN18UnkStruct_020bdc7819func_ov000_020bd180Ei kind:function(arm,size=0x40) addr:0x020bd180
-_ZN18UnkStruct_020bdc7819func_ov000_020bd1c0Ei kind:function(arm,size=0x80) addr:0x020bd1c0
+_ZN9SubScreen24DrawSelectionRowsWrapperEi kind:function(arm,size=0xc) addr:0x020bd0fc
+_ZN9SubScreen19func_ov000_020bd108Ei kind:function(arm,size=0x28) addr:0x020bd108
+_ZN9SubScreen33AdvanceSelectionInputAndCopyStateEi kind:function(arm,size=0x28) addr:0x020bd130
+_ZN9SubScreen19func_ov000_020bd158Ei kind:function(arm,size=0x28) addr:0x020bd158
+_ZN9SubScreen19func_ov000_020bd180Ei kind:function(arm,size=0x40) addr:0x020bd180
+_ZN9SubScreen19func_ov000_020bd1c0Ei kind:function(arm,size=0x80) addr:0x020bd1c0
 _Z30UploadSubObjGraphicsAndPalettev kind:function(arm,size=0xa0) addr:0x020bd240
 _Z30UploadMenuOptionSubObjGraphicsv kind:function(arm,size=0x84) addr:0x020bd2e0
 _Z28Upload1PGameInSubObjGraphicsv kind:function(arm,size=0x84) addr:0x020bd364
 _Z23LoadSubObjGraphicsFilesv kind:function(arm,size=0x8c) addr:0x020bd3e8
 _Z19LoadMenuOptionFilesv kind:function(arm,size=0x90) addr:0x020bd474
 _Z17Load1PGameInFilesv kind:function(arm,size=0x90) addr:0x020bd504
-_Z19func_ov000_020bd594v kind:function(arm,size=0x18) addr:0x020bd594
+_Z28LoadSubObjAndMenuOptionFilesv kind:function(arm,size=0x18) addr:0x020bd594
 _Z30Load1PGameInAndMenuOptionFilesv kind:function(arm,size=0x18) addr:0x020bd5ac
 _Z22Load1PGameInTenPalettev kind:function(arm,size=0x40) addr:0x020bd5c4
 _Z28LoadMenuCommonSubObjGraphicsv kind:function(arm,size=0x38) addr:0x020bd604
 _Z18LoadSubBg2Graphicsv kind:function(arm,size=0x68) addr:0x020bd63c
-_ZN18UnkStruct_020bdc7819func_ov000_020bd6a4Ei kind:function(arm,size=0x10) addr:0x020bd6a4
-_ZN18UnkStruct_020bdc7819func_ov000_020bd6b4Ev kind:function(arm,size=0x1bc) addr:0x020bd6b4
-_ZN18UnkStruct_020bdc7819func_ov000_020bd870Ei kind:function(arm,size=0x40) addr:0x020bd870
-_ZN18UnkStruct_020bdc7819func_ov000_020bd8b0Ev kind:function(arm,size=0x23c) addr:0x020bd8b0
-_ZN18UnkStruct_020bdc7821LoadSubScreenGraphicsEi kind:function(arm,size=0x10) addr:0x020bdaec
-_ZN18UnkStruct_020bdc7813InitSubScreenEv kind:function(arm,size=0x17c) addr:0x020bdafc
+_ZN9SubScreen24DrawByButtonStateWrapperEi kind:function(arm,size=0x10) addr:0x020bd6a4
+_ZN9SubScreen13DrawSubScreenEv kind:function(arm,size=0x1bc) addr:0x020bd6b4
+_ZN9SubScreen28AdvanceButtonStateUnlessZeroEi kind:function(arm,size=0x40) addr:0x020bd870
+_ZN9SubScreen16AdvanceSubScreenEv kind:function(arm,size=0x23c) addr:0x020bd8b0
+_ZN9SubScreen21LoadSubScreenGraphicsEi kind:function(arm,size=0x10) addr:0x020bdaec
+_ZN9SubScreen13InitSubScreenEv kind:function(arm,size=0x17c) addr:0x020bdafc
 _ZN18UnkStruct_020bdcc8D0Ev kind:function(arm,size=0x2c) addr:0x020bdc78
 _ZN18UnkStruct_020bdcc8D1Ev kind:function(arm,size=0x24) addr:0x020bdca4
 _ZN18UnkStruct_020bdcc8C1Ev kind:function(arm,size=0x24) addr:0x020bdcc8
@@ -1449,21 +1449,21 @@ data_ov000_020cbb00 kind:bss(size=0x260) addr:0x020cbb00
 data_ov000_020cbd60 kind:bss(size=0x260) addr:0x020cbd60
 data_ov000_020cbfc0 kind:bss(size=0x2) addr:0x020cbfc0
 data_ov000_020cbfc4 kind:bss(size=0x2) addr:0x020cbfc4
-data_ov000_020cbfc8 kind:bss addr:0x020cbfc8
-data_ov000_020cbfcc kind:bss addr:0x020cbfcc
-data_ov000_020cbfd0 kind:bss addr:0x020cbfd0
-data_ov000_020cbfd4 kind:bss addr:0x020cbfd4
-data_ov000_020cbfd8 kind:bss addr:0x020cbfd8
-data_ov000_020cbfdc kind:bss addr:0x020cbfdc
-data_ov000_020cbfe0 kind:bss addr:0x020cbfe0
+gSubObjGraphicsSize kind:bss addr:0x020cbfc8
+gMenuOptionGraphicsSize kind:bss addr:0x020cbfcc
+gMenuOptionPaletteSize kind:bss addr:0x020cbfd0
+gSubObjGraphicsData kind:bss addr:0x020cbfd4
+gMenuOptionPaletteData kind:bss addr:0x020cbfd8
+gSubObjPaletteData kind:bss addr:0x020cbfdc
+gSubObjPaletteSize kind:bss addr:0x020cbfe0
 _ZGVv1$3855 kind:bss addr:0x020cbfe4 local
-data_ov000_020cbfe8 kind:bss addr:0x020cbfe8
-data_ov000_020cbfec kind:bss addr:0x020cbfec
-data_ov000_020cbff0 kind:bss addr:0x020cbff0
+gTenPaletteData kind:bss addr:0x020cbfe8
+gTenPaletteSize kind:bss addr:0x020cbfec
+gMenuOptionGraphicsData kind:bss addr:0x020cbff0
 _ZGVv2$3860 kind:bss addr:0x020cbff4 local
 _ZGVv1$3918 kind:bss addr:0x020cbff8 local
 v1$3855 kind:bss addr:0x020cbffc local
-data_ov000_020cc004 kind:bss addr:0x020cc004
+gSubScreenStateBySlot kind:bss addr:0x020cc004
 v2$3860 kind:bss addr:0x020cc00c local
 v1$3918 kind:bss(size=0x58) addr:0x020cc05c local
 data_ov000_020cc0b4 kind:bss(size=0x1) addr:0x020cc0b4

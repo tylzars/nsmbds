@@ -1291,11 +1291,11 @@ void func_ov000_020be084(void *a) {
         return;
     }
     if (((reg_GX_POWCNT & 0x8000) >> 15) == 0) {
-        MIi_CpuCopyFast((u32 *) data_ov000_020cbfe8, SUB_OBJ_PLTT_U8 + 0xa0, 0x20);
-        MIi_CpuCopyFast(OFFSET_PTR(u32, data_ov000_020cbfe8, 0x80), SUB_OBJ_PLTT_U8 + 0x120, 0xa0);
+        MIi_CpuCopyFast((u32 *) gTenPaletteData, SUB_OBJ_PLTT_U8 + 0xa0, 0x20);
+        MIi_CpuCopyFast(OFFSET_PTR(u32, gTenPaletteData, 0x80), SUB_OBJ_PLTT_U8 + 0x120, 0xa0);
     } else {
-        MIi_CpuCopyFast(data_ov000_020cbfdc + 0x28, SUB_OBJ_PLTT_U8 + 0xa0, 0x20);
-        MIi_CpuCopyFast(data_ov000_020cbfdc + 0x48, SUB_OBJ_PLTT_U8 + 0x120, 0xa0);
+        MIi_CpuCopyFast(gSubObjPaletteData + 0x28, SUB_OBJ_PLTT_U8 + 0xa0, 0x20);
+        MIi_CpuCopyFast(gSubObjPaletteData + 0x48, SUB_OBJ_PLTT_U8 + 0x120, 0xa0);
     }
 }
 

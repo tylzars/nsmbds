@@ -37,19 +37,20 @@
 #include "code_02060f04.h"
 #include "code_02066e98.h"
 
-s32 data_ov000_020cc004[2];
+// Per slot: the state that selects the draw and advance handler.
+s32 gSubScreenStateBySlot[2];
 u8 data_ov000_020cbfc0[2];
 u8 data_ov000_020cbfc4[2];
-u32 *data_ov000_020cbfdc;
-u32 *data_ov000_020cbfd4;
-u32 *data_ov000_020cbff0;
-u32 *data_ov000_020cbfd8;
-Unk020cbfe8 *data_ov000_020cbfe8;
-u32 data_ov000_020cbfc8;
-u32 data_ov000_020cbfe0;
-u32 data_ov000_020cbfcc;
-u32 data_ov000_020cbfd0;
-u32 data_ov000_020cbfec;
+u32 *gSubObjPaletteData;
+u32 *gSubObjGraphicsData;
+u32 *gMenuOptionGraphicsData;
+u32 *gMenuOptionPaletteData;
+Unk020cbfe8 *gTenPaletteData;
+u32 gSubObjGraphicsSize;
+u32 gSubObjPaletteSize;
+u32 gMenuOptionGraphicsSize;
+u32 gMenuOptionPaletteSize;
+u32 gTenPaletteSize;
 
 static inline BOOL func_020bd6b4_inline1(void) {
     return data_02085a84 ? 1 : 0;
@@ -67,8 +68,8 @@ UnkStruct_020bdcc8::UnkStruct_020bdcc8() {}
 
 UnkStruct_020bdcc8::~UnkStruct_020bdcc8() {}
 
-void UnkStruct_020bdc78::InitSubScreen() {
-    s32 i;
+void SubScreen::InitSubScreen() {
+    s32 slot;
 
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);
@@ -86,54 +87,55 @@ void UnkStruct_020bdc78::InitSubScreen() {
     reg_G2S_DB_BG1OFS = 0;
     reg_G2S_DB_BG2OFS = 0;
     reg_G2S_DB_BG3OFS = 0;
-    for (i = 0; i < func_020bd6b4_inline2(); i++) {
-        data_ov000_020cc004[i] = 0;
-        LoadSubScreenGraphics(i);
+    for (slot = 0; slot < func_020bd6b4_inline2(); slot++) {
+        gSubScreenStateBySlot[slot] = 0;
+        LoadSubScreenGraphics(slot);
     }
     data_ov000_020cc2c0 = 0;
     data_ov000_020cc2c4 = 0;
 }
 
-void UnkStruct_020bdc78::LoadSubScreenGraphics(s32 b) {
-    mUnk_04.LoadSubScreenGraphics(b);
+void SubScreen::LoadSubScreenGraphics(s32 slot) {
+    mPanel.LoadSubScreenGraphics(slot);
 }
 
-void UnkStruct_020bdc78::func_ov000_020bd8b0() {
-    static Unk020bd6b4Fn v1[1] = {&UnkStruct_020bdc78::func_ov000_020bd870};
-    static Unk020bd6b4Fn v2[10] = {&UnkStruct_020bdc78::func_ov000_020bd1c0, &UnkStruct_020bdc78::func_ov000_020bd158,
-                                   &UnkStruct_020bdc78::func_ov000_020bd180, &UnkStruct_020bdc78::func_ov000_020bd130,
-                                   &UnkStruct_020bdc78::func_ov000_020bd1c0, &UnkStruct_020bdc78::func_ov000_020bd1c0,
-                                   &UnkStruct_020bdc78::func_ov000_020bd1c0, &UnkStruct_020bdc78::func_ov000_020bd1c0,
-                                   &UnkStruct_020bdc78::func_ov000_020bd108, &UnkStruct_020bdc78::func_ov000_020bd180};
-    s32 i;
+void SubScreen::AdvanceSubScreen() {
+    static Unk020bd6b4Fn v1[1] = {&SubScreen::AdvanceButtonStateUnlessZero};
+    static Unk020bd6b4Fn v2[10] = {&SubScreen::func_ov000_020bd1c0, &SubScreen::func_ov000_020bd158,
+                                   &SubScreen::func_ov000_020bd180, &SubScreen::AdvanceSelectionInputAndCopyState,
+                                   &SubScreen::func_ov000_020bd1c0, &SubScreen::func_ov000_020bd1c0,
+                                   &SubScreen::func_ov000_020bd1c0, &SubScreen::func_ov000_020bd1c0,
+                                   &SubScreen::func_ov000_020bd108, &SubScreen::func_ov000_020bd180};
+    s32 slot;
 
-    for (i = 0; i < func_020bd6b4_inline2(); i++) {
+    for (slot = 0; slot < func_020bd6b4_inline2(); slot++) {
         if (data_ov000_020ca870 == 0) {
-            (this->*v1[data_ov000_020cc004[i]])(i);
-        } else if (data_ov000_020cc004[i] != 0) {
-            (this->*v2[data_ov000_020cc004[i] - 1])(i);
-            func_ov000_020be084(&mUnk_04);
+            (this->*v1[gSubScreenStateBySlot[slot]])(slot);
+        } else if (gSubScreenStateBySlot[slot] != 0) {
+            (this->*v2[gSubScreenStateBySlot[slot] - 1])(slot);
+            func_ov000_020be084(&mPanel);
         }
     }
 }
 
-void UnkStruct_020bdc78::func_ov000_020bd870(s32 b) {
-    if (data_ov000_020ca870 != 0 && mUnk_04.mButtonState[b] == 0) {
+// The early return does not run: the only table entry that calls this is used when data_ov000_020ca870 is 0.
+void SubScreen::AdvanceButtonStateUnlessZero(s32 slot) {
+    if (data_ov000_020ca870 != 0 && mPanel.mButtonState[slot] == 0) {
         return;
     }
-    mUnk_04.AdvanceButtonState(b);
+    mPanel.AdvanceButtonState(slot);
 }
 
-void UnkStruct_020bdc78::func_ov000_020bd6b4() {
-    static Unk020bd6b4Fn v1[11] = {&UnkStruct_020bdc78::func_ov000_020bd6a4, &UnkStruct_020bdc78::func_ov000_020bd6a4,
-                                   &UnkStruct_020bdc78::func_ov000_020bd0fc, &UnkStruct_020bdc78::func_ov000_020bd0fc,
-                                   &UnkStruct_020bdc78::func_ov000_020bd0fc, &UnkStruct_020bdc78::func_ov000_020bd0fc,
-                                   &UnkStruct_020bdc78::func_ov000_020bd0fc, &UnkStruct_020bdc78::func_ov000_020bd0fc,
-                                   &UnkStruct_020bdc78::func_ov000_020bd0fc, &UnkStruct_020bdc78::func_ov000_020bd6a4,
-                                   &UnkStruct_020bdc78::func_ov000_020bd6a4};
-    s32 i;
+void SubScreen::DrawSubScreen() {
+    static Unk020bd6b4Fn v1[11] = {&SubScreen::DrawByButtonStateWrapper, &SubScreen::DrawByButtonStateWrapper,
+                                   &SubScreen::DrawSelectionRowsWrapper, &SubScreen::DrawSelectionRowsWrapper,
+                                   &SubScreen::DrawSelectionRowsWrapper, &SubScreen::DrawSelectionRowsWrapper,
+                                   &SubScreen::DrawSelectionRowsWrapper, &SubScreen::DrawSelectionRowsWrapper,
+                                   &SubScreen::DrawSelectionRowsWrapper, &SubScreen::DrawByButtonStateWrapper,
+                                   &SubScreen::DrawByButtonStateWrapper};
+    s32 slot;
 
-    for (i = 0; i < func_020bd6b4_inline2(); i++) {
-        (this->*v1[data_ov000_020cc004[i]])(i);
+    for (slot = 0; slot < func_020bd6b4_inline2(); slot++) {
+        (this->*v1[gSubScreenStateBySlot[slot]])(slot);
     }
 }

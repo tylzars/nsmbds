@@ -97,23 +97,23 @@ public:
     /* ae */ u8 pad_ae[2];
 };
 
-class UnkStruct_020bdc78 {
+class SubScreen {
 public:
-    virtual ~UnkStruct_020bdc78();
-    void func_ov000_020bd6b4();
-    void func_ov000_020bd870(s32 b);
-    void func_ov000_020bd8b0();
+    virtual ~SubScreen();
+    void DrawSubScreen();
+    void AdvanceButtonStateUnlessZero(s32 b);
+    void AdvanceSubScreen();
     void LoadSubScreenGraphics(s32 b);
     void InitSubScreen();
-    void func_ov000_020bd0fc(s32 b);
+    void DrawSelectionRowsWrapper(s32 b);
     void func_ov000_020bd108(s32 b);
-    void func_ov000_020bd130(s32 b);
+    void AdvanceSelectionInputAndCopyState(s32 b);
     void func_ov000_020bd158(s32 b);
     void func_ov000_020bd180(s32 b);
     void func_ov000_020bd1c0(s32 b);
-    void func_ov000_020bd6a4(s32 b);
+    void DrawByButtonStateWrapper(s32 b);
 
-    /* 04 */ SubScreenPanel mUnk_04;
+    /* 04 */ SubScreenPanel mPanel;
 };
 
 class UnkStruct_020c0e18 {
@@ -159,24 +159,24 @@ extern Unk020cad48 *data_ov000_020cad48;
 
 extern u8 *gFirstPaletteTable;
 
-extern u32 data_ov000_020cbfc8;
+extern u32 gSubObjGraphicsSize;
 
-extern u32 data_ov000_020cbfcc;
+extern u32 gMenuOptionGraphicsSize;
 
-extern u32 data_ov000_020cbfd0;
+extern u32 gMenuOptionPaletteSize;
 
-extern u32 *data_ov000_020cbfd4;
+extern u32 *gSubObjGraphicsData;
 
-extern u32 *data_ov000_020cbfd8;
+extern u32 *gMenuOptionPaletteData;
 
-extern u32 *data_ov000_020cbfdc;
+extern u32 *gSubObjPaletteData;
 
-extern u32 data_ov000_020cbfe0;
+extern u32 gSubObjPaletteSize;
 
 typedef struct Unk020cbfe8 Unk020cbfe8;
-extern Unk020cbfe8 *data_ov000_020cbfe8;
+extern Unk020cbfe8 *gTenPaletteData;
 
-extern u32 *data_ov000_020cbff0;
+extern u32 *gMenuOptionGraphicsData;
 
 extern u8 data_ov000_020caca0[2];
 extern u8 data_ov000_020cacac[2];
@@ -194,7 +194,7 @@ extern u16 gMaterialAmbient;
 extern u16 gMaterialDiffuse;
 extern s32 gViewLeft[2];
 extern s32 gZoomFactorMax[2];
-extern s32 data_ov000_020cc004[];
+extern s32 gSubScreenStateBySlot[];
 extern u16 *data_ov000_020cae50[4];
 extern ReservedByte data_ov000_020cad84;
 

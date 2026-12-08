@@ -1816,7 +1816,7 @@ s32 WorldMapScene::TryInitOnCreate() {
     reg_G2S_DB_BG1CNT = reg_G2S_DB_BG1CNT & ~0x40;
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
     reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~0x40;
-    func_ov000_020bd594();
+    LoadSubObjAndMenuOptionFiles();
     UploadSubObjGraphicsAndPalette();
     data_ov000_020cc2c0 = 0;
     data_ov000_020cc2c4 = 0;

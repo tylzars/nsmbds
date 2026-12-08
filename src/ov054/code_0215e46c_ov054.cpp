@@ -123,7 +123,7 @@ void CourseScene::InitCourseSetup() {
         reg_GX_POWCNT |= 0x8000;
         data_0208b098[gCurrentSlot] &= ~1;
     }
-    ((UnkStruct_020bdc78 *) &mSubScreen)->InitSubScreen();
+    ((SubScreen *) &mSubScreen)->InitSubScreen();
     u16 v7 = 0;
     GXS_LoadBGPltt(&v7, 0, 2);
     data_ov000_020ca8b8 = (UnkStruct_020a0edc *) CreateWithStartValues(0x145, 0, 0, 0, 0, 0);

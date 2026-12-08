@@ -332,7 +332,7 @@ void CourseScene::NotifyEndRequested() {}
 s32 CourseScene::DrawObject() {
     func_0200dc48();
     func_02022be4();
-    ((UnkStruct_020bdc78 *) &mSubScreen)->func_ov000_020bd6b4();
+    ((SubScreen *) &mSubScreen)->DrawSubScreen();
     data_02085a38 = 0;
     (this->*data_ov000_020ca968[mState])();
     GetCurrentSlotObject();
@@ -393,7 +393,7 @@ s32 CourseScene::AdvanceOnExecute() {
     data_02088bd4 += 1;
     (this->*data_ov000_020ca948[mState])();
     RefreshCounterDigits();
-    ((UnkStruct_020bdc78 *) &mSubScreen)->func_ov000_020bd8b0();
+    ((SubScreen *) &mSubScreen)->AdvanceSubScreen();
     return TRUE;
 }
 
@@ -714,7 +714,7 @@ void CourseScene::AdvancePauseMenuState() {
                             } else if (data_ov000_020ca8a0 == 2) {
                                 data_ov000_020ca8a4 = 2;
                                 data_ov000_020ca89c = 1;
-                                data_ov000_020cc004[0] = 1;
+                                gSubScreenStateBySlot[0] = 1;
                                 func_ov000_020c1f14();
                             } else if (data_ov000_020ca8a0 == 3) {
                                 data_ov000_020ca8a4 = 3;
@@ -759,7 +759,7 @@ void CourseScene::AdvancePauseMenuState() {
                     break;
                 }
                 case 2:
-                    if (data_ov000_020cc004[0] == 0) {
+                    if (gSubScreenStateBySlot[0] == 0) {
                         data_ov000_020ca8a4 = 0;
                     }
                     break;

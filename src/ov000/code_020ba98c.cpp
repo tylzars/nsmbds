@@ -41,8 +41,8 @@
 
 inline Vector::Vector() {}
 
-void UnkStruct_020bdc78::func_ov000_020bd6a4(s32 b) {
-    mUnk_04.DrawByButtonState(b);
+void SubScreen::DrawByButtonStateWrapper(s32 slot) {
+    mPanel.DrawByButtonState(slot);
 }
 
 void LoadSubBg2Graphics(void) {
@@ -53,14 +53,14 @@ void LoadSubBg2Graphics(void) {
 }
 
 void LoadMenuCommonSubObjGraphics(void) {
-    u8 *a = SUB_OBJ_VRAM_U8;
-    LoadCompressedFileInto(0x773, a + 0x2140);
+    u8 *subObjVram = SUB_OBJ_VRAM_U8;
+    LoadCompressedFileInto(0x773, subObjVram + 0x2140);
     LoadCompressedFileInto(0x774, SUB_OBJ_PLTT_U8 + 0x1c0);
 }
 
 void Load1PGameInTenPalette(void) {
-    data_ov000_020cbfe8 = (Unk020cbfe8 *) func_02009c64(0x75b, 1);
-    data_ov000_020cbfec = GetFileUncompressedSize(0x75b);
+    gTenPaletteData = (Unk020cbfe8 *) func_02009c64(0x75b, 1);
+    gTenPaletteSize = GetFileUncompressedSize(0x75b);
 }
 
 void Load1PGameInAndMenuOptionFiles(void) {
@@ -68,7 +68,7 @@ void Load1PGameInAndMenuOptionFiles(void) {
     LoadMenuOptionFiles();
 }
 
-void func_ov000_020bd594(void) {
+void LoadSubObjAndMenuOptionFiles(void) {
     LoadSubObjGraphicsFiles();
     LoadMenuOptionFiles();
 }
@@ -76,42 +76,42 @@ void func_ov000_020bd594(void) {
 void Load1PGameInFiles(void) {
     func_02009c64(0x785, 0);
     func_02009c64(0x784, 0);
-    data_ov000_020cbfd4 = (u32 *) func_02009c64(0x786, 1);
-    data_ov000_020cbfc8 = GetFileUncompressedSize(0x786);
-    data_ov000_020cbfdc = (u32 *) func_02009c64(0x75a, 1);
-    data_ov000_020cbfe0 = GetFileUncompressedSize(0x75a);
+    gSubObjGraphicsData = (u32 *) func_02009c64(0x786, 1);
+    gSubObjGraphicsSize = GetFileUncompressedSize(0x786);
+    gSubObjPaletteData = (u32 *) func_02009c64(0x75a, 1);
+    gSubObjPaletteSize = GetFileUncompressedSize(0x75a);
 }
 
 void LoadMenuOptionFiles(void) {
     func_02009c64(0x79b, 0);
     func_02009c64(0x79a, 0);
-    data_ov000_020cbff0 = (u32 *) func_02009c64(0x79c, 1);
-    data_ov000_020cbfcc = GetFileUncompressedSize(0x79c);
-    data_ov000_020cbfd8 = (u32 *) func_02009c64(0x775, 1);
-    data_ov000_020cbfd0 = GetFileUncompressedSize(0x775);
+    gMenuOptionGraphicsData = (u32 *) func_02009c64(0x79c, 1);
+    gMenuOptionGraphicsSize = GetFileUncompressedSize(0x79c);
+    gMenuOptionPaletteData = (u32 *) func_02009c64(0x775, 1);
+    gMenuOptionPaletteSize = GetFileUncompressedSize(0x775);
 }
 
 void LoadSubObjGraphicsFiles(void) {
     func_02009c64(0x77e, 0);
     func_02009c64(0x77d, 0);
-    data_ov000_020cbfd4 = (u32 *) func_02009c64(0x77f, 0);
-    data_ov000_020cbfc8 = GetFileSizeById(0x77f);
-    data_ov000_020cbfdc = (u32 *) func_02009c64(0x780, 0);
-    data_ov000_020cbfe0 = GetFileSizeById(0x780);
+    gSubObjGraphicsData = (u32 *) func_02009c64(0x77f, 0);
+    gSubObjGraphicsSize = GetFileSizeById(0x77f);
+    gSubObjPaletteData = (u32 *) func_02009c64(0x780, 0);
+    gSubObjPaletteSize = GetFileSizeById(0x780);
 }
 
 void Upload1PGameInSubObjGraphics(void) {
     data_0208588c[1] = (Unk02003bf8E *) FindSlotFileData(0x785);
     data_02085884[1] = (Unk02055a0c *) FindSlotFileData(0x784);
-    MIi_CpuCopyFast(data_ov000_020cbfd4, SUB_OBJ_VRAM_PTR, data_ov000_020cbfc8);
-    MIi_CpuCopyFast(data_ov000_020cbfdc, SUB_OBJ_PLTT_PTR, data_ov000_020cbfe0);
+    MIi_CpuCopyFast(gSubObjGraphicsData, SUB_OBJ_VRAM_PTR, gSubObjGraphicsSize);
+    MIi_CpuCopyFast(gSubObjPaletteData, SUB_OBJ_PLTT_PTR, gSubObjPaletteSize);
 }
 
 void UploadMenuOptionSubObjGraphics(void) {
     data_0208588c[1] = (Unk02003bf8E *) FindSlotFileData(0x79b);
     data_02085884[1] = (Unk02055a0c *) FindSlotFileData(0x79a);
-    MIi_CpuCopyFast(data_ov000_020cbff0, SUB_OBJ_VRAM_PTR, data_ov000_020cbfcc);
-    MIi_CpuCopyFast(data_ov000_020cbfd8, SUB_OBJ_PLTT_PTR, data_ov000_020cbfd0);
+    MIi_CpuCopyFast(gMenuOptionGraphicsData, SUB_OBJ_VRAM_PTR, gMenuOptionGraphicsSize);
+    MIi_CpuCopyFast(gMenuOptionPaletteData, SUB_OBJ_PLTT_PTR, gMenuOptionPaletteSize);
 }
 
 void UploadSubObjGraphicsAndPalette(void) {
@@ -119,10 +119,10 @@ void UploadSubObjGraphicsAndPalette(void) {
     data_0208588c[1] = (Unk02003bf8E *) FindSlotFileData(0x77e);
     data_02085884[1] = (Unk02055a0c *) FindSlotFileData(0x77d);
     GXS_LoadOBJ(func_020559c0(data_02085894[1]), 0, func_020559b8(data_02085894[1]));
-    MIi_CpuCopyFast(data_ov000_020cbfdc, SUB_OBJ_PLTT_PTR, data_ov000_020cbfe0);
+    MIi_CpuCopyFast(gSubObjPaletteData, SUB_OBJ_PLTT_PTR, gSubObjPaletteSize);
 }
 
-void UnkStruct_020bdc78::func_ov000_020bd1c0(s32 b) {
+void SubScreen::func_ov000_020bd1c0(s32 slot) {
     switch (data_ov000_020cc2c0) {
         case 1:
             func_ov000_020c1dac();
@@ -140,34 +140,34 @@ void UnkStruct_020bdc78::func_ov000_020bd1c0(s32 b) {
             func_ov000_020c1708();
             break;
     }
-    data_ov000_020cc004[b] = data_ov000_020cc2c0;
+    gSubScreenStateBySlot[slot] = data_ov000_020cc2c0;
 }
 
-void UnkStruct_020bdc78::func_ov000_020bd180(s32 b) {
+void SubScreen::func_ov000_020bd180(s32 slot) {
     if (data_ov000_020cc2c0 == 3) {
         func_ov000_020c1cd4();
     } else {
         func_ov000_020c164c();
     }
-    data_ov000_020cc004[b] = data_ov000_020cc2c0;
+    gSubScreenStateBySlot[slot] = data_ov000_020cc2c0;
 }
 
-void UnkStruct_020bdc78::func_ov000_020bd158(s32 b) {
+void SubScreen::func_ov000_020bd158(s32 slot) {
     func_ov000_020c15e8();
-    data_ov000_020cc004[b] = data_ov000_020cc2c0;
+    gSubScreenStateBySlot[slot] = data_ov000_020cc2c0;
 }
 
-void UnkStruct_020bdc78::func_ov000_020bd130(s32 b) {
+void SubScreen::AdvanceSelectionInputAndCopyState(s32 slot) {
     AdvanceSelectionInput();
-    data_ov000_020cc004[b] = data_ov000_020cc2c0;
+    gSubScreenStateBySlot[slot] = data_ov000_020cc2c0;
 }
 
-void UnkStruct_020bdc78::func_ov000_020bd108(s32 b) {
+void SubScreen::func_ov000_020bd108(s32 slot) {
     func_ov000_020c153c();
-    data_ov000_020cc004[b] = data_ov000_020cc2c0;
+    gSubScreenStateBySlot[slot] = data_ov000_020cc2c0;
 }
 
-void UnkStruct_020bdc78::func_ov000_020bd0fc(s32 b) {
+void SubScreen::DrawSelectionRowsWrapper(s32 slot) {
     DrawSelectionRows();
 }
 

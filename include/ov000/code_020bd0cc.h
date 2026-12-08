@@ -3,9 +3,9 @@
 #include "types.h"
 
 class UnkStruct_020ba98c;
-class UnkStruct_020bdc78;
+class SubScreen;
 
-extern u32 data_ov000_020cbfec;
+extern u32 gTenPaletteSize;
 
 void DrawSelectionRows(void);
 
@@ -26,7 +26,7 @@ void UploadMenuOptionSubObjGraphics(void);
 void LoadSubObjGraphicsFiles(void);
 void LoadMenuOptionFiles(void);
 void Load1PGameInFiles(void);
-void func_ov000_020bd594(void);
+void LoadSubObjAndMenuOptionFiles(void);
 void Load1PGameInAndMenuOptionFiles(void);
 void Load1PGameInTenPalette(void);
 void LoadMenuCommonSubObjGraphics(void);
