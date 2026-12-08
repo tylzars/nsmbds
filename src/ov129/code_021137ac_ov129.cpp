@@ -46,8 +46,8 @@ static inline const s16 *func_ov129_02112668_inline(s32 i) {
 
 inline Vector::Vector() {}
 
-UnkStruct_020c3ab0::UnkStruct_020c3ab0() {
-    mUnk_344 = 0;
+MultiRibbon::MultiRibbon() {
+    mStatus = 0;
 }
 
 FallOutMarker::FallOutMarker() {}
@@ -159,7 +159,7 @@ s32 MultiFallOutScene::TryInitOnCreate() {
     if (mSlots->TryInitArray(3) == 0) {
         return 0;
     }
-    func_ov129_020c598c(mRibbons, 6);
+    InitMultiRibbons(mRibbons, 6);
     OFFSET_PTR(UnkStruct_020bba38, this, 0x28d4)->InitSlots(mMarkers, 72, 8);
     SetScreenGap(16);
     ResetForStartCode(-1);
@@ -182,7 +182,7 @@ void MultiFallOutScene::ResetForStartCode(s32 startCode) {
     }
     ResetEachObjectAndCounters(mUnk_64);
     gObjectCount = 1;
-    func_ov129_020c5930(mUnk_64);
+    ClearMultiRibbonStatusesAndCounts(mUnk_64);
     OFFSET_PTR(UnkStruct_020bba38, this, 0x28d4)->ClearSlots();
     mTouchEnabled = 0;
     mIsObjectDrawHidden = 0;
@@ -216,7 +216,7 @@ void MultiFallOutScene::EnterLaunchObjects() {
 }
 
 void MultiFallOutScene::AdvanceObjectsUntilFallOutsUsedUp() {
-    func_ov129_020c58e4();
+    AdvanceMultiRibbons();
     AdvanceEachObject();
     if (ApproachTargetValue(&mTimer, 0, 1) != 0 && gObjectCount < 3) {
         AddObjectAndStartTimer();
@@ -373,7 +373,7 @@ s32 MultiFallOutScene::DrawObject() {
     }
     if (mIsObjectDrawHidden == 0) {
         WriteLightsAndDrawEachObject();
-        func_ov129_020c5748();
+        DrawMultiRibbons();
     }
     return 1;
 }
@@ -403,7 +403,7 @@ BOOL MultiFallOutScene::TryAllocRibbonForPlayer(TouchPoint *startPoint, TouchPoi
     mirroredStart.mPosY = startPoint->mPosY;
     mirroredEnd.mPosX = endPoint->mPosX;
     mirroredEnd.mPosY = endPoint->mPosY;
-    return func_ov129_020c5a38(&mirroredStart, &mirroredEnd, isMirrored) != 0;
+    return TryAllocMultiRibbonFromPoints(&mirroredStart, &mirroredEnd, isMirrored) != 0;
 }
 
 s32 MultiFallOutScene::TryContinueVBlankWrite() {
@@ -615,7 +615,7 @@ void StartFallOutMarker(PlaneVector &startPos, s16 markerIndex) {
 
 FallOutMarker::~FallOutMarker() {}
 
-UnkStruct_020c3ab0::~UnkStruct_020c3ab0() {}
+MultiRibbon::~MultiRibbon() {}
 
 inline MultiFallOutScene::~MultiFallOutScene() {}
 

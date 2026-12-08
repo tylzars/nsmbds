@@ -42,7 +42,7 @@ BOOL UnkStruct_020c3294::TryInitArray(s32 objectCount) {
         }
         UnkStruct_020c3294 *v1 = &gObjectArray[i];
         if (i < 5) {
-            data_ov129_02121bdc[i] = v1;
+            gMultiRibbonTargets[i] = v1;
         }
     }
     return 1;

@@ -17,10 +17,10 @@ extern void *data_ov127_020b6ef0[];
 
 extern s32 gFallOutsRemainingBySide[2];
 
-extern const s32 data_ov129_02115038[16];
-extern const u16 data_ov129_02114fe8[];
-extern const u16 data_ov129_02114ff0[];
-extern const u32 data_ov129_02114ff8[];
+extern const s32 gMultiRibbonGridWeights[16];
+extern const u16 gMultiRibbonDiffuseColors[];
+extern const u16 gMultiRibbonAmbientColors[];
+extern const u32 gMultiRibbonTextureCoords[];
 
 extern void *data_ov129_0211d498[];
 
@@ -1363,11 +1363,11 @@ extern s32 data_ov129_02121b0c;
 
 extern s32 gNextLaunchSide;
 
-extern s32 data_ov129_02121bc8;
+extern s32 gMultiRibbonSlotCount;
 
-extern s32 data_ov129_02121bcc;
+extern s32 gMultiUnmirroredRibbonCount;
 
-extern s32 data_ov129_02121bd8;
+extern s32 gMultiMirroredRibbonCount;
 
 extern s16 gMultiSharedAppearanceCount;
 
@@ -1456,11 +1456,11 @@ extern UnkStruct_021249ecD data_ov129_02121b44;
 extern UnkStruct_021249ecD data_ov129_02121b4c;
 extern UnkStruct_02124a5cD data_ov129_02121b54;
 
-extern u32 data_ov129_02121bd0;
+extern u32 gMultiRibbonTextureOffset;
 
-extern u32 data_ov129_02121bd4;
+extern u32 gMultiRibbonTexPlttOffset;
 
-extern UnkStruct_020c3294 *data_ov129_02121bdc[5];
+extern UnkStruct_020c3294 *gMultiRibbonTargets[5];
 
 extern s32 gPlayerOrderIndex;
 

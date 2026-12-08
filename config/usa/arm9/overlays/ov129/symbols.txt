@@ -310,23 +310,23 @@ _Z26ResetEachObjectAndCountersi kind:function(arm,size=0xb0) addr:0x020c3878
 _ZN18UnkStruct_020c329428RefreshSpeedsAddingToSquaredEi kind:function(arm,size=0x14) addr:0x020c3928
 _ZN18UnkStruct_020c329424RefreshSpeedsFromSquaredEi kind:function(arm,size=0xf0) addr:0x020c393c
 _ZN18UnkStruct_020c329412TryInitArrayEi kind:function(arm,size=0x84) addr:0x020c3a2c
-_ZN18UnkStruct_020c3ab019func_ov129_020c3ab0EP6VectorS1_ kind:function(arm,size=0x100) addr:0x020c3ab0
-_ZN18UnkStruct_020c3ab019func_ov129_020c3bb0Ev kind:function(arm,size=0x1d4) addr:0x020c3bb0
-_ZN18UnkStruct_020c3ab019func_ov129_020c3d84Ev kind:function(arm,size=0x460) addr:0x020c3d84
-_ZN18UnkStruct_020c3ab019func_ov129_020c41e4Ev kind:function(arm,size=0x34) addr:0x020c41e4
-_ZN18UnkStruct_020c3ab019func_ov129_020c4218Ev kind:function(arm,size=0x94) addr:0x020c4218
-_ZN18UnkStruct_020c3ab019func_ov129_020c42acEv kind:function(arm,size=0x1c) addr:0x020c42ac
-_ZN18UnkStruct_020c3ab019func_ov129_020c42c8Ev kind:function(arm,size=0x258) addr:0x020c42c8
-_ZN18UnkStruct_020c3ab019func_ov129_020c4520Ev kind:function(arm,size=0x1c) addr:0x020c4520
-_ZN18UnkStruct_020c3ab019func_ov129_020c453cEv kind:function(arm,size=0x228) addr:0x020c453c
-_ZN18UnkStruct_020c3ab019func_ov129_020c4764Ev kind:function(arm,size=0x1c) addr:0x020c4764
-_ZN18UnkStruct_020c3ab019func_ov129_020c4780Ev kind:function(arm,size=0x728) addr:0x020c4780
-_ZN18UnkStruct_020c3ab019func_ov129_020c4ea8EP10TouchPointS1_i kind:function(arm,size=0x8a0) addr:0x020c4ea8
-_Z19func_ov129_020c5748v kind:function(arm,size=0x19c) addr:0x020c5748
-_Z19func_ov129_020c58e4v kind:function(arm,size=0x4c) addr:0x020c58e4
-_Z19func_ov129_020c5930i kind:function(arm,size=0x5c) addr:0x020c5930
-_Z19func_ov129_020c598cP18UnkStruct_020c3ab0i kind:function(arm,size=0xac) addr:0x020c598c
-_Z19func_ov129_020c5a38P10TouchPointS0_i kind:function(arm,size=0x4d0) addr:0x020c5a38
+_ZN11MultiRibbon18RefreshGridOffsetsEP6VectorS1_ kind:function(arm,size=0x100) addr:0x020c3ab0
+_ZN11MultiRibbon17UpdateGridNormalsEv kind:function(arm,size=0x1d4) addr:0x020c3bb0
+_ZN11MultiRibbon14DrawVertexGridEv kind:function(arm,size=0x460) addr:0x020c3d84
+_ZN11MultiRibbon18AdvanceHandlerFuncEv kind:function(arm,size=0x34) addr:0x020c41e4
+_ZN11MultiRibbon28AdvanceAlphaFadeAndGrowScaleEv kind:function(arm,size=0x94) addr:0x020c4218
+_ZN11MultiRibbon30SetAlphaFadeAndGrowHandlerFuncEv kind:function(arm,size=0x1c) addr:0x020c42ac
+_ZN11MultiRibbon27AdvanceAlphaFadeAndMoveGridEv kind:function(arm,size=0x258) addr:0x020c42c8
+_ZN11MultiRibbon23SetAlphaFadeHandlerFuncEv kind:function(arm,size=0x1c) addr:0x020c4520
+_ZN11MultiRibbon30AdvanceApplyTargetsAndMoveGridEv kind:function(arm,size=0x228) addr:0x020c453c
+_ZN11MultiRibbon33SetApplyTargetsAndMoveHandlerFuncEv kind:function(arm,size=0x1c) addr:0x020c4764
+_ZN11MultiRibbon19ApplyCrossedTargetsEv kind:function(arm,size=0x728) addr:0x020c4780
+_ZN11MultiRibbon15SetupFromPointsEP10TouchPointS1_i kind:function(arm,size=0x8a0) addr:0x020c4ea8
+_Z16DrawMultiRibbonsv kind:function(arm,size=0x19c) addr:0x020c5748
+_Z19AdvanceMultiRibbonsv kind:function(arm,size=0x4c) addr:0x020c58e4
+_Z33ClearMultiRibbonStatusesAndCountsi kind:function(arm,size=0x5c) addr:0x020c5930
+_Z16InitMultiRibbonsP11MultiRibboni kind:function(arm,size=0xac) addr:0x020c598c
+_Z29TryAllocMultiRibbonFromPointsP10TouchPointS0_i kind:function(arm,size=0x4d0) addr:0x020c5a38
 _ZN18UnkStruct_020c5f08D1Ev kind:function(arm,size=0xac) addr:0x020c5f08 weak
 _ZN18UnkStruct_020c5f08D0Ev kind:function(arm,size=0xb4) addr:0x020c5fb4 weak
 _ZN18UnkStruct_020c5f088func_v33Ev kind:function(arm,size=0x18) addr:0x020c6068
@@ -1858,7 +1858,7 @@ _ZN20MultiRoamerTrapScene15TryInitOnCreateEv kind:function(arm,size=0x398) addr:
 _Z26CreateMultiRoamerTrapScenev kind:function(arm,size=0x44) addr:0x02113768
 _ZN17MultiFallOutSceneD1Ev kind:function(arm,size=0xc0) addr:0x021137ac weak
 _ZN17MultiFallOutSceneD0Ev kind:function(arm,size=0xc8) addr:0x0211386c weak
-_ZN18UnkStruct_020c3ab0D1Ev kind:function(arm,size=0x24) addr:0x02113934
+_ZN11MultiRibbonD1Ev kind:function(arm,size=0x24) addr:0x02113934
 _ZN13FallOutMarkerD1Ev kind:function(arm,size=0x3c) addr:0x02113958
 _Z18StartFallOutMarkerR11PlaneVectors kind:function(arm,size=0x58) addr:0x02113994
 _ZN13FallOutMarker12DrawLiveItemEv kind:function(arm,size=0x78) addr:0x021139ec
@@ -1890,7 +1890,7 @@ _ZN17MultiFallOutScene20LoadBgAndObjGraphicsEv kind:function(arm,size=0x194) add
 _Z23CreateMultiFallOutScenev kind:function(arm,size=0x10c) addr:0x02114db0
 _ZN18UnkStruct_02026014C1Ev kind:function(arm,size=0x4) addr:0x02114ebc local
 _ZN13FallOutMarkerC1Ev kind:function(arm,size=0x3c) addr:0x02114ec0
-_ZN18UnkStruct_020c3ab0C1Ev kind:function(arm,size=0x2c) addr:0x02114efc
+_ZN11MultiRibbonC1Ev kind:function(arm,size=0x2c) addr:0x02114efc
 gEightSoundIdOffsets kind:data(word[2]) addr:0x02114f28
 gPaletteByPlayer kind:data(word[4]) addr:0x02114f30
 gCharacterDrawScale kind:data(any) addr:0x02114f40
@@ -1901,10 +1901,10 @@ gCounterGlyphBases kind:data(any) addr:0x02114f7c
 gEntryLayoutXByCount kind:data(word[10]) addr:0x02114f8c
 gRankRowLayoutYByCount kind:data(word[10]) addr:0x02114fb4
 gObjectDrawScale kind:data(word[3]) addr:0x02114fdc
-data_ov129_02114fe8 kind:data(any) addr:0x02114fe8
-data_ov129_02114ff0 kind:data(any) addr:0x02114ff0
-data_ov129_02114ff8 kind:data(any) addr:0x02114ff8
-data_ov129_02115038 kind:data(word[16]) addr:0x02115038
+gMultiRibbonDiffuseColors kind:data(any) addr:0x02114fe8
+gMultiRibbonAmbientColors kind:data(any) addr:0x02114ff0
+gMultiRibbonTextureCoords kind:data(any) addr:0x02114ff8
+gMultiRibbonGridWeights kind:data(word[16]) addr:0x02115038
 gMultiWrongFigureFrameOrder kind:data(word[13]) addr:0x02115078
 gMultiFollowerTargetYSingle kind:data(any) addr:0x021150ac
 gMultiFollowerTargetXSingle kind:data(any) addr:0x021150b0
@@ -2266,8 +2266,8 @@ data_ov129_021189c0 kind:data(word) addr:0x021189c0
 @2198 kind:data(word[2]) addr:0x021189c4 local
 @2228 kind:data(word[2]) addr:0x021189cc local
 @2261 kind:data(word[2]) addr:0x021189d4 local
-data_ov129_021189dc kind:data(any) addr:0x021189dc
-data_ov129_021189fc kind:data(word[256]) addr:0x021189fc
+gMultiRibbonTexPlttColors kind:data(any) addr:0x021189dc
+gMultiRibbonTextureImage kind:data(word[256]) addr:0x021189fc
 data_ov129_02118dfc kind:data(any) addr:0x02118dfc
 data_ov129_02118e04 kind:data(any) addr:0x02118e04
 data_ov129_02118e0c kind:data(any) addr:0x02118e0c
@@ -3722,13 +3722,13 @@ data_ov129_02121b54 kind:bss addr:0x02121b54
 @2493 kind:bss addr:0x02121ba4 local
 @2494 kind:bss addr:0x02121bb0 local
 @2545 kind:bss addr:0x02121bbc local
-data_ov129_02121bc8 kind:bss addr:0x02121bc8
-data_ov129_02121bcc kind:bss addr:0x02121bcc
-data_ov129_02121bd0 kind:bss addr:0x02121bd0
-data_ov129_02121bd4 kind:bss addr:0x02121bd4
-data_ov129_02121bd8 kind:bss addr:0x02121bd8
-data_ov129_02121bdc kind:bss addr:0x02121bdc
-data_ov129_02121bf0 kind:bss(size=0x18) addr:0x02121bf0
+gMultiRibbonSlotCount kind:bss addr:0x02121bc8
+gMultiUnmirroredRibbonCount kind:bss addr:0x02121bcc
+gMultiRibbonTextureOffset kind:bss addr:0x02121bd0
+gMultiRibbonTexPlttOffset kind:bss addr:0x02121bd4
+gMultiMirroredRibbonCount kind:bss addr:0x02121bd8
+gMultiRibbonTargets kind:bss addr:0x02121bdc
+gMultiRibbonSlots kind:bss(size=0x18) addr:0x02121bf0
 gMultiFollowerStateAdvanceFuncs kind:bss addr:0x02121c08
 gMultiObstacleStateAdvanceFuncs kind:bss addr:0x02121c20
 gMultiClimbStateAdvanceFuncs kind:bss addr:0x02121c40

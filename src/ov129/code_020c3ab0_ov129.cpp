@@ -46,143 +46,147 @@ static inline void func_ov129_020c3d84_inline(s16 x, s16 y, s16 z) {
     reg_G3_VTX_16 = (u16) z;
 }
 
-s32 data_ov129_02121bc8;
-u32 data_ov129_02121bd0;
-s32 data_ov129_02121bd8;
-u32 data_ov129_02121bd4;
-s32 data_ov129_02121bcc;
-UnkStruct_020c3294 *data_ov129_02121bdc[5];
-UnkStruct_020c3ab0 *data_ov129_02121bf0[6];
+s32 gMultiRibbonSlotCount;
+u32 gMultiRibbonTextureOffset;
+s32 gMultiMirroredRibbonCount;
+u32 gMultiRibbonTexPlttOffset;
+s32 gMultiUnmirroredRibbonCount;
+UnkStruct_020c3294 *gMultiRibbonTargets[5];
+MultiRibbon *gMultiRibbonSlots[6];
 
 inline Vector::Vector() {}
 
-UnkStruct_020c3ab0 *func_ov129_020c5a38(TouchPoint *a, TouchPoint *b, s32 c) {
-    if ((c != 0 && data_ov129_02121bd8 > 2) || (c == 0 && data_ov129_02121bcc > 2)) {
+MultiRibbon *TryAllocMultiRibbonFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint, s32 isMirrored) {
+    if ((isMirrored != 0 && gMultiMirroredRibbonCount > 2) || (isMirrored == 0 && gMultiUnmirroredRibbonCount > 2)) {
         return NULL;
     }
-    TouchPoint d = a->ComputeDifference(b);
-    if (func_ov129_020c5a38_inline((s16 *) &d) < 8) {
+    TouchPoint difference = firstPoint->ComputeDifference(secondPoint);
+    if (func_ov129_020c5a38_inline((s16 *) &difference) < 8) {
         return NULL;
     }
-    PlaneVector e(d.mPosX << 12, d.mPosY << 12);
-    PlaneVector f((d.mPosX >> 1) << 12, (d.mPosY >> 1) << 12);
-    PlaneVector g(((a->mPosX + b->mPosX) >> 1) << 12, ((a->mPosY + b->mPosY) >> 1) << 12);
+    PlaneVector fullDelta(difference.mPosX << 12, difference.mPosY << 12);
+    PlaneVector f((difference.mPosX >> 1) << 12, (difference.mPosY >> 1) << 12);
+    PlaneVector midPoint(((firstPoint->mPosX + secondPoint->mPosX) >> 1) << 12,
+                         ((firstPoint->mPosY + secondPoint->mPosY) >> 1) << 12);
     if (f.TryNormalize() == 0) {
         return NULL;
     }
-    s32 h = f.mX;
-    if (h < 0) {
-        h = -h;
+    s32 absDirectionX = f.mX;
+    if (absDirectionX < 0) {
+        absDirectionX = -absDirectionX;
     }
-    if (h < 1401) {
+    if (absDirectionX < 1401) {
         return NULL;
     }
-    if (ComputeLength(e) < 196608) {
-        PlaneVector i(f.mX, f.mY);
-        i.mY = ((s64) i.mY * 3072 + 0x800) >> 12;
-        f.MultiplyInPlace(FX_Div(98304, ComputeLength(i)));
-        PlaneVector j = ComputeSum(g, &f.mX);
-        PlaneVector k = ComputePairDifference(&g, &f.mX);
-        a->mPosX = j.mX >> 12;
-        a->mPosY = j.mY >> 12;
-        b->mPosX = k.mX >> 12;
-        b->mPosY = k.mY >> 12;
+    if (ComputeLength(fullDelta) < 196608) {
+        PlaneVector scaledDirection(f.mX, f.mY);
+        scaledDirection.mY = ((s64) scaledDirection.mY * 3072 + 0x800) >> 12;
+        f.MultiplyInPlace(FX_Div(98304, ComputeLength(scaledDirection)));
+        PlaneVector firstEnd = ComputeSum(midPoint, &f.mX);
+        PlaneVector secondEnd = ComputePairDifference(&midPoint, &f.mX);
+        firstPoint->mPosX = firstEnd.mX >> 12;
+        firstPoint->mPosY = firstEnd.mY >> 12;
+        secondPoint->mPosX = secondEnd.mX >> 12;
+        secondPoint->mPosY = secondEnd.mY >> 12;
     }
-    for (s32 l = 0; l < data_ov129_02121bc8; l++) {
-        if (data_ov129_02121bf0[l]->mUnk_344 == 0) {
-            for (s32 m = 0; m < data_ov129_02121bc8; m++) {
-                if (l != m && data_ov129_02121bf0[m]->mUnk_344 != 0 && c == data_ov129_02121bf0[m]->mUnk_334 &&
-                    data_ov129_02121bf0[m]->mUnk_344 == 1) {
-                    TouchPoint n = b->ComputeDifference(a);
-                    TouchPoint o = data_ov129_02121bf0[m]->mUnk_68.ComputeDifference(a);
-                    TouchPoint p = data_ov129_02121bf0[m]->mUnk_6c.ComputeDifference(a);
+    for (s32 slotIndex = 0; slotIndex < gMultiRibbonSlotCount; slotIndex++) {
+        if (gMultiRibbonSlots[slotIndex]->mStatus == 0) {
+            for (s32 otherIndex = 0; otherIndex < gMultiRibbonSlotCount; otherIndex++) {
+                if (slotIndex != otherIndex && gMultiRibbonSlots[otherIndex]->mStatus != 0 &&
+                    isMirrored == gMultiRibbonSlots[otherIndex]->mIsMirrored &&
+                    gMultiRibbonSlots[otherIndex]->mStatus == 1) {
+                    TouchPoint n = secondPoint->ComputeDifference(firstPoint);
+                    TouchPoint o = gMultiRibbonSlots[otherIndex]->mFirstPoint.ComputeDifference(firstPoint);
+                    TouchPoint p = gMultiRibbonSlots[otherIndex]->mSecondPoint.ComputeDifference(firstPoint);
                     if ((n.mPosX * o.mPosY - n.mPosY * o.mPosX) * (n.mPosX * p.mPosY - n.mPosY * p.mPosX) <= 0) {
-                        TouchPoint q =
-                            data_ov129_02121bf0[m]->mUnk_6c.ComputeDifference(&data_ov129_02121bf0[m]->mUnk_68);
-                        n = q;
-                        TouchPoint r = a->ComputeDifference(&data_ov129_02121bf0[m]->mUnk_68);
-                        o = r;
-                        TouchPoint s = b->ComputeDifference(&data_ov129_02121bf0[m]->mUnk_68);
-                        p = s;
+                        TouchPoint otherLine = gMultiRibbonSlots[otherIndex]->mSecondPoint.ComputeDifference(
+                            &gMultiRibbonSlots[otherIndex]->mFirstPoint);
+                        n = otherLine;
+                        TouchPoint toNewFirst =
+                            firstPoint->ComputeDifference(&gMultiRibbonSlots[otherIndex]->mFirstPoint);
+                        o = toNewFirst;
+                        TouchPoint toNewSecond =
+                            secondPoint->ComputeDifference(&gMultiRibbonSlots[otherIndex]->mFirstPoint);
+                        p = toNewSecond;
                         if ((n.mPosX * o.mPosY - n.mPosY * o.mPosX) * (n.mPosX * p.mPosY - n.mPosY * p.mPosX) <= 0) {
                             return NULL;
                         }
                     }
                 }
             }
-            TouchPoint t;
-            TouchPoint u;
-            t.mPosX = a->mPosX;
-            t.mPosY = a->mPosY;
-            u.mPosX = b->mPosX;
-            u.mPosY = b->mPosY;
-            data_ov129_02121bf0[l]->func_ov129_020c4ea8(&t, &u, c);
-            data_ov129_02121bf0[l]->mUnk_340 = 1;
-            data_ov129_02121bf0[l]->mUnk_342 = 0;
-            data_ov129_02121bf0[l]->mUnk_33a = l;
-            data_ov129_02121bf0[l]->mUnk_334 = c;
-            if (c != 0) {
-                data_ov129_02121bd8++;
+            TouchPoint firstCopy;
+            TouchPoint secondCopy;
+            firstCopy.mPosX = firstPoint->mPosX;
+            firstCopy.mPosY = firstPoint->mPosY;
+            secondCopy.mPosX = secondPoint->mPosX;
+            secondCopy.mPosY = secondPoint->mPosY;
+            gMultiRibbonSlots[slotIndex]->SetupFromPoints(&firstCopy, &secondCopy, isMirrored);
+            gMultiRibbonSlots[slotIndex]->mCrossesRemaining = 1;
+            gMultiRibbonSlots[slotIndex]->mColorIndex = 0;
+            gMultiRibbonSlots[slotIndex]->mPolygonId = slotIndex;
+            gMultiRibbonSlots[slotIndex]->mIsMirrored = isMirrored;
+            if (isMirrored != 0) {
+                gMultiMirroredRibbonCount++;
             } else {
-                data_ov129_02121bcc++;
+                gMultiUnmirroredRibbonCount++;
             }
-            return data_ov129_02121bf0[l];
+            return gMultiRibbonSlots[slotIndex];
         }
     }
     return NULL;
 }
 
-void func_ov129_020c598c(UnkStruct_020c3ab0 *a, s32 b) {
-    for (s32 i = 0; i < b; i++) {
-        data_ov129_02121bf0[i] = a;
-        a++;
+void InitMultiRibbons(MultiRibbon *slots, s32 count) {
+    for (s32 i = 0; i < count; i++) {
+        gMultiRibbonSlots[i] = slots;
+        slots++;
     }
-    data_ov129_02121bc8 = b;
-    AllocTextureOffsetFromEnd(&data_ov129_02121bd0, 1024);
-    data_ov129_02121bd4 = AllocPaletteVramOffset(32, 0);
+    gMultiRibbonSlotCount = count;
+    AllocTextureOffsetFromEnd(&gMultiRibbonTextureOffset, 1024);
+    gMultiRibbonTexPlttOffset = AllocPaletteVramOffset(32, 0);
     GX_BeginLoadTex();
-    GX_LoadTex(data_ov129_021189fc, data_ov129_02121bd0, 1024);
+    GX_LoadTex(gMultiRibbonTextureImage, gMultiRibbonTextureOffset, 1024);
     GX_EndLoadTex();
     GX_BeginLoadTexPltt();
-    GX_LoadTexPltt(data_ov129_021189dc, data_ov129_02121bd4, 32);
+    GX_LoadTexPltt(gMultiRibbonTexPlttColors, gMultiRibbonTexPlttOffset, 32);
     GX_EndLoadTexPltt();
 }
 
-void func_ov129_020c5930(s32 a) {
-    for (s32 a = 0; a < data_ov129_02121bc8; a++) {
-        data_ov129_02121bf0[a]->mUnk_344 = 0;
+void ClearMultiRibbonStatusesAndCounts(s32 a) {
+    for (s32 a = 0; a < gMultiRibbonSlotCount; a++) {
+        gMultiRibbonSlots[a]->mStatus = 0;
     }
-    data_ov129_02121bcc = 0;
-    data_ov129_02121bd8 = 0;
+    gMultiUnmirroredRibbonCount = 0;
+    gMultiMirroredRibbonCount = 0;
 }
 
-void func_ov129_020c58e4(void) {
-    for (s32 a = 0; a < data_ov129_02121bc8; a++) {
-        if (data_ov129_02121bf0[a]->mUnk_344 != 0) {
-            data_ov129_02121bf0[a]->func_ov129_020c41e4();
+void AdvanceMultiRibbons(void) {
+    for (s32 slotIndex = 0; slotIndex < gMultiRibbonSlotCount; slotIndex++) {
+        if (gMultiRibbonSlots[slotIndex]->mStatus != 0) {
+            gMultiRibbonSlots[slotIndex]->AdvanceHandlerFunc();
         }
     }
 }
 
-void func_ov129_020c5748(void) {
+void DrawMultiRibbons(void) {
     NNS_G3dGeFlushBuffer();
     reg_G3_MTX_MODE = 2;
     G3_LoadMtx43(&data_02085b20);
-    Vector a(0, 0, -4088);
-    RotateYZ(a, -8192);
-    reg_G3_LIGHT_VECTOR = (((s16) a.x >> 3) & 0x3ff) | ((((s16) a.y >> 3) & 0x3ff) << 10) |
-                          ((((s16) a.z >> 3) & 0x3ff) << 20) | 0x40000000;
+    Vector lightDirection(0, 0, -4088);
+    RotateYZ(lightDirection, -8192);
+    reg_G3_LIGHT_VECTOR = (((s16) lightDirection.x >> 3) & 0x3ff) | ((((s16) lightDirection.y >> 3) & 0x3ff) << 10) |
+                          ((((s16) lightDirection.z >> 3) & 0x3ff) << 20) | 0x40000000;
     reg_G3_LIGHT_COLOR = 0x40007fff;
-    for (s32 b = 0; b < data_ov129_02121bc8; b++) {
-        if (data_ov129_02121bf0[b]->mUnk_344 != 0 && data_ov129_02121bf0[b]->mUnk_334 == 0) {
-            data_ov129_02121bf0[b]->func_ov129_020c3d84();
+    for (s32 slotIndex = 0; slotIndex < gMultiRibbonSlotCount; slotIndex++) {
+        if (gMultiRibbonSlots[slotIndex]->mStatus != 0 && gMultiRibbonSlots[slotIndex]->mIsMirrored == 0) {
+            gMultiRibbonSlots[slotIndex]->DrawVertexGrid();
         }
     }
-    reg_G3_LIGHT_VECTOR = (((s16) a.x >> 3) & 0x3ff) | ((((s16) -a.y >> 3) & 0x3ff) << 10) |
-                          ((((s16) a.z >> 3) & 0x3ff) << 20) | 0x40000000;
-    for (s32 b = 0; b < data_ov129_02121bc8; b++) {
-        if (data_ov129_02121bf0[b]->mUnk_344 != 0 && data_ov129_02121bf0[b]->mUnk_334 != 0) {
-            data_ov129_02121bf0[b]->func_ov129_020c3d84();
+    reg_G3_LIGHT_VECTOR = (((s16) lightDirection.x >> 3) & 0x3ff) | ((((s16) -lightDirection.y >> 3) & 0x3ff) << 10) |
+                          ((((s16) lightDirection.z >> 3) & 0x3ff) << 20) | 0x40000000;
+    for (s32 slotIndex = 0; slotIndex < gMultiRibbonSlotCount; slotIndex++) {
+        if (gMultiRibbonSlots[slotIndex]->mStatus != 0 && gMultiRibbonSlots[slotIndex]->mIsMirrored != 0) {
+            gMultiRibbonSlots[slotIndex]->DrawVertexGrid();
         }
     }
 }
@@ -195,9 +199,9 @@ s32 data_ov129_021189bc = 0x118;
 s32 data_ov129_021189b8 = -0x136;
 s32 data_ov129_021189b4 = 0x118;
 s32 data_ov129_021189b0 = -0x136;
-u16 data_ov129_021189dc[16] = {0x1f,   0x3f,   0x45f,  0xc9f,  0x14ff, 0x1d1f, 0x255f, 0x319f,
-                               0x421f, 0x4a5f, 0x52bf, 0x5eff, 0x6f7f, 0x739f, 0x7bdf, 0x7fff};
-u16 data_ov129_021189fc[512] = {
+u16 gMultiRibbonTexPlttColors[16] = {0x1f,   0x3f,   0x45f,  0xc9f,  0x14ff, 0x1d1f, 0x255f, 0x319f,
+                                     0x421f, 0x4a5f, 0x52bf, 0x5eff, 0x6f7f, 0x739f, 0x7bdf, 0x7fff};
+u16 gMultiRibbonTextureImage[512] = {
     0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff,
     0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff,
     0xffff, 0xffff, 0x78bd, 0x134,  0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0x69cf, 0x12,   0x0,    0xffff, 0xffff,
@@ -236,412 +240,425 @@ u16 data_ov129_021189fc[512] = {
     0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff,
     0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff};
 
-void UnkStruct_020c3ab0::func_ov129_020c4ea8(TouchPoint *a, TouchPoint *b, s32 c) {
-    mUnk_68.mPosX = a->mPosX;
-    mUnk_68.mPosY = a->mPosY;
-    mUnk_6c.mPosX = b->mPosX;
-    mUnk_6c.mPosY = b->mPosY;
-    a->mPosX = a->mPosX - 128;
-    a->mPosY = -a->mPosY;
-    b->mPosX = b->mPosX - 128;
-    b->mPosY = -b->mPosY;
-    const TouchPoint &aView = *a;
-    const TouchPoint &bView = *b;
+void MultiRibbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint, s32 isMirrored) {
+    mFirstPoint.mPosX = firstPoint->mPosX;
+    mFirstPoint.mPosY = firstPoint->mPosY;
+    mSecondPoint.mPosX = secondPoint->mPosX;
+    mSecondPoint.mPosY = secondPoint->mPosY;
+    firstPoint->mPosX = firstPoint->mPosX - 128;
+    firstPoint->mPosY = -firstPoint->mPosY;
+    secondPoint->mPosX = secondPoint->mPosX - 128;
+    secondPoint->mPosY = -secondPoint->mPosY;
+    const TouchPoint &aView = *firstPoint;
+    const TouchPoint &bView = *secondPoint;
     if (aView.mPosX > bView.mPosX) {
-        TouchPoint v1;
-        v1.mPosX = a->mPosX;
-        v1.mPosY = a->mPosY;
-        a->mPosX = b->mPosX;
-        a->mPosY = b->mPosY;
-        b->mPosX = v1.mPosX;
-        b->mPosY = v1.mPosY;
+        TouchPoint swapPoint;
+        swapPoint.mPosX = firstPoint->mPosX;
+        swapPoint.mPosY = firstPoint->mPosY;
+        firstPoint->mPosX = secondPoint->mPosX;
+        firstPoint->mPosY = secondPoint->mPosY;
+        secondPoint->mPosX = swapPoint.mPosX;
+        secondPoint->mPosY = swapPoint.mPosY;
     }
-    Vector v3(a->mPosX << 12, a->mPosY << 12, 0);
-    Vector v4(b->mPosX << 12, b->mPosY << 12, 0);
-    mUnk_08 = (ComputeVectorSum(v3, v4)).ComputeMultiplied(0x800);
-    mUnk_28 = ComputeVectorDifference(v4, v3);
-    mUnk_28.Normalize();
-    Vector v5(0, 0, 0x1000);
-    mUnk_18 = mUnk_28.ComputeCrossProduct(v5);
-    if ((mUnk_18.y < 0 && c == 0) || (mUnk_18.y > 0 && c != 0)) {
-        mUnk_18.x = -mUnk_18.x;
-        mUnk_18.y = -mUnk_18.y;
+    Vector firstVec(firstPoint->mPosX << 12, firstPoint->mPosY << 12, 0);
+    Vector secondVec(secondPoint->mPosX << 12, secondPoint->mPosY << 12, 0);
+    mCenter = (ComputeVectorSum(firstVec, secondVec)).ComputeMultiplied(0x800);
+    mDirection = ComputeVectorDifference(secondVec, firstVec);
+    mDirection.Normalize();
+    Vector zAxis(0, 0, 0x1000);
+    mCrossDirection = mDirection.ComputeCrossProduct(zAxis);
+    if ((mCrossDirection.y < 0 && isMirrored == 0) || (mCrossDirection.y > 0 && isMirrored != 0)) {
+        mCrossDirection.x = -mCrossDirection.x;
+        mCrossDirection.y = -mCrossDirection.y;
     }
     mUnk_48.x = 0;
     mUnk_48.y = 0;
     mUnk_48.z = 0;
-    mUnk_58.x = -mUnk_18.x;
-    mUnk_58.y = -mUnk_18.y;
-    mUnk_58.z = -mUnk_18.z;
+    mUnk_58.x = -mCrossDirection.x;
+    mUnk_58.y = -mCrossDirection.y;
+    mUnk_58.z = -mCrossDirection.z;
     mUnk_58.MultiplyInPlace(0x800);
-    func_ov129_020c4ea8_inline(&v3, mUnk_08);
-    func_ov129_020c4ea8_inline(&v4, mUnk_08);
-    s32 v7 = v3.ComputeDistanceTo(&v4);
-    s32 v6 = 0x1000;
-    if (v7 > 0x80000) {
-        v6 = FX_Div(v7, 0x80000);
-        s32 v8 = FX_Inv(v6);
-        v7 = 0x80000;
-        v3.x = (s32) (((s64) v3.x * v8 + 0x800) >> 12);
-        v3.y = (s32) (((s64) v3.y * v8 + 0x800) >> 12);
-        v4.x = (s32) (((s64) v4.x * v8 + 0x800) >> 12);
-        v4.y = (s32) (((s64) v4.y * v8 + 0x800) >> 12);
+    func_ov129_020c4ea8_inline(&firstVec, mCenter);
+    func_ov129_020c4ea8_inline(&secondVec, mCenter);
+    s32 length = firstVec.ComputeDistanceTo(&secondVec);
+    s32 scaleFactor = 0x1000;
+    if (length > 0x80000) {
+        scaleFactor = FX_Div(length, 0x80000);
+        s32 inverseScale = FX_Inv(scaleFactor);
+        length = 0x80000;
+        firstVec.x = (s32) (((s64) firstVec.x * inverseScale + 0x800) >> 12);
+        firstVec.y = (s32) (((s64) firstVec.y * inverseScale + 0x800) >> 12);
+        secondVec.x = (s32) (((s64) secondVec.x * inverseScale + 0x800) >> 12);
+        secondVec.y = (s32) (((s64) secondVec.y * inverseScale + 0x800) >> 12);
     }
-    mUnk_70 = v7 >> 1;
-    s32 v9 = v7 / 3;
-    Vec3 *v10 = mUnk_74;
-    Vec3 *v11 = mUnk_134;
+    mHalfLength = length >> 1;
+    s32 thirdLength = length / 3;
+    Vec3 *gridPoint = mGridPoints;
+    Vec3 *initialGridPoint = mInitialGridPoints;
     for (s32 i = 0; i < 4; i++) {
-        s32 v13 = i * 256 - 384;
+        s32 rowOffset = i * 256 - 384;
         for (s32 j = 0; j < 4; j++) {
-            s32 v15 = j * 0x555;
-            s32 v14 = j * 256 - 384;
-            s32 v20 = 4096 - v15;
-            s32 v16 = 4096 - (384 - func_ov129_020c4ea8_inline2(v14));
-            s32 v17 = 4096 - (384 - func_ov129_020c4ea8_inline2(v13));
-            s32 v18 = (s32) (((s64) v16 * v17 + 0x800) >> 12);
-            s32 v19 = (s32) (((s64) v15 * v18 + 0x800) >> 12);
-            v10->x = (s32) (((s64) v4.x * v19 + 0x800) >> 12);
-            v10->x += (s32) (((s64) v3.x * (s32) (((s64) v20 * v18 + 0x800) >> 12) + 0x800) >> 12);
-            v10->y = (s32) (((s64) v4.y * v19 + 0x800) >> 12);
-            v10->y += (s32) (((s64) v3.y * (s32) (((s64) v20 * v18 + 0x800) >> 12) + 0x800) >> 12);
-            v10->z = i * v9 - mUnk_70;
-            v10->z = (s32) (((s64) v10->z * (s32) (((s64) v18 * v18 + 0x800) >> 12) + 0x800) >> 12);
-            *v11 = *v10;
-            v10++;
-            v11++;
+            s32 columnWeight = j * 0x555;
+            s32 columnOffset = j * 256 - 384;
+            s32 complement = 4096 - columnWeight;
+            s32 columnFactor = 4096 - (384 - func_ov129_020c4ea8_inline2(columnOffset));
+            s32 rowFactor = 4096 - (384 - func_ov129_020c4ea8_inline2(rowOffset));
+            s32 factorProduct = (s32) (((s64) columnFactor * rowFactor + 0x800) >> 12);
+            s32 secondWeight = (s32) (((s64) columnWeight * factorProduct + 0x800) >> 12);
+            gridPoint->x = (s32) (((s64) secondVec.x * secondWeight + 0x800) >> 12);
+            gridPoint->x +=
+                (s32) (((s64) firstVec.x * (s32) (((s64) complement * factorProduct + 0x800) >> 12) + 0x800) >> 12);
+            gridPoint->y = (s32) (((s64) secondVec.y * secondWeight + 0x800) >> 12);
+            gridPoint->y +=
+                (s32) (((s64) firstVec.y * (s32) (((s64) complement * factorProduct + 0x800) >> 12) + 0x800) >> 12);
+            gridPoint->z = i * thirdLength - mHalfLength;
+            gridPoint->z =
+                (s32) (((s64) gridPoint->z * (s32) (((s64) factorProduct * factorProduct + 0x800) >> 12) + 0x800) >>
+                       12);
+            *initialGridPoint = *gridPoint;
+            gridPoint++;
+            initialGridPoint++;
         }
     }
-    mUnk_33c = 0;
-    mUnk_33e = 0x1400;
-    mUnk_345 = 62;
-    func_ov129_020c3ab0(&mUnk_48, &mUnk_58);
-    func_ov129_020c3bb0();
-    mUnk_38 = Vector(v6, v6, v6);
-    UnkStruct_020c3294 *v21 = 0;
-    s32 v22 = 0;
-    s32 v23 = 0;
-    Vector v24(0, 0, 0);
-    Vector v25(0, 0, 0);
+    mAngle = 0;
+    mAngleStep = 0x1400;
+    mDoubledAlpha = 62;
+    RefreshGridOffsets(&mUnk_48, &mUnk_58);
+    UpdateGridNormals();
+    mScale = Vector(scaleFactor, scaleFactor, scaleFactor);
+    UnkStruct_020c3294 *crossedTarget = NULL;
+    s32 bestAcrossOffset = 0;
+    s32 bestAlongOffset = 0;
+    Vector bestTargetPos(0, 0, 0);
+    Vector bestTargetVelocity(0, 0, 0);
     for (s32 i = 0; i < 5; i++) {
-        if (data_ov129_02121bdc[i] == NULL) {
+        if (gMultiRibbonTargets[i] == NULL) {
             continue;
         }
-        if (data_ov129_02121bdc[i]->IsCrossable() == 0) {
+        if (gMultiRibbonTargets[i]->IsCrossable() == 0) {
             continue;
         }
-        Vector v26(*data_ov129_02121bdc[i]->GetPosition());
-        Vector v27(*data_ov129_02121bdc[i]->GetVelocity());
-        func_ov129_020c4ea8_inline(&v26, mUnk_08);
-        s32 v28 = func_ov129_020c4ea8_inlineB(&mUnk_28, v26);
-        s32 v29 = func_ov129_020c4ea8_inlineB(&mUnk_18, v26);
-        s32 v30 = func_ov129_020c4ea8_inlineB(&mUnk_18, v27);
-        func_ov129_020c4ea8_inlineB(&mUnk_28, v27);
-        if (v30 < 256 && v29 <= v22 && v29 > -0x24000 && v28 > -mUnk_70 && v28 < mUnk_70) {
-            v24.x = v26.x;
-            v24.y = v26.y;
-            v24.z = v26.z;
-            v21 = data_ov129_02121bdc[i];
-            v25.x = v27.x;
-            v25.y = v27.y;
-            v25.z = v27.z;
-            v22 = v29;
-            v23 = v28;
+        Vector targetPos(*gMultiRibbonTargets[i]->GetPosition());
+        Vector targetVelocity(*gMultiRibbonTargets[i]->GetVelocity());
+        func_ov129_020c4ea8_inline(&targetPos, mCenter);
+        s32 alongOffset = func_ov129_020c4ea8_inlineB(&mDirection, targetPos);
+        s32 acrossOffset = func_ov129_020c4ea8_inlineB(&mCrossDirection, targetPos);
+        s32 acrossSpeed = func_ov129_020c4ea8_inlineB(&mCrossDirection, targetVelocity);
+        func_ov129_020c4ea8_inlineB(&mDirection, targetVelocity);
+        if (acrossSpeed < 256 && acrossOffset <= bestAcrossOffset && acrossOffset > -0x24000 &&
+            alongOffset > -mHalfLength && alongOffset < mHalfLength) {
+            bestTargetPos.x = targetPos.x;
+            bestTargetPos.y = targetPos.y;
+            bestTargetPos.z = targetPos.z;
+            crossedTarget = gMultiRibbonTargets[i];
+            bestTargetVelocity.x = targetVelocity.x;
+            bestTargetVelocity.y = targetVelocity.y;
+            bestTargetVelocity.z = targetVelocity.z;
+            bestAcrossOffset = acrossOffset;
+            bestAlongOffset = alongOffset;
         }
     }
-    if (v21 != 0) {
-        mUnk_48.x = v24.x;
-        mUnk_48.y = v24.y;
-        mUnk_48.z = v24.z;
-        mUnk_58.x = v25.x;
-        mUnk_58.y = v25.y;
-        mUnk_58.z = v25.z;
-        s32 v31 = FX_Div(func_ov129_020c4ea8_inline2(v23), mUnk_70);
-        if (func_ov129_020c4ea8_inline3(func_ov129_020c4ea8_inline2(v23), mUnk_70) < 0x400000) {
-            v21->mRibbonContactKind = 2;
-            StartSoundWithPitchAndPanFromX(0x140, mUnk_08.x,
-                                           (data_ov129_021189b8 * v31 + data_ov129_021189b4 * (4096 - v31)) >> 12);
+    if (crossedTarget != NULL) {
+        mUnk_48.x = bestTargetPos.x;
+        mUnk_48.y = bestTargetPos.y;
+        mUnk_48.z = bestTargetPos.z;
+        mUnk_58.x = bestTargetVelocity.x;
+        mUnk_58.y = bestTargetVelocity.y;
+        mUnk_58.z = bestTargetVelocity.z;
+        s32 lengthRatio = FX_Div(func_ov129_020c4ea8_inline2(bestAlongOffset), mHalfLength);
+        if (func_ov129_020c4ea8_inline3(func_ov129_020c4ea8_inline2(bestAlongOffset), mHalfLength) < 0x400000) {
+            crossedTarget->mRibbonContactKind = 2;
+            StartSoundWithPitchAndPanFromX(
+                0x140, mCenter.x,
+                (data_ov129_021189b8 * lengthRatio + data_ov129_021189b4 * (4096 - lengthRatio)) >> 12);
         } else {
-            v21->mRibbonContactKind = 1;
-            StartSoundWithPitchAndPanFromX(0x13d, mUnk_08.x,
-                                           (data_ov129_021189c0 * v31 + data_ov129_021189a4 * (4096 - v31)) >> 12);
+            crossedTarget->mRibbonContactKind = 1;
+            StartSoundWithPitchAndPanFromX(
+                0x13d, mCenter.x,
+                (data_ov129_021189c0 * lengthRatio + data_ov129_021189a4 * (4096 - lengthRatio)) >> 12);
         }
-        v21->mCrossDirection.x = mUnk_18.x;
-        v21->mCrossDirection.y = mUnk_18.y;
-        v21->mCrossDirection.z = mUnk_18.z;
-        v21->mCrossOffset = v23;
-        v21->mCrossHalfLength = mUnk_70;
-        mUnk_344 = 3;
-        func_ov129_020c3ab0(&mUnk_48, &mUnk_58);
-        func_ov129_020c4520();
+        crossedTarget->mCrossDirection.x = mCrossDirection.x;
+        crossedTarget->mCrossDirection.y = mCrossDirection.y;
+        crossedTarget->mCrossDirection.z = mCrossDirection.z;
+        crossedTarget->mCrossOffset = bestAlongOffset;
+        crossedTarget->mCrossHalfLength = mHalfLength;
+        mStatus = 3;
+        RefreshGridOffsets(&mUnk_48, &mUnk_58);
+        SetAlphaFadeHandlerFunc();
         return;
     } else {
-        mUnk_338 = 600;
-        mUnk_344 = 1;
-        func_ov129_020c4764();
+        mTimer = 600;
+        mStatus = 1;
+        SetApplyTargetsAndMoveHandlerFunc();
     }
 }
 
-BOOL UnkStruct_020c3ab0::func_ov129_020c4780() {
-    s32 v16;
-    s32 v21;
+BOOL MultiRibbon::ApplyCrossedTargets() {
+    s32 prevSign;
+    s32 segmentSign;
     for (s32 i = 0; i < 5; i++) {
-        if (data_ov129_02121bdc[i] != 0 && data_ov129_02121bdc[i]->IsCrossable()) {
-            Vector v1 = *data_ov129_02121bdc[i]->GetPosition();
-            Vector v2 = *data_ov129_02121bdc[i]->GetPrevPosition();
-            Vector v3 = ComputeVectorDifference(v1, v2);
-            func_ov129_020c4ea8_inline(&v1, mUnk_08);
-            func_ov129_020c4ea8_inline(&v2, mUnk_08);
-            s32 v15;
-            s32 v4 = func_ov129_020c4ea8_inlineB(&mUnk_28, v1);
-            s32 v5 = func_ov129_020c4ea8_inlineB(&mUnk_18, v1);
-            s32 v6 = func_ov129_020c4ea8_inlineB(&mUnk_28, v2);
-            s32 v7 = func_ov129_020c4ea8_inlineB(&mUnk_18, v2);
-            func_ov129_020c4ea8_inlineB(&mUnk_18, v3);
-            func_ov129_020c4ea8_inlineB(&mUnk_28, v3);
-            PlaneVector v8(v6, v7);
-            PlaneVector v9(v4, v5);
-            PlaneVector v10(-mUnk_70, 0);
-            PlaneVector v11(mUnk_70, 0);
-            PlaneVector v12 = ComputePairDifference(&v10, &v11.mX);
-            PlaneVector v13 = ComputePairDifference(&v10, &v8.mX);
-            PlaneVector v14 = ComputePairDifference(&v10, &v9.mX);
-            v15 = 0;
-            v16 = v12.ComputeCrossProduct(&v13.mX);
+        if (gMultiRibbonTargets[i] != NULL && gMultiRibbonTargets[i]->IsCrossable()) {
+            Vector position = *gMultiRibbonTargets[i]->GetPosition();
+            Vector prevPosition = *gMultiRibbonTargets[i]->GetPrevPosition();
+            Vector movement = ComputeVectorDifference(position, prevPosition);
+            func_ov129_020c4ea8_inline(&position, mCenter);
+            func_ov129_020c4ea8_inline(&prevPosition, mCenter);
+            s32 didCross;
+            s32 alongOffset = func_ov129_020c4ea8_inlineB(&mDirection, position);
+            s32 acrossOffset = func_ov129_020c4ea8_inlineB(&mCrossDirection, position);
+            s32 prevAlongOffset = func_ov129_020c4ea8_inlineB(&mDirection, prevPosition);
+            s32 prevAcrossOffset = func_ov129_020c4ea8_inlineB(&mCrossDirection, prevPosition);
+            func_ov129_020c4ea8_inlineB(&mCrossDirection, movement);
+            func_ov129_020c4ea8_inlineB(&mDirection, movement);
+            PlaneVector prevPlanePoint(prevAlongOffset, prevAcrossOffset);
+            PlaneVector planePoint(alongOffset, acrossOffset);
+            PlaneVector lineStart(-mHalfLength, 0);
+            PlaneVector lineEnd(mHalfLength, 0);
+            PlaneVector v12 = ComputePairDifference(&lineStart, &lineEnd.mX);
+            PlaneVector v13 = ComputePairDifference(&lineStart, &prevPlanePoint.mX);
+            PlaneVector v14 = ComputePairDifference(&lineStart, &planePoint.mX);
+            didCross = 0;
+            prevSign = v12.ComputeCrossProduct(&v13.mX);
             s32 v17 = v12.ComputeCrossProduct(&v14.mX);
-            if (v16 < -1) {
-                v16 = -1;
-            } else if (v16 > 1) {
-                v16 = 1;
+            if (prevSign < -1) {
+                prevSign = -1;
+            } else if (prevSign > 1) {
+                prevSign = 1;
             }
             if (v17 < -1) {
                 v17 = -1;
             } else if (v17 > 1) {
                 v17 = 1;
             }
-            if (v16 * v17 <= 0 && v16 > v17) {
-                v12 = ComputePairDifference(&v8, &v9.mX);
-                v13 = ComputePairDifference(&v8, &v10.mX);
-                v14 = ComputePairDifference(&v8, &v11.mX);
-                v21 = v12.ComputeCrossProduct(&v13.mX);
+            if (prevSign * v17 <= 0 && prevSign > v17) {
+                v12 = ComputePairDifference(&prevPlanePoint, &planePoint.mX);
+                v13 = ComputePairDifference(&prevPlanePoint, &lineStart.mX);
+                v14 = ComputePairDifference(&prevPlanePoint, &lineEnd.mX);
+                segmentSign = v12.ComputeCrossProduct(&v13.mX);
                 v17 = v12.ComputeCrossProduct(&v14.mX);
-                if (v21 < -1) {
-                    v21 = -1;
-                } else if (v21 > 1) {
-                    v21 = 1;
+                if (segmentSign < -1) {
+                    segmentSign = -1;
+                } else if (segmentSign > 1) {
+                    segmentSign = 1;
                 }
                 if (v17 < -1) {
                     v17 = -1;
                 } else if (v17 > 1) {
                     v17 = 1;
                 }
-                if (v21 * v17 <= 0) {
-                    v15 = 1;
+                if (segmentSign * v17 <= 0) {
+                    didCross = 1;
                 }
             }
-            if (v15 != 0) {
-                mUnk_48.x = v1.x;
-                mUnk_48.y = v1.y;
-                mUnk_48.z = v1.z;
-                mUnk_58.x = v3.x;
-                mUnk_58.y = v3.y;
-                mUnk_58.z = v3.z;
-                s32 v18 = FX_Div(func_ov129_020c4ea8_inline2(v4), mUnk_70);
-                if (func_ov129_020c4ea8_inline3(func_ov129_020c4ea8_inline2(v4), mUnk_70) < 0x400000) {
-                    data_ov129_02121bdc[i]->mRibbonContactKind = 2;
+            if (didCross != 0) {
+                mUnk_48.x = position.x;
+                mUnk_48.y = position.y;
+                mUnk_48.z = position.z;
+                mUnk_58.x = movement.x;
+                mUnk_58.y = movement.y;
+                mUnk_58.z = movement.z;
+                s32 lengthRatio = FX_Div(func_ov129_020c4ea8_inline2(alongOffset), mHalfLength);
+                if (func_ov129_020c4ea8_inline3(func_ov129_020c4ea8_inline2(alongOffset), mHalfLength) < 0x400000) {
+                    gMultiRibbonTargets[i]->mRibbonContactKind = 2;
                     StartSoundWithPitchAndPanFromX(
-                        0x140, mUnk_08.x, (data_ov129_021189a8 * v18 + data_ov129_021189ac * (4096 - v18)) >> 12);
+                        0x140, mCenter.x,
+                        (data_ov129_021189a8 * lengthRatio + data_ov129_021189ac * (4096 - lengthRatio)) >> 12);
                 } else {
-                    data_ov129_02121bdc[i]->mRibbonContactKind = 1;
+                    gMultiRibbonTargets[i]->mRibbonContactKind = 1;
                     StartSoundWithPitchAndPanFromX(
-                        0x13d, mUnk_08.x, (data_ov129_021189b0 * v18 + data_ov129_021189bc * (4096 - v18)) >> 12);
+                        0x13d, mCenter.x,
+                        (data_ov129_021189b0 * lengthRatio + data_ov129_021189bc * (4096 - lengthRatio)) >> 12);
                 }
-                Vector *q = &data_ov129_02121bdc[i]->mCrossDirection;
-                q->x = mUnk_18.x;
-                q->y = mUnk_18.y;
-                q->z = mUnk_18.z;
-                data_ov129_02121bdc[i]->mCrossOffset = v4;
-                data_ov129_02121bdc[i]->mCrossHalfLength = mUnk_70;
-                mUnk_33c = 0;
-                func_ov129_020c3ab0(&mUnk_48, &mUnk_58);
-                mUnk_340--;
-                if (mUnk_340 == 0) {
-                    mUnk_344 = 3;
-                    func_ov129_020c4520();
-                    return 1;
+                Vector *targetCrossDirection = &gMultiRibbonTargets[i]->mCrossDirection;
+                targetCrossDirection->x = mCrossDirection.x;
+                targetCrossDirection->y = mCrossDirection.y;
+                targetCrossDirection->z = mCrossDirection.z;
+                gMultiRibbonTargets[i]->mCrossOffset = alongOffset;
+                gMultiRibbonTargets[i]->mCrossHalfLength = mHalfLength;
+                mAngle = 0;
+                RefreshGridOffsets(&mUnk_48, &mUnk_58);
+                mCrossesRemaining--;
+                if (mCrossesRemaining == 0) {
+                    mStatus = 3;
+                    SetAlphaFadeHandlerFunc();
+                    return TRUE;
                 }
-                mUnk_342++;
+                mColorIndex++;
                 continue;
-            } else if (mUnk_334 != 0) {
-                Vector v19 = ComputeVectorSum(v1, mUnk_28.ComputeMultiplied(mUnk_70));
-                Vector v20 = ComputeVectorDifference(v1, mUnk_28.ComputeMultiplied(mUnk_70));
-                if (v19.y < 0x30000 && v19.y > 0) {
-                    if (v19.x > -0x8000 && v19.x < 0) {
-                        if (v3.x > 0) {
-                            data_ov129_02121bdc[i]->mRibbonContactKind = 3;
+            } else if (mIsMirrored != 0) {
+                Vector positionPlusHalfLength = ComputeVectorSum(position, mDirection.ComputeMultiplied(mHalfLength));
+                Vector positionMinusHalfLength =
+                    ComputeVectorDifference(position, mDirection.ComputeMultiplied(mHalfLength));
+                if (positionPlusHalfLength.y < 0x30000 && positionPlusHalfLength.y > 0) {
+                    if (positionPlusHalfLength.x > -0x8000 && positionPlusHalfLength.x < 0) {
+                        if (movement.x > 0) {
+                            gMultiRibbonTargets[i]->mRibbonContactKind = 3;
                         }
                     }
-                } else if (v20.y < 0x30000 && v20.y > 0 && v20.x > 0 && v20.x < 0x8000) {
-                    if (v3.x < 0) {
-                        data_ov129_02121bdc[i]->mRibbonContactKind = 3;
+                } else if (positionMinusHalfLength.y < 0x30000 && positionMinusHalfLength.y > 0 &&
+                           positionMinusHalfLength.x > 0 && positionMinusHalfLength.x < 0x8000) {
+                    if (movement.x < 0) {
+                        gMultiRibbonTargets[i]->mRibbonContactKind = 3;
                     }
                 }
             } else {
-                Vector v19 = ComputeVectorSum(v1, mUnk_28.ComputeMultiplied(mUnk_70));
-                Vector v20 = ComputeVectorDifference(v1, mUnk_28.ComputeMultiplied(mUnk_70));
-                if (v19.y < 0 && v19.y > -0x30000) {
-                    if (v19.x > -0x8000 && v19.x < 0) {
-                        if (v3.x > 0) {
-                            data_ov129_02121bdc[i]->mRibbonContactKind = 3;
+                Vector positionPlusHalfLength = ComputeVectorSum(position, mDirection.ComputeMultiplied(mHalfLength));
+                Vector positionMinusHalfLength =
+                    ComputeVectorDifference(position, mDirection.ComputeMultiplied(mHalfLength));
+                if (positionPlusHalfLength.y < 0 && positionPlusHalfLength.y > -0x30000) {
+                    if (positionPlusHalfLength.x > -0x8000 && positionPlusHalfLength.x < 0) {
+                        if (movement.x > 0) {
+                            gMultiRibbonTargets[i]->mRibbonContactKind = 3;
                         }
                     }
-                } else if (v20.y < 0 && v20.y > -0x30000 && v20.x > 0 && v20.x < 0x8000) {
-                    if (v3.x < 0) {
-                        data_ov129_02121bdc[i]->mRibbonContactKind = 3;
+                } else if (positionMinusHalfLength.y < 0 && positionMinusHalfLength.y > -0x30000 &&
+                           positionMinusHalfLength.x > 0 && positionMinusHalfLength.x < 0x8000) {
+                    if (movement.x < 0) {
+                        gMultiRibbonTargets[i]->mRibbonContactKind = 3;
                     }
                 }
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
-void UnkStruct_020c3ab0::func_ov129_020c4764() {
-    mUnk_00 = &UnkStruct_020c3ab0::func_ov129_020c453c;
+void MultiRibbon::SetApplyTargetsAndMoveHandlerFunc() {
+    mHandlerFunc = &MultiRibbon::AdvanceApplyTargetsAndMoveGrid;
 }
 
-void UnkStruct_020c3ab0::func_ov129_020c453c() {
-    ApproachTargetValue(&mUnk_38.x, 4096, 256);
-    ApproachTargetValue(&mUnk_38.y, 4096, 256);
-    ApproachTargetValue(&mUnk_38.z, 4096, 256);
-    func_ov129_020c4780();
-    mUnk_33c = mUnk_33c + mUnk_33e;
-    s32 v1 = -data_02080304[(mUnk_33c >> 4) * 2];
-    s32 v2 = (s32) (((s64) mUnk_18.x * v1 + 0x800) >> 12);
-    s32 v3 = (s32) (((s64) mUnk_18.y * v1 + 0x800) >> 12);
-    Vec3 *v4 = mUnk_134;
-    Vec3 *v5 = mUnk_74;
-    s32 *v6 = mUnk_2b4;
+void MultiRibbon::AdvanceApplyTargetsAndMoveGrid() {
+    ApproachTargetValue(&mScale.x, 4096, 256);
+    ApproachTargetValue(&mScale.y, 4096, 256);
+    ApproachTargetValue(&mScale.z, 4096, 256);
+    ApplyCrossedTargets();
+    mAngle = mAngle + mAngleStep;
+    s32 sineFactor = -data_02080304[(mAngle >> 4) * 2];
+    s32 v2 = (s32) (((s64) mCrossDirection.x * sineFactor + 0x800) >> 12);
+    s32 v3 = (s32) (((s64) mCrossDirection.y * sineFactor + 0x800) >> 12);
+    Vec3 *initialPoint = mInitialGridPoints;
+    Vec3 *gridPoint = mGridPoints;
+    s32 *gridOffset = mGridOffsets;
     for (s32 i = 0; i < 4; i++) {
         for (s32 j = 0; j < 4; j++) {
-            *v5 = *v4;
-            v5->x += (s32) (((s64) *v6 * v2 + 0x800) >> 12);
-            v5->y += (s32) (((s64) *v6 * v3 + 0x800) >> 12);
-            ApproachTargetValue(v6, 0, 256);
-            v4++;
-            v5++;
-            v6++;
+            *gridPoint = *initialPoint;
+            gridPoint->x += (s32) (((s64) *gridOffset * v2 + 0x800) >> 12);
+            gridPoint->y += (s32) (((s64) *gridOffset * v3 + 0x800) >> 12);
+            ApproachTargetValue(gridOffset, 0, 256);
+            initialPoint++;
+            gridPoint++;
+            gridOffset++;
         }
     }
-    func_ov129_020c3bb0();
-    if (func_0204354c(&mUnk_338, 0, 1)) {
-        func_ov129_020c42ac();
+    UpdateGridNormals();
+    if (func_0204354c(&mTimer, 0, 1)) {
+        SetAlphaFadeAndGrowHandlerFunc();
     }
 }
 
-void UnkStruct_020c3ab0::func_ov129_020c4520() {
-    mUnk_00 = &UnkStruct_020c3ab0::func_ov129_020c42c8;
+void MultiRibbon::SetAlphaFadeHandlerFunc() {
+    mHandlerFunc = &MultiRibbon::AdvanceAlphaFadeAndMoveGrid;
 }
 
-void UnkStruct_020c3ab0::func_ov129_020c42c8() {
-    ApproachTargetValue(&mUnk_38.x, 4096, 256);
-    ApproachTargetValue(&mUnk_38.y, 4096, 256);
-    ApproachTargetValue(&mUnk_38.z, 4096, 256);
-    if (func_020435a8(&mUnk_345, 1, 1)) {
-        if (mUnk_334 != 0) {
-            data_ov129_02121bd8--;
+void MultiRibbon::AdvanceAlphaFadeAndMoveGrid() {
+    ApproachTargetValue(&mScale.x, 4096, 256);
+    ApproachTargetValue(&mScale.y, 4096, 256);
+    ApproachTargetValue(&mScale.z, 4096, 256);
+    if (func_020435a8(&mDoubledAlpha, 1, 1)) {
+        if (mIsMirrored != 0) {
+            gMultiMirroredRibbonCount--;
         } else {
-            data_ov129_02121bcc--;
+            gMultiUnmirroredRibbonCount--;
         }
-        mUnk_344 = 0;
+        mStatus = 0;
     }
-    mUnk_33c = mUnk_33c + mUnk_33e;
-    s32 v1 = -data_02080304[(mUnk_33c >> 4) * 2];
-    s32 v2 = (s32) (((s64) mUnk_18.x * v1 + 0x800) >> 12);
-    s32 v3 = (s32) (((s64) mUnk_18.y * v1 + 0x800) >> 12);
-    Vec3 *v4 = mUnk_134;
-    Vec3 *v5 = mUnk_74;
-    s32 *v6 = mUnk_2b4;
+    mAngle = mAngle + mAngleStep;
+    s32 sineFactor = -data_02080304[(mAngle >> 4) * 2];
+    s32 v2 = (s32) (((s64) mCrossDirection.x * sineFactor + 0x800) >> 12);
+    s32 v3 = (s32) (((s64) mCrossDirection.y * sineFactor + 0x800) >> 12);
+    Vec3 *initialPoint = mInitialGridPoints;
+    Vec3 *gridPoint = mGridPoints;
+    s32 *gridOffset = mGridOffsets;
     for (s32 i = 0; i < 4; i++) {
         for (s32 j = 0; j < 4; j++) {
-            *v5 = *v4;
-            v5->x += (s32) (((s64) *v6 * v2 + 0x800) >> 12);
-            v5->y += (s32) (((s64) *v6 * v3 + 0x800) >> 12);
-            ApproachTargetValue(v6, 0, 256);
-            v4++;
-            v5++;
-            v6++;
+            *gridPoint = *initialPoint;
+            gridPoint->x += (s32) (((s64) *gridOffset * v2 + 0x800) >> 12);
+            gridPoint->y += (s32) (((s64) *gridOffset * v3 + 0x800) >> 12);
+            ApproachTargetValue(gridOffset, 0, 256);
+            initialPoint++;
+            gridPoint++;
+            gridOffset++;
         }
     }
-    func_ov129_020c3bb0();
+    UpdateGridNormals();
 }
 
-void UnkStruct_020c3ab0::func_ov129_020c42ac() {
-    mUnk_00 = &UnkStruct_020c3ab0::func_ov129_020c4218;
+void MultiRibbon::SetAlphaFadeAndGrowHandlerFunc() {
+    mHandlerFunc = &MultiRibbon::AdvanceAlphaFadeAndGrowScale;
 }
 
-const u16 data_ov129_02114ff0[4] = {0x3def, 0x18c, 0x318c, 0};
-const u16 data_ov129_02114fe8[4] = {0x7fff, 0x13ff, 0x11f, 0};
-const u32 data_ov129_02114ff8[16] = {0,         0x155,     0x2aa,     0x3ff,     0x1550000, 0x1550155,
-                                     0x15502aa, 0x15503ff, 0x2aa0000, 0x2aa0155, 0x2aa02aa, 0x2aa03ff,
-                                     0x3ff0000, 0x3ff0155, 0x3ff02aa, 0x3ff03ff};
-const s32 data_ov129_02115038[16] = {0,      0x6000, 0x6000, 0,      0x6000, 0x9000, 0x9000, 0x6000,
-                                     0x6000, 0x9000, 0x9000, 0x6000, 0,      0x6000, 0x6000, 0};
+const u16 gMultiRibbonAmbientColors[4] = {0x3def, 0x18c, 0x318c, 0};
+const u16 gMultiRibbonDiffuseColors[4] = {0x7fff, 0x13ff, 0x11f, 0};
+const u32 gMultiRibbonTextureCoords[16] = {0,         0x155,     0x2aa,     0x3ff,     0x1550000, 0x1550155,
+                                           0x15502aa, 0x15503ff, 0x2aa0000, 0x2aa0155, 0x2aa02aa, 0x2aa03ff,
+                                           0x3ff0000, 0x3ff0155, 0x3ff02aa, 0x3ff03ff};
+const s32 gMultiRibbonGridWeights[16] = {0,      0x6000, 0x6000, 0,      0x6000, 0x9000, 0x9000, 0x6000,
+                                         0x6000, 0x9000, 0x9000, 0x6000, 0,      0x6000, 0x6000, 0};
 
-void UnkStruct_020c3ab0::func_ov129_020c4218() {
-    if (func_020435a8(&mUnk_345, 1, 2)) {
-        if (mUnk_334 != 0) {
-            data_ov129_02121bd8--;
+void MultiRibbon::AdvanceAlphaFadeAndGrowScale() {
+    if (func_020435a8(&mDoubledAlpha, 1, 2)) {
+        if (mIsMirrored != 0) {
+            gMultiMirroredRibbonCount--;
         } else {
-            data_ov129_02121bcc--;
+            gMultiUnmirroredRibbonCount--;
         }
-        mUnk_344 = 0;
+        mStatus = 0;
         return;
     }
-    mUnk_38.x += 128;
-    mUnk_38.y += 128;
-    mUnk_38.z += 128;
-    func_ov129_020c3bb0();
+    mScale.x += 128;
+    mScale.y += 128;
+    mScale.z += 128;
+    UpdateGridNormals();
 }
 
-void UnkStruct_020c3ab0::func_ov129_020c41e4() {
-    (this->*mUnk_00)();
+void MultiRibbon::AdvanceHandlerFunc() {
+    (this->*mHandlerFunc)();
 }
 
-void UnkStruct_020c3ab0::func_ov129_020c3d84() {
-    MtxFx43 v2;
-    MtxFx43 v1;
-    func_02044814(&data_0208b6e8, mUnk_08.x, mUnk_08.y, mUnk_08.z);
-    MTX_Concat43(&data_0208b6e8, &data_02085b20, &v1);
-    func_020449f8(&data_0208b6e8, mUnk_38.x, mUnk_38.y, mUnk_38.z);
-    MTX_Concat43(&data_0208b6e8, &data_02085b20, &v2);
+void MultiRibbon::DrawVertexGrid() {
+    MtxFx43 scaleMatrix;
+    MtxFx43 centerMatrix;
+    func_02044814(&data_0208b6e8, mCenter.x, mCenter.y, mCenter.z);
+    MTX_Concat43(&data_0208b6e8, &data_02085b20, &centerMatrix);
+    func_020449f8(&data_0208b6e8, mScale.x, mScale.y, mScale.z);
+    MTX_Concat43(&data_0208b6e8, &data_02085b20, &scaleMatrix);
     reg_G3_MTX_MODE = 2;
-    G3_LoadMtx43(&v1);
+    G3_LoadMtx43(&centerMatrix);
     reg_G3_MTX_MODE = 1;
-    G3_LoadMtx43(&v2);
+    G3_LoadMtx43(&scaleMatrix);
     reg_G3_MTX_SCALE = 0x100000;
     reg_G3_MTX_SCALE = 0x100000;
     reg_G3_MTX_SCALE = 0x100000;
     reg_G3_MTX_MODE = 3;
     reg_G3_MTX_IDENTITY = 0;
-    reg_G3_TEXIMAGE_PARAM = 0x8da70000 | data_ov129_02121bd0 >> 3;
-    reg_G3_TEXPLTT_BASE = data_ov129_02121bd4 >> 4;
-    reg_G3_POLYGON_ATTR = (mUnk_345 >> 1 & 255) << 16 | ((mUnk_33a + 1) << 24 | 130);
-    reg_G3_DIF_AMB = data_ov129_02114fe8[mUnk_342] | data_ov129_02114ff0[mUnk_342] << 16;
+    reg_G3_TEXIMAGE_PARAM = 0x8da70000 | gMultiRibbonTextureOffset >> 3;
+    reg_G3_TEXPLTT_BASE = gMultiRibbonTexPlttOffset >> 4;
+    reg_G3_POLYGON_ATTR = (mDoubledAlpha >> 1 & 255) << 16 | ((mPolygonId + 1) << 24 | 130);
+    reg_G3_DIF_AMB = gMultiRibbonDiffuseColors[mColorIndex] | gMultiRibbonAmbientColors[mColorIndex] << 16;
     reg_G3_SPE_EMI = 0x8000;
     for (s32 i = 0; i < 3; i++) {
-        Vec3 *vCur = &mUnk_74[i * 4];
-        Vec3 *vNext = &mUnk_74[(i + 1) * 4];
-        u32 *nCur = &mUnk_2f4[i * 4];
-        u32 *nNext = &mUnk_2f4[(i + 1) * 4];
+        Vec3 *vCur = &mGridPoints[i * 4];
+        Vec3 *vNext = &mGridPoints[(i + 1) * 4];
+        u32 *nCur = &mGridPackedNormals[i * 4];
+        u32 *nNext = &mGridPackedNormals[(i + 1) * 4];
         reg_G3_BEGIN_VTXS = 2;
         for (s32 j = 0; j < 4; j++) {
-            reg_G3_TEXCOORD = data_ov129_02114ff8[i * 4 + j];
+            reg_G3_TEXCOORD = gMultiRibbonTextureCoords[i * 4 + j];
             reg_G3_NORMAL = -*nCur & 0x3fffffff;
             nCur++;
             func_ov129_020c3d84_inline(vCur->x >> 8, vCur->y >> 8, vCur->z >> 8);
             vCur++;
-            reg_G3_TEXCOORD = data_ov129_02114ff8[(i + 1) * 4 + j];
+            reg_G3_TEXCOORD = gMultiRibbonTextureCoords[(i + 1) * 4 + j];
             reg_G3_NORMAL = -*nNext & 0x3fffffff;
             nNext++;
             func_ov129_020c3d84_inline(vNext->x >> 8, vNext->y >> 8, vNext->z >> 8);
@@ -650,18 +667,18 @@ void UnkStruct_020c3ab0::func_ov129_020c3d84() {
         reg_G3_END_VTXS = 0;
     }
     for (s32 i = 0; i < 3; i++) {
-        Vec3 *vCur = &mUnk_74[i * 4];
-        Vec3 *vNext = &mUnk_74[(i + 1) * 4];
-        u32 *nCur = &mUnk_2f4[i * 4];
-        u32 *nNext = &mUnk_2f4[(i + 1) * 4];
+        Vec3 *vCur = &mGridPoints[i * 4];
+        Vec3 *vNext = &mGridPoints[(i + 1) * 4];
+        u32 *nCur = &mGridPackedNormals[i * 4];
+        u32 *nNext = &mGridPackedNormals[(i + 1) * 4];
         reg_G3_BEGIN_VTXS = 2;
         for (s32 j = 0; j < 4; j++) {
-            reg_G3_TEXCOORD = data_ov129_02114ff8[(i + 1) * 4 + j];
+            reg_G3_TEXCOORD = gMultiRibbonTextureCoords[(i + 1) * 4 + j];
             reg_G3_NORMAL = *nNext;
             nNext++;
             func_ov129_020c3d84_inline(vNext->x >> 8, vNext->y >> 8, vNext->z >> 8);
             vNext++;
-            reg_G3_TEXCOORD = data_ov129_02114ff8[i * 4 + j];
+            reg_G3_TEXCOORD = gMultiRibbonTextureCoords[i * 4 + j];
             reg_G3_NORMAL = *nCur;
             nCur++;
             func_ov129_020c3d84_inline(vCur->x >> 8, vCur->y >> 8, vCur->z >> 8);
@@ -671,57 +688,58 @@ void UnkStruct_020c3ab0::func_ov129_020c3d84() {
     }
 }
 
-void UnkStruct_020c3ab0::func_ov129_020c3bb0() {
-    Vec3 *vPos = mUnk_74;
-    Vec3 *vNrm = mUnk_1f4;
-    u32 *packed = mUnk_2f4;
+void MultiRibbon::UpdateGridNormals() {
+    Vec3 *point = mGridPoints;
+    Vec3 *normal = mGridNormals;
+    u32 *packedNormal = mGridPackedNormals;
     for (s32 row = 0; row < 4; row++) {
-        for (s32 col = 0; col < 4; col++) {
-            Vec3 dCol = {0, 0, 0};
-            Vec3 dRow = {0, 0, 0};
-            if (col == 0) {
-                VEC_Subtract(vPos, vPos + 1, &dCol);
-            } else if (col == 3) {
-                VEC_Subtract(vPos - 1, vPos, &dCol);
+        for (s32 column = 0; column < 4; column++) {
+            Vec3 columnDelta = {0, 0, 0};
+            Vec3 rowDelta = {0, 0, 0};
+            if (column == 0) {
+                VEC_Subtract(point, point + 1, &columnDelta);
+            } else if (column == 3) {
+                VEC_Subtract(point - 1, point, &columnDelta);
             } else {
-                VEC_Subtract(vPos - 1, vPos + 1, &dCol);
+                VEC_Subtract(point - 1, point + 1, &columnDelta);
             }
             if (row == 0) {
-                VEC_Subtract(vPos, vPos + 4, &dRow);
+                VEC_Subtract(point, point + 4, &rowDelta);
             } else if (row == 3) {
-                VEC_Subtract(vPos - 4, vPos, &dRow);
+                VEC_Subtract(point - 4, point, &rowDelta);
             } else {
-                VEC_Subtract(vPos - 4, vPos + 4, &dRow);
+                VEC_Subtract(point - 4, point + 4, &rowDelta);
             }
-            VEC_CrossProduct(&dCol, &dRow, vNrm);
-            VEC_Normalize(vNrm, vNrm);
-            vNrm->x = (s32) (((s64) vNrm->x * 4088 + 0x800) >> 12);
-            vNrm->y = (s32) (((s64) vNrm->y * 4088 + 0x800) >> 12);
-            vNrm->z = (s32) (((s64) vNrm->z * 4088 + 0x800) >> 12);
-            *packed = ((vNrm->x >> 3) & 0x3ff) | (((vNrm->y >> 3) & 0x3ff) << 10) | (((vNrm->z >> 3) & 0x3ff) << 20);
-            vPos++;
-            vNrm++;
-            packed++;
+            VEC_CrossProduct(&columnDelta, &rowDelta, normal);
+            VEC_Normalize(normal, normal);
+            normal->x = (s32) (((s64) normal->x * 4088 + 0x800) >> 12);
+            normal->y = (s32) (((s64) normal->y * 4088 + 0x800) >> 12);
+            normal->z = (s32) (((s64) normal->z * 4088 + 0x800) >> 12);
+            *packedNormal =
+                ((normal->x >> 3) & 0x3ff) | (((normal->y >> 3) & 0x3ff) << 10) | (((normal->z >> 3) & 0x3ff) << 20);
+            point++;
+            normal++;
+            packedNormal++;
         }
     }
 }
 
-void UnkStruct_020c3ab0::func_ov129_020c3ab0(Vector *a, Vector *b) {
-    s64 v1 = -VEC_DotProduct(b, &mUnk_18);
-    s32 *v8 = mUnk_2b4;
-    Vec3 *v7 = mUnk_134;
-    const s32 *v6 = data_ov129_02115038;
+void MultiRibbon::RefreshGridOffsets(Vector *hitPoint, Vector *hitVector) {
+    s64 crossDot = -VEC_DotProduct(hitVector, &mCrossDirection);
+    s32 *gridOffset = mGridOffsets;
+    Vec3 *initialPoint = mInitialGridPoints;
+    const s32 *weight = gMultiRibbonGridWeights;
     for (s32 i = 0; i < 4; i++) {
         for (s32 j = 0; j < 4; j++) {
-            Vec3 v2;
-            VEC_Subtract(v7, a, &v2);
-            s32 v3 = mUnk_70;
-            s32 v4 = FX_Div(v3, v3 + VEC_Mag(&v2));
-            s32 v5 = (s32) (((s64) v1 * *v6 + 0x800) >> 12);
-            *v8 = (s32) (((s64) v5 * v4 + 0x800) >> 12);
-            v7++;
-            v6++;
-            v8++;
+            Vec3 delta;
+            VEC_Subtract(initialPoint, hitPoint, &delta);
+            s32 halfLength = mHalfLength;
+            s32 ratio = FX_Div(halfLength, halfLength + VEC_Mag(&delta));
+            s32 scaledDot = (s32) (((s64) crossDot * *weight + 0x800) >> 12);
+            *gridOffset = (s32) (((s64) scaledDot * ratio + 0x800) >> 12);
+            initialPoint++;
+            weight++;
+            gridOffset++;
         }
     }
 }

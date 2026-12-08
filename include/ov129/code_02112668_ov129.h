@@ -61,7 +61,7 @@ public:
 
     /* f04 */ Unk0211baacFn mHandlerFunc;
     /* f0c */ UnkStruct_020c3294 mSlots[3];
-    /* 12e4 */ UnkStruct_020c3ab0 mRibbons[6];
+    /* 12e4 */ MultiRibbon mRibbons[6];
     /* 2694 */ FallOutMarker mMarkers[8];
     /* 28d4 */ u8 mMarkerPool[0x10c];
     /* 29e0 */ s32 mTimer;

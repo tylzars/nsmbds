@@ -6,10 +6,10 @@
 #include "main/code_020030d8.h"
 
 struct TouchPoint;
-class UnkStruct_020c3ab0;
+class MultiRibbon;
 
-extern u16 data_ov129_021189fc[512];
-extern u16 data_ov129_021189dc[16];
+extern u16 gMultiRibbonTextureImage[512];
+extern u16 gMultiRibbonTexPlttColors[16];
 
 class UnkStruct_020c5f08 : public UnkStruct_020b9698 {
 public:
@@ -100,8 +100,8 @@ public:
     /* 36c */ PenMarkers mPenMarkers;
 };
 
-void func_ov129_020c5748(void);
-void func_ov129_020c58e4(void);
-void func_ov129_020c5930(s32 a);
-void func_ov129_020c598c(UnkStruct_020c3ab0 *a, s32 b);
-UnkStruct_020c3ab0 *func_ov129_020c5a38(TouchPoint *a, TouchPoint *b, s32 c);
+void DrawMultiRibbons(void);
+void AdvanceMultiRibbons(void);
+void ClearMultiRibbonStatusesAndCounts(s32 a);
+void InitMultiRibbons(MultiRibbon *slots, s32 count);
+MultiRibbon *TryAllocMultiRibbonFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint, s32 isMirrored);

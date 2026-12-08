@@ -4,51 +4,58 @@
 #include "main/code_0200a234.h"
 #include "autoload_2/code_02043fe0.h"
 
-class UnkStruct_020c3ab0;
+class MultiRibbon;
 
-typedef void (UnkStruct_020c3ab0::*Unk020c3ab0Fn)();
+typedef void (MultiRibbon::*Unk020c3ab0Fn)();
 
-class UnkStruct_020c3ab0 {
+// MultiRibbon: a 4x4 grid of vertices between two touch points; a target that crosses its line is written a contact
+// kind, and once the crossing is used up or the timer runs out the slot fades and frees itself.
+class MultiRibbon {
 public:
-    UnkStruct_020c3ab0();
-    ~UnkStruct_020c3ab0();
-    void func_ov129_020c3ab0(Vector *a, Vector *b);
-    void func_ov129_020c3bb0();
-    void func_ov129_020c3d84();
-    void func_ov129_020c41e4();
-    void func_ov129_020c4218();
-    void func_ov129_020c42ac();
-    void func_ov129_020c42c8();
-    void func_ov129_020c4520();
-    void func_ov129_020c4764();
-    void func_ov129_020c453c();
-    BOOL func_ov129_020c4780();
-    void func_ov129_020c4ea8(TouchPoint *a, TouchPoint *b, s32 c);
+    MultiRibbon();
+    ~MultiRibbon();
+    void RefreshGridOffsets(Vector *a, Vector *b);
+    void UpdateGridNormals();
+    void DrawVertexGrid();
+    void AdvanceHandlerFunc();
+    void AdvanceAlphaFadeAndGrowScale();
+    void SetAlphaFadeAndGrowHandlerFunc();
+    void AdvanceAlphaFadeAndMoveGrid();
+    void SetAlphaFadeHandlerFunc();
+    void SetApplyTargetsAndMoveHandlerFunc();
+    void AdvanceApplyTargetsAndMoveGrid();
+    BOOL ApplyCrossedTargets();
+    void SetupFromPoints(TouchPoint *a, TouchPoint *b, s32 c);
 
-    /* 00 */ Unk020c3ab0Fn mUnk_00;
-    /* 08 */ Vector mUnk_08;
-    /* 18 */ Vector mUnk_18;
-    /* 28 */ Vector mUnk_28;
-    /* 38 */ Vector mUnk_38;
+    /* 00 */ Unk020c3ab0Fn mHandlerFunc;
+    /* 08 */ Vector mCenter;
+    /* 18 */ Vector mCrossDirection;
+    /* 28 */ Vector mDirection;
+    /* 38 */ Vector mScale;
     /* 48 */ Vector mUnk_48;
     /* 58 */ Vector mUnk_58;
-    /* 68 */ TouchPoint mUnk_68;
-    /* 6c */ TouchPoint mUnk_6c;
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ Vec3 mUnk_74[16];
-    /* 134 */ Vec3 mUnk_134[16];
-    /* 1f4 */ Vec3 mUnk_1f4[16];
-    /* 2b4 */ s32 mUnk_2b4[16];
-    /* 2f4 */ u32 mUnk_2f4[16];
-    /* 334 */ s32 mUnk_334;
-    /* 338 */ s16 mUnk_338;
-    /* 33a */ s16 mUnk_33a;
-    /* 33c */ u16 mUnk_33c;
-    /* 33e */ u16 mUnk_33e;
-    /* 340 */ u16 mUnk_340;
-    /* 342 */ u16 mUnk_342;
-    /* 344 */ u8 mUnk_344;
-    /* 345 */ u8 mUnk_345;
+    /* 68 */ TouchPoint mFirstPoint;
+    /* 6c */ TouchPoint mSecondPoint;
+    /* 70 */ s32 mHalfLength;
+    /* 74 */ Vec3 mGridPoints[16];
+    /* 134 */ Vec3 mInitialGridPoints[16];
+    /* 1f4 */ Vec3 mGridNormals[16];
+    /* 2b4 */ s32 mGridOffsets[16];
+    /* 2f4 */ u32 mGridPackedNormals[16];
+// MultiRibbon.mIsMirrored: TRUE when the allocator's flag was set (the points were mirrored); it flips the cross
+// direction, picks the live count, the sign of the light vector's y and the contact kind tests.
+    /* 334 */ s32 mIsMirrored;
+    /* 338 */ s16 mTimer;
+    /* 33a */ s16 mPolygonId;
+    /* 33c */ u16 mAngle;
+    /* 33e */ u16 mAngleStep;
+    /* 340 */ u16 mCrossesRemaining;
+    /* 342 */ u16 mColorIndex;
+// MultiRibbon.mStatus: 0 slot free, 1 setup found no crossing, 3 a crossing was applied.
+    /* 344 */ u8 mStatus;
+// MultiRibbon.mDoubledAlpha: twice the polygon alpha; set to 62, stepped toward 1, stored shifted right by 1 into
+// the alpha bits.
+    /* 345 */ u8 mDoubledAlpha;
 };
 
-extern UnkStruct_020c3ab0 *data_ov129_02121bf0[];
+extern MultiRibbon *gMultiRibbonSlots[];
