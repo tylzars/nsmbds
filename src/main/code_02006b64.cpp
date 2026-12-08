@@ -42,7 +42,7 @@ extern u8 data_ov008_020e5878[];
 extern u8 gWorldMapSceneRecord[];
 extern u8 data_ov052_0215bb9c[];
 extern u8 gSaveResetSceneRecord[];
-extern u8 data_ov008_020e9b88[];
+extern u8 gStaffrollSceneRecord[];
 extern u8 gCourseIntroScreenKind[];
 extern u8 data_ov004_020cccc0[];
 extern u8 gTwoPlayerCourseIntroScreenKind[];
@@ -333,7 +333,7 @@ extern u8 gTcloudFirstQuadGridRecord[];
 extern u8 gTcloudSecondQuadGridRecord[];
 extern u8 data_ov025_02141a50[];
 extern u8 data_ov054_02170084[];
-extern u8 data_ov000_020c9388[];
+extern u8 gTileMapViewProcessRecord[];
 extern u8 data_ov052_0215c67c[];
 extern u8 gTitleFlasherRecord[];
 extern u8 gTitleKoopajrRecord[];
@@ -362,7 +362,7 @@ extern u8 data_ov130_02138954[];
 extern u8 data_ov130_02138f90[];
 extern u8 data_ov130_02138c20[];
 extern u8 data_ov130_02138ce4[];
-extern u8 data_ov130_02138a28[];
+extern u8 gLobbyKindScreenRecord[];
 extern u8 data_ov130_02138aa4[];
 extern u8 gTallyScreenKind[];
 extern u8 gEntryPickScreenRecord[];
@@ -432,7 +432,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             gWorldMapSceneRecord,
                             data_ov052_0215bb9c,
                             gSaveResetSceneRecord,
-                            data_ov008_020e9b88,
+                            gStaffrollSceneRecord,
                             gCourseIntroScreenKind,
                             data_ov004_020cccc0,
                             gTwoPlayerCourseIntroScreenKind,
@@ -723,7 +723,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             gTcloudSecondQuadGridRecord,
                             data_ov025_02141a50,
                             data_ov054_02170084,
-                            data_ov000_020c9388,
+                            gTileMapViewProcessRecord,
                             data_ov052_0215c67c,
                             gTitleFlasherRecord,
                             gTitleKoopajrRecord,
@@ -753,7 +753,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov130_02138f90,
                             data_ov130_02138c20,
                             data_ov130_02138ce4,
-                            data_ov130_02138a28,
+                            gLobbyKindScreenRecord,
                             data_ov130_02138aa4,
                             gTallyScreenKind,
                             gEntryPickScreenRecord,

@@ -571,10 +571,10 @@ _ZN11TileMapView30RefreshBg1HorizontalAutoScrollEi kind:function(arm,size=0xb0) 
 _ZN11TileMapView28RefreshBg1HorizontalParallaxEi kind:function(arm,size=0xa8) addr:0x020ba89c
 __arraydtor$8648 kind:function(arm,size=0x24) addr:0x020ba944 local
 __arraydtor$8286 kind:function(arm,size=0x24) addr:0x020ba968 local
-_ZN18UnkStruct_020ba98cD1Ev kind:function(arm,size=0x4c) addr:0x020ba98c weak
-_ZN18UnkStruct_020ba98cD0Ev kind:function(arm,size=0x54) addr:0x020ba9d8 weak
+_ZN18TileMapViewProcessD1Ev kind:function(arm,size=0x4c) addr:0x020ba98c weak
+_ZN18TileMapViewProcessD0Ev kind:function(arm,size=0x54) addr:0x020ba9d8 weak
 _Z19func_ov000_020baa2cj kind:function(arm,size=0x30) addr:0x020baa2c
-_ZN18UnkStruct_020ba98c16AdvanceOnExecuteEv kind:function(arm,size=0x28c) addr:0x020baa5c
+_ZN18TileMapViewProcess16AdvanceOnExecuteEv kind:function(arm,size=0x28c) addr:0x020baa5c
 _ZN11TileMapView19func_ov000_020bace8Ei kind:function(arm,size=0x11c) addr:0x020bace8
 _ZN11TileMapView19func_ov000_020bae04Ei kind:function(arm,size=0x7c) addr:0x020bae04
 _ZN11TileMapView19func_ov000_020bae80Ei kind:function(arm,size=0x7c) addr:0x020bae80
@@ -583,10 +583,10 @@ _ZN11TileMapView19func_ov000_020bb010Eit kind:function(arm,size=0x114) addr:0x02
 _ZN11TileMapView19func_ov000_020bb124Eit kind:function(arm,size=0x12c) addr:0x020bb124
 _ZN11TileMapView19func_ov000_020bb250Eit kind:function(arm,size=0x140) addr:0x020bb250
 _ZN11TileMapView19func_ov000_020bb390Ev kind:function(arm,size=0xa0) addr:0x020bb390
-_ZN18UnkStruct_020ba98c10DrawObjectEv kind:function(arm,size=0x30) addr:0x020bb430
-_ZN18UnkStruct_020ba98c18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x020bb460
-_ZN18UnkStruct_020ba98c7ReleaseEv kind:function(arm,size=0x28c) addr:0x020bb464
-_ZN18UnkStruct_020ba98c15TryInitOnCreateEv kind:function(arm,size=0x4ec) addr:0x020bb6f0
+_ZN18TileMapViewProcess10DrawObjectEv kind:function(arm,size=0x30) addr:0x020bb430
+_ZN18TileMapViewProcess18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x020bb460
+_ZN18TileMapViewProcess7ReleaseEv kind:function(arm,size=0x28c) addr:0x020bb464
+_ZN18TileMapViewProcess15TryInitOnCreateEv kind:function(arm,size=0x4ec) addr:0x020bb6f0
 _ZN11TileMapView9ResetSlotEP6Vectorii kind:function(arm,size=0xaa0) addr:0x020bbbdc
 _ZN11TileMapView19func_ov000_020bc67cEi kind:function(arm,size=0x184) addr:0x020bc67c
 _ZN11TileMapView33LoadThemeFilesAndResetBg3SequenceEj kind:function(arm,size=0x70) addr:0x020bc800
@@ -597,7 +597,7 @@ _Z19func_ov000_020bcdbcPvt kind:function(arm,size=0x84) addr:0x020bcdbc
 _ZN11TileMapView19func_ov000_020bce40Et kind:function(arm,size=0x100) addr:0x020bce40
 _Z19func_ov000_020bcf40Pvt kind:function(arm,size=0x84) addr:0x020bcf40
 _ZN11TileMapView15LoadBgCharFilesEv kind:function(arm,size=0x108) addr:0x020bcfc4
-_Z19func_ov000_020bd0ccv kind:function(arm,size=0x30) addr:0x020bd0cc
+_Z24CreateTileMapViewProcessv kind:function(arm,size=0x30) addr:0x020bd0cc
 _ZN9SubScreen24DrawSelectionRowsWrapperEi kind:function(arm,size=0xc) addr:0x020bd0fc
 _ZN9SubScreen19func_ov000_020bd108Ei kind:function(arm,size=0x28) addr:0x020bd108
 _ZN9SubScreen33AdvanceSelectionInputAndCopyStateEi kind:function(arm,size=0x28) addr:0x020bd130
@@ -1134,12 +1134,12 @@ data_ov000_020c9120 kind:data(any) addr:0x020c9120
 @4198 kind:data(any) addr:0x020c9370 local
 @4192 kind:data(any) addr:0x020c9378 local
 @4186 kind:data(any) addr:0x020c9380 local
-data_ov000_020c9388 kind:data(any) addr:0x020c9388
+gTileMapViewProcessRecord kind:data(any) addr:0x020c9388
 data_ov000_020c9394 kind:data(any) addr:0x020c9394
 data_ov000_020c93a0 kind:data(any) addr:0x020c93a0
 data_ov000_020c93ac kind:data(any) addr:0x020c93ac
 data_ov000_020c93b8 kind:data(word[19]) addr:0x020c93b8
-_ZTV18UnkStruct_020ba98c kind:data(any) addr:0x020c9404
+_ZTV18TileMapViewProcess kind:data(any) addr:0x020c9404
 data_ov000_020c9454 kind:data(any) addr:0x020c9454
 data_ov000_020c9584 kind:data(any) addr:0x020c9584
 data_ov000_020c96b4 kind:data(any) addr:0x020c96b4

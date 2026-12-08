@@ -328,19 +328,20 @@ public:
     /* 19d */ u8 pad_19d[0x3];
 };
 
-class UnkStruct_02138a58 : public UnkStruct_0203d2d0 {
+// LobbyKindScreen: two lobby kind buttons slide in; a taken press requests the lobby screen with kind 0 or 3.
+class LobbyKindScreen : public UnkStruct_0203d2d0 {
 public:
-    UnkStruct_02138a58() {}
-    virtual ~UnkStruct_02138a58();
+    LobbyKindScreen() {}
+    virtual ~LobbyKindScreen();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
 
-    /* 64 */ BackButton mUnk_64;
-    /* c4 */ LobbyKindButton mUnk_c4;
-    /* 108 */ LobbyKindButton mUnk_108;
-    /* 14c */ s32 mUnk_14c;
+    /* 64 */ BackButton mBackButton;
+    /* c4 */ LobbyKindButton mFirstLobbyKindButton;
+    /* 108 */ LobbyKindButton mSecondLobbyKindButton;
+    /* 14c */ s32 mHasStartedButtonMoves;
 };
 
 class LobbyStartButton : public MovingWidget {
@@ -1114,9 +1115,9 @@ extern char *gMenuEntryLabels[];
 
 extern u8 data_ov130_0213ac64;
 
-extern u8 data_ov130_02138a24[][2];
+extern u8 gLobbyKindButtonHalfSizes[][2];
 
-extern s16 data_ov130_02138a30[][2];
+extern s16 gLobbyKindButtonStartPositions[][2];
 
 extern const u16 gLobbyKindButtonImageIndices[2];
 

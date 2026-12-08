@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_020ba98c;
+class TileMapViewProcess;
 class SubScreen;
 
 extern u32 gTenPaletteSize;
@@ -20,7 +20,7 @@ void func_ov000_020c1850(void);
 void func_ov000_020c17e4(void);
 void func_ov000_020c1708(void);
 
-UnkStruct_020ba98c *func_ov000_020bd0cc(void);
+TileMapViewProcess *CreateTileMapViewProcess(void);
 void UploadSubObjGraphicsAndPalette(void);
 void UploadMenuOptionSubObjGraphics(void);
 void LoadSubObjGraphicsFiles(void);

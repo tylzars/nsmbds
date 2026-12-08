@@ -123,7 +123,7 @@ public:
     virtual u32 GetTextBufferSize();
     virtual u8 *GetTextBuffer();
 
-    /* 24 */ u8 mUnk_24[0x16];
+    /* 24 */ u8 mTextBuffer[0x16];
 };
 
 class UnkStruct_020163b0 : public UnkStruct_02016614 {
@@ -156,8 +156,8 @@ u16 ReadHalfword(void *a);
 u32 ReadWord(void *a);
 u32 func_02017134(void *a);
 
-void WriteText(void *a, void *b, u32 c);
-void WriteOwnerNickname(void *a);
+void WriteText(void *destination, void *source, u32 length);
+void WriteOwnerNickname(void *destination);
 u16 ReadPayloadHalfwordWrapper(Unk02016b34 *a);
 void ReadPayloadHalfword(Unk02016b34 *a, u16 *b);
 void ReadCommand(Unk02016b34 *a, u8 *b);

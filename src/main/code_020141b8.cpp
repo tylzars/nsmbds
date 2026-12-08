@@ -559,32 +559,32 @@ UnkStruct_02016428::UnkStruct_02016428() {}
 
 UnkStruct_02016428::~UnkStruct_02016428() {}
 
-void WriteOwnerNickname(void *a) {
-    UnkStruct_02016258 *o = (UnkStruct_02016258 *) a;
+void WriteOwnerNickname(void *destination) {
+    UnkStruct_02016258 *o = (UnkStruct_02016258 *) destination;
     OwnerInfo info;
     u16 *p;
-    u32 n, s, i;
+    u32 n, bufferSize, i;
     OS_GetOwnerInfo(&info);
     n = info.mNickNameLength;
     p = (u16 *) info.mNickName;
-    s = o->GetTextBufferSize();
-    MI_CpuFill8(o->GetTextBuffer(), 0, s);
+    bufferSize = o->GetTextBufferSize();
+    MI_CpuFill8(o->GetTextBuffer(), 0, bufferSize);
     for (i = 0; i < n; i++) {
         o->mUnk_24[i] = p[i];
     }
 }
 
-void WriteText(void *a, void *b, u32 c) {
-    UnkStruct_02016258 *o = (UnkStruct_02016258 *) a;
-    u32 n, s, i;
-    s = o->GetTextBufferSize();
-    MI_CpuFill8(o->GetTextBuffer(), 0, s);
-    n = c;
-    if (n > 10) {
-        n = 10;
+void WriteText(void *destination, void *source, u32 length) {
+    UnkStruct_02016258 *o = (UnkStruct_02016258 *) destination;
+    u32 count, bufferSize, i;
+    bufferSize = o->GetTextBufferSize();
+    MI_CpuFill8(o->GetTextBuffer(), 0, bufferSize);
+    count = length;
+    if (count > 10) {
+        count = 10;
     }
-    for (i = 0; i < n; i++) {
-        o->mUnk_24[i] = ((u16 *) b)[i];
+    for (i = 0; i < count; i++) {
+        o->mUnk_24[i] = ((u16 *) source)[i];
     }
 }
 
@@ -593,7 +593,7 @@ u32 UnkStruct_02016428::GetTextBufferSize() {
 }
 
 u8 *UnkStruct_02016428::GetTextBuffer() {
-    return mUnk_24;
+    return mTextBuffer;
 }
 
 UnkStruct_020163b0::UnkStruct_020163b0() {}

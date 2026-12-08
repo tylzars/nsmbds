@@ -208,19 +208,19 @@ _ZN18UnkStruct_021389d017RequestEntrySceneEi kind:function(arm,size=0x100) addr:
 _ZN18UnkStruct_021389d012GetEntryTextEi kind:function(arm,size=0x10) addr:0x02128030
 _ZN18UnkStruct_021389d013SetEntryCountEv kind:function(arm,size=0xc) addr:0x02128040
 _Z19func_ov130_0212804cv kind:function(arm,size=0x38) addr:0x0212804c
-_ZN18UnkStruct_02138a58D1Ev kind:function(arm,size=0x54) addr:0x02128084 weak
-_ZN18UnkStruct_02138a58D0Ev kind:function(arm,size=0x5c) addr:0x021280d8 weak
+_ZN15LobbyKindScreenD1Ev kind:function(arm,size=0x54) addr:0x02128084 weak
+_ZN15LobbyKindScreenD0Ev kind:function(arm,size=0x5c) addr:0x021280d8 weak
 _ZN15LobbyKindButton21TryTakeLobbyKindPressEv kind:function(arm,size=0x40) addr:0x02128134
 _ZN15LobbyKindButton8DrawItemEv kind:function(arm,size=0x34) addr:0x02128174
 _ZN15LobbyKindButton19InitLobbyKindButtonEi kind:function(arm,size=0x70) addr:0x021281a8
 _ZN15LobbyKindButtonD0Ev kind:function(arm,size=0x28) addr:0x02128218
 _ZN15LobbyKindButtonD1Ev kind:function(arm,size=0x20) addr:0x02128240
 _ZN15LobbyKindButtonC1Ev kind:function(arm,size=0x20) addr:0x02128260
-_ZN18UnkStruct_02138a587ReleaseEv kind:function(arm,size=0x2c) addr:0x02128280
-_ZN18UnkStruct_02138a5810DrawObjectEv kind:function(arm,size=0x40) addr:0x021282ac
-_ZN18UnkStruct_02138a5816AdvanceOnExecuteEv kind:function(arm,size=0x1c0) addr:0x021282ec
-_ZN18UnkStruct_02138a5815TryInitOnCreateEv kind:function(arm,size=0x34c) addr:0x021284ac
-_Z19func_ov130_021287f8v kind:function(arm,size=0x44) addr:0x021287f8
+_ZN15LobbyKindScreen7ReleaseEv kind:function(arm,size=0x2c) addr:0x02128280
+_ZN15LobbyKindScreen10DrawObjectEv kind:function(arm,size=0x40) addr:0x021282ac
+_ZN15LobbyKindScreen16AdvanceOnExecuteEv kind:function(arm,size=0x1c0) addr:0x021282ec
+_ZN15LobbyKindScreen15TryInitOnCreateEv kind:function(arm,size=0x34c) addr:0x021284ac
+_Z21CreateLobbyKindScreenv kind:function(arm,size=0x44) addr:0x021287f8
 _ZN11LobbyScreenD1Ev kind:function(arm,size=0x7c) addr:0x0212883c weak
 _ZN11LobbyScreenD0Ev kind:function(arm,size=0x84) addr:0x021288b8 weak
 _ZN10SlotButton16ResetAndSlideOutEv kind:function(arm,size=0x2c) addr:0x0212893c
@@ -619,9 +619,9 @@ data_ov130_02138954 kind:data(any) addr:0x02138954
 gMenuEntryLabels kind:data(any) addr:0x02138980
 @1862 kind:data(byte[23]) addr:0x02138994 local
 @1863 kind:data(byte[26]) addr:0x021389ac local
-data_ov130_02138a24 kind:data(word[1]) addr:0x02138a24
-data_ov130_02138a28 kind:data(any) addr:0x02138a28
-data_ov130_02138a30 kind:data(word[2]) addr:0x02138a30
+gLobbyKindButtonHalfSizes kind:data(word[1]) addr:0x02138a24
+gLobbyKindScreenRecord kind:data(any) addr:0x02138a28
+gLobbyKindButtonStartPositions kind:data(word[2]) addr:0x02138a30
 gStartButtonPosX kind:data(any) addr:0x02138aa0
 data_ov130_02138aa4 kind:data(any) addr:0x02138aa4
 gSlotButtonRowByCount kind:data(any) addr:0x02138aac
@@ -769,7 +769,7 @@ _ZTV13BottomMarkers kind:data(any) addr:0x021388e4
 _ZTV18UnkStruct_02138904 kind:data(word[20]) addr:0x021388fc
 _ZTV18UnkStruct_021389d0 kind:data(word[23]) addr:0x021389c8
 _ZTV15LobbyKindButton kind:data(any) addr:0x02138a38
-_ZTV18UnkStruct_02138a58 kind:data(word[20]) addr:0x02138a50
+_ZTV15LobbyKindScreen kind:data(word[20]) addr:0x02138a50
 _ZTV16LobbyStartButton kind:data(any) addr:0x02138ac0
 _ZTV10SlotButton kind:data(any) addr:0x02138ad8
 _ZTV11LobbyScreen kind:data(word[20]) addr:0x02138af0

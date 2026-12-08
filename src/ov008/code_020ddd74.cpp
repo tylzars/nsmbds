@@ -24,11 +24,11 @@ inline Vector::Vector() {}
 inline CameraProcess::~CameraProcess() {}
 inline UnkStruct_020e5940::~UnkStruct_020e5940() {}
 
-Process *func_ov008_020de0d8(void) {
-    return new UnkStruct_020e9b98();
+Process *CreateStaffrollScene(void) {
+    return new StaffrollScene();
 }
 
-s32 UnkStruct_020e9b98::TryInitOnCreate() {
+s32 StaffrollScene::TryInitOnCreate() {
     gZoom[0] = 0x1000;
     reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;
     GX_ResetBankForBG();
@@ -77,7 +77,7 @@ s32 UnkStruct_020e9b98::TryInitOnCreate() {
     LoadScreenGraphics();
     InitStateAndLoadObjFiles();
     CreateWithStartValues(0x13a, 0, 0, 0, 0, 0);
-    ResetHeapAndLoadSeqAndGroupLists(data_ov008_020e9b80, data_ov008_020e9b78);
+    ResetHeapAndLoadSeqAndGroupLists(gStaffrollSceneSeqList, gStaffrollSceneGroupList);
     data_02085aa4 = -1;
     gViewLeft[0] = 0;
     gViewTop[0] = 0;
@@ -86,7 +86,7 @@ s32 UnkStruct_020e9b98::TryInitOnCreate() {
     return 1;
 }
 
-s32 UnkStruct_020e9b98::Release() {
+s32 StaffrollScene::Release() {
     func_ov008_020e29b4();
     func_02009b64();
     ClearIrqCountCallbackPointer();
@@ -94,23 +94,23 @@ s32 UnkStruct_020e9b98::Release() {
     return 1;
 }
 
-void UnkStruct_020e9b98::NotifyEndRequested() {}
+void StaffrollScene::NotifyEndRequested() {}
 
-s32 UnkStruct_020e9b98::DrawObject() {
+s32 StaffrollScene::DrawObject() {
     DrawGlyphsIfStateInRange();
     func_ov008_020e2584();
     return 1;
 }
 
-s32 UnkStruct_020e9b98::AdvanceOnExecute() {
+s32 StaffrollScene::AdvanceOnExecute() {
     AdvanceSubScreenState();
     AdvanceFadeAndSelectionState();
     return 1;
 }
 
-inline UnkStruct_020e9b98::~UnkStruct_020e9b98() {}
+inline StaffrollScene::~StaffrollScene() {}
 
-ProcessKind data_ov008_020e9b88 = {func_ov008_020de0d8, 0xc, 0x13};
+ProcessKind gStaffrollSceneRecord = {CreateStaffrollScene, 0xc, 0x13};
 
-u32 data_ov008_020e9b80[2] = {0x6c, 0x70};
-u32 data_ov008_020e9b78[2] = {5, 0x39};
+u32 gStaffrollSceneSeqList[2] = {0x6c, 0x70};
+u32 gStaffrollSceneGroupList[2] = {5, 0x39};

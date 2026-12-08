@@ -4,10 +4,11 @@
 #include "main/code_0200a234.h"
 #include "ov000/code_020b2408.h"
 
-class UnkStruct_020ba98c : public TileMapView {
+// TileMapViewProcess: the object of kind 0x12f; it adds the create, release, draw and execute steps to TileMapView.
+class TileMapViewProcess : public TileMapView {
 public:
-    UnkStruct_020ba98c() {}
-    virtual ~UnkStruct_020ba98c() {}
+    TileMapViewProcess() {}
+    virtual ~TileMapViewProcess() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
@@ -16,7 +17,7 @@ public:
 };
 
 struct Unk020c9388 {
-    /* 00 */ UnkStruct_020ba98c *(*mUnk_00)(void);
+    /* 00 */ TileMapViewProcess *(*mUnk_00)(void);
     /* 04 */ u32 mUnk_04;
     /* 08 */ BOOL (*mUnk_08)(void);
 };

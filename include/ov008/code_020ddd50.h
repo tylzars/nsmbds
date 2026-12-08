@@ -8,10 +8,11 @@ class Process;
 struct ProcessKind;
 class FixedOrthographicCamera;
 
-class UnkStruct_020e9b98 : public UnkStruct_020137b8 {
+// StaffrollScene: loads the staffroll files, creates the StaffrollAndEnd object and advances the sub screen and fade.
+class StaffrollScene : public UnkStruct_020137b8 {
 public:
-    UnkStruct_020e9b98() {}
-    virtual ~UnkStruct_020e9b98();
+    StaffrollScene() {}
+    virtual ~StaffrollScene();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
@@ -81,12 +82,12 @@ extern s32 gRippleGlyphDisplacements[4][0x80];
 extern const s32 gGlyphFirstSoundIds[26];
 extern const s32 gGlyphSecondSoundIds[22];
 extern const s32 gGlyphThirdSoundIds[7];
-extern u32 data_ov008_020e9b78[2];
-extern u32 data_ov008_020e9b80[2];
-extern ProcessKind data_ov008_020e9b88;
+extern u32 gStaffrollSceneGroupList[2];
+extern u32 gStaffrollSceneSeqList[2];
+extern ProcessKind gStaffrollSceneRecord;
 extern ProcessKind gFixedOrthographicCameraRecord;
 
-Process *func_ov008_020de0d8(void);
+Process *CreateStaffrollScene(void);
 Process *CreateFixedOrthographicCamera(void);
 void StartSoundAtPoint(s32 pointX, s32 pointY, s32 soundId);
 s32 GetInactiveRippleIndex(void);

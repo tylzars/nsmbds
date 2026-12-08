@@ -306,14 +306,14 @@ _ZN22WorldMapCharacterModel12TryInitModelEhii kind:function(arm,size=0xd8) addr:
 _ZN22WorldMapCharacterModelD0Ev kind:function(arm,size=0x2c) addr:0x020ddd00
 _ZN22WorldMapCharacterModelD1Ev kind:function(arm,size=0x24) addr:0x020ddd2c
 _ZN22WorldMapCharacterModelC1Ev kind:function(arm,size=0x24) addr:0x020ddd50
-_ZN18UnkStruct_020e9b98D1Ev kind:function(arm,size=0x20) addr:0x020ddd74 weak
-_ZN18UnkStruct_020e9b98D0Ev kind:function(arm,size=0x28) addr:0x020ddd94 weak
-_ZN18UnkStruct_020e9b9816AdvanceOnExecuteEv kind:function(arm,size=0x1c) addr:0x020dddbc
-_ZN18UnkStruct_020e9b9810DrawObjectEv kind:function(arm,size=0x1c) addr:0x020dddd8
-_ZN18UnkStruct_020e9b9818NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x020dddf4
-_ZN18UnkStruct_020e9b987ReleaseEv kind:function(arm,size=0x24) addr:0x020dddf8
-_ZN18UnkStruct_020e9b9815TryInitOnCreateEv kind:function(arm,size=0x2bc) addr:0x020dde1c
-_Z19func_ov008_020de0d8v kind:function(arm,size=0x2c) addr:0x020de0d8
+_ZN14StaffrollSceneD1Ev kind:function(arm,size=0x20) addr:0x020ddd74 weak
+_ZN14StaffrollSceneD0Ev kind:function(arm,size=0x28) addr:0x020ddd94 weak
+_ZN14StaffrollScene16AdvanceOnExecuteEv kind:function(arm,size=0x1c) addr:0x020dddbc
+_ZN14StaffrollScene10DrawObjectEv kind:function(arm,size=0x1c) addr:0x020dddd8
+_ZN14StaffrollScene18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x020dddf4
+_ZN14StaffrollScene7ReleaseEv kind:function(arm,size=0x24) addr:0x020dddf8
+_ZN14StaffrollScene15TryInitOnCreateEv kind:function(arm,size=0x2bc) addr:0x020dde1c
+_Z20CreateStaffrollScenev kind:function(arm,size=0x2c) addr:0x020de0d8
 _ZN23FixedOrthographicCameraD1Ev kind:function(arm,size=0x68) addr:0x020de104 weak
 _ZN23FixedOrthographicCameraD0Ev kind:function(arm,size=0x70) addr:0x020de16c weak
 _ZN23FixedOrthographicCamera18SetOrthoProjectionEiiii kind:function(arm,size=0xac) addr:0x020de1dc
@@ -1100,9 +1100,9 @@ data_ov008_020e9ae4 kind:data(any) addr:0x020e9ae4
 _ZTV17NodeMarkerProcess kind:data(word[20]) addr:0x020e9b18
 data_ov008_020e9b20 kind:data(any) addr:0x020e9b20
 _ZTV22WorldMapCharacterModel kind:data(word[4]) addr:0x020e9b68
-data_ov008_020e9b78 kind:data(any) addr:0x020e9b78
-data_ov008_020e9b80 kind:data(any) addr:0x020e9b80
-data_ov008_020e9b88 kind:data(any) addr:0x020e9b88
+gStaffrollSceneGroupList kind:data(any) addr:0x020e9b78
+gStaffrollSceneSeqList kind:data(any) addr:0x020e9b80
+gStaffrollSceneRecord kind:data(any) addr:0x020e9b88
 @1825 kind:data(any) addr:0x020e9be0 local
 @1823 kind:data(any) addr:0x020e9be8 local
 gFixedOrthographicCameraRecord kind:data(any) addr:0x020e9bf0 ambiguous
@@ -1408,5 +1408,5 @@ gQueuedUploads kind:bss(size=0xa0) addr:0x020f164c
 _ZTV13SaveSlotScene kind:data(word[20]) addr:0x020e5828
 _ZTV16WorldSelectScene kind:data(any) addr:0x020e5880
 _ZTV14WorldMapCamera kind:data(any) addr:0x020e8c3c
-_ZTV18UnkStruct_020e9b98 kind:data(word[20]) addr:0x020e9b90
+_ZTV14StaffrollScene kind:data(word[20]) addr:0x020e9b90
 _ZTV23FixedOrthographicCamera kind:data(word[20]) addr:0x020e9bf8

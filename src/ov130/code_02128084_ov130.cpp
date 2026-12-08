@@ -35,11 +35,11 @@ static inline BOOL func_ov130_021282ec_inline(void) {
     return v1;
 }
 
-Process *func_ov130_021287f8(void) {
-    return new UnkStruct_02138a58();
+Process *CreateLobbyKindScreen(void) {
+    return new LobbyKindScreen();
 }
 
-s32 UnkStruct_02138a58::TryInitOnCreate() {
+s32 LobbyKindScreen::TryInitOnCreate() {
     func_02024ee0();
     GX_SetBankForBG(1);
     GX_SetBankForOBJ(2);
@@ -57,8 +57,8 @@ s32 UnkStruct_02138a58::TryInitOnCreate() {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x108;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 8;
     LoadCompressedFileInto(0xc80d, G2_GetBG3CharPtr());
-    void *v1 = LoadFileToHeapAndStoreCache(0xc809);
-    GX_LoadBGPltt(v1, 0, 0x200);
+    void *paletteData = LoadFileToHeapAndStoreCache(0xc809);
+    GX_LoadBGPltt(paletteData, 0, 0x200);
     LoadCompressedFileInto(0xc806, G2_GetBG1ScrPtr());
     LoadCompressedFileInto(0xc804, G2_GetBG2ScrPtr());
     LoadCompressedFileInto(0xc807, G2_GetBG3ScrPtr());
@@ -73,68 +73,68 @@ s32 UnkStruct_02138a58::TryInitOnCreate() {
     data_0208b594 = 0x1f;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 8;
     LoadCompressedFileInto(0xc80d, G2S_GetBG3CharPtr());
-    GXS_LoadBGPltt(v1, 0, 0x200);
-    FreeBlockIfNotNull(v1);
+    GXS_LoadBGPltt(paletteData, 0, 0x200);
+    FreeBlockIfNotNull(paletteData);
     LoadCompressedFileInto(0xc807, G2S_GetBG3ScrPtr());
     LoadCompressedFileInto(0xc80e, SUB_OBJ_VRAM_PTR);
-    v1 = LoadFileToHeapAndStoreCache(0xc80a);
-    GXS_LoadOBJPltt(v1, 0, 0x200);
-    FreeBlockIfNotNull(v1);
+    paletteData = LoadFileToHeapAndStoreCache(0xc80a);
+    GXS_LoadOBJPltt(paletteData, 0, 0x200);
+    FreeBlockIfNotNull(paletteData);
     func_02023b30(0, 0);
     data_0208b590 = 0x18;
     SetupTextTargetsAndClearMap(BG0_CHAR_U8(), 0, 15, BG0_SCR_U16(), 612, 24, 4);
     RenderTextToScreenMap(146, 0, 0, 1, 0);
-    mUnk_c4.InitLobbyKindButton(0);
-    mUnk_108.InitLobbyKindButton(1);
-    mUnk_14c = 0;
-    mUnk_64.InitBackButton(232, 170, 1, 0);
+    mFirstLobbyKindButton.InitLobbyKindButton(0);
+    mSecondLobbyKindButton.InitLobbyKindButton(1);
+    mHasStartedButtonMoves = 0;
+    mBackButton.InitBackButton(232, 170, 1, 0);
     func_02006674(1);
     func_ov130_021234fc(70, -233472);
     return 1;
 }
 
-s32 UnkStruct_02138a58::AdvanceOnExecute() {
-    mUnk_c4.UpdateItem();
-    mUnk_108.UpdateItem();
-    mUnk_64.UpdateItem();
+s32 LobbyKindScreen::AdvanceOnExecute() {
+    mFirstLobbyKindButton.UpdateItem();
+    mSecondLobbyKindButton.UpdateItem();
+    mBackButton.UpdateItem();
     if (data_0208b614->IsFadeClear() == 0 || func_ov130_021282ec_inline() != 0) {
         return 1;
     }
-    if (mUnk_14c == 0) {
-        PlaneVector v1(0x80000, 0x2c000);
+    if (mHasStartedButtonMoves == 0) {
+        PlaneVector targetPos(0x80000, 0x2c000);
         {
-            PlaneVector v2(v1);
-            mUnk_c4.StartEasedMove(&v2, 0x20000);
+            PlaneVector v2(targetPos);
+            mFirstLobbyKindButton.StartEasedMove(&v2, 0x20000);
         }
-        v1.mX = 0x80000;
-        v1.mY = 0x74000;
+        targetPos.mX = 0x80000;
+        targetPos.mY = 0x74000;
         {
-            PlaneVector v3(v1);
-            mUnk_108.StartEasedMove(&v3, 0x20000);
+            PlaneVector v3(targetPos);
+            mSecondLobbyKindButton.StartEasedMove(&v3, 0x20000);
         }
-        mUnk_14c = 1;
-        mUnk_64.mIsShown = 1;
+        mHasStartedButtonMoves = 1;
+        mBackButton.mIsShown = 1;
     }
-    if (mUnk_c4.TryTakeLobbyKindPress() != 0) {
+    if (mFirstLobbyKindButton.TryTakeLobbyKindPress() != 0) {
         data_ov130_02137de4 = 0x14a;
         RequestObjectIfChangedWithValue(0x14e, 0, 0x7fff);
-    } else if (mUnk_108.TryTakeLobbyKindPress() != 0) {
+    } else if (mSecondLobbyKindButton.TryTakeLobbyKindPress() != 0) {
         data_ov130_02137de4 = 0x14a;
         RequestObjectIfChangedWithValue(0x14e, 3, 0x7fff);
-    } else if (mUnk_64.TryTakeBackPress(-1) != 0) {
+    } else if (mBackButton.TryTakeBackPress(-1) != 0) {
         RequestObjectIfChangedWithValue(0x148, 0, 0);
     }
     return 1;
 }
 
-s32 UnkStruct_02138a58::DrawObject() {
-    mUnk_c4.DrawItem();
-    mUnk_108.DrawItem();
-    mUnk_64.DrawItem();
+s32 LobbyKindScreen::DrawObject() {
+    mFirstLobbyKindButton.DrawItem();
+    mSecondLobbyKindButton.DrawItem();
+    mBackButton.DrawItem();
     return 1;
 }
 
-s32 UnkStruct_02138a58::Release() {
+s32 LobbyKindScreen::Release() {
     if (gRequestedObjectId == 0x148) {
         func_ov130_02122f60();
     }
@@ -146,8 +146,8 @@ LobbyKindButton::LobbyKindButton() {}
 LobbyKindButton::~LobbyKindButton() {}
 
 void LobbyKindButton::InitLobbyKindButton(s32 buttonIndex) {
-    InitMovingWidget(1, data_ov130_02138a30[buttonIndex][0], data_ov130_02138a30[buttonIndex][1],
-                     data_ov130_02138a24[buttonIndex][0], data_ov130_02138a24[buttonIndex][1]);
+    InitMovingWidget(1, gLobbyKindButtonStartPositions[buttonIndex][0], gLobbyKindButtonStartPositions[buttonIndex][1],
+                     gLobbyKindButtonHalfSizes[buttonIndex][0], gLobbyKindButtonHalfSizes[buttonIndex][1]);
     mImageIndex = gLobbyKindButtonImageIndices[buttonIndex];
 }
 
@@ -167,15 +167,15 @@ BOOL LobbyKindButton::TryTakeLobbyKindPress() {
     return isTaken;
 }
 
-inline UnkStruct_02138a58::~UnkStruct_02138a58() {}
+inline LobbyKindScreen::~LobbyKindScreen() {}
 
-u8 data_ov130_02138a24[2][2] = {{0x78, 0x1c}, {0x78, 0x1c}};
+u8 gLobbyKindButtonHalfSizes[2][2] = {{0x78, 0x1c}, {0x78, 0x1c}};
 
-s16 data_ov130_02138a30[2][2] = {
+s16 gLobbyKindButtonStartPositions[2][2] = {
     {-128, 44},
     {384, 116},
 };
 
-ProcessKind data_ov130_02138a28 = {func_ov130_021287f8, 0x14d, 0x14d};
+ProcessKind gLobbyKindScreenRecord = {CreateLobbyKindScreen, 0x14d, 0x14d};
 
 const u16 gLobbyKindButtonImageIndices[2] = {0x7e, 0x80};
