@@ -40,7 +40,7 @@ void CourseIntroScreen::LoadCourseFiles() {
         LoadFileTableToObjVramOnce(16);
     }
     RunCallbacksAndSavePaletteState();
-    *(u32 *) &data_02087710 = data_02087700;
+    data_02087710 = (__typeof__(data_02087710)) data_02087700;
     gTileMapView->LoadFilesAndUploadBgPalettes();
     gTileMapView->SetGraphicsModeAndBgControl();
     data_ov000_020ca8d4 = func_02009c64(0x788, 0);

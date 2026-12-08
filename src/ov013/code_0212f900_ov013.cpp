@@ -832,7 +832,7 @@ void KoopaNew::StartDefeatFromContact(SlotPlayer *slotObject) {
     if (mKind == 1) {
         u32 framePos = mBodyModel.mFrameIndexCounter.mUnk_04;
         Unk021388a8FnB firstFunc = func_ov013_0213b950_inline();
-        if (func_ov013_02138154_inline_fn((Unk021388a8FnB *) &mCurrentFunc, &firstFunc)) {
+        if (func_ov013_02138154_inline_fn(&mCurrentFunc, &firstFunc)) {
             if (framePos >= 0x12000) {
                 func_ov013_02138dec_inline(&particlePos, mPos.x, mPos.y + 0x36000, mPos.z);
                 StartFiveParticlesAt(&particlePos);
@@ -841,7 +841,7 @@ void KoopaNew::StartDefeatFromContact(SlotPlayer *slotObject) {
             }
         } else {
             Unk021388a8FnB secondFunc = func_ov013_0213b7e8_inline();
-            if (func_ov013_02138154_inline_fn((Unk021388a8FnB *) &mCurrentFunc, &secondFunc)) {
+            if (func_ov013_02138154_inline_fn(&mCurrentFunc, &secondFunc)) {
                 if (framePos >= 0x18000 && framePos <= 0x2b000) {
                     func_ov013_02138dec_inline(&particlePos, mPos.x, mPos.y + 0x36000, mPos.z);
                     StartFiveParticlesAt(&particlePos);
@@ -982,7 +982,7 @@ void KoopaNew::ReactToProjectile() {
 
 void KoopaNew::ReactToBlueShellSlide() {
     Unk021388a8FnB blockedFunc = func_ov013_0213b7f8_inline();
-    if (func_ov013_02137a14_inline_fn((Unk021388a8FnB *) &mCurrentFunc, &blockedFunc)) {
+    if (func_ov013_02137a14_inline_fn(&mCurrentFunc, &blockedFunc)) {
         return;
     }
     if (func_ov013_02137a14_inline_u16(mFlashTimer)) {
@@ -1077,14 +1077,14 @@ void KoopaNew::SetupDefeat() {
 }
 
 BOOL SetKoopaNewCurrentFunc(KoopaNew *boss, Unk021388a8FnB newFunc, s32 argument) {
-    if (*(Unk021388a8FnB *) &boss->mCurrentFunc != newFunc) {
-        if (boss->mCurrentFunc.mUnk_00 != 0) {
+    if (boss->mCurrentFunc != newFunc) {
+        if (boss->mCurrentFunc != 0) {
             boss->mCurrentFuncStep = -1;
-            (boss->*(*(Unk021388a8FnB *) &boss->mCurrentFunc))(argument);
+            (boss->*(boss->mCurrentFunc))(argument);
         }
-        *(Unk021388a8FnB *) &boss->mCurrentFunc = newFunc;
+        boss->mCurrentFunc = newFunc;
         boss->mCurrentFuncStep = 0;
-        (boss->*(*(Unk021388a8FnB *) &boss->mCurrentFunc))(argument);
+        (boss->*(boss->mCurrentFunc))(argument);
     }
     return 1;
 }
@@ -1145,10 +1145,10 @@ BOOL KoopaNew::LatchFlagAndAdvanceCurrentFunc(s32 argument) {
             }
         }
     }
-    if (mCurrentFunc.mUnk_00 == 0) {
+    if (mCurrentFunc == 0) {
         return 1;
     }
-    return (this->*(*(Unk021388a8FnB *) &mCurrentFunc))(argument);
+    return (this->*mCurrentFunc)(argument);
 }
 
 void KoopaNew::StartShakeAndSoundId(s32 shakeStrength, s32 soundId) {
@@ -1285,7 +1285,7 @@ BOOL KoopaNew::TrySetJumpDirection() {
     leftEdge = GetMinBoundEdgePosX();
     rightEdge = GetMaxBoundEdgePosX();
     firstFunc = func_ov013_0213ba18_inline();
-    if (func_ov013_02137a14_inline_fn((Unk021388a8FnB *) (&mCurrentFunc), &firstFunc)) {
+    if (func_ov013_02137a14_inline_fn(&mCurrentFunc, &firstFunc)) {
         if (mPos.x < middleBound) {
             mHandlerParam = 0x10000;
         } else {
@@ -1293,7 +1293,7 @@ BOOL KoopaNew::TrySetJumpDirection() {
         }
     } else {
         Unk021388a8FnB secondFunc = func_ov013_0213ba28_inline();
-        if (func_ov013_02137a14_inline_fn((Unk021388a8FnB *) (&mCurrentFunc), &secondFunc)) {
+        if (func_ov013_02137a14_inline_fn(&mCurrentFunc, &secondFunc)) {
             if (mVelocity.x < 0) {
                 if (leftEdge <= innerMin - 0x18000) {
                     return 0;
@@ -3714,8 +3714,8 @@ BOOL KoopaNew::AdvanceNormalState() {
         RequestEdgeZoom(mPos.x);
     }
     Unk0212f900A listedFuncs;
-    *(Unk021388a8FnD *) &listedFuncs = func_ov013_0213b760_inline();
-    if (!func_021388a8_v20_inline(&mCurrentFunc, &listedFuncs) && mEndProgress != 2) {
+    listedFuncs.mFunc = func_ov013_0213b760_inline();
+    if (!func_021388a8_v20_inline((const Unk0212f900A *) &mCurrentFunc, &listedFuncs) && mEndProgress != 2) {
         Vector focusPos;
         func_ov010_02105640_inline(focusPos, mHeadPos.x, mHeadPos.y - 0x8000, mHeadPos.z);
         {

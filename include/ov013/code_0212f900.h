@@ -7,13 +7,21 @@
 #include "ov000/code_020986e0.h"
 #include "main/code_0200a234.h"
 #include "ov000/code_020a6c28.h"
+#include "ov013/code_02130e58.h"
 
 class Collider;
 class KoopaNew;
 
+typedef BOOL (KoopaNew::*Unk021388a8FnD)();
+
 struct Unk0212f900A {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+    union {
+        Unk021388a8FnD mFunc;
+        struct {
+            /* 00 */ s32 mUnk_00;
+            /* 04 */ s32 mUnk_04;
+        };
+    };
 };
 
 struct BoundEdgeOffsetTable {
@@ -37,7 +45,6 @@ public:
 class Collider;
 
 typedef void (KoopaNew::*Unk021388a8FnC)(SlotPlayer *);
-typedef BOOL (KoopaNew::*Unk021388a8FnD)();
 typedef s32 (KoopaNew::*Unk021388a8FnE)();
 
 class KoopaNew : public ReactiveObject {
@@ -165,7 +172,7 @@ public:
     /* 4b8 */ UnkStruct_020194e0 mSecondModel;
     /* 560 */ UnkStruct_02019948 mPieceModels[6];
     /* 8c0 */ UnkStruct_0212fae0 mPieces[8];
-    /* 9e0 */ Unk0212f900A mCurrentFunc;
+    /* 9e0 */ Unk021388a8FnB mCurrentFunc;
     /* 9e8 */ void (KoopaNew::*mDrawFunc)();
     /* 9f0 */ void (KoopaNew::*mTimerFunc)();
     /* 9f8 */ BOOL (KoopaNew::*mTryActionFunc)(s32);
