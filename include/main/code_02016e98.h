@@ -66,8 +66,8 @@ extern s32 (*data_02039824)(void);
 
 extern "C" {}
 
-void func_02017164(void *a, u32 b);
-void func_02017184(void *a, u32 b);
+void func_02017164(Unk02057268 *a, u32 b);
+void func_02017184(Unk02057268 *a, u32 b);
 u32 GetMessageFileId(u32 a);
 u8 ComputeFirstLineRow(s32 a, s32 b, s32 c);
 s32 UpdateMessageScreen(void);

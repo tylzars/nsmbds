@@ -75,15 +75,12 @@ public:
     Unk02015258 *CreateLinesCanvas(void *a, s32 *b);
     Unk02015258 *CreateLinesCanvasAt(void *a, s32 *b, u32 c);
 
-// Source entries of the lines canvas: eight, starting here.
-    /* 00 */ OamSourceEntry mLineEntries;
-    /* 08 */ u8 pad_08[0x38];
-// Source entries of the left option canvas: two, starting here.
-    /* 40 */ OamSourceEntry mLeftOptionEntries;
-    /* 48 */ u8 pad_48[8];
-// Source entries of the right option canvas: two, starting here.
-    /* 50 */ OamSourceEntry mRightOptionEntries;
-    /* 58 */ u8 pad_58[8];
+// Source entries of the lines canvas: eight.
+    /* 00 */ OamSourceEntry mLineEntries[8];
+// Source entries of the left option canvas: two.
+    /* 40 */ OamSourceEntry mLeftOptionEntries[2];
+// Source entries of the right option canvas: two.
+    /* 50 */ OamSourceEntry mRightOptionEntries[2];
     /* 60 */ u32 mLineCount;
     /* 64 */ u8 mLineLeftX[6];
     /* 6a */ u8 mLineRightX[6];

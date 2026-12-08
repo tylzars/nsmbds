@@ -197,12 +197,12 @@ u32 GetMessageFileId(u32 a) {
     return gMessageFileIds[a];
 }
 
-void func_02017184(void *a, u32 b) {
+void func_02017184(Unk02057268 *a, u32 b) {
     func_02017164(a, b);
 }
 
-void func_02017164(void *a, u32 b) {
-    NNS_G2dFontInitUTF16((struct Unk02057268 *) a, LoadFileToHeapAndStoreCache(b));
+void func_02017164(Unk02057268 *a, u32 b) {
+    NNS_G2dFontInitUTF16(a, LoadFileToHeapAndStoreCache(b));
 }
 
 u32 func_02017134(void *a) {
@@ -677,7 +677,7 @@ Unk02015258::~Unk02015258() {
     CloseCanvas();
 }
 
-void ResetCanvas(Unk02015258 *a, u32 b, s32 c, s32 d, void *e) {
+void ResetCanvas(Unk02015258 *a, u32 b, s32 c, s32 d, Unk02057268 *e) {
     u32 i;
 
     a->mPixelBuffer = 0;
@@ -688,7 +688,7 @@ void ResetCanvas(Unk02015258 *a, u32 b, s32 c, s32 d, void *e) {
     a->mHeightInTiles = d;
     u32 n = a->mText.GetTextBufferSize();
     MI_CpuFill8(a->mText.GetTextBuffer(), 0, n);
-    a->mFont = (Unk02057268 *) e;
+    a->mFont = e;
     a->mAlignment = 0;
     for (i = 0; i < 3; i++) {
         a->mUnk_14c[i] = 13;
@@ -913,7 +913,7 @@ Unk02015258 *CreateCanvasFromEntry(TextRenderer *a, u32 b, s32 c, s32 d, void *e
     return p;
 }
 
-Unk02015258 *CreateCanvasFromText(TextRenderer *a, u32 b, s32 c, s32 d, UnkStruct_02016614 *e, void *f) {
+Unk02015258 *CreateCanvasFromText(TextRenderer *a, u32 b, s32 c, s32 d, UnkStruct_02016614 *e, Unk02057268 *f) {
     Unk02015258 *p = a->FindFreeCanvas();
     if (p != 0) {
         u32 r = 0;
@@ -1296,11 +1296,11 @@ void TextRenderer::SetColorIndex(Unk02016b34 *a) {
     mColorIndex = func_02016a90(a);
 }
 
-Unk02089524 *GetFirstFont(void) {
+Unk02057268 *GetFirstFont(void) {
     return &data_02089524.mUnk_00[0];
 }
 
-Unk02089524 *GetSecondFont(void) {
+Unk02057268 *GetSecondFont(void) {
     return &data_02089524.mUnk_00[1];
 }
 
@@ -1366,7 +1366,7 @@ Unk02015258 *ChoicePanel::CreateLinesCanvasAt(void *a, s32 *b, u32 c) {
     Unk02015258 *canvas;
     u32 tile = (c << 11) >> 16;
 
-    WriteMainOamSourceEntries(gLineTileRecords, 8, &mLineEntries, tile, 0, 0);
+    WriteMainOamSourceEntries(gLineTileRecords, 8, mLineEntries, tile, 0, 0);
     canvas = CreateCanvasFromEntry(GetTextRenderer(), (tile << 5) + 0x6400000, 0x1c, 0xc, a, b);
     for (i = 0; i < 6; i++) {
         mLineLeftX[i] = 0x30;
@@ -1405,12 +1405,12 @@ void ChoicePanel::DrawLinesAndOptions(s32 a, s32 b) {
         mDrawState = CHOICE_PANEL_DRAW_NORMAL;
         return;
     }
-    AddMainOamEntriesWithScale(&mLineEntries, a + 0x10, b + 0x30 + mLineOffsetY, 0, 0, 0, NULL, 0, NULL, 0);
+    AddMainOamEntriesWithScale(mLineEntries, a + 0x10, b + 0x30 + mLineOffsetY, 0, 0, 0, NULL, 0, NULL, 0);
     if (mOptionsVisible != TRUE) {
         return;
     }
-    AddMainOamEntriesWithScale(&mRightOptionEntries, a + 0x90, b + 0x7e, 0, 0, 0, NULL, 0, NULL, 0);
-    AddMainOamEntriesWithScale(&mLeftOptionEntries, a + 0x30, b + 0x7e, 0, 0, 0, NULL, 0, NULL, 0);
+    AddMainOamEntriesWithScale(mRightOptionEntries, a + 0x90, b + 0x7e, 0, 0, 0, NULL, 0, NULL, 0);
+    AddMainOamEntriesWithScale(mLeftOptionEntries, a + 0x30, b + 0x7e, 0, 0, 0, NULL, 0, NULL, 0);
 }
 
 void ChoicePanel::DrawSelectedEdges(s32 a, s32 b, s32 c) {
@@ -1459,7 +1459,7 @@ void ChoicePanel::CreateAlternateOptionTexts() {
 }
 
 void ChoicePanel::CreateLeftOptionText(void *a, s32 *b, u32 c) {
-    Unk02015258 *canvas = CreateOptionCanvas(this, a, b, c, &mLeftOptionEntries);
+    Unk02015258 *canvas = CreateOptionCanvas(this, a, b, c, mLeftOptionEntries);
     s32 extent;
 
     mOptionLeftX[0] = 0x30;
@@ -1477,7 +1477,7 @@ void ChoicePanel::CreateLeftOptionText(void *a, s32 *b, u32 c) {
 }
 
 void ChoicePanel::CreateRightOptionText(void *a, s32 *b, u32 c) {
-    Unk02015258 *canvas = CreateOptionCanvas(this, a, b, c, &mRightOptionEntries);
+    Unk02015258 *canvas = CreateOptionCanvas(this, a, b, c, mRightOptionEntries);
     s32 extent;
 
     mOptionLeftX[1] = 0x90;

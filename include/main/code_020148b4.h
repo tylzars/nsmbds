@@ -1,9 +1,9 @@
 #pragma once
 
+#include "code_02056c7c.h"
 #include "main/code_0200bed4.h"
 #include "main/code_02016268.h"
 #include "types.h"
-struct Unk02057268;
 
 struct Unk020148b4C {
     /* 00 */ u16 mUnk_00;
@@ -42,10 +42,6 @@ struct Unk02015258A {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
     /* 02 */ u16 mUnk_02;
-};
-
-struct Unk02089524 {
-    /* 00 */ u8 mUnk_00[12];
 };
 
 typedef void (TextRenderer::*Unk020148b4A)(Unk02016b34 *a);
@@ -162,7 +158,7 @@ public:
     UnkStruct_02017254() {}
     ~UnkStruct_02017254();
 
-    /* 00 */ Unk02089524 mUnk_00[2];
+    /* 00 */ Unk02057268 mUnk_00[2];
     /* 18 */ UnkStruct_020170ac mUnk_18;
     /* 70 */ TextRenderer mUnk_70;
 };
@@ -177,6 +173,6 @@ void RenderTextCanvases(void);
 void func_02014a58(void);
 TextRenderer *GetTextRenderer(void);
 UnkStruct_020170ac *GetEntryParser(void);
-Unk02089524 *GetSecondFont(void);
-Unk02089524 *GetFirstFont(void);
+Unk02057268 *GetSecondFont(void);
+Unk02057268 *GetFirstFont(void);
 void GetBlockDimensions(u32 *a, u32 *b, u32 c);

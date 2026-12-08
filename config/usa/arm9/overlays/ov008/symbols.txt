@@ -992,53 +992,53 @@ data_ov008_020e8bec kind:data(any) addr:0x020e8bec
 @1992 kind:data(any) addr:0x020e8bf4 local
 gWorldMapCameraShakeDirections kind:data(any) addr:0x020e8bfc
 gSineByDegree kind:data(word[450]) addr:0x020e8c8c
-@2792 kind:data(any) addr:0x020e9394 local
-@2804 kind:data(any) addr:0x020e939c local
-@2744 kind:data(any) addr:0x020e93a4 local
-@2774 kind:data(any) addr:0x020e93ac local
-@2798 kind:data(any) addr:0x020e93b4 local
-@2732 kind:data(any) addr:0x020e93bc local
-@2714 kind:data(any) addr:0x020e93c4 local
-@2738 kind:data(any) addr:0x020e93cc local
-@2756 kind:data(any) addr:0x020e93d4 local
-@2768 kind:data(any) addr:0x020e93dc local
-@2786 kind:data(any) addr:0x020e93e4 local
+@2823 kind:data(any) addr:0x020e9394 local
+@2835 kind:data(any) addr:0x020e939c local
+@2775 kind:data(any) addr:0x020e93a4 local
+@2805 kind:data(any) addr:0x020e93ac local
+@2829 kind:data(any) addr:0x020e93b4 local
+@2763 kind:data(any) addr:0x020e93bc local
+@2745 kind:data(any) addr:0x020e93c4 local
+@2769 kind:data(any) addr:0x020e93cc local
+@2787 kind:data(any) addr:0x020e93d4 local
+@2799 kind:data(any) addr:0x020e93dc local
+@2817 kind:data(any) addr:0x020e93e4 local
 gOnGroundObjectKinds kind:data(any) addr:0x020e93ec
-@2726 kind:data(any) addr:0x020e93f4 local
-@2708 kind:data(any) addr:0x020e93fc local
-@2684 kind:data(any) addr:0x020e9404 local
-@2696 kind:data(any) addr:0x020e940c local
-@2672 kind:data(any) addr:0x020e9414 local
-@2720 kind:data(any) addr:0x020e941c local
-@2690 kind:data(any) addr:0x020e9424 local
-@2750 kind:data(any) addr:0x020e942c local
-@2678 kind:data(any) addr:0x020e9434 local
+@2757 kind:data(any) addr:0x020e93f4 local
+@2739 kind:data(any) addr:0x020e93fc local
+@2715 kind:data(any) addr:0x020e9404 local
+@2727 kind:data(any) addr:0x020e940c local
+@2703 kind:data(any) addr:0x020e9414 local
+@2751 kind:data(any) addr:0x020e941c local
+@2721 kind:data(any) addr:0x020e9424 local
+@2781 kind:data(any) addr:0x020e942c local
+@2709 kind:data(any) addr:0x020e9434 local
 gInAirEmitterKinds kind:data(any) addr:0x020e943c
-@2702 kind:data(any) addr:0x020e9444 local
-@2762 kind:data(any) addr:0x020e944c local
-@2780 kind:data(any) addr:0x020e9454 local
-@2666 kind:data(any) addr:0x020e945c local
-@2900 kind:data(any) addr:0x020e9464 local
-@2894 kind:data(any) addr:0x020e946c local
-@2888 kind:data(any) addr:0x020e9474 local
-@2882 kind:data(any) addr:0x020e947c local
-@2876 kind:data(any) addr:0x020e9484 local
-@2870 kind:data(any) addr:0x020e948c local
-@2864 kind:data(any) addr:0x020e9494 local
-@2858 kind:data(any) addr:0x020e949c local
-@2852 kind:data(any) addr:0x020e94a4 local
-@2846 kind:data(any) addr:0x020e94ac local
-@2840 kind:data(any) addr:0x020e94b4 local
-@2834 kind:data(any) addr:0x020e94bc local
-@2828 kind:data(any) addr:0x020e94c4 local
-@2822 kind:data(any) addr:0x020e94cc local
-@2816 kind:data(any) addr:0x020e94d4 local
-@2810 kind:data(any) addr:0x020e94dc local
-@2901 kind:data(byte[11]) addr:0x020e94e4 local
-@2902 kind:data(byte[11]) addr:0x020e94f0 local
-@2904 kind:data(byte[11]) addr:0x020e94fc local
+@2733 kind:data(any) addr:0x020e9444 local
+@2793 kind:data(any) addr:0x020e944c local
+@2811 kind:data(any) addr:0x020e9454 local
+@2697 kind:data(any) addr:0x020e945c local
+@2931 kind:data(any) addr:0x020e9464 local
+@2925 kind:data(any) addr:0x020e946c local
+@2919 kind:data(any) addr:0x020e9474 local
+@2913 kind:data(any) addr:0x020e947c local
+@2907 kind:data(any) addr:0x020e9484 local
+@2901 kind:data(any) addr:0x020e948c local
+@2895 kind:data(any) addr:0x020e9494 local
+@2889 kind:data(any) addr:0x020e949c local
+@2883 kind:data(any) addr:0x020e94a4 local
+@2877 kind:data(any) addr:0x020e94ac local
+@2871 kind:data(any) addr:0x020e94b4 local
+@2865 kind:data(any) addr:0x020e94bc local
+@2859 kind:data(any) addr:0x020e94c4 local
+@2853 kind:data(any) addr:0x020e94cc local
+@2847 kind:data(any) addr:0x020e94d4 local
+@2841 kind:data(any) addr:0x020e94dc local
+@2932 kind:data(byte[11]) addr:0x020e94e4 local
+@2933 kind:data(byte[11]) addr:0x020e94f0 local
+@2935 kind:data(byte[11]) addr:0x020e94fc local
 gFixedObjectKinds kind:data(any) addr:0x020e9508
-@2903 kind:data(any) addr:0x020e9514 local
+@2934 kind:data(any) addr:0x020e9514 local
 data_ov008_020e9520 kind:data(any) addr:0x020e9520
 data_ov008_020e952c kind:data(any) addr:0x020e952c
 gMaterialNames kind:data(any) addr:0x020e953c
@@ -1055,7 +1055,7 @@ _ZTV18UnkStruct_020d2264 kind:data(any) addr:0x020e9678
 gFacingAxes kind:data(any) addr:0x020e96d0
 gCurveHorizontalValues kind:data(any) addr:0x020e9760
 gCurveYValues kind:data(any) addr:0x020e97f0
-@7983 kind:data(byte[9]) addr:0x020e9880 local
+@8014 kind:data(byte[9]) addr:0x020e9880 local
 @2165 kind:data(any) addr:0x020e988c local
 @2189 kind:data(any) addr:0x020e9894 local
 @2153 kind:data(any) addr:0x020e989c local
@@ -1322,8 +1322,8 @@ v1$4047 kind:bss addr:0x020ee534 local
 data_ov008_020ee58c kind:bss addr:0x020ee58c
 gWorldMapCameraStateEnterFuncs kind:bss addr:0x020ee604
 gWorldMapCameraStateAdvanceFuncs kind:bss(size=0x10) addr:0x020ee614
-@5014 kind:bss addr:0x020ee624 local
-@5017 kind:bss addr:0x020ee630 local
+@5045 kind:bss addr:0x020ee624 local
+@5048 kind:bss addr:0x020ee630 local
 gFixedObjectPositions kind:bss addr:0x020ee63c
 data_ov008_020ee65c kind:bss addr:0x020ee65c
 data_ov008_020ee6fc kind:bss(size=0xa0) addr:0x020ee6fc
