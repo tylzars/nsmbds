@@ -40,7 +40,7 @@ void TouchButton::Remove() {
 }
 
 BOOL IsTileSlotInUse(s32 screen, s32 slot) {
-    if (gActiveScene->func_v27() == 2) {
+    if (gActiveScene->GetScreenMode() == 2) {
         return gTileSlotInUse[0][slot];
     }
     if (screen == -1) {
@@ -53,7 +53,7 @@ BOOL IsTileSlotInUse(s32 screen, s32 slot) {
 }
 
 void SetTileSlotInUse(s32 screen, s32 slot) {
-    if (gActiveScene->func_v27() == 2) {
+    if (gActiveScene->GetScreenMode() == 2) {
         gTileSlotInUse[0][slot] = 1;
         return;
     }
@@ -70,7 +70,7 @@ void SetTileSlotInUse(s32 screen, s32 slot) {
 }
 
 void ClearTileSlotInUse(s32 screen, s16 slot) {
-    if (gActiveScene->func_v27() == 2) {
+    if (gActiveScene->GetScreenMode() == 2) {
         gTileSlotInUse[0][slot] = 0;
         return;
     }
@@ -247,7 +247,7 @@ s32 CopyEntriesWithTileOffset(OamSourceEntry *sourceEntries, OamSourceEntry *des
 
 void OamSourceEntry::DrawOnLowerWithMatrix(s32 column, s32 row, void *matrix) {
     OamSourceEntry entryCopy = *this;
-    if (gActiveScene != 0 && gActiveScene->func_v27() == 2) {
+    if (gActiveScene != 0 && gActiveScene->GetScreenMode() == 2) {
         entryCopy.mT = mT - 0x200 & 0x3ff;
     }
     DrawMatrixEntryOnScreen(&entryCopy, column, row, 0, -1, matrix);

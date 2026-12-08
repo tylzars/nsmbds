@@ -1321,7 +1321,7 @@ void UnkStruct_020c8224::SetupCorrectLanes(s32 correctCount) {
     }
 }
 
-void UnkStruct_020c8224::func_v34() {}
+void UnkStruct_020c8224::SetupAfterCreateGate() {}
 
 BOOL UnkStruct_020c8224::func_v37() {
     return (mUnk_08 & 0xff) == 1;

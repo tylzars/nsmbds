@@ -266,16 +266,16 @@ public:
     virtual s32 TryContinueVBlankWrite();
     virtual s32 UpdateOnVBlank();
     virtual void StartNextSceneRequest();
-    virtual BOOL func_v27();
-    virtual s32 func_v28();
-    virtual void func_v29();
-    virtual void func_v30();
-    virtual void func_v31();
-    virtual void func_v32();
-    virtual void func_v33();
-    virtual void func_v34();
-    virtual void func_v35(s32 a);
-    virtual void func_v36();
+    virtual BOOL GetScreenMode();
+    virtual s32 GetOpenCount();
+    virtual void NotifyKindButtonOpening();
+    virtual void OpenButtonPanel();
+    virtual void CloseButtonPanel();
+    virtual void SaveDisplayAndUploadPanelGraphics();
+    virtual void RestoreDisplayAndObjCopies();
+    virtual void SetupAfterCreateGate();
+    virtual void SetupTextAndLoadSubObjChars(s32 a);
+    virtual void SetupBanksAndLoadObjFiles();
     virtual BOOL func_v37();
     void DrawAlternatingEntry(s32 a, s32 b);
     s32 GetInsertIndex(s32 a);
@@ -342,8 +342,8 @@ public:
     virtual void ProcessDeleteResult(s32 a);
     virtual s32 TryPassExecuteGate();
     virtual s32 TryPassDrawGate();
-    virtual BOOL func_v27();
-    virtual void func_v36();
+    virtual BOOL GetScreenMode();
+    virtual void SetupBanksAndLoadObjFiles();
     void LoadSubBg3();
 
     /* 2520 */ Camera mCamera;
@@ -361,13 +361,13 @@ public:
     virtual void ProcessDrawResult(s32 a);
     virtual s32 TryContinueVBlankWrite();
     virtual s32 UpdateOnVBlank();
-    virtual BOOL func_v27();
-    virtual void func_v30();
-    virtual void func_v31();
-    virtual void func_v32();
-    virtual void func_v33();
-    virtual void func_v34();
-    virtual void func_v36();
+    virtual BOOL GetScreenMode();
+    virtual void OpenButtonPanel();
+    virtual void CloseButtonPanel();
+    virtual void SaveDisplayAndUploadPanelGraphics();
+    virtual void RestoreDisplayAndObjCopies();
+    virtual void SetupAfterCreateGate();
+    virtual void SetupBanksAndLoadObjFiles();
     void func_ov128_020bb91c();
 
     /* 2520 */ u8 pad_2520[0x4];

@@ -190,7 +190,7 @@ public:
     virtual s32 DrawObject();
     virtual void StampLinePoint(s32 a, s32 b, s32 c, s32 d);
     virtual void ResetForStartCode(s32 a);
-    virtual void func_v29();
+    virtual void NotifyKindButtonOpening();
 
     /* 2520 */ Roamer mRoamers[16];
     /* 2760 */ Marker mMarkers[16];

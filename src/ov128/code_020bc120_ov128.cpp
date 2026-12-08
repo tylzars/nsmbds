@@ -743,7 +743,7 @@ void UnkStruct_020be0d4::AdvanceValueTableShowKindThenTouch() {
         return;
     }
     if (gLiveObject != NULL) {
-        gLiveObject->func_v29();
+        gLiveObject->NotifyKindButtonOpening();
     }
     a = 5;
     b = gOverrideKind;

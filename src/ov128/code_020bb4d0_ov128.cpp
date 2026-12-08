@@ -118,13 +118,13 @@ void SetupSubObjAndBgBanks(void) {
     reg_GXS_DB_DISPCNT &= 0xffcfffef;
 }
 
-void TwoCameraScene::func_v34() {
+void TwoCameraScene::SetupAfterCreateGate() {
     mSavedSubBgBank = GX_GetBankForSubBG();
     GX_SetBankForSubBG(128);
     GX_SetBankForSubBG(mSavedSubBgBank);
 }
 
-void TwoCameraScene::func_v36() {
+void TwoCameraScene::SetupBanksAndLoadObjFiles() {
     reg_GXS_DB_DISPCNT |= 0x10000;
     data_0208b594 = 16;
     data_0208b590 = 16;
@@ -222,7 +222,7 @@ s32 TwoCameraScene::TryContinueVBlankWrite() {
     if (ValueTableScene::TryContinueVBlankWrite() == 0) {
         return 0;
     }
-    if (func_v28() == 0) {
+    if (GetOpenCount() == 0) {
         if (data_0208b584 == 0) {
             return 0;
         }
@@ -250,7 +250,7 @@ s32 TwoCameraScene::UpdateOnVBlank() {
     return ValueTableScene::UpdateOnVBlank() != 0;
 }
 
-BOOL TwoCameraScene::func_v27() {
+BOOL TwoCameraScene::GetScreenMode() {
     return 2;
 }
 
@@ -263,26 +263,26 @@ s32 func_ov128_020bb5f8(s32 a) {
     return func_ov130_02123200(a + 0x80000);
 }
 
-void TwoCameraScene::func_v30() {
-    ValueTableScene::func_v30();
+void TwoCameraScene::OpenButtonPanel() {
+    ValueTableScene::OpenButtonPanel();
 }
 
-void TwoCameraScene::func_v31() {
-    ValueTableScene::func_v31();
+void TwoCameraScene::CloseButtonPanel() {
+    ValueTableScene::CloseButtonPanel();
 }
 
-void TwoCameraScene::func_v32() {
+void TwoCameraScene::SaveDisplayAndUploadPanelGraphics() {
     SetupSubObjAndBgBanks();
     data_0208b5f8 = 0;
     mSavedSubBgBank = GX_GetBankForSubBG();
     GX_SetBankForSubBG(128);
-    ValueTableScene::func_v32();
+    ValueTableScene::SaveDisplayAndUploadPanelGraphics();
 }
 
-void TwoCameraScene::func_v33() {
+void TwoCameraScene::RestoreDisplayAndObjCopies() {
     GX_SetBankForSubBG(mSavedSubBgBank);
     data_0208b5f8 = 1;
-    ValueTableScene::func_v33();
+    ValueTableScene::RestoreDisplayAndObjCopies();
     UploadSubOamEntries();
     if (gCurrentCameraIndex == 1) {
         SetupSubObjBanksAndCapture();

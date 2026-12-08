@@ -475,7 +475,7 @@ s32 UnkStruct_020ee5b0::UpdateOnVBlank() {
 }
 
 s32 UnkStruct_020ee5b0::TryContinueVBlankWrite() {
-    if (func_v28() == 0) {
+    if (GetOpenCount() == 0) {
         if (mMainOnBottom == 0) {
             reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
             func_02023b94(0, mScrollPos.mY >> 12);

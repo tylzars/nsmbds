@@ -135,7 +135,7 @@ s32 UnkStruct_020b9ce0::TryContinueVBlankWrite() {
     if (!UnkStruct_020b9698::TryContinueVBlankWrite()) {
         return 0;
     }
-    if (func_v28() == 0) {
+    if (GetOpenCount() == 0) {
         if (data_0208b584 == 0) {
             return 0;
         }
@@ -168,6 +168,6 @@ s32 UnkStruct_020b9ce0::UpdateOnVBlank() {
     return UnkStruct_020b9698::UpdateOnVBlank() != 0;
 }
 
-s32 UnkStruct_020b9ce0::func_v27() {
+s32 UnkStruct_020b9ce0::GetScreenMode() {
     return 2;
 }

@@ -173,7 +173,7 @@ void UnkStruct_020e90c0::ResetForStartCode(s32 isReset) {
     FreeBlockIfNotNull(fileData);
 }
 
-void UnkStruct_020e90c0::func_v29() {
+void UnkStruct_020e90c0::NotifyKindButtonOpening() {
     RemoveButtonsOfKind(8);
 }
 

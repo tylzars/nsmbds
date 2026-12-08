@@ -115,7 +115,7 @@ void UnkStruct_020b979c::ProcessDeleteResult(s32 a) {
     UnkStruct_020b9698::ProcessDeleteResult(a);
 }
 
-s32 UnkStruct_020b979c::func_v27() {
+s32 UnkStruct_020b979c::GetScreenMode() {
     return 1;
 }
 

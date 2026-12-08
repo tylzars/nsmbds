@@ -62,8 +62,8 @@ public:
     virtual s32 TryContinueVBlankWrite() = 0;
     virtual s32 UpdateOnVBlank() = 0;
     virtual void StartNextSceneRequest() = 0;
-    virtual s32 func_v27() = 0;
-    virtual s32 func_v28() = 0;
+    virtual s32 GetScreenMode() = 0;
+    virtual s32 GetOpenCount() = 0;
 
     void ResetWithStartCode(s32 a);
     void DrawLine(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);

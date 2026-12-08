@@ -1124,7 +1124,7 @@ s32 UnkStruct_02105e3c::UpdateOnVBlank() {
 }
 
 s32 UnkStruct_02105e3c::TryContinueVBlankWrite() {
-    if (func_v28() == 0) {
+    if (GetOpenCount() == 0) {
         if (gCurrentCameraIndex == 0) {
             func_02023b94(256, (mScrollPosByPlayer[data_020887f0].mY >> 12) + 272);
             func_02023b80(0, (mScrollPosByPlayer[data_020887f0].mY >> 12) + 272);

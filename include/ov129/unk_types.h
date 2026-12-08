@@ -149,8 +149,8 @@ public:
     virtual s32 TryContinueVBlankWrite();
     virtual s32 UpdateOnVBlank();
     virtual void StartNextSceneRequest();
-    virtual s32 func_v27();
-    virtual s32 func_v28();
+    virtual s32 GetScreenMode();
+    virtual s32 GetOpenCount();
     virtual void func_v29();
     virtual void func_v30();
     virtual void func_v31();
@@ -171,7 +171,7 @@ public:
     virtual void ProcessDeleteResult(s32 a);
     virtual s32 TryPassExecuteGate();
     virtual s32 TryPassDrawGate();
-    virtual s32 func_v27();
+    virtual s32 GetScreenMode();
     virtual void func_v30();
 
     /* c0 */ Camera mUnk_c0;
@@ -190,7 +190,7 @@ public:
     virtual void ProcessDrawResult(s32 a);
     virtual s32 TryContinueVBlankWrite();
     virtual s32 UpdateOnVBlank();
-    virtual s32 func_v27();
+    virtual s32 GetScreenMode();
     virtual void func_v30();
     void ClearMainOamOnly();
 

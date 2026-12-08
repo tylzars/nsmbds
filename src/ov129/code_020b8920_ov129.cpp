@@ -83,7 +83,7 @@ void UnkStruct_020b9698::func_v29() {
     RequestObjectIfChangedWithValue(0x14f, 0, 0);
 }
 
-s32 UnkStruct_020b9698::func_v27() {
+s32 UnkStruct_020b9698::GetScreenMode() {
     return 0;
 }
 
@@ -100,7 +100,7 @@ s32 UnkStruct_020b9698::TryPassCreateGate() {
     }
     u8 a = data_02088804;
     mFirstPlayer = (s32) func_0200eb10(data_020887f0) % a;
-    if (func_v27() == 0) {
+    if (GetScreenMode() == 0) {
         func_02023bd0();
     } else {
         func_02023bfc();
@@ -216,7 +216,7 @@ void UnkStruct_020b9698::func_v30() {
     func_02006674(1);
 }
 
-s32 UnkStruct_020b9698::func_v28() {
+s32 UnkStruct_020b9698::GetOpenCount() {
     return 0;
 }
 

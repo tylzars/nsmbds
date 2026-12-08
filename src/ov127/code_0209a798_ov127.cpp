@@ -1176,7 +1176,7 @@ void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, 
     s32 i;
 
     secondaryVram = 0;
-    if (gActiveScene->func_v27() == 2) {
+    if (gActiveScene->GetScreenMode() == 2) {
         primaryVram = OBJ_VRAM_U8;
     } else if (screen == 0) {
         if (((reg_GX_POWCNT & 0x8000) >> 15) == 1) {

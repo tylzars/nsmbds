@@ -81,11 +81,11 @@ ValueTableScene::~ValueTableScene() {
     gLiveObject = NULL;
 }
 
-void ValueTableScene::func_v29() {}
+void ValueTableScene::NotifyKindButtonOpening() {}
 
-void ValueTableScene::func_v34() {}
+void ValueTableScene::SetupAfterCreateGate() {}
 
-void ValueTableScene::func_v35(s32 unusedArgument) {
+void ValueTableScene::SetupTextAndLoadSubObjChars(s32 unusedArgument) {
     reg_G2_BG1CNT = reg_G2_BG1CNT & ~3;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x4f00;
     reg_G2_BG1CNT = reg_G2_BG1CNT & ~0x40;
@@ -105,7 +105,7 @@ void ValueTableScene::func_v35(s32 unusedArgument) {
     GX_SetBankForSubOBJ(mSavedSubObjBank);
 }
 
-void ValueTableScene::func_v36() {
+void ValueTableScene::SetupBanksAndLoadObjFiles() {
     gScreenGap = 0;
     reg_GXS_DB_DISPCNT |= 0x10000;
     GX_SetGraphicsMode(1, 0, 0);
@@ -299,7 +299,7 @@ void ValueTableScene::DrawTallyForCount(s32 count) {
         mTallyRiseFrames = 0;
         mPrevTallyCount = count;
     } else if (mTallyRiseFrames > 0) {
-        if (func_v27() == 2) {
+        if (GetScreenMode() == 2) {
             mTallyRiseFrames += 2;
         } else {
             mTallyRiseFrames += 1;
@@ -342,7 +342,7 @@ void ValueTableScene::DrawTallyForCount(s32 count) {
                 drawY -= (mTallyRiseFrameCount + 32 - mTallyRiseFrames) / 2;
             }
         }
-        if (func_v27() == 2) {
+        if (GetScreenMode() == 2) {
             if (mTallyRiseFrames == mTallyRiseFrameCount || mTallyRiseFrames == mTallyRiseFrameCount + 1) {
                 func_ov130_021232bc(329);
             }
@@ -379,7 +379,7 @@ void ValueTableScene::DrawTallyForCount(s32 count) {
                 DrawEntriesOnUpper(data_ov128_02100dec[9], 240, drawY, -1, -1);
             }
         }
-        if (func_v27() == 2) {
+        if (GetScreenMode() == 2) {
             if (mTallyRiseFrames == mTallyRiseFrameCount || mTallyRiseFrames == mTallyRiseFrameCount + 1) {
                 func_ov130_021232bc(329);
             }
@@ -436,7 +436,7 @@ s32 ValueTableScene::TryPassCreateGate() {
     if (UnkStruct_0203d2d0::TryPassCreateGate() == 0) {
         return 0;
     }
-    if (func_v27() == 0) {
+    if (GetScreenMode() == 0) {
         func_02023bd0();
     } else {
         func_02023bfc();
@@ -448,19 +448,19 @@ s32 ValueTableScene::TryPassCreateGate() {
     mHighestTallyCount = 0;
     mTopValueBeaten = 0;
     ResetCoordsAndOverrideKind();
-    func_v36();
+    SetupBanksAndLoadObjFiles();
     func_02024ad0(&data_ov130_0213ad08);
     data_ov130_0213ad08.func_ov130_02135230(0);
     data_0208b588 = 0;
     data_0208b58c = 0;
-    func_v34();
+    SetupAfterCreateGate();
     mUnk_5c = 512;
     mObjPaletteIndex = 14;
     return 1;
 }
 
 void ValueTableScene::ProcessCreateResult(s32 result) {
-    func_v35(result);
+    SetupTextAndLoadSubObjChars(result);
     StopMusicIfKindZeroElseStart();
     UnkStruct_02099be0::ProcessCreateResult(result);
 }
@@ -485,16 +485,16 @@ s32 ValueTableScene::TryPassExecuteGate() {
     if (data_0208b614->IsFadeClear() != 0) {
         if (func_0200a4c8(0, 8) != 0 || func_0200a4c8(0, 4) != 0 || func_0200a4c8(0, 1) != 0 ||
             func_0200a4c8(0, 2) != 0) {
-            if (func_v28() != 0) {
+            if (GetOpenCount() != 0) {
                 if (mButtonChoice < 0) {
-                    func_v31();
+                    CloseButtonPanel();
                 }
             } else if (func_02021580(0) == 0 && gWasKindOneOrTwoPressed == 0) {
-                func_v30();
+                OpenButtonPanel();
             }
         }
     }
-    if (func_v28() != 0) {
+    if (GetOpenCount() != 0) {
         AdvanceButtons();
         return 0;
     }
@@ -527,7 +527,7 @@ s32 ValueTableScene::TryPassDrawGate() {
     if (UnkStruct_0203d2d0::TryPassDrawGate() == 0) {
         return 0;
     }
-    if (func_v28() != 0) {
+    if (GetOpenCount() != 0) {
         DrawButtonsAndScaledEntries();
         return 0;
     }
@@ -547,15 +547,15 @@ s32 ValueTableScene::DrawObject() {
 void ValueTableScene::NotifyEndRequested() {}
 
 // Screen mode: 0 leaves 3D rendering off, 1 turns it on, 2 also keeps one tile slot table (see TwoCameraScene).
-BOOL ValueTableScene::func_v27() {
+BOOL ValueTableScene::GetScreenMode() {
     return 0;
 }
 
-s32 ValueTableScene::func_v28() {
+s32 ValueTableScene::GetOpenCount() {
     return mOpenCount;
 }
 
-void ValueTableScene::func_v30() {
+void ValueTableScene::OpenButtonPanel() {
     mOpenCount++;
     if (mOpenCount != 1) {
         return;
@@ -572,8 +572,8 @@ void ValueTableScene::func_v30() {
     mButtonChoiceProgress = 0;
 }
 
-void ValueTableScene::func_v32() {
-    if (func_v27()) {
+void ValueTableScene::SaveDisplayAndUploadPanelGraphics() {
+    if (GetScreenMode()) {
         func_02023bd0();
     }
     mSavedPowcntFlag = (reg_GX_POWCNT & 0x8000) >> 15;
@@ -603,17 +603,17 @@ void ValueTableScene::func_v32() {
     data_0208b590 = 16;
 }
 
-void ValueTableScene::func_v31() {
+void ValueTableScene::CloseButtonPanel() {
     mOpenCount--;
     if (mOpenCount == 0) {
         func_ov130_021235d0();
-        if (func_v27()) {
+        if (GetScreenMode()) {
             func_02023bfc();
         }
     }
 }
 
-void ValueTableScene::func_v33() {
+void ValueTableScene::RestoreDisplayAndObjCopies() {
     data_0208b594 = 0;
     data_0208b590 = 0;
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x1f00;
@@ -670,7 +670,7 @@ void ValueTableScene::AdvanceButtons() {
     }
     switch (mButtonChoice) {
         case 0:
-            func_v31();
+            CloseButtonPanel();
             break;
         case 1:
             func_02024ad0(&data_ov130_0213ad08);
@@ -682,7 +682,7 @@ void ValueTableScene::AdvanceButtons() {
             }
             break;
         default:
-            func_v31();
+            CloseButtonPanel();
             break;
     }
 }
@@ -742,19 +742,19 @@ BOOL ValueTableScene::UpdateBeforeGeometryFlush() {
 }
 
 s32 ValueTableScene::TryContinueVBlankWrite() {
-    if (mPrevOpenCount != func_v28()) {
-        if (func_v28() == 0) {
-            func_v33();
-        } else if (func_v28() == 1 && mPrevOpenCount == 0) {
-            func_v32();
+    if (mPrevOpenCount != GetOpenCount()) {
+        if (GetOpenCount() == 0) {
+            RestoreDisplayAndObjCopies();
+        } else if (GetOpenCount() == 1 && mPrevOpenCount == 0) {
+            SaveDisplayAndUploadPanelGraphics();
         }
-        mPrevOpenCount = func_v28();
+        mPrevOpenCount = GetOpenCount();
     }
     return 1;
 }
 
 s32 ValueTableScene::UpdateOnVBlank() {
-    return func_v28() == 0;
+    return GetOpenCount() == 0;
 }
 
 void ValueTableScene::StartNextSceneRequest() {

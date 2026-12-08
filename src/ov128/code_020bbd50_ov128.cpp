@@ -40,7 +40,7 @@ static inline s16 func_ov128_020b9850_inline(s16 a) {
     return a;
 }
 
-void CameraScene::func_v36() {
+void CameraScene::SetupBanksAndLoadObjFiles() {
     reg_GXS_DB_DISPCNT |= 0x10000;
     gScreenGap = 0;
     ClearBgScrolls();
@@ -110,7 +110,7 @@ void CameraScene::ProcessDeleteResult(s32 a) {
     ValueTableScene::ProcessDeleteResult(a);
 }
 
-BOOL CameraScene::func_v27() {
+BOOL CameraScene::GetScreenMode() {
     return 1;
 }
 

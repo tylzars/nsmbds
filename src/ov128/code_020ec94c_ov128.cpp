@@ -436,7 +436,7 @@ s32 UnkStruct_020ee494::TryContinueVBlankWrite() {
     if (TwoCameraScene::TryContinueVBlankWrite() == 0) {
         return 0;
     }
-    if (func_v28() == 0) {
+    if (GetOpenCount() == 0) {
         if (gCurrentCameraIndex == 0) {
             data_0208b594 &= ~8;
             func_02023b94(0, mScrollY + mJitterY);
@@ -466,7 +466,7 @@ s32 UnkStruct_020ee494::TryContinueFrameStart() {
     if (data_ov128_021006c4 != 0) {
         return 0;
     }
-    if (func_v28() != 0) {
+    if (GetOpenCount() != 0) {
         return 0;
     }
     if (mSwipeFinished != 0) {
