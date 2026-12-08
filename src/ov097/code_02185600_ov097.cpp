@@ -67,9 +67,9 @@ s32 SunaSurface::TryInitOnCreate() {
     }
     for (i = 0; i < 11; i++) {
         mSegments[i].SetupFromArgs(this, mPoints[i].mX, mPoints[i].mY, (mPoints + 1)[i].mX, (mPoints + 1)[i].mY);
-        mSegments[i].mUnk_4e |= 0x23;
-        mSegments[i].mUnk_51 = 1;
-        mSegments[i].mUnk_55 = 14;
+        mSegments[i].mLineFlags |= 0x23;
+        mSegments[i].mCarryByMovement = 1;
+        mSegments[i].mTileType = 14;
         mSegments[i].AddToList();
     }
     mPendingReactions = 1;

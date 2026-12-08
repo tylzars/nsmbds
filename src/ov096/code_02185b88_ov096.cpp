@@ -129,7 +129,7 @@ BOOL Kuruma4::func_ov096_021867f0(s16 *a) {
     UnkStruct_02185d68 *v1 = mUnk_4b8;
     UnkStruct_02185d68 *v2 = mUnk_4b8 + 4;
     do {
-        LineAttachment *v3 = v1->mUnk_00.mUnk_10;
+        LineAttachment *v3 = v1->mUnk_00.mFirstRider;
         while (v3 != 0) {
             if (v3->mOwner->mGroup == 1) {
                 *a = v1->mUnk_88;

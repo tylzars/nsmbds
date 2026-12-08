@@ -75,7 +75,7 @@ void MHole::AdvanceCurrentFunc(s32 handlerArg) {
 }
 
 s32 MHole::ComputeContactKind() {
-    LineAttachment *contactNode = mBounds.mUnk_10;
+    LineAttachment *contactNode = mBounds.mFirstRider;
     s32 result = 0;
     while (contactNode != 0) {
         Unk021894a8A *touching = (Unk021894a8A *) contactNode->mOwner;

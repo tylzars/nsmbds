@@ -54,13 +54,13 @@ void SeesawMushroom::RefreshLinesAtAngle(u16 angle) {
     lines[0].mAngle = angleValue;
     s32 limitState = 0;
     if (angleValue >= -0x2000 && angleValue <= 0x2000) {
-        lines[0].mUnk_50 = 0;
+        lines[0].mLineKind = 0;
     } else {
-        lines[0].mUnk_50 = 1;
+        lines[0].mLineKind = 1;
     }
     if (mTimer == 0) {
         if (angleValue >= -0x2c00 && angleValue <= 0x2c00) {
-            lines[0].mUnk_55 = 0;
+            lines[0].mTileType = 0;
             limitState = 2;
         } else {
             mTimer = 0;
@@ -94,16 +94,16 @@ void SeesawMushroom::RefreshLinesAtAngle(u16 angle) {
     } else {
         rightAngle = angle - 0x12e4;
     }
-    lines[1].mUnk_50 = 0;
+    lines[1].mLineKind = 0;
     if (rightAngle >= -0x2000 && rightAngle <= 0x2000) {
-        lines[1].mUnk_50 = 0;
+        lines[1].mLineKind = 0;
     } else {
-        lines[1].mUnk_50 = 1;
+        lines[1].mLineKind = 1;
     }
     lines[1].mAngle = rightAngle;
     if (limitState != 1) {
         if (limitState == 2) {
-            lines[1].mUnk_55 = 0;
+            lines[1].mTileType = 0;
         }
     }
     PlaneVector leftPoint;
@@ -119,18 +119,18 @@ void SeesawMushroom::RefreshLinesAtAngle(u16 angle) {
     if (angleValue <= 0x1800) {
         leftAngle = angle + 0x12e4;
     }
-    lines[2].mUnk_50 = 0;
+    lines[2].mLineKind = 0;
     if (leftAngle >= -0x2000 && leftAngle <= 0x2000) {
-        lines[2].mUnk_50 = 0;
+        lines[2].mLineKind = 0;
     } else {
-        lines[2].mUnk_50 = 1;
+        lines[2].mLineKind = 1;
     }
     lines[2].mAngle = leftAngle;
     if (limitState == 1) {
         return;
     }
     if (limitState == 2) {
-        lines[2].mUnk_55 = 0;
+        lines[2].mTileType = 0;
     }
 }
 
@@ -149,7 +149,7 @@ s32 SeesawMushroom::ComputeRiderAccelerationOrHold() {
     AngleLine *line = mLines;
     AngleLine *linesEnd = line + 3;
     do {
-        LineAttachment *attachment = line->mUnk_10;
+        LineAttachment *attachment = line->mFirstRider;
         while (attachment != 0) {
             SlotPlayer *player = (SlotPlayer *) attachment->mOwner;
             if (player->mGroup == 1) {
@@ -197,17 +197,17 @@ s32 SeesawMushroom::TryInitOnCreate() {
     s32 halfWidth = (widthIndex << 16) + 0xe000;
     mHalfWidth = halfWidth;
     lines[0].SetupFromArgs(this, 0, 0x32000, 0x3e000, halfWidth, -halfWidth, 0, 0, 0);
-    lines[0].mUnk_4e = 0x180;
-    lines[0].mUnk_50 = 1;
-    lines[0].mUnk_4e = lines[0].mUnk_4e | 0xc00;
+    lines[0].mLineFlags = 0x180;
+    lines[0].mLineKind = 1;
+    lines[0].mLineFlags = lines[0].mLineFlags | 0xc00;
     lines[1].SetupFromArgs(this, 0, 0, 0, 0x14330, 0, 0, 0, 0);
-    lines[1].mUnk_4e = 0x100;
-    lines[1].mUnk_50 = 1;
-    lines[1].mUnk_4e = lines[1].mUnk_4e | 0x800;
+    lines[1].mLineFlags = 0x100;
+    lines[1].mLineKind = 1;
+    lines[1].mLineFlags = lines[1].mLineFlags | 0x800;
     lines[2].SetupFromArgs(this, 0, 0, 0, 0, -0x14330, 0, 0, 0);
-    lines[2].mUnk_4e = 0x80;
-    lines[2].mUnk_50 = 1;
-    lines[2].mUnk_4e = lines[2].mUnk_4e | 0x400;
+    lines[2].mLineFlags = 0x80;
+    lines[2].mLineKind = 1;
+    lines[2].mLineFlags = lines[2].mLineFlags | 0x400;
     mLineCenter.mX = 0;
     mLineCenter.mY = 0x32000;
     RefreshLinesAtAngle(0);

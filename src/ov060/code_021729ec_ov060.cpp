@@ -51,7 +51,7 @@ void CloudPlatform::InitSegments() {
     UnkStruct_020030d8 *point = mCollisionPoints;
     do {
         segment->SetupFromArgs(this, point[0].mX, point[0].mY, point[1].mX, point[1].mY);
-        segment->mUnk_55 = 11;
+        segment->mTileType = 11;
         segment->AddToList();
         segment++;
         point++;
@@ -62,7 +62,7 @@ void CloudPlatform::UpdateSinkTargets() {
     s32 segmentIndex = 0;
     Unk021734f4B onSurface = {0};
     do {
-        LineAttachment *riderNode = mSegments[segmentIndex].mUnk_10;
+        LineAttachment *riderNode = mSegments[segmentIndex].mFirstRider;
         while (riderNode != 0) {
             ReactiveObject *riderObject = riderNode->mOwner;
             SlotPlayerState *player = (SlotPlayerState *) riderObject;

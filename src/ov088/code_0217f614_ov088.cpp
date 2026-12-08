@@ -72,7 +72,7 @@ s32 ShiftingLift::ScanRidersAndDefeatGroupTwo(s32 *offsetSum, s32 *diveFlag, s32
     *offsetSum = 0;
     *contactFlags = 0;
     u8 diveTimer = mDiveTimer;
-    LineAttachment *attachment = mLine.mUnk_10;
+    LineAttachment *attachment = mLine.mFirstRider;
     if (attachment != 0) {
         do {
             ReactiveObject *owner = attachment->mOwner;

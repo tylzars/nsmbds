@@ -952,20 +952,20 @@ _ZN9LineRider17SetObjectAndLayerEP11WorldObjecth kind:function(arm,size=0xc) add
 _ZN9LineRider9ClearLineEv kind:function(arm,size=0xc) addr:0x0201af74
 _ZN9AngleLineD0Ev kind:function(arm,size=0x34) addr:0x0201af80 weak
 _ZN12TwoPointLineD0Ev kind:function(arm,size=0x38) addr:0x0201afb4 weak
-_ZN18UnkStruct_0201afecD1Ev kind:function(arm,size=0x40) addr:0x0201afec weak
-_ZN18UnkStruct_0201afecD0Ev kind:function(arm,size=0x48) addr:0x0201b02c weak
-_ZN18UnkStruct_0201b074D1Ev kind:function(arm,size=0x34) addr:0x0201b074 weak
-_ZN18UnkStruct_0201b074D0Ev kind:function(arm,size=0x3c) addr:0x0201b0a8 weak
-_ZN18UnkStruct_0201b0747func_v4Ev kind:function(arm,size=0x4) addr:0x0201b0e4
-_ZN18UnkStruct_0201b07420CarryRidersAlongLineEv kind:function(arm,size=0x144) addr:0x0201b0e8
-_ZN18UnkStruct_0201b07422RefreshPointsFromOwnerEv kind:function(arm,size=0x1f4) addr:0x0201b22c
-_ZN18UnkStruct_0201b07413func_0201b420EP11WorldObjectiiiiisiih kind:function(arm,size=0xbc) addr:0x0201b420
-_ZN18UnkStruct_0201b074C1Ev kind:function(arm,size=0x3c) addr:0x0201b4dc
-_ZN18UnkStruct_0201afec7func_v4Ev kind:function(arm,size=0x4) addr:0x0201b518
-_ZN18UnkStruct_0201afec22RefreshPointsFromOwnerEv kind:function(arm,size=0x160) addr:0x0201b51c
-_ZN18UnkStruct_0201afec13func_0201b67cE11PlaneVectorS0_ kind:function(arm,size=0x58) addr:0x0201b67c
-_ZN18UnkStruct_0201afec13func_0201b6d4EP11WorldObjectP11PlaneVectorS3_S3_S3_ kind:function(arm,size=0xa4) addr:0x0201b6d4
-_ZN18UnkStruct_0201afecC1Ev kind:function(arm,size=0x48) addr:0x0201b778
+_ZN13ThreePartLineD1Ev kind:function(arm,size=0x40) addr:0x0201afec weak
+_ZN13ThreePartLineD0Ev kind:function(arm,size=0x48) addr:0x0201b02c weak
+_ZN10CircleLineD1Ev kind:function(arm,size=0x34) addr:0x0201b074 weak
+_ZN10CircleLineD0Ev kind:function(arm,size=0x3c) addr:0x0201b0a8 weak
+_ZN10CircleLine7func_v4Ev kind:function(arm,size=0x4) addr:0x0201b0e4
+_ZN10CircleLine20CarryRidersAlongLineEv kind:function(arm,size=0x144) addr:0x0201b0e8
+_ZN10CircleLine22RefreshPointsFromOwnerEv kind:function(arm,size=0x1f4) addr:0x0201b22c
+_ZN10CircleLine13SetupFromArgsEP11WorldObjectiiiiisiih kind:function(arm,size=0xbc) addr:0x0201b420
+_ZN10CircleLineC1Ev kind:function(arm,size=0x3c) addr:0x0201b4dc
+_ZN13ThreePartLine7func_v4Ev kind:function(arm,size=0x4) addr:0x0201b518
+_ZN13ThreePartLine22RefreshPointsFromOwnerEv kind:function(arm,size=0x160) addr:0x0201b51c
+_ZN13ThreePartLine21SortPointsLeftToRightE11PlaneVectorS0_ kind:function(arm,size=0x58) addr:0x0201b67c
+_ZN13ThreePartLine15SetupFromPointsEP11WorldObjectP11PlaneVectorS3_S3_S3_ kind:function(arm,size=0xa4) addr:0x0201b6d4
+_ZN13ThreePartLineC1Ev kind:function(arm,size=0x48) addr:0x0201b778
 _ZN12TwoPointLine22RefreshPointsFromOwnerEv kind:function(arm,size=0xcc) addr:0x0201b7c0
 _ZN12TwoPointLine26SortCoordinatesLeftToRightEiiii kind:function(arm,size=0x34) addr:0x0201b88c
 _ZN12TwoPointLine21SortPointsLeftToRightE11PlaneVectorS0_ kind:function(arm,size=0x58) addr:0x0201b8c0
@@ -980,16 +980,16 @@ _ZN9AngleLine19SetScaledSideOffsetEii kind:function(arm,size=0x20) addr:0x0201bc
 _ZN9AngleLine15SetupFromRecordEP11WorldObjectP12Unk0201bc50APK6Vector kind:function(arm,size=0x110) addr:0x0201bc50
 _ZN9AngleLine13SetupFromArgsEP11WorldObjectiiiiishPK6Vector kind:function(arm,size=0x104) addr:0x0201bd60
 _ZN9AngleLineC1Ev kind:function(arm,size=0x34) addr:0x0201be64
-_ZN18UnkStruct_0201c0f47func_v4Ev kind:function(arm,size=0x4) addr:0x0201be98
-_ZN18UnkStruct_0201c0f420CarryRidersAlongLineEv kind:function(arm,size=0x17c) addr:0x0201be9c
-_ZN18UnkStruct_0201c0f422RefreshPointsFromOwnerEv kind:function(arm,size=0x4) addr:0x0201c018
-_ZN18UnkStruct_0201c0f414RemoveFromListEv kind:function(arm,size=0x64) addr:0x0201c01c
-_ZN18UnkStruct_0201c0f49AddToListEv kind:function(arm,size=0x58) addr:0x0201c080
-_ZN18UnkStruct_0201c0f413func_0201c0d8Ev kind:function(arm,size=0x1c) addr:0x0201c0d8
-_ZN18UnkStruct_0201c0f4D2Ev kind:function(arm,size=0x38) addr:0x0201c0f4
-_ZN18UnkStruct_0201c0f4D0Ev kind:function(arm,size=0x40) addr:0x0201c12c
-_ZN18UnkStruct_0201c0f4D1Ev kind:function(arm,size=0x38) addr:0x0201c16c
-_ZN18UnkStruct_0201c0f4C2Ev kind:function(arm,size=0x40) addr:0x0201c1a4
+_ZN9PointLine7func_v4Ev kind:function(arm,size=0x4) addr:0x0201be98
+_ZN9PointLine20CarryRidersAlongLineEv kind:function(arm,size=0x17c) addr:0x0201be9c
+_ZN9PointLine22RefreshPointsFromOwnerEv kind:function(arm,size=0x4) addr:0x0201c018
+_ZN9PointLine14RemoveFromListEv kind:function(arm,size=0x64) addr:0x0201c01c
+_ZN9PointLine9AddToListEv kind:function(arm,size=0x58) addr:0x0201c080
+_ZN9PointLine10ClearLinksEv kind:function(arm,size=0x1c) addr:0x0201c0d8
+_ZN9PointLineD2Ev kind:function(arm,size=0x38) addr:0x0201c0f4
+_ZN9PointLineD0Ev kind:function(arm,size=0x40) addr:0x0201c12c
+_ZN9PointLineD1Ev kind:function(arm,size=0x38) addr:0x0201c16c
+_ZN9PointLineC2Ev kind:function(arm,size=0x40) addr:0x0201c1a4
 _ZN14LineAttachment11GetLineBitsEt kind:function(arm,size=0x20) addr:0x0201c1e4
 _ZN14LineAttachment25IsWithinDistanceOfLineEndEii kind:function(arm,size=0x50) addr:0x0201c204
 _ZN14LineAttachment27TrySnapToFlatLineWithBoundsEP12Unk0201c1e4Biii kind:function(arm,size=0x148) addr:0x0201c254
@@ -1758,11 +1758,11 @@ _ZTV4Line kind:data(word[5]) addr:0x0203c57c
 @2020 kind:data(any) addr:0x0203c610 local
 @2018 kind:data(any) addr:0x0203c618 local
 _ZTV14LineAttachment kind:data(any) addr:0x0203c620
-_ZTV18UnkStruct_0201b074 kind:data(any) addr:0x0203c630
+_ZTV10CircleLine kind:data(any) addr:0x0203c630
 _ZTV9AngleLine kind:data(any) addr:0x0203c64c
-_ZTV18UnkStruct_0201afec kind:data(any) addr:0x0203c668
+_ZTV13ThreePartLine kind:data(any) addr:0x0203c668
 _ZTV12TwoPointLine kind:data(any) addr:0x0203c684
-_ZTV18UnkStruct_0201c0f4 kind:data(word[7]) addr:0x0203c6a0
+_ZTV9PointLine kind:data(word[7]) addr:0x0203c6a0
 data_0203c6bc kind:data(any) addr:0x0203c6bc
 data_0203c6c0 kind:data(any) addr:0x0203c6c0
 data_0203c6c4 kind:data(any) addr:0x0203c6c4

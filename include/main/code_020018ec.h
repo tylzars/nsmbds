@@ -44,35 +44,36 @@ typedef Vector UnkStruct_02003080;
 struct WorldObject;
 class LineAttachment;
 
-class UnkStruct_0201c0f4 {
+// PointLine: owner, list links, attached objects, two end points and angle of the line classes derived from it.
+class PointLine {
 public:
-    UnkStruct_0201c0f4();
-    virtual ~UnkStruct_0201c0f4();
+    PointLine();
+    virtual ~PointLine();
     virtual void RefreshPointsFromOwner();
     virtual void CarryRidersAlongLine();
     virtual void func_v4();
     void RemoveFromList();
     void AddToList();
-    void func_0201c0d8();
+    void ClearLinks();
 
-    /* 0x04 */ WorldObject *mUnk_04;
-    /* 0x08 */ UnkStruct_0201c0f4 *mPrev;
-    /* 0x0c */ UnkStruct_0201c0f4 *mNext;
-    /* 0x10 */ LineAttachment *mUnk_10;
+    /* 0x04 */ WorldObject *mOwner;
+    /* 0x08 */ PointLine *mPrev;
+    /* 0x0c */ PointLine *mNext;
+    /* 0x10 */ LineAttachment *mFirstRider;
     /* 0x14 */ UnkStruct_020030d8 mUnk_14;
     /* 0x20 */ UnkStruct_020030d8 mUnk_20;
     /* 0x2c */ UnkStruct_020030d8 mUnk_2c;
     /* 0x38 */ UnkStruct_020030d8 mUnk_38;
-    /* 0x44 */ s32 mUnk_44;
+    /* 0x44 */ s32 mLength;
     /* 0x48 */ s32 mUnk_48;
     /* 0x4c */ s16 mAngle;
-    /* 0x4e */ u16 mUnk_4e;
-    /* 0x50 */ u8 mUnk_50;
-    /* 0x51 */ u8 mUnk_51;
+    /* 0x4e */ u16 mLineFlags;
+    /* 0x50 */ u8 mLineKind;
+    /* 0x51 */ u8 mCarryByMovement;
     /* 0x52 */ u8 mLinked;
-    /* 0x53 */ u8 mUnk_53;
-    /* 0x54 */ u8 mUnk_54;
-    /* 0x55 */ u8 mUnk_55;
+    /* 0x53 */ u8 mLayer;
+    /* 0x54 */ u8 mGroundPoundDiveFlags;
+    /* 0x55 */ u8 mTileType;
     /* 0x56 */ u8 pad_056[2];
 };
 
@@ -87,7 +88,7 @@ struct Unk0201bc50A {
 };
 
 // AngleLine: end points are the owner position plus mOffset, moved along mAngle and across it by mSideOffset.
-class AngleLine : public UnkStruct_0201c0f4 {
+class AngleLine : public PointLine {
 public:
     AngleLine();
     virtual void RefreshPointsFromOwner();
@@ -106,7 +107,7 @@ public:
 };
 
 // TwoPointLine: end points are the owner position plus mLeftOffset and mRightOffset; the angle comes from them.
-class TwoPointLine : public UnkStruct_0201c0f4 {
+class TwoPointLine : public PointLine {
 public:
     TwoPointLine();
     virtual void RefreshPointsFromOwner();
@@ -120,41 +121,43 @@ public:
     /* 0x64 */ UnkStruct_020030d8 mRightOffset;
 };
 
-class UnkStruct_0201afec : public UnkStruct_0201c0f4 {
+// ThreePartLine: left and right end offsets plus two inner points placed from the left end by the inner offsets.
+class ThreePartLine : public PointLine {
 public:
-    UnkStruct_0201afec();
-    virtual ~UnkStruct_0201afec();
+    ThreePartLine();
+    virtual ~ThreePartLine();
     virtual void RefreshPointsFromOwner();
     virtual void func_v4();
-    void func_0201b67c(PlaneVector a, PlaneVector b);
-    void func_0201b6d4(WorldObject *a, UnkStruct_020030d8 *b, UnkStruct_020030d8 *c, UnkStruct_020030d8 *d,
-                       UnkStruct_020030d8 *e);
+    void SortPointsLeftToRight(PlaneVector a, PlaneVector b);
+    void SetupFromPoints(WorldObject *a, UnkStruct_020030d8 *b, UnkStruct_020030d8 *c, UnkStruct_020030d8 *d,
+                         UnkStruct_020030d8 *e);
 
-    /* 0x58 */ UnkStruct_020030d8 mUnk_58;
-    /* 0x64 */ UnkStruct_020030d8 mUnk_64;
-    /* 0x70 */ UnkStruct_020030d8 mUnk_70;
-    /* 0x7c */ UnkStruct_020030d8 mUnk_7c;
-    /* 0x88 */ UnkStruct_020030d8 mUnk_88;
-    /* 0x94 */ UnkStruct_020030d8 mUnk_94;
+    /* 0x58 */ UnkStruct_020030d8 mLeftOffset;
+    /* 0x64 */ UnkStruct_020030d8 mRightOffset;
+    /* 0x70 */ UnkStruct_020030d8 mFirstInnerPoint;
+    /* 0x7c */ UnkStruct_020030d8 mSecondInnerPoint;
+    /* 0x88 */ UnkStruct_020030d8 mFirstInnerOffset;
+    /* 0x94 */ UnkStruct_020030d8 mSecondInnerOffset;
 };
 
-class UnkStruct_0201b074 : public UnkStruct_0201c0f4 {
+// CircleLine: end points on a circle of mRadius around mCenter, from mAngle - mStartAngleOffset for mAngleSpan.
+class CircleLine : public PointLine {
 public:
-    UnkStruct_0201b074();
-    virtual ~UnkStruct_0201b074();
+    CircleLine();
+    virtual ~CircleLine();
     virtual void RefreshPointsFromOwner();
     virtual void CarryRidersAlongLine();
     virtual void func_v4();
 
-    void func_0201b420(WorldObject *a, s32 b, s32 c, s32 d, s32 e, s32 f, s16 g, s32 h, s32 i, u8 j);
+    void SetupFromArgs(WorldObject *a, s32 b, s32 c, s32 d, s32 e, s32 f, s16 g, s32 h, s32 i, u8 j);
 
-    /* 0x58 */ UnkStruct_020030d8 mUnk_58;
-    /* 0x64 */ UnkStruct_020030d8 mUnk_64;
-    /* 0x70 */ UnkStruct_020030d8 mUnk_70;
-    /* 0x7c */ s32 mUnk_7c;
-    /* 0x80 */ s32 mUnk_80;
-    /* 0x84 */ s32 mUnk_84;
-    /* 0x88 */ s16 mUnk_88;
+    /* 0x58 */ UnkStruct_020030d8 mOffset;
+    /* 0x64 */ UnkStruct_020030d8 mCenter;
+    /* 0x70 */ UnkStruct_020030d8 mRotatingOffset;
+    /* 0x7c */ s32 mRadius;
+    /* 0x80 */ s32 mStartAngleOffset;
+    /* 0x84 */ s32 mAngleSpan;
+    /* 0x88 */ s16 mPrevAngle;
     /* 0x8a */ u8 mUnk_8a;
     /* 0x8b */ u8 mUnk_8b;
 };

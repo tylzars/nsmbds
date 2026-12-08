@@ -45,7 +45,7 @@ static inline void func_ov090_02182cac_inline(PulsingMushroom *p) {
         } else {
             v1 = FX_InvFx64c(v6, v5);
         }
-        for (v2 = p->mLines[2].mUnk_10; v2 != 0; v2 = v2->mNextObject) {
+        for (v2 = p->mLines[2].mFirstRider; v2 != 0; v2 = v2->mNextObject) {
             if (p->func_ov090_0218306c(v2) != 0) {
                 v2->mAttachFlags = v2->mAttachFlags | 8;
             } else {
@@ -59,7 +59,7 @@ static inline void func_ov090_02182cac_inline(PulsingMushroom *p) {
                 v2->mLineDistance = v4;
             }
         }
-        for (v2 = p->mLines[0].mUnk_10; v2 != 0; v2 = v2->mNextObject) {
+        for (v2 = p->mLines[0].mFirstRider; v2 != 0; v2 = v2->mNextObject) {
             if (p->func_ov090_0218306c(v2) != 0) {
                 v2->mAttachFlags = v2->mAttachFlags | 8;
             } else {
@@ -70,7 +70,7 @@ static inline void func_ov090_02182cac_inline(PulsingMushroom *p) {
                 v2->mLineDistance = v4;
             }
         }
-        for (v2 = p->mLines[1].mUnk_10; v2 != 0; v2 = v2->mNextObject) {
+        for (v2 = p->mLines[1].mFirstRider; v2 != 0; v2 = v2->mNextObject) {
             if (p->func_ov090_0218306c(v2) != 0) {
                 v2->mAttachFlags = v2->mAttachFlags | 8;
             } else {
@@ -84,7 +84,7 @@ static inline void func_ov090_02182cac_inline(PulsingMushroom *p) {
         }
     } else {
         v1 = FX_InvFx64c(p->mExtraWidth + 0x32a12, p->mPrevExtraWidth + 0x32a12);
-        for (v2 = p->mLines[2].mUnk_10; v2 != 0; v2 = v2->mNextObject) {
+        for (v2 = p->mLines[2].mFirstRider; v2 != 0; v2 = v2->mNextObject) {
             if (p->func_ov090_0218306c(v2) != 0) {
                 v2->mAttachFlags = v2->mAttachFlags | 8;
             } else {
@@ -95,7 +95,7 @@ static inline void func_ov090_02182cac_inline(PulsingMushroom *p) {
                 v2->mLineDistance = v3;
             }
         }
-        for (v2 = p->mLines[0].mUnk_10; v2 != 0; v2 = v2->mNextObject) {
+        for (v2 = p->mLines[0].mFirstRider; v2 != 0; v2 = v2->mNextObject) {
             if (p->func_ov090_0218306c(v2) != 0) {
                 v2->mAttachFlags = v2->mAttachFlags | 8;
             } else {
@@ -104,7 +104,7 @@ static inline void func_ov090_02182cac_inline(PulsingMushroom *p) {
             }
         }
         s32 v7 = 0xb509;
-        for (v2 = p->mLines[1].mUnk_10; v2 != 0; v2 = v2->mNextObject) {
+        for (v2 = p->mLines[1].mFirstRider; v2 != 0; v2 = v2->mNextObject) {
             if (p->func_ov090_0218306c(v2) != 0) {
                 v2->mAttachFlags = v2->mAttachFlags | 8;
             } else {
@@ -452,17 +452,17 @@ s32 PulsingMushroom::TryInitOnCreate() {
     AngleLine *lines = mLines;
     mHeight = height;
     lines[0].SetupFromArgs(this, 0, 0, height, 0, 0, 0, 0, 0);
-    lines[0].mUnk_55 = 11;
-    lines[0].mUnk_4e = 0x180;
-    lines[0].mUnk_4e = lines[0].mUnk_4e | 0xc00;
+    lines[0].mTileType = 11;
+    lines[0].mLineFlags = 0x180;
+    lines[0].mLineFlags = lines[0].mLineFlags | 0xc00;
     lines[1].SetupFromArgs(this, 0, 0, 0, 0xb509, 0, -0x2000, 0, 0);
-    lines[1].mUnk_55 = 11;
-    lines[1].mUnk_4e = 0x100;
-    lines[1].mUnk_4e = lines[1].mUnk_4e | 0x800;
+    lines[1].mTileType = 11;
+    lines[1].mLineFlags = 0x100;
+    lines[1].mLineFlags = lines[1].mLineFlags | 0x800;
     lines[2].SetupFromArgs(this, 0, 0, 0, 0, -0xb509, 0x2000, 0, 0);
-    lines[2].mUnk_55 = 11;
-    lines[2].mUnk_4e = 0x80;
-    lines[2].mUnk_4e = lines[2].mUnk_4e | 0x400;
+    lines[2].mTileType = 11;
+    lines[2].mLineFlags = 0x80;
+    lines[2].mLineFlags = lines[2].mLineFlags | 0x400;
     AngleLine *lineSet = mLines;
     lineSet[0].AddToList();
     lineSet[1].AddToList();

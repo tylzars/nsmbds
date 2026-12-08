@@ -65,7 +65,7 @@ s32 WMaruta::DrawObject() {
 }
 
 BOOL WMaruta::AdvanceNormalState() {
-    if (mUnk_484.mUnk_10 != 0) {
+    if (mUnk_484.mFirstRider != 0) {
         if (mMoveSpeed < 0x400) {
             mMoveSpeed += 2;
             if (mMoveSpeed >= 0x80) {

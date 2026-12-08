@@ -45,7 +45,7 @@ void BalanceA::AdvanceCurrentFunc(s32 a) {
 
 void BalanceA::func_ov048_02147a34() {
     s32 v2 = 0;
-    LineAttachment *v1 = mUnk_48c.mUnk_10;
+    LineAttachment *v1 = mUnk_48c.mFirstRider;
     while (v1 != 0) {
         ReactiveObject *v3 = v1->mOwner;
         LineAttachment *v4 = v1->mNextObject;

@@ -40,7 +40,7 @@ void FallingQuadPlatform::AdvanceCurrentFunc(s32 a) {
 }
 
 BOOL FallingQuadPlatform::IsPlayerOnLine() {
-    LineAttachment *attachment = mLine.mUnk_10;
+    LineAttachment *attachment = mLine.mFirstRider;
     while (attachment != NULL) {
         if (attachment->mOwner->mGroup == 1) {
             return TRUE;

@@ -14,8 +14,8 @@ void LiftLineSet::func_ov100_02185828(const StopTable *table, AngleLine *line) {
     AngleLine *linesEnd = line + table->mCount;
     for (; line < linesEnd; line++) {
         line->SetupFromArgs(this, 0, 0, row->mSideOffset, row->mEndDistance, row->mStartDistance, row->mAngle, 0, 0);
-        line->mUnk_55 = 11;
-        line->mUnk_4e |= 0xc00;
+        line->mTileType = 11;
+        line->mLineFlags |= 0xc00;
         row++;
     }
 }
@@ -45,7 +45,7 @@ ReactiveObject **LiftLineSet::UpdateRiders() {
     AngleLine *line = mLines;
     AngleLine *linesEnd = line + mUnk_468->mCount;
     for (; line < linesEnd; line++) {
-        for (LineAttachment *attachment = line->mUnk_10; attachment != NULL; attachment = attachment->mNextObject) {
+        for (LineAttachment *attachment = line->mFirstRider; attachment != NULL; attachment = attachment->mNextObject) {
             ReactiveObject *owner = attachment->mOwner;
             if (owner->mGroup == 1) {
                 u32 ownerSlot = owner->mOwnerSlot;

@@ -16,7 +16,7 @@ void WaveSurface::InitSegments() {
     s32 v3 = 0;
     do {
         v1->SetupFromArgs(this, v3, 0, v3 + 0x8000, 0);
-        v1->mUnk_4e |= 1;
+        v1->mLineFlags |= 1;
         v1->AddToList();
         v1++;
         v3 += 0x8000;

@@ -67,7 +67,7 @@ s32 MirroredLinePair::TryInitOnCreate() {
             gMirroredLinePairLineRecords[i].mAngle = mRotation.mAngleZ;
         }
         mLines[i].SetupFromRecord(this, &gMirroredLinePairLineRecords[i], &lineScale);
-        mLines[i].mUnk_50 = 1;
+        mLines[i].mLineKind = 1;
         mLines[i].AddToList();
     }
     mQuadLength = ((((s64) lineScale.x << 16) + 0x800) >> 12);
@@ -221,7 +221,7 @@ void MirroredLinePair::AdvanceState() {
 // Marks the group 1 owners on both lines and stores the object angle and its negative into them.
 void MirroredLinePair::MarkAttachedAndSetLineAngles() {
     for (s32 i = 0; i < 2; i++) {
-        LineAttachment *attachment = mLines[i].mUnk_10;
+        LineAttachment *attachment = mLines[i].mFirstRider;
         while (attachment != NULL) {
             SlotPlayer *owner = (SlotPlayer *) attachment->mOwner;
             if (owner->mGroup == 1) {

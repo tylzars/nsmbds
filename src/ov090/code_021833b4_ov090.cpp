@@ -52,7 +52,7 @@ void SpringMushroom::RefreshDisplacement() {
 }
 
 void SpringMushroom::LaunchPlayersAndStartSpring() {
-    LineAttachment *attachment = mLine.mUnk_10;
+    LineAttachment *attachment = mLine.mFirstRider;
     if (attachment == 0) {
         return;
     }
@@ -128,7 +128,7 @@ s32 SpringMushroom::TryInitOnCreate() {
         lineFlags = lineFlags | 0x100;
     }
     mLine.SetupFromArgs(this, 0, height >> 1, (height >> 1) + 0xc000, rightEnd, leftEnd, 0, 0, 0);
-    mLine.mUnk_4e = lineFlags;
+    mLine.mLineFlags = lineFlags;
     mLine.AddToList();
     mDrawer.InitSizes(height);
     MIi_CpuClear32(0, mBoostWindowBySlot, 4);

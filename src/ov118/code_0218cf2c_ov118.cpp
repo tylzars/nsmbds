@@ -77,7 +77,7 @@ void SavageLift::SetCurrentFunc(Unk0218fd9cFn newFunc, s32 argument) {
 }
 
 BOOL SavageLift::func_ov118_0218da5c() {
-    LineAttachment *v1 = mUnk_484.mUnk_10;
+    LineAttachment *v1 = mUnk_484.mFirstRider;
     while (v1 != 0) {
         ReactiveObject *v2 = v1->mOwner;
         if (v2->mGroup == 1) {
@@ -326,10 +326,10 @@ s32 SavageLift::TryInitOnCreate() {
 
 void SavageLift::func_ov118_0218d178() {
     mUnk_484.SetupFromArgs(this, 0, 0x8000, 0, 0x40000, -0x40000, 0, 0, &mScale);
-    mUnk_484.mUnk_51 = 1;
-    mUnk_484.mUnk_4e = mUnk_484.mUnk_4e & ~0x40;
-    mUnk_484.mUnk_4e = mUnk_484.mUnk_4e | 4;
-    mUnk_484.mUnk_4e = mUnk_484.mUnk_4e | 0x2000;
+    mUnk_484.mCarryByMovement = 1;
+    mUnk_484.mLineFlags = mUnk_484.mLineFlags & ~0x40;
+    mUnk_484.mLineFlags = mUnk_484.mLineFlags | 4;
+    mUnk_484.mLineFlags = mUnk_484.mLineFlags | 0x2000;
     mUnk_484.AddToList();
 }
 
@@ -338,11 +338,11 @@ void SavageLift::func_ov118_0218d16c(s32 a) {
 }
 
 void SavageLift::func_ov118_0218d158(s32 a) {
-    mUnk_484.mUnk_4e = mUnk_484.mUnk_4e | a;
+    mUnk_484.mLineFlags = mUnk_484.mLineFlags | a;
 }
 
 void SavageLift::func_ov118_0218d140(s32 a) {
-    mUnk_484.mUnk_4e = mUnk_484.mUnk_4e & ~a;
+    mUnk_484.mLineFlags = mUnk_484.mLineFlags & ~a;
 }
 
 ProcessKindRecord data_ov118_0218fd88 = {{func_ov118_0218dce0, 0xd7, 0x107}, LoadSavageLiftNsbmd};

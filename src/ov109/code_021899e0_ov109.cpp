@@ -246,9 +246,9 @@ void PathTileChainElement::SetupLineAndAddToList() {
     owner->mPos.z = elementPos.z;
     Vector unitVector(0x1000, 0x1000, 0x1000);
     mLine.SetupFromArgs(mOwner, 0x8000, 0, 0, 0x8000, -0x8000, 0, 0, &unitVector);
-    mLine.mUnk_51 = 1;
-    mLine.mUnk_4e = mLine.mUnk_4e & ~0x40;
-    mLine.mUnk_4e = mLine.mUnk_4e | 0x2000;
+    mLine.mCarryByMovement = 1;
+    mLine.mLineFlags = mLine.mLineFlags & ~0x40;
+    mLine.mLineFlags = mLine.mLineFlags | 0x2000;
     mLine.AddToList();
     owner = mOwner;
     owner->mPos.x = savedOwnerPos.x;
@@ -540,7 +540,7 @@ void PathTileChain::SetupBoundsBetweenEnds() {
 }
 
 BOOL PathTileChain::IsPlayerOnLine() {
-    LineAttachment *attachment = mLine.mUnk_10;
+    LineAttachment *attachment = mLine.mFirstRider;
     while (attachment != NULL) {
         if (attachment->mOwner->mGroup == 1) {
             return TRUE;

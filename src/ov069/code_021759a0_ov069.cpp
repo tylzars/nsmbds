@@ -175,7 +175,7 @@ void Gorem::RemoveAllHeads() {
     mHeadsRemaining = 0;
     mHeadBounds.RemoveFromList();
     mUnk_5a4.SetupFromRecord(this, &data_ov069_02178444, &mScale);
-    mUnk_5a4.mUnk_51 = 1;
+    mUnk_5a4.mCarryByMovement = 1;
     mUnk_5a4.AddToList();
     mHeadBounds.RemoveFromList();
 }
@@ -276,7 +276,7 @@ void Gorem::RemoveHeadOnRequest() {
     if (mHeadsRemaining == 0) {
         mHeadBounds.RemoveFromList();
         mUnk_5a4.SetupFromRecord(this, &data_ov069_02178444, &mScale);
-        mUnk_5a4.mUnk_51 = 1;
+        mUnk_5a4.mCarryByMovement = 1;
         mUnk_5a4.AddToList();
     }
     Unk02178464Fn *entryAfter = mCurrentFuncEntry;
@@ -290,7 +290,7 @@ void Gorem::RemoveHeadOnRequest() {
 
 void Gorem::EndIfPlayerCrushes() {
     u8 crusherCount = 0;
-    LineAttachment *contact = mUnk_5a4.mUnk_10;
+    LineAttachment *contact = mUnk_5a4.mFirstRider;
     while (contact != 0) {
         SlotPlayer *player = (SlotPlayer *) contact->mOwner;
         if (player->mGroup == 1) {
@@ -400,7 +400,7 @@ BOOL Gorem::TryBoostOnContact(s32 applyBoost) {
                     mVelocity.y = 0x6000;
                 }
                 if (mHeadsRemaining == 0) {
-                    mUnk_5a4.mUnk_4e |= 0x2000;
+                    mUnk_5a4.mLineFlags |= 0x2000;
                 }
                 CreateEmitterAt(0xa0, &mPos);
                 mAirborne = 1;
@@ -418,7 +418,7 @@ void Gorem::CreateLandingEmitterIfAirborne() {
     CreateEmitterAt(0xa0, &mPos);
     mAirborne = 0;
     if (mHeadsRemaining == 0) {
-        mUnk_5a4.mUnk_4e &= ~0x2000;
+        mUnk_5a4.mLineFlags &= ~0x2000;
     }
 }
 
@@ -614,7 +614,7 @@ BOOL Gorem::AdvanceLeap() {
         CreateEmitterAt(0xa0, &mPos);
         StartSoundId(0xb1, &mPos);
         if (mHeadsRemaining == 0) {
-            mUnk_5a4.mUnk_4e |= 0x2000;
+            mUnk_5a4.mLineFlags |= 0x2000;
         }
     } else if (step != -1) {
         AdvanceVelocityY();
@@ -625,7 +625,7 @@ BOOL Gorem::AdvanceLeap() {
             SetCurrentFunc(&gLandAnimationFuncEntry);
             CreateEmitterAt(0xa0, &mPos);
             if (mHeadsRemaining == 0) {
-                mUnk_5a4.mUnk_4e &= ~0x2000;
+                mUnk_5a4.mLineFlags &= ~0x2000;
             }
         }
         if (mMainTileContact.RefreshSideContactFlags(0, 0) != 0) {

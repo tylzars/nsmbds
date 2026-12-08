@@ -46,7 +46,7 @@ void TileFollowerPlatform::AdvanceCurrentFunc(s32 a) {
 }
 
 BOOL TileFollowerPlatform::IsPlayerOnLine() {
-    LineAttachment *attachment = mLine.mUnk_10;
+    LineAttachment *attachment = mLine.mFirstRider;
     while (attachment != NULL) {
         if (attachment->mOwner->mGroup == 1) {
             return TRUE;
@@ -149,7 +149,7 @@ s32 TileFollowerPlatform::TryInitOnCreate() {
     mThreePartQuad.SetupWithFlipBits(0);
     ResetScale();
     mLine.SetupFromArgs(this, 0, 0, 0x8000, 0x24000, -0x24000, 0, 0, 0);
-    mLine.mUnk_4e = 4;
+    mLine.mLineFlags = 4;
     u32 creationValue = mUnk_08;
     mCurrentFunc = 0;
     u32 flagGated = creationValue & 0x10000000;

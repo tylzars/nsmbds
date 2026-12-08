@@ -602,7 +602,7 @@ s32 BossPackun::ApplyBoundsContactDamage() {
         return 0;
     }
     s32 result = 0;
-    LineAttachment *contactNode = mMiddleBounds.mUnk_10;
+    LineAttachment *contactNode = mMiddleBounds.mFirstRider;
     while (contactNode != 0) {
         u8 kindMiddle = contactNode->mOwner->mGroup;
         if (kindMiddle == 1) {
@@ -613,7 +613,7 @@ s32 BossPackun::ApplyBoundsContactDamage() {
         contactNode = contactNode->mNextObject;
     }
     if (result == 0) {
-        contactNode = mFirstBounds.mUnk_10;
+        contactNode = mFirstBounds.mFirstRider;
         while (contactNode != 0) {
             u8 kindFirst = contactNode->mOwner->mGroup;
             if (kindFirst == 1) {
@@ -624,7 +624,7 @@ s32 BossPackun::ApplyBoundsContactDamage() {
             contactNode = contactNode->mNextObject;
         }
         if (result == 0) {
-            contactNode = mSecondBounds.mUnk_10;
+            contactNode = mSecondBounds.mFirstRider;
             while (contactNode != 0) {
                 u8 kindSecond = contactNode->mOwner->mGroup;
                 if (kindSecond == 1) {
@@ -1773,21 +1773,21 @@ void BossPackun::UpdateBlink() {
 void BossPackun::PlaceAndAddFirstBounds(s32 horizontalOffset, s32 verticalOffset, s16 rotation) {
     mFirstBounds.SetupFromArgs(this, horizontalOffset, verticalOffset + (mBoundsAnchorPos.y - mPos.y), -0x1000, 0x10000,
                                -0x10000, rotation, 0, 0);
-    mFirstBounds.mUnk_4e = 0x200;
+    mFirstBounds.mLineFlags = 0x200;
     mFirstBounds.AddToList();
 }
 
 void BossPackun::PlaceAndAddSecondBounds(s32 horizontalOffset, s32 verticalOffset, s16 rotation) {
     mSecondBounds.SetupFromArgs(this, horizontalOffset, verticalOffset + (mBoundsAnchorPos.y - mPos.y), -0x1000,
                                 0x10000, -0x10000, rotation, 0, 0);
-    mSecondBounds.mUnk_4e = 0x200;
+    mSecondBounds.mLineFlags = 0x200;
     mSecondBounds.AddToList();
 }
 
 void BossPackun::PlaceAndAddMiddleBounds(s32 horizontalOffset, s32 verticalOffset) {
     mMiddleBounds.SetupFromArgs(this, horizontalOffset, verticalOffset + (mBoundsAnchorPos.y - mPos.y), -0x1000, 0xe000,
                                 -0xe000, 0, 0, 0);
-    mMiddleBounds.mUnk_4e = 0x200;
+    mMiddleBounds.mLineFlags = 0x200;
     mMiddleBounds.AddToList();
 }
 
@@ -1810,7 +1810,7 @@ BOOL BossPackun::AdvanceNormalState() {
         mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
         mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
         mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
-        UnkStruct_0201c0f4 *boundsPtr = &mFirstBounds;
+        PointLine *boundsPtr = &mFirstBounds;
         boundsPtr->RefreshPointsFromOwner();
         boundsPtr = &mSecondBounds;
         boundsPtr->RefreshPointsFromOwner();
@@ -1837,7 +1837,7 @@ BOOL BossPackun::AdvanceNormalState() {
         mCollider.mUnk_14.mOffsetY = mColliderOffsetY;
         mCollider.mUnk_14.mHalfWidth = mColliderHalfWidth;
         mCollider.mUnk_14.mHalfHeight = mColliderHalfHeight;
-        UnkStruct_0201c0f4 *boundsPtrAgain = &mFirstBounds;
+        PointLine *boundsPtrAgain = &mFirstBounds;
         boundsPtrAgain->RefreshPointsFromOwner();
         boundsPtrAgain = &mSecondBounds;
         boundsPtrAgain->RefreshPointsFromOwner();
@@ -1991,11 +1991,11 @@ s32 BossPackun::TryInitOnCreate() {
     mCollider.SetupCollider(this, &gBossPackunColliderParams, 0);
     mCollider.RemoveFromColliderList();
     mFirstBounds.SetupFromArgs(this, 0, 0x10000, -0x1000, 0x18000, -0x18000, 0x2000, 0, 0);
-    mFirstBounds.mUnk_4e = 0x200;
+    mFirstBounds.mLineFlags = 0x200;
     mSecondBounds.SetupFromArgs(this, 0, 0x10000, -0x1000, 0x18000, -0x18000, -0x2000, 0, 0);
-    mSecondBounds.mUnk_4e = 0x200;
+    mSecondBounds.mLineFlags = 0x200;
     mMiddleBounds.SetupFromArgs(this, 0, 0x10000, -0x1000, 0x18000, -0x18000, 0, 0, 0);
-    mMiddleBounds.mUnk_4e = 0x200;
+    mMiddleBounds.mLineFlags = 0x200;
     mColliderHalfWidth = 0x10000;
     mFirstBounds.RemoveFromList();
     mSecondBounds.RemoveFromList();

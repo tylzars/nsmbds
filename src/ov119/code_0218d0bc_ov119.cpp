@@ -87,17 +87,17 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
                 mUnk_bdc[29].RemoveFromList();
             }
         } else if (mPrevSegmentOutOfBounds[i] != 0 && mSegmentOutOfBounds[i] == 0) {
-            mUnk_bdc[i].func_0201b420(this, gSegmentExtent[mSegmentKind[i]], mSegmentOffset[i].x, mSegmentOffset[i].y,
+            mUnk_bdc[i].SetupFromArgs(this, gSegmentExtent[mSegmentKind[i]], mSegmentOffset[i].x, mSegmentOffset[i].y,
                                       mSegmentOffset[i].x, mSegmentOffset[i].y, -0x4000, 0, 0x10000, 1);
-            mUnk_bdc[i].mUnk_55 = 11;
-            mUnk_bdc[i].mUnk_4e = 17;
+            mUnk_bdc[i].mTileType = 11;
+            mUnk_bdc[i].mLineFlags = 17;
             mUnk_bdc[i].AddToList();
             if (i == 0) {
-                mUnk_bdc[29].func_0201b420(this, 0x12000, mSegmentOffset[i].x + 0x2e000, mSegmentOffset[i].y - 0x2000,
+                mUnk_bdc[29].SetupFromArgs(this, 0x12000, mSegmentOffset[i].x + 0x2e000, mSegmentOffset[i].y - 0x2000,
                                            mSegmentOffset[i].x + 0x2e000, mSegmentOffset[i].y - 0x2000, -0x4000, 0,
                                            0x10000, 1);
-                mUnk_bdc[29].mUnk_55 = 11;
-                mUnk_bdc[29].mUnk_4e = 17;
+                mUnk_bdc[29].mTileType = 11;
+                mUnk_bdc[29].mLineFlags = 17;
                 mUnk_bdc[29].AddToList();
             }
             mSegmentColliders[i].SetupCollider(this, &gSegmentColliderParams, 0);
@@ -112,15 +112,15 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
         if (mSegmentOutOfBounds[i] == 0) {
             s32 v15 = mSegmentOffset[i].y;
             s32 v16 = mSegmentOffset[i].x;
-            mUnk_bdc[i].mUnk_58.mX = v16;
-            mUnk_bdc[i].mUnk_58.mY = v15;
-            for (v4 = mUnk_bdc[i].mUnk_10; v4 != 0; v4 = v4->mNextObject) {
+            mUnk_bdc[i].mOffset.mX = v16;
+            mUnk_bdc[i].mOffset.mY = v15;
+            for (v4 = mUnk_bdc[i].mFirstRider; v4 != 0; v4 = v4->mNextObject) {
                 ReactiveObject *v5 = v4->mOwner;
                 if (v5 != 0) {
                     s32 v6 = v2 - 8;
                     s32 v7 = v6;
                     u8 v8 = mKindHistory[v2];
-                    mUnk_bdc[i].mUnk_4e &= ~0x40;
+                    mUnk_bdc[i].mLineFlags &= ~0x40;
                     if (v6 < 0) {
                         v7 = v6 + 232;
                     }
@@ -136,7 +136,7 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
                                                               0);
                                 }
                             }
-                            mUnk_bdc[i].mUnk_4e |= 0x40;
+                            mUnk_bdc[i].mLineFlags |= 0x40;
                         }
                     } else {
                         if (v8 == 2) {
@@ -147,7 +147,7 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
                                     v5->mVelocity.y = gVelocityYByWaveKind[v8];
                                 }
                             }
-                            mUnk_bdc[i].mUnk_4e |= 0x40;
+                            mUnk_bdc[i].mLineFlags |= 0x40;
                         }
                     }
                 }
@@ -157,15 +157,15 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
             if (i == 0) {
                 s32 v17 = mSegmentOffset[i].y - 0x2000;
                 s32 v18 = mSegmentOffset[i].x + 0x2e000;
-                mUnk_bdc[29].mUnk_58.mX = v18;
-                mUnk_bdc[29].mUnk_58.mY = v17;
-                for (v4 = mUnk_bdc[29].mUnk_10; v4 != 0; v4 = v4->mNextObject) {
+                mUnk_bdc[29].mOffset.mX = v18;
+                mUnk_bdc[29].mOffset.mY = v17;
+                for (v4 = mUnk_bdc[29].mFirstRider; v4 != 0; v4 = v4->mNextObject) {
                     ReactiveObject *v5 = v4->mOwner;
                     if (v5 != 0) {
                         s32 v6 = v2 - 8;
                         s32 v7 = v6;
                         u8 v8 = mKindHistory[v2];
-                        mUnk_bdc[29].mUnk_4e &= ~0x40;
+                        mUnk_bdc[29].mLineFlags &= ~0x40;
                         if (v6 < 0) {
                             v7 = v6 + 232;
                         }
@@ -181,7 +181,7 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
                                                                   1, 0);
                                     }
                                 }
-                                mUnk_bdc[29].mUnk_4e |= 0x40;
+                                mUnk_bdc[29].mLineFlags |= 0x40;
                             }
                         } else {
                             if (v8 == 2) {
@@ -192,7 +192,7 @@ BOOL UnkStruct_0218e194::AdvanceNormalState() {
                                         v5->mVelocity.y = gVelocityYByWaveKind[v8];
                                     }
                                 }
-                                mUnk_bdc[29].mUnk_4e |= 0x40;
+                                mUnk_bdc[29].mLineFlags |= 0x40;
                             }
                         }
                     }

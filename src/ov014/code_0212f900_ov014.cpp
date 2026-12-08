@@ -231,7 +231,7 @@ void Kuribo::UpdateScalePulse() {
 void Kuribo::PlaceAndAddMiddleBounds() {
     mMiddleBounds.SetupFromArgs(this, mBoundsAnchorPos.x - 0x10000 - mPos.x, mBoundsAnchorPos.y + 0x28000 - mPos.y,
                                 mBoundsAnchorPos.x + 0x10000 - mPos.x, mBoundsAnchorPos.y + 0x28000 - mPos.y);
-    mMiddleBounds.mUnk_4e = 0x200;
+    mMiddleBounds.mLineFlags = 0x200;
     mMiddleBounds.AddToList();
     mBoundsActive = 1;
 }
@@ -239,7 +239,7 @@ void Kuribo::PlaceAndAddMiddleBounds() {
 void Kuribo::PlaceAndAddLeftBounds() {
     mLeftBounds.SetupFromArgs(this, mBoundsAnchorPos.x - 0x30000 - mPos.x, mBoundsAnchorPos.y - 0x14000 - mPos.y,
                               mBoundsAnchorPos.x - 0x10000 - mPos.x, mBoundsAnchorPos.y + 0x28000 - mPos.y);
-    mLeftBounds.mUnk_4e = 0x200;
+    mLeftBounds.mLineFlags = 0x200;
     mLeftBounds.AddToList();
     mBoundsActive = 1;
 }
@@ -247,7 +247,7 @@ void Kuribo::PlaceAndAddLeftBounds() {
 void Kuribo::PlaceAndAddRightBounds() {
     mRightBounds.SetupFromArgs(this, mBoundsAnchorPos.x + 0x30000 - mPos.x, mBoundsAnchorPos.y - 0x14000 - mPos.y,
                                mBoundsAnchorPos.x + 0x10000 - mPos.x, mBoundsAnchorPos.y + 0x28000 - mPos.y);
-    mRightBounds.mUnk_4e = 0x200;
+    mRightBounds.mLineFlags = 0x200;
     mRightBounds.AddToList();
     mBoundsActive = 1;
 }
@@ -313,7 +313,7 @@ void Kuribo::ResolveBoundsContacts() {
     s32 v1 = 0;
     s32 v2 = 0;
     SlotPlayer *v3;
-    Unk02132264A *n = (Unk02132264A *) mMiddleBounds.mUnk_10;
+    Unk02132264A *n = (Unk02132264A *) mMiddleBounds.mFirstRider;
     while (n != 0) {
         SlotPlayer *p = n->mUnk_04;
         if (p->mGroup == 1) {
@@ -324,7 +324,7 @@ void Kuribo::ResolveBoundsContacts() {
         }
         n = n->mUnk_0c;
     }
-    n = (Unk02132264A *) mRightBounds.mUnk_10;
+    n = (Unk02132264A *) mRightBounds.mFirstRider;
     while (n != 0) {
         SlotPlayer *p = n->mUnk_04;
         if (p->mGroup == 1) {
@@ -335,7 +335,7 @@ void Kuribo::ResolveBoundsContacts() {
         }
         n = n->mUnk_0c;
     }
-    n = (Unk02132264A *) mLeftBounds.mUnk_10;
+    n = (Unk02132264A *) mLeftBounds.mFirstRider;
     while (n != 0) {
         SlotPlayer *p = n->mUnk_04;
         if (p->mGroup == 1) {

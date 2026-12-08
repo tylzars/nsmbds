@@ -51,7 +51,7 @@ void Seesaw::AdvanceCurrentFunc(s32 a) {
 BOOL Seesaw::func_ov089_0217e670() {
     s32 v2 = 0;
     s32 v3 = 0;
-    LineAttachment *v1 = mUnk_484.mUnk_10;
+    LineAttachment *v1 = mUnk_484.mFirstRider;
     while (v1 != 0) {
         ReactiveObject *v4 = v1->mOwner;
         if (v4->mGroup == 1) {
@@ -153,7 +153,7 @@ s32 Seesaw::TryInitOnCreate() {
     mScale.z = 0x1000;
     mRotation.mAngleZ = 0;
     mUnk_484.SetupFromArgs(this, 0, 0, 0x8000, 0x84000, -0x84000, 0, 0, 0);
-    mUnk_484.mUnk_50 = 1;
+    mUnk_484.mLineKind = 1;
     mCurrentFunc = 0;
     u32 v2 = v1 & 0x10000000;
     mUnk_504 = v2;

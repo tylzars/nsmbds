@@ -48,7 +48,7 @@ void RiderPlatform::UpdateRiders() {
     u8 *p = mRiderFlags;
     p[0] = 0;
     p[1] = 0;
-    LineAttachment *entry = mLine.mUnk_10;
+    LineAttachment *entry = mLine.mFirstRider;
     if (entry != 0) {
         do {
             ReactiveObject *carried = ((ReactiveObject **) entry)[1];

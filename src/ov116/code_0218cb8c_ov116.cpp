@@ -59,8 +59,8 @@ void SinkingSurface::InitSegments() {
     UnkStruct_020030d8 *pointPtr = mSurfacePoints;
     do {
         segmentPtr->SetupFromArgs(this, pointPtr->mX, pointPtr->mY, pointPtr[1].mX, pointPtr[1].mY);
-        segmentPtr->mUnk_4e |= 1;
-        segmentPtr->mUnk_55 = 12;
+        segmentPtr->mLineFlags |= 1;
+        segmentPtr->mTileType = 12;
         segmentPtr->AddToList();
         segmentPtr++;
         pointPtr++;
@@ -71,7 +71,7 @@ void SinkingSurface::ClearSlopedFlags() {
     TwoPointLine *segmentPtr = mSegments;
     TwoPointLine *segmentsEndPtr = mSegmentsEnd;
     do {
-        segmentPtr->mUnk_4e &= ~0x1000;
+        segmentPtr->mLineFlags &= ~0x1000;
         segmentPtr++;
     } while (segmentPtr < segmentsEndPtr);
 }
@@ -80,7 +80,7 @@ void SinkingSurface::UpdateTargetsFromRiders() {
     u8 slotPresence[2] = {0, 0};
     s32 segmentIndex = 0;
     do {
-        for (LineAttachment *riderLink = mSegments[segmentIndex].mUnk_10; riderLink != 0;
+        for (LineAttachment *riderLink = mSegments[segmentIndex].mFirstRider; riderLink != 0;
              riderLink = riderLink->mNextObject) {
             SlotPlayer *rider = (SlotPlayer *) riderLink->mOwner;
             if (rider->mGroup != 1) {
@@ -255,15 +255,15 @@ void SinkingSurface::UpdateSegments() {
     do {
         segmentPtr->SortCoordinatesLeftToRight(pointPtr->mX, pointPtr->mY, pointPtr[1].mX, pointPtr[1].mY);
         if (pointPtr->mY != pointPtr[1].mY) {
-            segmentPtr->mUnk_4e |= 0x1000;
-            segmentPtr[1].mUnk_4e |= 0x1000;
+            segmentPtr->mLineFlags |= 0x1000;
+            segmentPtr[1].mLineFlags |= 0x1000;
         }
         segmentPtr++;
         pointPtr++;
     } while (segmentPtr < lastSegmentPtr);
     segmentPtr->SortCoordinatesLeftToRight(pointPtr->mX, pointPtr->mY, pointPtr[1].mX, pointPtr[1].mY);
     if (pointPtr->mY != pointPtr[1].mY) {
-        segmentPtr->mUnk_4e |= 0x1000;
+        segmentPtr->mLineFlags |= 0x1000;
     }
 }
 

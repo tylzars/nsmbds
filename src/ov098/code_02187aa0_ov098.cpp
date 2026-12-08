@@ -16,7 +16,7 @@
 #include "code_01ff9010.h"
 #include "code_01ffc968.h"
 
-inline UnkStruct_0201afec::~UnkStruct_0201afec() {}
+inline ThreePartLine::~ThreePartLine() {}
 
 Process *func_ov098_0218882c(void) {
     return new UnkStruct_0218972c();
@@ -47,8 +47,8 @@ s32 UnkStruct_0218972c::TryInitOnCreate() {
     mCurvePoints[2].mY = -0x8000;
     mCurvePoints[3].mX = mHalfLength << 1;
     mCurvePoints[3].mY = endHeightUnits << 16;
-    mCurve.func_0201b6d4(this, &PlaneVector(mCurvePoints[0]), &PlaneVector(mCurvePoints[3]),
-                         &PlaneVector(mCurvePoints[1]), &PlaneVector(mCurvePoints[2]));
+    mCurve.SetupFromPoints(this, &PlaneVector(mCurvePoints[0]), &PlaneVector(mCurvePoints[3]),
+                           &PlaneVector(mCurvePoints[1]), &PlaneVector(mCurvePoints[2]));
     mCurve.AddToList();
     mEndBounds[0].SetupFromArgs(this, mCurvePoints[0].mX, mCurvePoints[0].mY, 0x3000, 0x8000, -0x8000, 0, 0, 0);
     mEndBounds[0].AddToList();
@@ -124,7 +124,7 @@ BOOL UnkStruct_0218972c::AdvanceNormalState() {
     s32 contactCount = 0;
     contactObjects[0] = 0;
     contactObjects[1] = 0;
-    LineAttachment *contactNode = mCurve.mUnk_10;
+    LineAttachment *contactNode = mCurve.mFirstRider;
     BOOL hasNoContact = TRUE;
     while (contactNode != 0) {
         ReactiveObject *contactObject = contactNode->mOwner;
@@ -209,10 +209,10 @@ BOOL UnkStruct_0218972c::AdvanceNormalState() {
         mCurvePoints[2].mY = mSecondSlotSag.AdvanceSpringToTarget(-0x8000, 0);
         mRopeNsbtx.mCurveKind = 1;
     }
-    mCurve.mUnk_88.mX = mCurvePoints[1].mX;
-    mCurve.mUnk_88.mY = mCurvePoints[1].mY;
-    mCurve.mUnk_94.mX = mCurvePoints[2].mX;
-    mCurve.mUnk_94.mY = mCurvePoints[2].mY;
+    mCurve.mFirstInnerOffset.mX = mCurvePoints[1].mX;
+    mCurve.mFirstInnerOffset.mY = mCurvePoints[1].mY;
+    mCurve.mSecondInnerOffset.mX = mCurvePoints[2].mX;
+    mCurve.mSecondInnerOffset.mY = mCurvePoints[2].mY;
     mCurve.RefreshPointsFromOwner();
     PlaneVector pointOffset = ComputeInnerPointOffset(0);
     mRopeNsbtx.mControlPoints[1].mX = pointOffset.mX;
@@ -230,10 +230,10 @@ PlaneVector UnkStruct_0218972c::ComputeInnerPointOffset(s32 pointIndex) {
     PlaneVector offset;
     PlaneVector *innerPoint;
     if (pointIndex == 0) {
-        innerPoint = &mCurve.mUnk_70;
+        innerPoint = &mCurve.mFirstInnerPoint;
         offset = *innerPoint;
     } else {
-        innerPoint = &mCurve.mUnk_7c;
+        innerPoint = &mCurve.mSecondInnerPoint;
         offset = *innerPoint;
     }
     s32 *originPtr = &mCurve.mUnk_20.mX;

@@ -114,7 +114,7 @@ void WheelLift::JumpRidersBelowLimit() {
     AngleLine *line = mLines;
     AngleLine *linesEnd = line + 3;
     do {
-        LineAttachment *riderNode = line->mUnk_10;
+        LineAttachment *riderNode = line->mFirstRider;
         while (riderNode != 0) {
             SlotPlayer *player = (SlotPlayer *) riderNode->mOwner;
             if (player->mGroup == 1) {

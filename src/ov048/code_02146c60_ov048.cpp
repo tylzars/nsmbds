@@ -55,7 +55,7 @@ s32 WRift::ComputeRestoringAcceleration() {
 }
 
 void WRift::UpdateAccelerationsFromRiders() {
-    LineAttachment *attachment = mLine.mUnk_10;
+    LineAttachment *attachment = mLine.mFirstRider;
     s32 v2 = 0;
     s32 v3 = 0;
     while (attachment != NULL) {

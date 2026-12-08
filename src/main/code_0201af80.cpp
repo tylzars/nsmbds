@@ -425,8 +425,8 @@ s32 LineAttachment::TrySnapToRotatedLine(Unk0201cd7c *line, s32 topResult, u32 l
 
 s32 data_0208ae98;
 Unk0201cd7c *data_0208ae8c;
-UnkStruct_0201c0f4 *gListTail;
-UnkStruct_0201c0f4 *gListHead;
+PointLine *gListTail;
+PointLine *gListHead;
 
 Unk0201d174Fn gHandlers[3] = {&LineAttachment::TrySnapToLineByKind, &LineAttachment::TrySnapToLineByKindWithWrap,
                               &LineAttachment::TrySnapToLineByKindWithWrap};
@@ -723,30 +723,30 @@ u16 LineAttachment::GetLineBits(u16 mask) {
     return 0;
 }
 
-UnkStruct_0201c0f4::UnkStruct_0201c0f4() {
-    func_0201c0d8();
-    mUnk_4e = 0;
+PointLine::PointLine() {
+    ClearLinks();
+    mLineFlags = 0;
 }
 
-UnkStruct_0201c0f4::~UnkStruct_0201c0f4() {
+PointLine::~PointLine() {
     RemoveFromList();
 }
 
-void UnkStruct_0201c0f4::func_0201c0d8() {
-    mPrev = 0;
-    mNext = 0;
-    mUnk_10 = 0;
-    mUnk_51 = 0;
+void PointLine::ClearLinks() {
+    mPrev = NULL;
+    mNext = NULL;
+    mFirstRider = NULL;
+    mCarryByMovement = 0;
     mLinked = 0;
 }
 
-void UnkStruct_0201c0f4::AddToList() {
+void PointLine::AddToList() {
     if (mLinked != 0) {
         return;
     }
     mPrev = gListTail;
     gListTail = this;
-    if (mPrev == 0) {
+    if (mPrev == NULL) {
         mNext = gListHead;
         gListHead = this;
     } else {
@@ -756,78 +756,78 @@ void UnkStruct_0201c0f4::AddToList() {
     mLinked = 1;
 }
 
-void UnkStruct_0201c0f4::RemoveFromList() {
+void PointLine::RemoveFromList() {
     if (mLinked == 0) {
         return;
     }
-    if (mPrev != 0) {
+    if (mPrev != NULL) {
         mPrev->mNext = mNext;
     } else {
         gListHead = mNext;
     }
-    if (mNext != 0) {
+    if (mNext != NULL) {
         mNext->mPrev = mPrev;
     } else {
         gListTail = mPrev;
     }
-    func_0201c0d8();
+    ClearLinks();
 }
 
-void UnkStruct_0201c0f4::RefreshPointsFromOwner() {}
+void PointLine::RefreshPointsFromOwner() {}
 
-void UnkStruct_0201c0f4::CarryRidersAlongLine() {
-    s32 i;
-    s32 s;
-    s32 c;
-    LineAttachment *n;
-    Vector *o;
+void PointLine::CarryRidersAlongLine() {
+    s32 sineIndex;
+    s32 sineValue;
+    s32 cosineValue;
+    LineAttachment *attachment;
+    Vector *position;
 
-    i = ((u16) mAngle >> 4) * 2;
-    n = mUnk_10;
-    s = data_02080304[i];
-    c = data_02080304[i + 1];
-    Vector d(mUnk_20.mX - mUnk_38.mX, mUnk_20.mY - mUnk_38.mY, 0);
-    if (n == 0) {
+    sineIndex = ((u16) mAngle >> 4) * 2;
+    attachment = mFirstRider;
+    sineValue = data_02080304[sineIndex];
+    cosineValue = data_02080304[sineIndex + 1];
+    Vector movement(mUnk_20.mX - mUnk_38.mX, mUnk_20.mY - mUnk_38.mY, 0);
+    if (attachment == NULL) {
         return;
     }
     do {
-        if (!(u8) (n->mAttachFlags & 4)) {
-            o = n->mPosition;
-            if (mUnk_51 == 1) {
-                if (!(u8) (n->mAttachFlags & 8)) {
-                    o->x += d.x;
+        if (!(u8) (attachment->mAttachFlags & 4)) {
+            position = attachment->mPosition;
+            if (mCarryByMovement == 1) {
+                if (!(u8) (attachment->mAttachFlags & 8)) {
+                    position->x += movement.x;
                 }
-                if (!(mUnk_4e & 0x40)) {
-                    o->y += d.y;
+                if (!(mLineFlags & 0x40)) {
+                    position->y += movement.y;
                 }
             } else {
                 s32 x;
                 s32 y;
 
-                x = (s32) (((s64) n->mLineDistance * c + 0x800) >> 12);
-                y = (s32) (((s64) n->mLineDistance * s + 0x800) >> 12);
-                if (!(u8) (n->mAttachFlags & 8)) {
+                x = (s32) (((s64) attachment->mLineDistance * cosineValue + 0x800) >> 12);
+                y = (s32) (((s64) attachment->mLineDistance * sineValue + 0x800) >> 12);
+                if (!(u8) (attachment->mAttachFlags & 8)) {
                     s32 t = mUnk_20.mX + x;
-                    o->x = (o->x & ~data_02085aa4) + (t & data_02085aa4);
+                    position->x = (position->x & ~data_02085aa4) + (t & data_02085aa4);
                 }
-                if (!(mUnk_4e & 0x40)) {
-                    o->y = mUnk_20.mY + y;
+                if (!(mLineFlags & 0x40)) {
+                    position->y = mUnk_20.mY + y;
                 }
             }
         }
-        n = n->mNextObject;
-    } while (n != 0);
+        attachment = attachment->mNextObject;
+    } while (attachment != NULL);
 }
 
-void UnkStruct_0201c0f4::func_v4() {}
+void PointLine::func_v4() {}
 
 AngleLine::AngleLine() {
-    mUnk_50 = 0;
+    mLineKind = 0;
 }
 
 void AngleLine::SetupFromArgs(WorldObject *owner, s32 offsetHorizontal, s32 offsetVertical, s32 d, s32 endDistance,
                               s32 startDistance, s16 angle, u8 h, const Vector *scale) {
-    mUnk_04 = owner;
+    mOwner = owner;
     if (scale == 0) {
         mOffset.mX = offsetHorizontal;
         mOffset.mY = offsetVertical;
@@ -842,13 +842,13 @@ void AngleLine::SetupFromArgs(WorldObject *owner, s32 offsetHorizontal, s32 offs
         mStartDistance = (s32) (((s64) startDistance * scale->x + 0x800) >> 12);
     }
     mAngle = angle;
-    mUnk_53 = h;
-    mUnk_44 = mEndDistance - mStartDistance;
+    mLayer = h;
+    mLength = mEndDistance - mStartDistance;
     RefreshPointsFromOwner();
 }
 
 void AngleLine::SetupFromRecord(WorldObject *owner, Unk0201bc50A *record, const Vector *scale) {
-    mUnk_04 = owner;
+    mOwner = owner;
     if (scale == 0) {
         mOffset.mX = record->mOffsetX;
         mOffset.mY = record->mOffsetY;
@@ -863,8 +863,8 @@ void AngleLine::SetupFromRecord(WorldObject *owner, Unk0201bc50A *record, const 
         mStartDistance = (s32) (((s64) record->mStartDistance * scale->x + 0x800) >> 12);
     }
     mAngle = record->mAngle;
-    mUnk_53 = record->mUnk_16;
-    mUnk_44 = mEndDistance - mStartDistance;
+    mLayer = record->mUnk_16;
+    mLength = mEndDistance - mStartDistance;
     RefreshPointsFromOwner();
 }
 
@@ -874,18 +874,18 @@ void AngleLine::SetScaledSideOffset(s32 offset, s32 scale) {
 
 void AngleLine::SetEndDistanceAndLength(s32 endDistance) {
     mEndDistance = endDistance;
-    mUnk_44 = mEndDistance - mStartDistance;
+    mLength = mEndDistance - mStartDistance;
 }
 
 void AngleLine::SetStartDistanceAndLength(s32 startDistance) {
     mStartDistance = startDistance;
-    mUnk_44 = mEndDistance - mStartDistance;
+    mLength = mEndDistance - mStartDistance;
 }
 
 void AngleLine::SetDistancesAndLength(s32 startDistance, s32 endDistance) {
     mStartDistance = startDistance;
     mEndDistance = endDistance;
-    mUnk_44 = mEndDistance - mStartDistance;
+    mLength = mEndDistance - mStartDistance;
 }
 
 void AngleLine::RefreshPointsFromOwner() {
@@ -896,7 +896,7 @@ void AngleLine::RefreshPointsFromOwner() {
     Vector *p;
 
     i = ((u16) mAngle >> 4) * 2;
-    p = &mUnk_04->mPos;
+    p = &mOwner->mPos;
     mUnk_38.mX = mUnk_20.mX;
     mUnk_38.mY = mUnk_20.mY;
     s = data_02080304[i];
@@ -914,29 +914,29 @@ void AngleLine::RefreshPointsFromOwner() {
     mUnk_2c.mX = mUnk_14.mX - mUnk_20.mX;
     mUnk_2c.mY = mUnk_14.mY - mUnk_20.mY;
     CarryRidersAlongLine();
-    mUnk_10 = 0;
-    mUnk_54 = 0;
+    mFirstRider = NULL;
+    mGroundPoundDiveFlags = 0;
     mUnk_48 = mUnk_20.mY - mUnk_38.mY;
 }
 
 TwoPointLine::TwoPointLine() {
-    mUnk_50 = 2;
+    mLineKind = 2;
 }
 
 void TwoPointLine::SetupFromPoints(WorldObject *owner, UnkStruct_020030d8 *firstPoint,
                                    UnkStruct_020030d8 *secondPoint) {
-    mUnk_04 = owner;
+    mOwner = owner;
     SortPointsLeftToRight(*firstPoint, *secondPoint);
     RefreshPointsFromOwner();
-    mUnk_44 = ComputeLength(mUnk_2c);
+    mLength = ComputeLength(mUnk_2c);
 }
 
 void TwoPointLine::SetupFromArgs(WorldObject *owner, s32 firstHorizontal, s32 firstVertical, s32 secondHorizontal,
                                  s32 secondVertical) {
-    mUnk_04 = owner;
+    mOwner = owner;
     SortCoordinatesLeftToRight(firstHorizontal, firstVertical, secondHorizontal, secondVertical);
     RefreshPointsFromOwner();
-    mUnk_44 = ComputeLength(mUnk_2c);
+    mLength = ComputeLength(mUnk_2c);
 }
 
 void TwoPointLine::SortPointsLeftToRight(PlaneVector firstPoint, PlaneVector secondPoint) {
@@ -968,7 +968,7 @@ void TwoPointLine::RefreshPointsFromOwner() {
     s32 m;
     Vector *p;
 
-    p = &mUnk_04->mPos;
+    p = &mOwner->mPos;
     mUnk_38.mX = mUnk_20.mX;
     mUnk_38.mY = mUnk_20.mY;
     m = p->x & data_02085aa4;
@@ -980,173 +980,175 @@ void TwoPointLine::RefreshPointsFromOwner() {
     mUnk_2c.mY = mUnk_14.mY - mUnk_20.mY;
     mAngle = FX_Atan2Idx(mUnk_2c.mY, mUnk_2c.mX);
     CarryRidersAlongLine();
-    mUnk_10 = 0;
-    mUnk_54 = 0;
+    mFirstRider = NULL;
+    mGroundPoundDiveFlags = 0;
     mUnk_48 = mUnk_20.mY - mUnk_38.mY;
 }
 
-UnkStruct_0201afec::UnkStruct_0201afec() {
-    mUnk_50 = 4;
+ThreePartLine::ThreePartLine() {
+    mLineKind = 4;
 }
 
-void UnkStruct_0201afec::func_0201b6d4(WorldObject *a, UnkStruct_020030d8 *b, UnkStruct_020030d8 *c,
-                                       UnkStruct_020030d8 *d, UnkStruct_020030d8 *e) {
-    mUnk_04 = a;
-    func_0201b67c(*b, *c);
-    mUnk_88.mX = d->mX;
-    mUnk_88.mY = d->mY;
-    mUnk_94.mX = e->mX;
-    mUnk_94.mY = e->mY;
+void ThreePartLine::SetupFromPoints(WorldObject *owner, UnkStruct_020030d8 *firstPoint, UnkStruct_020030d8 *secondPoint,
+                                    UnkStruct_020030d8 *d, UnkStruct_020030d8 *e) {
+    mOwner = owner;
+    SortPointsLeftToRight(*firstPoint, *secondPoint);
+    mFirstInnerOffset.mX = d->mX;
+    mFirstInnerOffset.mY = d->mY;
+    mSecondInnerOffset.mX = e->mX;
+    mSecondInnerOffset.mY = e->mY;
     RefreshPointsFromOwner();
-    mUnk_44 = ComputeLength(mUnk_2c);
+    mLength = ComputeLength(mUnk_2c);
 }
 
-void UnkStruct_0201afec::func_0201b67c(PlaneVector a, PlaneVector b) {
-    if (a.mX < b.mX) {
-        mUnk_58 = a;
-        mUnk_64 = b;
+void ThreePartLine::SortPointsLeftToRight(PlaneVector firstPoint, PlaneVector secondPoint) {
+    if (firstPoint.mX < secondPoint.mX) {
+        mLeftOffset = firstPoint;
+        mRightOffset = secondPoint;
     } else {
-        mUnk_58 = b;
-        mUnk_64 = a;
+        mLeftOffset = secondPoint;
+        mRightOffset = firstPoint;
     }
 }
 
-void UnkStruct_0201afec::RefreshPointsFromOwner() {
-    Vector *p;
+void ThreePartLine::RefreshPointsFromOwner() {
+    Vector *position;
     s32 d;
 
-    p = &mUnk_04->mPos;
+    position = &mOwner->mPos;
     mUnk_38.mX = mUnk_20.mX;
     mUnk_38.mY = mUnk_20.mY;
-    mUnk_20.mX = mUnk_58.mX + p->x;
-    mUnk_20.mY = mUnk_58.mY + p->y;
-    mUnk_14.mX = mUnk_64.mX + p->x;
-    mUnk_14.mY = mUnk_64.mY + p->y;
+    mUnk_20.mX = mLeftOffset.mX + position->x;
+    mUnk_20.mY = mLeftOffset.mY + position->y;
+    mUnk_14.mX = mRightOffset.mX + position->x;
+    mUnk_14.mY = mRightOffset.mY + position->y;
     mUnk_2c.mX = mUnk_14.mX - mUnk_20.mX;
     mUnk_2c.mY = mUnk_14.mY - mUnk_20.mY;
     mAngle = FX_Atan2Idx(mUnk_2c.mY, mUnk_2c.mX);
-    mUnk_70.mX = mUnk_20.mX + mUnk_88.mX;
-    mUnk_70.mY = mUnk_20.mY + mUnk_88.mY + FX_Div((s32) (((s64) mUnk_88.mX * mUnk_2c.mY + 0x800) >> 12), mUnk_2c.mX);
-    mUnk_7c.mX = mUnk_70.mX + mUnk_94.mX - mUnk_88.mX;
-    d = mUnk_94.mX - mUnk_88.mX;
-    mUnk_7c.mY =
-        mUnk_70.mY + mUnk_94.mY - mUnk_88.mY + FX_Div((s32) (((s64) d * mUnk_2c.mY + 0x800) >> 12), mUnk_2c.mX);
-    mUnk_10 = 0;
-    mUnk_54 = 0;
+    mFirstInnerPoint.mX = mUnk_20.mX + mFirstInnerOffset.mX;
+    mFirstInnerPoint.mY = mUnk_20.mY + mFirstInnerOffset.mY +
+                          FX_Div((s32) (((s64) mFirstInnerOffset.mX * mUnk_2c.mY + 0x800) >> 12), mUnk_2c.mX);
+    mSecondInnerPoint.mX = mFirstInnerPoint.mX + mSecondInnerOffset.mX - mFirstInnerOffset.mX;
+    d = mSecondInnerOffset.mX - mFirstInnerOffset.mX;
+    mSecondInnerPoint.mY = mFirstInnerPoint.mY + mSecondInnerOffset.mY - mFirstInnerOffset.mY +
+                           FX_Div((s32) (((s64) d * mUnk_2c.mY + 0x800) >> 12), mUnk_2c.mX);
+    mFirstRider = NULL;
+    mGroundPoundDiveFlags = 0;
     mUnk_48 = mUnk_20.mY - mUnk_38.mY;
 }
 
-void UnkStruct_0201afec::func_v4() {}
+void ThreePartLine::func_v4() {}
 
-UnkStruct_0201b074::UnkStruct_0201b074() {
-    mUnk_50 = 5;
+CircleLine::CircleLine() {
+    mLineKind = 5;
 }
 
-void UnkStruct_0201b074::func_0201b420(WorldObject *a, s32 b, s32 c, s32 d, s32 e, s32 f, s16 g, s32 h, s32 i, u8 j) {
-    mUnk_04 = a;
-    mUnk_7c = b;
-    mUnk_58.mX = c;
-    mUnk_58.mY = d;
-    mUnk_70.mX = c - e;
-    mUnk_70.mY = d - f;
-    mAngle = g;
-    mUnk_80 = h;
-    mUnk_84 = h + i;
-    if (mUnk_84 > 0x10000) {
-        mUnk_84 = 0x10000;
+void CircleLine::SetupFromArgs(WorldObject *owner, s32 radius, s32 offsetHorizontal, s32 offsetVertical, s32 e, s32 f,
+                               s16 angle, s32 h, s32 i, u8 j) {
+    mOwner = owner;
+    mRadius = radius;
+    mOffset.mX = offsetHorizontal;
+    mOffset.mY = offsetVertical;
+    mRotatingOffset.mX = offsetHorizontal - e;
+    mRotatingOffset.mY = offsetVertical - f;
+    mAngle = angle;
+    mStartAngleOffset = h;
+    mAngleSpan = h + i;
+    if (mAngleSpan > 0x10000) {
+        mAngleSpan = 0x10000;
     }
     mUnk_8a = j;
     if (mUnk_8a == 0) {
-        mUnk_50 = 6;
+        mLineKind = 6;
     }
     mUnk_8b = 0;
-    if (mUnk_70.mX != 0 || mUnk_70.mY != 0) {
+    if (mRotatingOffset.mX != 0 || mRotatingOffset.mY != 0) {
         mUnk_8b = 1;
     }
-    mUnk_88 = g;
+    mPrevAngle = angle;
     RefreshPointsFromOwner();
 }
 
-void UnkStruct_0201b074::RefreshPointsFromOwner() {
-    WorldObject *p;
-    Vector *r;
+void CircleLine::RefreshPointsFromOwner() {
+    WorldObject *owner;
+    Vector *position;
     const s16 *t;
-    u16 w;
+    u16 startAngle;
     s32 i;
     s32 j;
     s32 k;
-    s32 s;
-    s32 c;
+    s32 sineValue;
+    s32 cosineValue;
 
-    p = mUnk_04;
-    mUnk_38.mX = mUnk_64.mX;
-    mUnk_38.mY = mUnk_64.mY;
-    r = &p->mPos;
+    owner = mOwner;
+    mUnk_38.mX = mCenter.mX;
+    mUnk_38.mY = mCenter.mY;
+    position = &owner->mPos;
     t = data_02080304;
     i = (u16) mAngle >> 4;
-    s = t[i * 2];
-    c = t[i * 2 + 1];
-    mUnk_64.mX = r->x + (mUnk_58.mX +
-                         ((s32) (((s64) mUnk_70.mX * c + 0x800) >> 12) - (s32) (((s64) mUnk_70.mY * s + 0x800) >> 12)));
-    mUnk_64.mY = r->y + (mUnk_58.mY +
-                         ((s32) (((s64) mUnk_70.mX * s + 0x800) >> 12) + (s32) (((s64) mUnk_70.mY * c + 0x800) >> 12)));
-    w = mAngle - mUnk_80;
-    j = w >> 4;
-    mUnk_14.mX = mUnk_64.mX + (s32) (((s64) mUnk_7c * t[j * 2 + 1] + 0x800) >> 12);
-    mUnk_14.mY = mUnk_64.mY + (s32) (((s64) mUnk_7c * t[j * 2] + 0x800) >> 12);
-    k = (u16) (mUnk_84 + w) >> 4;
-    mUnk_20.mX = mUnk_64.mX + (s32) (((s64) mUnk_7c * t[k * 2 + 1] + 0x800) >> 12);
-    mUnk_20.mY = mUnk_64.mY + (s32) (((s64) mUnk_7c * t[k * 2] + 0x800) >> 12);
+    sineValue = t[i * 2];
+    cosineValue = t[i * 2 + 1];
+    mCenter.mX = position->x + (mOffset.mX + ((s32) (((s64) mRotatingOffset.mX * cosineValue + 0x800) >> 12) -
+                                              (s32) (((s64) mRotatingOffset.mY * sineValue + 0x800) >> 12)));
+    mCenter.mY = position->y + (mOffset.mY + ((s32) (((s64) mRotatingOffset.mX * sineValue + 0x800) >> 12) +
+                                              (s32) (((s64) mRotatingOffset.mY * cosineValue + 0x800) >> 12)));
+    startAngle = mAngle - mStartAngleOffset;
+    j = startAngle >> 4;
+    mUnk_14.mX = mCenter.mX + (s32) (((s64) mRadius * t[j * 2 + 1] + 0x800) >> 12);
+    mUnk_14.mY = mCenter.mY + (s32) (((s64) mRadius * t[j * 2] + 0x800) >> 12);
+    k = (u16) (mAngleSpan + startAngle) >> 4;
+    mUnk_20.mX = mCenter.mX + (s32) (((s64) mRadius * t[k * 2 + 1] + 0x800) >> 12);
+    mUnk_20.mY = mCenter.mY + (s32) (((s64) mRadius * t[k * 2] + 0x800) >> 12);
     CarryRidersAlongLine();
-    mUnk_10 = NULL;
-    mUnk_54 = 0;
-    mUnk_88 = mAngle;
+    mFirstRider = NULL;
+    mGroundPoundDiveFlags = 0;
+    mPrevAngle = mAngle;
 }
 
-void UnkStruct_0201b074::CarryRidersAlongLine() {
+void CircleLine::CarryRidersAlongLine() {
     UnkStruct_020030d8 l;
-    LineAttachment *n;
-    Vector *q;
-    s16 d;
-    if (mUnk_51 == 1) {
-        l.mX = mUnk_04->mPos.x - mUnk_04->mPrevPos.x;
-        l.mY = mUnk_04->mPos.y - mUnk_04->mPrevPos.y;
-        n = mUnk_10;
-        while (n != 0) {
-            if ((u8) (n->mAttachFlags & 4) == 0) {
-                q = n->mPosition;
-                q->x = q->x + l.mX;
-                if ((mUnk_4e & 0x40) == 0) {
-                    q->y = q->y + l.mY;
+    LineAttachment *attachment;
+    Vector *position;
+    s16 angleDelta;
+    if (mCarryByMovement == 1) {
+        l.mX = mOwner->mPos.x - mOwner->mPrevPos.x;
+        l.mY = mOwner->mPos.y - mOwner->mPrevPos.y;
+        attachment = mFirstRider;
+        while (attachment != NULL) {
+            if ((u8) (attachment->mAttachFlags & 4) == 0) {
+                position = attachment->mPosition;
+                position->x = position->x + l.mX;
+                if ((mLineFlags & 0x40) == 0) {
+                    position->y = position->y + l.mY;
                 }
             }
-            n = n->mNextObject;
+            attachment = attachment->mNextObject;
         }
 
     } else {
-        d = (s16) (mAngle - mUnk_88);
-        n = mUnk_10;
-        if (n != 0) {
+        angleDelta = (s16) (mAngle - mPrevAngle);
+        attachment = mFirstRider;
+        if (attachment != NULL) {
             do {
-                if ((u8) (n->mAttachFlags & 4) == 0) {
-                    q = n->mPosition;
-                    l = func_0200b2ac(n->mCenterOffset.mX, n->mCenterOffset.mY, d);
-                    q->x = l.mX + mUnk_64.mX;
-                    if ((mUnk_4e & 0x40) == 0) {
-                        q->y = l.mY + mUnk_64.mY;
+                if ((u8) (attachment->mAttachFlags & 4) == 0) {
+                    position = attachment->mPosition;
+                    l = func_0200b2ac(attachment->mCenterOffset.mX, attachment->mCenterOffset.mY, angleDelta);
+                    position->x = l.mX + mCenter.mX;
+                    if ((mLineFlags & 0x40) == 0) {
+                        position->y = l.mY + mCenter.mY;
                     }
                 }
-                n = n->mNextObject;
-            } while (n != 0);
+                attachment = attachment->mNextObject;
+            } while (attachment != NULL);
         }
     }
 }
 
-void UnkStruct_0201b074::func_v4() {}
+void CircleLine::func_v4() {}
 
-inline UnkStruct_0201b074::~UnkStruct_0201b074() {}
+inline CircleLine::~CircleLine() {}
 
-inline UnkStruct_0201afec::~UnkStruct_0201afec() {}
+inline ThreePartLine::~ThreePartLine() {}
 
 inline TwoPointLine::~TwoPointLine() {}
 

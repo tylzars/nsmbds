@@ -101,7 +101,7 @@ BOOL RockingMushroom::IsPlayerOnLines() {
     AngleLine *line = mLines;
     AngleLine *linesEnd = line + 3;
     do {
-        LineAttachment *attachment = line->mUnk_10;
+        LineAttachment *attachment = line->mFirstRider;
         while (attachment != 0) {
             ReactiveObject *owner = attachment->mOwner;
             if (owner->mGroup == 1) {
@@ -176,17 +176,17 @@ s32 RockingMushroom::TryInitOnCreate() {
     halfWidth = (widthBits << 16) + 0xe000;
     mHalfWidth = halfWidth;
     lines[0].SetupFromArgs(this, 0, halfHeight, halfHeight + 0xc000, halfWidth, -halfWidth, 0, 0, 0);
-    lines[0].mUnk_55 = 11;
-    lines[0].mUnk_4e = 0x180;
-    lines[0].mUnk_4e = lines[0].mUnk_4e | 0xc00;
+    lines[0].mTileType = 11;
+    lines[0].mLineFlags = 0x180;
+    lines[0].mLineFlags = lines[0].mLineFlags | 0xc00;
     lines[1].SetupFromArgs(this, 0, 0, 0, 0x14330, 0, 0, 0, 0);
-    lines[1].mUnk_55 = 11;
-    lines[1].mUnk_4e = 0x100;
-    lines[1].mUnk_4e = lines[1].mUnk_4e | 0x800;
+    lines[1].mTileType = 11;
+    lines[1].mLineFlags = 0x100;
+    lines[1].mLineFlags = lines[1].mLineFlags | 0x800;
     lines[2].SetupFromArgs(this, 0, 0, 0, 0, -0x14330, 0, 0, 0);
-    lines[2].mUnk_55 = 11;
-    lines[2].mUnk_4e = 0x80;
-    lines[2].mUnk_4e = lines[2].mUnk_4e | 0x400;
+    lines[2].mTileType = 11;
+    lines[2].mLineFlags = 0x80;
+    lines[2].mLineFlags = lines[2].mLineFlags | 0x400;
     mTopLineOffset = halfHeight + 0xc000;
     {
         PlaneVector centerPos(0, halfHeight);

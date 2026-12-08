@@ -98,21 +98,21 @@ s32 Dossy::TryInitOnCreate() {
     for (i = 0; i < 2; i++) {
         mUnk_598[i].SetupFromArgs(this, 0, 0, 0, 0);
     }
-    mUnk_598[0].mUnk_50 = 3;
-    mUnk_598[0].mUnk_4e = 8;
-    mUnk_598[1].mUnk_51 = 1;
+    mUnk_598[0].mLineKind = 3;
+    mUnk_598[0].mLineFlags = 8;
+    mUnk_598[1].mCarryByMovement = 1;
     func_ov047_021472f8();
     func_ov047_02146f74();
     mUnk_678[0] = &mUnk_4b8[0];
     mUnk_678[1] = &mUnk_4b8[1];
     mUnk_678[2] = &mUnk_598[0];
     mUnk_678[3] = &mUnk_598[1];
-    mUnk_678[0]->mUnk_4e |= 0xc00;
-    mUnk_678[1]->mUnk_4e |= 0x800;
-    mUnk_678[2]->mUnk_4e |= 0xc00;
-    mUnk_678[3]->mUnk_4e |= 0x400;
+    mUnk_678[0]->mLineFlags |= 0xc00;
+    mUnk_678[1]->mLineFlags |= 0x800;
+    mUnk_678[2]->mLineFlags |= 0xc00;
+    mUnk_678[3]->mLineFlags |= 0x400;
     for (i = 0; i < 4; i++) {
-        mUnk_678[i]->mUnk_55 = 11;
+        mUnk_678[i]->mTileType = 11;
     }
     if (data_ov000_020ca2cc.mUnk_00 == 0 || (gFlags & data_ov000_020ca2cc.mUnk_00) != 0) {
         mRotation.mAngleY = data_ov047_02148260[mFacing];
@@ -220,7 +220,7 @@ void Dossy::func_ov047_021478a0() {
 void Dossy::func_ov047_02147840() {
     s32 i;
     for (i = 0; i < 4; i++) {
-        LineAttachment *v1 = mUnk_678[i]->mUnk_10;
+        LineAttachment *v1 = mUnk_678[i]->mFirstRider;
         while (v1 != 0) {
             if (func_ov047_02147840_inline(v1->mOwner)) {
                 mUnk_708 = 3;
@@ -249,7 +249,7 @@ void Dossy::func_ov047_02147488() {
     } else {
         s32 i;
         for (i = 0; i < 4; i++) {
-            if ((u8) (mUnk_678[i]->mUnk_54 & 1) != 0) {
+            if ((u8) (mUnk_678[i]->mGroundPoundDiveFlags & 1) != 0) {
                 mUnk_710 = 0x8000;
                 mUnk_722 = 0x8000;
                 mUnk_72a |= 8;

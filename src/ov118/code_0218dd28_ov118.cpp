@@ -332,7 +332,7 @@ s32 WTurntable::ComputeSineFactor(s32 amplitude, s32 angle) {
 }
 
 SlotPlayer *WTurntable::FindKind1Object(s32 *outValue) {
-    LineAttachment *listEntry = mUnk_484.mUnk_10;
+    LineAttachment *listEntry = mUnk_484.mFirstRider;
     while (listEntry != 0) {
         SlotPlayer *object = (SlotPlayer *) listEntry->mOwner;
         if (func_ov118_0218e288_inline(object) == 0) {

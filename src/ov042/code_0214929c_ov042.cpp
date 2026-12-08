@@ -240,7 +240,7 @@ BOOL Killer::TryResolveSlopeLineContacts() {
     SlotPlayer *kindOneObject;
     SlotPlayer *kindTwoObject;
     s32 seen = 0;
-    LineAttachment *node = mSlopeLine.mUnk_10;
+    LineAttachment *node = mSlopeLine.mFirstRider;
     while (node != 0) {
         SlotPlayer *touchingObject = (SlotPlayer *) node->mOwner;
         u8 kind = touchingObject->mGroup;
@@ -304,7 +304,7 @@ void Killer::InitSlopeLine() {
     u32 tableIndex = mFacing * 4;
     mSlopeLine.SetupFromArgs(this, gSlopeLineByFacing[tableIndex], gSlopeLineByFacing[tableIndex + 1],
                              gSlopeLineByFacing[tableIndex + 2], gSlopeLineByFacing[tableIndex + 3]);
-    mSlopeLine.mUnk_4e = 0x200;
+    mSlopeLine.mLineFlags = 0x200;
     mSlopeLine.AddToList();
     mHasSlopeLineAndCollider = 1;
 }
@@ -582,7 +582,7 @@ BOOL Killer::AdvanceNormalState() {
     }
     AdvanceCurrentFuncOrDefault();
     if (mHasSlopeLineAndCollider != 0) {
-        UnkStruct_0201c0f4 *lineObject = &mSlopeLine;
+        PointLine *lineObject = &mSlopeLine;
         lineObject->RefreshPointsFromOwner();
         mSecondCollider.func_ov000_020a4714();
     }

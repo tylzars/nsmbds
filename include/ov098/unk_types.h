@@ -198,7 +198,7 @@ public:
     virtual BOOL AdvanceNormalState();
     PlaneVector ComputeInnerPointOffset(s32 a);
 
-    /* 3f4 */ UnkStruct_0201afec mCurve;
+    /* 3f4 */ ThreePartLine mCurve;
     /* 494 */ Rope mRopeNsbtx;
     /* 5cc */ SmoothedValue mFirstSlotSag;
     /* 5ec */ SmoothedValue mSecondSlotSag;

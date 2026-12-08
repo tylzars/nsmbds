@@ -54,7 +54,7 @@ void Barrel::SetCurrentFunc(Unk0218821cFn newFunc, s32 b) {
 }
 
 BOOL Barrel::func_ov096_02187cb0() {
-    LineAttachment *v1 = mUnk_4ac.mUnk_10;
+    LineAttachment *v1 = mUnk_4ac.mFirstRider;
     while (v1 != 0) {
         if (v1->mOwner->mGroup == 1) {
             mUnk_4a7 = GetObjectBySlot(mCollider.mUnk_a7)->mPower;
@@ -216,9 +216,9 @@ BOOL Barrel::func_ov096_021876ec(s32 a) {
                     v5 = 0x80000;
                 }
                 if (v4 >= v3 - v5) {
-                    mUnk_4ac.mUnk_4e = mUnk_4ac.mUnk_4e & ~0x40;
+                    mUnk_4ac.mLineFlags = mUnk_4ac.mLineFlags & ~0x40;
                 } else {
-                    mUnk_4ac.mUnk_4e = mUnk_4ac.mUnk_4e | 0x40;
+                    mUnk_4ac.mLineFlags = mUnk_4ac.mLineFlags | 0x40;
                     GetObjectBySlot(0)->TryJumpWithSpeed(0x1000, 0, 0, 1, 0);
                     SetCurrentFunc(&Barrel::func_ov096_02187654, 0);
                 }
@@ -254,7 +254,7 @@ BOOL Barrel::func_ov096_0218751c(s32 a) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (v1 != -1) {
         if (func_ov096_02187cb0() != 0 && mUnk_4a7 != 4) {
-            mUnk_4ac.mUnk_4e = mUnk_4ac.mUnk_4e & ~0x40;
+            mUnk_4ac.mLineFlags = mUnk_4ac.mLineFlags & ~0x40;
             SetCurrentFunc(&Barrel::func_ov096_021873f4, 0);
         } else {
             s32 v2 = mVelocity.y;
@@ -442,7 +442,7 @@ s32 Barrel::TryInitOnCreate() {
     mPos.z = 0x60000;
     mUnk_490 = data_ov000_020cae0c[gCurrentSlot];
     mUnk_4ac.SetupFromArgs(this, 0, 0x10000, 0x4000, 0x1c000, -0x1c000, 0, 0, 0);
-    mUnk_4ac.mUnk_4e = 6;
+    mUnk_4ac.mLineFlags = 6;
     mUnk_4ac.AddToList();
     SetCurrentFunc(&Barrel::func_ov096_02187c38, 0);
     return TRUE;

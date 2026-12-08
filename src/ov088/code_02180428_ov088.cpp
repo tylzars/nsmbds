@@ -58,7 +58,7 @@ void RiderStartedQuad::AdvanceCurrentFunc(s32 a) {
 }
 
 BOOL RiderStartedQuad::TryCombineRiderPushedSideBit() {
-    LineAttachment *attachment = mLine.mUnk_10;
+    LineAttachment *attachment = mLine.mFirstRider;
     while (attachment != NULL) {
         SlotPlayer *owner = (SlotPlayer *) attachment->mOwner;
         if (owner->mGroup == 1) {

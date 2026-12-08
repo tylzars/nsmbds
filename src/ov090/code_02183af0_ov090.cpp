@@ -191,7 +191,7 @@ void MushroomCap::RotateOutlinePoints(PlaneVector *a, s32 b) {
 s32 MushroomCap::GetPlayerSideOnCap(s32 a) {
     s32 lineIndex;
     for (lineIndex = 0; lineIndex < 3; lineIndex++) {
-        LineAttachment *lineAttachment = mLines[lineIndex].mUnk_10;
+        LineAttachment *lineAttachment = mLines[lineIndex].mFirstRider;
         while (lineAttachment != 0) {
             ReactiveObject *attachedObject = lineAttachment->mOwner;
             if (attachedObject->mGroup == 1) {

@@ -43,7 +43,7 @@ public:
     /* 3f4 */ ModelRenderAnimationBlend mDossyNsbmdAndNsbca;
     /* 4b8 */ AngleLine mUnk_4b8[2];
     /* 598 */ TwoPointLine mUnk_598[2];
-    /* 678 */ UnkStruct_0201c0f4 *mUnk_678[4];
+    /* 678 */ PointLine *mUnk_678[4];
     /* 688 */ UnkStruct_02148298 mUnk_688;
     /* 6b8 */ Vector mUnk_6b8;
     /* 6c8 */ Vector mUnk_6c8;

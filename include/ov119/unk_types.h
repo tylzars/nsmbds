@@ -51,7 +51,7 @@ public:
     /* 754 */ u8 pad_754[0x83c - 0x754];
     /* 83c */ UnkStruct_02003080 mSegmentPos[29];
     /* a0c */ UnkStruct_02003080 mPrevSegmentPos[29];
-    /* bdc */ UnkStruct_0201b074 mUnk_bdc[30];
+    /* bdc */ CircleLine mUnk_bdc[30];
     /* 1c44 */ Collider mSegmentColliders[29];
     /* 3034 */ UnkStruct_02003080 mSegmentOffset[29];
     /* 3204 */ s16 mHeightHistory[232];
