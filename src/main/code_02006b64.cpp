@@ -185,7 +185,7 @@ extern u8 gObjE3RingRecord[];
 extern u8 data_ov071_021795d0[];
 extern u8 data_ov071_02179710[];
 extern u8 data_ov038_02143490[];
-extern u8 data_ov082_0217baa8[];
+extern u8 gGabonRecord[];
 extern u8 data_ov082_0217b928[];
 extern u8 data_ov058_021737a8[];
 extern u8 gCheckpointFlagOffsetXRecord[];
@@ -242,7 +242,7 @@ extern u8 data_ov096_02188208[];
 extern u8 data_ov088_02182578[];
 extern u8 data_ov118_0218feec[];
 extern u8 data_ov010_0212704c[];
-extern u8 data_ov116_0218f168[];
+extern u8 gMominokiRecord[];
 extern u8 data_ov117_0218e0b0[];
 extern u8 gPathTileChainRecord[];
 extern u8 data_ov118_0218fd88[];
@@ -575,7 +575,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov071_021795d0,
                             data_ov071_02179710,
                             data_ov038_02143490,
-                            data_ov082_0217baa8,
+                            gGabonRecord,
                             data_ov082_0217b928,
                             data_ov058_021737a8,
                             gCheckpointFlagOffsetXRecord,
@@ -632,7 +632,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov088_02182578,
                             data_ov118_0218feec,
                             data_ov010_0212704c,
-                            data_ov116_0218f168,
+                            gMominokiRecord,
                             data_ov117_0218e0b0,
                             gPathTileChainRecord,
                             data_ov118_0218fd88,

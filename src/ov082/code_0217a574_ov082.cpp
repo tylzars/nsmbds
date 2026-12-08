@@ -22,15 +22,15 @@
 
 inline Vector::Vector() {}
 
-Process *func_ov082_0217b7ec(void) {
-    return new UnkStruct_0217babc;
+Process *CreateGabon(void) {
+    return new Gabon;
 }
 
 static inline BOOL func_ov082_0217a6ac_inline(Unk0217babcFn *a, Unk0217babcFn b) {
     return *a == b;
 }
 
-BOOL UnkStruct_0217babc::SetCurrentFunc(Unk0217babcFn newFunc) {
+BOOL Gabon::SetCurrentFunc(Unk0217babcFn newFunc) {
     if (mCurrentFunc != 0) {
         mCurrentFuncStep = -1;
         (this->*mCurrentFunc)();
@@ -42,169 +42,169 @@ BOOL UnkStruct_0217babc::SetCurrentFunc(Unk0217babcFn newFunc) {
     return TRUE;
 }
 
-void UnkStruct_0217babc::AdvanceCurrentFunc() {
+void Gabon::AdvanceCurrentFunc() {
     (this->*mCurrentFunc)();
 }
 
-const s16 data_ov082_0217b8a4[2] = {0x4000, -0x4000};
-const Vec3 data_ov082_0217b8c0 = {0x10000, 0, 0};
-const TileBoundsRecord data_ov082_0217b8cc = {0, 0, 0x18000};
-const TileBoundsRecord data_ov082_0217b8d8 = {0, 0, 0};
-const s32 data_ov082_0217b8a8[2] = {2, 1};
-const s32 data_ov082_0217b8b0[2] = {-0x480, 0x480};
+const s16 gGabonYawByFacing[2] = {0x4000, -0x4000};
+const Vec3 gGabonCarriedNodeOffset = {0x10000, 0, 0};
+const TileBoundsRecord gGabonUndersideBounds = {0, 0, 0x18000};
+const TileBoundsRecord gGabonTopBounds = {0, 0, 0};
+const s32 gGabonCarriedNodeByFacing[2] = {2, 1};
+const s32 gGabonFlightVelocityXByFacing[2] = {-0x480, 0x480};
 
-BOOL UnkStruct_0217babc::func_ov082_0217b5fc() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
-        mUnk_57c.x = 0x400;
-        mUnk_57c.y = 0x400;
-        mUnk_57c.z = 0x400;
+BOOL Gabon::AdvanceHoldThenProjectileFlight() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mModel.StartAnimation(0, 0, 0x800, 0);
+        mProjectileScale.x = 0x400;
+        mProjectileScale.y = 0x400;
+        mProjectileScale.z = 0x400;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (v1 != -1) {
+    } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
         if (mFirstTimer != 0) {
-            u32 v2;
-            FindNearestSlotObject(&v2, 0);
-            if (((v2 & 0x80000000) >> 31) != mFacing) {
-                SetCurrentFunc(&UnkStruct_0217babc::func_ov082_0217b500);
+            u32 horizontalOffset;
+            FindNearestSlotObject(&horizontalOffset, NULL);
+            if (((horizontalOffset & 0x80000000) >> 31) != mFacing) {
+                SetCurrentFunc(&Gabon::AdvanceTurnState);
                 return TRUE;
             }
         } else {
-            SetCurrentFunc(&UnkStruct_0217babc::func_ov082_0217b38c);
+            SetCurrentFunc(&Gabon::AdvanceProjectileFlightState);
         }
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
 
-BOOL UnkStruct_0217babc::func_ov082_0217b500() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mUnk_3f4.StartAnimation(0, 0, 0x800, 0);
+BOOL Gabon::AdvanceTurnState() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mModel.StartAnimation(0, 0, 0x800, 0);
         mFacing = mFacing ^ 1;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (v1 != -1) {
+    } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
         mRotation.mAngleY = mRotation.mAngleY + data_ov000_020c4ed0[mFacing];
-        if (mRotation.mAngleY == data_ov082_0217b8a4[mFacing]) {
-            SetCurrentFunc(&UnkStruct_0217babc::func_ov082_0217b5fc);
+        if (mRotation.mAngleY == gGabonYawByFacing[mFacing]) {
+            SetCurrentFunc(&Gabon::AdvanceHoldThenProjectileFlight);
             return TRUE;
         }
-        mUnk_3f4.mUnk_90.func_0201feb8();
+        mModel.mUnk_90.func_0201feb8();
     }
     return TRUE;
 }
 
-const ColliderParams data_ov082_0217b8f0 = {0, 0xc000, 0xc000, 0xc000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
-const s32 data_ov082_0217b8b8[2] = {0x2000, -0x2000};
+const ColliderParams gGabonColliderParams = {0, 0xc000, 0xc000, 0xc000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
+const s32 gGabonThrowVelocityXByFacing[2] = {0x2000, -0x2000};
 
-BOOL UnkStruct_0217babc::func_ov082_0217b38c() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mUnk_3f4.StartAnimation(1, 0x40000000, 0x800, 0);
+BOOL Gabon::AdvanceProjectileFlightState() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mModel.StartAnimation(1, 0x40000000, 0x800, 0);
         StartSoundId(0xb3, &mPos);
-        mUnk_59b = 1;
-        mUnk_55c.x = mUnk_53c.x;
-        mUnk_55c.y = mUnk_53c.y;
-        mUnk_55c.z = mUnk_53c.z;
+        mIsProjectileShown = 1;
+        mProjectilePos.x = mThrowNodePos.x;
+        mProjectilePos.y = mThrowNodePos.y;
+        mProjectilePos.z = mThrowNodePos.z;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (v1 != -1) {
+    } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        mUnk_3f4.mUnk_90.func_0201feb8();
-        s32 v2 = mUnk_3f4.mUnk_90.mUnk_04;
-        if (v2 < 0xc000) {
-            mUnk_55c.x = mUnk_53c.x;
-            mUnk_55c.y = mUnk_53c.y;
-            mUnk_55c.z = mUnk_53c.z;
-        } else if (v2 == 0xc000) {
-            mUnk_58c.mX = data_ov082_0217b8b0[mFacing];
-            mUnk_58c.mY = 0x3000;
-        } else if (v2 > 0xc000) {
-            mUnk_55c.x = mUnk_55c.x + mUnk_58c.mX;
-            mUnk_55c.y = mUnk_55c.y + mUnk_58c.mY;
-            mUnk_58c.mY = mUnk_58c.mY - 0x300;
-            if (mUnk_58c.mY < 0 && mUnk_55c.y < mUnk_54c.y) {
-                SetCurrentFunc(&UnkStruct_0217babc::func_ov082_0217b294);
+        mModel.mUnk_90.func_0201feb8();
+        s32 frame = mModel.mUnk_90.mUnk_04;
+        if (frame < 0xc000) {
+            mProjectilePos.x = mThrowNodePos.x;
+            mProjectilePos.y = mThrowNodePos.y;
+            mProjectilePos.z = mThrowNodePos.z;
+        } else if (frame == 0xc000) {
+            mProjectileVelocity.mX = gGabonFlightVelocityXByFacing[mFacing];
+            mProjectileVelocity.mY = 0x3000;
+        } else if (frame > 0xc000) {
+            mProjectilePos.x = mProjectilePos.x + mProjectileVelocity.mX;
+            mProjectilePos.y = mProjectilePos.y + mProjectileVelocity.mY;
+            mProjectileVelocity.mY = mProjectileVelocity.mY - 0x300;
+            if (mProjectileVelocity.mY < 0 && mProjectilePos.y < mCarriedNodePos.y) {
+                SetCurrentFunc(&Gabon::AdvanceCarryProjectileState);
             }
         }
     }
     return TRUE;
 }
 
-BOOL UnkStruct_0217babc::func_ov082_0217b294() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mUnk_3f4.StartAnimation(2, 0x40000000, 0x800, 0);
-        mUnk_55c.x = mUnk_54c.x;
-        mUnk_55c.y = mUnk_54c.y;
-        mUnk_55c.z = mUnk_54c.z;
+BOOL Gabon::AdvanceCarryProjectileState() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mModel.StartAnimation(2, 0x40000000, 0x800, 0);
+        mProjectilePos.x = mCarriedNodePos.x;
+        mProjectilePos.y = mCarriedNodePos.y;
+        mProjectilePos.z = mCarriedNodePos.z;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (v1 != -1) {
+    } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        mUnk_55c.x = mUnk_54c.x;
-        mUnk_55c.y = mUnk_54c.y;
-        mUnk_55c.z = mUnk_54c.z;
-        mUnk_3f4.mUnk_90.func_0201feb8();
-        if (mUnk_3f4.mUnk_90.func_0201fe34() != 0) {
-            SetCurrentFunc(&UnkStruct_0217babc::func_ov082_0217b100);
+        mProjectilePos.x = mCarriedNodePos.x;
+        mProjectilePos.y = mCarriedNodePos.y;
+        mProjectilePos.z = mCarriedNodePos.z;
+        mModel.mUnk_90.func_0201feb8();
+        if (mModel.mUnk_90.func_0201fe34() != 0) {
+            SetCurrentFunc(&Gabon::AdvanceThrowProjectileState);
             return TRUE;
         }
     }
     return TRUE;
 }
 
-const TileBoundsRecord data_ov082_0217b8e4 = {0, 0xc000, 0xc000};
-ProcessKindRecord data_ov082_0217baa8 = {{func_ov082_0217b7ec, 0x9b, 0xb4}, LoadGabonFilesAndIYukidamaNsbmd};
+const TileBoundsRecord gGabonSideBounds = {0, 0xc000, 0xc000};
+ProcessKindRecord gGabonRecord = {{CreateGabon, 0x9b, 0xb4}, LoadGabonFilesAndIYukidamaNsbmd};
 
-BOOL UnkStruct_0217babc::func_ov082_0217b100() {
-    s8 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mUnk_3f4.StartAnimation(3, 0x40000000, 0x800, 0);
-        mUnk_55c.x = mUnk_54c.x;
-        mUnk_55c.y = mUnk_54c.y;
-        mUnk_55c.z = mUnk_54c.z;
+BOOL Gabon::AdvanceThrowProjectileState() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mModel.StartAnimation(3, 0x40000000, 0x800, 0);
+        mProjectilePos.x = mCarriedNodePos.x;
+        mProjectilePos.y = mCarriedNodePos.y;
+        mProjectilePos.z = mCarriedNodePos.z;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-    } else if (v1 != -1) {
+    } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        mUnk_3f4.mUnk_90.func_0201feb8();
-        if (mUnk_3f4.mUnk_90.func_0201fe34() != 0) {
+        mModel.mUnk_90.func_0201feb8();
+        if (mModel.mUnk_90.func_0201fe34() != 0) {
             mFirstTimer = 0x80;
-            SetCurrentFunc(&UnkStruct_0217babc::func_ov082_0217b5fc);
+            SetCurrentFunc(&Gabon::AdvanceHoldThenProjectileFlight);
             return TRUE;
         }
-        mUnk_55c.x = mUnk_54c.x;
-        mUnk_55c.y = mUnk_54c.y;
-        mUnk_55c.z = mUnk_54c.z;
-        if (mUnk_3f4.mUnk_90.mUnk_04 == 0xc000) {
-            mUnk_59b = 0;
-            Vector v2 = mUnk_55c;
-            v2.y = v2.y - 0x8000;
-            ReactiveObject *v3 = (ReactiveObject *) CreateWithStartValues(0x9c, 0, &v2, 0, 0, 0);
-            if (v3 != 0) {
-                v3->mVelocity.x = data_ov082_0217b8b8[mFacing];
-                v3->mVelocity.y = 0;
-                v3->mVelocity.z = 0;
+        mProjectilePos.x = mCarriedNodePos.x;
+        mProjectilePos.y = mCarriedNodePos.y;
+        mProjectilePos.z = mCarriedNodePos.z;
+        if (mModel.mUnk_90.mUnk_04 == 0xc000) {
+            mIsProjectileShown = 0;
+            Vector startPos = mProjectilePos;
+            startPos.y = startPos.y - 0x8000;
+            ReactiveObject *createdObject = (ReactiveObject *) CreateWithStartValues(0x9c, 0, &startPos, 0, 0, 0);
+            if (createdObject != NULL) {
+                createdObject->mVelocity.x = gGabonThrowVelocityXByFacing[mFacing];
+                createdObject->mVelocity.y = 0;
+                createdObject->mVelocity.z = 0;
                 StartSoundId(0xb4, &mPos);
             }
         }
@@ -219,174 +219,174 @@ BOOL LoadGabonFilesAndIYukidamaNsbmd(void) {
     return TRUE;
 }
 
-s32 UnkStruct_0217babc::TryCreateModelsOrLocateTexture() {
-    NNSG3dResFileHeader *v1 = FindSlotFileData(0x506);
-    void *v2 = FindSlotFileData(0x505);
-    if (mUnk_3f4.TryInitModelAndAnm(v1, v2, 0, 0, 0) == 0) {
+s32 Gabon::TryCreateModelsOrLocateTexture() {
+    NNSG3dResFileHeader *modelFile = FindSlotFileData(0x506);
+    void *animationFile = FindSlotFileData(0x505);
+    if (mModel.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) == 0) {
         return FALSE;
     }
-    return mUnk_49c.InitModelRenderObject(FindSlotFileData(0x55c), 0, 0) != 0;
+    return mProjectileModel.InitModelRenderObject(FindSlotFileData(0x55c), 0, 0) != 0;
 }
 
-s32 UnkStruct_0217babc::TryInitOnCreate() {
+s32 Gabon::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return FALSE;
     }
-    func_0205a2d8(mUnk_3f4.mUnk_58, 1, 0x80);
-    func_0205a2d8(mUnk_3f4.mUnk_58, 1, 0x400);
-    func_0205a2d8(mUnk_49c.mUnk_58, 1, 0x80);
-    func_0205a2d8(mUnk_49c.mUnk_58, 1, 0x400);
+    func_0205a2d8(mModel.mUnk_58, 1, 0x80);
+    func_0205a2d8(mModel.mUnk_58, 1, 0x400);
+    func_0205a2d8(mProjectileModel.mUnk_58, 1, 0x80);
+    func_0205a2d8(mProjectileModel.mUnk_58, 1, 0x400);
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     mFacing = func_ov000_0209acd4(this, &mPos);
-    mRotation.mAngleY = data_ov082_0217b8a4[mFacing];
+    mRotation.mAngleY = gGabonYawByFacing[mFacing];
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x10000;
     mCenterOffset.z = 0;
     mStompSoundId = 0x6f;
-    mMainTileContact.SetBoundsFromObject(this, &data_ov082_0217b8d8, &data_ov082_0217b8cc, &data_ov082_0217b8e4, 0);
-    mCollider.SetupCollider(this, &data_ov082_0217b8f0, 0);
+    mMainTileContact.SetBoundsFromObject(this, &gGabonTopBounds, &gGabonUndersideBounds, &gGabonSideBounds, 0);
+    mCollider.SetupCollider(this, &gGabonColliderParams, 0);
     mCollider.AddToColliderList();
-    SetCurrentFunc(&UnkStruct_0217babc::func_ov082_0217b5fc);
+    SetCurrentFunc(&Gabon::AdvanceHoldThenProjectileFlight);
     return TRUE;
 }
 
-BOOL UnkStruct_0217babc::AdvanceNormalState() {
+BOOL Gabon::AdvanceNormalState() {
     AdvanceCurrentFunc();
-    func_ov082_0217a6ac();
+    RequestEndIfEveryPartOutside();
     if (mReflectTimer != 0) {
         mReflectTimer = mReflectTimer - 1;
     }
     return TRUE;
 }
 
-void UnkStruct_0217babc::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
-    u8 v1 = (a->mUnk_3c[0] & 0x80000000) >> 31;
+void Gabon::ResolveContactWithPlayer(Collider *a, ReactiveObject *b) {
+    u8 contactSide = (a->mUnk_3c[0] & 0x80000000) >> 31;
     s32 v2 = func_ov000_0209a80c(a, 0x480, 1, 0);
     switch (v2) {
         case 1:
             mOwnerSlot = b->mOwnerSlot;
-            mContactSide = v1;
+            mContactSide = contactSide;
             mPendingReactions = mPendingReactions | 0x2000;
             return;
         case 0:
             if (GetBlueShellSlideKind(b) == 1) {
                 return;
             }
-            func_ov082_0217ada8(b);
+            TryResolveContactAndReflect(b);
             return;
     }
 }
 
-BOOL UnkStruct_0217babc::func_ov082_0217ada8(ReactiveObject *a) {
-    if (a->func_v25(this, 0, 0x4000, 0) != 0) {
-        u8 v1 = IsRightOfOther(a);
+BOOL Gabon::TryResolveContactAndReflect(ReactiveObject *other) {
+    if (other->func_v25(this, 0, 0x4000, 0) != 0) {
+        u8 side = IsRightOfOther(other);
         mReflectTimer = 2;
-        mUnk_598 = mRotation.mAngleY;
-        if (mFacing != v1) {
-            mUnk_598 = data_ov082_0217b8a4[v1];
+        mReflectAngleY = mRotation.mAngleY;
+        if (mFacing != side) {
+            mReflectAngleY = gGabonYawByFacing[side];
         }
         return TRUE;
     }
     return FALSE;
 }
 
-void UnkStruct_0217babc::ReactToStomp() {
+void Gabon::ReactToStomp() {
     mCollider.RemoveFromColliderList();
     mFacing = mContactSide;
     mTargetVelocity.y = -0x4000;
     StartDefeatedFlight(0, 0xc00, -0x300, 0);
 }
 
-s32 UnkStruct_0217babc::DrawObject() {
-    Vector v1 = mPos;
-    Rotation v2 = mRotation;
+s32 Gabon::DrawObject() {
+    Vector drawPos = mPos;
+    Rotation drawRotation = mRotation;
     if (mReflectTimer != 0) {
-        v2.mAngleY = mUnk_598;
+        drawRotation.mAngleY = mReflectAngleY;
     }
-    func_ov000_020a04c0(&v1, &v2, 1);
-    func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-    func_02044888(&data_0208b6e8, v2.mAngleY);
+    func_ov000_020a04c0(&drawPos, &drawRotation, 1);
+    func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
+    func_02044888(&data_0208b6e8, drawRotation.mAngleY);
     ConcatTranslationMatrix(&data_0208b6e8, 0, 0x10000, 0);
-    func_020448b4(&data_0208b6e8, v2.mAngleX);
+    func_020448b4(&data_0208b6e8, drawRotation.mAngleX);
     ConcatTranslationMatrix(&data_0208b6e8, 0, -0x10000, 0);
-    func_0204485c(&data_0208b6e8, v2.mAngleZ);
+    func_0204485c(&data_0208b6e8, drawRotation.mAngleZ);
     RefreshDrawScale();
-    mUnk_3f4.mUnk_60 = data_0208b6e8;
-    if (mUnk_59a != 0) {
-        mUnk_3f4.mRenderObject.mFlag |= 4;
+    mModel.mUnk_60 = data_0208b6e8;
+    if (mIsOutsideView != 0) {
+        mModel.mRenderObject.mFlag |= 4;
     } else {
-        mUnk_3f4.mRenderObject.mFlag &= ~4;
+        mModel.mRenderObject.mFlag &= ~4;
     }
-    mUnk_3f4.DrawWithScale(&mDrawScale);
-    mUnk_3f4.TryGetNodePosition(7, &mUnk_53c);
-    MtxFx43 v4;
-    Vec3 v3 = data_ov082_0217b8c0;
-    mUnk_3f4.TryGetNodeMatrix(data_ov082_0217b8a8[mFacing], &v4);
-    MTX_MultVec43(&v3, &v4, &mUnk_54c);
-    if (mUnk_59b != 0 && mUnk_59a == 0) {
-        v1.x = mUnk_55c.x;
-        v1.y = mUnk_55c.y;
-        v1.z = mUnk_55c.z;
-        v2.mAngleX = 0;
-        v2.mAngleY = 0;
-        v2.mAngleZ = 0;
-        func_ov000_020a04c0(&v1, &v2, 1);
-        func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
-        ConcatRotationsYXZ(&data_0208b6e8, v2.mAngleX, v2.mAngleY, v2.mAngleZ);
-        mUnk_49c.mUnk_60 = data_0208b6e8;
-        mUnk_49c.DrawWithScale(&mUnk_57c);
+    mModel.DrawWithScale(&mDrawScale);
+    mModel.TryGetNodePosition(7, &mThrowNodePos);
+    MtxFx43 nodeMatrix;
+    Vec3 v3 = gGabonCarriedNodeOffset;
+    mModel.TryGetNodeMatrix(gGabonCarriedNodeByFacing[mFacing], &nodeMatrix);
+    MTX_MultVec43(&v3, &nodeMatrix, &mCarriedNodePos);
+    if (mIsProjectileShown != 0 && mIsOutsideView == 0) {
+        drawPos.x = mProjectilePos.x;
+        drawPos.y = mProjectilePos.y;
+        drawPos.z = mProjectilePos.z;
+        drawRotation.mAngleX = 0;
+        drawRotation.mAngleY = 0;
+        drawRotation.mAngleZ = 0;
+        func_ov000_020a04c0(&drawPos, &drawRotation, 1);
+        func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
+        ConcatRotationsYXZ(&data_0208b6e8, drawRotation.mAngleX, drawRotation.mAngleY, drawRotation.mAngleZ);
+        mProjectileModel.mUnk_60 = data_0208b6e8;
+        mProjectileModel.DrawWithScale(&mProjectileScale);
     }
     return TRUE;
 }
 
-void UnkStruct_0217babc::NotifyEndRequested() {}
+void Gabon::NotifyEndRequested() {}
 
-s32 UnkStruct_0217babc::Release() {
+s32 Gabon::Release() {
     return TRUE;
 }
 
-BOOL UnkStruct_0217babc::IsOutsideView() {
-    mUnk_59a = 0;
+BOOL Gabon::IsOutsideView() {
+    mIsOutsideView = 0;
     if (ReactiveObject::IsOutsideView() != 0) {
-        mUnk_59a = 1;
+        mIsOutsideView = 1;
     }
     return FALSE;
 }
 
-void UnkStruct_0217babc::AdvanceVisualsAfterMove() {
-    if (func_ov082_0217a6ac_inline(&mCurrentFunc, &UnkStruct_0217babc::func_ov082_0217b38c)) {
-        if (mUnk_3f4.mUnk_90.mUnk_04 < 0xc000) {
-            mUnk_55c.x = mUnk_53c.x;
-            mUnk_55c.y = mUnk_53c.y;
-            mUnk_55c.z = mUnk_53c.z;
+void Gabon::AdvanceVisualsAfterMove() {
+    if (func_ov082_0217a6ac_inline(&mCurrentFunc, &Gabon::AdvanceProjectileFlightState)) {
+        if (mModel.mUnk_90.mUnk_04 < 0xc000) {
+            mProjectilePos.x = mThrowNodePos.x;
+            mProjectilePos.y = mThrowNodePos.y;
+            mProjectilePos.z = mThrowNodePos.z;
             return;
         }
-        mUnk_55c.x = mUnk_55c.x + mUnk_58c.mX;
-        mUnk_55c.y = mUnk_55c.y + mUnk_58c.mY;
-        mUnk_58c.mY = mUnk_58c.mY - 0x300;
+        mProjectilePos.x = mProjectilePos.x + mProjectileVelocity.mX;
+        mProjectilePos.y = mProjectilePos.y + mProjectileVelocity.mY;
+        mProjectileVelocity.mY = mProjectileVelocity.mY - 0x300;
         return;
     }
-    if (func_ov082_0217a6ac_inline(&mCurrentFunc, &UnkStruct_0217babc::func_ov082_0217b294)) {
-        mUnk_55c.x = mUnk_54c.x;
-        mUnk_55c.y = mUnk_54c.y;
-        mUnk_55c.z = mUnk_54c.z;
+    if (func_ov082_0217a6ac_inline(&mCurrentFunc, &Gabon::AdvanceCarryProjectileState)) {
+        mProjectilePos.x = mCarriedNodePos.x;
+        mProjectilePos.y = mCarriedNodePos.y;
+        mProjectilePos.z = mCarriedNodePos.z;
         return;
     }
-    if (func_ov082_0217a6ac_inline(&mCurrentFunc, &UnkStruct_0217babc::func_ov082_0217b100)) {
-        if (mUnk_3f4.mUnk_90.mUnk_04 < 0xc000) {
-            mUnk_55c.x = mUnk_54c.x;
-            mUnk_55c.y = mUnk_54c.y;
-            mUnk_55c.z = mUnk_54c.z;
+    if (func_ov082_0217a6ac_inline(&mCurrentFunc, &Gabon::AdvanceThrowProjectileState)) {
+        if (mModel.mUnk_90.mUnk_04 < 0xc000) {
+            mProjectilePos.x = mCarriedNodePos.x;
+            mProjectilePos.y = mCarriedNodePos.y;
+            mProjectilePos.z = mCarriedNodePos.z;
         }
     }
 }
 
-BOOL UnkStruct_0217babc::func_ov082_0217a6ac() {
+BOOL Gabon::RequestEndIfEveryPartOutside() {
     s32 v3 = 0;
-    if (func_ov082_0217a6ac_inline(&mCurrentFunc, &UnkStruct_0217babc::func_ov082_0217b5fc) ||
-        func_ov082_0217a6ac_inline(&mCurrentFunc, &UnkStruct_0217babc::func_ov082_0217b500)) {
+    if (func_ov082_0217a6ac_inline(&mCurrentFunc, &Gabon::AdvanceHoldThenProjectileFlight) ||
+        func_ov082_0217a6ac_inline(&mCurrentFunc, &Gabon::AdvanceTurnState)) {
         return RequestEndIfOutOfBounds(0);
     }
     if ((data_02085abc & 2) != 0) {
@@ -395,20 +395,21 @@ BOOL UnkStruct_0217babc::func_ov082_0217a6ac() {
     if (func_ov000_020a6c9c(&mMainTileContact) != 0) {
         return FALSE;
     }
-    BoundsRect v4;
-    v4.mUnk_00 = mBoundsOffset.mX << 12;
-    v4.mUnk_04 = mBoundsOffset.mY << 12;
-    v4.mUnk_08 = mEndBoundsSize.mX << 11;
-    v4.mUnk_0c = mEndBoundsSize.mY << 11;
-    if (func_0200aed8(&mPos, &v4, mContainingRectId) != 0 || func_ov000_0209ae88(&mPos, &v4, mContainingRectId) != 0) {
+    BoundsRect bounds;
+    bounds.mUnk_00 = mBoundsOffset.mX << 12;
+    bounds.mUnk_04 = mBoundsOffset.mY << 12;
+    bounds.mUnk_08 = mEndBoundsSize.mX << 11;
+    bounds.mUnk_0c = mEndBoundsSize.mY << 11;
+    if (func_0200aed8(&mPos, &bounds, mContainingRectId) != 0 ||
+        func_ov000_0209ae88(&mPos, &bounds, mContainingRectId) != 0) {
         v3 = v3 + 1;
     }
-    v4.mUnk_00 = mBoundsOffset.mX << 12;
-    v4.mUnk_04 = mBoundsOffset.mY << 12;
-    v4.mUnk_08 = 0x18000;
-    v4.mUnk_0c = 0x18000;
-    if (func_0200aed8(&mUnk_55c, &v4, mContainingRectId) != 0 ||
-        func_ov000_0209ae88(&mUnk_55c, &v4, mContainingRectId) != 0) {
+    bounds.mUnk_00 = mBoundsOffset.mX << 12;
+    bounds.mUnk_04 = mBoundsOffset.mY << 12;
+    bounds.mUnk_08 = 0x18000;
+    bounds.mUnk_0c = 0x18000;
+    if (func_0200aed8(&mProjectilePos, &bounds, mContainingRectId) != 0 ||
+        func_ov000_0209ae88(&mProjectilePos, &bounds, mContainingRectId) != 0) {
         v3 = v3 + 1;
     }
     if (v3 != 2) {

@@ -12,10 +12,10 @@
 #include "main/code_020a0edc.h"
 #include "main/code_020030d8.h"
 
-class UnkStruct_0218f17c;
+class Mominoki;
 class Collider;
 
-typedef BOOL (UnkStruct_0218f17c::*Unk0218f17cFn)(s32);
+typedef BOOL (Mominoki::*Unk0218f17cFn)(s32);
 
 extern const s32 data_ov116_0218ef14[2];
 extern const s32 data_ov116_0218ef1c[2];
@@ -25,8 +25,8 @@ extern const s32 data_ov116_0218ef34[3];
 extern const s32 data_ov116_0218ef40[5];
 extern const s32 data_ov116_0218ef54[7];
 extern const s32 data_ov116_0218ef70[7];
-extern const TileBoundsRecord data_ov116_0218ef8c;
-extern const ColliderParams data_ov116_0218ef98;
+extern const TileBoundsRecord gMominokiTopBounds;
+extern const ColliderParams gMominokiColliderParams;
 
 class SurfaceDrawer : public UnkStruct_02018b68 {
 public:
@@ -80,47 +80,49 @@ public:
     /* 1ce5 */ u8 pad_1ce5[3];
 };
 
-class UnkStruct_0218f17c : public ReactiveObject {
+// Mominoki: momi no ki is Japanese for a fir tree; eda is Japanese for a branch and yuki for snow, as in the stems of
+// its four model files.
+class Mominoki : public ReactiveObject {
 public:
-    UnkStruct_0218f17c() {}
-    virtual ~UnkStruct_0218f17c() {}
+    Mominoki() {}
+    virtual ~Mominoki() {}
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual void ReactToBlueShellSlide();
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    BOOL func_ov116_0218dd6c(s32 a);
-    BOOL func_ov116_0218ddc4(s32 a);
-    BOOL func_ov116_0218e058(s32 a);
-    BOOL func_ov116_0218e2c4(s32 a);
-    BOOL func_ov116_0218e730(s32 a);
-    BOOL func_ov116_0218e850(s32 a);
-    BOOL func_ov116_0218ea24(s32 a);
+    BOOL AdvanceNoYukiState(s32 a);
+    BOOL AdvanceHoldThenNoYuki(s32 a);
+    BOOL AdvanceShrinkYukiState(s32 a);
+    BOOL AdvanceFallState(s32 a);
+    BOOL AdvanceStartFallState(s32 a);
+    BOOL AdvanceSwayState(s32 a);
+    BOOL AdvanceUntilPlayerNear(s32 a);
     BOOL SetCurrentFunc(Unk0218f17cFn a, s32 b);
 
-    /* 3f4 */ UnkStruct_02019948 mUnk_3f4[4];
-    /* 634 */ SlotPlayer *mUnk_634;
-    /* 638 */ Vector mUnk_638;
-    /* 648 */ Vector mUnk_648;
-    /* 658 */ Vector mUnk_658;
-    /* 668 */ Vector mUnk_668;
-    /* 678 */ Vector mUnk_678;
-    /* 688 */ Rotation mUnk_688;
-    /* 694 */ s32 mUnk_694;
-    /* 698 */ s32 mUnk_698;
-    /* 69c */ s32 mUnk_69c;
-    /* 6a0 */ s32 mUnk_6a0;
+    /* 3f4 */ UnkStruct_02019948 mModels[4];
+    /* 634 */ SlotPlayer *mContactPlayer;
+    /* 638 */ Vector mHomePos;
+    /* 648 */ Vector mYukiPos;
+    /* 658 */ Vector mYukiHomePos;
+    /* 668 */ Vector mEdaPos;
+    /* 678 */ Vector mLandedYukiScale;
+    /* 688 */ Rotation mEdaRotation;
+    /* 694 */ s32 mColliderOffsetX;
+    /* 698 */ s32 mColliderOffsetY;
+    /* 69c */ s32 mColliderHalfWidth;
+    /* 6a0 */ s32 mColliderHalfHeight;
     /* 6a4 */ u8 pad_6a4[4];
-    /* 6a8 */ s32 mUnk_6a8;
+    /* 6a8 */ s32 mGravity;
     /* 6ac */ s32 mUnk_6ac;
     /* 6b0 */ s32 mUnk_6b0;
-    /* 6b4 */ s32 mUnk_6b4;
+    /* 6b4 */ s32 mSwayOffset;
     /* 6b8 */ Unk0218f17cFn mCurrentFunc;
     /* 6c0 */ s16 mCurrentFuncStep;
-    /* 6c2 */ u16 mUnk_6c2;
-    /* 6c4 */ u8 mUnk_6c4;
-    /* 6c5 */ u8 mUnk_6c5;
+    /* 6c2 */ u16 mYukiModelKind;
+    /* 6c4 */ u8 mIsMirrored;
+    /* 6c5 */ u8 mIsSwayMovingDown;
     /* 6c6 */ u8 mUnk_6c6;
     /* 6c7 */ u8 pad_6c7;
 };

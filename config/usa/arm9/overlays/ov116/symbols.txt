@@ -22,24 +22,24 @@ _ZN14SinkingSurface10InitPointsEv kind:function(arm,size=0x74) addr:0x0218d5dc
 _ZN14SinkingSurface30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x10) addr:0x0218d650
 _Z25LoadIYukiYukaNsbtxWrapperv kind:function(arm,size=0x18) addr:0x0218d660
 _Z20CreateSinkingSurfacev kind:function(arm,size=0xe0) addr:0x0218d678
-_ZN18UnkStruct_0218f17cD1Ev kind:function(arm,size=0x9c) addr:0x0218d758 weak
-_ZN18UnkStruct_0218f17cD0Ev kind:function(arm,size=0xa4) addr:0x0218d7f4 weak
-_ZN18UnkStruct_0218f17c15TryInitOnCreateEv kind:function(arm,size=0x278) addr:0x0218d898
-_ZN18UnkStruct_0218f17c10DrawObjectEv kind:function(arm,size=0x210) addr:0x0218db10
-_ZN18UnkStruct_0218f17c18AdvanceNormalStateEv kind:function(arm,size=0x4c) addr:0x0218dd20
-_ZN18UnkStruct_0218f17c19func_ov116_0218dd6cEi kind:function(arm,size=0x58) addr:0x0218dd6c
-_ZN18UnkStruct_0218f17c19func_ov116_0218ddc4Ei kind:function(arm,size=0x294) addr:0x0218ddc4
-_ZN18UnkStruct_0218f17c19func_ov116_0218e058Ei kind:function(arm,size=0x26c) addr:0x0218e058
-_ZN18UnkStruct_0218f17c19func_ov116_0218e2c4Ei kind:function(arm,size=0x46c) addr:0x0218e2c4
-_ZN18UnkStruct_0218f17c19func_ov116_0218e730Ei kind:function(arm,size=0x120) addr:0x0218e730
-_ZN18UnkStruct_0218f17c19func_ov116_0218e850Ei kind:function(arm,size=0x1d4) addr:0x0218e850
-_ZN18UnkStruct_0218f17c19func_ov116_0218ea24Ei kind:function(arm,size=0x9c) addr:0x0218ea24
-_ZN18UnkStruct_0218f17c14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xf8) addr:0x0218eac0
-_ZN18UnkStruct_0218f17c21ReactToBlueShellSlideEv kind:function(arm,size=0x70) addr:0x0218ebb8
-_ZN18UnkStruct_0218f17c24ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function(arm,size=0x140) addr:0x0218ec28
-_ZN18UnkStruct_0218f17c30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0xd4) addr:0x0218ed68
-_Z19func_ov116_0218ee3cv kind:function(arm,size=0x54) addr:0x0218ee3c
-_Z19func_ov116_0218ee90v kind:function(arm,size=0x84) addr:0x0218ee90
+_ZN8MominokiD1Ev kind:function(arm,size=0x9c) addr:0x0218d758 weak
+_ZN8MominokiD0Ev kind:function(arm,size=0xa4) addr:0x0218d7f4 weak
+_ZN8Mominoki15TryInitOnCreateEv kind:function(arm,size=0x278) addr:0x0218d898
+_ZN8Mominoki10DrawObjectEv kind:function(arm,size=0x210) addr:0x0218db10
+_ZN8Mominoki18AdvanceNormalStateEv kind:function(arm,size=0x4c) addr:0x0218dd20
+_ZN8Mominoki18AdvanceNoYukiStateEi kind:function(arm,size=0x58) addr:0x0218dd6c
+_ZN8Mominoki21AdvanceHoldThenNoYukiEi kind:function(arm,size=0x294) addr:0x0218ddc4
+_ZN8Mominoki22AdvanceShrinkYukiStateEi kind:function(arm,size=0x26c) addr:0x0218e058
+_ZN8Mominoki16AdvanceFallStateEi kind:function(arm,size=0x46c) addr:0x0218e2c4
+_ZN8Mominoki21AdvanceStartFallStateEi kind:function(arm,size=0x120) addr:0x0218e730
+_ZN8Mominoki16AdvanceSwayStateEi kind:function(arm,size=0x1d4) addr:0x0218e850
+_ZN8Mominoki22AdvanceUntilPlayerNearEi kind:function(arm,size=0x9c) addr:0x0218ea24
+_ZN8Mominoki14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xf8) addr:0x0218eac0
+_ZN8Mominoki21ReactToBlueShellSlideEv kind:function(arm,size=0x70) addr:0x0218ebb8
+_ZN8Mominoki24ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function(arm,size=0x140) addr:0x0218ec28
+_ZN8Mominoki30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0xd4) addr:0x0218ed68
+_Z17LoadMominokiFilesv kind:function(arm,size=0x54) addr:0x0218ee3c
+_Z14CreateMominokiv kind:function(arm,size=0x84) addr:0x0218ee90
 data_ov116_0218ef14 kind:data(any) addr:0x0218ef14
 data_ov116_0218ef1c kind:data(any) addr:0x0218ef1c
 data_ov116_0218ef24 kind:data(any) addr:0x0218ef24
@@ -48,8 +48,8 @@ data_ov116_0218ef34 kind:data(any) addr:0x0218ef34
 data_ov116_0218ef40 kind:data(any) addr:0x0218ef40
 data_ov116_0218ef54 kind:data(any) addr:0x0218ef54
 data_ov116_0218ef70 kind:data(word[7]) addr:0x0218ef70
-data_ov116_0218ef8c kind:data(any) addr:0x0218ef8c
-data_ov116_0218ef98 kind:data(any) addr:0x0218ef98
+gMominokiTopBounds kind:data(any) addr:0x0218ef8c
+gMominokiColliderParams kind:data(any) addr:0x0218ef98
 data_ov116_0218efc0 kind:data(any) addr:0x0218efc0
 @3514 kind:data(any) addr:0x0218f0e0 local
 @3866 kind:data(any) addr:0x0218f0e8 local
@@ -68,6 +68,6 @@ data_ov116_0218efc0 kind:data(any) addr:0x0218efc0
 @3934 kind:data(any) addr:0x0218f150 local
 @3928 kind:data(any) addr:0x0218f158 local
 @3910 kind:data(any) addr:0x0218f160 local
-data_ov116_0218f168 kind:data(any) addr:0x0218f168
+gMominokiRecord kind:data(any) addr:0x0218f168
 _ZTV14SinkingSurface kind:data(word[69]) addr:0x0218efcc
-_ZTV18UnkStruct_0218f17c kind:data(word[69]) addr:0x0218f174
+_ZTV8Mominoki kind:data(word[69]) addr:0x0218f174

@@ -11,8 +11,8 @@
 class IYukidama;
 typedef BOOL (IYukidama::*Unk0217b93cFn)(s32);
 
-class UnkStruct_0217babc;
-typedef BOOL (UnkStruct_0217babc::*Unk0217babcFn)();
+class Gabon;
+typedef BOOL (Gabon::*Unk0217babcFn)();
 
 // IYukidama: yukidama is Japanese for a snowball.
 class IYukidama : public ReactiveObject {
@@ -52,10 +52,11 @@ public:
 
 class Collider;
 
-class UnkStruct_0217babc : public ReactiveObject {
+// Gabon: gabon is the stem of its model and animation files.
+class Gabon : public ReactiveObject {
 public:
-    UnkStruct_0217babc() {}
-    virtual ~UnkStruct_0217babc() {}
+    Gabon() {}
+    virtual ~Gabon() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -66,29 +67,29 @@ public:
     virtual void AdvanceVisualsAfterMove();
     virtual void ReactToStomp();
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    BOOL func_ov082_0217a6ac();
-    BOOL func_ov082_0217ada8(ReactiveObject *a);
-    BOOL func_ov082_0217b100();
-    BOOL func_ov082_0217b294();
-    BOOL func_ov082_0217b38c();
-    BOOL func_ov082_0217b500();
-    BOOL func_ov082_0217b5fc();
+    BOOL RequestEndIfEveryPartOutside();
+    BOOL TryResolveContactAndReflect(ReactiveObject *a);
+    BOOL AdvanceThrowProjectileState();
+    BOOL AdvanceCarryProjectileState();
+    BOOL AdvanceProjectileFlightState();
+    BOOL AdvanceTurnState();
+    BOOL AdvanceHoldThenProjectileFlight();
     void AdvanceCurrentFunc();
     BOOL SetCurrentFunc(Unk0217babcFn a);
 
-    /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
-    /* 49c */ UnkStruct_02019948 mUnk_49c;
+    /* 3f4 */ UnkStruct_020194e0 mModel;
+    /* 49c */ UnkStruct_02019948 mProjectileModel;
     /* 52c */ Unk0217babcFn mCurrentFunc;
     /* 534 */ Unk0217babcFn mPrevFunc;
-    /* 53c */ Vector mUnk_53c;
-    /* 54c */ Vector mUnk_54c;
-    /* 55c */ Vector mUnk_55c;
+    /* 53c */ Vector mThrowNodePos;
+    /* 54c */ Vector mCarriedNodePos;
+    /* 55c */ Vector mProjectilePos;
     /* 56c */ Vector mUnk_56c;
-    /* 57c */ Vector mUnk_57c;
-    /* 58c */ PlaneVector mUnk_58c;
-    /* 598 */ s16 mUnk_598;
-    /* 59a */ u8 mUnk_59a;
-    /* 59b */ u8 mUnk_59b;
+    /* 57c */ Vector mProjectileScale;
+    /* 58c */ PlaneVector mProjectileVelocity;
+    /* 598 */ s16 mReflectAngleY;
+    /* 59a */ u8 mIsOutsideView;
+    /* 59b */ u8 mIsProjectileShown;
     /* 59c */ s8 mCurrentFuncStep;
     /* 59d */ u8 pad_59d[3];
 };
@@ -97,14 +98,14 @@ extern const FixedTileBoundsRecord data_ov082_0217b858;
 extern const FixedTileBoundsRecord data_ov082_0217b868;
 extern const FixedTileBoundsRecord data_ov082_0217b878;
 extern const ColliderParams data_ov082_0217b888;
-extern const s16 data_ov082_0217b8a4[2];
-extern const s32 data_ov082_0217b8a8[2];
-extern const s32 data_ov082_0217b8b0[2];
-extern const s32 data_ov082_0217b8b8[2];
-extern const Vec3 data_ov082_0217b8c0;
-extern const TileBoundsRecord data_ov082_0217b8cc;
-extern const TileBoundsRecord data_ov082_0217b8d8;
-extern const TileBoundsRecord data_ov082_0217b8e4;
-extern const ColliderParams data_ov082_0217b8f0;
+extern const s16 gGabonYawByFacing[2];
+extern const s32 gGabonCarriedNodeByFacing[2];
+extern const s32 gGabonFlightVelocityXByFacing[2];
+extern const s32 gGabonThrowVelocityXByFacing[2];
+extern const Vec3 gGabonCarriedNodeOffset;
+extern const TileBoundsRecord gGabonUndersideBounds;
+extern const TileBoundsRecord gGabonTopBounds;
+extern const TileBoundsRecord gGabonSideBounds;
+extern const ColliderParams gGabonColliderParams;
 
 BOOL func_ov082_02179f7c(Collider *a, Collider *b);

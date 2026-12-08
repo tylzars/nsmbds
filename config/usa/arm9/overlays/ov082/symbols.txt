@@ -17,42 +17,42 @@ _ZN9IYukidama19func_ov082_0217a0acEi kind:function(arm,size=0x370) addr:0x0217a0
 _ZN9IYukidama18AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x0217a41c
 _ZN9IYukidama14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x0217a458
 _Z19func_ov082_0217a53cv kind:function(arm,size=0x38) addr:0x0217a53c
-_ZN18UnkStruct_0217babcD1Ev kind:function(arm,size=0x98) addr:0x0217a574 weak
-_ZN18UnkStruct_0217babcD0Ev kind:function(arm,size=0xa0) addr:0x0217a60c weak
-_ZN18UnkStruct_0217babc19func_ov082_0217a6acEv kind:function(arm,size=0x214) addr:0x0217a6ac
-_ZN18UnkStruct_0217babc23AdvanceVisualsAfterMoveEv kind:function(arm,size=0x1ec) addr:0x0217a8c0
-_ZN18UnkStruct_0217babc13IsOutsideViewEv kind:function(arm,size=0x28) addr:0x0217aaac
-_ZN18UnkStruct_0217babc7ReleaseEv kind:function(arm,size=0x8) addr:0x0217aad4
-_ZN18UnkStruct_0217babc18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x0217aadc
-_ZN18UnkStruct_0217babc10DrawObjectEv kind:function(arm,size=0x274) addr:0x0217aae0
-_ZN18UnkStruct_0217babc12ReactToStompEv kind:function(arm,size=0x54) addr:0x0217ad54
-_ZN18UnkStruct_0217babc19func_ov082_0217ada8EP14ReactiveObject kind:function(arm,size=0x8c) addr:0x0217ada8
-_ZN18UnkStruct_0217babc24ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function(arm,size=0x94) addr:0x0217ae34
-_ZN18UnkStruct_0217babc18AdvanceNormalStateEv kind:function(arm,size=0x2c) addr:0x0217aec8
-_ZN18UnkStruct_0217babc15TryInitOnCreateEv kind:function(arm,size=0x138) addr:0x0217aef4
-_ZN18UnkStruct_0217babc30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x90) addr:0x0217b02c
+_ZN5GabonD1Ev kind:function(arm,size=0x98) addr:0x0217a574 weak
+_ZN5GabonD0Ev kind:function(arm,size=0xa0) addr:0x0217a60c weak
+_ZN5Gabon28RequestEndIfEveryPartOutsideEv kind:function(arm,size=0x214) addr:0x0217a6ac
+_ZN5Gabon23AdvanceVisualsAfterMoveEv kind:function(arm,size=0x1ec) addr:0x0217a8c0
+_ZN5Gabon13IsOutsideViewEv kind:function(arm,size=0x28) addr:0x0217aaac
+_ZN5Gabon7ReleaseEv kind:function(arm,size=0x8) addr:0x0217aad4
+_ZN5Gabon18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x0217aadc
+_ZN5Gabon10DrawObjectEv kind:function(arm,size=0x274) addr:0x0217aae0
+_ZN5Gabon12ReactToStompEv kind:function(arm,size=0x54) addr:0x0217ad54
+_ZN5Gabon27TryResolveContactAndReflectEP14ReactiveObject kind:function(arm,size=0x8c) addr:0x0217ada8
+_ZN5Gabon24ResolveContactWithPlayerEP8ColliderP14ReactiveObject kind:function(arm,size=0x94) addr:0x0217ae34
+_ZN5Gabon18AdvanceNormalStateEv kind:function(arm,size=0x2c) addr:0x0217aec8
+_ZN5Gabon15TryInitOnCreateEv kind:function(arm,size=0x138) addr:0x0217aef4
+_ZN5Gabon30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x90) addr:0x0217b02c
 _Z31LoadGabonFilesAndIYukidamaNsbmdv kind:function(arm,size=0x44) addr:0x0217b0bc
-_ZN18UnkStruct_0217babc19func_ov082_0217b100Ev kind:function(arm,size=0x194) addr:0x0217b100
-_ZN18UnkStruct_0217babc19func_ov082_0217b294Ev kind:function(arm,size=0xf8) addr:0x0217b294
-_ZN18UnkStruct_0217babc19func_ov082_0217b38cEv kind:function(arm,size=0x174) addr:0x0217b38c
-_ZN18UnkStruct_0217babc19func_ov082_0217b500Ev kind:function(arm,size=0xfc) addr:0x0217b500
-_ZN18UnkStruct_0217babc19func_ov082_0217b5fcEv kind:function(arm,size=0x108) addr:0x0217b5fc
-_ZN18UnkStruct_0217babc18AdvanceCurrentFuncEv kind:function(arm,size=0x3c) addr:0x0217b704
-_ZN18UnkStruct_0217babc14SetCurrentFuncEMS_FivE kind:function(arm,size=0xac) addr:0x0217b740
-_Z19func_ov082_0217b7ecv kind:function(arm,size=0x6c) addr:0x0217b7ec
+_ZN5Gabon27AdvanceThrowProjectileStateEv kind:function(arm,size=0x194) addr:0x0217b100
+_ZN5Gabon27AdvanceCarryProjectileStateEv kind:function(arm,size=0xf8) addr:0x0217b294
+_ZN5Gabon28AdvanceProjectileFlightStateEv kind:function(arm,size=0x174) addr:0x0217b38c
+_ZN5Gabon16AdvanceTurnStateEv kind:function(arm,size=0xfc) addr:0x0217b500
+_ZN5Gabon31AdvanceHoldThenProjectileFlightEv kind:function(arm,size=0x108) addr:0x0217b5fc
+_ZN5Gabon18AdvanceCurrentFuncEv kind:function(arm,size=0x3c) addr:0x0217b704
+_ZN5Gabon14SetCurrentFuncEMS_FivE kind:function(arm,size=0xac) addr:0x0217b740
+_Z11CreateGabonv kind:function(arm,size=0x6c) addr:0x0217b7ec
 data_ov082_0217b858 kind:data(any) addr:0x0217b858
 data_ov082_0217b868 kind:data(any) addr:0x0217b868
 data_ov082_0217b878 kind:data(any) addr:0x0217b878
 data_ov082_0217b888 kind:data(word[7]) addr:0x0217b888
-data_ov082_0217b8a4 kind:data(any) addr:0x0217b8a4
-data_ov082_0217b8a8 kind:data(any) addr:0x0217b8a8
-data_ov082_0217b8b0 kind:data(any) addr:0x0217b8b0
-data_ov082_0217b8b8 kind:data(any) addr:0x0217b8b8
-data_ov082_0217b8c0 kind:data(any) addr:0x0217b8c0
-data_ov082_0217b8cc kind:data(any) addr:0x0217b8cc
-data_ov082_0217b8d8 kind:data(any) addr:0x0217b8d8
-data_ov082_0217b8e4 kind:data(any) addr:0x0217b8e4
-data_ov082_0217b8f0 kind:data(any) addr:0x0217b8f0
+gGabonYawByFacing kind:data(any) addr:0x0217b8a4
+gGabonCarriedNodeByFacing kind:data(any) addr:0x0217b8a8
+gGabonFlightVelocityXByFacing kind:data(any) addr:0x0217b8b0
+gGabonThrowVelocityXByFacing kind:data(any) addr:0x0217b8b8
+gGabonCarriedNodeOffset kind:data(any) addr:0x0217b8c0
+gGabonUndersideBounds kind:data(any) addr:0x0217b8cc
+gGabonTopBounds kind:data(any) addr:0x0217b8d8
+gGabonSideBounds kind:data(any) addr:0x0217b8e4
+gGabonColliderParams kind:data(any) addr:0x0217b8f0
 @3453 kind:data(any) addr:0x0217b920 local
 data_ov082_0217b928 kind:data(any) addr:0x0217b928 ambiguous
 @2526 kind:data(any) addr:0x0217ba48 local
@@ -67,6 +67,6 @@ data_ov082_0217b928 kind:data(any) addr:0x0217b928 ambiguous
 @2360 kind:data(any) addr:0x0217ba90 local
 @2343 kind:data(any) addr:0x0217ba98 local
 @2339 kind:data(any) addr:0x0217baa0 local
-data_ov082_0217baa8 kind:data(any) addr:0x0217baa8 ambiguous
+gGabonRecord kind:data(any) addr:0x0217baa8 ambiguous
 _ZTV9IYukidama kind:data(word[69]) addr:0x0217b934
-_ZTV18UnkStruct_0217babc kind:data(word[69]) addr:0x0217bab4
+_ZTV5Gabon kind:data(word[69]) addr:0x0217bab4
