@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "sub_bg2_control.h"
 #include "main/unk_types.h"
 #include "ov127/code_0209ce28_ov127.h"
 #include "code_0205d4b0.h"
@@ -606,19 +607,6 @@ public:
 
     /* 20f */ u8 pad_20f[0x1];
     /* 210 */ s16 mUnk_210;
-};
-
-union SubBg2Control {
-    u16 mRaw;
-    struct {
-        u16 mUnk_00 : 2;
-        u16 mUnk_02 : 4;
-        u16 mUnk_06 : 1;
-        u16 mUnk_07 : 1;
-        u16 mUnk_08 : 5;
-        u16 mUnk_0d : 1;
-        u16 mUnk_0e : 2;
-    };
 };
 
 class RoundCountButton : public MovingWidget {

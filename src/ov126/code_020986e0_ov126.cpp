@@ -436,8 +436,8 @@ void BgVBlankWriter::RequestVBlankWrite(s32 a) {
     mSubBgPalette = LoadFileToHeapAndStoreCache(0xc809);
 }
 
-static inline Unk020995dcA func_ov126_020995dc_inline() {
-    volatile Unk020995dcA &v1 = *(volatile Unk020995dcA *) &reg_G2S_DB_BG2CNT;
+static inline SubBg2Control func_ov126_020995dc_inline() {
+    volatile SubBg2Control &v1 = *(volatile SubBg2Control *) &reg_G2S_DB_BG2CNT;
     return v1;
 }
 
@@ -447,7 +447,7 @@ s32 BgVBlankWriter::TryContinueVBlankWrite() {
             CopyBgPalettesAndFlush();
             UploadSubBgPalette();
         case BG_VBLANK_WRITE_SAVE_CONTROL:
-            Unk020995dcA v1 = func_ov126_020995dc_inline();
+            SubBg2Control v1 = func_ov126_020995dc_inline();
             mSavedSubBg2Control = v1;
             reg_G2S_DB_BG2CNT =
                 mSavedSubBg2Control.mUnk_07 << 7 | reg_G2S_DB_BG2CNT & 0x43 | 0x600 | mSavedSubBg2Control.mUnk_02 << 2;

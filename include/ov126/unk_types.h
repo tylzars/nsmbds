@@ -1,25 +1,13 @@
 #pragma once
 
 #include "types.h"
+#include "sub_bg2_control.h"
 #include "main/code_020030d8.h"
 #include "main/code_020249dc.h"
 #include "ov130/unk_types.h"
 #include "main/code_02023acc.h"
 
 class PlainEntryPickScreen;
-
-union Unk020995dcA {
-    u16 mRaw;
-    struct {
-        u16 mUnk_00 : 2;
-        u16 mUnk_02 : 4;
-        u16 mUnk_06 : 1;
-        u16 mUnk_07 : 1;
-        u16 mUnk_08 : 5;
-        u16 mUnk_0d : 1;
-        u16 mUnk_0e : 2;
-    };
-};
 
 // PlainEntryTab: one of the four strips of PlainEntryPickScreen that slide in from the left; the touched strip becomes
 // the selected entry.
@@ -98,7 +86,7 @@ public:
     void UploadSubBgPalette();
 
     /* 004 */ u8 mSavedBgPalettes[0x400];
-    /* 404 */ Unk020995dcA mSavedSubBg2Control;
+    /* 404 */ SubBg2Control mSavedSubBg2Control;
     /* 406 */ u8 pad_406[2];
     /* 408 */ void *mSubBgPalette;
     /* 40c */ s32 mNextWrite;
