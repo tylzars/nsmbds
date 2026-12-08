@@ -327,7 +327,7 @@ BOOL VPakkun::func_ov032_02142938(s32 a) {
     PlaneVector v1;
     if (mCurrentFuncStep == 0) {
         mVPakkunNsbmdAndNsbca.StartAnimation(data_ov032_02143860[mUnk_596], 0x40000000, -0x1000, 0);
-        mVPakkunNsbmdAndNsbca.mUnk_90.mUnk_04 = (u16) (mVPakkunNsbmdAndNsbca.mUnk_90.func_0201fe88() - 1) << 12;
+        mVPakkunNsbmdAndNsbca.mUnk_90.mUnk_04 = (u16) (mVPakkunNsbmdAndNsbca.mUnk_90.GetFrameCount() - 1) << 12;
         u8 v2 = mUnk_598;
         if ((v2 & 2) != 0) {
             mVelocity.x = -data_ov032_02143868[v2 & 1];

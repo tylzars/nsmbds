@@ -79,14 +79,14 @@ s32 PendulumChain::TryInitOnCreate() {
             v6 = 0;
         }
     }
-    mSegmentChain.func_02019fb0(this, mFirstLength, mSecondLength, mThirdLength, 0, 0, 0, 0, NULL, 1, v6);
+    mSegmentChain.SetupLine(this, mFirstLength, mSecondLength, mThirdLength, 0, 0, 0, 0, NULL, 1, v6);
     mSegmentChain.AddToList();
     mUnk_730 = 0;
     UnkStruct_020030d8 pointOffset;
     ResetPointsAndLengths();
     s32 segmentIndex;
     for (segmentIndex = 0; segmentIndex < 3; segmentIndex++) {
-        pointOffset = ComputePairDifference(&mSegmentChain.mUnk_28[segmentIndex + 1], &mSegmentChain.mUnk_28[0].mX);
+        pointOffset = ComputePairDifference(&mSegmentChain.mPoints[segmentIndex + 1], &mSegmentChain.mPoints[0].mX);
         SetPointOffset(&pointOffset, segmentIndex + 1);
         SetSegmentLength(mSegmentChain.mLengths[segmentIndex], segmentIndex);
     }
@@ -114,7 +114,7 @@ s32 PendulumChain::DrawObject() {
 }
 
 BOOL PendulumChain::AdvanceNormalState() {
-    if (mSegmentChain.mUnk_10 == NULL) {
+    if (mSegmentChain.mFirstRider == NULL) {
         if (RequestEndIfOutOfBounds(0)) {
             return TRUE;
         }
@@ -126,7 +126,7 @@ BOOL PendulumChain::AdvanceNormalState() {
     mSegmentChain.mUnk_1e = mPhase;
     mSegmentChain.SetAngles(mRotation.mAngleZ, mAngleHistory[(mHistoryIndex - 12) & 0x1f],
                             mAngleHistory[(mHistoryIndex - 24) & 0x1f]);
-    mSegmentChain.func_02019e18();
+    mSegmentChain.UpdateLine();
     BOOL peakReached = FALSE;
     s32 phase = mPhase;
     if (phase > 0) {
@@ -145,7 +145,7 @@ BOOL PendulumChain::AdvanceNormalState() {
     UnkStruct_020030d8 pointOffset;
     s32 segmentIndex;
     for (segmentIndex = 0; segmentIndex < 3; segmentIndex++) {
-        pointOffset = ComputePairDifference(&mSegmentChain.mUnk_28[segmentIndex + 1], &mSegmentChain.mUnk_28[0].mX);
+        pointOffset = ComputePairDifference(&mSegmentChain.mPoints[segmentIndex + 1], &mSegmentChain.mPoints[0].mX);
         SetPointOffset(&pointOffset, segmentIndex + 1);
         SetSegmentLength(mSegmentChain.mLengths[segmentIndex], segmentIndex);
     }
@@ -164,8 +164,8 @@ BOOL PendulumChain::AdvanceNormalState() {
         }
         if (volume > 0) {
             Vector soundPos;
-            soundPos.x = mSegmentChain.mUnk_28[1].mX;
-            soundPos.y = mSegmentChain.mUnk_28[1].mY;
+            soundPos.x = mSegmentChain.mPoints[1].mX;
+            soundPos.y = mSegmentChain.mPoints[1].mY;
             soundPos.z = 0;
             StartSoundIdWithVolume(3, &soundPos, (u8) volume);
         }
@@ -174,7 +174,7 @@ BOOL PendulumChain::AdvanceNormalState() {
 }
 
 s32 PendulumChain::AdvanceFixedAmplitude() {
-    LineRider *riderPtr = mSegmentChain.mUnk_10;
+    LineRider *riderPtr = mSegmentChain.mFirstRider;
     s32 deepestRider = 0;
     s32 riderCount = 0;
     if (riderPtr != NULL) {
@@ -196,7 +196,7 @@ s32 PendulumChain::AdvanceFixedAmplitude() {
 void PendulumChain::RefreshAmplitudeFromRider() {
     s32 angle = mRotation.mAngleZ;
     s32 impulse = MUL_FIXED12_ROUNDED(
-        MUL_FIXED12_ROUNDED(mSegmentChain.mUnk_18, data_02080304[((u16) angle >> 4) * 2 + 1]), 0x500);
+        MUL_FIXED12_ROUNDED(mSegmentChain.mRiderMoveSpeed, data_02080304[((u16) angle >> 4) * 2 + 1]), 0x500);
     s32 remainingRange = 0x2000;
     remainingRange -= mAmplitude;
     if (remainingRange < 0) {
@@ -241,7 +241,7 @@ s32 PendulumChain::AdvanceRiderDriven() {
     deepestRider = 0;
     direction = 0;
     riderCount = 0;
-    LineRider *riderPtr = mSegmentChain.mUnk_10;
+    LineRider *riderPtr = mSegmentChain.mFirstRider;
     if (riderPtr != NULL) {
         for (; riderPtr != NULL; riderPtr = riderPtr->mNext) {
             ownerSlot = riderPtr->mObject->mOwnerSlot;

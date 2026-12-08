@@ -3904,7 +3904,7 @@ void KoopaNew::StartMoveAnimationReversed() {
     u16 paramsByKind[3] = {gMoveAnimationReversedSpeedByKind[0], gMoveAnimationReversedSpeedByKind[1],
                            gMoveAnimationReversedSpeedByKind[2]};
     s32 kind = mKind;
-    u32 frameCount = mBodyModel.mFrameIndexCounter.func_0201fe88();
+    u32 frameCount = mBodyModel.mFrameIndexCounter.GetFrameCount();
     mBodyModel.StartAnimationBlend(indicesByKind[kind], 10, 0, -paramsByKind[kind], (u16) (frameCount - 1));
 }
 

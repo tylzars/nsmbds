@@ -21,5 +21,5 @@ BOOL func_ov000_020a4328(s32 a, s32 b, s32 c, s32 d);
 BOOL func_ov000_020a4344(Collider *a, Collider *b);
 void InitColliderList(void);
 void func_ov000_020a489c(void);
-BOOL func_ov000_020a48b8(u32 a, s32 b, s32 c);
+BOOL IsTileRunKind(u32 tileValue, s32 b, s32 c);
 void WriteTileRun(s32 columnPosition, s32 rowPosition, s32 tileCount, s32 kind, s32 setIndex);

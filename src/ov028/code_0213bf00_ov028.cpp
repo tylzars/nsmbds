@@ -1338,8 +1338,8 @@ BOOL KoopaJr::AdvanceGuardEnd() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mModel.mUnk_90.mUnk_08 = data_ov028_02140f58[mKind];
-        mModel.mUnk_90.mUnk_04 = mModel.mUnk_90.func_0201fe88() << 12;
-        mGuardRepeatFrame = mModel.mUnk_90.func_0201fe88() - 0x5000;
+        mModel.mUnk_90.mUnk_04 = mModel.mUnk_90.GetFrameCount() << 12;
+        mGuardRepeatFrame = mModel.mUnk_90.GetFrameCount() - 0x5000;
         StartSoundId(0x3b, &mPos);
     } else if (mCurrentFuncStep == -1) {
         s32 v7 = MUL_FIXED12_ROUNDED(mRotation.mAngleY, 0x800);
@@ -1391,7 +1391,7 @@ BOOL KoopaJr::AdvanceGuardEnd() {
             }
             if (v6 <= 0x18 && (v5->mMainTileContact.mContactFlags & 0x1f40) == 0) {
                 SetCurrentFunc(&data_ov028_02141598);
-                mModel.mUnk_90.mUnk_04 = mModel.mUnk_90.func_0201fe88() << 12;
+                mModel.mUnk_90.mUnk_04 = mModel.mUnk_90.GetFrameCount() << 12;
             }
         }
         if (v2 < 0x7000) {
@@ -1611,7 +1611,7 @@ BOOL KoopaJr::AdvanceDefeatGroundContacts() {
                 } else {
                     mVelocity.y = 0x800;
                     mEndStep = 2;
-                    mModel.mUnk_90.func_0201fe74(0x40000000);
+                    mModel.mUnk_90.ReplaceClampBits(0x40000000);
                 }
                 if (mScripted != 0) {
                     mEndStep = 3;

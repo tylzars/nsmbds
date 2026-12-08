@@ -31,9 +31,9 @@ static inline BOOL func_ov097_021872d0_inline2(ReactiveObject *a) {
     return a->mGroup == 2;
 }
 
-inline UnkStruct_02019c18::UnkStruct_02019c18() {}
+inline StraightLine::StraightLine() {}
 
-inline UnkStruct_02019c18::~UnkStruct_02019c18() {}
+inline StraightLine::~StraightLine() {}
 
 Process *func_ov097_021875c0(void) {
     return new UnkStruct_02188984();

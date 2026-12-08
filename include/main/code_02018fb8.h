@@ -78,7 +78,7 @@ public:
     void func_ov034_02142104(u32 b, u32 c);
     void func_ov071_02178678(u32 b, s32 c);
 
-    /* 90 */ UnkStruct_0201fe74 mUnk_90;
+    /* 90 */ FrameCounter mUnk_90;
     /* 9c */ NNSG3dResFileHeader *mUnk_9c;
     /* a0 */ NNSG3dAnmObj *mUnk_a0;
     /* a4 */ s32 mUnk_a4;
@@ -102,7 +102,7 @@ public:
 
     /* 18 */ s32 mUnk_18;
     /* 1c */ u16 mUnk_1c;
-    /* 20 */ UnkStruct_0201fe74 mUnk_20;
+    /* 20 */ FrameCounter mUnk_20;
 };
 
 class UnkStruct_02018b68 {
@@ -137,7 +137,7 @@ public:
     void AdvanceAnimationBlend();
     void StartAnimationBlend(s32 a, s32 b, s32 c, s32 d, u16 e);
 
-    /* 90 */ UnkStruct_0201fe74 mFrameIndexCounter;
+    /* 90 */ FrameCounter mFrameIndexCounter;
     /* 9c */ NNSG3dResFileHeader *mAnimationFile;
     /* a0 */ Unk02018fb8B mAnimationEntries[2];
     /* b0 */ s32 mAnimationIndex;

@@ -913,31 +913,31 @@ _ZN18UnkStruct_02019bc8D2Ev kind:function(arm,size=0x10) addr:0x02019bc8
 _ZN18UnkStruct_02019bc8D0Ev kind:function(arm,size=0x20) addr:0x02019bd8
 _ZN18UnkStruct_02019bc8D1Ev kind:function(arm,size=0x10) addr:0x02019bf8
 _ZN18UnkStruct_02019bc8C2Ev kind:function(arm,size=0x10) addr:0x02019c08
-_ZN18UnkStruct_02019c18D1Ev kind:function(arm,size=0x34) addr:0x02019c18 weak
-_ZN18UnkStruct_02019c18D0Ev kind:function(arm,size=0x3c) addr:0x02019c4c weak
+_ZN12StraightLineD1Ev kind:function(arm,size=0x34) addr:0x02019c18 weak
+_ZN12StraightLineD0Ev kind:function(arm,size=0x3c) addr:0x02019c4c weak
 _ZN18UnkStruct_02019c88D1Ev kind:function(arm,size=0x3c) addr:0x02019c88 weak
 _ZN18UnkStruct_02019c88D0Ev kind:function(arm,size=0x44) addr:0x02019cc4 weak
 _ZN18UnkStruct_02019c888GetAngleEv kind:function(arm,size=0x8) addr:0x02019d08
-_ZN18UnkStruct_02019c188GetAngleEv kind:function(arm,size=0x8) addr:0x02019d10
-_ZN18UnkStruct_0201a5248GetAngleEv kind:function(arm,size=0x8) addr:0x02019d18
-_ZN18UnkStruct_02019c8813func_02019d20Ev kind:function(arm,size=0xf8) addr:0x02019d20
-_ZN18UnkStruct_02019c8813func_02019e18Ev kind:function(arm,size=0xd0) addr:0x02019e18
+_ZN12StraightLine8GetAngleEv kind:function(arm,size=0x8) addr:0x02019d10
+_ZN4Line8GetAngleEv kind:function(arm,size=0x8) addr:0x02019d18
+_ZN18UnkStruct_02019c8811CarryRidersEv kind:function(arm,size=0xf8) addr:0x02019d20
+_ZN18UnkStruct_02019c8810UpdateLineEv kind:function(arm,size=0xd0) addr:0x02019e18
 _ZN18UnkStruct_02019c8815GetAngleAtIndexEj kind:function(arm,size=0xc) addr:0x02019ee8
 _ZN18UnkStruct_02019c889SetAnglesEsss kind:function(arm,size=0x10) addr:0x02019ef4
 _ZN18UnkStruct_02019c8812WriteLengthsEiiiP11PlaneVector kind:function(arm,size=0xac) addr:0x02019f04
-_ZN18UnkStruct_02019c8813func_02019fb0EP18UnkStruct_020a0edciiissshP11PlaneVectorhh kind:function(arm,size=0x70) addr:0x02019fb0
-_ZN18UnkStruct_02019c1813func_0201a020Es kind:function(arm,size=0x14) addr:0x0201a020
-_ZN18UnkStruct_02019c1813func_0201a034EP9LineRider kind:function(arm,size=0xb0) addr:0x0201a034
-_ZN18UnkStruct_02019c1813func_0201a0e4Ev kind:function(arm,size=0x118) addr:0x0201a0e4
-_ZN18UnkStruct_02019c1813func_0201a1fcEv kind:function(arm,size=0xfc) addr:0x0201a1fc
-_ZN18UnkStruct_02019c1813func_0201a2f8EP18UnkStruct_020a0edciiiishP6Vectorhh kind:function(arm,size=0xec) addr:0x0201a2f8
-_ZN18UnkStruct_0201a52414RemoveFromListEv kind:function(arm,size=0x64) addr:0x0201a3e4
-_ZN18UnkStruct_0201a5249AddToListEv kind:function(arm,size=0x58) addr:0x0201a448
-_ZN18UnkStruct_0201a52413func_0201a4a0Ev kind:function(arm,size=0x1c) addr:0x0201a4a0
-_ZN18UnkStruct_0201a524D2Ev kind:function(arm,size=0x20) addr:0x0201a4bc
-_ZN18UnkStruct_0201a524D0Ev kind:function(arm,size=0x28) addr:0x0201a4dc
-_ZN18UnkStruct_0201a524D1Ev kind:function(arm,size=0x20) addr:0x0201a504
-_ZN18UnkStruct_0201a524C2Ev kind:function(arm,size=0x20) addr:0x0201a524
+_ZN18UnkStruct_02019c889SetupLineEP18UnkStruct_020a0edciiissshP11PlaneVectorhh kind:function(arm,size=0x70) addr:0x02019fb0
+_ZN12StraightLine13func_0201a020Es kind:function(arm,size=0x14) addr:0x0201a020
+_ZN12StraightLine10CarryRiderEP9LineRider kind:function(arm,size=0xb0) addr:0x0201a034
+_ZN12StraightLine11CarryRidersEv kind:function(arm,size=0x118) addr:0x0201a0e4
+_ZN12StraightLine10UpdateLineEv kind:function(arm,size=0xfc) addr:0x0201a1fc
+_ZN12StraightLine9SetupLineEP18UnkStruct_020a0edciiiishP6Vectorhh kind:function(arm,size=0xec) addr:0x0201a2f8
+_ZN4Line14RemoveFromListEv kind:function(arm,size=0x64) addr:0x0201a3e4
+_ZN4Line9AddToListEv kind:function(arm,size=0x58) addr:0x0201a448
+_ZN4Line10ClearLinksEv kind:function(arm,size=0x1c) addr:0x0201a4a0
+_ZN4LineD2Ev kind:function(arm,size=0x20) addr:0x0201a4bc
+_ZN4LineD0Ev kind:function(arm,size=0x28) addr:0x0201a4dc
+_ZN4LineD1Ev kind:function(arm,size=0x20) addr:0x0201a504
+_ZN4LineC2Ev kind:function(arm,size=0x20) addr:0x0201a524
 _ZN9LineRider12GetLineAngleEv kind:function(arm,size=0x90) addr:0x0201a544
 _ZN9LineRider14RemoveFromLineEv kind:function(arm,size=0x5c) addr:0x0201a5d4
 _ZN9LineRider25AdvanceAlongSegmentedLineEi kind:function(arm,size=0xc0) addr:0x0201a630
@@ -1079,12 +1079,12 @@ _Z13func_0201f60ci kind:function(arm,size=0x18) addr:0x0201f60c
 _Z13func_0201f624ii kind:function(arm,size=0x50c) addr:0x0201f624
 _Z13func_0201fb30i kind:function(arm,size=0xcc) addr:0x0201fb30
 _Z13func_0201fbfci kind:function(arm,size=0x120) addr:0x0201fbfc
-_ZN18UnkStruct_0201fe7413func_0201fd1cEi kind:function(arm,size=0x118) addr:0x0201fd1c
-_ZN18UnkStruct_0201fe7413func_0201fe34Ev kind:function(arm,size=0x40) addr:0x0201fe34
-_ZN18UnkStruct_0201fe7413func_0201fe74Ej kind:function(arm,size=0x14) addr:0x0201fe74
-_ZN18UnkStruct_0201fe7413func_0201fe88Ev kind:function(arm,size=0x14) addr:0x0201fe88
-_ZN18UnkStruct_0201fe7417ResetFrameCounterEjjit kind:function(arm,size=0x1c) addr:0x0201fe9c
-_ZN18UnkStruct_0201fe7413func_0201feb8Ev kind:function(arm,size=0x68) addr:0x0201feb8
+_ZN12FrameCounter13func_0201fd1cEi kind:function(arm,size=0x118) addr:0x0201fd1c
+_ZN12FrameCounter13func_0201fe34Ev kind:function(arm,size=0x40) addr:0x0201fe34
+_ZN12FrameCounter16ReplaceClampBitsEj kind:function(arm,size=0x14) addr:0x0201fe74
+_ZN12FrameCounter13GetFrameCountEv kind:function(arm,size=0x14) addr:0x0201fe88
+_ZN12FrameCounter17ResetFrameCounterEjjit kind:function(arm,size=0x1c) addr:0x0201fe9c
+_ZN12FrameCounter13func_0201feb8Ev kind:function(arm,size=0x68) addr:0x0201feb8
 _ZN18UnkStruct_0201ff20D1Ev kind:function(arm,size=0x20) addr:0x0201ff20 weak
 _ZN18UnkStruct_0201ff20D0Ev kind:function(arm,size=0x28) addr:0x0201ff40 weak
 _ZN18UnkStruct_020a0edc7SetPosXEi kind:function(arm,size=0x8) addr:0x0201ff68
@@ -1737,8 +1737,8 @@ _ZTV18UnkStruct_02019948 kind:data(word[8]) addr:0x0203c514
 @819 kind:data(any) addr:0x0203c544 local
 @821 kind:data(any) addr:0x0203c54c local
 _ZTV18UnkStruct_02019c88 kind:data(any) addr:0x0203c554
-_ZTV18UnkStruct_02019c18 kind:data(any) addr:0x0203c568
-_ZTV18UnkStruct_0201a524 kind:data(word[5]) addr:0x0203c57c
+_ZTV12StraightLine kind:data(any) addr:0x0203c568
+_ZTV4Line kind:data(word[5]) addr:0x0203c57c
 @2014 kind:data(any) addr:0x0203c590 local
 @2016 kind:data(any) addr:0x0203c598 local
 @2026 kind:data(any) addr:0x0203c5a0 local

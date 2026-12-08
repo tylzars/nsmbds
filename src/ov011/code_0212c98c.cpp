@@ -386,7 +386,7 @@ void CharacterModel::StartBodyAnimation(Unk02018e74A *animation, s32 blendFrames
     NNSG3dAnmObj *animationObject;
 
     if (mBodyAnimation == animation) {
-        mBodyFrameCounter.func_0201fe74(counterFlags);
+        mBodyFrameCounter.ReplaceClampBits(counterFlags);
         mBodyFrameCounter.mUnk_08 = speed;
     } else {
         bodyModel = mModelSets[mBodyIndex].mUnk_00;
@@ -488,7 +488,7 @@ s32 CharacterModel::GetAnimationFrameIndexFixed() {
 }
 
 u32 CharacterModel::GetAnimationFrameCount() {
-    return mBodyFrameCounter.func_0201fe88();
+    return mBodyFrameCounter.GetFrameCount();
 }
 
 void CharacterModel::SetAnimationSpeed(s32 speed) {
@@ -507,7 +507,7 @@ void CharacterModel::StartOverlayAnimation(Unk02018e74A *animation, u32 counterF
     NNSG3dResMdl *modelRes;
 
     if (mOverlayAnimation == animation) {
-        mOverlayFrameCounter.func_0201fe74(counterFlags);
+        mOverlayFrameCounter.ReplaceClampBits(counterFlags);
         mOverlayFrameCounter.mUnk_08 = speed;
         return;
     }

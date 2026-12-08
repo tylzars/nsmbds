@@ -90,7 +90,7 @@ public:
     void StartAnm(NNSG3dResFileHeader *a, s32 b, u32 c, s32 d, u16 e);
     BOOL TryInitModelAndAnm(NNSG3dResFileHeader *a, NNSG3dResFileHeader *b, u32 c, s32 d, s32 e);
 
-    /* 90 */ UnkStruct_0201fe74 mUnk_90;
+    /* 90 */ FrameCounter mUnk_90;
     /* 9c */ NNSG3dAnmObj *mAnimationObject;
     /* a0 */ Unk02018e74A *mUnk_a0;
     /* a4 */ NNSG3dResFileHeader *mUnk_a4;
@@ -122,7 +122,7 @@ public:
     void AddAnimationObjectEntry(Unk0212509cB *a);
     BOOL TryInitModelAndAnmEntries(NNSG3dResFileHeader *a, void *b, u32 c, s32 d, s32 e);
 
-    /* 90 */ UnkStruct_0201fe74 mUnk_90;
+    /* 90 */ FrameCounter mUnk_90;
     /* 9c */ void *mUnk_9c;
     /* a0 */ Unk02018e74A *mUnk_a0;
     /* a4 */ Unk02018e74A *mUnk_a4;

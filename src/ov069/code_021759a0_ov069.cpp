@@ -555,7 +555,7 @@ BOOL Gorem::AdvanceCrouchThenLeap() {
         mModel.StartAnimation(3, 0x40000000, 0x800, 0);
         mUnk_702 = 0;
         if (mPlayerContactTimer == 0) {
-            mModel.mUnk_90.mUnk_04 = mModel.mUnk_90.func_0201fe88() << 12;
+            mModel.mUnk_90.mUnk_04 = mModel.mUnk_90.GetFrameCount() << 12;
             mUnk_702 = 1;
         }
         RefreshHeadBoundsFromNode();
@@ -809,7 +809,7 @@ BOOL Gorem::AdvanceReverseAnimation() {
     if (step == 0) {
         mCurrentFuncStep = step + 1;
         mVelocity.x = 0;
-        mModel.StartAnimation(3, 0x40000000, -0x800, mModel.mUnk_90.func_0201fe88());
+        mModel.StartAnimation(3, 0x40000000, -0x800, mModel.mUnk_90.GetFrameCount());
         mColliderBox.mFlags = 0;
         mColliderBox.mFirst = (((s64) mScale.y * 0x8000 + 0x800) >> 12);
         mColliderBox.mSecond = (((s64) mScale.x * 0x8000 + 0x800) >> 12);

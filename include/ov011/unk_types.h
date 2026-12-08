@@ -42,7 +42,7 @@ public:
     /* 94 */ UnkStruct_02018f28 mAnimation;
     /* ac */ s32 mUnk_ac;
     /* b0 */ u16 mUnk_b0;
-    /* b4 */ UnkStruct_0201fe74 mFrameCounter;
+    /* b4 */ FrameCounter mFrameCounter;
     /* c0 */ u8 mTableIndex;
     /* c1 */ s8 mKind;
 };
@@ -98,10 +98,10 @@ public:
     /* 01c */ u16 *mSavedMapData;
     /* 020 */ Unk02018e74A *mPartAnimation;
     /* 024 */ NNSG3dAnmObj *mPartAnimationObject;
-    /* 028 */ UnkStruct_0201fe74 mBodyFrameCounter;
-    /* 034 */ UnkStruct_0201fe74 mOverlayFrameCounter;
+    /* 028 */ FrameCounter mBodyFrameCounter;
+    /* 034 */ FrameCounter mOverlayFrameCounter;
     /* 040 */ Unk0212db78A mModelSets[2];
-    /* 068 */ UnkStruct_0201fe74 mPartFrameCounter;
+    /* 068 */ FrameCounter mPartFrameCounter;
     /* 074 */ CapModel mCapModel;
     /* 138 */ ShellModel mShellModel;
     /* 1cc */ MtxFx43 mNodeMatrices[10];

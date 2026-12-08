@@ -408,7 +408,7 @@ s32 WorldMap::TryInitOnCreate() {
     mCursorReversed = 0;
     mCursorFrame = 0;
     if ((data_ov008_020ee424[data_02088bdc.mUnk_28].mUnk_00->mUnk_02 & 0x40) != 0) {
-        mCursorFrame = mPlayerCursorNsbmdAndMoveNsbca.mUnk_90.func_0201fe88() << 12;
+        mCursorFrame = mPlayerCursorNsbmdAndMoveNsbca.mUnk_90.GetFrameCount() << 12;
     }
     mCharacterAnimationSpeed = 0x2e20;
     mAnimationFreezeFlags = 0;
@@ -444,7 +444,7 @@ s32 WorldMap::TryInitOnCreate() {
             mRoamingReversedOrAbsent[v3] = 0;
             mRoamingFrame[v3] = 0;
             if ((data_ov008_020ee424[v5].mUnk_00->mUnk_02 & 0x40) != 0) {
-                mRoamingFrame[v3] = mRoamingCursorNsbmdAndMoveNsbca[v3].mUnk_90.func_0201fe88() << 12;
+                mRoamingFrame[v3] = mRoamingCursorNsbmdAndMoveNsbca[v3].mUnk_90.GetFrameCount() << 12;
             }
             mRoamingEndFrame[v3] = mRoamingFrame[v3];
             mIsRoamingMoving[v3] = 0;
@@ -614,7 +614,7 @@ s32 WorldMap::TryInitOnCreate() {
         mBridgePos.z = 0;
         mBridgeNsbmdAndNsbca.StartAnimation(0, 0x40000000, 0x1000, 0);
         if ((u8) (data_02088bdc.mUnk_70.mUnk_00[7][6] & 0x40) != 0) {
-            mBridgeNsbmdAndNsbca.mUnk_90.mUnk_04 = mBridgeNsbmdAndNsbca.mUnk_90.func_0201fe88() << 12;
+            mBridgeNsbmdAndNsbca.mUnk_90.mUnk_04 = mBridgeNsbmdAndNsbca.mUnk_90.GetFrameCount() << 12;
         }
         v3 = 0;
         if ((u8) (data_02088bdc.mUnk_70.mUnk_00[7][6] & 0x80) != 0) {
@@ -1364,11 +1364,11 @@ void WorldMap::EnterTravel() {
     }
     mPlayerCursorNsbmdAndMoveNsbca.StartAnimation(data_ov008_020ee3b4[v1].mUnk_00, 0x40000000, 0x1000, 0);
     if (mCursorReversed != 0) {
-        mCursorFrame = mPlayerCursorNsbmdAndMoveNsbca.mUnk_90.func_0201fe88() << 12;
+        mCursorFrame = mPlayerCursorNsbmdAndMoveNsbca.mUnk_90.GetFrameCount() << 12;
         mCursorEndFrame = 0;
     } else {
         mCursorFrame = 0;
-        mCursorEndFrame = mPlayerCursorNsbmdAndMoveNsbca.mUnk_90.func_0201fe88() << 12;
+        mCursorEndFrame = mPlayerCursorNsbmdAndMoveNsbca.mUnk_90.GetFrameCount() << 12;
     }
     ((u8 *) &data_02085acc)[4] = data_02088bdc.mUnk_28;
     ((u8 *) &data_02085acc)[5] = mCursorReversed ^ 1;
@@ -1398,7 +1398,7 @@ void WorldMap::EnterTravel() {
 void WorldMap::AdvanceTravel() {
     if (mUnk_22ef != 0) {
         if (mCursorFrame > 0x1e000) {
-            if (mCursorFrame < (mPlayerCursorNsbmdAndMoveNsbca.mUnk_90.func_0201fe88() - 30) << 12) {
+            if (mCursorFrame < (mPlayerCursorNsbmdAndMoveNsbca.mUnk_90.GetFrameCount() - 30) << 12) {
                 StartSoundIdUnlessRunning(19, NULL);
             }
         }
@@ -1407,7 +1407,7 @@ void WorldMap::AdvanceTravel() {
                 StartSoundId(24, NULL);
             }
         } else {
-            if (mCursorFrame == (mPlayerCursorNsbmdAndMoveNsbca.mUnk_90.func_0201fe88() - 30) << 12) {
+            if (mCursorFrame == (mPlayerCursorNsbmdAndMoveNsbca.mUnk_90.GetFrameCount() - 30) << 12) {
                 StartSoundId(24, NULL);
             }
         }
@@ -1523,11 +1523,11 @@ void WorldMap::StartScriptedCursorPath() {
     mPlayerCursorNsbmdAndMoveNsbca.StartAnimation(data_ov008_020ee3b4[mScriptPairPtr[0]].mUnk_00, 0x40000000, 0x1000,
                                                   0);
     if (mCursorReversed != 0) {
-        mCursorFrame = mPlayerCursorNsbmdAndMoveNsbca.mUnk_90.func_0201fe88() << 12;
+        mCursorFrame = mPlayerCursorNsbmdAndMoveNsbca.mUnk_90.GetFrameCount() << 12;
         mCursorEndFrame = 0;
     } else {
         mCursorFrame = 0;
-        mCursorEndFrame = mPlayerCursorNsbmdAndMoveNsbca.mUnk_90.func_0201fe88() << 12;
+        mCursorEndFrame = mPlayerCursorNsbmdAndMoveNsbca.mUnk_90.GetFrameCount() << 12;
     }
     mOnGroundObjectIds[0] = 0;
     mPrevHeights[0] = mCursorPos.y + 0x20;
@@ -1539,7 +1539,7 @@ void WorldMap::StartScriptedCursorPath() {
 void WorldMap::EnterScriptedTravel() {
     mScriptPairPtr = data_ov008_020ee3c8[mScriptIndex];
     StartScriptedCursorPath();
-    mCharacterScaleFactor = 0x1000 - (mPlayerCursorNsbmdAndMoveNsbca.mUnk_90.func_0201fe88() << 6);
+    mCharacterScaleFactor = 0x1000 - (mPlayerCursorNsbmdAndMoveNsbca.mUnk_90.GetFrameCount() << 6);
     if (mCharacterScaleFactor < 0) {
         mCharacterScaleFactor = 0;
     }
@@ -1638,7 +1638,7 @@ void WorldMap::EnterBuildingEntry() {
     mPlayerCursorNsbmdAndMoveNsbca.StartAnimation(data_ov008_020ee3b4[mScriptPairPtr[0]].mUnk_00, 0x40000000, 0x1000,
                                                   0);
     mCursorFrame = 0;
-    mCursorEndFrame = mPlayerCursorNsbmdAndMoveNsbca.mUnk_90.func_0201fe88() << 12;
+    mCursorEndFrame = mPlayerCursorNsbmdAndMoveNsbca.mUnk_90.GetFrameCount() << 12;
     mCharacterScaleFactor = 0x1000;
     mCharacterModels[mCharacterIndex].StartAnimation(0, 0);
     OFFSET_PTR(CharacterModel, &mCharacterModels[mCharacterIndex], 4)->SetAnimationSpeed(mCharacterAnimationSpeed);
@@ -1720,12 +1720,12 @@ void WorldMap::StartRoamingPath(s32 a, Unk020ee424A *b) {
     mRoamingCursorNsbmdAndMoveNsbca[a].StartAnimation(data_ov008_020ee3b4[b->mUnk_01].mUnk_00, 0x40000000, 0xc00, 0);
     data_02088bdc.mUnk_228.mUnk_00[data_02088bdc.mUnk_20][a][0] = b->mUnk_00;
     if ((b->mUnk_02 & 0x40) != 0) {
-        mRoamingFrame[a] = mRoamingCursorNsbmdAndMoveNsbca[a].mUnk_90.func_0201fe88() << 12;
+        mRoamingFrame[a] = mRoamingCursorNsbmdAndMoveNsbca[a].mUnk_90.GetFrameCount() << 12;
         mRoamingEndFrame[a] = 0;
         mRoamingReversedOrAbsent[a] = 1;
     } else {
         mRoamingFrame[a] = 0;
-        mRoamingEndFrame[a] = mRoamingCursorNsbmdAndMoveNsbca[a].mUnk_90.func_0201fe88() << 12;
+        mRoamingEndFrame[a] = mRoamingCursorNsbmdAndMoveNsbca[a].mUnk_90.GetFrameCount() << 12;
         mRoamingReversedOrAbsent[a] = 0;
     }
 }
@@ -1736,7 +1736,7 @@ void WorldMap::FinishRoamingPath(s32 a) {
         0) {
         mRoamingFrame[a] = 0;
     } else {
-        mRoamingFrame[a] = mRoamingCursorNsbmdAndMoveNsbca[a].mUnk_90.func_0201fe88() << 12;
+        mRoamingFrame[a] = mRoamingCursorNsbmdAndMoveNsbca[a].mUnk_90.GetFrameCount() << 12;
     }
     mRoamingEndFrame[a] = mRoamingFrame[a];
 }

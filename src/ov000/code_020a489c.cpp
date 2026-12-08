@@ -741,7 +741,7 @@ u32 TileContact::ProbeUndersideTile(s32 a, s32 b, u32 c) {
                     }
                 } else if (v & 0x1000000) {
                     if (c & 0x1800) {
-                        func_ov000_020a5b28(v, v1, v2, 3, mOwnerSlot);
+                        CreateTileRun(v, v1, v2, 3, mOwnerSlot);
                     }
                 }
                 if (!(v & 0x20000000) || mVelocity->y > 0) {
@@ -2442,7 +2442,7 @@ void Unk020a70a0::func_ov000_020a70a0(u32 a, u8 b, s8 c, u8 d) {
             o.x = (v1 + 8) << 12;
             if ((v & 0x01010000) == 0x01010000 && m1 != 0 && f == 0) {
                 f = 1;
-                func_ov000_020a5b28(v, x, y, b, c);
+                CreateTileRun(v, x, y, b, c);
             }
             if (m2 != 0 && (v & 0x1c0000) != 0) {
                 g = 1;
@@ -2689,68 +2689,68 @@ BOOL TileContact::IsOnSlideSlope() {
     return FALSE;
 }
 
-void UnkStruct_020a6568::func_ov000_020a6b24() {
-    Vector o;
-    o.x = mUnk_08 << 12;
-    o.y = -(mUnk_0a << 12);
-    o.z = 0;
-    StartSoundId(0x171, &o);
+void TileRunScan::StartSoundAtCoord() {
+    Vector position;
+    position.x = mCoordColumn << 12;
+    position.y = -(mCoordRow << 12);
+    position.z = 0;
+    StartSoundId(0x171, &position);
 }
 
-void UnkStruct_020a6568::func_ov000_020a6568() {
-    u16 n;
-    u32 v = mUnk_04;
-    u32 x = mUnk_08;
-    u16 y = mUnk_0a;
+void TileRunScan::CreateColumnPairRun() {
+    u16 tileCount;
+    u32 v = mTileValue;
+    u32 column = mCoordColumn;
+    u16 row = mCoordRow;
     u16 y3;
     u32 s = (u8) ((v & 0xc0) >> 5);
-    u32 t = v & 0x1f;
+    u32 tileKind = v & 0x1f;
     u16 y2;
     u32 w;
-    switch (t) {
+    switch (tileKind) {
         case 1:
         case 3:
         case 5:
         case 19:
         case 23:
-            x = (u16) (x - 16);
-            v = GetTileValueAt(x, y);
+            column = (u16) (column - 16);
+            v = GetTileValueAt(column, row);
     }
-    t = v & 0x1f;
-    while ((v & 0x1000000) && (t == 4 || t == 21 || t == 17 || t == 2 || t == 0)) {
-        y -= 16;
-        v = GetTileValueAt(x, y);
-        t = v & 0x1f;
+    tileKind = v & 0x1f;
+    while ((v & 0x1000000) && (tileKind == 4 || tileKind == 21 || tileKind == 17 || tileKind == 2 || tileKind == 0)) {
+        row -= 16;
+        v = GetTileValueAt(column, row);
+        tileKind = v & 0x1f;
     }
-    y += 16;
-    v = GetTileValueAt(x, y);
+    row += 16;
+    v = GetTileValueAt(column, row);
     w = v;
-    y2 = y;
-    n = 0;
+    y2 = row;
+    tileCount = 0;
     do {
         if (!(v & 0x20)) {
-            if (n == 0) {
+            if (tileCount == 0) {
                 y3 = y2;
             }
-            n++;
+            tileCount++;
         }
         y2 += 16;
-        v = GetTileValueAt(x, y2);
-        t = v & 0x1f;
-    } while ((v & 0x1000000) && (t == 4 || t == 21 || t == 2));
-    if (n == 0) {
-        mUnk_00 = 50;
+        v = GetTileValueAt(column, y2);
+        tileKind = v & 0x1f;
+    } while ((v & 0x1000000) && (tileKind == 4 || tileKind == 21 || tileKind == 2));
+    if (tileCount == 0) {
+        mKindAndSetIndex = 50;
         return;
     }
-    v = GetTileValueAt(x, y2 - 16);
-    u32 c = mUnk_0c;
+    v = GetTileValueAt(column, y2 - 16);
+    u32 direction = mDirection;
     u8 z = 0;
-    if (c == 2) {
+    if (direction == 2) {
         if (!(w & 0x20)) {
             z++;
         }
     }
-    if (c == 3) {
+    if (direction == 3) {
         if (!(v & 0x20)) {
             z++;
         }
@@ -2758,201 +2758,203 @@ void UnkStruct_020a6568::func_ov000_020a6568() {
     if (z != 0) {
         u32 a = w & 0x1f;
         if (a == 0 && (v & 0x1f) == 2) {
-            if (c == 2) {
-                mUnk_00 = 15;
+            if (direction == 2) {
+                mKindAndSetIndex = 15;
             } else {
-                mUnk_00 = 16;
+                mKindAndSetIndex = 16;
             }
         } else {
             if (a == 0) {
-                mUnk_00 = 13;
+                mKindAndSetIndex = 13;
             }
             if ((v & 0x1f) == 2) {
-                mUnk_00 = 14;
-                y = y3;
+                mKindAndSetIndex = 14;
+                row = y3;
             }
         }
     } else {
-        u32 a = GetTileValueAt(x, y3) & 0x1f;
-        u32 b = GetTileValueAt(x, (u16) (y3 + n * 16 - 16)) & 0x1f;
+        u32 a = GetTileValueAt(column, y3) & 0x1f;
+        u32 b = GetTileValueAt(column, (u16) (y3 + tileCount * 16 - 16)) & 0x1f;
         if (a == 0 && b == 2) {
-            mUnk_00 = 3;
+            mKindAndSetIndex = 3;
         } else if (a == 19 && b == 23) {
-            mUnk_00 = 2;
-            v = GetTileValueAt(x, (u16) (y3 - 16));
+            mKindAndSetIndex = 2;
+            v = GetTileValueAt(column, (u16) (y3 - 16));
             if ((v & 0x1000000) && v == 4) {
-                gTileMapView->WriteTileValueFromTable(x, y3 - 16, data_ov000_020c7068[s + 6], 0);
-                gTileMapView->WriteTileValueFromTable(x + 16, y3 - 16, data_ov000_020c7068[s + 7], 0);
+                gTileMapView->WriteTileValueFromTable(column, y3 - 16, data_ov000_020c7068[s + 6], 0);
+                gTileMapView->WriteTileValueFromTable(column + 16, y3 - 16, data_ov000_020c7068[s + 7], 0);
             }
-            y3 += n * 16;
-            v = GetTileValueAt(x, y3);
+            y3 += tileCount * 16;
+            v = GetTileValueAt(column, y3);
             if ((v & 0x1000000) && (v & 0x1f) == 4) {
-                gTileMapView->WriteTileValueFromTable(x, y3, data_ov000_020c7068[s], 0);
-                gTileMapView->WriteTileValueFromTable(x + 16, y3, data_ov000_020c7068[s + 1], 0);
+                gTileMapView->WriteTileValueFromTable(column, y3, data_ov000_020c7068[s], 0);
+                gTileMapView->WriteTileValueFromTable(column + 16, y3, data_ov000_020c7068[s + 1], 0);
             }
         } else if (b == 2) {
-            mUnk_00 = 1;
-            y = y3;
-            v = GetTileValueAt(x, (u16) (y3 - 16));
+            mKindAndSetIndex = 1;
+            row = y3;
+            v = GetTileValueAt(column, (u16) (y3 - 16));
             if ((v & 0x1000000) && (v & 0x1f) == 4) {
-                gTileMapView->WriteTileValueFromTable(x, y3 - 16, data_ov000_020c7068[s + 6], 0);
-                gTileMapView->WriteTileValueFromTable(x + 16, y3 - 16, data_ov000_020c7068[s + 7], 0);
+                gTileMapView->WriteTileValueFromTable(column, y3 - 16, data_ov000_020c7068[s + 6], 0);
+                gTileMapView->WriteTileValueFromTable(column + 16, y3 - 16, data_ov000_020c7068[s + 7], 0);
             }
         } else if (a == 0) {
-            y = y3;
-            y3 += n * 16;
-            mUnk_00 = 0;
-            v = GetTileValueAt(x, y3);
+            row = y3;
+            y3 += tileCount * 16;
+            mKindAndSetIndex = 0;
+            v = GetTileValueAt(column, y3);
             if ((v & 0x1000000) && (v & 0x1f) == 4) {
-                gTileMapView->WriteTileValueFromTable(x, y3, data_ov000_020c7068[s], 0);
-                gTileMapView->WriteTileValueFromTable(x + 16, y3, data_ov000_020c7068[s + 1], 0);
+                gTileMapView->WriteTileValueFromTable(column, y3, data_ov000_020c7068[s], 0);
+                gTileMapView->WriteTileValueFromTable(column + 16, y3, data_ov000_020c7068[s + 1], 0);
             }
         }
-        func_ov000_020a6b24();
-        func_020200d4(mUnk_0d, 100);
+        StartSoundAtCoord();
+        func_020200d4(mOwnerSlot, 100);
     }
-    mUnk_00 |= s << 5;
-    if (((BOOL(*)(s32, s32, u16, u8, u8, u8, s8)) func_ov000_0209a070)(x << 12, -(y << 12), mUnk_00, n, n, mUnk_0c,
-                                                                       mUnk_0d) == 0) {
+    mKindAndSetIndex |= s << 5;
+    if (((BOOL(*)(s32, s32, u16, u8, u8, u8, s8)) func_ov000_0209a070)(
+            column << 12, -(row << 12), mKindAndSetIndex, tileCount, tileCount, mDirection, mOwnerSlot) == 0) {
         return;
     }
-    if (n == 0) {
+    if (tileCount == 0) {
         return;
     }
     do {
-        gTileMapView->WriteTileValueFromTable(x, y, 0, 0);
-        gTileMapView->WriteTileValueFromTable(x + 16, y, 0, 0);
-        y += 16;
-    } while (--n);
+        gTileMapView->WriteTileValueFromTable(column, row, 0, 0);
+        gTileMapView->WriteTileValueFromTable(column + 16, row, 0, 0);
+        row += 16;
+    } while (--tileCount);
 }
 
-void UnkStruct_020a6568::func_ov000_020a62d0() {
-    u16 n;
+void TileRunScan::CreateRowPairRun() {
+    u16 tileCount;
     u32 v;
-    u32 t;
-    u16 y;
-    u16 x;
+    u32 tileKind;
+    u16 row;
+    u16 column;
     u8 s;
-    if ((u8) (mUnk_0c + 254) <= 1) {
-        mUnk_00 = 50;
+    if ((u8) (mDirection + 254) <= 1) {
+        mKindAndSetIndex = 50;
         return;
     }
-    v = mUnk_04;
-    x = mUnk_08;
+    v = mTileValue;
+    column = mCoordColumn;
     s = (v & 0xc0) >> 5;
-    y = mUnk_0a;
+    row = mCoordRow;
     switch (v & 0x1f) {
         case 9:
         case 11:
         case 13:
         case 15:
-            y -= 16;
-            v = GetTileValueAt(x, y);
+            row -= 16;
+            v = GetTileValueAt(column, row);
     }
-    t = (u16) (v & 0x1f);
-    while ((v & 0x1000000) && (t == 8 || t == 10 || t == 12)) {
-        x -= 16;
-        v = GetTileValueAt(x, y);
-        t = v & 0x1f;
+    tileKind = (u16) (v & 0x1f);
+    while ((v & 0x1000000) && (tileKind == 8 || tileKind == 10 || tileKind == 12)) {
+        column -= 16;
+        v = GetTileValueAt(column, row);
+        tileKind = v & 0x1f;
     }
-    x += 16;
-    v = GetTileValueAt(x, y);
-    u16 x2 = x;
+    column += 16;
+    v = GetTileValueAt(column, row);
+    u16 x2 = column;
     u16 v1;
     u32 a = v & 0x1f;
-    n = 0;
+    tileCount = 0;
     do {
         if (!(v & 0x20)) {
-            if (n == 0) {
+            if (tileCount == 0) {
                 v1 = x2;
             }
-            n++;
+            tileCount++;
         }
         x2 += 16;
-        v = GetTileValueAt(x2, y);
-        t = v & 0x1f;
-    } while ((v & 0x1000000) && (t == 8 || t == 10 || t == 12));
-    if (n == 0) {
-        mUnk_00 = 50;
+        v = GetTileValueAt(x2, row);
+        tileKind = v & 0x1f;
+    } while ((v & 0x1000000) && (tileKind == 8 || tileKind == 10 || tileKind == 12));
+    if (tileCount == 0) {
+        mKindAndSetIndex = 50;
         return;
     }
-    u32 c = GetTileValueAt((u16) (x2 - 16), y) & 0x1f;
+    u32 c = GetTileValueAt((u16) (x2 - 16), row) & 0x1f;
     if (a == 8 && c == 10) {
-        if (mUnk_0c == 1) {
-            mUnk_00 = 23;
-            x = v1;
+        if (mDirection == 1) {
+            mKindAndSetIndex = 23;
+            column = v1;
         } else {
-            mUnk_00 = 24;
+            mKindAndSetIndex = 24;
         }
     } else {
-        if (mUnk_0c == 1) {
-            mUnk_00 = 21;
-            x = v1;
+        if (mDirection == 1) {
+            mKindAndSetIndex = 21;
+            column = v1;
         } else {
-            mUnk_00 = 22;
+            mKindAndSetIndex = 22;
         }
     }
-    mUnk_00 |= s << 5;
-    if (func_ov000_0209a070(x << 12, -(y << 12), (u16) mUnk_00, (u8) n, (u8) n, mUnk_0c, mUnk_0d) == 0) {
+    mKindAndSetIndex |= s << 5;
+    if (func_ov000_0209a070(column << 12, -(row << 12), (u16) mKindAndSetIndex, (u8) tileCount, (u8) tileCount,
+                            mDirection, mOwnerSlot) == 0) {
         return;
     }
-    if (n == 0) {
+    if (tileCount == 0) {
         return;
     }
     do {
-        gTileMapView->WriteTileValueFromTable(x, (u32) y, 0, 0);
-        gTileMapView->WriteTileValueFromTable(x, y + 16, 0, 0);
-        x += 16;
-    } while (--n);
+        gTileMapView->WriteTileValueFromTable(column, (u32) row, 0, 0);
+        gTileMapView->WriteTileValueFromTable(column, row + 16, 0, 0);
+        column += 16;
+    } while (--tileCount);
 }
 
-void UnkStruct_020a6568::func_ov000_020a5ed0() {
-    u16 n;
+void TileRunScan::CreateColumnRun() {
+    u16 tileCount;
     u32 v;
-    u32 t;
-    u16 x;
-    u16 y;
+    u32 tileKind;
+    u16 column;
+    u16 row;
     u16 v1;
     u32 e;
     u32 w;
-    v = mUnk_04;
-    x = mUnk_08;
-    t = v & 0x1f;
-    y = mUnk_0a;
-    while ((v & 0x1000000) && (t == 16 || t == 18 || t == 25 || t == 27 || t == 28)) {
-        y -= 16;
-        v = GetTileValueAt(x, y);
-        t = v & 0x1f;
+    v = mTileValue;
+    column = mCoordColumn;
+    tileKind = v & 0x1f;
+    row = mCoordRow;
+    while ((v & 0x1000000) &&
+           (tileKind == 16 || tileKind == 18 || tileKind == 25 || tileKind == 27 || tileKind == 28)) {
+        row -= 16;
+        v = GetTileValueAt(column, row);
+        tileKind = v & 0x1f;
     }
-    y += 16;
-    v = GetTileValueAt(x, y);
+    row += 16;
+    v = GetTileValueAt(column, row);
     w = v;
-    u16 y2 = y;
-    n = 0;
+    u16 y2 = row;
+    tileCount = 0;
     do {
         if (!(v & 0x20)) {
-            if (n == 0) {
+            if (tileCount == 0) {
                 v1 = y2;
             }
-            n++;
+            tileCount++;
         }
         y2 += 16;
-        v = GetTileValueAt(x, y2);
-        t = v & 0x1f;
-    } while ((v & 0x1000000) && (t == 18 || t == 25 || t == 28));
-    if (n == 0) {
-        mUnk_00 = 50;
+        v = GetTileValueAt(column, y2);
+        tileKind = v & 0x1f;
+    } while ((v & 0x1000000) && (tileKind == 18 || tileKind == 25 || tileKind == 28));
+    if (tileCount == 0) {
+        mKindAndSetIndex = 50;
         return;
     }
-    v = GetTileValueAt(x, (u16) (y2 - 16));
-    u32 c = mUnk_0c;
+    v = GetTileValueAt(column, (u16) (y2 - 16));
+    u32 direction = mDirection;
     u8 z = 0;
-    if (c == 2) {
+    if (direction == 2) {
         if (!(w & 0x20)) {
             z++;
         }
     }
-    if (c == 3) {
+    if (direction == 3) {
         if (!(v & 0x20)) {
             z++;
         }
@@ -2960,167 +2962,169 @@ void UnkStruct_020a6568::func_ov000_020a5ed0() {
     if (z != 0) {
         u32 a = w & 0x1f;
         if (a == 16 && (v & 0x1f) == 18) {
-            if (c == 2) {
-                mUnk_00 = 40;
+            if (direction == 2) {
+                mKindAndSetIndex = 40;
             } else {
-                mUnk_00 = 41;
+                mKindAndSetIndex = 41;
             }
         } else {
             if (a == 16) {
-                mUnk_00 = 38;
+                mKindAndSetIndex = 38;
             }
             if ((v & 0x1f) == 18) {
-                mUnk_00 = 39;
-                y = v1;
+                mKindAndSetIndex = 39;
+                row = v1;
             }
         }
     } else {
-        e = GetTileValueAt(x, v1) & 0x1f;
-        u32 f = GetTileValueAt(x, (u16) (v1 + n * 16 - 16)) & 0x1f;
+        e = GetTileValueAt(column, v1) & 0x1f;
+        u32 f = GetTileValueAt(column, (u16) (v1 + tileCount * 16 - 16)) & 0x1f;
         if (e == 16 && f == 18) {
-            mUnk_00 = 28;
+            mKindAndSetIndex = 28;
         } else if (e == 27 && f == 25) {
             e = v1 - 16;
-            mUnk_00 = 27;
-            v = GetTileValueAt(x, e);
+            mKindAndSetIndex = 27;
+            v = GetTileValueAt(column, e);
             if ((v & 0x1000000) && v == 28) {
-                gTileMapView->WriteTileValueFromTable(x, e, 120, 0);
+                gTileMapView->WriteTileValueFromTable(column, e, 120, 0);
             }
-            v1 += n * 16;
-            v = GetTileValueAt(x, v1);
+            v1 += tileCount * 16;
+            v = GetTileValueAt(column, v1);
             if ((v & 0x1000000) && (v & 0x1f) == 28) {
-                gTileMapView->WriteTileValueFromTable(x, v1, 119, 0);
+                gTileMapView->WriteTileValueFromTable(column, v1, 119, 0);
             }
         } else {
             if (f == 18) {
                 u32 g = v1 - 16;
-                y = v1;
-                mUnk_00 = 26;
-                e = GetTileValueAt(x, g);
+                row = v1;
+                mKindAndSetIndex = 26;
+                e = GetTileValueAt(column, g);
                 if ((e & 0x1000000) && (e & 0x1f) == 28) {
-                    gTileMapView->WriteTileValueFromTable(x, g, 119, 0);
+                    gTileMapView->WriteTileValueFromTable(column, g, 119, 0);
                 }
             }
             if (e == 16) {
-                y = v1;
-                v1 += n * 16;
-                mUnk_00 = 25;
-                v = GetTileValueAt(x, v1);
+                row = v1;
+                v1 += tileCount * 16;
+                mKindAndSetIndex = 25;
+                v = GetTileValueAt(column, v1);
                 if ((v & 0x1000000) && (v & 0x1f) == 28) {
-                    gTileMapView->WriteTileValueFromTable(x, v1, 120, 0);
+                    gTileMapView->WriteTileValueFromTable(column, v1, 120, 0);
                 }
             }
         }
-        func_ov000_020a6b24();
-        func_020200d4(mUnk_0d, 100);
+        StartSoundAtCoord();
+        func_020200d4(mOwnerSlot, 100);
     }
-    if (func_ov000_0209a070(x << 12, -(y << 12), (u16) mUnk_00, (u8) n, (u8) n, mUnk_0c, mUnk_0d) == 0) {
+    if (func_ov000_0209a070(column << 12, -(row << 12), (u16) mKindAndSetIndex, (u8) tileCount, (u8) tileCount,
+                            mDirection, mOwnerSlot) == 0) {
         return;
     }
-    if (n == 0) {
+    if (tileCount == 0) {
         return;
     }
     do {
-        gTileMapView->WriteTileValueFromTable(x, y, 0, 0);
-        y += 16;
-    } while (--n);
+        gTileMapView->WriteTileValueFromTable(column, row, 0, 0);
+        row += 16;
+    } while (--tileCount);
 }
 
-void UnkStruct_020a6568::func_ov000_020a5cbc() {
-    u16 n;
+void TileRunScan::CreateRowRun() {
+    u16 tileCount;
     u32 v;
-    u32 t;
-    u16 y;
-    u16 x;
-    if ((u8) (mUnk_0c + 254) <= 1) {
-        mUnk_00 = 50;
+    u32 tileKind;
+    u16 row;
+    u16 column;
+    if ((u8) (mDirection + 254) <= 1) {
+        mKindAndSetIndex = 50;
         return;
     }
-    v = mUnk_04;
+    v = mTileValue;
     u32 q = v & 0x1f;
     if (q == 24) {
-        mUnk_0c = 0;
+        mDirection = 0;
     }
     if (q == 26) {
-        mUnk_0c = 1;
+        mDirection = 1;
     }
-    t = (u16) q;
-    x = mUnk_08;
-    y = mUnk_0a;
-    while ((v & 0x1000000) && (t == 24 || t == 26 || t == 29)) {
-        x -= 16;
-        v = GetTileValueAt(x, y);
-        t = v & 0x1f;
+    tileKind = (u16) q;
+    column = mCoordColumn;
+    row = mCoordRow;
+    while ((v & 0x1000000) && (tileKind == 24 || tileKind == 26 || tileKind == 29)) {
+        column -= 16;
+        v = GetTileValueAt(column, row);
+        tileKind = v & 0x1f;
     }
-    x += 16;
-    v = GetTileValueAt(x, y);
-    u16 x2 = x;
+    column += 16;
+    v = GetTileValueAt(column, row);
+    u16 x2 = column;
     u16 v1;
     u32 a = v & 0x1f;
-    n = 0;
+    tileCount = 0;
     do {
         if (!(v & 0x20)) {
-            if (n == 0) {
+            if (tileCount == 0) {
                 v1 = x2;
             }
-            n++;
+            tileCount++;
         }
         x2 += 16;
-        v = GetTileValueAt(x2, y);
-        t = v & 0x1f;
-    } while ((v & 0x1000000) && (t == 24 || t == 26 || t == 29));
-    if (n == 0) {
-        mUnk_00 = 50;
+        v = GetTileValueAt(x2, row);
+        tileKind = v & 0x1f;
+    } while ((v & 0x1000000) && (tileKind == 24 || tileKind == 26 || tileKind == 29));
+    if (tileCount == 0) {
+        mKindAndSetIndex = 50;
         return;
     }
-    if (a == 24 && t == 26) {
-        if (mUnk_0c == 1) {
-            mUnk_00 = 48;
-            x = v1;
+    if (a == 24 && tileKind == 26) {
+        if (mDirection == 1) {
+            mKindAndSetIndex = 48;
+            column = v1;
         } else {
-            mUnk_00 = 49;
+            mKindAndSetIndex = 49;
         }
     } else {
-        if (mUnk_0c == 1) {
-            mUnk_00 = 46;
-            x = v1;
+        if (mDirection == 1) {
+            mKindAndSetIndex = 46;
+            column = v1;
         } else {
-            mUnk_00 = 47;
+            mKindAndSetIndex = 47;
         }
     }
-    if (func_ov000_0209a070(x << 12, -(y << 12), (u16) mUnk_00, (u8) n, (u8) n, mUnk_0c, mUnk_0d) == 0) {
+    if (func_ov000_0209a070(column << 12, -(row << 12), (u16) mKindAndSetIndex, (u8) tileCount, (u8) tileCount,
+                            mDirection, mOwnerSlot) == 0) {
         return;
     }
-    if (n == 0) {
+    if (tileCount == 0) {
         return;
     }
     do {
-        gTileMapView->WriteTileValueFromTable(x, (u32) y, 0, 0);
-        x += 16;
-    } while (--n);
+        gTileMapView->WriteTileValueFromTable(column, (u32) row, 0, 0);
+        column += 16;
+    } while (--tileCount);
 }
 
-s32 func_ov000_020a5b28(u32 a, s32 b, s32 c, u8 d, s8 e) {
-    UnkStruct_020a6568 o;
-    if (!(a & 0x1000000)) {
+s32 CreateTileRun(u32 tileValue, s32 coordColumn, s32 coordRow, u8 direction, s8 ownerSlot) {
+    TileRunScan o;
+    if (!(tileValue & 0x1000000)) {
         return -1;
     }
-    if (!(a & 0x10000)) {
+    if (!(tileValue & 0x10000)) {
         return -1;
     }
-    if (a == 0x0101001f) {
+    if (tileValue == 0x0101001f) {
         return -1;
     }
-    if (a & 0x20) {
+    if (tileValue & 0x20) {
         return -1;
     }
-    o.mUnk_04 = a;
-    o.mUnk_08 = b & 0xfff0;
-    o.mUnk_0a = c & 0xfff0;
-    o.mUnk_0c = d;
-    o.mUnk_0d = e;
-    u32 t = a & 0x1f;
-    switch (t) {
+    o.mTileValue = tileValue;
+    o.mCoordColumn = coordColumn & 0xfff0;
+    o.mCoordRow = coordRow & 0xfff0;
+    o.mDirection = direction;
+    o.mOwnerSlot = ownerSlot;
+    u32 tileKind = tileValue & 0x1f;
+    switch (tileKind) {
         case 0:
         case 1:
         case 2:
@@ -3128,7 +3132,7 @@ s32 func_ov000_020a5b28(u32 a, s32 b, s32 c, u8 d, s8 e) {
         case 4:
         case 5:
         case 20:
-            o.func_ov000_020a6568();
+            o.CreateColumnPairRun();
             break;
         case 8:
         case 9:
@@ -3136,25 +3140,25 @@ s32 func_ov000_020a5b28(u32 a, s32 b, s32 c, u8 d, s8 e) {
         case 11:
         case 12:
         case 13:
-            if (d < 2) {
-                if (t - 8 <= 1) {
-                    o.mUnk_0c = 0;
+            if (direction < 2) {
+                if (tileKind - 8 <= 1) {
+                    o.mDirection = 0;
                 }
-                if (t - 10 <= 1) {
-                    o.mUnk_0c = 1;
+                if (tileKind - 10 <= 1) {
+                    o.mDirection = 1;
                 }
-                o.func_ov000_020a62d0();
+                o.CreateRowPairRun();
             }
             break;
         case 16:
         case 18:
         case 28:
-            o.func_ov000_020a5ed0();
+            o.CreateColumnRun();
             break;
         case 24:
         case 26:
         case 29:
-            o.func_ov000_020a5cbc();
+            o.CreateRowRun();
             break;
         case 6:
         case 7:
@@ -3170,10 +3174,10 @@ s32 func_ov000_020a5b28(u32 a, s32 b, s32 c, u8 d, s8 e) {
         case 31:
             return -1;
     }
-    if ((s32) o.mUnk_00 >= 50) {
+    if ((s32) o.mKindAndSetIndex >= 50) {
         return -1;
     }
-    return data_ov000_020c7168[o.mUnk_00 & 0x1f];
+    return data_ov000_020c7168[o.mKindAndSetIndex & 0x1f];
 }
 
 u16 TileRunWriter::ComputeTileInSet(u16 tileNumber) {
@@ -3669,9 +3673,9 @@ void WriteTileRun(s32 columnPosition, s32 rowPosition, s32 tileCount, s32 kind, 
     writer.WriteRowTail();
 }
 
-BOOL func_ov000_020a48b8(u32 a, s32 b, s32 c) {
-    if ((a & 0x1000000) && (a & 0x10000)) {
-        switch (a & 31) {
+BOOL IsTileRunKind(u32 tileValue, s32 b, s32 c) {
+    if ((tileValue & 0x1000000) && (tileValue & 0x10000)) {
+        switch (tileValue & 31) {
             case 6:
             case 7:
             case 14:

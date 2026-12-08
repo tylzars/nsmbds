@@ -153,7 +153,7 @@ void SledgeBros::AdvanceThrow() {
         return;
     }
     if (mThrowStep == 1) {
-        mModel.mUnk_90.func_0201fe74(0x40000000);
+        mModel.mUnk_90.ReplaceClampBits(0x40000000);
         mThrowStep = 2;
         return;
     }

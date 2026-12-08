@@ -1022,7 +1022,7 @@ BOOL Kuribo::AdvanceFlipFacingAndRotate(s32 a) {
         mFacing ^= 1;
         mFlipHoldTimer = 0x20;
         mFlipAnimationEnded = 0;
-        mModel.mUnk_90.func_0201fe74(0x40000000);
+        mModel.mUnk_90.ReplaceClampBits(0x40000000);
     } else if (step != -1) {
         UpdateRandomTexturePattern();
         UpdateSquash();
@@ -1042,7 +1042,7 @@ BOOL Kuribo::AdvanceFlipFacingAndRotate(s32 a) {
                 mFlipHoldTimer--;
             }
             if (mFlipHoldTimer == 1) {
-                mModel.mUnk_90.func_0201fe74(0);
+                mModel.mUnk_90.ReplaceClampBits(0);
             }
             if (mFlipHoldTimer == 0) {
                 if (mFlipByChance != 0) {

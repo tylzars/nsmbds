@@ -8,65 +8,65 @@ class UnkStruct_020a0edc;
 class UnkStruct_02019c88;
 class Vector;
 
-class UnkStruct_0201a524 {
+class Line {
 public:
-    UnkStruct_0201a524();
-    virtual ~UnkStruct_0201a524();
+    Line();
+    virtual ~Line();
     virtual s32 GetAngle();
     void RemoveFromList();
     void AddToList();
-    void func_0201a4a0();
+    void ClearLinks();
 
-    /* 04 */ UnkStruct_020a0edc *mUnk_04;
-    /* 08 */ UnkStruct_0201a524 *mPrev;
-    /* 0c */ UnkStruct_0201a524 *mNext;
-    /* 10 */ LineRider *mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
+    /* 04 */ UnkStruct_020a0edc *mOwner;
+    /* 08 */ Line *mPrev;
+    /* 0c */ Line *mNext;
+    /* 10 */ LineRider *mFirstRider;
+    /* 14 */ s32 mLength;
+    /* 18 */ s32 mRiderMoveSpeed;
     /* 1c */ s16 mUnk_1c;
     /* 1e */ s16 mUnk_1e;
-    /* 20 */ u8 mUnk_20;
+    /* 20 */ u8 mIsSegmented;
     /* 21 */ u8 mInList;
-    /* 22 */ u8 mUnk_22;
-    /* 23 */ u8 mUnk_23;
+    /* 22 */ u8 mLayer;
+    /* 23 */ u8 mEndBits;
     /* 24 */ u8 mUnk_24;
     /* 25 */ u8 mUnk_25;
     /* 26 */ u8 pad_26[2];
 };
 
-class UnkStruct_02019c18 : public UnkStruct_0201a524 {
+class StraightLine : public Line {
 public:
-    UnkStruct_02019c18();
+    StraightLine();
     virtual s32 GetAngle();
-    virtual ~UnkStruct_02019c18();
+    virtual ~StraightLine();
     void func_0201a020(s16 a);
-    void func_0201a034(LineRider *a);
-    void func_0201a0e4();
-    void func_0201a1fc();
-    void func_0201a2f8(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e, s16 f, u8 g, Vector *h, u8 i, u8 j);
+    void CarryRider(LineRider *a);
+    void CarryRiders();
+    void UpdateLine();
+    void SetupLine(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e, s16 f, u8 g, Vector *h, u8 i, u8 j);
 
     /* 28 */ PlaneVector mUnk_28;
-    /* 34 */ PlaneVector mUnk_34;
-    /* 40 */ PlaneVector mUnk_40;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ s32 mUnk_50;
+    /* 34 */ PlaneVector mStartPos;
+    /* 40 */ PlaneVector mOffset;
+    /* 4c */ s32 mEndDistance;
+    /* 50 */ s32 mStartDistance;
     /* 54 */ s32 mUnk_54;
-    /* 58 */ s16 mUnk_58;
+    /* 58 */ s16 mAngle;
 };
 
-class UnkStruct_02019c88 : public UnkStruct_0201a524 {
+class UnkStruct_02019c88 : public Line {
 public:
     virtual ~UnkStruct_02019c88() {}
     virtual s32 GetAngle();
-    void func_02019d20();
-    void func_02019e18();
+    void CarryRiders();
+    void UpdateLine();
     s16 GetAngleAtIndex(u32 a);
     void SetAngles(s16 a, s16 b, s16 c);
     void WriteLengths(s32 a, s32 b, s32 c, UnkStruct_020030d8 *d);
-    void func_02019fb0(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s16 e, s16 f, s16 g, u8 h, UnkStruct_020030d8 *i,
-                       u8 j, u8 k);
+    void SetupLine(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s16 e, s16 f, s16 g, u8 h, UnkStruct_020030d8 *i, u8 j,
+                   u8 k);
 
-    /* 28 */ UnkStruct_020030d8 mUnk_28[4];
+    /* 28 */ UnkStruct_020030d8 mPoints[4];
     /* 58 */ s32 mLengths[3];
     /* 64 */ s16 mAngles[3];
     /* 6a */ u8 pad_6a[2];
@@ -96,8 +96,8 @@ public:
 
     /* 00 */ UnkStruct_020a0edc *mObject;
     /* 04 */ LineRider *mNext;
-    /* 08 */ UnkStruct_0201a524 *mLine;
-    /* 0c */ UnkStruct_0201a524 *mLastLine;
+    /* 08 */ Line *mLine;
+    /* 0c */ Line *mLastLine;
     /* 10 */ s32 mLineDistance;
     /* 14 */ s32 mSegmentDistance;
     /* 18 */ u8 pad_18;
@@ -106,8 +106,8 @@ public:
     /* 1b */ u8 mLastLineTimer;
 };
 
-extern UnkStruct_0201a524 *data_0208ae60;
-extern UnkStruct_0201a524 *data_0208ae64;
+extern Line *gLineHead;
+extern Line *gLineTail;
 extern u32 data_02085aa4;
 extern const s16 data_02080304[];
 extern u8 data_0208ae54[2];

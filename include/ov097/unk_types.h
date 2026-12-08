@@ -186,7 +186,7 @@ public:
     /* 3f4 */ UnkStruct_02019948 mWNegiNsbmd;
 // mWBouDrawer: locates the texture file W_bou.nsbtx, which LoadWBouNsbtx requests.
     /* 484 */ UnkStruct_02187620 mWBouDrawer;
-    /* 4a8 */ UnkStruct_02019c18 mLine;
+    /* 4a8 */ StraightLine mLine;
     /* 504 */ TileFollower mTileFollower;
     /* 578 */ Rotation mNodeRotation;
     /* 584 */ Unk02188aacFn mCurrentFunc;

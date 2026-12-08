@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-s32 func_ov000_020a5b28(u32 a, s32 b, s32 c, u8 d, s8 e);
+s32 CreateTileRun(u32 tileValue, s32 coordColumn, s32 coordRow, u8 direction, s8 ownerSlot);

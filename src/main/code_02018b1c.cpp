@@ -256,7 +256,7 @@ void UnkStruct_020194e0::DrawWithoutTransformSetup() {
 void UnkStruct_020194e0::StartAnimation(s32 a, s32 b, s32 c, u16 d) {
     Unk02018e74A *r;
     if (mUnk_a4 == a) {
-        mUnk_90.func_0201fe74(b);
+        mUnk_90.ReplaceClampBits(b);
         mUnk_90.mUnk_08 = c;
         return;
     }
@@ -370,7 +370,7 @@ void UnkStruct_02018fb8::AdvanceAnimationBlend() {
 void UnkStruct_02018fb8::StartAnimationBlend(s32 a, s32 b, s32 c, s32 d, u16 e) {
     Unk02018e74A *r;
     if (mAnimationIndex == a) {
-        mFrameIndexCounter.func_0201fe74(c);
+        mFrameIndexCounter.ReplaceClampBits(c);
         mFrameIndexCounter.mUnk_08 = d;
         return;
     }
@@ -478,7 +478,7 @@ BOOL UnkStruct_02018c3c::func_02018cf4(NNSG3dRenderObj *a, void *b, s32 c, NNSG3
 
 void UnkStruct_02018c3c::StartAnimation(s32 a, u32 b, s32 c, u16 d) {
     if (a == mUnk_18) {
-        mUnk_20.func_0201fe74(b);
+        mUnk_20.ReplaceClampBits(b);
         mUnk_20.mUnk_08 = c;
         return;
     }

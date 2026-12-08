@@ -285,8 +285,8 @@ gTopLineBuffer kind:bss(size=0x4) addr:0x0208ae50
 data_0208ae54 kind:bss(size=0x2) addr:0x0208ae54
 data_0208ae58 kind:bss addr:0x0208ae58
 _ZGVattachFuncs$817 kind:bss addr:0x0208ae5c local
-data_0208ae60 kind:bss addr:0x0208ae60
-data_0208ae64 kind:bss addr:0x0208ae64
+gLineHead kind:bss addr:0x0208ae60
+gLineTail kind:bss addr:0x0208ae64
 _ZGVadvanceFuncs$968 kind:bss addr:0x0208ae68 local
 advanceFuncs$968 kind:bss(size=0x10) addr:0x0208ae6c local
 attachFuncs$817 kind:bss(size=0x10) addr:0x0208ae7c local

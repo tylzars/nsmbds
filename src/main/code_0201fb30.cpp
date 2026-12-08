@@ -5,11 +5,11 @@
 #include "main/code_0201f2e0.h"
 #include "ov011/code_0212b160.h"
 
-void UnkStruct_0201fe74::func_0201feb8() {
+void FrameCounter::func_0201feb8() {
     s32 n;
 
-    n = mUnk_00 & 0x3fffffff;
-    if ((mUnk_00 & 0xc0000000) == 0) {
+    n = mFrameCountAndClampBits & 0x3fffffff;
+    if ((mFrameCountAndClampBits & 0xc0000000) == 0) {
         mUnk_04 = (n + (mUnk_04 + mUnk_08)) % n;
         return;
     }
@@ -21,28 +21,28 @@ void UnkStruct_0201fe74::func_0201feb8() {
     }
 }
 
-void UnkStruct_0201fe74::ResetFrameCounter(u32 a, u32 b, s32 c, u16 d) {
-    mUnk_00 = (a << 12) | b;
-    mUnk_04 = d << 12;
-    mUnk_08 = c;
+void FrameCounter::ResetFrameCounter(u32 frameCount, u32 counterFlags, s32 animationSpeed, u16 startFrame) {
+    mFrameCountAndClampBits = (frameCount << 12) | counterFlags;
+    mUnk_04 = startFrame << 12;
+    mUnk_08 = animationSpeed;
 }
 
-u16 UnkStruct_0201fe74::func_0201fe88() {
-    return (mUnk_00 & 0x3fffffff) >> 12;
+u16 FrameCounter::GetFrameCount() {
+    return (mFrameCountAndClampBits & 0x3fffffff) >> 12;
 }
 
-void UnkStruct_0201fe74::func_0201fe74(u32 a) {
-    mUnk_00 = (mUnk_00 & 0x3fffffff) | a;
+void FrameCounter::ReplaceClampBits(u32 counterFlags) {
+    mFrameCountAndClampBits = (mFrameCountAndClampBits & 0x3fffffff) | counterFlags;
 }
 
-BOOL UnkStruct_0201fe74::func_0201fe34() {
+BOOL FrameCounter::func_0201fe34() {
     if (mUnk_08 < 0) {
         return mUnk_04 <= 0;
     }
-    return mUnk_04 >= (s32) (mUnk_00 & 0x3fffffff) - 1;
+    return mUnk_04 >= (s32) (mFrameCountAndClampBits & 0x3fffffff) - 1;
 }
 
-BOOL UnkStruct_0201fe74::func_0201fd1c(s32 a) {
+BOOL FrameCounter::func_0201fd1c(s32 a) {
     u32 m;
     s32 x;
     u32 f;
@@ -50,7 +50,7 @@ BOOL UnkStruct_0201fe74::func_0201fd1c(s32 a) {
     s32 n;
     s32 p;
 
-    m = mUnk_00;
+    m = mFrameCountAndClampBits;
     p = mUnk_04;
     x = a << 12;
     a = p + mUnk_08;

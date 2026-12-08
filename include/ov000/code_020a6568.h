@@ -2,20 +2,23 @@
 
 #include "types.h"
 
-class UnkStruct_020a6568 {
+class TileRunScan {
 public:
-    void func_ov000_020a6568();
-    void func_ov000_020a6b24();
-    void func_ov000_020a62d0();
-    void func_ov000_020a5ed0();
-    void func_ov000_020a5cbc();
+    void CreateColumnPairRun();
+    void StartSoundAtCoord();
+    void CreateRowPairRun();
+    void CreateColumnRun();
+    void CreateRowRun();
 
-    /* 0x00 */ u32 mUnk_00;
-    /* 0x04 */ u32 mUnk_04;
-    /* 0x08 */ u16 mUnk_08;
-    /* 0x0a */ u16 mUnk_0a;
-    /* 0x0c */ u8 mUnk_0c;
-    /* 0x0d */ s8 mUnk_0d;
+// Run kind 0 to 49 (50: no run); two of the scans also OR the tile set index in at bit 6.
+    /* 0x00 */ u32 mKindAndSetIndex;
+// Tile value of the hit tile; its low 5 bits are the tile kind.
+    /* 0x04 */ u32 mTileValue;
+    /* 0x08 */ u16 mCoordColumn;
+    /* 0x0a */ u16 mCoordRow;
+// 0 to 3; the row scans give no run for 254 and 255.
+    /* 0x0c */ u8 mDirection;
+    /* 0x0d */ s8 mOwnerSlot;
 };
 
 class TileMapView;

@@ -46,7 +46,7 @@ s32 EfWater::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x80, data_0208b720) == 0) {
         return 0;
     }
-    mEfWaterNsbmdAndNsbca.mUnk_90.func_0201fe74(0x40000000);
+    mEfWaterNsbmdAndNsbca.mUnk_90.ReplaceClampBits(0x40000000);
     func_0205a270(mEfWaterNsbmdAndNsbca.mUnk_58, 1, 0x8000);
     NNS_G3dMdlSetMdlFogEnableFlagAll(mEfWaterNsbmdAndNsbca.mUnk_58, 0);
     func_0205a270(mEfWaterNsbmdAndNsbca.mUnk_58, 1, 0x3f000000);

@@ -11800,12 +11800,12 @@ BOOL SlotPlayer::AdvanceRotationToFacingLimit() {
 }
 
 BOOL SlotPlayer::AdvanceTreeOrRopeClimb(s32 b) {
-    UnkStruct_0201a524 *holderRecord = mUnk_8c4.mLine;
+    Line *holderRecord = mUnk_8c4.mLine;
     mUnk_b52 = 0;
     mUnk_b54 = 0;
     mUnk_b56 = 0;
     if (holderRecord != 0) {
-        mUnk_b52 = holderRecord->mUnk_23;
+        mUnk_b52 = holderRecord->mEndBits;
         mUnk_b54 = holderRecord->mUnk_25;
         if (mFacing == 1) {
             mRotation.mAngleX = -mUnk_8c4.GetLineAngle();

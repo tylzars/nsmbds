@@ -20,9 +20,9 @@
 
 inline Vector::Vector() {}
 
-inline UnkStruct_02019c18::UnkStruct_02019c18() {}
+inline StraightLine::StraightLine() {}
 
-inline UnkStruct_02019c18::~UnkStruct_02019c18() {}
+inline StraightLine::~StraightLine() {}
 
 Process *func_ov097_021884d8(void) {
     return new PendulumPlatform();
@@ -84,7 +84,7 @@ s32 PendulumPlatform::ComputeRiderInputs(s32 *direction, s32 *directionInputCoun
     s32 directionSum = 0;
     s32 directionCount = 0;
     s32 otherCount = 0;
-    LineRider *rider = mLine.mUnk_10;
+    LineRider *rider = mLine.mFirstRider;
     if (rider != NULL) {
         do {
             s32 ownerSlot = (rider->mObject)->mOwnerSlot;
@@ -171,7 +171,7 @@ BOOL PendulumPlatform::AdvanceRiderDriven(s32 a) {
         s32 riderCount = ComputeRiderInputs(&direction, &directionInputCount, &otherInputCount);
         if (riderCount != 0 && mRiderCount == 0) {
             s32 v6 = mRotation.mAngleZ;
-            s32 v7 = mLine.mUnk_18 * data_02080304[((u16) v6 >> 4) * 2 + 1];
+            s32 v7 = mLine.mRiderMoveSpeed * data_02080304[((u16) v6 >> 4) * 2 + 1];
             if (v6 < 0) {
                 s32 v8 = v7 >> 14;
                 if (v8 < 0) {
@@ -249,7 +249,7 @@ s32 PendulumPlatform::TryInitOnCreate() {
     mPos.z = 0x100000;
     totalLength = lengthUnits << 16;
     mUnk_58c = totalLength;
-    mLine.func_0201a2f8(this, 0, 0, 0xd000, -0x8000 - totalLength, 0, 0, &mScale, 1, 1);
+    mLine.SetupLine(this, 0, 0, 0xd000, -0x8000 - totalLength, 0, 0, &mScale, 1, 1);
     mLine.AddToList();
     useTileFollower = (creationValue & 0x10) >> 4;
     mUseTileFollower = useTileFollower;
@@ -277,7 +277,7 @@ s32 PendulumPlatform::TryInitOnCreate() {
 }
 
 BOOL PendulumPlatform::AdvanceNormalState() {
-    if (mLine.mUnk_10 == NULL) {
+    if (mLine.mFirstRider == NULL) {
         if (RequestEndIfOutOfBounds(0)) {
             return TRUE;
         }
@@ -307,7 +307,7 @@ BOOL PendulumPlatform::AdvanceNormalState() {
     }
     mLine.mUnk_1e = mPhase;
     mLine.func_0201a020(mRotation.mAngleZ);
-    mLine.func_0201a1fc();
+    mLine.UpdateLine();
     return TRUE;
 }
 

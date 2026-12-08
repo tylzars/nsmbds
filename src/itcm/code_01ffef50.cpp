@@ -144,8 +144,8 @@ u32 TileContact::ProbeTopTile(s32 b, s32 c, u32 d) {
         if (!(d & 0x10000000)) {
             k |= 0x100;
         }
-    } else if ((d & 0x02002000) == 0x02002000 && (d & 0x1800) && func_ov000_020a48b8(j, h, i) != 0 &&
-               func_ov000_020a5b28(j, h, i, 2, mOwnerSlot) != -1) {
+    } else if ((d & 0x02002000) == 0x02002000 && (d & 0x1800) && IsTileRunKind(j, h, i) != 0 &&
+               CreateTileRun(j, h, i, 2, mOwnerSlot) != -1) {
     } else {
         if ((j & 0x10000000) && ((j & 4) || (j & 3) == 2)) {
             mDamageFlags |= 1;

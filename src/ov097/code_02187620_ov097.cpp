@@ -13,9 +13,9 @@
 
 inline Vector::Vector() {}
 
-inline UnkStruct_02019c18::UnkStruct_02019c18() {}
+inline StraightLine::StraightLine() {}
 
-inline UnkStruct_02019c18::~UnkStruct_02019c18() {}
+inline StraightLine::~StraightLine() {}
 
 void LoadWBouNsbtx(void) {
     func_02009c64(0x5f7, 0);

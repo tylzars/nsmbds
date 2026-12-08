@@ -283,7 +283,7 @@ void UnkStruct_02125378::DrawWithScaleAddress(s32 a) {
 void UnkStruct_02125378::StartAnm(NNSG3dResFileHeader *a, s32 b, u32 c, s32 d, u16 e) {
     Unk02018e74A *v1 = (Unk02018e74A *) func_0205a70c(a, b);
     if (mUnk_a0 == v1) {
-        mUnk_90.func_0201fe74(c);
+        mUnk_90.ReplaceClampBits(c);
         mUnk_90.mUnk_08 = d;
         return;
     }
@@ -399,7 +399,7 @@ void UnkStruct_0212509cB::func_ov130_02124e34() {
 void UnkStruct_0212509cB::func_ov130_02124ca8(NNSG3dResFileHeader *a, s32 b, s32 c, s32 d, s32 e, u16 f) {
     Unk02018e74A *r = (Unk02018e74A *) func_0205a70c(a, b);
     if (mUnk_a0 == r) {
-        mUnk_90.func_0201fe74(d);
+        mUnk_90.ReplaceClampBits(d);
         mUnk_90.mUnk_08 = e;
         return;
     }

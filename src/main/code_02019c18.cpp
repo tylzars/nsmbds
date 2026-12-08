@@ -5,7 +5,7 @@
 #include "main/code_0201b518.h"
 #include "main/code_0200aed8.h"
 
-inline UnkStruct_02019c18::~UnkStruct_02019c18() {}
+inline StraightLine::~StraightLine() {}
 
 static inline Unk0201a544Fn func_0201a630_inline() {
     return &LineRider::AdvanceAlongSegmentedLine;
@@ -13,7 +13,7 @@ static inline Unk0201a544Fn func_0201a630_inline() {
 
 s32 data_0208ae58;
 u8 data_0208ae54[2];
-UnkStruct_0201a524 *data_0208ae60;
+Line *gLineHead;
 
 void LineRider::ClearLine() {
     mLine = NULL;
@@ -25,15 +25,15 @@ void LineRider::SetObjectAndLayer(UnkStruct_020a0edc *object, u8 layer) {
 }
 
 BOOL LineRider::TryAttachToListedLine() {
-    UnkStruct_0201a524 *line;
+    Line *line;
 
     if (mLine == NULL) {
-        for (line = data_0208ae64; line != NULL; line = line->mPrev) {
+        for (line = gLineTail; line != NULL; line = line->mPrev) {
             if (mLastLine != line && TryAttachToLine((UnkStruct_02019c88 *) line) != 0) {
                 mLastLine = line;
                 mLine = mLastLine;
                 mLastLineTimer = 30;
-                line->mUnk_18 = mObject->mMoveSpeed;
+                line->mRiderMoveSpeed = mObject->mMoveSpeed;
                 return TRUE;
             }
         }
@@ -53,7 +53,7 @@ void LineRider::AdvanceLastLineTimer() {
 BOOL LineRider::TryAttachToLine(UnkStruct_02019c88 *line) {
     static Unk0201a834Fn attachFuncs[2] = {&LineRider::TryAttachToStraightLine, &LineRider::TryAttachToSegmentedLine};
 
-    return (this->*attachFuncs[line->mUnk_20])(line);
+    return (this->*attachFuncs[line->mIsSegmented])(line);
 }
 
 BOOL LineRider::TryAttachToStraightLine(UnkStruct_02019c88 *line) {
@@ -77,7 +77,7 @@ BOOL LineRider::TryAttachToStraightLine(UnkStruct_02019c88 *line) {
     s32 objectTop;
 
     needsInsert = 1;
-    if (mLayer == line->mUnk_22) {
+    if (mLayer == line->mLayer) {
         angle = line->GetAngle();
         sine = data_02080304[(angle >> 4) * 2];
         cosine = data_02080304[(angle >> 4) * 2 + 1];
@@ -86,12 +86,12 @@ BOOL LineRider::TryAttachToStraightLine(UnkStruct_02019c88 *line) {
         centerOffsetHorizontal = mObject->mCenterOffset.x;
         objectTop = objectBottom + centerOffsetVertical * 2;
         objectHorizontal = mObject->mPos.x;
-        sampleLimit = line->mUnk_14 - 0x4000;
+        sampleLimit = line->mLength - 0x4000;
         for (sampleDistance = 0x4000; sampleDistance <= sampleLimit; sampleDistance += 0x8000) {
             s32 uTimesC = (s32) (((s64) sampleDistance * cosine + 0x800) >> 12);
-            sampleVertical = uTimesC + line->mUnk_28[1].mY;
+            sampleVertical = uTimesC + line->mPoints[1].mY;
             s32 uTimesS = (s32) (((s64) sampleDistance * sine + 0x800) >> 12);
-            horizontalGap = objectHorizontal - (line->mUnk_28[1].mX - uTimesS);
+            horizontalGap = objectHorizontal - (line->mPoints[1].mX - uTimesS);
             if (horizontalGap > 0x4000 || horizontalGap < -0x4000) {
                 continue;
             }
@@ -105,14 +105,14 @@ BOOL LineRider::TryAttachToStraightLine(UnkStruct_02019c88 *line) {
             {
                 UnkStruct_020030d8 l;
 
-                l.mX = centerOffsetHorizontal + mObject->mPos.x - line->mUnk_28[1].mX;
-                l.mY = centerOffsetVertical + mObject->mPos.y - line->mUnk_28[1].mY;
+                l.mX = centerOffsetHorizontal + mObject->mPos.x - line->mPoints[1].mX;
+                l.mY = centerOffsetVertical + mObject->mPos.y - line->mPoints[1].mY;
                 l = func_0200b2ac(l.mX, l.mY, -angle);
                 mLineDistance = l.mY - centerOffsetVertical;
-                maxDistance = line->mUnk_14 - centerOffsetVertical * 2;
-                minDistance = (line->mUnk_23 & 2) ? 0 : -centerOffsetVertical;
+                maxDistance = line->mLength - centerOffsetVertical * 2;
+                minDistance = (line->mEndBits & 2) ? 0 : -centerOffsetVertical;
                 if (mLineDistance <= maxDistance && mLineDistance >= minDistance) {
-                    listHead = line->mUnk_10;
+                    listHead = line->mFirstRider;
                     for (node = listHead; node != NULL; node = node->mNext) {
                         if (node == this) {
                             needsInsert = 0;
@@ -121,7 +121,7 @@ BOOL LineRider::TryAttachToStraightLine(UnkStruct_02019c88 *line) {
                     }
                     if (needsInsert != 0) {
                         mNext = listHead;
-                        line->mUnk_10 = this;
+                        line->mFirstRider = this;
                     }
                     if (horizontalGap < 0) {
                         line->mUnk_24 |= 1;
@@ -160,11 +160,11 @@ BOOL LineRider::TryAttachToSegmentedLine(UnkStruct_02019c88 *line) {
     s32 totalSample;
 
     needsInsert = 1;
-    if (mLayer == line->mUnk_22) {
+    if (mLayer == line->mLayer) {
         segmentSample = 0x4000;
         objectBottom = mObject->mPos.y;
         passedLength = 0;
-        sampleLimit = line->mUnk_14 - 0x4000;
+        sampleLimit = line->mLength - 0x4000;
         centerOffsetVertical = mObject->mCenterOffset.y;
         objectTop = objectBottom + centerOffsetVertical * 2;
         centerOffsetHorizontal = mObject->mCenterOffset.x;
@@ -185,8 +185,8 @@ BOOL LineRider::TryAttachToSegmentedLine(UnkStruct_02019c88 *line) {
             }
             s32 tTimesC = (s32) (((s64) segmentSample * cosine + 0x800) >> 12);
             s32 tTimesS = (s32) (((s64) segmentSample * sine + 0x800) >> 12);
-            sampleVertical = line->mUnk_28[segmentIndex].mY - tTimesC;
-            sampleHorizontal = tTimesS + line->mUnk_28[segmentIndex].mX;
+            sampleVertical = line->mPoints[segmentIndex].mY - tTimesC;
+            sampleHorizontal = tTimesS + line->mPoints[segmentIndex].mX;
             horizontalGap = objectHorizontal - sampleHorizontal;
             if (horizontalGap > 0x4000 || horizontalGap < -0x4000) {
                 continue;
@@ -201,17 +201,17 @@ BOOL LineRider::TryAttachToSegmentedLine(UnkStruct_02019c88 *line) {
             {
                 UnkStruct_020030d8 l;
 
-                l.mX = centerOffsetHorizontal + (line->mUnk_28[segmentIndex].mX - mObject->mPos.x);
-                l.mY = centerOffsetVertical + (line->mUnk_28[segmentIndex].mY - mObject->mPos.y);
+                l.mX = centerOffsetHorizontal + (line->mPoints[segmentIndex].mX - mObject->mPos.x);
+                l.mY = centerOffsetVertical + (line->mPoints[segmentIndex].mY - mObject->mPos.y);
                 l = func_0200b2ac(l.mX, l.mY, -angle);
                 mLineDistance = passedLength + (l.mY - centerOffsetVertical);
                 mSegmentDistance = l.mY - centerOffsetVertical;
-                verticalGap = line->mUnk_14;
-                if (!(line->mUnk_23 & 2)) {
+                verticalGap = line->mLength;
+                if (!(line->mEndBits & 2)) {
                     verticalGap += centerOffsetVertical;
                 }
                 if (mLineDistance >= centerOffsetVertical * 2 && mLineDistance <= verticalGap) {
-                    listHead = line->mUnk_10;
+                    listHead = line->mFirstRider;
                     for (node = listHead; node != NULL; node = node->mNext) {
                         if (node == this) {
                             needsInsert = 0;
@@ -220,7 +220,7 @@ BOOL LineRider::TryAttachToSegmentedLine(UnkStruct_02019c88 *line) {
                     }
                     if (needsInsert != 0) {
                         mNext = listHead;
-                        line->mUnk_10 = this;
+                        line->mFirstRider = this;
                     }
                     if (horizontalGap < 0) {
                         line->mUnk_24 |= 1;
@@ -236,7 +236,7 @@ BOOL LineRider::TryAttachToSegmentedLine(UnkStruct_02019c88 *line) {
     return 0;
 }
 
-UnkStruct_0201a524 *data_0208ae64;
+Line *gLineTail;
 
 u32 LineRider::AdvanceAlongLine(s32 distance) {
     if (mLine == NULL) {
@@ -244,21 +244,21 @@ u32 LineRider::AdvanceAlongLine(s32 distance) {
     }
     static Unk0201a544Fn advanceFuncs[2] = {&LineRider::AdvanceAlongStraightLine, func_0201a630_inline()};
     mLastLineTimer = 30;
-    return (this->*advanceFuncs[mLine->mUnk_20])(distance);
+    return (this->*advanceFuncs[mLine->mIsSegmented])(distance);
 }
 
 u32 LineRider::AdvanceAlongStraightLine(s32 distance) {
-    UnkStruct_02019c18 *line;
+    StraightLine *line;
     s32 centerOffsetVertical;
     u32 result;
     u32 endFlag;
     s32 upperLimit;
-    line = (UnkStruct_02019c18 *) mLine;
+    line = (StraightLine *) mLine;
     mLineDistance += distance;
     result = 0;
     centerOffsetVertical = mObject->mCenterOffset.y;
-    upperLimit = line->mUnk_14 - (centerOffsetVertical << 1);
-    endFlag = line->mUnk_23 & 2;
+    upperLimit = line->mLength - (centerOffsetVertical << 1);
+    endFlag = line->mEndBits & 2;
     if (endFlag != 0) {
         centerOffsetVertical = 0;
     } else {
@@ -266,7 +266,7 @@ u32 LineRider::AdvanceAlongStraightLine(s32 distance) {
     }
     if (mLineDistance >= upperLimit) {
         mLineDistance = upperLimit;
-        if (line->mUnk_23 & 1) {
+        if (line->mEndBits & 1) {
             result = 4;
         } else {
             result = 1;
@@ -276,7 +276,7 @@ u32 LineRider::AdvanceAlongStraightLine(s32 distance) {
             mLineDistance = centerOffsetVertical;
             result = 8;
         } else {
-            line->func_0201a034(this);
+            line->CarryRider(this);
             RemoveFromLine();
             result = 2;
         }
@@ -297,8 +297,8 @@ u32 LineRider::AdvanceAlongSegmentedLine(s32 distance) {
     line = (UnkStruct_02019c88 *) mLine;
     mLineDistance -= distance;
     centerOffsetVertical = mObject->mCenterOffset.y;
-    maxDistance = line->mUnk_14;
-    endFlag = line->mUnk_23 & 2;
+    maxDistance = line->mLength;
+    endFlag = line->mEndBits & 2;
     minDistance = centerOffsetVertical * 2;
     if (endFlag == 0) {
         maxDistance += centerOffsetVertical;
@@ -306,7 +306,7 @@ u32 LineRider::AdvanceAlongSegmentedLine(s32 distance) {
     result = 0;
     if (mLineDistance <= minDistance) {
         mLineDistance = minDistance;
-        if (line->mUnk_23 & 1) {
+        if (line->mEndBits & 1) {
             result = 4;
         } else {
             result = 1;
@@ -336,16 +336,16 @@ u32 LineRider::AdvanceAlongSegmentedLine(s32 distance) {
 }
 
 void LineRider::RemoveFromLine() {
-    UnkStruct_0201a524 *line = mLine;
+    Line *line = mLine;
     LineRider *node;
     LineRider *previousNode;
 
     if (line == NULL) {
         return;
     }
-    node = line->mUnk_10;
+    node = line->mFirstRider;
     if (node == this) {
-        line->mUnk_10 = mNext;
+        line->mFirstRider = mNext;
         mLine = NULL;
         return;
     }
@@ -364,11 +364,11 @@ void LineRider::RemoveFromLine() {
 }
 
 s32 LineRider::GetLineAngle() {
-    UnkStruct_0201a524 *line = mLine;
+    Line *line = mLine;
     u32 segmentIndex;
 
     if (line != NULL) {
-        switch (line->mUnk_20) {
+        switch (line->mIsSegmented) {
             case 0:
                 return line->GetAngle();
             case 1:
@@ -387,31 +387,31 @@ s32 LineRider::GetLineAngle() {
     return 0;
 }
 
-UnkStruct_0201a524::UnkStruct_0201a524() {
-    func_0201a4a0();
+Line::Line() {
+    ClearLinks();
 }
 
-UnkStruct_0201a524::~UnkStruct_0201a524() {
+Line::~Line() {
     RemoveFromList();
 }
 
-void UnkStruct_0201a524::func_0201a4a0() {
+void Line::ClearLinks() {
     mPrev = NULL;
     mNext = NULL;
-    mUnk_10 = NULL;
+    mFirstRider = NULL;
     mInList = 0;
     mUnk_24 = 0;
 }
 
-void UnkStruct_0201a524::AddToList() {
+void Line::AddToList() {
     if (mInList != 0) {
         return;
     }
-    mPrev = data_0208ae64;
-    data_0208ae64 = this;
+    mPrev = gLineTail;
+    gLineTail = this;
     if (mPrev == NULL) {
-        mNext = data_0208ae60;
-        data_0208ae60 = this;
+        mNext = gLineHead;
+        gLineHead = this;
     } else {
         mNext = mPrev->mNext;
         mPrev->mNext = this;
@@ -419,117 +419,117 @@ void UnkStruct_0201a524::AddToList() {
     mInList = 1;
 }
 
-void UnkStruct_0201a524::RemoveFromList() {
+void Line::RemoveFromList() {
     if (mInList == 0) {
         return;
     }
     if (mPrev != NULL) {
         mPrev->mNext = mNext;
     } else {
-        data_0208ae60 = mNext;
+        gLineHead = mNext;
     }
     if (mNext != NULL) {
         mNext->mPrev = mPrev;
     } else {
-        data_0208ae64 = mPrev;
+        gLineTail = mPrev;
     }
-    func_0201a4a0();
+    ClearLinks();
 }
 
-void UnkStruct_02019c18::func_0201a2f8(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e, s16 f, u8 g, Vector *h, u8 i,
-                                       u8 j) {
-    mUnk_20 = 0;
-    if (h == NULL) {
-        mUnk_40.mX = b;
-        mUnk_40.mY = c;
-        mUnk_4c = d;
-        mUnk_50 = e;
+void StraightLine::SetupLine(UnkStruct_020a0edc *owner, s32 offsetHorizontal, s32 offsetVertical, s32 endDistance,
+                             s32 startDistance, s16 angle, u8 layer, Vector *scale, u8 i, u8 j) {
+    mIsSegmented = 0;
+    if (scale == NULL) {
+        mOffset.mX = offsetHorizontal;
+        mOffset.mY = offsetVertical;
+        mEndDistance = endDistance;
+        mStartDistance = startDistance;
     } else {
-        mUnk_40.mX = (s32) (((s64) b * h->x + 0x800) >> 12);
-        mUnk_40.mY = (s32) (((s64) c * h->y + 0x800) >> 12);
-        mUnk_4c = (s32) (((s64) d * h->y + 0x800) >> 12);
-        mUnk_50 = (s32) (((s64) e * h->y + 0x800) >> 12);
+        mOffset.mX = (s32) (((s64) offsetHorizontal * scale->x + 0x800) >> 12);
+        mOffset.mY = (s32) (((s64) offsetVertical * scale->y + 0x800) >> 12);
+        mEndDistance = (s32) (((s64) endDistance * scale->y + 0x800) >> 12);
+        mStartDistance = (s32) (((s64) startDistance * scale->y + 0x800) >> 12);
     }
-    mUnk_04 = a;
-    mUnk_14 = mUnk_4c - mUnk_50;
-    mUnk_58 = f;
-    mUnk_22 = g;
-    mUnk_23 = i;
+    mOwner = owner;
+    mLength = mEndDistance - mStartDistance;
+    mAngle = angle;
+    mLayer = layer;
+    mEndBits = i;
     mUnk_25 = j;
-    func_0201a1fc();
+    UpdateLine();
 }
 
-void UnkStruct_02019c18::func_0201a1fc() {
-    Vector *v;
-    u32 a = ((u16) mUnk_58 >> 4) * 2;
-    s32 s = data_02080304[a];
-    s32 c;
-    v = &mUnk_04->mPos;
-    mUnk_28.mX = mUnk_40.mX + v->x - (s32) ((s64) mUnk_4c * s + 0x800 >> 12);
-    c = data_02080304[a + 1];
-    mUnk_28.mY = mUnk_40.mY + v->y + (s32) ((s64) mUnk_4c * c + 0x800 >> 12);
-    mUnk_34.mX = mUnk_40.mX + v->x - (s32) ((s64) mUnk_50 * s + 0x800 >> 12);
-    mUnk_34.mY = mUnk_40.mY + v->y + (s32) ((s64) mUnk_50 * c + 0x800 >> 12);
-    func_0201a0e4();
+void StraightLine::UpdateLine() {
+    Vector *position;
+    u32 tableIndex = ((u16) mAngle >> 4) * 2;
+    s32 sine = data_02080304[tableIndex];
+    s32 cosine;
+    position = &mOwner->mPos;
+    mUnk_28.mX = mOffset.mX + position->x - (s32) ((s64) mEndDistance * sine + 0x800 >> 12);
+    cosine = data_02080304[tableIndex + 1];
+    mUnk_28.mY = mOffset.mY + position->y + (s32) ((s64) mEndDistance * cosine + 0x800 >> 12);
+    mStartPos.mX = mOffset.mX + position->x - (s32) ((s64) mStartDistance * sine + 0x800 >> 12);
+    mStartPos.mY = mOffset.mY + position->y + (s32) ((s64) mStartDistance * cosine + 0x800 >> 12);
+    CarryRiders();
     mUnk_24 = 0;
 }
 
-void UnkStruct_02019c18::func_0201a0e4() {
-    u32 a = (u16) mUnk_58 >> 4;
-    s32 s = data_02080304[a * 2];
-    s32 c = data_02080304[a * 2 + 1];
-    LineRider *p = mUnk_10;
-    Vector *v;
-    u32 m;
+void StraightLine::CarryRiders() {
+    u32 a = (u16) mAngle >> 4;
+    s32 sine = data_02080304[a * 2];
+    s32 cosine = data_02080304[a * 2 + 1];
+    LineRider *rider = mFirstRider;
+    Vector *position;
+    u32 mask;
     s32 x;
     s32 d;
-    if (p == 0) {
+    if (rider == NULL) {
         return;
     }
     do {
-        s32 b = p->mLineDistance;
-        v = &p->mObject->mPos;
-        m = data_02085aa4;
-        x = (s32) ((s64) b * s + 0x800 >> 12);
-        d = mUnk_34.mX - x;
-        v->x = (v->x & ~m) + (d & m);
-        v->y = mUnk_34.mY + (s32) ((s64) b * c + 0x800 >> 12);
-        p = p->mNext;
-    } while (p != 0);
+        s32 b = rider->mLineDistance;
+        position = &rider->mObject->mPos;
+        mask = data_02085aa4;
+        x = (s32) ((s64) b * sine + 0x800 >> 12);
+        d = mStartPos.mX - x;
+        position->x = (position->x & ~mask) + (d & mask);
+        position->y = mStartPos.mY + (s32) ((s64) b * cosine + 0x800 >> 12);
+        rider = rider->mNext;
+    } while (rider != NULL);
 }
 
-void UnkStruct_02019c18::func_0201a034(LineRider *a) {
-    UnkStruct_020a0edc *t = a->mObject;
-    u32 i = (u16) mUnk_58 >> 4;
-    s32 b = a->mLineDistance;
+void StraightLine::CarryRider(LineRider *rider) {
+    UnkStruct_020a0edc *riderObject = rider->mObject;
+    u32 i = (u16) mAngle >> 4;
+    s32 distance = rider->mLineDistance;
     s32 y;
-    u32 m;
-    Vector *v;
+    u32 mask;
+    Vector *position;
     u32 c;
-    y = -((s32) ((s64) b * data_02080304[i * 2] + 0x800 >> 12));
-    m = data_02085aa4;
-    v = &t->mPos;
-    c = mUnk_34.mX + y;
-    v->x = (v->x & ~m) + (c & m);
-    v->x = mUnk_34.mX + y;
-    v->y = mUnk_34.mY + (s32) ((s64) b * data_02080304[i * 2 + 1] + 0x800 >> 12);
+    y = -((s32) ((s64) distance * data_02080304[i * 2] + 0x800 >> 12));
+    mask = data_02085aa4;
+    position = &riderObject->mPos;
+    c = mStartPos.mX + y;
+    position->x = (position->x & ~mask) + (c & mask);
+    position->x = mStartPos.mX + y;
+    position->y = mStartPos.mY + (s32) ((s64) distance * data_02080304[i * 2 + 1] + 0x800 >> 12);
 }
 
-void UnkStruct_02019c18::func_0201a020(s16 a) {
-    mUnk_1c = a - mUnk_58;
-    mUnk_58 = a;
+void StraightLine::func_0201a020(s16 a) {
+    mUnk_1c = a - mAngle;
+    mAngle = a;
 }
 
-void UnkStruct_02019c88::func_02019fb0(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s16 e, s16 f, s16 g, u8 h,
-                                       UnkStruct_020030d8 *i, u8 j, u8 k) {
-    mUnk_20 = 1;
+void UnkStruct_02019c88::SetupLine(UnkStruct_020a0edc *owner, s32 b, s32 c, s32 d, s16 e, s16 f, s16 g, u8 layer,
+                                   UnkStruct_020030d8 *i, u8 j, u8 k) {
+    mIsSegmented = 1;
     WriteLengths(b, c, d, i);
     SetAngles(e, f, g);
-    mUnk_04 = a;
-    mUnk_22 = h;
-    mUnk_23 = j;
+    mOwner = owner;
+    mLayer = layer;
+    mEndBits = j;
     mUnk_25 = k;
-    func_02019e18();
+    UpdateLine();
 }
 
 void UnkStruct_02019c88::WriteLengths(s32 a, s32 b, s32 c, UnkStruct_020030d8 *d) {
@@ -544,9 +544,9 @@ void UnkStruct_02019c88::WriteLengths(s32 a, s32 b, s32 c, UnkStruct_020030d8 *d
         mLengths[1] = (s32) (((s64) b * d->mY + 0x800) >> 12);
         mLengths[2] = (s32) (((s64) c * d->mY + 0x800) >> 12);
     }
-    mUnk_14 = 0;
+    mLength = 0;
     for (i = 0; i < 3; i++) {
-        mUnk_14 += mLengths[i];
+        mLength += mLengths[i];
     }
 }
 
@@ -560,60 +560,62 @@ s16 UnkStruct_02019c88::GetAngleAtIndex(u32 a) {
     return mAngles[a];
 }
 
-void UnkStruct_02019c88::func_02019e18() {
-    Vector *v = &mUnk_04->mPos;
-    s32 i;
+void UnkStruct_02019c88::UpdateLine() {
+    Vector *position = &mOwner->mPos;
+    s32 segmentIndex;
 
-    mUnk_28[0].mX = v->x;
-    mUnk_28[0].mY = v->y;
-    for (i = 0; i < 3; i++) {
-        u32 a = (u16) mAngles[i] >> 4;
+    mPoints[0].mX = position->x;
+    mPoints[0].mY = position->y;
+    for (segmentIndex = 0; segmentIndex < 3; segmentIndex++) {
+        u32 a = (u16) mAngles[segmentIndex] >> 4;
         s32 s = data_02080304[a * 2];
         s32 c = data_02080304[a * 2 + 1];
-        mUnk_28[i + 1].mX = mUnk_28[i].mX + (s32) (((s64) s * mLengths[i] + 0x800) >> 12);
-        mUnk_28[i + 1].mY = mUnk_28[i].mY - (s32) (((s64) c * mLengths[i] + 0x800) >> 12);
+        mPoints[segmentIndex + 1].mX =
+            mPoints[segmentIndex].mX + (s32) (((s64) s * mLengths[segmentIndex] + 0x800) >> 12);
+        mPoints[segmentIndex + 1].mY =
+            mPoints[segmentIndex].mY - (s32) (((s64) c * mLengths[segmentIndex] + 0x800) >> 12);
     }
-    func_02019d20();
+    CarryRiders();
     mUnk_24 = 0;
 }
 
-void UnkStruct_02019c88::func_02019d20() {
+void UnkStruct_02019c88::CarryRiders() {
     s32 b;
     u32 a;
-    Vector *v;
-    u8 i;
-    LineRider *p = mUnk_10;
-    if (p == 0) {
+    Vector *position;
+    u8 segmentIndex;
+    LineRider *rider = mFirstRider;
+    if (rider == NULL) {
         return;
     }
     do {
         s32 d;
-        i = p->mSegmentIndex;
-        b = p->mSegmentDistance;
-        if (mLengths[i] == 0) {
+        segmentIndex = rider->mSegmentIndex;
+        b = rider->mSegmentDistance;
+        if (mLengths[segmentIndex] == 0) {
             do {
-                if (i == 0) {
+                if (segmentIndex == 0) {
                     break;
                 }
-                i = i - 1;
-                b = p->mLineDistance;
-            } while (mLengths[i] == 0);
+                segmentIndex = segmentIndex - 1;
+                b = rider->mLineDistance;
+            } while (mLengths[segmentIndex] == 0);
         }
-        a = (u16) GetAngleAtIndex(i) >> 4;
-        v = &p->mObject->mPos;
+        a = (u16) GetAngleAtIndex(segmentIndex) >> 4;
+        position = &rider->mObject->mPos;
         d = (s32) ((s64) b * data_02080304[a * 2] + 0x800 >> 12);
-        v->x = mUnk_28[i].mX + d;
-        v->y = mUnk_28[i].mY - (s32) ((s64) b * data_02080304[a * 2 + 1] + 0x800 >> 12);
-        p = p->mNext;
-    } while (p != 0);
+        position->x = mPoints[segmentIndex].mX + d;
+        position->y = mPoints[segmentIndex].mY - (s32) ((s64) b * data_02080304[a * 2 + 1] + 0x800 >> 12);
+        rider = rider->mNext;
+    } while (rider != NULL);
 }
 
-s32 UnkStruct_0201a524::GetAngle() {
+s32 Line::GetAngle() {
     return 0;
 }
 
-s32 UnkStruct_02019c18::GetAngle() {
-    return mUnk_58;
+s32 StraightLine::GetAngle() {
+    return mAngle;
 }
 
 s32 UnkStruct_02019c88::GetAngle() {

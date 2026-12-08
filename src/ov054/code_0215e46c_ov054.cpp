@@ -130,8 +130,8 @@ void CourseScene::InitCourseSetup() {
     InitColliderList();
     gListTail = 0;
     gListHead = 0;
-    data_0208ae64 = 0;
-    data_0208ae60 = 0;
+    gLineTail = 0;
+    gLineHead = 0;
     ClearFileTableLoadedFlags();
     data_02087700 = (u32) data_02087710;
     RestoreFramePaletteVramState();

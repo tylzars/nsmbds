@@ -108,7 +108,7 @@ u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags
             if (mVelocity->x < 0) {
                 v = 1;
             }
-            t = func_ov000_020a5b28(tileValue, tileColumn, tileRow, v, mOwnerSlot);
+            t = CreateTileRun(tileValue, tileColumn, tileRow, v, mOwnerSlot);
             if (t >= 0) {
                 mUnk_a8 |= 2;
                 if (t == 0) {

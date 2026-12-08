@@ -153,10 +153,10 @@ s32 ScriptedCursor::TryInitOnCreate() {
     mPlayerCursorNsbmdAndMoveNsbca.StartAnimation(data_ov008_020ee3b4[mScriptPairPtr[0]].mUnk_00, 0x40000000, v3, 0);
     mPlayerCursorNsbmdAndMoveNsbca.mRenderObject.mFlag = mPlayerCursorNsbmdAndMoveNsbca.mRenderObject.mFlag | 4;
     if (mIsAnimationReversed != 0) {
-        mPlayerCursorNsbmdAndMoveNsbca.mUnk_90.mUnk_04 = mPlayerCursorNsbmdAndMoveNsbca.mUnk_90.func_0201fe88() << 12;
+        mPlayerCursorNsbmdAndMoveNsbca.mUnk_90.mUnk_04 = mPlayerCursorNsbmdAndMoveNsbca.mUnk_90.GetFrameCount() << 12;
     }
     if ((mScriptPairPtr[1] & 8) != 0) {
-        s32 v2 = mPlayerCursorNsbmdAndMoveNsbca.mUnk_90.func_0201fe88() << 6;
+        s32 v2 = mPlayerCursorNsbmdAndMoveNsbca.mUnk_90.GetFrameCount() << 6;
         v2 = 0x1000 - v2;
         if (v2 < 0) {
             v2 = 0;
@@ -340,7 +340,7 @@ void ScriptedCursor::AdvanceFollowPath() {
     }
     mPlayerCursorNsbmdAndMoveNsbca.StartAnimation(data_ov008_020ee3b4[mScriptPairPtr[0]].mUnk_00, 0x40000000, v6, 0);
     if (mIsAnimationReversed != 0) {
-        mPlayerCursorNsbmdAndMoveNsbca.mUnk_90.mUnk_04 = mPlayerCursorNsbmdAndMoveNsbca.mUnk_90.func_0201fe88() << 12;
+        mPlayerCursorNsbmdAndMoveNsbca.mUnk_90.mUnk_04 = mPlayerCursorNsbmdAndMoveNsbca.mUnk_90.GetFrameCount() << 12;
     }
 }
 

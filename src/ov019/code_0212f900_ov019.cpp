@@ -1240,7 +1240,7 @@ void Chorotank::AdvanceBodyActivate(s32 a) {
         mBodyActivating = 0;
         mPendingActivations--;
     } else {
-        UnkStruct_0201fe74 *q = &mBodyModels[a].mUnk_90;
+        FrameCounter *q = &mBodyModels[a].mUnk_90;
         q->func_0201feb8();
         if (mBodyModels[a].mUnk_90.func_0201fe34() != 0) {
             SetBodyState(a, 0);
