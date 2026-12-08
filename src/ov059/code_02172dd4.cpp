@@ -39,7 +39,7 @@ BOOL LoadBellowsCorkParentFiles(void) {
 }
 
 s32 BellowsCorkParent::TryCreateModelsOrLocateTexture() {
-    return TryFillIDokanTextureParams((TextureParams *) &mDrawer);
+    return TryFillIDokanTextureParams(mDrawer.mTextureParams);
 }
 
 BOOL BellowsCorkParent::SetCurrentFunc(Unk0217472cFn newFunc, s32 b) {

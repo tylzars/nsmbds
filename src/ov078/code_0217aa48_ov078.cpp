@@ -41,7 +41,7 @@ void HojiroCreator::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-BOOL HojiroCreator::func_ov078_0217b060(ReactiveObject *a) {
+BOOL HojiroCreator::func_ov078_0217b060(SlotPlayer *a) {
     s32 v1[4];
     FindZoneRectById(mUnk_423, v1);
     s32 v2 = v1[0] + v1[2];
@@ -68,7 +68,7 @@ void HojiroCreator::CreateNextRemainingChild() {
     mCreateRemaining--;
 }
 
-Process *HojiroCreator::CreateChildPairAtRightEdge(ReactiveObject *player) {
+Process *HojiroCreator::CreateChildPairAtRightEdge(SlotPlayer *player) {
     Vector createPos;
     s32 slotIndex = player->mOwnerSlot;
     mPickedRow = ((AdvanceRandomAndSetCaller() & 0x7fff) * 3) >> 15;
@@ -91,7 +91,7 @@ Process *HojiroCreator::CreateChildPairAtRightEdge(ReactiveObject *player) {
     return childObject;
 }
 
-void HojiroCreator::CreateChildPairWhenTimerEnds(ReactiveObject *player, s32 slotIndex) {
+void HojiroCreator::CreateChildPairWhenTimerEnds(SlotPlayer *player, s32 slotIndex) {
     if (slotIndex == 0) {
         if (mFirstCreateTimer != 0) {
             mFirstCreateTimer--;
@@ -122,14 +122,14 @@ BOOL HojiroCreator::AdvanceCreateWhileInRect() {
         mUnk_414 = 0;
     } else if (step != -1) {
         if (GetSlotCount() == 1) {
-            ReactiveObject *currentPlayer = (ReactiveObject *) GetCurrentSlotObject();
+            SlotPlayer *currentPlayer = GetCurrentSlotObject();
             if (func_ov078_0217b060(currentPlayer) != 0) {
                 CreateChildPairWhenTimerEnds(currentPlayer, 0);
             }
         } else {
-            ReactiveObject *secondPlayer;
-            ReactiveObject *firstPlayer = (ReactiveObject *) GetObjectBySlot(0);
-            secondPlayer = (ReactiveObject *) GetObjectBySlot(1);
+            SlotPlayer *secondPlayer;
+            SlotPlayer *firstPlayer = GetObjectBySlot(0);
+            secondPlayer = GetObjectBySlot(1);
             if (mCreatePerSlot == 0) {
                 u8 playerMask = 0;
                 if (firstPlayer != NULL) {

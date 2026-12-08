@@ -67,7 +67,7 @@ gBellowsCorkParentRecord kind:data(any) addr:0x02174718 ambiguous
 @2967 kind:data(any) addr:0x02174858 local
 @2951 kind:data(any) addr:0x02174860 local
 data_ov059_02174868 kind:data(any) addr:0x02174868 ambiguous
-@2104 kind:data(any) addr:0x02174988 local
+@2773 kind:data(any) addr:0x02174988 local
 data_ov059_02174990 kind:data(any) addr:0x02174990 ambiguous
 _ZTV17BellowsCorkParent kind:data(word[69]) addr:0x02174724
 _ZTV10ObjBellows kind:data(word[69]) addr:0x02174874

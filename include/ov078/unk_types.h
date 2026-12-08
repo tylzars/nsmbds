@@ -85,10 +85,10 @@ public:
     virtual s32 AdvanceOnExecute();
     void RequestEndIfNoPlayerInZone();
     BOOL AdvanceCreateWhileInRect();
-    void CreateChildPairWhenTimerEnds(ReactiveObject *a, s32 b);
-    Process *CreateChildPairAtRightEdge(ReactiveObject *a);
+    void CreateChildPairWhenTimerEnds(SlotPlayer *a, s32 b);
+    Process *CreateChildPairAtRightEdge(SlotPlayer *a);
     void CreateNextRemainingChild();
-    BOOL func_ov078_0217b060(ReactiveObject *a);
+    BOOL func_ov078_0217b060(SlotPlayer *a);
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0217b4d4Fn *a);
 

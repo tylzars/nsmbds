@@ -2,8 +2,8 @@
 #include "ov059/unk_types.h"
 #include "registers.h"
 
-static inline void func_ov059_021727e0_inline(Unk021727e0A *b) {
-    Unk021727e0A *a = b;
+static inline void func_ov059_021727e0_inline(TextureParams *b) {
+    TextureParams *a = b;
     reg_G3_TEXIMAGE_PARAM = a->mTexImageParam;
     reg_G3_TEXPLTT_BASE = a->mTexPlttBase;
 }
@@ -19,7 +19,7 @@ void Unk0217472cA::func_ov059_021727e0(s32 a) {
     s16 v3 = -0x1000;
     v3 -= MUL_FIXED12_ROUNDED(a, data_02080304[v11 >> 4 << 1]) >> 4;
     v6 -= 0x8000;
-    func_ov059_021727e0_inline(&mUnk_00);
+    func_ov059_021727e0_inline(&mTextureParams[0]);
     v5 += 0x4000;
     reg_G3_BEGIN_VTXS = 1;
     reg_G3_TEXCOORD = 0x2000000;
@@ -33,7 +33,7 @@ void Unk0217472cA::func_ov059_021727e0(s32 a) {
     reg_G3_TEXCOORD = 0x1c00000;
     reg_G3_VTX_XY = (u16) v3 | v9;
     reg_G3_END_VTXS = 0;
-    func_ov059_021727e0_inline(&mUnk_10);
+    func_ov059_021727e0_inline(&mTextureParams[2]);
     reg_G3_BEGIN_VTXS = 1;
     reg_G3_TEXCOORD = 0x2000000;
     reg_G3_VTX_XY = 0;
@@ -52,7 +52,7 @@ void Unk0217472cA::func_ov059_021727e0(s32 a) {
     v14 = -0x1000;
     v14 -= MUL_FIXED12_ROUNDED(a, data_02080304[v11 >> 4 << 1]) >> 4;
     for (s32 v7 = 1; v7 < 8; v7++) {
-        func_ov059_021727e0_inline(&mUnk_00);
+        func_ov059_021727e0_inline(&mTextureParams[0]);
         u32 v17 = (u16) (v15 << 8 >> 16) << 16;
         reg_G3_BEGIN_VTXS = 1;
         reg_G3_TEXCOORD = v17;
@@ -66,7 +66,7 @@ void Unk0217472cA::func_ov059_021727e0(s32 a) {
         reg_G3_TEXCOORD = v18;
         reg_G3_VTX_XY = (u16) v14 | v16;
         reg_G3_END_VTXS = 0;
-        func_ov059_021727e0_inline(&mUnk_10);
+        func_ov059_021727e0_inline(&mTextureParams[2]);
         reg_G3_BEGIN_VTXS = 1;
         reg_G3_TEXCOORD = v17;
         reg_G3_VTX_XY = (u16) v4 << 16;
@@ -87,7 +87,7 @@ void Unk0217472cA::func_ov059_021727e0(s32 a) {
         v14 = -0x1000;
         v14 -= MUL_FIXED12_ROUNDED(a, data_02080304[v11 >> 4 << 1]) >> 4;
     }
-    func_ov059_021727e0_inline(&mUnk_08);
+    func_ov059_021727e0_inline(&mTextureParams[1]);
     u16 v19 = (s16) (v4 + 0x1000);
     reg_G3_BEGIN_VTXS = 1;
     reg_G3_TEXCOORD = 0x1000000;
@@ -99,7 +99,7 @@ void Unk0217472cA::func_ov059_021727e0(s32 a) {
     reg_G3_TEXCOORD = 0;
     reg_G3_VTX_XY = v19 << 16 | 0xf000;
     reg_G3_END_VTXS = 0;
-    func_ov059_021727e0_inline(&mUnk_18);
+    func_ov059_021727e0_inline(&mTextureParams[3]);
     reg_G3_BEGIN_VTXS = 1;
     reg_G3_TEXCOORD = 0x1000000;
     reg_G3_VTX_XY = v16;

@@ -4,21 +4,16 @@
 #include "ov000/code_020986e0.h"
 #include "ov000/code_020abcfc.h"
 #include "main/code_02018fb8.h"
+#include "ov010/unk_types.h"
 #include "code_02057b94.h"
 
 class BellowsCorkParent;
 class ObjBellows;
 class ObjCork;
-struct TextureParams;
 
 typedef BOOL (BellowsCorkParent::*Unk0217472cFn)(s32);
 typedef BOOL (ObjBellows::*Unk0217487cFn)(s32);
 typedef BOOL (ObjCork::*Unk021749a4Fn)(s32);
-
-struct Unk021727e0A {
-    /* 00 */ u32 mTexImageParam;
-    /* 04 */ u32 mTexPlttBase;
-};
 
 struct Unk0217472cA {
     u16 func_ov059_02172d98(s32 a);
@@ -26,10 +21,7 @@ struct Unk0217472cA {
     s32 func_ov059_0217277c(s32 a);
     void func_ov059_021727e0(s32 a);
 
-    /* 00 */ Unk021727e0A mUnk_00;
-    /* 08 */ Unk021727e0A mUnk_08;
-    /* 10 */ Unk021727e0A mUnk_10;
-    /* 18 */ Unk021727e0A mUnk_18;
+    /* 00 */ TextureParams mTextureParams[4];
     /* 20 */ u8 pad_20[0x10];
     /* 30 */ s32 mUnk_30;
     /* 34 */ s16 mUnk_34;
