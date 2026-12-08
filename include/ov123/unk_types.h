@@ -20,24 +20,24 @@ extern Unk0218c7c0Fn data_ov123_0218f7d0;
 extern Unk0218c7c0Fn data_ov123_0218f7d8;
 extern Unk0218c7c0Fn data_ov123_0218f7e0;
 
-class UnkStruct_0218f564;
-typedef BOOL (UnkStruct_0218f564::*Unk0218f564Fn)();
+class ChildBlock;
+typedef BOOL (ChildBlock::*Unk0218f564Fn)();
 
-extern Unk0218f564Fn data_ov123_0218f7e8;
-extern Unk0218f564Fn data_ov123_0218f7f0;
-extern Unk0218f564Fn data_ov123_0218f7f8;
-extern Unk0218f564Fn data_ov123_0218f800;
-extern Unk0218f564Fn data_ov123_0218f808;
-extern Unk0218f564Fn data_ov123_0218f810;
-extern Unk0218f564Fn data_ov123_0218f818;
-extern Unk0218f564Fn data_ov123_0218f820;
+extern Unk0218f564Fn gChildBlockCycleUntilBumpFuncEntry;
+extern Unk0218f564Fn gChildBlockMarkOnBumpFuncEntry;
+extern Unk0218f564Fn gChildBlockUntilParentFlagFuncEntry;
+extern Unk0218f564Fn gChildBlockBumpDownFuncEntry;
+extern Unk0218f564Fn gChildBlockHopAndSignalFuncEntry;
+extern Unk0218f564Fn gChildBlockBumpUpFuncEntry;
+extern Unk0218f564Fn gChildBlockNoContactsFuncEntry;
+extern Unk0218f564Fn gChildBlockOnParentFlagsFuncEntry;
 
 extern const u32 data_ov123_0218f110[6];
-extern const u8 data_ov123_0218f128[4];
-extern const u8 data_ov123_0218f12c[4];
-extern const u8 data_ov123_0218f130[4];
-extern const u8 data_ov123_0218f134[8];
-extern const u8 data_ov123_0218f13c[8];
+extern const u8 gChildBlockAboveImageIndices[4];
+extern const u8 gChildBlockQuarterImageIndices[4];
+extern const u8 gChildBlockCycleImageIndices[4];
+extern const u8 gChildBlockPlainImageIndices[8];
+extern const u8 gChildBlockAlternateImageIndices[8];
 extern OamSourceEntry *data_ov054_0216fad8[];
 
 class UnkStruct_ov123_0218c7c0 : public AnimatedModelObject {
@@ -102,7 +102,7 @@ public:
     UnkStruct_0218f678() {}
     virtual ~UnkStruct_0218f678() {}
 
-    /* 3f4 */ PlaneVector mUnk_3f4;
+    /* 3f4 */ PlaneVector mBumpScale;
     /* 400 */ s32 mHomeY;
     /* 404 */ u8 pad_404;
     /* 405 */ s8 mUnk_405;
@@ -110,56 +110,61 @@ public:
     /* 407 */ s8 mUnk_407;
     /* 408 */ s8 mUnk_408;
     /* 409 */ u8 pad_409[0xa];
-    /* 413 */ u8 mUnk_413;
+    /* 413 */ u8 mContactKind;
     /* 414 */ u8 pad_414[8];
     /* 41c */ UnkStruct_ov123_0218c7c0 *mParent;
 };
 
-class UnkStruct_0218f564 : public UnkStruct_0218f678 {
+// ChildBlock: created by the object of kind 0x86, which it finds again as its parent; bumps up or down when struck, and
+// draws images chosen by mKind.
+class ChildBlock : public UnkStruct_0218f678 {
 public:
-    UnkStruct_0218f564() {}
-    virtual ~UnkStruct_0218f564() {}
+    ChildBlock() {}
+    virtual ~ChildBlock() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
-    BOOL func_ov123_0218deb8();
-    BOOL func_ov123_0218df24();
-    BOOL func_ov123_0218e09c();
-    void func_ov123_0218e224();
-    BOOL func_ov123_0218e414();
-    BOOL func_ov123_0218e5c8();
-    BOOL func_ov123_0218e690();
-    BOOL func_ov123_0218e850();
-    BOOL func_ov123_0218e8f4();
-    void func_ov123_0218ec18(u8 a);
-    void func_ov123_0218eccc(u8 a);
-    void func_ov123_0218ed84(u8 a);
-    BOOL func_ov123_0218ee40();
-    BOOL func_ov123_0218ee64();
+    BOOL AdvanceNoContacts();
+    BOOL AdvanceBumpDown();
+    BOOL AdvanceBumpUp();
+    void ProcessPendingChoiceAndCode();
+    BOOL AdvanceMarkOnBump();
+    BOOL AdvanceCycleUntilBump();
+    BOOL AdvanceHopAndSignal();
+    BOOL AdvanceUntilParentFlag();
+    BOOL AdvanceOnParentFlags();
+    void MarkChildInParentAndCreateObject(u8 a);
+    void CreateTripleEmittersObjectAndSound(u8 a);
+    void CreateChildEmittersObjectAndSound(u8 a);
+    BOOL KnockBackContactSlotsOnStrike();
+    BOOL TryStartBump();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0218f564Fn *a);
 
-    /* 420 */ Bounds mUnk_420;
-    /* 48c */ BoundsRecord mUnk_48c;
-    /* 4a8 */ Vector mUnk_4a8;
+    /* 420 */ Bounds mBounds;
+    /* 48c */ BoundsRecord mBoundsRecord;
+    /* 4a8 */ Vector mBoundsScale;
     /* 4b8 */ Vector mHomePos;
     /* 4c8 */ Unk0218f564Fn *mCurrentFuncEntry;
     /* 4cc */ s32 mTargetX;
-    /* 4d0 */ u8 mUnk_4d0;
-    /* 4d1 */ u8 mUnk_4d1;
-    /* 4d2 */ u8 mUnk_4d2;
+    /* 4d0 */ u8 mPendingChoice;
+    // 0 = none; set by AdvanceMarkOnBump, handled and cleared by ProcessPendingChoiceAndCode.
+    /* 4d1 */ u8 mPendingCode;
+    // 0 = none, else 1 to 4 (index + 1 into gChildBlockAboveImageIndices); non-zero also makes a bump start a pending
+    // code.
+    /* 4d2 */ u8 mAboveImageHandle;
     /* 4d3 */ u8 mUnk_4d3;
-    /* 4d4 */ u8 mUnk_4d4;
-    /* 4d5 */ u8 mUnk_4d5;
+    /* 4d4 */ u8 mHasCollider;
+    /* 4d5 */ u8 mCycleImageIndex;
     /* 4d6 */ u8 mWaitTimer;
     /* 4d7 */ u8 mKind;
     /* 4d8 */ u8 mUnk_4d8;
     /* 4d9 */ u8 mSide;
     /* 4da */ u8 mUnk_4da;
     /* 4db */ u8 mChildIndex;
-    /* 4dc */ u8 mUnk_4dc;
+    /* 4dc */ u8 mIsAlternateImage;
     /* 4dd */ u8 mStep;
     /* 4de */ s8 mCurrentFuncStep;
     /* 4df */ u8 pad_4df;

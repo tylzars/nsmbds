@@ -28,224 +28,226 @@
 
 inline Vector::Vector() {}
 
-ProcessKindRecord data_ov088_02181f00 = {{func_ov088_0217e4c8, 0xe6, 0xc1}, func_ov088_0217dcb8};
-Unk0201bc50A data_ov088_02181f0c[2] = {{-0x10000, 0, 0, 0x10000, 0, 0, 0}, {0x10000, 0, 0, 0, -0x10000, 0, 0}};
+ProcessKindRecord gMirroredLinePairRecord = {{CreateMirroredLinePair, 0xe6, 0xc1}, LoadMirroredLinePairFiles};
+Unk0201bc50A gMirroredLinePairLineRecords[2] = {{-0x10000, 0, 0, 0x10000, 0, 0, 0}, {0x10000, 0, 0, 0, -0x10000, 0, 0}};
 
-Process *func_ov088_0217e4c8(void) {
-    return new UnkStruct_02181f44();
+Process *CreateMirroredLinePair(void) {
+    return new MirroredLinePair();
 }
 
-s32 UnkStruct_02181f44::TryInitOnCreate() {
+s32 MirroredLinePair::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
-    Unk02181f44A v1 = *(Unk02181f44A *) &mUnk_08;
+    Unk02181f44A creationValue = *(Unk02181f44A *) &mUnk_08;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mUnk_564 = v1.mUnk_10 << 11;
-    if (mUnk_564 == 0) {
-        mUnk_564 = 0x3000;
+    mAngleLimit = creationValue.mUnk_10 << 11;
+    if (mAngleLimit == 0) {
+        mAngleLimit = 0x3000;
     }
-    mRotation.mAngleZ = mUnk_564;
-    mUnk_55c = v1.mUnk_0c << 6;
-    if (mUnk_55c != 0) {
-        mUnk_55c = 0x40;
+    mRotation.mAngleZ = mAngleLimit;
+    mAnglePerCall = creationValue.mUnk_0c << 6;
+    if (mAnglePerCall != 0) {
+        mAnglePerCall = 0x40;
     }
-    mUnk_568 = v1.mUnk_00;
+    mIsFlagInverted = creationValue.mUnk_00;
     SetState(3);
-    mUnk_4d4[0].SetupWithFlipBits(0);
-    mUnk_4d4[1].SetupWithFlipBits(1);
-    Vector v2(v1.mUnk_1c << 12, 0x1000, 0x1000);
-    if (v2.x == 0) {
-        v2.x = 0x1000;
+    mThreePartQuads[0].SetupWithFlipBits(0);
+    mThreePartQuads[1].SetupWithFlipBits(1);
+    Vector lineScale(creationValue.mUnk_1c << 12, 0x1000, 0x1000);
+    if (lineScale.x == 0) {
+        lineScale.x = 0x1000;
     }
     for (s32 i = 0; i < 2; i++) {
         if (i != 0) {
-            data_ov088_02181f0c[i].mAngle = -mRotation.mAngleZ;
+            gMirroredLinePairLineRecords[i].mAngle = -mRotation.mAngleZ;
         } else {
-            data_ov088_02181f0c[i].mAngle = mRotation.mAngleZ;
+            gMirroredLinePairLineRecords[i].mAngle = mRotation.mAngleZ;
         }
-        mUnk_3f4[i].SetupFromRecord(this, &data_ov088_02181f0c[i], &v2);
-        mUnk_3f4[i].mUnk_50 = 1;
-        mUnk_3f4[i].AddToList();
+        mLines[i].SetupFromRecord(this, &gMirroredLinePairLineRecords[i], &lineScale);
+        mLines[i].mUnk_50 = 1;
+        mLines[i].AddToList();
     }
-    mUnk_558 = ((((s64) v2.x << 16) + 0x800) >> 12);
-    mUnk_550[0] = -mUnk_558;
-    mUnk_550[1] = mUnk_558;
+    mQuadLength = ((((s64) lineScale.x << 16) + 0x800) >> 12);
+    mQuadXOffsets[0] = -mQuadLength;
+    mQuadXOffsets[1] = mQuadLength;
     mPendingReactions = 1;
     return TRUE;
 }
 
-s32 UnkStruct_02181f44::TryCreateModelsOrLocateTex() {
+s32 MirroredLinePair::TryCreateModelsOrLocateTex() {
     for (s32 i = 0; i < 2; i++) {
-        if (mUnk_4d4[i].TryLocateTextureById(0x4ee) == 0) {
+        if (mThreePartQuads[i].TryLocateTextureById(0x4ee) == FALSE) {
             return FALSE;
         }
     }
     return TRUE;
 }
 
-s32 UnkStruct_02181f44::Release() {
+s32 MirroredLinePair::Release() {
     return TRUE;
 }
 
-void UnkStruct_02181f44::NotifyEndRequested() {}
+void MirroredLinePair::NotifyEndRequested() {}
 
-s32 UnkStruct_02181f44::DrawObject() {
-    Vector v1 = mPos;
-    Rotation v2 = mRotation;
-    func_ov000_020a04c0(&v1, &v2, 1);
-    Vector v3;
-    Vector v4(0, 0, 0);
+s32 MirroredLinePair::DrawObject() {
+    Vector drawPos = mPos;
+    Rotation rotation = mRotation;
+    func_ov000_020a04c0(&drawPos, &rotation, 1);
+    Vector quadPos;
+    Vector origin(0, 0, 0);
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     for (s32 i = 0; i < 2; i++) {
-        v3 = v1;
-        v3.x = v3.x + mUnk_550[i];
+        quadPos = drawPos;
+        quadPos.x = quadPos.x + mQuadXOffsets[i];
         reg_G3_MTX_PUSH = 0;
-        mUnk_4d4[i].DrawQuadsOfLength(&v3, &v4, mUnk_558, v2.mAngleZ);
+        mThreePartQuads[i].DrawQuadsOfLength(&quadPos, &origin, mQuadLength, rotation.mAngleZ);
         reg_G3_MTX_POP = 1;
     }
     return TRUE;
 }
 
-BOOL UnkStruct_02181f44::AdvanceNormalState() {
+BOOL MirroredLinePair::AdvanceNormalState() {
     AdvanceState();
-    mUnk_3f4[0].RefreshPointsFromOwner();
-    mUnk_3f4[1].RefreshPointsFromOwner();
+    mLines[0].RefreshPointsFromOwner();
+    mLines[1].RefreshPointsFromOwner();
     RequestEndIfOutOfBounds(0);
     return TRUE;
 }
 
-void UnkStruct_02181f44::func_ov088_0217e0e8() {
-    Unk02181f44A v1 = *(Unk02181f44A *) &mUnk_08;
-    mTimer = v1.mUnk_18 * 30;
+void MirroredLinePair::EnterHoldAfterAddSpeedState() {
+    Unk02181f44A creationValue = *(Unk02181f44A *) &mUnk_08;
+    mTimer = creationValue.mUnk_18 * 30;
 }
 
-void UnkStruct_02181f44::func_ov088_0217e0c0() {
-    if (func_ov088_0217dcd8(1) != 0) {
+void MirroredLinePair::AdvanceHoldAfterAddSpeed() {
+    if (AdvanceTimerOrFlagCondition(1) != FALSE) {
         return;
     }
     SetState(1);
 }
 
-void UnkStruct_02181f44::func_ov088_0217e0bc() {}
+void MirroredLinePair::NopStateHandler() {}
 
-void UnkStruct_02181f44::func_ov088_0217e07c() {
-    mRotation.mAngleZ = mRotation.mAngleZ + mUnk_55c;
-    if (mRotation.mAngleZ >= mUnk_564) {
+void MirroredLinePair::AdvanceAngleTowardLimit() {
+    mRotation.mAngleZ = mRotation.mAngleZ + mAnglePerCall;
+    if (mRotation.mAngleZ >= mAngleLimit) {
         SetState(2);
     }
-    func_ov088_0217dd7c();
+    MarkAttachedAndSetLineAngles();
 }
 
-void UnkStruct_02181f44::func_ov088_0217e054() {
-    mUnk_560 = 0x100;
-    mUnk_55e = mUnk_560;
-    mUnk_562 = 0x20;
-    mUnk_566 = 3;
+void MirroredLinePair::EnterSpeedCyclesState() {
+    mSpeedAmplitude = 0x100;
+    mAngleSpeed = mSpeedAmplitude;
+    mSpeedReductionPerCall = 0x20;
+    mCyclesRemaining = 3;
 }
 
-void UnkStruct_02181f44::func_ov088_0217dfd4() {
-    mRotation.mAngleZ = mRotation.mAngleZ - mUnk_55e;
-    mUnk_55e = mUnk_55e - mUnk_562;
-    if (mUnk_55e < -mUnk_560) {
-        mUnk_560 /= 2;
-        mUnk_55e = mUnk_560;
-        mUnk_566 = mUnk_566 - 1;
-        if (mUnk_566 == 0) {
+void MirroredLinePair::AdvanceSubtractSpeedFromAngle() {
+    mRotation.mAngleZ = mRotation.mAngleZ - mAngleSpeed;
+    mAngleSpeed = mAngleSpeed - mSpeedReductionPerCall;
+    if (mAngleSpeed < -mSpeedAmplitude) {
+        mSpeedAmplitude /= 2;
+        mAngleSpeed = mSpeedAmplitude;
+        mCyclesRemaining = mCyclesRemaining - 1;
+        if (mCyclesRemaining == 0) {
             SetState(3);
         }
     }
-    func_ov088_0217dd7c();
+    MarkAttachedAndSetLineAngles();
 }
 
-void UnkStruct_02181f44::func_ov088_0217dfac() {
-    Unk02181f44A v1 = *(Unk02181f44A *) &mUnk_08;
-    mTimer = v1.mUnk_14 * 30;
+void MirroredLinePair::EnterHoldAfterSubtractSpeedState() {
+    Unk02181f44A creationValue = *(Unk02181f44A *) &mUnk_08;
+    mTimer = creationValue.mUnk_14 * 30;
 }
 
-void UnkStruct_02181f44::func_ov088_0217df7c() {
-    if (func_ov088_0217dcd8(0) != 0) {
+void MirroredLinePair::AdvanceHoldAfterSubtractSpeed() {
+    if (AdvanceTimerOrFlagCondition(0) != FALSE) {
         SetState(4);
     }
-    func_ov088_0217dd7c();
+    MarkAttachedAndSetLineAngles();
 }
 
-void UnkStruct_02181f44::func_ov088_0217df78() {}
+void MirroredLinePair::func_ov088_0217df78() {}
 
-void UnkStruct_02181f44::func_ov088_0217df3c() {
-    mRotation.mAngleZ = mRotation.mAngleZ - mUnk_55c;
+void MirroredLinePair::AdvanceAngleTowardZero() {
+    mRotation.mAngleZ = mRotation.mAngleZ - mAnglePerCall;
     if (mRotation.mAngleZ <= 0) {
         SetState(5);
     }
-    func_ov088_0217dd7c();
+    MarkAttachedAndSetLineAngles();
 }
 
-void UnkStruct_02181f44::func_ov088_0217df14() {
-    mUnk_560 = 0x100;
-    mUnk_55e = mUnk_560;
-    mUnk_562 = 0x20;
-    mUnk_566 = 3;
+void MirroredLinePair::func_ov088_0217df14() {
+    mSpeedAmplitude = 0x100;
+    mAngleSpeed = mSpeedAmplitude;
+    mSpeedReductionPerCall = 0x20;
+    mCyclesRemaining = 3;
 }
 
-void UnkStruct_02181f44::func_ov088_0217de94() {
-    mRotation.mAngleZ = mRotation.mAngleZ + mUnk_55e;
-    mUnk_55e = mUnk_55e - mUnk_562;
-    if (mUnk_55e < -mUnk_560) {
-        mUnk_560 /= 2;
-        mUnk_55e = mUnk_560;
-        mUnk_566 = mUnk_566 - 1;
-        if (mUnk_566 == 0) {
+void MirroredLinePair::AdvanceAddSpeedToAngle() {
+    mRotation.mAngleZ = mRotation.mAngleZ + mAngleSpeed;
+    mAngleSpeed = mAngleSpeed - mSpeedReductionPerCall;
+    if (mAngleSpeed < -mSpeedAmplitude) {
+        mSpeedAmplitude /= 2;
+        mAngleSpeed = mSpeedAmplitude;
+        mCyclesRemaining = mCyclesRemaining - 1;
+        if (mCyclesRemaining == 0) {
             SetState(0);
         }
     }
-    func_ov088_0217dd7c();
+    MarkAttachedAndSetLineAngles();
 }
 
-void UnkStruct_02181f44::SetState(s32 a) {
-    mState = a;
-    mStateFunc = gStateAdvanceFuncsOv088[a];
+void MirroredLinePair::SetState(s32 state) {
+    mState = state;
+    mStateFunc = gMirroredLinePairStateAdvanceFuncs[state];
     mEnterPending = 1;
 }
 
-void UnkStruct_02181f44::AdvanceState() {
+void MirroredLinePair::AdvanceState() {
     if (mEnterPending != 0) {
-        (this->*gStateEnterFuncsOv088[mState])();
+        (this->*gMirroredLinePairStateEnterFuncs[mState])();
         mEnterPending = 0;
     }
     (this->*mStateFunc)();
 }
 
-void UnkStruct_02181f44::func_ov088_0217dd7c() {
+// Marks the group 1 owners on both lines and stores the object angle and its negative into them.
+void MirroredLinePair::MarkAttachedAndSetLineAngles() {
     for (s32 i = 0; i < 2; i++) {
-        LineAttachment *v1 = mUnk_3f4[i].mUnk_10;
-        while (v1 != 0) {
-            SlotPlayer *v2 = (SlotPlayer *) v1->mOwner;
-            if (v2->mGroup == 1) {
-                v2->mMoverPushedSideBits = v2->mMoverPushedSideBits | 1;
+        LineAttachment *attachment = mLines[i].mUnk_10;
+        while (attachment != NULL) {
+            SlotPlayer *owner = (SlotPlayer *) attachment->mOwner;
+            if (owner->mGroup == 1) {
+                owner->mMoverPushedSideBits = owner->mMoverPushedSideBits | 1;
             }
-            v1 = v1->mNextObject;
+            attachment = attachment->mNextObject;
         }
     }
-    mUnk_3f4[0].mAngle = mRotation.mAngleZ;
-    mUnk_3f4[1].mAngle = -mRotation.mAngleZ;
+    mLines[0].mAngle = mRotation.mAngleZ;
+    mLines[1].mAngle = -mRotation.mAngleZ;
 }
 
-BOOL UnkStruct_02181f44::func_ov088_0217dcd8(s32 a) {
-    BOOL v1 = FALSE;
+// Counts mTimer down when mFlagMask is 0, otherwise tests gFlags against mFlagMask.
+BOOL MirroredLinePair::AdvanceTimerOrFlagCondition(s32 invertTimerResult) {
+    BOOL result = FALSE;
     if (mFlagMask == 0) {
         mTimer = mTimer - 1;
         if (mTimer == 0) {
-            v1 = TRUE;
+            result = TRUE;
         }
-        if (a != 0) {
-            v1 = v1 ^ 1;
+        if (invertTimerResult != 0) {
+            result = result ^ 1;
         }
-        return v1;
+        return result;
     }
-    if (mUnk_568 != 0) {
+    if (mIsFlagInverted != 0) {
         if ((gFlags & mFlagMask) == 0) {
             return TRUE;
         }
@@ -255,53 +257,53 @@ BOOL UnkStruct_02181f44::func_ov088_0217dcd8(s32 a) {
     return FALSE;
 }
 
-BOOL func_ov088_0217dcb8(void) {
+BOOL LoadMirroredLinePairFiles(void) {
     LoadFileById(0x4ee);
     return TRUE;
 }
 
 static inline Unk02181f44Fn data_ov088_02181ea8_inline() {
-    return &UnkStruct_02181f44::func_ov088_0217e0c0;
+    return &MirroredLinePair::AdvanceHoldAfterAddSpeed;
 }
 static inline Unk02181f44Fn data_ov088_02181ea0_inline() {
-    return &UnkStruct_02181f44::func_ov088_0217de94;
+    return &MirroredLinePair::AdvanceAddSpeedToAngle;
 }
 static inline Unk02181f44Fn data_ov088_02181ef8_inline() {
-    return &UnkStruct_02181f44::func_ov088_0217e0bc;
+    return &MirroredLinePair::NopStateHandler;
 }
 static inline Unk02181f44Fn data_ov088_02181ef0_inline() {
-    return &UnkStruct_02181f44::func_ov088_0217e054;
+    return &MirroredLinePair::EnterSpeedCyclesState;
 }
 static inline Unk02181f44Fn data_ov088_02181ee8_inline() {
-    return &UnkStruct_02181f44::func_ov088_0217dfac;
+    return &MirroredLinePair::EnterHoldAfterSubtractSpeedState;
 }
 static inline Unk02181f44Fn data_ov088_02181ee0_inline() {
-    return &UnkStruct_02181f44::func_ov088_0217df78;
+    return &MirroredLinePair::func_ov088_0217df78;
 }
 static inline Unk02181f44Fn data_ov088_02181ed8_inline() {
-    return &UnkStruct_02181f44::func_ov088_0217df14;
+    return &MirroredLinePair::func_ov088_0217df14;
 }
 static inline Unk02181f44Fn data_ov088_02181eb0_inline() {
-    return &UnkStruct_02181f44::func_ov088_0217df7c;
+    return &MirroredLinePair::AdvanceHoldAfterSubtractSpeed;
 }
 static inline Unk02181f44Fn data_ov088_02181ec8_inline() {
-    return &UnkStruct_02181f44::func_ov088_0217df3c;
+    return &MirroredLinePair::AdvanceAngleTowardZero;
 }
 static inline Unk02181f44Fn data_ov088_02181ec0_inline() {
-    return &UnkStruct_02181f44::func_ov088_0217e07c;
+    return &MirroredLinePair::AdvanceAngleTowardLimit;
 }
 static inline Unk02181f44Fn data_ov088_02181eb8_inline() {
-    return &UnkStruct_02181f44::func_ov088_0217dfd4;
+    return &MirroredLinePair::AdvanceSubtractSpeedFromAngle;
 }
 static inline Unk02181f44Fn data_ov088_02181ed0_inline() {
-    return &UnkStruct_02181f44::func_ov088_0217e0e8;
+    return &MirroredLinePair::EnterHoldAfterAddSpeedState;
 }
-Unk02181f44Fn gStateEnterFuncsOv088[6] = {
+Unk02181f44Fn gMirroredLinePairStateEnterFuncs[6] = {
     data_ov088_02181ed0_inline(), data_ov088_02181ef8_inline(), data_ov088_02181ef0_inline(),
     data_ov088_02181ee8_inline(), data_ov088_02181ee0_inline(), data_ov088_02181ed8_inline(),
 };
 
-Unk02181f44Fn gStateAdvanceFuncsOv088[6] = {
+Unk02181f44Fn gMirroredLinePairStateAdvanceFuncs[6] = {
     data_ov088_02181ea8_inline(), data_ov088_02181ec0_inline(), data_ov088_02181eb8_inline(),
     data_ov088_02181eb0_inline(), data_ov088_02181ec8_inline(), data_ov088_02181ea0_inline(),
 };

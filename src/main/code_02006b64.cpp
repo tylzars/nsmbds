@@ -260,7 +260,7 @@ extern u8 data_ov087_0217f89c[];
 extern u8 data_ov087_0217f600[];
 extern u8 data_ov088_02182050[];
 extern u8 data_ov099_021864d0[];
-extern u8 data_ov088_02181f00[];
+extern u8 gMirroredLinePairRecord[];
 extern u8 data_ov097_02188830[];
 extern u8 data_ov098_02189718[];
 extern u8 data_ov099_02186370[];
@@ -294,7 +294,7 @@ extern u8 gFlyingBlockRecord[];
 extern u8 gFlyingRandomBlockRecord[];
 extern u8 gObjRotCannonRecord[];
 extern u8 data_ov118_0218fc30[];
-extern u8 data_ov123_0218f550[];
+extern u8 gChildBlockRecord[];
 extern u8 data_ov013_0213bd2c[];
 extern u8 data_ov040_02146ad8[];
 extern u8 data_ov010_021291bc[];
@@ -365,10 +365,10 @@ extern u8 data_ov130_02138ce4[];
 extern u8 data_ov130_02138a28[];
 extern u8 data_ov130_02138aa4[];
 extern u8 gTallyScreenKind[];
-extern u8 data_ov130_02138d90[];
+extern u8 gEntryPickScreenRecord[];
 extern u8 data_ov130_02138e44[];
 extern u8 data_ov130_02139098[];
-extern u8 data_ov126_0209a840[];
+extern u8 gPlainEntryPickScreenRecord[];
 extern u8 data_ov128_020ff76c[];
 extern u8 data_ov128_020ff560[];
 extern u8 gShotSceneRecord[];
@@ -650,7 +650,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov087_0217f600,
                             data_ov088_02182050,
                             data_ov099_021864d0,
-                            data_ov088_02181f00,
+                            gMirroredLinePairRecord,
                             data_ov097_02188830,
                             data_ov098_02189718,
                             data_ov099_02186370,
@@ -684,7 +684,7 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             gFlyingRandomBlockRecord,
                             gObjRotCannonRecord,
                             data_ov118_0218fc30,
-                            data_ov123_0218f550,
+                            gChildBlockRecord,
                             data_ov013_0213bd2c,
                             data_ov040_02146ad8,
                             data_ov010_021291bc,
@@ -756,10 +756,10 @@ void *data_0203997c[385] = {data_ov001_020cd0e0,
                             data_ov130_02138a28,
                             data_ov130_02138aa4,
                             gTallyScreenKind,
-                            data_ov130_02138d90,
+                            gEntryPickScreenRecord,
                             data_ov130_02138e44,
                             data_ov130_02139098,
-                            data_ov126_0209a840,
+                            gPlainEntryPickScreenRecord,
                             data_ov128_020ff76c,
                             data_ov128_020ff560,
                             gShotSceneRecord,

@@ -4,6 +4,6 @@
 
 class Process;
 
-class UnkStruct_02138de4;
+class EntryPickScreen;
 
-Process *func_ov130_02131f44(void);
+Process *CreateEntryPickScreen(void);

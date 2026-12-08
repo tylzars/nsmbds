@@ -162,11 +162,12 @@ public:
 };
 extern BackgroundAffineWriter data_ov130_0213ac78;
 
-class UnkStruct_02138da0 : public UnkStruct_02023e00 {
+// SubBgControlWriter: scene hook whose UpdateOnVBlank writes the sub BG0 and BG2 control registers.
+class SubBgControlWriter : public UnkStruct_02023e00 {
 public:
     virtual s32 UpdateOnVBlank();
 };
-extern UnkStruct_02138da0 data_ov130_0213acb8;
+extern SubBgControlWriter gSubBgControlWriter;
 
 class MovingWidget : public Widget {
 public:
@@ -607,7 +608,7 @@ public:
     /* 210 */ s16 mUnk_210;
 };
 
-union Unk021305c4A {
+union SubBg2Control {
     u16 mRaw;
     struct {
         u16 mUnk_00 : 2;
@@ -632,10 +633,12 @@ public:
     /* 4c */ s32 mButtonIndex;
 };
 
-class UnkStruct_021305c4 : public PopupMenu {
+// EntryPickPopupMenu: the popup menu of EntryPickScreen; it saves and restores the sub BG2 control, the scroll and the
+// shown message.
+class EntryPickPopupMenu : public PopupMenu {
 public:
-    UnkStruct_021305c4();
-    virtual ~UnkStruct_021305c4();
+    EntryPickPopupMenu();
+    virtual ~EntryPickPopupMenu();
     virtual void SaveScreenState();
     virtual s32 TryRestoreScreenState(s32 a);
     virtual void PrintMainScreenMessage(s32 a);
@@ -646,11 +649,11 @@ public:
     void func_ov130_021302f8();
 
     /* 20f */ u8 pad_20f[0x1];
-    /* 210 */ Unk021305c4A mUnk_210;
+    /* 210 */ SubBg2Control mSavedSubBg2Control;
     /* 212 */ u8 pad_212[0x2];
     /* 214 */ s32 mSavedScrollX;
     /* 218 */ s32 mSavedScrollY;
-    /* 21c */ s16 mUnk_21c;
+    /* 21c */ s16 mSavedMessageIndex;
 };
 
 class PlayerRow : public PlayerNameplate {
@@ -841,52 +844,56 @@ public:
     /* 1ce */ u8 pad_1ce[0x2];
 };
 
-class UnkStruct_0213008c {
+// EntryTab: one of the four strips of EntryPickScreen that slide in from the left; the touched strip becomes the
+// selected entry.
+class EntryTab {
 public:
-    UnkStruct_0213008c();
-    ~UnkStruct_0213008c();
-    void func_ov130_021300a0(s32 a);
-    void func_ov130_021301c0();
-    void func_ov130_02130200(s32 a, s32 b);
+    EntryTab();
+    ~EntryTab();
+    void DrawTab(s32 a);
+    void AdvanceSlideIn();
+    void InitEntryTab(s32 a, s32 b);
 
     /* 00 */ PlaneVector mPos;
     /* 0c */ PlaneVector mTargetPos;
-    /* 18 */ s32 mUnk_18;
+    /* 18 */ s32 mSpeedPerCall;
     /* 1c */ s32 mIndex;
     /* 20 */ s32 mTimer;
 };
 
-class UnkStruct_02138de4 : public UnkStruct_0203d2d0 {
+// EntryPickScreen: a pen touch picks an entry tab, then a cell of its 3 x 3 grid; the picked table record is copied
+// into gNextObjectId and the globals beside it.
+class EntryPickScreen : public UnkStruct_0203d2d0 {
 public:
-    UnkStruct_02138de4() {}
-    virtual ~UnkStruct_02138de4();
+    EntryPickScreen() {}
+    virtual ~EntryPickScreen();
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
-    void func_ov130_02130ca8();
-    void func_ov130_0213062c();
-    void func_ov130_02130680();
-    void func_ov130_02130990();
-    void func_ov130_02130d30();
+    void AdvanceBackMenu();
+    void OpenBackMenuIfBackPressed();
+    void UpdateCellPick();
+    void UpdateEntrySelection();
+    void AdvanceMenuWithSavedPalettes();
     void UploadMainAndSubBgPalettes();
-    void func_ov130_02130d94();
-    void func_ov130_02130dd4();
-    void func_ov130_02130e00();
+    void CopyBgPalettesAndFlush();
+    void LoadWholeSubBgPalette();
+    void LoadSubBgPalettes();
     void func_ov130_02130ef4();
-    void func_ov130_02130ef8(s32 a);
-    u8 func_ov130_02130fa8();
-    void func_ov130_02130fc0();
+    void ClearTimerAndPrintEntryMessage(s32 a);
+    u8 DrawMenuWrapper();
+    void DrawTabsAndWidgets();
     u8 func_ov130_02131080();
-    void func_ov130_02131538(s32 a);
-    void func_ov130_02131614();
+    void LoadPickedCellPalette(s32 a);
+    void RefreshEntryScrollAndPalettes();
     void RefreshScroll();
 
     /* 64 */ s32 mState;
-    /* 68 */ UnkStruct_0213008c mUnk_68[4];
-    /* f8 */ PlaneVector mUnk_f8;
-    /* 104 */ PlaneVector mUnk_104;
+    /* 68 */ EntryTab mEntryTabs[4];
+    /* f8 */ PlaneVector mScrollFixedPos;
+    /* 104 */ PlaneVector mScrollTargetFixedPos;
     /* 110 */ s32 mScrollX;
     /* 114 */ s32 mScrollY;
     /* 118 */ u16 mSavedPltt[0x200];
@@ -894,16 +901,16 @@ public:
     /* 51c */ s32 mSelectedTimer;
     /* 520 */ u8 mChoiceLatch;
     /* 521 */ u8 pad_521[0x3];
-    /* 524 */ UnkStruct_021305c4 mUnk_524;
-    /* 744 */ u8 mUnk_744;
+    /* 524 */ EntryPickPopupMenu mPopupMenu;
+    /* 744 */ u8 mIsMenuOpenWithSavedPalettes;
     /* 745 */ u8 mUnk_745;
     /* 746 */ u8 mUnk_746;
     /* 747 */ u8 pad_747[0x1];
     /* 748 */ s32 mTimer;
-    /* 74c */ PlayerRow mUnk_74c[4];
-    /* 88c */ BackButton mUnk_88c;
-    /* 8ec */ CornerBadge mUnk_8ec;
-    /* 940 */ u8 mUnk_940;
+    /* 74c */ PlayerRow mPlayerRows[4];
+    /* 88c */ BackButton mBackButton;
+    /* 8ec */ CornerBadge mCornerBadge;
+    /* 940 */ u8 mIsBackMenuOpen;
     /* 941 */ u8 pad_941[0x3];
 };
 
@@ -1192,6 +1199,7 @@ void func_ov130_02137430(s32 a);
 
 s32 GetRoundIndex(void);
 
+// Number of grid cells of each entry, indexed by the entry index.
 extern const s32 gEntryCounts[4];
 
 typedef struct Unk02137df8 {

@@ -1,62 +1,62 @@
-_ZN18UnkStruct_0209a894D0Ev kind:function(arm,size=0x28) addr:0x020986e0 weak
-_ZN18UnkStruct_0209a8c0D1Ev kind:function(arm,size=0x88) addr:0x02098708 weak
-_ZN18UnkStruct_0209a8c0D0Ev kind:function(arm,size=0x90) addr:0x02098790 weak
-_ZN18UnkStruct_0209a698D1Ev kind:function(arm,size=0x14) addr:0x02098820 weak
-_ZN18UnkStruct_0209a894D1Ev kind:function(arm,size=0x20) addr:0x02098834 weak
-_ZN18UnkStruct_0209a69819func_ov126_02098854Ei kind:function(arm,size=0xb0) addr:0x02098854
-_ZN18UnkStruct_0209a69819func_ov126_02098904Ev kind:function(arm,size=0x40) addr:0x02098904
-_ZN18UnkStruct_0209a69819func_ov126_02098944Eii kind:function(arm,size=0x98) addr:0x02098944
-_ZN18UnkStruct_0209a89421TryRestoreScreenStateEi kind:function(arm,size=0x38) addr:0x020989dc
-_ZN18UnkStruct_0209a89415SaveScreenStateEv kind:function(arm,size=0x34) addr:0x02098a14
-_ZN18UnkStruct_0209a86820HideSubScreenMessageEv kind:function(arm,size=0x18) addr:0x02098a48
-_ZN18UnkStruct_0209a86821HideMainScreenMessageEv kind:function(arm,size=0x18) addr:0x02098a60
-_ZN18UnkStruct_0209a86821PrintSubScreenMessageEi kind:function(arm,size=0x7c) addr:0x02098a78
-_ZN18UnkStruct_0209a86822PrintMainScreenMessageEi kind:function(arm,size=0x78) addr:0x02098af4
-_ZN18UnkStruct_0209a86821TryRestoreScreenStateEi kind:function(arm,size=0xa0) addr:0x02098b6c
-_ZN18UnkStruct_0209a86815SaveScreenStateEv kind:function(arm,size=0x114) addr:0x02098c0c
-_ZN18UnkStruct_0209a868D2Ev kind:function(arm,size=0x20) addr:0x02098d20
-_ZN18UnkStruct_0209a868D0Ev kind:function(arm,size=0x28) addr:0x02098d40
-_ZN18UnkStruct_0209a868D1Ev kind:function(arm,size=0x20) addr:0x02098d68
-_ZN18UnkStruct_0209a868C2Ev kind:function(arm,size=0x20) addr:0x02098d88
-_ZN18UnkStruct_0209a8c019func_ov126_02098da8Ev kind:function(arm,size=0xb8) addr:0x02098da8
+_ZN23PlainEntryPickPopupMenuD0Ev kind:function(arm,size=0x28) addr:0x020986e0 weak
+_ZN20PlainEntryPickScreenD1Ev kind:function(arm,size=0x88) addr:0x02098708 weak
+_ZN20PlainEntryPickScreenD0Ev kind:function(arm,size=0x90) addr:0x02098790 weak
+_ZN13PlainEntryTabD1Ev kind:function(arm,size=0x14) addr:0x02098820 weak
+_ZN23PlainEntryPickPopupMenuD1Ev kind:function(arm,size=0x20) addr:0x02098834 weak
+_ZN13PlainEntryTab7DrawTabEi kind:function(arm,size=0xb0) addr:0x02098854
+_ZN13PlainEntryTab14AdvanceSlideInEv kind:function(arm,size=0x40) addr:0x02098904
+_ZN13PlainEntryTab12InitEntryTabEii kind:function(arm,size=0x98) addr:0x02098944
+_ZN23PlainEntryPickPopupMenu21TryRestoreScreenStateEi kind:function(arm,size=0x38) addr:0x020989dc
+_ZN23PlainEntryPickPopupMenu15SaveScreenStateEv kind:function(arm,size=0x34) addr:0x02098a14
+_ZN17BgScrollPopupMenu20HideSubScreenMessageEv kind:function(arm,size=0x18) addr:0x02098a48
+_ZN17BgScrollPopupMenu21HideMainScreenMessageEv kind:function(arm,size=0x18) addr:0x02098a60
+_ZN17BgScrollPopupMenu21PrintSubScreenMessageEi kind:function(arm,size=0x7c) addr:0x02098a78
+_ZN17BgScrollPopupMenu22PrintMainScreenMessageEi kind:function(arm,size=0x78) addr:0x02098af4
+_ZN17BgScrollPopupMenu21TryRestoreScreenStateEi kind:function(arm,size=0xa0) addr:0x02098b6c
+_ZN17BgScrollPopupMenu15SaveScreenStateEv kind:function(arm,size=0x114) addr:0x02098c0c
+_ZN17BgScrollPopupMenuD2Ev kind:function(arm,size=0x20) addr:0x02098d20
+_ZN17BgScrollPopupMenuD0Ev kind:function(arm,size=0x28) addr:0x02098d40
+_ZN17BgScrollPopupMenuD1Ev kind:function(arm,size=0x20) addr:0x02098d68
+_ZN17BgScrollPopupMenuC2Ev kind:function(arm,size=0x20) addr:0x02098d88
+_ZN20PlainEntryPickScreen27TryWriteRequestedValueTableEv kind:function(arm,size=0xb8) addr:0x02098da8
 _Z19func_ov126_02098e60i kind:function(arm,size=0x4) addr:0x02098e60
-_ZN18UnkStruct_0209a8c019func_ov126_02098e64Ev kind:function(arm,size=0x44) addr:0x02098e64
-_ZN18UnkStruct_0209a8c019func_ov126_02098ea8Ev kind:function(arm,size=0x2dc) addr:0x02098ea8
-_ZN18UnkStruct_0209a8c019func_ov126_02099184Ev kind:function(arm,size=0x1f0) addr:0x02099184
-_ZN18UnkStruct_0209a8c019func_ov126_02099374Ev kind:function(arm,size=0x20) addr:0x02099374
-_ZN18UnkStruct_0209a8c017LoadSubBgPalettesEv kind:function(arm,size=0xf0) addr:0x02099394
-_ZN18UnkStruct_0209a8c019func_ov126_02099484Ev kind:function(arm,size=0x4) addr:0x02099484
-_ZN18UnkStruct_0209a8c019func_ov126_02099488Ei kind:function(arm,size=0x74) addr:0x02099488
-_ZN18UnkStruct_0209a8c018NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x020994fc
-_ZN18UnkStruct_0209a8c019func_ov126_02099500Ev kind:function(arm,size=0x10) addr:0x02099500
-_ZN18UnkStruct_0209a8c019func_ov126_02099510Ev kind:function(arm,size=0x64) addr:0x02099510
-_ZN18UnkStruct_0209a85014UpdateOnVBlankEv kind:function(arm,size=0x68) addr:0x02099574
-_ZN18UnkStruct_0209a85022TryContinueVBlankWriteEv kind:function(arm,size=0xec) addr:0x020995dc
-_ZN18UnkStruct_0209a85019func_ov126_020996c8Ei kind:function(arm,size=0x38) addr:0x020996c8
-_ZN18UnkStruct_0209a85026UploadMainAndSubBgPalettesEv kind:function(arm,size=0x30) addr:0x02099700
-_ZN18UnkStruct_0209a85022CopyBgPalettesAndFlushEv kind:function(arm,size=0x40) addr:0x02099730
-_ZN18UnkStruct_0209a85019func_ov126_02099770Ev kind:function(arm,size=0x24) addr:0x02099770
-_ZN18UnkStruct_0209a85018UploadSubBgPaletteEv kind:function(arm,size=0x2c) addr:0x02099794
-_ZN18UnkStruct_0209a850D1Ev kind:function(arm,size=0x20) addr:0x020997c0
-_ZN18UnkStruct_0209a850C1Ev kind:function(arm,size=0x30) addr:0x020997e0
-_ZN18UnkStruct_0209a8c010DrawObjectEv kind:function(arm,size=0x2c) addr:0x02099810
-_ZN18UnkStruct_0209a8c016AdvanceOnExecuteEv kind:function(arm,size=0x394) addr:0x0209983c
-_ZN18UnkStruct_0209a8c019func_ov126_02099bd0Ei kind:function(arm,size=0xec) addr:0x02099bd0
-_ZN18UnkStruct_0209a8c019func_ov126_02099cbcEv kind:function(arm,size=0x60) addr:0x02099cbc
-_ZN18UnkStruct_0209a8c019func_ov126_02099d1cEv kind:function(arm,size=0x70) addr:0x02099d1c
-_ZN18UnkStruct_0209a8c015TryInitOnCreateEv kind:function(arm,size=0x88c) addr:0x02099d8c
-_ZN18UnkStruct_0209a8c0C1Ev kind:function(arm,size=0x80) addr:0x0209a618
-_ZN18UnkStruct_0209a698C1Ev kind:function(arm,size=0x14) addr:0x0209a698
-_ZN18UnkStruct_0209a8c07ReleaseEv kind:function(arm,size=0x80) addr:0x0209a6ac
-_Z19func_ov126_0209a72cv kind:function(arm,size=0x2c) addr:0x0209a72c
-data_ov126_0209a758 kind:data(word[4]) addr:0x0209a758
-data_ov126_0209a768 kind:data(any) addr:0x0209a768
+_ZN20PlainEntryPickScreen26RequestObjectIfBackPressedEv kind:function(arm,size=0x44) addr:0x02098e64
+_ZN20PlainEntryPickScreen14UpdateCellPickEv kind:function(arm,size=0x2dc) addr:0x02098ea8
+_ZN20PlainEntryPickScreen20UpdateEntrySelectionEv kind:function(arm,size=0x1f0) addr:0x02099184
+_ZN20PlainEntryPickScreen16AdvancePopupMenuEv kind:function(arm,size=0x20) addr:0x02099374
+_ZN20PlainEntryPickScreen17LoadSubBgPalettesEv kind:function(arm,size=0xf0) addr:0x02099394
+_ZN20PlainEntryPickScreen19func_ov126_02099484Ev kind:function(arm,size=0x4) addr:0x02099484
+_ZN20PlainEntryPickScreen30ClearTimerAndPrintEntryMessageEi kind:function(arm,size=0x74) addr:0x02099488
+_ZN20PlainEntryPickScreen18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x020994fc
+_ZN20PlainEntryPickScreen15DrawMenuWrapperEv kind:function(arm,size=0x10) addr:0x02099500
+_ZN20PlainEntryPickScreen18DrawTabsAndWidgetsEv kind:function(arm,size=0x64) addr:0x02099510
+_ZN14BgVBlankWriter14UpdateOnVBlankEv kind:function(arm,size=0x68) addr:0x02099574
+_ZN14BgVBlankWriter22TryContinueVBlankWriteEv kind:function(arm,size=0xec) addr:0x020995dc
+_ZN14BgVBlankWriter18RequestVBlankWriteEi kind:function(arm,size=0x38) addr:0x020996c8
+_ZN14BgVBlankWriter26UploadMainAndSubBgPalettesEv kind:function(arm,size=0x30) addr:0x02099700
+_ZN14BgVBlankWriter22CopyBgPalettesAndFlushEv kind:function(arm,size=0x40) addr:0x02099730
+_ZN14BgVBlankWriter31FreeSubBgPaletteAndClearPointerEv kind:function(arm,size=0x24) addr:0x02099770
+_ZN14BgVBlankWriter18UploadSubBgPaletteEv kind:function(arm,size=0x2c) addr:0x02099794
+_ZN14BgVBlankWriterD1Ev kind:function(arm,size=0x20) addr:0x020997c0
+_ZN14BgVBlankWriterC1Ev kind:function(arm,size=0x30) addr:0x020997e0
+_ZN20PlainEntryPickScreen10DrawObjectEv kind:function(arm,size=0x2c) addr:0x02099810
+_ZN20PlainEntryPickScreen16AdvanceOnExecuteEv kind:function(arm,size=0x394) addr:0x0209983c
+_ZN20PlainEntryPickScreen21LoadPickedCellPaletteEi kind:function(arm,size=0xec) addr:0x02099bd0
+_ZN20PlainEntryPickScreen29RefreshEntryScrollAndPalettesEv kind:function(arm,size=0x60) addr:0x02099cbc
+_ZN20PlainEntryPickScreen13RefreshScrollEv kind:function(arm,size=0x70) addr:0x02099d1c
+_ZN20PlainEntryPickScreen15TryInitOnCreateEv kind:function(arm,size=0x88c) addr:0x02099d8c
+_ZN20PlainEntryPickScreenC1Ev kind:function(arm,size=0x80) addr:0x0209a618
+_ZN13PlainEntryTabC1Ev kind:function(arm,size=0x14) addr:0x0209a698
+_ZN20PlainEntryPickScreen7ReleaseEv kind:function(arm,size=0x80) addr:0x0209a6ac
+_Z26CreatePlainEntryPickScreenv kind:function(arm,size=0x2c) addr:0x0209a72c
+gPlainEntryCounts kind:data(word[4]) addr:0x0209a758
+gPlainCellPaletteRows kind:data(any) addr:0x0209a768
 __sinit_code_020986e0_ov126.cpp kind:function(arm,size=0x34) addr:0x0209a7f8 local
 .p__sinit_code_020986e0_ov126.cpp kind:data(word) addr:0x0209a82c local
-data_ov126_0209a840 kind:data(any) addr:0x0209a840
+gPlainEntryPickScreenRecord kind:data(any) addr:0x0209a840
 @2644 kind:bss addr:0x0209a920 local
-data_ov126_0209a92c kind:bss addr:0x0209a92c
-_ZTV18UnkStruct_0209a850 kind:data(any) addr:0x0209a848
-_ZTV18UnkStruct_0209a868 kind:data(any) addr:0x0209a860
-_ZTV18UnkStruct_0209a894 kind:data(any) addr:0x0209a88c
-_ZTV18UnkStruct_0209a8c0 kind:data(word[20]) addr:0x0209a8b8
+gBgVBlankWriter kind:bss addr:0x0209a92c
+_ZTV14BgVBlankWriter kind:data(any) addr:0x0209a848
+_ZTV17BgScrollPopupMenu kind:data(any) addr:0x0209a860
+_ZTV23PlainEntryPickPopupMenu kind:data(any) addr:0x0209a88c
+_ZTV20PlainEntryPickScreen kind:data(word[20]) addr:0x0209a8b8

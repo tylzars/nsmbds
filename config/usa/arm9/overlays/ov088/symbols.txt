@@ -1,30 +1,30 @@
-_ZN18UnkStruct_02181f44D1Ev kind:function(arm,size=0x98) addr:0x0217db60 weak
-_ZN18UnkStruct_02181f44D0Ev kind:function(arm,size=0xa0) addr:0x0217dbf8 weak
+_ZN16MirroredLinePairD1Ev kind:function(arm,size=0x98) addr:0x0217db60 weak
+_ZN16MirroredLinePairD0Ev kind:function(arm,size=0xa0) addr:0x0217dbf8 weak
 _ZN13ThreePartQuadD1Ev kind:function(arm,size=0x20) addr:0x0217dc98
-_Z19func_ov088_0217dcb8v kind:function(arm,size=0x20) addr:0x0217dcb8
-_ZN18UnkStruct_02181f4419func_ov088_0217dcd8Ei kind:function(arm,size=0xa4) addr:0x0217dcd8
-_ZN18UnkStruct_02181f4419func_ov088_0217dd7cEv kind:function(arm,size=0x70) addr:0x0217dd7c
-_ZN18UnkStruct_02181f4412AdvanceStateEv kind:function(arm,size=0x7c) addr:0x0217ddec
-_ZN18UnkStruct_02181f448SetStateEi kind:function(arm,size=0x2c) addr:0x0217de68
-_ZN18UnkStruct_02181f4419func_ov088_0217de94Ev kind:function(arm,size=0x80) addr:0x0217de94
-_ZN18UnkStruct_02181f4419func_ov088_0217df14Ev kind:function(arm,size=0x28) addr:0x0217df14
-_ZN18UnkStruct_02181f4419func_ov088_0217df3cEv kind:function(arm,size=0x3c) addr:0x0217df3c
-_ZN18UnkStruct_02181f4419func_ov088_0217df78Ev kind:function(arm,size=0x4) addr:0x0217df78
-_ZN18UnkStruct_02181f4419func_ov088_0217df7cEv kind:function(arm,size=0x30) addr:0x0217df7c
-_ZN18UnkStruct_02181f4419func_ov088_0217dfacEv kind:function(arm,size=0x28) addr:0x0217dfac
-_ZN18UnkStruct_02181f4419func_ov088_0217dfd4Ev kind:function(arm,size=0x80) addr:0x0217dfd4
-_ZN18UnkStruct_02181f4419func_ov088_0217e054Ev kind:function(arm,size=0x28) addr:0x0217e054
-_ZN18UnkStruct_02181f4419func_ov088_0217e07cEv kind:function(arm,size=0x40) addr:0x0217e07c
-_ZN18UnkStruct_02181f4419func_ov088_0217e0bcEv kind:function(arm,size=0x4) addr:0x0217e0bc
-_ZN18UnkStruct_02181f4419func_ov088_0217e0c0Ev kind:function(arm,size=0x28) addr:0x0217e0c0
-_ZN18UnkStruct_02181f4419func_ov088_0217e0e8Ev kind:function(arm,size=0x28) addr:0x0217e0e8
-_ZN18UnkStruct_02181f4418AdvanceNormalStateEv kind:function(arm,size=0x48) addr:0x0217e110
-_ZN18UnkStruct_02181f4410DrawObjectEv kind:function(arm,size=0x13c) addr:0x0217e158
-_ZN18UnkStruct_02181f4418NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x0217e294
-_ZN18UnkStruct_02181f447ReleaseEv kind:function(arm,size=0x8) addr:0x0217e298
-_ZN18UnkStruct_02181f4426TryCreateModelsOrLocateTexEv kind:function(arm,size=0x4c) addr:0x0217e2a0
-_ZN18UnkStruct_02181f4415TryInitOnCreateEv kind:function(arm,size=0x1dc) addr:0x0217e2ec
-_Z19func_ov088_0217e4c8v kind:function(arm,size=0x88) addr:0x0217e4c8
+_Z25LoadMirroredLinePairFilesv kind:function(arm,size=0x20) addr:0x0217dcb8
+_ZN16MirroredLinePair27AdvanceTimerOrFlagConditionEi kind:function(arm,size=0xa4) addr:0x0217dcd8
+_ZN16MirroredLinePair28MarkAttachedAndSetLineAnglesEv kind:function(arm,size=0x70) addr:0x0217dd7c
+_ZN16MirroredLinePair12AdvanceStateEv kind:function(arm,size=0x7c) addr:0x0217ddec
+_ZN16MirroredLinePair8SetStateEi kind:function(arm,size=0x2c) addr:0x0217de68
+_ZN16MirroredLinePair22AdvanceAddSpeedToAngleEv kind:function(arm,size=0x80) addr:0x0217de94
+_ZN16MirroredLinePair19func_ov088_0217df14Ev kind:function(arm,size=0x28) addr:0x0217df14
+_ZN16MirroredLinePair22AdvanceAngleTowardZeroEv kind:function(arm,size=0x3c) addr:0x0217df3c
+_ZN16MirroredLinePair19func_ov088_0217df78Ev kind:function(arm,size=0x4) addr:0x0217df78
+_ZN16MirroredLinePair29AdvanceHoldAfterSubtractSpeedEv kind:function(arm,size=0x30) addr:0x0217df7c
+_ZN16MirroredLinePair32EnterHoldAfterSubtractSpeedStateEv kind:function(arm,size=0x28) addr:0x0217dfac
+_ZN16MirroredLinePair29AdvanceSubtractSpeedFromAngleEv kind:function(arm,size=0x80) addr:0x0217dfd4
+_ZN16MirroredLinePair21EnterSpeedCyclesStateEv kind:function(arm,size=0x28) addr:0x0217e054
+_ZN16MirroredLinePair23AdvanceAngleTowardLimitEv kind:function(arm,size=0x40) addr:0x0217e07c
+_ZN16MirroredLinePair15NopStateHandlerEv kind:function(arm,size=0x4) addr:0x0217e0bc
+_ZN16MirroredLinePair24AdvanceHoldAfterAddSpeedEv kind:function(arm,size=0x28) addr:0x0217e0c0
+_ZN16MirroredLinePair27EnterHoldAfterAddSpeedStateEv kind:function(arm,size=0x28) addr:0x0217e0e8
+_ZN16MirroredLinePair18AdvanceNormalStateEv kind:function(arm,size=0x48) addr:0x0217e110
+_ZN16MirroredLinePair10DrawObjectEv kind:function(arm,size=0x13c) addr:0x0217e158
+_ZN16MirroredLinePair18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x0217e294
+_ZN16MirroredLinePair7ReleaseEv kind:function(arm,size=0x8) addr:0x0217e298
+_ZN16MirroredLinePair26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x4c) addr:0x0217e2a0
+_ZN16MirroredLinePair15TryInitOnCreateEv kind:function(arm,size=0x1dc) addr:0x0217e2ec
+_Z22CreateMirroredLinePairv kind:function(arm,size=0x88) addr:0x0217e4c8
 _ZN13ThreePartQuadC1Ev kind:function(arm,size=0x20) addr:0x0217e550 weak
 _ZN5SwingD1Ev kind:function(arm,size=0x8c) addr:0x0217e570 weak
 _ZN5SwingD0Ev kind:function(arm,size=0x94) addr:0x0217e5fc weak
@@ -147,9 +147,9 @@ __sinit_code_0217db60_ov088.cpp kind:function(arm,size=0x140) addr:0x02181d50 lo
 @3818 kind:data(any) addr:0x02181ee8 local
 @3812 kind:data(any) addr:0x02181ef0 local
 @3806 kind:data(any) addr:0x02181ef8 local
-data_ov088_02181f00 kind:data(any) addr:0x02181f00 ambiguous
-data_ov088_02181f0c kind:data(any) addr:0x02181f0c
-_ZTV18UnkStruct_02181f44 kind:data(word[69]) addr:0x02181f3c
+gMirroredLinePairRecord kind:data(any) addr:0x02181f00 ambiguous
+gMirroredLinePairLineRecords kind:data(any) addr:0x02181f0c
+_ZTV16MirroredLinePair kind:data(word[69]) addr:0x02181f3c
 data_ov088_02182050 kind:data(any) addr:0x02182050 ambiguous
 @3771 kind:data(any) addr:0x02182170 local
 @3762 kind:data(any) addr:0x02182178 local
@@ -176,8 +176,8 @@ data_ov088_02182440 kind:data(any) addr:0x02182440 ambiguous
 @4006 kind:data(any) addr:0x02182568 local
 @4010 kind:data(any) addr:0x02182570 local
 data_ov088_02182578 kind:data(any) addr:0x02182578 ambiguous
-gStateEnterFuncsOv088 kind:bss addr:0x021826a0
-gStateAdvanceFuncsOv088 kind:bss(size=0x30) addr:0x021826d0
+gMirroredLinePairStateEnterFuncs kind:bss addr:0x021826a0
+gMirroredLinePairStateAdvanceFuncs kind:bss(size=0x30) addr:0x021826d0
 _ZGVv3$3692 kind:bss addr:0x02182700 local
 @3695 kind:bss addr:0x02182704 local
 v3$3692 kind:bss addr:0x02182710 local

@@ -4,4 +4,4 @@
 
 class Process;
 
-Process *func_ov123_0218efec(void);
+Process *CreateChildBlock(void);

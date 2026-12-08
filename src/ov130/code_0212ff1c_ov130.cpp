@@ -54,8 +54,8 @@ static inline BOOL func_ov130_02131120_inline_b(s32 a) {
     return a != 0;
 }
 
-static inline Unk021305c4A func_ov130_021304e0_inline() {
-    volatile Unk021305c4A &v1 = *(volatile Unk021305c4A *) &reg_G2S_DB_BG2CNT;
+static inline SubBg2Control func_ov130_021304e0_inline() {
+    volatile SubBg2Control &v1 = *(volatile SubBg2Control *) &reg_G2S_DB_BG2CNT;
     return v1;
 }
 
@@ -71,13 +71,13 @@ static inline BOOL func_ov130_02130680_inline(s32 a) {
 
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
-UnkStruct_0213008c::UnkStruct_0213008c() {}
+EntryTab::EntryTab() {}
 
-Process *func_ov130_02131f44(void) {
-    return new UnkStruct_02138de4();
+Process *CreateEntryPickScreen(void) {
+    return new EntryPickScreen();
 }
 
-s32 UnkStruct_02138de4::TryInitOnCreate() {
+s32 EntryPickScreen::TryInitOnCreate() {
     data_ov130_0213ace0 = 0;
     func_02023bd0();
     data_0208b594 = 0;
@@ -115,18 +115,18 @@ s32 UnkStruct_02138de4::TryInitOnCreate() {
     reg_G2_BG3OFS = 0;
     func_02023b80(0, 0);
     LoadCompressedFileInto(0xc80d, G2_GetBG2CharPtr());
-    void *v1 = LoadFileToHeapAndStoreCache(0xc809);
-    FlushCacheRangeOrAll(v1, 0x200);
-    GX_LoadBGPltt(v1, 0, 0x200);
-    FreeBlockIfNotNull(v1);
+    void *paletteData = LoadFileToHeapAndStoreCache(0xc809);
+    FlushCacheRangeOrAll(paletteData, 0x200);
+    GX_LoadBGPltt(paletteData, 0, 0x200);
+    FreeBlockIfNotNull(paletteData);
     LoadCompressedFileInto(0xd801, G2_GetBG2ScrPtr());
     LoadCompressedFileInto(0xc807, G2_GetBG3ScrPtr());
     LoadCompressedFileInto(0xc808, BG3_SCR_U8() + 0x800);
     LoadCompressedFileInto(0xc80e, OBJ_VRAM_PTR);
-    v1 = LoadFileToHeapAndStoreCache(0xc80a);
-    FlushCacheRangeOrAll(v1, 0x200);
-    GX_LoadOBJPltt(v1, 0, 0x200);
-    FreeBlockIfNotNull(v1);
+    paletteData = LoadFileToHeapAndStoreCache(0xc80a);
+    FlushCacheRangeOrAll(paletteData, 0x200);
+    GX_LoadOBJPltt(paletteData, 0, 0x200);
+    FreeBlockIfNotNull(paletteData);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 1;
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0xc818;
     reg_G2S_DB_BG0CNT = reg_G2S_DB_BG0CNT & ~0x40;
@@ -148,23 +148,23 @@ s32 UnkStruct_02138de4::TryInitOnCreate() {
     func_02023b30(0, 0);
     LoadCompressedFileInto(0xd817, G2S_GetBG0CharPtr());
     LoadCompressedFileInto(0xc80d, G2S_GetBG3CharPtr());
-    v1 = LoadFileToHeapAndStoreCache(0xc809);
-    GXS_LoadBGPltt(v1, 0, 0x200);
-    FreeBlockIfNotNull(v1);
+    paletteData = LoadFileToHeapAndStoreCache(0xc809);
+    GXS_LoadBGPltt(paletteData, 0, 0x200);
+    FreeBlockIfNotNull(paletteData);
     LoadCompressedFileInto(0xd80c, G2S_GetBG0ScrPtr());
     LoadCompressedFileInto(0xd80f, G2S_GetBG2ScrPtr());
     LoadCompressedFileInto(0xc807, G2S_GetBG3ScrPtr());
     LoadCompressedFileInto(0xc808, SUB_BG3_SCR_U8() + 0x800);
     LoadCompressedFileInto(0xd808, SUB_BG2_SCR_U8() + 0x1000);
     LoadCompressedFileInto(0xc80e, SUB_OBJ_VRAM_PTR);
-    v1 = LoadFileToHeapAndStoreCache(0xc80a);
-    FlushCacheRangeOrAll(v1, 0x200);
-    GXS_LoadOBJPltt(v1, 0, 0x200);
-    FreeBlockIfNotNull(v1);
-    u8 *v2 = SUB_BG1_CHAR_U8();
-    SetupTextTargetsAndClearMap(v2, 0, 0, SUB_BG1_SCR_U16(), 0, 32, 32);
-    u8 *v3 = BG0_CHAR_U8();
-    SetupTextTargetsAndClearMap(v3, 0, 0, BG0_SCR_U16(), 612, 24, 4);
+    paletteData = LoadFileToHeapAndStoreCache(0xc80a);
+    FlushCacheRangeOrAll(paletteData, 0x200);
+    GXS_LoadOBJPltt(paletteData, 0, 0x200);
+    FreeBlockIfNotNull(paletteData);
+    u8 *subBg1Char = SUB_BG1_CHAR_U8();
+    SetupTextTargetsAndClearMap(subBg1Char, 0, 0, SUB_BG1_SCR_U16(), 0, 32, 32);
+    u8 *bg0Char = BG0_CHAR_U8();
+    SetupTextTargetsAndClearMap(bg0Char, 0, 0, BG0_SCR_U16(), 612, 24, 4);
     if (IsChoiceOwnIndex() != 0) {
         RenderTextToScreenMap(133, 0, 0, 1, 0);
     } else {
@@ -172,41 +172,41 @@ s32 UnkStruct_02138de4::TryInitOnCreate() {
         RenderTextToScreenMap(134, 0, 0, 1, 0);
     }
     mTimer = 480;
-    func_ov130_02131614();
-    for (s32 v4 = 0; v4 < 4; v4++) {
-        mUnk_68[v4].func_ov130_02130200(v4, 1);
+    RefreshEntryScrollAndPalettes();
+    for (s32 entryIndex = 0; entryIndex < 4; entryIndex++) {
+        mEntryTabs[entryIndex].InitEntryTab(entryIndex, 1);
     }
-    u8 *v5 = SUB_BG0_SCR_U8();
-    u8 *v6 = SUB_BG2_SCR_U8();
+    u8 *subBg0Screen = SUB_BG0_SCR_U8();
+    u8 *subBg2Screen = SUB_BG2_SCR_U8();
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x4018;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x4c08;
-    u8 *v9 = SUB_BG0_SCR_U8() + 0x800;
-    MIi_CpuCopy16(v5 + (data_ov130_021395f0 << 11), v9, 0x800);
+    u8 *subBg0CopyTarget = SUB_BG0_SCR_U8() + 0x800;
+    MIi_CpuCopy16(subBg0Screen + (data_ov130_021395f0 << 11), subBg0CopyTarget, 0x800);
     if (gEntryCounts[data_ov130_021395f0] == 6) {
         u8 *v10 = SUB_BG2_SCR_U8() + 0x800;
-        MIi_CpuCopy16(v6, v10, 0x800);
+        MIi_CpuCopy16(subBg2Screen, v10, 0x800);
     } else {
         u8 *v10 = SUB_BG2_SCR_U8() + 0x800;
-        MIi_CpuCopy16(v6 + 0x800, v10, 0x800);
+        MIi_CpuCopy16(subBg2Screen + 0x800, v10, 0x800);
     }
     MIi_CpuClear16(0x3ff, G2S_GetBG0ScrPtr(), 0x800);
     MIi_CpuClear16(0x3ff, G2S_GetBG2ScrPtr(), 0x800);
-    mUnk_524.InitButtonsForSlot(GetChoiceIndex());
-    u8 v7 = GetRoundIndex();
-    for (s32 v8 = 0; v8 < data_02088804; v8++) {
-        mUnk_74c[v8].InitPlayerRow(v8, 0, v7);
+    mPopupMenu.InitButtonsForSlot(GetChoiceIndex());
+    u8 roundIndex = GetRoundIndex();
+    for (s32 playerIndex = 0; playerIndex < data_02088804; playerIndex++) {
+        mPlayerRows[playerIndex].InitPlayerRow(playerIndex, 0, roundIndex);
     }
-    SetRoundIndex((u8) (v7 + 1));
+    SetRoundIndex((u8) (roundIndex + 1));
     mState = 0;
-    mUnk_f8.mX = 0;
-    mUnk_f8.mY = 0;
-    mUnk_104.mX = 0x100000;
-    mUnk_104.mY = 0;
-    func_02023b6c(mUnk_f8.mX / 0x1000, 0);
-    func_02023b44(mUnk_f8.mX / 0x1000, 0);
+    mScrollFixedPos.mX = 0;
+    mScrollFixedPos.mY = 0;
+    mScrollTargetFixedPos.mX = 0x100000;
+    mScrollTargetFixedPos.mY = 0;
+    func_02023b6c(mScrollFixedPos.mX / 0x1000, 0);
+    func_02023b44(mScrollFixedPos.mX / 0x1000, 0);
     mSelectedTimer = 0;
     mSelectedIndex = data_ov130_021395f0;
-    mChoiceLatch = 0;
+    mChoiceLatch = FALSE;
     func_02006674(1);
     data_ov130_0213ace4 = 0;
     data_0208b594 = 29;
@@ -214,18 +214,18 @@ s32 UnkStruct_02138de4::TryInitOnCreate() {
     if (data_ov130_02139640 != 17) {
         func_ov130_021236b0(17);
     }
-    mUnk_744 = 0;
+    mIsMenuOpenWithSavedPalettes = FALSE;
     mUnk_745 = 0;
     mUnk_746 = 0;
-    mUnk_940 = 0;
-    mUnk_88c.InitBackButton(0xe8, 0xaa, IsChoiceOwnIndex(), 0);
-    mUnk_8ec.InitCornerBadge(200, 8, IsChoiceOwnIndex(), 0);
+    mIsBackMenuOpen = FALSE;
+    mBackButton.InitBackButton(0xe8, 0xaa, IsChoiceOwnIndex(), 0);
+    mCornerBadge.InitCornerBadge(200, 8, IsChoiceOwnIndex(), 0);
     return 1;
 }
 
-UnkStruct_02138da0 data_ov130_0213acb8;
+SubBgControlWriter gSubBgControlWriter;
 
-void UnkStruct_02138de4::RefreshScroll() {
+void EntryPickScreen::RefreshScroll() {
     switch (data_ov130_021395f0) {
         case 0:
             mScrollX = 0;
@@ -246,7 +246,7 @@ void UnkStruct_02138de4::RefreshScroll() {
     }
 }
 
-void UnkStruct_02138de4::func_ov130_02131614() {
+void EntryPickScreen::RefreshEntryScrollAndPalettes() {
     RefreshScroll();
     func_02023b6c(mScrollX, mScrollY);
     if (gEntryCounts[data_ov130_021395f0] == 6) {
@@ -254,59 +254,61 @@ void UnkStruct_02138de4::func_ov130_02131614() {
     } else {
         func_02023b44(0x100, 0);
     }
-    func_ov130_02130e00();
+    LoadSubBgPalettes();
 }
 
-void UnkStruct_02138de4::func_ov130_02131538(s32 a) {
-    void *v1;
+void EntryPickScreen::LoadPickedCellPalette(s32 recordIndex) {
+    void *paletteData;
     switch (data_ov130_021395f0) {
         case 0:
-            v1 = LoadFileToHeapAndStoreCache(0xd816);
+            paletteData = LoadFileToHeapAndStoreCache(0xd816);
             break;
         case 1:
-            v1 = LoadFileToHeapAndStoreCache(0xd818);
+            paletteData = LoadFileToHeapAndStoreCache(0xd818);
             break;
         case 2:
-            v1 = LoadFileToHeapAndStoreCache(0xd819);
+            paletteData = LoadFileToHeapAndStoreCache(0xd819);
             break;
         case 3:
         default:
-            v1 = LoadFileToHeapAndStoreCache(0xd815);
+            paletteData = LoadFileToHeapAndStoreCache(0xd815);
             break;
     }
-    FlushCacheRangeOrAll(v1, 0x200);
-    s32 v2 = a % 9;
-    GXS_LoadBGPltt((u8 *) v1 + v2 * 0x40 + 0x20, v2 * 0x20 + 0xe0, 0x20);
-    FreeBlockIfNotNull(v1);
+    FlushCacheRangeOrAll(paletteData, 0x200);
+    s32 cellIndex = recordIndex % 9;
+    GXS_LoadBGPltt((u8 *) paletteData + cellIndex * 0x40 + 0x20, cellIndex * 0x20 + 0xe0, 0x20);
+    FreeBlockIfNotNull(paletteData);
 }
 
-s32 UnkStruct_02138de4::Release() {
+s32 EntryPickScreen::Release() {
     return 1;
 }
 
-s32 UnkStruct_02138de4::AdvanceOnExecute() {
+s32 EntryPickScreen::AdvanceOnExecute() {
     if (data_0208b614->IsFadeClear() == 0) {
         return 1;
     }
     switch (mState) {
         case 0: {
-            for (s32 v1 = 0; v1 < 4; v1++) {
-                mUnk_68[v1].func_ov130_021301c0();
+            for (s32 entryIndex = 0; entryIndex < 4; entryIndex++) {
+                mEntryTabs[entryIndex].AdvanceSlideIn();
             }
-            s32 v3 = ComputeLengthSquared((ComputePairDifference(&mUnk_68[3].mPos, &mUnk_68[3].mTargetPos.mX))) == 0;
-            if (v3 != 0) {
-                mUnk_88c.mIsShown = 1;
-                mUnk_8ec.mIsShown = 1;
+            s32 isLastTabAtTarget =
+                ComputeLengthSquared((ComputePairDifference(&mEntryTabs[3].mPos, &mEntryTabs[3].mTargetPos.mX))) == 0;
+            if (isLastTabAtTarget != 0) {
+                mBackButton.mIsShown = TRUE;
+                mCornerBadge.mIsShown = TRUE;
                 mState = 1;
             }
             return 1;
         }
         case 1:
-            mUnk_88c.UpdateItem();
-            mUnk_8ec.UpdateItem();
-            mUnk_f8.ApproachTarget(&mUnk_104, 0x400, 0x20000, 0x800);
-            if ((!func_ov130_02131120_inline_b(mUnk_88c.mMoveState)) == 1 &&
-                (!func_ov130_02131120_inline_b(mUnk_8ec.mMoveState)) == 1 && mUnk_f8.mX == mUnk_104.mX) {
+            mBackButton.UpdateItem();
+            mCornerBadge.UpdateItem();
+            mScrollFixedPos.ApproachTarget(&mScrollTargetFixedPos, 0x400, 0x20000, 0x800);
+            if ((!func_ov130_02131120_inline_b(mBackButton.mMoveState)) == 1 &&
+                (!func_ov130_02131120_inline_b(mCornerBadge.mMoveState)) == 1 &&
+                mScrollFixedPos.mX == mScrollTargetFixedPos.mX) {
                 mState = 2;
                 func_02023b6c(mScrollX, mScrollY);
                 if (gEntryCounts[data_ov130_021395f0] == 6) {
@@ -314,47 +316,47 @@ s32 UnkStruct_02138de4::AdvanceOnExecute() {
                 } else {
                     func_02023b44(0x100, 0);
                 }
-                gSceneHooks = &data_ov130_0213acb8;
+                gSceneHooks = &gSubBgControlWriter;
             } else {
-                func_02023b6c(mUnk_f8.mX / 0x1000, 0);
-                func_02023b44(mUnk_f8.mX / 0x1000, 0);
+                func_02023b6c(mScrollFixedPos.mX / 0x1000, 0);
+                func_02023b44(mScrollFixedPos.mX / 0x1000, 0);
             }
             return 1;
         case 2:
-            gSceneHooks = 0;
+            gSceneHooks = NULL;
             mState = 3;
             return 1;
         case 3:
         default:
             break;
     }
-    mUnk_88c.UpdateItem();
-    mUnk_8ec.UpdateItem();
-    if (mUnk_940 == 1) {
-        func_ov130_02130ca8();
-    } else if (mUnk_744 == 1) {
-        func_ov130_02130d30();
+    mBackButton.UpdateItem();
+    mCornerBadge.UpdateItem();
+    if (mIsBackMenuOpen == 1) {
+        AdvanceBackMenu();
+    } else if (mIsMenuOpenWithSavedPalettes == 1) {
+        AdvanceMenuWithSavedPalettes();
     } else if (mChoiceLatch == 0 && func_ov130_02122758(GetChoiceIndex()) != 0) {
-        mUnk_744 = 1;
-        func_ov130_02130d94();
-        func_ov130_02130dd4();
-        mUnk_524.Open(1);
+        mIsMenuOpenWithSavedPalettes = TRUE;
+        CopyBgPalettesAndFlush();
+        LoadWholeSubBgPalette();
+        mPopupMenu.Open(1);
     } else {
         mUnk_745 = 0;
         mUnk_746 = 0;
         if (mTimer > 0) {
             mTimer--;
             if (mTimer == 0) {
-                func_ov130_02130ef8(data_ov130_021395f0);
+                ClearTimerAndPrintEntryMessage(data_ov130_021395f0);
             }
         }
         if (func_0200a4c8(0, 0xffff) != 0) {
             func_ov130_021232bc(9);
         } else {
-            for (s32 v4 = 0; v4 < 4; v4++) {
-                if ((data_02088854[v4] & 2) != 0 && v4 != GetChoiceIndex()) {
-                    BOOL v5 = func_ov130_02131120_inline(v4);
-                    if (v5 != 0) {
+            for (s32 playerIndex = 0; playerIndex < 4; playerIndex++) {
+                if ((data_02088854[playerIndex] & 2) != 0 && playerIndex != GetChoiceIndex()) {
+                    BOOL isNewTouch = func_ov130_02131120_inline(playerIndex);
+                    if (isNewTouch != 0) {
                         func_ov130_021232bc(9);
                         break;
                     }
@@ -364,9 +366,9 @@ s32 UnkStruct_02138de4::AdvanceOnExecute() {
         AdvanceRandomState(&data_0208b5e8.mUnk_00);
         AdvanceRandomAndSetCaller();
         func_ov130_02130ef4();
-        func_ov130_02130990();
-        func_ov130_02130680();
-        func_ov130_0213062c();
+        UpdateEntrySelection();
+        UpdateCellPick();
+        OpenBackMenuIfBackPressed();
         if (mUnk_745 == 0 && mUnk_746 == 1) {
             func_ov130_021232bc(9);
         }
@@ -374,162 +376,162 @@ s32 UnkStruct_02138de4::AdvanceOnExecute() {
     return 1;
 }
 
-s32 UnkStruct_02138de4::DrawObject() {
-    if (mUnk_940 == 1) {
+s32 EntryPickScreen::DrawObject() {
+    if (mIsBackMenuOpen == 1) {
         func_ov130_02131080();
-    } else if (mUnk_744 == 1) {
-        func_ov130_02130fa8();
+    } else if (mIsMenuOpenWithSavedPalettes == 1) {
+        DrawMenuWrapper();
     } else {
-        func_ov130_02130fc0();
+        DrawTabsAndWidgets();
     }
     return 1;
 }
 
-s32 UnkStruct_02138da0::UpdateOnVBlank() {
+s32 SubBgControlWriter::UpdateOnVBlank() {
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0xc818;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x4408;
     return 1;
 }
 
-u8 UnkStruct_02138de4::func_ov130_02131080() {
-    return mUnk_524.DrawMenu();
+u8 EntryPickScreen::func_ov130_02131080() {
+    return mPopupMenu.DrawMenu();
 }
 
-void UnkStruct_02138de4::func_ov130_02130fc0() {
-    for (s32 v1 = data_02088804 - 1; v1 >= 0; v1--) {
-        mUnk_74c[data_ov130_0213accc[(u8) v1]].DrawItem();
+void EntryPickScreen::DrawTabsAndWidgets() {
+    for (s32 orderIndex = data_02088804 - 1; orderIndex >= 0; orderIndex--) {
+        mPlayerRows[data_ov130_0213accc[(u8) orderIndex]].DrawItem();
     }
-    for (s32 v2 = 0; v2 < 4; v2++) {
-        mUnk_68[v2].func_ov130_021300a0(v2 == mSelectedIndex);
+    for (s32 entryIndex = 0; entryIndex < 4; entryIndex++) {
+        mEntryTabs[entryIndex].DrawTab(entryIndex == mSelectedIndex);
     }
-    mUnk_88c.DrawItem();
-    mUnk_8ec.DrawItem();
+    mBackButton.DrawItem();
+    mCornerBadge.DrawItem();
 }
 
-u8 UnkStruct_02138de4::func_ov130_02130fa8() {
-    return mUnk_524.DrawMenu();
+u8 EntryPickScreen::DrawMenuWrapper() {
+    return mPopupMenu.DrawMenu();
 }
 
-void UnkStruct_02138de4::NotifyEndRequested() {}
+void EntryPickScreen::NotifyEndRequested() {}
 
-void UnkStruct_02138de4::func_ov130_02130ef8(s32 a) {
+void EntryPickScreen::ClearTimerAndPrintEntryMessage(s32 entryIndex) {
     mTimer = 0;
-    s32 v1 = -1;
+    s32 messageIndex = -1;
     if (IsChoiceOwnIndex() == 0) {
         return;
     }
-    if (a == 3 && data_02088804 >= 3) {
-        v1 = 123;
+    if (entryIndex == 3 && data_02088804 >= 3) {
+        messageIndex = 123;
     } else {
-        switch (a) {
+        switch (entryIndex) {
             case 0:
-                v1 = 119;
+                messageIndex = 119;
                 break;
             case 1:
-                v1 = 120;
+                messageIndex = 120;
                 break;
             case 2:
-                v1 = 121;
+                messageIndex = 121;
                 break;
             case 3:
-                v1 = 122;
+                messageIndex = 122;
                 break;
         }
     }
-    if (v1 < 0) {
+    if (messageIndex < 0) {
         return;
     }
-    RenderTextToScreenMap(v1, 0, 0, 1, 0);
+    RenderTextToScreenMap(messageIndex, 0, 0, 1, 0);
 }
 
-inline UnkStruct_02138de4::~UnkStruct_02138de4() {}
+inline EntryPickScreen::~EntryPickScreen() {}
 
-void UnkStruct_02138de4::func_ov130_02130ef4() {}
+void EntryPickScreen::func_ov130_02130ef4() {}
 
-void UnkStruct_02138de4::func_ov130_02130e00() {
-    s32 v3;
-    void *v1;
-    void *v2;
-    v2 = LoadFileToHeapAndStoreCache(0xc809);
-    v1 = v2;
-    FlushCacheRangeOrAll(v1, 0x200);
-    GXS_LoadBGPltt(v1, 0, 224);
-    FreeBlockIfNotNull(v1);
+void EntryPickScreen::LoadSubBgPalettes() {
+    s32 rowIndex;
+    void *firstPalette;
+    void *paletteData;
+    paletteData = LoadFileToHeapAndStoreCache(0xc809);
+    firstPalette = paletteData;
+    FlushCacheRangeOrAll(firstPalette, 0x200);
+    GXS_LoadBGPltt(firstPalette, 0, 224);
+    FreeBlockIfNotNull(firstPalette);
     switch (data_ov130_021395f0) {
         case 0:
-            v2 = LoadFileToHeapAndStoreCache(0xd816);
+            paletteData = LoadFileToHeapAndStoreCache(0xd816);
             break;
 
         case 1:
-            v2 = LoadFileToHeapAndStoreCache(0xd818);
+            paletteData = LoadFileToHeapAndStoreCache(0xd818);
             break;
 
         case 2:
-            v2 = LoadFileToHeapAndStoreCache(0xd819);
+            paletteData = LoadFileToHeapAndStoreCache(0xd819);
             break;
 
         case 3:
 
         default:
-            v2 = LoadFileToHeapAndStoreCache(0xd815);
+            paletteData = LoadFileToHeapAndStoreCache(0xd815);
             break;
     }
 
-    FlushCacheRangeOrAll(v2, 0x200);
-    for (v3 = 0; v3 < 8; v3++) {
-        GXS_LoadBGPltt((u8 *) v2 + v3 * 64, 224 + v3 * 32, 32);
+    FlushCacheRangeOrAll(paletteData, 0x200);
+    for (rowIndex = 0; rowIndex < 8; rowIndex++) {
+        GXS_LoadBGPltt((u8 *) paletteData + rowIndex * 64, 224 + rowIndex * 32, 32);
     }
 
-    FreeBlockIfNotNull(v2);
+    FreeBlockIfNotNull(paletteData);
 }
 
-void UnkStruct_02138de4::func_ov130_02130dd4() {
-    void *v1 = LoadFileToHeapAndStoreCache(0xc809);
-    GXS_LoadBGPltt(v1, 0, 0x200);
-    FreeBlockIfNotNull(v1);
+void EntryPickScreen::LoadWholeSubBgPalette() {
+    void *paletteData = LoadFileToHeapAndStoreCache(0xc809);
+    GXS_LoadBGPltt(paletteData, 0, 0x200);
+    FreeBlockIfNotNull(paletteData);
 }
 
-void UnkStruct_02138de4::func_ov130_02130d94() {
+void EntryPickScreen::CopyBgPalettesAndFlush() {
     MIi_CpuCopy32(BG_PLTT_PTR, (u32 *) mSavedPltt, 0x200);
     MIi_CpuCopy32(SUB_BG_PLTT_PTR, (u32 *) ((u8 *) mSavedPltt + 0x200), 0x200);
     FlushCacheRangeOrAll(mSavedPltt, 0x400);
 }
 
-void UnkStruct_02138de4::UploadMainAndSubBgPalettes() {
+void EntryPickScreen::UploadMainAndSubBgPalettes() {
     GX_LoadBGPltt(mSavedPltt, 0, 0x200);
     GXS_LoadBGPltt((u8 *) mSavedPltt + 0x200, 0, 0x200);
 }
 
-void UnkStruct_02138de4::func_ov130_02130d30() {
-    if (mUnk_524.UpdateMenu() != 0) {
+void EntryPickScreen::AdvanceMenuWithSavedPalettes() {
+    if (mPopupMenu.UpdateMenu() != 0) {
         return;
     }
-    mUnk_744 = 0;
+    mIsMenuOpenWithSavedPalettes = FALSE;
     UploadMainAndSubBgPalettes();
 }
 
-void UnkStruct_02138de4::func_ov130_02130ca8() {
+void EntryPickScreen::AdvanceBackMenu() {
     if (mChoiceLatch == 1) {
         return;
     }
-    if (mUnk_524.UpdateMenu() != 0) {
+    if (mPopupMenu.UpdateMenu() != 0) {
         return;
     }
-    if (mUnk_524.mPressedButtonIndex == 0) {
+    if (mPopupMenu.mPressedButtonIndex == 0) {
         func_02024ab8();
         RequestObjectIfChangedWithValue(0x14a, 0, 0);
         func_ov130_02123688(30);
-        mChoiceLatch = 1;
+        mChoiceLatch = TRUE;
         return;
     }
-    mUnk_88c.mIsAlternateImage = 0;
-    if (mUnk_88c.mTouchKind >= 1) {
-        mUnk_88c.mIsEnabled = 1;
+    mBackButton.mIsAlternateImage = FALSE;
+    if (mBackButton.mTouchKind >= 1) {
+        mBackButton.mIsEnabled = TRUE;
     }
-    mUnk_940 = 0;
+    mIsBackMenuOpen = FALSE;
 }
 
-void UnkStruct_02138de4::func_ov130_02130990() {
+void EntryPickScreen::UpdateEntrySelection() {
     if (data_0208b614->IsFadeClear() == 0) {
         return;
     }
@@ -540,48 +542,48 @@ void UnkStruct_02138de4::func_ov130_02130990() {
         mSelectedTimer--;
         if (mSelectedTimer == 0 && mSelectedIndex != data_ov130_021395f0) {
             data_ov130_021395f0 = mSelectedIndex;
-            func_ov130_02131614();
-            func_ov130_02130ef8(data_ov130_021395f0);
+            RefreshEntryScrollAndPalettes();
+            ClearTimerAndPrintEntryMessage(data_ov130_021395f0);
             mUnk_745 = 1;
             mSelectedTimer = 30;
         }
     }
     if (func_ov130_02130680_inline(GetChoiceIndex()) ||
         (mSelectedTimer <= 0 && data_0208b4c8[GetChoiceIndex()].mDown != 0)) {
-        for (s32 v1 = 0; v1 < 4; v1++) {
+        for (s32 entryIndex = 0; entryIndex < 4; entryIndex++) {
             GetChoiceIndex();
-            if (data_0208b4c8[GetChoiceIndex()].mX <= 80 && data_0208b4c8[GetChoiceIndex()].mY >= 2 + v1 * 48 &&
-                data_0208b4c8[GetChoiceIndex()].mY <= 46 + v1 * 48) {
-                if (v1 == 3 && data_02088804 >= 3) {
+            if (data_0208b4c8[GetChoiceIndex()].mX <= 80 && data_0208b4c8[GetChoiceIndex()].mY >= 2 + entryIndex * 48 &&
+                data_0208b4c8[GetChoiceIndex()].mY <= 46 + entryIndex * 48) {
+                if (entryIndex == 3 && data_02088804 >= 3) {
                     if (func_ov130_02130680_inline(GetChoiceIndex())) {
-                        func_ov130_02130ef8(v1);
+                        ClearTimerAndPrintEntryMessage(entryIndex);
                         mTimer = 240;
                         func_ov130_021232bc(9);
                     }
-                } else if (data_ov130_021395f0 == v1) {
+                } else if (data_ov130_021395f0 == entryIndex) {
                     mUnk_745 = 1;
-                    func_ov130_02130ef8(data_ov130_021395f0);
+                    ClearTimerAndPrintEntryMessage(data_ov130_021395f0);
                 } else {
-                    data_ov130_021395f0 = v1;
-                    mSelectedIndex = v1;
+                    data_ov130_021395f0 = entryIndex;
+                    mSelectedIndex = entryIndex;
                     func_ov130_021232bc(6);
-                    func_ov130_02131614();
-                    func_ov130_02130ef8(data_ov130_021395f0);
+                    RefreshEntryScrollAndPalettes();
+                    ClearTimerAndPrintEntryMessage(data_ov130_021395f0);
                     mUnk_745 = 1;
                     mSelectedTimer = 30;
                 }
             }
         }
     } else if (mSelectedTimer > 0 && data_0208b4c8[GetChoiceIndex()].mDown != 0) {
-        for (s32 v1 = 0; v1 < 4; v1++) {
-            if (v1 == 3 && data_02088804 >= 3) {
+        for (s32 entryIndex = 0; entryIndex < 4; entryIndex++) {
+            if (entryIndex == 3 && data_02088804 >= 3) {
                 continue;
             }
             GetChoiceIndex();
-            if (data_0208b4c8[GetChoiceIndex()].mX <= 80 && data_0208b4c8[GetChoiceIndex()].mY >= 2 + v1 * 48 &&
-                data_0208b4c8[GetChoiceIndex()].mY <= 46 + v1 * 48) {
-                if (mSelectedIndex != v1) {
-                    mSelectedIndex = v1;
+            if (data_0208b4c8[GetChoiceIndex()].mX <= 80 && data_0208b4c8[GetChoiceIndex()].mY >= 2 + entryIndex * 48 &&
+                data_0208b4c8[GetChoiceIndex()].mY <= 46 + entryIndex * 48) {
+                if (mSelectedIndex != entryIndex) {
+                    mSelectedIndex = entryIndex;
                     func_ov130_021232bc(6);
                     mSelectedTimer = 30;
                 }
@@ -590,10 +592,10 @@ void UnkStruct_02138de4::func_ov130_02130990() {
     }
 }
 
-void UnkStruct_02138de4::func_ov130_02130680() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void EntryPickScreen::UpdateCellPick() {
+    s32 recordIndex;
+    s32 rowIndex;
+    s32 columnIndex;
 
     if (data_0208b614->IsFadeClear() == 0) {
         return;
@@ -607,151 +609,152 @@ void UnkStruct_02138de4::func_ov130_02130680() {
         }
         return;
     }
-    v1 = -1;
+    recordIndex = -1;
     if (func_ov130_02130680_inline(GetChoiceIndex())) {
-        for (v2 = 0; v2 < 3; v2++) {
-            for (v3 = 0; v3 < 3; v3++) {
-                if (data_0208b4c8[GetChoiceIndex()].mX >= 88 + v3 * 56 &&
-                    data_0208b4c8[GetChoiceIndex()].mX < 136 + v3 * 56 &&
-                    data_0208b4c8[GetChoiceIndex()].mY >= 24 + v2 * 56 &&
-                    data_0208b4c8[GetChoiceIndex()].mY < 72 + v2 * 56) {
-                    if (v3 + v2 * 3 >= gEntryCounts[data_ov130_021395f0]) {
+        for (rowIndex = 0; rowIndex < 3; rowIndex++) {
+            for (columnIndex = 0; columnIndex < 3; columnIndex++) {
+                if (data_0208b4c8[GetChoiceIndex()].mX >= 88 + columnIndex * 56 &&
+                    data_0208b4c8[GetChoiceIndex()].mX < 136 + columnIndex * 56 &&
+                    data_0208b4c8[GetChoiceIndex()].mY >= 24 + rowIndex * 56 &&
+                    data_0208b4c8[GetChoiceIndex()].mY < 72 + rowIndex * 56) {
+                    if (columnIndex + rowIndex * 3 >= gEntryCounts[data_ov130_021395f0]) {
                         return;
                     }
-                    v1 = v3 + (data_ov130_021395f0 * 9 + v2 * 3);
+                    recordIndex = columnIndex + (data_ov130_021395f0 * 9 + rowIndex * 3);
                     break;
                 }
             }
-            if (v1 >= 0) {
+            if (recordIndex >= 0) {
                 break;
             }
         }
     }
-    if (v1 < 0) {
+    if (recordIndex < 0) {
         return;
     }
-    data_ov130_02137df0 = v1;
-    gNextObjectId = data_ov130_02137df8[v1].mUnk_00;
+    data_ov130_02137df0 = recordIndex;
+    gNextObjectId = data_ov130_02137df8[recordIndex].mUnk_00;
     func_ov130_02122780();
     data_ov130_021395ec = data_ov130_02137df8[data_ov130_02137df0].mUnk_00;
     data_ov130_02137dec = data_ov130_02137df8[data_ov130_02137df0].mUnk_02;
     data_ov130_02137de0 = data_ov130_02137df8[data_ov130_02137df0].mUnk_04;
     data_ov130_02137de8 = data_ov130_02137df8[data_ov130_02137df0].mUnk_06;
     data_ov130_021395e4 = data_ov130_02137df8[data_ov130_02137df0].mUnk_08;
-    func_ov130_02131538(v1);
+    LoadPickedCellPalette(recordIndex);
     func_ov130_021232bc(15);
     func_02024ad0(&data_ov130_0213ad08);
     data_ov130_0213ad08.func_ov130_02135230(0);
     RequestObjectIfChangedWithValue(0x151, 0, 0);
     func_ov130_02123688(30);
-    mChoiceLatch = 1;
+    mChoiceLatch = TRUE;
     data_ov130_0213ace4 = 1;
 }
 
-void UnkStruct_02138de4::func_ov130_0213062c() {
-    if (mUnk_88c.TryTakeBackPress(GetChoiceIndex()) == 0) {
+void EntryPickScreen::OpenBackMenuIfBackPressed() {
+    if (mBackButton.TryTakeBackPress(GetChoiceIndex()) == 0) {
         return;
     }
-    mUnk_524.Open(9);
-    mUnk_524.func_ov130_021302f8();
-    mUnk_940 = 1;
+    mPopupMenu.Open(9);
+    mPopupMenu.func_ov130_021302f8();
+    mIsBackMenuOpen = TRUE;
 }
 
-UnkStruct_021305c4::UnkStruct_021305c4() {}
+EntryPickPopupMenu::EntryPickPopupMenu() {}
 
-UnkStruct_021305c4::~UnkStruct_021305c4() {}
+EntryPickPopupMenu::~EntryPickPopupMenu() {}
 
-void UnkStruct_021305c4::SaveScreenState() {
+void EntryPickPopupMenu::SaveScreenState() {
     data_0208b594 = 24;
     data_0208b590 = 24;
-    mUnk_210 = func_ov130_021304e0_inline();
-    reg_G2S_DB_BG2CNT =
-        (mUnk_210.mUnk_07 << 7) | (reg_G2S_DB_BG2CNT & 0x43) | ((mUnk_210.mUnk_08 + 2) << 8) | (mUnk_210.mUnk_02 << 2);
+    mSavedSubBg2Control = func_ov130_021304e0_inline();
+    reg_G2S_DB_BG2CNT = (mSavedSubBg2Control.mUnk_07 << 7) | (reg_G2S_DB_BG2CNT & 0x43) |
+                        ((mSavedSubBg2Control.mUnk_08 + 2) << 8) | (mSavedSubBg2Control.mUnk_02 << 2);
     func_02023b80(256, 0);
     func_02023b30(256, 0);
     mSavedScrollX = data_0208b5a4;
     mSavedScrollY = data_0208b5ac;
     func_02023b44(0, 0);
-    mUnk_21c = gRenderedTextIndex;
+    mSavedMessageIndex = gRenderedTextIndex;
 }
 
-s32 UnkStruct_021305c4::TryRestoreScreenState(s32 a) {
+s32 EntryPickPopupMenu::TryRestoreScreenState(s32 a) {
     if (a == 9) {
         if (mPressedButtonIndex == 0) {
             return 0;
         }
     }
-    reg_G2S_DB_BG2CNT = mUnk_210.mUnk_0e << 14 | reg_G2S_DB_BG2CNT & 0x43 | mUnk_210.mUnk_07 << 7 |
-                        mUnk_210.mUnk_08 << 8 | mUnk_210.mUnk_02 << 2;
+    reg_G2S_DB_BG2CNT = mSavedSubBg2Control.mUnk_0e << 14 | reg_G2S_DB_BG2CNT & 0x43 |
+                        mSavedSubBg2Control.mUnk_07 << 7 | mSavedSubBg2Control.mUnk_08 << 8 |
+                        mSavedSubBg2Control.mUnk_02 << 2;
     func_02023b80(0, 0);
     func_02023b30(0, 0);
     func_02023b44(mSavedScrollX, mSavedScrollY);
-    PrintMainScreenMessage(mUnk_21c);
+    PrintMainScreenMessage(mSavedMessageIndex);
     data_0208b594 = 29;
     data_0208b590 = 29;
     return 1;
 }
 
-void UnkStruct_021305c4::PrintMainScreenMessage(s32 a) {
+void EntryPickPopupMenu::PrintMainScreenMessage(s32 messageIndex) {
     SetTextTargets(BG0_CHAR_U8(), 0, 0, BG0_SCR_U16(), 612, 24, 4);
-    RenderTextToScreenMap(a, 0, 0, 1, 0);
+    RenderTextToScreenMap(messageIndex, 0, 0, 1, 0);
     data_0208b594 |= 5;
 }
 
-void UnkStruct_021305c4::PrintSubScreenMessage(s32 a) {
+void EntryPickPopupMenu::PrintSubScreenMessage(s32 messageIndex) {
     SetTextTargets(SUB_BG1_CHAR_U8(), 0, 0, SUB_BG1_SCR_U16(), 132, 24, 4);
-    RenderTextToScreenMap(a, 0, 0, 1, 0);
+    RenderTextToScreenMap(messageIndex, 0, 0, 1, 0);
     data_0208b590 |= 6;
 }
 
-void UnkStruct_021305c4::func_ov130_021302f8() {
+void EntryPickPopupMenu::func_ov130_021302f8() {
     PrintSubScreenMessage(135);
 }
 
-void UnkStruct_021305c4::HideMainScreenMessage() {
+void EntryPickPopupMenu::HideMainScreenMessage() {
     data_0208b594 &= ~5;
 }
 
-void UnkStruct_021305c4::HideSubScreenMessage() {
+void EntryPickPopupMenu::HideSubScreenMessage() {
     data_0208b590 &= ~6;
 }
 
-void UnkStruct_021305c4::StartSoundForPressedButton(s32 a) {
-    if (a == 0) {
+void EntryPickPopupMenu::StartSoundForPressedButton(s32 buttonIndex) {
+    if (buttonIndex == 0) {
         func_ov130_021232bc(31);
     } else {
         func_ov130_021232bc(30);
     }
 }
 
-void UnkStruct_0213008c::func_ov130_02130200(s32 a, s32 b) {
-    mIndex = a;
-    mUnk_18 = 0x20000;
-    if (b != 0) {
+void EntryTab::InitEntryTab(s32 index, s32 isSlidingIn) {
+    mIndex = index;
+    mSpeedPerCall = 0x20000;
+    if (isSlidingIn != 0) {
         mTargetPos.mX = 0x28000;
-        mTargetPos.mY = (a * 48 + 24) << 12;
+        mTargetPos.mY = (index * 48 + 24) << 12;
         mPos.mX = -0x50000;
-        mPos.mY = (a * 48 + 24) << 12;
-        mTimer = a * 3;
+        mPos.mY = (index * 48 + 24) << 12;
+        mTimer = index * 3;
     } else {
         mTargetPos.mX = 0x28000;
-        mTargetPos.mY = (a * 48 + 24) << 12;
+        mTargetPos.mY = (index * 48 + 24) << 12;
         mPos.mX = mTargetPos.mX;
         mPos.mY = mTargetPos.mY;
         mTimer = 0;
     }
 }
 
-void UnkStruct_0213008c::func_ov130_021301c0() {
+void EntryTab::AdvanceSlideIn() {
     if (mTimer > 0) {
         mTimer--;
         return;
     }
-    mPos.ApproachTarget(&mTargetPos, 0x400, mUnk_18, 0x800);
+    mPos.ApproachTarget(&mTargetPos, 0x400, mSpeedPerCall, 0x800);
 }
 
-void UnkStruct_0213008c::func_ov130_021300a0(s32 a) {
-    if (a != 0) {
+void EntryTab::DrawTab(s32 isSelected) {
+    if (isSelected != 0) {
         AddOamEntriesToSecondListEx(data_02042590[mIndex * 2 + 87], mPos.mX / 0x1000, mPos.mY / 0x1000, -1, 0);
         return;
     }
@@ -762,8 +765,8 @@ void UnkStruct_0213008c::func_ov130_021300a0(s32 a) {
     AddOamEntriesToSecondListEx(data_02042590[mIndex * 2 + 86], mPos.mX / 0x1000, mPos.mY / 0x1000, -1, 0);
 }
 
-UnkStruct_0213008c::~UnkStruct_0213008c() {}
+EntryTab::~EntryTab() {}
 
-ProcessKind data_ov130_02138d90 = {func_ov130_02131f44, 0x150, 0x150};
+ProcessKind gEntryPickScreenRecord = {CreateEntryPickScreen, 0x150, 0x150};
 
 const s32 gEntryCounts[4] = {6, 6, 6, 8};

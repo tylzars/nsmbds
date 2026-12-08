@@ -10,10 +10,10 @@
 #include "ov000/code_020abcfc.h"
 #include "code_02057b94.h"
 
-class UnkStruct_02181f44;
+class MirroredLinePair;
 class AJiku;
 
-typedef void (UnkStruct_02181f44::*Unk02181f44Fn)();
+typedef void (MirroredLinePair::*Unk02181f44Fn)();
 typedef void (AJiku::*Unk021821b4Fn)();
 typedef BOOL (AJiku::*Unk021821b4FnA)(s32);
 
@@ -28,12 +28,14 @@ struct Unk02181f44A {
     u32 mUnk_1c : 4;
 };
 
-extern Unk02181f44Fn gStateEnterFuncsOv088[6];
-extern Unk02181f44Fn gStateAdvanceFuncsOv088[6];
-extern Unk0201bc50A data_ov088_02181f0c[2];
+extern Unk02181f44Fn gMirroredLinePairStateEnterFuncs[6];
+extern Unk02181f44Fn gMirroredLinePairStateAdvanceFuncs[6];
+extern Unk0201bc50A gMirroredLinePairLineRecords[2];
 extern const s16 data_ov088_02181cb4[2];
 
-class UnkStruct_02181f44 : public ReactiveObject {
+// MirroredLinePair: two line records at the object angle and its negative, two three part quads drawn with flip bits 0
+// and 1, and a six state table that moves the angle.
+class MirroredLinePair : public ReactiveObject {
 public:
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
@@ -41,38 +43,38 @@ public:
     virtual void NotifyEndRequested();
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
-    BOOL func_ov088_0217dcd8(s32 a);
-    void func_ov088_0217dd7c();
+    BOOL AdvanceTimerOrFlagCondition(s32 a);
+    void MarkAttachedAndSetLineAngles();
     void AdvanceState();
     void SetState(s32 a);
-    void func_ov088_0217de94();
+    void AdvanceAddSpeedToAngle();
     void func_ov088_0217df14();
-    void func_ov088_0217df3c();
+    void AdvanceAngleTowardZero();
     void func_ov088_0217df78();
-    void func_ov088_0217df7c();
-    void func_ov088_0217dfac();
-    void func_ov088_0217dfd4();
-    void func_ov088_0217e054();
-    void func_ov088_0217e07c();
-    void func_ov088_0217e0bc();
-    void func_ov088_0217e0c0();
-    void func_ov088_0217e0e8();
+    void AdvanceHoldAfterSubtractSpeed();
+    void EnterHoldAfterSubtractSpeedState();
+    void AdvanceSubtractSpeedFromAngle();
+    void EnterSpeedCyclesState();
+    void AdvanceAngleTowardLimit();
+    void NopStateHandler();
+    void AdvanceHoldAfterAddSpeed();
+    void EnterHoldAfterAddSpeedState();
 
-    /* 3f4 */ UnkStruct_020030e8 mUnk_3f4[2];
-    /* 4d4 */ ThreePartQuad mUnk_4d4[2];
+    /* 3f4 */ UnkStruct_020030e8 mLines[2];
+    /* 4d4 */ ThreePartQuad mThreePartQuads[2];
     /* 53c */ Unk02181f44Fn mStateFunc;
     /* 544 */ s32 mState;
     /* 548 */ s32 mEnterPending;
     /* 54c */ s32 mTimer;
-    /* 550 */ s32 mUnk_550[2];
-    /* 558 */ s32 mUnk_558;
-    /* 55c */ s16 mUnk_55c;
-    /* 55e */ s16 mUnk_55e;
-    /* 560 */ s16 mUnk_560;
-    /* 562 */ s16 mUnk_562;
-    /* 564 */ s16 mUnk_564;
-    /* 566 */ u16 mUnk_566;
-    /* 568 */ u8 mUnk_568;
+    /* 550 */ s32 mQuadXOffsets[2];
+    /* 558 */ s32 mQuadLength;
+    /* 55c */ s16 mAnglePerCall;
+    /* 55e */ s16 mAngleSpeed;
+    /* 560 */ s16 mSpeedAmplitude;
+    /* 562 */ s16 mSpeedReductionPerCall;
+    /* 564 */ s16 mAngleLimit;
+    /* 566 */ u16 mCyclesRemaining;
+    /* 568 */ u8 mIsFlagInverted;
     /* 569 */ u8 pad_569[3];
 };
 
